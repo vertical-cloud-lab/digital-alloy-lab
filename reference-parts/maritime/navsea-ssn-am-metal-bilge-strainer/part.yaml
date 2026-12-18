@@ -1,7 +1,7 @@
 slug: navsea-ssn-am-metal-bilge-strainer
 part: 'Bilge strainer for US Navy attack submarines (SSN): metal AM, approved by NAVSEA (2023)'
 catalog_id: navsea-ssn-am-metal-bilge-strainer
-generated_utc: '2026-12-17T23:04:30Z'
+generated_utc: '2026-12-18T09:24:14Z'
 fidelity:
   grade: D
   reason: the form (a hemispherical bowl with a plain rim and staggered round holes) is read from NAVSEA's photo
@@ -78,14 +78,14 @@ still_guessed:
 - how it is held in the bilge suction (lip, bolts or a housing)
 model:
   bbox_mm:
-  - 165.627
-  - 165.678
+  - 165.73
+  - 165.73
   - 70.333
-  volume_mm3: 127057.0
+  volume_mm3: 127018.5
   valid_solid: true
-  mass_g_in_original_material: 1010.1
-  mass_g_in_AlSi10Mg: 339.2
-  stl_triangles: 30724
+  mass_g_in_original_material: 1009.8
+  mass_g_in_AlSi10Mg: 339.1
+  stl_triangles: 39036
 ft1:
   beds:
     T3 (112 x 51 mm, 11 mm tall):
@@ -93,8 +93,8 @@ ft1:
       up_axis: z
       turn_deg: 0.0
       footprint_mm:
-      - 165.63
-      - 165.68
+      - 165.73
+      - 165.73
       height_mm: 70.33
       fits_full_size: false
     D40 (39.8 mm, 15 mm tall):

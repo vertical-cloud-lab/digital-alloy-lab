@@ -1,7 +1,7 @@
 slug: aml3d-dn400-dn300-sch160-reducer-lr
 part: AML3D WAAM concentric reducer DN400 x DN300 Schedule 160 (Lloyd's Register witnessed pressure test)
 catalog_id: aml3d-dn400-dn300-sch160-reducer-lr
-generated_utc: '2026-12-18T03:18:49Z'
+generated_utc: '2026-12-18T09:20:00Z'
 fidelity:
   grade: B
   reason: S1 states length (850 mm), diameter (450 mm) and wall (41 mm), and the pipe sizes are standard (S3); the
@@ -90,36 +90,36 @@ still_guessed:
 - why 940 kg (see notes)
 model:
   bbox_mm:
-  - 450.0
-  - 450.0
+  - 449.853
+  - 449.927
   - 850.0
-  volume_mm3: 38757514.4
+  volume_mm3: 38745088.3
   valid_solid: true
-  mass_g_in_original_material: 304246.5
-  mass_g_in_AlSi10Mg: 103482.6
-  stl_triangles: 2688
+  mass_g_in_original_material: 304148.9
+  mass_g_in_AlSi10Mg: 103449.4
+  stl_triangles: 3808
 ft1:
   beds:
     T3 (112 x 51 mm, 11 mm tall):
-      scale: 0.0244
+      scale: 0.0245
       up_axis: x
       turn_deg: 0.0
       footprint_mm:
-      - 450.0
+      - 449.93
       - 850.0
-      height_mm: 450.0
+      height_mm: 449.85
       fits_full_size: false
     D40 (39.8 mm, 15 mm tall):
       scale: 0.0333
       up_axis: x
-      footprint_dia_mm: 939.26
-      height_mm: 450.0
+      footprint_dia_mm: 939.24
+      height_mm: 449.85
       fits_full_size: false
     D25 (24.8 mm, 15 mm tall):
       scale: 0.0221
       up_axis: x
-      footprint_dia_mm: 939.26
-      height_mm: 450.0
+      footprint_dia_mm: 939.24
+      height_mm: 449.85
       fits_full_size: false
   margin_mm: 2.0
   fits_full_size_on: []

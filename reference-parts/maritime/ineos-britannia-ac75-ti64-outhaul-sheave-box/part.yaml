@@ -2,7 +2,7 @@ slug: ineos-britannia-ac75-ti64-outhaul-sheave-box
 part: 'Outhaul sheave box, INEOS Britannia (AC75): Ti-6Al-4V ELI by LPBF (typical thin-walled sheave housing, size
   est.)'
 catalog_id: ineos-britannia-ac75-ti64-outhaul-sheave-box
-generated_utc: '2026-12-18T08:04:17Z'
+generated_utc: '2026-12-18T09:22:34Z'
 fidelity:
   grade: D
   reason: S1 names the part and what it does but gives no dimension or photo; the form is a typical sheave housing.
@@ -77,7 +77,7 @@ model:
   - 180.0
   - 102.0
   - 60.0
-  volume_mm3: 123647.4
+  volume_mm3: 123646.3
   valid_solid: true
   mass_g_in_original_material: 547.8
   mass_g_in_AlSi10Mg: 330.1

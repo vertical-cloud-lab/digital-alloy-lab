@@ -50,7 +50,7 @@ The hub is a revolved cone (outlet face 0.45 D, front boss 0.2 D, 0.75 D long). 
 
 ## Model and FT-1
 
-- Bounding box 85.2 × 85.2 × 62.0 mm, volume 55.5 cm³ (441.4 g in 316L by handbook density; 148.2 g in AlSi10Mg), valid solid: True.
+- Bounding box 85.2 × 85.2 × 62.0 mm, volume 55.5 cm³ (441.2 g in 316L by handbook density; 148.2 g in AlSi10Mg), valid solid: True.
 - **FT-1:** does not fit full size; best is 0.242x on D40 (39.8 mm, 15 mm tall) (or print a full-size section).
   - T3 (112 x 51 mm, 11 mm tall): largest scale 0.177 (up axis z, height 62.0 mm)
   - D40 (39.8 mm, 15 mm tall): largest scale 0.242 (up axis z, height 62.0 mm)

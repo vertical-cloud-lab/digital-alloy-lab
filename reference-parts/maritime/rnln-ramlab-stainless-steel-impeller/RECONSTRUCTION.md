@@ -48,7 +48,7 @@ closed_impeller from the shared library: 360 mm outlet, 36 mm outlet width, 170 
 
 ## Model and FT-1
 
-- Bounding box 360.0 × 359.9 × 82.8 mm, volume 2433.2 cm³ (19344.3 g in 316L by handbook density; 6496.8 g in AlSi10Mg), valid solid: True.
+- Bounding box 360.0 × 360.0 × 82.8 mm, volume 2433.0 cm³ (19342.4 g in 316L by handbook density; 6496.1 g in AlSi10Mg), valid solid: True.
 - **FT-1:** does not fit full size; best is 0.131x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section).
   - T3 (112 x 51 mm, 11 mm tall): largest scale 0.131 (up axis z, height 82.8 mm)
   - D40 (39.8 mm, 15 mm tall): largest scale 0.0994 (up axis z, height 82.8 mm)

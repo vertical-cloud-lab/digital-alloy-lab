@@ -2,7 +2,7 @@ slug: swrmc-lhd2-essex-rudder-stock-bearing-journals-cold-spray
 part: 'Rudder stock of USS Essex (LHD 2): typical forged-steel stock with two cold-sprayed bearing journal bands
   (repair, not a new part)'
 catalog_id: swrmc-lhd2-essex-rudder-stock-bearing-journals-cold-spray
-generated_utc: '2026-12-17T23:19:39Z'
+generated_utc: '2026-12-18T09:28:46Z'
 fidelity:
   grade: D
   reason: S1 and S2 give only job totals (23 h, about 220 lb of powder) and no image or dimension; the stock is
@@ -110,35 +110,35 @@ still_guessed:
 model:
   bbox_mm:
   - 6000.0
-  - 800.0
-  - 800.0
-  volume_mm3: 1149280160.0
+  - 799.696
+  - 799.393
+  volume_mm3: 1149106871.6
   valid_solid: true
-  mass_g_in_original_material: 9021849.3
-  mass_g_in_AlSi10Mg: 3068578.0
-  stl_triangles: 1360
+  mass_g_in_original_material: 9020488.9
+  mass_g_in_AlSi10Mg: 3068115.3
+  stl_triangles: 2332
 ft1:
   beds:
     T3 (112 x 51 mm, 11 mm tall):
       scale: 0.0138
-      up_axis: y
+      up_axis: z
       turn_deg: 0.0
       footprint_mm:
       - 6000.0
-      - 800.0
-      height_mm: 800.0
+      - 799.7
+      height_mm: 799.39
       fits_full_size: false
     D40 (39.8 mm, 15 mm tall):
       scale: 0.0059
-      up_axis: z
-      footprint_dia_mm: 6031.44
-      height_mm: 800.0
+      up_axis: y
+      footprint_dia_mm: 6031.38
+      height_mm: 799.7
       fits_full_size: false
     D25 (24.8 mm, 15 mm tall):
       scale: 0.0034
-      up_axis: z
-      footprint_dia_mm: 6031.44
-      height_mm: 800.0
+      up_axis: y
+      footprint_dia_mm: 6031.38
+      height_mm: 799.7
       fits_full_size: false
   margin_mm: 2.0
   fits_full_size_on: []

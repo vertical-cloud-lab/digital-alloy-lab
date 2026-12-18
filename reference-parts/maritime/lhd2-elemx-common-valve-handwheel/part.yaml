@@ -1,7 +1,7 @@
 slug: lhd2-elemx-common-valve-handwheel
 part: 'Small valve handwheel, USS Essex (LHD 2): 4008 aluminum on an ElemX (typical 100 mm four-spoke handwheel)'
 catalog_id: lhd2-elemx-common-valve-handwheel
-generated_utc: '2026-12-17T23:04:11Z'
+generated_utc: '2026-12-18T09:22:32Z'
 fidelity:
   grade: D
   reason: S1 and S2 name the part ('small hydraulic valve hand wheels', 'common valve hand wheels') and the 4008
@@ -76,23 +76,23 @@ still_guessed:
 - every dimension and the style
 model:
   bbox_mm:
-  - 99.938
-  - 99.969
+  - 100.0
+  - 100.0
   - 22.0
-  volume_mm3: 34319.8
+  volume_mm3: 34315.2
   valid_solid: true
   mass_g_in_original_material: 91.6
   mass_g_in_AlSi10Mg: 91.6
-  stl_triangles: 9970
+  stl_triangles: 15702
 ft1:
   beds:
     T3 (112 x 51 mm, 11 mm tall):
-      scale: 0.4703
+      scale: 0.4702
       up_axis: z
-      turn_deg: 110.0
+      turn_deg: 171.0
       footprint_mm:
-      - 99.97
-      - 99.94
+      - 99.95
+      - 99.95
       height_mm: 22.0
       fits_full_size: false
     D40 (39.8 mm, 15 mm tall):
@@ -110,7 +110,7 @@ ft1:
   margin_mm: 2.0
   fits_full_size_on: []
   best_bed: T3 (112 x 51 mm, 11 mm tall)
-  best_scale: 0.4703
+  best_scale: 0.4702
   fine_features:
   - none flagged
   verdict: does not fit full size; best is 0.47x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section)

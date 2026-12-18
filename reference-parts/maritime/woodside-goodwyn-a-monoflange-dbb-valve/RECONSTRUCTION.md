@@ -58,7 +58,7 @@ Grade D. The S1 photo is a stock image and the S2 photo shows the installed asse
 
 ## Model and FT-1
 
-- Bounding box 120.6 × 120.7 × 102.0 mm, volume 381.1 cm³ (3029.7 g in 316L by handbook density; 1017.5 g in AlSi10Mg), valid solid: True.
+- Bounding box 120.7 × 120.7 × 102.0 mm, volume 381.1 cm³ (3029.5 g in 316L by handbook density; 1017.4 g in AlSi10Mg), valid solid: True.
 - **FT-1:** does not fit full size; best is 0.147x on D40 (39.8 mm, 15 mm tall) (or print a full-size section).
   - T3 (112 x 51 mm, 11 mm tall): largest scale 0.108 (up axis z, height 102.0 mm)
   - D40 (39.8 mm, 15 mm tall): largest scale 0.147 (up axis z, height 102.0 mm)

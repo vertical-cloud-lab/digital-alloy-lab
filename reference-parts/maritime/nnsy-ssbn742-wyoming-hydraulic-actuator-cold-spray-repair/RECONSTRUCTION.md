@@ -57,11 +57,11 @@ Nothing about the shape is published. A typical double-acting cylinder stands in
 
 ## Model and FT-1
 
-- Bounding box 820.0 × 169.8 × 170.0 mm, volume 7011.2 cm³ (54687.2 g in 17-4PH by handbook density; 18719.9 g in AlSi10Mg), valid solid: True.
-- **FT-1:** does not fit full size; best is 0.0648x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section).
-  - T3 (112 x 51 mm, 11 mm tall): largest scale 0.0648 (up axis y, height 169.76 mm)
-  - D40 (39.8 mm, 15 mm tall): largest scale 0.0431 (up axis z, height 170.0 mm)
-  - D25 (24.8 mm, 15 mm tall): largest scale 0.025 (up axis z, height 170.0 mm)
+- Bounding box 820.0 × 170.0 × 169.9 mm, volume 7010.5 cm³ (54682.3 g in 17-4PH by handbook density; 18718.2 g in AlSi10Mg), valid solid: True.
+- **FT-1:** does not fit full size; best is 0.0647x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section).
+  - T3 (112 x 51 mm, 11 mm tall): largest scale 0.0647 (up axis z, height 169.9 mm)
+  - D40 (39.8 mm, 15 mm tall): largest scale 0.0431 (up axis z, height 169.9 mm)
+  - D25 (24.8 mm, 15 mm tall): largest scale 0.025 (up axis z, height 169.9 mm)
 - Fine features: none flagged
 - Full-size section that fits: the half section shows the piston and bore; a 39 mm ring-sector coupon of rod with the 1.5 mm layer is the useful FT-1 piece
 

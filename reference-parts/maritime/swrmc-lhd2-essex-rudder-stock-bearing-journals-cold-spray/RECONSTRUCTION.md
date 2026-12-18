@@ -57,11 +57,11 @@ Nothing about the shape is published. A typical large rudder stock stands in: a 
 
 ## Model and FT-1
 
-- Bounding box 6000.0 × 800.0 × 800.0 mm, volume 1149280.2 cm³ (9021849.3 g in AISI 4340 by handbook density; 3068578.0 g in AlSi10Mg), valid solid: True.
+- Bounding box 6000.0 × 799.7 × 799.4 mm, volume 1149106.9 cm³ (9020488.9 g in AISI 4340 by handbook density; 3068115.3 g in AlSi10Mg), valid solid: True.
 - **FT-1:** does not fit full size; best is 0.0138x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section).
-  - T3 (112 x 51 mm, 11 mm tall): largest scale 0.0138 (up axis y, height 800.0 mm)
-  - D40 (39.8 mm, 15 mm tall): largest scale 0.0059 (up axis z, height 800.0 mm)
-  - D25 (24.8 mm, 15 mm tall): largest scale 0.0034 (up axis z, height 800.0 mm)
+  - T3 (112 x 51 mm, 11 mm tall): largest scale 0.0138 (up axis z, height 799.39 mm)
+  - D40 (39.8 mm, 15 mm tall): largest scale 0.0059 (up axis y, height 799.7 mm)
+  - D25 (24.8 mm, 15 mm tall): largest scale 0.0034 (up axis y, height 799.7 mm)
 - Fine features: none flagged
 - Full-size section that fits: the 500 mm shaft is far too big for FT-1; the interface of interest is a thin layer on a steel substrate, so a 39 mm sector coupon of 3 mm sprayed layer on a steel plate is the useful print piece
 

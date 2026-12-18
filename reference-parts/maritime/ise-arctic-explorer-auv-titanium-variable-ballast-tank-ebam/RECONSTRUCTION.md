@@ -56,7 +56,7 @@ A revolved shell: a machined lower body with a shallow domed bottom, a band at t
 
 ## Model and FT-1
 
-- Bounding box 406.0 × 404.9 × 380.0 mm, volume 7084.1 cm³ (31382.5 g in Ti-6Al-4V by handbook density; 18914.5 g in AlSi10Mg), valid solid: True.
+- Bounding box 405.9 × 406.0 × 380.0 mm, volume 7082.5 cm³ (31375.7 g in Ti-6Al-4V by handbook density; 18910.4 g in AlSi10Mg), valid solid: True.
 - **FT-1:** does not fit full size; best is 0.0395x on D40 (39.8 mm, 15 mm tall) (or print a full-size section).
   - T3 (112 x 51 mm, 11 mm tall): largest scale 0.0289 (up axis z, height 380.0 mm)
   - D40 (39.8 mm, 15 mm tall): largest scale 0.0395 (up axis z, height 380.0 mm)

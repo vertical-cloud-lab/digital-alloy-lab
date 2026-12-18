@@ -2,7 +2,7 @@ slug: ineos-britannia-t6-ti64-mainsheet-sheave-end
 part: 'Mainsheet sheave end, INEOS Britannia T6 test boat: Ti-6Al-4V ELI by LPBF (typical sheave end sized to the
   stated 1.9 kg)'
 catalog_id: ineos-britannia-t6-ti64-mainsheet-sheave-end
-generated_utc: '2026-12-18T08:04:11Z'
+generated_utc: '2026-12-18T09:22:38Z'
 fidelity:
   grade: D
   reason: S1 gives the part's mass (1.9 kg) and the powder and energy used, but no dimension, drawing or identified
@@ -105,12 +105,12 @@ model:
   bbox_mm:
   - 100.0
   - 80.0
-  - 232.0
-  volume_mm3: 435472.8
+  - 231.974
+  volume_mm3: 435455.8
   valid_solid: true
   mass_g_in_original_material: 1929.1
   mass_g_in_AlSi10Mg: 1162.7
-  stl_triangles: 2606
+  stl_triangles: 2906
 ft1:
   beds:
     T3 (112 x 51 mm, 11 mm tall):
@@ -119,19 +119,19 @@ ft1:
       turn_deg: 0.0
       footprint_mm:
       - 100.0
-      - 232.0
+      - 231.97
       height_mm: 80.0
       fits_full_size: false
     D40 (39.8 mm, 15 mm tall):
       scale: 0.1499
       up_axis: y
-      footprint_dia_mm: 238.89
+      footprint_dia_mm: 238.88
       height_mm: 80.0
       fits_full_size: false
     D25 (24.8 mm, 15 mm tall):
       scale: 0.0871
       up_axis: y
-      footprint_dia_mm: 238.89
+      footprint_dia_mm: 238.88
       height_mm: 80.0
       fits_full_size: false
   margin_mm: 2.0

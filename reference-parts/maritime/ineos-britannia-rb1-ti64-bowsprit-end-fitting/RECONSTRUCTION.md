@@ -47,11 +47,11 @@ Only the name and purpose are published. A socket over the spar's tip tapers to 
 
 ## Model and FT-1
 
-- Bounding box 200.0 × 64.0 × 64.0 mm, volume 234.8 cm³ (1040.0 g in Ti-6Al-4V by handbook density; 626.8 g in AlSi10Mg), valid solid: True.
+- Bounding box 200.0 × 64.0 × 64.0 mm, volume 234.7 cm³ (1039.7 g in Ti-6Al-4V by handbook density; 626.6 g in AlSi10Mg), valid solid: True.
 - **FT-1:** does not fit full size; best is 0.174x on D40 (39.8 mm, 15 mm tall) (or print a full-size section).
-  - T3 (112 x 51 mm, 11 mm tall): largest scale 0.172 (up axis y, height 63.96 mm)
-  - D40 (39.8 mm, 15 mm tall): largest scale 0.174 (up axis y, height 63.96 mm)
-  - D25 (24.8 mm, 15 mm tall): largest scale 0.101 (up axis y, height 63.96 mm)
+  - T3 (112 x 51 mm, 11 mm tall): largest scale 0.172 (up axis y, height 64.0 mm)
+  - D40 (39.8 mm, 15 mm tall): largest scale 0.174 (up axis y, height 64.0 mm)
+  - D25 (24.8 mm, 15 mm tall): largest scale 0.101 (up axis y, height 64.0 mm)
 - Fine features: none flagged
 - Full-size section that fits: none cut: a guessed shape (grade D); the tack lug (44 mm wide, 16 mm thick) as an 11 mm slab with the pin hole would fit T3 at full size
 

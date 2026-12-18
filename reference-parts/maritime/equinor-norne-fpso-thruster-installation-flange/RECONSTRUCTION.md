@@ -60,7 +60,7 @@ Grade C. S1 gives about 3 m diameter and about 3 t. S3's lead photo (1200 x 683 
 
 ## Model and FT-1
 
-- Bounding box 2999.7 × 3152.2 × 443.3 mm, volume 382181.4 cm³ (3000124.3 g in HSLA steel by handbook density; 1020424.4 g in AlSi10Mg), valid solid: True.
+- Bounding box 3000.0 × 3151.7 × 443.3 mm, volume 382151.1 cm³ (2999886.1 g in HSLA steel by handbook density; 1020343.4 g in AlSi10Mg), valid solid: True.
 - **FT-1:** does not fit full size; best is 0.0157x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section).
   - T3 (112 x 51 mm, 11 mm tall): largest scale 0.0157 (up axis z, height 443.3 mm)
   - D40 (39.8 mm, 15 mm tall): largest scale 0.011 (up axis z, height 443.3 mm)

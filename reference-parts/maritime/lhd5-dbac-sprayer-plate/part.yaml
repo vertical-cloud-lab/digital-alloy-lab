@@ -2,7 +2,7 @@ slug: lhd5-dbac-sprayer-plate
 part: 'Sprayer plate for a de-ballast air compressor, USS Bataan (LHD 5): stainless steel, laser wire DED and machined
   aboard'
 catalog_id: lhd5-dbac-sprayer-plate
-generated_utc: '2026-12-17T22:24:10Z'
+generated_utc: '2026-12-18T09:22:36Z'
 fidelity:
   grade: C
   reason: outline from the CAD model on screen and size from the replica held in two hands, both in APL's photos
@@ -143,11 +143,11 @@ model:
   - 155.0
   - 75.0
   - 28.0
-  volume_mm3: 105737.0
+  volume_mm3: 105739.5
   valid_solid: true
   mass_g_in_original_material: 840.6
   mass_g_in_AlSi10Mg: 282.3
-  stl_triangles: 4306
+  stl_triangles: 4302
 ft1:
   beds:
     T3 (112 x 51 mm, 11 mm tall):

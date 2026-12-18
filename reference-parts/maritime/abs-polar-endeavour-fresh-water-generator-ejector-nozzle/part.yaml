@@ -2,7 +2,7 @@ slug: abs-polar-endeavour-fresh-water-generator-ejector-nozzle
 part: Printed nozzle for the combined brine/air ejector of the fresh water generator, tanker Polar Endeavour (3D
   Metalforge, Sembcorp Marine, ABS)
 catalog_id: abs-polar-endeavour-fresh-water-generator-ejector-nozzle
-generated_utc: '2026-12-17T22:31:27Z'
+generated_utc: '2026-12-18T09:19:54Z'
 fidelity:
   grade: D
   reason: S3's photo fixes the outside form and proportions (spigot, chamfered hex, collar, male thread), but nothing
@@ -113,14 +113,14 @@ still_guessed:
 - alloy and process
 model:
   bbox_mm:
-  - 57.0
-  - 57.0
+  - 56.985
+  - 56.993
   - 60.0
-  volume_mm3: 59425.4
+  volume_mm3: 59418.7
   valid_solid: true
   mass_g_in_original_material: 472.4
-  mass_g_in_AlSi10Mg: 158.7
-  stl_triangles: 2616
+  mass_g_in_AlSi10Mg: 158.6
+  stl_triangles: 3486
 ft1:
   beds:
     T3 (112 x 51 mm, 11 mm tall):
@@ -128,21 +128,21 @@ ft1:
       up_axis: x
       turn_deg: 0.0
       footprint_mm:
-      - 57.0
+      - 56.99
       - 60.0
-      height_mm: 57.0
+      height_mm: 56.99
       fits_full_size: false
     D40 (39.8 mm, 15 mm tall):
       scale: 0.2632
       up_axis: x
       footprint_dia_mm: 74.4
-      height_mm: 57.0
+      height_mm: 56.99
       fits_full_size: false
     D25 (24.8 mm, 15 mm tall):
       scale: 0.2632
       up_axis: x
       footprint_dia_mm: 74.4
-      height_mm: 57.0
+      height_mm: 56.99
       fits_full_size: false
   margin_mm: 2.0
   fits_full_size_on: []

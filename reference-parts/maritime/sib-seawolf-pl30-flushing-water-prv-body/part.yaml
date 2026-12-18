@@ -1,7 +1,7 @@
 slug: sib-seawolf-pl30-flushing-water-prv-body
 part: PL-30 flushing-water pressure-reducing valve body (CuNi PBF-LB), Seawolf-class submarine
 catalog_id: sib-seawolf-pl30-flushing-water-prv-body
-generated_utc: '2026-12-17T22:26:06Z'
+generated_utc: '2026-12-18T09:23:58Z'
 fidelity:
   grade: C
   reason: the body's outline, the port heights and the gooseneck inlet are scaled from VACCO's photo (S1) with a
@@ -150,13 +150,13 @@ still_guessed:
 model:
   bbox_mm:
   - 128.0
-  - 75.976
+  - 75.988
   - 128.999
-  volume_mm3: 363479.8
+  volume_mm3: 363464.2
   valid_solid: true
-  mass_g_in_original_material: 3249.5
-  mass_g_in_AlSi10Mg: 970.5
-  stl_triangles: 7366
+  mass_g_in_original_material: 3249.4
+  mass_g_in_AlSi10Mg: 970.4
+  stl_triangles: 7794
 ft1:
   beds:
     T3 (112 x 51 mm, 11 mm tall):
@@ -166,19 +166,19 @@ ft1:
       footprint_mm:
       - 128.0
       - 129.0
-      height_mm: 75.98
+      height_mm: 75.99
       fits_full_size: false
     D40 (39.8 mm, 15 mm tall):
       scale: 0.1974
       up_axis: y
       footprint_dia_mm: 169.53
-      height_mm: 75.98
+      height_mm: 75.99
       fits_full_size: false
     D25 (24.8 mm, 15 mm tall):
       scale: 0.1227
       up_axis: y
       footprint_dia_mm: 169.53
-      height_mm: 75.98
+      height_mm: 75.99
       fits_full_size: false
   margin_mm: 2.0
   fits_full_size_on: []

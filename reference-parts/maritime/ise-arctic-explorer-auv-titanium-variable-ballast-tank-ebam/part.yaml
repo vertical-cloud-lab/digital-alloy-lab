@@ -1,7 +1,7 @@
 slug: ise-arctic-explorer-auv-titanium-variable-ballast-tank-ebam
 part: Titanium variable ballast tank for ISE's Arctic Explorer AUV, made by EBAM (Sciaky)
 catalog_id: ise-arctic-explorer-auv-titanium-variable-ballast-tank-ebam
-generated_utc: '2026-12-18T06:56:22Z'
+generated_utc: '2026-12-18T09:22:42Z'
 fidelity:
   grade: D
   reason: Sciaky's photo (S1) shows the form, but no dimension of the tank is published; the size is set from the
@@ -97,14 +97,14 @@ still_guessed:
 - the ports
 model:
   bbox_mm:
-  - 406.0
-  - 404.865
+  - 405.932
+  - 405.966
   - 380.0
-  volume_mm3: 7084086.2
+  volume_mm3: 7082549.7
   valid_solid: true
-  mass_g_in_original_material: 31382.5
-  mass_g_in_AlSi10Mg: 18914.5
-  stl_triangles: 1936
+  mass_g_in_original_material: 31375.7
+  mass_g_in_AlSi10Mg: 18910.4
+  stl_triangles: 6188
 ft1:
   beds:
     T3 (112 x 51 mm, 11 mm tall):
@@ -112,8 +112,8 @@ ft1:
       up_axis: z
       turn_deg: 0.0
       footprint_mm:
-      - 406.0
-      - 404.86
+      - 405.93
+      - 405.97
       height_mm: 380.0
       fits_full_size: false
     D40 (39.8 mm, 15 mm tall):

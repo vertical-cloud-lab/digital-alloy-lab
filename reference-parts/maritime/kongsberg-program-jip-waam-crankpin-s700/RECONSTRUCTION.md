@@ -49,11 +49,11 @@ Plain CadQuery: a 50 mm pin, 110 mm long, with an 80 mm head flange (16 mm), a 4
 
 ## Model and FT-1
 
-- Bounding box 80.0 × 80.0 × 154.0 mm, volume 322.3 cm³ (2530.0 g in HSLA steel by handbook density; 860.5 g in AlSi10Mg), valid solid: True.
+- Bounding box 80.0 × 80.0 × 154.0 mm, volume 322.3 cm³ (2529.7 g in HSLA steel by handbook density; 860.4 g in AlSi10Mg), valid solid: True.
 - **FT-1:** does not fit full size; best is 0.188x on D40 (39.8 mm, 15 mm tall) (or print a full-size section).
-  - T3 (112 x 51 mm, 11 mm tall): largest scale 0.138 (up axis x, height 79.95 mm)
-  - D40 (39.8 mm, 15 mm tall): largest scale 0.188 (up axis x, height 79.95 mm)
-  - D25 (24.8 mm, 15 mm tall): largest scale 0.126 (up axis y, height 79.98 mm)
+  - T3 (112 x 51 mm, 11 mm tall): largest scale 0.138 (up axis x, height 79.98 mm)
+  - D40 (39.8 mm, 15 mm tall): largest scale 0.188 (up axis x, height 79.98 mm)
+  - D25 (24.8 mm, 15 mm tall): largest scale 0.126 (up axis x, height 79.98 mm)
 - Fine features: none flagged
 - Full-size section that fits: a full-size 11 mm axial slice of the pin through its lube bore (about 50 x 154 mm; the head and half the pin, 110 x 50 mm) fits T3
 

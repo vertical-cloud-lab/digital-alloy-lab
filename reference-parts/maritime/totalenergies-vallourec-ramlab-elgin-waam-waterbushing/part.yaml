@@ -1,7 +1,7 @@
 slug: totalenergies-vallourec-ramlab-elgin-waam-waterbushing
 part: WAAM waterbushing for the HPHT EIG well, Elgin-Franklin field (Vallourec, RAMLAB, TotalEnergies)
 catalog_id: totalenergies-vallourec-ramlab-elgin-waam-waterbushing
-generated_utc: '2026-12-18T03:24:22Z'
+generated_utc: '2026-12-18T09:25:02Z'
 fidelity:
   grade: C
   reason: the outline (red lifting head with a through hole, neck, cone, body) is scaled from Vallourec's photo
@@ -103,7 +103,7 @@ dimensions:
     source: 'est.: blind bore from the foot (the inside is not visible); wall about 45 mm in the body'
     uncertainty: +-40 mm
   bore_depth:
-    value: 511.0
+    value: 510.0
     unit: mm
     source: 'S1 mass: depth solved so the steel solid weighs 220 kg'
     uncertainty: +-30 %
@@ -123,14 +123,14 @@ still_guessed:
 - the head's exact shape
 model:
   bbox_mm:
-  - 269.832
-  - 269.916
+  - 269.875
+  - 269.938
   - 1201.0
-  volume_mm3: 28013685.6
+  volume_mm3: 28034581.2
   valid_solid: true
-  mass_g_in_original_material: 219907.4
-  mass_g_in_AlSi10Mg: 74796.5
-  stl_triangles: 1316
+  mass_g_in_original_material: 220071.5
+  mass_g_in_AlSi10Mg: 74852.3
+  stl_triangles: 1710
 ft1:
   beds:
     T3 (112 x 51 mm, 11 mm tall):
@@ -138,21 +138,21 @@ ft1:
       up_axis: x
       turn_deg: 29.0
       footprint_mm:
-      - 761.06
-      - 1149.53
-      height_mm: 269.83
+      - 761.07
+      - 1149.54
+      height_mm: 269.88
       fits_full_size: false
     D40 (39.8 mm, 15 mm tall):
       scale: 0.0293
       up_axis: y
       footprint_dia_mm: 1220.08
-      height_mm: 269.92
+      height_mm: 269.94
       fits_full_size: false
     D25 (24.8 mm, 15 mm tall):
       scale: 0.017
       up_axis: y
       footprint_dia_mm: 1220.08
-      height_mm: 269.92
+      height_mm: 269.94
       fits_full_size: false
   margin_mm: 2.0
   fits_full_size_on: []

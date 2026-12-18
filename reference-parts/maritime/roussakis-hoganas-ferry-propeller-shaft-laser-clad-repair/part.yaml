@@ -2,7 +2,7 @@ slug: roussakis-hoganas-ferry-propeller-shaft-laser-clad-repair
 part: Propeller shaft of a large ferry, worn bearing and seal journal rebuilt by laser cladding (316L build-up,
   410L top layer), 3 m length around the clad zone
 catalog_id: roussakis-hoganas-ferry-propeller-shaft-laser-clad-repair
-generated_utc: '2026-12-17T22:58:02Z'
+generated_utc: '2026-12-18T09:24:45Z'
 fidelity:
   grade: B
   reason: S1 states the shaft's length and diameter, the damaged length, the layer build and the surplus, so the
@@ -84,43 +84,43 @@ still_guessed:
 model:
   bbox_mm:
   - 3000.0
-  - 654.0
-  - 652.171
-  volume_mm3: 909386877.1
+  - 653.503
+  - 653.752
+  volume_mm3: 909292657.2
   valid_solid: true
-  mass_g_in_original_material: 7138687.0
-  mass_g_in_AlSi10Mg: 2428063.0
-  stl_triangles: 840
+  mass_g_in_original_material: 7137947.4
+  mass_g_in_AlSi10Mg: 2427811.4
+  stl_triangles: 1080
 ft1:
   beds:
     T3 (112 x 51 mm, 11 mm tall):
-      scale: 0.0169
-      up_axis: z
+      scale: 0.0168
+      up_axis: y
       turn_deg: 0.0
       footprint_mm:
       - 3000.0
-      - 654.0
-      height_mm: 652.17
+      - 653.75
+      height_mm: 653.5
       fits_full_size: false
     D40 (39.8 mm, 15 mm tall):
       scale: 0.0117
-      up_axis: y
-      footprint_dia_mm: 3067.13
-      height_mm: 654.0
+      up_axis: z
+      footprint_dia_mm: 3067.41
+      height_mm: 653.75
       fits_full_size: false
     D25 (24.8 mm, 15 mm tall):
       scale: 0.0068
-      up_axis: y
-      footprint_dia_mm: 3067.13
-      height_mm: 654.0
+      up_axis: z
+      footprint_dia_mm: 3067.41
+      height_mm: 653.75
       fits_full_size: false
   margin_mm: 2.0
   fits_full_size_on: []
   best_bed: T3 (112 x 51 mm, 11 mm tall)
-  best_scale: 0.0169
+  best_scale: 0.0168
   fine_features:
   - none flagged
-  verdict: does not fit full size; best is 0.0169x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section)
+  verdict: does not fit full size; best is 0.0168x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section)
 files:
   step: roussakis-hoganas-ferry-propeller-shaft-laser-clad-repair.step
   stl: roussakis-hoganas-ferry-propeller-shaft-laser-clad-repair.stl

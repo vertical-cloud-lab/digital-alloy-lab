@@ -1,7 +1,7 @@
 slug: aml3d-keppel-panama-chock-150t
 part: Keppel / AML3D deck-mounted Panama chock, SWL 150 t (WAAM ER70S-6 steel, DNV verified)
 catalog_id: aml3d-keppel-panama-chock-150t
-generated_utc: '2026-12-17T22:24:55Z'
+generated_utc: '2026-12-18T09:20:09Z'
 fidelity:
   grade: C
   reason: shape and proportions from DNV's two photos of the printed chock (S1); absolute size set so the solid
@@ -86,12 +86,12 @@ model:
   bbox_mm:
   - 1110.7
   - 421.3
-  - 765.957
-  volume_mm3: 184727793.2
+  - 765.965
+  volume_mm3: 184724190.0
   valid_solid: true
-  mass_g_in_original_material: 1450113.2
-  mass_g_in_AlSi10Mg: 493223.2
-  stl_triangles: 4480
+  mass_g_in_original_material: 1450084.9
+  mass_g_in_AlSi10Mg: 493213.6
+  stl_triangles: 8664
 ft1:
   beds:
     T3 (112 x 51 mm, 11 mm tall):
@@ -100,20 +100,20 @@ ft1:
       turn_deg: 0.0
       footprint_mm:
       - 1110.7
-      - 765.96
+      - 765.97
       height_mm: 421.3
       fits_full_size: false
     D40 (39.8 mm, 15 mm tall):
       scale: 0.0293
       up_axis: y
-      footprint_dia_mm: 1223.74
+      footprint_dia_mm: 1223.75
       height_mm: 421.3
       fits_full_size: false
     D25 (24.8 mm, 15 mm tall):
       scale: 0.0175
       up_axis: z
       footprint_dia_mm: 1187.92
-      height_mm: 765.96
+      height_mm: 765.97
       fits_full_size: false
   margin_mm: 2.0
   fits_full_size_on: []

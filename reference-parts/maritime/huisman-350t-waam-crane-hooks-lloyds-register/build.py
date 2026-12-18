@@ -7,7 +7,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / "_lib"))
 import cadquery as cq  # noqa: E402
-from refpart import Dim, Part, Source, finish  # noqa: E402
+from refpart import Dim, Part, Source, finish, volume_mm3  # noqa: E402
 
 S = [
     Source("S1", "Hooked on additive manufacturing", "Lloyd's Register", "2021-09-18",
@@ -66,7 +66,7 @@ def hook(t, fillet=False):  # OCC segfaults filleting this spline outline: edges
     return s
 
 
-A = hook(100.0, fillet=False).val().Volume() / 100.0  # profile area (mm2) net of holes
+A = volume_mm3(hook(100.0, fillet=False)) / 100.0  # profile area (mm2) net of holes
 t = round(v("mass") / RHO / A, 0)
 d["t"].value = t
 SHAPE = hook(t)

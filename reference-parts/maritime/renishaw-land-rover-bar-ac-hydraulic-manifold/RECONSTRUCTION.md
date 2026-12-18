@@ -50,7 +50,7 @@ Plain CadQuery: four X galleries (34 mm OD, 24 mm bore), four Y galleries, a fil
 
 ## Model and FT-1
 
-- Bounding box 400.0 × 163.9 × 97.0 mm, volume 1583.8 cm³ (12591.6 g in 316L by handbook density; 4228.9 g in AlSi10Mg), valid solid: True.
+- Bounding box 400.0 × 163.9 × 97.0 mm, volume 1583.8 cm³ (12591.2 g in 316L by handbook density; 4228.7 g in AlSi10Mg), valid solid: True.
 - **FT-1:** does not fit full size; best is 0.113x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section).
   - T3 (112 x 51 mm, 11 mm tall): largest scale 0.113 (up axis z, height 96.99 mm)
   - D40 (39.8 mm, 15 mm tall): largest scale 0.088 (up axis y, height 163.95 mm)

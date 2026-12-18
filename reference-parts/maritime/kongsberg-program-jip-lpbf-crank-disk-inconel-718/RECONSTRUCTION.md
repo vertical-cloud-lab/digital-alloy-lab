@@ -54,7 +54,7 @@ Plain CadQuery, laid out from S1's photo of the machined disk: a 180 mm disk 30 
 
 ## Model and FT-1
 
-- Bounding box 179.9 × 179.9 × 57.0 mm, volume 714.3 cm³ (5850.3 g in IN718 by handbook density; 1907.2 g in AlSi10Mg), valid solid: True.
+- Bounding box 180.0 × 180.0 × 57.0 mm, volume 714.2 cm³ (5849.7 g in IN718 by handbook density; 1907.0 g in AlSi10Mg), valid solid: True.
 - **FT-1:** does not fit full size; best is 0.199x on D40 (39.8 mm, 15 mm tall) (or print a full-size section).
   - T3 (112 x 51 mm, 11 mm tall): largest scale 0.193 (up axis z, height 57.0 mm)
   - D40 (39.8 mm, 15 mm tall): largest scale 0.199 (up axis z, height 57.0 mm)

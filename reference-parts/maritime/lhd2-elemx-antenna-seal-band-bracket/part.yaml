@@ -2,7 +2,7 @@ slug: lhd2-elemx-antenna-seal-band-bracket
 part: 'Antenna seal band bracket, USS Essex (LHD 2): 4008 aluminum on an ElemX (typical band saddle bracket, size
   est.)'
 catalog_id: lhd2-elemx-antenna-seal-band-bracket
-generated_utc: '2026-12-17T23:03:13Z'
+generated_utc: '2026-12-18T09:22:55Z'
 fidelity:
   grade: D
   reason: the Navy's list names the part only; no photo, size or function is given, and the shape is a guess from
@@ -80,7 +80,7 @@ model:
   - 70.0
   - 36.0
   - 22.0
-  volume_mm3: 23260.2
+  volume_mm3: 23259.9
   valid_solid: true
   mass_g_in_original_material: 62.1
   mass_g_in_AlSi10Mg: 62.1

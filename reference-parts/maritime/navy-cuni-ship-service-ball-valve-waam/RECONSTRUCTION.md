@@ -56,11 +56,11 @@ Nothing about the shape is published. A typical flanged two-end ball valve body 
 
 ## Model and FT-1
 
-- Bounding box 178.0 × 152.0 × 152.4 mm, volume 1284.4 cm³ (11482.3 g in CuNi 90/10 (C70600) by handbook density; 3429.3 g in AlSi10Mg), valid solid: True.
-- **FT-1:** does not fit full size; best is 0.0987x on D40 (39.8 mm, 15 mm tall) (or print a full-size section).
-  - T3 (112 x 51 mm, 11 mm tall): largest scale 0.0724 (up axis y, height 151.97 mm)
-  - D40 (39.8 mm, 15 mm tall): largest scale 0.0987 (up axis y, height 151.97 mm)
-  - D25 (24.8 mm, 15 mm tall): largest scale 0.0889 (up axis z, height 152.4 mm)
+- Bounding box 178.0 × 152.2 × 152.4 mm, volume 1284.3 cm³ (11481.4 g in CuNi 90/10 (C70600) by handbook density; 3429.0 g in AlSi10Mg), valid solid: True.
+- **FT-1:** does not fit full size; best is 0.0986x on D40 (39.8 mm, 15 mm tall) (or print a full-size section).
+  - T3 (112 x 51 mm, 11 mm tall): largest scale 0.0723 (up axis y, height 152.2 mm)
+  - D40 (39.8 mm, 15 mm tall): largest scale 0.0986 (up axis y, height 152.2 mm)
+  - D25 (24.8 mm, 15 mm tall): largest scale 0.0888 (up axis z, height 152.4 mm)
 - Fine features: none flagged
 - Full-size section that fits: the whole body (152 x 152 x 130 mm) does not fit T3; a full-size 100 x 45 mm half-section through the ball chamber wall, neck and one flange, 11 mm thick, fits T3
 

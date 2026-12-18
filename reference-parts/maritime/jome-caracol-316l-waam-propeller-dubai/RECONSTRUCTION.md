@@ -52,7 +52,7 @@ The propeller generator in `_lib/marine_shapes.py` lofts planar blade sections a
 
 ## Model and FT-1
 
-- Bounding box 207.0 × 640.2 × 630.3 mm, volume 3237.4 cm³ (25737.3 g in 316L by handbook density; 8643.8 g in AlSi10Mg), valid solid: True.
+- Bounding box 207.0 × 640.2 × 630.4 mm, volume 3232.8 cm³ (25700.5 g in 316L by handbook density; 8631.5 g in AlSi10Mg), valid solid: True.
 - **FT-1:** does not fit full size; best is 0.0531x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section).
   - T3 (112 x 51 mm, 11 mm tall): largest scale 0.0531 (up axis x, height 206.97 mm)
   - D40 (39.8 mm, 15 mm tall): largest scale 0.0489 (up axis x, height 206.97 mm)

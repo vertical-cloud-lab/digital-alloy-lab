@@ -60,11 +60,11 @@ Two HII photos (S1). Photo 2 shows the finished part held at chest height; with 
 
 ## Model and FT-1
 
-- Bounding box 118.4 × 122.0 × 193.2 mm, volume 190.2 cm³ (1700.5 g in CuNi 70/30 (C71500) by handbook density; 507.9 g in AlSi10Mg), valid solid: True.
+- Bounding box 118.5 × 122.0 × 193.2 mm, volume 190.2 cm³ (1700.1 g in CuNi 70/30 (C71500) by handbook density; 507.8 g in AlSi10Mg), valid solid: True.
 - **FT-1:** does not fit full size; best is 0.127x on D40 (39.8 mm, 15 mm tall) (or print a full-size section).
-  - T3 (112 x 51 mm, 11 mm tall): largest scale 0.0929 (up axis x, height 118.43 mm)
-  - D40 (39.8 mm, 15 mm tall): largest scale 0.127 (up axis x, height 118.43 mm)
-  - D25 (24.8 mm, 15 mm tall): largest scale 0.108 (up axis x, height 118.43 mm)
+  - T3 (112 x 51 mm, 11 mm tall): largest scale 0.0928 (up axis x, height 118.48 mm)
+  - D40 (39.8 mm, 15 mm tall): largest scale 0.127 (up axis x, height 118.48 mm)
+  - D25 (24.8 mm, 15 mm tall): largest scale 0.108 (up axis x, height 118.48 mm)
 - Fine features: none flagged
 - Full-size section that fits: the cup with its cross strainer and post, cut 11 mm below the mouth, fits the D40 plate only at 0.4x; at full size, a 108 x 47 x 11 mm slab through the lip and the funnel wall fits T3
 

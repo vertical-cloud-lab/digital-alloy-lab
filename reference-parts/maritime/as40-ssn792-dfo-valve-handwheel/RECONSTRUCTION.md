@@ -49,9 +49,9 @@ Nothing about the shape is published. A typical valve handwheel stands in: round
 
 ## Model and FT-1
 
-- Bounding box 149.9 × 150.0 × 30.0 mm, volume 112.9 cm³ (897.8 g in 316L by handbook density; 301.5 g in AlSi10Mg), valid solid: True.
-- **FT-1:** does not fit full size; best is 0.314x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section).
-  - T3 (112 x 51 mm, 11 mm tall): largest scale 0.314 (up axis z, height 30.0 mm)
+- Bounding box 150.0 × 149.9 × 30.0 mm, volume 112.9 cm³ (897.7 g in 316L by handbook density; 301.5 g in AlSi10Mg), valid solid: True.
+- **FT-1:** does not fit full size; best is 0.313x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section).
+  - T3 (112 x 51 mm, 11 mm tall): largest scale 0.313 (up axis z, height 30.0 mm)
   - D40 (39.8 mm, 15 mm tall): largest scale 0.239 (up axis z, height 30.0 mm)
   - D25 (24.8 mm, 15 mm tall): largest scale 0.139 (up axis z, height 30.0 mm)
 - Fine features: none flagged

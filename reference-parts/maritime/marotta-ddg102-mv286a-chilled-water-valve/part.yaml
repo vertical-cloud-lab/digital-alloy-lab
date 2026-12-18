@@ -1,7 +1,7 @@
 slug: marotta-ddg102-mv286a-chilled-water-valve
 part: Marotta MV286A chilled-water solenoid valve body (IN625 LPBF), USS Sampson (DDG 102)
 catalog_id: marotta-ddg102-mv286a-chilled-water-valve
-generated_utc: '2026-12-17T22:14:38Z'
+generated_utc: '2026-12-18T09:22:44Z'
 fidelity:
   grade: C
   reason: the body outline (through tube with union ends, rounded lower bowl, square upper block) is scaled from
@@ -157,11 +157,11 @@ model:
   - 125.0
   - 74.0
   - 83.0
-  volume_mm3: 335574.3
+  volume_mm3: 335564.1
   valid_solid: true
   mass_g_in_original_material: 2832.2
   mass_g_in_AlSi10Mg: 896.0
-  stl_triangles: 7158
+  stl_triangles: 8914
 ft1:
   beds:
     T3 (112 x 51 mm, 11 mm tall):
@@ -176,14 +176,14 @@ ft1:
     D40 (39.8 mm, 15 mm tall):
       scale: 0.2027
       up_axis: y
-      footprint_dia_mm: 132.51
+      footprint_dia_mm: 132.5
       height_mm: 74.0
       fits_full_size: false
     D25 (24.8 mm, 15 mm tall):
       scale: 0.157
-      up_axis: z
-      footprint_dia_mm: 132.51
-      height_mm: 83.0
+      up_axis: y
+      footprint_dia_mm: 132.5
+      height_mm: 74.0
       fits_full_size: false
   margin_mm: 2.0
   fits_full_size_on: []

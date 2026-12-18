@@ -44,11 +44,11 @@ No third-party image that is not public domain or openly licensed is committed; 
 
 ## Model and FT-1
 
-- Bounding box 292.0 × 239.7 × 300.0 mm, volume 4494.9 cm³ (36858.4 g in 316L/IN625 by handbook density; 12001.5 g in AlSi10Mg), valid solid: True.
-- **FT-1:** does not fit full size; best is 0.0626x on D40 (39.8 mm, 15 mm tall) (or print a full-size section).
-  - T3 (112 x 51 mm, 11 mm tall): largest scale 0.0459 (up axis y, height 239.66 mm)
-  - D40 (39.8 mm, 15 mm tall): largest scale 0.0626 (up axis y, height 239.66 mm)
-  - D25 (24.8 mm, 15 mm tall): largest scale 0.053 (up axis y, height 239.66 mm)
+- Bounding box 292.0 × 239.9 × 300.0 mm, volume 4494.1 cm³ (36851.4 g in 316L/IN625 by handbook density; 11999.2 g in AlSi10Mg), valid solid: True.
+- **FT-1:** does not fit full size; best is 0.0625x on D40 (39.8 mm, 15 mm tall) (or print a full-size section).
+  - T3 (112 x 51 mm, 11 mm tall): largest scale 0.0458 (up axis y, height 239.93 mm)
+  - D40 (39.8 mm, 15 mm tall): largest scale 0.0625 (up axis y, height 239.93 mm)
+  - D25 (24.8 mm, 15 mm tall): largest scale 0.053 (up axis y, height 239.93 mm)
 - Fine features: none flagged
 - Full-size section that fits: an 11 mm slice across the body wall and one flange (about 100 mm wide) on T3, to test the 316L/IN625 interface
 

@@ -2,7 +2,7 @@ slug: cmg-316l-waterjet-impeller-personal-boat
 part: Three-vane 316L waterjet pump impeller for a 2 m personal jet boat (CMG Technologies, bound-metal filament,
   sintered)
 catalog_id: cmg-316l-waterjet-impeller-personal-boat
-generated_utc: '2026-12-17T22:20:54Z'
+generated_utc: '2026-12-18T09:20:18Z'
 fidelity:
   grade: D
   reason: no dimension is published; the shape (three wrapped vanes, conical hub, front boss) is read from S1's
@@ -84,14 +84,14 @@ still_guessed:
 - bore and drive
 model:
   bbox_mm:
+  - 85.169
   - 85.168
-  - 85.165
   - 62.0
-  volume_mm3: 55519.8
+  volume_mm3: 55502.0
   valid_solid: true
-  mass_g_in_original_material: 441.4
+  mass_g_in_original_material: 441.2
   mass_g_in_AlSi10Mg: 148.2
-  stl_triangles: 2102
+  stl_triangles: 12982
 ft1:
   beds:
     T3 (112 x 51 mm, 11 mm tall):
@@ -100,7 +100,7 @@ ft1:
       turn_deg: 0.0
       footprint_mm:
       - 85.17
-      - 85.16
+      - 85.17
       height_mm: 62.0
       fits_full_size: false
     D40 (39.8 mm, 15 mm tall):

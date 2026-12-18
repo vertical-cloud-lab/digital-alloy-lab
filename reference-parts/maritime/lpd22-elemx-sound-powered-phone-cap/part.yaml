@@ -1,7 +1,7 @@
 slug: lpd22-elemx-sound-powered-phone-cap
 part: 'Sound-powered phone cap, USS San Diego (LPD 22): aluminum on an ElemX (scalloped round cap, size from a photo)'
 catalog_id: lpd22-elemx-sound-powered-phone-cap
-generated_utc: '2026-12-17T23:12:00Z'
+generated_utc: '2026-12-18T09:23:03Z'
 fidelity:
   grade: C
   reason: the outline and features are read from the sailor's photo (S2); the size is scaled from finger widths
@@ -85,11 +85,11 @@ model:
   - 50.072
   - 50.534
   - 10.0
-  volume_mm3: 8663.7
+  volume_mm3: 8663.4
   valid_solid: true
   mass_g_in_original_material: 23.1
   mass_g_in_AlSi10Mg: 23.1
-  stl_triangles: 2076
+  stl_triangles: 2080
 ft1:
   beds:
     T3 (112 x 51 mm, 11 mm tall):

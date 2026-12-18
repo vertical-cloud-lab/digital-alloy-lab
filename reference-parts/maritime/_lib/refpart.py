@@ -26,6 +26,46 @@ import numpy as np
 import yaml
 
 import cadquery as cq
+from cadquery.occ_impl.shapes import compound as _compound
+from OCP.BRepGProp import BRepGProp
+from OCP.BRepMesh import BRepMesh_IncrementalMesh
+from OCP.GProp import GProp_GProps
+
+
+def volume_mm3(shape) -> float:
+    """Volume of a fine triangulation: absolute chord tolerance of 1/5000 of the bounding-box diagonal (at least
+    0.005 mm), meshed on a copy so the shape's own mesh is untouched. Neither of OCC's exact integrations can be
+    trusted on the spline solids here (2026-12-18): Shape.Volume() (fixed Gauss order) came out 30 % low on the DEEP
+    blade section's lofted periodic splines and 2 % low on the 350 t hook's extruded spline outline, and the adaptive
+    BRepGProp.VolumeProperties_s(shape, props, eps) did not converge on the hook (209e6 to 222e6 mm3 for eps 1e-3 to
+    1e-9, against a mesh volume that stays at 194.37e6 mm3 from 0.4 mm down to 0.02 mm chords). The mesh volume
+    converged to 0.05 % on every part checked."""
+    s = shape.val() if isinstance(shape, cq.Workplane) else shape
+    bb = s.BoundingBox()
+    tol = max(0.005, math.dist((bb.xmin, bb.ymin, bb.zmin), (bb.xmax, bb.ymax, bb.zmax)) / 5000)
+    c = s.copy()
+    BRepMesh_IncrementalMesh(c.wrapped, tol, False, 0.05, True)
+    props = GProp_GProps()
+    BRepGProp.VolumeProperties_s(c.wrapped, props, False, False, True)  # all shells, all faces, from the triangulation
+    return float(props.Mass())
+
+
+def export_stl(shape, path, tol, angtol):
+    """STL with an absolute chord tolerance (mm). cq.exporters.export meshes with a tolerance relative to each face's
+    size, which drew large curved faces (propeller blades, hooks) as a few flat facets: up to 14 % of the volume was
+    missing (2026-12-18)."""
+    s = _compound(*shape) if isinstance(shape, cq.Workplane) else shape
+    s.exportStl(str(path), tol, angtol, False, relative=False)
+    # drop the zero-area triangles OCC leaves where faces meet at a point: they open an otherwise closed mesh (10 of the
+    # 16 maritime STLs that were not watertight on 2026-12-18 were closed by this alone)
+    import trimesh
+    m = trimesh.load(str(path), force="mesh")
+    keep = m.nondegenerate_faces()
+    if not keep.all():
+        m.update_faces(keep)
+        m.remove_unreferenced_vertices()
+        m.export(str(path))
+
 
 # --------------------------------------------------------------------------------------------------------------
 # FT-1's beds (desktop-lpbf/fast-track/README.md on claude/desktop-lpbf-fast-track, read 2026-12-13):
@@ -403,9 +443,9 @@ def finish(part: Part, shape: cq.Workplane, here: Path, tol=0.05, angtol=0.2, se
     step = here / f"{part.slug}.step"
     stl = here / f"{part.slug}.stl"
     cq.exporters.export(shape, str(step))
-    cq.exporters.export(shape, str(stl), tolerance=tol, angularTolerance=angtol)
+    export_stl(shape, stl, tol, angtol)
     solid = shape.val()
-    vol = float(solid.Volume())
+    vol = volume_mm3(solid)
     m = mesh_points(stl)
     # extents from the exported mesh: OCC's BoundingBox() can be several percent loose on curved surfaces
     _ext = m.bounds[1] - m.bounds[0]
@@ -419,7 +459,7 @@ def finish(part: Part, shape: cq.Workplane, here: Path, tol=0.05, angtol=0.2, se
         cut, plane = _section(shape, part.section_axis, getattr(part, "section_at", None))
         if cut is not None:
             cut_path = Path("/tmp") / f"{part.slug}-section.stl"
-            cq.exporters.export(cut, str(cut_path), tolerance=tol, angularTolerance=angtol)
+            export_stl(cut, cut_path, tol, angtol)
     dens = DENSITY.get(part.material)
     subtitle = (f"reconstruction, fidelity {part.grade} ({part.process}, {part.material}); "
                 f"{bb.xlen:.1f} x {bb.ylen:.1f} x {bb.zlen:.1f} mm; FT-1: {fit['verdict']}")

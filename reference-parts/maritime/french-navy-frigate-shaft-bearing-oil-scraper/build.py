@@ -11,7 +11,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / "_lib"))
 import cadquery as cq  # noqa: E402
-from refpart import Dim, Part, Source, finish  # noqa: E402
+from refpart import Dim, Part, Source, finish, volume_mm3  # noqa: E402
 
 S = [
     Source("S1", "French Navy oil scraper case study", "AddUp", "2023", "https://addupsolutions.com/applications/french-navy-scraper",
@@ -54,7 +54,7 @@ for s in (-1, 1):
     body = body.union(cq.Workplane("XY").box(v("wall"), D, H - ft + 1, centered=(True, True, False))
                       .translate((s * (bw / 2 - v("wall") / 2), 0, -H)))
 SHAPE = cq.Workplane("XY").add(body.val())
-VOL = SHAPE.val().Volume()
+VOL = volume_mm3(SHAPE)
 
 part = Part(
     slug="french-navy-frigate-shaft-bearing-oil-scraper", sources=S, dims=d,

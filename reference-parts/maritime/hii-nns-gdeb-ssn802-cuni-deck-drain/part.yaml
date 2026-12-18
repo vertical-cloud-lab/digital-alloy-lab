@@ -1,7 +1,7 @@
 slug: hii-nns-gdeb-ssn802-cuni-deck-drain
 part: Copper-nickel deck drain assembly, Virginia-class submarine Oklahoma (SSN 802), Newport News Shipbuilding
 catalog_id: hii-nns-gdeb-ssn802-cuni-deck-drain
-generated_utc: '2026-12-17T22:03:46Z'
+generated_utc: '2026-12-18T09:21:27Z'
 fidelity:
   grade: C
   reason: overall height and widths scaled from HII's photo of the finished part held at chest height (head-height
@@ -127,41 +127,41 @@ still_guessed:
 - how the drain mounts in the deck
 model:
   bbox_mm:
-  - 118.429
-  - 121.962
+  - 118.477
+  - 121.987
   - 193.203
-  volume_mm3: 190212.4
+  volume_mm3: 190169.9
   valid_solid: true
-  mass_g_in_original_material: 1700.5
-  mass_g_in_AlSi10Mg: 507.9
-  stl_triangles: 2928
+  mass_g_in_original_material: 1700.1
+  mass_g_in_AlSi10Mg: 507.8
+  stl_triangles: 5060
 ft1:
   beds:
     T3 (112 x 51 mm, 11 mm tall):
-      scale: 0.0929
+      scale: 0.0928
       up_axis: x
       turn_deg: 0.0
       footprint_mm:
-      - 121.96
+      - 121.99
       - 193.2
-      height_mm: 118.43
+      height_mm: 118.48
       fits_full_size: false
     D40 (39.8 mm, 15 mm tall):
-      scale: 0.1267
+      scale: 0.1266
       up_axis: x
       footprint_dia_mm: 193.2
-      height_mm: 118.43
+      height_mm: 118.48
       fits_full_size: false
     D25 (24.8 mm, 15 mm tall):
       scale: 0.1077
       up_axis: x
       footprint_dia_mm: 193.2
-      height_mm: 118.43
+      height_mm: 118.48
       fits_full_size: false
   margin_mm: 2.0
   fits_full_size_on: []
   best_bed: D40 (39.8 mm, 15 mm tall)
-  best_scale: 0.1267
+  best_scale: 0.1266
   fine_features:
   - none flagged
   verdict: does not fit full size; best is 0.127x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)

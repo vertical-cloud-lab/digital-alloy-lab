@@ -1,7 +1,7 @@
 slug: wilhelmsen-kawasaki-diesel-engine-spring-base
 part: Spring base for Kawasaki diesel engines (Wilhelmsen printed spare, Ti-6Al-4V)
 catalog_id: wilhelmsen-kawasaki-diesel-engine-spring-base
-generated_utc: '2026-12-18T03:16:21Z'
+generated_utc: '2026-12-18T09:25:12Z'
 fidelity:
   grade: C
   reason: 'size stated on the slide (S1: 65 x 35 mm, Ti64, LPBF); the form (flanged bushing with a slotted tube,
@@ -88,9 +88,9 @@ model:
   - 35.0
   - 34.989
   - 65.0
-  volume_mm3: 15994.3
+  volume_mm3: 15992.5
   valid_solid: true
-  mass_g_in_original_material: 70.9
+  mass_g_in_original_material: 70.8
   mass_g_in_AlSi10Mg: 42.7
   stl_triangles: 18922
 ft1:

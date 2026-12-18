@@ -49,11 +49,11 @@ Only the purpose is published. A hollow ball with internal cross ribs carries a 
 
 ## Model and FT-1
 
-- Bounding box 89.9 × 89.8 × 143.1 mm, volume 261.7 cm³ (1159.3 g in Ti-6Al-4V by handbook density; 698.7 g in AlSi10Mg), valid solid: True.
+- Bounding box 90.0 × 90.0 × 143.1 mm, volume 261.6 cm³ (1158.9 g in Ti-6Al-4V by handbook density; 698.5 g in AlSi10Mg), valid solid: True.
 - **FT-1:** does not fit full size; best is 0.167x on D40 (39.8 mm, 15 mm tall) (or print a full-size section).
-  - T3 (112 x 51 mm, 11 mm tall): largest scale 0.122 (up axis y, height 89.76 mm)
-  - D40 (39.8 mm, 15 mm tall): largest scale 0.167 (up axis y, height 89.76 mm)
-  - D25 (24.8 mm, 15 mm tall): largest scale 0.141 (up axis y, height 89.76 mm)
+  - T3 (112 x 51 mm, 11 mm tall): largest scale 0.122 (up axis x, height 89.98 mm)
+  - D40 (39.8 mm, 15 mm tall): largest scale 0.167 (up axis x, height 89.98 mm)
+  - D25 (24.8 mm, 15 mm tall): largest scale 0.141 (up axis y, height 89.99 mm)
 - Fine features: none flagged
 - Full-size section that fits: none cut: a guessed shape (grade D); an 11 mm slab through the hollow ball's center (shell and ribs) would fit T3 at about 0.5x
 

@@ -48,7 +48,7 @@ A revolved ring with an outward lip at the top. In S1's photo 1 the ring spans a
 
 ## Model and FT-1
 
-- Bounding box 509.7 × 509.8 × 90.0 mm, volume 5325.0 cm³ (42333.7 g in 316L by handbook density; 14217.7 g in AlSi10Mg), valid solid: True.
+- Bounding box 509.9 × 510.0 × 90.0 mm, volume 5324.4 cm³ (42329.4 g in 316L by handbook density; 14216.3 g in AlSi10Mg), valid solid: True.
 - **FT-1:** does not fit full size; best is 0.0922x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section).
   - T3 (112 x 51 mm, 11 mm tall): largest scale 0.0922 (up axis z, height 90.0 mm)
   - D40 (39.8 mm, 15 mm tall): largest scale 0.0702 (up axis z, height 90.0 mm)

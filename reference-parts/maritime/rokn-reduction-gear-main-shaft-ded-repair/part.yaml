@@ -1,7 +1,7 @@
 slug: rokn-reduction-gear-main-shaft-ded-repair
 part: Reduction gear main shaft of a ROK Navy surface ship, repaired by laser powder DED (KITECH)
 catalog_id: rokn-reduction-gear-main-shaft-ded-repair
-generated_utc: '2026-12-18T03:27:07Z'
+generated_utc: '2026-12-18T09:28:30Z'
 fidelity:
   grade: D
   reason: only the 1.8 m length is stated (S1); one end's steps are read from the photo in proportion, with an estimated
@@ -121,10 +121,10 @@ model:
   - 1800.0
   - 166.948
   - 166.896
-  volume_mm3: 24464657.0
+  volume_mm3: 24462130.7
   valid_solid: true
-  mass_g_in_original_material: 192047.6
-  mass_g_in_AlSi10Mg: 65320.6
+  mass_g_in_original_material: 192027.7
+  mass_g_in_AlSi10Mg: 65313.9
   stl_triangles: 3072
 ft1:
   beds:

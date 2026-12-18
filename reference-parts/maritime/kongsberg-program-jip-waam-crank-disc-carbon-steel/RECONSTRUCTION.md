@@ -53,7 +53,7 @@ Plain CadQuery: a 300 mm disc, 55 mm thick, with a 180 mm boss, eight M20 holes 
 
 ## Model and FT-1
 
-- Bounding box 299.8 × 299.9 × 67.0 mm, volume 4004.0 cm³ (31431.2 g in Low-carbon steel by handbook density; 10690.6 g in AlSi10Mg), valid solid: True.
+- Bounding box 300.0 × 300.0 × 67.0 mm, volume 4003.6 cm³ (31428.0 g in Low-carbon steel by handbook density; 10689.5 g in AlSi10Mg), valid solid: True.
 - **FT-1:** does not fit full size; best is 0.157x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section).
   - T3 (112 x 51 mm, 11 mm tall): largest scale 0.157 (up axis z, height 67.0 mm)
   - D40 (39.8 mm, 15 mm tall): largest scale 0.119 (up axis z, height 67.0 mm)

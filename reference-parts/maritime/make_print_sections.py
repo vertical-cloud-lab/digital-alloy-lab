@@ -17,10 +17,15 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE / "_lib"))
 import cadquery as cq  # noqa: E402
-from refpart import _vtk_render, ft1_fit  # noqa: E402
+from refpart import _vtk_render, export_stl, ft1_fit, volume_mm3  # noqa: E402
 
 # name, kind ("whole" | "box" | "cyl"), params (model mm), scale, what it tests
 SECTIONS = {
+    "man-es-dtu-am-marine-engine-fuel-injection-nozzle": [
+        ("tip-curved-holes-22x14.5", "box", dict(x0=-16, x1=16, y0=-16, y1=16, z0=47.5, z1=62.5), 1.0,
+         "the tip at full size (22 mm across, 14.5 mm tall) with the sac and five curved 0.9 mm spray holes: whether FT-1 "
+         "keeps curved sub-millimeter channels open and lets their powder out, the feature the printed design changed"),
+    ],
     "marotta-ddg102-mv286a-chilled-water-valve": [
         ("flow-axis-slab-108x47", "box", dict(x0=-54, x1=54, y0=-5.5, y1=5.5, z0=-25, z1=22), 1.0,
          "an 11 mm slab through the flow axis at full size: both bores, the seat tube and partition, and the bowl and "
@@ -216,7 +221,7 @@ def main(slugs):
             cq.exporters.export(piece, str(step))
             bb = piece.val().BoundingBox()
             tol = max(0.01, max(bb.xlen, bb.ylen, bb.zlen) / 4000)
-            cq.exporters.export(piece, str(stl), tolerance=tol, angularTolerance=0.15)
+            export_stl(piece, stl, tol, 0.15)
             m = trimesh.load(stl, force="mesh")
             if not m.is_watertight:  # fillets meeting at a point can leave zero-area triangles; drop them
                 m.merge_vertices()
@@ -239,7 +244,7 @@ def main(slugs):
             fig.savefig(png, facecolor="white")
             plt.close(fig)
             rec = {"slug": slug, "piece": name, "scale": scale, "tests": what, "extent_mm": ext,
-                   "volume_mm3": round(float(piece.val().Volume()), 1), "watertight": bool(m.is_watertight),
+                   "volume_mm3": round(volume_mm3(piece), 1), "watertight": bool(m.is_watertight),
                    "ft1_verdict": fit["verdict"], "ft1_best_bed": fit["best_bed"],
                    "fits_full_size_on": fit["fits_full_size_on"], "fine_features": fit["fine_features"],
                    "cut": {"kind": kind, **p}}

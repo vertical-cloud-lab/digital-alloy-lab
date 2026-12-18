@@ -10,7 +10,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / "_lib"))
 import cadquery as cq  # noqa: E402
-from refpart import Dim, Part, Source, finish  # noqa: E402
+from refpart import Dim, Part, Source, finish, volume_mm3  # noqa: E402
 
 S = [
     Source("S1", "3D printing and metal additive manufacturing (AM)", "Equinor", "n.d. (read 2026-12)",
@@ -93,7 +93,7 @@ def build(t):
               .circle(v("hole_d") / 2).extrude(t + 2))
     return s
 # solve t so the solid weighs 3 t: the volume is linear in t, so one secant step from two builds is exact
-v1, v2 = build(100.0).val().Volume(), build(200.0).val().Volume()
+v1, v2 = volume_mm3(build(100.0)), volume_mm3(build(200.0))
 t = round(100.0 + (v("mass") / RHO - v1) / (v2 - v1) * 100.0, 1)
 d["t"].value = t
 s = build(t)

@@ -2,7 +2,7 @@ slug: aml3d-sib-nab-obsolete-replacement-components
 part: 'Nickel-aluminum-bronze replacement component for an obsolete submarine part (one of five, AML3D WAM): typical
   NPS 3 flanged tee'
 catalog_id: aml3d-sib-nab-obsolete-replacement-components
-generated_utc: '2026-12-17T23:05:40Z'
+generated_utc: '2026-12-18T09:20:08Z'
 fidelity:
   grade: D
   reason: S1 and S2 give the alloy, process, count and 'non-safety-critical' only; the model is a typical flanged
@@ -69,43 +69,43 @@ still_guessed:
 model:
   bbox_mm:
   - 300.0
-  - 189.967
+  - 190.402
   - 245.25
-  volume_mm3: 2326285.7
+  volume_mm3: 2326050.1
   valid_solid: true
-  mass_g_in_original_material: 17772.8
-  mass_g_in_AlSi10Mg: 6211.2
-  stl_triangles: 3284
+  mass_g_in_original_material: 17771.0
+  mass_g_in_AlSi10Mg: 6210.6
+  stl_triangles: 3372
 ft1:
   beds:
     T3 (112 x 51 mm, 11 mm tall):
-      scale: 0.0579
+      scale: 0.0578
       up_axis: y
       turn_deg: 0.0
       footprint_mm:
       - 300.0
       - 245.25
-      height_mm: 189.97
+      height_mm: 190.4
       fits_full_size: false
     D40 (39.8 mm, 15 mm tall):
-      scale: 0.079
+      scale: 0.0788
       up_axis: y
       footprint_dia_mm: 355.37
-      height_mm: 189.97
+      height_mm: 190.4
       fits_full_size: false
     D25 (24.8 mm, 15 mm tall):
-      scale: 0.0586
+      scale: 0.0585
       up_axis: z
-      footprint_dia_mm: 355.09
+      footprint_dia_mm: 355.32
       height_mm: 245.25
       fits_full_size: false
   margin_mm: 2.0
   fits_full_size_on: []
   best_bed: D40 (39.8 mm, 15 mm tall)
-  best_scale: 0.079
+  best_scale: 0.0788
   fine_features:
   - none flagged
-  verdict: does not fit full size; best is 0.079x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+  verdict: does not fit full size; best is 0.0788x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
 files:
   step: aml3d-sib-nab-obsolete-replacement-components.step
   stl: aml3d-sib-nab-obsolete-replacement-components.stl

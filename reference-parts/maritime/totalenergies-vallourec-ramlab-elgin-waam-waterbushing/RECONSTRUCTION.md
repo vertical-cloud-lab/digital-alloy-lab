@@ -38,7 +38,7 @@ S4's photo shows the part whole and upright. In a 4x crop (x 230-350, y 280-550)
 | `head_h` | 164 mm | S4 photo: red head from y 190 to the top (y 55), 135 px | +-20 mm |
 | `eye_d` | 36 mm | S4 photo: lifting hole through the head, about 30 px across (a chain shackle passes through it) | +-12 mm |
 | `bore_d` | 180 mm | est.: blind bore from the foot (the inside is not visible); wall about 45 mm in the body | +-40 mm |
-| `bore_depth` | 511 mm | S1 mass: depth solved so the steel solid weighs 220 kg — filled in at build time | +-30 % |
+| `bore_depth` | 510 mm | S1 mass: depth solved so the steel solid weighs 220 kg — filled in at build time | +-30 % |
 
 ## What the evidence pins down
 
@@ -57,11 +57,11 @@ S4's photo shows the part whole and upright. In a 4x crop (x 230-350, y 280-550)
 
 ## Model and FT-1
 
-- Bounding box 269.8 × 269.9 × 1201.0 mm, volume 28013.7 cm³ (219907.4 g in HSLA steel by handbook density; 74796.5 g in AlSi10Mg), valid solid: True.
+- Bounding box 269.9 × 269.9 × 1201.0 mm, volume 28034.6 cm³ (220071.5 g in HSLA steel by handbook density; 74852.3 g in AlSi10Mg), valid solid: True.
 - **FT-1:** does not fit full size; best is 0.0408x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section).
-  - T3 (112 x 51 mm, 11 mm tall): largest scale 0.0408 (up axis x, height 269.83 mm)
-  - D40 (39.8 mm, 15 mm tall): largest scale 0.0293 (up axis y, height 269.92 mm)
-  - D25 (24.8 mm, 15 mm tall): largest scale 0.017 (up axis y, height 269.92 mm)
+  - T3 (112 x 51 mm, 11 mm tall): largest scale 0.0408 (up axis x, height 269.88 mm)
+  - D40 (39.8 mm, 15 mm tall): largest scale 0.0293 (up axis y, height 269.94 mm)
+  - D25 (24.8 mm, 15 mm tall): largest scale 0.017 (up axis y, height 269.94 mm)
 - Fine features: none flagged
 - Full-size section that fits: a 1:12 model of the whole part (100 mm tall, 22 mm across) on D40; a full-size ring slice of the body (270 mm OD) is wider than T3
 

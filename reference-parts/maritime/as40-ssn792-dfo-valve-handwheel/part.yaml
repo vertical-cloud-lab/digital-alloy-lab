@@ -2,7 +2,7 @@ slug: as40-ssn792-dfo-valve-handwheel
 part: 'Handwheel for a diesel fuel oil transfer valve, USS Vermont (SSN 792): stainless steel, hybrid print and
   machine aboard USS Frank Cable'
 catalog_id: as40-ssn792-dfo-valve-handwheel
-generated_utc: '2026-12-17T23:05:31Z'
+generated_utc: '2026-12-18T09:20:14Z'
 fidelity:
   grade: D
   reason: S1 names the part and the alloy family (stainless steel) but gives no photo or dimension; the model is
@@ -83,23 +83,23 @@ still_guessed:
 - alloy grade
 model:
   bbox_mm:
-  - 149.907
-  - 149.953
+  - 150.0
+  - 149.95
   - 30.0
-  volume_mm3: 112933.7
+  volume_mm3: 112918.4
   valid_solid: true
-  mass_g_in_original_material: 897.8
+  mass_g_in_original_material: 897.7
   mass_g_in_AlSi10Mg: 301.5
-  stl_triangles: 10268
+  stl_triangles: 17652
 ft1:
   beds:
     T3 (112 x 51 mm, 11 mm tall):
-      scale: 0.3135
+      scale: 0.3134
       up_axis: z
-      turn_deg: 10.0
+      turn_deg: 0.0
       footprint_mm:
+      - 150.0
       - 149.95
-      - 149.91
       height_mm: 30.0
       fits_full_size: false
     D40 (39.8 mm, 15 mm tall):
@@ -117,10 +117,10 @@ ft1:
   margin_mm: 2.0
   fits_full_size_on: []
   best_bed: T3 (112 x 51 mm, 11 mm tall)
-  best_scale: 0.3135
+  best_scale: 0.3134
   fine_features:
   - none flagged
-  verdict: does not fit full size; best is 0.314x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section)
+  verdict: does not fit full size; best is 0.313x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section)
 files:
   step: as40-ssn792-dfo-valve-handwheel.step
   stl: as40-ssn792-dfo-valve-handwheel.stl

@@ -1,7 +1,7 @@
 slug: wilhelmsen-kawasaki-mma-monarch-cooling-water-pipe-connector
 part: Cooling water pipe connector, Kawasaki engine on an MMA Offshore vessel (Wilhelmsen printed spare)
 catalog_id: wilhelmsen-kawasaki-mma-monarch-cooling-water-pipe-connector
-generated_utc: '2026-12-18T03:05:52Z'
+generated_utc: '2026-12-18T09:24:48Z'
 fidelity:
   grade: D
   reason: the photo (S1) gives the form and its proportions as ratios, but nothing in it has a known size and no
@@ -97,13 +97,13 @@ still_guessed:
 model:
   bbox_mm:
   - 63.0
-  - 41.7
+  - 41.653
   - 37.0
-  volume_mm3: 36587.1
+  volume_mm3: 36583.6
   valid_solid: true
-  mass_g_in_original_material: 290.9
+  mass_g_in_original_material: 290.8
   mass_g_in_AlSi10Mg: 97.7
-  stl_triangles: 2484
+  stl_triangles: 2492
 ft1:
   beds:
     T3 (112 x 51 mm, 11 mm tall):
@@ -112,7 +112,7 @@ ft1:
       turn_deg: 0.0
       footprint_mm:
       - 63.0
-      - 41.7
+      - 41.65
       height_mm: 37.0
       fits_full_size: false
     D40 (39.8 mm, 15 mm tall):

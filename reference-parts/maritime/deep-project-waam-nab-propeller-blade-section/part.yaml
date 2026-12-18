@@ -2,7 +2,7 @@ slug: deep-project-waam-nab-propeller-blade-section
 part: 'WAAM nickel aluminum bronze propeller blade section, as printed (UK D.E.E.P. project: Enki Marine, Stone
   Marine Propulsion, DEEP Manufacturing)'
 catalog_id: deep-project-waam-nab-propeller-blade-section
-generated_utc: '2026-12-17T22:34:20Z'
+generated_utc: '2026-12-18T09:21:14Z'
 fidelity:
   grade: D
   reason: no dimension is published; the shape is read from S1's photo and the size is scaled from the welding torch's
@@ -67,14 +67,14 @@ still_guessed:
 - wall thickness
 model:
   bbox_mm:
-  - 575.456
-  - 91.23
+  - 575.454
+  - 92.025
   - 430.0
-  volume_mm3: 3164219.1
+  volume_mm3: 4595517.2
   valid_solid: true
-  mass_g_in_original_material: 24174.6
-  mass_g_in_AlSi10Mg: 8448.5
-  stl_triangles: 600
+  mass_g_in_original_material: 35109.8
+  mass_g_in_AlSi10Mg: 12270.0
+  stl_triangles: 76820
 ft1:
   beds:
     T3 (112 x 51 mm, 11 mm tall):
@@ -82,20 +82,20 @@ ft1:
       up_axis: y
       turn_deg: 0.0
       footprint_mm:
-      - 575.46
+      - 575.45
       - 430.0
-      height_mm: 91.23
+      height_mm: 92.03
       fits_full_size: false
     D40 (39.8 mm, 15 mm tall):
       scale: 0.0529
       up_axis: y
       footprint_dia_mm: 676.65
-      height_mm: 91.23
+      height_mm: 92.03
       fits_full_size: false
     D25 (24.8 mm, 15 mm tall):
       scale: 0.0349
       up_axis: z
-      footprint_dia_mm: 575.46
+      footprint_dia_mm: 575.45
       height_mm: 430.0
       fits_full_size: false
   margin_mm: 2.0

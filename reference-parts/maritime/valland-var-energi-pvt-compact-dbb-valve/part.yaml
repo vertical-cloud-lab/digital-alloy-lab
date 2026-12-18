@@ -1,7 +1,7 @@
 slug: valland-var-energi-pvt-compact-dbb-valve
 part: Valland PVT compact double block and bleed valve body for Var Energi (LPBF super duplex F55)
 catalog_id: valland-var-energi-pvt-compact-dbb-valve
-generated_utc: '2026-12-17T22:18:12Z'
+generated_utc: '2026-12-18T09:25:07Z'
 fidelity:
   grade: C
   reason: body outline, boss layout and sizes scaled from the maker's two renders (S1) using the stated 1/2 in NPT
@@ -124,11 +124,11 @@ model:
   - 111.087
   - 82.526
   - 105.155
-  volume_mm3: 233018.6
+  volume_mm3: 233015.2
   valid_solid: true
   mass_g_in_original_material: null
   mass_g_in_AlSi10Mg: 622.2
-  stl_triangles: 5606
+  stl_triangles: 5600
 ft1:
   beds:
     T3 (112 x 51 mm, 11 mm tall):

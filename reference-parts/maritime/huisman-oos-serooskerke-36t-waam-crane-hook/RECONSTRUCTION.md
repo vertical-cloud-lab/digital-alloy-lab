@@ -53,7 +53,7 @@ The `crane_hook()` generator in `_lib/marine_shapes.py` lofts elliptical section
 
 ## Model and FT-1
 
-- Bounding box 628.1 × 150.1 × 830.4 mm, volume 27198.1 cm³ (213505.3 g in HSLA steel by handbook density; 72619.0 g in AlSi10Mg), valid solid: True.
+- Bounding box 628.0 × 150.1 × 830.5 mm, volume 27174.8 cm³ (213322.1 g in HSLA steel by handbook density; 72556.7 g in AlSi10Mg), valid solid: True.
 - **FT-1:** does not fit full size; best is 0.0733x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section).
   - T3 (112 x 51 mm, 11 mm tall): largest scale 0.0733 (up axis y, height 150.11 mm)
   - D40 (39.8 mm, 15 mm tall): largest scale 0.0428 (up axis y, height 150.11 mm)

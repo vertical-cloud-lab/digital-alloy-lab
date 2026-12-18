@@ -1,7 +1,7 @@
 slug: kongsberg-program-jip-lpbf-crank-disk-inconel-718
 part: Crank disk, LPBF Inconel 718 (ProGRAM JIP case study, Kongsberg, printed by Aidro)
 catalog_id: kongsberg-program-jip-lpbf-crank-disk-inconel-718
-generated_utc: '2026-12-18T07:39:42Z'
+generated_utc: '2026-12-18T09:22:46Z'
 fidelity:
   grade: D
   reason: S1's photo fixes the layout (crankpin stub, collared bore, five threaded and one plain hole, stepped rim)
@@ -97,14 +97,14 @@ still_guessed:
 - whether it is a full-size or a reduced-size part
 model:
   bbox_mm:
-  - 179.888
-  - 179.944
+  - 179.974
+  - 179.987
   - 57.0
-  volume_mm3: 714323.2
+  volume_mm3: 714248.9
   valid_solid: true
-  mass_g_in_original_material: 5850.3
-  mass_g_in_AlSi10Mg: 1907.2
-  stl_triangles: 4308
+  mass_g_in_original_material: 5849.7
+  mass_g_in_AlSi10Mg: 1907.0
+  stl_triangles: 4978
 ft1:
   beds:
     T3 (112 x 51 mm, 11 mm tall):
@@ -112,8 +112,8 @@ ft1:
       up_axis: z
       turn_deg: 0.0
       footprint_mm:
-      - 179.89
-      - 179.94
+      - 179.97
+      - 179.99
       height_mm: 57.0
       fits_full_size: false
     D40 (39.8 mm, 15 mm tall):

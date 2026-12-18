@@ -2,7 +2,7 @@ slug: amcoe-ssgn727-trim-drain-valve-tailpiece
 part: 'Trim and drain valve tailpiece, USS Michigan (SSGN 727): typical NPS 2 flanged union-end tailpiece (size
   est.)'
 catalog_id: amcoe-ssgn727-trim-drain-valve-tailpiece
-generated_utc: '2026-12-18T03:18:04Z'
+generated_utc: '2026-12-18T09:20:04Z'
 fidelity:
   grade: D
   reason: S1 and S2 name the part (tail piece of a trim and drain valve) and the processes but publish no photo,
@@ -110,13 +110,13 @@ still_guessed:
 model:
   bbox_mm:
   - 152.4
-  - 151.974
+  - 152.204
   - 125.1
-  volume_mm3: 504621.2
+  volume_mm3: 504569.0
   valid_solid: true
-  mass_g_in_original_material: 4511.3
-  mass_g_in_AlSi10Mg: 1347.3
-  stl_triangles: 2032
+  mass_g_in_original_material: 4510.8
+  mass_g_in_AlSi10Mg: 1347.2
+  stl_triangles: 2148
 ft1:
   beds:
     T3 (112 x 51 mm, 11 mm tall):
@@ -125,7 +125,7 @@ ft1:
       turn_deg: 0.0
       footprint_mm:
       - 152.4
-      - 151.97
+      - 152.2
       height_mm: 125.1
       fits_full_size: false
     D40 (39.8 mm, 15 mm tall):

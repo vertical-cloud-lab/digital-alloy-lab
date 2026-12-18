@@ -60,12 +60,12 @@ S4's photo (850 x 500 px), enlarged 3x in the crop x 90-650, y 350-490: nose tip
 
 ## Model and FT-1
 
-- Bounding box 4000.0 × 471.8 × 649.2 mm, volume 49560.4 cm³ (130839.3 g in Al 5356 by handbook density; 132326.2 g in AlSi10Mg), valid solid: True.
-- **FT-1:** does not fit full size; best is 0.0233x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section).
-  - T3 (112 x 51 mm, 11 mm tall): largest scale 0.0233 (up axis y, height 471.76 mm)
-  - D40 (39.8 mm, 15 mm tall): largest scale 0.0089 (up axis z, height 649.18 mm)
-  - D25 (24.8 mm, 15 mm tall): largest scale 0.0052 (up axis z, height 649.18 mm)
-- Fine features: smallest wall 0.186 mm at 0.0233 scale: BELOW FT-1's resolution (< 0.2 mm, est.)
+- Bounding box 4000.0 × 471.1 × 649.0 mm, volume 49513.4 cm³ (130715.3 g in Al 5356 by handbook density; 132200.7 g in AlSi10Mg), valid solid: True.
+- **FT-1:** does not fit full size; best is 0.0234x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section).
+  - T3 (112 x 51 mm, 11 mm tall): largest scale 0.0234 (up axis y, height 471.08 mm)
+  - D40 (39.8 mm, 15 mm tall): largest scale 0.0089 (up axis z, height 649.02 mm)
+  - D25 (24.8 mm, 15 mm tall): largest scale 0.0052 (up axis z, height 649.02 mm)
+- Fine features: smallest wall 0.187 mm at 0.0234 scale: BELOW FT-1's resolution (< 0.2 mm, est.)
 - Full-size section that fits: a full-size slab of the 8 mm wall with one rib (about 108 x 47 x 11 mm) fits T3; the whole bulb at 0.027x fits T3
 
 ## Printing it on FT-1

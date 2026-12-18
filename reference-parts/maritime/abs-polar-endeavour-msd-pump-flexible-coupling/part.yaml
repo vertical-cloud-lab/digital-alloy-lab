@@ -2,7 +2,7 @@ slug: abs-polar-endeavour-msd-pump-flexible-coupling
 part: Printed jaw hub of the flexible coupling for the MSD effluent pump of the tanker Polar Endeavour (3D Metalforge,
   Sembcorp Marine, ABS)
 catalog_id: abs-polar-endeavour-msd-pump-flexible-coupling
-generated_utc: '2026-12-17T22:30:21Z'
+generated_utc: '2026-12-18T09:19:51Z'
 fidelity:
   grade: D
   reason: S3's photo fixes the hub's form and proportions (three sector jaws, keyed bore, set-screw hole), but nothing
@@ -105,14 +105,14 @@ still_guessed:
 - whether both hubs were printed
 model:
   bbox_mm:
-  - 64.0
-  - 64.0
+  - 63.985
+  - 63.993
   - 48.0
-  volume_mm3: 97807.8
+  volume_mm3: 97797.2
   valid_solid: true
-  mass_g_in_original_material: 762.9
+  mass_g_in_original_material: 762.8
   mass_g_in_AlSi10Mg: 261.1
-  stl_triangles: 1352
+  stl_triangles: 1460
 ft1:
   beds:
     T3 (112 x 51 mm, 11 mm tall):
@@ -120,8 +120,8 @@ ft1:
       up_axis: z
       turn_deg: 0.0
       footprint_mm:
-      - 64.0
-      - 64.0
+      - 63.99
+      - 63.99
       height_mm: 48.0
       fits_full_size: false
     D40 (39.8 mm, 15 mm tall):

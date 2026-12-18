@@ -47,10 +47,10 @@ Outer and inner lofts between two NACA-type sections (chord 420 mm at the bottom
 
 ## Model and FT-1
 
-- Bounding box 575.5 × 91.2 × 430.0 mm, volume 3164.2 cm³ (24174.6 g in NAB (C95800) by handbook density; 8448.5 g in AlSi10Mg), valid solid: True.
+- Bounding box 575.5 × 92.0 × 430.0 mm, volume 4595.5 cm³ (35109.8 g in NAB (C95800) by handbook density; 12270.0 g in AlSi10Mg), valid solid: True.
 - **FT-1:** does not fit full size; best is 0.109x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section).
-  - T3 (112 x 51 mm, 11 mm tall): largest scale 0.109 (up axis y, height 91.23 mm)
-  - D40 (39.8 mm, 15 mm tall): largest scale 0.0529 (up axis y, height 91.23 mm)
+  - T3 (112 x 51 mm, 11 mm tall): largest scale 0.109 (up axis y, height 92.03 mm)
+  - D40 (39.8 mm, 15 mm tall): largest scale 0.0529 (up axis y, height 92.03 mm)
   - D25 (24.8 mm, 15 mm tall): largest scale 0.0349 (up axis z, height 430.0 mm)
 - Fine features: none flagged
 - Full-size section that fits: a full-size 108 x 47 x 11 mm slab through the trailing-edge wall and the web fits T3

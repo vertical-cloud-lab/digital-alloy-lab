@@ -2,7 +2,7 @@ slug: amcoe-ssbn735-cuni-angle-valve-pl114
 part: 'Copper-nickel angle valve body (PL114), USS Pennsylvania (SSBN 735): LPBF on an EOS M400 at the Navy''s AM
   Center of Excellence'
 catalog_id: amcoe-ssbn735-cuni-angle-valve-pl114
-generated_utc: '2026-12-17T23:05:11Z'
+generated_utc: '2026-12-18T09:19:56Z'
 fidelity:
   grade: D
   reason: no photo, size or drawing is published (S1 is text only); a typical NPS 1-1/2 copper-nickel angle valve
@@ -113,14 +113,14 @@ still_guessed:
 - the system it serves
 model:
   bbox_mm:
-  - 154.925
-  - 119.963
+  - 154.975
+  - 119.988
   - 151.0
-  volume_mm3: 758490.7
+  volume_mm3: 758280.2
   valid_solid: true
-  mass_g_in_original_material: 6780.9
-  mass_g_in_AlSi10Mg: 2025.2
-  stl_triangles: 4450
+  mass_g_in_original_material: 6779.0
+  mass_g_in_AlSi10Mg: 2024.6
+  stl_triangles: 8746
 ft1:
   beds:
     T3 (112 x 51 mm, 11 mm tall):
@@ -128,21 +128,21 @@ ft1:
       up_axis: y
       turn_deg: 0.0
       footprint_mm:
-      - 154.93
+      - 154.98
       - 151.0
-      height_mm: 119.96
+      height_mm: 119.99
       fits_full_size: false
     D40 (39.8 mm, 15 mm tall):
       scale: 0.125
       up_axis: y
-      footprint_dia_mm: 192.32
-      height_mm: 119.96
+      footprint_dia_mm: 192.36
+      height_mm: 119.99
       fits_full_size: false
     D25 (24.8 mm, 15 mm tall):
-      scale: 0.1082
+      scale: 0.1081
       up_axis: y
-      footprint_dia_mm: 192.32
-      height_mm: 119.96
+      footprint_dia_mm: 192.36
+      height_mm: 119.99
       fits_full_size: false
   margin_mm: 2.0
   fits_full_size_on: []

@@ -2,7 +2,7 @@ slug: damen-ramlab-waampeller-stan-tug-1606
 part: 'WAAMpeller: wire-arc printed NAB propeller for the Damen Stan Tug 1606 (RAMLAB, Promarin, Autodesk, Bureau
   Veritas)'
 catalog_id: damen-ramlab-waampeller-stan-tug-1606
-generated_utc: '2026-12-17T22:07:53Z'
+generated_utc: '2026-12-18T09:21:57Z'
 fidelity:
   grade: C
   reason: diameter, blade count and mass stated (S1); hub, bore and blade outline scaled from a face-on photo (S2);
@@ -119,13 +119,13 @@ still_guessed:
 model:
   bbox_mm:
   - 426.874
-  - 1344.281
-  - 1273.912
-  volume_mm3: 27639505.4
+  - 1344.28
+  - 1273.913
+  volume_mm3: 27600867.4
   valid_solid: true
-  mass_g_in_original_material: 211165.8
-  mass_g_in_AlSi10Mg: 73797.5
-  stl_triangles: 97598
+  mass_g_in_original_material: 210870.6
+  mass_g_in_AlSi10Mg: 73694.3
+  stl_triangles: 121564
 ft1:
   beds:
     T3 (112 x 51 mm, 11 mm tall):

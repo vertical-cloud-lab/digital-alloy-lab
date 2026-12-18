@@ -2,7 +2,7 @@ slug: navy-cuni-ship-service-ball-valve-waam
 part: 'Copper-nickel ship service ball valve body (wire arc AM, Maritime Industrial Base): typical NPS 2 flanged
   ball valve'
 catalog_id: navy-cuni-ship-service-ball-valve-waam
-generated_utc: '2026-12-18T03:18:16Z'
+generated_utc: '2026-12-18T09:23:18Z'
 fidelity:
   grade: D
   reason: S1 names the part type, the alloy family and the process only; the body is a typical 2 in flanged ball
@@ -109,43 +109,43 @@ still_guessed:
 model:
   bbox_mm:
   - 178.0
-  - 151.974
+  - 152.204
   - 152.4
-  volume_mm3: 1284370.0
+  volume_mm3: 1284268.0
   valid_solid: true
-  mass_g_in_original_material: 11482.3
-  mass_g_in_AlSi10Mg: 3429.3
-  stl_triangles: 3357
+  mass_g_in_original_material: 11481.4
+  mass_g_in_AlSi10Mg: 3429.0
+  stl_triangles: 3970
 ft1:
   beds:
     T3 (112 x 51 mm, 11 mm tall):
-      scale: 0.0724
+      scale: 0.0723
       up_axis: y
       turn_deg: 0.0
       footprint_mm:
       - 178.0
       - 152.4
-      height_mm: 151.97
+      height_mm: 152.2
       fits_full_size: false
     D40 (39.8 mm, 15 mm tall):
-      scale: 0.0987
+      scale: 0.0986
       up_axis: y
       footprint_dia_mm: 234.33
-      height_mm: 151.97
+      height_mm: 152.2
       fits_full_size: false
     D25 (24.8 mm, 15 mm tall):
-      scale: 0.0889
+      scale: 0.0888
       up_axis: z
-      footprint_dia_mm: 234.06
+      footprint_dia_mm: 234.2
       height_mm: 152.4
       fits_full_size: false
   margin_mm: 2.0
   fits_full_size_on: []
   best_bed: D40 (39.8 mm, 15 mm tall)
-  best_scale: 0.0987
+  best_scale: 0.0986
   fine_features:
   - none flagged
-  verdict: does not fit full size; best is 0.0987x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+  verdict: does not fit full size; best is 0.0986x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
 files:
   step: navy-cuni-ship-service-ball-valve-waam.step
   stl: navy-cuni-ship-service-ball-valve-waam.stl

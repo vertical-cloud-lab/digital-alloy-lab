@@ -1,7 +1,7 @@
 slug: imi-totalenergies-denmark-anti-surge-valve-disk-stack
 part: IMI Retrofit3D DRAG disk stack for TotalEnergies EP Denmark anti-surge valves (LPBF nickel alloy, sour gas)
 catalog_id: imi-totalenergies-denmark-anti-surge-valve-disk-stack
-generated_utc: '2026-12-17T22:22:19Z'
+generated_utc: '2026-12-18T09:22:26Z'
 fidelity:
   grade: D
   reason: no dimension or photo of the part is published (S1's photos are test specimens); a typical DRAG multi-stage,
@@ -91,14 +91,14 @@ still_guessed:
 - the nickel alloy grade
 model:
   bbox_mm:
-  - 199.93
-  - 199.938
+  - 200.0
+  - 200.0
   - 136.0
-  volume_mm3: 2557600.3
+  volume_mm3: 2557315.3
   valid_solid: true
   mass_g_in_original_material: null
-  mass_g_in_AlSi10Mg: 6828.8
-  stl_triangles: 28416
+  mass_g_in_AlSi10Mg: 6828.0
+  stl_triangles: 28620
 ft1:
   beds:
     T3 (112 x 51 mm, 11 mm tall):
@@ -106,8 +106,8 @@ ft1:
       up_axis: z
       turn_deg: 0.0
       footprint_mm:
-      - 199.93
-      - 199.94
+      - 200.0
+      - 200.0
       height_mm: 136.0
       fits_full_size: false
     D40 (39.8 mm, 15 mm tall):

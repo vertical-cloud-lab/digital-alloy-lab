@@ -1,7 +1,7 @@
 slug: fleximan-aluminum-bronze-propeller-blade-ded
 part: Propeller blade demonstrator in aluminum bronze, laser powder DED, conventional and recycled powder (FlexiMan)
 catalog_id: fleximan-aluminum-bronze-propeller-blade-ded
-generated_utc: '2026-12-17T23:18:59Z'
+generated_utc: '2026-12-18T09:20:47Z'
 fidelity:
   grade: D
   reason: S1 states the part, the alloy family and the process but no dimensions; a bolted 900 mm-propeller blade
@@ -96,13 +96,13 @@ still_guessed:
 model:
   bbox_mm:
   - 187.03
-  - 311.649
-  - 336.285
-  volume_mm3: 1272835.7
+  - 311.67
+  - 336.287
+  volume_mm3: 1271624.9
   valid_solid: true
-  mass_g_in_original_material: 9724.5
-  mass_g_in_AlSi10Mg: 3398.5
-  stl_triangles: 3208
+  mass_g_in_original_material: 9715.2
+  mass_g_in_AlSi10Mg: 3395.2
+  stl_triangles: 5832
 ft1:
   beds:
     T3 (112 x 51 mm, 11 mm tall):
@@ -110,7 +110,7 @@ ft1:
       up_axis: x
       turn_deg: 0.0
       footprint_mm:
-      - 311.65
+      - 311.67
       - 336.29
       height_mm: 187.03
       fits_full_size: false

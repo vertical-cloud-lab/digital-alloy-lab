@@ -54,7 +54,7 @@ The 15 in figure (S1) is taken as the flange OD. In photo 1000 (0.75x crop) the 
 
 ## Model and FT-1
 
-- Bounding box 380.8 × 380.9 × 73.4 mm, volume 2943.1 cm³ (23397.9 g in 316L by handbook density; 7858.2 g in AlSi10Mg), valid solid: True.
+- Bounding box 381.0 × 381.0 × 73.4 mm, volume 2942.8 cm³ (23395.5 g in 316L by handbook density; 7857.4 g in AlSi10Mg), valid solid: True.
 - **FT-1:** does not fit full size; best is 0.123x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section).
   - T3 (112 x 51 mm, 11 mm tall): largest scale 0.123 (up axis z, height 73.4 mm)
   - D40 (39.8 mm, 15 mm tall): largest scale 0.094 (up axis z, height 73.4 mm)

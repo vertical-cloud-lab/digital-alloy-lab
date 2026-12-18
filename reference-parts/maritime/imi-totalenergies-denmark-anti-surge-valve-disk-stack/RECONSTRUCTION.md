@@ -53,7 +53,7 @@ Grade D. A DRAG trim is a stack of disks with labyrinth passages; here it is one
 
 ## Model and FT-1
 
-- Bounding box 199.9 × 199.9 × 136.0 mm, volume 2557.6 cm³ (None g in Nickel alloy (grade not named) by handbook density; 6828.8 g in AlSi10Mg), valid solid: True.
+- Bounding box 200.0 × 200.0 × 136.0 mm, volume 2557.3 cm³ (None g in Nickel alloy (grade not named) by handbook density; 6828.0 g in AlSi10Mg), valid solid: True.
 - **FT-1:** does not fit full size; best is 0.11x on D40 (39.8 mm, 15 mm tall) (or print a full-size section).
   - T3 (112 x 51 mm, 11 mm tall): largest scale 0.0809 (up axis z, height 136.0 mm)
   - D40 (39.8 mm, 15 mm tall): largest scale 0.11 (up axis z, height 136.0 mm)

@@ -2,7 +2,7 @@ slug: kongsberg-fleximan-waterjet-impeller-2205-lmd
 part: Waterjet impeller demonstrator in 2205 duplex stainless steel, laser metal deposition (FlexiMan, with Kongsberg
   Maritime)
 catalog_id: kongsberg-fleximan-waterjet-impeller-2205-lmd
-generated_utc: '2026-12-17T23:18:55Z'
+generated_utc: '2026-12-18T09:22:18Z'
 fidelity:
   grade: D
   reason: S1 and S2 name the part, alloy and process; neither shows or sizes the impeller, so a 420 mm five-blade
@@ -87,13 +87,13 @@ still_guessed:
 model:
   bbox_mm:
   - 250.0
-  - 406.229
-  - 392.098
-  volume_mm3: 4414017.3
+  - 406.338
+  - 392.126
+  volume_mm3: 4410885.4
   valid_solid: true
-  mass_g_in_original_material: 34429.3
-  mass_g_in_AlSi10Mg: 11785.4
-  stl_triangles: 14780
+  mass_g_in_original_material: 34404.9
+  mass_g_in_AlSi10Mg: 11777.1
+  stl_triangles: 18896
 ft1:
   beds:
     T3 (112 x 51 mm, 11 mm tall):
@@ -101,8 +101,8 @@ ft1:
       up_axis: x
       turn_deg: 0.0
       footprint_mm:
-      - 406.23
-      - 392.1
+      - 406.34
+      - 392.13
       height_mm: 250.0
       fits_full_size: false
     D40 (39.8 mm, 15 mm tall):

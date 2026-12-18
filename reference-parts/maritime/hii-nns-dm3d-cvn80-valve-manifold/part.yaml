@@ -1,7 +1,7 @@
 slug: hii-nns-dm3d-cvn80-valve-manifold
 part: 'Valve manifold body, aircraft carrier Enterprise (CVN 80): laser-powder DED by DM3D for Newport News Shipbuilding'
 catalog_id: hii-nns-dm3d-cvn80-valve-manifold
-generated_utc: '2026-12-18T03:18:28Z'
+generated_utc: '2026-12-18T09:22:15Z'
 fidelity:
   grade: C
   reason: 'length and assembly mass stated (S1, S3, S4); the header, four valve bosses, four outlet nozzles and
@@ -170,13 +170,13 @@ still_guessed:
 model:
   bbox_mm:
   - 1524.0
-  - 359.776
-  - 419.944
-  volume_mm3: 42123108.1
+  - 359.842
+  - 419.961
+  volume_mm3: 42122375.9
   valid_solid: true
-  mass_g_in_original_material: 330666.4
-  mass_g_in_AlSi10Mg: 112468.7
-  stl_triangles: 27976
+  mass_g_in_original_material: 330660.7
+  mass_g_in_AlSi10Mg: 112466.7
+  stl_triangles: 29000
 ft1:
   beds:
     T3 (112 x 51 mm, 11 mm tall):
@@ -185,20 +185,20 @@ ft1:
       turn_deg: 0.0
       footprint_mm:
       - 1524.0
-      - 419.94
-      height_mm: 359.78
+      - 419.96
+      height_mm: 359.84
       fits_full_size: false
     D40 (39.8 mm, 15 mm tall):
       scale: 0.0231
       up_axis: z
-      footprint_dia_mm: 1552.73
-      height_mm: 419.94
+      footprint_dia_mm: 1552.74
+      height_mm: 419.96
       fits_full_size: false
     D25 (24.8 mm, 15 mm tall):
       scale: 0.0134
       up_axis: z
-      footprint_dia_mm: 1552.73
-      height_mm: 419.94
+      footprint_dia_mm: 1552.74
+      height_mm: 419.96
       fits_full_size: false
   margin_mm: 2.0
   fits_full_size_on: []

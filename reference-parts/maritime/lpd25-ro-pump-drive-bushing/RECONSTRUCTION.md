@@ -50,7 +50,7 @@ S2's photos show a short cylinder as tall as it is wide and, fitted by two peopl
 
 ## Model and FT-1
 
-- Bounding box 114.9 × 115.0 × 80.0 mm, volume 311.9 cm³ (2479.7 g in 316L by handbook density; 832.8 g in AlSi10Mg), valid solid: True.
+- Bounding box 115.0 × 115.0 × 80.0 mm, volume 311.9 cm³ (2479.5 g in 316L by handbook density; 832.7 g in AlSi10Mg), valid solid: True.
 - **FT-1:** does not fit full size; best is 0.188x on D40 (39.8 mm, 15 mm tall) (or print a full-size section).
   - T3 (112 x 51 mm, 11 mm tall): largest scale 0.138 (up axis z, height 80.0 mm)
   - D40 (39.8 mm, 15 mm tall): largest scale 0.188 (up axis z, height 80.0 mm)

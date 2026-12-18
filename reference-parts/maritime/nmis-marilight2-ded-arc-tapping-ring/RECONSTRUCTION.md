@@ -55,7 +55,7 @@ A flat ring with a round opening and four inward lobes, blended at their roots, 
 
 ## Model and FT-1
 
-- Bounding box 380.0 × 378.9 × 15.0 mm, volume 1219.1 cm³ (9570.0 g in Low-carbon steel by handbook density; 3255.0 g in AlSi10Mg), valid solid: True.
+- Bounding box 379.9 × 380.0 × 15.0 mm, volume 1218.9 cm³ (9568.7 g in Low-carbon steel by handbook density; 3254.6 g in AlSi10Mg), valid solid: True.
 - **FT-1:** does not fit full size; best is 0.124x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section).
   - T3 (112 x 51 mm, 11 mm tall): largest scale 0.124 (up axis z, height 15.0 mm)
   - D40 (39.8 mm, 15 mm tall): largest scale 0.0942 (up axis z, height 15.0 mm)

@@ -64,11 +64,11 @@ Scaled from VACCO's photo in S1 (sub-valve.jpg, enlarged 3x): the right-hand uni
 
 ## Model and FT-1
 
-- Bounding box 128.0 × 76.0 × 129.0 mm, volume 363.5 cm³ (3249.5 g in CuNi 70/30 (C71500) by handbook density; 970.5 g in AlSi10Mg), valid solid: True.
+- Bounding box 128.0 × 76.0 × 129.0 mm, volume 363.5 cm³ (3249.4 g in CuNi 70/30 (C71500) by handbook density; 970.4 g in AlSi10Mg), valid solid: True.
 - **FT-1:** does not fit full size; best is 0.197x on D40 (39.8 mm, 15 mm tall) (or print a full-size section).
-  - T3 (112 x 51 mm, 11 mm tall): largest scale 0.145 (up axis y, height 75.98 mm)
-  - D40 (39.8 mm, 15 mm tall): largest scale 0.197 (up axis y, height 75.98 mm)
-  - D25 (24.8 mm, 15 mm tall): largest scale 0.123 (up axis y, height 75.98 mm)
+  - T3 (112 x 51 mm, 11 mm tall): largest scale 0.145 (up axis y, height 75.99 mm)
+  - D40 (39.8 mm, 15 mm tall): largest scale 0.197 (up axis y, height 75.99 mm)
+  - D25 (24.8 mm, 15 mm tall): largest scale 0.123 (up axis y, height 75.99 mm)
 - Fine features: none flagged
 - Full-size section that fits: an 11 mm slab through the port axes, trimmed to 108 x 47 mm around the seat partition and outlet port, fits T3 at full size
 

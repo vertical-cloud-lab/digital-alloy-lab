@@ -57,11 +57,11 @@ blade_loft from the shared library gives the outer surface (D 2500 mm, 5 blades,
 
 ## Model and FT-1
 
-- Bounding box 619.0 × 789.0 × 1010.7 mm, volume 30174.3 cm³ (235359.7 g in Duplex 2205 by handbook density; 80565.4 g in AlSi10Mg), valid solid: True.
+- Bounding box 619.0 × 789.1 × 1010.7 mm, volume 30156.8 cm³ (235223.2 g in Duplex 2205 by handbook density; 80518.7 g in AlSi10Mg), valid solid: True.
 - **FT-1:** does not fit full size; best is 0.0242x on D40 (39.8 mm, 15 mm tall) (or print a full-size section).
   - T3 (112 x 51 mm, 11 mm tall): largest scale 0.0178 (up axis x, height 618.99 mm)
   - D40 (39.8 mm, 15 mm tall): largest scale 0.0242 (up axis x, height 618.99 mm)
-  - D25 (24.8 mm, 15 mm tall): largest scale 0.0188 (up axis y, height 788.96 mm)
+  - D25 (24.8 mm, 15 mm tall): largest scale 0.0188 (up axis y, height 789.07 mm)
 - Fine features: smallest wall 0.242 mm at 0.0242 scale: near FT-1's resolution (< 0.4 mm, est.)
 - Full-size section that fits: a full-size 11 mm tangential slice through the blade wall at 0.7R (about 100 x 40 mm) fits T3 and tests the 3-10 mm wall and edge
 

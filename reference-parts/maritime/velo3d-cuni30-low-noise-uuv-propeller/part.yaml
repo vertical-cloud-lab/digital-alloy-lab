@@ -1,7 +1,7 @@
 slug: velo3d-cuni30-low-noise-uuv-propeller
 part: Low-noise underwater-vehicle propeller in CuNi30 with a porous honeycomb interior (VELO3D, LPBF)
 catalog_id: velo3d-cuni30-low-noise-uuv-propeller
-generated_utc: '2026-12-17T23:21:34Z'
+generated_utc: '2026-12-18T09:24:43Z'
 fidelity:
   grade: D
   reason: S1 states the alloy (CuNi30), the process and the honeycomb interior but no size or blade count; a 250
@@ -105,11 +105,11 @@ model:
   - 70.0
   - 253.961
   - 256.486
-  volume_mm3: 186094.3
+  volume_mm3: 185794.2
   valid_solid: true
-  mass_g_in_original_material: 1663.7
-  mass_g_in_AlSi10Mg: 496.9
-  stl_triangles: 5788
+  mass_g_in_original_material: 1661.0
+  mass_g_in_AlSi10Mg: 496.1
+  stl_triangles: 19242
 ft1:
   beds:
     T3 (112 x 51 mm, 11 mm tall):

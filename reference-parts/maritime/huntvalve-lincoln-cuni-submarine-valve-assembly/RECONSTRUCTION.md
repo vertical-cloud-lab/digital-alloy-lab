@@ -62,7 +62,7 @@ Scaled from the finished valve in S1's photo pair (right half, enlarged 2x): 455
 
 ## Model and FT-1
 
-- Bounding box 273.0 × 177.0 × 138.0 mm, volume 2431.7 cm³ (21739.3 g in CuNi 70/30 (C71500) by handbook density; 6492.6 g in AlSi10Mg), valid solid: True.
+- Bounding box 273.0 × 177.0 × 138.0 mm, volume 2431.6 cm³ (21738.4 g in CuNi 70/30 (C71500) by handbook density; 6492.3 g in AlSi10Mg), valid solid: True.
 - **FT-1:** does not fit full size; best is 0.109x on D40 (39.8 mm, 15 mm tall) (or print a full-size section).
   - T3 (112 x 51 mm, 11 mm tall): largest scale 0.0797 (up axis z, height 138.0 mm)
   - D40 (39.8 mm, 15 mm tall): largest scale 0.109 (up axis z, height 138.0 mm)

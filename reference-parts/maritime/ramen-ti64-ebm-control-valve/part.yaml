@@ -1,7 +1,7 @@
 slug: ramen-ti64-ebm-control-valve
 part: Ramen Valves Ti-6Al-4V (Grade 5) control valve with a printed body, seawater service (EBM)
 catalog_id: ramen-ti64-ebm-control-valve
-generated_utc: '2026-12-18T03:18:53Z'
+generated_utc: '2026-12-18T09:28:23Z'
 fidelity:
   grade: D
   reason: S1 gives only the alloy, the process and the service (seawater); no dimension or photo, so the valve is
@@ -74,13 +74,13 @@ still_guessed:
 model:
   bbox_mm:
   - 203.0
-  - 152.353
+  - 152.379
   - 333.173
-  volume_mm3: 1361894.6
+  volume_mm3: 1361703.2
   valid_solid: true
-  mass_g_in_original_material: 6033.2
-  mass_g_in_AlSi10Mg: 3636.3
-  stl_triangles: 8236
+  mass_g_in_original_material: 6032.3
+  mass_g_in_AlSi10Mg: 3635.7
+  stl_triangles: 15856
 ft1:
   beds:
     T3 (112 x 51 mm, 11 mm tall):
@@ -90,13 +90,13 @@ ft1:
       footprint_mm:
       - 203.0
       - 333.17
-      height_mm: 152.35
+      height_mm: 152.38
       fits_full_size: false
     D40 (39.8 mm, 15 mm tall):
       scale: 0.0963
       up_axis: y
-      footprint_dia_mm: 371.62
-      height_mm: 152.35
+      footprint_dia_mm: 371.64
+      height_mm: 152.38
       fits_full_size: false
     D25 (24.8 mm, 15 mm tall):
       scale: 0.0608

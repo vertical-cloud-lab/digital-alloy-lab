@@ -68,7 +68,7 @@ Scaled from Marotta's graphic (S1, AM-Valve.png, 1600 x 900 px): the valve is sh
 - **FT-1:** does not fit full size; best is 0.203x on D40 (39.8 mm, 15 mm tall) (or print a full-size section).
   - T3 (112 x 51 mm, 11 mm tall): largest scale 0.149 (up axis y, height 74.0 mm)
   - D40 (39.8 mm, 15 mm tall): largest scale 0.203 (up axis y, height 74.0 mm)
-  - D25 (24.8 mm, 15 mm tall): largest scale 0.157 (up axis z, height 83.0 mm)
+  - D25 (24.8 mm, 15 mm tall): largest scale 0.157 (up axis y, height 74.0 mm)
 - Fine features: none flagged
 - Full-size section that fits: an 11 mm slab through the flow axis and seat, trimmed to 108 x 47 mm (seat tube, partition and both bores) fits T3 at full size
 

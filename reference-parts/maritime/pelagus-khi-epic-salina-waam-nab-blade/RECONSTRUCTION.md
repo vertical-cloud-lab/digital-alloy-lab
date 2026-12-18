@@ -59,11 +59,11 @@ The blade is a loft of `_section_wire()` sections from `_lib/marine_shapes.py` (
 
 ## Model and FT-1
 
-- Bounding box 208.1 × 682.8 × 505.2 mm, volume 5931.7 cm³ (45318.1 g in NAB (C95800) by handbook density; 15837.6 g in AlSi10Mg), valid solid: True.
+- Bounding box 208.1 × 682.9 × 505.1 mm, volume 5927.4 cm³ (45285.6 g in NAB (C95800) by handbook density; 15826.3 g in AlSi10Mg), valid solid: True.
 - **FT-1:** does not fit full size; best is 0.0529x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section).
   - T3 (112 x 51 mm, 11 mm tall): largest scale 0.0529 (up axis x, height 208.11 mm)
   - D40 (39.8 mm, 15 mm tall): largest scale 0.0457 (up axis x, height 208.11 mm)
-  - D25 (24.8 mm, 15 mm tall): largest scale 0.0297 (up axis z, height 505.19 mm)
+  - D25 (24.8 mm, 15 mm tall): largest scale 0.0297 (up axis z, height 505.09 mm)
 - Fine features: none flagged
 - Full-size section that fits: a 100 x 45 x 11 mm slab across the outer blade (about 0.85 R, 10-20 mm thick) fits T3 at full size
 

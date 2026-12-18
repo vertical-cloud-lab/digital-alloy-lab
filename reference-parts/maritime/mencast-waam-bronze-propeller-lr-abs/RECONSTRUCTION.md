@@ -54,7 +54,7 @@ The propeller generator in `_lib/marine_shapes.py` with the Ka-type chord option
 
 ## Model and FT-1
 
-- Bounding box 306.7 × 1189.8 × 1189.8 mm, volume 27687.3 cm³ (211530.9 g in NAB (C95800) by handbook density; 73925.1 g in AlSi10Mg), valid solid: True.
+- Bounding box 306.7 × 1189.8 × 1189.8 mm, volume 27623.5 cm³ (211043.9 g in NAB (C95800) by handbook density; 73754.9 g in AlSi10Mg), valid solid: True.
 - **FT-1:** does not fit full size; best is 0.0359x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section).
   - T3 (112 x 51 mm, 11 mm tall): largest scale 0.0359 (up axis x, height 306.71 mm)
   - D40 (39.8 mm, 15 mm tall): largest scale 0.0271 (up axis x, height 306.71 mm)

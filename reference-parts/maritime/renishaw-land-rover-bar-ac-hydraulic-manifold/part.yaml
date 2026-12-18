@@ -1,7 +1,7 @@
 slug: renishaw-land-rover-bar-ac-hydraulic-manifold
 part: Hydraulic manifold for the Land Rover BAR America's Cup catamaran (Renishaw, LPBF, 316L redesign)
 catalog_id: renishaw-land-rover-bar-ac-hydraulic-manifold
-generated_utc: '2026-12-17T22:58:30Z'
+generated_utc: '2026-12-18T09:23:48Z'
 fidelity:
   grade: D
   reason: S1 gives volumes and masses (9,600 / 4,650 / 2,040 cm3; 25.6 / 12.3 / 16.3 kg) but no drawing or photo
@@ -96,11 +96,11 @@ model:
   - 400.0
   - 163.95
   - 96.995
-  volume_mm3: 1583845.5
+  volume_mm3: 1583799.0
   valid_solid: true
-  mass_g_in_original_material: 12591.6
-  mass_g_in_AlSi10Mg: 4228.9
-  stl_triangles: 20984
+  mass_g_in_original_material: 12591.2
+  mass_g_in_AlSi10Mg: 4228.7
+  stl_triangles: 21036
 ft1:
   beds:
     T3 (112 x 51 mm, 11 mm tall):

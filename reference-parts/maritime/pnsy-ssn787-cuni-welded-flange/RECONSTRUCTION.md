@@ -55,7 +55,7 @@ No geometry is published. A standard ASME B16.5 Class 150 NPS 4 weld-neck flange
 
 ## Model and FT-1
 
-- Bounding box 228.6 × 228.0 × 71.5 mm, volume 935.6 cm³ (8363.9 g in CuNi 90/10 (C70600) by handbook density; 2497.9 g in AlSi10Mg), valid solid: True.
+- Bounding box 228.6 × 228.3 × 71.5 mm, volume 935.3 cm³ (8361.7 g in CuNi 90/10 (C70600) by handbook density; 2497.3 g in AlSi10Mg), valid solid: True.
 - **FT-1:** does not fit full size; best is 0.157x on D40 (39.8 mm, 15 mm tall) (or print a full-size section).
   - T3 (112 x 51 mm, 11 mm tall): largest scale 0.154 (up axis z, height 71.5 mm)
   - D40 (39.8 mm, 15 mm tall): largest scale 0.157 (up axis z, height 71.5 mm)

@@ -1,7 +1,7 @@
 slug: zvezdochka-azimuth-thruster-part-blanks
 part: Laser-powder-deposited ring blank for an azimuth thruster part (Zvezdochka Center of Propulsion Systems, OSK)
 catalog_id: zvezdochka-azimuth-thruster-part-blanks
-generated_utc: '2026-12-17T22:33:02Z'
+generated_utc: '2026-12-18T09:25:26Z'
 fidelity:
   grade: D
   reason: S1 names no part, alloy or dimension except the cell's 1,100 x 500 mm envelope; the ring is the blank
@@ -74,23 +74,23 @@ still_guessed:
 - alloy
 model:
   bbox_mm:
-  - 509.683
-  - 509.841
+  - 509.901
+  - 509.951
   - 90.0
-  volume_mm3: 5324999.5
+  volume_mm3: 5324447.8
   valid_solid: true
-  mass_g_in_original_material: 42333.7
-  mass_g_in_AlSi10Mg: 14217.7
-  stl_triangles: 756
+  mass_g_in_original_material: 42329.4
+  mass_g_in_AlSi10Mg: 14216.3
+  stl_triangles: 1296
 ft1:
   beds:
     T3 (112 x 51 mm, 11 mm tall):
       scale: 0.0922
       up_axis: z
-      turn_deg: 30.0
+      turn_deg: 90.0
       footprint_mm:
-      - 509.84
-      - 509.68
+      - 509.95
+      - 509.9
       height_mm: 90.0
       fits_full_size: false
     D40 (39.8 mm, 15 mm tall):

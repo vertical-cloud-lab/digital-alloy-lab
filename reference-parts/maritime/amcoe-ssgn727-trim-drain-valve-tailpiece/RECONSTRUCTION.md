@@ -55,7 +55,7 @@ Nothing about the shape is published. A typical tailpiece stands in: a Class 150
 
 ## Model and FT-1
 
-- Bounding box 152.4 × 152.0 × 125.1 mm, volume 504.6 cm³ (4511.3 g in CuNi 70/30 (C71500) by handbook density; 1347.3 g in AlSi10Mg), valid solid: True.
+- Bounding box 152.4 × 152.2 × 125.1 mm, volume 504.6 cm³ (4510.8 g in CuNi 70/30 (C71500) by handbook density; 1347.2 g in AlSi10Mg), valid solid: True.
 - **FT-1:** does not fit full size; best is 0.12x on D40 (39.8 mm, 15 mm tall) (or print a full-size section).
   - T3 (112 x 51 mm, 11 mm tall): largest scale 0.0879 (up axis z, height 125.1 mm)
   - D40 (39.8 mm, 15 mm tall): largest scale 0.12 (up axis z, height 125.1 mm)

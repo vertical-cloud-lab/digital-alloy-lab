@@ -1,7 +1,7 @@
 slug: woodside-goodwyn-a-monoflange-dbb-valve
 part: Woodside Goodwyn A monoflange double block and bleed valve body (stainless steel, redesigned for metal AM)
 catalog_id: woodside-goodwyn-a-monoflange-dbb-valve
-generated_utc: '2026-12-17T22:19:57Z'
+generated_utc: '2026-12-18T09:24:52Z'
 fidelity:
   grade: D
   reason: no dimension and no usable photo of the body are published (S1-S3); a typical monoflange of its class
@@ -124,14 +124,14 @@ still_guessed:
 - the stainless grade (316L assumed)
 model:
   bbox_mm:
-  - 120.625
-  - 120.662
+  - 120.7
+  - 120.651
   - 102.0
-  volume_mm3: 381090.0
+  volume_mm3: 381067.0
   valid_solid: true
-  mass_g_in_original_material: 3029.7
-  mass_g_in_AlSi10Mg: 1017.5
-  stl_triangles: 4572
+  mass_g_in_original_material: 3029.5
+  mass_g_in_AlSi10Mg: 1017.4
+  stl_triangles: 4744
 ft1:
   beds:
     T3 (112 x 51 mm, 11 mm tall):
@@ -139,8 +139,8 @@ ft1:
       up_axis: z
       turn_deg: 0.0
       footprint_mm:
-      - 120.62
-      - 120.66
+      - 120.7
+      - 120.65
       height_mm: 102.0
       fits_full_size: false
     D40 (39.8 mm, 15 mm tall):

@@ -8,7 +8,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / "_lib"))
 import cadquery as cq  # noqa: E402
-from refpart import Dim, Part, Source, finish  # noqa: E402
+from refpart import Dim, Part, Source, finish, volume_mm3  # noqa: E402
 
 S = [
     Source("S1", "INEOS Britannia: sailing towards a sustainable future with AM", "Renishaw", "2024",
@@ -52,7 +52,7 @@ holes = [(0, zc, v("axle_d")), (0, pt + 30.0, v("pin_d")), (0, pt + (ch - r) / 2
 for x, z, dia in holes:
     body = body.cut(cq.Solid.makeCylinder(dia / 2, g + 2 * ct + 4, cq.Vector(x, -(g / 2 + ct + 2), z), cq.Vector(0, 1, 0)))
 SHAPE = cq.Workplane("XY").add(body.val())
-vol = SHAPE.val().Volume() / 1000.0
+vol = volume_mm3(SHAPE) / 1000.0
 
 part = Part(
     slug="ineos-britannia-t6-ti64-mainsheet-sheave-end", sources=S, dims=d,

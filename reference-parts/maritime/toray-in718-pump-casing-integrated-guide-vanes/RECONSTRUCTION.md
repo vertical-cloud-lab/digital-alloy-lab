@@ -61,7 +61,7 @@ Toray's photos (620 x 430 px, S3) show a volute casing. Scaled from the stated 1
 
 ## Model and FT-1
 
-- Bounding box 148.0 × 154.4 × 50.0 mm, volume 261.5 cm³ (2141.6 g in IN718 by handbook density; 698.2 g in AlSi10Mg), valid solid: True.
+- Bounding box 148.0 × 154.4 × 50.0 mm, volume 262.3 cm³ (2148.1 g in IN718 by handbook density; 700.3 g in AlSi10Mg), valid solid: True.
 - **FT-1:** does not fit full size; best is 0.22x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section).
   - T3 (112 x 51 mm, 11 mm tall): largest scale 0.22 (up axis z, height 50.0 mm)
   - D40 (39.8 mm, 15 mm tall): largest scale 0.193 (up axis z, height 50.0 mm)

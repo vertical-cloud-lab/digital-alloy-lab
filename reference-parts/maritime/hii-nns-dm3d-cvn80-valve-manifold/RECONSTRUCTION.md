@@ -68,11 +68,11 @@ Scaled from HII's photo DCS_25_18_83 (S1), downscaled to 1000 px: the header spa
 
 ## Model and FT-1
 
-- Bounding box 1524.0 × 359.8 × 419.9 mm, volume 42123.1 cm³ (330666.4 g in HSLA steel by handbook density; 112468.7 g in AlSi10Mg), valid solid: True.
+- Bounding box 1524.0 × 359.8 × 420.0 mm, volume 42122.4 cm³ (330660.7 g in HSLA steel by handbook density; 112466.7 g in AlSi10Mg), valid solid: True.
 - **FT-1:** does not fit full size; best is 0.0306x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section).
-  - T3 (112 x 51 mm, 11 mm tall): largest scale 0.0306 (up axis y, height 359.78 mm)
-  - D40 (39.8 mm, 15 mm tall): largest scale 0.0231 (up axis z, height 419.94 mm)
-  - D25 (24.8 mm, 15 mm tall): largest scale 0.0134 (up axis z, height 419.94 mm)
+  - T3 (112 x 51 mm, 11 mm tall): largest scale 0.0306 (up axis y, height 359.84 mm)
+  - D40 (39.8 mm, 15 mm tall): largest scale 0.0231 (up axis z, height 419.96 mm)
+  - D25 (24.8 mm, 15 mm tall): largest scale 0.0134 (up axis z, height 419.96 mm)
 - Fine features: smallest channel/hole 0.535 mm at 0.0306 scale: near FT-1's resolution (< 0.8 mm, est.)
 - Full-size section that fits: an 11 mm slab across one valve station (boss, header wall and seat port), trimmed to 108 x 47 mm, fits T3 at full size; the whole body does not fit even at 0.1x
 

@@ -62,7 +62,7 @@ Blades are built with `cpp_blade()` in `_lib/marine_shapes.py`: a circular palm 
 
 ## Model and FT-1
 
-- Bounding box 750.0 × 2563.2 × 2575.9 mm, volume 181488.3 cm³ (1386570.8 g in NAB (C95800) by handbook density; 484573.8 g in AlSi10Mg), valid solid: True.
+- Bounding box 750.0 × 2563.2 × 2575.9 mm, volume 181191.3 cm³ (1384301.4 g in NAB (C95800) by handbook density; 483780.7 g in AlSi10Mg), valid solid: True.
 - **FT-1:** does not fit full size; best is 0.0147x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section).
   - T3 (112 x 51 mm, 11 mm tall): largest scale 0.0147 (up axis x, height 750.0 mm)
   - D40 (39.8 mm, 15 mm tall): largest scale 0.0131 (up axis x, height 750.0 mm)

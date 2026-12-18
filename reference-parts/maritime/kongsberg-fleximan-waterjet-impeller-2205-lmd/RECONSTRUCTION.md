@@ -51,7 +51,7 @@ propeller() from the shared library with jet-impeller proportions: 420 mm, 5 bla
 
 ## Model and FT-1
 
-- Bounding box 250.0 × 406.2 × 392.1 mm, volume 4414.0 cm³ (34429.3 g in Duplex 2205 by handbook density; 11785.4 g in AlSi10Mg), valid solid: True.
+- Bounding box 250.0 × 406.3 × 392.1 mm, volume 4410.9 cm³ (34404.9 g in Duplex 2205 by handbook density; 11777.1 g in AlSi10Mg), valid solid: True.
 - **FT-1:** does not fit full size; best is 0.06x on D40 (39.8 mm, 15 mm tall) (or print a full-size section).
   - T3 (112 x 51 mm, 11 mm tall): largest scale 0.044 (up axis x, height 250.0 mm)
   - D40 (39.8 mm, 15 mm tall): largest scale 0.06 (up axis x, height 250.0 mm)

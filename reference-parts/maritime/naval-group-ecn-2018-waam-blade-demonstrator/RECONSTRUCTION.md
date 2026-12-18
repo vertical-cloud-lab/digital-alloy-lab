@@ -53,7 +53,7 @@ cpp_blade from the shared library: an eight-bolt palm on the hub surface and a s
 
 ## Model and FT-1
 
-- Bounding box 624.6 × 1274.1 × 1055.2 mm, volume 38030.6 cm³ (290553.8 g in NAB (C95800) by handbook density; 101541.7 g in AlSi10Mg), valid solid: True.
+- Bounding box 624.6 × 1275.3 × 1055.2 mm, volume 37991.3 cm³ (290253.7 g in NAB (C95800) by handbook density; 101436.8 g in AlSi10Mg), valid solid: True.
 - **FT-1:** does not fit full size; best is 0.0227x on D40 (39.8 mm, 15 mm tall) (or print a full-size section).
   - T3 (112 x 51 mm, 11 mm tall): largest scale 0.0176 (up axis x, height 624.63 mm)
   - D40 (39.8 mm, 15 mm tall): largest scale 0.0227 (up axis x, height 624.63 mm)

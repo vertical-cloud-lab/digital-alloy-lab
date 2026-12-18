@@ -51,11 +51,11 @@ A repair part: the deposited layer is part of the solid. Representative 3.0 m of
 
 ## Model and FT-1
 
-- Bounding box 3000.0 × 654.0 × 652.2 mm, volume 909386.9 cm³ (7138687.0 g in Low-carbon steel by handbook density; 2428063.0 g in AlSi10Mg), valid solid: True.
-- **FT-1:** does not fit full size; best is 0.0169x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section).
-  - T3 (112 x 51 mm, 11 mm tall): largest scale 0.0169 (up axis z, height 652.17 mm)
-  - D40 (39.8 mm, 15 mm tall): largest scale 0.0117 (up axis y, height 654.0 mm)
-  - D25 (24.8 mm, 15 mm tall): largest scale 0.0068 (up axis y, height 654.0 mm)
+- Bounding box 3000.0 × 653.5 × 653.8 mm, volume 909292.7 cm³ (7137947.4 g in Low-carbon steel by handbook density; 2427811.4 g in AlSi10Mg), valid solid: True.
+- **FT-1:** does not fit full size; best is 0.0168x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section).
+  - T3 (112 x 51 mm, 11 mm tall): largest scale 0.0168 (up axis y, height 653.5 mm)
+  - D40 (39.8 mm, 15 mm tall): largest scale 0.0117 (up axis z, height 653.75 mm)
+  - D25 (24.8 mm, 15 mm tall): largest scale 0.0068 (up axis z, height 653.75 mm)
 - Fine features: none flagged
 - Full-size section that fits: the shaft is 3 m long and 654 mm across; a full-size 11 mm radial slice through the clad layer (a 20 mm radial strip of 316L over the substrate, 110 x 20 mm) fits T3 and tests the cladding-to-substrate zone
 

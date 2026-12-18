@@ -2,7 +2,7 @@ slug: nnsy-ssn21-seawolf-hydraulic-actuators-cold-spray-repair
 part: 'Hydraulic actuator of USS Seawolf (SSN 21): typical bored block body with a cold-spray repair pad (repair,
   not a new part)'
 catalog_id: nnsy-ssn21-seawolf-hydraulic-actuators-cold-spray-repair
-generated_utc: '2026-12-17T23:18:37Z'
+generated_utc: '2026-12-18T09:23:23Z'
 fidelity:
   grade: D
   reason: S1 says only that a hydraulic actuator (then a second) was repaired by cold spray and mentions interconnected
@@ -80,11 +80,11 @@ model:
   - 320.0
   - 150.0
   - 131.5
-  volume_mm3: 4788085.8
+  volume_mm3: 4788195.7
   valid_solid: true
-  mass_g_in_original_material: 37347.1
-  mass_g_in_AlSi10Mg: 12784.2
-  stl_triangles: 3574
+  mass_g_in_original_material: 37347.9
+  mass_g_in_AlSi10Mg: 12784.5
+  stl_triangles: 3700
 ft1:
   beds:
     T3 (112 x 51 mm, 11 mm tall):

@@ -52,7 +52,7 @@ Nothing about the shape is published. A round multi-cone ceiling diffuser stands
 
 ## Model and FT-1
 
-- Bounding box 257.8 × 257.9 × 85.0 mm, volume 171.1 cm³ (1360.2 g in 316L by handbook density; 456.8 g in AlSi10Mg), valid solid: True.
+- Bounding box 258.0 × 258.0 × 85.0 mm, volume 171.1 cm³ (1360.0 g in 316L by handbook density; 456.8 g in AlSi10Mg), valid solid: True.
 - **FT-1:** does not fit full size; best is 0.139x on D40 (39.8 mm, 15 mm tall) (or print a full-size section).
   - T3 (112 x 51 mm, 11 mm tall): largest scale 0.129 (up axis z, height 85.0 mm)
   - D40 (39.8 mm, 15 mm tall): largest scale 0.139 (up axis z, height 85.0 mm)

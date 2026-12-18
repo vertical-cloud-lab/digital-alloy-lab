@@ -50,7 +50,7 @@ NAVSEA's slide (S1) shows the part once, as a 177 x 135 px photo. Read at 4x: a 
 
 ## Model and FT-1
 
-- Bounding box 165.6 × 165.7 × 70.3 mm, volume 127.1 cm³ (1010.1 g in 316L by handbook density; 339.2 g in AlSi10Mg), valid solid: True.
+- Bounding box 165.7 × 165.7 × 70.3 mm, volume 127.0 cm³ (1009.8 g in 316L by handbook density; 339.1 g in AlSi10Mg), valid solid: True.
 - **FT-1:** does not fit full size; best is 0.213x on D40 (39.8 mm, 15 mm tall) (or print a full-size section).
   - T3 (112 x 51 mm, 11 mm tall): largest scale 0.156 (up axis z, height 70.33 mm)
   - D40 (39.8 mm, 15 mm tall): largest scale 0.213 (up axis z, height 70.33 mm)

@@ -2,7 +2,7 @@ slug: trentino-sviluppo-nacra17-ti64-mainsheet-pulley
 part: 'Mainsail pulley (mainsheet block), Italy''s Nacra 17 at Paris 2024: grade 23 titanium by PBF (typical dinghy
   block, size est.)'
 catalog_id: trentino-sviluppo-nacra17-ti64-mainsheet-pulley
-generated_utc: '2026-12-18T08:09:04Z'
+generated_utc: '2026-12-18T09:24:19Z'
 fidelity:
   grade: D
   reason: S1 gives the alloy, process and savings (about 60 % less volume, almost 50 % less mass) but no dimension
@@ -73,11 +73,11 @@ model:
   - 55.0
   - 18.0
   - 85.0
-  volume_mm3: 20377.7
+  volume_mm3: 20377.3
   valid_solid: true
   mass_g_in_original_material: 90.3
   mass_g_in_AlSi10Mg: 54.4
-  stl_triangles: 2840
+  stl_triangles: 2888
 ft1:
   beds:
     T3 (112 x 51 mm, 11 mm tall):
@@ -85,8 +85,8 @@ ft1:
       up_axis: y
       turn_deg: 37.0
       footprint_mm:
-      - 67.26
-      - 76.62
+      - 67.29
+      - 76.63
       height_mm: 18.0
       fits_full_size: false
     D40 (39.8 mm, 15 mm tall):

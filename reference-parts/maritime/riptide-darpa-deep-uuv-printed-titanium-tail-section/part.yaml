@@ -2,7 +2,7 @@ slug: riptide-darpa-deep-uuv-printed-titanium-tail-section
 part: Printed titanium tail section of Riptide's deep-rated 7.5 in micro-UUV (DARPA Phase II SBIR, 1,500 m design
   depth)
 catalog_id: riptide-darpa-deep-uuv-printed-titanium-tail-section
-generated_utc: '2026-12-18T06:55:51Z'
+generated_utc: '2026-12-18T09:28:27Z'
 fidelity:
   grade: C
   reason: The 7.5 in diameter is stated (S1, S2); length, spigot, side port, hub and rib count are scaled from it
@@ -119,13 +119,13 @@ still_guessed:
 model:
   bbox_mm:
   - 190.5
-  - 190.441
+  - 190.437
   - 168.0
-  volume_mm3: 1976417.3
+  volume_mm3: 1976196.1
   valid_solid: true
-  mass_g_in_original_material: 8755.5
-  mass_g_in_AlSi10Mg: 5277.0
-  stl_triangles: 3738
+  mass_g_in_original_material: 8754.5
+  mass_g_in_AlSi10Mg: 5276.4
+  stl_triangles: 5176
 ft1:
   beds:
     T3 (112 x 51 mm, 11 mm tall):

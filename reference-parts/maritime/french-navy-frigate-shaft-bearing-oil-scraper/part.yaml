@@ -1,7 +1,7 @@
 slug: french-navy-frigate-shaft-bearing-oil-scraper
 part: Oil scraper for propeller shaft-line bearings of a French Navy frigate, LPBF aluminum (AddUp FormUp 350)
 catalog_id: french-navy-frigate-shaft-bearing-oil-scraper
-generated_utc: '2026-12-18T03:09:10Z'
+generated_utc: '2026-12-18T09:21:23Z'
 fidelity:
   grade: C
   reason: S2 states the part's size (127 x 110 mm) and mass (224 g); the profile is scaled from the original drawing
@@ -125,11 +125,11 @@ model:
   - 127.0
   - 38.4
   - 62.0
-  volume_mm3: 84009.0
+  volume_mm3: 83981.1
   valid_solid: true
-  mass_g_in_original_material: 224.3
-  mass_g_in_AlSi10Mg: 224.3
-  stl_triangles: 100
+  mass_g_in_original_material: 224.2
+  mass_g_in_AlSi10Mg: 224.2
+  stl_triangles: 124
 ft1:
   beds:
     T3 (112 x 51 mm, 11 mm tall):

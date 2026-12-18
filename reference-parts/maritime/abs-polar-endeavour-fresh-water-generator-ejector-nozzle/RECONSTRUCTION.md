@@ -55,11 +55,11 @@ A revolved and extruded stack: male thread (plain cylinder at the major diameter
 
 ## Model and FT-1
 
-- Bounding box 57.0 × 57.0 × 60.0 mm, volume 59.4 cm³ (472.4 g in 316L by handbook density; 158.7 g in AlSi10Mg), valid solid: True.
+- Bounding box 57.0 × 57.0 × 60.0 mm, volume 59.4 cm³ (472.4 g in 316L by handbook density; 158.6 g in AlSi10Mg), valid solid: True.
 - **FT-1:** does not fit full size; best is 0.263x on D40 (39.8 mm, 15 mm tall) (or print a full-size section).
-  - T3 (112 x 51 mm, 11 mm tall): largest scale 0.193 (up axis x, height 57.0 mm)
-  - D40 (39.8 mm, 15 mm tall): largest scale 0.263 (up axis x, height 57.0 mm)
-  - D25 (24.8 mm, 15 mm tall): largest scale 0.263 (up axis x, height 57.0 mm)
+  - T3 (112 x 51 mm, 11 mm tall): largest scale 0.193 (up axis x, height 56.99 mm)
+  - D40 (39.8 mm, 15 mm tall): largest scale 0.263 (up axis x, height 56.99 mm)
+  - D25 (24.8 mm, 15 mm tall): largest scale 0.263 (up axis x, height 56.99 mm)
 - Fine features: none flagged
 - Full-size section that fits: a full-size 11 mm slice across the hex and bore fits T3 (57 mm collar); the whole nozzle at about 0.25x fits D40
 

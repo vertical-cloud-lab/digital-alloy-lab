@@ -2,7 +2,7 @@ slug: pelagus-khi-epic-salina-waam-nab-blade
 part: Replacement bow-thruster propeller blade in NAB, wire-arc printed for the gas carrier Epic Salina (Pelagus
   3D, Kawasaki Heavy Industries)
 catalog_id: pelagus-khi-epic-salina-waam-nab-blade
-generated_utc: '2026-12-17T22:15:14Z'
+generated_utc: '2026-12-18T09:28:15Z'
 fidelity:
   grade: D
   reason: no dimension is published; outline, palm, bolt pockets, hub ratio and blade width are proportioned from
@@ -126,14 +126,14 @@ still_guessed:
 - palm thickness and bolt pattern
 model:
   bbox_mm:
-  - 208.105
-  - 682.806
-  - 505.188
-  volume_mm3: 5931685.7
+  - 208.113
+  - 682.949
+  - 505.087
+  volume_mm3: 5927439.4
   valid_solid: true
-  mass_g_in_original_material: 45318.1
-  mass_g_in_AlSi10Mg: 15837.6
-  stl_triangles: 5608
+  mass_g_in_original_material: 45285.6
+  mass_g_in_AlSi10Mg: 15826.3
+  stl_triangles: 11008
 ft1:
   beds:
     T3 (112 x 51 mm, 11 mm tall):
@@ -141,8 +141,8 @@ ft1:
       up_axis: x
       turn_deg: 0.0
       footprint_mm:
-      - 682.81
-      - 505.19
+      - 682.95
+      - 505.09
       height_mm: 208.11
       fits_full_size: false
     D40 (39.8 mm, 15 mm tall):
@@ -154,8 +154,8 @@ ft1:
     D25 (24.8 mm, 15 mm tall):
       scale: 0.0297
       up_axis: z
-      footprint_dia_mm: 700.51
-      height_mm: 505.19
+      footprint_dia_mm: 700.71
+      height_mm: 505.09
       fits_full_size: false
   margin_mm: 2.0
   fits_full_size_on: []

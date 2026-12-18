@@ -54,7 +54,7 @@ A flat back disc with a raised boss, and twelve vanes extruded from backward-cur
 
 ## Model and FT-1
 
-- Bounding box 559.7 × 559.8 × 52.0 mm, volume 6057.1 cm³ (48154.3 g in 316L by handbook density; 16172.6 g in AlSi10Mg), valid solid: True.
+- Bounding box 560.0 × 559.8 × 52.0 mm, volume 6056.6 cm³ (48150.2 g in 316L by handbook density; 16171.2 g in AlSi10Mg), valid solid: True.
 - **FT-1:** does not fit full size; best is 0.084x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section).
   - T3 (112 x 51 mm, 11 mm tall): largest scale 0.084 (up axis z, height 52.0 mm)
   - D40 (39.8 mm, 15 mm tall): largest scale 0.0639 (up axis z, height 52.0 mm)

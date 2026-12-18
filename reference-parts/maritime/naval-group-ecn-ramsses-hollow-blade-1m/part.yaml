@@ -2,7 +2,7 @@ slug: naval-group-ecn-ramsses-hollow-blade-1m
 part: Hollow propeller blade demonstrator No. 1 (1/3 scale, 1 m high), WAAM duplex stainless steel (Naval Group,
   Centrale Nantes, RAMSSES)
 catalog_id: naval-group-ecn-ramsses-hollow-blade-1m
-generated_utc: '2026-12-17T23:01:12Z'
+generated_utc: '2026-12-18T09:23:13Z'
 fidelity:
   grade: D
   reason: S1-S3 give the blade height, scale, process, filler and the design wall thickness at full scale, but no
@@ -114,13 +114,13 @@ still_guessed:
 model:
   bbox_mm:
   - 618.987
-  - 788.963
+  - 789.066
   - 1010.725
-  volume_mm3: 30174319.4
+  volume_mm3: 30156824.5
   valid_solid: true
-  mass_g_in_original_material: 235359.7
-  mass_g_in_AlSi10Mg: 80565.4
-  stl_triangles: 6646
+  mass_g_in_original_material: 235223.2
+  mass_g_in_AlSi10Mg: 80518.7
+  stl_triangles: 8938
 ft1:
   beds:
     T3 (112 x 51 mm, 11 mm tall):
@@ -128,7 +128,7 @@ ft1:
       up_axis: x
       turn_deg: 0.0
       footprint_mm:
-      - 788.96
+      - 789.07
       - 1010.72
       height_mm: 618.99
       fits_full_size: false
@@ -142,7 +142,7 @@ ft1:
       scale: 0.0188
       up_axis: y
       footprint_dia_mm: 1106.99
-      height_mm: 788.96
+      height_mm: 789.07
       fits_full_size: false
   margin_mm: 2.0
   fits_full_size_on: []

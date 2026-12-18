@@ -11,7 +11,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / "_lib"))
 import cadquery as cq  # noqa: E402
-from refpart import Dim, Part, Source, finish  # noqa: E402
+from refpart import Dim, Part, Source, finish, volume_mm3  # noqa: E402
 
 # ---- hollow blade helpers (local to this part) ----
 from marine_shapes import _section_wire, _interp, B_SERIES_CHORD, KA_TYPE_CHORD, blade_loft  # noqa: E402
@@ -103,8 +103,8 @@ honey = slab.cut(hexp).intersect(cavw)
 shell = blade.cut(cavw)
 body = shell.union(honey).union(palm)
 SHAPE = cq.Workplane("XY").add(body.val())
-V_cav = cav.Volume() / 1e3
-V_honey = honey.val().Volume() / 1e3
+V_cav = volume_mm3(cav) / 1e3
+V_honey = volume_mm3(honey) / 1e3
 
 part = Part(
     slug="kongsberg-slm-hollow-thruster-blade-ti-honeycomb", sources=S, dims=d,

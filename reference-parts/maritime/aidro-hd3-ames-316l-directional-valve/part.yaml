@@ -1,7 +1,7 @@
 slug: aidro-hd3-ames-316l-directional-valve
 part: Aidro HD3-AMES printed 316L directional-control valve body (CETOP 03 / NG6 subplate, marine hydraulics)
 catalog_id: aidro-hd3-ames-316l-directional-valve
-generated_utc: '2026-12-18T03:26:17Z'
+generated_utc: '2026-12-18T09:20:00Z'
 fidelity:
   grade: C
   reason: Aidro's brochure (S4) has photos of this printed body; its form (spool housing with open end bosses, four
@@ -182,11 +182,11 @@ model:
   - 74.0
   - 47.998
   - 45.0
-  volume_mm3: 46137.6
+  volume_mm3: 46136.4
   valid_solid: true
   mass_g_in_original_material: 366.8
   mass_g_in_AlSi10Mg: 123.2
-  stl_triangles: 39280
+  stl_triangles: 39470
 ft1:
   beds:
     T3 (112 x 51 mm, 11 mm tall):

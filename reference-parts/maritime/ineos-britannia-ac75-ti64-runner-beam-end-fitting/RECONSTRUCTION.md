@@ -50,11 +50,11 @@ Only the name and two build details are published. A socket over the beam end, s
 
 ## Model and FT-1
 
-- Bounding box 192.0 × 76.0 × 76.0 mm, volume 320.8 cm³ (1421.0 g in Ti-6Al-4V by handbook density; 856.5 g in AlSi10Mg), valid solid: True.
+- Bounding box 192.0 × 76.0 × 76.0 mm, volume 320.7 cm³ (1420.9 g in Ti-6Al-4V by handbook density; 856.4 g in AlSi10Mg), valid solid: True.
 - **FT-1:** does not fit full size; best is 0.179x on D40 (39.8 mm, 15 mm tall) (or print a full-size section).
-  - T3 (112 x 51 mm, 11 mm tall): largest scale 0.145 (up axis z, height 75.98 mm)
-  - D40 (39.8 mm, 15 mm tall): largest scale 0.179 (up axis z, height 75.98 mm)
-  - D25 (24.8 mm, 15 mm tall): largest scale 0.104 (up axis z, height 75.98 mm)
+  - T3 (112 x 51 mm, 11 mm tall): largest scale 0.145 (up axis z, height 75.99 mm)
+  - D40 (39.8 mm, 15 mm tall): largest scale 0.179 (up axis z, height 75.99 mm)
+  - D25 (24.8 mm, 15 mm tall): largest scale 0.104 (up axis z, height 75.99 mm)
 - Fine features: none flagged
 - Full-size section that fits: none cut: a guessed shape (grade D); the 60 mm wide tang is wider than T3's 47 mm, so an 11 mm slab of it would fit T3 at about 0.75x
 

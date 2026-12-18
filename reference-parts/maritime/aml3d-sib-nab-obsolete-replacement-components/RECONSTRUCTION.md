@@ -46,11 +46,11 @@ Nothing about the shape is published. A flanged tee in NAB stands in for a seawa
 
 ## Model and FT-1
 
-- Bounding box 300.0 × 190.0 × 245.2 mm, volume 2326.3 cm³ (17772.8 g in NAB (C95800) by handbook density; 6211.2 g in AlSi10Mg), valid solid: True.
-- **FT-1:** does not fit full size; best is 0.079x on D40 (39.8 mm, 15 mm tall) (or print a full-size section).
-  - T3 (112 x 51 mm, 11 mm tall): largest scale 0.0579 (up axis y, height 189.97 mm)
-  - D40 (39.8 mm, 15 mm tall): largest scale 0.079 (up axis y, height 189.97 mm)
-  - D25 (24.8 mm, 15 mm tall): largest scale 0.0586 (up axis z, height 245.25 mm)
+- Bounding box 300.0 × 190.4 × 245.2 mm, volume 2326.1 cm³ (17771.0 g in NAB (C95800) by handbook density; 6210.6 g in AlSi10Mg), valid solid: True.
+- **FT-1:** does not fit full size; best is 0.0788x on D40 (39.8 mm, 15 mm tall) (or print a full-size section).
+  - T3 (112 x 51 mm, 11 mm tall): largest scale 0.0578 (up axis y, height 190.4 mm)
+  - D40 (39.8 mm, 15 mm tall): largest scale 0.0788 (up axis y, height 190.4 mm)
+  - D25 (24.8 mm, 15 mm tall): largest scale 0.0585 (up axis z, height 245.25 mm)
 - Fine features: none flagged
 - Full-size section that fits: the whole tee (about 300 x 190 x 245 mm) is too big for FT-1; a full-size 100 x 45 mm slice through a flange, the tee junction and the wall, 11 mm thick, fits T3
 

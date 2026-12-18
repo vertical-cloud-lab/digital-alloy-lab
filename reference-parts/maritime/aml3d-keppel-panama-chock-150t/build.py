@@ -8,7 +8,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / "_lib"))
 import cadquery as cq  # noqa: E402
-from refpart import Dim, Part, Source, finish  # noqa: E402
+from refpart import Dim, Part, Source, finish, volume_mm3  # noqa: E402
 
 S = [
     Source("S1", "Keppel receives DNV verification certificate for the world's largest 3D printed shipboard fitting", "DNV", "2021-09-14",
@@ -76,7 +76,7 @@ def chock(H):
 
 
 s0 = chock(1000.0)
-k = (v("mass") / (RHO * s0.val().Volume())) ** (1.0 / 3.0)
+k = (v("mass") / (RHO * volume_mm3(s0))) ** (1.0 / 3.0)
 H = round(1000.0 * k, 1)
 d["H"].value = H
 SHAPE = chock(H)

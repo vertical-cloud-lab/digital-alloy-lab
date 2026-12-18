@@ -55,7 +55,7 @@ The shared closed-impeller shape (backward-curved blades between a back disc and
 
 ## Model and FT-1
 
-- Bounding box 199.9 × 199.9 × 46.8 mm, volume 521.2 cm³ (4268.7 g in IN718 by handbook density; 1391.6 g in AlSi10Mg), valid solid: True.
+- Bounding box 200.0 × 200.0 × 46.8 mm, volume 521.2 cm³ (4268.3 g in IN718 by handbook density; 1391.5 g in AlSi10Mg), valid solid: True.
 - **FT-1:** does not fit full size; best is 0.235x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section).
   - T3 (112 x 51 mm, 11 mm tall): largest scale 0.235 (up axis z, height 46.8 mm)
   - D40 (39.8 mm, 15 mm tall): largest scale 0.179 (up axis z, height 46.8 mm)

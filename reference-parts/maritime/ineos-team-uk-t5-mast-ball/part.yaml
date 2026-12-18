@@ -2,7 +2,7 @@ slug: ineos-team-uk-t5-mast-ball
 part: 'Mast ball (mast step), INEOS TEAM UK T5 test boat: printed by Renishaw, material not stated (typical hollow
   mast step ball, size est.)'
 catalog_id: ineos-team-uk-t5-mast-ball
-generated_utc: '2026-12-18T08:04:26Z'
+generated_utc: '2026-12-18T09:22:37Z'
 fidelity:
   grade: D
   reason: S1 names the part and its job but gives no dimension, material or part photo; the form is a typical mast
@@ -90,41 +90,41 @@ still_guessed:
 - the material
 model:
   bbox_mm:
-  - 89.906
-  - 89.76
+  - 89.978
+  - 89.992
   - 143.1
-  volume_mm3: 261689.7
+  volume_mm3: 261613.2
   valid_solid: true
-  mass_g_in_original_material: 1159.3
-  mass_g_in_AlSi10Mg: 698.7
-  stl_triangles: 5370
+  mass_g_in_original_material: 1158.9
+  mass_g_in_AlSi10Mg: 698.5
+  stl_triangles: 15854
 ft1:
   beds:
     T3 (112 x 51 mm, 11 mm tall):
-      scale: 0.1225
-      up_axis: y
+      scale: 0.1223
+      up_axis: x
       turn_deg: 0.0
       footprint_mm:
-      - 89.91
+      - 89.99
       - 143.1
-      height_mm: 89.76
+      height_mm: 89.98
       fits_full_size: false
     D40 (39.8 mm, 15 mm tall):
-      scale: 0.1671
-      up_axis: y
-      footprint_dia_mm: 147.46
-      height_mm: 89.76
+      scale: 0.1667
+      up_axis: x
+      footprint_dia_mm: 147.47
+      height_mm: 89.98
       fits_full_size: false
     D25 (24.8 mm, 15 mm tall):
       scale: 0.1411
       up_axis: y
       footprint_dia_mm: 147.46
-      height_mm: 89.76
+      height_mm: 89.99
       fits_full_size: false
   margin_mm: 2.0
   fits_full_size_on: []
   best_bed: D40 (39.8 mm, 15 mm tall)
-  best_scale: 0.1671
+  best_scale: 0.1667
   fine_features:
   - none flagged
   verdict: does not fit full size; best is 0.167x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)

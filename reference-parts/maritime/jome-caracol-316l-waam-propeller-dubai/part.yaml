@@ -2,7 +2,7 @@ slug: jome-caracol-316l-waam-propeller-dubai
 part: Three-blade 316L replacement propeller, wire-arc printed from a 3D scan (JOME Engineering, Dubai, on a Caracol
   Vipra AM)
 catalog_id: jome-caracol-316l-waam-propeller-dubai
-generated_utc: '2026-12-17T22:18:53Z'
+generated_utc: '2026-12-18T09:22:48Z'
 fidelity:
   grade: C
   reason: diameter, blade count and finished mass stated (S1); hub and blade outline proportioned from S1's photos,
@@ -99,12 +99,12 @@ model:
   bbox_mm:
   - 206.966
   - 640.173
-  - 630.342
-  volume_mm3: 3237393.8
+  - 630.408
+  volume_mm3: 3232764.8
   valid_solid: true
-  mass_g_in_original_material: 25737.3
-  mass_g_in_AlSi10Mg: 8643.8
-  stl_triangles: 10190
+  mass_g_in_original_material: 25700.5
+  mass_g_in_AlSi10Mg: 8631.5
+  stl_triangles: 23360
 ft1:
   beds:
     T3 (112 x 51 mm, 11 mm tall):
@@ -113,7 +113,7 @@ ft1:
       turn_deg: 0.0
       footprint_mm:
       - 640.17
-      - 630.34
+      - 630.41
       height_mm: 206.97
       fits_full_size: false
     D40 (39.8 mm, 15 mm tall):

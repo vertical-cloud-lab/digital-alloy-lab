@@ -54,7 +54,7 @@ A repair part: the repaired thin rim is part of the solid. A toothed ring of 180
 
 ## Model and FT-1
 
-- Bounding box 189.9 × 189.9 × 51.0 mm, volume 650.6 cm³ (5107.0 g in AISI 4340 by handbook density; 1737.0 g in AlSi10Mg), valid solid: True.
+- Bounding box 189.9 × 190.0 × 51.0 mm, volume 650.6 cm³ (5107.0 g in AISI 4340 by handbook density; 1737.0 g in AlSi10Mg), valid solid: True.
 - **FT-1:** does not fit full size; best is 0.216x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section).
   - T3 (112 x 51 mm, 11 mm tall): largest scale 0.216 (up axis z, height 51.0 mm)
   - D40 (39.8 mm, 15 mm tall): largest scale 0.188 (up axis z, height 51.0 mm)

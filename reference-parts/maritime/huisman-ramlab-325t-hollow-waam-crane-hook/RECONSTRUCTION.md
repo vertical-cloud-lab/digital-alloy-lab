@@ -57,11 +57,11 @@ RAMLAB's render in S1 (524 x 433 px) shows a hub (octagonal collar with a bore o
 
 ## Model and FT-1
 
-- Bounding box 855.9 × 855.9 × 973.4 mm, volume 125279.0 cm³ (983440.1 g in HSLA steel by handbook density; 334494.9 g in AlSi10Mg), valid solid: True.
+- Bounding box 858.2 × 858.2 × 973.4 mm, volume 125171.0 cm³ (982592.7 g in HSLA steel by handbook density; 334206.7 g in AlSi10Mg), valid solid: True.
 - **FT-1:** does not fit full size; best is 0.0175x on D40 (39.8 mm, 15 mm tall) (or print a full-size section).
-  - T3 (112 x 51 mm, 11 mm tall): largest scale 0.0129 (up axis x, height 855.92 mm)
-  - D40 (39.8 mm, 15 mm tall): largest scale 0.0175 (up axis x, height 855.92 mm)
-  - D25 (24.8 mm, 15 mm tall): largest scale 0.0175 (up axis x, height 855.92 mm)
+  - T3 (112 x 51 mm, 11 mm tall): largest scale 0.0128 (up axis x, height 858.18 mm)
+  - D40 (39.8 mm, 15 mm tall): largest scale 0.0175 (up axis x, height 858.18 mm)
+  - D25 (24.8 mm, 15 mm tall): largest scale 0.0175 (up axis x, height 858.18 mm)
 - Fine features: none flagged
 - Full-size section that fits: a full-size 11 mm slab of one hollow prong section (about 300 x 280 mm) exceeds T3; print the whole hook at 0.04x, or a 0.15x prong section slab
 

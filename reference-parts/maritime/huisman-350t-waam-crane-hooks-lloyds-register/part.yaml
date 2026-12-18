@@ -1,7 +1,7 @@
 slug: huisman-350t-waam-crane-hooks-lloyds-register
 part: Huisman 350 t SWL WAAM double crane hook, about 170 x 130 cm and 1,700 kg (four certified by Lloyd's Register)
 catalog_id: huisman-350t-waam-crane-hooks-lloyds-register
-generated_utc: '2026-12-17T22:35:49Z'
+generated_utc: '2026-12-18T09:21:03Z'
 fidelity:
   grade: C
   reason: outline, pin hole and tip holes scaled from a face-on photo (S2) using the stated 170 cm width (S1); thickness
@@ -100,7 +100,7 @@ dimensions:
     source: 'S2 photo: small hole at each horn tip (latch or tag line), about 15 px'
     uncertainty: +-15 mm
   t:
-    value: 179.0
+    value: 176.0
     unit: mm
     source: 'S1 mass: plate thickness solved so the solid weighs 1,700 kg'
     uncertainty: +-15 %
@@ -124,43 +124,43 @@ still_guessed:
 model:
   bbox_mm:
   - 1700.0
-  - 179.0
-  - 1300.0
-  volume_mm3: 215983801.9
+  - 176.0
+  - 1301.15
+  volume_mm3: 216473607.9
   valid_solid: true
-  mass_g_in_original_material: 1695472.8
-  mass_g_in_AlSi10Mg: 576676.8
-  stl_triangles: 4768
+  mass_g_in_original_material: 1699317.8
+  mass_g_in_AlSi10Mg: 577984.5
+  stl_triangles: 17700
 ft1:
   beds:
     T3 (112 x 51 mm, 11 mm tall):
-      scale: 0.0362
+      scale: 0.0361
       up_axis: y
       turn_deg: 0.0
       footprint_mm:
       - 1700.0
-      - 1300.0
-      height_mm: 179.0
+      - 1301.15
+      height_mm: 176.0
       fits_full_size: false
     D40 (39.8 mm, 15 mm tall):
       scale: 0.021
       up_axis: y
-      footprint_dia_mm: 1706.39
-      height_mm: 179.0
+      footprint_dia_mm: 1706.42
+      height_mm: 176.0
       fits_full_size: false
     D25 (24.8 mm, 15 mm tall):
       scale: 0.0122
       up_axis: y
-      footprint_dia_mm: 1706.39
-      height_mm: 179.0
+      footprint_dia_mm: 1706.42
+      height_mm: 176.0
       fits_full_size: false
   margin_mm: 2.0
   fits_full_size_on: []
   best_bed: T3 (112 x 51 mm, 11 mm tall)
-  best_scale: 0.0362
+  best_scale: 0.0361
   fine_features:
   - none flagged
-  verdict: does not fit full size; best is 0.0362x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section)
+  verdict: does not fit full size; best is 0.0361x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section)
 files:
   step: huisman-350t-waam-crane-hooks-lloyds-register.step
   stl: huisman-350t-waam-crane-hooks-lloyds-register.stl

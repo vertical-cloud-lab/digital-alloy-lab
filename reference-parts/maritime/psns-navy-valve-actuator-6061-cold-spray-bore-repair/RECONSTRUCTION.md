@@ -53,11 +53,11 @@ A typical block-type valve body: a blind 100 mm bore 195 mm deep from a flanged 
 
 ## Model and FT-1
 
-- Bounding box 220.0 × 220.0 × 250.0 mm, volume 6046.1 cm³ (16324.4 g in Al 6061 by handbook density; 16143.1 g in AlSi10Mg), valid solid: True.
+- Bounding box 220.0 × 220.0 × 250.0 mm, volume 6046.2 cm³ (16324.8 g in Al 6061 by handbook density; 16143.4 g in AlSi10Mg), valid solid: True.
 - **FT-1:** does not fit full size; best is 0.0682x on D40 (39.8 mm, 15 mm tall) (or print a full-size section).
   - T3 (112 x 51 mm, 11 mm tall): largest scale 0.05 (up axis x, height 220.0 mm)
   - D40 (39.8 mm, 15 mm tall): largest scale 0.0682 (up axis x, height 220.0 mm)
-  - D25 (24.8 mm, 15 mm tall): largest scale 0.0653 (up axis y, height 220.0 mm)
+  - D25 (24.8 mm, 15 mm tall): largest scale 0.0653 (up axis x, height 220.0 mm)
 - Fine features: none flagged
 - Full-size section that fits: a 39 mm disk of body wall with a 1 mm sprayed layer on the curved bore face fits D40; it is a cold spray coupon, not an LPBF part
 

@@ -56,7 +56,7 @@ S1 slide 8 states the size (about 268 x 266 x 113 mm) and shows a CAD render, 32
 
 ## Model and FT-1
 
-- Bounding box 268.0 × 116.0 × 266.0 mm, volume 1384.7 cm³ (3697.1 g in AlSi10Mg by handbook density; 3697.1 g in AlSi10Mg), valid solid: True.
+- Bounding box 268.0 × 116.0 × 266.0 mm, volume 1384.7 cm³ (3697.0 g in AlSi10Mg by handbook density; 3697.0 g in AlSi10Mg), valid solid: True.
 - **FT-1:** does not fit full size; best is 0.0948x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section).
   - T3 (112 x 51 mm, 11 mm tall): largest scale 0.0948 (up axis y, height 116.0 mm)
   - D40 (39.8 mm, 15 mm tall): largest scale 0.0948 (up axis y, height 116.0 mm)

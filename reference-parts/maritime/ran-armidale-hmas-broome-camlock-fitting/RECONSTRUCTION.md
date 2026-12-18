@@ -65,11 +65,11 @@ Photo S3 (1280 x 947 px) scaled from the 2 in hose-shank OD of S2 (52.4 mm = 292
 
 ## Model and FT-1
 
-- Bounding box 151.0 × 76.0 × 95.0 mm, volume 181.6 cm³ (490.3 g in Al 6061 by handbook density; 484.8 g in AlSi10Mg), valid solid: True.
+- Bounding box 151.0 × 76.0 × 95.0 mm, volume 181.6 cm³ (490.2 g in Al 6061 by handbook density; 484.8 g in AlSi10Mg), valid solid: True.
 - **FT-1:** does not fit full size; best is 0.197x on D40 (39.8 mm, 15 mm tall) (or print a full-size section).
-  - T3 (112 x 51 mm, 11 mm tall): largest scale 0.145 (up axis y, height 76.0 mm)
-  - D40 (39.8 mm, 15 mm tall): largest scale 0.197 (up axis y, height 76.0 mm)
-  - D25 (24.8 mm, 15 mm tall): largest scale 0.126 (up axis z, height 95.0 mm)
+  - T3 (112 x 51 mm, 11 mm tall): largest scale 0.145 (up axis y, height 75.98 mm)
+  - D40 (39.8 mm, 15 mm tall): largest scale 0.197 (up axis y, height 75.98 mm)
+  - D25 (24.8 mm, 15 mm tall): largest scale 0.126 (up axis y, height 75.98 mm)
 - Fine features: smallest channel/hole 0.632 mm at 0.197 scale: near FT-1's resolution (< 0.8 mm, est.)
 - Full-size section that fits: a full-size 11 mm slice through the axis (151 x 76 mm) exceeds T3's 112 x 51 mm; the body and cone (68 x 76 mm) slice fits
 

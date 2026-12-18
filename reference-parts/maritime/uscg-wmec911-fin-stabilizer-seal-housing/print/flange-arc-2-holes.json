@@ -4,11 +4,11 @@
  "scale": 1.0,
  "tests": "an arc of the flange at full size, 11 mm from the hull-side face, with two countersunk screw holes: flatness of a thin wide ring segment and countersink geometry",
  "extent_mm": [
-  46.4,
+  46.5,
   107.0,
   11.0
  ],
- "volume_mm3": 42295.0,
+ "volume_mm3": 42286.5,
  "watertight": true,
  "ft1_verdict": "fits full size on T3 (112 x 51 mm, 11 mm tall)",
  "ft1_best_bed": "T3 (112 x 51 mm, 11 mm tall)",

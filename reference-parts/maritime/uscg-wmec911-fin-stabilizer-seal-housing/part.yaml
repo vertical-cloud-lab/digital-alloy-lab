@@ -1,7 +1,7 @@
 slug: uscg-wmec911-fin-stabilizer-seal-housing
 part: 'Fin stabilizer seal housing, USCGC Forward (WMEC 911): stainless steel LPBF (Navy AM Center of Excellence)'
 catalog_id: uscg-wmec911-fin-stabilizer-seal-housing
-generated_utc: '2026-12-17T22:18:52Z'
+generated_utc: '2026-12-18T09:29:25Z'
 fidelity:
   grade: C
   reason: the 15 in OD is stated (S1); the collar, bore and heights are scaled from the build-plate photo and the
@@ -82,23 +82,23 @@ still_guessed:
 - screw size and whether the holes are drilled after printing
 model:
   bbox_mm:
-  - 380.763
-  - 380.882
+  - 381.0
+  - 381.0
   - 73.4
-  volume_mm3: 2943137.4
+  volume_mm3: 2942835.1
   valid_solid: true
-  mass_g_in_original_material: 23397.9
-  mass_g_in_AlSi10Mg: 7858.2
-  stl_triangles: 6876
+  mass_g_in_original_material: 23395.5
+  mass_g_in_AlSi10Mg: 7857.4
+  stl_triangles: 7568
 ft1:
   beds:
     T3 (112 x 51 mm, 11 mm tall):
       scale: 0.1234
       up_axis: z
-      turn_deg: 70.0
+      turn_deg: 45.0
       footprint_mm:
-      - 380.88
-      - 380.76
+      - 380.89
+      - 380.89
       height_mm: 73.4
       fits_full_size: false
     D40 (39.8 mm, 15 mm tall):

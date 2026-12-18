@@ -58,11 +58,11 @@ Scaled from the Navy's photo (S1), downscaled to 611 x 900 px: the base flange i
 
 ## Model and FT-1
 
-- Bounding box 662.0 × 190.4 × 190.4 mm, volume 2403.3 cm³ (19105.9 g in 316L by handbook density; 6416.7 g in AlSi10Mg), valid solid: True.
+- Bounding box 662.0 × 190.4 × 190.5 mm, volume 2402.6 cm³ (19100.9 g in 316L by handbook density; 6415.0 g in AlSi10Mg), valid solid: True.
 - **FT-1:** does not fit full size; best is 0.0578x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section).
-  - T3 (112 x 51 mm, 11 mm tall): largest scale 0.0578 (up axis z, height 190.38 mm)
-  - D40 (39.8 mm, 15 mm tall): largest scale 0.0525 (up axis y, height 190.44 mm)
-  - D25 (24.8 mm, 15 mm tall): largest scale 0.0305 (up axis y, height 190.44 mm)
+  - T3 (112 x 51 mm, 11 mm tall): largest scale 0.0578 (up axis y, height 190.36 mm)
+  - D40 (39.8 mm, 15 mm tall): largest scale 0.0525 (up axis z, height 190.5 mm)
+  - D25 (24.8 mm, 15 mm tall): largest scale 0.0305 (up axis z, height 190.5 mm)
 - Fine features: none flagged
 - Full-size section that fits: an 11 mm slab through the axis of the chamber and throat, trimmed to 108 x 47 mm, fits T3 at full size; the whole eductor is 0.06x
 

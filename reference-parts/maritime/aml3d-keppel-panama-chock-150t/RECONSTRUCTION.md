@@ -51,11 +51,11 @@ S1's first photo shows the chock on timbers, face-on but oblique: the straight d
 
 ## Model and FT-1
 
-- Bounding box 1110.7 × 421.3 × 766.0 mm, volume 184727.8 cm³ (1450113.2 g in Low-carbon steel by handbook density; 493223.2 g in AlSi10Mg), valid solid: True.
+- Bounding box 1110.7 × 421.3 × 766.0 mm, volume 184724.2 cm³ (1450084.9 g in Low-carbon steel by handbook density; 493213.6 g in AlSi10Mg), valid solid: True.
 - **FT-1:** does not fit full size; best is 0.0293x on D40 (39.8 mm, 15 mm tall) (or print a full-size section).
   - T3 (112 x 51 mm, 11 mm tall): largest scale 0.0261 (up axis y, height 421.3 mm)
   - D40 (39.8 mm, 15 mm tall): largest scale 0.0293 (up axis y, height 421.3 mm)
-  - D25 (24.8 mm, 15 mm tall): largest scale 0.0175 (up axis z, height 765.96 mm)
+  - D25 (24.8 mm, 15 mm tall): largest scale 0.0175 (up axis z, height 765.97 mm)
 - Fine features: none flagged
 - Full-size section that fits: a full-size 11 mm slab of the lip with the bell-mouth radius (about 108 x 47 mm) fits T3; or the whole chock at 0.07x
 

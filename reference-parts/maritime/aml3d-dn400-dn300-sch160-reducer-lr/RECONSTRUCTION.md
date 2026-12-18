@@ -52,11 +52,11 @@ A revolved wall profile: a 450 mm OD large-end land, a straight cone, and a smal
 
 ## Model and FT-1
 
-- Bounding box 450.0 × 450.0 × 850.0 mm, volume 38757.5 cm³ (304246.5 g in Low-carbon steel by handbook density; 103482.6 g in AlSi10Mg), valid solid: True.
+- Bounding box 449.9 × 449.9 × 850.0 mm, volume 38745.1 cm³ (304148.9 g in Low-carbon steel by handbook density; 103449.4 g in AlSi10Mg), valid solid: True.
 - **FT-1:** does not fit full size; best is 0.0333x on D40 (39.8 mm, 15 mm tall) (or print a full-size section).
-  - T3 (112 x 51 mm, 11 mm tall): largest scale 0.0244 (up axis x, height 450.0 mm)
-  - D40 (39.8 mm, 15 mm tall): largest scale 0.0333 (up axis x, height 450.0 mm)
-  - D25 (24.8 mm, 15 mm tall): largest scale 0.0221 (up axis x, height 450.0 mm)
+  - T3 (112 x 51 mm, 11 mm tall): largest scale 0.0245 (up axis x, height 449.85 mm)
+  - D40 (39.8 mm, 15 mm tall): largest scale 0.0333 (up axis x, height 449.85 mm)
+  - D25 (24.8 mm, 15 mm tall): largest scale 0.0221 (up axis x, height 449.85 mm)
 - Fine features: none flagged
 - Full-size section that fits: an 11 mm full-size ring slice (wall 41 mm, 450 mm OD) is too wide for T3 or D40; print a 41 x 11 mm wall coupon cut from the cone
 

@@ -58,11 +58,11 @@ S1 gives the valve type, alloy family, machine, boat and requester, and nothing 
 
 ## Model and FT-1
 
-- Bounding box 154.9 × 120.0 × 151.0 mm, volume 758.5 cm³ (6780.9 g in CuNi 70/30 (C71500) by handbook density; 2025.2 g in AlSi10Mg), valid solid: True.
+- Bounding box 155.0 × 120.0 × 151.0 mm, volume 758.3 cm³ (6779.0 g in CuNi 70/30 (C71500) by handbook density; 2024.6 g in AlSi10Mg), valid solid: True.
 - **FT-1:** does not fit full size; best is 0.125x on D40 (39.8 mm, 15 mm tall) (or print a full-size section).
-  - T3 (112 x 51 mm, 11 mm tall): largest scale 0.0917 (up axis y, height 119.96 mm)
-  - D40 (39.8 mm, 15 mm tall): largest scale 0.125 (up axis y, height 119.96 mm)
-  - D25 (24.8 mm, 15 mm tall): largest scale 0.108 (up axis y, height 119.96 mm)
+  - T3 (112 x 51 mm, 11 mm tall): largest scale 0.0917 (up axis y, height 119.99 mm)
+  - D40 (39.8 mm, 15 mm tall): largest scale 0.125 (up axis y, height 119.99 mm)
+  - D25 (24.8 mm, 15 mm tall): largest scale 0.108 (up axis y, height 119.99 mm)
 - Fine features: none flagged
 - Full-size section that fits: an 11 mm slab through both port axes (108 x 47 mm around the seat and the elbow of the flow path) fits T3 at full size
 

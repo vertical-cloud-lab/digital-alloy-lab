@@ -2,7 +2,7 @@ slug: apworks-oracle-team-usa-scalmalloy-forward-organiser
 part: 'Forward organiser of the wing sail''s control system, ORACLE TEAM USA: Scalmalloy by LPBF (typical multi-sheave
   organiser, size est.)'
 catalog_id: apworks-oracle-team-usa-scalmalloy-forward-organiser
-generated_utc: '2026-12-18T08:09:01Z'
+generated_utc: '2026-12-18T09:20:12Z'
 fidelity:
   grade: D
   reason: S1 names the part, its system, its alloy and its 57 % weight saving, but gives no dimension; its photo
@@ -82,11 +82,11 @@ model:
   - 110.0
   - 60.0
   - 55.0
-  volume_mm3: 103153.6
+  volume_mm3: 103151.6
   valid_solid: true
   mass_g_in_original_material: 275.4
   mass_g_in_AlSi10Mg: 275.4
-  stl_triangles: 3740
+  stl_triangles: 3860
 ft1:
   beds:
     T3 (112 x 51 mm, 11 mm tall):

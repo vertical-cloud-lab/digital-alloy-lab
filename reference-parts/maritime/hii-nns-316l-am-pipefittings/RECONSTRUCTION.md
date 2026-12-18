@@ -48,11 +48,11 @@ HII's lead photo (S1) shows five printed concentric reducers. The largest is 250
 
 ## Model and FT-1
 
-- Bounding box 114.2 × 114.3 × 169.0 mm, volume 291.6 cm³ (2318.2 g in 316L by handbook density; 778.6 g in AlSi10Mg), valid solid: True.
+- Bounding box 114.3 × 114.3 × 169.0 mm, volume 291.6 cm³ (2318.3 g in 316L by handbook density; 778.6 g in AlSi10Mg), valid solid: True.
 - **FT-1:** does not fit full size; best is 0.131x on D40 (39.8 mm, 15 mm tall) (or print a full-size section).
-  - T3 (112 x 51 mm, 11 mm tall): largest scale 0.0963 (up axis x, height 114.23 mm)
-  - D40 (39.8 mm, 15 mm tall): largest scale 0.131 (up axis x, height 114.23 mm)
-  - D25 (24.8 mm, 15 mm tall): largest scale 0.105 (up axis y, height 114.26 mm)
+  - T3 (112 x 51 mm, 11 mm tall): largest scale 0.0963 (up axis x, height 114.28 mm)
+  - D40 (39.8 mm, 15 mm tall): largest scale 0.131 (up axis x, height 114.28 mm)
+  - D25 (24.8 mm, 15 mm tall): largest scale 0.105 (up axis x, height 114.28 mm)
 - Fine features: none flagged
 - Full-size section that fits: an 11 mm slab through the axis, trimmed to 108 x 47 mm across the cone, fits T3 at full size; the smaller reducers in the family (NPS 1 and below) fit D40 laid on their side only if under 15 mm
 

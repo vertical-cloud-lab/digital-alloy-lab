@@ -1,7 +1,7 @@
 slug: naval-group-ecn-2018-waam-blade-demonstrator
 part: Full-scale WAAM propeller blade for military use in aluminum bronze (Naval Group, Centrale Nantes, 2018)
 catalog_id: naval-group-ecn-2018-waam-blade-demonstrator
-generated_utc: '2026-12-17T23:17:03Z'
+generated_utc: '2026-12-18T09:23:59Z'
 fidelity:
   grade: D
   reason: S1-S3 state full scale, a large complex-geometry blade, a copper-aluminum alloy and a mass over 300 kg,
@@ -103,13 +103,13 @@ still_guessed:
 model:
   bbox_mm:
   - 624.634
-  - 1274.099
+  - 1275.272
   - 1055.181
-  volume_mm3: 38030605.8
+  volume_mm3: 37991325.0
   valid_solid: true
-  mass_g_in_original_material: 290553.8
-  mass_g_in_AlSi10Mg: 101541.7
-  stl_triangles: 3114
+  mass_g_in_original_material: 290253.7
+  mass_g_in_AlSi10Mg: 101436.8
+  stl_triangles: 6914
 ft1:
   beds:
     T3 (112 x 51 mm, 11 mm tall):
@@ -117,7 +117,7 @@ ft1:
       up_axis: x
       turn_deg: 0.0
       footprint_mm:
-      - 1274.1
+      - 1275.27
       - 1055.18
       height_mm: 624.63
       fits_full_size: false
@@ -130,7 +130,7 @@ ft1:
     D25 (24.8 mm, 15 mm tall):
       scale: 0.0142
       up_axis: z
-      footprint_dia_mm: 1313.94
+      footprint_dia_mm: 1313.78
       height_mm: 1055.18
       fits_full_size: false
   margin_mm: 2.0

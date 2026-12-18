@@ -46,10 +46,10 @@ Nothing about the shape is published. A flanged globe valve body stands in (sphe
 
 ## Model and FT-1
 
-- Bounding box 406.0 × 278.6 × 329.7 mm, volume 7271.8 cm³ (65010.0 g in CuNi 70/30 (C71500) by handbook density; 19415.8 g in AlSi10Mg), valid solid: True.
-- **FT-1:** does not fit full size; best is 0.0538x on D40 (39.8 mm, 15 mm tall) (or print a full-size section).
-  - T3 (112 x 51 mm, 11 mm tall): largest scale 0.0395 (up axis y, height 278.62 mm)
-  - D40 (39.8 mm, 15 mm tall): largest scale 0.0538 (up axis y, height 278.62 mm)
+- Bounding box 406.0 × 279.3 × 329.7 mm, volume 7270.9 cm³ (65001.4 g in CuNi 70/30 (C71500) by handbook density; 19413.2 g in AlSi10Mg), valid solid: True.
+- **FT-1:** does not fit full size; best is 0.0537x on D40 (39.8 mm, 15 mm tall) (or print a full-size section).
+  - T3 (112 x 51 mm, 11 mm tall): largest scale 0.0394 (up axis y, height 279.28 mm)
+  - D40 (39.8 mm, 15 mm tall): largest scale 0.0537 (up axis y, height 279.28 mm)
   - D25 (24.8 mm, 15 mm tall): largest scale 0.0422 (up axis z, height 329.7 mm)
 - Fine features: none flagged
 - Full-size section that fits: the whole body (406 x 279 x 330 mm) is far too big for FT-1; a full-size 100 x 45 mm slice through the body wall, seat bridge and one flange, 11 mm thick, fits T3

@@ -2,7 +2,7 @@ slug: naval-group-andromede-m643-waam-propeller
 part: Five-blade propeller with WAAM-printed blades, French Navy minehunter Andromede (M643), Naval Group and Centrale
   Nantes
 catalog_id: naval-group-andromede-m643-waam-propeller
-generated_utc: '2026-12-17T22:05:55Z'
+generated_utc: '2026-12-18T09:27:51Z'
 fidelity:
   grade: C
   reason: span, blade count and blade mass stated (S1); hub, palm, maximum chord and skew scaled from Naval Group
@@ -144,11 +144,11 @@ model:
   - 750.0
   - 2563.239
   - 2575.908
-  volume_mm3: 181488318.4
+  volume_mm3: 181191284.6
   valid_solid: true
-  mass_g_in_original_material: 1386570.8
-  mass_g_in_AlSi10Mg: 484573.8
-  stl_triangles: 27180
+  mass_g_in_original_material: 1384301.4
+  mass_g_in_AlSi10Mg: 483780.7
+  stl_triangles: 40942
 ft1:
   beds:
     T3 (112 x 51 mm, 11 mm tall):

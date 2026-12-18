@@ -38,7 +38,7 @@ S2's photo (downscaled to 700 x 454 px) shows the hook face-on. Its outer width 
 | `seat_z` | 476 mm | S2 photo: seat bottoms 168 px above the bottom | +-10 % |
 | `tip_z` | 963 mm | S2 photo: horn tips 340 px above the bottom | +-5 % |
 | `tip_hole` | 45 mm | S2 photo: small hole at each horn tip (latch or tag line), about 15 px | +-15 mm |
-| `t` | 179 mm | S1 mass: plate thickness solved so the solid weighs 1,700 kg — filled in at build time | +-15 % |
+| `t` | 176 mm | S1 mass: plate thickness solved so the solid weighs 1,700 kg — filled in at build time | +-15 % |
 | `edge_r` | 60 mm | S2 photo: well-rounded edges (radius est.; not drawn, OCC fails to fillet the spline outline) | +-30 mm |
 
 ## What the evidence pins down
@@ -57,11 +57,11 @@ S2's photo (downscaled to 700 x 454 px) shows the hook face-on. Its outer width 
 
 ## Model and FT-1
 
-- Bounding box 1700.0 × 179.0 × 1300.0 mm, volume 215983.8 cm³ (1695472.8 g in HSLA steel by handbook density; 576676.8 g in AlSi10Mg), valid solid: True.
-- **FT-1:** does not fit full size; best is 0.0362x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section).
-  - T3 (112 x 51 mm, 11 mm tall): largest scale 0.0362 (up axis y, height 179.0 mm)
-  - D40 (39.8 mm, 15 mm tall): largest scale 0.021 (up axis y, height 179.0 mm)
-  - D25 (24.8 mm, 15 mm tall): largest scale 0.0122 (up axis y, height 179.0 mm)
+- Bounding box 1700.0 × 176.0 × 1301.2 mm, volume 216473.6 cm³ (1699317.8 g in HSLA steel by handbook density; 577984.5 g in AlSi10Mg), valid solid: True.
+- **FT-1:** does not fit full size; best is 0.0361x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section).
+  - T3 (112 x 51 mm, 11 mm tall): largest scale 0.0361 (up axis y, height 176.0 mm)
+  - D40 (39.8 mm, 15 mm tall): largest scale 0.021 (up axis y, height 176.0 mm)
+  - D25 (24.8 mm, 15 mm tall): largest scale 0.0122 (up axis y, height 176.0 mm)
 - Fine features: none flagged
 - Full-size section that fits: a full-size slice of a horn tip (11 mm slab, about 108 x 47 mm of the tip with its hole) fits T3; the whole hook at 0.03x
 

@@ -54,7 +54,7 @@ Nothing about the shape is published. A flanged tailpiece stands in: ASME B16.5 
 
 ## Model and FT-1
 
-- Bounding box 190.5 × 190.0 × 181.9 mm, volume 898.5 cm³ (8032.6 g in CuNi 70/30 (C71500) by handbook density; 2399.0 g in AlSi10Mg), valid solid: True.
+- Bounding box 190.5 × 190.5 × 181.9 mm, volume 898.3 cm³ (8031.2 g in CuNi 70/30 (C71500) by handbook density; 2398.6 g in AlSi10Mg), valid solid: True.
 - **FT-1:** does not fit full size; best is 0.0825x on D40 (39.8 mm, 15 mm tall) (or print a full-size section).
   - T3 (112 x 51 mm, 11 mm tall): largest scale 0.0605 (up axis z, height 181.9 mm)
   - D40 (39.8 mm, 15 mm tall): largest scale 0.0825 (up axis z, height 181.9 mm)

@@ -52,7 +52,7 @@ Nothing about the shape is published. A typical operating rod stands in: a round
 
 ## Model and FT-1
 
-- Bounding box 90.0 × 76.5 × 690.0 mm, volume 2228.4 cm³ (17381.3 g in 17-4PH by handbook density; 5949.8 g in AlSi10Mg), valid solid: True.
+- Bounding box 90.0 × 76.5 × 690.0 mm, volume 2228.2 cm³ (17379.8 g in 17-4PH by handbook density; 5949.3 g in AlSi10Mg), valid solid: True.
 - **FT-1:** does not fit full size; best is 0.144x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section).
   - T3 (112 x 51 mm, 11 mm tall): largest scale 0.144 (up axis y, height 76.5 mm)
   - D40 (39.8 mm, 15 mm tall): largest scale 0.0516 (up axis x, height 90.0 mm)

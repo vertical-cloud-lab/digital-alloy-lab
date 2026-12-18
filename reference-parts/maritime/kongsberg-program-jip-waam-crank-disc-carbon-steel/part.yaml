@@ -1,7 +1,7 @@
 slug: kongsberg-program-jip-waam-crank-disc-carbon-steel
 part: Crank disc by WAAM from DNV type-approved carbon-steel wire (Kongsberg Maritime, ProGRAM JIP)
 catalog_id: kongsberg-program-jip-waam-crank-disc-carbon-steel
-generated_utc: '2026-12-17T23:20:45Z'
+generated_utc: '2026-12-18T09:22:52Z'
 fidelity:
   grade: D
   reason: S1 names the part, the process and the type-approved wire; there is no image or size, so a plausible 300
@@ -89,23 +89,23 @@ still_guessed:
 - the grade of the wire (only 'carbon steel')
 model:
   bbox_mm:
-  - 299.814
-  - 299.907
+  - 300.0
+  - 300.0
   - 67.0
-  volume_mm3: 4003975.7
+  volume_mm3: 4003567.0
   valid_solid: true
-  mass_g_in_original_material: 31431.2
-  mass_g_in_AlSi10Mg: 10690.6
-  stl_triangles: 3168
+  mass_g_in_original_material: 31428.0
+  mass_g_in_AlSi10Mg: 10689.5
+  stl_triangles: 3442
 ft1:
   beds:
     T3 (112 x 51 mm, 11 mm tall):
-      scale: 0.1568
+      scale: 0.1567
       up_axis: z
-      turn_deg: 10.0
+      turn_deg: 45.0
       footprint_mm:
-      - 299.91
-      - 299.81
+      - 299.85
+      - 299.85
       height_mm: 67.0
       fits_full_size: false
     D40 (39.8 mm, 15 mm tall):
@@ -123,7 +123,7 @@ ft1:
   margin_mm: 2.0
   fits_full_size_on: []
   best_bed: T3 (112 x 51 mm, 11 mm tall)
-  best_scale: 0.1568
+  best_scale: 0.1567
   fine_features:
   - none flagged
   verdict: does not fit full size; best is 0.157x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section)

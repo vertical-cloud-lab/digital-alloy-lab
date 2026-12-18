@@ -56,7 +56,7 @@ Each gear is an involute spur-gear outline (12 teeth, module 4, 20 deg pressure 
 
 ## Model and FT-1
 
-- Bounding box 240.0 × 60.0 × 110.4 mm, volume 331.0 cm³ (2581.9 g in 17-4PH by handbook density; 883.8 g in AlSi10Mg), valid solid: True.
+- Bounding box 240.0 × 60.0 × 110.4 mm, volume 331.0 cm³ (2581.8 g in 17-4PH by handbook density; 883.8 g in AlSi10Mg), valid solid: True.
 - **FT-1:** does not fit full size; best is 0.183x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section).
   - T3 (112 x 51 mm, 11 mm tall): largest scale 0.183 (up axis y, height 59.99 mm)
   - D40 (39.8 mm, 15 mm tall): largest scale 0.142 (up axis y, height 59.99 mm)

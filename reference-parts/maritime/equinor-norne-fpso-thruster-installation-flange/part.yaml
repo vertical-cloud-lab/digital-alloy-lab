@@ -1,7 +1,7 @@
 slug: equinor-norne-fpso-thruster-installation-flange
 part: Equinor Norne FPSO thruster installation flange, about 3 m and 3 t (printed in Larvik, steel and Inconel)
 catalog_id: equinor-norne-fpso-thruster-installation-flange
-generated_utc: '2026-12-18T03:16:14Z'
+generated_utc: '2026-12-18T09:20:37Z'
 fidelity:
   grade: C
   reason: the ring, drum, hole row and two eyed ears are scaled from the press photo (S3) at about 4.8 mm/px, taken
@@ -136,35 +136,35 @@ still_guessed:
 - that the unpainted ring is the printed part (the caption names the spare part, not the ring)
 model:
   bbox_mm:
-  - 2999.741
-  - 3152.178
+  - 2999.953
+  - 3151.744
   - 443.3
-  volume_mm3: 382181435.1
+  volume_mm3: 382151090.4
   valid_solid: true
-  mass_g_in_original_material: 3000124.3
-  mass_g_in_AlSi10Mg: 1020424.4
-  stl_triangles: 17908
+  mass_g_in_original_material: 2999886.1
+  mass_g_in_AlSi10Mg: 1020343.4
+  stl_triangles: 18628
 ft1:
   beds:
     T3 (112 x 51 mm, 11 mm tall):
       scale: 0.0157
       up_axis: z
-      turn_deg: 58.0
+      turn_deg: 69.0
       footprint_mm:
-      - 3213.64
-      - 2997.85
+      - 3249.71
+      - 2999.44
       height_mm: 443.3
       fits_full_size: false
     D40 (39.8 mm, 15 mm tall):
       scale: 0.011
       up_axis: z
-      footprint_dia_mm: 3258.39
+      footprint_dia_mm: 3258.36
       height_mm: 443.3
       fits_full_size: false
     D25 (24.8 mm, 15 mm tall):
       scale: 0.0064
       up_axis: z
-      footprint_dia_mm: 3258.39
+      footprint_dia_mm: 3258.36
       height_mm: 443.3
       fits_full_size: false
   margin_mm: 2.0

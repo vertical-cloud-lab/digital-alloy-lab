@@ -18,7 +18,7 @@ No third-party image that is not public domain or openly licensed is committed; 
 
 ## Method
 
-blade_loft (Ka-type chord) from the shared library for the outer surface on a bolted palm; an internal cavity lofted through the same sections, inset by the 5 mm skin on each face and about 11 mm plus 2 percent of D at the edges, filled with a plausible hexagonal honeycomb (22 mm cells, 1.2 mm walls, spanwise). Cavity volume 1980 cm3, honeycomb solid 254 cm3.
+blade_loft (Ka-type chord) from the shared library for the outer surface on a bolted palm; an internal cavity lofted through the same sections, inset by the 5 mm skin on each face and about 11 mm plus 2 percent of D at the edges, filled with a plausible hexagonal honeycomb (22 mm cells, 1.2 mm walls, spanwise). Cavity volume 1978 cm3, honeycomb solid 253 cm3.
 
 ## Dimensions
 
@@ -55,11 +55,11 @@ blade_loft (Ka-type chord) from the shared library for the outer surface on a bo
 
 ## Model and FT-1
 
-- Bounding box 280.8 × 422.8 × 525.1 mm, volume 3917.4 cm³ (17354.2 g in Ti-6Al-4V by handbook density; 10459.5 g in AlSi10Mg), valid solid: True.
+- Bounding box 280.8 × 422.7 × 525.1 mm, volume 3914.9 cm³ (17343.0 g in Ti-6Al-4V by handbook density; 10452.8 g in AlSi10Mg), valid solid: True.
 - **FT-1:** does not fit full size; best is 0.0534x on D40 (39.8 mm, 15 mm tall) (or print a full-size section).
   - T3 (112 x 51 mm, 11 mm tall): largest scale 0.0392 (up axis x, height 280.81 mm)
   - D40 (39.8 mm, 15 mm tall): largest scale 0.0534 (up axis x, height 280.81 mm)
-  - D25 (24.8 mm, 15 mm tall): largest scale 0.0355 (up axis y, height 422.82 mm)
+  - D25 (24.8 mm, 15 mm tall): largest scale 0.0355 (up axis y, height 422.73 mm)
 - Fine features: smallest wall 0.0641 mm at 0.0534 scale: BELOW FT-1's resolution (< 0.2 mm, est.)
 - Full-size section that fits: a full-size 11 mm slice across the blade (a 5 mm skin, honeycomb of 22 mm cells; about 100 x 40 mm) fits T3 and tests the 1.2 mm honeycomb walls
 

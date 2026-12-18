@@ -1,7 +1,7 @@
 slug: huisman-oos-serooskerke-36t-waam-crane-hook
 part: Huisman 36 t SWL WAAM crane hook, first class-certified printed crane hook installed on a vessel (OOS Serooskerke)
 catalog_id: huisman-oos-serooskerke-36t-waam-crane-hook
-generated_utc: '2026-12-17T22:16:13Z'
+generated_utc: '2026-12-18T09:22:25Z'
 fidelity:
   grade: D
   reason: no dimension is published; the envelope comes from LR's 'almost nine times larger' remark about the 170
@@ -102,14 +102,14 @@ still_guessed:
 - shank length and thread
 model:
   bbox_mm:
-  - 628.083
-  - 150.111
-  - 830.446
-  volume_mm3: 27198123.3
+  - 627.989
+  - 150.113
+  - 830.503
+  volume_mm3: 27174794.2
   valid_solid: true
-  mass_g_in_original_material: 213505.3
-  mass_g_in_AlSi10Mg: 72619.0
-  stl_triangles: 7488
+  mass_g_in_original_material: 213322.1
+  mass_g_in_AlSi10Mg: 72556.7
+  stl_triangles: 25698
 ft1:
   beds:
     T3 (112 x 51 mm, 11 mm tall):
@@ -117,20 +117,20 @@ ft1:
       up_axis: y
       turn_deg: 60.0
       footprint_mm:
-      - 793.09
-      - 637.09
+      - 793.13
+      - 637.13
       height_mm: 150.11
       fits_full_size: false
     D40 (39.8 mm, 15 mm tall):
       scale: 0.0428
       up_axis: y
-      footprint_dia_mm: 835.79
+      footprint_dia_mm: 835.78
       height_mm: 150.11
       fits_full_size: false
     D25 (24.8 mm, 15 mm tall):
       scale: 0.0249
       up_axis: y
-      footprint_dia_mm: 835.79
+      footprint_dia_mm: 835.78
       height_mm: 150.11
       fits_full_size: false
   margin_mm: 2.0

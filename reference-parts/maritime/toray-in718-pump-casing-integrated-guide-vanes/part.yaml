@@ -1,7 +1,7 @@
 slug: toray-in718-pump-casing-integrated-guide-vanes
 part: Toray Precision Inconel 718 pump casing with integral guide vanes (LPBF)
 catalog_id: toray-in718-pump-casing-integrated-guide-vanes
-generated_utc: '2026-12-18T03:23:51Z'
+generated_utc: '2026-12-18T09:29:22Z'
 fidelity:
   grade: C
   reason: 'size stated by Toray Precision (S3: ODphi150 mm, H50 mm) and four photos of this casing on Toray''s page:
@@ -142,14 +142,14 @@ still_guessed:
 - the hub height
 model:
   bbox_mm:
-  - 147.989
-  - 154.432
+  - 147.993
+  - 154.436
   - 50.0
-  volume_mm3: 261488.9
+  volume_mm3: 262287.2
   valid_solid: true
-  mass_g_in_original_material: 2141.6
-  mass_g_in_AlSi10Mg: 698.2
-  stl_triangles: 13142
+  mass_g_in_original_material: 2148.1
+  mass_g_in_AlSi10Mg: 700.3
+  stl_triangles: 15084
 ft1:
   beds:
     T3 (112 x 51 mm, 11 mm tall):
@@ -158,7 +158,7 @@ ft1:
       turn_deg: 0.0
       footprint_mm:
       - 147.99
-      - 154.43
+      - 154.44
       height_mm: 50.0
       fits_full_size: false
     D40 (39.8 mm, 15 mm tall):
@@ -168,7 +168,7 @@ ft1:
       height_mm: 50.0
       fits_full_size: false
     D25 (24.8 mm, 15 mm tall):
-      scale: 0.1122
+      scale: 0.1121
       up_axis: z
       footprint_dia_mm: 185.47
       height_mm: 50.0

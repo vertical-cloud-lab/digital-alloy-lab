@@ -1,7 +1,7 @@
 slug: huisman-ramlab-325t-hollow-waam-crane-hook
 part: Huisman / RAMLAB hollow four-prong WAAM crane hook, SWL 325 t (2018 consortium with DNV GL, BV and ABS)
 catalog_id: huisman-ramlab-325t-hollow-waam-crane-hook
-generated_utc: '2026-12-17T22:37:34Z'
+generated_utc: '2026-12-18T09:21:55Z'
 fidelity:
   grade: C
   reason: span, height and mass stated (over 1 x 1 m, almost 1,000 kg; S1, S2); hub and prong layout and the hollow
@@ -118,36 +118,36 @@ still_guessed:
 - whether the hook was completed and certified (no report found)
 model:
   bbox_mm:
-  - 855.918
-  - 855.918
-  - 973.43
-  volume_mm3: 125278998.4
+  - 858.181
+  - 858.181
+  - 973.433
+  volume_mm3: 125171040.9
   valid_solid: true
-  mass_g_in_original_material: 983440.1
-  mass_g_in_AlSi10Mg: 334494.9
-  stl_triangles: 12964
+  mass_g_in_original_material: 982592.7
+  mass_g_in_AlSi10Mg: 334206.7
+  stl_triangles: 92732
 ft1:
   beds:
     T3 (112 x 51 mm, 11 mm tall):
-      scale: 0.0129
+      scale: 0.0128
       up_axis: x
       turn_deg: 0.0
       footprint_mm:
-      - 855.92
+      - 858.18
       - 973.43
-      height_mm: 855.92
+      height_mm: 858.18
       fits_full_size: false
     D40 (39.8 mm, 15 mm tall):
       scale: 0.0175
       up_axis: x
-      footprint_dia_mm: 1071.08
-      height_mm: 855.92
+      footprint_dia_mm: 1071.09
+      height_mm: 858.18
       fits_full_size: false
     D25 (24.8 mm, 15 mm tall):
       scale: 0.0175
       up_axis: x
-      footprint_dia_mm: 1071.08
-      height_mm: 855.92
+      footprint_dia_mm: 1071.09
+      height_mm: 858.18
       fits_full_size: false
   margin_mm: 2.0
   fits_full_size_on: []

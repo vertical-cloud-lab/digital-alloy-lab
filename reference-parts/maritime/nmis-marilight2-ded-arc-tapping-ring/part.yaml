@@ -2,7 +2,7 @@ slug: nmis-marilight2-ded-arc-tapping-ring
 part: Topology-optimized tapping ring for a deck or tank opening, DED-Arc (NMIS, MariLight 2), tested and certified
   by Lloyd's Register
 catalog_id: nmis-marilight2-ded-arc-tapping-ring
-generated_utc: '2026-12-18T07:27:37Z'
+generated_utc: '2026-12-18T09:28:05Z'
 fidelity:
   grade: D
   reason: no dimension or alloy is published (S1-S3); the layout follows the project photo of a DED-Arc ring (S2),
@@ -103,23 +103,23 @@ still_guessed:
 - how it is welded in
 model:
   bbox_mm:
-  - 380.0
-  - 378.937
+  - 379.947
+  - 379.974
   - 15.0
-  volume_mm3: 1219105.9
+  volume_mm3: 1218938.6
   valid_solid: true
-  mass_g_in_original_material: 9570.0
-  mass_g_in_AlSi10Mg: 3255.0
-  stl_triangles: 1720
+  mass_g_in_original_material: 9568.7
+  mass_g_in_AlSi10Mg: 3254.6
+  stl_triangles: 2324
 ft1:
   beds:
     T3 (112 x 51 mm, 11 mm tall):
-      scale: 0.124
+      scale: 0.1237
       up_axis: z
-      turn_deg: 0.0
+      turn_deg: 90.0
       footprint_mm:
-      - 380.0
-      - 378.94
+      - 379.97
+      - 379.95
       height_mm: 15.0
       fits_full_size: false
     D40 (39.8 mm, 15 mm tall):
@@ -137,7 +137,7 @@ ft1:
   margin_mm: 2.0
   fits_full_size_on: []
   best_bed: T3 (112 x 51 mm, 11 mm tall)
-  best_scale: 0.124
+  best_scale: 0.1237
   fine_features:
   - none flagged
   verdict: does not fit full size; best is 0.124x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section)

@@ -53,7 +53,7 @@ Plain CadQuery from ratios read off S1's photo: an oval two-bolt flange 1.9 spig
 
 ## Model and FT-1
 
-- Bounding box 63.0 × 41.7 × 37.0 mm, volume 36.6 cm³ (290.9 g in 316L by handbook density; 97.7 g in AlSi10Mg), valid solid: True.
+- Bounding box 63.0 × 41.7 × 37.0 mm, volume 36.6 cm³ (290.8 g in 316L by handbook density; 97.7 g in AlSi10Mg), valid solid: True.
 - **FT-1:** does not fit full size; best is 0.405x on D40 (39.8 mm, 15 mm tall) (or print a full-size section).
   - T3 (112 x 51 mm, 11 mm tall): largest scale 0.297 (up axis z, height 37.0 mm)
   - D40 (39.8 mm, 15 mm tall): largest scale 0.405 (up axis z, height 37.0 mm)

@@ -47,7 +47,7 @@ No photo or size is published. A typical handwheel stands in: a round rim, four 
 
 ## Model and FT-1
 
-- Bounding box 99.9 × 100.0 × 22.0 mm, volume 34.3 cm³ (91.6 g in AlSi10Mg by handbook density; 91.6 g in AlSi10Mg), valid solid: True.
+- Bounding box 100.0 × 100.0 × 22.0 mm, volume 34.3 cm³ (91.6 g in AlSi10Mg by handbook density; 91.6 g in AlSi10Mg), valid solid: True.
 - **FT-1:** does not fit full size; best is 0.47x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section).
   - T3 (112 x 51 mm, 11 mm tall): largest scale 0.47 (up axis z, height 22.0 mm)
   - D40 (39.8 mm, 15 mm tall): largest scale 0.358 (up axis z, height 22.0 mm)

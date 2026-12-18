@@ -2,7 +2,7 @@ slug: nswcpd-lhd-lcc-bcms-boiler-wallbox
 part: 'Boiler combustion monitoring system wallbox (Wasp class and USS Blue Ridge): Inconel, wider cooling-air gap
   (typical wallbox, size est.)'
 catalog_id: nswcpd-lhd-lcc-bcms-boiler-wallbox
-generated_utc: '2026-12-17T23:05:45Z'
+generated_utc: '2026-12-18T09:23:27Z'
 fidelity:
   grade: D
   reason: S1 describes the function (a path for a furnace camera lens tube and an inspection light, protected by
@@ -109,10 +109,10 @@ model:
   - 220.0
   - 185.0
   - 248.0
-  volume_mm3: 821957.6
+  volume_mm3: 821919.6
   valid_solid: true
-  mass_g_in_original_material: 6937.3
-  mass_g_in_AlSi10Mg: 2194.6
+  mass_g_in_original_material: 6937.0
+  mass_g_in_AlSi10Mg: 2194.5
   stl_triangles: 2438
 ft1:
   beds:

@@ -2,7 +2,7 @@ slug: woodside-okha-fpso-seawater-lift-pump-inducer
 part: Super Duplex 2507 inducer for a seawater lift pump, Woodside Okha FPSO (voestalpine LMD, Geographe reverse
   engineering)
 catalog_id: woodside-okha-fpso-seawater-lift-pump-inducer
-generated_utc: '2026-12-17T22:17:30Z'
+generated_utc: '2026-12-18T09:29:40Z'
 fidelity:
   grade: C
   reason: no dimension is published; the diameter is scaled from S1's photo of the part held by a person (head height),
@@ -107,11 +107,11 @@ model:
   - 235.0
   - 235.0
   - 125.0
-  volume_mm3: 682965.5
+  volume_mm3: 682927.6
   valid_solid: true
-  mass_g_in_original_material: 5327.1
-  mass_g_in_AlSi10Mg: 1823.5
-  stl_triangles: 2272
+  mass_g_in_original_material: 5326.8
+  mass_g_in_AlSi10Mg: 1823.4
+  stl_triangles: 12976
 ft1:
   beds:
     T3 (112 x 51 mm, 11 mm tall):
@@ -126,13 +126,13 @@ ft1:
     D40 (39.8 mm, 15 mm tall):
       scale: 0.12
       up_axis: z
-      footprint_dia_mm: 236.7
+      footprint_dia_mm: 236.67
       height_mm: 125.0
       fits_full_size: false
     D25 (24.8 mm, 15 mm tall):
       scale: 0.0879
       up_axis: z
-      footprint_dia_mm: 236.7
+      footprint_dia_mm: 236.67
       height_mm: 125.0
       fits_full_size: false
   margin_mm: 2.0

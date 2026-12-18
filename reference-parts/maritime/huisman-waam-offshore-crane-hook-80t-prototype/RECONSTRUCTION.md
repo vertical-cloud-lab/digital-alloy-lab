@@ -52,11 +52,11 @@ A hub with a pin hole and four prongs, each a round bar swept along a spline tha
 
 ## Model and FT-1
 
-- Bounding box 1195.0 × 1195.0 × 1092.5 mm, volume 97824.3 cm³ (767920.4 g in HSLA steel by handbook density; 261190.8 g in AlSi10Mg), valid solid: True.
+- Bounding box 1195.4 × 1195.4 × 1092.6 mm, volume 97667.0 cm³ (766686.1 g in HSLA steel by handbook density; 260771.0 g in AlSi10Mg), valid solid: True.
 - **FT-1:** does not fit full size; best is 0.0137x on D40 (39.8 mm, 15 mm tall) (or print a full-size section).
-  - T3 (112 x 51 mm, 11 mm tall): largest scale 0.0101 (up axis z, height 1092.53 mm)
-  - D40 (39.8 mm, 15 mm tall): largest scale 0.0137 (up axis z, height 1092.53 mm)
-  - D25 (24.8 mm, 15 mm tall): largest scale 0.0137 (up axis z, height 1092.53 mm)
+  - T3 (112 x 51 mm, 11 mm tall): largest scale 0.0101 (up axis z, height 1092.58 mm)
+  - D40 (39.8 mm, 15 mm tall): largest scale 0.0137 (up axis z, height 1092.58 mm)
+  - D25 (24.8 mm, 15 mm tall): largest scale 0.0137 (up axis z, height 1092.58 mm)
 - Fine features: none flagged
 - Full-size section that fits: a 75 mm prong cross-section is too big for FT-1 at full size; print the whole hook at 0.03x on T3 (about 33 mm wide)
 

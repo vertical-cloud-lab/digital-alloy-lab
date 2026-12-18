@@ -2,7 +2,7 @@ slug: rokn-gwanggaeto-diesel-clutch-lock-repair
 part: Clutch locking device of a diesel engine, destroyer Gwanggaeto the Great (ROKN), worn part rebuilt by laser-wire
   DED
 catalog_id: rokn-gwanggaeto-diesel-clutch-lock-repair
-generated_utc: '2026-12-17T23:21:03Z'
+generated_utc: '2026-12-18T09:23:53Z'
 fidelity:
   grade: D
   reason: S1 and S2 name the part, its job, its process and that the damaged area was narrow and thin, but give
@@ -95,14 +95,14 @@ still_guessed:
 - where on the part the damage was
 model:
   bbox_mm:
-  - 189.882
-  - 189.941
+  - 189.95
+  - 189.975
   - 51.0
-  volume_mm3: 650579.0
+  volume_mm3: 650576.3
   valid_solid: true
   mass_g_in_original_material: 5107.0
   mass_g_in_AlSi10Mg: 1737.0
-  stl_triangles: 3012
+  stl_triangles: 3292
 ft1:
   beds:
     T3 (112 x 51 mm, 11 mm tall):
@@ -110,8 +110,8 @@ ft1:
       up_axis: z
       turn_deg: 0.0
       footprint_mm:
-      - 189.88
-      - 189.94
+      - 189.95
+      - 189.98
       height_mm: 51.0
       fits_full_size: false
     D40 (39.8 mm, 15 mm tall):

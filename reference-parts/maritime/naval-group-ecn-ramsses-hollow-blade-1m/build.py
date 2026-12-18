@@ -10,7 +10,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / "_lib"))
 import cadquery as cq  # noqa: E402
-from refpart import Dim, Part, Source, finish  # noqa: E402
+from refpart import Dim, Part, Source, finish, volume_mm3  # noqa: E402
 
 # ---- hollow blade helpers (local to this part) ----
 from marine_shapes import _section_wire, _interp, B_SERIES_CHORD, KA_TYPE_CHORD, blade_loft  # noqa: E402
@@ -90,7 +90,7 @@ cav = cavity_loft(D, Z, r_root + 0.12 * R, 0.92 * R, wall, edge, v("pitch_ratio"
 solid_blade = blade.union(plate)
 body = solid_blade.cut(cq.Workplane("XY").add(cav))
 SHAPE = cq.Workplane("XY").add(body.val())
-V_cav = cav.Volume() / 1e6  # dm3
+V_cav = volume_mm3(cav) / 1e6  # dm3
 
 part = Part(
     slug="naval-group-ecn-ramsses-hollow-blade-1m", sources=S, dims=d,

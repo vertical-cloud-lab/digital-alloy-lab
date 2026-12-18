@@ -57,7 +57,7 @@ S1's first photo shows the DED head depositing on a stepped section of the shaft
 
 ## Model and FT-1
 
-- Bounding box 1800.0 × 166.9 × 166.9 mm, volume 24464.7 cm³ (192047.6 g in AISI 4340 by handbook density; 65320.6 g in AlSi10Mg), valid solid: True.
+- Bounding box 1800.0 × 166.9 × 166.9 mm, volume 24462.1 cm³ (192027.7 g in AISI 4340 by handbook density; 65313.9 g in AlSi10Mg), valid solid: True.
 - **FT-1:** does not fit full size; best is 0.0631x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section).
   - T3 (112 x 51 mm, 11 mm tall): largest scale 0.0631 (up axis y, height 166.95 mm)
   - D40 (39.8 mm, 15 mm tall): largest scale 0.0199 (up axis y, height 166.95 mm)

@@ -2,7 +2,7 @@ slug: aml3d-austal-cuni-fluid-control-components
 part: 'Large high-pressure copper-nickel fluid control component (one of three, Austal USA / AML3D): typical NPS
   6 flanged globe valve body'
 catalog_id: aml3d-austal-cuni-fluid-control-components
-generated_utc: '2026-12-17T23:05:35Z'
+generated_utc: '2026-12-18T09:20:04Z'
 fidelity:
   grade: D
   reason: S1 gives the count, alloy family, process and 'high pressure' only; the model is a typical large flanged
@@ -65,43 +65,43 @@ still_guessed:
 model:
   bbox_mm:
   - 406.0
-  - 278.619
+  - 279.277
   - 329.7
-  volume_mm3: 7271816.7
+  volume_mm3: 7270850.8
   valid_solid: true
-  mass_g_in_original_material: 65010.0
-  mass_g_in_AlSi10Mg: 19415.8
-  stl_triangles: 5366
+  mass_g_in_original_material: 65001.4
+  mass_g_in_AlSi10Mg: 19413.2
+  stl_triangles: 7272
 ft1:
   beds:
     T3 (112 x 51 mm, 11 mm tall):
-      scale: 0.0395
+      scale: 0.0394
       up_axis: y
       turn_deg: 0.0
       footprint_mm:
       - 406.0
       - 329.7
-      height_mm: 278.62
+      height_mm: 279.28
       fits_full_size: false
     D40 (39.8 mm, 15 mm tall):
-      scale: 0.0538
+      scale: 0.0537
       up_axis: y
       footprint_dia_mm: 492.85
-      height_mm: 278.62
+      height_mm: 279.28
       fits_full_size: false
     D25 (24.8 mm, 15 mm tall):
       scale: 0.0422
       up_axis: z
-      footprint_dia_mm: 492.41
+      footprint_dia_mm: 492.78
       height_mm: 329.7
       fits_full_size: false
   margin_mm: 2.0
   fits_full_size_on: []
   best_bed: D40 (39.8 mm, 15 mm tall)
-  best_scale: 0.0538
+  best_scale: 0.0537
   fine_features:
   - none flagged
-  verdict: does not fit full size; best is 0.0538x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+  verdict: does not fit full size; best is 0.0537x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
 files:
   step: aml3d-austal-cuni-fluid-control-components.step
   stl: aml3d-austal-cuni-fluid-control-components.stl

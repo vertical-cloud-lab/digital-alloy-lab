@@ -1,7 +1,7 @@
 slug: ssbn733-nevada-am-ventilation-diffusers
 part: 'Ventilation diffuser (one of ten), USS Nevada (SSBN 733): metal AM, typical round multi-cone diffuser'
 catalog_id: ssbn733-nevada-am-ventilation-diffusers
-generated_utc: '2026-12-17T22:28:33Z'
+generated_utc: '2026-12-18T09:24:02Z'
 fidelity:
   grade: D
   reason: no photo, dimension, alloy or process is published (S1-S3); the shape is a typical round multi-cone supply
@@ -98,14 +98,14 @@ still_guessed:
 - whether these are the 'Ventilation Diffusors' NSWCPD provisioned (S3)
 model:
   bbox_mm:
-  - 257.84
-  - 257.92
+  - 257.963
+  - 257.981
   - 85.0
-  volume_mm3: 171092.8
+  volume_mm3: 171074.4
   valid_solid: true
-  mass_g_in_original_material: 1360.2
+  mass_g_in_original_material: 1360.0
   mass_g_in_AlSi10Mg: 456.8
-  stl_triangles: 4806
+  stl_triangles: 8278
 ft1:
   beds:
     T3 (112 x 51 mm, 11 mm tall):
@@ -113,8 +113,8 @@ ft1:
       up_axis: z
       turn_deg: 0.0
       footprint_mm:
-      - 257.84
-      - 257.92
+      - 257.96
+      - 257.98
       height_mm: 85.0
       fits_full_size: false
     D40 (39.8 mm, 15 mm tall):

@@ -58,7 +58,7 @@ S2's photo was read in a 4x crop. Scale: the yellow flat sling (20 px, a 3 t sli
 
 ## Model and FT-1
 
-- Bounding box 850.0 × 850.0 × 455.0 mm, volume 56803.8 cm³ (445910.1 g in Low-carbon steel by handbook density; 151666.3 g in AlSi10Mg), valid solid: True.
+- Bounding box 850.0 × 850.0 × 455.0 mm, volume 56797.6 cm³ (445860.8 g in Low-carbon steel by handbook density; 151649.5 g in AlSi10Mg), valid solid: True.
 - **FT-1:** does not fit full size; best is 0.0298x on D40 (39.8 mm, 15 mm tall) (or print a full-size section).
   - T3 (112 x 51 mm, 11 mm tall): largest scale 0.0242 (up axis z, height 455.0 mm)
   - D40 (39.8 mm, 15 mm tall): largest scale 0.0298 (up axis z, height 455.0 mm)

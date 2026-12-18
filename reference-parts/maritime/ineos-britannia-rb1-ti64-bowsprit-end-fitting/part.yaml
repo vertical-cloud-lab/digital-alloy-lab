@@ -2,7 +2,7 @@ slug: ineos-britannia-rb1-ti64-bowsprit-end-fitting
 part: 'Bowsprit end fitting, INEOS Britannia prototype RB1: Ti-6Al-4V ELI by LPBF (typical socket-and-tack-lug fitting,
   size est.)'
 catalog_id: ineos-britannia-rb1-ti64-bowsprit-end-fitting
-generated_utc: '2026-12-18T08:04:20Z'
+generated_utc: '2026-12-18T09:21:34Z'
 fidelity:
   grade: D
   reason: S1 names the part, its purpose and its build orientation strategy but gives no dimension or photo; the
@@ -78,36 +78,36 @@ still_guessed:
 - every dimension and the form
 model:
   bbox_mm:
-  - 200.0
-  - 63.96
+  - 199.975
   - 64.0
-  volume_mm3: 234755.8
+  - 64.0
+  volume_mm3: 234700.1
   valid_solid: true
-  mass_g_in_original_material: 1040.0
-  mass_g_in_AlSi10Mg: 626.8
-  stl_triangles: 2718
+  mass_g_in_original_material: 1039.7
+  mass_g_in_AlSi10Mg: 626.6
+  stl_triangles: 3296
 ft1:
   beds:
     T3 (112 x 51 mm, 11 mm tall):
-      scale: 0.172
+      scale: 0.1719
       up_axis: y
       turn_deg: 0.0
       footprint_mm:
-      - 200.0
+      - 199.98
       - 64.0
-      height_mm: 63.96
+      height_mm: 64.0
       fits_full_size: false
     D40 (39.8 mm, 15 mm tall):
       scale: 0.1745
       up_axis: y
-      footprint_dia_mm: 205.12
-      height_mm: 63.96
+      footprint_dia_mm: 205.1
+      height_mm: 64.0
       fits_full_size: false
     D25 (24.8 mm, 15 mm tall):
       scale: 0.1014
       up_axis: y
-      footprint_dia_mm: 205.12
-      height_mm: 63.96
+      footprint_dia_mm: 205.1
+      height_mm: 64.0
       fits_full_size: false
   margin_mm: 2.0
   fits_full_size_on: []

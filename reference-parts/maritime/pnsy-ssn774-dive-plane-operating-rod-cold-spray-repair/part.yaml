@@ -2,7 +2,7 @@ slug: pnsy-ssn774-dive-plane-operating-rod-cold-spray-repair
 part: 'Port dive plane operating rod, USS Virginia (SSN 774): typical clevis-end rod with a cold-spray repair band
   (repair, not a new part)'
 catalog_id: pnsy-ssn774-dive-plane-operating-rod-cold-spray-repair
-generated_utc: '2026-12-17T23:01:43Z'
+generated_utc: '2026-12-18T09:23:31Z'
 fidelity:
   grade: D
   reason: S1 says only that a port dive plane operating rod was restored by cold spray; every dimension, the alloy
@@ -89,10 +89,10 @@ model:
   - 90.0
   - 76.5
   - 690.0
-  volume_mm3: 2228373.7
+  volume_mm3: 2228184.4
   valid_solid: true
-  mass_g_in_original_material: 17381.3
-  mass_g_in_AlSi10Mg: 5949.8
+  mass_g_in_original_material: 17379.8
+  mass_g_in_AlSi10Mg: 5949.3
   stl_triangles: 1220
 ft1:
   beds:

@@ -54,7 +54,7 @@ The hub is a tube; each vane is a loft of nine radial rectangles in horizontal p
 
 ## Model and FT-1
 
-- Bounding box 235.0 × 235.0 × 125.0 mm, volume 683.0 cm³ (5327.1 g in Super duplex 2507 by handbook density; 1823.5 g in AlSi10Mg), valid solid: True.
+- Bounding box 235.0 × 235.0 × 125.0 mm, volume 682.9 cm³ (5326.8 g in Super duplex 2507 by handbook density; 1823.4 g in AlSi10Mg), valid solid: True.
 - **FT-1:** does not fit full size; best is 0.12x on D40 (39.8 mm, 15 mm tall) (or print a full-size section).
   - T3 (112 x 51 mm, 11 mm tall): largest scale 0.088 (up axis z, height 125.0 mm)
   - D40 (39.8 mm, 15 mm tall): largest scale 0.12 (up axis z, height 125.0 mm)

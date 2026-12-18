@@ -1,7 +1,7 @@
 slug: wartsila-moss-inert-gas-system-nozzle
 part: Nozzle with cap for an inert gas system (Wartsila Moss, LPBF)
 catalog_id: wartsila-moss-inert-gas-system-nozzle
-generated_utc: '2026-12-17T22:59:57Z'
+generated_utc: '2026-12-18T09:29:29Z'
 fidelity:
   grade: D
   reason: DNV shows the nozzle and its cap in product images and states one dimension (a 0.375 mm ridge); no overall
@@ -101,11 +101,11 @@ model:
   - 41.569
   - 40.0
   - 86.0
-  volume_mm3: 64275.0
+  volume_mm3: 64269.9
   valid_solid: true
-  mass_g_in_original_material: 511.0
+  mass_g_in_original_material: 510.9
   mass_g_in_AlSi10Mg: 171.6
-  stl_triangles: 8202
+  stl_triangles: 8218
 ft1:
   beds:
     T3 (112 x 51 mm, 11 mm tall):

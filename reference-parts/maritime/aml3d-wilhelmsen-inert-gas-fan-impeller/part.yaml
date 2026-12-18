@@ -2,7 +2,7 @@ slug: aml3d-wilhelmsen-inert-gas-fan-impeller
 part: Inert gas blower fan impeller, wire-arc printed in marine-grade stainless steel (AML3D for Wilhelmsen and
   thyssenkrupp)
 catalog_id: aml3d-wilhelmsen-inert-gas-fan-impeller
-generated_utc: '2026-12-17T22:22:14Z'
+generated_utc: '2026-12-18T09:20:13Z'
 fidelity:
   grade: D
   reason: no dimension is published; vane count, curvature, boss and proportions come from S1's photo, and the 560
@@ -100,23 +100,23 @@ still_guessed:
 - final machined shape
 model:
   bbox_mm:
-  - 559.652
-  - 559.826
+  - 560.0
+  - 559.802
   - 52.0
-  volume_mm3: 6057141.3
+  volume_mm3: 6056631.7
   valid_solid: true
-  mass_g_in_original_material: 48154.3
-  mass_g_in_AlSi10Mg: 16172.6
-  stl_triangles: 1812
+  mass_g_in_original_material: 48150.2
+  mass_g_in_AlSi10Mg: 16171.2
+  stl_triangles: 2032
 ft1:
   beds:
     T3 (112 x 51 mm, 11 mm tall):
       scale: 0.084
       up_axis: z
-      turn_deg: 30.0
+      turn_deg: 0.0
       footprint_mm:
-      - 559.83
-      - 559.65
+      - 560.0
+      - 559.8
       height_mm: 52.0
       fits_full_size: false
     D40 (39.8 mm, 15 mm tall):

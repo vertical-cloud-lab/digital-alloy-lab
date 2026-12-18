@@ -1,7 +1,7 @@
 slug: kongsberg-program-jip-waam-crankpin-s700
 part: Crankpin by WAAM in S700 low-alloy steel (Kongsberg Maritime, ProGRAM JIP case study)
 catalog_id: kongsberg-program-jip-waam-crankpin-s700
-generated_utc: '2026-12-17T23:20:49Z'
+generated_utc: '2026-12-18T09:22:22Z'
 fidelity:
   grade: D
   reason: S1 names the part, the process and the S700 wire, with no photo or dimensions; the pin is drawn as a plausible
@@ -78,35 +78,35 @@ still_guessed:
 - its function in the hub (our reading)
 model:
   bbox_mm:
-  - 79.95
   - 79.975
+  - 79.988
   - 154.0
-  volume_mm3: 322289.1
+  volume_mm3: 322255.1
   valid_solid: true
-  mass_g_in_original_material: 2530.0
-  mass_g_in_AlSi10Mg: 860.5
-  stl_triangles: 2940
+  mass_g_in_original_material: 2529.7
+  mass_g_in_AlSi10Mg: 860.4
+  stl_triangles: 3134
 ft1:
   beds:
     T3 (112 x 51 mm, 11 mm tall):
-      scale: 0.1376
+      scale: 0.1375
       up_axis: x
       turn_deg: 0.0
       footprint_mm:
-      - 79.98
+      - 79.99
       - 154.0
-      height_mm: 79.95
+      height_mm: 79.98
       fits_full_size: false
     D40 (39.8 mm, 15 mm tall):
       scale: 0.1876
       up_axis: x
-      footprint_dia_mm: 165.69
-      height_mm: 79.95
+      footprint_dia_mm: 165.7
+      height_mm: 79.98
       fits_full_size: false
     D25 (24.8 mm, 15 mm tall):
       scale: 0.1255
-      up_axis: y
-      footprint_dia_mm: 165.69
+      up_axis: x
+      footprint_dia_mm: 165.7
       height_mm: 79.98
       fits_full_size: false
   margin_mm: 2.0

@@ -2,7 +2,7 @@ slug: lpd22-elemx-low-pressure-air-test-fitting
 part: 'Low-pressure air test fitting, USS San Diego (LPD 22): aluminum quick-connect plug printed on an ElemX (size
   from a photo)'
 catalog_id: lpd22-elemx-low-pressure-air-test-fitting
-generated_utc: '2026-12-17T23:12:03Z'
+generated_utc: '2026-12-18T09:27:13Z'
 fidelity:
   grade: C
   reason: the form is read from the DVIDS bench photo (S2) and the size scaled from the original plug's standard
@@ -101,7 +101,7 @@ model:
   - 15.9
   - 14.5
   - 47.8
-  volume_mm3: 5358.9
+  volume_mm3: 5358.6
   valid_solid: true
   mass_g_in_original_material: 14.3
   mass_g_in_AlSi10Mg: 14.3

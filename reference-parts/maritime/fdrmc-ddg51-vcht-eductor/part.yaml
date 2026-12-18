@@ -1,7 +1,7 @@
 slug: fdrmc-ddg51-vcht-eductor
 part: 'VCHT sewage-system eductor (jet pump), USS Arleigh Burke (DDG 51): stainless steel laser-wire DED for FDRMC'
 catalog_id: fdrmc-ddg51-vcht-eductor
-generated_utc: '2026-12-17T22:26:02Z'
+generated_utc: '2026-12-18T09:21:19Z'
 fidelity:
   grade: C
   reason: outline scaled from the Navy's photo of the part being printed (S1), with the base flange taken as an
@@ -105,35 +105,35 @@ still_guessed:
 model:
   bbox_mm:
   - 662.0
-  - 190.441
-  - 190.382
-  volume_mm3: 2403253.4
+  - 190.36
+  - 190.5
+  volume_mm3: 2402624.4
   valid_solid: true
-  mass_g_in_original_material: 19105.9
-  mass_g_in_AlSi10Mg: 6416.7
-  stl_triangles: 7396
+  mass_g_in_original_material: 19100.9
+  mass_g_in_AlSi10Mg: 6415.0
+  stl_triangles: 11872
 ft1:
   beds:
     T3 (112 x 51 mm, 11 mm tall):
       scale: 0.0578
-      up_axis: z
+      up_axis: y
       turn_deg: 0.0
       footprint_mm:
       - 662.0
-      - 190.44
-      height_mm: 190.38
+      - 190.5
+      height_mm: 190.36
       fits_full_size: false
     D40 (39.8 mm, 15 mm tall):
       scale: 0.0525
-      up_axis: y
+      up_axis: z
       footprint_dia_mm: 682.29
-      height_mm: 190.44
+      height_mm: 190.5
       fits_full_size: false
     D25 (24.8 mm, 15 mm tall):
       scale: 0.0305
-      up_axis: y
+      up_axis: z
       footprint_dia_mm: 682.29
-      height_mm: 190.44
+      height_mm: 190.5
       fits_full_size: false
   margin_mm: 2.0
   fits_full_size_on: []

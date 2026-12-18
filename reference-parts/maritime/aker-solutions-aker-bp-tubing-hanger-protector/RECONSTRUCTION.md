@@ -50,7 +50,7 @@ A 260 mm, 150 mm tall cap in plain CadQuery: 9 mm shell, top plate with a 120 mm
 
 ## Model and FT-1
 
-- Bounding box 272.0 × 272.0 × 202.0 mm, volume 1515.8 cm³ (12050.8 g in 316L by handbook density; 4047.2 g in AlSi10Mg), valid solid: True.
+- Bounding box 272.0 × 272.0 × 202.0 mm, volume 1515.7 cm³ (12049.4 g in 316L by handbook density; 4046.8 g in AlSi10Mg), valid solid: True.
 - **FT-1:** does not fit full size; best is 0.0743x on D40 (39.8 mm, 15 mm tall) (or print a full-size section).
   - T3 (112 x 51 mm, 11 mm tall): largest scale 0.0545 (up axis z, height 202.0 mm)
   - D40 (39.8 mm, 15 mm tall): largest scale 0.0743 (up axis z, height 202.0 mm)

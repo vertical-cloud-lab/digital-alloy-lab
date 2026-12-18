@@ -2,7 +2,7 @@ slug: equinor-troll-a-lifeboat-diesel-nozzle-holder
 part: Diesel nozzle holder (injector body) in IN718 for a Troll A lifeboat engine, delivered by drone (Equinor,
   2020)
 catalog_id: equinor-troll-a-lifeboat-diesel-nozzle-holder
-generated_utc: '2026-12-17T22:23:13Z'
+generated_utc: '2026-12-18T09:22:01Z'
 fidelity:
   grade: D
   reason: no dimension or photo of the part is published (S1, S2); this is a typical flange-mounted nozzle holder
@@ -134,11 +134,11 @@ model:
   - 52.0
   - 24.0
   - 101.928
-  volume_mm3: 34743.5
+  volume_mm3: 34741.0
   valid_solid: true
   mass_g_in_original_material: 284.5
   mass_g_in_AlSi10Mg: 92.8
-  stl_triangles: 4602
+  stl_triangles: 4634
 ft1:
   beds:
     T3 (112 x 51 mm, 11 mm tall):

@@ -1,7 +1,7 @@
 slug: mx3d-km-yachtbuilders-waam-aluminum-keel
 part: WAAM aluminum bulb keel with internal stiffeners (KM Yachtbuilders, MX3D), 4 m, 180 kg
 catalog_id: mx3d-km-yachtbuilders-waam-aluminum-keel
-generated_utc: '2026-12-18T03:19:21Z'
+generated_utc: '2026-12-18T09:22:57Z'
 fidelity:
   grade: C
   reason: the bulb's side profile (nose, deepest section, flat seat, tail) and lug positions are scaled from MX3D's
@@ -133,43 +133,43 @@ still_guessed:
 model:
   bbox_mm:
   - 4000.0
-  - 471.757
-  - 649.177
-  volume_mm3: 49560356.5
+  - 471.083
+  - 649.024
+  volume_mm3: 49513386.7
   valid_solid: true
-  mass_g_in_original_material: 130839.3
-  mass_g_in_AlSi10Mg: 132326.2
-  stl_triangles: 9524
+  mass_g_in_original_material: 130715.3
+  mass_g_in_AlSi10Mg: 132200.7
+  stl_triangles: 13436
 ft1:
   beds:
     T3 (112 x 51 mm, 11 mm tall):
-      scale: 0.0233
+      scale: 0.0234
       up_axis: y
       turn_deg: 0.0
       footprint_mm:
       - 4000.0
-      - 649.18
-      height_mm: 471.76
+      - 649.02
+      height_mm: 471.08
       fits_full_size: false
     D40 (39.8 mm, 15 mm tall):
       scale: 0.0089
       up_axis: z
       footprint_dia_mm: 4000.06
-      height_mm: 649.18
+      height_mm: 649.02
       fits_full_size: false
     D25 (24.8 mm, 15 mm tall):
       scale: 0.0052
       up_axis: z
       footprint_dia_mm: 4000.06
-      height_mm: 649.18
+      height_mm: 649.02
       fits_full_size: false
   margin_mm: 2.0
   fits_full_size_on: []
   best_bed: T3 (112 x 51 mm, 11 mm tall)
-  best_scale: 0.0233
+  best_scale: 0.0234
   fine_features:
-  - 'smallest wall 0.186 mm at 0.0233 scale: BELOW FT-1''s resolution (< 0.2 mm, est.)'
-  verdict: does not fit full size; best is 0.0233x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section)
+  - 'smallest wall 0.187 mm at 0.0234 scale: BELOW FT-1''s resolution (< 0.2 mm, est.)'
+  verdict: does not fit full size; best is 0.0234x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section)
 files:
   step: mx3d-km-yachtbuilders-waam-aluminum-keel.step
   stl: mx3d-km-yachtbuilders-waam-aluminum-keel.stl

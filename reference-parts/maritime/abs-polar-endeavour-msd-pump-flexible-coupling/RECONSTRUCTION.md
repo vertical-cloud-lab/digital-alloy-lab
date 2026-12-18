@@ -53,7 +53,7 @@ Plain CadQuery: a cylindrical hub with three sector jaws (each 50 deg, from 0.55
 
 ## Model and FT-1
 
-- Bounding box 64.0 × 64.0 × 48.0 mm, volume 97.8 cm³ (762.9 g in 17-4PH by handbook density; 261.1 g in AlSi10Mg), valid solid: True.
+- Bounding box 64.0 × 64.0 × 48.0 mm, volume 97.8 cm³ (762.8 g in 17-4PH by handbook density; 261.1 g in AlSi10Mg), valid solid: True.
 - **FT-1:** does not fit full size; best is 0.312x on D40 (39.8 mm, 15 mm tall) (or print a full-size section).
   - T3 (112 x 51 mm, 11 mm tall): largest scale 0.229 (up axis z, height 48.0 mm)
   - D40 (39.8 mm, 15 mm tall): largest scale 0.312 (up axis z, height 48.0 mm)

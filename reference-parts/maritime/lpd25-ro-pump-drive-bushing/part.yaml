@@ -2,7 +2,7 @@ slug: lpd25-ro-pump-drive-bushing
 part: 'Reverse osmosis pump drive bushing, USS Somerset (LPD 25): flanged hollow cylinder printed and machined aboard
   (size est.)'
 catalog_id: lpd25-ro-pump-drive-bushing
-generated_utc: '2026-12-18T07:42:50Z'
+generated_utc: '2026-12-18T09:22:39Z'
 fidelity:
   grade: D
   reason: S2's photos show the form (a short hollow cylinder that fits into a toothed pulley's center bore) but
@@ -85,14 +85,14 @@ still_guessed:
 - alloy
 model:
   bbox_mm:
-  - 114.929
-  - 114.964
+  - 115.0
+  - 115.0
   - 80.0
-  volume_mm3: 311914.8
+  volume_mm3: 311881.2
   valid_solid: true
-  mass_g_in_original_material: 2479.7
-  mass_g_in_AlSi10Mg: 832.8
-  stl_triangles: 1784
+  mass_g_in_original_material: 2479.5
+  mass_g_in_AlSi10Mg: 832.7
+  stl_triangles: 1852
 ft1:
   beds:
     T3 (112 x 51 mm, 11 mm tall):
@@ -100,8 +100,8 @@ ft1:
       up_axis: z
       turn_deg: 0.0
       footprint_mm:
-      - 114.93
-      - 114.96
+      - 115.0
+      - 115.0
       height_mm: 80.0
       fits_full_size: false
     D40 (39.8 mm, 15 mm tall):

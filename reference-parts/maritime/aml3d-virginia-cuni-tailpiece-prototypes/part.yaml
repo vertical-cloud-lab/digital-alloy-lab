@@ -2,7 +2,7 @@ slug: aml3d-virginia-cuni-tailpiece-prototypes
 part: 'Copper-nickel tailpiece prototypes (AML3D, wire arc AM), Virginia-class submarine: typical flanged valve
   tailpiece, NPS 3'
 catalog_id: aml3d-virginia-cuni-tailpiece-prototypes
-generated_utc: '2026-12-18T03:18:08Z'
+generated_utc: '2026-12-18T09:20:04Z'
 fidelity:
   grade: D
   reason: S1 and S2 give the process, the alloy family, the lead time and the order but no photo, size or system;
@@ -105,13 +105,13 @@ still_guessed:
 model:
   bbox_mm:
   - 190.5
-  - 189.967
+  - 190.5
   - 181.9
-  volume_mm3: 898497.2
+  volume_mm3: 898346.6
   valid_solid: true
-  mass_g_in_original_material: 8032.6
-  mass_g_in_AlSi10Mg: 2399.0
-  stl_triangles: 1654
+  mass_g_in_original_material: 8031.2
+  mass_g_in_AlSi10Mg: 2398.6
+  stl_triangles: 1806
 ft1:
   beds:
     T3 (112 x 51 mm, 11 mm tall):
@@ -120,7 +120,7 @@ ft1:
       turn_deg: 0.0
       footprint_mm:
       - 190.5
-      - 189.97
+      - 190.5
       height_mm: 181.9
       fits_full_size: false
     D40 (39.8 mm, 15 mm tall):

@@ -1,7 +1,7 @@
 slug: lhd2-elemx-light-bracket
 part: 'Light bracket, USS Essex (LHD 2): 4008 aluminum on an ElemX (typical right-angle fixture bracket, size est.)'
 catalog_id: lhd2-elemx-light-bracket
-generated_utc: '2026-12-17T23:04:15Z'
+generated_utc: '2026-12-18T09:22:59Z'
 fidelity:
   grade: D
   reason: S1 names the part only (a 'light bracket'); no photo, size or fixture is given.
@@ -73,7 +73,7 @@ model:
   - 80.0
   - 50.0
   - 60.0
-  volume_mm3: 43032.0
+  volume_mm3: 43032.1
   valid_solid: true
   mass_g_in_original_material: 114.9
   mass_g_in_AlSi10Mg: 114.9

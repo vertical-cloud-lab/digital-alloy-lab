@@ -1,7 +1,7 @@
 slug: tkms-submarine-hydraulic-block
 part: Printed hydraulic block for a thyssenkrupp Marine Systems submarine (2.1 kg instead of 14 kg)
 catalog_id: tkms-submarine-hydraulic-block
-generated_utc: '2026-12-18T07:20:03Z'
+generated_utc: '2026-12-18T09:24:15Z'
 fidelity:
   grade: C
   reason: port layout, boss sizes, struts and the top boss are scaled from tkMS's photo of the block in a hand (S1),
@@ -124,11 +124,11 @@ model:
   - 153.497
   - 62.0
   - 134.0
-  volume_mm3: 257140.3
+  volume_mm3: 257128.7
   valid_solid: true
-  mass_g_in_original_material: 2044.3
-  mass_g_in_AlSi10Mg: 686.6
-  stl_triangles: 18800
+  mass_g_in_original_material: 2044.2
+  mass_g_in_AlSi10Mg: 686.5
+  stl_triangles: 18724
 ft1:
   beds:
     T3 (112 x 51 mm, 11 mm tall):

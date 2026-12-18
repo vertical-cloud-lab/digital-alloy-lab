@@ -48,15 +48,14 @@ outer = cq.Solid.makeLoft([airfoil(cb, tc * cb, 0.0), airfoil(ct, tc * ct, H)], 
 ci = lambda c: c - 6 * w
 ti = lambda c: tc * c - 2 * w
 inner = cq.Solid.makeLoft([airfoil(ci(cb), ti(cb), -1.0, x_ref=0.4), airfoil(ci(ct), ti(ct), H + 1.0, x_ref=0.4)], True)
-shell = cq.Workplane("XY").add(outer).cut(cq.Workplane("XY").add(inner))
 web_x = (v("web_x") - 0.4)
-web = (cq.Workplane("XY").add(cq.Solid.makeLoft([
-    cq.Wire.makePolygon([cq.Vector(web_x * cb - w / 2, -cb, 0), cq.Vector(web_x * cb + w / 2, -cb, 0), cq.Vector(web_x * cb + w / 2, cb, 0), cq.Vector(web_x * cb - w / 2, cb, 0)], close=True),
-    cq.Wire.makePolygon([cq.Vector(web_x * ct - w / 2, -ct, H), cq.Vector(web_x * ct + w / 2, -ct, H), cq.Vector(web_x * ct + w / 2, ct, H), cq.Vector(web_x * ct - w / 2, ct, H)], close=True)], True))
-       .intersect(cq.Workplane("XY").add(outer)))
-SHAPE = shell.union(web)
-if not SHAPE.solids().vals():
-    SHAPE = cq.Workplane("XY").add(cq.Compound.makeCompound([shell.val(), web.val()]))
+web = cq.Workplane("XY").add(cq.Solid.makeLoft([
+    cq.Wire.makePolygon([cq.Vector(web_x * cb - w / 2, -cb, -2.0), cq.Vector(web_x * cb + w / 2, -cb, -2.0), cq.Vector(web_x * cb + w / 2, cb, -2.0), cq.Vector(web_x * cb - w / 2, cb, -2.0)], close=True),
+    cq.Wire.makePolygon([cq.Vector(web_x * ct - w / 2, -ct, H + 2.0), cq.Vector(web_x * ct + w / 2, -ct, H + 2.0), cq.Vector(web_x * ct + w / 2, ct, H + 2.0), cq.Vector(web_x * ct - w / 2, ct, H + 2.0)], close=True)], True))
+# the web splits the cavity into two cells; cutting the cells out of the outer loft (rather than adding the web to the
+# shell) keeps the solid clean: the earlier union gave a solid whose OCC volume was below the shell's alone
+cells = cq.Workplane("XY").add(inner).cut(web)
+SHAPE = cq.Workplane("XY").add(outer).cut(cells)
 
 part = Part(
     slug="deep-project-waam-nab-propeller-blade-section", sources=S, dims=d,

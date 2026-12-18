@@ -2,7 +2,7 @@ slug: abs-polar-endeavour-boiler-fuel-pump-gear-shaft
 part: Printed drive gear-shaft for the boiler fuel supply pump of the tanker Polar Endeavour (3D Metalforge, Sembcorp
   Marine, ABS)
 catalog_id: abs-polar-endeavour-boiler-fuel-pump-gear-shaft
-generated_utc: '2026-12-17T22:28:24Z'
+generated_utc: '2026-12-18T09:19:51Z'
 fidelity:
   grade: D
   reason: S3's photo fixes the layout and proportions (a 12-tooth spur gear on a long shaft with a shoulder), but
@@ -114,7 +114,7 @@ model:
   - 240.0
   - 59.989
   - 59.989
-  volume_mm3: 187442.3
+  volume_mm3: 187434.5
   valid_solid: true
   mass_g_in_original_material: 1462.0
   mass_g_in_AlSi10Mg: 500.5

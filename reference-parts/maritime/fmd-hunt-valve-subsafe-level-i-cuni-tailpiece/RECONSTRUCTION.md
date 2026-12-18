@@ -59,11 +59,11 @@ The graphic shows the part from above at an angle: a square flange with four hol
 
 ## Model and FT-1
 
-- Bounding box 175.0 × 264.8 × 174.0 mm, volume 1615.6 cm³ (14443.9 g in CuNi 70/30 (C71500) by handbook density; 4313.8 g in AlSi10Mg), valid solid: True.
+- Bounding box 175.0 × 265.0 × 174.0 mm, volume 1615.6 cm³ (14443.0 g in CuNi 70/30 (C71500) by handbook density; 4313.5 g in AlSi10Mg), valid solid: True.
 - **FT-1:** does not fit full size; best is 0.0862x on D40 (39.8 mm, 15 mm tall) (or print a full-size section).
   - T3 (112 x 51 mm, 11 mm tall): largest scale 0.0632 (up axis z, height 174.0 mm)
   - D40 (39.8 mm, 15 mm tall): largest scale 0.0862 (up axis z, height 174.0 mm)
-  - D25 (24.8 mm, 15 mm tall): largest scale 0.0719 (up axis z, height 174.0 mm)
+  - D25 (24.8 mm, 15 mm tall): largest scale 0.0718 (up axis z, height 174.0 mm)
 - Fine features: smallest channel/hole 0.69 mm at 0.0862 scale: near FT-1's resolution (< 0.8 mm, est.)
 - Full-size section that fits: a half section through the spigot and flange; for FT-1 the spigot with its raised land and one corner hole, at full size, is a 105 mm round, so cut a 39 mm sector or print at 0.35x
 

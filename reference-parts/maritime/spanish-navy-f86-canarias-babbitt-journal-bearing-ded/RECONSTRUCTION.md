@@ -62,10 +62,10 @@ A repair part: the Babbitt layer is part of the solid. The steel half shell runs
 
 ## Model and FT-1
 
-- Bounding box 585.0 × 472.0 × 205.9 mm, volume 11938.4 cm³ (94910.6 g in 316L by handbook density; 31875.6 g in AlSi10Mg), valid solid: True.
+- Bounding box 585.0 × 472.0 × 206.2 mm, volume 11937.7 cm³ (94904.9 g in 316L by handbook density; 31873.7 g in AlSi10Mg), valid solid: True.
 - **FT-1:** does not fit full size; best is 0.0534x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section).
-  - T3 (112 x 51 mm, 11 mm tall): largest scale 0.0534 (up axis z, height 205.93 mm)
-  - D40 (39.8 mm, 15 mm tall): largest scale 0.0476 (up axis z, height 205.93 mm)
+  - T3 (112 x 51 mm, 11 mm tall): largest scale 0.0534 (up axis z, height 206.18 mm)
+  - D40 (39.8 mm, 15 mm tall): largest scale 0.0476 (up axis z, height 206.18 mm)
   - D25 (24.8 mm, 15 mm tall): largest scale 0.0318 (up axis y, height 472.0 mm)
 - Fine features: smallest wall 0.107 mm at 0.0534 scale: BELOW FT-1's resolution (< 0.2 mm, est.)
 - Full-size section that fits: a full-size 11 mm-thick slice across the wall at the bottom of the shell (2 mm lining, 24 mm shell, 40 mm rib: about 66 x 100 mm) fits T3 and tests the thin lining on a thick backing

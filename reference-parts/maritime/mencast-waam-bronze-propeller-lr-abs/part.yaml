@@ -1,7 +1,7 @@
 slug: mencast-waam-bronze-propeller-lr-abs
 part: Wire-arc printed bronze propeller certified by Lloyd's Register and ABS (Mencast Marine, A*STAR, NAMIC, SUTD)
 catalog_id: mencast-waam-bronze-propeller-lr-abs
-generated_utc: '2026-12-17T22:25:46Z'
+generated_utc: '2026-12-18T09:23:52Z'
 fidelity:
   grade: D
   reason: no diameter or blade count is published; the four-blade ducted Ka-type form follows S1's photo, and the
@@ -108,11 +108,11 @@ model:
   - 306.713
   - 1189.792
   - 1189.792
-  volume_mm3: 27687291.5
+  volume_mm3: 27623540.6
   valid_solid: true
-  mass_g_in_original_material: 211530.9
-  mass_g_in_AlSi10Mg: 73925.1
-  stl_triangles: 60292
+  mass_g_in_original_material: 211043.9
+  mass_g_in_AlSi10Mg: 73754.9
+  stl_triangles: 78360
 ft1:
   beds:
     T3 (112 x 51 mm, 11 mm tall):

@@ -1,7 +1,7 @@
 slug: pelagus-wallenius-wilhelmsen-tysla-return-oil-standpipe
 part: Pelagus 3D / Kawasaki return oil standpipe for the RoRo TYSLA main engine (stainless powder bed fusion)
 catalog_id: pelagus-wallenius-wilhelmsen-tysla-return-oil-standpipe
-generated_utc: '2026-12-17T22:30:56Z'
+generated_utc: '2026-12-18T09:24:28Z'
 fidelity:
   grade: C
   reason: overall shape and size from S1's photo, scaled from the hands holding it (about 0.85 mm/px), with details
@@ -124,11 +124,11 @@ model:
   - 250.0
   - 90.0
   - 282.372
-  volume_mm3: 785323.6
+  volume_mm3: 785223.6
   valid_solid: true
-  mass_g_in_original_material: 6243.3
-  mass_g_in_AlSi10Mg: 2096.8
-  stl_triangles: 5684
+  mass_g_in_original_material: 6242.5
+  mass_g_in_AlSi10Mg: 2096.5
+  stl_triangles: 5678
 ft1:
   beds:
     T3 (112 x 51 mm, 11 mm tall):

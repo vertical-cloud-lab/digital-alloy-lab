@@ -59,7 +59,7 @@ Read from tkMS's photo in S1 (downscaled to 900 px): the thumb holding the block
 
 ## Model and FT-1
 
-- Bounding box 153.5 × 62.0 × 134.0 mm, volume 257.1 cm³ (2044.3 g in 316L by handbook density; 686.6 g in AlSi10Mg), valid solid: True.
+- Bounding box 153.5 × 62.0 × 134.0 mm, volume 257.1 cm³ (2044.2 g in 316L by handbook density; 686.5 g in AlSi10Mg), valid solid: True.
 - **FT-1:** does not fit full size; best is 0.229x on D40 (39.8 mm, 15 mm tall) (or print a full-size section).
   - T3 (112 x 51 mm, 11 mm tall): largest scale 0.177 (up axis y, height 62.0 mm)
   - D40 (39.8 mm, 15 mm tall): largest scale 0.229 (up axis y, height 62.0 mm)

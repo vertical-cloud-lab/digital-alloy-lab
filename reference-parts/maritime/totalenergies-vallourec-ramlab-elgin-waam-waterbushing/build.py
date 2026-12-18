@@ -9,7 +9,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / "_lib"))
 import cadquery as cq  # noqa: E402
-from refpart import Dim, Part, Source, finish  # noqa: E402
+from refpart import Dim, Part, Source, finish, volume_mm3  # noqa: E402
 
 S = [
     Source("S1", "Wire arc additive manufacturing review (Materials 18:3353)", "MDPI Materials", "2025-07",
@@ -59,7 +59,7 @@ prof = (cq.Workplane("XZ").moveTo(0, 0).lineTo(v("body_od") / 2, 0).lineTo(v("bo
 solid = prof.revolve(360, (0, 0, 0), (0, 1, 0))
 solid = solid.cut(cq.Workplane("XY").add(cq.Solid.makeCylinder(v("eye_d") / 2, 400, cq.Vector(-200, 0, H - v("head_h") / 2), cq.Vector(1, 0, 0))))
 import math
-vol_solid = solid.val().Volume()
+vol_solid = volume_mm3(solid)
 depth = round((vol_solid - v("mass") / RHO) / (math.pi / 4 * v("bore_d") ** 2), 0)
 d["bore_depth"].value = depth
 s = solid.cut(cq.Workplane("XY").workplane(offset=-1).circle(v("bore_d") / 2).extrude(depth + 1))

@@ -1,0 +1,163 @@
+slug: saipem-vallourec-waam-11in-api6a-subsea-flange
+part: WAAM subsea welding-neck flange, 11 in API 6A 10,000 psi (Saipem, printed by Vallourec)
+catalog_id: saipem-vallourec-waam-11in-api6a-subsea-flange
+generated_utc: '2026-12-18T09:25:07Z'
+fidelity:
+  grade: B
+  reason: S1 states the type (welding neck), size (11 in) and rating (API 6A, 10,000 psi), and API 6A's Type 6BX
+    table fixes the flange, hub and bolting (S2, read from a reproduction of the table and cross-checked against
+    IKM's datasheets for the smaller sizes, S3). The neck's taper, the ring groove's size and the length of the
+    weld end are estimates.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: WAAM (wire arc DED), then machined
+material: HSLA steel
+sources:
+  S1:
+    title: Wire Arc Additive Manufacturing for Subsea Components - The First of a Kind 3D Printed Subsea Flange
+      (Arcangeletti et al., Saipem and Vallourec, OTC-32364-MS)
+    org: Offshore Technology Conference
+    date: '2023-04-24'
+    url: https://doi.org/10.4043/32364-MS
+    license: abstract read through OpenAlex (W4366777536); paper not read
+    used_for: 'text: 11 in API 6A 10,000 psi welding neck, ASTM A694 F65-equivalent grade, DNVGL-ST-B203 AMC 3,
+      pre-build piece, full-scale print, NDT, then destructive tests in critical areas'
+  S2:
+    title: API Specification 6A, Type 6BX flanges for 10,000 psi rated working pressure, 11 in row
+    org: American Petroleum Institute
+    date: current edition
+    url: https://www.api.org/products-and-services/standards
+    license: standard, cited only
+    used_for: OD 25.75 in, thickness 5.56 in, hub at base 16.88 in, bolt circle 22.25 in, 16 bolts in 1.88 in holes,
+      ring BX-158 (values read from a reproduction of the table found by a web search; see S3 for the cross-check)
+  S3:
+    title: API flange datasheets, Type 6BX 69.0 MPa (10,000 psi), 1-13/16 to 9 in
+    org: IKM
+    date: '2021-01-05'
+    url: https://www.ikm.no/getfile.php/13189030-1609850229/Import/new-equipment-catalog/WFlange%20API/472838.pdf
+    license: copyrighted, cited only
+    used_for: 'the 9 in sheet: 550 mm OD, 16 holes of 42 mm, BX-157; the 1-13/16, 2-9/16, 3-1/16 and 7-1/16 in sheets
+      give 185, 230, 270 and 480 mm and 8, 8, 8 and 12 holes, matching the same API table rows as S2''s 11 in values'
+dimensions:
+  bore:
+    value: 279.4
+    unit: mm
+    source: 'S1: 11 in nominal size (API 6A bore equals the nominal size)'
+    uncertainty: +-2 %
+  od:
+    value: 654.05
+    unit: mm
+    source: 'S2: flange OD, 11 in Type 6BX 10,000 psi'
+    uncertainty: +-1 %
+  t:
+    value: 141.224
+    unit: mm
+    source: 'S2: total flange thickness'
+    uncertainty: +-2 %
+  hub_base_d:
+    value: 428.75199999999995
+    unit: mm
+    source: 'S2: hub diameter at the flange back'
+    uncertainty: +-2 %
+  bc:
+    value: 565.15
+    unit: mm
+    source: 'S2: bolt circle'
+    uncertainty: +-1 %
+  n_bolts:
+    value: 16.0
+    unit: count
+    source: 'S2: number of bolts'
+    uncertainty: stated
+  hole_d:
+    value: 47.751999999999995
+    unit: mm
+    source: 'S2: bolt hole diameter (1-3/4 in studs)'
+    uncertainty: +-2 %
+  neck_d:
+    value: 400.04999999999995
+    unit: mm
+    source: S2 row, read as the welding neck's diameter at the weld end (est. interpretation of the column)
+    uncertainty: +-5 %
+  hub_l:
+    value: 103.12399999999998
+    unit: mm
+    source: S2 row, read as the hub length behind the flange (est. interpretation of the column)
+    uncertainty: +-15 %
+  groove_dm:
+    value: 345.0
+    unit: mm
+    source: 'est.: mean diameter of the BX-158 ring groove (S2 names the ring; groove sizes not read)'
+    uncertainty: +-10 mm
+  groove_w:
+    value: 16.0
+    unit: mm
+    source: 'est.: ring groove width'
+    uncertainty: +-4 mm
+  groove_h:
+    value: 13.0
+    unit: mm
+    source: 'est.: ring groove depth'
+    uncertainty: +-4 mm
+plausible_features:
+- the hub drawn as a straight cone from the flange back to the neck diameter
+- the BX-158 groove's size
+- a flat face
+pins_down:
+- an 11 in API 6A 10,000 psi welding-neck flange in an ASTM A694 F65-equivalent grade, the largest part Vallourec
+  had printed by WAAM (S1)
+- made, inspected and tested to DNVGL-ST-B203 for AMC 3; a pre-build piece first, then the full-scale flange, NDT
+  and destructive tests in its critical areas (S1)
+- OD, thickness, hub, bolt circle, bolt count and hole size from API 6A (S2)
+still_guessed:
+- the hub taper and neck length
+- the ring groove's size
+- the as-printed preform before machining
+model:
+  bbox_mm:
+  - 654.05
+  - 654.05
+  - 244.348
+  volume_mm3: 42101431.0
+  valid_solid: true
+  mass_g_in_original_material: 330496.2
+  mass_g_in_AlSi10Mg: 112410.8
+  stl_triangles: 6532
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.045
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 654.05
+      - 654.05
+      height_mm: 244.35
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.0547
+      up_axis: z
+      footprint_dia_mm: 654.05
+      height_mm: 244.35
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.0318
+      up_axis: z
+      footprint_dia_mm: 654.05
+      height_mm: 244.35
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.0547
+  fine_features:
+  - none flagged
+  verdict: does not fit full size; best is 0.0547x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: saipem-vallourec-waam-11in-api6a-subsea-flange.step
+  stl: saipem-vallourec-waam-11in-api6a-subsea-flange.stl
+  render: render.png
+notes: Saipem's 2021 R&D program; the same team's WAAM tee branch (OTC 2025) is cataloged separately. Destructive
+  tests mean this flange was a qualification article, not a part put into service.
+section_suggestion: the flange is 654 mm across; an 11 mm slab through the bore wall and a bolt hole at full size
+  shows the thick-section WAAM wall the qualification tested
