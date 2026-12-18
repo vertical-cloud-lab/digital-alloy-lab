@@ -18,8 +18,8 @@ pressure), how it was tested and where the information comes from. Each part als
 reconstruction with an FT-1 fit, so the lab can print its own test versions.
 
 <!-- status:begin -->
-**Status (2026-12-18, draft):** 50 cataloged parts, each with a reconstruction (13 grade B, 23 C, 14 D); 14 of them
-were installed or exposed in a fusion device, and 27 more were tested as components. FT-1 pieces are cut for 46 of
+**Status (2026-12-18, draft):** 51 cataloged parts, each with a reconstruction (13 grade B, 23 C, 15 D); 14 of them
+were installed or exposed in a fusion device, and 28 more were tested as components. FT-1 pieces are cut for 47 of
 them, and [`PRINT_FIRST.md`](PRINT_FIRST.md) picks ten to print first. [`ANCHORS.md`](ANCHORS.md) proposes three
 anchor part families. Counts by system, process, material and status are at the top of [`catalog.md`](catalog.md);
 candidates that were searched but left out are listed [below](#searched-not-cataloged).
@@ -244,8 +244,8 @@ sources. Each line says why, so a later wave can pick them up if a test is publi
   not shown to be metal), Pacific Fusion, Focused Energy, Proxima Fusion, Thea Energy, Realta Fusion, Gauss Fusion,
   Renaissance Fusion, Novatron and Avalanche Energy. Thea Energy's Canis magnet array is conventionally made. Kyoto
   Fusioneering's printed blanket demonstrator is listed above as in fabrication.
-- ITER and Fusion for Energy: nothing printed is installed on ITER. The cataloged F4E items are the first-wall beam
-  mock-ups and the tungsten parts ordered for JT-60SA; SPIDER and MITICA grids, cryopumps, in-vessel coils, blanket
+- ITER and Fusion for Energy: nothing printed is installed on ITER. The cataloged items are ITER's printed ICRF
+  antenna strap prototype, F4E's first-wall beam mock-ups and the tungsten parts F4E ordered for JT-60SA; SPIDER and MITICA grids, cryopumps, in-vessel coils, blanket
   modules and port plugs are conventionally made.
 - China (EAST, CFETR, HL-3, BEST, CRAFT, Energy Singularity, Startorus), Japan beyond JT-60SA and NIFS, Korea beyond
   KSTAR's ECH mirror and KAERI's mock-ups, India (SST-1, IPR) and Russia (T-15MD): no metal AM part with a published

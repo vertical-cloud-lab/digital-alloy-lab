@@ -55,6 +55,11 @@ SECTIONS = {
          "a full-size 36 x 36 mm corner of the stand-in mesh with its 2 mm base: 1 mm struts bridging 2 mm pores, the "
          "open lattice a lithium flow plate needs (the strut and pitch are stand-ins, so it tests the form)"),
     ],
+    "iter-icrf-slm-316l-antenna-strap-prototype": [
+        ("plate-slice-99x40-10mm", "box", dict(x0=-110, x1=-11, y0=-16.5, y1=24, z0=5, z1=15), 1.0,
+         "a full-size 10 mm slice across the stand-in strap plate: one 40 mm edge bar and five 9 mm channels with 2 mm "
+         "webs, printed with the channels vertical, in 316L like the prototype (the sizes are stand-ins)"),
+    ],
     "w7x-lpbf-316l-endoscope-pinhole-head": [
         ("six-channel-band-26x80", "box", dict(x0=31, x1=57.5, y0=-40, y1=40, z0=0, z1=8), 1.0,
          "a 26.5 x 80 x 8 mm band of the front plate, full size: all six 3.45 mm channels at 5.5 mm pitch inside the "

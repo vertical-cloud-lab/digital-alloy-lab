@@ -1,8 +1,8 @@
 # Gallery: CAD reconstructions of real fusion metal-AM parts
 
-50 reconstructions of the 50 parts in [`catalog.md`](catalog.md) (issue 577). Each render is our own CadQuery model (isometric view and half section, cut faces orange), not a photo of the part. Click a render for the part's `RECONSTRUCTION.md`: sources, method, every dimension with its source and uncertainty, and how to print it on FT-1.
+51 reconstructions of the 51 parts in [`catalog.md`](catalog.md) (issue 577). Each render is our own CadQuery model (isometric view and half section, cut faces orange), not a photo of the part. Click a render for the part's `RECONSTRUCTION.md`: sources, method, every dimension with its source and uncertainty, and how to print it on FT-1.
 
-**Fidelity grades:** A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known dimension; D envelope or plausible shape. Counts: A 0, B 13, C 23, D 14.
+**Fidelity grades:** A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known dimension; D envelope or plausible shape. Counts: A 0, B 13, C 23, D 15.
 
 **FT-1:** 6 fit a bed at full size; the rest list the largest scale that fits and a full-size section that does (beds: T3 plate 112 × 51 mm with 11 mm builds, Ø40 plate with 15 mm builds, Ø25 sleeve; 2 mm margin assumed).
 
@@ -301,7 +301,7 @@ Sources: [S1](https://info.ornl.gov/sites/publications/Files/Pub205707.pdf) Adva
 
 ## heating
 
-5 parts.
+6 parts.
 
 ### DTT ECRH connection-line mirror: LPBF CuCrZr ellipse with a spiral half-circular cooling channel
 
@@ -342,6 +342,14 @@ Sources: [S1](https://doi.org/10.18429/JACoW-IPAC2023-TUPM018) Implementation of
 **Grade D** · Metal additive manufacturing, process not stated [S1] · IN718 · 199 × 103 × 161 mm · FT-1: 0.15x on D40 · status: installed (in DIII-D since 2020, operated at up to about 0.6 · [`diii-d-helicon-am-inconel-stripline-inner-conductor/`](diii-d-helicon-am-inconel-stripline-inner-conductor/RECONSTRUCTION.md)
 
 Sources: [S1](https://doi.org/10.1088/1741-4326/ac25c0) The high-power helicon program at DIII-D: gearing up for first experiments (Nucl. Fusion 6 · [S2](https://conferences.iaea.org/event/214/contributions/17147/) The High-Power Helicon Program at DIII-D: Gearing Up for First Experiments (28th IAEA FEC) · [S3](https://doi.org/10.1063/5.0162682) High-power helicon system commissioning and conditioning progress on DIII-D (AIP Conf. Pro · [S4](https://doi.org/10.1088/1741-4326/ad78e8) First high-power helicon results from DIII-D (Nucl. Fusion)
+
+### ITER ICRF antenna: full-scale strap prototype, laser powder-bed fused in 316L (stand-in)
+
+[<img src="iter-icrf-slm-316l-antenna-strap-prototype/render.png" width="640" alt="render of iter-icrf-slm-316l-antenna-strap-prototype">](iter-icrf-slm-316l-antenna-strap-prototype/RECONSTRUCTION.md)
+
+**Grade D** · L-PBF ("Sintering Laser Melting process") [S1] · 316L · 220 × 230 × 330 mm · FT-1: 0.068x on D40 · status: tested (high vacuum, elevated temperature and high heat flux · [`iter-icrf-slm-316l-antenna-strap-prototype/`](iter-icrf-slm-316l-antenna-strap-prototype/RECONSTRUCTION.md)
+
+Sources: [S1](https://conferences.iaea.org/event/316/contributions/29371/attachments/15525/25419/v1.0_IAEA-FEC-2023_W-Helou_Synopsis.pdf) The ITER ICRF System: Latest Technological Developments, Coupling Studies and Compatibilit · [S2](https://scientific-publications.ukaea.uk/wp-content/uploads/UKAEA-CCFE-PR2174.PDF) Thermal design of ITER ICH antenna straps (UKAEA preprint UKAEA-CCFE-PR(21)74, submitted t · [S3](https://lac913.epfl.ch/epsppd3/2008/pdf/P4_107.pdf) Recent Progress in 3D Electromagnetic Modeling of the ITER ICRH Antenna (35th EPS Conferen
 
 
 ## diagnostics
