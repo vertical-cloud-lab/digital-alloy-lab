@@ -39,6 +39,11 @@ S = [
            "Digital Engineering 24/7", "2015-03-11",
            "https://www.digitalengineering247.com/article/3d-printed-titanium-implants-for-mans-best-friend/engineering-resources",
            "copyrighted, cited only", "volume: 'improved mobility to over 10,000 dogs'"),
+    Source("S5", "TTA Rapid Cage 9/19 Titanium [TTAR919] (distributor listing)", "KRUUSE (Sweden)", "read 2026-12-18",
+           "https://kruuse.com/sv-se/products/tta-rapid-cage-9-19-titanium-ttar919", "copyrighted, cited only",
+           "the maker's product description, read in full: 'selective laser sintering (SLS)' wording, 'the purest "
+           "medical grade titanium', a macro-porous anatomically shaped matrix inside a structural outer casing with "
+           "integrated screw holes"),
 ]
 # The diagram is a 330 px CAD drawing; its width arrow is 48.5 px and its depth arrow 85.5 px. Their ratio (1.76)
 # matches size 9/16 (16 / 9 = 1.78) within 1 %, so the drawing is scaled by the stated depth: 16 / 85.5 mm per px.
