@@ -154,7 +154,7 @@ Sources: [S1](https://3dprintingindustry.com/news/d-e-e-p-project-completes-waam
 
 [<img src="kongsberg-program-jip-lpbf-crank-disk-inconel-718/render.png" width="640" alt="render of kongsberg-program-jip-lpbf-crank-disk-inconel-718">](kongsberg-program-jip-lpbf-crank-disk-inconel-718/RECONSTRUCTION.md)
 
-**Grade D** · LPBF [S1] · IN718 · 180 × 180 × 38 mm · FT-1: 0.26x on T3 · status: case-study part produced; JIP closure reported 2020-03-13 [S · regulator: none stated · [`kongsberg-program-jip-lpbf-crank-disk-inconel-718/`](kongsberg-program-jip-lpbf-crank-disk-inconel-718/RECONSTRUCTION.md)
+**Grade D** · LPBF [S1] · IN718 · 180 × 180 × 57 mm · FT-1: 0.2x on D40 · status: case-study part produced; JIP closure reported 2020-03-13 [S · regulator: none stated · [`kongsberg-program-jip-lpbf-crank-disk-inconel-718/`](kongsberg-program-jip-lpbf-crank-disk-inconel-718/RECONSTRUCTION.md)
 
 Sources: [S1](https://3dprintingindustry.com/news/oil-and-gas-industry-consortium-completes-two-projects-to-accelerate-adoption-of-am-169056/) Oil and gas industry consortium completes two projects to accelerate adoption of AM
 
