@@ -334,6 +334,9 @@ and deck gear, and fixed two mesh problems:
 
   All three are rebuilt and watertight. The other no-op steps are redundant channels or links buried inside larger
   features, plus the 36 t hook's shank, kept as a second overlapping solid because OCC's fuse of the two fails.
+  The 31 print pieces were checked the same way, by eye and for loose fragments. Two slabs through hollow valve
+  bodies (the Seawolf PRV and Hunt Valve bodies) carried a sliver too thin to print (0.8 and 2.4 mm), now dropped with a
+  new optional `min_island` setting in `make_print_sections.py`.
 
 Still thin:
 

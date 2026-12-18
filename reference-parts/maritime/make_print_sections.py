@@ -1,7 +1,8 @@
 """Cut the FT-1 print pieces for the parts in PRINT_FIRST.md out of their reconstructions.
 
 Maritime copy (issue 574) of vertical-cloud-lab/aerospace-am-reference-parts@561a5fa make_print_sections.py; only
-the SECTIONS table differs.
+the SECTIONS table differs, plus an optional `min_island` (mm3) in a piece's params that drops loose fragments smaller
+than that (an 11 mm slab through a hollow valve body can leave slivers too thin to print).
 
     python make_print_sections.py <slug> [<slug> ...]     (CadQuery env; one part per call keeps memory bounded)
 
@@ -32,7 +33,7 @@ SECTIONS = {
          "block walls of the IN625 body that replaced a sand-cast brass one; built flat, the bores print as open channels"),
     ],
     "sib-seawolf-pl30-flushing-water-prv-body": [
-        ("port-axes-slab-108x47", "box", dict(x0=-62, x1=46, y0=-5.5, y1=5.5, z0=36, z1=83), 1.0,
+        ("port-axes-slab-108x47", "box", dict(x0=-62, x1=46, y0=-5.5, y1=5.5, z0=36, z1=83, min_island=50.0), 1.0,
          "an 11 mm slab through the port axes at full size: the seat partition, the outlet port and the lower end of the "
          "inclined inlet gooseneck, the features that made the casting hard to source"),
     ],
@@ -168,7 +169,7 @@ SECTIONS = {
          "own alloy family tests the thin skin and slots as built (print it skin down)"),
     ],
     "huntvalve-lincoln-cuni-submarine-valve-assembly": [
-        ("seat-partition-slab-108x47", "box", dict(x0=-54, x1=54, y0=-5.5, y1=5.5, z0=40, z1=87), 1.0,
+        ("seat-partition-slab-108x47", "box", dict(x0=-54, x1=54, y0=-5.5, y1=5.5, z0=40, z1=87, min_island=50.0), 1.0,
          "an 11 mm slab through the port axes at full size, trimmed to the middle of the body: the 10 mm seat partition "
          "with its 50 mm seat, the lower chamber, the bonnet bore and the two inclined flow passages of the wire-arc CuNi "
          "valve body; it prints as two pieces, split by the seat and chambers"),
@@ -204,6 +205,9 @@ def cut_piece(slug, name, kind, p, scale):
         tool = cq.Workplane("XY").workplane(offset=p["z0"]).circle(p["r"]).extrude(p["z1"] - p["z0"])
         shape = shape.intersect(tool)
     solid = shape.val()
+    if p.get("min_island"):
+        keep = [s for s in shape.solids().vals() if s.Volume() >= p["min_island"]]
+        solid = keep[0] if len(keep) == 1 else cq.Compound.makeCompound(keep)
     if abs(scale - 1.0) > 1e-9:
         solid = solid.scale(scale)
     return cq.Workplane("XY").add(solid)

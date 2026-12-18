@@ -8,7 +8,7 @@
   11.0,
   47.0
  ],
- "volume_mm3": 11083.1,
+ "volume_mm3": 11078.0,
  "watertight": true,
  "ft1_verdict": "fits full size on T3 (112 x 51 mm, 11 mm tall)",
  "ft1_best_bed": "T3 (112 x 51 mm, 11 mm tall)",
@@ -25,6 +25,7 @@
   "y0": -5.5,
   "y1": 5.5,
   "z0": 36,
-  "z1": 83
+  "z1": 83,
+  "min_island": 50.0
  }
 }
