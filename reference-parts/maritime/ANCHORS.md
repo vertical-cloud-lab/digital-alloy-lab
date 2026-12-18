@@ -173,7 +173,7 @@ plan a twin campaign around one body family.
 | Vent diffuser cover for USS *Kentucky* (SSBN 737), aluminum LPBF (Marine Depot Maintenance Command) | delivered 2023 | [grade D](mdmc-ssbn737-kentucky-vent-diffuser-cover/RECONSTRUCTION.md) |
 | Valve handwheel, antenna seal band bracket, light bracket and fire-hose spanner wrench, USS *Essex* (LHD 2), aluminum liquid-metal jetting | printed aboard, RIMPAC 2022 | see the catalog |
 | Sound-powered phone cap and low-pressure air test fitting, USS *San Diego* (LPD 22) | printed aboard, 2024 | see the catalog |
-| Shaft-bearing oil scraper, French Navy frigates, aluminum LPBF (AddUp) | tested aboard; AddUp is now a listed supplier | [grade D](french-navy-frigate-shaft-bearing-oil-scraper/RECONSTRUCTION.md) |
+| Shaft-bearing oil scraper, French Navy frigates, aluminum LPBF (AddUp) | tested aboard; AddUp is now a listed supplier | [grade C](french-navy-frigate-shaft-bearing-oil-scraper/RECONSTRUCTION.md) |
 
 **Customers.** Submarine and surface-ship maintenance activities (Trident Refit Facility Bangor received the
 Kentucky cover; NSWC Philadelphia provisioned printed ventilation diffusers in the supply system), the ships themselves (the MIB

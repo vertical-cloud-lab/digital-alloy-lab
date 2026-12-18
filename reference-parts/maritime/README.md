@@ -149,11 +149,13 @@ around the vertical axis so the parts behind the manifold and pump show; every f
 | Water pump motor shaft of USS *George H.W. Bush* (CVN 77), cold spray repair at Norfolk Naval Shipyard (2020) | the source does not name the pump's system, and on a nuclear carrier it could be in the propulsion plant | [US Navy](https://www.navy.mil/Press-Office/News-Stories/Article/2283841/first-organically-executed-cold-spray-repair-developed-and-completed-at-nnsy/) |
 | Pressure-regulating valve body for VACCO (Penn United, July 2026) | same maker, copper-nickel and program as the cataloged Seawolf PL-30 PRV body; no hull or part number to tell them apart | trade press |
 | Parts not named: Babcock's Project Tampa parts, the hatch knob printed aboard MV *Asterix* at RIMPAC 2026 (installation not stated), Wärtsilä's "critical engine component", the POSH *Teal* trial (planned), Navantia's ventilation grilles on *Monte Udala* (material not stated), the Spanish Navy's Rota center, ABB Turbocharging's printed spares, the cold spray repairs on USS *Hyman G. Rickover*, USS *North Dakota*, USS *Virginia* (a "deck plate") and USS *San Francisco* (a "seawater component"), the "30+ parts installed" by the Navy's AM Center of Excellence, APL's wire-laser DED part for an amphibious ship, and a sanitation-system valve at Bangor that was only scheduled for installation | no part, ship or status named well enough to catalog or reconstruct | the retry's search notes (issue 574) |
-| Shore-side or onshore parts: 3D Metalforge heat-exchanger tubes at Shell's Jurong Island site, an Equinor/Fieldmade fan, a Shell clamp | not on a ship or offshore installation (or the site is not stated) | the retry's search notes |
+| Shore-side or onshore parts: 3D Metalforge heat-exchanger tubes at Shell's Jurong Island site, an Equinor/Fieldmade fan, a Shell clamp | not on a ship or offshore installation (or the site is not stated). A 2022 trade article says the Shell heat-exchanger parts went to "one of its offshore facilities" without naming it, so they stay out until a source names an offshore unit | the retry's search notes; [3D Printing Industry, 2022](https://3dprintingindustry.com/news/shell-reaps-cost-and-lead-time-benefits-of-3d-printing-obsolete-parts-207955/) |
+| Guide bar, Wilhelmsen Ships Service with Ivaldi (2018) | cast from a 3D printed pattern, not printed in metal (Wilhelmsen's flyer compares a printed pattern with a wooden one); a 2020 review describes it as printed low-alloy steel | [Wilhelmsen/Ivaldi flyer, 2018](https://wilhelmsen.com/contentassets/e377d35e1a7b41f8a7648b2833c644bd/wss_ivaldi_3d-printing-flyer_apr-2018.pdf); [Ziółkowski and Dyl, 2020](https://doi.org/10.3390/machines8040084) |
+| Hatch grates printed by Navantia | no ship, material or status stated; DNV says only that Navantia prints them because iron casting costs too much | [DNV](https://www.dnv.com/expert-story/maritime-impact/Additive-manufacturing-makes-spare-parts-easily-available-for-yachts/) |
 | Lab, trial or process only: Tru-Marine's turbocharger nozzle ring (lab), the Royal Netherlands Navy's Zetamix trial, Kongsberg Ferrotech's subsea repair process (in qualification, no part named), a SPEE3D bronze propeller demonstrator | no part in service, qualified or in qualification testing | the retry's search notes; [Edison wave 3](edison/) |
-| Printers and programs, not parts: HMM's and HD Hyundai's onboard printers, KR's AM process certificate, the hybrid printer on USS *Theodore Roosevelt*, NUWC Keyport's EOS M290 qualification, Norsk Titanium's Navy contract, SPEE3D's shipboard demonstrations, Austal's and AML3D's printers, NPS CAMRE, BlueForge | capability, not a part | the retry's search notes |
+| Printers and programs, not parts: HMM's and HD Hyundai's onboard printers, KR's AM process certificate, Sembcorp Marine's AM certification, the hybrid printer on USS *Theodore Roosevelt*, NUWC Keyport's EOS M290 qualification, Norsk Titanium's Navy contract, SPEE3D's shipboard demonstrations, Austal's and AML3D's printers, NPS CAMRE, BlueForge | capability, not a part | the retry's search notes |
 | Petrobras P-58 printed part | not verified in a primary source | — |
-| Polymer and composite parts (scupper plugs, a nylon handwheel, a carbon-fiber lifting tool, a polymer rudder, Markforged parts, a pump rotor at SERMC, fuse box covers for USS *Lake Erie*, a Coast Guard bow thruster repair, a Wärtsilä lifting tool, a handwheel on Petrobras P-74) | not metal | the research notes in the catalog rows |
+| Polymer and composite parts (scupper plugs, the Indian Navy's pump impeller printed by Think3D ([3D Printing Industry](https://3dprintingindustry.com/news/indian-navy-parnters-with-think3d-to-3d-print-spare-parts-on-demand-for-vessels-170632/)), a nylon handwheel, a carbon-fiber lifting tool, a polymer rudder, Markforged parts, a pump rotor at SERMC, fuse box covers for USS *Lake Erie*, a Coast Guard bow thruster repair, a Wärtsilä lifting tool, a handwheel on Petrobras P-74) | not metal | the research notes in the catalog rows |
 | Downhole oil and gas tools | belong to the energy thread (issue 578) | — |
 
 ## Search coverage
@@ -185,10 +187,26 @@ found, from the Edison literature searches in [`edison/`](edison/), and by fetch
 - **Edison wave 3** (allied navies and coast guards; class-approved spares 2023-2026; US warfare centers and yards)
   named no part that was not already cataloged.
 
+The resume run (18 December 2026) went after sources not in English and the parts' service requirements:
+
+- **Edison wave 4**: sources not in English from Asia ([`edison/asia-sources-not-in-english/`](edison/asia-sources-not-in-english/answer.md))
+  and from Europe ([`edison/europe-sources-not-in-english/`](edison/europe-sources-not-in-english/answer.md)) named
+  no part that was not already cataloged. The shipboard service requirements search
+  ([`edison/shipboard-service-requirements/`](edison/shipboard-service-requirements/answer.md)) feeds the *Service
+  conditions by system* table above.
+- **Web searches in Japanese, Korean, Chinese, Norwegian, Italian, Spanish, German and French**, plus subsea and
+  marine engine makers and the US Navy's news to December 2026 (13 searches and the pages they led to), found no
+  new catalogable part. Their leads are screened out above: the Think3D impeller (polymer), Navantia's hatch grates,
+  Wilhelmsen's guide bar (cast from a printed pattern) and Sembcorp Marine's certification (no part named).
+- **Better geometry**: the French Navy oil scraper (AddUp's French case study states 127 x 110 mm and 224 g) and the
+  RAMLAB bollards (the installed photo, scaled) went from grade D to C, and the Kawasaki MMA connector was redrawn to
+  the form its photo shows. Most other grade D parts were checked again for a photo with a known scale; the reasons
+  they stay at D are in each `RECONSTRUCTION.md`.
+
 Still thin:
 
-- sources not in English (Japanese, Korean, Chinese, Spanish, Italian and Norwegian trade press were reached only
-  through English queries);
+- sources not in English: the resume run's queries in eight languages and Edison wave 4 found nothing new, but
+  regional trade press and LinkedIn-only announcements in those languages were not read page by page;
 - LinkedIn posts, which were not fetched;
 - paywalled trade press;
 - the unnamed parts above, which may become catalogable when their makers publish more.
