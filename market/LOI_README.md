@@ -13,6 +13,7 @@ for. Targets buy, make, sustain or test the part or its family: Utah first, then
 | [`loi_letters.md`](loi_letters.md) | each part's letter, in the signer's voice |
 | [`loi_template.md`](loi_template.md) | the one-page template, and the solicitation rules to check first |
 | [`loi_outreach.md`](loi_outreach.md) | a first e-mail per target type, and the questions for the first call |
+| [`export_loi_docs.py`](export_loi_docs.py) | writes each part's letter and the template as .docx (the letter on page 1, the drafter's notes on page 2) and the targets as .xlsx, for this issue's draft release |
 | [`loi_targets.yaml`](loi_targets.yaml), [`build_loi_targets.py`](build_loi_targets.py) | the CSV's source and its build, which refreshes the tables below and fails on contact details, an e-mail of 170 words or more, or a letter longer than a page |
 
 ## Ten to ask first
@@ -129,9 +130,9 @@ then the higher value).
 1. Pick a target from the CSV. Its `outreach_email` names the draft in `loi_outreach.md`, and its `email_hook`
    replaces the draft's bracketed sentence about the reader.
 2. Ask for 20 minutes first (the questions are at the end of `loi_outreach.md`), then send the part's letter from
-   `loi_letters.md` as a draft for them to edit. Thread 2's animations (issue 571, PR #598) show where each part
-   sits and how it is tested; thread 5 (byu-vcl PR 580) simulates each part's campaign from alloy discovery to
-   qualification.
+   `loi_letters.md` as a draft for them to edit (a .docx of each is in the draft release). Thread 2's animations
+   (issue 571, PR #598) show where each part sits and how it is tested; thread 5 (byu-vcl PR 580) simulates each
+   part's campaign from alloy discovery to qualification.
 3. Check the solicitation's rules on letters first (`loi_template.md`): AFWERX Phase I needs no letter, and Phase II
    needs a Government Engagement Memorandum with one CAC signature from the Air Force customer.
 4. Signed letters and any contact details go in the proposal's private folder, never in this repo.
