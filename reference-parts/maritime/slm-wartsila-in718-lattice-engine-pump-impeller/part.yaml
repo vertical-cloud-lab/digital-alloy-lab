@@ -1,0 +1,147 @@
+slug: slm-wartsila-in718-lattice-engine-pump-impeller
+part: Pump impeller with an internal lattice for a Wärtsilä marine engine, IN718 LPBF (SLM Solutions, SLM 280 PS)
+catalog_id: slm-wartsila-in718-lattice-engine-pump-impeller
+generated_utc: '2026-12-18T07:38:05Z'
+fidelity:
+  grade: D
+  reason: S1 gives the alloy, machine, lattice concept and engine test but no photo or dimension; the impeller is
+    a typical engine-pump impeller sized under the machine's plate, and the lattice is drawn schematically.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: LPBF on an SLM 280 PS (S1)
+material: IN718
+sources:
+  S1:
+    title: Creating cutting-edge AM impellers for the marine industry
+    org: SME (article by SLM Solutions)
+    date: '2023-06-14'
+    url: https://www.sme.org/technologies/articles/2023/june/creating-cutting-edge-am-impellers-for-the-marine-industry/
+    license: copyrighted, cited only
+    used_for: Wärtsilä needed a robust pump impeller; IN718 on an SLM 280 PS; a lattice inside the impeller aligned
+      with the cylindrical axis and rotationally symmetric; tested more than 500 h in a real-scale laboratory engine
+      at different loads, 120 °C and over 2,600 rpm, no wear or defects; early testing phase. No dimension or photo
+      of the part
+  S2:
+    title: SLM 280 Production Series (build envelope 280 x 280 x 365 mm)
+    org: SLM Solutions
+    date: accessed 2026-12
+    url: https://slm-solutions.com/en/products/machines/slmr280-production-series/
+    license: copyrighted, cited only (as indexed by a web search)
+    used_for: the 280 x 280 mm build area that bounds the impeller's diameter
+dimensions:
+  D2:
+    value: 200.0
+    unit: mm
+    source: 'est.: outlet diameter of an engine-driven pump impeller, under the SLM 280''s 280 mm plate (S2)'
+    uncertainty: +-35 %
+  b2:
+    value: 16.0
+    unit: mm
+    source: 'est.: outlet width, 0.08 D2'
+    uncertainty: +-30 %
+  eye_d:
+    value: 100.0
+    unit: mm
+    source: 'est.: eye diameter'
+    uncertainty: +-25 %
+  hub_d:
+    value: 60.0
+    unit: mm
+    source: 'est.: hub diameter'
+    uncertainty: +-25 %
+  bore:
+    value: 25.0
+    unit: mm
+    source: 'est.: shaft bore'
+    uncertainty: +-8 mm
+  blades:
+    value: 7
+    unit: count
+    source: 'est.: seven backward-curved blades'
+    uncertainty: +-2
+  blade_t:
+    value: 4.0
+    unit: mm
+    source: 'est.: blade thickness'
+    uncertainty: +-1.5 mm
+  back_t:
+    value: 14.0
+    unit: mm
+    source: 'est.: back disc, thickened to hold the lattice (S1: the lattice is inside the impeller)'
+    uncertainty: +-5 mm
+  shroud_t:
+    value: 4.0
+    unit: mm
+    source: 'est.: front shroud'
+    uncertainty: +-1.5 mm
+  cav_h:
+    value: 8.0
+    unit: mm
+    source: 'est.: height of the lattice cavity inside the back disc'
+    uncertainty: +-3 mm
+  strut_d:
+    value: 3.0
+    unit: mm
+    source: 'est.: lattice beams drawn as axial struts (S1: aligned with the cylindrical axis)'
+    uncertainty: +-1 mm
+plausible_features:
+- a closed impeller 200 mm across with seven backward-curved blades (est.)
+- a lattice cavity inside a 14 mm back disc, with 60 axial struts on three rings (est.)
+- a 25 mm shaft bore (est.)
+pins_down:
+- a pump impeller for Wärtsilä's marine engines, in IN718 on an SLM 280 PS (S1)
+- an internal lattice aligned with the axis of rotation, rotationally symmetric for balance (S1)
+- more than 500 h in a laboratory engine at 120 °C and over 2,600 rpm, no wear or defects (S1)
+still_guessed:
+- every dimension
+- blade count and shape
+- the lattice's cell type and where in the impeller it is
+- which engine pump it serves (cooling water is a guess from the 120 °C test)
+model:
+  bbox_mm:
+  - 199.905
+  - 199.93
+  - 46.8
+  volume_mm3: 521205.2
+  valid_solid: true
+  mass_g_in_original_material: 4268.7
+  mass_g_in_AlSi10Mg: 1391.6
+  stl_triangles: 15164
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.235
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 199.91
+      - 199.93
+      height_mm: 46.8
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.179
+      up_axis: z
+      footprint_dia_mm: 200.0
+      height_mm: 46.8
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.104
+      up_axis: z
+      footprint_dia_mm: 200.0
+      height_mm: 46.8
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: T3 (112 x 51 mm, 11 mm tall)
+  best_scale: 0.235
+  fine_features:
+  - 'smallest channel/hole 0.705 mm at 0.235 scale: near FT-1''s resolution (< 0.8 mm, est.)'
+  verdict: does not fit full size; best is 0.235x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section)
+files:
+  step: slm-wartsila-in718-lattice-engine-pump-impeller.step
+  stl: slm-wartsila-in718-lattice-engine-pump-impeller.stl
+  render: render.png
+notes: 'The test conditions are the only requirements published: 120 °C and over 2,600 rpm for more than 500 h.
+  The lattice is rotationally symmetric so the part stays balanced. No installation is reported.'
+section_suggestion: a 39 mm core of the back disc with its struts fits D40 at full size; or the whole impeller at
+  about 0.25x

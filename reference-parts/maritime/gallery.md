@@ -1,8 +1,8 @@
 # Gallery: CAD reconstructions of real maritime and naval metal-AM parts
 
-100 reconstructions of the 100 parts in [`catalog.md`](catalog.md) (issue 574). Each render is our own CadQuery model (isometric view and half section, cut faces orange), not a photo of the part. Click a render for the part's `RECONSTRUCTION.md`: sources, method, every dimension with its source and uncertainty, and how to print it on FT-1.
+101 reconstructions of the 101 parts in [`catalog.md`](catalog.md) (issue 574). Each render is our own CadQuery model (isometric view and half section, cut faces orange), not a photo of the part. Click a render for the part's `RECONSTRUCTION.md`: sources, method, every dimension with its source and uncertainty, and how to print it on FT-1.
 
-**Fidelity grades:** A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known dimension; D envelope or plausible shape. Counts: A 0, B 3, C 34, D 63.
+**Fidelity grades:** A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known dimension; D envelope or plausible shape. Counts: A 0, B 3, C 34, D 64.
 
 **FT-1:** 0 fit a bed at full size; the rest list the largest scale that fits and a full-size section that does (beds: T3 plate 112 × 51 mm with 11 mm builds, Ø40 plate with 15 mm builds, Ø25 sleeve; 2 mm margin assumed).
 
@@ -390,7 +390,7 @@ Sources: [S1](https://doi.org/10.3390/met16060596) Review of additive manufactur
 
 ## pumps
 
-7 parts.
+8 parts.
 
 ### Super Duplex 2507 inducer for a seawater lift pump, Woodside Okha FPSO (voestalpine LMD, Geographe reverse engineering)
 
@@ -447,6 +447,14 @@ Sources: [S1](https://pressreleases.eagle.org/news/abs-approves-3d-printed-spare
 **Grade D** · WAAM (wire-arc DED), RAMLAB's process (est.) · 316L · 360 × 360 × 83 mm · FT-1: 0.13x on T3 · status: printing project with the Royal Netherlands Navy and DNV, re · regulator: DNV (involved; approval not stated) · [`rnln-ramlab-stainless-steel-impeller/`](rnln-ramlab-stainless-steel-impeller/RECONSTRUCTION.md)
 
 Sources: [S1](https://formnext.mesago.com/frankfurt/en/industry-insights/fonmag/fonmag_articles/articles/improving-the-operational-readiness-of-ships.html) Improving the operational readiness of ships · [S2](https://new.abb.com/news/detail/61151/building-the-case-for-additive-manufacturing) Building the case for additive manufacturing
+
+### Pump impeller with an internal lattice for a Wärtsilä marine engine, IN718 LPBF (SLM Solutions, SLM 280 PS)
+
+[<img src="slm-wartsila-in718-lattice-engine-pump-impeller/render.png" width="640" alt="render of slm-wartsila-in718-lattice-engine-pump-impeller">](slm-wartsila-in718-lattice-engine-pump-impeller/RECONSTRUCTION.md)
+
+**Grade D** · LPBF [S1] · IN718 · 200 × 200 × 47 mm · FT-1: 0.23x on T3 · status: Early testing phase (June 2023); installation not reported [ · regulator: none stated · [`slm-wartsila-in718-lattice-engine-pump-impeller/`](slm-wartsila-in718-lattice-engine-pump-impeller/RECONSTRUCTION.md)
+
+Sources: [S1](https://www.sme.org/technologies/articles/2023/june/creating-cutting-edge-am-impellers-for-the-marine-industry/) Creating cutting-edge AM impellers for the marine industry · [S2](https://slm-solutions.com/en/products/machines/slmr280-production-series/) SLM 280 Production Series (build envelope 280 x 280 x 365 mm)
 
 
 ## machinery
