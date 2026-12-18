@@ -162,7 +162,14 @@ What to look at while ordering, so the terms above still hold:
   15 %.
 - **S1's IDEC box, if bought from RS:** open it the day it lands; RS needs a written rejection within 10 days of
   delivery.
-- **Digi-Key:** look for "Non-Cancellable/Non-Returnable" on each cart line (the API couldn't check it tonight).
+- **Digi-Key:** its API (00:00 UTC Dec 18) flags none of the 19 Digi-Key lines bought now as non-cancellable and
+  non-returnable, and none is a Marketplace item ([`out/digikey-ncnr-2026-12-18.csv`](out/digikey-ncnr-2026-12-18.csv)).
+  Glance at each cart line for "Non-Cancellable/Non-Returnable" anyway.
+- **S1's IDEC key switch (HW1K-2PB11) and E-stop (XW1E-BV403M-R) aren't in stock either, like the box.** Digi-Key's API
+  shows none and a 27-week factory lead for all three; Mouser's shows none (149 days for the E-stop, 189 for the box);
+  on Findchips (through the Pi, 00:01 UTC) no authorized distributor has the key switch, and one seller lists 10
+  E-stops at $130. A returns question only once they're in hand, but the interlock station waits on them: pick
+  in-stock parts with the same ratings (direct-opening NC contacts on the E-stop) before ordering S1.
 - **S4 (JMAC Supply):** it takes stocked items back for 90 days, but not once opened, so the room O2 monitor stays
   sealed until it is tested ([T-S4](#t-s4-room-o2-monitor)).
 - **Final sale, or close to it:** TRC (L6, C5, H2b's HRP-600-24) takes no returns from end users, PartsSource (S18)
@@ -213,7 +220,7 @@ UTC; a "snippet" is a search engine's copy of the seller's page, not a page read
 | seller | rows | window | restocking | damage or shortage: report within | can't be returned | refund | note |
 |---|---|---|---|---|---|---|---|
 | [AutomationDirect](https://cdn.automationdirect.com/static/legal/returnsandwarrantytandc.pdf) | C6, H2b, H5, G7, S1, E1 (part), L6 (part), C2 (part), M2 (part) | "a 45-day money-back period from the date of purchase" | after 45 days, "a graduated scale" ([FAQ](https://support.automationdirect.com/faq/showfaq.php?id=1543)); none inside 45 days; no returns "longer than 6 months from the date of purchase" | "within 48 hours of receipt" ([shipping terms](https://cdn.automationdirect.com/static/specs/adshipoptionsUS.pdf)) | hazmat goes back at the customer's risk | "credit card or original method of payment" ([FAQ](https://support.automationdirect.com/faq/showfaq.php?id=1544)) | buyer pays return freight; RMA online |
-| Digi-Key ([terms](https://www.digikey.com/en/terms-and-conditions), [return policy](https://www.digikey.com/en/help-support/returns-and-order-issues/return-policy)) | S1, S5, C4, C3 (part), H2b (part), M2 (part); C5's SDR-240-24, if bought there, is a Marketplace item | "within sixty (60) days of date of invoice"; Marketplace: "within 30 days of the invoice date" ([snippet](https://www.digikey.com/en/help-support/dk-marketplace/marketplace-order-issues)) | "may be subject to a restocking charge" for customer error | "immediately" (no deadline) | "Non-Cancellable/Non-Returnable" items, custom parts | "a credit to your account with DigiKey" possible | page-fetcher read (Digi-Key blocks curl) |
+| Digi-Key ([terms](https://www.digikey.com/en/terms-and-conditions), [return policy](https://www.digikey.com/en/help-support/returns-and-order-issues/return-policy)) | S1, S5, C4, C3 (part), H2b (part), M2 (part); C5's SDR-240-24, if bought there, is a Marketplace item | "within sixty (60) days of date of invoice"; Marketplace: "within 30 days of the invoice date" ([snippet](https://www.digikey.com/en/help-support/dk-marketplace/marketplace-order-issues)) | "may be subject to a restocking charge" for customer error | "immediately" (no deadline) | "Non-Cancellable/Non-Returnable" items, custom parts | "a credit to your account with DigiKey" possible | page-fetcher read (Digi-Key blocks curl); its API, 00:00 UTC Dec 18: no line on this list is NCNR or a Marketplace item |
 | [80/20 Inc.](https://8020.net/returns/) | E4, B10, B5 (part), L12 (part), C6 (part), C6b | stock parts "up to 60 days after the date of delivery" | 15 % stock parts, 20 % full-length bars | "cosmetic or shipping concerns within 15 days" | "Products with machining or cuts are not eligible for return" | "original payment method" | everything here is cut to length: check lengths the day they land |
 | [Global Industrial](https://www.globalindustrial.com/returns) (snippet) | B1 workbench ($769, freight), S15, S17 (part) | "within 30 days of receipt" | "15% restocking fee" | "within 5 business days of receipt" | custom and assembled items (summary) | "credit will be issued toward future purchases only" | **B1: inspect the crate at delivery**; the refund is store credit |
 | [Thorlabs](https://media.thorlabs.com/contentassets/dccc49005bd44a67b688dd5fb3acc4e0/thorlabs_terms_and_-agreements.pdf?v=0203022430) | S2 glasses ($652), F1 mounts ($421) | its terms of sale (read 23:21 UTC): "No other Product returns are permitted without Thorlabs' written consent" (other than warranty repair or replacement); a search snippet gives 30 days from purchase, unopened | cancelling needs "the applicable cancellation and/or restocking charge" | not stated | "custom, non-standard, or otherwise modified Products" can't be cancelled | warranty: repair or replace; "Buyer is responsible for shipping cost" to Thorlabs | "Opto-Mechanical Components: Lifetime Warranty"; ask before returning anything; open S2's box only to fit-check one pair |
@@ -531,7 +538,10 @@ the package comes late):
   - **Why Digi-Key's API refused the token at 23:13:** the stored `DIGIKEY_CLIENT_ID` and `DIGIKEY_CLIENT_SECRET`
     (and `MOUSER_API_KEY`) start with an invisible byte-order mark (U+FEFF), which `scripts/vendor_api.py` sends as
     part of the ID. With it stripped, Digi-Key issued a token at 23:40, but the day's 1,000 calls were already used
-    up (HTTP 429 until 00:00 UTC).
+    up (HTTP 429 until 00:00 UTC). At 00:00 UTC Dec 18 it read all 19 Digi-Key lines bought now: no `Ncnr` and no
+    `MarketPlace` flag on any ([`out/digikey-ncnr-2026-12-18.csv`](out/digikey-ncnr-2026-12-18.csv)). L10w's Omron
+    G7SA relay (under $150) wasn't found by its part number. Mouser's API (same fix) and Findchips (through the Pi)
+    were read for S1's three IDEC parts at 00:00-00:01.
 - **Not read:** the Salt Lake Swagelok center's terms (no page), and BYU's card agreement (the page came back empty;
   a search engine's copy is used).
 - **Estimates:** every return-shipping figure above. The in-hand dates and the people are `order-now.md`'s and
