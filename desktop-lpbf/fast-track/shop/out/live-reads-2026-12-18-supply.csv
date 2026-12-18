@@ -1,0 +1,2 @@
+id,role,vendor,part_number,url,qty,unit_usd,line_usd,status,lead_bd_lo,lead_bd_hi,read_utc,counts,note
+S4,row,JMAC Supply,Macurco OX-6 (room monitor),https://jmac.com/Macurco_OX_6_p/macurco-ox-6.htm,1,553.50,553.50,'Now: $553.50'; '+ Free Shipping'; 'Limited Stock' (no count shown),2,5,2026-12-18T01:57Z,1,"The BOM's vendor and price (bom-full B0502), which the cap counts. Kele's $747.45 ('3 IN STOCK', Dec 16) is the fallback (supply/README.md section 7). Read directly, not through the Pi; lead is an estimate (the page gives none)."

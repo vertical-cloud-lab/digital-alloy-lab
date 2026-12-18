@@ -255,7 +255,8 @@ def fnum(x, d=None):
 
 READS = ("live-reads-2026-12-16.csv", "live-reads-2026-12-17.csv",   # Dec 17: the critical-path rows, read again
          "live-reads-2026-12-17-pi.csv",   # Dec 17, 03:14-03:33 UTC: the rows that blocked the runner, read through the Pi
-         "live-reads-2026-12-17-supply.csv")   # Dec 17: #495's gas, powder and tool rows and the shop's stock
+         "live-reads-2026-12-17-supply.csv",   # Dec 17: #495's gas, powder and tool rows and the shop's stock
+         "live-reads-2026-12-18-supply.csv")   # Dec 18: #495's vendor reconciliation (S4 from JMAC, the BOM's vendor)
 
 
 def load_live():
@@ -805,7 +806,8 @@ def write_doc(rows, outside, live, T):
     utc = sorted(x["read_utc"][11:16] for v in live.values() for x in v if x["read_utc"].startswith("2026-12-16"))
     t0, t1 = utc[0], utc[-1]
     is17 = lambda x: x["read_utc"].startswith("2026-12-17") and x["read_utc"] < "2026-12-17T03"   # 00:56-02:07 UTC
-    isPi = lambda x: x["read_utc"] >= "2026-12-17T03"   # the Pi re-read, 03:14-03:33 UTC
+    # the Pi re-read, 03:14-03:33 UTC (and #495's supply reads that night); Dec 18's reads are not part of it
+    isPi = lambda x: "2026-12-17T03" <= x["read_utc"] < "2026-12-18"
     re17 = sorted(x["read_utc"][11:16] for v in live.values() for x in v if is17(x))
     re17_ids = {x["id"] for v in live.values() for x in v if is17(x)}
     rePi = sorted(x["read_utc"][11:16] for v in live.values() for x in v if isPi(x))

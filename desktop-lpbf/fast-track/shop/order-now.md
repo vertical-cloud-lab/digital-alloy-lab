@@ -11,10 +11,10 @@ a little from the single prices in the sections below. Prose rounds to the neare
 
 - **New order-now total: about $15,500** (the Dec 16 list said about $21,500).
   Order soon: about $12,500 (was about $20,500). Wait: about
-  $3,000 (was about $23,000).
-- **Also bought now, outside these rows:** about $3,500 of made pieces bought outside
+  $3,000 (was about $22,500).
+- **Also bought now, outside these rows:** about $3,000 of made pieces bought outside
   (sections 5 and 5b) and build consumables.
-- **All of it: $34,241 of hardware, $35,191 with known shipping and the tax on card and
+- **All of it: $34,007 of hardware, $34,957 with known shipping and the tax on card and
   eBay buys, against $35,000.** The rest of FT-1's hardware, $32,367, waits for a later budget.
 - **Thursday morning changes** (section 0):
   - **Don't send the Zaber requisition.** The recoater is the used X-LSM150A on eBay (257294464067, $999 + $199
@@ -27,10 +27,11 @@ a little from the single prices in the sections below. Prose rounds to the neare
     "soon". Most are the in-situ monitoring.
   - **Already in the lab, don't order:** P4, P5, P6, S13, S14, S20, S3. Each has a check first (the Nilfisk's nameplate and Nilfisk's
     written OK for AlSi10Mg; the Amerex B570 on the wall within 75 ft; the operators' fit tests). In S21, buy
-    only what the lab doesn't have (S21: the steel cans, not the cabinet).
+    only what the lab doesn't have (S21: six steel cans, McMaster 4084T66 in place of Uline's carton of 34, and not the
+    cabinet).
   - **Substituted:** F1e, G10b, L10w, M1d, M2, P1: see the table.
   - **The T3 bed (three sub-size E8 bars) is in the now build, with the Ø40 bed** ([`../budget-35k/t3.md`](../budget-35k/t3.md),
-    Sterling's question of 07:52 UTC). It adds about $1,500 to the now list:
+    Sterling's question of 07:52 UTC). It adds about $800 to the now list ($776, with G2b waiting):
     - **Order now:** G1b and G10c (the 86 L/min regulator, the RMC-104 flowmeter and its hose) in place of FT-0's G1
       and G10d. They serve both beds, for about $25 more. And G3b, the box's gas line, moves up from "wait": its argon
       main valve (G-01), feed and exhaust bulkheads, tee, reducers and check valve are FT-0's purge path on Jan 12,
@@ -39,10 +40,11 @@ a little from the single prices in the sections below. Prose rounds to the neare
       Xometry's whole MK-24-S block with the bore (A22, $256.99 on quote Q23-3973-3309 of Dec 12; re-quote before
       ordering) in place of an outside shop's wire EDM ($800). Order it through ME Orders by Fri Dec 18, or on the
       card by Jan 4. The T3 hopper set (MK-28, $58.64) joins the outside pieces.
-    - **Wait:** G2b (the two-cylinder header) and G2's second cylinder, until the College industrial hygienist clears
-      a second cylinder on a manifold (issue 190, Oct 8: at most two cylinders in the booth, not manifolded), and until the
-      Nilfisk check passes. If either fails, the T3 lines move to later and the now build is the Ø40 bed alone
-      (variant (c) in t3.md, about $33,500).
+    - **Later:** G2b (the two-cylinder header) and G2's second cylinder ($680), the build powder's matching cut
+      (issue 495). FT-1's one cylinder is already a third in CB 154, pending EHS, so a second on a manifold waits for
+      the College industrial hygienist (issue 190, Oct 8: at most two cylinders in the booth, not manifolded). Until
+      then a T3 build changes cylinders partway. If the Nilfisk check fails, the T3 lines move to later and the now
+      build is the Ø40 bed alone (variant (c) in t3.md, now about $34,000).
   - **Bulk hookup wire** in C6 and H2b comes from PSC stock (the pull list is in the budget README).
   - **Interlock parts:** the Omron G9SE-201 safety relay stays on the Digi-Key order: Digi-Key's API shows 215 in
     stock (Sterling's follow-up, ~06:30 UTC; the 17 weeks is the maker's lead). Master Electronics /
@@ -60,10 +62,10 @@ a little from the single prices in the sections below. Prose rounds to the neare
 | group | rows | before (order rows) | under the cap, bought now |
 |---|---:|---:|---:|
 | now | 23 | $22,766 | $14,987 |
-| soon | 67 | $22,161 | $12,354 |
+| soon | 67 | $22,161 | $12,251 |
 | wait | 21 | $23,955 | $2,963 |
 | dropped | 1 | $0 | $0 |
-| **total** | **112** | **$68,882** | **$30,305** |
+| **total** | **112** | **$68,882** | **$30,201** |
 
 | id | item | Dec 16 group | under the cap | now | later | when |
 |---|---|---|---|---:|---:|---|
@@ -149,7 +151,7 @@ a little from the single prices in the sections below. Prose rounds to the neare
 | S16 | Nitrile gloves, powder-free, 6 mil, blue (carton) | soon | buy now | $34 | $0 |  |
 | S18 | Non-sparking powder tools | soon | buy now | $387 | $0 |  |
 | S2 | Laser safety glasses, Universal frame (fits over prescriptio | soon | buy now | $652 | $0 |  |
-| S21 | Sealed powder storage | soon | buy now, trimmed (part in the lab) | $156 | $0 | if EHS asks for a cabinet of the machine's own |
+| S21 | Sealed powder storage | soon | buy now, trimmed (part in the lab) + Steel paint cans with lids, 1 gal, tin-plated (u | $52 | $0 | if EHS asks for a cabinet of the machine's own |
 | S22 | Argon cylinder restraint | soon | buy now | $134 | $0 |  |
 | S23 | O2 monitor bump-test kit | soon | later | $0 | $670 | before the room O2 monitor's first scheduled bump test (within the first month) |
 | S24 | Heat | soon | buy now | $56 | $0 |  |
@@ -252,7 +254,7 @@ rounds anything over $1,000 to the nearest $500.
   - **Thu Dec 17:** B1, B10, B2, B3, B4, B5, B7, B8, B9, C6, E4, L11, L12, L6, L7, S2, C2, C3, C4, C6b, E8, MON6, S10, S11, S25, S26, S5, S6, B6, C7, E6, G1, G10, G10d, G2, G3, G4b, G5b, G6, G6b, G7, G9, H1, H2c, H3, M4, MON8, MON8b, P4, P5, S13, S14, S15, S16, S18, S21, S22, S23, S24, G10c, G2d
   - **Wed Dec 30:** G5c
   - **Mon Jan 4:** F1, G4, H4, C3b, E7
-- **Wait: 21 rows, about $23,000,** each on one decision (section 3). The biggest
+- **Wait: 21 rows, about $22,500,** each on one decision (section 3). The biggest
   decisions are Facilities' answers on the chilled-water tie-in (L10w, about $3,500 of parts) and the T3 bed. When
   they're made after Fri Dec 18, the card is the only way to place them before Jan 4.
 - **Dropped:** L10, the chiller. The laser is cooled from the building's chilled water, so L10w replaces it.
@@ -625,7 +627,7 @@ part. Approve them all on Thursday: an approval after Fri Dec 18 may not be plac
 | the sample-flow test on G5 (box pressure alone may be enough) | G8 | Sample pump for the trace analyzer, if the box's +5-10 mbar  | ME Orders | [Instrumart: Alpha Omega PMP-24 sample pump](https://www.instrumart.com/products/45835/aoi-pmp-24-sample-pump) | $791.00 | $791.00; 'Usually ships in 6-8 weeks' | 30-40 | FT-0, Thu Jan 7 | Thu Dec 17 (too late for the break if bought) | Fri Feb 5 - Fri Feb 19 |
 | what CB 154 already has (EHS) | S27 | First aid: ANSI Z308.1 Class B kit (metal case) and a burn k | ME Orders | [Uline: H-6470 first aid kit, Class B](https://www.uline.com/Product/Detail/H-6470) | $217.00 | $217; 'IN STOCK / SHIPS TODAY' | 2-4 | S1, Mon Dec 28 | Thu Dec 17 | Tue Dec 22 - Mon Dec 28 (Jan 4 if 350 EB is closed) |
 | what CB 154 already has (EHS) | S28 | Eyewash: self-contained gravity station, 15 min flow, ANSI Z | ME Orders | [Uline: H-9832 eyewash station](https://www.uline.com/Product/Detail/H-9832) | $250.00 | $250; 'IN STOCK / SHIPS TODAY' | 2-4 | FT-0, Thu Jan 7 | Thu Dec 17 | Tue Dec 22 - Mon Dec 28 (Jan 4 if 350 EB is closed) |
-| what CB 154 already has (EHS) | S4 | Room O2-deficiency monitor | ME Orders | [Kele: Macurco OX-6 (room monitor)](https://www.kele.com/product/sku?kid=OX6) | $747.45 | Today's price $747.45; '3 IN STOCK' (read for G6) | 2-5 | FT-0, Thu Jan 7 | Thu Dec 17 | Tue Dec 22 - Tue Dec 29 (Jan 4 if 350 EB is closed) |
+| what CB 154 already has (EHS) | S4 | Room O2-deficiency monitor | ME Orders | [JMAC Supply: Macurco OX-6 (room monitor)](https://jmac.com/Macurco_OX_6_p/macurco-ox-6.htm) | $553.50 | 'Now: $553.50'; '+ Free Shipping'; 'Limited Stock' (no count shown) | 2-5 | FT-0, Thu Jan 7 | Thu Dec 17 | Tue Dec 22 - Tue Dec 29 (Jan 4 if 350 EB is closed) |
 | what CB 154 already has (EHS) | S20 | Vacuum listed for combustible metal dust (Class II Div 1 Gro | ME Orders | [McMaster: 5572N116 (NFPA 484, air-powered)](https://www.mcmaster.com/products/hazardous-location-vacuums/) | $3,190 | table: '5572N116 $3,189.78' (no lead in the table) | 1-3 | FT-0, Thu Jan 7 | Wed Dec 30 | Mon Dec 21 - Wed Dec 23 (Jan 4 if 350 EB is closed) |
 | what CB 154 already has (EHS) | S3 | Class D extinguisher | ME Orders | [McMaster: 6435T23 Class D extinguisher](https://www.mcmaster.com/6435T23/) | $920.22 | $920.22 each; 'Delivers Friday' | 2-3 | FT-0, Thu Jan 7 | Wed Dec 30 | Tue Dec 22 - Wed Dec 23 (Jan 4 if 350 EB is closed) |
 | the T3 bed | H4b | Four more ceramic standoffs under the T3 block: a second 5/1 | ME Orders | [McMaster: 8489K75 (Macor)](https://www.mcmaster.com/8489K75/) | $68.59 | $68.59 each; 'Delivers tomorrow' (read for H4) | 1-2 | FT-1, Mon Jan 11 | Wed Jan 6 | Mon Dec 21 - Tue Dec 22 (Jan 4 if 350 EB is closed) |
