@@ -561,5 +561,210 @@
    "source: NEC Ch. 9 Table 8 resistances",
    "estimate: the source impedance taken resistive and line-to-neutral equal to V / AFC (an upper bound on current: reactance and the neutral's share would lower it)"
   ]
+ },
+ "circuit_a": {
+  "circuit": {
+   "v": 208.0,
+   "breaker_a": 20.0,
+   "poles": 2,
+   "basis": "Facilities' walkthrough, Dec 17 (issue 455): a new 208 V single-phase circuit (two legs of a 208Y/120 V panel) inside the enclosure, about 30 A of capacity through an existing conduit; Sterling asked for a 20 A two-pole breaker, a lockable disconnect near the machine, and a dedicated 120 V 20 A circuit for the chiller on the same work order"
+  },
+  "laser": {
+   "label_v": [
+    200.0,
+    240.0
+   ],
+   "label_a": 10.0,
+   "typ_w": 1400.0,
+   "max_w": 2080.0,
+   "pf": 0.95,
+   "basis": "source: L1's rating label (parts.csv L1, read 2026-11-27): 1/N/PE 200-240 VAC, 10 A, 50/60 Hz; estimate: 1.4 kW typical and 2.08 kW at most (control/power-budget.csv row A), power factor 0.95 (analysis/configurations/lasers.py)"
+  },
+  "current_a": {
+   "typical": 7.1,
+   "max_estimate": 10.5,
+   "label": 10.0,
+   "continuous_125pct_of_label": 12.5
+  },
+  "breaker_ok": {
+   "ipg_max_20a": true,
+   "carries_125pct_label": true
+  },
+  "branch_min_awg": 12,
+  "branch_basis": "source: NEC 240.4(D): 12 AWG for 20 A",
+  "receptacle": {
+   "suggested": "NEMA L6-20R (20 A, 250 V, 2-pole 3-wire grounding)",
+   "plug": "NEMA L6-20P",
+   "rule": "source: NEC 210.21(B)(1): a single receptacle on an individual branch circuit is rated at least the circuit's rating, so a 20 A circuit takes an L6-20R, not an L6-15R"
+  },
+  "cord": {
+   "awg": 12,
+   "length_m": [
+    3.0,
+    "estimate: the laser's cord from Facilities' receptacle in the enclosure to the laser on the bench"
+   ],
+   "ampacity_a": 25.0,
+   "protected_by_20a": true,
+   "awg14_ampacity_a": 18.0,
+   "awg14_protected_by_20a": false,
+   "basis": "source: NEC Table 400.5(A)(1), column B (two current-carrying conductors); NEC 240.5(A): a cord is protected at its ampacity"
+  },
+  "voltage": {
+   "nominal": 208.0,
+   "service_band": [
+    197.6,
+    218.4
+   ],
+   "basis": "estimate: +-5 % around 208 V at the service, ANSI C84.1 Range A as usually quoted (not read from the standard here)",
+   "label_min_margin_pct": 4.0,
+   "drops": [
+    {
+     "branch_ft": 25.0,
+     "branch_awg": 12,
+     "drop_v": 1.38,
+     "at_laser_nominal_v": 206.6,
+     "at_laser_low_service_v": 196.2,
+     "under_label_min": true
+    },
+    {
+     "branch_ft": 25.0,
+     "branch_awg": 10,
+     "drop_v": 1.01,
+     "at_laser_nominal_v": 207.0,
+     "at_laser_low_service_v": 196.6,
+     "under_label_min": true
+    },
+    {
+     "branch_ft": 50.0,
+     "branch_awg": 12,
+     "drop_v": 2.37,
+     "at_laser_nominal_v": 205.6,
+     "at_laser_low_service_v": 195.2,
+     "under_label_min": true
+    },
+    {
+     "branch_ft": 50.0,
+     "branch_awg": 10,
+     "drop_v": 1.63,
+     "at_laser_nominal_v": 206.4,
+     "at_laser_low_service_v": 196.0,
+     "under_label_min": true
+    },
+    {
+     "branch_ft": 100.0,
+     "branch_awg": 12,
+     "drop_v": 4.35,
+     "at_laser_nominal_v": 203.7,
+     "at_laser_low_service_v": 193.3,
+     "under_label_min": true
+    },
+    {
+     "branch_ft": 100.0,
+     "branch_awg": 10,
+     "drop_v": 2.87,
+     "at_laser_nominal_v": 205.1,
+     "at_laser_low_service_v": 194.7,
+     "under_label_min": true
+    }
+   ]
+  },
+  "fault": {
+   "rows": [
+    {
+     "panel_ka": 2.0,
+     "branch_ft": 25.0,
+     "at_laser_min_a": 806,
+     "at_laser_max_a": 891
+    },
+    {
+     "panel_ka": 2.0,
+     "branch_ft": 50.0,
+     "at_laser_min_a": 583,
+     "at_laser_max_a": 660
+    },
+    {
+     "panel_ka": 2.0,
+     "branch_ft": 100.0,
+     "at_laser_min_a": 375,
+     "at_laser_max_a": 435
+    },
+    {
+     "panel_ka": 5.0,
+     "branch_ft": 25.0,
+     "at_laser_min_a": 1118,
+     "at_laser_max_a": 1288
+    },
+    {
+     "panel_ka": 5.0,
+     "branch_ft": 50.0,
+     "at_laser_min_a": 730,
+     "at_laser_max_a": 856
+    },
+    {
+     "panel_ka": 5.0,
+     "branch_ft": 100.0,
+     "at_laser_min_a": 431,
+     "at_laser_max_a": 513
+    },
+    {
+     "panel_ka": 10.0,
+     "branch_ft": 25.0,
+     "at_laser_min_a": 1284,
+     "at_laser_max_a": 1513
+    },
+    {
+     "panel_ka": 10.0,
+     "branch_ft": 50.0,
+     "at_laser_min_a": 797,
+     "at_laser_max_a": 950
+    },
+    {
+     "panel_ka": 10.0,
+     "branch_ft": 100.0,
+     "at_laser_min_a": 453,
+     "at_laser_max_a": 545
+    },
+    {
+     "panel_ka": 22.0,
+     "branch_ft": 25.0,
+     "at_laser_min_a": 1397,
+     "at_laser_max_a": 1672
+    },
+    {
+     "panel_ka": 22.0,
+     "branch_ft": 50.0,
+     "at_laser_min_a": 839,
+     "at_laser_max_a": 1011
+    },
+    {
+     "panel_ka": 22.0,
+     "branch_ft": 100.0,
+     "at_laser_min_a": 466,
+     "at_laser_max_a": 564
+    }
+   ],
+   "least_a": 375,
+   "panel_breaker_mag_a": 200.0,
+   "magnetic_sure": true,
+   "basis": [
+    "estimate: a panel thermal-magnetic breaker's instantaneous trip at about 10 x its rating",
+    "estimate: resistive source impedance, line to line, v / (0.866 AFC)",
+    "source: NEC Ch. 9 Table 8 (12 AWG branch and cord)"
+   ]
+  },
+  "leakage": {
+   "ratio_to_230v_ln": 0.52,
+   "basis": "estimate: two equal Y capacitors; 120 V to ground on each leg of a 208Y/120 V panel against 230 V on one capacitor in a 230 V line-to-neutral supply"
+  },
+  "chiller_circuit_c": {
+   "v": 110.0,
+   "max_a": 17.4,
+   "max_kw": 1.69,
+   "circuit_a": 20.0,
+   "basis": "source: TEYU's CW-6000DN listing via chilled-water.md section 0.4 (up to 17.4 A at 110 V) and chiller_calc.py (1.69 kW maximum draw)",
+   "share_of_20a": 0.87,
+   "over_80pct": true,
+   "note": "NEC 210.19(A)(1) and 210.20(A) hold a general continuous load to 80 % (16 A); motor-compressor equipment is sized from its nameplate's MCA and MOP instead (Article 440), so the chiller's nameplate decides"
+  }
  }
 }

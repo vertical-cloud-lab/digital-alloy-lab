@@ -1,5 +1,6 @@
-"""FT-1's power checks (issue 494): F1 and the 24 V heater bus, the mains branch (circuit B), inrush coordination,
-earth leakage and the available fault current, as far as the repo's data goes.
+"""FT-1's power checks (issue 494): F1 and the 24 V heater bus, the mains branch (circuit B), the laser's 208 V circuit
+(circuit A) and the chiller's circuit (C), inrush coordination, earth leakage and the available fault current, as far
+as the repo's data goes.
 
 Every input carries its basis: 'source' (a datasheet or code table, named), 'model' (another repo calculation, named)
 or 'estimate'. What only Facilities can give (the panel's available fault current, the branch's length and gauge,
@@ -212,10 +213,96 @@ def fault_current():
                        "share would lower it)"])
 
 
+# ---------------------------------------------------------------------------------------------------------------
+# Circuit A (the laser) and circuit C (the chiller), after Facilities' walkthrough of Dec 17 (issue 455)
+# ---------------------------------------------------------------------------------------------------------------
+CIRCUIT_A = dict(v=208.0, breaker_a=20.0, poles=2,
+                 basis="Facilities' walkthrough, Dec 17 (issue 455): a new 208 V single-phase circuit (two legs of a "
+                       "208Y/120 V panel) inside the enclosure, about 30 A of capacity through an existing conduit; "
+                       "Sterling asked for a 20 A two-pole breaker, a lockable disconnect near the machine, and a "
+                       "dedicated 120 V 20 A circuit for the chiller on the same work order")
+LASER = dict(label_v=(200.0, 240.0), label_a=10.0, typ_w=1400.0, max_w=2080.0, pf=0.95,
+             basis="source: L1's rating label (parts.csv L1, read 2026-11-27): 1/N/PE 200-240 VAC, 10 A, 50/60 Hz; "
+                   "estimate: 1.4 kW typical and 2.08 kW at most (control/power-budget.csv row A), power factor 0.95 "
+                   "(analysis/configurations/lasers.py)")
+SERVICE_BAND = (0.95, 1.05, "estimate: +-5 % around 208 V at the service, ANSI C84.1 Range A as usually quoted (not "
+                            "read from the standard here)")
+CORD_A_M = (3.0, "estimate: the laser's cord from Facilities' receptacle in the enclosure to the laser on the bench")
+# NEC Table 400.5(A)(1), SJOOW with two current-carrying conductors (column B), A
+CORD_AMPACITY_B = {14: 18.0, 12: 25.0, 10: 30.0}
+CORD_AMPACITY_BASIS = "source: NEC Table 400.5(A)(1), column B (two current-carrying conductors)"
+BRANCH_A_FT = [25.0, 50.0, 100.0]                  # Facilities: one-way length, panel to the receptacle (swept)
+PANEL_BREAKER_MAG_X = (10.0, "estimate: a panel thermal-magnetic breaker's instantaneous trip at about 10 x its rating")
+CHILLER = dict(v=110.0, max_a=17.4, max_kw=1.69, circuit_a=20.0,
+               basis="source: TEYU's CW-6000DN listing via chilled-water.md section 0.4 (up to 17.4 A at 110 V) and "
+                     "chiller_calc.py (1.69 kW maximum draw)")
+
+
+def circuit_a():
+    """The laser on 208 V: current, protection, the cord, voltage at the laser, fault current, leakage (relative)."""
+    v = CIRCUIT_A["v"]
+    i_typ = LASER["typ_w"] / (v * LASER["pf"])
+    i_max = LASER["max_w"] / (v * LASER["pf"])
+    i_lab = LASER["label_a"]
+    lo, hi = v * SERVICE_BAND[0], v * SERVICE_BAND[1]
+    # voltage at the laser at its label current: the branch (12 or 10 AWG, hot) and the 12/3 cord, both ways
+    drops = []
+    for L in BRANCH_A_FT:
+        for awg in (12, 10):
+            r = 2 * L * R75[awg] / 1000 + 2 * CORD_A_M[0] * FT_PER_M * R75[12] / 1000
+            dv = i_lab * r
+            drops.append(dict(branch_ft=L, branch_awg=awg, drop_v=round(dv, 2),
+                              at_laser_nominal_v=round(v - dv, 1), at_laser_low_service_v=round(lo - dv, 1),
+                              under_label_min=(lo - dv) < LASER["label_v"][0]))
+    # line-to-line fault at the laser's terminals: resistive estimate as for circuit B; I_LL ~ 0.866 x the panel's
+    # three-phase AFC, so the source impedance line to line is v / (0.866 x AFC)
+    faults = []
+    for afc in PANEL_AFC_KA:
+        z_src = v / (0.866 * afc * 1e3)
+        for L in BRANCH_A_FT:
+            zb = 2 * L * R75[12] / 1000 + 2 * CORD_A_M[0] * FT_PER_M * R75[12] / 1000
+            zb20 = 2 * L * R20[12] / 1000 + 2 * CORD_A_M[0] * FT_PER_M * R20[12] / 1000
+            faults.append(dict(panel_ka=afc, branch_ft=L, at_laser_min_a=round(v / (z_src + zb)),
+                               at_laser_max_a=round(v / (z_src + zb20))))
+    mag = PANEL_BREAKER_MAG_X[0] * CIRCUIT_A["breaker_a"]
+    least = min(f["at_laser_min_a"] for f in faults)
+    # protective-conductor current, relative: two equal Y capacitors (line and 'neutral' terminals to PE). On 230 V
+    # line-to-neutral only the line's capacitor sees voltage (230 V); on 208 V across two legs of a 208Y/120 panel
+    # each sees 120 V, 120 degrees apart, and their currents sum to 120 V x wC. So about 120 / 230 of the 230 V value.
+    leak_ratio = (v / math.sqrt(3)) / 230.0
+    return dict(
+        circuit=CIRCUIT_A, laser=LASER,
+        current_a=dict(typical=round(i_typ, 1), max_estimate=round(i_max, 1), label=i_lab,
+                       continuous_125pct_of_label=round(1.25 * i_lab, 1)),
+        breaker_ok=dict(ipg_max_20a=CIRCUIT_A["breaker_a"] <= 20.0,
+                        carries_125pct_label=CIRCUIT_A["breaker_a"] >= 1.25 * i_lab),
+        branch_min_awg=12, branch_basis="source: NEC 240.4(D): 12 AWG for 20 A",
+        receptacle=dict(suggested="NEMA L6-20R (20 A, 250 V, 2-pole 3-wire grounding)", plug="NEMA L6-20P",
+                        rule="source: NEC 210.21(B)(1): a single receptacle on an individual branch circuit is rated "
+                             "at least the circuit's rating, so a 20 A circuit takes an L6-20R, not an L6-15R"),
+        cord=dict(awg=12, length_m=CORD_A_M, ampacity_a=CORD_AMPACITY_B[12], protected_by_20a=CORD_AMPACITY_B[12] >= 20.0,
+                  awg14_ampacity_a=CORD_AMPACITY_B[14], awg14_protected_by_20a=CORD_AMPACITY_B[14] >= 20.0,
+                  basis=CORD_AMPACITY_BASIS + "; NEC 240.5(A): a cord is protected at its ampacity"),
+        voltage=dict(nominal=v, service_band=(round(lo, 1), round(hi, 1)), basis=SERVICE_BAND[2],
+                     label_min_margin_pct=round(100 * (v / LASER["label_v"][0] - 1), 1), drops=drops),
+        fault=dict(rows=faults, least_a=least, panel_breaker_mag_a=mag, magnetic_sure=least >= mag,
+                   basis=[PANEL_BREAKER_MAG_X[1], "estimate: resistive source impedance, line to line, v / (0.866 AFC)",
+                          "source: NEC Ch. 9 Table 8 (12 AWG branch and cord)"]),
+        leakage=dict(ratio_to_230v_ln=round(leak_ratio, 2),
+                     basis="estimate: two equal Y capacitors; 120 V to ground on each leg of a 208Y/120 V panel "
+                           "against 230 V on one capacitor in a 230 V line-to-neutral supply"),
+        chiller_circuit_c=dict(CHILLER, share_of_20a=round(CHILLER["max_a"] / CHILLER["circuit_a"], 2),
+                               over_80pct=CHILLER["max_a"] > 0.8 * CHILLER["circuit_a"],
+                               note="NEC 210.19(A)(1) and 210.20(A) hold a general continuous load to 80 % (16 A); "
+                                    "motor-compressor equipment is sized from its nameplate's MCA and MOP instead "
+                                    "(Article 440), so the chiller's nameplate decides"),
+    )
+
+
 def main():
     OUT.mkdir(exist_ok=True)
     R = dict(f1=f1_design(), mains=dict(MAINS, budget=BUDGET), inrush=inrush(), leakage=leakage(),
-             fault=fault_current())
+             fault=fault_current(), circuit_a=circuit_a())
     (OUT / "power.json").write_text(json.dumps(R, indent=1))
     f = R["f1"]
     print(f"Heater bus: {f['load_a']} A ({f['zone_a']} A a zone); supply limits at {f['psu_limit_a']} A")
@@ -241,6 +328,25 @@ def main():
         print(f"| {r['panel_ka']:g} | {r['branch_ft']:.0f}, {r['branch_awg']} | {r['at_q1_max_a']:,} | {r['at_q1_min_a']:,} | "
               f"{'yes' if r['q1_magnetic_sure'] else 'not sure'} |")
     print("upper bound at Q1:", F["upper_bound_a"], "A")
+    A = R["circuit_a"]
+    c = A["current_a"]
+    print(f"\nCircuit A, the laser at {A['circuit']['v']:.0f} V: typical {c['typical']} A, at most {c['max_estimate']} A "
+          f"(estimate), label {c['label']} A; 125 % of the label {c['continuous_125pct_of_label']} A against the "
+          f"{A['circuit']['breaker_a']:.0f} A breaker")
+    vv = A["voltage"]
+    print(f"service band {vv['service_band'][0]}-{vv['service_band'][1]} V; 208 V is {vv['label_min_margin_pct']} % over "
+          f"the label's 200 V")
+    print("| Branch (ft, AWG) | Drop at 10 A (V) | At the laser, 208 V | At the laser, 197.6 V | Under 200 V |")
+    print("|---|---|---|---|---|")
+    for d in vv["drops"]:
+        print(f"| {d['branch_ft']:.0f}, {d['branch_awg']} | {d['drop_v']} | {d['at_laser_nominal_v']} | "
+              f"{d['at_laser_low_service_v']} | {'yes' if d['under_label_min'] else 'no'} |")
+    fa = A["fault"]
+    print(f"least line-to-line fault at the laser {fa['least_a']} A against about {fa['panel_breaker_mag_a']:.0f} A "
+          f"for the panel breaker's instantaneous trip: {'clears' if fa['magnetic_sure'] else 'not sure'}")
+    print(f"leakage on 208 V is about {A['leakage']['ratio_to_230v_ln']:.0%} of the same filter's on 230 V L-N")
+    ch = A["chiller_circuit_c"]
+    print(f"chiller on circuit C: up to {ch['max_a']} A, {ch['share_of_20a']:.0%} of 20 A (over 80 %: {ch['over_80pct']})")
 
 
 if __name__ == "__main__":

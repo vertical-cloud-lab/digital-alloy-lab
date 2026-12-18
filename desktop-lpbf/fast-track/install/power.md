@@ -1,4 +1,4 @@
-# FT-1's power: F1, the heater bus, the outlet, inrush, earth leakage and fault current (issue 494)
+# FT-1's power: F1, the heater bus, the outlets, the laser's 208 V circuit, inrush, earth leakage and fault current (issue 494)
 
 The every-step video shows these as gaps: "F1 was sized for FT-0; T3's eight heaters draw 16.7 A" (beat 4.0043),
 "a 15 A outlet or a 20 A circuit" (4.0016, 4.0084) and "Not computed: inrush coordination, earth leakage, the
@@ -8,12 +8,15 @@ can give. Nothing here has been reviewed by an electrician. The numbers come fro
 or code table), **model** (another calculation in the repo) or **estimate**.
 
 **Under the $35,000 cap ([`../budget-35k/`](../budget-35k/README.md)):** F1 (20 A), its 10 AWG lead and Q1–Q3 on
-Eaton's 240 VAC FAZ-NA-L are booked now (`adds.csv` A494-1 to A494-4). The FAZ-NA-L is the same breaker family rated
+Eaton's 240 VAC FAZ-NA-L are booked now (`adds.csv` A494-1 to A494-4), and so is the laser's 208 V cord (A494-7 and
+A494-8, §2a). The FAZ-NA-L is the same breaker family rated
 for 240 VAC in place of 480 VAC, $11–20 less a breaker, which pays for part of F1 and the chiller's hookup. Two of
 the parts first booked can't be ordered: AutomationDirect lists the C-curve FAZ-C20-1-NA-L-SP and the
 FAZ-C10-1-NA-L-SP as backordered and takes no backorders for them (read 2026-12-17 10:08 UTC). So F1 is the B-curve
-FAZ-B20-1-NA-L-SP, the same price and in stock, and Q4 stays bom-full's FAZ-C10-1-NA-SP ($40, in stock). Room circuit C
-(the chiller's own 20 A circuit) is needed now, because the chiller is in the now build. Circuit F (the loop's pump)
+FAZ-B20-1-NA-L-SP, the same price and in stock, and Q4 stays bom-full's FAZ-C10-1-NA-SP ($40, in stock). A live read
+through the lab Pi rig on 2026-12-18 (01:58 UTC) found the same: F1, Q1, Q2/Q3 and Q4 in stock, and the C-curve 20 A and
+every 10 A FAZ-NA-L backordered to Jan 7. Room circuit C (the chiller's own 20 A circuit) is needed now, because the
+chiller is in the now build; Sterling asked Facilities for it on Dec 17, with the laser's 208 V circuit A (§2a). Circuit F (the loop's pump)
 waits with the loop. The first pass of this note had F1 at 25 A with a 13 A breaker a zone. That is now the
 upgrade, for $87 later (§1).
 
@@ -35,6 +38,13 @@ upgrade, for $87 later (§1).
   Q1 from 20 A to an Eaton **FAZ-C15-2-NA-L** (booked, $59) to match the 14 AWG cord and the NEMA 5-15P plug. Which
   CB 154 circuit carries B stays open with Facilities. The chiller needs circuit C, its own 120 V 20 A receptacle
   (up to 17.4 A at 110 V; source: TEYU), now.
+- **Circuit A, the laser: 208 V single-phase on a 20 A two-pole breaker** (§2a). Facilities proposed a new 208 V
+  circuit inside the enclosure on Dec 17. Sterling asked for that breaker, a lockable disconnect near the machine and
+  circuit C for the chiller on the same work order (issue 455). The laser draws 7.1 A typical and about 10 A at most
+  (its label says 10 A).
+  Its cord is booked: 12/3 SJOOW with an L6-20P for the suggested L6-20R, so the 20 A breaker protects it (14/3 would
+  not be). 208 V is 4 % over the laser's 200 V minimum: measure it at commissioning. At up to 17.4 A the chiller is
+  87 % of circuit C's 20 A, so its nameplate decides whether 20 A is enough.
 - **Inrush: no breaker should trip, but power up in steps and measure.** Every cabinet breaker's instantaneous
   release needs 6–34 times more I²t than the supplies' inrush delivers (estimate). The peaks behind the two C6
   breakers, though, are twice their lowest release current. So close Q1 first, then Q4, Q3 and Q2 one at a time,
@@ -152,6 +162,54 @@ zone (F1a, F1b: FAZ-C13-1-NA-L-SP), $87, so that a fault in one zone leaves the 
 - **Which CB 154 circuit carries B** (all six NEMA 5-20 circuits are assigned) **stays open with Facilities.** This
   note doesn't assume an answer.
 
+## 2a. Circuit A: the laser on 208 V (Facilities' walkthrough, Dec 17)
+
+Facilities walked CB 154 with the lab on Dec 17 (issue 455). Their findings:
+
+- **A new 208 V single-phase circuit for the laser is feasible before the end of the year.** It would run inside the
+  enclosure, through an existing conduit, for about $1,000 and a day of work (Facilities' estimate). That is Facilities'
+  work, outside the hardware cap.
+- **220 or 240 V would need a transformer, so 208 V is the design voltage.**
+- **Sterling's request on the same work order:** a 20 A two-pole breaker, a lockable disconnect near the machine, and a
+  dedicated 120 V 20 A circuit for the chiller.
+- **Facilities picks the receptacle** from the laser's cut sheet; NEMA L6-20R was suggested.
+
+The numbers are from [`power_calc.py`](power_calc.py) (`circuit_a` in [`out/power.json`](out/power.json)).
+
+| Check | Value | Basis |
+|---|---|---|
+| The laser's current at 208 V | 7.1 A typical, 10.5 A at most; the label says 10 A | source: L1's label (1/N/PE 200–240 VAC, 10 A); estimate: 1.4 kW typical and 2.08 kW at most (`control/power-budget.csv` row A), power factor 0.95 |
+| The breaker | 20 A two-pole: IPG asks for 20 A or less, and 125 % of the label's 10 A is 12.5 A | source: IPG's guide (`../control/README.md` §3); NEC 210.19(A)(1) |
+| The branch | 12 AWG or larger | source: NEC 240.4(D) |
+| The receptacle | an L6-20R. A single receptacle on a 20 A individual branch circuit must be rated 20 A, so not an L6-15R | source: NEC 210.21(B)(1) |
+| The cord and plug (booked: A494-7, A494-8) | 12/3 SJOOW, about 3 m, with an L6-20P. It carries 25 A with two current-carrying conductors, so the 20 A breaker protects it; 14/3 (18 A) wouldn't be | source: NEC Table 400.5(A)(1) column B, 240.5(A); estimate: 3 m |
+| Voltage at the laser | 204–207 V at 208 V with 25–100 ft of branch; 193–197 V if the service sits at the bottom of its band (197.6 V) | model (`circuit_a`); estimate: ±5 % around 208 V (ANSI C84.1 Range A as usually quoted) |
+| A short at the laser's terminals | 375 A or more (a 2 kA panel, 100 ft of 12 AWG, hot), against about 200 A for a 20 A panel breaker's instantaneous trip | estimate: resistive source impedance; the breaker's trip at about 10 × its rating |
+| Earth leakage | about half what the same filter leaks on 230 V line-to-neutral: each leg is 120 V to ground | estimate: two equal Y capacitors |
+
+- **208 V is only 4 % over the laser's 200 V minimum.** At a nominal 208 V the laser sees 204–207 V (model). If the
+  building runs at the bottom of its band, it sees 193–197 V, under the label. The label gives no tolerance, so:
+  1. measure the receptacle at commissioning, unloaded and then with the laser at full power;
+  2. if it reads under 200 V, ask IPG what the YLR-400-SM tolerates before running at full power;
+  3. if that isn't enough, a small buck-boost transformer raises the supply 5–10 % (Facilities' work).
+- **Wiring the cord.** The laser's terminals are L, N and PE. On 208 V the second leg lands on N, the usual US
+  connection for 200–240 V equipment, and both terminals are then live, at 120 V to ground. The laser's own switch or
+  fuse may open only the L side. So switch the laser off at the two-pole disconnect before opening it, never at its
+  own switch alone. The disconnect is also its lockout point, with S26's padlocks.
+- **If Facilities wires the laser from the disconnect instead** (a whip, no receptacle), drop A494-7. The 12/3 cut
+  still makes the cabinet's cord.
+- **GFCI.** Since 2020 the NEC's 210.8(B) asks for GFCI on 250 V receptacles too, when the circuit is 150 V or less
+  to ground, as 208 V is, in some places, such as within 6 ft of a sink. (The room's existing 208 V twist-lock is in
+  the sink's backsplash; issue 455.) If the new receptacle falls under the rule, the laser's leakage has to stay
+  under about 4 mA, where a Class A GFCI may start to trip: ask IPG for it, or measure it at first power-up (§4).
+- **Circuit C, the chiller.** It is requested on the same work order: a dedicated 120 V 20 A receptacle.
+  - At up to 17.4 A (TEYU), the chiller is 87 % of 20 A. That is over the 80 % a general continuous load may use
+    (NEC 210.19(A)(1), 210.20(A)).
+  - Compressor equipment is sized from its nameplate's minimum circuit ampacity (MCA) and maximum overcurrent
+    protection (MOP) instead (NEC Article 440).
+  - So Facilities should read the nameplate when the chiller arrives. If the MCA is over 20 A, the circuit needs
+    25–30 A and a matching receptacle. A 17.4 A unit should also come with a 5-20P plug.
+
 ## 3. Inrush coordination
 
 Each supply charges its input capacitor through an NTC when power comes on. The datasheets give the cold-start
@@ -178,7 +236,8 @@ What to do:
 2. **If Q2 or Q3 trips on switch-on,** fit the D-curve FAZ-D6-1-NA-L-SP ($29 in the same catalog). Its release starts
    at 60 A. Its thermal trip is the C6's, so it protects the supplies' input wiring as well.
 3. **The laser (circuit A).** IPG doesn't publish its inrush. Measure it on the first no-emission power-up. Compare it
-   with the 2-pole breaker Facilities installs: its type and its instantaneous setting are Facilities' data.
+   with the 20 A two-pole breaker Facilities installs (§2a): its type and its instantaneous setting are Facilities'
+   data. At about 10 times its rating (estimate), it releases at about 200 A.
 4. The PC and the Zaber supply plug in beside the cabinet, not through Q1. Their inrush (not published) reaches only
    the panel breaker.
 
@@ -201,7 +260,8 @@ What to do:
   - measure the protective-conductor current on day 1 with a leakage clamp (the electrician);
   - if the GFCI nuisance-trips, move the PC and its monitor (1 mA of the 2.35, estimate) to another receptacle.
 - **The laser (circuit A): unknown.** Ask IPG for the YLR-400-SM's leakage current with the serial number, or measure
-  it with the clamp at first power-up. Over 3.5 mA (IEC 61010-1's single-fault limit), ask the electrician what the
+  it with the clamp at first power-up. On 208 V across two legs it should be about half what IPG quotes for 230 V
+  line-to-neutral (§2a; estimate). Over 3.5 mA (IEC 61010-1's single-fault limit), ask the electrician what the
   earth connection needs (a warning label, a permanent connection or an industrial plug). Over 10 mA,
   IEC 60204-1 8.2.8 asks for a protective conductor of at least 10 mm² copper, or a second one. 208/240 V
   receptacles within 6 ft of a sink need GFCI too under NEC 210.8(B) since 2020 (150 V to ground or less).
@@ -239,11 +299,11 @@ the most current, at 75 °C for the least. The machine's cord is 1 m of 14 AWG.
 | Item | Why it's needed | Where it goes |
 |---|---|---|
 | Which circuit carries B; 15 A or 20 A; its receptacle | the build above works on either; the continuous limit | §2 |
-| Circuit C for the chiller, now: a dedicated 120 V 20 A receptacle within the chiller's cord | up to 17.4 A at 110 V (TEYU) | §2, [`chilled-water.md`](chilled-water.md) §0.4 |
+| Circuit C for the chiller, now: a dedicated 120 V 20 A receptacle within the chiller's cord (requested Dec 17), and the chiller's nameplate MCA and MOP when it arrives | up to 17.4 A at 110 V (TEYU), 87 % of 20 A | §2a, [`chilled-water.md`](chilled-water.md) §0.4 |
 | Whether that receptacle is GFCI-protected | the 2.35 mA of leakage against a 4 mA trip | §4 |
 | The panel's available fault current (NEC 110.24 label or their short-circuit study), and the branch's length and gauge | §5's sweep becomes one number | §5 |
 | The branch breakers' make and type (circuit B, and circuit A's 2-pole) | their instantaneous trip, against §3's inrush | §3 |
-| Circuit A's own data: the same three, and its receptacle | the laser's inrush and leakage, measured on day 1 | §3, §4 |
+| Circuit A (208 V, 20 A two-pole, lockable disconnect; requested Dec 17): the receptacle Facilities picks, the branch's length and gauge, whether it needs GFCI, and the voltage under load | the plug (A494-7), the voltage at the laser, the laser's inrush and leakage | §2a, §3, §4 |
 | An electrician's review of the cabinet: F1, the heater legs, Q1's change, the SCCR | not done | §1, §2, §5 |
 
 ## 7. Parts this changes
@@ -259,4 +319,6 @@ These are rows for [`bom-rows.csv`](bom-rows.csv), each with its phase. The now 
 | Q2, Q3 | Eaton FAZ-C6-1-NA-L-SP in place of FAZ-C6-1-NA-SP | 2 (swap) | $29.00 | now (A494-2) | source: the same read, in stock |
 | Q4 | Eaton FAZ-C10-1-NA-SP, as bom-full has it (B0353) | 1 | $40.00 | now | source: the same read, in stock; its FAZ-NA-L twin ($29) is backordered |
 | Q2, Q3 (only if they trip on inrush) | Eaton FAZ-D6-1-NA-L-SP | 0–2 | $29.00 | option | source: the same |
+| — | Bryant L6-20P locking plug, 20 A 250 V (Fastenal 0701327), on the laser's cord | 1 | $23.76 | now (A494-7) | source: Fastenal, read through the Pi rig 2026-12-18 02:00 UTC; buy once Facilities names the receptacle |
+| — | SJOOW 12/3 (Helukabel, AutomationDirect H11131203-1), 20 ft: the laser's cord and the cabinet's, in place of 20 ft of 14/3 (B0357) | 20 ft | $2.04/ft ($40.80) | now (A494-8) | source: AutomationDirect, read through the Pi rig 2026-12-18 01:58 UTC, in stock (20 ft minimum) |
 | F1 upgrade | Eaton FAZ-C25-1-NA-L-SP, and FAZ-C13-1-NA-L-SP for F1a and F1b | 1 + 2 | $29.00 | later ($87) | source: the same |
