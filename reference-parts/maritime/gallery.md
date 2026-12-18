@@ -287,7 +287,7 @@ Sources: [S1](https://www.spee3d.com/case_study/camlock-fitting/) Camlock fittin
 
 [<img src="fmd-hunt-valve-subsafe-level-i-cuni-tailpiece/render.png" width="640" alt="render of fmd-hunt-valve-subsafe-level-i-cuni-tailpiece">](fmd-hunt-valve-subsafe-level-i-cuni-tailpiece/RECONSTRUCTION.md)
 
-**Grade C** · Additive manufacturing of copper-nickel (specific process no · CuNi 70/30 (C71500) · 175 × 265 × 174 mm · FT-1: 0.086x on D40 · status: Shipped by Fairbanks Morse Defense on 2026-10-30 (announced  · regulator: NAVSEA (SUBSAFE) · [`fmd-hunt-valve-subsafe-level-i-cuni-tailpiece/`](fmd-hunt-valve-subsafe-level-i-cuni-tailpiece/RECONSTRUCTION.md)
+**Grade C** · Additive manufacturing of copper-nickel (specific process no · CuNi 70/30 (C71500) · 175 × 265 × 174 mm · FT-1: 0.086x on D40 · status: Delivered: shipped by Fairbanks Morse Defense on 2026-10-30  · regulator: NAVSEA (SUBSAFE) · [`fmd-hunt-valve-subsafe-level-i-cuni-tailpiece/`](fmd-hunt-valve-subsafe-level-i-cuni-tailpiece/RECONSTRUCTION.md)
 
 Sources: [S1](https://3dprinting.com/news/fairbanks-morse-defense-ships-first-3d-printed-subsafe-level-i-submarine-part/) Fairbanks Morse Defense ships first 3D-printed SUBSAFE Level I submarine part
 
@@ -303,7 +303,7 @@ Sources: [S1](https://hii.com/news/hii-receives-additive-manufacturing-approval-
 
 [<img src="huntvalve-lincoln-cuni-submarine-valve-assembly/render.png" width="640" alt="render of huntvalve-lincoln-cuni-submarine-valve-assembly">](huntvalve-lincoln-cuni-submarine-valve-assembly/RECONSTRUCTION.md)
 
-**Grade C** · Wire arc directed energy deposition (Lincoln Electric) [S1] · CuNi 70/30 (C71500) · 273 × 177 × 138 mm · FT-1: 0.11x on D40 · status: Contract awarded April 2024 to produce the assembly for inst · regulator: NAVSEA · [`huntvalve-lincoln-cuni-submarine-valve-assembly/`](huntvalve-lincoln-cuni-submarine-valve-assembly/RECONSTRUCTION.md)
+**Grade C** · Wire arc directed energy deposition (Lincoln Electric) [S1] · CuNi 70/30 (C71500) · 273 × 177 × 138 mm · FT-1: 0.11x on D40 · status: Ordered: contract awarded April 2024 to produce the assembly · regulator: NAVSEA · [`huntvalve-lincoln-cuni-submarine-valve-assembly/`](huntvalve-lincoln-cuni-submarine-valve-assembly/RECONSTRUCTION.md)
 
 Sources: [S1](https://www.metal-am.com/hunt-valve-to-produce-first-additively-manufactured-valve-assembly-for-us-navy-submarines/) Hunt Valve to produce first additively manufactured valve assembly for US Navy submarines · [S2](https://www.dvidshub.net/news/556479/navy-expands-3d-printing-frontline-fleet-operations-2025) Navy Expands 3D Printing to Frontline Fleet Operations in 2025
 
@@ -448,21 +448,21 @@ Sources: [S1](https://pressreleases.eagle.org/news/abs-approves-3d-printed-spare
 
 Sources: [S1](https://pressreleases.eagle.org/news/abs-approves-3d-printed-spare-parts-after-successful-testing-on-an-oil-tanker) ABS Approves 3D Printed Spare Parts After Successful Testing on an Oil Tanker · [S2](https://3dprintingindustry.com/news/3d-printed-marine-parts-validated-after-successful-tests-on-board-endeavour-oil-tanker-200328/) 3D printed marine parts validated after successful tests on board Endeavour oil tanker · [S3](https://www.marinelink.com/news/3d-printed-parts-installed-on-oil-tanker-485345) 3D Printed Parts Installed on Oil Tanker · [S4](https://maritime-executive.com/article/polar-tankers-trials-3d-printed-pump-parts-on-tanker) Polar Tankers trials 3D-printed pump parts on tanker
 
-### Stainless-steel impeller by wire-arc DED for the Royal Netherlands Navy (RAMLAB)
-
-[<img src="rnln-ramlab-stainless-steel-impeller/render.png" width="640" alt="render of rnln-ramlab-stainless-steel-impeller">](rnln-ramlab-stainless-steel-impeller/RECONSTRUCTION.md)
-
-**Grade D** · WAAM (wire-arc DED), RAMLAB's process (est.) · 316L · 360 × 360 × 83 mm · FT-1: 0.13x on T3 · status: printing project with the Royal Netherlands Navy and DNV, re · regulator: DNV (involved; approval not stated) · [`rnln-ramlab-stainless-steel-impeller/`](rnln-ramlab-stainless-steel-impeller/RECONSTRUCTION.md)
-
-Sources: [S1](https://formnext.mesago.com/frankfurt/en/industry-insights/fonmag/fonmag_articles/articles/improving-the-operational-readiness-of-ships.html) Improving the operational readiness of ships · [S2](https://new.abb.com/news/detail/61151/building-the-case-for-additive-manufacturing) Building the case for additive manufacturing
-
 ### Pump impeller with an internal lattice for a Wärtsilä marine engine, IN718 LPBF (SLM Solutions, SLM 280 PS)
 
 [<img src="slm-wartsila-in718-lattice-engine-pump-impeller/render.png" width="640" alt="render of slm-wartsila-in718-lattice-engine-pump-impeller">](slm-wartsila-in718-lattice-engine-pump-impeller/RECONSTRUCTION.md)
 
-**Grade D** · LPBF [S1] · IN718 · 200 × 200 × 47 mm · FT-1: 0.23x on T3 · status: Early testing phase (June 2023); installation not reported [ · regulator: none stated · [`slm-wartsila-in718-lattice-engine-pump-impeller/`](slm-wartsila-in718-lattice-engine-pump-impeller/RECONSTRUCTION.md)
+**Grade D** · LPBF [S1] · IN718 · 200 × 200 × 47 mm · FT-1: 0.23x on T3 · status: Tested in a laboratory engine, in an early testing phase (Ju · regulator: none stated · [`slm-wartsila-in718-lattice-engine-pump-impeller/`](slm-wartsila-in718-lattice-engine-pump-impeller/RECONSTRUCTION.md)
 
 Sources: [S1](https://www.sme.org/technologies/articles/2023/june/creating-cutting-edge-am-impellers-for-the-marine-industry/) Creating cutting-edge AM impellers for the marine industry · [S2](https://slm-solutions.com/en/products/machines/slmr280-production-series/) SLM 280 Production Series (build envelope 280 x 280 x 365 mm)
+
+### Stainless-steel impeller by wire-arc DED for the Royal Netherlands Navy (RAMLAB)
+
+[<img src="rnln-ramlab-stainless-steel-impeller/render.png" width="640" alt="render of rnln-ramlab-stainless-steel-impeller">](rnln-ramlab-stainless-steel-impeller/RECONSTRUCTION.md)
+
+**Grade D** · WAAM (wire-arc DED), RAMLAB's process (est.) · 316L · 360 × 360 × 83 mm · FT-1: 0.13x on T3 · status: Development: a printing project with the Royal Netherlands N · regulator: DNV (involved; approval not stated) · [`rnln-ramlab-stainless-steel-impeller/`](rnln-ramlab-stainless-steel-impeller/RECONSTRUCTION.md)
+
+Sources: [S1](https://formnext.mesago.com/frankfurt/en/industry-insights/fonmag/fonmag_articles/articles/improving-the-operational-readiness-of-ships.html) Improving the operational readiness of ships · [S2](https://new.abb.com/news/detail/61151/building-the-case-for-additive-manufacturing) Building the case for additive manufacturing
 
 
 ## machinery
@@ -699,7 +699,7 @@ Sources: [S1](https://www.dvidshub.net/news/570334/nswcpd-helo-hangar-door-team-
 
 [<img src="apworks-oracle-team-usa-scalmalloy-forward-organiser/render.png" width="640" alt="render of apworks-oracle-team-usa-scalmalloy-forward-organiser">](apworks-oracle-team-usa-scalmalloy-forward-organiser/RECONSTRUCTION.md)
 
-**Grade D** · LPBF (est.; S1 says metal AM) [S1] · Scalmalloy · 110 × 60 × 55 mm · FT-1: 0.27x on D40 · status: Made for the team's 2017 campaign; shown at the Mariners' Mu · regulator: none stated (America's Cup Class rule) · [`apworks-oracle-team-usa-scalmalloy-forward-organiser/`](apworks-oracle-team-usa-scalmalloy-forward-organiser/RECONSTRUCTION.md)
+**Grade D** · LPBF (est.; S1 says metal AM) [S1] · Scalmalloy · 110 × 60 × 55 mm · FT-1: 0.27x on D40 · status: Built for the team's 2017 campaign; shown at the Mariners' M · regulator: none stated (America's Cup Class rule) · [`apworks-oracle-team-usa-scalmalloy-forward-organiser/`](apworks-oracle-team-usa-scalmalloy-forward-organiser/RECONSTRUCTION.md)
 
 Sources: [S1](https://www.metal-am.com/additively-manufactured-apworks-part-goes-display-americas-cup-exhibition/) Additively manufactured APWorks part goes on display at America's Cup exhibition
 
@@ -805,7 +805,7 @@ Sources: [S1](https://www.dvidshub.net/news/549872/navys-mib-program-celebrates-
 
 [<img src="lpd25-ro-pump-drive-bushing/render.png" width="640" alt="render of lpd25-ro-pump-drive-bushing">](lpd25-ro-pump-drive-bushing/RECONSTRUCTION.md)
 
-**Grade D** · Metal hybrid additive/subtractive machine (wire deposition,  · 316L · 115 × 115 × 80 mm · FT-1: 0.19x on D40 · status: Made and fitted aboard (2024) [S1][S2] · regulator: none stated (shipboard repair) · [`lpd25-ro-pump-drive-bushing/`](lpd25-ro-pump-drive-bushing/RECONSTRUCTION.md)
+**Grade D** · Metal hybrid additive/subtractive machine (wire deposition,  · 316L · 115 × 115 × 80 mm · FT-1: 0.19x on D40 · status: Made and installed aboard USS Somerset (2024) [S1][S2] · regulator: none stated (shipboard repair) · [`lpd25-ro-pump-drive-bushing/`](lpd25-ro-pump-drive-bushing/RECONSTRUCTION.md)
 
 Sources: [S1](https://www.dvidshub.net/news/476635/3d-printer-solves-engineering-challenges-onboard-uss-somerset) 3D printer solves engineering challenges onboard USS Somerset · [S2](https://www.dvidshub.net/image/8537212/sailor-and-marine-adjust-final-fitting-3d-printed-component-aboard-uss-somerset) Sailor and Marine adjust final fitting of 3D printed component aboard USS Somerset (DVIDS 
 
