@@ -1,13 +1,13 @@
 # Outreach e-mails, one per target type
 
-*DAL issue 573. Drafts only: none has been sent. The `outreach_email` column of
-[`loi_targets.csv`](loi_targets.csv) names the draft for each target, picked by part and target type: the part's
-own designers, testers and printers get draft 7, Air Force offices asked about titanium brackets get draft 5,
-consortia and Wichita State's NIAR get draft 8, and everyone else gets their part's draft. Each draft has one bracketed sentence about the
-reader (marked `<!-- hook -->` in the source): replace it with the target's `email_hook` from the CSV, a sentence
-on what that target makes, buys or tests, taken from the row's sources. Every draft, and every target's e-mail with
-its hook in place, is under 170 words (checked by `python market/build_loi_targets.py`). Fill the other brackets,
-keep the public source the e-mail points to, and send from a lab or BYU address.*
+*DAL issue 573. Drafts only: none has been sent. The `outreach_email` column of [`loi_targets.csv`](loi_targets.csv)
+names the draft for each target, picked by part and target type: the part's own designers, testers and printers get
+draft 7, Air Force offices asked about titanium brackets get draft 5, consortia and Wichita State's NIAR get draft 8,
+and everyone else gets their part's draft. Each draft has one bracketed sentence about the reader (marked
+`<!-- hook -->` in the source): replace it with the target's `email_hook` from the CSV, a sentence on what that
+target makes, buys or tests, taken from the row's sources. Every draft, and every target's e-mail with its hook in
+place, is under 170 words (checked by `python market/build_loi_targets.py`). Fill the other brackets, keep the public
+source the e-mail points to, and send from a lab or BYU address.*
 
 | Draft | Who gets it | Parts |
 |---|---|---|
