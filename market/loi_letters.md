@@ -172,7 +172,7 @@ E466), a fit check, then installation and inspection at the next depot visit, as
 ## P6-horn: printed aluminum feed horns and waveguides
 
 **Fits:** microwave-sounder builders and RF hardware makers. Top targets: Weather Stream (Orbital Micro Systems,
-Boulder, CO; flew MiniRad's printed feedhorn, the anchor's design, on IOD-1 GEMS in 2019, builds 118 and 183 GHz
+Boulder, CO; flew a printed MiniRad feedhorn from the anchor's batch on IOD-1 GEMS in 2019, builds 118 and 183 GHz
 sounders in-house, NOAA award in Aug 2026), Optisys (Salt Lake City, UT), Custom Microwave (Longmont, CO; its
 published printed feeds stop at about Ka band, so the horn's band would be new to it). For sounder constellations,
 Tomorrow.io (11 TROPICS-derived sounders launched, each with seven channels near 118.75 GHz) and MDA Space USA
@@ -188,8 +188,8 @@ aluminum alloys for space.
 
 **The part.** Our interest is printed corrugated feed horns and waveguide parts for small-satellite radiometers and
 links. The PolarCube 118.75 GHz horn, printed in AlSi10Mg and measured at NIST in 2017 (20.3 dB gain against 22.2 dB
-simulated, with patterns matching simulation within 30 degrees of the main beam), is the reference, and a printed
-horn of the same design flew in 2019. As a first article we would review the lab's print of its aperture end:
+simulated, with patterns matching simulation within 30 degrees of the main beam), is the reference, and a horn from
+the same manufacturing batch flew in 2019. As a first article we would review the lab's print of its aperture end:
 0.28 mm corrugation teeth between 0.56 mm slots, built cone-up without supports.
 
 **Why it matters to us.** [Machined or electroformed horns at these bands take N weeks.] [A one-piece horn with an
