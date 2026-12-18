@@ -484,7 +484,7 @@ targets:
       equivalents, and an Inconel 625 injector heavily eroded after 10 starts: NASA's own case for injector alloys
       beyond the anchor's. The same slides say NASA developed GRX-810 for a printed jet-engine combustor fuel nozzle
       and dome above 1,093 °C, which the P3 letter's drafter note cites. Open: whether its HR-1 and GRCop-42 work
-      covers injector features.
+      covers injector features, as its GRX-810 work does.
     originator: true
   - part_id: P1-injector
     target: Air Force Research Laboratory
@@ -887,8 +887,10 @@ targets:
       Role only: the lab's long-time lead, a professor emeritus by Dec 2025 (USU), speaks on hybrid motors, not
       injectors. USU's patented green hybrid propulsion uses printed ABS and polyamide grains; the motor NASA Marshall
       tested supports the Human Landing System and the Plume Surface Interaction project (USU, Jun 2025). The only
-      Utah row for P1; the Space Dynamics Laboratory (P2) is also part of USU. Open: who runs BLAST now, whether it
-      can burn LOX or hydrogen, and its largest thrust.
+      Utah row for P1; the Space Dynamics Laboratory (P2) is also part of USU. Its lab page (read 18 Dec 2026) says
+      its prototype units have run from 0.5 N to 1,000 N, well below the PC020's 1,200 lbf (about 5,300 N), so it fits
+      subscale element tests, not the full core. Open: who runs BLAST now, and whether it can burn LOX or hydrogen
+      (the page lists no propellants).
   # ---------------------------------------------------------------- P2-tank
   - part_id: P2-tank
     target: Space Dynamics Laboratory (Utah State University)
