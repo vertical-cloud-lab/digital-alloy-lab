@@ -69,7 +69,7 @@ mid-vector.
 | 0x14 | STOP | none | ACK. Gate off and power code 0 within one frame, marker low, both lists invalidated, galvos hold position; fault STOPPED |
 | 0x15 | GOTO | `x i16`, `y i16` | ACK (idle only, gate off: one step to the point, and the head's own servo sets the slew); NAK `BUSY`; NAK `LIMIT` (rule `BOX`) outside the active bed's box |
 | 0x16 | ARM | none | ACK; NAK `INTERLOCK` (SAFETY_OK low), `FAULT`, `PERMIT` (permit latch open), `HEAD` (the head fails the status mask), `LIMITS` (no valid limits block), `HW` (the hardware watchdog chain or the laser side's power is down) |
-| 0x17 | DISARM | none | ACK (gate request held off in firmware; the stream keeps holding position) |
+| 0x17 | DISARM | none | ACK (gate request held off in firmware; the stream keeps holding position); NAK `BUSY` while a list runs (STOP it: a list isn't run dark) |
 | 0x18 | RESET_FAULT | none | ACK (clears a latched fault if its cause is gone); NAK `INTERLOCK` or `PERMIT` while that cause remains |
 | 0x19 | STATUS | none | STATUS (§4) |
 | 0x1A | CORR_BEGIN | `n u16` (grid points a side, 65), `step_bits u16` | ACK; NAK `BAD_ARG`, `ARMED` |
@@ -129,7 +129,7 @@ with NAK `LIMITS`.
 | 24 | `poly_delay_max` | u16 | ticks (FW-14) |
 | 26 | `mark_delay_max` | u16 | ticks (FW-14) |
 | 28 | `corr_max` | u16 | the largest correction entry, bits, either axis (FW-7) |
-| 30 | (reserved) | u16 | 0 |
+| 30 | `on_delay_max` | i16 | the largest laser-on delay, 0.5 µs (FW-14). Without it, both laser delays shifted late by the same amount pass every other rule and light the laser in the mark delay after the run |
 | 32 | `status_mask_min` | u32 | head-status bits that must be 1 whatever CONFIG says (FW-9); 0 until the bench sets it |
 | 36 | `n_beds` | u8 | 1-4 |
 | 37 | (reserved) | 3 × u8 | 0 |
@@ -141,7 +141,8 @@ Well formed means:
 - `magic`, `version` and `size` are as above, and the CRC matches;
 - `1 ≤ n_beds ≤ 4`, and each defined bed has `x_min < x_max`, `y_min < y_max` and `gate_on_max > 0`;
 - `mark_len_min ≥ 1`, `speed_floor ≥ 1`, `power_max ≥ 1`;
-- `on_delay_min ≤ 0 ≤ off_minus_on_max`.
+- `−2500 ≤ on_delay_min ≤ 0 ≤ off_minus_on_max`, and `on_delay_min ≤ on_delay_max ≤ 2500` (±1.25 ms: the executor's
+  lookahead and frame ring, §3.3).
 
 ## 3. List records (12 bytes: `op u8`, `flags u8`, `rsv u16`, `a i32`, `b i32`)
 
@@ -216,7 +217,7 @@ index (for a run's rules, the index of the run's last mark). The list stays inva
 | 6 | `MARK_SHORT` | a MARK_ABS or MARK_RAMP shorter than `mark_len_min` (L² < `mark_len_min`²; zero length included) |
 | 7 | `RUN_SLOW` | a run whose travel over its gate-on time is under the floor: `travel × 20 × 65536 < speed_floor × (off_h − on_h)`, in double, travel summed in record order |
 | 8 | `POWER` | a POWER code, or either end of a MARK_RAMP, over `power_max` |
-| 9 | `ON_DELAY` | a laser-on delay under `on_delay_min` |
+| 9 | `ON_DELAY` | a laser-on delay under `on_delay_min` or over `on_delay_max`, or a laser-off delay under `on_delay_min` |
 | 10 | `OFF_DELAY` | a laser-off delay minus laser-on delay over `off_minus_on_max` |
 | 11 | `POLY_DELAY` | a polygon delay over `poly_delay_max` |
 | 12 | `MARK_DELAY` | a mark delay over `mark_delay_max` |
@@ -224,11 +225,30 @@ index (for a run's rules, the index of the run's last mark). The list stays inva
 | 14 | `CORR` | (CORR_END) a correction entry over `corr_max`; index = grid point |
 | 15 | `BED` | (CONFIG) a bed the limits block doesn't define |
 | 16 | `ARG` | a field out of range: a POWER code outside 0-65535, a negative WAIT or jump delay, DIGITAL_OUT bits other than bit 0, a move longer than 2³¹ ticks |
+| 17 | `STALL` | more than 256 records in a row that take no frames (index: the 257th). The executor reads at most 24 records a frame (§3.3), so a long run of them would starve the frames |
 
 The checks run in this order within a record: `OP`, `NO_END`, then the record's own rules in the table's order. A run's
-`RUN_SLOW` and then `GATE_LONG` are checked at its last mark, after that mark's own rules.
+`RUN_SLOW` and then `GATE_LONG` are checked at its last mark, after that mark's own rules. `STALL` for a record is
+checked just before the next record's `OP`.
 
 A run with no gate-on time (`off_h ≤ on_h`) is never lit and has no run check.
+
+### 3.3 How the firmware runs a list (`firmware/core/xy2_core.c`)
+
+- **Two stages on core 1.** A generator reads records and makes frames (position, power, marker) into a ring of
+  512 frames, up to 256 ahead of the frame being sent. It reads at most 24 records and makes at most 3 frames each
+  frame period. The output takes the oldest frame, adds its gate and sends it.
+- **The gate as edges.** A run's window `[on_h, off_h)` adds +1 at cell `on_h` and −1 at `off_h` in the ring (a short
+  list holds an edge beyond the ring); the output sums them cell by cell, so overlapping windows are ORed and a window
+  with `off_h ≤ on_h` is nothing, as in §3. A frame goes out only once the generator is `1 + ceil(−on_delay_min / 20)`
+  frames past it, so a negative laser-on delay can still open the gate before its run.
+- **The start.** After EXECUTE the generator fills the ring while idle frames go out (about 0.3 ms). The list's
+  frame 0 follows, and `ticks` counts from it.
+- **Exact arithmetic.** Positions and ramp powers step by an integer DDA, `p0 + floor((2 d j + n) / 2n)` with no
+  division a frame. `n` is the IEEE double expression of §3, built with `-ffp-contract=off`. At boot the firmware
+  checks its double arithmetic against ten values computed in Python, and refuses ARM (NAK `HW`) if any differs.
+- **If the generator falls behind** (it shouldn't: `STALL` bounds the records that take no time), the list stops with
+  fault UNDERRUN.
 
 ## 4. STATUS reply
 

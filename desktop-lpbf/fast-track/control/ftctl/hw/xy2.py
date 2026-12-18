@@ -72,9 +72,9 @@ NAK_NAMES = {1: "BAD_ARG", 2: "LIST_CRC", 3: "LIST_INVALID", 4: "NOT_ARMED", 5: 
 # LIMIT rules (PROTOCOL.md §3.2)
 RULE_NAMES = {1: "OP", 2: "NO_END", 3: "BOX", 4: "NO_SPEED", 5: "SPEED_FLOOR", 6: "MARK_SHORT", 7: "RUN_SLOW",
               8: "POWER", 9: "ON_DELAY", 10: "OFF_DELAY", 11: "POLY_DELAY", 12: "MARK_DELAY", 13: "GATE_LONG",
-              14: "CORR", 15: "BED", 16: "ARG"}
+              14: "CORR", 15: "BED", 16: "ARG", 17: "STALL"}
 (R_OP, R_NO_END, R_BOX, R_NO_SPEED, R_SPEED_FLOOR, R_MARK_SHORT, R_RUN_SLOW, R_POWER, R_ON_DELAY, R_OFF_DELAY,
- R_POLY_DELAY, R_MARK_DELAY, R_GATE_LONG, R_CORR, R_BED, R_ARG) = range(1, 17)
+ R_POLY_DELAY, R_MARK_DELAY, R_GATE_LONG, R_CORR, R_BED, R_ARG, R_STALL) = range(1, 18)
 
 FAULT_NAMES = {0: "none", 1: "HOST_TIMEOUT", 2: "INTERLOCK", 3: "UNDERRUN", 4: "WATCHDOG_RESET", 5: "HEAD_STATUS",
                6: "LIST_ERROR", 7: "STOPPED", 8: "PERMIT", 9: "HW"}
@@ -99,7 +99,9 @@ MARKS = (MARK_ABS, MARK_RAMP)
 MOVES = (JUMP_ABS, MARK_ABS, MOVE_ABS, MARK_RAMP)
 MAX_RECORDS = 16384               # per list: 192 KiB of the RP2350's 520 KiB (firmware/core/xy2_core.h)
 RECS_PER_PACKET = (MAX_PAYLOAD - 5) // REC.size       # 84
-ON_DELAY_FLOOR = -2500            # the firmware's lookahead (XY2_PEND frames) bounds a negative laser delay: -1.25 ms
+ON_DELAY_FLOOR = -2500            # the firmware's lookahead bounds a negative laser-on delay: -1.25 ms (0.5 us units)
+ON_DELAY_CEIL = 2500              # and its frame ring a positive one: +1.25 ms
+STALL_MAX = 256                   # records in a row that take no frames (the executor reads a few records a frame)
 DAC_MAX = 65535                   # DAC8551, 16 bits
 
 
@@ -304,7 +306,7 @@ class CorrectionTable:
 
 
 # ---------------------------------------------------------------------------------------------------- limits block
-_LIM_HEAD = struct.Struct("<IHHIHHIhhHHHHIB3x")            # 40 bytes
+_LIM_HEAD = struct.Struct("<IHHIHHIhhHHHhIB3x")            # 40 bytes
 _LIM_BED = struct.Struct("<hhhhI8s")                       # 20 bytes
 LIMITS_MAGIC = 0x4D4C5958                                  # "XYLM"
 
@@ -316,7 +318,8 @@ class Limits:
 
     def __init__(self, power_max: int, mark_len_min: int, speed_floor: int, on_delay_min: int, off_minus_on_max: int,
                  poly_delay_max: int, mark_delay_max: int, corr_max: int, beds: Sequence[dict],
-                 status_mask_min: int = 0, writes: int = 0):
+                 status_mask_min: int = 0, writes: int = 0, on_delay_max: int = 1000):
+        self.on_delay_max = int(on_delay_max)
         self.power_max = int(power_max)
         self.mark_len_min = int(mark_len_min)
         self.speed_floor = int(speed_floor)
@@ -332,7 +335,8 @@ class Limits:
     def pack(self) -> bytes:
         head = _LIM_HEAD.pack(LIMITS_MAGIC, 1, LIMITS_SIZE, self.writes, self.power_max, self.mark_len_min,
                               self.speed_floor, self.on_delay_min, self.off_minus_on_max, self.poly_delay_max,
-                              self.mark_delay_max, self.corr_max, 0, self.status_mask_min, len(self.beds))
+                              self.mark_delay_max, self.corr_max, self.on_delay_max, self.status_mask_min,
+                              len(self.beds))
         beds = b"".join(_LIM_BED.pack(b["x_min"], b["x_max"], b["y_min"], b["y_max"], b["gate_on_max"],
                                       b.get("name", "").encode("ascii")[:8]) for b in self.beds)
         beds += bytes(_LIM_BED.size * (4 - len(self.beds)))
@@ -348,7 +352,7 @@ class Limits:
         """ValueError unless the block is well formed (PROTOCOL.md §2.2), exactly as the firmware decides."""
         if len(raw) != LIMITS_SIZE:
             raise ValueError("size")
-        (magic, ver, size, writes, pmax, lmin, floor, ondm, offm, polym, markm, corrm, _r, smask,
+        (magic, ver, size, writes, pmax, lmin, floor, ondm, offm, polym, markm, corrm, onmax, smask,
          nb) = _LIM_HEAD.unpack_from(raw)
         if magic != LIMITS_MAGIC or ver != 1 or size != LIMITS_SIZE:
             raise ValueError("magic, version or size")
@@ -363,13 +367,15 @@ class Limits:
                 raise ValueError(f"bed {i}")
             beds.append(dict(x_min=x0, x_max=x1, y_min=y0, y_max=y1, gate_on_max=gmax,
                              name=name.rstrip(b"\x00").decode("ascii", "replace")))
-        if lmin < 1 or floor < 1 or pmax < 1 or not ON_DELAY_FLOOR <= ondm <= 0 <= offm:
+        if lmin < 1 or floor < 1 or pmax < 1 or not ON_DELAY_FLOOR <= ondm <= 0 <= offm or \
+                not ondm <= onmax <= ON_DELAY_CEIL:
             raise ValueError("a limit out of range")
-        return cls(pmax, lmin, floor, ondm, offm, polym, markm, corrm, beds, smask, writes)
+        return cls(pmax, lmin, floor, ondm, offm, polym, markm, corrm, beds, smask, writes, onmax)
 
     def as_dict(self) -> dict:
         return dict(power_max=self.power_max, mark_len_min=self.mark_len_min, speed_floor=self.speed_floor,
-                    on_delay_min=self.on_delay_min, off_minus_on_max=self.off_minus_on_max,
+                    on_delay_min=self.on_delay_min, on_delay_max=self.on_delay_max,
+                    off_minus_on_max=self.off_minus_on_max,
                     poly_delay_max=self.poly_delay_max, mark_delay_max=self.mark_delay_max, corr_max=self.corr_max,
                     status_mask_min=self.status_mask_min, writes=self.writes, beds=self.beds, hash=self.hash)
 
@@ -397,9 +403,10 @@ def default_limits(cfg: Optional[Config] = None, dac_full_V: float = 10.0) -> Li
     - power ceiling 300 W (below 400 W until IPG says whether this laser has back-reflection protection), as a DAC code
       through Config.laser.analog_V and a nominal 10 V full scale;
     - speed floor 100 mm/s, in bits per tick at the configured K;
-    - laser-on delay not negative; laser-off minus laser-on at most 500 us and the polygon delay at most 500 us,
-      about twice the committed programs' 250 us and 250 us; the mark delay at most 1.1 ms, twice their 550 us
-      (FW-14);
+    - laser-on delay from 0 to 500 us; laser-off minus laser-on at most 500 us and the polygon delay at most 500 us,
+      about twice the committed programs' 250 us, 250 us and 250 us; the mark delay at most 1.1 ms, twice their
+      550 us (FW-14). The laser-on delay's ceiling keeps the gate window on the run: both delays shifted late by
+      the same amount would pass the other rules and light the laser during the mark delay that follows;
     - correction entries at most 1024 bits (2.8 mm; the simulated calibration needs under 50);
     - beds 0-3: the Ø40, the T3 plate, the Ø25 (each with a 2 mm margin for sky-writing run-in and run-out) and S2's
       Ø62.1 calibration field, with their longest gate-on time: 100 ms for the round beds and S2 (no good program
@@ -418,7 +425,7 @@ def default_limits(cfg: Optional[Config] = None, dac_full_V: float = 10.0) -> Li
         b.update(gate_on_max=gmax, name=name)
         beds.append(b)
     return Limits(power_max=pmax, mark_len_min=1, speed_floor=floor, on_delay_min=0, off_minus_on_max=1000,
-                  poly_delay_max=50, mark_delay_max=110, corr_max=1024, beds=beds)
+                  poly_delay_max=50, mark_delay_max=110, corr_max=1024, beds=beds, on_delay_max=1000)
 
 
 # ---------------------------------------------------------------------------------------------------- list rules
@@ -449,6 +456,7 @@ def _walk(recs: List[Tuple[int, int, int, int]], start=(0, 0), lim: Optional[Lim
     n_mark = n_jump = n_move = 0
     in_run, run_t0, travel = False, 0, 0.0
     nrec = len(recs)
+    idle = 0                       # records in a row that took no frames (rule STALL)
 
     def fail(rule, k):
         raise _Fail(rule, k)
@@ -460,6 +468,11 @@ def _walk(recs: List[Tuple[int, int, int, int]], start=(0, 0), lim: Optional[Lim
             t += n
 
     for k, (op, _fl, a, b) in enumerate(recs):
+        if lim is not None and k:
+            idle = idle + 1 if t == t_prev else 0
+            if idle > STALL_MAX:
+                fail(R_STALL, k - 1)
+        t_prev = t
         if op not in OP_NAMES:
             if lim is not None:
                 fail(R_OP, k)
@@ -540,7 +553,7 @@ def _walk(recs: List[Tuple[int, int, int, int]], start=(0, 0), lim: Optional[Lim
             jump_delay, mark_delay, poly_delay = max(a, 0), md, pd
         elif op == LASER_DELAYS:
             if lim is not None:
-                if a < lim.on_delay_min or b < lim.on_delay_min:
+                if a < lim.on_delay_min or b < lim.on_delay_min or a > lim.on_delay_max:
                     fail(R_ON_DELAY, k)
                 if b - a > lim.off_minus_on_max:
                     fail(R_OFF_DELAY, k)
@@ -1454,6 +1467,8 @@ class FakeXy2Device:
             self.armed = True
             ack()
         elif t == DISARM:
+            if busy:
+                return self._nak(seq, BUSY)                        # STOP a running list; DISARM doesn't run it dark
             self.armed = False
             ack()
         elif t == RESET_FAULT:
