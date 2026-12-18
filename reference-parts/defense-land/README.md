@@ -33,8 +33,8 @@ Edison searches (`edison/`) found leads; each part's facts come from the primary
 Three cells still rest on an Edison summary alone: the Jointless Hull's study alloys and its fatigue estimate, and
 the standards of WIWeB's paper, whose publisher refuses the runner.
 On 2026-12-18 every stored quote was checked against its source, after eight reworded or paraphrased ones were
-replaced with the page's own words. `check_quotes.py --archive` finds 438 of the 515 word for word: 333 on the
-live page and 105 in the copy that [`quote_archive.csv`](quote_archive.csv) lists for a page that refuses the
+replaced with the page's own words. `check_quotes.py --archive` finds 440 of the 517 word for word: 333 on the
+live page and 107 in the copy that [`quote_archive.csv`](quote_archive.csv) lists for a page that refuses the
 runner or holds no full text (an Internet Archive snapshot of the same page, or the open full text behind a DOI
 or repository landing page). The same matching finds all 45 quotes from the 2022 MT-LB paper in its open-access
 PDF, which its new host serves only to browser-like clients, and 10 of the 20 from SAGE's 2026 MT-LB paper in the
