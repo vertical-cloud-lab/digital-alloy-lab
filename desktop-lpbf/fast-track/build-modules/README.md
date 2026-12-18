@@ -42,7 +42,7 @@ over $1,000 to the nearest $500, and the tables give exact amounts.
   - 15 h builds;
   - a 150 mm deep wire-EDM bore, about $1,000-2,500 (estimated, not quoted).
 
-  The tall Ø40 makes the same three vertical bars from 323 g, 0.6 cylinder and about 10.5 h.
+  The tall Ø40 makes the same three vertical bars from 323 g, 0.6 cylinder and about 10.6 h.
 - **Order of builds:** the shallow Ø40 for first tracks (about Jan 14) and coupons (about Jan 26-27). Then the tall
   Ø40: it takes the fewest shop hours, runs on the Ø40's gas line and on FT-1's one cylinder, and the vertical bars
   are the weak direction. **First vertical bars: about Jan 30 - Feb 5.** Then the T3, **first flat bars about Feb
@@ -397,8 +397,9 @@ layer. It includes the purge (the Ø40's CFD, or T3's allowance) and the cool-do
   the inert-gas booth, not manifolded, and no dewar, without asking first (issue 190, Oct 8). Under that rule no O₂
   detection is needed.
 - **Where FT-1 stands.** The booth's two cylinders are the atomizer's, so FT-1's own is the third. The plan buys one
-  now (B0247, qty 1 of 2) and puts it in the booth's third spot. No new stand is needed (G10b dropped), and the
-  atomizer's cylinders aren't shared.
+  now (B0247, qty 1 of 2) and puts it in the booth's third spot. No new stand is needed: G10b, Justrite's stand, stays
+  replaced by S22's wall brackets and A05's wall rails, as in the fast-track plan. The atomizer's cylinders aren't
+  shared.
 - **Ask now:** "a third argon cylinder, not manifolded, with a fixed O₂ monitor (Macurco OX-6) in the room". The OX-6
   (S4, $553.50) is already in the now total. Order it with the first cylinder and mount it before FT-1's cylinder
   comes in.
