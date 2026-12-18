@@ -69,12 +69,13 @@ Cut on 2026-12-18 from parts raised to grade B that day:
 |---|---|---|---|---|---|
 | [UC Davis / CMU micro-pin sCO2 receiver panel](cmu-ucdavis-micro-pin-sco2-receiver-panel/RECONSTRUCTION.md) | B | rig test (750 C, 200 bar) | [pin field, 50 x 40 x 4.1 mm](cmu-ucdavis-micro-pin-sco2-receiver-panel/print/pin-field-50x40.png) | T3 | about 500 of the thesis's 1.2 mm pins (0.96 mm gaps) between 0.5 mm plates with the back ribs: a closed 2.1 mm channel that must clear of powder through its cut edges, and a thin plate's flatness |
 
-Cut on 2026-12-18 from parts raised to grade C that day:
+Cut on 2026-12-18 from parts raised to grade B or C that day:
 
 | Part | Grade | Status | Piece (full size) | Bed | What it tests |
 |---|---|---|---|---|---|
 | [IMI Critical IN718 choke valve trim](imi-critical-in718-choke-valve-cage/RECONSTRUCTION.md) | C | field trial (December 2021), built to API 20S AMSL 3 | [wall slab, 23.5 x 11 x 106.5 mm](imi-critical-in718-choke-valve-cage/print/wall-slab-11mm.png) | T3 | a column of eleven 1 mm outlet holes on the stated 106 x 150 mm trim's photo-scaled barrel, the 2 mm channel and inner ports behind them (plausible), a castellation lug with its U-slot; in Inconel 718 as the original |
 | [ORNL/Sandia Auto Indexer vane-motor rotor](ornl-sandia-auto-indexer-vane-motor-rotor/RECONSTRUCTION.md) | C | prototype (dynamometer tests planned, 2021) | [cell slab, 11 x 66 x 34.1 mm](ornl-sandia-auto-indexer-vane-motor-rotor/print/cell-slab-11mm.png) | T3 | the stated 3 in. rotor's vane slots (4.0 x 16.7 mm, scaled from Sandia's figure) and three internal cells sized to the stated half polar moment, cut open at both faces; maraging steel in the original |
+| [Saipem/Vallourec WAAM subsea flange, 11 in. API 6A 10,000 psi](waam-subsea-flange-otc-32364/RECONSTRUCTION.md) | B | qualification (2023), DNVGL-ST-B203 AMC 3 | [groove slab, 106 x 11 x 47 mm](waam-subsea-flange-otc-32364/print/groove-slab-11mm.png) | T3 | the BX-158 ring groove (29.2 mm wide, 14.2 mm deep) and the raised-face step from API 6A's table, at full size; how a small machine holds a ring-joint groove's flat bottom and square corners, in steel as the original (A694 F65 class) |
 
 ## Why these ten
 

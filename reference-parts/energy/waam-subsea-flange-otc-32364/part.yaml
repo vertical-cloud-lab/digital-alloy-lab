@@ -2,7 +2,7 @@ slug: waam-subsea-flange-otc-32364
 part: 'Saipem / Vallourec WAAM subsea flange (OTC 32364): 11 in. API 6A 10,000 psi welding-neck flange in F65-equivalent
   steel'
 catalog_id: waam-subsea-flange-otc-32364
-generated_utc: '2026-12-18T11:18:12Z'
+generated_utc: '2026-12-18T11:26:49Z'
 fidelity:
   grade: B
   reason: 'The paper''s abstract (S1) states the part: an 11 in. API 6A 10,000 psi welding-neck flange in an A694
@@ -206,5 +206,5 @@ files:
   step: waam-subsea-flange-otc-32364.step
   stl: waam-subsea-flange-otc-32364.stl
   render: render.png
-section_suggestion: 'not an FT-1 part (654 mm): a full-size 11 mm slab through the ring groove and raised face fits
-  T3'
+section_suggestion: 'not an FT-1 part (654 mm): print/groove-slab-11mm, a full-size 106 x 11 x 47 mm slab through
+  the ring groove and raised face, fits T3'

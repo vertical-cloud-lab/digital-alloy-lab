@@ -117,11 +117,12 @@ part = Part(
 2. API 6A's Type 6BX table for 11 in. at 10,000 psi (as reproduced by S3) gives the 11.03 in. bore, the 25.75 in. OD, the 5.56 in. total thickness, the 16.88 in. raised face, the hub (17.75 in. at the flange, 15.75 in. at 4.06 in., 0.62 in. radius), and 16 holes of 1.88 in. on a 22.25 in. circle (placed off the center lines, as API and ASME drill them); S4 gives the BX-158 groove (14.064 in. outside, 1.149 in. wide, 0.56 in. deep).
 3. Beyond the standard hub, a plausible 4 in. neck tapers to an NPS 12 weld end (12.75 in. OD, so a 0.875 in. wall at the 11 in. bore) with a 37.5 deg bevel; the raised-face height (0.25 in.) is plausible. The model weighs about `model_mass` kg in steel.
 """,
-    section_suggestion="not an FT-1 part (654 mm): a full-size 11 mm slab through the ring groove and raised face fits T3",
+    section_suggestion="not an FT-1 part (654 mm): print/groove-slab-11mm, a full-size 106 x 11 x 47 mm slab through the ring groove and raised face, fits T3",
     print_note="""
-At 654 mm and several hundred kilograms, this flange is a WAAM part far outside FT-1's scale. A full-size slab across the
-BX-158 groove and raised face printed on FT-1 would show how a small machine resolves a ring-joint groove, nothing about
-the WAAM build itself.
+At 654 mm and several hundred kilograms, this flange is a WAAM part far outside FT-1's scale. The full-size slab in
+`print/groove-slab-11mm` (106 x 11 x 47 mm, lying flat on T3) crosses the bore edge, the raised face and its step, and the
+BX-158 groove: it shows how a small machine holds a ring-joint groove's flat bottom and square corners, nothing about the
+WAAM build itself.
 """,
 )
 if __name__ == "__main__":

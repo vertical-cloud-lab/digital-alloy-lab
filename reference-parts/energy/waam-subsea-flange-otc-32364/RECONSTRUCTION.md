@@ -73,10 +73,11 @@ No third-party image that is not public domain or openly licensed is committed; 
   - D40 (39.8 mm, 15 mm tall): largest scale 0.0434 (up axis z, height 345.9 mm)
   - D25 (24.8 mm, 15 mm tall): largest scale 0.0318 (up axis z, height 345.9 mm)
 - Fine features: none flagged
-- Full-size section that fits: not an FT-1 part (654 mm): a full-size 11 mm slab through the ring groove and raised face fits T3
+- Full-size section that fits: not an FT-1 part (654 mm): print/groove-slab-11mm, a full-size 106 x 11 x 47 mm slab through the ring groove and raised face, fits T3
 
 ## Printing it on FT-1
 
-At 654 mm and several hundred kilograms, this flange is a WAAM part far outside FT-1's scale. A full-size slab across the
-BX-158 groove and raised face printed on FT-1 would show how a small machine resolves a ring-joint groove, nothing about
-the WAAM build itself.
+At 654 mm and several hundred kilograms, this flange is a WAAM part far outside FT-1's scale. The full-size slab in
+`print/groove-slab-11mm` (106 x 11 x 47 mm, lying flat on T3) crosses the bore edge, the raised face and its step, and the
+BX-158 groove: it shows how a small machine holds a ring-joint groove's flat bottom and square corners, nothing about the
+WAAM build itself.
