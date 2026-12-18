@@ -40,7 +40,7 @@ its more than 200 members.
 ## Top targets per part
 
 <!-- BEGIN:top -->
-65 targets (46 companies); 39 in Utah or the Intermountain West; 19 with a named public speaker; 53 with a volume figure of their own; volumes from thread 1's `part_volumes.csv` at commit d9b69bc6 (estimates). Score in brackets is likelihood x value; the CSV has every row, with roles and reasons.
+65 targets (46 companies); 39 in Utah or the Intermountain West; 20 with a named public speaker; 53 with a volume figure of their own; volumes from thread 1's `part_volumes.csv` at commit d9b69bc6 (estimates). Score in brackets is likelihood x value; the CSV has every row, with roles and reasons.
 
 | Part | 1 | 2 | 3 | 4 | 5 |
 |---|---|---|---|---|---|

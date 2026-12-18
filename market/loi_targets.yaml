@@ -1727,6 +1727,8 @@ targets:
       manufacturing (Oct 2019 to Sep 2022, extended to Sep 2024). Whether printed injectors are now sold is not
       public.
     role_to_approach: combustion engineering manager or materials and processes manager for fuel injectors
+    public_speaker: Ryan Ehlig, first author of Solar Turbines' 2024 paper on its interchangeable printed injector
+    public_speaker_source: https://doi.org/10.1115/GT2024-122064
     email_hook: >-
       Your team printed an injector interchangeable with your production DLE injector and verified it in rig and
       full-scale engine tests (Turbo Expo 2024).
@@ -1768,16 +1770,17 @@ targets:
       industry cost-share partner, advising on manufacturing and combustion) and the Penn State reviews of Oct 2023
       and Sep 2024 (project Oct 2019 to Sep 2022, extended to Sep 2024; printed Inconel 718 injector geometries per a
       search summary). Newest public source on its AM work: Sep 2024. Solar's own ASME Turbo Expo paper
-      (GT2024-122064, London, Jun 2024; four Solar authors; title and abstract read through Crossref, the full text
-      not read) reports the printed injector: designed, printed and verified to match the legacy DLE production
-      injector, so customers could use stock injectors, injectors printed on demand, or both; it does not say whether
-      printed injectors are sold yet. The second reading had lowered value from 4 to 3 because no rig work run by
-      Solar was found (the Penn State rig work is at the university); the paper's rig and full-scale engine tests
-      restore it to 4. DAL #578's energy catalog had named the paper. Strong fit for a DOE proposal. The
-      installed-base figure (more than 18,000 units) is from its About page, read in the Internet Archive's copy of 17
-      Nov 2026 because the site refuses the runner; a search-engine summary gave 16,000, which the page does not say.
-      The Oct 2013 DOE final report on its Titan 130 combustor for hydrogen-rich fuels (OSTI 1133114) describes a
-      complete injector set for a full annular rig but gives no count.
+      (GT2024-122064, London, Jun 2024, 'Design and Verification of a Fully Interchangeable Additively Manufactured
+      Production Injector'; four Solar Turbines authors in San Diego, Ehlig first; title, authors and abstract read
+      through Crossref, the full text not read; his job title was not found) reports the printed injector: designed,
+      printed and verified to match the legacy DLE production injector, so customers could use stock injectors,
+      injectors printed on demand, or both; it does not say whether printed injectors are sold yet. The second reading
+      had lowered value from 4 to 3 because no rig work run by Solar was found (the Penn State rig work is at the
+      university); the paper's rig and full-scale engine tests restore it to 4. DAL #578's energy catalog had named
+      the paper. Strong fit for a DOE proposal. The installed-base figure (more than 18,000 units) is from its About
+      page, read in the Internet Archive's copy of 17 Nov 2026 because the site refuses the runner; a search-engine
+      summary gave 16,000, which the page does not say. The Oct 2013 DOE final report on its Titan 130 combustor for
+      hydrogen-rich fuels (OSTI 1133114) describes a complete injector set for a full annular rig but gives no count.
   - part_id: P3-fuelnozzle
     target: GE Aerospace
     unit_or_program: Auburn additive manufacturing plant (LEAP fuel nozzle tips)
