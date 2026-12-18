@@ -1372,6 +1372,10 @@ targets:
     gain: >-
       Coupon data on printed Ti-6Al-4V walls and vane fillets, to judge where a printed shell with built-in PMD vanes
       could replace a welded assembly.
+    letter_volume_hint: >-
+      More than 6,000 tanks built over 70 years, all-metal and composite-overwrapped vessels as well as propellant
+      tanks (L3Harris page, read 18 Dec 2026):
+      https://www.l3harris.com/all-capabilities/arde-pressure-vessels-and-propellant-tanks
     letter_they_provide: >-
       Tank requirements (MEOP, propellant, PMD type), weld-versus-print comparison data, and proof, burst and cycle
       test time
