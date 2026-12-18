@@ -88,9 +88,11 @@ Labels: *source* (a file or page, named), *model* (a calculation in the repo), *
    handles tied open: a shut valve stops the cross-flow and pushes the box toward its relief.
 6. **The chain's proof test, with the laser off:** `ftctl`'s `chain_proof_test` asks you to open the E-stop, the key,
    the lid and the beam tube one at a time; each must drop SAFETY_OK on its own, and the chain re-arms with SAFETY
-   RESET (*source*: `control/ftctl/commission.py`). With each device open, the amber and red lights stay dark
-   ([P-06e](06e-emission-light-signs.md) §3). Any device that doesn't open the chain: stop, tag the machine
-   "Do not use", and tell the person in charge of the machine. No build until it is fixed and the test passes.
+   RESET (*source*: `control/ftctl/commission.py`). Then the emission light's half of the test: press LASER START
+   with emission off (EMOFF), so amber lights and the laser can't emit, and open each device again: amber goes dark
+   within 500 ms each time ([P-06e](06e-emission-light-signs.md) §3; `day0/safety-equipment.md` §2 row 6). Any
+   device that doesn't open the chain: stop, tag the machine "Do not use", and tell the person in charge of the
+   machine. No build until it is fixed and the test passes.
 
 ### 4.2 Every build
 
@@ -122,8 +124,9 @@ piston and the recoater are moved only with hands out of the box ([P-07a](07a-ho
    - "Press LASER START".
    The scan controller board's permit latch also needs its RESET (the board's SW2 or its panel button): it sets only
    while every permit holds (the trace analyzer's O₂ relay and the sample valve, the host heartbeat), and it starts off
-   at power-up (*source*: `control/scan-controller/design/spec.md` §3a). Whether that button is the chain's SAFETY
-   RESET or a second one is the wiring thread's (*gap*).
+   at power-up (*source*: `control/scan-controller/design/spec.md` §3a). No station has the panel button yet, so the
+   RESET is SW2 inside the board's box (*gap*; question LSO-L5). After the latch drops mid-build, find and log the
+   cause before pressing it (§7 step 4).
    It won't arm with a contact in the chain open, or with the laser's back-reflection alarm standing (issue 451). The
    operator's screen and commands are still to be written (*gap*); this SOP names `ftctl`'s states, not buttons.
    **Watch the lights at the day's first arm:** amber at LASER START, then the red tier and the red EMISSION ON lamp
