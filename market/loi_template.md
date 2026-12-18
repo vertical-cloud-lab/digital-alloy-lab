@@ -73,21 +73,21 @@ Sincerely,
   format changes to proposal packages after the 2026 reauthorization, and says current DAF topics come with
   program-office support built in
   ([Q&A](https://afwerx.com/wp-content/uploads/26-0423-SBIR_STTR-Reauthorization-Webinar-QA-_Final-1.pdf)).
-  AFWERX's post-reauthorization slides (Apr 2026) list Manufacturing & Readiness and Contested Logistics among
-  the Air Force's FY2026 focus areas, ask companies for market-based evidence that their technology solves a
-  specific customer problem, and announce Strategic Breakthrough Awards: sequential Phase II awards of up to $30M
-  that need 1:1 matching funds (at least 20% from DoW funds outside SBIR/STTR), market research and a written
-  commitment of follow-on funding, with the full rules still to come
+  AFWERX's Apr 2026 slides ask for market-based evidence of a specific customer problem and announce Strategic
+  Breakthrough Awards: sequential Phase II awards of up to $30M that need 1:1 matching funds (at least 20% from DoW
+  funds outside SBIR/STTR), market research and a written commitment of follow-on funding, rules to come
   ([slides](https://afwerx.com/wp-content/uploads/Post-Reauth-Webinar_CLEARED_AFRL-2026-1966-2.pdf)). A letter
-  that states a customer's need, and any matching funds, serves both.
+  that states a customer's need and any matching funds serves both.
   For P5 the natural signer is the F-22 program office at Hill or the Ogden ALC: this template's text becomes
   the memo's content, and company letters count only as support.
-- **DOE calls may allow only two letter types.** The lab's Genesis Mission application (DE-FOA-0003612, due Apr
-  2026) could include only letters of commitment from team members and letters of collaboration or access in the
-  call's two-sentence form ("If your application ... is selected for funding ..., it is my intent to collaborate in
-  this research by [one sentence]. Thank you for the opportunity to participate."), and no letters of
-  recommendation or endorsement (Appendix 7 of `genesis-mission-proposal/flaime-genesis-proposal.tex`). If a call
-  does the same, cut the letter to its "What we would provide" sentence.
+- **NSF and DOE calls may allow only short letters.** NSF's PAPPG (24-1, II.D.2.i(iii)) limits letters of
+  collaboration to the intent to collaborate, with no endorsement, and returns proposals with letters of support the
+  solicitation did not ask for ([PAPPG](https://www.nsf.gov/policies/pappg/24-1/ch-2-proposal-preparation)). The
+  lab's Genesis Mission application (DOE, DE-FOA-0003612, Apr 2026) could include only letters of commitment from
+  team members and two-sentence letters of collaboration or access ("If your application ... is selected for
+  funding ..., it is my intent to collaborate in this research by [one sentence]. Thank you for the opportunity to
+  participate."), and no endorsements (Appendix 7 of `genesis-mission-proposal/flaime-genesis-proposal.tex`). For
+  such a call, cut the letter to its "What we would provide" sentence.
 - **Government signers** can state a need and an intent to evaluate, but not a purchase or an endorsement:
   federal employees may not use their position or title to endorse any product, service or enterprise
   ([5 CFR 2635.702(c)](https://www.ecfr.gov/current/title-5/chapter-XVI/subchapter-B/part-2635/subpart-G/section-2635.702)).
