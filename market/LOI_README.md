@@ -157,5 +157,6 @@ then the higher value).
 3. Check the solicitation's rules on letters first (`loi_template.md`): AFWERX Phase I needs no letter, and Phase II
    needs a Government Engagement Memorandum with one CAC signature from the Air Force customer. Its new
    Strategic Breakthrough Awards will also ask for 1:1 matching funds and a written commitment of follow-on funding.
+   A DOE call may take only commitment letters and two-sentence collaboration letters, as the Genesis Mission did.
 4. Track each ask in the .xlsx's tracker sheet. Signed letters, contact details and the filled-in tracker go in the
    proposal's private folder, never in this repo.

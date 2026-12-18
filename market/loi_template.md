@@ -82,6 +82,12 @@ Sincerely,
   that states a customer's need, and any matching funds, serves both.
   For P5 the natural signer is the F-22 program office at Hill or the Ogden ALC: this template's text becomes
   the memo's content, and company letters count only as support.
+- **DOE calls may allow only two letter types.** The lab's Genesis Mission application (DE-FOA-0003612, due Apr
+  2026) could include only letters of commitment from team members and letters of collaboration or access in the
+  call's two-sentence form ("If your application ... is selected for funding ..., it is my intent to collaborate in
+  this research by [one sentence]. Thank you for the opportunity to participate."), and no letters of
+  recommendation or endorsement (Appendix 7 of `genesis-mission-proposal/flaime-genesis-proposal.tex`). If a call
+  does the same, cut the letter to its "What we would provide" sentence.
 - **Government signers** can state a need and an intent to evaluate, but not a purchase or an endorsement:
   federal employees may not use their position or title to endorse any product, service or enterprise
   ([5 CFR 2635.702(c)](https://www.ecfr.gov/current/title-5/chapter-XVI/subchapter-B/part-2635/subpart-G/section-2635.702)).
