@@ -196,6 +196,10 @@ sources. Each line says why, so a later wave can pick them up if a test is publi
 - ORNL: an integrated additively manufactured test article for plasma-facing components, designed and analyzed
   ([Fusion Sci. Technol. 81, 2025](https://doi.org/10.1080/15361055.2025.2476850)).
 - MIT and Bridge12 (ARPA-E): AM GRCop-84 and GRCop-42 gyrotron collectors, analysis only.
+- W7-X compact bolometer cameras: three of four are installed with inertially cooled steel housings; the housing "is
+  intended to be replaced with an actively cooled, 3D-printed structure" for steady-state operation, a plan only
+  ([Rev. Sci. Instrum. 95, 103503, 2024](https://doi.org/10.1063/5.0207762), CC BY;
+  [KIT repository copy](https://publikationen.bibliothek.kit.edu/1000175577)).
 
 **Covered by an existing row**
 
