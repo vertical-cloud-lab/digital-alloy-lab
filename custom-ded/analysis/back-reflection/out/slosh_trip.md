@@ -84,6 +84,8 @@ The map's share counts tilts past 0.5 rad as over (0.19 % of the time at 0.2 rad
 
 Case: Head B, 10°, plate, low, 300°, sigma 0.2; 3600 s each.
 
+Check of the slosh's statistics: read at the nearest map point, with tilts past the map counted as over (the map's own weighting), the simulated time over 50 % is 0.98 % against the map's 0.97 %, and the time past the map 0.197 % against the Gaussian tail's 0.193 %. Interpolated, the time over 50 % is 0.32 %: the peaks over 50 % are narrower than the map's 0.05 rad spacing.
+
 ## 4. A smooth cat's eye through each fast filter (closed form)
 
 A step to the smallest cat's-eye reading; the trip is the filter's delay plus the 0.15 ms fast path. Core energy at the largest smooth-cap core load through real lenses, 117 W, against the backup path's 1.3 J.

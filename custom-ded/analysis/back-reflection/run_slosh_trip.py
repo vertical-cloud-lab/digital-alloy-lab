@@ -21,7 +21,8 @@ worst cases are rerun with the map's edge value there instead ("edge"), since a 
 Also given, in closed form: how long a smooth cat's eye takes to trip the fast level through each tau_f, and the energy
 it puts into the core meanwhile (the smallest cat's-eye reading with the largest core load, README §5).
 
-    python run_slosh_trip.py [--quick]          # about 10 min on two processes
+    python run_slosh_trip.py [--quick]          # about 20 min on two processes
+    python run_slosh_trip.py --report           # rewrite out/slosh_trip.md from out/slosh_trip.json
 Reads out/ripple_frozen{,_headC,_t15,_t15_headC}.json; writes out/slosh_trip.json and out/slosh_trip.md.
 """
 from __future__ import annotations
@@ -348,7 +349,16 @@ def report(res):
                  f"{fmt_rate(o['events_slow_by_tau']['50 ms'], T)} / {fmt_rate(o['events_slow_by_tau']['200 ms'], T)}"
                  f" | {s['rms_tilt']:.3f} |")
     s0 = res["sensitivity"][0]
-    L += ["", f"Case: Head B, 10°, {s0['case']}, sigma 0.2; {s0['seconds']:.0f} s each.", "",
+    L += ["", f"Case: Head B, 10°, {s0['case']}, sigma 0.2; {s0['seconds']:.0f} s each."]
+    fz = json.load(open(OUT / MAPS[0][2]))
+    m = next(c for c in fz["long_cases"] if label(c) == s0["case"])["by_sigma"]["0.2"]
+    near = next(x for x in res["sensitivity"] if x["how"] == "nearest")
+    L += ["", f"Check of the slosh's statistics: read at the nearest map point, with tilts past the map counted as over "
+          f"(the map's own weighting), the simulated time over 50 % is {100 * near['over']['share_over_50']:.2f} % "
+          f"against the map's {100 * m['share_over_50pct']:.2f} %, and the time past the map "
+          f"{100 * near['share_past_map']:.3f} % against the Gaussian tail's {100 * m['share_outside_map']:.3f} %. "
+          f"Interpolated, the time over 50 % is {100 * s0['over']['share_over_50']:.2f} %: the peaks over 50 % are "
+          "narrower than the map's 0.05 rad spacing.", "",
           "## 4. A smooth cat's eye through each fast filter (closed form)", "",
           f"A step to the smallest cat's-eye reading; the trip is the filter's delay plus the {FAST_PATH_S * 1e3:.2f} ms "
           f"fast path. Core energy at the largest smooth-cap core load through real lenses, {CORE_W:.0f} W, against the "
@@ -368,4 +378,7 @@ def report(res):
 
 
 if __name__ == "__main__":
-    main()
+    if "--report" in sys.argv:
+        (OUT / "slosh_trip.md").write_text(report(json.load(open(OUT / "slosh_trip.json"))))
+    else:
+        main()

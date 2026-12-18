@@ -626,7 +626,9 @@ nothing trips.
   fraction of its period: at 100 Hz a 1 ms filter already removes all but 8 an hour. A slower slosh stays over the
   levels longer, so 25 Hz sets both filters: 5 ms on the fast level and 500 ms on the slow one.
 - **The choice holds** in one case rerun with damping ratios of 0.1 and 0.4, at 200 Hz, and with the map read at
-  its nearest point instead of interpolated: 5 ms and 500 ms trip none (§3 of the output).
+  its nearest point instead of interpolated: 5 ms and 500 ms trip none (§3 of the output). Read that way, the
+  simulated slosh is over 50 % for 0.98 % of the time against the map's own 0.97 %, so its statistics are the
+  map's; interpolating cuts that to 0.32 %, as the peaks are narrower than the map's 0.05 rad spacing.
 - **Tilts past 29°.** The map stops at 0.5 rad. Counting every tilt past it as a full return, as §2 does, leaves up
   to 1,200 trips an hour on the fast level through 5 ms at 25 Hz (48 at 100 Hz), and none through 500 ms. A 29°
   tilt across a 2.5 mm pool is a 1.4 mm rise from one side to the other, several times the pool's depth
