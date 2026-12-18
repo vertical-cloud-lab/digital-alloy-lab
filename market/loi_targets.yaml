@@ -1985,7 +1985,8 @@ targets:
       HEICO closed the purchase on Aug 4, 2023. Wencor's site gives its headquarters in Georgia; its 2025 PMA sheet
       names the Provo Innovation Center; a 2015 item placed PMA engineering in Springville, Utah, whose role today is
       not stated. Printing of metal PMA parts by HEICO or Wencor is not confirmed (HEICO's 2025 annual report does not
-      mention additive manufacturing), so ask whether printed titanium PMA parts are on its road map.
+      mention additive manufacturing), so ask whether printed titanium PMA parts are on its road map. Wencor's Kitco
+      Defense, also in Provo, is a P5 row for military parts: ask once about both.
   - part_id: P4-pylonbracket
     target: Wichita State University, National Institute for Aviation Research (NIAR)
     short_name: Wichita State's NIAR
@@ -2411,6 +2412,66 @@ targets:
       manufacturing site. Sep 11, 2026 release: 177 new jobs and $36 million capital investment, to grow engineering
       and advanced manufacturing; it does not say what is built or mention Hill. Military aftermarket rather than FAA
       PMA; type is the closest fit. KIHOMAC's pages do not mention metal AM, F-22 or spares by name (searched, not found).
+  - part_id: P5-kickbracket
+    target: Kitco Defense (Wencor, a HEICO company)
+    short_name: Kitco Defense
+    unit_or_program: >-
+      Kitco Defense (machining, kitting and assembly of military aircraft parts to OEM and government drawings), with
+      Wencor Defense's engineering for Air Force Source Approval Requests (SARs)
+    location: Provo, Utah
+    region: utah
+    target_type: aftermarket-pma
+    relation_to_part: >-
+      makes: founded in Provo in 1970, it machines, kits and assembles military aircraft parts, from precision-machined
+      components to riveted assemblies, working from a library of more than 300,000 OEM and government drawings. It is
+      a key contractor on the A-10 Wing Replacement Program and has built T-38 wing sub-assemblies and F-5 vertical
+      stabilizers (Wencor's Kitco page, archived Jul 2026); under a Boeing subcontract of more than $15 million (Sept
+      2019) it supplies sub-assemblies and kits for A-10 wing sets, and Boeing's first order under that program was 27
+      wing sets for Hill AFB. Wencor's defense page says Kitco and Aero-Glen support primes, DLA and major military
+      depots, and lists SAR development, with 1,200 SARs in production. No metal AM or F-22 work found.
+    role_to_approach: General manager of Kitco Defense, or Wencor Defense's SAR engineering lead
+    email_hook: >-
+      Kitco Defense supplies A-10 wing sub-assemblies and military aircraft kits from Provo, working from OEM and
+      government drawings, so you'd know where a printed bracket saves money.
+    gain: >-
+      A second process, in its own city, for small brackets and fittings it now machines to drawing, with coupon and
+      in-situ monitoring data to support a Source Approval Request.
+    letter_part: >-
+      F-22 cockpit kick-panel bracket as the reference, and similar small titanium or aluminum brackets and fittings in
+      the kits and sub-assemblies it builds (A-10, T-38, F-5)
+    letter_volume_hint: >-
+      1,200 Source Approval Requests in production across Wencor's defense units, Kitco Defense among them (page
+      archived May 2026): https://www.wencor.com/wencor-defense/
+    letter_qualification_route: >-
+      An Air Force Source Approval Request (SAR), the process the Air Force Sustainment Center uses to qualify sources
+      of supply or repair; for F-22 parts, approval through the program office and Lockheed Martin, which manages F-22
+      supply; then first-article inspection.
+    letter_they_provide: >-
+      Machining and inspection of a conventional baseline for comparison, SAR engineering know-how, a production path
+      for approved parts, and industry cost share (not confirmed).
+    likelihood: 4
+    likelihood_reason: Regional, in Provo (BYU's city), and builds military aircraft parts; Wencor's parent HEICO may
+      need to approve a letter.
+    value: 3
+    value_reason: Credible maker of military aircraft parts and kits from government drawings, with SAR engineering, but
+      no public metal AM or F-22 link.
+    confidence: verified
+    sources:
+    - https://www.wencor.com/kitco-defense-2/
+    - https://www.wencor.com/wencor-defense/
+    - >-
+      https://www.executivebiz.com/articles/boeing-selects-kitco-defense-for-a-10-thunderbolt-ii-supply-kits-subcontract
+    - https://www.hill.af.mil/Home/Ogden-ALC/Business-Development/Business-Guidelines/
+    notes: >-
+      Same parent as the P4 Wencor row (Wencor has been a HEICO company since Aug 2023), so ask once about both parts.
+      Kitco's general manager was quoted in Sept 2019 on A-10 sustainment, not on printed spares, so role only. Kitco
+      said it had delivered 173 sub-assemblies and wing sets before the Boeing subcontract; Boeing's 11-year IDIQ (up to
+      $999 million) covers up to 112 A-10 wing sets and spare kits (ExecutiveBiz, Sept 2019). Kitco's page lists ISO
+      9001:2015, AS9100D and AQAP 2120 and no metal AM. Wencor's pages and ExecutiveBiz refuse the runner, so they were
+      read through WebFetch and Internet Archive copies (the Kitco page from Jul 2026, the defense page from May 2026).
+      The SAR route is from Hill's business guidelines page (archived May 2026): the Air Force Sustainment Center's
+      Strategic Alternate Sourcing Program Office (SASPO) uses SARs to qualify sources of supply or repair. Open:
+      whether Kitco would print, or would finish printed blanks, and which of its parts are titanium.
   - part_id: P5-kickbracket
     target: Lockheed Martin Aeronautics, F-22 Sustainment
     short_name: Lockheed Martin F-22 Sustainment

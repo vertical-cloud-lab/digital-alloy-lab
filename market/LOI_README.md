@@ -38,7 +38,7 @@ and can introduce the lab to its more than 200 members.
 ## Top targets per part
 
 <!-- BEGIN:top -->
-61 targets (43 companies); 38 in Utah or the Intermountain West; 17 with a named public speaker; 49 with a volume figure of their own; volumes from thread 1's `part_volumes.csv` at commit d9b69bc6 (estimates). Score in brackets is likelihood x value; the CSV has every row, with roles and reasons.
+62 targets (44 companies); 39 in Utah or the Intermountain West; 17 with a named public speaker; 50 with a volume figure of their own; volumes from thread 1's `part_volumes.csv` at commit d9b69bc6 (estimates). Score in brackets is likelihood x value; the CSV has every row, with roles and reasons.
 
 | Part | 1 | 2 | 3 | 4 | 5 |
 |---|---|---|---|---|---|
@@ -46,7 +46,7 @@ and can introduce the lab to its more than 200 members.
 | `P2-tank` (11) | Space Dynamics Laboratory (20) | Agile Space Industries (12) | Orbit Fab (12) | True Anomaly (12) | Velo3D (12) |
 | `P3-fuelnozzle` (9) | Parker Aerospace (15) | Williams International (12) | Woodward (12) | Beehive Industries (12) | Honeywell Aerospace (12) |
 | `P4-pylonbracket` (10) | Ogden ALC (574th AMXS and RAPID) (16) | Wichita State's NIAR (16) | Barnes Aerospace (12) | Norsk Titanium (12) | Airbus (10) |
-| `P5-kickbracket` (9) | Ogden ALC, 574th AMXS (F-22 depot) (20) | Ogden ALC, RAPID lab (16) | AFLCMC F-22 Division (15) | KIHOMAC (12) | Lockheed Martin F-22 Sustainment (10) |
+| `P5-kickbracket` (10) | Ogden ALC, 574th AMXS (F-22 depot) (20) | Ogden ALC, RAPID lab (16) | AFLCMC F-22 Division (15) | KIHOMAC (12) | Kitco Defense (12) |
 | `P6-horn` (11) | Weather Stream (Orbital Micro Systems) (20) | Optisys (16) | University of Colorado Boulder (16) | Custom Microwave (12) | NIST Boulder (12) |
 
 Companies only (the `sector` column), best three per part, with where they are:
@@ -57,7 +57,7 @@ Companies only (the `sector` column), best three per part, with where they are:
 | `P2-tank` | Agile Space Industries, CO (12) | Orbit Fab, CO (12) | True Anomaly, CO (12) |
 | `P3-fuelnozzle` | Parker Aerospace, OH (15) | Williams International, UT (12) | Woodward, CO (12) |
 | `P4-pylonbracket` | Barnes Aerospace, UT (12) | Norsk Titanium, NY (12) | Airbus, NC (10) |
-| `P5-kickbracket` | KIHOMAC, UT (12) | Lockheed Martin F-22 Sustainment, UT (10) |  |
+| `P5-kickbracket` | KIHOMAC, UT (12) | Kitco Defense, UT (12) | Lockheed Martin F-22 Sustainment, UT (10) |
 | `P6-horn` | Weather Stream (Orbital Micro Systems), CO (20) | Optisys, UT (16) | Custom Microwave, CO (12) |
 <!-- END:top -->
 
@@ -80,8 +80,10 @@ Companies only (the `sector` column), best three per part, with where they are:
 - **P4:** Arconic printed the bracket in 2017 and is now Howmet, with no public sign it still prints it. Utah's
   titanium shops form and machine; Wencor develops replacement (PMA) parts in Provo; Wichita State's NIAR leads the
   L-PBF Ti-6Al-4V allowables work.
-- **P5:** the customer is in Utah: the F-22 depot, the program office's leads and RAPID are at Hill, and KIHOMAC
-  (Layton) reverse-engineers parts for aging aircraft.
+- **P5:** the customer is in Utah: the F-22 depot, the program office's leads and RAPID are at Hill. Two Utah firms
+  make parts for aging aircraft without printing: KIHOMAC (Layton) reverse-engineers them, and Kitco Defense
+  (Provo, a Wencor company) builds A-10 wing sub-assemblies and kits from government drawings and works the Air
+  Force's source-approval (SAR) route.
 - **P6:** a printed feedhorn from the anchor's own manufacturing batch flew in 2019, in CU's MiniRad radiometer on
   Weather Stream's first satellite, and the horn's designers (CU Boulder) and testers (NIST) are nearby. The band
   also flies in volume: Tomorrow.io has launched 15 of the 18 TROPICS-derived sounder CubeSats it ordered from Blue
@@ -133,10 +135,10 @@ then the higher value).
 - **Every row was read twice** against its own sources, the second time on 18 Dec, which corrected most rows and
   changed nine scores (each is in the commit history); USU's Propulsion Research Laboratory (P1) was added that day.
   The top companies' own sites were also read that day, which corrected Agile's tank alloy and updated Ursa Major,
-  Optisys, Weather Stream, Sierra Space and Custom Microwave (on its parent Lyntris's site). All 61 rows are
+  Optisys, Weather Stream, Sierra Space and Custom Microwave (on its parent Lyntris's site). All 62 rows are
   `verified`: every fact was read on a source page (through the lab's browser route, an Internet Archive copy or
   USPTO's patent search where a page refuses the runner), and open questions and the lab's own proposals are marked in
-  the notes. All 291 source links were checked on 18 Dec; only BAE's two WSF-M pages could not be reached.
+  the notes. All 295 source links were checked on 18 Dec; only BAE's two WSF-M pages could not be reached.
 - **Volumes** are thread 1's estimates (issue 570, PR #591: `market/part_volumes.csv` at `d9b69bc6`), plus figures
   specific to the target; rebuild with `--volumes <file> --volumes-ref <commit>`, and add `--check` to confirm the
   CSV, README table, letters and this file's link count are current. In the letters the volume is a note for the

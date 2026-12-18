@@ -150,7 +150,8 @@ support]; [cost share, $ or hours].
 
 **Fits:** the depot and the offices that fund and approve its parts, and the prime that holds the design data. Top
 targets: Ogden ALC's 574th AMXS (the F-22 depot) and RAPID lab, the AFLCMC F-22 Division (its program director and
-product support manager positions moved to Hill in 2020), KIHOMAC (Layton, UT). For an AFWERX Phase II proposal, the
+product support manager positions moved to Hill in 2020), KIHOMAC (Layton, UT) and Kitco Defense (Provo, UT; for
+parts it builds to drawing, the route is an Air Force Source Approval Request). For an AFWERX Phase II proposal, the
 signer's office fills in AFWERX's Government Engagement Memorandum (see `loi_template.md`) and this text is its
 content; a Phase I needs no memo.
 
