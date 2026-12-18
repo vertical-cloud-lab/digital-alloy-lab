@@ -269,7 +269,9 @@ def test_cli_simulates_the_now_set(tmp_path, capsys):
                "--fault", "recoater_slip@layer2"])
     text = capsys.readouterr().out
     assert "the $35,000 cap's FT-1" in text
-    assert rc != 0 or "STROKE_LOAD" in text
+    # the slip on layer 2 is found at the drift check after layer 4 (issue 490 review: this passed on any failure)
+    summary = json.loads(text[text.index("\n{") + 1:])
+    assert rc == 2 and summary["fault"]["code"] == "STROKE_LOAD" and summary["layers_done"] == 5
 
 
 def test_the_chillers_set_point_against_a_humid_room(rig):

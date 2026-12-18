@@ -420,8 +420,7 @@ class SpreadCheck:
     center_px: Optional[Tuple[float, float]] = None   # (row, col) of the bed's center; None: the frame's center
     edge_mm: float = 1.0                # the bed's outer ring left out (the well's edge, the wiper's shadow)
     bump_sigma: float = 6.0             # a bump: the flat-fielded frame off its median by this many robust sigmas
-    bare_texture: float = 0.45          # a bare patch: local texture under this x the powder's (smooth metal) ...
-    bare_shift: float = 0.18            # ... or the brightness off the powder's by this fraction
+    bare_texture: float = 0.45          # a bare patch: local texture under this x the powder's (smooth metal)
     bump_max_mm2: float = 0.3           # pass marks (estimates: set them from the first builds' frames)
     bare_max_mm2: float = 1.5
     respreads: int = 1                  # bare patches: re-spread this many times before holding (bumps never: the

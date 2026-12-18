@@ -164,16 +164,18 @@ TABLE = {
                         "nothing scanned on that layer; hold for a person to look at the frame (Config.hold.enabled), "
                         "else SAFE_STOP", "-"),
     Code.POWER_LOST: ("the UPS's on-battery contact (Pi input ON_BATTERY, io-list U-01) closed: mains is gone",
-                      "stop_execution, EMOFF, stop stages, argon to the idle flow; hold with the heaters on for "
-                      "Ups.heat_on_battery_s, then off; after Ups.shutdown_after_s on battery, write the state file "
-                      "and SAFE_STOP so the PC shuts down cleanly (resume later: python -m ftctl resume)",
+                      "stop_execution, EMOFF, stop stages, argon to the idle flow; hold (Config.hold.enabled, else "
+                      "SAFE_STOP); after Ups.shutdown_after_s on battery, or at the UPS's low-battery flag, write the "
+                      "state file and SAFE_STOP so the computer shuts down cleanly (resume later: python -m ftctl "
+                      "resume)",
                       "the laser, the pump and the heater supply are off the UPS: emission and heating stop, and the "
                       "pump's stop opens K6, so both laser loops open"),
     Code.HOLD_TIMEOUT: ("a held build not resumed within Hold.timeout_s (10 h: AlSi10Mg paused 1-10 h kept its "
                         "tensile properties, 16 h did not; reliability/maintenance-plan.md)",
                         "SAFE_STOP: heaters off, argon on", "-"),
     Code.OPERATOR_HOLD: ("a person asks for a hold (request_hold: an argon cylinder change, a look at the bed)",
-                         "at the next layer boundary: hold (Config.hold.enabled), else a graceful stop", "-"),
+                         "between layers: the scan under way finishes, then hold (Config.hold.enabled); with holds "
+                         "off, a warning and nothing else (request_stop ends a build)", "-"),
 }
 
 
