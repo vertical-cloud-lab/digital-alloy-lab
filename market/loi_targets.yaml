@@ -125,7 +125,7 @@ targets:
     public_speaker: >-
       Sabrina Ames, mission program manager, Ursa Major (2022)
     public_speaker_source: >-
-      https://tees.tamu.edu/news/2022/02/how-additive-manufacturing-can-transform-hypersonic-engine-technologies.html
+      https://amchronicle.com/news/how-additive-manufacturing-can-transform-hypersonic-engine-technologies/
     email_hook: >-
       Ursa Major's 2022 study found that identical printed fluid passages flow differently from machine to machine, so
       you know why these feature limits matter.
@@ -172,22 +172,23 @@ targets:
     - https://ursamajor.com/hypersonics/
     - https://ursamajor.com/media/press-release/ursa-major-to-go-public/
     - https://ursamajor.com/media/blog/the-avionics-behind-ursa-majors-liquid-engines-and-missile-systems/
-    - https://tees.tamu.edu/news/2022/02/how-additive-manufacturing-can-transform-hypersonic-engine-technologies.html
+    - https://amchronicle.com/news/how-additive-manufacturing-can-transform-hypersonic-engine-technologies/
     notes: >-
       Active: six sites, and a Longmont site opened 20 Aug 2026. H13, the newest Hadley version, was reported through
       its first hot-fire tests in Mar 2026. The 2024 interview cited was given by the founder, who stepped down as CEO
       in Aug 2024, so no name is given; the next CEO left to lead Sierra Space on 2 Mar 2026. Hadley is LOX/kerosene,
-      not LOX/H2 or LOX/CH4. Draper (about 4,000 lbf, hydrogen peroxide/kerosene) is described on Ursa Major's blog
-      only as sharing manufacturing heritage with Hadley; its test stand at Berthoud is planned under an AFRL
-      contract. The 2022 study (TEES, 18 Feb 2022, read through an Internet Archive copy since the page refuses the
-      runner) printed plates and a preburner, not an injector; its named manager said printing lets Ursa Major make
-      higher-performing fuel injectors, but a printed production injector was not confirmed, and the manager's role in
-      Dec 2026 was not checked. USPTO's Patent Public Search (18 Dec) lists no US patent or application assigned to
-      Ursa Major, so it has not published its engine designs that way either. Its site (read 18 Dec 2026) now presents
-      it as a weapons and space systems company (hypersonics, solid rocket motors, space mobility) with additive
-      manufacturing in Youngstown, Ohio; in Aug 2026 it agreed to go public by merging with a SPAC, Bleichroeder
-      Acquisition Corp. III, and its Dec 2026 blog still describes in-house liquid engines (Draper). Its operations
-      page lists printed thrust chambers, rotating machinery, igniters and motor cases, but not injectors.
+      not LOX/H2 or LOX/CH4. Draper (about 4,000 lbf, hydrogen peroxide/kerosene) is described on Ursa Major's blog only
+      as sharing manufacturing heritage with Hadley; its test stand at Berthoud is planned under an AFRL contract. The
+      2022 study (TEES, 18 Feb 2022; TEES's page answered 'page not found' on 18 Dec 2026, so the row cites AM
+      Chronicle's reprint of Jan 2023, which carries the same quotes) printed plates and a preburner, not an injector;
+      its named manager said printing lets Ursa Major make higher-performing fuel injectors, but a printed production
+      injector was not confirmed, and the manager's role in Dec 2026 was not checked. USPTO's Patent Public Search (18
+      Dec) lists no US patent or application assigned to Ursa Major, so it has not published its engine designs that way
+      either. Its site (read 18 Dec 2026) now presents it as a weapons and space systems company (hypersonics, solid
+      rocket motors, space mobility) with additive manufacturing in Youngstown, Ohio; in Aug 2026 it agreed to go public
+      by merging with a SPAC, Bleichroeder Acquisition Corp. III, and its Dec 2026 blog still describes in-house liquid
+      engines (Draper). Its operations page lists printed thrust chambers, rotating machinery, igniters and motor cases,
+      but not injectors.
   - part_id: P1-injector
     target: Agile Space Industries
     unit_or_program: >-
@@ -631,13 +632,16 @@ targets:
     - >-
       https://www.technologyreview.com/2019/06/19/134877/rocket-lab-the-small-firm-that-launched-the-3d-printed-space-revolution/
     - https://3dprintingindustry.com/news/rocket-labs-3d-printed-engine-hits-1000-units-251599/
-    - https://airandspace.si.edu/collection-objects/engine-rutherford-rocket-lab/nasm_A20220292000
+    - https://web.archive.org/web/20260608223849/https://airandspace.si.edu/collection-objects/engine-rutherford-rocket-lab/nasm_A20220292000
     - https://satnews.com/2024/05/07/rocket-lab-completes-archimedes-engine-build-initiates-engine-test-campaign/
     confidence: verified
     notes: >-
       Rutherford burns LOX/kerosene, not LOX/H2 or LOX/CH4, though issue 568 names the Rutherford class in this part's
       market family; Archimedes (LOX/CH4) matches the family's propellants, but the May 2024 release does not say
       whether its injector is printed. Beck's quote is from 2019 and is about printing injectors, which fits the part.
+      The National Air and Space Museum's page on its Rutherford engine, which lists the printed thrust chamber,
+      injector, two pumps and main propellant valves, answered 'page not found' on 18 Dec 2026, so the row cites the
+      Internet Archive's copy of 8 Jun 2026.
   - part_id: P1-injector
     target: Blue Origin
     unit_or_program: >-
