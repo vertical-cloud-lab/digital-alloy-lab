@@ -127,8 +127,8 @@ Found here, but in files this ping doesn't own:
   `../compare/twin.py`. The transformer is 45 kVA, and the limits are now its fuses and breaker
   ([`../design/out/power-budget.md`](../design/out/power-budget.md) §6).
 - **BOM line F02** keeps $2,500 ($1,000–8,000), since several documents quote the BOM's totals. If the route is
-  (b') or (b'50), it becomes about $4,500, or about $5,000 for (b'60), and the with-facility totals rise by about
-  $2,000–2,500.
+  (b') or (b'50), it becomes about $4,500 by the model, or about $5,000 for (b'60), and the with-facility totals rise
+  by about $2,000–2,500. Scaled to Facilities' figure, each is about $2,000, inside the $2,500 kept.
 - **The laser and the twist-lock:** route (b'') carries a laser drawing up to about 3.7 kW from the wall, so a JPT or
   an IPG laser (3.0 or 2.5 kW) fits. BOM line L01, the Raycus RFL-C1000 at 4.0 kW, doesn't: it needs a new 50 A
   circuit (b'50). The PI's decision 3 (1 vs 1.5 kW, and which maker) should weigh this.

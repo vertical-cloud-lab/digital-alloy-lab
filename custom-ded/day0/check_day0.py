@@ -16,6 +16,7 @@ Writes nothing in the repo. Exit 0 if everything matches, 1 if not.
 """
 from __future__ import annotations
 
+import csv
 import hashlib
 import importlib.util
 import re
@@ -142,6 +143,8 @@ def prose_checks():
     sc = CI.shared_conduit(40, "8")["laser"]
     sc50 = CI.shared_conduit(50, "8")["laser"]
     words = {4: "four", 5: "five", 6: "six", 7: "seven"}
+    with (DED / "design" / "bom.csv").open() as fh:
+        f02 = float(next(r for r in csv.DictReader(fh) if r["line"] == "F02")["ext_price_usd"])
     c1pa35 = PB.fact("circuit_1pa35_amps") * 0.8
 
     # (file, pattern with groups, expected strings for the groups, what it is)
@@ -199,6 +202,8 @@ def prose_checks():
          "routes b', b'50 and b'60"),
         ("README.md", r"Scaled, each is about (\$[\d,]+), and about (\$[\d,]+) if it can share the conduit",
          [new_2p_k, money(ded["b'"]["conduit_k"])], "the new two-pole routes scaled, and b' in a shared conduit"),
+        ("README.md", r"Scaled to Facilities' figure, each is about (\$[\d,]*\d), inside the (\$[\d,]*\d) kept",
+         [new_2p_k, money(f02)], "BOM F02 note: the new two-pole routes scaled, against F02's value"),
         ("README.md", r"about (\$[\d,]+) for the twist-lock, or (\$[\d,]+) for a new 40 A circuit, scaled",
          [money(ded["b''"]["added_k"]), money(ded["b'"]["added_k"])], "the DED on FT-1's visit, scaled"),
         ("README.md", r"by the model too except the (\d+) A circuit, at about (\$[\d,]+)\.",
