@@ -2,23 +2,25 @@
 
 Head B, 1 kW. 'Tap' = the return leaving the focus lens upward plus the forward ghosts (7.8 W at 1 kW), which the camera-port photodiode sees through the splitter's leak. 'Fiber end' = core + cladding + the end cap's holder and the QBH face. Limits (estimates): fiber end 250 W, core 10 W, continuous.
 
-Largest tap pushing at 10°: 44.9 W (at 10-15°: 44.9 W; at 6°, not a working tilt: 68.2 W), rippled pools included; with a level head 147.0 W; on the grit-blasted 316 start pad 34.7 W. Cases over a limit: 193. The tap is 1.02-1.56 x the fiber-end load wherever that load is over 20 W (1020 cases).
+Largest tap pushing at 10°: 44.4 W (at 10-15°: 44.4 W; at 6°, not a working tilt: 67.9 W), rippled pools included; with a level head 146.0 W; on the grit-blasted 316 start pad 31.6 W. Cases over a limit: 247. The tap is 1.02-1.56 x the fiber-end load wherever that load is over 20 W (1,243 cases).
 
-Rippled pools pushing at 10° (run_ripple.py), largest tap by RMS slope: 0 rad 9.1 W, 0.05 rad 12.2 W, 0.1 rad 20.1 W, 0.2 rad 44.9 W. Rippled caps over a limit: 32 of 45.
+Rippled pools pushing at 10° (run_ripple.py), largest tap by RMS slope: 0 rad 9.1 W, 0.05 rad 12.9 W, 0.1 rad 20.2 W, 0.2 rad 44.4 W. Rippled caps over a limit: 32 of 45.
 
 | Trip at (% of output) | Hazards missed | Nuisance trips: 10° push | level head | start pad |
 |---:|---:|---:|---:|---:|
-| 3 | 0 of 193 | 4 of 135 | 26 of 45 | 5 of 10 |
-| 5 | 0 of 193 | 0 of 135 | 15 of 45 | 0 of 10 |
-| 10 | 0 of 193 | 0 of 135 | 6 of 45 | 0 of 10 |
-| 15 | 0 of 193 | 0 of 135 | 0 of 45 | 0 of 10 |
-| 20 | 0 of 193 | 0 of 135 | 0 of 45 | 0 of 10 |
-| 25 | 0 of 193 | 0 of 135 | 0 of 45 | 0 of 10 |
-| 30 | 22 of 193 | 0 of 135 | 0 of 45 | 0 of 10 |
+| 3 | 0 of 247 | 5 of 135 | 26 of 45 | 3 of 10 |
+| 5 | 0 of 247 | 0 of 135 | 15 of 45 | 0 of 10 |
+| 10 | 0 of 247 | 0 of 135 | 6 of 45 | 0 of 10 |
+| 15 | 0 of 247 | 0 of 135 | 0 of 45 | 0 of 10 |
+| 20 | 0 of 247 | 0 of 135 | 0 of 45 | 0 of 10 |
+| 25 | 0 of 247 | 0 of 135 | 0 of 45 | 0 of 10 |
+| 30 | 22 of 247 | 0 of 135 | 0 of 45 | 0 of 10 |
 
-With level-head deposition counted as normal work, the middle would be 19.6 % of the laser's output (the geometric middle of the gap: normal work, level head included, reads at most 147 W, the smallest hazard 262 W, 1.34x margin each side). With rasters and the start pad alone (no level-head work) the middle is 10.8 %, 2.42x margin each side.
+With level-head deposition counted as normal work, the middle would be 19.7 % of the laser's output (the geometric middle of the gap: normal work, level head included, reads at most 146 W, the smallest hazard 266 W, 1.35x margin each side). With rasters and the start pad alone (no level-head work) the middle is 10.9 %, 2.45x margin each side.
 
-**The design's trip, used in the tables below: 10 % of output** (deposition only tilted and pushing): 2.23x above rasters and the start pad, 2.62x below the smallest hazard.
+**The design's trip, used in the tables below: 10 % of output** (deposition only tilted and pushing): 2.25x above rasters and the start pad, 2.66x below the smallest hazard.
+
+Any fiber-end hazard (over 250 W) reads at least 255 W: the tap's smallest ratio to the fiber-end load, 1.02 over 1,335 cases over 20 W (design cases and rippled caps included), times 250 W. That is 2.55x the trip, a bound that doesn't depend on how close a scanned case sits to the limit.
 
 | Tilt | Scan sector | Cases | Largest tap, W | Largest fiber end, W | Largest core, W | Trips |
 |---:|---|---:|---:|---:|---:|---:|
@@ -30,7 +32,7 @@ With level-head deposition counted as normal work, the middle would be 19.6 % of
 | 6° | across | 108 | 348.5 | 331.2 | 0.06 | 12 |
 | 6° | drag | 54 | 607.8 | 583.9 | 1.60 | 19 |
 | 10° | push | 54 | 9.1 | 0.6 | 0.00 | 0 |
-| 10° | across | 108 | 232.1 | 213.4 | 0.06 | 12 |
+| 10° | across | 108 | 232.1 | 212.1 | 0.06 | 12 |
 | 10° | drag | 54 | 579.1 | 549.1 | 0.56 | 23 |
 | 15° | push | 54 | 7.9 | 0.0 | 0.00 | 0 |
 | 15° | across | 108 | 212.1 | 198.5 | 0.30 | 6 |
@@ -39,20 +41,20 @@ With level-head deposition counted as normal work, the middle would be 19.6 % of
 | Design case | Tilt | Tap, W | Fiber end, W | Core, W | Photodiode, V | Trips |
 |---|---:|---:|---:|---:|---:|---|
 | cold plate: polished Cu | 0° | 932.5 | 915.4 | 3.49 | 2.769 | yes |
-| cold plate: grit-blasted Cu | 0° | 68.3 | 59.0 | 0.04 | 0.203 | no |
-| cold plate: grit-blasted 316 pad | 0° | 31.4 | 23.0 | 0.00 | 0.093 | no |
+| cold plate: grit-blasted Cu | 0° | 60.2 | 51.1 | 0.01 | 0.179 | no |
+| cold plate: grit-blasted 316 pad | 0° | 28.5 | 20.2 | 0.00 | 0.085 | no |
 | cold plate: polished Cu | 3° | 130.3 | 121.2 | 0.03 | 0.387 | yes |
-| cold plate: grit-blasted Cu | 3° | 63.7 | 54.5 | 0.02 | 0.189 | no |
-| cold plate: grit-blasted 316 pad | 3° | 29.5 | 21.1 | 0.01 | 0.088 | no |
+| cold plate: grit-blasted Cu | 3° | 60.3 | 51.1 | 0.01 | 0.179 | no |
+| cold plate: grit-blasted 316 pad | 3° | 28.2 | 19.9 | 0.01 | 0.084 | no |
 | cold plate: polished Cu | 6° | 663.8 | 649.3 | 0.00 | 1.971 | yes |
-| cold plate: grit-blasted Cu | 6° | 65.1 | 56.0 | 0.02 | 0.193 | no |
-| cold plate: grit-blasted 316 pad | 6° | 29.9 | 21.5 | 0.01 | 0.089 | no |
+| cold plate: grit-blasted Cu | 6° | 59.3 | 50.2 | 0.01 | 0.176 | no |
+| cold plate: grit-blasted 316 pad | 6° | 27.6 | 19.3 | 0.00 | 0.082 | no |
 | cold plate: polished Cu | 10° | 7.8 | 0.0 | 0.00 | 0.023 | no |
-| cold plate: grit-blasted Cu | 10° | 57.2 | 48.1 | 0.02 | 0.170 | no |
-| cold plate: grit-blasted 316 pad | 10° | 27.1 | 18.8 | 0.00 | 0.080 | no |
+| cold plate: grit-blasted Cu | 10° | 54.7 | 45.7 | 0.02 | 0.163 | no |
+| cold plate: grit-blasted 316 pad | 10° | 26.3 | 18.0 | 0.01 | 0.078 | no |
 | cold plate: polished Cu | 15° | 7.8 | 0.0 | 0.00 | 0.023 | no |
-| cold plate: grit-blasted Cu | 15° | 50.0 | 41.1 | 0.00 | 0.149 | no |
-| cold plate: grit-blasted 316 pad | 15° | 24.0 | 15.7 | 0.00 | 0.071 | no |
+| cold plate: grit-blasted Cu | 15° | 49.0 | 40.2 | 0.00 | 0.146 | no |
+| cold plate: grit-blasted 316 pad | 15° | 23.6 | 15.3 | 0.00 | 0.070 | no |
 | smooth cap worst for the core, Cu (Rc 19 mm, 2.5 mm wide, offset 0) | 0° | 877.4 | 860.9 | 114.22 | 2.606 | yes |
 | smooth cap worst for the fiber end, Cu (Rc 150 mm, 2.5 mm wide, offset -1) | 0° | 902.3 | 885.6 | 1.50 | 2.680 | yes |
 | smooth cap worst for the fiber end, NAB (Rc 150 mm, 2.5 mm wide, offset -1) | 0° | 882.1 | 865.5 | 1.55 | 2.620 | yes |
@@ -82,19 +84,19 @@ With level-head deposition counted as normal work, the middle would be 19.6 % of
 | bead, beam pointing along the travel (push): plate, low | 0° | 130.5 | 120.7 | 0.52 | 0.388 | yes |
 | bead, head leaning across the track: plate, low | 0° | 128.8 | 119.1 | 0.54 | 0.383 | yes |
 | bead, beam pointing back at the bead (drag): plate, low | 3° | 570.4 | 555.6 | 0.04 | 1.694 | yes |
-| bead, beam pointing along the travel (push): plate, tall | 3° | 31.3 | 23.1 | 0.00 | 0.093 | no |
-| bead, head leaning across the track: plate, low | 3° | 121.8 | 112.8 | 0.00 | 0.362 | yes |
+| bead, beam pointing along the travel (push): plate, tall | 3° | 36.1 | 27.9 | 0.00 | 0.107 | no |
+| bead, head leaning across the track: plate, low | 3° | 203.4 | 188.5 | 0.00 | 0.604 | yes |
 | bead, beam pointing back at the bead (drag): plate, low | 6° | 609.1 | 585.4 | 1.54 | 1.809 | yes |
-| bead, beam pointing along the travel (push): plate, tall | 6° | 23.3 | 15.2 | 0.00 | 0.069 | no |
-| bead, head leaning across the track: pad, low | 6° | 112.4 | 97.1 | 0.00 | 0.334 | yes |
+| bead, beam pointing along the travel (push): pad, low | 6° | 25.0 | 16.2 | 0.00 | 0.074 | no |
+| bead, head leaning across the track: plate, low | 6° | 349.3 | 332.1 | 0.00 | 1.037 | yes |
 | bead, beam pointing back at the bead (drag): plate, low | 10° | 576.6 | 546.6 | 0.19 | 1.712 | yes |
-| bead, beam pointing along the travel (push): plate, low | 10° | 7.8 | 0.0 | 0.00 | 0.023 | no |
-| bead, head leaning across the track: pad, low | 10° | 149.4 | 128.0 | 0.00 | 0.444 | yes |
+| bead, beam pointing along the travel (push): pad, tall | 10° | 8.8 | 0.5 | 0.00 | 0.026 | no |
+| bead, head leaning across the track: wall, low | 10° | 227.1 | 214.1 | 0.02 | 0.674 | yes |
 | bead, beam pointing back at the bead (drag): plate, low | 15° | 439.7 | 422.2 | 0.00 | 1.306 | yes |
 | bead, beam pointing along the travel (push): plate, low | 15° | 7.8 | 0.0 | 0.00 | 0.023 | no |
 | bead, head leaning across the track: pad, low | 15° | 209.7 | 195.7 | 0.26 | 0.623 | yes |
-| powder, 2 layers of Cu on polished Cu | 0° | 146.9 | 136.9 | 1.40 | 0.436 | yes |
-| powder, 2 layers of Cu on polished Cu | 10° | 39.5 | 30.7 | 0.00 | 0.117 | no |
+| powder, 2 layers of Cu on polished Cu | 0° | 147.1 | 137.1 | 1.40 | 0.437 | yes |
+| powder, 2 layers of Cu on polished Cu | 10° | 39.6 | 30.8 | 0.00 | 0.118 | no |
 
 Loads over 100 W left on the head's walls with the tap under the trip (the photodiode doesn't see them; a thermostat has to):
 
@@ -104,4 +106,8 @@ Loads over 100 W left on the head's walls with the tap under the trip (the photo
 | smooth cap worst for the head's walls, Cu (Rc -35 mm, 4 mm wide, offset 0.5) | 3° | 868.2 | 865.9 | 0.4 | 11.5 |
 | smooth cap worst for the head's walls, Cu (Rc -19 mm, 4 mm wide, offset 1) | 6° | 786.9 | 784.6 | 11.9 | 69.2 |
 
-Photodiode (estimate chain): floor 0.023 V, trip 0.297 V, a full return 2.97 V (swing 10 V). Fast path 0.14 ms: 0.13 J onto the fiber end and 0.001 J into the core in the worst case before emission stops; the relay backup alone, 11 ms: 10.2 J and 0.04 J.
+**Two levels.** Unfiltered at 50 % of output: 6 core hazards (over 10 W into the core), the smallest reading 852 W (1.70x the level), 0 missed; normal work reads 44 W at most, 11.3x below. Filtered (RC, 50 ms) at 10 %: every hazard, and alone for the 146 that read under 50 %, tripping 24 ms after a step to the smallest; the most energy onto the fiber end before it trips is 6.0 J (0.000 J into the core).
+
+Whole-pool tilts of a sloshing pool (run_ripple_frozen.py), the worst bead pushing at 10°, by RMS tilt: share of the time over 10 % unfiltered / mean reading (what the filtered level sees) / share over the fast level: 0.05 rad: 0.00 % / 8 W / 0.000 %; 0.1 rad: 0.56 % / 9 W / 0.027 %; 0.2 rad: 9.10 % / 25 W / 1.002 %.
+
+Photodiode (estimate chain): floor 0.023 V, trip 0.297 V, a full return 2.97 V (swing 10 V). Fast path 0.14 ms: 0.13 J onto the fiber end and 0.017 J into the core in the worst case before emission stops; the relay backup alone, 11 ms: 10.2 J and 1.26 J.

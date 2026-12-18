@@ -403,7 +403,8 @@ def main():
           + (f"{two['core_hazard_tap_min_W']:.0f} W ({two['fast_margin_below_core_hazards']:.2f}x the level), "
              f"{two['core_hazards_missed_by_fast']} missed" if core_haz else "none")
           + f"; normal work reads {normal_raster:.0f} W at most, {two['fast_margin_above_normal']:.1f}x below. "
-          f"Filtered (RC, {TAU_SLOW * 1e3:.0f} ms) at {k * 100:.0f} %: the other {len(slow_only)} hazards"
+          f"Filtered (RC, {TAU_SLOW * 1e3:.0f} ms) at {k * 100:.0f} %: every hazard, and alone for the "
+          f"{len(slow_only)} that read under {TRIP_FAST * 100:.0f} %"
           + (f", tripping {two['slow_trip_time_ms_smallest_hazard']:.0f} ms after a step to the smallest; the most "
              f"energy onto the fiber end before it trips is {two['slow_trip_worst_energy_J']['J']:.1f} J "
              f"({two['slow_trip_worst_energy_J']['core_J']:.3f} J into the core)" if slow_only else "")

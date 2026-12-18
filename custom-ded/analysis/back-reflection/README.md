@@ -16,12 +16,12 @@ scripts here, a sourced value (linked), or marked *estimate*.
   - A level head over a real pool and bead returns up to 120 W, nearly all onto the holder (core under 1 W).
   - The worst pool shapes are smooth caps centered on the beam, which act as a cat's eye. Through the head's real
     lenses they send up to 114 W into the core and 740 W into the cladding (§2). The CAD child's head (Head C) gives
-    the same from its own scan: 119 W and 736 W. Any ripple on the cap blurs the cat's eye: 1-3 W into the core.
+    the same from its own scan: 119 W and 736 W. Any ripple on the cap blurs the cat's eye: 1-2 W into the core.
 - **A 10° tilt with the beam pointing along the travel stops it in normal work.** Pushing at 10°, no bead (on a
   plate, on a wall or beside a pad) sends more than 1 W to the fiber end, and a polished plate sends none. Rough cold
   plates still scatter 18-98 W back.
-  - A rippled pool adds a little: up to 36 W at the strongest ripple tried (an RMS slope of 0.2 rad, *estimate*),
-    9 W on Head C. The photodiode still reads under half its trip (§2).
+  - A rippled pool adds a little: up to 35 W at the strongest ripple tried (an RMS slope of 0.2 rad, *estimate*),
+    10 W on Head C. The photodiode still reads under half its trip (§2).
   - The scan direction matters as much as the tilt. Dragging (the beam pointing back at the bead) returns up to
     550 W at 10°; moving across the track, up to 210 W. So deposition is unidirectional, within 45° of the push
     direction.
@@ -43,9 +43,9 @@ scripts here, a sourced value (linked), or marked *estimate*.
 - **The monitor.** An InGaAs photodiode goes in the head's camera port, behind a 1,000 nm longpass and a diffuser. It
   reads the return through the camera splitter's small leak at 1,080 nm, and compares it with **the laser's own
   output-power signal** at two levels (§5):
-  - **10 %, through a 50 ms filter,** for the fiber end, whose limit is thermal. Every one of the 193 over-limit
-    cases passes it, rippled pools and powder included. It sits 2.2× above the highest reading in normal work (a
-    rippled pool, pushing at 10°) and 2.6× below the lowest hazard; any fiber-end hazard reads at least 2.55× it.
+  - **10 %, through a 50 ms filter,** for the fiber end, whose limit is thermal. Every one of the 247 over-limit
+    cases passes it, rippled pools and powder included. It sits 2.25× above the highest reading in normal work (a
+    rippled pool, pushing at 10°) and 2.66× below the lowest hazard; any fiber-end hazard reads at least 2.55× it.
     The filter keeps a sloshing pool's brief bursts (§2) from stopping a build. The smallest hazard trips it in
     24 ms.
   - **50 %, unfiltered,** for the core. Only a smooth cat's eye loads the core, and each reads at least 1.7× this
@@ -53,13 +53,13 @@ scripts here, a sourced value (linked), or marked *estimate*.
   - No 10° raster, smooth or rippled, and no start pad reaches either level.
   - A relay in the safety chain backs both up in about 11 ms. The board's parts come to about $160
     (`trip_board.csv`).
-  - The same levels work for the CAD child's head (Head C), with margins of 5.9× and 2.8× on the 10 % level.
-  - If a level head is ever used for deposition on Head B, the 10 % level has to go up to 20 %, with only a 1.3×
+  - The same levels work for the CAD child's head (Head C), with margins of 5.7× and 2.8× on the 10 % level.
+  - If a level head is ever used for deposition on Head B, the 10 % level has to go up to 20 %, with only a 1.35×
     margin.
 - **Inside the CAD child's head, the photodiode has a blind spot.** Its nozzle holder has a 34 mm bore, with the
   window 133 mm above the tip. In Head C's own pool-cap scan, a smooth, shallow pool dish 1 mm off the beam at 10°
   sends 850 W into that bore, and none of it reaches the window; at 15°, a dish 1.5 mm off sends 700 W. Rippled,
-  the same dishes still leave 170-540 W there with the photodiode under its trip. One of the two thermostats (R07)
+  the same dishes still leave 170-550 W there with the photodiode under its trip. One of the two thermostats (R07)
   belongs on the nozzle holder (§3, §7).
 - **Heat.** A clean window warms 15 K from the forward beam alone. A fumed one (0.3 % absorbed a pass, *estimate*)
   warms about 440 K, conduction only.
@@ -292,16 +292,16 @@ W at 1 kW, the largest in each sector:
 
 | Head | Tilt, sector | Smooth | σ 0.05 | σ 0.1 | σ 0.2 |
 |---|---|---:|---:|---:|---:|
-| B | 10°, push | 0.6 | 3.8 | 11.5 | 36 |
+| B | 10°, push | 0.6 | 4.4 | 11.5 | 35 |
 | B | 15°, push | 0.0 | 0.1 | 2.6 | 17 |
-| B | 0°, level | 43 | 90 | 136 | 115 |
-| B | 10°, across | 205 | 176 | 169 | 117 |
-| B | 10°, drag | 451 | 378 | 331 | 165 |
-| C | 10°, push | 0.0 | 0.1 | 1.4 | 8.9 |
-| C | 15°, push | 0.1 | 0.1 | 0.2 | 4.1 |
+| B | 0°, level | 43 | 91 | 135 | 116 |
+| B | 10°, across | 204 | 174 | 171 | 117 |
+| B | 10°, drag | 451 | 379 | 331 | 163 |
+| C | 10°, push | 0.0 | 0.1 | 1.4 | 9.5 |
+| C | 15°, push | 0.1 | 0.1 | 0.2 | 3.9 |
 
 - **Pushing, the ripple adds a little and the core stays under 0.03 W.** It tilts some facets back toward the beam,
-  which the smooth pool's slope had turned away. At σ 0.2, the photodiode reads 45 W on Head B, floor included,
+  which the smooth pool's slope had turned away. At σ 0.2, the photodiode reads 44 W on Head B, floor included,
   under half the 10 % trip (§5).
 - **Dragging or moving across, ripple lowers the return,** because it spreads the smooth front's mirror over a wider
   cone. Those directions aren't used anyway.
@@ -311,19 +311,19 @@ W):
 
 | Head | Cap | Tilt | Smooth | σ 0.05 | σ 0.1 | σ 0.2 |
 |---|---|---:|---:|---:|---:|---:|
-| B | cat's eye: dome Rc 19 mm, centered | 0° | 861 [117] | 544 [1.4] | 454 [0.5] | 204 [0.5] |
-| B | dish Rc −15 mm, 1 mm off | 10° | 691 [0] | 374 [0] | 253 [0] | 144 [0] |
-| C | cat's eye: dome Rc 19 mm, centered | 0° | 863 [120] | 561 [2.7] | 214 [1.1] | 64 [0.6] |
-| C | dish Rc −10 mm, 1.5 mm off | 10° | 636 [0] | 384 [0.4] | 169 [0.2] | 55 [0.1] |
+| B | cat's eye: dome Rc 19 mm, centered | 0° | 861 [117] | 543 [1.1] | 450 [0.3] | 198 [0.1] |
+| B | dish Rc −15 mm, 1 mm off | 10° | 691 [0] | 372 [0] | 253 [0] | 141 [0] |
+| C | cat's eye: dome Rc 19 mm, centered | 0° | 863 [120] | 560 [2.2] | 211 [0.8] | 61 [0.2] |
+| C | dish Rc −10 mm, 1.5 mm off | 10° | 636 [0] | 383 [0.4] | 167 [0.1] | 52 [0.1] |
 
-- **Ripple blurs the cat's eye.** The worst cap's 117 W into the core falls to 1.4 W at σ 0.05. The core's image
+- **Ripple blurs the cat's eye.** The worst cap's 117 W into the core falls to 1.1 W at σ 0.05. The core's image
   at the focus is 100 µm across (the 50 µm core magnified 2×), 19 mm from the dome, so a facet tilted by more than
   about 1 mrad sends its ray past it, and σ 0.05 is 50 mrad. What the ripple takes from the core it spreads over the
   cladding, the holder and the head's walls.
 - **The hazards stay hazards, and the photodiode still sees them.** Of the 45 rippled caps, 32 on Head B and 10 on
   Head C still exceed a limit, and every one of them reads above the trip (§5).
 - **The blind spot on Head C survives the ripple.** The dishes that put 850 W (10°) and 696 W (15°) into the nozzle
-  holder's bore, which the photodiode can't see, still leave 547/354/199 W (10°) and 454/306/175 W (15°) on the
+  holder's bore, which the photodiode can't see, still leave 546/352/194 W (10°) and 453/303/171 W (15°) on the
   head's walls at σ 0.05/0.1/0.2, nearly all of it in that bore, with the photodiode under its trip (§3). On Head B,
   no rippled cap leaves over 100 W on the walls without tripping.
 
@@ -334,25 +334,25 @@ waves pattern by pattern, long waves as tilts of the whole pool. The cases are t
 3 settings × 3 directions in the push sector), Cu, at RMS slopes of 0.05, 0.1 and 0.2 rad (*estimates*).
 
 - **Short waves** (frozen random surfaces with a 0.25 mm correlation length, 12 patterns a case): one pattern can
-  focus more than the mean. At σ 0.2 on Head B, the worst case averages 44 W over its patterns (36 W in the facet
+  focus more than the mean. At σ 0.2 on Head B, the worst case averages 44 W over its patterns (35 W in the facet
   model), and its largest pattern gives 103 W. The photodiode reads up to 114 W, so 1 run of 324 passes 10 %
   unfiltered. On Head C it reads at most 38 W.
 - **Long waves** (the pool sloshing). The waves are as long as the pool, so it tilts as a whole; the solid bead
   behind it doesn't. The return was mapped over every whole-pool tilt out to 0.5 rad (317 a case), then weighted by
-  a Gaussian tilt of each RMS slope. On Head B, a tilt of 0.18 rad (10°) leaning back toward the beam undoes the
-  head's tilt and reaches 10 %.
+  a Gaussian tilt of each RMS slope. On Head B, a tilt of 0.20 rad (11°) leaning back toward the beam undoes the
+  head's tilt and reaches 10 % (0.27 rad on Head C).
 
-  | Head | RMS whole-pool tilt | Worst case: time over 10 % | its mean reading | time over 50 % |
+  | Head | RMS whole-pool tilt | Worst case: time over 10 % | its mean reading | Most time over 50 %, any case |
   |---|---:|---:|---:|---:|
   | B | 0.05 rad | 0 | 8 W | 0 |
-  | B | 0.1 rad | 1.0 % | 20 W | 0.03 % |
-  | B | 0.2 rad | 12 % | 43 W | 1.0 % |
-  | C | 0.1 rad | 0.02 % | 9 W | 0 |
+  | B | 0.1 rad | 0.56 % | 9 W | 0.03 % |
+  | B | 0.2 rad | 9.1 % | 25 W | 1.0 % |
+  | C | 0.1 rad | 0.01 % | 8 W | 0 |
   | C | 0.2 rad | 1.9 % | 11 W | 0.36 % |
 
-- **So an unfiltered 10 % trip would stop builds** if the pool sloshes by 0.1 rad RMS or more: about 1 % of the time
-  over it, in bursts of a few milliseconds at the slosh's roughly 100 Hz (*estimate*), while the mean stays far
-  below. That is why the 10 % level is filtered (§5).
+- **So an unfiltered 10 % trip would stop builds** if the pool sloshes by 0.1 rad RMS or more: 0.6 % of the time
+  over it at 0.1 rad and 9 % at 0.2 rad, in bursts of a few milliseconds at the slosh's roughly 100 Hz
+  (*estimate*), while the mean stays far below. That is why the 10 % level is filtered (§5).
 - **No measurement of a copper DED pool's slosh was found.** 0.05 rad is about ±60 µm across a 2.5 mm pool, and
   at that nothing crosses either level.
 
@@ -378,12 +378,12 @@ From `run_design.py` ([`out/design.md`](out/design.md)), which reruns the cases 
   window. In Head C's own pool-cap scan, the worst dish for that bore at 10° (radius 15 mm, 4 mm wide, 1 mm off the
   beam) sends 850 W into it, and 0.1 W reaches the window, so the photodiode can't see it.
   - At 15°, a dish 1.5 mm off sends 696 W there. A flat polished plate at 6°, not a working tilt, sends 822 W.
-  - Dragging or moving across the track, beads leave 110-360 W on the walls below the focus lens with the
+  - Dragging or moving across the track, beads leave 210-360 W on the walls below the focus lens with the
     photodiode under its trip. Those directions aren't used.
   - A thermostat on the nozzle holder catches it in tens of seconds (*estimate*: 850 W into a few hundred grams of
     metal heats it about 3 K/s). Another option is a 6-8 K rise on the nozzle's 1.5 L/min water outlet.
   - The dish has to hold a smooth 15 mm radius 1 mm off the beam; no realistic bead does that. Rippled, the same
-    dishes still leave 170-540 W in the bore with the photodiode under its trip (§2). At that load the same
+    dishes still leave 170-550 W in the bore with the photodiode under its trip (§2). At that load the same
     thermostat takes under a minute (*estimate*). Of R07's two thermostats, put one on the QBH receiver and one on
     the nozzle holder.
   - `out/monitor_headC.md` lists every case that leaves over 100 W on the head's walls with the photodiode under its
@@ -487,18 +487,18 @@ forward beam's share goes to the opposite side.
   every reading sits on.
 - The CL100 that the CAD child draws has this port (its "CCD" side port), and Raytools-class heads have one too.
 
-**How well it tracks.** Wherever the fiber-end load is over 20 W, the tap reads 1.02-1.56× that load (1,020 cases
-on Head B, rippled pools included). The tap also catches what lands on the head's upper walls.
+**How well it tracks.** Wherever the fiber-end load is over 20 W, the tap reads 1.02-1.56× that load (1,243 cases
+on Head B, rippled pools and powder included). The tap also catches what lands on the head's upper walls.
 
 **The trip.** A comparator trips when the photodiode's reading passes a fraction k of the laser's own output-power
 signal: Raycus's analog power monitor, 0-8 V for 0-100 % ([R2](sources/laser-makers.md)). The ratio works at any
 power, so it also covers the probe and the ramp (§6).
 
-Head B, with smooth and rippled pools (`out/monitor.md`):
+Head B, with smooth and rippled pools and powder (`out/monitor.md`):
 
-| Trip at (% of output) | Hazards missed (of 193) | Nuisance trips: pushing at 10° (of 135) | Level head (of 45) | Start pad (of 10) |
+| Trip at (% of output) | Hazards missed (of 247) | Nuisance trips: pushing at 10° (of 135) | Level head (of 45) | Start pad (of 10) |
 |---:|---:|---:|---:|---:|
-| 3 | 0 | 4 | 26 | 5 |
+| 3 | 0 | 5 | 26 | 3 |
 | 5 | 0 | 0 | 15 | 0 |
 | 10 | 0 | 0 | 6 | 0 |
 | 15 | 0 | 0 | 0 | 0 |
@@ -507,17 +507,20 @@ Head B, with smooth and rippled pools (`out/monitor.md`):
 | 30 | 22 | 0 | 0 | 0 |
 
 - A hazard is any case over a limit: 250 W on the fiber end or 10 W in the core. They come from the beads, flat
-  plates, caps (smooth and rippled) and powder. The smallest hazard reads 262 W at the tap.
+  plates, caps (smooth and rippled) and powder. The smallest hazard reads 266 W at the tap. Whichever case sits
+  nearest the limit, any fiber-end hazard reads at least 255 W, since the tap is never under 1.02× the fiber-end
+  load (1,335 cases, design cases and rippled caps included).
 - Normal work is rasters pushing at the mount's working tilts, 10° and 15°, smooth or rippled, plus the grit-blasted
-  pad. It reads at most 45 W, floor included, from a rippled pool (σ 0.2) pushing at 10°; the pad reads 35 W. At 6°,
+  pad. It reads at most 44 W, floor included, from a rippled pool (σ 0.2) pushing at 10°; the pad reads 32 W. At 6°,
   not a working tilt, a rippled pool reads 68 W.
-- **Set the trip at 10 %.** The gap's geometric middle is 10.8 %, rounded down. That puts the trip 2.2× above the
-  highest normal reading and 2.6× below the smallest hazard. `out/monitor.md` tabulates every case at 10 %. Without
-  the ripple the middle was 9.5 %, so the choice doesn't hinge on it.
-- On Head C (the CAD child's head), the normal work reads at most 17 W (59 W with a level head), and the smallest
-  hazard reads 280 W. So 10 % leaves margins of 5.9× and 2.8× (`out/monitor_headC.md`).
-- A level head reads up to 147 W over a rippled pool (129 W smooth). Allowing level-head deposition would move the
-  middle to 20 %, with a 1.3× margin, too thin for a calibration that is good to ±20 %. So the design deposits only
+- **Set the trip at 10 %.** The gap's geometric middle is 10.9 %, rounded down. That puts the trip 2.25× above the
+  highest normal reading and 2.66× below the smallest hazard (2.55× below the bound). `out/monitor.md` tabulates
+  every case at 10 %. Without the ripple, the pad sets the normal side (32 W) and the middle is 9.2 %, so the choice
+  doesn't hinge on it.
+- On Head C (the CAD child's head), the normal work reads at most 18 W (59 W with a level head), and the smallest
+  hazard reads 279 W. So 10 % leaves margins of 5.7× and 2.8× (`out/monitor_headC.md`).
+- A level head reads up to 146 W over a rippled pool (129 W smooth). Allowing level-head deposition would move the
+  middle to 20 %, with a 1.35× margin, too thin for a calibration that is good to ±20 %. So the design deposits only
   tilted, pushing.
 - **Detector-alive check:** while the laser emits, the reading must stay above 0.3 % of output, which is the ghost
   floor's 0.8 % less margin. A dead diode, a blocked port or an unplugged cable fails it.
@@ -528,12 +531,12 @@ filtered, and a second, unfiltered level guards the core. Both compare the same 
 | Level | Filter | What it guards | Trips |
 |---|---|---|---|
 | **Fast: 50 %** of output | none | the core. The only cases over 10 W into the core are smooth cat's eyes: 6 on Head B, the smallest reading 852 W (1.7× the level); 3 on Head C, from 756 W (1.5×) | in 0.15 ms |
-| **Slow: 10 %** of output | first-order RC, τ 50 ms (100 kΩ × 0.47 µF on the trip board) | the fiber end, whose limit is thermal: every other case over a limit | 24 ms after a step to the smallest hazard, sooner for larger ones |
+| **Slow: 10 %** of output | first-order RC, τ 50 ms (100 kΩ × 0.47 µF on the trip board) | the fiber end, whose limit is thermal: every case over a limit, and alone for those that read under 50 % (146 on Head B, 74 on Head C) | 24 ms after a step to the smallest hazard on Head B (22 ms on Head C), sooner for larger ones |
 
-- The slow level sees the slosh's mean, at most 43 W pushing at 10° on Head B (§2), and the short waves' mean
-  (44 W). The fast level sits 11× above the highest reading in normal work.
-- Before the slow level trips, a hazard puts at most 6 J onto the fiber end and none into the core. A water-cooled
-  QBH plug is rated for 2 kW for 10 s, 20 kJ (§4).
+- The slow level sees the mean: at most 25 W from a sloshing pool pushing at 10° on Head B, and 44 W from short
+  waves (§2). The fast level sits 11× above the highest reading in normal work (28× on Head C).
+- Before the slow level trips, a hazard puts at most 6 J onto the fiber end and under 0.01 J into the core. A
+  water-cooled QBH plug is rated for 2 kW for 10 s, 20 kJ (§4).
 - A pool that sloshes by 0.1 rad RMS or more would also cross the fast level now and then (0.03 % of the time at
   0.1 rad, 1 % at 0.2 rad, Head B). Those bursts put up to about 600 W onto the holder for milliseconds and under
   7 W into the core, so a trip on them protects nothing; it does flag an unstable pool. Commissioning will show
@@ -563,9 +566,9 @@ only if the splitter leaks more than about 2 %.
 
 | Path | Steps | Total | Worst case before emission stops |
 |---|---|---|---|
-| Fast | photodiode and amplifier (35 µs), comparator and latch (10 µs), laser off after MOD/EN go low (about 100 µs) | 0.15 ms | 0.13 J onto the fiber end, 0.5 mJ into the core |
+| Fast | photodiode and amplifier (35 µs), comparator and latch (10 µs), laser off after MOD/EN go low (about 100 µs) | 0.15 ms | 0.13 J onto the fiber end, 0.02 J into the core (a cat's eye) |
 | Slow level | the 50 ms filter reaching 10 % (24 ms after a step to the smallest hazard), then the fast path | 24 ms | 6 J onto the fiber end, none into the core |
-| Backup | the trip board's relay contact opens safety relay 1 (10 ms), then the laser's interlock (1 ms) | 11 ms after either level | 10 J onto the fiber end, 0.04 J into the core |
+| Backup | the trip board's relay contact opens safety relay 1 (10 ms), then the laser's interlock (1 ms) | 11 ms after either level | 10 J onto the fiber end, 1.3 J into the core |
 
 - The laser-off time is an *estimate*: Raycus modulates to 5 kHz (R2); IPG's YLR-1000-K switches in 30 µs typical
   and 50 µs max (I2).
@@ -714,8 +717,8 @@ Carried over, and confirmed here:
 - **Use enough rays before trusting a worst case.** Worst cases are rerun at 4× the rays, and in NAB and
   CuNi 90/10.
 - **A rippled pool can return more than a smooth one** (the LPBF's §10.4). Here, pushing at 10°, it raises the fiber
-  end from 0.6 W to 36 W at the strongest ripple tried. It also blurs a cat's eye: the worst cap's 117 W into the
-  core falls to 1-3 W. So in this head ripple raises the floor of normal work and lowers the peaks (§2). Frozen
+  end from 0.6 W to 35 W at the strongest ripple tried. It also blurs a cat's eye: the worst cap's 117 W into the
+  core falls to 1-2 W. So in this head ripple raises the floor of normal work and lowers the peaks (§2). Frozen
   patterns and whole-pool tilts, as the LPBF did, give the spread around that mean: a sloshing pool sends brief
   bursts over 10 %, which is why the 10 % level is filtered (§5).
 - **No maker publishes a limit;** the trip has to be the machine's own.

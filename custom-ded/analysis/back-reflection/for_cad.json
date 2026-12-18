@@ -42,7 +42,7 @@
   "source": "out/cad_clearance_headC.json, push_sector; the zone's margins are an estimate"
  },
  "thermostats": {
-  "where": ["QBH receiver", "nozzle holder (its 34 mm bore can take 850 W from a smooth pool dish at 10 deg, 696 W at 15 deg, and 170-540 W from the same dishes rippled, none of which the photodiode sees)"],
+  "where": ["QBH receiver", "nozzle holder (its 34 mm bore can take 850 W from a smooth pool dish at 10 deg, 696 W at 15 deg, and 170-550 W from the same dishes rippled, none of which the photodiode sees)"],
   "part": "Sensata (Airpax) 67L060, TO-220, one M3 screw each (BOM R07)",
   "source": "out/design_headC.md (smooth caps); out/monitor_headC.md, the loads left on the walls with the tap under the trip (rippled caps); BOM row R07"
  }

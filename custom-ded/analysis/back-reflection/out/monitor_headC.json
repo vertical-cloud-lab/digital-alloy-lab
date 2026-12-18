@@ -65,7 +65,7 @@
   },
   {
    "k": 0.3,
-   "missed": 1,
+   "missed": 7,
    "nuisance_push10": 0,
    "nuisance_level": 0,
    "nuisance_pad": 0
@@ -73,37 +73,44 @@
  ],
  "normal_tap_max_W": {
   "with_level_head": 59.2,
-  "rasters_and_pad": 16.9
+  "rasters_and_pad": 17.5
  },
- "hazard_tap_min_W": 279.7,
+ "hazard_tap_min_W": 279.0,
  "trip_fraction": 0.1,
  "trip_margin_at_design": {
-  "below": 5.93,
-  "above": 2.8
+  "below": 5.71,
+  "above": 2.79,
+  "above_bound": 2.55
  },
- "trip_fraction_with_level_head": 0.129,
- "trip_fraction_rasters_only": 0.069,
+ "trip_fraction_with_level_head": 0.128,
+ "trip_fraction_rasters_only": 0.07,
  "margin_each_side": {
   "with_level_head": 2.17,
-  "rasters_only": 4.07
+  "rasters_only": 3.99
  },
  "deposition_push_tap_max_W": {
-  "tilt10": 16.85,
-  "tilt10_15": 16.85,
-  "tilt6_not_a_working_tilt": 23.76
+  "tilt10": 17.52,
+  "tilt10_15": 17.52,
+  "tilt6_not_a_working_tilt": 24.21
  },
  "ripple_push10_tap_max_W": {
   "0": 7.9,
-  "0.05": 7.95,
-  "0.1": 9.3,
-  "0.2": 16.85
+  "0.05": 7.99,
+  "0.1": 9.32,
+  "0.2": 17.52
  },
- "cases_over_limits": 81,
+ "cases_over_limits": 135,
  "cases_over_limits_missed": [],
  "nuisance_trips_push10": 0,
  "tap_over_fiber_end_min": 1.018,
- "tap_over_fiber_end_max": 1.412,
- "tap_over_fiber_end_cases": 439,
+ "tap_over_fiber_end_max": 1.404,
+ "tap_over_fiber_end_cases": 542,
+ "tap_over_fiber_end_all": {
+  "min": 1.018,
+  "max": 1.404,
+  "cases": 622
+ },
+ "fiber_end_hazard_tap_bound_W": 254.6,
  "bead_table": [
   {
    "tilt": 0,
@@ -154,8 +161,8 @@
    "tilt": 6,
    "sector": "across",
    "n": 108,
-   "tap_max": 35.4,
-   "fiber_end_max": 27.3,
+   "tap_max": 35.0,
+   "fiber_end_max": 26.9,
    "core_max": 0.06,
    "trips": 0
   },
@@ -181,8 +188,8 @@
    "tilt": 10,
    "sector": "across",
    "n": 108,
-   "tap_max": 54.6,
-   "fiber_end_max": 46.3,
+   "tap_max": 53.6,
+   "fiber_end_max": 45.2,
    "core_max": 0.11,
    "trips": 0
   },
@@ -236,19 +243,19 @@
   {
    "case": "cold plate: grit-blasted Cu",
    "tilt": 0,
-   "tap": 29.7,
-   "fiber_end": 21.5,
-   "core": 0.02,
-   "volts": 0.088,
+   "tap": 24.0,
+   "fiber_end": 15.9,
+   "core": 0.01,
+   "volts": 0.071,
    "trips": false
   },
   {
    "case": "cold plate: grit-blasted 316 pad",
    "tilt": 0,
-   "tap": 16.1,
-   "fiber_end": 8.1,
+   "tap": 14.2,
+   "fiber_end": 6.2,
    "core": 0.01,
-   "volts": 0.048,
+   "volts": 0.042,
    "trips": false
   },
   {
@@ -263,19 +270,19 @@
   {
    "case": "cold plate: grit-blasted Cu",
    "tilt": 3,
-   "tap": 26.7,
-   "fiber_end": 18.6,
+   "tap": 23.6,
+   "fiber_end": 15.5,
    "core": 0.03,
-   "volts": 0.079,
+   "volts": 0.07,
    "trips": false
   },
   {
    "case": "cold plate: grit-blasted 316 pad",
    "tilt": 3,
-   "tap": 15.3,
-   "fiber_end": 7.3,
+   "tap": 13.9,
+   "fiber_end": 5.9,
    "core": 0.0,
-   "volts": 0.045,
+   "volts": 0.041,
    "trips": false
   },
   {
@@ -290,64 +297,64 @@
   {
    "case": "cold plate: grit-blasted Cu",
    "tilt": 6,
-   "tap": 23.8,
-   "fiber_end": 15.6,
-   "core": 0.01,
-   "volts": 0.071,
-   "trips": false
-  },
-  {
-   "case": "cold plate: grit-blasted 316 pad",
-   "tilt": 6,
-   "tap": 14.1,
-   "fiber_end": 6.1,
-   "core": 0.0,
-   "volts": 0.042,
-   "trips": false
-  },
-  {
-   "case": "cold plate: polished Cu",
-   "tilt": 10,
-   "tap": 7.9,
-   "fiber_end": 0.0,
-   "core": 0.0,
-   "volts": 0.023,
-   "trips": false
-  },
-  {
-   "case": "cold plate: grit-blasted Cu",
-   "tilt": 10,
-   "tap": 22.5,
-   "fiber_end": 14.4,
-   "core": 0.01,
-   "volts": 0.067,
-   "trips": false
-  },
-  {
-   "case": "cold plate: grit-blasted 316 pad",
-   "tilt": 10,
-   "tap": 13.5,
-   "fiber_end": 5.6,
-   "core": 0.0,
-   "volts": 0.04,
-   "trips": false
-  },
-  {
-   "case": "cold plate: polished Cu",
-   "tilt": 15,
-   "tap": 7.9,
-   "fiber_end": 0.0,
-   "core": 0.0,
-   "volts": 0.023,
-   "trips": false
-  },
-  {
-   "case": "cold plate: grit-blasted Cu",
-   "tilt": 15,
-   "tap": 20.5,
-   "fiber_end": 12.5,
+   "tap": 23.1,
+   "fiber_end": 15.0,
    "core": 0.02,
-   "volts": 0.061,
+   "volts": 0.069,
+   "trips": false
+  },
+  {
+   "case": "cold plate: grit-blasted 316 pad",
+   "tilt": 6,
+   "tap": 13.7,
+   "fiber_end": 5.7,
+   "core": 0.0,
+   "volts": 0.041,
+   "trips": false
+  },
+  {
+   "case": "cold plate: polished Cu",
+   "tilt": 10,
+   "tap": 7.9,
+   "fiber_end": 0.0,
+   "core": 0.0,
+   "volts": 0.023,
+   "trips": false
+  },
+  {
+   "case": "cold plate: grit-blasted Cu",
+   "tilt": 10,
+   "tap": 22.0,
+   "fiber_end": 14.0,
+   "core": 0.01,
+   "volts": 0.065,
+   "trips": false
+  },
+  {
+   "case": "cold plate: grit-blasted 316 pad",
+   "tilt": 10,
+   "tap": 13.3,
+   "fiber_end": 5.4,
+   "core": 0.0,
+   "volts": 0.039,
+   "trips": false
+  },
+  {
+   "case": "cold plate: polished Cu",
+   "tilt": 15,
+   "tap": 7.9,
+   "fiber_end": 0.0,
+   "core": 0.0,
+   "volts": 0.023,
+   "trips": false
+  },
+  {
+   "case": "cold plate: grit-blasted Cu",
+   "tilt": 15,
+   "tap": 20.3,
+   "fiber_end": 12.2,
+   "core": 0.02,
+   "volts": 0.06,
    "trips": false
   },
   {
@@ -621,21 +628,21 @@
    "trips": true
   },
   {
-   "case": "bead, beam pointing along the travel (push): plate, tall",
+   "case": "bead, beam pointing along the travel (push): pad, tall",
    "tilt": 3,
-   "tap": 17.8,
-   "fiber_end": 9.8,
+   "tap": 20.6,
+   "fiber_end": 12.6,
    "core": 0.0,
-   "volts": 0.053,
+   "volts": 0.061,
    "trips": false
   },
   {
    "case": "bead, head leaning across the track: pad, tall",
    "tilt": 3,
-   "tap": 32.4,
-   "fiber_end": 24.3,
+   "tap": 40.0,
+   "fiber_end": 31.9,
    "core": 0.02,
-   "volts": 0.096,
+   "volts": 0.119,
    "trips": false
   },
   {
@@ -657,12 +664,12 @@
    "trips": false
   },
   {
-   "case": "bead, head leaning across the track: pad, low",
+   "case": "bead, head leaning across the track: wall, low",
    "tilt": 6,
-   "tap": 25.7,
-   "fiber_end": 17.7,
-   "core": 0.02,
-   "volts": 0.076,
+   "tap": 33.3,
+   "fiber_end": 25.2,
+   "core": 0.1,
+   "volts": 0.099,
    "trips": false
   },
   {
@@ -684,12 +691,12 @@
    "trips": false
   },
   {
-   "case": "bead, head leaning across the track: pad, low",
+   "case": "bead, head leaning across the track: wall, low",
    "tilt": 10,
-   "tap": 50.6,
-   "fiber_end": 42.3,
+   "tap": 52.3,
+   "fiber_end": 44.0,
    "core": 0.11,
-   "volts": 0.15,
+   "volts": 0.155,
    "trips": false
   },
   {
@@ -705,9 +712,9 @@
    "case": "bead, beam pointing along the travel (push): plate, low",
    "tilt": 15,
    "tap": 7.9,
-   "fiber_end": 0.0,
+   "fiber_end": 0.1,
    "core": 0.0,
-   "volts": 0.023,
+   "volts": 0.024,
    "trips": false
   },
   {
@@ -723,7 +730,7 @@
    "case": "powder, 2 layers of Cu on polished Cu",
    "tilt": 0,
    "tap": 127.4,
-   "fiber_end": 118.2,
+   "fiber_end": 118.3,
    "core": 1.49,
    "volts": 0.378,
    "trips": true
@@ -731,8 +738,8 @@
   {
    "case": "powder, 2 layers of Cu on polished Cu",
    "tilt": 10,
-   "tap": 17.8,
-   "fiber_end": 9.6,
+   "tap": 17.9,
+   "fiber_end": 9.7,
    "core": 0.01,
    "volts": 0.053,
    "trips": false
@@ -788,20 +795,20 @@
    "tap": 7.9
   },
   {
-   "case": "bead, head leaning across the track: pad, low",
+   "case": "bead, head leaning across the track: wall, low",
    "tilt": 6,
-   "walls": 112.8,
-   "walls_below_focus": 112.8,
-   "nozzle": 99.6,
-   "tap": 25.7
+   "walls": 209.5,
+   "walls_below_focus": 209.5,
+   "nozzle": 54.1,
+   "tap": 33.3
   },
   {
-   "case": "bead, head leaning across the track: pad, low",
+   "case": "bead, head leaning across the track: wall, low",
    "tilt": 10,
-   "walls": 171.0,
-   "walls_below_focus": 171.0,
-   "nozzle": 87.0,
-   "tap": 50.6
+   "walls": 254.6,
+   "walls_below_focus": 254.6,
+   "nozzle": 37.6,
+   "tap": 52.3
   },
   {
    "case": "bead, beam pointing back at the bead (drag): plate, nominal",
@@ -814,170 +821,170 @@
   {
    "case": "rippled cap, core pick (Rc 19 mm, 2.5 mm wide, 0 mm off), RMS slope 0.2",
    "tilt": 0,
-   "walls": 241.8,
-   "walls_below_focus": 241.8,
-   "nozzle": 76.8,
-   "tap": 72.6
+   "walls": 237.4,
+   "walls_below_focus": 237.4,
+   "nozzle": 77.2,
+   "tap": 69.0
   },
   {
    "case": "rippled cap, head's walls pick (Rc -10 mm, 4 mm wide, -1 mm off), RMS slope 0.05",
    "tilt": 0,
-   "walls": 552.7,
-   "walls_below_focus": 552.7,
+   "walls": 552.2,
+   "walls_below_focus": 552.2,
    "nozzle": 54.8,
-   "tap": 94.5
+   "tap": 94.9
   },
   {
    "case": "rippled cap, head's walls pick (Rc -10 mm, 4 mm wide, -1 mm off), RMS slope 0.2",
    "tilt": 0,
-   "walls": 198.6,
-   "walls_below_focus": 198.6,
+   "walls": 195.0,
+   "walls_below_focus": 195.0,
    "nozzle": 72.0,
-   "tap": 71.4
+   "tap": 70.3
   },
   {
    "case": "rippled cap, core pick (Rc -19 mm, 4 mm wide, 1 mm off), RMS slope 0.2",
    "tilt": 3,
-   "walls": 252.4,
-   "walls_below_focus": 252.4,
-   "nozzle": 75.0,
-   "tap": 70.9
+   "walls": 251.0,
+   "walls_below_focus": 251.0,
+   "nozzle": 75.3,
+   "tap": 67.2
   },
   {
    "case": "rippled cap, fiber end pick (Rc -26 mm, 4 mm wide, 0.5 mm off), RMS slope 0.2",
    "tilt": 3,
-   "walls": 239.9,
-   "walls_below_focus": 239.9,
-   "nozzle": 73.5,
-   "tap": 70.1
+   "walls": 237.7,
+   "walls_below_focus": 237.7,
+   "nozzle": 73.9,
+   "tap": 66.6
   },
   {
    "case": "rippled cap, head's walls pick (Rc -35 mm, 4 mm wide, -0.5 mm off), RMS slope 0.2",
    "tilt": 3,
-   "walls": 224.3,
-   "walls_below_focus": 224.3,
-   "nozzle": 71.2,
-   "tap": 66.7
+   "walls": 220.0,
+   "walls_below_focus": 220.0,
+   "nozzle": 71.3,
+   "tap": 66.1
   },
   {
    "case": "rippled cap, core pick (Rc 15 mm, 4 mm wide, -1.5 mm off), RMS slope 0.2",
    "tilt": 6,
-   "walls": 334.3,
-   "walls_below_focus": 334.3,
+   "walls": 332.7,
+   "walls_below_focus": 332.7,
    "nozzle": 65.1,
-   "tap": 63.0
+   "tap": 60.0
   },
   {
    "case": "rippled cap, fiber end pick (Rc -17 mm, 4 mm wide, 1.5 mm off), RMS slope 0.2",
    "tilt": 6,
-   "walls": 220.5,
-   "walls_below_focus": 220.5,
-   "nozzle": 79.4,
-   "tap": 65.5
+   "walls": 218.0,
+   "walls_below_focus": 218.0,
+   "nozzle": 79.6,
+   "tap": 61.6
   },
   {
    "case": "rippled cap, head's walls pick (Rc -60 mm, 2.5 mm wide, 1 mm off), RMS slope 0.05",
    "tilt": 6,
-   "walls": 762.3,
-   "walls_below_focus": 762.3,
-   "nozzle": 19.5,
-   "tap": 51.1
+   "walls": 761.9,
+   "walls_below_focus": 761.9,
+   "nozzle": 19.6,
+   "tap": 51.4
   },
   {
    "case": "rippled cap, head's walls pick (Rc -60 mm, 2.5 mm wide, 1 mm off), RMS slope 0.1",
    "tilt": 6,
-   "walls": 608.1,
-   "walls_below_focus": 608.1,
-   "nozzle": 31.5,
-   "tap": 69.7
+   "walls": 607.0,
+   "walls_below_focus": 607.0,
+   "nozzle": 31.6,
+   "tap": 70.6
   },
   {
    "case": "rippled cap, head's walls pick (Rc -60 mm, 2.5 mm wide, 1 mm off), RMS slope 0.2",
    "tilt": 6,
-   "walls": 475.6,
-   "walls_below_focus": 475.6,
-   "nozzle": 39.8,
-   "tap": 41.5
+   "walls": 472.6,
+   "walls_below_focus": 472.6,
+   "nozzle": 39.9,
+   "tap": 40.6
   },
   {
    "case": "rippled cap, core pick (Rc -10 mm, 4 mm wide, 1.5 mm off), RMS slope 0.2",
    "tilt": 10,
-   "walls": 218.6,
-   "walls_below_focus": 218.6,
-   "nozzle": 69.3,
-   "tap": 64.0
+   "walls": 217.3,
+   "walls_below_focus": 217.3,
+   "nozzle": 69.5,
+   "tap": 61.0
   },
   {
    "case": "rippled cap, fiber end pick (Rc -10 mm, 4 mm wide, 1.5 mm off), RMS slope 0.2",
    "tilt": 10,
-   "walls": 218.7,
-   "walls_below_focus": 218.7,
-   "nozzle": 69.2,
-   "tap": 63.8
+   "walls": 217.7,
+   "walls_below_focus": 217.7,
+   "nozzle": 69.4,
+   "tap": 60.3
   },
   {
    "case": "rippled cap, head's walls pick (Rc -15 mm, 4 mm wide, 1 mm off), RMS slope 0.05",
    "tilt": 10,
-   "walls": 547.4,
-   "walls_below_focus": 547.4,
+   "walls": 546.3,
+   "walls_below_focus": 546.3,
    "nozzle": 41.3,
-   "tap": 45.7
+   "tap": 46.5
   },
   {
    "case": "rippled cap, head's walls pick (Rc -15 mm, 4 mm wide, 1 mm off), RMS slope 0.1",
    "tilt": 10,
-   "walls": 354.1,
-   "walls_below_focus": 354.1,
-   "nozzle": 51.2,
-   "tap": 87.5
+   "walls": 351.9,
+   "walls_below_focus": 351.9,
+   "nozzle": 51.4,
+   "tap": 87.7
   },
   {
    "case": "rippled cap, head's walls pick (Rc -15 mm, 4 mm wide, 1 mm off), RMS slope 0.2",
    "tilt": 10,
-   "walls": 198.8,
-   "walls_below_focus": 198.8,
-   "nozzle": 58.4,
+   "walls": 193.7,
+   "walls_below_focus": 193.7,
+   "nozzle": 58.5,
    "tap": 54.0
   },
   {
    "case": "rippled cap, core pick (Rc 5 mm, 4 mm wide, -1 mm off), RMS slope 0.2",
    "tilt": 15,
-   "walls": 194.9,
-   "walls_below_focus": 194.9,
-   "nozzle": 60.7,
-   "tap": 56.1
+   "walls": 191.1,
+   "walls_below_focus": 191.1,
+   "nozzle": 60.5,
+   "tap": 56.0
   },
   {
    "case": "rippled cap, fiber end pick (Rc 5 mm, 4 mm wide, -1 mm off), RMS slope 0.2",
    "tilt": 15,
-   "walls": 194.8,
-   "walls_below_focus": 194.8,
-   "nozzle": 60.9,
-   "tap": 55.9
+   "walls": 192.2,
+   "walls_below_focus": 192.2,
+   "nozzle": 60.8,
+   "tap": 55.6
   },
   {
    "case": "rippled cap, head's walls pick (Rc -10 mm, 4 mm wide, 1.5 mm off), RMS slope 0.05",
    "tilt": 15,
-   "walls": 453.7,
-   "walls_below_focus": 453.7,
-   "nozzle": 48.4,
-   "tap": 37.1
+   "walls": 453.4,
+   "walls_below_focus": 453.4,
+   "nozzle": 48.3,
+   "tap": 37.2
   },
   {
    "case": "rippled cap, head's walls pick (Rc -10 mm, 4 mm wide, 1.5 mm off), RMS slope 0.1",
    "tilt": 15,
-   "walls": 305.6,
-   "walls_below_focus": 305.6,
-   "nozzle": 53.7,
-   "tap": 71.5
+   "walls": 303.2,
+   "walls_below_focus": 303.2,
+   "nozzle": 53.8,
+   "tap": 71.7
   },
   {
    "case": "rippled cap, head's walls pick (Rc -10 mm, 4 mm wide, 1.5 mm off), RMS slope 0.2",
    "tilt": 15,
-   "walls": 174.9,
-   "walls_below_focus": 174.9,
-   "nozzle": 55.2,
-   "tap": 48.4
+   "walls": 170.6,
+   "walls_below_focus": 170.6,
+   "nozzle": 55.1,
+   "tap": 48.1
   }
  ],
  "timing": {
@@ -1013,16 +1020,58 @@
    ]
   ]
  },
+ "two_level": {
+  "fast_fraction": 0.5,
+  "slow_fraction": 0.1,
+  "tau_slow_s": 0.05,
+  "core_hazards": 3,
+  "core_hazard_tap_min_W": 756.5,
+  "core_hazards_missed_by_fast": 0,
+  "hazards_left_to_the_filtered_level": 74,
+  "normal_tap_max_W": 17.5,
+  "fast_margin_above_normal": 28.54,
+  "fast_margin_below_core_hazards": 1.51,
+  "slow_trip_time_ms_smallest_hazard": 22.2,
+  "slow_trip_worst_energy_J": {
+   "case": "pad",
+   "tilt": 10,
+   "fiber_end_W": 268.5,
+   "J": 6.0,
+   "core_J": 0.007
+  },
+  "sloshing": {
+   "0.05": {
+    "worst_share_over_10pct_unfiltered": 0.0,
+    "worst_mean_tap_W": 7.86,
+    "worst_share_over_fast": 0.0
+   },
+   "0.1": {
+    "worst_share_over_10pct_unfiltered": 8e-05,
+    "worst_mean_tap_W": 8.09,
+    "worst_share_over_fast": 0.0
+   },
+   "0.2": {
+    "worst_share_over_10pct_unfiltered": 0.01881,
+    "worst_mean_tap_W": 10.94,
+    "worst_share_over_fast": 0.00356
+   }
+  },
+  "short_waves_runs_over_10pct": {
+   "0.05": "0 of 324",
+   "0.1": "0 of 324",
+   "0.2": "0 of 324"
+  }
+ },
  "energy_before_trip_J": {
   "fiber_end_fast": 0.135,
-  "core_fast": 0.0006,
+  "core_fast": 0.0172,
   "fiber_end_backup": 10.26,
-  "core_backup": 0.042
+  "core_backup": 1.307
  },
  "volts": {
   "floor": 0.0233,
   "trip": 0.297,
   "full": 2.97,
-  "push10_max": 0.0501
+  "push10_max": 0.052
  }
 }

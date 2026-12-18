@@ -53,55 +53,55 @@
    "case": "cold plate: grit-blasted Cu",
    "tilt": 0,
    "defocus": 19.0,
-   "core": 0.043,
-   "cladding": 1.243,
-   "fiber_end": 59.032,
-   "holder_qbh": 57.746,
-   "collimator": 2.965,
-   "walls_below_focus": 23.092,
-   "walls_all": 26.202,
-   "nozzle": 30.447,
-   "window_return_abs": 0.253,
-   "tap": 60.44,
-   "through_window": 84.364,
-   "chamber": 743.321,
+   "core": 0.013,
+   "cladding": 0.47,
+   "fiber_end": 51.077,
+   "holder_qbh": 50.594,
+   "collimator": 2.929,
+   "walls_below_focus": 21.912,
+   "walls_all": 24.975,
+   "nozzle": 29.029,
+   "window_return_abs": 0.225,
+   "tap": 52.359,
+   "through_window": 75.005,
+   "chamber": 754.85,
    "on_work": 976.935,
-   "reflected": 878.764,
-   "return_rms_radius_at_window_mm": 5.55,
+   "reflected": 878.69,
+   "return_rms_radius_at_window_mm": 5.67,
    "forward_rms_radius_at_window_mm": 1.9,
    "window": {
     "clean": {
      "P_abs_fwd": 0.1,
      "P_abs_return": 0.01,
      "dT_fwd_K": 14.7,
-     "dT_total_K": 15.5
+     "dT_total_K": 15.4
     },
     "fumed": {
      "P_abs_fwd": 2.95,
-     "P_abs_return": 0.25,
+     "P_abs_return": 0.23,
      "dT_fwd_K": 441.5,
-     "dT_total_K": 463.7
+     "dT_total_K": 460.9
     },
     "dirty": {
      "P_abs_fwd": 19.68,
-     "P_abs_return": 1.69,
+     "P_abs_return": 1.5,
      "dT_fwd_K": 2943.2,
-     "dT_total_K": 3091.0
+     "dT_total_K": 3072.7
     }
    },
-   "nozzle_water_dT_K_at_1p5_Lmin": 0.29,
+   "nozzle_water_dT_K_at_1p5_Lmin": 0.28,
    "escape": {
-    "W": 743.32,
-    "W_up": 743.32,
+    "W": 754.85,
+    "W_up": 754.85,
     "polar_deg_p5_p50_p95": [
-     25.8,
-     43.6,
-     71.8
+     27.0,
+     44.4,
+     72.8
     ],
-    "mean_azimuth_deg": 162.5,
+    "mean_azimuth_deg": 185.0,
     "mean_dir": [
      -0.001,
-     0.0,
+     -0.0,
      1.0
     ]
    }
@@ -110,21 +110,21 @@
    "case": "cold plate: grit-blasted 316 pad",
    "tilt": 0,
    "defocus": 19.0,
-   "core": 0.003,
-   "cladding": 0.505,
-   "fiber_end": 23.038,
-   "holder_qbh": 22.53,
-   "collimator": 2.63,
-   "walls_below_focus": 8.476,
-   "walls_all": 11.151,
-   "nozzle": 11.152,
-   "window_return_abs": 0.097,
-   "tap": 23.589,
-   "through_window": 32.386,
-   "chamber": 248.704,
+   "core": 0.002,
+   "cladding": 0.186,
+   "fiber_end": 20.182,
+   "holder_qbh": 19.994,
+   "collimator": 2.609,
+   "walls_below_focus": 7.989,
+   "walls_all": 10.649,
+   "nozzle": 10.655,
+   "window_return_abs": 0.087,
+   "tap": 20.69,
+   "through_window": 28.964,
+   "chamber": 254.611,
    "on_work": 976.876,
-   "reflected": 341.694,
-   "return_rms_radius_at_window_mm": 5.54,
+   "reflected": 341.576,
+   "return_rms_radius_at_window_mm": 5.63,
    "forward_rms_radius_at_window_mm": 1.9,
    "window": {
     "clean": {
@@ -135,30 +135,30 @@
     },
     "fumed": {
      "P_abs_fwd": 2.95,
-     "P_abs_return": 0.1,
+     "P_abs_return": 0.09,
      "dT_fwd_K": 441.5,
-     "dT_total_K": 450.0
+     "dT_total_K": 449.0
     },
     "dirty": {
      "P_abs_fwd": 19.68,
-     "P_abs_return": 0.65,
+     "P_abs_return": 0.58,
      "dT_fwd_K": 2943.2,
-     "dT_total_K": 3000.0
+     "dT_total_K": 2993.4
     }
    },
-   "nozzle_water_dT_K_at_1p5_Lmin": 0.11,
+   "nozzle_water_dT_K_at_1p5_Lmin": 0.1,
    "escape": {
-    "W": 248.7,
-    "W_up": 248.7,
+    "W": 254.61,
+    "W_up": 254.61,
     "polar_deg_p5_p50_p95": [
-     28.6,
-     44.0,
-     71.5
+     28.8,
+     44.9,
+     72.7
     ],
-    "mean_azimuth_deg": 252.6,
+    "mean_azimuth_deg": 241.5,
     "mean_dir": [
      -0.001,
-     -0.004,
+     -0.001,
      1.0
     ]
    }
@@ -224,21 +224,21 @@
    "case": "cold plate: grit-blasted Cu",
    "tilt": 3,
    "defocus": 19.0,
-   "core": 0.022,
-   "cladding": 0.535,
-   "fiber_end": 54.466,
-   "holder_qbh": 53.91,
-   "collimator": 3.277,
-   "walls_below_focus": 26.161,
-   "walls_all": 29.558,
-   "nozzle": 30.459,
-   "window_return_abs": 0.248,
-   "tap": 55.877,
-   "through_window": 82.841,
-   "chamber": 744.592,
+   "core": 0.013,
+   "cladding": 0.47,
+   "fiber_end": 51.144,
+   "holder_qbh": 50.66,
+   "collimator": 3.236,
+   "walls_below_focus": 21.186,
+   "walls_all": 24.525,
+   "nozzle": 28.814,
+   "window_return_abs": 0.223,
+   "tap": 52.462,
+   "through_window": 74.378,
+   "chamber": 755.544,
    "on_work": 976.7,
-   "reflected": 878.532,
-   "return_rms_radius_at_window_mm": 5.85,
+   "reflected": 878.415,
+   "return_rms_radius_at_window_mm": 5.67,
    "forward_rms_radius_at_window_mm": 1.9,
    "window": {
     "clean": {
@@ -249,31 +249,31 @@
     },
     "fumed": {
      "P_abs_fwd": 2.95,
-     "P_abs_return": 0.25,
+     "P_abs_return": 0.22,
      "dT_fwd_K": 441.5,
-     "dT_total_K": 462.5
+     "dT_total_K": 460.8
     },
     "dirty": {
      "P_abs_fwd": 19.68,
-     "P_abs_return": 1.66,
+     "P_abs_return": 1.49,
      "dT_fwd_K": 2943.2,
-     "dT_total_K": 3083.3
+     "dT_total_K": 3071.7
     }
    },
-   "nozzle_water_dT_K_at_1p5_Lmin": 0.29,
+   "nozzle_water_dT_K_at_1p5_Lmin": 0.28,
    "escape": {
-    "W": 744.59,
-    "W_up": 744.59,
+    "W": 755.54,
+    "W_up": 755.54,
     "polar_deg_p5_p50_p95": [
-     25.4,
-     43.5,
-     72.1
+     26.1,
+     44.4,
+     73.1
     ],
-    "mean_azimuth_deg": 271.1,
+    "mean_azimuth_deg": 269.7,
     "mean_dir": [
-     0.002,
-     -0.105,
-     0.994
+     -0.001,
+     -0.103,
+     0.995
     ]
    }
   },
@@ -281,21 +281,21 @@
    "case": "cold plate: grit-blasted 316 pad",
    "tilt": 3,
    "defocus": 19.0,
-   "core": 0.005,
-   "cladding": 0.198,
-   "fiber_end": 21.137,
-   "holder_qbh": 20.934,
-   "collimator": 2.691,
-   "walls_below_focus": 9.773,
-   "walls_all": 12.51,
-   "nozzle": 11.041,
-   "window_return_abs": 0.095,
-   "tap": 21.651,
-   "through_window": 31.733,
-   "chamber": 250.031,
+   "core": 0.008,
+   "cladding": 0.183,
+   "fiber_end": 19.857,
+   "holder_qbh": 19.665,
+   "collimator": 2.688,
+   "walls_below_focus": 7.79,
+   "walls_all": 10.508,
+   "nozzle": 10.518,
+   "window_return_abs": 0.085,
+   "tap": 20.34,
+   "through_window": 28.41,
+   "chamber": 255.587,
    "on_work": 976.798,
-   "reflected": 341.683,
-   "return_rms_radius_at_window_mm": 5.82,
+   "reflected": 341.531,
+   "return_rms_radius_at_window_mm": 5.64,
    "forward_rms_radius_at_window_mm": 1.9,
    "window": {
     "clean": {
@@ -306,30 +306,30 @@
     },
     "fumed": {
      "P_abs_fwd": 2.95,
-     "P_abs_return": 0.1,
+     "P_abs_return": 0.09,
      "dT_fwd_K": 441.5,
-     "dT_total_K": 449.6
+     "dT_total_K": 448.9
     },
     "dirty": {
      "P_abs_fwd": 19.68,
-     "P_abs_return": 0.63,
+     "P_abs_return": 0.57,
      "dT_fwd_K": 2943.2,
-     "dT_total_K": 2997.1
+     "dT_total_K": 2992.4
     }
    },
-   "nozzle_water_dT_K_at_1p5_Lmin": 0.11,
+   "nozzle_water_dT_K_at_1p5_Lmin": 0.1,
    "escape": {
-    "W": 250.03,
-    "W_up": 250.03,
+    "W": 255.59,
+    "W_up": 255.59,
     "polar_deg_p5_p50_p95": [
-     27.7,
-     44.0,
-     71.5
+     27.9,
+     44.8,
+     72.6
     ],
-    "mean_azimuth_deg": 270.9,
+    "mean_azimuth_deg": 271.0,
     "mean_dir": [
      0.002,
-     -0.113,
+     -0.107,
      0.994
     ]
    }
@@ -395,56 +395,56 @@
    "case": "cold plate: grit-blasted Cu",
    "tilt": 6,
    "defocus": 19.0,
-   "core": 0.017,
-   "cladding": 0.501,
-   "fiber_end": 55.95,
-   "holder_qbh": 55.432,
-   "collimator": 2.993,
-   "walls_below_focus": 21.567,
-   "walls_all": 24.682,
-   "nozzle": 29.507,
-   "window_return_abs": 0.238,
-   "tap": 57.283,
-   "through_window": 79.636,
-   "chamber": 749.567,
+   "core": 0.013,
+   "cladding": 0.509,
+   "fiber_end": 50.206,
+   "holder_qbh": 49.684,
+   "collimator": 2.997,
+   "walls_below_focus": 20.433,
+   "walls_all": 23.495,
+   "nozzle": 27.849,
+   "window_return_abs": 0.217,
+   "tap": 51.428,
+   "through_window": 72.574,
+   "chamber": 759.002,
    "on_work": 976.886,
-   "reflected": 878.59,
-   "return_rms_radius_at_window_mm": 5.58,
+   "reflected": 878.467,
+   "return_rms_radius_at_window_mm": 5.63,
    "forward_rms_radius_at_window_mm": 1.9,
    "window": {
     "clean": {
      "P_abs_fwd": 0.1,
      "P_abs_return": 0.01,
      "dT_fwd_K": 14.7,
-     "dT_total_K": 15.4
+     "dT_total_K": 15.3
     },
     "fumed": {
      "P_abs_fwd": 2.95,
-     "P_abs_return": 0.24,
+     "P_abs_return": 0.22,
      "dT_fwd_K": 441.5,
-     "dT_total_K": 462.3
+     "dT_total_K": 460.4
     },
     "dirty": {
      "P_abs_fwd": 19.68,
-     "P_abs_return": 1.59,
+     "P_abs_return": 1.45,
      "dT_fwd_K": 2943.2,
-     "dT_total_K": 3082.3
+     "dT_total_K": 3069.1
     }
    },
-   "nozzle_water_dT_K_at_1p5_Lmin": 0.28,
+   "nozzle_water_dT_K_at_1p5_Lmin": 0.27,
    "escape": {
-    "W": 749.57,
-    "W_up": 749.57,
+    "W": 759.0,
+    "W_up": 759.0,
     "polar_deg_p5_p50_p95": [
-     24.0,
-     43.5,
-     72.1
+     24.5,
+     44.4,
+     73.3
     ],
-    "mean_azimuth_deg": 269.5,
+    "mean_azimuth_deg": 269.6,
     "mean_dir": [
      -0.002,
-     -0.207,
-     0.978
+     -0.201,
+     0.98
     ]
    }
   },
@@ -452,21 +452,21 @@
    "case": "cold plate: grit-blasted 316 pad",
    "tilt": 6,
    "defocus": 19.0,
-   "core": 0.005,
-   "cladding": 0.178,
-   "fiber_end": 21.539,
-   "holder_qbh": 21.357,
-   "collimator": 2.515,
-   "walls_below_focus": 7.799,
-   "walls_all": 10.349,
-   "nozzle": 10.885,
-   "window_return_abs": 0.09,
-   "tap": 22.055,
-   "through_window": 30.153,
-   "chamber": 252.674,
+   "core": 0.003,
+   "cladding": 0.158,
+   "fiber_end": 19.315,
+   "holder_qbh": 19.154,
+   "collimator": 2.496,
+   "walls_below_focus": 7.44,
+   "walls_all": 9.961,
+   "nozzle": 10.229,
+   "window_return_abs": 0.082,
+   "tap": 19.779,
+   "through_window": 27.49,
+   "chamber": 258.142,
    "on_work": 976.979,
-   "reflected": 341.657,
-   "return_rms_radius_at_window_mm": 5.55,
+   "reflected": 341.507,
+   "return_rms_radius_at_window_mm": 5.63,
    "forward_rms_radius_at_window_mm": 1.9,
    "window": {
     "clean": {
@@ -477,31 +477,31 @@
     },
     "fumed": {
      "P_abs_fwd": 2.95,
-     "P_abs_return": 0.09,
+     "P_abs_return": 0.08,
      "dT_fwd_K": 441.5,
-     "dT_total_K": 449.4
+     "dT_total_K": 448.6
     },
     "dirty": {
      "P_abs_fwd": 19.68,
-     "P_abs_return": 0.6,
+     "P_abs_return": 0.55,
      "dT_fwd_K": 2943.2,
-     "dT_total_K": 2996.0
+     "dT_total_K": 2990.9
     }
    },
    "nozzle_water_dT_K_at_1p5_Lmin": 0.1,
    "escape": {
-    "W": 252.67,
-    "W_up": 252.67,
+    "W": 258.14,
+    "W_up": 258.14,
     "polar_deg_p5_p50_p95": [
-     25.8,
-     43.9,
-     72.0
+     26.1,
+     44.8,
+     73.1
     ],
-    "mean_azimuth_deg": 269.8,
+    "mean_azimuth_deg": 269.1,
     "mean_dir": [
-     -0.001,
-     -0.217,
-     0.976
+     -0.003,
+     -0.211,
+     0.978
     ]
    }
   },
@@ -567,20 +567,20 @@
    "tilt": 10,
    "defocus": 19.0,
    "core": 0.017,
-   "cladding": 0.509,
-   "fiber_end": 48.099,
-   "holder_qbh": 47.572,
-   "collimator": 3.154,
-   "walls_below_focus": 19.692,
-   "walls_all": 22.978,
-   "nozzle": 27.273,
-   "window_return_abs": 0.209,
-   "tap": 49.374,
-   "through_window": 69.752,
-   "chamber": 762.343,
+   "cladding": 0.47,
+   "fiber_end": 45.715,
+   "holder_qbh": 45.227,
+   "collimator": 3.116,
+   "walls_below_focus": 18.513,
+   "walls_all": 21.736,
+   "nozzle": 25.592,
+   "window_return_abs": 0.198,
+   "tap": 46.903,
+   "through_window": 66.066,
+   "chamber": 768.752,
    "on_work": 976.739,
-   "reflected": 878.275,
-   "return_rms_radius_at_window_mm": 5.65,
+   "reflected": 878.14,
+   "return_rms_radius_at_window_mm": 5.66,
    "forward_rms_radius_at_window_mm": 1.9,
    "window": {
     "clean": {
@@ -591,31 +591,31 @@
     },
     "fumed": {
      "P_abs_fwd": 2.95,
-     "P_abs_return": 0.21,
+     "P_abs_return": 0.2,
      "dT_fwd_K": 441.5,
-     "dT_total_K": 459.6
+     "dT_total_K": 458.6
     },
     "dirty": {
      "P_abs_fwd": 19.68,
-     "P_abs_return": 1.4,
+     "P_abs_return": 1.32,
      "dT_fwd_K": 2943.2,
-     "dT_total_K": 3064.0
+     "dT_total_K": 3057.5
     }
    },
-   "nozzle_water_dT_K_at_1p5_Lmin": 0.26,
+   "nozzle_water_dT_K_at_1p5_Lmin": 0.24,
    "escape": {
-    "W": 762.34,
-    "W_up": 762.34,
+    "W": 768.75,
+    "W_up": 768.75,
     "polar_deg_p5_p50_p95": [
-     21.9,
-     43.6,
-     72.9
+     22.4,
+     44.4,
+     73.8
     ],
-    "mean_azimuth_deg": 270.3,
+    "mean_azimuth_deg": 270.2,
     "mean_dir": [
-     0.002,
-     -0.318,
-     0.948
+     0.001,
+     -0.313,
+     0.95
     ]
    }
   },
@@ -623,21 +623,21 @@
    "case": "cold plate: grit-blasted 316 pad",
    "tilt": 10,
    "defocus": 19.0,
-   "core": 0.002,
-   "cladding": 0.168,
-   "fiber_end": 18.756,
-   "holder_qbh": 18.586,
-   "collimator": 2.496,
-   "walls_below_focus": 7.006,
-   "walls_all": 9.527,
-   "nozzle": 9.995,
-   "window_return_abs": 0.079,
-   "tap": 19.225,
-   "through_window": 26.493,
-   "chamber": 260.151,
+   "core": 0.007,
+   "cladding": 0.175,
+   "fiber_end": 17.955,
+   "holder_qbh": 17.774,
+   "collimator": 2.491,
+   "walls_below_focus": 6.724,
+   "walls_all": 9.247,
+   "nozzle": 9.453,
+   "window_return_abs": 0.076,
+   "tap": 18.417,
+   "through_window": 25.393,
+   "chamber": 264.11,
    "on_work": 976.989,
-   "reflected": 341.51,
-   "return_rms_radius_at_window_mm": 5.61,
+   "reflected": 341.275,
+   "return_rms_radius_at_window_mm": 5.59,
    "forward_rms_radius_at_window_mm": 1.9,
    "window": {
     "clean": {
@@ -650,29 +650,29 @@
      "P_abs_fwd": 2.95,
      "P_abs_return": 0.08,
      "dT_fwd_K": 441.5,
-     "dT_total_K": 448.4
+     "dT_total_K": 448.1
     },
     "dirty": {
      "P_abs_fwd": 19.68,
-     "P_abs_return": 0.53,
+     "P_abs_return": 0.51,
      "dT_fwd_K": 2943.2,
-     "dT_total_K": 2989.3
+     "dT_total_K": 2987.5
     }
    },
-   "nozzle_water_dT_K_at_1p5_Lmin": 0.1,
+   "nozzle_water_dT_K_at_1p5_Lmin": 0.09,
    "escape": {
-    "W": 260.15,
-    "W_up": 260.15,
+    "W": 264.11,
+    "W_up": 264.11,
     "polar_deg_p5_p50_p95": [
-     23.2,
-     43.7,
-     72.5
+     23.5,
+     44.6,
+     73.6
     ],
-    "mean_azimuth_deg": 269.9,
+    "mean_azimuth_deg": 270.2,
     "mean_dir": [
-     -0.001,
-     -0.324,
-     0.946
+     0.001,
+     -0.319,
+     0.948
     ]
    }
   },
@@ -738,20 +738,20 @@
    "tilt": 15,
    "defocus": 19.0,
    "core": 0.004,
-   "cladding": 0.341,
-   "fiber_end": 41.098,
-   "holder_qbh": 40.753,
-   "collimator": 3.088,
-   "walls_below_focus": 16.552,
-   "walls_all": 19.743,
-   "nozzle": 22.509,
-   "window_return_abs": 0.178,
-   "tap": 42.167,
-   "through_window": 59.303,
-   "chamber": 780.049,
+   "cladding": 0.367,
+   "fiber_end": 40.223,
+   "holder_qbh": 39.852,
+   "collimator": 3.047,
+   "walls_below_focus": 16.152,
+   "walls_all": 19.262,
+   "nozzle": 22.047,
+   "window_return_abs": 0.173,
+   "tap": 41.203,
+   "through_window": 57.925,
+   "chamber": 782.005,
    "on_work": 976.7,
-   "reflected": 877.746,
-   "return_rms_radius_at_window_mm": 5.68,
+   "reflected": 877.581,
+   "return_rms_radius_at_window_mm": 5.65,
    "forward_rms_radius_at_window_mm": 1.9,
    "window": {
     "clean": {
@@ -762,31 +762,31 @@
     },
     "fumed": {
      "P_abs_fwd": 2.95,
-     "P_abs_return": 0.18,
+     "P_abs_return": 0.17,
      "dT_fwd_K": 441.5,
-     "dT_total_K": 456.8
+     "dT_total_K": 456.5
     },
     "dirty": {
      "P_abs_fwd": 19.68,
-     "P_abs_return": 1.19,
+     "P_abs_return": 1.16,
      "dT_fwd_K": 2943.2,
-     "dT_total_K": 3045.5
+     "dT_total_K": 3043.5
     }
    },
-   "nozzle_water_dT_K_at_1p5_Lmin": 0.22,
+   "nozzle_water_dT_K_at_1p5_Lmin": 0.21,
    "escape": {
-    "W": 780.05,
-    "W_up": 780.05,
+    "W": 782.0,
+    "W_up": 782.0,
     "polar_deg_p5_p50_p95": [
-     18.7,
-     43.2,
-     74.0
+     19.5,
+     44.1,
+     74.8
     ],
-    "mean_azimuth_deg": 269.7,
+    "mean_azimuth_deg": 269.6,
     "mean_dir": [
-     -0.002,
-     -0.414,
-     0.91
+     -0.003,
+     -0.412,
+     0.911
     ]
    }
   },
@@ -795,20 +795,20 @@
    "tilt": 15,
    "defocus": 19.0,
    "core": 0.003,
-   "cladding": 0.134,
-   "fiber_end": 15.746,
-   "holder_qbh": 15.608,
-   "collimator": 2.654,
-   "walls_below_focus": 6.202,
-   "walls_all": 8.879,
-   "nozzle": 8.444,
-   "window_return_abs": 0.068,
-   "tap": 16.136,
-   "through_window": 22.561,
-   "chamber": 272.143,
+   "cladding": 0.156,
+   "fiber_end": 15.309,
+   "holder_qbh": 15.149,
+   "collimator": 2.667,
+   "walls_below_focus": 6.028,
+   "walls_all": 8.726,
+   "nozzle": 8.23,
+   "window_return_abs": 0.066,
+   "tap": 15.716,
+   "through_window": 21.96,
+   "chamber": 273.642,
    "on_work": 976.788,
-   "reflected": 341.169,
-   "return_rms_radius_at_window_mm": 5.63,
+   "reflected": 340.817,
+   "return_rms_radius_at_window_mm": 5.62,
    "forward_rms_radius_at_window_mm": 1.9,
    "window": {
     "clean": {
@@ -821,28 +821,28 @@
      "P_abs_fwd": 2.95,
      "P_abs_return": 0.07,
      "dT_fwd_K": 441.5,
-     "dT_total_K": 447.3
+     "dT_total_K": 447.2
     },
     "dirty": {
      "P_abs_fwd": 19.68,
-     "P_abs_return": 0.45,
+     "P_abs_return": 0.44,
      "dT_fwd_K": 2943.2,
-     "dT_total_K": 2982.3
+     "dT_total_K": 2981.3
     }
    },
    "nozzle_water_dT_K_at_1p5_Lmin": 0.08,
    "escape": {
-    "W": 272.14,
-    "W_up": 272.14,
+    "W": 273.64,
+    "W_up": 273.64,
     "polar_deg_p5_p50_p95": [
-     19.4,
-     43.3,
-     73.6
+     20.3,
+     44.3,
+     74.5
     ],
     "mean_azimuth_deg": 270.0,
     "mean_dir": [
-     0.0,
-     -0.42,
+     -0.0,
+     -0.418,
      0.908
     ]
    }
@@ -2348,21 +2348,21 @@
    "case": "bead, beam pointing along the travel (push): plate, tall",
    "tilt": 3,
    "defocus": 19.0,
-   "core": 0.0,
-   "cladding": 0.039,
-   "fiber_end": 23.132,
-   "holder_qbh": 23.093,
-   "collimator": 2.551,
-   "walls_below_focus": 23.489,
-   "walls_all": 26.04,
-   "nozzle": 5.776,
-   "window_return_abs": 0.142,
-   "tap": 23.451,
-   "through_window": 47.365,
-   "chamber": 817.157,
+   "core": 0.004,
+   "cladding": 0.116,
+   "fiber_end": 27.901,
+   "holder_qbh": 27.78,
+   "collimator": 2.528,
+   "walls_below_focus": 19.088,
+   "walls_all": 21.628,
+   "nozzle": 5.828,
+   "window_return_abs": 0.143,
+   "tap": 28.256,
+   "through_window": 47.792,
+   "chamber": 816.728,
    "on_work": 976.768,
-   "reflected": 876.66,
-   "return_rms_radius_at_window_mm": 7.38,
+   "reflected": 876.727,
+   "return_rms_radius_at_window_mm": 7.0,
    "forward_rms_radius_at_window_mm": 1.9,
    "window": {
     "clean": {
@@ -2375,29 +2375,29 @@
      "P_abs_fwd": 2.95,
      "P_abs_return": 0.14,
      "dT_fwd_K": 441.5,
-     "dT_total_K": 451.6
+     "dT_total_K": 452.1
     },
     "dirty": {
      "P_abs_fwd": 19.68,
-     "P_abs_return": 0.95,
+     "P_abs_return": 0.96,
      "dT_fwd_K": 2943.2,
-     "dT_total_K": 3010.6
+     "dT_total_K": 3014.1
     }
    },
    "nozzle_water_dT_K_at_1p5_Lmin": 0.06,
    "escape": {
-    "W": 817.16,
-    "W_up": 810.85,
+    "W": 816.73,
+    "W_up": 810.64,
     "polar_deg_p5_p50_p95": [
-     38.7,
-     76.5,
-     82.2
+     38.6,
+     76.1,
+     82.1
     ],
-    "mean_azimuth_deg": 0.0,
+    "mean_azimuth_deg": 0.5,
     "mean_dir": [
-     0.929,
-     0.0,
-     0.371
+     0.927,
+     0.008,
+     0.376
     ]
    }
   },
@@ -2407,54 +2407,54 @@
    "defocus": -19.0,
    "core": 0.0,
    "cladding": 0.0,
-   "fiber_end": 112.777,
-   "holder_qbh": 112.777,
-   "collimator": 2.345,
-   "walls_below_focus": 6.833,
-   "walls_all": 9.178,
-   "nozzle": 87.493,
-   "window_return_abs": 0.365,
-   "tap": 113.912,
-   "through_window": 122.055,
-   "chamber": 602.632,
+   "fiber_end": 188.53,
+   "holder_qbh": 188.53,
+   "collimator": 3.817,
+   "walls_below_focus": 59.957,
+   "walls_all": 67.418,
+   "nozzle": 83.874,
+   "window_return_abs": 0.773,
+   "tap": 195.54,
+   "through_window": 258.087,
+   "chamber": 483.4,
    "on_work": 976.886,
-   "reflected": 879.189,
-   "return_rms_radius_at_window_mm": 5.3,
+   "reflected": 879.193,
+   "return_rms_radius_at_window_mm": 6.04,
    "forward_rms_radius_at_window_mm": 2.99,
    "window": {
     "clean": {
      "P_abs_fwd": 0.1,
-     "P_abs_return": 0.01,
+     "P_abs_return": 0.03,
      "dT_fwd_K": 12.1,
-     "dT_total_K": 13.2
+     "dT_total_K": 14.3
     },
     "fumed": {
      "P_abs_fwd": 2.95,
-     "P_abs_return": 0.37,
+     "P_abs_return": 0.77,
      "dT_fwd_K": 364.2,
-     "dT_total_K": 397.3
+     "dT_total_K": 428.2
     },
     "dirty": {
      "P_abs_fwd": 19.68,
-     "P_abs_return": 2.44,
+     "P_abs_return": 5.16,
      "dT_fwd_K": 2428.0,
-     "dT_total_K": 2648.5
+     "dT_total_K": 2855.0
     }
    },
-   "nozzle_water_dT_K_at_1p5_Lmin": 0.84,
+   "nozzle_water_dT_K_at_1p5_Lmin": 0.8,
    "escape": {
-    "W": 602.63,
-    "W_up": 602.63,
+    "W": 483.4,
+    "W_up": 483.4,
     "polar_deg_p5_p50_p95": [
-     14.7,
-     20.2,
-     26.5
+     13.2,
+     16.8,
+     23.3
     ],
-    "mean_azimuth_deg": 332.6,
+    "mean_azimuth_deg": 328.5,
     "mean_dir": [
-     0.296,
-     -0.153,
-     0.943
+     0.236,
+     -0.145,
+     0.961
     ]
    }
   },
@@ -2516,24 +2516,24 @@
    }
   },
   {
-   "case": "bead, beam pointing along the travel (push): plate, tall",
+   "case": "bead, beam pointing along the travel (push): pad, low",
    "tilt": 6,
    "defocus": 19.0,
    "core": 0.0,
    "cladding": 0.0,
-   "fiber_end": 15.191,
-   "holder_qbh": 15.191,
-   "collimator": 2.344,
-   "walls_below_focus": 2.158,
-   "walls_all": 4.507,
-   "nozzle": 7.078,
-   "window_return_abs": 0.053,
-   "tap": 15.501,
-   "through_window": 17.846,
-   "chamber": 841.98,
+   "fiber_end": 16.195,
+   "holder_qbh": 16.195,
+   "collimator": 2.834,
+   "walls_below_focus": 5.736,
+   "walls_all": 8.685,
+   "nozzle": 33.198,
+   "window_return_abs": 0.069,
+   "tap": 17.116,
+   "through_window": 23.082,
+   "chamber": 822.835,
    "on_work": 977.038,
-   "reflected": 876.256,
-   "return_rms_radius_at_window_mm": 5.05,
+   "reflected": 893.056,
+   "return_rms_radius_at_window_mm": 4.91,
    "forward_rms_radius_at_window_mm": 1.9,
    "window": {
     "clean": {
@@ -2544,88 +2544,88 @@
     },
     "fumed": {
      "P_abs_fwd": 2.95,
-     "P_abs_return": 0.05,
+     "P_abs_return": 0.07,
      "dT_fwd_K": 441.5,
-     "dT_total_K": 446.5
+     "dT_total_K": 448.0
     },
     "dirty": {
      "P_abs_fwd": 19.68,
-     "P_abs_return": 0.36,
+     "P_abs_return": 0.46,
      "dT_fwd_K": 2943.2,
-     "dT_total_K": 2976.4
+     "dT_total_K": 2986.9
     }
    },
-   "nozzle_water_dT_K_at_1p5_Lmin": 0.07,
+   "nozzle_water_dT_K_at_1p5_Lmin": 0.32,
    "escape": {
-    "W": 841.98,
-    "W_up": 834.09,
+    "W": 822.83,
+    "W_up": 822.83,
     "polar_deg_p5_p50_p95": [
-     27.2,
-     78.4,
-     83.8
+     22.2,
+     25.3,
+     42.1
     ],
-    "mean_azimuth_deg": 0.1,
+    "mean_azimuth_deg": 15.4,
     "mean_dir": [
-     0.933,
-     0.002,
-     0.36
+     0.378,
+     0.104,
+     0.92
     ]
    }
   },
   {
-   "case": "bead, head leaning across the track: pad, low",
+   "case": "bead, head leaning across the track: plate, low",
    "tilt": 6,
    "defocus": -19.0,
    "core": 0.0,
    "cladding": 0.0,
-   "fiber_end": 97.108,
-   "holder_qbh": 97.108,
-   "collimator": 5.165,
-   "walls_below_focus": 3.065,
-   "walls_all": 12.056,
-   "nozzle": 84.737,
-   "window_return_abs": 0.326,
-   "tap": 104.572,
-   "through_window": 108.818,
-   "chamber": 670.439,
+   "fiber_end": 332.141,
+   "holder_qbh": 332.141,
+   "collimator": 5.894,
+   "walls_below_focus": 14.704,
+   "walls_all": 23.203,
+   "nozzle": 85.769,
+   "window_return_abs": 1.078,
+   "tap": 341.452,
+   "through_window": 360.041,
+   "chamber": 390.681,
    "on_work": 976.813,
-   "reflected": 895.29,
-   "return_rms_radius_at_window_mm": 3.76,
+   "reflected": 879.126,
+   "return_rms_radius_at_window_mm": 4.22,
    "forward_rms_radius_at_window_mm": 2.99,
    "window": {
     "clean": {
      "P_abs_fwd": 0.1,
-     "P_abs_return": 0.01,
+     "P_abs_return": 0.04,
      "dT_fwd_K": 12.1,
-     "dT_total_K": 13.3
+     "dT_total_K": 15.9
     },
     "fumed": {
      "P_abs_fwd": 2.95,
-     "P_abs_return": 0.33,
+     "P_abs_return": 1.08,
      "dT_fwd_K": 364.2,
-     "dT_total_K": 400.1
+     "dT_total_K": 475.8
     },
     "dirty": {
      "P_abs_fwd": 19.68,
-     "P_abs_return": 2.18,
+     "P_abs_return": 7.2,
      "dT_fwd_K": 2428.0,
-     "dT_total_K": 2667.4
+     "dT_total_K": 3172.2
     }
    },
-   "nozzle_water_dT_K_at_1p5_Lmin": 0.81,
+   "nozzle_water_dT_K_at_1p5_Lmin": 0.82,
    "escape": {
-    "W": 670.44,
-    "W_up": 670.44,
+    "W": 390.68,
+    "W_up": 390.68,
     "polar_deg_p5_p50_p95": [
-     15.9,
-     23.7,
-     40.9
+     16.4,
+     20.2,
+     28.1
     ],
-    "mean_azimuth_deg": 348.5,
+    "mean_azimuth_deg": 295.7,
     "mean_dir": [
-     0.217,
-     -0.044,
-     0.975
+     0.153,
+     -0.318,
+     0.936
     ]
    }
   },
@@ -2687,116 +2687,116 @@
    }
   },
   {
-   "case": "bead, beam pointing along the travel (push): plate, low",
+   "case": "bead, beam pointing along the travel (push): pad, tall",
    "tilt": 10,
    "defocus": 19.0,
    "core": 0.0,
    "cladding": 0.0,
-   "fiber_end": 0.0,
-   "holder_qbh": 0.0,
-   "collimator": 2.415,
-   "walls_below_focus": 0.64,
-   "walls_all": 3.055,
-   "nozzle": 3.049,
-   "window_return_abs": 0.002,
-   "tap": 0.0,
-   "through_window": 0.645,
-   "chamber": 872.615,
+   "fiber_end": 0.452,
+   "holder_qbh": 0.452,
+   "collimator": 2.727,
+   "walls_below_focus": 6.166,
+   "walls_all": 9.044,
+   "nozzle": 5.82,
+   "window_return_abs": 0.021,
+   "tap": 0.919,
+   "through_window": 7.139,
+   "chamber": 850.504,
    "on_work": 976.817,
-   "reflected": 879.024,
-   "return_rms_radius_at_window_mm": 5.95,
+   "reflected": 881.282,
+   "return_rms_radius_at_window_mm": 4.51,
    "forward_rms_radius_at_window_mm": 1.9,
    "window": {
     "clean": {
      "P_abs_fwd": 0.1,
      "P_abs_return": 0.0,
      "dT_fwd_K": 14.7,
-     "dT_total_K": 14.7
+     "dT_total_K": 14.8
     },
     "fumed": {
      "P_abs_fwd": 2.95,
-     "P_abs_return": 0.0,
+     "P_abs_return": 0.02,
      "dT_fwd_K": 441.5,
-     "dT_total_K": 441.6
+     "dT_total_K": 443.6
     },
     "dirty": {
      "P_abs_fwd": 19.68,
-     "P_abs_return": 0.01,
+     "P_abs_return": 0.14,
      "dT_fwd_K": 2943.2,
-     "dT_total_K": 2944.3
+     "dT_total_K": 2957.4
     }
    },
-   "nozzle_water_dT_K_at_1p5_Lmin": 0.03,
+   "nozzle_water_dT_K_at_1p5_Lmin": 0.06,
    "escape": {
-    "W": 872.62,
-    "W_up": 872.62,
+    "W": 850.5,
+    "W_up": 843.08,
     "polar_deg_p5_p50_p95": [
-     22.1,
-     29.0,
-     30.0
+     31.6,
+     76.3,
+     85.9
     ],
-    "mean_azimuth_deg": 0.0,
+    "mean_azimuth_deg": 9.6,
     "mean_dir": [
-     0.455,
-     0.0,
-     0.89
+     0.909,
+     0.153,
+     0.388
     ]
    }
   },
   {
-   "case": "bead, head leaning across the track: pad, low",
+   "case": "bead, head leaning across the track: wall, low",
    "tilt": 10,
    "defocus": -19.0,
-   "core": 0.0,
-   "cladding": 0.005,
-   "fiber_end": 127.994,
-   "holder_qbh": 127.989,
-   "collimator": 9.84,
-   "walls_below_focus": 40.005,
-   "walls_all": 54.509,
-   "nozzle": 85.649,
-   "window_return_abs": 0.549,
-   "tap": 141.578,
-   "through_window": 183.434,
-   "chamber": 598.052,
+   "core": 0.022,
+   "cladding": 2.964,
+   "fiber_end": 214.113,
+   "holder_qbh": 211.127,
+   "collimator": 4.719,
+   "walls_below_focus": 34.484,
+   "walls_all": 39.592,
+   "nozzle": 51.466,
+   "window_return_abs": 0.768,
+   "tap": 219.219,
+   "through_window": 256.374,
+   "chamber": 571.477,
    "on_work": 977.106,
-   "reflected": 895.339,
-   "return_rms_radius_at_window_mm": 5.6,
+   "reflected": 879.318,
+   "return_rms_radius_at_window_mm": 5.56,
    "forward_rms_radius_at_window_mm": 2.99,
    "window": {
     "clean": {
      "P_abs_fwd": 0.1,
-     "P_abs_return": 0.02,
+     "P_abs_return": 0.03,
      "dT_fwd_K": 12.1,
-     "dT_total_K": 13.7
+     "dT_total_K": 14.4
     },
     "fumed": {
      "P_abs_fwd": 2.95,
-     "P_abs_return": 0.55,
+     "P_abs_return": 0.77,
      "dT_fwd_K": 364.2,
-     "dT_total_K": 412.1
+     "dT_total_K": 431.5
     },
     "dirty": {
      "P_abs_fwd": 19.68,
-     "P_abs_return": 3.67,
+     "P_abs_return": 5.13,
      "dT_fwd_K": 2428.0,
-     "dT_total_K": 2747.6
+     "dT_total_K": 2876.5
     }
    },
-   "nozzle_water_dT_K_at_1p5_Lmin": 0.82,
+   "nozzle_water_dT_K_at_1p5_Lmin": 0.49,
    "escape": {
-    "W": 598.05,
-    "W_up": 598.05,
+    "W": 571.48,
+    "W_up": 311.27,
     "polar_deg_p5_p50_p95": [
-     22.7,
-     30.6,
-     35.6
+     22.5,
+     33.5,
+     51.1
     ],
-    "mean_azimuth_deg": 313.5,
+    "mean_azimuth_deg": 71.9,
     "mean_dir": [
-     0.253,
-     -0.267,
-     0.93
+     0.166,
+     0.509,
+     0.845
     ]
    }
   },
@@ -2866,16 +2866,16 @@
    "fiber_end": 0.0,
    "holder_qbh": 0.0,
    "collimator": 2.365,
-   "walls_below_focus": 0.0,
-   "walls_all": 2.365,
-   "nozzle": 0.336,
+   "walls_below_focus": 0.004,
+   "walls_all": 2.37,
+   "nozzle": 0.623,
    "window_return_abs": 0.0,
    "tap": 0.0,
-   "through_window": 0.0,
-   "chamber": 878.24,
+   "through_window": 0.004,
+   "chamber": 877.713,
    "on_work": 976.866,
-   "reflected": 878.889,
-   "return_rms_radius_at_window_mm": NaN,
+   "reflected": 878.92,
+   "return_rms_radius_at_window_mm": 11.05,
    "forward_rms_radius_at_window_mm": 1.9,
    "window": {
     "clean": {
@@ -2897,20 +2897,20 @@
      "dT_total_K": 2943.2
     }
    },
-   "nozzle_water_dT_K_at_1p5_Lmin": 0.0,
+   "nozzle_water_dT_K_at_1p5_Lmin": 0.01,
    "escape": {
-    "W": 878.24,
-    "W_up": 878.24,
+    "W": 877.71,
+    "W_up": 877.71,
     "polar_deg_p5_p50_p95": [
-     23.7,
-     33.8,
-     34.8
+     22.8,
+     32.2,
+     35.1
     ],
-    "mean_azimuth_deg": 360.0,
+    "mean_azimuth_deg": 14.3,
     "mean_dir": [
-     0.523,
-     -0.0,
-     0.852
+     0.49,
+     0.125,
+     0.863
     ]
    }
   },
@@ -2977,18 +2977,18 @@
    "defocus": 19.0,
    "core": 1.4,
    "cladding": 17.532,
-   "fiber_end": 136.87,
-   "holder_qbh": 117.938,
-   "collimator": 3.007,
-   "walls_below_focus": 14.156,
-   "walls_all": 17.27,
-   "nozzle": 17.481,
+   "fiber_end": 137.05,
+   "holder_qbh": 118.118,
+   "collimator": 3.015,
+   "walls_below_focus": 14.246,
+   "walls_all": 17.368,
+   "nozzle": 17.621,
    "window_return_abs": 0.464,
-   "tap": 139.035,
-   "through_window": 154.83,
-   "chamber": 635.289,
+   "tap": 139.226,
+   "through_window": 155.113,
+   "chamber": 639.487,
    "on_work": 976.906,
-   "reflected": 828.228,
+   "reflected": 832.357,
    "return_rms_radius_at_window_mm": 3.86,
    "forward_rms_radius_at_window_mm": 1.9,
    "window": {
@@ -3000,27 +3000,27 @@
     },
     "fumed": {
      "P_abs_fwd": 2.95,
-     "P_abs_return": 0.46,
+     "P_abs_return": 0.47,
      "dT_fwd_K": 441.5,
-     "dT_total_K": 491.9
+     "dT_total_K": 492.0
     },
     "dirty": {
      "P_abs_fwd": 19.68,
      "P_abs_return": 3.1,
      "dT_fwd_K": 2943.2,
-     "dT_total_K": 3279.3
+     "dT_total_K": 3279.7
     }
    },
    "nozzle_water_dT_K_at_1p5_Lmin": 0.17,
    "escape": {
-    "W": 635.29,
-    "W_up": 635.29,
+    "W": 639.49,
+    "W_up": 639.49,
     "polar_deg_p5_p50_p95": [
      29.4,
      50.9,
      78.7
     ],
-    "mean_azimuth_deg": 234.5,
+    "mean_azimuth_deg": 235.2,
     "mean_dir": [
      -0.01,
      -0.014,
@@ -3034,18 +3034,18 @@
    "defocus": 19.0,
    "core": 0.0,
    "cladding": 0.28,
-   "fiber_end": 30.652,
-   "holder_qbh": 30.372,
-   "collimator": 2.633,
-   "walls_below_focus": 15.722,
-   "walls_all": 18.506,
-   "nozzle": 22.54,
-   "window_return_abs": 0.143,
-   "tap": 31.637,
-   "through_window": 47.82,
-   "chamber": 711.765,
+   "fiber_end": 30.803,
+   "holder_qbh": 30.523,
+   "collimator": 2.638,
+   "walls_below_focus": 15.848,
+   "walls_all": 18.637,
+   "nozzle": 22.685,
+   "window_return_abs": 0.144,
+   "tap": 31.795,
+   "through_window": 48.107,
+   "chamber": 716.943,
    "on_work": 977.121,
-   "reflected": 809.143,
+   "reflected": 814.06,
    "return_rms_radius_at_window_mm": 5.77,
    "forward_rms_radius_at_window_mm": 1.9,
    "window": {
@@ -3059,19 +3059,19 @@
      "P_abs_fwd": 2.95,
      "P_abs_return": 0.14,
      "dT_fwd_K": 441.5,
-     "dT_total_K": 453.7
+     "dT_total_K": 453.8
     },
     "dirty": {
      "P_abs_fwd": 19.68,
      "P_abs_return": 0.96,
      "dT_fwd_K": 2943.2,
-     "dT_total_K": 3024.9
+     "dT_total_K": 3025.3
     }
    },
    "nozzle_water_dT_K_at_1p5_Lmin": 0.22,
    "escape": {
-    "W": 711.77,
-    "W_up": 711.77,
+    "W": 716.94,
+    "W_up": 716.94,
     "polar_deg_p5_p50_p95": [
      25.0,
      50.6,
@@ -3080,7 +3080,7 @@
     "mean_azimuth_deg": 264.7,
     "mean_dir": [
      -0.007,
-     -0.078,
+     -0.077,
      0.997
     ]
    }

@@ -8,34 +8,34 @@
 | Cu polished | 400 °C | 0.030 | never | never | never | 916 | 122 | 650 | 0 | 788 |
 | Cu oxidized, smooth | cold | 0.100 | never | never | never | 847 | 114 | 599 | 0 | 728 |
 | Cu oxidized, smooth | 400 °C | 0.100 | never | never | never | 847 | 114 | 599 | 0 | 728 |
-| Cu grit-blasted | cold | 0.100 | never | never | never | 59 | 55 | 55 | 48 | 30 |
-| Cu grit-blasted | 400 °C | 0.100 | never | never | never | 59 | 55 | 55 | 48 | 30 |
+| Cu grit-blasted | cold | 0.100 | never | never | never | 52 | 51 | 49 | 46 | 25 |
+| Cu grit-blasted | 400 °C | 0.100 | never | never | never | 52 | 51 | 49 | 46 | 25 |
 | NAB polished | cold | 0.050 | never | never | never | 894 | 120 | 634 | 0 | 769 |
 | NAB polished | 400 °C | 0.050 | never | never | never | 894 | 120 | 634 | 0 | 769 |
 | NAB oxidized, smooth | cold | 0.150 | never | never | never | 799 | 108 | 568 | 0 | 687 |
 | NAB oxidized, smooth | 400 °C | 0.150 | 32 ms | 61 ms | 888 ms | 799 | 108 | 568 | 0 | 687 |
-| NAB grit-blasted | cold | 0.150 | never | never | never | 54 | 51 | 53 | 45 | 27 |
-| NAB grit-blasted | 400 °C | 0.150 | 32 ms | 61 ms | 888 ms | 54 | 51 | 53 | 45 | 27 |
+| NAB grit-blasted | cold | 0.150 | never | never | never | 48 | 48 | 48 | 43 | 23 |
+| NAB grit-blasted | 400 °C | 0.150 | 32 ms | 61 ms | 888 ms | 48 | 48 | 48 | 43 | 23 |
 | CuNi 90/10 polished | cold | 0.060 | never | never | never | 885 | 118 | 628 | 0 | 761 |
 | CuNi 90/10 polished | 400 °C | 0.060 | never | never | never | 885 | 118 | 628 | 0 | 761 |
 | CuNi 90/10 oxidized, smooth | cold | 0.150 | never | never | never | 800 | 108 | 567 | 0 | 687 |
 | CuNi 90/10 oxidized, smooth | 400 °C | 0.150 | 26 ms | 57 ms | 858 ms | 800 | 108 | 567 | 0 | 687 |
-| CuNi 90/10 grit-blasted | cold | 0.150 | never | never | never | 56 | 51 | 52 | 45 | 28 |
-| CuNi 90/10 grit-blasted | 400 °C | 0.150 | 26 ms | 57 ms | 858 ms | 56 | 51 | 52 | 45 | 28 |
+| CuNi 90/10 grit-blasted | cold | 0.150 | never | never | never | 50 | 48 | 48 | 44 | 23 |
+| CuNi 90/10 grit-blasted | 400 °C | 0.150 | 26 ms | 57 ms | 858 ms | 50 | 48 | 48 | 44 | 23 |
 | CuNi 70/30 polished | cold | 0.085 | never | never | never | 862 | 115 | 610 | 0 | 741 |
 | CuNi 70/30 polished | 400 °C | 0.085 | never | never | never | 862 | 115 | 610 | 0 | 741 |
 | CuNi 70/30 oxidized, smooth | cold | 0.200 | 14 ms | 48 ms | 738 ms | 753 | 101 | 533 | 0 | 648 |
 | CuNi 70/30 oxidized, smooth | 400 °C | 0.200 | 5 ms | 38 ms | 589 ms | 753 | 101 | 533 | 0 | 648 |
-| CuNi 70/30 grit-blasted | cold | 0.200 | 14 ms | 48 ms | 738 ms | 53 | 49 | 50 | 44 | 26 |
-| CuNi 70/30 grit-blasted | 400 °C | 0.200 | 5 ms | 38 ms | 589 ms | 53 | 49 | 50 | 44 | 26 |
+| CuNi 70/30 grit-blasted | cold | 0.200 | 14 ms | 48 ms | 738 ms | 46 | 45 | 44 | 41 | 22 |
+| CuNi 70/30 grit-blasted | 400 °C | 0.200 | 5 ms | 38 ms | 589 ms | 46 | 45 | 44 | 41 | 22 |
 | 316 stainless polished | cold | 0.370 | 1 ms | 20 ms | 230 ms | 593 | 79 | 420 | 0 | 511 |
 | 316 stainless polished | 400 °C | 0.370 | 1 ms | 16 ms | 175 ms | 593 | 79 | 420 | 0 | 511 |
-| 316 stainless grit-blasted | cold | 0.650 | 0 ms | 13 ms | 135 ms | 23 | 21 | 22 | 19 | 13 |
-| 316 stainless grit-blasted | 400 °C | 0.650 | 0 ms | 11 ms | 108 ms | 23 | 21 | 22 | 19 | 13 |
+| 316 stainless grit-blasted | cold | 0.650 | 0 ms | 13 ms | 135 ms | 20 | 20 | 20 | 18 | 11 |
+| 316 stainless grit-blasted | 400 °C | 0.650 | 0 ms | 11 ms | 108 ms | 20 | 20 | 20 | 18 | 11 |
 | Cu powder first (monolayer 0.6) on polished plate | cold | 0.117 | never | never | never | 363 | 63 | 229 | 23 | 291 |
 | Cu powder first (monolayer 0.6) on polished plate | 400 °C | 0.117 | never | never | never | 363 | 63 | 229 | 23 | 291 |
-| Cu powder first (2 layers) on polished plate | cold | 0.191 | never | never | never | 132 | 41 | 66 | 31 | 85 |
-| Cu powder first (2 layers) on polished plate | 400 °C | 0.191 | never | never | never | 132 | 41 | 66 | 31 | 85 |
+| Cu powder first (2 layers) on polished plate | cold | 0.192 | never | never | never | 132 | 41 | 66 | 31 | 86 |
+| Cu powder first (2 layers) on polished plate | 400 °C | 0.192 | never | never | never | 132 | 41 | 66 | 31 | 86 |
 | NAB powder first (monolayer 0.6) on polished plate | cold | 0.193 | 87 ms | 114 ms | 963 ms | 353 | 60 | 222 | 21 | 284 |
 | NAB powder first (monolayer 0.6) on polished plate | 400 °C | 0.193 | 7 ms | 43 ms | 694 ms | 353 | 60 | 222 | 21 | 284 |
 | NAB powder first (2 layers) on polished plate | cold | 0.292 | 5 ms | 41 ms | 649 ms | 126 | 37 | 62 | 27 | 82 |

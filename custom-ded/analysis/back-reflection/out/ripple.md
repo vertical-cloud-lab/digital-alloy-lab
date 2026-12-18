@@ -7,121 +7,121 @@ Head B, 1 kW, Cu pool (R 0.90 liquid), focus 19 mm above the work. Ripple: a fac
 | Tilt | Sector | RMS slope (rad) | Cases | Fiber end | Core | Cladding | Tap | Head walls | Worst at |
 |---:|---|---:|---:|---:|---:|---:|---:|---:|---|
 | 0° | level | 0 | 9 | 43.3 | 0.02 | 0.1 | 43.8 | 30 | plate, tall, 0° |
-| 0° | level | 0.05 | 9 | 90.2 | 0.02 | 0.3 | 93.6 | 32 | plate, low, 0° |
-| 0° | level | 0.1 | 9 | 136.1 | 0.02 | 0.6 | 139.1 | 50 | plate, low, 0° |
-| 0° | level | 0.2 | 9 | 114.7 | 0.02 | 1.1 | 117.4 | 55 | plate, low, 0° |
+| 0° | level | 0.05 | 9 | 90.8 | 0.02 | 0.2 | 94.2 | 33 | plate, low, 0° |
+| 0° | level | 0.1 | 9 | 135.1 | 0.04 | 0.6 | 138.1 | 51 | plate, low, 0° |
+| 0° | level | 0.2 | 9 | 116.2 | 0.02 | 1.1 | 119.0 | 54 | plate, low, 0° |
 | 3° | push | 0 | 27 | 29.2 | 0.02 | 0.2 | 29.6 | 26 | plate, tall, 240° |
-| 3° | push | 0.05 | 27 | 29.1 | 0.02 | 0.2 | 29.4 | 27 | plate, tall, 300° |
-| 3° | push | 0.1 | 27 | 60.8 | 0.00 | 0.2 | 62.4 | 26 | plate, low, 240° |
-| 3° | push | 0.2 | 27 | 86.7 | 0.02 | 0.8 | 88.7 | 37 | plate, low, 300° |
+| 3° | push | 0.05 | 27 | 29.0 | 0.02 | 0.2 | 29.4 | 27 | plate, tall, 300° |
+| 3° | push | 0.1 | 27 | 62.7 | 0.00 | 0.2 | 64.2 | 26 | plate, low, 240° |
+| 3° | push | 0.2 | 27 | 86.9 | 0.02 | 0.7 | 88.8 | 37 | plate, low, 240° |
 | 3° | across | 0 | 54 | 85.6 | 0.04 | 1.7 | 92.4 | 48 | pad, low, 30° |
-| 3° | across | 0.05 | 54 | 176.4 | 0.07 | 1.4 | 181.2 | 47 | plate, low, 30° |
-| 3° | across | 0.1 | 54 | 175.4 | 0.09 | 1.6 | 179.3 | 69 | plate, low, 30° |
-| 3° | across | 0.2 | 54 | 122.7 | 0.07 | 1.5 | 125.4 | 60 | plate, low, 150° |
+| 3° | across | 0.05 | 54 | 175.2 | 0.07 | 1.4 | 180.1 | 47 | plate, low, 30° |
+| 3° | across | 0.1 | 54 | 172.8 | 0.09 | 1.5 | 176.3 | 70 | plate, low, 30° |
+| 3° | across | 0.2 | 54 | 123.4 | 0.07 | 1.6 | 126.4 | 59 | plate, low, 30° |
 | 3° | drag | 0 | 27 | 557.0 | 0.04 | 1.8 | 563.9 | 49 | plate, low, 90° |
-| 3° | drag | 0.05 | 27 | 329.6 | 0.09 | 1.5 | 335.5 | 85 | plate, low, 90° |
-| 3° | drag | 0.1 | 27 | 243.7 | 0.09 | 3.4 | 248.0 | 98 | plate, low, 90° |
-| 3° | drag | 0.2 | 27 | 145.0 | 0.07 | 3.0 | 148.1 | 65 | plate, low, 90° |
+| 3° | drag | 0.05 | 27 | 329.2 | 0.09 | 1.5 | 335.2 | 84 | plate, low, 90° |
+| 3° | drag | 0.1 | 27 | 242.4 | 0.09 | 3.6 | 246.7 | 99 | plate, low, 90° |
+| 3° | drag | 0.2 | 27 | 142.9 | 0.09 | 3.0 | 146.0 | 64 | plate, low, 90° |
 | 6° | push | 0 | 27 | 16.9 | 0.00 | 0.0 | 18.0 | 10 | pad, low, 300° |
-| 6° | push | 0.05 | 27 | 16.1 | 0.00 | 0.0 | 17.4 | 13 | pad, low, 300° |
-| 6° | push | 0.1 | 27 | 28.4 | 0.00 | 0.2 | 29.8 | 16 | pad, low, 300° |
-| 6° | push | 0.2 | 27 | 58.2 | 0.04 | 0.5 | 60.4 | 27 | pad, low, 300° |
+| 6° | push | 0.05 | 27 | 16.2 | 0.02 | 0.1 | 17.4 | 13 | pad, low, 300° |
+| 6° | push | 0.1 | 27 | 28.1 | 0.00 | 0.1 | 30.0 | 16 | pad, low, 300° |
+| 6° | push | 0.2 | 27 | 58.0 | 0.04 | 0.5 | 60.0 | 28 | pad, low, 300° |
 | 6° | across | 0 | 54 | 237.8 | 0.02 | 0.4 | 245.8 | 42 | pad, low, 30° |
-| 6° | across | 0.05 | 54 | 221.7 | 0.02 | 0.5 | 226.9 | 64 | plate, low, 30° |
-| 6° | across | 0.1 | 54 | 191.4 | 0.04 | 1.3 | 195.8 | 73 | plate, low, 150° |
-| 6° | across | 0.2 | 54 | 132.0 | 0.07 | 1.3 | 135.0 | 53 | plate, low, 30° |
+| 6° | across | 0.05 | 54 | 221.5 | 0.04 | 0.5 | 226.8 | 65 | plate, low, 30° |
+| 6° | across | 0.1 | 54 | 189.9 | 0.02 | 1.3 | 194.3 | 73 | plate, low, 150° |
+| 6° | across | 0.2 | 54 | 129.8 | 0.04 | 1.1 | 132.6 | 54 | plate, low, 150° |
 | 6° | drag | 0 | 27 | 506.0 | 0.02 | 2.0 | 511.1 | 312 | plate, low, 120° |
-| 6° | drag | 0.05 | 27 | 418.4 | 0.13 | 6.0 | 423.3 | 237 | plate, low, 90° |
-| 6° | drag | 0.1 | 27 | 324.5 | 0.11 | 4.4 | 329.9 | 152 | plate, low, 90° |
-| 6° | drag | 0.2 | 27 | 168.6 | 0.07 | 1.8 | 172.3 | 67 | plate, low, 90° |
+| 6° | drag | 0.05 | 27 | 419.4 | 0.15 | 5.9 | 424.2 | 237 | plate, low, 90° |
+| 6° | drag | 0.1 | 27 | 323.1 | 0.09 | 4.4 | 328.4 | 152 | plate, low, 90° |
+| 6° | drag | 0.2 | 27 | 166.1 | 0.07 | 1.5 | 169.5 | 66 | plate, low, 90° |
 | 10° | push | 0 | 27 | 0.6 | 0.00 | 0.0 | 1.3 | 9 | pad, tall, 300° |
-| 10° | push | 0.05 | 27 | 3.8 | 0.00 | 0.0 | 4.3 | 7 | pad, low, 300° |
-| 10° | push | 0.1 | 27 | 11.5 | 0.00 | 0.1 | 12.3 | 9 | pad, low, 300° |
-| 10° | push | 0.2 | 27 | 35.7 | 0.02 | 0.3 | 37.0 | 16 | pad, low, 300° |
-| 10° | across | 0 | 54 | 204.7 | 0.04 | 1.0 | 207.9 | 62 | wall, low, 30° |
-| 10° | across | 0.05 | 54 | 175.6 | 0.02 | 0.9 | 183.3 | 60 | pad, low, 30° |
-| 10° | across | 0.1 | 54 | 169.3 | 0.09 | 1.6 | 174.9 | 68 | pad, low, 30° |
-| 10° | across | 0.2 | 54 | 117.2 | 0.04 | 1.2 | 120.8 | 55 | pad, low, 30° |
+| 10° | push | 0.05 | 27 | 4.4 | 0.00 | 0.0 | 5.1 | 7 | pad, low, 300° |
+| 10° | push | 0.1 | 27 | 11.5 | 0.00 | 0.0 | 12.3 | 9 | pad, low, 300° |
+| 10° | push | 0.2 | 27 | 35.3 | 0.02 | 0.3 | 36.6 | 17 | pad, low, 300° |
+| 10° | across | 0 | 54 | 204.2 | 0.04 | 1.0 | 207.4 | 62 | wall, low, 30° |
+| 10° | across | 0.05 | 54 | 174.2 | 0.04 | 1.0 | 182.4 | 60 | pad, low, 30° |
+| 10° | across | 0.1 | 54 | 170.7 | 0.07 | 1.4 | 176.3 | 69 | pad, low, 30° |
+| 10° | across | 0.2 | 54 | 116.9 | 0.04 | 1.2 | 120.8 | 55 | pad, low, 30° |
 | 10° | drag | 0 | 27 | 451.4 | 0.56 | 64.8 | 456.6 | 279 | plate, low, 90° |
-| 10° | drag | 0.05 | 27 | 378.0 | 0.50 | 14.9 | 382.9 | 303 | plate, low, 90° |
-| 10° | drag | 0.1 | 27 | 331.4 | 0.17 | 6.8 | 336.5 | 182 | plate, low, 90° |
-| 10° | drag | 0.2 | 27 | 164.5 | 0.09 | 1.9 | 168.2 | 76 | plate, low, 90° |
+| 10° | drag | 0.05 | 27 | 378.6 | 0.37 | 14.8 | 383.4 | 302 | plate, low, 90° |
+| 10° | drag | 0.1 | 27 | 331.2 | 0.22 | 6.7 | 336.4 | 179 | plate, low, 90° |
+| 10° | drag | 0.2 | 27 | 163.3 | 0.11 | 2.0 | 166.9 | 76 | plate, low, 90° |
 | 15° | push | 0 | 27 | 0.0 | 0.00 | 0.0 | 0.0 | 3 | plate, low, 240° |
-| 15° | push | 0.05 | 27 | 0.1 | 0.00 | 0.0 | 0.1 | 3 | pad, tall, 300° |
-| 15° | push | 0.1 | 27 | 2.6 | 0.00 | 0.0 | 2.9 | 5 | pad, low, 300° |
-| 15° | push | 0.2 | 27 | 16.8 | 0.02 | 0.1 | 17.5 | 10 | pad, low, 300° |
-| 15° | across | 0 | 54 | 140.2 | 0.16 | 4.4 | 143.2 | 72 | wall, low, 30° |
-| 15° | across | 0.05 | 54 | 131.7 | 0.07 | 2.2 | 134.6 | 72 | wall, low, 30° |
-| 15° | across | 0.1 | 54 | 116.9 | 0.11 | 1.5 | 120.0 | 53 | wall, low, 150° |
-| 15° | across | 0.2 | 54 | 95.6 | 0.04 | 0.9 | 98.4 | 42 | pad, low, 30° |
+| 15° | push | 0.05 | 27 | 0.1 | 0.00 | 0.0 | 0.1 | 3 | plate, tall, 300° |
+| 15° | push | 0.1 | 27 | 2.6 | 0.00 | 0.0 | 2.8 | 4 | pad, low, 300° |
+| 15° | push | 0.2 | 27 | 17.2 | 0.00 | 0.2 | 18.0 | 10 | pad, low, 300° |
+| 15° | across | 0 | 54 | 139.4 | 0.16 | 4.4 | 142.5 | 72 | wall, low, 30° |
+| 15° | across | 0.05 | 54 | 130.7 | 0.07 | 2.2 | 133.5 | 72 | wall, low, 30° |
+| 15° | across | 0.1 | 54 | 114.2 | 0.09 | 1.5 | 116.8 | 52 | wall, low, 150° |
+| 15° | across | 0.2 | 54 | 93.8 | 0.02 | 0.8 | 96.9 | 43 | pad, low, 30° |
 | 15° | drag | 0 | 27 | 426.7 | 0.07 | 1.8 | 436.6 | 88 | plate, low, 90° |
-| 15° | drag | 0.05 | 27 | 282.8 | 0.04 | 2.5 | 289.8 | 108 | plate, low, 90° |
-| 15° | drag | 0.1 | 27 | 219.6 | 0.07 | 2.9 | 223.5 | 92 | plate, nominal, 90° |
-| 15° | drag | 0.2 | 27 | 130.0 | 0.07 | 1.4 | 132.7 | 52 | plate, low, 90° |
+| 15° | drag | 0.05 | 27 | 284.7 | 0.04 | 2.3 | 289.6 | 108 | plate, nominal, 90° |
+| 15° | drag | 0.1 | 27 | 218.9 | 0.07 | 3.0 | 222.7 | 92 | plate, nominal, 90° |
+| 15° | drag | 0.2 | 27 | 127.3 | 0.07 | 1.5 | 130.2 | 52 | plate, low, 90° |
 
 ## Smooth-cap worst cases, rippled (real lenses)
 
 | Tilt | Pick | Cap | RMS slope (rad) | Fiber end | Core | Cladding | Tap | Head walls |
 |---:|---|---|---:|---:|---:|---:|---:|---:|
 | 0° | core | Rc 19 mm, 2.5 mm wide, offset 0 | 0 | 861.0 | 116.60 | 738.2 | 869.6 | 2 |
-| 0° | core | Rc 19 mm, 2.5 mm wide, offset 0 | 0.05 | 544.4 | 1.39 | 44.4 | 568.5 | 289 |
-| 0° | core | Rc 19 mm, 2.5 mm wide, offset 0 | 0.1 | 453.6 | 0.54 | 13.7 | 468.4 | 157 |
-| 0° | core | Rc 19 mm, 2.5 mm wide, offset 0 | 0.2 | 204.2 | 0.53 | 5.6 | 211.2 | 52 |
+| 0° | core | Rc 19 mm, 2.5 mm wide, offset 0 | 0.05 | 542.8 | 1.12 | 41.9 | 567.6 | 290 |
+| 0° | core | Rc 19 mm, 2.5 mm wide, offset 0 | 0.1 | 449.6 | 0.27 | 11.3 | 464.5 | 156 |
+| 0° | core | Rc 19 mm, 2.5 mm wide, offset 0 | 0.2 | 198.4 | 0.09 | 3.1 | 205.4 | 52 |
 | 0° | fiber end | Rc 150 mm, 2.5 mm wide, offset -1 | 0 | 885.6 | 1.48 | 52.4 | 894.6 | 2 |
-| 0° | fiber end | Rc 150 mm, 2.5 mm wide, offset -1 | 0.05 | 681.8 | 0.34 | 16.6 | 703.2 | 193 |
-| 0° | fiber end | Rc 150 mm, 2.5 mm wide, offset -1 | 0.1 | 636.7 | 0.09 | 6.2 | 650.7 | 104 |
-| 0° | fiber end | Rc 150 mm, 2.5 mm wide, offset -1 | 0.2 | 464.9 | 0.09 | 1.8 | 472.8 | 34 |
+| 0° | fiber end | Rc 150 mm, 2.5 mm wide, offset -1 | 0.05 | 680.7 | 0.33 | 16.9 | 702.0 | 194 |
+| 0° | fiber end | Rc 150 mm, 2.5 mm wide, offset -1 | 0.1 | 633.9 | 0.09 | 6.1 | 648.0 | 105 |
+| 0° | fiber end | Rc 150 mm, 2.5 mm wide, offset -1 | 0.2 | 461.2 | 0.05 | 1.6 | 468.9 | 34 |
 | 0° | head's walls | Rc -21 mm, 4 mm wide, offset -1 | 0 | 39.2 | 0.00 | 0.0 | 39.6 | 835 |
-| 0° | head's walls | Rc -21 mm, 4 mm wide, offset -1 | 0.05 | 450.5 | 0.25 | 12.0 | 456.3 | 352 |
-| 0° | head's walls | Rc -21 mm, 4 mm wide, offset -1 | 0.1 | 379.0 | 0.16 | 6.2 | 385.9 | 201 |
-| 0° | head's walls | Rc -21 mm, 4 mm wide, offset -1 | 0.2 | 176.6 | 0.06 | 1.7 | 180.5 | 82 |
+| 0° | head's walls | Rc -21 mm, 4 mm wide, offset -1 | 0.05 | 452.6 | 0.25 | 12.8 | 458.2 | 350 |
+| 0° | head's walls | Rc -21 mm, 4 mm wide, offset -1 | 0.1 | 380.2 | 0.17 | 6.5 | 387.2 | 198 |
+| 0° | head's walls | Rc -21 mm, 4 mm wide, offset -1 | 0.2 | 176.6 | 0.06 | 1.7 | 180.5 | 78 |
 | 3° | core | Rc 19 mm, 4 mm wide, offset -1 | 0 | 860.9 | 106.25 | 748.3 | 869.6 | 2 |
-| 3° | core | Rc 19 mm, 4 mm wide, offset -1 | 0.05 | 542.0 | 1.31 | 44.8 | 566.6 | 291 |
-| 3° | core | Rc 19 mm, 4 mm wide, offset -1 | 0.1 | 453.9 | 0.55 | 13.6 | 468.4 | 157 |
-| 3° | core | Rc 19 mm, 4 mm wide, offset -1 | 0.2 | 203.9 | 0.36 | 5.3 | 211.2 | 55 |
+| 3° | core | Rc 19 mm, 4 mm wide, offset -1 | 0.05 | 540.9 | 1.06 | 42.8 | 565.1 | 292 |
+| 3° | core | Rc 19 mm, 4 mm wide, offset -1 | 0.1 | 451.4 | 0.25 | 11.4 | 465.8 | 157 |
+| 3° | core | Rc 19 mm, 4 mm wide, offset -1 | 0.2 | 198.5 | 0.05 | 2.9 | 205.8 | 54 |
 | 3° | fiber end | Rc 21 mm, 4 mm wide, offset -1 | 0 | 860.9 | 7.11 | 826.2 | 869.6 | 2 |
-| 3° | fiber end | Rc 21 mm, 4 mm wide, offset -1 | 0.05 | 543.9 | 1.32 | 43.8 | 568.6 | 292 |
-| 3° | fiber end | Rc 21 mm, 4 mm wide, offset -1 | 0.1 | 458.3 | 0.31 | 13.5 | 472.9 | 158 |
-| 3° | fiber end | Rc 21 mm, 4 mm wide, offset -1 | 0.2 | 202.5 | 0.09 | 5.7 | 209.9 | 53 |
+| 3° | fiber end | Rc 21 mm, 4 mm wide, offset -1 | 0.05 | 544.6 | 1.16 | 41.4 | 569.1 | 291 |
+| 3° | fiber end | Rc 21 mm, 4 mm wide, offset -1 | 0.1 | 456.3 | 0.28 | 10.9 | 470.9 | 158 |
+| 3° | fiber end | Rc 21 mm, 4 mm wide, offset -1 | 0.2 | 198.3 | 0.09 | 2.9 | 205.5 | 53 |
 | 3° | head's walls | Rc -35 mm, 4 mm wide, offset 0.5 | 0 | 3.3 | 0.00 | 0.0 | 3.3 | 869 |
-| 3° | head's walls | Rc -35 mm, 4 mm wide, offset 0.5 | 0.05 | 430.8 | 0.29 | 17.0 | 435.6 | 380 |
-| 3° | head's walls | Rc -35 mm, 4 mm wide, offset 0.5 | 0.1 | 379.4 | 0.10 | 6.5 | 386.0 | 209 |
-| 3° | head's walls | Rc -35 mm, 4 mm wide, offset 0.5 | 0.2 | 172.5 | 0.04 | 2.0 | 176.3 | 78 |
+| 3° | head's walls | Rc -35 mm, 4 mm wide, offset 0.5 | 0.05 | 433.5 | 0.19 | 17.4 | 438.3 | 378 |
+| 3° | head's walls | Rc -35 mm, 4 mm wide, offset 0.5 | 0.1 | 380.6 | 0.11 | 6.6 | 387.0 | 207 |
+| 3° | head's walls | Rc -35 mm, 4 mm wide, offset 0.5 | 0.2 | 170.3 | 0.03 | 2.0 | 174.0 | 74 |
 | 6° | core | Rc 15 mm, 4 mm wide, offset -1.5 | 0 | 852.5 | 15.60 | 553.1 | 865.0 | 8 |
-| 6° | core | Rc 15 mm, 4 mm wide, offset -1.5 | 0.05 | 581.0 | 0.78 | 37.2 | 603.4 | 245 |
-| 6° | core | Rc 15 mm, 4 mm wide, offset -1.5 | 0.1 | 502.0 | 0.27 | 10.6 | 515.9 | 132 |
-| 6° | core | Rc 15 mm, 4 mm wide, offset -1.5 | 0.2 | 292.4 | 0.08 | 4.1 | 299.9 | 46 |
+| 6° | core | Rc 15 mm, 4 mm wide, offset -1.5 | 0.05 | 580.0 | 0.73 | 35.1 | 602.2 | 246 |
+| 6° | core | Rc 15 mm, 4 mm wide, offset -1.5 | 0.1 | 498.1 | 0.19 | 8.8 | 512.1 | 133 |
+| 6° | core | Rc 15 mm, 4 mm wide, offset -1.5 | 0.2 | 288.0 | 0.04 | 2.3 | 295.4 | 45 |
 | 6° | fiber end | Rc 15 mm, 4 mm wide, offset -1.5 | 0 | 852.2 | 15.75 | 551.7 | 864.9 | 8 |
-| 6° | fiber end | Rc 15 mm, 4 mm wide, offset -1.5 | 0.05 | 581.1 | 0.79 | 36.3 | 603.3 | 244 |
-| 6° | fiber end | Rc 15 mm, 4 mm wide, offset -1.5 | 0.1 | 500.5 | 0.27 | 10.8 | 514.4 | 132 |
-| 6° | fiber end | Rc 15 mm, 4 mm wide, offset -1.5 | 0.2 | 292.5 | 0.09 | 4.7 | 300.2 | 47 |
+| 6° | fiber end | Rc 15 mm, 4 mm wide, offset -1.5 | 0.05 | 579.9 | 0.78 | 34.5 | 602.1 | 246 |
+| 6° | fiber end | Rc 15 mm, 4 mm wide, offset -1.5 | 0.1 | 499.7 | 0.22 | 8.8 | 513.6 | 133 |
+| 6° | fiber end | Rc 15 mm, 4 mm wide, offset -1.5 | 0.2 | 288.7 | 0.05 | 2.7 | 296.2 | 46 |
 | 6° | head's walls | Rc -19 mm, 4 mm wide, offset 1 | 0 | 59.6 | 0.00 | 0.0 | 60.2 | 789 |
-| 6° | head's walls | Rc -19 mm, 4 mm wide, offset 1 | 0.05 | 449.4 | 0.23 | 10.6 | 455.9 | 325 |
-| 6° | head's walls | Rc -19 mm, 4 mm wide, offset 1 | 0.1 | 361.1 | 0.10 | 5.4 | 368.0 | 191 |
-| 6° | head's walls | Rc -19 mm, 4 mm wide, offset 1 | 0.2 | 166.8 | 0.03 | 1.7 | 170.4 | 75 |
+| 6° | head's walls | Rc -19 mm, 4 mm wide, offset 1 | 0.05 | 449.5 | 0.26 | 10.7 | 455.8 | 324 |
+| 6° | head's walls | Rc -19 mm, 4 mm wide, offset 1 | 0.1 | 362.3 | 0.14 | 5.4 | 369.3 | 187 |
+| 6° | head's walls | Rc -19 mm, 4 mm wide, offset 1 | 0.2 | 164.6 | 0.03 | 1.8 | 168.1 | 72 |
 | 10° | core | Rc -10 mm, 4 mm wide, offset 1.5 | 0 | 457.3 | 0.00 | 30.7 | 462.6 | 309 |
-| 10° | core | Rc -10 mm, 4 mm wide, offset 1.5 | 0.05 | 398.9 | 0.43 | 20.5 | 405.2 | 334 |
-| 10° | core | Rc -10 mm, 4 mm wide, offset 1.5 | 0.1 | 354.1 | 0.14 | 6.4 | 361.7 | 189 |
-| 10° | core | Rc -10 mm, 4 mm wide, offset 1.5 | 0.2 | 160.2 | 0.04 | 1.7 | 164.0 | 69 |
+| 10° | core | Rc -10 mm, 4 mm wide, offset 1.5 | 0.05 | 400.6 | 0.49 | 20.7 | 407.0 | 332 |
+| 10° | core | Rc -10 mm, 4 mm wide, offset 1.5 | 0.1 | 352.4 | 0.16 | 6.2 | 360.1 | 188 |
+| 10° | core | Rc -10 mm, 4 mm wide, offset 1.5 | 0.2 | 157.1 | 0.03 | 1.5 | 160.9 | 68 |
 | 10° | fiber end | Rc -15 mm, 4 mm wide, offset 1 | 0 | 691.3 | 0.00 | 0.0 | 711.5 | 64 |
-| 10° | fiber end | Rc -15 mm, 4 mm wide, offset 1 | 0.05 | 374.1 | 0.00 | 0.3 | 383.9 | 94 |
-| 10° | fiber end | Rc -15 mm, 4 mm wide, offset 1 | 0.1 | 253.4 | 0.03 | 2.4 | 259.7 | 104 |
-| 10° | fiber end | Rc -15 mm, 4 mm wide, offset 1 | 0.2 | 144.2 | 0.03 | 1.4 | 147.7 | 60 |
+| 10° | fiber end | Rc -15 mm, 4 mm wide, offset 1 | 0.05 | 372.1 | 0.00 | 0.3 | 381.7 | 94 |
+| 10° | fiber end | Rc -15 mm, 4 mm wide, offset 1 | 0.1 | 253.4 | 0.03 | 2.3 | 259.7 | 104 |
+| 10° | fiber end | Rc -15 mm, 4 mm wide, offset 1 | 0.2 | 141.0 | 0.03 | 1.4 | 144.3 | 59 |
 | 10° | head's walls | Rc -10 mm, 4 mm wide, offset 1.5 | 0 | 455.9 | 0.00 | 30.9 | 461.1 | 310 |
-| 10° | head's walls | Rc -10 mm, 4 mm wide, offset 1.5 | 0.05 | 397.8 | 0.46 | 20.7 | 404.0 | 334 |
-| 10° | head's walls | Rc -10 mm, 4 mm wide, offset 1.5 | 0.1 | 351.2 | 0.14 | 6.7 | 358.4 | 190 |
-| 10° | head's walls | Rc -10 mm, 4 mm wide, offset 1.5 | 0.2 | 161.6 | 0.03 | 1.9 | 165.3 | 70 |
+| 10° | head's walls | Rc -10 mm, 4 mm wide, offset 1.5 | 0.05 | 398.2 | 0.54 | 20.8 | 404.5 | 334 |
+| 10° | head's walls | Rc -10 mm, 4 mm wide, offset 1.5 | 0.1 | 351.6 | 0.16 | 6.2 | 359.1 | 189 |
+| 10° | head's walls | Rc -10 mm, 4 mm wide, offset 1.5 | 0.2 | 156.7 | 0.04 | 1.8 | 160.3 | 67 |
 | 15° | core | Rc 5 mm, 4 mm wide, offset -1 | 0 | 356.6 | 0.12 | 5.3 | 365.6 | 112 |
-| 15° | core | Rc 5 mm, 4 mm wide, offset -1 | 0.05 | 328.9 | 0.11 | 7.1 | 337.8 | 104 |
-| 15° | core | Rc 5 mm, 4 mm wide, offset -1 | 0.1 | 274.3 | 0.12 | 5.4 | 281.6 | 80 |
-| 15° | core | Rc 5 mm, 4 mm wide, offset -1 | 0.2 | 159.9 | 0.02 | 2.1 | 165.4 | 43 |
+| 15° | core | Rc 5 mm, 4 mm wide, offset -1 | 0.05 | 327.7 | 0.09 | 6.7 | 336.7 | 104 |
+| 15° | core | Rc 5 mm, 4 mm wide, offset -1 | 0.1 | 273.1 | 0.16 | 5.4 | 280.5 | 80 |
+| 15° | core | Rc 5 mm, 4 mm wide, offset -1 | 0.2 | 157.6 | 0.03 | 2.0 | 163.2 | 43 |
 | 15° | fiber end | Rc -10 mm, 4 mm wide, offset 1.5 | 0 | 508.2 | 0.00 | 0.0 | 535.4 | 47 |
-| 15° | fiber end | Rc -10 mm, 4 mm wide, offset 1.5 | 0.05 | 307.0 | 0.02 | 0.3 | 316.2 | 72 |
-| 15° | fiber end | Rc -10 mm, 4 mm wide, offset 1.5 | 0.1 | 220.2 | 0.03 | 2.3 | 225.5 | 85 |
-| 15° | fiber end | Rc -10 mm, 4 mm wide, offset 1.5 | 0.2 | 129.0 | 0.02 | 1.5 | 131.9 | 52 |
+| 15° | fiber end | Rc -10 mm, 4 mm wide, offset 1.5 | 0.05 | 305.7 | 0.03 | 0.3 | 314.9 | 72 |
+| 15° | fiber end | Rc -10 mm, 4 mm wide, offset 1.5 | 0.1 | 219.5 | 0.03 | 2.2 | 224.7 | 85 |
+| 15° | fiber end | Rc -10 mm, 4 mm wide, offset 1.5 | 0.2 | 126.2 | 0.02 | 1.4 | 129.1 | 51 |
 | 15° | head's walls | Rc -5 mm, 4 mm wide, offset 1 | 0 | 408.3 | 0.30 | 11.6 | 420.5 | 278 |
-| 15° | head's walls | Rc -5 mm, 4 mm wide, offset 1 | 0.05 | 394.9 | 0.19 | 9.2 | 406.1 | 222 |
-| 15° | head's walls | Rc -5 mm, 4 mm wide, offset 1 | 0.1 | 311.4 | 0.09 | 4.8 | 319.4 | 143 |
-| 15° | head's walls | Rc -5 mm, 4 mm wide, offset 1 | 0.2 | 155.5 | 0.03 | 1.8 | 159.2 | 63 |
+| 15° | head's walls | Rc -5 mm, 4 mm wide, offset 1 | 0.05 | 394.1 | 0.19 | 9.0 | 405.3 | 222 |
+| 15° | head's walls | Rc -5 mm, 4 mm wide, offset 1 | 0.1 | 309.7 | 0.12 | 5.1 | 317.7 | 143 |
+| 15° | head's walls | Rc -5 mm, 4 mm wide, offset 1 | 0.2 | 150.9 | 0.05 | 1.7 | 154.5 | 61 |
 
-421 s
+524 s

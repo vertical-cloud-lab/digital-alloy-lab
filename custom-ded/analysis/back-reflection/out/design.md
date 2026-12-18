@@ -5,20 +5,20 @@
 | Case | Tilt | Fiber end | Core | Cladding | Head walls | Nozzle (absorbed) | Tap | Window | Window ΔT, forward only → with the return (K) |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---|
 | cold plate: polished Cu | 0° | 915.4 | 3.49 | 157.8 | 18.0 | 0.0 | 924.6 | 950.6 | 442 → 794 |
-| cold plate: grit-blasted Cu | 0° | 59.0 | 0.04 | 1.2 | 26.2 | 30.4 | 60.4 | 84.4 | 442 → 464 |
-| cold plate: grit-blasted 316 pad | 0° | 23.0 | 0.00 | 0.5 | 11.2 | 11.2 | 23.6 | 32.4 | 442 → 450 |
+| cold plate: grit-blasted Cu | 0° | 51.1 | 0.01 | 0.5 | 25.0 | 29.0 | 52.4 | 75.0 | 442 → 461 |
+| cold plate: grit-blasted 316 pad | 0° | 20.2 | 0.00 | 0.2 | 10.6 | 10.7 | 20.7 | 29.0 | 442 → 449 |
 | cold plate: polished Cu | 3° | 121.2 | 0.03 | 1.2 | 789.0 | 29.4 | 122.4 | 915.8 | 442 → 619 |
-| cold plate: grit-blasted Cu | 3° | 54.5 | 0.02 | 0.5 | 29.6 | 30.5 | 55.9 | 82.8 | 442 → 462 |
-| cold plate: grit-blasted 316 pad | 3° | 21.1 | 0.01 | 0.2 | 12.5 | 11.0 | 21.7 | 31.7 | 442 → 450 |
+| cold plate: grit-blasted Cu | 3° | 51.1 | 0.01 | 0.5 | 24.5 | 28.8 | 52.5 | 74.4 | 442 → 461 |
+| cold plate: grit-blasted 316 pad | 3° | 19.9 | 0.01 | 0.2 | 10.5 | 10.5 | 20.3 | 28.4 | 442 → 449 |
 | cold plate: polished Cu | 6° | 649.3 | 0.00 | 0.0 | 4.1 | 95.0 | 655.9 | 664.9 | 442 → 680 |
-| cold plate: grit-blasted Cu | 6° | 56.0 | 0.02 | 0.5 | 24.7 | 29.5 | 57.3 | 79.6 | 442 → 462 |
-| cold plate: grit-blasted 316 pad | 6° | 21.5 | 0.01 | 0.2 | 10.3 | 10.9 | 22.1 | 30.2 | 442 → 449 |
+| cold plate: grit-blasted Cu | 6° | 50.2 | 0.01 | 0.5 | 23.5 | 27.8 | 51.4 | 72.6 | 442 → 460 |
+| cold plate: grit-blasted 316 pad | 6° | 19.3 | 0.00 | 0.2 | 10.0 | 10.2 | 19.8 | 27.5 | 442 → 449 |
 | cold plate: polished Cu | 10° | 0.0 | 0.00 | 0.0 | 12.7 | 94.8 | 0.0 | 10.4 | 442 → 444 |
-| cold plate: grit-blasted Cu | 10° | 48.1 | 0.02 | 0.5 | 23.0 | 27.3 | 49.4 | 69.8 | 442 → 460 |
-| cold plate: grit-blasted 316 pad | 10° | 18.8 | 0.00 | 0.2 | 9.5 | 10.0 | 19.2 | 26.5 | 442 → 448 |
+| cold plate: grit-blasted Cu | 10° | 45.7 | 0.02 | 0.5 | 21.7 | 25.6 | 46.9 | 66.1 | 442 → 459 |
+| cold plate: grit-blasted 316 pad | 10° | 18.0 | 0.01 | 0.2 | 9.2 | 9.5 | 18.4 | 25.4 | 442 → 448 |
 | cold plate: polished Cu | 15° | 0.0 | 0.00 | 0.0 | 2.4 | 17.7 | 0.0 | 0.0 | 442 → 442 |
-| cold plate: grit-blasted Cu | 15° | 41.1 | 0.00 | 0.3 | 19.7 | 22.5 | 42.2 | 59.3 | 442 → 457 |
-| cold plate: grit-blasted 316 pad | 15° | 15.7 | 0.00 | 0.1 | 8.9 | 8.4 | 16.1 | 22.6 | 442 → 447 |
+| cold plate: grit-blasted Cu | 15° | 40.2 | 0.00 | 0.4 | 19.3 | 22.0 | 41.2 | 57.9 | 442 → 456 |
+| cold plate: grit-blasted 316 pad | 15° | 15.3 | 0.00 | 0.2 | 8.7 | 8.2 | 15.7 | 22.0 | 442 → 447 |
 | smooth cap worst for the core, Cu (Rc 19 mm, 2.5 mm wide, offset 0) | 0° | 860.9 | 114.22 | 739.9 | 2.4 | 0.0 | 869.6 | 879.2 | 364 → 681 |
 | smooth cap worst for the fiber end, Cu (Rc 150 mm, 2.5 mm wide, offset -1) | 0° | 885.6 | 1.50 | 52.6 | 2.4 | 0.0 | 894.5 | 904.4 | 364 → 760 |
 | smooth cap worst for the fiber end, NAB (Rc 150 mm, 2.5 mm wide, offset -1) | 0° | 865.5 | 1.55 | 51.4 | 2.4 | 0.0 | 874.2 | 883.9 | 364 → 750 |
@@ -48,16 +48,16 @@
 | bead, beam pointing along the travel (push): plate, low | 0° | 120.7 | 0.52 | 6.9 | 28.5 | 84.7 | 122.6 | 149.6 | 364 → 402 |
 | bead, head leaning across the track: plate, low | 0° | 119.1 | 0.54 | 7.1 | 27.9 | 84.8 | 121.0 | 147.4 | 364 → 401 |
 | bead, beam pointing back at the bead (drag): plate, low | 3° | 555.6 | 0.04 | 1.6 | 45.4 | 85.0 | 562.6 | 610.8 | 442 → 657 |
-| bead, beam pointing along the travel (push): plate, tall | 3° | 23.1 | 0.00 | 0.0 | 26.0 | 5.8 | 23.5 | 47.4 | 442 → 452 |
-| bead, head leaning across the track: plate, low | 3° | 112.8 | 0.00 | 0.0 | 9.2 | 87.5 | 113.9 | 122.1 | 364 → 397 |
+| bead, beam pointing along the travel (push): plate, tall | 3° | 27.9 | 0.00 | 0.1 | 21.6 | 5.8 | 28.3 | 47.8 | 442 → 452 |
+| bead, head leaning across the track: plate, low | 3° | 188.5 | 0.00 | 0.0 | 67.4 | 83.9 | 195.5 | 258.1 | 364 → 428 |
 | bead, beam pointing back at the bead (drag): plate, low | 6° | 585.4 | 1.54 | 49.6 | 171.7 | 52.0 | 601.3 | 768.3 | 364 → 546 |
-| bead, beam pointing along the travel (push): plate, tall | 6° | 15.2 | 0.00 | 0.0 | 4.5 | 7.1 | 15.5 | 17.8 | 442 → 446 |
-| bead, head leaning across the track: pad, low | 6° | 97.1 | 0.00 | 0.0 | 12.1 | 84.7 | 104.6 | 108.8 | 364 → 400 |
+| bead, beam pointing along the travel (push): pad, low | 6° | 16.2 | 0.00 | 0.0 | 8.7 | 33.2 | 17.1 | 23.1 | 442 → 448 |
+| bead, head leaning across the track: plate, low | 6° | 332.1 | 0.00 | 0.0 | 23.2 | 85.8 | 341.5 | 360.0 | 364 → 476 |
 | bead, beam pointing back at the bead (drag): plate, low | 10° | 546.6 | 0.19 | 12.3 | 201.8 | 44.6 | 568.8 | 759.1 | 364 → 550 |
-| bead, beam pointing along the travel (push): plate, low | 10° | 0.0 | 0.00 | 0.0 | 3.1 | 3.0 | 0.0 | 0.6 | 442 → 442 |
-| bead, head leaning across the track: pad, low | 10° | 128.0 | 0.00 | 0.0 | 54.5 | 85.6 | 141.6 | 183.4 | 364 → 412 |
+| bead, beam pointing along the travel (push): pad, tall | 10° | 0.5 | 0.00 | 0.0 | 9.0 | 5.8 | 0.9 | 7.1 | 442 → 444 |
+| bead, head leaning across the track: wall, low | 10° | 214.1 | 0.02 | 3.0 | 39.6 | 51.5 | 219.2 | 256.4 | 364 → 432 |
 | bead, beam pointing back at the bead (drag): plate, low | 15° | 422.2 | 0.00 | 0.0 | 16.7 | 83.4 | 431.9 | 445.6 | 442 → 615 |
-| bead, beam pointing along the travel (push): plate, low | 15° | 0.0 | 0.00 | 0.0 | 2.4 | 0.3 | 0.0 | 0.0 | 442 → 442 |
+| bead, beam pointing along the travel (push): plate, low | 15° | 0.0 | 0.00 | 0.0 | 2.4 | 0.6 | 0.0 | 0.0 | 442 → 442 |
 | bead, head leaning across the track: pad, low | 15° | 195.7 | 0.26 | 11.4 | 61.5 | 34.5 | 201.9 | 259.5 | 364 → 430 |
-| powder, 2 layers of Cu on polished Cu | 0° | 136.9 | 1.40 | 17.5 | 17.3 | 17.5 | 139.0 | 154.8 | 442 → 492 |
-| powder, 2 layers of Cu on polished Cu | 10° | 30.7 | 0.00 | 0.3 | 18.5 | 22.5 | 31.6 | 47.8 | 442 → 454 |
+| powder, 2 layers of Cu on polished Cu | 0° | 137.1 | 1.40 | 17.5 | 17.4 | 17.6 | 139.2 | 155.1 | 442 → 492 |
+| powder, 2 layers of Cu on polished Cu | 10° | 30.8 | 0.00 | 0.3 | 18.6 | 22.7 | 31.8 | 48.1 | 442 → 454 |

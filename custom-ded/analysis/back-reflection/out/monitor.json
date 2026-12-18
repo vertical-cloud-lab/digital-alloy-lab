@@ -24,9 +24,9 @@
   {
    "k": 0.03,
    "missed": 0,
-   "nuisance_push10": 4,
+   "nuisance_push10": 5,
    "nuisance_level": 26,
-   "nuisance_pad": 5
+   "nuisance_pad": 3
   },
   {
    "k": 0.05,
@@ -72,38 +72,45 @@
   }
  ],
  "normal_tap_max_W": {
-  "with_level_head": 147.0,
-  "rasters_and_pad": 44.9
+  "with_level_head": 146.0,
+  "rasters_and_pad": 44.4
  },
- "hazard_tap_min_W": 262.0,
+ "hazard_tap_min_W": 265.9,
  "trip_fraction": 0.1,
  "trip_margin_at_design": {
-  "below": 2.23,
-  "above": 2.62
+  "below": 2.25,
+  "above": 2.66,
+  "above_bound": 2.55
  },
- "trip_fraction_with_level_head": 0.196,
- "trip_fraction_rasters_only": 0.108,
+ "trip_fraction_with_level_head": 0.197,
+ "trip_fraction_rasters_only": 0.109,
  "margin_each_side": {
-  "with_level_head": 1.34,
-  "rasters_only": 2.42
+  "with_level_head": 1.35,
+  "rasters_only": 2.45
  },
  "deposition_push_tap_max_W": {
-  "tilt10": 44.89,
-  "tilt10_15": 44.89,
-  "tilt6_not_a_working_tilt": 68.21
+  "tilt10": 44.4,
+  "tilt10_15": 44.4,
+  "tilt6_not_a_working_tilt": 67.86
  },
  "ripple_push10_tap_max_W": {
   "0": 9.14,
-  "0.05": 12.17,
-  "0.1": 20.1,
-  "0.2": 44.89
+  "0.05": 12.95,
+  "0.1": 20.19,
+  "0.2": 44.4
  },
- "cases_over_limits": 193,
+ "cases_over_limits": 247,
  "cases_over_limits_missed": [],
  "nuisance_trips_push10": 0,
  "tap_over_fiber_end_min": 1.018,
  "tap_over_fiber_end_max": 1.562,
- "tap_over_fiber_end_cases": 1020,
+ "tap_over_fiber_end_cases": 1243,
+ "tap_over_fiber_end_all": {
+  "min": 1.018,
+  "max": 1.562,
+  "cases": 1335
+ },
+ "fiber_end_hazard_tap_bound_W": 254.6,
  "bead_table": [
   {
    "tilt": 0,
@@ -182,7 +189,7 @@
    "sector": "across",
    "n": 108,
    "tap_max": 232.1,
-   "fiber_end_max": 213.4,
+   "fiber_end_max": 212.1,
    "core_max": 0.06,
    "trips": 12
   },
@@ -236,19 +243,19 @@
   {
    "case": "cold plate: grit-blasted Cu",
    "tilt": 0,
-   "tap": 68.3,
-   "fiber_end": 59.0,
-   "core": 0.04,
-   "volts": 0.203,
+   "tap": 60.2,
+   "fiber_end": 51.1,
+   "core": 0.01,
+   "volts": 0.179,
    "trips": false
   },
   {
    "case": "cold plate: grit-blasted 316 pad",
    "tilt": 0,
-   "tap": 31.4,
-   "fiber_end": 23.0,
+   "tap": 28.5,
+   "fiber_end": 20.2,
    "core": 0.0,
-   "volts": 0.093,
+   "volts": 0.085,
    "trips": false
   },
   {
@@ -263,19 +270,19 @@
   {
    "case": "cold plate: grit-blasted Cu",
    "tilt": 3,
-   "tap": 63.7,
-   "fiber_end": 54.5,
-   "core": 0.02,
-   "volts": 0.189,
+   "tap": 60.3,
+   "fiber_end": 51.1,
+   "core": 0.01,
+   "volts": 0.179,
    "trips": false
   },
   {
    "case": "cold plate: grit-blasted 316 pad",
    "tilt": 3,
-   "tap": 29.5,
-   "fiber_end": 21.1,
+   "tap": 28.2,
+   "fiber_end": 19.9,
    "core": 0.01,
-   "volts": 0.088,
+   "volts": 0.084,
    "trips": false
   },
   {
@@ -290,19 +297,19 @@
   {
    "case": "cold plate: grit-blasted Cu",
    "tilt": 6,
-   "tap": 65.1,
-   "fiber_end": 56.0,
-   "core": 0.02,
-   "volts": 0.193,
+   "tap": 59.3,
+   "fiber_end": 50.2,
+   "core": 0.01,
+   "volts": 0.176,
    "trips": false
   },
   {
    "case": "cold plate: grit-blasted 316 pad",
    "tilt": 6,
-   "tap": 29.9,
-   "fiber_end": 21.5,
-   "core": 0.01,
-   "volts": 0.089,
+   "tap": 27.6,
+   "fiber_end": 19.3,
+   "core": 0.0,
+   "volts": 0.082,
    "trips": false
   },
   {
@@ -317,19 +324,19 @@
   {
    "case": "cold plate: grit-blasted Cu",
    "tilt": 10,
-   "tap": 57.2,
-   "fiber_end": 48.1,
+   "tap": 54.7,
+   "fiber_end": 45.7,
    "core": 0.02,
-   "volts": 0.17,
+   "volts": 0.163,
    "trips": false
   },
   {
    "case": "cold plate: grit-blasted 316 pad",
    "tilt": 10,
-   "tap": 27.1,
-   "fiber_end": 18.8,
-   "core": 0.0,
-   "volts": 0.08,
+   "tap": 26.3,
+   "fiber_end": 18.0,
+   "core": 0.01,
+   "volts": 0.078,
    "trips": false
   },
   {
@@ -344,19 +351,19 @@
   {
    "case": "cold plate: grit-blasted Cu",
    "tilt": 15,
-   "tap": 50.0,
-   "fiber_end": 41.1,
+   "tap": 49.0,
+   "fiber_end": 40.2,
    "core": 0.0,
-   "volts": 0.149,
+   "volts": 0.146,
    "trips": false
   },
   {
    "case": "cold plate: grit-blasted 316 pad",
    "tilt": 15,
-   "tap": 24.0,
-   "fiber_end": 15.7,
+   "tap": 23.6,
+   "fiber_end": 15.3,
    "core": 0.0,
-   "volts": 0.071,
+   "volts": 0.07,
    "trips": false
   },
   {
@@ -623,19 +630,19 @@
   {
    "case": "bead, beam pointing along the travel (push): plate, tall",
    "tilt": 3,
-   "tap": 31.3,
-   "fiber_end": 23.1,
+   "tap": 36.1,
+   "fiber_end": 27.9,
    "core": 0.0,
-   "volts": 0.093,
+   "volts": 0.107,
    "trips": false
   },
   {
    "case": "bead, head leaning across the track: plate, low",
    "tilt": 3,
-   "tap": 121.8,
-   "fiber_end": 112.8,
+   "tap": 203.4,
+   "fiber_end": 188.5,
    "core": 0.0,
-   "volts": 0.362,
+   "volts": 0.604,
    "trips": true
   },
   {
@@ -648,21 +655,21 @@
    "trips": true
   },
   {
-   "case": "bead, beam pointing along the travel (push): plate, tall",
+   "case": "bead, beam pointing along the travel (push): pad, low",
    "tilt": 6,
-   "tap": 23.3,
-   "fiber_end": 15.2,
+   "tap": 25.0,
+   "fiber_end": 16.2,
    "core": 0.0,
-   "volts": 0.069,
+   "volts": 0.074,
    "trips": false
   },
   {
-   "case": "bead, head leaning across the track: pad, low",
+   "case": "bead, head leaning across the track: plate, low",
    "tilt": 6,
-   "tap": 112.4,
-   "fiber_end": 97.1,
+   "tap": 349.3,
+   "fiber_end": 332.1,
    "core": 0.0,
-   "volts": 0.334,
+   "volts": 1.037,
    "trips": true
   },
   {
@@ -675,21 +682,21 @@
    "trips": true
   },
   {
-   "case": "bead, beam pointing along the travel (push): plate, low",
+   "case": "bead, beam pointing along the travel (push): pad, tall",
    "tilt": 10,
-   "tap": 7.8,
-   "fiber_end": 0.0,
+   "tap": 8.8,
+   "fiber_end": 0.5,
    "core": 0.0,
-   "volts": 0.023,
+   "volts": 0.026,
    "trips": false
   },
   {
-   "case": "bead, head leaning across the track: pad, low",
+   "case": "bead, head leaning across the track: wall, low",
    "tilt": 10,
-   "tap": 149.4,
-   "fiber_end": 128.0,
-   "core": 0.0,
-   "volts": 0.444,
+   "tap": 227.1,
+   "fiber_end": 214.1,
+   "core": 0.02,
+   "volts": 0.674,
    "trips": true
   },
   {
@@ -722,19 +729,19 @@
   {
    "case": "powder, 2 layers of Cu on polished Cu",
    "tilt": 0,
-   "tap": 146.9,
-   "fiber_end": 136.9,
+   "tap": 147.1,
+   "fiber_end": 137.1,
    "core": 1.4,
-   "volts": 0.436,
+   "volts": 0.437,
    "trips": true
   },
   {
    "case": "powder, 2 layers of Cu on polished Cu",
    "tilt": 10,
-   "tap": 39.5,
-   "fiber_end": 30.7,
+   "tap": 39.6,
+   "fiber_end": 30.8,
    "core": 0.0,
-   "volts": 0.117,
+   "volts": 0.118,
    "trips": false
   }
  ],
@@ -797,16 +804,58 @@
    ]
   ]
  },
+ "two_level": {
+  "fast_fraction": 0.5,
+  "slow_fraction": 0.1,
+  "tau_slow_s": 0.05,
+  "core_hazards": 6,
+  "core_hazard_tap_min_W": 852.1,
+  "core_hazards_missed_by_fast": 0,
+  "hazards_left_to_the_filtered_level": 146,
+  "normal_tap_max_W": 44.4,
+  "fast_margin_above_normal": 11.26,
+  "fast_margin_below_core_hazards": 1.7,
+  "slow_trip_time_ms_smallest_hazard": 23.6,
+  "slow_trip_worst_energy_J": {
+   "case": "pad",
+   "tilt": 15,
+   "fiber_end_W": 260.5,
+   "J": 6.0,
+   "core_J": 0.0
+  },
+  "sloshing": {
+   "0.05": {
+    "worst_share_over_10pct_unfiltered": 0.0,
+    "worst_mean_tap_W": 8.21,
+    "worst_share_over_fast": 0.0
+   },
+   "0.1": {
+    "worst_share_over_10pct_unfiltered": 0.00556,
+    "worst_mean_tap_W": 9.09,
+    "worst_share_over_fast": 0.00027
+   },
+   "0.2": {
+    "worst_share_over_10pct_unfiltered": 0.09099,
+    "worst_mean_tap_W": 24.97,
+    "worst_share_over_fast": 0.01002
+   }
+  },
+  "short_waves_runs_over_10pct": {
+   "0.05": "0 of 324",
+   "0.1": "0 of 324",
+   "0.2": "1 of 324"
+  }
+ },
  "energy_before_trip_J": {
   "fiber_end_fast": 0.135,
-  "core_fast": 0.0005,
+  "core_fast": 0.0166,
   "fiber_end_backup": 10.24,
-  "core_backup": 0.041
+  "core_backup": 1.256
  },
  "volts": {
   "floor": 0.0233,
   "trip": 0.297,
   "full": 2.97,
-  "push10_max": 0.1333
+  "push10_max": 0.1319
  }
 }

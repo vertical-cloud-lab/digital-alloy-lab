@@ -5,20 +5,20 @@
 | Case | Tilt | Fiber end | Core | Cladding | Head walls | Nozzle (absorbed) | Tap | Window | Window ΔT, forward only → with the return (K) |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---|
 | cold plate: polished Cu | 0° | 932.5 | 3.68 | 163.1 | 0.0 | 0.1 | 941.9 | 952.3 | 93 → 171 |
-| cold plate: grit-blasted Cu | 0° | 21.5 | 0.02 | 1.3 | 79.1 | 37.2 | 21.8 | 23.6 | 93 → 94 |
-| cold plate: grit-blasted 316 pad | 0° | 8.1 | 0.01 | 0.5 | 30.0 | 12.9 | 8.2 | 8.9 | 93 → 93 |
+| cold plate: grit-blasted Cu | 0° | 15.9 | 0.01 | 0.5 | 73.4 | 35.5 | 16.2 | 17.8 | 93 → 94 |
+| cold plate: grit-blasted 316 pad | 0° | 6.2 | 0.01 | 0.2 | 28.3 | 12.2 | 6.3 | 6.9 | 93 → 93 |
 | cold plate: polished Cu | 3° | 467.3 | 0.03 | 1.2 | 471.3 | 0.7 | 472.0 | 551.7 | 93 → 113 |
-| cold plate: grit-blasted Cu | 3° | 18.6 | 0.03 | 0.5 | 81.2 | 36.6 | 18.9 | 20.8 | 93 → 94 |
-| cold plate: grit-blasted 316 pad | 3° | 7.3 | 0.00 | 0.2 | 30.7 | 12.7 | 7.4 | 8.2 | 93 → 93 |
+| cold plate: grit-blasted Cu | 3° | 15.5 | 0.03 | 0.5 | 74.5 | 35.0 | 15.8 | 17.2 | 93 → 94 |
+| cold plate: grit-blasted 316 pad | 3° | 5.9 | 0.00 | 0.2 | 28.2 | 12.2 | 6.0 | 6.6 | 93 → 93 |
 | cold plate: polished Cu | 6° | 0.0 | 0.00 | 0.0 | 821.6 | 25.7 | 0.0 | 0.0 | 93 → 93 |
-| cold plate: grit-blasted Cu | 6° | 15.6 | 0.01 | 0.5 | 80.0 | 35.4 | 15.9 | 17.7 | 93 → 94 |
-| cold plate: grit-blasted 316 pad | 6° | 6.1 | 0.00 | 0.2 | 30.4 | 12.4 | 6.2 | 6.8 | 93 → 93 |
+| cold plate: grit-blasted Cu | 6° | 15.0 | 0.02 | 0.6 | 71.9 | 33.9 | 15.3 | 16.8 | 93 → 94 |
+| cold plate: grit-blasted 316 pad | 6° | 5.7 | 0.00 | 0.2 | 27.4 | 11.9 | 5.8 | 6.4 | 93 → 93 |
 | cold plate: polished Cu | 10° | 0.0 | 0.00 | 0.0 | 22.0 | 95.3 | 0.0 | 0.0 | 93 → 93 |
-| cold plate: grit-blasted Cu | 10° | 14.4 | 0.01 | 0.3 | 68.9 | 32.9 | 14.6 | 16.2 | 93 → 94 |
-| cold plate: grit-blasted 316 pad | 10° | 5.6 | 0.00 | 0.2 | 26.5 | 11.4 | 5.6 | 6.2 | 93 → 93 |
+| cold plate: grit-blasted Cu | 10° | 14.0 | 0.01 | 0.4 | 65.5 | 31.1 | 14.2 | 15.7 | 93 → 94 |
+| cold plate: grit-blasted 316 pad | 10° | 5.4 | 0.00 | 0.2 | 25.4 | 10.9 | 5.4 | 6.0 | 93 → 93 |
 | cold plate: polished Cu | 15° | 0.0 | 0.00 | 0.0 | 0.0 | 91.8 | 0.0 | 0.0 | 93 → 93 |
-| cold plate: grit-blasted Cu | 15° | 12.5 | 0.02 | 0.4 | 57.9 | 27.4 | 12.7 | 13.9 | 93 → 94 |
-| cold plate: grit-blasted 316 pad | 15° | 4.6 | 0.00 | 0.2 | 22.4 | 9.7 | 4.7 | 5.1 | 93 → 93 |
+| cold plate: grit-blasted Cu | 15° | 12.2 | 0.02 | 0.4 | 56.3 | 26.4 | 12.4 | 13.6 | 93 → 94 |
+| cold plate: grit-blasted 316 pad | 15° | 4.6 | 0.00 | 0.1 | 21.6 | 9.4 | 4.7 | 5.1 | 93 → 93 |
 | smooth cap worst for the core, Cu (Rc 19 mm, 2.5 mm wide, offset 0) | 0° | 862.9 | 118.85 | 736.4 | 0.0 | 0.0 | 871.6 | 881.2 | 80 → 149 |
 | smooth cap worst for the fiber end, Cu (Rc -150 mm, 2.5 mm wide, offset 1) | 0° | 887.7 | 0.84 | 42.1 | 0.0 | 0.0 | 896.6 | 906.6 | 80 → 162 |
 | smooth cap worst for the fiber end, NAB (Rc -150 mm, 2.5 mm wide, offset 1) | 0° | 867.4 | 0.81 | 41.3 | 0.0 | 0.0 | 876.2 | 885.9 | 80 → 160 |
@@ -48,16 +48,16 @@
 | bead, beam pointing along the travel (push): plate, tall | 0° | 49.4 | 0.00 | 0.0 | 6.2 | 3.5 | 49.9 | 50.6 | 93 → 96 |
 | bead, head leaning across the track: plate, tall | 0° | 49.4 | 0.00 | 0.0 | 6.1 | 3.6 | 49.9 | 50.7 | 93 → 96 |
 | bead, beam pointing back at the bead (drag): plate, low | 3° | 141.2 | 0.59 | 35.7 | 577.1 | 49.9 | 142.6 | 149.9 | 80 → 87 |
-| bead, beam pointing along the travel (push): plate, tall | 3° | 9.8 | 0.00 | 0.0 | 39.9 | 3.4 | 9.9 | 11.6 | 93 → 94 |
-| bead, head leaning across the track: pad, tall | 3° | 24.3 | 0.02 | 1.3 | 19.2 | 4.9 | 24.6 | 26.4 | 93 → 94 |
+| bead, beam pointing along the travel (push): pad, tall | 3° | 12.6 | 0.00 | 0.1 | 26.8 | 4.2 | 12.7 | 13.7 | 93 → 94 |
+| bead, head leaning across the track: pad, tall | 3° | 31.9 | 0.02 | 1.2 | 13.1 | 5.4 | 32.2 | 33.2 | 93 → 94 |
 | bead, beam pointing back at the bead (drag): plate, low | 6° | 314.2 | 2.78 | 94.9 | 513.6 | 9.1 | 317.4 | 333.9 | 80 → 95 |
-| bead, beam pointing along the travel (push): plate, low | 6° | 0.0 | 0.00 | 0.0 | 5.6 | 86.8 | 0.0 | 0.0 | 93 → 93 |
-| bead, head leaning across the track: pad, low | 6° | 17.7 | 0.02 | 0.5 | 112.8 | 99.6 | 17.9 | 19.2 | 93 → 94 |
+| bead, beam pointing along the travel (push): plate, low | 6° | 0.0 | 0.00 | 0.0 | 5.9 | 85.9 | 0.0 | 0.1 | 93 → 93 |
+| bead, head leaning across the track: wall, low | 6° | 25.2 | 0.10 | 3.3 | 209.5 | 54.1 | 25.5 | 27.2 | 80 → 82 |
 | bead, beam pointing back at the bead (drag): plate, low | 10° | 509.7 | 0.00 | 67.5 | 259.3 | 11.8 | 514.9 | 535.5 | 93 → 119 |
-| bead, beam pointing along the travel (push): pad, low | 10° | 0.0 | 0.00 | 0.0 | 1.6 | 10.2 | 0.0 | 0.0 | 93 → 93 |
-| bead, head leaning across the track: pad, low | 10° | 42.3 | 0.11 | 3.7 | 171.0 | 87.0 | 42.7 | 45.8 | 80 → 82 |
+| bead, beam pointing along the travel (push): pad, low | 10° | 0.0 | 0.00 | 0.0 | 2.6 | 8.0 | 0.0 | 0.0 | 93 → 93 |
+| bead, head leaning across the track: wall, low | 10° | 44.0 | 0.11 | 5.7 | 254.6 | 37.6 | 44.4 | 47.8 | 80 → 82 |
 | bead, beam pointing back at the bead (drag): plate, nominal | 15° | 90.3 | 0.67 | 13.9 | 356.0 | 43.5 | 91.2 | 97.4 | 80 → 84 |
-| bead, beam pointing along the travel (push): plate, low | 15° | 0.0 | 0.00 | 0.0 | 0.0 | 0.9 | 0.0 | 0.0 | 93 → 93 |
+| bead, beam pointing along the travel (push): plate, low | 15° | 0.1 | 0.00 | 0.0 | 0.0 | 1.6 | 0.1 | 0.1 | 93 → 93 |
 | bead, head leaning across the track: pad, low | 15° | 141.3 | 0.41 | 18.5 | 133.7 | 42.5 | 142.7 | 148.7 | 80 → 87 |
-| powder, 2 layers of Cu on polished Cu | 0° | 118.2 | 1.49 | 18.2 | 43.6 | 21.3 | 119.5 | 121.5 | 93 → 102 |
-| powder, 2 layers of Cu on polished Cu | 10° | 9.6 | 0.01 | 0.3 | 50.0 | 26.5 | 9.9 | 11.1 | 93 → 94 |
+| powder, 2 layers of Cu on polished Cu | 0° | 118.3 | 1.49 | 18.2 | 43.9 | 21.5 | 119.6 | 121.5 | 93 → 102 |
+| powder, 2 layers of Cu on polished Cu | 10° | 9.7 | 0.01 | 0.3 | 50.3 | 26.7 | 10.0 | 11.1 | 93 → 94 |
