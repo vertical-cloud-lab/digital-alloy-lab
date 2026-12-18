@@ -635,9 +635,9 @@ targets:
     - https://satnews.com/2024/05/07/rocket-lab-completes-archimedes-engine-build-initiates-engine-test-campaign/
     confidence: verified
     notes: >-
-      Rutherford burns LOX/kerosene, not LOX/H2 or LOX/CH4, so it is not named in this part's family; Archimedes
-      (LOX/CH4) is, but the May 2024 release does not say whether its injector is printed. Beck's quote is from 2019
-      and is about printing injectors, which fits the part.
+      Rutherford burns LOX/kerosene, not LOX/H2 or LOX/CH4, though issue 568 names the Rutherford class in this part's
+      market family; Archimedes (LOX/CH4) matches the family's propellants, but the May 2024 release does not say
+      whether its injector is printed. Beck's quote is from 2019 and is about printing injectors, which fits the part.
   - part_id: P1-injector
     target: Blue Origin
     unit_or_program: >-
@@ -813,9 +813,9 @@ targets:
     target_type: launch-propulsion
     relation_to_part: >-
       makes: its Miranda and Reaver engines include 3D-printed injector heads and combustion chambers, and its teams
-      print engine parts, valves and small thrusters (Oct 2025). Alpha flies four Reaver engines and one Lightning,
-      and Eclipse will fly seven Miranda engines on its first stage; all burn LOX and RP-1 in a tap-off cycle, like
-      the Rutherford class in this part's family.
+      print engine parts, valves and small thrusters (Oct 2025). Alpha flies four Reaver engines and one Lightning, and
+      Eclipse will fly seven Miranda engines on its first stage; all burn LOX and RP-1 in a tap-off cycle (the
+      Rutherford class in this part's family also burns LOX and RP-1, but is pump-fed by electric motors).
     role_to_approach: Combustion devices lead for Reaver and Miranda, or additive manufacturing lead, Briggs
     email_hook: >-
       Firefly prints the injector heads of its Reaver and Miranda engines, so you know which of these features matter.
@@ -1372,11 +1372,10 @@ targets:
     region: national
     target_type: in-space-propulsion
     relation_to_part: >-
-      makes: has revived its heritage rolling metal diaphragm tank, a propellant tank and expulsion device, by
-      printing it from titanium powder by laser powder-bed fusion with the diaphragm built into the tank shell, so it
-      needs no weld; two sizes have been built and tested, the larger nearly 10 in across and over a gallon, at up to
-      375 psi, for ESPA-class and smaller spacecraft (company page, read 18 Dec 2026). Its patent on a printed
-      one-piece diaphragm tank was granted in 2021.
+      makes: has revived its heritage rolling metal diaphragm tank, a propellant tank and expulsion device, by printing
+      it from titanium powder with the diaphragm built into the tank shell, so it needs no weld; two sizes have been
+      built and tested, the larger nearly 10 in across and over a gallon, at up to 375 psi, for ESPA-class and smaller
+      spacecraft (company page, read 18 Dec 2026). Its patent on a printed one-piece diaphragm tank was granted in 2021.
     role_to_approach: >-
       Product line manager for propellant tanks and diaphragms, or additive manufacturing engineering lead, Space and
       Defense Group
@@ -1450,12 +1449,13 @@ targets:
       https://www.l3harris.com/newsroom/press-release/2023/05/aerojet-rocketdyne-delivers-propulsion-artemis-iii-mission
     - https://www.rocketdyne.com/about
     notes: >-
-      The capability page (read 18 Dec 2026) calls ARDE a wholly owned subsidiary of Aerojet Rocketdyne of DE, which
-      L3Harris acquired with Aerojet Rocketdyne in 2023; Rocketdyne, the space propulsion business AE Industrial
-      bought in Aug 2026 (a P1 row), lists five locations on its website (read 18 Dec 2026), none in New Jersey, so
-      ARDE appears to have stayed with L3Harris. The page lists a ring-stabilized rolling metal diaphragm PMD among
-      its products and names no printed tank. The Carlstadt site is from L3Harris's May 2023 release. Thread 1 names
-      L3Harris (ARDE) among the makers of today's titanium tanks with welded-in PMDs.
+      L3Harris's May 2023 release calls ARDE (spelled ARDÉ there) Aerojet Rocketdyne's subsidiary in Carlstadt, NJ,
+      which made Orion's life-support and flotation tanks; L3Harris acquired Aerojet Rocketdyne in 2023, and ARDE's
+      capability page is still on L3Harris's site (read twice on 18 Dec 2026). Rocketdyne, the space propulsion business
+      AE Industrial bought in Aug 2026 (a P1 row), lists five locations on its website (read 18 Dec 2026), none in New
+      Jersey, so ARDE appears to have stayed with L3Harris. The page lists a ring-stabilized rolling metal diaphragm PMD
+      among its products and names no printed tank. Thread 1 names L3Harris (ARDE) among the makers of today's titanium
+      tanks with welded-in PMDs.
   - part_id: P2-tank
     target: MDA Space USA (formerly Blue Canyon Technologies)
     short_name: MDA Space USA (Blue Canyon)
@@ -3390,9 +3390,11 @@ targets:
     target_type: rf-component-maker
     relation_to_part: >-
       makes: qualified its first complex printed spaceflight part, a one-piece omnidirectional antenna for telemetry,
-      tracking and command, printed in a 6061-based aluminum alloy shown to print with repeatable RF properties; it
-      was integrated on GPS III SV10, and the process and design are to be used on all future GPS IIIF satellites (Feb
-      2023). It builds GPS IIIF in Denver, under contract through SV24 (Dec 2026).
+      tracking and command, printed in a 6061-based aluminum alloy shown to print with repeatable RF properties; it was
+      integrated on GPS III SV10, and the process and design are to be used on all future GPS IIIF satellites (Feb
+      2023). SV10 launched on 21 Apr 2026 with it, the first printed metal GPS part in space, which Lockheed says cost
+      40% less to make than a machined one (Sep 2026). It builds GPS IIIF in Denver, under contract through SV24 (Dec
+      2026).
     role_to_approach: >-
       Director of engineering technology and advanced manufacturing, Lockheed Martin Space, or the GPS IIIF antenna
       lead
@@ -3401,8 +3403,8 @@ targets:
     public_speaker_source: >-
       https://www.lockheedmartin.com/en-us/news/features/2023/3d-printed-gps-antenna-a-pathfinder-for-future-satellites.html
     email_hook: >-
-      Lockheed qualified a one-piece printed antenna in a 6061-based aluminum for GPS satellites, so you know what a
-      printed RF part has to prove.
+      Lockheed flew a one-piece printed antenna in a 6061-based aluminum on GPS III SV10 in 2026, so you know what a
+      printed RF part must prove.
     gain: >-
       Data on new printable aluminum alloys and fine RF features (corrugations, thin walls) from small monitored
       builds, beyond the 6061-based alloy it qualified.
@@ -3432,13 +3434,16 @@ targets:
       https://www.lockheedmartin.com/en-us/news/features/2023/3d-printed-gps-antenna-a-pathfinder-for-future-satellites.html
     - >-
       https://news.lockheedmartin.com/2026-12-08-Lockheed-Martin-Marks-Significant-Progress-With-Nations-Global-Positioning-System-Preps-For-Critical-Testing
+    - https://lockheedmartin.com/en-us/news/features/2026/four-ways-gps-satellites-are-being-engineered-for-the-future.html
+    - https://satnews.com/2026/04/21/ussf-finalizes-gps-iii-constellation-with-successful-sv-10-deployment/
     notes: >-
-      Lockheed's feature (2 Feb 2023) was read through an Internet Archive copy of Jun 2026 because its site refuses
-      the runner; the Dec 2026 release was read directly. In the feature Loh calls the process easily repeatable, and
-      the vice president of navigation systems says the antenna could be printed for the next 10 to 20 vehicles and
-      that it is a pathfinder for printed brackets and complex hardware. The release says Lockheed had completed all
-      GPS III launches, so SV10 has flown, but it does not mention the antenna. Titles are from 2023. The P2 row
-      covers the same company's spacecraft propulsion work; one conversation could cover both.
+      Lockheed's feature (2 Feb 2023) was read through an Internet Archive copy of Jun 2026 because its site refuses the
+      runner; the Dec 2026 release was read directly. In the feature Loh calls the process easily repeatable, and the
+      vice president of navigation systems says the antenna could be printed for the next 10 to 20 vehicles and that it
+      is a pathfinder for printed brackets and complex hardware. The release says Lockheed had completed all GPS III
+      launches but does not mention the antenna; Lockheed's Sep 2026 feature says the printed antenna flew on SV10 and
+      cut production cost by 40% against machining, and SatNews (21 Apr 2026, the launch day) says nearly 60%. Titles
+      are from 2023. The P2 row covers the same company's spacecraft propulsion work; one conversation could cover both.
   - part_id: P6-horn
     target: Orbital Micro Systems (doing business as Weather Stream)
     short_name: Weather Stream (Orbital Micro Systems)

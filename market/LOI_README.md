@@ -123,9 +123,9 @@ then the higher value).
 - **Names** only where a linked public source shows the person speaking on the part or its family; otherwise a
   role. Never staff at government labs or at the lab's partners. Titles from past years may be out of date.
 - **No contact details:** no e-mail addresses, phone numbers or street addresses; the build fails on one.
-- **Checked:** every row was read against its sources on 18 Dec (earlier runs' rows twice, which changed eleven
-  scores), through the lab's browser route or an Internet Archive copy where a page refuses the runner. Open
-  questions and the lab's own proposals are marked in the notes. All 357 source links were checked on 18 Dec.
+- **Checked:** every row was read against its sources twice, the second time on 18 Dec (eleven scores changed),
+  through the lab's browser route or an Internet Archive copy where a page refuses the runner. Open questions and the
+  lab's own proposals are marked in the notes. All 359 source links were checked on 18 Dec.
 - **Volumes** are thread 1's estimates (issue 570, PR #591: `market/part_volumes.csv` at `d9b69bc6`) plus figures
   specific to the target. In the letters the volume is a note for the drafter; the signer states their own need.
 - **Qualification routes** use the standards in thread 3's `qualification/test_matrix.csv` (issue 572, at

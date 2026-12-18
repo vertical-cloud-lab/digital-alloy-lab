@@ -206,7 +206,7 @@ JPL, Custom Microwave and Frontgrade, lead with the one-piece horn: for INCUS (2
 horns met its requirements but chose a feed cast in one piece from a printed wax model, with less mass, no fasteners,
 roughness better than 5 µm and accuracy better than 20 µm. If a signer asks why
 alloys beyond AlSi10Mg matter, Lockheed Martin qualified its printed GPS III omni antenna in a 6061-based aluminum
-with repeatable RF properties (Feb 2023; see its row).
+with repeatable RF properties (Feb 2023) and flew it on SV10 in Apr 2026 (see its row).
 
 [Organization] [builds antennas, waveguides and feeds / builds microwave radiometers and payloads] for [missions
 or products]. We have read the summary of "[proposal title]", in which BYU's Vertical Cloud Lab will print
