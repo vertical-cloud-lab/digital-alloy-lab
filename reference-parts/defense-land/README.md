@@ -182,3 +182,26 @@ Edison's answer also doubts that the Finnish MT-LB spares were printed at all, b
 paper. The paper itself (doi:10.2478/jms-2022-0003) says they were printed on an SLM280 Twin and an EOS M290,
 examined, and installed.
 
+**Demonstration pieces left out.** The `edison/materials-processes-land/` search found SPEE3D demonstration
+parts in a 2020 conference report: battery terminals printed in about 10 minutes at a US Army workshop with the
+University of Delaware, for frontline battery maintenance, plus an air compressor drive wheel, door handles, a
+cable clamp and a copper rocket nozzle cover. None is tied to a vehicle or program, and none has a published
+material or size beyond a few masses. Edison's summary calls them demonstration articles, not fielded or
+qualified parts, and a search by hand found no other source for the battery terminals. The same search's Xerox
+ElemX parts, printed aboard USS Essex, belong to the maritime field (574).
+
+**Other finds left out.** The topic searches in `edison/` also turned up these, each left out for the reason given:
+- **Polymer prints:** a light tactical vehicle's brake-fluid reservoir (a 2026 University of Defence case study),
+  and the 101st Airborne Division's swing-arm machine-gun mount for the Infantry Squad Vehicle (an ABS fit check);
+- **Not printed:** the 101st Airborne's M252 baseplate locking mechanism, reverse engineered and machined from
+  billet aluminum;
+- **No individual part named:**
+  - the Marine Corps' Expeditionary Manufacturing hybrid wire-arc cell, in use since 2018;
+  - a Marine Corps sensor housing listed in the DoD's 2021 AM strategy (process and material not stated);
+  - an "antiquated" replacement part that an interviewee said was demonstrated at Rock Island;
+  - solid rocket motor cases that a 2026 Naval Postgraduate School report lists as made by AM in Xenia, Ohio,
+    under Defense Production Act purchases, with no maker, process or alloy;
+- **A research coupon:** a DED maraging 300/316L graded armor plate, tested for depth of penetration and not tied
+  to a vehicle;
+- **An aircraft part:** the UH-60's magnesium sump repaired by aluminum cold spray, outside this field.
+
