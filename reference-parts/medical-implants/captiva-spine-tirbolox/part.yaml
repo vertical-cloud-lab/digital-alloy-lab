@@ -1,7 +1,7 @@
 slug: captiva-spine-tirbolox
 part: Captiva Spine TirboLOX-L 3D lordotic cage 19169-3011, 30 x 9.5 mm, 11 mm, 6 deg (3D-printed Ti-6Al-4V ELI)
 catalog_id: captiva-spine-tirbolox
-generated_utc: '2026-12-17T23:52:20Z'
+generated_utc: '2026-12-18T01:37:53Z'
 fidelity:
   grade: B
   reason: length, width, height and lordosis are one GUDID record's stated size (S5; number order read from the
@@ -46,6 +46,14 @@ sources:
     url: https://api.fda.gov/device/udi.json?search=version_or_model_number:%2219169-3011%22
     license: US-gov public record
     used_for: length, width, height and lordosis of the modeled size
+  S6:
+    title: FDA GUDID device records, brand Stronghold 3D Titanium Interbody Device System, Spine Wave (openFDA UDI
+      API)
+    org: US FDA / NLM
+    date: 2026-12
+    url: https://api.fda.gov/device/udi.json?search=brand_name:%22Stronghold%22+AND+company_name:%22Spine%20Wave%22&limit=100
+    license: US-gov public record
+    used_for: same 510(k)s under the Spine Wave brand
 dimensions:
   L:
     value: 30.0

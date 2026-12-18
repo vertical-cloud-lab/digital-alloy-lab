@@ -17,6 +17,8 @@ Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its 
 | S3 | [GUDID device descriptions, TirboLOX (openFDA UDI API)](https://api.fda.gov/device/udi.json?search=brand_name:%22TirboLOX%22&limit=100) (US FDA / NLM, 2026-12) | US-gov public record | the TirboLOX size list (brand search), used to read the number order |
 | S4 | [openFDA 510(k) database record for K180990 (decision date, applicant, product code)](https://api.fda.gov/device/510k.json?search=k_number:%22K180990%22) (US FDA, 2026-12) | US-gov public record | decision date and applicant |
 | S5 | [GUDID record 19169-3011: TirboLOX-L Lumbar IBFD, 3D Lordotic 6° Cage 30mm x 9.5mm x 11mm](https://api.fda.gov/device/udi.json?search=version_or_model_number:%2219169-3011%22) (US FDA (GUDID, via openFDA), 2026-12) | US-gov public record | length, width, height and lordosis of the modeled size |
+| S6 | [FDA GUDID device records, brand Stronghold 3D Titanium Interbody Device System, Spine Wave (openFDA UDI API)](https://api.fda.gov/device/udi.json?search=brand_name:%22Stronghold%22+AND+company_name:%22Spine%20Wave%22&limit=100) (US FDA / NLM, 2026-12) | US-gov public record | same 510(k)s under the Spine Wave brand |
+| S5 | [GUDID record 19169-3011: TirboLOX-L Lumbar IBFD, 3D Lordotic 6° Cage 30mm x 9.5mm x 11mm](https://api.fda.gov/device/udi.json?search=version_or_model_number:%2219169-3011%22) (US FDA (GUDID, via openFDA), 2026-12) | US-gov public record | length, width, height and lordosis of the modeled size |
 
 No third-party image that is not public domain or openly licensed is committed; such sources are cited above by link and figure.
 

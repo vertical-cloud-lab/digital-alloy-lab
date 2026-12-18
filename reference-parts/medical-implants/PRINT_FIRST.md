@@ -105,7 +105,7 @@ Notes on the table:
 
 ## Why these ten
 
-1. **Stryker Tritanium PL cage.** Porous titanium interbody cages are the largest group in the catalog (117 of its 247
+1. **Stryker Tritanium PL cage.** Porous titanium interbody cages are the largest group in the catalog (117 of its 249
    products), and they are anchor 1 in [`ANCHORS.md`](ANCHORS.md). The PL cage's length, width,
    height and lordosis come from its FDA device-identifier (GUDID) records. It is small enough to print whole on either
    bed.
@@ -134,7 +134,7 @@ Notes on the table:
 
 ## Also cut and ready
 
-Every part that doesn't fit FT-1 whole has a full-size piece in its `print/` folder (124 pieces from 122 parts), and
+Every part that doesn't fit FT-1 whole has a full-size piece in its `print/` folder (126 pieces from 124 parts), and
 every part with a sourced lattice has a coupon (37 coupons). Each part's pieces are listed at the end of its
 `RECONSTRUCTION.md`; the lists below name the main groups.
 
@@ -160,8 +160,8 @@ every part with a sourced lattice has a coupon (37 coupons). Each part's pieces 
   - ankle tibial trays: Kinos Axiom and APEX 3D;
   - the bone-segment ring and the TTC fusion cage slab.
 - **Shoulder, hip augment, CMF and thorax:**
-  - the SMR TT glenoid, the ProMade glenoid, the INHANCE stemless humeral implant and the Veritas baseplate;
-  - the ARTT and Mpact 3D Metal Augments II slabs;
+  - the SMR TT glenoid, the ProMade glenoid, the INHANCE stemless humeral implant, and the Veritas and LINK Embrace baseplates;
+  - the ARTT, Mpact 3D Metal Augments II and TrabecuLink augment slabs;
   - the TRUMATCH plate, the BioArchitects cranial plate strip;
   - the middle 108 mm of the Aragon and Anatomics sternal plates.
 
