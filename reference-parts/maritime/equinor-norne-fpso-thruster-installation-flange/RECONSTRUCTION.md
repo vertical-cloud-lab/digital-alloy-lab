@@ -27,7 +27,7 @@ Grade C. S1 gives about 3 m diameter and about 3 t. S3's lead photo (1200 x 683 
 | Dimension | Value | Source | Uncertainty |
 |---|---|---|---|
 | `od` | 3000 mm | S1 (stated: approximately three meters in diameter); scale reference of the photo: the ring's outer edge is 624 px tall = 3,000 mm, so 4.8 mm/px (+-15 %) | +-150 mm |
-| `mass` | 3000 kg | S1 (stated: weighing three tonnes) — the flange thickness is solved so the steel solid weighs this | +-10 % |
+| `mass` | 3000 kg | S1 (stated: 'weighing three tonnes') — the flange thickness is solved so the steel solid weighs this | +-10 % |
 | `rim_w` | 160 mm | S3 photo: the flat face between the drum and the outer edge at the bottom is about 33 px wide (vertical, little foreshortening) at 4.8 mm/px | +-45 mm |
 | `drum_wall` | 45 mm | est.: the drum's edge is thin in the photo (about 9 px at 4.8 mm/px, about 45 mm) | +-20 mm |
 | `neck_len` | 300 mm | S3 photo: the drum's visible depth is about 45 px along the horizontal at 4.8 mm/px, divided by sin 45 deg for the view angle | +-100 mm |

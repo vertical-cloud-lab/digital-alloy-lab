@@ -25,7 +25,7 @@ S = [
            "inspection before and after; 'The involved classification society in this case was RINA'; finished within the planned docking"),
 ]
 d = {
-    "mass": Dim(25000.0, "S1 stated: each fin weighed 25 tons (taken as metric tonnes, fin with its shaft)", "+-5 %", unit="kg"),
+    "mass": Dim(25000.0, "S1 stated: each fin weighed 25 tons (taken as metric tons, fin with its shaft)", "+-5 %", unit="kg"),
     "n_layers": Dim(4, "S1 stated: four layers", "stated", unit="count"),
     "layer_t": Dim(0.8, "S1 stated: 0.8 mm of material per layer", "+-0 (stated)"),
     "chord": Dim(3200.0, "est.: a large ferry's fin of about 15 m2", "+-25 %"),

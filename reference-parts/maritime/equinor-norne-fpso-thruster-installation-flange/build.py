@@ -34,7 +34,7 @@ RHO = 7.85e-6  # kg/mm3, steel
 d = {
     "od": Dim(3000.0, "S1 (stated: approximately three meters in diameter); scale reference of the photo: the ring's outer edge "
                       "is 624 px tall = 3,000 mm, so 4.8 mm/px (+-15 %)", "+-150 mm"),
-    "mass": Dim(3000.0, "S1 (stated: weighing three tonnes)", "+-10 %", unit="kg",
+    "mass": Dim(3000.0, "S1 (stated: 'weighing three tonnes')", "+-10 %", unit="kg",
                 note="the flange thickness is solved so the steel solid weighs this"),
     "rim_w": Dim(160.0, "S3 photo: the flat face between the drum and the outer edge at the bottom is about 33 px wide "
                         "(vertical, little foreshortening) at 4.8 mm/px", "+-45 mm"),

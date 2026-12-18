@@ -2,7 +2,7 @@ slug: marineshaft-rina-ferry-stabilizer-fin-sealing-surface
 part: Stabilizer fin of a ferry (about 25 t), sealing surfaces rebuilt by laser cladding, four layers (RINA, about
   2023)
 catalog_id: marineshaft-rina-ferry-stabilizer-fin-sealing-surface
-generated_utc: '2026-12-18T15:20:07Z'
+generated_utc: '2026-12-18T16:24:14Z'
 fidelity:
   grade: D
   reason: S1 states the fin's mass and the cladding but no size or shape, and not where the sealing surfaces are;
@@ -30,7 +30,7 @@ dimensions:
   mass:
     value: 25000.0
     unit: kg
-    source: 'S1 stated: each fin weighed 25 tons (taken as metric tonnes, fin with its shaft)'
+    source: 'S1 stated: each fin weighed 25 tons (taken as metric tons, fin with its shaft)'
     uncertainty: +-5 %
   n_layers:
     value: 4

@@ -1,7 +1,7 @@
 slug: equinor-norne-fpso-thruster-installation-flange
 part: Equinor Norne FPSO thruster installation flange, about 3 m and 3 t (printed in Larvik, steel and Inconel)
 catalog_id: equinor-norne-fpso-thruster-installation-flange
-generated_utc: '2026-12-18T09:20:37Z'
+generated_utc: '2026-12-18T16:24:33Z'
 fidelity:
   grade: C
   reason: the ring, drum, hole row and two eyed ears are scaled from the press photo (S3) at about 4.8 mm/px, taken
@@ -48,7 +48,7 @@ dimensions:
   mass:
     value: 3000.0
     unit: kg
-    source: 'S1 (stated: weighing three tonnes)'
+    source: 'S1 (stated: ''weighing three tonnes'')'
     uncertainty: +-10 %
     note: the flange thickness is solved so the steel solid weighs this
   rim_w:

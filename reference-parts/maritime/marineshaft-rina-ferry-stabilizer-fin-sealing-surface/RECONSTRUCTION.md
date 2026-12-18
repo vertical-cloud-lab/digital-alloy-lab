@@ -24,7 +24,7 @@ A rectangular fin with a NACA 0020 section, extruded along its span, hollow betw
 
 | Dimension | Value | Source | Uncertainty |
 |---|---|---|---|
-| `mass` | 25000 kg | S1 stated: each fin weighed 25 tons (taken as metric tonnes, fin with its shaft) | +-5 % |
+| `mass` | 25000 kg | S1 stated: each fin weighed 25 tons (taken as metric tons, fin with its shaft) | +-5 % |
 | `n_layers` | 4 count | S1 stated: four layers | stated |
 | `layer_t` | 0.8 mm | S1 stated: 0.8 mm of material per layer | +-0 (stated) |
 | `chord` | 3200 mm | est.: a large ferry's fin of about 15 m2 | +-25 % |
