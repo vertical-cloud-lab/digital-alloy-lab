@@ -138,11 +138,11 @@ where the cylinder stands. Those are EHS's and the fire marshal's, not the LSO's
    branches of that output (*source*: PR 506, open, `wiring/out/wire-list.csv`), so waiting for both (and faulting if
    LASER_EMISSION stays low) would catch a dead output or its feed before the first layer, not a dead lamp or the
    lamp's own wire. For the supervisor thread (issue 490, PR 510).
-3. **The `now` station has no LASER START and no PERMIT RESET.** B0426 is a four-hole box: the E-stop, the key,
-   SAFETY RESET (B0434) and the EMISSION ON lamp. The key bought (B0435) is 1 NO + 1 NC, where io-list S-11 needs
-   3 NO (two to the chain, one to the laser's remote key). PR 506's station (open, `wiring/out/tables.md`) is a
-   five-hole box with START; the board's J9 PERMIT RESET is on no station (*source*:
-   `control/scan-controller/design/spec.md`; `enclosure/README.md`). For the wiring thread (PR 506) and issue 551:
-   LASER START, a 3-NO key and the PERMIT RESET button on the station, inside the cap ($29 left on 2026-12-18) or as
-   a named cut. Until then, PERMIT RESET is SW2 inside the board's box, whose lid is held by six screws, so the box
-   would be opened at every power-up (question LSO-L5). Nobody jumpers the laser's START or key pins (§2).
+3. **The `now` station has no LASER START and no PERMIT RESET.** B0426 is a four-hole box: the E-stop, the key, SAFETY
+   RESET (B0434) and the EMISSION ON lamp. The key bought (B0435) is 1 NO + 1 NC, where io-list S-11 needs 3 NO (two to
+   the chain, one to the laser's remote key). PR 506 (open, read 02:20 UTC 2026-12-18) fixes the first two inside its
+   own cap check: a white START button (`wiring/out/bom-rows.csv` W08), a five-hole station (W17) and a 3-NO key (W16),
+   all `now`. The board's J9 PERMIT RESET is still on no station (*source*: `control/scan-controller/design/spec.md`;
+   `enclosure/README.md`). For the wiring thread (PR 506) and issue 551: the PERMIT RESET button, inside the cap or as a
+   named cut. Until then, PERMIT RESET is SW2 inside the board's box, whose lid is held by six screws, so the box would
+   be opened at every power-up (question LSO-L5). Nobody jumpers the laser's START or key pins (§2).

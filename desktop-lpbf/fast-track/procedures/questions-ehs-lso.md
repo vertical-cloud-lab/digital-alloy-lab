@@ -161,9 +161,9 @@ These came up while drafting; they belong to other runs, so the drafts leave the
 - the HEPA element, its final pressure drop and the gauge (the remaining-gaps run, PR 517, which proposes them; P-08a quotes them);
 - the coupons' acceptance limit (the commissioning run, PR 508, which proposes it; [P-07g](07g-coupon-removal.md) points to it);
 - the receiving address and storage plan (the remaining-gaps run, PR 517; P-01);
-- the operator station: the `now` box (B0426) has four holes and no LASER START, the key bought (B0435) is 1 NO + 1 NC
-  where io-list S-11 needs 3 NO, and the board's J9 PERMIT RESET is on no station (the wiring run, PR 506, whose
-  station has START; issue 551; P-06e §7 finding 3);
+- the operator station: the board's J9 PERMIT RESET is on no station (the wiring run, PR 506, which now adds LASER
+  START, a five-hole station and a 3-NO key in `now`; issue 551; P-06e §7 finding 3);
+- the plug lockouts: PR 506 drops B0522 to one, and P-06f needs three, one for each 120 V plug (P-06f §8; EHS-V1);
 - the room O₂ monitor's supply, now the cabinet's 24 V, so any cabinet lockout turns it off (PR 506; EHS-O8);
 - the power ladder circles the dump with the gate on for 5 s lists, past the board's 100 ms dwell limit, and the
   burned grid includes crosses inside the back-reflection keep-out (the commissioning run, PR 508; P-06d §4);

@@ -215,8 +215,18 @@ Found while drafting; not changed here, because each belongs to another run.
 22. **The operator station is short of buttons.** The `now` box (B0426) has four holes: the E-stop, the key, SAFETY
     RESET and the EMISSION ON lamp. There is no LASER START (io-list S-14), the key bought (B0435) is 1 NO + 1 NC where
     io-list S-11 needs 3 NO, and the board's J9 PERMIT RESET is on no station, so a RESET means opening the board's
-    box ([P-06e](06e-emission-light-signs.md) §7 finding 3; LSO-L5). PR 506's station has START. For the wiring
-    thread (PR 506) and issue 551, inside the cap or as a named cut.
+    box ([P-06e](06e-emission-light-signs.md) §7 finding 3; LSO-L5). PR 506 (open, read 02:20 UTC 2026-12-18) adds
+    START, a five-hole station and a 3-NO key in `now`; the PERMIT RESET button is left. For the wiring thread (PR 506)
+    and issue 551, inside the cap or as a named cut.
+24. **PR 506 cuts a plug lockout that P-06f needs.** Its branch drops B0522 from two to one, since "the laser is
+    locked out at Facilities' lockable disconnect" (W32). The laser's disconnect never used one; P-06f needs one for
+    each of the three 120 V plugs: the cabinet's, the stages' supply's and the chiller's (this branch has three, +$20).
+    Without them, each plug stays in the authorized person's sight and reach under the cord-and-plug exception
+    ([P-06f](06f-lockout-tagout.md) §8; EHS-V1). For the wiring thread (PR 506) and the budget thread (issue 544).
+25. **The laser's circuit is now 208 V on 20 A** (PR 500, open: Facilities' walkthrough of Dec 17), with a lockable
+    two-pole disconnect requested and an L6-20 plug booked. On 208 V both supply terminals are live, so the laser is
+    isolated at the two-pole disconnect, never at its own switch ([P-06f](06f-lockout-tagout.md) §3 E1).
+    `control/README.md` §3 on this branch still says 15 A. For the install thread (PR 500).
 23. **`ftctl` can't open one argon valve by hand.** A lockout of the cabinet needs the argon line bled first, while
     the 24 V valves can still open ([P-06f](06f-lockout-tagout.md) §5 step 3), and the vent after a safe stop is by
     hand (finding 2). For the supervisor thread (PR 510).

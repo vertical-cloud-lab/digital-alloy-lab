@@ -61,7 +61,7 @@ Labels: *source* (a file or page, named), *model* (a calculation in the repo), *
 |---|---|---|
 | **Authorized person** | level C in [P-06c](06c-training-records.md), with BYU's lockout training | applies and removes their own locks and tags, verifies, does the work |
 | **Affected people** | everyone else who uses CB 154 (FT-1's operators, the atomizer's users) | told before a lockout and after it ends; never touch a lock or tag, never plug in a locked plug |
-| **Qualified person** (electrical) | as BYU's electrical safety program defines it (question EHS-L2) | the meter test in §5 step 7 before work inside the cabinet or anywhere 120 V or 240 V conductors are exposed |
+| **Qualified person** (electrical) | as BYU's electrical safety program defines it (question EHS-L2) | the meter test in §5 step 7 before work inside the cabinet or anywhere 120 V or 208 V conductors are exposed |
 | **The person in charge of FT-1** | named by the PI | keeps this procedure current, holds the spare keys under BYU's rule for removing an absent person's lock (§6), and arranges the yearly inspection (§7) |
 
 **Authorization:** the person in charge of FT-1 names each authorized person, for the tasks they are signed off on,
@@ -74,7 +74,7 @@ happened; BYU's own program's discipline applies as well (*estimate*; question E
 
 | # | Energy | Size | Isolation point | Device | Stored energy, and how it is released | How the isolation is verified |
 |---|---|---|---|---|---|---|
-| E1 | **The laser's mains (circuit A)** | 200–240 V single phase; the label says 10 A; a dedicated 15 A two-pole circuit (*source*: `control/README.md` §3) | the circuit's lockable disconnect within reach of the laser, which Facilities fits and marks (*source*: `control/README.md` §3; `day0/README.md` §3). If the electrician gives the laser a plug instead, its plug | a padlock through a hasp on the disconnect (S26 kit, B0521). If it is a plug: a plug lockout sized for it (*gap*: not bought; the three B0522 are the small size, all assigned to E2, E4 and E5, and may not fit a 240 V plug) | the laser's internal capacitors stay inside its covers, which only IPG opens. Wait the discharge time IPG's manual gives before touching the laser's terminals (*gap* until the manual arrives) | the laser's panel lights out; press LASER START: no amber tier ([P-06e](06e-emission-light-signs.md) §2). (*Gap*: the `now` station, B0426, has no LASER START button; PR 506's, open, has one. Until it is fitted, the laser's panel lights are the check) |
+| E1 | **The laser's mains (circuit A)** | 208 V single phase on a 20 A two-pole breaker: Facilities' new circuit (*source*: PR 500, open, `install/power.md` §2a, from Facilities' walkthrough of Dec 17; `control/README.md` §3 still says 15 A). The label says 200–240 V, 10 A. On 208 V both of the laser's supply terminals are live, at 120 V to ground, and its own switch or fuse may open only one of them | the lockable two-pole disconnect near the machine that the work order asks Facilities for (*source*: PR 500 §2a; `day0/README.md` §3). The laser's L6-20P plug, in the L6-20R receptacle PR 500 suggests, is downstream of it and isn't the lockout point. Never isolate at the laser's own switch | a padlock through a hasp on the disconnect (S26 kit, B0521). If Facilities fits no disconnect, the L6-20 plug needs a twist-lock plug lockout sized for it (*gap*: not bought; B0522 is the small size, for 120 V plugs) | the laser's internal capacitors stay inside its covers, which only IPG opens. Wait the discharge time IPG's manual gives before touching the laser's terminals (*gap* until the manual arrives) | the laser's panel lights out; press LASER START: no amber tier ([P-06e](06e-emission-light-signs.md) §2). (*Gap*: the `now` station, B0426, has no LASER START button. PR 506, open, adds one with a five-hole station, `wiring/out/bom-rows.csv` W08 and W17, both `now`. Until it is fitted, the laser's panel lights are the check) |
 | E2 | **The control cabinet (circuit B)** | 120 V; Q1 inside is a 2-pole 20 A breaker (*source*: `cad/ft_electrical.py`, bom-full B0354). PR 500 (open, `install/power.md`) builds the cabinet for a NEMA 5-15P plug and changes Q1 to 15 A. Inside: the 24 V control supply, the HRP-600-24 heater supply, the two ±15 V head supplies, the Pi node, the SOLO controllers, SSRs and contactors | the cabinet's mains plug (14 AWG SJOOW cord) at the outlet | a plug lockout (B0522) | the supplies' input capacitors: wait 5 min after unplugging before opening the cabinet (*estimate*: check each supply's data sheet) | the Pi's and the supplies' lights out; then, before touching anything inside, the meter test at Q1's line terminals, and the backfeed test at X4:18 and X4:19 (§5 step 7) |
 | E3 | **The scan controller board, and the PC only if it comes back** | the board: 24 V DC from the cabinet's control supply, 4 W at most (*source*: `control/scan-controller/enclosure/README.md`, its lid label), so it is isolated with E2. The Windows PC is `later`, bought only if the board misses its Jan 12 bench gate (`budget-35k/README.md`, the Windows PC's cut); if it comes back, it is 120 V on its IEC cord | the board: E2. A PC: its cord at the outlet | the board: E2's lock. A PC: unplug it and keep the plug in sight and in reach, or a fourth plug lockout (question EHS-V1) | none worth releasing | E2's check (the board's PWR LED is inside its closed box); a PC doesn't start |
 | E4 | **The stages' 48 V supply (circuit B), and motion** | 120 V in, 48 V out; the recoater (used Zaber X-LSM150A) and the screw piston move | the Zaber supply's (PS14S-48V37) NEMA 5-15P plug (*source*: `cad/ft_electrical.py`, `zaber_ac`). It feeds the piston's CL42T driver too: "Both 48 V feeds from the PS14S-48V37" pass through the stage board (*source*: `control/custom-pcbs/README.md`). With E2 locked and E4 live, the CL42T is powered and holding | a plug lockout (B0522) | gravity on the piston's platen: lower it to its bottom stop before unplugging (§5 step 3); a ball screw can be back-driven | the supply's and the drivers' LEDs dark; turn the Zaber stage's knob: nothing moves. (With E2 locked the Pi is off, so a jog from `ftctl` tests nothing) |
@@ -87,7 +87,7 @@ happened; BYU's own program's discipline applies as well (*estimate*; question E
 | E11 | **Chilled water** | the loop's pressure, a few bar at most (*estimate*) | E5, and the loop's valves if the loop is opened | E5's lock | open a drain into a tray, away from powder | no flow at the flowmeter |
 | E12 | **Powder and fines** | combustible metal dust | not an energy to lock out | – | depowder and clean the box before the work ([P-07e](07e-depowder.md)) | [P-06b](06b-service.md) §3 step 3 |
 
-**Shock hazards, in short:** E1 (200–240 V), E2, E4 and E5 (120 V), and E3 only if a PC comes back. The 24 V heater
+**Shock hazards, in short:** E1 (208 V), E2, E4 and E5 (120 V), and E3 only if a PC comes back. The 24 V heater
 and control circuits (the scan controller board's included), the 48 V stage circuit and the ±15 V head supply aren't
 shock hazards on their own (*estimate*), but their supplies' 120 V sides are inside the cabinet, so any work inside it
 is E2's lockout and meter test.
@@ -140,7 +140,7 @@ is E2's lockout and meter test.
    - **try to start** what you locked out: LASER START gives no amber (where the station has the button, §3 E1), the
      stage supply's and the drivers' LEDs stay dark and the Zaber stage's knob moves nothing, the chiller doesn't
      start, the Pi's and the supplies' lights stay dark. Then put each control back to off;
-   - **for work inside the cabinet or anywhere 120 V or 240 V conductors are exposed,** a qualified person tests for
+   - **for work inside the cabinet or anywhere 120 V or 208 V conductors are exposed,** a qualified person tests for
      absence of voltage with a meter rated for the circuit (CAT III, *estimate*): test the meter on a known live
      source, test the conductors (line to neutral, line to ground, neutral to ground), then test the meter again
      (*estimate* of the method; OSHA 1910.333(b)(2)(iv)(B) requires the test, and BYU's program says how and who,
@@ -203,7 +203,15 @@ All in the `now` set under the $35,000 cap (`budget-35k/README.md`, "Kept": lock
 | Lockout/tagout kit, electrical: 3 keyed-alike padlocks, hasps, 12 tags, breaker lockouts (Uline H-3402) | B0521 | 1 | E1's padlock and hasp; the tags |
 | Plug lockout, small (Uline H-3435, $20.00) | B0522 | **3** (was 2) | E2, E4 and E5's plugs. The chiller came into the `now` set with the $35,000 plan, on its own plug, so a third is added: +$20.00 (`bom-full/lines/monitoring-safety.csv`) |
 
+**PR 506 goes the other way.** On its branch (open, read 02:20 UTC 2026-12-18) B0522 drops from two to one, "the
+laser is locked out at Facilities' lockable disconnect" (`wiring/out/bom-rows.csv` W32, `later`). The laser never
+needed a plug lockout here: its disconnect takes the kit's hasp and padlock. This procedure needs one for each 120 V
+plug (E2, E4 and E5). If PR 506 merges as it is, each plug without a lockout stays in the authorized person's sight
+and reach for the whole job, under the cord-and-plug exception: "the plug being under the exclusive control of the
+employee performing the servicing or maintenance" (OSHA 1910.147(a)(2)(iii)(A)), which question EHS-V1 asks EHS to
+accept. Otherwise B0522 goes back to three.
+
 **Not bought:** a cylinder-valve lockout, until EHS says a tag is not enough (question EHS-L3); a CAT III meter,
-assumed to be the lab's or the shop's (question EHS-L2); a plug lockout for a 240 V plug, needed only if Facilities
-gives the laser a plug instead of a disconnect (§3 E1). Any of these needs a matching cut: $29 is left under the cap
+assumed to be the lab's or the shop's (question EHS-L2); a twist-lock lockout for the laser's L6-20 plug, needed
+only if Facilities fits no disconnect (§3 E1). Any of these needs a matching cut: $29 is left under the cap
 (`budget-35k/README.md`, 2026-12-18).
