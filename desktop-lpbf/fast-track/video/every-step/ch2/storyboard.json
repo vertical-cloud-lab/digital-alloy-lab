@@ -445,12 +445,18 @@
     },
     {
      "k": "Session",
-     "v": "Thu Dec 17, Jacob, 2.5 h (2.6-3.4)",
+     "v": "Thu Dec 17, Jacob, 2.5 h",
      "tag": "estimate"
+    },
+    {
+     "k": "Wedge angles, PR 504",
+     "v": "1.42, 2.87 and 2.48° ±0.2°",
+     "tag": "source"
     }
    ],
    "gap": "",
    "prs": [
+    504,
     545
    ]
   },
@@ -3259,7 +3265,7 @@
    "id": "2.0073",
    "section": "Flat parts",
    "heading": "MK-09d: the head plate's top flange",
-   "say": "The top flange spans both cross-beams. It is a plate with through holes, so the vendor's countersinks replace the machined version's counterbores.",
+   "say": "The top flange spans both cross-beams, and the vendor's countersinks replace the machined version's counterbores. Pull request 504 adds two cuts this plate doesn't have: the slot for the scan head's power connector, and a notch round the collimator adapter. The plate ordered from O S H Cut is drawn without them, so either the order changes or B Y U mills them.",
    "visual": {
     "type": "image",
     "path": "desktop-lpbf/fast-track/video/every-step/ch2/assets/flat-MK-09d.png"
@@ -3284,11 +3290,22 @@
      "k": "Flat version",
      "v": "6061-T6 1/2 in.; laser cut, countersunk",
      "tag": "source"
+    },
+    {
+     "k": "PR 504 adds",
+     "v": "power-in slot, notch round MK-22b",
+     "tag": "source"
+    },
+    {
+     "k": "The flat DXF",
+     "v": "no slot, no notch",
+     "tag": "source"
     }
    ],
-   "gap": "",
+   "gap": "Conflict: OSH Cut's MK-09d predates PR 504's power-in slot and notch",
    "prs": [
-    562
+    562,
+    504
    ]
   },
   {
@@ -3402,42 +3419,48 @@
   {
    "id": "2.0077",
    "section": "Flat parts",
-   "heading": "MK-02e: the cover-slide holder cover",
-   "say": "The cover is a 3/8 inch ring with clearance holes. Its height is a known open item from v1: the box roof made the cover 26.6 millimeters tall, more than its plate, and its M4 screws no longer reach.",
+   "heading": "MK-02e: the cover, settled at 26.6 mm by PR 504",
+   "say": "The cover-slide holder's cover was one of v1's open items: the box's roof made it 26.6 millimeters tall, more than its plate. Pull request 504 settles it at that height: it is milled from inch and a quarter plate, faced on both sides, and its four M4 screws become 40 millimeter screws with a spacer under each head. The order list still approves O S H Cut's 3/8 inch ring, which pull request 504 says no longer applies.",
    "visual": {
     "type": "image",
-    "path": "desktop-lpbf/fast-track/video/every-step/ch2/assets/flat-MK-02e.png"
+    "path": "desktop-lpbf/fast-track/video/every-step/ch2/assets/pr504-drw-MK-02e.png"
    },
    "facts": [
     {
-     "k": "Vendor",
-     "v": "OSH Cut",
+     "k": "Height",
+     "v": "26.62 ±0.10",
      "tag": "source"
     },
     {
-     "k": "Price",
-     "v": "$43.21",
+     "k": "Stock, PR 504",
+     "v": "1-1/4 in. 6061-T651 plate",
      "tag": "source"
     },
     {
-     "k": "In hand by",
-     "v": "Mon Dec 28",
+     "k": "Screws",
+     "v": "M4 × 40 SHCS + 2.5 mm spacer",
      "tag": "source"
     },
     {
-     "k": "Flat version",
-     "v": "6061-T6 3/8 in.; laser cut",
+     "k": "Mill, PR 504",
+     "v": "2 setups, 31.7 min",
+     "tag": "model"
+    },
+    {
+     "k": "Order list",
+     "v": "OSH Cut $43.21, Dec 17",
      "tag": "source"
     },
     {
-     "k": "Open since v1",
-     "v": "26.6 tall on 3/8 in. plate",
-     "tag": "source"
+     "k": "Shop time",
+     "v": "not on the break plan",
+     "tag": "gap"
     }
    ],
-   "gap": "Open: the cover-slide holder's height and its screws",
+   "gap": "Conflict: the order list buys OSH Cut's flat ring; PR 504 mills MK-02e 26.6 tall",
    "prs": [
-    562
+    562,
+    504
    ]
   },
   {
@@ -3810,7 +3833,7 @@
     },
     {
      "k": "Bench",
-     "v": "Fri Dec 18, Chris, 1.1 h (1.2-1.6)",
+     "v": "Fri Dec 18, Chris, 1.1 h",
      "tag": "estimate"
     },
     {
@@ -4355,7 +4378,7 @@
       "tag": "gap"
      },
      {
-      "text": "Modules' 100-plus shop hours: not scheduled",
+      "text": "Modules' shop hours, 98-144 h expected: not scheduled",
       "tag": "gap"
      },
      {
@@ -4363,11 +4386,11 @@
       "tag": "gap"
      },
      {
-      "text": "Piston and hopper board: no layout",
+      "text": "Piston and hopper board: no layout; 1590D: no drawing",
       "tag": "gap"
      },
      {
-      "text": "1590D cutouts and hood: no drawing",
+      "text": "Order list predates PR 504: MK-02e, MK-09d, MK-09g",
       "tag": "gap"
      },
      {
@@ -4379,7 +4402,7 @@
    "facts": [
     {
      "k": "Answered since v1",
-     "v": "Haas posts, ST-25Y programs (PR 504)",
+     "v": "Haas posts, ST-25Y programs, MK-02e's height (PR 504)",
      "tag": "source"
     }
    ],

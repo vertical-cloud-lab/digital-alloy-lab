@@ -187,6 +187,9 @@ def load() -> dict:
     c["fix"] = rjson(P(504, sp + "out/fixtures.json"))
     c["proveout"] = P(504, sp + "prove-out.md").read_text()
     c["sp_readme"] = P(504, sp + "README.md").read_text()
+    c["p504"] = {q["pid"]: q for q in rjson(P(504, "fab/out/pieces.json"))["pieces"]}
+    c["parts504"] = P(504, "fab/parts.py").read_text()
+    c["sheets504"] = P(504, "fab/out/setup-sheets.md").read_text()
     # PR 561: the assumptions audit
     try:
         c["audit"] = rcsv(P(561, "assumptions-audit/assumptions.csv"))
@@ -288,13 +291,19 @@ def pr_img(pr: int, rel: str, name: str, title: str, sub: str = "", caption: str
     return img(name, caption)
 
 
+def pr_pdf(pr: int, rel: str, name: str, title: str, sub: str = "", caption: str = "") -> dict:
+    JOBS.append(("pdf", P(pr, rel), name, title, sub))
+    return img(name, caption)
+
+
 def base_img(rel: str, name: str, title: str, sub: str = "", caption: str = "") -> dict:
     JOBS.append(("compose", B(rel), name, title, sub))
     return img(name, caption)
 
 
-def base_img_pair(rels: list[str], name: str, title: str, sub: str = "", caption: str = "") -> dict:
-    JOBS.append(("compose_pair", [B(r) for r in rels], name, title, sub))
+def base_img_pair(rels: list[str], name: str, title: str, sub: str = "", caption: str = "",
+                  crop: str = "white") -> dict:
+    JOBS.append(("compose_pair", [B(r) for r in rels], name, title, sub, crop))
     return img(name, caption)
 
 
@@ -308,7 +317,9 @@ def sessions(c, pid_or_task: str, where: str | None = None) -> list[dict]:
 
 
 def sess_txt(r: dict) -> str:
-    return f"{dmd(r['date'])}, {r['person']}, {r['hours_expected']} h ({r['hours_low']}-{r['hours_high']})"
+    lo, ex, hi = (num(r[k]) for k in ("hours_low", "hours_expected", "hours_high"))
+    rng = f" ({r['hours_low']}-{r['hours_high']})" if lo <= ex <= hi else ""  # two rows in PR 545 have low > expected
+    return f"{dmd(r['date'])}, {r['person']}, {r['hours_expected']} h{rng}"
 
 
 def shop_sessions(c, pid: str) -> str:
@@ -529,7 +540,10 @@ def before(S: Story, c: dict):
            F("MK-20a foot", f"{s20a['hours_each']} h, {s20a['filament_g_total']} g", "model"),
            F("MK-20c wedges", f"3 × {s20c['hours_each']} h, {s20c['filament_g_total']} g", "model"),
            F("Nozzle", "0.2 mm for the wedges; 0.4 mm for the rest", "source"),
-           F("Session", sess_txt(r17), "estimate")], prs=[545])
+           F("Session", sess_txt(r17), "estimate"),
+           F("Wedge angles, PR 504", "{} {}".format(*re.search(r"MK-20c settled at the model's ([\d.]+, [\d.]+ and "
+                                                              r"[\d.]+°), (±[\d.]+°)", c["sp_readme"]).groups()),
+             "source")], prs=[545, 504])
     S.add(sec, "Fit-check copies on the open printers",
           "On the same day, the open printers start plastic copies for fit checks: the window stack, and the beam "
           "tube's half-shells. On December 21 Josh and Jacob fit them together and against their drawings, and log "
@@ -1221,8 +1235,13 @@ def flat_parts(S: Story, c: dict):
               "The scan-head flange plate bolts to the head's entrance face. O S H Cut cuts it from half-inch 6061, "
               "with T-nut slots that take captive square nuts in place of edge taps.")
     flat_beat("MK-09d", "MK-09d: the head plate's top flange",
-              "The top flange spans both cross-beams. It is a plate with through holes, so the vendor's countersinks "
-              "replace the machined version's counterbores.")
+              "The top flange spans both cross-beams, and the vendor's countersinks replace the machined version's "
+              "counterbores. Pull request 504 adds two cuts this plate doesn't have: the slot for the scan head's "
+              "power connector, and a notch round the collimator adapter. The plate ordered from O S H Cut is drawn "
+              "without them, so either the order changes or B Y U mills them.",
+              [F("PR 504 adds", "power-in slot, notch round MK-22b", "source"),
+               F("The flat DXF", "no slot, no notch", "source")],
+              gap="Conflict: OSH Cut's MK-09d predates PR 504's power-in slot and notch", prs=(562, 504))
     flat_beat("MK-09f", "MK-09f: the far-side support plate",
               "The far-side support plate sits between both cross-beams under the head. It is cut, tapped and "
               "countersunk by O S H Cut, so the bench only deburrs it.")
@@ -1232,12 +1251,26 @@ def flat_parts(S: Story, c: dict):
     flat_beat("MK-02d", "MK-02d: the cover-slide holder base, two layers",
               "The cover-slide holder's base is two layers: the slide's pocket becomes a through-cut in a thin spacer "
               "on a 3/16 inch base, so no pocket has to be milled.")
-    flat_beat("MK-02e", "MK-02e: the cover-slide holder cover",
-              "The cover is a 3/8 inch ring with clearance holes. Its height is a known open item from v1: the box "
-              f"roof made the cover {c['pieces']['MK-02e']['bbox'][5]:.1f} millimeters tall, more than its plate, and "
-              "its M4 screws no longer reach.",
-              [F("Open since v1", f"{c['pieces']['MK-02e']['bbox'][5]:.1f} tall on 3/8 in. plate", "source")],
-              gap="Open: the cover-slide holder's height and its screws")
+    e5 = c["p504"]["MK-02e"]
+    ord_e = next(r for r in oc if r["piece"].startswith("MK-02e "))
+    screws = re.search(r"Screws: (M4 x 40 SHCS with a [\d.]+ mm spacer)", c["parts504"]).group(1)
+    mins = [float(m) for m in re.findall(r"## MK-02e_[AB]:.*?\n\n- \*\*Program:\*\*.*?, ([\d.]+) min",
+                                            c["sheets504"])]
+    S.add(sec, "MK-02e: the cover, settled at 26.6 mm by PR 504",
+          f"The cover-slide holder's cover was one of v1's open items: the box's roof made it "
+          f"{e5['bbox'][5]:.1f} millimeters tall, more than its plate. Pull request 504 settles it at that height: "
+          "it is milled from inch and a quarter plate, faced on both sides, and its four M4 screws become 40 "
+          "millimeter screws with a spacer under each head. The order list still approves O S H Cut's 3/8 inch "
+          "ring, which pull request 504 says no longer applies.",
+          pr_pdf(504, "fab/drawings/MK-02e.pdf", "pr504-drw-MK-02e.png", "MK-02e as PR 504 draws it",
+                 "PR 504, fab/drawings/MK-02e.pdf"),
+          [F("Height", short(e5["tol"][0], 40, parts=1).replace("height ", ""), "source"),
+           F("Stock, PR 504", short(e5["stock"].split(",")[0], 40), "source"),
+           F("Screws", screws.replace(" x ", " × ").replace(" with a ", " + "), "source"),
+           F("Mill, PR 504", f"2 setups, {sum(mins):.1f} min", "model"),
+           F("Order list", f"{ord_e['vendor']} {ord_e['price']}, {ord_e['approve'][4:]}", "source"),
+           F("Shop time", "not on the break plan", "gap")],
+          gap="Conflict: the order list buys OSH Cut's flat ring; PR 504 mills MK-02e 26.6 tall", prs=[504, 562])
     flat_beat("MK-11a", "MK-11a: the slot nozzle, four layers",
               "The shallow module's slot nozzle is four laser-cut aluminum layers screwed down by the same two M3 "
               "into the well block. The second layer's thickness sets the 4 millimeter slot.")
@@ -1340,7 +1373,8 @@ def boards(S: Story, c: dict):
           "the parts list, and each line of the parts list carries an L C S C number.",
           base_img_pair(["control/scan-controller/kicad/renders/top.png",
                          "control/scan-controller/kicad/renders/bottom.png"], "sc-top-bottom.png",
-                        "The scan controller board, top and bottom", "control/scan-controller/kicad/renders/"),
+                        "The scan controller board, top and bottom", "control/scan-controller/kicad/renders/",
+                        crop="render"),
           [F("Placements", f"{n_cpl} (CPL)", "source"),
            F("BOM lines", f"{n_bom}, each with an LCSC number", "source"),
            F("Files", "kicad/out/jlc/", "source")])
@@ -1441,6 +1475,9 @@ def boards(S: Story, c: dict):
 # ------------------------------------------------------------------------------------------- 9. wrap-up
 def wrap(S: Story, c: dict):
     sec = "What is still open"
+    a = c["mj"]["two_modules"]["a"]
+    lo_h = a["byu_h_tall"][0] + a["byu_h_t3"][0] + a["byu_h_d25"][0]
+    hi_h = a["byu_h_tall"][0] + a["byu_h_t3"][1] + a["byu_h_d25"][0]
     S.add(sec, "What waits",
           "Some made parts wait with what they serve: the port blocks and their fixture with the layer camera and "
           "lights, the Zaber piston's brackets with the Zaber piston, the hopper set with the feed decision, and the "
@@ -1460,12 +1497,13 @@ def wrap(S: Story, c: dict):
               ("MK-07 on Xometry's quote vs PR 562's port plate S", "", "gap"),
               ("Box floor program: Ø20 hole, not the Ø57 port", "", "gap"),
               ("Drive parts, port plates, MK-40: CAD only", "", "gap"),
-              ("Modules' 100-plus shop hours: not scheduled", "", "gap"),
+              (f"Modules' shop hours, {lo_h:.0f}-{hi_h:.0f} h expected: not scheduled", "", "gap"),
               ("Macor standoffs: how to hold them", "", "gap"),
-              ("Piston and hopper board: no layout", "", "gap"),
-              ("1590D cutouts and hood: no drawing", "", "gap"),
+              ("Piston and hopper board: no layout; 1590D: no drawing", "", "gap"),
+              ("Order list predates PR 504: MK-02e, MK-09d, MK-09g", "", "gap"),
               ("Vendor and phase disagree between bom-full and order list", "", "gap"),
-          ]), [F("Answered since v1", "Haas posts, ST-25Y programs (PR 504)", "source")], min_s=11, prs=[504, 562])
+          ]), [F("Answered since v1", "Haas posts, ST-25Y programs, MK-02e's height (PR 504)", "source")], min_s=11,
+          prs=[504, 562])
     S.title("Next", "Next: chapter 3, assembly", "S1 → S2 → FT-0 → FT-1, every fastener, seal and fitting",
             "That is every made part. Next, chapter three: putting them together.")
 
@@ -1488,7 +1526,20 @@ def _crop_white(im):
     return im
 
 
-def compose(srcs, name, title, sub=""):
+def _crop_render(im):
+    """KiCad's renders: crop the lavender gradient (R = G, B = R + 25) round the board."""
+    import numpy as np
+    a = np.asarray(im).astype(int)
+    bg = (abs(a[..., 0] - a[..., 1]) <= 4) & (a[..., 2] - a[..., 0] >= 18) & (a[..., 2] - a[..., 0] <= 32)
+    rows, cols = np.where((~bg).mean(1) > 0.01)[0], np.where((~bg).mean(0) > 0.01)[0]
+    if len(rows) and len(cols):
+        m = 16
+        im = im.crop((max(0, cols.min() - m), max(0, rows.min() - m), min(im.width, cols.max() + m),
+                      min(im.height, rows.max() + m)))
+    return im
+
+
+def compose(srcs, name, title, sub="", crop="white"):
     from PIL import Image, ImageDraw, ImageFont
     W, H = 1300, 880
     canvas = Image.new("RGB", (W, H), BG)
@@ -1496,7 +1547,8 @@ def compose(srcs, name, title, sub=""):
     d.text((24, 16), title, fill=INK, font=ImageFont.truetype(FONTB, 32))
     if sub:
         d.text((24, 60), sub[:110], fill=INK2, font=ImageFont.truetype(FONT, 22))
-    ims = [_crop_white(Image.open(s).convert("RGB")) for s in srcs]
+    cf = _crop_render if crop == "render" else _crop_white
+    ims = [cf(Image.open(s).convert("RGB")) for s in srcs]
     top, bot, gap = 104, H - 16, 16
     side = len(ims) > 1 and sum(im.width / im.height for im in ims) / len(ims) < 1.6
     n = len(ims)
@@ -1650,7 +1702,13 @@ def make_assets(c):
             if job[0] == "compose":
                 compose([job[1]], job[2], job[3], job[4])
             elif job[0] == "compose_pair":
-                compose(job[1], job[2], job[3], job[4])
+                compose(job[1], job[2], job[3], job[4], *job[5:])
+            elif job[0] == "pdf":
+                import pymupdf as fitz
+                SCR.mkdir(parents=True, exist_ok=True)
+                src = SCR / (job[2] + ".src.png")
+                fitz.open(job[1])[0].get_pixmap(dpi=120).save(src)
+                compose([src], job[2], job[3], job[4])
             elif job[0] == "hours":
                 draw_hours(job[1])
         draw_where(c)
