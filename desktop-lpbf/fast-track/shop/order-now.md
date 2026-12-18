@@ -189,9 +189,11 @@ Mountain), through a lab Pi on BYU's network, and each read was checked by hand 
 only in part; section 9 lists them. The critical-path pages that could be read without the Pi were read again at
 00:56-02:07 UTC on Dec 17 (5:56-7:07 pm Mountain on Wed Dec 16): 52 lines of
 32 rows. No lead time read on Dec 16 changed, but C3's opto input board, read for the first time, ships in
-6-10 days (section 9). The rows that blocked the runner then were read through the lab Pi at 03:14-04:48 UTC
-(8:14-9:48 pm Mountain on Wed Dec 16): 36 lines of L1, L3, L4, L5b, G5, B1, C1, G2c, G2d, G4b, G5b, G5c, P2, P3, P4, P5, P6, STOCK. **Every first
+6-10 days (section 9). The rows that blocked the runner then were read through the lab Pi at 03:14-03:33 UTC
+(8:14-8:33 pm Mountain on Wed Dec 16): 14 lines of L1, L3, L4, L5b, G5, B1, C1. **Every first
 choice is still listed, at Dec 16's price and delivery**; McMaster refused the Pi, so its Dec 16 reads stand (section 9).
+Issue 495's supply rows were read after that, at 03:46-04:48 UTC: 22 lines of G2c, G2d, G4b, G5b, G5c, P2, P3, P4, P5, P6, STOCK
+([`out/live-reads-2026-12-17-supply.csv`](out/live-reads-2026-12-17-supply.csv)).
 **Nothing has been ordered. ME Orders and approvals are Sterling's.** The tables give each page's own price; the prose
 rounds anything over $1,000 to the nearest $500.
 
@@ -799,7 +801,7 @@ written-procedures run's.
 | parcels: most rows | Department of Mechanical Engineering, 350 Engineering Building (350 EB), Brigham Young University, Provo, UT 84602; "Attn:" whoever placed the order, and "for CB 154, desktop LPBF". Carriers deliver through BYU Mail Services (closed Dec 24-25 and Dec 31 - Jan 1) | CB 154: optics boxed, with desiccant, away from the powder; electronics in their antistatic bags; fasteners in labeled bags; the used one-offs (L1, L3, L4, L5b, G5) boxed until their 30-day checks pass |
 | freight over 70 lb, and LTL: the laser (L1) and the bench (B1) | the ELLB freight dock, 2350 N. Freedom Blvd, Provo, with the same attention line | CB 154 |
 | argon (G2) | the gas supplier delivers to CB 154 on the lab's account. FT-1's one cylinder is a third in CB 154, beside the atomizer's two, pending EHS (Sterling, Dec 17); the second (G2b) is `later` | upright on S22's wall bracket, strapped twice, capped whenever no regulator is on, tagged FULL, IN USE or EMPTY |
-| build powder (P2): a hazmat parcel, UN 1309 or UN 1396 as its SDS says | ask EHS first: through Mail Services to 350 EB, or straight to CB 154 | sealed, in the atomizer's powder storage in CB 154 (S21's own cabinet is `later`); opened only under argon in the glove bag, bonded to ground; reused powder in S21's steel cans, one lot a can; each opening logged in [`../supply/powder-lot-record.md`](../supply/powder-lot-record.md) |
+| build powder (P2): a hazmat parcel, UN 1309 or UN 1396 as its SDS says | ask EHS first: through Mail Services to 350 EB, or straight to CB 154 | sealed, in the atomizer's powder storage in CB 154 (S21's own cabinet is bought only if EHS asks for one); opened only under argon in the glove bag, bonded to ground; reused powder in S21's steel cans, one lot a can; each opening logged in [`../supply/powder-lot-record.md`](../supply/powder-lot-record.md) |
 | metal stock, Macor and the gauges | parcels, as above | 117 EB's stock rack, tagged with the piece ids (section 6) |
 
 Ask EHS, with the day-0 questions: where 22 lb of aluminum powder may be kept (NFPA 660's notice and written plan from
@@ -857,7 +859,7 @@ Ask EHS, with the day-0 questions: where 22 lb of aluminum powder may be kept (N
       note by the buy buttons, so check it before ordering. The browser got "Access Denied".
 
     Check each used one-off on Thursday before paying: any of them can sell at any time.
-- **Read again through the lab Pi at 03:14-04:48 UTC on Dec 17 (8:14-9:48 pm Mountain on Dec 16)**
+- **Read again through the lab Pi at 03:14-03:33 UTC on Dec 17 (8:14-8:33 pm Mountain on Dec 16)**
   ([`out/live-reads-2026-12-17-pi.csv`](out/live-reads-2026-12-17-pi.csv)), at Sterling's request: the rows that blocked
   the runner. As on Dec 16: headed Chrome on the runner, its traffic through a lab Pi on BYU's network (AS6510), and
   each page loaded over DevTools, with no typing, clicks, sign-in, cart or forms. Each line replaces its earlier one.

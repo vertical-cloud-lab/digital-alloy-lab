@@ -806,8 +806,12 @@ def write_doc(rows, outside, live, T):
     utc = sorted(x["read_utc"][11:16] for v in live.values() for x in v if x["read_utc"].startswith("2026-12-16"))
     t0, t1 = utc[0], utc[-1]
     is17 = lambda x: x["read_utc"].startswith("2026-12-17") and x["read_utc"] < "2026-12-17T03"   # 00:56-02:07 UTC
-    # the Pi re-read, 03:14-03:33 UTC (and #495's supply reads that night); Dec 18's reads are not part of it
-    isPi = lambda x: "2026-12-17T03" <= x["read_utc"] < "2026-12-18"
+    # the Pi re-read, 03:14-03:33 UTC; #495's supply reads followed (03:46-04:48 UTC, their own file), and Dec 18's
+    # reads are apart from both
+    isPi = lambda x: "2026-12-17T03" <= x["read_utc"] < "2026-12-17T03:40"
+    is495 = lambda x: "2026-12-17T03:40" <= x["read_utc"] < "2026-12-18"
+    re495 = sorted(x["read_utc"][11:16] for v in live.values() for x in v if is495(x))
+    re495_ids = sorted({x["id"] for v in live.values() for x in v if is495(x)})
     re17 = sorted(x["read_utc"][11:16] for v in live.values() for x in v if is17(x))
     re17_ids = {x["id"] for v in live.values() for x in v if is17(x)}
     rePi = sorted(x["read_utc"][11:16] for v in live.values() for x in v if isPi(x))
@@ -858,6 +862,8 @@ only in part; section 9 lists them. The critical-path pages that could be read w
 6-10 days (section 9). The rows that blocked the runner then were read through the lab Pi at {rePi[0]}-{rePi[-1]} UTC
 ({mt17(rePi[0])}-{mt17(rePi[-1])} pm Mountain on Wed Dec 16): {len(rePi)} lines of {', '.join(rePi_ids)}. **Every first
 choice is still listed, at Dec 16's price and delivery**; McMaster refused the Pi, so its Dec 16 reads stand (section 9).
+Issue 495's supply rows were read after that, at {re495[0]}-{re495[-1]} UTC: {len(re495)} lines of {', '.join(re495_ids)}
+([`out/live-reads-2026-12-17-supply.csv`](out/live-reads-2026-12-17-supply.csv)).
 **Nothing has been ordered. ME Orders and approvals are Sterling's.** The tables give each page's own price; the prose
 rounds anything over $1,000 to the nearest $500.
 
@@ -1153,7 +1159,7 @@ written-procedures run's.
 | parcels: most rows | Department of Mechanical Engineering, 350 Engineering Building (350 EB), Brigham Young University, Provo, UT 84602; "Attn:" whoever placed the order, and "for CB 154, desktop LPBF". Carriers deliver through BYU Mail Services (closed Dec 24-25 and Dec 31 - Jan 1) | CB 154: optics boxed, with desiccant, away from the powder; electronics in their antistatic bags; fasteners in labeled bags; the used one-offs (L1, L3, L4, L5b, G5) boxed until their 30-day checks pass |
 | freight over 70 lb, and LTL: the laser (L1) and the bench (B1) | the ELLB freight dock, 2350 N. Freedom Blvd, Provo, with the same attention line | CB 154 |
 | argon (G2) | the gas supplier delivers to CB 154 on the lab's account. FT-1's one cylinder is a third in CB 154, beside the atomizer's two, pending EHS (Sterling, Dec 17); the second (G2b) is `later` | upright on S22's wall bracket, strapped twice, capped whenever no regulator is on, tagged FULL, IN USE or EMPTY |
-| build powder (P2): a hazmat parcel, UN 1309 or UN 1396 as its SDS says | ask EHS first: through Mail Services to 350 EB, or straight to CB 154 | sealed, in the atomizer's powder storage in CB 154 (S21's own cabinet is `later`); opened only under argon in the glove bag, bonded to ground; reused powder in S21's steel cans, one lot a can; each opening logged in [`../supply/powder-lot-record.md`](../supply/powder-lot-record.md) |
+| build powder (P2): a hazmat parcel, UN 1309 or UN 1396 as its SDS says | ask EHS first: through Mail Services to 350 EB, or straight to CB 154 | sealed, in the atomizer's powder storage in CB 154 (S21's own cabinet is bought only if EHS asks for one); opened only under argon in the glove bag, bonded to ground; reused powder in S21's steel cans, one lot a can; each opening logged in [`../supply/powder-lot-record.md`](../supply/powder-lot-record.md) |
 | metal stock, Macor and the gauges | parcels, as above | 117 EB's stock rack, tagged with the piece ids (section 6) |
 
 Ask EHS, with the day-0 questions: where 22 lb of aluminum powder may be kept (NFPA 660's notice and written plan from
