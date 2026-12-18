@@ -1992,10 +1992,11 @@ targets:
       features.
     letter_part: printed Ti-6Al-4V A350 XWB bracket (pylon bracket as reference)
     letter_volume_hint: >-
-      56 parts in serial production, with recurring deliveries to Boeing and Airbus (Nov 2025):
-      https://mfn.se/all/a/norsk-titanium/nti-norsk-titanium-third-quarter-operational-update-d7f06323 ; serial
-      deliveries to Airbus grew in the third quarter of 2026, and a third Airbus production order under its 2024
-      master supply agreement was under discussion (Nov 2026):
+      More than 2,000 of its printed structural parts installed on aircraft (its site, Dec 2026):
+      https://www.norsktitanium.com/ ; 56 parts in serial production, with recurring deliveries to Boeing and Airbus
+      (Nov 2025): https://mfn.se/all/a/norsk-titanium/nti-norsk-titanium-third-quarter-operational-update-d7f06323 ;
+      serial deliveries to Airbus grew in the third quarter of 2026, and a third Airbus production order under its
+      2024 master supply agreement was under discussion (Nov 2026):
       https://www.inderes.fi/en/releases/norsk-titanium-operational-update-third-quarter-2026
     letter_qualification_route: >-
       Airbus material and process qualification, then EASA/FAA approval, as for its A350 Lower Frame Fitting
@@ -2011,13 +2012,16 @@ targets:
     - https://www.metal-am.com/norsk-titanium-signs-qualification-agreement-with-airbus/
     - https://mfn.se/all/a/norsk-titanium/nti-norsk-titanium-third-quarter-operational-update-d7f06323
     - https://www.inderes.fi/en/releases/norsk-titanium-operational-update-third-quarter-2026
+    - https://www.norsktitanium.com/
     notes: >-
       Norwegian company; the production plant is in Plattsburgh, New York. Its process is wire-fed Rapid Plasma
       Deposition, not powder bed. A Mar 2026 collaboration agreement also puts one of its machines at an Airbus site
       in Varel, Germany. The CEO's quoted remarks (Jun 2026) are about RPD and the A350 part's certification. Its
       quarterly updates (Nov 2025 and Nov 2026) count parts in serial production but give no unit volumes and name
       neither the A350 nor the 787. The Nov 2026 update also reports deliveries under a development contract for
-      submarine applications, a lead for the Navy thread (#574).
+      submarine applications, a lead for the Navy thread (#574). Its home page (read 18 Dec 2026) claims the world's
+      first FAA-approved printed structural parts, more than 2,000 installed on aircraft, and MMPDS-published material
+      data.
   - part_id: P4-pylonbracket
     target: Airbus
     unit_or_program: >-
