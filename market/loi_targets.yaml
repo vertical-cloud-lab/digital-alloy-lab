@@ -2636,8 +2636,10 @@ targets:
     letter_they_provide: Requirements, RF test.
     likelihood: 2
     likelihood_reason: Large prime.
-    value: 3
-    value_reason: Credible user of the family, low volume.
+    value: 2
+    value_reason: >-
+      Builds feed horns for a microwave imager, but its channels run from 10.85 to 89 GHz (WMO OSCAR), well below the
+      anchor's band, and only two satellites are planned.
     confidence: verified
     sources:
     - https://www.baesystems.com/en/product/wsf-m
@@ -2646,11 +2648,13 @@ targets:
     - >-
       https://www.baesystems.com/en-us/article/bae-systems-built-weather-satellite-launches-as-part-of-us-space-force-environmental-monitoring-program
     - https://jobs.baesystems.com/global/en/life-in-colorado
+    - https://space.oscar.wmo.int/instruments/view/mwi_wsf_m
     notes: >-
       Its Nov 2026 WSF-M fact sheet (D3395) gives the second satellite's schedule and replaces the earlier, conflicting
       dates. Its Colorado page puts Space & Mission Systems' headquarters across Broomfield, Boulder and Westminster,
       with space-system manufacturing and large test chambers on the Boulder campus; the WSF-M build site itself is
-      not named. The radiometer's channels are not given, so whether it uses horns in the anchor's band is unknown.
+      not named. Value lowered from 3 to 2 on 18 Dec: WMO OSCAR lists the WSF-M imager's channels at 10.85, 18.85,
+      23.8, 36.75, 37.3 and 89 GHz, none near 118 GHz.
   - part_id: P6-horn
     target: Muon Space
     unit_or_program: Microwave sounding instrument under NOAA TMATE
