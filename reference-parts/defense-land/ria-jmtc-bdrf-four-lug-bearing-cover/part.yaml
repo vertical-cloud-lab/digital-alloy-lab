@@ -2,7 +2,7 @@ slug: ria-jmtc-bdrf-four-lug-bearing-cover
 part: BDR&F bearing cover, a four-lug flange with a machined stepped spigot, 3D printed in metal and machined at
   the RIA-JMTC Advanced Manufacturing Center of Excellence
 catalog_id: ria-jmtc-bdrf-four-lug-bearing-cover
-generated_utc: '2026-12-18T03:42:51Z'
+generated_utc: '2026-12-18T14:59:29Z'
 fidelity:
   grade: C
   reason: 'shape read from DVIDS''s photo of the part in a soldier''s hands (S2) and scaled from the thumb on its
@@ -26,7 +26,7 @@ sources:
     title: RIA-JMTC Advanced Manufacturing Center of Excellence celebrates five years of success as it transforms
       Army sustainment with BDR&F (image series; DVIDS image 8406695)
     org: RIA-JMTC (via DVIDS)
-    date: '2024-02-27'
+    date: '2023-09-26'
     url: https://www.dvidshub.net/image/8406695
     license: US-gov public domain
     used_for: 'photo of the part held in two hands (1000 x 667 px thumbnail), looking down about 29 deg onto the

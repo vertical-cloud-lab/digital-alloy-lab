@@ -223,7 +223,7 @@ Sources: [S1](https://doi.org/10.4271/2024-01-3814) Structural Repair for Stryke
 
 [<img src="ria-jmtc-bdrf-four-lug-bearing-cover/render.png" width="640" alt="render of ria-jmtc-bdrf-four-lug-bearing-cover">](ria-jmtc-bdrf-four-lug-bearing-cover/RECONSTRUCTION.md)
 
-**Grade C** · Metal 3D printing (process not stated; a series photo of a B · 17-4PH · 191 × 191 × 39 mm · FT-1: 0.28x on T3 · status: qualified; BDR&F temporary-use part made at RIA-JMTC, photo  · [`ria-jmtc-bdrf-four-lug-bearing-cover/`](ria-jmtc-bdrf-four-lug-bearing-cover/RECONSTRUCTION.md)
+**Grade C** · Metal 3D printing (process not stated; a series photo of a B · 17-4PH · 191 × 191 × 39 mm · FT-1: 0.28x on T3 · status: approved for temporary use (BDR&F, at program level [S3]); m · [`ria-jmtc-bdrf-four-lug-bearing-cover/`](ria-jmtc-bdrf-four-lug-bearing-cover/RECONSTRUCTION.md)
 
 Sources: [S1](https://www.army.mil/article/276347/ria_jmtc_advanced_manufacturing_center_of_excellence_celebrates_five_years_of_success_with_bdrf_program) RIA-JMTC Advanced Manufacturing Center of Excellence celebrates five years of success with · [S2](https://www.dvidshub.net/image/8406695) RIA-JMTC Advanced Manufacturing Center of Excellence celebrates five years of success as i · [S3](https://www.army.mil/article/283566) Additive manufacturing advances support Army ground vehicle readiness, extend fight · [S4](https://www.dvidshub.net/image/8406629) RIA-JMTC Advanced Manufacturing Center of Excellence celebrates five years of success as i
 
@@ -231,7 +231,7 @@ Sources: [S1](https://www.army.mil/article/276347/ria_jmtc_advanced_manufacturin
 
 [<img src="ria-jmtc-bdrf-tacom-12505999-004-am-eye-link-rod/render.png" width="640" alt="render of ria-jmtc-bdrf-tacom-12505999-004-am-eye-link-rod">](ria-jmtc-bdrf-tacom-12505999-004-am-eye-link-rod/RECONSTRUCTION.md)
 
-**Grade C** · Metal 3D printing (process not stated; raised lettering and  · 17-4PH · 248 × 33 × 18 mm · FT-1: 0.46x on T3 · status: qualified; BDR&F temporary-use part made at RIA-JMTC, photo  · [`ria-jmtc-bdrf-tacom-12505999-004-am-eye-link-rod/`](ria-jmtc-bdrf-tacom-12505999-004-am-eye-link-rod/RECONSTRUCTION.md)
+**Grade C** · Metal 3D printing (process not stated; raised lettering and  · 17-4PH · 248 × 33 × 18 mm · FT-1: 0.46x on T3 · status: approved for temporary use (BDR&F, at program level [S3]); m · [`ria-jmtc-bdrf-tacom-12505999-004-am-eye-link-rod/`](ria-jmtc-bdrf-tacom-12505999-004-am-eye-link-rod/RECONSTRUCTION.md)
 
 Sources: [S1](https://www.dvidshub.net/image/8406626) RIA-JMTC Advanced Manufacturing Center of Excellence celebrates five years of success as i · [S2](https://www.army.mil/article/276347/ria_jmtc_advanced_manufacturing_center_of_excellence_celebrates_five_years_of_success_with_bdrf_program) RIA-JMTC Advanced Manufacturing Center of Excellence celebrates five years of success with · [S3](https://www.army.mil/article/283566) Additive manufacturing advances support Army ground vehicle readiness, extend fight
 
@@ -462,7 +462,7 @@ Sources: [S1](https://www.dvidshub.net/news/492379/ria-jmtcs-3d-printing-revolut
 
 [<img src="ria-jmtc-one-piece-burner-cone/render.png" width="640" alt="render of ria-jmtc-one-piece-burner-cone">](ria-jmtc-one-piece-burner-cone/RECONSTRUCTION.md)
 
-**Grade D** · Metal 3D printing (process not stated) [S1] · IN625 · 150 × 150 × 172 mm · FT-1: 0.1x on D40 · status: fielded; reprinted as a single, more robust piece that elimi · [`ria-jmtc-one-piece-burner-cone/`](ria-jmtc-one-piece-burner-cone/RECONSTRUCTION.md)
+**Grade D** · Metal 3D printing (process not stated) [S1] · IN625 · 150 × 150 × 172 mm · FT-1: 0.1x on D40 · status: made; reprinted as a single, more robust piece, 'eliminating · [`ria-jmtc-one-piece-burner-cone/`](ria-jmtc-one-piece-burner-cone/RECONSTRUCTION.md)
 
 Sources: [S1](https://www.dvidshub.net/news/492379/ria-jmtcs-3d-printing-revolutionizes-military-readiness-uniting-best-and-brightest-industry) RIA-JMTC's 3D printing revolutionizes military readiness, uniting the best and brightest i · [S2](https://www.dvidshub.net/image/8905885) RIA-JMTC's 3D printing revolutionizes military readiness (connected image 8905885) · [S3](https://www.dvidshub.net/image/8905893) RIA-JMTC's 3D printing revolutionizes military readiness (connected image 8905893)
 

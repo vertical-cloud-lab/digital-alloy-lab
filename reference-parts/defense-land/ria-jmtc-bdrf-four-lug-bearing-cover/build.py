@@ -22,7 +22,7 @@ S = [
                                    "parts printed and made in hours or days, typically shipped within a week"),
     Source("S2", "RIA-JMTC Advanced Manufacturing Center of Excellence celebrates five years of success as it "
                  "transforms Army sustainment with BDR&F (image series; DVIDS image 8406695)", "RIA-JMTC (via DVIDS)",
-           "2024-02-27", "https://www.dvidshub.net/image/8406695", "US-gov public domain",
+           "2023-09-26", "https://www.dvidshub.net/image/8406695", "US-gov public domain",
            "photo of the part held in two hands (1000 x 667 px thumbnail), looking down about 29 deg onto the spigot "
            "side: as-printed flange and lugs, machined stepped spigot and bore, '#3' in marker; every dimension is "
            "read from it, scaled from the thumb on its near edge"),
