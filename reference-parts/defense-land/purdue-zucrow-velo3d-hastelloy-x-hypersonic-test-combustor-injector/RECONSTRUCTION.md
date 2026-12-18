@@ -4,7 +4,7 @@ A fuel injector for the test combustor that Purdue's Zucrow Laboratories built w
 
 Catalog row `purdue-zucrow-velo3d-hastelloy-x-hypersonic-test-combustor-injector` in [`../catalog.md`](../catalog.md). Process Laser powder bed fusion (Velo3D Sapphire), light cleanup machining, material Hastelloy X. **Fidelity D**: the shape and proportions are read from the one published photo of the five printed variants (S3), but nothing of known size is in the frame and no dimension is published, so the 60 mm body diameter is an estimate (+-40 %) and every other length is a ratio of it. The internal passages (where fuel and air enter, the vane angle) are not visible and are drawn plausibly.
 
-Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its source), [`purdue-zucrow-velo3d-hastelloy-x-hypersonic-test-combustor-injector.step`](purdue-zucrow-velo3d-hastelloy-x-hypersonic-test-combustor-injector.step), [`purdue-zucrow-velo3d-hastelloy-x-hypersonic-test-combustor-injector.stl`](purdue-zucrow-velo3d-hastelloy-x-hypersonic-test-combustor-injector.stl), [`part.yaml`](part.yaml), [`render.png`](render.png). Rebuild with `python build.py` in the CadQuery environment.
+Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its source), [`part.yaml`](part.yaml), [`render.png`](render.png). `purdue-zucrow-velo3d-hastelloy-x-hypersonic-test-combustor-injector.step` and `purdue-zucrow-velo3d-hastelloy-x-hypersonic-test-combustor-injector.stl` are in the release zip, not in git ([STEP and STL files](../README.md#step-and-stl-files)). Rebuild with `python build.py` in the CadQuery environment.
 
 ![render](render.png)
 

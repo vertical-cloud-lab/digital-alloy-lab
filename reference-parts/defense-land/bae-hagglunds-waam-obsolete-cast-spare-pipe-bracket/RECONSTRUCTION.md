@@ -4,7 +4,7 @@ A cast spare of a BAE Systems Hägglunds tracked vehicle that its supplier no lo
 
 Catalog row `bae-hagglunds-waam-obsolete-cast-spare-pipe-bracket` in [`../catalog.md`](../catalog.md). Process Wire-arc DED (WAAM, cold metal transfer), Elgamatic 135 steel wire; sandblasted, material Carbon steel. **Fidelity D**: the thesis (S1) describes the features in words and gives the mass (about 4 kg), but none of its figures could be read here and it publishes no dimension; the layout is a plausible arrangement of the described features, and every size is an estimate chosen so the steel model weighs 4 kg.
 
-Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its source), [`bae-hagglunds-waam-obsolete-cast-spare-pipe-bracket.step`](bae-hagglunds-waam-obsolete-cast-spare-pipe-bracket.step), [`bae-hagglunds-waam-obsolete-cast-spare-pipe-bracket.stl`](bae-hagglunds-waam-obsolete-cast-spare-pipe-bracket.stl), [`part.yaml`](part.yaml), [`render.png`](render.png). Rebuild with `python build.py` in the CadQuery environment.
+Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its source), [`part.yaml`](part.yaml), [`render.png`](render.png). `bae-hagglunds-waam-obsolete-cast-spare-pipe-bracket.step` and `bae-hagglunds-waam-obsolete-cast-spare-pipe-bracket.stl` are in the release zip, not in git ([STEP and STL files](../README.md#step-and-stl-files)). Rebuild with `python build.py` in the CadQuery environment.
 
 ![render](render.png)
 

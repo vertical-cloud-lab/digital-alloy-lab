@@ -4,7 +4,7 @@ An actuating arm (lever) in one of the M88 Hercules recovery vehicle's mechanica
 
 Catalog row `tacom-bdrf-m88-actuating-arm` in [`../catalog.md`](../catalog.md). Process Metal AM at RIA-JMTC (process not stated; LPBF assumed), from a scan and CAD model, material 17-4PH. **Fidelity D**: nothing about the arm is public beyond its name and that it beat the original in key tests (S1): no photo, dimension, function or alloy. It is drawn as a generic forged-style actuating lever (a keyed drive boss and a clevis eye joined by an I-section arm). RIA-JMTC prints in steel and titanium (S1); 17-4PH steel is assumed for the mass.
 
-Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its source), [`tacom-bdrf-m88-actuating-arm.step`](tacom-bdrf-m88-actuating-arm.step), [`tacom-bdrf-m88-actuating-arm.stl`](tacom-bdrf-m88-actuating-arm.stl), [`part.yaml`](part.yaml), [`render.png`](render.png). Rebuild with `python build.py` in the CadQuery environment.
+Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its source), [`part.yaml`](part.yaml), [`render.png`](render.png). `tacom-bdrf-m88-actuating-arm.step` and `tacom-bdrf-m88-actuating-arm.stl` are in the release zip, not in git ([STEP and STL files](../README.md#step-and-stl-files)). Rebuild with `python build.py` in the CadQuery environment.
 
 ![render](render.png)
 

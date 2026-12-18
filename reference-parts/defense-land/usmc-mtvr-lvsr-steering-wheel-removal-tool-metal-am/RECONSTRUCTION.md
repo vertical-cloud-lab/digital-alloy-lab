@@ -4,7 +4,7 @@ Maintenance tool for the steering wheel of the Marine Corps' MTVR and LVSR truck
 
 Catalog row `usmc-mtvr-lvsr-steering-wheel-removal-tool-metal-am` in [`../catalog.md`](../catalog.md). Process Metal binder jetting on an HP Metal Jet (green part, debind, sinter) at an industry partner (S5), material 17-4PH. **Fidelity C**: shape read from DVIDS's photo of four green puller plates under gloved hands (S2), scaled from the glove fingers (+-20 %) and shrunk by an assumed 14 % binder-jet sintering shrinkage. The kit's other printed pieces seen in the photo (flat bars, threaded tubes, a small collar) are not modeled. The alloy is 17-4 stainless steel (S5).
 
-Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its source), [`usmc-mtvr-lvsr-steering-wheel-removal-tool-metal-am.step`](usmc-mtvr-lvsr-steering-wheel-removal-tool-metal-am.step), [`usmc-mtvr-lvsr-steering-wheel-removal-tool-metal-am.stl`](usmc-mtvr-lvsr-steering-wheel-removal-tool-metal-am.stl), [`part.yaml`](part.yaml), [`render.png`](render.png). Rebuild with `python build.py` in the CadQuery environment.
+Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its source), [`part.yaml`](part.yaml), [`render.png`](render.png). `usmc-mtvr-lvsr-steering-wheel-removal-tool-metal-am.step` and `usmc-mtvr-lvsr-steering-wheel-removal-tool-metal-am.stl` are in the release zip, not in git ([STEP and STL files](../README.md#step-and-stl-files)). Rebuild with `python build.py` in the CadQuery environment.
 
 ![render](render.png)
 

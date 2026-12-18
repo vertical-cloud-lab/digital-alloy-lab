@@ -4,7 +4,7 @@ Base plate that spreads a vehicle jack's load on soft ground so a Humvee can be 
 
 Catalog row `humvee-lift-baseplate-spee3d-usmc-itx-4-23` in [`../catalog.md`](../catalog.md). Process Cold spray AM (SPEE3D WarpSPEE3D), post-processed in the field, material Al 6061. **Fidelity C**: shape and size read from SPEE3D's photo of a Marine drilling the as-sprayed plate (S3): a ribbed disc with a raised rim, eight radial ribs and a central hub with a round socket and two lugs. Scaled from the drill's chuck and a cutting-fluid bottle in the frame (about 0.70 mm/px, +-15 %); the model then comes within about 5 % of the stated 31 lb of aluminum (S1), which sets the floor thickness. S1 says aluminum; SPEE3D's aluminum feedstock is 6061, so Al 6061 is assumed.
 
-Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its source), [`humvee-lift-baseplate-spee3d-usmc-itx-4-23.step`](humvee-lift-baseplate-spee3d-usmc-itx-4-23.step), [`humvee-lift-baseplate-spee3d-usmc-itx-4-23.stl`](humvee-lift-baseplate-spee3d-usmc-itx-4-23.stl), [`part.yaml`](part.yaml), [`render.png`](render.png). Rebuild with `python build.py` in the CadQuery environment.
+Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its source), [`part.yaml`](part.yaml), [`render.png`](render.png). `humvee-lift-baseplate-spee3d-usmc-itx-4-23.step` and `humvee-lift-baseplate-spee3d-usmc-itx-4-23.stl` are in the release zip, not in git ([STEP and STL files](../README.md#step-and-stl-files)). Rebuild with `python build.py` in the CadQuery environment.
 
 ![render](render.png)
 

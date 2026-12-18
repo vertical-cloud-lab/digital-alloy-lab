@@ -4,7 +4,7 @@ Retainer (latch) of one of the MT-LB's air-firing hatches, the roof hatches the 
 
 Catalog row `fdf-mt-lb-air-firing-hatch-retainer-lpbf` in [`../catalog.md`](../catalog.md). Process LPBF (SLM280 Twin or EOS M290), material Maraging 300. **Fidelity D**: the shape is read from S1's Picture 3(c), a render of the scanned retainer: a flat latch arm with a pivot eye, a second hole, a bent end with a small hole and a catch tooth. No dimension is published and the picture has no scale, so the size is a typical hatch latch's (180 mm long, +-35 %). S1 names two alloys for the five parts without saying which part used which; maraging steel is assumed for the mass.
 
-Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its source), [`fdf-mt-lb-air-firing-hatch-retainer-lpbf.step`](fdf-mt-lb-air-firing-hatch-retainer-lpbf.step), [`fdf-mt-lb-air-firing-hatch-retainer-lpbf.stl`](fdf-mt-lb-air-firing-hatch-retainer-lpbf.stl), [`part.yaml`](part.yaml), [`render.png`](render.png). Rebuild with `python build.py` in the CadQuery environment.
+Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its source), [`part.yaml`](part.yaml), [`render.png`](render.png). `fdf-mt-lb-air-firing-hatch-retainer-lpbf.step` and `fdf-mt-lb-air-firing-hatch-retainer-lpbf.stl` are in the release zip, not in git ([STEP and STL files](../README.md#step-and-stl-files)). Rebuild with `python build.py` in the CadQuery environment.
 
 ![render](render.png)
 

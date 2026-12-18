@@ -4,7 +4,7 @@ Lever in the fuel shut-off linkage of the M113A3 armored personnel carrier's die
 
 Catalog row `ria-jmtc-m113a3-fuel-shutoff-arm-lpbf` in [`../catalog.md`](../catalog.md). Process LPBF, from a 3D scan of the cast original, material AlSi10Mg. **Fidelity D**: no photo, drawing or dimension of the arm is public (S1's photos show training only). It is drawn as a generic clamp-hub control lever: a split hub with a pinch bolt on the shut-off shaft, a main arm to a cable-pin boss and a short return-spring arm. The printed alloy is not stated; AlSi10Mg, the like-for-like LPBF replacement for cast aluminum, is assumed (a steel such as 17-4PH is as likely, given the original's failures).
 
-Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its source), [`ria-jmtc-m113a3-fuel-shutoff-arm-lpbf.step`](ria-jmtc-m113a3-fuel-shutoff-arm-lpbf.step), [`ria-jmtc-m113a3-fuel-shutoff-arm-lpbf.stl`](ria-jmtc-m113a3-fuel-shutoff-arm-lpbf.stl), [`part.yaml`](part.yaml), [`render.png`](render.png). Rebuild with `python build.py` in the CadQuery environment.
+Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its source), [`part.yaml`](part.yaml), [`render.png`](render.png). `ria-jmtc-m113a3-fuel-shutoff-arm-lpbf.step` and `ria-jmtc-m113a3-fuel-shutoff-arm-lpbf.stl` are in the release zip, not in git ([STEP and STL files](../README.md#step-and-stl-files)). Rebuild with `python build.py` in the CadQuery environment.
 
 ![render](render.png)
 

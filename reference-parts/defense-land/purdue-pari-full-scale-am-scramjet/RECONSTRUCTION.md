@@ -4,7 +4,7 @@ Ground test article: a full-scale scramjet (supersonic-combustion ramjet) combus
 
 Catalog row `purdue-pari-full-scale-am-scramjet` in [`../catalog.md`](../catalog.md). Process Laser powder bed fusion on a GE Concept Laser X Line 2000R at PARI (S2); alloy not published (a nickel superalloy assumed), material IN718. **Fidelity D**: only the end flange and bore are seen (end-on, in a copyrighted press photo scaled from a person, about +-25 %); the length is an estimate for an X-51A-class direct-connect engine. The flowpath is drawn as a plain round duct with constant wall: the real combustor, fuel injection and embedded cooling channels are not published and are not drawn. Useful for size, mass and print behavior only.
 
-Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its source), [`purdue-pari-full-scale-am-scramjet.step`](purdue-pari-full-scale-am-scramjet.step), [`purdue-pari-full-scale-am-scramjet.stl`](purdue-pari-full-scale-am-scramjet.stl), [`part.yaml`](part.yaml), [`render.png`](render.png). Rebuild with `python build.py` in the CadQuery environment.
+Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its source), [`part.yaml`](part.yaml), [`render.png`](render.png). `purdue-pari-full-scale-am-scramjet.step` and `purdue-pari-full-scale-am-scramjet.stl` are in the release zip, not in git ([STEP and STL files](../README.md#step-and-stl-files)). Rebuild with `python build.py` in the CadQuery environment.
 
 ![render](render.png)
 

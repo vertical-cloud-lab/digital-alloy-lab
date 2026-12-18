@@ -4,7 +4,7 @@ End cover of a water pump valve in a boiler system that Rock Island Arsenal's pr
 
 Catalog row `ria-jmtc-boiler-water-pump-valve-cover` in [`../catalog.md`](../catalog.md). Process Metal AM (process not stated; powder-bed texture), faces, bores and ports machined, material 316L. **Fidelity C**: the plan layout of both faces is read from DVIDS's two face-on photos (S2, S3) and scaled from the ports' thread, identified as 1-1/4 in NPT from its diameter-to-pitch ratio (+-20 %, including the perspective allowance; a metric M27 x 1.5 port would make the cover 0.7x as large). Neither photo shows heights: the flange, dome, rib, cavity and boss heights are estimates. The alloy is not published: 316L, a common printed stainless for water service, is assumed for the mass.
 
-Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its source), [`ria-jmtc-boiler-water-pump-valve-cover.step`](ria-jmtc-boiler-water-pump-valve-cover.step), [`ria-jmtc-boiler-water-pump-valve-cover.stl`](ria-jmtc-boiler-water-pump-valve-cover.stl), [`part.yaml`](part.yaml), [`render.png`](render.png). Rebuild with `python build.py` in the CadQuery environment.
+Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its source), [`part.yaml`](part.yaml), [`render.png`](render.png). `ria-jmtc-boiler-water-pump-valve-cover.step` and `ria-jmtc-boiler-water-pump-valve-cover.stl` are in the release zip, not in git ([STEP and STL files](../README.md#step-and-stl-files)). Rebuild with `python build.py` in the CadQuery environment.
 
 ![render](render.png)
 

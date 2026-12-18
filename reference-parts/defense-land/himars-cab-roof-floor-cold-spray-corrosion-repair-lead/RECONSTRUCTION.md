@@ -4,7 +4,7 @@ Crew cab roof of the M142 HIMARS launcher's truck (a vehicle part, not part of t
 
 Catalog row `himars-cab-roof-floor-cold-spray-corrosion-repair-lead` in [`../catalog.md`](../catalog.md). Process Hand-held cold spray corrosion repair on the existing cab (commercial systems, model not stated), material Al 5083. **Fidelity D**: no photo or dimension of the roof or the repair is published; the panel is a typical cab roof sized inside the vehicle's published 2.44 m width (S4), with an estimated depth, sheet thickness and stiffeners. The cab's armor and the corroded area are not published and not modeled. The alloy is not stated: LEAD repairs several aluminum alloys and a high-hard steel (S2), and an aluminum armor alloy (5083) is assumed for mass.
 
-Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its source), [`himars-cab-roof-floor-cold-spray-corrosion-repair-lead.step`](himars-cab-roof-floor-cold-spray-corrosion-repair-lead.step), [`himars-cab-roof-floor-cold-spray-corrosion-repair-lead.stl`](himars-cab-roof-floor-cold-spray-corrosion-repair-lead.stl), [`part.yaml`](part.yaml), [`render.png`](render.png). Rebuild with `python build.py` in the CadQuery environment.
+Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its source), [`part.yaml`](part.yaml), [`render.png`](render.png). `himars-cab-roof-floor-cold-spray-corrosion-repair-lead.step` and `himars-cab-roof-floor-cold-spray-corrosion-repair-lead.stl` are in the release zip, not in git ([STEP and STL files](../README.md#step-and-stl-files)). Rebuild with `python build.py` in the CadQuery environment.
 
 ![render](render.png)
 

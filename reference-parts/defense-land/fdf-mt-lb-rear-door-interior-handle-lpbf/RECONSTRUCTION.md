@@ -4,7 +4,7 @@ Interior handle of the MT-LB's rear (troop) doors: the crew's lever on the latch
 
 Catalog row `fdf-mt-lb-rear-door-interior-handle-lpbf` in [`../catalog.md`](../catalog.md). Process LPBF (SLM280 Twin or EOS M290), material Maraging 300. **Fidelity D**: the shape is read from S1's Picture 3(a), a render of the scanned handle: a hub on a keyed shaft, a long arm ending in a grip pin and a short arm ending in a boss and a small tab, at about 100 deg. No dimension is published and the picture has no scale, so the size is a typical door lever's (130 mm hub to pin, +-35 %). S1 names two alloys for the five parts without saying which part used which; maraging steel is assumed for the mass.
 
-Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its source), [`fdf-mt-lb-rear-door-interior-handle-lpbf.step`](fdf-mt-lb-rear-door-interior-handle-lpbf.step), [`fdf-mt-lb-rear-door-interior-handle-lpbf.stl`](fdf-mt-lb-rear-door-interior-handle-lpbf.stl), [`part.yaml`](part.yaml), [`render.png`](render.png). Rebuild with `python build.py` in the CadQuery environment.
+Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its source), [`part.yaml`](part.yaml), [`render.png`](render.png). `fdf-mt-lb-rear-door-interior-handle-lpbf.step` and `fdf-mt-lb-rear-door-interior-handle-lpbf.stl` are in the release zip, not in git ([STEP and STL files](../README.md#step-and-stl-files)). Rebuild with `python build.py` in the CadQuery environment.
 
 ![render](render.png)
 

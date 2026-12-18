@@ -4,7 +4,7 @@ Tie-down and recovery shackle of the US Army's HEMTT A4 heavy truck: links a tie
 
 Catalog row `spee3d-pc22-hemtt-tie-down-bow-shackle` in [`../catalog.md`](../catalog.md). Process Cold spray AM (SPEE3D WarpSPEE3D), heat treated and machined, material Al 6061. **Fidelity C**: shape read from SPEE3D's photo of the finished shackle (S1); the outer width is scaled from the standard 6 ft folding table in S1's parts photo (+-15 %) and the section is sized to the stated 3 kg print weight. The pin (not printed, not shown) is left out.
 
-Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its source), [`spee3d-pc22-hemtt-tie-down-bow-shackle.step`](spee3d-pc22-hemtt-tie-down-bow-shackle.step), [`spee3d-pc22-hemtt-tie-down-bow-shackle.stl`](spee3d-pc22-hemtt-tie-down-bow-shackle.stl), [`part.yaml`](part.yaml), [`render.png`](render.png). Rebuild with `python build.py` in the CadQuery environment.
+Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its source), [`part.yaml`](part.yaml), [`render.png`](render.png). `spee3d-pc22-hemtt-tie-down-bow-shackle.step` and `spee3d-pc22-hemtt-tie-down-bow-shackle.stl` are in the release zip, not in git ([STEP and STL files](../README.md#step-and-stl-files)). Rebuild with `python build.py` in the CadQuery environment.
 
 ![render](render.png)
 

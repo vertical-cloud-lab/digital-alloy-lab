@@ -4,7 +4,7 @@ Corroded high hard steel armor body panels (side, roof and floor) of the Stryker
 
 Catalog row `arl-stryker-hh-armor-panel-cold-spray-repair` in [`../catalog.md`](../catalog.md). Process High-pressure cold spray repair (VRC Gen III; CrC-Ni or CrC-NiCr deposit), material Armor steel. **Fidelity B**: every dimension is stated in S1: 12 x 12 in test panels, 7.3 mm thick, with 1 mm of steel removed and replaced by cold spray. What is modeled is the ballistic test panel, not a Stryker hull panel, whose size S1 does not give; the model is one solid, so the 1 mm deposit is the top of the plate rather than a separate body.
 
-Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its source), [`arl-stryker-hh-armor-panel-cold-spray-repair.step`](arl-stryker-hh-armor-panel-cold-spray-repair.step), [`arl-stryker-hh-armor-panel-cold-spray-repair.stl`](arl-stryker-hh-armor-panel-cold-spray-repair.stl), [`part.yaml`](part.yaml), [`render.png`](render.png). Rebuild with `python build.py` in the CadQuery environment.
+Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its source), [`part.yaml`](part.yaml), [`render.png`](render.png). `arl-stryker-hh-armor-panel-cold-spray-repair.step` and `arl-stryker-hh-armor-panel-cold-spray-repair.stl` are in the release zip, not in git ([STEP and STL files](../README.md#step-and-stl-files)). Rebuild with `python build.py` in the CadQuery environment.
 
 ![render](render.png)
 

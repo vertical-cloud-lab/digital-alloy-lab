@@ -4,7 +4,7 @@ Handle (key) for a fuel valve of the MT-LB armored personnel carrier, turned on 
 
 Catalog row `fdf-mt-lb-fuel-valve-handle-lpbf` in [`../catalog.md`](../catalog.md). Process LPBF (SLM280 Twin or EOS M290), material Maraging 300. **Fidelity D**: the shape is read from S1's Picture 3(d): a flat bar with rounded ends and raised grip faces, and a round hub with a square drive hole. No dimension is published and the picture has no scale, so the size is set by an assumed 12 mm square drive (+-30 %). S1 names two alloys for the five parts without saying which part used which; maraging steel is assumed for the mass.
 
-Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its source), [`fdf-mt-lb-fuel-valve-handle-lpbf.step`](fdf-mt-lb-fuel-valve-handle-lpbf.step), [`fdf-mt-lb-fuel-valve-handle-lpbf.stl`](fdf-mt-lb-fuel-valve-handle-lpbf.stl), [`part.yaml`](part.yaml), [`render.png`](render.png). Rebuild with `python build.py` in the CadQuery environment.
+Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its source), [`part.yaml`](part.yaml), [`render.png`](render.png). `fdf-mt-lb-fuel-valve-handle-lpbf.step` and `fdf-mt-lb-fuel-valve-handle-lpbf.stl` are in the release zip, not in git ([STEP and STL files](../README.md#step-and-stl-files)). Rebuild with `python build.py` in the CadQuery environment.
 
 ![render](render.png)
 

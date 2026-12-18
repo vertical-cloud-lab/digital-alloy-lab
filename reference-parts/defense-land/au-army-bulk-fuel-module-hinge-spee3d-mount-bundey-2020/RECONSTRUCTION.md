@@ -4,7 +4,7 @@ Hinged mounting bracket for the manual fuel pump on the Australian Army's bulk f
 
 Catalog row `au-army-bulk-fuel-module-hinge-spee3d-mount-bundey-2020` in [`../catalog.md`](../catalog.md). Process Cold spray AM (SPEE3D WarpSPEE3D), faces and bores machined, material Aluminum bronze. **Fidelity C**: shape read from SPEE3D's case-study photo of the finished two-piece hinge (S2) and its field photo of the lower clevis being installed (S1); size set so the model weighs the stated 700 g in aluminum bronze (S2), as the Finnish MT-LB fastener was sized to its stated volume. Nothing is dimensioned, so every length carries the mass's uncertainty (+-12 % in length for about +-30 % in volume) on top of its own ratio error.
 
-Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its source), [`au-army-bulk-fuel-module-hinge-spee3d-mount-bundey-2020.step`](au-army-bulk-fuel-module-hinge-spee3d-mount-bundey-2020.step), [`au-army-bulk-fuel-module-hinge-spee3d-mount-bundey-2020.stl`](au-army-bulk-fuel-module-hinge-spee3d-mount-bundey-2020.stl), [`part.yaml`](part.yaml), [`render.png`](render.png). Rebuild with `python build.py` in the CadQuery environment.
+Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its source), [`part.yaml`](part.yaml), [`render.png`](render.png). `au-army-bulk-fuel-module-hinge-spee3d-mount-bundey-2020.step` and `au-army-bulk-fuel-module-hinge-spee3d-mount-bundey-2020.stl` are in the release zip, not in git ([STEP and STL files](../README.md#step-and-stl-files)). Rebuild with `python build.py` in the CadQuery environment.
 
 ![render](render.png)
 

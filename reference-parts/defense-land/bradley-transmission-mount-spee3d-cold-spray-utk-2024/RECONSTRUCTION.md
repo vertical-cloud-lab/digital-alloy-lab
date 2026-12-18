@@ -4,7 +4,7 @@ Cap that clamps one of the two mounts holding the Bradley's transmission in the 
 
 Catalog row `bradley-transmission-mount-spee3d-cold-spray-utk-2024` in [`../catalog.md`](../catalog.md). Process Cold spray AM (SPEE3D WarpSPEE3D), heat treated and machined, material Al 6061. **Fidelity D**: shape read from SPEE3D's photos (S1: the cast original beside printed copies; S5: the machined part and the as-sprayed part on its substrate): a semicircular arch band with straight legs and two foot blocks, each with a vertical counterbored bolt hole. No dimension is published and no object of known size is in any frame, so the scale is set from the stated 3.9 kg of Al 6061 printed (S5), taking about 82 % as the finished part (+-20 % on every length); the hole then reads as a 1/2 in bolt clearance, which is consistent. Alloy stated (S5).
 
-Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its source), [`bradley-transmission-mount-spee3d-cold-spray-utk-2024.step`](bradley-transmission-mount-spee3d-cold-spray-utk-2024.step), [`bradley-transmission-mount-spee3d-cold-spray-utk-2024.stl`](bradley-transmission-mount-spee3d-cold-spray-utk-2024.stl), [`part.yaml`](part.yaml), [`render.png`](render.png). Rebuild with `python build.py` in the CadQuery environment.
+Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its source), [`part.yaml`](part.yaml), [`render.png`](render.png). `bradley-transmission-mount-spee3d-cold-spray-utk-2024.step` and `bradley-transmission-mount-spee3d-cold-spray-utk-2024.stl` are in the release zip, not in git ([STEP and STL files](../README.md#step-and-stl-files)). Rebuild with `python build.py` in the CadQuery environment.
 
 ![render](render.png)
 

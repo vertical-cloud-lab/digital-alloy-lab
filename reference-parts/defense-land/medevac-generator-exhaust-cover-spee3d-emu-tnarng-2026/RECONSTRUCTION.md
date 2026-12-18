@@ -4,7 +4,7 @@ Cover over the exhaust outlet of a generator that powers MEDEVAC equipment, keep
 
 Catalog row `medevac-generator-exhaust-cover-spee3d-emu-tnarng-2026` in [`../catalog.md`](../catalog.md). Process Cold spray AM (SPEE3D XSPEE3D in the EMU), heat treated and machined (est.), material 316L. **Fidelity D**: the cover is named in one sentence (S1, S2) with no photo or dimension. The shape follows a University of Tennessee photo from the same demonstration (S3) of a D-shaped plate with rows of slanted slots, which reads as a louvered exhaust cover but is not captioned as one; it is scaled from the hand holding it (+-25 %). The alloy is not stated: 316L (the EMU's stainless, suited to exhaust heat) is assumed.
 
-Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its source), [`medevac-generator-exhaust-cover-spee3d-emu-tnarng-2026.step`](medevac-generator-exhaust-cover-spee3d-emu-tnarng-2026.step), [`medevac-generator-exhaust-cover-spee3d-emu-tnarng-2026.stl`](medevac-generator-exhaust-cover-spee3d-emu-tnarng-2026.stl), [`part.yaml`](part.yaml), [`render.png`](render.png). Rebuild with `python build.py` in the CadQuery environment.
+Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its source), [`part.yaml`](part.yaml), [`render.png`](render.png). `medevac-generator-exhaust-cover-spee3d-emu-tnarng-2026.step` and `medevac-generator-exhaust-cover-spee3d-emu-tnarng-2026.stl` are in the release zip, not in git ([STEP and STL files](../README.md#step-and-stl-files)). Rebuild with `python build.py` in the CadQuery environment.
 
 ![render](render.png)
 

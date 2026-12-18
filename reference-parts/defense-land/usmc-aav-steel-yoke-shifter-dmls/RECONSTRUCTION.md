@@ -4,7 +4,7 @@ Shift yoke in the AAV's steering drive: moved by the driver's linkage, it slides
 
 Catalog row `usmc-aav-steel-yoke-shifter-dmls` in [`../catalog.md`](../catalog.md). Process LPBF (DMLS), redesigned for AM, material 17-4PH. **Fidelity D**: no photo, drawing or dimension of the yoke is public; S1 gives only its job (it engages and disengages the PTO input to the HSU). It is drawn as a generic shift yoke: a fork riding in a clutch-collar groove, on a hub that slides on a shift rail, with a roll-pin hole. The steel grade is not published; 17-4PH, a common DMLS steel for such parts, is assumed for the mass.
 
-Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its source), [`usmc-aav-steel-yoke-shifter-dmls.step`](usmc-aav-steel-yoke-shifter-dmls.step), [`usmc-aav-steel-yoke-shifter-dmls.stl`](usmc-aav-steel-yoke-shifter-dmls.stl), [`part.yaml`](part.yaml), [`render.png`](render.png). Rebuild with `python build.py` in the CadQuery environment.
+Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its source), [`part.yaml`](part.yaml), [`render.png`](render.png). `usmc-aav-steel-yoke-shifter-dmls.step` and `usmc-aav-steel-yoke-shifter-dmls.stl` are in the release zip, not in git ([STEP and STL files](../README.md#step-and-stl-files)). Rebuild with `python build.py` in the CadQuery environment.
 
 ![render](render.png)
 

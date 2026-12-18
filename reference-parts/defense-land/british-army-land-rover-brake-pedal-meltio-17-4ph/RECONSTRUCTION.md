@@ -4,7 +4,7 @@ Brake pedal of a British Army Land Rover (Defender-family) light vehicle: the ha
 
 Catalog row `british-army-land-rover-brake-pedal-meltio-17-4ph` in [`../catalog.md`](../catalog.md). Process Wire-laser DED (Meltio): body printed upright, supports cut, hooking protrusions added, material 17-4PH. **Fidelity D**: the arm's cranked, flat profile is read from S1's photo of two as-printed pedal bodies on the build plate, but nothing of reliable scale is beside them (the frame's bolts are at another depth), so the 280 mm length is assumed from the class of vehicle; the pad and the added protrusions (pivot boss, pushrod lug) are not shown and are drawn as plausible. The alloy is stated (S1).
 
-Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its source), [`british-army-land-rover-brake-pedal-meltio-17-4ph.step`](british-army-land-rover-brake-pedal-meltio-17-4ph.step), [`british-army-land-rover-brake-pedal-meltio-17-4ph.stl`](british-army-land-rover-brake-pedal-meltio-17-4ph.stl), [`part.yaml`](part.yaml), [`render.png`](render.png). Rebuild with `python build.py` in the CadQuery environment.
+Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its source), [`part.yaml`](part.yaml), [`render.png`](render.png). `british-army-land-rover-brake-pedal-meltio-17-4ph.step` and `british-army-land-rover-brake-pedal-meltio-17-4ph.stl` are in the release zip, not in git ([STEP and STL files](../README.md#step-and-stl-files)). Rebuild with `python build.py` in the CadQuery environment.
 
 ![render](render.png)
 

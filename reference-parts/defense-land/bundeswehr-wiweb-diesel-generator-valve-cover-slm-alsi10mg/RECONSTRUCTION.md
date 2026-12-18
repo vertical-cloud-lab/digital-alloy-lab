@@ -4,7 +4,7 @@ Cover over the valve train of the diesel engine in a Bundeswehr multipurpose gen
 
 Catalog row `bundeswehr-wiweb-diesel-generator-valve-cover-slm-alsi10mg` in [`../catalog.md`](../catalog.md). Process LPBF (SLM), stress relieved, supports ground off, material AlSi10Mg. **Fidelity D**: the shape is read from the paper's photos of the original and the printed cover and from CAD views (S1, S2), but no dimension, drawing or scale object is published, so the 190 mm width is an estimate (+-30 %) and every other length is a ratio of it.
 
-Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its source), [`bundeswehr-wiweb-diesel-generator-valve-cover-slm-alsi10mg.step`](bundeswehr-wiweb-diesel-generator-valve-cover-slm-alsi10mg.step), [`bundeswehr-wiweb-diesel-generator-valve-cover-slm-alsi10mg.stl`](bundeswehr-wiweb-diesel-generator-valve-cover-slm-alsi10mg.stl), [`part.yaml`](part.yaml), [`render.png`](render.png). Rebuild with `python build.py` in the CadQuery environment.
+Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its source), [`part.yaml`](part.yaml), [`render.png`](render.png). `bundeswehr-wiweb-diesel-generator-valve-cover-slm-alsi10mg.step` and `bundeswehr-wiweb-diesel-generator-valve-cover-slm-alsi10mg.stl` are in the release zip, not in git ([STEP and STL files](../README.md#step-and-stl-files)). Rebuild with `python build.py` in the CadQuery environment.
 
 ![render](render.png)
 

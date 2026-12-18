@@ -4,7 +4,7 @@ Not stated. RBSL calls it a Challenger 3 prototype production part (S1); a block
 
 Catalog row `rbsl-challenger-3-counterbored-block-metal-paste-17-4ph` in [`../catalog.md`](../catalog.md). Process Metal Paste Deposition (paste extrusion on a ceramic-paste raft, then sintering), material 17-4PH. **Fidelity D**: the layout is read from one oblique photo of the part mid print (S1), with no dimension, drawing or scale object; the 50 mm block width comes from an assumed layer height (+-40 %) and every other length is a ratio of it.
 
-Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its source), [`rbsl-challenger-3-counterbored-block-metal-paste-17-4ph.step`](rbsl-challenger-3-counterbored-block-metal-paste-17-4ph.step), [`rbsl-challenger-3-counterbored-block-metal-paste-17-4ph.stl`](rbsl-challenger-3-counterbored-block-metal-paste-17-4ph.stl), [`part.yaml`](part.yaml), [`render.png`](render.png). Rebuild with `python build.py` in the CadQuery environment.
+Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its source), [`part.yaml`](part.yaml), [`render.png`](render.png). `rbsl-challenger-3-counterbored-block-metal-paste-17-4ph.step` and `rbsl-challenger-3-counterbored-block-metal-paste-17-4ph.stl` are in the release zip, not in git ([STEP and STL files](../README.md#step-and-stl-files)). Rebuild with `python build.py` in the CadQuery environment.
 
 ![render](render.png)
 

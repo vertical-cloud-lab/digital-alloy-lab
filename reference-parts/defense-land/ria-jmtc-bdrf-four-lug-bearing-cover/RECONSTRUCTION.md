@@ -4,7 +4,7 @@ Bearing cover or retainer for an Army ground vehicle (vehicle not named): it bol
 
 Catalog row `ria-jmtc-bdrf-four-lug-bearing-cover` in [`../catalog.md`](../catalog.md). Process Metal powder bed fusion (est. from S4), spigot, bore and faces machined, material 17-4PH. **Fidelity C**: shape read from DVIDS's photo of the part in a soldier's hands (S2) and scaled from the thumb on its near edge (thumbnail and thumb width, +-20 %). Diameters are horizontal image widths; heights are silhouette extents corrected for the 29 deg view, measured from the lug holes' ellipses. The alloy is not published: 17-4PH is assumed for the mass (gray as-printed steel look).
 
-Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its source), [`ria-jmtc-bdrf-four-lug-bearing-cover.step`](ria-jmtc-bdrf-four-lug-bearing-cover.step), [`ria-jmtc-bdrf-four-lug-bearing-cover.stl`](ria-jmtc-bdrf-four-lug-bearing-cover.stl), [`part.yaml`](part.yaml), [`render.png`](render.png). Rebuild with `python build.py` in the CadQuery environment.
+Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its source), [`part.yaml`](part.yaml), [`render.png`](render.png). `ria-jmtc-bdrf-four-lug-bearing-cover.step` and `ria-jmtc-bdrf-four-lug-bearing-cover.stl` are in the release zip, not in git ([STEP and STL files](../README.md#step-and-stl-files)). Rebuild with `python build.py` in the CadQuery environment.
 
 ![render](render.png)
 

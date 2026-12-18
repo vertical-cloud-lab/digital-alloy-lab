@@ -4,7 +4,7 @@ Not stated. RBSL calls it a Challenger 3 prototype production part (S1); a plate
 
 Catalog row `rbsl-challenger-3-bossed-plate-metal-paste-17-4ph` in [`../catalog.md`](../catalog.md). Process Metal Paste Deposition on a 17-4PH support with a ceramic release layer, sintered, support removed by hand, material 17-4PH. **Fidelity D**: the layout is read from one oblique photo of the part and its removed support (S1), with no dimension, drawing or scale object; the 80 mm length comes from an assumed M10 clearance hole (+-35 %) and every other length is a ratio of it.
 
-Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its source), [`rbsl-challenger-3-bossed-plate-metal-paste-17-4ph.step`](rbsl-challenger-3-bossed-plate-metal-paste-17-4ph.step), [`rbsl-challenger-3-bossed-plate-metal-paste-17-4ph.stl`](rbsl-challenger-3-bossed-plate-metal-paste-17-4ph.stl), [`part.yaml`](part.yaml), [`render.png`](render.png). Rebuild with `python build.py` in the CadQuery environment.
+Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its source), [`part.yaml`](part.yaml), [`render.png`](render.png). `rbsl-challenger-3-bossed-plate-metal-paste-17-4ph.step` and `rbsl-challenger-3-bossed-plate-metal-paste-17-4ph.stl` are in the release zip, not in git ([STEP and STL files](../README.md#step-and-stl-files)). Rebuild with `python build.py` in the CadQuery environment.
 
 ![render](render.png)
 

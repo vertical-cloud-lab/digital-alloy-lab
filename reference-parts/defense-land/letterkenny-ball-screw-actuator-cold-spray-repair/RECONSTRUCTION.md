@@ -4,7 +4,7 @@ Linear actuator from equipment overhauled at Letterkenny Army Depot (the end sys
 
 Catalog row `letterkenny-ball-screw-actuator-cold-spray-repair` in [`../catalog.md`](../catalog.md). Process High-pressure cold spray repair (WIP-BC1 bond coat, WIP-C1 top coat) on a machined steel tube, material 4340. **Fidelity D**: the end system and the actuator's size are not published (S1 names a 'Letterkenny Ball Screw Actuator' with an unscaled photo), so the tube is a typical part of its class with estimated size; the groove length, depth and fillet come from an unlabeled inch sketch on S1 slide 13, which may show a test specimen rather than the part. Useful as a cold spray repair-geometry example, not as a copy.
 
-Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its source), [`letterkenny-ball-screw-actuator-cold-spray-repair.step`](letterkenny-ball-screw-actuator-cold-spray-repair.step), [`letterkenny-ball-screw-actuator-cold-spray-repair.stl`](letterkenny-ball-screw-actuator-cold-spray-repair.stl), [`part.yaml`](part.yaml), [`render.png`](render.png). Rebuild with `python build.py` in the CadQuery environment.
+Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its source), [`part.yaml`](part.yaml), [`render.png`](render.png). `letterkenny-ball-screw-actuator-cold-spray-repair.step` and `letterkenny-ball-screw-actuator-cold-spray-repair.stl` are in the release zip, not in git ([STEP and STL files](../README.md#step-and-stl-files)). Rebuild with `python build.py` in the CadQuery environment.
 
 ![render](render.png)
 

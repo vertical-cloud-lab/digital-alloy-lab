@@ -4,7 +4,7 @@ Drive sprocket ring of the CVR(T) light tracked vehicle family (Scimitar, Sparta
 
 Catalog row `spee3d-pc22-cvrt-main-drive-sprocket` in [`../catalog.md`](../catalog.md). Process Cold spray AM (SPEE3D WarpSPEE3D), heat treated, material Al 6061. **Fidelity C**: tooth count and proportions read from SPEE3D's photo of the as-sprayed ring (S1); the outside diameter is scaled from the standard 6 ft folding table it lies on in S1's parts photo (+-12 %), and the thickness follows from the stated 2.7 kg print weight. The hub bolt circle is not visible and is drawn as a plausible 12-bolt pattern.
 
-Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its source), [`spee3d-pc22-cvrt-main-drive-sprocket.step`](spee3d-pc22-cvrt-main-drive-sprocket.step), [`spee3d-pc22-cvrt-main-drive-sprocket.stl`](spee3d-pc22-cvrt-main-drive-sprocket.stl), [`part.yaml`](part.yaml), [`render.png`](render.png). Rebuild with `python build.py` in the CadQuery environment.
+Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its source), [`part.yaml`](part.yaml), [`render.png`](render.png). `spee3d-pc22-cvrt-main-drive-sprocket.step` and `spee3d-pc22-cvrt-main-drive-sprocket.stl` are in the release zip, not in git ([STEP and STL files](../README.md#step-and-stl-files)). Rebuild with `python build.py` in the CadQuery environment.
 
 ![render](render.png)
 

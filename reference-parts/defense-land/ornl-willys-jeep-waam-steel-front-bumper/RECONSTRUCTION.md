@@ -4,7 +4,7 @@ Front bumper of a refurbished 1953 Willys military Jeep, bolted to the frame hor
 
 Catalog row `ornl-willys-jeep-waam-steel-front-bumper` in [`../catalog.md`](../catalog.md). Process Wire-arc DED (robotic TIG, ER70S-6 wire), machined, material Carbon steel. **Fidelity C**: length and face height read from the report's photo of the finished bumper beside a 48 in ruler (S1 Fig. 25, +-3 % and +-10 %); the depth from the side view (Fig. 26, +-15 %); the box section and single-bead walls from Figs. 24 and 26. Wall thickness and bolt size are estimates.
 
-Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its source), [`ornl-willys-jeep-waam-steel-front-bumper.step`](ornl-willys-jeep-waam-steel-front-bumper.step), [`ornl-willys-jeep-waam-steel-front-bumper.stl`](ornl-willys-jeep-waam-steel-front-bumper.stl), [`part.yaml`](part.yaml), [`render.png`](render.png). Rebuild with `python build.py` in the CadQuery environment.
+Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its source), [`part.yaml`](part.yaml), [`render.png`](render.png). `ornl-willys-jeep-waam-steel-front-bumper.step` and `ornl-willys-jeep-waam-steel-front-bumper.stl` are in the release zip, not in git ([STEP and STL files](../README.md#step-and-stl-files)). Rebuild with `python build.py` in the CadQuery environment.
 
 ![render](render.png)
 

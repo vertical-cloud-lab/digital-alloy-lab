@@ -4,7 +4,7 @@ Front towing eye of the British Army's Warrior infantry fighting vehicle: bolted
 
 Catalog row `spee3d-pc22-warrior-front-towing-eye` in [`../catalog.md`](../catalog.md). Process Cold spray AM (SPEE3D WarpSPEE3D), heat treated and machined, material Al 6061. **Fidelity D**: shape and proportions read from SPEE3D's photo of the machined part (S1): a base plate with counterbored holes along its long edges and a central lug with a sloped front and a machined pin bore. No dimension is published; the size is set so the as-printed volume matches the stated 6 kg print weight with a 20 % allowance, and the gloves beside the as-sprayed part bound it to under about 320 mm (+-25 %).
 
-Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its source), [`spee3d-pc22-warrior-front-towing-eye.step`](spee3d-pc22-warrior-front-towing-eye.step), [`spee3d-pc22-warrior-front-towing-eye.stl`](spee3d-pc22-warrior-front-towing-eye.stl), [`part.yaml`](part.yaml), [`render.png`](render.png). Rebuild with `python build.py` in the CadQuery environment.
+Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its source), [`part.yaml`](part.yaml), [`render.png`](render.png). `spee3d-pc22-warrior-front-towing-eye.step` and `spee3d-pc22-warrior-front-towing-eye.stl` are in the release zip, not in git ([STEP and STL files](../README.md#step-and-stl-files)). Rebuild with `python build.py` in the CadQuery environment.
 
 ![render](render.png)
 

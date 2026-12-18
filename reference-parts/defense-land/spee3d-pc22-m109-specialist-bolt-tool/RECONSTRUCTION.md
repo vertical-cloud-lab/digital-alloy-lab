@@ -4,7 +4,7 @@ Special tool the US Army asked for at Project Convergence 2022 to remove a large
 
 Catalog row `spee3d-pc22-m109-specialist-bolt-tool` in [`../catalog.md`](../catalog.md). Process Cold spray AM (SPEE3D WarpSPEE3D), heat treated, material Al 6061. **Fidelity C**: shape and size read from SPEE3D's photo of the tool held over the fastener, scaled from the hand in the frame (+-15 %), with the thickness set by the stated 600 g print weight; the parts-table photo agrees on the length.
 
-Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its source), [`spee3d-pc22-m109-specialist-bolt-tool.step`](spee3d-pc22-m109-specialist-bolt-tool.step), [`spee3d-pc22-m109-specialist-bolt-tool.stl`](spee3d-pc22-m109-specialist-bolt-tool.stl), [`part.yaml`](part.yaml), [`render.png`](render.png). Rebuild with `python build.py` in the CadQuery environment.
+Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its source), [`part.yaml`](part.yaml), [`render.png`](render.png). `spee3d-pc22-m109-specialist-bolt-tool.step` and `spee3d-pc22-m109-specialist-bolt-tool.stl` are in the release zip, not in git ([STEP and STL files](../README.md#step-and-stl-files)). Rebuild with `python build.py` in the CadQuery environment.
 
 ![render](render.png)
 

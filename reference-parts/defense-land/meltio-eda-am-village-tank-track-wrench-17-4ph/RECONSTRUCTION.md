@@ -4,7 +4,7 @@ Special maintenance tool used to remove the tracks of a tank (S1). At the EDA AM
 
 Catalog row `meltio-eda-am-village-tank-track-wrench-17-4ph` in [`../catalog.md`](../catalog.md). Process Wire-laser DED (Meltio), shaft, drive and bore machined, material 17-4PH. **Fidelity C**: shape and proportions read from Meltio's photo of the tool held in a bare hand (S1, two views), scaled from the fingers (about 19 mm wide) behind it; the tool is nearer the camera than the fingers, so the scale is uncertain (+-20 %). No dimension or mass is published.
 
-Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its source), [`meltio-eda-am-village-tank-track-wrench-17-4ph.step`](meltio-eda-am-village-tank-track-wrench-17-4ph.step), [`meltio-eda-am-village-tank-track-wrench-17-4ph.stl`](meltio-eda-am-village-tank-track-wrench-17-4ph.stl), [`part.yaml`](part.yaml), [`render.png`](render.png). Rebuild with `python build.py` in the CadQuery environment.
+Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its source), [`part.yaml`](part.yaml), [`render.png`](render.png). `meltio-eda-am-village-tank-track-wrench-17-4ph.step` and `meltio-eda-am-village-tank-track-wrench-17-4ph.stl` are in the release zip, not in git ([STEP and STL files](../README.md#step-and-stl-files)). Rebuild with `python build.py` in the CadQuery environment.
 
 ![render](render.png)
 

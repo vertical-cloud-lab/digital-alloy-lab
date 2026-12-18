@@ -4,7 +4,7 @@ Impeller of the blower that scavenges the dust separated by the Abrams engine ai
 
 Catalog row `usmc-m1a1-abv-air-cleaner-impeller` in [`../catalog.md`](../catalog.md). Process Metal AM (process not stated; LPBF est.), stainless steel, material 316L. **Fidelity C**: shape, blade count and size read from the public-domain DVIDS photo of the team holding two printed impellers (S2), scaled from the holders' heads (about 230 mm crown to chin, so about 1.3 mm/px, +-20 %). The photo is low resolution at the parts (about 90 px across), so the blade shape, wrap and hub taper are approximate. S2 states stainless steel; the grade is not given, so 316L is assumed for the mass estimate.
 
-Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its source), [`usmc-m1a1-abv-air-cleaner-impeller.step`](usmc-m1a1-abv-air-cleaner-impeller.step), [`usmc-m1a1-abv-air-cleaner-impeller.stl`](usmc-m1a1-abv-air-cleaner-impeller.stl), [`part.yaml`](part.yaml), [`render.png`](render.png). Rebuild with `python build.py` in the CadQuery environment.
+Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its source), [`part.yaml`](part.yaml), [`render.png`](render.png). `usmc-m1a1-abv-air-cleaner-impeller.step` and `usmc-m1a1-abv-air-cleaner-impeller.stl` are in the release zip, not in git ([STEP and STL files](../README.md#step-and-stl-files)). Rebuild with `python build.py` in the CadQuery environment.
 
 ![render](render.png)
 

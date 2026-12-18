@@ -4,7 +4,7 @@ Hub of the final gear in the CV90's final drive, between the reduction gearing a
 
 Catalog row `bae-hagglunds-cv90-final-gear-hub-am` in [`../catalog.md`](../catalog.md). Process Wire arc DED (WAAM, six-axis robot and two-axis turntable), then five-axis machining, material HSLA steel. **Fidelity C**: proportions read from S1's photo of a printed hub cut in half (a display piece: flanged cup with a stepped outer wall, an annular groove and a splined sleeve), with the scale set by the stated 'around 25 kg' and checked against the flange's tapped holes, which read as M12 at that scale. The photo's caption does not name the part; it is the one placed with the hub paragraph. The steel is not published; a high-strength low-alloy WAAM steel is assumed for the mass.
 
-Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its source), [`bae-hagglunds-cv90-final-gear-hub-am.step`](bae-hagglunds-cv90-final-gear-hub-am.step), [`bae-hagglunds-cv90-final-gear-hub-am.stl`](bae-hagglunds-cv90-final-gear-hub-am.stl), [`part.yaml`](part.yaml), [`render.png`](render.png). Rebuild with `python build.py` in the CadQuery environment.
+Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its source), [`part.yaml`](part.yaml), [`render.png`](render.png). `bae-hagglunds-cv90-final-gear-hub-am.step` and `bae-hagglunds-cv90-final-gear-hub-am.stl` are in the release zip, not in git ([STEP and STL files](../README.md#step-and-stl-files)). Rebuild with `python build.py` in the CadQuery environment.
 
 ![render](render.png)
 

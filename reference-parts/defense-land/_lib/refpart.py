@@ -503,8 +503,11 @@ def write_md(part: Part, rec: dict, here: Path):
     L += [f"Catalog row `{part.catalog_id}` in [`../catalog.md`](../catalog.md). Process {part.process}, material "
           f"{part.material}. **Fidelity {part.grade}**: {part.grade_reason}", "",
           "Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its source), "
-          f"[`{part.slug}.step`]({part.slug}.step), [`{part.slug}.stl`]({part.slug}.stl), [`part.yaml`](part.yaml), "
-          "[`render.png`](render.png). Rebuild with `python build.py` in the CadQuery environment.", "",
+          "[`part.yaml`](part.yaml), [`render.png`](render.png). "
+          # defense-land: the STEP and STL are in the release zip, not in git, so name them rather than link them
+          f"`{part.slug}.step` and `{part.slug}.stl` are in the release zip, not in git "
+          "([STEP and STL files](../README.md#step-and-stl-files)). "
+          "Rebuild with `python build.py` in the CadQuery environment.", "",
           "![render](render.png)", "", "## Sources", "", "| Id | Source | License | Used for |", "|---|---|---|---|"]
     for s_ in part.sources:
         L.append(f"| {s_.id} | [{s_.title}]({s_.url}) ({s_.org}, {s_.date}) | {s_.license} | {s_.used_for} |")

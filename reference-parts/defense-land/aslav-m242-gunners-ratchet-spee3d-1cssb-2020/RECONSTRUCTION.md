@@ -4,7 +4,7 @@ Hand tool for servicing the M242 25 mm chain gun on the Australian Light Armoure
 
 Catalog row `aslav-m242-gunners-ratchet-spee3d-1cssb-2020` in [`../catalog.md`](../catalog.md). Process Cold spray AM (SPEE3D WarpSPEE3D), finished on CNC, material Not stated (dark gray as-sprayed metal). **Fidelity C**: outline read from SPEE3D's face-on photo of the printed ratchet held in a hand (S1), scaled from the gripping fingers (about 0.33 mm/px, +-15 %). The thickness, the jaw angle and the bores under the ratchet insert are not visible and are estimates; the alloy is not published.
 
-Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its source), [`aslav-m242-gunners-ratchet-spee3d-1cssb-2020.step`](aslav-m242-gunners-ratchet-spee3d-1cssb-2020.step), [`aslav-m242-gunners-ratchet-spee3d-1cssb-2020.stl`](aslav-m242-gunners-ratchet-spee3d-1cssb-2020.stl), [`part.yaml`](part.yaml), [`render.png`](render.png). Rebuild with `python build.py` in the CadQuery environment.
+Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its source), [`part.yaml`](part.yaml), [`render.png`](render.png). `aslav-m242-gunners-ratchet-spee3d-1cssb-2020.step` and `aslav-m242-gunners-ratchet-spee3d-1cssb-2020.stl` are in the release zip, not in git ([STEP and STL files](../README.md#step-and-stl-files)). Rebuild with `python build.py` in the CadQuery environment.
 
 ![render](render.png)
 

@@ -4,7 +4,7 @@ Bracket that holds a friendly-fire prevention display (a combat identification o
 
 Catalog row `friendly-fire-display-mounting-brackets-spee3d-emu-tnarng-2026` in [`../catalog.md`](../catalog.md). Process Cold spray AM (SPEE3D XSPEE3D in the EMU), heat treated and machined (est.), material Al 6061. **Fidelity D**: the brackets are named in one sentence (S1, S2); no photo, display model, count or dimension is public, and none of the demonstration photos (S3) shows them. One bracket is drawn as a generic gusseted L-bracket with base slots and a VESA 75 display pattern. The alloy is not stated: aluminum 6061, the EMU's usual feedstock for light brackets, is assumed.
 
-Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its source), [`friendly-fire-display-mounting-brackets-spee3d-emu-tnarng-2026.step`](friendly-fire-display-mounting-brackets-spee3d-emu-tnarng-2026.step), [`friendly-fire-display-mounting-brackets-spee3d-emu-tnarng-2026.stl`](friendly-fire-display-mounting-brackets-spee3d-emu-tnarng-2026.stl), [`part.yaml`](part.yaml), [`render.png`](render.png). Rebuild with `python build.py` in the CadQuery environment.
+Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its source), [`part.yaml`](part.yaml), [`render.png`](render.png). `friendly-fire-display-mounting-brackets-spee3d-emu-tnarng-2026.step` and `friendly-fire-display-mounting-brackets-spee3d-emu-tnarng-2026.stl` are in the release zip, not in git ([STEP and STL files](../README.md#step-and-stl-files)). Rebuild with `python build.py` in the CadQuery environment.
 
 ![render](render.png)
 

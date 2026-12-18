@@ -4,7 +4,7 @@ A mechanical housing of the M1 Abrams final drive, the gear reduction between th
 
 Catalog row `anad-m1-final-drive-saddle-laser-repair` in [`../catalog.md`](../catalog.md). Process Laser powder-fed DED repair (build-up of the worn surface), then machined, material Carbon steel. **Fidelity D**: no drawing or dimension is public. S1's one photo (uncaptioned) shows a cast housing under the laser DED nozzle: a cylindrical boss with a stepped rim on a wider sloping body with a lug; it is taken to be the saddle (in 2019 the only part approved for the process), and drawn from it with the scale set by an assumed 50 mm nozzle body (+-30 %). The hidden faces are plausible fill-ins. Housing and deposit alloys are not published; cast carbon steel is assumed for the mass.
 
-Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its source), [`anad-m1-final-drive-saddle-laser-repair.step`](anad-m1-final-drive-saddle-laser-repair.step), [`anad-m1-final-drive-saddle-laser-repair.stl`](anad-m1-final-drive-saddle-laser-repair.stl), [`part.yaml`](part.yaml), [`render.png`](render.png). Rebuild with `python build.py` in the CadQuery environment.
+Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its source), [`part.yaml`](part.yaml), [`render.png`](render.png). `anad-m1-final-drive-saddle-laser-repair.step` and `anad-m1-final-drive-saddle-laser-repair.stl` are in the release zip, not in git ([STEP and STL files](../README.md#step-and-stl-files)). Rebuild with `python build.py` in the CadQuery environment.
 
 ![render](render.png)
 

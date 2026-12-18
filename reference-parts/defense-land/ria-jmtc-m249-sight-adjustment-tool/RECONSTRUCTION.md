@@ -4,7 +4,7 @@ Armorer's hand tool for adjusting the front sight post of the M249 squad automat
 
 Catalog row `ria-jmtc-m249-sight-adjustment-tool` in [`../catalog.md`](../catalog.md). Process Metal AM at RIA-JMTC (process not published; LPBF est.), material 316L. **Fidelity C**: shape and proportions read from the Army's 6000 x 4000 px close-up of the tool in an M240's front sight (S1 photo 2): a rectangular T-handle bar with an oblong slot near each end on a round shaft. The scale comes from the sight's hood ring, taken as 23 mm across (an estimate, +-15 %); the tip that engages the sight post is hidden and is drawn as a plausible slot. Stainless grade not published (316L assumed).
 
-Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its source), [`ria-jmtc-m249-sight-adjustment-tool.step`](ria-jmtc-m249-sight-adjustment-tool.step), [`ria-jmtc-m249-sight-adjustment-tool.stl`](ria-jmtc-m249-sight-adjustment-tool.stl), [`part.yaml`](part.yaml), [`render.png`](render.png). Rebuild with `python build.py` in the CadQuery environment.
+Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its source), [`part.yaml`](part.yaml), [`render.png`](render.png). `ria-jmtc-m249-sight-adjustment-tool.step` and `ria-jmtc-m249-sight-adjustment-tool.stl` are in the release zip, not in git ([STEP and STL files](../README.md#step-and-stl-files)). Rebuild with `python build.py` in the CadQuery environment.
 
 ![render](render.png)
 

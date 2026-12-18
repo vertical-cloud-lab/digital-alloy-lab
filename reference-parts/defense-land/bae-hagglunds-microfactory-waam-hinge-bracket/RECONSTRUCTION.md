@@ -4,7 +4,7 @@ Fixed half of a two-piece hinge (arm plus bracket) on a BAE Systems Hagglunds ve
 
 Catalog row `bae-hagglunds-microfactory-waam-hinge-bracket` in [`../catalog.md`](../catalog.md). Process Wire arc DED (WAAM, six-axis robot and two-axis turntable), five-axis machined, painted, material HSLA steel. **Fidelity D**: a plausible clevis bracket for the arm (S1 gives only the masses and times; no photo is identified as the bracket), sized so the finished part in steel weighs the stated 1.5 kg. The alloy is not published: a WAAM structural steel (HSLA) is assumed.
 
-Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its source), [`bae-hagglunds-microfactory-waam-hinge-bracket.step`](bae-hagglunds-microfactory-waam-hinge-bracket.step), [`bae-hagglunds-microfactory-waam-hinge-bracket.stl`](bae-hagglunds-microfactory-waam-hinge-bracket.stl), [`part.yaml`](part.yaml), [`render.png`](render.png). Rebuild with `python build.py` in the CadQuery environment.
+Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its source), [`part.yaml`](part.yaml), [`render.png`](render.png). `bae-hagglunds-microfactory-waam-hinge-bracket.step` and `bae-hagglunds-microfactory-waam-hinge-bracket.stl` are in the release zip, not in git ([STEP and STL files](../README.md#step-and-stl-files)). Rebuild with `python build.py` in the CadQuery environment.
 
 ![render](render.png)
 

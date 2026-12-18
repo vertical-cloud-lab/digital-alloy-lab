@@ -4,7 +4,7 @@ A flanged housing (bearing or hub housing, est.) from a Royal Netherlands Army v
 
 Catalog row `rnla-am-demonstration-2023-printed-flanged-bearing-housing` in [`../catalog.md`](../catalog.md). Process Metal AM (process not stated), machined, material 316L. **Fidelity D**: the front view in the Dutch Ministry of Defence photo (S1) gives the flange outline, the hole pattern and the stepped bore; the scale rests on reading the brochure under the part as 210 mm wide (+-30 %), and the axial length is not shown. Part, vehicle, process and alloy are not published: 316L is assumed.
 
-Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its source), [`rnla-am-demonstration-2023-printed-flanged-bearing-housing.step`](rnla-am-demonstration-2023-printed-flanged-bearing-housing.step), [`rnla-am-demonstration-2023-printed-flanged-bearing-housing.stl`](rnla-am-demonstration-2023-printed-flanged-bearing-housing.stl), [`part.yaml`](part.yaml), [`render.png`](render.png). Rebuild with `python build.py` in the CadQuery environment.
+Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its source), [`part.yaml`](part.yaml), [`render.png`](render.png). `rnla-am-demonstration-2023-printed-flanged-bearing-housing.step` and `rnla-am-demonstration-2023-printed-flanged-bearing-housing.stl` are in the release zip, not in git ([STEP and STL files](../README.md#step-and-stl-files)). Rebuild with `python build.py` in the CadQuery environment.
 
 ![render](render.png)
 

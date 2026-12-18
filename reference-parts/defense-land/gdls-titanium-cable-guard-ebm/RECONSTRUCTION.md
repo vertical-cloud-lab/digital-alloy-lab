@@ -4,7 +4,7 @@ Guard that protects a cable run where it leaves the hull or a mounting face of a
 
 Catalog row `gdls-titanium-cable-guard-ebm` in [`../catalog.md`](../catalog.md). Process EBM (electron-beam powder bed fusion, GE Additive Arcam Q20plus), material Ti-6Al-4V. **Fidelity C**: shape read from GE Additive's floor photo of the printed guard beside the 18-part steel guard (S1): a four-hole mounting flange with scalloped edges, a hollow tube that leaves it square and turns through about 90 deg, and an open V trough at the end. Size scaled from the hands in GE Additive's hand-held photo (fingers and thumb, about 1.3 mm/px, +-25 %). S1 says titanium; Ti-6Al-4V (the usual EBM alloy) is assumed.
 
-Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its source), [`gdls-titanium-cable-guard-ebm.step`](gdls-titanium-cable-guard-ebm.step), [`gdls-titanium-cable-guard-ebm.stl`](gdls-titanium-cable-guard-ebm.stl), [`part.yaml`](part.yaml), [`render.png`](render.png). Rebuild with `python build.py` in the CadQuery environment.
+Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its source), [`part.yaml`](part.yaml), [`render.png`](render.png). `gdls-titanium-cable-guard-ebm.step` and `gdls-titanium-cable-guard-ebm.stl` are in the release zip, not in git ([STEP and STL files](../README.md#step-and-stl-files)). Rebuild with `python build.py` in the CadQuery environment.
 
 ![render](render.png)
 

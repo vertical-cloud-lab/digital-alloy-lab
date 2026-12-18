@@ -4,7 +4,7 @@ A pulley from the MT-LB armored personnel carrier's spare parts catalog (S1 does
 
 Catalog row `fdf-mt-lb-pulley-lpbf` in [`../catalog.md`](../catalog.md). Process LPBF (SLM280 Twin or EOS M290), material Maraging 300. **Fidelity D**: the shape is read from S1's Picture 3(e): a pulley with one groove around its rim, a dished front face and a hub tube standing proud of it. No dimension is published, the picture has no scale and S1 does not say what the pulley drives, so the size is a typical small pulley's (100 mm, +-35 %). The back face is hidden; it is drawn dished like the front. S1 names two alloys for the five parts without saying which part used which; maraging steel is assumed for the mass.
 
-Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its source), [`fdf-mt-lb-pulley-lpbf.step`](fdf-mt-lb-pulley-lpbf.step), [`fdf-mt-lb-pulley-lpbf.stl`](fdf-mt-lb-pulley-lpbf.stl), [`part.yaml`](part.yaml), [`render.png`](render.png). Rebuild with `python build.py` in the CadQuery environment.
+Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its source), [`part.yaml`](part.yaml), [`render.png`](render.png). `fdf-mt-lb-pulley-lpbf.step` and `fdf-mt-lb-pulley-lpbf.stl` are in the release zip, not in git ([STEP and STL files](../README.md#step-and-stl-files)). Rebuild with `python build.py` in the CadQuery environment.
 
 ![render](render.png)
 

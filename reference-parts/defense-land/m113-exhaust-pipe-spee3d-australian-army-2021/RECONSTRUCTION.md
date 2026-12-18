@@ -4,7 +4,7 @@ Replacement exhaust pipe for the Australian Army's M113 armored personnel carrie
 
 Catalog row `m113-exhaust-pipe-spee3d-australian-army-2021` in [`../catalog.md`](../catalog.md). Process Cold spray AM (SPEE3D WarpSPEE3D), as sprayed (outlet rim chamfered), material CP copper. **Fidelity D**: shape and proportions read from SPEE3D's photo of the as-sprayed part (S2): a square base plate, a collar, a pipe rising and turning about 60 deg, and an obliquely cut outlet. Nothing of known size is in the frame, so the 2.5 in pipe diameter is assumed (+-40 %) and every other length is a ratio read from the photo. The alloy is not published; the dark oxidized surface speckled with pink is the look of as-sprayed copper (as on the wheel bearing cover from the same exercise), so copper is assumed.
 
-Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its source), [`m113-exhaust-pipe-spee3d-australian-army-2021.step`](m113-exhaust-pipe-spee3d-australian-army-2021.step), [`m113-exhaust-pipe-spee3d-australian-army-2021.stl`](m113-exhaust-pipe-spee3d-australian-army-2021.stl), [`part.yaml`](part.yaml), [`render.png`](render.png). Rebuild with `python build.py` in the CadQuery environment.
+Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its source), [`part.yaml`](part.yaml), [`render.png`](render.png). `m113-exhaust-pipe-spee3d-australian-army-2021.step` and `m113-exhaust-pipe-spee3d-australian-army-2021.stl` are in the release zip, not in git ([STEP and STL files](../README.md#step-and-stl-files)). Rebuild with `python build.py` in the CadQuery environment.
 
 ![render](render.png)
 

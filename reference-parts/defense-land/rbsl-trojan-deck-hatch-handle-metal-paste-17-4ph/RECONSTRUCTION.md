@@ -4,7 +4,7 @@ Handle that opens and locks a deck hatch on the British Army's Trojan armored en
 
 Catalog row `rbsl-trojan-deck-hatch-handle-metal-paste-17-4ph` in [`../catalog.md`](../catalog.md). Process Metal Paste Deposition (Rapidia paste extrusion, then sintering), painted, material 17-4PH. **Fidelity D**: the shape is read from the one public photo (S1: the handle fitted on a vehicle deck, oblique), but nothing of known size is in the frame. The scale (about 0.11 mm/px, +-30 %) comes from the lanyard cable and its crimped ferrule, whose sizes are assumed, so every length is an estimate: the photo fixes proportions, not size. No dimension is published.
 
-Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its source), [`rbsl-trojan-deck-hatch-handle-metal-paste-17-4ph.step`](rbsl-trojan-deck-hatch-handle-metal-paste-17-4ph.step), [`rbsl-trojan-deck-hatch-handle-metal-paste-17-4ph.stl`](rbsl-trojan-deck-hatch-handle-metal-paste-17-4ph.stl), [`part.yaml`](part.yaml), [`render.png`](render.png). Rebuild with `python build.py` in the CadQuery environment.
+Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its source), [`part.yaml`](part.yaml), [`render.png`](render.png). `rbsl-trojan-deck-hatch-handle-metal-paste-17-4ph.step` and `rbsl-trojan-deck-hatch-handle-metal-paste-17-4ph.stl` are in the release zip, not in git ([STEP and STL files](../README.md#step-and-stl-files)). Rebuild with `python build.py` in the CadQuery environment.
 
 ![render](render.png)
 

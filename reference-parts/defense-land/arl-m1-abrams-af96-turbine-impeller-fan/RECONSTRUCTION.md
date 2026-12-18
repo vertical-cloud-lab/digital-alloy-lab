@@ -4,7 +4,7 @@ Cooling-air fan in the M1 Abrams engine compartment (the sources say it cools 't
 
 Catalog row `arl-m1-abrams-af96-turbine-impeller-fan` in [`../catalog.md`](../catalog.md). Process LPBF, material AF-96. **Fidelity D**: no identified photo, drawing or dimension of the fan is public; S1's photo of ARL-printed parts shows two unidentified, out-of-focus bladed rotors in the background, which fit an axial form. It is drawn as a generic unshrouded axial fan impeller (9 twisted flat-plate blades on a keyed hub, 200 mm across) of a size a 2019 LPBF machine could build. The material, AF96 steel by LPBF, is stated (S2, S3).
 
-Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its source), [`arl-m1-abrams-af96-turbine-impeller-fan.step`](arl-m1-abrams-af96-turbine-impeller-fan.step), [`arl-m1-abrams-af96-turbine-impeller-fan.stl`](arl-m1-abrams-af96-turbine-impeller-fan.stl), [`part.yaml`](part.yaml), [`render.png`](render.png). Rebuild with `python build.py` in the CadQuery environment.
+Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its source), [`part.yaml`](part.yaml), [`render.png`](render.png). `arl-m1-abrams-af96-turbine-impeller-fan.step` and `arl-m1-abrams-af96-turbine-impeller-fan.stl` are in the release zip, not in git ([STEP and STL files](../README.md#step-and-stl-files)). Rebuild with `python build.py` in the CadQuery environment.
 
 ![render](render.png)
 

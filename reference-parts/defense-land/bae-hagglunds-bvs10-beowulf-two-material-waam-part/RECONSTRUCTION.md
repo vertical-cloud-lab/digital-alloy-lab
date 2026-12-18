@@ -4,7 +4,7 @@ A component of the BvS10 and Beowulf articulated all-terrain vehicles (function 
 
 Catalog row `bae-hagglunds-bvs10-beowulf-two-material-waam-part` in [`../catalog.md`](../catalog.md). Process Two-material AM (wire arc DED, est.), machined, material Carbon steel. **Fidelity D**: shape read from EDR Magazine's uncaptioned photo placed beside the BvS10/Beowulf paragraph (S1; the attribution is ours); the photo has no scale object, so the size rests on reading the small tapped hole as M8 (+-35 %). Both materials are unpublished: a steel bar with layers of a second alloy on the beveled ends is assumed, and the mass is computed for steel.
 
-Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its source), [`bae-hagglunds-bvs10-beowulf-two-material-waam-part.step`](bae-hagglunds-bvs10-beowulf-two-material-waam-part.step), [`bae-hagglunds-bvs10-beowulf-two-material-waam-part.stl`](bae-hagglunds-bvs10-beowulf-two-material-waam-part.stl), [`part.yaml`](part.yaml), [`render.png`](render.png). Rebuild with `python build.py` in the CadQuery environment.
+Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its source), [`part.yaml`](part.yaml), [`render.png`](render.png). `bae-hagglunds-bvs10-beowulf-two-material-waam-part.step` and `bae-hagglunds-bvs10-beowulf-two-material-waam-part.stl` are in the release zip, not in git ([STEP and STL files](../README.md#step-and-stl-files)). Rebuild with `python build.py` in the CadQuery environment.
 
 ![render](render.png)
 

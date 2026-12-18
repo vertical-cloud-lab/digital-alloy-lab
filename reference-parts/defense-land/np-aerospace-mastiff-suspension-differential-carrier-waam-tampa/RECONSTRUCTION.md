@@ -4,7 +4,7 @@ Structural carrier between the Mastiff 6x6 protected patrol vehicle's hull and i
 
 Catalog row `np-aerospace-mastiff-suspension-differential-carrier-waam-tampa` in [`../catalog.md`](../catalog.md). Process Wire-arc DED (WAAM, ER100 wire, Caracol Vipra XP), heat treated and machined, material HSLA steel. **Fidelity C**: the envelope (540 x 500 x 500 mm) and mass (90 kg delivered, 110 kg in the printer maker's account) are stated (S1, S4); the layout is read from DMC's photo of the bare machined carrier (S4) and Caracol's photo of it with the suspension brackets on (S1), and every feature is a proportion of the envelope. The webs' thickness is not visible and was set so the model weighs about what the sources say. The organic WAAM surfaces are drawn as flat webs and round bends.
 
-Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its source), [`np-aerospace-mastiff-suspension-differential-carrier-waam-tampa.step`](np-aerospace-mastiff-suspension-differential-carrier-waam-tampa.step), [`np-aerospace-mastiff-suspension-differential-carrier-waam-tampa.stl`](np-aerospace-mastiff-suspension-differential-carrier-waam-tampa.stl), [`part.yaml`](part.yaml), [`render.png`](render.png). Rebuild with `python build.py` in the CadQuery environment.
+Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its source), [`part.yaml`](part.yaml), [`render.png`](render.png). `np-aerospace-mastiff-suspension-differential-carrier-waam-tampa.step` and `np-aerospace-mastiff-suspension-differential-carrier-waam-tampa.stl` are in the release zip, not in git ([STEP and STL files](../README.md#step-and-stl-files)). Rebuild with `python build.py` in the CadQuery environment.
 
 ![render](render.png)
 

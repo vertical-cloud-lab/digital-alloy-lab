@@ -4,7 +4,7 @@ A load-carrying connection component of a Nurol Makina 4x4 armored vehicle; S1 c
 
 Catalog row `nurol-makina-metalworm-waam-armored-vehicle-connection-component` in [`../catalog.md`](../catalog.md). Process Wire arc DED (WAAM, robotic cell) with steel wire, then machined, material HSLA steel. **Fidelity D**: the layout is read from the small insets of the Nurol Makina / MetalWorm graphic (S3: the as-built and the machined part, about 120 px across, no scale object) and no dimension is published, so the size is set by the stated 8.5 kg (+-20 %) and every proportion is a reading of S3 (+-30 %). The steel grade is not published: a WAAM structural steel (HSLA) is assumed.
 
-Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its source), [`nurol-makina-metalworm-waam-armored-vehicle-connection-component.step`](nurol-makina-metalworm-waam-armored-vehicle-connection-component.step), [`nurol-makina-metalworm-waam-armored-vehicle-connection-component.stl`](nurol-makina-metalworm-waam-armored-vehicle-connection-component.stl), [`part.yaml`](part.yaml), [`render.png`](render.png). Rebuild with `python build.py` in the CadQuery environment.
+Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its source), [`part.yaml`](part.yaml), [`render.png`](render.png). `nurol-makina-metalworm-waam-armored-vehicle-connection-component.step` and `nurol-makina-metalworm-waam-armored-vehicle-connection-component.stl` are in the release zip, not in git ([STEP and STL files](../README.md#step-and-stl-files)). Rebuild with `python build.py` in the CadQuery environment.
 
 ![render](render.png)
 

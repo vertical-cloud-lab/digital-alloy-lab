@@ -4,7 +4,7 @@ Small steel clamp (S2: 'the periscope clamp') in the periscope system on the Bri
 
 Catalog row `babcock-titan-trojan-periscope-steel-am-part` in [`../catalog.md`](../catalog.md). Process Metal AM ('Additive Layer Manufacturing'; LPBF est.), steel, material 316L. **Fidelity D**: outline read from Babcock's photo of the printed parts held in gloved hands (S3): a small stepped L-shaped block with a part number marked on its face, about 47 x 34 mm scaled from the gloved fingers (+-25 %). Each part spans only about 30 px and its depth and any holes are not visible (S1's photo is a stock image of the vehicle, not the part), so the model is an envelope. S1 says steel; the grade is not given, so 316L is assumed for the mass estimate.
 
-Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its source), [`babcock-titan-trojan-periscope-steel-am-part.step`](babcock-titan-trojan-periscope-steel-am-part.step), [`babcock-titan-trojan-periscope-steel-am-part.stl`](babcock-titan-trojan-periscope-steel-am-part.stl), [`part.yaml`](part.yaml), [`render.png`](render.png). Rebuild with `python build.py` in the CadQuery environment.
+Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its source), [`part.yaml`](part.yaml), [`render.png`](render.png). `babcock-titan-trojan-periscope-steel-am-part.step` and `babcock-titan-trojan-periscope-steel-am-part.stl` are in the release zip, not in git ([STEP and STL files](../README.md#step-and-stl-files)). Rebuild with `python build.py` in the CadQuery environment.
 
 ![render](render.png)
 

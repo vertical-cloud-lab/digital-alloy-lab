@@ -4,7 +4,7 @@ Brake pedal for a Land Rover: the driver's foot presses the pad, and the arm tur
 
 Catalog row `rbsl-land-rover-brake-pedal-metal-paste-17-4ph-four-sections` in [`../catalog.md`](../catalog.md). Process Metal Paste Deposition in four sections, sintered, TIG welded together, material 17-4PH. **Fidelity D**: the pad and the arm's root are read from one close photo (S1) with no dimension, drawing or scale object; the 80 mm pad length is an estimate (+-25 %), and the arm above the photo's frame, its length and the pivot are plausible shapes.
 
-Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its source), [`rbsl-land-rover-brake-pedal-metal-paste-17-4ph-four-sections.step`](rbsl-land-rover-brake-pedal-metal-paste-17-4ph-four-sections.step), [`rbsl-land-rover-brake-pedal-metal-paste-17-4ph-four-sections.stl`](rbsl-land-rover-brake-pedal-metal-paste-17-4ph-four-sections.stl), [`part.yaml`](part.yaml), [`render.png`](render.png). Rebuild with `python build.py` in the CadQuery environment.
+Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its source), [`part.yaml`](part.yaml), [`render.png`](render.png). `rbsl-land-rover-brake-pedal-metal-paste-17-4ph-four-sections.step` and `rbsl-land-rover-brake-pedal-metal-paste-17-4ph-four-sections.stl` are in the release zip, not in git ([STEP and STL files](../README.md#step-and-stl-files)). Rebuild with `python build.py` in the CadQuery environment.
 
 ![render](render.png)
 

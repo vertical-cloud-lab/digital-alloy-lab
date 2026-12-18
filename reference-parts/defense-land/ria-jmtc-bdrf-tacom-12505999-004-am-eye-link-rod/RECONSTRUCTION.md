@@ -4,7 +4,7 @@ A push-pull link from an Army ground vehicle's control linkage (vehicle not stat
 
 Catalog row `ria-jmtc-bdrf-tacom-12505999-004-am-eye-link-rod` in [`../catalog.md`](../catalog.md). Process Metal AM (process not stated; powder-bed texture and raised lettering), stud thread machined, material 17-4PH. **Fidelity C**: outline read from DVIDS's top-view photo of the finished rod (S1) and scaled from its threaded stud, identified as 1/4-20 UNC from the ratio of its major diameter to its pitch (pitch measured over 26 crests, +-6 %). Lengths and widths along the photo are measured; the bar's thickness and the dog-leg's out-of-plane step are estimates from the hole's visible inner wall and the shadows. The alloy is not published: 17-4PH is assumed for the mass.
 
-Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its source), [`ria-jmtc-bdrf-tacom-12505999-004-am-eye-link-rod.step`](ria-jmtc-bdrf-tacom-12505999-004-am-eye-link-rod.step), [`ria-jmtc-bdrf-tacom-12505999-004-am-eye-link-rod.stl`](ria-jmtc-bdrf-tacom-12505999-004-am-eye-link-rod.stl), [`part.yaml`](part.yaml), [`render.png`](render.png). Rebuild with `python build.py` in the CadQuery environment.
+Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its source), [`part.yaml`](part.yaml), [`render.png`](render.png). `ria-jmtc-bdrf-tacom-12505999-004-am-eye-link-rod.step` and `ria-jmtc-bdrf-tacom-12505999-004-am-eye-link-rod.stl` are in the release zip, not in git ([STEP and STL files](../README.md#step-and-stl-files)). Rebuild with `python build.py` in the CadQuery environment.
 
 ![render](render.png)
 

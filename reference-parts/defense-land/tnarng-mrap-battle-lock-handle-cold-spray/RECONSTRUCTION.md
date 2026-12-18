@@ -4,7 +4,7 @@ Inside lever that turns the combat lock of an MRAP's armored door. When it broke
 
 Catalog row `tnarng-mrap-battle-lock-handle-cold-spray` in [`../catalog.md`](../catalog.md). Process Cold spray AM (SPEE3D), heat treated and machined, material 316L. **Fidelity D**: shape read from the published photo of the original handle beside the machined replacement (S1): a straight flat bar with a joggle, a rounded-square drive hole at one end and a heat-shrink-covered grip. No dimension is published and nothing of known size is in the frame, so the 38 mm bar width is assumed and every other length is a ratio read from the photo. SPEE3D states stainless steel (S3); the grade is not given, so 316L (SPEE3D's stainless feedstock) is used for the mass estimate.
 
-Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its source), [`tnarng-mrap-battle-lock-handle-cold-spray.step`](tnarng-mrap-battle-lock-handle-cold-spray.step), [`tnarng-mrap-battle-lock-handle-cold-spray.stl`](tnarng-mrap-battle-lock-handle-cold-spray.stl), [`part.yaml`](part.yaml), [`render.png`](render.png). Rebuild with `python build.py` in the CadQuery environment.
+Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its source), [`part.yaml`](part.yaml), [`render.png`](render.png). `tnarng-mrap-battle-lock-handle-cold-spray.step` and `tnarng-mrap-battle-lock-handle-cold-spray.stl` are in the release zip, not in git ([STEP and STL files](../README.md#step-and-stl-files)). Rebuild with `python build.py` in the CadQuery environment.
 
 ![render](render.png)
 

@@ -4,7 +4,7 @@ A bracket ('fastener' in S1) from the MT-LB armored personnel carrier's spare pa
 
 Catalog row `fdf-mt-lb-fastener-lpbf` in [`../catalog.md`](../catalog.md). Process LPBF (SLM280 Twin or EOS M290), 20 per build, no supports, material Maraging 300. **Fidelity C**: shape read from the photo of the 20 printed fasteners on the build plate (S1 Picture 3(b)) and sized so the model's volume equals the stated 20.6 cm3 per fastener (S1). The photo is oblique, so the proportions carry +-15-30 %. S1 names two alloys for the five parts, maraging steel 18Ni(300) and 316L, without saying which part used which; maraging steel is assumed for the mass.
 
-Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its source), [`fdf-mt-lb-fastener-lpbf.step`](fdf-mt-lb-fastener-lpbf.step), [`fdf-mt-lb-fastener-lpbf.stl`](fdf-mt-lb-fastener-lpbf.stl), [`part.yaml`](part.yaml), [`render.png`](render.png). Rebuild with `python build.py` in the CadQuery environment.
+Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its source), [`part.yaml`](part.yaml), [`render.png`](render.png). `fdf-mt-lb-fastener-lpbf.step` and `fdf-mt-lb-fastener-lpbf.stl` are in the release zip, not in git ([STEP and STL files](../README.md#step-and-stl-files)). Rebuild with `python build.py` in the CadQuery environment.
 
 ![render](render.png)
 

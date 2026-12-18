@@ -4,7 +4,7 @@ Liner of the orifice between the two burst diaphragms that serve as Tunnel 9's h
 
 Catalog row `aedc-tunnel9-refractory-petal-orifice-liner` in [`../catalog.md`](../catalog.md). Process LPBF (laser powder bed fusion), material Refractory metal (alloy not stated). **Fidelity B**: outside and inside diameters and length are stated by the Air Force (S4, 'around' 3 in, 2 in and nominally 3 in); the four-lobed flared entry, the step and the small radial port are read from the public-domain close-up (S4) and are proportions, not stated dimensions.
 
-Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its source), [`aedc-tunnel9-refractory-petal-orifice-liner.step`](aedc-tunnel9-refractory-petal-orifice-liner.step), [`aedc-tunnel9-refractory-petal-orifice-liner.stl`](aedc-tunnel9-refractory-petal-orifice-liner.stl), [`part.yaml`](part.yaml), [`render.png`](render.png). Rebuild with `python build.py` in the CadQuery environment.
+Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its source), [`part.yaml`](part.yaml), [`render.png`](render.png). `aedc-tunnel9-refractory-petal-orifice-liner.step` and `aedc-tunnel9-refractory-petal-orifice-liner.stl` are in the release zip, not in git ([STEP and STL files](../README.md#step-and-stl-files)). Rebuild with `python build.py` in the CadQuery environment.
 
 ![render](render.png)
 

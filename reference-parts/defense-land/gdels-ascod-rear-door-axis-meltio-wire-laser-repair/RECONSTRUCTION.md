@@ -4,7 +4,7 @@ Hinge axis of the heavy rear access door of a GDELS ASCOD tracked vehicle (Spani
 
 Catalog row `gdels-ascod-rear-door-axis-meltio-wire-laser-repair` in [`../catalog.md`](../catalog.md). Process Wire-laser DED repair (Meltio): damaged thread cut away, end rebuilt in 316LSi, machined (est.), material 316L. **Fidelity D**: no photo, drawing or dimension of the axis is published; S1's image is an illustration of the vehicle. The axis is drawn as a turned hinge shaft (a 40 mm pin with a head collar and an M30 threaded end), with the threaded end as the rebuilt deposit, sized so its volume matches the stated 22 minutes of laser-on time at a typical wire-laser rate (a loose check). The deposit is 316LSi (S1); the shaft's own steel is not stated, and 316L is used for the whole mass.
 
-Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its source), [`gdels-ascod-rear-door-axis-meltio-wire-laser-repair.step`](gdels-ascod-rear-door-axis-meltio-wire-laser-repair.step), [`gdels-ascod-rear-door-axis-meltio-wire-laser-repair.stl`](gdels-ascod-rear-door-axis-meltio-wire-laser-repair.stl), [`part.yaml`](part.yaml), [`render.png`](render.png). Rebuild with `python build.py` in the CadQuery environment.
+Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its source), [`part.yaml`](part.yaml), [`render.png`](render.png). `gdels-ascod-rear-door-axis-meltio-wire-laser-repair.step` and `gdels-ascod-rear-door-axis-meltio-wire-laser-repair.stl` are in the release zip, not in git ([STEP and STL files](../README.md#step-and-stl-files)). Rebuild with `python build.py` in the CadQuery environment.
 
 ![render](render.png)
 

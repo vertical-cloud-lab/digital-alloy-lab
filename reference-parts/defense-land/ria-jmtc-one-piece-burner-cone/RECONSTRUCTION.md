@@ -4,7 +4,7 @@ Burner cone (a flame-holding can) in Rock Island Arsenal plant equipment (the bu
 
 Catalog row `ria-jmtc-one-piece-burner-cone` in [`../catalog.md`](../catalog.md). Process Metal AM (process not stated; RIA-JMTC runs LPBF machines), material IN625. **Fidelity D**: shape read from the DVIDS photo of the printed cone (S2) and the failed originals (S3); neither has a scale object, so the size is a typical burner-cone size (+-35 %). The alloy is not published: a heat-resistant nickel alloy (IN625) is assumed for a part the flame burned through in its original form; 316L is the other likely choice.
 
-Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its source), [`ria-jmtc-one-piece-burner-cone.step`](ria-jmtc-one-piece-burner-cone.step), [`ria-jmtc-one-piece-burner-cone.stl`](ria-jmtc-one-piece-burner-cone.stl), [`part.yaml`](part.yaml), [`render.png`](render.png). Rebuild with `python build.py` in the CadQuery environment.
+Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its source), [`part.yaml`](part.yaml), [`render.png`](render.png). `ria-jmtc-one-piece-burner-cone.step` and `ria-jmtc-one-piece-burner-cone.stl` are in the release zip, not in git ([STEP and STL files](../README.md#step-and-stl-files)). Rebuild with `python build.py` in the CadQuery environment.
 
 ![render](render.png)
 
