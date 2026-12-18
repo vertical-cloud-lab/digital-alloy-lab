@@ -117,6 +117,41 @@ the first has a published as-printed benchmark, so either is a quick first test 
   (grade D, 6.0 x 3.5 x 5.0 mm on any bed). It has two 0.457 x 0.635 mm slots at right angles on a 0.4 mm curved base,
   printed near 90 degrees with no supports on the base, as the case report did.
 
+## Every cut piece
+
+All 26 pieces cut so far, sorted by grade, with the beds each fits at full size (read from each piece's
+`print/<piece>.json` on 2026-12-18; sizes in mm as cut, full size unless noted). The STEP and STL files are in the
+draft release's zip.
+
+| Part | Grade | Piece | Size (mm) | Fits full size on | Alloy |
+|---|---|---|---|---|---|
+| [SLM CoCr Akers clasp with occlusal rest and holding bar, lower first...](bego-wirobond-slm-akers-clasp/RECONSTRUCTION.md) | B | [whole-clasp](bego-wirobond-slm-akers-clasp/print/whole-clasp.png) | 12.6 x 12.4 x 32.1 | D40 | CoCr |
+| [SLM CoCr band-and-loop space maintainer on a maxillary first...](chosun-slm-cocr-band-and-loop-space-maintainer/RECONSTRUCTION.md) | B | [whole-appliance](chosun-slm-cocr-band-and-loop-space-maintainer/print/whole-appliance.png) | 17.6 x 12.1 x 4 | T3, D40, D25 | CoCr |
+| [DMLS CoCr molar crown coping](eos-cocr-sp2-dmls-molar-coping/RECONSTRUCTION.md) | B | [whole-coping](eos-cocr-sp2-dmls-molar-coping/print/whole-coping.png) | 10.6 x 10.6 x 5.1 | T3, D40, D25 | CoCr |
+| [DMLS CoCr three-unit posterior bridge framework, maxillary first...](eos-sp2-dmls-3-unit-fdp-framework/RECONSTRUCTION.md) | B | [whole-framework](eos-sp2-dmls-3-unit-fdp-framework/print/whole-framework.png) | 22.6 x 9.6 x 6.4 | T3, D40 | CoCr |
+| [LPBF pure copper helix heat-sink mockup for a high-current cyclotron...](infn-lnl-laramed-lpbf-pure-copper-helix-heat-sink-mockup/RECONSTRUCTION.md) | B | [whole-mockup](infn-lnl-laramed-lpbf-pure-copper-helix-heat-sink-mockup/print/whole-mockup.png) | 19.4 x 18 x 6 | T3, D40 | pure copper |
+| [Laser-melted 316L 2D range modulator for scanned proton therapy, 19...](marburg-thm-truprint1000-316l-2d-proton-range-modulator/RECONSTRUCTION.md) | B | [pin-field-34mm](marburg-thm-truprint1000-316l-2d-proton-range-modulator/print/pin-field-34mm.png) | 34 x 34 x 9.9 | T3, D40 | 316L |
+| [Philips-printed focused pure-tungsten 2D anti-scatter grid R12P2 for...](philips-tungsten-2d-antiscatter-grid-cbct/RECONSTRUCTION.md) | B | [lateral-end-25mm](philips-tungsten-2d-antiscatter-grid-cbct/print/lateral-end-25mm.png) | 24 x 25 x 10 | T3, D40 | W |
+| [Monolithic SLM CoCr coping with integrated bracket](sisma-mysint100-cocr-monolithic-bracket-crown/RECONSTRUCTION.md) | B | [whole-pair](sisma-mysint100-cocr-monolithic-bracket-crown/print/whole-pair.png) | 22.8 x 11.7 x 10.9 | T3, D40 | CoCr |
+| [Jaw (gripper 1) of an SLM 2-DOF laparoscopic gripper with a...](tudelft-bite-printed-2dof-laparoscopic-gripper/RECONSTRUCTION.md) | B | [whole-jaw](tudelft-bite-printed-2dof-laparoscopic-gripper/print/whole-jaw.png) | 24.3 x 5 x 5 | T3, D40 | 316L stainless steel |
+| [Laser-sintered aluminum ridge filter, 24 ridges x 50 steps, for the...](uptd-dresden-laser-sintered-aluminum-proton-ridge-filter/RECONSTRUCTION.md) | B | [two-ridge-strip](uptd-dresden-laser-sintered-aluminum-proton-ridge-filter/print/two-ridge-strip.png) | 10 x 60 x 16.4 | T3 | AlSi10Mg |
+| [Western University focused 2D anti-scatter grid, cobalt-chrome](western-u-cocr-focused-2d-antiscatter-grid/RECONSTRUCTION.md) | B | [corner-20mm](western-u-cocr-focused-2d-antiscatter-grid/print/corner-20mm.png) | 20 x 20 x 10 | T3, D40 | CoCr |
+| [SLM tungsten parallel-hole gamma-camera collimator, 1380 hexagonal holes](wolfmet-icr-slm-tungsten-hexagonal-parallel-hole-collimator/RECONSTRUCTION.md) | B | [center-34mm](wolfmet-icr-slm-tungsten-hexagonal-parallel-hole-collimator/print/center-34mm.png) | 34 x 34 x 10 | T3, D40 | W |
+| [Equine molar extraction forceps, grasping tool head #1](bak-kohler-equine-molar-extraction-forceps-bj-tool-heads/RECONSTRUCTION.md) | C | [whole-head](bak-kohler-equine-molar-extraction-forceps-bj-tool-heads/print/whole-head.png) | 31 x 17 x 12.1 | D40 | 17-4PH |
+| [Micro-LPBF 17-4PH compliant continuum mechanism](ethz-micro-lpbf-17-4ph-compliant-continuum-mechanism/RECONSTRUCTION.md) | C | [segment-24bb-x3](ethz-micro-lpbf-17-4ph-compliant-continuum-mechanism/print/segment-24bb-x3.png) (at 3x) | 16.8 x 7.7 x 7.7 | T3, D40, D25 | 17-4PH |
+| [Personalized second-premolar bracket printed by SLM in CoCr](fastform-deskfab-x1-slm-cocr-personalized-bracket-invitro/RECONSTRUCTION.md) | C | [whole-bracket](fastform-deskfab-x1-slm-cocr-personalized-bracket-invitro/print/whole-bracket.png) | 5 x 2.7 x 4.7 | T3, D40, D25 | CoCr |
+| [DMLS Ti-6Al-4V planar twice-folded front mass of a miniature...](glasgow-dmls-ti64-planar-twice-folded-ultrasonic-bone-cutter/RECONSTRUCTION.md) | C | [whole-front-mass](glasgow-dmls-ti64-planar-twice-folded-ultrasonic-bone-cutter/print/whole-front-mass.png) | 26.5 x 10 x 10 | T3, D40 | Ti-6Al-4V |
+| [Canine trochlear ridge prosthesis](nicetto-trumpf-truprint2000-ti64-canine-trochlear-ridge-prosthesis/RECONSTRUCTION.md) | C | [whole-trp](nicetto-trumpf-truprint2000-ti64-canine-trochlear-ridge-prosthesis/print/whole-trp.png) | 18.5 x 11.3 x 2 | T3, D40, D25 | Ti-6Al-4V |
+| [Lightweight hollow trial femoral stem, 18 mm size, shorter of the...](polimi-binder-jet-17-4ph-lightweight-trial-femoral-stem/RECONSTRUCTION.md) | C | [distal-14mm](polimi-binder-jet-17-4ph-lightweight-trial-femoral-stem/print/distal-14mm.png) | 14 x 18 x 18 | D40, D25 | 17-4PH |
+| [TTA RAPID cage, size 9/16](rita-leibinger-tta-rapid-cpti-porous-cage/RECONSTRUCTION.md) | C | [proximal-14mm](rita-leibinger-tta-rapid-cpti-porous-cage/print/proximal-14mm.png) | 20 x 16 x 14 | D40 | CP-Ti |
+| [SLM A357 aluminum solid target holder for an IBA Cyclone 18/18 cyclotron](scgh-perth-a357-slm-cyclotron-solid-target-holder/RECONSTRUCTION.md) | C | [front-head-10.9mm](scgh-perth-a357-slm-cyclotron-solid-target-holder/print/front-head-10.9mm.png) | 10.9 x 33.6 x 33.6 | T3, D40 | A357 cast aluminum alloy |
+| [Internally cooled 6 mm surgical bone drill](toolcraft-ifw-bone-drill-internal-cooling/RECONSTRUCTION.md) | C | [distal-100mm](toolcraft-ifw-bone-drill-internal-cooling/print/distal-100mm.png) | 100 x 6 x 6 | T3 | 316L |
+| [Ti6Al4V tip jaws (active and return electrodes) of a 3D-printed...](tudelft-bite-steerable-bipolar-grasper-ti6al4v-tip-jaws/RECONSTRUCTION.md) | C | [whole-jaws](tudelft-bite-steerable-bipolar-grasper-ti6al4v-tip-jaws/print/whole-jaws.png) | 12 x 5 x 4.6 | T3, D40, D25 | Ti-6Al-4V |
+| [3.5 mm DCP ulnar shortening osteotomy instrument set: main jig with...](tvgh-itri-uso-system-3p5mm-dcp-main-jig-cutting-blocks/RECONSTRUCTION.md) | C | [whole-jig-and-block](tvgh-itri-uso-system-3p5mm-dcp-main-jig-cutting-blocks/print/whole-jig-and-block.png) | 76 x 36.4 x 10.5 | T3 | 316L |
+| [endoCupcut 17-4PH acetabular cup extraction blade insert](endocon-weber-kp-endocupcut-17-4ph-acetabular-cup-extraction-blade/RECONSTRUCTION.md) | D | [whole-blade](endocon-weber-kp-endocupcut-17-4ph-acetabular-cup-extraction-blade/print/whole-blade.png) | 57.5 x 8 x 23.5 | T3 | 17-4PH |
+| [Customized double-slotted lingual bracket, upper central incisor...](nguyen-slm-cocr-customized-double-slot-lingual-bracket/RECONSTRUCTION.md) | D | [whole-bracket](nguyen-slm-cocr-customized-double-slot-lingual-bracket/print/whole-bracket.png) | 6 x 3.5 x 5 | T3, D40, D25 | CoCr |
+| [Sonova Phonak Virto B-Titanium custom hearing-aid shell](sonova-phonak-virto-b-titanium-shell/RECONSTRUCTION.md) | D | [whole-shell](sonova-phonak-virto-b-titanium-shell/print/whole-shell.png) | 9.7 x 7 x 18 | T3, D40, D25 | Ti-6Al-4V ELI |
+
 ## Why these twelve
 
 1. **EOS CobaltChrome SP2 molar coping.** The simplest real dental part and the best documented: the study
