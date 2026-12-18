@@ -718,6 +718,10 @@ targets:
     letter_part: >-
       wall-and-vane coupon of a printed Ti-6Al-4V propellant tank with an integral vane PMD (the fillet where a vane
       meets the 3.2 mm sidewall), modeled on SDL's half-ESPA tank
+    letter_volume_hint: >-
+      GravityWorks, its 35,000 sq ft Centennial factory, was built to turn out a fully tested, mission-ready Jackal
+      every five days, about 70 a year at that pace (Aug 2023):
+      https://satnews.com/2023/08/21/true-anomaly-announces-opening-of-gravityworks-spacecraft-manufacturing-facility-federal-ok-to-demo-non-earth-imaging-rendezvous-proximity-ops/
     letter_qualification_route: >-
       AIAA S-080 and NASA-STD-6030 coupon set (ASTM E8 tensile, E466/E606 fatigue, E647 crack growth) and CT of the
       vane-to-wall fillet, then tank proof, burst, pressure cycling and GEVS random vibration as planned in the SmallSat
@@ -1231,6 +1235,10 @@ targets:
       without tying up production machines.
     letter_part: >-
       printed fuel nozzle tip or injector for a Honeywell turbofan or APU combustor (LEAP CoCr tip as reference)
+    letter_volume_hint: >-
+      More than 95,000 APUs built and more than 36,000 in service (its APU page, read Dec 2026); the ASCENT 070 test
+      combustor runs Honeywell APU fuel injectors:
+      https://www.honeywellaerospace.com/us/en/learn/products/auxiliary-power-units
     letter_qualification_route: >-
       FAA Part 33 under AC 33.15-3, following the path of Honeywell's 2020 certified printed bearing housing; Honeywell
       AM supplier approval
@@ -1257,13 +1265,15 @@ targets:
       https://3dprint.com/263290/honeywell-aerospace-to-qualify-velo3ds-metal-3d-printing-for-end-use-parts/
     - https://s3.wp.wsu.edu/uploads/sites/2479/2026/04/ASCENT-Project-070-2025-Annual-Report.pdf
     - https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC_33.15-3.pdf
+    - https://www.honeywellaerospace.com/us/en/learn/products/auxiliary-power-units
     notes: >-
-      Confirmed: Phoenix is where the metal AM program is run (Metal AM, Sep 2017, which dates its AM work to about
-      a decade earlier); the ATF3-6 bearing housing, in production, announced Aug 2020 (Military & Aerospace Electronics,
-      3D Printing Industry); Sintavia approval and Velo3D qualification at Phoenix (3DPrint.com); the ASCENT Project
-      070 annual report (FAA award 13-C-AJFE-GIT-080, read as a PDF in Dec 2026) for the printed test combustor with
-      Honeywell injectors and Honeywell's design role in the single-piece printed combustor. Honeywell says in Metal
-      AM (2017) it picks non-life-critical parts first.
+      Confirmed: Phoenix is where the metal AM program is run (Metal AM, Sep 2017, which dates its AM work to about a
+      decade earlier); the ATF3-6 bearing housing, in production, announced Aug 2020 (Military & Aerospace
+      Electronics, 3D Printing Industry); Sintavia approval and Velo3D qualification at Phoenix (3DPrint.com); the
+      ASCENT Project 070 annual report (FAA award 13-C-AJFE-GIT-080, read as a PDF in Dec 2026) for the printed test
+      combustor with Honeywell injectors and Honeywell's design role in the single-piece printed combustor. Honeywell
+      says in Metal AM (2017) it picks non-life-critical parts first. The APU counts (more than 95,000 built, more
+      than 36,000 in service) are from its APU product page, read on 18 Dec 2026.
   - part_id: P3-fuelnozzle
     target: Parker Aerospace
     unit_or_program: Gas Turbine Fuel Systems Division, incl. AA TECH (50-50 fuel-nozzle JV with GE Aerospace)
@@ -1349,6 +1359,10 @@ targets:
       work to new alloys.
     letter_part: >-
       additively manufactured fuel injector tip for an industrial gas turbine (Delavan patent tip and LEAP tip as reference)
+    letter_volume_hint: >-
+      More than 18,000 Solar units installed in more than 100 countries, with more than 3 billion operating hours (its
+      About page, Nov 2026), up from 14,500 in 2016 (EWI's DOE review); injectors per engine not public:
+      https://www.solarturbines.com/en_US/about-us.html
     letter_qualification_route: DOE-funded rig tests, then Solar's internal engine qualification
     letter_they_provide: injector requirements, combustion rig access, cost share as in its DOE projects
     likelihood: 3
@@ -1366,16 +1380,22 @@ targets:
     - https://www.osti.gov/servlets/purl/2483903
     - https://netl.doe.gov/sites/default/files/netl-file/23UTSR_30_OConnor.pdf
     - https://netl.doe.gov/sites/default/files/netl-file/24UTSR/24UTSR_OConnor.pdf
+    - https://www.solarturbines.com/en_US/about-us.html
+    - https://www.osti.gov/servlets/purl/1133114
     notes: >-
-      Confirmed from the DOE documents (read as PDFs): the EWI 2015 poster (EWI and Solar authors; injector tip is hard
-      to cast with long lead time; powders, AM parameters, heat treatment), the Apr 2016 EWI annual review (tip in 'Alloy
-      X', a Ni-Cr-Fe-Mo alloy; Solar at San Diego, 7,000 employees), the Penn State final report (Solar as industry
-      cost-share partner, advising on manufacturing and combustion) and the Penn State reviews of Oct 2023 and Sep 2024
-      (project Oct 2019 to Sep 2022, extended to Sep 2024; printed Inconel 718 injector geometries per a search summary).
-      Newest public source: Sep 2024. No evidence that printed injectors are in production at Solar; the projects are
-      DOE-funded development. Value lowered from 4 to 3 because the 'makes injectors in volume and owns the rig tests'
-      claim was not found: Solar is the industry partner and the rig work in the Penn State project is at the university.
-      Strong fit for a DOE proposal.
+      Confirmed from the DOE documents (read as PDFs): the EWI 2015 poster (EWI and Solar authors; injector tip is
+      hard to cast with long lead time; powders, AM parameters, heat treatment), the Apr 2016 EWI annual review (tip
+      in 'Alloy X', a Ni-Cr-Fe-Mo alloy; Solar at San Diego, 7,000 employees), the Penn State final report (Solar as
+      industry cost-share partner, advising on manufacturing and combustion) and the Penn State reviews of Oct 2023
+      and Sep 2024 (project Oct 2019 to Sep 2022, extended to Sep 2024; printed Inconel 718 injector geometries per a
+      search summary). Newest public source on its AM work: Sep 2024. No evidence that printed injectors are in production at Solar;
+      the projects are DOE-funded development. Value lowered from 4 to 3 because the 'makes injectors in volume and
+      owns the rig tests' claim was not found: Solar is the industry partner and the rig work in the Penn State
+      project is at the university. Strong fit for a DOE proposal. The installed-base figure (more than 18,000 units)
+      is from its About page, read in the Internet Archive's copy of 17 Nov 2026 because the site refuses the runner;
+      a search-engine summary gave 16,000, which the page does not say. The Oct 2013 DOE final report on its Titan 130
+      combustor for hydrogen-rich fuels (OSTI 1133114) describes a complete injector set for a full annular rig but
+      gives no count.
   - part_id: P3-fuelnozzle
     target: GE Aerospace
     unit_or_program: Auburn additive manufacturing plant (LEAP fuel nozzle tips)
