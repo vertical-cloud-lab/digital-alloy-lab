@@ -37,6 +37,7 @@ channel under 0.8 mm is near the limit and one under 0.4 mm is below it.
 | 10 | [LANL/ORNL LPBF 316L seven-hole microreactor block](lanl-ornl-lpbf-316l-microreactor-seven-hole-monolith-block/RECONSTRUCTION.md) | C | heated with a sodium heat pipe at INL's SPHERE (24 h, to 675 °C, 2022) | [cross-section slice at 0.8x, 53 x 46 x 11 mm](lanl-ornl-lpbf-316l-microreactor-seven-hole-monolith-block/print/seven-hole-slice-0.8x.png) | T3 | seven holes with thin webs between them, a heat-pipe core feature that warped in larger printed sections |
 | 11 | [Westinghouse AM Alloy 718 17x17 bottom-nozzle plate (ANL NDT article)](westinghouse-am-in718-17x17-bottom-nozzle-plate-anl-ndt-article/RECONSTRUCTION.md) | C | printed by Westinghouse; imaged whole by ANL's pulsed thermal tomography (reported 2019) | [strip of the top 11 mm, 94.5 x 44.1 x 11 mm](westinghouse-am-in718-17x17-bottom-nozzle-plate-anl-ndt-article/print/gt-strip-7.5x3.5-pitch.png) | T3 | three guide-thimble features (5.4 mm bores in 11.3 mm ringed recesses) among 4.6 mm flow holes on the half-pitch grid |
 | 12 | [Westinghouse AM flow plates for VVER-440 fuel (NOVA E)](westinghouse-am-flow-plates-vver-440-nova-e/RECONSTRUCTION.md) | C | in serial production since 2023 (first for a Rivne 2 reload region); more than 1,500 plates made | [bottom-plate strip, 100 x 45 x 11 mm](westinghouse-am-flow-plates-vver-440-nova-e/print/bottom-plate-strip-100x45.png) and [top-plate corner with its pin, 27.5 x 24 x 14.5 mm](westinghouse-am-flow-plates-vver-440-nova-e/print/top-plate-corner-pin.png) | T3 and D40 | the bottom plate's 5.5 mm rod holes and 5.6 mm flow holes on the 12.2 mm triangular lattice (about 1.5 mm ligaments) over 9.4 mm tubes; the top plate's 1.5 x 5 mm ribs and the one-piece 5 mm pin that replaced a welded one |
+| 13 | [EPRI LPBF 316L straight pipe tee, NPS 4 (ASME data package)](epri-auburn-rolls-royce-lpbf-316l-straight-pipe-tee-asme-data-package/RECONSTRUCTION.md) | C | built by Auburn University, HIP and solution annealed, and sectioned for tensile and Charpy data for EPRI's ASME Section III data package (2020) | [crotch slab, 59 x 11 x 39 mm](epri-auburn-rolls-royce-lpbf-316l-straight-pipe-tee-asme-data-package/print/crotch-slab-11mm.png) | T3 | the 11 mm run wall turning into the 11 mm branch wall at the crotch, with the outer blend and the sharp inner corner where the bore breaks in; a code fitting's wall at full thickness |
 
 ## Why these
 
@@ -79,6 +80,10 @@ channel under 0.8 mm is near the limit and one under 0.4 mm is below it.
    so its pins are no longer welded on. Both plates are scaled from the stated 12.2 mm rod pitch (grade C). The strip
    tests the bottom plate's ligaments and tubes at full size, and the corner tests the one-piece pin. The top plate
    is 316L, FT-1's own powder; the bottom plate's alloy is not stated.
+13. **EPRI pipe tee.** One of the three LPBF 316L components behind the ASME Section III data package, with the ring
+   flange (piece 7). Its stated 8-1/4 x 4-1/8 in are the run length and center-to-end of an NPS 4 straight tee, and
+   the wall is scaled from EPRI's CAD view (grade C). The slab tests the full 11 mm wall and the crotch, where a
+   pressure fitting is judged, in FT-1's own 316L.
 
 ## Not printable yet, and why
 

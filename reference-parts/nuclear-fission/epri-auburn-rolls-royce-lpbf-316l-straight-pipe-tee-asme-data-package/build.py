@@ -1,4 +1,4 @@
-"""Straight pipe tee (2 in nominal), LPBF 316L ASME Section III data-package component (EPRI (US DOE award DE-NE0008521)). Issue 576 (nuclear fission reference parts). Run: python build.py (CadQuery env)."""
+"""Straight pipe tee (NPS 4), LPBF 316L ASME Section III data-package component (EPRI (US DOE award DE-NE0008521)). Issue 576 (nuclear fission reference parts). Run: python build.py (CadQuery env)."""
 import math
 import sys
 from pathlib import Path
@@ -13,7 +13,7 @@ from refpart import Dim, Part, Source, finish  # noqa: E402
 S = [
     Source('S1', 'Qualification of Laser Powder Bed Fusion-AM for Nuclear Pressure Retaining Applications (Advanced Manufacturing for Nuclear: Applications, Techniques, Needs, and Challenges; AMM Annual Program Review)', 'EPRI (US DOE award DE-NE0008521), slides hosted by US DOE Office of Nuclear Energy', '2019',
            'https://www.energy.gov/sites/prod/files/2019/02/f59/ne-amm-gandy-icme-in-situ-monitoring.pdf',
-           'copyrighted, cited only', 'PDF p.8 Rolls-Royce 2 in 316L tee sections (~67 h build); p.14 data-package scope (EOS, Renishaw, SLM machines; 5 parameter sets; 5 powder heats; components >8 in dia, ~0.5 in thick; argon and nitrogen); p.15 photos and stated dims of the three components; p.16 Westinghouse ring flange build and specimen layout; p.17 ORNL gate valve body build (6.6 days, 23.6 lb)'),
+           'copyrighted, cited only', 'PDF p.8 Rolls-Royce 2 in 316L tee sections (~67 h build); p.14 data-package scope (EOS, Renishaw, SLM machines; 5 parameter sets; 5 powder heats; components >8 in dia, ~0.5 in thick; argon and nitrogen); p.15 CAD views and stated dims of the three components; p.16 Westinghouse ring flange build and specimen layout; p.17 ORNL gate valve body build (6.6 days, 23.6 lb)'),
     Source('S2', 'ASME Data Package and Code Case Development, 316L Laser Powder Bed Fusion (DOE AMM Technical Review Meeting FY-20, December 2-3, 2020)', 'EPRI (US DOE award DE-NE0008521), slides hosted by US DOE Office of Nuclear Energy', '2020-12-02',
            'https://www.energy.gov/sites/default/files/2021/03/f83/ne-amm-marc-albert-030221.pdf',
            'copyrighted, cited only', 'PDF p.21 machines (EOS M280, EOS M290, Renishaw 250), 4 vendors, HIP+SA and SA-only conditions; p.22 photos with dims in inches and mm; p.23 data package contents; p.24 draft code case contents, record 20-254; p.30 heat treatments per build; p.38 fatigue data from the Rolls-Royce build; p.45-46 summary, code case submitted August 2020, EPRI report 3002018273'),
@@ -28,53 +28,65 @@ S = [
            'US-gov public domain', "p.2 photo captioned 'Tee Built using PBF, 4in Diameter x 8in Tall, about 50 lbs (Rolls-Royce)'"),
 ]
 d = {
-    'run_length': Dim(209.6, 'S2 p.22 (8-1/4 in tall, 210 mm, stated)', '+-2', unit='mm', note='run length (height as built)'),
-    'overall_width_across_branch': Dim(104.8, 'S2 p.22 (4-1/8 in wide, 105 mm, stated)', '+-2', unit='mm', note='overall width across branch'),
-    'pipe_od': Dim(60.3, "est.: '2 in diameter' pipe tee (S1 p.8) taken as NPS 2 (2.375 in OD)", '+-10 (may be 2 in OD instead)', unit='mm', note='pipe OD (run and branch)'),
-    'wall_thickness': Dim(12.7, 'est.: data-package components stated ~0.5 in thick (S1 p.14, S2 p.21)', '+-4', unit='mm', note='wall thickness'),
-    'branch_length_from_run_axis': Dim(74.6, "est.: 105 mm width minus half the run OD (30 mm) if the width is measured from the run's far wall to the branch end", '+-15', unit='mm', note='branch length from run axis'),
-    'rolls_royce_pbf_tee_envelope': Dim(101.6, 'S5 p.2 caption (stated 4 in diameter x 8 in tall = 101.6 x 203.2 mm)', "+-5 (meaning of 'diameter' unclear)", unit='mm', note='Rolls-Royce PBF tee envelope (diameter x height)'),
-    'rolls_royce_pbf_tee_mass': Dim(22.7, 'S5 p.2 caption (stated about 50 lb; conflicts with envelope, may include build plate)', '+-3', unit='kg', note='Rolls-Royce PBF tee mass'),
+    'run_length': Dim(209.6, 'S2 p.22 (8-1/4 in tall, 210 mm, stated); S1 p.15 (8-1/4 in W, stated)', '+-2', unit='mm', note='run length, end to end'),
+    'center_to_branch_end': Dim(104.8, "S2 p.22 (4-1/8 in wide, 105 mm) and S1 p.15 (4-1/8 in T), stated; read as center-to-end of the branch from S1 p.15's CAD view (est. reading), which is ASME B16.9's C = M for an NPS 4 straight tee (est.: B16.9 table not opened)", '+-2', unit='mm', note='run axis to branch end'),
+    'pipe_od': Dim(114.3, "est.: NPS 4 (4.500 in OD). The stated 8-1/4 x 4-1/8 in are the run length and center-to-end of a B16.9 NPS 4 straight tee; S5 p.2 calls the printed tee '4in Diameter'; the S1 p.15 CAD view and the S2 p.22 drawing show a run about half as wide as it is long (an NPS 2 run would be under a third)", '+-6', unit='mm', note='run and branch OD (equal tee)'),
+    'wall_thickness': Dim(11.0, 'S1 p.15 CAD view: the run end face measures ID/OD 0.805 vertically and 0.808 horizontally, so the wall is 0.096-0.097 of the OD; the S2 p.22 photo of the branch end gives about 0.093. NPS 4 Schedule 120 is 11.13 mm (est.)', '+-1.5', unit='mm', note='wall thickness (run and branch)'),
+    'crotch_radius': Dim(15.0, 'est.: S1 p.15 CAD view blends the branch flanks into the run over about a third of the OD (about 30 mm, read from a perspective view); modeled at 15 mm, the largest fillet the CAD kernel takes on an equal-tee saddle', '+-15', unit='mm', note='outer crotch blend radius'),
+    'rolls_royce_pbf_tee_envelope': Dim(101.6, 'S5 p.2 caption (stated 4 in diameter x 8 in tall = 101.6 x 203.2 mm)', "+-5 (nominal; NPS 4 is 114.3 mm OD)", unit='mm', note='Rolls-Royce PBF tee envelope (diameter x height)'),
+    'rolls_royce_pbf_tee_mass': Dim(22.7, 'S5 p.2 caption (stated about 50 lb; about three times this model, so it probably includes the build plate)', '+-3', unit='kg', note='Rolls-Royce PBF tee mass'),
 }
 v = lambda k: float(d[k].value)
 
-d['rolls_royce_pbf_tee_envelope'].note = 'Rolls-Royce PBF tee (S5): not used for the geometry; recorded because its 4 x 8 in envelope is close to the Auburn tee\'s 4-1/8 x 8-1/4 in, so the two builds may share one design'
-d['rolls_royce_pbf_tee_mass'].note = 'Rolls-Royce PBF tee (S5), probably with its build plate; not used'
+d['rolls_royce_pbf_tee_envelope'].note = "PBF tee on the 2023 ASME slide (S5), '4in Diameter x 8in Tall': the same NPS 4 x 8-1/4 in tee by its nominal size; not used for the geometry"
+d['rolls_royce_pbf_tee_mass'].note = 'PBF tee on the 2023 ASME slide (S5), probably with its build plate; not used'
 
 # ---- geometry ----
-# run vertical (as built) along z, branch along +x at mid-length; the stated width runs from the run's far wall to the
-# branch end
+# run vertical (as built in S2 p.22) along z, branch along +x at mid-length, outer crotch blended as in S1 p.15
 L, Do, t = v('run_length'), v('pipe_od'), v('wall_thickness')
-Lb = v('branch_length_from_run_axis')
+M = v('center_to_branch_end')
 zc = L / 2.0
-body = cq.Workplane("XY").circle(Do / 2.0).extrude(L)
-body = body.union(cq.Workplane("YZ").workplane(offset=0).center(0, zc).circle(Do / 2.0).extrude(Lb))
+run = cq.Workplane("XY").circle(Do / 2.0).extrude(L)
+branch = cq.Workplane("YZ").workplane(offset=0).center(0, zc).circle(Do / 2.0).extrude(M)
+body = run.union(branch)
+# fillet the two intersection curves where the branch meets the run (the run's and branch's seam lines excluded)
+saddle = body.edges(cq.selectors.BoxSelector((1.0, -Do, zc - Do), (Do / 2.0 + 1.0, Do, zc + Do))).edges('%ELLIPSE')
+body = saddle.fillet(v('crotch_radius'))
 body = body.cut(cq.Workplane("XY").workplane(offset=-1).circle(Do / 2.0 - t).extrude(L + 2))
-body = body.cut(cq.Workplane("YZ").workplane(offset=0).center(0, zc).circle(Do / 2.0 - t).extrude(Lb + 1))
+body = body.cut(cq.Workplane("YZ").workplane(offset=0).center(0, zc).circle(Do / 2.0 - t).extrude(M + 1))
 SHAPE = cq.Workplane("XY").add(body.val())
-assert abs((Do / 2.0 + Lb) - v('overall_width_across_branch')) < 0.5
 
 part = Part(
     slug='epri-auburn-rolls-royce-lpbf-316l-straight-pipe-tee-asme-data-package', sources=S, dims=d,
-    name='Straight pipe tee (2 in nominal), LPBF 316L ASME Section III data-package component',
+    name='Straight pipe tee (NPS 4), LPBF 316L ASME Section III data-package component',
     catalog_id='epri-auburn-rolls-royce-lpbf-316l-straight-pipe-tee-asme-data-package',
     material='316L',
     process='LPBF',
-    grade='D',
-    grade_reason='Only the envelope is stated (8-1/4 in tall x 4-1/8 in wide, S1 p.15, S2 p.22); the pipe size (NPS 2, from "2 in diameter" tee sections, S1 p.8) and the ~1/2 in wall (stated for the data-package components in general, S1 p.14) are read from slide text, and the branch length follows from the width.',
-    plausible=['NPS 2 (60.3 mm OD) run and branch with a 12.7 mm wall (34.9 mm bore)', 'plain cut ends, no crotch fillet'],
-    pins_down=['run 209.6 mm (8-1/4 in) long as built, 104.8 mm (4-1/8 in) across run and branch (S2 p.22)',
-               'one-piece equal tee printed by LPBF in 316L, HIP+SA (S2 p.30)'],
-    still_guessed=['pipe OD and wall (could be 2 in OD rather than NPS 2)', 'how the stated width is measured', 'whether the Rolls-Royce and Auburn tees share a design'],
-    min_wall=12.7,
-    min_hole=34.9,
+    grade='C',
+    grade_reason='The run length (8-1/4 in) and center-to-branch-end (4-1/8 in) are stated (S1 p.15, S2 p.22) and match an ASME B16.9 NPS 4 straight tee; the pipe size is inferred from that match and from S5\'s "4in Diameter". The wall and the crotch blend are scaled from S1 p.15\'s CAD view against the OD, so the grade is C.',
+    plausible=['NPS 4 (114.3 mm OD) run and branch, an equal tee', 'plain cut ends; no inner crotch radius or extra crotch wall, which B16.9 tees usually have'],
+    pins_down=['run 209.6 mm (8-1/4 in) end to end and 104.8 mm (4-1/8 in) from the run axis to the branch end (S1 p.15, S2 p.22)', 'an equal tee with a blended crotch (S1 p.15 CAD view, S2 p.22 drawing and photo)', 'wall about 0.096 of the OD (S1 p.15 end face), 11 mm on NPS 4', 'one-piece tee printed by LPBF in 316L, HIP+SA (S2 p.30)'],
+    still_guessed=['the pipe size (NPS 4 inferred, not stated)', 'the crotch radius and any crotch reinforcement', 'whether the build on the 2023 ASME slide (S5) is the same tee'],
+    min_wall=11.0,
+    min_hole=92.3,
     section_axis='y',
     section_at=0.0,
     view=(1, -1, 0.6),
     role='Equal pipe tee built by Auburn University (and tee sections by Rolls-Royce) to generate the ASME Section III data package for LPBF 316L (EPRI, DOE award DE-NE0008521) [S1][S2]',
-    method='The 2020 slides state the straight pipe tee as 105 mm wide x 210 mm tall (S2 p.22; the 2019 slide swaps the labels, S1 p.15). The tee is drawn as an equal tee of NPS 2 pipe (60.3 mm OD, from the "2 in diameter" Rolls-Royce tee sections, S1 p.8) with the ~1/2 in wall the slides give for all data-package components (S1 p.14): a 209.6 mm vertical run (its build orientation) and a branch at mid-length whose end lies 74.6 mm from the run axis, so the run\'s far wall to the branch end is the stated 104.8 mm.',
+    method=('The slides state the straight pipe tee as 8-1/4 in W x 4-1/8 in T (S1 p.15, a CAD view) and 4-1/8 in wide x '
+            '8-1/4 in tall, 105 x 210 mm (S2 p.22, a photo of the build and a drawing of its specimen layout). The CAD view '
+            'shows what the numbers measure: 8-1/4 in is the run, end to end, and 4-1/8 in runs from the run axis to the '
+            'branch end. Those are the run length and center-to-end of an ASME B16.9 NPS 4 straight tee (est.), and the 2023 '
+            'ASME slide calls the printed tee "4in Diameter" (S5 p.2), so the run and branch are NPS 4, 114.3 mm OD; both '
+            'figures show a run about half as wide as it is long, which an NPS 2 run (an earlier reading, from Rolls-Royce\'s '
+            '"2 in" tee sections on S1 p.8) cannot give. The wall is scaled from the CAD view\'s run end face (ID/OD 0.805-0.808), '
+            '11.0 mm. The outer crotch is blended; the CAD view suggests about 30 mm, but an equal-tee saddle takes at most a 15 mm '
+            'fillet in the CAD kernel, so 15 mm is modeled. The inner crotch is left sharp.'),
     section_suggestion='an 11 mm slab through the run and branch axes, trimmed to 108 x 47 mm around the crotch, on the T3 plate',
-    print_note='The tee is 210 mm tall, so FT-1 takes it whole only at about 0.18x (T3, laid down). The crotch, where the branch bore breaks into the run, is the feature that matters for a pressure fitting; print it as a full-size 11 mm slab on T3 (axes in the plate plane, so the bores print as open half-channels), or the whole tee at ~0.18x.',
+    print_note=('The tee is 210 mm long and 162 mm from the run\'s back to the branch end, so FT-1 takes it whole only at about '
+                '0.2x. The crotch, where the branch bore breaks into the run, is the feature that matters for a pressure '
+                'fitting: print it as a full-size 11 mm slab on T3, with both axes in the plate plane so the bores print as '
+                'open half-channels, and the 11 mm wall stands at full thickness.'),
 )
 if __name__ == "__main__":
     finish(part, SHAPE, HERE, tol=0.05, angtol=0.2)

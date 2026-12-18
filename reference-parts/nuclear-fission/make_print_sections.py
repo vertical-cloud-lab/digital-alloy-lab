@@ -80,6 +80,12 @@ SECTIONS = {
          "(the one-piece pin is what removed the welds), the spoke end and the corners of rings 5 and 6 (1.5 x 5 mm "
          "ribs); flip it to print ribs down, pin up"),
     ],
+    "epri-auburn-rolls-royce-lpbf-316l-straight-pipe-tee-asme-data-package": [
+        ("crotch-slab-11mm", "box", dict(x0=40.0, x1=110.0, y0=-5.5, y1=5.5, z0=145.0, z1=190.0), 1.0,
+         "a full-size 11 mm slab through the run and branch axes at the upper crotch: the 11 mm run wall turning into "
+         "the 11 mm branch wall over the 15 mm outer blend, with the sharp inner corner where the branch bore breaks "
+         "into the run; print it lying flat"),
+    ],
     "lanl-ornl-lpbf-316l-microreactor-seven-hole-monolith-block": [
         ("seven-hole-slice-0.8x", "box", dict(x0=-34.0, x1=34.0, y0=-30.0, y1=30.0, z0=0.0, z1=13.75), 0.8,
          "a slice across the hex block at 0.8x (53 x 46 x 11 mm): the central heat-pipe hole and six heater holes "
