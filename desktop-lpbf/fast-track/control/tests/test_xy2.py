@@ -701,3 +701,18 @@ def test_firmware_built_in_limits_are_the_drivers():
     h = pathlib.Path(__file__).resolve().parents[1] / "xy2-100" / "firmware" / "pico" / "limits_default.h"
     body = h.read_text().split("{", 1)[1]
     assert bytes(int(b, 16) for b in re.findall(r"0x([0-9a-f]{2})", body)) == xy2.default_limits().pack()
+
+
+def test_build_file_records_the_controller(rig):
+    """FW-13: connect() puts the controller's firmware version, build id and limits hash in the build file."""
+    import json
+
+    r = rig()
+    dev = FakeXy2Device(ticks_per_status=2000)
+    r.m.scan = Xy2Scan(r.cfg, r.prog.timing(), link=dev, heartbeat_hz=0, reply_timeout_s=0.02)
+    r.sup.connect()
+    rec = json.loads(r.log.attrs["scan_controller"])
+    assert rec["controller"] == "xy2-100" and rec["proto"] == xy2.PROTO
+    assert rec["fw_version"] == r.m.scan.pong["fw_version"] and rec["build_id"] == r.m.scan.pong["build_id"]
+    assert rec["limits_hash"] == r.m.scan.limits.hash == r.m.scan.pong["limits_hash"]
+    assert rec["limits"]["beds"][rec["bed"]]["name"] == "d40"

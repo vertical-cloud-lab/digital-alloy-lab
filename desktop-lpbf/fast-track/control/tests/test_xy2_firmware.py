@@ -469,6 +469,35 @@ def test_core_interlock_hw_head_and_stop(program):
     assert st["fault"] == xy2.F_STOPPED and not st["flags"] & xy2.FL_BUSY and card.report()["end"] == 2
 
 
+def test_core_platform_underrun(program):
+    """The platform's frame blocks ran out (main.c: the DMA stopped, the PIO stalled). Inside a list: the list ends
+    UNDERRUN, the fault latches and the core disarms. After the generator finished a list but before its last frames
+    went out: its report turns from END to UNDERRUN. Between lists: only counted."""
+    card, dev, cfg = make(program)
+    card.load_layer(program.layer(0), cfg.laser)
+    card.start()
+    card.status()
+    assert card.busy()
+    dev.L.xy2_underrun(dev.c, True)
+    st = card.status()
+    assert st["fault"] == xy2.F_UNDERRUN and not st["flags"] & (xy2.FL_BUSY | xy2.FL_ARMED)
+    assert dev.gate_allowed == 0
+    rep = card.report()
+    assert rep["end"] == 3 and rep["fault"] == xy2.F_UNDERRUN and rep["underruns"] == 1
+    card.reset_fault()
+    card.load_layer(program.layer(0), cfg.laser)
+    card.start()
+    run_to_end(card)
+    assert card.report()["end"] == 1
+    dev.L.xy2_underrun(dev.c, True)
+    rep = card.report()
+    assert card.status()["fault"] == xy2.F_UNDERRUN
+    assert rep["end"] == 3 and rep["fault"] == xy2.F_UNDERRUN and rep["records"] == 0 and rep["underruns"] == 1
+    card.reset_fault()
+    dev.L.xy2_underrun(dev.c, False)
+    assert card.status()["fault"] == 0
+
+
 def test_core_host_watchdog(program):
     """No packet for host_timeout_ms while a list runs: the core's 1 ms poll stops it at the timeout."""
     class Clock:

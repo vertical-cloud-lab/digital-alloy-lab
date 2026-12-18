@@ -452,6 +452,9 @@ class Supervisor:
     # ------------------------------------------------------------------ start-up
     def connect(self) -> None:
         self.m.scan.open()
+        prov = getattr(self.m.scan, "provenance", None)
+        if prov is not None:            # FW-13: the scan controller's firmware version, build id and limits hash
+            self.log.attrs["scan_controller"] = json.dumps(prov(), default=str)
         self.m.laser.open()
         for name in ("ARGON", "ARGON_LOW", "VENT", "TRACE_SAMPLE", "VIBRATOR", "HEAT_EN", "LEDS", "BEACON", "BLOWER"):
             self.set_out(name, False)

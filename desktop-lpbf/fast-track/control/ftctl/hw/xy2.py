@@ -849,6 +849,16 @@ class Xy2Scan(ScanCard):
         self.limits_state = lstate
         return self.pong
 
+    def provenance(self) -> dict:
+        """What the build file records about the controller (FW-13): its firmware version, build id, protocol and the
+        hash of the limits block it reported, with the block itself and the bed this run uses. After open()."""
+        p = self.pong or {}
+        lim = self.limits
+        return dict(controller="xy2-100", proto=p.get("proto"), fw_version=p.get("fw_version"),
+                    build_id=p.get("build_id"), limits_hash=lim.hash if lim else p.get("limits_hash"),
+                    limits_writes=p.get("limits_writes"), limits_state=p.get("limits_state"), bed=self.bed,
+                    limits=lim.as_dict() if lim else None)
+
     def configure(self) -> None:
         self._req(CONFIG, CONFIG_FMT.pack(PROTO, self.host_timeout_ms, int(self.offset_binary), 0, 0, 0,
                                           self.status_mask, int(self.parity_data_only), self.bed), "CONFIG")

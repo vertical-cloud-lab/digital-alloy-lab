@@ -47,6 +47,7 @@ def build() -> C.CDLL:
     lib.xy2_poll.argtypes = [P, C.c_uint32, C.c_void_p]
     lib.xy2_abort.argtypes = [P, C.c_uint16]
     lib.xy2_next_frame.argtypes = [P, C.c_void_p]
+    lib.xy2_underrun.argtypes = [P, C.c_bool]
     lib.t_run.restype = C.c_uint32
     lib.t_run.argtypes = [P, C.c_uint32, C.c_void_p, C.c_uint32]
     lib.t_frame_words.argtypes = [P, C.c_void_p, C.c_void_p]

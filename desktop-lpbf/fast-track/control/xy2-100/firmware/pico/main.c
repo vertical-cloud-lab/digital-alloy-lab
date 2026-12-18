@@ -58,11 +58,22 @@ static xy2_t ctl; /* ~426 KB: the two lists, the correction table, the frame rin
 static PIO pio = pio0;
 static uint sm_xy, sm_dac;
 static volatile uint32_t core1_frames;
+static volatile uint32_t gate_off_frames; /* core1_frames when the gate was last forced off */
 
 /* ------------------------------------------------------------------------------------------------ platform hooks */
 void xy2_plat_gate_allow(bool allow) {
-    /* force GP8 low at the pad, ahead of any frames already queued; or hand it back to the PIO */
-    gpio_set_outover(PIN_GATE, allow ? GPIO_OVERRIDE_NORMAL : GPIO_OVERRIDE_LOW);
+    if (!allow) { /* GP8 low at the pad, ahead of any frames already queued */
+        gpio_set_outover(PIN_GATE, GPIO_OVERRIDE_LOW);
+        gate_off_frames = core1_frames;
+        return;
+    }
+    /* Only EXECUTE allows the gate, after its checks. Blocks queued before the gate went off can still carry a stopped
+     * list's gate bits: let them go out first. Once core 1 has made 2 x NBLK more blocks, every block that was queued
+     * has been sent (at most 1.3 ms; a host can't get from a stop to EXECUTE that fast: a fault reset, ARM and a list
+     * upload). If core 1 has hung this never returns, and the watchdog, which only core 1's frames feed, resets the
+     * chip. */
+    while (core1_frames - gate_off_frames < 2u * NBLK * BLK_FRAMES) tight_loop_contents();
+    gpio_set_outover(PIN_GATE, GPIO_OVERRIDE_NORMAL);
 }
 
 static void flash_write_cb(void *p) {
