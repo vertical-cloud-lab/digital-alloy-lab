@@ -97,6 +97,10 @@ Also cut and ready:
 - BAE Systems Hägglunds' WAAM-built obsolete cast spare: a [seal-plate corner with one square boss, 45 x 46 x 11 mm](bae-hagglunds-waam-obsolete-cast-spare-pipe-bracket/print/plate-boss-corner-45x46x11.png)
   (grade D). A 2026 thesis rebuilt the 4 kg steel part in one piece by WAAM and made its bosses square for the
   process. The thesis describes the part only in words, so the layout and sizes are estimates.
+- the Zucrow Laboratories hypersonic test-combustor injector's [swirler slice, 47 x 47 x 11 mm](purdue-zucrow-velo3d-hastelloy-x-hypersonic-test-combustor-injector/print/swirler-slice-47x47x11.png)
+  (grade D): ten 1.6 mm vanes inclined 35 degrees between a center tube and a thin shroud ring, a test of fine
+  inclined features without supports. Purdue printed the real injector in Hastelloy X with Velo3D and tested five
+  flow-passage variants in 2022. Its size is estimated from a photo with no scale.
 
 ## Why these ten
 

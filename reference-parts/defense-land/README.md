@@ -143,6 +143,11 @@ Most public land-defense AM parts are field and depot spares:
   - five Finnish Defence Forces MT-LB spares;
   - Eaton's AlSi10Mg vane-pump port plate, LCF-tested under a GVSC-sponsored project;
   - the Bundeswehr WIWeB's AlSi10Mg legacy spares.
+- **Hypersonic ground-test hardware:** AEDC Tunnel 9's refractory petal orifice liner, Purdue's full-scale
+  scramjet (drawn as an envelope only), and the fuel injector of Purdue Zucrow Laboratories' Mach 5-6 test
+  combustor, printed in Hastelloy X by LPBF with Velo3D. Zucrow tested five flow-passage variants of the injector
+  in 2022. Industry ramjets and scramjets, missile engines, warheads and weapons-laboratory flight test vehicles
+  are cataloged only.
 
 Many qualification details, part numbers and approval documents are not public. The Edison searches in `edison/`
 say so explicitly, and the catalog records what is published and labels the rest.

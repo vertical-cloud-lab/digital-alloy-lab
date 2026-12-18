@@ -1,8 +1,8 @@
 # Gallery: CAD reconstructions of real defense, land and munitions metal-AM parts
 
-55 reconstructions of the 92 parts in [`catalog.md`](catalog.md) (issue 575). Munitions and weapons are cataloged but only their support and sustainment parts are reconstructed. Each render is our own CadQuery model (isometric view and half section, cut faces orange), not a photo of the part. Click a render for the part's `RECONSTRUCTION.md`: sources, method, every dimension with its source and uncertainty, and how to print it on FT-1.
+56 reconstructions of the 93 parts in [`catalog.md`](catalog.md) (issue 575). Munitions and weapons are cataloged but only their support and sustainment parts are reconstructed. Each render is our own CadQuery model (isometric view and half section, cut faces orange), not a photo of the part. Click a render for the part's `RECONSTRUCTION.md`: sources, method, every dimension with its source and uncertainty, and how to print it on FT-1.
 
-**Fidelity grades:** A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known dimension; D envelope or plausible shape. Counts: A 0, B 2, C 20, D 33.
+**Fidelity grades:** A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known dimension; D envelope or plausible shape. Counts: A 0, B 2, C 20, D 34.
 
 **FT-1:** 1 fit a bed at full size; the rest list the largest scale that fits and a full-size section that does (beds: T3 plate 112 × 51 mm with 11 mm builds, Ø40 plate with 15 mm builds, Ø25 sleeve; 2 mm margin assumed).
 
@@ -461,7 +461,7 @@ Sources: [S1](https://www.dvidshub.net/news/492379/ria-jmtcs-3d-printing-revolut
 
 ## hypersonic
 
-2 parts.
+3 parts.
 
 ### AEDC Hypervelocity Wind Tunnel 9 petal orifice liner (refractory metal, laser powder bed fusion)
 
@@ -478,4 +478,12 @@ Sources: [S1](https://www.aftc.af.mil/News/Article/3129652/building-upon-success
 **Grade D** · Metal additive manufacturing (process not stated) [S1] · IN718 · 1200 × 230 × 230 mm · FT-1: 0.048x on T3 · status: tested; ground hot-fire tests in 2024 [S1] · [`purdue-pari-full-scale-am-scramjet/`](purdue-pari-full-scale-am-scramjet/RECONSTRUCTION.md)
 
 Sources: [S1](https://www.purdue.edu/research/features/stories/pari-students-successfully-test-full-scale-additively-manufactured-scramjet/) PARI students successfully test full-scale, additively manufactured scramjet
+
+### Fuel injector for Purdue Zucrow Laboratories' hypersonic ground-test combustor, printed in Hastelloy X
+
+[<img src="purdue-zucrow-velo3d-hastelloy-x-hypersonic-test-combustor-injector/render.png" width="640" alt="render of purdue-zucrow-velo3d-hastelloy-x-hypersonic-test-combustor-injector">](purdue-zucrow-velo3d-hastelloy-x-hypersonic-test-combustor-injector/RECONSTRUCTION.md)
+
+**Grade D** · Laser powder bed fusion on a Velo3D Sapphire [S1] · Hastelloy X · 75 × 75 × 83 mm · FT-1: 0.2x on D40 · status: tested: the single injector design passed research-scale com · [`purdue-zucrow-velo3d-hastelloy-x-hypersonic-test-combustor-injector/`](purdue-zucrow-velo3d-hastelloy-x-hypersonic-test-combustor-injector/RECONSTRUCTION.md)
+
+Sources: [S1](https://ctemag.com/news/3d-printed-metal-parts-go-hypersonic/) 3D-printed metal parts go hypersonic · [S2](https://www.rdworldonline.com/3d-printed-metal-parts-go-hypersonic-at-zero-miles-per-hour/) 3D-printed metal parts go hypersonic, at zero miles per hour · [S3](https://additivemanufacturing.media/news/3d-printed-metal-parts-go-hypersonic-at-zero-mph) 3D Printed Metal Parts Go Hypersonic at Zero MPH
 

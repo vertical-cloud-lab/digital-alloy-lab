@@ -135,6 +135,12 @@ SECTIONS = {
          "wall: the square bosses and plate corners the thesis adopted for WAAM (a steel part; FT-1 prints it as a "
          "316L or 17-4PH proxy)"),
     ],
+    "purdue-zucrow-velo3d-hastelloy-x-hypersonic-test-combustor-injector": [
+        ("swirler-slice-47x47x11", "box", dict(x0=-23.5, x1=23.5, y0=-23.5, y1=23.5, z0=20.5, z1=31.5), 1.0,
+         "the swirler at full size: ten 1.6 mm vanes inclined 35 degrees between the center tube and a 1.6 mm shroud "
+         "ring, built up under the face plate's overhang, with arcs of the body wall at the corners (a Hastelloy X "
+         "part; FT-1 prints it as a 316L proxy)"),
+    ],
 }
 
 def cut_piece(slug, name, kind, p, scale):
