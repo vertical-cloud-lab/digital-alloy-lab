@@ -14,7 +14,7 @@ out at the control is in [`prove-out.md`](prove-out.md).
 | [`rotary.py`](rotary.py) | VF-4 with the rotary | [`rotary/`](rotary/): O31011, O31021, O31031, O31041 | The beam tubes MK-10a/b (8 x M3, then both seams slit on FX-2) and the lens collars MK-10c/d (radial M3 and M4) | Voxel check of the whole piece, plus fine boxes round each hole and seam ([`out/rotary.json`](out/rotary.json)) |
 | [`fixtures.py`](fixtures.py) | VF-4 or DM-1 | [`fixtures/`](fixtures/): O41001-O41003 (FX-1), `haas/O10506` (ten MK-05 discs in FX-1) | FX-1, the ten-pocket plate; FX-2, the tube slitting fixture (model and sheet) | Voxel check of FX-1's plate and of the ten discs; the ten-disc program repeats the single one exactly ([`out/fixtures.json`](out/fixtures.json)) |
 | [`box_holes.py`](box_holes.py) | VF-4 | [`box/`](box/): O51001-O51006 | The enclosure's 41 holes: the door, the floor, and the four walls, in 304 stainless | Voxel check of each face, with fine boxes per hole and the slugs dropped ([`out/box.md`](out/box.md)) |
-| [`ports.py`](ports.py) | VF-4 with the rotary, then a vise | [`ports/`](ports/): O31921-O31924, O32111-O32114 | The port blocks' tilted flange planes: MK-19b at 33.9° and 24.8°, MK-21a at 15° and 30°. Op 1 is on FX-3 (new) at A = −tilt, op 2 in soft jaws | Voxel check of both ops from the turned body to the CAD block, at 0.5 mm, and at 0.15 mm round a hole ([`out/ports.md`](out/ports.md)) |
+| [`ports.py`](ports.py) | VF-4 with the rotary, then a vise | [`ports/`](ports/): O31921-O31924, O32111-O32114; the soft jaws O31900, O32100 | The port blocks' tilted flange planes: MK-19b at 33.9° and 24.8°, MK-21a at 15° and 30°. Op 1 is on FX-3 (new) at A = −tilt, op 2 in soft jaws that O31900 (MK-19b) and O32100 (MK-21a) cut in place | Voxel check of both ops from the turned body to the CAD block, at 0.5 mm, and at 0.15 mm round a hole and on the boss's leaning side. Op 2's fixture is the jaws as their programs cut them. The faces' last passes are read off the programs ([`out/ports.md`](out/ports.md)) |
 | [`mill4.py`](mill4.py) | | | The mill program writer and the voxel check: tools with their holders, rapids checked against the stock as cut, fixtures, and the A axis. Used by `rotary.py`, `fixtures.py`, `box_holes.py` and `ports.py` | [`test_mill4.py`](test_mill4.py) |
 
 Run any script with the repo's CAD venv (`/tmp/venv/bin/python`, with CadQuery, numpy, scipy, matplotlib, shapely
@@ -30,15 +30,23 @@ and contourpy). `rotary.py` and `st25y.py` read the pieces from `/tmp/ft-fab/pie
 - **FX-3** ([sheet](fixtures/FX-3.png), [STEP](fixtures/FX-3.step)) holds the port blocks for op 1, by their own SM1
   thread. It is a 1 in. plate between the rotary's faceplate and the tailstock, its top face on the A axis, with a
   Ø29 x 20 column that has an SM1 internal thread in its end. A Thorlabs SM1T2 coupler screws into the column, and
-  each block screws onto the coupler. It is `later`, like the port blocks.
+  each block screws onto the coupler. It is `later`, like the port blocks. Its own parts have no program yet.
+- **Op 2's soft jaws** are a pair of 6 in. aluminum soft jaws per flange shape, cut in place on the vise by
+  [`O31900`](ports/O31900_JAWS-MK-19b.nc) (MK-19b: a Ø50 bore on a 6 mm step and two dowel holes) or
+  [`O32100`](ports/O32100_JAWS-MK-21a.nc) (MK-21a: a 46 square notch on a 4 mm step). Op 2 keeps the G54 they were
+  cut in. A 1/8 in. dowel through one of MK-19b's Ø3.4 holes sets its turn.
 
 ## What the checks leave open
 
 - **Every program is proven only in simulation.** Speeds and feeds are the library's estimates
   ([`../../fab/tools.py`](../../fab/tools.py)). The 304 stainless speeds for the box are estimates too.
+- **Skins thinner than a voxel.** The voxel check counts what's left only when it is thicker than one voxel. A
+  face's last pass can be missing and still pass that test, so `ports.py` also reads its faces' last passes off
+  the programs. Before the fix, the 30° MK-21a's face mill stopped 0.25 mm above its sealing face (the jaws' seating
+  check caught it), and the 24.8° MK-19b's finishing pass stopped 0.27 mm above its flange's top.
 - **The rotary's direction.** `rotary.py`'s patterns cut the same whichever way A turns; `ports.py`'s don't. Each
   of its op 1 headers says what the dry run should show at the index, and to stop if the collar leans the wrong way.
-- **The port blocks' wedge.** Under each boss's leaning side, a 0.15-0.28 cm3 wedge stays where the boss overhangs
+- **The port blocks' wedge.** Under each boss's leaning side, a 0.14-0.28 cm3 wedge stays where the boss overhangs
   the flange's top. No vertical tool reaches it from either side. It is a fillet on no fit or seal: file it or leave
   it. A second index for op 2 with the jaws on the rotary, or an undercut cutter, would take it.
 - **The box.** Saginaw's own latch cutout stays in the door, under MK-02a's gasket face, and the stack's M3 hole at

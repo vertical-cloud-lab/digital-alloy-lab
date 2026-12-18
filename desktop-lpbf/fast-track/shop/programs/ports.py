@@ -37,7 +37,9 @@ the boss and the flange, on no fit and no seal, so file it or leave it.
 
 The planner. Each level's paths are lines of equal distance (contourpy) from the part's outline above the tool's tip,
 and from the fixture's outline plus 1 mm. They are clipped to where the tool removes stock. Open arcs start and end
-outside the stock, and closed rings ramp in along themselves. Every pass climbs (M03, material on the left).
+outside the stock, and closed rings ramp in along themselves. Every pass climbs: with M03 (clockwise seen from
+above) that puts the metal being cut on the right of the tool's travel (G41's side, CW round an outside, CCW in
+a pocket).
 
     /tmp/venv/bin/python desktop-lpbf/fast-track/shop/programs/ports.py [MK-19b@33.9 ...]
       -> ports/O3....nc, out/ports.json, out/ports.md, out/ports-backplot/*.png
@@ -68,12 +70,23 @@ DATE = "2026-12-18"
 # inside the piece, and the plate (1 in. thick, its top face on the A axis; +-50 across, +-75 along A here)
 Z_SH, R_ARB, R_CPL, CPL_IN = 20.0, 14.5, 12.9, 5.0     # the SM1T2 (12.7 long): 7.7 in the column, 5.0 out
 PLATE = dict(t=25.4, half_w=50.0, half_l=75.0)
-JAW = dict(grip=2.5, step_in=4.0, out=45.0, below=15.0)     # Op 2's soft jaws: grip height, step width, extent
+JAW = dict(grip=2.5)      # Op 2's soft jaws: their top above the step the sealing face sits on (Z0)
+# the jaws themselves (one pair per flange shape, cut in place by O31900 / O32100 with op 2's G54): 6 in. aluminum soft
+# jaws 1 in. thick and 1-1/2 in. tall, clamped on a 10 mm spacer low in the gap; the step under the flange 6 mm wide
+# (round: room for the dowel) or 4 mm (square), a relief 2 deep inside it, the square's X walls 0.025 clear each side
+JAWS = dict(L=152.4, T=25.4, H=38.1, gap=10.0, skim=0.3, relief=2.0, step=dict(round=6.0, square=4.0), sq_clear=0.025,
+            dowel_d=3.175, dowel_deep=7.5, dowel_proud=2.0, spacer=(-30.0, -17.5))
+JAW_PROGS = dict(round=("O31900", "JAWS-MK-19b"), square=("O32100", "JAWS-MK-21a"))
+# the hole MK-19b's dowel goes through: holes[k] (phase + 45 + 90k deg). Box 103.4 deg (+Y jaw), cube 288.4 deg (-Y
+# jaw): 41 mm apart, so both dowel holes fit in one pair; the other block's sits empty under the flange
+PIN_HOLE = {"MK-19b@33.9": 0, "MK-19b@24.8": 2}
+JAW_DIMS, JAW_PINS = {}, []      # the flanges' half-sizes and the dowel holes, set by load_cases()
 CLR_FIX = 1.0             # the tool's tip stays this far above a fixture
 FINE = 0.3                # Z step of the levels on the boss's leaning sides
 G2 = 0.1                  # the planner's pixel (mm)
 VOX = 0.5                 # the check's voxel (mm); FINE_VOX for the box round one hole and the groove
 FINE_VOX = 0.15
+JAW_VOX = 0.25           # the jaw programs' check
 
 CASES = {
     "MK-19b@33.9": dict(pid="MK-19b", where="box door (FT-1 T3)", lathe="O21921", ops=("O31921", "O31922"),
@@ -112,6 +125,13 @@ def load_cases():
                      holes=[(sx * d["screws"], sy * d["screws"]) for sx in (-1, 1) for sy in (-1, 1)])
         q["s_bot"] = q["s_lo"] - 1.0           # O2....'s part-off: the GR3's -Z corner at s_lo - 4, so the face at s_lo - 1
         out[key] = q
+    JAW_DIMS.update(round=MOP.MK19B["d"] / 2, square=MOP.MK21["w"] / 2)
+    JAW_PINS[:] = [out[k]["holes"][PIN_HOLE[k]] for k in PIN_HOLE]
+    (ax, ay), (bx, by) = JAW_PINS
+    assert math.hypot(ax - bx, ay - by) > 10.0
+    for px, py in JAW_PINS:                    # each dowel hole in a jaw (clear of the gap) and on the round's step
+        assert abs(py) - JAWS["dowel_d"] / 2 > JAWS["gap"] / 2 + 2.0, (px, py)
+        assert JAW_DIMS["round"] - JAWS["step"]["round"] + 0.5 < math.hypot(px, py) - JAWS["dowel_d"] / 2
     return out
 
 
@@ -177,16 +197,15 @@ class Geo:
                 (np.abs(l) <= PLATE["half_w"]))
 
     def fix2(self, x, y, z):
-        """Op 2's soft jaws: gripping the outline 2.5 high, the sealing face on a 4 mm step"""
+        """Op 2's soft jaws as O31900 / O32100 cut them (jaw_solid), with this block's dowel standing in its hole"""
         c = self.c
-        if c["round"]:
-            r = np.hypot(x, y)
-            outside, step = r > c["R_fl"] + 0.02, (r > c["R_fl"] - JAW["step_in"])
-        else:
-            W = c["W"]
-            outside, step = np.abs(y) > W + 0.02, np.abs(y) > W - JAW["step_in"]
-        box = (np.abs(x) <= JAW["out"]) & (np.abs(y) <= JAW["out"]) & (z >= -JAW["below"])
-        return box & ((outside & (z <= JAW["grip"])) | (step & (z < 0.0)))
+        kind = "round" if c["round"] else "square"
+        sol = jaw_solid(kind, x, y, z, cut=True)
+        if kind == "round":
+            px, py = c["holes"][PIN_HOLE[c["key"]]]
+            sol |= (np.hypot(x - px, y - py) <= JAWS["dowel_d"] / 2) & (z >= -JAWS["dowel_deep"]) & \
+                (z <= JAWS["dowel_proud"])
+        return sol
 
     # --- vertical lines through the pixels: where the part and the fixtures are ------------------------------------
     def cyl_iv(self, x, y, r, s0, s1):
@@ -271,7 +290,11 @@ class Plan:
         return (self.part_d < d - 1e-3) | (self.fix_d <= d + CLR_FIX)
 
     def need(self, d0, d1):
-        m = self.stockv & ~self.target & (self.Dv > d0 + 1e-6) & (self.Dv <= d1 + 1e-6)
+        """the stock a pass at depth d1 cuts after one at d0: every voxel whose depth span (its center +- h/2)
+        reaches into (d0, d1]. Counting centers alone dropped a face's last pass when the level before it sat on a
+        voxel center: the skin between was thinner than a voxel"""
+        hh = self.g.h / 2
+        m = self.stockv & ~self.target & (self.Dv + hh > d0 + 1e-6) & (self.Dv - hh < d1 - 1e-6)
         return m.any(axis=2)
 
     def edt(self, mask, h):
@@ -328,8 +351,9 @@ class Plan:
         return [(P[idx], False) for idx in out if len(idx) >= 3]
 
     def orient(self, P, F, sign):
-        """climb with M03: the material on the left in machine XY. sign -1: the material toward lower F (rings round
-        the part); +1: toward higher F (pockets from the outside in)"""
+        """climb with M03: the metal being cut on the right of the travel in machine XY (a tooth enters it at the
+        full chip and leaves thin). sign -1: that metal is toward lower F (rings round the part); +1: toward higher F
+        (pockets from the outside in)"""
         m = len(P) // 2
         tx, ty = P[m + 1] - P[m - 1]
         gx, gy = np.gradient(np.where(np.isfinite(F), F, 1e6), G2)
@@ -338,7 +362,7 @@ class Plan:
         gyy = self.sample(gy, self.xs, self.ys, q, G2)[0] * sign
         if self.mflip:                                         # machine (X, Y) = (x, -y): mirror the direction
             ty, gyy = -ty, -gyy
-        return P if (-ty * gxx + tx * gyy) > 0 else P[::-1]
+        return P if (-ty * gxx + tx * gyy) < 0 else P[::-1]
 
     def level_paths(self, d, d_prev, r_t, allow, so, extra_keep=None, only_ring0=False):
         """the passes at depth d: (P local xy, closed, d, d_prev)"""
@@ -585,18 +609,24 @@ def op1(c, G, plan, z_index, z_clear):
 
 def header2(c, G):
     o1 = c["ops"][0]
-    jaw = ("BORED D%.2f" % (2 * c["R_fl"])) if c["round"] else ("MILLED TO THE %.0f SQUARE, GRIPPING THE +-Y FACES"
-                                                               % (2 * c["W"]))
-    hx, hy = c["holes"][0]
+    kind = "round" if c["round"] else "square"
+    jo = JAW_PROGS[kind][0]
+    if c["round"]:
+        px, py = c["holes"][PIN_HOLE[c["key"]]]
+        hold = ("HOLD: SEALING FACE DOWN IN THE SOFT JAWS %s CUT [BORED D%.2f, %.1f DEEP, ON A %.0f MM STEP], ON THE "
+                "1/8 X 3/8 IN. DOWEL IN THE STEP AT X%.2f Y%.2f [%.1f PROUD] THROUGH THE D3.4 HOLE THERE: IT SETS THE "
+                "TURN. THE BOSS LEANS TOWARD +Y" % (jo, 2 * c["R_fl"], JAW["grip"], JAWS["step"][kind], px, py,
+                                                   JAWS["dowel_proud"]))
+    else:
+        hold = ("HOLD: SEALING FACE DOWN IN THE SOFT JAWS %s CUT [A %.0f SQUARE NOTCH %.1f DEEP ON A %.0f MM STEP, "
+                "GRIPPING THE +-Y FACES]: THE NOTCH SETS X, Y AND THE TURN. PUT THE BOSS LEANING TOWARD +Y"
+                % (jo, 2 * c["W"], JAW["grip"], JAWS["step"][kind]))
     return [
         "%s %s [%.3f DEG]: OP 2 OF 2, 3-AXIS: THE COLLAR AROUND THE TILTED BOSS DOWN TO THE FLANGE'S TOP [Z%.1f], "
         "THEN 4 X D6 C'BORES TO Z%.1f" % (c["pid"], c["where"].upper(), c["tilt"], c["t"], c["t"] - 3.0),
         "STOCK: %s'S RESULT" % o1,
-        "HOLD: SEALING FACE DOWN IN SOFT JAWS %s, %.1f DEEP ON A %.0f MM STEP [THE JAWS' TOP %.1f ABOVE THE STEP]. A D3 "
-        "PIN IN THE STEP THROUGH THE D3.4 HOLE AT X%.2f Y%.2f SETS THE TURN. THE BOSS LEANS TOWARD +Y"
-        % (jaw, JAW["grip"], JAW["step_in"], JAW["grip"], hx, hy),
-        "G54: X0 Y0 ON THE FLANGE'S CENTER [THE JAWS' %s], Z0 ON THE STEP [THE SEALING FACE]"
-        % ("BORE" if c["round"] else "CENTER"),
+        hold,
+        "G54: THE ONE %s CUT THE JAWS IN: X0 Y0 ON THE FLANGE'S CENTER, Z0 ON THE STEP [THE SEALING FACE]" % jo,
         "NO VERTICAL TOOL REACHES UNDER THE BOSS'S +Y SIDE, WHERE IT OVERHANGS THE FLANGE'S TOP: A SMALL WEDGE IS LEFT "
         "THERE [SEE OUT/PORTS.MD]. FILE IT OR LEAVE IT: NO FIT OR SEAL IS THERE",
     ]
@@ -643,6 +673,179 @@ def op2(c, G, plan, z_clear, sim_fn):
         p.g1(x=hx, y=hy, f=f9)
         p.g0(z=z_clear)
     return p, (lambda P, a: P.copy())
+
+
+# ----------------------------------------------------------------------------------------------------------------------
+# Op 2's soft jaws: their solid (op 2's fixture in the check) and the two programs that cut them in place
+# ----------------------------------------------------------------------------------------------------------------------
+def dogbones():
+    """the square notch's four inside corners: the 1/4 in. tool's center pushed along the bisector until the corner
+    point is inside its circle, with 0.05 to spare (the walls are relieved 0.96 deep there)"""
+    J, R, r3 = JAWS, JAW_DIMS["square"], M4.tool(3)["d"] / 2
+    cx, cy = R + J["sq_clear"] - r3, R - r3
+    t = (math.sqrt(2.0) - 1.0) * r3 + 0.05
+    return [(sx * (cx + t / math.sqrt(2.0)), sy * (cy + t / math.sqrt(2.0))) for sx in (-1, 1) for sy in (-1, 1)]
+
+
+def jaw_cut(kind, x, y, z):
+    """what O31900 / O32100 take out of the jaws below their top (op 2's G54)"""
+    J, R, r3 = JAWS, JAW_DIMS[kind], M4.tool(3)["d"] / 2
+    if kind == "round":
+        r = np.hypot(x, y)
+        out = ((r <= R) & (z >= 0.0)) | ((r <= R - J["step"]["round"]) & (z >= -J["relief"]))
+        for px, py in JAW_PINS:
+            out |= (np.hypot(x - px, y - py) <= J["dowel_d"] / 2) & (z >= -J["dowel_deep"])
+        return out
+    out = (np.abs(x) <= R + J["sq_clear"]) & (np.abs(y) <= R) & (z >= 0.0)
+    for qx, qy in dogbones():
+        out |= (np.hypot(x - qx, y - qy) <= r3) & (z >= 0.0)
+    rc = R - J["step"]["square"] - r3
+    out |= ((np.maximum(np.abs(x) - rc, 0.0) ** 2 + np.maximum(np.abs(y) - rc, 0.0) ** 2) <= r3 ** 2) & \
+        (z >= -J["relief"])
+    return out
+
+
+def jaw_solid(kind, x, y, z, cut=True):
+    """the pair of jaws in op 2's G54, "gap" apart: the blanks (their tops "skim" proud of Z grip), or as cut"""
+    J = JAWS
+    g2 = J["gap"] / 2
+    top = JAW["grip"] + (0.0 if cut else J["skim"])
+    blank = (np.abs(x) <= J["L"] / 2) & (np.abs(y) >= g2) & (np.abs(y) <= g2 + J["T"]) & \
+        (z >= JAW["grip"] - J["H"]) & (z <= top)
+    return (blank & ~jaw_cut(kind, x, y, z)) if cut else blank
+
+
+def jaw_prog(kind, cases):
+    """skim the tops (2.5 in. face mill), the grip pocket to Z0 and the relief under it (1/4 in. end mill, every
+    pass entering in the gap and climbing), MK-19b's dowel holes (1/8 in. end mill, pecked)"""
+    J, R = JAWS, JAW_DIMS[kind]
+    onum, name = JAW_PROGS[kind]
+    r3 = M4.tool(3)["d"] / 2
+    g2 = J["gap"] / 2
+    ye = g2 - r3 - 0.3                          # the tool's center in the gap, clear of both jaws
+    zc = JAW["grip"] + J["skim"] + 10.0
+    blocks = [k for k in cases if cases[k]["round"] == (kind == "round")]
+    ops2 = ", ".join(cases[k]["ops"][1] for k in blocks)
+    if kind == "round":
+        what = ("BORE D%.2f TO Z0 [THE STEP], A D%.0f RELIEF %.1f DEEP INSIDE A %.0f MM STEP, 2 X 1/8 IN. DOWEL HOLES "
+                "%.1f DEEP" % (2 * R, 2 * (R - J["step"]["round"]), J["relief"], J["step"]["round"], J["dowel_deep"]))
+        after = ("AFTER: TAKE OUT THE SPACER, DEBURR, AND PRESS A 1/8 X 3/8 IN. DOWEL INTO THE HOLE FOR THE BLOCK BEING "
+                 "CUT, %.1f PROUD: %s. THE OTHER HOLE STAYS EMPTY" % (J["dowel_proud"], "; ".join(
+                     "%s %s X%.2f Y%.2f" % (cases[k]["ops"][1], cases[k]["where"].upper(), *cases[k]["holes"][PIN_HOLE[k]])
+                     for k in PIN_HOLE)))
+    else:
+        what = ("A %.0f SQUARE NOTCH [X WALLS %.3f CLEAR EACH SIDE, CORNERS RELIEVED] TO Z0, A %.0f SQUARE RELIEF %.1f "
+                "DEEP INSIDE A %.0f MM STEP" % (2 * R, J["sq_clear"], 2 * (R - J["step"]["square"]), J["relief"],
+                                                J["step"]["square"]))
+        after = "AFTER: TAKE OUT THE SPACER AND DEBURR. THE BLOCK DROPS IN SEALING FACE DOWN, THE BOSS LEANING TOWARD +Y"
+    hdr = ["SOFT JAWS FOR OP 2 OF %s [%s]: %s" % (cases[blocks[0]]["pid"], ops2, what),
+           "STOCK: A PAIR OF 6 IN. ALUMINUM SOFT JAWS %.1f X %.1f X %.1f ON THE VISE, CLAMPED ON A %.1f SPACER LOW IN "
+           "THE GAP [ITS TOP AT Z%.1f OR LOWER: NO TOOL GOES BELOW Z-%.1f]" % (J["L"], J["T"], J["H"], J["gap"],
+                                                                            J["spacer"][1], J["dowel_deep"]),
+           "G54, KEPT FOR OP 2: X0 THE JAWS' CENTER ALONG X, Y0 THE MIDDLE OF THE GAP, Z0 %.1f BELOW THE JAWS' TOP AS "
+           "CLAMPED [THE SKIM TAKES THEM TO Z%.1f]" % (JAW["grip"] + J["skim"], JAW["grip"]),
+           after]
+    p = M4.Prog(onum, name, "SOFT JAWS FOR %s OP 2" % cases[blocks[0]]["pid"], header=hdr)
+    p.writer = "PORTS.PY"
+    # 1. the tops
+    x0 = J["L"] / 2 + M4.tool(1)["d"] / 2 + 5.0
+    f1 = M4.tool_feed(1)
+    p.tool(1, -x0, 0.0, zc, op="skim the tops %.1f to Z%.1f in one pass along X" % (J["skim"], JAW["grip"]))
+    p.g0(z=JAW["grip"] + 1.0)
+    p.g1(z=JAW["grip"], f=f1)
+    p.g1(x=x0, f=f1)
+    p.g0(z=zc)
+    # 2. the grip pocket and the relief: 1/4 in. end mill, every pass from the gap
+    f3 = M4.tool_feed(3)
+    if kind == "round":
+        def rings(r_out):
+            n = int(math.ceil((r_out - r3 - (g2 + r3 - 0.5)) / 5.0)) + 1
+            return list(np.linspace(g2 + r3 - 0.5, r_out - r3, n))
+        first = rings(R)[0]
+        p.tool(3, first, 0.0, zc, op="the D%.2f grip bore to Z0, then the D%.0f relief to Z-%.1f: circles from the "
+                                     "inside out, each from the gap, CCW [climb]" % (2 * R, 2 * (R - J["step"]["round"]),
+                                                                                    J["relief"]))
+        for zl, r_out in ((0.0, R), (-J["relief"], R - J["step"]["round"])):
+            rs = rings(r_out)
+            p.g0(x=rs[0], y=0.0)
+            p.g0(z=JAW["grip"] + J["skim"] + 1.0)
+            p.g1(z=zl, f=f3)
+            for rc_ in rs:
+                p.g1(x=rc_, y=0.0, f=f3)
+                p.arc(rc_, 0.0, -rc_, 0.0, cw=False, f=f3)
+            p.g0(z=zc)
+        # 3. the dowel holes
+        p.tool(4, JAW_PINS[0][0], JAW_PINS[0][1], zc, op="2 x 1/8 in. dowel holes to Z-%.1f, pecked 0.75 [a light "
+                                                          "press for the dowel]" % J["dowel_deep"])
+        p.drill(JAW_PINS, 1.0, -J["dowel_deep"], q=0.75, f=round(M4.tool_feed(4) / 2, 0))
+        p.g0(z=zc)
+        return p
+    cx = R + J["sq_clear"] - r3                  # the notch's X walls (tool center)
+    cyw = R - r3                                 # its grip face (tool center)
+    rc = R - J["step"]["square"] - r3            # the relief (tool center, both ways)
+
+    def ys(y_out):
+        n = int(math.ceil((y_out - (g2 + r3 - 0.3)) / 5.0)) + 1
+        return list(np.linspace(g2 + r3 - 0.3, y_out, n))
+    p.tool(3, cx, ye, zc, op="the %.0f square notch to Z0 [passes along X, then the walls with the corners "
+                             "relieved], then the relief to Z-%.1f; each jaw from the gap, climbing" % (2 * R, J["relief"]))
+    db = {(int(math.copysign(1, qx)), int(math.copysign(1, qy))): (qx, qy) for qx, qy in dogbones()}
+    for sy in (1, -1):                           # +Y jaw: travel -X (the metal at +Y on the right); -Y jaw: +X
+        xa = cx if sy > 0 else -cx
+        p.g0(x=xa, y=sy * ye)
+        p.g0(z=JAW["grip"] + J["skim"] + 1.0)
+        p.g1(z=0.0, f=f3)
+        for yk in ys(cyw)[:-1]:
+            p.g1(x=xa, y=sy * yk, f=f3)
+            p.g1(x=-xa, f=f3)
+            p.g1(y=sy * ye, f=f3)
+            p.g1(x=xa, f=f3)
+        # the walls: up one, along the grip face, down the other, the corners relieved
+        p.g1(x=xa, y=sy * cyw, f=f3)
+        qx, qy = db[(int(math.copysign(1, xa)), sy)]
+        p.g1(x=qx, y=qy, f=f3)
+        p.g1(x=xa, y=sy * cyw, f=f3)
+        p.g1(x=-xa, f=f3)
+        qx, qy = db[(int(math.copysign(1, -xa)), sy)]
+        p.g1(x=qx, y=qy, f=f3)
+        p.g1(x=-xa, y=sy * cyw, f=f3)
+        p.g1(y=sy * ye, f=f3)
+        # the relief
+        xr = rc if sy > 0 else -rc
+        p.g1(x=xr, f=f3)
+        p.g1(z=-J["relief"], f=f3)
+        for yk in ys(rc):
+            p.g1(x=xr, y=sy * yk, f=f3)
+            p.g1(x=-xr, f=f3)
+            p.g1(y=sy * ye, f=f3)
+            p.g1(x=xr, f=f3)
+        p.g0(z=zc)
+    return p
+
+
+def make_jaws(cases):
+    """write and check O31900 and O32100: voxels of JAW_VOX from the blanks to jaw_solid(cut=True)"""
+    out = {}
+    for kind in ("round", "square"):
+        p = jaw_prog(kind, cases)
+        t = p.text(date=DATE)
+        onum, name = JAW_PROGS[kind]
+        for old in OUTD.glob("%s_*.nc" % onum):
+            old.unlink()
+        (OUTD / ("%s_%s.nc" % (onum, name))).write_text(t)
+        g2 = JAWS["gap"] / 2
+        g = M4.Grid((-JAWS["L"] / 2 - 2, -(g2 + JAWS["T"] + 2), -JAWS["dowel_deep"] - 2.0),
+                    (JAWS["L"] / 2 + 2, g2 + JAWS["T"] + 2, JAW["grip"] + JAWS["skim"] + 0.6), JAW_VOX)
+        X3 = g.coords()
+        start, target = jaw_solid(kind, *X3, cut=False), jaw_solid(kind, *X3, cut=True)
+        res, fin, mv = M4.simulate(t, p.tools_by_h(), g, start, target, lambda P, a: P.copy())
+        above = X3[2] > 0.1                     # the plot looks down through the jaws: show them above the step
+        M4.backplot(PLOTS / ("%s_%s.png" % (onum, name)), "%s soft jaws for %s op 2: the result above Z0.1 (the "
+                    "step), %.2f mm voxels" % (onum, "MK-19b" if kind == "round" else "MK-21a", g.h), mv, g,
+                    fin & above, target & above, lambda P, a: P.copy(), top_axis=2)
+        out[kind] = dict(program="%s_%s.nc" % (onum, name), lines=t.count("\n"), check=summarize(res))
+        print(kind, json.dumps(out[kind]["check"])[:600])
+    return out
 
 
 # ----------------------------------------------------------------------------------------------------------------------
@@ -782,15 +985,17 @@ def run_case(c, fine_box=False):
     G = Geo(c)
     t0 = time.time()
     h = FINE_VOX if fine_box else VOX
-    if fine_box:
+    if fine_box is True:
         hx, hy = c["holes"][0]
         box = ((hx - 8.0, hy - 8.0, -2.0), (hx + 8.0, hy + 8.0, c["t"] + 14.0))
         g = grid_for(G, h, box)
+    elif fine_box:
+        g = grid_for(G, h, fine_box)
     else:
         g = grid_for(G, h)
     X3 = g.coords()
     stock, target = G.stock(*X3), G.part(*X3)
-    f1, f2 = G.fix1(*X3) & ~stock, G.fix2(*X3) & ~stock & ~target
+    f1, jaws = G.fix1(*X3) & ~stock, G.fix2(*X3)
     assert not (stock & f1).any()
     mount1, to_m1, Yc, Zf = op1_frame(G)
     # heights: indexing clear of the swing (the farthest metal from the A axis), passes 3 mm over the stock
@@ -798,13 +1003,15 @@ def run_case(c, fine_box=False):
     swing = float(np.hypot(*mount1(Ps, 0.0)[:, 1:].T).max())
     if fine_box:
         # the coarse run's programs, checked again on fine voxels
-        return g, X3, stock, target, f1, f2, mount1, None
+        return g, X3, stock, target, f1, jaws, mount1, None
     plan1 = Plan(G, 1, g, X3, stock, target, G.fix1_low, to_m1, True)
     z_clear1 = Zf - (float(plan1.Dv[stock].min())) + 3.0
     z_index = math.ceil(max(swing, z_clear1) + 10.0)
     p1, mount1 = op1(c, G, plan1, z_index, z_clear1)
     t1 = p1.text(date=DATE)
     res1, fin1, mv1 = M4.simulate(t1, p1.tools_by_h(), g, stock, target, mount1, fixture=f1)
+    seat = float((jaws & fin1).sum() * g.h ** 3 / 1000.0)    # op 1's piece inside the jaws: it wouldn't sit down
+    f2 = jaws & ~fin1 & ~target
     plan2 = Plan(G, 2, g, X3, fin1, target, None, lambda x, y, d: (x, y, -d), False)
     z_clear2 = float(X3[2][fin1].max()) + 3.0
     sim2 = lambda prog: M4.simulate(prog.text(date=DATE), prog.tools_by_h(), g, fin1, target,
@@ -814,15 +1021,66 @@ def run_case(c, fine_box=False):
     res2, fin2, mv2 = M4.simulate(t2, p2.tools_by_h(), g, fin1, target, mount2, fixture=f2)
     return dict(G=G, g=g, X3=X3, stock=stock, target=target, f1=f1, f2=f2, p1=p1, p2=p2, t1=t1, t2=t2, res1=res1,
                 res2=res2, fin1=fin1, fin2=fin2, mv1=mv1, mv2=mv2, mount1=mount1, mount2=mount2,
-                secs=round(time.time() - t0, 1), Yc=Yc, Zf=Zf, z_index=z_index)
+                secs=round(time.time() - t0, 1), Yc=Yc, Zf=Zf, z_index=z_index, seat=seat,
+                dowel=dowel_clear(c, mv2, p2.tools_by_h()), floors=floors(c, t1, t2, Zf))
 
 
-def fine_check(c, t1, t2, tbh1, tbh2):
-    """the same programs on FINE_VOX voxels round the first hole: its c'bore, the groove beside it, the outline"""
-    g, X3, stock, target, f1, f2, mount1, _ = run_case(c, fine_box=True)
+def tool_min_z(text, h):
+    """the lowest Z the program sends Haas tool h to (G54)"""
+    on, zs = False, []
+    for ln in text.splitlines():
+        if ln.startswith("("):
+            continue
+        if " M06" in ln:
+            on = ln.split()[1] == "T%d" % h if ln.split()[0].startswith("N") else ln.split()[0] == "T%d" % h
+        elif on and not ln.startswith("G43") and "G53" not in ln:
+            for w in ln.split():
+                if w.startswith("Z"):
+                    zs.append(float(w[1:]))
+    return min(zs) if zs else None
+
+
+def floors(c, t1, t2, Zf):
+    """the faces' last passes, read off the programs: the face mill on the sealing face (op 1), the end mills on the
+    flange's top (op 2). The voxel check can't see a skin thinner than a voxel, so this is checked apart"""
+    out = dict(seal_face_mill=round(tool_min_z(t1, 1) - Zf, 4), flange_top_rough=round(tool_min_z(t2, 2) - c["t"], 4),
+               flange_top_finish=round(tool_min_z(t2, 10) - c["t"], 4))
+    assert all(abs(v) < 0.005 for v in out.values()), (c["key"], out)
+    return out
+
+
+def dowel_clear(c, moves, tbh):
+    """how far the lowest tool tip over MK-19b's dowel stays above its top (None for the square)"""
+    if not c["round"]:
+        return None
+    px, py = c["holes"][PIN_HOLE[c["key"]]]
+    zmin = 1e9
+    for m in moves:
+        r = M4.tool(tbh[m["t"]])["d"] / 2 + JAWS["dowel_d"] / 2
+        p0, p1 = np.array(m["p0"][:3], float), np.array(m["p1"][:3], float)
+        if not (np.isfinite(p0).all() and np.isfinite(p1).all()):
+            continue                            # the G53 moves home: no G54 position
+        n = max(2, int(np.linalg.norm(p1 - p0) / 0.1) + 2)
+        q = p0 + np.linspace(0.0, 1.0, n)[:, None] * (p1 - p0)
+        near = np.hypot(q[:, 0] - px, q[:, 1] - py) < r
+        if near.any():
+            zmin = min(zmin, float(q[near, 2].min()))
+    return dict(z_tip_min=round(zmin, 3), clear_mm=round(zmin - JAWS["dowel_proud"], 3))
+
+
+def fine_check(c, t1, t2, tbh1, tbh2, box=True):
+    """the same programs on FINE_VOX voxels round the first hole (its c'bore, the groove beside it, the outline), or
+    in another box"""
+    g, X3, stock, target, f1, jaws, mount1, _ = run_case(c, fine_box=box)
     r1, fin1, _ = M4.simulate(t1, tbh1, g, stock, target, mount1, fixture=f1)
-    r2, fin2, _ = M4.simulate(t2, tbh2, g, fin1, target, lambda P, a: P.copy(), fixture=f2)
+    r2, fin2, _ = M4.simulate(t2, tbh2, g, fin1, target, lambda P, a: P.copy(), fixture=jaws & ~fin1 & ~target)
     return r1, r2, g, fin2, target
+
+
+def bulge_box(c):
+    """the boss's leaning (+y) side past the flange's edge, the wedge under it and the outline there"""
+    half = c["R_fl"] if c["round"] else c["W"]
+    return ((-14.0, half - 7.0, -2.0), (14.0, half + 11.0, c["t"] + 18.0))
 
 
 def wedge(G, g, X3, fin, target):
@@ -854,14 +1112,20 @@ def summarize(res):
 def main():
     want = [a for a in sys.argv[1:] if not a.startswith("-")]
     cases = load_cases()
-    if "--fx3" in sys.argv or not want:
-        print("FX-3:", make_fx3(cases))
-        if "--fx3" in sys.argv and not want:
-            return
     OUTD.mkdir(exist_ok=True)
     PLOTS.mkdir(parents=True, exist_ok=True)
     js = OUTJ / "ports.json"
     allres = json.loads(js.read_text()) if js.exists() else {}
+    only = [f for f in ("--fx3", "--jaws") if f in sys.argv]
+    if "--fx3" in only or not (want or only):
+        print("FX-3:", make_fx3(cases))
+    if "--jaws" in only or not (want or only):
+        allres["jaws"] = make_jaws(cases)
+        js.write_text(json.dumps(allres, indent=1))
+    if only and not want:
+        refresh_floors(allres, cases)
+        write_md(allres)
+        return
     for key, c in cases.items():
         if want and key not in want:
             continue
@@ -876,6 +1140,8 @@ def main():
             names.append(name)
         w = wedge(G, g, r["X3"], r["fin2"], r["target"])
         fr1, fr2, fg, ffin, ftgt = fine_check(c, r["t1"], r["t2"], r["p1"].tools_by_h(), r["p2"].tools_by_h())
+        br1, br2, bg, _, _ = fine_check(c, r["t1"], r["t2"], r["p1"].tools_by_h(), r["p2"].tools_by_h(),
+                                        box=bulge_box(c))
         for k, (mv, fin, mount, fx, ttl) in enumerate(((r["mv1"], r["fin1"], r["mount1"], r["f1"], "op 1, rotary"),
                                                         (r["mv2"], r["fin2"], r["mount2"], r["f2"], "op 2, jaws"))):
             M4.backplot(PLOTS / ("%s_%s_OP%d.png" % (c["ops"][k], c["slug"], k + 1)),
@@ -890,23 +1156,37 @@ def main():
             target_cm3_voxels=round(tv, 3), op1=summarize(r["res1"]), op2=summarize(r["res2"]),
             lines=[r["t1"].count("\n"), r["t2"].count("\n")],
             fine=dict(box=fg.lo.tolist() + fg.hi.tolist(), op1=summarize(fr1), op2=summarize(fr2)),
+            fine_bulge=dict(box=bg.lo.tolist() + bg.hi.tolist(), op1=summarize(br1), op2=summarize(br2)),
             wedge=w, sealing_face=dict(A=round(-c["tilt"], 3), Y=round(r["Yc"], 3), Z=round(r["Zf"], 3)),
-            z_index=r["z_index"], secs=r["secs"])
+            seat_in_jaws_cm3=round(r["seat"], 4), dowel=r["dowel"], z_index=r["z_index"], secs=r["secs"])
         print(key, json.dumps({k: allres[key][k] for k in ("op1", "op2", "wedge")}, indent=None)[:1500])
         js.write_text(json.dumps(allres, indent=1))
+    refresh_floors(allres, cases)
     write_md(allres)
 
 
+def refresh_floors(allres, cases):
+    """the faces' last passes (floors()), read off the programs on disk"""
+    js = OUTJ / "ports.json"
+    for key, c in cases.items():
+        if key in allres:
+            t1, t2 = ((OUTD / n).read_text() for n in allres[key]["programs"])
+            allres[key]["floors"] = floors(c, t1, t2, allres[key]["sealing_face"]["Z"])
+    js.write_text(json.dumps(allres, indent=1))
+
+
 def write_md(allres):
+    keys = [k for k in CASES if k in allres]
     L = ["# The port blocks' tilted flange planes on the VF-4 (issue 486)", "",
          "Written by [`ports.py`](../ports.py) on %s. Programs: [`ports/`](../ports/). Each program is **proven only "
-         "in simulation**: voxel models at %.1f mm for the whole piece and %.2f mm round one hole, from the ST-25Y's "
+         "in simulation**: voxel models at %.1f mm for the whole piece and %.2f mm in two boxes, from the ST-25Y's "
          "turned body to the CAD's block (`mon_parts.mk19b_port_block`, `mk21a_light_block`). Nothing has been cut."
          % (DATE, VOX, FINE_VOX), "",
          "| Block | Programs | Op 1 (rotary): removed, gouge, left thick, rapids/holder, fixture | Op 2 (jaws): removed, "
          "gouge, left thick, rapids/holder, fixture | Run (min, model) | Wedge left under the boss |",
          "|---|---|---|---|---|---|"]
-    for key, a in allres.items():
+    for key in keys:
+        a = allres[key]
         o1, o2, w = a["op1"], a["op2"], a["wedge"]
         L.append("| %s %.1f° (%s) | %s | %.1f %%, %.3f cm3 (deep %.3f), %.3f cm3, %d/%d, %.3f cm3 | %.1f %%, %.3f cm3 "
                  "(deep %.3f), %.3f cm3, %d/%d, %.3f cm3 | %.1f + %.1f | %s |"
@@ -916,21 +1196,66 @@ def write_md(allres):
                     o2["gouge_deep_cm3"], o2["left_thick_cm3"], o2["rapid_hits"], o2["holder_hits"],
                     o2["fixture_cut_cm3"], o1["run_min"], o2["run_min"],
                     ("%.3f cm3, up to %.2f mm" % (w["cm3"], w.get("max_mm", 0.0))) if w["cm3"] else "none"))
-    L += ["", "Fine check round each block's first hole (%.2f mm voxels: the hole, its counterbore, the groove beside "
-          "it and the outline there):" % FINE_VOX, "",
-          "| Block | Op 1 gouge (deep) / left thick | Op 2 gouge (deep) / left thick | Left after op 2, largest pieces |",
-          "|---|---|---|---|"]
-    for key, a in allres.items():
-        f1, f2 = a["fine"]["op1"], a["fine"]["op2"]
-        L.append("| %s %.1f° | %.4f (%.4f) / %.4f cm3 | %.4f (%.4f) / %.4f cm3 | %s |"
-                 % (a["pid"], a["tilt"], f1["gouge_cm3"], f1["gouge_deep_cm3"], f1["left_thick_cm3"], f2["gouge_cm3"],
-                    f2["gouge_deep_cm3"], f2["left_thick_cm3"],
-                    "; ".join("%.4f cm3 at z %.1f-%.1f, %.2f mm" % (q["cm3"], q["bbox"][2], q["bbox"][5], q["max_mm"])
-                              for q in f2["left_at"][:2]) or "none"))
+    L += ["", "Fine checks (%.2f mm voxels) round each block's first hole (the hole, its counterbore, the groove beside "
+          "it and the outline there) and on the boss's leaning side past the flange's edge (the outline there, the "
+          "wedge, the boss's foot):" % FINE_VOX, "",
+          "| Block | Box | Op 1 gouge (deep) / left thick | Op 2 gouge (deep) / left thick | Rapids, holder hits, "
+          "fixture cut | Left after op 2, largest pieces |", "|---|---|---|---|---|---|"]
+    for key in keys:
+        a = allres[key]
+        for nm, fk in (("first hole", "fine"), ("leaning side", "fine_bulge")):
+            if fk not in a:
+                continue
+            f1, f2 = a[fk]["op1"], a[fk]["op2"]
+            L.append("| %s %.1f° | %s | %.4f (%.4f) / %.4f cm3 | %.4f (%.4f) / %.4f cm3 | %d, %d, %.4f cm3 | %s |"
+                     % (a["pid"], a["tilt"], nm, f1["gouge_cm3"], f1["gouge_deep_cm3"], f1["left_thick_cm3"],
+                        f2["gouge_cm3"], f2["gouge_deep_cm3"], f2["left_thick_cm3"],
+                        f1["rapid_hits"] + f2["rapid_hits"], f1["holder_hits"] + f2["holder_hits"],
+                        f1["fixture_cut_cm3"] + f2["fixture_cut_cm3"],
+                        "; ".join("%.4f cm3 at z %.1f-%.1f, %.2f mm" % (q["cm3"], q["bbox"][2], q["bbox"][5],
+                                                                       q["max_mm"])
+                                  for q in f2["left_at"][:2] if q["cm3"] >= 0.0005) or "none"))
+    if "jaws" in allres:
+        L += ["", "Op 2's soft jaws, cut in place with op 2's G54 (%.2f mm voxels, from the blanks to the jaws as "
+              "op 2's check models them):" % JAW_VOX, "",
+              "| Program | For | Run (min, model) | Removed | Gouge deeper than a voxel | Left thicker than a voxel | "
+              "Rapids, holder hits |", "|---|---|---|---|---|---|---|"]
+        for kind, nm in (("round", "MK-19b (both): D50 bore, 6 mm step, 2 dowel holes"),
+                         ("square", "MK-21a (both): 46 square notch, 4 mm step")):
+            j = allres["jaws"][kind]
+            ck = j["check"]
+            L.append("| [`%s`](../ports/%s) | %s | %.1f | %.1f %% | %.4f cm3 (max %.2f mm) | %.4f cm3 | %d, %d |"
+                     % (j["program"].split("_")[0], j["program"], nm, ck["run_min"], ck["removed_pct"],
+                        ck["gouge_deep_cm3"], ck["gouge_max_mm"], ck["left_thick_cm3"], ck["rapid_hits"],
+                        ck["holder_hits"]))
+    L += ["", "Faces, seating and the dowel. A skin thinner than a voxel doesn't show in the voxel check, so the "
+          "faces' last passes are read off the programs: the face mill's lowest Z against the sealing face (op 1), "
+          "and the end mills' against the flange's top (op 2), in mm (the check fails past 0.005):", ""]
+    for key in keys:
+        a = allres[key]
+        if "seat_in_jaws_cm3" not in a:
+            continue
+        d, fl = a.get("dowel"), a.get("floors") or {}
+        L.append("- %s %.1f°: the last passes are %s off the faces. Op 1's piece inside the jaws' solid: %.4f cm3. %s"
+                 % (a["pid"], a["tilt"], ", ".join("%+.4f" % fl[k] for k in ("seal_face_mill", "flange_top_rough",
+                                                                             "flange_top_finish") if k in fl) or "?",
+                    a["seat_in_jaws_cm3"],
+                    ("The lowest tool tip over the dowel is Z%.2f, %.2f above its top." % (d["z_tip_min"],
+                                                                                          d["clear_mm"]))
+                    if d else "No dowel: the notch sets the turn."))
     L += ["", "Notes", "",
           "- **FX-3** (op 1) is new: a 1 in. 6061 plate between the rotary's faceplate and the tailstock, its top face "
           "on the A axis, and a Ø29 x 20 column on it with an SM1 internal thread in its end, plus a Thorlabs SM1T2 "
-          "coupler. Its model and drawing aren't made yet. Like the port blocks, it is `later` in the $35,000 cut plan.",
+          "coupler. Its model and sheet are [`../fixtures/FX-3.step`](../fixtures/FX-3.step) and "
+          "[`FX-3.png`](../fixtures/FX-3.png) (`ports.py --fx3`). Its own parts have no program yet. Like the port "
+          "blocks, it is `later` in the $35,000 cut plan.",
+          "- **The soft jaws** (op 2): one pair of 6 in. aluminum soft jaws per flange shape, cut in place on the vise "
+          "by `O31900` (MK-19b) or `O32100` (MK-21a), clamped on a 10 mm spacer. Keep that G54 for op 2. MK-19b's "
+          "turn is set by a 1/8 x 3/8 in. dowel, %.1f proud, through one of its Ø3.4 holes: the box's at 103.4°, the "
+          "cube's at 288.4°, so one pair holds either. MK-21a's notch sets its turn. The check's fixture for op 2 is "
+          "the jaws as these programs cut them, with the dowel in." % JAWS["dowel_proud"],
+          "- **Climb.** Every contour climbs: with M03 the metal being cut is on the right of the tool's travel (CW "
+          "round an outside, CCW in a pocket or a hole).",
           "- **The rotary's direction.** The programs index A to minus the tilt, so that +A turns +Y toward +Z. Each "
           "op 1 header says what the dry run should show, and to stop if the collar leans the wrong way.",
           "- **The wedge.** Under the boss's +y (leaning) side, the boss overhangs the flange's top. A vertical tool "
