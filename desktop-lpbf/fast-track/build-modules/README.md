@@ -18,12 +18,12 @@ over $1,000 to the nearest $500, and the tables give exact amounts.
   One BYU-built screw drive with 120 mm of stroke moves all three. Each module's rod is cut so that its end meets
   the drive's clamp at the same height.
 - **Cost of each piece, bought now:**
-  - the shared interface: **$215**, plus $264 later: a dead-leg purge valve, only if the first swap shows it's
+  - the shared interface: **$232**, plus $264 later: a dead-leg purge valve, only if the first swap shows it's
     needed, and risers, only if no bench can take the drive's opening;
-  - the tall Ø40: **$348**;
+  - the tall Ø40: **$473**;
   - the T3: **$823**, plus $680 later for the two-cylinder header and the second cylinder;
   - the shallow Ø40: $856, already in the fast-track plan.
-- **All three fit under the cap: about $34,000 with shipping and tax ($33,887), about $1,000 left ($1,113).** The
+- **All three fit under the cap: about $34,000 with shipping and tax ($34,029), about $1,000 left ($971).** The
   fast-track branch as merged (PR 557's T3 plan and issue 551's scan controller) stands at $34,951, with $49 left. What
   pays for the tall Ø40 and leaves room:
   - the bench already in CB 154, in place of the $769 one;
@@ -32,9 +32,9 @@ over $1,000 to the nearest $500, and the tables give exact amounts.
   - the KMTS50E piston brackets and the AE hold-down wait ($179);
   - the dead-leg valve waits ($120): `ftctl` flushes the tall module's tube by stroking the bare plate in the purge.
 
-  If the CB 154 bench fails its checks, buying the $769 bench still leaves $344.
+  If the CB 154 bench fails its checks, buying the $769 bench still leaves $202.
 - **The Nilfisk check still decides whether any of this fits.** If the lab's vacuum fails its check, buying the
-  NFPA 484 vacuum ($3,190) puts this plan about $2,000 over ($2,077). Even the shallow Ø40 alone would be about $1,000
+  NFPA 484 vacuum ($3,190) puts this plan about $2,000 over ($2,219). Even the shallow Ø40 alone would be about $1,000
   over ($1,062). So read the Nilfisk's nameplate before ordering, as PR 557 said.
 - **One module for both orientations (a tall T3) loses on every count:**
   - about 1.5 kg of powder per vertical build: three 0.5 kg lots and eight refills of T3's hopper;
@@ -64,6 +64,18 @@ over $1,000 to the nearest $500, and the tables give exact amounts.
   - **The gland cap's purge port** goes on its underside, plugged, so the module lifts out upward.
   - **The rod** is 137 mm free, not 159, so its buckling margin is larger (14.7 kN). Its bore holds 13 mL of air that
     the purge can't sweep, so pot its top end.
+- **The tall module's tube runs hot (corrected Dec 18).** It is 6061, one piece with the 200 °C well top. So it sits at
+  168-195 °C along its length and draws 37-105 W from the well top. The tall module now has:
+  - MK-03's four well-top cartridges in place of two;
+  - a thermocouple for each zone;
+  - port plate T's bore relieved;
+  - a guard on the tube under the box.
+
+  That adds $142 with the Ø25 sleeve's missing plug side. Its seals sit inside FKM's 200 °C rating only up to a 200 °C
+  set point.
+- **Two modules instead of three ([below](#two-modules-instead-of-three)):** the tall Ø40 can take the shallow's own
+  Ø39.8 plate stack and a Ø25 liner. That saves only $249 now and costs about a week on first tracks and coupons,
+  so keep all three for first prints. The two-module set is V5, an option for Sterling; `budget-35k` is unchanged.
 - **Cylinders:** FT-1's own cylinder is the third in the inert-gas booth. The industrial hygienist's Oct 8 rule allows
   two, not manifolded, so **ask now**. The Macurco OX-6 room monitor (S4) is already in the now total. It is the
   likely condition, so order it with the first cylinder, not in "wait". No new stand: the third spot takes FT-1's
@@ -98,9 +110,9 @@ over $1,000 to the nearest $500, and the tables give exact amounts.
 <!-- BEGIN pieces -->
 | piece | bought now | what it is | made at BYU (labor, outside the cap) |
 |---|---:|---|---|
-| shared interface | $215 now + $264 later | one BYU screw drive with 120 mm of stroke (250 mm screw, 200 mm rails) hung beside the well, a Ø57 port through the deck and box floor, a port plate per module type, a quick rod clamp, the module plug (two heater zones, two thermocouples, an ID resistor), a 141 x 117 mm opening in the bench top for the drive; the dead-leg purge valve and the 162 mm risers (only if no bench can be cut) wait | drive frame, carriage arm, rod clamp, port plates T and S, the bench opening |
-| Ø40 shallow (in PR 557) | $856 | Xometry's MK-03 well, MK-04 heater plate, MK-05 discs, its nozzle, collector, cup, hopper set, the Ø25 inserts | none new |
-| tall Ø40 (new) | $348 | a 6061 well with a Ø52 tube bored Ø40.00 through (150 mm under the powder plane), its own Ø39.6 plate stack, rod, gland cap, 4 cartridges, a thermocouple, the MK-41 hopper (about 275 cm3) | well and tube, plate, discs, gland cap |
+| shared interface | $232 now + $264 later | one BYU screw drive with 120 mm of stroke (250 mm screw, 200 mm rails) hung beside the well, a Ø57 port through the deck and box floor, a port plate per module type, a quick rod clamp, the module plug (two heater zones, two thermocouples, an ID resistor), a 141 x 117 mm opening in the bench top for the drive; the dead-leg purge valve and the 162 mm risers (only if no bench can be cut) wait | drive frame, carriage arm, rod clamp, port plates T and S, the bench opening |
+| Ø40 shallow (in PR 557) | $856 | Xometry's MK-03 well, MK-04 heater plate, MK-05 discs, its nozzle, collector, cup, hopper set, the Ø25 inserts | the Ø25 set (about 21 h, PR 557) |
+| tall Ø40 (new) | $473 | a 6061 well with a Ø52 tube bored Ø40.00 through (150 mm under the powder plane), its own Ø39.6 plate stack, rod, gland cap, 6 cartridges (4 in the well top, as MK-03), 2 thermocouples, the MK-41 hopper (about 275 cm3), a guard for the hot tube | well and tube, plate, discs, gland cap, its own cup (about 40 h) |
 | T3 (in PR 557) | $823 now + $680 later | Xometry's MK-24-S block, the T3 stock and hardware (F1t), 8 cartridges, the 86 L/min regulator and flowmeter, the hopper set; the header and second cylinder wait | platen, substrates, nozzle and collector (37-83 h) |
 <!-- END pieces -->
 
@@ -113,18 +125,19 @@ Jan 5; most are estimates, to be read before ordering):
 | A07 | interface | longer: SFU1204 C7 ball screw kit, 250 mm (the 200 mm read here is too short for the tall build module's 120 m | 10.00 | difference from PR 557's line: estimate: the same listing in 250 mm, about $10 over the 200 mm length's live r |
 | A08 | interface | longer: the tall module's 120 mm stroke), with 2 x MGN12H carriage blocks | 6.00 | difference from PR 557's line: estimate: the 150 mm pair read $22.79 (stage_parts.csv group B, Dec 14); 200 mm |
 | A40 | interface | Build-module interface: dead-leg purge valve set from the gas panel's purge line to the module's gland port: 2 | later: 120.00 | estimate (build-modules/README.md): a 24 V brass 1/8 NPT solenoid $45-70, needle valve $20-30, check valve $15 |
-| A41 | interface | Build-module interface: module plugs for the carriage side and the shallow Ø40's and T3's module sides, each 3 | 49.96 | Mouser API Dec 18 00:00 UTC: 1327 and 1327G6 $0.62 at 10 (38,943 and 69,239 in stock), 1332 $0.50 at 10 (96,64 |
+| A41 | interface | Build-module interface: module plugs for the carriage side and the module sides of the shallow Ø40, its Ø25 sl | 66.49 | Mouser API Dec 18 00:00 UTC: 1327 and 1327G6 $0.62 at 10 (38,943 and 69,239 in stock), 1332 $0.50 at 10 (96,64 |
 | A42 | interface | Build-module interface: port seals and locating: 2 FKM face-seal O-rings for the port plates, 2 FKM radial O-r | 40.00 | estimate |
 | A43 | interface | Build-module interface: 6061 stock for the tall drive and the ports, as drawn in build-modules/cad: 1/2 x 4 in | 109.27 | Speedy Metals product pages, read from the runner Dec 18: 1/2 x 4 $2.18 per inch (00:12 UTC; 30 in. $65.40), 1 |
 | A44 | interface | Build-module interface: six 162 mm risers under the base rails and the front gantry posts' feet, only if neith | later: 144.30 | Speedy Metals product page, read from the runner Dec 18 00:12 UTC: 2 in. square $3.70 per inch, 39 in. (six 16 |
 | A45 | v40 | Tall Ø40 module (MK-40): 6061 3-1/2 in. square bar, 7 in., for the well top and its Ø52 tube, bored Ø40.00 thr | 79.45 | bom-full B0560: $11.35 per in. |
 | A46 | v40 | Tall Ø40 module: 6061 2-1/2 in. round bar, 4 in., for its Ø39.6 heater plate, ten Ø39.6 substrates and the gla | 19.24 | bom-full B0556: $4.81 per in. |
 | A47 | v40 | Tall Ø40 module: 304 tube 1/2 in. OD x 0.035 in. wall, 12 in., the rod (as B0565) | 7.32 | bom-full B0565: $0.61 per in. |
-| A48 | v40 | Tall Ø40 module: 4 cartridge heaters, 24 V 50 W, Ø6 x 20 mm (2 in the plate, 2 in the well top), as B0149 | 80.00 | order rows B0149: $20.00 each |
-| A49 | v40 | Tall Ø40 module: type K probe for its plate, as B0202 (Omega KMTXL-062U-6) | 45.00 | bom-full B0202: $45.00 |
+| A48 | v40 | Tall Ø40 module: 6 cartridge heaters, 24 V 50 W, Ø6 x 20 mm (2 in the plate, 4 in the well top as in MK-03: th | 120.00 | order rows B0149: $20.00 each |
+| A49 | v40 | Tall Ø40 module: 2 type K probes, one for its plate and one for its well top (two zones, two mini type K plugs | 90.00 | bom-full B0202: $45.00 |
 | A50 | v40 | Tall Ø40 module: 2 AS568-112 FKM rod seals for the gland cap, a 1/8 NPT flush plug for its purge port (on the  | 20.00 | estimate; the O-rings are B0199 ($0.26 each at MSC) |
 | A51 | v40 | Tall Ø40 module: MK-41 hopper, about 275 cm3 (40 mm in x, 46 mm in y at the blade, widening above the nozzle a | 75.00 | estimate: the T3 hopper set MK-28 is $58.64 |
 | A52 | v40 | Tall Ø40 module: its module plug (3 Powerpole pairs: 3 red 1327, 3 black 1327G6, 6 PP15 1332 contacts; 2 Labfa | 21.53 | Mouser and Digi-Key APIs Dec 18 00:00 UTC, as A41 ($16.53 of connectors); the wire $5.00 (estimate) |
+| A53 | v40 | Tall Ø40 module: a guard around its tube under the box (the tube runs about 170-190 °C there, build-modules/RE | 40.00 | estimate |
 <!-- END lines -->
 
 ## Under the $35,000 cap
@@ -151,30 +164,179 @@ eBay buys):
 | variant | now: hardware + known shipping + tax | under $35,000? | if the Nilfisk fails its check (+$3,190 for the vacuum) |
 |---|---:|---|---|
 | fast-track as merged (PR 557's shallow Ø40 + T3, issue 551's scan controller) | $34,951 | yes, $49 left | **no, $3,141 over** |
-| **V1: shallow Ø40 + tall Ø40 + T3, the interface (recommended)** | $33,887 | yes, $1,113 left | **no, $2,077 over** |
-| V1b: V1 with the bought bench (the CB 154 bench fails its checks) | $34,656 | yes, $344 left | **no, $2,846 over** |
-| V2: shallow Ø40 + tall Ø40 now, T3 later | $33,435 | yes, $1,565 left | **no, $1,625 over** |
+| **V1: shallow Ø40 + tall Ø40 + T3, the interface (recommended)** | $34,029 | yes, $971 left | **no, $2,219 over** |
+| V1b: V1 with the bought bench (the CB 154 bench fails its checks) | $34,798 | yes, $202 left | **no, $2,988 over** |
+| V2: shallow Ø40 + tall Ø40 now, T3 later | $33,577 | yes, $1,423 left | **no, $1,767 over** |
 | V3: shallow Ø40 + T3 now, tall Ø40 later (fast-track with the offsets) | $33,325 | yes, $1,675 left | **no, $1,514 over** |
 | V0: shallow Ø40 alone, with the offsets (the fallback) | $32,873 | yes, $2,127 left | **no, $1,062 over** |
-| V4: one tall T3 module for both, in place of the tall Ø40 and T3 (plus the header and a second cylinder for every vertical build (1.8-1.9 cylinders): +$680 now) | $34,333-$35,933 | only at the low end | **no** |
+| V4: one tall T3 module for both, in place of the tall Ø40 and T3 (plus the header and a second cylinder for every vertical build (1.8-1.9 cylinders): +$680 now) | $34,349-$35,949 | only at the low end | **no** |
+| V5: two modules: the tall Ø40 on the shallow's Ø39.8 plate stack, with a Ø25 liner, and the T3 (an option for Sterling; budget-35k unchanged) | $33,780 | yes, $1,220 left | **no, $1,970 over** |
 <!-- END variants -->
 
-- **V1 is the recommendation.** It keeps about $1,000 of headroom ($1,113), and $344 if the bench has to be bought.
-- **V2 (T3 later)** would keep about $1,500 ($1,565). It gives up the flat bars until the next budget, and saves only
+- **V1 is the recommendation.** It keeps about $1,000 of headroom ($971), and $202 if the bench has to be bought.
+- **V2 (T3 later)** would keep about $1,500 ($1,423). It gives up the flat bars until the next budget, and saves only
   the T3's $823 now, less the Ø40's own gas line that comes back without it.
 - **V3** is the fast-track plan with the offsets: it has no vertical bars.
 - **V0, the shallow Ø40 alone,** is the fallback, but if the Nilfisk fails even it is about $1,000 over.
 - **V4, one tall T3 for both,** is over the cap at the high end of the EDM estimate. It also brings back the header
   and the second cylinder (+$680) for every vertical build.
 - **Issue 552's piston and hopper board isn't in these totals yet.** Its own cap check
-  (`control/custom-pcbs/cap_check.py`), run on this branch: $34,035 with the board, $34,104 with the 24 V branch
-  fuses too, so $896 left.
+  (`control/custom-pcbs/cap_check.py`), run on this branch: $34,177 with the board, $34,246 with the 24 V branch
+  fuses too, so $754 left.
 - **Other offsets still open,** if a price comes in high:
   - 2 assembled scan controller boards and 3 bare ones in place of 5 assembled (about $140, issue 551);
   - the BYU-built control cabinet enclosure ($172-292 less);
   - the card and eBay buys without Utah tax ($541).
 
   Issue 549's own scan controller is already taken: it's what moved the Windows PC to later.
+
+## Two modules instead of three?
+
+Sterling's follow-up (Dec 18, 00:54 UTC) asked whether FT-1 needs the shallow Ø40 if it has the tall one. It asked for
+a price on a tall Ø40 with a heated well, so its plate can be Ø39.8 like the shallow one's, and with the Ø25 sleeve.
+Two sets:
+
+- **(a) three modules**, as planned: the shallow Ø40, the tall Ø40 and the T3;
+- **(b) two modules:** a tall Ø40 built to replace the shallow one, and the T3.
+
+**Recommendation: keep (a) for first prints.** Dropping the shallow module saves only $249 now. In exchange, first
+tracks and coupons wait about a week for a module that BYU makes after Jan 5. They would also depend on the newest,
+least-checked parts: the 120 mm drive, port plate T, the hot tube and a Ø39.8 plate in it.
+
+Pick (b) only if the shop can make MK-40 in its first week back and Sterling would trade that week for one fewer
+module to swap. If he does, take MK-03 and MK-16 off the Xometry and SendCutSend orders before they're placed.
+`budget-35k` still carries (a); (b) is V5 in the variants table.
+
+**What (b) is.** The tall module already heats its own tube. With the well top at 200 °C, the fin model below gives
+168-183 °C at the tube's coolest point. So a heated well needs no tube heater, only two changes, both now also in (a):
+
+- MK-03's four cartridges in the well top;
+- port plate T's bore relieved.
+
+Then:
+
+- **The plate stack is the shallow's own.** MK-04's heater plate and MK-05's discs come from Xometry, both Ø39.8.
+  They fit the tall rod through MK-04's 12.95 socket, so BYU makes no plate or discs for the tall module.
+- **The rest of the shallow module carries over too:**
+  - its nozzle and collector;
+  - its 30 cm3 hopper set with the Ø25 outlet inserts, for short builds;
+  - its reducer and bulkhead cap.
+- **Only two pieces go:** Xometry's well block MK-03 ($251) and the cup MK-16 ($1). The CAD found MK-16 clashes with
+  the tube, so the tall well top has its own cup.
+- **The Ø25 sleeve becomes a liner the tube's length.** It is Ø39.8 outside and Ø25.00 H7 for its top 40 mm, then
+  Ø14 around the rod. Its flange sits in a counterbore in the well top's face.
+  - MK-29a can't be used as drawn: it is flanged under MK-03, and the tall well's tube is in the way.
+  - The Ø25 platen and discs are PR 557's MK-29c and MK-29b.
+  - The Ø25 bed gets a tall rod.
+
+<!-- BEGIN two -->
+| | (a) three modules | (b) two modules |
+|---|---|---|
+| now (hardware, known shipping, tax) | $34,029 | $33,780 |
+| left under $35,000; if the Nilfisk fails | $971; $2,219 over | $1,220; $1,970 over |
+| later | $26,069 | $26,069 |
+| BYU shop hours after Jan 5, expected (low-high): the tall Ø40 | 39.6 (20.1-67.4) | 27.5 (14.5-50): the plate and discs are Xometry's MK-04 and MK-05 |
+| the Ø25 set | 20.9 (10.2-34.3): in the shallow's well | 23.8 (11.4-38.1): a liner the tube's length |
+| the T3 | 37-83 | 37-83 |
+| made outside, before Jan 5 | the shallow's MK-03, MK-04, MK-05 (Xometry); the T3's MK-24-S block | MK-04, MK-05 (Xometry), for the tall module; the T3's MK-24-S block |
+| first tracks | about Jan 14, shallow Ø40 | about Jan 19-21, tall Ø40 at the top of its stroke |
+| first coupons | about Jan 26-27 | about Jan 31 - Feb 3 |
+| first vertical bars | about Jan 30 - Feb 5, after a swap | about Feb 3-10, no swap |
+| first flat bars (T3) | about Feb 2-10 | about Feb 2-10 |
+<!-- END two -->
+
+- **Cost.**
+  - (b) is $249 less now:
+    - dropping MK-03 and MK-16 saves $252;
+    - the shallow's module side of the plugs saves $17;
+    - the longer bar for the liner and the second tall rod add $19.
+  - The other $604 of the shallow's $856 stays in (b), on the tall module.
+  - Later is the same in both, $26,069.
+  - If the Nilfisk fails, (b) is about $2,000 over ($1,970), against (a)'s $2,219.
+- **Shop hours and who makes it.**
+  - (b) saves about 9 h at BYU. The tall module's plate and discs come from Xometry; the liner and the Ø25 bed's
+    tall rod add about 3 h.
+  - Who makes the well is what moves the dates:
+    - in (a), Xometry makes the shallow module before Jan 5;
+    - in (b), the only Ø40 well is BYU's MK-40, made after Jan 5. With its rod, gland cap, port plate T and cup it is
+      about 28 h, and it must come first in the queue.
+  - Xometry could make MK-40 instead. It isn't quoted: a 150 mm deep H7 bore probably costs $500-900 (estimate),
+    against MK-03's $251. That would wipe out (b)'s saving.
+- **Dates.**
+  - In (b), first tracks slip about a week, to about Jan 19-21, and coupons to about Jan 31 - Feb 3.
+  - Vertical bars come a few days later than in (a), about Feb 3-10, but need no swap: the same module and plate go
+    from coupons to bars.
+  - Flat bars on the T3 don't move.
+- **Heater power and current.**
+  - (b)'s tall module is 6 × 50 W: 300 W, 12.5 A at 24 V. That is the same as the shallow Ø40, and the same as (a)'s
+    tall module now. With the Ø25 liner it is 250 W, 10.4 A.
+  - The T3 sets the peak in both sets: 400 W, 16.7 A. That is within the supply's 27 A, the SSR's 20 A and the 20 A
+    fuse. No zone is over 8.3 A on its 15 A Powerpole contacts.
+  - None of it is on the 208 V circuit. That circuit is the laser's own: a 15 A two-pole breaker, 10 A on the
+    laser's label, and IPG wants it dedicated.
+  - The heater supply is on circuit B (120 V, 20 A). By the supply's rated input, B stays at 15.2 A of its 16 A
+    continuous in both sets (`control/power-budget.csv`).
+  - Fed from 208 V, the same 400 W would draw 2.2 A (1.7 A at 300 W).
+- **Purge of the tube's dead volume.**
+  - With the Ø40 plate it is the same as (a)'s tall module: 0.138 L around the rod, plus 13 mL in the rod (pot its
+    top).
+  - `ftctl` flushes it with three strokes at 1.5 % O₂, before the heaters start at 1 %, so the plate is cold while it
+    strokes.
+  - The warm-up then expands the gas under the plate 1.6 times and pushes about 38 % of it out through the wiper. By
+    then it is the box's own gas.
+  - The Ø25 bed's strokes sweep only the liner's top 40 mm, so the liner fills the tube below. That leaves about 4 mL
+    unswept, about 40 ppm if mixed into the box.
+  - A 40 mm sleeve alone would leave 0.12 L, about 1,100 ppm. That is over the 1,000 ppm start limit, and would need
+    A40's purge valve.
+- **The hopper's smallest charge.**
+  - (b) keeps the shallow's MK-08 hopper (30 cm3) and its Ø25 inserts for short builds, at the shallow's parks. MK-41
+    is used only for bars.
+  - Issue 413's DEM filled MK-08 only 7 mm deep: the V and 1 mm above it, 3.2 cm3, about 4 g. Dosed parked, it gave
+    0.10 g a stroke, about 2 layers' worth on the Ø40.
+  - So the least charge that doses like the DEM is about 4 g plus what the build takes:
+    - tracks: about 5 g;
+    - 15 mm on the Ø25: about 22 g;
+    - 15 mm on the Ø40: about 50 g. That is over MK-08's 40 g, so it needs one refill, or MK-41.
+  - MK-41 isn't drawn. With MK-08's V and slit, it would hold about the same 4-5 g below 7 mm.
+- **Risk for first prints.**
+  - (a) starts on the shallow module: Xometry's parts, the bed the FE and the dose DEM were run on, the top 20 mm of
+    the drive, and port plate S.
+  - (b) starts on everything new at once:
+    - the 120 mm drive, the long rod and port plate T;
+    - the dead-leg flush;
+    - a 175 °C tube under the box;
+    - a Ø39.8 plate in a 150 mm hot bore.
+  - Moved hot into a cold tube, that plate binds at 250 °C. Before (b) runs, `ftctl` needs an interlock: no move down
+    while the plate is more than about 60 K over the well top. That isn't written.
+  - (b) has no second Ø40 module to fall back on if MK-40 is late or wrong. In (a), the shallow carries on while the
+    tall module is fixed.
+  - What (b) gains: one fewer module to make, register and swap, and the coupons' parameters go straight to the bars
+    on the same plate and well.
+
+### The tall tube as a fin
+
+`tube_fin()` in [`modules.py`](modules.py) is a steady 1-D fin, 6061, from the well top's underside (z −40) to the
+gland cap (z −159). Its losses are estimates:
+
+- 6 W/m²K to the box's argon at 39 °C;
+- 11 W/m²K to the room at 22 °C;
+- into port plate T through the air in its bore, with the ring reaching the room through 0.3-1.0 W/K.
+
+The well zone's load adds MK-03's own 46 W at 200 °C, from the FE ([`thermal.md`](../analysis/out/fea/thermal.md)).
+Gaps are radial, at the coolest point of the plate's travel. Bold marks seals over FKM's 200 °C.
+
+<!-- BEGIN tube -->
+| port plate T's bore | ring to room (W/K) | set point | tube draws | well zone holds (4 x 50 W) | O-rings, gland cap | port plate T | coolest in the travel | Ø39.8 plate's gap | Ø39.6 plate's gap |
+|---|---:|---:|---:|---|---|---:|---:|---:|---:|
+| bore Ø52.1, as drawn | 0.3 | 200 °C | 66 W | 112 W (56 %) | 187-184, 176 °C | 148 °C | 176 °C | 89 µm | 190 µm |
+| bore Ø52.1, as drawn | 0.3 | 250 °C | 85 W | 145 W (72 %) | **233-230, 220 °C** | 184 °C | 220 °C | 86 µm | 187 µm |
+| bore Ø52.1, as drawn | 1 | 200 °C | 105 W | 151 W (76 %) | 178-175, 167 °C | 100 °C | 168 °C | 85 µm | 186 µm |
+| bore Ø52.1, as drawn | 1 | 250 °C | 135 W | 195 W (97 %) | **222-218, 208 °C** | 122 °C | 208 °C | 81 µm | 182 µm |
+| bore relieved to Ø54 | 0.3 | 200 °C | 37 W | 83 W (41 %) | 193-191, 183 °C | 47 °C | 183 °C | 92 µm | 193 µm |
+| bore relieved to Ø54 | 0.3 | 250 °C | 47 W | 107 W (54 %) | **241-238, 228 °C** | 54 °C | 228 °C | 90 µm | 191 µm |
+| bore relieved to Ø54 | 1 | 200 °C | 38 W | 84 W (42 %) | 192-191, 183 °C | 30 °C | 183 °C | 92 µm | 193 µm |
+| bore relieved to Ø54 | 1 | 250 °C | 48 W | 108 W (54 %) | **240-238, 228 °C** | 33 °C | 228 °C | 90 µm | 191 µm |
+<!-- END tube -->
 
 ## A. The modules and the shared interface
 
@@ -200,10 +362,10 @@ The machine keeps:
 | | shallow Ø40 (`d40`) | tall Ø40 (`v40`, new) | T3 (`t3`) |
 |---|---|---|---|
 | bore | Ø40.00, 40 mm deep | Ø40.00, 150 mm under the powder plane | 112.2 × 51.2 mm, R5 |
-| plate | Ø39.8 (same alloy, same temperature as the heated well) | Ø39.6: the tube isn't heated, so the plate is 0.2 mm smaller (below) | 112 × 51 platen |
+| plate | Ø39.8 (same alloy, same temperature as the heated well) | Ø39.6: keeps 107-200 µm of gap even if it's moved hot into a cold tube (below) | 112 × 51 platen |
 | stroke | 20 mm | 120 mm | 20 mm |
 | what it builds | tracks, coupons | 3 vertical blanks 8 × 13 × 104 mm | 3 flat blanks 104 × 13 × 8 mm |
-| heaters | 6 × 50 W, 2 zones, 12.5 A | 4 × 50 W, 2 zones, 8.3 A | 8 × 50 W, 2 zones, 16.7 A |
+| heaters | 6 × 50 W, 2 zones, 12.5 A | 6 × 50 W (4 in the well top, as MK-03), 2 zones, 12.5 A | 8 × 50 W, 2 zones, 16.7 A |
 | gas | 27 L/min, the Ø40 nozzle | the same | 86 L/min, the T3 nozzle and the 25GX regulator |
 | hopper | 30 cm3 (40 g) | MK-41, about 275 cm3 (370 g) | MK-28, 125 cm3 (168 g) |
 | seal at the box floor | port plate S (MK-07 redrawn), face O-ring, 2 rod seals | port plate T, 2 radial O-rings on the tube's Ø52 | port plate S |
@@ -211,9 +373,9 @@ The machine keeps:
 
 **The heater supply is already big enough.** PR 557 sized the 24 V supply (Mean Well HRP-600-24, 27 A), the DC SSR
 (Crydom D1D20, 20 A) and the limit controller for the T3's 16.7 A (H2b), and every module draws less. One 20 A fuse
-in the heater line covers all three.
+in the heater line covers all three. No zone carries more than 4 × 50 W, 8.3 A, on its PP15 contacts (15 A).
 
-### The shared interface ($215 now, $264 later)
+### The shared interface ($232 now, $264 later)
 
 1. **Drive.** The BYU-built screw piston (A07-A16) gets a 250 mm SFU1204 screw (A07, was 200 mm) and 200 mm MGN12
    rails (A08, was 150 mm). The CAD ([`cad/`](cad/README.md)) has 149.3 mm between the hard stops: the tall module's
@@ -242,6 +404,10 @@ in the heater line covers all three.
      port, so it comes off downward.
    - **The tall module's overflow:** MK-03's slot (x 22-29 mm) would land on the tube's wall, and MK-16 clashes with
      the tube (1,079 mm³). The tall well top (MK-40) gets its own slot and cup outside r 28.5, the port's edge.
+   - **Port plate T's bore is relieved to Ø54 between its O-ring grooves.** The tube runs within about 20 K of the
+     well top (below), and the CAD's Ø52.1 bore, 0.05 mm of air over 10 mm of land, would draw 66-105 W from it into
+     the box floor and heat the ring to 100-150 °C. Relieved, the tube draws about 37 W and the ring stays under
+     55 °C.
 3. **The module plug** (A41, A52). The heater and thermocouple pigtail already leaves through the hollow rod's lower
    end, outside the gas boundary. It gets a plug on the carriage:
    - three Anderson Powerpole PP15/45 pairs, dovetailed into one six-pole block so that the ID pair can never meet a
@@ -250,8 +416,8 @@ in the heater line covers all three.
    - the ID: a 1 % resistor (1.0 k for the shallow Ø40, 2.2 k for its Ø25 sleeve, 4.7 k for the T3, 10 k for the
      tall Ø40), read by the Pi's MCC 128 on channel 6 (io-list M-01), that tells `ftctl` which module is in.
 
-   Priced live on Dec 18 at 00:00 UTC through the Mouser and Digi-Key APIs: $50 for the carriage and the two
-   modules in the fast-track plan, $17 more for the tall Ø40's side (in A52 with its wire). The contacts need a
+   Priced live on Dec 18 at 00:00 UTC through the Mouser and Digi-Key APIs: $66 for the carriage and the three
+   module sides in the fast-track plan (the shallow Ø40, its Ø25 sleeve's bed and the T3), $17 more for the tall Ø40's side (in A52 with its wire). The contacts need a
    Powerpole crimper. If the lab has none, a third-party ratchet crimper for PP15/30/45 is well under $100 (estimate,
    not in the lines); Anderson's own hand tools are about $375 (Mouser, Dec 18).
 4. **The dead-leg flush.** Under the tall module's plate, at the top of the stroke, is 0.14 L of air after a swap.
@@ -290,7 +456,8 @@ in the heater line covers all three.
 
 Swaps happen cold. Each takes about 30 min, plus the purge.
 
-1. **Clear the bed.** With the plate under 50 °C and the box open, vacuum the powder out (NFPA 484 vacuum).
+1. **Clear the bed.** With the plate under 50 °C (and the tall module's tube, which runs about 170-190 °C in a
+   build) and the box open, vacuum the powder out (NFPA 484 vacuum).
 2. **Release the module.** Unscrew the well from the standoffs. From below, open the rod clamp, unplug the module and
    take out the four port-plate screws.
 3. **Take it out.** The plate stack passes the Ø57 port.
@@ -429,13 +596,23 @@ layer. It includes the purge (the Ø40's CFD, or T3's allowance) and the cool-do
   - Compression under that load: 1.5 µm.
   - Heat matters more than load: 100 K over the rod's top 50 mm grows it 86 µm. Let the plate reach temperature
     before layer 1, and measure the drift at commissioning with the AS5311 scale (A16).
+- **The tube runs hot, with or without a heater of its own** (corrected Dec 18; the first pass assumed about 50 °C).
+  It is 6061, one piece with the well top, with a 6 mm wall, so it carries the well top's heat down its length.
+  `tube_fin()` treats it as a fin, with estimated losses to the box's argon, to the room and into port plate T
+  ([table below](#the-tall-tube-as-a-fin)). With the well top at 200 °C:
+  - the tube's coolest point in the plate's travel is 168-183 °C;
+  - it draws 37-105 W from the well top. MK-03's own 46 W comes on top, so the well zone holds 83-151 W. Two 50 W
+    cartridges can't hold that, so the well top gets MK-03's four (A48): 41-76 % duty, and about 15 min to warm up;
+  - port plate T's O-rings sit at 175-193 °C on the tube's side, and the gland cap's rod seals at 167-183 °C. That is
+    inside FKM's 200 °C rating, but a 250 °C set point puts them at 208-241 °C. So **run the tall module at 200 °C or
+    less**, or fit FFKM O-rings and seals (not priced);
+  - under the box, the tube is a 170-190 °C surface beside the drive. It gets a guard hung from port plate T and a
+    hot-surface label (A53, estimate).
 - **Plate clearance.** In the shallow Ø40, the Ø39.8 plate runs in a well at its own temperature with a 100 µm radial
-  gap. The tall tube runs near 50 °C below the deck, which shrinks the gap:
-  - the Ø39.8 plate at 200 °C: 30 µm;
-  - the Ø39.8 plate at 250 °C: 6 µm, which is too tight.
-
-  So the tall module's plate is Ø39.6. Its gap stays 107-200 µm from cold to 250 °C, and the same 3 mm rope wiper
-  closes it. Heating the tube instead would put the box-floor O-rings near 200 °C.
+  gap. In the hot tube a Ø39.8 plate would keep 81-92 µm. But moved hot into a cold tube (a jog, or a restart before
+  the tube is warm), it has 16 µm at 200 °C and binds (−8 µm) at 250 °C. The tall module's Ø39.6 plate keeps
+  107-200 µm in every case, and the same 3 mm rope wiper closes the gap. So it stays Ø39.6 here; the two-module
+  option ([above](#two-modules-instead-of-three)) takes the Ø39.8 plate and needs an interlock in `ftctl`.
 - **Recoater collisions.** A 104 mm column of 8 × 13 mm deflects 3.8 µm under the blade's 0.4 N drag (107 N/mm). Its
   first bending mode is 620 Hz.
   - Build the bars on a solid 3 mm base with no lattice supports. Cut them off by saw or wire EDM.
@@ -583,11 +760,11 @@ The shops close Dec 18 - Jan 5. These dates follow PR 557's schedule ([`t3.md`](
 
 | milestone | date | what it waits for |
 |---|---|---|
-| order the new lines (A41-A52, A07 and A08 at 250 and 200 mm; A40 waits) | by Fri Dec 18 (ME Orders), or on the card by Jan 4 | this PR |
+| order the new lines (A41-A53, A07 and A08 at 250 and 200 mm; A40 and A44 wait) | by Fri Dec 18 (ME Orders), or on the card by Jan 4 | this PR |
 | ask the industrial hygienist about the third cylinder; read the Nilfisk's nameplate; the bench and floor checks (section D) | now | issue 190's contact; Sterling |
 | first tracks, shallow Ø40 | about Jan 14 | PR 557's path, unchanged |
 | first coupons, shallow Ø40 | about Jan 26-27 | the parameters |
-| tall Ø40 made at BYU (well and tube, plate, discs, gland cap, port plate T, drive arm; about 12-20 h) | Jan 5-23 | the shop queue after FT-1's own pieces |
+| tall Ø40 made at BYU (well and tube, plate, discs, rod, gland cap, port plate T, its cup: about 40 h expected, 20-67, by analogy with `fab/`'s pieces; the drive's parts apart) | Jan 5-23 | the shop queue after FT-1's own pieces |
 | **first vertical bars, tall Ø40** | **about Jan 30 - Feb 5** | the coupons' parameters; the swap and dead-leg O₂ check (1 day); a 10.6 h build |
 | **first flat bars, T3** | **about Feb 2-10** | the T3 pieces (37-83 shop hours); the 86 L/min checks (1-3 days); one bar per build on one cylinder |
 | three flat bars per build | after the industrial hygienist's OK for a header and a fourth cylinder | G2b and B0247's second cylinder (later, $680) |
@@ -599,14 +776,22 @@ The shops close Dec 18 - Jan 5. These dates follow PR 557's schedule ([`t3.md`](
   - port plate S's boss;
   - the tower, hanger and carriage-arm plates;
   - the rod potted at its top;
-  - a seat for MON5's AE sensor on the arm or the collar (it sat on the old rod-end block).
+  - a seat for MON5's AE sensor on the arm or the collar (it sat on the old rod-end block);
+  - MK-40 with MK-03's four heater holes and port plate T's relieved bore (the CAD draws two holes and Ø52.1 over
+    the ring's length), and the tube's guard (A53).
 
   The MK-41 hopper isn't drawn. The shallow module's removal downward is worked out by hand, not swept in the CAD.
 - **The drive's stock:** A43 is sized from the CAD's parts. A15's 1/2 × 6 in. bar doesn't make the CAD's 31 mm rail
   bases, so re-cut the drive's stock list (A15, A43) from the drawings before ordering.
 - **No new FE run.** The issue 409 cases above already answer "frame or bench" and "one plate under both"; a case
-  with the front posts bolted to extended base rails would land between the 35.6 and 37.2 Hz cases.
-- **Most new lines are estimates** (A40, A42, A50, A51, and the wire in A52), as are the length changes to A07 and
+  with the front posts bolted to extended base rails would land between the 35.6 and 37.2 Hz cases. The tall tube's
+  temperatures come from a 1-D fin with estimated losses, not the FE. At commissioning, put a thermocouple on the tube
+  under the box and one on port plate T. FFKM seals (for a tall module above 200 °C) aren't priced.
+- **The two-module option (b) is priced, not designed:**
+  - the Ø25 liner and its counterbore aren't drawn;
+  - `ftctl` has no interlock against moving a hot Ø39.8 plate into a cold tube;
+  - MK-40 has no Xometry quote.
+- **Most new lines are estimates** (A40, A42, A50, A51, A53, and the wire in A52), as are the length changes to A07 and
   A08. Read live on Dec 18: the plugs (A41, A52) through the Mouser and Digi-Key APIs, and the bar stock (A43, A44) on
   Speedy Metals' pages. McMaster blocked the rig on Dec 16, and Amazon told a run on Dec 17 that reads by an AI agent
   break its terms, so A07, A08, A42 and A50 are read by hand before ordering.

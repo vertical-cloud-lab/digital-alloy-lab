@@ -252,6 +252,109 @@ def dead_leg(strokes=3, box_pct=1.5, bottom_mm=2.0):
     return out
 
 
+# --- the tall tube as a fin of the heated well top (Sterling's follow-up of Dec 18 00:54 UTC) ------------------------
+# The tube is 6061, one piece with the well top, with a 6 mm wall: it carries the well top's heat down its length, so it
+# runs hot whether or not it has a heater of its own. Levels from cad/tall_module.py (the well top 80 x 80 x 40 on the
+# Macor standoffs, the tube to z -147, the gland cap to -159, port plate T 20 mm under the box with two 4.8 mm O-ring
+# grooves, so 10.4 mm of land in its bore).
+K_6061 = 167.0                                          # W/m K, 6061-T6
+TUBE = OrderedDict(z_top=-40.0, z_tube_bot=-147.0, z_cap_bot=-159.0, od=52.0, bore=40.0, cap_bore=12.9, pt_t=20.0,
+                   pt_land=10.4, grooves=(-71.0, -79.0))
+H_BOX, H_ROOM = 6.0, 11.0     # W/m2 K: the box's argon around the tube (fan on), and the room under the box (natural
+                              # convection about 9.7 plus radiation about 1.2 at emissivity 0.1) (estimates)
+T_BOX, T_ROOM = 39.0, 22.0    # the box air with the fan (analysis/out/fea/thermal.md), the room
+K_AIR = 0.03                  # W/m K, air near 100 °C, in port plate T's bore
+BLOCK_HELD_W = 45.8           # MK-03 held at 200 °C with the fan (thermal.md, FT-1 pz 0): the same 80 x 80 x 40 block
+BLOCK_J_PER_K = 468.0         # MK-03's heat capacity (thermal.md)
+FKM_MAX_C = 200.0             # FKM's continuous rating (Parker: to 204 °C)
+
+
+def _tridiag(a, b, c, d):
+    n = len(d)
+    cp, dp = [0.0] * n, [0.0] * n
+    cp[0], dp[0] = c[0] / b[0], d[0] / b[0]
+    for i in range(1, n):
+        m = b[i] - a[i] * cp[i - 1]
+        cp[i] = c[i] / m
+        dp[i] = (d[i] - a[i] * dp[i - 1]) / m
+    x = [0.0] * n
+    x[-1] = dp[-1]
+    for i in range(n - 2, -1, -1):
+        x[i] = dp[i] - cp[i] * x[i + 1]
+    return x
+
+
+def tube_fin(t_set=200.0, gap_mm=0.05, g_sink=0.5, dz=0.25):
+    """Steady 1-D fin: the Ø52/Ø40 tube hanging from the well top held at t_set. It loses heat to the box's argon inside
+    the box, to port plate T through the air in its bore (gap_mm radial over the lands between the O-ring grooves; the
+    ring reaches the room through g_sink W/K, its own faces and the box floor, 0.3-1.0 W/K, an estimate), and to the
+    room below the box. The gland cap is the tip. Returns °C at the places that matter and the watts the tube draws
+    from the well top."""
+    tb = TUBE
+    n = int(round((tb["z_top"] - tb["z_cap_bot"]) / dz)) + 1
+    z = [tb["z_top"] - i * dz for i in range(n)]
+    area = [math.pi / 4 * (tb["od"] ** 2 - (tb["bore"] if zi > tb["z_tube_bot"] else tb["cap_bore"]) ** 2) * 1e-6
+            for zi in z]
+    per, dzm = math.pi * tb["od"] * 1e-3, dz * 1e-3
+    pt_top, pt_bot = Z["box_under"], Z["box_under"] - tb["pt_t"]
+    g_ring = (2 * math.pi * K_AIR / math.log((tb["od"] / 2 + gap_mm) / (tb["od"] / 2))) * tb["pt_land"] / tb["pt_t"]
+    where = ["box" if zi >= pt_top else "ring" if zi >= pt_bot else "room" for zi in z]
+    t_pt = 100.0
+    for _ in range(500):
+        a, b, c, d, g = [0.0] * n, [0.0] * n, [0.0] * n, [0.0] * n, [0.0] * n
+        b[0], d[0] = 1.0, t_set
+        for i in range(1, n):
+            up = K_6061 * 0.5 * (area[i] + area[i - 1]) / dzm
+            dn = K_6061 * 0.5 * (area[i] + area[i + 1]) / dzm if i < n - 1 else 0.0
+            L = dzm if i < n - 1 else dzm / 2
+            gi, tr = {"box": (H_BOX * per * L, T_BOX), "ring": (g_ring * L, t_pt),
+                      "room": (H_ROOM * per * L, T_ROOM)}[where[i]]
+            q = gi * tr
+            if i == n - 1:                                  # the cap's end face
+                ge = H_ROOM * math.pi / 4 * (tb["od"] * 1e-3) ** 2
+                gi, q = gi + ge, q + ge * T_ROOM
+            a[i], c[i], b[i], d[i], g[i] = up, dn, -(up + dn + gi), -q, gi
+        T = _tridiag(a, b, c, d)
+        ring = [i for i in range(1, n) if where[i] == "ring"]
+        new = (sum(g[i] * T[i] for i in ring) + g_sink * T_ROOM) / (sum(g[i] for i in ring) + g_sink)
+        done = abs(new - t_pt) < 1e-6
+        t_pt = new
+        if done:
+            break
+
+    def at(zz):
+        i = min(range(n), key=lambda k: abs(z[k] - zz))
+        return T[i]
+    travel = [T[i] for i in range(n) if z[i] >= -145.0]      # the plate's sides reach z -145 at the bottom
+    return OrderedDict(t_set=t_set, gap_mm=gap_mm, g_sink=g_sink,
+                       tube_draw_W=round(K_6061 * area[0] * (T[0] - T[1]) / dzm, 1),
+                       box_floor_C=round(at(-63.7), 1), oring_upper_C=round(at(tb["grooves"][0]), 1),
+                       oring_lower_C=round(at(tb["grooves"][1]), 1), tube_bottom_C=round(at(tb["z_tube_bot"]), 1),
+                       gland_cap_C=round(at(tb["z_cap_bot"]), 1), port_plate_C=round(t_pt, 1),
+                       coolest_in_travel_C=round(min(travel), 1))
+
+
+def tube_cases():
+    """The tube at the two set points, with port plate T's bore as drawn (Ø52.1) and relieved to Ø54 between the
+    grooves, each with a weak and a strong path from the ring to the room. The well zone holds MK-03's own load (scaled
+    to the set point) plus the tube's draw; the plates' clearances are at the coolest point of the travel."""
+    out = []
+    for label, gap in (("bore Ø52.1, as drawn", 0.05), ("bore relieved to Ø54", 1.0)):
+        for gs in (0.3, 1.0):
+            for ts in (200.0, 250.0):
+                r = tube_fin(ts, gap, gs)
+                held = BLOCK_HELD_W * (ts - T_BOX) / (200.0 - T_BOX) + r["tube_draw_W"]
+                r["case"] = label
+                r["well_zone_held_W"] = round(held, 1)
+                r["well_zone_duty_2x50"] = round(held / 100.0, 2)
+                r["well_zone_duty_4x50"] = round(held / 200.0, 2)
+                r["clear_39_8_um"] = clearance_um(39.8, 40.0, ts, r["coolest_in_travel_C"])
+                r["clear_39_6_um"] = clearance_um(39.6, 40.0, ts, r["coolest_in_travel_C"])
+                r["orings_over_fkm"] = max(r["oring_upper_C"], r["gland_cap_C"]) > FKM_MAX_C
+                out.append(r)
+    return out
+
+
 # --- the bench and the 60 Hz rule (analysis/out/fea/fixturing.md, issue 409) ---------------------------------------
 FEA = OrderedDict(anchored_first_Hz=33.7, anchored_share=0.53, rigid_base_Hz=46.5, modal_mass_kg=10.0)
 SPOT_UM = (80.0, 110.0)
@@ -310,6 +413,7 @@ ADDS_CSV = FT / "budget-35k" / "adds.csv"
 NEW_ADDS = {   # adds.csv lines this plan adds, and the piece each belongs to
     "A40": "interface", "A41": "interface", "A42": "interface", "A43": "interface", "A44": "interface",
     "A45": "v40", "A46": "v40", "A47": "v40", "A48": "v40", "A49": "v40", "A50": "v40", "A51": "v40", "A52": "v40",
+    "A53": "v40",
 }
 DRIVE_DELTA = {"A07": 65.90, "A08": 22.79}   # PR 557's prices of the 200 mm screw kit and 150 mm rails
 
@@ -368,6 +472,124 @@ def t3_now(prow):
             out.append(OrderedDict(item="B0247: the second cylinder — later here", now=0.0, later=x["now"]))
             continue
         out.append(OrderedDict(item=item, now=x["now"]))
+    return out
+
+
+# --- two modules instead of three (Sterling's follow-up of Dec 18 00:54 UTC; an option, budget-35k unchanged) -------
+# (b): the tall Ø40 takes the shallow's Xometry plate stack (MK-04 heater plate and MK-05 discs, both Ø39.8, MK-04's
+# 12.95 socket on the same 1/2 in. rod), its nozzle, collector, hopper set and Ø25 outlet inserts; a Ø25 liner in its
+# bore replaces MK-29a. The shallow's own well block (MK-03) and cup (MK-16: the CAD gives the tall well top its own
+# cup outside r 28.5) go, with its module side of the plugs. Its tall-only stock changes: A46 makes the gland cap and the
+# liner (not a Ø39.6 plate and discs), and A47 a second tall rod, for the Ø25 bed.
+B_DROP = OrderedDict([("B0156", "MK-03, the shallow Ø40's well block (Xometry)"),
+                      ("B0153", "MK-16, the shallow's overflow cup (the tall well top has its own)")])
+B_ADD = [("A46", "2-1/2 in. round bar, 7 in. in place of 4 in.: the gland cap and the Ø25 liner (Ø39.8 x 150, a top "
+          "flange, Ø25.00 H7 x 40 then Ø14 through)", 3 * 4.81),
+         ("A47", "1/2 in. tube, 20 in. in place of 12 in.: a second tall rod, for the Ø25 bed", 8 * 0.61),
+         ("A41", "one module side fewer: the shallow Ø40's (3 Powerpole pairs, 2 mini type K plugs)", -16.53)]
+# BYU shop hours, expected (low, high), by analogy with fab/README.md's pieces (estimates where noted)
+HOURS_TALL = OrderedDict([
+    ("MK-40 well top and tube", (10.0, 5.0, 20.0, "MK-03's 6.7 h with 4 heater holes, plus turning the Ø52 tube and "
+                                "boring Ø40.00 150 mm deep (estimate +3-5 h)")),
+    ("plate, Ø39.6", (7.0, 2.7, 10.3, "MK-04")),
+    ("10 discs, Ø39.6", (5.1, 2.9, 7.1, "MK-05")),
+    ("rod", (6.0, 2.9, 9.0, "MK-06a")),
+    ("gland cap", (4.0, 2.5, 8.0, "estimate: MK-07's 6.0 h on a mill, here a lathe part")),
+    ("port plate T", (4.0, 2.5, 8.0, "estimate")),
+    ("its overflow cup", (3.5, 1.6, 5.0, "MK-16")),
+])
+HOURS_D25 = OrderedDict([("MK-29a sleeve", (4.4, 2.2, 10.4)), ("MK-29b discs", (4.9, 2.8, 6.9)),
+                         ("MK-29c platen", (6.9, 2.7, 10.2)), ("MK-06d rod", (4.7, 2.5, 6.8))])
+T3_HOURS = (37.0, 83.0)                                   # PR 557 (t3.md): the T3 pieces made at BYU
+SLIT = OrderedDict(half=0.75, z=1.0, v_half=9.1, v_top=5.5, box_half=9.2, length=44.4, d25_length=30.0)
+DEM_FILL_MM = 7.0             # issue 413's DEM filled MK-08's V only to z 7 (hopper_dem.py: z_top) and dosed parked
+DEM_MG_PER_MM = 2.298         # its AlSi10Mg dose a stroke, mg per mm of slit (out/configurations/powder/dem)
+
+
+def hopper_heel():
+    """MK-08 holding only the DEM's 7 mm of powder: the V from the slit to z 5.5 and the box above it, along the slit."""
+    s = SLIT
+    v = (2 * s["half"] + 2 * s["v_half"]) / 2 * (s["v_top"] - s["z"])
+    box_ = 2 * s["box_half"] * (DEM_FILL_MM - s["v_top"])
+    cm3 = (v + box_) * s["length"] / 1000
+    stroke_g = DEM_MG_PER_MM * s["length"] / 1000
+    layer_g = math.pi / 4 * 40.0 ** 2 * LAYER_MM / 1000 * BED_RHO
+    out = OrderedDict(heel_cm3=round(cm3, 2), heel_g=round(cm3 * HOPPER_RHO, 1), stroke_g=round(stroke_g, 3),
+                      layers_a_stroke=round(stroke_g / layer_g, 1))
+    for tag, d, h in (("tracks_d40", 40.0, 10 * LAYER_MM), ("d25_15mm", 25.0, 15.0), ("d40_15mm", 40.0, 15.0)):
+        bed = math.pi / 4 * d ** 2 * h / 1000 * BED_RHO
+        dosed = bed * F.DOSE_FACTOR if h > 1 else 10 * stroke_g
+        out[tag] = OrderedDict(bed_g=round(bed, 1), dosed_g=round(dosed, 1), smallest_charge_g=round(dosed + out[
+            "heel_g"]))
+    return out
+
+
+def liner_dead_leg():
+    """The Ø25 bed in the tall tube: what its strokes can't sweep, with the liner filling the tube (a Ø14 bore around
+    the rod below the Ø25 bore) and with a 40 mm sleeve only."""
+    below = 150.0 - 40.0
+    rod = ROD["od"]
+    filled = (math.pi / 4 * (14.0 ** 2 - rod ** 2) + math.pi / 4 * (40.0 ** 2 - 39.8 ** 2)) * below / 1e6
+    open_ = math.pi / 4 * (40.0 ** 2 - rod ** 2) * below / 1e6
+    ppm = lambda L: round(L * 0.209 / F.GAS_L * 1e6)
+    return OrderedDict(liner_L=round(filled, 4), liner_ppm=ppm(filled), sleeve_only_L=round(open_, 3),
+                       sleeve_only_ppm=ppm(open_))
+
+
+def two_modules(prow, t, pieces, nilfisk):
+    """(a) today's three modules against (b) the tall Ø40 with the shallow's plate stack and a Ø25 liner, and the T3."""
+    rows = {r["bom_id"]: r for r in prow}
+    drop = [OrderedDict(id=k, what=w, usd=round(rows[k]["cost_now"], 2)) for k, w in B_DROP.items()]
+    add = [OrderedDict(id=k, what=w, usd=round(u_, 2)) for k, w, u_ in B_ADD]
+    a_now = t["now_total"]
+    b_now = round(a_now - sum(x["usd"] for x in drop) + sum(x["usd"] for x in add), 2)
+    kept = round(pieces["d40"]["now"] - sum(x["usd"] for x in drop), 2)
+    tall = [v[0] for v in HOURS_TALL.values()], [v[1] for v in HOURS_TALL.values()], \
+        [v[2] for v in HOURS_TALL.values()]
+    d25 = [v[0] for v in HOURS_D25.values()], [v[1] for v in HOURS_D25.values()], [v[2] for v in HOURS_D25.values()]
+    no_plate = (7.0 + 5.1, 2.7 + 2.9, 10.3 + 7.1)            # (b) takes MK-04 and MK-05 from Xometry
+    liner_extra = (1.6, 0.8, 1.6)                            # MK-29a made 150 long with a Ø14 bore (estimate)
+    tall_d25_rod = (6.0 - 4.7, 2.9 - 2.5, 9.0 - 6.8)         # MK-06d made tall, as MK-06a
+    h_a_tall = tuple(round(sum(x), 1) for x in tall)
+    h_b_tall = tuple(round(sum(x) - n_, 1) for x, n_ in zip(tall, no_plate))
+    h_a_d25 = tuple(round(sum(x), 1) for x in d25)
+    h_b_d25 = tuple(round(sum(x) + e + r, 1) for x, e, r in zip(d25, liner_extra, tall_d25_rod))
+    heel = hopper_heel()
+    cases = tube_cases()
+    out = OrderedDict()
+    out["drop"], out["add"], out["kept_from_shallow"] = drop, add, kept
+    out["a"] = OrderedDict(name="(a) three modules: shallow Ø40, tall Ø40, T3", now=a_now,
+                           headroom=round(CAP - a_now, 2), headroom_if_nilfisk_fails=round(CAP - a_now - nilfisk, 2),
+                           later=t["later_hardware"], byu_h_tall=h_a_tall, byu_h_d25=h_a_d25,
+                           byu_h_t3=T3_HOURS)
+    out["b"] = OrderedDict(name="(b) two modules: the tall Ø40 on the shallow's Ø39.8 plate stack with a Ø25 liner, "
+                                "and the T3", now=b_now, headroom=round(CAP - b_now, 2),
+                           headroom_if_nilfisk_fails=round(CAP - b_now - nilfisk, 2), later=t["later_hardware"],
+                           byu_h_tall=h_b_tall, byu_h_d25=h_b_d25, byu_h_t3=T3_HOURS)
+    out["saving_now"] = round(a_now - b_now, 2)
+    out["heaters"] = OrderedDict(
+        d40=(6, 300, 12.5), d25=(5, 250, round(250 / 24, 1)), v40=(6, 300, 12.5), t3=(8, 400, round(400 / 24, 1)),
+        zone_max_A=round(200 / 24, 1), supply_A=27.0, ssr_A=20.0, fuse_A=20.0, pp15_A=15.0,
+        mains_A_at_115=round(400 / 0.88 / (115 * 0.99), 1), mains_A_at_208=round(400 / 0.88 / (208 * 0.99), 1),
+        mains_A_300W_at_208=round(300 / 0.88 / (208 * 0.99), 1))
+    out["tube"] = cases
+    out["cold_tube_um"] = OrderedDict(d39_8_at_200=clearance_um(39.8, 40.0, 200, 20),
+                                      d39_8_at_250=clearance_um(39.8, 40.0, 250, 20),
+                                      d39_6_at_250=clearance_um(39.6, 40.0, 250, 20))
+    out["heel"] = heel
+    out["liner_dead_leg"] = liner_dead_leg()
+    mass_J_K = BLOCK_J_PER_K + 0.9 * 2.70 * (math.pi / 4 * (52 ** 2 - 40 ** 2) * 107
+                                             + math.pi / 4 * (52 ** 2 - 12.9 ** 2) * 12) / 1000
+    out["warmup_min"] = OrderedDict(
+        (f"{n}x50W_{'relieved' if c['gap_mm'] > 0.5 else 'drawn'}_{c['g_sink']:g}",
+         round(mass_J_K * (200 - 20) / (n * 50 - c["well_zone_held_W"] / 2) / 60) if n * 50 > c["well_zone_held_W"]
+         else "never: the zone can't hold 200 °C")
+        for n in (2, 4) for c in cases if c["t_set"] == 200.0)
+    out["dates"] = OrderedDict(
+        a=OrderedDict(tracks="about Jan 14", coupons="about Jan 26-27", vertical="about Jan 30 - Feb 5",
+                      flat="about Feb 2-10"),
+        b=OrderedDict(tracks="about Jan 19-21", coupons="about Jan 31 - Feb 3", vertical="about Feb 3-10",
+                      flat="about Feb 2-10"))
     return out
 
 
@@ -467,6 +689,10 @@ def main():
     nilfisk = round(sum(r["cost_if_check_fails"] for r in s20) * (1 + sum(budget.TAX for r in s20 if
                                                                               budget.taxable(r)) / max(len(s20), 1)), 2)
     res["nilfisk_usd"] = nilfisk
+    two = two_modules(prow, t, pieces, nilfisk)
+    res["two_modules"] = two
+    variants["V5"] = OrderedDict(name="two modules: the tall Ø40 on the shallow's Ø39.8 plate stack, with a Ø25 liner, "
+                                      "and the T3 (an option for Sterling; budget-35k unchanged)", now=two["b"]["now"])
     for v in variants.values():
         n = v["now"]
         if isinstance(n, tuple):
@@ -501,10 +727,12 @@ def md_pieces(res):
                  "drive; the dead-leg purge valve and the 162 mm risers (only if no bench can be cut) wait | drive "
                  "frame, carriage arm, rod clamp, port plates T and S, the bench opening |")
     lines.append(f"| Ø40 shallow (in PR 557) | {u(p['d40']['now'])} | Xometry's MK-03 well, MK-04 heater plate, "
-                 "MK-05 discs, its nozzle, collector, cup, hopper set, the Ø25 inserts | none new |")
+                 "MK-05 discs, its nozzle, collector, cup, hopper set, the Ø25 inserts | the Ø25 set (about 21 h, "
+                 "PR 557) |")
     lines.append(f"| tall Ø40 (new) | {u(p['v40']['now'])} | a 6061 well with a Ø52 tube bored Ø40.00 through "
-                 "(150 mm under the powder plane), its own Ø39.6 plate stack, rod, gland cap, 4 cartridges, a "
-                 "thermocouple, the MK-41 hopper (about 275 cm3) | well and tube, plate, discs, gland cap |")
+                 "(150 mm under the powder plane), its own Ø39.6 plate stack, rod, gland cap, 6 cartridges (4 in the "
+                 "well top, as MK-03), 2 thermocouples, the MK-41 hopper (about 275 cm3), a guard for the hot tube | "
+                 "well and tube, plate, discs, gland cap, its own cup (about 40 h) |")
     lines.append(f"| T3 (in PR 557) | {u(p['t3']['now'])} now + {u(p['t3']['later'])} later | Xometry's MK-24-S "
                  "block, the T3 stock and hardware (F1t), 8 cartridges, the 86 L/min regulator and flowmeter, the "
                  "hopper set; the header and second cylinder wait | platen, substrates, nozzle and collector "
@@ -590,6 +818,48 @@ def md_bench(res):
     return "\n".join(lines)
 
 
+def md_two(res):
+    tw = res["two_modules"]
+    a, b = tw["a"], tw["b"]
+
+    def h(x):
+        return f"{x[0]:g} ({x[1]:g}-{x[2]:g})"
+    d = tw["dates"]
+    rows = [
+        ("now (hardware, known shipping, tax)", u(a["now"]), u(b["now"])),
+        ("left under $35,000; if the Nilfisk fails", f"{u(a['headroom'])}; {u(-a['headroom_if_nilfisk_fails'])} over",
+         f"{u(b['headroom'])}; {u(-b['headroom_if_nilfisk_fails'])} over"),
+        ("later", u(a["later"]), u(b["later"])),
+        ("BYU shop hours after Jan 5, expected (low-high): the tall Ø40", h(a["byu_h_tall"]), h(b["byu_h_tall"]) +
+         ": the plate and discs are Xometry's MK-04 and MK-05"),
+        ("the Ø25 set", h(a["byu_h_d25"]) + ": in the shallow's well", h(b["byu_h_d25"]) + ": a liner the tube's length"),
+        ("the T3", f"{a['byu_h_t3'][0]:g}-{a['byu_h_t3'][1]:g}", f"{b['byu_h_t3'][0]:g}-{b['byu_h_t3'][1]:g}"),
+        ("made outside, before Jan 5", "the shallow's MK-03, MK-04, MK-05 (Xometry); the T3's MK-24-S block",
+         "MK-04, MK-05 (Xometry), for the tall module; the T3's MK-24-S block"),
+        ("first tracks", d["a"]["tracks"] + ", shallow Ø40", d["b"]["tracks"] + ", tall Ø40 at the top of its stroke"),
+        ("first coupons", d["a"]["coupons"], d["b"]["coupons"]),
+        ("first vertical bars", d["a"]["vertical"] + ", after a swap", d["b"]["vertical"] + ", no swap"),
+        ("first flat bars (T3)", d["a"]["flat"], d["b"]["flat"]),
+    ]
+    lines = ["| | (a) three modules | (b) two modules |", "|---|---|---|"]
+    lines += [f"| {r[0]} | {r[1]} | {r[2]} |" for r in rows]
+    return "\n".join(lines)
+
+
+def md_tube(res):
+    lines = ["| port plate T's bore | ring to room (W/K) | set point | tube draws | well zone holds (4 x 50 W) | "
+             "O-rings, gland cap | port plate T | coolest in the travel | Ø39.8 plate's gap | Ø39.6 plate's gap |",
+             "|---|---:|---:|---:|---|---|---:|---:|---:|---:|"]
+    for c in res["two_modules"]["tube"]:
+        hot = "**" if c["orings_over_fkm"] else ""
+        lines.append(f"| {c['case']} | {c['g_sink']:g} | {c['t_set']:.0f} °C | {c['tube_draw_W']:.0f} W | "
+                     f"{c['well_zone_held_W']:.0f} W ({100 * c['well_zone_duty_4x50']:.0f} %) | "
+                     f"{hot}{c['oring_upper_C']:.0f}-{c['oring_lower_C']:.0f}, {c['gland_cap_C']:.0f} °C{hot} | "
+                     f"{c['port_plate_C']:.0f} °C | {c['coolest_in_travel_C']:.0f} °C | {c['clear_39_8_um']:.0f} µm | "
+                     f"{c['clear_39_6_um']:.0f} µm |")
+    return "\n".join(lines)
+
+
 def replace_block(text, name, body):
     a, b = f"<!-- BEGIN {name} -->", f"<!-- END {name} -->"
     if a not in text:
@@ -603,7 +873,8 @@ def write_readme(res):
         return
     txt = README.read_text()
     for name, fn in (("pieces", md_pieces), ("lines", md_lines), ("offsets", md_offsets), ("variants", md_variants),
-                     ("builds", md_builds), ("powder", md_powder), ("bench", md_bench)):
+                     ("builds", md_builds), ("powder", md_powder), ("bench", md_bench), ("two", md_two),
+                     ("tube", md_tube)):
         txt = replace_block(txt, name, fn(res))
     README.write_text(txt)
 
@@ -627,6 +898,11 @@ def report(res):
         print(k, dict(res[k]))
     for r in res["bench"]:
         print(dict(r))
+    tw = res["two_modules"]
+    print("two modules:", {k: tw[k] for k in ("saving_now", "kept_from_shallow")}, dict(tw["a"]), dict(tw["b"]))
+    print("drop", [dict(x) for x in tw["drop"]], "add", [dict(x) for x in tw["add"]])
+    for k in ("heaters", "cold_tube_um", "heel", "liner_dead_leg", "warmup_min"):
+        print(k, dict(tw[k]))
 
 
 if __name__ == "__main__":

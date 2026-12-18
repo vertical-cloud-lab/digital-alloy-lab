@@ -10,11 +10,11 @@ order rows ([`../bom-full/order-rows.csv`](../bom-full/order-rows.csv)), so they
 a little from the single prices in the sections below. Prose rounds to the nearest $500.
 
 - **New order-now total: about $15,500** (the Dec 16 list said about $21,500).
-  Order soon: about $12,000 (was about $17,500). Wait: about
+  Order soon: about $12,500 (was about $17,500). Wait: about
   $2,000 (was about $16,000).
 - **Also bought now, outside these rows:** about $3,000 of made pieces bought outside
   (sections 5 and 5b) and build consumables.
-- **All of it: $32,936 of hardware, $33,887 with known shipping and the tax on card and
+- **All of it: $33,078 of hardware, $34,029 with known shipping and the tax on card and
   eBay buys, against $35,000.** The rest of FT-1's hardware, $26,069, waits for a later budget.
 - **Thursday morning changes** (section 0):
   - **Don't send the Zaber requisition.** The recoater is the used X-LSM150A on eBay (257294464067, $999 + $199
@@ -47,13 +47,13 @@ a little from the single prices in the sections below. Prose rounds to the neare
       one bar at a time (0.6-0.7 cylinder each).
   - **The tall Ø40 module and the shared interface** ([`../build-modules/README.md`](../build-modules/README.md),
     Sterling's follow-ups of Dec 17 08:31-08:35 UTC): vertical E8 sub-size bars, on the same machine as the T3's flat
-    ones. About $600 more now, paid for by the CB 154 bench in place of B1 ($769), one cylinder, the header and the
+    ones. About $700 more now, paid for by the CB 154 bench in place of B1 ($769), one cylinder, the header and the
     KMTS50E brackets (MK-15a/b) waiting:
-    - **Order soon** (ME Orders by Fri Dec 18, or the card by Jan 4): A41-A43 and A45-A52, the module plugs, port
-      seals, the drive's and ports' stock (as drawn in build-modules/cad), the tall module's stock, heaters,
-      thermocouple, rod seals and the MK-41 hopper (several are estimates, to be read before ordering), and the BYU
-      piston's screw and rails at 250 and 200 mm (A07, A08) in place of 200 and 150; mount the screw flipped, the
-      BK10 and the motor at the bottom.
+    - **Order soon** (ME Orders by Fri Dec 18, or the card by Jan 4): A41-A43 and A45-A53, the module plugs, port
+      seals, the drive's and ports' stock (as drawn in build-modules/cad), the tall module's stock, heaters
+      (four in its well top, as MK-03), two thermocouples, rod seals, the MK-41 hopper and a guard for its hot
+      tube (several are estimates, to be read before ordering), and the BYU piston's screw and rails at 250 and 200 mm
+      (A07, A08) in place of 200 and 150; mount the screw flipped, the BK10 and the motor at the bottom.
     - **Later:** A40, the dead-leg valve set ($120): `ftctl` strokes the bare plate instead. A44, 162 mm risers
       ($144), only if no bench top can take the drive's 141 x 117 mm opening. MK-15a/b and MK-15d wait with the
       X-VSR20A and MON5.

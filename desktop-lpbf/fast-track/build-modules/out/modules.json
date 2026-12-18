@@ -378,7 +378,7 @@
   ],
   "pieces": {
     "interface": {
-      "now": 215.23,
+      "now": 231.76,
       "later": 264.3,
       "lines": [
         {
@@ -402,9 +402,9 @@
         },
         {
           "id": "A41",
-          "item": "Build-module interface: module plugs for the carriage side and the shallow \u00d840's and T3's module sides, each 3 Anderson Powerpole PP15/45 pairs (two heater zones and the ID, 9 red 1327 and 9 black 1327G6 housings, 18 PP15 1332 contacts for 16-20 AWG), 2 Labfacility mini type K connectors (2 IM-K-FS sockets on the carriage, 4 IM-K-M plugs on the modules) and the 1 % ID resistors",
-          "usd": 49.96,
-          "basis": "Mouser API Dec 18 00:00 UTC: 1327 and 1327G6 $0.62 at 10 (38,943 and 69,239 in stock), 1332 $0.50 at 10 (96,647); Digi-Key API Dec 18 00:00 UTC: XE-1100-001 $4.778 at 5 (2,680), XE-1102-001 $4.97 (239); resistors $0.75 (estimate)",
+          "item": "Build-module interface: module plugs for the carriage side and the module sides of the shallow \u00d840, its \u00d825 sleeve's bed and the T3, each 3 Anderson Powerpole PP15/45 pairs (two heater zones and the ID: 12 red 1327 and 12 black 1327G6 housings, 24 PP15 1332 contacts for 16-20 AWG), 2 Labfacility mini type K connectors each (2 IM-K-FS sockets on the carriage, 6 IM-K-M plugs on the modules) and the 1 % ID resistors",
+          "usd": 66.49,
+          "basis": "Mouser API Dec 18 00:00 UTC: 1327 and 1327G6 $0.62 at 10 (38,943 and 69,239 in stock), 1332 $0.50 at 10 (96,647); Digi-Key API Dec 18 00:00 UTC: XE-1100-001 $4.778 at 5 (2,680), XE-1102-001 $4.97 (239); resistors $1.00 (estimate). The \u00d825 sleeve's side added Dec 18 01:30 UTC ($16.53, as A52's connectors): its bed has its own rod and ID (control/ftctl/modules.py d25)",
           "later": false
         },
         {
@@ -526,7 +526,7 @@
       ]
     },
     "v40": {
-      "now": 347.54,
+      "now": 472.54,
       "lines": [
         {
           "id": "A45",
@@ -551,15 +551,15 @@
         },
         {
           "id": "A48",
-          "item": "Tall \u00d840 module: 4 cartridge heaters, 24 V 50 W, \u00d86 x 20 mm (2 in the plate, 2 in the well top), as B0149",
-          "usd": 80.0,
+          "item": "Tall \u00d840 module: 6 cartridge heaters, 24 V 50 W, \u00d86 x 20 mm (2 in the plate, 4 in the well top as in MK-03: the \u00d852 tube draws 37-105 W from the well top, build-modules/README.md), as B0149",
+          "usd": 120.0,
           "basis": "order rows B0149: $20.00 each",
           "later": false
         },
         {
           "id": "A49",
-          "item": "Tall \u00d840 module: type K probe for its plate, as B0202 (Omega KMTXL-062U-6)",
-          "usd": 45.0,
+          "item": "Tall \u00d840 module: 2 type K probes, one for its plate and one for its well top (two zones, two mini type K plugs in A52), as B0202 (Omega KMTXL-062U-6)",
+          "usd": 90.0,
           "basis": "bom-full B0202: $45.00",
           "later": false
         },
@@ -582,6 +582,13 @@
           "item": "Tall \u00d840 module: its module plug (3 Powerpole pairs: 3 red 1327, 3 black 1327G6, 6 PP15 1332 contacts; 2 Labfacility IM-K-M mini type K plugs; the 10 k ID resistor) and 1 m of PTFE high-temperature hookup wire",
           "usd": 21.53,
           "basis": "Mouser and Digi-Key APIs Dec 18 00:00 UTC, as A41 ($16.53 of connectors); the wire $5.00 (estimate)",
+          "later": false
+        },
+        {
+          "id": "A53",
+          "item": "Tall \u00d840 module: a guard around its tube under the box (the tube runs about 170-190 \u00b0C there, build-modules/README.md): perforated 304 sheet rolled to about \u00d876 x 80, hung from port plate T, and a hot-surface label",
+          "usd": 40.0,
+          "basis": "estimate",
           "later": false
         }
       ]
@@ -694,35 +701,358 @@
       "if_owned_fail": 4906.0
     },
     "plan": {
-      "now_hardware": 32936.09,
+      "now_hardware": 33077.62,
       "shipping": 410.16,
       "tax": 541.04,
-      "now_total": 33887.29,
-      "headroom": 1112.71,
+      "now_total": 34028.82,
+      "headroom": 971.18,
       "later": 26069.18,
       "if_owned_fail": 5675.0,
       "passes": true
     }
   },
   "nilfisk_usd": 3189.78,
+  "two_modules": {
+    "drop": [
+      {
+        "id": "B0156",
+        "what": "MK-03, the shallow \u00d840's well block (Xometry)",
+        "usd": 250.57
+      },
+      {
+        "id": "B0153",
+        "what": "MK-16, the shallow's overflow cup (the tall well top has its own)",
+        "usd": 1.23
+      }
+    ],
+    "add": [
+      {
+        "id": "A46",
+        "what": "2-1/2 in. round bar, 7 in. in place of 4 in.: the gland cap and the \u00d825 liner (\u00d839.8 x 150, a top flange, \u00d825.00 H7 x 40 then \u00d814 through)",
+        "usd": 14.43
+      },
+      {
+        "id": "A47",
+        "what": "1/2 in. tube, 20 in. in place of 12 in.: a second tall rod, for the \u00d825 bed",
+        "usd": 4.88
+      },
+      {
+        "id": "A41",
+        "what": "one module side fewer: the shallow \u00d840's (3 Powerpole pairs, 2 mini type K plugs)",
+        "usd": -16.53
+      }
+    ],
+    "kept_from_shallow": 603.74,
+    "a": {
+      "name": "(a) three modules: shallow \u00d840, tall \u00d840, T3",
+      "now": 34028.82,
+      "headroom": 971.18,
+      "headroom_if_nilfisk_fails": -2218.6,
+      "later": 26069.18,
+      "byu_h_tall": [
+        39.6,
+        20.1,
+        67.4
+      ],
+      "byu_h_d25": [
+        20.9,
+        10.2,
+        34.3
+      ],
+      "byu_h_t3": [
+        37.0,
+        83.0
+      ]
+    },
+    "b": {
+      "name": "(b) two modules: the tall \u00d840 on the shallow's \u00d839.8 plate stack with a \u00d825 liner, and the T3",
+      "now": 33779.8,
+      "headroom": 1220.2,
+      "headroom_if_nilfisk_fails": -1969.58,
+      "later": 26069.18,
+      "byu_h_tall": [
+        27.5,
+        14.5,
+        50.0
+      ],
+      "byu_h_d25": [
+        23.8,
+        11.4,
+        38.1
+      ],
+      "byu_h_t3": [
+        37.0,
+        83.0
+      ]
+    },
+    "saving_now": 249.02,
+    "heaters": {
+      "d40": [
+        6,
+        300,
+        12.5
+      ],
+      "d25": [
+        5,
+        250,
+        10.4
+      ],
+      "v40": [
+        6,
+        300,
+        12.5
+      ],
+      "t3": [
+        8,
+        400,
+        16.7
+      ],
+      "zone_max_A": 8.3,
+      "supply_A": 27.0,
+      "ssr_A": 20.0,
+      "fuse_A": 20.0,
+      "pp15_A": 15.0,
+      "mains_A_at_115": 4.0,
+      "mains_A_at_208": 2.2,
+      "mains_A_300W_at_208": 1.7
+    },
+    "tube": [
+      {
+        "t_set": 200.0,
+        "gap_mm": 0.05,
+        "g_sink": 0.3,
+        "tube_draw_W": 66.2,
+        "box_floor_C": 189.4,
+        "oring_upper_C": 186.6,
+        "oring_lower_C": 184.3,
+        "tube_bottom_C": 176.4,
+        "gland_cap_C": 176.2,
+        "port_plate_C": 148.5,
+        "coolest_in_travel_C": 176.5,
+        "case": "bore \u00d852.1, as drawn",
+        "well_zone_held_W": 112.0,
+        "well_zone_duty_2x50": 1.12,
+        "well_zone_duty_4x50": 0.56,
+        "clear_39_8_um": 89.3,
+        "clear_39_6_um": 189.8,
+        "orings_over_fkm": false
+      },
+      {
+        "t_set": 250.0,
+        "gap_mm": 0.05,
+        "g_sink": 0.3,
+        "tube_draw_W": 84.9,
+        "box_floor_C": 236.5,
+        "oring_upper_C": 232.8,
+        "oring_lower_C": 229.8,
+        "tube_bottom_C": 219.7,
+        "gland_cap_C": 219.5,
+        "port_plate_C": 184.0,
+        "coolest_in_travel_C": 219.9,
+        "case": "bore \u00d852.1, as drawn",
+        "well_zone_held_W": 144.9,
+        "well_zone_duty_2x50": 1.45,
+        "well_zone_duty_4x50": 0.72,
+        "clear_39_8_um": 86.3,
+        "clear_39_6_um": 186.9,
+        "orings_over_fkm": true
+      },
+      {
+        "t_set": 200.0,
+        "gap_mm": 0.05,
+        "g_sink": 1.0,
+        "tube_draw_W": 105.2,
+        "box_floor_C": 183.0,
+        "oring_upper_C": 178.5,
+        "oring_lower_C": 175.2,
+        "tube_bottom_C": 167.6,
+        "gland_cap_C": 167.4,
+        "port_plate_C": 100.4,
+        "coolest_in_travel_C": 167.6,
+        "case": "bore \u00d852.1, as drawn",
+        "well_zone_held_W": 151.0,
+        "well_zone_duty_2x50": 1.51,
+        "well_zone_duty_4x50": 0.76,
+        "clear_39_8_um": 85.1,
+        "clear_39_6_um": 185.6,
+        "orings_over_fkm": false
+      },
+      {
+        "t_set": 250.0,
+        "gap_mm": 0.05,
+        "g_sink": 1.0,
+        "tube_draw_W": 134.9,
+        "box_floor_C": 228.3,
+        "oring_upper_C": 222.5,
+        "oring_lower_C": 218.3,
+        "tube_bottom_C": 208.4,
+        "gland_cap_C": 208.2,
+        "port_plate_C": 122.4,
+        "coolest_in_travel_C": 208.5,
+        "case": "bore \u00d852.1, as drawn",
+        "well_zone_held_W": 194.9,
+        "well_zone_duty_2x50": 1.95,
+        "well_zone_duty_4x50": 0.97,
+        "clear_39_8_um": 81.0,
+        "clear_39_6_um": 181.5,
+        "orings_over_fkm": true
+      },
+      {
+        "t_set": 200.0,
+        "gap_mm": 1.0,
+        "g_sink": 0.3,
+        "tube_draw_W": 36.9,
+        "box_floor_C": 194.2,
+        "oring_upper_C": 192.6,
+        "oring_lower_C": 191.0,
+        "tube_bottom_C": 183.0,
+        "gland_cap_C": 182.8,
+        "port_plate_C": 47.1,
+        "coolest_in_travel_C": 183.1,
+        "case": "bore relieved to \u00d854",
+        "well_zone_held_W": 82.7,
+        "well_zone_duty_2x50": 0.83,
+        "well_zone_duty_4x50": 0.41,
+        "clear_39_8_um": 92.4,
+        "clear_39_6_um": 192.9,
+        "orings_over_fkm": false
+      },
+      {
+        "t_set": 250.0,
+        "gap_mm": 1.0,
+        "g_sink": 0.3,
+        "tube_draw_W": 47.4,
+        "box_floor_C": 242.6,
+        "oring_upper_C": 240.6,
+        "oring_lower_C": 238.5,
+        "tube_bottom_C": 228.2,
+        "gland_cap_C": 227.9,
+        "port_plate_C": 54.1,
+        "coolest_in_travel_C": 228.3,
+        "case": "bore relieved to \u00d854",
+        "well_zone_held_W": 107.4,
+        "well_zone_duty_2x50": 1.07,
+        "well_zone_duty_4x50": 0.54,
+        "clear_39_8_um": 90.3,
+        "clear_39_6_um": 190.8,
+        "orings_over_fkm": true
+      },
+      {
+        "t_set": 200.0,
+        "gap_mm": 1.0,
+        "g_sink": 1.0,
+        "tube_draw_W": 37.7,
+        "box_floor_C": 194.1,
+        "oring_upper_C": 192.5,
+        "oring_lower_C": 190.8,
+        "tube_bottom_C": 182.8,
+        "gland_cap_C": 182.6,
+        "port_plate_C": 30.4,
+        "coolest_in_travel_C": 182.9,
+        "case": "bore relieved to \u00d854",
+        "well_zone_held_W": 83.5,
+        "well_zone_duty_2x50": 0.83,
+        "well_zone_duty_4x50": 0.42,
+        "clear_39_8_um": 92.4,
+        "clear_39_6_um": 192.8,
+        "orings_over_fkm": false
+      },
+      {
+        "t_set": 250.0,
+        "gap_mm": 1.0,
+        "g_sink": 1.0,
+        "tube_draw_W": 48.4,
+        "box_floor_C": 242.4,
+        "oring_upper_C": 240.3,
+        "oring_lower_C": 238.3,
+        "tube_bottom_C": 227.9,
+        "gland_cap_C": 227.7,
+        "port_plate_C": 32.7,
+        "coolest_in_travel_C": 228.1,
+        "case": "bore relieved to \u00d854",
+        "well_zone_held_W": 108.4,
+        "well_zone_duty_2x50": 1.08,
+        "well_zone_duty_4x50": 0.54,
+        "clear_39_8_um": 90.2,
+        "clear_39_6_um": 190.7,
+        "orings_over_fkm": true
+      }
+    ],
+    "cold_tube_um": {
+      "d39_8_at_200": 15.5,
+      "d39_8_at_250": -8.0,
+      "d39_6_at_250": 92.5
+    },
+    "heel": {
+      "heel_cm3": 3.19,
+      "heel_g": 4.3,
+      "stroke_g": 0.102,
+      "layers_a_stroke": 2.0,
+      "tracks_d40": {
+        "bed_g": 0.5,
+        "dosed_g": 1.0,
+        "smallest_charge_g": 5
+      },
+      "d25_15mm": {
+        "bed_g": 9.8,
+        "dosed_g": 17.7,
+        "smallest_charge_g": 22
+      },
+      "d40_15mm": {
+        "bed_g": 25.2,
+        "dosed_g": 45.3,
+        "smallest_charge_g": 50
+      }
+    },
+    "liner_dead_leg": {
+      "liner_L": 0.0044,
+      "liner_ppm": 39,
+      "sleeve_only_L": 0.124,
+      "sleeve_only_ppm": 1107
+    },
+    "warmup_min": {
+      "2x50W_drawn_0.3": "never: the zone can't hold 200 \u00b0C",
+      "2x50W_drawn_1": "never: the zone can't hold 200 \u00b0C",
+      "2x50W_relieved_0.3": 38,
+      "2x50W_relieved_1": 39,
+      "4x50W_drawn_0.3": 16,
+      "4x50W_drawn_1": 18,
+      "4x50W_relieved_0.3": 14,
+      "4x50W_relieved_1": 14
+    },
+    "dates": {
+      "a": {
+        "tracks": "about Jan 14",
+        "coupons": "about Jan 26-27",
+        "vertical": "about Jan 30 - Feb 5",
+        "flat": "about Feb 2-10"
+      },
+      "b": {
+        "tracks": "about Jan 19-21",
+        "coupons": "about Jan 31 - Feb 3",
+        "vertical": "about Feb 3-10",
+        "flat": "about Feb 2-10"
+      }
+    }
+  },
   "variants": {
     "V1": {
       "name": "shallow \u00d840 + tall \u00d840 + T3, the interface (recommended)",
-      "now": 33887.29,
-      "headroom": 1112.71,
-      "headroom_if_nilfisk_fails": -2077.07
+      "now": 34028.82,
+      "headroom": 971.18,
+      "headroom_if_nilfisk_fails": -2218.6
     },
     "V1b": {
       "name": "V1 with the bought bench (the CB 154 bench fails its checks)",
-      "now": 34656.29,
-      "headroom": 343.71,
-      "headroom_if_nilfisk_fails": -2846.07
+      "now": 34797.82,
+      "headroom": 202.18,
+      "headroom_if_nilfisk_fails": -2987.6
     },
     "V2": {
       "name": "shallow \u00d840 + tall \u00d840 now, T3 later",
-      "now": 33435.42,
-      "headroom": 1564.58,
-      "headroom_if_nilfisk_fails": -1625.2
+      "now": 33576.95,
+      "headroom": 1423.05,
+      "headroom_if_nilfisk_fails": -1766.73
     },
     "V3": {
       "name": "shallow \u00d840 + T3 now, tall \u00d840 later (fast-track with the offsets)",
@@ -739,18 +1069,24 @@
     "V4": {
       "name": "one tall T3 module for both, in place of the tall \u00d840 and T3",
       "now": [
-        34332.76,
-        35932.76
+        34349.29,
+        35949.29
       ],
       "note": "plus the header and a second cylinder for every vertical build (1.8-1.9 cylinders): +$680 now",
       "headroom": [
-        -932.76,
-        667.24
+        -949.29,
+        650.71
       ],
       "headroom_if_nilfisk_fails": [
-        -4122.54,
-        -2522.54
+        -4139.07,
+        -2539.07
       ]
+    },
+    "V5": {
+      "name": "two modules: the tall \u00d840 on the shallow's \u00d839.8 plate stack, with a \u00d825 liner, and the T3 (an option for Sterling; budget-35k unchanged)",
+      "now": 33779.8,
+      "headroom": 1220.2,
+      "headroom_if_nilfisk_fails": -1969.58
     }
   }
 }
