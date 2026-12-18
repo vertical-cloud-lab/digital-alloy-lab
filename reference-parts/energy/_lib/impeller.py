@@ -97,4 +97,7 @@ def open_compressor_impeller(od, n_blades, height, bore, blade_t, eye_dia, wrap=
     # one fuse with all blades, without clean(): clean() merges faces here and leaves OCC an invalid solid
     body = hubsol.union(cq.Workplane().add(cq.Compound.makeCompound(blades)), clean=False)
     body = body.cut(cq.Workplane("XY").circle(RB).extrude(height + 10).translate((0, 0, -2)), clean=False)
-    return body
+    s = body.val()
+    if not s.isValid():  # safety net: repair with ShapeFix if the fuse ever leaves a defect
+        s = s.fix()
+    return cq.Workplane("XY").add(s)

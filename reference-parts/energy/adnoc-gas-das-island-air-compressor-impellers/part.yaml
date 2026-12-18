@@ -1,7 +1,7 @@
 slug: adnoc-gas-das-island-air-compressor-impellers
 part: ADNOC Gas printed air compressor impeller, Das Island (with Immensa, 2024)
 catalog_id: adnoc-gas-das-island-air-compressor-impellers
-generated_utc: '2026-12-18T07:17:36Z'
+generated_utc: '2026-12-18T07:19:22Z'
 fidelity:
   grade: D
   reason: S1 names the part, the site, the partner and the program, with no dimensions, photo of the impeller, alloy
@@ -74,7 +74,7 @@ model:
   - 259.935
   - 95.0
   volume_mm3: 2037739.2
-  valid_solid: false
+  valid_solid: true
   mass_g_in_original_material: 15996.3
   mass_g_in_AlSi10Mg: 5440.8
   stl_triangles: 23012

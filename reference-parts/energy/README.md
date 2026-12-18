@@ -30,7 +30,8 @@ the parts to print first on FT-1, and [`context/`](context/) the field's context
 | [`ANCHORS.md`](ANCHORS.md) | three candidate anchor parts for the market, letter-of-intent and twin-campaign wave |
 | `<slug>/` | one folder per part: `build.py` (parametric CadQuery), `part.yaml` (every dimension with its source and uncertainty, model extents, FT-1 fit), `RECONSTRUCTION.md` and `render.png` (an isometric view and a half section, with a scale bar) |
 | `<slug>/print/` | where present: FT-1-sized pieces cut from the reconstruction (`.step`, `.stl`, a preview `.png`, and a `.json` with the size, bed and fine features) |
-| `_lib/refpart.py`, `_lib/runbuild.py` | shared code, copied from the aerospace repo at `561a5fa` (densities for energy alloys added) |
+| `_lib/refpart.py`, `_lib/runbuild.py` | shared code, copied from the aerospace repo at `561a5fa` (densities for energy alloys added; `_section()` cuts a copy so the section boolean can't make `finish()` report a valid solid as invalid) |
+| `_lib/impeller.py` | closed pump and semi-open compressor impeller generators, lifted from this folder's Baker Hughes impeller models, used by the five impellers added on 2026-12-18 |
 | `build_catalog.py`, `build_gallery.py`, `make_print_sections.py`, `rank_print_candidates.py` | the aerospace repo's scripts, adapted only for the energy categories and the two added columns |
 | `edison/` | the Edison literature searches behind the catalog (queries, answers, references, full trajectories) |
 | `context/` | `build_context.py`, `context.png` and `context-turntable.gif`: printed DLE burners, the vane-1 ring and the heat-shield ring in an SGT-800-class annular combustor, with the casing, liner, rotor drum and blade row ghosted |

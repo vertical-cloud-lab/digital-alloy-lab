@@ -1,8 +1,9 @@
 """Shared helpers for the reference-part reconstructions (aerospace issue 430; energy issue 578).
 
 Copied from vertical-cloud-lab/aerospace-am-reference-parts@561a5fa (`_lib/refpart.py`) for the energy field
-(digital-alloy-lab issue 578). Changes: handbook densities for energy alloys added to DENSITY; nothing else, so
-part folders built here stay compatible with the aerospace repo.
+(digital-alloy-lab issue 578). Changes: handbook densities for energy alloys added to DENSITY, and `_section()` cuts a
+copy of the part (so the section boolean can't loosen the original's tolerances before `finish()` checks its validity);
+nothing else, so part folders built here stay compatible with the aerospace repo.
 
 Every part folder has a `build.py` that defines its dimensions as `Dim` records (value, source, uncertainty),
 builds the solid with CadQuery and calls `finish()`, which writes:
@@ -377,7 +378,9 @@ def _section(shape: cq.Workplane, axis: str, at=None):
     off[i] = c[i] + big / 2
     cutter = cq.Workplane("XY").box(big, big, big).translate(tuple(off))
     try:
-        return shape.cut(cutter), (i, c[i])
+        # cut a copy: OCC booleans can loosen the tolerances of their arguments, and finish() checks the original's
+        # validity after this cut (issue 578 fix; the geometry and the exported files are unchanged)
+        return cq.Workplane("XY").add(shape.val().copy()).cut(cutter), (i, c[i])
     except Exception:
         return None, None
 
