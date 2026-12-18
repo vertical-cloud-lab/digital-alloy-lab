@@ -24,7 +24,7 @@ S = [
     Source("S4", "First class-approved 3D printed ship's propeller unveiled", "The Maritime Executive", "2017-11",
            "https://www.maritime-executive.com/article/first-class-approved-3d-printed-ships-propeller-unveiled",
            "copyrighted, cited only", "Bureau Veritas approval; unveiling photo shows the propeller in its nozzle on the tug"),
-    Source("S5", "The Wageningen Propeller Series (G. Kuiper)", "MARIN", "1992", "https://www.marin.nl/en/publications/the-wageningen-propeller-series",
+    Source("S5", "The Wageningen Propeller Series (G. Kuiper)", "MARIN", "1992", "https://search.worldcat.org/search?q=ti%3AThe+Wageningen+propeller+series+au%3AKuiper",
            "copyrighted, cited only", "chord and thickness conventions behind the blade sections (shape of its class)"),
 ]
 d = {

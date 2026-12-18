@@ -26,7 +26,7 @@ S = [
     Source("S4", "Largest metal 3D printed propeller certified by Bureau Veritas", "The Maritime Executive", "2021",
            "https://www.maritime-executive.com/article/largest-metal-3d-printed-propeller-certified-by-bureau-veritas",
            "copyrighted, cited only", "Bureau Veritas qualification plan, witnessed manufacture and tests"),
-    Source("S5", "The Wageningen Propeller Series (G. Kuiper)", "MARIN", "1992", "https://www.marin.nl/en/publications/the-wageningen-propeller-series",
+    Source("S5", "The Wageningen Propeller Series (G. Kuiper)", "MARIN", "1992", "https://search.worldcat.org/search?q=ti%3AThe+Wageningen+propeller+series+au%3AKuiper",
            "copyrighted, cited only", "chord distribution and section conventions (shape of its class)"),
 ]
 d = {

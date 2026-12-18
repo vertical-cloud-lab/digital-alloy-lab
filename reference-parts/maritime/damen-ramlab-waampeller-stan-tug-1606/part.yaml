@@ -2,7 +2,7 @@ slug: damen-ramlab-waampeller-stan-tug-1606
 part: 'WAAMpeller: wire-arc printed NAB propeller for the Damen Stan Tug 1606 (RAMLAB, Promarin, Autodesk, Bureau
   Veritas)'
 catalog_id: damen-ramlab-waampeller-stan-tug-1606
-generated_utc: '2026-12-18T09:21:57Z'
+generated_utc: '2026-12-18T13:04:59Z'
 fidelity:
   grade: C
   reason: diameter, blade count and mass stated (S1); hub, bore and blade outline scaled from a face-on photo (S2);
@@ -46,7 +46,7 @@ sources:
     title: The Wageningen Propeller Series (G. Kuiper)
     org: MARIN
     date: '1992'
-    url: https://www.marin.nl/en/publications/the-wageningen-propeller-series
+    url: https://search.worldcat.org/search?q=ti%3AThe+Wageningen+propeller+series+au%3AKuiper
     license: copyrighted, cited only
     used_for: chord and thickness conventions behind the blade sections (shape of its class)
 dimensions:

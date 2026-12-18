@@ -16,7 +16,7 @@ Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its 
 | S2 | [3D printed WAAMpeller verified](https://3dprint.com/195791/3d-printed-waampeller-verified/) (3DPrint.com, 2017-11) | copyrighted, cited only | photo 'Mounting WAAMpeller at Damen': the propeller face-on, held by a worker, used to scale the hub, bore and blade outline |
 | S3 | [Damen Shipyards Group develop first 3D printed ship propeller with RAMLAB](https://3dprintingindustry.com/news/damen-shipyards-group-develop-first-3d-printed-ship-propeller-ramlab-113433/) (3D Printing Industry, 2017-05) | copyrighted, cited only | project start; the earlier figures (1,300 mm, about 180 kg) and the Stan Tug 1606 photo |
 | S4 | [First class-approved 3D printed ship's propeller unveiled](https://www.maritime-executive.com/article/first-class-approved-3d-printed-ships-propeller-unveiled) (The Maritime Executive, 2017-11) | copyrighted, cited only | Bureau Veritas approval; unveiling photo shows the propeller in its nozzle on the tug |
-| S5 | [The Wageningen Propeller Series (G. Kuiper)](https://www.marin.nl/en/publications/the-wageningen-propeller-series) (MARIN, 1992) | copyrighted, cited only | chord and thickness conventions behind the blade sections (shape of its class) |
+| S5 | [The Wageningen Propeller Series (G. Kuiper)](https://search.worldcat.org/search?q=ti%3AThe+Wageningen+propeller+series+au%3AKuiper) (MARIN, 1992) | copyrighted, cited only | chord and thickness conventions behind the blade sections (shape of its class) |
 
 No third-party image that is not public domain or openly licensed is committed; such sources are cited above by link and figure.
 

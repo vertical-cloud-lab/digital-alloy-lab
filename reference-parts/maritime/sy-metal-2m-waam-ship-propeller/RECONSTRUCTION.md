@@ -13,7 +13,7 @@ Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its 
 | Id | Source | License | Used for |
 |---|---|---|---|
 | S1 | [Additive Manufacturing enters the maritime mainstream](https://www.dnv.com/expert-story/maritime-impact/Additive-Manufacturing-enters-the-maritime-mainstream/) (DNV, ) | copyrighted, cited only | DNV verification statement for 'a ship propeller with a two-metre diameter' made by WAAM at SY Metal; fatigue test not yet done; photo 'ship propeller produced by additive manufacturing': four as-printed blades on a machined hub with its bore |
-| S2 | [The Wageningen Propeller Series (G. Kuiper)](https://www.marin.nl/en/publications/the-wageningen-propeller-series) (MARIN, 1992) | copyrighted, cited only | chord distribution and section conventions (shape of its class) |
+| S2 | [The Wageningen Propeller Series (G. Kuiper)](https://search.worldcat.org/search?q=ti%3AThe+Wageningen+propeller+series+au%3AKuiper) (MARIN, 1992) | copyrighted, cited only | chord distribution and section conventions (shape of its class) |
 
 No third-party image that is not public domain or openly licensed is committed; such sources are cited above by link and figure.
 

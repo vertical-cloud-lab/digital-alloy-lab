@@ -36,7 +36,7 @@ Sources: [S1](https://doi.org/10.1007/s40964-026-01952-w) Repair and remetalizat
 
 **Grade C** · WAAM (wire-arc DED) with industrial robotic arms, hybrid wit · NAB (C95800) · 427 × 1344 × 1274 mm · FT-1: 0.026x on T3 · status: Class-approved (Bureau Veritas) and sea-tested; unveiled at  · regulator: Bureau Veritas · [`damen-ramlab-waampeller-stan-tug-1606/`](damen-ramlab-waampeller-stan-tug-1606/RECONSTRUCTION.md)
 
-Sources: [S1](https://www.metal-am.com/worlds-first-metal-additively-manufactured-ship-propeller-nears-completion/) Metal-AM: World's first metal additively manufactured ship propeller nears completion · [S2](https://3dprint.com/195791/3d-printed-waampeller-verified/) 3D printed WAAMpeller verified · [S3](https://3dprintingindustry.com/news/damen-shipyards-group-develop-first-3d-printed-ship-propeller-ramlab-113433/) Damen Shipyards Group develop first 3D printed ship propeller with RAMLAB · [S4](https://www.maritime-executive.com/article/first-class-approved-3d-printed-ships-propeller-unveiled) First class-approved 3D printed ship's propeller unveiled · [S5](https://www.marin.nl/en/publications/the-wageningen-propeller-series) The Wageningen Propeller Series (G. Kuiper)
+Sources: [S1](https://www.metal-am.com/worlds-first-metal-additively-manufactured-ship-propeller-nears-completion/) Metal-AM: World's first metal additively manufactured ship propeller nears completion · [S2](https://3dprint.com/195791/3d-printed-waampeller-verified/) 3D printed WAAMpeller verified · [S3](https://3dprintingindustry.com/news/damen-shipyards-group-develop-first-3d-printed-ship-propeller-ramlab-113433/) Damen Shipyards Group develop first 3D printed ship propeller with RAMLAB · [S4](https://www.maritime-executive.com/article/first-class-approved-3d-printed-ships-propeller-unveiled) First class-approved 3D printed ship's propeller unveiled · [S5](https://search.worldcat.org/search?q=ti%3AThe+Wageningen+propeller+series+au%3AKuiper) The Wageningen Propeller Series (G. Kuiper)
 
 ### Oil scraper for propeller shaft-line bearings of a French Navy frigate, LPBF aluminum (AddUp FormUp 350)
 
@@ -60,7 +60,7 @@ Sources: [S1](https://www.equinor.com/energy/3d-printing) 3D printing and metal 
 
 **Grade C** · WAAM (wire-arc DED) blades deposited on a machined central b · 316L · 207 × 640 × 630 mm · FT-1: 0.053x on T3 · status: delivered to the client (2026); installation and class appro · regulator: none stated · [`jome-caracol-316l-waam-propeller-dubai/`](jome-caracol-316l-waam-propeller-dubai/RECONSTRUCTION.md)
 
-Sources: [S1](https://3dprintingindustry.com/news/jome-engineering-3d-prints-marine-propeller-from-a-scan-cutting-lead-time-by-about-60-255801/) JOME Engineering 3D prints marine propeller from a scan, cutting lead time by about 60% · [S2](https://www.marin.nl/en/publications/the-wageningen-propeller-series) The Wageningen Propeller Series (G. Kuiper)
+Sources: [S1](https://3dprintingindustry.com/news/jome-engineering-3d-prints-marine-propeller-from-a-scan-cutting-lead-time-by-about-60-255801/) JOME Engineering 3D prints marine propeller from a scan, cutting lead time by about 60% · [S2](https://search.worldcat.org/search?q=ti%3AThe+Wageningen+propeller+series+au%3AKuiper) The Wageningen Propeller Series (G. Kuiper)
 
 ### Five-blade propeller with WAAM-printed blades, French Navy minehunter Andromede (M643), Naval Group and Centrale Nantes
 
@@ -68,7 +68,7 @@ Sources: [S1](https://3dprintingindustry.com/news/jome-engineering-3d-prints-mar
 
 **Grade C** · WAAM (wire-arc DED), described as 'the deposition process of · NAB (C95800) · 750 × 2563 × 2576 mm · FT-1: 0.015x on T3 · status: In operational service aboard Andromede since January 2021 [ · regulator: Bureau Veritas; French DGA and SSF authorization · [`naval-group-andromede-m643-waam-propeller/`](naval-group-andromede-m643-waam-propeller/RECONSTRUCTION.md)
 
-Sources: [S1](https://naval-group.com/en/presse/naval-group-equips-french-navy-ship-3d-printed-propeller) Naval Group equips a French Navy ship with a 3D printed propeller · [S2](https://www.navalnews.com/naval-news/2021/01/naval-group-equips-a-french-navy-ship-with-a-3d-printed-propeller/) Naval Group Equips a French Navy Ship With a 3D Printed Propeller · [S3](https://www.defensenews.com/global/europe/2021/01/13/naval-group-prints-first-propeller-for-powering-french-warship/) Naval Group prints first propeller for powering French warship · [S4](https://www.maritime-executive.com/article/largest-metal-3d-printed-propeller-certified-by-bureau-veritas) Largest metal 3D printed propeller certified by Bureau Veritas · [S5](https://www.marin.nl/en/publications/the-wageningen-propeller-series) The Wageningen Propeller Series (G. Kuiper)
+Sources: [S1](https://naval-group.com/en/presse/naval-group-equips-french-navy-ship-3d-printed-propeller) Naval Group equips a French Navy ship with a 3D printed propeller · [S2](https://www.navalnews.com/naval-news/2021/01/naval-group-equips-a-french-navy-ship-with-a-3d-printed-propeller/) Naval Group Equips a French Navy Ship With a 3D Printed Propeller · [S3](https://www.defensenews.com/global/europe/2021/01/13/naval-group-prints-first-propeller-for-powering-french-warship/) Naval Group prints first propeller for powering French warship · [S4](https://www.maritime-executive.com/article/largest-metal-3d-printed-propeller-certified-by-bureau-veritas) Largest metal 3D printed propeller certified by Bureau Veritas · [S5](https://search.worldcat.org/search?q=ti%3AThe+Wageningen+propeller+series+au%3AKuiper) The Wageningen Propeller Series (G. Kuiper)
 
 ### Servogear differential-pressure tool for the propulsion system (Wilhelmsen printed spare)
 
@@ -92,7 +92,7 @@ Sources: [S1](https://www.sintef.no/contentassets/2b8ec8146d3c4de2a6b0ad8143aa64
 
 **Grade D** · WAAM (wire-arc DED) [S1][S2] · NAB (C95800) · 208 × 683 × 505 mm · FT-1: 0.053x on T3 · status: installed and in service, 2024 [S1][S2] · regulator: DNV · [`pelagus-khi-epic-salina-waam-nab-blade/`](pelagus-khi-epic-salina-waam-nab-blade/RECONSTRUCTION.md)
 
-Sources: [S1](https://www.tctmagazine.com/kawasaki-heavy-industries-installs-3d-printed-propeller-blade-pelagus-3d/) Kawasaki Heavy Industries installs 3D printed propeller blade from Pelagus 3D · [S2](https://www.tovima.com/finance/additive-manufacturing-for-the-maritime-industry/) Additive Manufacturing for the Maritime Industry · [S3](https://www.marin.nl/en/publications/the-wageningen-propeller-series) The Wageningen Propeller Series (G. Kuiper)
+Sources: [S1](https://www.tctmagazine.com/kawasaki-heavy-industries-installs-3d-printed-propeller-blade-pelagus-3d/) Kawasaki Heavy Industries installs 3D printed propeller blade from Pelagus 3D · [S2](https://www.tovima.com/finance/additive-manufacturing-for-the-maritime-industry/) Additive Manufacturing for the Maritime Industry · [S3](https://search.worldcat.org/search?q=ti%3AThe+Wageningen+propeller+series+au%3AKuiper) The Wageningen Propeller Series (G. Kuiper)
 
 ### Boiler combustion monitoring system wallbox (Wasp class and USS Blue Ridge): Inconel, wider cooling-air gap (typical wallbox, size est.)
 
@@ -116,7 +116,7 @@ Sources: [S1](https://www1.ru/news/2024/03/26/inzenery-zvezdocki-nacali-pecatat-
 
 **Grade D** · WAAM (wire-arc DED), large-format robotic system [S1][S2] · NAB (C95800) · 307 × 1190 × 1190 mm · FT-1: 0.036x on T3 · status: class-certified by LR and ABS, reported October 2026 [S1]; 2 · regulator: Lloyd's Register; ABS · [`mencast-waam-bronze-propeller-lr-abs/`](mencast-waam-bronze-propeller-lr-abs/RECONSTRUCTION.md)
 
-Sources: [S1](https://3dprintingindustry.com/news/mencast-marines-waam-propeller-earns-dual-class-certification-255241/) Mencast Marine's WAAM propeller earns dual class certification · [S2](https://ww2.eagle.org/en/newsdetail.500d3be2.html) ABS Sets Sight on Ambitious Project to Class 3D-Printed Propeller · [S3](https://www.marin.nl/en/publications/the-wageningen-propeller-series) The Wageningen Propeller Series (G. Kuiper)
+Sources: [S1](https://3dprintingindustry.com/news/mencast-marines-waam-propeller-earns-dual-class-certification-255241/) Mencast Marine's WAAM propeller earns dual class certification · [S2](https://ww2.eagle.org/en/newsdetail.500d3be2.html) ABS Sets Sight on Ambitious Project to Class 3D-Printed Propeller · [S3](https://search.worldcat.org/search?q=ti%3AThe+Wageningen+propeller+series+au%3AKuiper) The Wageningen Propeller Series (G. Kuiper)
 
 ### Printed fuel injection nozzle for a large marine engine (DTU with MAN Energy Solutions)
 
@@ -236,7 +236,7 @@ Sources: [S1](https://www.asiae.co.kr/en/article/2021081809525561798) KITECH and
 
 **Grade D** · WAAM (wire-arc DED) [S1] · 316L · 495 × 1965 × 1965 mm · FT-1: 0.022x on T3 · status: prototype with DNV verification statement [S1] · regulator: DNV · [`sy-metal-2m-waam-ship-propeller/`](sy-metal-2m-waam-ship-propeller/RECONSTRUCTION.md)
 
-Sources: [S1](https://www.dnv.com/expert-story/maritime-impact/Additive-Manufacturing-enters-the-maritime-mainstream/) Additive Manufacturing enters the maritime mainstream · [S2](https://www.marin.nl/en/publications/the-wageningen-propeller-series) The Wageningen Propeller Series (G. Kuiper)
+Sources: [S1](https://www.dnv.com/expert-story/maritime-impact/Additive-Manufacturing-enters-the-maritime-mainstream/) Additive Manufacturing enters the maritime mainstream · [S2](https://search.worldcat.org/search?q=ti%3AThe+Wageningen+propeller+series+au%3AKuiper) The Wageningen Propeller Series (G. Kuiper)
 
 ### Low-noise underwater-vehicle propeller in CuNi30 with a porous honeycomb interior (VELO3D, LPBF)
 
@@ -454,7 +454,7 @@ Sources: [S1](https://pressreleases.eagle.org/news/abs-approves-3d-printed-spare
 
 **Grade D** · LPBF [S1] · IN718 · 200 × 200 × 47 mm · FT-1: 0.23x on T3 · status: Tested in a laboratory engine, in an early testing phase (Ju · regulator: none stated · [`slm-wartsila-in718-lattice-engine-pump-impeller/`](slm-wartsila-in718-lattice-engine-pump-impeller/RECONSTRUCTION.md)
 
-Sources: [S1](https://www.sme.org/technologies/articles/2023/june/creating-cutting-edge-am-impellers-for-the-marine-industry/) Creating cutting-edge AM impellers for the marine industry · [S2](https://slm-solutions.com/en/products/machines/slmr280-production-series/) SLM 280 Production Series (build envelope 280 x 280 x 365 mm)
+Sources: [S1](https://www.sme.org/technologies/articles/2023/june/creating-cutting-edge-am-impellers-for-the-marine-industry/) Creating cutting-edge AM impellers for the marine industry · [S2](https://web.archive.org/web/20200806182545/https://www.slm-solutions.com/en/products/machines/slmr280-production-series/) SLM 280 Production Series (build envelope 280 x 280 x 365 mm)
 
 ### Stainless-steel impeller by wire-arc DED for the Royal Netherlands Navy (RAMLAB)
 
@@ -913,7 +913,7 @@ Sources: [S1](https://equinor.com/news/archive/20200828-drone-transport-troll) E
 
 **Grade B** · WAAM [S1]; machined to the finished flange (est.) · HSLA steel · 654 × 654 × 244 mm · FT-1: 0.055x on D40 · status: Qualification article, printed and destructively tested (pap · regulator: DNV (DNVGL-ST-B203, AMC 3) · [`saipem-vallourec-waam-11in-api6a-subsea-flange/`](saipem-vallourec-waam-11in-api6a-subsea-flange/RECONSTRUCTION.md)
 
-Sources: [S1](https://doi.org/10.4043/32364-MS) Wire Arc Additive Manufacturing for Subsea Components - The First of a Kind 3D Printed Sub · [S2](https://www.api.org/products-and-services/standards) API Specification 6A, Type 6BX flanges for 10,000 psi rated working pressure, 11 in row · [S3](https://www.ikm.no/getfile.php/13189030-1609850229/Import/new-equipment-catalog/WFlange%20API/472838.pdf) API flange datasheets, Type 6BX 69.0 MPa (10,000 psi), 1-13/16 to 9 in
+Sources: [S1](https://doi.org/10.4043/32364-MS) Wire Arc Additive Manufacturing for Subsea Components - The First of a Kind 3D Printed Sub · [S2](https://www.api.org/products-and-services/standards) API Specification 6A, Type 6BX flanges for 10,000 psi rated working pressure, 11 in row · [S3](https://www.ikm.no/getfile.php/13189030-1609850229/Import/new-equipment-catalog/WFlange%20API/472838.pdf) API flange datasheets, Type 6BX 69.0 MPa (10,000 psi), 1-13/16 to 9 in · [S4](https://cdn.shopify.com/s/files/1/0881/7528/files/TME_BX.pdf) Technical data sheet: Style BX ring type joint gasket (TME BX)
 
 ### Printed titanium tail section of Riptide's deep-rated 7.5 in micro-UUV (DARPA Phase II SBIR, 1,500 m design depth)
 

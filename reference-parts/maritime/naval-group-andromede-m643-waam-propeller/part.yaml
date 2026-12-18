@@ -2,7 +2,7 @@ slug: naval-group-andromede-m643-waam-propeller
 part: Five-blade propeller with WAAM-printed blades, French Navy minehunter Andromede (M643), Naval Group and Centrale
   Nantes
 catalog_id: naval-group-andromede-m643-waam-propeller
-generated_utc: '2026-12-18T09:27:51Z'
+generated_utc: '2026-12-18T13:04:51Z'
 fidelity:
   grade: C
   reason: span, blade count and blade mass stated (S1); hub, palm, maximum chord and skew scaled from Naval Group
@@ -46,7 +46,7 @@ sources:
     title: The Wageningen Propeller Series (G. Kuiper)
     org: MARIN
     date: '1992'
-    url: https://www.marin.nl/en/publications/the-wageningen-propeller-series
+    url: https://search.worldcat.org/search?q=ti%3AThe+Wageningen+propeller+series+au%3AKuiper
     license: copyrighted, cited only
     used_for: chord distribution and section conventions (shape of its class)
 dimensions:

@@ -24,7 +24,7 @@ S = [
            "https://www.tovima.com/finance/additive-manufacturing-for-the-maritime-industry/", "copyrighted, cited only",
            "thruster blade; DNV-ST-B203 AMC 2 with an EN 10204 3.2 certificate witnessed by DNV; in service as of 2025"),
     Source("S3", "The Wageningen Propeller Series (G. Kuiper)", "MARIN", "1992",
-           "https://www.marin.nl/en/publications/the-wageningen-propeller-series", "copyrighted, cited only",
+           "https://search.worldcat.org/search?q=ti%3AThe+Wageningen+propeller+series+au%3AKuiper", "copyrighted, cited only",
            "chord distribution and section conventions used for the blade (shape of its class)"),
 ]
 d = {

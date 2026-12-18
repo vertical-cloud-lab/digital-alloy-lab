@@ -1,7 +1,7 @@
 slug: sy-metal-2m-waam-ship-propeller
 part: Two-meter wire-arc printed ship propeller with a DNV verification statement (SY Metal, South Korea)
 catalog_id: sy-metal-2m-waam-ship-propeller
-generated_utc: '2026-12-18T09:24:59Z'
+generated_utc: '2026-12-18T13:04:02Z'
 fidelity:
   grade: D
   reason: the 2 m diameter is stated (S1) and the photo gives the blade count, hub-to-bore ratio and blade outline,
@@ -24,7 +24,7 @@ sources:
     title: The Wageningen Propeller Series (G. Kuiper)
     org: MARIN
     date: '1992'
-    url: https://www.marin.nl/en/publications/the-wageningen-propeller-series
+    url: https://search.worldcat.org/search?q=ti%3AThe+Wageningen+propeller+series+au%3AKuiper
     license: copyrighted, cited only
     used_for: chord distribution and section conventions (shape of its class)
 dimensions:

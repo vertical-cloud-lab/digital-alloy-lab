@@ -2,7 +2,7 @@ slug: pelagus-khi-epic-salina-waam-nab-blade
 part: Replacement bow-thruster propeller blade in NAB, wire-arc printed for the gas carrier Epic Salina (Pelagus
   3D, Kawasaki Heavy Industries)
 catalog_id: pelagus-khi-epic-salina-waam-nab-blade
-generated_utc: '2026-12-18T09:28:15Z'
+generated_utc: '2026-12-18T13:03:49Z'
 fidelity:
   grade: D
   reason: no dimension is published; outline, palm, bolt pockets, hub ratio and blade width are proportioned from
@@ -33,7 +33,7 @@ sources:
     title: The Wageningen Propeller Series (G. Kuiper)
     org: MARIN
     date: '1992'
-    url: https://www.marin.nl/en/publications/the-wageningen-propeller-series
+    url: https://search.worldcat.org/search?q=ti%3AThe+Wageningen+propeller+series+au%3AKuiper
     license: copyrighted, cited only
     used_for: chord distribution and section conventions used for the blade (shape of its class)
 dimensions:

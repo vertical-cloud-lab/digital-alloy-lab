@@ -1,7 +1,7 @@
 slug: slm-wartsila-in718-lattice-engine-pump-impeller
 part: Pump impeller with an internal lattice for a Wärtsilä marine engine, IN718 LPBF (SLM Solutions, SLM 280 PS)
 catalog_id: slm-wartsila-in718-lattice-engine-pump-impeller
-generated_utc: '2026-12-18T09:28:43Z'
+generated_utc: '2026-12-18T13:04:18Z'
 fidelity:
   grade: D
   reason: S1 gives the alloy, machine, lattice concept and engine test but no photo or dimension; the impeller is
@@ -25,7 +25,7 @@ sources:
     title: SLM 280 Production Series (build envelope 280 x 280 x 365 mm)
     org: SLM Solutions
     date: accessed 2026-12
-    url: https://slm-solutions.com/en/products/machines/slmr280-production-series/
+    url: https://web.archive.org/web/20200806182545/https://www.slm-solutions.com/en/products/machines/slmr280-production-series/
     license: copyrighted, cited only (as indexed by a web search)
     used_for: the 280 x 280 mm build area that bounds the impeller's diameter
 dimensions:

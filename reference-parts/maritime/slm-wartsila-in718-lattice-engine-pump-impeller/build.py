@@ -22,7 +22,7 @@ S = [
            "cylindrical axis and rotationally symmetric; tested more than 500 h in a real-scale laboratory engine at different "
            "loads, 120 °C and over 2,600 rpm, no wear or defects; early testing phase. No dimension or photo of the part"),
     Source("S2", "SLM 280 Production Series (build envelope 280 x 280 x 365 mm)", "SLM Solutions", "accessed 2026-12",
-           "https://slm-solutions.com/en/products/machines/slmr280-production-series/", "copyrighted, cited only (as indexed by a web search)",
+           "https://web.archive.org/web/20200806182545/https://www.slm-solutions.com/en/products/machines/slmr280-production-series/", "copyrighted, cited only (as indexed by a web search)",
            "the 280 x 280 mm build area that bounds the impeller's diameter"),
 ]
 d = {

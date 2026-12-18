@@ -16,7 +16,7 @@ Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its 
 | S2 | [Naval Group Equips a French Navy Ship With a 3D Printed Propeller](https://www.navalnews.com/naval-news/2021/01/naval-group-equips-a-french-navy-ship-with-a-3d-printed-propeller/) (Naval News, 2021-01) | copyrighted, cited only | photo 1: the assembled propeller lifted at Andromede's stern (span and hub scaled); photo 3: one machined blade with its circular palm on a fixture (palm and outline scaled); photo 4: the propeller on its shaft |
 | S3 | [Naval Group prints first propeller for powering French warship](https://www.defensenews.com/global/europe/2021/01/13/naval-group-prints-first-propeller-for-powering-french-warship/) (Defense News, 2021-01-13) | copyrighted, cited only | propeller about 1 t; Yaskawa robots |
 | S4 | [Largest metal 3D printed propeller certified by Bureau Veritas](https://www.maritime-executive.com/article/largest-metal-3d-printed-propeller-certified-by-bureau-veritas) (The Maritime Executive, 2021) | copyrighted, cited only | Bureau Veritas qualification plan, witnessed manufacture and tests |
-| S5 | [The Wageningen Propeller Series (G. Kuiper)](https://www.marin.nl/en/publications/the-wageningen-propeller-series) (MARIN, 1992) | copyrighted, cited only | chord distribution and section conventions (shape of its class) |
+| S5 | [The Wageningen Propeller Series (G. Kuiper)](https://search.worldcat.org/search?q=ti%3AThe+Wageningen+propeller+series+au%3AKuiper) (MARIN, 1992) | copyrighted, cited only | chord distribution and section conventions (shape of its class) |
 
 No third-party image that is not public domain or openly licensed is committed; such sources are cited above by link and figure.
 

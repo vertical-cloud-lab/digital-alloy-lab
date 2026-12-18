@@ -13,7 +13,7 @@ Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its 
 | Id | Source | License | Used for |
 |---|---|---|---|
 | S1 | [JOME Engineering 3D prints marine propeller from a scan, cutting lead time by about 60%](https://3dprintingindustry.com/news/jome-engineering-3d-prints-marine-propeller-from-a-scan-cutting-lead-time-by-about-60-255801/) (3D Printing Industry, 2026-10-20) | copyrighted, cited only | specification table (Vipra AM XP, WAAM, SS316L, 26 kg, 685 mm, 20 h print, 100 h machining); Caracol photos of the finished propeller on the machining fixture (hub and blade outline) and of deposition (blade width, skew) |
-| S2 | [The Wageningen Propeller Series (G. Kuiper)](https://www.marin.nl/en/publications/the-wageningen-propeller-series) (MARIN, 1992) | copyrighted, cited only | chord distribution and section conventions (shape of its class) |
+| S2 | [The Wageningen Propeller Series (G. Kuiper)](https://search.worldcat.org/search?q=ti%3AThe+Wageningen+propeller+series+au%3AKuiper) (MARIN, 1992) | copyrighted, cited only | chord distribution and section conventions (shape of its class) |
 
 No third-party image that is not public domain or openly licensed is committed; such sources are cited above by link and figure.
 

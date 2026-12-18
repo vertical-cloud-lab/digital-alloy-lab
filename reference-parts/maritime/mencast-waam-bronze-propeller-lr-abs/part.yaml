@@ -1,7 +1,7 @@
 slug: mencast-waam-bronze-propeller-lr-abs
 part: Wire-arc printed bronze propeller certified by Lloyd's Register and ABS (Mencast Marine, A*STAR, NAMIC, SUTD)
 catalog_id: mencast-waam-bronze-propeller-lr-abs
-generated_utc: '2026-12-18T09:23:52Z'
+generated_utc: '2026-12-18T13:04:24Z'
 fidelity:
   grade: D
   reason: no diameter or blade count is published; the four-blade ducted Ka-type form follows S1's photo, and the
@@ -32,7 +32,7 @@ sources:
     title: The Wageningen Propeller Series (G. Kuiper)
     org: MARIN
     date: '1992'
-    url: https://www.marin.nl/en/publications/the-wageningen-propeller-series
+    url: https://search.worldcat.org/search?q=ti%3AThe+Wageningen+propeller+series+au%3AKuiper
     license: copyrighted, cited only
     used_for: section conventions behind the blade (shape of its class)
 dimensions:

@@ -21,7 +21,7 @@ S = [
            "https://ww2.eagle.org/en/newsdetail.500d3be2.html", "copyrighted, cited only",
            "the 2023 project: Mencast, SUTD's hybrid WAAM platform (H-WAAM), NAMIC; support-free prints to ABS propeller rules"),
     Source("S3", "The Wageningen Propeller Series (G. Kuiper)", "MARIN", "1992",
-           "https://www.marin.nl/en/publications/the-wageningen-propeller-series", "copyrighted, cited only",
+           "https://search.worldcat.org/search?q=ti%3AThe+Wageningen+propeller+series+au%3AKuiper", "copyrighted, cited only",
            "section conventions behind the blade (shape of its class)"),
 ]
 d = {

@@ -19,7 +19,7 @@ S = [
            "specification table (Vipra AM XP, WAAM, SS316L, 26 kg, 685 mm, 20 h print, 100 h machining); Caracol photos of "
            "the finished propeller on the machining fixture (hub and blade outline) and of deposition (blade width, skew)"),
     Source("S2", "The Wageningen Propeller Series (G. Kuiper)", "MARIN", "1992",
-           "https://www.marin.nl/en/publications/the-wageningen-propeller-series", "copyrighted, cited only",
+           "https://search.worldcat.org/search?q=ti%3AThe+Wageningen+propeller+series+au%3AKuiper", "copyrighted, cited only",
            "chord distribution and section conventions (shape of its class)"),
 ]
 d = {

@@ -13,7 +13,7 @@ Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its 
 | Id | Source | License | Used for |
 |---|---|---|---|
 | S1 | [Creating cutting-edge AM impellers for the marine industry](https://www.sme.org/technologies/articles/2023/june/creating-cutting-edge-am-impellers-for-the-marine-industry/) (SME (article by SLM Solutions), 2023-06-14) | copyrighted, cited only | Wärtsilä needed a robust pump impeller; IN718 on an SLM 280 PS; a lattice inside the impeller aligned with the cylindrical axis and rotationally symmetric; tested more than 500 h in a real-scale laboratory engine at different loads, 120 °C and over 2,600 rpm, no wear or defects; early testing phase. No dimension or photo of the part |
-| S2 | [SLM 280 Production Series (build envelope 280 x 280 x 365 mm)](https://slm-solutions.com/en/products/machines/slmr280-production-series/) (SLM Solutions, accessed 2026-12) | copyrighted, cited only (as indexed by a web search) | the 280 x 280 mm build area that bounds the impeller's diameter |
+| S2 | [SLM 280 Production Series (build envelope 280 x 280 x 365 mm)](https://web.archive.org/web/20200806182545/https://www.slm-solutions.com/en/products/machines/slmr280-production-series/) (SLM Solutions, accessed 2026-12) | copyrighted, cited only (as indexed by a web search) | the 280 x 280 mm build area that bounds the impeller's diameter |
 
 No third-party image that is not public domain or openly licensed is committed; such sources are cited above by link and figure.
 

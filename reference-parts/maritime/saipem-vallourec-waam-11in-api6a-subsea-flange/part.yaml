@@ -1,13 +1,13 @@
 slug: saipem-vallourec-waam-11in-api6a-subsea-flange
 part: WAAM subsea welding-neck flange, 11 in API 6A 10,000 psi (Saipem, printed by Vallourec)
 catalog_id: saipem-vallourec-waam-11in-api6a-subsea-flange
-generated_utc: '2026-12-18T09:25:07Z'
+generated_utc: '2026-12-18T13:02:15Z'
 fidelity:
   grade: B
   reason: S1 states the type (welding neck), size (11 in) and rating (API 6A, 10,000 psi), and API 6A's Type 6BX
     table fixes the flange, hub and bolting (S2, read from a reproduction of the table and cross-checked against
-    IKM's datasheets for the smaller sizes, S3). The neck's taper, the ring groove's size and the length of the
-    weld end are estimates.
+    IKM's datasheets for the smaller sizes, S3). The BX-158 ring groove is from a gasket maker's reproduction of
+    API 6A's groove table (S4). The neck's taper and the length of the weld end are estimates.
   scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
     dimension; D envelope or plausible shape
 process: WAAM (wire arc DED), then machined
@@ -38,6 +38,15 @@ sources:
     license: copyrighted, cited only
     used_for: 'the 9 in sheet: 550 mm OD, 16 holes of 42 mm, BX-157; the 1-13/16, 2-9/16, 3-1/16 and 7-1/16 in sheets
       give 185, 230, 270 and 480 mm and 8, 8, 8 and 12 holes, matching the same API table rows as S2''s 11 in values'
+  S4:
+    title: 'Technical data sheet: Style BX ring type joint gasket (TME BX)'
+    org: TME
+    date: not dated
+    url: https://cdn.shopify.com/s/files/1/0881/7528/files/TME_BX.pdf
+    license: copyrighted, cited only
+    used_for: 'a gasket maker''s reproduction of API 6A''s BX ring and groove table: BX-158 is the ring for 11 in
+      at 10,000 and 15,000 psi, and its groove is 14.064 in outside diameter (G), 1.149 in wide (N) and 0.56 in
+      deep (E), with 23 deg walls'
 dimensions:
   bore:
     value: 279.4
@@ -84,24 +93,28 @@ dimensions:
     unit: mm
     source: S2 row, read as the hub length behind the flange (est. interpretation of the column)
     uncertainty: +-15 %
-  groove_dm:
-    value: 345.0
+  groove_od:
+    value: 357.2256
     unit: mm
-    source: 'est.: mean diameter of the BX-158 ring groove (S2 names the ring; groove sizes not read)'
-    uncertainty: +-10 mm
+    source: 'S4: BX-158 groove outside diameter G (S2 names the ring)'
+    uncertainty: +0.004/-0 in
   groove_w:
-    value: 16.0
+    value: 29.1846
     unit: mm
-    source: 'est.: ring groove width'
-    uncertainty: +-4 mm
+    source: 'S4: BX-158 groove width N at the face'
+    uncertainty: +0.004/-0 in
   groove_h:
-    value: 13.0
+    value: 14.224
     unit: mm
-    source: 'est.: ring groove depth'
-    uncertainty: +-4 mm
+    source: 'S4: BX-158 groove depth E'
+    uncertainty: +0.02/-0 in
+  groove_angle:
+    value: 23.0
+    unit: deg
+    source: 'S4: angle of the groove walls (the drawing shows both walls at 23 deg)'
+    uncertainty: +-0.25
 plausible_features:
 - the hub drawn as a straight cone from the flange back to the neck diameter
-- the BX-158 groove's size
 - a flat face
 pins_down:
 - an 11 in API 6A 10,000 psi welding-neck flange in an ASTM A694 F65-equivalent grade, the largest part Vallourec
@@ -109,20 +122,21 @@ pins_down:
 - made, inspected and tested to DNVGL-ST-B203 for AMC 3; a pre-build piece first, then the full-scale flange, NDT
   and destructive tests in its critical areas (S1)
 - OD, thickness, hub, bolt circle, bolt count and hole size from API 6A (S2)
+- 'the BX-158 ring groove: 357.2 mm outside diameter, 29.2 mm wide and 14.2 mm deep, with 23 deg walls (S4)'
 still_guessed:
 - the hub taper and neck length
-- the ring groove's size
+- the groove's corner radii
 - the as-printed preform before machining
 model:
   bbox_mm:
   - 654.05
   - 654.05
   - 244.348
-  volume_mm3: 42101431.0
+  volume_mm3: 41987612.2
   valid_solid: true
-  mass_g_in_original_material: 330496.2
-  mass_g_in_AlSi10Mg: 112410.8
-  stl_triangles: 6532
+  mass_g_in_original_material: 329602.8
+  mass_g_in_AlSi10Mg: 112106.9
+  stl_triangles: 6510
 ft1:
   beds:
     T3 (112 x 51 mm, 11 mm tall):

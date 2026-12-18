@@ -14,7 +14,7 @@ Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its 
 |---|---|---|---|
 | S1 | [Mencast Marine's WAAM propeller earns dual class certification](https://3dprintingindustry.com/news/mencast-marines-waam-propeller-earns-dual-class-certification-255241/) (3D Printing Industry, 2026-10-01) | copyrighted, cited only | LR and ABS certification; WAAM halves production time; carbon footprint of 'a 200 kg propeller' cut by 36 %; photo (Mencast Marine / EDB Singapore) of a four-blade ducted propeller in its nozzle, captioned as the 2023 printed propeller; photo of the robotic WAAM cell |
 | S2 | [ABS Sets Sight on Ambitious Project to Class 3D-Printed Propeller](https://ww2.eagle.org/en/newsdetail.500d3be2.html) (ABS, 2023-10-24) | copyrighted, cited only | the 2023 project: Mencast, SUTD's hybrid WAAM platform (H-WAAM), NAMIC; support-free prints to ABS propeller rules |
-| S3 | [The Wageningen Propeller Series (G. Kuiper)](https://www.marin.nl/en/publications/the-wageningen-propeller-series) (MARIN, 1992) | copyrighted, cited only | section conventions behind the blade (shape of its class) |
+| S3 | [The Wageningen Propeller Series (G. Kuiper)](https://search.worldcat.org/search?q=ti%3AThe+Wageningen+propeller+series+au%3AKuiper) (MARIN, 1992) | copyrighted, cited only | section conventions behind the blade (shape of its class) |
 
 No third-party image that is not public domain or openly licensed is committed; such sources are cited above by link and figure.
 

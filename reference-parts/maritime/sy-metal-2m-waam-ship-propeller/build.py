@@ -18,7 +18,7 @@ S = [
            "DNV verification statement for 'a ship propeller with a two-metre diameter' made by WAAM at SY Metal; fatigue test not yet "
            "done; photo 'ship propeller produced by additive manufacturing': four as-printed blades on a machined hub with its bore"),
     Source("S2", "The Wageningen Propeller Series (G. Kuiper)", "MARIN", "1992",
-           "https://www.marin.nl/en/publications/the-wageningen-propeller-series", "copyrighted, cited only",
+           "https://search.worldcat.org/search?q=ti%3AThe+Wageningen+propeller+series+au%3AKuiper", "copyrighted, cited only",
            "chord distribution and section conventions (shape of its class)"),
 ]
 d = {
