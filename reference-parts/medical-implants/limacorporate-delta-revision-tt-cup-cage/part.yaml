@@ -1,0 +1,250 @@
+slug: limacorporate-delta-revision-tt-cup-cage
+part: LimaCorporate Delta Revision TT cup-cage, typical 54 mm with three cranial wings and a caudal hook (EBM, Trabecular
+  Titanium)
+catalog_id: limacorporate-delta-revision-tt-cup-cage
+generated_utc: '2026-12-17T22:45:58Z'
+fidelity:
+  grade: D
+  reason: the reviews describe the layout (shell, caudal hook, three cranial wings) but give no dimensions; the
+    54 mm cup and all flange sizes are a typical part of the class
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: EBM (S1, S2)
+material: Ti-6Al-4V
+sources:
+  S1:
+    title: 'Trabecular titanium cups in hip revision surgery: a systematic review'
+    org: Annals of Joint
+    date: 2023-10
+    url: https://doi.org/10.21037/aoj-23-28
+    license: copyrighted, cited only
+    used_for: 'review: Delta Revision TT has a caudal hook and three cranial wings; Trabecular Titanium family porosity
+      about 65 % and mean pore size about 640 um'
+  S2:
+    title: '3D printed acetabular cups for total hip arthroplasty: a review article'
+    org: Metals 9:729
+    date: 2019-06
+    url: https://doi.org/10.3390/met9070729
+    license: copyrighted, cited only
+    used_for: 'review: EBM Trabecular Titanium architecture of the Delta cups'
+  S3:
+    title: Clinical and radiological outcomes of acetabular revision surgery with trabecular titanium cups in Paprosky
+      type II and III bone defects
+    org: J Orthop Traumatol
+    date: 2021-03
+    url: https://doi.org/10.1186/s10195-021-00571-1
+    license: copyrighted, cited only
+    used_for: 'clinical series: Delta Revision TT used for Paprosky II-III defects (design described in words)'
+dimensions:
+  od:
+    value: 54.0
+    unit: mm
+    source: 'est.: typical revision cup size; no size table in S1-S3'
+    uncertainty: +-6
+  wall:
+    value: 4.0
+    unit: mm
+    source: 'est.: overall wall (dense plus Trabecular Titanium)'
+    uncertainty: +-1
+  n_holes:
+    value: 3
+    unit: count
+    source: 'est.: dome screw holes'
+    uncertainty: +-2
+  hole_d:
+    value: 6.9
+    unit: mm
+    source: 'est.: clearance for 6.5 mm cancellous screws'
+    uncertainty: +-0.5
+  hole_polar:
+    value: 30.0
+    unit: deg
+    source: 'est.: dome holes about 30 deg from the pole'
+    uncertainty: +-10
+  apex_hole_d:
+    value: 6.0
+    unit: mm
+    source: 'est.: apical hole for the impactor'
+    uncertainty: +-1.5
+  rim_band:
+    value: 4.5
+    unit: mm
+    source: 'est.: liner seat at the rim'
+    uncertainty: +-2
+  rim_taper:
+    value: 9.0
+    unit: deg
+    source: 'est.: liner taper half-angle'
+    uncertainty: +-3
+  flange_t:
+    value: 3.0
+    unit: mm
+    source: 'est.: wing and hook thickness'
+    uncertainty: +-1
+  wing_len:
+    value: 18.0
+    unit: mm
+    source: 'est.: wing length from the rim'
+    uncertainty: +-6
+  wing_span:
+    value: 22.0
+    unit: deg
+    source: 'est.: angular width of each wing at the rim (about 10 mm)'
+    uncertainty: +-6
+  wing_pitch:
+    value: 34.0
+    unit: deg
+    source: 'est.: azimuth step between the three cranial wings (S1: three wings)'
+    uncertainty: +-8
+  wing_flare:
+    value: 55.0
+    unit: deg
+    source: 'est.: wings turned out from the cup axis so they lie about 35 deg below the face plane, on the ilium'
+    uncertainty: +-15
+  wing_hole_d:
+    value: 6.9
+    unit: mm
+    source: 'est.: one screw hole per wing'
+    uncertainty: +-0.5
+  hook_len:
+    value: 16.0
+    unit: mm
+    source: 'est.: caudal hook length below the rim (S1: caudal hook)'
+    uncertainty: +-5
+  hook_span:
+    value: 20.0
+    unit: deg
+    source: 'est.: angular width of the hook'
+    uncertainty: +-6
+  hook_flare:
+    value: 10.0
+    unit: deg
+    source: 'est.: slight outward turn of the hook'
+    uncertainty: +-10
+plausible_features:
+- 54 mm shell and 4 mm wall
+- three wings, 18 mm long, each with one screw hole, flared onto the ilium
+- a 16 mm caudal hook with an inward lip
+- three dome holes and an apical hole
+- the Trabecular Titanium layer is drawn solid in the envelope; see the lattice section
+pins_down:
+- hemispherical porous shell with a caudal hook and three cranial wings (S1, S3)
+- EBM Trabecular Titanium (S1, S2)
+still_guessed:
+- all dimensions and the size range
+- wing and hook shape and angles
+- hole layout
+- alloy (Ti-6Al-4V or CP titanium are both reported; confirm in the IFU)
+- the lattice uses Trabecular Titanium family values from a review paper (S1), not product data
+model:
+  bbox_mm:
+  - 57.749
+  - 76.198
+  - 26.833
+  volume_mm3: 17513.9
+  valid_solid: true
+  mass_g_in_original_material: 77.6
+  mass_g_in_AlSi10Mg: 46.8
+  stl_triangles: 4696
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.4099
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 57.75
+      - 76.2
+      height_mm: 26.83
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.4586
+      up_axis: z
+      footprint_dia_mm: 78.07
+      height_mm: 26.83
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.2664
+      up_axis: z
+      footprint_dia_mm: 78.07
+      height_mm: 26.83
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.4586
+  fine_features:
+  - 'smallest wall 0.38 mm full size: near FT-1''s resolution (< 0.4 mm, est.)'
+  - 'smallest wall 0.174 mm at 0.459 scale: BELOW FT-1''s resolution (< 0.2 mm, est.)'
+  - 'smallest channel/hole 0.64 mm full size: near FT-1''s resolution (< 0.8 mm, est.)'
+  - 'smallest channel/hole 0.294 mm at 0.459 scale: BELOW FT-1''s resolution (< 0.4 mm, est.)'
+  verdict: does not fit full size; best is 0.459x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: limacorporate-delta-revision-tt-cup-cage.step
+  stl: limacorporate-delta-revision-tt-cup-cage.stl
+  render: render.png
+section_suggestion: the polar cap inside a 35.7 mm circle, 14.9 mm tall, fits D40 at full size
+field:
+  field: medical-implants
+  regulator: CE (Europe); no US 510(k) found
+  site: hip
+  status: production; marketed in Europe [S1]
+lattice:
+  cell_type: hexagonal
+  why_this_cell: Lima's Trabecular Titanium is a regular cell structure built from hexagonal cells; a hexagonal
+    cell stands in for it, as for the Delta TT cup in this field
+  sourced:
+    pore_um:
+      value: 640
+      source: 'S1 review: mean pore size of the Trabecular Titanium family (about 640 um); not measured on this
+        product'
+    porosity_pct:
+      value: 65
+      source: 'S1 review: Trabecular Titanium family porosity (about 65 %); not measured on this product'
+  model:
+    cell_type: hexagonal
+    cell_mm:
+    - 1.0362
+    - 1.7947
+    - 1.0362
+    strut_dia_mm: 0.3814
+    how: cell size from the sourced pore size, strut diameter from the sourced porosity
+    computed:
+      porosity_pct: 65.6
+      pore_mean_local_thickness_um: 640.0
+      pore_max_sphere_um: 816.0
+      pore_mean_intercept_um: 656.0
+    matched_pore_metric: pore_mean_local_thickness
+    cell_solid_volume_fraction_pct: 33.8
+  files:
+    cell_step: null
+    cell_stl: lattice/cell.stl
+    coupon_stl: print/lattice-coupon.stl
+    render: lattice.png
+  coupon:
+    slug: limacorporate-delta-revision-tt-cup-cage
+    piece: lattice-coupon
+    scale: 1.0
+    tests: the hexagonal lattice at full scale (1.04 mm cell, 0.381 mm struts) on a 0.8 mm solid base
+    extent_mm:
+    - 8.0
+    - 8.0
+    - 4.0
+    volume_mm3: 94.9
+    watertight: true
+    ft1_verdict: fits full size on T3 (112 x 51 mm, 11 mm tall), D40 (39.8 mm, 15 mm tall), D25 (24.8 mm, 15 mm
+      tall)
+    ft1_best_bed: D40 (39.8 mm, 15 mm tall)
+    fits_full_size_on:
+    - T3 (112 x 51 mm, 11 mm tall)
+    - D40 (39.8 mm, 15 mm tall)
+    - D25 (24.8 mm, 15 mm tall)
+    fine_features:
+    - 'smallest wall 0.381 mm full size: near FT-1''s resolution (< 0.4 mm, est.)'
+    - 'smallest channel/hole 0.64 mm full size: near FT-1''s resolution (< 0.8 mm, est.)'
+    cut:
+      kind: lattice coupon
+      shape: cylinder
+      dia: 8.0
+      height: 4.0
+      base: 0.8

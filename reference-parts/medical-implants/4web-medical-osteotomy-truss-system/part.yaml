@@ -1,0 +1,127 @@
+slug: 4web-medical-osteotomy-truss-system
+part: 4WEB Medical osteotomy truss wedge (mid-size, open truss, AM Ti-6Al-4V ELI)
+catalog_id: 4web-medical-osteotomy-truss-system
+generated_utc: '2026-12-17T22:20:46Z'
+fidelity:
+  grade: D
+  reason: the sources give no dimensions; the envelope is a typical size for this kind of implant and the shape
+    a plausible one
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: LPBF (additive manufacturing; process not named)
+material: Ti-6Al-4V ELI
+sources:
+  S1:
+    title: 510(k) summary K172294 Osteotomy Truss System
+    org: FDA
+    date: '2018-02-22'
+    url: https://www.accessdata.fda.gov/cdrh_docs/pdf17/K172294.pdf
+    license: US-gov public record
+    used_for: '510(k) summary: three footprints, widths and thicknesses, Ti-6Al-4V ELI'
+  S2:
+    title: 4WEB Medical Unveils 3D-Printed Osteotomy Truss System
+    org: PR Newswire
+    date: '2016'
+    url: https://prnewswire.com/news-releases/4web-medical-unveils-3d-printed-osteotomy-truss-system-275739021.html
+    license: copyrighted, cited only
+    used_for: 3D printed
+  S3:
+    title: Osteotomy Truss System (Stryker)
+    org: Stryker
+    date: '2025'
+    url: https://www.stryker.com/us/en/foot-and-ankle/products/osteotomy-truss-system.html
+    license: copyrighted, cited only
+    used_for: size counts
+  S4:
+    title: openFDA 510(k) records K220463 and K240388
+    org: FDA
+    date: '2024-11-01'
+    url: https://api.fda.gov/device/510k.json?search=applicant:%224WEB%22+AND+device_name:%22osteotomy%22
+    license: US-gov public record
+    used_for: supporting
+dimensions:
+  L:
+    value: 20.0
+    unit: mm
+    source: 'est.: footprint length along the taper for an Evans-type wedge (S1 only says three footprints)'
+    uncertainty: +-4
+  W:
+    value: 18.0
+    unit: mm
+    source: 'est.: footprint width'
+    uncertainty: +-4
+  t_small:
+    value: 4.0
+    unit: mm
+    source: 'est.: thin edge thickness'
+    uncertainty: +-1.5
+  t_big:
+    value: 10.0
+    unit: mm
+    source: 'est.: thick edge thickness (about a 15 deg opening)'
+    uncertainty: +-3
+  strut:
+    value: 1.5
+    unit: mm
+    source: 'est.: truss strut diameter (4WEB struts are not published)'
+    uncertainty: +-0.5
+plausible_features:
+- 'open truss layout: edge rails, corner posts, X-bracing'
+- strut diameter
+- footprint and thickness
+pins_down:
+- Ti-6Al-4V ELI (ASTM F136), additively manufactured, open-truss wedge in three footprints (S1, S2)
+still_guessed:
+- all dimensions and the truss geometry
+model:
+  bbox_mm:
+  - 20.225
+  - 18.224
+  - 9.887
+  volume_mm3: 591.9
+  valid_solid: true
+  mass_g_in_original_material: 2.6
+  mass_g_in_AlSi10Mg: 1.6
+  stl_triangles: 9896
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 1.1126
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 20.22
+      - 18.22
+      height_mm: 9.89
+      fits_full_size: true
+    D40 (39.8 mm, 15 mm tall):
+      scale: 1.3502
+      up_axis: z
+      footprint_dia_mm: 26.51
+      height_mm: 9.89
+      fits_full_size: true
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.8231
+      up_axis: y
+      footprint_dia_mm: 21.2
+      height_mm: 18.22
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on:
+  - T3 (112 x 51 mm, 11 mm tall)
+  - D40 (39.8 mm, 15 mm tall)
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 1.0
+  fine_features:
+  - none flagged
+  verdict: fits full size on T3 (112 x 51 mm, 11 mm tall), D40 (39.8 mm, 15 mm tall)
+files:
+  step: 4web-medical-osteotomy-truss-system.step
+  stl: 4web-medical-osteotomy-truss-system.stl
+  render: render.png
+section_suggestion: The whole wedge, on its side.
+field:
+  field: medical-implants
+  regulator: FDA 510(k) K172294 (2018-02-22)
+  site: foot-ankle
+  status: production; FDA cleared 2018-02-22 [S1]

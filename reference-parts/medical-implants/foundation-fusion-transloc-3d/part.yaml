@@ -1,0 +1,109 @@
+slug: foundation-fusion-transloc-3d
+part: TransLoc 3D screw 9.5 mm x 45 mm; modeled 9.5 x 45 mm (3D-printed titanium alloy (grade not stated))
+catalog_id: foundation-fusion-transloc-3d
+generated_utc: '2026-12-18T00:05:13Z'
+fidelity:
+  grade: B
+  reason: the modeled size's envelope is stated in a public record (GUDID or the 510(k) summary); windows, teeth
+    and holes are plausible
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: Additive manufacturing (powder bed fusion type not stated)
+material: titanium alloy (grade not stated)
+sources:
+  S1:
+    title: '510(k) summary K211496: TransLoc 3D'
+    org: US FDA (applicant Foundation Fusion Solutions, LLC (Dba Cornerloc))
+    date: '2022-07-27'
+    url: https://www.accessdata.fda.gov/cdrh_docs/pdf21/K211496.pdf
+    license: US-gov public record
+    used_for: device description, material and manufacturing method, performance tests, predicates
+  S2:
+    title: '510(k) summary K232878: TransLoc 3D'
+    org: US FDA (applicant Foundation Fusion Solutions, LLC (Dba Cornerloc))
+    date: '2023-10-17'
+    url: https://www.accessdata.fda.gov/cdrh_docs/pdf23/K232878.pdf
+    license: US-gov public record
+    used_for: device description, material and manufacturing method, performance tests, predicates
+  S3:
+    title: openFDA 510(k) database records
+    org: US FDA (openFDA)
+    date: '2026-12-17'
+    url: https://api.fda.gov/device/510k.json?search=applicant:%22Foundation%20Fusion%20Solutions%22
+    license: US-gov public record
+    used_for: K-numbers, decision dates, product codes
+dimensions:
+  major_d:
+    value: 9.5
+    unit: mm
+    source: S3 GUDID 'TRANSLOC 3D SCREW, 9.5mm x 45mm' (stated; 8.5 and 9.5 mm listed)
+    uncertainty: exact
+  length:
+    value: 45
+    unit: mm
+    source: S3 (stated; 35-60 mm listed)
+    uncertainty: exact
+plausible_features:
+- ring teeth in place of a helical thread
+- tip taper
+- cannula
+- hex drive
+- cross fenestrations
+- the porous region is drawn solid in the envelope
+pins_down:
+- major_d 9.5 (S3 GUDID 'TRANSLOC 3D SCREW, 9.5mm x 45mm' (stated; 8.5 and 9.5 mm listed))
+- length 45 (S3 (stated; 35-60 mm listed))
+still_guessed:
+- thread pitch and depth
+- tip, drive and fenestrations
+- porous region
+model:
+  bbox_mm:
+  - 9.494
+  - 9.497
+  - 45.0
+  volume_mm3: 1605.8
+  valid_solid: true
+  mass_g_in_original_material: null
+  mass_g_in_AlSi10Mg: 4.3
+  stl_triangles: 11340
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 1.1586
+      up_axis: x
+      turn_deg: 35.0
+      footprint_mm:
+      - 31.08
+      - 40.47
+      height_mm: 9.49
+      fits_full_size: true
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.787
+      up_axis: y
+      footprint_dia_mm: 45.49
+      height_mm: 9.5
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.4572
+      up_axis: y
+      footprint_dia_mm: 45.49
+      height_mm: 9.5
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on:
+  - T3 (112 x 51 mm, 11 mm tall)
+  best_bed: T3 (112 x 51 mm, 11 mm tall)
+  best_scale: 1.0
+  fine_features:
+  - none flagged
+  verdict: fits full size on T3 (112 x 51 mm, 11 mm tall)
+files:
+  step: foundation-fusion-transloc-3d.step
+  stl: foundation-fusion-transloc-3d.stl
+  render: render.png
+field:
+  field: medical-implants
+  regulator: FDA 510(k) K211496 (2022-07); K232878 (2023-10)
+  site: sacroiliac
+  status: production; FDA cleared 2022-07 [S1], latest listed clearance 2023-10 [S2]

@@ -1,0 +1,128 @@
+slug: layerwise-xilloc-total-mandible-2012
+part: LayerWise / Xilloc custom total mandible, adult-size (representative envelope)
+catalog_id: layerwise-xilloc-total-mandible-2012
+generated_utc: '2026-12-17T22:58:01Z'
+fidelity:
+  grade: D
+  reason: only the mass and layer density are published (S1); the shape is a typical adult mandible, not this patient's
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: LPBF (laser melting of titanium powder, 33 layers per mm per press)
+material: Ti-6Al-4V
+sources:
+  S1:
+    title: Woman, 83, has world's first lower jaw replacement, in 3D
+    org: ABC News
+    date: '2012-02-07'
+    url: https://abcnews.go.com/blogs/health/2012/02/07/woman-83-has-worlds-first-lower-jaw-replacement-in-3d
+    license: copyrighted, cited only
+    used_for: case, mass 107 g, 33 layers per mm
+dimensions:
+  half_span:
+    value: 47.0
+    unit: mm
+    source: 'est.: half the bigonial width; adult mandibles are about 90-105 mm across the angles'
+    uncertainty: +-6
+  arch_depth:
+    value: 72.0
+    unit: mm
+    source: 'est.: chin to the line between the angles; adults about 65-80 mm'
+    uncertainty: +-8
+  wall:
+    value: 10.0
+    unit: mm
+    source: 'est.: body thickness (cheek to tongue side)'
+    uncertainty: +-3
+  body_h:
+    value: 28.0
+    unit: mm
+    source: 'est.: body height; adults about 25-33 mm at the chin'
+    uncertainty: +-5
+  ramus_w:
+    value: 30.0
+    unit: mm
+    source: 'est.: minimum front-to-back breadth of the ramus; adults about 28-35 mm'
+    uncertainty: +-5
+  ramus_h:
+    value: 30.0
+    unit: mm
+    source: 'est.: condyle top above the body; ramus height from the angle about 55-60 mm'
+    uncertainty: +-6
+  ramus_t:
+    value: 7.0
+    unit: mm
+    source: 'est.: ramus thickness'
+    uncertainty: +-2
+  cond_r:
+    value: 5.0
+    unit: mm
+    source: 'est.: condyle head radius front to back'
+    uncertainty: +-1.5
+  cond_len:
+    value: 16.0
+    unit: mm
+    source: 'est.: condyle head length side to side'
+    uncertainty: +-3
+plausible_features:
+- parabolic body arch of constant height
+- flat rami with a coronoid process, sigmoid notch and condylar neck
+- capsule-shaped condyles
+- no teeth sockets, nerve channels or ceramic coating
+- 'solid: the envelope would weigh about three times the stated 107 g in Ti-6Al-4V, so most of the real part must
+  be hollow or porous'
+pins_down:
+- mass 107 g, 33 layers per mm (S1)
+still_guessed:
+- every dimension
+- internal structure
+model:
+  bbox_mm:
+  - 118.977
+  - 98.0
+  - 61.0
+  volume_mm3: 74726.2
+  valid_solid: true
+  mass_g_in_original_material: 331.0
+  mass_g_in_AlSi10Mg: 199.5
+  stl_triangles: 5104
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.1803
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 118.98
+      - 98.0
+      height_mm: 61.0
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.2459
+      up_axis: z
+      footprint_dia_mm: 131.74
+      height_mm: 61.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.1579
+      up_axis: z
+      footprint_dia_mm: 131.74
+      height_mm: 61.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.2459
+  fine_features:
+  - 'smallest wall 0.246 mm at 0.246 scale: near FT-1''s resolution (< 0.4 mm, est.)'
+  - 'smallest channel/hole 0.246 mm at 0.246 scale: BELOW FT-1''s resolution (< 0.4 mm, est.)'
+  verdict: does not fit full size; best is 0.246x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: layerwise-xilloc-total-mandible-2012.step
+  stl: layerwise-xilloc-total-mandible-2012.stl
+  render: render.png
+section_suggestion: an 11 mm slab of the chin and front body fits T3 at full size
+field:
+  field: medical-implants
+  regulator: custom-made device (Belgium)
+  site: cmf
+  status: in service; operated 2011-06, publicized 2012-02 [S1]

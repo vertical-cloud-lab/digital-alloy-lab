@@ -1,0 +1,168 @@
+slug: centinel-spine-stalif-flx-actilif-flx
+part: Centinel Spine STALIF M FLX anterior lumbar integrated cage SMF331312-21, 33 x 21 mm, 13 mm, 12 deg (laser-sintered
+  Ti-6Al-4V)
+catalog_id: centinel-spine-stalif-flx-actilif-flx
+generated_utc: '2026-12-17T23:53:47Z'
+fidelity:
+  grade: B
+  reason: width, AP depth, height and lordosis are one GUDID record's stated size (S4); the outline, screw holes,
+    window and teeth are estimates
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: LPBF (laser sintered; S1)
+material: Ti-6Al-4V
+sources:
+  S1:
+    title: STALIF C FLX, M FLX, L FLX, Lateral-Oblique FLX, ACTILIF 510(k) summary
+    org: US FDA
+    date: '2018-05-08'
+    url: https://www.accessdata.fda.gov/cdrh_docs/pdf17/K173347.pdf
+    license: US-gov public record
+    used_for: the FLX family (C, M, L, Lateral-Oblique FLX and ACTILIF FLX), laser-sintered porous Ti-6Al-4V, integrated
+      fixation
+  S2:
+    title: Centinel Spine FLX platform passes 3,500 implantations
+    org: BioSpace / Centinel Spine press release
+    date: '2020'
+    url: https://www.biospace.com/centinel-spine-s-unique-3d-printed-porous-titanium-flx-platform-experiences-rapid-market-acceptance-through-over-3-500-implantations
+    license: copyrighted, cited only
+    used_for: over 3,500 implantations
+  S3:
+    title: openFDA 510(k) database record for K173347 (decision date, applicant, product code)
+    org: US FDA
+    date: 2026-12
+    url: https://api.fda.gov/device/510k.json?search=k_number:%22K173347%22
+    license: US-gov public record
+    used_for: decision date and applicant
+  S4:
+    title: 'GUDID record SMF331312-21: STALIF M FLX 33 x 13 x 12 Degrees, 21 AP'
+    org: US FDA (GUDID, via openFDA)
+    date: 2026-12
+    url: https://api.fda.gov/device/udi.json?search=version_or_model_number:%22SMF331312-21%22
+    license: US-gov public record
+    used_for: width, height, lordosis and AP depth of the modeled size
+dimensions:
+  L:
+    value: 33.0
+    unit: mm
+    source: S4 GUDID SMF331312-21 (stated 33 mm; the mediolateral width, the first number of every M FLX size)
+    uncertainty: exact
+  W:
+    value: 21.0
+    unit: mm
+    source: S4 GUDID SMF331312-21 (stated 21 AP)
+    uncertainty: exact
+  H:
+    value: 13.0
+    unit: mm
+    source: S4 GUDID SMF331312-21 (stated 13 mm); taken as the anterior (tall) height, est.
+    uncertainty: exact
+  lordosis:
+    value: 12.0
+    unit: deg
+    source: S4 GUDID SMF331312-21 (stated 12 degrees)
+    uncertainty: exact
+  window_l:
+    value: 15.0
+    unit: mm
+    source: 'est.: central graft window behind the screw-bearing anterior wall'
+    uncertainty: +-3
+  window_w:
+    value: 9.0
+    unit: mm
+    source: est.
+    uncertainty: +-2
+  window_y:
+    value: -1.5
+    unit: mm
+    source: 'est.: window center, behind the anterior wall that carries the screws'
+    uncertainty: +-1.5
+  screw_d:
+    value: 5.5
+    unit: mm
+    source: 'est.: bore for a lumbar integrated screw (screw sizes not read)'
+    uncertainty: +-0.8
+  screw_x:
+    value: 8.5
+    unit: mm
+    source: 'est.: the two caudal screws either side of the midline; the cranial one on it'
+    uncertainty: +-2
+  screw_tilt:
+    value: 40.0
+    unit: deg
+    source: 'est.: screw tilt from the horizontal, toward the endplates'
+    uncertainty: +-8
+  tooth_pitch:
+    value: 1.5
+    unit: mm
+    source: 'est.: endplate teeth'
+    uncertainty: +-0.4
+  tooth_depth:
+    value: 0.6
+    unit: mm
+    source: est.
+    uncertainty: +-0.2
+plausible_features:
+- D-shaped outline (flat posterior edge, convex anterior face)
+- three integrated screw holes through the anterior wall, two caudal and one cranial
+- central graft window
+- teeth
+pins_down:
+- 33 mm wide, 21 mm AP, 13 mm, 12 deg (S4, GUDID SMF331312-21)
+- laser-sintered porous Ti-6Al-4V with integrated fixation (S1)
+still_guessed:
+- outline
+- number, size and angle of the screw holes
+- whether 13 mm is the anterior height
+- window
+- the randomized porous lattice (drawn solid)
+model:
+  bbox_mm:
+  - 33.0
+  - 21.0
+  - 13.0
+  volume_mm3: 3764.4
+  valid_solid: true
+  mass_g_in_original_material: 16.7
+  mass_g_in_AlSi10Mg: 10.1
+  stl_triangles: 1970
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.8462
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 33.0
+      - 21.0
+      height_mm: 13.0
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 1.054
+      up_axis: z
+      footprint_dia_mm: 33.97
+      height_mm: 13.0
+      fits_full_size: true
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.6124
+      up_axis: z
+      footprint_dia_mm: 33.97
+      height_mm: 13.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on:
+  - D40 (39.8 mm, 15 mm tall)
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 1.0
+  fine_features:
+  - none flagged
+  verdict: fits full size on D40 (39.8 mm, 15 mm tall)
+files:
+  step: centinel-spine-stalif-flx-actilif-flx.step
+  stl: centinel-spine-stalif-flx-actilif-flx.stl
+  render: render.png
+field:
+  field: medical-implants
+  regulator: FDA 510(k) K173347 (2018-05-08)
+  site: spine
+  status: production; FDA cleared 2018-05 [S1]

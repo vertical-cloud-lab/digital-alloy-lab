@@ -1,0 +1,154 @@
+slug: stryker-reunion-rsa-am-glenoid-baseplate
+part: Stryker ReUnion RSA additively manufactured glenoid baseplate, 28 mm (Tritanium, K210861)
+catalog_id: stryker-reunion-rsa-am-glenoid-baseplate
+generated_utc: '2026-12-18T02:03:44Z'
+fidelity:
+  grade: C
+  reason: no dimension of the AM baseplate is published; its 28 mm diameter is taken from the earlier ReUnion baseplate's
+    GUDID record (S3), and thickness, post, screw holes and taper are estimates
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: Laser Rapid Manufacturing (laser powder bed fusion, Tritanium)
+material: titanium alloy (Tritanium; Ti-6Al-4V assumed)
+sources:
+  S1:
+    title: ReUnion RFX, RSA and TSA Systems 510(k) summary, additively manufactured RSA Baseplate (K210861)
+    org: US FDA
+    date: '2021-09-03'
+    url: https://www.accessdata.fda.gov/cdrh_docs/pdf21/K210861.pdf
+    license: US-gov public record
+    used_for: additively manufactured (LRM, Tritanium) solid and porous baseplate; locking center and peripheral
+      screws
+  S2:
+    title: FDA GUDID device record 5572-2802, REUNION Glenoid Baseplate (openFDA UDI API)
+    org: US FDA / NLM
+    date: 2026-12
+    url: https://api.fda.gov/device/udi.json?search=brand_name:%22ReUnion%22+AND+device_description:baseplate&limit=100
+    license: US-gov public record
+    used_for: the AM-era baseplate record 5572-2802 (no size)
+  S3:
+    title: FDA GUDID device record 5572-2800, REUNION BASEPLATE (openFDA UDI API)
+    org: US FDA / NLM
+    date: 2026-12
+    url: https://api.fda.gov/device/udi.json?search=brand_name:%22ReUnion%22+AND+device_description:baseplate&limit=100
+    license: US-gov public record
+    used_for: 28.0 mm diameter of the earlier baseplate 5572-2800
+dimensions:
+  plate_d:
+    value: 28.0
+    unit: mm
+    source: 'S3 GUDID 5572-2800 (stated for the earlier baseplate: Diameter 28.0 Millimeter); assumed kept by the
+      AM version'
+    uncertainty: +-2
+  plate_t:
+    value: 4.5
+    unit: mm
+    source: 'est.: baseplate thickness including the porous back face'
+    uncertainty: +-1.5
+  post_len:
+    value: 11.0
+    unit: mm
+    source: 'est.: hollow central post that guides the locking center screw'
+    uncertainty: +-4
+  post_d:
+    value: 10.0
+    unit: mm
+    source: est.
+    uncertainty: +-2
+  center_bore_d:
+    value: 6.8
+    unit: mm
+    source: 'est.: clearance for the locking center screw (S1 names it, not its size)'
+    uncertainty: +-1
+  taper_d:
+    value: 11.0
+    unit: mm
+    source: 'est.: mouth of the taper recess that takes the glenosphere'
+    uncertainty: +-1.5
+  taper_depth:
+    value: 2.5
+    unit: mm
+    source: est.
+    uncertainty: +-1
+  screw_n:
+    value: 4
+    unit: count
+    source: 'est.: four peripheral locking screw holes (S1 names the screws, not their count)'
+    uncertainty: +-1
+  hole_d:
+    value: 5.0
+    unit: mm
+    source: 'est.: clearance for the peripheral locking screws'
+    uncertainty: +-0.5
+  hole_pcd:
+    value: 19.5
+    unit: mm
+    source: 'est.: pitch circle of the peripheral holes'
+    uncertainty: +-2
+plausible_features:
+- 4.5 mm plate
+- a hollow 10 mm central post, 11 mm long, for the locking center screw
+- four 5.0 mm peripheral locking screw holes on a 19.5 mm circle
+- a taper recess for the glenosphere
+- the porous Tritanium back face is drawn solid
+pins_down:
+- additively manufactured, solid and porous Tritanium built together (S1)
+- locking center and peripheral screws (S1)
+- 28 mm diameter of the earlier ReUnion baseplate (S3)
+still_guessed:
+- whether the AM baseplate kept the 28 mm diameter
+- thickness
+- post size and length
+- screw hole count and pattern
+- taper
+- porous layer
+model:
+  bbox_mm:
+  - 27.983
+  - 27.991
+  - 15.5
+  volume_mm3: 2566.1
+  valid_solid: true
+  mass_g_in_original_material: null
+  mass_g_in_AlSi10Mg: 6.9
+  stl_triangles: 4366
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.7097
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 27.98
+      - 27.99
+      height_mm: 15.5
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.9677
+      up_axis: z
+      footprint_dia_mm: 28.0
+      height_mm: 15.5
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.7429
+      up_axis: z
+      footprint_dia_mm: 28.0
+      height_mm: 15.5
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.9677
+  fine_features:
+  - none flagged
+  verdict: does not fit full size; best is 0.968x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: stryker-reunion-rsa-am-glenoid-baseplate.step
+  stl: stryker-reunion-rsa-am-glenoid-baseplate.stl
+  render: render.png
+section_suggestion: the plate and the first 10.2 mm of the post, 14.8 mm tall, fit D40 at full size
+field:
+  field: medical-implants
+  regulator: FDA 510(k) K210861 (2021-09)
+  site: shoulder
+  status: production; GUDID record 5572-2802 published 2021-11-02, in commercial distribution [S2]

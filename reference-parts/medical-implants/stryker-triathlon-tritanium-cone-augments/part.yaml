@@ -1,0 +1,212 @@
+slug: stryker-triathlon-tritanium-cone-augments
+part: Stryker Triathlon Tritanium symmetric tibial cone, size C (estimated envelope)
+catalog_id: stryker-triathlon-tritanium-cone-augments
+generated_utc: '2026-12-17T23:56:49Z'
+fidelity:
+  grade: D
+  reason: the maker publishes no cone dimensions; only the porous layer is stated, so the envelope is a typical
+    class shape
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: AMagine laser powder bed fusion (Tritanium)
+material: CP Ti
+sources:
+  S1:
+    title: 510(k) summary K143393, Triathlon Tritanium Cone Augments
+    org: US FDA (510(k) summary)
+    date: '2015-01-13'
+    url: https://www.accessdata.fda.gov/cdrh_docs/pdf14/K143393.pdf
+    license: US-gov public record
+    used_for: CP Ti F1800 test
+  S2:
+    title: 510(k) summary K190991, Triathlon Tritanium Central Femoral Cone Augment and Femoral Distal Augment
+    org: US FDA (510(k) summary)
+    date: '2019-08-15'
+    url: https://www.accessdata.fda.gov/cdrh_docs/pdf19/K190991.pdf
+    license: US-gov public record
+    used_for: femoral cone clearance
+  S3:
+    title: Triathlon Tritanium Cone Augments design rationale brochure (TRITS-PG-6)
+    org: Stryker
+    date: '2019'
+    url: https://stryker.com/content/dam/stryker/joint-replacement/training-and-education/2023-jr-fellows-summit/resources/TRITS-PG-6_Rev-1_21969.pdf
+    license: copyrighted, cited only
+    used_for: pore 458 um, porous thickness 1.212 mm, porosity 64 %, family names
+  S4:
+    title: 'GUDID record 5549-A-130: Tritanium Tibial Symmetric Cone Augment, Alpha Code: C'
+    org: US FDA (GUDID, via openFDA)
+    date: 2026-12
+    url: https://api.fda.gov/device/udi.json?search=version_or_model_number:%225549-A-130%22
+    license: US-gov public record
+    used_for: the symmetric tibial cone comes in five sizes, A-E (5549-A-110 to -150); size C, the middle one, is
+      modeled; the record lists no dimensions
+dimensions:
+  top_ML:
+    value: 50.0
+    unit: mm
+    source: 'est.: a tibial cone sits inside the proximal tibia under a tray of about 64-80 x 42-52 mm, so a mid
+      size is about 40-60 mm side to side by 30-40 mm front to back at the top; the size C (the middle of five,
+      A-E; S4) cone is drawn 50 x 38 mm at the top, tapering to 34 x 26 mm at the bottom over 30 mm; no footprint
+      is published'
+    uncertainty: +-6
+  top_AP:
+    value: 38.0
+    unit: mm
+    source: 'est.: a tibial cone sits inside the proximal tibia under a tray of about 64-80 x 42-52 mm, so a mid
+      size is about 40-60 mm side to side by 30-40 mm front to back at the top; the size C (the middle of five,
+      A-E; S4) cone is drawn 50 x 38 mm at the top, tapering to 34 x 26 mm at the bottom over 30 mm; no footprint
+      is published'
+    uncertainty: +-5
+  bot_ML:
+    value: 34.0
+    unit: mm
+    source: 'est.: a tibial cone sits inside the proximal tibia under a tray of about 64-80 x 42-52 mm, so a mid
+      size is about 40-60 mm side to side by 30-40 mm front to back at the top; the size C (the middle of five,
+      A-E; S4) cone is drawn 50 x 38 mm at the top, tapering to 34 x 26 mm at the bottom over 30 mm; no footprint
+      is published'
+    uncertainty: +-6
+  bot_AP:
+    value: 26.0
+    unit: mm
+    source: 'est.: a tibial cone sits inside the proximal tibia under a tray of about 64-80 x 42-52 mm, so a mid
+      size is about 40-60 mm side to side by 30-40 mm front to back at the top; the size C (the middle of five,
+      A-E; S4) cone is drawn 50 x 38 mm at the top, tapering to 34 x 26 mm at the bottom over 30 mm; no footprint
+      is published'
+    uncertainty: +-5
+  height:
+    value: 30.0
+    unit: mm
+    source: 'est.: a tibial cone sits inside the proximal tibia under a tray of about 64-80 x 42-52 mm, so a mid
+      size is about 40-60 mm side to side by 30-40 mm front to back at the top; the size C (the middle of five,
+      A-E; S4) cone is drawn 50 x 38 mm at the top, tapering to 34 x 26 mm at the bottom over 30 mm; no footprint
+      is published'
+    uncertainty: +-6
+  wall:
+    value: 4.0
+    unit: mm
+    source: 'est.: a dense inner wall plus the 1.212 mm porous layer (S3); leaves room inside for the tray keel
+      and cement'
+    uncertainty: +-1.5
+plausible_features:
+- elliptical frustum about 50 x 38 mm at the top, inside a tibia under a 70 x 46 mm tray
+- 30 mm height
+- 4 mm wall
+- no lobes (the asymmetric version has them)
+pins_down:
+- porous layer 1.212 mm, pore 458 um, porosity 64 % (S3)
+- five symmetric tibial sizes, A-E (S4)
+still_guessed:
+- every envelope dimension (GUDID gives size letters only)
+- dense core thickness
+model:
+  bbox_mm:
+  - 49.997
+  - 37.999
+  - 30.0
+  volume_mm3: 12486.4
+  valid_solid: true
+  mass_g_in_original_material: 56.3
+  mass_g_in_AlSi10Mg: 33.3
+  stl_triangles: 668
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.3667
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 50.0
+      - 38.0
+      height_mm: 30.0
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.5
+      up_axis: z
+      footprint_dia_mm: 50.0
+      height_mm: 30.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.416
+      up_axis: z
+      footprint_dia_mm: 50.0
+      height_mm: 30.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.5
+  fine_features:
+  - 'smallest wall 0.2 mm at 0.5 scale: near FT-1''s resolution (< 0.4 mm, est.)'
+  - 'smallest channel/hole 0.4 mm full size: near FT-1''s resolution (< 0.8 mm, est.)'
+  - 'smallest channel/hole 0.2 mm at 0.5 scale: BELOW FT-1''s resolution (< 0.4 mm, est.)'
+  verdict: does not fit full size; best is 0.5x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: stryker-triathlon-tritanium-cone-augments.step
+  stl: stryker-triathlon-tritanium-cone-augments.stl
+  render: render.png
+section_suggestion: a 36 x 30 mm window of the wall fits D40 at full size
+field:
+  field: medical-implants
+  regulator: FDA 510(k) K143393 (2015-01-13); K190991 (2019-08-15)
+  site: knee
+  status: production; FDA cleared 2015-01 and 2019-08 [S1][S2]; launched 2015 [S3]
+lattice:
+  cell_type: voronoi
+  why_this_cell: Tritanium is a randomized (stochastic) structure; a periodic Voronoi foam stands in for it (S3)
+  sourced:
+    pore_um:
+      value: 458
+      source: S3 stated
+    porosity_pct:
+      value: 64
+      source: S3 stated
+    porous_layer_mm:
+      value: 1.212
+      source: S3 stated
+  model:
+    cell_type: voronoi
+    cell_mm:
+    - 1.9089
+    - 1.9089
+    - 1.9089
+    strut_dia_mm: 0.3296
+    how: cell size from the sourced pore size, strut diameter from the sourced porosity
+    computed:
+      porosity_pct: 64.0
+      pore_mean_local_thickness_um: 460.0
+      pore_max_sphere_um: 805.0
+      pore_mean_intercept_um: 774.0
+    matched_pore_metric: pore_mean_local_thickness
+    cell_solid_volume_fraction_pct: 35.8
+  files:
+    cell_step: null
+    cell_stl: lattice/cell.stl
+    coupon_stl: print/lattice-coupon.stl
+    render: lattice.png
+  coupon:
+    slug: stryker-triathlon-tritanium-cone-augments
+    piece: lattice-coupon
+    scale: 1.0
+    tests: the voronoi lattice at full scale (1.91 mm cell, 0.33 mm struts) on a 1.0 mm solid base
+    extent_mm:
+    - 8.0
+    - 8.0
+    - 2.2
+    volume_mm3: 71.8
+    watertight: true
+    ft1_verdict: fits full size on T3 (112 x 51 mm, 11 mm tall), D40 (39.8 mm, 15 mm tall), D25 (24.8 mm, 15 mm
+      tall)
+    ft1_best_bed: T3 (112 x 51 mm, 11 mm tall)
+    fits_full_size_on:
+    - T3 (112 x 51 mm, 11 mm tall)
+    - D40 (39.8 mm, 15 mm tall)
+    - D25 (24.8 mm, 15 mm tall)
+    fine_features:
+    - 'smallest wall 0.33 mm full size: near FT-1''s resolution (< 0.4 mm, est.)'
+    - 'smallest channel/hole 0.46 mm full size: near FT-1''s resolution (< 0.8 mm, est.)'
+    cut:
+      kind: lattice coupon
+      shape: cylinder
+      dia: 8.0
+      height: 2.2
+      base: 1.0

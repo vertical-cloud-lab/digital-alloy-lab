@@ -1,0 +1,130 @@
+slug: met-one-wrist-fracture-system
+part: Met One Wrist Fracture System distal radius plate (typical 57 mm volar T-plate, flat, AM Ti-6Al-4V ELI)
+catalog_id: met-one-wrist-fracture-system
+generated_utc: '2026-12-18T02:22:05Z'
+fidelity:
+  grade: D
+  reason: the sources give no plate dimensions; the envelope is a typical size for this kind of implant and the
+    shape a plausible one
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: additive manufacturing (ASTM F3001; process not named)
+material: Ti-6Al-4V ELI
+sources:
+  S1:
+    title: Wrist Fracture System 510(k) summary (K251732)
+    org: US FDA (applicant Met One Technologies, LLC)
+    date: '2026-02-12'
+    url: https://www.accessdata.fda.gov/cdrh_docs/pdf25/K251732.pdf
+    license: US-gov public record
+    used_for: '510(k) summary: plates offered additively manufactured in Ti-6Al-4V ELI (F3001) and CP Ti; screw
+      and K-wire diameters'
+dimensions:
+  L:
+    value: 57.0
+    unit: mm
+    source: 'est.: overall length of a typical volar distal radius plate (S1 gives various lengths, no values)'
+    uncertainty: +-15
+  W_head:
+    value: 24.0
+    unit: mm
+    source: 'est.: distal head width (S1 gives various widths, no values)'
+    uncertainty: +-4
+  L_head:
+    value: 17.0
+    unit: mm
+    source: 'est.: head length along the plate'
+    uncertainty: +-4
+  W_shaft:
+    value: 11.0
+    unit: mm
+    source: 'est.: shaft width'
+    uncertainty: +-2
+  t:
+    value: 2.2
+    unit: mm
+    source: 'est.: plate thickness'
+    uncertainty: +-0.5
+  screw_va:
+    value: 2.4
+    unit: mm
+    source: 'S1 (stated): 2.4 mm screws, 30 degree variable-angle locking'
+    uncertainty: '0'
+  screw_fixed:
+    value: 3.0
+    unit: mm
+    source: 'S1 (stated): 3.0 mm screws, fixed-angle locking'
+    uncertainty: '0'
+  kwire:
+    value: 1.1
+    unit: mm
+    source: 'S1 (stated): 1.1 mm K-wires'
+    uncertainty: '0'
+  hole_clear:
+    value: 0.4
+    unit: mm
+    source: 'est.: hole over the screw or K-wire diameter'
+    uncertainty: +-0.3
+plausible_features:
+- T-shaped plate with a wider distal head
+- two rows of variable-angle holes in the head, locking holes and a slot in the shaft
+- hole sizes from the stated screw and K-wire diameters
+pins_down:
+- plates offered additively manufactured in Ti-6Al-4V ELI to ASTM F3001 and in grade 1 CP Ti (S1)
+- 2.4 mm variable-angle and 3.0 mm fixed-angle locking screws, 1.1 mm K-wires (S1)
+still_guessed:
+- length, widths and thickness
+- hole count and layout
+- the volar bend and bone-side contour (drawn flat)
+- which sizes are sold printed
+model:
+  bbox_mm:
+  - 57.0
+  - 24.0
+  - 2.2
+  volume_mm3: 1708.7
+  valid_solid: true
+  mass_g_in_original_material: 7.6
+  mass_g_in_AlSi10Mg: 4.6
+  stl_triangles: 5614
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 1.8947
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 57.0
+      - 24.0
+      height_mm: 2.2
+      fits_full_size: true
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.625
+      up_axis: y
+      footprint_dia_mm: 57.04
+      height_mm: 24.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.3646
+      up_axis: y
+      footprint_dia_mm: 57.04
+      height_mm: 24.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on:
+  - T3 (112 x 51 mm, 11 mm tall)
+  best_bed: T3 (112 x 51 mm, 11 mm tall)
+  best_scale: 1.0
+  fine_features:
+  - none flagged
+  verdict: fits full size on T3 (112 x 51 mm, 11 mm tall)
+files:
+  step: met-one-wrist-fracture-system.step
+  stl: met-one-wrist-fracture-system.stl
+  render: render.png
+section_suggestion: The whole plate, flat.
+field:
+  field: medical-implants
+  regulator: FDA 510(k) K251732 (2026-02)
+  site: trauma
+  status: cleared 2026-02-12 [S1]

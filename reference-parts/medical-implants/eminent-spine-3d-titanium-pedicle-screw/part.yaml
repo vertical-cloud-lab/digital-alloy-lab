@@ -1,0 +1,140 @@
+slug: eminent-spine-3d-titanium-pedicle-screw
+part: Eminent Spine 3D Titanium pedicle screw, 6.5 x 45 mm (Ti-6Al-4V ELI per ASTM F3001)
+catalog_id: eminent-spine-3d-titanium-pedicle-screw
+generated_utc: '2026-12-18T01:53:30Z'
+fidelity:
+  grade: B
+  reason: the diameter and length are stated size options (S1); thread, head and cannula are estimates
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: powder bed fusion (screw to ASTM F3001)
+material: Ti-6Al-4V ELI (ASTM F3001)
+sources:
+  S1:
+    title: Eminent Spine 3D Titanium Pedicle Screw System 510(k) summary (K241663)
+    org: US FDA
+    date: '2025-04-28'
+    url: https://www.accessdata.fda.gov/cdrh_docs/pdf24/K241663.pdf
+    license: US-gov public record
+    used_for: materials and sizes
+  S2:
+    title: openFDA 510(k) database record for K241663 (decision date, applicant, product code)
+    org: US FDA
+    date: 2026-12
+    url: https://api.fda.gov/device/510k.json?search=k_number:%22K241663%22
+    license: US-gov public record
+    used_for: decision date and applicant
+dimensions:
+  d:
+    value: 6.5
+    unit: mm
+    source: S1 (stated sizes 6.0-8.0 mm; 6.5 chosen)
+    uncertainty: exact
+  L:
+    value: 45
+    unit: mm
+    source: S1 (stated 40-60 mm in 5 mm steps; 45 chosen)
+    uncertainty: exact
+  pitch:
+    value: 2.6
+    unit: mm
+    source: 'est.: thread pitch'
+    uncertainty: +-0.5
+  tip:
+    value: 5.0
+    unit: mm
+    source: 'est.: tapered tip length'
+    uncertainty: +-2
+  cannula:
+    value: 2.4
+    unit: mm
+    source: 'est.: guidewire cannula'
+    uncertainty: +-0.4
+  fen_n:
+    value: 0
+    unit: count
+    source: 'est.: cross fenestrations near the tip'
+    uncertainty: +-2
+  fen_d:
+    value: 1.8
+    unit: mm
+    source: est.
+    uncertainty: +-0.4
+  head_d:
+    value: 8.0
+    unit: mm
+    source: 'est.: spherical head that seats in the polyaxial tulip'
+    uncertainty: +-1
+  neck_d:
+    value: 4.5
+    unit: mm
+    source: est.
+    uncertainty: +-0.5
+  drive_af:
+    value: 3.5
+    unit: mm
+    source: 'est.: hex drive across flats'
+    uncertainty: +-0.5
+plausible_features:
+- ring teeth stand in for the helical thread
+- tapered tip
+- spherical head with a flat top and hex drive
+- cannula
+- the tulip, set screw and rod are machined and not modeled
+pins_down:
+- 6.5 mm diameter and 45 mm length are offered sizes; screws are cannulated and polyaxial (S1)
+- screw of Ti6Al4V ELI per ASTM F3001 (S1)
+still_guessed:
+- thread pitch and form
+- head size and drive
+- whether the thread is porous
+model:
+  bbox_mm:
+  - 7.998
+  - 7.991
+  - 52.3
+  volume_mm3: 1086.4
+  valid_solid: true
+  mass_g_in_original_material: null
+  mass_g_in_AlSi10Mg: 2.9
+  stl_triangles: 11808
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 1.3765
+      up_axis: y
+      turn_deg: 55.0
+      footprint_mm:
+      - 45.25
+      - 33.49
+      height_mm: 7.99
+      fits_full_size: true
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.682
+      up_axis: y
+      footprint_dia_mm: 52.49
+      height_mm: 7.99
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.3963
+      up_axis: y
+      footprint_dia_mm: 52.49
+      height_mm: 7.99
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on:
+  - T3 (112 x 51 mm, 11 mm tall)
+  best_bed: T3 (112 x 51 mm, 11 mm tall)
+  best_scale: 1.0
+  fine_features:
+  - none flagged
+  verdict: fits full size on T3 (112 x 51 mm, 11 mm tall)
+files:
+  step: eminent-spine-3d-titanium-pedicle-screw.step
+  stl: eminent-spine-3d-titanium-pedicle-screw.stl
+  render: render.png
+field:
+  field: medical-implants
+  regulator: FDA 510(k) K241663 (2025-04)
+  site: spine
+  status: cleared 2025-04 [S2]

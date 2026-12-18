@@ -1,0 +1,32 @@
+{
+ "slug": "stryker-tornier-perform-reversed-glenoid-adaptis",
+ "piece": "post",
+ "scale": 1.0,
+ "tests": "the 15 mm press-fit post alone at full size, lying on its side",
+ "extent_mm": [
+  8.0,
+  8.0,
+  15.0
+ ],
+ "volume_mm3": 659.1,
+ "watertight": true,
+ "ft1_verdict": "fits full size on T3 (112 x 51 mm, 11 mm tall), D40 (39.8 mm, 15 mm tall), D25 (24.8 mm, 15 mm tall)",
+ "ft1_best_bed": "D40 (39.8 mm, 15 mm tall)",
+ "fits_full_size_on": [
+  "T3 (112 x 51 mm, 11 mm tall)",
+  "D40 (39.8 mm, 15 mm tall)",
+  "D25 (24.8 mm, 15 mm tall)"
+ ],
+ "fine_features": [
+  "none flagged"
+ ],
+ "cut": {
+  "kind": "box",
+  "x0": -4.5,
+  "x1": 4.5,
+  "y0": -4.5,
+  "y1": 4.5,
+  "z0": -15.1,
+  "z1": -0.01
+ }
+}

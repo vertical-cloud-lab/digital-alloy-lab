@@ -1,0 +1,133 @@
+slug: additive-orthopaedics-hammertoe-correction-system
+part: Additive Orthopaedics hammertoe implant AOHT303318i, 3.0 x 3.2 x 18 mm (AM Ti-6Al-4V)
+catalog_id: additive-orthopaedics-hammertoe-correction-system
+generated_utc: '2026-12-17T23:55:52Z'
+fidelity:
+  grade: B
+  reason: length and section are one GUDID record's stated size (S2); the barbs, tips and section shape follow S1's
+    description at estimated sizes
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: additive manufacturing (process not named)
+material: Ti-6Al-4V
+sources:
+  S1:
+    title: 510(k) summary K160264, Additive Orthopaedics Hammertoe Correction System
+    org: US FDA (510(k) summary)
+    date: '2016-06-01'
+    url: https://www.accessdata.fda.gov/cdrh_docs/pdf16/K160264.pdf
+    license: US-gov public record
+    used_for: '510(k) summary: AM Ti-6Al-4V, one-piece implant with a non-circular barbed shaft, 0 and 10 deg, cannulated
+      and non-cannulated'
+  S2:
+    title: GUDID records for Additive Orthopaedics (openFDA UDI API)
+    org: US FDA / NLM GUDID
+    date: 2026-12
+    url: https://api.fda.gov/device/udi.json?search=company_name:"Additive+Orthopaedics"
+    license: US-gov public record
+    used_for: 'GUDID AOHT303318i ''Hammertoe Implant - 3.0x3.2x18mm, Non-Cannulated'': the modeled size'
+dimensions:
+  L:
+    value: 18.0
+    unit: mm
+    source: S2 GUDID AOHT303318i (stated 18 mm)
+    uncertainty: exact
+  Wy:
+    value: 3.0
+    unit: mm
+    source: S2 GUDID AOHT303318i (stated 3.0 mm), read as the section width
+    uncertainty: exact
+  Wz:
+    value: 3.2
+    unit: mm
+    source: S2 GUDID AOHT303318i (stated 3.2 mm), read as the section depth
+    uncertainty: exact
+  barb_h:
+    value: 0.4
+    unit: mm
+    source: 'est.: barb height (research hints)'
+    uncertainty: +-0.2
+  barb_pitch:
+    value: 1.5
+    unit: mm
+    source: 'est.: barb spacing'
+    uncertainty: +-0.5
+  tip_len:
+    value: 2.0
+    unit: mm
+    source: 'est.: tapered tip at each end'
+    uncertainty: +-1
+  tip_r:
+    value: 0.6
+    unit: mm
+    source: 'est.: half-width of the blunt tip'
+    uncertainty: +-0.3
+  corner_r:
+    value: 1.95
+    unit: mm
+    source: 'est.: the section''s corners are rounded by a 3.9 mm circle (non-circular section)'
+    uncertainty: +-0.2
+plausible_features:
+- barb height, spacing and direction
+- rounded-square section
+- tapered tips
+pins_down:
+- 3.0 x 3.2 x 18 mm, non-cannulated (S2)
+- one piece, non-circular barbed shaft, AM Ti-6Al-4V (S1)
+still_guessed:
+- barb geometry
+- whether 3.0 and 3.2 mm are the section's two sides or the two ends' sizes (the system's other implants are listed
+  as 3.0/3.9)
+model:
+  bbox_mm:
+  - 18.0
+  - 3.0
+  - 3.2
+  volume_mm3: 110.8
+  valid_solid: true
+  mass_g_in_original_material: 0.5
+  mass_g_in_AlSi10Mg: 0.3
+  stl_triangles: 812
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 3.6667
+      up_axis: y
+      turn_deg: 0.0
+      footprint_mm:
+      - 18.0
+      - 3.2
+      height_mm: 3.0
+      fits_full_size: true
+    D40 (39.8 mm, 15 mm tall):
+      scale: 1.9845
+      up_axis: y
+      footprint_dia_mm: 18.04
+      height_mm: 3.0
+      fits_full_size: true
+    D25 (24.8 mm, 15 mm tall):
+      scale: 1.153
+      up_axis: y
+      footprint_dia_mm: 18.04
+      height_mm: 3.0
+      fits_full_size: true
+  margin_mm: 2.0
+  fits_full_size_on:
+  - T3 (112 x 51 mm, 11 mm tall)
+  - D40 (39.8 mm, 15 mm tall)
+  - D25 (24.8 mm, 15 mm tall)
+  best_bed: T3 (112 x 51 mm, 11 mm tall)
+  best_scale: 1.0
+  fine_features:
+  - none flagged
+  verdict: fits full size on T3 (112 x 51 mm, 11 mm tall), D40 (39.8 mm, 15 mm tall), D25 (24.8 mm, 15 mm tall)
+files:
+  step: additive-orthopaedics-hammertoe-correction-system.step
+  stl: additive-orthopaedics-hammertoe-correction-system.stl
+  render: render.png
+section_suggestion: The whole implant, lying flat.
+field:
+  field: medical-implants
+  regulator: FDA 510(k) K160264 (2016-06-01)
+  site: foot-ankle
+  status: production; FDA cleared 2016-06 [S1]

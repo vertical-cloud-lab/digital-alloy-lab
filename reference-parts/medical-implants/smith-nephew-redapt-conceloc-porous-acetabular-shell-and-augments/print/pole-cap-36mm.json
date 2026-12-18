@@ -1,0 +1,28 @@
+{
+ "slug": "smith-nephew-redapt-conceloc-porous-acetabular-shell-and-augments",
+ "piece": "pole-cap-36mm",
+ "scale": 1.0,
+ "tests": "the polar cap at full size, inside a 35.7 mm circle and 14.9 mm tall: the dome's porous outer layer on the dense wall, the apical hole and the edges of the nearest screw holes",
+ "extent_mm": [
+  35.7,
+  35.7,
+  12.6
+ ],
+ "volume_mm3": 4270.4,
+ "watertight": true,
+ "ft1_verdict": "fits full size on D40 (39.8 mm, 15 mm tall)",
+ "ft1_best_bed": "D40 (39.8 mm, 15 mm tall)",
+ "fits_full_size_on": [
+  "D40 (39.8 mm, 15 mm tall)"
+ ],
+ "fine_features": [
+  "smallest wall 0.3 mm full size: near FT-1's resolution (< 0.4 mm, est.)",
+  "smallest channel/hole 0.43 mm full size: near FT-1's resolution (< 0.8 mm, est.)"
+ ],
+ "cut": {
+  "kind": "cyl",
+  "r": 17.85,
+  "z0": -28.34,
+  "z1": -12.94
+ }
+}

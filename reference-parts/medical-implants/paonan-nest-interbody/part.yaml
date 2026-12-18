@@ -1,0 +1,140 @@
+slug: paonan-nest-interbody
+part: 'NEST Interbody System: NEST Interbody System; modeled 28 x 9 mm, 9 mm tall, 12 deg (3D-printed Ti-6Al-4V
+  ELI)'
+catalog_id: paonan-nest-interbody
+generated_utc: '2026-12-18T00:09:26Z'
+fidelity:
+  grade: B
+  reason: the modeled size's envelope is stated in a public record (GUDID or the 510(k) summary); windows, teeth
+    and holes are plausible
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: Additive manufacturing (powder bed fusion type not stated)
+material: Ti-6Al-4V ELI
+sources:
+  S1:
+    title: '510(k) summary K180230: NEST Interbody System'
+    org: US FDA (applicant Paonan Biotech Co., Ltd.)
+    date: '2019-01-25'
+    url: https://www.accessdata.fda.gov/cdrh_docs/pdf18/K180230.pdf
+    license: US-gov public record
+    used_for: device description, material and manufacturing method, performance tests, predicates
+  S2:
+    title: '510(k) summary K220261: NEST-C Interbody System'
+    org: US FDA (applicant Paonan Biotech Co., Ltd.)
+    date: '2023-04-24'
+    url: https://www.accessdata.fda.gov/cdrh_docs/pdf22/K220261.pdf
+    license: US-gov public record
+    used_for: device description, material and manufacturing method, performance tests, predicates
+  S3:
+    title: openFDA 510(k) database records
+    org: US FDA (openFDA)
+    date: '2026-12-17'
+    url: https://api.fda.gov/device/510k.json?search=applicant:%22Paonan%20Biotech%20Co.%22
+    license: US-gov public record
+    used_for: K-numbers, decision dates, product codes
+  S4:
+    title: GUDID records (openFDA UDI API)
+    org: US FDA / NLM AccessGUDID
+    date: '2026-12-17'
+    url: https://api.fda.gov/device/udi.json?search=brand_name:%22NEST%22
+    license: US-gov public record
+    used_for: catalog sizes in device descriptions
+dimensions:
+  L:
+    value: 28
+    unit: mm
+    source: S4 GUDID device_sizes of 'NEST Interbody System | NEST Interbody System' (stated)
+    uncertainty: exact
+  W:
+    value: 9
+    unit: mm
+    source: S4 GUDID device_sizes of 'NEST Interbody System | NEST Interbody System' (stated)
+    uncertainty: exact
+  lordosis:
+    value: 12
+    unit: deg
+    source: S4 GUDID device_sizes of 'NEST Interbody System | NEST Interbody System' (stated)
+    uncertainty: exact
+  H:
+    value: 9
+    unit: mm
+    source: S4 GUDID device_sizes of 'NEST Interbody System | NEST Interbody System' (stated)
+    uncertainty: exact
+  tooth_pitch:
+    value: 1.5
+    unit: mm
+    source: 'est.: endplate teeth'
+    uncertainty: +-0.4
+  tooth_depth:
+    value: 0.5
+    unit: mm
+    source: est.
+    uncertainty: +-0.2
+plausible_features:
+- outline
+- graft window
+- endplate teeth
+- inserter hole (where the wall is tall enough)
+- the porous lattice is drawn solid in the envelope
+pins_down:
+- L 28 (S4 GUDID device_sizes of 'NEST Interbody System | NEST Interbody System' (stated))
+- W 9 (S4 GUDID device_sizes of 'NEST Interbody System | NEST Interbody System' (stated))
+- lordosis 12 (S4 GUDID device_sizes of 'NEST Interbody System | NEST Interbody System' (stated))
+- H 9 (S4 GUDID device_sizes of 'NEST Interbody System | NEST Interbody System' (stated))
+still_guessed:
+- window sizes and positions
+- tooth form
+- inserter thread
+- porous lattice
+model:
+  bbox_mm:
+  - 28.0
+  - 9.0
+  - 9.0
+  volume_mm3: 1012.5
+  valid_solid: true
+  mass_g_in_original_material: 4.5
+  mass_g_in_AlSi10Mg: 2.7
+  stl_triangles: 740
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 1.2222
+      up_axis: y
+      turn_deg: 0.0
+      footprint_mm:
+      - 28.0
+      - 9.0
+      height_mm: 9.0
+      fits_full_size: true
+    D40 (39.8 mm, 15 mm tall):
+      scale: 1.2427
+      up_axis: z
+      footprint_dia_mm: 28.81
+      height_mm: 9.0
+      fits_full_size: true
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.722
+      up_axis: z
+      footprint_dia_mm: 28.81
+      height_mm: 9.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on:
+  - T3 (112 x 51 mm, 11 mm tall)
+  - D40 (39.8 mm, 15 mm tall)
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 1.0
+  fine_features:
+  - none flagged
+  verdict: fits full size on T3 (112 x 51 mm, 11 mm tall), D40 (39.8 mm, 15 mm tall)
+files:
+  step: paonan-nest-interbody.step
+  stl: paonan-nest-interbody.stl
+  render: render.png
+field:
+  field: medical-implants
+  regulator: FDA 510(k) K180230 (2019-01); K220261 (2023-04)
+  site: spine
+  status: production; FDA cleared 2019-01 [S1], latest listed clearance 2023-04 [S2]

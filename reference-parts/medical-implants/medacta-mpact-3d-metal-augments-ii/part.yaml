@@ -1,0 +1,136 @@
+slug: medacta-mpact-3d-metal-augments-ii
+part: Medacta Mpact 3D Metal Augments II, Ø56 x 15 mm (EBM Ti6Al4V, K242232)
+catalog_id: medacta-mpact-3d-metal-augments-ii
+generated_utc: '2026-12-18T01:04:01Z'
+fidelity:
+  grade: B
+  reason: the diameter and thickness are a stated GUDID catalog size (S3); the arc span, height and holes are estimates
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: EBM
+material: Ti-6Al-4V
+sources:
+  S1:
+    title: 510(k) summary K242232, Mpact 3D Metal Augments II
+    org: US FDA (510(k) summary)
+    date: '2025-04-23'
+    url: https://www.accessdata.fda.gov/cdrh_docs/pdf24/K242232.pdf
+    license: US-gov public record
+    used_for: EBM additive manufacturing, Ti6Al4V per ASTM F2924, sizes Ø46-Ø80, cemented to the shell, double augment
+      technique
+  S2:
+    title: 510(k) summary K171966, Mpact 3D Metal Implants and Augments 3D Metal
+    org: US FDA (510(k) summary)
+    date: '2018-03-27'
+    url: https://www.accessdata.fda.gov/cdrh_docs/pdf17/K171966.pdf
+    license: US-gov public record
+    used_for: the first-generation augments are EBM porous defect fillers (the primary predicate)
+  S3:
+    title: GUDID records, Mpact 3D Metal Augments II (49 records)
+    org: US FDA (GUDID, via openFDA)
+    date: 2026-12
+    url: https://api.fda.gov/device/udi.json?search=brand_name:%22Mpact%203D%20Metal%20Augments%20II%22&limit=100
+    license: US-gov public record
+    used_for: GUDID 01.38.55615 'Augments II Ø56 15mm' (the modeled size)
+  S4:
+    title: openFDA 510(k) record K242232
+    org: US FDA (openFDA)
+    date: '2026-12-18'
+    url: https://api.fda.gov/device/510k.json?search=k_number:K242232
+    license: US-gov public record
+    used_for: decision date, applicant, product code
+dimensions:
+  shell_d:
+    value: 56.0
+    unit: mm
+    source: 'S3 GUDID ''Augments II Ø56 15mm'' (stated size: the shell OD the concave face fits)'
+    uncertainty: +-0.5
+  thickness:
+    value: 15.0
+    unit: mm
+    source: S3 GUDID 'Augments II Ø56 15mm' (stated; read as the radial thickness)
+    uncertainty: +-0.5
+  arc_span:
+    value: 110.0
+    unit: deg
+    source: 'est.: arc of a typical acetabular augment'
+    uncertainty: +-30
+  polar_min:
+    value: 25.0
+    unit: deg
+    source: 'est.: the augment stops short of the dome''s pole'
+    uncertainty: +-10
+  n_holes:
+    value: 3
+    unit: count
+    source: 'est.: screw holes through the thickness (count not stated)'
+    uncertainty: +-1
+  hole_d:
+    value: 7.0
+    unit: mm
+    source: 'est.: clearance for a 6.5 mm cancellous screw (Mpact screws are 6.5 mm)'
+    uncertainty: +-0.5
+plausible_features:
+- a thick hemispherical-shell segment spanning 110 deg, from the rim plane to 25 deg off the pole
+- three radial screw holes
+- 'drawn solid: the real augment is a porous net structure (S1, S2)'
+pins_down:
+- concave face fits a 56 mm shell (S3)
+- 15 mm thick (S3)
+- EBM Ti6Al4V per ASTM F2924 (S1, S2)
+still_guessed:
+- arc span and height of the augment
+- hole count and positions
+- the Double Augment Technique Screw's seat
+- which faces are porous and which solid
+- the lattice
+model:
+  bbox_mm:
+  - 36.213
+  - 70.447
+  - 38.971
+  volume_mm3: 31645.4
+  valid_solid: true
+  mass_g_in_original_material: 140.2
+  mass_g_in_AlSi10Mg: 84.5
+  stl_triangles: 1578
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.3038
+      up_axis: x
+      turn_deg: 0.0
+      footprint_mm:
+      - 70.45
+      - 38.97
+      height_mm: 36.21
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.4142
+      up_axis: x
+      footprint_dia_mm: 71.6
+      height_mm: 36.21
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.2953
+      up_axis: z
+      footprint_dia_mm: 70.45
+      height_mm: 38.97
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.4142
+  fine_features:
+  - none flagged
+  verdict: does not fit full size; best is 0.414x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: medacta-mpact-3d-metal-augments-ii.step
+  stl: medacta-mpact-3d-metal-augments-ii.stl
+  render: render.png
+section_suggestion: one end of the arc with a screw hole, cut to about 38 x 15 x 15 mm, fits D40 at full size
+field:
+  field: medical-implants
+  regulator: FDA 510(k) K242232 (2025-04-23)
+  site: hip
+  status: production; FDA cleared 2025-04 [S1]

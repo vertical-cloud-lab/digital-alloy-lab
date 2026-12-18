@@ -1,0 +1,24 @@
+{
+ "slug": "materialise-trumatch-cmf-titanium-3d-printed-implant",
+ "piece": "whole-part",
+ "scale": 1.0,
+ "tests": "the whole plate at full size",
+ "extent_mm": [
+  40.0,
+  30.0,
+  5.1
+ ],
+ "volume_mm3": 863.6,
+ "watertight": true,
+ "ft1_verdict": "fits full size on T3 (112 x 51 mm, 11 mm tall)",
+ "ft1_best_bed": "T3 (112 x 51 mm, 11 mm tall)",
+ "fits_full_size_on": [
+  "T3 (112 x 51 mm, 11 mm tall)"
+ ],
+ "fine_features": [
+  "none flagged"
+ ],
+ "cut": {
+  "kind": "whole"
+ }
+}

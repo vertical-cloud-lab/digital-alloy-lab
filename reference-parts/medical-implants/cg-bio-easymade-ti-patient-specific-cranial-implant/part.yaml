@@ -1,0 +1,128 @@
+slug: cg-bio-easymade-ti-patient-specific-cranial-implant
+part: EASYMADE TI-type cranial mesh, 80 x 60 x 0.8 mm, four screw flanges (representative)
+catalog_id: cg-bio-easymade-ti-patient-specific-cranial-implant
+generated_utc: '2026-12-18T02:08:37Z'
+fidelity:
+  grade: D
+  reason: the implant is patient specific and the summary gives no dimension (S1); a typical mesh-type cranial implant
+    is drawn
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: LPBF (laser powder bed fusion)
+material: Ti-6Al-4V ELI (grade 23)
+sources:
+  S1:
+    title: EASYMADE TI 510(k) summary (K252251)
+    org: US FDA
+    date: '2026-04-09'
+    url: https://www.accessdata.fda.gov/cdrh_docs/pdf25/K252251.pdf
+    license: US-gov public record
+    used_for: LPBF Ti-6Al-4V ELI, mesh or solid type, predefined screw holes, flange bending test
+dimensions:
+  length:
+    value: 80.0
+    unit: mm
+    source: 'est.: typical cranial mesh implant; S1 gives no size'
+    uncertainty: +-30
+  width:
+    value: 60.0
+    unit: mm
+    source: 'est.: typical'
+    uncertainty: +-20
+  thick:
+    value: 0.8
+    unit: mm
+    source: 'est.: typical printed Ti mesh; the primary predicate (Meticuly, K210099) is 0.4-0.9 mm'
+    uncertainty: +-0.3
+  R:
+    value: 85.0
+    unit: mm
+    source: 'est.: outer skull radius of curvature'
+    uncertainty: +-15
+  mesh_pitch:
+    value: 4.0
+    unit: mm
+    source: 'est.: perforation grid pitch; mesh pattern not published'
+    uncertainty: +-1.5
+  mesh_hole:
+    value: 2.0
+    unit: mm
+    source: 'est.: perforation diameter'
+    uncertainty: +-0.5
+  flange_len:
+    value: 8.0
+    unit: mm
+    source: 'est.: screw flange reach beyond the mesh edge'
+    uncertainty: +-3
+  flange_w:
+    value: 6.0
+    unit: mm
+    source: 'est.: screw flange width'
+    uncertainty: +-2
+  screw_hole:
+    value: 1.8
+    unit: mm
+    source: 'est.: hole for a cranial screw (tested with JEIL LeForte Neuro screws, S1)'
+    uncertainty: +-0.3
+plausible_features:
+- mesh type is one of the two stated configurations (S1)
+- elliptical outline on a skull-radius sphere
+- screw flanges (flange bending is among the tests, S1)
+pins_down:
+- LPBF Ti-6Al-4V ELI (grade 23), ASTM F136 and F3001; mesh or solid; predefined screw holes (S1)
+still_guessed:
+- outline and size
+- thickness
+- curvature
+- mesh pattern
+- flange shape and count
+model:
+  bbox_mm:
+  - 80.0
+  - 61.226
+  - 14.531
+  volume_mm3: 2905.0
+  valid_solid: true
+  mass_g_in_original_material: null
+  mass_g_in_AlSi10Mg: 7.8
+  stl_triangles: 65536
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.757
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 80.0
+      - 61.23
+      height_mm: 14.53
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.3883
+      up_axis: z
+      footprint_dia_mm: 92.19
+      height_mm: 14.53
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.245
+      up_axis: y
+      footprint_dia_mm: 80.01
+      height_mm: 61.23
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: T3 (112 x 51 mm, 11 mm tall)
+  best_scale: 0.757
+  fine_features:
+  - none flagged
+  verdict: does not fit full size; best is 0.757x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section)
+files:
+  step: cg-bio-easymade-ti-patient-specific-cranial-implant.step
+  stl: cg-bio-easymade-ti-patient-specific-cranial-implant.stl
+  render: render.png
+section_suggestion: the edge-flanges-11mm piece (79 x 26 x 10.8 mm, two flanges) fits T3 at full size
+field:
+  field: medical-implants
+  regulator: FDA 510(k) K252251 (2026-04)
+  site: cranial
+  status: cleared 2026-04 [S1]

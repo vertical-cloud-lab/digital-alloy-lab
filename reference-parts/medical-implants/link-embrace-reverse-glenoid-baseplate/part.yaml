@@ -1,0 +1,155 @@
+slug: link-embrace-reverse-glenoid-baseplate
+part: LINK Embrace reverse glenoid baseplate, 25 mm standard (3D-printed Ti6Al4V, K231445)
+catalog_id: link-embrace-reverse-glenoid-baseplate
+generated_utc: '2026-12-18T01:42:22Z'
+fidelity:
+  grade: C
+  reason: the 25 mm diameter is stated (S1); thickness, post, taper and screw holes are estimates
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: 3D printing (method not stated)
+material: Ti-6Al-4V
+sources:
+  S1:
+    title: LINK Embrace Shoulder System - Reverse Configuration 510(k) summary (K231445)
+    org: US FDA
+    date: '2023-11-16'
+    url: https://www.accessdata.fda.gov/cdrh_docs/pdf23/K231445.pdf
+    license: US-gov public record
+    used_for: 25 mm diameter; neutral, wedged and lateralized variants; 4.5 mm peripheral screws
+  S2:
+    title: FDA GUDID device record 645-081/25, LINK Embrace Shoulder System Line Extension glenoid baseplate (openFDA
+      UDI API)
+    org: US FDA / NLM
+    date: 2026-12
+    url: https://api.fda.gov/device/udi.json?search=version_or_model_number:%22645-081/25%22
+    license: US-gov public record
+    used_for: Ti6Al4V, 3D-printed, uncemented, standard reverse baseplate
+  S3:
+    title: openFDA 510(k) database record for K231445 (decision date, applicant, product code)
+    org: US FDA
+    date: 2026-12
+    url: https://api.fda.gov/device/510k.json?search=k_number:%22K231445%22
+    license: US-gov public record
+    used_for: decision date and applicant
+dimensions:
+  plate_d:
+    value: 25.0
+    unit: mm
+    source: 'S1 (stated: 25 mm reverse glenoid baseplates)'
+    uncertainty: exact
+  plate_t:
+    value: 5.0
+    unit: mm
+    source: 'est.: baseplate thickness'
+    uncertainty: +-1.5
+  post_len:
+    value: 12.0
+    unit: mm
+    source: 'est.: central press-fit post'
+    uncertainty: +-4
+  post_d:
+    value: 8.0
+    unit: mm
+    source: est.
+    uncertainty: +-1.5
+  nose_len:
+    value: 3.0
+    unit: mm
+    source: 'est.: blunt nose of the post'
+    uncertainty: +-1
+  bore_d:
+    value: 4.0
+    unit: mm
+    source: 'est.: central bore'
+    uncertainty: +-1
+  taper_d:
+    value: 9.6
+    unit: mm
+    source: 'est.: mouth of the taper recess that takes the glenosphere'
+    uncertainty: +-1
+  taper_depth:
+    value: 2.5
+    unit: mm
+    source: est.
+    uncertainty: +-1
+  screw_n:
+    value: 4
+    unit: count
+    source: 'est.: four peripheral holes for the 4.5 mm screws (S1 names the screws, not their count)'
+    uncertainty: +-1
+  hole_d:
+    value: 4.8
+    unit: mm
+    source: 'est.: clearance for S1''s 4.5 mm screws'
+    uncertainty: +-0.3
+  hole_pcd:
+    value: 17.0
+    unit: mm
+    source: 'est.: pitch circle'
+    uncertainty: +-1.5
+plausible_features:
+- 5 mm plate
+- a 12 mm central post with a blunt nose
+- four 4.8 mm peripheral holes on a 17 mm circle
+- a taper recess for the glenosphere
+- the bone face is drawn solid
+pins_down:
+- 25 mm diameter (S1)
+- Ti6Al4V, 3D-printed (S2)
+still_guessed:
+- thickness
+- post size and length
+- screw hole pattern
+- taper
+- porous face
+model:
+  bbox_mm:
+  - 24.984
+  - 24.992
+  - 16.4
+  volume_mm3: 2267.2
+  valid_solid: true
+  mass_g_in_original_material: 10.0
+  mass_g_in_AlSi10Mg: 6.1
+  stl_triangles: 4304
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.6707
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 24.98
+      - 24.99
+      height_mm: 16.4
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.9146
+      up_axis: z
+      footprint_dia_mm: 25.0
+      height_mm: 16.4
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.832
+      up_axis: z
+      footprint_dia_mm: 25.0
+      height_mm: 16.4
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.9146
+  fine_features:
+  - none flagged
+  verdict: does not fit full size; best is 0.915x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: link-embrace-reverse-glenoid-baseplate.step
+  stl: link-embrace-reverse-glenoid-baseplate.stl
+  render: render.png
+section_suggestion: the plate and the first 9.7 mm of the post, 14.8 mm tall, fit D40 at full size
+field:
+  field: medical-implants
+  regulator: FDA 510(k) K231445 (2023-11)
+  site: shoulder
+  status: production; GUDID records in commercial distribution [S2]

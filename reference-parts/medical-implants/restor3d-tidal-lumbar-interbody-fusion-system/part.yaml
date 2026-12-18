@@ -1,0 +1,171 @@
+slug: restor3d-tidal-lumbar-interbody-fusion-system
+part: restor3d TiDAL lumbar ALIF cage, medium footprint 28 x 35 mm, 12 mm, 12 deg (AM Ti-6Al-4V, GUDID 1113-M1212)
+catalog_id: restor3d-tidal-lumbar-interbody-fusion-system
+generated_utc: '2026-12-17T23:50:01Z'
+fidelity:
+  grade: B
+  reason: footprint, height and lordosis are one listed implant's stated size (GUDID 1113-M1212, S3); which way
+    round the footprint is and where the height is measured are inferred, and the outline, windows and teeth are
+    plausible
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: 'powder bed fusion (S1, S2: additive, ASTM F2924 material; laser or electron beam not named)'
+material: Ti-6Al-4V
+sources:
+  S1:
+    title: restor3d TiDAL Lumbar Interbody Fusion Device 510(k) summary
+    org: US FDA
+    date: '2022-06-17'
+    url: https://www.accessdata.fda.gov/cdrh_docs/pdf22/K220523.pdf
+    license: US-gov public record
+    used_for: lumbar interbody cage L2-S1, Ti-6Al-4V per ASTM F2924, additive; large central windows, endplate lattices
+      and teeth (text only)
+  S2:
+    title: restor3d TiDAL Lumbar Interbody Fusion System 510(k) summary
+    org: US FDA
+    date: '2024-01-22'
+    url: https://www.accessdata.fda.gov/cdrh_docs/pdf23/K234087.pdf
+    license: US-gov public record
+    used_for: the system's footprints by approach (PLIF, ALIF, TLIF, OLIF, LLIF), no sizes; endplate surface lattices
+      and teeth
+  S3:
+    title: 'GUDID record 1113-M1212: Lumbar ALIF Implant, Medium Footprint, 28x35, 12 mm Height, 12° (restor3d Lumbar
+      Implant, sterile; K220523)'
+    org: US FDA (GUDID, via openFDA)
+    date: 2026-12
+    url: https://api.fda.gov/device/udi.json?search=version_or_model_number:%221113-M1212%22
+    license: US-gov public record
+    used_for: the 28 x 35 mm footprint, 12 mm height and 12 deg lordosis of the modeled size; the series' other
+      records (26x32 and 30x38 footprints, 10-16 mm, 12-18 deg) for the height convention
+dimensions:
+  L:
+    value: 35.0
+    unit: mm
+    source: 'S3 GUDID 1113-M1212 (stated footprint 28x35; 35 taken as the medial-lateral width, est.: the larger
+      number, as ALIF cages are wider than deep)'
+    uncertainty: exact
+  W:
+    value: 28.0
+    unit: mm
+    source: S3 GUDID 1113-M1212 (stated footprint 28x35; 28 taken as the anterior-posterior depth)
+    uncertainty: exact
+  H:
+    value: 12.0
+    unit: mm
+    source: 'S3 GUDID 1113-M1212 (stated: 12 mm Height); taken as the height at mid-depth, est.: as an anterior
+      height, the series'' 10 mm, 15 deg size would be 2.5 mm tall at the back; as a posterior height, this size
+      would be 18 mm at the front'
+    uncertainty: exact
+  lordosis:
+    value: 12.0
+    unit: deg
+    source: 'S3 GUDID 1113-M1212 (stated: 12 deg)'
+    uncertainty: exact
+  window_l:
+    value: 9.5
+    unit: mm
+    source: 'est.: two large central graft windows (S1) side by side, each 9.5 mm across'
+    uncertainty: +-2
+  window_w:
+    value: 13.0
+    unit: mm
+    source: 'est.: window depth, leaving about 7.5 mm front and back walls'
+    uncertainty: +-2
+  window_x:
+    value: 5.75
+    unit: mm
+    source: 'est.: window centers either side of a 2 mm central strut'
+    uncertainty: +-1
+  window_r:
+    value: 2.5
+    unit: mm
+    source: 'est.: window corner radius'
+    uncertainty: +-1
+  tooth_pitch:
+    value: 1.6
+    unit: mm
+    source: 'est.: transverse endplate teeth (S1, S2 mention teeth)'
+    uncertainty: +-0.4
+  tooth_depth:
+    value: 0.6
+    unit: mm
+    source: est.
+    uncertainty: +-0.2
+  inserter_d:
+    value: 5.0
+    unit: mm
+    source: 'est.: threaded inserter hole in the anterior face'
+    uncertainty: +-1
+  inserter_depth:
+    value: 7.0
+    unit: mm
+    source: 'est.: blind hole in the 7.5 mm anterior wall, stopping short of the windows'
+    uncertainty: +-2
+plausible_features:
+- D-shaped ALIF outline
+- two graft windows
+- transverse teeth
+- anterior inserter hole
+- endplate lattices drawn solid
+pins_down:
+- 28 x 35 mm footprint, 12 mm height, 12 deg (S3, GUDID 1113-M1212)
+- large central windows, endplate lattices and teeth (S1, S2)
+- Ti-6Al-4V per ASTM F2924, additive (S1, S2)
+still_guessed:
+- 12 mm as the mid-depth height
+- which footprint number is the depth
+- outline shape
+- window layout
+- teeth
+- endplate lattice (cell, pore size, depth)
+- inserter interface
+model:
+  bbox_mm:
+  - 35.0
+  - 28.0
+  - 14.976
+  volume_mm3: 6086.9
+  valid_solid: true
+  mass_g_in_original_material: 27.0
+  mass_g_in_AlSi10Mg: 16.3
+  stl_triangles: 1658
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.7345
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 35.0
+      - 28.0
+      height_mm: 14.98
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.9194
+      up_axis: z
+      footprint_dia_mm: 38.94
+      height_mm: 14.98
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.5357
+      up_axis: y
+      footprint_dia_mm: 36.26
+      height_mm: 28.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.9194
+  fine_features:
+  - none flagged
+  verdict: does not fit full size; best is 0.919x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: restor3d-tidal-lumbar-interbody-fusion-system.step
+  stl: restor3d-tidal-lumbar-interbody-fusion-system.stl
+  render: render.png
+section_suggestion: A full-size slice of the lower 10.8 mm (posterior wall, windows and teeth) fits T3.
+field:
+  field: medical-implants
+  regulator: FDA 510(k) K220523 (2022-06), K234087 (2024-01)
+  site: spine
+  status: production; FDA cleared 2022-06 [S1]

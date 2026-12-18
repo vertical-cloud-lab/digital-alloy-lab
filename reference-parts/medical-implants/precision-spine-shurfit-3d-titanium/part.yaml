@@ -1,0 +1,145 @@
+slug: precision-spine-shurfit-3d-titanium
+part: Precision Spine ShurFit curved 3D Ti cage, 28 mm, 15 mm, 6 deg (AM Ti-6Al-4V ELI)
+catalog_id: precision-spine-shurfit-3d-titanium
+generated_utc: '2026-12-17T23:51:59Z'
+fidelity:
+  grade: B
+  reason: length, height, lordosis and the curved form are stated in GUDID record 72-CTB-2815 (S3); the width (not
+    in the record), curvature, windows and teeth are plausible
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: powder bed fusion (AM; type not stated)
+material: Ti-6Al-4V ELI
+sources:
+  S1:
+    title: ShurFit Lumbar Interbody 510(k) summary
+    org: US FDA
+    date: '2021-12-08'
+    url: https://www.accessdata.fda.gov/cdrh_docs/pdf21/K212075.pdf
+    license: US-gov public record
+    used_for: 510(k) summary
+  S2:
+    title: openFDA 510(k) database record for K212075 (decision date, applicant, product code)
+    org: US FDA
+    date: 2026-12
+    url: https://api.fda.gov/device/510k.json?search=k_number:%22K212075%22
+    license: US-gov public record
+    used_for: decision date and applicant
+  S3:
+    title: 'GUDID record 72-CTB-2815: 28 x 15mm 6 deg Curved 3D Ti Interbody (ShurFit Lumbar Interbody)'
+    org: US FDA (GUDID, via openFDA)
+    date: 2026-12
+    url: https://api.fda.gov/device/udi.json?search=version_or_model_number:%2272-CTB-2815%22
+    license: US-gov public record
+    used_for: length, height, lordosis and the curved 3D Ti form of the modeled size
+dimensions:
+  L:
+    value: 28.0
+    unit: mm
+    source: S3 GUDID 72-CTB-2815 (stated; overall length along the chord)
+    uncertainty: exact
+  W:
+    value: 10.0
+    unit: mm
+    source: 'est.: not in the record; typical curved TLIF cage width (9-11 mm)'
+    uncertainty: +-1
+  H:
+    value: 15.0
+    unit: mm
+    source: S3 GUDID 72-CTB-2815 (stated); taken as the anterior (convex-side, tallest) height (est.)
+    uncertainty: exact
+  lordosis:
+    value: 6.0
+    unit: deg
+    source: S3 GUDID 72-CTB-2815 (stated)
+    uncertainty: exact
+  radius_k:
+    value: 0.75
+    unit: mm
+    source: 'est.: arc radius of the cage midline as a fraction of the length (typical TLIF banana)'
+    uncertainty: +-0.2
+  win_l:
+    value: 7.0
+    unit: mm
+    source: 'est.: two graft windows either side of a central strut'
+    uncertainty: +-2
+  win_w:
+    value: 4.5
+    unit: mm
+    source: 'est.: about 45 % of the width'
+    uncertainty: +-1
+  tooth_pitch:
+    value: 1.5
+    unit: mm
+    source: 'est.: endplate teeth'
+    uncertainty: +-0.4
+  tooth_depth:
+    value: 0.6
+    unit: mm
+    source: est.
+    uncertainty: +-0.2
+plausible_features:
+- 10 mm width
+- banana curvature
+- two graft windows
+- teeth
+- porous body drawn solid in the envelope
+pins_down:
+- 28 mm long, 15 mm tall, 6 deg, curved 3D Ti (S3 GUDID 72-CTB-2815)
+- AM Ti-6Al-4V ELI (S1)
+still_guessed:
+- width
+- arc radius
+- windows
+- which side the stated height is measured on
+model:
+  bbox_mm:
+  - 27.967
+  - 12.01
+  - 14.999
+  volume_mm3: 2794.2
+  valid_solid: true
+  mass_g_in_original_material: 12.4
+  mass_g_in_AlSi10Mg: 7.5
+  stl_triangles: 1488
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.9159
+      up_axis: y
+      turn_deg: 0.0
+      footprint_mm:
+      - 27.97
+      - 15.0
+      height_mm: 12.01
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 1.1397
+      up_axis: y
+      footprint_dia_mm: 31.41
+      height_mm: 12.01
+      fits_full_size: true
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.7437
+      up_axis: z
+      footprint_dia_mm: 27.97
+      height_mm: 15.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on:
+  - D40 (39.8 mm, 15 mm tall)
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 1.0
+  fine_features:
+  - none flagged
+  verdict: fits full size on D40 (39.8 mm, 15 mm tall)
+files:
+  step: precision-spine-shurfit-3d-titanium.step
+  stl: precision-spine-shurfit-3d-titanium.stl
+  render: render.png
+section_suggestion: Full part fits D40 lying on its side; print it whole there.
+field:
+  field: medical-implants
+  regulator: FDA 510(k) K212075 (2021-12)
+  site: spine
+  status: production; FDA cleared 2021-12 [S1]

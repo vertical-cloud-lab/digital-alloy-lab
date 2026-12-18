@@ -1,0 +1,160 @@
+slug: evolution-spine-e3d
+part: E3D-A static ALIF 38 x 28 mm, 9 mm tall, 8 deg; modeled 38 x 28 mm, 9 mm tall, 8 deg (3D-printed Ti-6Al-4V
+  ELI)
+catalog_id: evolution-spine-e3d
+generated_utc: '2026-12-18T00:06:50Z'
+fidelity:
+  grade: B
+  reason: the modeled size's envelope is stated in a public record (GUDID or the 510(k) summary); windows, teeth
+    and holes are plausible
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: LPBF (direct metal laser sintering)
+material: Ti-6Al-4V ELI
+sources:
+  S1:
+    title: '510(k) summary K223146: EVOLUTION SPINE Interbody System'
+    org: US FDA (applicant Evolution Spine)
+    date: '2023-02-07'
+    url: https://www.accessdata.fda.gov/cdrh_docs/pdf22/K223146.pdf
+    license: US-gov public record
+    used_for: device description, material and manufacturing method, performance tests, predicates
+  S2:
+    title: "510(k) summary K240368: E3D\x99-A Interbody System"
+    org: US FDA (applicant Evolution Spine)
+    date: '2024-05-15'
+    url: https://www.accessdata.fda.gov/cdrh_docs/pdf24/K240368.pdf
+    license: US-gov public record
+    used_for: device description, material and manufacturing method, performance tests, predicates
+  S3:
+    title: "510(k) summary K241846: E3D\x99-C Interbody System"
+    org: US FDA (applicant Evolution Spine)
+    date: '2024-08-12'
+    url: https://www.accessdata.fda.gov/cdrh_docs/pdf24/K241846.pdf
+    license: US-gov public record
+    used_for: device description, material and manufacturing method, performance tests, predicates
+  S4:
+    title: "510(k) summary K260038: E3D\x99-C Interbody System"
+    org: US FDA (applicant Evolution Spine)
+    date: '2026-02-04'
+    url: https://www.accessdata.fda.gov/cdrh_docs/pdf26/K260038.pdf
+    license: US-gov public record
+    used_for: device description, material and manufacturing method, performance tests, predicates
+  S5:
+    title: "510(k) summary K262094: E3D\x99-C Interbody System"
+    org: US FDA (applicant Evolution Spine)
+    date: '2026-07-22'
+    url: https://www.accessdata.fda.gov/cdrh_docs/pdf26/K262094.pdf
+    license: US-gov public record
+    used_for: device description, material and manufacturing method, performance tests, predicates
+  S6:
+    title: openFDA 510(k) database records
+    org: US FDA (openFDA)
+    date: '2026-12-17'
+    url: https://api.fda.gov/device/510k.json?search=applicant:%22Evolution%20Spine%22
+    license: US-gov public record
+    used_for: K-numbers, decision dates, product codes
+  S7:
+    title: GUDID records (openFDA UDI API)
+    org: US FDA / NLM AccessGUDID
+    date: '2026-12-17'
+    url: https://api.fda.gov/device/udi.json?search=brand_name:%22E3D%22
+    license: US-gov public record
+    used_for: catalog sizes in device descriptions
+dimensions:
+  L:
+    value: 38
+    unit: mm
+    source: S7 GUDID 'STATIC ALIF 38 X 28mm 8deg 9mm (P 4mm)' (stated)
+    uncertainty: exact
+  W:
+    value: 28
+    unit: mm
+    source: S7 (stated)
+    uncertainty: exact
+  lordosis:
+    value: 8
+    unit: deg
+    source: S7 (stated)
+    uncertainty: exact
+  H:
+    value: 9
+    unit: mm
+    source: S7 (stated)
+    uncertainty: exact
+  tooth_pitch:
+    value: 1.5
+    unit: mm
+    source: 'est.: endplate teeth'
+    uncertainty: +-0.4
+  tooth_depth:
+    value: 0.5
+    unit: mm
+    source: est.
+    uncertainty: +-0.2
+plausible_features:
+- outline
+- graft window
+- endplate teeth
+- inserter hole (where the wall is tall enough)
+- the porous lattice is drawn solid in the envelope
+pins_down:
+- L 38 (S7 GUDID 'STATIC ALIF 38 X 28mm 8deg 9mm (P 4mm)' (stated))
+- W 28 (S7 (stated))
+- lordosis 8 (S7 (stated))
+- H 9 (S7 (stated))
+still_guessed:
+- window sizes and positions
+- tooth form
+- inserter thread
+- porous lattice
+model:
+  bbox_mm:
+  - 38.0
+  - 28.0
+  - 9.0
+  volume_mm3: 4406.5
+  valid_solid: true
+  mass_g_in_original_material: 19.5
+  mass_g_in_AlSi10Mg: 11.8
+  stl_triangles: 960
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 1.2222
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 38.0
+      - 28.0
+      height_mm: 9.0
+      fits_full_size: true
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.8755
+      up_axis: z
+      footprint_dia_mm: 40.89
+      height_mm: 9.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.5357
+      up_axis: y
+      footprint_dia_mm: 38.34
+      height_mm: 28.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on:
+  - T3 (112 x 51 mm, 11 mm tall)
+  best_bed: T3 (112 x 51 mm, 11 mm tall)
+  best_scale: 1.0
+  fine_features:
+  - none flagged
+  verdict: fits full size on T3 (112 x 51 mm, 11 mm tall)
+files:
+  step: evolution-spine-e3d.step
+  stl: evolution-spine-e3d.stl
+  render: render.png
+field:
+  field: medical-implants
+  regulator: FDA 510(k) K223146 (2023-02); K232432 (2024-01); K240368 (2024-05); K241846 (2024-08) and 2 more
+  site: spine
+  status: production; FDA cleared 2023-02 [S1], latest listed clearance 2026-07 [S5]

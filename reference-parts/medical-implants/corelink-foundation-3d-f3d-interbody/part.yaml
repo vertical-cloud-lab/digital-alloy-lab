@@ -1,0 +1,160 @@
+slug: corelink-foundation-3d-f3d-interbody
+part: Foundation 3D anterior lumbar cage, 27 x 35 mm footprint, 12 mm tall, 8 deg; modeled 35 x 27 mm, 12 mm tall,
+  8 deg (3D-printed Ti-6Al-4V ELI)
+catalog_id: corelink-foundation-3d-f3d-interbody
+generated_utc: '2026-12-18T00:05:24Z'
+fidelity:
+  grade: B
+  reason: the modeled size's envelope is stated in a public record (GUDID or the 510(k) summary); windows, teeth
+    and holes are plausible
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: Additive manufacturing (powder bed fusion type not stated)
+material: Ti-6Al-4V ELI
+sources:
+  S1:
+    title: '510(k) summary K180556: Corelink Foundation 3D Anterior Lumbar System'
+    org: US FDA (applicant Corelink, LLC)
+    date: '2018-07-27'
+    url: https://www.accessdata.fda.gov/cdrh_docs/pdf18/K180556.pdf
+    license: US-gov public record
+    used_for: device description, material and manufacturing method, performance tests, predicates
+  S2:
+    title: '510(k) summary K200087: F3D Cervical Stand-Alone Interbody Fusion System'
+    org: US FDA (applicant Corelink, LLC)
+    date: '2020-06-15'
+    url: https://www.accessdata.fda.gov/cdrh_docs/pdf20/K200087.pdf
+    license: US-gov public record
+    used_for: device description, material and manufacturing method, performance tests, predicates
+  S3:
+    title: '510(k) summary K211417: F3D-C2 Cervical Stand-Alone System'
+    org: US FDA (applicant Corelink, LLC)
+    date: '2022-02-04'
+    url: https://www.accessdata.fda.gov/cdrh_docs/pdf21/K211417.pdf
+    license: US-gov public record
+    used_for: device description, material and manufacturing method, performance tests, predicates
+  S4:
+    title: '510(k) summary K230329: F3D Interbody System'
+    org: US FDA (applicant Corelink, LLC)
+    date: '2023-06-06'
+    url: https://www.accessdata.fda.gov/cdrh_docs/pdf23/K230329.pdf
+    license: US-gov public record
+    used_for: device description, material and manufacturing method, performance tests, predicates
+  S5:
+    title: '510(k) summary K231743: F3D Lateral Lumbar Interbody System, CL5 Lateral Lumbar Interbody System, and
+      Oro Lateral Plate System'
+    org: US FDA (applicant Corelink, LLC)
+    date: '2023-12-08'
+    url: https://www.accessdata.fda.gov/cdrh_docs/pdf23/K231743.pdf
+    license: US-gov public record
+    used_for: device description, material and manufacturing method, performance tests, predicates
+  S6:
+    title: openFDA 510(k) database records
+    org: US FDA (openFDA)
+    date: '2026-12-17'
+    url: https://api.fda.gov/device/510k.json?search=applicant:%22Corelink%22
+    license: US-gov public record
+    used_for: K-numbers, decision dates, product codes
+  S7:
+    title: GUDID records (openFDA UDI API)
+    org: US FDA / NLM AccessGUDID
+    date: '2026-12-17'
+    url: https://api.fda.gov/device/udi.json?search=brand_name:%22Foundation 3D%22
+    license: US-gov public record
+    used_for: catalog sizes in device descriptions
+dimensions:
+  L:
+    value: 35
+    unit: mm
+    source: S1 (stated footprint 27 x 35 mm)
+    uncertainty: exact
+  W:
+    value: 27
+    unit: mm
+    source: S1 (stated)
+    uncertainty: exact
+  lordosis:
+    value: 8
+    unit: deg
+    source: S1 (stated 8 and 15 deg)
+    uncertainty: exact
+  H:
+    value: 12
+    unit: mm
+    source: S1 (stated range 10-21 mm in 1 mm steps; 12 chosen)
+    uncertainty: exact
+  tooth_pitch:
+    value: 1.5
+    unit: mm
+    source: 'est.: endplate teeth'
+    uncertainty: +-0.4
+  tooth_depth:
+    value: 0.5
+    unit: mm
+    source: est.
+    uncertainty: +-0.2
+plausible_features:
+- outline
+- graft window
+- endplate teeth
+- inserter hole (where the wall is tall enough)
+- the porous lattice is drawn solid in the envelope
+pins_down:
+- L 35 (S1 (stated footprint 27 x 35 mm))
+- W 27 (S1 (stated))
+- lordosis 8 (S1 (stated 8 and 15 deg))
+- H 12 (S1 (stated range 10-21 mm in 1 mm steps; 12 chosen))
+still_guessed:
+- window sizes and positions
+- tooth form
+- inserter thread
+- porous lattice
+model:
+  bbox_mm:
+  - 35.0
+  - 27.0
+  - 12.0
+  volume_mm3: 5739.5
+  valid_solid: true
+  mass_g_in_original_material: 25.4
+  mass_g_in_AlSi10Mg: 15.3
+  stl_triangles: 1222
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.9167
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 35.0
+      - 27.0
+      height_mm: 12.0
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.9337
+      up_axis: z
+      footprint_dia_mm: 38.34
+      height_mm: 12.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.5556
+      up_axis: y
+      footprint_dia_mm: 35.99
+      height_mm: 27.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.9337
+  fine_features:
+  - none flagged
+  verdict: does not fit full size; best is 0.934x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: corelink-foundation-3d-f3d-interbody.step
+  stl: corelink-foundation-3d-f3d-interbody.stl
+  render: render.png
+field:
+  field: medical-implants
+  regulator: FDA 510(k) K180556 (2018-07); K183239 (2018-12); K200087 (2020-06); K211417 (2022-02) and 2 more
+  site: spine
+  status: production; FDA cleared 2018-07 [S1], latest listed clearance 2023-12 [S5]

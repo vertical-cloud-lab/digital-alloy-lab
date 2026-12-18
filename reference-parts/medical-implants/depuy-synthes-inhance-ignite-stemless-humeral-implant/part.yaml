@@ -1,0 +1,162 @@
+slug: depuy-synthes-inhance-ignite-stemless-humeral-implant
+part: DePuy Synthes INHANCE (Ignite) stemless humeral implant 5200-00-036, Medium 36 mm (AM Ti-6Al-4V, K203108)
+catalog_id: depuy-synthes-inhance-ignite-stemless-humeral-implant
+generated_utc: '2026-12-18T01:10:18Z'
+fidelity:
+  grade: B
+  reason: 'the modeled size''s diameter, the main envelope of a stemless humeral implant, is stated in its GUDID
+    record (S3, 5200-00-036: 36 mm); the depth and the shape are those of a typical open-cage stemless anchor'
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: additive manufacturing (S1; process not named)
+material: Ti-6Al-4V
+sources:
+  S1:
+    title: 510(k) summary K203108, Ignite Stemless Anatomic Shoulder System
+    org: US FDA (510(k) summary)
+    date: '2021-07-16'
+    url: https://www.accessdata.fda.gov/cdrh_docs/pdf20/K203108.pdf
+    license: US-gov public record
+    used_for: additively manufactured Ti-6Al-4V stemless humeral implant with a porous structure (tests per ASTM
+      F1854, F1044, F1147); wrought Ti-6Al-4V offset taper adapter and CoCr heads 38-57 mm; predicate Zimmer Sidus
+  S2:
+    title: GUDID records for INHANCE (openFDA UDI API)
+    org: US FDA / NLM GUDID
+    date: 2026-12
+    url: https://api.fda.gov/device/udi.json?search=brand_name:"INHANCE"
+    license: US-gov public record
+    used_for: 'GUDID 5200-00-028: INHANCE stemless X-Small, diameter 28 mm, cementless (sizes 28 to 44 mm)'
+  S3:
+    title: 'GUDID record 5200-00-036: INHANCE SHOULDER SYSTEM STEMLESS MEDIUM DIAMETER 36mm CEMENTLESS'
+    org: US FDA (GUDID, via openFDA)
+    date: 2026-12
+    url: https://api.fda.gov/device/udi.json?search=version_or_model_number:%225200-00-036%22
+    license: US-gov public record
+    used_for: diameter (36 mm) of the modeled Medium stemless implant
+dimensions:
+  collar_d:
+    value: 36.0
+    unit: mm
+    source: 'S3 GUDID 5200-00-036 (stated: MEDIUM DIAMETER 36mm), taken as the collar''s diameter'
+    uncertainty: exact
+  collar_t:
+    value: 2.5
+    unit: mm
+    source: 'est.: collar thickness'
+    uncertainty: +-1
+  depth:
+    value: 14.0
+    unit: mm
+    source: 'est.: depth of the anchor below the collar (typical stemless anchor; not scaled with the collar, since
+      the metaphysis sets it)'
+    uncertainty: +-4
+  crown_top_d:
+    value: 29.5
+    unit: mm
+    source: 'est.: outer diameter of the porous crown under the collar (about 0.82 of the collar)'
+    uncertainty: +-3
+  crown_bot_d:
+    value: 22.0
+    unit: mm
+    source: 'est.: outer diameter at the crown''s tip (about 0.61 of the collar)'
+    uncertainty: +-3
+  crown_wall:
+    value: 2.8
+    unit: mm
+    source: 'est.: crown wall thickness'
+    uncertainty: +-0.8
+  window_n:
+    value: 8
+    unit: count
+    source: 'est.: windows around the crown that let bone through'
+    uncertainty: +-4
+  window_w:
+    value: 4.4
+    unit: mm
+    source: 'est.: window width (scaled with the crown)'
+    uncertainty: +-1
+  hub_d:
+    value: 13.0
+    unit: mm
+    source: 'est.: central hub outer diameter'
+    uncertainty: +-2
+  hub_len:
+    value: 9.0
+    unit: mm
+    source: 'est.: hub length below the collar'
+    uncertainty: +-3
+  taper_d:
+    value: 9.0
+    unit: mm
+    source: 'est.: mouth of the female taper for the offset taper adapter (S1)'
+    uncertainty: +-1.5
+  taper_depth:
+    value: 8.0
+    unit: mm
+    source: est.
+    uncertainty: +-2
+plausible_features:
+- a 2.5 mm collar
+- a hollow porous crown 29.5 to 22 mm across and 14 mm deep with eight windows
+- a central hub with a 3 deg female taper for the adapter
+- the porous structure is drawn solid
+pins_down:
+- additively manufactured Ti-6Al-4V stemless implant with a porous structure (S1)
+- 36 mm Medium diameter (S3 GUDID 5200-00-036); sizes 28 to 44 mm (S2)
+- head fixed through a separate offset taper adapter (S1)
+still_guessed:
+- the anchor's depth and its body shape (crown, fins or cage)
+- the crown's and windows' sizes (scaled from the X-Small estimate)
+- the taper's size
+- the porous structure (not published)
+model:
+  bbox_mm:
+  - 35.978
+  - 35.989
+  - 16.5
+  volume_mm3: 5312.1
+  valid_solid: true
+  mass_g_in_original_material: 23.5
+  mass_g_in_AlSi10Mg: 14.2
+  stl_triangles: 5200
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.6667
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 35.98
+      - 35.99
+      height_mm: 16.5
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.9091
+      up_axis: z
+      footprint_dia_mm: 36.0
+      height_mm: 16.5
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.5778
+      up_axis: z
+      footprint_dia_mm: 36.0
+      height_mm: 16.5
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.9091
+  fine_features:
+  - none flagged
+  verdict: does not fit full size; best is 0.909x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: depuy-synthes-inhance-ignite-stemless-humeral-implant.step
+  stl: depuy-synthes-inhance-ignite-stemless-humeral-implant.stl
+  render: render.png
+section_suggestion: the collar with the crown trimmed 2 mm short at its tip (36 mm across, 14.5 mm tall) fits D40
+  at full size
+field:
+  field: medical-implants
+  regulator: FDA 510(k) K203108 (2021-07-16)
+  site: shoulder
+  status: production; FDA cleared 2021-07 (Ignite), sold as INHANCE by DePuy Synthes [S1][S2]

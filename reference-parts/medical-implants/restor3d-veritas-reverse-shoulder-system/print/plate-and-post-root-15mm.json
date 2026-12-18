@@ -1,0 +1,30 @@
+{
+ "slug": "restor3d-veritas-reverse-shoulder-system",
+ "piece": "plate-and-post-root-15mm",
+ "scale": 1.0,
+ "tests": "the baseplate at full size with its central boss and the first 5.7 mm of the post, printed bone face down: the plate's screw seats and the post's root",
+ "extent_mm": [
+  28.0,
+  28.0,
+  14.7
+ ],
+ "volume_mm3": 3082.9,
+ "watertight": true,
+ "ft1_verdict": "fits full size on D40 (39.8 mm, 15 mm tall)",
+ "ft1_best_bed": "D40 (39.8 mm, 15 mm tall)",
+ "fits_full_size_on": [
+  "D40 (39.8 mm, 15 mm tall)"
+ ],
+ "fine_features": [
+  "none flagged"
+ ],
+ "cut": {
+  "kind": "box",
+  "x0": -14.5,
+  "x1": 14.5,
+  "y0": -14.5,
+  "y1": 14.5,
+  "z0": -5.7,
+  "z1": 9.1
+ }
+}

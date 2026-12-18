@@ -1,0 +1,131 @@
+slug: medacta-mpact-3d-metal-foam-cup
+part: Medacta Mpact 3D Metal Foam Cup, ø56 mm (AM Ti-6Al-4V, K253630)
+catalog_id: medacta-mpact-3d-metal-foam-cup
+generated_utc: '2026-12-18T01:13:42Z'
+fidelity:
+  grade: B
+  reason: the 56 mm OD is a stated size (S1); wall, holes and the apical hole are estimates
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: LPBF (DMLS, per the shared K202568 process)
+material: Ti-6Al-4V
+sources:
+  S1:
+    title: 510(k) summary K253630, Mpact 3D Metal Foam
+    org: US FDA (510(k) summary)
+    date: '2026-08-28'
+    url: https://www.accessdata.fda.gov/cdrh_docs/pdf25/K253630.pdf
+    license: US-gov public record
+    used_for: 18 sizes ø46-80 mm in 2 mm steps, AM Ti-6Al-4V per ASTM F2924, cemented Apricot or Versacem cup inside,
+      impactor/alignment feature shared with K202568
+  S2:
+    title: openFDA 510(k) record K253630
+    org: US FDA (openFDA)
+    date: '2026-12-18'
+    url: https://api.fda.gov/device/510k.json?search=k_number:K253630
+    license: US-gov public record
+    used_for: received 2025-11-19, decision 2026-08-28, product code LPH
+  S3:
+    title: 510(k) summary K202568, Mpact 3D Metal Implants - DMLS Technology
+    org: US FDA (510(k) summary)
+    date: '2021-12-20'
+    url: https://www.accessdata.fda.gov/cdrh_docs/pdf20/K202568.pdf
+    license: US-gov public record
+    used_for: the shared manufacturing process is DMLS
+  S4:
+    title: Medacta 3D Metal page
+    org: Medacta International
+    date: '2026'
+    url: https://medacta.com/EN/3d-metal
+    license: copyrighted, cited only
+    used_for: '3D Metal in general: 3D printed Ti6Al4V, pore size 450-900 um, porosity 65-80 %'
+dimensions:
+  od:
+    value: 56.0
+    unit: mm
+    source: S1 (stated sizes ø46-80 mm in 2 mm steps; the mid size chosen)
+    uncertainty: +-0.5
+  wall:
+    value: 5.0
+    unit: mm
+    source: 'est.: room for a cement mantle inside and screw holes (not published)'
+    uncertainty: +-1.5
+  n_holes:
+    value: 9
+    unit: count
+    source: 'est.: two rings of screw holes, as on revision shells like the predicate (count not stated)'
+    uncertainty: +-4
+  hole_d:
+    value: 6.9
+    unit: mm
+    source: 'est.: clearance for 6.5 mm cancellous screws (Mpact screws are 6.5 mm)'
+    uncertainty: +-0.5
+  apex_hole_d:
+    value: 6.0
+    unit: mm
+    source: 'est.: apical threaded hole for the impactor (S1 names an impactor/alignment feature)'
+    uncertainty: +-1
+plausible_features:
+- nine screw holes in two rings (est.)
+- an apical impactor hole
+- a plain inner bowl for the cemented cup
+- the porous 'foam' structure is drawn solid
+pins_down:
+- ø56 mm OD, one of 18 stated sizes (S1)
+- AM Ti-6Al-4V per ASTM F2924 (S1)
+- takes a cemented cup, not a locked liner (S1)
+still_guessed:
+- wall thickness
+- hole count and positions
+- the porous structure and its depth
+- the impactor/alignment feature
+model:
+  bbox_mm:
+  - 55.965
+  - 55.983
+  - 27.839
+  volume_mm3: 18661.3
+  valid_solid: true
+  mass_g_in_original_material: 82.7
+  mass_g_in_AlSi10Mg: 49.8
+  stl_triangles: 5496
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.3951
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 55.97
+      - 55.98
+      height_mm: 27.84
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.5388
+      up_axis: z
+      footprint_dia_mm: 56.0
+      height_mm: 27.84
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.3714
+      up_axis: z
+      footprint_dia_mm: 56.0
+      height_mm: 27.84
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.5388
+  fine_features:
+  - none flagged
+  verdict: does not fit full size; best is 0.539x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: medacta-mpact-3d-metal-foam-cup.step
+  stl: medacta-mpact-3d-metal-foam-cup.stl
+  render: render.png
+section_suggestion: the polar cap inside a 35.8 mm circle, 15 mm tall, fits D40 at full size
+field:
+  field: medical-implants
+  regulator: FDA 510(k) K253630 (2026-08-28)
+  site: hip
+  status: production; FDA cleared 2026-08 [S1]

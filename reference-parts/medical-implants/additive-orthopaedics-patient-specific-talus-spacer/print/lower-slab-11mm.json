@@ -1,0 +1,30 @@
+{
+ "slug": "additive-orthopaedics-patient-specific-talus-spacer",
+ "piece": "lower-slab-11mm",
+ "scale": 1.0,
+ "tests": "a 10.9 mm slab of the talus body at full size, printed flat: the curved underside that faces the calcaneus",
+ "extent_mm": [
+  43.1,
+  36.6,
+  10.9
+ ],
+ "volume_mm3": 6431.8,
+ "watertight": true,
+ "ft1_verdict": "fits full size on T3 (112 x 51 mm, 11 mm tall)",
+ "ft1_best_bed": "T3 (112 x 51 mm, 11 mm tall)",
+ "fits_full_size_on": [
+  "T3 (112 x 51 mm, 11 mm tall)"
+ ],
+ "fine_features": [
+  "none flagged"
+ ],
+ "cut": {
+  "kind": "box",
+  "x0": -25.06,
+  "x1": 25.91,
+  "y0": -19.47,
+  "y1": 19.42,
+  "z0": -14.77,
+  "z1": -3.87
+ }
+}

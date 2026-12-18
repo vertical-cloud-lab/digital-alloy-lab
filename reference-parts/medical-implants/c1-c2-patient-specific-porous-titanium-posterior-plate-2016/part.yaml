@@ -1,0 +1,117 @@
+slug: c1-c2-patient-specific-porous-titanium-posterior-plate-2016
+part: Custom C1/C2 posterior porous titanium plate, typical size (3D-printed, CSIRO 2016)
+catalog_id: c1-c2-patient-specific-porous-titanium-posterior-plate-2016
+generated_utc: '2026-12-17T22:37:36Z'
+fidelity:
+  grade: D
+  reason: no plate dimension is published (S1); only the purpose and a 44 mm screw are stated
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: powder bed fusion (EBM or LPBF; not named in S1)
+material: CP Ti
+sources:
+  S1:
+    title: Application of a 3D custom printed patient specific spinal implant for C1/2 arthrodesis
+    org: J Spine Surg (Phan, Sgro, Maharaj, D'Urso, Mobbs)
+    date: 2016-12
+    url: https://pmc.ncbi.nlm.nih.gov/articles/PMC5233864
+    license: copyrighted, cited only
+    used_for: DOI 10.21037/jss.2016.12.06; porous Ti CSIRO; trans-articular screws 44 mm
+dimensions:
+  length:
+    value: 42.0
+    unit: mm
+    source: 'est.: spans C1 arch to the C2 lamina; none stated (S1)'
+    uncertainty: +-8
+  wide_c1:
+    value: 24.0
+    unit: mm
+    source: 'est.: width over C1'
+    uncertainty: +-5
+  wide_c2:
+    value: 18.0
+    unit: mm
+    source: 'est.: width over C2'
+    uncertainty: +-4
+  thickness:
+    value: 3.0
+    unit: mm
+    source: 'est.: porous plate, thick enough to print'
+    uncertainty: +-1
+  hole_d:
+    value: 3.6
+    unit: mm
+    source: 'est.: screw holes for about 3.5 mm screws'
+    uncertainty: +-0.5
+  screw_len:
+    value: 44.0
+    unit: mm
+    source: S1 (stated transarticular screw length; not part of the plate)
+    uncertainty: exact
+  curv_R:
+    value: 60.0
+    unit: mm
+    source: 'est.: gentle curvature over the posterior arch'
+    uncertainty: +-20
+plausible_features:
+- plate outline
+- four screw holes
+- thickness
+- curvature
+pins_down:
+- patient-specific porous titanium C1/C2 posterior arthrodesis implant (S1)
+- 44 mm transarticular screw (S1)
+still_guessed:
+- all plate dimensions
+- hole positions and angles
+- 'alloy grade (S1: porous titanium)'
+model:
+  bbox_mm:
+  - 24.0
+  - 42.0
+  - 8.386
+  volume_mm3: 2557.5
+  valid_solid: true
+  mass_g_in_original_material: 11.5
+  mass_g_in_AlSi10Mg: 6.8
+  stl_triangles: 1830
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 1.3117
+      up_axis: z
+      turn_deg: 67.0
+      footprint_mm:
+      - 46.87
+      - 35.74
+      height_mm: 8.39
+      fits_full_size: true
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.7605
+      up_axis: z
+      footprint_dia_mm: 47.08
+      height_mm: 8.39
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.4923
+      up_axis: x
+      footprint_dia_mm: 42.25
+      height_mm: 24.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on:
+  - T3 (112 x 51 mm, 11 mm tall)
+  best_bed: T3 (112 x 51 mm, 11 mm tall)
+  best_scale: 1.0
+  fine_features:
+  - none flagged
+  verdict: fits full size on T3 (112 x 51 mm, 11 mm tall)
+files:
+  step: c1-c2-patient-specific-porous-titanium-posterior-plate-2016.step
+  stl: c1-c2-patient-specific-porous-titanium-posterior-plate-2016.stl
+  render: render.png
+field:
+  field: medical-implants
+  regulator: custom-made device (Australia)
+  site: spine
+  status: in service; 2016 case report [S1]

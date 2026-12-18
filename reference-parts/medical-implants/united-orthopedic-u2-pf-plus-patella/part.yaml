@@ -1,0 +1,133 @@
+slug: united-orthopedic-u2-pf-plus-patella
+part: 'United Orthopedic U2 PF+ Patella 2403-5430, Medium, 32 mm: AM Ti-6Al-4V back and three pegs (K243656; polyethylene
+  dome not modeled)'
+catalog_id: united-orthopedic-u2-pf-plus-patella
+generated_utc: '2026-12-18T02:05:07Z'
+fidelity:
+  grade: B
+  reason: the modeled size's 32 mm diameter and 10 mm overall thickness are stated in its GUDID record (S2) and
+    the three pegs in the summary (S1); the back's own thickness and the peg size are estimates
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: additive manufacturing (powder bed fusion assumed; the summary names no machine)
+material: Ti-6Al-4V
+sources:
+  S1:
+    title: U2 Total Knee System - PF+ Patella; USTAR II System - PF+ Patella 510(k) summary (K243656)
+    org: US FDA
+    date: '2025-07-31'
+    url: https://www.accessdata.fda.gov/cdrh_docs/pdf24/K243656.pdf
+    license: US-gov public record
+    used_for: AM metal back and three pegs, Ti-6Al-4V, porous on the bone, peg and poly sides; two types in five
+      sizes
+  S2:
+    title: FDA GUDID device record 2403-5430, U2 Total Knee System Patella, Onset, E-XPE, PF+, Medium (openFDA UDI
+      API)
+    org: US FDA / NLM
+    date: 2026-12
+    url: https://api.fda.gov/device/udi.json?search=company_name:%22United+Orthopedic%22+AND+device_description:%22Onset%22+AND+device_description:%22PF%22&limit=100
+    license: US-gov public record
+    used_for: 32 mm diameter and 10 mm overall thickness of 2403-5430 (Medium)
+dimensions:
+  dia:
+    value: 32.0
+    unit: mm
+    source: 'S2 GUDID 2403-5430 (stated: Patella, Onset, E-XPE, PF+, Medium, 32mm Dia. 10mm Thick); the back assumed
+      to span the full diameter'
+    uncertainty: -1.5/+0
+  T:
+    value: 10.0
+    unit: mm
+    source: 'S2 same record (overall thickness with the polyethylene dome, pegs excluded); not modeled: the dome
+      is not printed'
+    uncertainty: exact
+  n_pegs:
+    value: 3
+    unit: count
+    source: 'S1 (stated: three pegs)'
+    uncertainty: exact
+  t_back:
+    value: 3.0
+    unit: mm
+    source: 'est.: metal back plate including the porous layers'
+    uncertainty: +-1
+  peg_d:
+    value: 6.0
+    unit: mm
+    source: 'est.: peg root diameter'
+    uncertainty: +-1.5
+  peg_len:
+    value: 7.0
+    unit: mm
+    source: 'est.: peg length below the back'
+    uncertainty: +-2
+  peg_r:
+    value: 9.0
+    unit: mm
+    source: 'est.: radius of the peg circle on the back'
+    uncertainty: +-2.5
+plausible_features:
+- 3 mm back plate
+- three tapered 6 mm pegs on a 9 mm radius
+- the back spans the full stated diameter
+- the porous Ti on the bone, peg and poly sides is drawn solid
+pins_down:
+- 32 mm diameter, 10 mm overall thickness (S2 GUDID 2403-5430)
+- three pegs (S1)
+- additively manufactured Ti-6Al-4V back (S1)
+still_guessed:
+- back plate thickness
+- peg diameter, length and position
+- how far the polyethylene wraps the back's rim
+model:
+  bbox_mm:
+  - 31.98
+  - 31.99
+  - 9.99
+  volume_mm3: 2837.6
+  valid_solid: true
+  mass_g_in_original_material: 12.6
+  mass_g_in_AlSi10Mg: 7.6
+  stl_triangles: 3980
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 1.1011
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 31.98
+      - 31.99
+      height_mm: 9.99
+      fits_full_size: true
+    D40 (39.8 mm, 15 mm tall):
+      scale: 1.1187
+      up_axis: z
+      footprint_dia_mm: 32.0
+      height_mm: 9.99
+      fits_full_size: true
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.65
+      up_axis: z
+      footprint_dia_mm: 32.0
+      height_mm: 9.99
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on:
+  - T3 (112 x 51 mm, 11 mm tall)
+  - D40 (39.8 mm, 15 mm tall)
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 1.0
+  fine_features:
+  - 'smallest channel/hole 0.4 mm full size: near FT-1''s resolution (< 0.8 mm, est.)'
+  verdict: fits full size on T3 (112 x 51 mm, 11 mm tall), D40 (39.8 mm, 15 mm tall)
+files:
+  step: united-orthopedic-u2-pf-plus-patella.step
+  stl: united-orthopedic-u2-pf-plus-patella.stl
+  render: render.png
+section_suggestion: 'none needed: the whole titanium back fits at full size'
+field:
+  field: medical-implants
+  regulator: FDA 510(k) K243656 (2025-07)
+  site: knee
+  status: production; GUDID records published 2025-09-15 [S2]

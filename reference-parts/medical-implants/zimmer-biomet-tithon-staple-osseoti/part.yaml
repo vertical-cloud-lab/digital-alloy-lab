@@ -1,0 +1,190 @@
+slug: zimmer-biomet-tithon-staple-osseoti
+part: Zimmer Biomet TiTHON staple with OsseoTi, 20 mm bridge, 15 mm legs (AM Ti-6Al-4V)
+catalog_id: zimmer-biomet-tithon-staple-osseoti
+generated_utc: '2026-12-17T23:59:55Z'
+fidelity:
+  grade: B
+  reason: bridge width and leg length are stated sizes (S1); the sections and the porous region's location are estimates
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: additive manufacturing (OsseoTi; process not named in S1)
+material: Ti-6Al-4V
+sources:
+  S1:
+    title: 510(k) summary K151615, TiTHON Staple with OsseoTi Technology
+    org: US FDA (510(k) summary)
+    date: '2015-10-02'
+    url: https://www.accessdata.fda.gov/cdrh_docs/pdf15/K151615.pdf
+    license: US-gov public record
+    used_for: '510(k) summary: bridge widths 15, 20, 25 mm and leg lengths 7, 10, 15, 20 mm; Ti-6Al-4V OsseoTi construct'
+  S2:
+    title: OsseoTi Porous Metal Technology
+    org: Zimmer Biomet
+    date: '2026'
+    url: https://www.zimmerbiomet.com/medical-professionals/common/our-science/osseoti-porous-metal.html
+    license: copyrighted, cited only
+    used_for: 'OsseoTi in general: 3D printed with solid and porous regions; pore size and porosity'
+dimensions:
+  bridge:
+    value: 20.0
+    unit: mm
+    source: S1 (stated widths 15, 20, 25 mm); taken as the bridge's overall length
+    uncertainty: exact
+  leg_len:
+    value: 15.0
+    unit: mm
+    source: S1 (stated leg lengths 7, 10, 15, 20 mm); from the bridge underside to the tip
+    uncertainty: exact
+  bridge_h:
+    value: 2.5
+    unit: mm
+    source: 'est.: bridge height (research hints)'
+    uncertainty: +-0.8
+  bridge_w:
+    value: 3.0
+    unit: mm
+    source: 'est.: bridge depth front to back'
+    uncertainty: +-1
+  leg_d:
+    value: 2.0
+    unit: mm
+    source: 'est.: solid leg diameter (research hints)'
+    uncertainty: +-0.5
+  sleeve_d:
+    value: 2.8
+    unit: mm
+    source: 'est.: diameter over the porous OsseoTi sleeve'
+    uncertainty: +-0.5
+  sleeve_len:
+    value: 7.0
+    unit: mm
+    source: 'est.: porous sleeve length below the bridge (location not published)'
+    uncertainty: +-3
+  tip_len:
+    value: 2.5
+    unit: mm
+    source: 'est.: conical tip'
+    uncertainty: +-1
+plausible_features:
+- round legs with conical tips
+- bridge section
+- porous sleeves on the upper legs
+- the porous region is drawn solid in the envelope; see the lattice section
+pins_down:
+- 20 mm bridge, 15 mm legs (S1)
+- OsseoTi pore size and porosity for OsseoTi in general (S2)
+still_guessed:
+- which part is porous
+- bridge and leg sections
+- whether 20 mm is the overall bridge length or the leg spacing
+model:
+  bbox_mm:
+  - 20.0
+  - 3.0
+  - 17.5
+  volume_mm3: 275.2
+  valid_solid: true
+  mass_g_in_original_material: 1.2
+  mass_g_in_AlSi10Mg: 0.7
+  stl_triangles: 2578
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 2.6857
+      up_axis: y
+      turn_deg: 0.0
+      footprint_mm:
+      - 20.0
+      - 17.5
+      height_mm: 3.0
+      fits_full_size: true
+    D40 (39.8 mm, 15 mm tall):
+      scale: 1.4078
+      up_axis: y
+      footprint_dia_mm: 25.43
+      height_mm: 3.0
+      fits_full_size: true
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.8571
+      up_axis: z
+      footprint_dia_mm: 20.22
+      height_mm: 17.5
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on:
+  - T3 (112 x 51 mm, 11 mm tall)
+  - D40 (39.8 mm, 15 mm tall)
+  best_bed: T3 (112 x 51 mm, 11 mm tall)
+  best_scale: 1.0
+  fine_features:
+  - 'smallest wall 0.3 mm full size: near FT-1''s resolution (< 0.4 mm, est.)'
+  - 'smallest channel/hole 0.4 mm full size: near FT-1''s resolution (< 0.8 mm, est.)'
+  verdict: fits full size on T3 (112 x 51 mm, 11 mm tall), D40 (39.8 mm, 15 mm tall)
+files:
+  step: zimmer-biomet-tithon-staple-osseoti.step
+  stl: zimmer-biomet-tithon-staple-osseoti.stl
+  render: render.png
+section_suggestion: The whole staple, lying on its side.
+field:
+  field: medical-implants
+  regulator: FDA 510(k) K151615 (2015-10-02)
+  site: foot-ankle
+  status: production; FDA cleared 2015-10 [S1]
+lattice:
+  cell_type: voronoi
+  why_this_cell: OsseoTi is a stochastic structure from CT-derived trabecular geometry (S2); a periodic Voronoi
+    foam stands in
+  sourced:
+    pore_um:
+      value: 475
+      source: S2 (OsseoTi in general, average pore size; not TiTHON specific)
+    porosity_pct:
+      value: 70
+      source: S2 (OsseoTi in general; not TiTHON specific)
+  model:
+    cell_type: voronoi
+    cell_mm:
+    - 1.8476
+    - 1.8476
+    - 1.8476
+    strut_dia_mm: 0.2826
+    how: cell size from the sourced pore size, strut diameter from the sourced porosity
+    computed:
+      porosity_pct: 70.1
+      pore_mean_local_thickness_um: 476.0
+      pore_max_sphere_um: 840.0
+      pore_mean_intercept_um: 809.0
+    matched_pore_metric: pore_mean_local_thickness
+    cell_solid_volume_fraction_pct: 29.8
+  files:
+    cell_step: null
+    cell_stl: lattice/cell.stl
+    coupon_stl: print/lattice-coupon.stl
+    render: lattice.png
+  coupon:
+    slug: zimmer-biomet-tithon-staple-osseoti
+    piece: lattice-coupon
+    scale: 1.0
+    tests: the voronoi lattice at full scale (1.85 mm cell, 0.283 mm struts) on a 0.8 mm solid base
+    extent_mm:
+    - 8.0
+    - 8.0
+    - 4.0
+    volume_mm3: 87.5
+    watertight: true
+    ft1_verdict: fits full size on T3 (112 x 51 mm, 11 mm tall), D40 (39.8 mm, 15 mm tall), D25 (24.8 mm, 15 mm
+      tall)
+    ft1_best_bed: D40 (39.8 mm, 15 mm tall)
+    fits_full_size_on:
+    - T3 (112 x 51 mm, 11 mm tall)
+    - D40 (39.8 mm, 15 mm tall)
+    - D25 (24.8 mm, 15 mm tall)
+    fine_features:
+    - 'smallest wall 0.283 mm full size: near FT-1''s resolution (< 0.4 mm, est.)'
+    - 'smallest channel/hole 0.476 mm full size: near FT-1''s resolution (< 0.8 mm, est.)'
+    cut:
+      kind: lattice coupon
+      shape: cylinder
+      dia: 8.0
+      height: 4.0
+      base: 0.8

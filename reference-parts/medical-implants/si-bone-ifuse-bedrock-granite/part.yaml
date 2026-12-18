@@ -1,0 +1,164 @@
+slug: si-bone-ifuse-bedrock-granite
+part: SI-BONE iFuse Bedrock Granite SAI implant 095040BG, 9.5 x 40 mm, open head (Ti-6Al-4V ELI)
+catalog_id: si-bone-ifuse-bedrock-granite
+generated_utc: '2026-12-17T23:52:11Z'
+fidelity:
+  grade: B
+  reason: the outer diameter and length are stated for one listed implant, GUDID 095040BG (S4); reading the length
+    as the shank below the head, and the head, post and thread form, are plausible
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: powder bed fusion (porous sleeve; whole-implant process not stated, S1)
+material: Ti-6Al-4V ELI
+sources:
+  S1:
+    title: iFuse Bedrock Granite Implant System 510(k) summary
+    org: US FDA
+    date: '2022-12-22'
+    url: https://www.accessdata.fda.gov/cdrh_docs/pdf22/K222774.pdf
+    license: US-gov public record
+    used_for: porous fusion sleeve with threaded length attached to a solid post; 5.5 or 6.0 mm rods; Ti-6Al-4V
+      ELI
+  S2:
+    title: iFuse Bedrock Granite Implant System GUDID records (openFDA UDI API)
+    org: US FDA / NLM
+    date: 2026-12
+    url: https://api.fda.gov/device/udi.json?search=brand_name:%22iFuse%20Bedrock%20Granite%20Implant%20System%22&limit=100
+    license: US-gov public record
+    used_for: 'GUDID: 9.5 mm diameter, 40-120 mm lengths, closed-head and open-head versions'
+  S3:
+    title: openFDA 510(k) database record for K222774 (decision date, applicant, product code)
+    org: US FDA
+    date: 2026-12
+    url: https://api.fda.gov/device/510k.json?search=k_number:%22K222774%22
+    license: US-gov public record
+    used_for: decision date and applicant
+  S4:
+    title: 'GUDID record 095040BG: 9.5 mm x 40 mm iFuse Bedrock Granite Implant'
+    org: US FDA (GUDID, via openFDA)
+    date: 2026-12
+    url: https://api.fda.gov/device/udi.json?search=version_or_model_number:%22095040BG%22
+    license: US-gov public record
+    used_for: outer diameter 9.5 mm and length 40 mm of the modeled implant (sterile; GMDN spinal bone screw)
+dimensions:
+  major_d:
+    value: 9.5
+    unit: mm
+    source: S4 GUDID 095040BG (stated outer diameter)
+    uncertainty: exact
+  thread_len:
+    value: 40.0
+    unit: mm
+    source: S4 GUDID 095040BG (stated length; 40 mm is the shortest of 40-120 mm, chosen so the part stays printable;
+      taken as the shank below the head, as labeled bone-screw lengths are, est.)
+    uncertainty: exact
+  thread_depth:
+    value: 1.0
+    unit: mm
+    source: est.
+    uncertainty: +-0.4
+  pitch:
+    value: 3.0
+    unit: mm
+    source: est.
+    uncertainty: +-1
+  tip_len:
+    value: 5.0
+    unit: mm
+    source: est.
+    uncertainty: +-2
+  post_d:
+    value: 6.0
+    unit: mm
+    source: 'est.: solid post above the sleeve'
+    uncertainty: +-1
+  neck_len:
+    value: 6.0
+    unit: mm
+    source: 'est.: post between sleeve and head'
+    uncertainty: +-2
+  head_d:
+    value: 11.5
+    unit: mm
+    source: 'est.: tulip head diameter'
+    uncertainty: +-1.5
+  head_h:
+    value: 11.0
+    unit: mm
+    source: est.
+    uncertainty: +-2
+  rod_d:
+    value: 5.5
+    unit: mm
+    source: S1 (stated rod size 5.5 or 6.0 mm)
+    uncertainty: exact
+  cannula_d:
+    value: 2.0
+    unit: mm
+    source: 'est.: guidewire channel through the sleeve'
+    uncertainty: +-0.5
+plausible_features:
+- ring teeth in place of the thread
+- tulip head and rod slot sized for a 5.5 mm rod
+- post and neck diameters
+- the sleeve is drawn solid in the envelope; the real one is porous
+pins_down:
+- 9.5 mm outer diameter and 40 mm length of implant 095040BG (S4); 40-120 mm lengths offered (S2)
+- 5.5 or 6.0 mm rods (S1)
+still_guessed:
+- whether the 40 mm length excludes the head (taken as the shank, est.)
+- thread form
+- head and post sizes
+- pore structure
+- whether only the sleeve is printed (S1 does not say)
+model:
+  bbox_mm:
+  - 11.5
+  - 11.496
+  - 57.0
+  volume_mm3: 2912.9
+  valid_solid: true
+  mass_g_in_original_material: 12.9
+  mass_g_in_AlSi10Mg: 7.8
+  stl_triangles: 8712
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.9568
+      up_axis: y
+      turn_deg: 39.0
+      footprint_mm:
+      - 41.42
+      - 48.72
+      height_mm: 11.5
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.6239
+      up_axis: x
+      footprint_dia_mm: 57.38
+      height_mm: 11.5
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.3625
+      up_axis: x
+      footprint_dia_mm: 57.38
+      height_mm: 11.5
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: T3 (112 x 51 mm, 11 mm tall)
+  best_scale: 0.9568
+  fine_features:
+  - none flagged
+  verdict: does not fit full size; best is 0.957x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section)
+files:
+  step: si-bone-ifuse-bedrock-granite.step
+  stl: si-bone-ifuse-bedrock-granite.stl
+  render: render.png
+section_suggestion: 'end-15mm: the first 15 mm of the threaded sleeve at full size (9.5 x 9.5 x 14.8 mm), standing
+  on a D40 plate; the 11.5 mm head is taller than T3 allows lying down.'
+field:
+  field: medical-implants
+  regulator: FDA 510(k) K222774 (2022-12); K220195 (2022-05)
+  site: sacroiliac
+  status: production; FDA cleared 2022-05 [S1]

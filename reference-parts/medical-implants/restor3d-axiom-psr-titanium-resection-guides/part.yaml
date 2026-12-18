@@ -1,0 +1,134 @@
+slug: restor3d-axiom-psr-titanium-resection-guides
+part: restor3d Axiom PSR patient-specific tibial resection guide (typical shape; 3D-printed Ti-6Al-4V)
+catalog_id: restor3d-axiom-psr-titanium-resection-guides
+generated_utc: '2026-12-18T00:05:32Z'
+fidelity:
+  grade: D
+  reason: each guide is patient specific and S1 gives no dimensions; the envelope is a typical total ankle tibial
+    cutting block and the shape a plausible one
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: 3D printing (process not named)
+material: Ti-6Al-4V
+sources:
+  S1:
+    title: 510(k) summary K223326, Axiom PSR System
+    org: US FDA (510(k) summary)
+    date: '2023-03-30'
+    url: https://www.accessdata.fda.gov/cdrh_docs/pdf22/K223326.pdf
+    license: US-gov public record
+    used_for: '510(k) summary: patient-specific Ti-6Al-4V tibia and talus resection guides, 3D printed from the
+      CAD plan, saw cuts made through the guide, pinned to bone; no dimensions'
+dimensions:
+  W:
+    value: 45.0
+    unit: mm
+    source: 'est.: medial-lateral width across the front of the distal tibia (research hints)'
+    uncertainty: +-10
+  H:
+    value: 30.0
+    unit: mm
+    source: 'est.: proximal-distal height (research hints)'
+    uncertainty: +-8
+  T:
+    value: 15.0
+    unit: mm
+    source: 'est.: front-to-back thickness, deep enough to steer the blade (research hints)'
+    uncertainty: +-5
+  slot_w:
+    value: 1.3
+    unit: mm
+    source: 'est.: saw-blade slot for a sagittal saw blade (research hints)'
+    uncertainty: +-0.2
+  slot_len:
+    value: 32.0
+    unit: mm
+    source: 'est.: distal tibial cut slot length, about the tibial component''s width'
+    uncertainty: +-6
+  slot_z:
+    value: 6.0
+    unit: mm
+    source: 'est.: height of the cut slot above the guide''s distal edge'
+    uncertainty: +-3
+  med_slot_len:
+    value: 14.0
+    unit: mm
+    source: 'est.: medial malleolar cut slot length'
+    uncertainty: +-5
+  pin_d:
+    value: 2.5
+    unit: mm
+    source: 'est.: pin holes for 2.4 mm pins'
+    uncertainty: +-0.3
+  bone_R:
+    value: 25.0
+    unit: mm
+    source: 'est.: radius of the cylinder standing in for the anterior distal tibia surface'
+    uncertainty: +-8
+  bone_depth:
+    value: 4.0
+    unit: mm
+    source: 'est.: depth of the concave bone-matched back at its center'
+    uncertainty: +-2
+plausible_features:
+- block size
+- slot positions and lengths
+- pin-hole layout
+- a cylinder in place of the patient's bone surface
+pins_down:
+- patient-specific Ti-6Al-4V tibia and talus guides, printed from the plan, blade cuts through the guide, pinned
+  to bone (S1)
+still_guessed:
+- every dimension
+- which cuts the tibial guide carries
+- the bone-matched surface
+model:
+  bbox_mm:
+  - 45.0
+  - 15.0
+  - 30.0
+  volume_mm3: 16780.1
+  valid_solid: true
+  mass_g_in_original_material: 74.3
+  mass_g_in_AlSi10Mg: 44.8
+  stl_triangles: 2034
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.7333
+      up_axis: y
+      turn_deg: 0.0
+      footprint_mm:
+      - 45.0
+      - 30.0
+      height_mm: 15.0
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.7014
+      up_axis: y
+      footprint_dia_mm: 51.04
+      height_mm: 15.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.4385
+      up_axis: z
+      footprint_dia_mm: 47.43
+      height_mm: 30.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: T3 (112 x 51 mm, 11 mm tall)
+  best_scale: 0.7333
+  fine_features:
+  - none flagged
+  verdict: does not fit full size; best is 0.733x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section)
+files:
+  step: restor3d-axiom-psr-titanium-resection-guides.step
+  stl: restor3d-axiom-psr-titanium-resection-guides.stl
+  render: render.png
+section_suggestion: A 10 mm slab through the horizontal saw slot, lying flat.
+field:
+  field: medical-implants
+  regulator: FDA 510(k) K223326 (2023-03-30)
+  site: foot-ankle
+  status: production; FDA cleared 2023-03 [S1]

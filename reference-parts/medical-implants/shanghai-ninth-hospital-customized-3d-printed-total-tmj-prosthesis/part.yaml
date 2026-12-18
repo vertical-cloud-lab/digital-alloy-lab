@@ -1,0 +1,141 @@
+slug: shanghai-ninth-hospital-customized-3d-printed-total-tmj-prosthesis
+part: Shanghai Ninth People's Hospital customized total TMJ prosthesis, printed Ti-6Al-4V mandibular handle, typical
+  adult case (Arcam A1)
+catalog_id: shanghai-ninth-hospital-customized-3d-printed-total-tmj-prosthesis
+generated_utc: '2026-12-18T00:06:27Z'
+fidelity:
+  grade: D
+  reason: the handle is patient specific and S1 gives no dimensions; this is a typical adult handle of its class
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: 3D printed on an Arcam A1 (an EBM machine; S1 does not name the process)
+material: Ti-6Al-4V
+sources:
+  S1:
+    title: 'An innovative total temporomandibular joint prosthesis with customized design and 3D printing additive
+      fabrication: a prospective clinical study'
+    org: Zheng J, Chen X, Jiang W, et al.; Journal of Translational Medicine 17:4
+    date: '2019-01-03'
+    url: https://doi.org/10.1186/s12967-018-1759-1
+    license: CC BY 4.0
+    used_for: three components (UHMWPE fossa, CoCrMo condylar head on a machine taper, Ti-6Al-4V mandibular handle
+      printed on an Arcam A1, bone face sandblasted); screws to the ramus; figures of the parts, no dimensions
+dimensions:
+  plate_len:
+    value: 45.0
+    unit: mm
+    source: 'est.: handle length along the adult ramus, below the neck'
+    uncertainty: +-8
+  plate_w:
+    value: 12.0
+    unit: mm
+    source: 'est.: handle width'
+    uncertainty: +-3
+  plate_t:
+    value: 3.0
+    unit: mm
+    source: 'est.: handle thickness'
+    uncertainty: +-1
+  neck_len:
+    value: 8.0
+    unit: mm
+    source: 'est.: neck from the plate''s top to the taper'
+    uncertainty: +-3
+  neck_d:
+    value: 7.0
+    unit: mm
+    source: 'est.: round neck diameter'
+    uncertainty: +-1.5
+  taper_len:
+    value: 7.0
+    unit: mm
+    source: 'est.: male taper for the CoCrMo condylar head (S1: machine taper)'
+    uncertainty: +-2
+  taper_d0:
+    value: 6.0
+    unit: mm
+    source: 'est.: taper diameter at its base'
+    uncertainty: +-1
+  taper_angle:
+    value: 3.0
+    unit: deg
+    source: 'est.: taper half-angle'
+    uncertainty: +-1.5
+  hole_n:
+    value: 6
+    unit: count
+    source: 'est.: screw holes (TMJ handles usually take five to eight)'
+    uncertainty: +-2
+  hole_d:
+    value: 2.3
+    unit: mm
+    source: 'est.: clearance for 2.0 mm screws'
+    uncertainty: +-0.3
+  hole_pitch:
+    value: 6.0
+    unit: mm
+    source: 'est.: hole spacing along the plate'
+    uncertainty: +-1.5
+plausible_features:
+- a flat 45 x 12 x 3 mm plate along the ramus's posterior border
+- six staggered 2.3 mm screw holes
+- a 7 mm round neck ending in a 3 deg male taper for the condylar head
+pins_down:
+- printed Ti-6Al-4V handle (Arcam A1), sandblasted bone face, screwed to the ramus (S1)
+- CoCrMo condylar head on a machine taper, UHMWPE fossa (S1, not modeled)
+still_guessed:
+- every dimension (patient specific)
+- the plate's contour on the ramus
+- hole count and pattern
+- the taper's size
+model:
+  bbox_mm:
+  - 12.0
+  - 6.998
+  - 59.99
+  volume_mm3: 1982.7
+  valid_solid: true
+  mass_g_in_original_material: 8.8
+  mass_g_in_AlSi10Mg: 5.3
+  stl_triangles: 2816
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 1.5719
+      up_axis: y
+      turn_deg: 68.0
+      footprint_mm:
+      - 58.1
+      - 29.74
+      height_mm: 7.0
+      fits_full_size: true
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.5956
+      up_axis: x
+      footprint_dia_mm: 60.11
+      height_mm: 12.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.346
+      up_axis: x
+      footprint_dia_mm: 60.11
+      height_mm: 12.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on:
+  - T3 (112 x 51 mm, 11 mm tall)
+  best_bed: T3 (112 x 51 mm, 11 mm tall)
+  best_scale: 1.0
+  fine_features:
+  - none flagged
+  verdict: fits full size on T3 (112 x 51 mm, 11 mm tall)
+files:
+  step: shanghai-ninth-hospital-customized-3d-printed-total-tmj-prosthesis.step
+  stl: shanghai-ninth-hospital-customized-3d-printed-total-tmj-prosthesis.stl
+  render: render.png
+section_suggestion: the whole handle fits FT-1 at full size laid flat
+field:
+  field: medical-implants
+  regulator: custom device in clinical study (ChiCTR-ONC-16009712)
+  site: cmf
+  status: tested; clinical study 2016-2017, published 2019 [S1]
