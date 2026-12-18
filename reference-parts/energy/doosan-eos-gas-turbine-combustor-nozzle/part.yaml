@@ -1,0 +1,133 @@
+slug: doosan-eos-gas-turbine-combustor-nozzle
+part: Doosan gas turbine combustor nozzle with internal channels (LPBF on EOS systems)
+catalog_id: doosan-eos-gas-turbine-combustor-nozzle
+generated_utc: '2026-12-18T03:15:32Z'
+fidelity:
+  grade: D
+  reason: The EOS case study (read) gives results (50 % shorter lead time, 68 % less unmixed fuel, NOx 15 ppm) but
+    no dimension, alloy or drawing; the nozzle is a typical premix nozzle with internal channels.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: LPBF
+material: Ni-based (alloy not stated)
+sources:
+  S1:
+    title: Doosan Achieves Unmatched Efficiency in Gas Turbine Parts
+    org: EOS case study
+    date: n.d.
+    url: https://3d.eos.info/case-study-doosan
+    license: copyrighted, cited only
+    used_for: 'page read for this reconstruction: several EOS 3D printing systems (no model named); nozzle production
+      lead time cut by 50 %; complex internal channel design cut unmixed fuel by 68 %; NOx as low as 15 ppm and
+      CO 10 ppm; no dimensions, material or part count'
+  S2:
+    title: 'Edison literature search: industrial and power-generation gas turbines'
+    org: this repository, edison/gas-turbines-power/answer.md
+    date: '2026-12-17'
+    url: edison/gas-turbines-power/answer.md
+    license: search summary (ours)
+    used_for: summary
+dimensions:
+  od:
+    value: 64.0
+    unit: mm
+    source: 'est.: premix nozzle of a heavy-duty can combustor'
+    uncertainty: +-35 %
+  bore:
+    value: 42.0
+    unit: mm
+    source: plausible
+    uncertainty: +-12
+  length:
+    value: 95.0
+    unit: mm
+    source: est.
+    uncertainty: +-35 %
+  channels:
+    value: 8
+    unit: count
+    source: 'plausible: axial fuel channels in the shell wall'
+    uncertainty: +-4
+  channel_dia:
+    value: 3.0
+    unit: mm
+    source: plausible
+    uncertainty: +-1
+  jet_dia:
+    value: 1.0
+    unit: mm
+    source: 'plausible: radial fuel jets into the bore'
+    uncertainty: unknown
+  vanes:
+    value: 10
+    unit: count
+    source: 'plausible: inner swirler'
+    uncertainty: +-4
+  vane_t:
+    value: 2.2
+    unit: mm
+    source: plausible
+    uncertainty: +-0.8
+  hub_od:
+    value: 14.0
+    unit: mm
+    source: plausible
+    uncertainty: +-5
+plausible_features:
+- 64 mm OD, 95 mm long
+- eight 3 mm axial channels in the shell wall, four rows of 1 mm radial jets
+- an inner 10-vane swirler on a 14 mm hub
+- alloy (not named)
+pins_down:
+- internal-channel combustor nozzle, LPBF on several EOS systems (S1)
+- lead time down 50 %, unmixed fuel down 68 %, NOx as low as 15 ppm and CO 10 ppm (S1)
+still_guessed:
+- all dimensions
+- channel layout
+- alloy
+- whether these nozzles are in service
+model:
+  bbox_mm:
+  - 76.0
+  - 75.964
+  - 95.0
+  volume_mm3: 186502.2
+  valid_solid: true
+  mass_g_in_original_material: 1529.3
+  mass_g_in_AlSi10Mg: 498.0
+  stl_triangles: 11804
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.1448
+      up_axis: y
+      turn_deg: 0.0
+      footprint_mm:
+      - 76.0
+      - 95.0
+      height_mm: 75.96
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.1975
+      up_axis: y
+      footprint_dia_mm: 118.2
+      height_mm: 75.96
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.176
+      up_axis: y
+      footprint_dia_mm: 118.2
+      height_mm: 75.96
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.1975
+  fine_features:
+  - 'smallest channel/hole 0.198 mm at 0.198 scale: BELOW FT-1''s resolution (< 0.4 mm, est.)'
+  verdict: does not fit full size; best is 0.198x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: doosan-eos-gas-turbine-combustor-nozzle.step
+  stl: doosan-eos-gas-turbine-combustor-nozzle.stl
+  render: render.png
+section_suggestion: an 11 mm slice through the jet row (z 37-48 from the inlet), 64 mm OD, full size on the T3 plate

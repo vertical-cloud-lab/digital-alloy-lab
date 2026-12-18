@@ -1,0 +1,30 @@
+{
+ "slug": "mcgill-nrc-premix-micromix-h2-injector-array",
+ "piece": "one-injector-24mm",
+ "scale": 1.0,
+ "tests": "one premix/micromix injector at full size with its bore and fuel passages, in the D40 circle",
+ "extent_mm": [
+  24.0,
+  24.0,
+  14.0
+ ],
+ "volume_mm3": 6206.4,
+ "watertight": true,
+ "ft1_verdict": "fits full size on D40 (39.8 mm, 15 mm tall)",
+ "ft1_best_bed": "D40 (39.8 mm, 15 mm tall)",
+ "fits_full_size_on": [
+  "D40 (39.8 mm, 15 mm tall)"
+ ],
+ "fine_features": [
+  "none flagged"
+ ],
+ "cut": {
+  "kind": "box",
+  "x0": -12,
+  "x1": 12,
+  "y0": -12,
+  "y1": 12,
+  "z0": -0.5,
+  "z1": 14.5
+ }
+}

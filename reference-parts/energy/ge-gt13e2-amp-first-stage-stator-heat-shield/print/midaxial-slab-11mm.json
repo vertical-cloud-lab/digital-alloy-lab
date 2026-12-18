@@ -1,0 +1,30 @@
+{
+ "slug": "ge-gt13e2-amp-first-stage-stator-heat-shield",
+ "piece": "midaxial-slab-11mm",
+ "scale": 1.0,
+ "tests": "an 11 mm slab across the shield at mid-axial position: the cooling cavity, hot wall and effusion holes",
+ "extent_mm": [
+  20.0,
+  103.3,
+  11.0
+ ],
+ "volume_mm3": 8648.1,
+ "watertight": true,
+ "ft1_verdict": "fits full size on T3 (112 x 51 mm, 11 mm tall)",
+ "ft1_best_bed": "T3 (112 x 51 mm, 11 mm tall)",
+ "fits_full_size_on": [
+  "T3 (112 x 51 mm, 11 mm tall)"
+ ],
+ "fine_features": [
+  "none flagged"
+ ],
+ "cut": {
+  "kind": "box",
+  "x0": -2.5,
+  "x1": 25.5,
+  "y0": -52,
+  "y1": 52,
+  "z0": -5.5,
+  "z1": 5.5
+ }
+}
