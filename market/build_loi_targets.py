@@ -4,8 +4,8 @@
 Ranks letter-of-intent (LOI) targets by likelihood x value, fills each row's volume from
 market/part_volumes.csv (thread 1, DAL issue 570) when that file exists, writes the top
 targets per part into market/LOI_README.md between its BEGIN/END markers, and checks the
-output for things a public repo must not hold (e-mail addresses, phone numbers, names at
-government labs).
+output for things a public repo must not hold (e-mail addresses, phone numbers, street
+addresses, names at government labs) in the CSV and in every markdown file this thread writes.
 
 Usage:
     python market/build_loi_targets.py            # write loi_targets.csv and the README table
@@ -107,6 +107,12 @@ COLUMNS = [
 EMAIL_RE = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}")
 PHONE_RE = re.compile(r"(\+?1[\s.-]?)?\(?\b\d{3}\)?[\s.-]\d{3}[\s.-]\d{4}\b")
 URL_RE = re.compile(r"https?://\S+")
+# A US street address: house number, optional direction, one to three capitalized words, a street suffix.
+STREET_RE = re.compile(
+    r"\b\d{1,6}\s+(?:[NSEW]\.?\s+)?(?:[A-Z][A-Za-z]+\s+){1,3}"
+    r"(?:St|Street|Ave|Avenue|Rd|Road|Blvd|Boulevard|Dr|Drive|Ln|Lane|Way|Ct|Court|Pkwy|Parkway|Hwy|Highway"
+    r"|Pl|Place|Cir|Circle|Ter|Terrace)\b"
+)
 BANNED_WORDS = re.compile(r"\b(halite|investor|investors|term sheet|valuation)\b", re.IGNORECASE)
 
 VOLUME_PLACEHOLDER = (
@@ -313,6 +319,8 @@ def validate(rows, parts):
         if PHONE_RE.search(text):
             errors.append(f"{tag}: looks like a phone number")
         prose = URL_RE.sub(" ", text)  # URLs can hold words like 'investors' in a path
+        if STREET_RE.search(prose):
+            errors.append(f"{tag}: looks like a street address: {STREET_RE.search(prose).group(0)!r}")
         if BANNED_WORDS.search(prose):
             errors.append(f"{tag}: mentions {BANNED_WORDS.search(prose).group(0)!r}")
     return errors
@@ -338,6 +346,22 @@ def check_outreach(limit=170):
         if EMAIL_RE.search(mail) or PHONE_RE.search(mail):
             errors.append(f"{path.name}: '{title.strip()}' holds an e-mail address or phone number")
     return errors, counts
+
+
+def check_docs():
+    """The README, letters, template and e-mails must hold no e-mail address, phone number or street address."""
+    errors = []
+    for name in ("LOI_README.md", "loi_letters.md", "loi_template.md", "loi_outreach.md"):
+        path = HERE / name
+        if not path.exists():
+            continue
+        text = URL_RE.sub(" ", path.read_text(encoding="utf-8"))
+        for label, pattern in (("an e-mail address", EMAIL_RE), ("a phone number", PHONE_RE),
+                               ("a street address", STREET_RE)):
+            m = pattern.search(text)
+            if m:
+                errors.append(f"{name}: looks like {label}: {m.group(0)!r}")
+    return errors
 
 
 def readme_table(rows, parts, vol_note):
@@ -444,7 +468,7 @@ def main():
     rows = rank([row_for(t, parts, volumes) for t in targets])
     errors = validate(rows, parts)
     mail_errors, mail_counts = check_outreach()
-    errors += mail_errors
+    errors += mail_errors + check_docs()
     if mail_counts:
         print("outreach words: " + ", ".join(f"{k.split('.')[0]}: {v}" for k, v in mail_counts.items()))
     if errors:
