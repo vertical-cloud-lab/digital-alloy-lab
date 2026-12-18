@@ -2634,6 +2634,11 @@ targets:
       New aluminum alloys and process windows for higher-frequency printed horns, and a printed-versus-electroformed
       comparison at 118 GHz.
     letter_part: 118.75 GHz corrugated feed horn
+    letter_volume_hint: >-
+      One satellite antenna of 1,600 printed RF components, designed, built and tested at Vitesse's Longmont antenna
+      center and delivered in under two years; Vitesse added two printers in 2025 to those it has run since 2021 (May
+      2025):
+      https://www.prweb.com/releases/vitesse-announces-multi-million-dollar-expansion-of-its-additive-manufacturing-capability-302444654.html
     letter_qualification_route: >-
       Space qualification of printed feed assemblies, which its 2023 paper says it completed for K/Ka-band feeds, plus
       RF test; a printed Vitesse antenna flew on Tomorrow.io's Tomorrow-R1 (launched May 2023).
