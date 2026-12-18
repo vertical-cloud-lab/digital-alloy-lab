@@ -44,7 +44,7 @@ Sources: [S1](https://events.sme.org/event/rapid-tct-2025/planning/UGxhbm5pbmdfO
 
 **Grade D** · LPBF (SLM) · Ni-based (alloy not stated) · 84 × 84 × 70 mm · FT-1: 0.21x on D40 · status: in service (field validated by 2017) · [`siemens-sgt-1000f-am-pilot-burner-head/`](siemens-sgt-1000f-am-pilot-burner-head/RECONSTRUCTION.md)
 
-Sources: [S2](https://doi.org/10.1007/s00170-023-11396-z) Improving the efficiency of gas turbines by additive manufacturing (Sheykhpoor et al.)
+Sources: [S2](https://doi.org/10.1007/s00170-023-11396-z) Improving efficiency of micro gas turbine systems by integration of combustor and recupera
 
 ### Siemens SGT-A05 aeroderivative gas turbine premixer, made by AM
 
@@ -92,7 +92,7 @@ Sources: [S1](https://www.power-eng.com/gas/turbines/man-diesel-turbo-now-3d-pri
 
 **Grade D** · LPBF (metal AM; process named only at program level) · Ni-based (alloy not stated) · 170 × 170 × 272 mm · FT-1: 0.088x on D40 · status: production (offered as serial AM burners for... · [`siemens-sgt-600-700-800-am-dle-burner/`](siemens-sgt-600-700-800-am-dle-burner/RECONSTRUCTION.md)
 
-Sources: [S3](https://doi.org/10.1051/e3sconf/202566301011) Gas turbines performance improvement enabled by additively manufactured components (Navrot
+Sources: [S3](https://doi.org/10.1051/e3sconf/202566301011) Gas turbines performance improvement enabled by additive manufacturing (Navrotsky et al.)
 
 ### Siemens SGT5/6-8000H burner swirler, printed 16 to a build
 
@@ -497,7 +497,7 @@ Sources: [S1](https://doi.org/10.3390/met13030617) Binder Jet Additive Manufactu
 
 **Grade C** · LPBF · Maraging 300 · 255 × 76 × 76 mm · FT-1: 0.14x on T3 · status: prototype (dynamometer tests planned, 2021) · [`ornl-sandia-auto-indexer-vane-motor-rotor/`](ornl-sandia-auto-indexer-vane-motor-rotor/RECONSTRUCTION.md)
 
-Sources: [S1](https://doi.org/10.2172/1888139) Additive manufacturing case study (2021 Geothermal Rising Conference slides) · [S2](https://doi.org/10.2172/1778076) Study of additive manufacturing applications to geothermal technologies: final project rep · [S3](edison/geothermal-hydro-plant-spares/answer.md) Edison literature search: geothermal, hydropower, wind, grid and plant spares · [S4](https://www.osti.gov/biblio/1838582) Auto indexer for percussive hammers: final report (SAND2022-0046)
+Sources: [S1](https://doi.org/10.2172/1888139) Geothermal additive manufacturing case study (2021 Geothermal Rising Conference slides) · [S2](https://doi.org/10.2172/1778076) Study of additive manufacturing applications to geothermal technologies: final project rep · [S3](edison/geothermal-hydro-plant-spares/answer.md) Edison literature search: geothermal, hydropower, wind, grid and plant spares · [S4](https://www.osti.gov/biblio/1838582) Auto indexer for percussive hammers: final report (SAND2022-0046)
 
 ### DET Diamond ETIP all-metal geothermal packer: printed Inconel 718 sleeve (482.6 mm tall, OD 119.4 mm)
 

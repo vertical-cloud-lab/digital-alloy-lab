@@ -15,10 +15,9 @@ S = [
     Source("S1", "Development and validation under engine operation environment of additively manufactured hot "
            "turbine parts (Lindbaeck, Frankolin, Tuneskog, Karlsson, Wang)", "Siemens Energy, ASME Turbo Expo "
            "GT2023-103771", "2023", "https://doi.org/10.1115/gt2023-103771", "copyrighted, cited only",
-           "HS1: stator-side hot-gas-path part between vane platforms and casing; LPBF on EOS M400-4; about 80 C lower "
-           "average metal temperature through in-wall channel placement, no significant cooling-air saving; "
-           "full-load engine validation, hot-air thermography, water test, cut-up; alloy and size not published "
-           "(read through the Edison literature answer, not the full text)"),
+           "HS1: stator-side hot-gas-path part between vane platforms and casing; about 80 C lower average metal temperature "
+           "through in-wall channel placement, no significant cooling-air saving; "
+           "read in full from the Chalmers research repository copy (research.chalmers.se/en/publication/538796): the cast aerodynamic shape was kept and only the cooling changed, the impingement plate giving way to in-wall channels whose pitch and size were set locally; built on EOS M400-4 machines; checked by cold flow, hot-air thermography, water test, cut-ups and test bars; thermo-crystal test at full load in the SGT-800 test rig at Finspang in June 2021 (three AM vane 1, four AM HS1 and three AM vane 2, 1,342 crystals in all); long-term validation in a customer engine planned; no dimension, drawing, scale, alloy or mass is given"),
 ]
 d = {
     "r_hot": Dim(300.0, "est.: first-stage blade tip radius of a ~50 MW engine", "+-15 %"),
@@ -94,7 +93,7 @@ part = Part(
     section_axis="z",
     section_at=30.0,
     view=(1.0, -1.1, 0.7),
-    role="Stationary heat shield (ring segment) of the first turbine stage of the ~50 MW Siemens Energy SGT-800, "
+    role="Stationary heat shield (ring segment) of the first turbine stage of the Siemens Energy SGT-800 (43 MW at its 1997 launch, up to 62 MW today, S1), "
          "between the vane platforms and the casing. The AM version with in-wall channels ran about 80 C cooler on "
          "average than the cast one (S1).",
     method="""

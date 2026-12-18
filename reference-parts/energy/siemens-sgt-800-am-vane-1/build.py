@@ -16,7 +16,8 @@ S = [
     Source("S1", "Development and validation under engine operation environment of additively manufactured hot "
            "turbine parts (Lindbaeck, Frankolin, Tuneskog, Karlsson, Wang)", "Siemens Energy, ASME Turbo Expo "
            "GT2023-103771", "2023", "https://doi.org/10.1115/gt2023-103771", "copyrighted, cited only",
-           "Vane 1 AM redesign with in-wall channels close to the hot-gas surface; LPBF on EOS M400-4; full-load engine validation with thermocouples and thermo-crystals, hot-air thermography, water test and cut-up; more than 20% cooling-air saving and 56 C lower average metal temperature; alloy, dimensions and mass not published; read through the Edison literature answer, not the full text"),
+           "AM vane 1: more than 20% less cooling air than the cast vane and a 56 C lower average metal temperature (the maximum about as much lower); "
+           "read in full from the Chalmers research repository copy (research.chalmers.se/en/publication/538796): the cast aerodynamic shape was kept and only the cooling changed, the impingement plate giving way to in-wall channels whose pitch and size were set locally; built on EOS M400-4 machines; checked by cold flow, hot-air thermography, water test, cut-ups and test bars; thermo-crystal test at full load in the SGT-800 test rig at Finspang in June 2021 (three AM vane 1, four AM HS1 and three AM vane 2, 1,342 crystals in all); long-term validation in a customer engine planned; no dimension, drawing, scale, alloy or mass is given"),
     Source("S2", "Gas turbines performance improvement enabled by additive manufacturing (Navrotsky et al.)",
            "Siemens Energy, E3S Web of Conferences 663, 01011 (IGTC 2025)", "2025",
            "https://doi.org/10.1051/e3sconf/202566301011", "CC BY 4.0",
@@ -153,7 +154,7 @@ part = Part(
     section_axis="z",
     section_at=H * 0.45,
     view=(0.9, -1.2, 0.7),
-    role="First-stage turbine guide vane (nozzle) of the ~50 MW Siemens Energy SGT-800: it turns the combustor gas onto the first rotor and sees the highest gas temperatures. Redesigned for LPBF with in-wall channels, it saved more than 20% cooling air and ran 56 C cooler on average than the cast vane (S1).",
+    role="First-stage turbine guide vane (nozzle) of the Siemens Energy SGT-800 (43 MW at its 1997 launch, up to 62 MW today, S1): it turns the combustor gas onto the first rotor and sees the highest gas temperatures. Redesigned for LPBF with in-wall channels, it saved more than 20% cooling air and ran 56 C cooler on average than the cast vane (S1).",
     method="""
 1. S1 gives the concept and results: in-wall cooling channels close to the hot surface, LPBF on an EOS M400-4,
    more than 20% less cooling air and 56 C lower average metal temperature. No dimensions are published.

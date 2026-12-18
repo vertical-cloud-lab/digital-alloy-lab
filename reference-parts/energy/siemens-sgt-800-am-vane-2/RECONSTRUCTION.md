@@ -1,8 +1,8 @@
 # Siemens SGT-800 AM Vane 2 (second-stage vane, LPBF, cantilevered, in-wall cooling channels): reconstruction
 
-Second-stage turbine guide vane of the ~50 MW Siemens Energy SGT-800, held by a console at its outer platform only. Redesigned for LPBF with in-wall cooling channels it ran about 80 C cooler on average than the cast vane (S1, S2).
+Second-stage turbine guide vane of the Siemens Energy SGT-800 (43 MW at its 1997 launch, up to 62 MW today, S1), held by a console at its outer platform only. Redesigned for LPBF with in-wall cooling channels it ran about 70 C cooler on average than the cast vane (S1, S2).
 
-Catalog row `siemens-sgt-800-am-vane-2` in [`../catalog.md`](../catalog.md). Process LPBF (EOS M400-4), material Ni-based (alloy not stated). **Fidelity D**: Lindbaeck et al. (S1) publish the process and the temperature result (about 80 C lower average metal temperature) and Navrotsky et al. (S2) that the vane is attached by a console at the outer platform, but no dimension; every size and the channel layout are estimates.
+Catalog row `siemens-sgt-800-am-vane-2` in [`../catalog.md`](../catalog.md). Process LPBF (EOS M400-4), material Ni-based (alloy not stated). **Fidelity D**: Lindbaeck et al. (S1) publish the process and the temperature result (about 70 C lower average metal temperature) and Navrotsky et al. (S2) that the vane is attached by a console at the outer platform, but no dimension; every size and the channel layout are estimates.
 
 Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its source), [`siemens-sgt-800-am-vane-2.step`](siemens-sgt-800-am-vane-2.step), [`siemens-sgt-800-am-vane-2.stl`](siemens-sgt-800-am-vane-2.stl), [`part.yaml`](part.yaml), [`render.png`](render.png). Rebuild with `python build.py` in the CadQuery environment.
 
@@ -12,14 +12,14 @@ Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its 
 
 | Id | Source | License | Used for |
 |---|---|---|---|
-| S1 | [Development and validation under engine operation environment of additively manufactured hot turbine parts (Lindbaeck, Frankolin, Tuneskog, Karlsson, Wang)](https://doi.org/10.1115/gt2023-103771) (Siemens Energy, ASME Turbo Expo GT2023-103771, 2023) | copyrighted, cited only | Vane 2 AM redesign, LPBF on an EOS M400-4, about 80 C lower average metal temperature; full-load engine validation with thermocouples and thermo-crystals; alloy, dimensions and mass not published; read through the Edison literature answer, not the full text |
+| S1 | [Development and validation under engine operation environment of additively manufactured hot turbine parts (Lindbaeck, Frankolin, Tuneskog, Karlsson, Wang)](https://doi.org/10.1115/gt2023-103771) (Siemens Energy, ASME Turbo Expo GT2023-103771, 2023) | copyrighted, cited only | AM vane 2: about 70 C lower average metal temperature than the cast vane (no significant cooling-air saving); cut-ups shown for vane 2; read in full from the Chalmers research repository copy (research.chalmers.se/en/publication/538796): the cast aerodynamic shape was kept and only the cooling changed, the impingement plate giving way to in-wall channels whose pitch and size were set locally; built on EOS M400-4 machines; checked by cold flow, hot-air thermography, water test, cut-ups and test bars; thermo-crystal test at full load in the SGT-800 test rig at Finspang in June 2021 (three AM vane 1, four AM HS1 and three AM vane 2, 1,342 crystals in all); long-term validation in a customer engine planned; no dimension, drawing, scale, alloy or mass is given |
 | S2 | [Gas turbines performance improvement enabled by additive manufacturing (Navrotsky et al.)](https://doi.org/10.1051/e3sconf/202566301011) (Siemens Energy, E3S Web of Conferences 663, 01011 (IGTC 2025), 2025) | CC BY 4.0 | the SGT-800 second-stage vane is attached by a console at the outer platform only, so aerodynamic loads raise its stress (pp. 7-9, as cited in the Edison answer) |
 
 No third-party image that is not public domain or openly licensed is committed; such sources are cited above by link and figure.
 
 ## Method
 
-1. S1 gives the process (LPBF on an EOS M400-4), the full-load engine validation and the result: about 80 C lower
+1. S1 gives the process (LPBF on an EOS M400-4), the full-load engine validation and the result: about 70 C lower
    average metal temperature. S2 gives the console attachment at the outer platform. No dimensions are published.
 2. Sizes are estimates for a ~50 MW engine's second vane: 96 mm span, 68 mm chord, 34 vanes on a 370 mm radius.
 3. The section is a circular-arc camber (62 deg turning) with a NACA-like thickness; 34 channels of 1.1 mm sit 1.8 mm
@@ -46,7 +46,7 @@ No third-party image that is not public domain or openly licensed is committed; 
 
 ## What the evidence pins down
 
-- AM redesign of the SGT-800 second-stage vane, LPBF on an EOS M400-4, about 80 C lower average metal temperature than the cast vane (S1)
+- AM redesign of the SGT-800 second-stage vane, LPBF on an EOS M400-4, about 70 C lower average metal temperature than the cast vane (S1)
 - console attachment at the outer platform only, with higher stress from aerodynamic loads (S2)
 - validated at full load in an engine; customer-engine implementation planned (S1)
 

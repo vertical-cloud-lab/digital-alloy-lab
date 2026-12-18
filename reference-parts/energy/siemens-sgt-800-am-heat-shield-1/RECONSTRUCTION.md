@@ -1,6 +1,6 @@
 # Siemens SGT-800 AM Heat Shield 1 (first-stage ring segment, LPBF, in-wall cooling channels): reconstruction
 
-Stationary heat shield (ring segment) of the first turbine stage of the ~50 MW Siemens Energy SGT-800, between the vane platforms and the casing. The AM version with in-wall channels ran about 80 C cooler on average than the cast one (S1).
+Stationary heat shield (ring segment) of the first turbine stage of the Siemens Energy SGT-800 (43 MW at its 1997 launch, up to 62 MW today, S1), between the vane platforms and the casing. The AM version with in-wall channels ran about 80 C cooler on average than the cast one (S1).
 
 Catalog row `siemens-sgt-800-am-heat-shield-1` in [`../catalog.md`](../catalog.md). Process LPBF (EOS M400-4), material Ni-based (alloy not stated). **Fidelity D**: Lindbaeck et al. (S1) give the role, the process and the 80 C temperature result but no dimension or drawing read for this model; the segment's size, hooks and channel layout are estimates.
 
@@ -12,7 +12,7 @@ Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its 
 
 | Id | Source | License | Used for |
 |---|---|---|---|
-| S1 | [Development and validation under engine operation environment of additively manufactured hot turbine parts (Lindbaeck, Frankolin, Tuneskog, Karlsson, Wang)](https://doi.org/10.1115/gt2023-103771) (Siemens Energy, ASME Turbo Expo GT2023-103771, 2023) | copyrighted, cited only | HS1: stator-side hot-gas-path part between vane platforms and casing; LPBF on EOS M400-4; about 80 C lower average metal temperature through in-wall channel placement, no significant cooling-air saving; full-load engine validation, hot-air thermography, water test, cut-up; alloy and size not published (read through the Edison literature answer, not the full text) |
+| S1 | [Development and validation under engine operation environment of additively manufactured hot turbine parts (Lindbaeck, Frankolin, Tuneskog, Karlsson, Wang)](https://doi.org/10.1115/gt2023-103771) (Siemens Energy, ASME Turbo Expo GT2023-103771, 2023) | copyrighted, cited only | HS1: stator-side hot-gas-path part between vane platforms and casing; about 80 C lower average metal temperature through in-wall channel placement, no significant cooling-air saving; read in full from the Chalmers research repository copy (research.chalmers.se/en/publication/538796): the cast aerodynamic shape was kept and only the cooling changed, the impingement plate giving way to in-wall channels whose pitch and size were set locally; built on EOS M400-4 machines; checked by cold flow, hot-air thermography, water test, cut-ups and test bars; thermo-crystal test at full load in the SGT-800 test rig at Finspang in June 2021 (three AM vane 1, four AM HS1 and three AM vane 2, 1,342 crystals in all); long-term validation in a customer engine planned; no dimension, drawing, scale, alloy or mass is given |
 
 No third-party image that is not public domain or openly licensed is committed; such sources are cited above by link and figure.
 

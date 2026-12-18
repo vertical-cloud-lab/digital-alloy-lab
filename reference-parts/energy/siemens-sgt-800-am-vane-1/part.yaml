@@ -1,7 +1,7 @@
 slug: siemens-sgt-800-am-vane-1
 part: Siemens SGT-800 AM Vane 1 (first-stage nozzle vane, LPBF, in-wall cooling channels)
 catalog_id: siemens-sgt-800-am-vane-1
-generated_utc: '2026-12-18T03:00:25Z'
+generated_utc: '2026-12-18T11:23:55Z'
 fidelity:
   grade: D
   reason: Lindbaeck et al. (S1) publish the concept (in-wall channels near the hot surface), the process and the
@@ -19,10 +19,13 @@ sources:
     date: '2023'
     url: https://doi.org/10.1115/gt2023-103771
     license: copyrighted, cited only
-    used_for: Vane 1 AM redesign with in-wall channels close to the hot-gas surface; LPBF on EOS M400-4; full-load
-      engine validation with thermocouples and thermo-crystals, hot-air thermography, water test and cut-up; more
-      than 20% cooling-air saving and 56 C lower average metal temperature; alloy, dimensions and mass not published;
-      read through the Edison literature answer, not the full text
+    used_for: 'AM vane 1: more than 20% less cooling air than the cast vane and a 56 C lower average metal temperature
+      (the maximum about as much lower); read in full from the Chalmers research repository copy (research.chalmers.se/en/publication/538796):
+      the cast aerodynamic shape was kept and only the cooling changed, the impingement plate giving way to in-wall
+      channels whose pitch and size were set locally; built on EOS M400-4 machines; checked by cold flow, hot-air
+      thermography, water test, cut-ups and test bars; thermo-crystal test at full load in the SGT-800 test rig
+      at Finspang in June 2021 (three AM vane 1, four AM HS1 and three AM vane 2, 1,342 crystals in all); long-term
+      validation in a customer engine planned; no dimension, drawing, scale, alloy or mass is given'
   S2:
     title: Gas turbines performance improvement enabled by additive manufacturing (Navrotsky et al.)
     org: Siemens Energy, E3S Web of Conferences 663, 01011 (IGTC 2025)
