@@ -48,7 +48,9 @@ alignment training and its records (P-06c's level L, `forms/alignment-log.csv`),
 maintenance procedure the LSO's office also asked for (`budget-35k/README.md`, "Kept"). After the independent review
 of these four (§6), three of the LSO's answers come before S2's first emission: how the scan controller board's beam
 permit is made before the gas exists (LSO-L4), a PERMIT RESET outside the board's box (LSO-L5), and who may align
-before anyone holds level L (LSO-L7).
+before anyone holds level L (LSO-L7). Two gaps in the machine hold the first build as well: the board's PERMIT RESET
+has no panel button yet, and `ftctl` can't purge without the exhaust's O₂ transmitter (G6), which the $35k plan defers
+(§4 findings 20 and 22).
 
 ## 2. The forms
 
