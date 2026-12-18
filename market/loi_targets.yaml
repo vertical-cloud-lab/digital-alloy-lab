@@ -2472,13 +2472,16 @@ targets:
     region: utah
     target_type: rf-component-maker
     relation_to_part: >-
-      makes: metal-printed antennas and integrated waveguide parts (company says 1-50 GHz, LEO and space-rated systems);
-      printed an aluminum orthomode transducer on an SLM500 for NRAO (partnership announced Feb 2022).
+      makes: metal-printed antennas and integrated waveguide parts (company says 1-50 GHz, LEO and space-rated
+      systems); printed an aluminum orthomode transducer on an SLM500 for NRAO (partnership announced Feb 2022); holds
+      a US patent (granted May 2025) on dual-band printed antenna feeds, a coaxial horn around a circular horn made as
+      one piece by metal additive manufacturing.
     role_to_approach: CEO or chief engineer
     public_speaker: Janos Opra, CEO, Optisys (2022)
     public_speaker_source: https://public.nrao.edu/?p=22503
     email_hook: >-
-      Optisys prints antennas and waveguide parts up to 50 GHz, so you know how fine a printed horn has to be.
+      Optisys prints antennas and waveguides to 50 GHz and patented one-piece printed dual-band feeds, so you know how
+      fine a horn must be.
     gain: >-
       Alloy and process data beyond AlSi10Mg (such as the lab's 319-type alloy) and a test of corrugation resolution
       above its 50 GHz range.
@@ -2490,7 +2493,8 @@ targets:
       Regional small firm built on printed metal RF, backed by a Nikon investment (Nikon also owns SLM Solutions) since
       Sep 2022; may see the lab partly as a competitor.
     value: 4
-    value_reason: Makes the part family for space customers.
+    value_reason: >-
+      Makes the part family for space customers and holds a 2025 patent on one-piece printed dual-band feeds.
     confidence: verified
     sources:
     - https://public.nrao.edu/?p=22503
@@ -2500,12 +2504,16 @@ targets:
     - https://www.nikon.com/news/2022/0914_02.htm
     - >-
       https://3dprint.com/294209/nikon-spending-spree-continues-with-investment-in-3d-printed-antenna-firm-optisys/
+    - https://patents.google.com/patent/US12316003B2/en
     notes: >-
       Its own contact page (read Dec 2026) gives Salt Lake City; NRAO (Feb 2022) gave West Valley City and a NAVAIR
-      profile West Jordan, so it may have moved. Nikon announced an investment on Sep 14, 2022 (stake not stated; 3dprint.com
-      says Optisys runs a fleet of SLM machines). Its own site mentions aluminum only indirectly; the NRAO page names
-      aluminum. Opra's quote is from the 2022 NRAO release. Frame the lab as an alloy and process partner, not a rival
-      supplier.
+      profile West Jordan, so it may have moved. Nikon announced an investment on Sep 14, 2022 (stake not stated;
+      3dprint.com says Optisys runs a fleet of SLM machines). Its own site mentions aluminum only indirectly; the NRAO
+      page names aluminum. Opra's quote is from the 2022 NRAO release. The patent is US 12,316,003 B2, 'Dual-band
+      integrated printed antenna feed' (granted 27 May 2025, priority Jan 2018), assigned to Optisys: feeds with a
+      lower-frequency coaxial horn around a higher-frequency circular horn, 'fabricated as a single piece using metal
+      additive manufacturing'; the text read names no bands. Frame the lab as an alloy and process partner, not a
+      rival supplier.
   - part_id: P6-horn
     target: Space Dynamics Laboratory (Utah State University)
     short_name: Space Dynamics Laboratory

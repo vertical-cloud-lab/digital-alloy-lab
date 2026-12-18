@@ -24,7 +24,7 @@ The best-scoring regional targets, covering all six parts (likelihood x value in
 | 1 | Ogden Air Logistics Complex, Hill AFB: the 574th AMXS (the F-22 depot) and RAPID (its reverse-engineering and AM lab) | P5 (20), P4 (16) | installed the anchor bracket in Dec 2018; BYU's 2022 education partnership agreement with the Air Force covers work with Hill personnel |
 | 2 | Space Dynamics Laboratory, North Logan | P2 (20) | co-designed and qualified the anchor tank with Velo3D (2024) |
 | 3 | Weather Stream (Orbital Micro Systems), Boulder | P6 (20) | flew a printed feedhorn made in the same batch as the anchor on its first satellite (2019) and builds its sounders in-house; NOAA award in Aug 2026 |
-| 4 | Optisys, Salt Lake City | P6 (16) | prints aluminum antennas and waveguides; pitch the lab as an alloy and process partner, not a rival |
+| 4 | Optisys, Salt Lake City | P6 (16) | prints aluminum antennas and waveguides, and patented one-piece printed dual-band feeds (2025); pitch the lab as an alloy and process partner, not a rival |
 | 5 | University of Colorado Boulder, PolarCube team | P6 (16) | designed the anchor horn; ask with Weather Stream, which its professor helped found |
 | 6 | Ursa Major, Berthoud | P1 (16) | prints and hot-fires its own engines; ask for requirements and test data, since it keeps injector designs in-house |
 | 7 | AFLCMC F-22 Division (its program director and product support manager are at Hill) | P5 (15) | the natural signer of an AFWERX Phase II Government Engagement Memorandum for the bracket |
@@ -129,8 +129,8 @@ then the higher value).
   added on 18 Dec (Tomorrow.io and MDA Space USA) had their second reading the same day. The second reading
   corrected most rows and changed five scores, and two more values fell by one later on 18 Dec: BAE's WSF-M row,
   once WMO OSCAR showed its bands, and MDA Space USA's P6 row, by the rubric. All 60 are `verified`: every fact in a
-  row was read on a source page, and open questions and the lab's own proposals are marked in the notes. All 254
-  source links were checked on 18 Dec: 213 open from a script, 30 of the rest through an Internet Archive copy and 9
+  row was read on a source page, and open questions and the lab's own proposals are marked in the notes. All 255
+  source links were checked on 18 Dec: 214 open from a script, 30 of the rest through an Internet Archive copy and 9
   by fetch or search; only BAE's two WSF-M pages (product page and fact sheet) could not be reached from the runner.
 - **Volumes** are thread 1's estimates (issue 570, PR #591: `market/part_volumes.csv` at `d9b69bc6`), plus figures
   specific to the target; rebuild with `--volumes <file> --volumes-ref <commit>`. In the letters the volume is a
