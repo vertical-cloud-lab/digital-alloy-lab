@@ -91,6 +91,18 @@ SECTIONS = {
          "the whole lingual bracket at full size: two 0.457 x 0.635 mm slots at right angles on a 0.4 mm curved "
          "base; tests how small an open slot FT-1 holds in two orientations at once"),
     ],
+    "glasgow-dmls-ti64-planar-twice-folded-ultrasonic-bone-cutter": [
+        ("whole-front-mass", "whole", {}, 1.0,
+         "the whole folded front mass at full size (26.5 x 10 x 10 mm), lying on its side on T3 or D40: five pillars "
+         "with 0.5 mm gaps between them, the feature that cracked in the DMLS original, and a chisel with a 0.2 mm "
+         "edge"),
+    ],
+    "endocon-weber-kp-endocupcut-17-4ph-acetabular-cup-extraction-blade": [
+        ("whole-blade", "whole", {}, 1.0,
+         "the whole curved extraction blade at full size in 17-4PH, one of FT-1's steels: a 1.5 mm blade on a "
+         "50 deg arc with its shank and pivot eye (shape estimated, grade D); blade curvature and distortion after "
+         "removal from the plate"),
+    ],
     "philips-tungsten-2d-antiscatter-grid-cbct": [
         ("lateral-end-25mm", "box", dict(x0=118.13, x1=143.13, y0=-12.5, y1=12.5, z0=0.0, z1=10.0), 1.0,
          "the lower 10 mm of a 25 x 25 mm piece of the focused tungsten grid at full size: 0.1 mm septa on a "

@@ -46,6 +46,17 @@ D25; a 0.2 mm wall on a serial product, grade D because the outline is a mean ea
 [Philips tungsten CBCT grid piece](philips-tungsten-2d-antiscatter-grid-cbct/print/lateral-end-25mm.png) (24 x 25 x 10 mm;
 0.1 mm focused septa on a 2 mm pitch, grade B).
 
+Two parts from the second gap-fill search were cut on 2026-12-18 as well:
+
+- the [Glasgow DMLS Ti-6Al-4V folded ultrasonic front mass](glasgow-dmls-ti64-planar-twice-folded-ultrasonic-bone-cutter/print/whole-front-mass.png)
+  (26.5 x 10 x 10 mm, lying on its side on T3 or D40; grade C). Its five pillars are separated by stated 0.5 mm
+  gaps, at FT-1's limit for open channels, and the paper reports that the DMLS original cracked at the gaps' curved
+  surfaces, so the as-built gap surface is the thing to inspect.
+- the [Endocon endoCupcut 17-4PH cup-extraction blade](endocon-weber-kp-endocupcut-17-4ph-acetabular-cup-extraction-blade/print/whole-blade.png)
+  (25.5 x 22.4 x 14.2 mm on D40). It is grade D (only the alloy, the printer and the 44-72 mm size range are
+  stated), but it is a serial product printed in 17-4PH, one of FT-1's steels, so it is a quick check of curved thin
+  steel against distortion.
+
 Two orthodontic brackets were added on 2026-12-18 and are cut and ready as whole pieces. They are grade D overall,
 but their slots are stated, and the first has a published as-printed benchmark, so either is a quick first test of
 FT-1's slot accuracy:
