@@ -134,28 +134,34 @@ targets:
       CT and water cold-flow of printed elements, then subscale hot-fire on Ursa Major's Colorado stands; NASA-STD-6030
       part classification as the reference
     letter_they_provide: >-
-      element requirements (gap, post, tolerance), alloy choice, CT or flow tests of returned coupons, possibly a
-      hot-fire slot
+      element requirements (gap, post, tolerance), alloy choice, CT or flow tests of returned coupons, possibly a hot-fire
+      slot
     likelihood: 4
     likelihood_reason: >-
-      Regional (Colorado) and AM-centric, but likely to treat injector designs as proprietary, and has changed leaders
-      since 2024.
+      Regional (Colorado) and AM-centric, but likely to treat injector designs as proprietary, and has changed CEOs
+      twice since 2024 (Aug 2024 and early 2026).
     value: 4
-    value_reason: Makes printed engine hardware in volume and owns hot-fire test capability.
+    value_reason: >-
+      Makes printed engine hardware (about 2,500 printed parts hot-fire tested by 2024) and is building its own engine
+      test stand at Berthoud.
     confidence: verified
     sources:
     - >-
       https://3dprint.com/307910/hypersonic-heats-up-ceo-joe-laurienti-on-the-success-of-ursa-majors-3d-printed-engine/
     - https://coloradobiz.com/ursa-major-opens-longmont-facility-expand-avionics/
     - https://www.tctmagazine.com/ursa-major-announces-new-ceo-as-founder-joe-laurienti-steps/
-    - >-
-      https://techcrunch.com/2022/05/04/ursa-major-lands-order-for-200-rocket-engines-from-phantom-space
+    - https://techcrunch.com/2022/05/04/ursa-major-lands-order-for-200-rocket-engines-from-phantom-space
     - https://3dprintingindustry.com/news/ursa-majors-h13-engine-completes-first-hot-fire-tests-249605/
+    - https://ursamajor.com/blog/meet-draper-ursa-majors-newest-engine
+    - >-
+      https://aviationweek.com/space/launch-vehicles-propulsion/sierra-space-names-ex-ursa-major-leader-new-ceo
     notes: >-
-      Active: six sites, and a Longmont site opened 2026-08-20. H13, the newest Hadley version, first hot-fired in
-      March 2026. The 2024 interview cited was given by the founder,
-      who stepped down as CEO in Aug 2024, so no name is given. Hadley is LOX/kerosene, not LOX/H2 or LOX/CH4, and
-      printed injectors specifically were not confirmed.
+      Active: six sites, and a Longmont site opened 20 Aug 2026. H13, the newest Hadley version, was reported through
+      its first hot-fire tests in Mar 2026. The 2024 interview cited was given by the founder, who stepped down as CEO
+      in Aug 2024, so no name is given; the next CEO left to lead Sierra Space on 2 Mar 2026. Hadley is LOX/kerosene,
+      not LOX/H2 or LOX/CH4. Draper (about 4,000 lbf, hydrogen peroxide/kerosene) is described on Ursa Major's blog
+      only as sharing manufacturing heritage with Hadley; its test stand at Berthoud is planned under an AFRL contract.
+      Printed injectors specifically were not confirmed.
   - part_id: P1-injector
     target: Agile Space Industries
     unit_or_program: >-
@@ -208,15 +214,15 @@ targets:
   - part_id: P1-injector
     target: Sierra Space
     unit_or_program: >-
-      Propulsion: VORTEX engines, VR35K-A LOX/LH2 upper-stage engine (Madison, WI office; Badger Propulsion Test Facility,
-      North Freedom, WI); headquarters Louisville, CO
+      Propulsion: VORTEX engines, VR35K-A LOX/LH2 upper-stage engine (Badger Propulsion Test Facility, North Freedom,
+      WI); headquarters Louisville, CO
     location: Louisville, CO
     region: intermountain-west
     target_type: launch-propulsion
     relation_to_part: >-
       designs and tests: finished a 2024 test campaign of its 35,000 lbf fuel-rich staged-combustion LOX/LH2 VR35K-A
-      engine under AFRL contracts for NSSL upper stages, using additive manufacturing to cut cost and lead time; its
-      VRM5500 engine had a printed thrust chamber and preburner.
+      engine under AFRL contracts for NSSL upper stages, citing additive manufacturing to cut cost and lead time; its
+      hypergolic VRM5500-H engine had a printed thrust chamber and preburner (with Agile Space Industries).
     role_to_approach: VORTEX engine program manager or propulsion manufacturing lead
     gain: >-
       Small-lot process screening of printed LOX/H2 injector faces and swirl elements, with in-situ monitoring data
@@ -227,8 +233,7 @@ targets:
     letter_qualification_route: >-
       CT and cold-flow of printed elements, then subscale LOX/H2 hot-fire at Sierra's Badger facility or AFRL Edwards;
       NASA-STD-6030
-    letter_they_provide: >-
-      injector-element requirements, test support, a route into its AFRL-funded engine maturation
+    letter_they_provide: injector-element requirements, test support, a route into its AFRL-funded engine maturation
     likelihood: 3
     likelihood_reason: >-
       Headquarters is regional but propulsion work is in Wisconsin; mid-size company with a new CEO (March 2026).
@@ -242,10 +247,10 @@ targets:
       https://3dprint.com/305220/sierra-spaces-new-engine-uses-agile-spaces-3d-printed-preburner-for-better-propulsion/
     - >-
       https://aviationweek.com/space/launch-vehicles-propulsion/sierra-space-names-ex-ursa-major-leader-new-ceo
-    - https://gazette.com/2025/09/25/dream-chaser-built-in-louisville-loses-nasa-missions/
     notes: >-
       Whether the VORTEX injector itself is printed was not confirmed. Its CEO since March 2026 previously ran Ursa
-      Major, a possible warm path.
+      Major, a possible warm path. A Madison, WI propulsion office appears only in older coverage and was dropped. No
+      2026 VORTEX news found.
   - part_id: P1-injector
     target: Phantom Space
     unit_or_program: Daytona launch vehicle
@@ -253,37 +258,34 @@ targets:
     region: intermountain-west
     target_type: launch-propulsion
     relation_to_part: >-
-      buys: ordered more than 200 Ursa Major printed engines for Daytona (2022), hot-fired a pathfinder stage at Spaceport
-      America, and bought Vector Launch's IP in Feb 2026.
+      buys: ordered more than 200 Ursa Major engines (Hadley and Ripley) for Daytona and Laguna (2022), hot-fired a
+      single-Hadley pathfinder stage at Spaceport America (Nov 2022), and bought Vector Launch's IP in Feb 2026.
     role_to_approach: head of propulsion
     gain: >-
-      Small-lot data on printed injector quality and cost could inform its engine sourcing or in-house propulsion
-      builds.
+      Small-lot data on printed injector quality and cost could inform its engine sourcing or in-house propulsion builds.
     letter_part: >-
       LPBF shear-coax injector face core (36 mm, 12 coax elements, 0.35 mm annular gaps), modeled on NASA MSFC's 1.2K
       lbf LOX/GH2 PC020 injector
     letter_volume_hint: >-
-      More than 200 engines ordered from Ursa Major (2022): https://techcrunch.com/2022/05/04/ursa-major-lands-order-for-200-rocket-engines-from-phantom-space
+      More than 200 engines ordered from Ursa Major (May 2022): https://techcrunch.com/2022/05/04/ursa-major-lands-order-for-200-rocket-engines-from-phantom-space
     letter_qualification_route: Engine supplier's hot-fire acceptance; stage tests at Spaceport America (NM)
     letter_they_provide: requirements and a letter of interest; stage-test data
     likelihood: 4
-    likelihood_reason: Regional (Arizona) founder-led startup that courts partners; no injector shop of its own.
+    likelihood_reason: Regional (Arizona) founder-led startup; it buys its engines from Ursa Major.
     value: 3
-    value_reason: >-
-      Credible integrator of engines with printed parts, but little direct need for injector work.
-    confidence: verified
+    value_reason: Credible integrator of engines with printed parts, but little direct need for injector work.
+    confidence: partly verified
     sources:
-    - >-
-      https://techcrunch.com/2022/05/04/ursa-major-lands-order-for-200-rocket-engines-from-phantom-space
+    - https://techcrunch.com/2022/05/04/ursa-major-lands-order-for-200-rocket-engines-from-phantom-space
     - >-
       https://www.satellitetoday.com/launch/2026/02/26/phantom-space-acquires-ip-from-defunct-vector-launch/
     - >-
-      https://www.spacedaily.com/reports/Phantom_Space_conducts_successful_stage_hot_fire_test_for_new_rocket_999.html
-    - >-
       https://newspaceeconomy.ca/2026/11/19/phantom-space-s-daytona-rocket-family-and-laguna-launch-plans.md
     notes: >-
-      Not yet launched. A Nov 2026 report says one Ripley engine replaces the nine Hadleys on the first booster; whether
-      Ursa Major is still the supplier in 2026 was not confirmed.
+      Not yet launched; a Nov 2026 report targets Daytona's first flight in the second half of 2027. The same report
+      says Ursa Major supplies Hadley and Ripley engines (citing the 2022 agreement) and that Daytona II would use one
+      Ripley in place of nine Hadleys. The Nov 2022 hot-fire is from that report; the SpaceDaily page refused the runner.
+      That the supplier relationship is still current in 2026 rests on that report only.
   - part_id: P1-injector
     target: United Launch Alliance
     unit_or_program: Vulcan Centaur V upper stage (two RL10s per stage); propulsion supply chain
@@ -449,8 +451,8 @@ targets:
     region: national
     target_type: launch-propulsion
     relation_to_part: >-
-      makes: prints the Rutherford engine's injector, thrust chamber, pumps and main valves; its CEO said in 2019
-      that it prints all of its injectors. Rutherford is one of the engines named in this part's market family.
+      makes: prints the Rutherford engine's injector, thrust chamber, pumps and main valves; its CEO said in 2019 that
+      it prints all of its injectors.
     role_to_approach: head of propulsion manufacturing or additive manufacturing lead, Long Beach
     public_speaker: Peter Beck, CEO and CTO, Rocket Lab (2019)
     public_speaker_source: >-
@@ -462,7 +464,7 @@ targets:
       printed main-injector face core (test article: the 36 mm shear-coax face core with 12 elements and 0.35 mm annular
       gaps, modeled on NASA MSFC's PC020)
     letter_volume_hint: >-
-      1,000th Rutherford built in Long Beach (May 2026), ten per Electron launch: https://3dprintingindustry.com/news/rocket-labs-3d-printed-engine-hits-1000-units-251599/
+      1,000th Rutherford built in Long Beach (reported May 2026), ten per Electron launch: https://3dprintingindustry.com/news/rocket-labs-3d-printed-engine-hits-1000-units-251599/
     letter_qualification_route: >-
       Rocket Lab's own engine acceptance: CT and flow of printed parts, then hot fire on its test stands; NASA-STD-6030
       for NASA missions
@@ -475,12 +477,12 @@ targets:
     - >-
       https://www.technologyreview.com/2019/06/19/134877/rocket-lab-the-small-firm-that-launched-the-3d-printed-space-revolution/
     - https://3dprintingindustry.com/news/rocket-labs-3d-printed-engine-hits-1000-units-251599/
-    - >-
-      https://airandspace.si.edu/collection-objects/engine-rutherford-rocket-lab/nasm_A20220292000
+    - https://airandspace.si.edu/collection-objects/engine-rutherford-rocket-lab/nasm_A20220292000
     confidence: verified
     notes: >-
-      Rutherford burns LOX/kerosene, not LOX/H2 or LOX/CH4; Archimedes (LOX/CH4) was not checked for printed injectors.
-      Beck's quote is from 2019.
+      Rutherford burns LOX/kerosene, not LOX/H2 or LOX/CH4, so it is not named in this part's family; Archimedes (LOX/CH4)
+      was not checked for printed injectors. Beck's quote is from 2019 and is about printing injectors, which fits the
+      part.
   - part_id: P1-injector
     target: Blue Origin
     unit_or_program: BE-7 LOX/LH2 lunar lander engine (Blue Moon)
@@ -647,8 +649,8 @@ targets:
     region: intermountain-west
     target_type: in-space-propulsion
     relation_to_part: >-
-      designs: builds propellant-carrying shuttles (RAVEN holds 150-200 kg) and depots (NEST) for on-orbit refueling,
-      so tanks with gas-free delivery are core hardware.
+      designs: plans propellant-carrying shuttles (RAVEN holds 150-200 kg) and depots (NEST) for on-orbit refueling,
+      so propellant tanks are core hardware (an inference; the release does not describe the tanks).
     role_to_approach: chief engineer or fluids and propulsion lead
     gain: >-
       Printed, volume-shaped tanks with integral PMDs could raise RAVEN's propellant load in a small envelope; fillet
@@ -670,7 +672,9 @@ targets:
     sources:
     - >-
       https://www.orbitfab.com/news/orbit-fab-unveils-raven-shuttle-nest-depot-for-in-space-refueling-network/
-    notes: Its tank supplier and PMD type are not public.
+    notes: >-
+      Its tank supplier and PMD type are not public. The first RAVEN and NEST vehicles are planned for launch in 2030
+      (release of 13 Apr 2026). It named a new CEO and opened a Series B in Jul 2026, so the contact may have changed.
   - part_id: P2-tank
     target: U.S. Space Force, Space Systems Command
     unit_or_program: >-
@@ -959,39 +963,41 @@ targets:
     region: intermountain-west
     target_type: engine-component-supplier
     relation_to_part: >-
-      makes: aero fuel nozzles (air blast, pressure atomizing, multi-circuit), advertises 'additively manufactured
-      designs', builds PW1000G geared-turbofan nozzles at Zeeland where it set up an AM area, and holds a patent on
-      a nozzle tip with an AM swirler.
+      makes: aero fuel nozzles (air blast, pressure atomizing, multi-circuit), advertises 'additively manufactured designs',
+      made PW1000G geared-turbofan nozzles at Zeeland (2014 release) where it set up an AM area (2021), and holds a
+      pre-swirl pressure atomizing tip patent (granted 2021) that says the swirler may be additively manufactured.
     role_to_approach: >-
-      fuel nozzle engineering manager or additive manufacturing lead, Zeeland; aerospace technology office at the
-      Fort Collins HQ
+      fuel nozzle engineering manager or additive manufacturing lead, Zeeland; aerospace technology office at the Fort
+      Collins HQ
     gain: >-
       Fast alloy and parameter screening for printed swirlers and tips (fine 0.5-0.8 mm passages) with in-situ defect
       monitoring, cutting development lead time.
-    letter_part: >-
-      printed fuel nozzle tip and swirler (LEAP CoCr tip and Delavan patent tip as reference geometry)
+    letter_part: printed fuel nozzle tip and swirler (LEAP CoCr tip and Delavan patent tip as reference geometry)
     letter_qualification_route: >-
-      engine OEM approval under the engine type certificate (e.g. Pratt & Whitney for PW1000G), FAA AC 33.15-3 for
-      PBF material, Woodward in-house combustion rig tests
+      engine OEM approval under the engine type certificate (e.g. Pratt & Whitney for PW1000G), FAA AC 33.15-3 for PBF
+      material, Woodward in-house combustion rig tests
     letter_they_provide: tip requirements, spray and combustion rig testing, design review
     likelihood: 3
     likelihood_reason: >-
-      Colorado HQ is regional and it seeks AM nozzle designs, but a large supplier whose nozzle work is in Michigan
+      Colorado HQ is regional and it advertises AM nozzle designs, but it is a large supplier whose nozzle work is in
+      Michigan
     value: 4
     value_reason: >-
-      makes printed and conventional fuel nozzles in volume and owns the rig tests that qualify them
-    confidence: verified
+      makes fuel nozzles, including additively manufactured designs, in volume for the PW1000G; in-house rig testing
+      not confirmed
+    confidence: partly verified
     sources:
     - https://www.woodward.com/products/aerospace/fuel-nozzle
-    - https://secondwavemedia.com/lakeshore/features/Woodward_expands_manufacturing.aspx
+    - https://thelakeshorewm.com/lakeshore/features/Woodward_expands_manufacturing.aspx
     - >-
       https://www.aviationpros.com/engines-components/aircraft-engines/turbine-engines-parts/press-release/11289694/woodward-inc-woodward-to-build-more-purepower-fuel-nozzles-for-new-airliners-and-aftermarket
-    - https://brevets-patents.ic.gc.ca/opic-cipo/cpd/eng/patent/3099759/summary.html
+    - https://patents.google.com/patent/US11149950B2/en
     - https://stockanalysis.com/stocks/wwd/company
-    - https://bizcareers.colostate.edu/companies/woodward-inc/
     - https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC_33.15-3.pdf
     notes: >-
-      Zeeland AM article is undated. Region set by the Fort Collins HQ; the nozzle plant itself is national.
+      The Zeeland AM article is dated May 2021 (a 15,000 sq ft laser powder bed area). Not confirmed: that Woodward
+      runs its own combustion rig tests, and that Zeeland is still the PW1000G nozzle site in 2026 (source is a 2014
+      release). Region set by the Fort Collins HQ; the nozzle plant itself is national.
   - part_id: P3-fuelnozzle
     target: Beehive Industries
     unit_or_program: >-
@@ -1243,13 +1249,14 @@ targets:
   - part_id: P3-fuelnozzle
     target: Collins Aerospace (RTX)
     unit_or_program: >-
-      West Des Moines fuel nozzle site and additive manufacturing center (ex-Delavan), Power & Controls
+      West Des Moines fuel nozzle site and additive manufacturing center (ex-Delavan), Engine Control Systems
     location: West Des Moines, Iowa
     region: national
     target_type: engine-component-supplier
     relation_to_part: >-
-      makes: designs and makes fuel nozzles for commercial and military aircraft with laser powder bed fusion (AM
-      center expanded 2023); as ex-Delavan it filed the proxy's patent (US 2014/0367494).
+      makes: designs and makes fuel nozzles for commercial and military aircraft (more than 25,000 engine nozzles shipped
+      a month, Sep 2026), with a 12-laser metal 3D printing center expanded in 2023; the proxy patent application (US
+      2014/0367494) was filed by Delavan.
     role_to_approach: West Des Moines site lead or additive manufacturing engineering manager
     gain: >-
       Parameter and alloy screening plus in-situ monitoring for printed nozzle tips with fine passages, off its production
@@ -1259,23 +1266,26 @@ targets:
     letter_qualification_route: engine OEM approval under each engine type certificate; FAA AC 33.15-3 for PBF material
     letter_they_provide: requirements, flow test support; drawings unlikely
     likelihood: 2
-    likelihood_reason: large RTX business that prints nozzles in-house
+    likelihood_reason: >-
+      large RTX business that has built printing capacity in-house (2023 expansion; Sep 2026 facility expansion)
     value: 5
-    value_reason: owns the proxy part's design and prints fuel nozzles in volume
-    confidence: verified
+    value_reason: owns the proxy part's design and makes fuel nozzles in volume, with in-house metal printing
+    confidence: partly verified
     sources:
     - >-
-      https://www.collinsaerospace.com/news/news/2022/07/collins-aerospace-breaks-ground-additive-manufacturing-center-west-des-moines-iowa
+      https://www.rtx.com/news/news-center/2026/09/29/collins-aerospace-to-expand-engine-components-facility-to-support-growth-and-cust
     - >-
       https://ainonline.com/aviation-news/aerospace/2023-07-21/collins-expands-additive-manufacturing-center
     - >-
       https://additivemanufacturing.media/articles/two-12-laser-am-machines-at-collins-aerospace-here-is-how-they-are-being-used
-    - https://www.metal-am.com/?p=69964
     - https://patents.google.com/patent/US20140367494A1/en
     - https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC_33.15-3.pdf
     notes: >-
-      The Delavan patent application is abandoned. The 2023 expansion article names the Power and Controls president
-      only in a photo caption and does not mention nozzles, so no speaker is named.
+      The Delavan patent application (filed 2013) is abandoned (2016). The 2023 AIN article does not mention nozzles;
+      a trade article describes the two 12-laser powder bed machines for parts such as fuel nozzles. The business-unit
+      name comes from the Sep 2026 RTX release (older text said Power & Controls). Whether the AM center prints production
+      nozzles today was not confirmed. No speaker is named. The Collins 2022 groundbreaking page and metal-am page refused
+      the runner.
   - part_id: P3-fuelnozzle
     target: Oklahoma City Air Logistics Complex (USAF)
     unit_or_program: >-
@@ -1394,30 +1404,32 @@ targets:
     region: utah
     target_type: aerostructure-supplier
     relation_to_part: >-
-      makes: machined hard-metal aircraft structures and assemblies (door surrounds, floor beams, leading-edge assemblies)
-      from large forgings and castings including titanium, the route printed brackets replace.
+      makes: machined hard-metal aircraft structures and assemblies (door surrounds, floor beams, leading-edge assemblies);
+      its site page says it can take large forgings and castings in aluminum, stainless steel and titanium, the route
+      printed brackets replace.
     role_to_approach: engineering or business-development manager, Spanish Fork
-    gain: >-
-      Near-net printed Ti preforms and brackets that cut buy-to-fly and machining time, tested locally.
-    letter_part: >-
-      printed Ti-6Al-4V bracket or fitting preform, finish-machined (A350 XWB pylon bracket as reference)
+    gain: Near-net printed Ti preforms and brackets that cut buy-to-fly and machining time, tested locally.
+    letter_part: printed Ti-6Al-4V bracket or fitting preform, finish-machined (A350 XWB pylon bracket as reference)
     letter_qualification_route: >-
-      customer (OEM) source approval and first-article inspection; Nadcap special processes already held on site
+      customer (OEM) source approval and first-article inspection; the site page says its special processing is 'Nadcap
+      and customer approved'
     letter_they_provide: machining of printed preforms, inspection, bracket requirements from customer programs
     likelihood: 3
     likelihood_reason: Utah site, but a large corporate parent
     value: 3
-    value_reason: machines titanium aircraft structures in volume; printed parts would be new to it
+    value_reason: >-
+      machines aircraft structures from titanium and other forgings and castings; printed parts would be new to it (volume
+      not confirmed)
     confidence: verified
     sources:
     - https://www.pccaero.com/companies/spanish-fork/
     - https://www.azom.com/news.aspx?newsID=33796
-    - >-
-      https://foundrymag.com/materials/article/21927502/precision-castparts-buys-another-investment-caster
     - https://www.pccaero.com/quality/spanish-fork/iso-as.pdf
     - https://diversityjobs.com/career/15525112/Composite-Technician-Utah-Spanish-Fork
     notes: >-
-      Precision Castparts bought Klune in 2012; site still active (2026 job posts, certificate valid to Dec 2026).
+      Site page: formerly Klune Industries Spanish Fork; Precision Castparts bought Klune in Aug 2012. Site still active
+      (job posts dated Apr 2026; quality certificate valid to 11 Dec 2026). Which Nadcap accreditations the site holds
+      is not listed.
   - part_id: P4-pylonbracket
     target: Northrop Grumman
     unit_or_program: Aerostructures, Clearfield site (ex-ATK)
@@ -1497,14 +1509,13 @@ targets:
     region: national
     target_type: university
     relation_to_part: >-
-      tests: leads JMADD (AFRL and OSD ManTech funded) toward A- and B-basis allowables for L-PBF Ti-6Al-4V, and issued
-      spec ND-ME 004 for it in Aug 2025.
+      tests: leads JMADD (L-PBF Ti-6Al-4V; AFRL agreement, with OSD ManTech funding through America Makes) toward A-
+      and B-basis allowables, and issued spec ND-ME 004 in Aug 2025.
     role_to_approach: NIAR additive manufacturing or NCAMP program lead
     gain: >-
       Data from a small-bed printer with in-situ monitoring against its allowables, testing whether small builds stay
       equivalent.
-    letter_part: >-
-      L-PBF Ti-6Al-4V pylon bracket (A350 XWB reference) and its witness coupons built to ND-ME 004
+    letter_part: L-PBF Ti-6Al-4V pylon bracket (A350 XWB reference) and its witness coupons built to ND-ME 004
     letter_qualification_route: >-
       NCAMP equivalency to ND-ME 004 and the JMADD allowables (references AMS7028 for HIPed L-PBF Ti-6Al-4V)
     letter_they_provide: specs, equivalency test plans, coupon testing
@@ -1517,9 +1528,10 @@ targets:
     - https://www.wichita.edu/industry_and_defense/NIAR/Documents/ND-ME-004_Ti64_spec_Issued.pdf
     - >-
       https://wichita.edu/industry_and_defense/NIAR/Documents/5511.001-Joint-Metal-Additive-Database-Defenition-JMADD-AFRL-2024-1140.pdf
-    - >-
-      https://www.wichita.edu/industry_and_defense/NIAR/Documents/JMADD_and_JMADX-SAMPE_2025_v2.pdf
-    notes: Boeing Commercial Airplanes and Beehive are also JMADD build sites.
+    - https://www.wichita.edu/industry_and_defense/NIAR/Documents/JMADD_and_JMADX-SAMPE_2025_v2.pdf
+    notes: >-
+      Boeing Commercial Airplanes and Beehive are also JMADD build sites (SAMPE, May 2025 slides, which mark the allowables
+      as not final). The spec was issued 26 Aug 2025 and lists AMS7028 among its references.
   - part_id: P4-pylonbracket
     target: Norsk Titanium
     unit_or_program: Plattsburgh production plant (Rapid Plasma Deposition titanium)
@@ -1527,8 +1539,8 @@ targets:
     region: national
     target_type: aerostructure-supplier
     relation_to_part: >-
-      makes: printed titanium structural parts for Airbus; its A350 Lower Frame Fitting is EASA- and FAA-certified
-      and in series production, and a 2026 agreement aims at fatigue-critical parts.
+      makes: printed titanium structural parts for Airbus; its A350 Lower Frame Fitting is EASA- and FAA-certified and
+      in series production, and a 2026 agreement aims at fatigue-critical parts.
     role_to_approach: VP engineering or materials and process qualification lead
     public_speaker: Fabrizio Ponte, CEO, Norsk Titanium (2026)
     public_speaker_source: >-
@@ -1550,19 +1562,22 @@ targets:
       https://3dprintingindustry.com/news/norsk-titanium-and-airbus-take-rpd-from-proof-to-production-252173/
     - https://www.metal-am.com/norsk-titanium-signs-qualification-agreement-with-airbus/
     notes: >-
-      Norwegian company; the production plant is in Plattsburgh, New York. Its process is wire-fed Rapid Plasma
-      Deposition, not powder bed.
+      Norwegian company; the production plant is in Plattsburgh, New York. Its process is wire-fed Rapid Plasma Deposition,
+      not powder bed. A Mar 2026 collaboration agreement also puts one of its machines at an Airbus site in Varel, Germany.
+      The CEO's quoted remarks (Jun 2026) are about RPD and the A350 part's certification.
   - part_id: P4-pylonbracket
     target: Airbus
-    unit_or_program: A350 XWB program (pylon); US A350 site in Kinston, NC (from Spirit, Dec 2025)
+    unit_or_program: >-
+      A350 XWB program (pylon); US A350 site in Kinston, NC (composite fuselage and wing-spar structures; Airbus-owned
+      since Dec 2025)
     location: Kinston, North Carolina (US A350 site)
     region: national
     target_type: airframe-oem
     relation_to_part: >-
-      buys: owns the anchor part, the Arconic-printed Ti bracket in the A350 XWB pylon installed on series production
-      in Sept 2017; now also puts larger wire-DED Ti parts on the A350 (2026).
-    role_to_approach: >-
-      A350 additive manufacturing or materials and processes lead, through Airbus's US organization
+      buys: owns the anchor part, the Arconic-printed Ti bracket in the A350 XWB pylon, installed on series production
+      in Sept 2017; in Jan 2026 Airbus said it is putting larger wire-DED Ti parts, from a qualified supplier, on the
+      A350 cargo door surround.
+    role_to_approach: A350 additive manufacturing or materials and processes lead, through Airbus's US organization
     gain: >-
       A US university partner for small-lot Ti studies and in-situ monitoring that support bracket qualification.
     letter_part: A350 XWB pylon bracket (Ti-6Al-4V, LPBF)
@@ -1577,14 +1592,19 @@ targets:
     sources:
     - >-
       https://airbus.com/en/newsroom/press-releases/2017-09-first-titanium-3d-printed-part-installed-into-serial-production
-    - https://arconic.com/-/arconic-and-airbus-achieve-3d-printing-first
+    - https://howmet.com/?p=13344
     - >-
       https://militaryaerospace.com/commercial-aerospace/article/55336981/boeing-and-airbus-close-acquisitions-of-major-spirit-aerosystems-operations
     - >-
+      https://www.airbus.com/en/newsroom/press-releases/2025-12-airbus-starts-operations-at-kinston-north-carolina-facility
+    - >-
       https://airbus.com/en/newsroom/stories/2026-01-how-airbus-is-pioneering-aircraft-manufacturing-with-titanium-3d-printing
-    - https://howmet.com/?p=13344
+    - >-
+      https://www.airbus.com/en/newsroom/press-releases/2026-12-airbus-expands-operations-at-its-kinston-north-carolina-facility
     notes: >-
-      Arconic printed the bracket in Austin, Texas; no evidence its successor Howmet still runs that site.
+      Arconic (now Howmet) printed the bracket in Austin, Texas (Arconic release, Sept 2017; Airbus's own release does
+      not name Arconic); no evidence Howmet still runs that site. Kinston is a composite site, so it is a US presence
+      rather than a Ti-printing unit; Airbus announced a 365,000 sq ft Kinston expansion on 15 Dec 2026.
   - part_id: P4-pylonbracket
     target: Boeing (formerly Spirit AeroSystems)
     unit_or_program: Wichita propulsion structures (engine pylons; strut work on several programs)
@@ -2203,29 +2223,36 @@ targets:
     region: intermountain-west
     target_type: rf-component-maker
     relation_to_part: >-
-      makes: builds feed horns and feed networks for space, including a space-qualified additively made K/Ka horn
-      cluster (2023 paper), and sold an 80 GHz corrugated horn to NASA (2022).
+      makes: builds feed horns and feed networks for space; its 2023 paper shows printed K/Ka and Ku/K/Ka feed clusters
+      with measured RF performance, a printed Vitesse antenna flew on the Tomorrow-R1 satellite, and it sold an 80 GHz
+      corrugated horn to NASA (ordered Jul 2021, completed Feb 2022).
     role_to_approach: Director of engineering or additive RF lead
     gain: >-
       New aluminum alloys and process windows for higher-frequency printed horns, and a printed-versus-electroformed
       comparison at 118 GHz.
     letter_part: 118.75 GHz corrugated feed horn
-    letter_qualification_route: Space qualification of printed feed assemblies (done for its K/Ka cluster) plus RF
-      test.
+    letter_qualification_route: >-
+      Space qualification of printed feed assemblies (a printed Vitesse antenna has flown; qualification of the K/Ka
+      cluster is not confirmed) plus RF test.
     letter_they_provide: RF design review and test, electroformed comparison parts.
     likelihood: 3
-    likelihood_reason: Private-equity-owned mid-size firm; plausible with an introduction.
+    likelihood_reason: Private-equity-owned (Trive Capital) Vitesse unit; plausible with an introduction.
     value: 4
     value_reason: Makes the part family for space programs.
     confidence: verified
     sources:
     - >-
       https://vitessesys.com/wp-content/uploads/2023/12/013-WAMS2023_3D-Manufactured-Antennas_Paper_Rao_28Jan23.pdf
-    - https://govconwire.com/2022/06/vitesse-systems-buys-antenna-maker-custom-microwave
     - https://vitessesys.com/news/trive-backed-vitesse-systems-acquires-custom-microwave-inc/
     - https://govtribe.com/vendors/custom-microwave-inc-dot-5y549
+    - https://www.d2pmagazine.com/?p=20715
+    - >-
+      https://www.prweb.com/releases/vitesse-announces-multi-million-dollar-expansion-of-its-additive-manufacturing-capability-302444654.html
     notes: >-
-      Acquired by Trive-backed Vitesse Systems in June 2022; the deal named its electroforming and additive manufacturing.
+      Acquired by Trive-backed Vitesse Systems, announced 21 Jun 2022; the release names its electroforming and additive
+      manufacturing. The 2023 paper says printing is limited to about Ka band and below (losses and roughness grow above
+      it), so 118.75 GHz is beyond what it shows. A May 2025 release says a 1,600-component printed satellite antenna
+      was built in Longmont. No 2026 news found.
   - part_id: P6-horn
     target: BAE Systems Space & Mission Systems (formerly Ball Aerospace)
     unit_or_program: Weather System Follow-on Microwave (WSF-M) satellite and microwave imager

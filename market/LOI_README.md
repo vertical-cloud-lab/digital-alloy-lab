@@ -123,8 +123,11 @@ then the higher value.
 - **No contact details**: no e-mail addresses, phone numbers or street addresses; the build fails on one.
 - **Sources** are public pages read on 2026-12-17 and 18. `verified`: every fact stated in the row was read on a
   source page, and open questions are listed in its notes as such. `partly verified`: the notes name the claim
-  that was not read (one row: ATI, whose tank paper now sits behind a bot check). Pages that refuse the runner (af.mil,
-  dla.mil, lockheedmartin.com and others) were read through the lab's browser route via a lab Pi.
+  that could not be confirmed (four rows: ATI, whose tank paper now sits behind a bot check; Woodward's in-house rig
+  tests; Collins' production nozzle printing; Phantom Space's current engine supplier). A second pass re-read 12
+  rows already labeled `verified` and corrected 14 claims in them (dates, sites, wording; no score changed), so
+  expect a few errors of detail in rows not re-read. Pages that refuse the runner (af.mil, dla.mil,
+  lockheedmartin.com and others) were read through the lab's browser route via a lab Pi.
 - **Volumes** are thread 1's estimates ([issue 570](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/570),
   PR #591): each part's total and exact-part rows of its `market/part_volumes.csv` at `d9b69bc6`, plus any figure
   specific to the target. The file stays on thread 1's branch; to rebuild, pass it with `--volumes <file>
