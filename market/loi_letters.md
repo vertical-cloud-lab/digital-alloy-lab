@@ -111,10 +111,11 @@ at the tip sets our overhaul interval.] [The finest fuel passage we can print tr
 **Volume.** <!-- VOL:P3-fuelnozzle -->[Drafter's note, delete before sending: LEAP fuel nozzle tips made a year (new engines plus spares and work in progress); all printed: 27,300-57,800 (mid 42,000) [thread 1's part_volumes.csv @d9b69bc6, DAL issue 570; estimates]. Size the signer's own need against this and the target's own figure, if any, in the CSV's `letter_volume` column.]<!-- /VOL --> A LEAP engine carries 19 nozzles. If printed
 tips meet the requirements below, we expect to need about [N] a year for [engine], from about [year].
 
-**Qualification route.** Our process specification under the engine's type certificate (14 CFR Part 33), following
-FAA AC 33.15-3 (powder bed fusion for aircraft engine parts, 2023), SAE AMS7003 for the laser powder-bed process
-and ASTM F3213 for the cobalt-chrome; flow number and spray pattern on our bench, CT of the internal passages,
-then rig and engine test.
+**Qualification route.** [Our process specification under the engine's type certificate (14 CFR Part 33), following
+FAA AC 33.15-3 (powder bed fusion for aircraft engine parts, 2023) / For an expendable military engine, the Air
+Force's qualification for the program, with L-PBF material allowables of the JMADD type]; SAE AMS7003 for the laser
+powder-bed process and ASTM F3213 for the cobalt-chrome; flow number and spray pattern on our bench, CT of the
+internal passages, then rig and engine test.
 
 **What we would provide.** [Flow-number and spray requirements for a tip class]; [a releasable test geometry];
 [flow-bench or spray-rig time]; [cost share, $ or hours].
@@ -152,10 +153,12 @@ support]; [cost share, $ or hours].
 
 **Fits:** the depot and the offices that fund and approve its parts, and the prime that holds the design data. Top
 targets: Ogden ALC's 574th AMXS (the F-22 depot) and RAPID lab, the AFLCMC F-22 Division (its program director and
-product support manager positions moved to Hill in 2020), KIHOMAC (Layton, UT) and Kitco Defense (Provo, UT; for
-parts it builds to drawing, the route is an Air Force Source Approval Request). For an AFWERX Phase II proposal, the
-signer's office fills in AFWERX's Government Engagement Memorandum (see `loi_template.md`) and this text is its
-content; a Phase I needs no memo.
+product support manager positions moved to Hill in 2020), KIHOMAC (Layton, UT) and Kitco Defense (Provo, UT). For an
+AFWERX Phase II proposal, the signer's office fills in AFWERX's Government Engagement Memorandum (see
+`loi_template.md`) and this text is its content; a Phase I needs no memo. KIHOMAC and Kitco would sign as suppliers,
+not as the customer: open with the P4 letter's first paragraph ("[Organization] [machines / supplies / makes
+replacement] ..."), keep this part, and name an Air Force Source Approval Request as the route for parts they build to
+drawing.
 
 [Office] [maintains / funds parts for / engineers] the [F-22 / fleet] at [Hill AFB / base]. We have read the
 summary of "[proposal title]", in which BYU's Vertical Cloud Lab will print, test and document small titanium and

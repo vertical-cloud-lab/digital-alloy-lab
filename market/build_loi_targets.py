@@ -399,7 +399,7 @@ def check_letters(limit=LETTER_MAX_WORDS):
 
     The body is the part's section of loi_letters.md without its Fits paragraph, the drafter's volume note or a
     variant paragraph. Rendered in Chrome on 18 Dec 2026 (Letter paper, 11 pt Times, 1-inch margins), the six
-    letters ran 296-350 words and filled 67-76% of the page's text area, leaving room for a letterhead; 400 words
+    letters ran 296-350 words and filled 67-77% of the page's text area, leaving room for a letterhead; 400 words
     is about 85%.
     """
     tpath = HERE / "loi_template.md"
