@@ -1,19 +1,19 @@
 # Letters of intent, part by part
 
 *DAL issue 573, thread 4 of 5 under [issue 568](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/568).
-Research only: nobody was contacted, and nothing was sent or signed. Facts checked 2026-12-17 and 18.*
+Research only: nobody was contacted, and nothing was sent or signed. Facts checked 17 and 18 Dec 2026.*
 
-Who could write a part-specific letter of intent (LOI) for each of the six anchor parts, and what each letter would
-ask for. Targets buy, make, sustain or test the part or its family: Utah first, then the rest of the Intermountain
-West (AZ, CO, ID, MT, NV, NM, WY), then the rest of the US.
+Who could write a part-specific letter of intent for each of the six anchor parts, and what each letter would ask
+for. Targets buy, make, sustain or test the part or its family: Utah first, then the rest of the Intermountain West
+(AZ, CO, ID, MT, NV, NM, WY), then the rest of the US.
 
 | File | What it is |
 |---|---|
-| [`loi_targets.csv`](loi_targets.csv) | every target, ranked by likelihood x value: the role to approach, an opening sentence for its e-mail, what they'd gain, what the letter would state (part, volume, qualification route, what they'd provide), scores with reasons, sources |
-| [`loi_letters.md`](loi_letters.md) | letter text for each part, in the signer's voice |
+| [`loi_targets.csv`](loi_targets.csv) | every target, ranked by likelihood x value: the role to approach, what they'd gain, what the letter would state (part, volume, qualification route, what they'd provide), both scores with reasons, an opening sentence for the e-mail, and sources |
+| [`loi_letters.md`](loi_letters.md) | each part's letter, in the signer's voice |
 | [`loi_template.md`](loi_template.md) | the one-page template, and the solicitation rules to check first |
-| [`loi_outreach.md`](loi_outreach.md) | a first e-mail per target type (under 170 words with the target's opening sentence) and the questions for the first call |
-| [`loi_targets.yaml`](loi_targets.yaml), [`build_loi_targets.py`](build_loi_targets.py) | the CSV's source and its build, which refreshes the tables below and fails on contact details, a long e-mail or a letter longer than a page |
+| [`loi_outreach.md`](loi_outreach.md) | a first e-mail per target type, and the questions for the first call |
+| [`loi_targets.yaml`](loi_targets.yaml), [`build_loi_targets.py`](build_loi_targets.py) | the CSV's source and its build, which refreshes the tables below and fails on contact details, an e-mail of 170 words or more, or a letter longer than a page |
 
 ## Ten to ask first
 
@@ -21,20 +21,20 @@ The best-scoring regional targets, covering all six parts (likelihood x value in
 
 | # | Target | Parts | Why first |
 |---|---|---|---|
-| 1 | Ogden Air Logistics Complex, Hill AFB: the 574th AMXS (the F-22 depot) and RAPID (its reverse-engineering and AM lab) | P5 (20), P4 (16) | installed the anchor bracket in Dec 2018; BYU's 2022 education partnership agreement with the Air Force covers work with Hill personnel |
+| 1 | Ogden Air Logistics Complex, Hill AFB: the 574th AMXS (the F-22 depot) and RAPID (its AM lab) | P5 (20), P4 (16) | installed the anchor bracket in 2018; BYU's 2022 education partnership agreement with the Air Force covers work with Hill |
 | 2 | Space Dynamics Laboratory, North Logan | P2 (20) | co-designed and qualified the anchor tank with Velo3D (2024) |
-| 3 | Weather Stream (Orbital Micro Systems), Boulder | P6 (20) | flew a printed feedhorn made in the same batch as the anchor on its first satellite (2019) and builds its sounders in-house; NOAA award in Aug 2026 |
-| 4 | Optisys, Salt Lake City | P6 (16) | prints aluminum horn arrays in batches for constellations, says its process holds RF tolerances to 110 GHz (the anchor is at 118.75) and patented one-piece printed dual-band feeds (2025); pitch the lab as an alloy and process partner, not a rival |
-| 5 | University of Colorado Boulder, PolarCube team | P6 (16) | designed the anchor horn; ask with Weather Stream, which its professor helped found |
-| 6 | Ursa Major, Berthoud | P1 (16) | prints and hot-fires its own engines (more than 80% printed by mass), now mostly for defense and while going public (2026); ask for requirements and test data, since it keeps injector designs in-house |
-| 7 | Beehive Industries, Centennial | P3 (16) | prints its Frenzy turbojets' fuel nozzles and fuel manifold into one center-frame part, in full-rate production (2026), and has applied for patents on metering holes finer than direct printing can make |
+| 3 | Weather Stream (Orbital Micro Systems), Boulder | P6 (20) | flew a printed feedhorn from the anchor's own batch (2019) and builds its sounders in-house |
+| 4 | Optisys, Salt Lake City | P6 (16) | prints aluminum horn arrays for constellations; pitch the lab as an alloy and process partner, not a rival |
+| 5 | University of Colorado Boulder, PolarCube team | P6 (16) | designed the anchor horn; ask with Weather Stream |
+| 6 | Ursa Major, Berthoud | P1 (16) | prints and hot-fires its own engines; ask for requirements and test data |
+| 7 | Beehive Industries, Centennial | P3 (16) | prints its turbojets' fuel nozzles and manifold into one part, in full-rate production (2026) |
 | 8 | AFLCMC F-22 Division (its program director and product support manager are at Hill) | P5 (15) | the natural signer of an AFWERX Phase II Government Engagement Memorandum for the bracket |
-| 9 | Agile Space Industries, Durango | P1 (12), P2 (12) | printed a hydrazine preburner (2023), filed a patent application on printed thruster injectors (published 2024) and makes piston tanks (aluminum, its products page says); its stands are hypergolic, so ask for coupon tests |
-| 10 | Barnes Aerospace, Ogden | P4 (12) | makes titanium pylon fairing assemblies (superplastic forming, diffusion bonding), with no printing yet |
+| 9 | Agile Space Industries, Durango | P1 (12), P2 (12) | prints its own injectors and makes piston tanks; its stands are hypergolic, so ask for coupon tests |
+| 10 | Barnes Aerospace, Ogden | P4 (12) | makes titanium pylon fairing assemblies, with no printing yet |
 
-Just outside the ten: Williams International (Ogden, 12), Utah's engine maker, whose FJ44 uses a slinger fuel
-nozzle, so ask about printed combustor parts in general; and 47G, Utah's aerospace and defense association (10), whose
-letter would be general but which can introduce the lab to its more than 200 members.
+Just outside the ten: Williams International (Ogden, 12), whose FJ44 uses a slinger fuel nozzle, so ask about printed
+combustor parts in general; and 47G, Utah's aerospace and defense association (10), which can introduce the lab to
+its more than 200 members.
 
 ## Top targets per part
 
@@ -64,58 +64,38 @@ Companies only (the `sector` column), best three per part, with where they are:
 
 ## What the research found
 
-- **P1:** no Utah maker of liquid-engine injectors (Northrop Grumman's Utah sites build solid motors); the nearest are
-  Ursa Major, Sierra Space and Agile in Colorado, and Sierra Space sells hot-fire time on test cells that burn LOX and
-  hydrogen, the anchor's propellants. In Utah, USU's Propulsion Research Laboratory could cold-flow and hot-fire
-  subscale injectors on campus (8). Rocket Lab and Rocketdyne print injectors themselves and score low on likelihood.
-- **P2:** the tank's own team (SDL, Velo3D, and ATI, which printed the full-ESPA version), then Colorado's cluster:
-  Agile's piston tanks, Lockheed Martin's printed titanium tank domes, Orbit Fab's shuttles and depots, and True
-  Anomaly and MDA Space USA (formerly Blue Canyon), which buy tanks or propulsion. Momentus (California) flew its
-  own printed titanium tank in 2026, and says it held pressure in its flight test. The tank paper leaves vane
-  expulsion and use with real propellant unqualified, and SDL says it wants to pursue both.
-- **P3:** Beehive (Centennial, CO) prints its Frenzy turbojets' fuel nozzles and manifold into one center-frame
-  part, now in full-rate production, which puts it first (16). Nearby makers print less: Williams (Ogden) uses a
-  slinger nozzle, Woodward builds nozzles in Michigan, and Honeywell (Phoenix) co-designed a printed combustor in the
-  FAA's ASCENT Project 070. Nationally, Parker (15): AA TECH, its venture with GE in Clyde, NY, builds LEAP nozzles
-  around the tips GE prints in Auburn (2014). Solar Turbines (San Diego) engine-tested a printed injector made to be
-  interchangeable with its production one (2024).
-- **P4:** Arconic printed the bracket in 2017 and is now Howmet, with no public sign it still prints it. Utah's
-  titanium shops form and machine; Wencor develops replacement (PMA) parts in Provo; Wichita State's NIAR leads the
-  L-PBF Ti-6Al-4V allowables work.
-- **P5:** the customer is in Utah: the F-22 depot, the program office's leads and RAPID are at Hill. Two Utah firms
-  make parts for aging aircraft without printing: KIHOMAC (Layton) reverse-engineers them, and Kitco Defense
-  (Provo, a Wencor company) builds A-10 wing sub-assemblies and kits from government drawings and works the Air
-  Force's source-approval (SAR) route.
-- **P6:** a printed feedhorn from the anchor's own manufacturing batch flew in 2019, in CU's MiniRad radiometer on
-  Weather Stream's first satellite, and the horn's designers (CU Boulder) and testers (NIST) are nearby. The band
-  also flies in volume: Tomorrow.io has launched 15 of the 18 TROPICS-derived sounder CubeSats it ordered from Blue
-  Canyon's Boulder factory (now MDA Space USA), each with seven channels near 118.75 GHz and, in TROPICS' layout,
-  two feed horns. Custom Microwave's printed feeds stop at about Ka band.
-- **Patents** in the part families: Parker (a one-piece printed airblast nozzle, 2023) and Woodward (a partly printed
-  swirler tip, 2021) for P3, and Beehive's pending one-piece combustor and sub-0.33 mm metering holes; Agile (an
-  injector printed with its chamber, published 2024) for P1; Optisys (one-piece printed dual-band feeds, 2025) for P6.
-  USPTO lists none for Ursa Major. Offer these makers process and alloy data, not designs.
-- **Checked and left out:** York Space Systems (P2: electric propulsion), Spire (P6: no channel near 118 GHz) and
-  Thomas Keating (P6: it made the TROPICS feedhorns, but in the UK), each explained in a row's notes; and Moog (P5),
-  whose Salt Lake County site assembles a turreted weapon system
-  ([2018](https://www.moog.com/news/operating-group-news/2018/Moog-SLC-Operations.html)) and whose [sustainment
-  page](https://www.moog.com/markets/defense/sustainment.html) lists additive manufacturing only as a service.
-- **AFWERX:** Phase I needs no memo; Phase II needs a Government Engagement Memorandum with one CAC signature from the
-  Air Force customer (see `loi_template.md`).
-- **Beyond aerospace:** DAL #569's threads (#574 to #580) catalog printed parts for the Navy, land defense, fission,
-  fusion, power generation and medical devices; a later wave of letters can reuse this YAML, rubric and e-mails. Leads
-  from this list: Solar Turbines (P3) for power generation (#578, which lists its printed injector); ATI (P2), which
-  runs a Sapphire XC for Bechtel Plant Machinery's naval nuclear parts (2024), for the Navy (#574) and fission (#576);
-  and Norsk Titanium (P4), which began deliveries on a submarine development contract in 2026, for the Navy. For
-  implants, #579's catalog (PR #600) found FDA clearances for printed titanium implants citing ASTM F2924, which P2,
-  P4 and P5 also cite, and F3001, so the same titanium coupon data would serve a medical wave.
+- **P1:** no Utah injector maker; the nearest are Ursa Major, Sierra Space (which sells hot-fire time on cells set up
+  for LOX and hydrogen) and Agile in Colorado, and USU's Propulsion Research Laboratory could test subscale
+  injectors in Utah. Rocket Lab and Rocketdyne print injectors themselves.
+- **P2:** the tank's own team (SDL, Velo3D, and ATI, which printed the full-ESPA version), then Colorado's makers and
+  buyers. The tank paper leaves vane expulsion and real propellant for later, which a letter can ask about.
+- **P3:** Beehive prints fuel nozzles into its turbojets' center frame; Williams uses a slinger nozzle, and Woodward
+  builds nozzles in Michigan. Nationally, AA TECH (Parker and GE) builds LEAP nozzles around GE's printed tips, and
+  Solar Turbines engine-tested a printed injector interchangeable with its production one (2024).
+- **P4:** Arconic printed the bracket in 2017 and is now Howmet, with no public sign it still does. Utah's titanium
+  shops form and machine; Wichita State's NIAR leads the L-PBF Ti-6Al-4V allowables work.
+- **P5:** the customer is at Hill: the F-22 depot, the program office's leads and RAPID. KIHOMAC (Layton) and Kitco
+  Defense (Provo) make parts for aging aircraft without printing; Kitco works the Air Force's source-approval route.
+- **P6:** a horn from the anchor's own batch flew in 2019 on Weather Stream's first satellite, and the horn's
+  designers (CU) and testers (NIST) are nearby. The band flies in volume: Tomorrow.io has launched 15 of 18
+  TROPICS-derived sounders, each with channels near 118.75 GHz and, in TROPICS' layout, two horns.
+- **Patents** in the families (Parker, Woodward and Beehive for P3; Agile for P1; Optisys for P6): offer these makers
+  process and alloy data, not designs.
+- **Checked and left out:** York Space Systems (P2: electric propulsion), Spire (P6: no channel near 118 GHz),
+  Thomas Keating (P6: in the UK), Sierra Turbines (P3: in California, and nothing recent found) and Moog (P5: its
+  Salt Lake County site assembles a turret, [2018](https://www.moog.com/news/operating-group-news/2018/Moog-SLC-Operations.html),
+  and its [sustainment page](https://www.moog.com/markets/defense/sustainment.html) offers AM only as a service).
+- **Beyond aerospace** (DAL #569's threads, #574 to #580): Solar Turbines for power generation (#578); ATI, which
+  prints naval nuclear parts for Bechtel Plant Machinery (2024), for the Navy (#574) and fission (#576); Norsk
+  Titanium, on a submarine contract (2026), for the Navy. Printed titanium implants cite ASTM F2924 and F3001 (#579,
+  PR #600), so the titanium coupon data would serve a medical wave too.
 
 ## Alternates: keep the six anchors
 
 - **Bradford Comet bracket (P2):** fits FT-1 only at 0.55x, and its supply chain is in Europe.
 - **GE90-94B T25 housing (P3):** a one-time retrofit of about 400 engines, with no regional makers.
-- **Trident II D5 backshell (P6):** a better print, but its only buyers are national and security-restricted; the
-  horn has a regional market.
+- **Trident II D5 backshell (P6):** a better print, but its buyers are national and security-restricted; the horn
+  has a regional market.
 
 ## How the scores work
 
@@ -134,29 +114,24 @@ then the higher value).
 - **Names** only where a linked public source shows the person speaking on the part or its family; otherwise a
   role. Never staff at government labs or at the lab's partners. Titles from past years may be out of date.
 - **No contact details:** no e-mail addresses, phone numbers or street addresses; the build fails on one.
-- **Every row was read twice** against its own sources, the second time on 18 Dec, which corrected most rows and
-  changed ten scores (each is in the commit history); USU's Propulsion Research Laboratory (P1) was added that day.
-  The top companies' own sites were also read that day, which corrected Agile's tank alloy and updated Ursa Major,
-  Optisys, Weather Stream, Sierra Space and Custom Microwave (on its parent Lyntris's site). All 62 rows are
-  `verified`: every fact was read on a source page (through the lab's browser route, an Internet Archive copy or
-  USPTO's patent search where a page refuses the runner), and open questions and the lab's own proposals are marked in
-  the notes. All 296 source links were checked on 18 Dec; only BAE's two WSF-M pages could not be reached.
-- **Volumes** are thread 1's estimates (issue 570, PR #591: `market/part_volumes.csv` at `d9b69bc6`), plus figures
-  specific to the target; rebuild with `--volumes <file> --volumes-ref <commit>`, and add `--check` to confirm the
-  CSV, README table, letters and this file's link count are current. In the letters the volume is a note for the
-  drafter; the signer states their own need.
-- **Qualification routes** name the main standards only, the same ones as thread 3's `qualification/test_matrix.csv`
-  (issue 572, at `a92010e`), which has the tests, specimen counts, cost and time. P4 adds two it doesn't list: 14
-  CFR Part 21 subpart K for a replacement part (PMA), and SAE AMS7028 (HIPed L-PBF Ti-6Al-4V, Dec 2024), which
-  NIAR's specification cites.
+- **Checked:** every row was read twice against its sources (the second time on 18 Dec, which changed ten scores),
+  through the lab's browser route or an Internet Archive copy where a page refuses the runner. Open questions and
+  the lab's own proposals are marked in the notes. All 296 source links were checked on 18 Dec.
+- **Volumes** are thread 1's estimates (issue 570, PR #591: `market/part_volumes.csv` at `d9b69bc6`) plus figures
+  specific to the target. In the letters the volume is a note for the drafter; the signer states their own need.
+  Rebuild with `--volumes <file> --volumes-ref <commit>`; `--check` confirms that every output is current.
+- **Qualification routes** use the standards in thread 3's `qualification/test_matrix.csv` (issue 572, at
+  `a92010e`), which has the tests, specimen counts, cost and time. P4 adds 14 CFR Part 21 subpart K for a replacement
+  part (PMA) and SAE AMS7028 (HIPed L-PBF Ti-6Al-4V).
 
 ## Using it
 
-1. Pick a target from the CSV; its `outreach_email` column names the draft in `loi_outreach.md`, and its
-   `email_hook` replaces the draft's bracketed sentence about the reader.
+1. Pick a target from the CSV. Its `outreach_email` names the draft in `loi_outreach.md`, and its `email_hook`
+   replaces the draft's bracketed sentence about the reader.
 2. Ask for 20 minutes first (the questions are at the end of `loi_outreach.md`), then send the part's letter from
-   `loi_letters.md` as a draft for them to edit. For the call, thread 2's animations (issue 571, PR #598, drafts)
-   show where each part sits in its system and how it is tested, and thread 5 (byu-vcl PR 580) simulates the lab's
-   campaign for each part, from alloy discovery to qualification.
-3. Check the solicitation's rules on letters before drafting (`loi_template.md`).
+   `loi_letters.md` as a draft for them to edit. Thread 2's animations (issue 571, PR #598) show where each part
+   sits and how it is tested; thread 5 (byu-vcl PR 580) simulates each part's campaign from alloy discovery to
+   qualification.
+3. Check the solicitation's rules on letters first (`loi_template.md`): AFWERX Phase I needs no letter, and Phase II
+   needs a Government Engagement Memorandum with one CAC signature from the Air Force customer.
 4. Signed letters and any contact details go in the proposal's private folder, never in this repo.

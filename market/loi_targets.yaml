@@ -3117,7 +3117,10 @@ targets:
       itself is not named. Value lowered from 3 to 2 on 18 Dec: WMO OSCAR lists the WSF-M imager's channels at 10.85,
       18.85, 23.8, 36.75, 37.3 and 89 GHz, none near 118 GHz. WMO OSCAR (read 18 Dec 2026) lists WSF-M2 as planned,
       launching in 2028 or later; the relation keeps the date in BAE's Nov 2026 sheet, the builder's own, and OSCAR's
-      page shows no update date.
+      page shows no update date. BAE's product page and the sheet refuse the runner and WebFetch; both were read
+      through the lab's browser route on 18 Dec (the sheet downloaded from the product page's brochure link). The page
+      says the first space vehicle launched in 2024 and BAE is on contract for the second; the sheet (D3395) says the
+      second is expected to be completed in 2026, with launch planned in the first half of fiscal 2027.
   - part_id: P6-horn
     target: Muon Space
     unit_or_program: Microwave sounding instrument under NOAA TMATE
