@@ -1,0 +1,174 @@
+slug: massey-ram-great-dane-titanium-radius-implant
+part: Patient-specific porous titanium radius endoprosthesis (Massey / RAM, Great Dane; 350 mm)
+catalog_id: massey-ram-great-dane-titanium-radius-implant
+generated_utc: '2026-12-18T03:05:17Z'
+fidelity:
+  grade: D
+  reason: 'stated: about 350 mm long, about 300 g, porous honeycomb zones, SLM titanium (S2, S4). Section, plate,
+    screws and lattice are estimated; a photo exists but was not scaled.'
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: LPBF (SLM)
+material: Ti-6Al-4V
+sources:
+  S1:
+    title: 3D printing gives the dog a bone implant
+    org: RNZ
+    date: '2016-10-07'
+    url: https://www.rnz.co.nz/news/national/315090/3d-printing-gives-the-dog-a-bone-implant
+    license: copyrighted
+    used_for: 'text, photo; quotes: about 60 to 70 percent of the dog''s radius bone had to be removed / just over
+      three weeks'
+  S2:
+    title: Great Dane gets 3D printed leg (3DPrint.com)
+    org: 3DPrint.com
+    date: 2016-10
+    url: https://3dprint.com/151769/great-dane-3d-printed-leg/
+    license: copyrighted
+    used_for: 'text, implant photo; quotes: It was about 350mm long / weighed about 300 grams'
+  S3:
+    title: Custom titanium implants a Kiwi first (search snippet)
+    org: Newshub
+    date: 2016-04
+    url: https://www.newshub.co.nz/home/new-zealand/2016/04/custom-titanium-implants-a-kiwi-first.html
+    license: copyrighted
+    used_for: 'search snippet; quotes: selective laser melting instrument'
+  S4:
+    title: 'Clinical outcomes of patient-specific porous titanium endoprostheses in dogs with tumors of the mandible,
+      radius, or tibia: 12 cases (2013-2016)'
+    org: J Am Vet Med Assoc 251(5):566-579 (Bray JP et al.); abstract read via Europe PMC
+    date: '2017'
+    url: https://doi.org/10.2460/javma.251.5.566
+    license: copyrighted
+    used_for: 'abstract (figures not read); quotes: printed by means of selective laser melting in titanium-6 aluminum-4
+      vanadium alloy / 6 dogs with mandibular tumors, 5 with tumors of the distal aspect of the radius, and 1 with
+      a tumor in the distal aspect of the tibia / major complications resulted in revision of the implant or amputation
+      of the limb in 5 dogs / at least 3 of these complications were considered a consequence of faulty implant
+      design or manufacturing'
+dimensions:
+  L:
+    value: 350.0
+    unit: mm
+    source: 'S2 (stated): about 350 mm long'
+    uncertainty: +-5 %
+  mass:
+    value: 300.0
+    unit: g
+    source: 'S2 (stated): about 300 g (a check, not drawn to)'
+    uncertainty: +-10 %
+  stem_len:
+    value: 45.0
+    unit: mm
+    source: 'est.: proximal stem into the remaining radius'
+    uncertainty: +-15 mm
+  stem_d:
+    value: 12.0
+    unit: mm
+    source: 'est.: stem diameter for a Great Dane radius canal'
+    uncertainty: +-3 mm
+  plate_len:
+    value: 80.0
+    unit: mm
+    source: 'est.: distal plate over the carpus/metacarpus'
+    uncertainty: +-25 mm
+  plate_w:
+    value: 20.0
+    unit: mm
+    source: 'est.: distal plate width'
+    uncertainty: +-4 mm
+  plate_t:
+    value: 4.0
+    unit: mm
+    source: 'est.: distal plate thickness'
+    uncertainty: +-1 mm
+  n_holes:
+    value: 5
+    unit: count
+    source: 'est.: distal screw holes'
+    uncertainty: +-2
+  hole_d:
+    value: 3.6
+    unit: mm
+    source: 'est.: clearance for 3.5 mm screws'
+    uncertainty: +-0.3 mm
+  shaft_w:
+    value: 22.0
+    unit: mm
+    source: 'est.: medio-lateral width of a giant-breed radius shaft'
+    uncertainty: +-4 mm
+  shaft_h:
+    value: 17.0
+    unit: mm
+    source: 'est.: cranio-caudal depth'
+    uncertainty: +-3 mm
+  skin:
+    value: 1.5
+    unit: mm
+    source: 'est.: dense outer skin over the lattice'
+    uncertainty: +-0.5 mm
+  cell:
+    value: 4.5
+    unit: mm
+    source: 'est.: representative lattice pitch (real honeycomb cell not published)'
+    uncertainty: +-2 mm
+  pore:
+    value: 2.6
+    unit: mm
+    source: 'est.: representative pore width'
+    uncertainty: +-1 mm
+plausible_features:
+- a straight rounded-rectangle shaft; the real implant is shaped to the dog's radius from CT
+- two 70 mm cubic channel-lattice zones (4.5 mm pitch, 2.6 mm pores) standing in for the honeycomb
+- a round proximal stem and a flat distal plate with five holes
+pins_down:
+- overall length 350 mm; mass about 300 g (S2); porous zones; SLM titanium
+still_guessed:
+- shaft section
+- plate and stem
+- lattice pitch and zone position
+- screw count and size
+model:
+  bbox_mm:
+  - 350.0
+  - 22.0
+  - 18.0
+  volume_mm3: 59313.7
+  valid_solid: true
+  mass_g_in_original_material: 262.8
+  mass_g_in_AlSi10Mg: 158.4
+  stl_triangles: 5540
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.3303
+      up_axis: y
+      turn_deg: 21.0
+      footprint_mm:
+      - 326.93
+      - 139.9
+      height_mm: 22.0
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.1022
+      up_axis: z
+      footprint_dia_mm: 350.24
+      height_mm: 18.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.0594
+      up_axis: z
+      footprint_dia_mm: 350.24
+      height_mm: 18.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: T3 (112 x 51 mm, 11 mm tall)
+  best_scale: 0.3303
+  fine_features:
+  - none flagged
+  verdict: does not fit full size; best is 0.33x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section)
+files:
+  step: massey-ram-great-dane-titanium-radius-implant.step
+  stl: massey-ram-great-dane-titanium-radius-implant.stl
+  render: render.png
+section_suggestion: a 70 mm lattice zone of the shaft at full size

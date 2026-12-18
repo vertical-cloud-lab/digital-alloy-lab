@@ -1,0 +1,146 @@
+slug: hoet-raytech-eos-ti64-honeycomb-eyewear-frame
+part: Titanium honeycomb spectacle frame (Hoet / Raytech, EOS M 290, Ti64; typical adult frame size)
+catalog_id: hoet-raytech-eos-ti64-honeycomb-eyewear-frame
+generated_utc: '2026-12-18T03:05:49Z'
+fidelity:
+  grade: D
+  reason: 'stated: EOS M 290, EOS Titanium Ti64, honeycomb structure (S1). No dimension was found; the frame size
+    is a typical adult frame and the honeycomb cell is estimated.'
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: LPBF (EOS M 290)
+material: Ti-6Al-4V
+sources:
+  S1:
+    title: Metal 3D printing for glasses frames (Hoet customer story)
+    org: EOS GmbH
+    date: n.d.
+    url: https://www.eos.info/en-us/industries/customer-success-stories/hoet-additive-manufacturing-for-lifestyle-products-3d-printed-glasses-frames
+    license: copyrighted
+    used_for: 'photos of honeycomb titanium frames; quotes: eyeglass frames with a honeycomb structure made of titanium
+      using the EOS M 290 / EOS Titanium Ti64'
+  S2:
+    title: Seeing the world through 3D printed frames
+    org: 3D Printing Industry
+    date: '2013'
+    url: https://3dprintingindustry.com/news/seeing-world-3d-printed-frames-19688/
+    license: copyrighted
+    used_for: '(search snippet); quotes: (search snippet) the first glasses to be made from 3D printed metal'
+  S3:
+    title: 21 CFR 886.5842 Spectacle frame
+    org: eCFR / FDA
+    date: '2025'
+    url: https://www.ecfr.gov/current/title-21/section-886.5842
+    license: US-gov public domain
+    used_for: 'classification; quotes: A spectacle frame is a device made of metal or plastic intended to hold prescription
+      spectacle lenses'
+dimensions:
+  lens_w:
+    value: 48.0
+    unit: mm
+    source: 'est.: lens opening width (a typical adult frame is 48-54 mm)'
+    uncertainty: +-4 mm
+  lens_h:
+    value: 38.0
+    unit: mm
+    source: 'est.: lens opening height'
+    uncertainty: +-4 mm
+  rim:
+    value: 5.0
+    unit: mm
+    source: 'est.: rim width around each lens, wide enough for one row of honeycomb cells'
+    uncertainty: +-1.5 mm
+  bridge:
+    value: 18.0
+    unit: mm
+    source: 'est.: gap between the rims (bridge size 16-20 mm)'
+    uncertainty: +-3 mm
+  front_t:
+    value: 4.0
+    unit: mm
+    source: 'est.: front thickness'
+    uncertainty: +-1 mm
+  temple_len:
+    value: 130.0
+    unit: mm
+    source: 'est.: temple length (typical 135-145 mm, shortened to the printed straight arm)'
+    uncertainty: +-10 mm
+  temple_h:
+    value: 6.5
+    unit: mm
+    source: 'est.: temple height'
+    uncertainty: +-1 mm
+  temple_t:
+    value: 2.4
+    unit: mm
+    source: 'est.: temple thickness'
+    uncertainty: +-0.5 mm
+  cell:
+    value: 3.0
+    unit: mm
+    source: 'est.: honeycomb cell, corner to corner (the real cell size is not published)'
+    uncertainty: +-1 mm
+  wall:
+    value: 1.0
+    unit: mm
+    source: 'est.: minimum wall between cells'
+    uncertainty: +-0.3 mm
+plausible_features:
+- elliptic lens openings with a 5 mm rim of through hexagonal cells
+- a flat bridge bar
+- straight temples with a row of hexagonal windows, joined to the front by solid endpieces (printed frames use a
+  hinge or a flexible joint)
+- 48 x 38 mm lenses, 18 mm bridge, 130 mm temples
+pins_down:
+- EOS M 290, EOS Titanium Ti64, honeycomb structure on a spectacle frame (S1)
+still_guessed:
+- all sizes
+- cell pattern and size
+- hinge or joint
+- rim profile
+model:
+  bbox_mm:
+  - 138.0
+  - 48.0
+  - 133.0
+  volume_mm3: 8642.3
+  valid_solid: true
+  mass_g_in_original_material: 38.3
+  mass_g_in_AlSi10Mg: 23.1
+  stl_triangles: 5952
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.2292
+      up_axis: y
+      turn_deg: 0.0
+      footprint_mm:
+      - 138.0
+      - 133.0
+      height_mm: 48.0
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.1891
+      up_axis: y
+      footprint_dia_mm: 189.34
+      height_mm: 48.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.1128
+      up_axis: z
+      footprint_dia_mm: 138.29
+      height_mm: 133.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: T3 (112 x 51 mm, 11 mm tall)
+  best_scale: 0.2292
+  fine_features:
+  - 'smallest wall 0.229 mm at 0.229 scale: near FT-1''s resolution (< 0.4 mm, est.)'
+  - 'smallest channel/hole 0.595 mm at 0.229 scale: near FT-1''s resolution (< 0.8 mm, est.)'
+  verdict: does not fit full size; best is 0.229x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section)
+files:
+  step: hoet-raytech-eos-ti64-honeycomb-eyewear-frame.step
+  stl: hoet-raytech-eos-ti64-honeycomb-eyewear-frame.stl
+  render: render.png
+section_suggestion: the front at full size on the T3 plate, standing on its lower edge

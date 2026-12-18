@@ -1,0 +1,189 @@
+slug: graf-laser-melted-mini-implant-molar-distalizer
+part: Laser-melted mini-implant-anchored upper molar distalizer (Graf, Vasudavan and Wilmes 2020)
+catalog_id: graf-laser-melted-mini-implant-molar-distalizer
+generated_utc: '2026-12-18T03:00:22Z'
+fidelity:
+  grade: D
+  reason: 'S1 (JCO 2020) could be read only as an abstract: a laser-melted, mini-implant anchored upper molar distalizer,
+    no sizes. The layout follows the same authors'' mini-implant distalizer (S2: two paramedian 2 x 9 mm palatal
+    mini-implants, guide wires to the first molars, NiTi springs) and their 2018 printed appliance (S3: 1.2 mm wires,
+    flat rings on the implant necks). Every size is that analog or an estimate: D.'
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: LPBF (laser melting)
+material: CoCr (est.)
+sources:
+  S1:
+    title: CAD/CAM metallic printing of a skeletally anchored upper molar distalizer (J Clin Orthod 54(3):140-150)
+    org: Graf S, Vasudavan S, Wilmes B
+    date: 2020-03
+    url: https://www.jco-online.com/archive/2020/03/140-cadcam-metallic-printing-of-a-skeletally-anchored-upper-molar-distalizer/
+    license: copyrighted, cited only (abstract read; full text is for subscribers)
+    used_for: a skeletally (mini-implant) anchored upper molar distalizer made by laser melting; the editor's note
+      in the same issue describes it as anchored by miniscrews
+  S2:
+    title: CAD-CAM-fabricated mini-implant insertion guides for the delivery of a distalization appliance in a single
+      appointment (Am J Orthod Dentofacial Orthop 156(1):148-156)
+    org: Wilmes B, Vasudavan S, Drescher D
+    date: '2019'
+    url: https://doi.org/10.1016/j.ajodo.2018.12.017
+    license: copyrighted, cited only
+    used_for: 'the same group''s mini-implant distalizer (Beneslider): two paramedian mini-implants, 2 x 9 mm (Benefit
+      system), in the anterior palate; circumferential bands on the upper first molars; guide wires whose angle
+      can be changed to add intrusion; a 240 g NiTi spring per side; 10 months of distalization'
+  S3:
+    title: CAD-CAM design and 3-dimensional printing of mini-implant retained orthodontic appliances (Am J Orthod
+      Dentofacial Orthop 154(6):877-882)
+    org: Graf S, Vasudavan S, Wilmes B
+    date: '2018'
+    url: https://doi.org/10.1016/j.ajodo.2018.07.013
+    license: copyrighted, cited only
+    used_for: 'the same group''s laser-melted mini-implant appliance: 1.2 mm connecting wires, flat rings on the
+      mini-implant necks, 2 x 9 mm mini-implants; used as the analog for the printed sizes'
+  S4:
+    title: Wheeler's Dental Anatomy, Physiology and Occlusion, 10th ed. (tooth-measurement tables)
+    org: Nelson SJ
+    date: '2015'
+    url: https://doi.org/10.1016/C2012-0-01325-2
+    license: copyrighted, cited only
+    used_for: mean maxillary crown sizes (MAX_TEETH in _lib/dental.py), used to place the molars and the implant
+      site
+dimensions:
+  rod_dia:
+    value: 1.2
+    unit: mm
+    source: 'S3 (stated for the same group''s printed appliance): 1.2 mm wires'
+    uncertainty: +-0.3 mm
+  mi_dia:
+    value: 2.0
+    unit: mm
+    source: 'S2 (stated): 2 x 9 mm mini-implants'
+    uncertainty: exact
+  mi_spacing:
+    value: 7.0
+    unit: mm
+    source: 'est.: paramedian mini-implants 3.5 mm either side of the midline (S2: paramedian, anterior palate)'
+    uncertainty: +-2 mm
+  ring_od:
+    value: 5.0
+    unit: mm
+    source: 'est.: flat ring on each mini-implant neck (S3 names the rings, no size)'
+    uncertainty: +-1 mm
+  ring_id:
+    value: 2.3
+    unit: mm
+    source: 'est.: ring bore for the 2 mm implant''s neck/abutment'
+    uncertainty: +-0.3 mm
+  plate_t:
+    value: 1.2
+    unit: mm
+    source: 'est.: abutment plate thickness'
+    uncertainty: +-0.4 mm
+  plate_w:
+    value: 5.0
+    unit: mm
+    source: 'est.: plate width front to back (the rings'' diameter)'
+    uncertainty: +-1 mm
+  mi_z:
+    value: 12.0
+    unit: mm
+    source: 'est.: palatal surface 12 mm above the occlusal plane at the implant site (anterior palate, first premolar
+      level)'
+    uncertainty: +-2 mm
+  rod_z:
+    value: 6.5
+    unit: mm
+    source: 'est.: guide rods run parallel to the occlusal plane at 6.5 mm, level with the molars'' palatal sheaths'
+    uncertainty: +-1.5 mm
+  slide_len:
+    value: 8.0
+    unit: mm
+    source: 'est.: rods run 8 mm past the molars'' mesial contact for the sliding range (about the distalization
+      of a Class II half to full step)'
+    uncertainty: +-3 mm
+  stop_dia:
+    value: 2.0
+    unit: mm
+    source: 'est.: spring stop collar on each rod (the spring sits between it and the molar sheath)'
+    uncertainty: +-0.5 mm
+  stop_len:
+    value: 1.5
+    unit: mm
+    source: 'est.: stop collar length'
+    uncertainty: +-0.5 mm
+  arch_w:
+    value: 60.0
+    unit: mm
+    source: 'est.: mean maxillary arch across the tooth centers (S4 sizes)'
+    uncertainty: +-4 mm
+  arch_d:
+    value: 42.0
+    unit: mm
+    source: 'est.: mean maxillary arch depth'
+    uncertainty: +-3 mm
+  arch_p:
+    value: 2.6
+    unit: '-'
+    source: 'est.: arch-form exponent'
+    uncertainty: +-0.3
+plausible_features:
+- 'the whole layout is an analog: an abutment plate with two rings on paramedian mini-implants and two guide rods
+  running back past the first molars (S2''s distalizer, printed as in S3)'
+- the rods parallel to the occlusal plane at 6.5 mm with an 8 mm sliding length
+- spring stop collars on the rods
+- the molar sheaths and bands are not drawn (separate parts)
+- 'the alloy: the same group printed in Remanium Star CoCr'
+pins_down:
+- a printed distalizer anchored on palatal mini-implants rather than teeth (S1)
+- 'the anchorage: two paramedian 2 x 9 mm mini-implants in the anterior palate (S2)'
+still_guessed:
+- the printed part's real outline, sections and alloy
+- where the rods run and how long they are
+- whether the molar attachments were printed too
+model:
+  bbox_mm:
+  - 42.222
+  - 25.066
+  - 6.5
+  volume_mm3: 130.7
+  valid_solid: true
+  mass_g_in_original_material: null
+  mass_g_in_AlSi10Mg: 0.3
+  stl_triangles: 15158
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 1.6923
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 42.22
+      - 25.07
+      height_mm: 6.5
+      fits_full_size: true
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.835
+      up_axis: z
+      footprint_dia_mm: 42.87
+      height_mm: 6.5
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.4926
+      up_axis: y
+      footprint_dia_mm: 42.22
+      height_mm: 25.07
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on:
+  - T3 (112 x 51 mm, 11 mm tall)
+  best_bed: T3 (112 x 51 mm, 11 mm tall)
+  best_scale: 1.0
+  fine_features:
+  - none flagged
+  verdict: fits full size on T3 (112 x 51 mm, 11 mm tall)
+files:
+  step: graf-laser-melted-mini-implant-molar-distalizer.step
+  stl: graf-laser-melted-mini-implant-molar-distalizer.stl
+  render: render.png
+section_suggestion: the abutment plate with the first 10 mm of each rod (about 15 x 12 x 6 mm), at full size on
+  the D25 sleeve
