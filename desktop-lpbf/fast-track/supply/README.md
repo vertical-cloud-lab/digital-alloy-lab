@@ -310,8 +310,8 @@ lab, the lab's powder room); "estimate" marks a place that hasn't been agreed wi
 
 ### 9.3 Optics (the scan head L3, the lens L4, the window L8b and its cover slides, filters, the laser's collimator)
 
-- **Where:** CB 154, in a closed cabinet or a sealed tub with desiccant, on a shelf away from the powder and the glovebox
-  (estimate). Powder dust on a lens or a window is the thing to avoid.
+- **Where:** CB 154, in a closed cabinet or a sealed tub with desiccant, on a shelf away from the powder and the bench where it
+  is handled (estimate). Powder dust on a lens or a window is the thing to avoid.
 - **How** (estimate, with the written-procedures run's handling in `procedures/01-receiving.md`):
   - each in its original box until it is fitted, lens caps on;
   - handled with nitrile gloves, by the edges;
