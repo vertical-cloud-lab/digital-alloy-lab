@@ -40,13 +40,13 @@ its more than 200 members.
 ## Top targets per part
 
 <!-- BEGIN:top -->
-72 targets, 52 of them at 48 companies; 42 in Utah or the Intermountain West; 21 with a named public speaker; 56 with a volume figure of their own; volumes from thread 1's `part_volumes.csv` at commit d9b69bc6 (estimates). Score in brackets is likelihood x value; the CSV has every row, with roles and reasons.
+73 targets, 53 of them at 49 companies; 42 in Utah or the Intermountain West; 21 with a named public speaker; 56 with a volume figure of their own; volumes from thread 1's `part_volumes.csv` at commit d9b69bc6 (estimates). Score in brackets is likelihood x value; the CSV has every row, with roles and reasons.
 
 | Part | 1 | 2 | 3 | 4 | 5 |
 |---|---|---|---|---|---|
 | `P1-injector` (14) | Ursa Major (16) | NASA Marshall (15) | Sierra Space (12) | Agile Space Industries (12) | Phantom Space (12) |
 | `P2-tank` (13) | Space Dynamics Laboratory (20) | Agile Space Industries (12) | Orbit Fab (12) | True Anomaly (12) | Velo3D (12) |
-| `P3-fuelnozzle` (9) | Beehive Industries (16) | Parker Aerospace (15) | Williams International (12) | Woodward (12) | Honeywell Aerospace (12) |
+| `P3-fuelnozzle` (10) | Beehive Industries (16) | Parker Aerospace (15) | Williams International (12) | Woodward (12) | Honeywell Aerospace (12) |
 | `P4-pylonbracket` (10) | Ogden ALC (574th AMXS and RAPID) (16) | Wichita State's NIAR (16) | Barnes Aerospace (12) | Norsk Titanium (12) | Airbus (10) |
 | `P5-kickbracket` (11) | Ogden ALC, 574th AMXS (F-22 depot) (20) | Ogden ALC, RAPID lab (16) | AFLCMC F-22 Division (15) | KIHOMAC (12) | Kitco Defense (12) |
 | `P6-horn` (15) | Weather Stream (Orbital Micro Systems) (20) | Optisys (16) | University of Colorado Boulder (16) | Custom Microwave (12) | NIST Boulder (12) |
@@ -108,10 +108,11 @@ Companies only (the `sector` column), best three per part, with where they are:
   says Marshall printed the anchor's injectors itself (Directed Manufacturing printed a different assembly). The P5
   primes (Boeing, GE, Pratt & Whitney, Northrop Grumman) and the Navy and Army depots work on other fleets or on
   engines. Sintavia and Carpenter Additive are bureaus that made no anchor part.
-- **Beyond aerospace** (DAL #569's threads, #574 to #580): Solar Turbines for power generation (#578); ATI, which
-  prints naval nuclear parts for Bechtel Plant Machinery (2024), for the Navy (#574) and fission (#576); Norsk
-  Titanium, on a submarine contract (2026), for the Navy. Printed titanium implants cite ASTM F2924 and F3001 (#579,
-  PR #600), so the titanium coupon data would serve a medical wave too.
+- **Beyond aerospace** (DAL #569's threads, #574 to #580): Solar Turbines and GE Vernova, which sells a printed fuel
+  nozzle for 7E and 9E turbines, for power generation (#578); ATI, which prints naval nuclear parts for Bechtel Plant
+  Machinery (2024), for the Navy (#574) and fission (#576); Norsk Titanium, on a submarine contract (2026), for the
+  Navy. Printed titanium implants cite ASTM F2924 and F3001 (#579, PR #600), so the titanium coupon data would serve
+  a medical wave too.
 
 ## Alternates: keep the six anchors
 
@@ -139,7 +140,7 @@ then the higher value).
 - **No contact details:** no e-mail addresses, phone numbers or street addresses; the build fails on one.
 - **Checked:** every row was read against its sources on 18 Dec (earlier runs' rows twice, which changed ten
   scores), through the lab's browser route or an Internet Archive copy where a page refuses the runner. Open
-  questions and the lab's own proposals are marked in the notes. All 336 source links were checked on 18 Dec.
+  questions and the lab's own proposals are marked in the notes. All 338 source links were checked on 18 Dec.
 - **Volumes** are thread 1's estimates (issue 570, PR #591: `market/part_volumes.csv` at `d9b69bc6`) plus figures
   specific to the target. In the letters the volume is a note for the drafter; the signer states their own need.
   Rebuild with `--volumes <file> --volumes-ref <commit>`; `--check` confirms that every output is current.

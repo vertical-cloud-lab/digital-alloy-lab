@@ -1915,6 +1915,50 @@ targets:
       summary gave 16,000, which the page does not say. The Oct 2013 DOE final report on its Titan 130 combustor for
       hydrogen-rich fuels (OSTI 1133114) describes a complete injector set for a full annular rig but gives no count.
   - part_id: P3-fuelnozzle
+    target: GE Vernova
+    unit_or_program: >-
+      Gas Power: printed fuel nozzles for heavy-duty gas turbines (the advanced secondary fuel nozzle for 7E and 9E,
+      and the HA-class nozzle); Advanced Manufacturing Works, Greenville, SC
+    location: Greenville, South Carolina (Advanced Manufacturing Works)
+    region: national
+    target_type: engine-oem
+    relation_to_part: >-
+      makes: sells a 3D-printed advanced secondary fuel nozzle as an upgrade for the DLN1/1+ combustors of 7E and 9E
+      turbines, building on GE Aerospace's experience (product page, read 18 Dec 2026), and by Jan 2018 had unveiled a
+      3D-printed nozzle that mixes fuel and air for its HA-class turbine, part of what lifted that turbine's
+      efficiency to 64% (GE Reports). Its Greenville Advanced Manufacturing Works printed cobalt-chrome parts as early
+      as 2015.
+    role_to_approach: >-
+      Combustion or fuel-nozzle engineering manager, Gas Power; or the additive manufacturing lead at the Greenville
+      Advanced Manufacturing Works
+    email_hook: >-
+      GE Vernova sells a 3D-printed fuel nozzle upgrade for 7E and 9E turbines, so you know which features limit a
+      printed tip.
+    gain: >-
+      Small-lot alloy and process screening of fine printed nozzle features (fuel passages, swirl vanes, premixer
+      tubes) from monitored builds.
+    letter_part: >-
+      Additively manufactured fuel-nozzle tip features for heavy-duty gas turbines (Delavan patent tip and LEAP tip as
+      reference)
+    letter_qualification_route: >-
+      Its own process qualification for power-turbine parts, then rig and engine tests; SAE AMS7003 for the process
+      and ASTM F3213 for a cobalt-chrome tip
+    letter_they_provide: >-
+      Flow and spray requirements for a nozzle feature, flow-bench time, and a review of printed coupons
+    likelihood: 2
+    likelihood_reason: Large OEM that prints its own nozzles, with no link to the lab.
+    value: 4
+    value_reason: Makes and sells printed fuel nozzles for power turbines, the nozzle family outside aviation.
+    confidence: verified
+    sources:
+    - https://www.gevernova.com/gas-power/services/gas-turbines/upgrades/advanced-secondary-fuel-nozzle
+    - https://www.ge.com/news/reports/uncharted-3d-printing-experiments-delivered-better-power-plant
+    notes: >-
+      The HA nozzle is from a GE Reports story of 4 Jan 2018, when the business was GE Power; it quotes a lead
+      additive manufacturing engineer on early printing at Greenville, eight years ago, so the row gives a role. The
+      product page names no material or volume, and the HA story names no alloy for the nozzle. Like Solar Turbines,
+      it fits the power-generation thread (#578).
+  - part_id: P3-fuelnozzle
     target: GE Aerospace
     unit_or_program: Auburn additive manufacturing plant (LEAP fuel nozzle tips)
     location: Auburn, Alabama
