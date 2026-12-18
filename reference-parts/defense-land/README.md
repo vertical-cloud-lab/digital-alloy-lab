@@ -31,8 +31,8 @@ with a bot check, so the 2026 MT-LB follow-up paper is read only through Edison'
 as read through a search summary have no archived copy, or their copy holds only the page frame.
 Edison searches (`edison/`) found leads; each part's facts come from the primary or press sources the row cites.
 On 2026-12-18 every stored quote was checked against its source, after eight reworded or paraphrased ones were
-replaced with the page's own words. `check_quotes.py --archive` finds 397 of the 474 word for word: 317 on the
-live page and 80 in the copy that [`quote_archive.csv`](quote_archive.csv) lists for a page that refuses the
+replaced with the page's own words. `check_quotes.py --archive` finds 406 of the 483 word for word: 317 on the
+live page and 89 in the copy that [`quote_archive.csv`](quote_archive.csv) lists for a page that refuses the
 runner or holds no full text (an Internet Archive snapshot of the same page, or the open full text behind a DOI
 or repository landing page). The same matching finds all 45 quotes from the 2022 MT-LB paper in its open-access
 PDF, which its new host serves only to browser-like clients, and 10 of the 20 from SAGE's 2026 MT-LB paper in the
