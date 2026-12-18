@@ -911,7 +911,7 @@ builds, and until the LSO and EHS have reviewed them. Until then, every fault en
 - **In simulation** (model): a lid opened on layer 3 and held for 300 s was resumed in 12 s, because the box was still
   inert and hot, and all 8 layers were finished. After a 300 s power cut on the UPS, the resume took 275 s, because
   the heaters had been off.
-- **A supervisor that died** (a crash, or a power cut that took the PC down):
+- **A supervisor that died** (a crash, or a power cut that took its computer down: under the cap the Pi, §15):
   - The state file is rewritten at the start (`starting`), after every layer (`running`), in a hold (`held`), and at
     a safe stop mid-build (`ended`) or the end (`done`).
   - Each run also holds an OS lock on `<name>.lock` (`fcntl.flock` on Linux, `msvcrt.locking` on the Windows PC), and
@@ -920,15 +920,16 @@ builds, and until the LSO and EHS have reviewed them. Until then, every fault en
     `starting` file with nobody holding the lock is taken up like an `ended` one: a new run, `<name>-r1`, starting at
     the layer that was in progress (`Supervisor.run(layers, resume_layer=k)`).
   - A second run of a build that is still running is refused before anything moves.
-  - Keep the log directory on the PC's own disk: a lock on a network share may not hold.
+  - Keep the log directory on a local drive that keeps its writes. A lock on a network share may not hold, and on the
+    Pi's read-only root the state file would be in RAM and gone after a power cut. Under the cap that drive is a USB
+    drive of its own on the Pi ([`recovery.md`](recovery.md) §3.1).
 
 ### 14.2 What hold and resume needs from a UPS
 
 Chapter 8 (8.0084) asks for a UPS on the controls. Hold and resume needs five things from it.
 
 1. **The right loads on it.** The UPS should carry:
-   - the PC and its monitor;
-   - the Pi;
+   - the Pi, which runs `ftctl` under the cap (§15); on the fallback route, the PC and its monitor as well;
    - the 24 V control supply: the G9SE, the K1-K7 coils, the valves, both box O₂ instruments, the room O₂ monitor, the
      SOLOs and the CN708;
    - the stages' 48 V supply.
@@ -944,8 +945,8 @@ Chapter 8 (8.0084) asks for a UPS on the controls. Hold and resume needs five th
    5 min at full load (1,440 W) and 15 min at half load (Eaton's and Tripp Lite's listings, read 2026-12-17; Eaton
    says ±15 %). A power law through those two points gives about 18 min at 640 W and about 60 min at 300 W (model;
    the light-load end is the least certain). `Ups.shutdown_after_s` is 600 s (estimate). After that long on battery,
-   or at once when the UPS reports low battery, the hold ends the build with the state file `ended`, and the PC can
-   shut down cleanly.
+   or at once when the UPS reports low battery, the hold ends the build with the state file `ended`, and the computer
+   can shut down cleanly.
 3. **A signal that the mains are off.** By default this comes from the UPS's USB port into the Pi, read by NUT, for
    nothing:
    - `apt install nut`, then `usbhid-ups` and `upsd` ([`recovery.md`](recovery.md) §7.1);
@@ -965,14 +966,16 @@ Chapter 8 (8.0084) asks for a UPS on the controls. Hold and resume needs five th
 5. **Nothing restarts on its own.** That stays as it is: the G9SE needs SAFETY RESET, the laser LASER START, and the
    loop's pump START (K7 is sealed in). The resume asks for each.
 
-**Without a UPS**, the PC dies with the build:
+**Without a UPS** (the machine under the cap: the UPS is a `later` line), the Pi dies with the build, and `ftctl` with
+it:
 - the argon valves close (they are normally closed), so the box sits sealed while air leaks in at its leak rate;
 - the plate cools;
-- the state file still says `running`, so `resume` takes the build up from the layer that was in progress.
+- the state file still says `running`, so `resume` takes the build up from the layer that was in progress, if the
+  file is on the data drive ([`recovery.md`](recovery.md) §3.1).
 
 How long the cut lasted is up to a person to judge, from the state file's UTC time: the 10 h limit isn't counted with
-no process running. The 5PX is line-interactive. It switches to battery in a few ms, which the PC's and the 24 V
-supply's hold-up times should cover (estimate: check both data sheets).
+no process running. The 5PX is line-interactive. It switches to battery in a few ms, which the hold-up times of the
+Pi's 5 V supply (or the fallback PC's) and the 24 V supply should cover (estimate: check both data sheets).
 
 ### 14.3 Stroke load, per stroke and per layer (causes P1, R2)
 
@@ -1024,11 +1027,13 @@ which is one full step at pull-out, so load = sin(error / full step × 90°) (`s
   RunStreaming, then GetStreamingLatestValues in a thread, then Stop.
 - **What it records:** each layer's list from 50 ms before it to 50 ms after, at 1 MS/s on six channels. A is the
   photodiode, B the AE sensor, C LASERON, D the layer marker, E the laser's power monitor and F BUSY. That is inside
-  the 4824A's 20 MS/s of shared streaming (io-list P-09).
+  the 4824A's 20 MS/s of shared streaming (io-list P-09). Under the cap, issue 551's scan controller brings LASERON
+  and the layer marker out on its J7 header for C and D (AUX2 and AUX1, its `design/spec.md`).
 - **The file:** `<name>-scope.h5`, with one group a layer (`layer_00005`, plus `_redo1` for a redone layer). Each group
   holds 16-bit counts with LZF and the attributes `t0` (the supervisor's clock), `dt` and `volts_per_count`.
 - **Size:** about 40 MB a layer before compression for a 3.2 s list, so about 20 GB for 500 layers (model). Give the
-  PC a data disk.
+  computer that records a data disk. Under the cap that is the Pi, with no PC beside it, and the PicoScope is a
+  `later` line (MON8): before buying, check that Pico's Linux packages have a `ps4000a` build for the Pi's 64-bit OS.
 - **Tested** against a fake `ps4000a` that checks the calls, their order and the units. `--recorder` in `simulate`
   writes a 1 kHz stand-in.
 
@@ -1132,6 +1137,7 @@ in `tests/test_now_set_544.py` (20).
 
 | Under the cap | `now_set()` | What ftctl does |
 |---|---|---|
+| no PC (C1: later); issue 551's scan controller (add A30) drives the head | nothing yet: the scan card is PR 556's `Xy2Scan` (§15.3) | runs on the Pi 5 beside its I/O node (127.0.0.1:5055), with its logs and state files on a drive of their own ([`recovery.md`](recovery.md) §3.1) |
 | the BYU-built screw piston (adds A07-A16) in place of the X-VSR20A-E01 | `stages.piston = "screw"` | drives it through its Teensy (§15.1) |
 | the used X-LSM150A (add A17) in place of the X-LSM150B-E03 | `stages.recoater = "X-LSM150A"`, `spread_speed` 26 mm/s | caps it and checks its drift on the home sensor (§15.2) |
 | no layer camera or its lights (MON1, MON2: later) | `camera = False`, `spread.enabled = False` | no frames and no spread check: spreading is judged by eye through the door on the test layers |
@@ -1139,14 +1145,14 @@ in `tests/test_now_set_544.py` (20).
 | the TEYU CW-6000DN chiller (add A06) in place of the loop (L10w: later) | `cooling.water_loop = False`, `chiller = True` | WATER_OK is the head's flow switch (L11); K6, K7 and the loop SOLO are the loop's |
 | no SHT45 (B0334, bought with the loop) | `cooling.room_sensor = False` | the dew point isn't checked: DEW_POINT_UNCHECKED, a warning at arming. With an SHT45 fitted it is checked against the chiller's set point, `chiller_C` (22 °C) |
 | no input module for the monitor inputs (io-list P-10) | `contacts.monitored = False` | a trip says the chain is open, not which contact; WATER_OK and LID_CLOSED stay on GPIO 2 and 3, as before issue 490 (`pinode --no-di --no-sht45`) |
-| no UPS | `ups.fitted = False` | a power cut takes the PC down; `python -m ftctl resume` takes the build up from its state file (§14.1) |
+| no UPS | `ups.fitted = False` | a power cut takes the Pi, and `ftctl` with it, down; `python -m ftctl resume` takes the build up from its state file (§14.1) |
 
 ### 15.1 The screw piston: `hw/stepdir.py` and `firmware/steppiston/`
 
 The piston is issue 435's screw stage: an SFU1204 C7 ball screw (4 mm lead), a closed-loop NEMA 17 on a StepperOnline
 CL42T V4.1, inductive home (bottom) and over-travel (top) switches, and an AS5311 scale on the platen (`Config.screw`;
 io-list M-20 to M-27). A Teensy 4.1 makes the pulses ([`steppiston.ino`](firmware/steppiston/steppiston.ino); it
-compiles with teensy:avr 1.62.0 but hasn't run on hardware). The PC speaks a line protocol to it over USB serial
+compiles with teensy:avr 1.62.0 but hasn't run on hardware). `ftctl` speaks a line protocol to it over USB serial
 (`StepDirAxis`, the same `Axis` as the Zaber stages; the protocol is in the module's docstring). `FakeController`
 models the firmware for the tests and the simulation.
 
@@ -1168,7 +1174,7 @@ models the firmware for the tests and the simulation.
   - `stroke.py` judges it in µm (`limits_um`), and its load column is the share of the stop limit.
   - Both limits are estimates. Set them from the drive's measured stiffness: weights on the platen, the lag read
     at rest.
-- **No reduced-current margin stroke:** the CL42T's current isn't set from the PC. The ALM covers a stall.
+- **No reduced-current margin stroke:** `ftctl` can't set the CL42T's current. The ALM covers a stall.
 - **Commissioning checks, before the first move with the screw coupled:**
   - the CL42T's input-level switch on 5 V for the 74AHCT125 buffer (S3, 24 V from the factory, as PR 554 reads its
     manual; the manual's download was behind a bot check for this run). Its inputs take 7-16 mA and pulses of
@@ -1178,13 +1184,14 @@ models the firmware for the tests and the simulation.
   - the switch levels at the Teensy (24 V through 22k / 3.3k);
   - the T3 bed's 85 mm stroke in `Config.screw.travel_mm` and `Motion.piston_travel_mm`.
 
-- **PR 554's board** ([issue 552](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/552), open on
-  2026-12-17) drafts a custom piston and hopper board: a Pico 2 in place of this Teensy and its perfboard, which also
-  measures the CL42T's supply current through each stroke. Its README says issue 490's stroke check reads only a Zaber
-  encoder; this section's scale check now covers the screw piston, and §15.2's drift check the X-LSM150A. If the
-  board is built, `hw/stepdir.py` needs no change as long as its firmware speaks the same line protocol over USB
-  serial, and its current traces become a second load source for `stroke.py`. Until then the Teensy route uses only
-  bought parts.
+- **PR 554's board** ([issue 552](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/552), merged on
+  2026-12-17; [`custom-pcbs/`](custom-pcbs/README.md)) is a custom piston and hopper board: a Pico 2 in place of this
+  Teensy and its perfboard, which also measures the piston's and the recoater's supply currents through each stroke.
+  Its README says issue 490's stroke check reads only a Zaber encoder; this section's scale check covers the screw
+  piston, and §15.2's drift check the X-LSM150A. The board isn't on budget-35k's `now` list, which still has the
+  Teensy (A11): issue 551's scan controller left $49 of headroom. If the board is built, `hw/stepdir.py` needs no
+  change as long as its firmware speaks the same line protocol over USB serial, and its current traces become a
+  second load source for `stroke.py`. Until then the Teensy route uses only bought parts.
 
 ### 15.2 The used X-LSM150A: drift check, capped current, 26 mm/s
 
@@ -1217,20 +1224,25 @@ The X-LSM150A has no encoder, so a lost step isn't seen when it happens and ther
 
 ### 15.3 Issue 549's XY2-100 controller
 
-[Issue 549](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/549) would take out the RTC4 and its
-Windows PC: a Raspberry Pi Pico 2 speaks XY2-100 to the head, driven from Linux. Issue 549's run writes that driver
-([PR 556](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/556)'s `hw/xy2.py`, `Xy2Scan`, open as of
-2026-12-17). This branch doesn't, and keeps `hw/rtc4.py` working. What this section's features need from it:
+[Issue 549](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/549) takes out the RTC4 and its Windows
+PC: a Raspberry Pi Pico 2 speaks XY2-100 to the head, driven from Linux. budget-35k (merged) now buys it as issue
+551's scan controller board (add A30; [PR 555](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/555),
+merged on 2026-12-17; [`scan-controller/`](scan-controller/README.md)), moves the PC (C1) to `later`, and keeps the
+RTC4 card as the fallback. So under the cap `ftctl` runs on the Pi 5. Issue 549's run writes the driver
+([PR 556](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/556)'s `hw/xy2.py`, `Xy2Scan`, still open on
+2026-12-18). This branch doesn't, and keeps `hw/rtc4.py` working. What this section's features need from it:
 
 - **The interface:** `Xy2Scan` is a `ScanCard`, as `hw/rtc4.py` is (`hw/interfaces.py`: `open`, `load_layer`,
   `start`, `busy`, `stop`, `head_status`, `last_error`), so holds, resumes and the checks need no change for it.
 - **Holds:** a hold, a safe stop and a power cut all stop the list through `ScanCard.stop()`, so its `stop()` must
   drop the laser gate at once. PR 556's controller also runs a heartbeat watchdog, which covers a supervisor that
   dies.
-- **The recorder:** the PicoScope (later) records LASERON and the layer marker from the scan card's connector, so the
-  controller should bring out both, or channels C and D move.
+- **The recorder:** the PicoScope (later) records LASERON and the layer marker on channels C and D. Issue 551's board
+  brings out both on J7 (AUX2 and AUX1), so `Xy2Scan` should hold AUX1 high around each layer's list, as the RTC
+  holds its DIGITAL OUT1 (io-list R-02).
 - **No overlap:** the piston's Teensy is a board of its own and shares nothing with an XY2-100 controller but the
-  spares shelf.
+  Pi's USB ports and the spares shelf. Both enumerate as USB serial ports, so name them by their USB serial numbers
+  (`/dev/serial/by-id/...`) rather than `/dev/ttyACM0` and `/dev/ttyACM1`, whose order can swap at a boot.
 
 ### 15.4 Hold and resume on these stages
 
@@ -1250,9 +1262,11 @@ twice.
 
 - **Now: about $7** (two page prices and an estimate): the screw piston's interface on a perfboard, with a 74AHCT125
   buffer for STEP, DIR and ENA, and the two switches' 22k / 3.3k dividers (R490-01 to R490-03). They aren't in
-  [`../budget-35k/adds.csv`](../budget-35k/adds.csv) yet. They fit in its $254 of headroom, and belong with A11 (the
-  Teensy) the next time `budget.py` runs. The beam-tube switch's NO needs nothing new: S5 buys two D4NS-2CF.
+  [`../budget-35k/adds.csv`](../budget-35k/adds.csv) yet. They fit in its $49 of headroom, and belong with A11 (the
+  Teensy) the next time `budget.py` runs. The beam-tube switch's NO needs nothing new: S5 buys two D4NS-2CF. The
+  build data's USB drive ([`recovery.md`](recovery.md) §3.1) comes from the lab's stock.
 - **Later: about $2,000 of new rows ($1,831),** $1,138 of it the UPS. The input module (R490-06, $24) and the two
   contact blocks are the cheapest to bring forward: with them a trip names the open contact. The layer camera, the
   PicoScope, the SHT45, K6 and the bump-test kit are already `later` rows in `bom-full` or `parts.csv`.
-- **`bom-full/check.py --cap` still passes:** $34,746 against $35,000, as on the base branch.
+- **`bom-full/check.py --cap` still passes:** $34,951 against $35,000, as on the base branch after issue 551's board
+  (2026-12-18). The $7 above would make it about $34,958.
