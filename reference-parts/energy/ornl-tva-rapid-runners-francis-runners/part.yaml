@@ -1,10 +1,11 @@
 slug: ornl-tva-rapid-runners-francis-runners
 part: ORNL/TVA RAPID Francis runner, the largest one (about 15 ft, wire-arc AM in TVA 410 stainless)
 catalog_id: ornl-tva-rapid-runners-francis-runners
-generated_utc: '2026-12-18T03:23:42Z'
+generated_utc: '2026-12-18T09:19:35Z'
 fidelity:
   grade: D
-  reason: ORNL states the diameter (about 15 ft), height (about 8 ft), mass (over 46 tons) and the steel; the crown,
+  reason: ORNL states the diameter (about 15 ft), height (about 8 ft), mass (over 46 tons) and the steel. The blade
+    count and thickness are from an ORNL case-study runner (S4) that is not stated to be this runner; the crown,
     band and blade shapes are sized from typical Francis proportions.
   scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
     dimension; D envelope or plausible shape
@@ -17,8 +18,10 @@ sources:
     date: n.d.
     url: https://www.ornl.gov/news/novel-ornl-led-manufacturing-effort-focuses-large-parts-hydropower
     license: copyrighted, cited only
-    used_for: Francis runners made by robotic wire arc AM then machining, in TVA 410 stainless; prototype about
-      5 ft, largest about 15 ft diameter and 8 ft tall, over 46 tons (catalog row; page not re-read)
+    used_for: 'three Francis runners by robotic wire-arc AM then machining, in 410 stainless: a test prototype (no
+      size given); a second about 5 ft in diameter for possible installation at TVA''s Ocoee Dam; a third for TVA''s
+      Wilson Dam, about 15 ft in diameter, 8 ft tall, more than 46 tons, to be printed at HII Newport News Shipbuilding
+      (release dated 2024-09-05, re-read 2026-12-18)'
   S2:
     title: 'Edison literature search: geothermal, hydro and plant spares'
     org: this repository, edison/geothermal-hydro-plant-spares/answer.md
@@ -26,6 +29,23 @@ sources:
     url: ''
     license: search summary (ours)
     used_for: summary
+  S3:
+    title: Innovative Large Parts Manufacturing to Revolutionize America's Clean Energy Future
+    org: US DOE Advanced Materials & Manufacturing Technologies Office (article)
+    date: '2024-02-16'
+    url: https://www.energy.gov/cmei/ammto/articles/innovative-large-parts-manufacturing-revolutionize-americas-clean-energy-future
+    license: US government work
+    used_for: names Wilson Dam as the installation site of the robotic hybrid AM project; no runner dimensions
+  S4:
+    title: A quality-agnostic combinatoric cost estimation model for large-format directed energy deposition metal
+      additive manufacturing (Progress in Additive Manufacturing)
+    org: ORNL (accepted manuscript on OSTI, id 3682564); doi 10.1007/s40964-025-01335-7
+    date: '2025-12-05'
+    url: https://www.osti.gov/biblio/3682564
+    license: copyrighted, cited only
+    used_for: 'Fig. 3: a 31-ton hydropower runner from ORNL (DOE AMMTO, CRADA NFE-24-10361) split by wall thickness:
+      3,679 kg at 0-30 mm, 6,767 kg at 30-60 mm, 21,078 kg at 60-500 mm; its section A-A (through the band) shows
+      13 blades (counted by us). Not stated to be the Wilson runner, and lighter than the release''s 46 tons'
 dimensions:
   od:
     value: 4570.0
@@ -43,15 +63,21 @@ dimensions:
     source: 'S1 (stated): over 46 tons'
     uncertainty: lower bound
   blades:
-    value: 15
+    value: 13
     unit: count
-    source: 'est.: typical Francis runner of this size'
-    uncertainty: +-3
+    source: 'S4 Fig. 3 section A-A (counted): the ORNL case-study runner, not stated to be the Wilson runner'
+    uncertainty: may differ for Wilson
   blade_t:
-    value: 100.0
+    value: 45.0
     unit: mm
-    source: est.
-    uncertainty: +-30 %
+    source: 'est. within S4 Fig. 3: blades fall in the 0-30 mm (edges) and 30-60 mm (body) bins; 45 mm is our midpoint'
+    uncertainty: +-15
+  case_mass:
+    value: 31524.0
+    unit: kg
+    source: 'S4 Fig. 3 (stated): the case-study runner''s mass, two thirds of it in walls 60-500 mm thick (crown,
+      band, hub); not drawn'
+    uncertainty: reference
   wrap:
     value: 65.0
     unit: deg
@@ -60,12 +86,12 @@ dimensions:
   crown_t:
     value: 130.0
     unit: mm
-    source: est.
+    source: 'est.: inside S4''s 60-500 mm bin'
     uncertainty: +-30 %
   band_t:
     value: 120.0
     unit: mm
-    source: est.
+    source: 'est.: inside S4''s 60-500 mm bin'
     uncertainty: +-30 %
   hub_r:
     value: 620.0
@@ -78,28 +104,34 @@ dimensions:
     source: est.
     uncertainty: +-30 %
 plausible_features:
-- 15 blades, 100 mm thick, 65 deg wrap, stepped in 20 radial slabs
+- 13 blades 45 mm thick (count and thickness range from S4's case-study runner), 65 deg wrap, stepped in 20 radial
+  slabs
 - 130 mm crown and 120 mm band
 - the hub flange and bore
-- 420 stainless density stands for TVA 410 (a 13Cr martensitic grade, 7.74 g/cm3)
+- 'crown and band contours: in S4''s CAD the crown disk is narrower than the band (about 0.73x), which this model
+  does not follow'
+- 420 stainless density stands for 410 (a 13Cr martensitic grade, 7.74 g/cm3)
 pins_down:
-- Francis runners by robotic wire-arc AM then machining, TVA 410 stainless; largest about 15 ft diameter and 8 ft
-  tall, over 46 tons; prototype about 5 ft (S1)
+- 'three runners by robotic wire-arc AM then machining, in 410 stainless: a test prototype, an about 5 ft runner
+  for Ocoee Dam and an about 15 ft, 8 ft tall, over 46 ton runner for Wilson Dam (S1, S3)'
+- an ORNL case-study runner of 31.5 t has 13 blades no thicker than 60 mm and two thirds of its mass in the crown,
+  band and hub (S4)
 still_guessed:
-- blade count and shape
+- whether the Wilson runner has 13 blades
+- blade shape
 - crown and band contours
 - hub
 - how much is machined away
 model:
   bbox_mm:
-  - 4577.496
-  - 4573.917
+  - 4576.716
+  - 4568.658
   - 2440.0
-  volume_mm3: 6704116157.2
+  volume_mm3: 5708478277.8
   valid_solid: true
-  mass_g_in_original_material: 51889859.1
-  mass_g_in_AlSi10Mg: 17899990.1
-  stl_triangles: 28468
+  mass_g_in_original_material: 44183621.9
+  mass_g_in_AlSi10Mg: 15241637.0
+  stl_triangles: 25156
 ft1:
   beds:
     T3 (112 x 51 mm, 11 mm tall):
@@ -107,20 +139,20 @@ ft1:
       up_axis: z
       turn_deg: 0.0
       footprint_mm:
-      - 4577.5
-      - 4573.92
+      - 4576.72
+      - 4568.66
       height_mm: 2440.0
       fits_full_size: false
     D40 (39.8 mm, 15 mm tall):
       scale: 0.0061
       up_axis: z
-      footprint_dia_mm: 4585.09
+      footprint_dia_mm: 4584.22
       height_mm: 2440.0
       fits_full_size: false
     D25 (24.8 mm, 15 mm tall):
       scale: 0.0045
       up_axis: z
-      footprint_dia_mm: 4585.09
+      footprint_dia_mm: 4584.22
       height_mm: 2440.0
       fits_full_size: false
   margin_mm: 2.0
@@ -128,11 +160,11 @@ ft1:
   best_bed: D40 (39.8 mm, 15 mm tall)
   best_scale: 0.0061
   fine_features:
-  - none flagged
+  - 'smallest wall 0.275 mm at 0.0061 scale: near FT-1''s resolution (< 0.4 mm, est.)'
   verdict: does not fit full size; best is 0.0061x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
 files:
   step: ornl-tva-rapid-runners-francis-runners.step
   stl: ornl-tva-rapid-runners-francis-runners.stl
   render: render.png
-section_suggestion: an 11 mm slab of a blade section across its 100 mm thickness (about 100 x 75 mm), full size
-  on the T3 plate
+section_suggestion: an 11 mm slab of a blade section across its 45 mm thickness (about 100 x 45 mm), full size on
+  the T3 plate

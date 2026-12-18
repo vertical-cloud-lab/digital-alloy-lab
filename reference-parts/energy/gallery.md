@@ -508,9 +508,9 @@ Sources: [S1](https://www.andritz.com/hydro-en/hydronews/hn33/sy-sima-norway) Sy
 
 [<img src="ornl-tva-rapid-runners-francis-runners/render.png" width="640" alt="render of ornl-tva-rapid-runners-francis-runners">](ornl-tva-rapid-runners-francis-runners/RECONSTRUCTION.md)
 
-**Grade D** · Robotic wire arc AM, then machining · 420 stainless · 4577 × 4574 × 2440 mm · FT-1: 0.0061x on D40 · status: development (September 2024 announcement) · [`ornl-tva-rapid-runners-francis-runners/`](ornl-tva-rapid-runners-francis-runners/RECONSTRUCTION.md)
+**Grade D** · Robotic wire arc AM, then machining · 420 stainless · 4577 × 4569 × 2440 mm · FT-1: 0.0061x on D40 · status: development (September 2024 announcement) · [`ornl-tva-rapid-runners-francis-runners/`](ornl-tva-rapid-runners-francis-runners/RECONSTRUCTION.md)
 
-Sources: [S1](https://www.ornl.gov/news/novel-ornl-led-manufacturing-effort-focuses-large-parts-hydropower) Novel ORNL-led manufacturing effort focuses on large parts for clean energy in hydropower
+Sources: [S1](https://www.ornl.gov/news/novel-ornl-led-manufacturing-effort-focuses-large-parts-hydropower) Novel ORNL-led manufacturing effort focuses on large parts for clean energy in hydropower · [S3](https://www.energy.gov/cmei/ammto/articles/innovative-large-parts-manufacturing-revolutionize-americas-clean-energy-future) Innovative Large Parts Manufacturing to Revolutionize America's Clean Energy Future · [S4](https://www.osti.gov/biblio/3682564) A quality-agnostic combinatoric cost estimation model for large-format directed energy dep
 
 
 ## Power-plant spares and repairs
