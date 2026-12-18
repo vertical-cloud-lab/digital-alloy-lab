@@ -1,0 +1,55 @@
+read_utc,site,part,what,price_usd,per,stock,used_for,note
+2026-12-18T01:50Z,automationdirect.com,L602018-1,"Lapp OLFLEX 190 18C 20 AWG, unshielded, 0.487 in. OD",105.20,20 ft (then by the foot),in stock,W01,
+2026-12-18T01:50Z,automationdirect.com,L602012-1,"Lapp OLFLEX 190 12C 20 AWG, 0.421 in. OD",71.20,20 ft,in stock,(B0425),
+2026-12-18T01:50Z,automationdirect.com,A3092012-1,"LUTZE Silflex 12C 20 AWG, shielded, 0.45 in. OD",76.80,20 ft (then by the foot),in stock,W02,
+2026-12-18T01:50Z,automationdirect.com,A3092004-1,"LUTZE Silflex 4C 20 AWG, shielded, 0.315 in. OD",37.80,20 ft,in stock,"(B0423), W35",
+2026-12-18T01:50Z,automationdirect.com,H62023-1,"Helukabel 5C 20 AWG, 0.319 in. OD",23.80,20 ft,in stock,(B0424),
+2026-12-18T01:50Z,automationdirect.com,A3091803-1,"3C 18 AWG, shielded",41.60,20 ft,in stock,not used,
+2026-12-18T01:50Z,automationdirect.com,H11131803-1,SJOOW 18/3,14.40,20 ft,backorder,not used,
+2026-12-18T01:50Z,automationdirect.com,H11131603-1,SJOOW 16/3,18.20,20 ft,in stock,W03,
+2026-12-18T01:50Z,automationdirect.com,BMSPX-23-W,"Bimed M20 gland, 10-14 mm, mounting hardware included",11.50,5/pk,in stock,W04,
+2026-12-18T01:50Z,automationdirect.com,BMSPX-21-W,"Bimed M16 gland, 5-10 mm",6.25,5/pk,in stock,W05,
+2026-12-18T01:50Z,automationdirect.com,BM-ENX-22-W,"Bimed M20 gland, 6-12 mm",4.50,5/pk,backorder,(B0382),B0382 is backordered: check before ordering
+2026-12-18T01:50Z,automationdirect.com,BM-ENX-21-W,"Bimed M16 gland, 4-8 mm",3.25,5/pk,in stock,not used,
+2026-12-18T01:50Z,automationdirect.com,DN-D10-A,double-level terminal block,155.00,50/pk,in stock,not used (X4 is Phoenix UTTB),
+2026-12-18T01:50Z,automationdirect.com,DN-DEC10,end cover for DN-D10,36.50,50/pk,in stock,not used,
+2026-12-18T01:50Z,automationdirect.com,DN-EB35,DIN end bracket,79.00,50/pk,in stock,(B0370),
+2026-12-18T01:50Z,automationdirect.com,DN-R35S1,DIN rail 35 x 7.5,42.50,10 x 1 m,in stock,(B0372),
+2026-12-18T01:50Z,automationdirect.com,DN-R35HS1,DIN rail 35 x 15,71.00,10 x 1 m,in stock,(B0371),
+2026-12-18T01:50Z,automationdirect.com,DN-LA100,terminal tags 1-100,66.00,1,backorder,"(B0385), W30",
+2026-12-18T01:50Z,automationdirect.com,DN-24J2Y,jumper for DN-T12,33.00,5/pk,in stock,W27,
+2026-12-18T01:50Z,automationdirect.com,DN-EC1210,end cover for DN-T12,51.00,100/pk,in stock,(B0406),
+2026-12-18T01:50Z,automationdirect.com,DN-G10-10,ground block,46.00,10/pk,backorder,not mine,check before ordering
+2026-12-18T01:50Z,automationdirect.com,DN-T12-A,terminal block,75.00,100/pk,in stock,(X1-X3),
+2026-12-18T01:55Z,winford.com,BRKG2X20-L-DIN,"40-pin IDC breakout, DIN rail",39.50,1 (36.20 at 10),,W33,
+2026-12-18T02:00Z,Digi-Key API,XB5AG21,"Schneider key switch, 2 positions, maintained, 1 NO",90.41,1,10,W16,
+2026-12-18T02:00Z,Digi-Key API,ZBE101,Schneider NO contact block,12.05,1,"3,867",W16,
+2026-12-18T02:00Z,Digi-Key API,HW1K-2PB11,IDEC key switch,165.49,1,0 (27 weeks),(B0435),bom-full B0435 carried $235.61
+2026-12-18T02:00Z,Digi-Key API,D4NS-4CF,"Omron safety door switch, M20 entry",96.91,1 (84.53 at 5),131,(W21),
+2026-12-18T02:00Z,Digi-Key API,D4DS-K1,Omron operation key,13.93,1,50,(W22),
+2026-12-18T02:00Z,Digi-Key API,FB3W-512Z,"IDEC control box, 5 holes",52.62,1,0 (27 weeks),(W17),
+2026-12-18T02:00Z,Digi-Key API,FB3W-413Z,"IDEC control box, 4 holes",49.10,1,0,(B0426),
+2026-12-18T02:00Z,Digi-Key API,HW1B-M1F10-W,IDEC white push button,16.19,1,0 (6 weeks),(W08),
+2026-12-18T02:00Z,Digi-Key API,3044636,Phoenix UTTB 2.5 double-level block,2.88,1,"13,698",W06,
+2026-12-18T02:00Z,Digi-Key API,3047455,"Phoenix D-UTTB 2,5 end plate, blue",1.13,1,84,W07,
+2026-12-18T02:00Z,Digi-Key API,3074376,"Phoenix D-UTTB 2,5 end cover, gray",1.31,1,0,not used,
+2026-12-18T02:00Z,Digi-Key API,0801733,"Phoenix NS 35/7.5 perforated, 2 m",13.94,1,"7,340",W25,
+2026-12-18T02:00Z,Digi-Key API,1201730,"Phoenix NS 35/15 perforated, 2 m",50.26,1 (13.51 at 10),"13,345",(W26),
+2026-12-18T02:00Z,Digi-Key API,1207654,"Phoenix NS 35/15 unslotted, 19 in.",11.90,minimum 20,0 (6 weeks),not used,the minimum is 20
+2026-12-18T02:00Z,Digi-Key API,3022218,Phoenix CLIPFIX 35 end bracket,1.23,1,"42,366",W24,
+2026-12-18T02:00Z,Digi-Key API,LTV-847,"Lite-On 4-channel optocoupler, DIP-16",1.80,1 (1.14 at 25),"19,806",W28,
+2026-12-18T02:00Z,Digi-Key API,US232R-100-BULK,"FTDI USB to RS-232 cable, 1 m, DB9",26.80,1,576,W09,
+2026-12-18T02:00Z,Digi-Key API,ASEL620P,"AC Works NEMA L6-20P plug, 20 A 250 V",22.63,1,405,W10,
+2026-12-18T02:00Z,Digi-Key API,P040-006,"Eaton Tripp Lite cord, L6-20P to C19, 12 AWG, 6 ft",30.88,1,691,not used,if the laser has a C20 inlet
+2026-12-18T02:00Z,Digi-Key API,XB5AA31,"Schneider push button, green, flush, 1 NO",28.30,1,10,not used,
+2026-12-18T02:12Z,findchips.com (RS),FB3W-512Z,"IDEC control box, 5 holes",57.59,1,19,W17,
+2026-12-18T02:12Z,findchips.com (Newark),G9SE-201,"Omron safety relay (Newark 44AC2478)",202.56,1,25,W18,Digi-Key 275.29; Newark's other listing 949 at 300.36
+2026-12-18T02:12Z,findchips.com (Newark),HW1P-1FQD-R-24V,IDEC pilot light,26.93,1,571,W19,
+2026-12-18T02:12Z,findchips.com (RS),HW1B-M1F10-S,IDEC RESET push button,15.03,1,81,W20,
+2026-12-18T02:12Z,findchips.com (RS),HW1B-M1F10-W,IDEC white push button,6.86,1,4,W08,Newark 15 at 10.46
+2026-12-18T02:12Z,findchips.com (Sager),D4NS-4CF,Omron safety door switch,69.78,1,4,W21,Newark 19 at 77.01; TME 12 at 74.72
+2026-12-18T02:12Z,findchips.com (RS),D4DS-K1,Omron operation key,12.59,1,209,"W22, W23",Newark 1490 at 13.82
+2026-12-18T02:12Z,findchips.com (RS),1201730,"Phoenix NS 35/15 perforated, 2 m",8.49,1,727,W26,minimum 1
+2026-12-18T02:12Z,findchips.com (TME),XB5AG21,Schneider key switch,50.88,1,11,not used,"ships from Poland; Digi-Key's 90.41 kept"
+2026-12-18T02:12Z,findchips.com (Newark),CN708,DwyerOmega limit controller,204.60,1,16,not mine,Digi-Key 212.78
+2026-12-18T02:12Z,findchips.com (Sager),SDR-240-24,Mean Well 24 V supply,97.10,1,360,not mine,bom-full 104.38

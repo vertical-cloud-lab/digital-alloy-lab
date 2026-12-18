@@ -1,0 +1,10 @@
+key,cable,part,route_mm,need_mm,stock_mm,status,notes
+scope_A,Scope A: photodiode PDA36A2 BNC -> PicoScope ch A,"RG58 C/U, BNC male both ends (3 m class)",2243,2355,3000,new,"over the gantry and down the back-right post with the head's cables, round the scope's side to its front"
+scope_B,Scope B: AE decoupler output -> PicoScope ch B,"RG58 C/U, BNC male both ends (0.5 m class)",136,143,500,new,"the decoupler sits on the bench by the scope; the drawn RG58 from the sensor reaches it (its route: from z -176 at x 49 down to the bench and on to x 420, about 568 mm, est.)"
+scope_C,"Scope C: LASERON copy, A6 breakout -> PicoScope ch C","RG58 C/U, BNC male both ends (1 m class)",780,819,1000,new,
+scope_D,"Scope D: layer marker (RTC4 EXTENSION 1 bit 0), A6 -> PicoScope ch D","RG58 C/U, BNC male both ends (1 m class)",801,841,1000,new,EXTENSION 1 is the RTC4's 16-bit digital port: a ribbon from it into A6
+scope_E,Scope E: laser power monitor (pins 13/14) -> PicoScope ch E,"RG58 C/U, BNC male both ends (3 m class) + a BNC-to-wire adapter at the laser's connector",1517,1593,2000,new,laser end open until the 2015 laser arrives
+scope_F,Scope F: BUSY OUT (RTC5 only; the RTC4 has none) -> PicoScope ch F,"RG58 C/U, BNC male both ends (1 m class)",843,885,1000,RTC5 only,not fitted with the RTC4 (hw/rtc4.py: no BUSY OUT)
+laser_serial,"Laser RS-232: PC USB -> FTDI USB-RS232 adapter (DB9 M) -> straight DB9 M-F extension -> laser RS-232 (57,600 8N1)","USB-RS232 adapter, FTDI chip, 1.8 m + DB9 M-F straight extension, 2 m class",914,960,1800,new,laser end: the standard YLR puts Tx/Rx/common on pins 5/6/7 of its control connector; the EOS unit's port is open until it arrives
+pd_supply,Photodiode +-12 V: Thorlabs LDS12B's own cord to the PDA36A2,LDS12B (supplied cord; length to check on arrival),1037,1089,1800,new,down the gantry's left front post to the supply on the bench; check the cord's length
+ae_supply,"AE decoupler's 28 V supply (Vallen DCPL2 class: 28-30 VDC, 70 mA)","wall adapter, 28 V (not chosen)",151,159,1800,not chosen,io-list P-08: no supply is listed for the decoupler

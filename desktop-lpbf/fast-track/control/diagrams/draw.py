@@ -160,8 +160,8 @@ def single_line():
     ax.axis("off")
     ax.set_title("FT-1 power: the room's circuits to every load (power-budget.csv). The E-stop acts through the G9SE "
                  "(laser) and K1 (heaters); mains stay on so the PC, Pi, O2 monitors and argon keep working.", fontsize=10)
-    box(ax, 0.3, 14.2, 5.2, 2.6, "Circuit A\n208 or 240 V, 1-phase, L1-L2-PE\n2-pole 15 A breaker (IPG: <= 20 A)\n"
-        "lockable disconnect within reach", fc="#fde0dd", fs=8)
+    box(ax, 0.3, 14.2, 5.2, 2.6, "Circuit A (Facilities, Dec 17)\n208 V, 1-phase, L1-L2-PE\n2-pole 20 A breaker (IPG: <= 20 A)\n"
+        "lockable disconnect within reach\nL6-20R suggested (Facilities picks)", fc="#fde0dd", fs=8)
     box(ax, 7.0, 14.6, 6.0, 1.8, "IPG YLR-400-SM-EOS\nlabel: 200-240 VAC 10 A max\n~1.4 kW at 400 W out (estimate)",
         fc="#fff5eb", fs=8)
     arrow(ax, (5.5, 15.5), (7.0, 15.5), RED, "", lw=2.2)
@@ -185,21 +185,21 @@ def single_line():
         ax.text(22.8, yy + 0.42, p, fontsize=7.5, va="center")
         arrow(ax, (5.5, 9.6), (7.0, yy + 0.42), RED, "", lw=1.0)
     ax.text(22.8, 13.45, "typical / max", fontsize=7.5, color=GREY)
-    # #493: the building-water loop L10w is counted, so its pump takes a receptacle (F); the chiller (C) is the fallback
-    box(ax, 0.3, 3.5, 5.2, 1.9, "Circuit C (only if Facilities\nrefuses the building-water loop)\n120 V, 20 A, dedicated",
+    # the chiller (C) is in the now build (budget-35k); the building-water loop and its pump's receptacle (F) are later
+    box(ax, 0.3, 3.5, 5.2, 1.9, "Circuit C (the chiller, now;\nsame work order as A)\n120 V, 20 A, dedicated",
         fc="#fde0dd", fs=8)
     box(ax, 7.0, 3.85, 9.5, 1.2, "chiller TEYU CW-6000DN, 3.14 kW cooling (L10, at 0):\n~0.8 kW typical (estimate), "
         "up to 17.4 A at 110 V", fc="#fff5eb", fs=8)
     arrow(ax, (5.5, 4.45), (7.0, 4.45), RED, "", lw=1.6)
-    box(ax, 0.3, 1.3, 5.2, 1.9, "Circuit F\nany 120 V receptacle with\n5 A to spare, not B", fc="#fde0dd", fs=8)
+    box(ax, 0.3, 1.3, 5.2, 1.9, "Circuit F (later: the loop)\nany 120 V receptacle with\n5 A to spare, not B", fc="#fde0dd", fs=8)
     box(ax, 7.0, 1.65, 9.5, 1.2, "building-water loop's pump (L10w; Procon 803, 1/4 hp):\n~325 W typical (estimate), "
         "5.0 A at 115 V", fc="#fff5eb", fs=8)
     arrow(ax, (5.5, 2.25), (7.0, 2.25), RED, "", lw=1.6)
     box(ax, 17.5, 2.6, 12.2, 2.4, "Door sign (#412): any 120 V receptacle by the strip doors -> door-sign box\n(F2 1 A, K5 NO; "
         "K5's coil on the G9SE's X1) -> Thorlabs LSS10 lit sign, 8-15 W\nlit only while the safety outputs are closed; "
         "its interlock relay -> Pi SIGN_LIT", fc="#fde0dd", fs=7.5)
-    ax.text(0.3, 0.1, "Room must provide: A (208/240 V 15-20 A 2-pole, dedicated, disconnect within reach), B (120 V 20 A), "
-            "F (5 A, not B); C only if Facilities refuses the loop; PE bonding of the box, stages and laser (powder: <= 0.1 ohm, PR 266).\nNot computed: "
+    ax.text(0.3, 0.1, "Room must provide: A (208 V 20 A 2-pole, dedicated, lockable disconnect within reach: Facilities' new circuit), "
+            "B (120 V 20 A), C (120 V 20 A, dedicated: the chiller); F (5 A, not B) later, with the loop; PE bonding of the box, stages and laser (powder: <= 0.1 ohm, PR 266).\nNot computed: "
             "inrush coordination (LRS-350-24 cold start 60 A; the laser's inrush is not published), earth leakage, "
             "available fault current.", fontsize=7.5, color=GREY, va="bottom")
     return fig

@@ -1,0 +1,7779 @@
+{
+ "state": "FT-1",
+ "cab": {
+  "X": 437.0,
+  "Y0": -180.0,
+  "Z": 140.0,
+  "panel": [
+   38.89,
+   38.89,
+   531.82,
+   531.82
+  ],
+  "panel_top": 30.48,
+  "door_z": 230.33
+ },
+ "rails": {
+  "A": {
+   "v": 466.0,
+   "u0": 44.89,
+   "u1": 524.71,
+   "u": [
+    57.39,
+    157.39,
+    257.39,
+    357.39,
+    457.39
+   ]
+  },
+  "B": {
+   "v": 305.0,
+   "u0": 44.89,
+   "u1": 524.71,
+   "u": [
+    57.39,
+    157.39,
+    257.39,
+    357.39,
+    457.39
+   ]
+  },
+  "C": {
+   "v": 158.0,
+   "u0": 44.89,
+   "u1": 524.71,
+   "u": [
+    57.39,
+    107.39,
+    157.39,
+    207.39,
+    257.39,
+    307.39,
+    357.39,
+    407.39,
+    457.39,
+    507.39
+   ]
+  },
+  "D": {
+   "v": 72.0,
+   "u0": 320.89,
+   "u1": 532.71,
+   "u": [
+    333.39,
+    433.39
+   ]
+  }
+ },
+ "ducts": {
+  "top": {
+   "u0": 70.89,
+   "u1": 530.71,
+   "v": 550.71
+  },
+  "ab": {
+   "u0": 38.89,
+   "u1": 530.71,
+   "v": 385.0
+  },
+  "bc": {
+   "u0": 38.89,
+   "u1": 530.71,
+   "v": 226.0
+  },
+  "vertical": {
+   "u": 550.71,
+   "v0": 70.89,
+   "v1": 538.71
+  }
+ },
+ "hrp600": {
+  "u0": 80.09,
+  "v0": 44.89,
+  "L": 218.0,
+  "W": 105.0,
+  "H": 63.5,
+  "holes_side": [
+   [
+    32.8,
+    12.5
+   ],
+   [
+    32.8,
+    50.8
+   ],
+   [
+    185.2,
+    12.5
+   ],
+   [
+    185.2,
+    50.8
+   ]
+  ]
+ },
+ "glands": {
+  "pm15": {
+   "face": "bottom",
+   "u": 455.0,
+   "w": 48.0,
+   "thread": "M20",
+   "world": [
+    485.0,
+    275.0,
+    140.0
+   ]
+  },
+  "block": {
+   "face": "bottom",
+   "u": 490.0,
+   "w": 48.0,
+   "thread": "M20",
+   "world": [
+    485.0,
+    310.0,
+    140.0
+   ]
+  },
+  "heater": {
+   "face": "bottom",
+   "u": 525.0,
+   "w": 48.0,
+   "thread": "M25",
+   "world": [
+    485.0,
+    345.0,
+    140.0
+   ]
+  },
+  "fan": {
+   "face": "bottom",
+   "u": 455.0,
+   "w": 100.0,
+   "thread": "M16",
+   "world": [
+    537.0,
+    275.0,
+    140.0
+   ]
+  },
+  "interlock": {
+   "face": "bottom",
+   "u": 490.0,
+   "w": 100.0,
+   "thread": "M16",
+   "world": [
+    537.0,
+    310.0,
+    140.0
+   ]
+  },
+  "stack": {
+   "face": "bottom",
+   "u": 525.0,
+   "w": 100.0,
+   "thread": "M16",
+   "world": [
+    537.0,
+    345.0,
+    140.0
+   ]
+  },
+  "station": {
+   "face": "bottom",
+   "u": 455.0,
+   "w": 150.0,
+   "thread": "M20",
+   "world": [
+    587.0,
+    275.0,
+    140.0
+   ]
+  },
+  "eth": {
+   "face": "bottom",
+   "u": 490.0,
+   "w": 150.0,
+   "thread": "M20",
+   "world": [
+    587.0,
+    310.0,
+    140.0
+   ]
+  },
+  "mains": {
+   "face": "bottom",
+   "u": 525.0,
+   "w": 150.0,
+   "thread": "M20",
+   "world": [
+    587.0,
+    345.0,
+    140.0
+   ]
+  },
+  "tc_ch0": {
+   "face": "bottom",
+   "u": 190.0,
+   "w": 48.0,
+   "thread": "M16",
+   "world": [
+    485.0,
+    10.0,
+    140.0
+   ]
+  },
+  "tc_ch1": {
+   "face": "bottom",
+   "u": 215.0,
+   "w": 48.0,
+   "thread": "M16",
+   "world": [
+    485.0,
+    35.0,
+    140.0
+   ]
+  }
+ },
+ "cables": [
+  {
+   "key": "xy2",
+   "name": "XY2-100 cable, RTC4 SCAN HEAD (DB-25) to the head's DIGITAL IN (DB-25), shielded twisted pairs",
+   "route_mm": 2048,
+   "need_mm": 2450,
+   "extra_mm": 0,
+   "extra_what": "",
+   "fixed": false,
+   "stock_mm": 3000,
+   "min_bend": 64.0,
+   "design_r": 64.0,
+   "maker_r": 51.0,
+   "ok": true
+  },
+  {
+   "key": "pm15",
+   "name": "+-15 V cable, the cabinet's HDR-150-15 pair to the head's POWER IN (DB-9), 3 x 1.5 mm2 + shield",
+   "route_mm": 1774,
+   "need_mm": 2163,
+   "extra_mm": 0,
+   "extra_what": "",
+   "fixed": false,
+   "stock_mm": 3000,
+   "min_bend": 60.0,
+   "design_r": 60.0,
+   "maker_r": 48.0,
+   "ok": true
+  },
+  {
+   "key": "hose",
+   "name": "Head cooling water in hose, \u00d86 PU (L7)",
+   "route_mm": 1560,
+   "need_mm": 1937,
+   "extra_mm": 0,
+   "extra_what": "",
+   "fixed": false,
+   "stock_mm": 3000,
+   "min_bend": 30.0,
+   "design_r": 30.0,
+   "maker_r": 24.0,
+   "ok": true
+  },
+  {
+   "key": "hose",
+   "name": "Head cooling water out hose, \u00d86 PU (L7)",
+   "route_mm": 1520,
+   "need_mm": 1896,
+   "extra_mm": 0,
+   "extra_what": "",
+   "fixed": false,
+   "stock_mm": 3000,
+   "min_bend": 30.0,
+   "design_r": 30.0,
+   "maker_r": 24.0,
+   "ok": true
+  },
+  {
+   "key": "hose",
+   "name": "Head purge air hose, \u00d86 PU (L7)",
+   "route_mm": 1564,
+   "need_mm": 1942,
+   "extra_mm": 0,
+   "extra_what": "",
+   "fixed": false,
+   "stock_mm": 3000,
+   "min_bend": 30.0,
+   "design_r": 30.0,
+   "maker_r": 24.0,
+   "ok": true
+  },
+  {
+   "key": "laser",
+   "name": "Laser control cable, RTC4 LASER (DE-9) to the laser's control socket (DB-25), shielded",
+   "route_mm": 1120,
+   "need_mm": 1476,
+   "extra_mm": 0,
+   "extra_what": "",
+   "fixed": false,
+   "stock_mm": 2000,
+   "min_bend": 56.0,
+   "design_r": 56.0,
+   "maker_r": 45.0,
+   "ok": true
+  },
+  {
+   "key": "mains_pc",
+   "name": "Mains cord to the PC (IEC C13, 18 AWG)",
+   "route_mm": 387,
+   "need_mm": 707,
+   "extra_mm": 0,
+   "extra_what": "",
+   "fixed": false,
+   "stock_mm": 1800,
+   "min_bend": 38.0,
+   "design_r": 38.0,
+   "maker_r": 30.4,
+   "ok": true
+  },
+  {
+   "key": "mains_cab",
+   "name": "Mains cord into the cabinet (14 AWG SJOOW, 3 conductors)",
+   "route_mm": 655,
+   "need_mm": 988,
+   "extra_mm": 0,
+   "extra_what": "",
+   "fixed": false,
+   "stock_mm": 3000,
+   "min_bend": 53.0,
+   "design_r": 53.0,
+   "maker_r": 42.0,
+   "ok": true
+  },
+  {
+   "key": "eth",
+   "name": "Ethernet, the PC to the Pi node (Cat 6 S/FTP patch cable)",
+   "route_mm": 234,
+   "need_mm": 545,
+   "extra_mm": 0,
+   "extra_what": "",
+   "fixed": false,
+   "stock_mm": 2000,
+   "min_bend": 24.0,
+   "design_r": 24.0,
+   "maker_r": 24.0,
+   "ok": true
+  },
+  {
+   "key": "station",
+   "name": "Interlock-station cable: E-stop (2 x NC + 1 NC to K1), key switch, RESET, lamp; 12 x 0.5 mm2, oil-resistant",
+   "route_mm": 1307,
+   "need_mm": 1672,
+   "extra_mm": 0,
+   "extra_what": "",
+   "fixed": false,
+   "stock_mm": 2000,
+   "min_bend": 45.0,
+   "design_r": 45.0,
+   "maker_r": 36.0,
+   "ok": true
+  },
+  {
+   "key": "stack",
+   "name": "Stack-light cable, 5 x 0.5 mm2 (red, amber, green, buzzer, 0 V)",
+   "route_mm": 1047,
+   "need_mm": 1399,
+   "extra_mm": 0,
+   "extra_what": "",
+   "fixed": false,
+   "stock_mm": 2000,
+   "min_bend": 30.0,
+   "design_r": 30.0,
+   "maker_r": 24.0,
+   "ok": true
+  },
+  {
+   "key": "interlock",
+   "name": "Laser interlock cable, the G9SE's outputs (13-14, 23-24) to the laser's INTERLOCK, 4 x 0.5 mm2 + shield",
+   "route_mm": 1176,
+   "need_mm": 1535,
+   "extra_mm": 0,
+   "extra_what": "",
+   "fixed": false,
+   "stock_mm": 3000,
+   "min_bend": 45.0,
+   "design_r": 45.0,
+   "maker_r": 36.0,
+   "ok": true
+  },
+  {
+   "key": "heater",
+   "name": "Heater and thermocouple harness: 4 x 1.5 mm2 heater pairs + 2 type K pairs (shielded) in a sleeve",
+   "route_mm": 1194,
+   "need_mm": 1553,
+   "extra_mm": 0,
+   "extra_what": "",
+   "fixed": false,
+   "stock_mm": 3000,
+   "min_bend": 66.0,
+   "design_r": 66.0,
+   "maker_r": 66.0,
+   "ok": true
+  },
+  {
+   "key": "heater",
+   "name": "Well-block heater and TC cable, back-wall gland to the cabinet (H2)",
+   "route_mm": 677,
+   "need_mm": 1011,
+   "extra_mm": 0,
+   "extra_what": "",
+   "fixed": false,
+   "stock_mm": 3000,
+   "min_bend": 66.0,
+   "design_r": 66.0,
+   "maker_r": 66.0,
+   "ok": true
+  },
+  {
+   "key": "fan",
+   "name": "Fan cable, 2 x 0.5 mm2",
+   "route_mm": 599,
+   "need_mm": 928,
+   "extra_mm": 0,
+   "extra_what": "",
+   "fixed": false,
+   "stock_mm": 2000,
+   "min_bend": 23.0,
+   "design_r": 23.0,
+   "maker_r": 18.0,
+   "ok": true
+  },
+  {
+   "key": "zaber48",
+   "name": "Zaber 48 V cord, on from motion-powder's part to the PS14S-48V37's DC boot (C5)",
+   "route_mm": 1191,
+   "need_mm": 1514,
+   "extra_mm": 250,
+   "extra_what": "motion-powder's first 250 mm, from the terminal block",
+   "fixed": true,
+   "stock_mm": 1800,
+   "min_bend": 25.0,
+   "design_r": 25.0,
+   "maker_r": 20.0,
+   "ok": true
+  },
+  {
+   "key": "zaber_ac",
+   "name": "Zaber AC cord, IEC C13 to NEMA 5-15P (C5)",
+   "route_mm": 210,
+   "need_mm": 221,
+   "extra_mm": 0,
+   "extra_what": "",
+   "fixed": true,
+   "stock_mm": 1800,
+   "min_bend": 38.0,
+   "design_r": 38.0,
+   "maker_r": 30.4,
+   "ok": true
+  },
+  {
+   "key": "tc_ext",
+   "name": "Type K extension cable, window ring patch to the MCC 134 ch0 (C7)",
+   "route_mm": 438,
+   "need_mm": 1285,
+   "extra_mm": 499,
+   "extra_what": "inside the cabinet, gland to the MCC 134's terminals along the ducts",
+   "fixed": false,
+   "stock_mm": 5000,
+   "min_bend": 20.0,
+   "design_r": 20.0,
+   "maker_r": 16.0,
+   "ok": true
+  },
+  {
+   "key": "tc_ext",
+   "name": "Type K extension cable, beam tube patch to the MCC 134 ch1 (C7)",
+   "route_mm": 438,
+   "need_mm": 1258,
+   "extra_mm": 474,
+   "extra_what": "inside the cabinet, gland to the MCC 134's terminals along the ducts",
+   "fixed": false,
+   "stock_mm": 5000,
+   "min_bend": 20.0,
+   "design_r": 20.0,
+   "maker_r": 16.0,
+   "ok": true
+  }
+ ],
+ "parts": [
+  {
+   "name": "Bench top: 72 x 36 x 1-3/4 in. maple butcher block (B1)",
+   "pid": "B1",
+   "bb": [
+    -866.0,
+    -360.0,
+    -317.05,
+    962.8,
+    554.4,
+    -272.6
+   ]
+  },
+  {
+   "name": "Bench frame: 2 in. square 14 ga legs, top and lower rails, bolted (B1)",
+   "pid": "B1",
+   "bb": [
+    -828.0,
+    -322.0,
+    -1155.25,
+    924.8,
+    516.4,
+    -317.05
+   ]
+  },
+  {
+   "name": "Bench foot plates, 2-1/2 in. square, with anchor holes (B1)",
+   "pid": "B1",
+   "bb": [
+    -834.35,
+    -328.35,
+    -1161.6,
+    931.15,
+    522.75,
+    -1155.25
+   ]
+  },
+  {
+   "name": "Bench leveling feet, 1/2-13 (B1)",
+   "pid": "B1",
+   "bb": [
+    -828.0,
+    -322.0,
+    -1187.0,
+    924.8,
+    516.4,
+    -1149.6
+   ]
+  },
+  {
+   "name": "Bench anchor clips: 3 x 3 x 3/8 in. steel angle, 2-1/2 in. wide (4) (B7)",
+   "pid": "B7",
+   "bb": [
+    -814.35,
+    -263.85,
+    -1187.0,
+    911.15,
+    458.25,
+    -1110.8
+   ]
+  },
+  {
+   "name": "Bench anchor clip bolts: 3/8-16 x 4 in. through the legs, spacers, nylon-insert nuts (4) (B7)",
+   "pid": "B7",
+   "bb": [
+    -812.1,
+    -332.0,
+    -1141.5,
+    908.9,
+    526.4,
+    -1122.5
+   ]
+  },
+  {
+   "name": "Bench floor anchors: 3/8 in. Simpson Titen HD THD37300H through the clips (4) (B7)",
+   "pid": "B7",
+   "bb": [
+    -792.1,
+    -225.85,
+    -1256.85,
+    888.9,
+    420.25,
+    -1170.47
+   ]
+  },
+  {
+   "name": "T-slot base and support rails",
+   "pid": "E4",
+   "bb": [
+    -318.0,
+    -103.35,
+    -272.6,
+    262.0,
+    193.35,
+    -64.6
+   ]
+  },
+  {
+   "name": "Gantry uprights",
+   "pid": "E4",
+   "bb": [
+    -310.5,
+    -173.35,
+    -256.73,
+    254.5,
+    200.85,
+    496.44
+   ]
+  },
+  {
+   "name": "Gantry cross-beam (clamped at the head height)",
+   "pid": "E4",
+   "bb": [
+    -265.5,
+    163.35,
+    426.29,
+    209.5,
+    193.35,
+    456.29
+   ]
+  },
+  {
+   "name": "Gantry cross-beam, front (under the head plate's front end)",
+   "pid": "E4",
+   "bb": [
+    -265.5,
+    -165.85,
+    426.29,
+    209.5,
+    -135.85,
+    456.29
+   ]
+  },
+  {
+   "name": "Gantry braces: a diagonal per side, two knee braces at the back",
+   "pid": "E4",
+   "bb": [
+    -303.0,
+    -107.8,
+    10.05,
+    247.0,
+    193.35,
+    414.6
+   ]
+  },
+  {
+   "name": "Brace pivots: 80/20 14014 (8), both ends of the side diagonals and the back knee braces",
+   "pid": "E4",
+   "bb": [
+    -303.0,
+    -128.35,
+    -15.48,
+    247.0,
+    193.35,
+    441.77
+   ]
+  },
+  {
+   "name": "Brace pivot screws: M8 x 25 SHCS into the braces' end taps (8), M6 SHCS into the faces' T-nuts (8)",
+   "pid": "E4",
+   "bb": [
+    -294.0,
+    -139.35,
+    -4.98,
+    238.0,
+    184.35,
+    435.29
+   ]
+  },
+  {
+   "name": "Brace pivot T-nuts: 13129 in the 45 posts (6), 13117 in the back beam (2)",
+   "pid": "E4",
+   "bb": [
+    -293.0,
+    -140.35,
+    -10.28,
+    237.0,
+    183.35,
+    436.57
+   ]
+  },
+  {
+   "name": "Gantry knee braces, front: 80/20 30-2565 45 degree supports (2)",
+   "pid": "E4",
+   "bb": [
+    -265.5,
+    -165.85,
+    313.15,
+    209.5,
+    -135.85,
+    426.29
+   ]
+  },
+  {
+   "name": "Front knee brace screws: M8 x 16 SHCS and 8.51 mm washers (4)",
+   "pid": "E4",
+   "bb": [
+    -273.55,
+    -158.85,
+    326.37,
+    217.55,
+    -142.85,
+    434.34
+   ]
+  },
+  {
+   "name": "Front knee brace T-nuts: 13049 in the posts (2), 13025 in the beam (2)",
+   "pid": "E4",
+   "bb": [
+    -277.0,
+    -160.6,
+    324.37,
+    221.0,
+    -141.1,
+    432.87
+   ]
+  },
+  {
+   "name": "Front-post foot plates: 5/8 in. 6061-T651, 150 x 130 (2) (B2)",
+   "pid": "B2",
+   "bb": [
+    -363.0,
+    -235.85,
+    -272.6,
+    307.0,
+    -105.85,
+    -256.73
+   ]
+  },
+  {
+   "name": "Foot-plate through-bolts: 8 x M8 x 80 hex, class 8.8 (B2)",
+   "pid": "B2",
+   "bb": [
+    -351.5,
+    -224.35,
+    -331.05,
+    295.5,
+    -117.35,
+    -251.43
+   ]
+  },
+  {
+   "name": "Foot-plate bolts under the bench top: fender washers and nylon-insert nuts (B2)",
+   "pid": "B2",
+   "bb": [
+    -361.0,
+    -233.85,
+    -327.05,
+    305.0,
+    -107.85,
+    -317.05
+   ]
+  },
+  {
+   "name": "Front-post brackets on the foot plates: 80/20 30-4302 (4) (B2)",
+   "pid": "B2",
+   "bb": [
+    -340.5,
+    -164.35,
+    -256.73,
+    284.5,
+    -137.35,
+    -226.73
+   ]
+  },
+  {
+   "name": "Front-post foot screws: M12 x 35 flat heads (2), bracket M6 button heads (8) (B2)",
+   "pid": "B2",
+   "bb": [
+    -330.75,
+    -162.85,
+    -272.4,
+    274.75,
+    -138.85,
+    -236.48
+   ]
+  },
+  {
+   "name": "Front-post bracket T-nuts: 80/20 13129 (4) (B2)",
+   "pid": "B2",
+   "bb": [
+    -304.5,
+    -155.85,
+    -251.53,
+    248.5,
+    -145.85,
+    -231.93
+   ]
+  },
+  {
+   "name": "Base-frame hold-down: 6 x M6 x 60 SHCS up through the bench top, fender washers (B3)",
+   "pid": "B3",
+   "bb": [
+    -287.0,
+    -97.35,
+    -324.65,
+    231.0,
+    187.35,
+    -260.6
+   ]
+  },
+  {
+   "name": "Base-frame hold-down T-nuts: 80/20 13117 in the base rails' bottom slots (6) (B3)",
+   "pid": "B3",
+   "bb": [
+    -286.0,
+    -92.35,
+    -270.22,
+    230.0,
+    182.35,
+    -264.22
+   ]
+  },
+  {
+   "name": "Base-frame knee braces: 80/20 30-2565 45 degree supports (8), two at each support post (B10)",
+   "pid": "B10",
+   "bb": [
+    -318.0,
+    -103.35,
+    -242.6,
+    262.0,
+    193.35,
+    -129.46
+   ]
+  },
+  {
+   "name": "Base-frame knee brace screws: M8 x 16 SHCS and 8.51 mm washers (16) (B10)",
+   "pid": "B10",
+   "bb": [
+    -311.0,
+    -96.35,
+    -250.65,
+    255.0,
+    186.35,
+    -142.68
+   ]
+  },
+  {
+   "name": "Base-frame knee brace T-nuts: 80/20 13025 (16) (B10)",
+   "pid": "B10",
+   "bb": [
+    -311.0,
+    -96.35,
+    -249.18,
+    255.0,
+    186.35,
+    -142.68
+   ]
+  },
+  {
+   "name": "Frame corner brackets: 80/20 30-4302 x 26 (inside faces only: the posts stand at the rails' ends)",
+   "pid": "E4",
+   "bb": [
+    -316.5,
+    -164.35,
+    -271.1,
+    260.5,
+    191.85,
+    486.29
+   ]
+  },
+  {
+   "name": "Bracket screws, M6 button heads: x 12 (42), x 16 into the 45 posts (10)",
+   "pid": "E4",
+   "bb": [
+    -308.25,
+    -156.1,
+    -262.85,
+    252.25,
+    183.6,
+    476.54
+   ]
+  },
+  {
+   "name": "Drop-in T-nuts, 80/20 13117 (42) and 13129 in the 45 posts (10)",
+   "pid": "E4",
+   "bb": [
+    -307.0,
+    -155.85,
+    -261.6,
+    251.0,
+    183.35,
+    481.09
+   ]
+  },
+  {
+   "name": "SCANLAB hurrySCAN 25 (SN 28805: SCANLAB drawing + listing photos)",
+   "pid": "L3",
+   "bb": [
+    -57.15,
+    -109.88,
+    346.69,
+    149.75,
+    30.12,
+    531.29
+   ]
+  },
+  {
+   "name": "SCANLAB hurrySCAN 25 cover: satin stainless over the top and both sides (listing photos)",
+   "pid": "L3",
+   "bb": [
+    -37.05,
+    -109.88,
+    361.89,
+    142.15,
+    30.12,
+    531.29
+   ]
+  },
+  {
+   "name": "hurrySCAN sockets on the entrance face: DIGITAL_IN (DB-25), POWER IN (DE-9)",
+   "pid": "L3",
+   "bb": [
+    -64.15,
+    -7.15,
+    436.79,
+    -57.15,
+    5.39,
+    525.91
+   ]
+  },
+  {
+   "name": "hurrySCAN push-ins: WATER in and out, brass bodies",
+   "pid": "L3",
+   "bb": [
+    -54.85,
+    -22.38,
+    531.29,
+    -42.85,
+    20.27,
+    547.29
+   ]
+  },
+  {
+   "name": "hurrySCAN push-ins: WATER in and out, push-in elbows",
+   "pid": "L3",
+   "bb": [
+    -55.35,
+    -22.88,
+    546.79,
+    -28.85,
+    20.77,
+    557.79
+   ]
+  },
+  {
+   "name": "hurrySCAN push-ins: AIR, nickel hex and straight push-in",
+   "pid": "L3",
+   "bb": [
+    -55.78,
+    -41.38,
+    531.29,
+    -41.92,
+    -29.38,
+    553.29
+   ]
+  },
+  {
+   "name": "hurrySCAN labels: type plate, socket names (black)",
+   "pid": "L3",
+   "bb": [
+    -57.45,
+    -110.18,
+    437.39,
+    20.4,
+    13.25,
+    510.99
+   ]
+  },
+  {
+   "name": "hurrySCAN labels: SCAN check sticker",
+   "pid": "L3",
+   "bb": [
+    -34.0,
+    -110.18,
+    398.79,
+    3.0,
+    -109.88,
+    436.39
+   ]
+  },
+  {
+   "name": "Keep-out: the head's mating plugs and its \u00d86 tubes (the cables are #352's)",
+   "pid": "",
+   "bb": [
+    -114.15,
+    -38.38,
+    436.69,
+    11.15,
+    17.27,
+    593.29
+   ]
+  },
+  {
+   "name": "LINOS F-Theta-Ronar f = 254 mm (datasheet drawing)",
+   "pid": "L4",
+   "bb": [
+    -59.89,
+    -89.89,
+    302.69,
+    59.89,
+    29.89,
+    371.79
+   ]
+  },
+  {
+   "name": "LINOS F-Theta-Ronar protective glass 4401-288-005-01, in the knurled ring",
+   "pid": "L4",
+   "bb": [
+    -51.9,
+    -81.9,
+    303.19,
+    51.9,
+    21.9,
+    304.69
+   ]
+  },
+  {
+   "name": "LINOS label",
+   "pid": "L4",
+   "bb": [
+    -20.0,
+    -89.3,
+    322.79,
+    20.0,
+    -89.0,
+    331.79
+   ]
+  },
+  {
+   "name": "Scan-head flange plate (MK-09)",
+   "pid": "MK-09",
+   "bb": [
+    -69.15,
+    -135.85,
+    356.29,
+    -57.15,
+    163.35,
+    476.29
+   ]
+  },
+  {
+   "name": "Flange-to-beam angle brackets (MK-09)",
+   "pid": "MK-09",
+   "bb": [
+    -109.15,
+    -135.85,
+    426.29,
+    -69.15,
+    163.35,
+    456.29
+   ]
+  },
+  {
+   "name": "Head-plate top flange on both cross-beams (MK-09)",
+   "pid": "MK-09",
+   "bb": [
+    -152.15,
+    -165.85,
+    456.29,
+    -57.15,
+    193.35,
+    468.29
+   ]
+  },
+  {
+   "name": "Head-plate gussets, 3 (MK-09; the two over the input stack stop above it)",
+   "pid": "MK-09",
+   "bb": [
+    -124.15,
+    -104.6,
+    356.29,
+    -69.15,
+    26.0,
+    456.29
+   ]
+  },
+  {
+   "name": "Head far-side support plate, between both cross-beams (MK-09)",
+   "pid": "MK-09",
+   "bb": [
+    149.75,
+    -135.85,
+    356.29,
+    159.75,
+    163.35,
+    476.29
+   ]
+  },
+  {
+   "name": "Far-side support angle brackets (MK-09)",
+   "pid": "MK-09",
+   "bb": [
+    159.75,
+    -135.85,
+    426.29,
+    199.75,
+    163.35,
+    456.29
+   ]
+  },
+  {
+   "name": "hurrySCAN input turret (focusing lens) and its base plate (fitted to listing photos)",
+   "pid": "L3",
+   "bb": [
+    -110.55,
+    -99.88,
+    352.29,
+    -69.15,
+    -19.88,
+    409.04
+   ]
+  },
+  {
+   "name": "hurrySCAN turret's lens cell",
+   "pid": "L3",
+   "bb": [
+    -140.65,
+    -75.88,
+    365.29,
+    -102.55,
+    -43.88,
+    397.29
+   ]
+  },
+  {
+   "name": "hurrySCAN 45 deg input-mirror block (fitted to listing photos)",
+   "pid": "L3",
+   "bb": [
+    -220.45,
+    -102.38,
+    340.69,
+    -116.15,
+    -16.68,
+    423.79
+   ]
+  },
+  {
+   "name": "hurrySCAN input mirror (in the block)",
+   "pid": "L3",
+   "bb": [
+    -197.23,
+    -78.88,
+    363.61,
+    -166.11,
+    -40.88,
+    394.73
+   ]
+  },
+  {
+   "name": "hurrySCAN input-mirror mount: kinematic plate, 2 thumbscrews, 4 spring screws",
+   "pid": "L3",
+   "bb": [
+    -233.02,
+    -100.58,
+    341.96,
+    -168.47,
+    -18.38,
+    398.53
+   ]
+  },
+  {
+   "name": "hurrySCAN input plate (\u00d848.7 port, facing up)",
+   "pid": "L3",
+   "bb": [
+    -221.45,
+    -98.58,
+    423.79,
+    -69.15,
+    -17.58,
+    431.09
+   ]
+  },
+  {
+   "name": "hurrySCAN input plate's rail (on the head's 2 x M6)",
+   "pid": "L3",
+   "bb": [
+    -99.15,
+    -106.38,
+    409.79,
+    -69.15,
+    5.62,
+    423.79
+   ]
+  },
+  {
+   "name": "Collimator adapter on the input plate's port (MK-22b)",
+   "pid": "MK-22b",
+   "bb": [
+    -221.55,
+    -101.88,
+    431.09,
+    -137.55,
+    -17.88,
+    467.09
+   ]
+  },
+  {
+   "name": "Collimator (IPG, affixed to the process fiber; \u00d827, 27.4 measured from a photo: measure on arrival)",
+   "pid": "L1",
+   "bb": [
+    -193.05,
+    -73.38,
+    434.09,
+    -166.05,
+    -46.38,
+    542.09
+   ]
+  },
+  {
+   "name": "Collimator strain relief (fiber boot)",
+   "pid": "L1",
+   "bb": [
+    -185.55,
+    -65.88,
+    542.09,
+    -173.55,
+    -53.88,
+    572.09
+   ]
+  },
+  {
+   "name": "IPG YLR-400-SM-EOS, 6U 19 in. water-cooled chassis (listing photos, IPG cabinet table)",
+   "pid": "L1",
+   "bb": [
+    -855.0,
+    -170.0,
+    -272.6,
+    -372.4,
+    521.0,
+    -6.6
+   ]
+  },
+  {
+   "name": "Laser chocks: 6061 angle, 80 long, 2 mm off the chassis: 4 x 2 x 2 x 1/4 in., 2 x 1 x 1 x 1/8 in. (B4)",
+   "pid": "B4",
+   "bb": [
+    -865.1,
+    -182.8,
+    -272.6,
+    -336.9,
+    529.8,
+    -221.8
+   ]
+  },
+  {
+   "name": "Laser chock screws: 8 x 1/4-20 x 3/4 and 4 x #10-24 x 5/8 button heads into E-Z Lok inserts (B4, B8)",
+   "pid": "B4",
+   "bb": [
+    -858.49,
+    -166.07,
+    -288.43,
+    -353.63,
+    513.08,
+    -263.25
+   ]
+  },
+  {
+   "name": "Fiber bend restrictor (Lapp SKINTOP BS-M 16 gland, on the chassis' rear strip)",
+   "pid": "L1",
+   "bb": [
+    -456.33,
+    359.0,
+    -47.77,
+    -436.27,
+    445.0,
+    -25.83
+   ]
+  },
+  {
+   "name": "IPG labels: warnings, model, type plate",
+   "pid": "L1",
+   "bb": [
+    -803.7,
+    -130.6,
+    -230.1,
+    -425.3,
+    477.3,
+    -46.05
+   ]
+  },
+  {
+   "name": "Keep-out: the laser's mating plugs and water hose ends",
+   "pid": "",
+   "bb": [
+    -725.7,
+    368.0,
+    -230.5,
+    -417.7,
+    581.0,
+    -58.4
+   ]
+  },
+  {
+   "name": "Process fiber",
+   "pid": "L1",
+   "bb": [
+    -449.15,
+    -62.73,
+    -39.65,
+    -176.7,
+    597.85,
+    869.94
+   ]
+  },
+  {
+   "name": "Fiber supports: 80/20 30-3030 mast, boom, drop and the drop's tie (L12)",
+   "pid": "L12",
+   "bb": [
+    -442.8,
+    189.39,
+    -259.9,
+    -247.9,
+    610.98,
+    894.09
+   ]
+  },
+  {
+   "name": "Fiber supports: 80/20 30-4302 brackets (7) (L12)",
+   "pid": "L12",
+   "bb": [
+    -430.09,
+    347.4,
+    -259.9,
+    -296.13,
+    582.63,
+    864.09
+   ]
+  },
+  {
+   "name": "Fiber supports: M6 button heads (14), the disc's four among them (L12)",
+   "pid": "L12",
+   "bb": [
+    -423.39,
+    361.13,
+    -250.15,
+    -317.72,
+    586.08,
+    872.09
+   ]
+  },
+  {
+   "name": "Fiber supports: 13117 T-nuts (10) (L12)",
+   "pid": "L12",
+   "bb": [
+    -424.46,
+    357.47,
+    -252.9,
+    -324.86,
+    586.81,
+    872.47
+   ]
+  },
+  {
+   "name": "Fiber mast base plate: 1/2 in. 6061-T651, 152 x 145 (B5)",
+   "pid": "B5",
+   "bb": [
+    -384.9,
+    345.2,
+    -272.6,
+    -232.9,
+    490.2,
+    -259.9
+   ]
+  },
+  {
+   "name": "Mast base plate through-bolts: 4 x M8 x 80 hex, class 8.8 (B5)",
+   "pid": "B5",
+   "bb": [
+    -376.4,
+    353.7,
+    -331.05,
+    -241.4,
+    476.7,
+    -254.6
+   ]
+  },
+  {
+   "name": "Mast base plate bolts under the bench top: fender washers and nylon-insert nuts (B5)",
+   "pid": "B5",
+   "bb": [
+    -385.9,
+    344.2,
+    -327.05,
+    -231.9,
+    486.2,
+    -317.05
+   ]
+  },
+  {
+   "name": "Fiber mast: two more 80/20 30-4302 brackets on the plate, its M8 x 25 flat head (B5)",
+   "pid": "B5",
+   "bb": [
+    -389.67,
+    364.72,
+    -272.4,
+    -334.9,
+    440.97,
+    -229.9
+   ]
+  },
+  {
+   "name": "Fiber mast bracket T-nuts: 80/20 13117 (2) (B5)",
+   "pid": "B5",
+   "bb": [
+    -356.1,
+    385.73,
+    -252.9,
+    -341.69,
+    407.4,
+    -236.9
+   ]
+  },
+  {
+   "name": "Boom wall tie: Unistrut P1000 channel, 300 long, on the wall (B5; the wall assumed at y 700)",
+   "pid": "B5",
+   "bb": [
+    -492.9,
+    658.7,
+    852.79,
+    -192.9,
+    700.0,
+    894.09
+   ]
+  },
+  {
+   "name": "Boom wall tie: 2 x 2 x 1/4 in. steel angle, 60 wide, onto the boom's top (B5)",
+   "pid": "B5",
+   "bb": [
+    -372.9,
+    545.36,
+    849.64,
+    -312.9,
+    658.7,
+    900.44
+   ]
+  },
+  {
+   "name": "Boom wall tie: 1/2-13 bolts into P1010 spring nuts (2), M6 into the boom's slot (2) (B5)",
+   "pid": "B5",
+   "bb": [
+    -370.4,
+    552.36,
+    864.59,
+    -315.4,
+    682.35,
+    903.74
+   ]
+  },
+  {
+   "name": "Boom wall tie: channel to the wall, 3/8 in. anchors (2) (B5)",
+   "pid": "B5",
+   "bb": [
+    -462.4,
+    690.34,
+    863.94,
+    -223.4,
+    767.34,
+    882.94
+   ]
+  },
+  {
+   "name": "Fiber supports: cushioned loop clamps, 1/4 in. (5), M5 button heads (L12)",
+   "pid": "L12",
+   "bb": [
+    -451.3,
+    195.11,
+    195.25,
+    -279.55,
+    600.0,
+    885.09
+   ]
+  },
+  {
+   "name": "Fiber supports: the spare's reel, 12 in. PVC ring on a 1/4 in. 5052 disc (L12)",
+   "pid": "L12",
+   "bb": [
+    -400.22,
+    224.05,
+    479.09,
+    -215.28,
+    578.37,
+    859.09
+   ]
+  },
+  {
+   "name": "Keep-out: the process fiber's spare coil (a 5 m fiber: 3.1 m, R 172.4), wound on its reel on the support mast",
+   "pid": "",
+   "bb": [
+    -387.52,
+    236.87,
+    486.67,
+    -237.43,
+    576.25,
+    851.52
+   ]
+  },
+  {
+   "name": "Photodiode branch plate, 17 mm off the mirror block (MK-22a, MON4)",
+   "pid": "MK-22",
+   "bb": [
+    -245.45,
+    -89.88,
+    351.29,
+    -237.45,
+    -29.88,
+    411.29
+   ]
+  },
+  {
+   "name": "Photodiode branch standoffs: 2 x \u00d86 x 17, M4, MK-22a to the mirror block's back face (est.; MON4)",
+   "pid": "MK-22",
+   "bb": [
+    -237.45,
+    -84.88,
+    400.29,
+    -220.45,
+    -34.88,
+    406.29
+   ]
+  },
+  {
+   "name": "Photodiode branch fold: Thorlabs CCM1-P01 30 mm cage cube, its SM1 ports to MK-22a and up (MON4)",
+   "pid": "MON4",
+   "bb": [
+    -283.55,
+    -78.93,
+    362.24,
+    -245.45,
+    -40.83,
+    400.34
+   ]
+  },
+  {
+   "name": "Photodiode branch fold mirror: Thorlabs MRA25-P01, protected silver, in the CCM1-P01 (MON4)",
+   "pid": "MON4",
+   "bb": [
+    -277.2,
+    -72.4,
+    368.59,
+    -252.2,
+    -47.4,
+    393.59
+   ]
+  },
+  {
+   "name": "Photodiode branch optics: SM1L15 with AC254-050-B, FESH1000, FBH700-40 (MON4)",
+   "pid": "MON4",
+   "bb": [
+    -279.74,
+    -75.12,
+    396.53,
+    -249.26,
+    -44.64,
+    438.44
+   ]
+  },
+  {
+   "name": "Photodiode branch cage: ER2 rods cut to 41 (4), on the cube, ST1XY-S (MON4)",
+   "pid": "MON4",
+   "bb": [
+    -326.02,
+    -92.9,
+    400.34,
+    -231.48,
+    -0.46,
+    461.92
+   ]
+  },
+  {
+   "name": "Photodiode branch detector: Thorlabs PDA36A2 with its SM1 adapter, the P500K in it, on an SM1T2 (MON4)",
+   "pid": "MON4",
+   "bb": [
+    -310.42,
+    -87.36,
+    457.28,
+    -239.5,
+    -34.88,
+    495.0
+   ]
+  },
+  {
+   "name": "Deck plate, 306 x 245 (MK-01)",
+   "pid": "MK-01",
+   "bb": [
+    -181.0,
+    -77.5,
+    -62.7,
+    125.0,
+    167.5,
+    -52.7
+   ]
+  },
+  {
+   "name": "Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body)",
+   "pid": "E1",
+   "bb": [
+    -231.2,
+    -107.4,
+    -64.61,
+    175.2,
+    197.4,
+    159.24
+   ]
+  },
+  {
+   "name": "Dump water-line glands, 2 x M25 x 1.5 IP68 (13-18 mm), right wall: closed with M25 blanking plugs (FT-0 on)",
+   "pid": "E8",
+   "bb": [
+    165.29,
+    -18.0,
+    -51.7,
+    197.2,
+    133.0,
+    -15.7
+   ]
+  },
+  {
+   "name": "Poured-in-place door gasket",
+   "pid": "E1",
+   "bb": [
+    -209.59,
+    -85.05,
+    156.7,
+    153.59,
+    175.05,
+    163.81
+   ]
+  },
+  {
+   "name": "Box door (the lid): window bore, camera port",
+   "pid": "E1",
+   "bb": [
+    -224.85,
+    -100.29,
+    144.76,
+    168.85,
+    194.99,
+    165.72
+   ]
+  },
+  {
+   "name": "Quarter-turn latches SCE-DLSBB (2, moved to the door's corners): bezel, insert, nut, spring",
+   "pid": "E1",
+   "bb": [
+    -203.6,
+    -58.74,
+    136.07,
+    107.6,
+    -27.54,
+    169.72
+   ]
+  },
+  {
+   "name": "Quarter-turn latch cams (2, under the flange)",
+   "pid": "E1",
+   "bb": [
+    -198.2,
+    -88.11,
+    131.8,
+    102.2,
+    -34.62,
+    148.15
+   ]
+  },
+  {
+   "name": "Concealed hinges SCE-3918SS (2)",
+   "pid": "E1",
+   "bb": [
+    -181.15,
+    168.5,
+    133.24,
+    125.15,
+    196.51,
+    167.25
+   ]
+  },
+  {
+   "name": "Concealed hinges' L-pins (2)",
+   "pid": "E1",
+   "bb": [
+    -195.32,
+    175.65,
+    152.1,
+    139.32,
+    190.49,
+    157.08
+   ]
+  },
+  {
+   "name": "Concealed hinges' screws (4)",
+   "pid": "E1",
+   "bb": [
+    -165.21,
+    172.94,
+    128.99,
+    109.21,
+    181.06,
+    142.53
+   ]
+  },
+  {
+   "name": "Panel studs: 3/8-16 collar studs, the front 2 (the back 2 cut off flush: under the stage's ends)",
+   "pid": "E1",
+   "bb": [
+    -178.81,
+    -55.01,
+    -62.7,
+    122.81,
+    -39.14,
+    -34.13
+   ]
+  },
+  {
+   "name": "Saginaw ground stud on the hinge wall, 1/4 in.",
+   "pid": "E1",
+   "bb": [
+    -126.4,
+    182.8,
+    101.79,
+    -120.1,
+    195.5,
+    108.1
+   ]
+  },
+  {
+   "name": "Box door ground stud, 1/4 in.",
+   "pid": "E1",
+   "bb": [
+    -175.3,
+    139.13,
+    151.12,
+    -169.0,
+    145.43,
+    163.82
+   ]
+  },
+  {
+   "name": "Box door label, 2 x 3 in. (inside)",
+   "pid": "E1",
+   "bb": [
+    -181.67,
+    53.38,
+    163.31,
+    -130.87,
+    129.58,
+    163.82
+   ]
+  },
+  {
+   "name": "Box mounting screws: 4 x M6 x 12 button heads on sealing washers, through the back's holes into the support rails' T-nuts",
+   "pid": "E4",
+   "bb": [
+    -221.15,
+    -97.35,
+    -73.2,
+    165.15,
+    187.35,
+    -58.1
+   ]
+  },
+  {
+   "name": "Deck clamp cups on the front panel studs (2, our turned 6061)",
+   "pid": "MK-01",
+   "bb": [
+    -185.88,
+    -62.08,
+    -52.7,
+    129.88,
+    -32.08,
+    -47.0
+   ]
+  },
+  {
+   "name": "Stud nuts, 3/8-16 (2)",
+   "pid": "MK-01",
+   "bb": [
+    -179.12,
+    -54.22,
+    -47.0,
+    123.12,
+    -39.93,
+    -38.6
+   ]
+  },
+  {
+   "name": "Inner clamp ring, \u00d8120 (MK-02)",
+   "pid": "MK-02",
+   "bb": [
+    -60.0,
+    -66.5,
+    157.82,
+    60.0,
+    53.5,
+    163.82
+   ]
+  },
+  {
+   "name": "Window ring, \u00d8100 seat (MK-02)",
+   "pid": "MK-02",
+   "bb": [
+    -60.0,
+    -66.5,
+    165.72,
+    60.0,
+    53.5,
+    173.22
+   ]
+  },
+  {
+   "name": "Window, \u00d8100 x 5 fused silica, broadband NIR II (Edmund #29-606)",
+   "pid": "L8b",
+   "bb": [
+    -50.0,
+    -56.5,
+    167.72,
+    50.0,
+    43.5,
+    172.72
+   ]
+  },
+  {
+   "name": "Window retaining flange (MK-02)",
+   "pid": "MK-02",
+   "bb": [
+    -60.0,
+    -66.5,
+    173.22,
+    60.0,
+    53.5,
+    182.22
+   ]
+  },
+  {
+   "name": "Window-stack screws, M3 x 12 flat head, flush (8)",
+   "pid": "MK-02",
+   "bb": [
+    -58.0,
+    -64.5,
+    177.72,
+    58.0,
+    51.5,
+    179.22
+   ]
+  },
+  {
+   "name": "Cover-slide holder, \u00d892 opening (MK-02)",
+   "pid": "MK-02",
+   "bb": [
+    -60.0,
+    -63.0,
+    125.5,
+    60.0,
+    57.0,
+    157.82
+   ]
+  },
+  {
+   "name": "Cover slide, \u00d8101.6 x 1 mm (\u00d84 in.)",
+   "pid": "L8b",
+   "bb": [
+    -50.8,
+    -53.8,
+    130.0,
+    50.8,
+    47.8,
+    131.0
+   ]
+  },
+  {
+   "name": "Beam-tube lens collar, clamped on the lens (MK-10)",
+   "pid": "MK-10",
+   "bb": [
+    -68.0,
+    -98.0,
+    285.09,
+    68.0,
+    38.0,
+    328.09
+   ]
+  },
+  {
+   "name": "Beam tube centre section, split, long (MK-10)",
+   "pid": "MK-10",
+   "bb": [
+    -47.5,
+    -57.5,
+    179.22,
+    47.5,
+    37.5,
+    288.09
+   ]
+  },
+  {
+   "name": "Beam-tube interlock switch: Omron D4NS-2CF tongue switch on the collar (S5, envelope est.)",
+   "pid": "S5",
+   "bb": [
+    68.0,
+    -40.0,
+    296.09,
+    92.0,
+    -20.0,
+    314.09
+   ]
+  },
+  {
+   "name": "Surface thermocouples: beam tube, window ring (MON6)",
+   "pid": "MON6",
+   "bb": [
+    -20.32,
+    -71.5,
+    166.22,
+    52.5,
+    21.67,
+    240.16
+   ]
+  },
+  {
+   "name": "Surface thermocouples' leads, PFA twin-twist \u00d81.0 (MON6)",
+   "pid": "MON6",
+   "bb": [
+    31.25,
+    -62.67,
+    169.53,
+    72.1,
+    38.5,
+    234.16
+   ]
+  },
+  {
+   "name": "Surface thermocouples' miniature plugs, Labfacility IM-K-M (MON6)",
+   "pid": "MON6",
+   "bb": [
+    72.0,
+    0.2,
+    166.03,
+    106.25,
+    41.8,
+    174.03
+   ]
+  },
+  {
+   "name": "Macor standoffs under the T3 well block (4)",
+   "pid": "H4",
+   "bb": [
+    -51.97,
+    -35.47,
+    -52.7,
+    51.97,
+    52.47,
+    -40.0
+   ]
+  },
+  {
+   "name": "Well block 136 x 91 x 40, 112.2 x 51.2 R5 bore (MK-24)",
+   "pid": "MK-24",
+   "bb": [
+    -68.0,
+    -37.0,
+    -40.0,
+    68.0,
+    54.0,
+    0.0
+   ]
+  },
+  {
+   "name": "Well-block heaters, 4 x \u00d86 x 20, 50 W, from both ends (T3)",
+   "pid": "H1",
+   "bb": [
+    -68.5,
+    -30.05,
+    -23.0,
+    68.5,
+    47.05,
+    -17.0
+   ]
+  },
+  {
+   "name": "Substrate 112 x 51 x 6 (MK-26)",
+   "pid": "MK-26",
+   "bb": [
+    -56.0,
+    -17.0,
+    -6.0,
+    56.0,
+    34.0,
+    0.0
+   ]
+  },
+  {
+   "name": "Heater plate 112 x 51 x 24 (MK-25)",
+   "pid": "MK-25",
+   "bb": [
+    -56.0,
+    -17.0,
+    -30.0,
+    56.0,
+    34.0,
+    -6.0
+   ]
+  },
+  {
+   "name": "Fiberglass rope wiper, round the T3 plate",
+   "pid": "H4",
+   "bb": [
+    -56.08,
+    -17.08,
+    -13.0,
+    56.08,
+    34.08,
+    -10.0
+   ]
+  },
+  {
+   "name": "Plate heaters, 4 x \u00d86 x 20, 50 W (T3)",
+   "pid": "H1",
+   "bb": [
+    -39.0,
+    -6.5,
+    -29.5,
+    39.0,
+    24.5,
+    -9.5
+   ]
+  },
+  {
+   "name": "Dowel pins \u00d84 x 8, heater plate to substrate (2)",
+   "pid": "MK-25",
+   "bb": [
+    -51.98,
+    6.52,
+    -10.0,
+    51.98,
+    10.48,
+    -3.0
+   ]
+  },
+  {
+   "name": "Substrate screws, M3 x 25 socket head from below (4)",
+   "pid": "MK-25",
+   "bb": [
+    -52.75,
+    -13.25,
+    -28.0,
+    52.75,
+    30.25,
+    -25.0
+   ]
+  },
+  {
+   "name": "Plate thermocouple, 1/16 in. type K (MON6)",
+   "pid": "MON6",
+   "bb": [
+    -0.79,
+    20.71,
+    -29.5,
+    0.79,
+    22.29,
+    -9.5
+   ]
+  },
+  {
+   "name": "Well-block thermocouple, 1/16 in. type K (MON6)",
+   "pid": "MON6",
+   "bb": [
+    -74.0,
+    7.71,
+    -8.79,
+    -60.0,
+    9.29,
+    -7.21
+   ]
+  },
+  {
+   "name": "Overflow cup, T3 (MK-30)",
+   "pid": "MK-30",
+   "bb": [
+    55.3,
+    -22.0,
+    -62.7,
+    65.7,
+    39.0,
+    -41.0
+   ]
+  },
+  {
+   "name": "Slot nozzle 120 x 4 mm: plenum, 30-hole distributor (MK-27)",
+   "pid": "MK-27",
+   "bb": [
+    -67.5,
+    -60.0,
+    2.0,
+    67.5,
+    -24.0,
+    14.0
+   ]
+  },
+  {
+   "name": "PEEK base plate under the slot nozzle, 2 mm (MK-27)",
+   "pid": "MK-27",
+   "bb": [
+    -67.5,
+    -52.0,
+    0.0,
+    67.5,
+    -24.0,
+    2.0
+   ]
+  },
+  {
+   "name": "Deflector pin \u00d84 x 12, in the plenum on the feed's axis (MK-27f)",
+   "pid": "MK-27",
+   "bb": [
+    -2.0,
+    -46.5,
+    2.0,
+    2.0,
+    -42.5,
+    14.0
+   ]
+  },
+  {
+   "name": "Porous strip 120 x 3 x 5: 3 screens 100 mesh, 0.114 mm 304 wire, 12 mesh spacers, across the slot channel (MK-27e)",
+   "pid": "MK-27",
+   "bb": [
+    -60.0,
+    -33.0,
+    1.5,
+    60.0,
+    -30.0,
+    6.5
+   ]
+  },
+  {
+   "name": "Exhaust collector 125 x 6 mm: baffle, rear manifold, two end ports (MK-27)",
+   "pid": "MK-27",
+   "bb": [
+    -73.5,
+    41.0,
+    2.0,
+    73.5,
+    61.0,
+    15.0
+   ]
+  },
+  {
+   "name": "PEEK base plate under the exhaust collector, 2 mm (MK-27)",
+   "pid": "MK-27",
+   "bb": [
+    -67.5,
+    41.0,
+    0.0,
+    67.5,
+    61.0,
+    2.0
+   ]
+  },
+  {
+   "name": "Argon feed tube to the nozzle, 3/8 in. x 0.035 304, bonded in MK-27a's socket",
+   "pid": "G3b",
+   "bb": [
+    -220.89,
+    -92.56,
+    3.24,
+    4.76,
+    -54.0,
+    12.76
+   ]
+  },
+  {
+   "name": "Exhaust line, right: SS-810-6-6 reducing union, 3/8 x 1/2 in.",
+   "pid": "G3b",
+   "bb": [
+    74.5,
+    43.13,
+    -3.69,
+    123.0,
+    65.37,
+    20.69
+   ]
+  },
+  {
+   "name": "Exhaust collector's right port stub, 3/8 in. x 0.035 304, bonded in MK-27c",
+   "pid": "G3b",
+   "bb": [
+    67.5,
+    49.49,
+    3.74,
+    92.3,
+    59.01,
+    13.26
+   ]
+  },
+  {
+   "name": "Exhaust line, right: 1/2 in. x 0.035 304 to bulkhead 1",
+   "pid": "G3b",
+   "bb": [
+    100.2,
+    47.9,
+    2.15,
+    167.09,
+    60.6,
+    14.85
+   ]
+  },
+  {
+   "name": "Exhaust line, left: SS-810-6-6 reducing union, 3/8 x 1/2 in.",
+   "pid": "G3b",
+   "bb": [
+    -123.0,
+    43.13,
+    -3.69,
+    -74.5,
+    65.37,
+    20.69
+   ]
+  },
+  {
+   "name": "Exhaust collector's left port stub, 3/8 in. x 0.035 304, bonded in MK-27c",
+   "pid": "G3b",
+   "bb": [
+    -92.3,
+    49.49,
+    3.74,
+    -67.5,
+    59.01,
+    13.26
+   ]
+  },
+  {
+   "name": "Exhaust line, left: 1/2 in. x 0.035 304, back to x -170 and to bulkhead 2",
+   "pid": "G3b",
+   "bb": [
+    -176.35,
+    47.9,
+    2.15,
+    -100.2,
+    189.29,
+    14.85
+   ]
+  },
+  {
+   "name": "Well-block heater and TC leads: 8 x M16878/4 18 AWG extensions on BS18-C splices, laced, to the back-wall gland",
+   "pid": "H3",
+   "bb": [
+    -107.96,
+    -68.16,
+    -20.17,
+    2.11,
+    195.94,
+    -1.2
+   ]
+  },
+  {
+   "name": "Piston rod (MK-06)",
+   "pid": "MK-06",
+   "bb": [
+    -6.35,
+    -6.35,
+    -106.61,
+    6.35,
+    6.35,
+    -22.0
+   ]
+  },
+  {
+   "name": "Potted lead plug, vacuum epoxy (MK-06)",
+   "pid": "MK-06",
+   "bb": [
+    -5.46,
+    -5.46,
+    -106.61,
+    5.46,
+    5.46,
+    -91.61
+   ]
+  },
+  {
+   "name": "Rod gland plate, 2 O-rings (MK-07)",
+   "pid": "MK-07",
+   "bb": [
+    -30.0,
+    -30.0,
+    -76.61,
+    30.0,
+    30.0,
+    -64.61
+   ]
+  },
+  {
+   "name": "Gland screws M5 x 25 with bonded seals (4)",
+   "pid": "MK-07",
+   "bb": [
+    -16.75,
+    -16.75,
+    -76.61,
+    16.75,
+    16.75,
+    -71.61
+   ]
+  },
+  {
+   "name": "Box-air thermocouple, 1/16 in. sheathed type K probe (MON6)",
+   "pid": "MON6",
+   "bb": [
+    109.21,
+    135.49,
+    29.21,
+    110.79,
+    233.89,
+    30.79
+   ]
+  },
+  {
+   "name": "Box-air probe's bulkhead union: Swagelok SS-100-61BT, bored through (MON6)",
+   "pid": "MON6",
+   "bb": [
+    106.03,
+    182.42,
+    25.42,
+    113.97,
+    213.89,
+    34.58
+   ]
+  },
+  {
+   "name": "Zaber X-LSM150B-E03 recoater stage",
+   "pid": "M1d",
+   "bb": [
+    -157.95,
+    83.5,
+    -52.7,
+    117.05,
+    158.81,
+    -31.95
+   ]
+  },
+  {
+   "name": "X-LSM carriage",
+   "pid": "M1d",
+   "bb": [
+    53.5,
+    84.0,
+    -48.9,
+    103.3,
+    128.0,
+    -31.7
+   ]
+  },
+  {
+   "name": "Carriage bracket and arm (MK-28)",
+   "pid": "MK-28",
+   "bb": [
+    56.5,
+    37.79,
+    -31.7,
+    96.5,
+    124.0,
+    95.0
+   ]
+  },
+  {
+   "name": "Stage shield (MK-12)",
+   "pid": "MK-12",
+   "bb": [
+    -97.15,
+    70.0,
+    -52.7,
+    119.65,
+    131.0,
+    -22.79
+   ]
+  },
+  {
+   "name": "Hopper, 30 x 57: bent 0.79 mm 304, walls A and B (MK-28a/b)",
+   "pid": "MK-28",
+   "bb": [
+    61.5,
+    -20.79,
+    1.0,
+    91.5,
+    37.79,
+    95.0
+   ]
+  },
+  {
+   "name": "Silicone-cord blade, 3 mm, 57 long",
+   "pid": "M3",
+   "bb": [
+    58.0,
+    -20.0,
+    0.0,
+    61.0,
+    37.0,
+    3.0
+   ]
+  },
+  {
+   "name": "Cord clamp (MK-28)",
+   "pid": "MK-28",
+   "bb": [
+    57.5,
+    -20.0,
+    1.5,
+    61.5,
+    37.0,
+    42.0
+   ]
+  },
+  {
+   "name": "Vibration motor, QFF-130DHVZ-12290 (12 V, 11000 rpm)",
+   "pid": "M3",
+   "bb": [
+    66.3,
+    39.09,
+    97.7,
+    86.7,
+    75.79,
+    114.4
+   ]
+  },
+  {
+   "name": "Recoater M8 data and power cable, \u00d84.5 PUR (Murrelektronik 7000-08101)",
+   "pid": "M1d",
+   "bb": [
+    -130.05,
+    162.76,
+    -20.53,
+    -125.55,
+    219.41,
+    42.25
+   ]
+  },
+  {
+   "name": "Rod-end block: clamp, lead pocket, AE face (MK-15)",
+   "pid": "MK-15",
+   "bb": [
+    -32.0,
+    -20.0,
+    -124.61,
+    32.0,
+    20.0,
+    -84.6
+   ]
+  },
+  {
+   "name": "Rod clamp screw M4",
+   "pid": "MK-15",
+   "bb": [
+    32.0,
+    8.5,
+    -98.11,
+    36.0,
+    15.5,
+    -91.11
+   ]
+  },
+  {
+   "name": "Lead terminal block, 10-way pluggable, on the rod-end block",
+   "pid": "H2",
+   "bb": [
+    10.0,
+    -36.0,
+    -122.61,
+    30.0,
+    -20.0,
+    -98.61
+   ]
+  },
+  {
+   "name": "Lead pigtail, 8 heater + 2 TC wires",
+   "pid": "H3",
+   "bb": [
+    -2.94,
+    -30.15,
+    -117.78,
+    13.9,
+    3.53,
+    -104.94
+   ]
+  },
+  {
+   "name": "AE sensor on the rod-end block: MISTRAS R15I-AST (MON5)",
+   "pid": "MON5",
+   "bb": [
+    32.0,
+    -47.25,
+    -124.56,
+    63.2,
+    12.35,
+    -95.85
+   ]
+  },
+  {
+   "name": "AE sensor hold-down, 2 mm 6061 L, nylon M4 (MON5)",
+   "pid": "MON5",
+   "bb": [
+    32.0,
+    -7.0,
+    -116.2,
+    72.2,
+    3.0,
+    -85.11
+   ]
+  },
+  {
+   "name": "AE cable to the decoupler, RG58C/U (MON5)",
+   "pid": "MON5",
+   "bb": [
+    48.54,
+    -73.27,
+    -175.68,
+    97.23,
+    -44.19,
+    -107.78
+   ]
+  },
+  {
+   "name": "Zaber X-VSR20A-E01 piston stage",
+   "pid": "M2",
+   "bb": [
+    -41.0,
+    -31.98,
+    -212.61,
+    32.0,
+    59.5,
+    -146.61
+   ]
+  },
+  {
+   "name": "X-VSR20A platform",
+   "pid": "M2",
+   "bb": [
+    -32.0,
+    -32.0,
+    -177.61,
+    32.0,
+    32.0,
+    -124.61
+   ]
+  },
+  {
+   "name": "Piston-stage bracket plate and riser (MK-15)",
+   "pid": "MK-15",
+   "bb": [
+    -90.0,
+    -103.35,
+    -242.6,
+    90.0,
+    193.35,
+    -212.61
+   ]
+  },
+  {
+   "name": "Bracket-plate screws to the base rails, M6 (4)",
+   "pid": "MK-15",
+   "bb": [
+    -75.0,
+    -93.35,
+    -232.6,
+    75.0,
+    183.35,
+    -226.6
+   ]
+  },
+  {
+   "name": "X-VSR20A M8 cable: X-USBDC to the PC",
+   "pid": "M2",
+   "bb": [
+    -15.09,
+    60.5,
+    -272.57,
+    35.15,
+    224.22,
+    -194.57
+   ]
+  },
+  {
+   "name": "Camera port ring: MK-19b block bored 33.9 deg off vertical (MK-19)",
+   "pid": "MK-19",
+   "bb": [
+    -120.0,
+    -75.0,
+    165.72,
+    -70.0,
+    -25.0,
+    190.93
+   ]
+  },
+  {
+   "name": "Camera port window, \u00d825.4 x 3 fused silica, over a 1.0 cover slide",
+   "pid": "MK-19",
+   "bb": [
+    -113.03,
+    -66.37,
+    167.28,
+    -88.79,
+    -40.91,
+    184.78
+   ]
+  },
+  {
+   "name": "Camera port window's filter: Thorlabs FESH1000 short-pass with an SM1RR (MON1)",
+   "pid": "MON1",
+   "bb": [
+    -115.96,
+    -68.32,
+    170.71,
+    -90.86,
+    -42.27,
+    189.56
+   ]
+  },
+  {
+   "name": "Layer camera lens: Computar M0814-MP2, 8 mm f/1.4 (MON1)",
+   "pid": "MON1",
+   "bb": [
+    -132.77,
+    -79.89,
+    174.64,
+    -90.74,
+    -37.56,
+    217.47
+   ]
+  },
+  {
+   "name": "Layer camera wedge, 1.4 deg (MK-20c)",
+   "pid": "MK-20",
+   "bb": [
+    -137.61,
+    -84.16,
+    196.45,
+    -101.98,
+    -46.42,
+    222.21
+   ]
+  },
+  {
+   "name": "Layer camera: Raspberry Pi HQ Camera, CS mount (MON1)",
+   "pid": "MON1",
+   "bb": [
+    -152.33,
+    -95.16,
+    199.68,
+    -105.03,
+    -46.13,
+    235.11
+   ]
+  },
+  {
+   "name": "Camera post, foot and swivel clamp: MK-20a, TR30/M, SWC/M, TR30/M arm, AP25E6M (MK-20)",
+   "pid": "MK-20",
+   "bb": [
+    -177.61,
+    -102.17,
+    165.72,
+    -134.66,
+    -50.1,
+    212.31
+   ]
+  },
+  {
+   "name": "Light port ring and window (MK-21, MON2)",
+   "pid": "MK-21",
+   "bb": [
+    -260.72,
+    -23.0,
+    39.22,
+    -231.2,
+    23.0,
+    86.27
+   ]
+  },
+  {
+   "name": "Light port ring and window (MK-21, MON2): the window, \u00d825.4 x 3 fused silica",
+   "pid": "MK-21",
+   "bb": [
+    -248.15,
+    -12.7,
+    52.58,
+    -237.71,
+    12.7,
+    78.15
+   ]
+  },
+  {
+   "name": "Light port ring and window (MK-21, MON2): Thorlabs FESH1000 short-pass with an SM1RR",
+   "pid": "MON2",
+   "bb": [
+    -253.58,
+    -13.04,
+    53.8,
+    -241.62,
+    13.04,
+    79.91
+   ]
+  },
+  {
+   "name": "Raking light from -x, 15 deg: SM1T2 coupler (MON2)",
+   "pid": "MON2",
+   "bb": [
+    -266.87,
+    -15.88,
+    53.55,
+    -247.87,
+    15.88,
+    84.94
+   ]
+  },
+  {
+   "name": "Raking light from -x, 15 deg: Thorlabs MCWHL7 LED (MON2)",
+   "pid": "MON2",
+   "bb": [
+    -317.74,
+    -15.25,
+    43.69,
+    -254.81,
+    15.25,
+    97.17
+   ]
+  },
+  {
+   "name": "Light port ring and window (MK-21, MON3)",
+   "pid": "MK-21",
+   "bb": [
+    -23.0,
+    -142.74,
+    39.58,
+    23.0,
+    -107.4,
+    93.38
+   ]
+  },
+  {
+   "name": "Light port ring and window (MK-21, MON3): the window, \u00d825.4 x 3 fused silica",
+   "pid": "MK-21",
+   "bb": [
+    -12.7,
+    -130.05,
+    59.0,
+    12.7,
+    -113.88,
+    82.99
+   ]
+  },
+  {
+   "name": "Light port ring and window (MK-21, MON3): Thorlabs FESH1000 short-pass with an SM1RR",
+   "pid": "MON3",
+   "bb": [
+    -13.04,
+    -135.01,
+    61.17,
+    13.04,
+    -117.45,
+    86.06
+   ]
+  },
+  {
+   "name": "Raking light from -y, 30 deg: SM1T2 coupler (MON3)",
+   "pid": "MON3",
+   "bb": [
+    -15.88,
+    -146.91,
+    64.04,
+    15.88,
+    -122.91,
+    92.94
+   ]
+  },
+  {
+   "name": "Raking light from -y, 30 deg: Thorlabs MCWHL7 LED (MON3)",
+   "pid": "MON3",
+   "bb": [
+    -15.25,
+    -191.98,
+    64.06,
+    15.25,
+    -128.53,
+    118.26
+   ]
+  },
+  {
+   "name": "Digitizer: PicoScope 4824A (MON8)",
+   "pid": "MON8",
+   "bb": [
+    440.03,
+    -210.31,
+    -272.6,
+    629.97,
+    -40.1,
+    -233.81
+   ]
+  },
+  {
+   "name": "PicoScope USB 3.0 cable's plugs: L-com CA3A-90UB-1M, up-angle B in the scope, straight A in the tower's front 5 Gbps port (MON8b)",
+   "pid": "MON8b",
+   "bb": [
+    503.73,
+    -72.5,
+    -258.81,
+    601.82,
+    -30.5,
+    -41.62
+   ]
+  },
+  {
+   "name": "PicoScope USB 3.0 cable, \u00d85.5 at R 55 (L-com CA3A-90UB-1M; MON8b)",
+   "pid": "MON8b",
+   "bb": [
+    509.48,
+    -135.25,
+    -216.81,
+    600.32,
+    -38.91,
+    64.73
+   ]
+  },
+  {
+   "name": "Closed-loop box shelf: 1.6 mm 5052, bent, on the PicoScope's corner pads (MON10)",
+   "pid": "MON10",
+   "bb": [
+    441.0,
+    -200.71,
+    -241.1,
+    629.0,
+    -49.29,
+    -232.21
+   ]
+  },
+  {
+   "name": "Closed-loop box: Hammond 1590E (MON10)",
+   "pid": "MON10",
+   "bb": [
+    441.0,
+    -185.0,
+    -232.21,
+    629.0,
+    -65.0,
+    -154.21
+   ]
+  },
+  {
+   "name": "Closed-loop box lid (MON10)",
+   "pid": "MON10",
+   "bb": [
+    441.0,
+    -185.0,
+    -154.21,
+    629.0,
+    -65.0,
+    -150.21
+   ]
+  },
+  {
+   "name": "Red Pitaya STEMlab 125-14 Gen 2 (MON10)",
+   "pid": "MON10",
+   "bb": [
+    449.15,
+    -169.86,
+    -222.51,
+    556.56,
+    -109.85,
+    -205.93
+   ]
+  },
+  {
+   "name": "Front-end board: 0-10 V stage, buffers, ceiling clamp, watchdog, enable relay (MON10)",
+   "pid": "MON10",
+   "bb": [
+    559.56,
+    -175.0,
+    -219.21,
+    617.56,
+    -75.0,
+    -201.61
+   ]
+  },
+  {
+   "name": "Standoffs, M3 x 8 (MON10)",
+   "pid": "MON10",
+   "bb": [
+    463.76,
+    -172.5,
+    -227.21,
+    616.06,
+    -77.5,
+    -219.21
+   ]
+  },
+  {
+   "name": "Closed-loop box panel parts: 3 isolated BNC (Pomona 3846), 2 DA-15 (Norcomp 172), key switch, RJ45, 24 V jack (MON10)",
+   "pid": "MON10",
+   "bb": [
+    457.0,
+    -197.15,
+    -196.21,
+    677.7,
+    -56.3,
+    -165.97
+   ]
+  },
+  {
+   "name": "LED drivers: Thorlabs LEDD1B (2), for MON2 and MON3",
+   "pid": "MON2",
+   "bb": [
+    97.0,
+    -350.0,
+    -272.6,
+    339.3,
+    -290.0,
+    -200.1
+   ]
+  },
+  {
+   "name": "Lid interlock: Omron D4NS-2CF safety switch (S5), top-entry key, on the box's latch-side wall",
+   "pid": "S5",
+   "bb": [
+    116.5,
+    -138.0,
+    38.72,
+    147.5,
+    -107.4,
+    143.72
+   ]
+  },
+  {
+   "name": "Lid interlock key: Omron D4DS-K1 on its L-bracket on the door (S5)",
+   "pid": "S5",
+   "bb": [
+    117.0,
+    -116.4,
+    117.47,
+    147.0,
+    -74.3,
+    168.72
+   ]
+  },
+  {
+   "name": "Gas panel: 1/4 in. 6061 plate on two angles (made): plate",
+   "pid": "G7",
+   "bb": [
+    -760.0,
+    -300.0,
+    -272.6,
+    -380.0,
+    -293.65,
+    187.4
+   ]
+  },
+  {
+   "name": "Gas panel: 1/4 in. 6061 plate on two angles (made): feet",
+   "pid": "G7",
+   "bb": [
+    -740.0,
+    -293.65,
+    -272.6,
+    -400.0,
+    -243.65,
+    -222.6
+   ]
+  },
+  {
+   "name": "Gas panel: argon flowmeter, 40-400 SCFH air, 1/2 NPT back ports (Dwyer RMC-104): back",
+   "pid": "G1b",
+   "bb": [
+    -745.4,
+    -336.51,
+    -232.6,
+    -694.6,
+    -300.0,
+    151.6
+   ]
+  },
+  {
+   "name": "Gas panel: argon flowmeter, 40-400 SCFH air, 1/2 NPT back ports (Dwyer RMC-104): front body",
+   "pid": "G1b",
+   "bb": [
+    -748.58,
+    -363.5,
+    -235.75,
+    -691.42,
+    -336.51,
+    154.75
+   ]
+  },
+  {
+   "name": "Gas panel: argon flowmeter, 40-400 SCFH air, 1/2 NPT back ports (Dwyer RMC-104): float tube",
+   "pid": "G1b",
+   "bb": [
+    -729.0,
+    -352.5,
+    -212.6,
+    -711.0,
+    -351.0,
+    132.4
+   ]
+  },
+  {
+   "name": "Gas panel: argon flowmeter, 40-400 SCFH air, 1/2 NPT back ports (Dwyer RMC-104): float",
+   "pid": "G1b",
+   "bb": [
+    -727.5,
+    -351.5,
+    -82.6,
+    -712.5,
+    -336.5,
+    -70.6
+   ]
+  },
+  {
+   "name": "Gas panel: argon flowmeter, 40-400 SCFH air, 1/2 NPT back ports (Dwyer RMC-104): scale",
+   "pid": "G1b",
+   "bb": [
+    -708.0,
+    -356.0,
+    -202.6,
+    -698.0,
+    -350.0,
+    122.4
+   ]
+  },
+  {
+   "name": "Gas panel: RMC-104 outlet fitting, 3/8 in. tube x 1/2 MNPT (Swagelok SS-600-1-8)",
+   "pid": "G1b",
+   "bb": [
+    -731.12,
+    -313.6,
+    91.81,
+    -708.88,
+    -267.4,
+    116.19
+   ]
+  },
+  {
+   "name": "Gas panel: RMC-104 inlet bushing, 1/2 MNPT x 3/8 FNPT (McMaster 50785K66)",
+   "pid": "G1b",
+   "bb": [
+    -732.83,
+    -313.6,
+    -218.31,
+    -707.17,
+    -293.36,
+    -196.09
+   ]
+  },
+  {
+   "name": "Gas panel: RMC-104 inlet adapter, 3/8 MNPT x 9/16-18 B-size male, CGA 022 (McMaster 79215A713)",
+   "pid": "G1b",
+   "bb": [
+    -730.08,
+    -303.76,
+    -215.93,
+    -709.92,
+    -270.42,
+    -198.47
+   ]
+  },
+  {
+   "name": "Gas panel: union tee 1, 3/8 in. (Swagelok SS-600-3)",
+   "pid": "G7",
+   "bb": [
+    -680.5,
+    -229.28,
+    73.5,
+    -619.5,
+    -210.12,
+    112.73
+   ]
+  },
+  {
+   "name": "Gas panel: union tee 2, 3/8 in. (Swagelok SS-600-3)",
+   "pid": "G7",
+   "bb": [
+    -500.5,
+    -229.28,
+    73.5,
+    -439.5,
+    -210.12,
+    112.73
+   ]
+  },
+  {
+   "name": "Gas panel: union tee 3, 3/8 in. (Swagelok SS-600-3)",
+   "pid": "G7",
+   "bb": [
+    -425.5,
+    -229.28,
+    73.5,
+    -364.5,
+    -210.12,
+    112.73
+   ]
+  },
+  {
+   "name": "Gas panel: 3/8 in. 304 tube, flowmeter to tee 1",
+   "pid": "G7",
+   "bb": [
+    -724.76,
+    -285.2,
+    99.24,
+    -662.7,
+    -214.94,
+    108.76
+   ]
+  },
+  {
+   "name": "Gas panel: argon main valve G-01, 24 VDC NC, DIN plug (McMaster 8077K237): valve body",
+   "pid": "G3b",
+   "bb": [
+    -579.94,
+    -235.96,
+    91.55,
+    -540.06,
+    -203.44,
+    118.07
+   ]
+  },
+  {
+   "name": "Gas panel: argon main valve G-01, 24 VDC NC, DIN plug (McMaster 8077K237): bonnet",
+   "pid": "G3b",
+   "bb": [
+    -575.94,
+    -235.64,
+    118.07,
+    -544.06,
+    -203.76,
+    122.03
+   ]
+  },
+  {
+   "name": "Gas panel: argon main valve G-01, 24 VDC NC, DIN plug (McMaster 8077K237): coil",
+   "pid": "G3b",
+   "bb": [
+    -581.08,
+    -240.66,
+    122.03,
+    -532.06,
+    -198.74,
+    166.49
+   ]
+  },
+  {
+   "name": "Gas panel: argon main valve G-01, 24 VDC NC, DIN plug (McMaster 8077K237): coil nut",
+   "pid": "G3b",
+   "bb": [
+    -567.3,
+    -227.57,
+    166.49,
+    -551.56,
+    -211.83,
+    172.58
+   ]
+  },
+  {
+   "name": "Gas panel: argon main valve G-01, 24 VDC NC, DIN plug (McMaster 8077K237): din gasket",
+   "pid": "G3b",
+   "bb": [
+    -532.06,
+    -233.52,
+    133.49,
+    -530.47,
+    -205.88,
+    161.13
+   ]
+  },
+  {
+   "name": "Gas panel: argon main valve G-01, 24 VDC NC, DIN plug (McMaster 8077K237): din plug",
+   "pid": "G3b",
+   "bb": [
+    -530.47,
+    -233.52,
+    133.49,
+    -500.17,
+    -205.88,
+    185.56
+   ]
+  },
+  {
+   "name": "Gas panel: G-01 fittings, 3/8 in. tube x 1/4 MNPT (Brennan N2404-06-04-SS), in",
+   "pid": "G3b",
+   "bb": [
+    -610.54,
+    -228.43,
+    94.42,
+    -569.74,
+    -210.97,
+    113.58
+   ]
+  },
+  {
+   "name": "Gas panel: G-01 fittings, 3/8 in. tube x 1/4 MNPT (Brennan N2404-06-04-SS), out",
+   "pid": "G3b",
+   "bb": [
+    -550.26,
+    -228.43,
+    94.42,
+    -509.46,
+    -210.97,
+    113.58
+   ]
+  },
+  {
+   "name": "Gas panel: 3/8 in. 304 tube, tee 1 to G-01",
+   "pid": "G7",
+   "bb": [
+    -637.3,
+    -224.46,
+    99.24,
+    -592.74,
+    -214.94,
+    108.76
+   ]
+  },
+  {
+   "name": "Gas panel: 3/8 in. 304 tube, G-01 to tee 2",
+   "pid": "G7",
+   "bb": [
+    -527.26,
+    -224.46,
+    99.24,
+    -482.7,
+    -214.94,
+    108.76
+   ]
+  },
+  {
+   "name": "Gas panel: low-flow needle valve, 1/4 NPT (McMaster 7833K76): body",
+   "pid": "G7",
+   "bb": [
+    -659.53,
+    -229.23,
+    -17.04,
+    -640.47,
+    -210.17,
+    29.0
+   ]
+  },
+  {
+   "name": "Gas panel: low-flow needle valve, 1/4 NPT (McMaster 7833K76): bonnet",
+   "pid": "G7",
+   "bb": [
+    -659.58,
+    -264.2,
+    -2.75,
+    -640.42,
+    -229.1,
+    14.71
+   ]
+  },
+  {
+   "name": "Gas panel: low-flow needle valve, 1/4 NPT (McMaster 7833K76): knob",
+   "pid": "G7",
+   "bb": [
+    -662.7,
+    -273.67,
+    -6.72,
+    -637.3,
+    -264.15,
+    18.68
+   ]
+  },
+  {
+   "name": "Gas panel: needle valve fittings, 3/8 in. tube x 1/4 MNPT (Brennan N2404-06-04-SS), in",
+   "pid": "G7",
+   "bb": [
+    -659.58,
+    -228.43,
+    18.8,
+    -640.42,
+    -210.97,
+    59.6
+   ]
+  },
+  {
+   "name": "Gas panel: needle valve fittings, 3/8 in. tube x 1/4 MNPT (Brennan N2404-06-04-SS), out",
+   "pid": "G7",
+   "bb": [
+    -659.58,
+    -228.43,
+    -47.64,
+    -640.42,
+    -210.97,
+    -6.84
+   ]
+  },
+  {
+   "name": "Gas panel: 3/8 in. 304 tube, tee 1 to the needle valve",
+   "pid": "G7",
+   "bb": [
+    -654.76,
+    -224.46,
+    41.8,
+    -645.24,
+    -214.94,
+    91.3
+   ]
+  },
+  {
+   "name": "Gas panel: argon low-flow valve G-02, 24 VDC NC (ASCO 8262G022): body",
+   "pid": "G7",
+   "bb": [
+    -576.0,
+    -235.7,
+    -90.7,
+    -544.0,
+    -203.7,
+    -60.7
+   ]
+  },
+  {
+   "name": "Gas panel: argon low-flow valve G-02, 24 VDC NC (ASCO 8262G022): bonnet nut",
+   "pid": "G7",
+   "bb": [
+    -572.07,
+    -230.7,
+    -60.7,
+    -547.93,
+    -208.7,
+    -55.1
+   ]
+  },
+  {
+   "name": "Gas panel: argon low-flow valve G-02, 24 VDC NC (ASCO 8262G022): coil housing",
+   "pid": "G7",
+   "bb": [
+    -581.5,
+    -244.0,
+    -55.1,
+    -538.5,
+    -195.4,
+    -14.7
+   ]
+  },
+  {
+   "name": "Gas panel: argon low-flow valve G-02, 24 VDC NC (ASCO 8262G022): conduit hub",
+   "pid": "G7",
+   "bb": [
+    -576.45,
+    -195.4,
+    -51.0,
+    -543.55,
+    -174.9,
+    -21.0
+   ]
+  },
+  {
+   "name": "Gas panel: G-02 fittings, 3/8 in. tube x 1/4 MNPT (Brennan N2404-06-04-SS), in",
+   "pid": "G7",
+   "bb": [
+    -606.6,
+    -228.43,
+    -89.58,
+    -565.8,
+    -210.97,
+    -70.42
+   ]
+  },
+  {
+   "name": "Gas panel: G-02 fittings, 3/8 in. tube x 1/4 MNPT (Brennan N2404-06-04-SS), out",
+   "pid": "G7",
+   "bb": [
+    -554.2,
+    -228.43,
+    -89.58,
+    -513.4,
+    -210.97,
+    -70.42
+   ]
+  },
+  {
+   "name": "Gas panel: 3/8 in. 304 tube, needle valve to G-02",
+   "pid": "G7",
+   "bb": [
+    -654.76,
+    -224.46,
+    -84.76,
+    -588.8,
+    -214.94,
+    -29.84
+   ]
+  },
+  {
+   "name": "Gas panel: 3/8 in. 304 tube, G-02 to tee 2",
+   "pid": "G7",
+   "bb": [
+    -531.2,
+    -224.46,
+    -84.76,
+    -465.24,
+    -214.94,
+    91.3
+   ]
+  },
+  {
+   "name": "Gas panel: 3/8 in. 304 tube, tee 2 to tee 3",
+   "pid": "G7",
+   "bb": [
+    -457.3,
+    -224.46,
+    99.24,
+    -407.7,
+    -214.94,
+    108.76
+   ]
+  },
+  {
+   "name": "Gas panel: vent valve G-03, 24 VDC NC, air in through a breather (ASCO 8262G022): body",
+   "pid": "G7",
+   "bb": [
+    -411.0,
+    -239.0,
+    -42.0,
+    -379.0,
+    -209.0,
+    -10.0
+   ]
+  },
+  {
+   "name": "Gas panel: vent valve G-03, 24 VDC NC, air in through a breather (ASCO 8262G022): bonnet nut",
+   "pid": "G7",
+   "bb": [
+    -406.0,
+    -244.6,
+    -38.07,
+    -384.0,
+    -239.0,
+    -13.93
+   ]
+  },
+  {
+   "name": "Gas panel: vent valve G-03, 24 VDC NC, air in through a breather (ASCO 8262G022): coil housing",
+   "pid": "G7",
+   "bb": [
+    -419.3,
+    -285.0,
+    -47.5,
+    -370.7,
+    -244.6,
+    -4.5
+   ]
+  },
+  {
+   "name": "Gas panel: vent valve G-03, 24 VDC NC, air in through a breather (ASCO 8262G022): conduit hub",
+   "pid": "G7",
+   "bb": [
+    -439.8,
+    -278.7,
+    -42.45,
+    -419.3,
+    -248.7,
+    -9.55
+   ]
+  },
+  {
+   "name": "Gas panel: G-03 fitting, 3/8 in. tube x 1/4 MNPT (Brennan N2404-06-04-SS)",
+   "pid": "G7",
+   "bb": [
+    -404.58,
+    -228.43,
+    -20.2,
+    -385.42,
+    -210.97,
+    20.6
+   ]
+  },
+  {
+   "name": "Gas panel: G-03's inlet breather, 1/4 NPT sintered bronze (Parker EM25)",
+   "pid": "G7",
+   "bb": [
+    -402.84,
+    -227.15,
+    -65.3,
+    -387.16,
+    -212.25,
+    -31.8
+   ]
+  },
+  {
+   "name": "Gas panel: 3/8 in. 304 tube, tee 3 to G-03",
+   "pid": "G7",
+   "bb": [
+    -399.76,
+    -224.46,
+    2.8,
+    -390.24,
+    -214.94,
+    91.3
+   ]
+  },
+  {
+   "name": "Gas panel: valve brackets, 3 mm 6061 angle (made)",
+   "pid": "G7",
+   "bb": [
+    -665.7,
+    -293.65,
+    -93.7,
+    -411.0,
+    -209.0,
+    111.55
+   ]
+  },
+  {
+   "name": "Room O2 monitor G-07, on the gas panel's face (Macurco OX-6): box 4x4",
+   "pid": "G6",
+   "bb": [
+    -530.8,
+    -354.0,
+    43.75,
+    -429.2,
+    -300.0,
+    145.35
+   ]
+  },
+  {
+   "name": "Room O2 monitor G-07, on the gas panel's face (Macurco OX-6): housing",
+   "pid": "G6",
+   "bb": [
+    -530.8,
+    -408.0,
+    37.4,
+    -429.2,
+    -354.0,
+    151.7
+   ]
+  },
+  {
+   "name": "Room O2 monitor G-07, on the gas panel's face (Macurco OX-6): window",
+   "pid": "G6",
+   "bb": [
+    -509.0,
+    -408.6,
+    85.6,
+    -449.8,
+    -407.99,
+    145.1
+   ]
+  },
+  {
+   "name": "Room O2 monitor G-07, on the gas panel's face (Macurco OX-6): display",
+   "pid": "G6",
+   "bb": [
+    -494.55,
+    -409.2,
+    112.9,
+    -467.15,
+    -407.99,
+    126.9
+   ]
+  },
+  {
+   "name": "Room O2 monitor G-07, on the gas panel's face (Macurco OX-6): grille",
+   "pid": "G6",
+   "bb": [
+    -486.0,
+    -408.5,
+    50.9,
+    -473.0,
+    -407.99,
+    68.5
+   ]
+  },
+  {
+   "name": "Argon supply: cylinder stand, 2 cylinders, panel on top, 11 ga. steel (Justrite 35306): uprights",
+   "pid": "G2",
+   "bb": [
+    -1203.47,
+    -475.5,
+    -1183.96,
+    -1165.47,
+    229.5,
+    636.0
+   ]
+  },
+  {
+   "name": "Argon supply: cylinder stand, 2 cylinders, panel on top, 11 ga. steel (Justrite 35306): panel",
+   "pid": "G2",
+   "bb": [
+    -1165.47,
+    -475.5,
+    290.0,
+    -1162.43,
+    229.5,
+    642.0
+   ]
+  },
+  {
+   "name": "Argon supply: cylinder stand, 2 cylinders, panel on top, 11 ga. steel (Justrite 35306): bracket",
+   "pid": "G2",
+   "bb": [
+    -1165.47,
+    -437.5,
+    -527.0,
+    -1140.47,
+    191.5,
+    -412.0
+   ]
+  },
+  {
+   "name": "Argon supply: cylinder stand, 2 cylinders, panel on top, 11 ga. steel (Justrite 35306): bumper",
+   "pid": "G2",
+   "bb": [
+    -1140.47,
+    -437.5,
+    -517.0,
+    -1137.47,
+    191.5,
+    -422.0
+   ]
+  },
+  {
+   "name": "Argon supply: cylinder stand, 2 cylinders, panel on top, 11 ga. steel (Justrite 35306): channel",
+   "pid": "G2",
+   "bb": [
+    -1203.47,
+    -437.5,
+    -947.0,
+    -1165.47,
+    191.5,
+    -907.0
+   ]
+  },
+  {
+   "name": "Argon supply: cylinder stand, 2 cylinders, panel on top, 11 ga. steel (Justrite 35306): base",
+   "pid": "G2",
+   "bb": [
+    -1203.47,
+    -475.5,
+    -1187.0,
+    -936.47,
+    229.5,
+    -1037.0
+   ]
+  },
+  {
+   "name": "Argon supply: cylinder stand, 2 cylinders, panel on top, 11 ga. steel (Justrite 35306): straps",
+   "pid": "G2",
+   "bb": [
+    -1137.47,
+    -369.48,
+    -489.0,
+    -900.52,
+    123.48,
+    -450.9
+   ]
+  },
+  {
+   "name": "Argon stand: 3/8 in. Simpson Titen HD THD37400H anchors (4), 3/16 in. chains, one a cylinder (B6): anchors",
+   "pid": "B6",
+   "bb": [
+    -1193.97,
+    -460.0,
+    -1269.5,
+    -951.97,
+    214.0,
+    -1176.96
+   ]
+  },
+  {
+   "name": "Argon stand: 3/8 in. Simpson Titen HD THD37400H anchors (4), 3/16 in. chains, one a cylinder (B6): chains",
+   "pid": "B6",
+   "bb": [
+    -1165.47,
+    -374.48,
+    -935.0,
+    -895.52,
+    128.48,
+    -929.0
+   ]
+  },
+  {
+   "name": "Argon supply: size 300 cylinder 1, UHP argon, CGA 580 valve (Sherwood GSV58061 class): cylinder",
+   "pid": "G2",
+   "bb": [
+    -1137.47,
+    -367.48,
+    -1183.96,
+    -902.52,
+    -132.53,
+    213.04
+   ]
+  },
+  {
+   "name": "Argon supply: size 300 cylinder 1, UHP argon, CGA 580 valve (Sherwood GSV58061 class): valve",
+   "pid": "G2",
+   "bb": [
+    -1054.3,
+    -265.25,
+    199.14,
+    -986.2,
+    -234.75,
+    290.64
+   ]
+  },
+  {
+   "name": "Argon supply: size 300 cylinder 1, UHP argon, CGA 580 valve (Sherwood GSV58061 class): handwheel",
+   "pid": "G2",
+   "bb": [
+    -1048.5,
+    -275.69,
+    290.64,
+    -991.5,
+    -224.31,
+    303.24
+   ]
+  },
+  {
+   "name": "Argon supply: size 300 cylinder 1, UHP argon, CGA 580 valve (Sherwood GSV58061 class): label band",
+   "pid": "G2",
+   "bb": [
+    -1138.08,
+    -368.07,
+    -283.96,
+    -901.92,
+    -131.93,
+    -83.96
+   ]
+  },
+  {
+   "name": "Argon supply: size 300 cylinder 2, UHP argon, CGA 580 valve (Sherwood GSV58061 class): cylinder",
+   "pid": "G2b",
+   "bb": [
+    -1137.47,
+    -113.47,
+    -1183.96,
+    -902.52,
+    121.47,
+    213.04
+   ]
+  },
+  {
+   "name": "Argon supply: size 300 cylinder 2, UHP argon, CGA 580 valve (Sherwood GSV58061 class): valve",
+   "pid": "G2b",
+   "bb": [
+    -1054.3,
+    -11.25,
+    199.14,
+    -986.2,
+    19.25,
+    290.64
+   ]
+  },
+  {
+   "name": "Argon supply: size 300 cylinder 2, UHP argon, CGA 580 valve (Sherwood GSV58061 class): handwheel",
+   "pid": "G2b",
+   "bb": [
+    -1048.5,
+    -21.69,
+    290.64,
+    -991.5,
+    29.69,
+    303.24
+   ]
+  },
+  {
+   "name": "Argon supply: size 300 cylinder 2, UHP argon, CGA 580 valve (Sherwood GSV58061 class): label band",
+   "pid": "G2b",
+   "bb": [
+    -1138.08,
+    -114.07,
+    -283.96,
+    -901.92,
+    122.07,
+    -83.96
+   ]
+  },
+  {
+   "name": "Argon supply: Harris two-cylinder header, left, 1/2 in. brass (9103310), on the stand's panel (9103308): header",
+   "pid": "G2b",
+   "bb": [
+    -1125.94,
+    -296.0,
+    591.77,
+    -1098.93,
+    56.0,
+    621.39
+   ]
+  },
+  {
+   "name": "Argon supply: Harris two-cylinder header, left, 1/2 in. brass (9103310), on the stand's panel (9103308): outlet union",
+   "pid": "G2b",
+   "bb": [
+    -1139.86,
+    -330.0,
+    581.58,
+    -1085.01,
+    -296.0,
+    631.58
+   ]
+  },
+  {
+   "name": "Argon supply: Harris two-cylinder header, left, 1/2 in. brass (9103310), on the stand's panel (9103308): valves",
+   "pid": "G2b",
+   "bb": [
+    -1133.43,
+    -271.0,
+    566.58,
+    -1006.43,
+    25.0,
+    623.58
+   ]
+  },
+  {
+   "name": "Argon supply: Harris two-cylinder header, left, 1/2 in. brass (9103310), on the stand's panel (9103308): handwheels",
+   "pid": "G2b",
+   "bb": [
+    -1006.43,
+    -281.5,
+    575.08,
+    -988.43,
+    35.5,
+    638.08
+   ]
+  },
+  {
+   "name": "Argon supply: Harris two-cylinder header, left, 1/2 in. brass (9103310), on the stand's panel (9103308): wall bracket",
+   "pid": "G2b",
+   "bb": [
+    -1162.43,
+    -142.0,
+    536.58,
+    -1086.43,
+    -104.0,
+    638.58
+   ]
+  },
+  {
+   "name": "Argon supply: Harris two-cylinder header, left, 1/2 in. brass (9103310), on the stand's panel (9103308): u bolt",
+   "pid": "G2b",
+   "bb": [
+    -1134.43,
+    -140.4,
+    577.11,
+    -1090.43,
+    -105.6,
+    609.75
+   ]
+  },
+  {
+   "name": "Argon supply: pigtail 1 ends, CGA 580, check valve at the cylinder (Harris 9103361): a",
+   "pid": "G2b",
+   "bb": [
+    -1004.2,
+    -265.69,
+    232.34,
+    -906.2,
+    -234.31,
+    260.94
+   ]
+  },
+  {
+   "name": "Argon supply: pigtail 1 ends, CGA 580, check valve at the cylinder (Harris 9103361): b",
+   "pid": "G2b",
+   "bb": [
+    -1060.73,
+    -265.69,
+    526.58,
+    -1032.13,
+    -234.31,
+    584.58
+   ]
+  },
+  {
+   "name": "Argon supply: pigtail 1, 24 in. stainless-braided PTFE (Harris 9103361)",
+   "pid": "G2b",
+   "bb": [
+    -1052.44,
+    -256.0,
+    240.64,
+    -820.2,
+    -214.0,
+    526.58
+   ]
+  },
+  {
+   "name": "Argon supply: pigtail 2 ends, CGA 580, check valve at the cylinder (Harris 9103361): a",
+   "pid": "G2b",
+   "bb": [
+    -1004.2,
+    -11.69,
+    232.34,
+    -906.2,
+    19.69,
+    260.94
+   ]
+  },
+  {
+   "name": "Argon supply: pigtail 2 ends, CGA 580, check valve at the cylinder (Harris 9103361): b",
+   "pid": "G2b",
+   "bb": [
+    -1060.73,
+    -11.69,
+    526.58,
+    -1032.13,
+    19.69,
+    584.58
+   ]
+  },
+  {
+   "name": "Argon supply: pigtail 2, 24 in. stainless-braided PTFE (Harris 9103361)",
+   "pid": "G2b",
+   "bb": [
+    -1052.44,
+    -2.0,
+    240.64,
+    -820.2,
+    40.0,
+    526.58
+   ]
+  },
+  {
+   "name": "Argon supply: header outlet adapter, 1.00-11.5 NPS to CGA 580 (Harris 9005708 + 1/2 NPT coupling + 9005700, one envelope)",
+   "pid": "G2b",
+   "bb": [
+    -1135.09,
+    -385.0,
+    585.93,
+    -1089.78,
+    -330.0,
+    627.23
+   ]
+  },
+  {
+   "name": "Argon supply: regulator, 0-145 psig, CGA 580 (Harris 25GX-145-580): body",
+   "pid": "G1b",
+   "bb": [
+    -1137.43,
+    -515.0,
+    571.58,
+    -1042.43,
+    -445.0,
+    641.58
+   ]
+  },
+  {
+   "name": "Argon supply: regulator, 0-145 psig, CGA 580 (Harris 25GX-145-580): knob",
+   "pid": "G1b",
+   "bb": [
+    -1042.43,
+    -509.0,
+    580.53,
+    -1012.43,
+    -451.0,
+    632.63
+   ]
+  },
+  {
+   "name": "Argon supply: regulator, 0-145 psig, CGA 580 (Harris 25GX-145-580): gauges",
+   "pid": "G1b",
+   "bb": [
+    -1122.44,
+    -544.75,
+    624.35,
+    -1094.43,
+    -415.25,
+    710.33
+   ]
+  },
+  {
+   "name": "Argon supply: regulator, 0-145 psig, CGA 580 (Harris 25GX-145-580): inlet",
+   "pid": "G1b",
+   "bb": [
+    -1128.12,
+    -452.0,
+    592.28,
+    -1096.75,
+    -385.0,
+    620.88
+   ]
+  },
+  {
+   "name": "Argon supply: regulator, 0-145 psig, CGA 580 (Harris 25GX-145-580): outlet",
+   "pid": "G1b",
+   "bb": [
+    -1121.43,
+    -528.02,
+    583.28,
+    -1103.43,
+    -495.72,
+    608.2
+   ]
+  },
+  {
+   "name": "Argon supply: hose ends, 9/16-18 female nuts (McMaster 7915A3): a",
+   "pid": "G1b",
+   "bb": [
+    -1122.33,
+    -559.04,
+    571.47,
+    -1102.54,
+    -517.2,
+    600.02
+   ]
+  },
+  {
+   "name": "Argon supply: hose ends, 9/16-18 female nuts (McMaster 7915A3): b",
+   "pid": "G1b",
+   "bb": [
+    -729.9,
+    -276.22,
+    -216.24,
+    -710.1,
+    -237.64,
+    -198.16
+   ]
+  },
+  {
+   "name": "Argon supply: hose to the gas panel, 1/4 in. ID, 9/16-18 female ends, 12-1/2 ft (McMaster 7915A3)",
+   "pid": "G1b",
+   "bb": [
+    -1119.58,
+    -616.8,
+    -1187.0,
+    -712.86,
+    -174.9,
+    585.49
+   ]
+  },
+  {
+   "name": "Argon feed bulkhead union, 3/8 in., left wall (Brennan N2700-LN-06-06-SS)",
+   "pid": "G3b",
+   "bb": [
+    -267.09,
+    -97.3,
+    -2.42,
+    -203.09,
+    -78.3,
+    18.42
+   ]
+  },
+  {
+   "name": "Exhaust bulkhead union 1, 1/2 in., right wall (Brennan N2700-LN-08-08-SS)",
+   "pid": "G3b",
+   "bb": [
+    144.29,
+    42.25,
+    -4.66,
+    215.19,
+    66.25,
+    21.66
+   ]
+  },
+  {
+   "name": "Exhaust bulkhead union 2, 1/2 in., back wall (Brennan N2700-LN-08-08-SS)",
+   "pid": "G3b",
+   "bb": [
+    -182.0,
+    166.49,
+    -4.66,
+    -158.0,
+    237.39,
+    21.66
+   ]
+  },
+  {
+   "name": "Argon feed line, 3/8 in. x 0.035 304, gas panel to the box's left wall",
+   "pid": "G3b",
+   "bb": [
+    -382.3,
+    -224.46,
+    3.24,
+    -249.29,
+    -83.04,
+    108.76
+   ]
+  },
+  {
+   "name": "Exhaust tee, 3/4 in. union tee (Brennan N2603-12-12-12-SS)",
+   "pid": "G3b",
+   "bb": [
+    259.32,
+    231.0,
+    -32.5,
+    290.68,
+    313.0,
+    22.79
+   ]
+  },
+  {
+   "name": "Exhaust tee reducer, 1/2 in. nut x 3/4 in. stub, line 1 (Brennan N2406-08-12-SS)",
+   "pid": "G3b",
+   "bb": [
+    263.88,
+    202.8,
+    -3.69,
+    286.12,
+    256.6,
+    20.69
+   ]
+  },
+  {
+   "name": "Exhaust line 1 outside: 1/2 in. x 0.035 304, bulkhead 1 to the tee",
+   "pid": "G3b",
+   "bb": [
+    192.39,
+    47.9,
+    2.15,
+    281.35,
+    225.6,
+    14.85
+   ]
+  },
+  {
+   "name": "Exhaust tee reducer, 1/2 in. nut x 3/4 in. stub, line 2 (Brennan N2406-08-12-SS)",
+   "pid": "G3b",
+   "bb": [
+    263.88,
+    287.4,
+    -3.69,
+    286.12,
+    341.2,
+    20.69
+   ]
+  },
+  {
+   "name": "Exhaust line 2 outside: 1/2 in. x 0.035 304, bulkhead 2 round the back to the tee",
+   "pid": "G3b",
+   "bb": [
+    -176.35,
+    214.59,
+    2.15,
+    281.35,
+    391.35,
+    14.85
+   ]
+  },
+  {
+   "name": "Exhaust male connector, 3/4 in. tube x 3/4 MNPT (Brennan N2404-12-12-SS)",
+   "pid": "G3b",
+   "bb": [
+    259.32,
+    257.71,
+    -90.2,
+    290.68,
+    286.29,
+    -38.5
+   ]
+  },
+  {
+   "name": "Exhaust tee's 3/4 in. x 0.065 304 stub to the male connector",
+   "pid": "G3b",
+   "bb": [
+    265.48,
+    262.48,
+    -64.1,
+    284.52,
+    281.52,
+    -6.9
+   ]
+  },
+  {
+   "name": "Exhaust check valve, 3/4 FNPT, vertical, flow down (Control Devices CB75)",
+   "pid": "G3b",
+   "bb": [
+    236.5,
+    233.9,
+    -149.3,
+    300.0,
+    297.4,
+    -76.3
+   ]
+  },
+  {
+   "name": "Exhaust hex reducing nipple, 3/4 x 1/2 MNPT, brass (Parker 216P-12-8)",
+   "pid": "G4",
+   "bb": [
+    260.2,
+    258.5,
+    -181.12,
+    289.8,
+    285.5,
+    -135.4
+   ]
+  },
+  {
+   "name": "Exhaust HEPA housing and element, lying, outlet toward -x (McMaster 5169K72 + 9179K14): housing",
+   "pid": "G4",
+   "bb": [
+    226.2,
+    228.06,
+    -268.86,
+    302.8,
+    315.94,
+    -167.52
+   ]
+  },
+  {
+   "name": "Exhaust HEPA housing and element, lying, outlet toward -x (McMaster 5169K72 + 9179K14): lid",
+   "pid": "G4",
+   "bb": [
+    302.7,
+    224.5,
+    -272.42,
+    319.16,
+    319.5,
+    -177.42
+   ]
+  },
+  {
+   "name": "Exhaust HEPA housing and element, lying, outlet toward -x (McMaster 5169K72 + 9179K14): bail clips",
+   "pid": "G4",
+   "bb": [
+    237.4,
+    211.5,
+    -238.72,
+    321.0,
+    332.5,
+    -211.12
+   ]
+  },
+  {
+   "name": "Exhaust HEPA housing and element, lying, outlet toward -x (McMaster 5169K72 + 9179K14): hepa element",
+   "pid": "G4",
+   "bb": [
+    242.2,
+    240.25,
+    -256.67,
+    310.46,
+    303.75,
+    -193.17
+   ]
+  },
+  {
+   "name": "Exhaust HEPA cradle (made: 6061, a V on the bench)",
+   "pid": "G4",
+   "bb": [
+    248.2,
+    218.05,
+    -272.6,
+    298.2,
+    325.95,
+    -243.3
+   ]
+  },
+  {
+   "name": "Exhaust percent O2 transmitter G-06, facing the HEPA's discharge (Macurco OX-6): box 4x4",
+   "pid": "G6",
+   "bb": [
+    77.2,
+    221.2,
+    -256.25,
+    131.2,
+    322.8,
+    -154.65
+   ]
+  },
+  {
+   "name": "Exhaust percent O2 transmitter G-06, facing the HEPA's discharge (Macurco OX-6): housing",
+   "pid": "G6",
+   "bb": [
+    131.2,
+    221.2,
+    -262.6,
+    185.2,
+    322.8,
+    -148.3
+   ]
+  },
+  {
+   "name": "Exhaust percent O2 transmitter G-06, facing the HEPA's discharge (Macurco OX-6): window",
+   "pid": "G6",
+   "bb": [
+    185.19,
+    243.0,
+    -214.4,
+    185.8,
+    302.2,
+    -154.9
+   ]
+  },
+  {
+   "name": "Exhaust percent O2 transmitter G-06, facing the HEPA's discharge (Macurco OX-6): display",
+   "pid": "G6",
+   "bb": [
+    185.19,
+    257.45,
+    -187.1,
+    186.4,
+    284.85,
+    -173.1
+   ]
+  },
+  {
+   "name": "Exhaust percent O2 transmitter G-06, facing the HEPA's discharge (Macurco OX-6): grille",
+   "pid": "G6",
+   "bb": [
+    185.19,
+    266.0,
+    -249.1,
+    185.7,
+    279.0,
+    -231.5
+   ]
+  },
+  {
+   "name": "OX-6 stand (made: 6061 angle on the bench)",
+   "pid": "G6",
+   "bb": [
+    71.2,
+    217.0,
+    -272.6,
+    185.2,
+    327.0,
+    -142.6
+   ]
+  },
+  {
+   "name": "Trace O2 analyzer, Alpha Omega Series 3000 bench-top (G5): enclosure",
+   "pid": "G5",
+   "bb": [
+    -139.8,
+    265.0,
+    -272.6,
+    19.8,
+    356.4,
+    -33.8
+   ]
+  },
+  {
+   "name": "Trace O2 analyzer, Alpha Omega Series 3000 bench-top (G5): lid hinges",
+   "pid": "G5",
+   "bb": [
+    -143.8,
+    261.0,
+    -247.6,
+    -135.8,
+    269.0,
+    -58.8
+   ]
+  },
+  {
+   "name": "Trace O2 analyzer, Alpha Omega Series 3000 bench-top (G5): handle",
+   "pid": "G5",
+   "bb": [
+    -120.0,
+    300.0,
+    -33.8,
+    0.0,
+    320.0,
+    4.3
+   ]
+  },
+  {
+   "name": "Trace O2 analyzer, Alpha Omega Series 3000 bench-top (G5): display",
+   "pid": "G5",
+   "bb": [
+    -100.65,
+    263.5,
+    -177.85,
+    -19.35,
+    265.01,
+    -74.55
+   ]
+  },
+  {
+   "name": "Trace O2 analyzer, Alpha Omega Series 3000 bench-top (G5): overlay",
+   "pid": "G5",
+   "bb": [
+    -118.0,
+    264.4,
+    -249.2,
+    -2.0,
+    265.01,
+    -60.2
+   ]
+  },
+  {
+   "name": "Trace O2 analyzer, Alpha Omega Series 3000 bench-top (G5): sensor housing",
+   "pid": "G5",
+   "bb": [
+    -49.95,
+    356.4,
+    -253.6,
+    16.05,
+    402.4,
+    -187.6
+   ]
+  },
+  {
+   "name": "Trace O2 analyzer, Alpha Omega Series 3000 bench-top (G5): valves fittings",
+   "pid": "G5",
+   "bb": [
+    -134.55,
+    378.56,
+    -227.75,
+    29.05,
+    420.4,
+    -213.45
+   ]
+  },
+  {
+   "name": "Trace O2 analyzer, Alpha Omega Series 3000 bench-top (G5): cord grips",
+   "pid": "G5",
+   "bb": [
+    -124.55,
+    356.4,
+    -251.8,
+    -106.55,
+    400.4,
+    -164.8
+   ]
+  },
+  {
+   "name": "Trace sample: tap fitting, 1/4 in. tube x 1/8 MNPT (Swagelok SS-400-1-2)",
+   "pid": "G7",
+   "bb": [
+    210.4,
+    264.85,
+    -120.64,
+    243.2,
+    279.15,
+    -104.96
+   ]
+  },
+  {
+   "name": "Trace-cell isolation valve G-04, 24 VDC NC (ASCO 8262G022): body",
+   "pid": "G7",
+   "bb": [
+    -221.55,
+    370.4,
+    -231.3,
+    -189.55,
+    402.4,
+    -201.3
+   ]
+  },
+  {
+   "name": "Trace-cell isolation valve G-04, 24 VDC NC (ASCO 8262G022): bonnet nut",
+   "pid": "G7",
+   "bb": [
+    -217.62,
+    375.4,
+    -201.3,
+    -193.48,
+    397.4,
+    -195.7
+   ]
+  },
+  {
+   "name": "Trace-cell isolation valve G-04, 24 VDC NC (ASCO 8262G022): coil housing",
+   "pid": "G7",
+   "bb": [
+    -227.05,
+    362.1,
+    -195.7,
+    -184.05,
+    410.7,
+    -155.3
+   ]
+  },
+  {
+   "name": "Trace-cell isolation valve G-04, 24 VDC NC (ASCO 8262G022): conduit hub",
+   "pid": "G7",
+   "bb": [
+    -222.0,
+    410.7,
+    -191.6,
+    -189.1,
+    431.2,
+    -161.6
+   ]
+  },
+  {
+   "name": "Trace sample: G-04's fittings, 1/4 in. tube x 1/4 MNPT (Brennan N2404-04-04-SS), out",
+   "pid": "G7",
+   "bb": [
+    -199.75,
+    379.25,
+    -228.44,
+    -161.85,
+    393.55,
+    -212.76
+   ]
+  },
+  {
+   "name": "Trace sample: G-04's fittings, 1/4 in. tube x 1/4 MNPT (Brennan N2404-04-04-SS), in",
+   "pid": "G7",
+   "bb": [
+    -249.25,
+    379.25,
+    -228.44,
+    -211.35,
+    393.55,
+    -212.76
+   ]
+  },
+  {
+   "name": "Trace sample: 1/4 in. 316 tube, G-04 to the analyzer's inlet",
+   "pid": "G7",
+   "bb": [
+    -177.25,
+    383.22,
+    -223.78,
+    -119.15,
+    389.57,
+    -217.43
+   ]
+  },
+  {
+   "name": "Trace-cell valve stand (made: 3 mm 6061 angle)",
+   "pid": "G7",
+   "bb": [
+    -225.55,
+    366.4,
+    -272.6,
+    -185.55,
+    406.4,
+    -231.3
+   ]
+  },
+  {
+   "name": "Trace sample line, 1/4 in. PTFE tube, CB75 tap to G-04",
+   "pid": "G7",
+   "bb": [
+    -303.23,
+    268.82,
+    -223.78,
+    225.8,
+    389.58,
+    -16.82
+   ]
+  },
+  {
+   "name": "Well-block heaters: leads (KT-CP0013, 215 mm: \u00d83.08 sleeve over the first 41 mm, \u00d81.86 braid), to their splices",
+   "pid": "H1",
+   "bb": [
+    -107.13,
+    -66.9,
+    -23.09,
+    97.14,
+    144.7,
+    -3.38
+   ]
+  },
+  {
+   "name": "Well-block heater and TC leads: block TC KMTXL-062U-6, sheath (bent), transition, spring, TT-K-24 lead to the back-wall gland",
+   "pid": "MON6",
+   "bb": [
+    -105.17,
+    7.72,
+    -16.57,
+    -73.98,
+    195.0,
+    -5.33
+   ]
+  },
+  {
+   "name": "Well-block heater and TC leads: AS21919WCH05 loop clamp on an M4 x 35 standoff from the deck",
+   "pid": "H3",
+   "bb": [
+    -117.78,
+    -34.83,
+    -52.7,
+    -95.22,
+    -25.3,
+    -6.14
+   ]
+  },
+  {
+   "name": "Plate heaters: leads (KT-CP0013: 2 each, \u00d83.08 sleeve over the first 41 mm, \u00d81.86 braid), along the grooves and down the rod to the potted plug",
+   "pid": "H1",
+   "bb": [
+    -38.32,
+    -6.78,
+    -92.54,
+    38.32,
+    24.5,
+    -28.8
+   ]
+  },
+  {
+   "name": "Plate thermocouple's lead, TT-K-24 duplex, down the rod to the potted plug (MON6)",
+   "pid": "MON6",
+   "bb": [
+    -1.18,
+    3.47,
+    -91.61,
+    1.18,
+    22.13,
+    -29.18
+   ]
+  },
+  {
+   "name": "Gland O-rings: 2 x AS568-112 rod seals, AS568-031 face seal (squeezed) (MK-07)",
+   "pid": "MK-07",
+   "bb": [
+    -24.24,
+    -24.24,
+    -74.3,
+    24.24,
+    24.24,
+    -64.61
+   ]
+  },
+  {
+   "name": "Zaber X-LSM150B-E03 knob, M8 receptacles, terminal block, LED",
+   "pid": "M1d",
+   "bb": [
+    -172.95,
+    134.86,
+    -47.63,
+    -106.25,
+    168.31,
+    -31.95
+   ]
+  },
+  {
+   "name": "Recoater M8 cordset plug, right-angle female (Murrelektronik 7000-08101)",
+   "pid": "M1e",
+   "bb": [
+    -132.8,
+    159.81,
+    -45.53,
+    -122.8,
+    179.81,
+    -20.53
+   ]
+  },
+  {
+   "name": "Hopper rivets, 4 x 3/32 in. blind (MK-28)",
+   "pid": "MK-28",
+   "bb": [
+    85.02,
+    -21.59,
+    35.6,
+    89.82,
+    38.59,
+    87.4
+   ]
+  },
+  {
+   "name": "Cord-clamp screws, 2 x M2 x 3 button head (MK-28)",
+   "pid": "MK-28",
+   "bb": [
+    59.29,
+    -13.25,
+    34.25,
+    63.59,
+    30.25,
+    37.75
+   ]
+  },
+  {
+   "name": "Arm screws: 2 x M3 x 6 button (hopper), M3 x 10 (bracket) (MK-28)",
+   "pid": "MK-28",
+   "bb": [
+    69.65,
+    35.35,
+    81.6,
+    83.35,
+    90.75,
+    94.6
+   ]
+  },
+  {
+   "name": "Bracket screws to the carriage, 4 x M3 x 6 (MK-28)",
+   "pid": "MK-28",
+   "bb": [
+    58.75,
+    108.25,
+    -35.1,
+    94.25,
+    123.75,
+    -26.1
+   ]
+  },
+  {
+   "name": "Vibration motor saddle, 4 mm, and 2 x 304 cable ties (M3)",
+   "pid": "M3",
+   "bb": [
+    66.0,
+    46.79,
+    86.7,
+    91.0,
+    71.79,
+    114.7
+   ]
+  },
+  {
+   "name": "Vibration motor weight, swept disc \u00d818 x 7.2 (clearance)",
+   "pid": "M3",
+   "bb": [
+    67.5,
+    39.09,
+    97.7,
+    85.5,
+    46.29,
+    115.7
+   ]
+  },
+  {
+   "name": "Vibration motor cable, Kabeltronik PURtronic Highflex 2 x 0.14 mm2, rolling loop (M3)",
+   "pid": "M3",
+   "bb": [
+    -124.5,
+    75.79,
+    -22.6,
+    133.98,
+    219.41,
+    108.2
+   ]
+  },
+  {
+   "name": "Zaber X-VSR20A knob, M8 receptacles, terminal block, LED",
+   "pid": "M2",
+   "bb": [
+    -56.0,
+    35.55,
+    -206.91,
+    11.7,
+    69.0,
+    -190.61
+   ]
+  },
+  {
+   "name": "X-VSR20A power plug and 48 V cable (PS14S-48V37)",
+   "pid": "M2",
+   "bb": [
+    -39.3,
+    60.3,
+    -272.6,
+    10.78,
+    239.5,
+    -194.36
+   ]
+  },
+  {
+   "name": "X-VSR20A chain plug: field-wireable M8 male (Murrelektronik 7000-08611) on the recoater cordset",
+   "pid": "M1e",
+   "bb": [
+    -30.8,
+    60.5,
+    -206.56,
+    -18.3,
+    105.5,
+    -193.06
+   ]
+  },
+  {
+   "name": "Recoater M8 cordset outside the box, to the X-VSR20A",
+   "pid": "M1e",
+   "bb": [
+    -130.05,
+    105.5,
+    -202.06,
+    -22.3,
+    251.66,
+    42.25
+   ]
+  },
+  {
+   "name": "Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel [body, feet, door]",
+   "pid": "C6",
+   "bb": [
+    431.54,
+    -180.0,
+    108.25,
+    667.33,
+    429.6,
+    781.35
+   ]
+  },
+  {
+   "name": "Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel [panel]",
+   "pid": "C6",
+   "bb": [
+    445.26,
+    -141.11,
+    178.89,
+    467.48,
+    390.71,
+    710.71
+   ]
+  },
+  {
+   "name": "Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel [studs, hinges, clamps]",
+   "pid": "C6",
+   "bb": [
+    431.54,
+    -174.0,
+    150.55,
+    668.8,
+    427.9,
+    739.05
+   ]
+  },
+  {
+   "name": "Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel [gasket, latches]",
+   "pid": "C6",
+   "bb": [
+    644.5,
+    -153.27,
+    167.17,
+    665.42,
+    427.6,
+    722.43
+   ]
+  },
+  {
+   "name": "SOLO SL4848-VR-D, zone 1 (plate) (door) [bezel]",
+   "pid": "H2",
+   "bb": [
+    667.33,
+    95.61,
+    519.62,
+    680.01,
+    144.38,
+    568.38
+   ]
+  },
+  {
+   "name": "SOLO SL4848-VR-D, zone 1 (plate) (door) [display]",
+   "pid": "H2",
+   "bb": [
+    678.61,
+    100.0,
+    544.0,
+    679.11,
+    140.0,
+    564.0
+   ]
+  },
+  {
+   "name": "SOLO SL4848-VR-D, zone 1 (plate) (door) [case]",
+   "pid": "H2",
+   "bb": [
+    589.6,
+    97.65,
+    519.65,
+    667.33,
+    142.35,
+    568.35
+   ]
+  },
+  {
+   "name": "SOLO SL4848-VR-D, zone 1 (plate) (door) [terminals]",
+   "pid": "H2",
+   "bb": [
+    593.6,
+    103.76,
+    522.94,
+    594.6,
+    136.24,
+    564.37
+   ]
+  },
+  {
+   "name": "SOLO SL4848-VR-D, zone 2 (block) (door) [bezel]",
+   "pid": "H5",
+   "bb": [
+    667.33,
+    160.62,
+    519.62,
+    680.01,
+    209.39,
+    568.38
+   ]
+  },
+  {
+   "name": "SOLO SL4848-VR-D, zone 2 (block) (door) [display]",
+   "pid": "H5",
+   "bb": [
+    678.61,
+    165.0,
+    544.0,
+    679.11,
+    205.0,
+    564.0
+   ]
+  },
+  {
+   "name": "SOLO SL4848-VR-D, zone 2 (block) (door) [case]",
+   "pid": "H5",
+   "bb": [
+    589.6,
+    162.65,
+    519.65,
+    667.33,
+    207.35,
+    568.35
+   ]
+  },
+  {
+   "name": "SOLO SL4848-VR-D, zone 2 (block) (door) [terminals]",
+   "pid": "H5",
+   "bb": [
+    593.6,
+    168.76,
+    522.94,
+    594.6,
+    201.24,
+    564.37
+   ]
+  },
+  {
+   "name": "CN708 limit controller (K2, latching) (door) [bezel]",
+   "pid": "H2",
+   "bb": [
+    667.33,
+    222.5,
+    527.0,
+    676.33,
+    297.5,
+    561.0
+   ]
+  },
+  {
+   "name": "CN708 limit controller (K2, latching) (door) [display]",
+   "pid": "H2",
+   "bb": [
+    674.93,
+    226.5,
+    541.0,
+    675.43,
+    293.5,
+    557.0
+   ]
+  },
+  {
+   "name": "CN708 limit controller (K2, latching) (door) [case]",
+   "pid": "H2",
+   "bb": [
+    598.33,
+    225.0,
+    528.0,
+    667.33,
+    295.0,
+    560.0
+   ]
+  },
+  {
+   "name": "CN708 limit controller (K2, latching) (door) [terminals]",
+   "pid": "H2",
+   "bb": [
+    602.33,
+    243.76,
+    534.76,
+    603.33,
+    276.24,
+    553.24
+   ]
+  },
+  {
+   "name": "Wiring duct, top",
+   "pid": "C6",
+   "bb": [
+    467.48,
+    -109.11,
+    673.71,
+    521.28,
+    350.71,
+    707.71
+   ]
+  },
+  {
+   "name": "Wiring duct, between rails A and B",
+   "pid": "C6",
+   "bb": [
+    467.48,
+    -141.11,
+    508.0,
+    521.28,
+    350.71,
+    542.0
+   ]
+  },
+  {
+   "name": "Wiring duct, between rails B and C",
+   "pid": "C6",
+   "bb": [
+    467.48,
+    -141.11,
+    349.0,
+    521.28,
+    350.71,
+    383.0
+   ]
+  },
+  {
+   "name": "Wiring duct, vertical (field cables)",
+   "pid": "C6",
+   "bb": [
+    467.48,
+    353.71,
+    210.89,
+    521.28,
+    387.71,
+    678.71
+   ]
+  },
+  {
+   "name": "DIN rail A",
+   "pid": "C6",
+   "bb": [
+    467.48,
+    -135.11,
+    588.5,
+    482.48,
+    344.71,
+    623.5
+   ]
+  },
+  {
+   "name": "DIN rail A screws (#408): M6 x 12 pan heads and DIN 125 washers, every 100 mm",
+   "pid": "C6",
+   "bb": [
+    468.98,
+    -128.61,
+    600.0,
+    474.18,
+    283.39,
+    612.0
+   ]
+  },
+  {
+   "name": "DIN rail B",
+   "pid": "C6",
+   "bb": [
+    467.48,
+    -135.11,
+    427.5,
+    474.98,
+    344.71,
+    462.5
+   ]
+  },
+  {
+   "name": "DIN rail B screws (#408): M6 x 12 pan heads and DIN 125 washers, every 100 mm",
+   "pid": "C6",
+   "bb": [
+    468.48,
+    -128.61,
+    439.0,
+    473.68,
+    283.39,
+    451.0
+   ]
+  },
+  {
+   "name": "DIN rail C",
+   "pid": "C6",
+   "bb": [
+    467.48,
+    -135.11,
+    280.5,
+    474.98,
+    344.71,
+    315.5
+   ]
+  },
+  {
+   "name": "DIN rail C screws (#408): M6 x 12 pan heads and DIN 125 washers, every 50 mm",
+   "pid": "C6",
+   "bb": [
+    468.48,
+    -128.61,
+    292.0,
+    473.68,
+    333.39,
+    304.0
+   ]
+  },
+  {
+   "name": "DIN rail D",
+   "pid": "C6",
+   "bb": [
+    467.48,
+    140.89,
+    194.5,
+    474.98,
+    352.71,
+    229.5
+   ]
+  },
+  {
+   "name": "DIN rail D screws (#408): M6 x 12 pan heads and DIN 125 washers, every 100 mm",
+   "pid": "C6",
+   "bb": [
+    468.48,
+    147.39,
+    206.0,
+    473.68,
+    259.39,
+    218.0
+   ]
+  },
+  {
+   "name": "End clamp, rail A left",
+   "pid": "C6",
+   "bb": [
+    482.48,
+    -133.11,
+    577.0,
+    518.48,
+    -124.11,
+    635.0
+   ]
+  },
+  {
+   "name": "Q1 main breaker, 2-pole 20 A [body]",
+   "pid": "C6",
+   "bb": [
+    476.98,
+    -123.11,
+    553.75,
+    542.48,
+    -87.71,
+    658.75
+   ]
+  },
+  {
+   "name": "Q1 main breaker, 2-pole 20 A [screws]",
+   "pid": "C6",
+   "bb": [
+    519.28,
+    -117.84,
+    569.67,
+    521.28,
+    -92.98,
+    642.83
+   ]
+  },
+  {
+   "name": "Q1 main breaker, 2-pole 20 A [toggle]",
+   "pid": "C6",
+   "bb": [
+    542.48,
+    -121.61,
+    602.0,
+    550.02,
+    -89.21,
+    610.0
+   ]
+  },
+  {
+   "name": "Q2 breaker, +-15 V supplies (FAZ-C6-1-NA) [body]",
+   "pid": "C6",
+   "bb": [
+    476.98,
+    -86.71,
+    553.75,
+    542.48,
+    -69.01,
+    658.75
+   ]
+  },
+  {
+   "name": "Q2 breaker, +-15 V supplies (FAZ-C6-1-NA) [screws]",
+   "pid": "C6",
+   "bb": [
+    519.28,
+    -81.44,
+    569.67,
+    521.28,
+    -74.29,
+    642.83
+   ]
+  },
+  {
+   "name": "Q2 breaker, +-15 V supplies (FAZ-C6-1-NA) [toggle]",
+   "pid": "C6",
+   "bb": [
+    542.48,
+    -85.21,
+    602.0,
+    550.02,
+    -70.51,
+    610.0
+   ]
+  },
+  {
+   "name": "Q3 breaker, 24 V control supply (FAZ-C6-1-NA) [body]",
+   "pid": "C6",
+   "bb": [
+    476.98,
+    -68.01,
+    553.75,
+    542.48,
+    -50.31,
+    658.75
+   ]
+  },
+  {
+   "name": "Q3 breaker, 24 V control supply (FAZ-C6-1-NA) [screws]",
+   "pid": "C6",
+   "bb": [
+    519.28,
+    -62.74,
+    569.67,
+    521.28,
+    -55.59,
+    642.83
+   ]
+  },
+  {
+   "name": "Q3 breaker, 24 V control supply (FAZ-C6-1-NA) [toggle]",
+   "pid": "C6",
+   "bb": [
+    542.48,
+    -66.51,
+    602.0,
+    550.02,
+    -51.81,
+    610.0
+   ]
+  },
+  {
+   "name": "Q4 breaker, heater supply (FAZ-C10-1-NA) [body]",
+   "pid": "H2",
+   "bb": [
+    476.98,
+    -49.31,
+    553.75,
+    542.48,
+    -31.61,
+    658.75
+   ]
+  },
+  {
+   "name": "Q4 breaker, heater supply (FAZ-C10-1-NA) [screws]",
+   "pid": "H2",
+   "bb": [
+    519.28,
+    -44.04,
+    569.67,
+    521.28,
+    -36.88,
+    642.83
+   ]
+  },
+  {
+   "name": "Q4 breaker, heater supply (FAZ-C10-1-NA) [toggle]",
+   "pid": "H2",
+   "bb": [
+    542.48,
+    -47.81,
+    602.0,
+    550.02,
+    -33.11,
+    610.0
+   ]
+  },
+  {
+   "name": "SDR-240-24, 24 V control supply [case]",
+   "pid": "C5",
+   "bb": [
+    487.88,
+    -30.61,
+    543.97,
+    601.83,
+    32.39,
+    669.17
+   ]
+  },
+  {
+   "name": "SDR-240-24, 24 V control supply [bracket]",
+   "pid": "C5",
+   "bb": [
+    477.98,
+    -26.11,
+    548.67,
+    487.88,
+    27.89,
+    633.17
+   ]
+  },
+  {
+   "name": "SDR-240-24, 24 V control supply [screws]",
+   "pid": "C5",
+   "bb": [
+    586.43,
+    -20.01,
+    549.52,
+    588.98,
+    15.89,
+    662.47
+   ]
+  },
+  {
+   "name": "SDR-240-24, 24 V control supply [label]",
+   "pid": "C5",
+   "bb": [
+    598.33,
+    -25.61,
+    566.0,
+    598.63,
+    15.39,
+    626.0
+   ]
+  },
+  {
+   "name": "SDR-240-24, 24 V control supply [led]",
+   "pid": "C5",
+   "bb": [
+    598.27,
+    18.39,
+    629.83,
+    599.27,
+    25.79,
+    634.83
+   ]
+  },
+  {
+   "name": "HDR-150-15, the head's +15 V rail [body]",
+   "pid": "L6",
+   "bb": [
+    482.48,
+    33.39,
+    561.0,
+    536.18,
+    138.39,
+    651.0
+   ]
+  },
+  {
+   "name": "HDR-150-15, the head's +15 V rail [screws]",
+   "pid": "L6",
+   "bb": [
+    507.98,
+    40.89,
+    567.5,
+    509.98,
+    131.71,
+    644.5
+   ]
+  },
+  {
+   "name": "HDR-150-15, the head's +15 V rail [led]",
+   "pid": "L6",
+   "bb": [
+    535.68,
+    39.89,
+    630.5,
+    536.48,
+    42.89,
+    633.5
+   ]
+  },
+  {
+   "name": "HDR-150-15, the head's -15 V rail [body]",
+   "pid": "L6",
+   "bb": [
+    482.48,
+    139.39,
+    561.0,
+    536.18,
+    244.39,
+    651.0
+   ]
+  },
+  {
+   "name": "HDR-150-15, the head's -15 V rail [screws]",
+   "pid": "L6",
+   "bb": [
+    507.98,
+    146.89,
+    567.5,
+    509.98,
+    237.71,
+    644.5
+   ]
+  },
+  {
+   "name": "HDR-150-15, the head's -15 V rail [led]",
+   "pid": "L6",
+   "bb": [
+    535.68,
+    145.89,
+    630.5,
+    536.48,
+    148.89,
+    633.5
+   ]
+  },
+  {
+   "name": "HDR-60-5, 5 V for the Pi node [body]",
+   "pid": "C2",
+   "bb": [
+    482.48,
+    245.39,
+    560.85,
+    536.88,
+    297.91,
+    650.85
+   ]
+  },
+  {
+   "name": "HDR-60-5, 5 V for the Pi node [screws]",
+   "pid": "C2",
+   "bb": [
+    508.68,
+    250.89,
+    567.5,
+    510.68,
+    292.89,
+    644.5
+   ]
+  },
+  {
+   "name": "HDR-60-5, 5 V for the Pi node [led]",
+   "pid": "C2",
+   "bb": [
+    536.38,
+    249.89,
+    630.5,
+    537.18,
+    252.89,
+    633.5
+   ]
+  },
+  {
+   "name": "End clamp, rail A right",
+   "pid": "C6",
+   "bb": [
+    482.48,
+    298.91,
+    577.0,
+    518.48,
+    307.91,
+    635.0
+   ]
+  },
+  {
+   "name": "End clamp, rail B left",
+   "pid": "C6",
+   "bb": [
+    474.98,
+    -133.11,
+    416.0,
+    510.98,
+    -124.11,
+    474.0
+   ]
+  },
+  {
+   "name": "Safety relay box: Omron G9SE-201 [body]",
+   "pid": "S1",
+   "bb": [
+    474.98,
+    -123.11,
+    383.0,
+    579.98,
+    -105.61,
+    507.0
+   ]
+  },
+  {
+   "name": "Safety relay box: Omron G9SE-201 [led_block]",
+   "pid": "S1",
+   "bb": [
+    579.98,
+    -121.11,
+    474.5,
+    583.98,
+    -107.61,
+    504.0
+   ]
+  },
+  {
+   "name": "K3, K4: PLC-RSC-24DC/21 relays [bases]",
+   "pid": "C4",
+   "bb": [
+    468.65,
+    -102.61,
+    404.48,
+    555.06,
+    -90.26,
+    485.03
+   ]
+  },
+  {
+   "name": "K3, K4: PLC-RSC-24DC/21 relays [end plates (PLC-ATP BK)]",
+   "pid": "C4",
+   "bb": [
+    470.08,
+    -104.61,
+    391.3,
+    560.08,
+    -88.21,
+    488.7
+   ]
+  },
+  {
+   "name": "K3, K4: PLC-RSC-24DC/21 relays [relays]",
+   "pid": "C4",
+   "bb": [
+    539.88,
+    -102.03,
+    428.7,
+    555.06,
+    -90.84,
+    455.15
+   ]
+  },
+  {
+   "name": "K3, K4: PLC-RSC-24DC/21 relays [levers]",
+   "pid": "C4",
+   "bb": [
+    552.7,
+    -102.03,
+    453.42,
+    562.01,
+    -90.83,
+    465.92
+   ]
+  },
+  {
+   "name": "K3, K4: PLC-RSC-24DC/21 relays [LEDs]",
+   "pid": "C4",
+   "bb": [
+    553.78,
+    -101.04,
+    419.54,
+    555.2,
+    -91.83,
+    422.6
+   ]
+  },
+  {
+   "name": "K3, K4: PLC-RSC-24DC/21 relays [terminal screws]",
+   "pid": "C4",
+   "bb": [
+    487.78,
+    -101.23,
+    406.0,
+    531.08,
+    -91.64,
+    483.5
+   ]
+  },
+  {
+   "name": "Pi output relays (8 x PLC-RSC-24DC/21) [bases]",
+   "pid": "C3",
+   "bb": [
+    468.65,
+    -85.21,
+    404.48,
+    555.06,
+    -35.66,
+    485.03
+   ]
+  },
+  {
+   "name": "Pi output relays (8 x PLC-RSC-24DC/21) [end plates (PLC-ATP BK)]",
+   "pid": "C3",
+   "bb": [
+    470.08,
+    -87.21,
+    391.3,
+    560.08,
+    -33.61,
+    488.7
+   ]
+  },
+  {
+   "name": "Pi output relays (8 x PLC-RSC-24DC/21) [relays]",
+   "pid": "C3",
+   "bb": [
+    539.88,
+    -84.64,
+    428.7,
+    555.06,
+    -36.24,
+    455.15
+   ]
+  },
+  {
+   "name": "Pi output relays (8 x PLC-RSC-24DC/21) [levers]",
+   "pid": "C3",
+   "bb": [
+    552.7,
+    -84.64,
+    453.42,
+    562.01,
+    -36.24,
+    465.92
+   ]
+  },
+  {
+   "name": "Pi output relays (8 x PLC-RSC-24DC/21) [LEDs]",
+   "pid": "C3",
+   "bb": [
+    553.78,
+    -83.64,
+    419.54,
+    555.2,
+    -37.24,
+    422.6
+   ]
+  },
+  {
+   "name": "Pi output relays (8 x PLC-RSC-24DC/21) [terminal screws]",
+   "pid": "C3",
+   "bb": [
+    487.78,
+    -83.84,
+    406.0,
+    531.08,
+    -37.04,
+    483.5
+   ]
+  },
+  {
+   "name": "Pi output interface: 8 x Weidm\u00fcller MOS 5VTTL/24VDC 0,1A (8937920000) [housings]",
+   "pid": "C3",
+   "bb": [
+    479.78,
+    -32.61,
+    403.1,
+    565.28,
+    16.14,
+    490.5
+   ]
+  },
+  {
+   "name": "Pi output interface: 8 x Weidm\u00fcller MOS 5VTTL/24VDC 0,1A (8937920000) [feet]",
+   "pid": "C3",
+   "bb": [
+    467.98,
+    -32.21,
+    402.7,
+    479.78,
+    15.74,
+    470.2
+   ]
+  },
+  {
+   "name": "Pi output interface: 8 x Weidm\u00fcller MOS 5VTTL/24VDC 0,1A (8937920000) [screws]",
+   "pid": "C3",
+   "bb": [
+    518.58,
+    -31.26,
+    406.1,
+    564.78,
+    14.84,
+    487.2
+   ]
+  },
+  {
+   "name": "16-channel opto input board: eletechsup 24DIA16_R on a Phoenix UM 72 carrier [carrier]",
+   "pid": "C3",
+   "bb": [
+    469.48,
+    17.19,
+    400.2,
+    506.48,
+    87.69,
+    489.8
+   ]
+  },
+  {
+   "name": "16-channel opto input board: eletechsup 24DIA16_R on a Phoenix UM 72 carrier [carrier screws]",
+   "pid": "C3",
+   "bb": [
+    488.43,
+    17.19,
+    401.65,
+    494.53,
+    87.69,
+    488.35
+   ]
+  },
+  {
+   "name": "16-channel opto input board: eletechsup 24DIA16_R on a Phoenix UM 72 carrier [board]",
+   "pid": "C3",
+   "bb": [
+    500.48,
+    18.44,
+    409.2,
+    502.08,
+    86.44,
+    480.8
+   ]
+  },
+  {
+   "name": "16-channel opto input board: eletechsup 24DIA16_R on a Phoenix UM 72 carrier [terminal headers, terminal plugs]",
+   "pid": "C3",
+   "bb": [
+    502.08,
+    21.96,
+    404.1,
+    522.58,
+    82.92,
+    485.9
+   ]
+  },
+  {
+   "name": "16-channel opto input board: eletechsup 24DIA16_R on a Phoenix UM 72 carrier [components]",
+   "pid": "C3",
+   "bb": [
+    502.08,
+    25.04,
+    421.75,
+    513.08,
+    81.19,
+    472.8
+   ]
+  },
+  {
+   "name": "16-channel opto input board: eletechsup 24DIA16_R on a Phoenix UM 72 carrier [isolation module, DIP switch]",
+   "pid": "C3",
+   "bb": [
+    502.08,
+    22.19,
+    449.0,
+    506.88,
+    81.94,
+    468.25
+   ]
+  },
+  {
+   "name": "Pi node: Raspberry Pi 5, MCC 134, MCC 128 [Pi 5 GPIO header base, MCC 128 40-way header, MCC 128 address header, SSQ-120-03-T-D under the MCC 128 body, MCC 134 40-way header, MCC 134 address header, MCC 134 address shunts, SSQ-120-03-T-D under the MCC 134 body]",
+   "pid": "C2",
+   "bb": [
+    492.06,
+    114.05,
+    417.96,
+    545.2,
+    147.69,
+    441.26
+   ]
+  },
+  {
+   "name": "Pi node: Raspberry Pi 5, MCC 134, MCC 128 [Pi 5 GPIO header pins, MCC 128 40-way leads, MCC 128 address pins, SSQ-120-03-T-D under the MCC 128 tails, MCC 134 40-way leads, MCC 134 address pins, SSQ-120-03-T-D under the MCC 134 tails]",
+   "pid": "C2",
+   "bb": [
+    493.26,
+    114.05,
+    418.91,
+    544.25,
+    147.59,
+    440.31
+   ]
+  },
+  {
+   "name": "Pi node: Raspberry Pi 5, MCC 134, MCC 128 [MCC 128 board, MCC 134 board]",
+   "pid": "C2",
+   "bb": [
+    485.21,
+    125.05,
+    416.5,
+    550.21,
+    139.19,
+    473.0
+   ]
+  },
+  {
+   "name": "Pi node: Raspberry Pi 5, MCC 134, MCC 128 [MCC 128 terminal blocks, MCC 134 terminal blocks]",
+   "pid": "C2",
+   "bb": [
+    490.21,
+    126.62,
+    433.94,
+    527.94,
+    147.7,
+    473.0
+   ]
+  },
+  {
+   "name": "Pi node: Raspberry Pi 5, MCC 134, MCC 128 [MCC 128 terminal screws, standoffs under the MCC 128, MCC 134 terminal screws, standoffs under the MCC 134, clip, connectors]",
+   "pid": "C2",
+   "bb": [
+    474.98,
+    88.69,
+    417.61,
+    573.21,
+    146.9,
+    472.39
+   ]
+  },
+  {
+   "name": "Pi node: Raspberry Pi 5, MCC 134, MCC 128 [MCC 134 posts]",
+   "pid": "C2",
+   "bb": [
+    491.98,
+    136.44,
+    468.29,
+    528.9,
+    145.69,
+    470.71
+   ]
+  },
+  {
+   "name": "Pi node: Raspberry Pi 5, MCC 134, MCC 128 [carrier]",
+   "pid": "C2",
+   "bb": [
+    484.78,
+    99.52,
+    410.2,
+    570.63,
+    102.75,
+    479.8
+   ]
+  },
+  {
+   "name": "Pi node: Raspberry Pi 5, MCC 134, MCC 128 [boards]",
+   "pid": "C2",
+   "bb": [
+    485.21,
+    112.75,
+    417.0,
+    570.21,
+    114.05,
+    473.0
+   ]
+  },
+  {
+   "name": "USB-RS485 adapter [carrier, dongle]",
+   "pid": "C3",
+   "bb": [
+    474.98,
+    152.25,
+    400.0,
+    492.58,
+    182.25,
+    490.0
+   ]
+  },
+  {
+   "name": "USB-RS485 adapter [terminals]",
+   "pid": "C3",
+   "bb": [
+    479.48,
+    161.1,
+    409.4,
+    490.68,
+    173.41,
+    418.5
+   ]
+  },
+  {
+   "name": "USB-RS485 adapter [usb]",
+   "pid": "C3",
+   "bb": [
+    480.98,
+    161.25,
+    471.5,
+    485.48,
+    173.25,
+    484.5
+   ]
+  },
+  {
+   "name": "End clamp, rail B right",
+   "pid": "C6",
+   "bb": [
+    474.98,
+    183.25,
+    416.0,
+    510.98,
+    192.25,
+    474.0
+   ]
+  },
+  {
+   "name": "End clamp, rail C left",
+   "pid": "C6",
+   "bb": [
+    474.98,
+    -133.11,
+    269.0,
+    510.98,
+    -124.11,
+    327.0
+   ]
+  },
+  {
+   "name": "K1 heater contactor (E-stop, HEAT_EN) [body]",
+   "pid": "H2",
+   "bb": [
+    469.96,
+    -123.11,
+    259.94,
+    568.58,
+    -78.31,
+    338.36
+   ]
+  },
+  {
+   "name": "K1 heater contactor (E-stop, HEAT_EN) [aux block]",
+   "pid": "H2",
+   "bb": [
+    568.57,
+    -121.71,
+    276.53,
+    609.18,
+    -79.71,
+    321.58
+   ]
+  },
+  {
+   "name": "K1 heater contactor (E-stop, HEAT_EN) [screws, aux block screws]",
+   "pid": "H2",
+   "bb": [
+    542.01,
+    -118.76,
+    263.99,
+    600.48,
+    -82.64,
+    334.33
+   ]
+  },
+  {
+   "name": "K1 heater contactor (E-stop, HEAT_EN) [marker tag]",
+   "pid": "H2",
+   "bb": [
+    607.28,
+    -117.71,
+    295.55,
+    607.48,
+    -97.71,
+    302.56
+   ]
+  },
+  {
+   "name": "K2 heater contactor (CN708 limit) [body]",
+   "pid": "H2",
+   "bb": [
+    469.96,
+    -77.31,
+    259.94,
+    568.58,
+    -32.51,
+    338.36
+   ]
+  },
+  {
+   "name": "K2 heater contactor (CN708 limit) [aux block]",
+   "pid": "H2",
+   "bb": [
+    568.57,
+    -75.91,
+    276.53,
+    609.18,
+    -33.91,
+    321.58
+   ]
+  },
+  {
+   "name": "K2 heater contactor (CN708 limit) [screws, aux block screws]",
+   "pid": "H2",
+   "bb": [
+    542.01,
+    -72.96,
+    263.99,
+    600.48,
+    -36.84,
+    334.33
+   ]
+  },
+  {
+   "name": "K2 heater contactor (CN708 limit) [marker tag]",
+   "pid": "H2",
+   "bb": [
+    607.28,
+    -71.91,
+    295.55,
+    607.48,
+    -51.91,
+    302.56
+   ]
+  },
+  {
+   "name": "SSR zone 1: Crydom D1D20 on heat sink [sink]",
+   "pid": "H2",
+   "bb": [
+    474.98,
+    -31.51,
+    253.95,
+    561.48,
+    13.49,
+    342.05
+   ]
+  },
+  {
+   "name": "SSR zone 1: Crydom D1D20 on heat sink [ssr]",
+   "pid": "H2",
+   "bb": [
+    561.48,
+    -31.26,
+    269.35,
+    579.56,
+    13.24,
+    326.65
+   ]
+  },
+  {
+   "name": "SSR zone 1: Crydom D1D20 on heat sink [cover]",
+   "pid": "H2",
+   "bb": [
+    579.56,
+    -29.26,
+    277.35,
+    584.08,
+    11.24,
+    318.65
+   ]
+  },
+  {
+   "name": "SSR zone 1: Crydom D1D20 on heat sink [screws]",
+   "pid": "H2",
+   "bb": [
+    579.56,
+    -25.96,
+    273.4,
+    581.56,
+    7.94,
+    322.6
+   ]
+  },
+  {
+   "name": "SSR zone 2: Crydom D1D20 on heat sink [sink]",
+   "pid": "H5",
+   "bb": [
+    474.98,
+    14.49,
+    253.95,
+    561.48,
+    59.49,
+    342.05
+   ]
+  },
+  {
+   "name": "SSR zone 2: Crydom D1D20 on heat sink [ssr]",
+   "pid": "H5",
+   "bb": [
+    561.48,
+    14.74,
+    269.35,
+    579.56,
+    59.24,
+    326.65
+   ]
+  },
+  {
+   "name": "SSR zone 2: Crydom D1D20 on heat sink [cover]",
+   "pid": "H5",
+   "bb": [
+    579.56,
+    16.74,
+    277.35,
+    584.08,
+    57.24,
+    318.65
+   ]
+  },
+  {
+   "name": "SSR zone 2: Crydom D1D20 on heat sink [screws]",
+   "pid": "H5",
+   "bb": [
+    579.56,
+    20.04,
+    273.4,
+    581.56,
+    53.94,
+    322.6
+   ]
+  },
+  {
+   "name": "Field terminals, DN-T12-A [blocks]",
+   "pid": "C6",
+   "bb": [
+    474.98,
+    60.49,
+    273.22,
+    510.98,
+    301.99,
+    320.2
+   ]
+  },
+  {
+   "name": "Field terminals, DN-T12-A [screws]",
+   "pid": "C6",
+   "bb": [
+    501.98,
+    61.49,
+    289.02,
+    503.48,
+    299.49,
+    306.98
+   ]
+  },
+  {
+   "name": "End clamp, rail C right",
+   "pid": "C6",
+   "bb": [
+    474.98,
+    302.99,
+    269.0,
+    510.98,
+    311.99,
+    327.0
+   ]
+  },
+  {
+   "name": "End clamp, rail D left",
+   "pid": "C6",
+   "bb": [
+    474.98,
+    142.89,
+    183.0,
+    510.98,
+    151.89,
+    241.0
+   ]
+  },
+  {
+   "name": "Mains terminals, UT 4 [blocks]",
+   "pid": "C6",
+   "bb": [
+    474.98,
+    152.89,
+    187.22,
+    510.98,
+    222.39,
+    234.2
+   ]
+  },
+  {
+   "name": "Mains terminals, UT 4 [pe]",
+   "pid": "C6",
+   "bb": [
+    474.98,
+    162.89,
+    183.0,
+    509.48,
+    220.84,
+    241.0
+   ]
+  },
+  {
+   "name": "Mains terminals, UT 4 [screws]",
+   "pid": "C6",
+   "bb": [
+    500.48,
+    153.89,
+    202.5,
+    503.48,
+    218.89,
+    221.5
+   ]
+  },
+  {
+   "name": "DC distribution [blocks]",
+   "pid": "C6",
+   "bb": [
+    474.98,
+    223.39,
+    187.22,
+    510.98,
+    304.89,
+    234.2
+   ]
+  },
+  {
+   "name": "DC distribution [screws]",
+   "pid": "C6",
+   "bb": [
+    501.98,
+    224.39,
+    203.02,
+    503.48,
+    302.39,
+    220.98
+   ]
+  },
+  {
+   "name": "DDR-30G-12, 12 V for the hopper's vibration motor (M3) [body]",
+   "pid": "C5",
+   "bb": [
+    474.98,
+    305.89,
+    166.85,
+    529.38,
+    340.91,
+    256.85
+   ]
+  },
+  {
+   "name": "DDR-30G-12, 12 V for the hopper's vibration motor (M3) [screws]",
+   "pid": "C5",
+   "bb": [
+    501.18,
+    317.2,
+    171.95,
+    503.18,
+    336.06,
+    251.3
+   ]
+  },
+  {
+   "name": "DDR-30G-12, 12 V for the hopper's vibration motor (M3) [led]",
+   "pid": "C5",
+   "bb": [
+    528.88,
+    308.89,
+    228.5,
+    529.68,
+    311.89,
+    231.5
+   ]
+  },
+  {
+   "name": "End clamp, rail D right",
+   "pid": "C6",
+   "bb": [
+    474.98,
+    341.91,
+    183.0,
+    510.98,
+    350.91,
+    241.0
+   ]
+  },
+  {
+   "name": "HRP-600-24 heater supply (24 V 27 A) [case]",
+   "pid": "H2b",
+   "bb": [
+    467.48,
+    -99.91,
+    184.89,
+    572.48,
+    118.09,
+    248.39
+   ]
+  },
+  {
+   "name": "HRP-600-24 heater supply (24 V 27 A) [terminals, fan]",
+   "pid": "H2b",
+   "bb": [
+    477.48,
+    -110.86,
+    192.09,
+    569.48,
+    133.59,
+    242.09
+   ]
+  },
+  {
+   "name": "HRP-600-24 heater supply (24 V 27 A) [screws]",
+   "pid": "H2b",
+   "bb": [
+    484.18,
+    -108.36,
+    197.19,
+    565.38,
+    133.09,
+    206.09
+   ]
+  },
+  {
+   "name": "HRP-600-24 heater supply (24 V 27 A) [label]",
+   "pid": "H2b",
+   "bb": [
+    482.48,
+    -39.91,
+    248.39,
+    557.48,
+    70.09,
+    248.59
+   ]
+  },
+  {
+   "name": "Cabinet gland M20, pm15",
+   "pid": "C6",
+   "bb": [
+    469.41,
+    261.5,
+    113.5,
+    500.59,
+    288.5,
+    149.0
+   ]
+  },
+  {
+   "name": "Cabinet gland M20, block",
+   "pid": "C6",
+   "bb": [
+    469.41,
+    296.5,
+    113.5,
+    500.59,
+    323.5,
+    149.0
+   ]
+  },
+  {
+   "name": "Cabinet gland M25, heater",
+   "pid": "C6",
+   "bb": [
+    466.52,
+    329.0,
+    111.0,
+    503.48,
+    361.0,
+    150.0
+   ]
+  },
+  {
+   "name": "Cabinet gland M16, fan",
+   "pid": "C6",
+   "bb": [
+    524.3,
+    264.0,
+    116.5,
+    549.7,
+    286.0,
+    148.0
+   ]
+  },
+  {
+   "name": "Cabinet gland M16, interlock",
+   "pid": "C6",
+   "bb": [
+    524.3,
+    299.0,
+    116.5,
+    549.7,
+    321.0,
+    148.0
+   ]
+  },
+  {
+   "name": "Cabinet gland M16, stack",
+   "pid": "C6",
+   "bb": [
+    524.3,
+    334.0,
+    116.5,
+    549.7,
+    356.0,
+    148.0
+   ]
+  },
+  {
+   "name": "Cabinet gland M20, station",
+   "pid": "C6",
+   "bb": [
+    571.41,
+    261.5,
+    113.5,
+    602.59,
+    288.5,
+    149.0
+   ]
+  },
+  {
+   "name": "Cabinet gland M20, eth",
+   "pid": "C6",
+   "bb": [
+    571.41,
+    296.5,
+    113.5,
+    602.59,
+    323.5,
+    149.0
+   ]
+  },
+  {
+   "name": "Cabinet gland M20, mains",
+   "pid": "C6",
+   "bb": [
+    571.41,
+    331.5,
+    113.5,
+    602.59,
+    358.5,
+    149.0
+   ]
+  },
+  {
+   "name": "Cabinet gland M16, tc_ch0",
+   "pid": "C6",
+   "bb": [
+    472.3,
+    -1.0,
+    116.5,
+    497.7,
+    21.0,
+    148.0
+   ]
+  },
+  {
+   "name": "Cabinet gland M16, tc_ch1",
+   "pid": "C6",
+   "bb": [
+    472.3,
+    24.0,
+    116.5,
+    497.7,
+    46.0,
+    148.0
+   ]
+  },
+  {
+   "name": "Cabinet stand: two 30 mm T-slot uprights",
+   "pid": "C6",
+   "bb": [
+    401.54,
+    -118.8,
+    -259.9,
+    431.54,
+    368.4,
+    779.6
+   ]
+  },
+  {
+   "name": "Cabinet stand: tie bars",
+   "pid": "C6",
+   "bb": [
+    401.54,
+    -88.8,
+    165.0,
+    431.54,
+    338.4,
+    724.6
+   ]
+  },
+  {
+   "name": "Cabinet table (#408): two 30 mm T-slot front legs",
+   "pid": "C6b",
+   "bb": [
+    600.0,
+    -258.0,
+    -259.9,
+    630.0,
+    430.0,
+    110.0
+   ]
+  },
+  {
+   "name": "Cabinet table (#408): cross-bar under the cabinet's front edge",
+   "pid": "C6b",
+   "bb": [
+    605.0,
+    -258.0,
+    110.0,
+    635.0,
+    430.0,
+    140.0
+   ]
+  },
+  {
+   "name": "Cabinet table (#408): side rails and the right rail's stub",
+   "pid": "C6b",
+   "bb": [
+    401.54,
+    -118.8,
+    80.0,
+    635.0,
+    430.0,
+    110.0
+   ]
+  },
+  {
+   "name": "Cabinet table (#408): 1/4 in. spacer between the left upright and the left rail, under the cabinet's foot (#421)",
+   "pid": "C6b",
+   "bb": [
+    431.54,
+    -118.8,
+    80.0,
+    437.89,
+    -88.8,
+    107.0
+   ]
+  },
+  {
+   "name": "Cabinet table (#408): the cabinet's 2 x M6 into the cross-bar",
+   "pid": "C6b",
+   "bb": [
+    615.0,
+    -65.0,
+    141.91,
+    625.0,
+    335.0,
+    145.91
+   ]
+  },
+  {
+   "name": "Cabinet stand base plates: 1/2 in. 6061-T651, 129 x 90 (4: under the uprights and the table's legs) (B9)",
+   "pid": "B9",
+   "bb": [
+    310.0,
+    -288.0,
+    -272.6,
+    721.54,
+    460.0,
+    -259.9
+   ]
+  },
+  {
+   "name": "Cabinet stand base plate through-bolts: 12 x M8 x 80 hex, class 8.8 (B9)",
+   "pid": "B9",
+   "bb": [
+    315.5,
+    -277.5,
+    -331.05,
+    716.04,
+    449.5,
+    -254.6
+   ]
+  },
+  {
+   "name": "Cabinet stand bolts under the bench top: fender washers and nylon-insert nuts (B9)",
+   "pid": "B9",
+   "bb": [
+    306.0,
+    -287.0,
+    -327.05,
+    725.54,
+    459.0,
+    -317.05
+   ]
+  },
+  {
+   "name": "Cabinet stand brackets on the base plates: 80/20 30-4302 (7), 30-4336 (4) (B9)",
+   "pid": "B9",
+   "bb": [
+    341.54,
+    -288.0,
+    -259.9,
+    690.0,
+    460.0,
+    -199.9
+   ]
+  },
+  {
+   "name": "Cabinet stand screws: M8 x 25 flat heads (4), bracket M6 button heads (30) (B9)",
+   "pid": "B9",
+   "bb": [
+    351.29,
+    -278.25,
+    -272.4,
+    680.25,
+    450.25,
+    -209.65
+   ]
+  },
+  {
+   "name": "Cabinet stand bracket T-nuts: 80/20 13117 (15) (B9)",
+   "pid": "B9",
+   "bb": [
+    403.92,
+    -255.62,
+    -252.9,
+    627.62,
+    427.62,
+    -206.9
+   ]
+  },
+  {
+   "name": "PC with the RTC4: tower (Dell Pro Tower QCT1250) [case, inlet, rear mouths, bezel grooves, front panel carrier]",
+   "pid": "C1",
+   "bb": [
+    470.0,
+    -27.2,
+    -270.6,
+    624.0,
+    264.0,
+    51.7
+   ]
+  },
+  {
+   "name": "PC with the RTC4: tower (Dell Pro Tower QCT1250) [rims, rear tongues, bezel, front receptacles, feet]",
+   "pid": "C1",
+   "bb": [
+    470.0,
+    -30.0,
+    -272.6,
+    624.0,
+    262.2,
+    51.7
+   ]
+  },
+  {
+   "name": "PC with the RTC4: tower (Dell Pro Tower QCT1250) [rear panel, slot covers, hardware, rear receptacles]",
+   "pid": "C1",
+   "bb": [
+    473.5,
+    244.2,
+    -266.9,
+    614.4,
+    270.0,
+    47.65
+   ]
+  },
+  {
+   "name": "PC with the RTC4: tower (Dell Pro Tower QCT1250) [supply face]",
+   "pid": "C1",
+   "bb": [
+    546.8,
+    262.2,
+    -264.6,
+    611.0,
+    263.0,
+    -203.0
+   ]
+  },
+  {
+   "name": "PC with the RTC4: tower (Dell Pro Tower QCT1250) [diagnostic light]",
+   "pid": "C1",
+   "bb": [
+    582.23,
+    260.0,
+    -257.07,
+    588.23,
+    263.2,
+    -251.07
+   ]
+  },
+  {
+   "name": "PC with the RTC4: tower (Dell Pro Tower QCT1250) [rj45 contacts]",
+   "pid": "C1",
+   "bb": [
+    588.15,
+    244.2,
+    -102.63,
+    590.55,
+    254.2,
+    -95.09
+   ]
+  },
+  {
+   "name": "PC with the RTC4: tower (Dell Pro Tower QCT1250) [rj45 lights]",
+   "pid": "C1",
+   "bb": [
+    580.79,
+    261.7,
+    -104.83,
+    582.73,
+    262.2,
+    -90.32
+   ]
+  },
+  {
+   "name": "PC with the RTC4: tower (Dell Pro Tower QCT1250) [service tag]",
+   "pid": "C1",
+   "bb": [
+    498.26,
+    263.0,
+    -102.02,
+    559.12,
+    263.15,
+    -89.45
+   ]
+  },
+  {
+   "name": "PC with the RTC4: tower (Dell Pro Tower QCT1250) [front panel]",
+   "pid": "C1",
+   "bb": [
+    586.4,
+    -29.0,
+    -83.0,
+    618.5,
+    -26.5,
+    45.1
+   ]
+  },
+  {
+   "name": "PC with the RTC4: tower (Dell Pro Tower QCT1250) [power button, logo]",
+   "pid": "C1",
+   "bb": [
+    530.0,
+    -30.2,
+    -158.24,
+    607.6,
+    -26.4,
+    40.2
+   ]
+  },
+  {
+   "name": "PC with the RTC4: SCANLAB RTC4 PCIe board [board]",
+   "pid": "L5b",
+   "bb": [
+    496.45,
+    88.74,
+    -155.49,
+    607.6,
+    249.74,
+    -153.92
+   ]
+  },
+  {
+   "name": "PC with the RTC4: SCANLAB RTC4 PCIe board [fingers, header pins]",
+   "pid": "L5b",
+   "bb": [
+    499.69,
+    92.4,
+    -163.99,
+    607.3,
+    212.63,
+    -153.89
+   ]
+  },
+  {
+   "name": "PC with the RTC4: SCANLAB RTC4 PCIe board [headers]",
+   "pid": "L5b",
+   "bb": [
+    498.74,
+    91.45,
+    -158.03,
+    537.57,
+    213.58,
+    -155.49
+   ]
+  },
+  {
+   "name": "PC with the RTC4: SCANLAB RTC4 PCIe board [headers, black, dsub insulators]",
+   "pid": "L5b",
+   "bb": [
+    499.24,
+    92.34,
+    -167.22,
+    592.0,
+    257.63,
+    -155.49
+   ]
+  },
+  {
+   "name": "PC with the RTC4: SCANLAB RTC4 PCIe board [chips]",
+   "pid": "L5b",
+   "bb": [
+    500.5,
+    108.54,
+    -163.49,
+    593.5,
+    234.84,
+    -155.49
+   ]
+  },
+  {
+   "name": "PC with the RTC4: SCANLAB RTC4 PCIe board [bracket, dsubs]",
+   "pid": "L5b",
+   "bb": [
+    502.74,
+    249.77,
+    -170.45,
+    622.76,
+    262.2,
+    -148.86
+   ]
+  },
+  {
+   "name": "PC with the RTC4: SCANLAB RTC4 PCIe board [dsub nuts (thread-locked)]",
+   "pid": "L5b",
+   "bb": [
+    512.36,
+    247.37,
+    -163.64,
+    598.37,
+    249.77,
+    -158.84
+   ]
+  },
+  {
+   "name": "Emission lamp: PATLITE LR4-302WJNW-RYG (red EMISSION, amber ARMED, green READY) [base]",
+   "pid": "S1",
+   "bb": [
+    257.0,
+    158.35,
+    499.44,
+    297.0,
+    198.35,
+    579.94
+   ]
+  },
+  {
+   "name": "Emission lamp: PATLITE LR4-302WJNW-RYG (red EMISSION, amber ARMED, green READY) [tier0]",
+   "pid": "S1",
+   "bb": [
+    257.0,
+    158.35,
+    579.94,
+    297.0,
+    198.35,
+    619.34
+   ]
+  },
+  {
+   "name": "Emission lamp: PATLITE LR4-302WJNW-RYG (red EMISSION, amber ARMED, green READY) [ring1, ring3, ring5, cap]",
+   "pid": "S1",
+   "bb": [
+    257.0,
+    158.35,
+    619.34,
+    297.0,
+    198.35,
+    718.94
+   ]
+  },
+  {
+   "name": "Emission lamp: PATLITE LR4-302WJNW-RYG (red EMISSION, amber ARMED, green READY) [tier2]",
+   "pid": "S1",
+   "bb": [
+    257.0,
+    158.35,
+    619.94,
+    297.0,
+    198.35,
+    659.34
+   ]
+  },
+  {
+   "name": "Emission lamp: PATLITE LR4-302WJNW-RYG (red EMISSION, amber ARMED, green READY) [tier4]",
+   "pid": "S1",
+   "bb": [
+    257.0,
+    158.35,
+    659.94,
+    297.0,
+    198.35,
+    699.34
+   ]
+  },
+  {
+   "name": "Emission lamp: PATLITE LR4-302WJNW-RYG (red EMISSION, amber ARMED, green READY) [studs]",
+   "pid": "S1",
+   "bb": [
+    262.51,
+    161.85,
+    487.44,
+    291.49,
+    187.35,
+    499.44
+   ]
+  },
+  {
+   "name": "Emission lamp: PATLITE LR4-302WJNW-RYG (red EMISSION, amber ARMED, green READY) [cable]",
+   "pid": "S1",
+   "bb": [
+    273.25,
+    174.6,
+    459.44,
+    280.75,
+    182.1,
+    499.44
+   ]
+  },
+  {
+   "name": "Emission lamp: stack-light plate, 3 mm 6061 (this model)",
+   "pid": "S1",
+   "bb": [
+    217.0,
+    153.35,
+    496.44,
+    302.0,
+    203.35,
+    499.44
+   ]
+  },
+  {
+   "name": "Safety relay box: interlock station, IDEC FB3W-413Z [base]",
+   "pid": "S1",
+   "bb": [
+    359.99,
+    -352.0,
+    -272.6,
+    560.0,
+    -276.0,
+    -235.1
+   ]
+  },
+  {
+   "name": "Safety relay box: interlock station, IDEC FB3W-413Z [cover]",
+   "pid": "S1",
+   "bb": [
+    360.0,
+    -352.0,
+    -235.1,
+    560.0,
+    -276.0,
+    -213.1
+   ]
+  },
+  {
+   "name": "Safety relay box: interlock station, IDEC FB3W-413Z [screws]",
+   "pid": "S1",
+   "bb": [
+    363.9,
+    -348.1,
+    -213.7,
+    556.1,
+    -279.9,
+    -213.1
+   ]
+  },
+  {
+   "name": "Safety relay box: interlock station, IDEC FB3W-413Z [E-stop background label]",
+   "pid": "S1",
+   "bb": [
+    494.0,
+    -348.0,
+    -213.1,
+    534.0,
+    -280.0,
+    -212.8
+   ]
+  },
+  {
+   "name": "EMISSION ON lamp (red), IDEC HW1P-1FQD-R-24V [bezel]",
+   "pid": "S1",
+   "bb": [
+    391.55,
+    -328.45,
+    -224.1,
+    420.45,
+    -299.55,
+    -210.1
+   ]
+  },
+  {
+   "name": "EMISSION ON lamp (red), IDEC HW1P-1FQD-R-24V [lens]",
+   "pid": "S1",
+   "bb": [
+    394.25,
+    -325.75,
+    -210.1,
+    417.75,
+    -302.25,
+    -206.1
+   ]
+  },
+  {
+   "name": "EMISSION ON lamp (red), IDEC HW1P-1FQD-R-24V [unit]",
+   "pid": "S1",
+   "bb": [
+    396.0,
+    -323.7,
+    -257.45,
+    416.0,
+    -304.3,
+    -224.1
+   ]
+  },
+  {
+   "name": "RESET push button (blue), IDEC HW1B-M1F10-S [bezel]",
+   "pid": "S1",
+   "bb": [
+    427.5,
+    -328.5,
+    -222.5,
+    456.5,
+    -299.5,
+    -203.3
+   ]
+  },
+  {
+   "name": "RESET push button (blue), IDEC HW1B-M1F10-S [button, blocks]",
+   "pid": "S1",
+   "bb": [
+    430.2,
+    -334.7,
+    -262.5,
+    456.7,
+    -293.3,
+    -200.3
+   ]
+  },
+  {
+   "name": "RESET push button (blue), IDEC HW1B-M1F10-S [adapter]",
+   "pid": "S1",
+   "bb": [
+    427.3,
+    -332.5,
+    -241.6,
+    456.7,
+    -289.0,
+    -222.5
+   ]
+  },
+  {
+   "name": "RESET push button (blue), IDEC HW1B-M1F10-S [screws]",
+   "pid": "S1",
+   "bb": [
+    446.45,
+    -334.7,
+    -261.4,
+    452.25,
+    -293.3,
+    -255.6
+   ]
+  },
+  {
+   "name": "Key switch, 2 position, IDEC HW1K-2PB11 [bezel]",
+   "pid": "S1",
+   "bb": [
+    463.3,
+    -328.7,
+    -222.5,
+    492.7,
+    -299.3,
+    -200.1
+   ]
+  },
+  {
+   "name": "Key switch, 2 position, IDEC HW1K-2PB11 [cylinder, screws]",
+   "pid": "S1",
+   "bb": [
+    467.75,
+    -334.7,
+    -261.4,
+    488.25,
+    -293.3,
+    -200.0
+   ]
+  },
+  {
+   "name": "Key switch, 2 position, IDEC HW1K-2PB11 [key]",
+   "pid": "S1",
+   "bb": [
+    472.45,
+    -319.55,
+    -200.1,
+    483.55,
+    -308.45,
+    -182.6
+   ]
+  },
+  {
+   "name": "Key switch, 2 position, IDEC HW1K-2PB11 [adapter]",
+   "pid": "S1",
+   "bb": [
+    463.3,
+    -332.5,
+    -241.6,
+    492.7,
+    -289.0,
+    -222.5
+   ]
+  },
+  {
+   "name": "Key switch, 2 position, IDEC HW1K-2PB11 [blocks]",
+   "pid": "S1",
+   "bb": [
+    463.3,
+    -334.7,
+    -262.5,
+    492.7,
+    -293.3,
+    -230.1
+   ]
+  },
+  {
+   "name": "E-stop, 40 mm mushroom (3 NC), IDEC XW1E-BV403M-R [head]",
+   "pid": "S1",
+   "bb": [
+    494.0,
+    -334.0,
+    -205.7,
+    534.0,
+    -294.0,
+    -181.1
+   ]
+  },
+  {
+   "name": "E-stop, 40 mm mushroom (3 NC), IDEC XW1E-BV403M-R [bezel]",
+   "pid": "S1",
+   "bb": [
+    497.3,
+    -330.7,
+    -224.1,
+    530.7,
+    -297.3,
+    -205.7
+   ]
+  },
+  {
+   "name": "E-stop, 40 mm mushroom (3 NC), IDEC XW1E-BV403M-R [housing]",
+   "pid": "S1",
+   "bb": [
+    493.9,
+    -332.5,
+    -261.8,
+    532.5,
+    -295.5,
+    -224.1
+   ]
+  },
+  {
+   "name": "E-stop, 40 mm mushroom (3 NC), IDEC XW1E-BV403M-R [screws]",
+   "pid": "S1",
+   "bb": [
+    501.75,
+    -329.75,
+    -254.3,
+    526.25,
+    -298.25,
+    -253.3
+   ]
+  },
+  {
+   "name": "Station gland M20 (right end's knockout)",
+   "pid": "S1",
+   "bb": [
+    551.0,
+    -327.5,
+    -270.19,
+    586.5,
+    -300.5,
+    -239.01
+   ]
+  },
+  {
+   "name": "120 mm fan blowing on the enclosure (E7) [frame]",
+   "pid": "E7",
+   "bb": [
+    -49.5,
+    224.4,
+    -39.5,
+    69.5,
+    249.95,
+    79.5
+   ]
+  },
+  {
+   "name": "120 mm fan blowing on the enclosure (E7) [rotor]",
+   "pid": "E7",
+   "bb": [
+    -48.1,
+    225.9,
+    -38.89,
+    67.5,
+    248.45,
+    79.29
+   ]
+  },
+  {
+   "name": "120 mm fan blowing on the enclosure (E7) [label]",
+   "pid": "E7",
+   "bb": [
+    -9.5,
+    224.8,
+    0.5,
+    29.5,
+    225.4,
+    39.5
+   ]
+  },
+  {
+   "name": "120 mm fan blowing on the enclosure (E7) [leads]",
+   "pid": "E7",
+   "bb": [
+    60.37,
+    227.8,
+    -39.0,
+    69.0,
+    231.0,
+    -30.37
+   ]
+  },
+  {
+   "name": "120 mm fan blowing on the enclosure: finger guard",
+   "pid": "E7",
+   "bb": [
+    -48.4,
+    249.95,
+    -38.4,
+    68.4,
+    254.65,
+    78.4
+   ]
+  },
+  {
+   "name": "120 mm fan blowing on the enclosure: bracket",
+   "pid": "E7",
+   "bb": [
+    -73.0,
+    197.4,
+    -45.0,
+    93.0,
+    224.4,
+    85.0
+   ]
+  },
+  {
+   "name": "IP68 cable glands M16, back wall (spare)",
+   "pid": "H3",
+   "bb": [
+    -131.0,
+    189.4,
+    -45.4,
+    -109.0,
+    220.9,
+    -20.0
+   ]
+  },
+  {
+   "name": "IP68 cable glands M20, back wall (well-block leads)",
+   "pid": "H3",
+   "bb": [
+    -108.5,
+    188.4,
+    -25.59,
+    -81.5,
+    223.9,
+    5.59
+   ]
+  },
+  {
+   "name": "Zaber PS14S-48V37 supply (C5) [body]",
+   "pid": "C5",
+   "bb": [
+    -310.0,
+    -352.0,
+    -271.1,
+    -131.0,
+    -287.0,
+    -231.1
+   ]
+  },
+  {
+   "name": "Zaber PS14S-48V37 supply (C5) [feet]",
+   "pid": "C5",
+   "bb": [
+    -305.0,
+    -350.1,
+    -272.6,
+    -136.0,
+    -288.9,
+    -271.1
+   ]
+  },
+  {
+   "name": "Zaber PS14S-48V37 supply (C5) [label]",
+   "pid": "C5",
+   "bb": [
+    -256.5,
+    -340.5,
+    -271.1,
+    -184.5,
+    -298.5,
+    -270.8
+   ]
+  },
+  {
+   "name": "Zaber PS14S-48V37 supply (C5) [LED]",
+   "pid": "C5",
+   "bb": [
+    -158.65,
+    -340.4,
+    -231.7,
+    -157.35,
+    -334.6,
+    -231.3
+   ]
+  },
+  {
+   "name": "Zaber PS14S-48V37 supply (C5) [C14 inlet pins]",
+   "pid": "C5",
+   "bb": [
+    -303.05,
+    -327.5,
+    -255.1,
+    -295.05,
+    -311.5,
+    -245.1
+   ]
+  },
+  {
+   "name": "Zaber PS14S-48V37 supply (C5) [DC boot and cable, AC cord's C13 plug]",
+   "pid": "C5",
+   "bb": [
+    -355.0,
+    -340.0,
+    -262.1,
+    -89.01,
+    -304.0,
+    -240.1
+   ]
+  },
+  {
+   "name": "XY2-100 plug at the RTC4 (DB-25) [plug]",
+   "pid": "L7",
+   "bb": [
+    511.65,
+    258.63,
+    -168.94,
+    565.65,
+    312.33,
+    -153.54
+   ]
+  },
+  {
+   "name": "XY2-100 plug at the RTC4 (DB-25) [jackscrews]",
+   "pid": "L7",
+   "bb": [
+    512.53,
+    265.63,
+    -163.84,
+    564.77,
+    294.31,
+    -158.64
+   ]
+  },
+  {
+   "name": "XY2-100 plug at the head (DB-25) [plug]",
+   "pid": "L7",
+   "bb": [
+    -117.85,
+    -8.58,
+    472.39,
+    -64.15,
+    6.82,
+    526.39
+   ]
+  },
+  {
+   "name": "XY2-100 plug at the head (DB-25) [jackscrews]",
+   "pid": "L7",
+   "bb": [
+    -99.84,
+    -3.48,
+    473.27,
+    -71.15,
+    1.72,
+    525.51
+   ]
+  },
+  {
+   "name": "XY2-100 cable, RTC4 SCAN HEAD (DB-25) to the head's DIGITAL IN (DB-25), shielded twisted pairs",
+   "pid": "L7",
+   "bb": [
+    -188.1,
+    -5.13,
+    -165.49,
+    542.9,
+    424.25,
+    648.54
+   ]
+  },
+  {
+   "name": "+-15 V plug at the head (DB-9) [plug]",
+   "pid": "L6",
+   "bb": [
+    -112.55,
+    -8.58,
+    436.29,
+    -64.15,
+    6.82,
+    468.09
+   ]
+  },
+  {
+   "name": "+-15 V plug at the head (DB-9) [jackscrews]",
+   "pid": "L6",
+   "bb": [
+    -96.92,
+    -3.48,
+    437.1,
+    -71.15,
+    1.72,
+    467.29
+   ]
+  },
+  {
+   "name": "+-15 V cable, the cabinet's HDR-150-15 pair to the head's POWER IN (DB-9), 3 x 1.5 mm2 + shield",
+   "pid": "L6",
+   "bb": [
+    -231.55,
+    -4.88,
+    46.0,
+    489.0,
+    279.0,
+    663.29
+   ]
+  },
+  {
+   "name": "Head cooling water in hose, \u00d86 PU (L7)",
+   "pid": "L7",
+   "bb": [
+    -28.85,
+    -388.0,
+    -332.6,
+    301.0,
+    17.27,
+    555.29
+   ]
+  },
+  {
+   "name": "Head cooling water out hose, \u00d86 PU (L7)",
+   "pid": "L7",
+   "bb": [
+    -28.85,
+    -388.0,
+    -332.6,
+    292.0,
+    -13.38,
+    555.29
+   ]
+  },
+  {
+   "name": "Head purge air hose, \u00d86 PU (L7)",
+   "pid": "L7",
+   "bb": [
+    -51.85,
+    -388.0,
+    -332.6,
+    283.0,
+    -32.38,
+    588.29
+   ]
+  },
+  {
+   "name": "Laser control plug at the RTC4 (DE-9, slim hood) [plug]",
+   "pid": "L7",
+   "bb": [
+    567.7,
+    258.63,
+    -168.94,
+    598.5,
+    307.03,
+    -153.54
+   ]
+  },
+  {
+   "name": "Laser control plug at the RTC4 (DE-9, slim hood) [jackscrews]",
+   "pid": "L7",
+   "bb": [
+    568.0,
+    265.63,
+    -163.84,
+    598.2,
+    291.4,
+    -158.64
+   ]
+  },
+  {
+   "name": "Laser control plug at the laser (DB-25, socket position est.) [plug]",
+   "pid": "L7",
+   "bb": [
+    -350.0,
+    263.0,
+    -167.7,
+    -296.3,
+    317.0,
+    -152.3
+   ]
+  },
+  {
+   "name": "Laser control plug at the laser (DB-25, socket position est.) [jackscrews]",
+   "pid": "L7",
+   "bb": [
+    -343.0,
+    263.88,
+    -162.6,
+    -314.31,
+    316.12,
+    -157.4
+   ]
+  },
+  {
+   "name": "Laser control cable, RTC4 LASER (DE-9) to the laser's control socket (DB-25), shielded",
+   "pid": "L7",
+   "bb": [
+    -296.3,
+    286.25,
+    -164.99,
+    586.85,
+    448.75,
+    -96.25
+   ]
+  },
+  {
+   "name": "PC mains plug (IEC C13)",
+   "pid": "C1",
+   "bb": [
+    560.54,
+    264.0,
+    -227.5,
+    591.54,
+    312.0,
+    -205.5
+   ]
+  },
+  {
+   "name": "Mains cord to the PC (IEC C13, 18 AWG)",
+   "pid": "C1",
+   "bb": [
+    572.24,
+    312.0,
+    -352.6,
+    579.84,
+    583.2,
+    -212.69
+   ]
+  },
+  {
+   "name": "Mains cord into the cabinet (14 AWG SJOOW, 3 conductors)",
+   "pid": "C6",
+   "bb": [
+    581.75,
+    339.75,
+    -352.6,
+    592.25,
+    584.65,
+    113.5
+   ]
+  },
+  {
+   "name": "Ethernet plug at the PC",
+   "pid": "C2",
+   "bb": [
+    578.84,
+    263.0,
+    -104.58,
+    591.84,
+    301.0,
+    -90.58
+   ]
+  },
+  {
+   "name": "Ethernet, the PC to the Pi node (Cat 6 S/FTP patch cable)",
+   "pid": "C2",
+   "bb": [
+    582.33,
+    301.0,
+    -100.58,
+    590.0,
+    334.83,
+    113.5
+   ]
+  },
+  {
+   "name": "Interlock-station cable: E-stop (2 x NC + 1 NC to K1), key switch, RESET, lamp; 12 x 0.5 mm2, oil-resistant",
+   "pid": "S1",
+   "bb": [
+    582.5,
+    -318.5,
+    -259.1,
+    739.5,
+    379.5,
+    113.5
+   ]
+  },
+  {
+   "name": "Stack-light cable, 5 x 0.5 mm2 (red, amber, green, buzzer, 0 V)",
+   "pid": "S1",
+   "bb": [
+    274.0,
+    175.35,
+    -103.0,
+    540.0,
+    348.0,
+    459.44
+   ]
+  },
+  {
+   "name": "Laser INTERLOCK plug (DB-9 est.; the EOS unit's connector is to be mapped on arrival) [plug]",
+   "pid": "S1",
+   "bb": [
+    -350.0,
+    329.1,
+    -167.7,
+    -301.6,
+    360.9,
+    -152.3
+   ]
+  },
+  {
+   "name": "Laser INTERLOCK plug (DB-9 est.; the EOS unit's connector is to be mapped on arrival) [jackscrews]",
+   "pid": "S1",
+   "bb": [
+    -343.0,
+    329.9,
+    -162.6,
+    -317.23,
+    360.1,
+    -157.4
+   ]
+  },
+  {
+   "name": "Laser interlock cable, the G9SE's outputs (13-14, 23-24) to the laser's INTERLOCK, 4 x 0.5 mm2 + shield",
+   "pid": "S1",
+   "bb": [
+    -301.6,
+    307.0,
+    -163.0,
+    540.0,
+    348.0,
+    116.5
+   ]
+  },
+  {
+   "name": "Heater and thermocouple harness: 4 x 1.5 mm2 heater pairs + 2 type K pairs (shielded) in a sleeve",
+   "pid": "H2",
+   "bb": [
+    14.5,
+    -118.5,
+    -240.5,
+    490.5,
+    350.5,
+    111.0
+   ]
+  },
+  {
+   "name": "Well-block heater and TC cable, back-wall gland to the cabinet (H2)",
+   "pid": "H2",
+   "bb": [
+    -100.5,
+    223.9,
+    -15.5,
+    490.5,
+    315.5,
+    113.5
+   ]
+  },
+  {
+   "name": "Fan cable, 2 x 0.5 mm2",
+   "pid": "E7",
+   "bb": [
+    71.5,
+    234.93,
+    -31.75,
+    539.25,
+    279.43,
+    116.5
+   ]
+  },
+  {
+   "name": "Zaber 48 V cord, on from motion-powder's part to the PS14S-48V37's DC boot (C5)",
+   "pid": "C5",
+   "bb": [
+    -348.5,
+    -336.3,
+    -272.6,
+    -37.5,
+    239.5,
+    -248.6
+   ]
+  },
+  {
+   "name": "Zaber AC cord, IEC C13 to NEMA 5-15P (C5)",
+   "pid": "C5",
+   "bb": [
+    -399.8,
+    -403.8,
+    -372.6,
+    -355.0,
+    -315.7,
+    -247.3
+   ]
+  },
+  {
+   "name": "Thermocouple socket, Labfacility IM-K-F, on the window ring patch's plug (MCC 134 ch0)",
+   "pid": "C7",
+   "bb": [
+    96.15,
+    0.2,
+    166.03,
+    127.3,
+    16.8,
+    174.03
+   ]
+  },
+  {
+   "name": "Type K extension cable, window ring patch to the MCC 134 ch0 (C7)",
+   "pid": "C7",
+   "bb": [
+    127.3,
+    6.5,
+    88.0,
+    487.0,
+    12.0,
+    172.03
+   ]
+  },
+  {
+   "name": "Thermocouple socket, Labfacility IM-K-F, on the beam tube patch's plug (MCC 134 ch1)",
+   "pid": "C7",
+   "bb": [
+    96.15,
+    25.2,
+    166.03,
+    127.3,
+    41.8,
+    174.03
+   ]
+  },
+  {
+   "name": "Type K extension cable, beam tube patch to the MCC 134 ch1 (C7)",
+   "pid": "C7",
+   "bb": [
+    127.3,
+    31.5,
+    88.0,
+    487.0,
+    37.0,
+    172.03
+   ]
+  }
+ ],
+ "P": {
+  "deck_t": 10.0,
+  "so_l": 12.7,
+  "so_d": 6.35,
+  "so_xy": 33.0,
+  "bore": 40.0,
+  "plate_d": 39.8,
+  "sub_t": 6.0,
+  "hp_t": 24.0,
+  "heater_d": 6.0,
+  "heater_l": 20.0,
+  "heater_r": 11.5,
+  "spreader_x": 26.0,
+  "rod_od": 12.7,
+  "rod_wall": 0.89,
+  "socket": 8.0,
+  "plug_l": 15.0,
+  "rope": 3.0,
+  "pz_top": 5.0,
+  "pz_bot": -15.0,
+  "rc_travel": 101.6,
+  "rc_x0": 5.0,
+  "rc_y": 82.0,
+  "rc_w": 45.0,
+  "rc_h": 21.0,
+  "hopper_v": 6.0,
+  "hopper_slit": 1.5,
+  "hopper_lip_z": 1.0,
+  "cord_d": 3.0,
+  "hx_default": 37.5,
+  "ovf_y": 22.0,
+  "box_t": 1.9049999999999998,
+  "cube_frame": 304.79999999999995,
+  "cube_plate": 301.75,
+  "cube_plate_t": 15.24,
+  "cube_boss": 7.62,
+  "cube_open": 256.54,
+  "vs_h": 73.0,
+  "vs_travel": 20.0,
+  "blk_h": 40.0,
+  "rod_end_z": 18.0,
+  "gap_top": 3.0,
+  "gland_t": 12.0,
+  "gland_screw": 12.5,
+  "lens_wd": 299.5,
+  "lens_ffl": 348.1,
+  "lens_d": 119.8,
+  "lens_l": 48.60000000000002,
+  "efl": 254.4,
+  "head_obj_x": 57.15,
+  "head_disp": 29.88,
+  "head_in_z": 30.0,
+  "pivot": 394.3,
+  "fiber_R": 145.0,
+  "fiber_lead": 150.0,
+  "cs_id": 44.0,
+  "cs_z": 130.0,
+  "window_d": 50.8,
+  "window_t": 9.53,
+  "beam_d": 5.0,
+  "field_d": 40.0,
+  "bench_z": -272.6,
+  "rail_dy": 133.35,
+  "post": 45.0,
+  "front_post_gap": 25.0,
+  "knee": 120.0,
+  "knee_front": 80.0,
+  "head_flange": 83.0,
+  "head_gusset_w": 55.0,
+  "head_gusset_stop": 2.0,
+  "door_open_deg": 21.0,
+  "bed_floor": 62.7,
+  "dz_cube": 13.335,
+  "cube_in": 289.55999999999995,
+  "box_t_old": 1.9,
+  "lead_x": -95.0,
+  "focus_shift_box": 1.860927152317881,
+  "glass_head_box": 6.1,
+  "lens_wd_box": 298.0919426048565,
+  "lens_ffl_box": 346.69194260485654,
+  "beam_clip_w": 2.0,
+  "cam_f_t3": 8.0
+ }
+}
