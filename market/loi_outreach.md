@@ -142,8 +142,8 @@ Thanks,
 Hi [name],
 
 I'm [name] at BYU's Vertical Cloud Lab in Provo, Utah. We're building a small laser powder-bed printer, first in
-AlSi10Mg, and working on new aluminum alloys for space. Our first print reconstructs the aperture end of the PolarCube
-118.75 GHz corrugated feed horn that CU Boulder and NIST measured in 2017: 0.28 mm teeth on a 0.84 mm pitch.
+AlSi10Mg, and developing aluminum alloys for space. Our first print reconstructs the aperture end of the PolarCube
+118.75 GHz corrugated feed horn that CU Boulder designed and NIST measured in 2017: 0.28 mm teeth on a 0.84 mm pitch.
 
 <!-- hook -->[Organization] builds [antennas, radiometers or payloads], so you know how fine a printed horn has to be.<!-- /hook --> We're
 applying to [program] and would like a short, non-binding letter: the horns or waveguides you'd want, roughly how
