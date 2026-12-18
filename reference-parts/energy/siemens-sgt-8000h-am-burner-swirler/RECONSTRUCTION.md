@@ -13,7 +13,7 @@ Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its 
 | Id | Source | License | Used for |
 |---|---|---|---|
 | S1 | [Improving efficiency of micro gas turbine systems by integration of combustor and recuperator by additive manufacturing](https://doi.org/10.1007/s00170-023-11396-z) (Int. J. Adv. Manuf. Technol., 2023) | copyrighted, cited only | 16-part LPBF build of SGT-8000H swirlers/burners; photo not scaled (catalog row; not re-read) |
-| S2 | [Edison literature search: industrial and power-generation gas turbines](edison/gas-turbines-power/answer.md) (this repository, edison/gas-turbines-power/answer.md, 2026-12-17) | search summary (ours) | summary |
+| S2 | [Edison literature search: industrial and power-generation gas turbines](../edison/gas-turbines-power/answer.md) (this repository, edison/gas-turbines-power/answer.md, 2026-12-17) | search summary (ours) | summary |
 
 No third-party image that is not public domain or openly licensed is committed; such sources are cited above by link and figure.
 

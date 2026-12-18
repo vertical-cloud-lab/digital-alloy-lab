@@ -13,7 +13,7 @@ Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its 
 | Id | Source | License | Used for |
 |---|---|---|---|
 | S1 | [Doosan Achieves Unmatched Efficiency in Gas Turbine Parts](https://3d.eos.info/case-study-doosan) (EOS case study, n.d.) | copyrighted, cited only | page read for this reconstruction: several EOS 3D printing systems (no model named); nozzle production lead time cut by 50 %; complex internal channel design cut unmixed fuel by 68 %; NOx as low as 15 ppm and CO 10 ppm; no dimensions, material or part count |
-| S2 | [Edison literature search: industrial and power-generation gas turbines](edison/gas-turbines-power/answer.md) (this repository, edison/gas-turbines-power/answer.md, 2026-12-17) | search summary (ours) | summary |
+| S2 | [Edison literature search: industrial and power-generation gas turbines](../edison/gas-turbines-power/answer.md) (this repository, edison/gas-turbines-power/answer.md, 2026-12-17) | search summary (ours) | summary |
 
 No third-party image that is not public domain or openly licensed is committed; such sources are cited above by link and figure.
 

@@ -13,7 +13,7 @@ Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its 
 | Id | Source | License | Used for |
 |---|---|---|---|
 | S1 | [Wire arc additive manufacturing for subsea components: the first of a kind 3D printed subsea flange](https://doi.org/10.4043/32364-MS) (Offshore Technology Conference, OTC-32364-MS, 2022) | copyrighted, cited only | title and abstract: WAAM subsea flange qualification (the flange size, alloy and standard are not read for this model) |
-| S2 | [Edison literature search: oil and gas](edison/oil-gas/answer.md) (this repository, edison/oil-gas/answer.md, 2026-12-17) | search summary (ours) | summary |
+| S2 | [Edison literature search: oil and gas](../edison/oil-gas/answer.md) (this repository, edison/oil-gas/answer.md, 2026-12-17) | search summary (ours) | summary |
 
 No third-party image that is not public domain or openly licensed is committed; such sources are cited above by link and figure.
 

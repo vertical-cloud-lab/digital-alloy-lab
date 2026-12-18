@@ -13,8 +13,8 @@ Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its 
 | Id | Source | License | Used for |
 |---|---|---|---|
 | S1 | [Technical and economic feasibility study of metal 3D printing in the chemical industry: application to pump impellers (doctoral thesis, Hernandez)]() (as cited by the Edison answer, 2023) | copyrighted, cited only | Ti-6Al-4V impeller for pump O: 230 x 60 mm, 16 vanes, 2.990 kg (original 5.247 kg, 43% lighter), RenAM 500, 2,056 layers of 60 um, 40 h 38 min; heat treatment, machining, penetrant NDT, ISO 1940 balancing; installed June 2022; read through the Edison literature answer, not the full text |
-| S2 | [Edison literature search: oil and gas](edison/oil-gas/answer.md) (this repository, edison/oil-gas/answer.md, 2026-12-17) | search summary (ours) | summary |
-| S3 | [Edison literature search: geothermal, hydropower, wind, grid and plant spares](edison/geothermal-hydro-plant-spares/answer.md) (this repository, edison/geothermal-hydro-plant-spares/answer.md, 2026-12-17) | search summary (ours) | summary; table row 'Ti-6Al-4V impeller for centrifugal pump O' |
+| S2 | [Edison literature search: oil and gas](../edison/oil-gas/answer.md) (this repository, edison/oil-gas/answer.md, 2026-12-17) | search summary (ours) | summary |
+| S3 | [Edison literature search: geothermal, hydropower, wind, grid and plant spares](../edison/geothermal-hydro-plant-spares/answer.md) (this repository, edison/geothermal-hydro-plant-spares/answer.md, 2026-12-17) | search summary (ours) | summary; table row 'Ti-6Al-4V impeller for centrifugal pump O' |
 
 No third-party image that is not public domain or openly licensed is committed; such sources are cited above by link and figure.
 

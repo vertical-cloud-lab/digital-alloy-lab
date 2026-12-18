@@ -13,7 +13,7 @@ Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its 
 | Id | Source | License | Used for |
 |---|---|---|---|
 | S1 | [Siemens sets innovation milestone: first 3D-printed parts for industrial steam turbine](https://press.siemens.com/global/en/feature/siemens-sets-innovation-milestone-first-3d-printed-parts-industrial-steam-turbine) (Siemens, n.d.) | copyrighted, cited only | page read: two oil sealing rings 3D-printed from metal for an SST-300 at JSW Steel, Salem, India; lead time cut by up to 40 %; no size, alloy or drawing |
-| S2 | [Edison literature search: industrial and power-generation gas turbines](edison/gas-turbines-power/answer.md) (this repository, edison/gas-turbines-power/answer.md, 2026-12-17) | search summary (ours) | summary |
+| S2 | [Edison literature search: industrial and power-generation gas turbines](../edison/gas-turbines-power/answer.md) (this repository, edison/gas-turbines-power/answer.md, 2026-12-17) | search summary (ours) | summary |
 
 No third-party image that is not public domain or openly licensed is committed; such sources are cited above by link and figure.
 

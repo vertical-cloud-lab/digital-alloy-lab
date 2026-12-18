@@ -14,7 +14,7 @@ Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its 
 |---|---|---|---|
 | S1 | [Geothermal additive manufacturing case study (Geothermal Rising 2021; Polsky et al.)](https://doi.org/10.2172/1888139) (ORNL and Sandia National Laboratories, OSTI, 2021) | US government work | topology-optimized Auto Indexer vane-motor rotor; LPBF on an AddUp FormUp 350 in gas-atomized 18Ni300 maraging steel; post-machined and nitrided; about 50% lower rotational inertia; printed masses within 1.6% of CAD; read through the Edison literature answer |
 | S2 | [Study of additive manufacturing applications to geothermal technologies: final project report](https://doi.org/10.2172/1778076) (ORNL and Sandia, OSTI, 2021) | US government work | context: AM for geothermal drilling tools |
-| S3 | [Edison literature search: geothermal, hydropower, wind, grid and plant spares](edison/geothermal-hydro-plant-spares/answer.md) (this repository, edison/geothermal-hydro-plant-spares/answer.md, 2026-12-17) | search summary (ours) | summary |
+| S3 | [Edison literature search: geothermal, hydropower, wind, grid and plant spares](../edison/geothermal-hydro-plant-spares/answer.md) (this repository, edison/geothermal-hydro-plant-spares/answer.md, 2026-12-17) | search summary (ours) | summary |
 
 No third-party image that is not public domain or openly licensed is committed; such sources are cited above by link and figure.
 

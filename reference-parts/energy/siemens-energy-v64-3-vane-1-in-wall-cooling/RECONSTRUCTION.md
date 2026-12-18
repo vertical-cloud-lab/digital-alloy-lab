@@ -13,7 +13,7 @@ Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its 
 | Id | Source | License | Used for |
 |---|---|---|---|
 | S1 | [Additively Manufactured Turbine Vane 1 with In-Wall Cooling Design](https://events.sme.org/event/rapid-tct-2025/planning/UGxhbm5pbmdfODgyOTM3) (Siemens Energy, RAPID + TCT 2025 session page (SME), 2025) | copyrighted, cited only | V64.3 vane 1 printed with in-wall cooling; 25 % less cooling air; in service since 2021 (catalog row; abstract only) |
-| S2 | [Edison literature search: industrial and power-generation gas turbines](edison/gas-turbines-power/answer.md) (this repository, edison/gas-turbines-power/answer.md, 2026-12-17) | search summary (ours) | summary |
+| S2 | [Edison literature search: industrial and power-generation gas turbines](../edison/gas-turbines-power/answer.md) (this repository, edison/gas-turbines-power/answer.md, 2026-12-17) | search summary (ours) | summary |
 
 No third-party image that is not public domain or openly licensed is committed; such sources are cited above by link and figure.
 

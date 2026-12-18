@@ -13,7 +13,7 @@ Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its 
 | Id | Source | License | Used for |
 |---|---|---|---|
 | S1 | [Additive manufacture and the gas turbine combustor: challenges and opportunities to enable low-carbon fuel flexibility]() (Cardiff University review (as cited by the Edison answer; not read for this reconstruction), 2021) | copyrighted, cited only | HA fuel-air mixing nozzle and DLN 2.6e premixers printed by DMLM; thousands of brazed joints removed; 30+ printed concepts rig tested; about 50 vol% H2 tested |
-| S2 | [Edison literature search: industrial and power-generation gas turbines](edison/gas-turbines-power/answer.md) (this repository, edison/gas-turbines-power/answer.md, 2026-12-17) | search summary (ours) | summary of S1 and press items |
+| S2 | [Edison literature search: industrial and power-generation gas turbines](../edison/gas-turbines-power/answer.md) (this repository, edison/gas-turbines-power/answer.md, 2026-12-17) | search summary (ours) | summary of S1 and press items |
 
 No third-party image that is not public domain or openly licensed is committed; such sources are cited above by link and figure.
 

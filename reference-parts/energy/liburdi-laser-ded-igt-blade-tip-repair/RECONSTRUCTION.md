@@ -14,7 +14,7 @@ Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its 
 |---|---|---|---|
 | S1 | [The development of weldable nickel-based superalloys and technologies for repair and additive manufacturing of turbine engine components](https://doi.org/10.31399/asm.cp.am-epri-2024p0650) (Liburdi, ASM/EPRI Advances in Materials Technology for Fossil Power Plants 2024, 2024) | copyrighted, cited only | LW-series repair alloys; tip repairs on IGT row-1 and single-crystal HP blades (catalog row; not read for this reconstruction) |
 | S2 | [Turbine blade tip repair by laser directed energy deposition additive manufacturing using a Rene 142-MERL 72 powder blend](https://doi.org/10.3390/jmmp5010021) (J. Manuf. Mater. Process. 5(1):21, 2021) | CC BY 4.0 | 4275M72 (75 wt% Rene 142 + 25 wt% MERL 72) laser DED deposits on Haynes 230 plates, creep at 1,255 K; no blade drawing (catalog row; figures not scaled for this model) |
-| S3 | [Edison literature search: industrial and power-generation gas turbines](edison/gas-turbines-power/answer.md) (this repository, edison/gas-turbines-power/answer.md, 2026-12-17) | search summary (ours) | summary |
+| S3 | [Edison literature search: industrial and power-generation gas turbines](../edison/gas-turbines-power/answer.md) (this repository, edison/gas-turbines-power/answer.md, 2026-12-17) | search summary (ours) | summary |
 
 No third-party image that is not public domain or openly licensed is committed; such sources are cited above by link and figure.
 

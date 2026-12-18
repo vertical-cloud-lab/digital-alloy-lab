@@ -13,7 +13,7 @@ Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its 
 | Id | Source | License | Used for |
 |---|---|---|---|
 | S1 | [Additive manufacture and the gas turbine combustor: challenges and opportunities to enable low-carbon fuel flexibility]() (Cardiff University review (as cited by the Edison answer; not read for this reconstruction), 2021) | copyrighted, cited only | Solar Turbines AM fuel nozzle in Alloy X (catalog row) |
-| S2 | [Edison literature search: industrial and power-generation gas turbines](edison/gas-turbines-power/answer.md) (this repository, edison/gas-turbines-power/answer.md, 2026-12-17) | search summary (ours) | summary; names ASME GT2024-122064 (not read) |
+| S2 | [Edison literature search: industrial and power-generation gas turbines](../edison/gas-turbines-power/answer.md) (this repository, edison/gas-turbines-power/answer.md, 2026-12-17) | search summary (ours) | summary; names ASME GT2024-122064 (not read) |
 
 No third-party image that is not public domain or openly licensed is committed; such sources are cited above by link and figure.
 

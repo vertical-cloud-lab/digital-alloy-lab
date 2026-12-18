@@ -13,7 +13,7 @@ Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its 
 | Id | Source | License | Used for |
 |---|---|---|---|
 | S1 | [A general framework for designing 3D impellers using topology optimization and additive manufacturing (Meli, Furferi, Rindi, Ridolfi, Volpe, Buonamici)](https://doi.org/10.1109/ACCESS.2020.2982841) (IEEE Access 8:60259-60269, 2020) | CC BY 4.0 | static and modal topology optimization of a closed centrifugal-compressor impeller, printed in IN718 on an EOS M400 (DMLS); about 30% lighter than the reference impeller; recommended build orientation about 45 deg to horizontal; optimized geometry in Fig. 10, printed prototype in Fig. 11, results in Tables 6-7; read through search summaries and the Edison answer, not the full text |
-| S2 | [Edison literature search: oil and gas](edison/oil-gas/answer.md) (this repository, edison/oil-gas/answer.md, 2026-12-17) | search summary (ours) | summary |
+| S2 | [Edison literature search: oil and gas](../edison/oil-gas/answer.md) (this repository, edison/oil-gas/answer.md, 2026-12-17) | search summary (ours) | summary |
 
 No third-party image that is not public domain or openly licensed is committed; such sources are cited above by link and figure.
 

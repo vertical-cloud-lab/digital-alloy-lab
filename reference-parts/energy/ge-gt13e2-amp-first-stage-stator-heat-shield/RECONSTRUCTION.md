@@ -13,7 +13,7 @@ Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its 
 | Id | Source | License | Used for |
 |---|---|---|---|
 | S1 | [Hot off the press: 3D printing pushed turbine to new highs](https://www.ge.com/news/reports/hot-off-press-3d-printing-pushed-turbine-new-highs) (GE, 2018-06-19) | copyrighted, cited only | first-stage stator heat shield of the GT13E2 for the AMP upgrade at Vattenfall Berlin Mitte; casings above 1,200 C; 40 shields per row, up to 20 printed at once; printed trial parts ran three years; up to 21 MW, 2.1 % efficiency, 48,000 h service interval (catalog row; page not re-read) |
-| S2 | [Edison literature search: industrial and power-generation gas turbines](edison/gas-turbines-power/answer.md) (this repository, edison/gas-turbines-power/answer.md, 2026-12-17) | search summary (ours) | summary |
+| S2 | [Edison literature search: industrial and power-generation gas turbines](../edison/gas-turbines-power/answer.md) (this repository, edison/gas-turbines-power/answer.md, 2026-12-17) | search summary (ours) | summary |
 
 No third-party image that is not public domain or openly licensed is committed; such sources are cited above by link and figure.
 

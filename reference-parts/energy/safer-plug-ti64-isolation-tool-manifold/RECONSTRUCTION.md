@@ -13,7 +13,7 @@ Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its 
 | Id | Source | License | Used for |
 |---|---|---|---|
 | S1 | [A review on additive manufacturing and its way into the oil and gas industry](https://doi.org/10.1039/C8RA03194K) (RSC Advances, 2018) | open access; CC BY per Europe PMC and OpenAlex (publisher page not checked); cited only | Safer Plug titanium gateway manifold for a pipeline isolation tool: LPBF Ti-6Al-4V, internal hydraulic channels down to 1 mm, section views of the CAD; the tool fits 6 in pipe; read through the Edison literature answer |
-| S2 | [Edison literature search: oil and gas](edison/oil-gas/answer.md) (this repository, edison/oil-gas/answer.md, 2026-12-17) | search summary (ours) | summary |
+| S2 | [Edison literature search: oil and gas](../edison/oil-gas/answer.md) (this repository, edison/oil-gas/answer.md, 2026-12-17) | search summary (ours) | summary |
 
 No third-party image that is not public domain or openly licensed is committed; such sources are cited above by link and figure.
 

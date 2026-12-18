@@ -2,8 +2,9 @@
 
 Copied from vertical-cloud-lab/aerospace-am-reference-parts@561a5fa (`_lib/refpart.py`) for the energy field
 (digital-alloy-lab issue 578). Changes: handbook densities for energy alloys added to DENSITY, and `_section()` cuts a
-copy of the part (so the section boolean can't loosen the original's tolerances before `finish()` checks its validity);
-nothing else, so part folders built here stay compatible with the aerospace repo.
+copy of the part (so the section boolean can't loosen the original's tolerances before `finish()` checks its validity),
+and RECONSTRUCTION.md links a source path inside the field folder (such as `edison/.../answer.md`) as `../` from the part
+folder; nothing else, so part folders built here stay compatible with the aerospace repo.
 
 Every part folder has a `build.py` that defines its dimensions as `Dim` records (value, source, uncertainty),
 builds the solid with CadQuery and calls `finish()`, which writes:
@@ -482,7 +483,9 @@ def write_md(part: Part, rec: dict, here: Path):
           "[`render.png`](render.png). Rebuild with `python build.py` in the CadQuery environment.", "",
           "![render](render.png)", "", "## Sources", "", "| Id | Source | License | Used for |", "|---|---|---|---|"]
     for s_ in part.sources:
-        L.append(f"| {s_.id} | [{s_.title}]({s_.url}) ({s_.org}, {s_.date}) | {s_.license} | {s_.used_for} |")
+        # field-folder paths (e.g. the edison/ searches) are written relative to this part folder
+        url = s_.url if "://" in s_.url or not (here.parent / s_.url).exists() else f"../{s_.url}"
+        L.append(f"| {s_.id} | [{s_.title}]({url}) ({s_.org}, {s_.date}) | {s_.license} | {s_.used_for} |")
     if part.images:
         L += ["", "Committed reference images (public domain or openly licensed only):", ""]
         for f, sid, lic, what in part.images:

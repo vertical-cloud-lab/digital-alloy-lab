@@ -13,7 +13,7 @@ Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its 
 | Id | Source | License | Used for |
 |---|---|---|---|
 | S1 | [AM enabled injection systems for enhanced fuel flexibility](https://doi.org/10.1051/e3sconf/202566301012) (E3S Web of Conferences 663:01012 (IGTC 2025, University of Stuttgart), 2025) | CC BY 4.0 | sec. 3.4 and Table 4: injector I_mt,d of 19 micro-tubes, OD 800 um / ID 400 um, tip OD 6.0 mm or just below, 342 jet-in-crossflow holes of 250 um over 2.0 mm of each tube, fed by a 2 mm bore; I_mt,s the same with porous caps (porosity 0.32); crown injector I_cr of 6 curved 1.2 / 0.8 mm tubes, 85 mm overall (Fig. 3d label); three centering winglets, compression-fitting mount (sec. 3.1); 6 mm combustor nozzle with a separate AM IN718 porous pilot plate (no dimensions); LPBF on a TruPrint 1000, 75 W, 1,000 mm/s, 20 um layers, 30 um spot (Tables 2-3) |
-| S2 | [Edison literature search: hydrogen, fuel cells, electrolyzers, CSP and compact heat exchangers](edison/hydrogen-fuelcells-csp-hx/answer.md) (this repository, edison/hydrogen-fuelcells-csp-hx/answer.md, 2026-12-17) | search summary (ours) | summary |
+| S2 | [Edison literature search: hydrogen, fuel cells, electrolyzers, CSP and compact heat exchangers](../edison/hydrogen-fuelcells-csp-hx/answer.md) (this repository, edison/hydrogen-fuelcells-csp-hx/answer.md, 2026-12-17) | search summary (ours) | summary |
 
 No third-party image that is not public domain or openly licensed is committed; such sources are cited above by link and figure.
 
