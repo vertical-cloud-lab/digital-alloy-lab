@@ -31,8 +31,8 @@ with a bot check, so the 2026 MT-LB follow-up paper is read only through Edison'
 as read through a search summary have no archived copy, or their copy holds only the page frame.
 Edison searches (`edison/`) found leads; each part's facts come from the primary or press sources the row cites.
 On 2026-12-18 every stored quote was checked against its source, after eight reworded or paraphrased ones were
-replaced with the page's own words. `check_quotes.py --archive` finds 423 of the 500 word for word: 325 on the
-live page and 98 in the copy that [`quote_archive.csv`](quote_archive.csv) lists for a page that refuses the
+replaced with the page's own words. `check_quotes.py --archive` finds 429 of the 506 word for word: 327 on the
+live page and 102 in the copy that [`quote_archive.csv`](quote_archive.csv) lists for a page that refuses the
 runner or holds no full text (an Internet Archive snapshot of the same page, or the open full text behind a DOI
 or repository landing page). The same matching finds all 45 quotes from the 2022 MT-LB paper in its open-access
 PDF, which its new host serves only to browser-like clients, and 10 of the 20 from SAGE's 2026 MT-LB paper in the
@@ -41,7 +41,10 @@ excerpts too, split by the paper's second column, and were checked by eye, as wa
 its PDF. Three more were read on the live page through a fetch tool (BAE Systems' spare-parts story and an army.mil
 cold spray story). That leaves five from an SAE paper behind a paywall, read in an earlier run, and
 three on two pages this check couldn't read: SIG's suppressor brochure, which a script draws in the browser, and
-an SME exhibitor page behind a login. `check_numbers.py` then compares the numbers each cell attributes to a
+an SME exhibitor page behind a login. Of the 242 web sources cited, nine store no quote: a video, a screenshot,
+Meltio's defense page (which doesn't name its part), two papers the runner can't open (Taylor & Francis and
+Elsevier), and four press or company pages that refuse the runner and have no usable archive copy (UPI and three
+SPEE3D pages). `check_numbers.py` then compares the numbers each cell attributes to a
 source with that source's text. Apart from unit conversions, dates, paywalled full texts and numbers read off a
 figure (the AGT1500 repair costs, from a table drawn as an image in the 2023 review's Fig. 4), it found two that
 the cited source doesn't state, both fixed: the Jointless Hull machine's print volume now cites the May 2024
