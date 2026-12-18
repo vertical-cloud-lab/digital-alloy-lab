@@ -70,6 +70,16 @@ SECTIONS = {
          "features (5.4 mm bore in an 11.3 mm ringed recess) among the 4.6 mm flow holes on the half-pitch grid, "
          "the hole pattern of the Alloy 718 plate in ANL's NDT study"),
     ],
+    "westinghouse-am-flow-plates-vver-440-nova-e": [
+        ("bottom-plate-strip-100x45", "box", dict(x0=-135.09, x1=-35.09, y0=-22.5, y1=22.5, z0=21.5, z1=32.5), 1.0,
+         "a full-size 100 x 45 mm strip of the bottom plate through the hub, its top 11 mm: the 6 mm face sheet with "
+         "5.5 mm rod holes and 5.6 mm flow holes on the 12.2 mm triangular lattice (about 1.5 mm ligaments) and 5 mm "
+         "of the 9.4 mm tubes below; flip it to print face down"),
+        ("top-plate-corner-pin", "box", dict(x0=133.9, x1=161.9, y0=-12.0, y1=12.0, z0=18.5, z1=33.0), 1.0,
+         "one full-size corner of the top plate: the 9 mm corner boss with the last 9.5 mm of its integral 5 mm pin "
+         "(the one-piece pin is what removed the welds), the spoke end and the corners of rings 5 and 6 (1.5 x 5 mm "
+         "ribs); flip it to print ribs down, pin up"),
+    ],
     "lanl-ornl-lpbf-316l-microreactor-seven-hole-monolith-block": [
         ("seven-hole-slice-0.8x", "box", dict(x0=-34.0, x1=34.0, y0=-30.0, y1=30.0, z0=0.0, z1=13.75), 0.8,
          "a slice across the hex block at 0.8x (53 x 46 x 11 mm): the central heat-pipe hole and six heater holes "

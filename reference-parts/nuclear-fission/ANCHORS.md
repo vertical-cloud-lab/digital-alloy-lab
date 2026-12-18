@@ -10,7 +10,7 @@ every unit price is an estimate. Customers are named only as organizations.
 
 | | A. LWR debris-filtering bottom nozzles and filters | B. Test-reactor capsules and small in-core hardware | C. Obsolete spares for operating plants |
 |---|---|---|---|
-| Printed parts in the catalog | Westinghouse AMBN (Farley, 2024), StrongHold (Olkiluoto 2, Oskarshamn 3, 2022), Framatome (Ringhals 4, 2024; Forsmark 3; Gösgen), KEPCO NF, NovaTech, CNNC, NUCOBAM, Westinghouse 718 plate (Argonne NDE) | ORNL LPBF 316H and 316L HFIR rabbits, 316H ATR salt liners, salt radiolysis capsules, TCR thin-wall tubes | Krško, Dukovany and KHNP impellers, EDF obturator, Neles valve housing, Ringhals supports, Surry lock ring, KSB and Sulzer impellers, Kinectrics manifold, EPRI 316L data-package parts |
+| Printed parts in the catalog | Westinghouse AMBN (Farley, 2024), StrongHold (Olkiluoto 2, Oskarshamn 3, 2022), Framatome (Ringhals 4, 2024; Forsmark 3; Gösgen), KEPCO NF, NovaTech, CNNC, NUCOBAM, Westinghouse 718 plate (Argonne NDE), Westinghouse VVER-440 flow plates (serial production since 2023) | ORNL LPBF 316H and 316L HFIR rabbits, 316H ATR salt liners, salt radiolysis capsules, TCR thin-wall tubes | Krško, Dukovany and KHNP impellers, EDF obturator, Neles valve housing, Ringhals supports, Leibstadt piping bracket, Surry lock ring, KSB and Sulzer impellers, Kinectrics manifold, EPRI 316L data-package parts |
 | Material now | Alloy 718, 316L, stainless | 316H, 316L | 316L and other stainless steels, 17-4PH, low-alloy steel |
 | Buyers | fuel vendors (3 in the US); utilities choose at reload | ORNL (HFIR), INL (ATR), NSUF users, DOE AMMT, advanced-reactor developers | utilities and their parts suppliers and dedicating entities |
 | Volume | about 7,600 assemblies a year in the US, about 19,000 worldwide (est.); one nozzle or tie plate each | up to about 600 HFIR rabbits a year (most now machined aluminum), plus ATR and MITR capsules | thousands of obsolete items per plant; a small critical subset needs a new-made part each year |
@@ -31,7 +31,10 @@ are the [StrongHold BWR filter](westinghouse-stronghold-am-debris-filter-olkiluo
 which stopped all debris down to 5 mm against over 10 mm for the standard filter, and those from Framatome, KEPCO NF,
 NovaTech, CNNC and NUCOBAM (see [`catalog.md`](catalog.md), system `lwr-fuel`). An earlier Westinghouse-printed
 [Alloy 718 nozzle plate](westinghouse-am-in718-17x17-bottom-nozzle-plate-anl-ndt-article/RECONSTRUCTION.md), with
-flow holes on a half-pitch grid, was Argonne's test article for pulsed thermal tomography (2019).
+flow holes on a half-pitch grid, was Argonne's test article for pulsed thermal tomography (2019). Printed
+fuel-assembly end hardware is already made in series: Westinghouse has printed the top and bottom flow plates of
+VVER-440 assemblies since 2023, more than 1,500 of them, classified safety related
+([row](westinghouse-am-flow-plates-vver-440-nova-e/RECONSTRUCTION.md)).
 
 **Why customers care.** Debris fretting caused 33.7 % of identified PWR fuel failures worldwide in 2011-2015. In
 BWRs it caused 66 %, where the IAEA notes that design features against it "have not been significantly successful"
@@ -75,7 +78,8 @@ filter geometry or alloy into LUAs a year or more sooner (est.). For BWRs, where
 resisted design fixes, a vendor has a reason to try a finer filter soon.
 
 **Fit with the lab.** The [AMBN filter strip](PRINT_FIRST.md) (8 x 3 cells, full size), the NUCOBAM patch (0.45 mm
-ribs) and a full-size strip of the Alloy 718 nozzle plate are FT-1 pieces already cut. Their struts and cells sit right at FT-1's resolution limits, which is what a
+ribs), a full-size strip of the Alloy 718 nozzle plate, and a strip and a pinned corner of the VVER-440 flow plates
+are FT-1 pieces already cut. Their struts and cells sit right at FT-1's resolution limits, which is what a
 strut-scale study needs. FT-1's 316L is the material of the NUCOBAM and StrongHold-class filters; Alloy 718 needs a
 nickel powder, which the lab's atomizer can make in small lots, including low-cobalt and printability-tuned 718
 variants. **Twin campaign:** print strut and mesh coupons at 0.3-1.0 mm in 316L and then 718 over a process window;

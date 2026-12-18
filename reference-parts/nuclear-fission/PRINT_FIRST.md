@@ -15,7 +15,8 @@ lets the powder out.
 **Materials.** This field suits FT-1 better than aerospace does. Almost every printed nuclear part so far is 316L or
 316H stainless steel, and FT-1's second powder is 316L, so most pieces below can be printed in their own alloy family.
 316H is 316 with carbon held at 0.04-0.10 % for creep strength; 316L powder stands in for it here. The exceptions are
-the two bottom-nozzle pieces (Alloy 718) and the Krško impeller (stainless steel, grade not stated).
+the two bottom-nozzle pieces (Alloy 718), the Krško impeller (stainless steel, grade not stated) and the VVER-440
+bottom plate (alloy not stated).
 
 **Beds** (from `refpart.py`, with a 2 mm margin at each edge): the T3 plate is 112 x 51 mm with 11 mm builds, and the
 D40 plate is 39.8 mm across with 15 mm builds. The FT-1 thresholds are our estimates from the 76 µm spot and common
@@ -35,6 +36,7 @@ channel under 0.8 mm is near the limit and one under 0.4 mm is below it.
 | 9 | [ORNL TCR LPBF 316L thin-wall burst tubes](ornl-tcr-lpbf-316l-thin-wall-fuel-clad-burst-tubes/RECONSTRUCTION.md) | B | 20 tubes burst-tested to 1,200 °C (2019) | [15 mm ring, 9.5 mm OD](ornl-tcr-lpbf-316l-thin-wall-fuel-clad-burst-tubes/print/ring-15mm.png) | D40 or D25 | a 0.254 mm wall standing 15 mm tall, near FT-1's limit; the report's 0.381 and 0.508 mm walls are the next prints |
 | 10 | [LANL/ORNL LPBF 316L seven-hole microreactor block](lanl-ornl-lpbf-316l-microreactor-seven-hole-monolith-block/RECONSTRUCTION.md) | C | heated with a sodium heat pipe at INL's SPHERE (24 h, to 675 °C, 2022) | [cross-section slice at 0.8x, 53 x 46 x 11 mm](lanl-ornl-lpbf-316l-microreactor-seven-hole-monolith-block/print/seven-hole-slice-0.8x.png) | T3 | seven holes with thin webs between them, a heat-pipe core feature that warped in larger printed sections |
 | 11 | [Westinghouse AM Alloy 718 17x17 bottom-nozzle plate (ANL NDT article)](westinghouse-am-in718-17x17-bottom-nozzle-plate-anl-ndt-article/RECONSTRUCTION.md) | C | printed by Westinghouse; imaged whole by ANL's pulsed thermal tomography (reported 2019) | [strip of the top 11 mm, 94.5 x 44.1 x 11 mm](westinghouse-am-in718-17x17-bottom-nozzle-plate-anl-ndt-article/print/gt-strip-7.5x3.5-pitch.png) | T3 | three guide-thimble features (5.4 mm bores in 11.3 mm ringed recesses) among 4.6 mm flow holes on the half-pitch grid |
+| 12 | [Westinghouse AM flow plates for VVER-440 fuel (NOVA E)](westinghouse-am-flow-plates-vver-440-nova-e/RECONSTRUCTION.md) | C | in serial production since 2023 (first for a Rivne 2 reload region); more than 1,500 plates made | [bottom-plate strip, 100 x 45 x 11 mm](westinghouse-am-flow-plates-vver-440-nova-e/print/bottom-plate-strip-100x45.png) and [top-plate corner with its pin, 27.5 x 24 x 14.5 mm](westinghouse-am-flow-plates-vver-440-nova-e/print/top-plate-corner-pin.png) | T3 and D40 | the bottom plate's 5.5 mm rod holes and 5.6 mm flow holes on the 12.2 mm triangular lattice (about 1.5 mm ligaments) over 9.4 mm tubes; the top plate's 1.5 x 5 mm ribs and the one-piece 5 mm pin that replaced a welded one |
 
 ## Why these
 
@@ -72,6 +74,11 @@ channel under 0.8 mm is near the limit and one under 0.4 mm is below it.
    the AMBN's cells and mesh. Argonne imaged the whole plate with pulsed thermal tomography, an NDE method for
    printed reactor parts (DOE AMM webinar, 2019). The hole layout is counted from Argonne's photo (grade C). The
    strip pairs with piece 3 for anchor A in [`ANCHORS.md`](ANCHORS.md): two filter-plate styles at full size.
+12. **VVER-440 flow plates.** The catalog's only fuel parts in serial production: Westinghouse has printed them since
+   2023 (more than 1,500 made), and they are classified safety related. The top plate combines seven pieces into one,
+   so its pins are no longer welded on. Both plates are scaled from the stated 12.2 mm rod pitch (grade C). The strip
+   tests the bottom plate's ligaments and tubes at full size, and the corner tests the one-piece pin. The top plate
+   is 316L, FT-1's own powder; the bottom plate's alloy is not stated.
 
 ## Not printable yet, and why
 

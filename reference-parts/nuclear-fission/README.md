@@ -9,7 +9,7 @@ tools are those of [aerospace-am-reference-parts](https://github.com/vertical-cl
 
 <!-- status:begin -->
 **Status (2026-12-17):** 64 cataloged parts, all reconstructed (grade B 7, C 19, D 38). Of the 64, 13 are in
-service, 2 are in serial production, 20 have been tested and 29 are in development. FT-1 print pieces are cut for 11
+service, 2 are in serial production, 20 have been tested and 29 are in development. FT-1 print pieces are cut for 12
 parts ([`PRINT_FIRST.md`](PRINT_FIRST.md)), three candidate anchor parts are in [`ANCHORS.md`](ANCHORS.md), the
 context view is a still and a turntable GIF, and five Edison literature searches are in `edison/`. Counts by system,
 process, material, status and regulator are at the top of [`catalog.md`](catalog.md).
