@@ -1601,9 +1601,9 @@ targets:
     region: national
     target_type: engine-component-supplier
     relation_to_part: >-
-      makes: designs and makes fuel nozzles for commercial and military aircraft (more than 25,000 engine nozzles shipped
-      a month, Sep 2026), with a 12-laser metal 3D printing center expanded in 2023; the proxy patent application (US
-      2014/0367494) was filed by Delavan.
+      makes: designs and makes fuel nozzles for commercial and military aircraft (more than 25,000 engine nozzles
+      shipped a month, Sep 2026), with a 12-laser metal 3D printing center expanded in 2023 whose machine maker says
+      they print fuel nozzles (2025); the proxy patent application (US 2014/0367494) was filed by Delavan.
     role_to_approach: West Des Moines site lead or additive manufacturing engineering manager
     email_hook: >-
       Collins ships more than 25,000 engine nozzles a month and runs a 12-laser printing center, so you know which
@@ -1633,12 +1633,17 @@ targets:
       https://additivemanufacturing.media/articles/two-12-laser-am-machines-at-collins-aerospace-here-is-how-they-are-being-used
     - https://patents.google.com/patent/US20140367494A1/en
     - https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC_33.15-3.pdf
+    - >-
+      https://nikon-slm-solutions.com/addictive-additive/revolutionizing-turbine-manufacturing-with-nikon-slm-at-collins-aerospace/
     notes: >-
       The Delavan patent application (filed 2013) is abandoned (2016). The 2023 AIN article does not mention nozzles;
       a trade article describes the two 12-laser powder bed machines for parts such as fuel nozzles. The business-unit
-      name comes from the Sep 2026 RTX release (older text said Power & Controls). Open: whether the AM center prints
-      production nozzles today. No speaker is named. The Collins 2022 groundbreaking page and metal-am page refused
-      the runner.
+      name comes from the Sep 2026 RTX release (older text said Power & Controls). Nikon SLM's customer story (21 Jan
+      2025) says the two 12-laser machines replaced casting, forging, machining and brazing, and that turbine parts
+      'such as fuel nozzles with intricate geometries' are produced faster, with production yield nearly doubled and
+      lead times cut by over 80%. That is the machine maker's claim and names no engine. Open: which engines' nozzles
+      are printed there. No speaker is named. The Collins 2022 groundbreaking page and metal-am page refused the
+      runner.
   - part_id: P3-fuelnozzle
     target: Oklahoma City Air Logistics Complex (USAF)
     unit_or_program: >-
