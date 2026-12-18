@@ -18,8 +18,8 @@ pressure), how it was tested and where the information comes from. Each part als
 reconstruction with an FT-1 fit, so the lab can print its own test versions.
 
 <!-- status:begin -->
-**Status (2026-12-18, draft):** 52 cataloged parts, each with a reconstruction (13 grade B, 23 C, 16 D); 14 of them
-were installed or exposed in a fusion device, and 28 more were tested as components. FT-1 pieces are cut for 48 of
+**Status (2026-12-18, draft):** 51 cataloged parts, each with a reconstruction (13 grade B, 23 C, 15 D); 14 of them
+were installed or exposed in a fusion device, and 28 more were tested as components. FT-1 pieces are cut for 47 of
 them, and [`PRINT_FIRST.md`](PRINT_FIRST.md) picks ten to print first. [`ANCHORS.md`](ANCHORS.md) proposes three
 anchor part families. Counts by system, process, material and status are at the top of [`catalog.md`](catalog.md);
 candidates that were searched but left out are listed [below](#searched-not-cataloged).
@@ -76,9 +76,9 @@ of this repository (tag `reference-parts-fusion`; a draft's link changes when it
 [`releases/tag/reference-parts-fusion`](https://github.com/vertical-cloud-lab/digital-alloy-lab/releases/tag/reference-parts-fusion).
 The zip keeps this folder's paths (`<slug>/<slug>.step`, `<slug>/print/<piece>.stl`). Every `build.py` rebuilds them.
 The current zip (2026-12-18, after the upgrades of the DTT grid, the DIII-D lithium CPS and tungsten tiles, the ITER
-beam, the KAERI mock-up, Sandia's cathode and both EPOS frames, the redrawn TU/e - DIFFER target, and the new APOLLO
-flow plate, ITER ICRF strap and ASIPP blanket mock-up) holds all 52 parts and the 53 pieces cut from 48 of them: 210
-files, 109 MB zipped, sha256 `83881a7e8e96b634c24bdbc582a1f6bc733bc68622b53ea0bd29188a724ddb04`.
+beam, the KAERI mock-up, Sandia's cathode and both EPOS frames, the redrawn TU/e - DIFFER target, the new APOLLO
+flow plate and the new ITER ICRF strap) holds all 51 parts and the 52 pieces cut from 47 of them: 206 files, 109 MB
+zipped, sha256 `7ecefa5a4b43e3c2f5d69064523cc2264a1d60966c26ecf7bd8e69a7b83e98f1`.
 
 ## Where the tools came from
 
@@ -182,7 +182,11 @@ sources. Each line says why, so a later wave can pick them up if a test is publi
 - PolarOnyx AM tungsten buttons for DiMES: proposed for exposure; no exposure found
   ([`edison/pfc-tungsten/answer.md`](edison/pfc-tungsten/answer.md), entry 11).
 - CFETR blanket: an SLM RAFM-steel first-wall mock-up; only coupon tests of the printed steel are published
-  ([Nucl. Fusion 65, 2025](https://doi.org/10.1088/1741-4326/adef67)).
+  ([Nucl. Fusion 65, 2025](https://doi.org/10.1088/1741-4326/adef67)). ASIPP's 2025 slides add a small-scale blanket
+  box printed in LA-IPS, a low-activation 9Cr RAFM steel it designed for AM, with a U-shaped first wall and
+  serpentine cooling channels; large LA-IPS parts printed crack-free after substrate heating and heat treatment, and
+  the steel has tensile, creep and helium-irradiation data, but no test of the mock-up is reported
+  ([IAEA blanket meeting, 2025](https://conferences.iaea.org/event/406/contributions/37069/), slides 27-29).
 - Calabazas Creek Research and NC State: a 1.5 MW CW gyrotron RF load whose miter-mirror assembly has CuCrZr printed
   onto its stainless support plate; only analysis of the printed part is published
   ([EPJ Web Conf. 277, 04008, 2023](https://doi.org/10.1051/epjconf/202327704008)).
@@ -249,10 +253,10 @@ sources. Each line says why, so a later wave can pick them up if a test is publi
   MITICA grids, cryopumps, in-vessel coils, blanket modules and port plugs are conventionally made.
 - China (EAST, CFETR, HL-3, BEST, CRAFT, Energy Singularity, Startorus), Japan beyond JT-60SA and NIFS, Korea beyond
   KSTAR's ECH mirror and KAERI's mock-ups, India (SST-1, IPR) and Russia (T-15MD): no metal AM part with a published
-  test in the sources we could read. ASIPP's printed LA-IPS steel blanket mock-up is cataloged but untested, and
-  EAST's flowing-lithium team showed printed lithium module and wall concepts and planned a printed tungsten
-  lithium divertor module (IAEA Divertor Concepts meeting, 2022), with no test published. China's tested W/Cu and
-  W/ODS-Cu/RAFM mock-ups are not described as printed, and SWIP's printed hypervapotron has no open source.
+  test in the sources we could read. China's tested W/Cu and W/ODS-Cu/RAFM mock-ups are not described as printed,
+  SWIP's printed hypervapotron has no open source, ASIPP's printed blanket mock-ups are listed above, and EAST's
+  flowing-lithium team showed printed lithium module and wall concepts and planned a printed tungsten lithium divertor
+  module ([IAEA Divertor Concepts meeting, 2022](https://conferences.iaea.org/event/286/)), with no test published.
 - Pulsed and inertial fusion: Sandia's Z (MagLIF liners are not described as printed; the printed power-flow cathode
   tested on Mykonos is cataloged), NIF and OMEGA (printed targets are polymer). Elsewhere: NSTX-U (polymer stand-ins
   only) and RFX-mod2 (a printing partner is named, but no parts).

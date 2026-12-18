@@ -1,8 +1,8 @@
 # Gallery: CAD reconstructions of real fusion metal-AM parts
 
-52 reconstructions of the 52 parts in [`catalog.md`](catalog.md) (issue 577). Each render is our own CadQuery model (isometric view and half section, cut faces orange), not a photo of the part. Click a render for the part's `RECONSTRUCTION.md`: sources, method, every dimension with its source and uncertainty, and how to print it on FT-1.
+51 reconstructions of the 51 parts in [`catalog.md`](catalog.md) (issue 577). Each render is our own CadQuery model (isometric view and half section, cut faces orange), not a photo of the part. Click a render for the part's `RECONSTRUCTION.md`: sources, method, every dimension with its source and uncertainty, and how to print it on FT-1.
 
-**Fidelity grades:** A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known dimension; D envelope or plausible shape. Counts: A 0, B 13, C 23, D 16.
+**Fidelity grades:** A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known dimension; D envelope or plausible shape. Counts: A 0, B 13, C 23, D 15.
 
 **FT-1:** 6 fit a bed at full size; the rest list the largest scale that fits and a full-size section that does (beds: T3 plate 112 × 51 mm with 11 mm builds, Ø40 plate with 15 mm builds, Ø25 sleeve; 2 mm margin assumed).
 
@@ -206,7 +206,7 @@ Sources: [S1](https://doi.org/10.1016/j.fusengdes.2017.01.032) Additive manufact
 
 ## blanket
 
-5 parts.
+4 parts.
 
 ### ORNL HFLE helium-cooled first-wall channel test sections: LPBF 316L tubes with internal ribs (rifled one modeled)
 
@@ -231,14 +231,6 @@ Sources: [S1](https://scipub.euro-fusion.org/wp-content/uploads/eurofusion/WPBBC
 **Grade C** · LPBF (selective laser melting) [S1][S2] · Eurofer97 · 178 × 203 × 20 mm · FT-1: 0.26x on T3 · status: development (SLM segment EB welded to an EDM segment and CT  · [`kit-slm-eurofer-stiffening-plate-flow-distributor/`](kit-slm-eurofer-stiffening-plate-flow-distributor/RECONSTRUCTION.md)
 
 Sources: [S1](https://doi.org/10.1016/j.fusengdes.2020.112026) Fabrication of HCPB breeding blanket components using the additive manufacturing processes · [S2](https://scipub.euro-fusion.org/wp-content/uploads/eurofusion/WPBBCPR18_21155_submitted-3.pdf) Status of the EU DEMO breeding blanket manufacturing R&D activities (SOFT 2018; EUROfusion
-
-### ASIPP small-scale breeding-blanket mock-up printed in LA-IPS low-activation steel, U-shaped first wall with cooling channels (stand-in)
-
-[<img src="asipp-am-la-ips-rafm-blanket-first-wall-mockup/render.png" width="640" alt="render of asipp-am-la-ips-rafm-blanket-first-wall-mockup">](asipp-am-la-ips-rafm-blanket-first-wall-mockup/RECONSTRUCTION.md)
-
-**Grade D** · Metal AM; the mock-up's process is not stated. ASIPP lists L · LA-IPS RAFM steel · 120 × 110 × 100 mm · FT-1: 0.15x on D40 · status: development (small-scale mock-up printed; no test reported) · [`asipp-am-la-ips-rafm-blanket-first-wall-mockup/`](asipp-am-la-ips-rafm-blanket-first-wall-mockup/RECONSTRUCTION.md)
-
-Sources: [S1](https://conferences.iaea.org/event/406/contributions/37069/) R&D Status in Manufacturing and Assembly of Tritium Breeding Blanket Component (IAEA Techn
 
 ### KIT HCPB first-wall demonstrator: three helium channels under a cold-sprayed P92 cover, with SLM semi-detached ribs
 

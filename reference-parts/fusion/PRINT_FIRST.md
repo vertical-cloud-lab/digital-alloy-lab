@@ -12,7 +12,7 @@ grow as overhangs.
 The pieces are already cut out of the models by [`make_print_sections.py`](make_print_sections.py): each part's
 `print/` folder has a preview and a JSON record of the fit, and the STEP and STL files are in the release zip (see
 the [README](README.md)). The cut faces are flat and open any channels they cross, which also lets the powder out.
-Pieces are cut for 48 of the 52 parts; the 38 not in the top ten are in the second table below. The other four get no pieces: First Light's tantalum amplifier is a stand-in with no published geometry, the ORNL/CFS magnet support leg (WAAM) and STEP's cassette section (metal deposition, about 1.1 m across) are deposition-scale parts with no powder-bed detail to test, and the W7-X manometer tube is only an envelope.
+Pieces are cut for 47 of the 51 parts; the 37 not in the top ten are in the second table below. The other four get no pieces: First Light's tantalum amplifier is a stand-in with no published geometry, the ORNL/CFS magnet support leg (WAAM) and STEP's cassette section (metal deposition, about 1.1 m across) are deposition-scale parts with no powder-bed detail to test, and the W7-X manometer tube is only an envelope.
 
 **Materials.** FT-1's first powder is AlSi10Mg and its second is 316L. Only #10 was made in AlSi10Mg. #5 and #6 were
 made the way FT-1 would make them, in 316L by laser powder-bed fusion, and #4 in Inconel 718, a nickel alloy the lab
@@ -41,7 +41,7 @@ channel under 0.8 mm is near the limit and under 0.4 mm is below it.
 
 ## Also cut and ready
 
-The other 38 parts with pieces, in the order [`rank_print_candidates.py`](rank_print_candidates.py) ranks them. Four
+The other 37 parts with pieces, in the order [`rank_print_candidates.py`](rank_print_candidates.py) ranks them. Four
 parts have no piece: the First Light amplifier, the W7-X manometer tube, the STEP cassette section and the ORNL / CFS
 support leg, whose print notes say a piece would not test anything useful.
 
@@ -84,7 +84,6 @@ support leg, whose print notes say a piece would not test anything useful.
 | [Columbia CSX printed AlSi10Mg HTS coil bobbin](csx-printed-alsi10mg-hts-coil-bobbin/RECONSTRUCTION.md) | D | [arc-20mm, 20 x 15.2 x 26.5 mm](csx-printed-alsi10mg-hts-coil-bobbin/print/arc-20mm.png) | D40 at 0.99x | a 20 mm arc of the bobbin at the loop's long side, full size: the 5 mm web, both 5 x 10 mm channels and the 3 mm separator; print it on its inner face so the channels open upward, in AlSi10Mg like the original |
 | [Type One Energy printed coil support plates](type-one-hts-stellarator-coil-printed-radial-plates/RECONSTRUCTION.md) | D | [ring-slab-11mm, 80 x 11 x 25.1 mm](type-one-hts-stellarator-coil-printed-radial-plates/print/ring-slab-11mm.png) | T3 | an 11 mm slab across the lower plate's ring at the middle of the straight side: both cable grooves, the 3.5 mm land between them and one of the twelve M6 holes (drawn as the 5 mm tap drill), full size (the plate is wire DED 316L; FT-1 would print it by LPBF) |
 | [ITER ICRF antenna strap prototype (L-PBF 316L)](iter-icrf-slm-316l-antenna-strap-prototype/RECONSTRUCTION.md) | D | [plate-slice-99x40-10mm, 99 x 40 x 10 mm](iter-icrf-slm-316l-antenna-strap-prototype/print/plate-slice-99x40-10mm.png) | T3 | a full-size 10 mm slice across the stand-in strap plate: one 40 mm edge bar and five 9 mm channels with 2 mm webs, printed with the channels vertical, in 316L like the prototype (the sizes are stand-ins) |
-| [ASIPP printed LA-IPS steel blanket mock-up](asipp-am-la-ips-rafm-blanket-first-wall-mockup/RECONSTRUCTION.md) | D | [fw-corner-slice-60x46-11mm, 60 x 45.5 x 11 mm](asipp-am-la-ips-rafm-blanket-first-wall-mockup/print/fw-corner-slice-60x46-11mm.png) | T3 | a full-size 11 mm slice of one first-wall corner: the 20 mm wall turning its 25 mm corner, with one 8 mm square channel opened as a groove by the cut (316L on FT-1, not LA-IPS; the sizes are stand-ins) |
 
 ## Why these ten
 
