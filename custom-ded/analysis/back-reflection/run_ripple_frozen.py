@@ -2,13 +2,14 @@
 """Frozen ripple patterns: how far one pool's return strays from the facet model's mean (issue 514).
 
 run_ripple.py gives each ray its own random facet: the return averaged over ripple patterns. A real pool shows one
-pattern at a time, and the pattern changes as the pool moves. The photodiode's trip has no time filter (README §5),
-so what matters for nuisance trips is the spread between patterns, not only their mean. The aluminum LPBF study did
+pattern at a time, and the pattern changes as the pool moves. An unfiltered trip sees each pattern as it comes, so
+what matters for nuisance trips is the spread between patterns, not only their mean (this is what set the design's
+filtered 10 % level, README §5). The aluminum LPBF study did
 the same for its pool (desktop-lpbf back-reflection README §10.4, run_pool_ripple.py): short waves averaged over a
 few patterns, and long waves, which act as random tilts of the whole pool, over 48.
 
-Here each pattern is a frozen Gaussian random surface h(x, y) laid over the pool and the bead behind it (the same
-reach as run_ripple.py's sigma), built from M = 64 random Fourier modes:
+Here each short-wave pattern is a frozen Gaussian random surface h(x, y) laid over the pool and the bead behind it
+(the same reach as run_ripple.py's sigma: frozen chevrons on the bead), built from M = 64 random Fourier modes:
     h = Rq sqrt(2/M) sum_m cos(k_m . r + phi_m),  k_m ~ N(0, 2/lc^2) per axis,  phi_m ~ U(0, 2 pi),
 which has a Gaussian correlation exp(-r^2/lc^2) and a total RMS slope sigma = 2 Rq / lc. Only the slope is applied:
 the ray meets the smooth bead and reflects off the tilted normal (heights of 5-200 um against a 1.5 mm spot).
@@ -16,7 +17,8 @@ Two kinds of wave (estimates), at RMS slopes of 0.05, 0.1 and 0.2 rad as in run_
   1. short waves, lc 0.25 mm: capillary ripples and powder impacts, several under the 1.5 mm spot. N_PAT random
      patterns a case;
   2. long waves: the pool sloshing, with waves as long as the pool, so each pattern is close to one tilt of the
-     whole pool and the bead behind it (a 2 mm field varies by about a third of its slope across the spot). These
+     whole pool (a 2 mm field varies by about a third of its slope across the spot). Only the liquid pool tilts:
+     the solid bead behind it doesn't slosh (fix of 2026-12-18; the first run tilted both). These
      are mapped instead of sampled: the return at every whole-pool tilt (tx, ty) on a 0.05 rad grid out to
      0.5 rad, then weighted by a Gaussian tilt distribution of each RMS slope. That gives the tail (the share of
      time over the trip) exactly where 16 patterns would miss it. Tilts beyond 0.5 rad (0.2 % of the time at
@@ -79,7 +81,7 @@ class Field:
 
 
 class Tilt:
-    """A whole-pool tilt: the same slope (tx, ty) everywhere on the pool and the bead (the long-wave limit)."""
+    """A whole-pool tilt: the same slope (tx, ty) everywhere on the liquid pool (the long-wave limit)."""
 
     def __init__(self, tx, ty):
         self.tx, self.ty = tx, ty
@@ -89,15 +91,17 @@ class Tilt:
 
 
 class FrozenBead(S.Bead):
-    """surfaces.Bead with a frozen ripple on the pool and the bead behind it (where run_ripple.py puts its sigma)."""
+    """surfaces.Bead with a frozen ripple on the pool and, for short waves, the bead behind it (where run_ripple.py
+    puts its sigma). reach: the surface ids it applies to, 0 = pool, 1 = solid bead (never 2, the bare plate)."""
 
-    def __init__(self, field, **kw):
+    def __init__(self, field, reach=(0, 1), **kw):
         super().__init__(**kw)
         self.field = field
+        self.reach = tuple(reach)
 
     def _local(self, qs):
         nrm, mid, sig, rq = super()._local(qs)
-        on = (mid <= 1) & (nrm[:, 2] > 0.2)          # pool (0) and bead (1), not the bare plate (2)
+        on = np.isin(mid, self.reach) & (nrm[:, 2] > 0.2)
         if on.any():
             gx, gy = -nrm[on, 0] / nrm[on, 2], -nrm[on, 1] / nrm[on, 2]
             hx, hy = self.field.grad(qs[on, 0], qs[on, 1])
@@ -135,8 +139,8 @@ def one(args):
 def one_map(args):
     mode, shape, tilt, az, tx, ty, seed = args
     cu = M.states("Cu")
-    work = FrozenBead(Tilt(tx, ty), mat_pool=cu["liquid_hi"], mat_solid=cu["hot"], mat_sub=cu["oxidized"],
-                      mode=mode, hatch=1.2, tilt_deg=tilt, azim_deg=az, **SHAPES[shape])
+    work = FrozenBead(Tilt(tx, ty), reach=(0,), mat_pool=cu["liquid_hi"], mat_solid=cu["hot"],
+                      mat_sub=cu["oxidized"], mode=mode, hatch=1.2, tilt_deg=tilt, azim_deg=az, **SHAPES[shape])
     tal, _ = H.run(head(), work, n=N_RAYS_MAP, seed=90_000 + seed)
     return dict(mode=mode, shape=shape, tilt=tilt, azim=az, tx=tx, ty=ty,
                 **{k: round(tal.get(k, 0.0), 4) for k in KEYS})

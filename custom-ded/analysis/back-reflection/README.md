@@ -138,6 +138,27 @@ An independent review of the tracer (a separate agent with the code and no concl
 geometry, the cover glass, the forward-ghost floor, the frame rotations and the window model. Its fixes are in.
 None of them moved a result in 24 representative cases.
 
+A second independent review (2026-12-18), of the surfaces, the scan scripts and the monitor, found seven problems.
+All are fixed, and every scan they touch was rerun for the numbers below:
+
+- **The rough-surface sampler leaned toward grazing facets.** It weighted each facet by the wrong projected area and
+  fell back to a mirror when a draw failed. Grit-blasted Cu under a level head now returns 52.3 W to the fiber end
+  (58.5 W before), against 51.5 W from the reviewer's exact integral. The sampler's slopes now match the asked RMS
+  slope (0.0501 for 0.05 at normal incidence).
+- **The design cases took one scan direction for each sector,** instead of the worst in it. Moving across at 6° on
+  Head B now reaches 331 W.
+- **The monitor's worst core energy left out the pool caps;** it now takes every case.
+- **In the wall setting, part of the pool was labeled hot solid,** which reflects 0.7-0.9 % more.
+- **Powder runs stopped after 40 passes,** which side wraps could use up (at most 0.9 % of the light was left
+  unresolved). They now run to 400.
+- **The monitor didn't count the powder cases,** so a level head over powder wasn't among its hazards.
+- **The smallest hazard's reading depends on ray noise,** since it is a case just over the limit. §5 now also gives
+  a bound that doesn't.
+
+The reviewer confirmed the rest, including the window's heating against a finite-difference solution (437 K
+against 442 K from the formula; 577 K against 621 K at 3°, so the formula is an upper bound), Fresnel and the index
+mapping, the cold-start sums, the bead geometry and the fiber-end and wall bins.
+
 ## 2. What comes back
 
 Full tables: [`out/summary.md`](out/summary.md) (all three heads), from `run_flat.py`, `run_bead.py`,
@@ -189,6 +210,16 @@ head leans across the track. W at 1 kW.
 - The worst cases, rerun with 4× the rays in NAB and CuNi 90/10, come within 3 % of Cu.
 - Head A's beads give the same pattern at lower values: drag 387 W at 10°, push 3 W.
 - Head C: pushing from 6° on, 0 W; dragging at 10°, 508 W; a level head, 50 W.
+
+![Largest fiber-end load by scan direction at a 10° tilt, and on a flat polished Cu plate by head tilt, for Heads A, B and C](out/fig_direction_tilt.png)
+
+*Left: the largest fiber-end load over the beads at a 10° tilt, by scan direction; in the push sector (gray) every
+head stays near 0 W. Right: a flat polished Cu plate by head tilt. 3° and 6° are not safe tilts (`plot_summary.py`).*
+
+**Sensitivity** (`run_sensitivity.py`, [`out/sensitivity.md`](out/sensitivity.md); Head B, the low bead on a plate).
+Pushing at 10°, and a polished plate at 10°, stay at 0 W with the nozzle's reflectance at 0.80-0.97, the pool's at
+0.85, the bore at 6-9 mm at the tip and the stand-off at 12-18 mm. The 6° plate's relay up the bore moves most:
+281 W with a 6 mm bore, 795 W at a 12 mm stand-off. Dragging at 10° stays at 369-503 W.
 
 **Smooth pool caps** (Head B). A dome or a dish of the right radius, centered near the beam, images the focus back
 onto itself.
@@ -286,6 +317,35 @@ W):
   holder's bore, which the photodiode can't see, still leave 547/354/199 W (10°) and 454/306/175 W (15°) on the
   head's walls at σ 0.05/0.1/0.2, nearly all of it in that bore, with the photodiode under its trip (§3). On Head B,
   no rippled cap leaves over 100 W on the walls without tripping.
+
+**Frozen patterns and a sloshing pool** (`run_ripple_frozen.py`, [`out/ripple_frozen.md`](out/ripple_frozen.md),
+[`out/ripple_frozen_headC.md`](out/ripple_frozen_headC.md)). The facet model gives the mean over ripple patterns,
+but the photodiode sees one pattern at a time. The LPBF study checked that spread the same way (its §10.4): short
+waves pattern by pattern, long waves as tilts of the whole pool. The cases are the 27 push beads at 10° (3 shapes ×
+3 settings × 3 directions in the push sector), Cu, at RMS slopes of 0.05, 0.1 and 0.2 rad (*estimates*).
+
+- **Short waves** (frozen random surfaces with a 0.25 mm correlation length, 12 patterns a case): one pattern can
+  focus more than the mean. At σ 0.2 on Head B, the worst case averages 44 W over its patterns (36 W in the facet
+  model), and its largest pattern gives 103 W. The photodiode reads up to 114 W, so 1 run of 324 passes 10 %
+  unfiltered. On Head C it reads at most 38 W.
+- **Long waves** (the pool sloshing). The waves are as long as the pool, so it tilts as a whole; the solid bead
+  behind it doesn't. The return was mapped over every whole-pool tilt out to 0.5 rad (317 a case), then weighted by
+  a Gaussian tilt of each RMS slope. On Head B, a tilt of 0.18 rad (10°) leaning back toward the beam undoes the
+  head's tilt and reaches 10 %.
+
+  | Head | RMS whole-pool tilt | Worst case: time over 10 % | its mean reading | time over 50 % |
+  |---|---:|---:|---:|---:|
+  | B | 0.05 rad | 0 | 8 W | 0 |
+  | B | 0.1 rad | 1.0 % | 20 W | 0.03 % |
+  | B | 0.2 rad | 12 % | 43 W | 1.0 % |
+  | C | 0.1 rad | 0.02 % | 9 W | 0 |
+  | C | 0.2 rad | 1.9 % | 11 W | 0.36 % |
+
+- **So an unfiltered 10 % trip would stop builds** if the pool sloshes by 0.1 rad RMS or more: about 1 % of the time
+  over it, in bursts of a few milliseconds at the slosh's roughly 100 Hz (*estimate*), while the mean stays far
+  below. That is why the 10 % level is filtered (§5).
+- **No measurement of a copper DED pool's slosh was found.** 0.05 rad is about ±60 µm across a 2.5 mm pool, and
+  at that nothing crosses either level.
 
 ## 3. Heat in the window, nozzle and head, and where the rest goes
 
@@ -436,6 +496,23 @@ Head B, with smooth and rippled pools (`out/monitor.md`):
 - **Detector-alive check:** while the laser emits, the reading must stay above 0.3 % of output, which is the ghost
   floor's 0.8 % less margin. A dead diode, a blocked port or an unplugged cable fails it.
 
+**Two levels.** A sloshing pool sends brief bursts over 10 % that carry little energy (§2), so the 10 % level is
+filtered, and a second, unfiltered level guards the core. Both compare the same ratio and set the same latch:
+
+| Level | Filter | What it guards | Trips |
+|---|---|---|---|
+| **Fast: 50 %** of output | none | the core. The only cases over 10 W into the core are smooth cat's eyes: 6 on Head B, the smallest reading 852 W (1.7× the level); 3 on Head C, from 756 W (1.5×) | in 0.15 ms |
+| **Slow: 10 %** of output | first-order RC, τ 50 ms (100 kΩ × 0.47 µF on the trip board) | the fiber end, whose limit is thermal: every other case over a limit | 24 ms after a step to the smallest hazard, sooner for larger ones |
+
+- The slow level sees the slosh's mean, at most 43 W pushing at 10° on Head B (§2), and the short waves' mean
+  (44 W). The fast level sits 11× above the highest reading in normal work.
+- Before the slow level trips, a hazard puts at most 6 J onto the fiber end and none into the core. A water-cooled
+  QBH plug is rated for 2 kW for 10 s, 20 kJ (§4).
+- A pool that sloshes by 0.1 rad RMS or more would also cross the fast level now and then (0.03 % of the time at
+  0.1 rad, 1 % at 0.2 rad, Head B). Those bursts put up to about 600 W onto the holder for milliseconds and under
+  7 W into the core, so a trip on them protects nothing; it does flag an unstable pool. Commissioning will show
+  whether the pool sloshes that much: the board's BNC output shows the reading on a scope.
+
 **The chain** (every value an *estimate* until commissioning):
 
 - splitter leak 0.5 % at 1,080 nm (0.1-2 % expected);
@@ -450,16 +527,19 @@ only if the splitter leaks more than about 2 %.
 **Calibration at commissioning:**
 
 1. Fire the 100 W probe at a polished copper plate with the head level. The model says the tap is then 93 % of the
-   output, 93 W (floor included).
-2. Set the comparator so that this reading is 9.3× the trip level.
-3. Check that the reading on the grit-blasted pad, pushing at 10°, is under a third of the trip level.
+   output, 93 W (floor included), so both levels trip, the fast one within 0.15 ms. Record the photodiode's step on
+   a scope from the board's BNC output.
+2. Set the gain so that this step is 1.86× the fast level and 9.3× the slow one.
+3. Check that the reading on the grit-blasted pad, pushing at 10°, is under a third of the slow level. Check the
+   slow level's delay with a step from a signal generator: 24 ms for a step to 2.6× the level.
 
 **Timing:**
 
 | Path | Steps | Total | Worst case before emission stops |
 |---|---|---|---|
 | Fast | photodiode and amplifier (35 µs), comparator and latch (10 µs), laser off after MOD/EN go low (about 100 µs) | 0.15 ms | 0.13 J onto the fiber end, 0.5 mJ into the core |
-| Backup | the trip board's relay contact opens safety relay 1 (10 ms), then the laser's interlock (1 ms) | 11 ms | 10 J onto the fiber end, 0.04 J into the core |
+| Slow level | the 50 ms filter reaching 10 % (24 ms after a step to the smallest hazard), then the fast path | 24 ms | 6 J onto the fiber end, none into the core |
+| Backup | the trip board's relay contact opens safety relay 1 (10 ms), then the laser's interlock (1 ms) | 11 ms after either level | 10 J onto the fiber end, 0.04 J into the core |
 
 - The laser-off time is an *estimate*: Raycus modulates to 5 kHz (R2); IPG's YLR-1000-K switches in 30 µs typical
   and 50 µs max (I2).
@@ -470,7 +550,7 @@ only if the splitter leaks more than about 2 %.
 wiring):
 
 - the reference comes from the analog power monitor, pin 13;
-- the latch output pulls the modulation and laser-enable inputs low;
+- either level sets the latch, whose output pulls the modulation and laser-enable inputs low;
 - the relay contact sits in series with safety relay 1 (`../../design/bom.csv`, the G9SE-201), which opens the
   laser's two-channel interlock;
 - the trip latches until a person resets it;
@@ -545,7 +625,7 @@ architecture.md §11's table is regenerated from it):
 | R03 | ND filter OD 2, 25 mm (Thorlabs NE20B), only if the splitter leaks more than ~2 % | $43.55 (list) | now |
 | R04 | 600-grit ground-glass diffuser, 25 mm (Thorlabs DG10-600) | $18.95 (list) | now |
 | R05 | C-mount to SM1 adapter and SM1 tube (Thorlabs SM1A9 + SM1L10) | $39.37 (list) | now |
-| R06 | Trip board, BYU-built: amplifier, comparator against the laser's own output signal, latch, MOD/EN outputs, relay contact ([`trip_board.csv`](trip_board.csv)) | $156.27 ($106.27 of parts from Mouser's API, $50 *estimate* for the PCB and passives) | now |
+| R06 | Trip board, BYU-built: amplifier, two comparator levels against the laser's own output signal (50 % unfiltered, 10 % filtered), latch, MOD/EN outputs, relay contact ([`trip_board.csv`](trip_board.csv)) | $156.27 ($106.27 of parts from Mouser's API, $50 *estimate* for the PCB and passives) | now |
 | R07 | Two NC bimetal thermostats that open at 60 °C, TO-220 (Sensata 67L060), on the QBH receiver and the nozzle holder | $17.36 (Mouser's API, 2 × $8.68) | now |
 | R08 | Monitor cube, for a head without a camera port | $0 in the total ($300-800, *estimate*) | later |
 
@@ -557,8 +637,8 @@ that architecture.md §12 set aside. It is CuDED-1's own BOM: FT-1's $35,000 har
 - R01 is Newark's price as listed on findchips.com (read 2026-12-17, 10:50Z); Newark had no G12180-010A in stock,
   and Mouser doesn't carry it.
 - R06 and R07 were read from Mouser's API on 2026-12-18 (01:44-01:52Z). `trip_board.csv` gives each of the trip
-  board's 18 lines: OPA2376 transimpedance amplifier, LM339 comparators (trip, detector alive, emission present),
-  74HC74 latch that powers up tripped, 74HCT08 gate on MOD, AQY212EH PhotoMOS in series with EN, G6K-2F relay in
+  board's 18 lines: OPA2376 transimpedance amplifier, LM339 comparators (the fast and the filtered trip levels,
+  detector alive, emission present), 74HC74 latch that powers up tripped, 74HCT08 gate on MOD, AQY212EH PhotoMOS in series with EN, G6K-2F relay in
   safety relay 1's two channels, trimmers for the ratios, a 24-to-5 V regulator, terminals, DB25 and BNC, a 3 m RG58
   cable, a lit reset button and a Bud DMB-4772 DIN-rail box.
 - Digi-Key could not be read: on 2026-12-17 its pages showed a bot check through the tunnel and its API had used up
@@ -641,10 +721,15 @@ New for copper DED:
 | `run_coldstart.py` | time to the first pool on a cold or preheated start surface, with and without a ramp | 10 s |
 | `run_design.py` | the cases that size things: loads, window and nozzle heating, where the escaping light goes | 3 min |
 | `run_ripple.py` | rippled pools: the beads of `run_bead.py` and the worst smooth caps at RMS slopes 0.05, 0.1 and 0.2 rad | 7 min |
-| `run_monitor.py` | the return monitor: ghost floor, tap readings, trip level, timing (reads `out/ripple.json` if present) | 30 s |
+| `run_ripple_frozen.py` | frozen ripple patterns (12 a case) and maps of whole-pool tilts (317 a case) for the 27 push beads at 10° | 25 min |
+| `run_sensitivity.py` | the design cases with the nozzle's and pool's reflectance, the bore and the stand-off varied (Head B) | 3 min |
+| `run_monitor.py` | the return monitor: ghost floor, tap readings, trip levels, timing (reads the scans' `out/*.json`, rippled and powder included) | 30 s |
 | `trip_board.csv` | the trip board's (R06) parts, priced from Mouser's API | |
 | `cad_clearance.py` | the escaping light against the CAD child's head body, boot and seal plate (Head C) | 1 min |
+| `for_cad.json` | §7's numbers for the coaxial-head CAD child, machine-readable | |
+| `cross_lpbf.py` | the LPBF study's own Fresnel and powder code (pinned commit, read with `git show`) on this study's powder beds | 5 min |
 | `summarize.py` | `out/summary.md`, the tables in this README | 1 s |
+| `plot_summary.py` | `out/fig_direction_tilt.png`, the figure in §2 | 2 s |
 
 Every run script takes `--head A|B|C`. B is the default; A and C write `out/*_headA.*` and `out/*_headC.*`, and
 `cad_clearance.py` defaults to C. `sources/` holds the research notes on the head optics and on the laser makers'

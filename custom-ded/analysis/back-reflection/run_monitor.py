@@ -47,7 +47,8 @@ LIM_WALLS = 100.0       # W left on the head's walls (tubes, mounts, the nozzle 
 
 # ---- the trip the design uses: a fraction of the laser's own output-power signal. The design deposits only with the
 #      head tilted and the beam pushing (README §5, §7), so the trip sits in the gap between rasters plus the start pad
-#      and the smallest hazard: Head B's middle is 9.5 %, rounded to 10 %, and the same 10 % is used on every head.
+#      and the smallest hazard: Head B's geometric middle (out/monitor.md), rounded down to 10 %, and the same 10 % is
+#      used on every head.
 TRIP_DESIGN = 0.10
 # ---- two levels (README §5). A sloshing pool tilts as a whole and sends brief returns over 10 % (run_ripple_frozen.py),
 #      so the 10 % level is filtered (a first-order RC of time constant TAU_SLOW, which spans the pool's sloshing: its
@@ -262,6 +263,19 @@ def main():
     out["tap_over_fiber_end_min"] = round(float(np.min(tp[fe > 20] / fe[fe > 20])), 3)
     out["tap_over_fiber_end_max"] = round(float(np.max(tp[fe > 20] / fe[fe > 20])), 3)
     out["tap_over_fiber_end_cases"] = int(np.sum(fe > 20))
+    # A margin that doesn't hang on how close one scanned case happens to sit to the limit (the review's point 7: the
+    # smallest hazard is a case at 250-260 W, so its reading moves with the ray noise). Over every case, design cases
+    # and rippled caps included, the tap reads at least ratio_min x the fiber-end load; so any fiber-end hazard, at
+    # LIM_FIBER_END or more, reads at least ratio_min x LIM_FIBER_END.
+    allc = rows + [dict(tap=r["tap"] + floor, fiber_end=r["fiber_end"]) for r in design["rows"]] + rip_caps
+    fe_a = np.array([r["fiber_end"] for r in allc])
+    tp_a = np.array([r["tap"] for r in allc])
+    sel = fe_a > 20
+    ratio_min_all = float(np.min(tp_a[sel] / fe_a[sel]))
+    out["tap_over_fiber_end_all"] = dict(min=round(ratio_min_all, 3), max=round(float(np.max(tp_a[sel] / fe_a[sel])), 3),
+                                         cases=int(sel.sum()))
+    out["fiber_end_hazard_tap_bound_W"] = round(LIM_FIBER_END * ratio_min_all, 1)
+    out["trip_margin_at_design"]["above_bound"] = round(LIM_FIBER_END * ratio_min_all / (k * P), 2)
 
     # per tilt and sector: the largest tap and fiber end
     tab = []
@@ -350,7 +364,7 @@ def main():
          f"{max(r['tap'] for r in level):.1f} W; on the grit-blasted 316 start pad {max(r['tap'] for r in pad):.1f} "
          f"W. Cases over a limit: {len(hot)}. The tap is {out['tap_over_fiber_end_min']:.2f}-"
          f"{out['tap_over_fiber_end_max']:.2f} x the fiber-end load wherever that load is over 20 W "
-         f"({out['tap_over_fiber_end_cases']} cases).\n",
+         f"({out['tap_over_fiber_end_cases']:,} cases).\n",
          ("Rippled pools pushing at 10° (run_ripple.py), largest tap by RMS slope: "
           + ", ".join(f"{sg} rad {v:.1f} W" for sg, v in out["ripple_push10_tap_max_W"].items())
           + f". Rippled caps over a limit: {sum(1 for r in hot if r['src'] == 'ripple cap')} of {len(rip_caps)}.\n"
@@ -360,6 +374,11 @@ def main():
          f"| {x['k'] * 100:.0f} | {x['missed']} of {len(hot)} | {x['nuisance_push10']} of {len(push10)} | "
          f"{x['nuisance_level']} of {len(level)} | {x['nuisance_pad']} of {len(pad)} |" for x in sweep] + [
          "", trip_text(out, normal_all, normal_raster, hazard) + "\n",
+         f"Any fiber-end hazard (over {LIM_FIBER_END:.0f} W) reads at least {out['fiber_end_hazard_tap_bound_W']:.0f} W: "
+         f"the tap's smallest ratio to the fiber-end load, {out['tap_over_fiber_end_all']['min']:.2f} over "
+         f"{out['tap_over_fiber_end_all']['cases']:,} cases over 20 W (design cases and rippled caps included), times "
+         f"{LIM_FIBER_END:.0f} W. That is {out['trip_margin_at_design']['above_bound']:.2f}x the trip, a bound that "
+         "doesn't depend on how close a scanned case sits to the limit.\n",
          "| Tilt | Scan sector | Cases | Largest tap, W | Largest fiber end, W | Largest core, W | Trips |",
          "|---:|---|---:|---:|---:|---:|---:|"]
     for t in tab:
