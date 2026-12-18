@@ -126,12 +126,13 @@ piston and the recoater are moved only with hands out of the box ([P-07a](07a-ho
    purge; [README](README.md) §4 finding 20):
    - "Close the lid, turn the key on, press SAFETY RESET";
    - "Press LASER START".
-   Then press PERMIT RESET, the scan controller board's panel button on J9. The board's permit sets only while every
-   permit holds (the trace analyzer's O₂ relay and the sample valve, the host heartbeat), and it starts off at
-   power-up (*source*: `control/scan-controller/design/spec.md` §3a). **No station has the button yet** (*gap*), and
-   the board's own RESET, SW2, is inside a box that [P-06f](06f-lockout-tagout.md) §4 opens only under lockout, with
-   the board off. So until the button is wired, no build runs unless the LSO agrees another way (question LSO-L5;
-   P-06d rule 14). After the permit drops mid-build, find and log the cause before pressing it (§7 step 4).
+   `ftctl` then sends EMON, and the red lamp lights. Then press PERMIT RESET, the scan controller board's panel button
+   on J9. The board's permit sets only while every permit holds (the trace analyzer's O₂ relay and the sample valve,
+   the host heartbeat), and it starts off at power-up (*source*: `control/scan-controller/design/spec.md` §3a). **No
+   station has the button yet** (*gap*), and the board's own RESET, SW2, is inside a box that
+   [P-06f](06f-lockout-tagout.md) §4 opens only under lockout, with the board off. So until the button is wired, no
+   build runs unless the LSO agrees another way (question LSO-L5; P-06d rule 14). After the permit drops mid-build,
+   find and log the cause before pressing it (§7 step 4).
    It won't arm with a contact in the chain open, or with the laser's back-reflection alarm standing (issue 451). The
    operator's screen and commands are still to be written (*gap*); this SOP names `ftctl`'s states, not buttons.
    **Watch the lights at the day's first arm:** amber at LASER START, then the red tier and the red EMISSION ON lamp

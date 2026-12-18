@@ -21,7 +21,8 @@ Labels: *source* (a file or page, named), *model* (a calculation in the repo), *
   its chain (§2).
 - **Who may do it:** only people on the authorized-user list ([P-06c](06c-training-records.md) §4), at the level
   [P-06f](06f-lockout-tagout.md) §4 gives for the task, and only for the tasks they are signed off on: level B for the
-  key-out-only tasks, level C for anything with a lockout (L as well for the re-alignment, D for the HEPA change).
+  key-out-only tasks, level C for anything with a lockout (L as well for the re-alignment, D for the HEPA change), and
+  level L, which includes C, for the guide-laser alignment tasks ([P-06d](06d-alignment.md) §3).
 
 ## 2. The rule: with the box open, the guide laser only
 
