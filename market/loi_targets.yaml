@@ -1306,6 +1306,94 @@ targets:
       testing. Both are the company's own account; no independent data was found. Vigoride uses water propellant
       (Wikipedia). Rood was CEO as of Mar 2026 and spoke on the tank in Jan 2026 (3DPrint.com).
   - part_id: P2-tank
+    target: Moog Inc.
+    short_name: Moog
+    unit_or_program: >-
+      Space and Defense Group: spacecraft propulsion components, rolling metal diaphragm (RMD) tanks
+    location: East Aurora, New York (headquarters); its RMD page names no site
+    region: national
+    target_type: in-space-propulsion
+    relation_to_part: >-
+      makes: has revived its heritage rolling metal diaphragm tank, a propellant tank and expulsion device, by
+      printing it from titanium powder by laser powder-bed fusion with the diaphragm built into the tank shell, so it
+      needs no weld; two sizes have been built and tested, the larger nearly 10 in across and over a gallon, at up to
+      375 psi, for ESPA-class and smaller spacecraft (company page, read 18 Dec 2026). Its patent on a printed
+      one-piece diaphragm tank was granted in 2021.
+    role_to_approach: >-
+      Product line manager for propellant tanks and diaphragms, or additive manufacturing engineering lead, Space and
+      Defense Group
+    email_hook: >-
+      Moog prints a titanium smallsat tank with its expulsion diaphragm built into the shell, so you know what a
+      printed tank wall has to survive.
+    gain: >-
+      Burst and fatigue data on thin printed Ti-6Al-4V features where they join the shell (the anchor tank failed at
+      such a fillet), and small-lot alloy options, from monitored builds.
+    letter_part: >-
+      Wall-and-vane coupon of a printed Ti-6Al-4V propellant tank (SDL's half-ESPA tank as reference), as a proxy for
+      where a printed diaphragm joins the tank shell
+    letter_they_provide: >-
+      Tank requirements (MEOP, propellant, expulsion cycles), the diaphragm-to-shell load cases, and proof, burst and
+      expulsion test time
+    likelihood: 2
+    likelihood_reason: >-
+      Large supplier with its own printed-tank design and patent; no link to the lab, and its Salt Lake City site does
+      no tank work.
+    value: 4
+    value_reason: >-
+      Makes printed titanium smallsat tanks with a built-in expulsion device; tested, with no flight announced.
+    confidence: verified
+    sources:
+    - https://moog.com/news/blog/sdg/3d-printed-rmd.html
+    - https://patents.google.com/patent/US11067037B2/en
+    notes: >-
+      The page is undated (copyright 2026), calls the printed RMD patent-pending and says titanium suits hydrazine and
+      ADN- or HAN-based green propellants; it lists two contacts, who do not speak on the part, so the row gives roles
+      only. The granted patent (US 11,067,037, Moog Inc., priority Jul 2018) covers a monolithic diaphragm tank built
+      by laser or electron-beam melting of titanium powder. Thread 1 names Moog among the makers of today's titanium
+      tanks with welded-in PMDs. The README's left-out list covers Moog for P5 (its Utah site assembles a turret).
+  - part_id: P2-tank
+    target: ARDE, Inc. (L3Harris)
+    short_name: ARDE
+    unit_or_program: >-
+      Pressure vessels and propellant tanks: all-metal, composite overwrapped, positive-expulsion (rolling metal
+      diaphragm) and surface-tension tanks
+    location: Carlstadt, New Jersey
+    region: national
+    target_type: in-space-propulsion
+    relation_to_part: >-
+      makes: builds positive-expulsion and surface-tension propellant tanks and pressure vessels in aluminum, Inconel,
+      stainless steel and titanium, joined by gas tungsten arc welding and qualified to AIAA-S-080, with more than
+      6,000 tanks made (L3Harris page, read 18 Dec 2026); it built the pressurized tanks for Orion's life support and
+      flotation systems (2023).
+    role_to_approach: Engineering manager for propellant tanks, or the Carlstadt site's general manager
+    email_hook: >-
+      ARDE has built more than 6,000 spacecraft tanks, surface-tension and diaphragm types among them, so you know
+      which welds a printed tank could remove.
+    gain: >-
+      Coupon data on printed Ti-6Al-4V walls and vane fillets, to judge where a printed shell with built-in PMD vanes
+      could replace a welded assembly.
+    letter_they_provide: >-
+      Tank requirements (MEOP, propellant, PMD type), weld-versus-print comparison data, and proof, burst and cycle
+      test time
+    likelihood: 2
+    likelihood_reason: >-
+      Long-established supplier inside a large prime, whose owner after L3Harris's 2026 propulsion sale was not
+      confirmed; no link to the lab.
+    value: 4
+    value_reason: >-
+      Makes the part family in volume (titanium surface-tension and diaphragm tanks), by welding, not printing.
+    confidence: verified
+    sources:
+    - https://www.l3harris.com/all-capabilities/arde-pressure-vessels-and-propellant-tanks
+    - >-
+      https://www.l3harris.com/newsroom/press-release/2023/05/aerojet-rocketdyne-delivers-propulsion-artemis-iii-mission
+    notes: >-
+      The capability page (read 18 Dec 2026) calls ARDE a wholly owned subsidiary of Aerojet Rocketdyne of DE, which
+      L3Harris acquired with Aerojet Rocketdyne in 2023; whether ARDE went with the space propulsion business AE
+      Industrial bought in Aug 2026 (now Rocketdyne, a P1 row) was not checked. The page lists a ring-stabilized
+      rolling metal diaphragm PMD among its products and names no printed tank. The Carlstadt site is from L3Harris's
+      May 2023 release. Thread 1 names L3Harris (ARDE) among the makers of today's titanium tanks with welded-in PMDs.
+  - part_id: P2-tank
     target: MDA Space USA (formerly Blue Canyon Technologies)
     short_name: MDA Space USA (Blue Canyon)
     unit_or_program: >-
