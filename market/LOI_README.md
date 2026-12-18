@@ -126,10 +126,11 @@ then the higher value).
 - **Every row was read twice** against its own sources: when written, and again on 18 Dec (pages that refuse the
   runner through the lab's browser route, and the SDL tank paper from the Internet Archive's copy). The two P6 rows
   added on 18 Dec (Tomorrow.io and MDA Space USA) had their second reading the same day. The second reading
-  corrected most rows and changed five scores. All 60 are `verified`: every fact in a row was read on a source page,
-  and open questions and the lab's own proposals are marked in the notes. All 244 source links were checked on 18
-  Dec: 203 open from a script, 30 of the rest through an Internet Archive copy and 9 by fetch or search; only BAE's
-  two WSF-M pages (product page and fact sheet) could not be reached from the runner.
+  corrected most rows and changed five scores, and settling open questions changed two more (BAE's WSF-M row and MDA
+  Space USA's P6 row, both values down by one). All 60 are `verified`: every fact in a row was read on a source
+  page, and open questions and the lab's own proposals are marked in the notes. All 244 source links were checked on
+  18 Dec: 203 open from a script, 30 of the rest through an Internet Archive copy and 9 by fetch or search; only
+  BAE's two WSF-M pages (product page and fact sheet) could not be reached from the runner.
 - **Volumes** are thread 1's estimates (issue 570, PR #591: `market/part_volumes.csv` at `d9b69bc6`), plus figures
   specific to the target; rebuild with `--volumes <file> --volumes-ref <commit>`. In the letters the volume is a
   note for the drafter; the signer states their own need.
