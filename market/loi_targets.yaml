@@ -2925,7 +2925,7 @@ targets:
       lab's proposal).
     originator: true
   - part_id: P6-horn
-    target: Custom Microwave Inc. (a Vitesse Systems company)
+    target: Custom Microwave Inc. (Vitesse Systems, now Lyntris)
     short_name: Custom Microwave
     unit_or_program: 'Space and ground antenna feeds: electroformed and additively made horns and feed networks'
     location: Longmont, Colorado
@@ -2935,7 +2935,8 @@ targets:
       makes: builds feed horns and feed networks for space; its 2023 paper shows printed K/Ka and Ku/K/Ka feed
       clusters with measured RF performance, its 2024 paper a 3-D manufactured monopulse feed assembly that meets its
       stringent requirements, very deep nulls included, a printed Vitesse antenna flew on the Tomorrow-R1 satellite,
-      and it sold an 80 GHz corrugated horn to NASA (ordered Jul 2021, completed Feb 2022).
+      and it sold an 80 GHz corrugated horn to NASA (ordered Jul 2021, completed Feb 2022); Lyntris, its parent's new
+      name, still lists additive manufacturing at Longmont (Dec 2026).
     role_to_approach: Director of engineering or additive RF lead
     public_speaker: >-
       Clency Lee-Yow, chief technology officer of Vitesse Systems (about Apr 2024), who described its first printed
@@ -2953,6 +2954,8 @@ targets:
       center and delivered in under two years; Vitesse added two printers in 2025 to those it has run since 2021 (May
       2025):
       https://www.prweb.com/releases/vitesse-announces-multi-million-dollar-expansion-of-its-additive-manufacturing-capability-302444654.html
+      ; Lyntris says it delivered more than 80 L-band antenna arrays in 24 months for the Space Development Agency's
+      constellation (Dec 2026): https://www.lyntris.com/capabilities/sense/space
     letter_qualification_route: >-
       Space qualification of printed feed assemblies, which its 2023 paper says it completed for K/Ka-band feeds, plus
       RF test; a printed Vitesse antenna flew on Tomorrow.io's Tomorrow-R1 (launched Apr 2023, WMO OSCAR).
@@ -2975,6 +2978,8 @@ targets:
     - https://space.oscar.wmo.int/satellites/view/tomorrow_r1
     - https://doi.org/10.1109/WAMS59642.2024.10527831
     - https://vitessesys.com/news/lyntris-unveiled/
+    - https://www.lyntris.com/capabilities/sense/space
+    - https://www.lyntris.com/company/locations
     notes: >-
       Acquired by Trive-backed Vitesse Systems, announced 21 Jun 2022; the release names its electroforming and
       additive manufacturing. The 2023 paper says printing is limited to about Ka band and below (losses and roughness
@@ -2982,10 +2987,11 @@ targets:
       satellite antenna was built in Longmont. The 2024 paper (IEEE WAMS, Feb 2024, by Custom Microwave authors and
       the same outside consultant; abstract read on Semantic Scholar) offers 3-D manufacturing as a low-cost route for
       a monopulse feed; its abstract names no band. On 11 May 2026 Vitesse and Accelint, already under common
-      ownership, took one name, Lyntris, as a defense technology company (release on Vitesse's site); Vitesse's site
-      still lists Longmont antenna work. The named speaker co-authored the 2023 paper with two Custom Microwave
-      colleagues and an outside consultant, and spoke on the Tomorrow-R1 antenna in D2P (undated, about Apr 2024); his
-      title may have changed.
+      ownership, took one name, Lyntris, as a defense technology company (release on Vitesse's site); Lyntris's own
+      site (read 18 Dec 2026) says Longmont designed and delivered the printed antenna on Tomorrow-R1, lists additive
+      manufacturing there under Nadcap and AS9100D, and says its antennas cover 1 GHz to 1 THz, a claim not limited to
+      printed parts. The named speaker co-authored the 2023 paper with two Custom Microwave colleagues and an outside
+      consultant, and spoke on the Tomorrow-R1 antenna in D2P (undated, about Apr 2024); his title may have changed.
   - part_id: P6-horn
     target: BAE Systems Space & Mission Systems (formerly Ball Aerospace)
     unit_or_program: Weather System Follow-on Microwave (WSF-M) satellite and microwave imager
