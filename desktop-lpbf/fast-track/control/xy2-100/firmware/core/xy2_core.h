@@ -284,8 +284,10 @@ void xy2_abort(xy2_t *c, uint16_t fault);
 /* ---- core 1 ---- */
 /* The next frame. Idle or stopped: hold position, gate 0, power 0. */
 void xy2_next_frame(xy2_t *c, xy2_frame_t *f);
-/* Count an underrun reported by the platform (the PIO stalled on an empty FIFO during a list). */
-void xy2_underrun(xy2_t *c);
+/* An underrun the platform saw: its frame stream ran dry and the PIO stalled. Ends a running list with fault
+ * UNDERRUN; gap_in_list says the gap fell between two of a list's frames, which also faults a list the generator had
+ * already finished (its report then says UNDERRUN, not END). Core 1 only. */
+void xy2_underrun(xy2_t *c, bool gap_in_list);
 
 /* ---- pure helpers (also used by the tests) ---- */
 uint32_t xy2_crc32(const uint8_t *p, size_t n);

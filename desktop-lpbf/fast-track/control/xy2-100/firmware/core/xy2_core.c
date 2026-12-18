@@ -15,7 +15,7 @@
 #define XY2_HOT /* the platform puts core 1's frame path in SRAM */
 #endif
 
-void (*xy2_yield_fn)(void); /* the platform's input poll, run every few hundred records of a long LIST_END walk */
+void (*xy2_yield_fn)(void); /* the platform's 1 ms poll: run every 256 records of a LIST_END walk and every 4 KiB of a CRC */
 
 /* ---------------------------------------------------------------------------------------------------- bytes */
 static inline uint16_t rd16(const uint8_t *p) { return (uint16_t)(p[0] | p[1] << 8); }
@@ -44,6 +44,21 @@ uint32_t xy2_crc32(const uint8_t *p, size_t n) {
     if (!crc_ready) crc_init();
     uint32_t c = 0xFFFFFFFFu;
     while (n--) c = crc_tab[(c ^ *p++) & 0xFF] ^ (c >> 8);
+    return c ^ 0xFFFFFFFFu;
+}
+
+/* The same CRC over a long block (a whole list, up to 196 KB, or the correction table), 4 KiB at a time with the
+ * platform's poll between, so the 1 ms tick (the inputs, the heartbeat, the watchdog) keeps running: a list's CRC at
+ * about 10 cycles a byte would otherwise hold core 0 for about 13 ms, longer than the heartbeat's 5 ms one-shot. */
+static uint32_t crc32_long(const uint8_t *p, size_t n) {
+    if (!crc_ready) crc_init();
+    uint32_t c = 0xFFFFFFFFu;
+    while (n) {
+        size_t k = n < 4096 ? n : 4096;
+        n -= k;
+        while (k--) c = crc_tab[(c ^ *p++) & 0xFF] ^ (c >> 8);
+        if (n && xy2_yield_fn) xy2_yield_fn();
+    }
     return c ^ 0xFFFFFFFFu;
 }
 
@@ -669,11 +684,19 @@ XY2_HOT void xy2_next_frame(xy2_t *c, xy2_frame_t *f) {
     c->frames++;
 }
 
-void xy2_underrun(xy2_t *c) {
+void xy2_underrun(xy2_t *c, bool gap_in_list) {
     c->underruns++;
     if (c->ex.state != XY2_EX_IDLE) {
         c->rep.underruns++;
         core1_fail(c, XY2_F_UNDERRUN);
+    } else if (gap_in_list) { /* the generator had finished the list, but its last frames went out after the gap */
+        c->rep.underruns++;
+        if (c->rep.end == XY2_END_END) {
+            c->rep.end = XY2_END_FAULT;
+            c->rep.fault = XY2_F_UNDERRUN;
+            c->rep.records = 0;
+        }
+        if (!xy2_core1_fault) xy2_core1_fault = XY2_F_UNDERRUN;
     }
 }
 
@@ -905,10 +928,10 @@ static size_t dispatch(xy2_t *c, uint8_t t, uint16_t seq, const uint8_t *p, size
             return NAK(XY2_NAK_LIST_CRC);
         }
         c->building[i] = false;
-        if (cnt != c->build_n[i] || c->build_got[i] != cnt ||
-            xy2_crc32((const uint8_t *)c->list[i], (size_t)cnt * XY2_REC_SIZE) != crc)
-            return NAK(XY2_NAK_LIST_CRC);
         uint32_t a0 = aborts, idx = 0;
+        if (cnt != c->build_n[i] || c->build_got[i] != cnt ||
+            crc32_long((const uint8_t *)c->list[i], (size_t)cnt * XY2_REC_SIZE) != crc)
+            return NAK(XY2_NAK_LIST_CRC);
         int rule = xy2_check_list(c->list[i], cnt, &c->lim, c->cfg.bed, &idx);
         if (rule) return nak(seq, XY2_NAK_LIMIT, (uint16_t)rule, idx, out, cap);
         if (aborts != a0) return NAK(XY2_NAK_FAULT); /* a fault latched during the walk */
@@ -1004,7 +1027,7 @@ static size_t dispatch(xy2_t *c, uint8_t t, uint16_t seq, const uint8_t *p, size
         }
         c->corr_building = false;
         uint32_t total = (uint32_t)c->corr_build_n * c->corr_build_n;
-        if (xy2_crc32((const uint8_t *)c->corr, (size_t)total * 4) != crc) return NAK(XY2_NAK_CORR_CRC);
+        if (crc32_long((const uint8_t *)c->corr, (size_t)total * 4) != crc) return NAK(XY2_NAK_CORR_CRC);
         uint32_t best = 0, at = 0;
         for (uint32_t k = 0; k < total; k++) {
             int32_t dx = c->corr[k][0], dy = c->corr[k][1];

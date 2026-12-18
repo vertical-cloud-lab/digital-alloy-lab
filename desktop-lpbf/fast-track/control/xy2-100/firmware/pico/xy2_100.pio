@@ -1,0 +1,114 @@
+; XY2-100 frames for the hurrySCAN 25, and the laser power DAC in step with them, from the Pico 2 on issue 551's board
+; (scan-controller/design/spec.md §2). Two state machines on PIO 0, both at 30 MHz (clock divider 5 from 150 MHz, an
+; integer, so there is no fractional-divider jitter). DMA feeds both from core 1's frame blocks (main.c).
+
+; ---------------------------------------------------------------------------------------------------------- xy2_100
+; One cell is one bit period of the 2 MHz clock: 15 cycles. Each cell takes one byte from the TX FIFO (autopull at 32
+; bits: 4 cells a word, 5 words a frame) and puts its low 6 bits on GP3..GP8:
+;   bit 0 SYNC (GP3), 1 X (GP4), 2 Y (GP5), 3 Z (GP6), 4 GP7 (STATUS: an input, so the write has no effect),
+;   5 GATE_REQ (GP8).
+; CLK (GP2) is side-set: high for 7 cycles from the moment the cell's data changes (233 ns), low for 8 (267 ns); the
+; head samples X and Y on the falling edge (README §1). STATUS (GP7) is sampled 100 ns after each rising edge; X counts
+; the cells, and after the 20th the 20-bit status frame (first bit in bit 19) is pushed without blocking, so a full RX
+; FIFO drops status frames instead of stalling the clock. X must be 19 at the first cell of a frame (main.c sets it).
+;
+; If the TX FIFO runs dry the `out` stalls with CLK high and SYNC low (the last cell of a frame), so the board's SYNC
+; one-shot (U10, 30 us) drops SYNC_OK and the gate (spec.md §3).
+
+.program xy2_100
+.side_set 1
+
+cell:
+.wrap_target
+    out pins, 8     side 1 [2]   ; 3 cycles: CLK rises with the cell's SYNC, X, Y, Z and GATE
+    in pins, 1      side 1 [3]   ; 4 cycles: sample STATUS
+    jmp x-- more    side 0 [5]   ; 6 cycles: CLK falls; the head samples on the falling edge
+    set x, 19       side 0       ; the frame's last cell: 1 + 1 more cycles, so 15 either way
+    push noblock    side 0
+.wrap
+more:
+    jmp cell        side 0 [1]   ; 2 cycles
+
+; ---------------------------------------------------------------------------------------------------------- dac8551
+; The DAC8551 (16 bits, 0-10 V for the laser's power input) on GP10 SCLK (side-set), GP11 DIN (out) and GP13 /SYNC
+; (set), and the layer marker on GP15 AUX1 (set, with GP13; GP14 is the ARM read-back, an input this SM doesn't own).
+; At each frame's first cell (SYNC's rising edge on GP3) it pulls that frame's word: bits 31..8 the DAC's 24-bit word
+; (6 don't-care bits, PD1 PD0 = 00, D15..D0), bit 7 the marker. 24 bits MSB first at 7.5 MHz; the DAC takes each on
+; SCLK's falling edge and updates its output on the 24th, 3.4 us after the frame's first cell. /SYNC then goes high and
+; AUX1 takes the frame's marker. Y holds the marker between frames, so /SYNC's falling edge doesn't change it.
+;
+; The word for frame k is always in the FIFO before frame k's first XY2 word (main.c queues it first), so the pull
+; never waits; if the XY2 stream stalls, this SM waits at SYNC and the DAC holds its value.
+
+.program dac8551
+.side_set 1 opt
+
+top:
+.wrap_target
+    wait 0 gpio 3
+    wait 1 gpio 3                ; the frame's first cell
+    pull block
+    set x, 23
+    jmp !y sync_m0
+    set pins, 0b100              ; /SYNC low, AUX1 high
+    jmp bit
+sync_m0:
+    set pins, 0b000 [1]          ; /SYNC low, AUX1 low (2 cycles, as the other branch)
+bit:
+    out pins, 1     side 1 [1]   ; DIN with SCLK high
+    jmp x-- bit     side 0 [1]   ; SCLK low: the DAC takes the bit
+    out y, 1                     ; the marker
+    jmp !y end_m0
+    set pins, 0b101              ; /SYNC high, AUX1 high
+    jmp top
+end_m0:
+    set pins, 0b001              ; /SYNC high, AUX1 low
+.wrap
+
+% c-sdk {
+#include "hardware/clocks.h"
+
+// base_out = GP3 (SYNC; the next five are X, Y, Z, STATUS, GATE), clk = GP2, status = GP7. clkdiv = sys / 30 MHz.
+static inline void xy2_100_program_init(PIO pio, uint sm, uint offset, uint clk_pin, uint base_out, uint status_pin,
+                                        float clkdiv) {
+    pio_sm_config c = xy2_100_program_get_default_config(offset);
+    sm_config_set_sideset_pins(&c, clk_pin);
+    sm_config_set_out_pins(&c, base_out, 6);
+    sm_config_set_in_pins(&c, status_pin);
+    sm_config_set_out_shift(&c, true, true, 32);   // shift right: cell 0 is the low byte; autopull every 4 cells
+    sm_config_set_in_shift(&c, false, false, 32);  // shift left: the first STATUS bit ends in bit 19; pushed by hand
+    sm_config_set_clkdiv(&c, clkdiv);
+    // CLK, SYNC, X, Y, Z, GATE out and STATUS in, all on the PIO (at the pads' default 4 mA, slow slew: spec.md §3a)
+    pio_gpio_init(pio, clk_pin);
+    for (uint p = base_out; p < base_out + 6; p++) pio_gpio_init(pio, p);
+    pio_sm_set_consecutive_pindirs(pio, sm, clk_pin, 1, true);
+    pio_sm_set_consecutive_pindirs(pio, sm, base_out, 4, true);       // SYNC, X, Y, Z
+    pio_sm_set_consecutive_pindirs(pio, sm, status_pin, 1, false);    // STATUS in
+    pio_sm_set_consecutive_pindirs(pio, sm, base_out + 5, 1, true);   // GATE_REQ
+    // idle levels before the first frame: CLK high, SYNC low, data low, GATE low
+    pio_sm_set_pins_with_mask(pio, sm, 1u << clk_pin, (1u << clk_pin) | (0x2Fu << base_out));
+    pio_sm_init(pio, sm, offset, &c);
+    pio_sm_exec(pio, sm, pio_encode_set(pio_x, 19) | pio_encode_sideset(1, 1));   // the cell count, CLK kept high
+}
+
+// sclk = GP10, din = GP11, nsync = GP13 (set base; GP14 in between is left alone), marker = GP15.
+static inline void dac8551_program_init(PIO pio, uint sm, uint offset, uint sclk_pin, uint din_pin, uint nsync_pin,
+                                        uint marker_pin, float clkdiv) {
+    pio_sm_config c = dac8551_program_get_default_config(offset);
+    sm_config_set_sideset_pins(&c, sclk_pin);
+    sm_config_set_out_pins(&c, din_pin, 1);
+    sm_config_set_set_pins(&c, nsync_pin, 3);
+    sm_config_set_out_shift(&c, false, false, 32);  // shift left: the DAC's bit 23 first; pulled by hand each frame
+    sm_config_set_clkdiv(&c, clkdiv);
+    const uint pins[] = {sclk_pin, din_pin, nsync_pin, marker_pin};
+    for (uint i = 0; i < 4; i++) {
+        pio_gpio_init(pio, pins[i]);
+        pio_sm_set_consecutive_pindirs(pio, sm, pins[i], 1, true);
+    }
+    // idle levels: SCLK low, DIN low, /SYNC high, AUX1 low
+    uint32_t mask = 1u << sclk_pin | 1u << din_pin | 1u << nsync_pin | 1u << marker_pin;
+    pio_sm_set_pins_with_mask(pio, sm, 1u << nsync_pin, mask);
+    pio_sm_init(pio, sm, offset, &c);
+    pio_sm_exec(pio, sm, pio_encode_set(pio_y, 0));   // the marker starts low
+}
+%}
