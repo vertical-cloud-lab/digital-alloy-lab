@@ -2,7 +2,7 @@
 
 63 reconstructions of the 63 parts in [`catalog.md`](catalog.md) (issue 578). Each render is our own CadQuery model (isometric view and half section, cut faces orange), not a photo of the part. Click a render for the part's `RECONSTRUCTION.md`: sources, method, every dimension with its source and uncertainty, and how to print it on FT-1.
 
-**Fidelity grades:** A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known dimension; D envelope or plausible shape. Counts: A 0, B 0, C 5, D 58.
+**Fidelity grades:** A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known dimension; D envelope or plausible shape. Counts: A 0, B 1, C 5, D 57.
 
 **FT-1:** 3 fit a bed at full size; the rest list the largest scale that fits and a full-size section that does (beds: T3 plate 112 × 51 mm with 11 mm builds, Ø40 plate with 15 mm builds, Ø25 sleeve; 2 mm margin assumed).
 
@@ -430,6 +430,14 @@ Sources: [S1](https://doi.org/10.1115/1.4069021) Experimental validation of a hi
 
 4 parts.
 
+### UMD IN718 manifold-microchannel gas-to-gas heat exchanger core (DMLS), 66 x 74 x 27 mm, 211 g
+
+[<img src="umd-in718-manifold-microchannel-hx/render.png" width="640" alt="render of umd-in718-manifold-microchannel-hx">](umd-in718-manifold-microchannel-hx/RECONSTRUCTION.md)
+
+**Grade B** · LPBF (DMLS) · IN718 · 66 × 74 × 27 mm · FT-1: 0.41x on T3 · status: rig test · [`umd-in718-manifold-microchannel-hx/`](umd-in718-manifold-microchannel-hx/RECONSTRUCTION.md)
+
+Sources: [S1](https://drum.lib.umd.edu/items/bf38c64e-2241-46e9-b544-028830f329e3) Design and performance characterization of an additively-manufactured heat exchanger for h · [S3](https://doi.org/10.3390/en16104156) Experimental characterization of an additively manufactured Inconel 718 heat exchanger for · [S4](edison/hydrogen-fuelcells-csp-hx/answer.md) Edison literature search: hydrogen, fuel cells, electrolyzers, CSP and compact heat exchan
+
 ### GE Research binder-jet 316L sCO2 recuperator core (trifurcating flow cells, 1-2 mm channels)
 
 [<img src="ge-research-binder-jet-sco2-recuperator/render.png" width="640" alt="render of ge-research-binder-jet-sco2-recuperator">](ge-research-binder-jet-sco2-recuperator/RECONSTRUCTION.md)
@@ -453,14 +461,6 @@ Sources: [S2](edison/hydrogen-fuelcells-csp-hx/answer.md) Edison literature sear
 **Grade D** · LPBF (minimum feature 0.3 mm assumed) · Steel (grade not stated) · 56 × 40 × 22 mm · FT-1: 0.52x on D40 · status: rig test (2022) · [`ornl-netl-plate-pin-fin-sco2-recuperator/`](ornl-netl-plate-pin-fin-sco2-recuperator/RECONSTRUCTION.md)
 
 Sources: [S1](https://doi.org/10.1016/j.energy.2022.123961) Design optimization of an additively manufactured prototype recuperator for supercritical  · [S2](edison/hydrogen-fuelcells-csp-hx/answer.md) Edison literature search: hydrogen, fuel cells, electrolyzers, CSP and compact heat exchan
-
-### UMD IN718 manifold-microchannel gas-to-gas heat exchanger core (DMLS), 67 x 74 x 27 mm
-
-[<img src="umd-in718-manifold-microchannel-hx/render.png" width="640" alt="render of umd-in718-manifold-microchannel-hx">](umd-in718-manifold-microchannel-hx/RECONSTRUCTION.md)
-
-**Grade D** · LPBF (DMLS) · IN718 · 67 × 74 × 27 mm · FT-1: 0.41x on T3 · status: rig test · [`umd-in718-manifold-microchannel-hx/`](umd-in718-manifold-microchannel-hx/RECONSTRUCTION.md)
-
-Sources: [S1](edison/hydrogen-fuelcells-csp-hx/answer.md) Edison literature search: hydrogen, fuel cells, electrolyzers, CSP and compact heat exchan
 
 
 ## Geothermal

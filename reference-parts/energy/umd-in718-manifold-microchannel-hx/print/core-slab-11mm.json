@@ -2,13 +2,13 @@
  "slug": "umd-in718-manifold-microchannel-hx",
  "piece": "core-slab-11mm",
  "scale": 1.0,
- "tests": "an 11 mm slab through the manifold and microchannel field at full size, open at both cut faces",
+ "tests": "the bottom 10.5 mm at full size: skin, hot manifold, 45 degree hot fins, 0.5 mm sheet and cold fins, open at both cut faces",
  "extent_mm": [
-  67.0,
+  66.0,
   47.0,
-  11.0
+  10.5
  ],
- "volume_mm3": 24770.0,
+ "volume_mm3": 7865.1,
  "watertight": true,
  "ft1_verdict": "fits full size on T3 (112 x 51 mm, 11 mm tall)",
  "ft1_best_bed": "T3 (112 x 51 mm, 11 mm tall)",
@@ -16,7 +16,8 @@
   "T3 (112 x 51 mm, 11 mm tall)"
  ],
  "fine_features": [
-  "smallest channel/hole 0.6 mm full size: near FT-1's resolution (< 0.8 mm, est.)"
+  "smallest wall 0.165 mm full size: BELOW FT-1's resolution (< 0.2 mm, est.)",
+  "smallest channel/hole 0.34 mm full size: BELOW FT-1's resolution (< 0.4 mm, est.)"
  ],
  "cut": {
   "kind": "box",
@@ -24,7 +25,7 @@
   "x1": 67.5,
   "y0": 13.5,
   "y1": 60.5,
-  "z0": 8,
-  "z1": 19
+  "z0": -0.5,
+  "z1": 10.5
  }
 }

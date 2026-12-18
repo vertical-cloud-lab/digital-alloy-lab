@@ -46,8 +46,8 @@ SECTIONS = {
          "the outer 57 mm of the disc with the vane roots and tips at full size, 11 mm tall"),
     ],
     "umd-in718-manifold-microchannel-hx": [
-        ("core-slab-11mm", "box", dict(x0=-0.5, x1=67.5, y0=13.5, y1=60.5, z0=8, z1=19), 1.0,
-         "an 11 mm slab through the manifold and microchannel field at full size, open at both cut faces"),
+        ("core-slab-11mm", "box", dict(x0=-0.5, x1=67.5, y0=13.5, y1=60.5, z0=-0.5, z1=10.5), 1.0,
+         "the bottom 10.5 mm at full size: skin, hot manifold, 45 degree hot fins, 0.5 mm sheet and cold fins, open at both cut faces"),
     ],
     "sandia-fractal-csp-receiver-prototypes": [
         ("tube-slice-11mm", "box", dict(x0=-23, x1=23, y0=-7, y1=15, z0=20, z1=31), 1.0,
