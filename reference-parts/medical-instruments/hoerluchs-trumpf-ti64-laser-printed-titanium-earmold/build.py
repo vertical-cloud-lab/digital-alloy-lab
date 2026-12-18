@@ -23,7 +23,7 @@ S = [
            'wall thickness, in-house titanium line, CIC shells for Signia Active Pro, titanium ITE power shells, Smart Socket'),
     Source('S3', 'Custom earmoulds (example part)',
            'TRUMPF', '',
-           'https://trumpf.com/en_GB/solutions/example-parts/custom-earmoulds', 'copyrighted',
+           'https://www.trumpf.com/en_GB/solutions/example-parts/custom-earmoulds/', 'copyrighted',
            'search snippet only (page returned 404 when fetched): Ti6Al4V, credited to Hörluchs, TruPrint 1000'),
 ]
 d = {

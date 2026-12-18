@@ -172,7 +172,7 @@ Sources: [S1](https://doi.org/10.25122/jml-2024-0017) Combination of CAD/CAM tec
 
 Regulator: commercial dental lab work (custom-made crowns); if marketed in the US, the alloy is a base metal alloy, FDA Class II, 21 CFR 872.3710 (product code EJH), 510(k)-exempt subject to § 872.9 [S2][S3]; EU MDR: tooth crowns a
 
-Sources: [S1](https://trumpf.com/en_GB/solutions/example-parts/telescopic-crowns-produced-by-hybrid-manufacturing) Telescopic crowns produced by hybrid manufacturing (example part) and 'Smart solution for  · [S2](https://shop.elsevier.com/books/wheelers-dental-anatomy-physiology-and-occlusion/nelson/978-0-323-26323-2) Wheeler's Dental Anatomy, Physiology and Occlusion, 10th ed., tooth-measurement tables (me
+Sources: [S1](https://www.trumpf.com/en_GB/solutions/example-parts/telescopic-crowns-produced-by-hybrid-manufacturing/) Telescopic crowns produced by hybrid manufacturing (example part) and 'Smart solution for  · [S2](https://shop.elsevier.com/books/wheelers-dental-anatomy-physiology-and-occlusion/nelson/978-0-323-26323-2) Wheeler's Dental Anatomy, Physiology and Occlusion, 10th ed., tooth-measurement tables (me
 
 ### SLM Ti-6Al-4V mandibular implant overdenture bar, internal-lattice version (ADEISS workflow, Renishaw AM 400)
 
@@ -832,7 +832,7 @@ Sources: [S1](https://www.itnonline.com/article/development-tungsten-collimators
 
 Regulator: EU: custom-made device under MDR (est.); FDA status not found
 
-Sources: [S1](https://hoerluchs.com/en/?p=24184) Titanium earmoulds · [S2](https://www.euha.org/content/uploads/2022/03/horlichs-titan-otoplastiken.pdf?x72458) Titan-Otoplastiken (product flyer) · [S3](https://trumpf.com/en_GB/solutions/example-parts/custom-earmoulds) Custom earmoulds (example part)
+Sources: [S1](https://hoerluchs.com/en/?p=24184) Titanium earmoulds · [S2](https://www.euha.org/content/uploads/2022/03/horlichs-titan-otoplastiken.pdf?x72458) Titan-Otoplastiken (product flyer) · [S3](https://www.trumpf.com/en_GB/solutions/example-parts/custom-earmoulds/) Custom earmoulds (example part)
 
 ### Sonova Phonak Virto B-Titanium custom hearing-aid shell (LPBF titanium, 0.2 mm wall; mean-size IIC/CIC-like shell, patient-specific in reality)
 
@@ -958,7 +958,7 @@ Sources: [S1](https://leibinger.vet/tta-rapid/tta-rapid-implants) TTA RAPID impl
 
 [<img src="grosbois-3d-medical-racehorse-cervical-plate-and-cage/render.png" width="640" alt="render of grosbois-3d-medical-racehorse-cervical-plate-and-cage">](grosbois-3d-medical-racehorse-cervical-plate-and-cage/RECONSTRUCTION.md)
 
-**Grade C** · LPBF (GE Additive Mlab) [S1] · Ti-6Al-4V · 100 × 26 × 28 mm · FT-1: 0.42x on T3 · status: clinical use, reported 2021 [S1]; ex vivo biomechanical comp · [`grosbois-3d-medical-racehorse-cervical-plate-and-cage/`](grosbois-3d-medical-racehorse-cervical-plate-and-cage/RECONSTRUCTION.md)
+**Grade C** · LPBF (GE Additive Mlab) [S1] · Ti-6Al-4V · 100 × 26 × 28 mm · FT-1: 0.42x on T3 · status: clinical use, reported 2021, with parts sold in Switzerland, · [`grosbois-3d-medical-racehorse-cervical-plate-and-cage/`](grosbois-3d-medical-racehorse-cervical-plate-and-cage/RECONSTRUCTION.md)
 
 Regulator: veterinary: no FDA premarket review: FDA 'does not require submission of a 510(k), PMA, or any pre-market approval for devices intended for animal use'; makers and distributors carry safety/labeling responsibility; FDA c
 
@@ -1052,7 +1052,7 @@ Sources: [S1](https://espace.etsmtl.ca/id/eprint/2182/1/TIMERCAN_Anatolie.pdf) E
 
 Regulator: veterinary: no FDA premarket review: FDA 'does not require submission of a 510(k), PMA, or any pre-market approval for devices intended for animal use'; makers and distributors carry safety/labeling responsibility; FDA c
 
-Sources: [S1](https://doi.org/10.1055/s-0043-1775624) 3D-printed 3.5 mm LCP titanium plate for accessory carpal bone fracture repair in horses ( · [S2](https://www.ge.com/additive/ja/node/1171) Neck generation innovation: how metal 3D-printed implants are helping injured racehorses (
+Sources: [S1](https://doi.org/10.1055/s-0043-1775624) 3D-printed 3.5 mm LCP titanium plate for accessory carpal bone fracture repair in horses ( · [S2](https://web.archive.org/web/20231207165232/https://www.ge.com/additive/ja/node/1171) Neck generation innovation: how metal 3D-printed implants are helping injured racehorses
 
 ### Custom Ti-6Al-4V spinal covers for T6-T7 stabilization in a 2.78 kg Maltese (two pairs of hooked, porous lamina covers with rod blocks; rods and nuts not printed)
 

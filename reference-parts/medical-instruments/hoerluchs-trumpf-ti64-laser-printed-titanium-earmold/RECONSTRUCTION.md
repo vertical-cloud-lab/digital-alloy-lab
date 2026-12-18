@@ -14,7 +14,7 @@ Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its 
 |---|---|---|---|
 | S1 | [Titanium earmoulds](https://hoerluchs.com/en/?p=24184) (Hörluchs (maker page), 2026) | copyrighted | product lines, in-house 3D laser production, wall thickness, ISO 13485, lead time; 0.4 and 0.5 mm wall values used |
 | S2 | [Titan-Otoplastiken (product flyer)](https://www.euha.org/content/uploads/2022/03/horlichs-titan-otoplastiken.pdf?x72458) (Hörluchs, distributed via EUHA, 2021) | copyrighted | wall thickness, in-house titanium line, CIC shells for Signia Active Pro, titanium ITE power shells, Smart Socket |
-| S3 | [Custom earmoulds (example part)](https://trumpf.com/en_GB/solutions/example-parts/custom-earmoulds) (TRUMPF, ) | copyrighted | search snippet only (page returned 404 when fetched): Ti6Al4V, credited to Hörluchs, TruPrint 1000 |
+| S3 | [Custom earmoulds (example part)](https://www.trumpf.com/en_GB/solutions/example-parts/custom-earmoulds/) (TRUMPF, ) | copyrighted | search snippet only (page returned 404 when fetched): Ti6Al4V, credited to Hörluchs, TruPrint 1000 |
 
 No third-party image that is not public domain or openly licensed is committed; such sources are cited above by link and figure.
 

@@ -1,7 +1,7 @@
 slug: grosbois-3d-medical-equine-accessory-carpal-ti-lcp-plate
 part: Printed titanium 6-hole 3.5 mm LCP-type plate, equine accessory carpal bone (Grosbois / 3D Medical)
 catalog_id: grosbois-3d-medical-equine-accessory-carpal-ti-lcp-plate
-generated_utc: '2026-12-18T03:05:23Z'
+generated_utc: '2026-12-18T10:59:44Z'
 fidelity:
   grade: D
   reason: 'stated: six holes, 3.5 mm screws, LCP type, 4.7 mm headless screw as companion (S1). Length, width, thickness
@@ -20,12 +20,14 @@ sources:
     used_for: 'abstract only; quotes: a novel 3D-printed 6-hole 3.5 mm LCP titanium plate / 4.7 mm conical headless
       compression screw'
   S2:
-    title: 'Neck generation innovation: how metal 3D-printed implants are helping injured racehorses (search snippet)'
+    title: 'Neck generation innovation: how metal 3D-printed implants are helping injured racehorses'
     org: GE Additive
     date: 2021-11
-    url: https://www.ge.com/additive/ja/node/1171
+    url: https://web.archive.org/web/20231207165232/https://www.ge.com/additive/ja/node/1171
     license: copyrighted
-    used_for: 'search snippet; quotes: fleet of GE Additive''s Mlab printers'
+    used_for: 'archived copy (2023-12-07; the ge.com page now returns 404), read in full: a company story on 3D
+      Medical''s equine neck implants, not this plate; photo caption: 3D-printed neck implants manufactured by 3D
+      Medical in titanium alloy on GE Additive Mlab machines'
 dimensions:
   n_holes:
     value: 6

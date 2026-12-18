@@ -13,7 +13,7 @@ Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its 
 | Id | Source | License | Used for |
 |---|---|---|---|
 | S1 | [3D-printed 3.5 mm LCP titanium plate for accessory carpal bone fracture repair in horses (congress abstract)](https://doi.org/10.1055/s-0043-1775624) (Vet Comp Orthop Traumatol 36(05):A1-A27 abstract supplement (Campos A, Rossignol F), 2023-09) | copyrighted | abstract only; quotes: a novel 3D-printed 6-hole 3.5 mm LCP titanium plate / 4.7 mm conical headless compression screw |
-| S2 | [Neck generation innovation: how metal 3D-printed implants are helping injured racehorses (search snippet)](https://www.ge.com/additive/ja/node/1171) (GE Additive, 2021-11) | copyrighted | search snippet; quotes: fleet of GE Additive's Mlab printers |
+| S2 | [Neck generation innovation: how metal 3D-printed implants are helping injured racehorses](https://web.archive.org/web/20231207165232/https://www.ge.com/additive/ja/node/1171) (GE Additive, 2021-11) | copyrighted | archived copy (2023-12-07; the ge.com page now returns 404), read in full: a company story on 3D Medical's equine neck implants, not this plate; photo caption: 3D-printed neck implants manufactured by 3D Medical in titanium alloy on GE Additive Mlab machines |
 
 No third-party image that is not public domain or openly licensed is committed; such sources are cited above by link and figure.
 

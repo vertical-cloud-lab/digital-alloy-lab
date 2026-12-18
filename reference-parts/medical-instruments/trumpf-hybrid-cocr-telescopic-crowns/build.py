@@ -16,7 +16,7 @@ import dental  # noqa: E402
 S = [
     Source("S1", "Telescopic crowns produced by hybrid manufacturing (example part) and 'Smart solution for dental "
            "technicians' (hybrid LPBF + milling on a pre-referenced platform)", "TRUMPF", "2020s",
-           "https://trumpf.com/en_GB/solutions/example-parts/telescopic-crowns-produced-by-hybrid-manufacturing",
+           "https://www.trumpf.com/en_GB/solutions/example-parts/telescopic-crowns-produced-by-hybrid-manufacturing/",
            "copyrighted, cited only",
            "that telescopic (secondary) crowns are printed in CoCr on a TruPrint 1000 (100 mm diameter x 100 mm build "
            "cylinder) and milled on the fitted areas; the page itself returned 404 to the runner, so this comes from "

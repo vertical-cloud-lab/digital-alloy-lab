@@ -18,7 +18,7 @@ sources:
       (hybrid LPBF + milling on a pre-referenced platform)
     org: TRUMPF
     date: 2020s
-    url: https://trumpf.com/en_GB/solutions/example-parts/telescopic-crowns-produced-by-hybrid-manufacturing
+    url: https://www.trumpf.com/en_GB/solutions/example-parts/telescopic-crowns-produced-by-hybrid-manufacturing/
     license: copyrighted, cited only
     used_for: that telescopic (secondary) crowns are printed in CoCr on a TruPrint 1000 (100 mm diameter x 100 mm
       build cylinder) and milled on the fitted areas; the page itself returned 404 to the runner, so this comes
