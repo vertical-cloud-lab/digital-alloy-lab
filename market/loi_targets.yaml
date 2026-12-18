@@ -922,8 +922,9 @@ targets:
     region: national
     target_type: am-service-bureau
     relation_to_part: >-
-      makes: co-authored the SDL/Velo3D half-ESPA tank paper (SmallSat 2024) and partnered with SDL to develop the printed
-      tanks; it also made a fuel tank designed by Momentus for a Vigoride-7 flight test (announced Jan 2026).
+      makes: co-authored the SDL/Velo3D half-ESPA tank paper (SmallSat 2024) and partnered with SDL to develop the
+      printed tanks; it also made a fuel tank designed by Momentus, which flew on Vigoride-7 (launched Mar 2026) and,
+      by Momentus's account, held pressure in its flight test.
     role_to_approach: space and defense applications lead
     public_speaker: Sid Raje, co-author of the SmallSat 2024 tank paper, Velo3D (2024)
     public_speaker_source: https://digitalcommons.usu.edu/smallsat/2024/all2024/128
@@ -958,6 +959,8 @@ targets:
     - >-
       https://www.digitalengineering247.com/article/momentus-velo-3d-develop-additive-manufactured-fuel-tank
     - https://velo3d.com/
+    - >-
+      https://satnews.com/2026/07/30/momentus-vigoride-7-completes-orbital-altitude-adjustments-as-hosted-payload-testing-progresses/
     notes: >-
       Status: listed on Nasdaq (VELO); new equity announced in Dec 2025 (3DPrint.com, Jan 2026). Confirmed co-author
       Sid Raje, Velo3D (digitalcommons page). Removed (the paper PDF is behind a bot check and was not reopened): that
