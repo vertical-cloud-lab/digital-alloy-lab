@@ -37,8 +37,8 @@ read on 2026-12-17 through the lab's BYU network link (read-only):
 - **Over $5,000, the work needs approval** as a priority project of the college's dean or director and a vice
   president. Every 208 V route for CuDED-1 is under that line scaled to Facilities' figure (about $2,500 for the
   largest), and by the public-data model too, except the 60 A circuit for a 1.5 kW laser, at about $5,000. The
-  transformer route that lets both machines run at once (c'') is well over it (about $16,000). A request canceled after the
-  estimate is charged 1 %.
+  transformer route that lets both machines run at once (c'') is well over it (about $16,000). A request canceled
+  after the estimate is charged 1 %.
 
 **Send with it:** the one-line diagram, [`out/one-line.png`](out/one-line.png), which shows what is there, FT-1's new
 circuits and what each plan adds for CuDED-1; byu-vcl PR 441's floor plan
@@ -46,8 +46,8 @@ circuits and what each plan adds for CuDED-1; byu-vcl PR 441's floor plan
 shows where each item is; and the chilled-water questions the LPBF drafted
 (`desktop-lpbf/fast-track/day0/chilled-water-questions.md` on PR 294's branch), with the DED's numbers (2.0 L/min
 typical, 3.8 L/min and 4.25 kW design). FT-1 has moved to a chiller of its own, so the tie-in is CuDED-1's request
-alone. Facilities picks a receptacle from the laser's cut sheet, so send that too once CuDED-1's laser is chosen
-(decision 3).
+alone. Facilities picks the receptacle from the machine's data, so once CuDED-1's laser is chosen (decision 3), send
+the laser's cut sheet with the DED's nameplate loads (laser, heater, motion, feeders).
 
 **For FT-1's work order, not this request:** read FT-1's chiller nameplate (or TEYU's manual) for its minimum circuit
 ampacity. If it's over 20 A, the chiller needs a 25 or 30 A circuit, not the 20 A in the work order
@@ -84,9 +84,9 @@ to it:
 > with FT-1's new circuits. Please correct anything we have wrong. Could you tell us:
 >
 > 1. **The 30 A twist-lock at the sink** ("120/208V 3Ø 5W"): which panel and breaker feed it, what was it installed
->    for, is it free (and not the circuit you plan for FT-1's laser), and is it on a GFCI breaker? If it's free, could it be extended about 9 m into the enclosure to
->    an L21-30R at CuDED-1, on a standard breaker, with the sink's receptacle blanked off? It carries a JPT- or
->    IPG-class 1 kW laser, but not the one in our parts list.
+>    for, is it free (and not the circuit you plan for FT-1's laser), and is it on a GFCI breaker? If it's free, could
+>    it be extended about 9 m into the enclosure to an L21-30R at CuDED-1, on a standard breaker, with the sink's
+>    receptacle blanked off? It carries a JPT- or IPG-class 1 kW laser, but not the one in our parts list.
 > 2. **If it isn't free, a new 208 V two-pole 40 A circuit with a neutral** from panel 1PA (50 A for the laser in our
 >    parts list, 60 A for a 1.5 kW one), to a lockable disconnect, then a 50 A receptacle or a hardwired feed
 >    (hardwired at 60 A). It feeds the whole machine (laser, heater, motion, 120 V feeders), so we'll send its

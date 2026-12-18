@@ -43,8 +43,9 @@ Three sources:
 
 Panel 1PA's system is 208Y/120 V by inference from the walkthrough (208 V at the sink; no 220/240 V without a
 transformer). Not known from any source: panel 1PA's rating, load and spare spaces; the breaker on 1PA-3,5 and whether
-it runs to the blank box; which panel feeds FT-1's new circuit, which conduit it will use and how full it is; panel 1LH's rating, load and spare capacity; the size of the conductors on both sides of the transformer;
-and what the twist-lock is for and whether it is free.
+it runs to the blank box; which panel feeds FT-1's new circuit, which conduit it will use and how full it is; panel
+1LH's rating, load and spare capacity; the size of the conductors on both sides of the transformer; and what the
+twist-lock is for and whether it is free.
 
 Three things follow:
 - **FT-1's 400 W laser gets a new 208 V circuit, and its chiller a new 120 V 20 A one** (the work order). IPG wants a

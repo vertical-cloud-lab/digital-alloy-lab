@@ -19,10 +19,11 @@ picks the laser's receptacle from its cut sheet (NEMA L6-20R was suggested, in [
 contractor, wage and distributor data ([`out/routes.md`](out/routes.md), [`out/circuits.md`](out/circuits.md)), not a
 quote, given both as the model's expected value and scaled to Facilities' figure.
 
-- **What's there:** the PI's videos of 2026-12-16 (byu-vcl PR 441) show the atomizer's transformer at **45 kVA by
-  its nameplate** (E1.0 drew 30 kVA), fed from panel 1LH. They show a blank cover on the box where E1.0 puts 1PA-3,5's
-  receptacle, and a 30 A 120/208 V three-phase twist-lock at the sink that isn't on E1.0, 208 V as Facilities
-  confirmed. The walkthrough didn't name the panel for FT-1's new circuit; panel 1PA's 208Y/120 V is an inference. The transformer's 40 A secondary fuses leave only 6.4 A for the DED while the atomizer runs.
+- **What's there:** the PI's videos of 2026-12-16 (byu-vcl PR 441) show the atomizer's transformer at **45 kVA by its
+  nameplate** (E1.0 drew 30 kVA), fed from panel 1LH. They show a blank cover on the box where E1.0 puts 1PA-3,5's
+  receptacle, and a 30 A 120/208 V three-phase twist-lock at the sink that isn't on E1.0, 208 V as Facilities confirmed.
+  The walkthrough didn't name the panel for FT-1's new circuit; panel 1PA's 208Y/120 V is an inference. The
+  transformer's 40 A secondary fuses leave only 6.4 A for the DED while the atomizer runs.
 - **Who gets what** ([`out/circuits.md`](out/circuits.md)):
   - FT-1's laser and chiller get the work order's two new circuits, so FT-1 no longer needs 1PA-3,5. Its laser wants a
     breaker of 20 A or less (IPG), which the twist-lock's 30 A isn't.
