@@ -22,7 +22,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[4]
 FT = ROOT / "desktop-lpbf/fast-track"
 ASSETS = HERE / "assets"
-ES_DIR = Path("/home/runner/work/digital-alloy-lab/digital-alloy-lab/desktop-lpbf/fast-track/video/every-step")
+ES_DIR = HERE.parent
 W, H = 1300, 880
 BG, LINE, DIM, AMBER = (13, 17, 23), (201, 209, 217), (139, 148, 158), (210, 153, 34)
 FONT = "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"
@@ -149,6 +149,8 @@ def main():
     names = storyboard_assets()
     with heavy_slot("ch2 assets"):
         for n in names:
+            if not (n.startswith("drw-") or n.startswith("flat-")):
+                continue                      # composed stills and charts: build_storyboard.py draws those
             pid = n.split("-", 1)[1].rsplit(".", 1)[0]
             out = drawing(pid) if n.startswith("drw-") else flat(pid)
             print(f"{out.name}: {Image.open(out).size}, {out.stat().st_size // 1024} kB")
