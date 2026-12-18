@@ -72,15 +72,15 @@ The tools and supplies the drafts need that neither parts.csv nor `bom-full/` ha
 which `lines/` file it would go in), with the $35,000 plan's phase columns. Their prices were read on the vendors' own
 pages on 2026-12-17 (*source*: each row's `price_source`).
 
-**None of them adds to the `now` total,** so `bom-full/check.py --cap` still passes at $34,766, $234 under the cap
-(*source*: the check, run 2026-12-17). The one change the procedures made in `bom-full/` itself is a third plug
+**None of them adds to the `now` total,** so `bom-full/check.py --cap` still passes at $34,971, $29 under the cap
+(*source*: the check, run 2026-12-18, after the scan controller board and its enclosure came into `now`, issue 551). The one change the procedures made in `bom-full/` itself is a third plug
 lockout for the chiller's plug (S26, B0522, +$20; [P-06f](06f-lockout-tagout.md) §8).
 
 - **Borrowed** (`lab`, 8 rows): the 0.001 g balance; the feeler set, straightedge, micrometer and engraver, from BYU's
   shops; a small funnel and small closed cans, from the atomizer lab; and a vacuum oven at zero quantity. Bought, they
-  would come to about $750, the balance $410 of it. The balance doesn't fit the $234 left (finding 15). The funnel and
-  the cans would ($89.45 before tax) if nobody can lend them, but they would leave about $140, less than finding 13's
-  thermocouple patches ($169), so the budget thread (issue 544) chooses.
+  would come to about $750, the balance $410 of it. Neither the balance nor the funnel and the cans ($89.45 before tax)
+  fit the $29 left (finding 15): they are borrowed until a matching cut is found, which the budget thread (issue 544)
+  chooses.
 - **`later`** (8 rows, about $550): the 63 µm sieve with its pan and lid (until then recovered powder isn't reused,
   [P-07f](07f-powder-reuse.md) §1); goggles, only if EHS wants half masks (EHS-P1); mineral oil, only if EHS accepts
   it for passivation (EHS-W1); and the HEPA housing's isolation valves, unions and caps, before its first change after
@@ -150,8 +150,9 @@ Found while drafting; not changed here, because each belongs to another run.
     Zaber stages inside their 50 °C rating (`config.py`). The 75 °C bimetal switches on the tube and the ring (S6)
     stay in the chain as the backstop (io-list S-12). Either `ftctl` gets a setting for the missing channels and the
     stages' temperature is watched another way, or the two patches with their plugs, sockets and cable (B0492, B0444,
-    B0445, B0498: $168.64) come back into `now`, which fits the $234 left under the cap; the box-air probe and its
-    union (B0491, B0448) add $120 more, which doesn't. The patches' maker quotes 14 weeks (Digi-Key, read 2026-12-17),
+    B0445, B0498: $168.64) come back into `now` with a matching cut: they fitted the $234 left on 2026-12-17, but not
+    the $29 left since the scan controller board came in (2026-12-18). The box-air probe and its union (B0491, B0448)
+    add $120 more. The patches' maker quotes 14 weeks (Digi-Key, read 2026-12-17),
     so `later` means months. For the budget thread (issue 544) and the supervisor thread (issue 490, PR 510).
     [P-06a](06a-operating-sop.md) §5 marks it as a gap.
 14. **What closes the camera and light ports' places until their blocks come?** The $35,000 plan defers the port
@@ -164,7 +165,7 @@ Found while drafting; not changed here, because each belongs to another run.
 15. **No 0.001 g balance in the `now` set.** P-07a weighs each build's powder, and P-07c's dose calibration weighs a
     0.050 g layer and a 0.100 g dose (*model*, beat 7.0019), so both need milligrams (GAPS.md 6.0074 asks for the
     same). parts.csv's `now` rows and `bom-full/` have no balance. The procedures' pick, an A&D EJ-123, is $410
-    (*source*: Scales Plus, read 2026-12-17); PR 517 marks its own, P4, `now` at $889.99. Neither fits the $234 left
+    (*source*: Scales Plus, read 2026-12-17); PR 517 marks its own, P4, `now` at $889.99. Neither fits the $29 left
     under the cap, so the drafts borrow a balance until the budget thread places one
     ([`tools-and-supplies.csv`](tools-and-supplies.csv)). For the budget thread (issue 544) and the remaining-gaps
     thread (issue 495, PR 517).

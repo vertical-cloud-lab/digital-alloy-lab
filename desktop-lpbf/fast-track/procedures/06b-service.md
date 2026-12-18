@@ -60,10 +60,11 @@ Labels: *source* (a file or page, named), *model* (a calculation in the repo), *
 ## 4. Lockout: what to isolate, by task
 
 Lockout is its own procedure now, [P-06f](06f-lockout-tagout.md), written for the LSO's request of 2026-12-16 (lockout
-wherever maintenance has a shock hazard). Its §3 lists FT-1's energies (the laser's 200–240 V circuit, the cabinet's,
-the PC's, the stages' and the chiller's 120 V plugs, the argon, heat, gravity and the chilled water) with each one's
-isolation point, stored energy and check; its §4 gives the lockout points and the training level for each task; its §5
-gives the steps, including the meter test before any work inside the control cabinet.
+wherever maintenance has a shock hazard). Its §3 lists FT-1's energies (the laser's 200–240 V circuit; the cabinet's,
+the stages' and the chiller's 120 V plugs; the argon, heat, gravity and the chilled water) with each one's isolation
+point, stored energy and check. The scan controller board runs on the cabinet's 24 V, so the cabinet's lockout covers
+it; the Windows PC is `later` (issue 551). Its §4 gives the lockout points and the training level for each task; its
+§5 gives the steps, including the meter test before any work inside the control cabinet.
 
 ## 5. After any service: before the next build
 

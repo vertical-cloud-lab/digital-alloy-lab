@@ -47,7 +47,7 @@ Labels: *source* (a file or page, named), *model* (a calculation in the repo), *
 | **Stack light, amber tier: LASER ARMED** | the same tower | the same | the laser's diode supply is on (LASER START): the beam is possible | the laser's PS Active output | io-list L-11 ("high while the diode supply is on: the beam is possible"), S-15 |
 | **Stack light, green tier: SAFE TO OPEN** | the same tower | the same | `ftctl` has reached SAFE TO OPEN after a build (the box vented, the plate cool) | the Pi's BEACON relay | io-list S-15; `ftctl/supervisor.py` (BEACON at SAFE_TO_OPEN) |
 | The laser's own panel lights | on the IPG unit | under the bench, by the laser | as IPG's manual says (*gap*) | the laser | IPG's manual for this unit |
-| `ftctl`'s screen | LASER_EMISSION and LASER_PS_ACTIVE, read through the Pi's opto inputs | the PC | as the lamps | the same two outputs | io-list L-11, L-12 |
+| `ftctl`'s screen | LASER_EMISSION and LASER_PS_ACTIVE, read through the Pi's opto inputs | the Pi 5 (C2), which runs `ftctl` now that the scan controller board replaces the Windows PC (issue 551; the PC is `later`) | as the lamps | the same two outputs | io-list L-11, L-12 |
 
 **The green tier's name differs:** the CAD calls it READY and the io-list and `ftctl` call it SAFE TO OPEN. This
 procedure uses SAFE TO OPEN, which is what lights it (§7, finding 1).
@@ -107,7 +107,7 @@ task "labels and signs".
 - **A lit sign at the entry** that lights while the laser can emit: Thorlabs LSS10 with the LSS10D4 DANGER face (S7,
   $466.07) and its relay box (S8, $60–100, *estimate*); `ftctl` then won't arm with the sign dark (DOOR_SIGN_DARK;
   *source*: parts.csv S7, S8; `config.door_sign`). About $500 in all. **Under the $35,000 cap it needs a matching
-  cut** ($234 of headroom on 2026-12-17, `bom-full/check.py`), so it waits for the LSO's answer (question LSO-S4).
+  cut** ($29 of headroom on 2026-12-18, `bom-full/check.py --cap`), so it waits for the LSO's answer (question LSO-S4).
 - **An eyewear dispenser** at the strip doors (S12, Uline H-4157, $88): the three pairs stay in their cases on a shelf
   inside the strip doors instead (*source*: `day0/safety-equipment.md` §3.1).
 

@@ -3,11 +3,12 @@
 > **DRAFT for review with EHS (BYU's lockout and electrical safety programs) and the laser safety officer (LSO). Not
 > approved.** Version 0.1, 2026-12-17 (issue 491). Written for the LSO's request of 2026-12-16 (by e-mail): lockout
 > and tagout wherever maintenance has a shock hazard. It replaces the short lockout table that was
-> [P-06b](06b-service.md) §4, and covers every energy on FT-1, not only the electrical ones, because one lockout has to
-> make the machine safe for the task. Written for the `now` machine under the $35,000 hardware cap
+> [P-06b](06b-service.md) §4, and covers every energy on FT-1, not only the electrical ones, because one lockout has
+> to make the machine safe for the task. Written for the `now` machine under the $35,000 hardware cap
 > (`budget-35k/README.md`): the Ø40 and T3 beds, the TEYU chiller on its own 120 V circuit, one argon cylinder, the
-> used Zaber recoater and the BYU-built screw piston. Posted: §3's table, on one page, with the SOP in the wall holder
-> (parts.csv S11). Reviewers: EHS (all; questions EHS-V1, EHS-V2 and EHS-L1 to EHS-L4) and the LSO (§3 E7, §4) in
+> used Zaber recoater, the BYU-built screw piston, and the scan controller board in place of the Windows PC (issue
+> 551). Posted: §3's table, on one page, with the SOP in the wall holder (parts.csv S11). Reviewers: EHS (all;
+> questions EHS-V1, EHS-V2 and EHS-L1 to EHS-L4) and the LSO (§3 E7, §4) in
 > [`questions-ehs-lso.md`](questions-ehs-lso.md).
 
 Labels: *source* (a file or page, named), *model* (a calculation in the repo), *estimate* (a judgment, to be checked),
@@ -39,9 +40,10 @@ Labels: *source* (a file or page, named), *model* (a calculation in the repo), *
   - BYU's own lockout program is behind a BYU sign-in and hasn't been read
     (*source*: `desktop-lpbf/notes/2026-11-20-safety-sources.md`); this draft moves into its form when EHS sends it
     (question EHS-V1).
-- **The E-stop, the key switch and the interlock chain are not lockout.** The E-stop doesn't cut mains: the PC, the
-  Pi, the O₂ monitors and the argon keep running (*source*: `control/README.md` §3). The chain only opens the laser's
-  interlock loops.
+- **The E-stop, the key switch and the interlock chain are not lockout.** The E-stop doesn't cut mains: the Pi, the
+  scan controller board, the O₂ monitors and the argon keep running (*source*: `control/README.md` §3, written when a
+  PC stood where the board is). The chain only opens the laser's interlock loops; the board's gate drops on its own
+  watchdogs, but that is control, not isolation (*source*: `control/scan-controller/README.md`, "The fail-safe rule").
 
 ## 2. Who does what
 
@@ -58,7 +60,7 @@ Labels: *source* (a file or page, named), *model* (a calculation in the repo), *
 |---|---|---|---|---|---|---|
 | E1 | **The laser's mains (circuit A)** | 200–240 V single phase; the label says 10 A; a dedicated 15 A two-pole circuit (*source*: `control/README.md` §3) | the circuit's lockable disconnect within reach of the laser, which Facilities fits and marks (*source*: `control/README.md` §3; `day0/README.md` §3). If the electrician gives the laser a plug instead, its plug | a padlock through a hasp on the disconnect (S26 kit, B0521); or a plug lockout (B0522) | the laser's internal capacitors stay inside its covers, which only IPG opens. Wait the discharge time IPG's manual gives before touching the laser's terminals (*gap* until the manual arrives) | the laser's panel lights out; press LASER START: no amber tier ([P-06e](06e-emission-light-signs.md) §2) |
 | E2 | **The control cabinet (circuit B)** | 120 V on a 20 A circuit; Q1 inside is a 2-pole 20 A breaker (*source*: `cad/ft_electrical.py`, bom-full B0354). Inside: the 24 V control supply, the HRP-600-24 heater supply, the two ±15 V head supplies, the Pi node, the SOLO controllers, SSRs and contactors | the cabinet's mains plug (14 AWG SJOOW cord) at the outlet | a plug lockout (B0522) | the supplies' input capacitors: wait 5 min after unplugging before opening the cabinet (*estimate*: check each supply's data sheet) | the Pi's and the supplies' lights out; then, before touching anything inside, the meter test at Q1's line terminals (§5 step 7) |
-| E3 | **The PC (circuit B)** | 120 V | its IEC cord at the outlet | unplug it, and keep the plug in sight and in reach; a plug lockout if it can't be (question EHS-V1) | none worth releasing | it doesn't start |
+| E3 | **The scan controller board, and the PC only if it comes back** | the board: 24 V DC from the cabinet's control supply, 4 W at most (*source*: `control/scan-controller/enclosure/README.md`, its lid label), so it is isolated with E2. The Windows PC is `later`, bought only if the board misses its Jan 12 bench gate (`budget-35k/README.md`, cut 21); if it comes back, it is 120 V on its IEC cord | the board: E2. A PC: its cord at the outlet | the board: E2's lock. A PC: unplug it and keep the plug in sight and in reach, or a fourth plug lockout (question EHS-V1) | none worth releasing | the board's PWR LED dark; a PC doesn't start |
 | E4 | **The stages' 48 V supply (circuit B), and motion** | 120 V in, 48 V out; the recoater (used Zaber X-LSM150A) and the screw piston move | the Zaber supply's NEMA 5-15P plug (*source*: `cad/ft_electrical.py`, `zaber_ac`); the piston's driver with the cabinet (E2) (*estimate*: where the BYU-built piston's supply sits isn't drawn yet) | a plug lockout (B0522) | gravity on the piston's platen: lower it to its bottom stop before unplugging (§5 step 3); a ball screw can be back-driven | jog each stage from `ftctl` or Zaber Launcher: nothing moves |
 | E5 | **The chiller (circuit C)** | 120 V on its own 20 A circuit, up to 17.4 A (TEYU CW-6000DN; *source*: `control/README.md` §3) | its plug | a plug lockout (B0522: the third one, §8) | the compressor's capacitor stays inside its covers (TEYU's service only); the loop's water pressure (E11) | its panel dark; its switch starts nothing |
 | E6 | **The room O₂ monitor** (S4) | its own supply | **never locked out for FT-1's work:** it guards the room while anyone is in it | – | – | it reads about 20.9 % |
@@ -69,9 +71,10 @@ Labels: *source* (a file or page, named), *model* (a calculation in the repo), *
 | E11 | **Chilled water** | the loop's pressure, a few bar at most (*estimate*) | E5, and the loop's valves if the loop is opened | E5's lock | open a drain into a tray, away from powder | no flow at the flowmeter |
 | E12 | **Powder and fines** | combustible metal dust | not an energy to lock out | – | depowder and clean the box before the work ([P-07e](07e-depowder.md)) | [P-06b](06b-service.md) §3 step 3 |
 
-**Shock hazards, in short:** E1 (200–240 V), E2, E3, E4 and E5 (120 V). The 24 V heater and control circuits, the
-48 V stage circuit and the ±15 V head supply aren't shock hazards on their own (*estimate*), but their supplies' 120 V
-sides are inside the cabinet, so any work inside it is E2's lockout and meter test.
+**Shock hazards, in short:** E1 (200–240 V), E2, E4 and E5 (120 V), and E3 only if a PC comes back. The 24 V heater
+and control circuits (the scan controller board's included), the 48 V stage circuit and the ±15 V head supply aren't
+shock hazards on their own (*estimate*), but their supplies' 120 V sides are inside the cabinet, so any work inside it
+is E2's lockout and meter test.
 
 ## 4. Lockout points by task
 
@@ -79,7 +82,7 @@ sides are inside the cabinet, so any work inside it is E2's lockout and meter te
 |---|---|---|
 | Clean the window's top face, the door gasket, the rod's O-ring gland | the key out only: no circuit is opened | B |
 | Change the window, the window ring, or the camera port's window (once fitted) | E1; E8 | C |
-| Take off the beam tube, the collimator or the scan head; route the fiber | E1; E2; E3 (the RTC4 card); tell the LSO before ([P-06b](06b-service.md) §6) | C, and L for the re-alignment ([P-06d](06d-alignment.md) A16) |
+| Take off the beam tube, the collimator or the scan head; route the fiber | E1; E2 (the ±15 V head supply and the scan controller board); tell the LSO before ([P-06b](06b-service.md) §6) | C, and L for the re-alignment ([P-06d](06d-alignment.md) A16) |
 | Work on the chain: a tongue switch, the G9SE-201, the stray-beam thermostats, the E-stop, the key switch, the emission lamps | E1; E2; tell the LSO before (question LSO-V3) | C |
 | Anything inside the control cabinet | E1; E2; the meter test (§5 step 7) | C, with the qualified person for the test |
 | Heaters, thermocouples, the CN708 limit controller | E2; cold (E9) | C |
@@ -110,7 +113,7 @@ sides are inside the cabinet, so any work inside it is E2's lockout and meter te
    (E9); drain the loop if it will be opened (E11).
 7. **Verify, before touching anything:**
    - **try to start** what you locked out: LASER START gives no amber, the stages don't jog, the chiller doesn't
-     start, the PC and the Pi stay dark. Then put each control back to off;
+     start, the Pi and the scan controller board's LEDs stay dark. Then put each control back to off;
    - **for work inside the cabinet or anywhere 120 V or 240 V conductors are exposed,** a qualified person tests for
      absence of voltage with a meter rated for the circuit (CAT III, *estimate*): test the meter on a known live
      source, test the conductors (line to neutral, line to ground, neutral to ground), then test the meter again
