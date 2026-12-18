@@ -129,6 +129,12 @@ SECTIONS = {
          "a corner of the pad at full size: the 3.5 mm rim and eight 6 mm holes through the 3 mm floor, the kind of "
          "section RBSL printed and welded"),
     ],
+    "bae-hagglunds-waam-obsolete-cast-spare-pipe-bracket": [
+        ("plate-boss-corner-45x46x11", "box", dict(x0=-111, x1=-65, y0=12, y1=59, z0=-1, z1=11), 1.0,
+         "a full-size corner of the seal plate with one square boss, its 13 mm bolt hole and the foot of the boss "
+         "wall: the square bosses and plate corners the thesis adopted for WAAM (a steel part; FT-1 prints it as a "
+         "316L or 17-4PH proxy)"),
+    ],
 }
 
 def cut_piece(slug, name, kind, p, scale):

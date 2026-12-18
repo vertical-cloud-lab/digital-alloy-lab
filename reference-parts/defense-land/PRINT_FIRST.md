@@ -94,6 +94,9 @@ Also cut and ready:
   - the prototype Land Rover brake pedal's [pad corner, 46 x 27 x 10 mm](rbsl-land-rover-brake-pedal-metal-paste-17-4ph-four-sections/print/pad-corner-46x27x10.png).
 
   RBSL's photo captions call the two Challenger 3 parts prototype production parts.
+- BAE Systems Hägglunds' WAAM-built obsolete cast spare: a [seal-plate corner with one square boss, 45 x 46 x 11 mm](bae-hagglunds-waam-obsolete-cast-spare-pipe-bracket/print/plate-boss-corner-45x46x11.png)
+  (grade D). A 2026 thesis rebuilt the 4 kg steel part in one piece by WAAM and made its bosses square for the
+  process. The thesis describes the part only in words, so the layout and sizes are estimates.
 
 ## Why these ten
 
