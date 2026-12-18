@@ -147,8 +147,10 @@ cracking, gamma-prime fraction and stress-rupture.
 - Aker Solutions prints subsea tubing hanger protectors from steel powder made mostly (over 80%) from its own scrap,
   under DNV-ST-B203 and DNV-SE-0568 at API level 1: 13 kg of powder per part against 227 kg of steel
   ([row](aker-solutions-tubing-hanger-protector/)).
-- Chevron installed wire-arc printed nickel-alloy parts for a refinery hydrogen furnace in 2022, each about 0.9 m long
-  and printed by Lincoln Electric in about a month ([row](chevron-lincoln-electric-hydrogen-furnace-pressure-components/)).
+- Chevron installed wire-arc printed Alloy 617 parts for a refinery hydrogen furnace in 2022, among them four header
+  tees for 1,500 F and 300 psi, redesigned to about 840 lb and qualified to API 20S AMSL 3 and ASME Code Case 3020;
+  Lincoln Electric printed them in under four weeks
+  ([row](chevron-lincoln-electric-hydrogen-furnace-pressure-components/), grade C).
 - Equinor printed an obsolete Inconel 718 nozzle holder for a Troll A lifeboat engine and delivered it by drone in
   2020 ([row](equinor-troll-a-in718-lifeboat-diesel-nozzle/)).
 

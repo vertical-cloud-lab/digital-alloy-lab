@@ -2,7 +2,7 @@
 
 67 reconstructions of the 67 parts in [`catalog.md`](catalog.md) (issue 578). Each render is our own CadQuery model (isometric view and half section, cut faces orange), not a photo of the part. Click a render for the part's `RECONSTRUCTION.md`: sources, method, every dimension with its source and uncertainty, and how to print it on FT-1.
 
-**Fidelity grades:** A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known dimension; D envelope or plausible shape. Counts: A 0, B 6, C 16, D 45.
+**Fidelity grades:** A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known dimension; D envelope or plausible shape. Counts: A 0, B 6, C 17, D 44.
 
 **FT-1:** 2 fit a bed at full size; the rest list the largest scale that fits and a full-size section that does (beds: T3 plate 112 × 51 mm with 11 mm builds, Ø40 plate with 15 mm builds, Ø25 sleeve; 2 mm margin assumed).
 
@@ -277,6 +277,14 @@ Sources: [S1](https://www.offshore-mag.com/regional-reports/australia-new-zealan
 
 Sources: [S1](https://doi.org/10.1109/ACCESS.2020.2982841) A general framework for designing 3D impellers using topology optimization and additive ma · [S2](edison/oil-gas/answer.md) Edison literature search: oil and gas
 
+### Chevron / Lincoln Electric WAAM Alloy 617 hydrogen-furnace header tee (one of four tees among eight parts)
+
+[<img src="chevron-lincoln-electric-hydrogen-furnace-pressure-components/render.png" width="640" alt="render of chevron-lincoln-electric-hydrogen-furnace-pressure-components">](chevron-lincoln-electric-hydrogen-furnace-pressure-components/RECONSTRUCTION.md)
+
+**Grade C** · Wire arc additive manufacturing (gas metal arc AM, nickel... · Alloy 617 · 700 × 588 × 808 mm · FT-1: 0.025x on D40 · status: installed (2022) · [`chevron-lincoln-electric-hydrogen-furnace-pressure-components/`](chevron-lincoln-electric-hydrogen-furnace-pressure-components/RECONSTRUCTION.md)
+
+Sources: [S1](https://3dprint.com/290876/chevron-avoids-refinery-shutdown-thanks-to-3d-printed-replacement-parts/) Chevron avoids refinery shutdown thanks to 3D printed replacement parts · [S2](https://s203.q4cdn.com/573539267/files/doc_news/Lincoln-Electric-Works-With-Chevron-to-Accelerate-Refinery-Maintenance-Using-Lincoln-Electrics-3D-Metal-Printing-Solution-2022.pdf) Lincoln Electric works with Chevron to accelerate refinery maintenance using Lincoln Elect · [S3](https://web.archive.org/web/20240526190232/https://ammt.ornl.gov/wp-content/uploads/2023/05/4_AMMT-Melfi-final-May-2023.pdf) Use case: 617 Ni-alloy, high temperature, pressure retaining (Lincoln Electric's talk at O
+
 ### Dow Tarragona Ti-6Al-4V open 16-vane vacuum-pump impeller (LPBF, replacement for a stainless original)
 
 [<img src="dow-tarragona-ti64-vacuum-pump-impeller/render.png" width="640" alt="render of dow-tarragona-ti64-vacuum-pump-impeller">](dow-tarragona-ti64-vacuum-pump-impeller/RECONSTRUCTION.md)
@@ -332,14 +340,6 @@ Sources: [S1](https://3dprint.com/292418/exxonmobil-orders-worlds-largest-3d-pri
 **Grade D** · AM (process not stated) · Steel (grade not stated) · 260 × 260 × 95 mm · FT-1: 0.14x on D40 · status: installed (reported October 2024) · [`adnoc-gas-das-island-air-compressor-impellers/`](adnoc-gas-das-island-air-compressor-impellers/RECONSTRUCTION.md)
 
 Sources: [S1](https://www.voxelmatters.com/adnoc-gas-3d-prints-critical-replacement-parts-on-demand/) ADNOC Gas 3D prints critical replacement parts on demand
-
-### Chevron / Lincoln Electric WAAM nickel-alloy hydrogen-furnace part (one of eight; drawn as a header tee)
-
-[<img src="chevron-lincoln-electric-hydrogen-furnace-pressure-components/render.png" width="640" alt="render of chevron-lincoln-electric-hydrogen-furnace-pressure-components">](chevron-lincoln-electric-hydrogen-furnace-pressure-components/RECONSTRUCTION.md)
-
-**Grade D** · Wire arc additive manufacturing (nickel wire) · Alloy 617 · 900 × 324 × 492 mm · FT-1: 0.038x on D40 · status: installed (2022) · [`chevron-lincoln-electric-hydrogen-furnace-pressure-components/`](chevron-lincoln-electric-hydrogen-furnace-pressure-components/RECONSTRUCTION.md)
-
-Sources: [S1](https://3dprint.com/290876/chevron-avoids-refinery-shutdown-thanks-to-3d-printed-replacement-parts/) Chevron avoids refinery shutdown thanks to 3D printed replacement parts · [S2](https://s203.q4cdn.com/573539267/files/doc_news/Lincoln-Electric-Works-With-Chevron-to-Accelerate-Refinery-Maintenance-Using-Lincoln-Electrics-3D-Metal-Printing-Solution-2022.pdf) Lincoln Electric works with Chevron to accelerate refinery maintenance using Lincoln Elect · [S3](https://ammt.ornl.gov/wp-content/uploads/2023/05/4_AMMT-Melfi-final-May-2023.pdf) Search summaries of Lincoln Electric's case study and an ORNL AMMT talk (May 2023)
 
 ### Safer Plug Ti-6Al-4V gateway manifold for a 6-inch pipeline isolation tool (LPBF, 1 mm internal channels)
 

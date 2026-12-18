@@ -1,15 +1,17 @@
 slug: chevron-lincoln-electric-hydrogen-furnace-pressure-components
-part: Chevron / Lincoln Electric WAAM nickel-alloy hydrogen-furnace part (one of eight; drawn as a header tee)
+part: Chevron / Lincoln Electric WAAM Alloy 617 hydrogen-furnace header tee (one of four tees among eight parts)
 catalog_id: chevron-lincoln-electric-hydrogen-furnace-pressure-components
-generated_utc: '2026-12-18T07:23:10Z'
+generated_utc: '2026-12-18T11:11:21Z'
 fidelity:
-  grade: D
-  reason: 'S1 and S2 give the count, the length (about 0.9 m) and mass (over 226 kg) of each part and the process;
-    S3 (search summaries) gives the alloys and the ASME route. What the parts are is not public: the header tee
-    is our assumption, sized to the stated length and mass.'
+  grade: C
+  reason: 'Chevron''s slides (S3, read in full) state that the parts were four tees on a hydrogen furnace header
+    and that the redesigned tee weighs about 840 lb, and their half-section of the redesigned tee (slide 9) gives
+    its shape and proportions: run, neck, cone, open end and two bosses. The section is scaled from the stated mass
+    rather than a stated length, so lengths carry about +-5%; the run OD it gives (about 269 mm) is close to NPS
+    10. The run length and the positions of the row of bosses are from oblique views and plausible.'
   scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
     dimension; D envelope or plausible shape
-process: WAAM (gas metal arc AM, nickel alloy wire)
+process: WAAM (gas metal arc AM, Alloy 617 wire), weld bevels machined
 material: Alloy 617
 sources:
   S1:
@@ -29,116 +31,190 @@ sources:
     license: copyrighted, cited only
     used_for: eight nickel alloy parts averaging about 3 ft (0.9 m) long and over 500 lb (226 kg) each, in 30 days
   S3:
-    title: Search summaries of Lincoln Electric's case study and an ORNL AMMT talk (May 2023)
-    org: Lincoln Electric / ORNL
-    date: '2023'
-    url: https://ammt.ornl.gov/wp-content/uploads/2023/05/4_AMMT-Melfi-final-May-2023.pdf
-    license: copyrighted, cited only
-    used_for: 'via search summary, not read: hydrogen furnace; Techalloy 617 wire; originals in Alloy 800H with
-      617 weldments; procedure qualified under ASME Section IX via Code Case 3020 (gas metal arc AM)'
+    title: 'Use case: 617 Ni-alloy, high temperature, pressure retaining (Lincoln Electric''s talk at ORNL''s AMMT
+      workshop, May 2023, with Chevron''s ICAM 2022 slides on the refinery job)'
+    org: Lincoln Electric and Chevron, ORNL AMMT workshop; Internet Archive copy
+    date: 2023-05
+    url: https://web.archive.org/web/20240526190232/https://ammt.ornl.gov/wp-content/uploads/2023/05/4_AMMT-Melfi-final-May-2023.pdf
+    license: public workshop slides (Chevron and ASTM International copyright), cited only (figures measured, not
+      copied)
+    used_for: 'Chevron''s slides, read in full: a hydrogen furnace header needed four tees (Alloy 800H originals
+      with Alloy 617 weldments, about 1,100-1,200 lb each) for a 2022 turnaround; service 1,500 F and 300 psi with
+      a 20-year design life; redesigned overnight by FEA to about 840 lb because there was not enough wire for the
+      original; Alloy 617; design per API 530 with API 20S and ASME Code Case 3020 (also ASME PTB-13-2021, ASTM
+      B564 for tensile requirements); each piece dimensionally checked, 100% dye penetrant and phased-array UT;
+      first article pressure tested at 6,000 psi, with local RT, elevated-temperature tensile and creep tests from
+      a sacrificial part; API 20S AMSL 3 and Code Case 3020 qualification; delivered in just under four weeks. Slide
+      9''s half-section of the redesigned tee is measured here; slide 20 (specimen map on the sacrificial article)
+      shows the run with a row of four bosses. Slide numbers are Chevron''s: slide 9 is PDF page 13, slide 15 page
+      19 and slide 20 page 24'
 dimensions:
-  length:
-    value: 900.0
-    unit: mm
-    source: 'S2 (stated: parts average about 3 ft long)'
-    uncertainty: +-150
-  run_od:
-    value: 323.9
-    unit: mm
-    source: 'est.: NPS 12 header (S1-S3 do not name the parts)'
-    uncertainty: +-80
-  run_wall:
-    value: 35.0
-    unit: mm
-    source: 'est.: heavy wall for hot hydrogen service, chosen with the size so the mass is near S2''s 226 kg'
-    uncertainty: +-10
-  branch_od:
-    value: 219.1
-    unit: mm
-    source: 'est.: NPS 8 outlet'
-    uncertainty: +-60
-  branch_wall:
-    value: 28.0
-    unit: mm
-    source: est.
-    uncertainty: +-8
-  branch_h:
-    value: 330.0
-    unit: mm
-    source: 'est.: run axis to the branch end'
-    uncertainty: +-80
-  bevel:
-    value: 37.5
-    unit: deg
-    source: 'est.: standard butt-weld bevel angle (ASME B16.25)'
-    uncertainty: +-2.5
-  land:
-    value: 1.6
-    unit: mm
-    source: 'est.: root face'
-    uncertainty: +-0.8
   model_mass:
-    value: 254
+    value: 381
     unit: kg
-    source: 'computed from the model at 8.36 g/cm3 (Alloy 617); S2: over 226 kg each'
+    source: 'computed from the model at 8.36 g/cm3 (Alloy 617); S3: about 840 lb (381 kg)'
     uncertainty: ''
+  scale:
+    value: 1.464
+    unit: mm/px
+    source: solved so the model's mass matches S3's 840 lb
+    uncertainty: +-0.08
+  run_od:
+    value: 269.3
+    unit: mm
+    source: S3 slide 9 (half-section of the redesigned tee), scaled to the stated 840 lb (close to NPS 10's 273.1
+      mm OD, which the sources do not name)
+    uncertainty: +-15
+  run_bore:
+    value: 207.8
+    unit: mm
+    source: S3 slide 9 (half-section of the redesigned tee), scaled to the stated 840 lb
+    uncertainty: +-12
+  run_length:
+    value: 700.2
+    unit: mm
+    source: 'est.: 2.6 run diameters, between the hydrotest photo (S3 slide 15, about 2.2) and the CAD view of slide
+      20 (about 3.3)'
+    uncertainty: +-150
+  branch_end_od:
+    value: 588.4
+    unit: mm
+    source: S3 slide 9 (half-section of the redesigned tee), scaled to the stated 840 lb
+    uncertainty: +-30
+  branch_end_bore:
+    value: 555.0
+    unit: mm
+    source: S3 slide 9 (half-section of the redesigned tee), scaled to the stated 840 lb; the wall tapers to the
+      end face for a butt weld
+    uncertainty: +-30
+  run_axis_to_branch_end:
+    value: 639.6
+    unit: mm
+    source: S3 slide 9 (half-section of the redesigned tee), scaled to the stated 840 lb
+    uncertainty: +-30
+  end_land_length:
+    value: 82.0
+    unit: mm
+    source: S3 slide 9 (half-section of the redesigned tee), scaled to the stated 840 lb
+    uncertainty: +-15
+  outer_cone_half_angle:
+    value: 18.9
+    unit: deg
+    source: S3 slide 9 (angles need no scale)
+    uncertainty: +-1.5
+  inner_cone_half_angle:
+    value: 19.3
+    unit: deg
+    source: S3 slide 9
+    uncertainty: +-1.5
+  cone_wall:
+    value: 44.3
+    unit: mm
+    source: S3 slide 9 (half-section of the redesigned tee), scaled to the stated 840 lb (normal to the wall)
+    uncertainty: +-6
+  neck_od:
+    value: 376.2
+    unit: mm
+    source: S3 slide 9 (half-section of the redesigned tee), scaled to the stated 840 lb
+    uncertainty: +-15
+  neck_bore:
+    value: 282.5
+    unit: mm
+    source: S3 slide 9 (half-section of the redesigned tee), scaled to the stated 840 lb
+    uncertainty: +-15
+  neck_length:
+    value: 76.1
+    unit: mm
+    source: S3 slide 9 (half-section of the redesigned tee), scaled to the stated 840 lb
+    uncertainty: +-15
+  hub_od_at_run_axis:
+    value: 278.1
+    unit: mm
+    source: S3 slide 9 (half-section of the redesigned tee), scaled to the stated 840 lb (outer lines tangent to
+      the run)
+    uncertainty: +-15
+  boss_od:
+    value: 38.1
+    unit: mm
+    source: S3 slide 9 (half-section of the redesigned tee), scaled to the stated 840 lb
+    uncertainty: +-6
+  boss_bore:
+    value: 17.6
+    unit: mm
+    source: 'est.: an instrument or drain connection'
+    uncertainty: +-6
+  boss_count:
+    value: 5
+    unit: count
+    source: 'S3: four in a row along the run (slide 20) and one on the hub (slide 9)'
+    uncertainty: ''
+  boss_pitch:
+    value: 188.5
+    unit: mm
+    source: est. from the foreshortened view of slide 20
+    uncertainty: +-60
 plausible_features:
-- 'the part type: an equal-outlet header tee'
-- NPS 12 run with a 35 mm wall, 900 mm long; NPS 8 branch with a 28 mm wall
-- 37.5 degree weld bevels and a WAAM reinforcement saddle at the crotch
+- the run length (2.6 run diameters) and the plain run ends
+- the pitch and angle of the row of four bosses along the run
+- the short reducer from the neck bore down to the run bore inside the hub
+- the boss bores
 pins_down:
-- eight nickel-alloy parts for a refinery hydrogen furnace, printed by WAAM at Lincoln Electric with Stress Engineering
-  Services in 30 days (S1-S3)
-- each about 0.9 m long and over 226 kg (S2)
-- 'via search summary: Techalloy 617 wire; originals in Alloy 800H; procedure qualified under ASME Section IX via
-  Code Case 3020 (S3)'
+- 'the part type: a tee on a hydrogen furnace header, one of four (S3)'
+- the redesigned tee's mass, about 840 lb, against 1,100-1,200 lb for the 800H original (S3)
+- 'the shape and proportions: run, hub, neck, conical branch with a weld taper at its open end, two bosses (S3 slide
+  9) and a row of four bosses along the run (S3 slide 20)'
+- Alloy 617 by WAAM, 1,500 F and 300 psi, 20-year design life; API 530 with API 20S and ASME Code Case 3020; first
+  article pressure tested at 6,000 psi (S3)
+- eight parts averaging about 3 ft and over 500 lb (S1, S2)
 still_guessed:
-- what the parts are
-- every dimension apart from the length
-- the wall thickness and design pressure
+- the absolute scale (from the mass, about +-5%)
+- the run length and the bosses' positions along it
+- the as-printed surface and machining allowance (S3 says surfaces were not fully machined)
+- the other four of the eight parts
 model:
   bbox_mm:
-  - 900.0
-  - 323.699
-  - 491.9
-  volume_mm3: 30429207.5
+  - 700.199
+  - 588.195
+  - 808.181
+  volume_mm3: 45576266.8
   valid_solid: true
-  mass_g_in_original_material: 254388.2
-  mass_g_in_AlSi10Mg: 81246.0
-  stl_triangles: 2506
+  mass_g_in_original_material: 381017.6
+  mass_g_in_AlSi10Mg: 121688.6
+  stl_triangles: 5474
 ft1:
   beds:
     T3 (112 x 51 mm, 11 mm tall):
-      scale: 0.034
+      scale: 0.0187
       up_axis: y
       turn_deg: 0.0
       footprint_mm:
-      - 900.0
-      - 491.9
-      height_mm: 323.7
+      - 700.2
+      - 808.18
+      height_mm: 588.2
       fits_full_size: false
     D40 (39.8 mm, 15 mm tall):
-      scale: 0.0382
+      scale: 0.0255
       up_axis: y
-      footprint_dia_mm: 935.98
-      height_mm: 323.7
+      footprint_dia_mm: 1009.86
+      height_mm: 588.2
       fits_full_size: false
     D25 (24.8 mm, 15 mm tall):
-      scale: 0.0222
-      up_axis: z
-      footprint_dia_mm: 935.96
-      height_mm: 491.9
+      scale: 0.0214
+      up_axis: x
+      footprint_dia_mm: 915.95
+      height_mm: 700.2
       fits_full_size: false
   margin_mm: 2.0
   fits_full_size_on: []
   best_bed: D40 (39.8 mm, 15 mm tall)
-  best_scale: 0.0382
+  best_scale: 0.0255
   fine_features:
-  - none flagged
-  verdict: does not fit full size; best is 0.0382x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+  - 'smallest wall 0.26 mm at 0.0255 scale: near FT-1''s resolution (< 0.4 mm, est.)'
+  - 'smallest channel/hole 0.449 mm at 0.0255 scale: near FT-1''s resolution (< 0.8 mm, est.)'
+  verdict: does not fit full size; best is 0.0255x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
 files:
   step: chevron-lincoln-electric-hydrogen-furnace-pressure-components.step
   stl: chevron-lincoln-electric-hydrogen-furnace-pressure-components.stl
   render: render.png
-section_suggestion: 'not an FT-1 part: a 0.04x scale model fits D40; a full-size 11 mm coupon of the 35 mm wall
-  (bead structure) fits T3'
+section_suggestion: 'not an FT-1 part: about 0.8 m and 380 kg; a full-size 11 mm slab through the 44 mm cone wall
+  fits T3'
