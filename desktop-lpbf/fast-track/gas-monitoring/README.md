@@ -208,7 +208,8 @@ the loop option claims ch 3-5 (source: `../control/io-list.csv`). The Pi has no 
   so each gets both signals with no new board.
 - **The two cylinder transducers go on an MCC 118** (C3b, FT-1 only; `later`, with G2d):
   - Digilent MCC 118, SKU 6069-410-000, $102.00; DigiKey 805 and Mouser 477 in stock (source:
-    `../../pareto/controls/reads.csv`, read through the lab Pi rig on 2026-12-12T07:23Z);
+    `../../pareto/controls/reads.csv`, read through the lab Pi rig on 2026-12-12T07:23Z). Mouser's API confirmed it on
+    Dec 18: $102.00, 477 in stock, 20 days' lead past that. Digi-Key's API still refuses the stored client ID (401);
   - ±10 V only, 12-bit: 1-5 V across the 250 Ω shunt spans about 820 counts, about 3.7 psi a count on the 0-3,000
     psig transducers (model: 4 V / (20 V / 4,096)), plenty for a cylinder gauge;
   - it stacks on the first boards with its own address jumper (source: MCC's DAQ HAT documentation, which allows up
@@ -443,4 +444,5 @@ the 0-100 range; add a 50 ppm cylinder then (GASCO's numbering suggests 105ES-15
 | 2026-12-17T04:02Z | Darley: GASCO 70-SS-0.5, $409.95, "Typically ships in 2 weeks" | [shop.darley.com](https://shop.darley.com/product/gasco-70-series-stainless-steel-calibration-gas-regulator-fixed-05-lpm-c10-70ss05/01t2E00000QZeXEQA1) |
 | 2026-12-17 (order list) | Digilent MCC 128, $199.00, in stock | [`../shop/out/live-reads-2026-12-17.csv`](../shop/out/live-reads-2026-12-17.csv) |
 | 2026-12-12T07:23Z | Digilent MCC 118 (6069-410-000), $102.00; DigiKey 805, Mouser 477, Newark 5 | [`../../pareto/controls/reads.csv`](../../pareto/controls/reads.csv) (through the lab Pi rig) |
+| 2026-12-18T02:06Z | Mouser API (`scripts/vendor_api.py mouser 6069-410-000`): MCC 118, $102.00 at 1, 477 in stock, lead "20 Days"; Digi-Key's API: 401 "Invalid clientId" at the token step | Mouser Search API; [mouser.com](https://www.mouser.com/ProductDetail/Digilent/6069-410-000) |
 | 2026-12-17T08:36Z | Sterling: a $35,000 hardware cap; FT-1's cylinder a third in CB 154, pending EHS | [issue 495](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/495) |
