@@ -408,6 +408,6 @@ They are too few and too varied to anchor a campaign, but they show how a new al
   21.5 kg billet (all from the cited sources).
 - **The volumes are tiny** (estimate: tens of parts per team per campaign, a handful of teams per cycle), so this is a
   route to a first flight-proven part and a reference customer, not a market.
-- **Lab fit.** The fittings are small (the sheave end is about 1.9 kg; most fit FT-1's beds at 0.2x to 0.6x, or as
+- **Lab fit.** The fittings are small (the sheave end is about 1.9 kg; they fit FT-1's beds whole at 0.15x to 0.6x, or as
   full-size slabs). Two routes fit the lab's work: an atomizer Al-Mg-Sc/Zr alloy in the Scalmalloy class (anchor 3's
   aluminum work), or a titanium alloy for the titanium work.

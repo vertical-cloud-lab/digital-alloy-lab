@@ -655,6 +655,22 @@ Sources: [S1](https://www.dnv.com/news/2021/keppel-receives-dnv-verification-cer
 
 Sources: [S1](https://doi.org/10.3390/met16060596) Review of additive manufacturing in marine and offshore applications (Metals 16:596) · [S2](edison/commercial-offshore-class/answer.md) Edison Scientific search summary (this repo) · [S4](https://www.3dnatives.com/en/a-3d-printed-aluminum-boat-keel-150920214/) MX3D Uses WAAM to Make a 3D Printed Aluminum Boat Keel · [S5](https://mx3d.com/keel/) Aluminium Bulb keel (MX3D case page)
 
+### Mainsheet sheave end, INEOS Britannia T6 test boat: Ti-6Al-4V ELI by LPBF (typical sheave end sized to the stated 1.9 kg)
+
+[<img src="ineos-britannia-t6-ti64-mainsheet-sheave-end/render.png" width="640" alt="render of ineos-britannia-t6-ti64-mainsheet-sheave-end">](ineos-britannia-t6-ti64-mainsheet-sheave-end/RECONSTRUCTION.md)
+
+**Grade D** · LPBF [S1] · Ti-6Al-4V · 100 × 80 × 232 mm · FT-1: 0.15x on D40 · status: In service on the T6 test boat (2024) [S1] · regulator: none stated (AC75 Class Rule) · [`ineos-britannia-t6-ti64-mainsheet-sheave-end/`](ineos-britannia-t6-ti64-mainsheet-sheave-end/RECONSTRUCTION.md)
+
+Sources: [S1](https://www.renishaw.com/en/ineos-britannia-sailing-towards-a-sustainable-future-with-am--49519) INEOS Britannia: sailing towards a sustainable future with AM · [S2](https://www.renishaw.com/en/renishaw-brings-am-expertise-to-ineos-britannia-americas-cup-team--49395) Renishaw brings AM expertise to INEOS Britannia America's Cup team
+
+### Mast ball (mast step), INEOS TEAM UK T5 test boat: printed by Renishaw, material not stated (typical hollow mast step ball, size est.)
+
+[<img src="ineos-team-uk-t5-mast-ball/render.png" width="640" alt="render of ineos-team-uk-t5-mast-ball">](ineos-team-uk-t5-mast-ball/RECONSTRUCTION.md)
+
+**Grade D** · metal AM by Renishaw (LPBF, est.) [S1] · Ti-6Al-4V · 90 × 90 × 143 mm · FT-1: 0.17x on D40 · status: In service on the T5 test boat [S1] · regulator: none stated (AC75 Class Rule) · [`ineos-team-uk-t5-mast-ball/`](ineos-team-uk-t5-mast-ball/RECONSTRUCTION.md)
+
+Sources: [S1](https://www.renishaw.com/en/ineos-team-uk-innovates-structural-components-with-additive-manufacturing--45058) INEOS TEAM UK innovates structural components with additive manufacturing (case study vide · [S2](https://www.renishaw.com/en/renishaw-brings-am-expertise-to-ineos-britannia-americas-cup-team--49395) Renishaw brings AM expertise to INEOS Britannia America's Cup team · [S3](https://doi.org/10.1007/978-3-031-05863-9_6) Applications of AM (Godec et al.), Springer Tracts in Additive Manufacturing
+
 ### Topology-optimized tapping ring for a deck or tank opening, DED-Arc (NMIS, MariLight 2), tested and certified by Lloyd's Register
 
 [<img src="nmis-marilight2-ded-arc-tapping-ring/render.png" width="640" alt="render of nmis-marilight2-ded-arc-tapping-ring">](nmis-marilight2-ded-arc-tapping-ring/RECONSTRUCTION.md)
@@ -683,7 +699,7 @@ Sources: [S1](https://www.metal-am.com/additively-manufactured-apworks-part-goes
 
 [<img src="ineos-britannia-ac75-ti64-foil-flap-fairing/render.png" width="640" alt="render of ineos-britannia-ac75-ti64-foil-flap-fairing">](ineos-britannia-ac75-ti64-foil-flap-fairing/RECONSTRUCTION.md)
 
-**Grade D** · LPBF [S1] · Ti-6Al-4V · 31 × 51 × 300 mm · FT-1: 0.36x on T3 · status: Built for the 2024 campaign's boats (S1 does not say which b · regulator: none stated (AC75 Class Rule) · [`ineos-britannia-ac75-ti64-foil-flap-fairing/`](ineos-britannia-ac75-ti64-foil-flap-fairing/RECONSTRUCTION.md)
+**Grade D** · LPBF [S1] · Ti-6Al-4V · 31 × 51 × 300 mm · FT-1: 0.36x on T3 · status: Fitted to the team's 2024 boats (S1 does not say which boat) · regulator: none stated (AC75 Class Rule) · [`ineos-britannia-ac75-ti64-foil-flap-fairing/`](ineos-britannia-ac75-ti64-foil-flap-fairing/RECONSTRUCTION.md)
 
 Sources: [S1](https://www.renishaw.com/en/renishaw-brings-am-expertise-to-ineos-britannia-americas-cup-team--49395) Renishaw brings AM expertise to INEOS Britannia America's Cup team
 
@@ -691,7 +707,7 @@ Sources: [S1](https://www.renishaw.com/en/renishaw-brings-am-expertise-to-ineos-
 
 [<img src="ineos-britannia-ac75-ti64-outhaul-sheave-box/render.png" width="640" alt="render of ineos-britannia-ac75-ti64-outhaul-sheave-box">](ineos-britannia-ac75-ti64-outhaul-sheave-box/RECONSTRUCTION.md)
 
-**Grade D** · LPBF [S1] · Ti-6Al-4V · 180 × 102 × 60 mm · FT-1: 0.19x on D40 · status: Built for the 2024 campaign's boats (S1 does not say which b · regulator: none stated (AC75 Class Rule) · [`ineos-britannia-ac75-ti64-outhaul-sheave-box/`](ineos-britannia-ac75-ti64-outhaul-sheave-box/RECONSTRUCTION.md)
+**Grade D** · LPBF [S1] · Ti-6Al-4V · 180 × 102 × 60 mm · FT-1: 0.19x on D40 · status: Fitted to the team's 2024 boats (S1 does not say which boat) · regulator: none stated (AC75 Class Rule) · [`ineos-britannia-ac75-ti64-outhaul-sheave-box/`](ineos-britannia-ac75-ti64-outhaul-sheave-box/RECONSTRUCTION.md)
 
 Sources: [S1](https://www.renishaw.com/en/renishaw-brings-am-expertise-to-ineos-britannia-americas-cup-team--49395) Renishaw brings AM expertise to INEOS Britannia America's Cup team
 
@@ -699,7 +715,7 @@ Sources: [S1](https://www.renishaw.com/en/renishaw-brings-am-expertise-to-ineos-
 
 [<img src="ineos-britannia-ac75-ti64-runner-beam-end-fitting/render.png" width="640" alt="render of ineos-britannia-ac75-ti64-runner-beam-end-fitting">](ineos-britannia-ac75-ti64-runner-beam-end-fitting/RECONSTRUCTION.md)
 
-**Grade D** · LPBF [S1] · Ti-6Al-4V · 192 × 76 × 76 mm · FT-1: 0.18x on D40 · status: Built for the 2024 campaign's boats (S1 does not say which b · regulator: none stated (AC75 Class Rule) · [`ineos-britannia-ac75-ti64-runner-beam-end-fitting/`](ineos-britannia-ac75-ti64-runner-beam-end-fitting/RECONSTRUCTION.md)
+**Grade D** · LPBF [S1] · Ti-6Al-4V · 192 × 76 × 76 mm · FT-1: 0.18x on D40 · status: Fitted to the team's 2024 boats (S1 does not say which boat) · regulator: none stated (AC75 Class Rule) · [`ineos-britannia-ac75-ti64-runner-beam-end-fitting/`](ineos-britannia-ac75-ti64-runner-beam-end-fitting/RECONSTRUCTION.md)
 
 Sources: [S1](https://www.renishaw.com/en/renishaw-brings-am-expertise-to-ineos-britannia-americas-cup-team--49395) Renishaw brings AM expertise to INEOS Britannia America's Cup team
 
@@ -710,22 +726,6 @@ Sources: [S1](https://www.renishaw.com/en/renishaw-brings-am-expertise-to-ineos-
 **Grade D** · LPBF [S1] · Ti-6Al-4V · 200 × 64 × 64 mm · FT-1: 0.17x on D40 · status: Prototyped on RB1 [S1] · regulator: none stated (AC75 Class Rule) · [`ineos-britannia-rb1-ti64-bowsprit-end-fitting/`](ineos-britannia-rb1-ti64-bowsprit-end-fitting/RECONSTRUCTION.md)
 
 Sources: [S1](https://www.renishaw.com/en/renishaw-brings-am-expertise-to-ineos-britannia-americas-cup-team--49395) Renishaw brings AM expertise to INEOS Britannia America's Cup team
-
-### Mainsheet sheave end, INEOS Britannia T6 test boat: Ti-6Al-4V ELI by LPBF (typical sheave end sized to the stated 1.9 kg)
-
-[<img src="ineos-britannia-t6-ti64-mainsheet-sheave-end/render.png" width="640" alt="render of ineos-britannia-t6-ti64-mainsheet-sheave-end">](ineos-britannia-t6-ti64-mainsheet-sheave-end/RECONSTRUCTION.md)
-
-**Grade D** · LPBF [S1] · Ti-6Al-4V · 100 × 80 × 232 mm · FT-1: 0.15x on D40 · status: In use on the T6 test boat (2024) [S1] · regulator: none stated (AC75 Class Rule) · [`ineos-britannia-t6-ti64-mainsheet-sheave-end/`](ineos-britannia-t6-ti64-mainsheet-sheave-end/RECONSTRUCTION.md)
-
-Sources: [S1](https://www.renishaw.com/en/ineos-britannia-sailing-towards-a-sustainable-future-with-am--49519) INEOS Britannia: sailing towards a sustainable future with AM · [S2](https://www.renishaw.com/en/renishaw-brings-am-expertise-to-ineos-britannia-americas-cup-team--49395) Renishaw brings AM expertise to INEOS Britannia America's Cup team
-
-### Mast ball (mast step), INEOS TEAM UK T5 test boat: printed by Renishaw, material not stated (typical hollow mast step ball, size est.)
-
-[<img src="ineos-team-uk-t5-mast-ball/render.png" width="640" alt="render of ineos-team-uk-t5-mast-ball">](ineos-team-uk-t5-mast-ball/RECONSTRUCTION.md)
-
-**Grade D** · metal AM by Renishaw (LPBF, est.) [S1] · Ti-6Al-4V · 90 × 90 × 143 mm · FT-1: 0.17x on D40 · status: In use on the T5 test boat [S1] · regulator: none stated (AC75 Class Rule) · [`ineos-team-uk-t5-mast-ball/`](ineos-team-uk-t5-mast-ball/RECONSTRUCTION.md)
-
-Sources: [S1](https://www.renishaw.com/en/ineos-team-uk-innovates-structural-components-with-additive-manufacturing--45058) INEOS TEAM UK innovates structural components with additive manufacturing (case study vide · [S2](https://www.renishaw.com/en/renishaw-brings-am-expertise-to-ineos-britannia-americas-cup-team--49395) Renishaw brings AM expertise to INEOS Britannia America's Cup team · [S3](https://doi.org/10.1007/978-3-031-05863-9_6) Applications of AM (Godec et al.), Springer Tracts in Additive Manufacturing
 
 ### Fire hose spanner wrench, USS Essex (LHD 2): 4008 aluminum on an ElemX (typical universal hose spanner, size est.)
 
