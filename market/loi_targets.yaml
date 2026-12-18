@@ -567,9 +567,8 @@ targets:
       makes: builds propellant tanks (a piston design with fast-growing orders), main engines and thrusters for True
       Anomaly's Jackal, and prints propulsion parts in-house.
     role_to_approach: tank product lead or head of Agile Additive
-    public_speaker: Chris Pearson, CEO (2024)
-    public_speaker_source: >-
-      https://satnews.com/2024/05/06/agile-space-industries-to-provide-propulsion-capability-for-true-anomalys-space-operations/
+    public_speaker: Chris Pearson, CEO (Feb 2026)
+    public_speaker_source: https://payloadspace.com/agile-space-industries-closes-17m-series-a/
     gain: >-
       Coupon data on printed titanium walls with integral vanes and ribs could open volume-shaped printed tanks as
       a product beside its piston tanks.
@@ -594,8 +593,10 @@ targets:
     - https://ruralinnovation.us/blog/agile-space-industries-scales-with-confidence/
     - >-
       https://3dprint.com/282414/tronix3d-acquired-by-agile-space-industries-to-ramp-up-aerospace-3d-printing/
+    - https://payloadspace.com/agile-space-industries-closes-17m-series-a/
     notes: >-
-      Its tanks are piston (positive-expulsion) types, not vane PMDs, and no source says they are printed.
+      Its tanks are piston (positive-expulsion) types, not vane PMDs, and no source says they are printed. Pearson
+      described the piston tank to Payload in Feb 2026; the P1 row cites him on printed preburners.
   - part_id: P2-tank
     target: True Anomaly
     unit_or_program: Jackal autonomous orbital vehicle; GravityWorks factory
@@ -606,9 +607,6 @@ targets:
       buys: buys propellant tanks, main engines and thrusters from Agile for the high-propulsion Jackal built for
       Space Systems Command's VICTUS HAZE.
     role_to_approach: Jackal propulsion lead or supply-chain lead
-    public_speaker: Even Rogers, CEO and co-founder (2024)
-    public_speaker_source: >-
-      https://satnews.com/2024/05/06/agile-space-industries-to-provide-propulsion-capability-for-true-anomalys-space-operations/
     gain: >-
       Volume-shaped printed tanks with integral PMDs could add propellant inside Jackal's fixed envelope; coupon data
       de-risks that choice.
@@ -632,8 +630,8 @@ targets:
       https://satnews.com/2023/08/21/true-anomaly-announces-opening-of-gravityworks-spacecraft-manufacturing-facility-federal-ok-to-demo-non-earth-imaging-rendezvous-proximity-ops/
     - https://www.trueanomaly.space/about-us
     notes: >-
-      Rogers spoke on the Jackal propulsion package that includes the tanks, not on tanks alone; still listed as CEO
-      and co-founder in Dec 2026.
+      Role only: its CEO spoke on the Jackal propulsion package as a whole (May 2024), not on the tanks, so the
+      brief's rule for names is not met.
   - part_id: P2-tank
     target: Orbit Fab
     unit_or_program: RAVEN refueling shuttle and NEST depot; RAFTI refueling interface

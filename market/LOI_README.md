@@ -40,7 +40,7 @@ because its letter would be general, but it is an easy ask and can introduce the
 ## Top targets per part
 
 <!-- BEGIN:top -->
-56 targets; 36 in Utah or the Intermountain West; 15 with a named public speaker; volumes from thread 1's `part_volumes.csv` at commit d9b69bc6 (estimates). Score in brackets is likelihood x value; the CSV has every row, with roles and reasons.
+56 targets; 36 in Utah or the Intermountain West; 14 with a named public speaker; volumes from thread 1's `part_volumes.csv` at commit d9b69bc6 (estimates). Score in brackets is likelihood x value; the CSV has every row, with roles and reasons.
 
 | Part | 1 | 2 | 3 | 4 | 5 |
 |---|---|---|---|---|---|
