@@ -2742,7 +2742,9 @@ targets:
       F-22 cockpit kick-panel bracket (printed titanium replacement for the corrosion-prone aluminum bracket)
     letter_volume_hint: >-
       F-22 inventory of 185 aircraft (Air & Space Forces Magazine, read Dec 2026), each to get the bracket under the
-      2019 plan: https://www.airandspaceforces.com/weapons-platforms/f-22/
+      2019 plan: https://www.airandspaceforces.com/weapons-platforms/f-22/ ; both chambers' FY2027 defense bills would
+      extend the ban on retiring any F-22 from the end of fiscal 2027 through fiscal 2032 (Dec 2026, not yet law):
+      https://www.airandspaceforces.com/ndaa-air-force/
     letter_qualification_route: >-
       Program-office engineering authority and airworthiness acceptance after in-service validation at the Hill depot.
     letter_they_provide: >-
@@ -2769,6 +2771,7 @@ targets:
     - https://afwerx.com/wp-content/uploads/26-0423-SBIR_STTR-Reauthorization-Webinar-QA-_Final-1.pdf
     - >-
       https://www.af.mil/News/Article-Display/Article/1734558/first-metallic-3d-printed-part-installed-on-f-22/
+    - https://www.airandspaceforces.com/ndaa-air-force/
     notes: >-
       AFWERX: a Phase I open topic expects no particular customer, and letters are not required (July 2025 FAQ). Phase
       II and D2P2 need a CAC-signed memo: a Customer Memorandum with three signatures (TPOC, customer, end user; the
@@ -2910,7 +2913,9 @@ targets:
       F-22 cockpit kick-panel bracket (printed titanium replacement for the corrosion-prone aluminum bracket)
     letter_volume_hint: >-
       F-22 inventory of 185 aircraft (Air & Space Forces Magazine, read Dec 2026):
-      https://www.airandspaceforces.com/weapons-platforms/f-22/
+      https://www.airandspaceforces.com/weapons-platforms/f-22/ ; both chambers' FY2027 defense bills would extend the
+      ban on retiring any F-22 from the end of fiscal 2027 through fiscal 2032 (Dec 2026, not yet law):
+      https://www.airandspaceforces.com/ndaa-air-force/
     letter_qualification_route: >-
       OEM engineering changes to the prints and stress testing, then in-service monitoring and inspection (af.mil Jan
       2019); the Air Force approval step was not described in the article.
@@ -2932,6 +2937,7 @@ targets:
     - https://www.dvidshub.net/news/307335/first-metallic-3d-printed-part-installed-f-22
     - >-
       https://www.lockheedmartin.com/en-us/who-we-are/business-areas/aeronautics/sustainment/f-22-sustainment.html
+    - https://www.airandspaceforces.com/ndaa-air-force/
     notes: >-
       Speaker confirmed: the Jan 2019 article quotes a Lockheed Martin modifications manager on the printed bracket;
       the title is from 2019 and may be out of date. Lockheed's page is undated. The af.mil article and Lockheed's page

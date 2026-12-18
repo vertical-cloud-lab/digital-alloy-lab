@@ -162,8 +162,9 @@ product support manager positions moved to Hill in 2020), KIHOMAC (Layton, UT) a
 AFWERX Phase II proposal, the signer's office fills in AFWERX's Government Engagement Memorandum (see
 `loi_template.md`) and this text is its content; a Phase I needs no memo. KIHOMAC and Kitco would sign as suppliers,
 not as the customer: open with the P4 letter's first paragraph ("[Organization] [machines / supplies / makes
-replacement] ..."), keep this part, and name an Air Force Source Approval Request as the route for parts they build to
-drawing.
+replacement] ..."), keep this part, and name an Air Force Source Approval Request as the route for parts they build
+to drawing. The fleet's horizon: both chambers' FY2027 defense bills (Dec 2026, not yet law) would bar retiring any
+F-22 through fiscal 2032.
 
 [Office] [maintains / funds parts for / engineers] the [F-22 / fleet] at [Hill AFB / base]. We have read the
 summary of "[proposal title]", in which BYU's Vertical Cloud Lab will print, test and document small titanium and
