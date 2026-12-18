@@ -102,7 +102,8 @@ part = Part(
 2. A revolved profile: the 7 in pin end with a nose and a saw-tooth thread zone 123.6 mm long (the 7 in make-up loss, S4), a 7 in body, a short 120 mm cone (about 20 deg, as on the blank and the machined part in S1's photos) up to a 267.7 mm big section (the 9 5/8 in VAM 21 coupling OD, S4) 562 mm long (2.1 diameters, as in both photos) that holds the box end, with an internal tapered saw-tooth thread zone 149.5 mm deep (half the 9 5/8 in coupling length, S4) and a seal groove.
 3. The inside bore follows the pipe IDs (154.8 mm and 216.8 mm), so the model keeps the full pipe bore.
 """,
-    section_suggestion="an axial-plane slab 11 mm thick through the box wall (thread zone, seal groove) 108 x 47 mm on T3, full size",
+    section_suggestion="print/box-wall-slab-11mm, an axial-plane slab 11 mm thick through the box wall (seal groove and "
+                       "thread zone), 108 x 11 x 25.6 mm on T3 at full size",
     print_note="""
 The cross-over is about 1.3 m long and 268 mm across. The full-size slab through the box wall shows the thread teeth (1.7 mm deep,
 5 mm pitch) and seal groove: those are above FT-1's resolution, so it checks the thread form, not the limit. WAAM is a

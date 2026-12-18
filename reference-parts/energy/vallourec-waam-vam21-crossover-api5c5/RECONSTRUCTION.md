@@ -68,7 +68,7 @@ No third-party image that is not public domain or openly licensed is committed; 
   - D40 (39.8 mm, 15 mm tall): largest scale 0.0272 (up axis y, height 267.62 mm)
   - D25 (24.8 mm, 15 mm tall): largest scale 0.0158 (up axis y, height 267.62 mm)
 - Fine features: smallest wall 0.267 mm at 0.0411 scale: near FT-1's resolution (< 0.4 mm, est.)
-- Full-size section that fits: an axial-plane slab 11 mm thick through the box wall (thread zone, seal groove) 108 x 47 mm on T3, full size
+- Full-size section that fits: print/box-wall-slab-11mm, an axial-plane slab 11 mm thick through the box wall (seal groove and thread zone), 108 x 11 x 25.6 mm on T3 at full size
 
 ## Printing it on FT-1
 

@@ -1,7 +1,7 @@
 slug: vallourec-waam-vam21-crossover-api5c5
 part: Vallourec WAAM cross-over, 9 5/8 in 53.5 ppf VAM 21 x 7 in 32 ppf 125 ksi VAM 21 (API 5C5 CAL-IV test)
 catalog_id: vallourec-waam-vam21-crossover-api5c5
-generated_utc: '2026-12-18T11:29:38Z'
+generated_utc: '2026-12-18T11:51:57Z'
 fidelity:
   grade: C
   reason: The part name fixes the two pipe sizes and weights, and API 5CT (S2) gives their OD and wall. The VAM
@@ -179,5 +179,5 @@ files:
   step: vallourec-waam-vam21-crossover-api5c5.step
   stl: vallourec-waam-vam21-crossover-api5c5.stl
   render: render.png
-section_suggestion: an axial-plane slab 11 mm thick through the box wall (thread zone, seal groove) 108 x 47 mm
-  on T3, full size
+section_suggestion: print/box-wall-slab-11mm, an axial-plane slab 11 mm thick through the box wall (seal groove
+  and thread zone), 108 x 11 x 25.6 mm on T3 at full size

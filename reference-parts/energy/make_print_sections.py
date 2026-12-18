@@ -153,6 +153,11 @@ SECTIONS = {
          "an 11 mm slab at full size through the branch's 44 mm cone wall, lying on its side: the outer and inner tapers "
          "of the redesigned tee; FT-1 can match the thick section and a nickel alloy, not the WAAM bead structure"),
     ],
+    "vallourec-waam-vam21-crossover-api5c5": [
+        ("box-wall-slab-11mm", "box", dict(x0=1100, x1=1208, y0=-5.5, y1=5.5, z0=80, z1=140), 1.0,
+         "an 11 mm axial-plane slab of the 9 5/8 in box wall at full size, lying on its side: the seal-groove stand-in and "
+         "the first 57 mm of thread teeth (5 mm pitch, 1.7 mm deep); checks the thread form, not FT-1's limit"),
+    ],
     "waam-subsea-flange-otc-32364": [
         ("groove-slab-11mm", "box", dict(x0=138, x1=246, y0=-5.5, y1=5.5, z0=0, z1=47), 1.0,
          "an 11 mm radial slab at full size, lying on its side: the bore edge, the raised face with its step, the BX-158 "
