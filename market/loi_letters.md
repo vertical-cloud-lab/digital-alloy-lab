@@ -56,14 +56,14 @@ technical review or test time, if the center can offer either. No purchase langu
 
 ## P2-tank: printed titanium tank walls and vanes
 
-**Fits:** tank makers and buyers. Top targets: Space Dynamics Laboratory (North Logan, UT; it co-designed and
-qualified the reference tank with Velo3D, so open with "[Organization] designed and qualified the half-ESPA tank with
-Velo3D", name the two items its paper left for later (vane expulsion, and a hydrazine compatibility test, for which
-printed coupons can serve) as follow-on work, and drop the "Volume" paragraph unless SDL builds tanks for others),
-Agile Space Industries (Durango, CO; it sells piston tanks, aluminum on its products page, and said in 2024 that it
-had developed printed titanium tanks with NASA, so ask which it still builds and offer wall-and-vane coupon data),
-Astroscale U.S. (Denver, CO; its Space Force refueler carries a refillable hydrazine tank, so ask with Orbit Fab, its
-depot partner), Orbit Fab (Lafayette, CO), True Anomaly (Centennial, CO). Nationally, Moog (which has printed and tested a one-piece
+**Fits:** tank makers and buyers. Top targets: Space Dynamics Laboratory (North Logan, UT; it co-designed and qualified
+the reference tank with Velo3D, so open with "[Organization] designed and qualified the half-ESPA tank with Velo3D",
+name the two items its paper left for later (vane expulsion, and a hydrazine compatibility test, for which printed
+coupons can serve) as follow-on work, and drop the "Volume" paragraph unless SDL builds tanks for others), Agile Space
+Industries (Durango, CO; it sells piston tanks, aluminum on its products page, and said in 2024 that it had developed
+printed titanium tanks with NASA, so ask which it still builds and offer wall-and-vane coupon data), Astroscale U.S.
+(Denver, CO; its Space Force refueler carries a refillable hydrazine tank, so ask with Orbit Fab, its depot partner),
+Orbit Fab (Lafayette, CO), True Anomaly (Centennial, CO). Nationally, Moog (which has printed and tested a one-piece
 titanium diaphragm tank) and L3Harris's ARDE (which welds its PMDs) can state how many tanks a year they build; offer
 them data on where a printed feature joins the shell.
 
