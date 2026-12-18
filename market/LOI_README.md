@@ -139,8 +139,8 @@ then the higher value).
   source links were checked on 18 Dec; only BAE's two WSF-M pages could not be reached.
 - **Volumes** are thread 1's estimates (issue 570, PR #591: `market/part_volumes.csv` at `d9b69bc6`), plus figures
   specific to the target; rebuild with `--volumes <file> --volumes-ref <commit>`, and add `--check` to confirm the
-  CSV, README table and letters are current. In the letters the volume is a note for the drafter; the signer states
-  their own need.
+  CSV, README table, letters and this file's link count are current. In the letters the volume is a note for the
+  drafter; the signer states their own need.
 - **Qualification routes** name the main standards only, the same ones as thread 3's `qualification/test_matrix.csv`
   (issue 572, at `a92010e`), which has the tests, specimen counts, cost and time. P4 adds two it doesn't list: 14
   CFR Part 21 subpart K for a replacement part (PMA), and SAE AMS7028 (HIPed L-PBF Ti-6Al-4V, Dec 2024), which

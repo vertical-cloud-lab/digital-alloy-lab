@@ -9,8 +9,9 @@ addresses, names at government labs) in the CSV and in every markdown file this 
 
 Usage:
     python market/build_loi_targets.py            # write loi_targets.csv and the README table
-    python market/build_loi_targets.py --check    # validate only, write nothing; with --volumes, also fail
-                                                  # if the CSV, README table or letters are out of date
+    python market/build_loi_targets.py --check    # validate only, write nothing; fail if the README's link
+                                                  # count is off and, with --volumes, if the CSV, README
+                                                  # table or letters are out of date
     python market/build_loi_targets.py --volumes /tmp/part_volumes.csv --volumes-ref <sha>
         # read thread 1's file from elsewhere (its own branch) and say which commit it was
 
@@ -110,6 +111,8 @@ COLUMNS = [
 EMAIL_RE = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}")
 PHONE_RE = re.compile(r"(\+?1[\s.-]?)?\(?\b\d{3}\)?[\s.-]\d{3}[\s.-]\d{4}\b")
 URL_RE = re.compile(r"https?://\S+")
+LINK_RE = re.compile(r"https?://[^\s'\"<>)\]]+")  # one source link, as counted in the README
+LINK_COUNT_RE = re.compile(r"All\s+(\d+)\s+source\s+links")
 # A US street address: house number, optional direction, one to three capitalized words, a street suffix.
 STREET_RE = re.compile(
     r"\b\d{1,6}\s+(?:[NSEW]\.?\s+)?(?:[A-Z][A-Za-z]+\s+){1,3}"
@@ -403,6 +406,16 @@ def check_docs():
     return errors
 
 
+def link_count_error():
+    """The README's "All N source links were checked" must match the distinct links in the YAML."""
+    n = len(set(LINK_RE.findall(SOURCE.read_text(encoding="utf-8"))))
+    m = LINK_COUNT_RE.search(README.read_text(encoding="utf-8")) if README.exists() else None
+    if m and int(m.group(1)) != n:
+        return (f"{README.name} says {m.group(1)} source links but {SOURCE.name} has {n} distinct links: "
+                "check the new ones, then update the count")
+    return None
+
+
 def readme_table(rows, parts, vol_note):
     """One row per part: its five best targets with their likelihood x value scores."""
     lines = [
@@ -562,7 +575,12 @@ def main():
     print(f"{len(rows)} targets: " + ", ".join(f"{k} {v}" for k, v in counts.items()))
     print(f"volumes: {'from part_volumes.csv' if volumes else 'placeholders'}")
     table = readme_table(rows, parts, vol_note)
+    link_error = link_count_error()
+    if link_error:
+        print(link_error, file=sys.stderr)
     if args.check:
+        if link_error:
+            sys.exit(1)
         if not volumes:
             print("up-to-date check skipped: pass --volumes (the committed files carry thread 1's volumes)")
             return
@@ -570,7 +588,7 @@ def main():
         if stale:
             print("out of date, rerun without --check: " + ", ".join(stale), file=sys.stderr)
             sys.exit(1)
-        print("CSV, README table and letters are up to date")
+        print("CSV, README table and letters are up to date; the README's link count matches")
         return
     with open(OUT_CSV, "w", encoding="utf-8", newline="") as fh:
         fh.write(csv_text(rows))
