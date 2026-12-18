@@ -9,7 +9,8 @@ addresses, names at government labs) in the CSV and in every markdown file this 
 
 Usage:
     python market/build_loi_targets.py            # write loi_targets.csv and the README table
-    python market/build_loi_targets.py --check    # validate only, write nothing
+    python market/build_loi_targets.py --check    # validate only, write nothing; with --volumes, also fail
+                                                  # if the CSV, README table or letters are out of date
     python market/build_loi_targets.py --volumes /tmp/part_volumes.csv --volumes-ref <sha>
         # read thread 1's file from elsewhere (its own branch) and say which commit it was
 
@@ -20,6 +21,7 @@ higher likelihood, then alphabetically.
 
 import argparse
 import csv
+import io
 import re
 import sys
 from pathlib import Path
@@ -454,23 +456,31 @@ def _place(row):
     return m.group(1) if m else loc
 
 
-def update_readme(table):
+def readme_text(table):
+    """The README with its BEGIN/END block replaced by `table`, or None if it has no such block."""
     if not README.exists():
-        return False
+        return None
     text = README.read_text(encoding="utf-8")
     begin, end = "<!-- BEGIN:top -->", "<!-- END:top -->"
     if begin not in text or end not in text:
-        return False
+        return None
     pre, rest = text.split(begin, 1)
     _, post = rest.split(end, 1)
-    README.write_text(f"{pre}{begin}\n{table}{end}{post}", encoding="utf-8")
+    return f"{pre}{begin}\n{table}{end}{post}"
+
+
+def update_readme(table):
+    text = readme_text(table)
+    if text is None:
+        return False
+    README.write_text(text, encoding="utf-8")
     return True
 
 
-def update_letters(volumes):
-    """Fill each <!-- VOL:part --> ... <!-- /VOL --> span in loi_letters.md with a drafter's note."""
+def letters_text(volumes):
+    """loi_letters.md with each <!-- VOL:part --> ... <!-- /VOL --> span filled with a drafter's note."""
     if not LETTERS.exists():
-        return False
+        return None
     text = LETTERS.read_text(encoding="utf-8")
     for pid in PART_IDS:
         if pid in volumes:
@@ -487,8 +497,39 @@ def update_letters(volumes):
             text,
             flags=re.DOTALL,
         )
+    return text
+
+
+def update_letters(volumes):
+    text = letters_text(volumes)
+    if text is None:
+        return False
     LETTERS.write_text(text, encoding="utf-8")
     return True
+
+
+def csv_text(rows):
+    """The CSV exactly as written to disk (csv's default CRLF line ends)."""
+    buf = io.StringIO(newline="")
+    w = csv.DictWriter(buf, fieldnames=COLUMNS, extrasaction="ignore")
+    w.writeheader()
+    w.writerows(rows)
+    return buf.getvalue()
+
+
+def stale_outputs(rows, volumes, table):
+    """Names of the written files that differ from what this build would write."""
+    stale = []
+    on_disk = None
+    if OUT_CSV.exists():
+        with open(OUT_CSV, encoding="utf-8", newline="") as fh:
+            on_disk = fh.read()
+    if on_disk != csv_text(rows):
+        stale.append(OUT_CSV.name)
+    for path, text in ((README, readme_text(table)), (LETTERS, letters_text(volumes))):
+        if text is not None and path.read_text(encoding="utf-8") != text:
+            stale.append(path.name)
+    return stale
 
 
 def main():
@@ -520,16 +561,23 @@ def main():
     counts = {pid: sum(r["part_id"] == pid for r in rows) for pid in PART_IDS}
     print(f"{len(rows)} targets: " + ", ".join(f"{k} {v}" for k, v in counts.items()))
     print(f"volumes: {'from part_volumes.csv' if volumes else 'placeholders'}")
+    table = readme_table(rows, parts, vol_note)
     if args.check:
+        if not volumes:
+            print("up-to-date check skipped: pass --volumes (the committed files carry thread 1's volumes)")
+            return
+        stale = stale_outputs(rows, volumes, table)
+        if stale:
+            print("out of date, rerun without --check: " + ", ".join(stale), file=sys.stderr)
+            sys.exit(1)
+        print("CSV, README table and letters are up to date")
         return
     with open(OUT_CSV, "w", encoding="utf-8", newline="") as fh:
-        w = csv.DictWriter(fh, fieldnames=COLUMNS, extrasaction="ignore")
-        w.writeheader()
-        w.writerows(rows)
+        fh.write(csv_text(rows))
     print(f"wrote {OUT_CSV.relative_to(HERE.parent)}")
     if update_letters(volumes):
         print(f"updated {LETTERS.relative_to(HERE.parent)}")
-    if update_readme(readme_table(rows, parts, vol_note)):
+    if update_readme(table):
         print(f"updated {README.relative_to(HERE.parent)}")
 
 
