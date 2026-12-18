@@ -34,9 +34,9 @@ draft says what it assumes until the answer comes.
 | [P-07g](07g-coupon-removal.md) | **Taking the coupons off the disc**: saw or wire EDM, and who | 7.0067 (2:56:03) | the commissioning run for the coupons' acceptance test (7.0068) |
 | [P-07h](07h-fines-waste.md) | **Passivation and disposal of fines** and other powder waste | 7.0074 (2:57:39) | EHS and its waste contractor (EHS-W1 to W4) |
 | [P-07i](07i-attendance.md) | **Attendance** for long and overnight builds | 7.0052 (2:52:14) | EHS and the LSO (EHS-A1 to A3, LSO-A1) |
-| [P-08a](08a-hepa-change.md) | **HEPA filter change**: closed under argon, opened in the glovebox, into mineral oil | 8.0026 (3:05:21), 8.0062 (3:12:52) | the gas and filtration run for the element, its change point and the gauge; EHS (EHS-H1 to H4) |
-| [P-08b](08b-dust-hazard-analysis.md) | **Dust hazard analysis**: the lab's input for EHS's DHA | 8.0064 (3:13:14), with P-08c; the analysis 6.0009 gates powder on | EHS (EHS-D1 to D6) |
-| [P-08c](08c-incident-plan.md) | **Incident plan**, and the written emergency plan NFPA 660 asks for at 5 lb | 8.0064 (3:13:14), with P-08b | EHS (EHS-I1 to I4), the LSO (LSO-I1) |
+| [P-08a](08a-hepa-change.md) | **HEPA filter change**: the housing closed on its isolation valves (its gas unknown), opened in the argon-flushed glove bag with an O₂ reading, the element dropped into mineral oil | 8.0026 (3:05:21), 8.0062 (3:12:52) | the gas and filtration run for the element, its change point and the gauge (PR 517; the box gauge until G4b); EHS (EHS-H1 to H5, EHS-O8): **no change after an aluminum build until EHS-H1, H2, H3 and H5 are answered** |
+| [P-08b](08b-dust-hazard-analysis.md) | **Dust hazard analysis**: the lab's input for EHS's DHA, with scenarios and recommendations | 8.0064 (3:13:14), with P-08c; the analysis 6.0009 gates powder on | EHS (EHS-D1 to D6) |
+| [P-08c](08c-incident-plan.md) | **Incident plan**, and the written emergency plan NFPA 660 asks for (its fire department notice starts at 5 lb; the plan itself has no threshold, by the committee draft) | 8.0064 (3:13:14), with P-08b | EHS (EHS-I1 to I4, EHS-O7, EHS-O8), the LSO (LSO-I1) |
 
 **What gets posted** in the wall holder by the strip doors (parts.csv S11): P-06a with its emergency section, P-06b,
 P-06d, P-06f's energy table (§3) on one page, the authorized-user list from P-06c, and a one-page copy of P-07b §1 and
@@ -71,24 +71,27 @@ The machine's own logs stay where they are: `ftctl`'s build log, and the downtim
 ## 3. Parts the procedures need
 
 The tools and supplies the drafts need that neither parts.csv nor `bom-full/` has are rows in
-[`tools-and-supplies.csv`](tools-and-supplies.csv): 16 of them, in `bom-full/lines/`'s format (each row's `area` says
+[`tools-and-supplies.csv`](tools-and-supplies.csv): 20 of them, in `bom-full/lines/`'s format (each row's `area` says
 which `lines/` file it would go in), with the $35,000 plan's phase columns. Their prices were read on the vendors' own
-pages on 2026-12-17 (*source*: each row's `price_source`).
+pages on 2026-12-17 and 2026-12-18 (*source*: each row's `price_source`).
 
 **None of them adds to the `now` total,** so `bom-full/check.py --cap` still passes at $34,971, $29 under the cap
 (*source*: the check, run 2026-12-18, after the scan controller board and its enclosure came into `now`, issue 551).
 The one change the procedures made in `bom-full/` itself is a third plug lockout for the chiller's plug (S26, B0522,
 +$20; [P-06f](06f-lockout-tagout.md) §8).
 
-- **Borrowed** (`lab`, 8 rows): the 0.001 g balance; the feeler set, straightedge, micrometer and engraver, from BYU's
-  shops; a small funnel and small closed cans, from the atomizer lab; and a vacuum oven at zero quantity. Bought, they
-  would come to about $750, the balance $410 of it. Neither the balance nor the funnel and the cans ($89.45 before tax)
-  fit the $29 left (finding 15): they are borrowed until a matching cut is found, which the budget thread (issue 544)
-  chooses.
-- **`later`** (8 rows, about $550): the 63 µm sieve with its pan and lid (until then recovered powder isn't reused,
-  [P-07f](07f-powder-reuse.md) §1); goggles, only if EHS wants half masks (EHS-P1); mineral oil, only if EHS accepts
-  it for passivation (EHS-W1); and the HEPA housing's isolation valves, unions and caps, before its first change after
-  an aluminum build ([P-08a](08a-hepa-change.md)).
+- **Borrowed or the lab's** (`lab`, 11 rows): the 0.001 g balance; the feeler set, straightedge, micrometer and
+  engraver, from BYU's shops; a small funnel and small closed cans, from the atomizer lab; a touch-free thermometer and
+  a 0.1 g top-loading balance for the HEPA change ([P-08a](08a-hepa-change.md) §4); a vacuum oven at zero quantity; and
+  a pint of mineral oil for the oil-damp wipes, needed from the first powder build, of which none is on record (*gap*;
+  EHS-W5). Bought, they would come to about $1,000, the 0.001 g balance $410 of it. Neither the balance nor the funnel
+  and the cans ($89.45 before tax) fit the $29 left (finding 15): they are borrowed until a matching cut is found, which
+  the budget thread (issue 544) chooses.
+- **`later`** (9 rows, about $610 and the close nipples, not priced): the 63 µm sieve with its pan and lid (until then
+  recovered powder isn't reused, [P-07f](07f-powder-reuse.md) §1, unless PR 517's "the lab's sieve" holds, see below);
+  goggles, only if EHS wants half masks (EHS-P1); the gallons of mineral oil for passivation, only if EHS accepts oil
+  (EHS-W1); and the HEPA housing's two isolation valves, four unions, four plugs and four close nipples, before
+  its first change after an aluminum build ([P-08a](08a-hepa-change.md) §3).
 - The glove bag the drafts use is the plan's own (`budget-35k/adds.csv` A01).
 
 **Why they aren't lines in `bom-full/` yet.** PR 473 merged on 2026-12-17, but `bom_full.py` numbers its rows
@@ -133,7 +136,11 @@ Found while drafting; not changed here, because each belongs to another run.
    valves with unions, where the housing now hangs on a hex nipple under the check valve (G3b, G4). For the gas and
    filtration thread (issue 495, PR 517), with the element, its change point and the pressure-drop gauge (8.0020, 8.0061)
    ([P-08a](08a-hepa-change.md) §3). PR 517's gauge taps would go between the housing and these valves, so the gauge
-   reads the housing alone.
+   reads the housing alone. As drawn there is no room for them: each port's stack of nipple, union and valve needs
+   about 110 mm (*estimate*), but the inlet hangs only 30 mm under the CB75 and the outlet is about 40 mm from G6's
+   face; the keep-out comment in `cad/ft_electrical.py` (line 78) doesn't match where `gv_model.py` draws the housing.
+   The CAD also puts the check valve before the HEPA and draws no duct to the building exhaust, where
+   `../README.md` §3.4 has the HEPA first, then the check valve, then the building exhaust.
 7. **Nothing reaches a person outside CB 154** when a build stops, and nothing detects smoke over the machine. P-07i
    keeps every build attended until both exist; whether the room's own detection covers it is EHS's (EHS-A2).
 8. **The chain's proof test: daily.** `control/ftctl/commission.py` says daily, the maintenance plan monthly (beat
@@ -182,7 +189,9 @@ Found while drafting; not changed here, because each belongs to another run.
     (*source*: Scales Plus, read 2026-12-17), which doesn't fit the $29 left under the cap, so the drafts borrow a
     balance ([`tools-and-supplies.csv`](tools-and-supplies.csv)). PR 517 (read 2026-12-18) now counts the lab's own
     balance at $0 if it reads 0.01 g with 200 g on it (§3); P-07a's and P-07c's 0.001 g readings need a check of that
-    balance's readability too. For the budget thread (issue 544) and the remaining-gaps thread (issue 495, PR 517).
+    balance's readability too: at 0.01 g one stroke's dose reads only to 10-20 %, and `commission.py` needs a reading
+    after every stroke, where PR 517 weighs ten strokes at a time ([P-07c](07c-cup-overflow-refill.md) §2). For the
+    budget thread (issue 544), the remaining-gaps thread (issue 495, PR 517) and the commissioning thread (PR 508).
 16. **No argon for the glove bag during a HEPA change.** [P-06f](06f-lockout-tagout.md)'s lockout for the HEPA task
     closes FT-1's one cylinder (E8), and no hose from a cylinder to the bag is drawn ([P-07a](07a-hopper-fill.md) §1).
     So [P-08a](08a-hepa-change.md) §4 step 8 has no argon for the bag, and the element isn't changed after an aluminum
