@@ -1,8 +1,8 @@
 # Gallery: CAD reconstructions of real energy-sector metal-AM parts
 
-54 reconstructions of the 63 parts in [`catalog.md`](catalog.md) (issue 578). Each render is our own CadQuery model (isometric view and half section, cut faces orange), not a photo of the part. Click a render for the part's `RECONSTRUCTION.md`: sources, method, every dimension with its source and uncertainty, and how to print it on FT-1.
+55 reconstructions of the 63 parts in [`catalog.md`](catalog.md) (issue 578). Each render is our own CadQuery model (isometric view and half section, cut faces orange), not a photo of the part. Click a render for the part's `RECONSTRUCTION.md`: sources, method, every dimension with its source and uncertainty, and how to print it on FT-1.
 
-**Fidelity grades:** A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known dimension; D envelope or plausible shape. Counts: A 0, B 0, C 1, D 53.
+**Fidelity grades:** A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known dimension; D envelope or plausible shape. Counts: A 0, B 0, C 1, D 54.
 
 **FT-1:** 3 fit a bed at full size; the rest list the largest scale that fits and a full-size section that does (beds: T3 plate 112 × 51 mm with 11 mm builds, Ø40 plate with 15 mm builds, Ø25 sleeve; 2 mm margin assumed).
 
@@ -475,7 +475,7 @@ Sources: [S1](https://3dprint.com/324049/how-epris-convergent-approach-proves-th
 
 ## Power-plant spares and repairs
 
-3 parts.
+4 parts.
 
 ### Shell / B.F.E. Bonney Forge floating ball valve: printed Inconel 718 body, closure, ball and stem (PEKK seats not modeled)
 
@@ -492,6 +492,14 @@ Sources: [S1](https://3dprint.com/322157/am-demand-signals-what-a-ball-valve-fro
 **Grade D** · 3D printed metal (type not stated), then machining and... · Steel (grade not stated) · 230 × 230 × 62 mm · FT-1: 0.18x on T3 · status: installed (undated; page copyright 2026) · [`baker-hughes-france-refinery-process-pump-impeller/`](baker-hughes-france-refinery-process-pump-impeller/RECONSTRUCTION.md)
 
 Sources: [S1](https://bakerhughes.com/pt-br/node/114461) Process pump impeller case (Baker Hughes additive manufacturing) · [S2](https://www.api.org/products-and-services/standards/important-standards-announcements/api-610-12th-edition) API Standard 610, Centrifugal Pumps for Petroleum, Petrochemical and Natural Gas Industrie
+
+### KSB printed condensate pump impeller for EAM's Göttingen CHP plant (reverse-engineered from fragments, 2020)
+
+[<img src="ksb-eam-goettingen-condensate-pump-impellers/render.png" width="640" alt="render of ksb-eam-goettingen-condensate-pump-impellers">](ksb-eam-goettingen-condensate-pump-impellers/RECONSTRUCTION.md)
+
+**Grade D** · Laser powder bed AM after reverse engineering from fragments · Steel (grade not stated) · 240 × 240 × 85 mm · FT-1: 0.15x on D40 · status: installed (2020) · [`ksb-eam-goettingen-condensate-pump-impellers/`](ksb-eam-goettingen-condensate-pump-impellers/RECONSTRUCTION.md)
+
+Sources: [S1](https://www.ksb.com/en-at/magazine/news-on-applications/ksb-supremeserv-and-3d-printing-for-eam-energie-gmbh) KSB SupremeServ and 3D printing for EAM Natur Energie GmbH
 
 ### Shell / Bonney Forge 1.5 in Class 150 flanged gate valve body (316L, ASTM F3184 S31603, printed at Shell Amsterdam)
 
