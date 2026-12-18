@@ -23,7 +23,7 @@ Everything below is either committed here or bundled from ORC. A file counts as 
 
 Run logs (`*.log`) are ignored by this repo's `.gitignore`; they are in the ORC bundles below.
 
-**Bundled from ORC** (22 bundles, 9.2 GB): scrubbed per-job `tar --zstd` bundles, each also kept on ORC under `~/nobackup/archive/dal_hpc/runs/558-50184435306/bundles/`. Each campaign's `MANIFEST.csv` in `data/<campaign>/` lists every member with its sha256. The encrypted copies are the Actions artifact `orc-data-50184435306` (age, to the lab's ORC-data and transcript keys).
+**Bundled from ORC** (23 bundles, 10.5 GB): scrubbed per-job `tar --zstd` bundles, each also kept on ORC under `~/nobackup/archive/dal_hpc/runs/558-50184435306/bundles/`. Each campaign's `MANIFEST.csv` in `data/<campaign>/` lists every member with its sha256. The encrypted copies are the Actions artifact `orc-data-50184435306` (age, to the lab's ORC-data and transcript keys).
 
 | Bundle | Jobs | Size | sha256 | Box | OneDrive | Artifact |
 |---|---|---:|---|:---:|:---:|:---:|
@@ -49,11 +49,6 @@ Run logs (`*.log`) are ignored by this repo's `.gitignore`; they are in the ORC 
 | `structure-modal-b.tar.zst` | 16499270 16499271 16499272 … (7 jobs, all in `bundles.csv`) | 796.2 MB | `d3516527ebae0743…` | ✅ | ✅ | ✅ |
 | `dem-cal.tar.zst` | 16498053 16499013 16499771 … (6 jobs, all in `bundles.csv`) | 74.0 MB | `436bd23625c51f07…` | ✅ | ✅ | ✅ |
 | `gas-purge-e-t3long.tar.zst` | 16504853 | 452.3 MB | `02297c4ff1f245b4…` | ✅ | ✅ | ✅ |
-
-**Jobs still running at 06:10 UTC** (2026-12-18), when this table was written. Their outputs are only on ORC until a later session bundles them:
-
-| Job | Name | What | State | Folder on ORC |
-|---|---|---|---|---|
-| 16499772 | `abl558-dem-hop` | DEM-Engine hopper on 501 posterior_v1: T3 hopper at 12 V and off (both cases on one GPU) | running 3:47:39 of 2-00:00:00 | `~/nobackup/archive/dal_hpc/runs/558-50184435306/dem` |
+| `melt-T25.tar.zst` | 16497984 | 1.3 GB | `c38f288bc1397e43…` | ✅ | ✅ | ✅ |
 
 **Not bundled, and still only on ORC:** see [`data/skipped.md`](data/skipped.md).
