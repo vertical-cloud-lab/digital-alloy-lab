@@ -114,11 +114,11 @@ then the higher value).
 - **Names** only where a linked public source shows the person speaking on the part or its family; otherwise a
   role. Never staff at government labs or at the lab's partners. Titles from past years may be out of date.
 - **No contact details:** no e-mail addresses, phone numbers or street addresses; the build fails on one.
-- **58 of the 60 rows were read twice** against their own sources, when written and again on 18 Dec (pages that
-  refuse the runner through the lab's browser route, and the SDL tank paper from the Internet Archive's copy); the
-  second reading corrected most rows and changed five scores. The two P6 rows added on 18 Dec (Tomorrow.io and MDA
-  Space USA) were read once. All 60 are `verified`: every fact in a row was read on a source page, and open
-  questions and the lab's own proposals are marked in the notes.
+- **Every row was read twice** against its own sources: when written, and again on 18 Dec (pages that refuse the
+  runner through the lab's browser route, and the SDL tank paper from the Internet Archive's copy). The two P6 rows
+  added on 18 Dec (Tomorrow.io and MDA Space USA) had their second reading the same day. The second reading
+  corrected most rows and changed five scores. All 60 are `verified`: every fact in a row was read on a source page,
+  and open questions and the lab's own proposals are marked in the notes.
 - **Volumes** are thread 1's estimates (issue 570, PR #591: `market/part_volumes.csv` at `d9b69bc6`), plus figures
   specific to the target; rebuild with `--volumes <file> --volumes-ref <commit>`. In the letters the volume is a
   note for the drafter; the signer states their own need.

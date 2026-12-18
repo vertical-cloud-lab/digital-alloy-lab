@@ -2723,8 +2723,8 @@ targets:
       Horn envelope and interface requirements, environmental-test data, and introductions to its payload suppliers.
     likelihood: 2
     likelihood_reason: >-
-      Changed owners in Nov 2026, and the sounder design belongs to its customer, so a letter goes through corporate
-      review and may need Tomorrow.io's consent.
+      Changed owners in Nov 2026, and the sounder design is its customer's (licensed from MIT Lincoln Laboratory), so
+      a letter goes through corporate review and may need Tomorrow.io's consent.
     value: 4
     value_reason: >-
       Builds sounder CubeSats with 118.75 GHz channels, payload elements included, in Boulder at constellation volume.
@@ -2736,6 +2736,9 @@ targets:
     - https://coloradobiz.com/mda-space-acquires-colorado-blue-canyon-technologies/
     - >-
       https://mda.space/article/mda-space-announces-definitive-agreement-to-acquire-us-based-blue-canyon-technologies-llc
+    - >-
+      https://www.ll.mit.edu/news/miniature-microwave-sounders-transferred-industry-expand-storm-forecasting-capabilities
+    - https://seraphim.vc/news/tomorrowio-first-constellation
     notes: >-
       The 2022 release (now on MDA Space USA's site) does not say whether its "payload elements" include the feed
       horns, and MIT Lincoln Laboratory passed the sounder design to Tomorrow.io (CRADA begun 2022), so who makes the
