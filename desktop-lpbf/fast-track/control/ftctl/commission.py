@@ -298,7 +298,9 @@ def interlock_monitor_check(sup, operate: Callable[[str, bool], None],
     """Monthly (L3), the laser disarmed, the guide laser only: each device alone opens the chain AND reads open on its
     own monitor input, and no other monitor input moves (issue 490: the inputs that name the open contact). 'water'
     is the cooling string: close the loop's supply valve; K6 drops, its NC (K6_RELEASED) must read closed. A device
-    whose chain opens but whose input doesn't follow has a broken monitor wire: the fault would be named wrong."""
+    whose chain opens but whose input doesn't follow has a broken monitor wire: the fault would be named wrong. The
+    input must read closed before it is opened, and the input module must answer both times: an input stuck open (a
+    broken wire), or a module that doesn't answer (every input reads open), would otherwise pass (issue 490 review)."""
     from .hw.interfaces import MONITOR_INPUTS
     sup.m.laser.emission(False)
     sup.armed = False
@@ -306,11 +308,13 @@ def interlock_monitor_check(sup, operate: Callable[[str, bool], None],
     for dev in devices:
         key = MONITOR_OF[dev]
         before = sup.m.io.snapshot()
+        closed_before = bool(before.get(key, False))
         sup.log.event("prompt", f"MONTHLY_{dev.upper()}", f"open the {dev} alone")
         operate(dev, True)
         dropped = sup.wait_until(lambda: not sup.snap["SAFETY_OK"], timeout, poll=0.2)
         s = sup.m.io.snapshot()
-        named = not s.get(key, True)
+        di_ok = bool(before.get("DI_OK", True)) and bool(s.get("DI_OK", True))
+        named = closed_before and di_ok and not s.get(key, True)
         moved = sorted(k for k in MONITOR_INPUTS if k not in (key, "K6_RELEASED") and k in s
                        and bool(s[k]) != bool(before.get(k)))
         k6 = None if dev != "water" else bool(s.get("K6_RELEASED"))
@@ -318,7 +322,8 @@ def interlock_monitor_check(sup, operate: Callable[[str, bool], None],
         if dev == "water":
             sup.wait_until(lambda: bool(sup.snap.get("WATER_OK")), timeout, poll=0.5)
         sup.ask("safety_reset", "close it again and press SAFETY RESET", lambda: sup.snap["SAFETY_OK"], timeout)
-        row = dict(device=dev, opened_chain=dropped, named=named, others_moved=moved)
+        row = dict(device=dev, opened_chain=dropped, closed_before=closed_before, di_ok=di_ok, named=named,
+                   others_moved=moved)
         if k6 is not None:
             row["k6_nc_closed"] = k6
         row["passed"] = dropped and named and not moved and (k6 is None or k6)

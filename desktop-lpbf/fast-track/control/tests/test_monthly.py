@@ -46,6 +46,17 @@ def test_interlocks_with_their_monitor_inputs(rig):
                                               devices=("lid", "key"))
     assert rows[0]["opened_chain"] and not rows[0]["named"] and not rows[0]["passed"]
     assert rows[1]["passed"]
+    # stuck open (a broken wire) reads open before the test too: it fails, and doesn't pass as "seen" (issue 490 review)
+    w.monitor_stuck["LID_CLOSED"] = False
+    rows = commission.interlock_monitor_check(r.sup, lambda dev, opened: setattr(w, ATTR[dev], not opened),
+                                              devices=("lid",))
+    assert rows[0]["opened_chain"] and not rows[0]["closed_before"] and not rows[0]["passed"]
+    # the input module not answering: every input reads open, so nothing is named
+    del w.monitor_stuck["LID_CLOSED"]
+    w.di_ok = False
+    rows = commission.interlock_monitor_check(r.sup, lambda dev, opened: setattr(w, ATTR[dev], not opened),
+                                              devices=("key",), timeout=5.0)
+    assert not rows[0]["di_ok"] and not rows[0]["passed"]
 
 
 def test_leak_test_logs_the_decay(rig):
