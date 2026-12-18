@@ -109,6 +109,17 @@ SECTIONS = {
          "the lower 10 mm of a 25 x 25 mm piece of the focused tungsten grid at full size: 0.1 mm septa on a "
          "2 mm pitch, tilted toward the 150 cm focus"),
     ],
+    "marburg-thm-truprint1000-316l-2d-proton-range-modulator": [
+        ("pin-field-34mm", "cyl", dict(r=17.0, z0=0.0, z1=10.0), 1.0,
+         "a 34 mm disk of the 316L modulator's pin field at full size with its 1 mm plate: about 100 pyramid pins "
+         "8.9 mm tall on a 3 mm pitch, 0.49 mm flat tips and 0.54 mm grooves at the foot; pin profile and groove "
+         "clearing are the tests, and a proton depth-dose scan shows any profile error"),
+    ],
+    "uptd-dresden-laser-sintered-aluminum-proton-ridge-filter": [
+        ("two-ridge-strip", "box", dict(x0=-5.0, x1=5.0, y0=-30.0, y1=30.0, z0=0.0, z1=16.4), 1.0,
+         "a 60 mm length of two ridges with their 3 mm base at full size, printed lying on its side so the 50-step "
+         "profile is in the build plane: steps 0.27 mm tall, widths from 4.2 mm down to the 0.1 mm crest"),
+    ],
 }
 
 

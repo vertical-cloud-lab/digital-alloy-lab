@@ -1,8 +1,8 @@
 # Gallery: CAD reconstructions of real metal-AM medical instruments, dental and other devices
 
-104 reconstructions of the 104 parts in [`catalog.md`](catalog.md) (issue 580). Each render is our own CadQuery model (isometric view and half section, cut faces orange), not a photo of the part. Click a render for the part's `RECONSTRUCTION.md`: sources, method, every dimension with its source and uncertainty, and how to print it on FT-1.
+107 reconstructions of the 107 parts in [`catalog.md`](catalog.md) (issue 580). Each render is our own CadQuery model (isometric view and half section, cut faces orange), not a photo of the part. Click a render for the part's `RECONSTRUCTION.md`: sources, method, every dimension with its source and uncertainty, and how to print it on FT-1.
 
-**Fidelity grades:** A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known dimension; D envelope or plausible shape. Counts: A 0, B 14, C 8, D 82.
+**Fidelity grades:** A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known dimension; D envelope or plausible shape. Counts: A 0, B 16, C 8, D 83.
 
 **FT-1:** 48 fit a bed at full size; the rest list the largest scale that fits and a full-size section that does (beds: T3 plate 112 × 51 mm with 11 mm builds, Ø40 plate with 15 mm builds, Ø25 sleeve; 2 mm margin assumed).
 
@@ -657,7 +657,7 @@ Sources: [S1](https://hrcak.srce.hr/file/231957) Sintering the beaks of the elev
 
 ## imaging-radiotherapy
 
-11 parts.
+14 parts.
 
 ### HP binder-jet 316L brachytherapy shielding plates, 54.4 x 54.3 mm, 1-5 mm thick (McGrath et al.; five plates shown)
 
@@ -679,6 +679,16 @@ Regulator: Research prototype, not marketed. Nearest classification: radiographi
 
 Sources: [S1](https://arxiv.org/abs/2008.12861) Evaluation of scatter rejection and correction performance of 2D antiscatter grids in cone · [S2](https://www.ecfr.gov/current/title-21/section-892.1910) 21 CFR 892.1910 Radiographic grid
 
+### Laser-melted 316L 2D range modulator for scanned proton therapy, 19 x 19 pyramid pins (THM Giessen / GSI / Marburg Ion-Beam Therapy Center; TRUMPF TruPrint 1000)
+
+[<img src="marburg-thm-truprint1000-316l-2d-proton-range-modulator/render.png" width="640" alt="render of marburg-thm-truprint1000-316l-2d-proton-range-modulator">](marburg-thm-truprint1000-316l-2d-proton-range-modulator/RECONSTRUCTION.md)
+
+**Grade B** · Selective laser melting (LPBF) [S1] · 316L · 69 × 66 × 60 mm · FT-1: 0.25x on D40 · status: Research prototype, 2020-2021 [S1] · [`marburg-thm-truprint1000-316l-2d-proton-range-modulator/`](marburg-thm-truprint1000-316l-2d-proton-range-modulator/RECONSTRUCTION.md)
+
+Regulator: Research device. A clinical range modulator would be a component or accessory of a medical charged-particle radiation therapy system, FDA Class II (21 CFR 892.5050) [S9] (est.)
+
+Sources: [S1](https://doi.org/10.1016/j.zemedi.2020.06.008) Monte Carlo simulations and dose measurements of 2D range-modulators for scanned particle  · [S2](https://doi.org/10.17192/z2024.0170) Development, manufacturing and validation of 2D and 3D range-modulators for scanned partic
+
 ### MISIS LPBF pure-tungsten converging anti-scatter grid prototype (6 x 6 cells, 5 mm step, 50 mm high, 0.1 mm walls)
 
 [<img src="misis-lpbf-pure-tungsten-converging-antiscatter-grid/render.png" width="640" alt="render of misis-lpbf-pure-tungsten-converging-antiscatter-grid">](misis-lpbf-pure-tungsten-converging-antiscatter-grid/RECONSTRUCTION.md)
@@ -688,6 +698,16 @@ Sources: [S1](https://arxiv.org/abs/2008.12861) Evaluation of scatter rejection 
 Regulator: Research prototype. Nearest classification: radiographic grid, 21 CFR 892.1910, Class I exempt [S2]
 
 Sources: [S1](https://arxiv.org/abs/2509.03255) Anti-scatter grid prototype manufactured via laser powder bed fusion of pure tungsten (D.  · [S2](https://www.ecfr.gov/current/title-21/section-892.1910) 21 CFR 892.1910 Radiographic grid
+
+### Laser-sintered aluminum ridge filter, 24 ridges x 50 steps, for the double-scattering proton nozzle at University Proton Therapy Dresden (OncoRay / HZDR)
+
+[<img src="uptd-dresden-laser-sintered-aluminum-proton-ridge-filter/render.png" width="640" alt="render of uptd-dresden-laser-sintered-aluminum-proton-ridge-filter">](uptd-dresden-laser-sintered-aluminum-proton-ridge-filter/RECONSTRUCTION.md)
+
+**Grade B** · Selective laser sintering of aluminum (S1's words; for a den · AlSi10Mg · 140 × 120 × 16 mm · FT-1: 0.39x on T3 · status: In use at UPTD's experimental beamline since 2016 [S1] · [`uptd-dresden-laser-sintered-aluminum-proton-ridge-filter/`](uptd-dresden-laser-sintered-aluminum-proton-ridge-filter/RECONSTRUCTION.md)
+
+Regulator: Research beamline device. In a clinical double-scattering nozzle a ridge filter is a component of a medical charged-particle radiation therapy system, FDA Class II (21 CFR 892.5050) [S9] (est.)
+
+Sources: [S1](https://doi.org/10.1088/1748-0221/11/11/T11001) Design and implementation of a robust and cost-effective double-scattering system at a hor
 
 ### Western University focused 2D anti-scatter grid, cobalt-chrome (245 x 194 x 10 mm, 219 x 172 cells; corner patch of 40 x 30 cells with the frame rim)
 
@@ -748,6 +768,16 @@ Sources: [S1](https://www.ge.com/news/reports/powder-people-3d-printing-incubato
 Regulator: Research prototype (preclinical). Gamma cameras: 21 CFR 892.1100, Class I [S4]
 
 Sources: [S1](https://doi.org/10.1118/1.4769122) Rapid additive manufacturing of MR compatible multipinhole collimators with selective lase · [S2](https://jnm.snmjournals.org/content/54/supplement_2/2165) Accuracy and density of pure tungsten collimators (JNM 2013 supplement abstract) · [S3](https://www.ecfr.gov/current/title-21/section-892.1100) 21 CFR 892.1100 Scintillation (gamma) camera
+
+### Laser-melted aluminum patient-specific 3D range modulator for a lung target, about 523 pins on a 3 mm pitch (THM Giessen / Marburg Ion-Beam Therapy Center; TRUMPF TruPrint 3000)
+
+[<img src="marburg-thm-portec-truprint3000-aluminum-3d-proton-range-modulator/render.png" width="640" alt="render of marburg-thm-portec-truprint3000-aluminum-3d-proton-range-modulator">](marburg-thm-portec-truprint3000-aluminum-3d-proton-range-modulator/RECONSTRUCTION.md)
+
+**Grade D** · Selective laser melting (LPBF) [S1] · AlSi10Mg · 102 × 99 × 60 mm · FT-1: 0.25x on D40 · status: Research prototype, 2021-2022 [S1] · [`marburg-thm-portec-truprint3000-aluminum-3d-proton-range-modulator/`](marburg-thm-portec-truprint3000-aluminum-3d-proton-range-modulator/RECONSTRUCTION.md)
+
+Regulator: Research device. A clinical patient-specific modulator would be a component or accessory of a medical charged-particle radiation therapy system, FDA Class II (21 CFR 892.5050) [S9] (est.)
+
+Sources: [S1](https://doi.org/10.1088/2057-1976/ac5937) Development, Monte Carlo simulations and experimental evaluation of a 3D range-modulator f · [S2](https://doi.org/10.17192/z2024.0170) Development, manufacturing and validation of 2D and 3D range-modulators for scanned partic · [S3](https://doi.org/10.1016/j.zemedi.2020.06.008) Monte Carlo simulations and dose measurements of 2D range-modulators for scanned particle 
 
 ### 3D-printed tungsten photon minibeam collimator (33 slits of 0.5 mm, Royal Marsden / ICR; typical-design model)
 

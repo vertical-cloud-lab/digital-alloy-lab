@@ -1,12 +1,12 @@
-# Ten medical, dental and device parts to print first on FT-1
+# Twelve medical, dental and device parts to print first on FT-1
 
-Issue 580. These are the ten reconstructions in [`catalog.md`](catalog.md) that we'd print first on FT-1
+Issue 580. These are the twelve reconstructions in [`catalog.md`](catalog.md) that we'd print first on FT-1
 ([`desktop-lpbf/fast-track/`](https://github.com/vertical-cloud-lab/digital-alloy-lab/tree/claude/desktop-lpbf-fast-track/desktop-lpbf/fast-track),
 PR 294), picked the same way as the aerospace catalog's
 [`PRINT_FIRST.md`](https://github.com/vertical-cloud-lab/aerospace-am-reference-parts/blob/main/PRINT_FIRST.md)
 (`rank_print_candidates.py`, then by hand for spread across systems). Each is a real part: a cleared or
 commercial product, a part in clinical or veterinary use, or a prototype built and tested in a published study.
-All ten have geometry from stated dimensions or scaled figures (grade B or C); the TTA cage, a serial veterinary
+All twelve have geometry from stated dimensions or scaled figures (grade B or C); the TTA cage, a serial veterinary
 product and one of the field's [anchors](ANCHORS.md), was lifted from D to C on 2026-12-18 by scaling the maker's
 own width-and-depth diagram. Every piece fits an FT-1 bed
 at full size.
@@ -16,10 +16,13 @@ The pieces are already cut out of the models by [`make_print_sections.py`](make_
 [README](README.md)). Where a piece is a cut, the cut faces are flat and open any channels they cross, which
 also lets the powder out.
 
-**Materials.** FT-1's first powder is AlSi10Mg and its second is 316L. Only the USO jig and the bone drill were
-316L originally; the others were CoCr (ISO 22674 dental alloys), Ti-6Al-4V, CP titanium or pure tungsten. Printed
-in AlSi10Mg or 316L they test the geometry (thin shells and margins, slots, septa, lattices, powder removal and
-distortion), not the real part's strength, corrosion or biocompatibility.
+**Materials.** FT-1's first powder is AlSi10Mg and its second is 316L. The Dresden ridge filter (aluminum) and the
+Marburg range modulator (316L) were made in those alloys, and so were the USO jig and the bone drill (316L); the others
+were CoCr (ISO 22674 dental alloys), Ti-6Al-4V, CP titanium or pure tungsten. Printed in AlSi10Mg or 316L those
+others test the geometry (thin shells and margins, slots, septa, lattices, powder removal and distortion), not the
+real part's strength, corrosion or biocompatibility. The two proton-beam modulators (11 and 12) are different: their
+job depends only on their shape and density, so an FT-1 print in the original alloy is a working copy, and a depth-dose
+scan in a proton beam would test it the way the original was tested.
 
 **Beds** (from `refpart.py`, with a 2 mm margin at each edge): the T3 plate is 112 x 51 mm with 11 mm builds; the
 D40 plate is 39.8 mm across with 15 mm builds; the D25 sleeve is 24.8 mm across with 15 mm builds. The FT-1
@@ -39,6 +42,8 @@ under 0.4 mm is below it.
 | 8 | [Western University CoCr focused anti-scatter grid](western-u-cocr-focused-2d-antiscatter-grid/RECONSTRUCTION.md) | B | prototype tested on a bench CBCT (2022): septa measured at 101 +- 16 um | [corner, 20 x 20 x 10 mm](western-u-cocr-focused-2d-antiscatter-grid/print/corner-20mm.png) | D40 | 0.1 mm septa on a 1.1 mm pitch, tilted toward the focus: below FT-1's wall limit, so a test of how thin it can go |
 | 9 | [Wolfmet/ICR tungsten hexagonal-hole collimator](wolfmet-icr-slm-tungsten-hexagonal-parallel-hole-collimator/RECONSTRUCTION.md) | B | prototype tested with a line source and attenuation disks (2018-2019) | [center disk, 34 mm across, 10 mm tall](wolfmet-icr-slm-tungsten-hexagonal-parallel-hole-collimator/print/center-34mm.png) | D40 | 0.2 mm septa between parallel hexagonal holes 10 mm deep, to be cleared of powder |
 | 10 | [TTA RAPID porous CP-Ti cage, size 9/16](rita-leibinger-tta-rapid-cpti-porous-cage/RECONSTRUCTION.md) | C | serial veterinary product; over 10,000 dogs by 2015 (maker's claim) | [proximal 14 mm, 20.0 x 16.0 x 14.0 mm](rita-leibinger-tta-rapid-cpti-porous-cage/print/proximal-14mm.png) | D40 | the full-width cap, two rows of slotted ears, a window in the medial plate and the porous body; strut size and pore clearing (the lattice is representative) |
+| 11 | [Dresden laser-sintered aluminum proton ridge filter](uptd-dresden-laser-sintered-aluminum-proton-ridge-filter/RECONSTRUCTION.md) | B | in use on UPTD's experimental proton beamline since 2016 | [two-ridge strip, 10 x 60 x 16.4 mm](uptd-dresden-laser-sintered-aluminum-proton-ridge-filter/print/two-ridge-strip.png) | T3, lying on its side | two ridges of 50 steps each (0.27 mm tall, 4.2 mm down to 0.1 mm wide) in the build plane, in aluminum as the original |
+| 12 | [Marburg 316L 2D proton range modulator](marburg-thm-truprint1000-316l-2d-proton-range-modulator/RECONSTRUCTION.md) | B | prototype measured in a proton beam (2020-2021): within 4 % of Monte Carlo | [pin-field disk, 34 mm across, 9.9 mm tall](marburg-thm-truprint1000-316l-2d-proton-range-modulator/print/pin-field-34mm.png) | D40 or T3 | about 100 pyramid pins 8.9 mm tall on a 3 mm pitch, 0.49 mm flat tips and 0.54 mm grooves at the foot, in 316L as the original |
 
 Also cut and ready: the [Toolcraft/IFW internally cooled bone drill](toolcraft-ifw-bone-drill-internal-cooling/print/whole-drill.png)
 (6 x 6 x 70 mm lying flat on T3; 1.2 mm coolant channels, grade D, 316L as the original), the
@@ -71,7 +76,7 @@ FT-1's slot accuracy:
   (6.0 x 3.5 x 5.0 mm on any bed). It has two 0.457 x 0.635 mm slots at right angles on a 0.4 mm curved base,
   printed near 90 degrees with no supports on the base, as the case report did.
 
-## Why these ten
+## Why these twelve
 
 1. **EOS CobaltChrome SP2 molar coping.** The simplest real dental part and the best documented: the study
    (Ullattuthodi et al. 2017, [doi:10.4103/jips.jips_88_17](https://doi.org/10.4103/jips.jips_88_17)) states the
@@ -106,6 +111,22 @@ FT-1's slot accuracy:
     ears. The lattice is still representative (the cell size is not published), so the print tests the lattice and
     shell rather than replicating the maker's cells. The whole cage is too tall for FT-1's 15 mm builds, so the
     piece is its proximal 14 mm (or the whole cage at 0.9 scale).
+11. **Dresden aluminum ridge filter.** Added on 2026-12-18 from the seventh Edison search. It is the passive
+    beam modulator of University Proton Therapy Dresden's double-scattering nozzle, laser sintered in aluminum by
+    techno-plastic and in use since 2016 (Helmbrecht et al. 2016,
+    [doi:10.1088/1748-0221/11/11/T11001](https://doi.org/10.1088/1748-0221/11/11/T11001); read in HZDR's
+    [open manuscript copy](https://www.hzdr.de/publications/Publ-23691)). The paper states the 120 mm ridged area,
+    the 3.0 mm base, the 13.4 mm ridges, their 5 mm width and 50 steps, and plots one ridge's step profile, which is
+    digitized here (grade B). It is the only part in this field in FT-1's first powder. The whole filter is 16.4 mm
+    tall, over every FT-1 bed, so the piece is a 60 mm strip of two ridges lying on its side, which puts the steps
+    in the build plane. The crest narrows below FT-1's wall limit, as it must have on the original.
+12. **Marburg 316L range modulator.** The 2D modulator of Simeonov et al. 2021
+    ([doi:10.1016/j.zemedi.2020.06.008](https://doi.org/10.1016/j.zemedi.2020.06.008), reprinted in the open
+    [thesis](https://doi.org/10.17192/z2024.0170)): 19 x 19 pyramid pins on a 3 mm pitch, scaled to 8.9 mm tall by
+    316L's stopping power, built in about 7 h on a TRUMPF TruPrint 1000. The paper states every size but the
+    positioning bars and plots the pin profile (grade B). The measured dose agreed with Monte Carlo to 4 %, and the
+    authors put the distal-edge error down to the printer, so pin accuracy is the measured quantity. A 34 mm disk of
+    the pin field fits the D40 plate; FT-1's 76 um spot is close to the 0.49 mm tips and 0.54 mm grooves.
 
 ## Not on the list, and why
 
