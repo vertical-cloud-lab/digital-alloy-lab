@@ -147,6 +147,12 @@ SECTIONS = {
          "(spot face, bushing counterbore and bore) and the ear's root on the base, laid flat on T3 (the real part is "
          "WAAM steel; FT-1 prints a 316L or 17-4PH stand-in)"),
     ],
+    "meltio-eda-am-village-tank-track-wrench-17-4ph": [
+        ("head-face-47x70x11", "box", dict(x0=-23.5, x1=23.5, y0=7, y1=18, z0=-35, z1=35), 1.0,
+         "the outer 11 mm of the octagonal head at full size, 47 mm wide: the 36 mm cross bore (printed upright, the "
+         "hole's axis vertical), the side walls left beside it and the chamfered octagon corners (the real tool is "
+         "wire-laser DED 17-4PH, machined; FT-1 prints the geometry in 316L or 17-4PH)"),
+    ],
     "uva-scramjet-am-inconel718-cavity-flameholder-insert": [
         ("cavity-plate-60x38x10", "box", dict(x0=-16, x1=44, y0=-19, y1=19, z0=-9.5, z1=1), 1.0,
          "the full-size cavity plate, 9.5 mm deep under the flow surface: the step, the 3 x 18 mm cavity, the 22.5 "
