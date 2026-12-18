@@ -70,6 +70,11 @@ SECTIONS = {
         ("swirler-sector-11mm", "box", dict(x0=40, x1=86, y0=-22, y1=22, z0=8, z1=19), 1.0,
          "an 11 mm slice of the swirler head at full size: the back plate with its fuel gallery and the roots of two hollow vanes with their fuel bores"),
     ],
+    "ge-research-binder-jet-sco2-recuperator": [
+        ("cross-slice-11mm", "box", dict(x0=-5.5, x1=5.5, y0=-23, y1=23, z0=-20, z1=20), 1.0,
+         "an 11 mm slice across the hexagonal core at full size: 173 channels of 1.8 mm with 0.8 mm walls, open at "
+         "both cut faces"),
+    ],
     "ucdavis-cmu-molten-salt-sco2-primary-hx": [
         ("two-plates-50x46", "box", dict(x0=-25, x1=25, y0=-23, y1=23, z0=-0.5, z1=7.4), 1.0,
          "two sCO2 plates and the salt channel between them at full size: 1.2 mm pins in closed 1.8 mm channels "

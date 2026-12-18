@@ -2,7 +2,7 @@
 
 63 reconstructions of the 63 parts in [`catalog.md`](catalog.md) (issue 578). Each render is our own CadQuery model (isometric view and half section, cut faces orange), not a photo of the part. Click a render for the part's `RECONSTRUCTION.md`: sources, method, every dimension with its source and uncertainty, and how to print it on FT-1.
 
-**Fidelity grades:** A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known dimension; D envelope or plausible shape. Counts: A 0, B 6, C 6, D 51.
+**Fidelity grades:** A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known dimension; D envelope or plausible shape. Counts: A 0, B 6, C 7, D 50.
 
 **FT-1:** 2 fit a bed at full size; the rest list the largest scale that fits and a full-size section that does (beds: T3 plate 112 × 51 mm with 11 mm builds, Ø40 plate with 15 mm builds, Ø25 sleeve; 2 mm margin assumed).
 
@@ -454,13 +454,13 @@ Sources: [S1](https://www.osti.gov/biblio/2448103) Additively Manufactured Molte
 
 Sources: [S1](https://drum.lib.umd.edu/items/bf38c64e-2241-46e9-b544-028830f329e3) Design and performance characterization of an additively-manufactured heat exchanger for h · [S3](https://doi.org/10.3390/en16104156) Experimental characterization of an additively manufactured Inconel 718 heat exchanger for · [S4](edison/hydrogen-fuelcells-csp-hx/answer.md) Edison literature search: hydrogen, fuel cells, electrolyzers, CSP and compact heat exchan
 
-### GE Research binder-jet 316L sCO2 recuperator core (trifurcating flow cells, 1-2 mm channels)
+### GE Research binder-jet 316L heat-exchanger core (hexagonal, 39.19 mm across flats, about 140 mm long)
 
 [<img src="ge-research-binder-jet-sco2-recuperator/render.png" width="640" alt="render of ge-research-binder-jet-sco2-recuperator">](ge-research-binder-jet-sco2-recuperator/RECONSTRUCTION.md)
 
-**Grade D** · binder jetting, cured, depowdered and sintered · 316L · 32 × 26 × 15 mm · FT-1: 0.87x on D40 · status: development (material and core qualification, 2023) · [`ge-research-binder-jet-sco2-recuperator/`](ge-research-binder-jet-sco2-recuperator/RECONSTRUCTION.md)
+**Grade C** · binder jetting, cured, depowdered and sintered · 316L · 140 × 45 × 39 mm · FT-1: 0.28x on T3 · status: development (material and core qualification, 2023) · [`ge-research-binder-jet-sco2-recuperator/`](ge-research-binder-jet-sco2-recuperator/RECONSTRUCTION.md)
 
-Sources: [S1](https://doi.org/10.3390/met13030617) Binder jet additive manufacturing process and material characterization for high temperatu · [S2](edison/hydrogen-fuelcells-csp-hx/answer.md) Edison literature search: hydrogen, fuel cells, electrolyzers, CSP and compact heat exchan
+Sources: [S1](https://doi.org/10.3390/met13030617) Binder Jet Additive Manufacturing Process and Material Characterization for High Temperatu · [S2](https://www.osti.gov/biblio/1900036) Novel Binderjet Additive HXs: A Pathway to 5 cents/kWh CSP (Gen3 CSP Summit slides) · [S3](https://www.osti.gov/biblio/1900034) Binderjet Additive Manufacturing for Complex Heat Exchanger Geometries (SolarPACES 2020 ex · [S4](edison/hydrogen-fuelcells-csp-hx/answer.md) Edison literature search: hydrogen, fuel cells, electrolyzers, CSP and compact heat exchan
 
 
 ## Geothermal
