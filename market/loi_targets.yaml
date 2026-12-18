@@ -2913,7 +2913,9 @@ targets:
       RF test; a printed Vitesse antenna flew on Tomorrow.io's Tomorrow-R1 (launched Apr 2023, WMO OSCAR).
     letter_they_provide: RF design review and test, electroformed comparison parts.
     likelihood: 3
-    likelihood_reason: Private-equity-owned (Trive Capital) Vitesse unit; plausible with an introduction.
+    likelihood_reason: >-
+      Unit of Vitesse (Trive Capital-backed since 2022), now under the Lyntris name with Accelint (May 2026);
+      plausible with an introduction.
     value: 4
     value_reason: Makes the part family for space programs.
     confidence: verified
@@ -2927,15 +2929,18 @@ targets:
       https://www.prweb.com/releases/vitesse-announces-multi-million-dollar-expansion-of-its-additive-manufacturing-capability-302444654.html
     - https://space.oscar.wmo.int/satellites/view/tomorrow_r1
     - https://doi.org/10.1109/WAMS59642.2024.10527831
+    - https://vitessesys.com/news/lyntris-unveiled/
     notes: >-
       Acquired by Trive-backed Vitesse Systems, announced 21 Jun 2022; the release names its electroforming and
       additive manufacturing. The 2023 paper says printing is limited to about Ka band and below (losses and roughness
       grow above it), so 118.75 GHz is beyond what it shows. A May 2025 release says a 1,600-component printed
       satellite antenna was built in Longmont. The 2024 paper (IEEE WAMS, Feb 2024, by Custom Microwave authors and
       the same outside consultant; abstract read on Semantic Scholar) offers 3-D manufacturing as a low-cost route for
-      a monopulse feed; its abstract names no band. No 2026 news found. The named speaker co-authored the 2023 paper
-      with two Custom Microwave colleagues and an outside consultant, and spoke on the Tomorrow-R1 antenna in D2P
-      (undated, about Apr 2024); his title may have changed.
+      a monopulse feed; its abstract names no band. On 11 May 2026 Vitesse and Accelint, already under common
+      ownership, took one name, Lyntris, as a defense technology company (release on Vitesse's site); Vitesse's site
+      still lists Longmont antenna work. The named speaker co-authored the 2023 paper with two Custom Microwave
+      colleagues and an outside consultant, and spoke on the Tomorrow-R1 antenna in D2P (undated, about Apr 2024); his
+      title may have changed.
   - part_id: P6-horn
     target: BAE Systems Space & Mission Systems (formerly Ball Aerospace)
     unit_or_program: Weather System Follow-on Microwave (WSF-M) satellite and microwave imager
