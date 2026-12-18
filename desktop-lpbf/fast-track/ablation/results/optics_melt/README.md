@@ -43,6 +43,10 @@ and clips the forward beam by under 0.14 W at 1.5 mm decenter. The keep-out matt
   lowest fusing power at 1.25 m/s 215-220 W at 200 C, 315-320 W at 25 C; widest hatch for Tang <= 1 is 0.08 mm at 25 C against 0.11 mm.
   Window area (no lack of fusion, King < 30) at A 0.14: 460 -> 199 W*m/s (calibrated), 544 -> 265 (raw E-T). Removing the slides (+7.1 %) trims the 25 C Tang to 1.20.
   laserbeamFoam so far (width/depth below the substrate at the x1 plane, beam 125-350 um past): 200 C 150/29 um, 100 C 120/24, 25 C 110/17.5 um (partial), x1-plane Tang sums of 0.70, 1.00, 1.22 with D + 30 um: the same trend as the model.
+  Update 04:30 UTC (main session, job 16502369): the 100 C run finished (0.82 ms) and the 25 C mid-track section has settled (unchanged once the beam is 143 um past it).
+  Mid-track (0.60 mm) width/depth: 200 C 126/38 um, 100 C 121/27.5 um, 25 C 125/22.5 um; Tang sums 0.82, 0.96, 0.97 (simulated).
+  So mid-track the cold plate stays just inside Tang <= 1, and the calibrated Eagar-Tsai 1.32 at 25 C overstates the loss of fusion; the track start (x1) still fuses short (1.23).
+  `build_results.py` now writes these as "Tang sum at ..." rows.
 
 ## Limits and sources
 Core 1 W: the fiber-fuse threshold, `analysis/optics/back-reflection/README.md` section 1 (Thresholds D and the fiber-fuse paragraph); no maker publishes a limit (data gap), so cladding and housing are compared with the baseline only.

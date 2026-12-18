@@ -178,13 +178,21 @@ def main():
         for case, r in last.items():
             T0 = round(float(r["T0_K"]) - 273.15)
             tag = "T25" if case.endswith("T25") else "T100" if case.endswith("T100") else "200C ref (503)"
+            done = float(r["t_ms"]) >= 0.82 - 1e-6
             for pl, nm in (("xsec1", "x1 section (0.35 mm)"), ("xsec", "mid section (0.60 mm)")):
                 if r.get(f"width_{pl}_um") in (None, "") or float(r[f"beam_past_{pl}_um"]) < 110.0:
                     continue          # the pool's widest part has not gone past yet
+                # Tang sum as 503 forms it: hatch 0.10 mm over the width, 30 um layer over (depth below the substrate + layer)
+                tang = lambda rr: (100.0 / float(rr[f"width_{pl}_um"])) ** 2 + (30.0 / (float(rr[f"depth_{pl}_um"]) + 30.0)) ** 2
+                add("H1", f"laserbeamFoam T0={T0}C" + ("" if done else " (partial run)"),
+                    f"ref track 255 W, 1.25 m/s, 110 um, 5 um cells: Tang sum at {nm}", tang(r), "", tang(last[refs]),
+                    "simulated", "ORC abl558-melt (503's case, only T0 changed); sims/optics_melt/lbf_xsec_series.py",
+                    job.get(tag[:4], "503: 16496944-63"), "(0.10 mm / width)^2 + (30 um / (depth + 30 um))^2; <= 1 fuses; "
+                    f"run at t = {float(r['t_ms']):.3f} ms of 0.82; baseline = 503's 200 C track at the same section")
                 for f_, u in (("width", "um"), ("depth", "um")):
                     v = float(r[f"{f_}_{pl}_um"])
                     b = lasts = last[refs].get(f"{f_}_{pl}_um")
-                    add("H1", f"laserbeamFoam T0={T0}C" + ("" if tag.startswith("200") else " (partial run)"),
+                    add("H1", f"laserbeamFoam T0={T0}C" + ("" if done else " (partial run)"),
                         f"ref track 255 W, 1.25 m/s, 110 um, 5 um cells: fusion-zone {f_} at {nm}", v, u, float(b) if b else None,
                         "simulated", "ORC abl558-melt (503's case, only T0 changed); sims/optics_melt/lbf_xsec_series.py",
                         job.get(tag[:4], "503: 16496944-63"), f"run at t = {float(r['t_ms']):.3f} ms of 0.82; beam {float(r['beam_past_'+pl+'_um']):.0f} um past the plane; "

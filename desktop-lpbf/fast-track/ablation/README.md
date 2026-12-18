@@ -54,7 +54,7 @@ the room O₂ monitor, the Class D extinguisher, relief, HEPA, PPE and lockout) 
    | Silicone cord blade | A steel blade gives 20 % holes against 9 %, and 41 % coverage against 50 %. On issue 501's calibrated powder its first layer covers 4 % against 34 % | simulated |
    | Cover slides | −4.4 points of availability, and 0.6 W more into the fiber core | model |
    | Ø100 window | The T3 scan cone needs 72–95 mm, so a Ø50.8 window clips it | model |
-   | Bed heater ($1,314, the largest single saving on offer) | Lack of fusion at the FT-1 point (Tang 0.81 → 1.32). Holding a cold plate steady stretches a T3 build from 9.6 to 16.3 h | model |
+   | Bed heater ($1,314, the largest single saving on offer) | Holding a cold plate steady stretches a T3 build from 9.6 to 16.3 h (model). The fusion margin shrinks: laserbeamFoam puts Tang at 0.97 against 0.82 mid-track, and at 1.23 against 0.70 where each track starts (simulated) | model, simulated |
    | Front two knee braces | The first head-to-bed mode drops from 33 to 24 Hz, and the spot error goes from 47 to 79 µm | model |
 
    Six more pass the metrics but are kept on judgment. Each removes a function no metric covers, or doesn't pay:
@@ -297,7 +297,7 @@ quarter-turn latch), which is both the Class 1 enclosure and the argon box (X2),
 | Gas | OpenFOAM v2506 `rhoReactingBuoyantFoam` purge of the Ø40 box: full 2³ factorial of door vent × diffuser × flow, a medium-mesh and Courant checks, the baseline within 1 % and 3 % of issue 503's LES (to 1000 and 100 ppm), results.md's wall vent reproduced (3.1 min to 1000 ppm), and the T3 box. A 0-D leak and mixing model for the check valve | 16498292, 16498293, 16498461, 16498575, 16498580, 16499511, 16500912 | simulated; the leak model is model |
 | Structure | CalculiX 2.24 modal on the repo's fixture model (13 cases plus a mesh check), base-excitation modal superposition to head-to-bed spot error on VC-A and ISO office floors; the bed thermal for H2; issue 503's CalculiX for H1 | 16499270, 16499473, 16498582, 16498773–16498777 | modes simulated, spot error model |
 | Recoat and control | Issue 502's DEM for the blade, two-sided recoat and doser; a DEM hopper slice for the vibrator; 502's spreading DEM rerun on issue 501's `posterior_v1` medians (cord, steel, two-sided; 0.5 mm × 6 layers, partial) and the T3 hopper with and without vibration; the `ftctl` simulator for build hours, argon and fault injection; static reads of the supervisor and the I/O list | 16498442, 16498053, 16499771, 16499772 | simulated (DEM), model (`ftctl`) |
-| Optics and melt pool | Back-reflection trace, 2⁵ (tilt × slide × wedge × ring × keep-out) on four surfaces; window-cone geometry; Eagar–Tsai maps calibrated to issue 503's laserbeamFoam; laserbeamFoam at 25 and 100 °C plates | 16498052, 16498783, 16498859, 16498862, 16497984, 16497985 | model; laserbeamFoam simulated |
+| Optics and melt pool | Back-reflection trace, 2⁵ (tilt × slide × wedge × ring × keep-out) on four surfaces; window-cone geometry; Eagar–Tsai maps calibrated to issue 503's laserbeamFoam; laserbeamFoam at 25 and 100 °C plates | 16498052, 16498783, 16498859, 16498862, 16497984, 16497985, 16502369 | model; laserbeamFoam simulated |
 | Reliability | The repo's availability Monte Carlo (`desktop-lpbf/reliability/`), 28 variants × 5 seeds × 200,000 years on common random numbers; v2 reran G3 and M5 once the gas and control streams had numbers | 16498051, 16499867 | model |
 | Cost and part count | [`model/cost_parts.py`](model/cost_parts.py) on `bom-full.csv` and `budget-35k/out/plan-rows.csv`; part counts follow `bom_full.py` | runner | estimate |
 | System model and screening | [`model/system_model.py`](model/system_model.py): each ablation is a switch with its effect on each metric from one stream row ([`model/picks.json`](model/picks.json)), widened by its label's uncertainty (simulated ±15 %, model ±35 %, estimate ±60 %). The gas factorial is read whole, so its interactions are exact. Morris (r = 64, 4 levels) and Saltelli–Sobol (N = 2¹³) over 26 switches and their uncertainties, 8 seeds; the lean search | 16500135, 16501439 | model |
@@ -390,11 +390,20 @@ Run logs (`*.log`) are ignored by this repo's `.gitignore`; they are in the ORC 
   were revised from the streams' results in v2.
 - **Spot error** is a modal-superposition model on generic floor spectra, since the repo has no floor survey. Damping
   of 1 % or 4 % scales every number by about 1.5× or 0.65×; the ranking holds.
-- **The melt-pool verdict on the heater** rests on Eagar–Tsai calibrated to laserbeamFoam at 200 °C. The laserbeamFoam
-  runs at 25 and 100 °C check it directly, and so far they agree (simulated, partial): at the section 0.35 mm along
-  the track, the pool is 150 × 29 µm at 200 °C, 120 × 24 µm at 100 °C and 110 × 17.5 µm at 25 °C (width × depth below
-  the plate), which gives Tang sums of 0.70, 1.00 and 1.22. That section sits in the track's start transient, and both
-  runs are still going (the 25 °C one ends about 06:00–07:00 UTC; see the jobs below).
+- **The melt pool without the heater: Eagar–Tsai overstates the loss of fusion.** Calibrated to laserbeamFoam at
+  200 °C and carried to a 25 °C plate, it gives a Tang sum of 1.32 (model); that is the number the system model uses.
+  laserbeamFoam on 503's reference track at 25 and 100 °C plates checks it directly (simulated; the 100 °C run is
+  complete, and the 25 °C one is settled at both sections but still running, job 16497984):
+
+  | Plate | Track start (0.35 mm): width × depth, Tang | Mid-track (0.60 mm): width × depth, Tang |
+  |---|---|---|
+  | 200 °C (503) | 150 × 29 µm, 0.70 | 126 × 38 µm, 0.82 |
+  | 100 °C | 120 × 24 µm, 1.00 | 121 × 27.5 µm, 0.96 |
+  | 25 °C | 110 × 17.5 µm, 1.23 | 125 × 22.5 µm, 0.97 |
+
+  Depth is below the plate's top, and Tang = (0.10 mm hatch / width)² + (30 µm / (depth + 30 µm))², as 503 forms it.
+  Mid-track, a cold plate shrinks the margin but stays just inside Tang ≤ 1. Where each track starts, it fuses short.
+  The heater's verdict doesn't change, because build time alone breaks its limit.
 - **The purge CFD** is laminar and isothermal, with Sc = 1, no leaks and no powder; the vent and port sizes are the
   repo's assumptions. The T3 box uses an older CAD (23.1 L), because the T3 geometry script fails on today's CAD.
 - **The DEM on issue 501's powder** is partial: 0.5 mm × 6 layers and one seed instead of 502's 1 mm × 10 layers, cut
