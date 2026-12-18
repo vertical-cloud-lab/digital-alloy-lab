@@ -23,9 +23,9 @@ The best-scoring regional targets, covering all six parts. Scores are likelihood
 |---|---|---|---|
 | 1 | Ogden Air Logistics Complex, Hill AFB (the 574th AMXS, which is the F-22 depot, and RAPID, its reverse-engineering and AM lab) | P5 (20), P4 (16) | installed the anchor bracket in Dec 2018; BYU's 2022 Educational Partnership Agreement with the Air Force covers work with Hill personnel |
 | 2 | Space Dynamics Laboratory, North Logan | P2 (20) | co-designed the anchor tank with Velo3D and qualification-tested it (2024) |
-| 3 | Weather Stream (Orbital Micro Systems), Boulder | P6 (20) | builds small-satellite sounders with 118 and 183 GHz channels, the horn's band; NOAA award in Aug 2026 |
+| 3 | Weather Stream (Orbital Micro Systems), Boulder | P6 (20) | flew a printed 118 GHz feedhorn on its first satellite (2019) and builds 118 and 183 GHz sounders in-house; NOAA award in Aug 2026 |
 | 4 | Optisys, Salt Lake City | P6 (16) | prints aluminum antennas and waveguides; pitch the lab as an alloy and process partner, not a rival |
-| 5 | University of Colorado Boulder, PolarCube team | P6 (16) | designed the anchor horn and co-authored its 2017 measurement with NIST |
+| 5 | University of Colorado Boulder, PolarCube team | P6 (16) | designed the anchor horn (2015) and co-authored its 2017 measurement with NIST; ask with Weather Stream, which its professor helped found |
 | 6 | Ursa Major, Berthoud | P1 (16) | prints and hot-fires its own engines; ask for requirements and test data, since it keeps injector designs in-house |
 | 7 | AFLCMC F-22 Division (program director and product support manager at Hill since 2020) | P5 (15) | would sign an AFWERX Phase II Government Engagement Memorandum for the bracket |
 | 8 | Agile Space Industries, Durango | P1 (12), P2 (12) | printed a hydrazine preburner (2023) and makes piston tanks; its hot-fire stands are hypergolic, so ask for coupon tests, not a hot-fire |
@@ -39,7 +39,7 @@ Dec 2026.
 ## Top targets per part
 
 <!-- BEGIN:top -->
-58 targets (41 companies); 36 in Utah or the Intermountain West; 15 with a named public speaker; volumes from thread 1's `part_volumes.csv` at commit d9b69bc6 (estimates). Score in brackets is likelihood x value; the CSV has every row, with roles and reasons.
+58 targets (41 companies); 36 in Utah or the Intermountain West; 16 with a named public speaker; volumes from thread 1's `part_volumes.csv` at commit d9b69bc6 (estimates). Score in brackets is likelihood x value; the CSV has every row, with roles and reasons.
 
 | Part | 1 | 2 | 3 | 4 | 5 |
 |---|---|---|---|---|---|
@@ -77,8 +77,11 @@ Companies only (the `sector` column), best three per part, with where they are:
   leads the L-PBF Ti-6Al-4V allowables work.
 - **P5:** the customer is in Utah: the F-22 depot, the program office's leads and RAPID are at Hill, and KIHOMAC
   (Layton) reverse-engineers parts for aging aircraft.
-- **P6:** the horn's band is Weather Stream's, and the horn's designers (CU Boulder) and testers (NIST) are nearby.
-  Custom Microwave's published printed feeds stop at about Ka band.
+- **P6:** a printed feedhorn has already flown in this band: Weather Stream's first satellite carried CU's MiniRad,
+  PolarCube's radiometer, with what the company called the first printed feedhorn for millimeter-wave radiometry in
+  space (2019). The horn's designers (CU Boulder) and testers (NIST) are nearby too. PolarCube itself launched in
+  Jan 2021 and drew three military letters of support in 2015. Custom Microwave's printed feeds stop at about Ka
+  band.
 - **AFWERX:** Phase I needs no memo; Phase II needs a Government Engagement Memorandum with one CAC signature from the
   Air Force customer (see `loi_template.md`).
 - **Beyond aerospace:** DAL #569 and its threads catalog printed parts for the Navy, land defense, fission, fusion,

@@ -74,7 +74,9 @@ Sincerely,
   ([Q&A](https://afwerx.com/wp-content/uploads/26-0423-SBIR_STTR-Reauthorization-Webinar-QA-_Final-1.pdf)).
   For P5 the natural signer is the F-22 program office at Hill or the Ogden ALC: this template's text becomes
   the memo's content, and company letters count only as support.
-- **Government signers** can state a need and an intent to evaluate, but not a purchase or an endorsement.
+- **Government signers** can state a need and an intent to evaluate, but not a purchase or an endorsement:
+  federal employees may not use their position or title to endorse any product, service or enterprise
+  ([5 CFR 2635.702(c)](https://www.ecfr.gov/current/title-5/chapter-XVI/subchapter-B/part-2635/subpart-G/section-2635.702)).
   Leave the volume as the program's need, not an order.
 - **Keep it true.** No volume, test or money the signer hasn't agreed to. Leave a bracket empty before
   guessing.

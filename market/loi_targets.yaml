@@ -2226,39 +2226,61 @@ targets:
   - part_id: P6-horn
     target: Orbital Micro Systems (doing business as Weather Stream)
     short_name: Weather Stream (Orbital Micro Systems)
-    unit_or_program: GEMS small-satellite microwave sounders (118 and 183 GHz bands); NOAA TMATE award
+    unit_or_program: >-
+      GEMS small-satellite microwave sounders (GEMS2: 24 channels from 108 to 183 GHz, 14 of them around 118.75 GHz;
+      GEMS2-Amethyst launched Mar 2026, GEMS2-Beryl listed for 2027); NOAA TMATE award
     location: Boulder, Colorado
     region: intermountain-west
     target_type: spacecraft-instrument
     relation_to_part: >-
-      makes: builds CubeSat microwave radiometers with channels in the 118 and 183 GHz bands (GEMS2: 24 channels),
-      developed its first GEMS sounder with CU Boulder's Center for Environmental Technology, and won a NOAA award in
-      Aug 2026 to develop, launch and operate a sounder.
-    role_to_approach: Chief scientist or payload and antenna lead
+      makes and has flown the part's family: its first satellite, IOD-1 GEMS (deployed from the ISS on 3 Jul 2019),
+      carried CU Boulder's MiniRad, PolarCube's eight-channel 118.75 GHz radiometer, with what the company called the
+      first 3D-printed feedhorn for millimeter-wave radiometry in space. GEMS2-Amethyst's radiometer was designed and
+      built in-house in Boulder (first light Jun 2026). Won a NOAA award in Aug 2026 to develop, launch and operate a
+      sounder.
+    role_to_approach: CEO, or the payload and antenna lead
+    public_speaker: >-
+      Michael Hurowitz, CEO (Jun 2026); as chief technology officer in Aug 2019 he described IOD-1 GEMS's printed
+      feedhorn
+    public_speaker_source: https://satnews.com/2019/08/20/earth-observation-breakthroughs-achieved-by-orbital-micro-systems/
     gain: >-
       Faster, cheaper 118 and 183 GHz feed horns and waveguide parts for a growing constellation, with data on printed
       corrugation fidelity and surface finish.
     letter_part: 118.75 GHz corrugated feed horn (PolarCube heritage), AlSi10Mg
     letter_volume_hint: >-
       NOAA TMATE: $7.5M to Weather Stream for 24 months from Aug 25, 2026: https://www.nesdis.noaa.gov/news/noaa-teams-three-companies-advance-satellite-technology-tracking-severe-weather
+      ; one GEMS2 satellite in orbit since Mar 2026 and a second listed for 2027: https://space.oscar.wmo.int/instruments/view/gems2
     letter_qualification_route: >-
       Gain and pattern test against the 2017 NIST reference, then the payload's thermal-vacuum and vibration campaign
       before flight.
     letter_they_provide: Horn requirements and drawings, RF test, flight data, possible cost share.
     likelihood: 4
-    likelihood_reason: Regional small company with CU ties and new NOAA funding.
+    likelihood_reason: >-
+      Regional small company co-founded by the horn paper's CU co-author, which has flown a printed feedhorn and has
+      new NOAA funding; no BYU or Utah link found.
     value: 5
-    value_reason: Buys or makes horns in the anchor's band for flight.
+    value_reason: >-
+      Flew a printed feedhorn in the anchor's band (2019) and builds its flight radiometers in-house, so it makes or
+      buys horns like the anchor.
     confidence: verified
     sources:
     - >-
       https://www.nesdis.noaa.gov/news/noaa-teams-three-companies-advance-satellite-technology-tracking-severe-weather
-    - https://www.colorado.edu/today/2019/05/03/constellation-weather-satellites-cover-globe
+    - https://satnews.com/2019/08/20/earth-observation-breakthroughs-achieved-by-orbital-micro-systems/
+    - https://eoportal.org/satellite-missions/iod-1-gems
+    - https://meetingorganizer.copernicus.org/EGU2020/EGU2020-20026.html
+    - >-
+      https://www.bastillepost.com/global/article/5973292-weather-streams-gems2-amethyst-satellite-achieves-first-light-delivering-global-atmospheric-data-from-orbit
     - https://space.oscar.wmo.int/instruments/view/gems2
+    - https://www.colorado.edu/today/2019/05/03/constellation-weather-satellites-cover-globe
+    - https://www.weatherstream.com/about-us
     notes: >-
-      Still operating: NOAA lists it as Orbital Micro Systems DBA Weather Stream (Aug 2026). Co-founded by the CU
-      professor who co-authored the PolarCube horn paper, who was its chief scientist in 2019 (CU Today); no source
-      shows a company spokesperson on horns, so role only.
+      Still operating: NOAA lists it as Orbital Micro Systems DBA Weather Stream (Aug 2026), and its CEO announced
+      GEMS2-Amethyst's first light on 29 Jun 2026 (Business Wire release, reprinted). The 2019 feedhorn claim is the
+      CTO's, in reported speech (Satnews; eoPortal cites the same release). The CU professor who co-authored the horn
+      paper helped found the company in 2013 and was its chief scientist in 2019 (CU Today); its site lists both men
+      on the founding team. Open: whether IOD-1 GEMS's printed feedhorn is the anchor horn's design and who printed
+      it (no source says).
   - part_id: P6-horn
     target: University of Colorado Boulder
     unit_or_program: >-
@@ -2268,11 +2290,13 @@ targets:
     region: intermountain-west
     target_type: university
     relation_to_part: >-
-      designs: designed the PolarCube 118 GHz radiometer and its printed AlSi10Mg horn, and co-authored the 2017 NIST
-      range measurement of that horn.
+      designs: its PolarCube team (the Colorado Space Grant Consortium, with the Center for Environmental Technology)
+      designed the MiniRad 118.75 GHz radiometer and its printed aluminum feedhorn (2015), supplied the horn for
+      NIST's 2017 range measurement and co-authored it. PolarCube launched on LauncherOne on 17 Jan 2021 (ELaNa-20).
     role_to_approach: PolarCube radiometer faculty lead (Center for Environmental Technology)
     public_speaker: >-
-      Albin Gasiewski, professor of electrical, computer and energy engineering, CU Boulder (2017)
+      Albin Gasiewski, professor of electrical and computer engineering and director of the NOAA-CU Center for
+      Environmental Technology
     public_speaker_source: https://experts.colorado.edu/display/pubid_154986
     gain: >-
       A domestic research-scale route to reprint and iterate its horn designs and to test alloy and surface effects
@@ -2290,14 +2314,20 @@ targets:
     sources:
     - >-
       https://www.nist.gov/publications/assessment-3d-printed-aluminum-corrugated-feed-horn-1187503-ghz
+    - https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=923871
     - https://experts.colorado.edu/display/pubid_154986
+    - https://www.colorado.edu/faculty/gasiewski/home
     - https://www.colorado.edu/today/2019/05/03/constellation-weather-satellites-cover-globe
     - https://scholar.colorado.edu/downloads/kk91fk84m
     - >-
       https://www.colorado.edu/center/spacegrant/sites/default/files/attached-files/11_PolarCube_A_Student_Led_CubeSat_Mission.pdf
+    - https://space.skyrocket.de/doc_sdat/polarcube.htm
     notes: >-
-      Named as a co-author of the horn paper (2017); still listed as a professor in 2026. He also co-founded Weather
-      Stream (Orbital Micro Systems), so the two letters could be asked together.
+      Co-author of the 2015 PolarCube paper and the 2017 horn paper, whose author note gives the titles above, as his
+      CU faculty page (undated, read 18 Dec 2026) still does. He helped found Weather Stream (Orbital Micro Systems), so
+      the two letters could be asked together. PolarCube drew letters of support from AFRL, the Air Force Weather
+      Agency and the National Ice Center in 2015, a precedent for a mission-level letter. No source found on whether
+      PolarCube operated in orbit. Open: whether CU still holds the horn's drawings and would release them.
     originator: true
   - part_id: P6-horn
     target: National Institute of Standards and Technology (NIST), Boulder
@@ -2307,7 +2337,8 @@ targets:
     region: intermountain-west
     target_type: gov-lab
     relation_to_part: >-
-      tests: measured the printed horn's gain (20.32 dB +-0.5 dB) and far-field patterns at 118.7503 GHz in 2017.
+      tests: measured the printed horn's gain (20.32 dB +-0.5 dB, against 22.18 dB simulated) and far-field patterns
+      at 118.7503 GHz on its CROMMA range, published in 2017.
     role_to_approach: Antenna metrology project leader (role only)
     gain: >-
       New printed test articles to extend its published assessment of printed mm-wave horns (alloy, surface finish,
@@ -2317,14 +2348,22 @@ targets:
     letter_they_provide: Range measurement under a collaboration or CRADA, and the 2017 reference data.
     likelihood: 3
     likelihood_reason: >-
-      Regional federal lab with history on this part; may prefer a collaboration statement to an endorsement (unverified).
+      Regional federal lab with history on this part, but its staff may not endorse a product, service or enterprise
+      (5 CFR 2635.702(c)), so the letter can state only an intent to collaborate.
     value: 4
-    value_reason: Owns the test capability that qualified the anchor part.
+    value_reason: Owns the test capability that measured the anchor part.
     confidence: verified
     sources:
     - >-
       https://www.nist.gov/publications/assessment-3d-printed-aluminum-corrugated-feed-horn-1187503-ghz
-    notes: Role only (federal lab).
+    - https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=923871
+    - https://www.ecfr.gov/current/title-5/chapter-XVI/subchapter-B/part-2635/subpart-G/section-2635.702
+    - >-
+      https://www.colorado.edu/center/spacegrant/sites/default/files/attached-files/11_PolarCube_A_Student_Led_CubeSat_Mission.pdf
+    notes: >-
+      Role only (federal lab). The 2015 PolarCube paper planned to calibrate MiniRad at NIST and keep a replica there;
+      no source shows that it happened. Open: whether NIST would measure a new print, and under what agreement (a
+      CRADA is the lab's proposal).
     originator: true
   - part_id: P6-horn
     target: Custom Microwave Inc. (a Vitesse Systems company)
