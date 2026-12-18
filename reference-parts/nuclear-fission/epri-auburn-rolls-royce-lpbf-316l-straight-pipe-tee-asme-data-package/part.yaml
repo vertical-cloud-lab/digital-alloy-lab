@@ -1,0 +1,171 @@
+slug: epri-auburn-rolls-royce-lpbf-316l-straight-pipe-tee-asme-data-package
+part: Straight pipe tee (NPS 4), LPBF 316L ASME Section III data-package component
+catalog_id: epri-auburn-rolls-royce-lpbf-316l-straight-pipe-tee-asme-data-package
+generated_utc: '2026-12-18T00:20:20Z'
+fidelity:
+  grade: C
+  reason: The run length (8-1/4 in) and center-to-branch-end (4-1/8 in) are stated (S1 p.15, S2 p.22) and match
+    an ASME B16.9 NPS 4 straight tee; the pipe size is inferred from that match and from S5's "4in Diameter". The
+    wall and the crotch blend are scaled from S1 p.15's CAD view against the OD, so the grade is C.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: LPBF
+material: 316L
+sources:
+  S1:
+    title: 'Qualification of Laser Powder Bed Fusion-AM for Nuclear Pressure Retaining Applications (Advanced Manufacturing
+      for Nuclear: Applications, Techniques, Needs, and Challenges; AMM Annual Program Review)'
+    org: EPRI (US DOE award DE-NE0008521), slides hosted by US DOE Office of Nuclear Energy
+    date: '2019'
+    url: https://www.energy.gov/sites/prod/files/2019/02/f59/ne-amm-gandy-icme-in-situ-monitoring.pdf
+    license: copyrighted, cited only
+    used_for: PDF p.8 Rolls-Royce 2 in 316L tee sections (~67 h build); p.14 data-package scope (EOS, Renishaw,
+      SLM machines; 5 parameter sets; 5 powder heats; components >8 in dia, ~0.5 in thick; argon and nitrogen);
+      p.15 CAD views and stated dims of the three components; p.16 Westinghouse ring flange build and specimen layout;
+      p.17 ORNL gate valve body build (6.6 days, 23.6 lb)
+  S2:
+    title: ASME Data Package and Code Case Development, 316L Laser Powder Bed Fusion (DOE AMM Technical Review Meeting
+      FY-20, December 2-3, 2020)
+    org: EPRI (US DOE award DE-NE0008521), slides hosted by US DOE Office of Nuclear Energy
+    date: '2020-12-02'
+    url: https://www.energy.gov/sites/default/files/2021/03/f83/ne-amm-marc-albert-030221.pdf
+    license: copyrighted, cited only
+    used_for: PDF p.21 machines (EOS M280, EOS M290, Renishaw 250), 4 vendors, HIP+SA and SA-only conditions; p.22
+      photos with dims in inches and mm; p.23 data package contents; p.24 draft code case contents, record 20-254;
+      p.30 heat treatments per build; p.38 fatigue data from the Rolls-Royce build; p.45-46 summary, code case submitted
+      August 2020, EPRI report 3002018273
+  S3:
+    title: NRC Perspective on AMT in US Nuclear Industry (LWRS meeting slides, 17_AMT-NRC)
+    org: US NRC, hosted by INL Light Water Reactor Sustainability program
+    date: 2025-04
+    url: https://lwrs.inl.gov/content/uploads/11/2025/04/17_AMT-NRC.pdf
+    license: US-gov public domain
+    used_for: 'p.6: only ''a couple of components'' introduced into US plants via 10 CFR 50.59; p.9: ASME special
+      committee 316L LPBF data package and code case template, ASME PTB-13, Section III working group preparing
+      LPBF and arc-DED code cases'
+  S4:
+    title: Qualification of Laser Powder Bed Fusion-AM for Nuclear Pressure Retaining Applications (DOE-EPRI technical
+      report)
+    org: EPRI
+    date: '2020'
+    url: https://www.epri.com/research/products/000000003002018273
+    license: copyrighted, cited only
+    used_for: full data package report cited by S2 p.46 (not read here; may hold component drawings)
+  S5:
+    title: ASME AM codification slides (NRC Advanced Manufacturing Technologies workshop)
+    org: ASME / US NRC public workshop
+    date: '2023-10-26'
+    url: https://www.nrc.gov/docs/ML2332/ML23324A268.pdf
+    license: US-gov public domain
+    used_for: p.2 photo captioned 'Tee Built using PBF, 4in Diameter x 8in Tall, about 50 lbs (Rolls-Royce)'
+dimensions:
+  run_length:
+    value: 209.6
+    unit: mm
+    source: S2 p.22 (8-1/4 in tall, 210 mm, stated); S1 p.15 (8-1/4 in W, stated)
+    uncertainty: +-2
+    note: run length, end to end
+  center_to_branch_end:
+    value: 104.8
+    unit: mm
+    source: 'S2 p.22 (4-1/8 in wide, 105 mm) and S1 p.15 (4-1/8 in T), stated; read as center-to-end of the branch
+      from S1 p.15''s CAD view (est. reading), which is ASME B16.9''s C = M for an NPS 4 straight tee (est.: B16.9
+      table not opened)'
+    uncertainty: +-2
+    note: run axis to branch end
+  pipe_od:
+    value: 114.3
+    unit: mm
+    source: 'est.: NPS 4 (4.500 in OD). The stated 8-1/4 x 4-1/8 in are the run length and center-to-end of a B16.9
+      NPS 4 straight tee; S5 p.2 calls the printed tee ''4in Diameter''; the S1 p.15 CAD view and the S2 p.22 drawing
+      show a run about half as wide as it is long (an NPS 2 run would be under a third)'
+    uncertainty: +-6
+    note: run and branch OD (equal tee)
+  wall_thickness:
+    value: 11.0
+    unit: mm
+    source: 'S1 p.15 CAD view: the run end face measures ID/OD 0.805 vertically and 0.808 horizontally, so the wall
+      is 0.096-0.097 of the OD; the S2 p.22 photo of the branch end gives about 0.093. NPS 4 Schedule 120 is 11.13
+      mm (est.)'
+    uncertainty: +-1.5
+    note: wall thickness (run and branch)
+  crotch_radius:
+    value: 15.0
+    unit: mm
+    source: 'est.: S1 p.15 CAD view blends the branch flanks into the run over about a third of the OD (about 30
+      mm, read from a perspective view); modeled at 15 mm, the largest fillet the CAD kernel takes on an equal-tee
+      saddle'
+    uncertainty: +-15
+    note: outer crotch blend radius
+  rolls_royce_pbf_tee_envelope:
+    value: 101.6
+    unit: mm
+    source: S5 p.2 caption (stated 4 in diameter x 8 in tall = 101.6 x 203.2 mm)
+    uncertainty: +-5 (nominal; NPS 4 is 114.3 mm OD)
+    note: 'PBF tee on the 2023 ASME slide (S5), ''4in Diameter x 8in Tall'': the same NPS 4 x 8-1/4 in tee by its
+      nominal size; not used for the geometry'
+  rolls_royce_pbf_tee_mass:
+    value: 22.7
+    unit: kg
+    source: S5 p.2 caption (stated about 50 lb; about three times this model, so it probably includes the build
+      plate)
+    uncertainty: +-3
+    note: PBF tee on the 2023 ASME slide (S5), probably with its build plate; not used
+plausible_features:
+- NPS 4 (114.3 mm OD) run and branch, an equal tee
+- plain cut ends; no inner crotch radius or extra crotch wall, which B16.9 tees usually have
+pins_down:
+- run 209.6 mm (8-1/4 in) end to end and 104.8 mm (4-1/8 in) from the run axis to the branch end (S1 p.15, S2 p.22)
+- an equal tee with a blended crotch (S1 p.15 CAD view, S2 p.22 drawing and photo)
+- wall about 0.096 of the OD (S1 p.15 end face), 11 mm on NPS 4
+- one-piece tee printed by LPBF in 316L, HIP+SA (S2 p.30)
+still_guessed:
+- the pipe size (NPS 4 inferred, not stated)
+- the crotch radius and any crotch reinforcement
+- whether the build on the 2023 ASME slide (S5) is the same tee
+model:
+  bbox_mm:
+  - 161.879
+  - 114.3
+  - 209.6
+  volume_mm3: 893570.5
+  valid_solid: true
+  mass_g_in_original_material: 7103.9
+  mass_g_in_AlSi10Mg: 2385.8
+  stl_triangles: 2072
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.0962
+      up_axis: y
+      turn_deg: 0.0
+      footprint_mm:
+      - 161.88
+      - 209.6
+      height_mm: 114.3
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.1312
+      up_axis: y
+      footprint_dia_mm: 238.71
+      height_mm: 114.3
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.0871
+      up_axis: y
+      footprint_dia_mm: 238.71
+      height_mm: 114.3
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.1312
+  fine_features:
+  - none flagged
+  verdict: does not fit full size; best is 0.131x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: epri-auburn-rolls-royce-lpbf-316l-straight-pipe-tee-asme-data-package.step
+  stl: epri-auburn-rolls-royce-lpbf-316l-straight-pipe-tee-asme-data-package.stl
+  render: render.png
+section_suggestion: an 11 mm slab through the run and branch axes, trimmed to 108 x 47 mm around the crotch, on
+  the T3 plate

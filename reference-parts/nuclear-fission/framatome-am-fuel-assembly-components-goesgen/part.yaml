@@ -1,0 +1,190 @@
+slug: framatome-am-fuel-assembly-components-goesgen
+part: 'Experimental 3D-printed PWR fuel assembly components at Goesgen: representative SLM material test segment
+  (Framatome; parts not named)'
+catalog_id: framatome-am-fuel-assembly-components-goesgen
+generated_utc: '2026-12-18T00:33:43Z'
+fidelity:
+  grade: D
+  reason: 'No public source names or shows the parts installed at Goesgen. This is a representative part, not a
+    reconstruction: Framatome''s 2020 NRC deck (S5) describes SLM 316L and Alloy 718 samples in Material Test Rods,
+    inserted in 2019 in the active region of an unnamed commercial plant and pulled after 1, 3 and 5 cycles, which
+    matches the dates, cycle count and alloys of the Goesgen program (S1); the segment shape and every size are
+    drawn as plausible.'
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: SLM (selective laser melting, S5); the components are stainless steel and nickel-based alloy (S1), i.e.
+  316L and Alloy 718 (S5)
+material: 316L
+sources:
+  S1:
+    title: 3D-printed fuel parts complete initial irradiation cycle
+    org: World Nuclear News
+    date: '2020-11-05'
+    url: https://world-nuclear-news.org/articles/3d-printed-fuel-parts-complete-initial-irradiation
+    license: copyrighted, cited only
+    used_for: installation 2019, five-cycle program, materials, Erlangen lab
+  S2:
+    title: Framatome press release on the Gosgen first irradiation cycle
+    org: Framatome
+    date: '2020-11-04'
+    url: https://www.framatome.com/medias/?p=2792
+    license: copyrighted, cited only
+    used_for: 'NOT OPENED: refused the runner, and on 2026-12-18 the lab''s network too (403, ''Maintenance en cours'')'
+  S3:
+    title: 3D-printed fuel parts complete initial irradiation cycle
+    org: World Nuclear News
+    date: '2020-11-05'
+    url: https://www.world-nuclear-news.org/articles/3d-printed-fuel-parts-complete-initial-irradiation
+    license: copyrighted, cited only
+    used_for: 'same article as S1 under the www host, read through the lab''s network on 2026-12-18: installed in
+      2019 for a five-cycle program in a qualification project; stainless steel and nickel-based alloy components;
+      Erlangen prototyping lab since 2015; EU and US DOE program support'
+  S4:
+    title: A successful irradiation for Framatome's 3D-printed nuclear fuel elements
+    org: European Nuclear Society
+    date: '2020'
+    url: https://www.euronuclear.org/news/framatome-3d-nuclear-fuel-elements/
+    license: copyrighted, cited only
+    used_for: experimental stainless and nickel-based components, 2019, five cycles
+  S5:
+    title: 'Framatome Additive Manufacturing Overview: Applications, Challenges and Progress (US NRC Advanced Manufacturing
+      Technologies Workshop), ADAMS ML20342A033'
+    org: Framatome / US NRC
+    date: '2020-12-07'
+    url: https://www.nrc.gov/docs/ML2034/ML20342A033.pdf
+    license: copyrighted, cited only
+    used_for: 'material program from 2016 on 316L and Alloy 718: selective laser melting samples in Material Test
+      Rods (MTRs) in the active region of a commercial plant, three segment types (Standard, Cylinder, Universal),
+      multiple segments in multiple rods; inserted 2019, sample sets removed after 1, 3 and 5 cycles (2020, 2022,
+      2024) for hot-cell examination; the plant is not named'
+  S6:
+    title: 'BEAVRS: Benchmark for Evaluation and Validation of Reactor Simulations, specification rev. 2.0.2 (Westinghouse
+      4-loop PWR, 17x17 assemblies)'
+    org: MIT Computational Reactor Physics Group
+    date: '2018'
+    url: https://github.com/mit-crpg/BEAVRS
+    license: MIT license (benchmark repository)
+    used_for: 'typical PWR fuel rod: cladding inner radius 0.40005 cm, outer radius 0.45720 cm'
+dimensions:
+  clad_id:
+    value: 8.001
+    unit: mm
+    source: S6 (cladding inner radius 0.40005 cm, stated for a 17x17 rod); Goesgen's own rod size is not in the
+      opened sources
+    uncertainty: +-0.01
+    note: inner diameter of a typical PWR fuel-rod cladding (the segment must slide in)
+  clad_od:
+    value: 9.144
+    unit: mm
+    source: S6 (cladding outer radius 0.45720 cm, stated)
+    uncertainty: +-0.01
+    note: cladding outer diameter (context)
+  seg_d:
+    value: 7.8
+    unit: mm
+    source: 'est.: 0.2 mm diametral clearance inside the cladding'
+    uncertainty: +-0.2
+    note: segment diameter
+  seg_len:
+    value: 40.0
+    unit: mm
+    source: 'est.: segment length not stated (S5 shows multiple segments per rod)'
+    uncertainty: +-15
+    note: segment length
+  shoulder_len:
+    value: 10.0
+    unit: mm
+    source: est.
+    uncertainty: +-4
+    note: end shoulder length
+  gauge_d:
+    value: 3.0
+    unit: mm
+    source: 'est.: miniature round tensile gauge (S5 lists mechanical testing)'
+    uncertainty: +-1
+    note: gauge diameter
+  fillet_r:
+    value: 2.0
+    unit: mm
+    source: 'est.: largest fillet that fits between the 3 mm gauge and the 7.8 mm shoulder'
+    uncertainty: +-0.5
+    note: shoulder fillet radius
+  spigot_d:
+    value: 4.0
+    unit: mm
+    source: 'est.: stacking spigot so segments line up end to end in the rod'
+    uncertainty: +-1
+    note: stacking spigot diameter
+  spigot_h:
+    value: 2.0
+    unit: mm
+    source: est.
+    uncertainty: +-1
+    note: spigot height (socket 0.2 mm deeper)
+  flat_depth:
+    value: 0.8
+    unit: mm
+    source: 'est.: a flat on one shoulder for surface-condition and dimensional checks (S5 lists both)'
+    uncertainty: +-0.4
+    note: reference flat depth
+plausible_features:
+- 'the whole part: one round sample segment of a Material Test Rod, sized to slide into a typical PWR cladding (S6),
+  with a miniature tensile gauge, a reference flat and a stacking spigot and socket'
+- the identification of the Goesgen components with the MTR samples of S5 (matching dates, cycles and alloys; the
+  deck does not name the plant)
+pins_down:
+- experimental fuel assembly components in stainless steel and nickel-based alloy, installed at Goesgen in 2019
+  for a five-cycle program; first cycle completed in 2020 (S1)
+- 'Framatome''s in-reactor material program: SLM 316L and Alloy 718 samples in Material Test Rods, three segment
+  types (Standard, Cylinder, Universal), sample sets after 1, 3 and 5 cycles (2020, 2022, 2024) with hot-cell exams
+  (S5)'
+still_guessed:
+- what the Goesgen parts are
+- segment shapes and sizes
+- the rod and cladding size used at Goesgen
+model:
+  bbox_mm:
+  - 42.0
+  - 7.798
+  - 7.795
+  volume_mm3: 1091.6
+  valid_solid: true
+  mass_g_in_original_material: 8.7
+  mass_g_in_AlSi10Mg: 2.9
+  stl_triangles: 4404
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 1.4111
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 42.0
+      - 7.8
+      height_mm: 7.8
+      fits_full_size: true
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.8439
+      up_axis: y
+      footprint_dia_mm: 42.42
+      height_mm: 7.8
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.4903
+      up_axis: y
+      footprint_dia_mm: 42.42
+      height_mm: 7.8
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on:
+  - T3 (112 x 51 mm, 11 mm tall)
+  best_bed: T3 (112 x 51 mm, 11 mm tall)
+  best_scale: 1.0
+  fine_features:
+  - none flagged
+  verdict: fits full size on T3 (112 x 51 mm, 11 mm tall)
+files:
+  step: framatome-am-fuel-assembly-components-goesgen.step
+  stl: framatome-am-fuel-assembly-components-goesgen.stl
+  render: render.png
+section_suggestion: the whole segment fits FT-1 lying down on T3 (42 x 7.8 x 7.8 mm)

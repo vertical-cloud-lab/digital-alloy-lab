@@ -1,0 +1,176 @@
+slug: westinghouse-am-in718-17x17-bottom-nozzle-plate-anl-ndt-article
+part: Additively manufactured Alloy 718 fuel-assembly nozzle plate (8 x 8 x 2/3 in), used as an NDE demonstration
+  article
+catalog_id: westinghouse-am-in718-17x17-bottom-nozzle-plate-anl-ndt-article
+generated_utc: '2026-12-17T23:07:48Z'
+fidelity:
+  grade: C
+  reason: 'The plate size (8 x 8 x 2/3 in) is stated on S1 slide 19. The hole layout is counted from the slide''s
+    whole-plate photo: 31 rows on a half-pitch grid, alternating 31 and 16 holes, with 24 ringed guide-thimble features
+    at the standard 17x17 positions, so it is drawn on the 17x17 rod pitch (S2). Hole and feature diameters are
+    scaled from the photo against that pitch. The model has 632 flow holes; blob analysis of the photo finds about
+    646 hole-like spots, within 2 %.'
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: AM (process not stated; LPBF likely)
+material: Alloy 718
+sources:
+  S1:
+    title: Pulsed Thermal Tomography Nondestructive Examination of Additively Manufactured Reactor Materials and
+      Components (Advanced Methods for Manufacturing annual webinar, December 17-18, 2019)
+    org: Argonne National Laboratory / US DOE Office of Nuclear Energy, Advanced Methods for Manufacturing program
+    date: 2019-12
+    url: https://www.energy.gov/sites/default/files/2020/05/f74/ne-pulsed-thermal-tomography-042320.pdf
+    license: US-gov public domain
+    used_for: 'Slide 19 ''Imaging of AM IN718 Nozzle Plate'': ''8in x 8in x 2/3in (17mm) Westinghouse plate'', 21
+      s imaging time; photographs of the whole plate and a close-up (hole rows and guide-thimble features counted
+      and scaled from the whole-plate photo), PTT plane slices at 1-4 mm depth and vertical reconstructions (holes
+      run through); slide 20 3D imaging'
+  S2:
+    title: AP1000 Design Control Document, Tier 2 Chapter 4 Reactor, Rev. 16, Table 4.1-1 (ADAMS ML071580895)
+    org: Westinghouse Electric Company / US NRC
+    date: '2007'
+    url: https://www.nrc.gov/docs/ML0715/ML071580895.pdf
+    license: copyrighted, cited only
+    used_for: '17x17 fuel assembly: 8.426 x 8.426 in overall, 0.496 in rod pitch (the lattice the plate''s hole
+      pattern follows)'
+dimensions:
+  plate_width:
+    value: 203.2
+    unit: mm
+    source: S1 slide 19 (stated, 8 in, both sides)
+    uncertainty: +-1
+    note: plate width (square)
+  plate_thickness:
+    value: 17.0
+    unit: mm
+    source: S1 slide 19 (stated, 2/3 in, 17 mm)
+    uncertainty: +-0.5
+    note: plate thickness
+  pitch:
+    value: 12.5984
+    unit: mm
+    source: S2 Table 4.1-1 (17x17 rod pitch 0.496 in, stated); the S1 photo shows the 24 guide-thimble features
+      at the standard 17x17 positions on this lattice
+    uncertainty: +-0.01
+    note: lattice (rod) pitch
+  hole_rows:
+    value: 31
+    unit: count
+    source: 'S1 slide 19 photo, counted: 31 rows of holes on a half-pitch grid, alternating full rows of 31 holes
+      (between rod rows) and rows of 16 holes (on rod rows, between the rods); i.e. half-pitch nodes from -7.5 to
+      +7.5 pitches, every node except the rod positions'
+    uncertainty: +-0
+    note: hole rows (and columns) on the half-pitch grid
+  flow_hole_d:
+    value: 4.6
+    unit: mm
+    source: 'S1 slide 19 photo: hole about 0.73 of the half-pitch hole spacing (blob analysis of the whole-plate
+      photo, threshold edge allowed for)'
+    uncertainty: +-0.6
+    note: flow-hole diameter (the research row estimated 6.5 mm)
+  gt_bore:
+    value: 5.4
+    unit: mm
+    source: 'S1 slide 19 photo: dark center of each guide-thimble feature about 0.43 of the pitch'
+    uncertainty: +-1
+    note: guide-thimble feature through-bore
+  gt_ring_od:
+    value: 11.3
+    unit: mm
+    source: 'S1 slide 19 photo: textured (lattice) ring about 0.9 of the pitch across'
+    uncertainty: +-1.5
+    note: guide-thimble lattice ring outer diameter
+  gt_keepout:
+    value: 0.6
+    unit: pitch
+    source: 'S1 slide 19 photo: the four half-pitch neighbors of each guide-thimble feature have no hole, the diagonal
+      ones do'
+    uncertainty: +-0.1
+    note: hole keep-out radius around a guide-thimble feature
+  center_keepout:
+    value: 0.75
+    unit: pitch
+    source: 'S1 slide 19 photo: all eight half-pitch neighbors of the center (instrument) position are blank'
+    uncertainty: +-0.1
+    note: hole keep-out radius around the center
+  center_hole:
+    value: 1.5
+    unit: mm
+    source: 'S1 slide 19 photo: a small dot at the plate center'
+    uncertainty: +-0.7
+    note: center (instrument position) hole
+  ring_depth:
+    value: 1.0
+    unit: mm
+    source: 'est.: the printed lattice ring is drawn as a 1 mm recess; its depth and cell size are not visible'
+    uncertainty: +-1
+    note: depth of the recess standing for the lattice ring
+  corner_r:
+    value: 2.0
+    unit: mm
+    source: 'est.: S1 photo shows nearly square corners'
+    uncertainty: +-2
+    note: plate corner radius
+plausible_features:
+- the printed lattice ring around each guide-thimble bore drawn as a 1 mm deep annular recess (lattice cells not
+  modeled)
+- the 1.5 mm hole at the center (instrument) position
+pins_down:
+- 8 x 8 in plate, 2/3 in (17 mm) thick, Alloy 718, printed by Westinghouse (S1)
+- flow holes on a half-pitch grid at every node except the rod positions, from -7.5 to +7.5 pitches (S1 photo, counted)
+- 24 guide-thimble features at the standard 17x17 positions, no large feature at the center (S1 photo)
+- holes run through the full thickness (S1 vertical PTT reconstructions)
+still_guessed:
+- 'plate width: the photo puts the plate at 17.0 pitches across, 214 mm on the 17x17 pitch, so the stated "8 in"
+  may be rounded from the 8.426 in assembly width (or the article is a scaled demo); the model keeps the stated
+  8 in'
+- flow-hole diameter (+-0.6 mm) and the guide-thimble bore and ring sizes
+- a small lattice patch near one corner and two round marks at the left corners in the photo, not modeled
+model:
+  bbox_mm:
+  - 203.2
+  - 203.2
+  - 17.0
+  volume_mm3: 512089.5
+  valid_solid: true
+  mass_g_in_original_material: 4194.0
+  mass_g_in_AlSi10Mg: 1367.3
+  stl_triangles: 174508
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.2313
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 203.2
+      - 203.2
+      height_mm: 17.0
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.1253
+      up_axis: z
+      footprint_dia_mm: 285.71
+      height_mm: 17.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.0738
+      up_axis: x
+      footprint_dia_mm: 203.91
+      height_mm: 203.2
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: T3 (112 x 51 mm, 11 mm tall)
+  best_scale: 0.2313
+  fine_features:
+  - 'smallest wall 0.231 mm at 0.231 scale: near FT-1''s resolution (< 0.4 mm, est.)'
+  - 'smallest channel/hole 0.347 mm at 0.231 scale: BELOW FT-1''s resolution (< 0.4 mm, est.)'
+  verdict: does not fit full size; best is 0.231x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section)
+files:
+  step: westinghouse-am-in718-17x17-bottom-nozzle-plate-anl-ndt-article.step
+  stl: westinghouse-am-in718-17x17-bottom-nozzle-plate-anl-ndt-article.stl
+  render: render.png
+section_suggestion: a full-size 25 x 25 mm patch (2 x 2 pitches) around one guide-thimble feature on D40, 15 of
+  the 17 mm thick; or an 8 x 3-pitch strip on T3 at 11 mm

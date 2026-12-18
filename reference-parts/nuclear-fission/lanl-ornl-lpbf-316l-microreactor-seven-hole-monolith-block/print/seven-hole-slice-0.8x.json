@@ -1,0 +1,30 @@
+{
+ "slug": "lanl-ornl-lpbf-316l-microreactor-seven-hole-monolith-block",
+ "piece": "seven-hole-slice-0.8x",
+ "scale": 0.8,
+ "tests": "a slice across the hex block at 0.8x (53 x 46 x 11 mm): the central heat-pipe hole and six heater holes with the thin webs between them, the feature that warped in LANL's larger printed sections",
+ "extent_mm": [
+  52.7,
+  45.6,
+  11.0
+ ],
+ "volume_mm3": 11134.4,
+ "watertight": true,
+ "ft1_verdict": "fits full size on T3 (112 x 51 mm, 11 mm tall)",
+ "ft1_best_bed": "T3 (112 x 51 mm, 11 mm tall)",
+ "fits_full_size_on": [
+  "T3 (112 x 51 mm, 11 mm tall)"
+ ],
+ "fine_features": [
+  "none flagged"
+ ],
+ "cut": {
+  "kind": "box",
+  "x0": -34.0,
+  "x1": 34.0,
+  "y0": -30.0,
+  "y1": 30.0,
+  "z0": 0.0,
+  "z1": 13.75
+ }
+}

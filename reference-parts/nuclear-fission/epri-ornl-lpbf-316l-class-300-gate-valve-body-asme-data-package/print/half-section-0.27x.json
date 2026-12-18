@@ -1,0 +1,30 @@
+{
+ "slug": "epri-ornl-lpbf-316l-class-300-gate-valve-body-asme-data-package",
+ "piece": "half-section-0.27x",
+ "scale": 0.27,
+ "tests": "the whole body at 0.27x (55 x 46 x 11 mm), as the 41 mm slab behind its axis plane: the cut face shows the 2 in run bore, the bonnet bore and the gate pocket below the run, inside the stated 4 in run OD and the 1/2 in neck wall; print it cut face down, which lets the powder out",
+ "extent_mm": [
+  54.9,
+  11.0,
+  45.6
+ ],
+ "volume_mm3": 11577.7,
+ "watertight": true,
+ "ft1_verdict": "fits full size on T3 (112 x 51 mm, 11 mm tall)",
+ "ft1_best_bed": "T3 (112 x 51 mm, 11 mm tall)",
+ "fits_full_size_on": [
+  "T3 (112 x 51 mm, 11 mm tall)"
+ ],
+ "fine_features": [
+  "none flagged"
+ ],
+ "cut": {
+  "kind": "box",
+  "x0": -102.0,
+  "x1": 102.0,
+  "y0": 0.0,
+  "y1": 40.7,
+  "z0": -51.0,
+  "z1": 119.0
+ }
+}

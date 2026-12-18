@@ -1,0 +1,213 @@
+slug: cez-am-chemical-water-treatment-pump-impeller-dukovany
+part: 3D-printed stainless steel pump impeller, 190 mm diameter
+catalog_id: cez-am-chemical-water-treatment-pump-impeller-dukovany
+generated_utc: '2026-12-17T23:02:16Z'
+fidelity:
+  grade: C
+  reason: The 190 mm diameter and "several kilograms" are stated (S1). The eye wear ring, eye, hub nose, keyed bore,
+    periphery thickness and outlet width were scaled from CEZ's oblique press photos against that diameter (+-5
+    mm). Blade count and shape, inlet width and the rear hub are estimates.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: metal 3D printing (process not stated)
+material: austenitic stainless steel (grade not stated; 316L density used)
+sources:
+  S1:
+    title: Technici v jaderne elektrarne Dukovany prave montuji nahradni dil vyrobeny 3D tiskem (Dukovany technicians
+      are installing a 3D-printed spare part)
+    org: CEZ
+    date: '2023-09-22'
+    url: https://www.cez.cz/cs/pro-media/tiskove-zpravy/technici-v-jaderne-elektrarne-dukovany-prave-montuji-nahradni-dil-vyrobeny-3d-tiskem-182015
+    license: copyrighted, cited only
+    used_for: impeller diameter 190 mm, several kg, austenitic stainless steel, tests, photo gallery
+  S2:
+    title: CEZ uses modern 3D technologies including metal 3D printing in nuclear and hydroelectric power plants
+    org: CEZ
+    date: '2023-02-22'
+    url: https://www.cez.cz/en/media/press-releases/cez-uses-modern-3d-technologies-including-metal-3d-printing-in-nuclear-and-hydroelectric-power-plants.-the-new-idea-saves-time-and-money-176551
+    license: copyrighted, cited only
+    used_for: SKODA JS partnership, 600 kg capacity, 4,159 parts, non-nuclear use, lab testing
+dimensions:
+  impeller_outer_diameter:
+    value: 190
+    unit: mm
+    source: S1 (stated)
+    uncertainty: +-1
+    note: impeller outer diameter
+  eye_wear_ring_outer_diameter:
+    value: 90
+    unit: mm
+    source: S1 photo 'obezne-kolo-vyrobene-3d-tiskem.jpg' scaled from the 190 mm OD (ring 543 px vs OD 1145 px,
+      near-horizontal chords)
+    uncertainty: +-6
+    note: eye wear-ring outer diameter
+  eye_inner_diameter:
+    value: 80
+    unit: mm
+    source: S1 same photo, scaled from OD
+    uncertainty: +-6
+    note: eye (inlet) inner diameter
+  hub_nose_outer_diameter:
+    value: 34
+    unit: mm
+    source: S1 same photo, scaled from OD (hub sits deeper, perspective shrink ~5%)
+    uncertainty: +-5
+    note: hub nose outer diameter
+  shaft_bore_diameter:
+    value: 17
+    unit: mm
+    source: S1 same photo, scaled from OD; keyway visible
+    uncertainty: +-4
+    note: shaft bore diameter (keyed)
+  axial_thickness_at_periphery:
+    value: 21
+    unit: mm
+    source: S1 same photo; ellipse minor/major 0.74 gives ~47 deg view, vertical extents divided by cos(47 deg)
+    uncertainty: +-5
+    note: axial thickness at periphery (both shrouds + passage)
+  outlet_width_b2:
+    value: 9
+    unit: mm
+    source: S1 same photo, outlet slot height corrected for view angle
+    uncertainty: +-3
+    note: outlet width b2
+  blade_count:
+    value: 6
+    unit: count
+    source: 'est.: 4 leading edges visible through the eye over about 3/4 of the circle in the S1 photos; 5 or 6
+      likely'
+    uncertainty: +-1
+    note: blade count
+  mass:
+    value: 3.5
+    unit: kg
+    source: 'est.: ''several kilograms'' [S1]'
+    uncertainty: +-1.5
+    note: mass
+  shroud_t:
+    value: 6.0
+    unit: mm
+    source: 'derived: (21 mm axial thickness at the periphery - 9 mm outlet width) / 2, both from the S1 photo'
+    uncertainty: +-2
+    note: back and front shroud thickness
+  eye_ring_height:
+    value: 17.0
+    unit: mm
+    source: S1 photo (researcher read the machined eye wear ring as ~15-20 mm tall)
+    uncertainty: +-4
+    note: eye wear-ring height above the front shroud
+  inlet_width_b1:
+    value: 20.0
+    unit: mm
+    source: 'est.: the front shroud curves up from the 9 mm outlet toward the eye (S1 photo); typical b1/b2 ~2 for
+      this size'
+    uncertainty: +-6
+    note: blade height at the inlet
+  hub_back_d:
+    value: 40.0
+    unit: mm
+    source: 'est.: hub boss behind the back shroud around the 17 mm bore'
+    uncertainty: +-8
+    note: rear hub boss diameter
+  hub_back_len:
+    value: 12.0
+    unit: mm
+    source: 'est.: short rear hub boss'
+    uncertainty: +-6
+    note: rear hub boss length
+  hub_nose_h:
+    value: 20.0
+    unit: mm
+    source: 'est.: hub nose rises from the back shroud to about the eye plane; S1 photo shows it sitting a little
+      below the eye ring'
+    uncertainty: +-6
+    note: hub nose height above the back shroud
+  blade_t:
+    value: 4.0
+    unit: mm
+    source: 'est.: typical blade thickness for a 190 mm cast-style impeller'
+    uncertainty: +-1.5
+    note: blade thickness
+  beta1:
+    value: 20.0
+    unit: deg
+    source: 'est.: typical inlet blade angle to the tangent for a small process pump'
+    uncertainty: +-5
+    note: blade inlet angle
+  beta2:
+    value: 25.0
+    unit: deg
+    source: 'est.: typical outlet blade angle to the tangent'
+    uncertainty: +-5
+    note: blade outlet angle
+  keyway_w:
+    value: 5.0
+    unit: mm
+    source: 'est.: DIN 6885 key for a 12-17 mm shaft (keyway visible in the S1 photo)'
+    uncertainty: +-1
+    note: keyway width
+  keyway_d:
+    value: 2.3
+    unit: mm
+    source: 'est.: DIN 6885 hub keyway depth for a 5 x 5 key'
+    uncertainty: +-0.5
+    note: keyway depth into the hub
+plausible_features:
+- six backward-curved blades, 4 mm thick, 20-25 deg to the tangent (4 leading edges seen through the eye)
+- front shroud coned from a 20 mm inlet width to the 9 mm outlet
+- rear hub boss 40 mm across and 12 mm long
+pins_down:
+- 190 mm outer diameter, austenitic stainless, several kilograms (S1, stated)
+- closed single-suction impeller with a machined eye wear ring, hub nose and keyed bore (S1 photos)
+- eye ring ~90/80 mm, hub nose ~34 mm, bore ~17 mm, 21 mm thick at the rim with ~9 mm outlets (scaled from S1 photos)
+still_guessed:
+- blade count (+-1), angles and thickness
+- inlet width and the shape of the front shroud
+- rear hub and keyway size
+- alloy grade and printing process (not stated)
+model:
+  bbox_mm:
+  - 189.882
+  - 189.941
+  - 61.0
+  volume_mm3: 379535.2
+  valid_solid: true
+  mass_g_in_original_material: 3017.3
+  mass_g_in_AlSi10Mg: 1013.4
+  stl_triangles: 5184
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.1803
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 189.88
+      - 189.94
+      height_mm: 61.0
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.1884
+      up_axis: z
+      footprint_dia_mm: 190.0
+      height_mm: 61.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.1095
+      up_axis: z
+      footprint_dia_mm: 190.0
+      height_mm: 61.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.1884
+  fine_features:
+  - none flagged
+  verdict: does not fit full size; best is 0.188x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: cez-am-chemical-water-treatment-pump-impeller-dukovany.step
+  stl: cez-am-chemical-water-treatment-pump-impeller-dukovany.stl
+  render: render.png
+section_suggestion: an 11 mm slice of the rim (the 6 mm back shroud with 5 mm of blade roots) as a ~100 x 47 mm
+  sector on T3, or the 34 mm hub nose with its keyed bore on D40

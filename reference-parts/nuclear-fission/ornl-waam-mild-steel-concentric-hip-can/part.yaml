@@ -1,0 +1,180 @@
+slug: ornl-waam-mild-steel-concentric-hip-can
+part: WAAM HIP build can B (concentric single-bead walls, welded 1/4 in annular top plate)
+catalog_id: ornl-waam-mild-steel-concentric-hip-can
+generated_utc: '2026-12-17T22:19:30Z'
+fidelity:
+  grade: C
+  reason: Table 3.1 of S1 states can B's height (13.5 in), maximum OD (10 in), minimum ID (4.0 in) and the 1/4 in
+    annular top plate, and the text gives the 60 deg inclined walls (for can A); the neck diameter, neck heights,
+    plate OD and substrate are scaled from the CAD section in Fig. 3.6, and the wall thickness (one bead, not given)
+    and the weld tube are estimates.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: WAAM (wire-arc DED, GMAW)
+material: mild steel (ER70S-6 wire)
+sources:
+  S1:
+    title: In Situ Monitoring Assisted Large-Scale Additive Manufacturing of Mild Steel and 316L Alloys for Nuclear
+      Applications (ORNL/TM-2023/3090, milestone M3CR-22OR0402031)
+    org: Oak Ridge National Laboratory, DOE-NE Advanced Materials and Manufacturing Technologies (AMMT) program
+    date: 2023-09
+    url: https://doi.org/10.2172/2007714
+    license: US-gov public domain
+    used_for: 'Sec. 3.2.2: Fig. 3.4 CAD of can A (60 deg inclined walls), Fig. 3.5 views of can A, Fig. 3.6 CAD
+      steps and section of can B (lip, sheet-metal top, enclosed volume), Fig. 3.7 photo of cans A and B; Table
+      3.1 heights, max OD, min ID and termination; Sec. 4.2 WAAM monitoring; Sec. 5 conclusions'
+dimensions:
+  can_b_height:
+    value: 342.9
+    unit: mm
+    source: S1 Table 3.1 (stated 13.5 in)
+    uncertainty: +-3
+    note: can B height
+  can_b_od_max:
+    value: 254.0
+    unit: mm
+    source: S1 Table 3.1 (stated 10 in)
+    uncertainty: +-3
+    note: can B OD max
+  can_b_id_min:
+    value: 101.6
+    unit: mm
+    source: S1 Table 3.1 (stated 4.0 in)
+    uncertainty: +-2
+    note: can B ID min
+  top_annular_plate_thickness:
+    value: 6.35
+    unit: mm
+    source: S1 Table 3.1 (stated 1/4 in)
+    uncertainty: +-0.3
+    note: top annular plate thickness
+  wall_inclination_from_vertical:
+    value: 60
+    unit: deg
+    source: S1 Sec. 3.2.2 (stated for can A, 60 deg inward and outward inclined walls); can B's Fig. 3.6 transitions
+      agree
+    uncertainty: +-10
+    note: wall inclination from vertical
+  neck_od:
+    value: 212.0
+    unit: mm
+    source: S1 Fig. 3.6 section scaled from the 10 in OD (229 vs 274 px)
+    uncertainty: +-8
+    note: neck OD
+  top_neck_height:
+    value: 47.0
+    unit: mm
+    source: S1 Fig. 3.6 section scaled (49 px)
+    uncertainty: +-6
+    note: top neck height
+  bottom_neck_height:
+    value: 37.0
+    unit: mm
+    source: S1 Fig. 3.6 section scaled (39 px)
+    uncertainty: +-6
+    note: bottom neck height
+  top_plate_od:
+    value: 223.0
+    unit: mm
+    source: S1 Fig. 3.6 section scaled (241 px)
+    uncertainty: +-8
+    note: top plate OD
+  substrate_square_side:
+    value: 292.0
+    unit: mm
+    source: S1 Fig. 3.6 section scaled (315 px)
+    uncertainty: +-15
+    note: substrate square side
+  wall_t:
+    value: 5.0
+    unit: mm
+    source: 'est.: S1 says the walls are one bead wide (Sec. 5) but gives no width; single-bead GMAW walls from
+      0.045 in wire are typically 5-8 mm, and the Fig. 3.6 CAD walls scale to about 3-4 mm'
+    uncertainty: +-2
+    note: wall thickness (inner and outer wall, normal to the surface)
+  substrate_t:
+    value: 6.35
+    unit: mm
+    source: 'est.: Fig. 3.6 base plate scales to about 0.23 in; a 1/4 in plate assumed'
+    uncertainty: +-3
+    note: substrate (build plate) thickness
+  tube_od:
+    value: 12.7
+    unit: mm
+    source: 'est.: Fig. 3.7 photo shows a thin weld tube on top of can B; size not stated (1/2 in tube assumed)'
+    uncertainty: +-4
+    note: weld (fill/evacuation) tube OD
+  tube_id:
+    value: 9.5
+    unit: mm
+    source: 'est.: 1/2 in tube with a 1.6 mm wall'
+    uncertainty: +-3
+    note: weld tube bore
+  tube_h:
+    value: 40.0
+    unit: mm
+    source: 'est.: Fig. 3.7 photo, tube rises roughly 1.5 in above the top plate'
+    uncertainty: +-20
+    note: weld tube height above the plate
+plausible_features:
+- 5 mm single-bead walls
+- a 1/2 in weld tube 40 mm tall over the middle of the annulus
+- 1/4 in substrate plate
+pins_down:
+- 13.5 in height, 10 in maximum OD, 4.0 in minimum ID and the 1/4 in annular top plate (Table 3.1)
+- 60 deg inclined transitions between the necks and the full-diameter wall (stated for can A; same form in Fig.
+  3.6)
+- two concentric walls standing on a substrate, the annulus between them closed by the top plate (Fig. 3.6 section)
+still_guessed:
+- wall thickness (one bead, width not stated)
+- neck OD and neck heights (scaled from Fig. 3.6, +-6-8 mm)
+- whether Table 3.1 height includes the plate (taken as walls plus plate)
+- weld tube size and position
+- substrate size and thickness
+model:
+  bbox_mm:
+  - 292.0
+  - 292.0
+  - 389.25
+  volume_mm3: 2471266.9
+  valid_solid: true
+  mass_g_in_original_material: 19399.4
+  mass_g_in_AlSi10Mg: 6598.3
+  stl_triangles: 2788
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.0377
+      up_axis: x
+      turn_deg: 0.0
+      footprint_mm:
+      - 292.0
+      - 389.25
+      height_mm: 292.0
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.0514
+      up_axis: x
+      footprint_dia_mm: 444.09
+      height_mm: 292.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.0468
+      up_axis: x
+      footprint_dia_mm: 444.09
+      height_mm: 292.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.0514
+  fine_features:
+  - 'smallest wall 0.257 mm at 0.0514 scale: near FT-1''s resolution (< 0.4 mm, est.)'
+  - 'smallest channel/hole 0.488 mm at 0.0514 scale: near FT-1''s resolution (< 0.8 mm, est.)'
+  verdict: does not fit full size; best is 0.0514x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: ornl-waam-mild-steel-concentric-hip-can.step
+  stl: ornl-waam-mild-steel-concentric-hip-can.stl
+  render: render.png
+section_suggestion: a full-size 11 mm thick slab of the outer wall cut on the XZ plane, from the substrate up through
+  the bottom neck and the 60 deg cone into the straight wall (about 100 x 30 mm), printed flat on T3

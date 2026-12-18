@@ -1,0 +1,104 @@
+slug: uw-madison-cold-spray-14ywt-ods-steel-fuel-cladding-tube-prototype
+part: Freestanding ODS ferritic steel (14YWT) fuel cladding tube made by cold spray, prototype
+catalog_id: uw-madison-cold-spray-14ywt-ods-steel-fuel-cladding-tube-prototype
+generated_utc: '2026-12-17T23:06:26Z'
+fidelity:
+  grade: C
+  reason: The 1.2 mm wall is stated (S1). Length and outside diameter are scaled from S1 Fig. 1, a photo of the
+    tube lying on a ruler whose inch and centimeter scales can be told apart by their 2.54:1 spacing even though
+    the digits are not legible.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: cold spray (solid-state powder deposition), freestanding tube in a single pass, then heat treated
+material: ODS steel (14YWT)
+sources:
+  S1:
+    title: Development of Innovative Manufacturing Approach for Oxide-Dispersion Strengthened (ODS) Steel Cladding
+      Tubes using a Low Temperature Spray Process (Advanced Methods for Manufacturing Newsletter, Issue 12, pp.
+      8-10)
+    org: University of Wisconsin-Madison with University of California-Berkeley, Oak Ridge National Laboratory and
+      Los Alamos National Laboratory / US DOE Office of Nuclear Energy NEET AMM program
+    date: 2020-09
+    url: https://www.energy.gov/sites/default/files/2021/02/f82/ne-amm-newletter-sep-2020.pdf
+    license: copyrighted, cited only
+    used_for: 'p. 8-9 text: cold-spray-manufactured 14YWT ODS steel tube and flats, ~1.2 mm wall in a single pass,
+      0.03% porosity, post-deposition heat treatment 800-1100 C, heavy-ion irradiation to 110 dpa at 500 C, FeCrAl
+      and Cr cold-spray coatings in development; Fig. 1 photo of the tube and flats next to a ruler and an SEM cross-section
+      of the tube wall (200 um scale bar); Fig. 2 TEM images as-deposited and after 1100 C / 1 h'
+dimensions:
+  wall:
+    value: 1.2
+    unit: mm
+    source: S1 p. 8 (stated, "about 1.2 mm", achieved in a single pass)
+    uncertainty: +-0.2
+    note: wall thickness
+  length:
+    value: 208.0
+    unit: mm
+    source: 'S1 Fig. 1 photo, scaled from the ruler under the tube: its two scales are 2.54:1 apart, so inch and
+      centimeter; the tube spans 8.2 in (about 1120 px at 137 px per inch in a 4x copy)'
+    uncertainty: +-6
+    note: tube length
+  od:
+    value: 11.0
+    unit: mm
+    source: 'S1 Fig. 1 photo, same ruler: the tube is about 59 px tall in the 4x copy at 5.4 px per mm (edges blurred
+      by about 1.5 mm at the published resolution)'
+    uncertainty: +-1.5
+    note: outside diameter (the research row estimated 9.5 mm)
+plausible_features:
+- square-cut plain ends (no end plugs or chamfers are visible at the published resolution)
+pins_down:
+- freestanding straight tube with a uniform wall of about 1.2 mm (S1)
+- about 208 mm long and 11 mm outside diameter (S1 Fig. 1, ruler-scaled)
+- 14YWT ODS ferritic steel from gas-atomized powder; heat treated at 800-1100 C after deposition (S1)
+still_guessed:
+- outside diameter +-1.5 mm (blurred edges in a 344 px wide published figure)
+- wall uniformity and ovality
+- the ODS flats in the same figure are not modeled
+model:
+  bbox_mm:
+  - 208.0
+  - 10.993
+  - 10.997
+  volume_mm3: 7684.6
+  valid_solid: true
+  mass_g_in_original_material: 59.9
+  mass_g_in_AlSi10Mg: 20.5
+  stl_triangles: 504
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.5451
+      up_axis: z
+      turn_deg: 21.0
+      footprint_mm:
+      - 198.12
+      - 84.8
+      height_mm: 11.0
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.1719
+      up_axis: z
+      footprint_dia_mm: 208.29
+      height_mm: 11.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.0999
+      up_axis: z
+      footprint_dia_mm: 208.29
+      height_mm: 11.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: T3 (112 x 51 mm, 11 mm tall)
+  best_scale: 0.5451
+  fine_features:
+  - none flagged
+  verdict: does not fit full size; best is 0.545x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section)
+files:
+  step: uw-madison-cold-spray-14ywt-ods-steel-fuel-cladding-tube-prototype.step
+  stl: uw-madison-cold-spray-14ywt-ods-steel-fuel-cladding-tube-prototype.stl
+  render: render.png
+section_suggestion: a full-size 15 mm long ring of the tube standing on D40, or a 100 mm length lying on T3 (11
+  mm tall)

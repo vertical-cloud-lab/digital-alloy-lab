@@ -1,0 +1,158 @@
+slug: lanl-ornl-lpbf-316l-microreactor-seven-hole-monolith-block
+part: Microreactor hex-block test article (LPBF 316L, seven holes, UAM-embedded sensors)
+catalog_id: lanl-ornl-lpbf-316l-microreactor-seven-hole-monolith-block
+generated_utc: '2026-12-17T22:24:47Z'
+fidelity:
+  grade: C
+  reason: 'The 280 mm length, the ~18 mm heater radius and the 12.7 mm heater diameter are stated in the text (S1).
+    The across-flats size and the two hole diameters are not: they are scaled from the transverse schematic (S1
+    Fig. 4) against the stated 18 mm radius. The schematic looks drawn to scale, since its heaters scale to 13.0
+    mm against the stated 12.7 mm, but it is still a figure, so the grade is C. The sensor channels are rough estimates.'
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: LPBF (EOS M400-4) + UAM sensor embedding
+material: 316L
+sources:
+  S1:
+    title: Performance of Microreactor Test Article with Embedded Sensors during Testing in the Single Primary Heat
+      Extraction and Removal Emulator (ORNL/TM-2022/2619, milestone M3AT-22OR0804011)
+    org: Oak Ridge National Laboratory with Idaho National Laboratory, DOE-NE Microreactor Program
+    date: 2022-09
+    url: https://doi.org/10.2172/1886457
+    license: US-gov public domain
+    used_for: Sec. 2.2 hex block design (seven through holes, heaters ~18 mm from center, LPBF 316L on an EOS M400-4
+      at LANL, UAM sensor embedding); Fig. 2 machined sensor channels, SS304 foils, end view of the seven holes
+      (photo); Fig. 3 photo and axial schematic (280 mm long, embedded region 25 mm from each end, sensor positions);
+      Fig. 4 transverse cross-section schematic (hex, holes, sensor channels); Sec. 2.3 SPHERE setup and 24 h temperature
+      profile; Sec. 3 strain, temperature and heat-pipe efficiency results; Sec. 3.2 heater diameter (6.35 mm =
+      half the heater diameter), 279 mm block height, ~3 mm from embedded TC to the outer surface
+dimensions:
+  block_length:
+    value: 280.0
+    unit: mm
+    source: S1 Fig. 3 caption (stated; 279 mm in Sec. 3.2)
+    uncertainty: +-1
+    note: block length
+  heater_hole_radius_from_center:
+    value: 18.0
+    unit: mm
+    source: S1 Sec. 2.2 (stated '~18 mm from the center')
+    uncertainty: +-0.5
+    note: heater hole radius from center
+  cartridge_heater_diameter:
+    value: 12.7
+    unit: mm
+    source: 'S1 Sec. 3.2 (stated: 6.35 mm is half the heater diameter)'
+    uncertainty: +-0.1
+    note: cartridge heater diameter
+  across_flats:
+    value: 57.0
+    unit: mm
+    source: S1 Fig. 4 scaled from the stated 18 mm heater radius (622 px flat-to-flat vs 196 px radius at 300 dpi;
+      across corners 716 px = 65.7 mm)
+    uncertainty: +-2
+    note: across flats
+  heater_hole_diameter:
+    value: 14.7
+    unit: mm
+    source: S1 Fig. 4 scaled (outer edge of the BN paste ring, 160 px at 300 dpi)
+    uncertainty: +-0.8
+    note: heater hole diameter
+  heat_pipe_hole_diameter:
+    value: 16.5
+    unit: mm
+    source: S1 Fig. 4 scaled (heat-pipe ring outer edge, 180 px at 300 dpi)
+    uncertainty: +-1
+    note: heat pipe hole diameter
+  embedded_region_offset_from_each_end:
+    value: 25.0
+    unit: mm
+    source: S1 Fig. 3 caption (stated)
+    uncertainty: +-1
+    note: embedded region offset from each end
+  floating_fiber_channel_width:
+    value: 1.6
+    unit: mm
+    source: 'est.: S1 Fig. 4 inset, scaled roughly against the top heater arc (inset scale uncertain)'
+    uncertainty: +-0.5
+    note: floating fiber channel width
+  floating_fiber_channel_depth:
+    value: 1.6
+    unit: mm
+    source: 'est.: S1 Fig. 4 inset (U-shaped channel about as deep as wide)'
+    uncertainty: +-0.8
+    note: floating fiber channel depth
+  floating_fiber_channel_offset_from_face_:
+    value: 6.0
+    unit: mm
+    source: 'est.: S1 Fig. 4 inset (channels either side of the embedded TCs, inside the embedded fibers)'
+    uncertainty: +-2
+    note: floating fiber channel offset from face center
+  uam_foil_cover_over_the_channels:
+    value: 1.0
+    unit: mm
+    source: 'est.: ''multiple foils'' welded over the sensors (S1 Sec. 2.2); foil count and thickness not stated'
+    uncertainty: +-0.5
+    note: UAM foil cover over the channels
+plausible_features:
+- two vacant floating-fiber channels, 1.6 x 1.6 mm, 6 mm either side of the sensor-face center under a 1 mm foil
+  cover, open at the top end (channels are shown in S1 Fig. 2a and Fig. 4; sizes and depth estimated)
+pins_down:
+- 280 mm long hexagonal block (S1 Fig. 3)
+- 'seven through holes: central heat pipe plus six heaters on an ~18 mm radius (S1 Sec. 2.2)'
+- 12.7 mm cartridge heaters (S1 Sec. 3.2)
+- heaters sit behind the flats, sensor face on one flat (S1 Fig. 4)
+- embedded-sensor region from 25 mm below the top end to 25 mm above the bottom end (S1 Fig. 3)
+still_guessed:
+- across flats (~57 mm, scaled, +-2 mm)
+- heater and heat-pipe hole diameters (scaled, +-1 mm)
+- sensor channel sizes, depth and positions; the filled TC and fiber grooves under the foils are not modeled
+- any end chamfers, fixturing features or other details not shown
+model:
+  bbox_mm:
+  - 65.818
+  - 57.0
+  - 280.0
+  volume_mm3: 441540.1
+  valid_solid: true
+  mass_g_in_original_material: 3510.2
+  mass_g_in_AlSi10Mg: 1178.9
+  stl_triangles: 1844
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.193
+      up_axis: y
+      turn_deg: 46.0
+      footprint_mm:
+      - 247.14
+      - 241.85
+      height_mm: 57.0
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.1253
+      up_axis: x
+      footprint_dia_mm: 285.74
+      height_mm: 65.82
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.0728
+      up_axis: x
+      footprint_dia_mm: 285.74
+      height_mm: 65.82
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: T3 (112 x 51 mm, 11 mm tall)
+  best_scale: 0.193
+  fine_features:
+  - 'smallest wall 0.193 mm at 0.193 scale: BELOW FT-1''s resolution (< 0.2 mm, est.)'
+  - 'smallest channel/hole 0.309 mm at 0.193 scale: BELOW FT-1''s resolution (< 0.4 mm, est.)'
+  verdict: does not fit full size; best is 0.193x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section)
+files:
+  step: lanl-ornl-lpbf-316l-microreactor-seven-hole-monolith-block.step
+  stl: lanl-ornl-lpbf-316l-microreactor-seven-hole-monolith-block.stl
+  render: render.png
+section_suggestion: a full-size 11 mm slice of the hex block (57 mm across flats with all seven holes) does not
+  fit T3 (51 mm deep); a 0.8x slice fits T3, or print a full-size 40 mm x 11 mm wedge with the heat-pipe hole, two
+  heater holes and the sensor face
