@@ -348,15 +348,17 @@ targets:
     - >-
       https://www.satellitetoday.com/launch/2026/02/26/phantom-space-acquires-ip-from-defunct-vector-launch/
     - >-
-      https://newspaceeconomy.ca/2026/11/19/phantom-space-s-daytona-rocket-family-and-laguna-launch-plans.md
+      https://newspaceeconomy.ca/2026/11/19/phantom-space-s-daytona-rocket-family-and-laguna-launch-plans/
     - https://patents.google.com/patent/US10316795B2/en
     notes: >-
       Not yet launched; a Nov 2026 report targets Daytona's first flight in the second half of 2027. The same report
       says Ursa Major supplies Hadley and Ripley engines (citing the 2022 agreement) and that Daytona II would use one
-      Ripley in place of nine Hadleys. The Nov 2022 hot-fire is from that report; the SpaceDaily page refused the runner.
-      That the supplier relationship is still current in 2026 rests on that report only. Vector Launch's injector patent
-      US 10,316,795 B2 (granted Jun 2019; read on Google Patents through the lab's browser route, 18 Dec) claims a
-      LOX/propylene injector whose manifold, feed stubs and injection face are printed as one body, with an aluminum
+      Ripley in place of nine Hadleys. The Nov 2022 hot-fire is from that report; the SpaceDaily page refused the
+      runner. That the supplier relationship is still current in 2026 rests on that report only, and the same report
+      says Cape Canaveral's environmental assessment lists a Vast/Launcher E2 engine for Daytona 1's booster and nine
+      E2s for Laguna's first stage, so the engine plan varies by document; ask on the call. Vector Launch's injector
+      patent US 10,316,795 B2 (granted Jun 2019; read on Google Patents through the lab's browser route, 18 Dec) claims
+      a LOX/propylene injector whose manifold, feed stubs and injection face are printed as one body, with an aluminum
       example. Its USPTO record shows it lapsed for unpaid maintenance fees (effective Jun 2023), with no later
       assignment, so its design is free to use whatever the Feb 2026 purchase ('design elements, engineering data, and
       proprietary technologies', per Via Satellite) included.
