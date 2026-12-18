@@ -191,7 +191,12 @@ resistance with higher strength) turns each replacement into an equivalency chec
 [gate valve](epri-ornl-lpbf-316l-class-300-gate-valve-body-asme-data-package/RECONSTRUCTION.md),
 [flange](epri-westinghouse-lpbf-316l-ring-flange-end-connection-asme-data-package/RECONSTRUCTION.md) and
 [tee](epri-auburn-rolls-royce-lpbf-316l-straight-pipe-tee-asme-data-package/RECONSTRUCTION.md) in this catalog, are
-the evidence behind it. Until it is endorsed, printed spares stay in non-pressure-boundary and non-safety service.
+the evidence behind it. Larger bodies go by DED: the
+[EPRI/Lincoln 8 in valve body](epri-lincoln-electric-gma-ded-316lsi-8-inch-valve-body/RECONSTRUCTION.md) (about
+1000 lb as printed, gas metal arc DED in ER316LSi, procedure qualified to ASME IX with Code Case 3020) supports the
+wire-DED code case, and KAERI printed a
+[Class 2500, NPS 3 safety class 1 valve body](kaeri-ded-3in-safety-class-1-valve-prototype/RECONSTRUCTION.md) in 316L
+by laser DED. Until these are endorsed, printed spares stay in non-pressure-boundary and non-safety service.
 A faster route, through a code case or a dedication package with a process model behind it, would bring the
 days-not-months lead time to the parts that actually hold units down.
 
