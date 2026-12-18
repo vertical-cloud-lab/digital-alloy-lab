@@ -28,7 +28,7 @@ The best-scoring regional targets, covering all six parts (likelihood x value in
 | 5 | University of Colorado Boulder, PolarCube team | P6 (16) | designed the anchor horn; ask with Weather Stream, which its professor helped found |
 | 6 | Ursa Major, Berthoud | P1 (16) | prints and hot-fires its own engines; ask for requirements and test data, since it keeps injector designs in-house |
 | 7 | AFLCMC F-22 Division (its program director and product support manager are at Hill) | P5 (15) | the natural signer of an AFWERX Phase II Government Engagement Memorandum for the bracket |
-| 8 | Agile Space Industries, Durango | P1 (12), P2 (12) | printed a hydrazine preburner (2023), filed a patent application on printed thruster injectors (published 2024) and makes titanium piston tanks; its stands are hypergolic, so ask for coupon tests |
+| 8 | Agile Space Industries, Durango | P1 (12), P2 (12) | printed a hydrazine preburner (2023), filed a patent application on printed thruster injectors (published 2024) and makes piston tanks (aluminum, its products page says); its stands are hypergolic, so ask for coupon tests |
 | 9 | Williams International, Ogden | P3 (12) | Utah's engine maker; its FJ44 uses a slinger fuel nozzle, so ask about printed combustor parts in general |
 | 10 | Barnes Aerospace, Ogden | P4 (12) | makes titanium pylon fairing assemblies (superplastic forming, diffusion bonding), with no printing yet |
 
@@ -136,7 +136,7 @@ then the higher value).
 - **Every row was read twice** against its own sources, the second time on 18 Dec, which corrected most rows and
   changed nine scores (each is in the commit history). All 60 rows are `verified`: every fact was read on a source
   page (through the lab's browser route, an Internet Archive copy or USPTO's patent search where a page refuses the
-  runner), and open questions and the lab's own proposals are marked in the notes. All 272 source links were checked
+  runner), and open questions and the lab's own proposals are marked in the notes. All 273 source links were checked
   on 18 Dec; only BAE's two WSF-M pages could not be reached.
 - **Volumes** are thread 1's estimates (issue 570, PR #591: `market/part_volumes.csv` at `d9b69bc6`), plus figures
   specific to the target; rebuild with `--volumes <file> --volumes-ref <commit>`, and add `--check` to confirm the
