@@ -17,8 +17,9 @@ signature); only the body is written out here.*
 Top targets: Ursa Major (Berthoud, CO), Sierra Space (Louisville, CO), Phantom Space (Tucson, AZ; it buys its engines,
 so pick "buys" in the first paragraph), Agile Space Industries (Durango, CO; it prints its own injectors, per its site
 and a 2024 patent application, but its stands burn hypergolic propellants, so ask for CT or cold-flow checks rather
-than a hot-fire). Whether Ursa Major and Sierra Space print their injectors is not public; ask on the call. Sierra
-Space also sells hot-fire time on LOX and hydrogen test cells. For NASA Marshall, which made the PC020, use the
+than a hot-fire). Whether Ursa Major and Sierra Space print their injectors is not public; ask on the call. For Ursa
+Major, mention its 2022 finding that identical printed fluid holes flow differently from machine to machine, which
+is what the lab's monitoring addresses. Sierra Space also sells hot-fire time on LOX and hydrogen test cells. For NASA Marshall, which made the PC020, use the
 variant at the end. No Utah maker of liquid-engine injectors was found; in Utah, USU's Propulsion Research Laboratory
 (Logan) could sign as a test partner for cold flow and subscale hot fire.
 
