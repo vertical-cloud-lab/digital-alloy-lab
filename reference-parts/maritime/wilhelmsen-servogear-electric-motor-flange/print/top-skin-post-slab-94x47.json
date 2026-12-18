@@ -1,0 +1,30 @@
+{
+ "slug": "wilhelmsen-servogear-electric-motor-flange",
+ "piece": "top-skin-post-slab-94x47",
+ "scale": 1.0,
+ "tests": "an 11 mm slab of the top corner at the back at full size: the 3 mm side skin with two of its 6 mm wavy slots, held by the back plate and the 24 mm corner post with its bolt hole; an LPBF AlSi part in reality, so FT-1's own alloy family tests the thin skin and slots as built (print it skin down)",
+ "extent_mm": [
+  94.0,
+  47.0,
+  11.0
+ ],
+ "volume_mm3": 23341.3,
+ "watertight": true,
+ "ft1_verdict": "fits full size on T3 (112 x 51 mm, 11 mm tall)",
+ "ft1_best_bed": "T3 (112 x 51 mm, 11 mm tall)",
+ "fits_full_size_on": [
+  "T3 (112 x 51 mm, 11 mm tall)"
+ ],
+ "fine_features": [
+  "none flagged"
+ ],
+ "cut": {
+  "kind": "box",
+  "x0": 40,
+  "x1": 136,
+  "y0": 66,
+  "y1": 113,
+  "z0": 122,
+  "z1": 133
+ }
+}

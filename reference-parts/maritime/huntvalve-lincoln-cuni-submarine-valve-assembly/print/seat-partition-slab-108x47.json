@@ -1,0 +1,30 @@
+{
+ "slug": "huntvalve-lincoln-cuni-submarine-valve-assembly",
+ "piece": "seat-partition-slab-108x47",
+ "scale": 1.0,
+ "tests": "an 11 mm slab through the port axes at full size, trimmed to the middle of the body: the 10 mm seat partition with its 50 mm seat, the lower chamber, the bonnet bore and the two inclined flow passages of the wire-arc CuNi valve body; it prints as two pieces, split by the seat and chambers",
+ "extent_mm": [
+  108.0,
+  11.0,
+  47.0
+ ],
+ "volume_mm3": 8289.9,
+ "watertight": true,
+ "ft1_verdict": "fits full size on T3 (112 x 51 mm, 11 mm tall)",
+ "ft1_best_bed": "T3 (112 x 51 mm, 11 mm tall)",
+ "fits_full_size_on": [
+  "T3 (112 x 51 mm, 11 mm tall)"
+ ],
+ "fine_features": [
+  "none flagged"
+ ],
+ "cut": {
+  "kind": "box",
+  "x0": -54,
+  "x1": 54,
+  "y0": -5.5,
+  "y1": 5.5,
+  "z0": 40,
+  "z1": 87
+ }
+}

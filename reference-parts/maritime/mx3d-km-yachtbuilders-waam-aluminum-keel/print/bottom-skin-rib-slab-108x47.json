@@ -1,0 +1,30 @@
+{
+ "slug": "mx3d-km-yachtbuilders-waam-aluminum-keel",
+ "piece": "bottom-skin-rib-slab-108x47",
+ "scale": 1.0,
+ "tests": "an 11 mm slab at full size from the bottom of the bulb at its deepest station: the 8 mm skin and the 8 mm internal rib that stands on it, as an inverted T; the real keel is wire-arc Al 5356, so AlSi10Mg on FT-1 tests the wall-to-rib joint in the same alloy family",
+ "extent_mm": [
+  108.0,
+  11.0,
+  46.1
+ ],
+ "volume_mm3": 12827.4,
+ "watertight": true,
+ "ft1_verdict": "fits full size on T3 (112 x 51 mm, 11 mm tall)",
+ "ft1_best_bed": "T3 (112 x 51 mm, 11 mm tall)",
+ "fits_full_size_on": [
+  "T3 (112 x 51 mm, 11 mm tall)"
+ ],
+ "fine_features": [
+  "none flagged"
+ ],
+ "cut": {
+  "kind": "box",
+  "x0": 1585.7,
+  "x1": 1693.7,
+  "y0": -5.5,
+  "y1": 5.5,
+  "z0": -525,
+  "z1": -478
+ }
+}

@@ -138,6 +138,48 @@ SECTIONS = {
         ("whole-part-0.75x", "whole", {}, 0.75,
          "the whole fitting at 0.75x, laid on its side: nose, groove, collar and hex of a part printed aboard USS San Diego"),
     ],
+    "jome-caracol-316l-waam-propeller-dubai": [
+        ("blade-edge-0.8R-slab-100x47", "box", dict(x0=-44.6, x1=2.6, y0=-69.2, y1=31.3, z0=268.5, z1=279.5), 1.0,
+         "an 11 mm radial slab of a blade at full size: 100 mm of chord from the edge toward mid-chord, from the sharp "
+         "edge to about 30 mm thick, of the 316L wire-arc propeller JOME printed from a 3D scan; tests the thin edge "
+         "(the model's flat-face, circular-arc section is symmetric, so the leading and trailing edges are alike, and the slab is level, so it cuts the blade at about 0.8 R)"),
+    ],
+    "damen-ramlab-waampeller-stan-tug-1606": [
+        ("blade-edge-0.8R-slab-88x46", "box", dict(x0=-111.2, x1=-64.7, y0=-239.4, y1=-150.9, z0=534.5, z1=545.5), 1.0,
+         "an 11 mm radial slab of a blade at full size: 88 mm of chord from the edge toward mid-chord, of the first "
+         "class-approved printed propeller (wire-arc NAB); tests the thin edge in a part machined and ground after "
+         "printing (the model's flat-face, circular-arc section is symmetric, so the leading and trailing edges are alike, and the slab is level, so it cuts the blade at about 0.8 R)"),
+    ],
+    "naval-group-andromede-m643-waam-propeller": [
+        ("blade-edge-0.8R-slab-76x45", "box", dict(x0=-135.2, x1=-89.5, y0=-94.8, y1=-18.3, z0=994.5, z1=1005.5), 1.0,
+         "an 11 mm radial slab of a blade at full size: 76 mm of chord from the edge toward mid-chord, of the 2.5 m "
+         "wire-arc NAB propeller in service on the minehunter Andromede since 2021; the blade thickens quickly from "
+         "the edge, so a longer strip would not fit T3's 47 mm (the model's flat-face, circular-arc section is symmetric, so the leading and trailing edges are alike, and the slab is level, so it cuts the blade at about 0.8 R)"),
+    ],
+    "wilhelmsen-servogear-electric-motor-flange": [
+        ("top-skin-post-slab-94x47", "box", dict(x0=40, x1=136, y0=66, y1=113, z0=122, z1=133), 1.0,
+         "an 11 mm slab of the top corner at the back at full size: the 3 mm side skin with two of its 6 mm wavy slots, "
+         "held by the back plate and the 24 mm corner post with its bolt hole; an LPBF AlSi part in reality, so FT-1's "
+         "own alloy family tests the thin skin and slots as built (print it skin down)"),
+    ],
+    "huntvalve-lincoln-cuni-submarine-valve-assembly": [
+        ("seat-partition-slab-108x47", "box", dict(x0=-54, x1=54, y0=-5.5, y1=5.5, z0=40, z1=87), 1.0,
+         "an 11 mm slab through the port axes at full size, trimmed to the middle of the body: the 10 mm seat partition "
+         "with its 50 mm seat, the lower chamber, the bonnet bore and the two inclined flow passages of the wire-arc CuNi "
+         "valve body; it prints as two pieces, split by the seat and chambers"),
+    ],
+    "mx3d-km-yachtbuilders-waam-aluminum-keel": [
+        ("bottom-skin-rib-slab-108x47", "box", dict(x0=1585.7, x1=1693.7, y0=-5.5, y1=5.5, z0=-525, z1=-478), 1.0,
+         "an 11 mm slab at full size from the bottom of the bulb at its deepest station: the 8 mm skin and the 8 mm "
+         "internal rib that stands on it, as an inverted T; the real keel is wire-arc Al 5356, so AlSi10Mg on FT-1 "
+         "tests the wall-to-rib joint in the same alloy family"),
+    ],
+    "pelagus-wallenius-wilhelmsen-tysla-return-oil-standpipe": [
+        ("leg-fin-base-slab-108x47", "box", dict(x0=7, x1=115, y0=-5.5, y1=5.5, z0=0, z1=47), 1.0,
+         "an 11 mm slab through the legs' plane at full size: the 10 mm base plate, the 4 mm gusset fins and the 7 mm "
+         "wall of the inclined leg tube where it meets the base, of a 316L spare printed for a Wallenius Wilhelmsen "
+         "ship's engine; it prints as two pieces, because the leg's bore runs into the base"),
+    ],
 }
 
 

@@ -1,0 +1,30 @@
+{
+ "slug": "pelagus-wallenius-wilhelmsen-tysla-return-oil-standpipe",
+ "piece": "leg-fin-base-slab-108x47",
+ "scale": 1.0,
+ "tests": "an 11 mm slab through the legs' plane at full size: the 10 mm base plate, the 4 mm gusset fins and the 7 mm wall of the inclined leg tube where it meets the base, of a 316L spare printed for a Wallenius Wilhelmsen ship's engine; it prints as two pieces, because the leg's bore runs into the base",
+ "extent_mm": [
+  108.0,
+  11.0,
+  47.0
+ ],
+ "volume_mm3": 16930.2,
+ "watertight": true,
+ "ft1_verdict": "fits full size on T3 (112 x 51 mm, 11 mm tall)",
+ "ft1_best_bed": "T3 (112 x 51 mm, 11 mm tall)",
+ "fits_full_size_on": [
+  "T3 (112 x 51 mm, 11 mm tall)"
+ ],
+ "fine_features": [
+  "none flagged"
+ ],
+ "cut": {
+  "kind": "box",
+  "x0": 7,
+  "x1": 115,
+  "y0": -5.5,
+  "y1": 5.5,
+  "z0": 0,
+  "z1": 47
+ }
+}
