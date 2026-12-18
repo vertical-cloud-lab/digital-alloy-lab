@@ -82,8 +82,8 @@ Companies only (the `sector` column), best three per part, with where they are:
 - **P6:** a printed feedhorn flew in this band in 2019, on Weather Stream's first satellite, and the horn's
   designers (CU Boulder) and testers (NIST) are nearby. The band also flies in volume: Tomorrow.io has launched 11
   TROPICS-derived sounders with seven channels near 118.75 GHz, and ordered 18 from Blue Canyon's Boulder CubeSat
-  factory (now MDA Space USA). Custom Microwave's printed feeds stop at about Ka band, and Spire's new sounder skips
-  118 GHz.
+  factory (now MDA Space USA). TROPICS uses two feed horns per satellite, and the ones St Andrews describes were
+  made in the UK. Custom Microwave's printed feeds stop at about Ka band, and Spire's new sounder skips 118 GHz.
 - **AFWERX:** Phase I needs no memo; Phase II needs a Government Engagement Memorandum with one CAC signature from the
   Air Force customer (see `loi_template.md`).
 - **Beyond aerospace:** DAL #569 and its threads (#574 to #580) catalog printed parts for the Navy, land defense,
