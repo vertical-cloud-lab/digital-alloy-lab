@@ -214,9 +214,10 @@ SECTIONS = {
          "the ring channel round it, open at both cut faces"),
     ],
     "iter-first-wall-beam-slm-ebm-316ln-mockups": [
-        ("seat-and-branch-slice", "box", dict(x0=-30.5, x1=-19.5, y0=25, y1=75, z0=270, z1=315.5), 1.0,
-         "an 11 mm slice through one finger seat, its 10 mm branch and the top of the 30 mm manifold, full size, laid on "
-         "its cut face: vertical channel quality in 316L, FT-1's second powder"),
+        ("nozzle-slice-32x73-11mm", "box", dict(x0=103, x1=135, y0=12, y1=85, z0=38, z1=49), 1.0,
+         "the bottom 11 mm of the rectangular nozzle in the bottom pocket, full size: a 3 mm floor and two 3 mm walls "
+         "60 mm long standing free in the pocket, joined to the block behind it, the bore open at both ends; built "
+         "floor-down in 316L, FT-1's second powder, like the original"),
     ],
     "kit-hcpb-first-wall-cold-spray-slm-ribs": [
         ("rib-and-pin-cell", "box", dict(x0=-25, x1=0, y0=-10, y1=10, z0=-0.5, z1=8.0), 1.0,

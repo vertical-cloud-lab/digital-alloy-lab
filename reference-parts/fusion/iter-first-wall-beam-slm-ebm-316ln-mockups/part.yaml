@@ -1,11 +1,12 @@
 slug: iter-first-wall-beam-slm-ebm-316ln-mockups
-part: ITER first-wall beam corner mock-up, SLM and EBM in 316L(N)-IG (grade D)
+part: ITER first-wall beam mock-up, SLM and EBM in 316L(N)-IG (grade C)
 catalog_id: iter-first-wall-beam-slm-ebm-316ln-mockups
-generated_utc: '2026-12-17T22:34:25Z'
+generated_utc: '2026-12-18T09:36:36Z'
 fidelity:
-  grade: D
-  reason: only the mock-up size (about 20 x 20 x 30 cm) and the beam's role (panel attachment with internal cooling
-    channels) are published in what was read (S2); the shape is a plausible beam corner.
+  grade: C
+  reason: S1's fig. 10 states the overall dimensions on the CAD view (163 x 161 x 279 mm) and photographs the part
+    from several sides; the features are scaled from photo (b) and the CAD view against those dimensions. Depths
+    and internal routing are estimates.
   scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
     dimension; D envelope or plausible shape
 process: LPBF and EB-PBF
@@ -13,111 +14,194 @@ material: 316L
 sources:
   S1:
     title: 'Additive manufacturing of ITER first wall panel parts by two approaches: selective laser melting and
-      electron beam melting (Fusion Eng. Des. 116)'
+      electron beam melting (Fusion Eng. Des. 116, 24-33)'
     org: Stockholm University, Mid Sweden University and partners
     date: '2017'
     url: https://doi.org/10.1016/j.fusengdes.2017.01.032
-    license: copyrighted, cited only (not read)
-    used_for: the study
+    license: 'copyrighted, cited only (text not read: the repository record sits behind a bot check; figures read
+      from the publisher''s image files, not redistributed)'
+    used_for: 'fig. 10: overall dimensions on the CAD view and photos of the SLM and EBM builds; fig. 11: overhang
+      section'
   S2:
     title: F4E's collaboration for 3D printing develops technology and stimulates industry
     org: Fusion for Energy
     date: '2018-01-03'
     url: https://fusionforenergy.europa.eu/news/f4es-collaboration-for-3d-printing-develops-technology-and-stimulates-industry
     license: copyrighted, cited only
-    used_for: mock-ups about 20 cm long, 20 cm wide, 30 cm high; EBM corner mock-up photo
+    used_for: mock-ups about 20 x 20 x 30 cm; EBM corner mock-up photo; densities
 dimensions:
-  len:
-    value: 200.0
+  width:
+    value: 163.0
     unit: mm
-    source: 'S2: about 20 cm long'
-    uncertainty: +-20 %
-  wid:
-    value: 200.0
+    source: 'S1 fig. 10d: 163 mm along the top bar'
+    uncertainty: +-0
+  depth:
+    value: 161.0
     unit: mm
-    source: 'S2: about 20 cm wide'
-    uncertainty: +-20 %
+    source: 'S1 fig. 10d: 161 mm'
+    uncertainty: +-0
   height:
-    value: 300.0
+    value: 279.0
     unit: mm
-    source: 'S2: about 30 cm high'
-    uncertainty: +-20 %
-  wall:
+    source: 'S1 fig. 10d: 279 mm, the build height in fig. 10a'
+    uncertainty: +-0
+  body_w:
+    value: 89.0
+    unit: mm
+    source: 'S1 fig. 10b, scaled against the 163 mm bar: width of the body under it'
+    uncertainty: +-8
+  bar_h:
+    value: 43.0
+    unit: mm
+    source: S1 fig. 10b, scaled against the 279 mm height
+    uncertainty: +-5
+  bar_d:
+    value: 55.0
+    unit: mm
+    source: 'S1 fig. 10a, scaled: depth of the top bar'
+    uncertainty: +-10
+  valley_r:
     value: 20.0
     unit: mm
-    source: 'est.: box-section wall'
+    source: 'S1 fig. 10a: concave valley along the top of the bar, radius scaled'
+    uncertainty: +-6
+  front_set:
+    value: 12.0
+    unit: mm
+    source: 'S1 fig. 10b: the bar and the ridge stand proud of the front face (est. from the shading)'
+    uncertainty: +-6
+  win_w:
+    value: 46.0
+    unit: mm
+    source: 'S1 fig. 10b, scaled: width of the two windows and the bottom pocket'
+    uncertainty: +-5
+  win1_z:
+    value: 210.0
+    unit: mm
+    source: 'S1 fig. 10b, scaled: bottom of the upper window (23 mm tall, just under the bar)'
     uncertainty: +-8
-  man_d:
+  win2_z:
+    value: 118.0
+    unit: mm
+    source: 'S1 fig. 10b, scaled: bottom of the middle window (21 mm tall)'
+    uncertainty: +-8
+  win_depth:
+    value: 60.0
+    unit: mm
+    source: 'est.: window and pocket depth (dark in the photo)'
+    uncertainty: +-25
+  groove_z:
+    value: 180.0
+    unit: mm
+    source: 'S1 fig. 10b, scaled: center of the concave groove (48 mm tall)'
+    uncertainty: +-8
+  groove_r:
     value: 30.0
     unit: mm
-    source: 'est.: supply manifold bore along the beam'
-    uncertainty: +-10
-  branch_d:
-    value: 10.0
+    source: S1 fig. 10b, scaled from its 48 mm height and about 9 mm depth
+    uncertainty: +-8
+  ridge_z:
+    value: 103.0
     unit: mm
-    source: 'est.: branch channels to the finger seats'
+    source: 'S1 fig. 10b, scaled: center of the convex ridge (24 mm tall)'
+    uncertainty: +-6
+  pocket_h:
+    value: 81.0
+    unit: mm
+    source: 'S1 fig. 10b, scaled: bottom pocket height, from 3 mm above the base'
+    uncertainty: +-8
+  nozzle:
+    value: 18.0
+    unit: mm
+    source: 'S1 fig. 10b, scaled: the rectangular nozzle in the bottom pocket (18 x 37 mm)'
     uncertainty: +-4
-  n_branch:
-    value: 4
-    unit: count
-    source: est.
-    uncertainty: +-2
-  seat_w:
-    value: 40.0
+  top_pocket:
+    value: 60.0
     unit: mm
-    source: 'est.: finger seats (ribs) on top'
-    uncertainty: +-15
+    source: 'S1 fig. 10a, scaled: rectangular pocket in the top face (60 x 45 mm)'
+    uncertainty: +-10
+  top_pocket_depth:
+    value: 80.0
+    unit: mm
+    source: 'est.: deep in fig. 10a; its floor tapers at 31.5 deg, as in fig. 11'
+    uncertainty: +-30
+  slot_l:
+    value: 50.0
+    unit: mm
+    source: 'S1 fig. 10a, scaled: slot beside the pocket (50 x 12 mm)'
+    uncertainty: +-10
+  side_bore:
+    value: 30.0
+    unit: mm
+    source: 'S1 fig. 10b and 10d: round opening low on the side face under the bar, scaled'
+    uncertainty: +-8
+  tc_holes:
+    value: 6.0
+    unit: mm
+    source: 'S1 fig. 10d: row of four small holes on the side face (size est.)'
+    uncertainty: +-2
+  wall:
+    value: 8.0
+    unit: mm
+    source: 'est.: thinnest wall between features'
+    uncertainty: +-3
 plausible_features:
-- the box section
-- two manifolds with branches to transverse finger seats
-- all channel sizes
+- window, pocket and bore depths
+- the internal routing (none is drawn; the top pocket's tapered floor stands for fig. 11's 31.5 degree overhang)
+- the bar's depth and valley radius
 pins_down:
+- overall 163 x 161 x 279 mm, built 279 mm tall (S1 fig. 10)
+- a top bar overhanging the body on one side, supported to the plate in the SLM build (S1 fig. 10a)
+- 'front face: two windows, a concave groove, a ridge with two ring grooves and a deep bottom pocket holding a rectangular
+  nozzle (S1 fig. 10b, 10d)'
+- 'top face: a rectangular pocket and a slot beside a concave valley (S1 fig. 10a)'
 - 316L(N) ITER-grade powder printed by SLM (99.9 % dense) and EBM (99.8 % dense) (S2)
-- mock-ups about 20 x 20 x 30 cm (S2)
 still_guessed:
-- the whole internal layout
+- depths of every pocket and bore
+- the internal coolant routing
+- feature sizes to +-5-10 mm
 model:
   bbox_mm:
-  - 200.0
-  - 200.0
-  - 315.0
-  volume_mm3: 5542665.6
+  - 163.0
+  - 161.0
+  - 279.0
+  volume_mm3: 3194021.4
   valid_solid: true
-  mass_g_in_original_material: 44064.2
-  mass_g_in_AlSi10Mg: 14798.9
-  stl_triangles: 2936
+  mass_g_in_original_material: 25392.5
+  mass_g_in_AlSi10Mg: 8528.0
+  stl_triangles: 2924
 ft1:
   beds:
     T3 (112 x 51 mm, 11 mm tall):
-      scale: 0.055
-      up_axis: x
+      scale: 0.0683
+      up_axis: y
       turn_deg: 0.0
       footprint_mm:
-      - 200.0
-      - 315.0
-      height_mm: 200.0
+      - 163.0
+      - 279.0
+      height_mm: 161.0
       fits_full_size: false
     D40 (39.8 mm, 15 mm tall):
-      scale: 0.075
-      up_axis: x
-      footprint_dia_mm: 368.05
-      height_mm: 200.0
+      scale: 0.0932
+      up_axis: y
+      footprint_dia_mm: 323.13
+      height_mm: 161.0
       fits_full_size: false
     D25 (24.8 mm, 15 mm tall):
-      scale: 0.0569
-      up_axis: y
-      footprint_dia_mm: 365.72
-      height_mm: 200.0
+      scale: 0.0646
+      up_axis: x
+      footprint_dia_mm: 322.12
+      height_mm: 163.0
       fits_full_size: false
   margin_mm: 2.0
   fits_full_size_on: []
   best_bed: D40 (39.8 mm, 15 mm tall)
-  best_scale: 0.075
+  best_scale: 0.0932
   fine_features:
-  - 'smallest channel/hole 0.75 mm at 0.075 scale: near FT-1''s resolution (< 0.8 mm, est.)'
-  verdict: does not fit full size; best is 0.075x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+  - 'smallest channel/hole 0.559 mm at 0.0932 scale: near FT-1''s resolution (< 0.8 mm, est.)'
+  verdict: does not fit full size; best is 0.0932x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
 files:
   step: iter-first-wall-beam-slm-ebm-316ln-mockups.step
   stl: iter-first-wall-beam-slm-ebm-316ln-mockups.stl
   render: render.png
-section_suggestion: a 50 x 45 x 11 mm slice through one finger seat and its branches, full size
+section_suggestion: an 11 mm slice through the bottom pocket and its rectangular nozzle, full size

@@ -152,9 +152,10 @@ means many printed sub-segments joined together, or wire and directed-energy pro
 
 **Price (est.).** F4E's two first-wall panel contracts are each "in the range of 100 million EUR" for 27 series and
 3 pre-series panels ([F4E, 2021-02-11](https://fusionforenergy.europa.eu/news/european-production-of-iter-first-wall-panels-starts)),
-about EUR 3.3 million a panel including the production line (est.). No printed-part prices are public. A 20 x 20 x 30 cm first-wall beam at about half solid holds about 47 kg of
-steel (est.: 12 L x 7.9 kg/L x 0.5); at $100-300/kg for printed and finished stainless (est.), it costs about
-$5,000-15,000. ORNL's 150 lb (68 kg) WAAM shield demonstrator at $50-150/kg for wire-arc deposition and machining
+about EUR 3.3 million a panel including the production line (est.). No printed-part prices are public. The printed first-wall beam mock-up is 163 x 161 x 279 mm (S1 fig. 10 of
+[its row](iter-first-wall-beam-slm-ebm-316ln-mockups/RECONSTRUCTION.md)), and its grade-C reconstruction holds about
+25 kg of steel (est.: 3.2 L x 7.95 kg/L); at $100-300/kg for printed and finished stainless (est.), it costs about
+$2,500-7,500. ORNL's 150 lb (68 kg) WAAM shield demonstrator at $50-150/kg for wire-arc deposition and machining
 (est.) is about $3,000-10,000.
 
 **What a new alloy or faster qualification would change.** This is where material data limit adoption most. The

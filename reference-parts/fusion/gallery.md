@@ -2,7 +2,7 @@
 
 49 reconstructions of the 49 parts in [`catalog.md`](catalog.md) (issue 577). Each render is our own CadQuery model (isometric view and half section, cut faces orange), not a photo of the part. Click a render for the part's `RECONSTRUCTION.md`: sources, method, every dimension with its source and uncertainty, and how to print it on FT-1.
 
-**Fidelity grades:** A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known dimension; D envelope or plausible shape. Counts: A 0, B 12, C 18, D 19.
+**Fidelity grades:** A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known dimension; D envelope or plausible shape. Counts: A 0, B 12, C 19, D 18.
 
 **FT-1:** 6 fit a bed at full size; the rest list the largest scale that fits and a full-size section that does (beds: T3 plate 112 × 51 mm with 11 mm builds, Ø40 plate with 15 mm builds, Ø25 sleeve; 2 mm margin assumed).
 
@@ -187,11 +187,11 @@ Sources: [S1](https://doi.org/10.1088/2058-6272/ad3c6b) Design of a 3D-printed l
 
 Sources: [S1](https://doi.org/10.1088/1741-4326/ac486a) Development and testing of an additively manufactured lattice for DEMO limiters (Nucl. Fus
 
-### ITER first-wall beam corner mock-up, SLM and EBM in 316L(N)-IG (grade D)
+### ITER first-wall beam mock-up, SLM and EBM in 316L(N)-IG (grade C)
 
 [<img src="iter-first-wall-beam-slm-ebm-316ln-mockups/render.png" width="640" alt="render of iter-first-wall-beam-slm-ebm-316ln-mockups">](iter-first-wall-beam-slm-ebm-316ln-mockups/RECONSTRUCTION.md)
 
-**Grade D** · LPBF (SLM) and EB-PBF (EBM), compared side by side [S1][S2] · 316L · 200 × 200 × 315 mm · FT-1: 0.075x on D40 · status: tested (feasibility mock-ups and material tests) · [`iter-first-wall-beam-slm-ebm-316ln-mockups/`](iter-first-wall-beam-slm-ebm-316ln-mockups/RECONSTRUCTION.md)
+**Grade C** · LPBF (SLM) and EB-PBF (EBM), compared side by side [S1][S2] · 316L · 163 × 161 × 279 mm · FT-1: 0.093x on D40 · status: tested (feasibility mock-ups and material tests) · [`iter-first-wall-beam-slm-ebm-316ln-mockups/`](iter-first-wall-beam-slm-ebm-316ln-mockups/RECONSTRUCTION.md)
 
 Sources: [S1](https://doi.org/10.1016/j.fusengdes.2017.01.032) Additive manufacturing of ITER first wall panel parts by two approaches: selective laser m · [S2](https://fusionforenergy.europa.eu/news/f4es-collaboration-for-3d-printing-develops-technology-and-stimulates-industry) F4E's collaboration for 3D printing develops technology and stimulates industry
 
