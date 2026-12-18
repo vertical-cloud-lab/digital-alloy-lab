@@ -2388,6 +2388,9 @@ targets:
       parts, which its own staff call a work in progress.
     letter_part: >-
       F-22 cockpit kick-panel bracket, as an example of printed corrosion-proof brackets for aging fleets
+    letter_volume_hint: >-
+      REACT printed 30 TF33 anti-ice gaskets and cut administrative lead time from 120-136 to 14-21 days (Aug 2020):
+      https://www.af.mil/News/Article-Display/Article/2298254/tinker-afb-units-produce-first-3d-printed-engine-component/
     letter_qualification_route: >-
       Depot engineering approval; standard inspection criteria for printed metal parts still being developed.
     letter_they_provide: Reverse-engineering and depot test support; a second Air Force end user.
