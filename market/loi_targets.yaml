@@ -2174,12 +2174,14 @@ targets:
     target_type: airframe-oem
     relation_to_part: >-
       makes: Spirit, Boeing-owned since Dec 8, 2025, builds the 787 engine pylons in Wichita and the 737 pylon (part
-      of the 737 shipset, a model built in Wichita); Boeing Commercial Airplanes is also one of the JMADD L-PBF Ti-6Al-4V
-      build sites.
+      of the 737 shipset, a model built in Wichita); Boeing Commercial Airplanes is also one of the JMADD L-PBF
+      Ti-6Al-4V build sites. In Dec 2018 Spirit announced its first printed titanium structural part for the 787: a
+      back-up fitting for an access-door latch in the forward fuselage, printed by Norsk Titanium and machined and
+      finished in Wichita.
     role_to_approach: propulsion structures manufacturing engineering lead, Wichita; Boeing additive manufacturing lead
     email_hook: >-
-      Spirit, now Boeing, builds the 787 engine pylons in Wichita, and Boeing is a JMADD build site for printed
-      Ti-6Al-4V.
+      Spirit, now Boeing, finished its first printed titanium 787 fitting in Wichita in 2018 and builds the 787 pylons
+      there; Boeing also builds JMADD's Ti-6Al-4V specimens.
     gain: >-
       Printed Ti pylon brackets and fittings studied at small scale with monitoring data, before committing production
       machines.
@@ -2201,12 +2203,16 @@ targets:
       https://militaryaerospace.com/commercial-aerospace/article/55336981/boeing-and-airbus-close-acquisitions-of-major-spirit-aerosystems-operations
     - >-
       https://wichita.edu/industry_and_defense/NIAR/Documents/5511.001-Joint-Metal-Additive-Database-Defenition-JMADD-AFRL-2024-1140.pdf
+    - https://www.airframer.com/news/release/spirit-aerosystems-to-deliver-first-3d-printed-commercial-aircraft-part
     notes: >-
-      Boeing's release is dated Dec 8, 2025 and says Spirit's commercial operations in Wichita, Dallas, Tulsa and Prestwick
-      begin integrating into Boeing. Spirit's program page says the 787 engine pylons are built in Wichita; it lists
-      strut work (777, 747-8, KC-46A, A220) without naming the site, so strut making in Wichita is not confirmed. Military
-      Aerospace (Dec 9, 2025) says A220 pylon production moves from Wichita to Toulouse, France, with no transfer date.
-      The Spirit page is undated; the 10,000th 737 shipset (Feb 2018) is on it.
+      Boeing's release is dated Dec 8, 2025 and says Spirit's commercial operations in Wichita, Dallas, Tulsa and
+      Prestwick begin integrating into Boeing. Spirit's program page says the 787 engine pylons are built in Wichita;
+      it lists strut work (777, 747-8, KC-46A, A220) without naming the site, so strut making in Wichita is not
+      confirmed. Military Aerospace (Dec 9, 2025) says A220 pylon production moves from Wichita to Toulouse, France,
+      with no transfer date. The Spirit page is undated; the 10,000th 737 shipset (Feb 2018) is on it. The 787 fitting
+      is from Spirit's release of 21 Dec 2018, read on airframer.com on 18 Dec 2026 (Spirit's own page came back
+      empty); it calls the part Spirit's first additive-manufactured titanium structural component for the 787 and
+      does not mention certification.
   - part_id: P4-pylonbracket
     target: Howmet Aerospace (formerly Arconic Inc.)
     short_name: Howmet Aerospace
@@ -2647,9 +2653,13 @@ targets:
     sources:
     - https://www.aflcmc.af.mil/RSO-AdvM/
     - https://www.aflcmc.af.mil/Portals/79/RSO%20reports/RSO-2022-Annual-Report.pdf
+    - https://militaryaerospace.com/computers/article/55271303/3d-printing-for-flight-critical-aircraft-parts
     notes: >-
-      Read through the lab's browser route (the af.mil pages refuse the runner). The branch page lists its leaders, but
-      none spoke on the part, so role only.
+      Read through the lab's browser route (the af.mil pages refuse the runner). The branch page lists its leaders,
+      but none spoke on the part, so role only. Related: in Feb 2025 AFLCMC asked industry for white papers on how to
+      qualify AM vendors for parts with airworthiness considerations (RFI FA8684-QAMVAP, responses due 22 Apr 2025;
+      Military & Aerospace Electronics, 28 Feb 2025). The report names no office within AFLCMC, so whether the RSO
+      runs it is not confirmed.
   - part_id: P5-kickbracket
     target: Oklahoma City Air Logistics Complex (USAF)
     unit_or_program: REACT (Reverse Engineering and Critical Tooling) lab
