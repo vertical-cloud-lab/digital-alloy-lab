@@ -128,13 +128,11 @@ then the higher value).
 - **Names** only where a linked public source shows the person speaking on the part or its family; otherwise a
   role. Never staff at government labs or at the lab's partners. Titles from past years may be out of date.
 - **No contact details:** no e-mail addresses, phone numbers or street addresses; the build fails on one.
-- **Every row was read twice** against its own sources, the second time on 18 Dec (pages that refuse the runner
-  through the lab's browser route or an Internet Archive copy). That reading corrected most rows and changed five
-  scores, and three more changed later that day as sources turned up: BAE's and MDA Space USA's P6 values fell by
-  one, and Solar Turbines' rose by one. All 60 rows are `verified`: every fact was read on a source page, and open
-  questions and the lab's own proposals are marked in the notes. All 269 source links were checked on 18 Dec (215
-  from a script, the rest through an archive copy, the lab's browser route, a fetch, USPTO's patent search or the
-  DOI's metadata); only BAE's two WSF-M pages could not be reached.
+- **Every row was read twice** against its own sources, the second time on 18 Dec, which corrected most rows and
+  changed eight scores (each is in the commit history). All 60 rows are `verified`: every fact was read on a source
+  page (through the lab's browser route, an Internet Archive copy or USPTO's patent search where a page refuses the
+  runner), and open questions and the lab's own proposals are marked in the notes. All 269 source links were checked
+  on 18 Dec; only BAE's two WSF-M pages could not be reached.
 - **Volumes** are thread 1's estimates (issue 570, PR #591: `market/part_volumes.csv` at `d9b69bc6`), plus figures
   specific to the target; rebuild with `--volumes <file> --volumes-ref <commit>`. In the letters the volume is a
   note for the drafter; the signer states their own need.
