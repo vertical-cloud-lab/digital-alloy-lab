@@ -7,7 +7,7 @@ guide laser, on the strength of these drafts alone.**
 These are the procedures the every-step video ([`../video/every-step/`](../video/every-step/README.md),
 https://youtu.be/fHOmK-BAYaE) shows as missing, in red GAP banners ([`GAPS.md`](../video/every-step/GAPS.md)). Issue
 491 asked for them; issue 476's follow-up 9 ([`FOLLOWUPS.md`](../video/every-step/FOLLOWUPS.md)) first listed them.
-Version 0.1 of each, 2026-12-17.
+Version 0.1 of each, 2026-12-17; version 0.2 of each, 2026-12-18, after four independent reviews (§6).
 
 **How they are labeled.** Every number says where it comes from: *source* (a file or page, named), *model* (a
 calculation in the repo), *estimate* (a judgment, to be checked) or *gap* (not settled anywhere yet). The questions only
@@ -18,13 +18,13 @@ draft says what it assumes until the answer comes.
 
 | ID | Procedure | Closes (beat, time in the video) | Waits on |
 |---|---|---|---|
-| [P-01](01-receiving.md) | Receiving and inspection: every box, the used laser chain, measuring on arrival, cylinders and powder | 1.0101 (0:19:53) | EHS for hazardous receipts (EHS-R1 to R3); the ordering run for the receiving address and storage plan (1.0119) |
-| [P-06a](06a-operating-sop.md) | **Operating SOP**, with the posted emergency section | 6.0011 (2:14:14), the SOP; settles 8.0008 as a daily proof test | the LSO and EHS (LSO-O1 to O5, EHS-O1 to O3); BYU's SOP template |
-| [P-06b](06b-service.md) | **Service procedure**: box open, guide laser only; lockout by task; checks after service | 6.0011, the service procedure | the LSO (LSO-V1 to V3), EHS (EHS-V1, V2); IPG's manual for the discharge time |
-| [P-06c](06c-training-records.md) | **Training and training records**: levels A to D and L (alignment), checklists, refreshers | 6.0011, the training records; 8.0063; the LSO's e-mail (alignment training and its records) | the LSO's laser course and list format (LSO-O3, LSO-T1, LSO-L1); EHS (EHS-T1 to T3) |
-| [P-06d](06d-alignment.md) | **Alignment**: the beam path, the scan field, the focus and the power; the guide laser only with the box open; tasks A1 to A16 with their pass marks; the alignment log | the LSO's e-mail of 2026-12-16 (written alignment procedures) | the LSO (LSO-L1 to L3); IPG's manual (the guide laser); PR 508's pass marks |
-| [P-06e](06e-emission-light-signs.md) | **The emission light, the laser signs and the labels**: what lights when, the daily check, every sign and label with its wording and place | the LSO's e-mail (an emission light and signage) | the LSO (LSO-S1 to S4); EHS for the room's door (EHS-I4) |
-| [P-06f](06f-lockout-tagout.md) | **Lockout/tagout**: FT-1's energies (E1 to E12), the lockout points by task, the steps, the meter test, group and shift lockout, the yearly inspection | the LSO's e-mail (lockout where maintenance has a shock hazard); replaces P-06b §4's table | EHS (EHS-V1, V2, EHS-L1 to L4) |
+| [P-01](01-receiving.md) | Receiving and inspection: every box, the used laser chain, measuring on arrival, cylinders and powder | 1.0101 (0:19:53) | EHS for hazardous receipts, the cylinder and the powder (EHS-R1 to R4); the LSO before the laser is powered (LSO-R1); the ordering run for the receiving address and storage plan (1.0119) |
+| [P-06a](06a-operating-sop.md) | **Operating SOP**, with the posted emergency section | 6.0011 (2:14:14), the SOP; settles 8.0008 as a daily proof test | the LSO and EHS (LSO-O1 to O8, EHS-O1 to O8); BYU's SOP template |
+| [P-06b](06b-service.md) | **Service procedure**: box open, guide laser only; lockout by task; checks after service | 6.0011, the service procedure | the LSO (LSO-V1 to V3), EHS (EHS-V1, V2, A1, O8); IPG's manual for the discharge time |
+| [P-06c](06c-training-records.md) | **Training and training records**: levels A to D and L (alignment), checklists, refreshers | 6.0011, the training records; 8.0063; the LSO's e-mail (alignment training and its records) | the LSO's laser course and list format, and the first alignment team (LSO-O3, LSO-T1, LSO-L1, LSO-L7); EHS (EHS-T1 to T3) |
+| [P-06d](06d-alignment.md) | **Alignment**: the beam path, the scan field, the focus and the power; the guide laser only with the box open; tasks A1 to A16 with their pass marks; the alignment log | the LSO's e-mail of 2026-12-16 (written alignment procedures) | the LSO (LSO-L1 to L7; **L4, L5 and L7 before S2's first emission**: the board's beam permit has no permitted path before the gas and G6 exist); IPG's manual (the guide laser); PR 508's pass marks |
+| [P-06e](06e-emission-light-signs.md) | **The emission light, the laser signs and the labels**: what lights when, the daily check, every sign and label with its wording and place | the LSO's e-mail (an emission light and signage) | the LSO (LSO-S1 to S5, LSO-L5); the station's LASER START and PERMIT RESET (PR 506); EHS for the room's door (EHS-I4) |
+| [P-06f](06f-lockout-tagout.md) | **Lockout/tagout**: FT-1's energies (E1 to E12), the lockout points by task, the steps, the meter test, group and shift lockout, the yearly inspection | the LSO's e-mail (lockout where maintenance has a shock hazard); replaces P-06b §4's table | EHS (EHS-V1, V2, EHS-L1 to L4, EHS-O8: the room O₂ monitor goes dark with the cabinet's lockout) and the LSO (LSO-V3) |
 | [P-07a](07a-hopper-fill.md) | Drying, weighing out (in the glove bag) and **filling the hopper** (in the box, by default; filling it off the machine and what that needs) | 7.0016 (2:42:40); 7.0011 and 7.0014 in part | EHS on PPE (EHS-P1 to P4); the hopper run for the capacity and drying setting |
 | [P-07b](07b-spill-response.md) | **Spill response**, built on PR 266's fire steps | 7.0017 (2:42:56) | EHS on spill size and waste (EHS-S1 to S3) |
 | [P-07c](07c-cup-overflow-refill.md) | **The calibration cup and the overflow**; refilling and emptying during a build | 7.0020 (2:43:44), 7.0071 (2:56:56), 7.0013's "not written" rows | `ftctl`: calibration from IDLE, and hold and resume; the CAD: the T3 cup (§4 below) |
@@ -45,7 +45,10 @@ P-06d, P-06f's energy table (§3) on one page, the authorized-user list from P-0
 **The LSO's e-mail of 2026-12-16** asked for four things, and each has a draft: written alignment procedures (P-06d),
 alignment training and its records (P-06c's level L, `forms/alignment-log.csv`), an emission light and signage
 (P-06e), and lockout wherever maintenance has a shock hazard (P-06f). P-06b, the service procedure, is the written
-maintenance procedure the LSO's office also asked for (`budget-35k/README.md`, "Kept").
+maintenance procedure the LSO's office also asked for (`budget-35k/README.md`, "Kept"). After the independent review
+of these four (§6), three of the LSO's answers come before S2's first emission: how the scan controller board's beam
+permit is made before the gas exists (LSO-L4), a PERMIT RESET outside the board's box (LSO-L5), and who may align
+before anyone holds level L (LSO-L7).
 
 ## 2. The forms
 
@@ -94,10 +97,15 @@ keys some of its decisions by those numbers (B0501, B0207 and others). Adding ro
 budget thread's tooling; these rows are ready for it to take in.
 
 The remaining-gaps run (issue 495, PR 517, open) plans its own balance, sieve and vacuum oven: where both exist, its
-part numbers win, and these rows only say what the procedures need from them. On its branch (read 09:31 UTC,
-2026-12-17) the balance (P4, an Ohaus Scout STX223, $889.99) and the same Gilson sieve stack (P5, $186.70) are marked
-`now`, and the vacuum oven (P3) `later` (*source*: its `parts.csv`). If it merges that way, the balance and sieve rows
-here drop out, and so does P-07f's "no sieve, no reuse".
+part numbers win, and these rows only say what the procedures need from them. On its branch (read 02:07 UTC,
+2026-12-18) the balance (P4, an Ohaus Scout STX223) and the same Gilson sieve stack (P5) are rows at $0 under the
+cap, "already in the lab": the lab's own balance if it reads 0.01 g with 200 g on it, and the atomizer lab's 63 µm
+sieve if it is stainless and can be kept for AlSi10Mg (*source*: its `budget-35k/decisions.csv`). The build powder
+(P2, 10 kg, $830) and its hazmat freight (about $100) are `now`, paid for by moving the second cylinder's header
+set (G2b) to `later`; the vacuum oven (P3) and the HEPA gauge (G4b) are `later`; and its headroom is $43. With this
+branch's +$20 plug lockout, the two together would leave about $23 (*model*: the two branches' totals). If it merges
+that way, the balance and the sieve here are the lab's, P-07f's sieve check is of the lab's sieve, and the borrowed
+balance in finding 15 is settled.
 
 ## 4. Findings for other threads
 
@@ -135,26 +143,31 @@ Found while drafting; not changed here, because each belongs to another run.
     G6 cut: "the lid opens after a timed air purge"). `ftctl` reads it (`o2_pct`) in three places: the vent waits for
     19.5 % before SAFE TO OPEN (`supervisor.py`), a lost signal faults (O2_HIGH), and the trace cell (G5) is opened to
     the exhaust only once the percent sensor reads under 1.5 %, so the cell never sees air. Without G6, `ftctl` needs
-    a timed vent and another way to keep the trace cell out of air. For the supervisor thread (issue 490, PR 510) and
-    the budget thread (issue 544). P-06b §3 marks it as a gap.
+    a timed vent and another way to keep the trace cell out of air. The scan controller board needs it too: its beam
+    permit P1 waits for the sample valve, which opens only below 1.5 %, so without G6 the board never permits the
+    beam (finding 20). For the supervisor thread (issue 490, PR 510) and the budget thread (issue 544). P-06b §3
+    marks it as a gap.
 11. **The stack light's green tier has two names:** READY in `cad/ft_electrical.py`, SAFE TO OPEN in
     `control/io-list.csv` and `ftctl` (BEACON at SAFE_TO_OPEN). [P-06e](06e-emission-light-signs.md) uses SAFE TO
-    OPEN. For the CAD and wiring thread.
+    OPEN. In the `now` set it never lights, since SAFE TO OPEN waits for G6 (finding 10), so P-06e and P-06c say
+    never to open on green alone. For the CAD and wiring thread.
 12. **`ftctl` doesn't check the emission indicator's own signal.** `arm()` waits for the laser's status bit after EMON,
-    not for LASER_EMISSION, the opto input on the output that lights the red lamp; waiting for both would catch a
-    broken indicator wire before the first layer ([P-06e](06e-emission-light-signs.md) §7). For the supervisor thread.
+    not for LASER_EMISSION, the opto input on the output that lights the red lamp. The two are parallel branches of
+    one output, so waiting for both would catch a dead output or its feed before the first layer, not a dead lamp
+    ([P-06e](06e-emission-light-signs.md) §7). For the supervisor thread.
 13. **`ftctl` expects the thermocouples the $35,000 plan defers** (MON6 and C7, `budget-35k/README.md`, the extra
     thermocouples' cut, after the first coupons). `supervisor.py` faults TC_OPEN when the window ring's, the beam
-    tube's or the box air's thermocouple reads open (the MCC 134's channels 0 to 2, `control/io-list.csv` P-02), so as
-    written it won't run without them. Three watches go with them: the window ring's warning at 55 °C and stop at 65
-    °C (a fouled cover slide), the beam tube's STRAY_BEAM at 60 °C, and the box air's hold at 45 °C and stop at 50 °C,
-    which keep the Zaber stages inside their 50 °C rating (`config.py`). The 75 °C bimetal switches on the tube and
-    the ring (S6) stay in the chain as the backstop (io-list S-12). Either `ftctl` gets a setting for the missing
-    channels and the stages' temperature is watched another way, or the two patches with their plugs, sockets and
-    cable (B0492, B0444, B0445, B0498: $168.64) come back into `now` with a matching cut: they fitted the $234 left on
-    2026-12-17, but not the $29 left since the scan controller board came in (2026-12-18). The box-air probe and its
-    union (B0491, B0448) add $120 more. The patches' maker quotes 14 weeks (Digi-Key, read 2026-12-17), so `later`
-    means months. For the budget thread (issue 544) and the supervisor thread (issue 490, PR 510).
+    tube's, the box air's or the stage body's thermocouple reads open (the MCC 134's channels 0 to 3,
+    `control/io-list.csv` P-02), so as written it won't run without them. The stage body's (channel 3) has no
+    `bom-full/` row at all, `now` or `later` (*gap*). Three watches go with them: the window ring's warning at 55 °C and
+    stop at 65 °C (a fouled cover slide), the beam tube's STRAY_BEAM at 60 °C, and the box air's hold at 45 °C and stop
+    at 50 °C, which keep the Zaber stages inside their 50 °C rating (`config.py`). The 75 °C bimetal switches on the
+    tube and the ring (S6) stay in the chain as the backstop (io-list S-12). Either `ftctl` gets a setting for the
+    missing channels and the stages' temperature is watched another way, or the two patches with their plugs, sockets
+    and cable (B0492, B0444, B0445, B0498: $168.64) come back into `now` with a matching cut: they fitted the $234 left
+    on 2026-12-17, but not the $29 left since the scan controller board came in (2026-12-18). The box-air probe and its
+    union (B0491, B0448) add $120 more. The patches' maker quotes 14 weeks (Digi-Key, read 2026-12-17), so `later` means
+    months. For the budget thread (issue 544) and the supervisor thread (issue 490, PR 510).
     [P-06a](06a-operating-sop.md) §5 marks it as a gap.
 14. **What closes the camera and light ports' places until their blocks come?** The $35,000 plan defers the port
     blocks, windows and seals (MK-19, MK-20, MK-21: "the port places stay clear"; `lean/README.md` "Keep the ports'
@@ -166,10 +179,10 @@ Found while drafting; not changed here, because each belongs to another run.
 15. **No 0.001 g balance in the `now` set.** P-07a weighs each build's powder, and P-07c's dose calibration weighs a
     0.050 g layer and a 0.100 g dose (*model*, beat 7.0019), so both need milligrams (GAPS.md 6.0074 asks for the
     same). parts.csv's `now` rows and `bom-full/` have no balance. The procedures' pick, an A&D EJ-123, is $410
-    (*source*: Scales Plus, read 2026-12-17); PR 517 marks its own, P4, `now` at $889.99. Neither fits the $29 left
-    under the cap, so the drafts borrow a balance until the budget thread places one
-    ([`tools-and-supplies.csv`](tools-and-supplies.csv)). For the budget thread (issue 544) and the remaining-gaps
-    thread (issue 495, PR 517).
+    (*source*: Scales Plus, read 2026-12-17), which doesn't fit the $29 left under the cap, so the drafts borrow a
+    balance ([`tools-and-supplies.csv`](tools-and-supplies.csv)). PR 517 (read 2026-12-18) now counts the lab's own
+    balance at $0 if it reads 0.01 g with 200 g on it (§3); P-07a's and P-07c's 0.001 g readings need a check of that
+    balance's readability too. For the budget thread (issue 544) and the remaining-gaps thread (issue 495, PR 517).
 16. **No argon for the glove bag during a HEPA change.** [P-06f](06f-lockout-tagout.md)'s lockout for the HEPA task
     closes FT-1's one cylinder (E8), and no hose from a cylinder to the bag is drawn ([P-07a](07a-hopper-fill.md) §1).
     So [P-08a](08a-hepa-change.md) §4 step 8 has no argon for the bag, and the element isn't changed after an aluminum
@@ -183,6 +196,30 @@ Found while drafting; not changed here, because each belongs to another run.
 18. **The chiller's loss-of-water time isn't modeled.** Beat 8.0068's 1.6 to 2.9 min before the laser stops is for the
     building's chilled-water loop (L10w), which is `later`; the `now` set has the TEYU CW-6000DN chiller in its place
     (`budget-35k/adds.csv` A06) ([P-07i](07i-attendance.md) §2.C). For the cooling thread.
+19. **The room O₂ monitor runs on FT-1's cabinet supply.** S4 (a Macurco OX-6) is on the cabinet's 24 V
+    (`control/power-budget.csv`, "2 x OX-6"; io-list G-07), and it is CB 154's only O₂ monitor (S4's note), so locking
+    out or unplugging the cabinet, or a power cut (PR 500's `install/ups.md`), leaves the room with none, the
+    atomizer's argon included. [P-06f](06f-lockout-tagout.md) §3 E6 bleeds the argon before the cabinet is locked and
+    uses no argon while the monitor is dark (EHS-O8). For the wiring thread (PR 506): a supply no FT-1 lockout
+    touches.
+20. **The scan controller board can't permit the beam at S2.** Its permit P1 needs the trace O₂ analyzer's relay and
+    the sample valve's coil (`control/scan-controller/design/spec.md`, P1). At S2 neither exists (`cad/README.md`:
+    the gas comes at FT-0), and from FT-0 on the sample valve opens only once G6 reads under 1.5 %, and G6 is cut.
+    [P-06d](06d-alignment.md) allows only an LSO-approved, labeled test plug on the permit's inputs (LSO-L4), never a
+    function generator or a jumper on the laser's modulation input, as PR 556's plan for the laser's 30-day check
+    drafts. For issue 551 and PR 556.
+21. **The power ladder holds the gate past the board's dwell limit.** PR 508's `power_ladder` circles the dump in 5 s
+    lists with the gate on, and the board ends any single gate-on after about 100 ms (430 ms with JP2), latching the
+    permit off. The lists need breaking into short gates, with the duty in the calorimetric power. PR 508's burned
+    grid also includes 8 crosses inside the 15 mm back-reflection keep-out. For the commissioning thread (PR 508).
+22. **The operator station is short of buttons.** The `now` box (B0426) has four holes: the E-stop, the key, SAFETY
+    RESET and the EMISSION ON lamp. There is no LASER START (io-list S-14), the key bought (B0435) is 1 NO + 1 NC where
+    io-list S-11 needs 3 NO, and the board's J9 PERMIT RESET is on no station, so a RESET means opening the board's
+    box ([P-06e](06e-emission-light-signs.md) §7 finding 3; LSO-L5). PR 506's station has START. For the wiring
+    thread (PR 506) and issue 551, inside the cap or as a named cut.
+23. **`ftctl` can't open one argon valve by hand.** A lockout of the cabinet needs the argon line bled first, while
+    the 24 V valves can still open ([P-06f](06f-lockout-tagout.md) §5 step 3), and the vent after a safe stop is by
+    hand (finding 2). For the supervisor thread (PR 510).
 
 ## 5. What these drafts don't settle
 
@@ -199,7 +236,26 @@ against the PR when it merges.
 | The disc's screw torque and its tool | the fasteners run | issue 485, PR 498 | 0.15 N·m for the Ø40 disc's M2 flat heads (Wera 7430), 0.45 N·m for the T3 substrate's M3 socket heads (Wera 7440). [P-07d](07d-substrate-disc.md) uses them |
 | Hold and resume, and the other `ftctl` requests in §4 | the supervisor run | issue 490, PR 510 | HELD and resume, off by default until the LSO's and EHS's review; the plate stays hot in a hold; a UPS read over NUT. §4 items 2-5 stand (see [P-07c](07c-cup-overflow-refill.md) §4) |
 
-## 6. Sources read for these drafts
+## 6. The independent reviews (2026-12-18)
+
+Version 0.1 was reviewed by four reviewers who hadn't written it, each reading the drafts against the repo and the
+sibling PRs: the receiving, the SOP, the service procedure, the questions and the forms (30 findings); chapter 7
+(21); chapter 8, the tools list and this index (28); and the LSO's four, P-06c to P-06f, with their forms (30, six of
+them must-fix). Version 0.2 of each draft is the result. The findings that change how FT-1 is run, rather than how a
+draft reads, are §4's items 19 to 23, the questions they raised (EHS-O8, EHS-R4, EHS-W5, LSO-L4 to LSO-L7, LSO-S5
+and others), and these:
+- the hopper is filled in the box, not in the glove bag; powder is weighed out in the glove bag
+  ([P-06a](06a-operating-sop.md), [P-07a](07a-hopper-fill.md));
+- the room O₂ alarm closes only FT-1's two argon valves: the cylinder and the line up to them stay pressurized
+  (P-06a §9.2, EHS-O6);
+- the powder is ordered as 10 kg, shipped hazmat, so the room's 5 lb notice comes before the order
+  ([P-01](01-receiving.md) §6.2, EHS-R4); no cylinder is accepted before its wall bracket is anchored (EHS-R1);
+- first light is at 10, 25 and 50 % first, never straight to full power (P-01 §5.1);
+- the labels say "Invisible laser radiation" ([P-06e](06e-emission-light-signs.md) §4);
+- wipes for aluminum dust are oil-damp, never water-damp, since wet aluminum fines in a closed can make hydrogen
+  (EHS-W5).
+
+## 7. Sources read for these drafts
 
 Besides the repo's own files (each draft names them):
 - NIH Division of Safety, *Standard Operating Procedure (SOP) for 3D Printers with Metal Powders* (template,
@@ -213,5 +269,7 @@ Besides the repo's own files (each draft names them):
   §6 for NFPA 660's text. The NFPA standards themselves need an account and weren't read.
 - BYU's Risk Management and Safety policy, as `desktop-lpbf/notes/2026-11-20-safety-sources.md` quotes it (incident
   reporting).
+- 29 CFR 1910.147 and 1910.333, and 21 CFR 1040.10, on Cornell's LII (read 2026-12-17 and 2026-12-18): the lockout
+  procedure's elements in full, the backfeed test, and the "invisible" label wording ((g)(8)).
 
 Edison was not used: its task API returned "402 Payment Required" on 2026-12-17.
