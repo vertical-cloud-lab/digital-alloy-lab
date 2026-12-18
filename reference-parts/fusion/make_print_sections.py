@@ -51,9 +51,12 @@ SECTIONS = {
          "1.5 mm of the base plate (11 mm in all, T3); print it base down, same alloy as FT-1's 316L"),
     ],
     "w7x-lpbf-316l-endoscope-pinhole-head": [
-        ("front-plate-3ch-30x32", "box", dict(x0=-15, x1=15, y0=18, y1=50, z0=0, z1=8), 1.0,
-         "a 30 x 32 x 8 mm piece of the front plate beside the pinhole, full size: three of the six 4 mm channels at "
-         "8 mm pitch inside the 8 mm plate, open at both ends for flushing, and the edge of the pinhole cone; print it flat, in 316L like the original"),
+        ("six-channel-band-26x80", "box", dict(x0=31, x1=57.5, y0=-40, y1=40, z0=0, z1=8), 1.0,
+         "a 26.5 x 80 x 8 mm band of the front plate, full size: all six 3.45 mm channels at 5.5 mm pitch inside the "
+         "8 mm plate (S1's wall and channel sizes), open at both ends for flushing; print it flat, in 316L like the original"),
+        ("pinhole-flare-60x42", "box", dict(x0=-30, x1=30, y0=-21, y1=21, z0=0, z1=8), 1.0,
+         "a 60 x 42 x 8 mm piece of the front plate around the 10 x 28 mm elliptical pinhole (S1), with its outward "
+         "120 degree flare: a test of the thin edge and the 30 degree overhang when printed flat"),
     ],
     "fzj-ipt-lmdw-tungsten-deposit-pfc-mockups": [
         ("tile-with-crossed-beads", "box", dict(x0=81.5, x1=108.0, y0=-16, y1=16, z0=18.0, z1=29.0), 1.0,

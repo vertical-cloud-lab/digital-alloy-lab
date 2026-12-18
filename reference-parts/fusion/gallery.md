@@ -2,7 +2,7 @@
 
 49 reconstructions of the 49 parts in [`catalog.md`](catalog.md) (issue 577). Each render is our own CadQuery model (isometric view and half section, cut faces orange), not a photo of the part. Click a render for the part's `RECONSTRUCTION.md`: sources, method, every dimension with its source and uncertainty, and how to print it on FT-1.
 
-**Fidelity grades:** A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known dimension; D envelope or plausible shape. Counts: A 0, B 12, C 15, D 22.
+**Fidelity grades:** A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known dimension; D envelope or plausible shape. Counts: A 0, B 12, C 16, D 21.
 
 **FT-1:** 6 fit a bed at full size; the rest list the largest scale that fits and a full-size section that does (beds: T3 plate 112 × 51 mm with 11 mm builds, Ø40 plate with 15 mm builds, Ø25 sleeve; 2 mm margin assumed).
 
@@ -380,6 +380,14 @@ Sources: [S1](https://doi.org/10.1063/5.0024115) A 1D Lyman-alpha profile camera
 
 Sources: [S1](https://scipub.euro-fusion.org/wp-content/uploads/eurofusion/NJOCCP16_15442_submitted.pdf) Engineering design and analysis of an ITER-like first mirror test assembly on JET (EUROfus · [S2](https://doi.org/10.1088/1741-4326/abdb92) First mirror erosion-deposition studies in JET using an ITER-like mirror test assembly (Nu
 
+### W7-X divertor-monitoring endoscope: L-PBF 316L (EN 1.4404) water-cooled pinhole head
+
+[<img src="w7x-lpbf-316l-endoscope-pinhole-head/render.png" width="640" alt="render of w7x-lpbf-316l-endoscope-pinhole-head">](w7x-lpbf-316l-endoscope-pinhole-head/RECONSTRUCTION.md)
+
+**Grade C** · L-PBF (selective laser melting, voxel about 50 um) [S1][S2] · 316L · 200 × 241 × 147 mm · FT-1: 0.1x on D40 · status: in device (installed and operated in W7-X since OP2.1, 2022) · [`w7x-lpbf-316l-endoscope-pinhole-head/`](w7x-lpbf-316l-endoscope-pinhole-head/RECONSTRUCTION.md)
+
+Sources: [S1](https://doi.org/10.1016/j.fusengdes.2020.111841) Design of endoscopes for monitoring water-cooled divertor in W7-X (Fusion Eng. Des. 158, 1 · [S2](https://doi.org/10.1016/j.fusengdes.2023.114018) Qualification of the laser powder bed fusion (L-PBF) manufacturing process for water-coole · [S3](https://doi.org/10.1016/j.fusengdes.2024.114413) Manufacturing, installation, commissioning and operation of endoscopes for monitoring wate · [S4](https://www.osti.gov/pages/servlets/purl/1481978) Infrared imaging systems for wall protection in the W7-X stellarator (invited), Rev. Sci. 
+
 ### WEST long-pulse reciprocating collector probe: water-cooled AM head (2023 design dimensions; printed in GRCop-42 with a W coating by 2025)
 
 [<img src="west-ornl-am-grcop42-actively-cooled-probe-head/render.png" width="640" alt="render of west-ornl-am-grcop42-actively-cooled-probe-head">](west-ornl-am-grcop42-actively-cooled-probe-head/RECONSTRUCTION.md)
@@ -387,14 +395,6 @@ Sources: [S1](https://scipub.euro-fusion.org/wp-content/uploads/eurofusion/NJOCC
 **Grade C** · Additive manufacturing [S1][S2]; specific process not stated · GRCop-42 · 40 × 40 × 100 mm · FT-1: 0.34x on D40 · status: In qualification: probe end printed in GRCop-42 with a thin  · [`west-ornl-am-grcop42-actively-cooled-probe-head/`](west-ornl-am-grcop42-actively-cooled-probe-head/RECONSTRUCTION.md)
 
 Sources: [S1](https://www.osti.gov/biblio/2438961) Design and analysis of actively-cooled, edge-transport diagnostic for long-pulsed operatio · [S2](https://meetings-archive.aps.org/dpp/2025/bo05/10) Tungsten coatings on an actively-cooled, additively-manufactured, reciprocating probe in t
-
-### W7-X divertor-monitoring endoscope: L-PBF 316L (EN 1.4404) water-cooled pinhole head (stand-in shape)
-
-[<img src="w7x-lpbf-316l-endoscope-pinhole-head/render.png" width="640" alt="render of w7x-lpbf-316l-endoscope-pinhole-head">](w7x-lpbf-316l-endoscope-pinhole-head/RECONSTRUCTION.md)
-
-**Grade D** · LPBF [S1][S2] · 316L · 110 × 110 × 60 mm · FT-1: 0.25x on D40 · status: in device (installed and operated in W7-X since OP2.1, 2022) · [`w7x-lpbf-316l-endoscope-pinhole-head/`](w7x-lpbf-316l-endoscope-pinhole-head/RECONSTRUCTION.md)
-
-Sources: [S1](https://doi.org/10.1016/j.fusengdes.2020.111841) Design of endoscopes for monitoring water-cooled divertor in W7-X (Fusion Eng. Des. 158, 1 · [S2](https://doi.org/10.1016/j.fusengdes.2023.114018) Qualification of the laser powder bed fusion (L-PBF) manufacturing process for water-coole · [S3](https://doi.org/10.1016/j.fusengdes.2024.114413) Manufacturing, installation, commissioning and operation of endoscopes for monitoring wate · [S4](https://www.osti.gov/pages/servlets/purl/1481978) Infrared imaging systems for wall protection in the W7-X stellarator (invited), Rev. Sci. 
 
 ### Wendelstein 7-X manometer support tube ('plugin') made by SLM with integral cooling pipes (envelope)
 
