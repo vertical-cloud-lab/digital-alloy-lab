@@ -71,9 +71,8 @@ Companies only (the `sector` column), best three per part, with where they are:
   print in-house, so they rank low.
 - **P2:** the tank's own team (SDL, Velo3D, and ATI, which printed the full-ESPA version), then Colorado's makers and
   buyers, among them Agile, which said in 2024 that it had developed printed titanium tanks with NASA. The tank paper
-  leaves vane expulsion and real propellant for later, which a letter can ask about. Of today's welded-tank makers
-  that thread 1 names, Moog now prints a titanium smallsat tank with its diaphragm built in (tested, not flown), and
-  L3Harris's ARDE has built more than 6,000 tanks.
+  leaves vane expulsion and real propellant for later, which a letter can ask about. Nationally, Moog has printed and
+  tested a titanium tank with its diaphragm built in (not yet flown).
 - **P3:** Beehive prints fuel nozzles into its turbojets' center frame; Williams uses a slinger nozzle, and Woodward
   builds nozzles in Michigan. Nationally, AA TECH (Parker and GE) builds LEAP nozzles around GE's printed tips, and
   Solar Turbines engine-tested a printed injector interchangeable with its production one (2024).
@@ -84,30 +83,22 @@ Companies only (the `sector` column), best three per part, with where they are:
   The other two Air Force depots, Oklahoma City and Warner Robins, print parts too, but for other fleets.
 - **P6:** a horn from the anchor's own batch flew in 2019 on Weather Stream's first satellite, and the horn's
   designers (CU) and testers (NIST) are nearby. The band flies in volume: Tomorrow.io has launched 15 of 18
-  TROPICS-derived sounders, each with channels near 118.75 GHz and, in TROPICS' layout, two horns. In Denver,
-  Lockheed Martin qualified a printed aluminum antenna (2023) for every GPS IIIF satellite. For NASA's INCUS radars,
-  Custom Microwave's printed AlSi10Mg horns met JPL's requirements, but JPL chose a one-piece cast feed for flight,
-  with less mass and no fasteners (2025): a one-piece print with fine surfaces is what to show.
+  TROPICS-derived sounders with channels near 118.75 GHz. For NASA's INCUS radars, JPL chose a one-piece cast feed
+  over Custom Microwave's printed AlSi10Mg horns (2025), for less mass and no fasteners: a one-piece print with fine
+  surfaces is what to show.
 - **Patents** in the families (Parker, Woodward and Beehive for P3; Agile for P1; Optisys for P6): offer these makers
   process and alloy data, not designs.
-- **Left out, with reasons:** SpaceX (P1: prints Raptor 3 parts in-house on licensed Velo3D technology,
+- **Left out, with reasons:** SpaceX (prints Raptor 3 parts in-house on licensed Velo3D technology,
   [2024](https://www.metal-am.com/spacex-debuts-raptor-3-engine-further-enhanced-with-metal-additive-manufacturing/));
-  York Space Systems (P2: electric propulsion); Impulse Space and Benchmark (P2: no public printed tank); Sierra
-  Turbines (P3: nothing recent); StandardAero and Delta TechOps (P3: licensed LEAP shops outside the region, and the
-  tip is GE's in-house part; StandardAero's LEAP work is
+  York (electric propulsion), Impulse Space and Benchmark (no public printed tank); Sierra Turbines (nothing recent);
+  StandardAero and Delta TechOps (licensed LEAP shops outside the region; StandardAero's LEAP work is
   [in Texas](https://www.aviationpros.com/aircraft/maintenance-providers/mro/press-release/53029249/cfm-international-cfm-cfm-and-standardaero-expand-leap-open-mro-network));
-  Moog for P5 (its Utah site [assembles a turret](https://www.moog.com/news/operating-group-news/2018/Moog-SLC-Operations.html);
-  it is a P2 row); Spire (P6: no channel near 118 GHz). Outside the US: Thomas Keating and Golden Devices (P6; the
-  latter's cast feed won INCUS's flight hardware), and thread 1's Premium Aerotec, Liebherr, Thales Alenia Space,
-  SWISSto12, Fleet Space, Kepler and Dawn Aerospace.
-- **Thread 1's other buyers, not ranked one by one:** bus and satellite makers (Apex, Millennium, Terran Orbital and
-  Starfish Space for P2; Northrop Grumman, Maxar, now Lanteris, and Boeing for P6) would get their part's e-mail, as
-  the ranked primes do, and operators buy through them. For P1, Marshall's row covers NASA, and Vaya Space, Vast and
-  X-Bow have no link to the lab; NASA's
-  [Jul 2013 article](https://www.nasa.gov/technology/manufacturing-materials-3-d-printing/hot-fire-tests-show-3-d-printed-rocket-parts-rival-traditionally-manufactured-parts/)
-  says Marshall printed the anchor's injectors itself (Directed Manufacturing printed a different assembly). The P5
-  primes (Boeing, GE, Pratt & Whitney, Northrop Grumman) and the Navy and Army depots work on other fleets or on
-  engines. Sintavia and Carpenter Additive are bureaus that made no anchor part.
+  Moog for P5 (its Utah site [assembles a turret](https://www.moog.com/news/operating-group-news/2018/Moog-SLC-Operations.html));
+  Spire (no channel near 118 GHz); and makers outside the US (Thomas Keating, Golden Devices, whose cast feed won
+  INCUS, and seven of thread 1's). Thread 1's other buyers would get their part's e-mail without a row: bus and
+  satellite makers (Apex, Millennium, Terran Orbital and Starfish Space for P2; Northrop Grumman, Lanteris, formerly
+  Maxar, and Boeing for P6), Vaya Space, Vast and X-Bow (no link to the lab), the P5 primes and the Navy and Army
+  depots (other fleets or engines), and the bureaus Sintavia and Carpenter Additive.
 - **Beyond aerospace** (DAL #569's threads, #574 to #580): Solar Turbines and GE Vernova, which sells a printed fuel
   nozzle for 7E and 9E turbines, for power generation (#578); ATI, which prints naval nuclear parts for Bechtel Plant
   Machinery (2024), for the Navy (#574) and fission (#576); Norsk Titanium, on a submarine contract (2026), for the

@@ -462,8 +462,10 @@ targets:
       Marshall signed a five-year reimbursable Space Act umbrella agreement with Agile Space Industries for developing
       space propulsion systems in Sep 2022 (SAA8-2237043), and its partnerships office's charts of 8 Jun 2026 (NTRS
       20260004319) present cost-sharing industry partners on additive RS-25 parts, with NASA-STD-6030 and 6033 as the
-      qualification framework and GRCop-42 and HR-1 among the alloys NASA has supported. Open: whether its HR-1 and
-      GRCop-42 work covers injector features.
+      qualification framework and GRCop-42 and HR-1 among the alloys NASA has supported. NASA's Jul 2013 article
+      credits Marshall's own materials engineers with printing the subscale injectors, and Directed Manufacturing with
+      a different injector and liner assembly; thread 1's CSV names Directed Manufacturing as the anchor's maker.
+      Open: whether its HR-1 and GRCop-42 work covers injector features.
     originator: true
   - part_id: P1-injector
     target: Air Force Research Laboratory
