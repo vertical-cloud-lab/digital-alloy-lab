@@ -634,11 +634,11 @@ Regulator: none (research); robotic needle drivers are accessories to FDA Class 
 
 Sources: [S1](https://doi.org/10.1109/IROS.2017.8206072) 3D printing of improved needle grasping instrument for flexible robotic surgery
 
-### LPBF curved bone-cutting chisel and triple drill sleeve (One Click Metal, 2026 showcase)
+### LPBF curved bone chisel and triple drill sleeve (One Click Metal, 2026 showcase)
 
 [<img src="one-click-metal-curved-bone-chisel-and-triple-drill-sleeve/render.png" width="640" alt="render of one-click-metal-curved-bone-chisel-and-triple-drill-sleeve">](one-click-metal-curved-bone-chisel-and-triple-drill-sleeve/RECONSTRUCTION.md)
 
-**Grade D** · LPBF [S2] · 316L · 110 × 37 × 32 mm · FT-1: 0.34x on T3 · status: prototype / showcase (2026-01) · [`one-click-metal-curved-bone-chisel-and-triple-drill-sleeve/`](one-click-metal-curved-bone-chisel-and-triple-drill-sleeve/RECONSTRUCTION.md)
+**Grade D** · LPBF [S2] · 316L · 206 × 102 × 45 mm · FT-1: 0.24x on T3 · status: prototype / showcase (2026-01) · [`one-click-metal-curved-bone-chisel-and-triple-drill-sleeve/`](one-click-metal-curved-bone-chisel-and-triple-drill-sleeve/RECONSTRUCTION.md)
 
 Regulator: unknown; manual orthopedic instruments are FDA Class I exempt (21 CFR 888.4540)
 

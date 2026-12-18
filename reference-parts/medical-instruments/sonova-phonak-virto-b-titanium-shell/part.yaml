@@ -2,7 +2,7 @@ slug: sonova-phonak-virto-b-titanium-shell
 part: Sonova Phonak Virto B-Titanium custom hearing-aid shell (LPBF titanium, 0.2 mm wall; mean-size IIC/CIC-like
   shell, patient-specific in reality)
 catalog_id: sonova-phonak-virto-b-titanium-shell
-generated_utc: '2026-12-17T22:34:30Z'
+generated_utc: '2026-12-18T11:36:18Z'
 fidelity:
   grade: D
   reason: Only the 0.2 mm wall is stated (S1; acrylic 0.4 mm). The shell is made from each patient's ear impression,
@@ -28,7 +28,8 @@ sources:
     date: '2017'
     url: https://www.metal-am.com/phonak-launches-titanium-additively-manufactured-hearing-aid/
     license: copyrighted, cited only
-    used_for: 'titanium shell made by selective laser melting (page not opened: 403)'
+    used_for: titanium shell produced by selective laser melting; read on 2026-12-18 in the Wayback copy of 2025-10-05
+      (the live page returns 403)
   S3:
     title: 21 CFR 874.3300 Air-conduction hearing aid
     org: eCFR / US FDA

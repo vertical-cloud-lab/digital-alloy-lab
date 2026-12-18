@@ -13,7 +13,7 @@ Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its 
 | Id | Source | License | Used for |
 |---|---|---|---|
 | S1 | [What are the benefits of using titanium in hearing aids? (Ask the Experts)](https://www.audiologyonline.com/ask-the-experts/what-benefits-using-titanium-in-21277) (AudiologyOnline, answered by a Phonak educational trainer, 2017-09-19) | copyrighted, cited only | titanium shell wall 0.2 mm vs 0.4 mm for acrylic; 26 % smaller than the Virto V-Nano; 30 % more interior space; faceplate saves 1.2 mm of height |
-| S2 | [Phonak launches titanium additively manufactured hearing aid](https://www.metal-am.com/phonak-launches-titanium-additively-manufactured-hearing-aid/) (Metal AM magazine, 2017) | copyrighted, cited only | titanium shell made by selective laser melting (page not opened: 403) |
+| S2 | [Phonak launches titanium additively manufactured hearing aid](https://www.metal-am.com/phonak-launches-titanium-additively-manufactured-hearing-aid/) (Metal AM magazine, 2017) | copyrighted, cited only | titanium shell produced by selective laser melting; read on 2026-12-18 in the Wayback copy of 2025-10-05 (the live page returns 403) |
 | S3 | [21 CFR 874.3300 Air-conduction hearing aid](https://www.ecfr.gov/current/title-21/section-874.3300) (eCFR / US FDA, 2022) | US-gov public domain | classification (Class I) |
 
 No third-party image that is not public domain or openly licensed is committed; such sources are cited above by link and figure.

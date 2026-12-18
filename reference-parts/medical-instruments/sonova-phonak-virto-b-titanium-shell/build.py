@@ -19,7 +19,8 @@ S = [
            "V-Nano; 30 % more interior space; faceplate saves 1.2 mm of height"),
     Source("S2", "Phonak launches titanium additively manufactured hearing aid", "Metal AM magazine", "2017",
            "https://www.metal-am.com/phonak-launches-titanium-additively-manufactured-hearing-aid/",
-           "copyrighted, cited only", "titanium shell made by selective laser melting (page not opened: 403)"),
+           "copyrighted, cited only", "titanium shell produced by selective laser melting; read on 2026-12-18 in "
+           "the Wayback copy of 2025-10-05 (the live page returns 403)"),
     Source("S3", "21 CFR 874.3300 Air-conduction hearing aid", "eCFR / US FDA", "2022",
            "https://www.ecfr.gov/current/title-21/section-874.3300", "US-gov public domain", "classification (Class I)"),
 ]
