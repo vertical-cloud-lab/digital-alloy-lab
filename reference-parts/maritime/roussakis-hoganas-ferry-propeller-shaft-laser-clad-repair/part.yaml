@@ -2,7 +2,7 @@ slug: roussakis-hoganas-ferry-propeller-shaft-laser-clad-repair
 part: Propeller shaft of a large ferry, worn bearing and seal journal rebuilt by laser cladding (316L build-up,
   410L top layer), 3 m length around the clad zone
 catalog_id: roussakis-hoganas-ferry-propeller-shaft-laser-clad-repair
-generated_utc: '2026-12-18T09:24:45Z'
+generated_utc: '2026-12-18T17:36:01Z'
 fidelity:
   grade: B
   reason: S1 states the shaft's length and diameter, the damaged length, the layer build and the surplus, so the
@@ -27,7 +27,7 @@ sources:
     title: Edison literature summary, more parts (Asia, offshore, repair)
     org: Edison Scientific (this repo; edison/more-parts-asia-offshore-repair/answer.md)
     date: '2026-12-17'
-    url: https://doi.org/10.3940/rina.icsoti.2010.15
+    url: edison/more-parts-asia-offshore-repair/answer.md
     license: search summary (this repo)
     used_for: table row and paragraph on the ferry shaft
 dimensions:

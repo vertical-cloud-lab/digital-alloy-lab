@@ -17,7 +17,7 @@ S = [
            "2010-11", "https://doi.org/10.3940/rina.icsoti.2010.15", "copyrighted, cited only",
            "shaft 11.2 m x 650 mm; damaged length about 2 m; wear 17 mm on diameter and cracks to 22.5 mm deep; 316L build-up, 410L top layer; beads about 6 mm x 2 mm, up to 10 layers; 2 mm surplus left; about 300 kg deposited; shaft about 26.2 t; ten days"),
     Source("S2", "Edison literature summary, more parts (Asia, offshore, repair)", "Edison Scientific (this repo; edison/more-parts-asia-offshore-repair/answer.md)",
-           "2026-12-17", "https://doi.org/10.3940/rina.icsoti.2010.15", "search summary (this repo)", "table row and paragraph on the ferry shaft"),
+           "2026-12-17", "edison/more-parts-asia-offshore-repair/answer.md", "search summary (this repo)", "table row and paragraph on the ferry shaft"),
 ]
 d = {
     "shaft_od": Dim(650.0, "S1 text: shaft diameter 650 mm", "+-0 (stated)"),

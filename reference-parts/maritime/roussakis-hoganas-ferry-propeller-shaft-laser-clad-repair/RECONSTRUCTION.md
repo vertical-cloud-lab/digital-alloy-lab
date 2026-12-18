@@ -13,7 +13,7 @@ Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its 
 | Id | Source | License | Used for |
 |---|---|---|---|
 | S1 | [Laser cladding repair of a ferry propeller shaft (ICSOT 2010, Developments in Ship Design and Construction)](https://doi.org/10.3940/rina.icsoti.2010.15) (RINA / Roussakis S.A. and Hoganas, 2010-11) | copyrighted, cited only | shaft 11.2 m x 650 mm; damaged length about 2 m; wear 17 mm on diameter and cracks to 22.5 mm deep; 316L build-up, 410L top layer; beads about 6 mm x 2 mm, up to 10 layers; 2 mm surplus left; about 300 kg deposited; shaft about 26.2 t; ten days |
-| S2 | [Edison literature summary, more parts (Asia, offshore, repair)](https://doi.org/10.3940/rina.icsoti.2010.15) (Edison Scientific (this repo; edison/more-parts-asia-offshore-repair/answer.md), 2026-12-17) | search summary (this repo) | table row and paragraph on the ferry shaft |
+| S2 | [Edison literature summary, more parts (Asia, offshore, repair)](../edison/more-parts-asia-offshore-repair/answer.md) (Edison Scientific (this repo; edison/more-parts-asia-offshore-repair/answer.md), 2026-12-17) | search summary (this repo) | table row and paragraph on the ferry shaft |
 
 No third-party image that is not public domain or openly licensed is committed; such sources are cited above by link and figure.
 

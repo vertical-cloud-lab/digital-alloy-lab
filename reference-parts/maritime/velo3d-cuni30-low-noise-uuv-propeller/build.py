@@ -16,7 +16,7 @@ S = [
     Source("S1", "Additive manufacturing in the maritime sector (review)", "Metals 16:596 (MDPI)", "2026-05", "https://doi.org/10.3390/met16060596", "CC BY 4.0",
            "VELO3D CuNi30 low-noise propeller with a porous honeycomb interior that damps hub and shaft vibration; no dimensions"),
     Source("S2", "Edison literature summary, propulsors, pumps and valves", "Edison Scientific (this repo; edison/propulsors-pumps-valves/answer.md)", "2026-12-17",
-           "https://doi.org/10.3390/met16060596", "search summary (this repo)", "table row 4 on the propeller"),
+           "edison/propulsors-pumps-valves/answer.md", "search summary (this repo)", "table row 4 on the propeller"),
 ]
 d = {
     "D": Dim(250.0, "est.: a small underwater vehicle propeller (S1 gives no size)", "+-50 %"),

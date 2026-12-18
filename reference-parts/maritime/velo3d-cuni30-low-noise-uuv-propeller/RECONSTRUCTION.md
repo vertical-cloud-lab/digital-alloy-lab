@@ -13,7 +13,7 @@ Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its 
 | Id | Source | License | Used for |
 |---|---|---|---|
 | S1 | [Additive manufacturing in the maritime sector (review)](https://doi.org/10.3390/met16060596) (Metals 16:596 (MDPI), 2026-05) | CC BY 4.0 | VELO3D CuNi30 low-noise propeller with a porous honeycomb interior that damps hub and shaft vibration; no dimensions |
-| S2 | [Edison literature summary, propulsors, pumps and valves](https://doi.org/10.3390/met16060596) (Edison Scientific (this repo; edison/propulsors-pumps-valves/answer.md), 2026-12-17) | search summary (this repo) | table row 4 on the propeller |
+| S2 | [Edison literature summary, propulsors, pumps and valves](../edison/propulsors-pumps-valves/answer.md) (Edison Scientific (this repo; edison/propulsors-pumps-valves/answer.md), 2026-12-17) | search summary (this repo) | table row 4 on the propeller |
 
 No third-party image that is not public domain or openly licensed is committed; such sources are cited above by link and figure.
 
