@@ -73,11 +73,14 @@ Sincerely,
   format changes to proposal packages after the 2026 reauthorization, and says current DAF topics come with
   program-office support built in
   ([Q&A](https://afwerx.com/wp-content/uploads/26-0423-SBIR_STTR-Reauthorization-Webinar-QA-_Final-1.pdf)).
-  AFWERX's Apr 2026 slides ask for market-based evidence of a specific customer problem and announce Strategic
-  Breakthrough Awards: sequential Phase II awards of up to $30M that need 1:1 matching funds (at least 20% from DoW
-  funds outside SBIR/STTR), market research and a written commitment of follow-on funding, rules to come
-  ([slides](https://afwerx.com/wp-content/uploads/Post-Reauth-Webinar_CLEARED_AFRL-2026-1966-2.pdf)). A letter
-  that states a customer's need and any matching funds serves both.
+  AFWERX's Apr 2026 slides ask for market-based evidence of a specific customer problem
+  ([slides](https://afwerx.com/wp-content/uploads/Post-Reauth-Webinar_CLEARED_AFRL-2026-1966-2.pdf)). Its
+  Strategic Breakthrough awards (its PY26.3.2 FAQ, Aug 2026) are follow-on Phase II awards of up to $30M over at
+  most 48 months, for a small business that has completed a Phase II. They need 1:1 matching funds (at least 20% of
+  the match from new DoW funds outside SBIR/STTR), market research, and a written commitment of acquisition or
+  follow-on funding from an official with Program Acquisition Executive authority or higher
+  ([FAQ](https://afwerx.com/wp-content/uploads/00b-Final-PA-Approved-PY26.3.2-SBT-FAQs.pdf)). A customer's letter
+  of need is the market evidence AFWERX asks for; only such an official can give that commitment.
   For P5 the natural signer is the F-22 program office at Hill or the Ogden ALC: this template's text becomes
   the memo's content, and company letters count only as support.
 - **NSF and DOE calls may allow only short letters.** NSF's PAPPG (24-1, II.D.2.i(iii)) limits letters of

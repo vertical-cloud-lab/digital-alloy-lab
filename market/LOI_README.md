@@ -141,7 +141,8 @@ then the higher value).
    `loi_letters.md` as a draft to edit (a .docx of each is in the draft release). Thread 2's animations of where
    each part sits and how it is tested (PR #598) and thread 5's simulated campaigns (byu-vcl PR 580) can go with it.
 3. Check the solicitation's rules on letters first. `loi_template.md` sums up AFWERX's (Phase I needs no letter;
-   Phase II needs a customer memorandum with one CAC signature; its new Strategic Breakthrough Awards need 1:1
-   matching funds), NSF's and DOE's (short collaboration letters only).
+   Phase II needs a customer memorandum with one CAC signature; its Strategic Breakthrough awards need 1:1 matching
+   funds and a funding commitment from a Program Acquisition Executive), NSF's and DOE's (short collaboration letters
+   only).
 4. Track each ask in the .xlsx's tracker sheet. Signed letters, contact details and the filled-in tracker go in the
    proposal's private folder, never in this repo.
