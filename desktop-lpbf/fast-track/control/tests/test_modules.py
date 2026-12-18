@@ -99,6 +99,25 @@ def test_a_recipe_taller_than_its_module_is_refused_before_the_purge(rig):
     assert any(e["code"] == "POWDER" for e in r2.log.events)
 
 
+def test_the_tall_module_refuses_a_well_hotter_than_its_seals(rig):
+    from dataclasses import replace
+    prog = synthetic(20, size=4.0)
+    for bed, setpoint, offset, refused in (("v40", 250.0, 0.0, True), ("v40", 200.0, 10.0, True),
+                                           ("v40", 200.0, 0.0, False), ("v40", 210.0, -20.0, True),
+                                           ("d40", 250.0, 0.0, False)):
+        cfg = Config().for_bed(bed)
+        cfg.thermal = replace(cfg.thermal, setpoint_C=setpoint, block_offset_K=offset)
+        r = rig(cfg, prog=prog)
+        if refused:
+            r.run(20)
+            assert _fault_code(r) == "MODULE_MISMATCH"
+            assert "FKM" in r.summary["fault"]["message"]
+            assert not r.m.piston.homed and not r.log.layers
+        else:
+            r.sup.check_module()
+            r.sup.check_recipe(list(range(20)))
+
+
 def test_the_tall_module_flushes_its_tube_homes_up_and_settles_before_each_scan(rig):
     cfg = Config().for_bed("v40")
     r = rig(cfg, prog=synthetic(3, size=10.0))

@@ -479,7 +479,7 @@ Swaps happen cold. Each takes about 30 min, plus the purge.
 ### `ftctl` changes for a swap (done, tested)
 
 In [`../control/ftctl/`](../control/ftctl/), with [`../control/tests/test_modules.py`](../control/tests/test_modules.py)
-(12 tests) and [`../control/tests/test_no_pct.py`](../control/tests/test_no_pct.py) (6 tests); all 196 of `control/tests`
+(13 tests) and [`../control/tests/test_no_pct.py`](../control/tests/test_no_pct.py) (6 tests); all 197 of `control/tests`
 pass:
 
 - **The module registry** (`modules.py`): each module's stroke, tallest build, bed area, ID resistor, hopper and
@@ -491,6 +491,11 @@ pass:
   `MODULE_MISMATCH` before anything moves or heats. On the BYU drive an unwired ID is refused too, since the
   piston's window depends on the module. A recipe taller than its module is refused the same way, and the log gives
   the powder it takes and where a refill pause would fall.
+- **The tall module's seal limit (`Module.max_setpoint_C`, 200 °C).** Its tube runs within about 7-33 K of the well
+  (section B, "The tube runs hot"), so port plate T's FKM O-rings and the gland cap's rod seals reach 167-193 °C
+  with the well at 200 °C. A recipe that would run the tall module's well hotter (the plate set point, plus the block
+  offset when it is positive) is refused with `MODULE_MISMATCH`, also before anything moves or heats. The other
+  modules have no limit. FFKM seals (not priced) would let it go higher.
 - **The dead-leg flush** (above), once the box is below `Gas.deadleg_below_pct` (1.5 %). The run of Dec 17 had the
   strokes at the start of the purge, which would have left the tube near the box's O₂ of that moment (about 10 %).
 - **Homing:** the BYU drive homes up, to a switch at the top of its travel, so the recoater homes first and is clear

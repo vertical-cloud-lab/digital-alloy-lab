@@ -1076,6 +1076,11 @@ class Supervisor:
             if n * self.prog.layer_mm > room + 1e-9:
                 raise Fault(Code.MODULE_MISMATCH, f"the recipe is {n * self.prog.layer_mm:.2f} mm tall ({n} layers); "
                             f"the {mod.name} builds at most {room:.1f} mm", self.clock.now())
+            th = self.cfg.thermal
+            well = th.setpoint_C + max(0.0, th.block_offset_K)
+            if well > mod.max_setpoint_C + 1e-9:
+                raise Fault(Code.MODULE_MISMATCH, f"the recipe runs the {mod.name}'s well at {well:.0f} C; its FKM "
+                            f"seals (port plate T, the gland cap) allow {mod.max_setpoint_C:.0f} C", self.clock.now())
             pp = powder_plan(mod, len(layers), self.prog.layer_mm)
             self.log.event("recipe", "POWDER", f"{pp['dosed_g']:.0f} g dosed over {len(layers)} layers "
                            f"({pp['lots']:.2f} of a 0.5 kg lot); the hopper holds {mod.hopper_g:.0f} g" +

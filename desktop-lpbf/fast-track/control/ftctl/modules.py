@@ -20,6 +20,11 @@ pushes the gas under the plate up through the rope wiper into the box being purg
 argon back under it. With 2 mm left at the bottom of the stroke, each stroke leaves about 2 % of what was there, so
 the tube ends at the box's 1.5 % (build-modules/README.md, "The dead-leg flush"). Unflushed, the tube's air would
 still add only about 23 ppm to the box at the 2 L/min low flow, bled out as the plate goes down through a build.
+
+The tall Ø40's tube is one piece with its well top, so it runs within about 7-33 K of it (build-modules/README.md,
+"The tall tube as a fin"). Port plate T's FKM O-rings and the gland cap's rod seals then sit at 167-193 °C with the well
+at 200 °C, and over FKM's 200 °C rating above that: a recipe that would run its well hotter is refused
+(Module.max_setpoint_C).
 """
 from __future__ import annotations
 
@@ -43,6 +48,7 @@ class Module:
     id_ohm: float           # the ID resistor in its plug
     hopper_g: float         # AlSi10Mg its hopper holds as loaded
     deadleg_strokes: int    # full strokes in the purge that flush the gas under the plate (0: not needed)
+    max_setpoint_C: float = math.inf    # the hottest well (plate set point, block offset included) its seals allow
 
     def id_volts(self) -> float:
         """What the MCC 128 reads with this module plugged in."""
@@ -59,7 +65,8 @@ MODULES = {
     "d25": Module("d25", "Ø25 sleeve in the shallow Ø40's well", 20.0, 15.0, math.pi / 4 * 25.0 ** 2, 2_200.0,
                   40.0, 0),
     "t3": Module("t3", "T3 (three flat E8 sub-size bars)", 20.0, 15.0, _T3, 4_700.0, 168.0, 0),
-    "v40": Module("v40", "tall Ø40 (three vertical E8 sub-size bars)", 120.0, 110.0, _D40, 10_000.0, 370.0, 3),
+    "v40": Module("v40", "tall Ø40 (three vertical E8 sub-size bars)", 120.0, 110.0, _D40, 10_000.0, 370.0, 3,
+                  200.0),
 }
 
 # The piston drives and their travel (mm): the Zaber X-VSR20A (20 mm, "later" since issue 544's cap) and the BYU-built
