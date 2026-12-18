@@ -1,0 +1,155 @@
+slug: vallourec-totalenergies-waam-waterbushing
+part: Vallourec/TotalEnergies WAAM waterbushing (1.2 m, 220 kg, HP/HT well, Elgin-Franklin)
+catalog_id: vallourec-totalenergies-waam-waterbushing
+generated_utc: '2026-12-18T03:14:38Z'
+fidelity:
+  grade: D
+  reason: S1 states the height (1.2 m), the mass (220 kg), the process and the case, with company photos cited but
+    not read for dimensions. The outer diameters, bore, flange and thread allowances are estimates for a thick-walled
+    stepped tubular, tuned so that the mass in steel lands near 220 kg. Only the outer form and a few internal features
+    are modeled.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: WAAM (robotic wire-arc DED)
+material: Steel (grade not stated)
+sources:
+  S1:
+    title: Research and applications of additive manufacturing in oil and gas extraction and gathering engineering
+      (Jin et al.)
+    org: Materials 18(14):3353 (review; reproduces the TotalEnergies/Vallourec case)
+    date: '2025'
+    url: https://doi.org/10.3390/ma18143353
+    license: CC BY 4.0
+    used_for: WAAM waterbushing, 1.2 m tall, 220 kg (about half the forged part), more than 150 tests, deployed
+      February 2021 on an HP/HT well; tool paths developed with RAMLAB
+  S2:
+    title: 'Edison literature search: qualification and code routes (API 20S, DNV-ST-B203, ASME, NACE, OEM)'
+    org: this repository, edison/qualification-routes/answer.md
+    date: '2026-12-17'
+    url: edison/qualification-routes/answer.md
+    license: search summary (ours)
+    used_for: 45% lower manufacturing emissions than forging and machining; no confirmed API 20S or DNV certification
+  S3:
+    title: 'Edison literature search: oil and gas'
+    org: this repository, edison/oil-gas/answer.md
+    date: '2026-12-17'
+    url: edison/oil-gas/answer.md
+    license: search summary (ours)
+    used_for: summary; waterbushings sit in the BOP stack area and counter kicks while drilling
+dimensions:
+  height:
+    value: 1200.0
+    unit: mm
+    source: 'S1 (stated: 1.2 m tall)'
+    uncertainty: +-10
+  mass_kg:
+    value: 220.0
+    unit: kg
+    source: S1 (stated)
+    uncertainty: +-2
+  body_od:
+    value: 272.0
+    unit: mm
+    source: 'est.: tuned so the model mass lands near the stated 220 kg'
+    uncertainty: +-40
+  bore:
+    value: 210.0
+    unit: mm
+    source: est.
+    uncertainty: +-40
+  flange_od:
+    value: 340.0
+    unit: mm
+    source: est.
+    uncertainty: +-50
+  flange_t:
+    value: 70.0
+    unit: mm
+    source: est.
+    uncertainty: +-20
+  end_od:
+    value: 254.0
+    unit: mm
+    source: 'est.: pin-end thread allowance zone, reduced OD'
+    uncertainty: +-40
+  end_len:
+    value: 120.0
+    unit: mm
+    source: 'est.: threaded-end allowance'
+    uncertainty: +-40
+  bolt_holes:
+    value: 12
+    unit: count
+    source: plausible
+    uncertainty: +-4
+  bolt_dia:
+    value: 28.0
+    unit: mm
+    source: plausible
+    uncertainty: +-6
+  bolt_pcd:
+    value: 305.0
+    unit: mm
+    source: plausible
+    uncertainty: +-40
+plausible_features:
+- 272 mm body, 210 mm bore, 340 mm flange with 12 bolt holes and an O-ring groove
+- reduced pin end for the thread allowance, with internal thread reliefs at both ends
+- two weep ports mid-height
+- steel grade (not stated), no machining stock or WAAM bead texture
+pins_down:
+- height 1.2 m and mass 220 kg, about half the conventionally manufactured part (S1)
+- WAAM with tool paths developed with RAMLAB; first field-deployed WAAM pressure-containing part, Feb 2021 (S1)
+- more than 150 tests, ultrasonic and visual inspection, heat-treatment verification and pressure test (S1)
+- 45% lower manufacturing emissions than forging and machining (S2)
+still_guessed:
+- every diameter
+- flange design and bolt pattern
+- thread type and length
+- alloy and wall thickness profile
+model:
+  bbox_mm:
+  - 340.0
+  - 339.049
+  - 1200.0
+  volume_mm3: 29038103.2
+  valid_solid: true
+  mass_g_in_original_material: 227949.1
+  mass_g_in_AlSi10Mg: 77531.7
+  stl_triangles: 4634
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.0324
+      up_axis: y
+      turn_deg: 0.0
+      footprint_mm:
+      - 340.0
+      - 1200.0
+      height_mm: 339.05
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.029
+      up_axis: x
+      footprint_dia_mm: 1234.05
+      height_mm: 340.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.0169
+      up_axis: x
+      footprint_dia_mm: 1234.05
+      height_mm: 340.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: T3 (112 x 51 mm, 11 mm tall)
+  best_scale: 0.0324
+  fine_features:
+  - 'smallest channel/hole 0.778 mm at 0.0324 scale: near FT-1''s resolution (< 0.8 mm, est.)'
+  verdict: does not fit full size; best is 0.0324x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section)
+files:
+  step: vallourec-totalenergies-waam-waterbushing.step
+  stl: vallourec-totalenergies-waam-waterbushing.stl
+  render: render.png
+section_suggestion: a 35.8 mm circle, 15 mm tall, cut from the wall (a ring segment with the bore surface), full
+  size on D40; or an 11 mm axial slice of a 47 mm wall strip on T3

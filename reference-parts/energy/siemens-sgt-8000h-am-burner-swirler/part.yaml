@@ -1,0 +1,138 @@
+slug: siemens-sgt-8000h-am-burner-swirler
+part: Siemens SGT5/6-8000H burner swirler, printed 16 to a build
+catalog_id: siemens-sgt-8000h-am-burner-swirler
+generated_utc: '2026-12-18T03:14:01Z'
+fidelity:
+  grade: D
+  reason: S1 shows 16 swirlers in one build but no scale and no dimension; the part is drawn as a typical axial
+    swirler sized to fit 16 on a 400 mm class plate.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: LPBF
+material: Ni-based (alloy not stated)
+sources:
+  S1:
+    title: Improving efficiency of micro gas turbine systems by integration of combustor and recuperator by additive
+      manufacturing
+    org: Int. J. Adv. Manuf. Technol.
+    date: '2023'
+    url: https://doi.org/10.1007/s00170-023-11396-z
+    license: copyrighted, cited only
+    used_for: 16-part LPBF build of SGT-8000H swirlers/burners; photo not scaled (catalog row; not re-read)
+  S2:
+    title: 'Edison literature search: industrial and power-generation gas turbines'
+    org: this repository, edison/gas-turbines-power/answer.md
+    date: '2026-12-17'
+    url: edison/gas-turbines-power/answer.md
+    license: search summary (ours)
+    used_for: summary
+dimensions:
+  per_build:
+    value: 16
+    unit: count
+    source: 'S1: 16 swirlers per build plate'
+    uncertainty: stated
+  od:
+    value: 92.0
+    unit: mm
+    source: 'est.: 16 swirlers with supports on a 400 mm class plate (4 x 4 at about 100 mm pitch)'
+    uncertainty: +-30 %
+  length:
+    value: 70.0
+    unit: mm
+    source: est.
+    uncertainty: +-30 %
+  hub_od:
+    value: 32.0
+    unit: mm
+    source: plausible
+    uncertainty: +-10
+  shroud_wall:
+    value: 2.5
+    unit: mm
+    source: plausible
+    uncertainty: +-1
+  vanes:
+    value: 14
+    unit: count
+    source: plausible
+    uncertainty: +-4
+  vane_t:
+    value: 4.2
+    unit: mm
+    source: 'plausible: hollow vane'
+    uncertainty: +-1.5
+  vane_wall:
+    value: 1.4
+    unit: mm
+    source: plausible
+    uncertainty: +-0.5
+  vane_angle:
+    value: 38.0
+    unit: deg
+    source: plausible
+    uncertainty: +-10
+  fuel_hole:
+    value: 0.8
+    unit: mm
+    source: 'plausible: trailing-edge fuel holes'
+    uncertainty: unknown
+plausible_features:
+- 92 mm OD, 70 mm long
+- 14 hollow vanes of 4.2 mm at 38 deg with a hub gallery and 0.8 mm trailing holes
+- central 8 mm pilot bore
+- alloy
+pins_down:
+- SGT5/6-8000H burner swirlers are printed 16 to a build by LPBF (S1)
+still_guessed:
+- all dimensions
+- swirler type (axial vs radial)
+- internal fuel passages
+- alloy
+model:
+  bbox_mm:
+  - 91.913
+  - 91.956
+  - 70.0
+  volume_mm3: 134713.2
+  valid_solid: true
+  mass_g_in_original_material: 1104.6
+  mass_g_in_AlSi10Mg: 359.7
+  stl_triangles: 4806
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.1571
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 91.91
+      - 91.96
+      height_mm: 70.0
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.2143
+      up_axis: z
+      footprint_dia_mm: 92.0
+      height_mm: 70.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.2143
+      up_axis: z
+      footprint_dia_mm: 92.0
+      height_mm: 70.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.2143
+  fine_features:
+  - 'smallest wall 0.3 mm at 0.214 scale: near FT-1''s resolution (< 0.4 mm, est.)'
+  - 'smallest channel/hole 0.171 mm at 0.214 scale: BELOW FT-1''s resolution (< 0.4 mm, est.)'
+  verdict: does not fit full size; best is 0.214x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: siemens-sgt-8000h-am-burner-swirler.step
+  stl: siemens-sgt-8000h-am-burner-swirler.stl
+  render: render.png
+section_suggestion: an 11 mm axial slab through the vane ring (z 18-29) of 92 mm OD fits only the T3 plate (92 x
+  47 mm cut half)
