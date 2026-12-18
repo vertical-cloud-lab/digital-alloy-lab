@@ -1,0 +1,184 @@
+slug: bradley-transmission-mount-spee3d-cold-spray-utk-2024
+part: Bradley Fighting Vehicle transmission mount cap, cold-spray printed in Al 6061 (DEVCOM ARL demonstration,
+  2024)
+catalog_id: bradley-transmission-mount-spee3d-cold-spray-utk-2024
+generated_utc: '2026-12-17T22:18:33Z'
+fidelity:
+  grade: D
+  reason: 'shape read from SPEE3D''s photos (S1: the cast original beside printed copies; S5: the machined part
+    and the as-sprayed part on its substrate): a semicircular arch band with straight legs and two foot blocks,
+    each with a vertical counterbored bolt hole. No dimension is published and no object of known size is in any
+    frame, so the scale is set from the stated 3.9 kg of Al 6061 printed (S5), taking about 82 % as the finished
+    part (+-20 % on every length); the hole then reads as a 1/2 in bolt clearance, which is consistent. Alloy stated
+    (S5).'
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: Cold spray AM (SPEE3D WarpSPEE3D), heat treated and machined
+material: Al 6061
+sources:
+  S1:
+    title: SPEE3D successfully participates in the Army Research Lab advanced additive manufacturing demonstration
+      in Tennessee
+    org: SPEE3D
+    date: '2024-10-03'
+    url: https://www.spee3d.com/spee3d-successfully-participates-in-the-army-research-lab-advanced-additive-manufacturing-demonstration-in-tennessee/
+    license: copyrighted, cited only (photos kept out of the repo)
+    used_for: 'photo ''Bradley Fighting Vehicle''s transmission mount (before and after)'' (1536 x 1026 px): the
+      painted original and six cold-spray copies (as-sprayed, machined aluminum, one bronze-colored) standing on
+      a table; shape and proportions are read from the original in front'
+  S2:
+    title: U.S. Army successfully tests SPEE3D's additive manufacturing technology in field conditions
+    org: 3D Printing Industry
+    date: '2024'
+    url: https://3dprintingindustry.com/news/u-s-army-successfully-tests-spee3ds-additive-manufacturing-technology-in-field-conditions-232954/
+    license: copyrighted, cited only
+    used_for: the field test by the 278th Armored Cavalry Regiment
+  S3:
+    title: DEVCOM Sees SPEE3D 3D Print Transmission Mount for Bradley Fighting Vehicle
+    org: 3DPrint.com
+    date: '2024-09-19'
+    url: https://3dprint.com/313003/devcom-sees-spee3d-3d-print-transmission-mount-for-bradley-fighting-vehicle/
+    license: copyrighted, cited only
+    used_for: the mount's function (isolates the chassis from engine vibration)
+  S4:
+    title: New Ground (Tennessee Guard cold spray demonstration)
+    org: NGAUS National Guard magazine
+    date: 2024-12
+    url: https://www.ngaus.org/magazine/new-ground
+    license: copyrighted, cited only
+    used_for: '''a critical part, a transmission mount cap''; about two hours to print; brief heat treatment and
+      machining'
+  S5:
+    title: BFV Transmission Mount (CSAM application case study)
+    org: SPEE3D
+    date: '2024'
+    url: https://page.spee3d.com/hubfs/SPEE3D%20WEBSITE%20FILES/Application%20case%20studies/BradleyTransmissionMount_CaseStudy.pdf
+    license: copyrighted, cited only (photos kept out of the repo)
+    used_for: '''Print: 2.5 hours, Aluminum 6061, 3.9kg of material''; ''Cook: 11.5 hours'' (air furnace heat treatment);
+      ''Cut: 2 hours, critical surfaces machined on a CNC''; the OEM part is BAE-produced ''typically made from
+      cast steel'', two per vehicle; photos of the machined part, the print path (the arch printed lying on its
+      side) and the as-sprayed part on its square substrate; an engine-bay photo marks the SPEE3D and OEM mounts
+      fitted side by side'
+dimensions:
+  width:
+    value: 50.0
+    unit: mm
+    source: sized so the model's volume (9.6 w^3) is about 82 % of the stated 3.9 kg of Al 6061 printed (S5), the
+      rest taken as machining allowance
+    uncertainty: +-20 %
+    note: sets the scale of the rest
+  foot_h:
+    value: 85.0
+    unit: mm
+    source: S1, foot height about 1.7 widths (260 px over 165 px, corrected for the 24 deg view)
+    uncertainty: +-15 %
+  band:
+    value: 35.0
+    unit: mm
+    source: S1/S5, the arch band's radial thickness about 0.7 of its axial width
+    uncertainty: +-20 %
+  r_in:
+    value: 95.0
+    unit: mm
+    source: S1, the opening rises about 1.9 foot heights above the table and the arch about 2.3 (inner radius about
+      1.9 widths)
+    uncertainty: +-20 %
+  center_h:
+    value: 70.0
+    unit: mm
+    source: S1/S5, the inner faces run straight up to about 1.4 widths before the arch turns (rise to chord about
+      0.6 in S5's plan view)
+    uncertainty: +-25 %
+  foot_l:
+    value: 40.0
+    unit: mm
+    source: S1, each foot reaches about 0.8 widths beyond the arch's outer face
+    uncertainty: +-25 %
+  hole:
+    value: 14.499999999999998
+    unit: mm
+    source: S1, hole about 0.3 of the end-face width; 9/16 in clearance for a 1/2 in bolt (est.)
+    uncertainty: +-25 %
+  cbore:
+    value: 28.999999999999996
+    unit: mm
+    source: S1, counterbore about 0.6 of the end-face width
+    uncertainty: +-25 %
+  cbore_depth:
+    value: 10.0
+    unit: mm
+    source: 'est.: shallow spot face or counterbore (S1, S5 machined photo)'
+    uncertainty: +-5 mm
+  notch_h:
+    value: 15.0
+    unit: mm
+    source: S1/S5, a step at the bottom of each leg's inner face (size est.)
+    uncertainty: +-50 %
+  notch_d:
+    value: 6.0
+    unit: mm
+    source: S1/S5, depth of that step (est.)
+    uncertainty: +-50 %
+plausible_features:
+- the step at the bottom of each leg's inner face (size)
+- counterbore depth
+- the straight legs below the arch's center
+- edge rounds
+pins_down:
+- 'an arch-shaped cap: semicircular band of rectangular section, straight legs and two outward foot blocks, each
+  with a vertical counterbored bolt hole (S1, S5)'
+- Al 6061, 3.9 kg of material printed in 2.5 hours, 11.5 hours heat treatment, 2 hours machining of critical surfaces
+  (S5)
+- the OEM part is cast steel, two per vehicle (S5)
+- printed lying on its side, the arch's axis vertical (S5 print path and as-sprayed photo)
+still_guessed:
+- absolute size (from the mass)
+- the inner radius, which must match the mount it clamps
+- bolt size and counterbore
+- 'the original''s raised rib along the crown (left off: the printed and machined copies in S1 and S5 are plain)'
+model:
+  bbox_mm:
+  - 340.0
+  - 50.0
+  - 200.0
+  volume_mm3: 1156298.0
+  valid_solid: true
+  mass_g_in_original_material: 3122.0
+  mass_g_in_AlSi10Mg: 3087.3
+  stl_triangles: 1630
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.22
+      up_axis: y
+      turn_deg: 0.0
+      footprint_mm:
+      - 340.0
+      - 200.0
+      height_mm: 50.0
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.1022
+      up_axis: y
+      footprint_dia_mm: 350.46
+      height_mm: 50.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.0607
+      up_axis: z
+      footprint_dia_mm: 342.88
+      height_mm: 200.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: T3 (112 x 51 mm, 11 mm tall)
+  best_scale: 0.22
+  fine_features:
+  - none flagged
+  verdict: does not fit full size; best is 0.22x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section)
+files:
+  step: bradley-transmission-mount-spee3d-cold-spray-utk-2024.step
+  stl: bradley-transmission-mount-spee3d-cold-spray-utk-2024.stl
+  render: render.png
+section_suggestion: one foot with its counterbored hole and the leg's inner step, about 70 x 50 mm, sliced to 11
+  mm builds

@@ -1,0 +1,175 @@
+slug: bundeswehr-wiweb-diesel-generator-valve-cover-slm-alsi10mg
+part: Valve cover for the Bundeswehr's multipurpose diesel generators, reverse engineered and printed by LPBF in
+  AlSi10Mg at WIWeB (2018)
+catalog_id: bundeswehr-wiweb-diesel-generator-valve-cover-slm-alsi10mg
+generated_utc: '2026-12-18T06:59:10Z'
+fidelity:
+  grade: D
+  reason: the shape is read from the paper's photos of the original and the printed cover and from CAD views (S1,
+    S2), but no dimension, drawing or scale object is published, so the 190 mm width is an estimate (+-30 %) and
+    every other length is a ratio of it.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: LPBF (SLM), stress relieved, supports ground off
+material: AlSi10Mg
+sources:
+  S1:
+    title: Anwendung agiler Entwicklungsprinzipien fuer die Herstellung von Ersatzteilen mit additiven Fertigungsverfahren
+      (Metalam 2018)
+    org: WIWeB, Erding, and Institut fuer Technische Produktentwicklung, Universitaet der Bundeswehr Muenchen
+    date: '2018'
+    url: https://www.unibw.de/itpe/forschung/additive-fertigung/metalam_2018_01.pdf/@@download/file/Metalam_2018_01.pdf
+    license: copyrighted, cited only (figures kept out of the repo)
+    used_for: 'Abbildung 4 (gasket side of the worn original: rim, two windows, waisted center rib, round boss,
+      thread inserts); Abbildung 8 (scan-to-CAD views and the five made parts side by side: original, first metal
+      prototype, two half-scale plastic prototypes, final metal part); page 14 photos (inside and top views of the
+      original and the printed cover). The text: a valve cover for multipurpose diesel generators, requested by
+      soldiers on a deployment abroad, AlSi10Mg by SLM'
+  S2:
+    title: German Armed Forces 3D Print Obsolete Part
+    org: 3DPrint.com
+    date: '2018-10-17'
+    url: https://3dprint.com/227587/german-armed-forces-3d-print-obsolete-part/
+    license: copyrighted, cited only
+    used_for: CAD views of the redesigned cover, including a side view showing its wedge profile; 37 h print, 2
+      h heat treatment, 1 h grinding off supports
+dimensions:
+  width:
+    value: 190.0
+    unit: mm
+    source: 'est.: no scale object or dimension is published. A two-window rocker cover for a small multi-cylinder
+      diesel (est.); the 37 h print time (S2) also suits a part of this size in AlSi10Mg'
+    uncertainty: +-30 %
+    note: sets the scale of the rest
+  length:
+    value: 170.0
+    unit: mm
+    source: S1 Abbildung 4 and page 14, the outline about 0.9 as long as it is wide
+    uncertainty: +-30 %
+  corner_r:
+    value: 22.0
+    unit: mm
+    source: S1, generously rounded corners in plan
+    uncertainty: +-40 %
+  front_h:
+    value: 20.0
+    unit: mm
+    source: S2 side view, the low end of the wedge about 0.1 of the width
+    uncertainty: +-40 %
+  back_h:
+    value: 80.0
+    unit: mm
+    source: S2 side view and S1 Abbildung 8, the wedge rises to about 0.42 of the width at the back
+    uncertainty: +-30 %
+  wall:
+    value: 4.5
+    unit: mm
+    source: 'est.: cast-like walls, kept in the AM redesign (S1 page 14 shows similar wall thicknesses)'
+    uncertainty: +-1.5 mm
+  rim:
+    value: 14.0
+    unit: mm
+    source: S1 Abbildung 4, the frame around the windows about 0.07 of the width
+    uncertainty: +-30 %
+  window_l:
+    value: 98.0
+    unit: mm
+    source: S1, the two windows cover about the front 0.6 of the length
+    uncertainty: +-20 %
+  rib_w:
+    value: 16.0
+    unit: mm
+    source: S1, the center rib at its narrowest
+    uncertainty: +-30 %
+  boss_od:
+    value: 34.0
+    unit: mm
+    source: S1 page 14, the round tube on the rib about 0.18 of the width across
+    uncertainty: +-25 %
+  boss_id:
+    value: 22.0
+    unit: mm
+    source: S1 page 14, its bore about 0.12 of the width
+    uncertainty: +-25 %
+  bolt_hole:
+    value: 8.5
+    unit: mm
+    source: 'est.: M8 clearance for the cover''s hold-down bolts'
+    uncertainty: +-2 mm
+  bolt_boss:
+    value: 18.0
+    unit: mm
+    source: S1 page 14, round bosses at the corners
+    uncertainty: +-30 %
+  lip:
+    value: 4.0
+    unit: mm
+    source: S1 Abbildung 4, a gasket lip standing out from the wall at the base
+    uncertainty: +-50 %
+  lip_t:
+    value: 4.0
+    unit: mm
+    source: 'est.: lip thickness'
+    uncertainty: +-50 %
+plausible_features:
+- the overall size
+- a straight wedge from front to back (S2's side view shows the profile, not its numbers)
+- uniform 4.5 mm walls
+- four corner bolt bosses in place of the original's exact bolt pattern
+- the inside of the hood (no ribs or baffles drawn)
+pins_down:
+- a cast cover with rounded corners, low at the front and rising to a hood at the back (S1, S2)
+- two windows through the front part, separated by a center rib that carries a round tube (S1)
+- printed in AlSi10Mg by LPBF in 37 h, stress relieved for 2 h, supports ground off in 1 h (S2)
+- made as a functional spare after two half-scale plastic prototypes and two metal prints (S1)
+still_guessed:
+- every absolute size
+- the bolt pattern and thread inserts
+- what closes the windows (a separate lid, est.)
+- the generator and engine type
+model:
+  bbox_mm:
+  - 198.0
+  - 178.0
+  - 80.0
+  volume_mm3: 299625.3
+  valid_solid: true
+  mass_g_in_original_material: 800.0
+  mass_g_in_AlSi10Mg: 800.0
+  stl_triangles: 3674
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.1375
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 198.0
+      - 178.0
+      height_mm: 80.0
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.1462
+      up_axis: z
+      footprint_dia_mm: 244.84
+      height_mm: 80.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.085
+      up_axis: z
+      footprint_dia_mm: 244.84
+      height_mm: 80.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.1462
+  fine_features:
+  - none flagged
+  verdict: does not fit full size; best is 0.146x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: bundeswehr-wiweb-diesel-generator-valve-cover-slm-alsi10mg.step
+  stl: bundeswehr-wiweb-diesel-generator-valve-cover-slm-alsi10mg.stl
+  render: render.png
+section_suggestion: a corner of the cover with its bolt boss, the wall and the lip, about 47 x 47 x 11 mm cut at
+  the gasket plane, on the T3 plate

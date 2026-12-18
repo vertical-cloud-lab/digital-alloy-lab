@@ -1,0 +1,30 @@
+{
+ "slug": "bundeswehr-wiweb-diesel-generator-valve-cover-slm-alsi10mg",
+ "piece": "gasket-corner-47x47x11",
+ "scale": 1.0,
+ "tests": "a front corner of the cover at full size, standing on its gasket face: the 4.5 mm wall, the lip and a corner bolt boss with its hole, in AlSi10Mg like the WIWeB part (its size is an estimate)",
+ "extent_mm": [
+  47.0,
+  46.5,
+  11.0
+ ],
+ "volume_mm3": 6214.8,
+ "watertight": true,
+ "ft1_verdict": "fits full size on T3 (112 x 51 mm, 11 mm tall)",
+ "ft1_best_bed": "T3 (112 x 51 mm, 11 mm tall)",
+ "fits_full_size_on": [
+  "T3 (112 x 51 mm, 11 mm tall)"
+ ],
+ "fine_features": [
+  "none flagged"
+ ],
+ "cut": {
+  "kind": "box",
+  "x0": 52,
+  "x1": 99.5,
+  "y0": -89.5,
+  "y1": -42.5,
+  "z0": -1,
+  "z1": 11
+ }
+}

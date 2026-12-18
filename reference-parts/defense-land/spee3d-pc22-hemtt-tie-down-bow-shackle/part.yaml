@@ -1,0 +1,124 @@
+slug: spee3d-pc22-hemtt-tie-down-bow-shackle
+part: US HEMTT A4 truck tie-down bow shackle, cold-spray printed in Al 6061 at Project Convergence 2022
+catalog_id: spee3d-pc22-hemtt-tie-down-bow-shackle
+generated_utc: '2026-12-17T21:49:47Z'
+fidelity:
+  grade: C
+  reason: shape read from SPEE3D's photo of the finished shackle (S1); the outer width is scaled from the standard
+    6 ft folding table in S1's parts photo (+-15 %) and the section is sized to the stated 3 kg print weight. The
+    pin (not printed, not shown) is left out.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: Cold spray AM (SPEE3D WarpSPEE3D), heat treated and machined
+material: Al 6061
+sources:
+  S1:
+    title: SPEE3D chosen by the British Army for the US Army's Project Convergence exercise
+    org: SPEE3D
+    date: 2022-11
+    url: https://www.spee3d.com/spee3d-chosen-by-the-british-army-for-the-us-armys-project-convergence-exercise/
+    license: copyrighted, cited only (photos kept out of the repo)
+    used_for: 'caption ''Aluminium 6061 US HEMTT A4 Truck Tie Down Bow Shackle. Print time: 2.5 hours. Print weight:
+      3kg/6.6lbs.''; photo of the finished shackle (a bow of oval section, two flattened eyes with machined pin
+      bores); the parts-table photo (the shackle on a 6 ft folding table, used for scale); towing eye and shackle
+      together printed in 8 hours, then heat treated and machined on site'
+  S2:
+    title: Additive manufacturing technology demonstrated at US Army Project Convergence exercise
+    org: Defense Advancement
+    date: 2022-11
+    url: https://www.defenseadvancement.com/news/additive-manufacturing-technology-demonstrated-at-us-army-project-convergence-exercise/
+    license: copyrighted, cited only
+    used_for: second account of the same parts
+dimensions:
+  outer_w:
+    value: 215.0
+    unit: mm
+    source: 'S1 parts-table photo: the shackle is about 120 px wide at the table''s front edge (1.8 mm/px from a
+      standard 6 ft table)'
+    uncertainty: +-15 %
+  body_w:
+    value: 48.0
+    unit: mm
+    source: sized so the volume matches the stated 3 kg print weight in Al 6061 (1110 cm3); S1 shows the bow about
+      0.22 of the outer width across
+    uncertainty: +-20 %
+  body_h:
+    value: 42.0
+    unit: mm
+    source: S1, the bow's section is a flattened oval, about 0.88 as deep as it is wide
+    uncertainty: +-20 %
+  leg_len:
+    value: 120.0
+    unit: mm
+    source: S1, the straight legs run about 0.56 of the outer width from the bow to the eye centers
+    uncertainty: +-20 %
+  eye_d:
+    value: 70.0
+    unit: mm
+    source: S1, the eyes are flattened bosses about 1.45x the bow width
+    uncertainty: +-20 %
+  eye_t:
+    value: 40.0
+    unit: mm
+    source: S1, the eyes are slightly thinner than the bow (est. 0.95 of its depth)
+    uncertainty: +-20 %
+  pin_bore:
+    value: 30.0
+    unit: mm
+    source: S1, machined pin bores about 0.43 of the eye boss
+    uncertainty: +-15 %
+plausible_features:
+- an elliptical bow section of constant size
+- flat cylindrical eye bosses
+pins_down:
+- 'a bow shackle: a round bow, two straight legs and two eyes with machined pin bores (S1)'
+- aluminum 6061, 3 kg as printed in 2.5 hours, then heat treated and machined (S1)
+still_guessed:
+- the section and eye sizes (scaled to the mass)
+- the pin size, which must match the truck's tie-down
+model:
+  bbox_mm:
+  - 262.225
+  - 236.967
+  - 42.0
+  volume_mm3: 943613.5
+  valid_solid: true
+  mass_g_in_original_material: 2547.8
+  mass_g_in_AlSi10Mg: 2519.4
+  stl_triangles: 4916
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.1989
+      up_axis: z
+      turn_deg: 5.0
+      footprint_mm:
+      - 269.06
+      - 236.33
+      height_mm: 42.0
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.1199
+      up_axis: z
+      footprint_dia_mm: 298.52
+      height_mm: 42.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.0697
+      up_axis: z
+      footprint_dia_mm: 298.52
+      height_mm: 42.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: T3 (112 x 51 mm, 11 mm tall)
+  best_scale: 0.1989
+  fine_features:
+  - none flagged
+  verdict: does not fit full size; best is 0.199x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section)
+files:
+  step: spee3d-pc22-hemtt-tie-down-bow-shackle.step
+  stl: spee3d-pc22-hemtt-tie-down-bow-shackle.stl
+  render: render.png
+section_suggestion: 'one eye with its pin bore and the start of the leg: about 90 x 70 x 40 mm, sliced to 11 mm
+  on T3'

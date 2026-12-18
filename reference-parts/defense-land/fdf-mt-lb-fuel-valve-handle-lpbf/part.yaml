@@ -1,0 +1,136 @@
+slug: fdf-mt-lb-fuel-valve-handle-lpbf
+part: MT-LB armored personnel carrier fuel valve handle (square-drive key), LPBF printed by the Finnish Defence
+  Forces
+catalog_id: fdf-mt-lb-fuel-valve-handle-lpbf
+generated_utc: '2026-12-18T15:15:44Z'
+fidelity:
+  grade: D
+  reason: 'the shape is read from S1''s Picture 3(d): a flat bar with rounded ends and raised grip faces, and a
+    round hub with a square drive hole. No dimension is published and the picture has no scale, so the size is set
+    by an assumed 12 mm square drive (+-30 %). S1 names two alloys for the five parts without saying which part
+    used which; maraging steel is assumed for the mass.'
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: LPBF (SLM280 Twin or EOS M290)
+material: Maraging 300
+sources:
+  S1:
+    title: 'Supporting military maintenance and repair with additive manufacturing (J. Military Studies 11(1): 23-36)'
+    org: National Defence University (Finland) and Aalto University, in the Journal of Military Studies
+    date: '2022'
+    url: https://doi.org/10.2478/jms-2022-0003
+    license: CC BY-NC-ND 4.0 (not committed)
+    used_for: 'Picture 3(d) ''Fuel valve handle'' (a render of the part''s model: shape and proportions); the five
+      parts printed on an SLM280 Twin and an EOS M290 in maraging steel 18Ni(300) or stainless steel (''361L'',
+      read as 316L), examined and installed'
+  S2:
+    title: Simulation analysis of additive manufacturing support for military maintenance during operations (J.
+      Defense Modeling and Simulation)
+    org: National Defence University (Finland), in SAGE's JDMS
+    date: '2026-08-27'
+    url: https://doi.org/10.1177/15485129261473305
+    license: CC BY (publisher refused the runner, HTTP 403; read through the Edison excerpts in S3)
+    used_for: the MT-LB fleet and its printable spares
+  S3:
+    title: 'Edison literature search: gap check for missing parts (edison/gap-check-missing-parts/)'
+    org: Edison Scientific
+    date: '2026-12-17'
+    url: ../edison/gap-check-missing-parts/answer.md
+    license: search summary
+    used_for: pointer to S1 and S2
+dimensions:
+  square:
+    value: 12.0
+    unit: mm
+    source: 'est.: across-flats of the square drive, a common size for a hand-operated fuel cock stem; S1 gives
+      no size'
+    uncertainty: +-30 %
+    note: sets the scale; the rest are fractions of it read from S1 Picture 3(d)
+  length:
+    value: 131.0
+    unit: mm
+    source: 'S1 Picture 3(d): overall length about 10.9 times the square (1035 of 95 px)'
+    uncertainty: +-10 % relative (+-33 % absolute)
+  hub_d:
+    value: 28.4
+    unit: mm
+    source: 'S1 Picture 3(d): round hub about 2.37 times the square'
+    uncertainty: +-10 % relative
+  arm_w:
+    value: 21.0
+    unit: mm
+    source: 'S1 Picture 3(d): arm width about 0.74 of the hub (the top faces'' foreshortened heights)'
+    uncertainty: +-15 % relative
+  thick:
+    value: 6.6
+    unit: mm
+    source: 'S1 Picture 3(d): side face about 0.47 of the square once the about 30 deg elevation is corrected'
+    uncertainty: +-25 % relative
+  pad:
+    value: 1.0
+    unit: mm
+    source: 'S1 Picture 3(d): the arms'' grip faces stand a little proud of the hub (est.)'
+    uncertainty: +-0.5 mm
+  end_r:
+    value: 4.0
+    unit: mm
+    source: 'S1 Picture 3(d): rounded arm ends'
+    uncertainty: +-2 mm
+plausible_features:
+- the absolute size (the square drive)
+- the pad height
+- the fillet radii
+pins_down:
+- 'a two-armed key: a square drive hole in a round hub, two flat arms with rounded ends and slightly raised grip
+  faces (S1 Picture 3(d))'
+- printed in metal by LPBF, examined and installed in an MT-LB (S1)
+still_guessed:
+- every dimension
+- which alloy
+- which valve it turns (S1 says only 'fuel valve')
+model:
+  bbox_mm:
+  - 131.0
+  - 28.4
+  - 7.6
+  volume_mm3: 19576.7
+  valid_solid: true
+  mass_g_in_original_material: 156.6
+  mass_g_in_AlSi10Mg: 52.3
+  stl_triangles: 1400
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.8334
+      up_axis: z
+      turn_deg: 163.0
+      footprint_mm:
+      - 129.43
+      - 56.39
+      height_mm: 7.6
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.2729
+      up_axis: y
+      footprint_dia_mm: 131.17
+      height_mm: 28.4
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.1586
+      up_axis: y
+      footprint_dia_mm: 131.17
+      height_mm: 28.4
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: T3 (112 x 51 mm, 11 mm tall)
+  best_scale: 0.8334
+  fine_features:
+  - none flagged
+  verdict: does not fit full size; best is 0.833x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section)
+files:
+  step: fdf-mt-lb-fuel-valve-handle-lpbf.step
+  stl: fdf-mt-lb-fuel-valve-handle-lpbf.stl
+  render: render.png
+section_suggestion: the whole handle at about 0.8x on the T3 plate, or a full-size 104 x 47 x 8 mm piece (the hub
+  with its square drive and most of both arms)

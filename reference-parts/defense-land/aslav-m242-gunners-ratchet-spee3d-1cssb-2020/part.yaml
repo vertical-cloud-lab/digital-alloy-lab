@@ -1,0 +1,186 @@
+slug: aslav-m242-gunners-ratchet-spee3d-1cssb-2020
+part: Gunner's ratchet (M242 gun service multitool, ASLAV), cold-spray printed by the Australian Army's 1CSSB, Mount
+  Bundey 2020
+catalog_id: aslav-m242-gunners-ratchet-spee3d-1cssb-2020
+generated_utc: '2026-12-18T13:34:01Z'
+fidelity:
+  grade: C
+  reason: outline read from SPEE3D's face-on photo of the printed ratchet held in a hand (S1), scaled from the gripping
+    fingers (about 0.33 mm/px, +-15 %). The thickness, the jaw angle and the bores under the ratchet insert are
+    not visible and are estimates; the alloy is not published.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: Cold spray AM (SPEE3D WarpSPEE3D), finished on CNC
+material: Not stated (dark gray as-sprayed metal)
+sources:
+  S1:
+    title: Australian Army proves metal 3D printing can strengthen sovereign capability
+    org: SPEE3D
+    date: '2020-09-04'
+    url: https://www.spee3d.com/australian-army-proves-metal-3d-printing-can-strengthen-sovereign-capability/
+    license: copyrighted, cited only (photos kept out of the repo)
+    used_for: '''In one of the case studies during the trial, the team printed a Gunner''s ratchet. This specialised
+      multitool is currently used by Defence in the service of the M242 Australian Light Armoured Vehicle Machine
+      Gun''; ''The 1CSSB design was 3D printed in under an hour''; photo (800 x 1067 px) of the printed ratchet
+      held upright in a bare hand, read for the outline and scaled from the fingers; a second photo shows it being
+      finished on a CNC machine'
+  S2:
+    title: Australian Army push engineering boundaries in their latest metal 3D printing field trial
+    org: Australian Department of Defence
+    date: '2020-08-18'
+    url: https://www.defence.gov.au/news-events/releases/2020-08-18/australian-army-push-engineering-boundaries-their-latest-metal-3d-printing-field-trial
+    license: copyrighted, cited only
+    used_for: 'trial context, read from its Internet Archive copy (the page refuses the runner): 1CSSB''s second
+      WarpSPEE3D deployment, 17 to 28 August 2020, with a field machine shop for post-print machining and heat treatment;
+      it does not name the ratchet'
+dimensions:
+  length:
+    value: 275.6
+    unit: mm
+    source: S1, about 835 px from the jaw tips to the top of the head at 0.33 mm/px (finger pitch about 62-65 px
+      for an 18-20 mm finger)
+    uncertainty: +-15 %
+    note: sets the scale of the rest
+  head_d:
+    value: 51.2
+    unit: mm
+    source: S1, the rounded ratchet head about 155 px across
+    uncertainty: +-15 %
+  shank_w_grip:
+    value: 28.1
+    unit: mm
+    source: S1, the shank about 85 px wide at the grip
+    uncertainty: +-15 %
+  shank_w_neck:
+    value: 39.6
+    unit: mm
+    source: S1, about 120 px where the head narrows into the shank
+    uncertainty: +-15 %
+  jaw_head_w:
+    value: 77.5
+    unit: mm
+    source: S1, the jaw end about 235 px across at its widest
+    uncertainty: +-15 %
+  jaw_opening:
+    value: 26.4
+    unit: mm
+    source: S1, the open-end jaw about 80 px wide at the tips
+    uncertainty: +-20 %
+    note: the fastener it fits is not published
+  jaw_depth:
+    value: 28.1
+    unit: mm
+    source: S1, about 85 px from the tips to the bottom of the jaw
+    uncertainty: +-20 %
+  jaw_angle:
+    value: 15.0
+    unit: deg
+    source: 'est.: the usual 15 deg open-end offset; S1 shows the jaw turned slightly off the shank axis'
+    uncertainty: +-10 deg
+  hole_d:
+    value: 8.2
+    unit: mm
+    source: S1, two small holes with brass-colored rims about 25 px across
+    uncertainty: +-25 %
+  hole_pitch:
+    value: 52.8
+    unit: mm
+    source: S1, the two holes about 160 px apart, either side of the jaw
+    uncertainty: +-15 %
+  hole_y:
+    value: 34.6
+    unit: mm
+    source: S1, the holes about 105 px above the jaw tips
+    uncertainty: +-20 %
+  insert_l:
+    value: 41.2
+    unit: mm
+    source: S1, the black oval ratchet insert about 125 px long
+    uncertainty: +-15 %
+  insert_w:
+    value: 28.1
+    unit: mm
+    source: S1, the insert about 85 px wide
+    uncertainty: +-15 %
+  insert_depth:
+    value: 3.0
+    unit: mm
+    source: 'est.: a shallow seat for the insert''s plate'
+    uncertainty: +-2 mm
+  drive_bore:
+    value: 18.0
+    unit: mm
+    source: 'est.: a through bore for the ratchet mechanism under the 19 mm-class socket (S1)'
+    uncertainty: +-5 mm
+  thickness:
+    value: 10.0
+    unit: mm
+    source: 'est.: a flat wrench of this length; S1''s view is face-on, so the thickness is hidden (the visible
+      edge band suggests about 8-14 mm)'
+    uncertainty: +-40 %
+  edge_chamfer:
+    value: 1.5
+    unit: mm
+    source: S1, a darker band along the edges read as a machined edge break
+    uncertainty: +-1 mm
+plausible_features:
+- the 10 mm thickness
+- the 15 deg jaw offset
+- the insert seat depth and the drive bore
+- a plain edge chamfer in place of the darker edge band
+pins_down:
+- 'a flat wrench about 3 hand-breadths long: a rounded head carrying a commercial ratchet insert (black oval plate
+  and 12-point socket), a tapering shank, and a widened jaw end with an open-end jaw flanked by two small holes
+  (S1)'
+- printed in under an hour and finished on CNC (S1)
+- designed by 1CSSB to replace the in-service tool, which is costly and slow to source (S1)
+still_guessed:
+- 'the alloy (dark gray as sprayed: stainless steel or aluminum)'
+- the thickness
+- the fastener the jaw fits
+- what the brass-rimmed holes hold (pins, inserts or lightening holes)
+model:
+  bbox_mm:
+  - 77.501
+  - 275.647
+  - 10.0
+  volume_mm3: 99364.2
+  valid_solid: true
+  mass_g_in_original_material: null
+  mass_g_in_AlSi10Mg: 265.3
+  stl_triangles: 3002
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.3918
+      up_axis: z
+      turn_deg: 90.0
+      footprint_mm:
+      - 275.65
+      - 77.5
+      height_mm: 10.0
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.1298
+      up_axis: x
+      footprint_dia_mm: 275.78
+      height_mm: 77.5
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.0754
+      up_axis: x
+      footprint_dia_mm: 275.78
+      height_mm: 77.5
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: T3 (112 x 51 mm, 11 mm tall)
+  best_scale: 0.3918
+  fine_features:
+  - none flagged
+  verdict: does not fit full size; best is 0.392x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section)
+files:
+  step: aslav-m242-gunners-ratchet-spee3d-1cssb-2020.step
+  stl: aslav-m242-gunners-ratchet-spee3d-1cssb-2020.stl
+  render: render.png
+section_suggestion: the jaw end, about 78 x 47 x 10 mm, flat on the T3 plate

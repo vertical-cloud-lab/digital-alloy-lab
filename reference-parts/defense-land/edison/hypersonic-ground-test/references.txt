@@ -1,0 +1,27 @@
+1. (geipel2017highspatialresolutionohanda pages 5-7): CM Geipel. High-spatial-resolution oh and ch2o plif visualization in a dual-mode scramjet combustor. Unknown journal, 2017.
+
+2. (geipel2017highspatialresolutionohanda pages 1-3): CM Geipel. High-spatial-resolution oh and ch2o plif visualization in a dual-mode scramjet combustor. Unknown journal, 2017.
+
+3. (goodwin2020effectofinflow pages 1-3): Gabriel B. Goodwin, Ryan F. Johnson, David A. Kessler, Andrew D. Kercher, and Harsha K. Chelliah. Effect of inflow turbulence on premixed combustion in a cavity flameholder. Preprint, Jan 2020. URL: https://doi.org/10.48550/arxiv.2001.05893, doi:10.48550/arxiv.2001.05893. This article has 4 citations.
+
+4. (goodwin2019premixedethyleneaircombustion pages 1-2): Gabriel B. Goodwin, Ryan F. Johnson, David Kessler, and Harsha K. Chelliah. Premixed ethylene-air combustion in a dual-mode scramjet cavity combustor with a turbulent inflow. AIAA Propulsion and Energy 2019 Forum, Aug 2019. URL: https://doi.org/10.2514/6.2019-4270, doi:10.2514/6.2019-4270. This article has 9 citations.
+
+5. (starace2026themechanicaldesign pages 1-5): CR Starace, CJ Smith, and MD Bynum. The mechanical design of a modular direct connect test article. Unknown journal, 2026.
+
+6. (starace2026themechanicaldesign pages 5-8): CR Starace, CJ Smith, and MD Bynum. The mechanical design of a modular direct connect test article. Unknown journal, 2026.
+
+7. (starace2026themechanicaldesign pages 8-13): CR Starace, CJ Smith, and MD Bynum. The mechanical design of a modular direct connect test article. Unknown journal, 2026.
+
+8. (vaughn2025experimentalregularand pages 1-3): Jacob B. Vaughn, Edward B. White, Ivett A. Leyva, and Rodney D.W. Bowersox. Experimental regular and mach reflection transition hysteresis induced by mach-number variation and free-stream disturbances. Journal of Fluid Mechanics, Nov 2025. URL: https://doi.org/10.1017/jfm.2025.10803, doi:10.1017/jfm.2025.10803. This article has 4 citations and is from a highest quality peer-reviewed journal.
+
+9. (laiton2019experimentalstudyof pages 1-2): Sergio Nicolas Pachón Laitón, João Felipe de Araujo Martos, Israel da Silveira Rego, George Santos Marinho, and Paulo Gilberto de Paula Toro. Experimental study of single expansion ramp nozzle performance using pitot pressure and static pressure measurements. International Journal of Aerospace Engineering, 2019:1-11, Feb 2019. URL: https://doi.org/10.1155/2019/7478129, doi:10.1155/2019/7478129. This article has 8 citations and is from a peer-reviewed journal.
+
+10. (laiton2019experimentalstudyof pages 2-4): Sergio Nicolas Pachón Laitón, João Felipe de Araujo Martos, Israel da Silveira Rego, George Santos Marinho, and Paulo Gilberto de Paula Toro. Experimental study of single expansion ramp nozzle performance using pitot pressure and static pressure measurements. International Journal of Aerospace Engineering, 2019:1-11, Feb 2019. URL: https://doi.org/10.1155/2019/7478129, doi:10.1155/2019/7478129. This article has 8 citations and is from a peer-reviewed journal.
+
+11. (prokesch2024effectofflameholding pages 1-5): Youri Prokesch, Abram Duran, Dominic F. Gallegos, Ethan J. Schlussel, and Gregory Young. Effect of flameholding cavity geometry on the flowfield of a solid fuel scramjet. Acta Astronautica, 224:508-519, Nov 2024. URL: https://doi.org/10.1016/j.actaastro.2024.08.036, doi:10.1016/j.actaastro.2024.08.036. This article has 14 citations and is from a peer-reviewed journal.
+
+12. (schlussel2024supersoniccombustionof pages 1-8): Ethan J. Schlussel, Dominic F. Gallegos, and Gregory Young. Supersonic combustion of solid fuels. Journal of Propulsion and Power, 40:460-468, May 2024. URL: https://doi.org/10.2514/1.b39325, doi:10.2514/1.b39325. This article has 20 citations and is from a peer-reviewed journal.
+
+13. (choi2025spectralemissivitymeasurement pages 1-2): Su-Wan Choi, Seunghyun Jo, Bu-Kyeng Sung, Jae-Eun Kim, Keon-Hyeong Lee, Gyeong-ui Mo, and Jeong-Yeol Choi. Spectral emissivity measurement of supersonic nozzles for radiative cooling performance evaluation. Aerospace, 12:771, Aug 2025. URL: https://doi.org/10.3390/aerospace12090771, doi:10.3390/aerospace12090771. This article has 6 citations.
+
+14. (choi2025spectralemissivitymeasurement pages 2-4): Su-Wan Choi, Seunghyun Jo, Bu-Kyeng Sung, Jae-Eun Kim, Keon-Hyeong Lee, Gyeong-ui Mo, and Jeong-Yeol Choi. Spectral emissivity measurement of supersonic nozzles for radiative cooling performance evaluation. Aerospace, 12:771, Aug 2025. URL: https://doi.org/10.3390/aerospace12090771, doi:10.3390/aerospace12090771. This article has 6 citations.
