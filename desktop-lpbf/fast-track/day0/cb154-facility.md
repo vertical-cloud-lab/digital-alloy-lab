@@ -29,10 +29,19 @@ CB 154 is the lab's powder room in the Clyde Building. It was renovated in 2026 
 
 ## What the fast-track laser needs, against this
 
-The fast track's laser (section 3 of [`README.md`](README.md)) asks for a dedicated **208/240 V, 15 A two-pole circuit** with a lockable disconnect, IPG's breaker at 20 A or less. Its label reads 1/N/PE 200–240 VAC, 10 A. The rest of the machine runs on one 120 V 20 A circuit, plus a chiller circuit if the laser is water-cooled. In CB 154 that means one of these:
+The fast track's laser (section 3 of [`README.md`](README.md)) asks for a dedicated **208/240 V two-pole circuit** with a lockable disconnect, IPG's breaker at 20 A or less (settled below: 208 V, 20 A). Its label reads 1/N/PE 200–240 VAC, 10 A. The rest of the machine runs on one 120 V 20 A circuit, plus a chiller circuit if the laser is water-cooled. In CB 154 that means one of these:
 1. Re-use 1PA-3,5, if it's unused: change its receptacle to the laser's plug and confirm the breaker. This is a revision to R4939 by Facilities.
 2. A new two-pole circuit from panel 1PA, or another panel nearby, if there's space.
 3. A small panel on the transformer's 400Y/231 V secondary. Facilities would have to judge this; it's not in the drawings.
+
+**Settled at Facilities' walkthrough (Dec 17, [issue 455](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/455)):**
+a new 208 V single-phase circuit for the laser, inside the enclosure, through an existing conduit (about 30 A of
+capacity, about $1,000 and a day of Facilities' work, outside the hardware cap). 220/240 V would need a
+transformer, so FT-1 is designed to 208 V. Sterling asked for a 20 A two-pole breaker (IPG asks for 20 A or less), a
+lockable disconnect, and a dedicated 120 V 20 A circuit for the chiller on the same work order. Facilities picks the
+receptacle; a NEMA L6-20R was suggested, and the laser's cord takes the matching plug
+([`../control/power-budget.csv`](../control/power-budget.csv) circuits A and C,
+[`../wiring/out/bom-rows.csv`](../wiring/out/bom-rows.csv) W10).
 
 **Questions for Facilities, citing R4939:**
 - whether the Type F receptacle was installed and is unused, and 1PA's voltage and the breaker on 3,5;
