@@ -1984,6 +1984,11 @@ targets:
     letter_part: >-
       Additively manufactured fuel-nozzle tip features for heavy-duty gas turbines (Delavan patent tip and LEAP tip as
       reference)
+    letter_volume_hint: >-
+      Its 7E fleet is more than 90 GW in over 27 countries, with more than 2 million starts, and more than 50 GW of it
+      is in 40 US states; a 7E.03 makes 90 MW (7E page, read Dec 2026). The printed nozzle fits gas-only DLN1/1+ units
+      of the 7E, 9E.03 and 9E.04 and installs in two days (product page). Neither page gives a unit count:
+      https://www.gevernova.com/gas-power/products/gas-turbines/7e
     letter_qualification_route: >-
       Its own process qualification for power-turbine parts, then rig and engine tests; SAE AMS7003 for the process
       and ASTM F3213 for a cobalt-chrome tip
@@ -1997,6 +2002,7 @@ targets:
     sources:
     - https://www.gevernova.com/gas-power/services/gas-turbines/upgrades/advanced-secondary-fuel-nozzle
     - https://www.ge.com/news/reports/uncharted-3d-printing-experiments-delivered-better-power-plant
+    - https://www.gevernova.com/gas-power/products/gas-turbines/7e
     notes: >-
       The HA nozzle is from a GE Reports story of 4 Jan 2018, when the business was GE Power; it quotes a lead
       additive manufacturing engineer on early printing at Greenville, eight years ago, so the row gives a role. The
