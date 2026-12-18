@@ -43,6 +43,15 @@ class Gas:
                                         # analyzer_t90_s): a cell left sealed in argon after the last vent reads low
                                         # until the box's gas reaches it (#426's second review)
     pct_t90_s: float = 15.0             # percent-range O2 transmitter on the exhaust, 0-25 % (estimate)
+    # Under the $35,000 cap (issue 544) that transmitter (G6, a second OX-6 on the exhaust) waits until after the first
+    # coupons (budget-35k/decisions.csv: "the lid opens after a timed air purge"). With pct_fitted False the
+    # supervisor opens the trace cell on time (timed_trace_open_s), strokes the tall module's tube and starts the
+    # heaters on the cell's settled reading, and vents on time (timed_vent_s), with the cell isolated.
+    pct_fitted: bool = True
+    trace_rise_ppm: float = 2000.0      # without it, a cell opened on time must read at least this before the purge
+                                        # can end: the fastest purge shows it about 5,500 ppm (test_no_pct.py), and a
+                                        # cell left sealed in argon reads tens of ppm (estimate)
+    vent_margin: float = 1.5            # the timed vent runs this many times the slow-mixing time (estimate)
     vent_flow_Lpm: float = 10.0         # slow air vent through the inlet filter after a build (estimate)
     open_o2_ppm: float = 195_000.0      # lid may open at >= 19.5 % O2 (NIST AMMT practice, study 3.7)
     room_alarm_pct: float = 19.5        # Macurco OX-6 low alarm (OSHA oxygen-deficient atmosphere)
@@ -79,6 +88,23 @@ class Gas:
         if bed == "t3":
             return replace(self, box_volume_L=23.6, build_flow_Lpm=86.0)
         return replace(self)            # 'd40', 'd25' and the tall Ø40 ('v40', issue 544): the Ø40's nozzle and flow
+
+    def timed_trace_open_s(self) -> float:
+        """No percent sensor (pct_fitted False): seconds into the purge when the trace cell opens. The fastest purge,
+        argon filling the box from the floor up through G9's diffuser (purge_mixing_factor; a stirred loop is taken
+        as perfectly mixed), has brought the box to the top of the cell's range by then, so a cell that is sampling
+        must read high before it falls. A perfectly mixed purge would leave about 5 % then, and study 3.4's slow one
+        (mixing_factor: 3x the perfect-mixing time) about 13 %: the cell saturates for a few minutes, which costs it a
+        little life, never a good reading. With the loop (#426) the simulated purge leaves it above 2 % for about 6 min,
+        so fit G6 with the loop."""
+        fastest = 1.0 if self.loop else self.purge_mixing_factor
+        return 60.0 * math.log(self.air_o2_ppm / self.analyzer_range_ppm) * fastest * self.box_volume_L / self.purge_flow_Lpm
+
+    def timed_vent_s(self) -> float:
+        """No percent sensor: the vent's length, vent_margin x the slow-mixing time (mixing_factor: study 3.4's 3x the
+        perfect-mixing time) for air coming in at vent_flow_Lpm to take the box from argon to open_o2_ppm."""
+        exchanges = math.log(self.air_o2_ppm / (self.air_o2_ppm - self.open_o2_ppm))
+        return 60.0 * self.vent_margin * exchanges * self.mixing_factor * self.box_volume_L / self.vent_flow_Lpm
 
     def with_loop(self, loop_L: float = 6.7) -> "Gas":
         """#426: the recirculating loop fitted: its tubes, trap, HEPA housings, cooler, blower and dryer add ~6.7 L

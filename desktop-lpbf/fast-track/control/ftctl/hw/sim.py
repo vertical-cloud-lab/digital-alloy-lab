@@ -548,7 +548,8 @@ class SimIo(IoNode):
         w = self.w
         nan = float("nan")
         return {"o2_ppm": nan if "o2_ppm" in w.loops_broken else min(w.o2_reading, w.cfg.gas.analyzer_range_ppm),
-                "o2_pct": nan if "o2_pct" in w.loops_broken else w.o2_pct_reading,
+                "o2_pct": (nan if "o2_pct" in w.loops_broken or not w.cfg.gas.pct_fitted     # issue 544: G6 later
+                           else w.o2_pct_reading),
                 "room_o2_pct": nan if "room_o2_pct" in w.loops_broken else w.room_o2_pct,
                 "h2o_fp_C": (frost_point_C(w.h2o) if w.cfg.gas.loop and "h2o_fp_C" not in w.loops_broken
                              else nan),       # the dew-point transmitter comes with the loop

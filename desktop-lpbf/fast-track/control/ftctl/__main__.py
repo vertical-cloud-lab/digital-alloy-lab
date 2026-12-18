@@ -21,6 +21,7 @@ import json
 import pathlib
 import sys
 import time
+from dataclasses import replace
 
 from .clock import SimClock
 from .config import Config
@@ -68,6 +69,11 @@ def cmd_simulate(a):
         g = cfg.gas
         print(f"recirculating loop: bleed {g.bleed_Lpm:g} L/min, boost {g.purge_flow_Lpm:g} L/min above "
               f"{g.boost_on_ppm:g} ppm O2")
+    if getattr(a, "no_pct", False):     # issue 544: G6 waits under the $35,000 cap
+        cfg.gas = replace(cfg.gas, pct_fitted=False)
+        g = cfg.gas
+        print(f"no percent O2 sensor: the trace cell opens {g.timed_trace_open_s():.0f} s into the purge; "
+              f"the vent is timed, {g.timed_vent_s() / 60:.0f} min")
     if getattr(a, "low_between_scans", False):
         cfg.argon_low_between_scans = True
     if getattr(a, "laser", None):
@@ -202,6 +208,9 @@ def main(argv=None):
     s.add_argument("--no-finish", action="store_true", help="stop hot under argon after the last layer")
     s.add_argument("--no-vent", action="store_true")
     s.add_argument("--loop", action="store_true", help="the recirculating loop fitted (#426): blower, bleed and boost")
+    s.add_argument("--no-pct", action="store_true",
+                   help="no percent O2 sensor on the exhaust (G6 waits under the $35,000 cap, issue 544): the trace "
+                        "cell opens on time and the vent is timed")
     s.add_argument("--low-between-scans", action="store_true",
                    help="once-through: low argon flow whenever the laser is off (#426)")
     s.add_argument("--fault", action="append", help=f"NAME@T or NAME@layerK; names: {', '.join(FAULTS)}")

@@ -141,6 +141,19 @@ goes; the dwell is the plate shedding the laser's heat (§7).*
 - **End of a build.** EMOFF, heaters off, argon at the hold flow until the plate is < 60 °C. Then argon off, trace cell
   isolated, air in through the inlet filter at ~10 L/min until the percent sensor reads ≥ 19.5 % (NIST AMMT's rule),
   then SAFE TO OPEN.
+- **Without the percent sensor** (`Gas.pct_fitted` False, `--no-pct`; issue 544). The $35,000 plan defers the
+  percent sensor (G6) until after the first coupons, so FT-1 as bought runs this way:
+  - its open 4-20 mA channel isn't a lost signal;
+  - the trace cell opens 103 s into the purge, when even the diffuser's displacement purge leaves the box at the top
+    of the cell's range, and it must then read at least 2,000 ppm or the run stops with O2_HIGH (a working cell
+    sealed in argon reads about 5,600 ppm);
+  - the heaters and the tall module's flush wait for the cell's settled, in-range reading;
+  - the vent runs a fixed 28 min (`Gas.timed_vent_s`) and then gives SAFE TO OPEN.
+
+  The cost: on a purge that mixes rather than displaces, the cell may see 5-13 % for a few minutes (about 6 min
+  above 2 % on the recirculating loop's simulated purge, so fit G6 with the loop)
+  ([`build-modules/README.md`](../build-modules/README.md#ftctl-changes-for-a-swap-done-tested)). Tests:
+  `tests/test_no_pct.py`.
 - **Safe stop**, on any fault, in this order: `stop_execution`, EMOFF, both stages stopped where they are (a person may
   be at the lid), vibrator off, heaters off (K1 dropped), argon kept flowing unless the room's O₂ is low. The layer in
   progress is logged incomplete.

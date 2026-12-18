@@ -287,9 +287,10 @@ class Supervisor:
             raise Fault(Code.OPERATOR_STOP, "abort requested", t)
         if not s["ROOM_O2_OK"] or s["room_o2_pct"] < g.room_alarm_pct:
             raise Fault(Code.ROOM_O2_LOW, f"room O2 {s['room_o2_pct']:.1f} %", t)
-        # a broken 4-20 mA loop reads NaN (below 3.6 mA): never treat a lost O2 signal as a good one
+        # a broken 4-20 mA loop reads NaN (below 3.6 mA): never treat a lost O2 signal as a good one. Without the
+        # percent sensor (Gas.pct_fitted False, issue 544) its channel is open by design: the trace cell stands in
         lost = [(k, c) for k, c in (("room_o2_pct", Code.ROOM_O2_LOW), ("o2_pct", Code.O2_HIGH))
-                if s[k] is None or math.isnan(s[k])]
+                if (k != "o2_pct" or g.pct_fitted) and (s[k] is None or math.isnan(s[k]))]
         if self.outputs.get("TRACE_SAMPLE") and (s["o2_ppm"] is None or math.isnan(s["o2_ppm"])):
             lost.append(("o2_ppm", Code.O2_HIGH))
         if lost:
@@ -466,30 +467,38 @@ class Supervisor:
         self.set_out("ARGON", True)
         if g.loop:                      # #426: the blower stirs the loop's 6.7 L into the purge (the vent lets it out)
             self.blower(True)
-        mod = self.module()
-        if mod is not None and mod.deadleg_strokes:     # issue 544: the tall Ø40's tube, while the plate is bare
-            # once the box is mostly argon: each up-stroke then draws the box's argon under the plate. Stroked at
-            # the start of the purge, the tube would end near the box's O2 of that moment (about 10 % after 30 s)
-            if not self.wait_until(lambda: self.snap["o2_pct"] < g.deadleg_below_pct, g.purge_timeout_s, poll=0.5):
-                raise Fault(Code.O2_TIMEOUT, f"purge did not reach {g.deadleg_below_pct:.1f} % for the tall module's "
-                                             f"flush in {g.purge_timeout_s:.0f} s (at {self.snap['o2_pct']:.2f} %)",
-                            self.clock.now())
-            self.flush_deadleg(mod)
+        # issue 544: without the percent sensor (Gas.pct_fitted False, G6 later) the trace cell opens on time
+        t_open = None if g.pct_fitted else t0 + g.timed_trace_open_s()
+        opened = {"here": False}
+
+        def box_pct():
+            """The box's O2 in %: the percent sensor's, or without it the trace cell's once it has sampled for
+            trace_settle_s (NaN before that; inf at the top of its range, which only says 'at least that')."""
+            if g.pct_fitted:
+                return self.snap["o2_pct"]
+            if self._trace_t is None or self.clock.now() - self._trace_t < g.trace_settle_s:
+                return math.nan
+            ppm = self.snap["o2_ppm"]
+            return math.inf if ppm >= 0.99 * g.analyzer_range_ppm else ppm / 1e4
 
         def purged():
-            pct = self.snap["o2_pct"]
-            if not self.outputs.get("TRACE_SAMPLE") and pct < g.trace_open_below_pct:
+            now = self.clock.now()
+            pct = box_pct()
+            if not self.outputs.get("TRACE_SAMPLE") and (pct < g.trace_open_below_pct if g.pct_fitted
+                                                         else now >= t_open):
                 self.set_out("TRACE_SAMPLE", True)      # the trace cell sees the box only once it is near its range
-                self.log.event("info", "TRACE_SAMPLE", f"trace O2 cell sampling at {pct:.2f} %")
+                opened["here"] = True
+                self.log.event("info", "TRACE_SAMPLE", f"trace O2 cell sampling at {pct:.2f} %" if g.pct_fitted else
+                               f"trace O2 cell sampling {now - t0:.0f} s into the purge (no percent sensor: on time)")
             if self.cfg.overlap_heat_with_purge and not self.heating and pct * 1e4 < g.heat_below_ppm:
                 self.heaters(True)
             if not self.outputs.get("TRACE_SAMPLE", False):
                 return False
-            now = self.clock.now()
             if self._trace_t is None:                   # opened before this purge (run(startup=False) and the like)
                 self._trace_t = now
-            if self._trace_open_ppm is None:            # the box as the cell opened, by the percent sensor
-                self._trace_open_ppm = pct * 1e4
+            if self._trace_open_ppm is None:            # the box as the cell opened: by the percent sensor, or
+                # without it the least the fastest purge leaves then (the top of the cell's range)
+                self._trace_open_ppm = pct * 1e4 if g.pct_fitted else g.analyzer_range_ppm
             elif now > self._trace_t:                   # the cell's readings since it opened
                 self._trace_max = max(self._trace_max or 0.0, self.snap["o2_ppm"])
             # a cell left sealed in argon reads low at first: its reading counts only after trace_settle_s of sampling
@@ -497,13 +506,31 @@ class Supervisor:
                 return False
             # and it must have shown the box: one that opens on a purge from air (~1.5 %) rises toward its range. If
             # it never rose, it isn't sampling (the valve, its relay, the line): a lost signal, never a good one
-            if (self._trace_open_ppm >= 0.5 * g.trace_open_below_pct * 1e4
-                    and (self._trace_max or 0.0) < 0.5 * min(self._trace_open_ppm, g.analyzer_range_ppm)):
+            if g.pct_fitted:
+                blind = (self._trace_open_ppm >= 0.5 * g.trace_open_below_pct * 1e4
+                         and (self._trace_max or 0.0) < 0.5 * min(self._trace_open_ppm, g.analyzer_range_ppm))
+                seen = f"on a box at {self._trace_open_ppm / 1e4:.2f} % (the percent sensor)"
+            else:                                       # opened on time, when the box is surely at its range or above
+                blind = opened["here"] and (self._trace_max or 0.0) < g.trace_rise_ppm
+                seen = (f"{t_open - t0:.0f} s into the purge, when even the fastest purge leaves the box at about "
+                        f"{g.analyzer_range_ppm / 1e4:.1f} % (no percent sensor)")
+            if blind:
                 raise Fault(Code.O2_HIGH, f"the trace O2 cell read at most {self._trace_max or 0.0:.0f} ppm in the "
-                                          f"{now - self._trace_t:.0f} s since its sample valve opened on a box at "
-                                          f"{self._trace_open_ppm / 1e4:.2f} % (the percent sensor): it isn't seeing "
-                                          "the box (the sample valve, its relay or the sample line)", now)
+                                          f"{now - self._trace_t:.0f} s since its sample valve opened {seen}: it "
+                                          "isn't seeing the box (the sample valve, its relay or the sample line)", now)
             return self.snap["o2_ppm"] < g.o2_start_ppm
+
+        mod = self.module()
+        if mod is not None and mod.deadleg_strokes:     # issue 544: the tall Ø40's tube, while the plate is bare
+            # once the box is mostly argon: each up-stroke then draws the box's argon under the plate. Stroked at
+            # the start of the purge, the tube would end near the box's O2 of that moment (about 10 % after 30 s).
+            # purged() runs meanwhile: it opens the trace cell, which tells the box's O2 without the percent sensor
+            if not self.wait_until(lambda: purged() or box_pct() < g.deadleg_below_pct, g.purge_timeout_s, poll=0.5):
+                pct = box_pct()
+                at = f"at {pct:.2f} %" if math.isfinite(pct) else "the trace cell not yet in its range"
+                raise Fault(Code.O2_TIMEOUT, f"purge did not reach {g.deadleg_below_pct:.1f} % for the tall module's "
+                                             f"flush in {g.purge_timeout_s:.0f} s ({at})", self.clock.now())
+            self.flush_deadleg(mod)
 
         if not self.wait_until(purged, g.purge_timeout_s, poll=0.5):
             raise Fault(Code.O2_TIMEOUT, f"purge did not reach {g.o2_start_ppm:.0f} ppm in {g.purge_timeout_s:.0f} s "
@@ -960,10 +987,19 @@ class Supervisor:
         self.set_out("ARGON_LOW", False)
         self._makeup = False            # after the argon's writes: if one fails, safe_stop shuts the boost
         self.set_out("VENT", True)
-        if not self.wait_until(lambda: self.snap["o2_pct"] * 1e4 >= g.open_o2_ppm, 3 * 3600.0, poll=2.0):
-            raise Fault(Code.O2_TIMEOUT, "vent did not reach 19.5 % O2 in 3 h", self.clock.now())
+        if g.pct_fitted:
+            if not self.wait_until(lambda: self.snap["o2_pct"] * 1e4 >= g.open_o2_ppm, 3 * 3600.0, poll=2.0):
+                raise Fault(Code.O2_TIMEOUT, "vent did not reach 19.5 % O2 in 3 h", self.clock.now())
+            why = f"O2 {self.snap['o2_pct']:.1f} %"
+        else:       # issue 544: no percent sensor (G6 later): budget-35k's timed air purge, the trace cell isolated
+            vent_s = g.timed_vent_s()
+            self.log.event("info", "TIMED_VENT", f"no percent sensor: venting {vent_s / 60:.0f} min, {g.vent_margin:g} x "
+                                                 f"the slow-mixing time to {g.open_o2_ppm / 1e4:.1f} % at "
+                                                 f"{g.vent_flow_Lpm:g} L/min")
+            self.wait_until(lambda: False, vent_s, poll=2.0)     # the faults are still checked while it runs
+            why = f"timed vent, {vent_s / 60:.0f} min (no percent sensor)"
         self.times["vent_s"] = self.clock.now() - t1
-        self.sm.go(S.SAFE_TO_OPEN, f"O2 {self.snap['o2_pct']:.1f} %, plate {self.snap['plate_C']:.0f} C")
+        self.sm.go(S.SAFE_TO_OPEN, f"{why}, plate {self.snap['plate_C']:.0f} C")
         self.set_out("BEACON", True)
         self.sm.go(S.STOPPED)
 

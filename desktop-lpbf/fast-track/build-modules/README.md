@@ -275,7 +275,8 @@ Swaps happen cold. Each takes about 30 min, plus the purge.
 ### `ftctl` changes for a swap (done, tested)
 
 In [`../control/ftctl/`](../control/ftctl/), with [`../control/tests/test_modules.py`](../control/tests/test_modules.py)
-(12 tests; all 190 of `control/tests` pass):
+(12 tests) and [`../control/tests/test_no_pct.py`](../control/tests/test_no_pct.py) (6 tests); all 196 of `control/tests`
+pass:
 
 - **The module registry** (`modules.py`): each module's stroke, tallest build, bed area, ID resistor, hopper and
   flush strokes; the two piston drives (the X-VSR20A's 20 mm and the BYU screw drive's 150 mm); the piston's window
@@ -292,6 +293,26 @@ In [`../control/ftctl/`](../control/ftctl/), with [`../control/tests/test_module
   of the plate.
 - **`scan_settle_s` (0.3 s):** the time between the end of the spread and the scan, for the frame's ring after the
   recoater stops (section D). Set it from the tap test's measured mode and damping.
+- **No percent O₂ sensor (`Gas.pct_fitted`, `--no-pct`).** The cap plan defers G6, the exhaust's percent-range
+  transmitter, until after the first coupons ("the lid opens after a timed air purge"). `ftctl` needed it in four
+  places: its 4-20 mA channel read as a lost signal (`O2_HIGH` at start-up), the trace cell opened on it, the flush and
+  the heaters waited on it, and the vent ended on it. So FT-1 as bought could not have started a build.
+
+  With `pct_fitted` False:
+  - **The open channel isn't a fault.**
+  - **The trace cell opens on time,** 103 s into the purge. By then even the fastest purge, argon filling the box from
+    the floor through G9's diffuser (the CFD's 3.1 min to 1,000 ppm), leaves the box at the top of the cell's range.
+    A working cell sealed in argon since the last build reads about 5,600 ppm before the box falls. One that never
+    reads 2,000 ppm isn't seeing the box: `O2_HIGH`, as before.
+  - **The flush and the heaters wait for the cell's settled, in-range reading.**
+  - **The vent is timed:** 28 min with the cell isolated. That is 1.5 times the time to reach 19.5 % at the vent's
+    ~10 L/min with study 3.4's slow mixing (3 times the perfect-mixing time).
+
+  The cost is the cell's exposure if the purge mixes rather than displaces. With perfect mixing the box would be at
+  about 5 % when the cell opens, and with study 3.4's slow mixing about 13 %, so the cell would saturate for a few
+  minutes. It wouldn't give a false reading, but it would lose a little
+  life. Fitting G6 later turns the flag back on. Issue 490's PR 510 adds `Config.now_set()` for the rest of the
+  as-bought machine; this flag belongs in it.
 
 ## B. Vertical bars and the stroke
 
