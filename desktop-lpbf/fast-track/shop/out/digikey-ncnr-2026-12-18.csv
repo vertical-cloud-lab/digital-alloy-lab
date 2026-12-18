@@ -1,0 +1,21 @@
+row,query,mpn,manufacturer,digikey_pn,ncnr,marketplace,supplier,stock,status,normally_stocking,lead_weeks,unit_price_usd,read_utc
+M1e,7000-08611-0000000,7000-08611-0000000,"Murrelektronik, Inc",5088-7000-08611-0000000-ND,False,False,"Murrelektronik, Inc",7,Active,True,8,41.28,2026-12-18 00:00
+H2b,CN708,CN708,Omega,5880-CN708-ND,False,False,Omega,6,Active,True,12,212.78,2026-12-18 00:00
+H2b,D1D20,D1D20,Sensata-Crydom,CC1038-ND,False,False,Sensata-Crydom,1262,Active,True,8,93.36,2026-12-18 00:00
+S1,FB3W-413Z,FB3W-413Z,IDEC,1885-FB3W-413Z-ND,False,False,IDEC,,Active,False,27,49.1,2026-12-18 00:00
+S1,G9SE-201,G9SE-201,Omron Automation and Safety,Z7948-ND,False,False,Omron Automation and Safety,215,Active,True,17,275.29,2026-12-18 00:00
+S1,HW1K-2PB11,HW1K-2PB11,IDEC,1885-HW1K-2PB11-ND,False,False,IDEC,,Active,False,27,165.49,2026-12-18 00:00
+S1,XW1E-BV403M-R,XW1E-BV403M-R,IDEC,1885-XW1E-BV403M-R-ND,False,False,IDEC,,Active,False,27,60.27,2026-12-18 00:00
+S1,HW1P-1FQD-R-24V,HW1P-1FQD-R-24V,IDEC,1885-1096-ND,False,False,IDEC,1,Active,True,6,27.15,2026-12-18 00:00
+S1,HW1B-M1F10-S,HW1B-M1F10-S,IDEC,1885-1661-ND,False,False,IDEC,158,Active,True,6,16.2,2026-12-18 00:00
+C4,2966171,2966171,Phoenix Contact,277-2365-ND,False,False,Phoenix Contact,12360,Active,True,6,16.61,2026-12-18 00:00
+C4,2966841,2966841,Phoenix Contact,277-2386-ND,False,False,Phoenix Contact,980,Active,True,6,5.63,2026-12-18 00:00
+E7,381-2530-ND,LZ30-4,ebm-papst Inc.,381-2530-ND,False,False,ebm-papst Inc.,2523,Active,True,21,11.58,2026-12-18 00:00
+E7,381-2954-ND,4414F,ebm-papst Inc.,381-2954-ND,False,False,ebm-papst Inc.,181,Active,True,14,42.12,2026-12-18 00:00
+S6,723-1207-ND,67L075,Sensata-Airpax,723-1207-ND,False,False,Sensata-Airpax,2349,Active,True,9,8.11,2026-12-18 00:00
+C3,8937920000,8937920000,Weidmüller,281-3082-ND,False,False,Weidmüller,287,Active,True,7,35.79,2026-12-18 00:00
+C3,6069-410-001,6069-410-001,"Digilent, Inc.",1286-6069-410-001-ND,False,False,"Digilent, Inc.",274,Active,True,18,199.0,2026-12-18 00:00
+C3,6069-410-002,6069-410-002,"Digilent, Inc.",1286-6069-410-002-ND,False,False,"Digilent, Inc.",258,Active,True,4,153.0,2026-12-18 00:00
+S5,SW1270-ND,D4DS-K1,Omron Automation and Safety,SW1270-ND,False,False,Omron Automation and Safety,50,Active,True,15,13.93,2026-12-18 00:00
+S5,Z4035-ND,D4NS-2CF,Omron Automation and Safety,Z4035-ND,False,False,Omron Automation and Safety,353,Active,True,9,96.91,2026-12-18 00:00
+L10w,G7SA-3A1B DC24,,,,,,,,HTTP 404,,,,2026-12-18 00:02

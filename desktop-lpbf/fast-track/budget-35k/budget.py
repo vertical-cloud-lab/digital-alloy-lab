@@ -551,14 +551,31 @@ def md_order_now(on, adds):
     return "\n".join(lines)
 
 
-def md_order_rows(on):
+RETURNS_CSV = FT / "shop" / "returns.csv"
+
+
+def returns_cells():
+    """id -> the `returns` cell of order-now.md's table, from shop/returns.csv (issue 559)."""
+    if not RETURNS_CSV.exists():
+        return {}
+    return {r["id"]: r["returns"].replace("|", "/") for r in read(RETURNS_CSV) if r.get("returns")}
+
+
+def md_order_rows(on, returns=None):
+    """The order rows' table. With `returns` (id -> text), a `returns` column is added (order-now.md only)."""
     order = {"now": 0, "soon": 1, "wait": 2, "dropped": 3}
-    lines = ["| id | item | Dec 16 group | under the cap | now | later | when |",
-             "|---|---|---|---|---:|---:|---|"]
+    head = "| id | item | Dec 16 group | under the cap | now | later | when |"
+    rule = "|---|---|---|---|---:|---:|---|"
+    if returns is not None:
+        head, rule = head + " returns |", rule + "---|"
+    lines = [head, rule]
     for o in sorted(on, key=lambda o: (order.get(o["group_dec16"], 9), o["id"])):
         item = o["item"].split(":")[0][:60].replace("|", "/")
-        lines.append(f"| {o['id']} | {item} | {o['group_dec16']} | {o['status']} | {usd(o['cost_now'])} | "
-                     f"{usd(o['cost_later'])} | {o['when']} |")
+        line = (f"| {o['id']} | {item} | {o['group_dec16']} | {o['status']} | {usd(o['cost_now'])} | "
+                f"{usd(o['cost_later'])} | {o['when']} |")
+        if returns is not None:
+            line += f" {returns.get(o['id'], '')} |"
+        lines.append(line)
     return "\n".join(lines)
 
 
@@ -634,9 +651,13 @@ a little from the single prices in the sections below. Prose rounds to the neare
     cone dump is the fallback if EKSMA gives no ship date by Dec 22 (the budget README's BYU-built table).
   - **Chiller (L10, wait):** Cloudray lists the S&A (TEYU) CW-6000DN, 110 V 60 Hz, at $999 but says to ask before
     buying (not in stock); with about $200 of freight estimated, it carries about $1,000 of the wait total.
+- **Returns (issue 559):** the table's `returns` column gives, for each row bought now over about $150 and every used
+  or one-off part, the return window, who pays the return shipping and what to check before the window closes; small
+  rows with routine terms are blank. The sellers' own words, the return-shipping estimates and the incoming-test
+  schedule are in [`returns.md`](returns.md).
 
 """
-    return head + md_order_now(on, adds) + "\n\n" + md_order_rows(on) + "\n"
+    return head + md_order_now(on, adds) + "\n\n" + md_order_rows(on, returns_cells()) + "\n"
 
 
 def write_order_now_md(t, on, adds):
