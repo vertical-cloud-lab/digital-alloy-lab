@@ -104,7 +104,7 @@ def status_class(s):
     s = (s or "").lower()
     rules = ((r"flight[- ]spare", "tested"), (r"flight hardware delivered|delivered", "production"),
              (r"(?<![a-z])production", "production"), (r"(?<![a-z])(?:flown|flight)", "flown"),
-             (r"(?<![a-z])(?:tested|qualified)", "tested"), (r"(?<![a-z])(?:certified|in service|serial)", "production"),
+             (r"(?<![a-z])(?:tested|qualified|qualification)", "tested"), (r"(?<![a-z])(?:certified|in service|serial)", "production"),
              (r"(?<![a-z])(?:in (?:commercial )?operation|commercial operation|installed|in use|operating|commercial)", "production"),
              (r"(?<![a-z])(?:field[- ]trial|field[- ]test|engine[- ]test|trial|test)", "tested"),
              (r"(?<![a-z])(?:development|prototype|demonstrat)", "development"))
