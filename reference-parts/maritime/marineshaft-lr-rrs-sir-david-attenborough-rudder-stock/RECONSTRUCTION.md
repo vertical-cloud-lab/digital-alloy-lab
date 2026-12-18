@@ -13,6 +13,7 @@ Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its 
 | Id | Source | License | Used for |
 |---|---|---|---|
 | S1 | [Damaging ship's propulsion and steering equipment](https://ship-technology.com/contractors/bearings/marineshaft/pressreleases/damaging-ships-propulsion-and-steering-equipment) (Ship Technology (MarineShaft's press release), 2022-08) | copyrighted, cited only | 'At a yard stay at Orskov Yard in Denmark this summer, damage to the rudder equipment was confirmed'; 'MarineShaft has approval to carry out class approved laser cladding and micro welding', used 'for parts that do not tolerate regular welding, which was the case for the rudder stock from 'Sir David Attenborough''; 'The rudder stock's lower cone had been damaged'; 'The dimension of the rudder stock was Ø639 x 5720 mm'; damaged areas machined on the lower cone and the upper journal; liquid penetrant inspection before laser cladding; spots repaired by micro welding; after machining, 'NDT tests were carried out, ensuring that everything went according to class regulations, which in this case was LR'; 'Both techniques do not require PWHT after welding'; the page invites readers to SMM 2022 (6-9 September 2022) and its images are filed in August 2022 |
+| S2 | [Polar research vessel "Sir David Attenborough" ready for Antarctica adventures](https://naftikachronika.gr/wp-content/mag/09.2022/files/basic-html/page156.html) (Naftika Chronika (MarineShaft's note, reprinted), September 2022, p. 156, 2022-09) | copyrighted, cited only | the same text as S1 ('The dimension of the rudder stock was Ø639 x 5720 mm'), with a photo of the stock in MarineShaft's workshop, seen obliquely from its lower end: a threaded nut end next to the lower cone (blue with penetrant), a step to the body, and a long taper to a splined upper end; the view's perspective is too strong to scale lengths from |
 
 No third-party image that is not public domain or openly licensed is committed; such sources are cited above by link and figure.
 
@@ -45,7 +46,7 @@ A solid stock revolved from one profile at the stated 639 mm and 5,720 mm: nut t
 - the nut end
 - the cladding alloy and layers
 - the stock's steel
-- **Plausible, not from evidence:** a 1,080 mm lower cone at 1:12 above a 400 mm nut thread, and a 650 mm upper cone at 1:15 (not stated)
+- **Plausible, not from evidence:** a 1,080 mm lower cone at 1:12 above a 400 mm nut thread, and a 650 mm upper cone at 1:15 (not stated); S2's photo shows the same order of features (nut thread, lower cone, body, tapered upper end) but cannot be scaled, and its upper end is splined, which is not drawn
 - **Plausible, not from evidence:** the upper journal drawn at the body's 639 mm; its own diameter is not stated
 - **Plausible, not from evidence:** no keyways, liners or bearing sleeves drawn
 - **Plausible, not from evidence:** forged steel drawn as HSLA steel (7.85 g/cm3); not stated

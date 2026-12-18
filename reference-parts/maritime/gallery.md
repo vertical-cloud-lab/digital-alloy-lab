@@ -885,7 +885,7 @@ Sources: [S1](https://cyprusshippingnews.com/2026/06/16/keeping-docking-schedule
 
 **Grade D** · DED (class-approved powder laser cladding of the machined lo · HSLA steel · 5720 × 638 × 639 mm · FT-1: 0.017x on T3 · status: Repair completed after a yard stay in summer 2022; NDT to Ll · regulator: Lloyd's Register · [`marineshaft-lr-rrs-sir-david-attenborough-rudder-stock/`](marineshaft-lr-rrs-sir-david-attenborough-rudder-stock/RECONSTRUCTION.md)
 
-Sources: [S1](https://ship-technology.com/contractors/bearings/marineshaft/pressreleases/damaging-ships-propulsion-and-steering-equipment) Damaging ship's propulsion and steering equipment
+Sources: [S1](https://ship-technology.com/contractors/bearings/marineshaft/pressreleases/damaging-ships-propulsion-and-steering-equipment) Damaging ship's propulsion and steering equipment · [S2](https://naftikachronika.gr/wp-content/mag/09.2022/files/basic-html/page156.html) Polar research vessel "Sir David Attenborough" ready for Antarctica adventures
 
 ### Stabilizer fin of a ferry (about 25 t), sealing surfaces rebuilt by laser cladding, four layers (RINA, about 2023)
 

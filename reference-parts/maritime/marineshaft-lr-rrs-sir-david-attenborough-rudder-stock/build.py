@@ -24,6 +24,12 @@ S = [
            "tests were carried out, ensuring that everything went according to class regulations, which in this case was LR'; 'Both "
            "techniques do not require PWHT after welding'; the page invites readers to SMM 2022 (6-9 September 2022) and its images "
            "are filed in August 2022"),
+    Source("S2", "Polar research vessel \"Sir David Attenborough\" ready for Antarctica adventures", "Naftika Chronika (MarineShaft's "
+           "note, reprinted), September 2022, p. 156", "2022-09",
+           "https://naftikachronika.gr/wp-content/mag/09.2022/files/basic-html/page156.html", "copyrighted, cited only",
+           "the same text as S1 ('The dimension of the rudder stock was Ø639 x 5720 mm'), with a photo of the stock in MarineShaft's "
+           "workshop, seen obliquely from its lower end: a threaded nut end next to the lower cone (blue with penetrant), a step "
+           "to the body, and a long taper to a splined upper end; the view's perspective is too strong to scale lengths from"),
 ]
 d = {
     "D": Dim(639.0, "S1 stated: Ø639 (the stock's largest diameter)", "stated"),
@@ -58,7 +64,9 @@ part = Part(
     grade="D",
     grade_reason="S1 states the stock's diameter (639 mm) and length (5,720 mm), its stated envelope, but not its cones, journals "
                  "or nut end, so a typical rudder stock of that envelope is drawn (a stated envelope and a plausible shape).",
-    plausible=["a 1,080 mm lower cone at 1:12 above a 400 mm nut thread, and a 650 mm upper cone at 1:15 (not stated)",
+    plausible=["a 1,080 mm lower cone at 1:12 above a 400 mm nut thread, and a 650 mm upper cone at 1:15 (not stated); S2's photo "
+               "shows the same order of features (nut thread, lower cone, body, tapered upper end) but cannot be scaled, and its "
+               "upper end is splined, which is not drawn",
                "the upper journal drawn at the body's 639 mm; its own diameter is not stated",
                "no keyways, liners or bearing sleeves drawn", "forged steel drawn as HSLA steel (7.85 g/cm3); not stated"],
     pins_down=["the rudder stock of RRS Sir David Attenborough, Ø639 x 5720 mm (S1)",
