@@ -22,25 +22,30 @@ $500 in prose; the tables keep each page's own figure.
 | [`../parts.csv`](../parts.csv) | P2 (powder), P3 (vacuum oven), P4 (balance), P5 (sieve), P6 (blast cabinet); the gas rows are listed in the gas-monitoring README |
 | [`../shop/order_list.py`](../shop/order_list.py) → [`../shop/order-now.md`](../shop/order-now.md) | the new rows in the order list, their groups, and §6's stock part numbers |
 
-## Under the $35,000 cap (Dec 17)
+## Under the $35,000 cap (Dec 17, updated Dec 18)
 
 FT-1 has a hard $35,000 hardware cap, labor excluded (issue 544, [`../budget-35k/`](../budget-35k/README.md)), and the
 build powder has to be on the order list (Sterling's comment of Dec 17, 08:37 UTC). `check.py --cap` passes at
-$34,987, $13 under (model: `budget.py`).
+$34,957, $43 under, with issue 551's scan controller board merged in (model: `budget.py`).
 
 - **Now: the powder (P2),** $830 (source) and its hazmat freight, $100 (estimate). It is on the order list in "wait",
   on one decision: where EHS lets 22 lb of aluminum powder be kept (§9.1).
 - **Its matching cut: G2b's header set and the second cylinder** ($680) go to `later`. FT-1's one cylinder will already
   be a third in CB 154, beside the atomizer's two, pending EHS, so a fourth on a manifold waits for EHS anyway. Until
   then a T3 build changes cylinders partway ([`../budget-35k/t3.md`](../budget-35k/t3.md#ehss-cylinder-rule)).
+- **The merge's matching cut (Dec 18):** merging issue 551's scan controller board put the plan $191 over. Two
+  consumables are now bought in the sizes FT-1 uses, from McMaster, which the order list already uses. That saves $234
+  (source: McMaster, read through the lab Pi at 01:49-01:50 UTC):
+  - six 1 gal steel cans (4084T66, three packs of two, $52.26) in place of Uline's carton of 34 ($156) (§9.1);
+  - one pint of 99 % isopropyl alcohol (3190K809, $8.74) in place of MSC's carton of 12 ($138.96) (§7).
 - **Later:** the vacuum oven (P3), before reused powder is loaded or if the first coupons show hydrogen porosity. Until
   then each build takes fresh powder from a sealed container.
 - **Checks of owned items, at $0 now:** the lab's balance (P4), the lab's 63 µm sieve (P5) and a BYU shop's
-  glass-bead cabinet (P6). If one fails its check, its price moves to `now`, and the $13 doesn't cover any of them.
+  glass-bead cabinet (P6). If one fails its check, its price moves to `now`, and the $43 doesn't cover any of them.
 - **The stock** follows `bom-full`'s Speedy Metals rows, which the cap counts; McMaster's part numbers are the
   fallback (§6, §7).
-- **Storage** uses the atomizer's powder storage (S21's own cabinet is `later`) and S22's wall bracket (the gas stand
-  G10b is `later`; §9).
+- **Storage** uses the atomizer's powder storage (S21's own cabinet is bought only if EHS asks for one) and S22's wall
+  bracket (the gas stand G10b is `later`; §9).
 
 ## 0. Every gap this issue closes, and where
 
@@ -229,7 +234,8 @@ BOM:
 | the shop's stock (§6's 8 rows) | Speedy Metals, cut to length | McMaster | **Speedy Metals**, McMaster the fallback | the cap counts the BOM's Speedy prices, about $130 under McMaster's for the seven bars (§6). Speedy quoted 2-3 business days to ship (F1t's line), so it makes Jan 6; McMaster delivers in a day or two (read Dec 16, "Delivers tomorrow", and Dec 17, "Delivers Friday"), so a size needed for the Dec 21 session comes from McMaster on Sterling's card |
 | B7's anchor clips (3 × 3 × 3/8 in. A36 angle) | Speedy p-3961, 1 ft, $21.60 | not listed (only the Simpson anchors) | **Speedy p-3961**, on the stock's order; McMaster 9017K88 ($24.23) the fallback | the BOM's price is the cap's; S1's bench is due Dec 28 (source: McMaster's A36 angle table, 2026-12-17T04:53Z) |
 | B5's wall-tie angle (2 × 2 × 1/4 in. A36) | Speedy p-3947, 1 ft, $9.57 | not listed | **Speedy p-3947**; McMaster 9017K694 ($10.18) the fallback | as B7 |
-| G6 and S4, the two Macurco OX-6 (exhaust and room) | JMAC Supply | Kele | **Kele** (S4 now; G6 is `later`) | one Kele order for both; Kele showed "3 IN STOCK" at $747.45 on Dec 16 (source: the order list's read). PR 473's G6 note says Kele's search answered 404, but the order list read the product's own page |
+| G6 and S4, the two Macurco OX-6 (exhaust and room) | JMAC Supply, $553.50 | Kele, $747.45 | **JMAC Supply** for S4 now; Kele the fallback; G6 is `later` | the cap counts JMAC's $553.50 with free shipping ("Limited Stock", re-read Dec 18 01:57 UTC). Kele's "3 IN STOCK" at $747.45 (Dec 16) would cost $194 more than the cap counts, more than its $43 of room. A single Kele order for both units stopped mattering once G6 moved to `later`. The order list's S4 line now names JMAC (`shop/out/live-reads-2026-12-18-supply.csv`) |
+| B0577, the isopropyl alcohol | MSC 92513779, a carton of 12, $138.96 | not listed (a build consumable) | **McMaster 3190K809**, one pint of 99 %, $8.74 | the BOM counts one bottle for the build, and its own note says a single bottle saves about $127. Later bottles are an operating cost (3190K812, a 1 gal can, is $45.45). Uline sells only cartons of 12 ($54.00, read Dec 18) |
 | sub-lines inside a row (screws from Bolt Depot, the Pi's SD card and camera cable from PiShop.us, Push-Lok hose from Parker, a barb from MSC, Swagelok's thread sealant) | as listed | rolled into the row | **both stand** | not a conflict: the BOM breaks a row into lines the order list doesn't list one by one. They need adding to the order list's rows when PR 473 merges |
 
 Left as they are, for other runs or for Sterling: B4's and G10's 6061 angles and plate (Speedy in the BOM, "(6061 angle
@@ -264,15 +270,15 @@ lab, the lab's powder room); "estimate" marks a place that hasn't been agreed wi
 ### 9.1 Powder (P2, and any fines)
 
 - **Where:** in CB 154, in the atomizer's powder storage, away from water, heat and the exits (source: budget-35k's S21
-  cut: S21's own steel cabinet, Uline H-2569M, is `later`, bought if EHS asks for one of the machine's own; its steel
-  cans are bought now). EHS names the place: whether the atomizer's storage has room for two 5 kg containers is
-  unknown (source: S21's note).
+  decision: S21's own steel cabinet, Uline H-2569M, is bought only if EHS asks for one of the machine's own). EHS names
+  the place: whether the atomizer's storage has room for two 5 kg containers is unknown (source: S21's note).
 - **How:**
   - in the supplier's sealed containers until the first use; then opened only in the glovebox, under argon;
   - each container bonded to ground when it is opened (S17);
   - labeled with the lot id, the date received, the date opened, and its time in air;
-  - reused powder goes in S21's 1 gal steel cans, one lot to a can, with the lot's suffix (`-R1`, `-R2`;
-    powder-spec.md §8);
+  - reused powder goes in 1 gal steel cans, one lot to a can, with the lot's suffix (`-R1`, `-R2`; powder-spec.md §8).
+    Six are bought now (McMaster 4084T66, tin-plated, tight-fitting lids, in place of S21's carton of 34). 10 kg fills
+    about two (estimate: about 1.4 kg/L poured, 3.8 L a can); buy more as lots accumulate;
   - fines kept under argon in small, labeled, bonded containers until passivated (powder-spec.md §6);
   - each opening and each transfer logged in the lot record ([`powder-lot-record.md`](powder-lot-record.md)).
 - **How much:** keep only what the next builds need open; keep the second 5 kg container sealed (estimate).
@@ -326,6 +332,12 @@ lab, the lab's powder room); "estimate" marks a place that hasn't been agreed wi
 
 | read (UTC) | what | where |
 |---|---|---|
+| 2026-12-18T01:49Z | McMaster paint cans: 4084T66, 1 gal., 6-1/2 x 7-1/2 in., tin-plated steel, tight-fitting lid, with handle, pack of 2, $17.42 (through the lab Pi) | [mcmaster.com](https://www.mcmaster.com/products/paint-cans/) |
+| 2026-12-18T01:50Z | McMaster isopropyl alcohol: 3190K809, 99 %, 1 pt., $8.74; 3190K812, 1 gal., $45.45 (through the lab Pi) | [mcmaster.com](https://www.mcmaster.com/products/isopropyl-alcohol/) |
+| 2026-12-18T01:48Z | Zoro (Qorpak MET-03099 six-pack of 1 gal cans; 3M 5413 tape): "Access is temporarily restricted" through the lab Pi too; not retried | (stopped) |
+| 2026-12-18 | Uline S-16419, 99 % isopropyl alcohol, 16 oz, carton of 12, $54; S-7342 and S-12980 cans sold only by the carton of 34 ($156, $160) | [uline.com](https://www.uline.com/Product/Detail/S-16419/First-Aid/99-Isopropyl-Alcohol-16-oz-Bottle) |
+| 2026-12-18 | Ellsworth: 3M 5413 Kapton tape, 1 in. x 36 yd, $117.15 at 1-2 rolls, in stock | [ellsworth.com](https://ellsworth.com/products/by-manufacturer/3m/tapes/single-coated/polyimide/3m-5413-polyimide-film-tape-amber-1-in-x-36-yd-roll) |
+| 2026-12-18T01:57Z | JMAC Supply: Macurco OX-6, "Now: $553.50", "+ Free Shipping", "Limited Stock" | [jmac.com](https://jmac.com/Macurco_OX_6_p/macurco-ox-6.htm) |
 | 2026-12-17T04:10Z | Additive Plus: Carpenter PowderRange AlSi10Mg 20-63 µm, 10 kg, $830, in stock, ships by Dec 18; spec and limits; CNPC $410, A-Powder $380 | [additiveplus.com](https://additiveplus.com/product/aluminum-alloy-powder-alsi10mg-lpbf-compatible-10-kg-22-lbs/) |
 | 2026-12-17T04:10Z | Additive Plus shipping policy: USPS, UPS and FedEx from Gardena, CA; same-day shipping before noon Pacific | [additiveplus.com](https://additiveplus.com/shipping-policy/) |
 | 2026-12-17T04:47Z | MTI DZF-6020 (DZF6020V110): $1,798.00, "Low stock: 1 left", specs | [mtixtl.com](https://mtixtl.com/products/dzf6020ft4) |

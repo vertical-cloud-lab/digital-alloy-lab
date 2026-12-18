@@ -41,7 +41,7 @@ buck's on-time resistor tied to 24 V. All five are fixed on the board
   9:13 Cost and next steps. Captions: [`video/captions.en.srt`](video/captions.en.srt). This is the second cut, made
   after the pinout review and the deck audit; the first (https://youtu.be/XVwDMyWYKVA) is superseded.
 - **Budget:** the board ($553) and the enclosure ($98) are on `budget-35k`'s now list. The Windows PC moves to later,
-  as in issue 549's plan. Now is **$34,951 against the $35,000 cap, $49 of headroom** (`budget.py --check` passes).
+  as in issue 549's plan. Now is **$34,951 against the $35,000 cap, $49 of headroom** (`budget.py --check` passes). Issue 495's build powder and its matching cuts, merged after this board, make it $34,957, $43 ([`budget-35k/README.md`](../../budget-35k/README.md)).
   Issue 552's piston and hopper board (PR 554) is priced against the same headroom without this board ($148-217 net,
   its estimate), so with both merged, now would be about $35,100-35,170. Ordering 2 assembled scan controller
   boards instead of 5 saves about $140 (estimate) and brings the pair to about $34,960-35,030. Sterling decides.
