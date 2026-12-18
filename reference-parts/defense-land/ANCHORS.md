@@ -65,6 +65,9 @@ review, a technical data package and its own tests.
 - **Faster qualification:** a process-qualified LPBF route in 316L and 17-4PH, with a shared property database,
   would let an engineering support activity approve a similar part by comparison rather than by testing it from
   scratch. That would move BDRF temporary-use parts to provisioned items much faster.
+- **The Army is already pushing on this.** In March 2026 it reported that TACOM had qualified 61 parts in 57 days,
+  against a goal of 60 in 60, and set 425 parts in 12 months as the next goal. The article does not say how many
+  of them were printed, or in what [A18].
 - **A new alloy matters only for low-alloy steel originals:** parts that were 4140 or 4340-class forgings or
   castings, which common AM steels don't match after heat treatment. That leads to anchor 2.
 
@@ -232,3 +235,5 @@ demand and the approval. They are named as organizations only, and none has been
   https://ncms.org/wp-content/uploads/2025/08/142094-AM-of-Critical-Components-II-Final-Report-OPSEC9316.pdf
 - [A17] ARL with VRC Metal Systems, "Structural Repair for Stryker HH Steel Body Panels Using Cold Spray" (GVSETS
   2019; reissued as SAE Technical Paper 2024-01-3814): https://doi.org/10.4271/2024-01-3814
+- [A18] US Army, "Printing the future fight: Army overhauls supply chain with advanced manufacturing" (2026-03-31):
+  https://www.army.mil/article/291473

@@ -101,7 +101,7 @@ drawings. Photos and the occasional stated mass or size are what set the scale.
 | `rank_print_candidates.py` | scores every reconstruction for printing first (grade, status, FT-1 fit, material) |
 | `make_release_zip.py` | collects every STEP and STL into the release zip and writes `RELEASE_MANIFEST.csv` (file, bytes, sha256) |
 | `_lib/refpart.py`, `_lib/runbuild.py` | shared code copied from the aerospace repository at `561a5fa`: `Dim` records, FT-1 beds and thresholds, the fit search, export, render and the `part.yaml` writer; `runbuild.py` runs builds at most three at a time, each capped at 3 GB. They live in this folder, not in a shared `reference-parts/_lib/`, so the seven field PRs don't collide. Changes: densities for this field's alloys only |
-| `edison/` | the five Edison Scientific literature searches behind the catalog: queries, answers, references, artifacts and full trajectories, with e-mail addresses and phone numbers redacted by `scripts/edison_redact.py` |
+| `edison/` | the seven Edison Scientific literature searches behind the catalog (five topic searches, a gap check and the allied land forces search): queries, answers, references, artifacts and full trajectories, with e-mail addresses and phone numbers redacted by `scripts/edison_redact.py` |
 
 ## STEP and STL files
 
@@ -125,11 +125,28 @@ Most public land-defense AM parts are field and depot spares:
 - **Cold spray** (SPEE3D's trailer and container printers): Project Convergence 2022, the Australian Army's M113
   trials, the Tennessee Army National Guard and the British Army's REME.
 - **Laser DED and cold spray repairs** at Anniston and Letterkenny Army Depots.
-- **Wire-arc and wire-laser DED:** BAE Systems Hägglunds' Microfactory, the GDELS ASCOD door axis, and ORNL's printed
-  Willys Jeep bumper.
+- **Wire-arc and wire-laser DED:** BAE Systems Hägglunds' Microfactory, the GDELS ASCOD door axis, NP Aerospace's
+  Mastiff differential carrier, and ORNL's printed Willys Jeep bumper.
 - **Binder jetting** for the Marine Corps.
-- **A few LPBF parts:** Rock Island Arsenal JMTC's M249 sight adjustment tool, which in July 2020 was the Army's
-  first AM part qualified and provisioned for ordering, and the M113A3 fuel shut-off arm.
+- **Cold spray structural repair of armor:** ARL's repair of Stryker high-hard steel panels, the one grade B
+  repair, with ballistic V50 results.
+- **A few LPBF parts:**
+  - Rock Island Arsenal JMTC's M249 sight adjustment tool, which in July 2020 was the Army's first AM part
+    qualified and provisioned for ordering;
+  - the M113A3 fuel shut-off arm, and the BDR&F eye link rod and bearing cover;
+  - five Finnish Defence Forces MT-LB spares;
+  - Eaton's AlSi10Mg vane-pump port plate, LCF-tested under a GVSC-sponsored project;
+  - the Bundeswehr WIWeB's AlSi10Mg legacy spares.
 
 Many qualification details, part numbers and approval documents are not public. The Edison searches in `edison/`
 say so explicitly, and the catalog records what is published and labels the rest.
+
+**Allied land forces.** The `edison/allied-land-forces/` search covered 26 countries and NATO programs. Beyond
+the parts already cataloged (from Finland, Sweden, the UK, Australia, Germany, the Netherlands, Turkey and Ukraine,
+and GDELS's ASCOD), it found only WIWeB's legacy spares and two BAE Systems Hägglunds thesis builds. It found no
+public metal AM land-vehicle part for Canada, New Zealand, France, Italy, Spain, Belgium, Poland, the Czech
+Republic, the Baltic states, Denmark, Norway, Israel, Japan, South Korea, Singapore or India. Two things it found are left out:
+- a Hägglunds hydraulic manifold redesigned for LPBF, whose printing was still pending in June 2025;
+- the Royal Netherlands Army's screening of Fennek, Boxer and jeep parts for its Mali base, whose 14 suitable parts
+  were assessed for a polymer printer.
+
