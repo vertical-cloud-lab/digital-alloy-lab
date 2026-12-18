@@ -74,7 +74,7 @@ meshes) are labeled plausible in each `RECONSTRUCTION.md`.
 
 ## FT-1 fit
 
-`ft1_fit()` in `_lib/refpart.py` tries every face down and every 1 degree turn on each of FT-1's beds with a 2 mm
+`ft1_fit()` in `_lib/refpart.py` tries each of the part's three axes vertical and every 1 degree turn on each of FT-1's beds with a 2 mm
 margin (T3 plate 108 x 47 mm usable and 11 mm tall; D40 plate 35.8 mm and 15 mm; D25 sleeve 20.8 mm and 15 mm). It
 flags walls under 0.40 mm and holes under 0.80 mm as near FT-1's resolution (our estimates from the 76 um spot).
 
@@ -97,7 +97,7 @@ python rank_print_candidates.py                      # print-first ranking
 - **In:** every documented, real metal AM part for fission that is in service, qualified, in qualification
   testing or built as a prototype, in any process and material; PM-HIP appears once, for context, labeled "not AM".
   Two rows are labeled as less than that: Framatome's graded debris filter is a patent-only design (US 12,412,673),
-  kept next to Framatome's printed filters because none of those is shown in any source; and no source shows the
+  kept next to Framatome's in-reactor printed filters because no source clearly shows those (Ringhals 4); and no source shows the
   parts Framatome put into Gösgen, so that row's reconstruction is a representative test-rod sample segment.
 - **Out:** naval nuclear propulsion entirely, and marine propulsion reactors (the RITM-200 printed impeller and
   terminal box, certified by the maritime register, were left out); fusion (issue 577) and non-nuclear energy

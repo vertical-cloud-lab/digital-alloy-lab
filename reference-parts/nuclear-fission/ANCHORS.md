@@ -11,10 +11,10 @@ every unit price is an estimate. Customers are named only as organizations.
 | | A. LWR debris-filtering bottom nozzles and filters | B. Test-reactor capsules and small in-core hardware | C. Obsolete spares for operating plants |
 |---|---|---|---|
 | Printed parts in the catalog | Westinghouse AMBN (Farley, 2024), StrongHold (Olkiluoto 2, Oskarshamn 3, 2022), Framatome (Ringhals 4, 2024; Forsmark 3; Gösgen), KEPCO NF, NovaTech, CNNC, NUCOBAM, Westinghouse 718 plate (Argonne NDE), Westinghouse VVER-440 flow plates (serial production since 2023) | ORNL LPBF 316H and 316L HFIR rabbits, 316H ATR salt liners, salt radiolysis capsules, TCR thin-wall tubes | Krško, Dukovany and KHNP impellers, EDF obturator, Neles valve housing, Ringhals supports, Leibstadt piping bracket, Surry lock ring, KSB and Sulzer impellers, Kinectrics manifold, EPRI 316L data-package parts |
-| Material now | Alloy 718, 316L, stainless | 316H, 316L | 316L and other stainless steels, 17-4PH, low-alloy steel |
+| Material now | Alloy 718, 316L, stainless | 316H, 316L | 316L and other stainless steels, 17-4PH, EAM235 arc-AM steel |
 | Buyers | fuel vendors (3 in the US); utilities choose at reload | ORNL (HFIR), INL (ATR), NSUF users, DOE AMMT, advanced-reactor developers | utilities and their parts suppliers and dedicating entities |
 | Volume | about 7,600 assemblies a year in the US, about 19,000 worldwide (est.); one nozzle or tie plate each | up to about 600 HFIR rabbits a year (most now machined aluminum), plus ATR and MITR capsules | thousands of obsolete items per plant; a small critical subset needs a new-made part each year |
-| Price or value | about $4,000-13,000 per nozzle (est.); $76-250 million a year worldwide if all were printed (est.) | about $500-3,000 per printed capsule (est.); an irradiation experiment is about $1.2 million (est.) | the part costs about the same as a casting; the value is the lead time and a $300,000-500,000 design change avoided |
+| Price or value | about $4,000-13,000 per nozzle (est.); $63-210 million a year worldwide if all were printed (est.) | about $500-3,000 per printed capsule (est.); an irradiation experiment is about $1.2 million (est.) | the part costs about the same as a casting; the value is the lead time and a $300,000-500,000 design change avoided |
 | Route | 10 CFR 50.59 with lead use assemblies | the reactor's experiment safety basis (DOE), no ASME code case | 10 CFR 50.59, Part 21 commercial-grade dedication, or an ASME Section III code case |
 | Fit with the lab | FT-1 prints the filter strip at full size; 718 and 316L powders | FT-1 prints the whole capsule at full size in 316L; 316H powder | FT-1 coupons and small parts; matched stainless, aluminum and titanium powders |
 
@@ -56,19 +56,20 @@ mostly state fuel companies: TVEL, KEPCO NF, CNNC's plants, Mitsubishi Nuclear F
 each with one nozzle or tie plate. Worldwide it is about 19,000 a year (est.: WNA's 7,000 t/yr of LWR fuel, split by
 the IAEA's BWR capacity share, at 0.44 tU per PWR assembly and 0.18 tU per BWR assembly).
 
-**Price (est.).** No price for a nozzle is public. At WNA's indicative $300/kgU for fabrication
-([WNA, economics](https://world-nuclear.org/information-library/economic-aspects/economics-of-nuclear-power)),
-fabricating a PWR assembly is worth about $132,000 and a BWR assembly about $53,500. If the bottom nozzle or filter
-is 3-10 % of that, it is worth about $4,000-13,000 for a PWR. Printing all of the world's nozzles and filters would
-then be worth roughly $76-250 million a year (est.). That is small next to the $2.1 billion a year spent on LWR
-fabrication (est.: 7,000 t x $300/kg), but a fuel failure avoided pays for many nozzles.
+**Price (est.).** No price for a nozzle is public. At WNA's indicative $300/kgU for fabrication ([WNA,
+economics](https://world-nuclear.org/information-library/economic-aspects/economics-of-nuclear-power)), fabricating a
+PWR assembly is worth about $132,000 and a BWR assembly about $54,000. If the bottom nozzle or filter is 3-10 % of
+that, it is worth about $4,000-13,000 for a PWR and $1,600-5,400 for a BWR. Printing all of the world's nozzles and
+filters would then be worth roughly $63-210 million a year (est.: 3-10 % of the fabrication total). That is small next
+to the $2.1 billion a year spent on LWR fabrication (est.: 7,000 t x $300/kg), but a fuel failure avoided pays for
+many nozzles.
 
 **What a new alloy would change.** Westinghouse moved from 304 to Alloy 718 so that a fine mesh survives flow and
 debris impact. An alloy designed for thin printed struts would go further: higher strength and less distortion at
-0.3-1 mm struts, so the mesh can be finer at the same pressure drop. The Westinghouse patent gives struts of
-0.13-1.9 mm ([US 11,120,918](https://patents.google.com/patent/US11120918B2)). A **low-cobalt** variant also has value,
-because cobalt activates in the core and drives worker dose. NovaTech's DOE project set "low-cobalt Inconel 718" as
-its requirement (see its catalog row).
+0.3-1 mm struts, so the mesh can be finer at the same pressure drop. The Westinghouse patent gives struts of 0.13-1.9
+mm ([US 11,120,918](https://patents.google.com/patent/US11120918B2)). A **low-cobalt** variant also has value, because
+cobalt activates in the core and drives worker dose. NovaTech's DOE project set "low-cobalt Inconel 718 with heat
+treatment, or stainless steel" as its material requirement (see its bottom-nozzle catalog row).
 
 **What faster qualification would change.** The in-reactor steps are lead use assemblies for several cycles, then
 examination: four years from first LUA (2024) to region-reload readiness (2028) for the AMBN. Those steps stay. What can
@@ -79,8 +80,9 @@ resisted design fixes, a vendor has a reason to try a finer filter soon.
 
 **Fit with the lab.** The [AMBN filter strip](PRINT_FIRST.md) (8 x 3 cells, full size), the NUCOBAM patch (0.45 mm
 ribs), a full-size strip of the Alloy 718 nozzle plate, and a strip and a pinned corner of the VVER-440 flow plates
-are FT-1 pieces already cut. Their struts and cells sit right at FT-1's resolution limits, which is what a
-strut-scale study needs. FT-1's 316L is the material of the NUCOBAM and StrongHold-class filters; Alloy 718 needs a
+are FT-1 pieces already cut. Their struts and ribs sit just above FT-1's estimated limits (the finest, NUCOBAM's 0.45
+mm ribs, is above the 0.4 mm near-limit line), the range a strut-scale study needs. FT-1's 316L is the NUCOBAM
+filter's material (StrongHold's alloy is not stated); Alloy 718 needs a
 nickel powder, which the lab's atomizer can make in small lots, including low-cobalt and printability-tuned 718
 variants. **Twin campaign:** print strut and mesh coupons at 0.3-1.0 mm in 316L and then 718 over a process window;
 measure strut size, porosity and strength; fit a process-to-strut-property model; and use it to size a filter for
@@ -150,7 +152,7 @@ want to test.
 gone. The [Krško fire-pump impeller](siemens-am-fire-pump-impeller-krsko/RECONSTRUCTION.md) replaced one in service
 since 1981 whose maker was "no longer in business"; it was installed in January 2017 and reported running
 successfully that March (later service is not reported). ČEZ printed 4,159 plastic and metal parts for its two
-nuclear plants and its hydro plants in its program's first year
+nuclear plants in its program's first year (the program also covers its hydro plants)
 ([ČEZ, Feb. 2023](https://www.cez.cz/en/media/press-releases/cez-uses-modern-3d-technologies-including-metal-3d-printing-in-nuclear-and-hydroelectric-power-plants.-the-new-idea-saves-time-and-money-176551)).
 KHNP's printed fan impeller ran 18 months at Saeul 1 without defects. In the US, ORNL printed 316L lock-ring
 preforms for a non-safety pump motor at Surry, and their chemistry and tensile properties met ASTM A276 for
@@ -196,7 +198,8 @@ the evidence behind it. Larger bodies go by DED: the
 1000 lb as printed, gas metal arc DED in ER316LSi, procedure qualified to ASME IX with Code Case 3020) supports the
 wire-DED code case, and KAERI printed a
 [Class 2500, NPS 3 safety class 1 valve body](kaeri-ded-3in-safety-class-1-valve-prototype/RECONSTRUCTION.md) in 316L
-by laser DED. Until these are endorsed, printed spares stay in non-pressure-boundary and non-safety service.
+by laser DED. Until these are endorsed, printed spares stay out of the pressure boundary, with one exception found:
+Neles's valve housing, field-tested at Olkiluoto in Finland.
 A faster route, through a code case or a dedication package with a process model behind it, would bring the
 days-not-months lead time to the parts that actually hold units down.
 

@@ -9,15 +9,18 @@ below. Where we could not confirm a fact (for example an approval date), we say 
 ## 1. How printed parts have actually entered reactors so far
 
 Every printed metal part we found in an operating reactor or plant went in **without an AM code case**. Nearly all
-were non-pressure-boundary parts. The exception is Neles's 3D-printed valve housing, a pressure-retaining body
-field-tested at Olkiluoto from 2021 in a service the sources do not name. The parts were either reviewed under the
-plant's change process (in the US, 10 CFR 50.59) or loaded as lead test assemblies and harvested for inspection:
+were non-pressure-boundary parts. The exceptions are Neles's 3D-printed valve housing, a pressure-retaining body
+field-tested at Olkiluoto from 2021 in a service the sources do not name, and ORNL's LPBF 316H irradiation capsules,
+which served as sealed pressure and containment boundaries in the HFIR research reactor under HFIR's own insertion
+qualification (DOE, not NRC). The parts were either reviewed under the plant's change process (in the US, 10 CFR
+50.59) or loaded as lead test assemblies and harvested for inspection:
 
 | Part | Plant | Route | Source |
 |---|---|---|---|
 | Thimble plugging device, LPBF 316L rodlets on a wrought 304 base plate (Westinghouse) | Byron Unit 1, spring 2020 outage (March 2020). The NRC's 2025 slides (slide 8) say Unit 2; the NRC AMT page, Westinghouse and the NEUP abstract say Unit 1 | 10 CFR 50.59: equivalent in form, fit and function, no Technical Specification change; removed fall 2024 after about 1.8 dpa (est.) for post-irradiation examination | [NRC AMT page](https://www.nrc.gov/reactors/power/amts.html); Westinghouse NRC decks [ML20344A013](https://www.nrc.gov/docs/ML2034/ML20344A013.pdf) and [ML23324A243](https://www.nrc.gov/docs/ML2332/ML23324A243.pdf); [INL NEUP 2025 abstract](https://neup.inl.gov/content/uploads/14/2026/03/2025-CFA-Project-Abstract-25-34084-1.pdf); [row](westinghouse-am-thimble-plugging-device-byron-1/RECONSTRUCTION.md) |
 | Four LPBF stainless channel fasteners on ATRIUM 10XM fuel (Framatome, printed by ORNL) | Browns Ferry Unit 2, April 2021 | not named for this part (est.: 10 CFR 50.59, the route the NRC gives for "a couple of components" in US plants, slide 6); one harvested each cycle from 2023 to 2027 | [NRC AMT page](https://www.nrc.gov/reactors/power/amts.html); [NRC slides, April 2025](https://lwrs.inl.gov/content/uploads/11/2025/04/17_AMT-NRC.pdf), slide 8; [row](ornl-framatome-am-channel-fastener-browns-ferry-2/RECONSTRUCTION.md) |
-| Others (Krško impeller 2017, Gösgen fuel-assembly parts 2019 (which parts is not stated), Neles valve housing at Olkiluoto 2021, Olkiluoto 2 and Oskarshamn 3 debris filters 2022, Forsmark 3 tie plate grids 2022, VVER-440 flow plates in serial production from 2023, Farley bottom nozzles 2024, Ringhals 4 anti-debris filters 2024, Saeul 1 impeller 2025, the Leibstadt piping bracket (date not stated), and spares at Dukovany, Ringhals 3 and 4, Belleville-sur-Loire and Daya Bay) | see [`catalog.md`](catalog.md) | not stated in the cited sources (each row's `regulator`) | each row's sources |
+| Debris-filtering bottom nozzles (AMBN), LPBF Alloy 718 (Westinghouse) | Farley, lead use assemblies since spring 2024, and a second US plant | 10 CFR 50.59, lead use assemblies; licensing support included GSI-191 testing, coordinated with the NRC | [row](westinghouse-am-bottom-nozzle-ambn-farley/RECONSTRUCTION.md) |
+| Others (Krško impeller 2017, Gösgen fuel-assembly parts 2019 (which parts is not stated), Neles valve housing at Olkiluoto 2021, Olkiluoto 2 and Oskarshamn 3 debris filters 2022, Forsmark 3 tie plate grids 2022, VVER-440 flow plates in serial production from 2023, Ringhals 4 anti-debris filters 2024, Saeul 1 impeller 2025, the Leibstadt piping bracket (date not stated), and spares at Dukovany, Ringhals 3 and 4, Belleville-sur-Loire and Daya Bay) | see [`catalog.md`](catalog.md) | not stated in the cited sources (each row's `regulator`) | each row's sources |
 
 The NRC's own summary (April 2025): "A couple of components have been introduced into US plants using the 50.59
 process". It calls codes and standards development "a key enabler", says "limited data is a challenge, esp.
@@ -151,7 +154,7 @@ maximum design temperature to at least 25 C (50 F) below where time-dependent pr
 |---|---|---|---|---|
 | 316L (TCR program) | LPBF; as-built, stress-relieved, solution-annealed; wrought reference | HFIR, 0.2 and 2 dpa at 300 and 600 C targets (measured 260, 390, 610, 690 C); capsules to 8 and 10 dpa followed (the report lists the 10 dpa capsules as to be completed in FY2022) | Unirradiated: AM stronger than wrought at similar ductility; lowest uniform elongation about 15 % (as-built, tested at 300 C). Irradiated: hardening and softening; as-built necked right after yield when tested at 300 C after 2 dpa at 390 C; strength changes smaller in the stronger as-built and stress-relieved conditions; ductilization after irradiation above 600 C; no embrittlement in the conditions tested | [ORNL/TM-2021/2121](https://info.ornl.gov/sites/publications/Files/Pub162427.pdf) (US-gov); J. Nucl. Mater. 548 (2021) 152849, [doi:10.1016/j.jnucmat.2021.152849](https://doi.org/10.1016/j.jnucmat.2021.152849) |
 | 316L (TCR program, higher dose) | LPBF | HFIR to 10 dpa | Retained relatively high strength and ductility to the highest dose; no embrittlement up to 10 dpa at the 300 and 600 C targets; irradiation increased the scatter of tensile data, LPBF scatter lower than wrought | [OSTI 1974316](https://www.osti.gov/biblio/1974316) (FY23); [OSTI 3030492](https://www.osti.gov/biblio/3030492) |
-| 316L, a real part | LPBF (Westinghouse thimble plugging device) | Byron 1 PWR, 2020 (March, per Westinghouse's 2023 NRC deck) to fall 2024, about 1.8 dpa (est.) | First AM part with a significant commercial PWR dose; post-irradiation examination planned | [INL NEUP 2025 abstract](https://neup.inl.gov/content/uploads/14/2026/03/2025-CFA-Project-Abstract-25-34084-1.pdf); [ML23324A243](https://www.nrc.gov/docs/ML2332/ML23324A243.pdf) |
+| 316L, a real part | LPBF (Westinghouse thimble plugging device) | Byron 1 PWR, 2020 (March, per Westinghouse's 2023 NRC deck) to fall 2024, about 1.8 dpa (est.) | First AM part with a significant commercial PWR dose; post-irradiation examination under way (NSUF-2 CFA 25-34084) | [INL NEUP 2025 abstract](https://neup.inl.gov/content/uploads/14/2026/03/2025-CFA-Project-Abstract-25-34084-1.pdf); [ML23324A243](https://www.nrc.gov/docs/ML2332/ML23324A243.pdf) |
 | 316H | LPBF | low dose (HFIR) | Wrought 316H lost much of its fracture toughness on irradiation but stayed tougher than every LPBF 316H condition tested | [OSTI 2586918](https://www.osti.gov/biblio/2586918) |
 | 316H | LPBF; stress-relieved, as-built, solution-annealed and cold-worked | dual ions (5 MeV Ni plus 325 keV He) at 600 C to 10 dpa, up to 2,500 appm He | Wrought 316H swelled less than every LPBF condition at 10 dpa | Edison answer (ANL/ORNL 2026 report it cites) |
 | Alloy 718 | LPBF, several heat treatments | HFIR, 2 dpa at 300 and 600 C (four capsules inserted FY2021) | Tensile tests of the low-dose capsules reported FY2022 | [OSTI 1963154](https://www.osti.gov/biblio/1963154) |
@@ -164,7 +167,8 @@ maximum design temperature to at least 25 C (50 F) below where time-dependent pr
 
 - Printed parts reach reactors today as **non-pressure-boundary hardware** (fuel-assembly end fittings, debris
   filters, plugs, fasteners, pump impellers) through a plant's change process and lead test programs. That is where
-  a new alloy or a faster qualification can land first, before any ASME code case exists.
+  a new alloy or a faster qualification can land first, before any ASME code case exists. The two pressure-boundary
+  exceptions so far are the Neles housing at Olkiluoto and the 316H capsules in HFIR, a DOE research reactor.
 - A **new alloy** takes the same regulatory route as printed 316L: NRC staff said in 2020 that the AMT framework
   applies to new materials designed for AM, with no difference in process once the applicable requirements are shown
   to be met (ML20240A077, above). What it needs is the data, and for a code part its own acceptance into ASME

@@ -4,7 +4,7 @@
 
 ![The two ends of the assembly turning](fuel_assembly_turntable.gif)
 
-This shows where the field's two best-documented in-reactor printed parts sit:
+This shows where the two printed parts that have run in 17x17 PWR fuel assemblies sit:
 
 - **Lower end:** the Westinghouse AM debris-filtering bottom nozzle (AMBN, Alloy 718), in blue. It is
   [`westinghouse-am-bottom-nozzle-ambn-farley`](../westinghouse-am-bottom-nozzle-ambn-farley/), grade C.
