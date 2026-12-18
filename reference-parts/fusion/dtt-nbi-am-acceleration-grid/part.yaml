@@ -1,123 +1,190 @@
 slug: dtt-nbi-am-acceleration-grid
-part: Reduced-size LPBF CuCrZr 'Hyperlens' acceleration-grid prototype for a neutral beam injector (DTT NBI R&D)
+part: 5 x 17-beamlet LPBF CuCrZr acceleration-grid prototype for the DTT neutral beam injector
 catalog_id: dtt-nbi-am-acceleration-grid
-generated_utc: '2026-12-17T22:18:24Z'
+generated_utc: '2026-12-18T09:12:40Z'
 fidelity:
-  grade: D
-  reason: 'only a photo is published (S1 fig. 3): a plate with tube stubs along two edges. Size, channels and thickness
-    are estimated; beam apertures are not visible in the as-built part and are not modeled.'
+  grade: C
+  reason: the 13 mm apertures and the 15 mm thickness are stated (S2 fig. 10, S1); the plate, pitches and lugs are
+    scaled from the photo in S2 fig. 1 against the apertures; the channel follows its CT slice.
   scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
     dimension; D envelope or plausible shape
 process: LPBF
 material: CuCrZr
 sources:
   S1:
+    title: 'Implementation of the additive manufacturing for metals approach: the production of the acceleration
+      grids for the DTT neutral beam injector (IPAC 2023, TUPM018)'
+    org: Consorzio RFX, INFN Padova and partners
+    date: '2023'
+    url: https://doi.org/10.18429/JACoW-IPAC2023-TUPM018
+    license: CC BY 4.0 (JACoW); cited only
+    used_for: AMCM 4K (450 x 450 x 1000 mm build) printed a 5 x 17-beamlet CuCrZr prototype, fully machined; CT
+      showed the internal channels formed; full grid 810 x 860 mm as four 440 x 840 mm elements; grids thickened
+      from 11 to 15 mm so the thinnest wall at the cooling inlets and outlets grows from 1.5 to 3 mm; spherical
+      faces; conformal cooling channels
+  S2:
+    title: 'The implementation of the metal additive manufacturing for the DTT experiment: NBI and ECRH components
+      (Fusion Eng. Des. 115238)'
+    org: Consorzio RFX and partners
+    date: '2025'
+    url: https://doi.org/10.1016/j.fusengdes.2025.115238
+    license: copyrighted, cited only
+    used_for: 'figures read from the publisher''s image files (text not read): fig. 1 photo of the printed 5 x 17-beamlet
+      plate with eight lugs on each long edge and a CT slice of wavy channels wrapped round every other aperture
+      column; fig. 10 aperture drawing: 13 mm diameter, grid 7.5 + 7.5 mm thick, one half straight and one tapered;
+      figs. 2-3 straight and ''duned'' channel samples'
+  S3:
     title: Laser powder bed fusion of CuCrZr for nuclear fusion acceleration components (IPAC 2023, THPM024)
     org: INFN Padova, Consorzio RFX, University of Padova
     date: '2023'
     url: https://doi.org/10.18429/jacow-ipac2023-thpm024
     license: CC BY 4.0 (JACoW); cited only
     used_for: 'EOS M280, 400 W fiber laser, N2; >99 % dense; 550 C / 60 min age: 165 HV0.3, ~320 W/(m K); fig. 3
-      reduced-dimension Hyperlens grid'
-  S2:
-    title: The implementation of the metal additive manufacturing for the DTT experiment
-    org: Consorzio RFX and partners
-    date: '2025'
-    url: https://doi.org/10.1016/j.fusengdes.2025.115238
-    license: copyrighted, cited only
-    used_for: DTT AM programme
+      an earlier reduced ''Hyperlens'' grid with tube stubs'
 dimensions:
-  l:
-    value: 110.0
+  ap_d:
+    value: 13.0
     unit: mm
-    source: 'est.: plate length, from the photo''s proportions'
-    uncertainty: +-30
-  h:
-    value: 70.0
-    unit: mm
-    source: 'est.: plate height'
-    uncertainty: +-20
-  t:
-    value: 8.0
-    unit: mm
-    source: 'est.: plate thickness'
-    uncertainty: +-3
-  n_top:
-    value: 5
-    unit: count
-    source: 'S1 fig. 3: five tube stubs along the top edge'
+    source: 'S2 fig. 10: aperture diameter 13 mm'
     uncertainty: +-0
-  n_side:
+  t:
+    value: 15.0
+    unit: mm
+    source: 'S1: grids thickened from 11 to 15 mm; S2 fig. 10: 7.5 + 7.5 mm (that this prototype is 15 mm thick
+      is est.)'
+    uncertainty: +-0
+  taper_d:
+    value: 15.0
+    unit: mm
+    source: 'est.: back-face diameter of the tapered half (S2 fig. 10 shows one half straight, one flared)'
+    uncertainty: +-2
+  nx:
+    value: 17
+    unit: count
+    source: 'S1, S2 fig. 1: 17 beamlet columns'
+    uncertainty: +-0
+  ny:
     value: 5
     unit: count
-    source: 'S1 fig. 3: five tube stubs along the side edge'
-    uncertainty: +-1
-  stub_od:
-    value: 7.0
+    source: 'S1, S2 fig. 1: 5 beamlet rows'
+    uncertainty: +-0
+  px:
+    value: 19.0
     unit: mm
-    source: est.
+    source: 'est.: column pitch, scaled from S2 fig. 1 against the 13 mm apertures (94 px pitch, 64.5 px holes)'
+    uncertainty: +-1
+  py:
+    value: 17.7
+    unit: mm
+    source: 'est.: row pitch, scaled the same way (88 px)'
+    uncertainty: +-1.5
+  w:
+    value: 347.0
+    unit: mm
+    source: 'est.: plate width, scaled from S2 fig. 1 (1720 px)'
+    uncertainty: +-15
+  h:
+    value: 168.0
+    unit: mm
+    source: 'est.: plate height without the lugs, scaled from S2 fig. 1 (832 px)'
+    uncertainty: +-10
+  lug_w:
+    value: 14.0
+    unit: mm
+    source: 'est.: lug width, scaled from S2 fig. 1'
     uncertainty: +-2
-  stub_id:
-    value: 3.0
+  lug_l:
+    value: 14.0
     unit: mm
-    source: 'est.: cooling channel bore'
-    uncertainty: +-1
-  stub_l:
+    source: 'est.: lug length beyond the plate edge, scaled from S2 fig. 1'
+    uncertainty: +-2
+  lug_hole:
     value: 6.0
     unit: mm
-    source: est.
+    source: 'est.: water connection hole in each lug'
     uncertainty: +-2
+  ch_w:
+    value: 2.0
+    unit: mm
+    source: 'est.: radial width of the channel wrapped round each aperture (CT slice in S2 fig. 1)'
+    uncertainty: +-1
+  ch_h:
+    value: 3.0
+    unit: mm
+    source: 'est.: channel height'
+    uncertainty: +-1
+  ch_wall:
+    value: 1.0
+    unit: mm
+    source: 'est.: wall between aperture and channel'
+    uncertainty: +-0.5
+  groove:
+    value: 1.0
+    unit: mm
+    source: 'est.: width and depth of the grooves that frame each aperture''s square cell on the front face'
+    uncertainty: +-0.5
 plausible_features:
-- every dimension
-- the internal channel routing
+- a flat 347 x 168 x 15 mm plate (the full grid's faces are spherical; the prototype looks flat)
+- eight lugs on each long edge, one per channel, each with a 6 mm water hole
+- the channels as 2 x 3 mm annuli wrapped round the apertures of every other column, merging into one wavy band
+  per column
+- the tapered back half flaring to 15 mm
+- 1 mm grooves framing each aperture's cell
 pins_down:
-- LPBF CuCrZr on an EOS M280 (400 W fiber laser, nitrogen), > 99 % dense (S1)
-- 'aged 550 C for 60 min: 165 HV0.3 and ~320 W/(m K) (S1)'
-- printed upright, slight overheating at the top; to be machined and tested (S1)
+- 5 x 17 beamlets, printed in CuCrZr on an AMCM 4K and fully machined; CT confirmed the internal channels (S1, S2
+  fig. 1)
+- 13 mm apertures, grid 7.5 + 7.5 mm thick, one half straight and one tapered (S2 fig. 10)
+- full grids are 810 x 860 mm, printed as four 440 x 840 mm elements (S1)
+- the earlier reduced 'Hyperlens' prototype was printed on an EOS M280, > 99 % dense, 165 HV0.3 and ~320 W/(m K)
+  after a 550 C / 60 min age (S3)
 still_guessed:
-- the grid's size, channels and any apertures
+- the plate's exact size and the pitches (scaled, about 5 %)
+- the channel cross-section and depth
+- what the lug holes connect to
+- the aperture offsets that steer each beamlet (S2 fig. 10 gives angles of 0.105 and 0.19 degrees)
 model:
   bbox_mm:
-  - 116.0
-  - 8.0
-  - 76.0
-  volume_mm3: 58076.9
+  - 347.0
+  - 196.0
+  - 15.0
+  volume_mm3: 711418.7
   valid_solid: true
-  mass_g_in_original_material: 516.3
-  mass_g_in_AlSi10Mg: 155.1
-  stl_triangles: 13158
+  mass_g_in_original_material: 6324.5
+  mass_g_in_AlSi10Mg: 1899.5
+  stl_triangles: 75770
 ft1:
   beds:
     T3 (112 x 51 mm, 11 mm tall):
-      scale: 0.6184
-      up_axis: y
+      scale: 0.2398
+      up_axis: z
       turn_deg: 0.0
       footprint_mm:
-      - 116.0
-      - 76.0
-      height_mm: 8.0
+      - 347.0
+      - 196.0
+      height_mm: 15.0
       fits_full_size: false
     D40 (39.8 mm, 15 mm tall):
-      scale: 0.2741
-      up_axis: y
-      footprint_dia_mm: 130.61
-      height_mm: 8.0
+      scale: 0.0921
+      up_axis: z
+      footprint_dia_mm: 388.61
+      height_mm: 15.0
       fits_full_size: false
     D25 (24.8 mm, 15 mm tall):
-      scale: 0.1789
-      up_axis: z
-      footprint_dia_mm: 116.24
-      height_mm: 76.0
+      scale: 0.0599
+      up_axis: y
+      footprint_dia_mm: 347.32
+      height_mm: 196.0
       fits_full_size: false
   margin_mm: 2.0
   fits_full_size_on: []
   best_bed: T3 (112 x 51 mm, 11 mm tall)
-  best_scale: 0.6184
+  best_scale: 0.2398
   fine_features:
-  - none flagged
-  verdict: does not fit full size; best is 0.618x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section)
+  - 'smallest wall 0.24 mm at 0.24 scale: near FT-1''s resolution (< 0.4 mm, est.)'
+  - 'smallest channel/hole 0.48 mm at 0.24 scale: near FT-1''s resolution (< 0.8 mm, est.)'
+  verdict: does not fit full size; best is 0.24x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section)
 files:
   step: dtt-nbi-am-acceleration-grid.step
   stl: dtt-nbi-am-acceleration-grid.stl
   render: render.png
-section_suggestion: the top 11 mm strip with the five stubs, full size
+section_suggestion: one wet column, 24 x 90 mm, the front 11 mm

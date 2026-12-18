@@ -2,7 +2,7 @@
 
 49 reconstructions of the 49 parts in [`catalog.md`](catalog.md) (issue 577). Each render is our own CadQuery model (isometric view and half section, cut faces orange), not a photo of the part. Click a render for the part's `RECONSTRUCTION.md`: sources, method, every dimension with its source and uncertainty, and how to print it on FT-1.
 
-**Fidelity grades:** A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known dimension; D envelope or plausible shape. Counts: A 0, B 12, C 16, D 21.
+**Fidelity grades:** A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known dimension; D envelope or plausible shape. Counts: A 0, B 12, C 17, D 20.
 
 **FT-1:** 6 fit a bed at full size; the rest list the largest scale that fits and a full-size section that does (beds: T3 plate 112 × 51 mm with 11 mm builds, Ø40 plate with 15 mm builds, Ø25 sleeve; 2 mm margin assumed).
 
@@ -319,6 +319,14 @@ Sources: [S1](https://doi.org/10.1051/epjconf/202634602023) DIII-D High Field Si
 
 Sources: [S1](https://bp-pub.pppl.gov/pub_report/2015/PPPL-5157%20REPORT.pdf) Additive Manufacturing of Steady-State Mirrors for the KSTAR ECH Launchers (PPPL-5157; SOF · [S2](https://doi.org/10.1016/j.fusengdes.2019.111395) Design of ECH launcher for KSTAR advanced tokamak operation (Fusion Eng. Des. 151, 111395) · [S3](https://bp-pub.pppl.gov/pub_report/2013/PPPL-4916.pdf) Development of Steady-State Mirrors for the KSTAR ECH Launchers (PPPL-4916; SOFE 2013)
 
+### 5 x 17-beamlet LPBF CuCrZr acceleration-grid prototype for the DTT neutral beam injector
+
+[<img src="dtt-nbi-am-acceleration-grid/render.png" width="640" alt="render of dtt-nbi-am-acceleration-grid">](dtt-nbi-am-acceleration-grid/RECONSTRUCTION.md)
+
+**Grade C** · LPBF (laser powder bed fusion), several machines and laser t · CuCrZr · 347 × 196 × 15 mm · FT-1: 0.24x on T3 · status: prototype (printed and CT-scanned; full-scale segments in pr · [`dtt-nbi-am-acceleration-grid/`](dtt-nbi-am-acceleration-grid/RECONSTRUCTION.md)
+
+Sources: [S1](https://doi.org/10.18429/JACoW-IPAC2023-TUPM018) Implementation of the additive manufacturing for metals approach: the production of the ac · [S2](https://doi.org/10.1016/j.fusengdes.2025.115238) The implementation of the metal additive manufacturing for the DTT experiment: NBI and ECR · [S3](https://doi.org/10.18429/jacow-ipac2023-thpm024) Laser powder bed fusion of CuCrZr for nuclear fusion acceleration components (IPAC 2023, T
+
 ### DIII-D helicon antenna: printed Inconel stripline inner-conductor section (copper plated), typical-part stand-in
 
 [<img src="diii-d-helicon-am-inconel-stripline-inner-conductor/render.png" width="640" alt="render of diii-d-helicon-am-inconel-stripline-inner-conductor">](diii-d-helicon-am-inconel-stripline-inner-conductor/RECONSTRUCTION.md)
@@ -326,14 +334,6 @@ Sources: [S1](https://bp-pub.pppl.gov/pub_report/2015/PPPL-5157%20REPORT.pdf) Ad
 **Grade D** · Metal additive manufacturing, process not stated [S1] · IN718 · 199 × 103 × 161 mm · FT-1: 0.15x on D40 · status: installed (in DIII-D since 2020, operated at up to about 0.6 · [`diii-d-helicon-am-inconel-stripline-inner-conductor/`](diii-d-helicon-am-inconel-stripline-inner-conductor/RECONSTRUCTION.md)
 
 Sources: [S1](https://doi.org/10.1088/1741-4326/ac25c0) The high-power helicon program at DIII-D: gearing up for first experiments (Nucl. Fusion 6 · [S2](https://conferences.iaea.org/event/214/contributions/17147/) The High-Power Helicon Program at DIII-D: Gearing Up for First Experiments (28th IAEA FEC) · [S3](https://doi.org/10.1063/5.0162682) High-power helicon system commissioning and conditioning progress on DIII-D (AIP Conf. Pro · [S4](https://doi.org/10.1088/1741-4326/ad78e8) First high-power helicon results from DIII-D (Nucl. Fusion)
-
-### Reduced-size LPBF CuCrZr 'Hyperlens' acceleration-grid prototype for a neutral beam injector (DTT NBI R&D)
-
-[<img src="dtt-nbi-am-acceleration-grid/render.png" width="640" alt="render of dtt-nbi-am-acceleration-grid">](dtt-nbi-am-acceleration-grid/RECONSTRUCTION.md)
-
-**Grade D** · LPBF (laser powder bed fusion), several machines and laser t · CuCrZr · 116 × 8 × 76 mm · FT-1: 0.62x on T3 · status: prototype (printed and CT-scanned; full-scale segments in pr · [`dtt-nbi-am-acceleration-grid/`](dtt-nbi-am-acceleration-grid/RECONSTRUCTION.md)
-
-Sources: [S1](https://doi.org/10.18429/jacow-ipac2023-thpm024) Laser powder bed fusion of CuCrZr for nuclear fusion acceleration components (IPAC 2023, T · [S2](https://doi.org/10.1016/j.fusengdes.2025.115238) The implementation of the metal additive manufacturing for the DTT experiment
 
 
 ## diagnostics

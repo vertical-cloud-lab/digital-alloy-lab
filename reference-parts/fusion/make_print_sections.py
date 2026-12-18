@@ -200,9 +200,13 @@ SECTIONS = {
          "both 6 mm W-10Ta sample buttons (flush and 10-degree angled) at full size: small-feature accuracy only"),
     ],
     "dtt-nbi-am-acceleration-grid": [
-        ("top-edge-strip-11mm", "box", dict(x0=-50, x1=55, y0=-4.5, y1=4.5, z0=30.0, z1=41.5), 1.0,
-         "the top 11 mm of the stand-in grid, upright as the original was printed: the tube stubs and the starts of the "
-         "channels through the 8 mm plate"),
+        ("wet-column-24x90-front-11mm", "box", dict(x0=7, x1=31, y0=-45, y1=45, z0=0, z1=11), 1.0,
+         "one cooled column, full size: five 13 mm apertures with the wavy 2 x 3 mm channel wrapped round them behind "
+         "1 mm walls, the cell grooves on the front face, the front 11 mm of the 15 mm grid; the channel is open at "
+         "both ends for flushing"),
+        ("aperture-cell-24x21-full", "box", dict(x0=7, x1=31, y0=-10.5, y1=10.5, z0=0, z1=15), 1.0,
+         "one aperture cell at the full 15 mm thickness on the 40 mm plate: the 13 mm bore, its flared back half and "
+         "the ring channel round it, open at both cut faces"),
     ],
     "iter-first-wall-beam-slm-ebm-316ln-mockups": [
         ("seat-and-branch-slice", "box", dict(x0=-30.5, x1=-19.5, y0=25, y1=75, z0=270, z1=315.5), 1.0,
