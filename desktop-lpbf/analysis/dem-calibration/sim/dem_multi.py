@@ -20,7 +20,8 @@ Modes (cfg["mode"]):
           blade, an infinite cylinder along y) sweeps all lanes at once: layer packing fraction, coverage, roughness,
           voids, size segregation, agglomerates.
 
-Changes in session 3 (2026-12-17, 23:26 UTC): the rolling torque is capped (RR_ETA): uncapped, it made the smallest
+Changes in session 3 (2026-12-17, 23:26 UTC): the time step is also limited by the stiffest JKR contact (jkr_dt;
+the Rayleigh step alone let high-w sets at 1 MPa diverge); the rolling torque is capped (RR_ETA): uncapped, it made the smallest
 grains' spin diverge (6 of the first 22 runs at 1 MPa stopped with "max velocity exceeded"; every run before this fix
 is set aside as invalid); the tool now sweeps the whole plate (the old travel stopped its lowest
 point short of the measuring window, so the window held the pushed pile: phi_layer 1.03 in the smoke test); tapping
@@ -189,6 +190,23 @@ def rayleigh(R, E, nu, rho):
     return math.pi * R * math.sqrt(rho / G) / (0.1631 * nu + 0.8766)
 
 
+def jkr_dt(rmin, wmax, E, nu, rho, wdt=0.25):
+    """Time step that resolves the stiffest JKR contact: the smallest grain against a large one (R* ~ rmin) at its
+    zero-load JKR contact radius a0 = (9 pi w R*^2 / (2 E*))^(1/3). The tangential spring 8 G* a0 acts on the
+    contact point's effective mass m/3.5 (translation plus rotation of a sphere), the normal one (~3 E* a0 near
+    equilibrium) on m. Returns wdt / omega_max. At E = 1 MPa and w = 4 mJ/m^2, a0/R ~ 0.25 and this is ~half the
+    Rayleigh step; at 50 MPa it is close to the Rayleigh step."""
+    if wmax <= 0:
+        return float("inf")
+    Es = E / (2 * (1 - nu ** 2))
+    G = E / (2 * (1 + nu))
+    Gs = G / (2 * (2 - nu))
+    a0 = (9 * math.pi * wmax * rmin ** 2 / (2 * Es)) ** (1 / 3)
+    m = rho * 4 / 3 * math.pi * rmin ** 3
+    om = max(math.sqrt(8 * Gs * a0 / (m / 3.5)), math.sqrt(3 * Es * a0 / m))
+    return wdt / om
+
+
 def load_psd(path):
     p = json.load(open(path))
     d = np.array(p["d_um"], float) * 1e-6
@@ -312,11 +330,16 @@ class Sim:
                            for d in self.d_cls] for mp in self.mat_p]
         self.d50v = float(self.psd.get("vol_D50_um", 40.0)) * 1e-6
         rmin = float(self.d_cls.min() / 2)
-        self.dt = cfg.get("dt") or cfg.get("dt_frac", 0.2) * rayleigh(rmin, self.E, self.nu, self.rho)
+        dt_r = cfg.get("dt_frac", 0.2) * rayleigh(rmin, self.E, self.nu, self.rho)
+        dt_j = jkr_dt(rmin, max([m["w_pp"] for m in self.sets] + [m["w_pw"] for m in self.sets]), self.E, self.nu,
+                      self.rho, cfg.get("jkr_wdt", 0.25))
+        self.dt = (cfg.get("dt") or min(dt_r, dt_j)) * cfg.get("dt_scale", 1.0)
+        self.dt_rule = {"rayleigh": dt_r, "jkr": dt_j, "dt_scale": cfg.get("dt_scale", 1.0), "used": self.dt}
         self.meta = {"start_utc": now(), "host": socket.gethostname(), "slurm_job": os.environ.get("SLURM_JOB_ID"),
                      "slurm_array": os.environ.get("SLURM_ARRAY_JOB_ID"), "task": os.environ.get("SLURM_ARRAY_TASK_ID"),
                      "deme_version": getattr(deme, "__version__", "?"), "driver_sha256": DRIVER_SHA256, "dt": self.dt,
-                     "rmin": rmin, "gpu": self._gpu_name(), "n_sets": len(self.sets), "phases": []}
+                     "rmin": rmin, "gpu": self._gpu_name(), "n_sets": len(self.sets), "phases": [],
+                     "dt_rule": self.dt_rule}
         self.log(f"start {json.dumps(self.meta)}")
 
     def _gpu_name(self):
