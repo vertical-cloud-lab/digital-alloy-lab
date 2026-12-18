@@ -25,11 +25,11 @@ BYU address. Say what the target itself makes; don't send two targets the same p
 
 Hi [name],
 
-I'm [name] at BYU's Vertical Cloud Lab in Provo, Utah. We're building a small laser powder-bed printer and using
-it to find where printed injector faces stop working. Our test piece reconstructs the 36 mm core of NASA's public 1.2K lbf
-shear-coax injector (PC020): 12 coax elements with 0.35 mm fuel gaps, in Inconel 625.
+I'm [name] at BYU's Vertical Cloud Lab in Provo, Utah. We're building a small laser powder-bed printer and using it
+to find where printed injector faces stop working. Our test piece reconstructs the 36 mm core of NASA's public 1.2K
+lbf shear-coax injector (PC020): 12 coax elements with 0.35 mm fuel gaps, in Inconel 625.
 
-[Organization] prints [engine or thruster], so you know which of these features matter. We're applying to
+[Organization] [prints / buys] [engine or thruster], so you know which of these features matter. We're applying to
 [program] and would like a short, non-binding letter that names the part, about how many you build a year, how
 you would qualify it, and anything you could offer, such as requirements, test time or a releasable geometry.
 We'd draft it for you to edit.
@@ -48,12 +48,13 @@ Thanks,
 Hi [name],
 
 I'm [name] at BYU's Vertical Cloud Lab in Provo, Utah. We're building a small laser powder-bed printer for alloy
-and process studies. One of our first test pieces reconstructs the wall-and-vane joint of the half-ESPA titanium tank that
-Space Dynamics Laboratory, Velo3D and ATI qualified in 2024: the fillet where that tank yielded first in burst.
+and process studies. One of our first test pieces reconstructs the wall-and-vane joint of the half-ESPA titanium
+tank that Space Dynamics Laboratory, Velo3D and ATI qualified in 2024: the fillet where that tank yielded first in
+burst.
 
-[Organization] [builds spacecraft that carry / makes] propellant tanks. We're applying to [program] and would like a short,
-non-binding letter: the tank you'd want, roughly how many a year, how you'd qualify it, and anything you could
-offer, such as requirements, test time or a design to print. We'd draft it for you to edit.
+[Organization] [builds spacecraft that carry / makes] propellant tanks. We're applying to [program] and would like
+a short, non-binding letter: the tank you'd want, roughly how many a year, how you'd qualify it, and anything you
+could offer, such as requirements, test time or a design to print. We'd draft it for you to edit.
 
 You'd get coupon data on that joint, and alloy options, at no cost to you.
 
@@ -69,9 +70,9 @@ Thanks,
 Hi [name],
 
 I'm [name] at BYU's Vertical Cloud Lab in Provo, Utah. We're building a small laser powder-bed printer to map how
-fine features print in cobalt-chrome and nickel alloys. Our test piece reconstructs the exit end of the dual-fuel nozzle
-tip in Delavan's patent application US 2014/0367494: swirl vanes, 0.6 mm ports and a fuel prefilmer, the same
-class as the printed LEAP tip.
+fine features print in cobalt-chrome and nickel alloys. Our test piece reconstructs the exit end of the dual-fuel
+nozzle tip in Delavan's patent application US 2014/0367494: swirl vanes, 0.6 mm ports and a fuel prefilmer, the
+same class as the printed LEAP tip.
 
 [Organization] makes [fuel nozzles or engines], so you know which features limit a printed tip. We're applying
 to [program] and would like a short, non-binding letter naming the part family, a rough yearly volume, the
