@@ -35,7 +35,7 @@ of this repository (a draft's link changes whenever the release is edited; if it
 repository's [Releases](https://github.com/vertical-cloud-lab/digital-alloy-lab/releases) page): every reconstruction's `<slug>/<slug>.step` and `.stl` and every FT-1 print piece's
 `<slug>/print/<piece>.step` and `.stl`, at the same paths as here, with `MANIFEST.sha256` (one line per file) and a
 `README.txt` naming the commit the zip was built from. The zip's own sha256 is in `reference-parts-maritime.zip.sha256`
-beside it. The current upload was built on 18 December 2026 from commit `5681af1` (later commits change only text):
+beside it. The current upload was built on 18 December 2026 from commit `5681af1` (later commits change no part's geometry):
 113 reconstructions and 33 print pieces, 45.7 MB, zip sha256 `5e3e5f6d0bcb2906…`. Every STL in it is watertight, and
 each file with more than one closed shell has it by design (internal voids, separate solids, or a slab cut through a
 bore; the release notes list them). A draft release is visible only to members of the repository; once it is published, the link becomes
@@ -142,7 +142,7 @@ maritime application*, [doi:10.1002/mdp2.144](https://doi.org/10.1002/mdp2.144) 
 [doi:10.15626/lnulic.52.2025](https://doi.org/10.15626/lnulic.52.2025); [R9] NAVSEA TS500-AU-SPN-010, *US Navy general
 specification for the design, construction and repair of diving and hyperbaric equipment* (2006), as quoted by Edison.
 
-## Context view
+## Context views
 
 ![Printed parts in a generic shipboard pump room](context/pump-room-context.png)
 
