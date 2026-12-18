@@ -6,11 +6,11 @@
    "id": "7.0001",
    "section": "Chapter 7",
    "heading": "Operation",
-   "say": "Chapter seven: operation. One full build on FT-1, from loading the powder to putting it away. Every step a person takes is on screen, in order, with its tools, settings, checks and time. Where a step isn't designed or written yet, a red banner says so.",
+   "say": "Chapter seven: operation. First, one full build on the shallow 40 millimeter module, from the powder to the coupons off the disc. Then normal operation, with tensile bars in both orientations. Then swapping build modules, step by step. Where a step isn't designed or written yet, a red banner says so.",
    "visual": {
     "type": "title",
     "text": "7 · Operation",
-    "sub": "One full build on FT-1: powder in, five coupons out, powder away"
+    "sub": "The first build, bars in both orientations, and swapping build modules"
    },
    "facts": [],
    "gap": ""
@@ -18,56 +18,84 @@
   {
    "id": "7.0002",
    "section": "Chapter 7",
-   "heading": "The build: five coupons, 15 mm tall",
-   "say": "The build is the first-coupon program: five cubes on the 40 mm plate. Three 10 mm cubes try the starting set, a wider hatch and a slower speed; two 5 mm cubes use the starting set. 500 layers of 30 microns make them 15 mm tall, in AlSi10Mg.",
+   "heading": "Three build modules, one screw drive",
+   "say": "FT-1 now has three build modules on one drive that BYU builds. The shallow 40 millimeter module makes the first tracks and coupons. A tall 40 millimeter module makes three vertical bars a build, and the T3 makes flat bars. A person swaps them by hand, and each one names itself to the machine.",
    "visual": {
-    "type": "clip",
-    "path": "desktop-lpbf/fast-track/video/v4/out/chapters/ch6-720p.mp4",
-    "t0": 432.91,
-    "t1": 437.0,
-    "crop": "v4",
-    "caption": "The program, as v4's FT-1 close-up draws it"
+    "type": "table",
+    "title": "The three modules (open PR 562)",
+    "cols": [
+     "",
+     "shallow Ø40",
+     "tall Ø40",
+     "T3"
+    ],
+    "rows": [
+     [
+      "builds",
+      "tracks, coupons",
+      "3 vertical bars",
+      "flat bars"
+     ],
+     [
+      "stroke",
+      "20 mm",
+      "120 mm",
+      "20 mm"
+     ],
+     [
+      "tallest build",
+      "15 mm",
+      "110 mm",
+      "15 mm"
+     ],
+     [
+      "hopper",
+      "40 g",
+      "370 g",
+      "168 g"
+     ],
+     [
+      "ID resistor",
+      "1 kΩ",
+      "10 kΩ",
+      "4.7 kΩ"
+     ],
+     [
+      "well set point at most",
+      "—",
+      "200 °C",
+      "—"
+     ],
+     [
+      "first build",
+      "about Jan 14 (tracks)",
+      "about Jan 30 - Feb 5",
+      "about Feb\n  2-10"
+     ]
+    ],
+    "tags": [
+     "",
+     "source",
+     "source",
+     "source",
+     "source",
+     "source",
+     "estimate"
+    ],
+    "full": true
    },
-   "facts": [
-    {
-     "k": "build_first_coupons_15mm.npz",
-     "v": "the program",
-     "tag": "source"
-    },
-    {
-     "k": "Coupons",
-     "v": "3 × 10 mm, 2 × 5 mm",
-     "tag": "source"
-    },
-    {
-     "k": "Height",
-     "v": "15 mm, 500 layers",
-     "tag": "source"
-    },
-    {
-     "k": "Layer",
-     "v": "30 µm",
-     "tag": "source"
-    },
-    {
-     "k": "Plate",
-     "v": "Ø39.8 mm, the Ø40 bed",
-     "tag": "source"
-    },
-    {
-     "k": "Alloy",
-     "v": "AlSi10Mg",
-     "tag": "source"
-    }
-   ],
+   "facts": [],
    "gap": "",
-   "min_s": 6
+   "prs": [
+    562
+   ],
+   "min_s": 10
   },
   {
    "id": "7.0003",
    "section": "Chapter 7",
    "heading": "Who does what",
-   "say": "A trained person does every step that touches powder, plates or parts. The supervisor, ftctl, runs the machine from the purge to safe-to-open, but a person must be there to arm it. FT-1 has no robot: its design leaves robot features for later.",
+   "say": "A trained person does every step that touches powder, plates, parts or modules. The supervisor, ftctl, runs the machine from the purge to safe-to-open, and checks the module before anything moves. A person arms it, and stays in the room. FT-1 has no robot.",
    "visual": {
     "type": "table",
     "title": "Who does each part of a build",
@@ -77,15 +105,15 @@
     ],
     "rows": [
      [
-      "Powder: drying, weighing, filling, sieving, storage",
+      "Powder: weighing, filling, sieving, storage",
       "a trained person"
      ],
      [
-      "Plate, cover slide, blade, lid, decay check",
+      "Disc, cover slide, blade, lid",
       "a trained person"
      ],
      [
-      "Recipe check, purge, heat, home",
+      "Module check, recipe check, purge, heat, home",
       "ftctl"
      ],
      [
@@ -93,16 +121,20 @@
       "a person at the machine"
      ],
      [
-      "500 layers, cool-down, vent, safe to open",
+      "Layers, cool-down, vent, safe to open",
       "ftctl"
      ],
      [
-      "Watching the build",
-      "a person: the rule isn't written"
+      "Staying with a running build",
+      "a trained operator (PR 505)"
      ],
      [
       "Opening, depowdering, removal, cleaning",
       "a trained person"
+     ],
+     [
+      "Swapping a build module",
+      "a trained person; ftctl reads its ID"
      ],
      [
       "Any step at all",
@@ -115,8 +147,9 @@
      "",
      "",
      "",
-     "gap",
+     "source",
      "",
+     "source",
      "source"
     ]
    },
@@ -131,22 +164,27 @@
     },
     {
      "k": "Robot",
-     "v": "none: 'robot features later'",
+     "v": "none",
      "tag": "source"
     },
     {
-     "k": "Source",
-     "v": "fast-track README"
+     "k": "Attendance",
+     "v": "PR 505's P-07i",
+     "tag": "source"
     }
    ],
    "gap": "",
+   "prs": [
+    505,
+    562
+   ],
    "min_s": 9
   },
   {
    "id": "7.0004",
    "section": "Chapter 7",
-   "heading": "The day at a glance",
-   "say": "Here is the whole day: an hour or more of hands-on work before the start. Then the machine's own run: 17 minutes to purge and heat, about 4.4 hours of layers, and 66 minutes to cool and vent. Then another hour or so to get the parts and the powder out. About 8 hours in all.",
+   "heading": "The first build's day at a glance",
+   "say": "Here is the first build's day. An hour or more of hands-on work before the start. Then the machine's own run, simulated with the machine as it will be bought: 19 minutes to purge and heat, about 4.5 hours of layers, and 75 minutes to cool and vent. Then over an hour to get the parts and the powder out. About 9 hours in all.",
    "visual": {
     "type": "image",
     "path": "desktop-lpbf/fast-track/video/every-step/ch7/assets/timeline.png",
@@ -154,69 +192,112 @@
    },
    "facts": [],
    "gap": "",
+   "prs": [
+    505,
+    562
+   ],
    "min_s": 10
   },
   {
    "id": "7.0005",
-   "section": "Chapter 7",
-   "heading": "What other chapters cover",
-   "say": "Chapter six set up what this build relies on: the dose method, the hot piston test and the first coupons. Chapter eight covers the checks around each build in depth, and what to do when something fails.",
+   "section": "First build · before the day",
+   "heading": "The powder: one 10 kilogram order",
+   "say": "FT-1's powder is one order of AlSi10Mg, 20 to 63 microns, in two sealed 5 kilogram containers. Commissioning and the first five builds take under a kilogram, so most of it waits for the bars. The order waits on EHS saying where 22 pounds may be stored.",
    "visual": {
     "type": "list",
-    "title": "Where else to look",
+    "title": "The powder order (open PR 517)",
     "rows": [
      {
-      "text": "Commissioning, the dose method, rung 4's first coupons",
-      "value": "chapter 6"
+      "text": "PowderRange AlSi10Mg, 20–63 µm",
+      "value": "10 kg",
+      "tag": "source"
      },
      {
-      "text": "Per-build checks in depth, faults and recovery",
-      "value": "chapter 8"
+      "text": "As",
+      "value": "two sealed 5 kg containers",
+      "tag": "source"
      },
      {
-      "text": "Testing the coupons: density and acceptance",
-      "value": "not designed",
+      "text": "Price, in stock",
+      "value": "$830",
+      "tag": "source"
+     },
+     {
+      "text": "Commissioning and five builds",
+      "value": "400-825 g",
+      "tag": "source"
+     },
+     {
+      "text": "A 15 mm build on the shallow Ø40",
+      "value": "45–50 g",
+      "tag": "model"
+     },
+     {
+      "text": "Where 22 lb may be stored",
+      "value": "EHS to say",
       "tag": "gap"
      }
     ]
    },
    "facts": [
     {
-     "k": "This chapter",
-     "v": "one routine build"
+     "k": "Kept",
+     "v": "sealed, in the atomizer's storage",
+     "tag": "source"
     },
     {
-     "k": "Bed",
-     "v": "Ø40; the T3 where noted",
+     "k": "Lot record",
+     "v": "PR 517's form",
+     "tag": "source"
+    },
+    {
+     "k": "Supplier's limits",
+     "v": "≤ 10 % over, ≤ 10 % under",
      "tag": "source"
     }
    ],
-   "gap": ""
+   "gap": "Open with EHS: where 22 lb of powder may be stored",
+   "prs": [
+    517
+   ]
   },
   {
    "id": "7.0006",
-   "section": "The day before",
-   "heading": "The night before: dry the powder",
-   "say": "For aluminum, water matters more than oxygen. So the lot to be used is dried in a vacuum oven ahead of time, the night before, and loaded dry. The drying in the repo is Edison's: under vacuum, about 200 °C, for two hours.",
+   "section": "First build · before the day",
+   "heading": "Drying: written, but no oven yet",
+   "say": "For aluminum, water matters more than oxygen, so the procedure dries each lot under vacuum, at about 200 °C, for 2 hours, in a cycle started the evening before. But no vacuum oven is bought, so until one is found, each build takes fresh powder from a sealed container, and the powder log says not dried.",
    "visual": {
     "type": "list",
-    "title": "Drying the lot",
+    "title": "Drying the lot (PRs 505, 511, 517)",
     "rows": [
-     {
-      "text": "Vacuum oven, ahead of time (the night before)"
-     },
      {
       "text": "Under vacuum, about 200 °C",
       "value": "2 h",
       "tag": "source"
      },
      {
-      "text": "Then sealed until it is loaded"
+      "text": "Started",
+      "value": "the evening before",
+      "tag": "source"
      },
      {
-      "text": "A vacuum oven in parts.csv",
-      "value": "none",
-      "tag": "gap"
+      "text": "Then cooled under vacuum, back-filled with argon",
+      "tag": "estimate"
+     },
+     {
+      "text": "Vacuum oven, PR 505's list",
+      "value": "$1,399, qty 0",
+      "tag": "source"
+     },
+     {
+      "text": "Vacuum oven, PR 517's pick",
+      "value": "MTI DZF-6020, later",
+      "tag": "source"
+     },
+     {
+      "text": "Until then",
+      "value": "fresh powder, sealed; 'not dried'",
+      "tag": "source"
      }
     ]
    },
@@ -227,112 +308,56 @@
      "tag": "source"
     },
     {
-     "k": "Why",
-     "v": "water, then hydrogen porosity"
-    },
-    {
-     "k": "Time",
-     "v": "overnight, unattended",
-     "tag": "estimate"
+     "k": "If pores show",
+     "v": "16 h at 200 °C",
+     "tag": "source"
     },
     {
      "k": "Who",
      "v": "a trained person"
     }
    ],
-   "gap": "Not in parts.csv: the vacuum oven"
+   "gap": "Not bought: a vacuum oven (PR 505 and PR 517 name different ones)",
+   "prs": [
+    505,
+    511,
+    517
+   ]
   },
   {
    "id": "7.0007",
-   "section": "The day before",
-   "heading": "The lot and its record",
-   "say": "FT-1's powder is held to a specification: 20 to 63 microns, few fines, little oxygen. Every lot gets flow and density measured, and its record logs its time in air. FT-1's first lots set the specification's provisional numbers.",
+   "section": "First build · before the day",
+   "heading": "Enough argon: FT-1 has one cylinder",
+   "say": "Check the argon before the day starts. FT-1 has one cylinder of its own, a third in the gas booth. In the simulation the first build takes 3.9 cubic meters, about 0.4 of a cylinder. The cylinder's gauges aren't read by the machine yet: read the regulator's inlet gauge before each build.",
    "visual": {
-    "type": "list",
-    "title": "What FT-1's powder is held to",
-    "rows": [
-     {
-      "text": "Size",
-      "value": "20–63 µm",
-      "tag": "source"
-     },
-     {
-      "text": "Over 63 µm, by sieve",
-      "value": "≤ 5 wt%",
-      "tag": "source"
-     },
-     {
-      "text": "Under 20 µm, by laser diffraction",
-      "value": "≤ 5 vol%",
-      "tag": "source"
-     },
-     {
-      "text": "Oxygen",
-      "value": "≤ 0.10 %",
-      "tag": "source"
-     },
-     {
-      "text": "Flow and density",
-      "value": "every lot",
-      "tag": "source"
-     },
-     {
-      "text": "Time in air",
-      "value": "logged",
-      "tag": "source"
-     }
-    ]
-   },
-   "facts": [
-    {
-     "k": "Spec",
-     "v": "PR 266's powder-spec.md",
-     "tag": "source"
-    },
-    {
-     "k": "A lot over the fines cap",
-     "v": "development builds only"
-    },
-    {
-     "k": "FT-1's builds",
-     "v": "development builds"
-    }
-   ],
-   "gap": "Not in this branch: powder-spec.md, which holds the lot record's form (§8)"
-  },
-  {
-   "id": "7.0008",
-   "section": "The day before",
-   "heading": "Enough argon for the build",
-   "say": "Check the argon before the day starts. In ftctl's simulation this build uses about 3.3 cubic meters. The plan wants the build's argon plus 30 percent on the manifold, and a full cylinder standing by. Each cylinder is strapped to the wall twice.",
-   "visual": {
-    "type": "clip",
-    "path": "desktop-lpbf/fast-track/video/v4/out/chapters/ch6-720p.mp4",
-    "t0": 352.93,
-    "t1": 365.53,
-    "crop": "v4",
-    "caption": "The two-cylinder header and its regulator (v4)"
+    "type": "image",
+    "path": "desktop-lpbf/fast-track/video/every-step/ch7/assets/gas-cylinders.png"
    },
    "facts": [
     {
      "k": "This build",
-     "v": "3.3 m³",
+     "v": "3.9 m³, 0.41 cylinder",
      "tag": "model"
     },
     {
-     "k": "15 mm builds a cylinder",
-     "v": "about 2–4, size 300",
+     "k": "A size-300 cylinder",
+     "v": "9.5 std m³",
      "tag": "model"
     },
     {
-     "k": "On the manifold",
-     "v": "build + 30 %",
+     "k": "Warn below",
+     "v": "500 psig",
      "tag": "estimate"
     },
     {
-     "k": "Straps",
-     "v": "2 a cylinder, at ⅓ and ⅔",
+     "k": "Transducers",
+     "v": "later (PR 517)",
      "tag": "source"
+    },
+    {
+     "k": "Third cylinder",
+     "v": "ask the hygienist",
+     "tag": "gap"
     },
     {
      "k": "Time",
@@ -340,13 +365,18 @@
      "tag": "estimate"
     }
    ],
-   "gap": "Not designed yet: the manifold's pressure transducers that the plan reads"
+   "gap": "Open with the industrial hygienist: FT-1's cylinder is a third in the booth, where the rule allows two",
+   "prs": [
+    517,
+    561,
+    562
+   ]
   },
   {
-   "id": "7.0009",
-   "section": "Start of the day",
+   "id": "7.0008",
+   "section": "First build · start of the day",
    "heading": "Start of the day: four checks",
-   "say": "Once a day, before anything else: the room oxygen monitor reads about 20.9 percent and passes its self-test. The cooling runs before the laser is switched on. Count the full argon cylinders. Read the filter's pressure drop and yesterday's log.",
+   "say": "Once a day, before anything else: the room oxygen monitor reads about 20.9 percent and passes its self-test. The chiller runs before the laser is switched on. Read the argon cylinder's gauge. Read the filter's pressure drop and yesterday's log.",
    "visual": {
     "type": "list",
     "title": "Start of the day (maintenance plan)",
@@ -395,6 +425,11 @@
      "tag": "source"
     },
     {
+     "k": "Cooling",
+     "v": "TEYU CW-6000DN chiller",
+     "tag": "source"
+    },
+    {
      "k": "Who",
      "v": "a trained person"
     }
@@ -403,29 +438,29 @@
    "min_s": 7
   },
   {
-   "id": "7.0010",
-   "section": "Start of the day",
-   "heading": "Power up: the PC, the Pi, the stages",
-   "say": "Switch on the control cabinet, the PC and the Pi. ftctl connects to the scan card, the laser and the Pi's inputs and outputs. The Pi reads the slow signals twenty times a second, and the key stays off for now.",
+   "id": "7.0009",
+   "section": "First build · start of the day",
+   "heading": "Power up: the Pi and the scan controller",
+   "say": "Switch on the control cabinet and the Pi. There is no Windows PC now: a scan controller board with a Raspberry Pi Pico 2 drives the scan head and gates the laser, in a die-cast box on the bench where the PC stood. The key stays off for now.",
    "visual": {
     "type": "image",
-    "path": "desktop-lpbf/fast-track/control/diagrams/signal-flow.png",
-    "caption": "Signal flow (control README §1.4)"
+    "path": "desktop-lpbf/fast-track/control/scan-controller/enclosure/img/placement-P3-close.png",
+    "caption": "The scan controller's box on the bench (CAD, issue 551)"
    },
    "facts": [
     {
-     "k": "Connected",
-     "v": "scan card, laser, I/O node",
-     "tag": "model"
-    },
-    {
-     "k": "Slow signals",
-     "v": "20 Hz from the Pi",
+     "k": "Scan path",
+     "v": "Pico 2 board, XY2-100",
      "tag": "source"
     },
     {
-     "k": "Poll",
-     "v": "every 0.05 s",
+     "k": "Insurance",
+     "v": "the RTC4, returnable",
+     "tag": "source"
+    },
+    {
+     "k": "Decides",
+     "v": "the Jan 12 bench gate",
      "tag": "source"
     },
     {
@@ -441,13 +476,13 @@
    "gap": ""
   },
   {
-   "id": "7.0011",
-   "section": "Start of the day",
+   "id": "7.0010",
+   "section": "First build · start of the day",
    "heading": "PPE for powder",
-   "say": "Before the powder comes out: a flame-resistant lab coat, nitrile gloves, and a half-face respirator with P100 filters, after a fit test. The parts list says goggles go with the respirator, but has no goggles. Nitrile insulates the hand, so the can and the scoop are bonded with cables instead.",
+   "say": "Before the powder comes out: a flame-resistant lab coat, nitrile gloves, and a fit-tested respirator with P100 filters. Under the budget cap the respirators are the lab's own. Nitrile insulates the hand, so the can and the scoop are bonded with cables instead.",
    "visual": {
     "type": "list",
-    "title": "Powder PPE (parts.csv)",
+    "title": "Powder PPE (parts.csv, PR 505)",
     "rows": [
      {
       "text": "Flame-resistant lab coat, Nomex IIIA",
@@ -460,24 +495,24 @@
       "tag": "source"
      },
      {
-      "text": "Half-face respirator",
-      "value": "$43",
+      "text": "Respirator and P100 filters",
+      "value": "already in the lab",
       "tag": "source"
      },
      {
-      "text": "P100 filters, 2 a pack",
-      "value": "$15",
+      "text": "Bonding: retracting cable, two clamps",
+      "value": "$222",
       "tag": "source"
      },
      {
-      "text": "Goggles, worn with the respirator",
-      "value": "no line",
-      "tag": "gap"
-     },
-     {
-      "text": "Heat-resistant gloves, to 500 °F",
+      "text": "Heat-resistant gloves, for unloading",
       "value": "2 pairs",
       "tag": "source"
+     },
+     {
+      "text": "Respirator required or voluntary",
+      "value": "EHS to say",
+      "tag": "gap"
      }
     ]
    },
@@ -491,192 +526,184 @@
      "k": "Time",
      "v": "3–5 min",
      "tag": "estimate"
-    },
-    {
-     "k": "Respirator required?",
-     "v": "open with EHS",
-     "tag": "gap"
     }
    ],
-   "gap": "Open with EHS: respirator required or voluntary, the FR coat, grounding the person; goggles have no line"
+   "gap": "Open with EHS: respirator required or voluntary, and the operators' fit tests",
+   "prs": [
+    505
+   ]
+  },
+  {
+   "id": "7.0011",
+   "section": "First build · powder into the hopper",
+   "heading": "Does one fill last 500 layers?",
+   "say": "The sources disagree on the first question of the day. The registry in ftctl says this build doses about 45 grams from a 40 gram hopper, so it runs dry after layer 441. The hopper study says the hopper as drawn gives only 27.5 grams usable, and raising its rim to 60 millimeters gives 56: one fill, no stop.",
+   "visual": {
+    "type": "image",
+    "path": "desktop-lpbf/fast-track/video/every-step/ch7/assets/hopper-d40.png"
+   },
+   "facts": [
+    {
+     "k": "ftctl (PR 562)",
+     "v": "dry after layer 441",
+     "tag": "model"
+    },
+    {
+     "k": "MK-08 as drawn",
+     "v": "27.5 g usable",
+     "tag": "model"
+    },
+    {
+     "k": "Rim at 60 mm",
+     "v": "56.1 g usable",
+     "tag": "model"
+    },
+    {
+     "k": "Fill needed",
+     "v": "53 g (PR 511)",
+     "tag": "model"
+    },
+    {
+     "k": "Mid-build refill",
+     "v": "not allowed (PR 505)",
+     "tag": "source"
+    }
+   ],
+   "gap": "Not settled: MK-08's taller rim (PR 511) or a refill pause (PR 562); PR 505 allows no refill",
+   "prs": [
+    505,
+    511,
+    539,
+    561,
+    562
+   ]
   },
   {
    "id": "7.0012",
-   "section": "Powder into the hopper",
-   "heading": "How much powder this build takes",
-   "say": "One 30 micron layer on the 40 mm plate is 50 milligrams. Each stroke doses two layers' worth, so 500 layers take about 50 grams; the design's sizing says 45. At 1.4 grams per cubic centimeter, that is over 30 cubic centimeters.",
+   "section": "First build · powder into the hopper",
+   "heading": "Why the numbers differ",
+   "say": "They differ in two places. The dose factor: ftctl and the module plan use 1.8 times a layer, the hopper study 2.0, and the real-size spreading puts it near 2.1, since only about 54 percent of a dose lands on the plate. And the hopper: its outside volume is 30 cubic centimeters, but what it holds to 5 millimeters under the rim, less the heel, is much less.",
+   "visual": {
+    "type": "table",
+    "title": "The 15 mm build on the shallow Ø40, by source",
+    "cols": [
+     "Source",
+     "Dose factor",
+     "Dosed",
+     "Hopper gives"
+    ],
+    "rows": [
+     [
+      "PR 562's modules.py and ftctl",
+      "1.8",
+      "45 g",
+      "40 g"
+     ],
+     [
+      "PR 511's powder budget",
+      "2.0",
+      "50 g",
+      "27.5 g; 56.1 g at rim 60"
+     ],
+     [
+      "PR 561's audit",
+      "about 2.1",
+      "56 g (31-87)",
+      "27.5 g usable"
+     ],
+     [
+      "PR 539, real particle size",
+      "54 % lands",
+      "",
+      "27.5 g usable is about 275 strokes, 8 mm"
+     ]
+    ],
+    "tags": [
+     "model",
+     "model",
+     "model",
+     "model"
+    ],
+    "full": true
+   },
+   "facts": [],
+   "gap": "",
+   "prs": [
+    511,
+    539,
+    561,
+    562
+   ],
+   "min_s": 9
+  },
+  {
+   "id": "7.0013",
+   "section": "First build · powder into the hopper",
+   "heading": "Weigh it out in the glove bag",
+   "say": "There is no glovebox now: a two-hand glove bag, purged with argon three times. Bond the container, open it in the bag, and weigh the build's powder into a closed transfer can. The two follow-up pull requests name different balances; either reads a milligram.",
    "visual": {
     "type": "list",
-    "title": "Powder for 500 layers on the Ø40",
+    "title": "Weighing out (PR 505's P-07a)",
     "rows": [
      {
-      "text": "One 30 µm layer, AlSi10Mg",
-      "value": "0.050 g",
-      "tag": "model"
-     },
-     {
-      "text": "Dose a stroke: two layers' worth",
-      "value": "0.100 g",
+      "text": "Glove bag, two hands, argon-flushed",
+      "value": "$130",
       "tag": "source"
      },
      {
-      "text": "500 strokes",
-      "value": "≈ 50 g",
-      "tag": "model"
+      "text": "Purged before it opens",
+      "value": "three times",
+      "tag": "estimate"
      },
      {
-      "text": "fast_track.py, 1.8× dose",
-      "value": "≈ 45 g",
-      "tag": "model"
-     },
-     {
-      "text": "Bulk density",
-      "value": "1.40 g/cm³",
+      "text": "Balance, PR 505",
+      "value": "A&D Newton EJ-123, $410",
       "tag": "source"
      },
      {
-      "text": "Volume",
-      "value": "≈ 32–36 cm³",
-      "tag": "model"
+      "text": "Balance, PR 517",
+      "value": "Ohaus STX223, 220 g × 0.001 g",
+      "tag": "source"
+     },
+     {
+      "text": "Nothing reads O₂ in the bag",
+      "value": "not designed",
+      "tag": "gap"
      }
     ]
    },
    "facts": [
     {
-     "k": "Weigh out",
-     "v": "45–50 g",
+     "k": "Fill to take",
+     "v": "53 g for 15 mm",
      "tag": "model"
     },
     {
      "k": "Tool",
-     "v": "bronze scoop, a balance"
-    },
-    {
-     "k": "Where",
-     "v": "the glovebox",
+     "v": "bronze scoop, bonded can",
      "tag": "source"
-    }
-   ],
-   "gap": ""
-  },
-  {
-   "id": "7.0013",
-   "section": "Powder into the hopper",
-   "heading": "Will one hopper last 500 layers?",
-   "say": "The 40 mm hopper holds about 30 cubic centimeters, about 42 grams: a little less than this build needs. And about 25 grams of excess goes to the overflow, more than its 12 cubic centimeter slot holds. Neither a refill nor emptying the overflow mid-build is written.",
-   "visual": {
-    "type": "list",
-    "title": "The hopper and the overflow, for a 15 mm build",
-    "rows": [
-     {
-      "text": "Hopper, Ø40",
-      "value": "~30 cm³ ≈ 42 g",
-      "tag": "source"
-     },
-     {
-      "text": "The build needs",
-      "value": "45–50 g",
-      "tag": "model"
-     },
-     {
-      "text": "Excess to the overflow, 500 strokes",
-      "value": "≈ 25 g ≈ 18 cm³",
-      "tag": "estimate"
-     },
-     {
-      "text": "Overflow slot, Ø40",
-      "value": "12 cm³",
-      "tag": "source"
-     },
-     {
-      "text": "T3: README says no refill; powder.md says one",
-      "value": "conflict",
-      "tag": "gap"
-     }
-    ]
-   },
-   "facts": [
-    {
-     "k": "Refill mid-build",
-     "v": "not written",
-     "tag": "gap"
     },
     {
-     "k": "Empty the overflow",
-     "v": "not written",
-     "tag": "gap"
-    },
-    {
-     "k": "Placeholder",
-     "v": "«AL_STROKES» unfilled",
-     "tag": "gap"
+     "k": "Time",
+     "v": "15–25 min",
+     "tag": "estimate"
     }
    ],
-   "gap": "Not checked: whether the Ø40's hopper and overflow last a 15 mm build without a stop"
+   "gap": "Not designed: an O₂ reading in the glove bag, or an argon hose to it",
+   "prs": [
+    505,
+    517
+   ]
   },
   {
    "id": "7.0014",
-   "section": "Powder into the hopper",
-   "heading": "In the glovebox: weigh it out",
-   "say": "The lot's can opens only in the glovebox. Bond the can to the frame, scoop the build's powder into a closed transfer can with the bronze scoop, and weigh it. Close the lot's can before taking anything out.",
-   "visual": {
-    "type": "list",
-    "title": "Powder handling kit (parts.csv)",
-    "rows": [
-     {
-      "text": "Inert glovebox, if the lab has none free",
-      "value": "$0–2,730",
-      "tag": "source"
-     },
-     {
-      "text": "Bonding: retracting cable, two clamps; ground wires",
-      "value": "$222",
-      "tag": "source"
-     },
-     {
-      "text": "Bronze scoop and spatula, non-sparking",
-      "value": "$387",
-      "tag": "source"
-     },
-     {
-      "text": "Steel cans with lids, 1 gal (in S21)",
-      "value": "34",
-      "tag": "source"
-     },
-     {
-      "text": "A balance",
-      "value": "not in parts.csv",
-      "tag": "gap"
-     }
-    ]
-   },
-   "facts": [
-    {
-     "k": "Time",
-     "v": "10–20 min",
-     "tag": "estimate"
-    },
-    {
-     "k": "PPE",
-     "v": "coat, gloves, respirator"
-    },
-    {
-     "k": "Glovebox",
-     "v": "the lab's, if one is free",
-     "tag": "gap"
-    }
-   ],
-   "gap": "Open: whether the lab has a glovebox free; not in parts.csv: a balance"
-  },
-  {
-   "id": "7.0015",
-   "section": "Powder into the hopper",
-   "heading": "Open the lid: the beam tube comes off first",
-   "say": "The lid can't open with the beam tube in place. Slide the tube's two half-shells out sideways, which opens the beam-tube switch. Undo the two quarter-turn latches. The lid swings up only 25 degrees, so its front edge rises about 12 centimeters.",
+   "section": "First build · powder into the hopper",
+   "heading": "Hopper to its left park, lid open",
+   "say": "Send the hopper to its left park and take the key out. With the powder PPE on, slide the beam tube's two half-shells out, undo the two latches, and raise the lid: it swings up 25 degrees.",
    "visual": {
     "type": "image",
     "path": "desktop-lpbf/fast-track/img/cad-door-open-ft-1.png",
-    "caption": "Lid open, half-shells out (an older CAD render at 24°; it swings free to 25°)"
+    "caption": "Lid open, half-shells out (CAD at 24°; it swings free to 25°)"
    },
    "facts": [
     {
@@ -691,45 +718,48 @@
     },
     {
      "k": "Lid opens",
-     "v": "25°, camera on or unclipped",
+     "v": "25°",
      "tag": "model"
     },
     {
-     "k": "Front edge",
-     "v": "124.8 mm up",
-     "tag": "model"
+     "k": "Plate",
+     "v": "under 60 °C",
+     "tag": "estimate"
     },
     {
      "k": "Time",
      "v": "2–4 min",
      "tag": "estimate"
-    },
-    {
-     "k": "CAD README",
-     "v": "'tight for plate changes'",
-     "tag": "source"
     }
    ],
-   "gap": ""
+   "gap": "",
+   "prs": [
+    505
+   ]
   },
   {
-   "id": "7.0016",
-   "section": "Powder into the hopper",
-   "heading": "Fill the hopper",
-   "say": "The hopper rides on the recoater carriage inside the box. How it gets filled isn't written: through the 25 degree lid, or taken off its carriage to the glovebox. Either way, it holds about 30 cubic centimeters, and feeds through a one and a half millimeter slit.",
+   "id": "7.0015",
+   "section": "First build · powder into the hopper",
+   "heading": "Fill the hopper, in the box",
+   "say": "The hopper is filled where it sits, in the box: it carries the blade, so it stays on its carriage. Start the time-in-air clock as the can opens. Pour through the funnel from no more than about 2 centimeters above it, and stop 5 millimeters under the rim.",
    "visual": {
     "type": "clip",
     "path": "desktop-lpbf/fast-track/video/v4/out/chapters/ch6-720p.mp4",
     "t0": 195.8,
     "t1": 207.31,
     "crop": "v4",
-    "caption": "The Ø40 hopper going onto its carriage (v4)"
+    "caption": "The shallow Ø40's hopper on its carriage (v4)"
    },
    "facts": [
     {
-     "k": "Hopper",
-     "v": "~30 cm³",
-     "tag": "source"
+     "k": "Pour from",
+     "v": "≤ 2 cm above",
+     "tag": "estimate"
+    },
+    {
+     "k": "Stop",
+     "v": "5 mm under the rim",
+     "tag": "estimate"
     },
     {
      "k": "Slit",
@@ -737,28 +767,26 @@
      "tag": "source"
     },
     {
-     "k": "Fixing",
-     "v": "2 × M3 to the carriage",
+     "k": "Clock",
+     "v": "time in air, logged",
      "tag": "source"
     },
     {
-     "k": "Time",
-     "v": "5–10 min",
-     "tag": "estimate"
-    },
-    {
-     "k": "Method",
-     "v": "not written",
-     "tag": "gap"
+     "k": "Then",
+     "v": "lid shut, purge at once",
+     "tag": "source"
     }
    ],
-   "gap": "Not written: how the hopper is filled, in the box or off its carriage in the glovebox"
+   "gap": "",
+   "prs": [
+    505
+   ]
   },
   {
-   "id": "7.0017",
-   "section": "Powder into the hopper",
-   "heading": "Time in air, and spills",
-   "say": "From the moment the transfer can opens, the powder is in air: note the time. A spill is swept with the bronze dustpan and horsehair brushes into a steel pail, never blown with compressed air, and never washed: water on aluminum fines gives off hydrogen.",
+   "id": "7.0016",
+   "section": "First build · powder into the hopper",
+   "heading": "If powder spills",
+   "say": "A spill of up to about 60 grams is swept gently with the bronze dustpan and horsehair brushes into a steel can, and wiped with oil-damp wipes, never water: water on aluminum gives off 1.25 liters of hydrogen a gram. If anything burns: E-stop, keep the lid shut, leave, pull the alarm and call 911.",
    "visual": {
     "type": "image",
     "path": "desktop-lpbf/fast-track/img/cad-safety-inside.png",
@@ -766,83 +794,95 @@
    },
    "facts": [
     {
+     "k": "Small spill",
+     "v": "≤ 60 g",
+     "tag": "estimate"
+    },
+    {
      "k": "Spill kit",
      "v": "$796",
      "tag": "source"
     },
     {
-     "k": "Class D agent",
-     "v": "50 lb pail",
+     "k": "Class D",
+     "v": "the room's Amerex B570",
      "tag": "source"
     },
     {
-     "k": "Class D extinguisher",
-     "v": "$920",
-     "tag": "source"
-    },
-    {
-     "k": "Time in air",
-     "v": "logged",
-     "tag": "source"
-    },
-    {
-     "k": "Response",
-     "v": "not written for FT-1",
+     "k": "Wipes",
+     "v": "oil-damp; water open with EHS",
      "tag": "gap"
+    },
+    {
+     "k": "Procedure",
+     "v": "PR 505's P-07b",
+     "tag": "source"
     }
    ],
-   "gap": "Not written: FT-1's spill response (PR 266's fire steps: E-stop, leave, call 911)"
+   "gap": "",
+   "prs": [
+    505
+   ]
   },
   {
-   "id": "7.0018",
-   "section": "Powder into the hopper",
-   "heading": "The lot goes back sealed",
-   "say": "Close the lot's can in the glovebox and put it back in the steel cabinet. The cabinet in the kit is rated for flammable liquids, so EHS picks the final one. Anyone storing 5 pounds of powder or more notifies the local emergency response agency and keeps a written plan.",
+   "id": "7.0017",
+   "section": "First build · powder into the hopper",
+   "heading": "The overflow: room for this build",
+   "say": "Check the overflow is empty: the slot and the cup hold 19.5 cubic centimeters, 17.9 usable. This build sends about 18 grams there, 72 percent of it. A new lot's calibration adds 3.4 grams, so empty the cup before every build.",
    "visual": {
     "type": "list",
-    "title": "Storage",
+    "title": "The overflow (PR 511's powder budget)",
     "rows": [
      {
-      "text": "Double-wall steel cabinet and 34 steel cans",
-      "value": "$821",
-      "tag": "source"
+      "text": "Slot + cup MK-16",
+      "value": "12.3 + 7.1 cm³",
+      "tag": "model"
      },
      {
-      "text": "Cabinet choice",
-      "value": "EHS decides",
-      "tag": "gap"
+      "text": "Usable, 5 mm under the top",
+      "value": "17.9 cm³ ≈ 25 g",
+      "tag": "model"
      },
      {
-      "text": "Notify and plan at",
-      "value": "≥ 5 lb",
-      "tag": "source"
+      "text": "15 mm build, to the overflow",
+      "value": "18 g, 72 %",
+      "tag": "model"
      },
      {
-      "text": "Powder kept",
-      "value": "small inventory",
-      "tag": "source"
+      "text": "A bare plate: all of it",
+      "value": "25 g",
+      "tag": "model"
+     },
+     {
+      "text": "A new lot's calibration",
+      "value": "3.4 g, 38 strokes",
+      "tag": "model"
      }
     ]
    },
    "facts": [
     {
      "k": "Rule",
-     "v": "NFPA 660 22.10.1.1",
+     "v": "empty the cup before each build",
      "tag": "source"
     },
     {
-     "k": "Time",
-     "v": "2 min",
-     "tag": "estimate"
+     "k": "Emptying mid-build",
+     "v": "not allowed",
+     "tag": "source"
     }
    ],
-   "gap": ""
+   "gap": "",
+   "prs": [
+    505,
+    511
+   ]
   },
   {
-   "id": "7.0019",
-   "section": "The dose for this lot",
+   "id": "7.0018",
+   "section": "First build · the dose for this lot",
    "heading": "A new lot: calibrate the dose",
-   "say": "A lot's first build on a bed starts with a calibration on the machine. The plate sits level with the well top, so everything a stroke lets out lands in the overflow cup. Six pulse lengths, three strokes each, and the cup is weighed after every stroke.",
+   "say": "A lot's first build on a bed starts with a calibration. It runs in air, cold, with the lid open, weighing the whole cup: weigh it empty, hands out, one stroke, weigh again. Six pulse lengths, three strokes each, on a balance that reads a milligram.",
    "visual": {
     "type": "image",
     "path": "desktop-lpbf/fast-track/video/every-step/ch6/assets/dose.png",
@@ -870,8 +910,8 @@
      "tag": "source"
     },
     {
-     "k": "When",
-     "v": "each lot's first build, per bed",
+     "k": "Balance",
+     "v": "0.001 g",
      "tag": "source"
     },
     {
@@ -880,68 +920,81 @@
      "tag": "estimate"
     }
    ],
+   "gap": "Not in ftctl: running the calibration from IDLE (PR 505 asks for it)",
+   "prs": [
+    505
+   ]
+  },
+  {
+   "id": "7.0019",
+   "section": "First build · the dose for this lot",
+   "heading": "The dose and the spread, in the DEM",
+   "say": "The design's dose comes from simulations of the powder. Here, FT-1's hopper pile, below, against a dose chamber, above, spread by the 3 millimeter silicone cord over a first layer. A single layer describes the start, not the build.",
+   "visual": {
+    "type": "clip",
+    "path": "desktop-lpbf/fast-track/feed-piston/out/dem/dose_spread_pair.mp4",
+    "t0": 0.0,
+    "t1": 5.9,
+    "caption": "DEM: a dose chamber (top) and FT-1's hopper pile (bottom), one layer"
+   },
+   "facts": [
+    {
+     "k": "Hopper, dose factor 2",
+     "v": "31 % coverage",
+     "tag": "model"
+    },
+    {
+     "k": "Chamber, vibrated",
+     "v": "44 %",
+     "tag": "model"
+    },
+    {
+     "k": "Cord",
+     "v": "3 mm silicone",
+     "tag": "source"
+    },
+    {
+     "k": "Gap",
+     "v": "40 µm",
+     "tag": "model"
+    },
+    {
+     "k": "Source",
+     "v": "feed-piston/out/dem",
+     "tag": "model"
+    }
+   ],
    "gap": ""
   },
   {
    "id": "7.0020",
-   "section": "The dose for this lot",
-   "heading": "Weighing each dose",
-   "say": "The routine reads the cup's gain after each stroke, from a balance under the cup or the cup emptied onto one. The powder study asks for a scale reading 0.01 grams. The parts list has none, and how the cup is emptied, in air or under argon, isn't written.",
+   "section": "First build · the dose for this lot",
+   "heading": "At real particle size: about half lands",
+   "say": "An open study ran the spread with one sphere for every powder particle. About 54 percent of each dose lands on the plate; the rest goes to the overflow. The first layers cover a third of the plate, so plan about 6 recoats before the first scan.",
    "visual": {
-    "type": "list",
-    "title": "The weighing",
-    "rows": [
-     {
-      "text": "What is weighed",
-      "value": "the cup's gain a stroke",
-      "tag": "source"
-     },
-     {
-      "text": "Resolution asked for",
-      "value": "0.01 g",
-      "tag": "source"
-     },
-     {
-      "text": "On a 0.1 g dose, that is",
-      "value": "10 %",
-      "tag": "model"
-     },
-     {
-      "text": "Balance in parts.csv",
-      "value": "none",
-      "tag": "gap"
-     },
-     {
-      "text": "Cup emptied in air or under argon",
-      "value": "not written",
-      "tag": "gap"
-     }
-    ]
+    "type": "image",
+    "path": "desktop-lpbf/fast-track/video/every-step/ch7/assets/pr539-fullplate.png",
+    "full": true
    },
-   "facts": [
-    {
-     "k": "Routine, commission.py",
-     "v": "dose_calibration"
-    },
-    {
-     "k": "Sets",
-     "v": "nothing by itself"
-    }
+   "facts": [],
+   "gap": "",
+   "prs": [
+    539
    ],
-   "gap": "Not in parts.csv: the balance; not written: how the cup is emptied, in air or under argon"
+   "min_s": 8
   },
   {
    "id": "7.0021",
-   "section": "The dose for this lot",
+   "section": "First build · the dose for this lot",
    "heading": "Pick the pulse; check the lot doesn't run free",
-   "say": "The pulse for 0.1 grams is read between the two that bracket it; by the DEM, the base lot needs about 0.11 seconds. If strokes with no pulse let out more than 25 milligrams, the lot runs free through the slit, and the backup shutter goes on. The person types the pulse into ftctl.",
+   "say": "The pulse for 0.1 grams is read between the two that bracket it; the model says about 0.11 seconds. If strokes with no pulse let out more than 25 milligrams, the lot runs free, and the shutter goes on. The audit's recompute expects arching in the slit, not free flow, so the shutter is cheap insurance.",
    "visual": {
     "type": "list",
     "title": "Reading the result",
     "rows": [
      {
       "text": "Pulse for the target, interpolated",
-      "value": "DEM: ~0.11 s",
+      "value": "model: ~0.11 s",
       "tag": "model"
      },
      {
@@ -951,8 +1004,13 @@
      },
      {
       "text": "Then",
-      "value": "fit the shutter (qty 0)",
+      "value": "fit the shutter",
       "tag": "source"
+     },
+     {
+      "text": "PR 561's R17: AlSi10Mg in the 1.5 mm slit",
+      "value": "arches",
+      "tag": "model"
      },
      {
       "text": "Where the pulse goes",
@@ -964,7 +1022,7 @@
    "facts": [
     {
      "k": "Ø40 default",
-     "v": "0.11 s (DEM, not measured)",
+     "v": "0.11 s (DEM)",
      "tag": "model"
     },
     {
@@ -973,23 +1031,21 @@
      "tag": "model"
     },
     {
-     "k": "316L",
-     "v": "runs free: shutter",
-     "tag": "model"
-    },
-    {
      "k": "Shutter",
-     "v": "parts.csv M3s, qty 0",
-     "tag": "source"
+     "v": "cheap insurance",
+     "tag": "model"
     }
    ],
-   "gap": ""
+   "gap": "",
+   "prs": [
+    561
+   ]
   },
   {
    "id": "7.0022",
-   "section": "The dose for this lot",
+   "section": "First build · the dose for this lot",
    "heading": "Confirm: 20 dose-and-spread cycles",
-   "say": "Then 20 full cycles with the new pulse: dose, spread, lower the plate one layer, and weigh what reaches the cup. The spread of those weights must be under 15 percent. The powder from all of this is sieved like any recovered powder.",
+   "say": "Then 20 full cycles with the new pulse: dose, spread, lower the plate one layer, and weigh what reaches the cup. The spread of those weights must be under 15 percent. The powder from all of this goes into the recovered can.",
    "visual": {
     "type": "clip",
     "path": "desktop-lpbf/fast-track/video/v4/out/chapters/ch6-720p.mp4",
@@ -1022,9 +1078,9 @@
   },
   {
    "id": "7.0023",
-   "section": "The plate",
+   "section": "First build · the plate",
    "heading": "A fresh substrate disc",
-   "say": "The part is built on a substrate disc: 6061, 39.8 mm across and 6 mm thick. Three countersunk M2 screws hold it to the heater plate, outside the 30 mm build area. The disc comes out with the coupons, so the design says make several.",
+   "say": "The part is built on a substrate disc: 6061, 39.8 mm across and 6 mm thick. Three countersunk M2 screws hold it to the heater plate, outside the 30 mm build area. The disc comes out with the coupons, so there are several, each logged.",
    "visual": {
     "type": "clip",
     "path": "desktop-lpbf/fast-track/video/v4/out/chapters/ch5-720p.mp4",
@@ -1050,16 +1106,19 @@
      "tag": "source"
     },
     {
-     "k": "Stock",
-     "v": "several discs",
+     "k": "Log",
+     "v": "disc-log.csv (PR 505)",
      "tag": "source"
     }
    ],
-   "gap": ""
+   "gap": "",
+   "prs": [
+    505
+   ]
   },
   {
    "id": "7.0024",
-   "section": "The plate",
+   "section": "First build · the plate",
    "heading": "Bead-blasted, never shiny",
    "say": "The disc's top is glass-bead blasted until it is evenly matte. A polished or freshly machined face sends far more laser light back toward the fiber. Check it before it goes in: no mirror image of a lamp.",
    "visual": {
@@ -1097,43 +1156,57 @@
   },
   {
    "id": "7.0025",
-   "section": "The plate",
-   "heading": "Screw the disc down",
-   "say": "Raise the piston so the heater plate's face is reachable through the lid. Set the disc on it, and drive the three screws down evenly. Neither a torque nor this order is written; nor is a check that the disc sits flat.",
+   "section": "First build · the plate",
+   "heading": "Screw the disc down: 0.15 N·m",
+   "say": "Raise the piston, hands out. Seat the disc, run the three screws down until the heads just touch, in the order one, two, three. Tighten to 0.10, then to the final 0.15 newton meters, twice round. Then check it sits level: every feeler gap within 0.02 millimeters of their mean.",
    "visual": {
     "type": "image",
     "path": "desktop-lpbf/fast-track/img/cad-ft-1-bed-d40.png",
-    "caption": "The Ø40 bed in FT-1 (CAD)"
+    "caption": "The shallow Ø40 bed in FT-1 (CAD)"
    },
    "facts": [
     {
-     "k": "Screws",
-     "v": "3 × M2 countersunk",
+     "k": "Order",
+     "v": "1-2-3, then once more",
      "tag": "source"
     },
     {
-     "k": "Tool",
-     "v": "1.3 mm hex key",
+     "k": "Snug",
+     "v": "0.10 N·m",
+     "tag": "source"
+    },
+    {
+     "k": "Final",
+     "v": "0.15 N·m, cold",
+     "tag": "model"
+    },
+    {
+     "k": "Level",
+     "v": "±0.02 mm",
      "tag": "estimate"
     },
     {
-     "k": "Torque",
-     "v": "not set",
-     "tag": "gap"
+     "k": "Tool",
+     "v": "Wera 7430, 0.10–0.34 N·m",
+     "tag": "source"
     },
     {
      "k": "Time",
-     "v": "5–10 min",
+     "v": "10–15 min",
      "tag": "estimate"
     }
    ],
-   "gap": "Not written: the disc's screw torque, fitting order and flatness check"
+   "gap": "Torque from open PR 498's schedule; the 1.27 mm bit is 0.03 mm under the socket",
+   "prs": [
+    498,
+    505
+   ]
   },
   {
    "id": "7.0026",
-   "section": "The plate",
+   "section": "First build · the plate",
    "heading": "The rope wiper and the gap",
-   "say": "A fiberglass rope round the plate keeps powder out of the 0.1 mm gap. Vacuum the gap with the dust-rated vacuum, then run the piston through a full stroke while ftctl reads its current. A rising current means fines in the gap.",
+   "say": "A fiberglass rope round the plate keeps powder out of the 0.1 millimeter gap. Vacuum the gap, then run the piston through a full stroke. A follow-up gives ftctl a stroke check: on the screw piston, the scale's lag warns at 4.0 microns and stops the build at 10.0.",
    "visual": {
     "type": "clip",
     "path": "desktop-lpbf/fast-track/video/v4/out/chapters/ch5-720p.mp4",
@@ -1149,26 +1222,34 @@
      "tag": "source"
     },
     {
-     "k": "Stroke",
-     "v": "20 mm",
-     "tag": "source"
+     "k": "Warn",
+     "v": "4.0 µm lag, ~80 N",
+     "tag": "estimate"
+    },
+    {
+     "k": "Stop",
+     "v": "10.0 µm: STROKE_LOAD",
+     "tag": "estimate"
+    },
+    {
+     "k": "Vacuum",
+     "v": "the lab's Nilfisk, if listed",
+     "tag": "gap"
     },
     {
      "k": "Time",
      "v": "5 min",
      "tag": "estimate"
-    },
-    {
-     "k": "Current check",
-     "v": "not written",
-     "tag": "gap"
     }
    ],
-   "gap": "Not written yet: the stroke-current check in ftctl"
+   "gap": "Open: the Nilfisk's Class II Group E nameplate and its maker's OK for AlSi10Mg",
+   "prs": [
+    510
+   ]
   },
   {
    "id": "7.0027",
-   "section": "The plate",
+   "section": "First build · the plate",
    "heading": "A clean cover slide, a sound blade",
    "say": "Fit a clean cover slide under the window: clean the old one with isopropanol and lens tissue, hold it to a light, and scrap it if it's pitted or burned. Look along the blade's silicone cord, and cut a new one at any nick.",
    "visual": {
@@ -1203,9 +1284,9 @@
   },
   {
    "id": "7.0028",
-   "section": "The plate",
+   "section": "First build · the plate",
    "heading": "Empty cup, clean gasket, lid down",
-   "say": "Check the overflow cup is empty from the last build. Wipe any powder off the gasket: it would hold the lid open a hair and let air in. Lower the lid, close both latches, and slide the beam tube's half-shells back.",
+   "say": "Check the overflow cup is empty. Wipe any powder off the gasket: it would hold the lid open a hair and let air in. Lower the lid, close both latches, slide the beam tube's half-shells back, and start the purge at once, so the powder spends as little time in air as it can.",
    "visual": {
     "type": "image",
     "path": "desktop-lpbf/fast-track/img/cad-ft-1.png",
@@ -1214,7 +1295,8 @@
    "facts": [
     {
      "k": "Overflow cup",
-     "v": "empty"
+     "v": "empty",
+     "tag": "source"
     },
     {
      "k": "Gasket",
@@ -1235,25 +1317,29 @@
      "tag": "estimate"
     }
    ],
-   "gap": ""
+   "gap": "",
+   "prs": [
+    505,
+    511
+   ]
   },
   {
    "id": "7.0029",
-   "section": "Start: the recipe and the purge",
+   "section": "First build · the recipe and the purge",
    "heading": "Load the program; ftctl checks it",
-   "say": "Load the program into ftctl. Before anything moves, heats or flows, it checks every vector against the scan field and the bed, and against the back-reflection rules. It turns the hatch toward the lens axis: 134,354 vectors in this program. A recipe that fails stops here.",
+   "say": "Load the program. Before anything moves, heats or flows, ftctl reads the module's ID: the shallow 40, 1,000 ohms. It checks every vector against the field, the bed and the back-reflection rules, and turns 134,354 hatch vectors toward the lens axis. And it warns that the hopper runs dry after layer 441.",
    "visual": {
     "type": "list",
-    "title": "The recipe check (ftctl's simulated run)",
+    "title": "The recipe check (PR 562's ftctl, simulated)",
     "rows": [
+     {
+      "text": "Module ID read on MCC 128 channel 6",
+      "value": "1,000 Ω: shallow Ø40",
+      "tag": "model"
+     },
      {
       "text": "Every vector inside the field",
       "value": "Ø106 mm about (0, 0)",
-      "tag": "source"
-     },
-     {
-      "text": "Every vector on the bed",
-      "value": "Ø39.8 mm",
       "tag": "source"
      },
      {
@@ -1262,13 +1348,18 @@
       "tag": "source"
      },
      {
-      "text": "No beam slower than",
-      "value": "100 mm/s",
-      "tag": "estimate"
-     },
-     {
       "text": "Hatch turned toward the axis",
       "value": "134,354 vectors",
+      "tag": "model"
+     },
+     {
+      "text": "Recipe no taller than the module",
+      "value": "15 ≤ 15 mm",
+      "tag": "model"
+     },
+     {
+      "text": "Powder against the hopper",
+      "value": "dry after layer 441",
       "tag": "model"
      }
     ]
@@ -1285,23 +1376,26 @@
     },
     {
      "k": "Codes",
-     "v": "FIELD_LIMIT, BR_RULE"
+     "v": "MODULE_MISMATCH, FIELD_LIMIT, BR_RULE"
     }
    ],
-   "gap": ""
+   "gap": "",
+   "prs": [
+    562
+   ]
   },
   {
    "id": "7.0030",
-   "section": "Start: the recipe and the purge",
+   "section": "First build · the recipe and the purge",
    "heading": "Choose the dwell: block at set point or 20 K below",
-   "say": "One setting changes the build's length more than any other. With the well block at the set point, the plate sheds the laser's heat slowly, and this build takes over four hours of layers. With the block 20 K below, about one and a half. Which is routine isn't decided.",
+   "say": "One setting changes the build's length more than any other. With the well block at the set point, the plate sheds the laser's heat slowly: here about 4.5 hours of layers. With the block 20 K below, much less. The audit finds the same for the three-bar T3: 18.5 h at the set point. Which is routine isn't decided.",
    "visual": {
     "type": "list",
     "title": "The block's offset (Thermal.block_offset_K)",
     "rows": [
      {
       "text": "Block at the set point (the default)",
-      "value": "4.4 h of layers",
+      "value": "4.5 h of layers",
       "tag": "model"
      },
      {
@@ -1310,18 +1404,18 @@
       "tag": "model"
      },
      {
-      "text": "Block 20 K below",
-      "value": "≈ 1.6 h",
-      "tag": "model"
-     },
-     {
-      "text": "FE range, absorptivity 0.3–0.6",
+      "text": "FE, block 20 K below",
       "value": "1.2–2.3 h",
       "tag": "model"
      },
      {
-      "text": "Gap's clearance change, 20 K below",
-      "value": "~9 µm",
+      "text": "PR 561's R14, T3 3 bars, at set point",
+      "value": "18.5 h",
+      "tag": "model"
+     },
+     {
+      "text": "PR 561's R14, T3, block 20 K below",
+      "value": "4.6 h",
       "tag": "model"
      }
     ]
@@ -1338,13 +1432,16 @@
      "tag": "gap"
     }
    ],
-   "gap": "Not decided: whether routine builds run the well block 20 K below the plate"
+   "gap": "Not decided: whether routine builds run the well block 20 K below the plate",
+   "prs": [
+    561
+   ]
   },
   {
    "id": "7.0031",
-   "section": "Start: the recipe and the purge",
+   "section": "First build · the recipe and the purge",
    "heading": "A pressure-decay check",
-   "say": "Bring the box up to plus 10 millibar, close the vent, and watch the pressure for 60 seconds. A fast decay means a leak, most likely at the lid's gasket. The box-pressure gauge this needs isn't in the design yet.",
+   "say": "Bring the box up to plus 10 millibar, close the vent, and watch the pressure for 60 seconds. A fast decay means a leak, most likely at the lid's gasket. The box-pressure transmitter this needs isn't in the design.",
    "visual": {
     "type": "list",
     "title": "Leak check before the purge (maintenance plan)",
@@ -1385,13 +1482,13 @@
   },
   {
    "id": "7.0032",
-   "section": "Start: the recipe and the purge",
-   "heading": "The purge",
-   "say": "Argon flows in low on one wall at 20 liters a minute, with the nozzle off and the door's vent open. In the simulation, the trace oxygen cell's valve opens once the box is under 1.5 percent, at 2 minutes. The heaters start under 1 percent. The purge ends under 1000 ppm, after the cell has sampled for 90 seconds: 3.6 minutes.",
+   "section": "First build · the recipe and the purge",
+   "heading": "The purge, without the percent sensor",
+   "say": "Argon flows in low on one wall at 20 liters a minute, with the nozzle off and the vent open. The exhaust's percent sensor waits until after the first coupons, so ftctl opens the trace cell on time, 103 seconds in, and it must then read high. The heaters start at 3.2 minutes, and the purge ends under 1000 ppm at 3.6 minutes.",
    "visual": {
     "type": "image",
     "path": "desktop-lpbf/fast-track/control/img/sim-build-2mm.png",
-    "caption": "ftctl's simulated build: O₂, heat, layers (2 mm)"
+    "caption": "ftctl's simulated build: O₂, heat, layers (2 mm, base)"
    },
    "facts": [
     {
@@ -1401,12 +1498,17 @@
     },
     {
      "k": "Trace cell opens",
-     "v": "< 1.5 %, 1.6 min",
+     "v": "103 s, on time",
      "tag": "model"
     },
     {
+     "k": "It must read",
+     "v": "≥ 2,000 ppm, or O2_HIGH",
+     "tag": "source"
+    },
+    {
      "k": "Heaters on",
-     "v": "< 1 %, 1.9 min",
+     "v": "3.2 min",
      "tag": "model"
     },
     {
@@ -1415,35 +1517,43 @@
      "tag": "model"
     },
     {
-     "k": "Timeout",
-     "v": "60 min",
+     "k": "Percent sensor",
+     "v": "later",
      "tag": "source"
     }
    ],
-   "gap": ""
+   "gap": "",
+   "prs": [
+    562
+   ]
   },
   {
    "id": "7.0033",
-   "section": "Start: the recipe and the purge",
-   "heading": "How long a real purge takes",
-   "say": "With the argon coming in low and leaving at the top of the door, the CFD gets the box under 1000 ppm in about three minutes, and ftctl's simulation follows it. Through the nozzle alone it would take over half an hour. The first real purge measures it. If it stalls above 500 ppm, swap the gasket first.",
+   "section": "First build · the recipe and the purge",
+   "heading": "Two sources on purging without it",
+   "say": "The two open pull requests disagree here. The procedures' operating SOP says ftctl can't purge without the percent sensor. The build-module branch changed ftctl so that it can, on time, and tested it. The video shows the newer one, and the SOP needs the change.",
    "visual": {
     "type": "list",
-    "title": "Purge to 1000 ppm",
+    "title": "Purging without the exhaust's percent O₂ sensor",
     "rows": [
      {
-      "text": "CFD on CAD v2, low diffuser, vent in the door",
+      "text": "PR 505's operating SOP (P-06a)",
+      "value": "'ftctl can't purge'",
+      "tag": "source"
+     },
+     {
+      "text": "PR 562's ftctl, --no-pct",
+      "value": "trace cell on time",
+      "tag": "source"
+     },
+     {
+      "text": "Its tests",
+      "value": "tests/test_no_pct.py, 6",
+      "tag": "source"
+     },
+     {
+      "text": "CFD, low diffuser, to 1000 ppm",
       "value": "3.1 min",
-      "tag": "model"
-     },
-     {
-      "text": "CFD, slot nozzle alone (no diffuser)",
-      "value": "33–50 min",
-      "tag": "model"
-     },
-     {
-      "text": "ftctl's simulation, with the cell's 90 s",
-      "value": "3.6 min",
       "tag": "model"
      },
      {
@@ -1453,28 +1563,33 @@
      },
      {
       "text": "Stalls above",
-      "value": "~500 ppm: gasket, then FT-1V",
+      "value": "~500 ppm: gasket first",
       "tag": "estimate"
      }
     ]
    },
    "facts": [
     {
-     "k": "Logged",
-     "v": "every build"
+     "k": "Newer",
+     "v": "PR 562",
+     "tag": "source"
     },
     {
      "k": "Measured by",
      "v": "the first real purge"
     }
    ],
-   "gap": ""
+   "gap": "",
+   "prs": [
+    505,
+    562
+   ]
   },
   {
    "id": "7.0034",
-   "section": "Heat, home and arm",
+   "section": "First build · heat, home and arm",
    "heading": "Heat to 200 °C",
-   "say": "The plate and the well block heat together to 200 °C. They are ready when both hold within 3 degrees for a minute. In the simulation that takes 13.6 minutes after the purge, so the machine is ready 17 minutes after the start.",
+   "say": "The plate and the well block heat together to 200 °C. They are ready when both hold within 3 degrees for a minute. In the simulation that takes 15.0 minutes, so the machine is ready 19 minutes after the start.",
    "visual": {
     "type": "clip",
     "path": "desktop-lpbf/fast-track/video/v4/out/chapters/ch5-720p.mp4",
@@ -1496,17 +1611,12 @@
     },
     {
      "k": "Heat",
-     "v": "13.6 min",
+     "v": "15.0 min",
      "tag": "model"
     },
     {
      "k": "Ready at",
-     "v": "17.2 min",
-     "tag": "model"
-    },
-    {
-     "k": "Plate loop",
-     "v": "~201.7 °C (TC 1.7 K high)",
+     "v": "18.5 min",
      "tag": "model"
     },
     {
@@ -1515,20 +1625,23 @@
      "tag": "estimate"
     }
    ],
-   "gap": ""
+   "gap": "",
+   "prs": [
+    562
+   ]
   },
   {
    "id": "7.0035",
-   "section": "Heat, home and arm",
+   "section": "First build · heat, home and arm",
    "heading": "Two limits on the heat",
-   "say": "The heater controllers run on their own, so a PC crash can't overheat the plate. ftctl stops the build above 225 °C. Separately, a limit controller on its own thermocouple opens the heater contactor at 240 °C, and stays open until a person resets it.",
+   "say": "The heater controllers run on their own, so a crash can't overheat the plate. ftctl stops the build above 225 °C. Separately, a limit controller on its own thermocouple opens the heater contactor at 240 °C, and stays open until a person resets it.",
    "visual": {
     "type": "list",
     "title": "Over-temperature, three layers deep",
     "rows": [
      {
       "text": "Heater PID, own controller",
-      "value": "runs without the PC",
+      "value": "runs without ftctl",
       "tag": "source"
      },
      {
@@ -1562,24 +1675,29 @@
   },
   {
    "id": "7.0036",
-   "section": "Heat, home and arm",
-   "heading": "Home the stages, hot",
-   "say": "Both stages home hot, so the piston's zero is at working temperature. The plate goes to the build start, its top level with the well top, and the hopper to its left park. In the simulation, about 5 seconds.",
+   "section": "First build · heat, home and arm",
+   "heading": "Home: the screw drive homes up",
+   "say": "The recoater homes first, then the piston: the BYU screw drive homes up, to a switch at the top of its travel. The shallow module uses only the top 20 millimeters of it, from 145.5 down to 130.3. Then the plate goes to the build start and the hopper to its left park.",
    "visual": {
     "type": "image",
-    "path": "desktop-lpbf/fast-track/img/cad-under-ft-1.png",
-    "caption": "Under the box: the piston stage (CAD)"
+    "path": "desktop-lpbf/fast-track/video/every-step/ch7/assets/pr562-section-top.png",
+    "caption": "The BYU screw drive beside the tall module, top of the stroke (PR 562's CAD)"
    },
    "facts": [
     {
      "k": "Home",
-     "v": "5 s",
+     "v": "3 s",
      "tag": "model"
     },
     {
-     "k": "Build start",
-     "v": "15.5 mm",
-     "tag": "estimate"
+     "k": "Drive travel",
+     "v": "150 mm",
+     "tag": "source"
+    },
+    {
+     "k": "Shallow window",
+     "v": "145.5–130.3 mm",
+     "tag": "model"
     },
     {
      "k": "Left park",
@@ -1587,18 +1705,22 @@
      "tag": "source"
     },
     {
-     "k": "Piston travel",
-     "v": "20 mm",
-     "tag": "source"
+     "k": "Backend",
+     "v": "the screw piston's: not written",
+     "tag": "gap"
     }
    ],
-   "gap": ""
+   "gap": "Not written: ftctl's backend for the BYU screw piston (PR 505 flags it)",
+   "prs": [
+    505,
+    562
+   ]
   },
   {
    "id": "7.0037",
-   "section": "Heat, home and arm",
+   "section": "First build · heat, home and arm",
    "heading": "Arm: a person at the machine",
-   "say": "About 17 minutes after the start, ftctl asks for a person. Close the lid, turn the key on, press SAFETY RESET. Then press LASER START. ftctl reads the laser's status word, refuses on a standing back-reflection alarm, and sends the emission-on command. The emission lamp lights.",
+   "say": "About 19 minutes after the start, ftctl asks for a person. Close the lid, turn the key on, press SAFETY RESET, then LASER START. The procedures add a PERMIT RESET for the scan controller's gate, but no station has that button yet, so no build runs unless the laser safety officer agrees another way.",
    "visual": {
     "type": "clip",
     "path": "desktop-lpbf/fast-track/video/v4/out/chapters/ch4-720p.mp4",
@@ -1617,27 +1739,31 @@
      "v": "LASER START"
     },
     {
-     "k": "Checked first",
-     "v": "STA bit 3 clear",
+     "k": "Then",
+     "v": "PERMIT RESET (PR 505)",
      "tag": "source"
     },
     {
-     "k": "Then",
-     "v": "EEC EMOD DGM DLE ABF, EMON"
+     "k": "PERMIT RESET button",
+     "v": "on no station",
+     "tag": "gap"
     },
     {
      "k": "At",
-     "v": "≈ 17 min from the start",
+     "v": "≈ 19 min from the start",
      "tag": "model"
     }
    ],
-   "gap": ""
+   "gap": "Not designed: a PERMIT RESET button on the interlock station",
+   "prs": [
+    505
+   ]
   },
   {
    "id": "7.0038",
-   "section": "Heat, home and arm",
+   "section": "First build · heat, home and arm",
    "heading": "Class 1: no eyewear for a build",
-   "say": "The closed box is a Class 1 enclosure, so nobody in the room needs laser eyewear during a build. The eyewear was for first light, before the safety officer's Class 1 check. There is no viewing window: a camera looks in through the lid.",
+   "say": "The closed box is a Class 1 enclosure, so nobody in the room needs laser eyewear during a build. There is no viewing window, and under the budget cap no layer camera yet either: the emission lamp shows the laser is on.",
    "visual": {
     "type": "clip",
     "path": "desktop-lpbf/fast-track/video/v4/out/chapters/ch4-720p.mp4",
@@ -1658,12 +1784,12 @@
     },
     {
      "k": "Window",
-     "v": "none: a camera",
+     "v": "none",
      "tag": "source"
     },
     {
-     "k": "Lit door sign",
-     "v": "optional",
+     "k": "Layer camera",
+     "v": "after first coupons",
      "tag": "source"
     }
    ],
@@ -1671,12 +1797,12 @@
   },
   {
    "id": "7.0039",
-   "section": "One layer",
-   "heading": "One layer, nine steps",
-   "say": "Every layer runs the same nine steps, with no one touching the machine. In the simulation a layer takes about 31 seconds, and most of it is waiting for the plate to cool.",
+   "section": "First build · one layer",
+   "heading": "One layer, eight steps",
+   "say": "Every layer runs the same steps, with no one touching the machine. In the simulation a layer takes about 32 seconds, and most of it is waiting for the plate to cool.",
    "visual": {
     "type": "list",
-    "title": "Each layer (control README §1.1)",
+    "title": "Each layer (control README §1.1, PR 562)",
     "rows": [
      {
       "text": "1  Preflight: O₂ < 1000 ppm and box air < 45 °C",
@@ -1685,7 +1811,7 @@
      },
      {
       "text": "2  Return the hopper-blade, vibrator off",
-      "value": "104 mm/s",
+      "value": "26 mm/s",
       "tag": "source"
      },
      {
@@ -1700,23 +1826,22 @@
      },
      {
       "text": "5  Spread into the overflow",
-      "value": "40 mm/s",
+      "value": "26 mm/s",
+      "tag": "source"
+     },
+     {
+      "text": "6  Let the frame settle, then check the field",
+      "value": "0.3 s",
       "tag": "estimate"
      },
      {
-      "text": "6  Camera: 'powder'"
-     },
-     {
-      "text": "7  Field check, then the layer's list",
+      "text": "7  Scan the layer; log it",
       "value": "~3.3 s",
       "tag": "model"
      },
      {
-      "text": "8  Camera: 'scanned'; log the layer"
-     },
-     {
-      "text": "9  Dwell until the plate is back in its band",
-      "value": "~24 s",
+      "text": "8  Dwell until the plate is back in its band",
+      "value": "~22 s",
       "tag": "model"
      }
     ]
@@ -1724,7 +1849,7 @@
    "facts": [
     {
      "k": "Layer, simulated",
-     "v": "31.3 s",
+     "v": "32.1 s",
      "tag": "model"
     },
     {
@@ -1734,13 +1859,17 @@
     }
    ],
    "gap": "",
+   "prs": [
+    510,
+    562
+   ],
    "min_s": 10
   },
   {
    "id": "7.0040",
-   "section": "One layer",
+   "section": "First build · one layer",
    "heading": "Return over the scanned layer",
-   "say": "The hopper-blade returns over the scanned layer at 104 millimeters a second with the vibrator off, to its left park. The silicone cord is soft, so it rides over any raised edge.",
+   "say": "The hopper-blade returns over the scanned layer with the vibrator off, to its left park. The recoater is a used stage with a top speed of 26 millimeters a second, and no encoder: every 5 layers ftctl checks it against its home sensor.",
    "visual": {
     "type": "clip",
     "path": "desktop-lpbf/fast-track/video/v4/out/chapters/ch6-720p.mp4",
@@ -1752,30 +1881,38 @@
    "facts": [
     {
      "k": "Speed",
-     "v": "104 mm/s",
+     "v": "26 mm/s",
      "tag": "source"
     },
     {
-     "k": "To",
-     "v": "x -31.1 mm",
+     "k": "Stage",
+     "v": "used X-LSM150A",
      "tag": "source"
+    },
+    {
+     "k": "Drift check",
+     "v": "every 5 layers",
+     "tag": "estimate"
     },
     {
      "k": "Vibrator",
      "v": "off"
     }
    ],
-   "gap": ""
+   "gap": "",
+   "prs": [
+    510
+   ]
   },
   {
    "id": "7.0041",
-   "section": "One layer",
+   "section": "First build · one layer",
    "heading": "The plate steps down 30 µm",
-   "say": "The piston lowers the plate one layer, 30 microns, and waits a tenth of a second to settle. It started level with the well top; after 500 layers it is 15 mm down.",
+   "say": "The piston lowers the plate one layer, 30 microns, and waits a tenth of a second to settle. The audit's recompute rates the screw piston's step error at about 2 microns, and its tilt over 15 millimeters at 20 to 25.",
    "visual": {
     "type": "image",
     "path": "desktop-lpbf/fast-track/img/cad-section-ft-1.png",
-    "caption": "Section through the rod (CAD, drawn with the T3 plate)"
+    "caption": "Section through the rod (CAD, drawn with the T3 plate and the older piston)"
    },
    "facts": [
     {
@@ -1789,16 +1926,29 @@
      "tag": "source"
     },
     {
-     "k": "Stage",
-     "v": "X-VSR20A, 100 N",
+     "k": "Step error",
+     "v": "±2 µm",
+     "tag": "model"
+    },
+    {
+     "k": "Tilt, 15 mm",
+     "v": "20–25 µm",
+     "tag": "model"
+    },
+    {
+     "k": "Drive",
+     "v": "BYU screw, closed-loop NEMA 17",
      "tag": "source"
     }
    ],
-   "gap": ""
+   "gap": "",
+   "prs": [
+    561
+   ]
   },
   {
    "id": "7.0042",
-   "section": "One layer",
+   "section": "First build · one layer",
    "heading": "The dose, with the hopper parked",
    "say": "At the left park, the vibrator runs 0.11 seconds and is braked: its relay shorts the motor, which stops in nine hundredths of a second. The stage waits 0.24 seconds more while the heap chokes the slit. ftctl checks the vibrator is off before the hopper moves.",
    "visual": {
@@ -1834,9 +1984,9 @@
   },
   {
    "id": "7.0043",
-   "section": "One layer",
-   "heading": "The spread",
-   "say": "Then the stroke, with the vibrator off, at 40 millimeters a second to the right park. The cord lays about a tenth of a gram, twice what the layer needs, so the far edge isn't short. The rest falls into the overflow cup.",
+   "section": "First build · one layer",
+   "heading": "The spread, at 26 mm/s",
+   "say": "Then the stroke, with the vibrator off, to the right park. The powder studies spread at 40 millimeters a second; the used stage tops out at 26, so the dose and the layer's quality need checking again at that speed. The rest of the dose falls into the overflow.",
    "visual": {
     "type": "clip",
     "path": "desktop-lpbf/fast-track/video/v4/out/chapters/ch6-720p.mp4",
@@ -1848,8 +1998,8 @@
    "facts": [
     {
      "k": "Speed",
-     "v": "40 mm/s",
-     "tag": "estimate"
+     "v": "26 mm/s, not 40",
+     "tag": "source"
     },
     {
      "k": "To",
@@ -1862,56 +2012,69 @@
      "tag": "model"
     },
     {
-     "k": "Layer",
-     "v": "0.050 g",
+     "k": "Lands",
+     "v": "about 54 %",
      "tag": "model"
     },
     {
      "k": "Recoat, simulated",
-     "v": "3.0 s",
+     "v": "5.7 s",
      "tag": "model"
     }
    ],
-   "gap": ""
+   "gap": "Not checked: the dose and the layer at 26 mm/s",
+   "prs": [
+    510,
+    539
+   ]
   },
   {
    "id": "7.0044",
-   "section": "One layer",
-   "heading": "A camera frame of the powder",
-   "say": "The layer camera takes a frame of the fresh powder under two raking lights, and another after the scan. The plan wants each frame checked for bumps and bare patches, which would mean a short feed or curl. That check isn't written.",
+   "section": "First build · one layer",
+   "heading": "No layer camera yet: judged by eye",
+   "say": "The in-situ monitoring waits until after the first coupons: the layer camera, its raking lights, the photodiode, the acoustic sensor and the digitizer. So no frame is checked for bumps or bare patches. Spreading is judged by eye through the opened lid, on the test layers.",
    "visual": {
     "type": "image",
     "path": "desktop-lpbf/fast-track/img/cad-monitoring-ft-1.png",
-    "caption": "Monitoring: layer camera, raking lights, photodiode, AE (CAD)"
+    "caption": "Monitoring as drawn: layer camera, raking lights, photodiode, AE (all later)"
    },
    "facts": [
     {
-     "k": "Camera",
-     "v": "Pi HQ, 16 mm lens on the Ø40",
+     "k": "Layer camera and its p",
+     "v": "$1,570, later",
      "tag": "source"
     },
     {
-     "k": "Lights",
-     "v": "2 raking LEDs",
+     "k": "Raking lights",
+     "v": "$1,440, later",
      "tag": "source"
     },
     {
-     "k": "Frames",
-     "v": "'powder', 'scanned'"
+     "k": "PicoScope 4824A digiti",
+     "v": "$3,057, later",
+     "tag": "source"
     },
     {
-     "k": "Frame check",
-     "v": "not written",
-     "tag": "gap"
+     "k": "Coaxial photodiode bra",
+     "v": "$1,916, later",
+     "tag": "source"
+    },
+    {
+     "k": "Spread check",
+     "v": "off in now_set()",
+     "tag": "source"
     }
    ],
-   "gap": "Not written yet: the check of each frame for bumps and bare patches"
+   "gap": "Later, after first coupons: all in-situ monitoring; no layer is imaged",
+   "prs": [
+    510
+   ]
   },
   {
    "id": "7.0045",
-   "section": "One layer",
+   "section": "First build · one layer",
    "heading": "The scan",
-   "say": "Just before loading, the layer's list is checked against the field once more. Then the scan card runs it: the hatch at 255 watts and 1.25 meters a second, a contour at 150 watts. Layer one is 803 commands and 3.3 seconds, about 746 joules.",
+   "say": "Just before loading, the layer's list is checked against the field once more. Then the scan controller runs it: the hatch at 255 watts and 1.25 meters a second, a contour at 150 watts. Layer one is 803 commands and 3.3 seconds, about 746 joules.",
    "visual": {
     "type": "clip",
     "path": "desktop-lpbf/fast-track/video/v4/out/chapters/ch6-720p.mp4",
@@ -1932,11 +2095,6 @@
      "tag": "model"
     },
     {
-     "k": "Commands a layer",
-     "v": "803–1105 of 4,000",
-     "tag": "model"
-    },
-    {
      "k": "List, layer 1",
      "v": "3.32 s",
      "tag": "model"
@@ -1945,13 +2103,18 @@
      "k": "Energy",
      "v": "746 J",
      "tag": "model"
+    },
+    {
+     "k": "Scan path",
+     "v": "Pico 2 board, or the RTC4",
+     "tag": "source"
     }
    ],
    "gap": ""
   },
   {
    "id": "7.0046",
-   "section": "One layer",
+   "section": "First build · one layer",
    "heading": "Five coupons, three settings",
    "say": "Coupon A uses the starting set. B widens the hatch to 0.12 mm; C slows to 1 meter a second. The two small ones use the starting set. The hatch turns 67 degrees each layer, skipping 30 degrees either side of the gas flow.",
    "visual": {
@@ -1989,7 +2152,7 @@
   },
   {
    "id": "7.0047",
-   "section": "One layer",
+   "section": "First build · one layer",
    "heading": "Watched while the beam runs",
    "say": "While the list runs, ftctl keeps polling: the box oxygen, the laser's status word five times a second for a back-reflection alarm, and the scan head's power and temperature. Oxygen over 1500 ppm, or any alarm, stops the layer at once.",
    "visual": {
@@ -2031,7 +2194,12 @@
    "facts": [
     {
      "k": "Codes",
-     "v": "26 in faults.py",
+     "v": "26 in faults.py, base",
+     "tag": "source"
+    },
+    {
+     "k": "PR 562 adds",
+     "v": "MODULE_MISMATCH",
      "tag": "source"
     },
     {
@@ -2039,13 +2207,16 @@
      "v": "a safe stop"
     }
    ],
-   "gap": ""
+   "gap": "",
+   "prs": [
+    562
+   ]
   },
   {
    "id": "7.0048",
-   "section": "One layer",
+   "section": "First build · one layer",
    "heading": "Log, then wait for the plate",
-   "say": "After the scan: a camera frame, and the layer goes into the log. Then the plate must come back under 205 °C before the next layer. In the simulation that dwell is about 24 seconds a layer, with the argon turned down to 5 liters a minute meanwhile.",
+   "say": "After the scan the layer goes into the log. Then the plate must come back under 205 °C before the next layer. In the simulation that dwell is about 22 seconds a layer, with the argon turned down to 5 liters a minute meanwhile.",
    "visual": {
     "type": "clip",
     "path": "desktop-lpbf/fast-track/video/v4/out/chapters/ch6-720p.mp4",
@@ -2062,7 +2233,7 @@
     },
     {
      "k": "Dwell, simulated",
-     "v": "24.3 s",
+     "v": "22.0 s",
      "tag": "model"
     },
     {
@@ -2076,13 +2247,16 @@
      "tag": "model"
     }
    ],
-   "gap": ""
+   "gap": "",
+   "prs": [
+    562
+   ]
   },
   {
    "id": "7.0049",
-   "section": "One layer",
+   "section": "First build · one layer",
    "heading": "Where one layer's time goes",
-   "say": "So a layer is about 4 seconds of scanning, 3 of recoating and 24 of waiting. The thermal model puts the wait lower, and running the block 20 K cooler cuts a layer to about 13 seconds. With no dwell at all it would be 6.5.",
+   "say": "So a layer is about 4 seconds of scanning, 6 of recoating at the slower speed, and 22 of waiting. The thermal model puts the wait lower, and running the block 20 K cooler cuts a layer to about 13 seconds.",
    "visual": {
     "type": "image",
     "path": "desktop-lpbf/fast-track/video/every-step/ch7/assets/layer-time.png"
@@ -2095,12 +2269,12 @@
     },
     {
      "k": "Recoat",
-     "v": "3.0 s",
+     "v": "5.7 s",
      "tag": "model"
     },
     {
      "k": "Dwell",
-     "v": "24.3 s",
+     "v": "22.0 s",
      "tag": "model"
     },
     {
@@ -2110,17 +2284,20 @@
     },
     {
      "k": "No dwell",
-     "v": "6.47 s",
+     "v": "9.8 s",
      "tag": "model"
     }
    ],
-   "gap": ""
+   "gap": "",
+   "prs": [
+    562
+   ]
   },
   {
    "id": "7.0050",
-   "section": "Five hundred layers",
-   "heading": "500 layers: about 4.4 hours",
-   "say": "500 layers take 4 h 21 min in the simulation, with the block at the set point. The laser is on for only 33 minutes of that. The thermal model's range for the same build is 2.2 to 4.4 hours, depending on how much light the plate absorbs.",
+   "section": "First build · five hundred layers",
+   "heading": "500 layers: about 4.5 hours",
+   "say": "500 layers take 4 h 27 min in the simulation, with the block at the set point. The laser is on for only 33 minutes of that. The thermal model's range for the same build is 2.2 to 4.4 hours, depending on how much light the plate absorbs.",
    "visual": {
     "type": "clip",
     "path": "desktop-lpbf/fast-track/video/v4/out/chapters/ch6-720p.mp4",
@@ -2132,7 +2309,7 @@
    "facts": [
     {
      "k": "Layers, simulated",
-     "v": "4 h 21 min",
+     "v": "4 h 27 min",
      "tag": "model"
     },
     {
@@ -2146,26 +2323,24 @@
      "tag": "model"
     },
     {
-     "k": "No dwell",
-     "v": "0.9 h",
-     "tag": "model"
-    },
-    {
      "k": "Energy",
      "v": "375 kJ",
      "tag": "model"
     }
    ],
-   "gap": ""
+   "gap": "",
+   "prs": [
+    562
+   ]
   },
   {
    "id": "7.0051",
-   "section": "Five hundred layers",
+   "section": "First build · five hundred layers",
    "heading": "A hold before a layer",
-   "say": "Before each layer, ftctl checks the oxygen and the box air. Oxygen at 1000 ppm or more, or box air at 45 °C, puts the build on hold. If the oxygen isn't back under the limit in 10 minutes, the hold becomes a fault and the build stops.",
+   "say": "Before each layer, ftctl checks the oxygen and the box air. Oxygen at 1000 ppm or more, or box air at 45 °C, holds the layer. If the oxygen isn't back under the limit in 10 minutes, the build stops.",
    "visual": {
     "type": "list",
-    "title": "HOLD before a layer",
+    "title": "Waiting before a layer",
     "rows": [
      {
       "text": "Box O₂ at or above",
@@ -2203,62 +2378,129 @@
   },
   {
    "id": "7.0052",
-   "section": "Five hundred layers",
-   "heading": "What a person watches",
-   "say": "A person watches the frames for streaks, bumps and bare patches; the oxygen trend; the window ring's temperature, where a sooting cover slide shows first; and the argon gauges, by eye. Whether someone must stay with a running build isn't written.",
+   "section": "First build · five hundred layers",
+   "heading": "Hold and resume: written, off by default",
+   "say": "A follow-up gives ftctl a real hold: the beam off, the stages stopped, the heaters on under argon. A person clears the cause, runs resume, and at the machine turns the key, presses SAFETY RESET within 15 minutes, and LASER START. ftctl purges, heats, re-homes and redoes the layer. It stays off until the first builds have been reviewed.",
    "visual": {
     "type": "list",
-    "title": "Watched by a person, every few layers",
+    "title": "Hold and resume (open PR 510)",
     "rows": [
      {
-      "text": "Camera frames: streaks, bumps, bare patches"
+      "text": "Hold",
+      "value": "Hold.enabled = False",
+      "tag": "source"
      },
      {
-      "text": "O₂ trend, both sensors"
+      "text": "Resume",
+      "value": "python -m ftctl resume",
+      "tag": "source"
      },
      {
-      "text": "Window ring, trended",
-      "value": "warn 55 °C",
+      "text": "At the machine within",
+      "value": "15 min",
+      "tag": "source"
+     },
+     {
+      "text": "Then",
+      "value": "purge, heat, re-home hot, redo the layer",
+      "tag": "source"
+     },
+     {
+      "text": "Longest hold",
+      "value": "10 h",
+      "tag": "source"
+     },
+     {
+      "text": "Holds on one layer",
+      "value": "2, then the build ends",
+      "tag": "source"
+     }
+    ]
+   },
+   "facts": [
+    {
+     "k": "For",
+     "v": "a cylinder change, a look at the bed",
+     "tag": "source"
+    },
+    {
+     "k": "Until",
+     "v": "LSO and EHS review it",
+     "tag": "source"
+    }
+   ],
+   "gap": "",
+   "prs": [
+    510
+   ]
+  },
+  {
+   "id": "7.0053",
+   "section": "First build · five hundred layers",
+   "heading": "Who stays with a running build",
+   "say": "The procedures now answer this. A named operator, or a second trained one, stays in the room from the purge to safe-to-open, checks the oxygen trend and the cylinder gauge at least every 30 minutes, and hands over only in person. No overnight or unattended builds until EHS and the laser safety officer agree in writing.",
+   "visual": {
+    "type": "list",
+    "title": "Attendance (PR 505's P-07i)",
+    "rows": [
+     {
+      "text": "In the room",
+      "value": "purge to safe-to-open",
+      "tag": "source"
+     },
+     {
+      "text": "Checks",
+      "value": "at least every 30 min",
       "tag": "estimate"
      },
      {
-      "text": "Plate and block temperatures"
+      "text": "Hand-over",
+      "value": "in person only",
+      "tag": "source"
      },
      {
-      "text": "Argon cylinders, by their gauges",
-      "value": "no transducers",
-      "tag": "gap"
+      "text": "Overnight or unattended",
+      "value": "not allowed yet",
+      "tag": "source"
      },
      {
-      "text": "Staying with a running build",
-      "value": "rule not written",
+      "text": "Before any overnight build",
+      "value": "≥ 25 attended builds",
+      "tag": "estimate"
+     },
+     {
+      "text": "Alarm reaching anyone outside the room",
+      "value": "none",
       "tag": "gap"
      }
     ]
    },
    "facts": [
     {
-     "k": "Attendance",
-     "v": "not written",
-     "tag": "gap"
+     "k": "Log",
+     "v": "attendance-log.csv",
+     "tag": "source"
     },
     {
-     "k": "Running alone",
-     "v": "not written",
-     "tag": "gap"
+     "k": "Never",
+     "v": "leave a build in HOLD",
+     "tag": "source"
     }
    ],
-   "gap": "Not written: whether a build may run unattended, or overnight"
+   "gap": "Not designed: an alarm that reaches anyone outside the room",
+   "prs": [
+    505
+   ]
   },
   {
-   "id": "7.0053",
-   "section": "Five hundred layers",
+   "id": "7.0054",
+   "section": "First build · five hundred layers",
    "heading": "Argon while it builds",
-   "say": "During recoat and scan, argon crosses the plate at 27 liters a minute and carries the fume to the filter; in dwells it drops to 5. This build uses about 3.3 cubic meters, so one cylinder covers it. A cylinder change mid-build would be a hold that ftctl can't resume yet.",
+   "say": "During recoat and scan, argon crosses the plate at 27 liters a minute and carries the fume to the filter; in dwells it drops to 5. This build uses about 3.9 cubic meters. Turning the flow down between scans too would save a quarter, but that is off by default until a build shows the gas sheet recovers in time.",
    "visual": {
     "type": "image",
     "path": "desktop-lpbf/fast-track/img/cad-ft-1-bed-d40.png",
-    "caption": "The nozzle and the collector across the Ø40 bed (CAD)"
+    "caption": "The nozzle and the collector across the shallow Ø40 bed (CAD)"
    },
    "facts": [
     {
@@ -2273,30 +2515,34 @@
     },
     {
      "k": "This build",
-     "v": "3.3 m³",
+     "v": "3.9 m³",
      "tag": "model"
     },
     {
-     "k": "Size-300 cylinder",
-     "v": "2–4 such builds",
-     "tag": "source"
+     "k": "Low between scans",
+     "v": "3.0 m³",
+     "tag": "model"
     },
     {
-     "k": "Filter",
-     "v": "HEPA, a fire hazard",
+     "k": "Default",
+     "v": "off (PR 561, risk 1)",
      "tag": "source"
     }
    ],
-   "gap": ""
+   "gap": "",
+   "prs": [
+    561,
+    562
+   ]
   },
   {
-   "id": "7.0054",
-   "section": "Five hundred layers",
+   "id": "7.0055",
+   "section": "First build · five hundred layers",
    "heading": "The data each layer leaves",
-   "say": "Every layer leaves a record on one time base: ftctl's log, the scan card's own trace of the laser and the mirrors every 10 microseconds, the two camera frames, and the digitizer's photodiode and acoustic channels. The digitizer's acquisition code isn't written.",
+   "say": "Every layer leaves ftctl's record on one time base: the slow channels each second, the layer's times, and every event. Without the camera and the digitizer, that is all for now: no frames, and no photodiode or acoustic traces.",
    "visual": {
     "type": "list",
-    "title": "The record",
+    "title": "The record, as bought",
     "rows": [
      {
       "text": "ftctl: samples, layers, events (one HDF5)",
@@ -2304,44 +2550,43 @@
       "tag": "source"
      },
      {
-      "text": "Scan card: LASERON, X, Y, power",
-      "value": "every 10 µs",
-      "tag": "source"
-     },
-     {
       "text": "Camera frames",
-      "value": "2 a layer",
+      "value": "later",
       "tag": "source"
      },
      {
-      "text": "PicoScope: photodiode, AE, gate, marker",
-      "value": "8 channels",
+      "text": "PicoScope: photodiode, AE, gate",
+      "value": "later",
       "tag": "source"
      },
      {
-      "text": "PicoScope acquisition in ftctl",
-      "value": "not written",
-      "tag": "gap"
+      "text": "Per-layer traces in ftctl",
+      "value": "recorder off in now_set()",
+      "tag": "source"
      }
     ]
    },
    "facts": [
     {
      "k": "Time base",
-     "v": "the PC's clock"
+     "v": "one clock"
     },
     {
-     "k": "Tie",
-     "v": "the layer marker"
+     "k": "Monitoring",
+     "v": "after first coupons",
+     "tag": "source"
     }
    ],
-   "gap": "Not written yet: ftctl's acquisition code for the PicoScope"
+   "gap": "",
+   "prs": [
+    510
+   ]
   },
   {
-   "id": "7.0055",
-   "section": "Five hundred layers",
+   "id": "7.0056",
+   "section": "First build · five hundred layers",
    "heading": "If something trips",
-   "say": "Any fault ends in the same safe stop: the list stops, emission off, the stages stop where they are, the vibrator and heaters off, and the argon keeps flowing unless the room's oxygen is low. Today a fault ends the build. Chapter eight covers the faults and the recovery.",
+   "say": "Any fault ends in the same safe stop: the list stops, emission off, the stages stop where they are, the vibrator and heaters off, and the argon keeps flowing unless the room's oxygen is low. With holds turned on, a few causes, such as a lid switch, would hold instead. Chapter eight covers the recovery.",
    "visual": {
     "type": "list",
     "title": "Safe stop, in this order",
@@ -2364,9 +2609,9 @@
       "tag": "source"
      },
      {
-      "text": "Hold and resume a build",
-      "value": "not written",
-      "tag": "gap"
+      "text": "Holdable instead, with holds on",
+      "value": "15 codes (PR 510)",
+      "tag": "source"
      }
     ]
    },
@@ -2377,17 +2622,20 @@
     },
     {
      "k": "Resume",
-     "v": "not written",
-     "tag": "gap"
+     "v": "PR 510, off by default",
+     "tag": "source"
     }
    ],
-   "gap": "Not written yet: holding and resuming a build (chapter 8)"
+   "gap": "",
+   "prs": [
+    510
+   ]
   },
   {
-   "id": "7.0056",
-   "section": "Five hundred layers",
+   "id": "7.0057",
+   "section": "First build · five hundred layers",
    "heading": "The last layer",
-   "say": "Layer 500 scans with the plate 0.5 mm above its lowest point, and ftctl logs: all layers scanned. It sends emission off at once.",
+   "say": "Layer 500 scans, and ftctl logs: all layers scanned. It sends emission off at once.",
    "visual": {
     "type": "clip",
     "path": "desktop-lpbf/fast-track/video/v4/out/chapters/ch6-720p.mp4",
@@ -2398,18 +2646,13 @@
    },
    "facts": [
     {
-     "k": "Last layer",
-     "v": "z = 0.5 mm",
-     "tag": "model"
+     "k": "Layers",
+     "v": "500",
+     "tag": "source"
     },
     {
-     "k": "First layer",
-     "v": "z = 15.47 mm",
-     "tag": "model"
-    },
-    {
-     "k": "Travel",
-     "v": "20 mm",
+     "k": "Height",
+     "v": "15 mm",
      "tag": "source"
     },
     {
@@ -2420,8 +2663,8 @@
    "gap": ""
   },
   {
-   "id": "7.0057",
-   "section": "Cool and vent",
+   "id": "7.0058",
+   "section": "First build · cool and vent",
    "heading": "Cool under argon",
    "say": "With the laser off, the heaters go off and the argon drops to 5 liters a minute, holding the box above the room's pressure. ftctl waits for the plate to fall under 60 °C: 47 minutes in the simulation.",
    "visual": {
@@ -2447,19 +2690,22 @@
     },
     {
      "k": "Who",
-     "v": "ftctl; nobody needed"
+     "v": "ftctl; the operator stays"
     }
    ],
-   "gap": ""
+   "gap": "",
+   "prs": [
+    562
+   ]
   },
   {
-   "id": "7.0058",
-   "section": "Cool and vent",
-   "heading": "Vent: air back in slowly",
-   "say": "Then the argon stops, the trace cell is closed off, and air comes in through the inlet filter at about 10 liters a minute. Coming in slowly, it oxidizes fresh condensate gently. The lid stays shut until the percent sensor reads at least 19.5 percent: 19 minutes in the simulation.",
+   "id": "7.0059",
+   "section": "First build · cool and vent",
+   "heading": "Vent: a timed 28 minutes",
+   "say": "Then the argon stops, the trace cell is closed off, and air comes in through the inlet filter at about 10 liters a minute. With no percent sensor to read, the vent is timed: 28 minutes, one and a half times the slow-mixing time to 19.5 percent.",
    "visual": {
     "type": "list",
-    "title": "Vent (control README §1.1)",
+    "title": "Vent, as bought (PR 562's ftctl)",
     "rows": [
      {
       "text": "Argon off; trace cell isolated"
@@ -2470,14 +2716,19 @@
       "tag": "estimate"
      },
      {
-      "text": "Until O₂ reads at least",
-      "value": "19.5 %",
-      "tag": "source"
+      "text": "Timed, no percent sensor",
+      "value": "28 min",
+      "tag": "model"
      },
      {
-      "text": "Vent, simulated",
-      "value": "18.9 min",
+      "text": "Its basis",
+      "value": "1.5 × the slow-mixing time",
       "tag": "model"
+     },
+     {
+      "text": "With the sensor fitted later",
+      "value": "until ≥ 19.5 %",
+      "tag": "source"
      }
     ]
    },
@@ -2491,34 +2742,42 @@
      "k": "Why slowly",
      "v": "passivates the condensate",
      "tag": "source"
+    },
+    {
+     "k": "People",
+     "v": "the room O₂ monitor still guards",
+     "tag": "source"
     }
    ],
-   "gap": ""
+   "gap": "",
+   "prs": [
+    562
+   ]
   },
   {
-   "id": "7.0059",
-   "section": "Cool and vent",
+   "id": "7.0060",
+   "section": "First build · cool and vent",
    "heading": "Safe to open",
-   "say": "Safe to open: 5 h 44 min after the start, with the plate at 42 °C. The simulated build used 3.3 cubic meters of argon. Opening the lid opens the interlock chain, so the laser can't emit.",
+   "say": "Safe to open: 6 h 01 min after the start, with the plate at 37 °C. The simulated build used 3.9 cubic meters of argon. Opening the lid opens the interlock chain, so the laser can't emit.",
    "visual": {
     "type": "image",
     "path": "desktop-lpbf/fast-track/control/img/sim-build-2mm.png",
-    "caption": "The same sequence, simulated for 2 mm"
+    "caption": "The same sequence, simulated for 2 mm (base)"
    },
    "facts": [
     {
      "k": "Start to safe-to-open",
-     "v": "5 h 44 min",
+     "v": "6 h 01 min",
      "tag": "model"
     },
     {
      "k": "Plate",
-     "v": "42 °C",
+     "v": "37 °C",
      "tag": "model"
     },
     {
      "k": "Argon",
-     "v": "3.3 m³",
+     "v": "3.9 m³",
      "tag": "model"
     },
     {
@@ -2526,32 +2785,42 @@
      "v": "chain open with the lid"
     }
    ],
-   "gap": ""
+   "gap": "",
+   "prs": [
+    562
+   ]
   },
   {
-   "id": "7.0060",
-   "section": "Open and depowder",
+   "id": "7.0061",
+   "section": "First build · open and depowder",
    "heading": "Respirator on before the lid opens",
-   "say": "Back in the powder PPE before the lid opens: coat, nitrile gloves, goggles, and the respirator. The design asks for a respirator whenever the lid opens after a build. The plate is warm, so the heat-resistant gloves come too.",
+   "say": "Back in the powder PPE before the lid opens: coat, nitrile gloves and the respirator, and the heat-resistant gloves too. Wait for safe to open, then photograph everything before touching it.",
    "visual": {
     "type": "list",
-    "title": "At the lid, after a build",
+    "title": "At the lid, after a build (PR 505's P-07e)",
     "rows": [
      {
-      "text": "Respirator with P100 filters",
-      "value": "required here",
+      "text": "Wait for",
+      "value": "SAFE TO OPEN",
       "tag": "source"
      },
      {
-      "text": "Coat, nitrile gloves, goggles"
+      "text": "Respirator with P100 filters",
+      "value": "before the lid opens",
+      "tag": "source"
      },
      {
-      "text": "Heat-resistant gloves",
-      "value": "plate ~42 °C",
+      "text": "Coat, nitrile gloves, heat-resistant gloves",
+      "tag": "source"
+     },
+     {
+      "text": "Plate",
+      "value": "~37 °C (simulated)",
       "tag": "model"
      },
      {
-      "text": "Bonding cable on the receiving can"
+      "text": "Bonding cable on the receiving can",
+      "tag": "source"
      }
     ]
    },
@@ -2562,22 +2831,25 @@
      "tag": "estimate"
     },
     {
-     "k": "Source",
-     "v": "fast-track README §3.7",
+     "k": "Procedure",
+     "v": "P-07e",
      "tag": "source"
     }
    ],
-   "gap": ""
+   "gap": "",
+   "prs": [
+    505
+   ]
   },
   {
-   "id": "7.0061",
-   "section": "Open and depowder",
+   "id": "7.0062",
+   "section": "First build · open and depowder",
    "heading": "Shells out, lid up, look first",
    "say": "Slide out the beam tube's half-shells, undo the latches and raise the lid. Look before touching anything: the coupons, soot on the cover slide, how full the overflow is, and powder on the gasket. Photograph it for the build log.",
    "visual": {
     "type": "image",
     "path": "desktop-lpbf/fast-track/img/cad-door-open-ft-1.png",
-    "caption": "The lid open (an older CAD render at 24°; it swings free to 25°)"
+    "caption": "The lid open (CAD at 24°; it swings free to 25°)"
    },
    "facts": [
     {
@@ -2598,191 +2870,198 @@
    "gap": ""
   },
   {
-   "id": "7.0062",
-   "section": "Open and depowder",
-   "heading": "Recover the loose powder",
-   "say": "Lift out the overflow cup and tip it into a bonded steel can. Scoop what is left in the hopper. Brush the deck with the horsehair brushes, and use only a vacuum listed for aluminum dust, never compressed air. If the room's vacuum isn't listed, a listed one costs about $3,000.",
+   "id": "7.0063",
+   "section": "First build · open and depowder",
+   "heading": "Empty the overflow, scoop the hopper",
+   "say": "Empty the overflow slot first, then slide the cup out along plus x, weigh it, and tip it into the recovered-powder can. Scoop what is left in the hopper. Raise the piston and brush the loose powder off the bed into the can. No compressed gas, even argon, and no vacuum on fresh surfaces.",
    "visual": {
-    "type": "list",
-    "title": "Loose powder out",
-    "rows": [
-     {
-      "text": "Overflow cup into a bonded steel can"
-     },
-     {
-      "text": "Hopper's remainder, with the bronze scoop"
-     },
-     {
-      "text": "Brushes and dustpan",
-      "value": "in the spill kit",
-      "tag": "source"
-     },
-     {
-      "text": "Vacuum listed Class II Div 1 Group E",
-      "value": "$0–3,190",
-      "tag": "source"
-     },
-     {
-      "text": "Compressed air",
-      "value": "never",
-      "tag": "source"
-     }
-    ]
+    "type": "image",
+    "path": "desktop-lpbf/fast-track/img/cad-ft-1-bed-d40.png",
+    "caption": "The shallow Ø40 bed: hopper, plate, overflow (CAD)"
    },
    "facts": [
     {
-     "k": "Time",
-     "v": "20–40 min with sieving",
-     "tag": "estimate"
+     "k": "Order",
+     "v": "slot, then the cup along +x",
+     "tag": "source"
     },
     {
-     "k": "Room's vacuum listed?",
-     "v": "unknown",
-     "tag": "gap"
+     "k": "Weigh",
+     "v": "the cup, for the log",
+     "tag": "source"
+    },
+    {
+     "k": "Never",
+     "v": "compressed gas; vacuum on fresh condensate",
+     "tag": "source"
+    },
+    {
+     "k": "Recovery and sieving",
+     "v": "20-40 min",
+     "tag": "estimate"
     }
    ],
-   "gap": "Open: whether the room's air-powered vacuum is listed for Class II Group E"
+   "gap": "",
+   "prs": [
+    505
+   ]
   },
   {
-   "id": "7.0063",
-   "section": "Open and depowder",
+   "id": "7.0064",
+   "section": "First build · open and depowder",
    "heading": "Lift the disc and coupons out",
-   "say": "Raise the piston to the top of its travel: the 20 mm stroke leaves room to lift the plate for removal. Loose powder comes up with it and is brushed into the can. Undo the three screws, and the disc lifts out with the coupons on it.",
+   "say": "Raise the piston to the top of its travel. Undo the three screws, and the disc lifts out with the coupons on it, into a closed tray for the glove bag.",
    "visual": {
     "type": "clip",
     "path": "desktop-lpbf/fast-track/video/v4/out/chapters/ch5-720p.mp4",
     "t0": 160.1,
     "t1": 164.16,
     "crop": "v4",
-    "caption": "The Ø40 cassette going in; it comes out the same way (v4)"
+    "caption": "The shallow Ø40's well and plate going in; it comes out the same way (v4)"
    },
    "facts": [
-    {
-     "k": "Piston",
-     "v": "up, 20 mm travel",
-     "tag": "source"
-    },
     {
      "k": "Screws",
      "v": "3 × M2",
      "tag": "source"
     },
     {
+     "k": "Into",
+     "v": "a closed tray",
+     "tag": "source"
+    },
+    {
      "k": "Time",
      "v": "5–10 min",
      "tag": "estimate"
-    },
-    {
-     "k": "Into",
-     "v": "a closed tray to depowder"
     }
    ],
-   "gap": ""
+   "gap": "",
+   "prs": [
+    505
+   ]
   },
   {
-   "id": "7.0064",
-   "section": "Open and depowder",
-   "heading": "Depowder the coupons",
-   "say": "The coupons carry powder in every corner. Brush it off over a can, in the glovebox or with the respirator on. Don't vacuum fresh condensate, and don't blow it off. Where this happens and how is not written for FT-1.",
+   "id": "7.0065",
+   "section": "First build · open and depowder",
+   "heading": "Depowder in the glove bag",
+   "say": "In the argon-flushed glove bag, with everything bonded, brush the coupons off over a can, and weigh what comes off. Close the cans before the bag is unzipped, with the respirator on. The open box is the fallback.",
    "visual": {
     "type": "list",
-    "title": "Depowdering",
+    "title": "Depowdering (PR 505's P-07e)",
     "rows": [
      {
-      "text": "Brush off over a bonded can"
-     },
-     {
-      "text": "Glovebox, or respirator on"
-     },
-     {
-      "text": "Never compressed air",
+      "text": "Where",
+      "value": "the argon-flushed glove bag",
       "tag": "source"
      },
      {
-      "text": "Don't vacuum fresh condensate",
+      "text": "Brush off over a bonded can",
       "tag": "source"
      },
      {
-      "text": "FT-1's depowder steps",
-      "value": "not written",
+      "text": "Weigh what comes off",
+      "value": "for the powder log",
+      "tag": "source"
+     },
+     {
+      "text": "Never",
+      "value": "compressed gas; vacuum on fresh surfaces",
+      "tag": "source"
+     },
+     {
+      "text": "Unloading in all",
+      "value": "51-85 min",
+      "tag": "estimate"
+     },
+     {
+      "text": "Time in the bag",
+      "value": "not known",
       "tag": "gap"
      }
     ]
    },
    "facts": [
     {
-     "k": "Time",
-     "v": "included above",
-     "tag": "estimate"
+     "k": "Fallback",
+     "v": "FT-1's open box",
+     "tag": "source"
+    },
+    {
+     "k": "Respirator",
+     "v": "on to unzip",
+     "tag": "source"
     }
    ],
-   "gap": "Not written: FT-1's depowdering steps and where they happen"
+   "gap": "Open with EHS: depowdering in the bag, and how long it may take",
+   "prs": [
+    505
+   ]
   },
   {
-   "id": "7.0065",
-   "section": "Open and depowder",
-   "heading": "Sieve the recovered powder",
-   "say": "Sieve the recovered powder in the glovebox, or with the respirator on. The overflow is richer in coarse particles, so it is sieved too. Powder that has been through a hot build is its own lot: test its oxygen, size and flow before it is reused.",
+   "id": "7.0066",
+   "section": "First build · open and depowder",
+   "heading": "Sieve at 63 µm, or don't reuse",
+   "say": "Recovered powder is sieved in the bag at 63 microns, a top cut only, shaking by hand. The oversize is waste; what passes becomes a new can with the lot's name and a reuse count. But the sieve is on the later list, so for now: no sieve, no reuse.",
    "visual": {
     "type": "list",
-    "title": "Sieving and reuse",
+    "title": "Sieving (PR 505's P-07f, PR 517)",
     "rows": [
      {
-      "text": "Sieve in the glovebox or with a respirator",
-      "value": "20–40 min",
+      "text": "Sieve, ASTM E11 No. 230",
+      "value": "63 µm",
+      "tag": "source"
+     },
+     {
+      "text": "Its price",
+      "value": "$109.80, later",
+      "tag": "source"
+     },
+     {
+      "text": "Shake",
+      "value": "about 5-10 min",
       "tag": "estimate"
      },
      {
-      "text": "The overflow: coarse-enriched",
-      "value": "sieve it too",
+      "text": "Oversize",
+      "value": "waste",
       "tag": "source"
      },
      {
-      "text": "A hot build's powder",
-      "value": "its own lot",
+      "text": "Undersize",
+      "value": "<lot>-R<n>, a new can",
       "tag": "source"
      },
      {
-      "text": "Before reuse: O, size, flow",
-      "value": "tested",
+      "text": "Until the sieve is bought",
+      "value": "no reuse",
       "tag": "source"
-     },
-     {
-      "text": "The spec's cut (PR 266's powder-spec.md)",
-      "value": "20–63 µm",
-      "tag": "source"
-     },
-     {
-      "text": "A sieve for recovered powder",
-      "value": "not in parts.csv",
-      "tag": "gap"
-     },
-     {
-      "text": "Reuse limit",
-      "value": "not set",
-      "tag": "gap"
      }
     ]
    },
    "facts": [
     {
      "k": "Where",
-     "v": "glovebox or respirator",
+     "v": "the glove bag",
      "tag": "source"
     },
     {
-     "k": "Over 63 µm",
-     "v": "≤ 5 wt%",
-     "tag": "source"
+     "k": "Time",
+     "v": "20-40 min",
+     "tag": "estimate"
     }
    ],
-   "gap": "Not in parts.csv: a sieve for recovered powder; not set: a limit on reuse"
+   "gap": "Later: the sieve; until then recovered powder is not reused",
+   "prs": [
+    505,
+    517
+   ]
   },
   {
-   "id": "7.0066",
-   "section": "Open and depowder",
-   "heading": "Wipe the box down wet",
-   "say": "Wipe the inside of the box with damp wipes. The fines and the wipes go into a labeled, closed metal container. Damp, not flooded: water on aluminum fines gives off hydrogen.",
+   "id": "7.0067",
+   "section": "First build · open and depowder",
+   "heading": "Wipe the box down",
+   "say": "Wipe the inside of the box with oil-damp wipes, then isopropanol. The fines and the wipes go into a labeled, closed steel can. Water on aluminum fines gives off hydrogen: whether it may be used at all is for EHS.",
    "visual": {
     "type": "image",
     "path": "desktop-lpbf/fast-track/img/cad-section-ft-1.png",
@@ -2795,21 +3074,30 @@
      "tag": "estimate"
     },
     {
+     "k": "Wipes",
+     "v": "oil-damp, then isopropanol",
+     "tag": "source"
+    },
+    {
      "k": "Waste",
-     "v": "labeled, closed metal can"
+     "v": "labeled, closed steel can",
+     "tag": "source"
     },
     {
      "k": "Never",
      "v": "compressed air"
     }
    ],
-   "gap": ""
+   "gap": "",
+   "prs": [
+    505
+   ]
   },
   {
-   "id": "7.0067",
-   "section": "Part and plate",
+   "id": "7.0068",
+   "section": "First build · part and plate",
    "heading": "The coupons off the disc",
-   "say": "Label the disc with the build and the lot, and each coupon by its place: A, B and C, then d and e. How the coupons come off the disc isn't chosen: the repo names sawing or EDM only for another machine's plates.",
+   "say": "Label each coupon by its place, A, B and C, then d and e, and mark plus x. By default they come off on the abrasive cut-off saw in the building's student shop, cut about 1 millimeter above the disc under coolant, by an operator the shop has trained. Wire EDM is for bases that must stay flat.",
    "visual": {
     "type": "image",
     "path": "desktop-lpbf/fast-track/video/every-step/ch7/assets/layers.png",
@@ -2818,67 +3106,91 @@
    "facts": [
     {
      "k": "Label",
-     "v": "build id, lot, A–e"
+     "v": "build id, lot, A–e, +x"
     },
     {
-     "k": "Cut-off",
-     "v": "not chosen",
-     "tag": "gap"
+     "k": "Cut",
+     "v": "~1 mm above the disc",
+     "tag": "estimate"
+    },
+    {
+     "k": "Where",
+     "v": "ME Project Support Center saw",
+     "tag": "source"
     },
     {
      "k": "Time",
-     "v": "not estimated",
+     "v": "30-60 min at the saw",
+     "tag": "estimate"
+    },
+    {
+     "k": "Asked yet",
+     "v": "no",
      "tag": "gap"
     }
    ],
-   "gap": "Not chosen: how the coupons come off the disc (saw or wire EDM), or who does it"
+   "gap": "Not asked yet: the student shop for the saw and its training, or PF for wire EDM",
+   "prs": [
+    505
+   ]
   },
   {
-   "id": "7.0068",
-   "section": "Part and plate",
+   "id": "7.0069",
+   "section": "First build · part and plate",
    "heading": "What the coupons are for",
-   "say": "These coupons are the build's result, but how they pass isn't written: no density method and no limit. Chapter six shows the reference, under 1.5 percent porosity in a published study.",
+   "say": "The coupons are the build's result. The commissioning pass marks set it: density at least 98.5 % of 2.67 g/cm³, at most 1.5 percent porous. Chapter six covers how they are measured.",
    "visual": {
     "type": "list",
-    "title": "After the build",
+    "title": "Acceptance (PRs 505 and 508)",
     "rows": [
      {
-      "text": "Reference, published",
-      "value": "< 1.5 % porosity",
+      "text": "Density, at least",
+      "value": "98.5 % of 2.67 g/cm³",
       "tag": "source"
      },
      {
-      "text": "Density method",
-      "value": "not set",
-      "tag": "gap"
+      "text": "Porosity, at most",
+      "value": "1.5 %",
+      "tag": "source"
      },
      {
-      "text": "Acceptance limit",
-      "value": "not set",
-      "tag": "gap"
+      "text": "Each 15 mm coupon keeps",
+      "value": "14 mm after the cut",
+      "tag": "source"
+     },
+     {
+      "text": "Method",
+      "value": "chapter 6",
+      "tag": "source"
      }
     ]
    },
    "facts": [
     {
-     "k": "Who",
-     "v": "not named",
-     "tag": "gap"
+     "k": "Pass marks",
+     "v": "open PR 508",
+     "tag": "source"
     }
    ],
-   "gap": "Not designed yet: the coupons' acceptance test"
+   "gap": "",
+   "prs": [
+    505,
+    508
+   ]
   },
   {
-   "id": "7.0069",
-   "section": "Part and plate",
+   "id": "7.0070",
+   "section": "First build · part and plate",
    "heading": "The used disc: skim, blast, reuse",
-   "say": "Once the coupons are off, the used disc is skimmed flat on the lathe or mill, blasted again, and the media is cleaned off before it meets powder. How many skims a 6 mm disc can take isn't written.",
+   "say": "Once the coupons are off, measure the disc's bow, skim about 0.3 millimeters off the face, recut the countersinks and blast it again. Retire it under 5.0 millimeters thick, or when it bows over 0.1: about four builds a disc.",
    "visual": {
     "type": "list",
-    "title": "Reconditioning a disc",
+    "title": "Reconditioning a disc (PR 505's P-07d)",
     "rows": [
      {
-      "text": "Skim the face"
+      "text": "Skim the face",
+      "value": "about 0.3 mm",
+      "tag": "estimate"
      },
      {
       "text": "Glass-bead blast again",
@@ -2886,136 +3198,662 @@
       "tag": "source"
      },
      {
-      "text": "Flatness after blasting",
-      "value": "0.02 mm",
+      "text": "Retire under",
+      "value": "5.0 mm thick",
+      "tag": "estimate"
+     },
+     {
+      "text": "Or a bow over",
+      "value": "0.1 mm",
+      "tag": "estimate"
+     },
+     {
+      "text": "Builds a disc",
+      "value": "about four",
+      "tag": "estimate"
+     },
+     {
+      "text": "One alloy a disc",
+      "tag": "estimate"
+     }
+    ]
+   },
+   "facts": [
+    {
+     "k": "Log",
+     "v": "disc-log.csv",
+     "tag": "source"
+    }
+   ],
+   "gap": "",
+   "prs": [
+    505
+   ]
+  },
+  {
+   "id": "7.0071",
+   "section": "First build · part and plate",
+   "heading": "Powder reuse: limits and tests",
+   "say": "A reused lot keeps count against limits taken from an earlier powder spec: 10 builds, 30 days from first filling, or 500 h of machine operation, whichever comes first. Before it is used it is dried, flow-tested, and spread once with no streaks or bare patches, and it gets its own dose calibration.",
+   "visual": {
+    "type": "list",
+    "title": "Reuse (PR 505's P-07f)",
+    "rows": [
+     {
+      "text": "Limits",
+      "value": "10 builds, 30 days, or 500 h",
       "tag": "source"
      },
      {
-      "text": "Clean the media off before powder",
+      "text": "Carney flow, at most",
+      "value": "25 s/50 g",
       "tag": "source"
      },
      {
-      "text": "Skims a disc can take",
-      "value": "not written",
+      "text": "Apparent density, at least",
+      "value": "1.30 g/cm³",
+      "tag": "source"
+     },
+     {
+      "text": "Oxygen over 0.10 %",
+      "value": "ends reuse",
+      "tag": "source"
+     },
+     {
+      "text": "A test spread",
+      "value": "no streaks or bare patches",
+      "tag": "source"
+     },
+     {
+      "text": "Lab tests, first -R1 lot",
+      "value": "about $500–1,000",
+      "tag": "source"
+     }
+    ]
+   },
+   "facts": [
+    {
+     "k": "Virgin top-up",
+     "v": "never",
+     "tag": "source"
+    },
+    {
+     "k": "Blends",
+     "v": "a new lot",
+     "tag": "source"
+    }
+   ],
+   "gap": "",
+   "prs": [
+    505
+   ]
+  },
+  {
+   "id": "7.0072",
+   "section": "First build · part and plate",
+   "heading": "Waste: fines under oil",
+   "say": "Fines, sieve oversize, sweepings and wipes go in a bonded steel can in the purged bag, never plastic. The draft passivates them under mineral oil, at least 2 centimeters over the solids, watched for an hour. The oil is on the later list, so for now they wait dry and sealed.",
+   "visual": {
+    "type": "list",
+    "title": "Fines and waste (PR 505's P-07h)",
+    "rows": [
+     {
+      "text": "Bonded steel can, never plastic",
+      "tag": "source"
+     },
+     {
+      "text": "Mineral oil over the solids",
+      "value": "≥ 2 cm",
+      "tag": "estimate"
+     },
+     {
+      "text": "Watch it",
+      "value": "an hour",
+      "tag": "estimate"
+     },
+     {
+      "text": "Pickup",
+      "value": "half full or monthly",
+      "tag": "estimate"
+     },
+     {
+      "text": "The oil",
+      "value": "later: wait dry and sealed",
+      "tag": "source"
+     },
+     {
+      "text": "Method and contractor",
+      "value": "EHS's to choose",
       "tag": "gap"
      }
     ]
    },
    "facts": [
     {
-     "k": "Discs",
-     "v": "several, in rotation",
+     "k": "Label",
+     "v": "'Do not add water'",
+     "tag": "source"
+    },
+    {
+     "k": "Through",
+     "v": "BYU's unwanted-material process",
      "tag": "source"
     }
    ],
-   "gap": "Not written: the reuse limit for a disc"
+   "gap": "Open with EHS: the passivation method and who takes the waste",
+   "prs": [
+    505
+   ]
   },
   {
-   "id": "7.0070",
-   "section": "Part and plate",
-   "heading": "Ready for the next build",
-   "say": "The next build starts again at the plate: a fresh blasted disc, a clean slide, the cord, the gap. Unloading and preparing again take about 1.8 to 2.9 hours of hands-on work between two builds.",
+   "id": "7.0073",
+   "section": "First build · part and plate",
+   "heading": "The filter: when to change it",
+   "say": "The exhaust filter holds the build's condensate, which can ignite in air. Log its pressure drop after every build. On the shallow 40 bed, warn and order a spare at 14.0 mbar on the box gauge, and change it at 16.0 mbar, before the next build, never mid-build.",
    "visual": {
     "type": "image",
-    "path": "desktop-lpbf/fast-track/video/every-step/ch7/assets/timeline.png",
-    "full": true
+    "path": "desktop-lpbf/fast-track/img/cad-ft-1.png",
+    "caption": "FT-1 (CAD, drawn with the T3 plate)"
    },
    "facts": [
     {
-     "k": "Unload",
-     "v": "51–85 min",
+     "k": "Warn",
+     "v": "14.0 mbar",
+     "tag": "model"
+    },
+    {
+     "k": "Change",
+     "v": "16.0 mbar",
+     "tag": "model"
+    },
+    {
+     "k": "Rise over clean",
+     "v": "7.5 mbar",
+     "tag": "model"
+    },
+    {
+     "k": "When",
+     "v": "before the next build",
+     "tag": "source"
+    },
+    {
+     "k": "Change",
+     "v": "in chapter eight"
+    }
+   ],
+   "gap": "",
+   "prs": [
+    517
+   ]
+  },
+  {
+   "id": "7.0074",
+   "section": "First build · part and plate",
+   "heading": "End of the day",
+   "say": "At the end of the day: the laser off and keyed off, the argon closed at the cylinder, powder and waste in closed, labeled steel cans. Log the build, the powder's time in air, the disc, and any stop in the downtime log.",
+   "visual": {
+    "type": "list",
+    "title": "End of the day, and the logs",
+    "rows": [
+     {
+      "text": "Laser off and keyed off"
+     },
+     {
+      "text": "Argon closed at the cylinder"
+     },
+     {
+      "text": "Powder and waste in closed, labeled steel cans",
+      "value": "5 min",
+      "tag": "estimate"
+     },
+     {
+      "text": "Build log, powder log, disc log",
+      "value": "2 min",
+      "tag": "estimate"
+     },
+     {
+      "text": "Any stop: a row in the downtime log",
+      "tag": "source"
+     }
+    ]
+   },
+   "facts": [
+    {
+     "k": "Time",
+     "v": "5–7 min",
      "tag": "estimate"
     },
     {
-     "k": "Prep",
-     "v": "58–89 min",
+     "k": "Forms",
+     "v": "PR 505's forms/",
+     "tag": "source"
+    }
+   ],
+   "gap": "",
+   "prs": [
+    505
+   ]
+  },
+  {
+   "id": "7.0075",
+   "section": "Normal operation · bars in both orientations",
+   "heading": "Normal operation: tensile bars",
+   "say": "After the coupons, FT-1's routine work is tensile bars, built both upright and flat, since the vertical direction is usually the weak one in this alloy.",
+   "visual": {
+    "type": "title",
+    "text": "Normal operation",
+    "sub": "Tensile bars in both orientations: the tall Ø40 and the T3"
+   },
+   "facts": [],
+   "gap": "",
+   "prs": [
+    562
+   ]
+  },
+  {
+   "id": "7.0076",
+   "section": "Normal operation · bars in both orientations",
+   "heading": "Why both orientations",
+   "say": "The guide for testing printed metals asks for the build orientation. Vertical bars of this alloy usually stretch less than flat ones, because they fail along the boundaries between layers. So the tall module builds three bars upright, here at the bottom of its 120 millimeter stroke.",
+   "visual": {
+    "type": "image",
+    "path": "desktop-lpbf/fast-track/video/every-step/ch7/assets/pr562-section-bottom.png",
+    "caption": "The tall Ø40 at the bottom of its stroke: three bars in the tube (PR 562's CAD)"
+   },
+   "facts": [
+    {
+     "k": "Standard",
+     "v": "ASTM E8 sub-size, F3122",
+     "tag": "source"
+    },
+    {
+     "k": "Vertical",
+     "v": "3 bars a build, tall Ø40",
+     "tag": "source"
+    },
+    {
+     "k": "Flat",
+     "v": "the T3",
+     "tag": "source"
+    },
+    {
+     "k": "Stroke",
+     "v": "120 mm",
+     "tag": "source"
+    },
+    {
+     "k": "First vertical bars",
+     "v": "about Jan 30 - Feb 5",
      "tag": "estimate"
     }
    ],
-   "gap": ""
+   "gap": "",
+   "prs": [
+    562
+   ]
   },
   {
-   "id": "7.0071",
-   "section": "Part and plate",
-   "heading": "On the T3 plate, the day differs",
-   "say": "On the three-bar plate, the same day differs in places. More powder, more than three times the gas, and the plate and its rod come out together, lifted 104 mm, after the cover-slide holder comes off. Its overflow wants emptying twice mid-build, and nothing says how.",
+   "id": "7.0077",
+   "section": "Normal operation · bars in both orientations",
+   "heading": "Three blanks in a row",
+   "say": "Each blank is 104 by 13 by 8 millimeters, upright on a 3 millimeter solid base: 107 millimeters of build, 3,567 layers. Three fit in a row on the 39.6 millimeter plate, along the stroke and across the gas, so no bar sits in another's plume.",
+   "visual": {
+    "type": "image",
+    "path": "desktop-lpbf/fast-track/video/every-step/ch7/assets/v40-layout.png"
+   },
+   "facts": [
+    {
+     "k": "Blank",
+     "v": "104 × 13 × 8 mm",
+     "tag": "source"
+    },
+    {
+     "k": "Build",
+     "v": "107 mm, 3,567 layers",
+     "tag": "model"
+    },
+    {
+     "k": "To the edge",
+     "v": "3.45 mm",
+     "tag": "model"
+    },
+    {
+     "k": "Blade drag",
+     "v": "3.8 µm deflection",
+     "tag": "model"
+    },
+    {
+     "k": "Supports",
+     "v": "none: a solid base",
+     "tag": "source"
+    }
+   ],
+   "gap": "",
+   "prs": [
+    562
+   ]
+  },
+  {
+   "id": "7.0078",
+   "section": "Normal operation · bars in both orientations",
+   "heading": "The tall build's powder: one fill",
+   "say": "The tall build doses about 323 grams, two thirds of a half-kilogram lot, from its own hopper, which holds 370: no refill. A tall T3 for both orientations would have taken 1,472 grams and eight refills, which is why it was rejected.",
+   "visual": {
+    "type": "image",
+    "path": "desktop-lpbf/fast-track/video/every-step/ch7/assets/modules-powder.png"
+   },
+   "facts": [
+    {
+     "k": "Tall Ø40",
+     "v": "323 g of 370 g",
+     "tag": "model"
+    },
+    {
+     "k": "Its hopper",
+     "v": "MK-41, ~275 cm³, not drawn",
+     "tag": "gap"
+    },
+    {
+     "k": "ftctl's check",
+     "v": "323 g dosed over 3567 layers (0.65 of a 0.5 kg lot)",
+     "tag": "model"
+    },
+    {
+     "k": "A tall T3",
+     "v": "1,472 g, 8 refills",
+     "tag": "model"
+    }
+   ],
+   "gap": "Not drawn yet: the tall module's MK-41 hopper (an estimate of about 275 cm³)",
+   "prs": [
+    562
+   ]
+  },
+  {
+   "id": "7.0079",
+   "section": "Normal operation · bars in both orientations",
+   "heading": "10.6 hours: past a working day",
+   "say": "Three vertical bars take 10.6 hours of scanning and recoating on the used stage, before any dwell, so the build runs past a working day. The module plan says run it on a long attended day, or pause it overnight with the bars in their top grips. But holds are off by default, and the procedures say never leave a build in hold.",
+   "visual": {
+    "type": "image",
+    "path": "desktop-lpbf/fast-track/video/every-step/ch7/assets/build-hours.png"
+   },
+   "facts": [
+    {
+     "k": "Tall Ø40",
+     "v": "10.6 h, no dwell",
+     "tag": "model"
+    },
+    {
+     "k": "With the X-LSM150B",
+     "v": "7.0 h",
+     "tag": "model"
+    },
+    {
+     "k": "Gauge to +30 K",
+     "v": "17.1 h builds",
+     "tag": "model"
+    },
+    {
+     "k": "Hold limit",
+     "v": "10 h (PR 510)",
+     "tag": "source"
+    },
+    {
+     "k": "Overnight",
+     "v": "not allowed yet (PR 505)",
+     "tag": "source"
+    }
+   ],
+   "gap": "Conflict: PR 562 pauses the tall build overnight; PR 505 allows no overnight build or hold",
+   "prs": [
+    505,
+    510,
+    561,
+    562
+   ]
+  },
+  {
+   "id": "7.0080",
+   "section": "Normal operation · bars in both orientations",
+   "heading": "The tall build on one cylinder",
+   "say": "At full flow through every recoat, which is ftctl's default, the tall build takes 1.56 cylinders, and FT-1 has one. With the flow down between scans it takes 0.63. So routine bars need the low flow turned on, which needs a build that shows the gas sheet recovers in time.",
+   "visual": {
+    "type": "image",
+    "path": "desktop-lpbf/fast-track/video/every-step/ch7/assets/gas-cylinders.png"
+   },
+   "facts": [
+    {
+     "k": "Full flow",
+     "v": "14.8–14.9 std m³",
+     "tag": "model"
+    },
+    {
+     "k": "Low between scans",
+     "v": "5.9–6.0 std m³",
+     "tag": "model"
+    },
+    {
+     "k": "Cylinders",
+     "v": "1.56 or 0.63",
+     "tag": "model"
+    },
+    {
+     "k": "Low flow",
+     "v": "off by default",
+     "tag": "source"
+    },
+    {
+     "k": "Settle it",
+     "v": "an anemometer bench test",
+     "tag": "source"
+    }
+   ],
+   "gap": "Not shown yet: that the gas sheet recovers between scans, so the low flow can be turned on",
+   "prs": [
+    510,
+    561,
+    562
+   ]
+  },
+  {
+   "id": "7.0081",
+   "section": "Normal operation · bars in both orientations",
+   "heading": "The tall tube runs hot",
+   "say": "The tall module's tube is one piece with its 200 °C well top, so it carries the heat down: its coolest point in the plate's travel is 168-183 °C, and it draws 37-105 W. Its seals sit at 167-193 °C, inside their 200 °C rating only up to a 200 °C set point. Under the box it gets a guard and a hot-surface label.",
+   "visual": {
+    "type": "image",
+    "path": "desktop-lpbf/fast-track/video/every-step/ch7/assets/pr562-section-top.png",
+    "caption": "The tall well top and its Ø52 tube through port plate T (PR 562's CAD)"
+   },
+   "facts": [
+    {
+     "k": "Tube, coolest",
+     "v": "168-183 °C",
+     "tag": "model"
+    },
+    {
+     "k": "Draws",
+     "v": "37-105 W",
+     "tag": "model"
+    },
+    {
+     "k": "Seals",
+     "v": "167-193 °C",
+     "tag": "model"
+    },
+    {
+     "k": "Set point, at most",
+     "v": "200 °C",
+     "tag": "source"
+    },
+    {
+     "k": "Under the box",
+     "v": "a guard, a label",
+     "tag": "estimate"
+    }
+   ],
+   "gap": "",
+   "prs": [
+    562
+   ]
+  },
+  {
+   "id": "7.0082",
+   "section": "Normal operation · bars in both orientations",
+   "heading": "Heat in the bars",
+   "say": "Each upright bar is a fin fed at its tip: its top runs about 83 K over the plate, and the gauge was about 48 K over while it was built. Holding it to 30 K would need 17 second layers. So compare both orientations after the same stress relief, for example 300 °C for 2 h.",
+   "visual": {
+    "type": "list",
+    "title": "The vertical bars' heat (PR 562)",
+    "rows": [
+     {
+      "text": "Each bar takes, averaged",
+      "value": "12.3 W",
+      "tag": "model"
+     },
+     {
+      "text": "Top over the plate",
+      "value": "83 K",
+      "tag": "model"
+     },
+     {
+      "text": "Gauge, while built",
+      "value": "+48 K",
+      "tag": "model"
+     },
+     {
+      "text": "To hold +30 K",
+      "value": "17.3 s layers, 17.1 h",
+      "tag": "model"
+     },
+     {
+      "text": "Then",
+      "value": "the same stress relief, 300 °C for 2 h",
+      "tag": "estimate"
+     }
+    ]
+   },
+   "facts": [
+    {
+     "k": "Why",
+     "v": "orientation vs. time at heat"
+    },
+    {
+     "k": "First mode, a bar",
+     "v": "620 Hz",
+     "tag": "model"
+    }
+   ],
+   "gap": "",
+   "prs": [
+    562
+   ]
+  },
+  {
+   "id": "7.0083",
+   "section": "Normal operation · bars in both orientations",
+   "heading": "Flat bars on the T3: one at a time",
+   "say": "The T3 builds the flat bars, 367 layers. Three bars a build need 1.7 to 2.2 cylinders, so on FT-1's one cylinder it builds one bar at a time: 2.4 hours and 0.66 of a cylinder, with the low flow. Three at once wait for the hygienist's OK for a header.",
+   "visual": {
+    "type": "image",
+    "path": "desktop-lpbf/fast-track/img/cad-ft-1-bed-t3.png",
+    "caption": "The T3 bed in FT-1 (CAD)"
+   },
+   "facts": [
+    {
+     "k": "One bar",
+     "v": "2.4 h, 0.61–0.66 cyl, low flow",
+     "tag": "model"
+    },
+    {
+     "k": "At full flow",
+     "v": "1.13–1.18 cylinder",
+     "tag": "model"
+    },
+    {
+     "k": "Three bars",
+     "v": "1.7–1.7–2.2 cyl",
+     "tag": "model"
+    },
+    {
+     "k": "Cross-flow",
+     "v": "86 L/min",
+     "tag": "source"
+    },
+    {
+     "k": "First flat bars",
+     "v": "about Feb\n  2-10",
+     "tag": "estimate"
+    }
+   ],
+   "gap": "Open with the industrial hygienist: a header for two cylinders, for three bars a build",
+   "prs": [
+    561,
+    562
+   ]
+  },
+  {
+   "id": "7.0084",
+   "section": "Normal operation · bars in both orientations",
+   "heading": "The T3 hopper is short",
+   "say": "The T3's hopper may not last its build either. The module plan puts three bars at 151 grams against a 168 gram hopper. The audit counts the denser melted layers over the bars and gets 198 g (157-255) grams, above its 175 g brim fill. The fast-track notes themselves say both no refill and one refill.",
    "visual": {
     "type": "table",
-    "title": "The Ø40 coupons against the T3's three bars",
+    "title": "The T3's three-bar build against its hopper",
     "cols": [
-     "",
-     "Ø40, this build",
-     "T3 three-bar plate"
+     "Source",
+     "Needs",
+     "Hopper",
+     "Refill?"
     ],
     "rows": [
      [
-      "Plate",
-      "Ø39.8 disc, 3 × M2 from above",
-      "112 × 51, 2 dowels, 4 × M3 from below"
+      "PR 562's modules.py",
+      "151 g",
+      "168 g",
+      "none"
      ],
      [
-      "Powder",
-      "45–50 g",
-      "164 g, 94 % of a 175 g hopper"
+      "PR 561's audit (R09)",
+      "198 g (157-255) g",
+      "~175 g brim",
+      "a refill or a taller hopper"
      ],
      [
-      "Dose",
-      "parked, 0.11 s",
-      "moving, 0.15 s, ~0.60 g"
+      "fast-track README",
+      "164 g",
+      "~125 cm³",
+      "'without a refill'"
      ],
      [
-      "Cross-flow",
-      "27 L/min",
-      "86 L/min"
-     ],
-     [
-      "Argon a build",
-      "~3.3 m³ (simulated)",
-      "~15 std m³: 2 cylinders + 1"
-     ],
-     [
-      "Layers",
-      "500 (15 mm)",
-      "366 (11 mm)"
-     ],
-     [
-      "Time",
-      "4.4 h of layers (simulated)",
-      "4.06 h, no dwell; 5.5–11.0 h (FE)"
-     ],
-     [
-      "Removal",
-      "the disc lifts out",
-      "plate and rod out 104 mm; slide holder off"
-     ],
-     [
-      "Mid-build",
-      "refill? (not checked)",
-      "a refill; overflow emptied twice"
+      "configurations' powder.md",
+      "164 g",
+      "175 g",
+      "'one refill'"
      ]
     ],
     "tags": [
-     "source",
      "model",
      "model",
      "source",
-     "model",
-     "source",
-     "model",
-     "source",
-     "gap"
+     "source"
     ],
     "full": true
    },
    "facts": [],
-   "gap": "Not written: refilling the T3's hopper and emptying its overflow during a build",
-   "min_s": 11
+   "gap": "Not settled: the T3's hopper against its build; one bar a build needs a third as much",
+   "prs": [
+    561,
+    562
+   ],
+   "min_s": 9
   },
   {
-   "id": "7.0072",
-   "section": "Part and plate",
-   "heading": "The T3's dose and three bars",
-   "say": "The T3 keeps the moving pulse: the vibrator starts at the left park, the stage follows, and it is braked at fifteen hundredths of a second. Three hundred sixty-six layers make the eleven millimeter bars.",
+   "id": "7.0085",
+   "section": "Normal operation · bars in both orientations",
+   "heading": "The T3's dose: the moving pulse",
+   "say": "The T3 keeps the moving pulse: the vibrator starts at the left park, the stage follows, and it is braked at fifteen hundredths of a second. At real particle size the hopper flows about 30 percent faster, so the hopper empties a quarter sooner.",
    "visual": {
     "type": "clip",
     "path": "desktop-lpbf/fast-track/video/v4/out/chapters/ch7-720p.mp4",
@@ -3037,170 +3875,636 @@
     },
     {
      "k": "Layers",
-     "v": "366 of 30 µm",
+     "v": "367 of 30 µm",
      "tag": "source"
     },
     {
      "k": "Bars",
-     "v": "3 × 104 × 13 mm",
+     "v": "104 × 13 × 8 mm",
      "tag": "source"
     }
    ],
-   "gap": ""
+   "gap": "",
+   "prs": [
+    539,
+    561
+   ]
   },
   {
-   "id": "7.0073",
-   "section": "Powder away",
-   "heading": "Reusable powder back to the cabinet",
-   "say": "The sieved powder goes into a clean steel can, labeled with its lot, the builds it has been through, and its time in air. It is a new lot now, kept apart, and dried again before it is used.",
+   "id": "7.0086",
+   "section": "Normal operation · bars in both orientations",
+   "heading": "Bars off the plate",
+   "say": "The bars stand on a solid base with no lattice supports. They come off by wire EDM, the usual way to free tensile bars, at the campus manufacturing shop by work order, or by saw. Then both orientations get the same stress relief before they are machined to the sub-size bar.",
    "visual": {
-    "type": "image",
-    "path": "desktop-lpbf/fast-track/img/cad-safety-inside.png",
-    "caption": "The powder cabinet (CAD)"
+    "type": "list",
+    "title": "Taking the bars off (PRs 562, 505)",
+    "rows": [
+     {
+      "text": "Tall Ø40: three blanks on a 3 mm base",
+      "value": "saw or wire EDM",
+      "tag": "source"
+     },
+     {
+      "text": "T3 bars",
+      "value": "wire EDM, by work order",
+      "tag": "source"
+     },
+     {
+      "text": "Rate, last published (2021)",
+      "value": "$65/h",
+      "tag": "source"
+     },
+     {
+      "text": "Turnaround",
+      "value": "days, not hours",
+      "tag": "estimate"
+     },
+     {
+      "text": "Then",
+      "value": "stress relief, 300 °C for 2 h",
+      "tag": "estimate"
+     },
+     {
+      "text": "Machined to",
+      "value": "E8 sub-size flat bar",
+      "tag": "source"
+     }
+    ]
    },
    "facts": [
     {
-     "k": "Container",
-     "v": "1 gal steel can, lidded",
+     "k": "Asked yet",
+     "v": "no",
+     "tag": "gap"
+    }
+   ],
+   "gap": "Not asked yet: PF's wire EDM for the bars",
+   "prs": [
+    505,
+    562
+   ]
+  },
+  {
+   "id": "7.0087",
+   "section": "Swapping build modules",
+   "heading": "Swapping build modules",
+   "say": "Next, swapping a build module, step by step. A swap is done cold, and takes about 30 minutes plus the purge.",
+   "visual": {
+    "type": "title",
+    "text": "Swapping build modules",
+    "sub": "About 30 min, cold, plus the purge"
+   },
+   "facts": [],
+   "gap": "",
+   "prs": [
+    562
+   ]
+  },
+  {
+   "id": "7.0088",
+   "section": "Swapping build modules",
+   "heading": "What swaps, and what stays",
+   "say": "A module is everything above the drive's clamp: the well, its plate stack, its rod with the leads potted in it, and the port plate that seals the box floor. The drive, the deck, the gas panel, the heater supply and the recoater stay on the machine.",
+   "visual": {
+    "type": "image",
+    "path": "desktop-lpbf/fast-track/video/every-step/ch7/assets/pr562-iso-below.png",
+    "caption": "From below: the tall module and the BYU drive at the bottom of the stroke (PR 562's CAD)"
+   },
+   "facts": [
+    {
+     "k": "Swaps",
+     "v": "well, plate stack, rod, port plate",
      "tag": "source"
     },
     {
-     "k": "Label",
-     "v": "lot, builds, time in air"
+     "k": "Stays",
+     "v": "drive, deck, gas, recoater",
+     "tag": "source"
     },
     {
-     "k": "Before reuse",
-     "v": "test, then dry",
+     "k": "Port",
+     "v": "Ø57 through deck and floor",
+     "tag": "source"
+    },
+    {
+     "k": "Locating",
+     "v": "two Ø6 dowels and four M5 screws",
      "tag": "source"
     },
     {
      "k": "Time",
-     "v": "5–10 min",
+     "v": "about 30 min",
      "tag": "estimate"
     }
    ],
-   "gap": ""
+   "gap": "",
+   "prs": [
+    562
+   ]
   },
   {
-   "id": "7.0074",
-   "section": "Powder away",
-   "heading": "Waste: fines, oversize, wipes",
-   "say": "Fines, sieve oversize, sweepings and wipes stay under argon in small, labeled, bonded containers until they are passivated. Passivation takes hours to overnight. The method, and who takes the waste, is chosen with EHS and the waste contractor.",
+   "id": "7.0089",
+   "section": "Swapping build modules",
+   "heading": "1 · Cool down, then clear the bed",
+   "say": "Swaps happen cold: the plate under 50 °C, and on the tall module the tube too, which runs about 170-190 °C in a build. With the box open, the powder comes out first, with the vacuum listed for aluminum dust.",
+   "visual": {
+    "type": "image",
+    "path": "desktop-lpbf/fast-track/video/every-step/ch7/assets/pr562-section-top.png",
+    "caption": "The tall module's tube, the hottest part under the box (PR 562's CAD)"
+   },
+   "facts": [
+    {
+     "k": "Plate",
+     "v": "under 50 °C",
+     "tag": "source"
+    },
+    {
+     "k": "Tall tube in a build",
+     "v": "170-190 °C",
+     "tag": "model"
+    },
+    {
+     "k": "Vacuum",
+     "v": "NFPA 484, the lab's Nilfisk",
+     "tag": "source"
+    },
+    {
+     "k": "Then",
+     "v": "depowder as for a build"
+    }
+   ],
+   "gap": "Open: whether the lab's Nilfisk is listed for aluminum dust",
+   "prs": [
+    562
+   ]
+  },
+  {
+   "id": "7.0090",
+   "section": "Swapping build modules",
+   "heading": "2 · Release it, from above and below",
+   "say": "Unscrew the well from its standoffs. From below, open the rod clamp, unplug the module, and take out the port plate's four screws. The drive's motor hangs 157 millimeters under the bench top, through a 141 × 117 mm opening.",
+   "visual": {
+    "type": "image",
+    "path": "desktop-lpbf/fast-track/video/every-step/ch7/assets/pr562-iso-below.png",
+    "caption": "The rod clamp, the plug and the port plate are reached from below (PR 562's CAD)"
+   },
+   "facts": [
+    {
+     "k": "Above",
+     "v": "well off its Macor standoffs",
+     "tag": "source"
+    },
+    {
+     "k": "Below",
+     "v": "rod clamp, plug, 4 screws",
+     "tag": "source"
+    },
+    {
+     "k": "Bench opening",
+     "v": "141 × 117 mm",
+     "tag": "model"
+    },
+    {
+     "k": "Motor below the top",
+     "v": "157 mm",
+     "tag": "model"
+    }
+   ],
+   "gap": "Not cut yet: the bench's opening; 162 mm risers are the fallback",
+   "prs": [
+    562
+   ]
+  },
+  {
+   "id": "7.0091",
+   "section": "Swapping build modules",
+   "heading": "3 · Lift it out",
+   "say": "A shallow module goes down: drive the arm to the bottom first, so there is room under the box for its plate stack and rod. The tall module goes up: it must rise 129 millimeters, and nothing touches. Its port plate comes off downward afterward.",
+   "visual": {
+    "type": "image",
+    "path": "desktop-lpbf/fast-track/video/every-step/ch7/assets/lift-out.png"
+   },
+   "facts": [
+    {
+     "k": "Shallow",
+     "v": "217 mm for 187 mm of plate",
+     "tag": "model"
+    },
+    {
+     "k": "Tall: rise",
+     "v": "129.3 mm",
+     "tag": "model"
+    },
+    {
+     "k": "Nothing touches to",
+     "v": "140 mm",
+     "tag": "model"
+    },
+    {
+     "k": "Port plate T",
+     "v": "off downward",
+     "tag": "source"
+    }
+   ],
+   "gap": "",
+   "prs": [
+    562
+   ]
+  },
+  {
+   "id": "7.0092",
+   "section": "Swapping build modules",
+   "heading": "4 · The next module in",
+   "say": "Seat the new module's well on the same Macor standoffs with the same screws, so the powder plane is the same for all three. Fit its port plate on two Ø6 dowels and four M5 screws, its rod in the clamp, and its plug.",
+   "visual": {
+    "type": "clip",
+    "path": "desktop-lpbf/fast-track/video/v4/out/chapters/ch5-720p.mp4",
+    "t0": 160.1,
+    "t1": 164.16,
+    "crop": "v4",
+    "caption": "A well, its heaters and its plate going in (v4's shallow Ø40)"
+   },
+   "facts": [
+    {
+     "k": "Well",
+     "v": "same standoffs, same screws",
+     "tag": "source"
+    },
+    {
+     "k": "Port plate",
+     "v": "two Ø6 dowels and four M5 screws",
+     "tag": "source"
+    },
+    {
+     "k": "Rod",
+     "v": "into the quick clamp",
+     "tag": "source"
+    },
+    {
+     "k": "Plug",
+     "v": "3 Powerpole pairs, 2 TC",
+     "tag": "source"
+    }
+   ],
+   "gap": "",
+   "prs": [
+    562
+   ]
+  },
+  {
+   "id": "7.0093",
+   "section": "Swapping build modules",
+   "heading": "5 · The plug names the module",
+   "say": "The plug carries a 1 percent resistor across two ID pins, which the Pi's analog board reads. Each module has its own: 1 kilohm for the shallow 40, 2.2 for its 25 millimeter sleeve, 4.7 for the T3 and 10 for the tall 40. Unplugged, the pin reads the full 3.3 volts.",
+   "visual": {
+    "type": "image",
+    "path": "desktop-lpbf/fast-track/video/every-step/ch7/assets/module-id.png"
+   },
+   "facts": [
+    {
+     "k": "Read on",
+     "v": "MCC 128, channel 6",
+     "tag": "source"
+    },
+    {
+     "k": "Pull-up",
+     "v": "10 kΩ to 3.3 V",
+     "tag": "source"
+    },
+    {
+     "k": "Tolerance",
+     "v": "±5 %",
+     "tag": "source"
+    },
+    {
+     "k": "Shallow Ø40",
+     "v": "0.30 V",
+     "tag": "model"
+    },
+    {
+     "k": "Tall Ø40",
+     "v": "1.65 V",
+     "tag": "model"
+    }
+   ],
+   "gap": "",
+   "prs": [
+    562
+   ]
+  },
+  {
+   "id": "7.0094",
+   "section": "Swapping build modules",
+   "heading": "ftctl's module registry",
+   "say": "ftctl keeps a registry of the modules: each one's stroke, tallest build, ID resistor, hopper, the flush strokes it needs, and the hottest well its seals allow. The recipe names its bed, and the registry says what that bed can do.",
+   "visual": {
+    "type": "table",
+    "title": "The registry (PR 562's control/ftctl/modules.py)",
+    "cols": [
+     "Module",
+     "Stroke",
+     "Build",
+     "ID",
+     "Hopper",
+     "Flush",
+     "Well max"
+    ],
+    "rows": [
+     [
+      "d40",
+      "20 mm",
+      "15 mm",
+      "1 kΩ",
+      "40 g",
+      "0",
+      "—"
+     ],
+     [
+      "d25",
+      "20 mm",
+      "15 mm",
+      "2.2 kΩ",
+      "40 g",
+      "0",
+      "—"
+     ],
+     [
+      "t3",
+      "20 mm",
+      "15 mm",
+      "4.7 kΩ",
+      "168 g",
+      "0",
+      "—"
+     ],
+     [
+      "v40",
+      "120 mm",
+      "110 mm",
+      "10 kΩ",
+      "370 g",
+      "3",
+      "200 °C"
+     ]
+    ],
+    "tags": [
+     "source",
+     "source",
+     "source",
+     "source"
+    ],
+    "full": true
+   },
+   "facts": [],
+   "gap": "",
+   "prs": [
+    562
+   ],
+   "min_s": 8
+  },
+  {
+   "id": "7.0095",
+   "section": "Swapping build modules",
+   "heading": "MODULE_MISMATCH: before anything moves",
+   "say": "Before the purge, ftctl compares the plug with the recipe. In the simulation, the T3's recipe with the shallow 40 still in stops at once, as does an empty plug, or a recipe taller than its module. Nothing has moved, heated or flowed.",
    "visual": {
     "type": "list",
-    "title": "Waste",
+    "title": "ftctl's refusals, simulated (PR 562)",
     "rows": [
      {
-      "text": "Fines: under argon, small labeled bonded cans",
+      "text": "the shallow Ø40 (first tracks and coupons) is in the machine; ",
+      "tag": "model"
+     },
+     {
+      "text": "no module plugged in: the ID reads open",
+      "tag": "model"
+     },
+     {
+      "text": "the recipe is 15.30 mm tall (510 layers); the shallow Ø40 (fir",
+      "tag": "model"
+     },
+     {
+      "text": "Stages homed, heaters on, argon on",
+      "value": "none",
+      "tag": "model"
+     },
+     {
+      "text": "Tests",
+      "value": "tests/test_modules.py, 13",
+      "tag": "source"
+     }
+    ]
+   },
+   "facts": [
+    {
+     "k": "Code",
+     "v": "MODULE_MISMATCH",
+     "tag": "source"
+    },
+    {
+     "k": "Checked",
+     "v": "before the purge",
+     "tag": "source"
+    },
+    {
+     "k": "ID not wired, BYU drive",
+     "v": "refused",
+     "tag": "source"
+    }
+   ],
+   "gap": "",
+   "prs": [
+    562
+   ]
+  },
+  {
+   "id": "7.0096",
+   "section": "Swapping build modules",
+   "heading": "The tall module's seal limit: 200 °C",
+   "say": "The tall module's seals are FKM, rated to 200 °C. So a recipe that would run its well hotter, counting any block offset, is refused the same way, before anything moves or heats. Seals rated higher would lift the limit, but aren't priced.",
+   "visual": {
+    "type": "list",
+    "title": "Refused: a 250 °C recipe on the tall Ø40 (simulated)",
+    "rows": [
+     {
+      "text": "ftctl says",
+      "value": "the recipe runs the tall Ø40 's well at 250 C",
+      "tag": "model"
+     },
+     {
+      "text": "Its FKM seals allow",
+      "value": "200 °C",
       "tag": "source"
      },
      {
-      "text": "Lidded 5 gal steel waste pail",
-      "value": "in the spill kit",
-      "tag": "source"
+      "text": "Seals at a 200 °C set point",
+      "value": "167-193 °C",
+      "tag": "model"
      },
      {
-      "text": "Passivation",
-      "value": "hours to overnight",
-      "tag": "estimate"
-     },
-     {
-      "text": "Method and disposal",
-      "value": "with EHS",
+      "text": "FFKM seals",
+      "value": "not priced",
       "tag": "gap"
      }
     ]
    },
    "facts": [
     {
-     "k": "Never",
-     "v": "water on loose fines"
+     "k": "Code",
+     "v": "MODULE_MISMATCH",
+     "tag": "source"
     },
     {
-     "k": "Who",
-     "v": "EHS and the contractor",
-     "tag": "gap"
+     "k": "Other modules",
+     "v": "no limit",
+     "tag": "source"
     }
    ],
-   "gap": "Open with EHS: how the fines are passivated and who takes them"
+   "gap": "",
+   "prs": [
+    562
+   ]
   },
   {
-   "id": "7.0075",
-   "section": "Powder away",
-   "heading": "The filter: log it after every build",
-   "say": "The exhaust filter holds the build's condensate, and it can ignite on contact with air. After every build log its pressure drop. Changing it is a written procedure of its own, in chapter eight.",
+   "id": "7.0097",
+   "section": "Swapping build modules",
+   "heading": "6 · Home, then the purge and the flush",
+   "say": "Home the drive and close the box. After a swap the tall tube holds 0.138 liters of air under the plate, 1,228 ppm if it mixed into the box. So once the box is below 1.5 percent, ftctl strokes the bare plate 3 times, each leaving 1.6 percent of the old gas: 38 seconds in the simulation.",
    "visual": {
     "type": "image",
-    "path": "desktop-lpbf/fast-track/img/cad-ft-1.png",
-    "caption": "FT-1 (CAD, drawn with the T3 plate)"
+    "path": "desktop-lpbf/fast-track/video/every-step/ch7/assets/deadleg.png"
    },
    "facts": [
     {
-     "k": "Log",
-     "v": "HEPA pressure drop",
+     "k": "Dead leg",
+     "v": "0.138 L",
+     "tag": "model"
+    },
+    {
+     "k": "Flush below",
+     "v": "1.5 % O₂",
      "tag": "source"
     },
     {
-     "k": "Change",
-     "v": "in chapter eight"
+     "k": "Strokes",
+     "v": "3, bare plate",
+     "tag": "source"
     },
     {
-     "k": "Hazard",
-     "v": "fire on air",
+     "k": "Flush, simulated",
+     "v": "38 s",
+     "tag": "model"
+    },
+    {
+     "k": "Purge valve",
+     "v": "later, only if needed",
      "tag": "source"
     }
    ],
-   "gap": ""
+   "gap": "",
+   "prs": [
+    562
+   ]
   },
   {
-   "id": "7.0076",
-   "section": "Powder away",
-   "heading": "End of the day",
-   "say": "At the end of the day: the laser off and keyed off, the argon closed at the cylinders, powder and waste in closed, labeled metal containers. Log anything unusual in the build log, and any stop in the downtime log.",
+   "id": "7.0098",
+   "section": "Swapping build modules",
+   "heading": "The rod's own pocket",
+   "say": "The CAD found one more pocket the strokes can't sweep: 13 milliliters inside the hollow rod, open under the plate through the lead grooves. So the rod's top end is potted around the leads, as its bottom is.",
    "visual": {
-    "type": "list",
-    "title": "End of the day, and the logs",
-    "rows": [
-     {
-      "text": "Laser off and keyed off"
-     },
-     {
-      "text": "Argon closed at the cylinders"
-     },
-     {
-      "text": "Powder and waste in closed, labeled metal cans",
-      "value": "5 min",
-      "tag": "estimate"
-     },
-     {
-      "text": "Build log, lot record",
-      "value": "2 min",
-      "tag": "estimate"
-     },
-     {
-      "text": "Any stop: a row in the downtime log",
-      "tag": "source"
-     }
-    ]
+    "type": "image",
+    "path": "desktop-lpbf/fast-track/video/every-step/ch7/assets/pr562-section-bottom.png",
+    "caption": "The rod under the plate at the bottom of the stroke (PR 562's CAD)"
    },
    "facts": [
     {
-     "k": "Time",
-     "v": "5–7 min",
-     "tag": "estimate"
+     "k": "In the rod",
+     "v": "13 mL",
+     "tag": "model"
     },
     {
-     "k": "Logs",
-     "v": "build, lot, downtime"
+     "k": "Around the rod",
+     "v": "0.138 L",
+     "tag": "model"
+    },
+    {
+     "k": "Fix",
+     "v": "pot the rod's top end",
+     "tag": "source"
     }
    ],
-   "gap": ""
+   "gap": "",
+   "prs": [
+    562
+   ]
   },
   {
-   "id": "7.0077",
+   "id": "7.0099",
+   "section": "Swapping build modules",
+   "heading": "7 · The module's own parts",
+   "say": "Last, each module needs its own hopper, its nozzle and collector, and its parks for the recoater. The tall 40 shares the shallow one's nozzle and flow; the T3 has its own nozzle and regulator at 86 liters a minute.",
+   "visual": {
+    "type": "table",
+    "title": "Each module's own parts (PR 562)",
+    "cols": [
+     "",
+     "shallow Ø40",
+     "tall Ø40",
+     "T3"
+    ],
+    "rows": [
+     [
+      "hopper",
+      "MK-08, 30 cm³",
+      "MK-41, ~275 cm³",
+      "MK-28, 125 cm³"
+     ],
+     [
+      "parks",
+      "-31.1 / +35.5 mm",
+      "-41.1 / +45.5 mm",
+      "-64 / +76.5 mm"
+     ],
+     [
+      "gas",
+      "27 L/min, Ø40 nozzle",
+      "the same",
+      "86 L/min, T3 nozzle"
+     ],
+     [
+      "heaters",
+      "6 × 50 W, 12.5 A",
+      "6 × 50 W, 12.5 A",
+      "8 × 50 W, 16.7 A"
+     ],
+     [
+      "port plate",
+      "S",
+      "T",
+      "S"
+     ]
+    ],
+    "tags": [
+     "source",
+     "source",
+     "source",
+     "source",
+     "source"
+    ],
+    "full": true
+   },
+   "facts": [],
+   "gap": "",
+   "prs": [
+    562
+   ],
+   "min_s": 8
+  },
+  {
+   "id": "7.0100",
    "section": "The robot",
    "heading": "FT-1 has no robot",
-   "say": "In FT-1's design, no robot takes part in a build. The fast track dropped robot features for the first print: every axis is under Python control now, and robot features come later. So every hands-on step in this chapter is a person's.",
+   "say": "In FT-1's design, no robot takes part in a build or a swap. Every axis is under Python control now, and robot features come later. So every hands-on step in this chapter is a person's.",
    "visual": {
     "type": "list",
     "title": "What the fast-track README says",
@@ -3216,8 +4520,8 @@
       "tag": "source"
      },
      {
-      "text": "'Python control of every axis now;",
-      "value": "robot features later'",
+      "text": "A module swap by robot",
+      "value": "not designed",
       "tag": "source"
      },
      {
@@ -3241,86 +4545,14 @@
    "gap": ""
   },
   {
-   "id": "7.0078",
-   "section": "The robot",
-   "heading": "What a robot would do, in PR 266's design",
-   "say": "PR 266's low-profile machine does have a robot design: an arm with a two-finger gripper and a camera on a mobile base. Its simulated jobs take 8 to 31 seconds each. None of these exist on FT-1.",
-   "visual": {
-    "type": "table",
-    "title": "PR 266's robot jobs, simulated (analysis/out/robot/ops_r6b.md)",
-    "cols": [
-     "Job",
-     "Time"
-    ],
-    "rows": [
-     [
-      "Plate out, drawbar",
-      "24.7 s"
-     ],
-     [
-      "Overflow jar out",
-      "22.7 s"
-     ],
-     [
-      "Cover-slide drawer out",
-      "27.5 s"
-     ],
-     [
-      "Chamber vacuum, 3 lanes",
-      "31.2 s"
-     ],
-     [
-      "Reservoir out",
-      "23.6 s"
-     ],
-     [
-      "Build module out",
-      "26.0 s"
-     ],
-     [
-      "Guard door open",
-      "8.2 s"
-     ]
-    ],
-    "tags": [
-     "model",
-     "model",
-     "model",
-     "model",
-     "model",
-     "model",
-     "model"
-    ]
-   },
-   "facts": [
-    {
-     "k": "Arm",
-     "v": "UR12e, 2F-85, D405, MiR250",
-     "tag": "source"
-    },
-    {
-     "k": "Machine",
-     "v": "PR 266's, not FT-1",
-     "tag": "source"
-    },
-    {
-     "k": "Times",
-     "v": "fixed speeds",
-     "tag": "estimate"
-    }
-   ],
-   "gap": "",
-   "min_s": 8
-  },
-  {
-   "id": "7.0079",
+   "id": "7.0101",
    "section": "The robot",
    "heading": "Could an arm reach FT-1's hopper?",
-   "say": "PR 474's study put an arm against FT-1 as drawn, at the three-bar plate's hopper. With the lid at 21 degrees, a powder bottle collides, but a 260 mm fill lance reaches the hopper with 4 mm to spare, and gets back out only with the arm bolted to the bench. Its note: FT-1 has no robot features yet, so a larger door would change all of this.",
+   "say": "An earlier study put an arm against FT-1 as drawn, at the T3's hopper. With the lid at 21 degrees a powder bottle collides, but a 260 millimeter fill lance reaches the hopper with 4 millimeters to spare. FT-1 has no robot features yet, so a larger door would change all of this.",
    "visual": {
     "type": "image",
     "path": "desktop-lpbf/fast-track/video/every-step/ch7/assets/robot-reach-lance.png",
-    "caption": "PR 474, MuJoCo: a UR10e on a MiR250, 260 mm lance at the T3 hopper, lid at 21°"
+    "caption": "MuJoCo: a UR10e on a MiR250, 260 mm lance at the T3 hopper, lid at 21°"
    },
    "facts": [
     {
@@ -3339,23 +4571,18 @@
      "tag": "model"
     },
     {
-     "k": "Way out",
-     "v": "only with the arm on the bench",
-     "tag": "model"
-    },
-    {
      "k": "Status",
-     "v": "PR 474, merged Dec 17",
+     "v": "PR 474, merged",
      "tag": "source"
     }
    ],
-   "gap": "Not in FT-1's design: any robot step. PR 474's study opened the lid to 21°, not its full 25°"
+   "gap": "Not in FT-1's design: any robot step"
   },
   {
-   "id": "7.0080",
+   "id": "7.0102",
    "section": "The robot",
    "heading": "The feed, in MuJoCo: motors only",
-   "say": "The same study timed the feed in MuJoCo, motors only: about three and a half seconds a recoat on the 40 mm bed. The clip shows a dose-chamber variant on the T3 that was not adopted; FT-1 keeps the vibrated hopper.",
+   "say": "The same study timed the feed in MuJoCo, motors only: about three and a half seconds a recoat on the 40 millimeter bed. The clip shows a dose-chamber variant on the T3 that was not adopted; FT-1 keeps the vibrated hopper.",
    "visual": {
     "type": "clip",
     "path": "/tmp/es/ch7/feed_piston_t3_x2.mp4",
@@ -3387,10 +4614,10 @@
    "gap": ""
   },
   {
-   "id": "7.0081",
+   "id": "7.0103",
    "section": "Wrap-up",
    "heading": "The time ledger",
-   "say": "Added up: 58 to 89 minutes of preparation, 5 h 44 min of machine time, and 51 to 85 minutes to unload. A new lot adds the dose calibration. Removing the coupons and reconditioning the disc have no time yet.",
+   "say": "Added up for the first build: 68 to 99 minutes of preparation, 6 h 01 min of machine time, and 58 to 97 minutes to unload. A new lot adds the calibration, the coupons take time at the saw, and a module swap takes about half an hour plus the purge.",
    "visual": {
     "type": "table",
     "title": "One build, by who does it",
@@ -3401,9 +4628,9 @@
     ],
     "rows": [
      [
-      "Preparation, 12 steps",
+      "Preparation, 11 steps",
       "a person",
-      "58–89 min"
+      "68–99 min"
      ],
      [
       "Dose calibration, a new lot only",
@@ -3413,84 +4640,98 @@
      [
       "Purge, heat, home",
       "ftctl",
-      "17 min"
-     ],
-     [
-      "Arming",
-      "a person",
-      "1 min"
+      "19 min"
      ],
      [
       "500 layers",
+      "ftctl; a person in the room",
+      "4 h 27 min"
+     ],
+     [
+      "Cool and a timed vent",
       "ftctl",
-      "4 h 21 min"
+      "75 min"
      ],
      [
-      "Cool and vent",
-      "ftctl",
-      "66 min"
-     ],
-     [
-      "Unloading, 6 steps",
+      "Unloading, 3 steps",
       "a person",
-      "51–85 min"
+      "58–97 min"
      ],
      [
-      "Coupons off the disc; disc reconditioned",
-      "a person",
-      "not estimated"
+      "Coupons off at the saw",
+      "a trained operator",
+      "30-60 min"
+     ],
+     [
+      "A module swap",
+      "a person; ftctl checks",
+      "~30 min + purge"
+     ],
+     [
+      "The tall Ø40's three bars",
+      "ftctl; a person in the room",
+      "10.6 h + dwell"
      ]
     ],
     "tags": [
      "estimate",
      "estimate",
      "model",
-     "estimate",
      "model",
      "model",
      "estimate",
-     "gap"
+     "estimate",
+     "estimate",
+     "model"
     ]
    },
    "facts": [],
    "gap": "",
-   "min_s": 9
+   "prs": [
+    505,
+    562
+   ],
+   "min_s": 10
   },
   {
-   "id": "7.0082",
+   "id": "7.0104",
    "section": "Wrap-up",
    "heading": "The biggest gaps in operation",
-   "say": "These are the gaps this chapter found. Most are procedures nobody has written yet, and a few are tools missing from the parts list. Each one is a place to comment.",
+   "say": "These are the gaps this chapter found. Several are disagreements between open pull requests, which the reviewers can settle. Each one is a place to comment.",
    "visual": {
     "type": "list",
     "title": "Gaps found in chapter 7",
     "rows": [
      {
-      "text": "How the hopper is filled; refill and overflow mid-build",
+      "text": "Ø40 hopper: taller rim, refill pause, or no refill",
       "tag": "gap"
      },
      {
-      "text": "Whether a build may run unattended",
+      "text": "The T3 hopper against its build",
       "tag": "gap"
      },
      {
-      "text": "Spill response and depowdering steps for FT-1",
+      "text": "A third argon cylinder; the low flow between scans",
       "tag": "gap"
      },
      {
-      "text": "Balance, sieve, vacuum oven, bead blaster: not in parts.csv",
+      "text": "The tall build: overnight pause vs. no overnight",
       "tag": "gap"
      },
      {
-      "text": "Coupon removal from the disc; disc reuse limit",
+      "text": "Vacuum oven, sieve, oil: later; no reuse yet",
       "tag": "gap"
      },
      {
-      "text": "Powder reuse limit; passivation and disposal with EHS",
+      "text": "PERMIT RESET button; screw piston backend",
       "tag": "gap"
      },
      {
-      "text": "Routine dwell mode: block at set point or 20 K below",
+      "text": "EHS: storage, waste, the Nilfisk, the bag",
+      "tag": "gap"
+     },
+     {
+      "text": "No in-situ monitoring before the coupons",
       "tag": "gap"
      },
      {
@@ -3502,7 +4743,7 @@
    "facts": [
     {
      "k": "Gaps",
-     "v": "8 kinds",
+     "v": "9 kinds",
      "tag": "gap"
     }
    ],
@@ -3510,10 +4751,10 @@
    "min_s": 10
   },
   {
-   "id": "7.0083",
+   "id": "7.0105",
    "section": "Wrap-up",
    "heading": "Next: maintenance",
-   "say": "That's one full build, from the powder lot to the powder back in its can. Chapter eight picks up with maintenance: the scheduled service, and how to recover from each likely fault.",
+   "say": "That's operation: the first build, bars in both orientations, and swapping modules. Chapter eight picks up with maintenance: the scheduled service, and how to recover from each likely fault.",
    "visual": {
     "type": "title",
     "text": "Next: 8 · Maintenance and failure recovery",
