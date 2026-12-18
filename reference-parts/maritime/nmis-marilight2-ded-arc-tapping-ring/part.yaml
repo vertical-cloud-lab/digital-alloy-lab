@@ -1,0 +1,154 @@
+slug: nmis-marilight2-ded-arc-tapping-ring
+part: Topology-optimized tapping ring for a deck or tank opening, DED-Arc (NMIS, MariLight 2), tested and certified
+  by Lloyd's Register
+catalog_id: nmis-marilight2-ded-arc-tapping-ring
+generated_utc: '2026-12-18T07:27:37Z'
+fidelity:
+  grade: D
+  reason: no dimension or alloy is published (S1-S3); the layout follows the project photo of a DED-Arc ring (S2),
+    which shows nothing of known size, so every dimension is an estimate.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: DED-Arc (wire-arc directed energy deposition) at the NMIS Digital Factory (S1, S3)
+material: Low-carbon steel
+sources:
+  S1:
+    title: 'MariLight 2: advancing sustainable maritime through large-scale additive manufacturing (LSAM), case
+      study'
+    org: National Manufacturing Institute Scotland (NMIS)
+    date: '2025'
+    url: https://nmis.scot/what-we-do/case-studies/marilight2advancingsustainablemaritimethroughlarge-scaleadditivemanufacturinglsam/
+    license: copyrighted, cited only
+    used_for: DED-Arc tapping ring, topology-optimized by Altair; hydrostatic and leak tests at Malin's facility
+      witnessed by Lloyd's Register, no leaks under sustained pressure, met the maritime acceptance criteria; aimed
+      at service by 2027; funded by the Department for Transport's Clean Maritime Demonstration Competition (read
+      through the lab's network)
+  S2:
+    title: MariLight 2.0 completes second phase, proving AM's maritime potential
+    org: Metal AM magazine
+    date: '2025-08-28'
+    url: https://www.metal-am.com/marilight-2-0-completes-second-phase-proving-ams-maritime-potential/
+    license: copyrighted, cited only (photos courtesy Malin Marine Consultants/NMIS)
+    used_for: the tapping ring 'used to reinforce openings cut into vessel decks or tanks and provide secure access
+      points'; photo of a flat DED-Arc ring with four inward lobes on a fixture table, with a person's hands beside
+      it (read for layout and a rough size; nothing of known size)
+  S3:
+    title: Malin Marine Consultants and NMIS complete MariLight 2.0 with verified emissions and lead time reductions
+    org: 3D Printing Industry
+    date: '2025-09-02'
+    url: https://3dprintingindustry.com/news/malin-marine-consultants-and-nmis-complete-marilight-2-0-with-verified-emissions-and-lead-time-reductions-243943/
+    license: copyrighted, cited only
+    used_for: made by DED-Arc at the NMIS Digital Factory; Lloyd's Register witnessed the trials and certified the
+      ring (as quoted)
+dimensions:
+  od:
+    value: 380.0
+    unit: mm
+    source: 'est.: the S2 photo; the ring spans about four hand widths (no object of known size)'
+    uncertainty: +-80 mm
+  t:
+    value: 15.0
+    unit: mm
+    source: 'est.: the S2 photo shows a flat ring a few weld beads high'
+    uncertainty: +-8 mm
+  open_d:
+    value: 245.0
+    unit: mm
+    source: 'est.: S2 photo, the opening between lobes is about 0.65 of the outside diameter'
+    uncertainty: +-50 mm
+  tip_gap:
+    value: 140.0
+    unit: mm
+    source: 'est.: S2 photo, opposite lobe tips about 0.37 of the outside diameter apart'
+    uncertainty: +-40 mm
+  n_lobes:
+    value: 4
+    unit: lobes
+    source: 'S2 photo: four inward lobes at about 90 deg'
+    uncertainty: +-0
+  lobe_w:
+    value: 95.0
+    unit: mm
+    source: 'est.: S2 photo, a lobe is about a quarter of the outside diameter wide'
+    uncertainty: +-30 mm
+  tap_d:
+    value: 10.2
+    unit: mm
+    source: 'est.: tap drill for an M12 stud in each lobe; the photo shows the ring before machining, with no holes'
+    uncertainty: +-3 mm
+  tap_depth:
+    value: 12.0
+    unit: mm
+    source: 'est.: blind tapped hole, so the deck or tank stays tight'
+    uncertainty: +-4 mm
+  root_r:
+    value: 12.0
+    unit: mm
+    source: 'est.: blend where a lobe meets the ring (topology-optimized shapes have no sharp roots)'
+    uncertainty: +-8 mm
+plausible_features:
+- a flat ring 380 mm across and 15 mm thick (est.)
+- a 245 mm opening with four inward lobes, tips 140 mm apart
+- blind M12 tapped holes in the lobes for an access cover's studs (assumed from the name)
+- ship structural steel (est.; the alloy is not published)
+pins_down:
+- a topology-optimized tapping ring that reinforces an opening in a vessel's deck or tank (S2)
+- made by DED-Arc at NMIS (S1, S3); hydrostatic and leak tests witnessed by Lloyd's Register, no leaks, met the
+  acceptance criteria (S1); certified by Lloyd's Register (S3)
+- flat ring with four inward lobes (S2 photo)
+still_guessed:
+- every dimension
+- the alloy
+- whether and where the ring is tapped
+- how it is welded in
+model:
+  bbox_mm:
+  - 380.0
+  - 378.937
+  - 15.0
+  volume_mm3: 1219105.9
+  valid_solid: true
+  mass_g_in_original_material: 9570.0
+  mass_g_in_AlSi10Mg: 3255.0
+  stl_triangles: 1720
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.124
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 380.0
+      - 378.94
+      height_mm: 15.0
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.0942
+      up_axis: z
+      footprint_dia_mm: 380.0
+      height_mm: 15.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.0547
+      up_axis: z
+      footprint_dia_mm: 380.0
+      height_mm: 15.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: T3 (112 x 51 mm, 11 mm tall)
+  best_scale: 0.124
+  fine_features:
+  - none flagged
+  verdict: does not fit full size; best is 0.124x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section)
+files:
+  step: nmis-marilight2-ded-arc-tapping-ring.step
+  stl: nmis-marilight2-ded-arc-tapping-ring.stl
+  render: render.png
+notes: 'One of the few printed hull-structure parts tested under a class society''s eye: Lloyd''s Register witnessed
+  the hydrostatic and leak tests and then certified the ring (S1, S3). The project reports cuts of up to 10 % in
+  emissions and 90 % in lead time and up to 13 % in vessel weight (S1, S2); those are project-level figures, not
+  the ring''s. BAE Systems and Caley Ocean Systems were partners (S1). The photo''s caption does not say the ring
+  shown is the tested part; it is the project''s only DED-Arc component.'
+section_suggestion: a full-size 11 mm slab through one lobe and the ring band (108 x 47 mm) fits T3 and shows the
+  lobe root

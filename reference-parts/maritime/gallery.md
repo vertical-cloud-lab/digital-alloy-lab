@@ -1,8 +1,8 @@
 # Gallery: CAD reconstructions of real maritime and naval metal-AM parts
 
-99 reconstructions of the 99 parts in [`catalog.md`](catalog.md) (issue 574). Each render is our own CadQuery model (isometric view and half section, cut faces orange), not a photo of the part. Click a render for the part's `RECONSTRUCTION.md`: sources, method, every dimension with its source and uncertainty, and how to print it on FT-1.
+100 reconstructions of the 100 parts in [`catalog.md`](catalog.md) (issue 574). Each render is our own CadQuery model (isometric view and half section, cut faces orange), not a photo of the part. Click a render for the part's `RECONSTRUCTION.md`: sources, method, every dimension with its source and uncertainty, and how to print it on FT-1.
 
-**Fidelity grades:** A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known dimension; D envelope or plausible shape. Counts: A 0, B 3, C 34, D 62.
+**Fidelity grades:** A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known dimension; D envelope or plausible shape. Counts: A 0, B 3, C 34, D 63.
 
 **FT-1:** 0 fit a bed at full size; the rest list the largest scale that fits and a full-size section that does (beds: T3 plate 112 × 51 mm with 11 mm builds, Ø40 plate with 15 mm builds, Ø25 sleeve; 2 mm margin assumed).
 
@@ -605,7 +605,7 @@ Sources: [S1](https://pressreleases.eagle.org/news/abs-approves-3d-printed-spare
 
 ## hull-deck
 
-8 parts.
+9 parts.
 
 ### Copper-nickel deck drain assembly, Virginia-class submarine Oklahoma (SSN 802), Newport News Shipbuilding
 
@@ -646,6 +646,14 @@ Sources: [S1](https://www.dnv.com/news/2021/keppel-receives-dnv-verification-cer
 **Grade C** · WAAM (wire-arc DED) [S1] · Al 5356 · 4000 × 472 × 649 mm · FT-1: 0.023x on T3 · status: fabricated and demonstrated [S1] · regulator: none stated · [`mx3d-km-yachtbuilders-waam-aluminum-keel/`](mx3d-km-yachtbuilders-waam-aluminum-keel/RECONSTRUCTION.md)
 
 Sources: [S1](https://doi.org/10.3390/met16060596) Review of additive manufacturing in marine and offshore applications (Metals 16:596) · [S2](edison/commercial-offshore-class/answer.md) Edison Scientific search summary (this repo) · [S4](https://www.3dnatives.com/en/a-3d-printed-aluminum-boat-keel-150920214/) MX3D Uses WAAM to Make a 3D Printed Aluminum Boat Keel · [S5](https://mx3d.com/keel/) Aluminium Bulb keel (MX3D case page)
+
+### Topology-optimized tapping ring for a deck or tank opening, DED-Arc (NMIS, MariLight 2), tested and certified by Lloyd's Register
+
+[<img src="nmis-marilight2-ded-arc-tapping-ring/render.png" width="640" alt="render of nmis-marilight2-ded-arc-tapping-ring">](nmis-marilight2-ded-arc-tapping-ring/RECONSTRUCTION.md)
+
+**Grade D** · DED-Arc (wire-arc directed energy deposition) [S1][S3] · Low-carbon steel · 380 × 379 × 15 mm · FT-1: 0.12x on T3 · status: Tested and certified (2025); the project aimed to have it in · regulator: Lloyd's Register · [`nmis-marilight2-ded-arc-tapping-ring/`](nmis-marilight2-ded-arc-tapping-ring/RECONSTRUCTION.md)
+
+Sources: [S1](https://nmis.scot/what-we-do/case-studies/marilight2advancingsustainablemaritimethroughlarge-scaleadditivemanufacturinglsam/) MariLight 2: advancing sustainable maritime through large-scale additive manufacturing (LS · [S2](https://www.metal-am.com/marilight-2-0-completes-second-phase-proving-ams-maritime-potential/) MariLight 2.0 completes second phase, proving AM's maritime potential · [S3](https://3dprintingindustry.com/news/malin-marine-consultants-and-nmis-complete-marilight-2-0-with-verified-emissions-and-lead-time-reductions-243943/) Malin Marine Consultants and NMIS complete MariLight 2.0 with verified emissions and lead 
 
 ### Helicopter hangar door proximity switch bracket (DDG 97, DDG 111): typical right-angle bracket for an M18 sensor
 
