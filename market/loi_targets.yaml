@@ -1238,8 +1238,8 @@ targets:
       requirements, material allowables targets, access to its supplier-qualification process; possible test support
     likelihood: 4
     likelihood_reason: >-
-      Phoenix is in the Intermountain West, and it works with outside printers (Sintavia, Velo3D) and with a university
-      on a printed combustor (ASCENT 070); a large OEM with no BYU link found.
+      Regional (Phoenix) and works with outside printers (Sintavia, Velo3D) and a university (ASCENT 070); a large OEM
+      with no BYU link found.
     value: 3
     value_reason: >-
       Designs combustors and fuel injectors for its engines and APUs and co-designed a single-piece printed combustor,
@@ -1920,9 +1920,8 @@ targets:
       of contact on an AFWERX Phase II memorandum.
     likelihood: 4
     likelihood_reason: >-
-      Regional; BYU (Sept 2022, with Hill personnel) and USU (May 2023, with the Air Force Sustainment Center engineering
-      directorate in Ogden) hold five-year education partnership agreements with the Air Force, but a government letter
-      needs command approval.
+      Regional; BYU (2022) and USU (2023) hold five-year Air Force education partnership agreements covering work with
+      Hill, but a government letter needs command approval.
     value: 5
     value_reason: End user of the anchor part, with depot access and replacement data.
     confidence: verified
@@ -1940,9 +1939,11 @@ targets:
       spoke on F-22 parts availability and said more complicated printed parts could cut 60-70 days of depot flow time;
       he did not describe the bracket itself. The 2013 article announced consolidation of F-22 depot work at Ogden over
       31 months, and the work is current: reservists worked on F-22s in the Ogden center's flight test section in 2025,
-      when it was short of staff (DVIDS, Jan 2026). For AFWERX Phase II/D2P2 a CAC-signed government memo is mandatory (see the F-22
-      Division row); this squadron would be the end user, not the customer. The AFWERX 'end-user point of contact' role
-      is from the F-22 Division row's FAQ reading.
+      when it was short of staff (DVIDS, Jan 2026). BYU's agreement (Sept 2022) lets faculty and students work with Hill
+      personnel; USU's (May 2023) is with the Air Force Sustainment Center's engineering directorate in Ogden. For
+      AFWERX Phase II/D2P2 a CAC-signed government memo is mandatory (see the F-22 Division row); this squadron would be
+      the end user, not the customer. The AFWERX 'end-user point of contact' role is from the F-22 Division row's FAQ
+      reading.
   - part_id: P5-kickbracket
     target: Ogden Air Logistics Complex (USAF)
     short_name: Ogden ALC, RAPID lab
@@ -2554,8 +2555,8 @@ targets:
     letter_they_provide: Range measurement under a collaboration or CRADA, and the 2017 reference data.
     likelihood: 3
     likelihood_reason: >-
-      Regional federal lab with history on this part, but its staff may not endorse a product, service or enterprise
-      (5 CFR 2635.702(c)), so the letter can state only an intent to collaborate.
+      Regional federal lab with history on this part; its staff may not endorse (5 CFR 2635.702(c)), so its letter can
+      state only an intent to collaborate.
     value: 4
     value_reason: Owns the test capability that measured the anchor part.
     confidence: verified
