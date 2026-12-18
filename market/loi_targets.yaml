@@ -855,6 +855,58 @@ targets:
       Leander, also north of Austin, so the row says only that. Thread 1 names Firefly among this part's buyers. Not
       confirmed: the injector type and alloy, and Alpha's 2026 flight rate.
   - part_id: P1-injector
+    target: Intuitive Machines
+    unit_or_program: >-
+      VR900 LOX/methane engine (Nova-C lunar landers) and the larger VR3500 engine for cargo landers
+    location: Houston, Texas
+    region: national
+    target_type: in-space-propulsion
+    relation_to_part: >-
+      makes: designs, 3D-prints and tests its VR900 liquid oxygen and liquid methane lander engine in-house. The engine
+      fired in space on IM-1 (Feb 2024) and was qualified for IM-2 after design changes and a full-duration hot fire
+      (Jul 2024); its larger VR3500 engine for cargo landers was fired at Marshall in 2020.
+    role_to_approach: Propulsion engineering lead for the VR900 and VR3500 engines
+    email_hook: >-
+      Intuitive Machines designs, prints and tests its LOX/methane lander engines in-house, so you know which of these
+      features matter.
+    gain: >-
+      Small-lot alloy and parameter screening for printed LOX/methane injector elements, with in-situ monitoring data,
+      as it carries the VR900's design changes into the VR3500.
+    letter_part: >-
+      Printed main-injector face core for a LOX/methane lander engine (test article: the 36 mm shear-coax face core with
+      12 elements and 0.35 mm annular gaps, modeled on NASA MSFC's PC020)
+    letter_volume_hint: >-
+      One VR900 per Nova-C lander: IM-1 reached the Moon in Feb 2024 and IM-2 on 6 Mar 2025, and NASA lists IM-3 for
+      early 2027: https://www.nasa.gov/event/clps-flight-intuitive-machines-im-3
+    letter_qualification_route: >-
+      Intuitive Machines' own engine qualification (a full-duration hot fire, as for IM-2's VR900); NASA-STD-6030 as the
+      reference for printed flight hardware
+    letter_they_provide: Element requirements and acceptance criteria; CT or flow checks of returned coupons
+    likelihood: 2
+    likelihood_reason: >-
+      Public company that prints and tests its engines in-house; no regional or BYU link found.
+    value: 4
+    value_reason: >-
+      Makes printed LOX/methane engines in this part's family, which have taken two landers to the Moon (2024 and 2025).
+    confidence: verified
+    sources:
+    - >-
+      https://satnews.com/2024/07/16/intuitive-machines-im-2-engine-qualification-advances-cargo-class-lander-development/
+    - >-
+      https://techcrunch.com/2024/02/29/intuitive-machines-first-moon-lander-also-broke-ground-with-safer-cheaper-rocket-style-propulsion
+    - https://www.nasa.gov/event/clps-flight-intuitive-machines-im-3
+    - >-
+      https://www.space.com/the-universe/moon/private-intuitive-machines-moon-lander-fell-over-inside-crater-at-lunar-south-pole-photo-reveals
+    notes: >-
+      Intuitive Machines' release of 16 Jul 2024, read through SatNews because the company's own news pages refuse
+      scripts, says the IM-2 VR900 was designed, 3D-printed and tested in-house, that IM-1's engine made the first
+      deep-space ignition of its kind and several restarts, and that the design changes carry into its larger engine;
+      the VR3500 was fired on Marshall's Test Stand 115 in 2020 under a human landing system study contract. TechCrunch
+      (29 Feb 2024) says IM built the VR900 and that it burns liquid oxygen and liquid methane. Not confirmed: whether
+      the injector itself is printed (the release says the engine was), and in what alloy. It fits the LOX/CH4 half of
+      this part's family, not the hydrogen half. IM-2 reached the Moon on 6 Mar 2025 but landed on its side (Space.com);
+      IM-3 (Lunar Vertex) is listed for early 2027 on NASA's page (read 18 Dec 2026).
+  - part_id: P1-injector
     target: Utah State University, Propulsion Research Laboratory
     short_name: USU's Propulsion Research Laboratory
     unit_or_program: Mechanical and Aerospace Engineering; the on-campus BLAST hot-fire facility
