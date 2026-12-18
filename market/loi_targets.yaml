@@ -3589,6 +3589,46 @@ targets:
       printed horn and no space heritage for its horn line were found, so value is 3. Mention the INCUS result only if
       they raise it.
   - part_id: P6-horn
+    target: 3D Systems
+    unit_or_program: >-
+      Application Innovation Group and its aerospace and defense center in Littleton, CO: printed waveguides, filters
+      and antennas
+    location: Littleton, Colorado (aerospace and defense application center)
+    region: intermountain-west
+    target_type: am-service-bureau
+    relation_to_part: >-
+      makes: prints waveguides, filters and antennas for space in AlSi10Mg, 6061-RAM2, Scalmalloy, Ti Gr 23 or copper,
+      and with JPL printed a Ka-band metasurface antenna for smallsats, several thousand elements on one base plate
+      (company page, read 18 Dec 2026). It is expanding its Littleton aerospace and defense center by up to 80,000 sq
+      ft and pursuing America Makes JAQS-SQ certification with NIAR (Jan 2026).
+    role_to_approach: Application Innovation Group lead for passive RF, or the Littleton center's applications manager
+    email_hook: >-
+      3D Systems prints waveguides, filters and antennas for space in AlSi10Mg and other alloys, so you know how fine
+      a printed horn has to be.
+    gain: >-
+      Data on new printable aluminum alloys and fine RF features (corrugations, thin walls) from small monitored
+      builds, to set against its AlSi10Mg and 6061-RAM2 processes.
+    letter_part: Printed aluminum feed horns and waveguide parts (PolarCube 118.75 GHz horn as the benchmark)
+    letter_they_provide: >-
+      Printed comparison parts from its AS9100 process, RF materials data, and co-development time at Littleton
+    likelihood: 3
+    likelihood_reason: >-
+      Regional center that co-develops with customers, but a printer maker that may see a lab printer as a rival;
+      needs an introduction.
+    value: 3
+    value_reason: Prints passive RF parts for space and sells the process; a maker, not a buyer, of horns.
+    confidence: verified
+    sources:
+    - https://www.3dsystems.com/aerospace-defense/radio-frequency-rf-passive-hardware
+    - >-
+      https://3dprintingindustry.com/news/aerospace-defense-set-to-become-3d-systems-fastest-growing-industrial-business-247905/
+    notes: >-
+      Thread 1 names 3D Systems among the bureaus printing RF parts for satellites (with Airbus); the Airbus work was
+      not checked here. Which site prints its RF flight parts was not found: the Littleton center is named for
+      aerospace and defense application development and production (3D Printing Industry, 8 Jan 2026). The JPL antenna
+      is from the RF page, which cites a 2021 IEEE book chapter. Frame the lab as a source of alloy and process data,
+      not a rival printer. The page says its two production sites are AS/EN9100 certified.
+  - part_id: P6-horn
     target: BAE Systems Space & Mission Systems (formerly Ball Aerospace)
     unit_or_program: Weather System Follow-on Microwave (WSF-M) satellite and microwave imager
     location: Boulder, Colorado (spacecraft manufacturing campus)
