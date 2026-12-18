@@ -1,8 +1,8 @@
-# Reverse osmosis pump drive bushing, USS Somerset (LPD 25): flanged hollow cylinder printed and machined aboard (size est.): reconstruction
+# Reverse osmosis pump sprocket bushing, USS Somerset (LPD 25): stainless steel, printed and machined aboard on a hybrid wire DED machine: reconstruction
 
-Bushing or insert between a shaft and the large toothed drive pulley of a reverse osmosis pump that makes the crew's drinking water (S1, S2).
+Split taper bushing that locks the large toothed sprocket of the reverse osmosis pump drive to its shaft; the pump makes the crew's drinking water (S1, S3).
 
-Catalog row `lpd25-ro-pump-drive-bushing` in [`../catalog.md`](../catalog.md). Process Metal hybrid additive/subtractive machine (wire deposition, est.), cut from its baseplate and machined aboard (S1, S2), material 316L. **Fidelity D**: S2's photos show the form (a short hollow cylinder that fits into a toothed pulley's center bore) but no dimension or reference to scale it; every size is an estimate and the flange and key are plausible. Secondary reports say stainless steel; no primary source does.
+Catalog row `lpd25-ro-pump-drive-bushing` in [`../catalog.md`](../catalog.md). Process laser-wire DED on Snowbird Technologies' SAMM Tech (Meltio head with a CNC), cut from its baseplate and machined aboard (S1-S4), material 316L. **Fidelity D**: the form (a split taper bushing with three screw holes and a keyed bore, in a toothed sprocket) is read from public-domain photos (S2, S3), but the only scale is a hand in an 800 px photo (+-25 %); the taper, length, bore and key are estimates.
 
 Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its source), `lpd25-ro-pump-drive-bushing.step` and `lpd25-ro-pump-drive-bushing.stl` (in the [release zip](../README.md#cad-files-step-and-stl); `build.py` regenerates them), [`part.yaml`](part.yaml), [`render.png`](render.png). Rebuild with `python build.py` in the CadQuery environment.
 
@@ -13,55 +13,67 @@ Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its 
 | Id | Source | License | Used for |
 |---|---|---|---|
 | S1 | [3D printer solves engineering challenges onboard USS Somerset](https://www.dvidshub.net/news/476635/3d-printer-solves-engineering-challenges-onboard-uss-somerset) (US Navy via DVIDS, 2024-07-19) | US-gov public domain | a critical component of the reverse osmosis pump shattered; metal hybrid machine; no dimensions |
-| S2 | [Sailor and Marine adjust final fitting of 3D printed component aboard USS Somerset (DVIDS image 8537212)](https://www.dvidshub.net/image/8537212/sailor-and-marine-adjust-final-fitting-3d-printed-component-aboard-uss-somerset) (US Navy via DVIDS, 2024-07-16) | US-gov public domain | the printed part fitted into the center bore of a large toothed pulley, with a smaller toothed pulley on the deck; also images 8537198 and 8537207 |
+| S2 | [Sailor and Marine adjust final fitting of 3D printed component aboard USS Somerset (DVIDS image 8537212)](https://www.dvidshub.net/image/8537212/sailor-and-marine-adjust-final-fitting-3d-printed-component-aboard-uss-somerset) (US Navy via DVIDS, 2024-07-16) | US-gov public domain | the printed part fitted into the center of a large toothed sprocket; also images 8537198 (cutting the baseplate) and 8537207 |
+| S3 | [Impact at RIMPAC: NPS students enhance fleet readiness with 3D printing technology](https://nps.edu/-/impact-at-rimpac-nps-students-enhance-fleet-readiness-with-3d-printing-technology) (Naval Postgraduate School, 2024-08-16) | US-gov public domain | caption of photo 240718-M-M0302-1003: a 3D-printed stainless steel reverse osmosis pump sprocket bushing being installed; the Snowbird hybrid wire DED machine embarked on Somerset in a 10 ft container |
+| S4 | [USS Somerset employs Meltio's metal 3D printing to overcome mission challenge](https://3dprint.com/315190/uss-somerset-employs-meltios-metal-3d-printing-to-overcome-mission-challenge/) (3DPrint.com, 2024-12-12) | copyrighted, cited only | SAMM Tech combines Meltio's wire-laser deposition with a CNC platform for post-processing; photo of the new part installed |
+| S5 | [Edison literature search: dimensions of valves, piping and repairs (wave 9)](../edison/dimensions-valves-piping-repairs/answer.md) (Edison Scientific (this repo), 2026-12-18) | search output | no published dimension; a 2026 NPS symposium paper places the part on SAMM Tech (Meltio wire-DED head, FANUC-controlled CNC) |
+
+Committed reference images (public domain or openly licensed only):
+
+- [`ref-installed.jpg`](ref-installed.jpg): the installed bushing's face in the sprocket hub: the split, the screw holes and the bore, with fingers for scale (S3; US-gov public domain (US Marine Corps photo 240718-M-M0302-1003, cropped to the bushing))
 
 No third-party image that is not public domain or openly licensed is committed; such sources are cited above by link and figure.
 
 ## Method
 
-S2's photos show a short cylinder as tall as it is wide and, fitted by two people, a part going into the center of a large toothed belt pulley. A flanged bushing stands in, with a bore, a keyway and four flange screw holes; the size follows the cylinder's look against the people in the photos.
+S3's photo of the installed part shows a round face set in the hub of a large spoked sprocket, with a radial split line, three screw holes and a central bore, which is the face of a split taper bushing. The face is about 63 px across and the fingers turning a screw in it about 11 px wide (17 mm), so about 100 mm. S2's photos show the printed cylinder about as tall as it is wide on its baseplate. A standard 8 deg taper, a keyed bore and three through holes are drawn.
 
 ## Dimensions
 
 | Dimension | Value | Source | Uncertainty |
 |---|---|---|---|
-| `od` | 90 mm | S2 photos: cylinder fits the pulley's center bore; the large pulley is about 400 mm across (est.), the bore about a quarter of that | +-25 mm |
-| `id` | 60 mm | est.: shaft bore, about two thirds of the OD | +-15 mm |
-| `len` | 80 mm | S2/8537198: about as tall as it is wide | +-20 mm |
-| `flange_od` | 115 mm | est.: retaining flange on one end (typical for a pulley bushing) | +-20 mm |
-| `flange_t` | 8 mm | est. | +-3 mm |
-| `key_w` | 8 mm | est.: standard key for a 60 mm shaft is 18 mm; a small 8 mm key is used for the smaller drive | +-3 mm |
-| `key_d` | 3.5 mm | est. | +-1 mm |
-| `bolts` | 4 - | est.: flange screws | +-2 |
+| `d_face` | 100 mm | S3 photo: face about 63 px across beside fingers about 11 px wide (17 mm) | +-25 % |
+| `taper` | 8 deg | est.: included angle of a standard split taper bushing (Taper-Lock type) | +-2 |
+| `len` | 76 mm | S2 (8537198): the printed cylinder stands about as tall as it is wide; est. after machining | +-20 mm |
+| `bore` | 32 mm | S3 photo: the central bore is about 0.3 of the face | +-8 mm |
+| `key_w` | 10 mm | est.: ISO key for a 30-38 mm shaft | +-2 mm |
+| `key_d` | 3.3 mm | est.: hub keyway depth for a 10 mm key | +-1 mm |
+| `split` | 1.5 mm | S3 photo: a radial split line through the face (saw cut); width est. | +-1 mm |
+| `holes` | 3 - | S3 photo: three screw holes in the face | +-1 |
+| `hole_d` | 9 mm | est.: about a tenth of the face | +-3 mm |
+| `hole_pcd` | 68 mm | S3 photo: holes at about two thirds of the face diameter | +-10 mm |
 
 ## What the evidence pins down
 
-- a shattered RO pump drive component was replaced by a metal part printed on a hybrid machine and machined aboard (S1)
-- the printed part is a short cylinder that fits into the center bore of a toothed pulley (S2)
+- a stainless steel sprocket bushing for the RO pump drive, printed and machined aboard during RIMPAC 2024 (S1, S3)
+- a split face with three screw holes and a central bore, set in the hub of a large toothed sprocket (S3 photo)
+- made on a hybrid wire DED machine (Snowbird Technologies' SAMM Tech, a Meltio wire-laser head with a CNC) (S3, S4)
 
 ## Still guessed
 
-- every dimension
-- whether it is hollow with a keyway and flange
-- alloy
-- **Plausible, not from evidence:** 60 mm bore with a small keyway
-- **Plausible, not from evidence:** a retaining flange with four screw holes
-- **Plausible, not from evidence:** 316L (secondary reports: stainless steel)
+- face diameter (+-25 %)
+- taper, length, bore and key
+- hole size and positions
+- alloy grade
+- **Plausible, not from evidence:** 8 deg included taper (Taper-Lock type) and a 76 mm length
+- **Plausible, not from evidence:** 32 mm bore with a 10 mm key
+- **Plausible, not from evidence:** three 9 mm through holes on a 68 mm circle
+- **Plausible, not from evidence:** 316L as the density key: S3 says stainless steel, and 316L is the usual stainless wire for wire-laser DED
 
 ## Model and FT-1
 
-- Bounding box 115.0 × 115.0 × 80.0 mm, volume 311.9 cm³ (2479.5 g in 316L by handbook density; 832.7 g in AlSi10Mg), valid solid: True.
-- **FT-1:** does not fit full size; best is 0.188x on D40 (39.8 mm, 15 mm tall) (or print a full-size section).
-  - T3 (112 x 51 mm, 11 mm tall): largest scale 0.138 (up axis z, height 80.0 mm)
-  - D40 (39.8 mm, 15 mm tall): largest scale 0.188 (up axis z, height 80.0 mm)
-  - D25 (24.8 mm, 15 mm tall): largest scale 0.181 (up axis z, height 80.0 mm)
-- Fine features: none flagged
-- Full-size section that fits: the whole bushing (115 x 115 x 80 mm) is too big for FT-1; a full-size 40 x 40 x 11 mm sector of the wall and flange, with the keyway, fits T3 or D40
+- Bounding box 100.0 × 100.0 × 76.0 mm, volume 453.6 cm³ (3606.2 g in 316L by handbook density; 1211.1 g in AlSi10Mg), valid solid: True.
+- **FT-1:** does not fit full size; best is 0.197x on D40 (39.8 mm, 15 mm tall) (or print a full-size section).
+  - T3 (112 x 51 mm, 11 mm tall): largest scale 0.145 (up axis z, height 76.0 mm)
+  - D40 (39.8 mm, 15 mm tall): largest scale 0.197 (up axis z, height 76.0 mm)
+  - D25 (24.8 mm, 15 mm tall): largest scale 0.197 (up axis z, height 76.0 mm)
+- Fine features: smallest channel/hole 0.296 mm at 0.197 scale: BELOW FT-1's resolution (< 0.4 mm, est.)
+- Full-size section that fits: the bushing (100 x 100 x 76 mm) is too big for FT-1; an 11 mm slice of the face end, with the split, the keyway and the holes, fits D40 at 0.4x or T3 as a half
 
 ## Printing it on FT-1
 
-115 x 115 x 80 mm: no. Print a quarter-section wall and flange coupon at full size, or the whole bushing at about 0.19x on D40.
+100 x 100 x 76 mm: no. Print an 11 mm slice of the large end at about 0.4x on D40, or half of it at full size on T3.
 
 ## Notes
 
-A placeholder; the size should be refined if the sailors' drawing or a better photo is published.
+Earlier versions drew a flanged insert of estimated size in an unstated metal; the NPS article (S3) names it a stainless steel sprocket bushing. Individuals named in the captions are omitted.

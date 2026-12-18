@@ -817,13 +817,13 @@ Sources: [S1](https://www.stripes.com/theaters/asia_pacific/2022-07-22/navy-3d-p
 
 Sources: [S1](https://www.dvidshub.net/news/549872/navys-mib-program-celebrates-year-focused-effort-strengthen-maritime-industrial-capability-and-capacity) Navy's MIB Program Celebrates Year of Focused Effort to Strengthen Maritime Industrial Cap · [S2](https://www.navy.mil/Press-Office/Press-Releases/display-pressreleases/Article/4580193/navy-removes-bureaucratic-barriers-to-accelerate-3d-printing-and-accelerate-sub/) Navy removes bureaucratic barriers to accelerate 3D printing and accelerate sub ... · [S3](https://www.navsea.navy.mil/Media/News/Article-View/Article/4213160/nswcpd-honors-employees-at-third-quarter-awards-ceremony/) NSWCPD Honors Employees at Third Quarter Awards Ceremony
 
-### Reverse osmosis pump drive bushing, USS Somerset (LPD 25): flanged hollow cylinder printed and machined aboard (size est.)
+### Reverse osmosis pump sprocket bushing, USS Somerset (LPD 25): stainless steel, printed and machined aboard on a hybrid wire DED machine
 
 [<img src="lpd25-ro-pump-drive-bushing/render.png" width="640" alt="render of lpd25-ro-pump-drive-bushing">](lpd25-ro-pump-drive-bushing/RECONSTRUCTION.md)
 
-**Grade D** · Metal hybrid additive/subtractive machine (wire deposition,  · 316L · 115 × 115 × 80 mm · FT-1: 0.19x on D40 · status: Made and installed aboard USS Somerset (2024) [S1][S2] · regulator: none stated (shipboard repair) · [`lpd25-ro-pump-drive-bushing/`](lpd25-ro-pump-drive-bushing/RECONSTRUCTION.md)
+**Grade D** · laser-wire DED with CNC machining in one hybrid machine (SAM · 316L · 100 × 100 × 76 mm · FT-1: 0.2x on D40 · status: Made and installed aboard USS Somerset (2024) [S1][S2] · regulator: none stated (shipboard repair) · [`lpd25-ro-pump-drive-bushing/`](lpd25-ro-pump-drive-bushing/RECONSTRUCTION.md)
 
-Sources: [S1](https://www.dvidshub.net/news/476635/3d-printer-solves-engineering-challenges-onboard-uss-somerset) 3D printer solves engineering challenges onboard USS Somerset · [S2](https://www.dvidshub.net/image/8537212/sailor-and-marine-adjust-final-fitting-3d-printed-component-aboard-uss-somerset) Sailor and Marine adjust final fitting of 3D printed component aboard USS Somerset (DVIDS 
+Sources: [S1](https://www.dvidshub.net/news/476635/3d-printer-solves-engineering-challenges-onboard-uss-somerset) 3D printer solves engineering challenges onboard USS Somerset · [S2](https://www.dvidshub.net/image/8537212/sailor-and-marine-adjust-final-fitting-3d-printed-component-aboard-uss-somerset) Sailor and Marine adjust final fitting of 3D printed component aboard USS Somerset (DVIDS  · [S3](https://nps.edu/-/impact-at-rimpac-nps-students-enhance-fleet-readiness-with-3d-printing-technology) Impact at RIMPAC: NPS students enhance fleet readiness with 3D printing technology · [S4](https://3dprint.com/315190/uss-somerset-employs-meltios-metal-3d-printing-to-overcome-mission-challenge/) USS Somerset employs Meltio's metal 3D printing to overcome mission challenge · [S5](edison/dimensions-valves-piping-repairs/answer.md) Edison literature search: dimensions of valves, piping and repairs (wave 9)
 
 ### Louvered ventilation cover (diffuser), USS Kentucky (SSBN 737): aluminum LPBF, MDMC Production Plant Barstow
 
