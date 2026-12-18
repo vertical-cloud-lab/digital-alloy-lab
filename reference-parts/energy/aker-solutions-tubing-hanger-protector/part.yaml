@@ -1,0 +1,147 @@
+slug: aker-solutions-tubing-hanger-protector
+part: Aker Solutions / Aker BP printed subsea tubing hanger protector (recycled steel powder, DNV-ST-B203)
+catalog_id: aker-solutions-tubing-hanger-protector
+generated_utc: '2026-12-18T07:21:58Z'
+fidelity:
+  grade: D
+  reason: S1 and S2 give the function, the powder and conventional masses, the process and the standards, with one
+    photo and no dimensions or alloy. The annular cap, its ribs, bosses and slots are plausible, sized so the model
+    weighs about the 13 kg powder budget.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: LPBF (DMG Mori Lasertec), recycled steel powder
+material: 316L
+sources:
+  S1:
+    title: The resource savings in a 3D printing partnership
+    org: Aker Solutions
+    date: '2023-09-06'
+    url: https://www.akersolutions.com/news/news-archive/2023/the-resource-savings-in-a-3d-printing-partnership
+    license: copyrighted, cited only
+    used_for: tubing hanger protector shielding the tubing hanger's hydraulic and electric control components during
+      tubing installation; 13 kg of steel powder against 227 kg of steel for the conventional stainless protector;
+      over 80% of the powder from the Tranby site's own scrap (F3nice), printed by Additech; API level 1, certified
+      to DNV-SE-0568 and DNV-ST-B203; 34 kg CO2 against 237 kg
+  S2:
+    title: Norwegian oil leader 3D prints critical subsea part
+    org: 3DPrint.com
+    date: '2023'
+    url: https://3dprint.com/303280/norwegian-oil-leader-3d-prints-critical-subsea-part/
+    license: copyrighted, cited only
+    used_for: LPBF on a DMG Mori Lasertec machine (catalog row)
+dimensions:
+  od:
+    value: 300.0
+    unit: mm
+    source: 'est.: top of a subsea tubing hanger (S1 gives no size)'
+    uncertainty: +-60
+  id:
+    value: 160.0
+    unit: mm
+    source: 'est.: clears the production bore and running-tool interface'
+    uncertainty: +-40
+  height:
+    value: 70.0
+    unit: mm
+    source: est.
+    uncertainty: +-20
+  top_t:
+    value: 9.0
+    unit: mm
+    source: 'est.: chosen with the walls so the part weighs about 80% of the 13 kg powder budget (S1), leaving some
+      for supports and machining'
+    uncertainty: +-2
+  wall_t:
+    value: 8.0
+    unit: mm
+    source: est.
+    uncertainty: +-2
+  n_ribs:
+    value: 8
+    unit: count
+    source: 'est.: radial stiffening ribs under the top plate'
+    uncertainty: +-4
+  rib_t:
+    value: 5.0
+    unit: mm
+    source: est.
+    uncertainty: +-2
+  n_bolts:
+    value: 4
+    unit: count
+    source: 'est.: retaining screws'
+    uncertainty: +-2
+  bolt_d:
+    value: 14.0
+    unit: mm
+    source: 'est.: M12 clearance'
+    uncertainty: +-3
+  n_slots:
+    value: 4
+    unit: count
+    source: 'est.: lifting / handling slots in the outer skirt'
+    uncertainty: +-2
+  model_mass:
+    value: 10.1
+    unit: kg
+    source: 'computed from the model at 7.95 g/cm3; S1: 13 kg of powder'
+    uncertainty: ''
+plausible_features:
+- 300 mm annular cap, 160 mm bore, 70 mm tall
+- 9 mm top plate, 8 mm inner and outer skirts, eight 5 mm ribs
+- four retaining-screw bosses and four handling slots
+- alloy drawn as 316L (S1 says steel; conventional ones are stainless)
+pins_down:
+- shields the tubing hanger's hydraulic and electric control components during tubing installation (S1)
+- 13 kg of powder against 227 kg of steel; over 80% of the powder from site scrap; 34 kg CO2 against 237 kg (S1)
+- API level 1 with DNV-SE-0568 and DNV-ST-B203 (S1); LPBF on a DMG Mori Lasertec (S2)
+still_guessed:
+- every dimension
+- the shape (cap, sleeve or cover)
+- the steel grade
+model:
+  bbox_mm:
+  - 299.814
+  - 299.907
+  - 70.0
+  volume_mm3: 1264430.8
+  valid_solid: true
+  mass_g_in_original_material: 10052.2
+  mass_g_in_AlSi10Mg: 3376.0
+  stl_triangles: 3348
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.1568
+      up_axis: z
+      turn_deg: 10.0
+      footprint_mm:
+      - 299.91
+      - 299.81
+      height_mm: 70.0
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.1193
+      up_axis: z
+      footprint_dia_mm: 300.0
+      height_mm: 70.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.0693
+      up_axis: z
+      footprint_dia_mm: 300.0
+      height_mm: 70.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: T3 (112 x 51 mm, 11 mm tall)
+  best_scale: 0.1568
+  fine_features:
+  - none flagged
+  verdict: does not fit full size; best is 0.157x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section)
+files:
+  step: aker-solutions-tubing-hanger-protector.step
+  stl: aker-solutions-tubing-hanger-protector.stl
+  render: render.png
+section_suggestion: a full-size 11 mm slab across the cap's wall and one rib (70 x 70 mm) on T3; or a 0.16x scale
+  model lying flat on T3
