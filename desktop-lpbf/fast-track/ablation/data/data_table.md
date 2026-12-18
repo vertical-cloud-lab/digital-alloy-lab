@@ -1,18 +1,18 @@
 Everything below is either committed here or bundled from ORC. A file counts as kept once a copy with the same sha256 is off ORC.
 
-**Committed in this repo** (188 files, 5.3 MB). The sha256 of every file is in [`data/repo_files.csv`](data/repo_files.csv). [`orc-data/`](orc-data/) holds `MANIFEST.csv`, `REVIEW.json` and `BUNDLES` for `orc-data.yml`, which publishes the `results`, `sims`, `model`, `orc`, `figures` and `data` folders on Zenodo once Sterling dispatches it.
+**Committed in this repo** (188 files, 5.3 MB). The sha256 of every file but this README is in [`data/repo_files.csv`](data/repo_files.csv). [`orc-data/`](orc-data/) holds `MANIFEST.csv`, `REVIEW.json` and `BUNDLES` for `orc-data.yml`, which publishes the `results`, `sims`, `model`, `orc`, `figures` and `data` folders on Zenodo once Sterling dispatches it.
 
 | Folder | What | Files | Size |
 |---|---|---:|---:|
-| `(top level)` | README, design, candidates, Slack draft | 4 | 55.1 kB |
+| `(top level)` | README, design, candidates, Slack draft | 3 | 14.1 kB |
 | `figures/` | README figures | 3 | 430.2 kB |
-| `model/` | system model, cost model, tables, figures | 14 | 105.0 kB |
+| `model/` | system model, cost model, tables, figures | 14 | 105.2 kB |
 | `orc/` | job wrapper, provenance, sbatch files, bundler, uploader | 9 | 24.5 kB |
 | `results/cost/` | cost and part counts per ablation, the lean set | 3 | 12.1 kB |
 | `results/` | effects, metrics, lookups, lean set, tables, recommended changes | 6 | 98.6 kB |
 | `results/gas/` | purge factorial, T3 box, mesh check, leak model | 6 | 327.8 kB |
 | `results/optics_melt/` | back-reflection factorial, window cone, Eagar–Tsai, laserbeamFoam sections | 11 | 1.5 MB |
-| `results/recoat_control/` | DEM layers, hopper, ftctl runs, I/O reads | 30 | 402.3 kB |
+| `results/recoat_control/` | DEM layers, hopper, ftctl runs, I/O reads | 31 | 403.4 kB |
 | `results/reliability/` | Monte Carlo runs v1 and v2 (with their ORC bundles) | 4 | 70.6 kB |
 | `results/screening/` | Morris and Sobol summary, sensitivity runs | 23 | 851.9 kB |
 | `results/structure/` | modal cases, spot error, H1 and H2 thermal | 34 | 1.2 MB |
