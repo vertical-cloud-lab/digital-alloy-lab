@@ -88,9 +88,10 @@ Companies only (the `sector` column), best three per part, with where they are:
   Air Force customer (see `loi_template.md`).
 - **Beyond aerospace:** DAL #569 and its threads (#574 to #580) catalog printed parts for the Navy, land defense,
   fission, fusion, power generation and medical devices, and plan a later wave of letters that can reuse this YAML,
-  rubric and e-mails. This list has two leads for them: Solar Turbines (P3), its one energy target, for power
-  generation (#578); and ATI (P2), which runs a Sapphire XC, the model that printed the full-ESPA tank, for Bechtel
-  Plant Machinery's naval nuclear parts (2024), for the Navy (#574) and fission (#576) threads.
+  rubric and e-mails. This list has three leads for them: Solar Turbines (P3), its one energy target, for power
+  generation (#578); ATI (P2), which runs a Sapphire XC, the model that printed the full-ESPA tank, for Bechtel
+  Plant Machinery's naval nuclear parts (2024), for the Navy (#574) and fission (#576) threads; and Norsk Titanium
+  (P4), which began deliveries on a development contract for submarine applications in 2026, for the Navy thread.
 
 ## Alternates: keep the six anchors
 
