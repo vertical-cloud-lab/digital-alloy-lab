@@ -46,7 +46,9 @@ Also cut and ready: the [Sandia fractal CSP receiver tube slice](sandia-fractal-
 (44.2 x 19.9 x 11 mm on T3, now grade C: five 11.76 mm tubes with 1 mm walls; on-sun tested by 2015) and the [Liburdi laser-DED blade tip region](liburdi-laser-ded-igt-blade-tip-repair/print/tip-region-11mm.png)
 (55.6 x 35.1 x 10.5 mm on T3; squealer rim, tip cap and cooling holes of a production repair), and the [GE binder-jet
 core cross-slice](ge-research-binder-jet-sco2-recuperator/print/cross-slice-11mm.png) (45.3 x 39.2 x 11 mm on T3, grade C: the stated 39.19 mm
-hexagon and 0.75 mm walls around 1.8 mm channels; a binder-jet part, so LPBF is a stand-in).
+hexagon and 0.75 mm walls around 1.8 mm channels; a binder-jet part, so LPBF is a stand-in), and the [Shell / Bonney Forge
+gate valve run slab](shell-bonney-forge-gate-valve-1p5-in-class150/print/run-slab-11mm.png) (107.5 x 47 x 11 mm on T3, grade C: flange, hub, bore and
+chamber wall of the CE-marked 316L body, in FT-1's second powder).
 
 Cut on 2026-12-18 from the parts added that day (all grade D, so they test a class of feature, not the maker's
 geometry):

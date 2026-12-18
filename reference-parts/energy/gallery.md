@@ -2,7 +2,7 @@
 
 63 reconstructions of the 63 parts in [`catalog.md`](catalog.md) (issue 578). Each render is our own CadQuery model (isometric view and half section, cut faces orange), not a photo of the part. Click a render for the part's `RECONSTRUCTION.md`: sources, method, every dimension with its source and uncertainty, and how to print it on FT-1.
 
-**Fidelity grades:** A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known dimension; D envelope or plausible shape. Counts: A 0, B 6, C 8, D 49.
+**Fidelity grades:** A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known dimension; D envelope or plausible shape. Counts: A 0, B 6, C 9, D 48.
 
 **FT-1:** 2 fit a bed at full size; the rest list the largest scale that fits and a full-size section that does (beds: T3 plate 112 × 51 mm with 11 mm builds, Ø40 plate with 15 mm builds, Ø25 sleeve; 2 mm margin assumed).
 
@@ -517,6 +517,14 @@ Sources: [S1](https://www.ornl.gov/news/novel-ornl-led-manufacturing-effort-focu
 
 7 parts.
 
+### Shell / Bonney Forge 1.5 in Class 150 gate valve, printed body and bonnet (316L, ASTM F3184 S31603)
+
+[<img src="shell-bonney-forge-gate-valve-1p5-in-class150/render.png" width="640" alt="render of shell-bonney-forge-gate-valve-1p5-in-class150">](shell-bonney-forge-gate-valve-1p5-in-class150/RECONSTRUCTION.md)
+
+**Grade C** · Metal AM (type not stated) · 316L · 165 × 127 × 175 mm · FT-1: 0.12x on D40 · status: in service at Rotterdam (CE certificate October 2023; about... · [`shell-bonney-forge-gate-valve-1p5-in-class150/`](shell-bonney-forge-gate-valve-1p5-in-class150/RECONSTRUCTION.md)
+
+Sources: [S1](https://www.dnv.com/news/2023/dnv-supports-b-f-e-bonney-forge-on-the-ce-marking-for-a-pressure-vessel-printed-with-am-technology-by-shell-247845/) DNV supports B.F.E. Bonney Forge on the CE marking for a pressure vessel printed with AM t · [S2](https://www.metal-am.com/certification-for-shells-gate-valve-expected-to-boost-use-of-additive-manufacturing-for-pressure-components-in-energy-sector/) Certification for Shell's gate valve expected to boost use of AM for pressure components i · [S3](https://www.wermac.org/valves/dim_valves_ff.html) ASME B16.10, Face-to-Face and End-to-End Dimensions of Valves (as tabulated by Wermac, NSW · [S4](https://www.asme.org/codes-standards/find-codes-standards/b16-5-pipe-flanges-flanged-fittings-nps-1-2-through-nps-24-metric-inch-standard) ASME B16.5, Pipe Flanges and Flanged Fittings (NPS 1/2 through NPS 24) · [S5](https://3dprint.com/322157/am-demand-signals-what-a-ball-valve-from-shell-bonney-forge-says-about-3dp-in-the-oil-gas-industry/) AM Demand Signals: What A Ball Valve from Shell & Bonney Forge Says About 3DP in the Oil &
+
 ### Shell / B.F.E. Bonney Forge floating ball valve: printed Inconel 718 body, closure, ball and stem (PEKK seats not modeled)
 
 [<img src="shell-bonney-forge-in718-ball-valve/render.png" width="640" alt="render of shell-bonney-forge-in718-ball-valve">](shell-bonney-forge-in718-ball-valve/RECONSTRUCTION.md)
@@ -556,14 +564,6 @@ Sources: [S1](https://www.ksb.com/en-at/magazine/news-on-applications/ksb-suprem
 **Grade D** · AM (metal type not stated) · Steel (grade not stated) · 280 × 280 × 98 mm · FT-1: 0.13x on D40 · status: installed (early 2022) · [`shell-baker-hughes-rotterdam-pump-impellers/`](shell-baker-hughes-rotterdam-pump-impellers/RECONSTRUCTION.md)
 
 Sources: [S1](https://3dprint.com/291155/shell-3d-prints-impellers-for-pump-for-its-dutch-refinery/) Shell 3D prints impellers for pump for its Dutch refinery
-
-### Shell / Bonney Forge 1.5 in Class 150 flanged gate valve body (316L, ASTM F3184 S31603, printed at Shell Amsterdam)
-
-[<img src="shell-bonney-forge-gate-valve-1p5-in-class150/render.png" width="640" alt="render of shell-bonney-forge-gate-valve-1p5-in-class150">](shell-bonney-forge-gate-valve-1p5-in-class150/RECONSTRUCTION.md)
-
-**Grade D** · Metal AM (type not stated) · 316L · 165 × 127 × 127 mm · FT-1: 0.12x on D40 · status: installed (certificate October 2023; to be installed at... · [`shell-bonney-forge-gate-valve-1p5-in-class150/`](shell-bonney-forge-gate-valve-1p5-in-class150/RECONSTRUCTION.md)
-
-Sources: [S1](https://www.dnv.com/news/2023/dnv-supports-b-f-e-bonney-forge-on-the-ce-marking-for-a-pressure-vessel-printed-with-am-technology-by-shell-247845/) DNV supports B.F.E. Bonney Forge on the CE marking for a pressure vessel printed with AM t · [S2](https://www.metal-am.com/certification-for-shells-gate-valve-expected-to-boost-use-of-additive-manufacturing-for-pressure-components-in-energy-sector/) Certification for Shell's gate valve expected to boost use of AM for pressure components i · [S3](https://www.wermac.org/valves/dim_valves_ff.html) ASME B16.10, Face-to-Face and End-to-End Dimensions of Valves (as tabulated by Wermac, NSW · [S4](https://www.asme.org/codes-standards/find-codes-standards/b16-5-pipe-flanges-flanged-fittings-nps-1-2-through-nps-24-metric-inch-standard) ASME B16.5, Pipe Flanges and Flanged Fittings (NPS 1/2 through NPS 24)
 
 ### Sulzer SLM stainless-steel condensate pump impeller for an LNG plant (reverse-engineered, replaces cast iron)
 

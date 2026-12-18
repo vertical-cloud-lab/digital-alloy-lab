@@ -70,6 +70,11 @@ SECTIONS = {
         ("swirler-sector-11mm", "box", dict(x0=40, x1=86, y0=-22, y1=22, z0=8, z1=19), 1.0,
          "an 11 mm slice of the swirler head at full size: the back plate with its fuel gallery and the roots of two hollow vanes with their fuel bores"),
     ],
+    "shell-bonney-forge-gate-valve-1p5-in-class150": [
+        ("run-slab-11mm", "box", dict(x0=-83, x1=25, y0=-5.5, y1=5.5, z0=-23.5, z1=23.5), 1.0,
+         "an 11 mm slab through the bore along the run at full size: the flange with its raised face, the hub, the "
+         "38 mm bore and the chamber wall of the printed 316L body"),
+    ],
     "ge-research-binder-jet-sco2-recuperator": [
         ("cross-slice-11mm", "box", dict(x0=-5.5, x1=5.5, y0=-23, y1=23, z0=-20, z1=20), 1.0,
          "an 11 mm slice across the hexagonal core at full size: 173 channels of 1.8 mm with 0.8 mm walls, open at "
