@@ -1,0 +1,43 @@
+1. (jin2025researchandapplications pages 1-2): Xiang Jin, Jubao Liu, Wei Fan, Mingyuan Sun, Zhongmin Xiao, Zongheng Fan, Ming Yang, and Liming Yao. Research and applications of additive manufacturing in oil and gas extraction and gathering engineering. Materials, Jul 2025. URL: https://doi.org/10.3390/ma18143353, doi:10.3390/ma18143353. This article has 17 citations.
+
+2. (jin2025researchandapplications pages 2-2): Xiang Jin, Jubao Liu, Wei Fan, Mingyuan Sun, Zhongmin Xiao, Zongheng Fan, Ming Yang, and Liming Yao. Research and applications of additive manufacturing in oil and gas extraction and gathering engineering. Materials, Jul 2025. URL: https://doi.org/10.3390/ma18143353, doi:10.3390/ma18143353. This article has 17 citations.
+
+3. (tripoli2023additivemanufacturinggas pages 1-2): G Tripoli, P Wluka, S Colantoni, and P Del Turco. Additive manufacturing gas turbine high pressure nozzles: design and validation. Unknown journal, 2023.
+
+4. (tripoli2023additivemanufacturinggas pages 2-4): G Tripoli, P Wluka, S Colantoni, and P Del Turco. Additive manufacturing gas turbine high pressure nozzles: design and validation. Unknown journal, 2023.
+
+5. (tripoli2023additivemanufacturinggas pages 4-5): G Tripoli, P Wluka, S Colantoni, and P Del Turco. Additive manufacturing gas turbine high pressure nozzles: design and validation. Unknown journal, 2023.
+
+6. (cascino2025experimentalvalidationand pages 1-2): Alessio Cascino, Enrico Meli, Andrea Rindi, Egidio Pucci, and Emanuele Matoni. Experimental validation and dynamic analysis of additive manufacturing burner for gas turbine applications. Machines, 13:1111, Dec 2025. URL: https://doi.org/10.3390/machines13121111, doi:10.3390/machines13121111. This article has 15 citations.
+
+7. (cascino2025experimentalvalidationand pages 2-4): Alessio Cascino, Enrico Meli, Andrea Rindi, Egidio Pucci, and Emanuele Matoni. Experimental validation and dynamic analysis of additive manufacturing burner for gas turbine applications. Machines, 13:1111, Dec 2025. URL: https://doi.org/10.3390/machines13121111, doi:10.3390/machines13121111. This article has 15 citations.
+
+8. (meli2020ageneralframework pages 1-2): Enrico Meli, R. Furferi, A. Rind, A. Ridolfi, Y. Volpe, and Francesco Buonamici. A general framework for designing 3d impellers using topology optimization and additive manufacturing. IEEE Access, 8:60259-60269, Mar 2020. URL: https://doi.org/10.1109/access.2020.2982841, doi:10.1109/access.2020.2982841. This article has 26 citations and is from a peer-reviewed journal.
+
+9. (meli2020ageneralframework pages 8-10): Enrico Meli, R. Furferi, A. Rind, A. Ridolfi, Y. Volpe, and Francesco Buonamici. A general framework for designing 3d impellers using topology optimization and additive manufacturing. IEEE Access, 8:60259-60269, Mar 2020. URL: https://doi.org/10.1109/access.2020.2982841, doi:10.1109/access.2020.2982841. This article has 26 citations and is from a peer-reviewed journal.
+
+10. (cao2022performanceofadditively pages 1-3): Liu Cao and Christopher Taylor. Performance of additively manufactured alloy 718 in sour service. CONFERENCE 2022, pages 1-17, Mar 2022. URL: https://doi.org/10.5006/c2022-18029, doi:10.5006/c2022-18029. This article has 5 citations.
+
+11. (cao2022performanceofadditively pages 3-5): Liu Cao and Christopher Taylor. Performance of additively manufactured alloy 718 in sour service. CONFERENCE 2022, pages 1-17, Mar 2022. URL: https://doi.org/10.5006/c2022-18029, doi:10.5006/c2022-18029. This article has 5 citations.
+
+12. (hernandez2023technicalandeconomicb pages 7-11): F Hernández Hernández. Technical and economic feasibility study of metal 3d printing in the chemical industry: application to pump impellers. Unknown journal, 2023.
+
+13. (hernandez2023technicalandeconomica pages 98-100): F Hernández Hernández. Technical and economic feasibility study of metal 3d printing in the chemical industry: application to pump impellers. Unknown journal, 2023.
+
+14. (hernandez2023technicalandeconomicb pages 46-50): F Hernández Hernández. Technical and economic feasibility study of metal 3d printing in the chemical industry: application to pump impellers. Unknown journal, 2023.
+
+15. (hernandez2023technicalandeconomicb pages 82-88): F Hernández Hernández. Technical and economic feasibility study of metal 3d printing in the chemical industry: application to pump impellers. Unknown journal, 2023.
+
+16. (hernandez2023technicalandeconomica pages 82-88): F Hernández Hernández. Technical and economic feasibility study of metal 3d printing in the chemical industry: application to pump impellers. Unknown journal, 2023.
+
+17. (sireesha2018areviewon pages 6-7): Merum Sireesha, Jeremy Lee, A. Sandeep Kranthi Kiran, Veluru Jagadeesh Babu, Bernard B. T. Kee, and Seeram Ramakrishna. A review on additive manufacturing and its way into the oil and gas industry. RSC Advances, 8:22460-22468, Jun 2018. URL: https://doi.org/10.1039/c8ra03194k, doi:10.1039/c8ra03194k. This article has 209 citations and is from a peer-reviewed journal.
+
+18. (godec2022applicationsofam pages 224-227): Damir Godec, Tomislav Breški, Miodrag Katalenić, Axel Nordin, Olaf Diegel, Per Kristav, Damien Motte, and Jože Tavčar. Applications of am. Springer Tracts in Additive Manufacturing, pages 149-229, Jan 2022. URL: https://doi.org/10.1007/978-3-031-05863-9\_6, doi:10.1007/978-3-031-05863-9\_6. This article has 12 citations.
+
+19. (hernandez2023technicalandeconomic pages 73-77): F Hernández Hernández. Technical and economic feasibility study of metal 3d printing in the chemical industry: application to pump impellers. Unknown journal, 2023.
+
+20. (tang2026applicationofadditive pages 7-9): Hangbin Tang, Zhenyun Ma, Haiwen Ge, Wei Hua, and Pengpeng Dong. Application of additive manufacturing technology in marine equipment: a review. Metals, 16:596, May 2026. URL: https://doi.org/10.3390/met16060596, doi:10.3390/met16060596. This article has 2 citations.
+
+21. (polsky2021studyofadditive pages 15-17): Yarom Polsky, Kristina Armstrong, Phillip Chesser, Brian Post, Chris Price, Jian-Cherng Su, and Annie Wang. Study of additive manufacturing applications to geothermal technologies final project report. ArXiv, Oct 2021. URL: https://doi.org/10.2172/1778076, doi:10.2172/1778076. This article has 5 citations.
+
+22. (polsky2021studyofadditive pages 25-27): Yarom Polsky, Kristina Armstrong, Phillip Chesser, Brian Post, Chris Price, Jian-Cherng Su, and Annie Wang. Study of additive manufacturing applications to geothermal technologies final project report. ArXiv, Oct 2021. URL: https://doi.org/10.2172/1778076, doi:10.2172/1778076. This article has 5 citations.

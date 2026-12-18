@@ -1,0 +1,143 @@
+slug: stuttgart-am-micro-injector-porous-pilot
+part: Stuttgart AM micro-injector with porous pilot plate (IN718 LPBF, 400 um channels, 200 um pores)
+catalog_id: stuttgart-am-micro-injector-porous-pilot
+generated_utc: '2026-12-18T03:08:53Z'
+fidelity:
+  grade: D
+  reason: S1 states the feature sizes (400 um channels, 200 um pores, porosity 0.32) and the process parameters,
+    but no overall size or layout is read from a figure. The body, channel field and pilot plate are plausible shapes
+    built around the stated feature sizes, with a few hundred features instead of thousands.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: LPBF (75 W, 1,000 mm/s, 20 um layers, 30 um spot)
+material: IN718
+sources:
+  S1:
+    title: AM enabled injection systems for enhanced fuel flexibility
+    org: E3S Web of Conferences 663:01012
+    date: '2025'
+    url: https://doi.org/10.1051/e3sconf/202566301012
+    license: CC BY 4.0
+    used_for: IN718 micro-injector with static mixer and a porous pilot plate; 400 um microchannels, 200 um micropores,
+      porosity 0.32 in the porous region; LPBF (75 W, 1,000 mm/s, 20 um layers, 30 um spot); 80% H2 / 20% CH4 with
+      air at equivalence ratio 0.55 (1,647 K adiabatic flame temperature); read through the Edison literature answer
+  S2:
+    title: 'Edison literature search: hydrogen, fuel cells, electrolyzers, CSP and compact heat exchangers'
+    org: this repository, edison/hydrogen-fuelcells-csp-hx/answer.md
+    date: '2026-12-17'
+    url: edison/hydrogen-fuelcells-csp-hx/answer.md
+    license: search summary (ours)
+    used_for: summary
+dimensions:
+  chan_dia:
+    value: 0.4
+    unit: mm
+    source: 'S1 (stated: 400 um microchannels)'
+    uncertainty: +-0.05
+  pore_dia:
+    value: 0.2
+    unit: mm
+    source: 'S1 (stated: 200 um micropores)'
+    uncertainty: +-0.03
+  porosity:
+    value: 0.32
+    unit: '-'
+    source: S1 (stated, porous region)
+    uncertainty: +-0.03
+  pore_pitch:
+    value: 0.336
+    unit: mm
+    source: 'derived: hex pattern of 0.2 mm pores giving porosity 0.32'
+    uncertainty: +-0.02
+  body_dia:
+    value: 24.0
+    unit: mm
+    source: 'est.: lab-scale injector insert'
+    uncertainty: +-8
+  body_h:
+    value: 12.0
+    unit: mm
+    source: est.
+    uncertainty: +-4
+  chan_pitch:
+    value: 1.1
+    unit: mm
+    source: 'est.: plausible hex pitch for 400 um channels'
+    uncertainty: +-0.3
+  chan_field_r:
+    value: 9.0
+    unit: mm
+    source: est.
+    uncertainty: +-3
+  pilot_dia:
+    value: 6.0
+    unit: mm
+    source: est.
+    uncertainty: +-2
+  pilot_t:
+    value: 2.5
+    unit: mm
+    source: 'est.: porous plate thickness'
+    uncertainty: +-1
+plausible_features:
+- 24 mm body with a 28 mm flange, 12 mm tall
+- about 250 microchannels of 0.4 mm on a hex 1.1 mm pitch (the real part has far more and a space-filling mixer
+  geometry)
+- 6 mm porous pilot plate 2.5 mm thick above a plenum, about 340 hex pores of 0.2 mm
+- thin flange ring
+pins_down:
+- 400 um microchannels and 200 um micropores, porosity 0.32 in the porous region (S1)
+- IN718 by LPBF at 75 W, 1,000 mm/s, 20 um layers, 30 um spot (S1)
+- 80% H2 / 20% CH4 and air, equivalence ratio 0.55, 1,647 K adiabatic flame temperature (S1)
+still_guessed:
+- overall size and shape
+- channel layout and count
+- pilot plate size, thickness and pore pattern
+- the static mixer's geometry
+model:
+  bbox_mm:
+  - 27.983
+  - 27.991
+  - 12.0
+  volume_mm3: 5033.5
+  valid_solid: true
+  mass_g_in_original_material: 41.2
+  mass_g_in_AlSi10Mg: 13.4
+  stl_triangles: 111600
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.9167
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 27.98
+      - 27.99
+      height_mm: 12.0
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 1.25
+      up_axis: z
+      footprint_dia_mm: 28.0
+      height_mm: 12.0
+      fits_full_size: true
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.7429
+      up_axis: z
+      footprint_dia_mm: 28.0
+      height_mm: 12.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on:
+  - D40 (39.8 mm, 15 mm tall)
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 1.0
+  fine_features:
+  - 'smallest wall 0.136 mm full size: BELOW FT-1''s resolution (< 0.2 mm, est.)'
+  - 'smallest channel/hole 0.2 mm full size: BELOW FT-1''s resolution (< 0.4 mm, est.)'
+  verdict: fits full size on D40 (39.8 mm, 15 mm tall)
+files:
+  step: stuttgart-am-micro-injector-porous-pilot.step
+  stl: stuttgart-am-micro-injector-porous-pilot.stl
+  render: render.png
+section_suggestion: the whole insert (28 mm flange, 12 mm tall) fits the D40 circle at full size, so print it whole

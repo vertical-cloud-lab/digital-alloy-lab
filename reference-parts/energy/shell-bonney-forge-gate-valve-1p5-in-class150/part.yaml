@@ -1,0 +1,194 @@
+slug: shell-bonney-forge-gate-valve-1p5-in-class150
+part: Shell / Bonney Forge 1.5 in Class 150 flanged gate valve body (316L, ASTM F3184 S31603, printed at Shell Amsterdam)
+catalog_id: shell-bonney-forge-gate-valve-1p5-in-class150
+generated_utc: '2026-12-18T03:26:48Z'
+fidelity:
+  grade: D
+  reason: S1 and S2 give only the valve's size (1.5 in), class (150), alloy (ASTM F3184 S31603 = 316L) and certification;
+    no AM drawing exists in public. The end flanges and face-to-face length are pinned by ASME B16.5 and B16.10
+    (S3, S4), but the body, hubs, gate chamber, seat pockets and bonnet neck are a typical gate valve shape. The
+    gate, stem and bonnet are not modeled.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: Metal AM (type not stated)
+material: 316L
+sources:
+  S1:
+    title: DNV supports B.F.E. Bonney Forge on the CE marking for a pressure vessel printed with AM technology by
+      Shell
+    org: DNV
+    date: '2023-10-05'
+    url: https://www.dnv.com/news/2023/dnv-supports-b-f-e-bonney-forge-on-the-ce-marking-for-a-pressure-vessel-printed-with-am-technology-by-shell-247845/
+    license: copyrighted, cited only
+    used_for: 1.5 in, Class 150 gate valve, ASTM F3184 S31603 (316L), CE marking under PED 2014/68/EU via a DNV
+      Particular Material Appraisal
+  S2:
+    title: Certification for Shell's gate valve expected to boost use of AM for pressure components in the energy
+      sector
+    org: Metal AM magazine
+    date: '2023'
+    url: https://www.metal-am.com/certification-for-shells-gate-valve-expected-to-boost-use-of-additive-manufacturing-for-pressure-components-in-energy-sector/
+    license: copyrighted, cited only
+    used_for: printed at Shell's Energy Transition Campus Amsterdam for the Rotterdam park
+  S3:
+    title: ASME B16.10, Face-to-Face and End-to-End Dimensions of Valves (as tabulated by Wermac, NSW Valve and
+      Xintai)
+    org: ASME
+    date: '2022'
+    url: https://www.wermac.org/valves/dim_valves_ff.html
+    license: copyrighted, cited only
+    used_for: 'flanged Class 150 gate valve NPS 1-1/2 face-to-face 165 mm (NPS 2: 178 mm)'
+  S4:
+    title: ASME B16.5, Pipe Flanges and Flanged Fittings (NPS 1/2 through NPS 24)
+    org: ASME
+    date: '2020'
+    url: https://www.asme.org/codes-standards/find-codes-standards/b16-5-pipe-flanges-flanged-fittings-nps-1-2-through-nps-24-metric-inch-standard
+    license: copyrighted, cited only
+    used_for: 'Class 150 NPS 1-1/2 flange: OD 127 mm, bolt circle 98.6 mm, 4 holes of 15.9 mm (for 5/8 in studs),
+      raised face 2 mm high, 73.2 mm diameter'
+dimensions:
+  ff:
+    value: 165.0
+    unit: mm
+    source: S3 (ASME B16.10, NPS 1-1/2 Class 150 flanged gate valve)
+    uncertainty: +-1.5
+  fl_od:
+    value: 127.0
+    unit: mm
+    source: S4 (ASME B16.5 Class 150 NPS 1-1/2)
+    uncertainty: +-0.5
+  fl_t:
+    value: 17.5
+    unit: mm
+    source: S4 (B16.5 minimum thickness 15.9 mm plus casting allowance; est.)
+    uncertainty: +-1.5
+  bolt_pcd:
+    value: 98.6
+    unit: mm
+    source: 'S4 (stated: 3.88 in)'
+    uncertainty: +-0.3
+  bolt_n:
+    value: 4
+    unit: count
+    source: S4
+    uncertainty: '0'
+  bolt_dia:
+    value: 15.9
+    unit: mm
+    source: S4 (5/8 in studs)
+    uncertainty: +-0.3
+  rf_dia:
+    value: 73.2
+    unit: mm
+    source: S4 (raised face, 2.88 in)
+    uncertainty: +-0.3
+  rf_h:
+    value: 2.0
+    unit: mm
+    source: S4 (Class 150 raised face 2 mm)
+    uncertainty: +-0.1
+  bore:
+    value: 38.1
+    unit: mm
+    source: S1 size 1.5 in; full-port bore (est.)
+    uncertainty: +-2
+  body_r:
+    value: 33.0
+    unit: mm
+    source: 'est.: typical gate valve body, wall about 9 mm on the cavity'
+    uncertainty: +-5
+  hub_r:
+    value: 39.0
+    unit: mm
+    source: est.
+    uncertainty: +-5
+  cavity_r:
+    value: 24.0
+    unit: mm
+    source: 'est.: gate chamber'
+    uncertainty: +-4
+  neck_h:
+    value: 62.0
+    unit: mm
+    source: 'est.: centerline to bonnet flange face'
+    uncertainty: +-10
+  bonnet_od:
+    value: 100.0
+    unit: mm
+    source: est.
+    uncertainty: +-10
+  bonnet_t:
+    value: 14.0
+    unit: mm
+    source: est.
+    uncertainty: +-3
+  stud_pcd:
+    value: 78.0
+    unit: mm
+    source: 'est.: 4 x M10 bonnet studs'
+    uncertainty: +-6
+  seat_r:
+    value: 23.0
+    unit: mm
+    source: 'est.: seat-ring pocket'
+    uncertainty: +-3
+plausible_features:
+- round body of 33 mm radius with 39 mm hubs
+- gate chamber 48 mm across with a sump 8 mm below the bore, and 4 mm seat pockets
+- round bonnet flange 100 mm with 4 stud holes and a 16 mm stem bore
+- full 38.1 mm bore
+pins_down:
+- 1.5 in, Class 150, 316L (ASTM F3184 S31603) gate valve printed at Shell's Energy Transition Campus Amsterdam,
+  CE-marked with DNV in October 2023 (S1, S2)
+- face-to-face 165 mm and the flange OD, bolt circle, bolt holes and raised face from ASME B16.10 and B16.5 (S3,
+  S4)
+still_guessed:
+- body wall, hub shape and bonnet design
+- seat ring and gate details
+- whether the AM design departs from the forged shape
+model:
+  bbox_mm:
+  - 165.0
+  - 126.921
+  - 126.961
+  volume_mm3: 828717.4
+  valid_solid: true
+  mass_g_in_original_material: 6588.3
+  mass_g_in_AlSi10Mg: 2212.7
+  stl_triangles: 7172
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.0867
+      up_axis: y
+      turn_deg: 0.0
+      footprint_mm:
+      - 165.0
+      - 126.96
+      height_mm: 126.92
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.1182
+      up_axis: y
+      footprint_dia_mm: 205.04
+      height_mm: 126.92
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.1015
+      up_axis: z
+      footprint_dia_mm: 205.01
+      height_mm: 126.96
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.1182
+  fine_features:
+  - none flagged
+  verdict: does not fit full size; best is 0.118x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: shell-bonney-forge-gate-valve-1p5-in-class150.step
+  stl: shell-bonney-forge-gate-valve-1p5-in-class150.stl
+  render: render.png
+section_suggestion: a 108 x 47 mm slab through the bore and one flange (11 mm thick) on T3 at full size; or the
+  D40 circle around one flange bolt hole and the raised face

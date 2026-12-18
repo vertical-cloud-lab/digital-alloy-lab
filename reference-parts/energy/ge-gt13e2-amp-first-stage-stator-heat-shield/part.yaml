@@ -1,0 +1,127 @@
+slug: ge-gt13e2-amp-first-stage-stator-heat-shield
+part: GE GT13E2 first-stage stator heat shield (AMP upgrade), LPBF nickel superalloy
+catalog_id: ge-gt13e2-amp-first-stage-stator-heat-shield
+generated_utc: '2026-12-18T03:10:20Z'
+fidelity:
+  grade: D
+  reason: GE's report states only the 40 shields per row, the 1,200 C duty and the plant results (S1); no dimension
+    is public. Radius, size and cooling layout are typical for an E-class first stage.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: LPBF
+material: Ni-based (alloy not stated)
+sources:
+  S1:
+    title: 'Hot off the press: 3D printing pushed turbine to new highs'
+    org: GE
+    date: '2018-06-19'
+    url: https://www.ge.com/news/reports/hot-off-press-3d-printing-pushed-turbine-new-highs
+    license: copyrighted, cited only
+    used_for: first-stage stator heat shield of the GT13E2 for the AMP upgrade at Vattenfall Berlin Mitte; casings
+      above 1,200 C; 40 shields per row, up to 20 printed at once; printed trial parts ran three years; up to 21
+      MW, 2.1 % efficiency, 48,000 h service interval (catalog row; page not re-read)
+  S2:
+    title: 'Edison literature search: industrial and power-generation gas turbines'
+    org: this repository, edison/gas-turbines-power/answer.md
+    date: '2026-12-17'
+    url: edison/gas-turbines-power/answer.md
+    license: search summary (ours)
+    used_for: summary
+dimensions:
+  per_row:
+    value: 40
+    unit: count
+    source: 'S1 (stated): 40 shields per row'
+    uncertainty: stated
+  r_in:
+    value: 640.0
+    unit: mm
+    source: 'est.: gas-path radius of a ~180 MW E-class (GT13E2) first stage'
+    uncertainty: +-20 %
+  axial:
+    value: 95.0
+    unit: mm
+    source: 'est.: shield axial length'
+    uncertainty: +-30 %
+  plate:
+    value: 4.0
+    unit: mm
+    source: 'plausible: hot-face plate thickness'
+    uncertainty: +-1.5
+  depth:
+    value: 14.0
+    unit: mm
+    source: 'plausible: shield radial depth incl. back cavity'
+    uncertainty: +-5
+  rib:
+    value: 1.6
+    unit: mm
+    source: 'plausible: rib / side wall thickness'
+    uncertainty: +-0.6
+  hole:
+    value: 0.8
+    unit: mm
+    source: 'plausible: impingement and effusion holes'
+    uncertainty: unknown
+plausible_features:
+- 640 mm gas-path radius, 95 mm axial length, 9 deg arc (about 100 mm)
+- 4 mm hot-face plate on a 14 mm deep cooled box with a cross rib and two hooks
+- 0.8 mm impingement and effusion holes
+- all cooling details
+- alloy (S1 says nickel superalloy only)
+pins_down:
+- first-stage stator heat shield, laser powder bed AM, nickel superalloy (S1)
+- 40 shields per row; up to 20 printed in one build (S1)
+- casing temperature above 1,200 C (S1)
+- in service at Vattenfall Berlin Mitte, June 2018; up to 21 MW, 2.1 % efficiency, 48,000 h interval (S1)
+still_guessed:
+- all dimensions
+- the cooling design
+- attachment features
+- alloy
+model:
+  bbox_mm:
+  - 26.793
+  - 103.252
+  - 95.0
+  volume_mm3: 67490.9
+  valid_solid: true
+  mass_g_in_original_material: 553.4
+  mass_g_in_AlSi10Mg: 180.2
+  stl_triangles: 10574
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.4106
+      up_axis: x
+      turn_deg: 0.0
+      footprint_mm:
+      - 103.25
+      - 95.0
+      height_mm: 26.79
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.2552
+      up_axis: x
+      footprint_dia_mm: 140.31
+      height_mm: 26.79
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.1579
+      up_axis: z
+      footprint_dia_mm: 103.73
+      height_mm: 95.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: T3 (112 x 51 mm, 11 mm tall)
+  best_scale: 0.4106
+  fine_features:
+  - 'smallest channel/hole 0.328 mm at 0.411 scale: BELOW FT-1''s resolution (< 0.4 mm, est.)'
+  verdict: does not fit full size; best is 0.411x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section)
+files:
+  step: ge-gt13e2-amp-first-stage-stator-heat-shield.step
+  stl: ge-gt13e2-amp-first-stage-stator-heat-shield.stl
+  render: render.png
+section_suggestion: half of the shield cut across at mid-axial (about 100 mm arc x 14 mm deep), a 11 mm-tall slab
+  on the T3 plate with the cavity and effusion holes

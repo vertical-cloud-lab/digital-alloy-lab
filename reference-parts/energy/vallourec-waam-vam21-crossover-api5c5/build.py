@@ -1,0 +1,104 @@
+"""Vallourec WAAM cross-over, 9 5/8 in 53.5 ppf VAM 21 x 7 in 32 ppf 125 ksi VAM 21, tested to API 5C5:2017 CAL-IV (about
+1,000 bar internal, 600 bar external, about 500 t tension and compression), September 2024. Reconstruction for issue 578
+(grade D, with API 5CT pipe sizes): the two pipe sizes and weights come from the part name and API 5CT; the connection
+and body shapes are typical. Threads are drawn as annular saw-teeth (not helical). Run through the build wrapper only.
+"""
+import sys
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE.parent / "_lib"))
+import cadquery as cq  # noqa: E402
+from refpart import Dim, Part, Source, finish  # noqa: E402
+
+S = [
+    Source("S1", "Vallourec 3D Prints WAAM Downhole Part to American Petroleum Institute Standards", "3DPrint.com",
+           "2024-09-23", "https://3dprint.com/313061/vallourec-3d-prints-waam-downhole-part-to-american-petroleum-institute-standards/",
+           "copyrighted, cited only",
+           "9 5/8 in 53.5 ppf VAM 21 x 7 in 32 ppf 125 ksi VAM 21 cross-over by WAAM, mostly carbon steel, ultrasonic inspection, API 5C5:2017 CAL-IV tests: about 1,000 bar internal, 600 bar external, about 500 t combined tension and compression at 95% of actual yield; passed per Vallourec"),
+    Source("S2", "API Specification 5CT, Casing and Tubing (pipe sizes: 9 5/8 in 53.5 ppf wall 13.84 mm; 7 in 32 ppf wall 11.51 mm)",
+           "American Petroleum Institute", "2018", "https://www.api.org/products-and-services/standards/important-standards-announcements/api-5ct",
+           "copyrighted, cited only", "OD, wall and drift of the two pipe sizes"),
+    Source("S3", "VAM 21 premium connection (Vallourec)", "Vallourec", "n.d.", "https://www.vallourec.com/en/products-and-solutions/oil-and-gas/vam-premium-connections",
+           "copyrighted, cited only", "VAM 21 is a premium threaded and coupled/integral connection with a metal-to-metal seal and torque shoulder; dimensions are not public in this repo"),
+]
+d = {
+    "big_od": Dim(244.5, "S2 (9 5/8 in = 244.48 mm)", "+-0.5"),
+    "big_wall": Dim(13.84, "S2 (53.5 ppf: 0.545 in)", "+-0.3"),
+    "small_od": Dim(177.8, "S2 (7 in)", "+-0.5"),
+    "small_wall": Dim(11.51, "S2 (32 ppf: 0.453 in)", "+-0.3"),
+    "length": Dim(1000.0, "est.: typical length of a test cross-over", "+-250"),
+    "box_od": Dim(268.0, "est.: VAM 21 box/coupling OD for 9 5/8 in (not public)", "+-6"),
+    "box_len": Dim(300.0, "est.", "+-60"),
+    "box_thread_len": Dim(165.0, "est.", "+-30"),
+    "pin_thread_len": Dim(120.0, "est.", "+-30"),
+    "thread_pitch": Dim(5.08, "est.: 5 TPI, a typical premium casing thread", "+-1"),
+    "thread_depth": Dim(1.7, "est.", "+-0.5"),
+    "pin_nose_wall": Dim(6.5, "est.: pin nose (lip) wall", "+-2"),
+    "cone_len": Dim(220.0, "est.: transition between the pipe sizes", "+-60"),
+}
+RB, TB = d["big_od"].value / 2, d["big_wall"].value
+RS, TS = d["small_od"].value / 2, d["small_wall"].value
+L, RBX, LBX = d["length"].value, d["box_od"].value / 2, d["box_len"].value
+LBT, LPT, P, TD = d["box_thread_len"].value, d["pin_thread_len"].value, d["thread_pitch"].value, d["thread_depth"].value
+NW, CL = d["pin_nose_wall"].value, d["cone_len"].value
+IDS, IDB = RS - TS, RB - TB  # inner radii of the small and large pipe
+z_cone0 = 430.0
+z_cone1 = z_cone0 + CL
+# outer profile (r, z), pin end at z=0, box end at z=L
+r_nose = IDS + NW
+outer = [(r_nose, 0.0)]
+# pin thread: saw teeth on a taper from r_nose+1 to RS (1:16 would be too gentle for the tooth to read; use r_nose..RS)
+n = int(LPT / P)
+for i in range(n):
+    z = i * P
+    r = r_nose + 1.0 + (RS - r_nose - 1.0) * (i + 0.5) / n
+    outer += [(r - TD, z + 0.15 * P), (r, z + 0.5 * P), (r, z + 0.65 * P), (r - TD, z + P)] if False else [(r - TD, z + 0.1 * P), (r, z + 0.4 * P), (r, z + 0.6 * P), (r - TD, z + 0.9 * P)]
+outer += [(RS, LPT + 5), (RS, z_cone0), (RB, z_cone1), (RB, L - LBX - 30), (RBX, L - LBX), (RBX, L - 6), (RBX - 6, L)]
+# inner profile from the box end down to the pin nose
+zt = L - LBT  # start of box thread zone
+inner = [(IDB + 14, L), (IDB + 14, L - 6)]
+n2 = int(LBT / P)
+for i in range(n2):
+    z = L - 6 - i * P
+    r = IDB + 14 - 4.0 * (i + 0.5) / n2
+    inner += [(r, z - 0.1 * P), (r + TD, z - 0.4 * P), (r + TD, z - 0.6 * P), (r, z - 0.9 * P)]
+inner += [(IDB + 2, zt - 6), (IDB, zt - 12), (IDB, z_cone1), (IDS, z_cone0), (IDS, 6), (IDS + 3, 0)]
+body = cq.Workplane("XZ").polyline(outer + inner).close().revolve(360, (0, 0, 0), (0, 1, 0))
+# internal seal grooves (metal-to-metal seal stand-ins) just inside the box thread zone and the pin
+body = body.cut(cq.Workplane("XZ").polyline([(IDB - 0.1, zt - 40), (IDB + 2.0, zt - 40), (IDB + 2.0, zt - 32), (IDB - 0.1, zt - 32)]).close().revolve(360, (0, 0, 0), (0, 1, 0)))
+
+part = Part(
+    slug="vallourec-waam-vam21-crossover-api5c5",
+    name="Vallourec WAAM cross-over, 9 5/8 in 53.5 ppf VAM 21 x 7 in 32 ppf 125 ksi VAM 21 (API 5C5 CAL-IV test)",
+    catalog_id="vallourec-waam-vam21-crossover-api5c5",
+    material="Steel (grade not stated)",
+    process="WAAM (wire arc additive manufacturing) with ultrasonic inspection",
+    grade="D",
+    grade_reason="The part name fixes the two pipe sizes and weights, and API 5CT (S2) gives their OD and wall, so those are pinned; S1 gives the process, the tests and the loads but no drawing, length or connection dimensions (VAM 21 data are not public here). The box OD, thread zones, transition cone and overall length are plausible; threads are drawn as annular saw-teeth, not helical.",
+    sources=S,
+    dims=d,
+    plausible=["1.0 m overall length", "268 mm box OD, 300 mm long box zone", "220 mm transition cone with the inside bored straight down to the small-pipe ID", "threads as annular saw-teeth (5 TPI, 1.7 mm deep), not helical, no torque shoulder or seal geometry", "carbon-steel grade (S1: primarily carbon steel)"],
+    pins_down=["pipe sizes and weights: 9 5/8 in 53.5 ppf and 7 in 32 ppf 125 ksi, both VAM 21 (part name, S1)", "OD 244.5 mm and wall 13.84 mm; OD 177.8 mm and wall 11.51 mm (S2)", "WAAM, tested to API 5C5:2017 CAL-IV at about 1,000 bar internal and 600 bar external with about 500 t of tension and compression at 95% of yield (S1)"],
+    still_guessed=["length", "box and pin thread form and dimensions", "wall profile through the transition", "alloy grade and heat treatment"],
+    min_wall=round(NW, 1),
+    min_hole=round(2 * IDS, 1),
+    section_axis="y",
+    section_at=0.5,
+    view=(1.0, -1.3, 0.35),
+    role="Casing cross-over joining a 9 5/8 in string to a 7 in string with VAM 21 premium connections; Vallourec printed it by WAAM and qualified it to API 5C5 CAL-IV, passing pressure, load and thermal tests (S1).",
+    method="""
+1. The part name gives the pipe sizes (9 5/8 in 53.5 ppf and 7 in 32 ppf); API 5CT gives OD and wall.
+2. A revolved profile: the 7 in pin end with a nose and a saw-tooth thread zone, a 7 in body, a 220 mm cone to the 9 5/8 in body, and an enlarged box end with an internal tapered saw-tooth thread zone and a seal groove.
+3. The inside bore follows the pipe IDs (154.8 mm and 216.8 mm), so the model keeps the full pipe bore.
+""",
+    section_suggestion="an axial-plane slab 11 mm thick through the box wall (thread zone, seal groove) 108 x 47 mm on T3, full size",
+    print_note="""
+The cross-over is 1 m long and 268 mm across. The full-size slab through the box wall shows the thread teeth (1.7 mm deep,
+5 mm pitch) and seal groove: those are above FT-1's resolution, so it checks the thread form, not the limit. WAAM is a
+very different process (millimeter beads) from FT-1's LPBF.
+""",
+)
+
+if __name__ == "__main__":
+    finish(part, cq.Workplane("XY").add(body.val()), HERE, tol=0.05, angtol=0.2)

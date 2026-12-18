@@ -1,0 +1,164 @@
+slug: imi-critical-in718-choke-valve-cage
+part: IMI Critical Engineering LPBF Inconel 718 choke-valve cage with a DRAG multi-stage flow path (API 20S AMSL
+  3)
+catalog_id: imi-critical-in718-choke-valve-cage
+generated_utc: '2026-12-18T03:31:55Z'
+fidelity:
+  grade: D
+  reason: 'S1 shows the cage only in photos and states no dimension; the 4 in-class size, the wall and every port
+    are plausible. The model is a representative DRAG trim: a thick cage with eight stages of staggered radial ports
+    joined by mid-wall annular galleries, so the flow path is tortuous. What is pinned is the alloy, the process,
+    the machine, the class (API 20S AMSL 3) and the existence of a DRAG path.'
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: LPBF (Velo3D Sapphire)
+material: IN718
+sources:
+  S1:
+    title: Laying the groundwork for industrial 3D-printed parts
+    org: Laser Focus World
+    date: '2021-12-21'
+    url: https://www.laserfocusworld.com/industrial-laser-solutions/article/14213498/laying-the-groundwork-for-industrial-3d-printed-parts
+    license: copyrighted, cited only
+    used_for: IMI Critical choke-valve cage with a DRAG flow path, Inconel 718, Velo3D Sapphire at Knust-Godwin,
+      API 20S AMSL 3, two first articles in an operator field trial (December 2021); photos only, no dimensions
+  S2:
+    title: API Specification 20S, Additively Manufactured Metallic Components for Use in the Petroleum and Natural
+      Gas Industries
+    org: American Petroleum Institute
+    date: '2021'
+    url: https://www.api.org/products-and-services/standards/important-standards-announcements/api-20s
+    license: copyrighted, cited only
+    used_for: AMSL 3 is the highest specification level
+dimensions:
+  length:
+    value: 150.0
+    unit: mm
+    source: 'est.: typical 4 in choke trim cage of its class'
+    uncertainty: +-40
+  od:
+    value: 96.0
+    unit: mm
+    source: est.
+    uncertainty: +-20
+  bore:
+    value: 64.0
+    unit: mm
+    source: 'est.: plug diameter'
+    uncertainty: +-12
+  flange_od:
+    value: 112.0
+    unit: mm
+    source: 'est.: seating lip at the top'
+    uncertainty: +-15
+  flange_t:
+    value: 10.0
+    unit: mm
+    source: est.
+    uncertainty: +-3
+  stages:
+    value: 8
+    unit: count
+    source: 'plausible: rows of labyrinth stages along the cage (DRAG, S1)'
+    uncertainty: +-4
+  row_pitch:
+    value: 14.0
+    unit: mm
+    source: plausible
+    uncertainty: +-4
+  gallery_r0:
+    value: 38.0
+    unit: mm
+    source: 'plausible: inner radius of each mid-wall annular gallery'
+    uncertainty: +-3
+  gallery_r1:
+    value: 42.0
+    unit: mm
+    source: plausible
+    uncertainty: +-3
+  gallery_h:
+    value: 8.0
+    unit: mm
+    source: plausible
+    uncertainty: +-2
+  in_dia:
+    value: 3.5
+    unit: mm
+    source: 'plausible: inner (throttling) ports'
+    uncertainty: +-1
+  in_n:
+    value: 16
+    unit: count
+    source: plausible
+    uncertainty: +-6
+  out_dia:
+    value: 6.0
+    unit: mm
+    source: 'plausible: outer ports'
+    uncertainty: +-2
+  out_n:
+    value: 8
+    unit: count
+    source: plausible
+    uncertainty: +-3
+plausible_features:
+- 150 mm long, 96 mm OD, 64 mm bore
+- 8 stages of 16 inner ports (3.5 mm) and 8 outer ports (6 mm) offset by half a pitch, joined by 4 mm x 8 mm annular
+  galleries
+- a seating lip 112 mm across at the top
+- no fine labyrinth discs or flow-straightening rings
+pins_down:
+- Inconel 718, LPBF on a Velo3D Sapphire at Knust-Godwin, two first articles in a December 2021 field trial (S1)
+- built to API 20S at AMSL 3, the highest criticality; flow-tested at IMI Critical (S1)
+- the cage has a DRAG flow path (S1)
+still_guessed:
+- every dimension
+- the port count, size and routing
+- whether stages are galleries or discs
+- wall thickness
+model:
+  bbox_mm:
+  - 111.93
+  - 111.965
+  - 150.0
+  volume_mm3: 546358.1
+  valid_solid: true
+  mass_g_in_original_material: 4474.7
+  mass_g_in_AlSi10Mg: 1458.8
+  stl_triangles: 65478
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.0983
+      up_axis: x
+      turn_deg: 0.0
+      footprint_mm:
+      - 111.97
+      - 150.0
+      height_mm: 111.93
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.134
+      up_axis: x
+      footprint_dia_mm: 182.77
+      height_mm: 111.93
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.1138
+      up_axis: y
+      footprint_dia_mm: 182.75
+      height_mm: 111.97
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.134
+  fine_features:
+  - 'smallest channel/hole 0.469 mm at 0.134 scale: near FT-1''s resolution (< 0.8 mm, est.)'
+  verdict: does not fit full size; best is 0.134x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: imi-critical-in718-choke-valve-cage.step
+  stl: imi-critical-in718-choke-valve-cage.stl
+  render: render.png
+section_suggestion: an axial slab 11 mm thick, 108 mm long (7 stages) by 47 mm across the wall on T3, or the D40
+  circle around one stage with its ports

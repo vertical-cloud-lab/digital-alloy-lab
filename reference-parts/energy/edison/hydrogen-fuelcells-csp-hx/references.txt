@@ -1,0 +1,67 @@
+1. (yang2017additivemanufacturedbipolar pages 1-2): Gaoqiang Yang, Jingke Mo, Zhenye Kang, Frederick A. List, Johney B. Green, Sudarsanam S. Babu, and Feng-Yuan Zhang. Additive manufactured bipolar plate for high-efficiency hydrogen production in proton exchange membrane electrolyzer cells. International Journal of Hydrogen Energy, 42:14734-14740, May 2017. URL: https://doi.org/10.1016/j.ijhydene.2017.04.100, doi:10.1016/j.ijhydene.2017.04.100. This article has 125 citations and is from a peer-reviewed journal.
+
+2. (yang2018developmentofwater pages 51-58): G Yang. Development of water electrolyzers with additive manufacturing for efficient and low-cost energy conversion and storage. Unknown journal, 2018.
+
+3. (yang2018developmentofwater pages 65-70): G Yang. Development of water electrolyzers with additive manufacturing for efficient and low-cost energy conversion and storage. Unknown journal, 2018.
+
+4. (yang2018developmentofwater pages 28-33): G Yang. Development of water electrolyzers with additive manufacturing for efficient and low-cost energy conversion and storage. Unknown journal, 2018.
+
+5. (yang2018developmentofwater pages 22-28): G Yang. Development of water electrolyzers with additive manufacturing for efficient and low-cost energy conversion and storage. Unknown journal, 2018.
+
+6. (yellowhair2015testingandoptical pages 3-6): Julius Yellowhair, Clifford K. Ho, Jesus D. Ortega, Joshua M. Christian, and Charles E. Andraka. Testing and optical modeling of novel concentrating solar receiver geometries to increase light trapping and effective solar absorptance. SPIE Proceedings, 9559:95590A, Sep 2015. URL: https://doi.org/10.1117/12.2186647, doi:10.1117/12.2186647. This article has 21 citations.
+
+7. (yellowhair2015testingandoptical pages 6-11): Julius Yellowhair, Clifford K. Ho, Jesus D. Ortega, Joshua M. Christian, and Charles E. Andraka. Testing and optical modeling of novel concentrating solar receiver geometries to increase light trapping and effective solar absorptance. SPIE Proceedings, 9559:95590A, Sep 2015. URL: https://doi.org/10.1117/12.2186647, doi:10.1117/12.2186647. This article has 21 citations.
+
+8. (yellowhair2015testingandoptical pages 1-3): Julius Yellowhair, Clifford K. Ho, Jesus D. Ortega, Joshua M. Christian, and Charles E. Andraka. Testing and optical modeling of novel concentrating solar receiver geometries to increase light trapping and effective solar absorptance. SPIE Proceedings, 9559:95590A, Sep 2015. URL: https://doi.org/10.1117/12.2186647, doi:10.1117/12.2186647. This article has 21 citations.
+
+9. (ho2017overviewofcentral pages 22-31): CK Ho. Overview of central receiver systems for concentrating solar power: optical advancements and needs. ArXiv, pages JTu2A.1, Nov 2017. URL: https://doi.org/10.1364/pv.2017.jtu2a.1, doi:10.1364/pv.2017.jtu2a.1. This article has 5 citations.
+
+10. (marshall2023designofadditivelya pages 91-94): AP Marshall. Design of additively manufactured micro-pin array solar thermal receiver panels for sco2 power cycles. Unknown journal, 2023.
+
+11. (marshall2023designofadditivelyc pages 91-94): AP Marshall. Design of additively manufactured micro-pin array solar thermal receiver panels for sco2 power cycles. Unknown journal, 2023.
+
+12. (tano2024additivelymanufacturedhigha pages 191-196): INT Tano. Additively manufactured high pressure high temperature heat exchangers for solar thermal applications. Unknown journal, 2024.
+
+13. (grotjan2025experimentalvalidationof pages 2-3): Anthony M. Grotjan, Tiago A. Moreira, Dan J. Thoma, Bruce C. Beihoff, Gregory F. Nellis, and Mark H. Anderson. Experimental validation of a high-temperature test facility for future additive manufactured supercritical carbon dioxide turbine testing. Journal of Engineering for Gas Turbines and Power, pages 1-42, Jun 2025. URL: https://doi.org/10.1115/1.4069021, doi:10.1115/1.4069021. This article has 1 citations.
+
+14. (grotjan2025experimentalvalidationof pages 1-2): Anthony M. Grotjan, Tiago A. Moreira, Dan J. Thoma, Bruce C. Beihoff, Gregory F. Nellis, and Mark H. Anderson. Experimental validation of a high-temperature test facility for future additive manufactured supercritical carbon dioxide turbine testing. Journal of Engineering for Gas Turbines and Power, pages 1-42, Jun 2025. URL: https://doi.org/10.1115/1.4069021, doi:10.1115/1.4069021. This article has 1 citations.
+
+15. (grotjan2024designofa pages 1-3): AM Grotjan and GF Nellis. Design of a high-temperature test facility for an additive manufactured supercritical carbon dioxide turbine. Unknown journal, 2024.
+
+16. (grotjan2024designofa pages 8-11): AM Grotjan and GF Nellis. Design of a high-temperature test facility for an additive manufactured supercritical carbon dioxide turbine. Unknown journal, 2024.
+
+17. (grotjan2024designofa pages 3-6): AM Grotjan and GF Nellis. Design of a high-temperature test facility for an additive manufactured supercritical carbon dioxide turbine. Unknown journal, 2024.
+
+18. (gerstler2023binderjetadditive pages 1-2): William D. Gerstler, Ananda Barua, Shenyan Huang, Daniel J. Erno, Yongxiang Wang, Siyeong Ju, and Naveenan Thiagarajan. Binder jet additive manufacturing process and material characterization for high temperature heat exchangers used in concentrated solar power applications. Metals, 13:617, Mar 2023. URL: https://doi.org/10.3390/met13030617, doi:10.3390/met13030617. This article has 10 citations.
+
+19. (gerstler2023binderjetadditive pages 8-10): William D. Gerstler, Ananda Barua, Shenyan Huang, Daniel J. Erno, Yongxiang Wang, Siyeong Ju, and Naveenan Thiagarajan. Binder jet additive manufacturing process and material characterization for high temperature heat exchangers used in concentrated solar power applications. Metals, 13:617, Mar 2023. URL: https://doi.org/10.3390/met13030617, doi:10.3390/met13030617. This article has 10 citations.
+
+20. (gerstler2023binderjetadditive pages 10-12): William D. Gerstler, Ananda Barua, Shenyan Huang, Daniel J. Erno, Yongxiang Wang, Siyeong Ju, and Naveenan Thiagarajan. Binder jet additive manufacturing process and material characterization for high temperature heat exchangers used in concentrated solar power applications. Metals, 13:617, Mar 2023. URL: https://doi.org/10.3390/met13030617, doi:10.3390/met13030617. This article has 10 citations.
+
+21. (gerstler2023binderjetadditive pages 12-14): William D. Gerstler, Ananda Barua, Shenyan Huang, Daniel J. Erno, Yongxiang Wang, Siyeong Ju, and Naveenan Thiagarajan. Binder jet additive manufacturing process and material characterization for high temperature heat exchangers used in concentrated solar power applications. Metals, 13:617, Mar 2023. URL: https://doi.org/10.3390/met13030617, doi:10.3390/met13030617. This article has 10 citations.
+
+22. (robey2022designoptimizationof pages 10-12): Ed Robey, Sridharan Ramesh, Adrian S. Sabau, Abas Abdoli, James Black, Doug Straub, and Joe Yip. Design optimization of an additively manufactured prototype recuperator for supercritical co2 power cycles. Energy, 251:123961, Jul 2022. URL: https://doi.org/10.1016/j.energy.2022.123961, doi:10.1016/j.energy.2022.123961. This article has 31 citations and is from a highest quality peer-reviewed journal.
+
+23. (robey2022designoptimizationof pages 1-10): Ed Robey, Sridharan Ramesh, Adrian S. Sabau, Abas Abdoli, James Black, Doug Straub, and Joe Yip. Design optimization of an additively manufactured prototype recuperator for supercritical co2 power cycles. Energy, 251:123961, Jul 2022. URL: https://doi.org/10.1016/j.energy.2022.123961, doi:10.1016/j.energy.2022.123961. This article has 31 citations and is from a highest quality peer-reviewed journal.
+
+24. (tano2024additivelymanufacturedhighc pages 37-41): INT Tano. Additively manufactured high pressure high temperature heat exchangers for solar. Unknown journal, 2024.
+
+25. (sheykhpoor2023improvingefficiencyof pages 14-15): Hossein Sheykhpoor, Hamidreza Gohari Darabkhani, and Abdul Waheed Awan. Improving efficiency of micro gas turbine systems by integration of combustor and recuperator using additive manufacturing techniques. The International Journal of Advanced Manufacturing Technology, pages 1-22, May 2023. URL: https://doi.org/10.1007/s00170-023-11396-z, doi:10.1007/s00170-023-11396-z. This article has 19 citations.
+
+26. (navrotsky2025gasturbinesperformance pages 4-5): Vladimir Navrotsky, Sebastian Piegert, Ilya Fedorov, and Oleg Naryzhnyy. Gas turbines performance improvement enabled by additive manufacturing. E3S Web of Conferences, 663:01011, Jan 2025. URL: https://doi.org/10.1051/e3sconf/202566301011, doi:10.1051/e3sconf/202566301011. This article has 0 citations and is from a peer-reviewed journal.
+
+27. (navrotsky2025gasturbinesperformance pages 7-9): Vladimir Navrotsky, Sebastian Piegert, Ilya Fedorov, and Oleg Naryzhnyy. Gas turbines performance improvement enabled by additive manufacturing. E3S Web of Conferences, 663:01011, Jan 2025. URL: https://doi.org/10.1051/e3sconf/202566301011, doi:10.1051/e3sconf/202566301011. This article has 0 citations and is from a peer-reviewed journal.
+
+28. (navrotsky2025gasturbinesperformance pages 1-2): Vladimir Navrotsky, Sebastian Piegert, Ilya Fedorov, and Oleg Naryzhnyy. Gas turbines performance improvement enabled by additive manufacturing. E3S Web of Conferences, 663:01011, Jan 2025. URL: https://doi.org/10.1051/e3sconf/202566301011, doi:10.1051/e3sconf/202566301011. This article has 0 citations and is from a peer-reviewed journal.
+
+29. (navrotsky2025gasturbinesperformance pages 9-9): Vladimir Navrotsky, Sebastian Piegert, Ilya Fedorov, and Oleg Naryzhnyy. Gas turbines performance improvement enabled by additive manufacturing. E3S Web of Conferences, 663:01011, Jan 2025. URL: https://doi.org/10.1051/e3sconf/202566301011, doi:10.1051/e3sconf/202566301011. This article has 0 citations and is from a peer-reviewed journal.
+
+30. (iv2024thestep10 pages 4-7): WW Follett IV, J Moore, and J Wade. The step 10 mwe sco2 pilot installation and commissioning status update. Unknown journal, 2024.
+
+31. (moore2024step10mwe pages 1-3): J Moore, J Wade, and J Klaerner. Step 10 mwe sco2 turbine design, assembly and commissioning. Unknown journal, 2024.
+
+32. (durocher2024characterizationofa pages 3-4): Antoine Durocher, Luming Fan, Marc Füri, Gilles Bourque, Julien Sirois, David May, Jeffrey M. Bergthorson, Sean Yun, and Patrizio Vena. Characterization of a 5-nozzle array using premix/micromix injection for hydrogen. Applications in Energy and Combustion Science, 18:100260, Jun 2024. URL: https://doi.org/10.1016/j.jaecs.2024.100260, doi:10.1016/j.jaecs.2024.100260. This article has 35 citations and is from a peer-reviewed journal.
+
+33. (rubio2025amenabledinjection pages 2-3): Vicente Rubio, Jihwan Ahn, Clemens Maucher, Hans-Christian Möhring, and Fabian Hampp. Am enabled injection systems for enhanced fuel flexibility. E3S Web of Conferences, 663:01012, Jan 2025. URL: https://doi.org/10.1051/e3sconf/202566301012, doi:10.1051/e3sconf/202566301012. This article has 3 citations and is from a peer-reviewed journal.
+
+34. (gerstler2023binderjetadditive pages 2-4): William D. Gerstler, Ananda Barua, Shenyan Huang, Daniel J. Erno, Yongxiang Wang, Siyeong Ju, and Naveenan Thiagarajan. Binder jet additive manufacturing process and material characterization for high temperature heat exchangers used in concentrated solar power applications. Metals, 13:617, Mar 2023. URL: https://doi.org/10.3390/met13030617, doi:10.3390/met13030617. This article has 10 citations.

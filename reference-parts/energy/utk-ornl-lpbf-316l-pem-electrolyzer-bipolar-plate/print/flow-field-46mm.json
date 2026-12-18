@@ -1,0 +1,30 @@
+{
+ "slug": "utk-ornl-lpbf-316l-pem-electrolyzer-bipolar-plate",
+ "piece": "flow-field-46mm",
+ "scale": 1.0,
+ "tests": "a 46 mm square of the cathode plate through the parallel flow field at full size, in 316L as the original",
+ "extent_mm": [
+  46.0,
+  46.0,
+  5.4
+ ],
+ "volume_mm3": 10893.5,
+ "watertight": true,
+ "ft1_verdict": "fits full size on T3 (112 x 51 mm, 11 mm tall)",
+ "ft1_best_bed": "T3 (112 x 51 mm, 11 mm tall)",
+ "fits_full_size_on": [
+  "T3 (112 x 51 mm, 11 mm tall)"
+ ],
+ "fine_features": [
+  "none flagged"
+ ],
+ "cut": {
+  "kind": "box",
+  "x0": -23,
+  "x1": 23,
+  "y0": -23,
+  "y1": 23,
+  "z0": -1,
+  "z1": 6
+ }
+}

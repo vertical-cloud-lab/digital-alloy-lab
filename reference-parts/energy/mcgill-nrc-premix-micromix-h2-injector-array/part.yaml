@@ -1,0 +1,143 @@
+slug: mcgill-nrc-premix-micromix-h2-injector-array
+part: McGill five-injector premix/micromix hydrogen injector array (IN625, LPBF)
+catalog_id: mcgill-nrc-premix-micromix-h2-injector-array
+generated_utc: '2026-12-18T03:14:01Z'
+fidelity:
+  grade: D
+  reason: S1 states five injectors, each with primary premix injection and secondary micromix passages, the alloy,
+    machine and rig flows; no dimension was read from a figure. The plate, the bores, the fuel galleries and the
+    hole patterns are plausible shapes sized for a laboratory rig.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: LPBF (EOS M290)
+material: IN625
+sources:
+  S1:
+    title: Characterization of a 5-nozzle array using premix/micromix injection
+    org: Applications in Energy and Combustion Science
+    date: '2024'
+    url: https://doi.org/10.1016/j.jaecs.2024.100260
+    license: CC BY 4.0
+    used_for: five-injector array in IN625 by LPBF on an EOS M290; primary premix injection plus secondary micromix
+      passages for hydrogen-rich fuels; atmospheric rig, hydrogen, natural gas and air up to about 2,500 SLPM; surface
+      roughness 5-20 um supported and 40-80 um unsupported; effective areas within +-4% between units; external
+      mating surfaces machined; read through the Edison literature answer
+  S2:
+    title: 'Edison literature search: hydrogen, fuel cells, electrolyzers, CSP and compact heat exchangers'
+    org: this repository, edison/hydrogen-fuelcells-csp-hx/answer.md
+    date: '2026-12-17'
+    url: edison/hydrogen-fuelcells-csp-hx/answer.md
+    license: search summary (ours)
+    used_for: summary
+dimensions:
+  injectors:
+    value: 5
+    unit: count
+    source: 'S1 (stated: five-nozzle array)'
+    uncertainty: '0'
+  pitch:
+    value: 26.0
+    unit: mm
+    source: est.
+    uncertainty: +-8
+  plate_y:
+    value: 34.0
+    unit: mm
+    source: est.
+    uncertainty: +-10
+  plate_t:
+    value: 14.0
+    unit: mm
+    source: est.
+    uncertainty: +-4
+  bore:
+    value: 10.0
+    unit: mm
+    source: 'est.: premix air passage per injector'
+    uncertainty: +-3
+  primary_holes:
+    value: 8
+    unit: count
+    source: 'plausible: primary radial fuel holes per injector'
+    uncertainty: +-4
+  primary_dia:
+    value: 1.0
+    unit: mm
+    source: plausible
+    uncertainty: +-0.4
+  micromix_holes:
+    value: 12
+    unit: count
+    source: 'plausible: secondary micromix axial holes per injector'
+    uncertainty: +-6
+  micromix_dia:
+    value: 0.8
+    unit: mm
+    source: plausible
+    uncertainty: +-0.3
+  gallery_dia:
+    value: 4.0
+    unit: mm
+    source: 'plausible: fuel galleries along the plate'
+    uncertainty: +-1
+plausible_features:
+- 132 x 34 x 14 mm plate with five 10 mm premix passages on a 26 mm pitch
+- eight 1.0 mm radial primary fuel holes per injector from an annular cavity
+- twelve 0.8 mm axial micromix holes per injector at the exit face
+- two 4 mm fuel galleries along the plate, one for primary and one for micromix fuel, entered from opposite ends
+pins_down:
+- five-injector array combining primary premix and secondary micromix injection (S1)
+- IN625 by LPBF on an EOS M290; external mating surfaces machined (S1)
+- roughness 5-20 um on supported surfaces, 40-80 um unsupported; effective areas within +-4% between units (S1)
+- rig flows up to about 2,500 SLPM of hydrogen, natural gas and air (S1)
+still_guessed:
+- all dimensions
+- fuel-hole counts and sizes
+- the gallery and cavity layout
+- any swirl features in the premix passage
+model:
+  bbox_mm:
+  - 132.0
+  - 34.0
+  - 14.0
+  volume_mm3: 51797.5
+  valid_solid: true
+  mass_g_in_original_material: 437.2
+  mass_g_in_AlSi10Mg: 138.3
+  stl_triangles: 37116
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.7857
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 132.0
+      - 34.0
+      height_mm: 14.0
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.2697
+      up_axis: y
+      footprint_dia_mm: 132.74
+      height_mm: 34.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.1567
+      up_axis: y
+      footprint_dia_mm: 132.74
+      height_mm: 34.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: T3 (112 x 51 mm, 11 mm tall)
+  best_scale: 0.7857
+  fine_features:
+  - 'smallest channel/hole 0.629 mm at 0.786 scale: near FT-1''s resolution (< 0.8 mm, est.)'
+  verdict: does not fit full size; best is 0.786x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section)
+files:
+  step: mcgill-nrc-premix-micromix-h2-injector-array.step
+  stl: mcgill-nrc-premix-micromix-h2-injector-array.stl
+  render: render.png
+section_suggestion: one injector with both fuel cavities, a 24 x 24 x 14 mm block around one bore (diagonal 34 mm),
+  full size in the D40 circle

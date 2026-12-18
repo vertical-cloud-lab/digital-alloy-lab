@@ -1,0 +1,141 @@
+slug: ornl-netl-plate-pin-fin-sco2-recuperator
+part: ORNL/NETL plate pin-fin sCO2 recuperator (5 kW prototype, LPBF), representative sector
+catalog_id: ornl-netl-plate-pin-fin-sco2-recuperator
+generated_utc: '2026-12-18T03:30:18Z'
+fidelity:
+  grade: D
+  reason: S1 gives the duty (5 kW), the stream conditions, the optimized mass near 1 kg and the 0.3 mm minimum feature,
+    but no drawing or dimension was read. The modeled core is a representative sector of six plates with a 0.8 mm
+    staggered pin field and crossflow layers.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: LPBF (minimum feature 0.3 mm assumed)
+material: Steel (grade not stated)
+sources:
+  S1:
+    title: Design optimization of an additively manufactured prototype recuperator for supercritical CO2 power cycles
+    org: Energy (Elsevier)
+    date: '2022'
+    url: https://doi.org/10.1016/j.energy.2022.123961
+    license: copyrighted, cited only
+    used_for: 5 kW plate pin-fin counterflow recuperator; optimized mass near 1 kg; hot side 9 MPa at 800 K, cold
+      side 25 MPa; LPBF minimum feature 0.3 mm assumed; manufactured at ORNL, tested at NETL; read through the Edison
+      literature answer
+  S2:
+    title: 'Edison literature search: hydrogen, fuel cells, electrolyzers, CSP and compact heat exchangers'
+    org: this repository, edison/hydrogen-fuelcells-csp-hx/answer.md
+    date: '2026-12-17'
+    url: edison/hydrogen-fuelcells-csp-hx/answer.md
+    license: search summary (ours)
+    used_for: summary
+dimensions:
+  duty_kw:
+    value: 5.0
+    unit: kW
+    source: S1 (stated)
+    uncertainty: '0'
+  mass_kg:
+    value: 1.0
+    unit: kg
+    source: 'S1 (stated: optimized design near 1 kg for the full unit)'
+    uncertainty: +-0.3
+  min_feature:
+    value: 0.3
+    unit: mm
+    source: S1 (stated LPBF minimum feature assumed in the optimization)
+    uncertainty: '0'
+  core_x:
+    value: 56.0
+    unit: mm
+    source: 'est.: representative sector, not the full recuperator'
+    uncertainty: +-40 %
+  core_y:
+    value: 40.0
+    unit: mm
+    source: est.
+    uncertainty: +-40 %
+  layers:
+    value: 6
+    unit: count
+    source: 'est.: three hot and three cold plates'
+    uncertainty: +-4
+  layer_pitch:
+    value: 3.4
+    unit: mm
+    source: est.
+    uncertainty: +-1
+  void_h:
+    value: 2.0
+    unit: mm
+    source: est.
+    uncertainty: +-0.8
+  pin_dia:
+    value: 0.8
+    unit: mm
+    source: 'est.: drawn at 0.8 mm for a representative field (S1 optimizes sub-mm pins)'
+    uncertainty: +-0.4
+  pin_pitch:
+    value: 2.0
+    unit: mm
+    source: est.
+    uncertainty: +-0.8
+plausible_features:
+- 56 x 40 x 21.8 mm sector, about a quarter of the 1 kg unit's mass
+- three hot plates (flow along x) and three cold plates (flow along y), 2.0 mm gaps on a 3.4 mm pitch
+- 0.8 mm round pins on a 2.0 mm staggered pitch (the optimized design is sub-millimeter)
+- no headers, ports or pressure shell; alloy not stated (steel density used)
+pins_down:
+- 5 kW counterflow plate pin-fin recuperator for sCO2 (S1)
+- hot side 9 MPa at 800 K, cold side 25 MPa (S1)
+- optimized mass near 1 kg; LPBF minimum feature 0.3 mm assumed (S1)
+- manufactured at ORNL, tested at NETL (S1)
+still_guessed:
+- plate size, count and gap
+- pin shape, diameter and layout
+- headers and ports
+- alloy
+model:
+  bbox_mm:
+  - 56.0
+  - 40.0
+  - 21.8
+  volume_mm3: 32161.3
+  valid_solid: true
+  mass_g_in_original_material: 252.5
+  mass_g_in_AlSi10Mg: 85.9
+  stl_triangles: 595332
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.5046
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 56.0
+      - 40.0
+      height_mm: 21.8
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.5202
+      up_axis: z
+      footprint_dia_mm: 68.82
+      height_mm: 21.8
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.3461
+      up_axis: y
+      footprint_dia_mm: 60.09
+      height_mm: 40.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.5202
+  fine_features:
+  - 'smallest channel/hole 0.624 mm at 0.52 scale: near FT-1''s resolution (< 0.8 mm, est.)'
+  verdict: does not fit full size; best is 0.52x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: ornl-netl-plate-pin-fin-sco2-recuperator.step
+  stl: ornl-netl-plate-pin-fin-sco2-recuperator.stl
+  render: render.png
+section_suggestion: a 40 x 40 x 11 mm slab (three layers) through the pin fields, full size on the T3 plate

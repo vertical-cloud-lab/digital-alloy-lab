@@ -1,0 +1,178 @@
+slug: psm-gtop7-abd900-am-row1-vane
+part: PSM GTOP7 row-1 turbine vane in ABD-900AM (SGT6-5000F / 501F class), AM
+catalog_id: psm-gtop7-abd900-am-row1-vane
+generated_utc: '2026-12-18T03:04:33Z'
+fidelity:
+  grade: D
+  reason: the sources give the role, the alloy, the process family, the field hours and the plant gains, not a drawing
+    or dimension; size comes from the 501F class and the internal cooling is a plausible two-cavity layout.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: Powder bed fusion (LPBF or EBPBF; route not stated)
+material: Ni-based (alloy not stated)
+sources:
+  S1:
+    title: Options for improving performance of additively manufactured nickel-base superalloys for gas turbine
+      applications (Bridges, Shingledecker, Clark, Crudden, Kirka, Fernandez-Zelaia)
+    org: EPRI and ORNL, ASME Turbo Expo GT2023-102648
+    date: '2023'
+    url: https://doi.org/10.1115/gt2023-102648
+    license: copyrighted, cited only
+    used_for: PSM GTOP7 row-1 AM guide vanes in ABD-900AM (about 35% gamma-prime) for two SGT6-5000F units at Vistra
+      Ontelaunee; more than 25,000 h, planned life about 32,000 h; about 10 MW more gas-turbine and 4 MW more steam-turbine
+      output, about 2.5% plant efficiency; LPBF and EBPBF material studied, super-solvus heat treatment gave about
+      3x creep-rupture strength for LPBF (pp. 1-2, 9, as cited in the Edison answer)
+  S2:
+    title: Alloyed ABD-900AM nickel superalloy
+    org: Alloyed
+    date: n.d.
+    url: https://alloyed.com/
+    license: copyrighted, cited only
+    used_for: alloy name only
+  S3:
+    title: 'Special Closed Sessions: PSM'
+    org: Combined Cycle Journal
+    date: n.d.
+    url: https://www.ccj-online.com/ccj-65/special-closed-sessions-psm/
+    license: copyrighted, cited only
+    used_for: PSM used AM to improve first-stage vane cooling, redesigned the vane assembly and developed its own
+      powder alloy and process; validated in a commercial engine in 2018; GTOP7 includes the redesigned AM first-stage
+      vane and new first- and second-stage blades (snippet from a web search, page not read in full)
+dimensions:
+  span:
+    value: 140.0
+    unit: mm
+    source: 'est.: 501F-class row-1 vane, no size published'
+    uncertainty: +-30 %
+  chord:
+    value: 115.0
+    unit: mm
+    source: est.
+    uncertainty: +-30 %
+  turning:
+    value: 75.0
+    unit: deg
+    source: 'est.: typical F-class first vane'
+    uncertainty: +-10 deg
+  tmax:
+    value: 0.26
+    unit: '-'
+    source: est.
+    uncertainty: +-0.05
+  te_thk:
+    value: 1.5
+    unit: mm
+    source: 'est.: cooled trailing edge'
+    uncertainty: +-0.5
+  vane_count:
+    value: 16
+    unit: count
+    source: 'est.: not published'
+    uncertainty: +-6
+  mean_radius:
+    value: 520.0
+    unit: mm
+    source: est.
+    uncertainty: +-60
+  platform_t:
+    value: 8.0
+    unit: mm
+    source: est.
+    uncertainty: +-2
+  hook_h:
+    value: 10.0
+    unit: mm
+    source: est.
+    uncertainty: +-3
+  channel_count:
+    value: 56
+    unit: count
+    source: plausible
+    uncertainty: +-10
+  channel_dia:
+    value: 1.2
+    unit: mm
+    source: plausible
+    uncertainty: unknown
+  channel_depth:
+    value: 2.0
+    unit: mm
+    source: plausible
+    uncertainty: unknown
+  cavity_wall:
+    value: 4.0
+    unit: mm
+    source: est.
+    uncertainty: +-1
+  te_exits:
+    value: 10
+    unit: count
+    source: plausible
+    uncertainty: +-4
+plausible_features:
+- all sizes (140 mm span, 115 mm chord, 16 vanes at 520 mm radius; PSM's vane is a modular design, drawn here as
+  one singlet)
+- 56 in-wall channels of 1.2 mm 2.0 mm under the surface, a dividing rib forming leading-edge and trailing-edge
+  cavities, 10 trailing-edge slots
+- flat platforms with hooks
+- LPBF is assumed from the study; the installed route is not stated
+pins_down:
+- row-1 hot-section guide vane of PSM's GTOP7 upgrade for SGT6-5000F (501F-class) engines, made in ABD-900AM (S1,
+  S2)
+- more than 25,000 h at Vistra Ontelaunee, planned life about 32,000 h; about 10 MW more gas-turbine and 4 MW more
+  steam-turbine output (S1)
+- PSM redesigned the vane assembly (modular design) with improved cooling, validated in a commercial engine in 2018
+  (S3)
+still_guessed:
+- every dimension
+- the cooling layout
+- whether the vane is a singlet or a segment
+- platform and hook design
+- the build route (LPBF or EBPBF)
+model:
+  bbox_mm:
+  - 102.263
+  - 204.204
+  - 175.0
+  volume_mm3: 531059.4
+  valid_solid: true
+  mass_g_in_original_material: 4354.7
+  mass_g_in_AlSi10Mg: 1417.9
+  stl_triangles: 15464
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.1076
+      up_axis: x
+      turn_deg: 0.0
+      footprint_mm:
+      - 204.2
+      - 175.0
+      height_mm: 102.26
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.1331
+      up_axis: x
+      footprint_dia_mm: 268.93
+      height_mm: 102.26
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.0857
+      up_axis: z
+      footprint_dia_mm: 228.38
+      height_mm: 175.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.1331
+  fine_features:
+  - 'smallest wall 0.186 mm at 0.133 scale: BELOW FT-1''s resolution (< 0.2 mm, est.)'
+  - 'smallest channel/hole 0.16 mm at 0.133 scale: BELOW FT-1''s resolution (< 0.4 mm, est.)'
+  verdict: does not fit full size; best is 0.133x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: psm-gtop7-abd900-am-row1-vane.step
+  stl: psm-gtop7-abd900-am-row1-vane.stl
+  render: render.png
+section_suggestion: an 11 mm span slice of the airfoil (115 mm chord, cooling channels, cavity, TE slots) full size
+  on the T3 plate

@@ -1,0 +1,131 @@
+slug: siemens-sgt-800-am-heat-shield-1
+part: Siemens SGT-800 AM Heat Shield 1 (first-stage ring segment, LPBF, in-wall cooling channels)
+catalog_id: siemens-sgt-800-am-heat-shield-1
+generated_utc: '2026-12-18T03:01:56Z'
+fidelity:
+  grade: D
+  reason: Lindbaeck et al. (S1) give the role, the process and the 80 C temperature result but no dimension or drawing
+    read for this model; the segment's size, hooks and channel layout are estimates.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: LPBF (EOS M400-4)
+material: Ni-based (alloy not stated)
+sources:
+  S1:
+    title: Development and validation under engine operation environment of additively manufactured hot turbine
+      parts (Lindbaeck, Frankolin, Tuneskog, Karlsson, Wang)
+    org: Siemens Energy, ASME Turbo Expo GT2023-103771
+    date: '2023'
+    url: https://doi.org/10.1115/gt2023-103771
+    license: copyrighted, cited only
+    used_for: 'HS1: stator-side hot-gas-path part between vane platforms and casing; LPBF on EOS M400-4; about 80
+      C lower average metal temperature through in-wall channel placement, no significant cooling-air saving; full-load
+      engine validation, hot-air thermography, water test, cut-up; alloy and size not published (read through the
+      Edison literature answer, not the full text)'
+dimensions:
+  r_hot:
+    value: 300.0
+    unit: mm
+    source: 'est.: first-stage blade tip radius of a ~50 MW engine'
+    uncertainty: +-15 %
+  wall:
+    value: 11.0
+    unit: mm
+    source: est.
+    uncertainty: +-40 %
+  arc_deg:
+    value: 20.0
+    unit: deg
+    source: 'est.: 18 segments per ring'
+    uncertainty: +-8
+  axial:
+    value: 64.0
+    unit: mm
+    source: est.
+    uncertainty: +-30 %
+  hook_h:
+    value: 8.0
+    unit: mm
+    source: est.
+    uncertainty: +-3
+  hook_w:
+    value: 4.0
+    unit: mm
+    source: est.
+    uncertainty: +-1.5
+  channels:
+    value: 15
+    unit: count
+    source: 'plausible: axial channels under the hot face (S1: in-wall channels, count not stated)'
+    uncertainty: +-6
+  ch_dia:
+    value: 1.0
+    unit: mm
+    source: plausible
+    uncertainty: unknown
+  ch_depth:
+    value: 2.2
+    unit: mm
+    source: 'plausible: centerline depth under the hot face'
+    uncertainty: unknown
+plausible_features:
+- 300 mm hot-face radius, 20 deg arc, 64 mm axial length, 11 mm wall
+- 15 axial channels of 1.0 mm, 2.2 mm under the hot face, fed by two manifolds and two back inlets
+- two rectangular hooks on the back
+- alloy (not published)
+pins_down:
+- HS1 sits between the vane platforms and the turbine casing as a stator-side hot-gas-path shield (S1)
+- LPBF on an EOS M400-4 with in-wall channels; about 80 C lower average metal temperature than the cast part; cooling-air
+  saving not significant (S1)
+- full-load engine validation; hot-air thermography, water test and metallurgical cut-up (S1)
+still_guessed:
+- every dimension
+- channel count, size and routing
+- hook design and mounting
+- the alloy
+model:
+  bbox_mm:
+  - 23.558
+  - 110.788
+  - 64.0
+  volume_mm3: 80519.8
+  valid_solid: true
+  mass_g_in_original_material: 660.3
+  mass_g_in_AlSi10Mg: 215.0
+  stl_triangles: 4694
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.4669
+      up_axis: x
+      turn_deg: 0.0
+      footprint_mm:
+      - 110.79
+      - 64.0
+      height_mm: 23.56
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.282
+      up_axis: x
+      footprint_dia_mm: 126.96
+      height_mm: 23.56
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.1877
+      up_axis: z
+      footprint_dia_mm: 110.79
+      height_mm: 64.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: T3 (112 x 51 mm, 11 mm tall)
+  best_scale: 0.4669
+  fine_features:
+  - 'smallest channel/hole 0.467 mm at 0.467 scale: near FT-1''s resolution (< 0.8 mm, est.)'
+  verdict: does not fit full size; best is 0.467x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section)
+files:
+  step: siemens-sgt-800-am-heat-shield-1.step
+  stl: siemens-sgt-800-am-heat-shield-1.stl
+  render: render.png
+section_suggestion: the whole segment's 70 x 64 mm footprint is too curved for one plate; an 11 mm wide tangential
+  strip through 8 channels (about 50 x 64 mm axial) full size on the T3 plate
