@@ -210,10 +210,10 @@ they did not say.
   loops? Which alloys do you print injectors in, and which would you use with better data? How many injectors a
   year do you build, and how many are printed? What would you accept as first-article evidence: CT flaw size, flow
   coefficient, cold flow or hot fire? Could you offer stand time or a releasable element geometry?
-- **P2, tanks.** What MEOP, propellant and envelope do your tanks have, and what do tank cost and lead time do to
-  your schedule? Would a conformal printed tank with a vane PMD change a design, or would printed domes or walls for
-  your current tanks come first? Which proof, burst, cycle and vibration results would you need to see? Could you
-  share load cases or test time?
+- **P2, tanks.** What MEOP, propellant, alloy and envelope do your tanks have, and what do tank cost and lead time
+  do to your schedule? Would a conformal printed tank with a vane PMD change a design, or would printed domes or
+  walls for your current tanks come first? Which proof, burst, cycle and vibration results would you need to see?
+  Could you share load cases or test time?
 - **P3, nozzle tips.** Which tip features (swirl vanes, small ports, prefilmers) and which failures (coking,
   cracking, braze joints) drive your cost and overhaul interval? Cobalt-chrome or nickel? What is the smallest port
   or metering hole you need printed (Beehive's 2026 patent application says direct printing stops at about 0.33
@@ -227,6 +227,7 @@ they did not say.
   engineering authority for a substitution, and under which bulletin? Would your office sign a Government
   Engagement Memorandum if the solicitation asks for one? Could you offer fit checks at the next depot visit?
 - **P6, feed horns and waveguides.** Which bands and horn types do you build, and what surface roughness and
-  dimensional limits matter at those bands? What do machined or electroformed horns cost you in lead time? For a
+  dimensional limits matter at those bands? What do machined or electroformed horns cost you in lead time, where are
+  they made, and would a US source matter to you or your customers (TROPICS' horns were made in the UK)? For a
   constellation, how many horns does each satellite carry, and how many satellites a year? Could you offer
   antenna-range time or a horn design to print?
