@@ -2,7 +2,7 @@
 
 63 reconstructions of the 63 parts in [`catalog.md`](catalog.md) (issue 578). Each render is our own CadQuery model (isometric view and half section, cut faces orange), not a photo of the part. Click a render for the part's `RECONSTRUCTION.md`: sources, method, every dimension with its source and uncertainty, and how to print it on FT-1.
 
-**Fidelity grades:** A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known dimension; D envelope or plausible shape. Counts: A 0, B 6, C 7, D 50.
+**Fidelity grades:** A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known dimension; D envelope or plausible shape. Counts: A 0, B 6, C 8, D 49.
 
 **FT-1:** 2 fit a bed at full size; the rest list the largest scale that fits and a full-size section that does (beds: T3 plate 112 × 51 mm with 11 mm builds, Ø40 plate with 15 mm builds, Ø25 sleeve; 2 mm margin assumed).
 
@@ -179,13 +179,13 @@ Sources: [S1](https://doi.org/10.1115/gt2023-103771) Development and validation 
 
 2 parts.
 
-### ORNL/Siemens wire-arc AM steam turbine blade (steel), as built and ready to machine
+### ORNL/Siemens wire-arc AM L-1R low-pressure steam turbine blade (17-4PH), finished shape
 
 [<img src="ornl-siemens-waam-steam-turbine-blade/render.png" width="640" alt="render of ornl-siemens-waam-steam-turbine-blade">](ornl-siemens-waam-steam-turbine-blade/RECONSTRUCTION.md)
 
-**Grade D** · Wire arc additive manufacturing, then machining · Steel (grade not stated) · 138 × 135 × 454 mm · FT-1: 0.082x on T3 · status: prototype (December 2023) · [`ornl-siemens-waam-steam-turbine-blade/`](ornl-siemens-waam-steam-turbine-blade/RECONSTRUCTION.md)
+**Grade C** · Wire arc additive manufacturing, then machining · 17-4PH · 120 × 192 × 508 mm · FT-1: 0.092x on T3 · status: prototype (two blades built and machined; NDE by EPRI in... · [`ornl-siemens-waam-steam-turbine-blade/`](ornl-siemens-waam-steam-turbine-blade/RECONSTRUCTION.md)
 
-Sources: [S1](https://www.ornl.gov/news/metal-steam-turbine-blade-shows-cutting-edge-potential-critical-large-3d-printed-parts) Metal steam turbine blade shows cutting-edge potential for critical, large 3D-printed part
+Sources: [S1](https://www.ornl.gov/news/metal-steam-turbine-blade-shows-cutting-edge-potential-critical-large-3d-printed-parts) Metal steam turbine blade shows cutting-edge potential for critical, large 3D-printed part · [S2](https://www.osti.gov/biblio/2328579) Ensemble Manufacturing Techniques for Steam Turbine Components Across Length Scales (final
 
 ### Siemens SST-300 bearing oil sealing ring (AM, consolidated from a two-part ring)
 
