@@ -128,6 +128,12 @@ SECTIONS = {
          "passages, the ends of both 45 deg water channels, an O-ring groove and the 1.6 mm thermocouple bore; clearing "
          "powder from the fin passages is the test (the original is SLM A357, an aluminum alloy)"),
     ],
+    "nicetto-trumpf-truprint2000-ti64-canine-trochlear-ridge-prosthesis": [
+        ("whole-trp", "whole", {}, 1.0,
+         "the whole canine trochlear ridge prosthesis at full size, 18.5 x 11.3 x 2.0 mm lying on its side: a curved cap "
+         "over a 0.75 mm press-fit plate with 17 holes of 0.7 mm on a 1.6 mm pitch (S1: plates 0.5-1 mm by dog size); "
+         "the thin perforated plate and the hole sizes are the test"),
+    ],
     "marburg-thm-truprint1000-316l-2d-proton-range-modulator": [
         ("pin-field-34mm", "cyl", dict(r=17.0, z0=0.0, z1=10.0), 1.0,
          "a 34 mm disk of the 316L modulator's pin field at full size with its 1 mm plate: about 100 pyramid pins "

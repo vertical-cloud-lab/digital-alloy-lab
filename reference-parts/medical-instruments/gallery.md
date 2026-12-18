@@ -2,7 +2,7 @@
 
 109 reconstructions of the 109 parts in [`catalog.md`](catalog.md) (issue 580). Each render is our own CadQuery model (isometric view and half section, cut faces orange), not a photo of the part. Click a render for the part's `RECONSTRUCTION.md`: sources, method, every dimension with its source and uncertainty, and how to print it on FT-1.
 
-**Fidelity grades:** A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known dimension; D envelope or plausible shape. Counts: A 0, B 18, C 17, D 74.
+**Fidelity grades:** A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known dimension; D envelope or plausible shape. Counts: A 0, B 18, C 18, D 73.
 
 **FT-1:** 49 fit a bed at full size; the rest list the largest scale that fits and a full-size section that does (beds: T3 plate 112 × 51 mm with 11 mm builds, Ø40 plate with 15 mm builds, Ø25 sleeve; 2 mm margin assumed).
 
@@ -954,6 +954,16 @@ Regulator: veterinary: no FDA premarket review: FDA 'does not require submission
 
 Sources: [S1](https://leibinger.vet/tta-rapid/tta-rapid-implants) TTA RAPID implants (size tables, cage description and the 'Cage width and depth (Standard) · [S2](https://leibinger.vet/tta-rapid/surgery-instructions/) TTA RAPID surgery instructions · [S3](https://northamerica.covetrus.com/Product?sku=078863) TTA Rapid Cage listings (9/16 and 12/19, Titanium) · [S4](https://www.digitalengineering247.com/article/3d-printed-titanium-implants-for-mans-best-friend/engineering-resources) 3D printed titanium implants for man's best friend (reprint of a 3D Systems release)
 
+### Canine trochlear ridge prosthesis (TRP), DMLS Grade 5 titanium on a TruPrint 2000 (Nicetto and Longo)
+
+[<img src="nicetto-trumpf-truprint2000-ti64-canine-trochlear-ridge-prosthesis/render.png" width="640" alt="render of nicetto-trumpf-truprint2000-ti64-canine-trochlear-ridge-prosthesis">](nicetto-trumpf-truprint2000-ti64-canine-trochlear-ridge-prosthesis/RECONSTRUCTION.md)
+
+**Grade C** · DMLS (LPBF) [S1] · Ti-6Al-4V (Grade 5) · 18 × 11 × 2 mm · FT-1: full size on T3, D40, D25 · status: clinical use (veterinary, patented, 2024 report) [S1] · [`nicetto-trumpf-truprint2000-ti64-canine-trochlear-ridge-prosthesis/`](nicetto-trumpf-truprint2000-ti64-canine-trochlear-ridge-prosthesis/RECONSTRUCTION.md)
+
+Regulator: veterinary: no FDA premarket review
+
+Sources: [S1](https://doi.org/10.1055/s-0043-1776331) Trochlear Ridge Prostheses for Reshaping Femoral Trochlear Ridges in Dogs with Patellar Lu
+
 ### Fusion TTA (Fusion Implants; 3D-printed titanium tibial tuberosity advancement cage), typical mid-range size
 
 [<img src="fusion-implants-fusion-tta-printed-titanium-cage/render.png" width="640" alt="render of fusion-implants-fusion-tta-printed-titanium-cage">](fusion-implants-fusion-tta-printed-titanium-cage/RECONSTRUCTION.md)
@@ -1063,16 +1073,6 @@ Sources: [S1](https://doi.org/10.2460/javma.251.5.566) Clinical outcomes of pati
 Regulator: veterinary: no FDA premarket review: FDA 'does not require submission of a 510(k), PMA, or any pre-market approval for devices intended for animal use'; makers and distributors carry safety/labeling responsibility; FDA c
 
 Sources: [S1](https://www.rnz.co.nz/news/national/315090/3d-printing-gives-the-dog-a-bone-implant) 3D printing gives the dog a bone implant · [S2](https://3dprint.com/151769/great-dane-3d-printed-leg/) Great Dane gets 3D printed leg (3DPrint.com) · [S3](https://www.newshub.co.nz/home/new-zealand/2016/04/custom-titanium-implants-a-kiwi-first.html) Custom titanium implants a Kiwi first (search snippet) · [S4](https://doi.org/10.2460/javma.251.5.566) Clinical outcomes of patient-specific porous titanium endoprostheses in dogs with tumors o
-
-### Canine trochlear ridge prosthesis (TRP), DMLS Grade 5 titanium, medium-dog size (Nicetto and Longo)
-
-[<img src="nicetto-trumpf-truprint2000-ti64-canine-trochlear-ridge-prosthesis/render.png" width="640" alt="render of nicetto-trumpf-truprint2000-ti64-canine-trochlear-ridge-prosthesis">](nicetto-trumpf-truprint2000-ti64-canine-trochlear-ridge-prosthesis/RECONSTRUCTION.md)
-
-**Grade D** · DMLS (LPBF) [S1] · Ti-6Al-4V · 12 × 21 × 15 mm · FT-1: full size on D40 · status: clinical use (veterinary, patented, 2024 report) [S1] · [`nicetto-trumpf-truprint2000-ti64-canine-trochlear-ridge-prosthesis/`](nicetto-trumpf-truprint2000-ti64-canine-trochlear-ridge-prosthesis/RECONSTRUCTION.md)
-
-Regulator: veterinary: no FDA premarket review
-
-Sources: [S1](https://doi.org/10.1055/s-0043-1776331) Trochlear Ridge Prostheses for Reshaping Femoral Trochlear Ridges in Dogs with Patellar Lu
 
 ### Titanium intraosseous transcutaneous limb implant (Tomsk Polytechnic / BEST clinic, cat; one limb, mean size)
 

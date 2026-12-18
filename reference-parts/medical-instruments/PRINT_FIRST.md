@@ -97,6 +97,13 @@ on D40 or T3: the target pocket, eleven 0.3 mm fins with 0.55 mm passages in a s
 both 45 degree water channels. Where the fins sit is inferred from the paper's photo of them, but they are what the
 paper found rough and partly blocked in the SLM A357 original, and FT-1 prints aluminum.
 
+A veterinary implant was cut as well: the
+[canine trochlear ridge prosthesis](nicetto-trumpf-truprint2000-ti64-canine-trochlear-ridge-prosthesis/print/whole-trp.png)
+(18.5 x 11.3 x 2.0 mm lying on its side on D25; grade C, scaled from the paper's lateral view against the 0.7 mm holes
+it states). Its press-fit plate is 0.5 to 1 mm thick depending on the dog's size, with 0.7 mm holes on a 1.6 mm pitch,
+so three copies at 0.5, 0.75 and 1 mm would bracket FT-1's thin-wall limit on a real implant shape. The original is
+Grade 5 titanium from a TruPrint 2000, implanted 60 times in 48 dogs.
+
 Two orthodontic brackets were added on 2026-12-18 and are cut and ready as whole pieces. Both slots are stated, and
 the first has a published as-printed benchmark, so either is a quick first test of FT-1's slot accuracy:
 

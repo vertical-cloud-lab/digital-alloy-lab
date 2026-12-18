@@ -1,17 +1,16 @@
 slug: nicetto-trumpf-truprint2000-ti64-canine-trochlear-ridge-prosthesis
-part: Canine trochlear ridge prosthesis (TRP), DMLS Grade 5 titanium, medium-dog size (Nicetto and Longo)
+part: Canine trochlear ridge prosthesis (TRP), DMLS Grade 5 titanium on a TruPrint 2000 (Nicetto and Longo)
 catalog_id: nicetto-trumpf-truprint2000-ti64-canine-trochlear-ridge-prosthesis
-generated_utc: '2026-12-18T03:30:08Z'
+generated_utc: '2026-12-18T10:01:44Z'
 fidelity:
-  grade: D
-  reason: 'S1 (abstract) gives the use (dogs with patellar luxation, 60 trochleae), Grade 5 titanium on a TRUMPF
-    TruPrint 2000 (search snippets), and a two-part shape (a ridge part and a rectangular press-fit part in the
-    bone; also a search snippet). No dimensions: the 20 mm length, 45 mm curvature, 8 x 5 mm section and the 0.8
-    mm plate are estimates for a medium dog: D.'
+  grade: C
+  reason: The lateral outline and the plate are scaled from S1's Fig. 1A against the 0.7 mm holes S1 states, and
+    the plate's 0.5-1 mm thickness is stated. Each real implant is patient-specific; this is the one in Fig. 1A.
+    The cap's width across the ridge is estimated from Fig. 1D, and its concave bone surface is drawn flat.
   scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
     dimension; D envelope or plausible shape
-process: DMLS (LPBF)
-material: Ti-6Al-4V
+process: DMLS (LPBF) on a TRUMPF TruPrint 2000; articular surface mirror-finished
+material: Ti-6Al-4V (Grade 5)
 sources:
   S1:
     title: Trochlear Ridge Prostheses for Reshaping Femoral Trochlear Ridges in Dogs with Patellar Luxation
@@ -19,104 +18,131 @@ sources:
     date: '2024'
     url: https://doi.org/10.1055/s-0043-1776331
     license: CC BY-NC-ND 4.0
-    used_for: 'abstract (read through NCBI E-utilities): workflow, case counts and outcomes; printer, alloy and
-      shape from search snippets of the full text (pages blocked by bot checks); the use, the counts and the two-part
-      idea'
+    used_for: 'full text and figures (PMC10932614, read in PMC''s open-data copy): Grade 5 titanium printed on a
+      TruPrint 2000; an extraosseous cap with a mirror-finished articular surface and a concave bone surface, and
+      an intraosseous rough rectangular plate perforated with 0.7 mm holes, 0.5 to 1 mm thick by dog size, press-fit
+      into a guided osteotomy; Fig. 1A (lateral view) is scaled here from those holes; 60 implants in 48 dogs of
+      1.3 to 23 kg (mean 5.6 kg)'
 dimensions:
-  len:
-    value: 20.0
+  scale:
+    value: 19.3
+    unit: px/mm
+    source: 'S1 Fig. 1A (scaled): the plate''s holes, stated 0.7 mm, are 13.5 px across (mean of 17 holes)'
+    uncertainty: +-7 %
+  hole_d:
+    value: 0.7
     unit: mm
-    source: 'est.: ridge prosthesis length for a medium dog (S1 gives none; patient-specific)'
-    uncertainty: +-8 mm
-  curv_r:
-    value: 45.0
-    unit: mm
-    source: 'est.: radius of curvature of the ridge along its length'
-    uncertainty: +-15 mm
-  base_w:
-    value: 8.0
-    unit: mm
-    source: 'est.: ridge wedge base width'
-    uncertainty: +-2 mm
-  top_w:
-    value: 2.2
-    unit: mm
-    source: 'est.: ridge crest width'
-    uncertainty: +-0.8 mm
-  height:
-    value: 5.0
-    unit: mm
-    source: 'est.: ridge wedge height above the bone surface'
-    uncertainty: +-2 mm
+    source: 'S1 (stated): the intraosseous plate is perforated with small holes, each 0.7 mm across'
+    uncertainty: exact
   plate_t:
-    value: 0.8
+    value: 0.75
     unit: mm
-    source: 'est.: press-fit plate thickness (research note: intraosseous plate thickness)'
-    uncertainty: +-0.3 mm
-  plate_l:
-    value: 14.0
+    source: 'S1 (stated): plate 0.5 to 1 mm thick depending on dog size; the middle of the range is used'
+    uncertainty: +-0.25 mm
+  len:
+    value: 18.4
     unit: mm
-    source: 'est.: press-fit plate length along the ridge'
-    uncertainty: +-4 mm
-  plate_d:
-    value: 10.0
+    source: 'S1 Fig. 1A (scaled): cap tip to tip, 356 px'
+    uncertainty: +-1.3 mm
+  crown:
+    value: 7.05
     unit: mm
-    source: 'est.: press-fit plate depth into the bone'
-    uncertainty: +-3 mm
+    source: 'S1 Fig. 1A (scaled): crest 136 px above the line joining the cap''s tips'
+    uncertainty: +-0.5 mm
+  cap_h:
+    value: 4.0
+    unit: mm
+    source: 'S1 Fig. 1A (scaled): crest to rim 65-79 px where the rim shows beyond the plate (3.4-4.1 mm); taken
+      as 4.0 mm along the middle, tapering to the tips as traced'
+    uncertainty: +-0.5 mm
+  plate_w:
+    value: 11.9
+    unit: mm
+    source: 'S1 Fig. 1A (scaled): plate 230 px long'
+    uncertainty: +-0.8 mm
+  plate_bot:
+    value: -4.25
+    unit: mm
+    source: 'S1 Fig. 1A (scaled): plate''s lower edge 82 px below the cap''s tips'
+    uncertainty: +-0.4 mm
+  hole_pitch:
+    value: 1.6
+    unit: mm
+    source: 'S1 Fig. 1A (scaled): holes 31 px apart along and between the rows'
+    uncertainty: +-0.1 mm
+  holes:
+    value: 5 + 4 + 4 + 4
+    unit: '-'
+    source: 'S1 Fig. 1A (counted): four rows, the upper one of five holes, the lower three of four beside the embossed
+      side letters'
+    uncertainty: as drawn
+  cap_w:
+    value: 2.0
+    unit: mm
+    source: 'est.: in S1 Fig. 1D (transverse view) each implant stands as a narrow claw about a third as wide as
+      it is tall; no stated width'
+    uncertainty: +-0.8 mm
 plausible_features:
-- a curved ridge wedge 20 mm long, 8 mm wide at the base and 5 mm high, with an asymmetric crest
-- a straight rectangular press-fit plate 14 x 10 mm and 0.8 mm thick, centered under the wedge
-- a medium-dog size (each real implant is patient-specific)
+- a 2.0 mm wide, square-edged cap (Fig. 1D's proportions)
+- the cap's rim under the plate drawn 4.0 mm below the crest, as at its ends
+- 'a flat bone surface for the cap (S1: concave, fitted to the femur)'
+- plate 0.75 mm thick and centered under the cap
 pins_down:
-- 'a two-part implant: a ridge part and a rectangular press-fit part in the bone (S1, from a search snippet)'
-- Grade 5 titanium on a TruPrint 2000 (S1, from search snippets)
+- 0.7 mm holes in the intraosseous plate (S1)
+- plate 0.5 to 1 mm thick by dog size (S1)
+- a curved extraosseous cap over a rectangular perforated press-fit plate (S1, Figs. 1 and 3)
+- Grade 5 titanium printed on a TRUMPF TruPrint 2000 (S1)
+- 18.4 mm long, 11.3 mm from crest to plate edge, 17 holes at 1.6 mm (S1 Fig. 1A, scaled)
 still_guessed:
-- every dimension
-- the ridge's curvature and profile
-- whether the plate has holes, ribs or a porous surface
+- the cap's width and cross-section (the crest is surely rounded and the articular face curved)
+- the cap's concave bone surface
+- where the plate sits across the cap
+- the embossed side letters (left off)
 model:
   bbox_mm:
-  - 11.983
-  - 21.068
-  - 15.0
-  volume_mm3: 685.6
+  - 18.5
+  - 11.302
+  - 2.0
+  volume_mm3: 211.3
   valid_solid: true
-  mass_g_in_original_material: 3.0
-  mass_g_in_AlSi10Mg: 1.8
-  stl_triangles: 68
+  mass_g_in_original_material: null
+  mass_g_in_AlSi10Mg: 0.6
+  stl_triangles: 14362
 ft1:
   beds:
     T3 (112 x 51 mm, 11 mm tall):
-      scale: 0.918
-      up_axis: x
+      scale: 4.1586
+      up_axis: z
       turn_deg: 0.0
       footprint_mm:
-      - 21.07
-      - 15.0
-      height_mm: 11.98
-      fits_full_size: false
+      - 18.5
+      - 11.3
+      height_mm: 2.0
+      fits_full_size: true
     D40 (39.8 mm, 15 mm tall):
-      scale: 1.2518
-      up_axis: x
-      footprint_dia_mm: 23.11
-      height_mm: 11.98
+      scale: 1.9348
+      up_axis: z
+      footprint_dia_mm: 18.5
+      height_mm: 2.0
       fits_full_size: true
     D25 (24.8 mm, 15 mm tall):
-      scale: 0.9518
+      scale: 1.1241
       up_axis: z
-      footprint_dia_mm: 21.85
-      height_mm: 15.0
-      fits_full_size: false
+      footprint_dia_mm: 18.5
+      height_mm: 2.0
+      fits_full_size: true
   margin_mm: 2.0
   fits_full_size_on:
+  - T3 (112 x 51 mm, 11 mm tall)
   - D40 (39.8 mm, 15 mm tall)
-  best_bed: D40 (39.8 mm, 15 mm tall)
+  - D25 (24.8 mm, 15 mm tall)
+  best_bed: T3 (112 x 51 mm, 11 mm tall)
   best_scale: 1.0
   fine_features:
-  - none flagged
-  verdict: fits full size on D40 (39.8 mm, 15 mm tall)
+  - 'smallest channel/hole 0.7 mm full size: near FT-1''s resolution (< 0.8 mm, est.)'
+  verdict: fits full size on T3 (112 x 51 mm, 11 mm tall), D40 (39.8 mm, 15 mm tall), D25 (24.8 mm, 15 mm tall)
 files:
   step: nicetto-trumpf-truprint2000-ti64-canine-trochlear-ridge-prosthesis.step
   stl: nicetto-trumpf-truprint2000-ti64-canine-trochlear-ridge-prosthesis.stl
   render: render.png
-section_suggestion: the whole implant, about 12 x 21 x 15 mm, at full size on the D25 sleeve
+section_suggestion: the whole implant, 18.4 x 11.3 x 2.0 mm, lying on its side on D25 or T3
