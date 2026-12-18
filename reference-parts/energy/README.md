@@ -17,7 +17,7 @@ SGT-700 IN939 guide vanes and SGT-750 burner swirler) are not repeated here.
 are at the top of [`catalog.md`](catalog.md)), each with a reconstruction: grade A 0, B 6, C 17, D 44. Twenty-four parts
 have FT-1 print pieces in their `print/` folders; [`PRINT_FIRST.md`](PRINT_FIRST.md) lists the ten to print first and
 the others that are cut and ready. [`ANCHORS.md`](ANCHORS.md) has the three candidate anchor parts and
-[`context/`](context/) the field's context view. The STEP and STL files (170 files, a 127 MB zip, refreshed 09:44 UTC)
+[`context/`](context/) the field's context view. The STEP and STL files (182 files, a 130 MB zip, sha256 `0b5c6207...`, refreshed 11:13 UTC)
 are in [`reference-parts-energy.zip`](https://github.com/vertical-cloud-lab/digital-alloy-lab/releases/tag/untagged-49fb49bbe9d41cd4c580)
 on the draft release `reference-parts-energy`.
 <!-- status:end -->
