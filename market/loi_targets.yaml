@@ -1173,9 +1173,12 @@ targets:
     sources:
     - >-
       https://www.orbitfab.com/news/orbit-fab-unveils-raven-shuttle-nest-depot-for-in-space-refueling-network/
+    - >-
+      https://www.orbitfab.com/news/orbit-fab-announces-new-leadership-board-appointments-and-opening-of-series-b-financing-to-accelerate-commercial-growth/
     notes: >-
       Its tank supplier and PMD type are not public. The first RAVEN and NEST vehicles are planned for launch in 2030
-      (release of 13 Apr 2026). It named a new CEO and opened a Series B in Jul 2026, so the contact may have changed.
+      (release of 13 Apr 2026). It named a new CEO and opened a Series B in Jul 2026 (its release of 7 Jul 2026), so the
+      contact may have changed.
   - part_id: P2-tank
     target: Astroscale U.S.
     unit_or_program: >-
