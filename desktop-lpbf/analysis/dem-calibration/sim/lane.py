@@ -5,9 +5,12 @@ tasks.txt: one task per line, "<cfg.json> <outdir>" (paths relative to the work 
 claims/<line number> with O_CREAT|O_EXCL (atomic on the shared file system), so any number of lanes on any number of
 nodes can share one list, and new lines can be appended while the lanes run. Each claim file records host, GPU, start,
 end, exit code and wall time. A lane exits after --idle-exit seconds with nothing left to claim.
+Preemption (standby QOS): on SIGTERM the lane stops its run, records it as preempted and appends the task to
+tasks.txt again, so another lane redoes it; a lane killed without warning leaves a claim with no end, which
+requeue_stale.py finds.
 Usage: python lane.py --gpu 0 [--tasks tasks.txt] [--claims claims] [--idle-exit 1200] [--timeout 20000]
 """
-import argparse, json, os, socket, subprocess, sys, time
+import argparse, json, os, signal, socket, subprocess, sys, time
 
 ap = argparse.ArgumentParser()
 ap.add_argument("--gpu", type=int, required=True)
@@ -23,7 +26,18 @@ host = socket.gethostname()
 job = os.environ.get("SLURM_JOB_ID", "")
 env = dict(os.environ, CUDA_VISIBLE_DEVICES=str(a.gpu))
 idle_since = time.time()
-while True:
+state = {"child": None, "term": False}
+
+
+def on_term(signum, frame):
+    state["term"] = True
+    ch = state["child"]
+    if ch is not None and ch.poll() is None:
+        ch.terminate()
+
+
+signal.signal(signal.SIGTERM, on_term)
+while not state["term"]:
     lines = [l.split() for l in open(a.tasks).read().splitlines() if l.strip() and not l.startswith("#")]
     got = None
     for i, parts in enumerate(lines):
@@ -49,14 +63,24 @@ while True:
     t0 = time.time()
     os.makedirs(os.path.dirname(out.rstrip("/")) or ".", exist_ok=True)
     with open(out.rstrip("/") + ".stdout", "ab") as so:
+        ch = state["child"] = subprocess.Popen([a.py, a.driver, cfg, out], stdout=so, stderr=subprocess.STDOUT, env=env)
         try:
-            rc = subprocess.run([a.py, a.driver, cfg, out], stdout=so, stderr=subprocess.STDOUT, env=env,
-                                timeout=a.timeout).returncode
+            rc = ch.wait(timeout=a.timeout)
         except subprocess.TimeoutExpired:
+            ch.kill()
+            ch.wait()
             rc = -999
+        state["child"] = None
     rec.update({"end_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "rc": rc, "wall_s": round(time.time() - t0, 1)})
+    if state["term"] and rc != 0:
+        rec["preempted"] = True
+        with open(a.tasks, "a") as tf:
+            tf.write(f"{cfg} {out}\n")
     os.write(fd, (json.dumps(rec) + "\n").encode())
     os.close(fd)
+    if state["term"]:
+        print(f"[{time.strftime('%H:%M:%S')}] lane {a.gpu}: SIGTERM, task {i} re-queued", flush=True)
+        break
     print(f"[{time.strftime('%H:%M:%S')}] lane {a.gpu}: task {i} rc {rc} {rec['wall_s']} s {out}", flush=True)
     idle_since = time.time()
     # brake: a task that fails within 120 s is released for a retry, and two such failures in a row stop this lane,

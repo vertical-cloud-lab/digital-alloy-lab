@@ -80,7 +80,7 @@ def sobol_indices(f, d, N=8192, seed=0):
 
 def collect_bulk(rows_file):
     """Rows from calibrate.py collect (5-D design): one pseudo-group per (powder, E, test)."""
-    rows = [r for r in json.load(open(rows_file)) if not r.get("ladder")]
+    rows = [r for r in json.load(open(rows_file)) if not r.get("ladder") and not r.get("check")]
     out = []
     for r in rows:
         rr = {"powder": f"{r['powder']}:{r['test']}", "E": r["E"], "seed": r.get("seed", 1), "design_id": r["design_id"],

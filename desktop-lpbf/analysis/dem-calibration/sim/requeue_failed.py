@@ -25,6 +25,8 @@ for f in sorted(glob.glob(os.path.join(a.claims, "[0-9]*"))):
     r = end[-1]
     if r["rc"] == 0 or r["wall_s"] < a.min_wall or r["out"] in led:
         continue
+    if r.get("preempted") or r["rc"] in (-15, -9, 143, 137):
+        continue   # killed by a signal (preemption, cancel): requeue_stale.py's job, not a divergence
     base = r["out"].split("_r")[0] if "_r" in os.path.basename(r["out"]) else r["out"]
     n = (int(r["out"].rsplit("_r", 1)[1]) + 1) if "_r" in os.path.basename(r["out"]) else 1
     led[r["out"]] = {"utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "rc": r["rc"], "retry": n}

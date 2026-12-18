@@ -147,7 +147,7 @@ if __name__ == "__main__":
     if a.what in ("cal", "ladder"):
         rows = json.load(open(a.rows))
         if a.what == "cal":
-            rows = [r for r in rows if r["powder"] == a.powder and abs(r["E"] - a.E) < 1e-6 * a.E and not r["ladder"]]
+            rows = [r for r in rows if r["powder"] == a.powder and abs(r["E"] - a.E) < 1e-6 * a.E and not r["ladder"] and not r.get("check")]
             fig_cal(rows, json.load(open(a.fit)), a.out, a.title)
         else:
             fig_ladder([r for r in rows if r["powder"] == a.powder], a.out, a.title)

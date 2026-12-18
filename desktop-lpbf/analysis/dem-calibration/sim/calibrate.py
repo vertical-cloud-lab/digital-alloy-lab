@@ -54,7 +54,7 @@ def collect(root):
         for k, res in enumerate(r["results"]):
             p = set_to_p(res["params"])
             row = {"powder": powder, "test": test, "E": cfg["E"], "dir": tdir, "sim": parts[-2], "seed": cfg.get("seed", 1),
-                   "ladder": tdir.endswith("_ladder"), "set": k, "p": p, "u": to_unit(p),
+                   "ladder": tdir.endswith("_ladder"), "check": tdir.endswith("_dtchk"), "set": k, "p": p, "u": to_unit(p),
                    "design_id": (cfg.get("design_ids") or [None] * 99)[k]}
             for key in RESP[test] + ["col_stands", "tap_convergence"]:
                 if key in res:
@@ -70,7 +70,7 @@ def noise_sd(rows, test, key):
     """Std of a response across seeds at the same design point (pooled over points)."""
     by = {}
     for r in rows:
-        if r["test"] == test and not r["ladder"] and r.get("design_id") is not None and key in r:
+        if r["test"] == test and not r["ladder"] and not r.get("check") and r.get("design_id") is not None and key in r:
             v = r[key]
             if v is not None and np.isfinite(v):
                 by.setdefault(r["design_id"], []).append(v)
@@ -174,7 +174,7 @@ def main():
         print(f"{len(rows)} rows from {a.root}")
         return
     rows = [r for r in json.load(open(a.rows)) if r["powder"] == a.powder and abs(r["E"] - a.E) < 1e-6 * a.E
-            and not r["ladder"]]
+            and not r["ladder"] and not r.get("check")]
     targets = json.load(open(a.targets))
     models, diag = {}, {}
     for tk, t in targets.items():
