@@ -1209,9 +1209,10 @@ The X-LSM150A has no encoder, so a lost step isn't seen when it happens and ther
   3. Then it homes.
 
   Over `stop_um` (50 µm, the stage's unidirectional accuracy) the drift is STROKE_LOAD, which holds the build: the
-  blade slipped on something. Over `warn_um` (12.2 µm, four full steps of 3.048 µm) it is a warning. Each reading
-  goes in the layer's row (`recoater_drift_um`) and the summary. A resume logs the reading without judging it (the
-  hold already has its cause).
+  blade slipped on something. Over `warn_um` (6.1 µm, an estimate) it is a warning. A slip loses whole electrical
+  cycles, so at least 12.2 µm (four full steps of 3.048 µm), and the sensor repeats to under 3 µm (zaber.com): 6.1 µm
+  sits between the two. Each reading goes in the layer's row (`recoater_drift_um`) and the summary. A resume logs the
+  reading without judging it (the hold already has its cause).
 - **So it is homed at every start, every 5 layers and after every fault:** a held fault's resume homes it, and a fault
   that ends the build leaves it to the next start's home.
 - **Capped:** at connect, `driver.current.run` is set to 60 % of the stage's own (`run_current`, an estimate), and

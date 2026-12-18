@@ -2,6 +2,7 @@
 controller (hw/stepdir.py) and the used Zaber X-LSM150A with no encoder (the drift check on its home sensor, a capped
 run current, 26 mm/s), and Config.now_set(), the machine as bought now."""
 import json
+import re
 
 import pytest
 
@@ -132,6 +133,9 @@ class _Settings:
     def get(self, key, unit=None):
         return self.v[key]
 
+    def get_default(self, key, unit=None):
+        return {"driver.current.run": 25.0}[key]           # the factory default
+
     def set(self, key, value, unit=None):
         self.v[key] = value
         self.writes.append(key)
@@ -164,6 +168,10 @@ def test_x_lsm150a_drift_cap_and_old_firmware():
     assert zax.settings.v["driver.current.run"] == pytest.approx(15.0) and ax.vmax == 26.0
     assert "maxspeed" in zax.settings.writes
     assert not ZaberAxis(_ZAxis(refuse=True), "recoater", 26.0, 260.0, model="X-LSM150A").seek_home_sensor()
+    # the next run's cap starts from the factory default, not from the last run's capped value (issue 490 review)
+    again = ZaberAxis(zax, "recoater", 26.0, 260.0, model="X-LSM150A")
+    again.cap(0.6, 40.0)
+    assert zax.settings.v["driver.current.run"] == pytest.approx(15.0)
 
 
 # ------------------------------------------------------------------ the supervisor on the now set
@@ -206,7 +214,8 @@ def test_a_slip_is_found_at_the_next_drift_check(rig):
     s = r.run(8)
     r.assert_safe()
     assert s["fault"]["code"] == "STROKE_LOAD" and s["layers_done"] == 5
-    assert "lost +61" in s["fault"]["message"] and "look at the bed" in s["fault"]["message"]
+    lost = float(re.search(r"lost \+([\d.]+) um", s["fault"]["message"]).group(1))
+    assert abs(lost - 61.0) <= 3.0 and "look at the bed" in s["fault"]["message"]     # the sensor repeats to 3 um
 
 
 def test_a_small_slip_is_a_warning(rig):
@@ -214,7 +223,8 @@ def test_a_small_slip_is_a_warning(rig):
     r.w.on_layer(2, lambda w: setattr(w.axes["recoater"], "bump_next_N", 12.0))      # over the capped 15 N: slips
     s = r.run(6)
     assert s["result"] == "complete", s["fault"]
-    assert "RECOATER_DRIFT" in s["warnings"] and s["recoater_drift_um"]["max_abs"] >= 12.0
+    # one electrical cycle (12.2 um), read to within the sensor's 3 um: a warning however the noise falls
+    assert "RECOATER_DRIFT" in s["warnings"] and s["recoater_drift_um"]["max_abs"] >= 9.0
 
 
 def test_a_binding_screw_piston_is_stroke_load(rig):

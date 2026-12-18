@@ -71,10 +71,16 @@ class ZaberAxis(Axis):
         return set(self.ax.warnings.clear_flags())
 
     def set_run_current(self, fraction: float) -> None:
-        """Scale the motor's run current (and so its thrust) for the hot piston stall-margin test (commission.py)."""
+        """Scale the motor's run current (and so its thrust) for the hot piston stall-margin test (commission.py) and
+        the X-LSM150A's cap. A fraction of the stage's factory default (get_default), not of what it holds now: the
+        setting survives a power cycle, so a cap from the last run would compound (issue 490 review). With no default
+        to read, the value now."""
         st = self.ax.settings
         if not hasattr(self, "_i_run0"):
-            self._i_run0 = st.get("driver.current.run")
+            try:
+                self._i_run0 = float(st.get_default("driver.current.run"))
+            except Exception:                            # noqa: BLE001 (no default in the device database)
+                self._i_run0 = float(st.get("driver.current.run"))
         st.set("driver.current.run", self._i_run0 * fraction)
 
     def following_error_um(self) -> Optional[float]:

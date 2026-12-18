@@ -775,7 +775,9 @@ def make_sim_machine(cfg: Config, clock, timing: dict, seed: int = 1, recorder: 
     if cfg.stages.piston == "screw":            # issue 544: the BYU-built screw piston on its Teensy (hw/stepdir.py)
         from .stepdir import FakeController, FakeLink, StepDirAxis
         sc = replace(cfg.screw, travel_mm=m.piston_travel_mm)
-        fc = FakeController(sc, clock.now, rng=w.rng, pos_mm=8.0, load_N=23.0)
+        # a stream of its own: how often ftctl reads the controller (each ? draws the scale's noise) mustn't change the
+        # rest of the simulated machine (issue 490 review: the latch check before a home moved the recoater's slips)
+        fc = FakeController(sc, clock.now, rng=random.Random(seed * 1_000_003 + 544), pos_mm=8.0, load_N=23.0)
         w.axes["piston"] = fc
         piston = StepDirAxis(FakeLink(fc), sc, sleep=clock.sleep)
     else:

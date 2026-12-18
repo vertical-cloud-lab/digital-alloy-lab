@@ -543,7 +543,10 @@ class Rehome:
     the last home put it, is what the stage lost since; then it homes. Its run current is capped, so a blade that
     meets a curled part slips steps instead of pushing it over, and its speed is the stage's 26 mm/s."""
     every_layers: int = 5               # "every few layers" (budget-35k/README.md; estimate)
-    warn_um: float = 12.2               # four full steps (0.6096 mm a turn / 200) lost: a warning (estimate)
+    warn_um: float = 6.1                # a warning: half the least a slip loses (one electrical cycle, four full
+    #                                     steps, 12.2 um), twice the sensor's repeatability (under 3 um, zaber.com), so
+    #                                     every slip warns and the noise doesn't (estimate; it was 12.2 um, which a
+    #                                     one-cycle slip crossed only when the noise read high: issue 490 review)
     stop_um: float = 50.0               # STROKE_LOAD: the stage's unidirectional accuracy, 50 um (zaber.com)
     run_current: float = 0.6            # the cap, a fraction of the stage's run current (estimate: the lowest at which
     #                                     commissioning's strokes lose nothing, plus margin; commission.py)
