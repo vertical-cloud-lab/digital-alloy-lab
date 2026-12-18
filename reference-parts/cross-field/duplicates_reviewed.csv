@@ -1,0 +1,12 @@
+a,b,decision,reason
+AER-P029,ENE-P009,different parts,"Aerospace row is the 2013 SLM repair of the burner tip (about 20 mm rebuilt on a used burner); energy row is the whole third-generation burner printed new as one piece. Same burner family, different parts."
+AER-P030,ENE-P009,different parts,"Guide vanes (SGT-700) and a burner; they share only a review paper."
+AER-P030,ENE-P016,different parts,"SGT-700 GV1/GV2 guide vanes and SGT-800 vane 1 are different engines' vanes; they share only a review paper."
+AER-P030,ENE-P017,different parts,"SGT-700 GV1/GV2 guide vanes and SGT-800 vane 2 are different engines' vanes; they share only a review paper."
+AER-P031,ENE-P010,different parts,"SGT-750 burner swirler and SGT-A05 premixer are different engines' parts; the shared POWER article covers several Siemens parts."
+AER-P031,ENE-P019,different parts,"SGT-750 swirler and SGT5/6-8000H swirlers are different engines' parts (different sizes: about 230 mm against about 92 mm)."
+MAR-P121,ENE-P031,same part,"Both are the TotalEnergies Elgin wire-arc water bushing made with Vallourec and RAMLAB; same sources."
+MAR-P127,ENE-P065,same part,"Both are Equinor's printed Inconel 718 nozzle holder for a Troll A lifeboat diesel engine (2020)."
+MAR-P130,ENE-P042,same part,"Both are the Saipem and Vallourec 11 in. API 6A 10,000 psi WAAM subsea flange of OTC 32364."
+MAR-P134,ENE-P044,same part,"Both are Aker Solutions' printed subsea tubing hanger protector for Aker BP; same sources."
+NUC-P030,ENE-P038,different parts,"Both are Sulzer hybrid laser-deposition and milling impellers, but for different pumps: a nuclear application and a CPT process pump at a Chevron site (different sizes: about 350 mm against about 250 mm)."

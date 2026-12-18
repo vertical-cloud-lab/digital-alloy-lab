@@ -1,0 +1,12 @@
+case,w_value,w_leverage,w_lab_fit,w_ease,w_buyers,pick_1,pick_2,pick_3,pick_4,pick_5,pick_6,same_as_base,dropped,added
+base,0.250,0.200,0.250,0.150,0.150,E1-h2-burner,I1-interbody-cage,E2-cooled-vane,N2-irradiation-capsule,I3-patient-specific,N1-debris-filter,6/6,,
+value half,0.143,0.229,0.286,0.171,0.171,E1-h2-burner,N2-irradiation-capsule,I1-interbody-cage,E2-cooled-vane,I3-patient-specific,T2-steel-instrument,5/6,N1-debris-filter,T2-steel-instrument
+value x1.5,0.333,0.178,0.222,0.133,0.133,E1-h2-burner,I1-interbody-cage,E2-cooled-vane,I3-patient-specific,N1-debris-filter,N2-irradiation-capsule,6/6,,
+leverage half,0.278,0.111,0.278,0.167,0.167,E1-h2-burner,I1-interbody-cage,E2-cooled-vane,N2-irradiation-capsule,I3-patient-specific,N1-debris-filter,6/6,,
+leverage x1.5,0.227,0.273,0.227,0.136,0.136,E1-h2-burner,I1-interbody-cage,E2-cooled-vane,N2-irradiation-capsule,I3-patient-specific,N1-debris-filter,6/6,,
+lab_fit half,0.286,0.229,0.143,0.171,0.171,E1-h2-burner,I1-interbody-cage,E2-cooled-vane,I3-patient-specific,N2-irradiation-capsule,T3-vet-tta-cage,5/6,N1-debris-filter,T3-vet-tta-cage
+lab_fit x1.5,0.222,0.178,0.333,0.133,0.133,E1-h2-burner,I1-interbody-cage,E2-cooled-vane,N2-irradiation-capsule,I3-patient-specific,N1-debris-filter,6/6,,
+ease half,0.270,0.216,0.270,0.081,0.162,E1-h2-burner,E2-cooled-vane,I1-interbody-cage,I3-patient-specific,N2-irradiation-capsule,N1-debris-filter,6/6,,
+ease x1.5,0.233,0.186,0.233,0.209,0.140,E1-h2-burner,I1-interbody-cage,N2-irradiation-capsule,E2-cooled-vane,I3-patient-specific,T3-vet-tta-cage,5/6,N1-debris-filter,T3-vet-tta-cage
+buyers half,0.270,0.216,0.270,0.162,0.081,E1-h2-burner,I1-interbody-cage,E2-cooled-vane,N2-irradiation-capsule,I3-patient-specific,N1-debris-filter,6/6,,
+buyers x1.5,0.233,0.186,0.233,0.140,0.209,E1-h2-burner,I1-interbody-cage,E2-cooled-vane,N2-irradiation-capsule,I3-patient-specific,N1-debris-filter,6/6,,
