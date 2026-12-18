@@ -1,0 +1,129 @@
+slug: walter-reed-ebm-ti-weightlifting-hook-socket-overlay
+part: 'Weightlifting adapter: EBM titanium socket overlay and lifting hook in one piece (Walter Reed; laminated
+  into a partial-hand socket)'
+catalog_id: walter-reed-ebm-ti-weightlifting-hook-socket-overlay
+generated_utc: '2026-12-18T07:01:47Z'
+fidelity:
+  grade: D
+  reason: S1 describes the design (an overlay extruded from the CT-reconstructed socket surface, a hook designed
+    for the barbell position, merged into one piece) and the build (Arcam A1, titanium alloy), with photos and no
+    dimensions. The overlay is drawn as a cylindrical shell segment and the hook as a J of round bar sized for a
+    barbell; all sizes are estimates.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: EBM (Arcam A1)
+material: Ti-6Al-4V
+sources:
+  S1:
+    title: Using computed tomography and 3D printing to construct custom prosthetics attachments and devices (3D
+      Print Med 3:15)
+    org: Liacouras P, et al., Walter Reed National Military Medical Center
+    date: '2017'
+    url: https://doi.org/10.1186/s41205-017-0016-1
+    license: CC BY 4.0 (cited only; no figure reproduced)
+    used_for: 'example 1 and fig. 2a-g: the carbon-fiber socket CT scanned at 1 mm slices and reconstructed; the
+      overlay made by extruding the socket surface; the hook designed in SolidWorks ''with the anatomy of a human
+      hand in mind'', centered on the residual limb at the height that keeps proper biomechanics, to mimic the barbell
+      position for pushing and pulling; the two merged into one piece; fit checked in SLA resin, then made on an
+      Arcam A1 EBM machine from titanium alloy; laminated into the socket with carbon fiber; a ratchet strap around
+      the elbow holds the socket on. No dimensions'
+dimensions:
+  sock_r:
+    value: 38.0
+    unit: mm
+    source: 'est.: radius of the socket''s outer surface under the overlay (a partial-hand socket around the palm)'
+    uncertainty: +-10 mm
+  ov_t:
+    value: 2.5
+    unit: mm
+    source: 'est.: overlay shell thickness (''the surface of the socket was extruded'', S1)'
+    uncertainty: +-1 mm
+  ov_l:
+    value: 70.0
+    unit: mm
+    source: 'est.: overlay length along the socket'
+    uncertainty: +-20 mm
+  ov_half_ang:
+    value: 42.0
+    unit: deg
+    source: 'est.: overlay wraps +-42 deg around the socket (about 56 mm of arc)'
+    uncertainty: +-10 deg
+  bar_d:
+    value: 10.0
+    unit: mm
+    source: 'est.: hook bar diameter'
+    uncertainty: +-3 mm
+  stem:
+    value: 16.0
+    unit: mm
+    source: 'est.: straight stem from the overlay to the start of the hook''s curve'
+    uncertainty: +-8 mm
+  open_d:
+    value: 32.0
+    unit: mm
+    source: 'est.: hook''s inner opening, for a 25-30 mm barbell or dumbbell handle'
+    uncertainty: +-5 mm
+  sweep:
+    value: 215.0
+    unit: deg
+    source: 'est.: angle the hook wraps around the bar'
+    uncertainty: +-30 deg
+plausible_features:
+- a cylindrical overlay in place of the patient's socket surface
+- a round-bar J hook in the plane of the forearm, curling toward the fingers
+- the collar at the hook's root
+- all sizes
+pins_down:
+- 'one titanium piece: an overlay shaped to the socket''s CT surface and a hook, laminated into the carbon-fiber
+  socket (S1)'
+- built on an Arcam A1 EBM machine after an SLA fit check (S1)
+- the hook is centered on the residual limb, placed for pushing and pulling barbell exercises (S1)
+still_guessed:
+- every dimension
+- the hook's real profile and plane
+- 'the titanium grade (S1: titanium alloy)'
+model:
+  bbox_mm:
+  - 53.358
+  - 81.971
+  - 53.84
+  volume_mm3: 18601.1
+  valid_solid: true
+  mass_g_in_original_material: 82.4
+  mass_g_in_AlSi10Mg: 49.7
+  stl_triangles: 3285
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.2062
+      up_axis: x
+      turn_deg: 0.0
+      footprint_mm:
+      - 81.97
+      - 53.84
+      height_mm: 53.36
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.2811
+      up_axis: x
+      footprint_dia_mm: 88.51
+      height_mm: 53.36
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.235
+      up_axis: x
+      footprint_dia_mm: 88.51
+      height_mm: 53.36
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.2811
+  fine_features:
+  - none flagged
+  verdict: does not fit full size; best is 0.281x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: walter-reed-ebm-ti-weightlifting-hook-socket-overlay.step
+  stl: walter-reed-ebm-ti-weightlifting-hook-socket-overlay.stl
+  render: render.png
+section_suggestion: the hook alone (about 52 x 10 x 52 mm) at 0.75 scale on D40, or the overlay flat on T3
