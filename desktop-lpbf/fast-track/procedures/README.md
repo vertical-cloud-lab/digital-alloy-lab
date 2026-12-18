@@ -233,16 +233,16 @@ Found while drafting; not changed here, because each belongs to another run.
 
 ## 5. What these drafts don't settle
 
-Left to other runs, as issue 491 set out. Each PR was still open on 2026-12-17; the last column is what its branch
-said at 05:00 UTC, and the drafts quote it as that run's (*model* or *source*, as the run labels it). Check each
-against the PR when it merges.
+Left to other runs, as issue 491 set out. Each PR was still open on 2026-12-18; the last column is what its branch
+said at 05:00 UTC on 2026-12-17, or at about 02:20 UTC on 2026-12-18 where marked, and the drafts quote it as that
+run's (*model* or *source*, as the run labels it). Check each against the PR when it merges.
 
-| What | Whose | Where | On its branch, 2026-12-17 |
+| What | Whose | Where | On its branch |
 |---|---|---|---|
-| The HEPA element, its change point and the pressure-drop gauge | the remaining-gaps run (gas, filtration, ordering) | issue 495, PR 517 | keep McMaster 9179K14 in the 5169K72 housing, with two spares; a Dwyer MSX-W12-IN-LCD gauge across the housing (G4b, to the Pi as G-17); change the Ø40's element at a 7.5 mbar rise over its new reading at the build flow, recomputed at commissioning. [P-08a](08a-hepa-change.md) §2 uses these |
-| The receiving address and the storage plan | the same run | issue 495, PR 517 | not there yet |
+| The HEPA element, its change point and the pressure-drop gauge | the remaining-gaps run (gas, filtration, ordering) | issue 495, PR 517 | keep McMaster 9179K14 in the 5169K72 housing, with two spares; change the Ø40's element at a 7.5 mbar rise over its new reading at the build flow, recomputed at commissioning. **Dec 18:** the housing's gauge (G4b) is `later`; until it comes, the rise is read on PR 506's box gauge (a Magnehelic 2010, `now`) at the build's set flow: warn at p₀ + 5.5 mbar, change at p₀ + 7.5 mbar (16.0 mbar on the Ø40 at 27 L/min, *model*), never past the relief's set point less 2 mbar while lasing (`gas-monitoring/README.md` §3.3). [P-08a](08a-hepa-change.md) §2 uses these |
+| The receiving address and the storage plan | the same run | issue 495, PR 517 | **Dec 18:** `supply/README.md` §8 (parcels to 350 EB; the argon cylinders delivered to CB 154; the powder only once EHS says where) and §9 (storage). [P-01](01-receiving.md) §3 and §6 use them |
 | The coupons' acceptance limit | the commissioning run | issue 489, PR 508 | Archimedes (ASTM B311) at least 98.5 % of 2.67 g/cm³ on cubes A, d and e; a section at most 1.5 % porous; no cracks. [P-07g](07g-coupon-removal.md) §4 points to it |
-| The hopper's capacity, the powder per build and the drying time | the hopper run | issue 492, PR 511 | the drawn Ø40 hopper holds about 27.5 g usable, so a 15 mm build is not one fill; no drying time yet. P-07a and P-07c quote it |
+| The hopper's capacity, the powder per build and the drying time | the hopper run | issue 492, PR 511 | **Dec 18:** the taller Ø40 hopper holds about 46 cm³ inside its 60 mm walls, about 59 g, so one fill doses a 15 mm build (as drawn before, about 27.5 g); no drying time yet. P-07a and P-07c quote it |
 | The disc's screw torque and its tool | the fasteners run | issue 485, PR 498 | 0.15 N·m for the Ø40 disc's M2 flat heads (Wera 7430), 0.45 N·m for the T3 substrate's M3 socket heads (Wera 7440). [P-07d](07d-substrate-disc.md) uses them |
 | Hold and resume, and the other `ftctl` requests in §4 | the supervisor run | issue 490, PR 510 | HELD and resume, off by default until the LSO's and EHS's review; the plate stays hot in a hold; a UPS read over NUT. §4 items 2-5 stand (see [P-07c](07c-cup-overflow-refill.md) §4) |
 
