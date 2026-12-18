@@ -1,8 +1,8 @@
 """BDR&F bearing cover from the RIA-JMTC Advanced Manufacturing Center of Excellence: a lugged flange with a stepped,
 machined spigot and a large through bore, 3D printed in metal and machined. Reconstruction for issue 575 from the
-DVIDS photo of the part held in a soldier's hands (S2), scaled from the thumb on its near edge. The catalog row calls
-it a three-lug cover; the photo shows three lugs plus a fourth under the thumb, and the three visible bolt holes sit
-about 90 deg apart in plan, so four lugs are drawn (see the method).
+DVIDS photo of the part held in a soldier's hands (S2), scaled from the thumb on its near edge. The catalog row first
+called it a three-lug cover; the photo shows three lugs plus a fourth under the thumb, and the three visible bolt
+holes sit about 90 deg apart in plan, so four lugs are drawn and the row was corrected (see the method).
 Run with the CadQuery env: python build.py
 """
 import math
@@ -111,10 +111,9 @@ for k in range(4):
                     .circle(v("lug_hole") / 2).extrude(t + 2))
 
 part = Part(
-    slug="ria-jmtc-bdrf-three-lug-bearing-cover",
-    name="BDR&F bearing cover (cataloged as three-lug; the photo shows four lugs), a lugged flange with a machined "
-         "stepped spigot, 3D printed in metal and machined at the RIA-JMTC Advanced Manufacturing Center of Excellence",
-    catalog_id="ria-jmtc-bdrf-three-lug-bearing-cover", material="17-4PH",
+    slug="ria-jmtc-bdrf-four-lug-bearing-cover",
+    name="BDR&F bearing cover, a four-lug flange with a machined stepped spigot, 3D printed in metal and machined at the RIA-JMTC Advanced Manufacturing Center of Excellence",
+    catalog_id="ria-jmtc-bdrf-four-lug-bearing-cover", material="17-4PH",
     process="Metal powder bed fusion (est. from S4), spigot, bore and faces machined",
     grade="C",
     grade_reason="shape read from DVIDS's photo of the part in a soldier's hands (S2) and scaled from the thumb on "
@@ -147,7 +146,7 @@ part = Part(
    adult, est.), about 0.255 mm/px; the spigot's center is a little farther away, so 0.27 mm/px is used there.
 3. Lugs: undoing the 29 deg view, the three visible holes sit at about -28, 55 and 148 deg in plan, within 4 deg of
    a 90 deg pattern and nowhere near a 120 deg one; at the near left, under the thumb, the flange's outline turns out
-   into a lug just like the visible ones. So four lugs are drawn, although the catalog row says three. The holes'
+   into a lug just like the visible ones. So four lugs are drawn (the catalog row first said three). The holes'
    horizontal spread gives a 165 mm bolt circle.
 4. Heights from the spigot's left and right silhouettes over cos 29 deg: first step 9 mm, dark band 3 mm, second
    step 9 mm, top ring 10 mm, on an 8 mm flange; 39 mm overall.

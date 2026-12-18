@@ -1,8 +1,8 @@
-slug: ria-jmtc-bdrf-three-lug-bearing-cover
-part: BDR&F bearing cover (cataloged as three-lug; the photo shows four lugs), a lugged flange with a machined stepped
-  spigot, 3D printed in metal and machined at the RIA-JMTC Advanced Manufacturing Center of Excellence
-catalog_id: ria-jmtc-bdrf-three-lug-bearing-cover
-generated_utc: '2026-12-18T03:16:56Z'
+slug: ria-jmtc-bdrf-four-lug-bearing-cover
+part: BDR&F bearing cover, a four-lug flange with a machined stepped spigot, 3D printed in metal and machined at
+  the RIA-JMTC Advanced Manufacturing Center of Excellence
+catalog_id: ria-jmtc-bdrf-four-lug-bearing-cover
+generated_utc: '2026-12-18T03:42:51Z'
 fidelity:
   grade: C
   reason: 'shape read from DVIDS''s photo of the part in a soldier''s hands (S2) and scaled from the thumb on its
@@ -203,8 +203,8 @@ ft1:
   - none flagged
   verdict: does not fit full size; best is 0.282x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section)
 files:
-  step: ria-jmtc-bdrf-three-lug-bearing-cover.step
-  stl: ria-jmtc-bdrf-three-lug-bearing-cover.stl
+  step: ria-jmtc-bdrf-four-lug-bearing-cover.step
+  stl: ria-jmtc-bdrf-four-lug-bearing-cover.stl
   render: render.png
 section_suggestion: 'a radial strip through one lug, 47 x 57 x 11 mm (x -23.5 to 23.5, y 36 to 97, z up to 11 mm:
   bore edge, foot of the spigot, flange, lug and bolt hole), full size, flat on T3'

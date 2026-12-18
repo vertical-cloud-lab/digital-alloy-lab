@@ -1,10 +1,10 @@
-# BDR&F bearing cover (cataloged as three-lug; the photo shows four lugs), a lugged flange with a machined stepped spigot, 3D printed in metal and machined at the RIA-JMTC Advanced Manufacturing Center of Excellence: reconstruction
+# BDR&F bearing cover, a four-lug flange with a machined stepped spigot, 3D printed in metal and machined at the RIA-JMTC Advanced Manufacturing Center of Excellence: reconstruction
 
 Bearing cover or retainer for an Army ground vehicle (vehicle not named): it bolts to a housing through its lugs and its machined, stepped spigot pilots into the housing's bore. Rock Island Arsenal's AM Center of Excellence printed and machined it as a Battle Damage Repair and Fabrication part, a temporary-use spare for a long-lead or obsolete original (S1-S3).
 
-Catalog row `ria-jmtc-bdrf-three-lug-bearing-cover` in [`../catalog.md`](../catalog.md). Process Metal powder bed fusion (est. from S4), spigot, bore and faces machined, material 17-4PH. **Fidelity C**: shape read from DVIDS's photo of the part in a soldier's hands (S2) and scaled from the thumb on its near edge (thumbnail and thumb width, +-20 %). Diameters are horizontal image widths; heights are silhouette extents corrected for the 29 deg view, measured from the lug holes' ellipses. The alloy is not published: 17-4PH is assumed for the mass (gray as-printed steel look).
+Catalog row `ria-jmtc-bdrf-four-lug-bearing-cover` in [`../catalog.md`](../catalog.md). Process Metal powder bed fusion (est. from S4), spigot, bore and faces machined, material 17-4PH. **Fidelity C**: shape read from DVIDS's photo of the part in a soldier's hands (S2) and scaled from the thumb on its near edge (thumbnail and thumb width, +-20 %). Diameters are horizontal image widths; heights are silhouette extents corrected for the 29 deg view, measured from the lug holes' ellipses. The alloy is not published: 17-4PH is assumed for the mass (gray as-printed steel look).
 
-Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its source), [`ria-jmtc-bdrf-three-lug-bearing-cover.step`](ria-jmtc-bdrf-three-lug-bearing-cover.step), [`ria-jmtc-bdrf-three-lug-bearing-cover.stl`](ria-jmtc-bdrf-three-lug-bearing-cover.stl), [`part.yaml`](part.yaml), [`render.png`](render.png). Rebuild with `python build.py` in the CadQuery environment.
+Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its source), [`ria-jmtc-bdrf-four-lug-bearing-cover.step`](ria-jmtc-bdrf-four-lug-bearing-cover.step), [`ria-jmtc-bdrf-four-lug-bearing-cover.stl`](ria-jmtc-bdrf-four-lug-bearing-cover.stl), [`part.yaml`](part.yaml), [`render.png`](render.png). Rebuild with `python build.py` in the CadQuery environment.
 
 ![render](render.png)
 
@@ -28,7 +28,7 @@ No third-party image that is not public domain or openly licensed is committed; 
    adult, est.), about 0.255 mm/px; the spigot's center is a little farther away, so 0.27 mm/px is used there.
 3. Lugs: undoing the 29 deg view, the three visible holes sit at about -28, 55 and 148 deg in plan, within 4 deg of
    a 90 deg pattern and nowhere near a 120 deg one; at the near left, under the thumb, the flange's outline turns out
-   into a lug just like the visible ones. So four lugs are drawn, although the catalog row says three. The holes'
+   into a lug just like the visible ones. So four lugs are drawn (the catalog row first said three). The holes'
    horizontal spread gives a 165 mm bolt circle.
 4. Heights from the spigot's left and right silhouettes over cos 29 deg: first step 9 mm, dark band 3 mm, second
    step 9 mm, top ring 10 mm, on an 8 mm flange; 39 mm overall.
