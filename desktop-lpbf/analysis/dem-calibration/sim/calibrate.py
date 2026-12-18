@@ -179,8 +179,15 @@ def main():
     models, diag = {}, {}
     for tk, t in targets.items():
         test, key = tk.split(":")
-        rr = [r for r in rows if r["test"] == test and r.get("seed", 1) == 1 and key in r and r[key] is not None
-              and np.isfinite(r[key])]
+        ok = [r for r in rows if r["test"] == test and key in r and r[key] is not None and np.isfinite(r[key])]
+        # one row per design point for the emulator: seed 1, or the lowest other seed when the seed-1 run failed
+        # (the other seeds of a point only feed the noise estimate)
+        best = {}
+        for r in ok:
+            d = r.get("design_id")
+            if d is None or d not in best or r.get("seed", 1) < best[d].get("seed", 1):
+                best[d if d is not None else id(r)] = r
+        rr = list(best.values())
         X = np.array([r["u"] for r in rr])
         y = np.array([r[key] for r in rr])
         models[tk] = fit_gp(X, y)
