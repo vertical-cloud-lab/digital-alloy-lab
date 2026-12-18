@@ -3,7 +3,7 @@
 pool's reflectance, the bore at the tip, and the stand-off. Head B, focus 19 mm above the work, 100,000 rays a case;
 the fiber-end load (core + cladding + holder), W at 1 kW.
 
-    python run_sensitivity.py      # about 3 min; writes out/sensitivity.json and out/sensitivity.md
+    python run_sensitivity.py      # about 1 min; writes out/sensitivity.json and out/sensitivity.md
 """
 from __future__ import annotations
 

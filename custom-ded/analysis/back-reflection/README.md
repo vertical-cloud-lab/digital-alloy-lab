@@ -19,7 +19,7 @@ scripts here, a sourced value (linked), or marked *estimate*.
     the same from its own scan: 119 W and 736 W. Any ripple on the cap blurs the cat's eye: 1-3 W into the core.
 - **A 10° tilt with the beam pointing along the travel stops it in normal work.** Pushing at 10°, no bead (on a
   plate, on a wall or beside a pad) sends more than 1 W to the fiber end, and a polished plate sends none. Rough cold
-  plates still scatter 19-97 W back.
+  plates still scatter 18-98 W back.
   - A rippled pool adds a little: up to 36 W at the strongest ripple tried (an RMS slope of 0.2 rad, *estimate*),
     9 W on Head C. The photodiode still reads under half its trip (§2).
   - The scan direction matters as much as the tilt. Dragging (the beam pointing back at the bead) returns up to
@@ -30,9 +30,10 @@ scripts here, a sourced value (linked), or marked *estimate*.
     ([`../../safety/README.md`](../../safety/README.md), hazard 4) should read 10°.
 - **Copper never melts cold, so the start needs a pad.** A cold Cu plate (polished, oxidized or grit-blasted) never
   forms a pool at 1 kW with a 1.5 mm spot, so the mirror return would last as long as the laser stays on.
-  - A grit-blasted 316 stainless start pad melts within 13 ms on a 50 ms ramp, and returns 19-23 W at any tilt.
+  - A grit-blasted 316 stainless start pad melts within 13 ms on a 50 ms ramp, and returns 15-20 W at any tilt.
   - NAB and CuNi 90/10 melt only when oxidized or grit-blasted and preheated to 400 °C, in 57-61 ms on the ramp.
-    Laying powder first melts them on a cold plate in 36-114 ms (§6).
+    Cold, they come within 7-12 % of melting, so that is close. Laying powder first melts them on a cold plate in
+    36-114 ms (§6).
 - **No laser maker publishes what returned power its laser tolerates**, so the trip has to be the machine's own
   (§4):
   - Raycus's and MAX's 1 kW manuals describe no return sensor at all;
@@ -40,15 +41,21 @@ scripts here, a sourced value (linked), or marked *estimate*.
   - nLIGHT fits hardware protection.
   A water-cooled QBH plug takes 0.5 kW of lost light continuously; an air-cooled one takes 10 W.
 - **The monitor.** An InGaAs photodiode goes in the head's camera port, behind a 1,000 nm longpass and a diffuser. It
-  reads the return through the camera splitter's small leak at 1,080 nm. It trips when its reading passes **10 % of
-  the laser's own output-power signal**.
-  - Every one of the 193 over-limit cases trips, rippled pools included. The trip sits 2.2× above the highest
-    reading in normal work (a rippled pool, pushing at 10°) and 2.6× below the lowest hazard.
-  - No 10° raster, smooth or rippled, and no start pad reaches the trip.
-  - The board cuts the laser's modulation and enable inputs in about 0.15 ms. A relay in the safety chain backs it
-    up in about 11 ms (§5). Its parts come to about $160 (`trip_board.csv`).
-  - The same 10 % works for the CAD child's head (Head C), with margins of 5.9× and 2.8×.
-  - If a level head is ever used for deposition on Head B, the trip has to go up to 20 %, with only a 1.3× margin.
+  reads the return through the camera splitter's small leak at 1,080 nm, and compares it with **the laser's own
+  output-power signal** at two levels (§5):
+  - **10 %, through a 50 ms filter,** for the fiber end, whose limit is thermal. Every one of the 193 over-limit
+    cases passes it, rippled pools and powder included. It sits 2.2× above the highest reading in normal work (a
+    rippled pool, pushing at 10°) and 2.6× below the lowest hazard; any fiber-end hazard reads at least 2.55× it.
+    The filter keeps a sloshing pool's brief bursts (§2) from stopping a build. The smallest hazard trips it in
+    24 ms.
+  - **50 %, unfiltered,** for the core. Only a smooth cat's eye loads the core, and each reads at least 1.7× this
+    level (1.5× on Head C). It cuts the laser's modulation and enable inputs in about 0.15 ms.
+  - No 10° raster, smooth or rippled, and no start pad reaches either level.
+  - A relay in the safety chain backs both up in about 11 ms. The board's parts come to about $160
+    (`trip_board.csv`).
+  - The same levels work for the CAD child's head (Head C), with margins of 5.9× and 2.8× on the 10 % level.
+  - If a level head is ever used for deposition on Head B, the 10 % level has to go up to 20 %, with only a 1.3×
+    margin.
 - **Inside the CAD child's head, the photodiode has a blind spot.** Its nozzle holder has a 34 mm bore, with the
   window 133 mm above the tip. In Head C's own pool-cap scan, a smooth, shallow pool dish 1 mm off the beam at 10°
   sends 850 W into that bore, and none of it reaches the window; at 15°, a dish 1.5 mm off sends 700 W. Rippled,
@@ -169,12 +176,12 @@ Full tables: [`out/summary.md`](out/summary.md) (all three heads), from `run_fla
 | Plate | 0° | 3° | 6° | 10° | 15° | Nozzle at 10° (absorbed) | Chamber at 10° | Head walls at 3° |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
 | Cu polished | 916 [3.7 / 157] | 122 | 650 | 0 | 0 | 95 | 822 | 788 |
-| Cu machined | 462 [0.2 / 12] | 433 | 321 | 97 | 4 | 80 | 731 | 250 |
-| Cu grit-blasted | 59 [0.0 / 1] | 55 | 55 | 48 | 40 | 27 | 762 | 30 |
+| Cu machined | 463 [0.2 / 12] | 432 | 319 | 98 | 4 | 80 | 731 | 249 |
+| Cu grit-blasted | 52 [0.0 / 0] | 51 | 49 | 46 | 39 | 26 | 768 | 25 |
 | NAB polished | 894 [3.5 / 154] | 120 | 634 | 0 | 0 | 93 | 783 | 769 |
 | CuNi 90/10 polished | 885 [3.5 / 151] | 118 | 628 | 0 | 0 | 92 | 767 | 761 |
 | 316 polished | 593 [2.4 / 102] | 79 | 420 | 0 | 0 | 61 | 345 | 511 |
-| 316 grit-blasted | 23 [0.0 / 1] | 21 | 22 | 19 | 16 | 10 | 260 | 13 |
+| 316 grit-blasted | 20 [0.0 / 0] | 20 | 20 | 18 | 15 | 9 | 264 | 11 |
 
 - At 3°, the return misses the fiber but lands on the tube between the focus lens and the window (726 W).
 - At 6°, it misses the window's clear aperture on the way down to the nozzle. The nozzle bore then relays it back up
@@ -192,20 +199,20 @@ head leans across the track. W at 1 kW.
 
 | Tilt | Sector | Cases | Fiber end | Core | Cladding | Head walls | Nozzle | Chamber (mean) | Tap |
 |---:|---|---:|---:|---:|---:|---:|---:|---:|---:|
-| 0° | level | 18 | 120 | 0.67 | 6.6 | 30 | 85 | 803 | 121 |
-| 3° | push | 54 | 29 | 0.71 | 3.8 | 26 | 88 | 826 | 30 |
-| 3° | drag | 54 | 557 | 0.22 | 28.1 | 94 | 85 | 717 | 564 |
-| 6° | push | 54 | 17 | 0.00 | 0.0 | 9 | 43 | 860 | 18 |
-| 6° | drag | 54 | 584 | 1.60 | 48.9 | 312 | 78 | 650 | 600 |
-| 10° | push | 54 | 1 | 0.00 | 0.0 | 9 | 17 | 875 | 1 |
-| 10° | across | 108 | 213 | 0.06 | 3.2 | 62 | 86 | 817 | 224 |
-| 10° | drag | 54 | 549 | 0.56 | 64.8 | 279 | 107 | 635 | 571 |
-| 15° | push | 54 | 0 | 0.00 | 0.0 | 3 | 6 | 879 | 0 |
-| 15° | drag | 54 | 427 | 0.17 | 5.1 | 88 | 88 | 677 | 437 |
+| 0° | level | 18 | 120 | 0.67 | 6.6 | 30 | 85 | 800 | 121 |
+| 3° | push | 54 | 29 | 0.71 | 3.9 | 26 | 88 | 823 | 30 |
+| 3° | drag | 54 | 557 | 0.22 | 28.1 | 94 | 85 | 714 | 564 |
+| 6° | push | 54 | 17 | 0.00 | 0.0 | 9 | 43 | 857 | 18 |
+| 6° | drag | 54 | 584 | 1.60 | 48.9 | 312 | 78 | 647 | 600 |
+| 10° | push | 54 | 1 | 0.00 | 0.0 | 9 | 17 | 872 | 1 |
+| 10° | across | 108 | 212 | 0.06 | 3.2 | 62 | 86 | 814 | 224 |
+| 10° | drag | 54 | 549 | 0.56 | 64.8 | 279 | 107 | 632 | 571 |
+| 15° | push | 54 | 0 | 0.00 | 0.0 | 3 | 6 | 876 | 0 |
+| 15° | drag | 54 | 427 | 0.17 | 5.1 | 88 | 88 | 674 | 437 |
 
-- At 10°, by direction (fiber end, W), with 0° = across and 270° = push: 0°: 128, 30°: 213, 60°: 466, 90°
-  (drag): 549, 120°: 469, 150°: 213, 180°: 33, 210°: 7, 240°: 1, 270° (push): 0, 300°: 1, 330°: 57.
-- Pushing at 10°, the largest fiber-end load in each setting is 0.5 W on a plate, 0.3 W on a wall, and 0.6 W
+- At 10°, by direction (fiber end, W), with 0° = across and 270° = push: 0°: 128, 30°: 212, 60°: 466, 90°
+  (drag): 549, 120°: 469, 150°: 212, 180°: 32, 210°: 7, 240°: 1, 270° (push): 0, 300°: 1, 330°: 57.
+- Pushing at 10°, the largest fiber-end load in each setting is 0.5 W on a plate, 0.25 W on a wall, and 0.6 W
   beside the last track of a pad.
 - The worst cases, rerun with 4× the rays in NAB and CuNi 90/10, come within 3 % of Cu.
 - Head A's beads give the same pattern at lower values: drag 387 W at 10°, push 3 W.
@@ -395,7 +402,7 @@ direction, which with the CAD's positive tilt is world −X.
 | depositing, head leaning across the track | 10° | 700 | 203 | 497 | 28 / 33 / 39 | 1 / 52 | 123 / 143 / 155 | 11 / 51 |
 | depositing, dragging | 10° | 83 | 43 | 40 | 28 / 31 / 48 | −82 / 82 | 107 / 126 / 155 | −52 / 52 |
 | depositing with a level head | 0° | 588 | 8 | 580 | 37 / 48 / 54 | −74 / 74 | 133 / 142 / 154 | (all round) |
-| start pad, grit-blasted 316 | 10° | 249 | 23 | 226 | 30 / 47 / 84 | −170 / 170 | 103 / 139 / 155 | −70 / 71 |
+| start pad, grit-blasted 316 | 10° | 254 | 22 | 232 | 30 / 48 / 84 | −171 / 171 | 105 / 139 / 155 | −71 / 71 |
 | bare polished Cu plate, no pad | 10° | 811 | 3 | 808 | 28 / 30 / 33 | −5 / 5 | 152 / 155 / 155 | −8 / 8 |
 
 Escaping, seal plate and clear are in W. Before any CAD part, all the escaping light pushing at 10° lies 23-37°
@@ -569,11 +576,11 @@ The start is when the head sees bare metal: no pool yet, so the full mirror retu
 
 | Start surface | Plate | Absorptance | Pool after: step to 1 kW | 50 ms ramp | 1 s ramp | Fiber end, level | at 10° |
 |---|---|---:|---:|---:|---:|---:|---:|
-| Cu, any finish | cold or 400 °C | 0.03-0.10 | never | never | never | 59-916 | 0-48 |
-| NAB or CuNi 90/10, oxidized or grit-blasted | 400 °C | 0.15 | 26-32 ms | 57-61 ms | 0.86-0.89 s | 54-800 | 0-45 |
+| Cu, any finish | cold or 400 °C | 0.03-0.10 | never | never | never | 52-916 | 0-46 |
+| NAB or CuNi 90/10, oxidized or grit-blasted | 400 °C | 0.15 | 26-32 ms | 57-61 ms | 0.86-0.89 s | 48-800 | 0-44 |
 | NAB or CuNi 90/10, any finish | cold | 0.05-0.15 | never | never | never | | |
 | 316 polished | cold | 0.37 | 1 ms | 20 ms | 0.23 s | 593 | 0 |
-| **316 grit-blasted** | cold | 0.65 | **< 1 ms** | **13 ms** | 0.14 s | **23** | **19** |
+| **316 grit-blasted** | cold | 0.65 | **< 1 ms** | **13 ms** | 0.14 s | **20** | **18** |
 | Cu powder first (2 layers) on polished Cu | cold | 0.19 | never | never | never | 132 | 31 |
 | NAB powder first (2 layers) | cold | 0.29 | 5 ms | 41 ms | 0.65 s | 126 | 27 |
 | CuNi 90/10 powder first (2 layers) | cold | 0.33 | 4 ms | 36 ms | 0.56 s | 124 | 26 |
@@ -582,6 +589,9 @@ The start is when the head sees bare metal: no pool yet, so the full mirror retu
   - It is the only start surface that melts at once and returns little at any tilt.
   - Grit-blasted copper never melts. Polished steel melts, but returns 593 W to a level head.
   - Powder first doesn't make copper melt, but works for NAB and CuNi 90/10 when a pad can't be used.
+  - **"Never" is close for cold NAB and CuNi 90/10.** Their steady rise under the spot reaches 88 % and 93 % of
+    what melting needs, so an absorptance of 0.17 and 0.16 instead of 0.15 would melt them cold. Copper is far from
+    it: 14 %, and it would need 0.73. The pad doesn't depend on which way that goes.
   - Whether a pool started on the pad survives onto a cold copper plate is the melt-pool model's question
     (`../../sim/meltpool/`).
 - **Ramp:**
@@ -740,7 +750,7 @@ New for copper DED:
 | `run_design.py` | the cases that size things: loads, window and nozzle heating, where the escaping light goes | 3 min |
 | `run_ripple.py` | rippled pools: the beads of `run_bead.py` and the worst smooth caps at RMS slopes 0.05, 0.1 and 0.2 rad | 7 min |
 | `run_ripple_frozen.py` | frozen ripple patterns (12 a case) and maps of whole-pool tilts (317 a case) for the 27 push beads at 10° | 25 min |
-| `run_sensitivity.py` | the design cases with the nozzle's and pool's reflectance, the bore and the stand-off varied (Head B) | 3 min |
+| `run_sensitivity.py` | the design cases with the nozzle's and pool's reflectance, the bore and the stand-off varied (Head B) | 1 min |
 | `run_monitor.py` | the return monitor: ghost floor, tap readings, trip levels, timing (reads the scans' `out/*.json`, rippled and powder included) | 30 s |
 | `trip_board.csv` | the trip board's (R06) parts, priced from Mouser's API | |
 | `cad_clearance.py` | the escaping light against the CAD child's head body, boot and seal plate (Head C) | 1 min |
