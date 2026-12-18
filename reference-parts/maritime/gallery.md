@@ -1,8 +1,8 @@
 # Gallery: CAD reconstructions of real maritime and naval metal-AM parts
 
-125 reconstructions of the 125 parts in [`catalog.md`](catalog.md) (issue 574). Each render is our own CadQuery model (isometric view and half section, cut faces orange), not a photo of the part. Click a render for the part's `RECONSTRUCTION.md`: sources, method, every dimension with its source and uncertainty, and how to print it on FT-1.
+126 reconstructions of the 126 parts in [`catalog.md`](catalog.md) (issue 574). Each render is our own CadQuery model (isometric view and half section, cut faces orange), not a photo of the part. Click a render for the part's `RECONSTRUCTION.md`: sources, method, every dimension with its source and uncertainty, and how to print it on FT-1.
 
-**Fidelity grades:** A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known dimension; D envelope or plausible shape. Counts: A 0, B 6, C 35, D 84.
+**Fidelity grades:** A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known dimension; D envelope or plausible shape. Counts: A 0, B 6, C 35, D 85.
 
 **FT-1:** 0 fit a bed at full size; the rest list the largest scale that fits and a full-size section that does (beds: T3 plate 112 × 51 mm with 11 mm builds, Ø40 plate with 15 mm builds, Ø25 sleeve; 2 mm margin assumed).
 
@@ -932,7 +932,7 @@ Sources: [S1](https://seapowermagazine.org/depot-tackles-supply-chain-issues-wit
 
 ## offshore-topside
 
-10 parts.
+11 parts.
 
 ### AML3D WAAM concentric reducer DN400 x DN300 Schedule 160 (Lloyd's Register witnessed pressure test)
 
@@ -997,6 +997,14 @@ Sources: [S1](https://offshore-mag.com/business-briefs/equipment-engineering/art
 **Grade D** · WAAM (wire-arc DED) [S1] · HSLA steel · 628 × 150 × 831 mm · FT-1: 0.073x on T3 · status: installed, 2019 [S1][S2] · regulator: ABS · [`huisman-oos-serooskerke-36t-waam-crane-hook/`](huisman-oos-serooskerke-36t-waam-crane-hook/RECONSTRUCTION.md)
 
 Sources: [S1](https://3dprintingindustry.com/news/huisman-installs-first-3d-printed-crane-hook-on-offshore-vessel-155154/) Huisman installs first 3D printed crane hook on offshore vessel · [S2](https://maritime-executive.com/article/video-world-s-first-installed-3d-printed-crane-hook) Video: World's First Installed 3D-Printed Crane Hook · [S3](https://www.lr.org/en/knowledge/press-room/press-listing/press-release/2021/hooked-on-additive-manufacturing/) Hooked on additive manufacturing
+
+### Anchor handling frame (about 55 t) of the anchor-handling vessel Skandi Vega, arms and bearing boss repaired by laser cladding (DNV, 2025)
+
+[<img src="marineshaft-dnv-skandi-vega-anchor-handling-frame/render.png" width="640" alt="render of marineshaft-dnv-skandi-vega-anchor-handling-frame">](marineshaft-dnv-skandi-vega-anchor-handling-frame/RECONSTRUCTION.md)
+
+**Grade D** · DED (laser cladding; alloy not stated) [S1] · HSLA steel · 10200 × 1000 × 9150 mm · FT-1: 0.0051x on T3 · status: Repair completed; the frame was assembled, inspected and cla · regulator: DNV · [`marineshaft-dnv-skandi-vega-anchor-handling-frame/`](marineshaft-dnv-skandi-vega-anchor-handling-frame/RECONSTRUCTION.md)
+
+Sources: [S1](https://cyprusshippingnews.com/2025/04/09/precision-engineering-marineshafts-expertise-in-heavy-equipment-repairs/) Precision Engineering: MarineShaft's expertise in heavy equipment repairs
 
 ### Huisman four-prong offshore crane hook, first WAAM prototype (80 t load test)
 
