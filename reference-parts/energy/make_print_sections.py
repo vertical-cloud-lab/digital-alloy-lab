@@ -173,6 +173,11 @@ SECTIONS = {
          "a radial slice of the 55 x 68 mm ring section at 0.65x, 11 mm thick, lying on its side: the off-center outer "
          "groove, the inner chamfer and the edge chamfers of the 900 mm ring"),
     ],
+    "vallourec-waam-pipeline-anchor-flange": [
+        ("collar-slab-0p35x", "box", dict(x0=405, x1=713, y0=-15.71, y1=15.71, z0=125, z1=237), 0.35,
+         "an axial slab through the collar and hub at 0.35x, 11 mm thick, lying on its side: the 470 mm collar with its "
+         "chamfers stepping down through the conical hub to the 9.3 mm pipe wall"),
+    ],
     "waam-subsea-flange-otc-32364": [
         ("groove-slab-11mm", "box", dict(x0=138, x1=246, y0=-5.5, y1=5.5, z0=0, z1=47), 1.0,
          "an 11 mm radial slab at full size, lying on its side: the bore edge, the raised face with its step, the BX-158 "

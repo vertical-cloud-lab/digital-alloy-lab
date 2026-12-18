@@ -67,7 +67,7 @@ No third-party image that is not public domain or openly licensed is committed; 
   - D40 (39.8 mm, 15 mm tall): largest scale 0.0142 (up axis z, height 470.0 mm)
   - D25 (24.8 mm, 15 mm tall): largest scale 0.0083 (up axis z, height 470.0 mm)
 - Fine features: smallest wall 0.218 mm at 0.0235 scale: near FT-1's resolution (< 0.4 mm, est.)
-- Full-size section that fits: an axial slab 11 mm thick through the collar and hub wall (the 470 mm collar stepping down to the 9.3 mm pipe wall), at 0.35x on T3 (about 100 x 38 mm)
+- Full-size section that fits: print/collar-slab-0p35x, an axial slab 11 mm thick through the collar and hub wall (the 470 mm collar stepping down to the 9.3 mm pipe wall), at 0.35x on T3 (about 100 x 38 mm)
 
 ## Printing it on FT-1
 

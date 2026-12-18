@@ -1,7 +1,7 @@
 slug: vallourec-waam-pipeline-anchor-flange
 part: Vallourec WAAM pipeline anchor flange, X65, 2,500 x 470 mm, 330 kg
 catalog_id: vallourec-waam-pipeline-anchor-flange
-generated_utc: '2026-12-18T10:06:04Z'
+generated_utc: '2026-12-18T11:56:54Z'
 fidelity:
   grade: C
   reason: The length (2,500 mm), the collar diameter (470 mm), the mass (330 kg) and the grade (X65) are stated
@@ -142,5 +142,5 @@ files:
   step: vallourec-waam-pipeline-anchor-flange.step
   stl: vallourec-waam-pipeline-anchor-flange.stl
   render: render.png
-section_suggestion: an axial slab 11 mm thick through the collar and hub wall (the 470 mm collar stepping down to
-  the 9.3 mm pipe wall), at 0.35x on T3 (about 100 x 38 mm)
+section_suggestion: print/collar-slab-0p35x, an axial slab 11 mm thick through the collar and hub wall (the 470
+  mm collar stepping down to the 9.3 mm pipe wall), at 0.35x on T3 (about 100 x 38 mm)

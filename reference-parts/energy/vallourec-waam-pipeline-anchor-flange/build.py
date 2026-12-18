@@ -85,7 +85,7 @@ part = Part(
 3. A Sch 40 wall (9.27 mm) and a 127 mm collar put the model's mass in steel at the stated 330 kg; a 160 mm conical hub
    and 37.5 deg weld bevels finish it.
 """,
-    section_suggestion="an axial slab 11 mm thick through the collar and hub wall (the 470 mm collar stepping down to the 9.3 mm pipe wall), at 0.35x on T3 (about 100 x 38 mm)",
+    section_suggestion="print/collar-slab-0p35x, an axial slab 11 mm thick through the collar and hub wall (the 470 mm collar stepping down to the 9.3 mm pipe wall), at 0.35x on T3 (about 100 x 38 mm)",
     print_note="""
 The anchor is 2.5 m long and 470 mm across, a WAAM part. FT-1 can only take a scale model or a slab through the collar;
 the collar-to-pipe step is the one feature of interest, and it has no fine detail, so it is not a useful FT-1 print.
