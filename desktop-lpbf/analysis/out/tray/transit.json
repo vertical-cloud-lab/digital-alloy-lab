@@ -1,0 +1,249 @@
+{
+ "modules": {
+  "rack": {
+   "mass_kg": 107.9,
+   "com_mm": [
+    -704.8,
+    -22.2,
+    -122.6
+   ],
+   "foot": [
+    -990.0,
+    -430.0,
+    -300.0,
+    300.0
+   ],
+   "com_height_above_tray_mm": 229.4,
+   "min_lever_mm": 244.8,
+   "tip_accel_g": 1.07
+  },
+  "process": {
+   "mass_kg": 103.2,
+   "com_mm": [
+    -28.9,
+    1.6,
+    16.5
+   ],
+   "foot": [
+    -370.0,
+    290.0,
+    -265.0,
+    215.0
+   ],
+   "com_height_above_tray_mm": 368.5,
+   "min_lever_mm": 183.4,
+   "tip_accel_g": 0.5
+  },
+  "gas": {
+   "mass_kg": 58.5,
+   "com_mm": [
+    733.6,
+    43.0,
+    -206.7
+   ],
+   "foot": [
+    400.0,
+    990.0,
+    -250.0,
+    300.0
+   ],
+   "com_height_above_tray_mm": 145.3,
+   "min_lever_mm": 226.4,
+   "tip_accel_g": 1.56
+  }
+ },
+ "transit": [
+  {
+   "tray_accel_m_s2": [
+    0.0,
+    0.0,
+    3.0
+   ],
+   "result": {
+    "rack": {
+     "slide_mm": 0.0,
+     "tilt_deg": 0.0,
+     "min_feet_in_contact": 4
+    },
+    "process": {
+     "slide_mm": 0.0,
+     "tilt_deg": 0.001,
+     "min_feet_in_contact": 4
+    },
+    "gas": {
+     "slide_mm": 0.0,
+     "tilt_deg": 0.001,
+     "min_feet_in_contact": 4
+    }
+   }
+  },
+  {
+   "tray_accel_m_s2": [
+    0.0,
+    0.0,
+    -3.0
+   ],
+   "result": {
+    "rack": {
+     "slide_mm": 0.0,
+     "tilt_deg": 0.0,
+     "min_feet_in_contact": 4
+    },
+    "process": {
+     "slide_mm": 0.0,
+     "tilt_deg": 0.001,
+     "min_feet_in_contact": 4
+    },
+    "gas": {
+     "slide_mm": 0.0,
+     "tilt_deg": 0.001,
+     "min_feet_in_contact": 4
+    }
+   }
+  },
+  {
+   "tray_accel_m_s2": [
+    2.0,
+    0.0,
+    0.0
+   ],
+   "result": {
+    "rack": {
+     "slide_mm": 0.0,
+     "tilt_deg": 0.0,
+     "min_feet_in_contact": 4
+    },
+    "process": {
+     "slide_mm": 0.001,
+     "tilt_deg": 0.001,
+     "min_feet_in_contact": 4
+    },
+    "gas": {
+     "slide_mm": 0.001,
+     "tilt_deg": 0.001,
+     "min_feet_in_contact": 4
+    }
+   }
+  },
+  {
+   "tray_accel_m_s2": [
+    0.0,
+    2.0,
+    0.0
+   ],
+   "result": {
+    "rack": {
+     "slide_mm": 0.001,
+     "tilt_deg": 0.0,
+     "min_feet_in_contact": 4
+    },
+    "process": {
+     "slide_mm": 0.008,
+     "tilt_deg": 0.001,
+     "min_feet_in_contact": 4
+    },
+    "gas": {
+     "slide_mm": 0.001,
+     "tilt_deg": 0.001,
+     "min_feet_in_contact": 4
+    }
+   }
+  },
+  {
+   "tray_accel_m_s2": [
+    2.0,
+    2.0,
+    -3.0
+   ],
+   "result": {
+    "rack": {
+     "slide_mm": 1.319,
+     "tilt_deg": 0.0,
+     "min_feet_in_contact": 1
+    },
+    "process": {
+     "slide_mm": 1.56,
+     "tilt_deg": 0.001,
+     "min_feet_in_contact": 0
+    },
+    "gas": {
+     "slide_mm": 1.053,
+     "tilt_deg": 0.001,
+     "min_feet_in_contact": 1
+    }
+   }
+  },
+  {
+   "tray_accel_m_s2": [
+    4.0,
+    0.0,
+    0.0
+   ],
+   "result": {
+    "rack": {
+     "slide_mm": 0.014,
+     "tilt_deg": 0.0,
+     "min_feet_in_contact": 3
+    },
+    "process": {
+     "slide_mm": 0.034,
+     "tilt_deg": 0.001,
+     "min_feet_in_contact": 2
+    },
+    "gas": {
+     "slide_mm": 0.021,
+     "tilt_deg": 0.001,
+     "min_feet_in_contact": 3
+    }
+   }
+  },
+  {
+   "tray_accel_m_s2": [
+    0.0,
+    4.0,
+    0.0
+   ],
+   "result": {
+    "rack": {
+     "slide_mm": 0.044,
+     "tilt_deg": 0.0,
+     "min_feet_in_contact": 2
+    },
+    "process": {
+     "slide_mm": 0.053,
+     "tilt_deg": 0.001,
+     "min_feet_in_contact": 2
+    },
+    "gas": {
+     "slide_mm": 0.014,
+     "tilt_deg": 0.001,
+     "min_feet_in_contact": 3
+    }
+   }
+  },
+  {
+   "tray_accel_m_s2": [
+    0.0,
+    6.0,
+    0.0
+   ],
+   "result": {
+    "rack": {
+     "slide_mm": 1.188,
+     "tilt_deg": 0.0,
+     "min_feet_in_contact": 0
+    },
+    "process": {
+     "slide_mm": 1.133,
+     "tilt_deg": 0.001,
+     "min_feet_in_contact": 0
+    },
+    "gas": {
+     "slide_mm": 0.126,
+     "tilt_deg": 0.001,
+     "min_feet_in_contact": 0
+    }
+   }
+  }
+ ]
+}

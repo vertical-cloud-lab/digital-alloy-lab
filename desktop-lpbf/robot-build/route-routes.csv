@@ -1,0 +1,9 @@
+route,label,labour_h,labour_usd_at_65,outside_usd,materials_and_tools_usd,equipment_usd,total_usd_at_65,total_usd_at_95,total_usd_labour_free,ready_working_days,ready_calendar_days,ready_weeks,critical_path
+a1,"All in house, one machinist (full-time)",335.0,21775,400,9455,,"[31630, 31630]","[41680, 41680]",9855,"[44.4, 60]","[62, 84]","[8.9, 12.0]",machining
+a2,"All in house, two machinists (one programs, one runs)",335.0,21775,400,9455,,"[31630, 31630]","[41680, 41680]",9855,"[35, 60]","[49, 84]","[7.0, 12.0]",honing loop
+a3,"All in house, shop shared: 20 h a week",335.0,21775,400,9455,,"[31630, 31630]","[41680, 41680]",9855,"[85.8, 87.8]","[120, 123]","[17.2, 17.6]",machining
+b_cn,All outsourced: JLCCNC (China) + a US specialist for the module,78.0,5070,7270,0,,"[12340, 12340]","[14680, 14680]",7270,"[37.5, 63.5]","[52, 89]","[7.5, 12.7]","the module weldment (welded, bored and honed outside)"
+b_us,All outsourced: US instant quotes + job shops,78.0,5070,31027,0,,"[36097, 36097]","[38437, 38437]",31027,"[37.5, 63.5]","[52, 89]","[7.5, 12.7]","the module weldment (welded, bored and honed outside)"
+c_cn,"Hybrid: make the seal and module parts, buy 12 catalogue swaps, outsource the rest to JLCCNC",140.4,9126,5342,6377,,"[20845, 20845]","[25057, 25057]",11719,"[35, 60]","[49, 84]","[7.0, 12.0]",honing loop
+c_us,Hybrid with US instant quotes (SendCutSend etc.),140.4,9126,14414,6377,,"[29917, 29917]","[34129, 34129]",20791,"[35, 60]","[49, 84]","[7.0, 12.0]",honing loop
+d,Robot shop: two UR12e on MiR250s tend the VF-4 and lathe (robot-shop.md),"[1430, 2850]","[92950.0, 185250.0]",400,9455,329339,"[432144, 524444]","[475044, 609944]",339194,"[110.0, 212.0]","[154, 297]","[22.0, 42.4]","commissioning the cell (Edison r7 robot-build review, section 5: estimates)"

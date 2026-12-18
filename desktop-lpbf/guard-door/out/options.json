@@ -1,0 +1,442 @@
+{
+ "meta": {
+  "guard": [
+   -421.5,
+   311.5,
+   -266.5,
+   216.5,
+   -300.0,
+   367.61
+  ],
+  "door": [
+   -330.0,
+   190.0,
+   -272.5,
+   -268.5,
+   -290.0,
+   356.11
+  ],
+  "rail": [
+   -420.0,
+   310.0,
+   -278.5,
+   -273.5,
+   -300.0,
+   366.11
+  ],
+  "handle": [
+   -318.0,
+   -306.0,
+   -324.5,
+   -272.5,
+   40.0,
+   170.0
+  ],
+  "lock": [
+   181.0,
+   200.0,
+   -296.5,
+   -279.5,
+   246.11,
+   336.11
+  ],
+  "travel": 515.0,
+  "face_y": -266.5,
+  "bench_edge_y": -540.0,
+  "vlm_skin_y": -532.0,
+  "arm_y": -772.0,
+  "job_arm_x": [
+   450.0,
+   300.0,
+   150.0,
+   -450.0
+  ],
+  "cb154_arm": [
+   -800.0,
+   -880.0
+  ],
+  "side_door_radius": 530.1,
+  "gas_module_top_z": 10.0
+ },
+ "options": [
+  {
+   "key": "A",
+   "name": "Slider on a 1,060 mm rail (current)",
+   "front_mm": 58,
+   "past_bench_edge_mm": 0,
+   "past_vlm_skin_mm": 0,
+   "past_sides_closed_mm": 408,
+   "past_sides_open_mm": 408,
+   "overhangs_arm_x": [],
+   "cell_arm_x_blocked": [],
+   "cell_ok_arm_x": [
+    450.0,
+    300.0,
+    150.0,
+    -450.0
+   ],
+   "cb154_arm_blocked": false,
+   "opening_blocked_mm2": 0,
+   "opening_clear_x": [
+    -320.0,
+    180.0
+   ],
+   "reservoir_path_clear": true,
+   "plate_module_path_clear": true,
+   "estops_blocked_open": [
+    "guard right side"
+   ],
+   "shut_width_mm": 1142,
+   "motion": "straight 515 mm pull (the jobs as they are)",
+   "interlock": "as drawn: lock and position switch at the right jamb",
+   "light": "10 mm overlaps, door 2 mm off the panels (as drawn)",
+   "cost": "baseline: 4 roller wheels 5537T353 ($38.64), rails 2 x 1,060 mm of 20 mm T-slot",
+   "parts": "none",
+   "note": "rails go on after both modules stand, and come off to move them"
+  },
+  {
+   "key": "B",
+   "name": "Side-hinged, right edge",
+   "front_mm": 554,
+   "past_bench_edge_mm": 281,
+   "past_vlm_skin_mm": 289,
+   "past_sides_closed_mm": 0,
+   "past_sides_open_mm": 0,
+   "overhangs_arm_x": [],
+   "cell_arm_x_blocked": [
+    300.0,
+    150.0
+   ],
+   "cell_ok_arm_x": [
+    450.0,
+    -450.0
+   ],
+   "cb154_arm_blocked": false,
+   "opening_blocked_mm2": 0,
+   "opening_clear_x": [
+    -320.0,
+    180.0
+   ],
+   "reservoir_path_clear": true,
+   "plate_module_path_clear": true,
+   "estops_blocked_open": [
+    "guard right side",
+    "gas module"
+   ],
+   "shut_width_mm": 733,
+   "motion": "530 mm radius arc by the handle, 100 deg",
+   "interlock": "lock and position switch move to the left jamb (the swinging edge)",
+   "light": "new: a hinge-side gap the length of the door needs a lapped seal",
+   "cost": "2 hinges + a hold-open stay instead of 4 wheels and the rail (about even)",
+   "parts": "door (hinge holes, the robot bar), lock and switch brackets, right front panel, rail removed",
+   "note": "the robot opens it on a 530 mm arc"
+  },
+  {
+   "key": "C",
+   "name": "Side-hinged, left edge",
+   "front_mm": 554,
+   "past_bench_edge_mm": 281,
+   "past_vlm_skin_mm": 289,
+   "past_sides_closed_mm": 0,
+   "past_sides_open_mm": 7,
+   "overhangs_arm_x": [],
+   "cell_arm_x_blocked": [
+    -450.0
+   ],
+   "cell_ok_arm_x": [
+    450.0,
+    300.0,
+    150.0
+   ],
+   "cb154_arm_blocked": false,
+   "opening_blocked_mm2": 0,
+   "opening_clear_x": [
+    -320.0,
+    180.0
+   ],
+   "reservoir_path_clear": true,
+   "plate_module_path_clear": true,
+   "estops_blocked_open": [
+    "rack"
+   ],
+   "shut_width_mm": 733,
+   "motion": "530 mm radius arc by the handle, 100 deg",
+   "interlock": "lock and switch stay at the right jamb (the swinging edge)",
+   "light": "new: a hinge-side gap the length of the door needs a lapped seal",
+   "cost": "2 hinges + a hold-open stay instead of 4 wheels and the rail (about even)",
+   "parts": "door (hinge holes), left front panel and AprilTag post, rail removed",
+   "note": "the robot opens it on a 530 mm arc"
+  },
+  {
+   "key": "D",
+   "name": "Top-hinged, on gas springs",
+   "front_mm": 660,
+   "past_bench_edge_mm": 387,
+   "past_vlm_skin_mm": 395,
+   "past_sides_closed_mm": 0,
+   "past_sides_open_mm": 0,
+   "overhangs_arm_x": [
+    150.0
+   ],
+   "cell_arm_x_blocked": [],
+   "cell_ok_arm_x": [
+    450.0,
+    300.0,
+    150.0,
+    -450.0
+   ],
+   "cb154_arm_blocked": false,
+   "opening_blocked_mm2": 193000,
+   "opening_clear_x": null,
+   "reservoir_path_clear": true,
+   "plate_module_path_clear": true,
+   "estops_blocked_open": [],
+   "shut_width_mm": 733,
+   "motion": "646 mm radius arc up and out; the handle ends 523 mm up",
+   "interlock": "lock moves to the bottom edge or a side; switch as now",
+   "light": "new: a hinge gap along the top edge",
+   "cost": "2 hinges + 2 gas springs instead of 4 wheels and the rail (a little more)",
+   "parts": "door, top frame member (hinge and spring mounts), lock bracket, rail removed",
+   "note": "the robot lifts the handle 523 mm above the opening's top",
+   "open_edge_height_cb154_mm": [
+    1565,
+    1732
+   ],
+   "header_clear": true
+  },
+  {
+   "key": "E",
+   "name": "Lift-off, hung on hooks",
+   "front_mm": 118,
+   "past_bench_edge_mm": 0,
+   "past_vlm_skin_mm": 0,
+   "past_sides_closed_mm": 0,
+   "past_sides_open_mm": 424,
+   "overhangs_arm_x": [],
+   "cell_arm_x_blocked": [],
+   "cell_ok_arm_x": [
+    450.0,
+    300.0,
+    150.0,
+    -450.0
+   ],
+   "cb154_arm_blocked": false,
+   "opening_blocked_mm2": 0,
+   "opening_clear_x": [
+    -320.0,
+    180.0
+   ],
+   "reservoir_path_clear": true,
+   "plate_module_path_clear": true,
+   "estops_blocked_open": [
+    "guard right side"
+   ],
+   "shut_width_mm": 733,
+   "motion": "lift 20 mm, out 60 mm, carry 545 mm, hang it on hooks (and the reverse)",
+   "interlock": "lock re-engages only if the door is hung back true; switch as now",
+   "light": "as now once it is hung",
+   "cost": "2 hooks + 2 locating pins instead of 4 wheels and the rail (less)",
+   "parts": "door (hooks, pins), a parking rack on the gas module or the bench, rail removed",
+   "note": "carried off and hung back every time"
+  },
+  {
+   "key": "F",
+   "name": "Bi-fold, two 260 mm leaves",
+   "front_mm": 270,
+   "past_bench_edge_mm": 0,
+   "past_vlm_skin_mm": 4,
+   "past_sides_closed_mm": 0,
+   "past_sides_open_mm": 0,
+   "overhangs_arm_x": [],
+   "cell_arm_x_blocked": [],
+   "cell_ok_arm_x": [
+    450.0,
+    300.0,
+    150.0,
+    -450.0
+   ],
+   "cb154_arm_blocked": false,
+   "opening_blocked_mm2": 541,
+   "opening_clear_x": null,
+   "reservoir_path_clear": true,
+   "plate_module_path_clear": true,
+   "estops_blocked_open": [
+    "guard right side"
+   ],
+   "shut_width_mm": 733,
+   "motion": "pull the leading edge 500 mm along the top track; the fold bulges out toward the robot",
+   "interlock": "lock and switch move to the left jamb (the leading edge closes there)",
+   "light": "new: a fold hinge the full height of the door",
+   "cost": "2 leaves + 2 windows, piano hinges, a top track and pivots (more)",
+   "parts": "door cut in two, second window, top track, lock and switch brackets, rail removed",
+   "note": "two leaves and windows, a full-height fold seam, lock to the other jamb"
+  },
+  {
+   "key": "G",
+   "name": "Two telescoping leaves",
+   "front_mm": 68,
+   "past_bench_edge_mm": 0,
+   "past_vlm_skin_mm": 0,
+   "past_sides_closed_mm": 0,
+   "past_sides_open_mm": 144,
+   "overhangs_arm_x": [],
+   "cell_arm_x_blocked": [],
+   "cell_ok_arm_x": [
+    450.0,
+    300.0,
+    150.0,
+    -450.0
+   ],
+   "cb154_arm_blocked": false,
+   "opening_blocked_mm2": 0,
+   "opening_clear_x": [
+    -320.0,
+    180.0
+   ],
+   "reservoir_path_clear": true,
+   "plate_module_path_clear": true,
+   "estops_blocked_open": [
+    "guard right side"
+   ],
+   "shut_width_mm": 733,
+   "motion": "straight 515 mm pull; the front leaf picks up the back one after 250 mm",
+   "interlock": "each leaf needs its own position switch, or a positive link",
+   "light": "one more overlap, between the leaves",
+   "cost": "a second leaf, window, rail pair and 4 more wheels (more)",
+   "parts": "door in two, second window, second rail pair, leaf link, a second switch",
+   "note": "twice the leaves, windows and rails, and a second switch"
+  },
+  {
+   "key": "H",
+   "name": "Full-extension slides, one leaf",
+   "front_mm": 71,
+   "past_bench_edge_mm": 0,
+   "past_vlm_skin_mm": 0,
+   "past_sides_closed_mm": 0,
+   "past_sides_open_mm": 394,
+   "overhangs_arm_x": [],
+   "cell_arm_x_blocked": [],
+   "cell_ok_arm_x": [
+    450.0,
+    300.0,
+    150.0,
+    -450.0
+   ],
+   "cb154_arm_blocked": false,
+   "opening_blocked_mm2": 0,
+   "opening_clear_x": [
+    -320.0,
+    180.0
+   ],
+   "reservoir_path_clear": true,
+   "plate_module_path_clear": true,
+   "estops_blocked_open": [
+    "guard right side"
+   ],
+   "shut_width_mm": 733,
+   "motion": "straight 515 mm pull (handle 13 mm further out)",
+   "interlock": "lock and switch move 13 mm forward with the door",
+   "light": "worse: the door stands 13 mm off the panels, the 10 mm overlaps need a lip",
+   "cost": "2 full-extension slides with over-travel instead of 4 wheels (a little more)",
+   "parts": "door plane, handle, lock and switch brackets, rail removed",
+   "note": "door 13 mm off the panels: the light seal and the lock move"
+  },
+  {
+   "key": "I",
+   "name": "Slider on rails no longer than the guard (chosen)",
+   "front_mm": 58,
+   "past_bench_edge_mm": 0,
+   "past_vlm_skin_mm": 0,
+   "past_sides_closed_mm": 0,
+   "past_sides_open_mm": 394,
+   "overhangs_arm_x": [],
+   "cell_arm_x_blocked": [],
+   "cell_ok_arm_x": [
+    450.0,
+    300.0,
+    150.0,
+    -450.0
+   ],
+   "cb154_arm_blocked": false,
+   "opening_blocked_mm2": 960,
+   "opening_clear_x": null,
+   "reservoir_path_clear": true,
+   "plate_module_path_clear": true,
+   "estops_blocked_open": [
+    "guard right side"
+   ],
+   "shut_width_mm": 733,
+   "motion": "straight 515 mm pull (the jobs as they are)",
+   "interlock": "as now: lock and position switch at the right jamb",
+   "light": "as now (same door plane and overlaps)",
+   "cost": "8 wheels (4 more, +$38.64) on 2 small carriage plates, 2 stiffener tubes on the door ($10-20, estimate); 0.66 m less T-slot",
+   "parts": "rails cut to the guard's width, 2 carriage plates, 4 more wheels, 2 stiffener tubes; door, handle, lock unchanged",
+   "note": "4 more wheels on 2 carriage plates, 2 stiffener tubes; robot jobs and lock as they are"
+  }
+ ],
+ "wheel_loads": {
+  "moving_parts": [
+   "Sliding guard door (aluminium)",
+   "OD 7+ viewing window (1070 nm, polycarbonate)",
+   "Guard door carriages (2 x 6061 plates at the door's left end, 4 roller wheels each in the rail's slot)",
+   "Guard door stiffeners (2 x 5/8 in. square aluminum tube, 1/16 in. wall, along the door's long edges)",
+   "Guard-door handle for the robot (\u00d812 x 130 bar on two \u00d810 standoffs, 6061)"
+  ],
+  "mass_model_kg": 1.859,
+  "mass_used_kg": 2.0,
+  "com_x_open": 414.2,
+  "wheel_x_open": [
+   110.0,
+   300.0
+  ],
+  "wheel_base_mm": 190.0,
+  "rating_n": 102.3,
+  "cases": [
+   {
+    "case": "door's own weight",
+    "wheels": "4 wheels (1 per position per rail)",
+    "moment_nm": 4.1,
+    "worst_wheel_n": 15.7,
+    "of_rating": 0.15
+   },
+   {
+    "case": "door's own weight",
+    "wheels": "8 wheels (2 per position per rail)",
+    "moment_nm": 4.1,
+    "worst_wheel_n": 7.9,
+    "of_rating": 0.08
+   },
+   {
+    "case": "plus 50 N down on the free end",
+    "wheels": "4 wheels (1 per position per rail)",
+    "moment_nm": 29.1,
+    "worst_wheel_n": 94.0,
+    "of_rating": 0.92
+   },
+   {
+    "case": "plus 50 N down on the free end",
+    "wheels": "8 wheels (2 per position per rail)",
+    "moment_nm": 29.1,
+    "worst_wheel_n": 47.0,
+    "of_rating": 0.46
+   },
+   {
+    "case": "50 N out of plane at the free end",
+    "wheels": "8 wheels (2 per position per rail)",
+    "moment_nm": 25.0,
+    "worst_wheel_n": 32.9,
+    "of_rating": 0.32
+   }
+  ],
+  "bending": {
+   "cantilever_mm": 395.0,
+   "push_n": 50.0,
+   "ei_door_alone_nmm2": 2351426,
+   "ei_with_stiffeners_nmm2": 433571654,
+   "tip_door_alone_mm": 437,
+   "tip_with_stiffeners_mm": 2.4,
+   "tube_stress_mpa": 25.1,
+   "tube": "5/8 in. square aluminum tube, 1/16 in. wall, x 2 (top and bottom edges)"
+  }
+ }
+}

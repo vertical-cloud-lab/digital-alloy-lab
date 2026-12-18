@@ -1,0 +1,73 @@
+{
+ "before": {
+  "file": "results_run21.json",
+  "checked": 118,
+  "passed": 113,
+  "screws_ok": 140,
+  "screws": 143
+ },
+ "after": {
+  "file": "results_run23.json",
+  "checked": 118,
+  "passed": 116,
+  "screws_ok": 142,
+  "screws": 143
+ },
+ "fetch": {
+  "steps": 80,
+  "passed": 62,
+  "person": 1,
+  "failed": [
+   {
+    "id": "M04",
+    "why": "pick at the table (M04): lift: left_finger_tip hits M04 riser"
+   },
+   {
+    "id": "F02b",
+    "why": "pick at the table (F02b): lift: left_finger_tip hits F02b rim 3"
+   },
+   {
+    "id": "F39",
+    "why": "pick at the table (F39): in to the grasp: left_finger_tip hits Cover-slide drawer (6061, robot pull tab, half-dov"
+   },
+   {
+    "id": "F45d",
+    "why": "pick at the table (F45d#1): lift: left_finger_tip hits F45d#1 rim 1"
+   },
+   {
+    "id": "F03",
+    "why": "pick at the table (F03#1): back to park holding it: end pose in collision; pick at the table (F03#2): in to the grasp: no IK at the start; pick at the table (F03#3): back to park holding it: end pose in collision; pick at the table (F03#4): in to the grasp: no IK at the start"
+   }
+  ]
+ },
+ "presenter": {
+  "planned": 116,
+  "driven": 138
+ },
+ "still_failing": [
+  {
+   "id": "F18",
+   "label": "Recoater rail with its carriage, carriage block, ball nut and arm (bought and pre-assemble",
+   "why": "released 24 mm short and pushed home with the closed fingers; held-part screws: d thro: screwdriver: A/upper_arm hits Fixture B (open stand); also no way with nutrunner, nutrunne"
+  },
+  {
+   "id": "F39",
+   "label": "Cover-slide drawer (2-040 in its half-dovetail, put in on the bench) into the lid's front ",
+   "why": "arm A: A/gr/left_finger_tip hits Process chamber body (6061-T6 through-frame from 5.5 in. plate, R10 inside corners; floor plate bolted under it) (3.0 mm deep); pushed home instead, but no clear way t"
+  }
+ ],
+ "fixed": [
+  "C15",
+  "F06",
+  "F03"
+ ],
+ "time": {
+  "robot_h": 3.65,
+  "person_h": 4.32,
+  "elapsed_h": 7.96,
+  "by_chapter": {
+   "module": 0.63,
+   "chamber": 7.33
+  }
+ }
+}

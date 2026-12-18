@@ -1,0 +1,361 @@
+{
+ "cases": {
+  "B3_end_ch25_e0.5": {
+   "case": {
+    "name": "B3_end_ch25_e0.5",
+    "key": "B3",
+    "z_p": -20.0,
+    "pos": "end",
+    "T_set": 200.0,
+    "T_ch": 25.0,
+    "eps": 0.5,
+    "P_guess": 34.2
+   },
+   "P_heater_W": 133.59904026286225,
+   "T_plate_centre": 200.0014,
+   "T_plate_end_mid": 195.9318,
+   "T_plate_side_mid": 197.5759,
+   "T_plate_corner": 194.636,
+   "corner_node_off_mm": 0.1984022517845176,
+   "T_plate_min": 194.6348,
+   "plate_min_at": [
+    54.20822102091041,
+    24.487874445102683
+   ],
+   "T_plate_max": 200.0014,
+   "blanks": {
+    "middle blank (y 0)": {
+     "T_min": 197.0788,
+     "T_max": 200.0014,
+     "T_mean": 199.57087636986302
+    },
+    "side blank (y 16)": {
+     "T_min": 195.8798,
+     "T_max": 199.773,
+     "T_mean": 198.12508749999998
+    }
+   },
+   "T_block_max": 205.8725,
+   "T_seal_max": 90.02024,
+   "T_oring_max": 59.13898,
+   "T_gland_max": 86.18034,
+   "T_head_max": 90.66215,
+   "T_rod_end": 32.36159454545454,
+   "sinks_W": {
+    "chamber_plate_top": 4.424376293490886,
+    "chamber_body_top": 3.305001008269772,
+    "floor": 110.55364,
+    "under_floor_module": 14.314168905605197,
+    "rod": 1.0020107148406798
+   },
+   "into_chamber_W": 118.28301730176067,
+   "balance_err_pct": 0.00011726083060965495,
+   "T_plate_mean": 198.5835672960589,
+   "T_bore_ring_mean": 71.62886226326499,
+   "T_bore_wall_mean": 75.7206688910891,
+   "clear_plate_hot_x_mm": 0.07191051401189283,
+   "clear_plate_hot_x_wall_mm": 0.07570889718643567,
+   "clear_plate_hot_y_mm": 0.11442162824396857,
+   "clear_plate_hot_y_wall_mm": 0.11615675884449736,
+   "iterations": 3,
+   "seconds": 588.5,
+   "nodes": 224290,
+   "elements": 416917,
+   "plan_triangles": 16415,
+   "layers": 76,
+   "mesh": "h2_g0.4_d0.8_z2.5",
+   "h_plan": 2.0,
+   "h_gap": 0.4,
+   "h_detail": 0.8,
+   "dz": 2.5,
+   "history": [
+    [
+     34.2,
+     203.7844
+    ],
+    [
+     33.476075093800134,
+     200.3609
+    ],
+    [
+     33.39976006571556,
+     200.0014
+    ]
+   ],
+   "heater_volume_quarter_mm3": 545.322114844873,
+   "port": {
+    "rect": {
+     "x": 59.5,
+     "y": 50.0,
+     "r": 12.0,
+     "fit": 0.1
+    },
+    "rebate": {
+     "x": 67.5,
+     "y": 64.5,
+     "r": 20.0,
+     "depth": 6.0,
+     "fit": 0.2
+    },
+    "seal": {
+     "cs": 3.53,
+     "depth": 2.65,
+     "width": 4.6,
+     "x": 61.0,
+     "y": 58.0,
+     "r": 14.0
+    }
+   }
+  },
+  "B3_start_ch25_e0.5": {
+   "case": {
+    "name": "B3_start_ch25_e0.5",
+    "key": "B3",
+    "z_p": 0.0,
+    "pos": "start",
+    "T_set": 200.0,
+    "T_ch": 25.0,
+    "eps": 0.5,
+    "P_guess": 33.7
+   },
+   "P_heater_W": 130.99564810075674,
+   "T_plate_centre": 200.0,
+   "T_plate_end_mid": 197.7902,
+   "T_plate_side_mid": 198.8475,
+   "T_plate_corner": 196.9887,
+   "corner_node_off_mm": 0.1984022517845176,
+   "T_plate_min": 196.9794,
+   "plate_min_at": [
+    53.88535115898765,
+    24.718399095660132
+   ],
+   "T_plate_max": 200.0,
+   "blanks": {
+    "middle blank (y 0)": {
+     "T_min": 198.0863,
+     "T_max": 200.0,
+     "T_mean": 199.68844280821918
+    },
+    "side blank (y 16)": {
+     "T_min": 197.336,
+     "T_max": 199.8501,
+     "T_mean": 198.719274754902
+    }
+   },
+   "T_block_max": 205.7408,
+   "T_seal_max": 68.83508,
+   "T_oring_max": 48.23917,
+   "T_gland_max": 56.3078,
+   "T_head_max": 69.60905,
+   "T_rod_end": 30.424483409090907,
+   "sinks_W": {
+    "chamber_plate_top": 23.568491753925237,
+    "chamber_body_top": 3.3962751197852907,
+    "floor": 95.75228,
+    "under_floor_module": 7.771546309865631,
+    "rod": 0.5081405518277179
+   },
+   "into_chamber_W": 122.71704687371053,
+   "balance_err_pct": 0.0008287562700702376,
+   "T_plate_mean": 199.0762248524883,
+   "T_bore_ring_mean": 52.658532184647704,
+   "T_bore_wall_mean": 60.39192465346535,
+   "clear_plate_hot_x_mm": 0.0536494500766361,
+   "clear_plate_hot_x_wall_mm": 0.0608282809715148,
+   "clear_plate_hot_y_mm": 0.10608077845667169,
+   "clear_plate_hot_y_wall_mm": 0.10936012353307381,
+   "iterations": 3,
+   "seconds": 595.3,
+   "nodes": 219682,
+   "elements": 406513,
+   "plan_triangles": 16415,
+   "layers": 72,
+   "mesh": "h2_g0.4_d0.8_z2.5",
+   "h_plan": 2.0,
+   "h_gap": 0.4,
+   "h_detail": 0.8,
+   "dz": 2.5,
+   "history": [
+    [
+     33.7,
+     204.3087
+    ],
+    [
+     32.890205550539385,
+     200.6401
+    ],
+    [
+     32.748912025189185,
+     200.0
+    ]
+   ],
+   "heater_volume_quarter_mm3": 545.3221148448729,
+   "port": {
+    "rect": {
+     "x": 59.5,
+     "y": 50.0,
+     "r": 12.0,
+     "fit": 0.1
+    },
+    "rebate": {
+     "x": 67.5,
+     "y": 64.5,
+     "r": 20.0,
+     "depth": 6.0,
+     "fit": 0.2
+    },
+    "seal": {
+     "cs": 3.53,
+     "depth": 2.65,
+     "width": 4.6,
+     "x": 61.0,
+     "y": 58.0,
+     "r": 14.0
+    }
+   }
+  }
+ },
+ "mesh": "h2_g0.4_d0.8_z2.5",
+ "mesh_check": [
+  {
+   "mesh": "h2.5_g0.5_d1_z3",
+   "case": "B3_end_ch25_e0.5",
+   "nodes": 132364,
+   "P_heater_W": 134.55096249107925,
+   "T_plate_end_mid": 195.9105,
+   "T_plate_side_mid": 197.5702,
+   "T_plate_corner": 194.6106,
+   "T_plate_min": 194.6057,
+   "T_seal_max": 89.31195,
+   "T_gland_max": 85.66755,
+   "T_rod_end": 32.3507771875,
+   "clear_x": 0.07176136211487655,
+   "clear_y": 0.11435347780368546
+  },
+  {
+   "mesh": "h2_g0.4_d0.8_z2.5",
+   "case": "B3_end_ch25_e0.5",
+   "nodes": 224290,
+   "P_heater_W": 133.59904026286225,
+   "T_plate_end_mid": 195.9318,
+   "T_plate_side_mid": 197.5759,
+   "T_plate_corner": 194.636,
+   "T_plate_min": 194.6348,
+   "T_seal_max": 90.02024,
+   "T_gland_max": 86.18034,
+   "T_rod_end": 32.36159454545454,
+   "clear_x": 0.07191051401189283,
+   "clear_y": 0.11442162824396857
+  },
+  {
+   "mesh": "h2.5_g0.5_d1_z3",
+   "case": "B3_start_ch25_e0.5",
+   "nodes": 130041,
+   "P_heater_W": 132.08873462261212,
+   "T_plate_end_mid": 197.7744,
+   "T_plate_side_mid": 198.8451,
+   "T_plate_corner": 196.9724,
+   "T_plate_min": 196.9586,
+   "T_seal_max": 67.58513,
+   "T_gland_max": 55.85084,
+   "T_rod_end": 30.381108124999997,
+   "clear_x": 0.05339909214872035,
+   "clear_y": 0.10596639866546836
+  },
+  {
+   "mesh": "h2_g0.4_d0.8_z2.5",
+   "case": "B3_start_ch25_e0.5",
+   "nodes": 219682,
+   "P_heater_W": 130.99564810075674,
+   "T_plate_end_mid": 197.7902,
+   "T_plate_side_mid": 198.8475,
+   "T_plate_corner": 196.9887,
+   "T_plate_min": 196.9794,
+   "T_seal_max": 68.83508,
+   "T_gland_max": 56.3078,
+   "T_rod_end": 30.424483409090907,
+   "clear_x": 0.0536494500766361,
+   "clear_y": 0.10608077845667169
+  }
+ ],
+ "screw_link": {
+  "mat": "316",
+  "k": 16.0,
+  "R_insert": 15.719006725125466,
+  "R_break": 99.40357852882704,
+  "R_head": 123.3700289403363,
+  "R_total": 238.49261419428882,
+  "G_screw": 0.004193001965190195,
+  "G_three": 0.012579005895570585,
+  "fin_m_per_mm": 0.08920281047358518,
+  "L_head_mm": 11.5,
+  "g_lateral": 0.6403907395811741,
+  "G_end": 0.02,
+  "G_three_bounds": [
+   0.010152229116824923,
+   0.013471638667715231
+  ]
+ },
+ "k_screw": 3.694599247911701,
+ "geometry": {
+  "bore_xy": [
+   112.52,
+   51.4
+  ],
+  "bore_r": 5.0,
+  "gap": 0.1999999999999993,
+  "gap_x": 0.259999999999998,
+  "plate_xy": [
+   112.0,
+   51.0
+  ],
+  "wall": 10.0,
+  "heaters_quarter": [
+   [
+    0.0,
+    12.7
+   ],
+   [
+    37.0,
+    12.7
+   ]
+  ],
+  "posts_quarter": [
+   [
+    48.0,
+    16.0
+   ]
+  ],
+  "post_d": 8.0,
+  "screw_hole": 3.4,
+  "rod": [
+   15.875,
+   12.7
+  ],
+  "port_rect": {
+   "x": 59.5,
+   "y": 50.0,
+   "r": 12.0,
+   "fit": 0.1
+  },
+  "port_rebate": {
+   "x": 67.5,
+   "y": 64.5,
+   "r": 20.0,
+   "depth": 6.0,
+   "fit": 0.2
+  },
+  "z_body_bottom": -72.0,
+  "rod_l": 161.0
+ },
+ "hand_estimate": {
+  "loss_W": [
+   99.0,
+   134.0
+  ],
+  "plate_spread_K": [
+   1.0,
+   3.0
+  ]
+ }
+}
