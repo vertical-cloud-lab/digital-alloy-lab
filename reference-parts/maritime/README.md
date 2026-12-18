@@ -29,12 +29,13 @@ method, tools and columns of
 ## CAD files (STEP and STL)
 
 The STEP and STL files are not kept in git, to keep this folder small. They are in one zip on the **draft** release
-[`reference-parts-maritime`](https://github.com/vertical-cloud-lab/digital-alloy-lab/releases/tag/untagged-651ac34ede89074f7983)
-of this repository: every reconstruction's `<slug>/<slug>.step` and `.stl` and every FT-1 print piece's
+[`reference-parts-maritime`](https://github.com/vertical-cloud-lab/digital-alloy-lab/releases/tag/untagged-bfbac45c0455ac7692f2)
+of this repository (a draft's link changes whenever the release is edited; if it has, the draft is at the top of the
+repository's [Releases](https://github.com/vertical-cloud-lab/digital-alloy-lab/releases) page): every reconstruction's `<slug>/<slug>.step` and `.stl` and every FT-1 print piece's
 `<slug>/print/<piece>.step` and `.stl`, at the same paths as here, with `MANIFEST.sha256` (one line per file) and a
 `README.txt` naming the commit the zip was built from. The zip's own sha256 is in `reference-parts-maritime.zip.sha256`
-beside it. The current upload was built on 18 December 2026 from commit `25d8eb0`: 100 reconstructions and 21 print
-pieces, 32.1 MB, zip sha256 `1879c2b910742d8b…`. A draft release is visible only to members of the repository; once it is published, the link becomes
+beside it. The current upload was built on 18 December 2026 from commit `8c9f109`: 101 reconstructions and 22 print
+pieces, 32.5 MB, zip sha256 `eeddbbe8e07754c7…`. A draft release is visible only to members of the repository; once it is published, the link becomes
 `releases/tag/reference-parts-maritime`. Every `build.py` regenerates its own files (see *Rebuilding*).
 
 ## Grades and FT-1 fit
