@@ -1,32 +1,136 @@
-# DEM calibration of the lab's powders at real particle size (issue 501) — in progress
+# DEM calibration of the lab's powders at real particle size (issue 501)
 
-Work in progress from the ORC sessions of 2026-12-17 (04:04 UTC, stopped at 04:54; resumed 08:40 UTC, stopped about
-09:30 when its seat ran out; resumed 23:26 UTC).
-This README will open with the answer (which contact parameters our powders need, how sure we are, and
-what changes from the old DEM) once the GPU runs are in.
+> **Status, 2026-12-18 00:45 UTC: in progress** (ORC session 3, started 23:26 UTC on 2026-12-17).
+> [`params/posterior_v1.json`](params/posterior_v1.json) rev 1 is in. Rev 2, which adds the heap angle, is due about
+> 01:20 UTC. The spreading sensitivity, the stiffness ladder and the lab lots' bulk maps are running on ORC.
+> Every number below is labeled: *simulated* (this DEM), *measured* (lab data), *literature*, *model* (a formula)
+> or *estimate*.
 
-**For other DEM sessions (issue 502):** the parameter sets are in `params/`.
+## The answer so far
 
-- `params/posterior_v0.json` is the **prior** (not calibrated): per powder, a point value and a range for
-  each contact parameter (work of adhesion w, sliding and rolling friction, restitution, real E and nu),
-  with the label and basis of each, the calibration targets we have, and first-principles estimates of the
-  cohesive forces (van der Waals with roughness, capillary, electrostatic). Made by `sim/make_prior.py`.
-- `params/posterior_v1.json` (calibrated) replaces it when it lands.
+**Which parameters.** Commercial gas-atomized AlSi10Mg (20–63 µm, the lab's reference powder), simulated at real
+particle size with the full size distribution, in 3D, at E_sim = 1 MPa, fitted to its apparent and tapped density
+(literature, vendor data):
 
-Folders:
+| parameter | median | 5–95 % | v0 prior range | pinned by |
+|---|---|---|---|---|
+| work of adhesion w (mJ/m²) | **0.57** | 0.19–1.07 | 0.02–2 | apparent and tapped density |
+| sliding friction μ, particle–particle | 0.38 | 0.22–0.57 | 0.2–0.6 | not yet (heap angle, rev 2) |
+| sliding friction μ, particle–wall | 0.39 | 0.22–0.58 | 0.2–0.6 | not yet |
+| rolling resistance μ_r | 0.085 | 0.016–0.19 | 0.01–0.2 | weakly (Hausner ratio) |
+| restitution e | 0.47 | 0.31–0.67 | 0.3–0.7 | nothing (and nothing needs it) |
 
-- `psd/`: size classes per powder, from the measured per-particle SEM sizes of the seven atomized Al
-  lots (as atomized, and the -63 µm sieve fraction), plus a commercial AlSi10Mg 20-63 µm reference
-  (vendor spec -> log-normal model). Made by `sim/psd_prep.py`.
-- `params/`: parameter sets (posterior files) for other DEM sessions to use.
-- `sim/`: the GPU DEM driver (Chrono DEM-Engine 3.2 through pyDEME) and the ORC job scripts.
-  - `dem_multi.py`: the driver. K contact-parameter sets per GPU simulation, superimposed as non-interacting
-    families that start from the same particles (common random numbers). Modes `bulk` (poured and tapped packing,
-    column collapse) and `spread` (one recoater pass over a plate).
-  - `campaign_cal.py`: the calibration design (scrambled Sobol, 64 points in w, mu_pp, mu_pw, mu_r, e) and the
-    stiffness ladder; writes one config per simulation and appends it to the task list.
-  - `lane.py` + `worker.sbatch`: node-packed GPU workers. One Slurm job takes a whole 4-GPU node and runs one lane
-    per GPU; all lanes on all nodes claim tasks from one append-only `tasks.txt`.
-  - `dem_run.py`: the single-set driver of session 2, kept because the scaling benchmark used it.
-- `runs/session2_smoke/`: logs and configs of session 2's debug, benchmark and smoke jobs (16478018, 16478313,
-  16478314, 16478407, 16478408), node names removed.
+*Simulated (GP emulators of 68 real-size DEM rows, MCMC) against literature targets.* E, ν and ρ are the real
+values except E, which is softened to 1 MPa (below).
+
+**How sure we are.** The packing pins w: its posterior variance (in log w) is 83 % smaller than the prior's. Packing
+hardly depends on anything else: over the design box, w carries a total Sobol index of 0.86 for poured packing and
+0.92 for tapped packing *(simulated)*. Friction and rolling resistance are still close to their priors; the heap
+angle (rev 2) is the test that should pin them. Three caveats:
+
+1. **The targets are literature values for a commercial powder**, not measurements of our lots. Every lab lot keeps
+   the v0 prior until it has its own apparent density, tap density and angle of repose (cheap tests below).
+2. **These are effective values for E_sim = 1 MPa.** A softer contact is larger and dissipates more when it forms, so
+   the same w sticks more at 1 MPa than at 70 GPa. Use them in 1 MPa runs (issue 502 runs at 1 MPa). The stiffness
+   ladder (running) says how far bulk responses move between 1 MPa and 5 GPa at fixed w.
+3. **The simulated tap test compacts less than the real one.** 20 taps at 3 g give a Hausner ratio of at most 1.13
+   in the whole design box *(simulated)*; the vendor's numbers give 1.18 (1.09–1.24, *literature*) from a standard
+   tap test, which taps until the volume stops changing. The fit carries a model-discrepancy term of 0.02 on each packing target for this.
+
+**What changes from the old DEM** ([`powder-spreading.md` §3](../../powder-spreading.md#3-dem-liggghts-38-one-core),
+LIGGGHTS 3.8 on one core):
+
+| | old DEM (issue 260) | this calibration |
+|---|---|---|
+| cohesion | two bracketing levels, Γ = 0.2 and 1.0 mJ/m², not fitted | w = 0.57 mJ/m² (0.19–1.07), fitted to bulk density |
+| contact law | SJKR, scaled so the pull-off force matches JKR | JKR itself (contact radius, pull-off 1.5πwR*, hysteresis), Mindlin tangential, capped rolling torque |
+| size | 6 bins, 22.6–56.4 µm (fines below 20 µm cut) | the full measured distribution of each lot, 29–40 classes, down to 10–15 µm |
+| domain | 0.4 mm periodic strip, 3,800–9,400 particles | 3D cups, columns and a 1 mm × 5 mm lane: 57k–165k particles per AlSi10Mg run, about 450k for the fine lot *(estimate)* |
+| stiffness | 0.5 MPa (one 5 MPa check) | 1 MPa, with a ladder at 5 and 50 MPa (500 MPa and 5 GPa queued) |
+| parameter search | none | Sobol designs, GP emulators, MCMC, Sobol sensitivity indices |
+
+So the calibrated cohesion sits between the old two levels. The old "drier" case (0.2 mJ/m²) is near the bottom of
+the 90 % interval and the "cohesive" one (1.0) near the top. The old DEM's conclusion that cohesion matters more
+than the recoater settings stands to be tested by the spreading sensitivity (running).
+
+## What to measure next (cheap tests)
+
+None of the lab lots has a flow, density or repose measurement (`feedstock-mechanisms/data/evidence_map.csv`). The
+emulators for three lots (9fxeqt, abc57t −63 µm, lo7ty1 −63 µm) are being built now, so each measurement below
+turns into a posterior within minutes. In order of value:
+
+| test | what it pins *(simulated Sobol indices)* | kit and cost | protocol |
+|---|---|---|---|
+| apparent density | w (total index 0.86) | 25 cm³ cup or a 10 mL graduated cylinder, a funnel, a 0.01 g balance; minutes, ~30 g of powder | ASTM B212 (Hall funnel) or B417 (Carney funnel, for powders that won't flow through Hall's 2.5 mm hole); 3 repeats |
+| tap density | w (0.92); with apparent density, the Hausner ratio adds μ_r (0.47) | the same graduated cylinder, tapped by hand or on a cheap tapper | ASTM B527: tap until the volume stops changing, log the volume every 50 taps |
+| column collapse | μ, μ_r (rev 2 will say how much) | a 10 mm ID tube on a glass plate, a phone camera | fill the tube 20 mm, lift it quickly (the DEM removes the wall at once), photograph the heap from the side; it matches the DEM test, so it needs little model discrepancy |
+| rotating jar | dynamic friction and cohesion | a 50 mm glass jar, half full, on a roller at 2–10 rpm, phone video | read the dynamic angle and the avalanche size |
+
+## How it works
+
+**Contact model** (`sim/dem_multi.py`, a custom force model in Chrono DEM-Engine). Hertz normal elasticity with JKR
+adhesion (work of adhesion w; contact forms at zero overlap and breaks at the JKR critical separation), viscous
+damping from the restitution e, a Mindlin tangential spring with history capped by μ, and type-A rolling resistance
+(a torque μ_r R* N against relative rolling). Two fixes made it stable for 10 µm grains at 1 MPa (session 3):
+
+1. **Rolling torque cap.** The constant torque reversed a fine grain's spin by 1,000–10,000 rad/s in one step
+   *(model estimate)*. It is now capped at the torque that stops the pair's relative rolling within one step.
+2. **JKR-aware time step.** A large JKR contact (a/R ≈ 0.25 at w = 4 mJ/m² and 1 MPa) has a tangential spring that
+   outruns 0.2 × the Rayleigh time. The step is now the smaller of that and 0.25/ω of the stiffest JKR contact: up to
+   1.9× smaller at 1 MPa, and unchanged at 50 MPa and above *(model)*. A run that still diverges is re-run at half
+   the step, at most twice.
+
+**Real size.** Each powder's size classes come from its measured per-particle SEM sizes (7 lab lots, as atomized
+and −63 µm), or from the vendor's specification for AlSi10Mg (log-normal model), in `psd/`. Particles are spheres;
+rolling resistance stands in for shape and satellites.
+
+**Superimposed parameter sets.** One GPU run carries K = 4 parameter sets as non-interacting copies that start from
+the same particle positions (common random numbers), so differences between sets are differences in parameters, not
+in packing luck.
+
+**Tests.**
+- *Pack:* pour into a cup (radius 12 D50, fill 20 D50), then 20 taps at 100 Hz and 3 g in chunks of 5, each
+  followed by a 0.01 s settle → poured and tapped packing, Hausner ratio.
+- *Heap:* fill a column (radius 16 D50, height 32 D50), remove the wall at once (column collapse) → flank angle.
+- *Spread:* one pass of the FT-1 recoater (a Ø3 mm silicone cord: E 3 MPa, ν 0.45, μ 0.8, e 0.3) at a 80 µm gap
+  and 40 mm/s over a 1 mm × 5 mm lane, dose factor 2.5 → layer packing, coverage, roughness, voids, size
+  segregation, agglomerates.
+
+**Calibration.** A 64-point scrambled Sobol design in (log w, μ_pp, μ_pw, log μ_r, e) per powder, test and
+stiffness, plus 8 replicate rows with other seeds for the noise level. A Gaussian-process emulator (Matérn 5/2 plus
+white noise) per response; MCMC (emcee, 40 walkers) with the v0 prior and a Gaussian likelihood whose variance adds the
+target's uncertainty, the model discrepancy, the seed-to-seed noise and the emulator's own variance. `sim/calibrate.py`.
+
+**Sensitivity.** Sobol first-order and total indices from the emulators (Saltelli sampling, Jansen estimators,
+bootstrap ranges), `sim/sensitivity.py`. Spreading uses its own 128-point design in 8 dimensions (particle–particle
+and particle–wall parameters separate).
+
+## Forces left out, with numbers
+
+Per pair of equal 42 µm AlSi10Mg grains *(model, `params/posterior_v0.json` → `cohesion_estimates`)*: weight
+1.0 × 10⁻⁹ N. Rough-surface van der Waals (10–200 nm asperities) 4 × 10⁻⁹ to 3 × 10⁻⁸ N, an equivalent w of
+0.08–0.6 mJ/m². A capillary bridge at one 50 nm asperity 3.5 × 10⁻⁸ N. Both are folded into the one fitted w, so
+humidity shows up as a larger w. Electrostatic image force 5.5 × 10⁻¹⁴ N at 10⁻⁶ C/kg and 5.5 × 10⁻¹² N at
+10⁻⁵ C/kg; it reaches the weight only at 1.4 × 10⁻⁴ C/kg, which grounded metal powders rarely carry, so it is left
+out. Smooth-sphere van der Waals (1.6 × 10⁻⁶ N) would be 1,600× the weight; the roughness is what keeps these
+powders flowable at all.
+
+## Running and still to come
+
+- `posterior_v1.json` rev 2 (heap angle), then the stiffness ladder figure and the time-step check.
+- Spreading sensitivity (Sobol) for AlSi10Mg, abc57t −63 µm (coarse) and lo7ty1 −63 µm (fine, irregular).
+- Bulk maps of 9fxeqt (as atomized), abc57t −63 µm and lo7ty1 −63 µm → `posterior_v2.json`.
+- A cross-check of the contact model in LAMMPS (GRANULAR package, which has JKR; LIGGGHTS 3.8 does not).
+
+## Files
+
+- `params/`: `posterior_v0.json` (the prior, per powder) and `posterior_v1.json` (calibrated; see its `revision`,
+  `coverage` and `for_issue_502` keys).
+- `targets/`: calibration targets per powder, with labels.
+- `psd/`: size classes per powder (`sim/psd_prep.py`).
+- `sim/`: the driver (`dem_multi.py`), designs (`campaign_cal.py`, `campaign_spread.py`), fitting
+  (`calibrate.py`, `make_posterior.py`), sensitivity (`sensitivity.py`), figures (`figures.py`), and the ORC queue:
+  `lane.py` workers claim lines of one append-only `tasks.txt`; `worker.sbatch` (4-GPU node), `worker1.sbatch`
+  (1 GPU), `worker_sb1.sbatch` / `worker_sbL.sbatch` (preemptible standby P100 / L40S); `promote.py`, `reorder.py`,
+  `requeue_failed.py`, `requeue_stale.py`, `dtcheck.py`, `qstat.py`.
+- `runs/session2_smoke/`: session 2's debug, benchmark and smoke logs (node names removed).
