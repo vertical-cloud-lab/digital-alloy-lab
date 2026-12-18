@@ -69,6 +69,7 @@ def main():
     ap.add_argument("--m", type=int, default=6)
     ap.add_argument("--noise-seeds", nargs="*", type=int, default=[])
     ap.add_argument("--ladder", action="store_true", help="the four ladder sets instead of the design")
+    ap.add_argument("--only-noise", action="store_true", help="append only the repeat-seed simulations")
     ap.add_argument("--tasks", default="tasks.txt")
     ap.add_argument("--root", default="sims/cal")
     a = ap.parse_args()
@@ -86,8 +87,8 @@ def main():
                     groups = [(0, 1, [dict(zip(["w", "mu_pp", "mu_pw", "mur", "e"], L[1:])) for L in LADDER],
                                [L[0] for L in LADDER])]
                 else:
-                    groups = [(i, 1, pts[i * a.K:(i + 1) * a.K], list(range(i * a.K, (i + 1) * a.K)))
-                              for i in range(len(pts) // a.K)]
+                    groups = [] if a.only_noise else [(i, 1, pts[i * a.K:(i + 1) * a.K], list(range(i * a.K, (i + 1) * a.K)))
+                                                      for i in range(len(pts) // a.K)]
                     for j, sd in enumerate(a.noise_seeds):
                         groups.append((len(pts) // a.K + j, sd, pts[:a.K], list(range(a.K))))
                 for gi, seed, pset, ids in groups:

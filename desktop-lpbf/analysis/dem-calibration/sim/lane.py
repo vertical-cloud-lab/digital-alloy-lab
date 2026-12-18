@@ -59,3 +59,17 @@ while True:
     os.close(fd)
     print(f"[{time.strftime('%H:%M:%S')}] lane {a.gpu}: task {i} rc {rc} {rec['wall_s']} s {out}", flush=True)
     idle_since = time.time()
+    # brake: a task that fails within 120 s is released for a retry, and two such failures in a row stop this lane,
+    # so a broken driver or node cannot burn through the queue
+    if rc != 0 and rec["wall_s"] < 120:
+        fast_fail = globals().get("fast_fail", 0) + 1
+        globals()["fast_fail"] = fast_fail
+        try:
+            os.rename(os.path.join(a.claims, f"{i:05d}"), os.path.join(a.claims, f"fastfail-{i:05d}-{job}-g{a.gpu}"))
+        except OSError:
+            pass
+        if fast_fail >= 2:
+            print(f"lane {a.gpu}: two fast failures in a row, stopping", flush=True)
+            break
+    else:
+        globals()["fast_fail"] = 0

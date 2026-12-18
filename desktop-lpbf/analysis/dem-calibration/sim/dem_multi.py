@@ -20,7 +20,9 @@ Modes (cfg["mode"]):
           blade, an infinite cylinder along y) sweeps all lanes at once: layer packing fraction, coverage, roughness,
           voids, size segregation, agglomerates.
 
-Changes in session 3 (2026-12-17, 23:26 UTC): the tool now sweeps the whole plate (the old travel stopped its lowest
+Changes in session 3 (2026-12-17, 23:26 UTC): the rolling torque is capped (RR_ETA): uncapped, it made the smallest
+grains' spin diverge (6 of the first 22 runs at 1 MPa stopped with "max velocity exceeded"; every run before this fix
+is set aside as invalid); the tool now sweeps the whole plate (the old travel stopped its lowest
 point short of the measuring window, so the window held the pushed pile: phi_layer 1.03 in the smoke test); tapping
 runs in chunks with a packing measurement after each (convergence curve); spread reports phi_layer_eff (packing within
 the deposited layer's own mean thickness) and n_above_gap.
@@ -135,10 +137,19 @@ FORCE_MODEL = r"""
             applyOriQToVector3(omegaB, BOriQ);
             const float3 wrel = omegaA - omegaB;
             const float3 wroll = wrel - dot(wrel, B2A) * B2A;
-            const float wl = fmaxf(length(wroll), 1e-6f);  // 1 rad/s in solver units (rad/us)
-            const float3 Mr = -(Crr_cnt * Nload * Rs / wl) * wroll;
-            A_only_torque += Mr;
-            B_only_torque -= Mr;
+            const float wl = length(wroll);
+            if (wl > 1e-20f) {
+                // Type A (constant directional torque, mu_r R* N), capped so that one contact cannot reverse the
+                // pair's relative rolling within a step: |M| <= RR_ETA * I_eff * |w_roll| / dt. Without the cap the
+                // torque on a 10 um grain under JKR load flips its spin by ~1e3-1e4 rad/s per step (session 3 bug).
+                const float invIA = (ARadius < 1e3f) ? 1.f / (0.4f * AOwnerMass * ARadius * ARadius) : 0.f;
+                const float invIB = (BRadius < 1e3f) ? 1.f / (0.4f * BOwnerMass * BRadius * BRadius) : 0.f;
+                const float Ieff = 1.f / fmaxf(invIA + invIB, 1e-30f);
+                const float Mmag = fminf(Crr_cnt * Nload * Rs, RR_ETA * Ieff * wl / ts);
+                const float3 Mr = -(Mmag / wl) * wroll;
+                A_only_torque += Mr;
+                B_only_torque -= Mr;
+            }
         }
         delta_tan_x = delta_tan.x;
         delta_tan_y = delta_tan.y;
@@ -150,6 +161,9 @@ FORCE_MODEL = r"""
     }
 }
 """
+
+RR_ETA = 0.1   # rolling-torque cap: fraction of the relative rolling one contact may remove per step
+FORCE_MODEL = FORCE_MODEL.replace("RR_ETA", f"{RR_ETA:.3f}f")
 
 F_FIXED, F_COL, F_CUP, F_TAP, F_GONE, F_TOOL_REST, F_TOOL_MOVE, F_SIDE = 1, 2, 3, 4, 5, 6, 7, 8
 F_SET0 = 10   # set k's particles are family F_SET0 + k; contacts between different sets are disabled
