@@ -19,8 +19,8 @@ bed: at full size, or as a whole part at the scale given.
 - a few LPBF parts.
 
 They are tools, handles, covers, mounts and brackets, so few pieces come near FT-1's resolution limits. No piece below
-has a wall under 0.4 mm or a channel under 0.8 mm, except the cable guard's tube wall at 0.17x (about 0.5 mm). The
-finest features are the flameholder plate's (#5): 0.8 mm fuel injectors, 1.0 mm pressure taps and hollow cooling
+has a wall under 0.4 mm or a channel under 0.8 mm. The closest are the cable guard's tube wall at 0.17x (about
+0.5 mm) and the flameholder plate's (#5) features: 0.8 mm fuel injectors, 1.0 mm pressure taps and hollow cooling
 volumes behind 1.27 mm skins. What these pieces test instead:
 - whole small steel parts at full size: flatness, hole size and position;
 - thick sections, for distortion;
@@ -156,8 +156,8 @@ armor panel (a flat 7.3 mm plate), the Humvee lift baseplate (its floor, rim, ri
    - Two single-piece prints with round 1.0 and 1.14 mm cooling lines failed: powder blocked the lines and the plate
      melted near the ramp. The third design, with hollow volumes behind 1.27 mm skins, held a flame for repeated
      cycles of up to an hour (2018).
-   - A 2018 dissertation dimensions the flow surface, so the model is grade B, and its printed material and process
-     (LPBF nickel alloy) are the closest of the ten to FT-1's.
+   - A 2018 dissertation dimensions the flow surface, so the model is grade B. It was printed by LPBF, FT-1's own
+     process, in a nickel alloy that FT-1's first two powders don't match.
    - The full-size cavity plate tests what failed in the real prints: small internal passages and hollow volumes
      that must be cleared of powder, under a flow surface that must hold its shape.
 6. **Bulk fuel module hinge.** The Australian Army's 1st Combat Service Support Battalion designed this two-piece
