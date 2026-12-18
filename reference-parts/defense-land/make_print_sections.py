@@ -147,6 +147,14 @@ SECTIONS = {
          "(spot face, bushing counterbore and bore) and the ear's root on the base, laid flat on T3 (the real part is "
          "WAAM steel; FT-1 prints a 316L or 17-4PH stand-in)"),
     ],
+    "uva-scramjet-am-inconel718-cavity-flameholder-insert": [
+        ("cavity-plate-60x38x10", "box", dict(x0=-16, x1=44, y0=-19, y1=19, z0=-9.5, z1=1), 1.0,
+         "the full-size cavity plate, 9.5 mm deep under the flow surface: the step, the 3 x 18 mm cavity, the 22.5 "
+         "degree ramp with its four 0.8 mm fuel injectors, three hollow cooling volumes behind 1.27 mm skins (open "
+         "through their coolant passages, so the powder can be cleared) and the tap and thermocouple holes, standing "
+         "on the top of the strut; the plate's overhangs need supports (the real part is LPBF IN718; FT-1's 316L "
+         "tests the geometry)"),
+    ],
 }
 
 def cut_piece(slug, name, kind, p, scale):

@@ -1,8 +1,8 @@
 # Gallery: CAD reconstructions of real defense, land and munitions metal-AM parts
 
-57 reconstructions of the 93 parts in [`catalog.md`](catalog.md) (issue 575). Munitions and weapons are cataloged but only their support and sustainment parts are reconstructed. Each render is our own CadQuery model (isometric view and half section, cut faces orange), not a photo of the part. Click a render for the part's `RECONSTRUCTION.md`: sources, method, every dimension with its source and uncertainty, and how to print it on FT-1.
+58 reconstructions of the 94 parts in [`catalog.md`](catalog.md) (issue 575). Munitions and weapons are cataloged but only their support and sustainment parts are reconstructed. Each render is our own CadQuery model (isometric view and half section, cut faces orange), not a photo of the part. Click a render for the part's `RECONSTRUCTION.md`: sources, method, every dimension with its source and uncertainty, and how to print it on FT-1.
 
-**Fidelity grades:** A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known dimension; D envelope or plausible shape. Counts: A 0, B 2, C 20, D 35.
+**Fidelity grades:** A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known dimension; D envelope or plausible shape. Counts: A 0, B 3, C 20, D 35.
 
 **FT-1:** 1 fit a bed at full size; the rest list the largest scale that fits and a full-size section that does (beds: T3 plate 112 × 51 mm with 11 mm builds, Ø40 plate with 15 mm builds, Ø25 sleeve; 2 mm margin assumed).
 
@@ -469,7 +469,15 @@ Sources: [S1](https://www.dvidshub.net/news/492379/ria-jmtcs-3d-printing-revolut
 
 ## hypersonic
 
-3 parts.
+4 parts.
+
+### Strut-mounted cavity flameholder insert of UVa's direct-connect scramjet combustor, Inconel 718 DMLS with internal cooling
+
+[<img src="uva-scramjet-am-inconel718-cavity-flameholder-insert/render.png" width="640" alt="render of uva-scramjet-am-inconel718-cavity-flameholder-insert">](uva-scramjet-am-inconel718-cavity-flameholder-insert/RECONSTRUCTION.md)
+
+**Grade B** · Laser powder bed fusion (DMLS) [S1][S3] · IN718 · 114 × 38 × 84 mm · FT-1: 0.29x on T3 · status: tested: the third design held a flame for repeated cycles of · [`uva-scramjet-am-inconel718-cavity-flameholder-insert/`](uva-scramjet-am-inconel718-cavity-flameholder-insert/RECONSTRUCTION.md)
+
+Sources: [S1](https://doi.org/10.18130/V3-2221-0G69) High-Resolution Velocimetry of a Dual-Mode Scramjet Flameholder (PhD dissertation; chapter · [S2](https://doi.org/10.1016/j.ast.2022.107656) Design and testing of an additively manufactured flameholder for scramjet flows · [S3](https://libraetd.lib.virginia.edu/public_view/q811kk29x) High-Spatial-Resolution Laser Diagnostics for a Dual-Mode Scramjet (PhD dissertation) · [S4](https://arxiv.org/abs/2001.05893) Effect of inflow turbulence on premixed combustion in a cavity flameholder (arXiv:2001.058
 
 ### AEDC Hypervelocity Wind Tunnel 9 petal orifice liner (refractory metal, laser powder bed fusion)
 
