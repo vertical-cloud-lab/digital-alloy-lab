@@ -17,10 +17,13 @@ which pages refused the runner. Prose rounds anything over $1,000 to the nearest
 - **Updated about 00:15 UTC Dec 18 (resume run, retry 2):**
   - eBay loaded again through the lab Pi at 23:42-23:51 UTC: L1, L3, L4, G5 and M1d are still listed, with the same
     returns lines and Money Back Guarantee boxes. **The Zaber's delivery estimate moved a day, to Dec 29-30, so its
-    window closes about Jan 28-29.** L5b's page still refused the Pi.
+    window closes about Jan 28-29.** L5b's page loaded at 00:02 after five refusals; its estimate now runs to Dec 30,
+    so its window can close as late as Jan 29.
   - The three rows bought now whose terms hadn't been read now have them: G2b (Airgas), S1's IDEC box (RS) and H3
     (DwyerOmega).
   - OCO's cheaper YLR-400-SM-EOS (M6861, $1,299.99) is not a substitute for L1: "Laser cable was cut".
+  - Digi-Key's API flags none of its 19 lines bought now as non-returnable. S1's IDEC key switch and E-stop are out of
+    stock everywhere checked, like its box ([At checkout](#at-checkout)).
   - Nothing is added: the cap check still passes at $34,951.
 
 ## Short answer: the risky parts
@@ -63,8 +66,9 @@ which pages refused the runner. Prose rounds anything over $1,000 to the nearest
      address and the return terms before ordering. If it won't commit, buy from a US TEYU dealer with stated returns.
 3. **M1d, the used Zaber X-LSM150A from Israel (eBay 257294464067): a remorse return costs about a quarter of the
    price.** Its item page, read through the Pi at 09:45 and 23:44 UTC: "30 days returns. Buyer pays for return
-   shipping. If you use an eBay shipping label, it will be deducted from your refund amount." A return to Israel costs about $90-125 by
-   USPS (Priority Mail International, price group 4, 4-7 lb) or $150-300 by courier, plus insurance. The import fee
+   shipping. If you use an eBay shipping label, it will be deducted from your refund amount." A return to Israel costs
+   about $90-125 by USPS (Priority Mail International, price group 4, 4-7 lb) or $150-300 by courier, plus insurance.
+   The import fee
    (about $120) doesn't come back without a customs drawback claim (19 U.S.C. 1313(c)), which isn't worth filing at
    this size. Zaber's warranty runs "12 months from the date of shipment" to its own buyer
    ([terms of sale](https://www.zaber.com/documents/Zaber-General-Terms-and-Conditions-of-Sale.pdf)), so a used stage
@@ -73,11 +77,11 @@ which pages refused the runner. Prose rounds anything over $1,000 to the nearest
      Shipping", "Import fees due prior to delivery."
    - **eBay's delivery estimate is "between Tue, Dec 29 and Wed, Dec 30"** (23:44 UTC; it was Dec 28-29 at 09:45),
      inside the break. The carrier collects the import fee before it delivers, so if nobody pays it over the break the
-     stage waits at the carrier, and eBay's 30 days still run from the estimate: **the window closes about Jan 28-29.** Have the person who receives over the
-     break (Audrey) watch the tracking and pay the fee, or ship it to someone in town. The test is Tue Jan 5, or the
-     day it lands.
+     stage waits at the carrier, and eBay's 30 days still run from the estimate: **the window closes about Jan
+     28-29.** Have the person who receives over the break (Audrey) watch the tracking and pay the fee, or ship it to
+     someone in town. The test is Tue Jan 5, or the day it lands.
 4. **L3 + L5b, the scan head and the RTC4 card (eBay), tested as a pair in a borrowed PC.** 30-day returns, buyer
-   pays; the head's window closes Jan 17-22 and the card's Jan 20-28.
+   pays; the head's window closes Jan 17-22 and the card's Jan 20-29.
    - **C1 is no longer bought** (PR 555): the Pico 2 scan controller board (A30) is the main path and the card is
      insurance (issue 549's plan, [PR 556](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/claude/xy2-100-linux-20261217/desktop-lpbf/fast-track/control/xy2-100/README.md):
      "Test the card once inside its return window, in a borrowed Windows PC (CAEDM's, or any lab tower with a PCIe
@@ -95,14 +99,14 @@ which pages refused the runner. Prose rounds anything over $1,000 to the nearest
    land Dec 22-23, so the deadline falls on Jan 1-2. Josh's bench session with them on Wed Dec 23 is the check: report
    anything that day.
 6. **eBay counts from the estimated delivery date when a package comes late.** If 350 EB is closed and a carrier holds
-   a package until Jan 4, the 30 days still run from the listing's estimated date (Dec 22-29). Ask each eBay seller for
+   a package until Jan 4, the 30 days still run from the listing's estimated date (Dec 22-30). Ask each eBay seller for
    45 days, in eBay messages, and open every box the day it lands.
 7. **eBay's Money Back Guarantee excludes "Industrial equipment and heavy machinery".** In a capital-equipment category
    only eBay's Business Equipment Purchase Protection applies (US seller, over $1,000, misrepresentation only, written
    notice "within 3 days of your receipt of the item"). Read through the Pi at 09:45-09:47 UTC, **all six eBay listings
    (L1, L3, L4, L5b, G5, M1d) show eBay's Money Back Guarantee box**, and none sits in a heavy-equipment category
-   ([categories](out/live-reads-2026-12-17-pi-returns.csv)). At 23:42-23:51 UTC five of them still showed it (L5b's
-   page refused the Pi). Check that the box is still there at checkout.
+   ([categories](out/live-reads-2026-12-17-pi-returns.csv)). At 23:42-00:02 UTC all six still showed it. Check that the
+   box is still there at checkout.
 
 Low risk: L4 (the seller pays returns and gives a 30-day warranty), G5, A30 (JLCPCB's boards can't go back, but three
 months to complain and five boards for the one FT-1 needs), OSH Cut (30 business days to report; its shop is in Spanish
@@ -149,8 +153,8 @@ What to look at while ordering, so the terms above still hold:
 
 - **Every eBay buy (L1, L3, L4, L5b, G5, M1d):** the item page still shows its returns line and the eBay Money Back
   Guarantee box, and its category isn't a heavy-equipment one. Then send the 45-day message above. Read again through
-  the Pi at 23:42-23:51 UTC: L1, L3, L4, G5 and M1d were unchanged except M1d's delivery estimate. L5b's page refused
-  the Pi, so its last read is 09:47.
+  the Pi at 23:42-00:02 UTC: all six were unchanged except the delivery estimates (M1d's is a day later, L5b's runs
+  to Dec 30).
 - **L1:** buy M6860 on eBay, where the seller pays the return; ship freight to the ELLB dock. Send OCO the message
   first. Not M6861, the cheaper unit with the cut cable.
 - **M1d:** the import fee is collected by the carrier before delivery, so whoever receives over the break needs the
@@ -188,7 +192,7 @@ terms. Return shipping is our estimate ([how](#return-shipping-estimates)).
 | **L10** chiller, TEYU CW-6000DN 110 V, new, $999 + freight | [Cloudray Laser](https://www.cloudraylaser.com/products/cloudray-s-a-cw-6000-industrial-chiller) | "For laser machine product and high-value products(value ≥$1000) , we don't offer 30-return policy"; "Except for quality problems, you will have to pay for your own shipping costs of item returning" ([refund policy](https://www.cloudraylaser.com/policies/refund-policy)) | accessories: 30 days after receipt (its terms of service say 45); not stated for this order | buyer, except quality problems | box 66 x 48 x 92 cm, 43-62 kg: $200-400 to Cloudray's Portland OR dock | 15 % unopened, 20 % opened, on price + tax + freight | 24 months from the order date (Cloudray); 2 years (TEYU) | [T-L10](#t-l10-chiller) | the day it lands | **high** |
 | **M1d** used Zaber X-LSM150A, $999 + $199 + import fee | [eBay 257294464067](https://www.ebay.com/itm/257294464067), a seller in Bnei Brak, Israel | "30 days returns. Buyer pays for return shipping. If you use an eBay shipping label, it will be deducted from your refund amount." (item page, Pi, 09:45 and 23:44 UTC); "Used", "US $999.00or Best Offer", "Last one", "US $199.00 Expedited Shipping", "Import fees due prior to delivery." | 30 days from delivery; eBay's estimate "between Tue, Dec 29 and Wed, Dec 30" (23:44 UTC), so it closes about **Jan 28-29** even if the package waits at the carrier | buyer; seller if not as described | to Israel: USPS $90-125, courier $150-300; the ~$120 import fee is lost | none stated | none: Zaber's is "12 months from the date of shipment" ([terms](https://www.zaber.com/documents/Zaber-General-Terms-and-Conditions-of-Sale.pdf)), to its own buyer | [T-M1d](#t-m1d-zaber-stage) | the day it lands, on a bench supply; else Tue Jan 5 (Chris, Josh) | **high** |
 | **L3** scan head, SCANLAB hurrySCAN 25, used, $1,286.29 + $53.73 | [eBay 358291508540](https://www.ebay.com/itm/358291508540), CDN Systems LLP, Leander TX | "Used", "Removed from a working system"; "30 days returns. Buyer pays for return shipping." (Pi, 03:16, 09:47 and 23:51 UTC) | 30 days from delivery; in hand Dec 18-22 (eBay's estimate Dec 19-23), closes **Jan 17-22** | buyer; seller if not as described | UPS Ground, $1,300 declared: $50-80 | none stated | none stated | [T-L3/L5b](#t-l3-and-t-l5b-scan-head-and-rtc4-as-a-pair) | Tue Dec 29 (Josh), with L5b in a borrowed PC; Tue Jan 5 if 350 EB is closed | medium (a borrowed PC) |
-| **L5b** RTC4 PCIe card, used, $340 | [eBay 366737163447](https://www.ebay.com/itm/366737163447), theGrandHub, Sacramento CA | used; "30 days returns. Buyer pays for return shipping." (Pi, 03:15 and 09:47 UTC) | 30 days from delivery; in hand Dec 21-29 (eBay's estimate Dec 22-29), closes Jan 20-28 | buyer; seller if not as described | $20-35 | none stated | none stated | [T-L3/L5b](#t-l3-and-t-l5b-scan-head-and-rtc4-as-a-pair) | Tue Dec 29 (Josh), with L3 in a borrowed PC; return it by Jan 20 if the board passes its Jan 12 gate | medium (the driver and a borrowed PC) |
+| **L5b** RTC4 PCIe card, used, $340 | [eBay 366737163447](https://www.ebay.com/itm/366737163447), theGrandHub, Sacramento CA | used; "30 days returns. Buyer pays for return shipping." (Pi, 03:15, 09:47 and 00:02 UTC) | 30 days from delivery; in hand Dec 21-29 (eBay's estimate Dec 22-30 at 00:02 UTC; Dec 22-29 at 09:47), closes Jan 20-29 | buyer; seller if not as described | $20-35 | none stated | none stated | [T-L3/L5b](#t-l3-and-t-l5b-scan-head-and-rtc4-as-a-pair) | Tue Dec 29 (Josh), with L3 in a borrowed PC; return it by Jan 20 if the board passes its Jan 12 gate | medium (the driver and a borrowed PC) |
 | **G5** trace O2 analyzer, Alpha Omega Series 3000, used, $650 + $27.65 | [eBay 327057111430](https://www.ebay.com/itm/327057111430), SURPLUSASSETHOLDINGSINC, Galion OH | used, "LAST ITEM AVAILABLE" (still listed at 23:43 UTC); "30 days returns. Buyer pays for return shipping." (Pi, 03:17, 09:47 and 23:43 UTC) | 30 days from delivery; in hand Dec 21-28 (eBay's estimate Dec 21-26), closes Jan 20-27 | buyer; seller if not as described | $30-60 | none stated | none stated; [Process Insights](https://www.process-insights.com/products-3/oxygen-analyzers/rma-for-oxygen-monitors/) evaluates used units for a fee | [T-G5](#t-g5-trace-o2-analyzer) | air: the day it lands (Audrey); argon: Thu Jan 7 | low |
 | **L4** f-theta lens, LINOS 4401-288-000-20, used, $539.99 | [eBay 298724791756](https://www.ebay.com/itm/298724791756), Maverick Industrial Sales, Baroda MI | used, "30-day warranty"; "30 days returns. Seller pays for return shipping." (Pi, 03:17, 09:47 and 23:42 UTC) | 30 days from delivery; in hand Dec 21-23 (eBay's estimate Dec 19-23), closes Jan 18-22 | seller | $20-40, on the seller's label | none stated | 30 days | [T-L4](#t-l4-lens) | the day it lands (Audrey); on L3's thread Dec 29 | low |
 | **A30** scan controller board (issue 551), 5 assembled, 4 layers, about $553 delivered (UPS DDP, with JLC's 35 % tariff), in place of C1 | [JLCPCB](https://jlcpcb.com/help/article/terms-and-conditions-of-jlcpcb-assembly-service), Shenzhen | "you need to submit a complaint in our system within three months from the date of receipt"; "if there is indeed some soldering defect, after verification, we will compensate based on the soldering fee we charge"; "The PCBA order cannot be canceled once the PCB production has started."; "if there is some damage to boards or parts in transit, JLC will not take the final responsibility" (assembly terms, read 23:08 UTC) | custom: no returns; a complaint, with photos, within 3 months of receipt (lands about Dec 30 - Jan 5, so about Mar 30 - Apr 5) | n/a: JLC asks for photos ("Circle the location of the problem on the picture of the entire board", [complaints](https://jlcpcb.com/help/article/how-to-make-a-quality-complaint)) | $0 | n/a | none beyond the complaint: "the compensation would not cover the cost of the entire board", and in the absence of a visible fault JLC "shall not be ultimately liable" | [T-A30](#t-a30-scan-controller-board) | the day it lands (Josh, Audrey); the full check is the Jan 12 bench gate | low: 5 boards for the 1 FT-1 needs; a design fault is ours, not JLC's |
@@ -478,7 +482,7 @@ the package comes late):
 | L8b | Dec 23-30 | Jan 17 (30 days from purchase) | the day it lands | yes |
 | L4 | Dec 21-23 (eBay: Dec 19-23) | Jan 18-22 | the day it lands | yes |
 | G5 | Dec 21-28 | Jan 20-27 | the day it lands; argon Jan 7 | yes |
-| L5b | Dec 21-29 | Jan 20-28 | Tue Dec 29 (Tue Jan 5); keep-or-return Jan 15 | yes, if the RTC4 software and a borrowed PC are in hand. A return after the board's Jan 12 gate has to be opened by Jan 20 |
+| L5b | Dec 21-29 (eBay: Dec 22-30) | Jan 20-29 | Tue Dec 29 (Tue Jan 5); keep-or-return Jan 15 | yes, if the RTC4 software and a borrowed PC are in hand. A return after the board's Jan 12 gate has to be opened by Jan 20 |
 | L1 | Dec 28 - Jan 5 | Jan 27 - Feb 4 | steps 1-2 Dec 30; power-on with 220 V; emission about Jan 13 | **at risk:** steps 1-3 yes once 220 V exists; emission only if the LSO, the circuit, the chiller and L9 are ready by about Jan 25. Fix: OCO's written extension or a pre-ship video (messages above), or buy through eBay |
 | M1d | Dec 29-30 (eBay's estimate at 23:44 UTC; later if the import fee waits) | about Jan 28-29 (from the estimate, even if the carrier holds it) | Tue Jan 5, or the day it lands | yes, if someone pays the import fee when the carrier asks, and C5's 48 V supply and M1e's cable come by about Jan 20 (or a lab supply does) |
 | L10 | not known | not known | the day it lands | **unknown** until Cloudray answers; don't order without a written ship date and return terms |
@@ -530,7 +534,7 @@ the package comes late):
   so those two stay search snippets.
 - **Resume run, retry 2, 23:42-23:56 UTC, through the CubXL Pi (exit AS6510, Brigham Young University):**
   - eBay item pages: L4 (23:42), G5 (23:43), L1 and M1d (23:44) and L3 (23:51) loaded, each after one or two of eBay's
-    error pages; L5b's got eBay's error page (HTTP 403) on all four tries, so its 09:47 read stands. Logged in
+    error pages; L5b's got eBay's error page (HTTP 403) on five tries and loaded at 00:02 UTC. Logged in
     [`out/live-reads-2026-12-17-pi-returns.csv`](out/live-reads-2026-12-17-pi-returns.csv).
   - OCO's M6860 and M6861 pages (23:56; the descriptions are folded, so they were read from the page source),
     DwyerOmega's returns page (23:49), Airgas's terms of sale and its HCL9103310 page (23:48-23:52), and RS's return
