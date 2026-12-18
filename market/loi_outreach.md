@@ -212,8 +212,9 @@ they did not say.
   coefficient, cold flow or hot fire? Could you offer stand time or a releasable element geometry?
 - **P2, tanks.** What MEOP, propellant, alloy and envelope do your tanks have, and what do tank cost and lead time
   do to your schedule? Would a conformal printed tank with a vane PMD change a design, or would printed domes or
-  walls for your current tanks come first? Which proof, burst, cycle and vibration results would you need to see?
-  Could you share load cases or test time?
+  walls for your current tanks come first? Do you weld a PMD or diaphragm into your tanks today (Moog now prints a
+  diaphragm tank in one piece)? Which proof, burst, cycle and vibration results would you need to see? Could you
+  share load cases or test time?
 - **P3, nozzle tips.** Which tip features (swirl vanes, small ports, prefilmers) and which failures (coking,
   cracking, braze joints) drive your cost and overhaul interval? Cobalt-chrome or nickel? What is the smallest port
   or metering hole you need printed (Beehive's 2026 patent application says direct printing stops at about 0.33
@@ -229,5 +230,6 @@ they did not say.
 - **P6, feed horns and waveguides.** Which bands and horn types do you build, and what surface roughness and
   dimensional limits matter at those bands? What do machined or electroformed horns cost you in lead time, where are
   they made, and would a US source matter to you or your customers (TROPICS' horns were made in the UK)? For a
-  constellation, how many horns does each satellite carry, and how many satellites a year? Could you offer
-  antenna-range time or a horn design to print?
+  constellation, how many horns does each satellite carry, and how many satellites a year? Would a horn printed in
+  one piece with its waveguide transition replace an assembly (for INCUS, JPL chose a one-piece cast feed over
+  printed horns with separate copper waveguides)? Could you offer antenna-range time or a horn design to print?
