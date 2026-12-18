@@ -20,7 +20,6 @@ $DAL571_OLD holds the previous release's videos and captions; OLD_REF is the com
 """
 import json
 import os
-import re
 import subprocess
 import sys
 
@@ -173,8 +172,9 @@ def cmd_full():
     pieces, cur = [], 0.0
     for key in NEW_KEYS:
         t_part, t_tests, t_rest = marks[key]
+        seg, seg_caps = segment(f"{C.META[key]['id']}-tests")
         pieces.append((src, cur, t_tests, caps))
-        pieces.append(segment(f"{C.META[key]['id']}-tests")[:1] + (0.0, None) + segment(f"{C.META[key]['id']}-tests")[1:])
+        pieces.append((seg, 0.0, None, seg_caps))
         cur = t_rest
     pieces.append((src, cur, t_credits, caps))
     cp, ccaps = segment("credits")
