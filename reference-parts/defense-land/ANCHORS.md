@@ -190,7 +190,8 @@ Its siblings are cold spray repairs at Letterkenny and Red River:
 - The product is powder and a qualified repair procedure, not a printed part.
 
 **Volume and price.**
-- **Value per repair:** thousands to hundreds of thousands of dollars (sourced above).
+- **Value per repair:** thousands to hundreds of thousands of dollars (sourced above). On the AGT1500's turbine
+  parts, a repair costs under $300 to under $2,250, against $910 to $8,297 new [A26].
 - **Powder use:** tens to a few hundred kilograms per depot per year **(est.)**, at roughly $50 to $300 per kg for
   qualified repair powders **(est.)**.
 - **The economics:** a small powder market whose value lies almost entirely in the repairs it enables.
@@ -198,7 +199,8 @@ Its siblings are cold spray repairs at Letterkenny and Red River:
 **What a new alloy or faster qualification changes.** Each new repair needs a powder matched to its substrate:
 - cast housings such as the saddle (its alloy is not published);
 - 4340-class actuators at 40 to 44 HRC (Letterkenny);
-- aluminum and high-hard armor (the HIMARS cab).
+- aluminum and high-hard armor (the HIMARS cab);
+- nickel superalloy turbine parts: the AGT1500's rotors and nozzle are Inconel 713 [A26].
 
 ARL's specified powders (its WIP bond and wear coats) cover some of these. A matched powder with qualification data
 (bond strength, porosity, fatigue debit) adds repairs depot by depot. Faster qualification is the real lever: in
@@ -211,6 +213,8 @@ data before TACOM approves it [A22], so a powder that arrives with that data sho
 - **Repair processes:** the lab's custom DED work bears directly on the process side.
 - **FT-1:** makes repair-substrate coupons (each part's `section_suggestion` gives one).
 - **Aluminum work:** applies to aluminum armor and cab repairs.
+- **Nickel work:** applies to the AGT1500's Inconel 713 turbine parts, which the Army already repairs by laser DED
+  [A26].
 - **The gap:** repair qualification runs through each depot's materials laboratory, so it needs a depot partner.
 
 ## For the next wave: market, letters of intent and digital twins
