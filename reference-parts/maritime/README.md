@@ -336,7 +336,10 @@ and deck gear, and fixed two mesh problems:
   features, plus the 36 t hook's shank, kept as a second overlapping solid because OCC's fuse of the two fails.
   The 31 print pieces were checked the same way, by eye and for loose fragments. Two slabs through hollow valve
   bodies (the Seawolf PRV and Hunt Valve bodies) carried a sliver too thin to print (0.8 and 2.4 mm), now dropped with a
-  new optional `min_island` setting in `make_print_sections.py`.
+  new optional `min_island` setting in `make_print_sections.py`. A second contact sheet, of the 40 grade B and C
+  renders, found one more flaw: the Servogear differential-pressure tool's round-to-square transition ended in sharp
+  corners under the flange's 5 mm corner radii, so four thin fins stood out under it. The transition is now trimmed to
+  the flange's outline.
 - **Two print pieces from grade B parts** (fifth attempt): a slab through the Saipem flange's BX-158 ring groove and
   one through the Spanish Navy F86 bearing's shell and rib, both full size on T3; see [`PRINT_FIRST.md`](PRINT_FIRST.md).
 

@@ -43,7 +43,9 @@ s = cq.Workplane("XZ").polyline(prof).close().revolve(360, (0, 0, 0), (0, 1, 0))
 # faceted transition from the round body to the square flange, then the flat rim
 tr = (cq.Workplane("XY").workplane(offset=v("z_pyr")).circle(R)
       .workplane(offset=v("z_flange") - v("z_pyr")).rect(W, W).loft(combine=True))
-tr = tr.edges("|Z").fillet(0.01) if False else tr
+# the loft ends in a sharp-cornered square, but the rim above has 5 mm corner fillets, so trim the loft to the rim's
+# rounded outline (its sharp corners stood out under the rim as thin fins)
+tr = tr.intersect(cq.Workplane("XY").workplane(offset=v("z_pyr")).rect(W, W).extrude(v("z_flange") - v("z_pyr")).edges("|Z").fillet(5.0))
 rim = cq.Workplane("XY").workplane(offset=v("z_flange")).rect(W, W).extrude(H - v("z_flange")).edges("|Z").fillet(5.0)
 s = s.union(tr).union(rim)
 # side stub along -X
