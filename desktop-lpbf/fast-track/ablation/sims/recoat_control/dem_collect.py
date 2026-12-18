@@ -1,7 +1,7 @@
 #!/usr/bin/env python
 """Turns the post.json files of the calibrated-powder DEM cases (issue 502's post.py, run on ORC) into result rows.
     python dem_collect.py     # reads results/recoat_control/raw/dem_cal/*_post.json, writes raw/dem_cal/rows.json
-Late layers = the last three finished layers (a case that is still running or was cut short by the clock has fewer)."""
+Rows compare each variant with the cord baseline layer against layer (layers 1, 3, 5 and 6, where both have them)."""
 import glob
 import json
 import pathlib
@@ -32,21 +32,19 @@ for name, (var, aid) in VAR.items():
     o = data.get(name)
     if not o or len(o["layers"]) < 3:          # the cancelled doser run finished one layer only
         continue
-    for k, lab in ((0, "layer1"), (2, "layer3")):
+    n, nb = len(o["layers"]), len(base["layers"])
+    for k, lab in ((0, "layer1"), (2, "layer3"), (4, "layer5"), (5, "layer6")):
         a, b = at(o, k), at(base, k)
+        if a is None or b is None:
+            continue
         for metric, key, div, unit in METRICS:
             v = a[key] / div
             bv = b[key] / div
             rows.append(dict(ablation_id=aid or "R2", variant=var, metric=f"{metric}_{lab}_calibrated", value=round(v, 3), unit=unit,
                              baseline_value=round(bv, 3), delta=round(v - bv, 3), label="simulated", source=SRC,
-                             job_id="16498053 (two-sided, steel), 16499771 (cord baseline)",
-                             notes=f"{SETT}; layer {k + 1} of 6 planned (the runs were cut short by the clock: {len(o['layers'])} layers "
-                                   f"finished, {len(base['layers'])} for the baseline); single seed; the bed is still building up, "
-                                   f"so these are not steady-state values"))
-o = data["cal_steel_sheet"]
-for metric, key, div, unit in METRICS:
-    rows.append(dict(ablation_id="R2", variant="steel_blade", metric=f"{metric}_layer5_calibrated", value=round(at(o, 4)[key] / div, 3),
-                     unit=unit, baseline_value="", delta="", label="simulated", source=SRC, job_id="16498053",
-                     notes=SETT + "; steel's 5th layer (the cord cases had not reached it): the coverage and holes were still improving each layer"))
+                             job_id="16498053 (two-sided, steel), 16499771 (cord baseline); post 16503608, 16504651",
+                             notes=f"{SETT}; layer {k + 1} of 6 planned ({name} finished {n} of 6"
+                                   f"{', cut short by the clock' if n < 6 else ''}; the cord baseline {nb} of 6); single seed; "
+                                   f"the bed is still building up, so compare layer against layer, not with late-layer values"))
 json.dump(rows, open(RAW / "rows.json", "w"), indent=1)
 print(len(rows), "rows")

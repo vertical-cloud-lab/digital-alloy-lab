@@ -20,8 +20,8 @@ thermal and gas model), MuJoCo kinematic playback; `estimate` = counts from the 
 | Ablation | Result (T3 three-bar build, 366 layers, ftctl default: block at set point, A 0.45) | Label |
 |---|---|---|
 | R1 no hopper vibration | Ø40 hopper: 35 mg/mm/s at 12 V, 0 with the motor off (1 mg/mm then it arches): no flow, motor stays | simulated (502) |
-| R2 steel blade | 502: solid/step 0.42 vs 0.49, coverage 41 vs 50 %, holes 20 vs 9 %, Sa 42 vs 33 um, **layer 1 coverage 3 vs 40 %**. Calibrated powder (this run): layer 1 coverage 4 vs 34 %; layer 3 coverage 26 vs 36 %, holes 37 vs 22 %; steel reaches 39 % / 21 % holes by layer 5 | simulated |
-| R3 two-sided | 502: 0.48, 45 %, 12 % holes (cord 0.49, 50 %, 9 %). Calibrated, layer 3: coverage 33 vs 36 %, holes 25 vs 22 %. Recoat 5.68 -> 4.23 s (T3), 3.42 -> 2.68 s (D40): the return is 26 % / 22 %. ftctl T3 build: **-1.6 to -9.1 min** (8.35 -> 8.30 h at A 0.45; 4.71 -> 4.56 h at A 0.30, block -20 K); at most 8.9 min if scan-paced | simulated / model |
+| R2 steel blade | 502: solid/step 0.42 vs 0.49, coverage 41 vs 50 %, holes 20 vs 9 %, Sa 42 vs 33 um, **layer 1 coverage 3 vs 40 %**. Calibrated powder (this run): layer 1 coverage 4 vs 34 %; layer 3 coverage 26 vs 36 %, holes 37 vs 22 %; layer 5 39 vs 45 %, holes 21 vs 15 %; layer 6 57 vs 59 %, holes 8 vs 5 % | simulated |
+| R3 two-sided | 502: 0.48, 45 %, 12 % holes (cord 0.49, 50 %, 9 %). Calibrated, layer 3: coverage 33 vs 36 %, holes 25 vs 22 %; layer 5: 41 vs 45 %, holes 15 vs 15 %. Recoat 5.68 -> 4.23 s (T3), 3.42 -> 2.68 s (D40): the return is 26 % / 22 %. ftctl T3 build: **-1.6 to -9.1 min** (8.35 -> 8.30 h at A 0.45; 4.71 -> 4.56 h at A 0.30, block -20 K); at most 8.9 min if scan-paced | simulated / model |
 | R4 doser line | same as the hopper sheet (502: 0.49, 50 %, 9 %) | simulated (502) |
 | G6 loop | argon **26.6 -> 12.6 m3** per T3 build (-53 %); +0.37 h (purge 0.22 -> 0.51 h, vent +0.09 h). On the D40 coupons the loop uses **more** (3.3 -> 7.4 m3: ftctl's baseline already throttles argon in the dwells) | model |
 | G1/G5 no vent | skips cool-down and vent: 9.62 -> 8.58 h total (-1.04 h: 0.73 cool-down + 0.31 vent); argon -0.2 m3. The box is left hot under argon | model |
@@ -47,11 +47,14 @@ Thermal: soft limit 225 C, CN708 240 C, window fault 65 C, beam tube 60 C, box a
 dwell max 600 s. Gas: O2 start 1000 ppm, trip 1500 ppm. DEM has no limits; results are relative to the cord baseline.
 
 ## Caveats
-- **DEM is partial.** Cut at the report time: baseline 3 layers, two-sided 3, steel 5 of 6 (they run to their 3.5-6 h limits;
-  post.py was run on layers finished at 03:50 UTC). The bed is still building up, so absolute values sit below 502's late-layer
-  numbers and compare only layer to layer. W 0.5 mm, one seed. e 0.47 is a damping scale, not a new calibration.
-- **Hopper T3 12 V vs off (16499772) was not finished:** 12 V at chunk 31/150 after 47 min, off at 31/100. It will probably hit its
-  4 h limit with the 12 V case short. Collect: `hopper_deme.py post --case <name>` (DEME_WORK `$ABL_RUN/out/dem-cal/<name>`).
+- **DEM is small.** 0.5 mm wide, 6 layers, one seed. The cord baseline (16499771_0) and the steel blade (16498053_1) finished
+  all 6 layers; the two-sided recoat (16498053_2) hit its 3.5 h limit after 5, and the doser (16498053_3) was cancelled after 1.
+  post.py ran at 05:10 UTC (16503608) and again on the finished baseline at 05:25 UTC (16504651). The bed is still building up,
+  so absolute values sit below 502's late-layer numbers and compare only layer to layer. e 0.47 is a damping scale, not a new
+  calibration.
+- **Hopper T3 12 V vs off (16499772) was still running when the session ended.** At 05:27 UTC the 12 V case was at chunk
+  91 of 150 and the motor-off case at 71 of 100 (0.22 and 0.18 s simulated). At that pace both finish by about 07:30 UTC, well
+  inside the job's 2-day limit. Collect: `hopper_deme.py post --case <name>` (DEME_WORK `$ABL_RUN/out/dem-cal/<name>`).
 - **ftctl is a lumped model** with deterministic seeds. H1's answer rests on the dwell-gate rule, not on powder behavior; no
   powder-bed-temperature effect on porosity or distortion is in it. M5's "removed" = fixed nominal value, not a re-wired machine.
 - The two-sided README quotes 4.03 -> 3.88 h for the T3 build; the current ftctl gives 4.71 -> 4.56 h for the same case (same 9 min saved).

@@ -51,7 +51,7 @@ the room O₂ monitor, the Class D extinguisher, relief, HEPA, PPE and lockout) 
    |---|---|---|
    | Door-top vent ($104) | The purge to 100 ppm goes from 4.9 to 42 min, and the argon a purge from 99 to 847 L. On the T3 box, 1000 ppm takes 27 min against 2.5 | simulated |
    | Hopper vibrator | The hopper arches and stops: 35 → 0 mg/mm/s | simulated |
-   | Silicone cord blade | A steel blade gives 20 % holes against 9 %, and 41 % coverage against 50 %. On issue 501's calibrated powder its first layer covers 4 % against 34 % | simulated |
+   | Silicone cord blade | A steel blade gives 20 % holes against 9 %, and 41 % coverage against 50 %. On issue 501's calibrated powder its first layer covers 4 % against 34 %, and it is still behind at layer 6 (holes 8 % against 5 %) | simulated |
    | Cover slides | −4.4 points of availability, and 0.6 W more into the fiber core | model |
    | Ø100 window | The T3 scan cone needs 72–95 mm, so a Ø50.8 window clips it | model |
    | Bed heater ($1,314, the largest single saving on offer) | Holding a cold plate steady stretches a T3 build from 9.6 to 16.3 h (model). The fusion margin shrinks: laserbeamFoam puts Tang at 0.97 against 0.82 mid-track, and at 1.23 against 0.70 where each track starts (simulated) | model, simulated |
@@ -139,7 +139,8 @@ doesn't have:
   was traced in the optics factorial but not run through the system model.
 - **Two-sided recoat (R3): don't add it.** It saves 1.5 s a recoat, but the plate's heat paces the layers, so a T3 build
   gets 0.03–0.15 h shorter (model). Its layers are worse: 45 % coverage and 12 % holes (simulated). On issue 501's
-  calibrated powder its third layer covers 33 % against 36 %, with 25 % holes against 22 % (simulated, partial run).
+  calibrated powder its third and fifth layers cover 33 and 41 % against the cord's 36 and 45 % (simulated; the run
+  reached 5 of 6 layers).
 - **A doser line (R4): no gain.** Its layers are the same as the hopper's (simulated).
 - **A return ring (O4): optional.** It leaves the fiber numbers unchanged, but cuts the stray return on the
   collimator housing from 58 W to 8.5 W at the worst melt-pool point (model). It clips under 0.15 W of the forward beam
@@ -296,7 +297,7 @@ quarter-turn latch), which is both the Class 1 enclosure and the argon box (X2),
 |---|---|---|---|
 | Gas | OpenFOAM v2506 `rhoReactingBuoyantFoam` purge of the Ø40 box: full 2³ factorial of door vent × diffuser × flow, a medium-mesh and Courant checks, the baseline within 1 % and 3 % of issue 503's LES (to 1000 and 100 ppm), results.md's wall vent reproduced (3.1 min to 1000 ppm), and the T3 box. A 0-D leak and mixing model for the check valve | 16498292, 16498293, 16498461, 16498575, 16498580, 16499511, 16500912, 16503209 | simulated; the leak model is model |
 | Structure | CalculiX 2.24 modal on the repo's fixture model (13 cases plus a mesh check), base-excitation modal superposition to head-to-bed spot error on VC-A and ISO office floors; the bed thermal for H2; issue 503's CalculiX for H1 | 16499270, 16499473, 16498582, 16498773–16498777 | modes simulated, spot error model |
-| Recoat and control | Issue 502's DEM for the blade, two-sided recoat and doser; a DEM hopper slice for the vibrator; 502's spreading DEM rerun on issue 501's `posterior_v1` medians (cord, steel, two-sided; 0.5 mm × 6 layers, partial) and the T3 hopper with and without vibration; the `ftctl` simulator for build hours, argon and fault injection; static reads of the supervisor and the I/O list | 16498442, 16498053, 16499771, 16499772, 16503608 | simulated (DEM), model (`ftctl`) |
+| Recoat and control | Issue 502's DEM for the blade, two-sided recoat and doser; a DEM hopper slice for the vibrator; 502's spreading DEM rerun on issue 501's `posterior_v1` medians (cord, steel, two-sided; 0.5 mm × 6 layers, two-sided 5) and the T3 hopper with and without vibration; the `ftctl` simulator for build hours, argon and fault injection; static reads of the supervisor and the I/O list | 16498442, 16498053, 16499771, 16499772, 16503608, 16504651 | simulated (DEM), model (`ftctl`) |
 | Optics and melt pool | Back-reflection trace, 2⁵ (tilt × slide × wedge × ring × keep-out) on four surfaces; window-cone geometry; Eagar–Tsai maps calibrated to issue 503's laserbeamFoam; laserbeamFoam at 25 and 100 °C plates | 16498052, 16498783, 16498859, 16498862, 16497984, 16497985, 16502369 | model; laserbeamFoam simulated |
 | Reliability | The repo's availability Monte Carlo (`desktop-lpbf/reliability/`), 28 variants × 5 seeds × 200,000 years on common random numbers; v2 reran G3 and M5 once the gas and control streams had numbers | 16498051, 16499867 | model |
 | Cost and part count | [`model/cost_parts.py`](model/cost_parts.py) on `bom-full.csv` and `budget-35k/out/plan-rows.csv`; part counts follow `bom_full.py` | runner | estimate |
@@ -344,7 +345,7 @@ Everything below is either committed here or bundled from ORC. A file counts as 
 
 | Folder | What | Files | Size |
 |---|---|---:|---:|
-| `(top level)` | README, design, candidates, Slack draft | 4 | 54.9 kB |
+| `(top level)` | README, design, candidates, Slack draft | 4 | 55.1 kB |
 | `figures/` | README figures | 3 | 430.2 kB |
 | `model/` | system model, cost model, tables, figures | 14 | 105.0 kB |
 | `orc/` | job wrapper, provenance, sbatch files, bundler, uploader | 9 | 24.5 kB |
@@ -352,18 +353,18 @@ Everything below is either committed here or bundled from ORC. A file counts as 
 | `results/` | effects, metrics, lookups, lean set, tables, recommended changes | 6 | 98.6 kB |
 | `results/gas/` | purge factorial, T3 box, mesh check, leak model | 6 | 327.8 kB |
 | `results/optics_melt/` | back-reflection factorial, window cone, Eagar–Tsai, laserbeamFoam sections | 11 | 1.5 MB |
-| `results/recoat_control/` | DEM layers, hopper, ftctl runs, I/O reads | 30 | 374.9 kB |
+| `results/recoat_control/` | DEM layers, hopper, ftctl runs, I/O reads | 30 | 402.3 kB |
 | `results/reliability/` | Monte Carlo runs v1 and v2 (with their ORC bundles) | 4 | 70.6 kB |
 | `results/screening/` | Morris and Sobol summary, sensitivity runs | 23 | 851.9 kB |
 | `results/structure/` | modal cases, spot error, H1 and H2 thermal | 34 | 1.2 MB |
 | `sims/gas/` | scripts | 12 | 30.2 kB |
 | `sims/optics_melt/` | scripts | 8 | 63.8 kB |
-| `sims/recoat_control/` | scripts | 10 | 37.7 kB |
+| `sims/recoat_control/` | scripts | 10 | 37.4 kB |
 | `sims/structure/` | scripts | 11 | 103.0 kB |
 
 Run logs (`*.log`) are ignored by this repo's `.gitignore`; they are in the ORC bundles below.
 
-**Bundled from ORC** (20 bundles, 8.7 GB): scrubbed per-job `tar --zstd` bundles, each also kept on ORC under `~/nobackup/archive/dal_hpc/runs/558-50184435306/bundles/`. Each campaign's `MANIFEST.csv` in `data/<campaign>/` lists every member with its sha256. The encrypted copies are the Actions artifact `orc-data-50184435306` (age, to the lab's ORC-data and transcript keys).
+**Bundled from ORC** (21 bundles, 8.8 GB): scrubbed per-job `tar --zstd` bundles, each also kept on ORC under `~/nobackup/archive/dal_hpc/runs/558-50184435306/bundles/`. Each campaign's `MANIFEST.csv` in `data/<campaign>/` lists every member with its sha256. The encrypted copies are the Actions artifact `orc-data-50184435306` (age, to the lab's ORC-data and transcript keys).
 
 | Bundle | Jobs | Size | sha256 | Box | OneDrive | Artifact |
 |---|---|---:|---|:---:|:---:|:---:|
@@ -387,13 +388,14 @@ Run logs (`*.log`) are ignored by this repo's `.gitignore`; they are in the ORC 
 | `structure-mesh.tar.zst` | 16499473 | 240.3 MB | `2841d04c3b373d75…` | ✅ | ✅ | ✅ |
 | `structure-modal-a.tar.zst` | 16499270 16499273 16499274 … (7 jobs, all in `bundles.csv`) | 949.4 MB | `587b1b2328ad1e3e…` | ✅ | ✅ | ✅ |
 | `structure-modal-b.tar.zst` | 16499270 16499271 16499272 … (7 jobs, all in `bundles.csv`) | 796.2 MB | `d3516527ebae0743…` | ✅ | ✅ | ✅ |
+| `dem-cal.tar.zst` | 16498053 16499013 16499771 … (6 jobs, all in `bundles.csv`) | 74.0 MB | `436bd23625c51f07…` | ✅ | ✅ | ✅ |
 
-**Jobs still running at 05:19 UTC** (2026-12-18), when this table was written. Their outputs are only on ORC until a later session bundles them:
+**Jobs still running at 05:27 UTC** (2026-12-18), when this table was written. Their outputs are only on ORC until a later session bundles them:
 
 | Job | Name | What | State | Folder on ORC |
 |---|---|---|---|---|
-| 16497984 | `abl558-melt-T25` | laserbeamFoam, 503 reference track on a 25 °C plate (both sections already settled) | running 4:20:18 of 1-12:00:00 | `~/nobackup/archive/dal_hpc/runs/558-50184435306/melt` |
-| 16499772 | `abl558-dem-hop` | DEM-Engine hopper on 501 posterior_v1: T3 hopper at 12 V and off (both cases on one GPU) | running 2:56:20 of 2-00:00:00 | `~/nobackup/archive/dal_hpc/runs/558-50184435306/dem` |
+| 16497984 | `abl558-melt-T25` | laserbeamFoam, 503 reference track on a 25 °C plate (both sections already settled) | running 4:29:06 of 1-12:00:00 | `~/nobackup/archive/dal_hpc/runs/558-50184435306/melt` |
+| 16499772 | `abl558-dem-hop` | DEM-Engine hopper on 501 posterior_v1: T3 hopper at 12 V and off (both cases on one GPU) | running 3:05:08 of 2-00:00:00 | `~/nobackup/archive/dal_hpc/runs/558-50184435306/dem` |
 
 **Not bundled, and still only on ORC:** see [`data/skipped.md`](data/skipped.md).
 <!-- /data:table -->
@@ -426,10 +428,11 @@ Run logs (`*.log`) are ignored by this repo's `.gitignore`; they are in the ORC 
   The heater's verdict doesn't change, because build time alone breaks its limit.
 - **The purge CFD** is laminar and isothermal, with Sc = 1, no leaks and no powder; the vent and port sizes are the
   repo's assumptions. The T3 box uses an older CAD (23.1 L), because the T3 geometry script fails on today's CAD.
-- **The DEM on issue 501's powder** is partial: 0.5 mm × 6 layers and one seed instead of 502's 1 mm × 10 layers, cut
-  to fit the session. At the last read (05:10 UTC, post-processing job 16503608) the cord had 5 layers, the steel blade
-  6 and the two-sided recoat 5. Over their settled layers, they give 41, 39 and 38 % coverage and 17, 23 and 19 % holes
-  (simulated). The bed was still building up, so compare it layer against layer, not with 502's late-layer numbers.
+- **The DEM on issue 501's powder** is small: 0.5 mm × 6 layers and one seed instead of 502's 1 mm × 10 layers, cut
+  to fit the session. The cord baseline (16499771) and the steel blade finished all 6 layers; the two-sided recoat hit
+  its time limit after 5 (post-processing 16503608 and 16504651). The bed is still building up over these layers, so
+  compare layer against layer, not with 502's late-layer numbers. Layer 5 (simulated): cord 45 % coverage and 15 % holes,
+  steel 39 % and 21 %, two-sided 41 % and 15 %. Layer 6: cord 59 % and 5 %, steel 57 % and 8 %.
   Restitution was set by scaling the damping (model).
 - **The bench (S6)** rests on a softer support model whose low modes move head and bed together (mode share 0.42–0.45,
   just under the 0.5 line). A tap test decides.

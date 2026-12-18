@@ -4,7 +4,7 @@ Everything below is either committed here or bundled from ORC. A file counts as 
 
 | Folder | What | Files | Size |
 |---|---|---:|---:|
-| `(top level)` | README, design, candidates, Slack draft | 4 | 54.9 kB |
+| `(top level)` | README, design, candidates, Slack draft | 4 | 55.1 kB |
 | `figures/` | README figures | 3 | 430.2 kB |
 | `model/` | system model, cost model, tables, figures | 14 | 105.0 kB |
 | `orc/` | job wrapper, provenance, sbatch files, bundler, uploader | 9 | 24.5 kB |
@@ -12,18 +12,18 @@ Everything below is either committed here or bundled from ORC. A file counts as 
 | `results/` | effects, metrics, lookups, lean set, tables, recommended changes | 6 | 98.6 kB |
 | `results/gas/` | purge factorial, T3 box, mesh check, leak model | 6 | 327.8 kB |
 | `results/optics_melt/` | back-reflection factorial, window cone, Eagar–Tsai, laserbeamFoam sections | 11 | 1.5 MB |
-| `results/recoat_control/` | DEM layers, hopper, ftctl runs, I/O reads | 30 | 374.9 kB |
+| `results/recoat_control/` | DEM layers, hopper, ftctl runs, I/O reads | 30 | 402.3 kB |
 | `results/reliability/` | Monte Carlo runs v1 and v2 (with their ORC bundles) | 4 | 70.6 kB |
 | `results/screening/` | Morris and Sobol summary, sensitivity runs | 23 | 851.9 kB |
 | `results/structure/` | modal cases, spot error, H1 and H2 thermal | 34 | 1.2 MB |
 | `sims/gas/` | scripts | 12 | 30.2 kB |
 | `sims/optics_melt/` | scripts | 8 | 63.8 kB |
-| `sims/recoat_control/` | scripts | 10 | 37.7 kB |
+| `sims/recoat_control/` | scripts | 10 | 37.4 kB |
 | `sims/structure/` | scripts | 11 | 103.0 kB |
 
 Run logs (`*.log`) are ignored by this repo's `.gitignore`; they are in the ORC bundles below.
 
-**Bundled from ORC** (20 bundles, 8.7 GB): scrubbed per-job `tar --zstd` bundles, each also kept on ORC under `~/nobackup/archive/dal_hpc/runs/558-50184435306/bundles/`. Each campaign's `MANIFEST.csv` in `data/<campaign>/` lists every member with its sha256. The encrypted copies are the Actions artifact `orc-data-50184435306` (age, to the lab's ORC-data and transcript keys).
+**Bundled from ORC** (21 bundles, 8.8 GB): scrubbed per-job `tar --zstd` bundles, each also kept on ORC under `~/nobackup/archive/dal_hpc/runs/558-50184435306/bundles/`. Each campaign's `MANIFEST.csv` in `data/<campaign>/` lists every member with its sha256. The encrypted copies are the Actions artifact `orc-data-50184435306` (age, to the lab's ORC-data and transcript keys).
 
 | Bundle | Jobs | Size | sha256 | Box | OneDrive | Artifact |
 |---|---|---:|---|:---:|:---:|:---:|
@@ -47,12 +47,13 @@ Run logs (`*.log`) are ignored by this repo's `.gitignore`; they are in the ORC 
 | `structure-mesh.tar.zst` | 16499473 | 240.3 MB | `2841d04c3b373d75…` | ✅ | ✅ | ✅ |
 | `structure-modal-a.tar.zst` | 16499270 16499273 16499274 … (7 jobs, all in `bundles.csv`) | 949.4 MB | `587b1b2328ad1e3e…` | ✅ | ✅ | ✅ |
 | `structure-modal-b.tar.zst` | 16499270 16499271 16499272 … (7 jobs, all in `bundles.csv`) | 796.2 MB | `d3516527ebae0743…` | ✅ | ✅ | ✅ |
+| `dem-cal.tar.zst` | 16498053 16499013 16499771 … (6 jobs, all in `bundles.csv`) | 74.0 MB | `436bd23625c51f07…` | ✅ | ✅ | ✅ |
 
-**Jobs still running at 05:19 UTC** (2026-12-18), when this table was written. Their outputs are only on ORC until a later session bundles them:
+**Jobs still running at 05:27 UTC** (2026-12-18), when this table was written. Their outputs are only on ORC until a later session bundles them:
 
 | Job | Name | What | State | Folder on ORC |
 |---|---|---|---|---|
-| 16497984 | `abl558-melt-T25` | laserbeamFoam, 503 reference track on a 25 °C plate (both sections already settled) | running 4:20:18 of 1-12:00:00 | `~/nobackup/archive/dal_hpc/runs/558-50184435306/melt` |
-| 16499772 | `abl558-dem-hop` | DEM-Engine hopper on 501 posterior_v1: T3 hopper at 12 V and off (both cases on one GPU) | running 2:56:20 of 2-00:00:00 | `~/nobackup/archive/dal_hpc/runs/558-50184435306/dem` |
+| 16497984 | `abl558-melt-T25` | laserbeamFoam, 503 reference track on a 25 °C plate (both sections already settled) | running 4:29:06 of 1-12:00:00 | `~/nobackup/archive/dal_hpc/runs/558-50184435306/melt` |
+| 16499772 | `abl558-dem-hop` | DEM-Engine hopper on 501 posterior_v1: T3 hopper at 12 V and off (both cases on one GPU) | running 3:05:08 of 2-00:00:00 | `~/nobackup/archive/dal_hpc/runs/558-50184435306/dem` |
 
 **Not bundled, and still only on ORC:** see [`data/skipped.md`](data/skipped.md).

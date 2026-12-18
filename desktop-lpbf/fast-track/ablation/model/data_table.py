@@ -2,7 +2,7 @@
 
     python3 data_table.py
 
-Writes data/repo_files.csv (every committed file in this folder outside data/: path, bytes, sha256) and
+Writes data/repo_files.csv (every committed file in this folder outside data/ and orc-data/, except README.md: path, bytes, sha256) and
 data/data_table.md, which build_readme.py puts under "ORC jobs, provenance and data". Reads, when they exist:
 - data/bundles.csv: the per-job ORC bundles and where each copy lives (from the archive step);
 - data/skipped.md: what was not bundled, and why;
@@ -38,7 +38,8 @@ def size(n):
 
 def committed():
     out = subprocess.run(['git', 'ls-files', '-z', '.'], cwd=ROOT, capture_output=True, text=True, check=True).stdout
-    return sorted(f for f in out.split('\0') if f and not f.startswith(('data/', 'orc-data/')))
+    # README.md holds this table, so its own sha256 would always be one fill behind: it is left out
+    return sorted(f for f in out.split('\0') if f and f != 'README.md' and not f.startswith(('data/', 'orc-data/')))
 
 
 def group(path):
@@ -88,7 +89,7 @@ def main():
     md.append('Everything below is either committed here or bundled from ORC. A file counts as kept once a copy with the '
               'same sha256 is off ORC.')
     md.append('')
-    md.append(f'**Committed in this repo** ({len(rows)} files, {size(total)}). The sha256 of every file is in '
+    md.append(f'**Committed in this repo** ({len(rows)} files, {size(total)}). The sha256 of every file but this README is in '
               '[`data/repo_files.csv`](data/repo_files.csv). [`orc-data/`](orc-data/) holds `MANIFEST.csv`, '
               '`REVIEW.json` and `BUNDLES` for `orc-data.yml`, which publishes the `results`, `sims`, `model`, `orc`, '
               '`figures` and `data` folders on Zenodo once Sterling dispatches it.')

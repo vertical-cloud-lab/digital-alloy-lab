@@ -9,8 +9,8 @@
   "delta": 0.0,
   "label": "simulated",
   "source": "s3d.py (issue 502's spreading DEM) with issue 501 posterior_v1 medians",
-  "job_id": "16498053 (two-sided, steel), 16499771 (cord baseline)",
-  "notes": "12 mm x 0.5 mm section, ref501 PSD (D50v 42 um, 15-75 um), 30 um layers, 40 mm/s, 2x dose, E_sim 1 MPa, w 0.57 mJ/m2, mu_pp 0.38, mu_pw 0.39, mu_r 0.085, e 0.47 (via damping x1.23: model); layer 1 of 6 planned (the runs were cut short by the clock: 5 layers finished, 5 for the baseline); single seed; the bed is still building up, so these are not steady-state values"
+  "job_id": "16498053 (two-sided, steel), 16499771 (cord baseline); post 16503608, 16504651",
+  "notes": "12 mm x 0.5 mm section, ref501 PSD (D50v 42 um, 15-75 um), 30 um layers, 40 mm/s, 2x dose, E_sim 1 MPa, w 0.57 mJ/m2, mu_pp 0.38, mu_pw 0.39, mu_r 0.085, e 0.47 (via damping x1.23: model); layer 1 of 6 planned (cal_cord_sheet finished 6 of 6; the cord baseline 6 of 6); single seed; the bed is still building up, so compare layer against layer, not with late-layer values"
  },
  {
   "ablation_id": "R2",
@@ -22,8 +22,8 @@
   "delta": 0.0,
   "label": "simulated",
   "source": "s3d.py (issue 502's spreading DEM) with issue 501 posterior_v1 medians",
-  "job_id": "16498053 (two-sided, steel), 16499771 (cord baseline)",
-  "notes": "12 mm x 0.5 mm section, ref501 PSD (D50v 42 um, 15-75 um), 30 um layers, 40 mm/s, 2x dose, E_sim 1 MPa, w 0.57 mJ/m2, mu_pp 0.38, mu_pw 0.39, mu_r 0.085, e 0.47 (via damping x1.23: model); layer 1 of 6 planned (the runs were cut short by the clock: 5 layers finished, 5 for the baseline); single seed; the bed is still building up, so these are not steady-state values"
+  "job_id": "16498053 (two-sided, steel), 16499771 (cord baseline); post 16503608, 16504651",
+  "notes": "12 mm x 0.5 mm section, ref501 PSD (D50v 42 um, 15-75 um), 30 um layers, 40 mm/s, 2x dose, E_sim 1 MPa, w 0.57 mJ/m2, mu_pp 0.38, mu_pw 0.39, mu_r 0.085, e 0.47 (via damping x1.23: model); layer 1 of 6 planned (cal_cord_sheet finished 6 of 6; the cord baseline 6 of 6); single seed; the bed is still building up, so compare layer against layer, not with late-layer values"
  },
  {
   "ablation_id": "R2",
@@ -35,8 +35,8 @@
   "delta": 0.0,
   "label": "simulated",
   "source": "s3d.py (issue 502's spreading DEM) with issue 501 posterior_v1 medians",
-  "job_id": "16498053 (two-sided, steel), 16499771 (cord baseline)",
-  "notes": "12 mm x 0.5 mm section, ref501 PSD (D50v 42 um, 15-75 um), 30 um layers, 40 mm/s, 2x dose, E_sim 1 MPa, w 0.57 mJ/m2, mu_pp 0.38, mu_pw 0.39, mu_r 0.085, e 0.47 (via damping x1.23: model); layer 1 of 6 planned (the runs were cut short by the clock: 5 layers finished, 5 for the baseline); single seed; the bed is still building up, so these are not steady-state values"
+  "job_id": "16498053 (two-sided, steel), 16499771 (cord baseline); post 16503608, 16504651",
+  "notes": "12 mm x 0.5 mm section, ref501 PSD (D50v 42 um, 15-75 um), 30 um layers, 40 mm/s, 2x dose, E_sim 1 MPa, w 0.57 mJ/m2, mu_pp 0.38, mu_pw 0.39, mu_r 0.085, e 0.47 (via damping x1.23: model); layer 1 of 6 planned (cal_cord_sheet finished 6 of 6; the cord baseline 6 of 6); single seed; the bed is still building up, so compare layer against layer, not with late-layer values"
  },
  {
   "ablation_id": "R2",
@@ -48,8 +48,8 @@
   "delta": 0.0,
   "label": "simulated",
   "source": "s3d.py (issue 502's spreading DEM) with issue 501 posterior_v1 medians",
-  "job_id": "16498053 (two-sided, steel), 16499771 (cord baseline)",
-  "notes": "12 mm x 0.5 mm section, ref501 PSD (D50v 42 um, 15-75 um), 30 um layers, 40 mm/s, 2x dose, E_sim 1 MPa, w 0.57 mJ/m2, mu_pp 0.38, mu_pw 0.39, mu_r 0.085, e 0.47 (via damping x1.23: model); layer 1 of 6 planned (the runs were cut short by the clock: 5 layers finished, 5 for the baseline); single seed; the bed is still building up, so these are not steady-state values"
+  "job_id": "16498053 (two-sided, steel), 16499771 (cord baseline); post 16503608, 16504651",
+  "notes": "12 mm x 0.5 mm section, ref501 PSD (D50v 42 um, 15-75 um), 30 um layers, 40 mm/s, 2x dose, E_sim 1 MPa, w 0.57 mJ/m2, mu_pp 0.38, mu_pw 0.39, mu_r 0.085, e 0.47 (via damping x1.23: model); layer 1 of 6 planned (cal_cord_sheet finished 6 of 6; the cord baseline 6 of 6); single seed; the bed is still building up, so compare layer against layer, not with late-layer values"
  },
  {
   "ablation_id": "R2",
@@ -61,8 +61,8 @@
   "delta": 0.0,
   "label": "simulated",
   "source": "s3d.py (issue 502's spreading DEM) with issue 501 posterior_v1 medians",
-  "job_id": "16498053 (two-sided, steel), 16499771 (cord baseline)",
-  "notes": "12 mm x 0.5 mm section, ref501 PSD (D50v 42 um, 15-75 um), 30 um layers, 40 mm/s, 2x dose, E_sim 1 MPa, w 0.57 mJ/m2, mu_pp 0.38, mu_pw 0.39, mu_r 0.085, e 0.47 (via damping x1.23: model); layer 3 of 6 planned (the runs were cut short by the clock: 5 layers finished, 5 for the baseline); single seed; the bed is still building up, so these are not steady-state values"
+  "job_id": "16498053 (two-sided, steel), 16499771 (cord baseline); post 16503608, 16504651",
+  "notes": "12 mm x 0.5 mm section, ref501 PSD (D50v 42 um, 15-75 um), 30 um layers, 40 mm/s, 2x dose, E_sim 1 MPa, w 0.57 mJ/m2, mu_pp 0.38, mu_pw 0.39, mu_r 0.085, e 0.47 (via damping x1.23: model); layer 3 of 6 planned (cal_cord_sheet finished 6 of 6; the cord baseline 6 of 6); single seed; the bed is still building up, so compare layer against layer, not with late-layer values"
  },
  {
   "ablation_id": "R2",
@@ -74,8 +74,8 @@
   "delta": 0.0,
   "label": "simulated",
   "source": "s3d.py (issue 502's spreading DEM) with issue 501 posterior_v1 medians",
-  "job_id": "16498053 (two-sided, steel), 16499771 (cord baseline)",
-  "notes": "12 mm x 0.5 mm section, ref501 PSD (D50v 42 um, 15-75 um), 30 um layers, 40 mm/s, 2x dose, E_sim 1 MPa, w 0.57 mJ/m2, mu_pp 0.38, mu_pw 0.39, mu_r 0.085, e 0.47 (via damping x1.23: model); layer 3 of 6 planned (the runs were cut short by the clock: 5 layers finished, 5 for the baseline); single seed; the bed is still building up, so these are not steady-state values"
+  "job_id": "16498053 (two-sided, steel), 16499771 (cord baseline); post 16503608, 16504651",
+  "notes": "12 mm x 0.5 mm section, ref501 PSD (D50v 42 um, 15-75 um), 30 um layers, 40 mm/s, 2x dose, E_sim 1 MPa, w 0.57 mJ/m2, mu_pp 0.38, mu_pw 0.39, mu_r 0.085, e 0.47 (via damping x1.23: model); layer 3 of 6 planned (cal_cord_sheet finished 6 of 6; the cord baseline 6 of 6); single seed; the bed is still building up, so compare layer against layer, not with late-layer values"
  },
  {
   "ablation_id": "R2",
@@ -87,8 +87,8 @@
   "delta": 0.0,
   "label": "simulated",
   "source": "s3d.py (issue 502's spreading DEM) with issue 501 posterior_v1 medians",
-  "job_id": "16498053 (two-sided, steel), 16499771 (cord baseline)",
-  "notes": "12 mm x 0.5 mm section, ref501 PSD (D50v 42 um, 15-75 um), 30 um layers, 40 mm/s, 2x dose, E_sim 1 MPa, w 0.57 mJ/m2, mu_pp 0.38, mu_pw 0.39, mu_r 0.085, e 0.47 (via damping x1.23: model); layer 3 of 6 planned (the runs were cut short by the clock: 5 layers finished, 5 for the baseline); single seed; the bed is still building up, so these are not steady-state values"
+  "job_id": "16498053 (two-sided, steel), 16499771 (cord baseline); post 16503608, 16504651",
+  "notes": "12 mm x 0.5 mm section, ref501 PSD (D50v 42 um, 15-75 um), 30 um layers, 40 mm/s, 2x dose, E_sim 1 MPa, w 0.57 mJ/m2, mu_pp 0.38, mu_pw 0.39, mu_r 0.085, e 0.47 (via damping x1.23: model); layer 3 of 6 planned (cal_cord_sheet finished 6 of 6; the cord baseline 6 of 6); single seed; the bed is still building up, so compare layer against layer, not with late-layer values"
  },
  {
   "ablation_id": "R2",
@@ -100,8 +100,112 @@
   "delta": 0.0,
   "label": "simulated",
   "source": "s3d.py (issue 502's spreading DEM) with issue 501 posterior_v1 medians",
-  "job_id": "16498053 (two-sided, steel), 16499771 (cord baseline)",
-  "notes": "12 mm x 0.5 mm section, ref501 PSD (D50v 42 um, 15-75 um), 30 um layers, 40 mm/s, 2x dose, E_sim 1 MPa, w 0.57 mJ/m2, mu_pp 0.38, mu_pw 0.39, mu_r 0.085, e 0.47 (via damping x1.23: model); layer 3 of 6 planned (the runs were cut short by the clock: 5 layers finished, 5 for the baseline); single seed; the bed is still building up, so these are not steady-state values"
+  "job_id": "16498053 (two-sided, steel), 16499771 (cord baseline); post 16503608, 16504651",
+  "notes": "12 mm x 0.5 mm section, ref501 PSD (D50v 42 um, 15-75 um), 30 um layers, 40 mm/s, 2x dose, E_sim 1 MPa, w 0.57 mJ/m2, mu_pp 0.38, mu_pw 0.39, mu_r 0.085, e 0.47 (via damping x1.23: model); layer 3 of 6 planned (cal_cord_sheet finished 6 of 6; the cord baseline 6 of 6); single seed; the bed is still building up, so compare layer against layer, not with late-layer values"
+ },
+ {
+  "ablation_id": "R2",
+  "variant": "baseline",
+  "metric": "solid_per_step_layer5_calibrated",
+  "value": 0.395,
+  "unit": "solid laid / 30 um step",
+  "baseline_value": 0.395,
+  "delta": 0.0,
+  "label": "simulated",
+  "source": "s3d.py (issue 502's spreading DEM) with issue 501 posterior_v1 medians",
+  "job_id": "16498053 (two-sided, steel), 16499771 (cord baseline); post 16503608, 16504651",
+  "notes": "12 mm x 0.5 mm section, ref501 PSD (D50v 42 um, 15-75 um), 30 um layers, 40 mm/s, 2x dose, E_sim 1 MPa, w 0.57 mJ/m2, mu_pp 0.38, mu_pw 0.39, mu_r 0.085, e 0.47 (via damping x1.23: model); layer 5 of 6 planned (cal_cord_sheet finished 6 of 6; the cord baseline 6 of 6); single seed; the bed is still building up, so compare layer against layer, not with late-layer values"
+ },
+ {
+  "ablation_id": "R2",
+  "variant": "baseline",
+  "metric": "coverage_pct_layer5_calibrated",
+  "value": 45.372,
+  "unit": "% area",
+  "baseline_value": 45.372,
+  "delta": 0.0,
+  "label": "simulated",
+  "source": "s3d.py (issue 502's spreading DEM) with issue 501 posterior_v1 medians",
+  "job_id": "16498053 (two-sided, steel), 16499771 (cord baseline); post 16503608, 16504651",
+  "notes": "12 mm x 0.5 mm section, ref501 PSD (D50v 42 um, 15-75 um), 30 um layers, 40 mm/s, 2x dose, E_sim 1 MPa, w 0.57 mJ/m2, mu_pp 0.38, mu_pw 0.39, mu_r 0.085, e 0.47 (via damping x1.23: model); layer 5 of 6 planned (cal_cord_sheet finished 6 of 6; the cord baseline 6 of 6); single seed; the bed is still building up, so compare layer against layer, not with late-layer values"
+ },
+ {
+  "ablation_id": "R2",
+  "variant": "baseline",
+  "metric": "holes_pct_layer5_calibrated",
+  "value": 14.779,
+  "unit": "% area wider than D50",
+  "baseline_value": 14.779,
+  "delta": 0.0,
+  "label": "simulated",
+  "source": "s3d.py (issue 502's spreading DEM) with issue 501 posterior_v1 medians",
+  "job_id": "16498053 (two-sided, steel), 16499771 (cord baseline); post 16503608, 16504651",
+  "notes": "12 mm x 0.5 mm section, ref501 PSD (D50v 42 um, 15-75 um), 30 um layers, 40 mm/s, 2x dose, E_sim 1 MPa, w 0.57 mJ/m2, mu_pp 0.38, mu_pw 0.39, mu_r 0.085, e 0.47 (via damping x1.23: model); layer 5 of 6 planned (cal_cord_sheet finished 6 of 6; the cord baseline 6 of 6); single seed; the bed is still building up, so compare layer against layer, not with late-layer values"
+ },
+ {
+  "ablation_id": "R2",
+  "variant": "baseline",
+  "metric": "Sa_um_layer5_calibrated",
+  "value": 29.634,
+  "unit": "um",
+  "baseline_value": 29.634,
+  "delta": 0.0,
+  "label": "simulated",
+  "source": "s3d.py (issue 502's spreading DEM) with issue 501 posterior_v1 medians",
+  "job_id": "16498053 (two-sided, steel), 16499771 (cord baseline); post 16503608, 16504651",
+  "notes": "12 mm x 0.5 mm section, ref501 PSD (D50v 42 um, 15-75 um), 30 um layers, 40 mm/s, 2x dose, E_sim 1 MPa, w 0.57 mJ/m2, mu_pp 0.38, mu_pw 0.39, mu_r 0.085, e 0.47 (via damping x1.23: model); layer 5 of 6 planned (cal_cord_sheet finished 6 of 6; the cord baseline 6 of 6); single seed; the bed is still building up, so compare layer against layer, not with late-layer values"
+ },
+ {
+  "ablation_id": "R2",
+  "variant": "baseline",
+  "metric": "solid_per_step_layer6_calibrated",
+  "value": 0.691,
+  "unit": "solid laid / 30 um step",
+  "baseline_value": 0.691,
+  "delta": 0.0,
+  "label": "simulated",
+  "source": "s3d.py (issue 502's spreading DEM) with issue 501 posterior_v1 medians",
+  "job_id": "16498053 (two-sided, steel), 16499771 (cord baseline); post 16503608, 16504651",
+  "notes": "12 mm x 0.5 mm section, ref501 PSD (D50v 42 um, 15-75 um), 30 um layers, 40 mm/s, 2x dose, E_sim 1 MPa, w 0.57 mJ/m2, mu_pp 0.38, mu_pw 0.39, mu_r 0.085, e 0.47 (via damping x1.23: model); layer 6 of 6 planned (cal_cord_sheet finished 6 of 6; the cord baseline 6 of 6); single seed; the bed is still building up, so compare layer against layer, not with late-layer values"
+ },
+ {
+  "ablation_id": "R2",
+  "variant": "baseline",
+  "metric": "coverage_pct_layer6_calibrated",
+  "value": 59.379,
+  "unit": "% area",
+  "baseline_value": 59.379,
+  "delta": 0.0,
+  "label": "simulated",
+  "source": "s3d.py (issue 502's spreading DEM) with issue 501 posterior_v1 medians",
+  "job_id": "16498053 (two-sided, steel), 16499771 (cord baseline); post 16503608, 16504651",
+  "notes": "12 mm x 0.5 mm section, ref501 PSD (D50v 42 um, 15-75 um), 30 um layers, 40 mm/s, 2x dose, E_sim 1 MPa, w 0.57 mJ/m2, mu_pp 0.38, mu_pw 0.39, mu_r 0.085, e 0.47 (via damping x1.23: model); layer 6 of 6 planned (cal_cord_sheet finished 6 of 6; the cord baseline 6 of 6); single seed; the bed is still building up, so compare layer against layer, not with late-layer values"
+ },
+ {
+  "ablation_id": "R2",
+  "variant": "baseline",
+  "metric": "holes_pct_layer6_calibrated",
+  "value": 4.96,
+  "unit": "% area wider than D50",
+  "baseline_value": 4.96,
+  "delta": 0.0,
+  "label": "simulated",
+  "source": "s3d.py (issue 502's spreading DEM) with issue 501 posterior_v1 medians",
+  "job_id": "16498053 (two-sided, steel), 16499771 (cord baseline); post 16503608, 16504651",
+  "notes": "12 mm x 0.5 mm section, ref501 PSD (D50v 42 um, 15-75 um), 30 um layers, 40 mm/s, 2x dose, E_sim 1 MPa, w 0.57 mJ/m2, mu_pp 0.38, mu_pw 0.39, mu_r 0.085, e 0.47 (via damping x1.23: model); layer 6 of 6 planned (cal_cord_sheet finished 6 of 6; the cord baseline 6 of 6); single seed; the bed is still building up, so compare layer against layer, not with late-layer values"
+ },
+ {
+  "ablation_id": "R2",
+  "variant": "baseline",
+  "metric": "Sa_um_layer6_calibrated",
+  "value": 27.483,
+  "unit": "um",
+  "baseline_value": 27.483,
+  "delta": 0.0,
+  "label": "simulated",
+  "source": "s3d.py (issue 502's spreading DEM) with issue 501 posterior_v1 medians",
+  "job_id": "16498053 (two-sided, steel), 16499771 (cord baseline); post 16503608, 16504651",
+  "notes": "12 mm x 0.5 mm section, ref501 PSD (D50v 42 um, 15-75 um), 30 um layers, 40 mm/s, 2x dose, E_sim 1 MPa, w 0.57 mJ/m2, mu_pp 0.38, mu_pw 0.39, mu_r 0.085, e 0.47 (via damping x1.23: model); layer 6 of 6 planned (cal_cord_sheet finished 6 of 6; the cord baseline 6 of 6); single seed; the bed is still building up, so compare layer against layer, not with late-layer values"
  },
  {
   "ablation_id": "R2",
@@ -113,8 +217,8 @@
   "delta": -0.312,
   "label": "simulated",
   "source": "s3d.py (issue 502's spreading DEM) with issue 501 posterior_v1 medians",
-  "job_id": "16498053 (two-sided, steel), 16499771 (cord baseline)",
-  "notes": "12 mm x 0.5 mm section, ref501 PSD (D50v 42 um, 15-75 um), 30 um layers, 40 mm/s, 2x dose, E_sim 1 MPa, w 0.57 mJ/m2, mu_pp 0.38, mu_pw 0.39, mu_r 0.085, e 0.47 (via damping x1.23: model); layer 1 of 6 planned (the runs were cut short by the clock: 6 layers finished, 5 for the baseline); single seed; the bed is still building up, so these are not steady-state values"
+  "job_id": "16498053 (two-sided, steel), 16499771 (cord baseline); post 16503608, 16504651",
+  "notes": "12 mm x 0.5 mm section, ref501 PSD (D50v 42 um, 15-75 um), 30 um layers, 40 mm/s, 2x dose, E_sim 1 MPa, w 0.57 mJ/m2, mu_pp 0.38, mu_pw 0.39, mu_r 0.085, e 0.47 (via damping x1.23: model); layer 1 of 6 planned (cal_steel_sheet finished 6 of 6; the cord baseline 6 of 6); single seed; the bed is still building up, so compare layer against layer, not with late-layer values"
  },
  {
   "ablation_id": "R2",
@@ -126,8 +230,8 @@
   "delta": -29.8,
   "label": "simulated",
   "source": "s3d.py (issue 502's spreading DEM) with issue 501 posterior_v1 medians",
-  "job_id": "16498053 (two-sided, steel), 16499771 (cord baseline)",
-  "notes": "12 mm x 0.5 mm section, ref501 PSD (D50v 42 um, 15-75 um), 30 um layers, 40 mm/s, 2x dose, E_sim 1 MPa, w 0.57 mJ/m2, mu_pp 0.38, mu_pw 0.39, mu_r 0.085, e 0.47 (via damping x1.23: model); layer 1 of 6 planned (the runs were cut short by the clock: 6 layers finished, 5 for the baseline); single seed; the bed is still building up, so these are not steady-state values"
+  "job_id": "16498053 (two-sided, steel), 16499771 (cord baseline); post 16503608, 16504651",
+  "notes": "12 mm x 0.5 mm section, ref501 PSD (D50v 42 um, 15-75 um), 30 um layers, 40 mm/s, 2x dose, E_sim 1 MPa, w 0.57 mJ/m2, mu_pp 0.38, mu_pw 0.39, mu_r 0.085, e 0.47 (via damping x1.23: model); layer 1 of 6 planned (cal_steel_sheet finished 6 of 6; the cord baseline 6 of 6); single seed; the bed is still building up, so compare layer against layer, not with late-layer values"
  },
  {
   "ablation_id": "R2",
@@ -139,8 +243,8 @@
   "delta": 53.809,
   "label": "simulated",
   "source": "s3d.py (issue 502's spreading DEM) with issue 501 posterior_v1 medians",
-  "job_id": "16498053 (two-sided, steel), 16499771 (cord baseline)",
-  "notes": "12 mm x 0.5 mm section, ref501 PSD (D50v 42 um, 15-75 um), 30 um layers, 40 mm/s, 2x dose, E_sim 1 MPa, w 0.57 mJ/m2, mu_pp 0.38, mu_pw 0.39, mu_r 0.085, e 0.47 (via damping x1.23: model); layer 1 of 6 planned (the runs were cut short by the clock: 6 layers finished, 5 for the baseline); single seed; the bed is still building up, so these are not steady-state values"
+  "job_id": "16498053 (two-sided, steel), 16499771 (cord baseline); post 16503608, 16504651",
+  "notes": "12 mm x 0.5 mm section, ref501 PSD (D50v 42 um, 15-75 um), 30 um layers, 40 mm/s, 2x dose, E_sim 1 MPa, w 0.57 mJ/m2, mu_pp 0.38, mu_pw 0.39, mu_r 0.085, e 0.47 (via damping x1.23: model); layer 1 of 6 planned (cal_steel_sheet finished 6 of 6; the cord baseline 6 of 6); single seed; the bed is still building up, so compare layer against layer, not with late-layer values"
  },
  {
   "ablation_id": "R2",
@@ -152,8 +256,8 @@
   "delta": -20.303,
   "label": "simulated",
   "source": "s3d.py (issue 502's spreading DEM) with issue 501 posterior_v1 medians",
-  "job_id": "16498053 (two-sided, steel), 16499771 (cord baseline)",
-  "notes": "12 mm x 0.5 mm section, ref501 PSD (D50v 42 um, 15-75 um), 30 um layers, 40 mm/s, 2x dose, E_sim 1 MPa, w 0.57 mJ/m2, mu_pp 0.38, mu_pw 0.39, mu_r 0.085, e 0.47 (via damping x1.23: model); layer 1 of 6 planned (the runs were cut short by the clock: 6 layers finished, 5 for the baseline); single seed; the bed is still building up, so these are not steady-state values"
+  "job_id": "16498053 (two-sided, steel), 16499771 (cord baseline); post 16503608, 16504651",
+  "notes": "12 mm x 0.5 mm section, ref501 PSD (D50v 42 um, 15-75 um), 30 um layers, 40 mm/s, 2x dose, E_sim 1 MPa, w 0.57 mJ/m2, mu_pp 0.38, mu_pw 0.39, mu_r 0.085, e 0.47 (via damping x1.23: model); layer 1 of 6 planned (cal_steel_sheet finished 6 of 6; the cord baseline 6 of 6); single seed; the bed is still building up, so compare layer against layer, not with late-layer values"
  },
  {
   "ablation_id": "R2",
@@ -165,8 +269,8 @@
   "delta": -0.016,
   "label": "simulated",
   "source": "s3d.py (issue 502's spreading DEM) with issue 501 posterior_v1 medians",
-  "job_id": "16498053 (two-sided, steel), 16499771 (cord baseline)",
-  "notes": "12 mm x 0.5 mm section, ref501 PSD (D50v 42 um, 15-75 um), 30 um layers, 40 mm/s, 2x dose, E_sim 1 MPa, w 0.57 mJ/m2, mu_pp 0.38, mu_pw 0.39, mu_r 0.085, e 0.47 (via damping x1.23: model); layer 3 of 6 planned (the runs were cut short by the clock: 6 layers finished, 5 for the baseline); single seed; the bed is still building up, so these are not steady-state values"
+  "job_id": "16498053 (two-sided, steel), 16499771 (cord baseline); post 16503608, 16504651",
+  "notes": "12 mm x 0.5 mm section, ref501 PSD (D50v 42 um, 15-75 um), 30 um layers, 40 mm/s, 2x dose, E_sim 1 MPa, w 0.57 mJ/m2, mu_pp 0.38, mu_pw 0.39, mu_r 0.085, e 0.47 (via damping x1.23: model); layer 3 of 6 planned (cal_steel_sheet finished 6 of 6; the cord baseline 6 of 6); single seed; the bed is still building up, so compare layer against layer, not with late-layer values"
  },
  {
   "ablation_id": "R2",
@@ -178,8 +282,8 @@
   "delta": -9.725,
   "label": "simulated",
   "source": "s3d.py (issue 502's spreading DEM) with issue 501 posterior_v1 medians",
-  "job_id": "16498053 (two-sided, steel), 16499771 (cord baseline)",
-  "notes": "12 mm x 0.5 mm section, ref501 PSD (D50v 42 um, 15-75 um), 30 um layers, 40 mm/s, 2x dose, E_sim 1 MPa, w 0.57 mJ/m2, mu_pp 0.38, mu_pw 0.39, mu_r 0.085, e 0.47 (via damping x1.23: model); layer 3 of 6 planned (the runs were cut short by the clock: 6 layers finished, 5 for the baseline); single seed; the bed is still building up, so these are not steady-state values"
+  "job_id": "16498053 (two-sided, steel), 16499771 (cord baseline); post 16503608, 16504651",
+  "notes": "12 mm x 0.5 mm section, ref501 PSD (D50v 42 um, 15-75 um), 30 um layers, 40 mm/s, 2x dose, E_sim 1 MPa, w 0.57 mJ/m2, mu_pp 0.38, mu_pw 0.39, mu_r 0.085, e 0.47 (via damping x1.23: model); layer 3 of 6 planned (cal_steel_sheet finished 6 of 6; the cord baseline 6 of 6); single seed; the bed is still building up, so compare layer against layer, not with late-layer values"
  },
  {
   "ablation_id": "R2",
@@ -191,8 +295,8 @@
   "delta": 15.331,
   "label": "simulated",
   "source": "s3d.py (issue 502's spreading DEM) with issue 501 posterior_v1 medians",
-  "job_id": "16498053 (two-sided, steel), 16499771 (cord baseline)",
-  "notes": "12 mm x 0.5 mm section, ref501 PSD (D50v 42 um, 15-75 um), 30 um layers, 40 mm/s, 2x dose, E_sim 1 MPa, w 0.57 mJ/m2, mu_pp 0.38, mu_pw 0.39, mu_r 0.085, e 0.47 (via damping x1.23: model); layer 3 of 6 planned (the runs were cut short by the clock: 6 layers finished, 5 for the baseline); single seed; the bed is still building up, so these are not steady-state values"
+  "job_id": "16498053 (two-sided, steel), 16499771 (cord baseline); post 16503608, 16504651",
+  "notes": "12 mm x 0.5 mm section, ref501 PSD (D50v 42 um, 15-75 um), 30 um layers, 40 mm/s, 2x dose, E_sim 1 MPa, w 0.57 mJ/m2, mu_pp 0.38, mu_pw 0.39, mu_r 0.085, e 0.47 (via damping x1.23: model); layer 3 of 6 planned (cal_steel_sheet finished 6 of 6; the cord baseline 6 of 6); single seed; the bed is still building up, so compare layer against layer, not with late-layer values"
  },
  {
   "ablation_id": "R2",
@@ -204,8 +308,112 @@
   "delta": -2.562,
   "label": "simulated",
   "source": "s3d.py (issue 502's spreading DEM) with issue 501 posterior_v1 medians",
-  "job_id": "16498053 (two-sided, steel), 16499771 (cord baseline)",
-  "notes": "12 mm x 0.5 mm section, ref501 PSD (D50v 42 um, 15-75 um), 30 um layers, 40 mm/s, 2x dose, E_sim 1 MPa, w 0.57 mJ/m2, mu_pp 0.38, mu_pw 0.39, mu_r 0.085, e 0.47 (via damping x1.23: model); layer 3 of 6 planned (the runs were cut short by the clock: 6 layers finished, 5 for the baseline); single seed; the bed is still building up, so these are not steady-state values"
+  "job_id": "16498053 (two-sided, steel), 16499771 (cord baseline); post 16503608, 16504651",
+  "notes": "12 mm x 0.5 mm section, ref501 PSD (D50v 42 um, 15-75 um), 30 um layers, 40 mm/s, 2x dose, E_sim 1 MPa, w 0.57 mJ/m2, mu_pp 0.38, mu_pw 0.39, mu_r 0.085, e 0.47 (via damping x1.23: model); layer 3 of 6 planned (cal_steel_sheet finished 6 of 6; the cord baseline 6 of 6); single seed; the bed is still building up, so compare layer against layer, not with late-layer values"
+ },
+ {
+  "ablation_id": "R2",
+  "variant": "steel_blade",
+  "metric": "solid_per_step_layer5_calibrated",
+  "value": 0.4,
+  "unit": "solid laid / 30 um step",
+  "baseline_value": 0.395,
+  "delta": 0.005,
+  "label": "simulated",
+  "source": "s3d.py (issue 502's spreading DEM) with issue 501 posterior_v1 medians",
+  "job_id": "16498053 (two-sided, steel), 16499771 (cord baseline); post 16503608, 16504651",
+  "notes": "12 mm x 0.5 mm section, ref501 PSD (D50v 42 um, 15-75 um), 30 um layers, 40 mm/s, 2x dose, E_sim 1 MPa, w 0.57 mJ/m2, mu_pp 0.38, mu_pw 0.39, mu_r 0.085, e 0.47 (via damping x1.23: model); layer 5 of 6 planned (cal_steel_sheet finished 6 of 6; the cord baseline 6 of 6); single seed; the bed is still building up, so compare layer against layer, not with late-layer values"
+ },
+ {
+  "ablation_id": "R2",
+  "variant": "steel_blade",
+  "metric": "coverage_pct_layer5_calibrated",
+  "value": 38.917,
+  "unit": "% area",
+  "baseline_value": 45.372,
+  "delta": -6.455,
+  "label": "simulated",
+  "source": "s3d.py (issue 502's spreading DEM) with issue 501 posterior_v1 medians",
+  "job_id": "16498053 (two-sided, steel), 16499771 (cord baseline); post 16503608, 16504651",
+  "notes": "12 mm x 0.5 mm section, ref501 PSD (D50v 42 um, 15-75 um), 30 um layers, 40 mm/s, 2x dose, E_sim 1 MPa, w 0.57 mJ/m2, mu_pp 0.38, mu_pw 0.39, mu_r 0.085, e 0.47 (via damping x1.23: model); layer 5 of 6 planned (cal_steel_sheet finished 6 of 6; the cord baseline 6 of 6); single seed; the bed is still building up, so compare layer against layer, not with late-layer values"
+ },
+ {
+  "ablation_id": "R2",
+  "variant": "steel_blade",
+  "metric": "holes_pct_layer5_calibrated",
+  "value": 20.741,
+  "unit": "% area wider than D50",
+  "baseline_value": 14.779,
+  "delta": 5.963,
+  "label": "simulated",
+  "source": "s3d.py (issue 502's spreading DEM) with issue 501 posterior_v1 medians",
+  "job_id": "16498053 (two-sided, steel), 16499771 (cord baseline); post 16503608, 16504651",
+  "notes": "12 mm x 0.5 mm section, ref501 PSD (D50v 42 um, 15-75 um), 30 um layers, 40 mm/s, 2x dose, E_sim 1 MPa, w 0.57 mJ/m2, mu_pp 0.38, mu_pw 0.39, mu_r 0.085, e 0.47 (via damping x1.23: model); layer 5 of 6 planned (cal_steel_sheet finished 6 of 6; the cord baseline 6 of 6); single seed; the bed is still building up, so compare layer against layer, not with late-layer values"
+ },
+ {
+  "ablation_id": "R2",
+  "variant": "steel_blade",
+  "metric": "Sa_um_layer5_calibrated",
+  "value": 32.908,
+  "unit": "um",
+  "baseline_value": 29.634,
+  "delta": 3.274,
+  "label": "simulated",
+  "source": "s3d.py (issue 502's spreading DEM) with issue 501 posterior_v1 medians",
+  "job_id": "16498053 (two-sided, steel), 16499771 (cord baseline); post 16503608, 16504651",
+  "notes": "12 mm x 0.5 mm section, ref501 PSD (D50v 42 um, 15-75 um), 30 um layers, 40 mm/s, 2x dose, E_sim 1 MPa, w 0.57 mJ/m2, mu_pp 0.38, mu_pw 0.39, mu_r 0.085, e 0.47 (via damping x1.23: model); layer 5 of 6 planned (cal_steel_sheet finished 6 of 6; the cord baseline 6 of 6); single seed; the bed is still building up, so compare layer against layer, not with late-layer values"
+ },
+ {
+  "ablation_id": "R2",
+  "variant": "steel_blade",
+  "metric": "solid_per_step_layer6_calibrated",
+  "value": 0.665,
+  "unit": "solid laid / 30 um step",
+  "baseline_value": 0.691,
+  "delta": -0.027,
+  "label": "simulated",
+  "source": "s3d.py (issue 502's spreading DEM) with issue 501 posterior_v1 medians",
+  "job_id": "16498053 (two-sided, steel), 16499771 (cord baseline); post 16503608, 16504651",
+  "notes": "12 mm x 0.5 mm section, ref501 PSD (D50v 42 um, 15-75 um), 30 um layers, 40 mm/s, 2x dose, E_sim 1 MPa, w 0.57 mJ/m2, mu_pp 0.38, mu_pw 0.39, mu_r 0.085, e 0.47 (via damping x1.23: model); layer 6 of 6 planned (cal_steel_sheet finished 6 of 6; the cord baseline 6 of 6); single seed; the bed is still building up, so compare layer against layer, not with late-layer values"
+ },
+ {
+  "ablation_id": "R2",
+  "variant": "steel_blade",
+  "metric": "coverage_pct_layer6_calibrated",
+  "value": 56.603,
+  "unit": "% area",
+  "baseline_value": 59.379,
+  "delta": -2.776,
+  "label": "simulated",
+  "source": "s3d.py (issue 502's spreading DEM) with issue 501 posterior_v1 medians",
+  "job_id": "16498053 (two-sided, steel), 16499771 (cord baseline); post 16503608, 16504651",
+  "notes": "12 mm x 0.5 mm section, ref501 PSD (D50v 42 um, 15-75 um), 30 um layers, 40 mm/s, 2x dose, E_sim 1 MPa, w 0.57 mJ/m2, mu_pp 0.38, mu_pw 0.39, mu_r 0.085, e 0.47 (via damping x1.23: model); layer 6 of 6 planned (cal_steel_sheet finished 6 of 6; the cord baseline 6 of 6); single seed; the bed is still building up, so compare layer against layer, not with late-layer values"
+ },
+ {
+  "ablation_id": "R2",
+  "variant": "steel_blade",
+  "metric": "holes_pct_layer6_calibrated",
+  "value": 8.004,
+  "unit": "% area wider than D50",
+  "baseline_value": 4.96,
+  "delta": 3.044,
+  "label": "simulated",
+  "source": "s3d.py (issue 502's spreading DEM) with issue 501 posterior_v1 medians",
+  "job_id": "16498053 (two-sided, steel), 16499771 (cord baseline); post 16503608, 16504651",
+  "notes": "12 mm x 0.5 mm section, ref501 PSD (D50v 42 um, 15-75 um), 30 um layers, 40 mm/s, 2x dose, E_sim 1 MPa, w 0.57 mJ/m2, mu_pp 0.38, mu_pw 0.39, mu_r 0.085, e 0.47 (via damping x1.23: model); layer 6 of 6 planned (cal_steel_sheet finished 6 of 6; the cord baseline 6 of 6); single seed; the bed is still building up, so compare layer against layer, not with late-layer values"
+ },
+ {
+  "ablation_id": "R2",
+  "variant": "steel_blade",
+  "metric": "Sa_um_layer6_calibrated",
+  "value": 31.676,
+  "unit": "um",
+  "baseline_value": 27.483,
+  "delta": 4.194,
+  "label": "simulated",
+  "source": "s3d.py (issue 502's spreading DEM) with issue 501 posterior_v1 medians",
+  "job_id": "16498053 (two-sided, steel), 16499771 (cord baseline); post 16503608, 16504651",
+  "notes": "12 mm x 0.5 mm section, ref501 PSD (D50v 42 um, 15-75 um), 30 um layers, 40 mm/s, 2x dose, E_sim 1 MPa, w 0.57 mJ/m2, mu_pp 0.38, mu_pw 0.39, mu_r 0.085, e 0.47 (via damping x1.23: model); layer 6 of 6 planned (cal_steel_sheet finished 6 of 6; the cord baseline 6 of 6); single seed; the bed is still building up, so compare layer against layer, not with late-layer values"
  },
  {
   "ablation_id": "R3",
@@ -217,8 +425,8 @@
   "delta": 0.005,
   "label": "simulated",
   "source": "s3d.py (issue 502's spreading DEM) with issue 501 posterior_v1 medians",
-  "job_id": "16498053 (two-sided, steel), 16499771 (cord baseline)",
-  "notes": "12 mm x 0.5 mm section, ref501 PSD (D50v 42 um, 15-75 um), 30 um layers, 40 mm/s, 2x dose, E_sim 1 MPa, w 0.57 mJ/m2, mu_pp 0.38, mu_pw 0.39, mu_r 0.085, e 0.47 (via damping x1.23: model); layer 1 of 6 planned (the runs were cut short by the clock: 5 layers finished, 5 for the baseline); single seed; the bed is still building up, so these are not steady-state values"
+  "job_id": "16498053 (two-sided, steel), 16499771 (cord baseline); post 16503608, 16504651",
+  "notes": "12 mm x 0.5 mm section, ref501 PSD (D50v 42 um, 15-75 um), 30 um layers, 40 mm/s, 2x dose, E_sim 1 MPa, w 0.57 mJ/m2, mu_pp 0.38, mu_pw 0.39, mu_r 0.085, e 0.47 (via damping x1.23: model); layer 1 of 6 planned (cal_cord_two-sided finished 5 of 6, cut short by the clock; the cord baseline 6 of 6); single seed; the bed is still building up, so compare layer against layer, not with late-layer values"
  },
  {
   "ablation_id": "R3",
@@ -230,8 +438,8 @@
   "delta": 0.558,
   "label": "simulated",
   "source": "s3d.py (issue 502's spreading DEM) with issue 501 posterior_v1 medians",
-  "job_id": "16498053 (two-sided, steel), 16499771 (cord baseline)",
-  "notes": "12 mm x 0.5 mm section, ref501 PSD (D50v 42 um, 15-75 um), 30 um layers, 40 mm/s, 2x dose, E_sim 1 MPa, w 0.57 mJ/m2, mu_pp 0.38, mu_pw 0.39, mu_r 0.085, e 0.47 (via damping x1.23: model); layer 1 of 6 planned (the runs were cut short by the clock: 5 layers finished, 5 for the baseline); single seed; the bed is still building up, so these are not steady-state values"
+  "job_id": "16498053 (two-sided, steel), 16499771 (cord baseline); post 16503608, 16504651",
+  "notes": "12 mm x 0.5 mm section, ref501 PSD (D50v 42 um, 15-75 um), 30 um layers, 40 mm/s, 2x dose, E_sim 1 MPa, w 0.57 mJ/m2, mu_pp 0.38, mu_pw 0.39, mu_r 0.085, e 0.47 (via damping x1.23: model); layer 1 of 6 planned (cal_cord_two-sided finished 5 of 6, cut short by the clock; the cord baseline 6 of 6); single seed; the bed is still building up, so compare layer against layer, not with late-layer values"
  },
  {
   "ablation_id": "R3",
@@ -243,8 +451,8 @@
   "delta": -1.46,
   "label": "simulated",
   "source": "s3d.py (issue 502's spreading DEM) with issue 501 posterior_v1 medians",
-  "job_id": "16498053 (two-sided, steel), 16499771 (cord baseline)",
-  "notes": "12 mm x 0.5 mm section, ref501 PSD (D50v 42 um, 15-75 um), 30 um layers, 40 mm/s, 2x dose, E_sim 1 MPa, w 0.57 mJ/m2, mu_pp 0.38, mu_pw 0.39, mu_r 0.085, e 0.47 (via damping x1.23: model); layer 1 of 6 planned (the runs were cut short by the clock: 5 layers finished, 5 for the baseline); single seed; the bed is still building up, so these are not steady-state values"
+  "job_id": "16498053 (two-sided, steel), 16499771 (cord baseline); post 16503608, 16504651",
+  "notes": "12 mm x 0.5 mm section, ref501 PSD (D50v 42 um, 15-75 um), 30 um layers, 40 mm/s, 2x dose, E_sim 1 MPa, w 0.57 mJ/m2, mu_pp 0.38, mu_pw 0.39, mu_r 0.085, e 0.47 (via damping x1.23: model); layer 1 of 6 planned (cal_cord_two-sided finished 5 of 6, cut short by the clock; the cord baseline 6 of 6); single seed; the bed is still building up, so compare layer against layer, not with late-layer values"
  },
  {
   "ablation_id": "R3",
@@ -256,8 +464,8 @@
   "delta": -0.015,
   "label": "simulated",
   "source": "s3d.py (issue 502's spreading DEM) with issue 501 posterior_v1 medians",
-  "job_id": "16498053 (two-sided, steel), 16499771 (cord baseline)",
-  "notes": "12 mm x 0.5 mm section, ref501 PSD (D50v 42 um, 15-75 um), 30 um layers, 40 mm/s, 2x dose, E_sim 1 MPa, w 0.57 mJ/m2, mu_pp 0.38, mu_pw 0.39, mu_r 0.085, e 0.47 (via damping x1.23: model); layer 1 of 6 planned (the runs were cut short by the clock: 5 layers finished, 5 for the baseline); single seed; the bed is still building up, so these are not steady-state values"
+  "job_id": "16498053 (two-sided, steel), 16499771 (cord baseline); post 16503608, 16504651",
+  "notes": "12 mm x 0.5 mm section, ref501 PSD (D50v 42 um, 15-75 um), 30 um layers, 40 mm/s, 2x dose, E_sim 1 MPa, w 0.57 mJ/m2, mu_pp 0.38, mu_pw 0.39, mu_r 0.085, e 0.47 (via damping x1.23: model); layer 1 of 6 planned (cal_cord_two-sided finished 5 of 6, cut short by the clock; the cord baseline 6 of 6); single seed; the bed is still building up, so compare layer against layer, not with late-layer values"
  },
  {
   "ablation_id": "R3",
@@ -269,8 +477,8 @@
   "delta": 0.003,
   "label": "simulated",
   "source": "s3d.py (issue 502's spreading DEM) with issue 501 posterior_v1 medians",
-  "job_id": "16498053 (two-sided, steel), 16499771 (cord baseline)",
-  "notes": "12 mm x 0.5 mm section, ref501 PSD (D50v 42 um, 15-75 um), 30 um layers, 40 mm/s, 2x dose, E_sim 1 MPa, w 0.57 mJ/m2, mu_pp 0.38, mu_pw 0.39, mu_r 0.085, e 0.47 (via damping x1.23: model); layer 3 of 6 planned (the runs were cut short by the clock: 5 layers finished, 5 for the baseline); single seed; the bed is still building up, so these are not steady-state values"
+  "job_id": "16498053 (two-sided, steel), 16499771 (cord baseline); post 16503608, 16504651",
+  "notes": "12 mm x 0.5 mm section, ref501 PSD (D50v 42 um, 15-75 um), 30 um layers, 40 mm/s, 2x dose, E_sim 1 MPa, w 0.57 mJ/m2, mu_pp 0.38, mu_pw 0.39, mu_r 0.085, e 0.47 (via damping x1.23: model); layer 3 of 6 planned (cal_cord_two-sided finished 5 of 6, cut short by the clock; the cord baseline 6 of 6); single seed; the bed is still building up, so compare layer against layer, not with late-layer values"
  },
  {
   "ablation_id": "R3",
@@ -282,8 +490,8 @@
   "delta": -3.44,
   "label": "simulated",
   "source": "s3d.py (issue 502's spreading DEM) with issue 501 posterior_v1 medians",
-  "job_id": "16498053 (two-sided, steel), 16499771 (cord baseline)",
-  "notes": "12 mm x 0.5 mm section, ref501 PSD (D50v 42 um, 15-75 um), 30 um layers, 40 mm/s, 2x dose, E_sim 1 MPa, w 0.57 mJ/m2, mu_pp 0.38, mu_pw 0.39, mu_r 0.085, e 0.47 (via damping x1.23: model); layer 3 of 6 planned (the runs were cut short by the clock: 5 layers finished, 5 for the baseline); single seed; the bed is still building up, so these are not steady-state values"
+  "job_id": "16498053 (two-sided, steel), 16499771 (cord baseline); post 16503608, 16504651",
+  "notes": "12 mm x 0.5 mm section, ref501 PSD (D50v 42 um, 15-75 um), 30 um layers, 40 mm/s, 2x dose, E_sim 1 MPa, w 0.57 mJ/m2, mu_pp 0.38, mu_pw 0.39, mu_r 0.085, e 0.47 (via damping x1.23: model); layer 3 of 6 planned (cal_cord_two-sided finished 5 of 6, cut short by the clock; the cord baseline 6 of 6); single seed; the bed is still building up, so compare layer against layer, not with late-layer values"
  },
  {
   "ablation_id": "R3",
@@ -295,8 +503,8 @@
   "delta": 3.389,
   "label": "simulated",
   "source": "s3d.py (issue 502's spreading DEM) with issue 501 posterior_v1 medians",
-  "job_id": "16498053 (two-sided, steel), 16499771 (cord baseline)",
-  "notes": "12 mm x 0.5 mm section, ref501 PSD (D50v 42 um, 15-75 um), 30 um layers, 40 mm/s, 2x dose, E_sim 1 MPa, w 0.57 mJ/m2, mu_pp 0.38, mu_pw 0.39, mu_r 0.085, e 0.47 (via damping x1.23: model); layer 3 of 6 planned (the runs were cut short by the clock: 5 layers finished, 5 for the baseline); single seed; the bed is still building up, so these are not steady-state values"
+  "job_id": "16498053 (two-sided, steel), 16499771 (cord baseline); post 16503608, 16504651",
+  "notes": "12 mm x 0.5 mm section, ref501 PSD (D50v 42 um, 15-75 um), 30 um layers, 40 mm/s, 2x dose, E_sim 1 MPa, w 0.57 mJ/m2, mu_pp 0.38, mu_pw 0.39, mu_r 0.085, e 0.47 (via damping x1.23: model); layer 3 of 6 planned (cal_cord_two-sided finished 5 of 6, cut short by the clock; the cord baseline 6 of 6); single seed; the bed is still building up, so compare layer against layer, not with late-layer values"
  },
  {
   "ablation_id": "R3",
@@ -308,59 +516,59 @@
   "delta": 0.846,
   "label": "simulated",
   "source": "s3d.py (issue 502's spreading DEM) with issue 501 posterior_v1 medians",
-  "job_id": "16498053 (two-sided, steel), 16499771 (cord baseline)",
-  "notes": "12 mm x 0.5 mm section, ref501 PSD (D50v 42 um, 15-75 um), 30 um layers, 40 mm/s, 2x dose, E_sim 1 MPa, w 0.57 mJ/m2, mu_pp 0.38, mu_pw 0.39, mu_r 0.085, e 0.47 (via damping x1.23: model); layer 3 of 6 planned (the runs were cut short by the clock: 5 layers finished, 5 for the baseline); single seed; the bed is still building up, so these are not steady-state values"
+  "job_id": "16498053 (two-sided, steel), 16499771 (cord baseline); post 16503608, 16504651",
+  "notes": "12 mm x 0.5 mm section, ref501 PSD (D50v 42 um, 15-75 um), 30 um layers, 40 mm/s, 2x dose, E_sim 1 MPa, w 0.57 mJ/m2, mu_pp 0.38, mu_pw 0.39, mu_r 0.085, e 0.47 (via damping x1.23: model); layer 3 of 6 planned (cal_cord_two-sided finished 5 of 6, cut short by the clock; the cord baseline 6 of 6); single seed; the bed is still building up, so compare layer against layer, not with late-layer values"
  },
  {
-  "ablation_id": "R2",
-  "variant": "steel_blade",
+  "ablation_id": "R3",
+  "variant": "two_sided_recoat",
   "metric": "solid_per_step_layer5_calibrated",
-  "value": 0.4,
+  "value": 0.392,
   "unit": "solid laid / 30 um step",
-  "baseline_value": "",
-  "delta": "",
+  "baseline_value": 0.395,
+  "delta": -0.003,
   "label": "simulated",
   "source": "s3d.py (issue 502's spreading DEM) with issue 501 posterior_v1 medians",
-  "job_id": "16498053",
-  "notes": "12 mm x 0.5 mm section, ref501 PSD (D50v 42 um, 15-75 um), 30 um layers, 40 mm/s, 2x dose, E_sim 1 MPa, w 0.57 mJ/m2, mu_pp 0.38, mu_pw 0.39, mu_r 0.085, e 0.47 (via damping x1.23: model); steel's 5th layer (the cord cases had not reached it): the coverage and holes were still improving each layer"
+  "job_id": "16498053 (two-sided, steel), 16499771 (cord baseline); post 16503608, 16504651",
+  "notes": "12 mm x 0.5 mm section, ref501 PSD (D50v 42 um, 15-75 um), 30 um layers, 40 mm/s, 2x dose, E_sim 1 MPa, w 0.57 mJ/m2, mu_pp 0.38, mu_pw 0.39, mu_r 0.085, e 0.47 (via damping x1.23: model); layer 5 of 6 planned (cal_cord_two-sided finished 5 of 6, cut short by the clock; the cord baseline 6 of 6); single seed; the bed is still building up, so compare layer against layer, not with late-layer values"
  },
  {
-  "ablation_id": "R2",
-  "variant": "steel_blade",
+  "ablation_id": "R3",
+  "variant": "two_sided_recoat",
   "metric": "coverage_pct_layer5_calibrated",
-  "value": 38.917,
+  "value": 41.335,
   "unit": "% area",
-  "baseline_value": "",
-  "delta": "",
+  "baseline_value": 45.372,
+  "delta": -4.037,
   "label": "simulated",
   "source": "s3d.py (issue 502's spreading DEM) with issue 501 posterior_v1 medians",
-  "job_id": "16498053",
-  "notes": "12 mm x 0.5 mm section, ref501 PSD (D50v 42 um, 15-75 um), 30 um layers, 40 mm/s, 2x dose, E_sim 1 MPa, w 0.57 mJ/m2, mu_pp 0.38, mu_pw 0.39, mu_r 0.085, e 0.47 (via damping x1.23: model); steel's 5th layer (the cord cases had not reached it): the coverage and holes were still improving each layer"
+  "job_id": "16498053 (two-sided, steel), 16499771 (cord baseline); post 16503608, 16504651",
+  "notes": "12 mm x 0.5 mm section, ref501 PSD (D50v 42 um, 15-75 um), 30 um layers, 40 mm/s, 2x dose, E_sim 1 MPa, w 0.57 mJ/m2, mu_pp 0.38, mu_pw 0.39, mu_r 0.085, e 0.47 (via damping x1.23: model); layer 5 of 6 planned (cal_cord_two-sided finished 5 of 6, cut short by the clock; the cord baseline 6 of 6); single seed; the bed is still building up, so compare layer against layer, not with late-layer values"
  },
  {
-  "ablation_id": "R2",
-  "variant": "steel_blade",
+  "ablation_id": "R3",
+  "variant": "two_sided_recoat",
   "metric": "holes_pct_layer5_calibrated",
-  "value": 20.741,
+  "value": 15.414,
   "unit": "% area wider than D50",
-  "baseline_value": "",
-  "delta": "",
+  "baseline_value": 14.779,
+  "delta": 0.635,
   "label": "simulated",
   "source": "s3d.py (issue 502's spreading DEM) with issue 501 posterior_v1 medians",
-  "job_id": "16498053",
-  "notes": "12 mm x 0.5 mm section, ref501 PSD (D50v 42 um, 15-75 um), 30 um layers, 40 mm/s, 2x dose, E_sim 1 MPa, w 0.57 mJ/m2, mu_pp 0.38, mu_pw 0.39, mu_r 0.085, e 0.47 (via damping x1.23: model); steel's 5th layer (the cord cases had not reached it): the coverage and holes were still improving each layer"
+  "job_id": "16498053 (two-sided, steel), 16499771 (cord baseline); post 16503608, 16504651",
+  "notes": "12 mm x 0.5 mm section, ref501 PSD (D50v 42 um, 15-75 um), 30 um layers, 40 mm/s, 2x dose, E_sim 1 MPa, w 0.57 mJ/m2, mu_pp 0.38, mu_pw 0.39, mu_r 0.085, e 0.47 (via damping x1.23: model); layer 5 of 6 planned (cal_cord_two-sided finished 5 of 6, cut short by the clock; the cord baseline 6 of 6); single seed; the bed is still building up, so compare layer against layer, not with late-layer values"
  },
  {
-  "ablation_id": "R2",
-  "variant": "steel_blade",
+  "ablation_id": "R3",
+  "variant": "two_sided_recoat",
   "metric": "Sa_um_layer5_calibrated",
-  "value": 32.908,
+  "value": 29.595,
   "unit": "um",
-  "baseline_value": "",
-  "delta": "",
+  "baseline_value": 29.634,
+  "delta": -0.039,
   "label": "simulated",
   "source": "s3d.py (issue 502's spreading DEM) with issue 501 posterior_v1 medians",
-  "job_id": "16498053",
-  "notes": "12 mm x 0.5 mm section, ref501 PSD (D50v 42 um, 15-75 um), 30 um layers, 40 mm/s, 2x dose, E_sim 1 MPa, w 0.57 mJ/m2, mu_pp 0.38, mu_pw 0.39, mu_r 0.085, e 0.47 (via damping x1.23: model); steel's 5th layer (the cord cases had not reached it): the coverage and holes were still improving each layer"
+  "job_id": "16498053 (two-sided, steel), 16499771 (cord baseline); post 16503608, 16504651",
+  "notes": "12 mm x 0.5 mm section, ref501 PSD (D50v 42 um, 15-75 um), 30 um layers, 40 mm/s, 2x dose, E_sim 1 MPa, w 0.57 mJ/m2, mu_pp 0.38, mu_pw 0.39, mu_r 0.085, e 0.47 (via damping x1.23: model); layer 5 of 6 planned (cal_cord_two-sided finished 5 of 6, cut short by the clock; the cord baseline 6 of 6); single seed; the bed is still building up, so compare layer against layer, not with late-layer values"
  }
 ]
