@@ -165,7 +165,7 @@ E466), a fit check, then installation and inspection at the next depot visit, as
 ## P6-horn: printed aluminum feed horns and waveguides
 
 **Fits:** microwave-sounder builders and RF hardware makers. Top targets: Weather Stream (Orbital Micro Systems,
-Boulder, CO; 118 and 183 GHz sounders, NOAA award in Aug 2026), Optisys (Salt Lake County, UT), Custom Microwave
+Boulder, CO; 118 and 183 GHz sounders, NOAA award in Aug 2026), Optisys (Salt Lake City, UT), Custom Microwave
 (Longmont, CO). For the horn's own team (CU Boulder) and for NIST, use the P1 NASA variant's wording: a useful
 reference, and what they could offer (drawings, range time).
 

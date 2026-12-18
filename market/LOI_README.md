@@ -27,7 +27,7 @@ are likelihood x value.
 | 2 | Space Dynamics Laboratory, North Logan | P2 (20), P6 (8) | designed and qualified the anchor tank (2024); also ran ground operations for microwave-sounder CubeSats, and has vibration and thermal-vacuum chambers for its own missions |
 | 3 | Weather Stream (Orbital Micro Systems), Boulder | P6 (20) | builds 118 and 183 GHz small-satellite sounders, the anchor horn's band, with a NOAA award from Aug 2026 |
 | 4 | Agile Space Industries, Durango | P1 (16), P2 (16) | prints thruster and preburner hardware, makes propellant tanks, and runs hot-fire stands for outside customers |
-| 5 | Optisys, Salt Lake County | P6 (16) | prints aluminum antennas and waveguides; pitch the lab as an alloy and process partner, not a rival supplier |
+| 5 | Optisys, Salt Lake City | P6 (16) | prints aluminum antennas and waveguides; pitch the lab as an alloy and process partner, not a rival supplier |
 | 6 | University of Colorado Boulder, PolarCube team | P6 (16) | designed the anchor horn and co-authored its 2017 NIST measurement |
 | 7 | Ursa Major, Berthoud | P1 (16) | prints and hot-fires its own engines; keeps injector designs in-house, so ask for requirements and test data |
 | 8 | AFLCMC F-22 Division (program director and product support manager at Hill since 2020) | P5 (15) | the office that would sign an AFWERX Phase II Government Engagement Memorandum for the bracket |
@@ -46,7 +46,7 @@ because its letter would be general, but it is an easy ask and can introduce the
 |---|---|---|---|---|---|
 | `P1-injector` (10) | Agile Space Industries (16) | Ursa Major (16) | NASA Marshall (15) | Sierra Space (12) | Phantom Space (12) |
 | `P2-tank` (11) | Space Dynamics Laboratory (20) | Agile Space Industries (16) | Orbit Fab (12) | True Anomaly (12) | Velo3D (12) |
-| `P3-fuelnozzle` (9) | Williams International (12) | Woodward (12) | Beehive Industries (12) | Parker Aerospace (12) | Collins Aerospace (RTX) (10) |
+| `P3-fuelnozzle` (9) | Williams International (12) | Woodward (12) | Beehive Industries (12) | Honeywell Aerospace (12) | Parker Aerospace (12) |
 | `P4-pylonbracket` (10) | Ogden ALC (574th AMXS and RAPID) (16) | Wichita State's NIAR (16) | Barnes Aerospace (12) | Norsk Titanium (12) | Airbus (10) |
 | `P5-kickbracket` (9) | Ogden ALC, 574th AMXS (F-22 depot) (20) | Ogden ALC, RAPID lab (16) | AFLCMC F-22 Division (15) | KIHOMAC (12) | Lockheed Martin F-22 Sustainment (10) |
 | `P6-horn` (9) | Weather Stream (Orbital Micro Systems) (20) | Optisys (16) | University of Colorado Boulder (16) | Custom Microwave (12) | NIST Boulder (12) |

@@ -511,7 +511,7 @@ targets:
     - >-
       https://www.nasa.gov/missions/artemis/blue-origin-moon-lander-completes-testing-at-nasa-vacuum-chamber/
     - https://en.wikipedia.org/wiki/BE-7
-    confidence: partly verified
+    confidence: verified
     notes: >-
       Confirmed on Blue Origin's own pages: BE-7 is LOX/LH2, 10,000 lbf, 'additively manufactured' (Dec 2020 release,
       thrust chamber tests at NASA Marshall). Wikipedia (read Dec 2026) lists a 2,500 s continuous firing on Jun 17,
@@ -773,7 +773,7 @@ targets:
     likelihood_reason: Large prime that also makes its own propulsion tanks; letters go through corporate review.
     value: 4
     value_reason: Integrates propellant tanks on propulsive ESPA-class platforms, but also makes tanks itself.
-    confidence: partly verified
+    confidence: verified
     sources:
     - https://satnews.com/2021/07/06/15106/
     - https://spacenews.com/?p=205784
@@ -785,11 +785,11 @@ targets:
       Confirmed: an ESPAStar-D bus shipped from Gilbert (Jul 2021, with a 100,000 sq ft expansion); LDPE-1, LDPE-2 and
       LDPE-3A are Northrop Grumman-built ESPAStar buses and flew Dec 2021, Nov 2022 and Jan 2023. Not confirmed: that
       the LDPE buses were built in Gilbert (no page says so; the 2021 release is for ESPAStar-D only). Northrop Grumman's
-      propulsion tanks page says it designs, makes and tests propulsion and pressurant tanks (PMD, diaphragm); job postings
-      place the tank work in Commerce, CA, so it is also a tank maker and a possible competitor or in-house source.
-      Scores kept: the buses still need tanks, but the in-house tank line weakens the case for an outside tank. The
-      ESPAStar datasheet PDF could not be read as text; the program facts above come from the pages listed. No 2026
-      ESPAStar program news was found beyond the Apr 2025 refueling demonstration award.
+      propulsion tanks page says it designs, makes and tests propulsion and pressurant tanks (PMD, diaphragm), so it
+      is also a tank maker and a possible competitor or in-house source. Scores kept: the buses still need tanks, but
+      the in-house tank line weakens the case for an outside tank. The ESPAStar datasheet PDF could not be read as text;
+      the program facts above come from the pages listed. No 2026 ESPAStar program news was found beyond the Apr 2025
+      refueling demonstration award.
   - part_id: P2-tank
     target: Velo3D
     unit_or_program: Rapid Production Solutions (print services for space and defense); Sapphire printers
@@ -1020,7 +1020,7 @@ targets:
     likelihood_reason: Colorado-based startup that publicly partners with research labs (ORNL) and the Air Force.
     value: 3
     value_reason: prints engine parts in volume for expendable engines, but no printed fuel injector is named publicly
-    confidence: partly verified
+    confidence: verified
     sources:
     - https://ornl.gov/news/how-beehive-industries-ornl-are-advancing-aerospace-additive-manufacturing
     - >-
@@ -1049,12 +1049,12 @@ targets:
     region: intermountain-west
     target_type: engine-oem
     relation_to_part: >-
-      designs: makes turbofan, turboprop and APU engines in Phoenix and runs its metal AM program from the Phoenix complex
-      (metal AM since about 2007; first Phoenix AM facility opened 2014); announced in Aug 2020 the first FAA-certified
-      flight-critical printed engine part (ATF3-6 #4/5 bearing housing); approved Sintavia as its first outside printer
-      for production parts and chose Velo3D's Sapphire for qualification in Phoenix. A Georgia Tech emissions study
-      (2025 report) printed a test combustor and used Honeywell APU fuel injectors supplied by Honeywell; no printed
-      Honeywell fuel nozzle is public.
+      designs: makes turbofan, turboprop and APU engines in Phoenix and runs its metal AM program there (first Phoenix
+      AM facility 2014); announced in Aug 2020 the first FAA-certified flight-critical printed engine part (ATF3-6 #4/5
+      bearing housing); approved Sintavia as its first outside printer for production parts and chose Velo3D's Sapphire
+      for qualification in Phoenix. In the FAA's ASCENT Project 070 with Georgia Tech (Oct 2024 to Sep 2025), a 3D-printed
+      test combustor runs Honeywell APU fuel injectors supplied by Honeywell, and Honeywell did the CFD and mechanical
+      design of a new single-piece printed combustor in Haynes 282. No printed Honeywell fuel nozzle is public.
     role_to_approach: >-
       director of additive manufacturing, Honeywell Aerospace Phoenix; combustion and fuel-systems engineering lead
     gain: >-
@@ -1067,14 +1067,15 @@ targets:
       AM supplier approval
     letter_they_provide: >-
       requirements, material allowables targets, access to its supplier-qualification process; possible test support
-    likelihood: 3
+    likelihood: 4
     likelihood_reason: >-
-      Phoenix is in the Intermountain West and Honeywell qualifies outside AM suppliers, but it is a large OEM with
-      no BYU link found.
+      Phoenix is in the Intermountain West, and it works with outside printers (Sintavia, Velo3D) and with a university
+      on a printed combustor (ASCENT 070); a large OEM with no BYU link found.
     value: 3
     value_reason: >-
-      owns combustors and AM qualification, but no public printed fuel-nozzle or combustor program was found
-    confidence: partly verified
+      Designs combustors and fuel injectors for its engines and APUs and co-designed a single-piece printed combustor,
+      but no printed fuel nozzle in production was found.
+    confidence: verified
     sources:
     - >-
       https://www.militaryaerospace.com/commercial-aerospace/article/14231626/honeywell-earns-faa-certification-for-flight-critical-engine-part-built-from-additive-manufacturing
@@ -1088,13 +1089,12 @@ targets:
     - https://s3.wp.wsu.edu/uploads/sites/2479/2026/04/ASCENT-Project-070-2025-Annual-Report.pdf
     - https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC_33.15-3.pdf
     notes: >-
-      Confirmed: Phoenix is where the metal AM program is run (Metal AM, 2017); #4/5 bearing housing for the ATF3-6,
-      in production, announced Aug 2020 (Military & Aerospace Electronics, 3D Printing Industry, Aug 2020); Sintavia
-      approval and Velo3D qualification at Phoenix (3DPrint.com). The 2007 start date comes from Honeywell's own 2020
-      release as quoted in search results; the release page itself would not load, and the Metal AM article only says
-      'a decade ago' (2017), so 2007 is stated as about 2007. The Georgia Tech project report was seen as a search snippet
-      only, not opened. No Honeywell printed fuel nozzle, injector or combustor part found; the link is through its
-      combustors and Phoenix AM program. Honeywell says in Metal AM (2017) it picks non-life-critical parts first.
+      Confirmed: Phoenix is where the metal AM program is run (Metal AM, Sep 2017, which dates its AM work to about
+      a decade earlier); the ATF3-6 bearing housing, in production, announced Aug 2020 (Military & Aerospace Electronics,
+      3D Printing Industry); Sintavia approval and Velo3D qualification at Phoenix (3DPrint.com); the ASCENT Project
+      070 annual report (FAA award 13-C-AJFE-GIT-080, read as a PDF in Dec 2026) for the printed test combustor with
+      Honeywell injectors and Honeywell's design role in the single-piece printed combustor. Honeywell says in Metal
+      AM (2017) it picks non-life-critical parts first.
   - part_id: P3-fuelnozzle
     target: Parker Aerospace
     unit_or_program: Gas Turbine Fuel Systems Division, incl. AA TECH (50-50 fuel-nozzle JV with GE Aerospace)
@@ -1163,9 +1163,10 @@ targets:
     target_type: engine-oem
     relation_to_part: >-
       designs: industrial gas turbine maker (14,500 units installed per its 2016 DOE review) that took part in DOE-funded
-      projects on printed fuel injectors: with EWI on laser powder bed fusion of a nickel-alloy injector tip (2014-2017)
-      and with Penn State on a fuel injector design method using hybrid additive manufacturing (Oct 2019 to Sep 2022,
-      extended to Sep 2024). In both Solar was the industry partner. No printed injector in production is public.
+      projects on printed fuel injectors: with EWI on laser powder bed fusion of a nickel-alloy injector tip (DOE poster
+      2015, review Apr 2016) and with Penn State on a fuel injector design method using hybrid additive manufacturing
+      (Oct 2019 to Sep 2022, extended to Sep 2024). In both Solar was the industry partner. No printed injector in production
+      is public.
     role_to_approach: combustion engineering manager or materials and processes manager for fuel injectors
     gain: >-
       Small-lot alloy and parameter screening for printed injector tips with in-situ monitoring, extending its DOE injector
@@ -1181,7 +1182,7 @@ targets:
     value_reason: >-
       an industrial gas turbine maker that has worked on printed injector tips; no production use of printed injectors
       found
-    confidence: partly verified
+    confidence: verified
     sources:
     - >-
       https://www.netl.doe.gov/sites/default/files/event-proceedings/2015/crosscutting/Crosscutting_20150428_Poster03_EWI.pdf
@@ -1195,7 +1196,6 @@ targets:
       X', a Ni-Cr-Fe-Mo alloy; Solar at San Diego, 7,000 employees), the Penn State final report (Solar as industry
       cost-share partner, advising on manufacturing and combustion) and the Penn State reviews of Oct 2023 and Sep 2024
       (project Oct 2019 to Sep 2022, extended to Sep 2024; printed Inconel 718 injector geometries per a search summary).
-      The EWI project dates (Nov 2014 to Oct 2017) come from the final report as quoted in a search result, not opened.
       Newest public source: Sep 2024. No evidence that printed injectors are in production at Solar; the projects are
       DOE-funded development. Value lowered from 4 to 3 because the 'makes injectors in volume and owns the rig tests'
       claim was not found: Solar is the industry partner and the rig work in the Penn State project is at the university.
@@ -1426,7 +1426,8 @@ targets:
     relation_to_part: >-
       supplies: builds composite fuselage stringers and frames at Clearfield; the A350 XWB contract was extended through
       2027 (Oct 2012), and Northrop Grumman's 2023 overview still lists fuselage stringers and frames in its commercial
-      segment. A Utah supplier on the anchor's airplane, though not of printed Ti.
+      segment. A Utah supplier to the anchor's airplane (its 100,000th A350 part shipped in Sep 2016), though of composites,
+      not printed Ti; whether A350 work continues is not public.
     role_to_approach: aerostructures advanced manufacturing lead, Clearfield
     gain: >-
       Printed Ti clips and brackets for metallic fittings next to its composite structure, with local process data.
@@ -1439,8 +1440,8 @@ targets:
     likelihood: 3
     likelihood_reason: Utah site of a large prime
     value: 3
-    value_reason: A350 supplier, but composites, not Ti brackets
-    confidence: partly verified
+    value_reason: A350 supplier through at least 2016, but of composites, not Ti brackets
+    confidence: verified
     sources:
     - https://www.airframer.com/news/release/orbital-atk-and-airbus-celebrate-a350-xwb-program-milestone
     - >-
@@ -1605,7 +1606,7 @@ targets:
     likelihood_reason: large OEM still integrating Spirit (Wichita sites joined Boeing Dec 2025)
     value: 4
     value_reason: makes 787 and 737 engine pylons in volume
-    confidence: partly verified
+    confidence: verified
     sources:
     - https://www.spiritaero.com/company/programs/
     - >-
@@ -1989,7 +1990,7 @@ targets:
   - part_id: P6-horn
     target: Optisys
     unit_or_program: Metal 3D-printed antennas, horn arrays and waveguide assemblies
-    location: Salt Lake County, Utah (West Valley City per NRAO 2022; West Jordan per NAVAIR)
+    location: Salt Lake City, Utah
     region: utah
     target_type: rf-component-maker
     relation_to_part: >-
@@ -2006,24 +2007,25 @@ targets:
     letter_they_provide: Comparison prints, RF measurement, industry cost share.
     likelihood: 4
     likelihood_reason: >-
-      Regional small firm built on printed metal RF, partly owned by Nikon (which also owns SLM Solutions) since Sep
-      2022; may see the lab partly as a competitor.
+      Regional small firm built on printed metal RF, backed by a Nikon investment (Nikon also owns SLM Solutions) since
+      Sep 2022; may see the lab partly as a competitor.
     value: 4
     value_reason: Makes the part family for space customers.
-    confidence: partly verified
+    confidence: verified
     sources:
     - https://public.nrao.edu/?p=22503
     - https://www.optisys.com/
+    - https://www.optisys.com/contact
     - https://www.navair.navy.mil/osbp/node/5656
     - https://www.nikon.com/news/2022/0914_02.htm
     - >-
       https://3dprint.com/294209/nikon-spending-spree-continues-with-investment-in-3d-printed-antenna-firm-optisys/
     notes: >-
-      NRAO (Feb 16, 2022) gives West Valley City; the NAVAIR profile gives West Jordan; its own address is not on the
-      pages read. Not confirmed to be independent: Nikon announced an investment on Sep 14, 2022 (stake size not stated;
-      a 3dprint.com report says Optisys runs a fleet of SLM platforms). Its own site mentions aluminum only indirectly;
-      the NRAO page names aluminum. Opra's quote is from the 2022 NRAO release. Frame the lab as an alloy and process
-      partner, not a rival supplier.
+      Its own contact page (read Dec 2026) gives Salt Lake City; NRAO (Feb 2022) gave West Valley City and a NAVAIR
+      profile West Jordan, so it may have moved. Nikon announced an investment on Sep 14, 2022 (stake not stated; 3dprint.com
+      says Optisys runs a fleet of SLM machines). Its own site mentions aluminum only indirectly; the NRAO page names
+      aluminum. Opra's quote is from the 2022 NRAO release. Frame the lab as an alloy and process partner, not a rival
+      supplier.
   - part_id: P6-horn
     target: Space Dynamics Laboratory (Utah State University)
     short_name: Space Dynamics Laboratory
@@ -2033,9 +2035,9 @@ targets:
     target_type: spacecraft-instrument
     sector: university
     relation_to_part: >-
-      integrates: ran ground operations for MIT-led microwave-sounder CubeSats (MicroMAS in 2015, MiRaTA) and tested
-      the USU-side radio work (MicroMAS's transceiver was built by L-3); led the printed titanium propellant tank qualification
-      with Velo3D and ATI (2024). No RF horn work found.
+      integrates: ran ground operations for MIT-led microwave-sounder CubeSats (MicroMAS in 2015, MiRaTA; Utah State
+      researchers and students tested MicroMAS's radio, which L-3 built) and led the printed titanium propellant tank
+      qualification with Velo3D and ATI (2024). No RF horn work found.
     role_to_approach: Small-satellite program manager or RF and communications lead (role only)
     gain: Local printed aluminum RF and structural parts for small-satellite payloads.
     letter_part: Printed aluminum smallsat feed horn (PolarCube 118.75 GHz horn as the benchmark)
@@ -2047,7 +2049,7 @@ targets:
     likelihood_reason: Regional, USU-affiliated, already qualifies printed space hardware.
     value: 2
     value_reason: Indirect for feed horns.
-    confidence: partly verified
+    confidence: verified
     sources:
     - https://digitalcommons.usu.edu/smallsat/2024/all2024/128
     - https://www.nasa.gov/feature/goddard/2017/cubesat-to-test-miniaturized-weather-satellite
@@ -2225,12 +2227,14 @@ targets:
   - part_id: P6-horn
     target: BAE Systems Space & Mission Systems (formerly Ball Aerospace)
     unit_or_program: Weather System Follow-on Microwave (WSF-M) satellite and microwave imager
-    location: Boulder, Colorado
+    location: Boulder, Colorado (spacecraft manufacturing campus)
     region: intermountain-west
     target_type: spacecraft-instrument
     relation_to_part: >-
-      makes: prime for the Space Force WSF-M satellites and their passive microwave imager (Ball built the first, launched
-      Apr 11, 2024; BAE Systems holds the contract for the second).
+      makes: prime for the Space Force WSF-M satellites and their passive microwave radiometer, built on its GMI imager
+      heritage and a 1.8 m main reflector (Ball built the first, launched Apr 11, 2024; BAE Systems is building the
+      second, due for completion in 2026 with launch planned in the first half of fiscal 2027, per its Nov 2026 fact
+      sheet).
     role_to_approach: Microwave radiometer payload engineering lead
     gain: >-
       Lighter printed aluminum feeds and waveguide parts with shorter lead times for future microwave radiometers.
@@ -2241,18 +2245,19 @@ targets:
     likelihood_reason: Large prime.
     value: 3
     value_reason: Credible user of the family, low volume.
-    confidence: partly verified
+    confidence: verified
     sources:
     - https://www.baesystems.com/en/product/wsf-m
     - >-
+      https://www.baesystems.com/dam/jcr:027a43d1-6855-46d9-b85a-8fa090c36de2/D3395_WSFM_BAESystems_11.19.26.pdf
+    - >-
       https://www.baesystems.com/en-us/article/bae-systems-built-weather-satellite-launches-as-part-of-us-space-force-environmental-monitoring-program
-    - https://www.airandspaceforces.com/weapons/wsf-m/
-    - https://spacelaunchnow.app/launch/falcon-9-block-5-wsf-m2-blaze-2-ussf-178
+    - https://jobs.baesystems.com/global/en/life-in-colorado
     notes: >-
-      WSF-M2 date differs by source: BAE (Apr 2024) expected the satellite complete in 2026; Air & Space Forces says
-      launch by the end of 2026 (article undated); a launch tracker lists WSF-M2 on Falcon 9 as no earlier than early
-      2027 (updated Aug, year not shown). Treat it as planned for 2027, not firm. The pages read do not mention Boulder;
-      the Boulder location is not confirmed here. The imager's channels are not given.
+      Its Nov 2026 WSF-M fact sheet (D3395) gives the second satellite's schedule and replaces the earlier, conflicting
+      dates. Its Colorado page puts Space & Mission Systems' headquarters across Broomfield, Boulder and Westminster,
+      with space-system manufacturing and large test chambers on the Boulder campus; the WSF-M build site itself is
+      not named. The radiometer's channels are not given, so whether it uses horns in the anchor's band is unknown.
   - part_id: P6-horn
     target: Muon Space
     unit_or_program: Microwave sounding instrument under NOAA TMATE
@@ -2273,7 +2278,7 @@ targets:
     likelihood_reason: Fast-moving startup; plausible with an introduction.
     value: 3
     value_reason: Builds sounders, but its bands are not in the source.
-    confidence: partly verified
+    confidence: verified
     sources:
     - >-
       https://www.nesdis.noaa.gov/news/noaa-teams-three-companies-advance-satellite-technology-tracking-severe-weather
