@@ -1,12 +1,14 @@
 """Narration and caption text for the six parts (caption text; ``SAY`` rewrites it for the TTS voice).
 
-Every number here is from the catalog entry's sources or thread 3's test matrix; see ../README.md for links.
+Every number here is from the catalog entry's sources or thread 3's test matrix; see ../README.md for links. The test
+lines for P1, P2 and P3 follow thread 3's final matrix (``a92010e``, PR 590); P4, P5 and P6 were cut from its draft
+(``0799ca6e``), whose order for them is the same.
 """
 
 INTRO = ("Six metal printed parts: where each one sits in its rocket, spacecraft, engine or aircraft, and the tests "
          "each one goes through. The parts come from the lab's reference-parts catalog. Everything around them is "
          "rebuilt from public dimensions and graded A to D. These are draft renders.")
-OUTRO = ("Test order: thread 3's draft test matrix for issue 568. Every image is credited in the repository, and "
+OUTRO = ("Test order: thread 3's final test matrix for issue 568. Every image is credited in the repository, and "
          "the assemblies are reconstructions, not the makers' CAD.")
 
 PARTS = {
@@ -19,11 +21,15 @@ PARTS = {
                   "rest is grade D, sized from the stated chamber diameter, pressure and thrust."),
         tests={
             "P1-T03": "First, CT and first-article inspection of the internal passages.",
-            "P1-T05": "Then proof pressure and a helium leak test, one circuit at a time.",
+            "P1-T05": "Then proof at 1.2 times operating pressure and a helium leak test, circuit by circuit, on each "
+                      "unit.",
             "P1-T06": "Water cold flow sets each circuit's flow coefficient.",
-            "P1-T07": "Then the hot-fire campaign. NASA's printed copy of this injector ran more than 7,000 seconds.",
-            "P1-T08": "After firing, CT again and a flow re-check.",
-            "P1-T04": "And one article is cut up for metallography of the posts and manifolds.",
+            "P1-T07": ("Then hot fire: two units, to at least twice their service life in starts and seconds. NASA's "
+                       "printed copy of this injector ran more than 7,000 seconds."),
+            "P1-T08": "After firing, CT again, a flow re-check, and one fired unit is sectioned.",
+            "P1-T04": "The pre-production article is cut up for metallography of the posts, manifolds and face.",
+            "P1-T11": ("Last, a third unit is pressurized to one and a half times operating pressure, then taken to "
+                       "failure, to show the margin above proof."),
         },
         evidence=("The evidence: NASA's photos of the injector as printed and polished, its CT section, a printed "
                   "injector being readied for hot fire at Marshall, and a Marshall hot fire of printed hardware."),
@@ -35,14 +41,18 @@ PARTS = {
         exploded=("The ESPA ring is grade B, from its stated 62-inch diameter, 24-inch height and 15-inch ports. The "
                   "bus, deck, feed system and thrusters are grade D: a plausible layout, not a specific spacecraft."),
         tests={
-            "P2-T03": "CT first: the walls, the vanes and the internal volume.",
+            "P2-T03": "SDL's campaign, in order. CT first: the wall thickness, the vanes, any voids, the internal volume.",
             "P2-T04": "Proof at one and a half times the 400 psi operating pressure: 600 psi.",
-            "P2-T05": "A helium leak test.",
-            "P2-T06": "Random vibration at the GEVS qualification level, 14.1 g RMS.",
-            "P2-T07": "Pressure cycling from 40 to 400 psi. SDL ran 1,005 cycles.",
-            "P2-T08": ("Burst: a hold at 800 psi, then on to failure. SDL's tank burst at 1,875 psi, leaking "
-                       "through the sidewall first."),
-            "P2-T09": "Then CT again, and fractography of the burst origin.",
+            "P2-T08": "Then a hold at twice operating pressure, 800 psi, with no deformation and no leak.",
+            "P2-T07": "Eighty pressure cycles from 50 to 400 psi: four times the mission's safe life.",
+            "P2-T06": ("Random vibration at the GEVS qualification level, 14.1 g RMS, pressurized and 70 percent full "
+                       "of water."),
+            "P2-T11": "Twelve thermal cycles from -20 to 80 \u00b0C at operating pressure, read by 13 thermocouples.",
+            "P2-T05": "Leak tests at operating pressure: a helium sniffer, helium vacuum, and nitrogen pressure decay.",
+            "P2-T09": "CT again: no deformation or damage against the first scan. All of that was one tank, SN1.",
+            "P2-T12": "A second tank, SN2, is cycled until it fails: more than 1,000 cycles, against the 80 required.",
+            "P2-T13": ("And a third, SN6, is burst. It failed at 1,875 psi, 4.7 times operating pressure, with a crack "
+                       "through the 0.125-inch wall: leak before burst. Then fractography."),
         },
         evidence=("SDL's paper has the full record, but its photos are copyrighted, so they are linked, not shown. "
                   "Shown instead: satellites mated to an ESPA-class ring, and a spacecraft on a Goddard shaker."),
@@ -56,12 +66,15 @@ PARTS = {
                   "LEAP-class core."),
         tests={
             "P3-T03": "CT and first-article inspection.",
-            "P3-T04": "Proof pressure and a leak test of each nozzle.",
+            "P3-T04": "Proof pressure, held for a minute, and a leak test of each nozzle.",
             "P3-T05": "Flow number and spray pattern, nozzle by nozzle.",
+            "P3-T11": ("Three tips are burst-tested: they must hold the greatest of 1.15 times the maximum possible "
+                       "pressure, 1.5 times the maximum working pressure, or the maximum possible plus 5 psi."),
             "P3-T06": "Vibration endurance on a shaker.",
             "P3-T07": "A combustor sector rig: ignition, lean blowout, emissions and exit temperature pattern.",
             "P3-T08": "Fuel coking and thermal-cycling durability.",
-            "P3-T09": "And engine tests, including the 150-hour endurance run.",
+            "P3-T09": ("And engine tests: the 150-hour endurance run, the initial maintenance inspection test, and "
+                       "teardown."),
         },
         evidence=("GE's photos are copyrighted and linked. Shown: the Delavan patent's section drawing, and a "
                   "combustor rig at NASA's Lewis center, now Glenn."),
@@ -124,6 +137,8 @@ SAY = [
     ("SDL's", "S D L's"), ("SDL", "S D L"), ("ESPA", "ESPA"), ("WR-08", "W R zero eight"), ("RF", "R F"),
     ("NIST", "nist"), ("dB", "D B"), ("LEAP", "leap"), ("A350", "A 350"), ("FT-1", "F T 1"), ("TEMPEST-D", "tempest D"),
     ("1,200", "twelve hundred"), ("1,005", "one thousand and five"), ("1,875", "eighteen seventy-five"),
+    ("1,000", "one thousand"), ("SN1", "S N 1"), ("SN2", "S N 2"), ("SN6", "S N 6"),
+    ("-20 to 80 \u00b0C", "minus twenty to eighty degrees Celsius"), ("0.125-inch", "eighth-inch"), ("1.15", "one point one five"),
     ("7,000", "seven thousand"), ("699", "six hundred ninety-nine"), ("118.75", "one eighteen point seven five"),
     ("2.25-inch", "two and a quarter inch"), ("10.5-inch", "ten and a half inch"), ("20.3", "twenty point three"),
 ]

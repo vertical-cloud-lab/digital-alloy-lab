@@ -115,8 +115,15 @@ def st_ct(s, post=False):
 
 
 def st_pressure(s, mode):
-    """proof, leak, cycle and burst: the part on a ring stand with a hose, a gauge and an enclosure."""
+    """proof, leak, hold, cycle, cycle_fail and burst: the part on a ring stand with a hose, a gauge and an enclosure.
+
+    hold and burst run behind concrete walls. burst ruptures the part (a glowing crack and a spray) only when the
+    matrix row takes it to failure (P1-T11, P2-T13); P3-T11 shows the tips holding their burst pressure. cycle_fail
+    cycles until the part cracks (P2-T12). The crack is placed on the part's surface in main().
+    """
     u = s.u
+    fail = mode == "cycle_fail" or (mode == "burst" and "failure" in s.row.get("test", "").lower())
+    s.fail = fail
     s.add(lib.box("p_bench", (4.5 * u, 3.0 * u, 0.25 * u), M("paint_gray"), loc=(0, 0, -0.125 * u)))
     s.add(lib.tube("p_stand", 0.55 * u, 0.42 * u, 0.35 * u, M("steel"), loc=(0, 0, 0)))
     s.add(lib.pipe("p_hose", [(0.2 * u, 0, 0.3 * u), (0.8 * u, -0.4 * u, 0.15 * u), (1.6 * u, -0.6 * u, 0.1 * u),
@@ -125,15 +132,15 @@ def st_pressure(s, mode):
                   bevel=0.03 * u))
     s.add(lib.cyl("p_gauge", 0.38 * u, 0.06 * u, M("steel"), loc=(1.9 * u, -0.98 * u, 1.25 * u),
                   rot=(math.radians(90), 0, 0)))
-    face = s.add(lib.cyl("p_gauge_face", 0.34 * u, 0.01 * u, M("paint_white"), loc=(1.9 * u, -1.045 * u, 1.25 * u),
-                         rot=(math.radians(90), 0, 0)))
+    s.add(lib.cyl("p_gauge_face", 0.34 * u, 0.01 * u, M("paint_white"), loc=(1.9 * u, -1.045 * u, 1.25 * u),
+                  rot=(math.radians(90), 0, 0)))
     pivot = lib.empty("p_needle_pivot", (1.9 * u, -1.06 * u, 1.25 * u))
     s.add(pivot)
     lib.box("p_needle", (0.03 * u, 0.008 * u, 0.30 * u), M("red"), loc=(0, 0, 0.13 * u), parent=pivot)
     pivot.rotation_euler = (0, math.radians(135), 0)
     s.mount = Vector((0, 0, 0.35 * u))
     s.cam = dict(az=-62, el=20, fill=0.8)
-    if mode in ("proof", "cycle"):
+    if mode in ("proof", "cycle", "cycle_fail"):
         ghost([s.add(lib.box("p_shield", (2.0 * u, 0.03 * u, 1.8 * u), M("glass"), loc=(0, -1.3 * u, 0.9 * u)))])
     if mode == "leak":
         jar = s.add(lib.lathe("p_belljar", [(0, 2.1 * u), (0.5 * u, 2.05 * u), (0.95 * u, 1.7 * u), (1.05 * u, 0.0),
@@ -143,48 +150,64 @@ def st_pressure(s, mode):
         s.jar = jar
         s.add(lib.box("p_leak_detector", (0.9 * u, 0.7 * u, 0.6 * u), M("paint_white"), loc=(-1.9 * u, 0.5 * u, 0.3 * u),
                       bevel=0.03 * u))
-    if mode == "burst":
+    if mode in ("burst", "hold"):
         for k, (x, y, w, d) in enumerate(((0, 1.6 * u, 4.4 * u, 0.3 * u), (-2.1 * u, 0, 0.3 * u, 3.2 * u),
                                           (2.6 * u, 0.6 * u, 0.3 * u, 2.0 * u))):
             s.add(lib.box(f"p_pit{k}", (w, d, 1.6 * u), M("concrete"), loc=(x, y, 0.8 * u)))
-        s.crack = s.add(lib.box("p_crack", (0.02 * u, 0.12 * u, 0.5 * u), lib.emissive("crack", (1.0, 0.25, 0.05), 6.0),
-                                loc=(0, -0.62 * u, 0.9 * u)))
+    if fail:
+        big = mode == "burst"
+        s.crack = s.add(lib.box("p_crack", (0.02 * u, 0.12 * u, (0.5 if big else 0.3) * u),
+                                lib.emissive("crack", (1.0, 0.25, 0.05), 6.0), loc=(0, -0.62 * u, 0.9 * u)))
         noocc([s.crack])
         s.crack.scale = (0.001, 0.001, 0.001)
-        s.spray = s.add(lib.cyl("p_spray", 0.02 * u, 1.2 * u, lib.emissive("spray", (0.6, 0.8, 1.0), 0.8, alpha_edge=True),
-                                r2=0.4 * u, loc=(0, -0.62 * u, 0.9 * u), rot=(math.radians(90), 0, 0), seg=24))
+        s.spray = s.add(lib.cyl("p_spray", 0.02 * u, (1.2 if big else 0.7) * u,
+                                lib.emissive("spray", (0.6, 0.8, 1.0), 0.8, alpha_edge=True),
+                                r2=(0.4 if big else 0.18) * u, loc=(0, -0.62 * u, 0.9 * u), rot=(math.radians(90), 0, 0),
+                                seg=24))
         noocc([s.spray])
         s.spray.scale = (0.001, 0.001, 0.001)
 
-    def anim(f0, f1, part_local, st):
-        pv = pivot
-        pv.rotation_euler = (0, math.radians(135), 0)
-        pv.keyframe_insert("rotation_euler", frame=f0)
-        if mode == "cycle":
-            for k, f in enumerate(range(f0 + 2, f1, 3)):
-                pv.rotation_euler = (0, math.radians(135 - (200 if k % 2 == 0 else 40)), 0)
-                pv.keyframe_insert("rotation_euler", frame=f)
-        elif mode == "burst":
-            pv.rotation_euler = (0, math.radians(135 - 120), 0)
-            pv.keyframe_insert("rotation_euler", frame=f0 + 10)
-            pv.keyframe_insert("rotation_euler", frame=f0 + 14)
-            pv.rotation_euler = (0, math.radians(135 - 260), 0)
-            pv.keyframe_insert("rotation_euler", frame=f1 - 6)
-            pv.rotation_euler = (0, math.radians(135 - 20), 0)
-            pv.keyframe_insert("rotation_euler", frame=f1 - 3)
-            for ob, s1 in ((st.crack, 1.0), (st.spray, 1.0)):
-                ob.keyframe_insert("scale", frame=f1 - 6)
-                ob.scale = (s1, s1, s1)
-                ob.keyframe_insert("scale", frame=f1 - 4)
-                ob.keyframe_insert("scale", frame=f1)
+    def needle(deg, frame):
+        pivot.rotation_euler = (0, math.radians(135 - deg), 0)
+        pivot.keyframe_insert("rotation_euler", frame=frame)
+
+    def rupture(st, fa, f1):
+        for ob in (st.crack, st.spray):
+            ob.scale = (0.001, 0.001, 0.001)
+            ob.keyframe_insert("scale", frame=fa)
+            ob.scale = (1.0, 1.0, 1.0)
+            ob.keyframe_insert("scale", frame=fa + 2)
+            ob.keyframe_insert("scale", frame=f1)
+            if not st.is_last:          # the last station ends on the failure
                 ob.scale = (0.001, 0.001, 0.001)
                 ob.keyframe_insert("scale", frame=f1 + 1)
+
+    def anim(f0, f1, part_local, st):
+        needle(0, f0)
+        if mode in ("cycle", "cycle_fail"):
+            end = f1 - 7 if fail else f1
+            for k, f in enumerate(range(f0 + 2, end, 3)):
+                needle(200 if k % 2 == 0 else 40, f)
+            if fail:
+                needle(200, f1 - 6)
+                needle(10, f1 - 4)          # pressure lost through the crack
+                rupture(st, f1 - 6, f1)
+        elif mode == "burst" and fail:
+            needle(120, f0 + 10)            # hold at the qualification or proof level
+            needle(120, f0 + 14)
+            needle(260, f1 - 6)             # on to failure
+            needle(20, f1 - 3)
+            rupture(st, f1 - 6, f1)
+        elif mode == "burst":
+            needle(235, f0 + 12)            # up to the burst pressure, held, no rupture
+            needle(235, f1 - 3)
+        elif mode == "hold":
+            needle(200, f0 + 12)            # 2x MEOP, held: no deformation or leak
+            needle(200, f1 - 3)
         else:
-            pv.rotation_euler = (0, math.radians(135 - (150 if mode == "proof" else 60)), 0)
-            pv.keyframe_insert("rotation_euler", frame=f0 + 12)
-            pv.keyframe_insert("rotation_euler", frame=f1 - 3)
-        pv.rotation_euler = (0, math.radians(135), 0)
-        pv.keyframe_insert("rotation_euler", frame=f1)
+            needle(150 if mode == "proof" else 60, f0 + 12)
+            needle(150 if mode == "proof" else 60, f1 - 3)
+        needle(0, f1)
         if mode == "leak":
             st.jar.location = (0, 0, 1.5 * st.u)
             st.jar.keyframe_insert("location", frame=f0)
@@ -193,6 +216,44 @@ def st_pressure(s, mode):
             st.jar.keyframe_insert("location", frame=f1 - 4)
             st.jar.location = (0, 0, 1.5 * st.u)
             st.jar.keyframe_insert("location", frame=f1)
+    s.anim = anim
+
+
+def st_thermal(s):
+    """Thermal cycling at MEOP (P2-T11): a climatic chamber with a ghosted door, the tank pressurized with nitrogen
+    and wired with thermocouples to a logger; the chamber's walls glow cold and hot in turn."""
+    u = s.u
+    s.add(lib.box("th_floor", (4.6 * u, 3.0 * u, 0.25 * u), M("paint_gray"), loc=(0, 0, -0.125 * u)))
+    s.add(lib.box("th_back", (3.2 * u, 0.2 * u, 3.0 * u), M("paint_white"), loc=(0, 1.5 * u, 1.4 * u)))
+    s.add(lib.box("th_top", (3.2 * u, 3.2 * u, 0.2 * u), M("paint_white"), loc=(0, 0, 2.9 * u)))
+    s.add(lib.box("th_side", (0.2 * u, 3.2 * u, 3.0 * u), M("paint_white"), loc=(1.6 * u, 0, 1.4 * u)))
+    s.add(lib.box("th_side2", (0.2 * u, 3.2 * u, 3.0 * u), M("paint_white"), loc=(-1.6 * u, 0, 1.4 * u)))
+    ghost([s.add(lib.box("th_door", (3.2 * u, 0.06 * u, 3.0 * u), M("glass"), loc=(0, -1.55 * u, 1.4 * u)))])
+    s.add(lib.box("th_shelf", (2.6 * u, 2.4 * u, 0.08 * u), M("steel"), loc=(0, 0, 0.1 * u)))
+    wall_mat = lib.emissive("th_wall", (0.2, 0.45, 1.0), 0.7)
+    s.add(lib.box("th_liner", (2.8 * u, 0.04 * u, 2.6 * u), wall_mat, loc=(0, 1.38 * u, 1.4 * u)))
+    noocc(s.props[-1:])
+    s.add(lib.box("th_logger", (0.9 * u, 0.6 * u, 0.5 * u), M("paint_dark"), loc=(2.4 * u, -0.6 * u, 0.25 * u),
+                  bevel=0.03 * u))
+    s.add(lib.box("th_logger_screen", (0.6 * u, 0.02 * u, 0.3 * u), lib.emissive("logger", (0.2, 0.8, 0.4), 1.0),
+                  loc=(2.4 * u, -0.91 * u, 0.3 * u)))
+    s.add(lib.cyl("th_n2_bottle", 0.28 * u, 2.2 * u, M("paint_blue"), loc=(-2.4 * u, 0.6 * u, 0)))
+    s.add(lib.pipe("th_n2_line", [(-2.4 * u, 0.6 * u, 2.2 * u), (-2.0 * u, 0.4 * u, 2.5 * u), (-1.6 * u, 0.2 * u, 1.6 * u),
+                                  (-0.3 * u, 0.0, 0.9 * u)], 0.04 * u, M("steel")))
+    # thermocouple leads from points on the tank to the logger (13 in SDL's test; five drawn)
+    for k, (x, y, z) in enumerate(((0.35, -0.3, 0.6), (-0.3, -0.35, 0.8), (0.0, -0.4, 1.1), (0.4, 0.1, 1.2),
+                                   (-0.4, 0.2, 0.5))):
+        s.add(lib.pipe(f"th_tc{k}", [(x * u, y * u, z * u), ((x + 0.6) * u, (y - 0.4) * u, (z + 0.6) * u),
+                                     (1.5 * u, -0.6 * u, 1.2 * u), (2.4 * u, -0.6 * u, 0.5 * u)], 0.012 * u,
+                       M("paint_yellow")))
+    s.mount = Vector((0, 0, 0.14 * u))
+    s.cam = dict(az=-66, el=18, fill=0.85, tz=0.2 * u)
+    em = wall_mat.node_tree.nodes["Emission"]
+
+    def anim(f0, f1, part_local, st):
+        cols = [(0.2, 0.45, 1.0, 1), (1.0, 0.35, 0.1, 1)] * 3 + [(0.2, 0.45, 1.0, 1)]
+        for k, col in enumerate(cols):
+            key_socket(em.inputs["Color"], col, f0 + int(k * (f1 - f0) / (len(cols) - 1)))
     s.anim = anim
 
 
@@ -557,6 +618,8 @@ BUILDERS = {
     "ct": lambda s, pid: st_ct(s), "ct_post": lambda s, pid: st_ct(s, post=True),
     "proof": lambda s, pid: st_pressure(s, "proof"), "leak": lambda s, pid: st_pressure(s, "leak"),
     "cycle": lambda s, pid: st_pressure(s, "cycle"), "burst": lambda s, pid: st_pressure(s, "burst"),
+    "hold": lambda s, pid: st_pressure(s, "hold"), "cycle_fail": lambda s, pid: st_pressure(s, "cycle_fail"),
+    "thermal": lambda s, pid: st_thermal(s),
     "flow": lambda s, pid: st_flow(s, pattern=(pid == "P3-fuelnozzle")), "hotfire": lambda s, pid: st_hotfire(s),
     "cutup": lambda s, pid: st_cutup(s), "vibe": lambda s, pid: st_vibe(s),
     "static": lambda s, pid: st_loadframe(s, "static"), "fatigue": lambda s, pid: st_loadframe(s, "fatigue"),
@@ -642,6 +705,16 @@ def main():
         else:
             loc = base - Vector((0, 0, zmin))
         s.part_top = (loc.z + zmax) - s.root.matrix_world.translation.z
+        if getattr(s, "crack", None):
+            # the crack and its spray go on the part's surface, at mid-height on the side facing the camera
+            rm = s.pose.to_matrix()
+            vr = [rm @ v.co for v in mesh.data.vertices]
+            zmid = (zmin + zmax) / 2
+            band = [v for v in vr if abs(v.z - zmid) < 0.2 * (zmax - zmin) and abs(v.x) < 0.35 * R]
+            ymin = min(v.y for v in (band or vr))
+            rel = loc - s.root.matrix_world.translation
+            s.crack.location = (rel.x, rel.y + ymin, rel.z + zmid)
+            s.spray.location = (rel.x, rel.y + ymin, rel.z + zmid)
         # travel in from the previous station with a lift
         if i > 0:
             prev = timeline[-1]["part_loc"]
@@ -691,11 +764,17 @@ def main():
             cutter.keyframe_insert("location", frame=f0 + 8)
             cutter.location = (0, -2 * u, 0)
             cutter.keyframe_insert("location", frame=f0 + 12)
+            if i < len(stations) - 1:
+                # a later station tests another unit (P1-T11: the third unit), so the next part arrives whole
+                cutter.keyframe_insert("location", frame=f1)
+                cutter.location = (0, -2 * u - 10 * u, 0)
+                cutter.keyframe_insert("location", frame=f1 + 1)
+        s.is_last = i == len(stations) - 1
         if s.anim:
             s.anim(f0, f1, local, s)
         timeline.append(dict(index=i, station=s.kind, seq=int(s.row["seq"]), row_id=s.row["row_id"],
                              test=s.row["test"], standard=s.row["standard"], source=s.row["source"],
-                             f_start=f0, f_end=f1, part_loc=list(loc)))
+                             f_start=f0, f_end=f1, fail=bool(getattr(s, "fail", False)), part_loc=list(loc)))
         f = f1 + TRAVEL
     n = timeline[-1]["f_end"] + 6
     lib.key_prop([mesh], "hl", 0.0, 1)

@@ -3,6 +3,7 @@
     python compose.py stills            # labeled exploded stills -> OUT/stills/
     python compose.py part p1_injector  # one part's narrated cut -> OUT/video/
     python compose.py full              # intro + all six parts + outro
+    python compose.py segment tests:p2_tank   # one re-cut segment for splice.py (also: segment credits)
 
 Inputs (not in git): renders under $DAL571_OUT/<part>/{exploded,assembly,tests}/, evidence images under
 $DAL571_EVIDENCE, the Piper voice at $PIPER_VOICE. Captions are written as .srt and burned in.
@@ -181,18 +182,42 @@ def chart_points(kind, pid, p):
     notes, log = [], False
     if kind == "proof":
         y = np.clip(np.minimum(t / 0.25, 1.0), 0, 1) * (t < 0.85) + (t >= 0.85) * np.clip(1 - (t - 0.85) / 0.1, 0, 1)
-        notes = ["proof: 600 psi (1.5 x MEOP)"] if pid == "P2-tank" else ["proof pressure, then helium leak check"]
+        notes = {"P2-tank": ["proof: 600 psi (1.5 x MEOP)"],
+                 "P1-injector": ["proof at 1.2 x MEOP, each circuit,", "then helium leak check"],
+                 "P3-fuelnozzle": ["proof (14 CFR 33.64), 1-min hold,", "then leak check"]}.get(
+                     pid, ["proof pressure, then helium leak check"])
         return t, y, "time", "pressure", notes, log
     if kind == "leak":
         y = 0.9 * np.exp(-6 * t) + 0.05
-        return t, y, "time", "He leak rate (illustrative)", ["below the allowable rate"], log
+        notes = (["at MEOP: helium sniffer, helium vacuum,", "nitrogen pressure decay"] if pid == "P2-tank"
+                 else ["below the allowable rate"])
+        return t, y, "time", "leak rate (illustrative)", notes, log
+    if kind == "hold":
+        y = np.clip(t / 0.3, 0, 1) * (t < 0.88) + (t >= 0.88) * np.clip(1 - (t - 0.88) / 0.08, 0, 1)
+        return t, y, "time", "pressure", ["800 psi hold (2 x MEOP), SN1:", "no deformation, no leak"], log
     if kind == "cycle":
-        y = 0.1 + 0.9 * (np.sin(2 * np.pi * 9 * t) > 0)
-        return t, y, "time", "pressure", ["40 to 400 psi", f"cycle {int(p * 1005):,} of 1,005 (SDL)"], log
-    if kind == "burst":
-        y = np.where(t < 0.3, t / 0.3 * 0.43, np.where(t < 0.55, 0.43, np.where(t < 0.9, 0.43 + (t - 0.55) / 0.35 * 0.57,
+        y = 0.12 + 0.88 * (np.sin(2 * np.pi * 9 * t) > 0)
+        return t, y, "time", "pressure", ["50 to 400 psi, SN1", f"cycle {min(int(p * 80), 80)} of 80 (4 x mission safe life)"], \
+            log
+    if kind == "cycle_fail":
+        y = np.where(t < 0.9, 0.12 + 0.88 * (np.sin(2 * np.pi * 11 * t) > 0), 0.0)
+        n = min(int(p / 0.9 * 1005), 1005)
+        tag = "failed after 1,005 (SDL)" if p >= 0.9 else f"cycle {n:,}"
+        return t, y, "time", "pressure", ["SN2, cycled to failure", f"{tag}; 80 required"], log
+    if kind == "thermal":
+        y = 0.5 + 0.38 * np.sign(np.sin(2 * np.pi * 6 * t + 0.3))
+        return t, y, "time", "temperature", ["12 cycles, -20 to 80 \u00b0C, at MEOP (N2)", "13 thermocouples (SDL)"], log
+    if kind == "burst" and pid == "P3-fuelnozzle":
+        y = np.clip(t / 0.35, 0, 1) * (t < 0.88) + (t >= 0.88) * np.clip(1 - (t - 0.88) / 0.08, 0, 1)
+        return t, y, "time", "pressure", ["burst pressure (14 CFR 33.64), held:", "three tips, no burst"], log
+    if kind == "burst" and pid == "P1-injector":
+        y = np.where(t < 0.3, t / 0.3 * 0.55, np.where(t < 0.55, 0.55, np.where(t < 0.9, 0.55 + (t - 0.55) / 0.35 * 0.45,
                                                                                    0.0)))
-        return t, y, "time", "pressure", ["800 psi hold (2 x MEOP)", "burst at 1,875 psi (SDL)"], log
+        return t, y, "time", "pressure", ["third unit: 1.5 x MEOP, held,", "then taken to failure"], log
+    if kind == "burst":
+        y = np.where(t < 0.9, t / 0.9, 0.0)
+        return t, y, "time", "pressure", ["SN6: burst at 1,875 psi (4.7 x MEOP, SDL)",
+                                          "crack through the 0.125 in wall:", "leak before burst"], log
     if kind == "vibe" and pid == "P3-fuelnozzle":
         # engine hardware: sine sweep plus dwell at engine-order frequencies, not a spacecraft random spectrum
         x = np.linspace(0, 1, 200)
@@ -220,7 +245,8 @@ def chart_points(kind, pid, p):
         return t, y, "cycles", "load", [note], log
     if kind == "hotfire":
         y = np.clip(t / 0.08, 0, 1) * (t < 0.88) + (t >= 0.88) * np.clip(1 - (t - 0.88) / 0.05, 0, 1)
-        return t, y, "time", "chamber pressure", ["Pc 720 psia (PC020)", "over 7,000 s on this design"], log
+        return t, y, "time", "chamber pressure", ["Pc 720 psia (PC020)", "two units, to 2 x the service life",
+                                                   "over 7,000 s on this design (NASA)"], log
     if kind == "flow":
         return t, np.sqrt(t), "pressure drop", "flow", ["flow coefficient per circuit"], log
     if kind in ("s11", "s11_post"):
@@ -244,12 +270,12 @@ def draw_chart(img, kind, pid, p):
     if cp is None:
         return img
     xs, ys, xl, yl, notes, log = cp
-    bw, bh = 400, 230
+    bw, bh = 400, 230 + 18 * max(0, len(notes) - 2)
     x0, y0 = W - bw - 20, H - bh - 70
     ov = Image.new("RGBA", img.size, (0, 0, 0, 0))
     d = ImageDraw.Draw(ov)
     panel(d, (x0, y0, x0 + bw, y0 + bh), alpha=190)
-    ax0, ay0, ax1, ay1 = x0 + 46, y0 + 16, x0 + bw - 16, y0 + bh - 74
+    ax0, ay0, ax1, ay1 = x0 + 46, y0 + 16, x0 + bw - 16, y0 + 156
     d.line((ax0, ay1, ax1, ay1), fill=(150, 155, 165), width=1)
     d.line((ax0, ay0, ax0, ay1), fill=(150, 155, 165), width=1)
     n = max(2, int(len(xs) * max(min(p, 1.0), 0.02)))
@@ -464,7 +490,7 @@ class Cut:
             s = e
         return dur + 0.5
 
-    def encode(self, out_mp4):
+    def encode(self, out_mp4, crf=21):
         total = self.n / FPS
         audio = np.zeros(int(total * SR) + SR, dtype=np.int32)
         for s, pth in self.audio:
@@ -487,7 +513,7 @@ class Cut:
         subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-framerate", str(FPS), "-i",
                         os.path.join(self.dir, "%05d.jpg"), "-i", wav, "-vf",
                         f"fps=24,subtitles={srt}:force_style='{style}'", "-c:v", "libx264", "-preset", "medium",
-                        "-crf", "21", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "128k", "-shortest",
+                        "-crf", str(crf), "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "128k", "-shortest",
                         "-movflags", "+faststart", out_mp4], check=True)
         return out_mp4, total
 
@@ -549,11 +575,11 @@ def add_footage(cut, ft, tag, label="Real test footage, representative (not this
         cut.hold(d_nar - n / FPS)
 
 
-def add_part(cut, key):
+def add_head(cut, key):
+    """Title card, assembly animation and labeled exploded still."""
     m = META[key]
     nar = N.PARTS[key]
     cut.markers.append((cut.t(), f"{m['id']}: {m['name']}"))
-    # 1 title + assembly animation
     tc = title_card([m["id"], m["name"], m["mat"]], f"System: {m['system']} (grade {m['sys_grade']})")
     cut.frame(tc)
     d_nar = cut.say(nar["assembly"], key + "-asm")
@@ -572,12 +598,16 @@ def add_part(cut, key):
     used = 1.5 + len(frames) / FPS + 1 / FPS
     if d_nar > used:
         cut.hold(d_nar - used)
-    # 2 labeled exploded still
     st = os.path.join(OUT, "stills", f"{m['id']}-exploded.png")
     cut.frame(Image.open(st).convert("RGB") if os.path.exists(st) else labeled_still(key))
     d_nar = cut.say(nar["exploded"], key + "-exp")
     cut.hold(max(5.0, d_nar) - 1 / FPS)
-    # 3 tests
+
+
+def add_tests(cut, key):
+    """The test sequence, station by station, each with its narration line and chart."""
+    m = META[key]
+    nar = N.PARTS[key]
     tl = json.load(open(os.path.join(OUT, key, "tests", "timeline.json")))
     vis_t = vis_rows(key, "tests")
     n_st = len(tl["stations"])
@@ -588,6 +618,10 @@ def add_part(cut, key):
         d_nar = cut.say(line, f"{key}-t{i}")
         src = s["source"]
         last = None
+        # when the line outlasts the clip, hold on the station's action (the flame, the spray, the rupture) rather
+        # than on its last frame, when most stations have already stopped
+        extra = d_nar - (b - a + 1) / FPS
+        hold_at = action_frame(s) if "fail" in s else b
         for fr in range(a, b + 1):
             pth = os.path.join(OUT, key, "tests", f"f{fr:04d}.png")
             if not os.path.exists(pth):
@@ -604,15 +638,41 @@ def add_part(cut, key):
             corner(img, f"{m['id']}: test sequence, draft render", "tr")
             cut.frame(img)
             last = img
-        clip = (b - a + 1) / FPS
-        if d_nar > clip and last is not None:
-            cut.hold(d_nar - clip)
-    # 4 real test footage (representative), then the evidence panel
+            if fr == hold_at and extra > 0:
+                cut.hold(extra)
+                extra = 0
+        if extra > 0 and last is not None:
+            cut.hold(extra)
+
+
+def action_frame(s):
+    """The frame a station holds on while its narration finishes (timelines written since the final-matrix re-cut
+    carry ``fail``; older ones hold on their last frame, as the released P4, P5 and P6 cuts do)."""
+    f0, f1 = s["f_start"], s["f_end"]
+    if s["fail"]:
+        return f1 - 1                    # crack and spray showing
+    if s["station"] == "cutup":
+        return f0 + 18                   # blade back up, section showing
+    if s["station"] == "engine":
+        return f1 - 4                    # pushed in on the tip
+    return f0 + 13
+
+
+def add_rest(cut, key):
+    """Real test footage (representative), then the evidence panel."""
+    m = META[key]
     if key in FOOTAGE:
         add_footage(cut, FOOTAGE[key], key + "-footage")
-    cut.frame(evidence_panel(key))
-    d_nar = cut.say(nar["evidence"], key + "-ev")
+    ev = os.path.join(OUT, "stills", f"{m['id']}-evidence.jpg")
+    cut.frame(evidence_panel(key) if os.path.exists(EVD) or not os.path.exists(ev) else Image.open(ev).convert("RGB"))
+    d_nar = cut.say(N.PARTS[key]["evidence"], key + "-ev")
     cut.hold(max(6.0, d_nar) - 1 / FPS)
+
+
+def add_part(cut, key):
+    add_head(cut, key)
+    add_tests(cut, key)
+    add_rest(cut, key)
 
 
 def cmd_part(key):
@@ -621,6 +681,38 @@ def cmd_part(key):
     os.makedirs(os.path.join(OUT, "video"), exist_ok=True)
     out, dur = cut.encode(os.path.join(OUT, "video", f"{META[key]['id']}.mp4"))
     print("video", out, f"{dur:.1f} s")
+
+
+def credits_card():
+    return title_card(["Sources and credits", "assemblies/README.md and evidence_credits.csv"],
+                      "Test order: thread 3's final matrix (a92010e, PR 590); parts 4 to 6 were cut from its draft "
+                      "(0799ca6e), whose order for them is the same. Narration: Piper TTS, LJSpeech voice (public "
+                      "domain). Images and test footage: NASA, U.S. Air Force, U.S. Space Force (public domain); A350 "
+                      "pylon photos: Julian Herzog (CC BY 4.0, resized); NASA/JPL-Caltech (credited); the catalog's "
+                      "own reconstructions (MIT).")
+
+
+def add_credits(cut):
+    cut.frame(credits_card())
+    d_nar = cut.say(N.OUTRO, "outro")
+    cut.hold(max(4.0, d_nar))
+
+
+def cmd_segment(what):
+    """One re-cut segment, for splice.py: ``tests:<key>`` (a part's test sequence) or ``credits``. Encoded near
+    lossless, since splice.py encodes it again with the parts of the old cuts it keeps."""
+    cut = Cut("segment-" + what.replace(":", "-"))
+    if what == "credits":
+        add_credits(cut)
+        name = "credits"
+    else:
+        key = what.split(":", 1)[1]
+        add_tests(cut, key)
+        name = f"{META[key]['id']}-tests"
+    d = os.path.join(OUT, "segments")
+    os.makedirs(d, exist_ok=True)
+    out, dur = cut.encode(os.path.join(d, f"{name}.mp4"), crf=10)
+    print("segment", out, f"{dur:.3f} s")
 
 
 def cmd_full():
@@ -634,11 +726,7 @@ def cmd_full():
     for key in ORDER:
         if os.path.exists(os.path.join(OUT, key, "tests", "timeline.json")):
             add_part(cut, key)
-    cut.frame(title_card(["Sources and credits", "assemblies/README.md and evidence_credits.csv"],
-                         "Narration: Piper TTS, LJSpeech voice (public domain). Images and test footage: NASA, U.S. Air "
-                         "Force, U.S. Space Force (public domain); A350 pylon photos: Julian Herzog (CC BY 4.0, resized); NASA/JPL-Caltech (credited); the catalog's own reconstructions (MIT)."))
-    d_nar = cut.say(N.OUTRO, "outro")
-    cut.hold(max(4.0, d_nar))
+    add_credits(cut)
     os.makedirs(os.path.join(OUT, "video"), exist_ok=True)
     out, dur = cut.encode(os.path.join(OUT, "video", "six-parts-full-cut.mp4"))
     with open(os.path.join(OUT, "video", "six-parts-full-cut.chapters.txt"), "w") as fh:
@@ -656,6 +744,8 @@ if __name__ == "__main__":
         cmd_part(sys.argv[2])
     elif c == "full":
         cmd_full()
+    elif c == "segment":
+        cmd_segment(sys.argv[2])
     elif c == "evidence":
         os.makedirs(os.path.join(OUT, "stills"), exist_ok=True)
         for key in ORDER:
