@@ -13,7 +13,7 @@ the tables give each sum to the dollar.
 
 ## The answer
 
-- **Now: about $35,000 of hardware ($34,950), with tax and shipping where known.** That leaves $50 under the cap.
+- **Now: about $35,000 of hardware ($34,996), with tax and shipping where known.** That leaves $4 under the cap.
   It buys a working FT-1 with two beds: the Ø40 bed for first tracks and first coupons, then the T3 bed for three
   sub-size ASTM E8 tensile bars a build ([`t3.md`](t3.md), Sterling's question of 07:52 UTC). With them come:
   - the used laser, scan head, lens and scan card;
@@ -35,12 +35,16 @@ the tables give each sum to the dollar.
     bare ones in place of 5 assembled save about $140 (estimate). [`t3.md`](t3.md)'s tables were computed before
     these rows; each of its `now` totals is $207 higher with them.
 - **Wiring and gas details (issue 488, [`../wiring/`](../wiring/README.md)):** the parts the wire list and the gas
-  notes found missing, $490 in all (A40-A64; [`../wiring/out/bom-rows.csv`](../wiring/out/bom-rows.csv)). They are the
+  notes found missing, $536 in all (A40-A66; [`../wiring/out/bom-rows.csv`](../wiring/out/bom-rows.csv)). They are the
   station's 18-core cable, the shielded status and O₂ cables, the valve cords, glands, X4's terminals, START, a third
   door switch and key, the laser's serial cable and L6-20P plug, the flow-cap orifice, the 40 psig line relief, the
-  Magnehelic and its tap, and the purge branch. Paying for them: the same parts from in-stock sellers (G9SE-201,
+  Magnehelic and its tap, the purge branch, and the main needle valve. Paying for them: the same parts from in-stock sellers (G9SE-201,
   pilot light, RESET, keys), Phoenix DIN rails and end brackets, an in-stock key switch, a BYU-built opto board and
-  pallet relief, and the PC link and second plug lockout moving to later. The now total goes from $34,951 to $34,950.
+  pallet relief, and the PC link and second plug lockout moving to later. The now total goes from $34,951 to $34,996.
+  - **The main needle valve** (A65-A66, $46: a second McMaster 7833K76 and a nipple) fills a gap: parts.csv's G1b
+    line names a needle valve, but bom-full's G1b order rows had none. It takes the headroom from $50 to $4. If
+    more headroom is needed, set the T3's flow with the regulator through the choked flow-cap orifice instead
+    (about 19 psig for 86 L/min; model) and move the valve to later.
 - **Two corrections to PR 547's plan** ([`t3.md`](t3.md#the-answer)):
   - FT-1's gas line was missing from `now`. G3b's argon main valve, bulkheads, tee and check valve serve either bed:
     about $1,000 ($1,130).
@@ -92,16 +96,16 @@ the tables give each sum to the dollar.
 |---|---:|---:|
 | **Before:** the order rows as they stood (`bom-full/order-rows.csv`, PR 466's mix) | $62,054 | $9,461 |
 | Before, with the Dec 17 reads (McMaster, Digi-Key, in-stock distributors) | $62,127 | |
-| **Now:** bought for the first working FT-1 (the Ø40 and T3 beds) | **$34,000** | |
+| **Now:** bought for the first working FT-1 (the Ø40 and T3 beds) | **$34,046** | |
 | + shipping known but not in the prices | $410 | |
 | + Utah sales tax, 7.45 %, on card and eBay buys ($7,246; ME Orders and POs are exempt) | $540 | |
-| **Now, total against the $35,000 cap** | **$34,950** | |
-| Headroom under the cap | $50 | |
-| Now, if tax were charged on everything | $36,943 | |
+| **Now, total against the $35,000 cap** | **$34,996** | |
+| Headroom under the cap | $4 | |
+| Now, if tax were charged on everything | $36,992 | |
 | **Later:** deferred and upgrade rows (with when each is bought, [below](#later-what-waits-and-when)) | **$25,032** | |
 | Later, only if an owned item fails its check (the Nilfisk vacuum, the Class D, the respirators, the powder cabinet) | $4,906 | |
 | Later, if the glovebox, the cylinder stand and the lights are BYU-built ([below](#byu-built-options); estimates) | $20,941-21,431 | |
-| **Full machine, now + later** | **$59,032** | |
+| **Full machine, now + later** | **$59,077** | |
 <!-- END summary -->
 
 The order list has its own re-mark in [`../shop/order-now.md`](../shop/order-now.md#under-the-35000-cap-issue-544):
@@ -335,8 +339,8 @@ the respirators and filters ($131) and the powder cabinet ($665).
 | Raw stock for made parts | $865 | $812 | $0 |
 | Services | $800 | $0 | $0 |
 | Build consumables | $398 | $398 | $0 |
-| Added lines (substitutes) | $0 | $5,124 | $0 |
-| **total** | **$62,127** | **$34,000** | **$25,032** |
+| Added lines (substitutes) | $0 | $5,170 | $0 |
+| **total** | **$62,127** | **$34,046** | **$25,032** |
 <!-- END areas -->
 
 ## From PSC stock: the wire to pull

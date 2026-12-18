@@ -14,7 +14,7 @@ a little from the single prices in the sections below. Prose rounds to the neare
   $2,500 (was about $16,000).
 - **Also bought now, outside these rows:** about $3,500 of made pieces bought outside
   (sections 5 and 5b) and build consumables.
-- **All of it: $34,000 of hardware, $34,950 with known shipping and the tax on card and
+- **All of it: $34,046 of hardware, $34,996 with known shipping and the tax on card and
   eBay buys, against $35,000.** The rest of FT-1's hardware, $25,032, waits for a later budget.
 - **Thursday morning changes** (section 0):
   - **Don't send the Zaber requisition.** The recoater is the used X-LSM150A on eBay (257294464067, $999 + $199
@@ -59,18 +59,18 @@ a little from the single prices in the sections below. Prose rounds to the neare
 
 | group | rows | before (order rows) | under the cap, bought now |
 |---|---:|---:|---:|
-| now | 23 | $22,683 | $14,918 |
+| now | 23 | $22,683 | $14,964 |
 | soon | 59 | $18,922 | $12,609 |
 | wait | 17 | $17,225 | $2,513 |
 | dropped | 1 | $0 | $0 |
-| **total** | **100** | **$58,830** | **$30,041** |
+| **total** | **100** | **$58,830** | **$30,086** |
 
 | id | item | Dec 16 group | under the cap | now | later | when |
 |---|---|---|---|---:|---:|---|
 | C5 | Power supplies | now | buy now | $252 | $0 |  |
 | E1 | 304 stainless NEMA 4X box, 16 x 12 x 8 in, 0.075 in, quarter | now | buy now | $722 | $0 |  |
 | G10b | Gas-cylinder process stand, 2 cylinders, 11-gauge steel, con | now | substitute now: Unistrut P1000 strut channel, 10 ft, cut into tw; this row later | $82 | $522 | if EHS wants the two cylinders on a stand rather than in S22's wall brackets |
-| G1b | Argon regulator and flowmeter for 86 L/min | now | buy now + 40 psig line relief after the regulator; Flow cap | $432 | $0 |  |
+| G1b | Argon regulator and flowmeter for 86 L/min | now | buy now + 40 psig line relief after the regulator; Flow cap; Hex nipple joining G-01's outlet to the main nee; Main needle valve on the T3's branch, between G- | $477 | $0 |  |
 | G5 | Trace O2 analyzer | now | buy now | $650 | $0 |  |
 | H2 | Heater control | now | not ordered for FT-1: FT-0's heater supply; FT-1 uses H2b | $0 | $0 |  |
 | H2b | Heater control for FT-1 and FT-1V | now | buy now (bulk wire from PSC stock) | $1,297 | $0 |  |

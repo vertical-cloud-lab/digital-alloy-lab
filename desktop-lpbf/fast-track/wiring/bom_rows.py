@@ -161,6 +161,14 @@ ROWS = [
     ("W37", "later", "Monitoring cables: scope_A-F (RG58 BNC, MON8), led_trig (LED drivers), tc_ch2 and tc_ch3 (type K "
      "extension), the layer camera's link", "(not chosen)", "", 1, "set", 120.00, "estimate", "estimate", "", "", "later",
      "", "", "with MON2, MON8 and the camera, after first coupons"),
+    # ---- now, found after the first pass (GAS.md section 9's gap) ----
+    ("W38", "now", "Main needle valve on the T3's branch, between G-01 and tee B (GAS.md section 1): the same valve as "
+     "the low-flow branch's B0263, Cv 0.42, held by its bonnet nut through the panel's hole P3", "McMaster-Carr",
+     "7833K76", 1, "each", 41.68, "source", "bom-full B0263 (the same part)", "", "https://www.mcmaster.com/7833K76/",
+     "add", "", "G1b", "parts.csv G1b names a needle valve; bom-full's G1b order rows had none. It sets the T3's "
+     "86 L/min and the 20 L/min purge; Cv 0.19 is needed (model), so it works about half open"),
+    ("W39", "now", "Hex nipple joining G-01's outlet to the main needle valve: brass, 1/4 NPT male x male",
+     "(not chosen)", "", 1, "each", 4.00, "estimate", "estimate", "", "", "add", "", "G1b", "GAS.md section 1"),
 ]
 
 
