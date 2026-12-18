@@ -50,6 +50,11 @@ SECTIONS = {
          "a 36 x 36 mm piece of the Af zone, full size: 0.5 mm square struts at 3 mm pitch, three cells tall, on the top "
          "1.5 mm of the base plate (11 mm in all, T3); print it base down, same alloy as FT-1's 316L"),
     ],
+    "w7x-lpbf-316l-endoscope-pinhole-head": [
+        ("front-plate-3ch-30x32", "box", dict(x0=-15, x1=15, y0=18, y1=50, z0=0, z1=8), 1.0,
+         "a 30 x 32 x 8 mm piece of the front plate beside the pinhole, full size: three of the six 4 mm channels at "
+         "8 mm pitch inside the 8 mm plate, open at both ends for flushing, and the edge of the pinhole cone; print it flat, in 316L like the original"),
+    ],
     "kit-ebm-tungsten-armor-mockups": [
         ("roof-and-fins-11mm", "box", dict(x0=-29, x1=29, y0=-14, y1=14, z0=4.0, z1=15.0), 1.0,
          "the hypervapotron channel's roof with its 4 mm fins at 3 mm pitch and the channel side walls; print it "
