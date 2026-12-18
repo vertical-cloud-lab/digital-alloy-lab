@@ -96,15 +96,16 @@ Thanks,
 Hi [name],
 
 I'm [name] at BYU's Vertical Cloud Lab in Provo, Utah. We're building a small laser powder-bed printer for alloy
-and process work. One test part is our reconstruction of the titanium A350 XWB pylon bracket that Arconic printed
-for Airbus in 2017, printed in section at full size.
+and process work. Two of our test parts reconstruct titanium brackets: the A350 XWB pylon bracket that Arconic
+printed for Airbus in 2017, and the F-22 cockpit kick-panel bracket installed at Hill AFB in 2018.
 
 <!-- hook -->[Organization] [makes, supplies or replaces] titanium airframe parts, so you'd know where a printed bracket saves
 money and what it takes to qualify one.<!-- /hook --> We're applying to [program] and would like a short, non-binding letter
-naming a bracket family, a rough yearly volume, the route you'd use (your customer's process approval or an FAA
-PMA), and anything you could offer: a drawing, load cases or test support. We'd draft it for you to edit.
+naming a bracket family, a rough yearly volume, the route you'd use (your customer's process approval, an FAA PMA
+or an Air Force source approval), and anything you could offer: a drawing, load cases or test support. We'd draft
+it for you to edit.
 
-You'd get coupon and section data on that part.
+You'd get coupon and section data on both.
 
 Could we talk for 20 minutes before [date]?
 
