@@ -172,6 +172,12 @@ plus searches by hand) found no named metal AM part for any of these:
   AMV, K9, K2, Bushmaster, Hawkei, Piranha, Merkava;
 - **Depots, arsenals and plants:** Red River, Tobyhanna, Sierra, Pine Bluff, Watervliet, Blue Grass, McAlester,
   Crane, and the Marine Corps' Albany and Barstow plants.
+- **An earlier field program:** the Army's Mobile Parts Hospital, container workshops that began making parts in
+  Kuwait in 2003 ([StrategyPage, 2003](https://www.strategypage.com/htmw/htlog/articles/20030905.aspx)). Its next
+  version added a laser powder deposition cell (LENS) beside the CNC machines
+  ([SAE 2005-01-0592](https://saemobilus.sae.org/papers/upgrading-readiness-successes-improvements-mobile-parts-hopital-2005-01-0592);
+  [StrategyPage, 2013](https://www.strategypage.com/htmw/htlog/articles/20131109.aspx)). The program's 150,000-plus
+  parts are not broken down by process, and no public source names a part it printed rather than machined.
 
 Its only part-level finds were the two BAE Systems Hägglunds theses. The thesis text it retrieved showed that the 2022
 component was never built, so that row was dropped (see above). The 2026 spare was built, and its row now carries the

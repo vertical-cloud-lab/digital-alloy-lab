@@ -148,6 +148,12 @@ approved for laser powder DED repair [A9]. The process: test the worn part again
 with powder fed through a nozzle and fused by a laser, then machine and measure it
 ([model](anad-m1-final-drive-saddle-laser-repair/RECONSTRUCTION.md)).
 
+**Approval.** For each part, the depot runs tensile and wear tests to standards and sends the results to TACOM LCMC,
+which must approve the change before the repair is used [A22] (stated in 2010 for the depot's new POM laser powder
+machine). The depot's Turbine Engine Value Stream was already reclaiming engine parts with a LENS laser powder
+machine by 2010 [A22]. Those repairs, on turbine parts that could not be repaired before, saved about $6 million in
+their first year [A23].
+
 Its siblings are cold spray repairs at Letterkenny and Red River:
 - **HIMARS cab roof:** repaired in about a week for under $2,000, against $750,000 and more than a year out of
   service for a replacement [A10].
@@ -183,7 +189,8 @@ Its siblings are cold spray repairs at Letterkenny and Red River:
 
 ARL's specified powders (its WIP bond and wear coats) cover some of these. A matched powder with qualification data
 (bond strength, porosity, fatigue debit) adds repairs depot by depot. Faster qualification is the real lever: in
-2019 Anniston had approved just one part for its DED process [A9].
+2019 Anniston had approved just one part for its DED process [A9]. Each new part needs its own tensile and wear
+data before TACOM approves it [A22], so a powder that arrives with that data shortens every approval.
 
 **Lab fit.**
 - **Atomizer:** the strongest fit of the three anchors. It can make small lots of substrate-matched repair powders:
@@ -257,3 +264,13 @@ demand and the approval. They are named as organizations only, and none has been
 - [A21] Congressional Research Service, "The Army's M-1E3 Abrams Tank Modernization Program", In Focus IF12495
   (updated 2025-12-15): https://www.congress.gov/crs-product/IF12495 ("the Active Component (AC) has 11 ABCTs, and
   the Army National Guard (ARNG) has 5 ABCTs"; "Each ABCT has 87 M-1 Abrams tanks")
+- [A22] US Army, "DEQ uses new machine to reclaim parts at ANAD" (2010-12-21):
+  https://www.army.mil/article/49780/DEQ_uses_new_machine_to_reclaim_parts_at_ANAD (read from the
+  [Internet Archive copy](http://web.archive.org/web/20151026092027/http://www.army.mil/article/49780/DEQ_uses_new_machine_to_reclaim_parts_at_ANAD/);
+  "each time DEQ is approached with a potential part alteration it must be approved by TACOM Life Cycle Management
+  Command before being implemented"; "DEQ must perform tensile and wear testing and submit results to TACOM LCMC";
+  the depot's Turbine Engine Value Stream uses a LENS machine "to reclaim engine parts")
+- [A23] NCMS, "Laser Engineering Net Shaping Solutions (LENS) for Commercial and Defense Manufacturing Repair and
+  Overhaul Applications - Phase I", CTMA Project 140209 (undated project summary, posted 2021-02-05):
+  https://ncms.org/?p=29936 ("Anniston saved approximately $6M the first year repairing various turbine components
+  previously unreparable")
