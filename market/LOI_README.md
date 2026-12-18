@@ -52,7 +52,7 @@ lab to its more than 200 members.
 | `P5-kickbracket` (11) | Ogden ALC, 574th AMXS (F-22 depot) (20) | Ogden ALC, RAPID lab (16) | AFLCMC F-22 Division (15) | KIHOMAC (12) | Kitco Defense (12) |
 | `P6-horn` (15) | Weather Stream (Orbital Micro Systems) (20) | Optisys (16) | University of Colorado Boulder (16) | Custom Microwave (12) | NIST Boulder (12) |
 
-Companies only (the `sector` column), best three per part, with where they are:
+Companies only (the `sector` column; issue 568 asks for letters "more on the commercial side"), best three per part, with where they are:
 
 | Part | 1 | 2 | 3 |
 |---|---|---|---|

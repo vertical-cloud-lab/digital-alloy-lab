@@ -483,7 +483,7 @@ def readme_table(rows, parts, vol_note):
     )
     lines += [
         "",
-        "Companies only (the `sector` column), best three per part, with where they are:",
+        "Companies only (the `sector` column; issue 568 asks for letters \"more on the commercial side\"), best three per part, with where they are:",
         "",
         "| Part | 1 | 2 | 3 |",
         "|---|---|---|---|",
