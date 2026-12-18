@@ -1,8 +1,8 @@
 # Gallery: CAD reconstructions of real energy-sector metal-AM parts
 
-58 reconstructions of the 63 parts in [`catalog.md`](catalog.md) (issue 578). Each render is our own CadQuery model (isometric view and half section, cut faces orange), not a photo of the part. Click a render for the part's `RECONSTRUCTION.md`: sources, method, every dimension with its source and uncertainty, and how to print it on FT-1.
+59 reconstructions of the 63 parts in [`catalog.md`](catalog.md) (issue 578). Each render is our own CadQuery model (isometric view and half section, cut faces orange), not a photo of the part. Click a render for the part's `RECONSTRUCTION.md`: sources, method, every dimension with its source and uncertainty, and how to print it on FT-1.
 
-**Fidelity grades:** A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known dimension; D envelope or plausible shape. Counts: A 0, B 0, C 1, D 57.
+**Fidelity grades:** A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known dimension; D envelope or plausible shape. Counts: A 0, B 0, C 1, D 58.
 
 **FT-1:** 3 fit a bed at full size; the rest list the largest scale that fits and a full-size section that does (beds: T3 plate 112 × 51 mm with 11 mm builds, Ø40 plate with 15 mm builds, Ø25 sleeve; 2 mm margin assumed).
 
@@ -251,7 +251,7 @@ Sources: [S1](https://3dprint.com/313061/vallourec-3d-prints-waam-downhole-part-
 
 ## Oil and gas: valves, pumps and compressors
 
-8 parts.
+9 parts.
 
 ### Dow Tarragona Ti-6Al-4V open 16-vane vacuum-pump impeller (LPBF, replacement for a stainless original)
 
@@ -292,6 +292,14 @@ Sources: [S1](https://www.offshore-mag.com/regional-reports/australia-new-zealan
 **Grade D** · Wire arc additive manufacturing · Steel (grade not stated) · 8160 × 1280 × 1900 mm · FT-1: 0.0086x on T3 · status: development (order reported July 2022; installation not... · [`exxonmobil-aml3d-waam-pressure-vessel/`](exxonmobil-aml3d-waam-pressure-vessel/RECONSTRUCTION.md)
 
 Sources: [S1](https://3dprint.com/292418/exxonmobil-orders-worlds-largest-3d-printed-pressure-vessel-from-aml3d/) ExxonMobil Orders World's Largest 3D Printed Pressure Vessel From AML3D · [S2](https://www.asme.org/codes-standards/find-codes-standards/bpvc-viii-1-bpvc-section-viii-rules-construction-pressure-vessels-division-1) ASME Boiler and Pressure Vessel Code, Section VIII Division 1 (2:1 elliptical heads, UG-32
+
+### ADNOC Gas printed air compressor impeller, Das Island (with Immensa, 2024)
+
+[<img src="adnoc-gas-das-island-air-compressor-impellers/render.png" width="640" alt="render of adnoc-gas-das-island-air-compressor-impellers">](adnoc-gas-das-island-air-compressor-impellers/RECONSTRUCTION.md)
+
+**Grade D** · AM (process not stated) · Steel (grade not stated) · 260 × 260 × 95 mm · FT-1: 0.14x on D40 · status: installed (reported October 2024) · [`adnoc-gas-das-island-air-compressor-impellers/`](adnoc-gas-das-island-air-compressor-impellers/RECONSTRUCTION.md)
+
+Sources: [S1](https://www.voxelmatters.com/adnoc-gas-3d-prints-critical-replacement-parts-on-demand/) ADNOC Gas 3D prints critical replacement parts on demand
 
 ### Baker Hughes topology-optimized closed centrifugal-compressor impeller (IN718, LPBF, EOS M400)
 

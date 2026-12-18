@@ -81,18 +81,20 @@ def open_compressor_impeller(od, n_blades, height, bore, blade_t, eye_dia, wrap=
     hubsol = _rev([(RB, 0), (RO, 0)] + hub + [(RB, hub[-1][1])])
     env = _rev([(r, z - 1.0) for r, z in hub[:-1]] + [(r, z) for r, z in shr[::-1]])
     r_in = 0.5 * (re + hub[-1][0])
-    body = hubsol
     full = cq.Workplane("XY").polyline(_vane_outline(r_in, RO - 0.4, wrap, blade_t, expo=1.1)).close().extrude(height + 5).intersect(env)
     half = None
     if splitters:
         r_mid = r_in + 0.45 * (RO - r_in)
         half = cq.Workplane("XY").polyline(_vane_outline(r_mid, RO - 0.4, wrap * 0.55, blade_t, expo=1.1)).close() \
             .extrude(height + 5).intersect(env)
+    blades = []
     for k in range(int(n_blades)):
         a = 360.0 * k / int(n_blades)
-        body = body.union(full.rotate((0, 0, 0), (0, 0, 1), a))
+        blades.append(full.rotate((0, 0, 0), (0, 0, 1), a).val())
         if half is not None:
             # the main blade has swept about 0.415 x wrap by r_mid; start the splitter mid-passage there
-            body = body.union(half.rotate((0, 0, 0), (0, 0, 1), a + 180.0 / int(n_blades) - 0.415 * wrap))
-    body = body.cut(cq.Workplane("XY").circle(RB).extrude(height + 10).translate((0, 0, -2)))
+            blades.append(half.rotate((0, 0, 0), (0, 0, 1), a + 180.0 / int(n_blades) - 0.415 * wrap).val())
+    # one fuse with all blades, without clean(): clean() merges faces here and leaves OCC an invalid solid
+    body = hubsol.union(cq.Workplane().add(cq.Compound.makeCompound(blades)), clean=False)
+    body = body.cut(cq.Workplane("XY").circle(RB).extrude(height + 10).translate((0, 0, -2)), clean=False)
     return body

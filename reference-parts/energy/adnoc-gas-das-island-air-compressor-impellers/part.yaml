@@ -1,0 +1,115 @@
+slug: adnoc-gas-das-island-air-compressor-impellers
+part: ADNOC Gas printed air compressor impeller, Das Island (with Immensa, 2024)
+catalog_id: adnoc-gas-das-island-air-compressor-impellers
+generated_utc: '2026-12-18T07:17:36Z'
+fidelity:
+  grade: D
+  reason: S1 names the part, the site, the partner and the program, with no dimensions, photo of the impeller, alloy
+    or process. The model is a plausible semi-open plant-air compressor impeller.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: Metal AM (process not stated)
+material: Steel (grade not stated)
+sources:
+  S1:
+    title: ADNOC Gas 3D prints critical replacement parts on demand
+    org: VoxelMatters
+    date: 2024-10
+    url: https://www.voxelmatters.com/adnoc-gas-3d-prints-critical-replacement-parts-on-demand/
+    license: copyrighted, cited only
+    used_for: air compressor impellers at Das Island replaced by printed ones; made with Immensa; more than 3,500
+      items scanned into a digital warehouse; savings of about 50% (catalog row; the page did not load for this
+      reconstruction)
+dimensions:
+  od:
+    value: 260.0
+    unit: mm
+    source: 'est.: first-stage impeller of an integrally geared plant air compressor (S1 gives no size)'
+    uncertainty: +-80
+  height:
+    value: 95.0
+    unit: mm
+    source: est.
+    uncertainty: +-25
+  eye_dia:
+    value: 150.0
+    unit: mm
+    source: est.
+    uncertainty: +-30
+  bore:
+    value: 50.0
+    unit: mm
+    source: est.
+    uncertainty: +-12
+  n_blades:
+    value: 9
+    unit: count
+    source: 'est.: full blades, with as many splitters'
+    uncertainty: +-3
+  blade_t:
+    value: 2.5
+    unit: mm
+    source: est.
+    uncertainty: +-1
+  wrap:
+    value: 55.0
+    unit: deg
+    source: 'est.: blade wrap angle'
+    uncertainty: +-15
+plausible_features:
+- 260 mm semi-open impeller, 95 mm tall, 150 mm eye
+- nine backward-swept 2.5 mm full blades and nine splitters, 55 degrees of wrap
+- 50 mm bore
+pins_down:
+- printed air compressor impellers installed at Das Island in place of conventionally made ones (S1)
+- made with Immensa in a program that scanned more than 3,500 items into a digital warehouse (S1)
+still_guessed:
+- every dimension
+- open or shrouded
+- the blade count and shape
+- the alloy and process
+model:
+  bbox_mm:
+  - 259.988
+  - 259.935
+  - 95.0
+  volume_mm3: 2037739.2
+  valid_solid: false
+  mass_g_in_original_material: 15996.3
+  mass_g_in_AlSi10Mg: 5440.8
+  stl_triangles: 23012
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.1158
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 259.99
+      - 259.94
+      height_mm: 95.0
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.1377
+      up_axis: z
+      footprint_dia_mm: 260.0
+      height_mm: 95.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.08
+      up_axis: z
+      footprint_dia_mm: 260.0
+      height_mm: 95.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.1377
+  fine_features:
+  - 'smallest wall 0.344 mm at 0.138 scale: near FT-1''s resolution (< 0.4 mm, est.)'
+  verdict: does not fit full size; best is 0.138x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: adnoc-gas-das-island-air-compressor-impellers.step
+  stl: adnoc-gas-das-island-air-compressor-impellers.stl
+  render: render.png
+section_suggestion: a full-size 11 mm slab through the hub and two blades on T3; or a 0.14x scale model on D40
