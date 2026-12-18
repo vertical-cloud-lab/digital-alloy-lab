@@ -1529,7 +1529,7 @@ targets:
     value: 3
     value_reason: >-
       Makes combustor fuel-injection parts in-house, but its FJ44 uses a rotating (slinger-type) fuel nozzle rather
-      than LEAP-style tips, so the fit with the anchor part is weak
+      than LEAP-style tips, so the fit with the anchor part is weak.
     confidence: verified
     sources:
     - https://business.utah.gov/tax-credits/williams-international-expands-operations-in-weber-county
@@ -1596,7 +1596,7 @@ targets:
     likelihood: 3
     likelihood_reason: >-
       Colorado HQ is regional and it advertises AM nozzle designs, but it is a large supplier whose nozzle work is in
-      Michigan
+      Michigan.
     value: 4
     value_reason: >-
       Makes fuel nozzles, advertises additively manufactured designs, and made PW1000G nozzles at Zeeland (2014 release).
@@ -1883,8 +1883,8 @@ targets:
       injector.
     letter_they_provide: Injector requirements, combustion rig access, cost share as in its DOE projects
     likelihood: 3
-    likelihood_reason: Routinely partners with universities on DOE turbine projects (EWI, Penn State) and gives cost
-      share
+    likelihood_reason: >-
+      Routinely partners with universities on DOE turbine projects (EWI, Penn State) and gives cost share.
     value: 4
     value_reason: >-
       Builds industrial gas turbines with production DLE injectors and has rig- and engine-tested its own printed
@@ -1991,9 +1991,9 @@ targets:
       not confirmed.
     letter_they_provide: Requirements and test data at most; drawings unlikely
     likelihood: 2
-    likelihood_reason: Large OEM that makes the part in-house
+    likelihood_reason: Large OEM that makes the part in-house.
     value: 5
-    value_reason: Owns the anchor part and its production line
+    value_reason: Owns the anchor part and its production line.
     confidence: verified
     sources:
     - >-
@@ -2045,9 +2045,9 @@ targets:
     letter_they_provide: Requirements, flow test support; drawings unlikely
     likelihood: 2
     likelihood_reason: >-
-      Large RTX business that has built printing capacity in-house (2023 expansion; Sep 2026 facility expansion)
+      Large RTX business that has built printing capacity in-house (2023 expansion; Sep 2026 facility expansion).
     value: 5
-    value_reason: Owns the proxy part's design and makes fuel nozzles in volume, with in-house metal printing
+    value_reason: Owns the proxy part's design and makes fuel nozzles in volume, with in-house metal printing.
     confidence: verified
     sources:
     - >-
@@ -2099,9 +2099,9 @@ targets:
       used for the TF33 gasket (the 2020 article names these steps).
     letter_they_provide: Part requirements, legacy drawings where releasable, test-cell support
     likelihood: 3
-    likelihood_reason: Government depot open to AM; letters may need endorsement review
+    likelihood_reason: Government depot open to AM; letters may need endorsement review.
     value: 3
-    value_reason: Sustains engine fuel-system parts; no printed nozzle program found
+    value_reason: Sustains engine fuel-system parts; no printed nozzle program found.
     confidence: verified
     sources:
     - >-
@@ -2149,11 +2149,11 @@ targets:
       fleet install if validated, as for the 2019 F-22 bracket (af.mil Jan 2019).
     letter_they_provide: Bracket requirements, legacy part data where releasable, depot fit checks
     likelihood: 4
-    likelihood_reason: Utah depot with an active AM program; letters may need endorsement review
+    likelihood_reason: Utah depot with an active AM program; letters may need endorsement review.
     value: 4
     value_reason: >-
       Installed a printed Ti airframe bracket and shares its qualification route with F-22 engineering; the squadron
-      itself does not hold the drawings
+      itself does not hold the drawings.
     confidence: verified
     sources:
     - >-
@@ -2198,9 +2198,9 @@ targets:
       Barnes).
     letter_they_provide: Bracket requirements from its assemblies, fit and assembly trials
     likelihood: 4
-    likelihood_reason: Utah supplier focused on new product introduction
+    likelihood_reason: Utah supplier focused on new product introduction.
     value: 3
-    value_reason: Builds pylon fairing assemblies, but its Ogden page lists no additive manufacturing
+    value_reason: Builds pylon fairing assemblies, but its Ogden page lists no additive manufacturing.
     confidence: verified
     sources:
     - https://barnesaero.com/ogden
@@ -2231,11 +2231,11 @@ targets:
       and customer approved'
     letter_they_provide: Machining of printed preforms, inspection, bracket requirements from customer programs
     likelihood: 3
-    likelihood_reason: Utah site, but a large corporate parent
+    likelihood_reason: Utah site, but a large corporate parent.
     value: 3
     value_reason: >-
-      Machines aircraft structures from titanium and other forgings and castings; printed parts would be new to it (volume
-      not confirmed)
+      Machines aircraft structures from titanium and other forgings and castings; printed parts would be new to it
+      (volume not confirmed).
     confidence: verified
     sources:
     - https://www.pccaero.com/companies/spanish-fork/
@@ -2272,9 +2272,9 @@ targets:
     letter_qualification_route: Airbus supplier qualification under Airbus material and process specs
     letter_they_provide: Interface requirements, A350 program context, possible test support
     likelihood: 3
-    likelihood_reason: Utah site of a large prime
+    likelihood_reason: Utah site of a large prime.
     value: 3
-    value_reason: A350 supplier through at least 2018, but of composites, not Ti brackets
+    value_reason: A350 supplier through at least 2018, but of composites, not Ti brackets.
     confidence: verified
     sources:
     - https://www.airframer.com/news/release/orbital-atk-and-airbus-celebrate-a350-xwb-program-milestone
@@ -2316,7 +2316,8 @@ targets:
     likelihood_reason: >-
       Regional: its PMA Innovation Center is in Provo, BYU's city (2025); HEICO-owned, with headquarters in Georgia.
     value: 2
-    value_reason: 'Indirect: no printed or Ti-bracket PMA found'
+    value_reason: >-
+      Indirect: no printed or Ti-bracket PMA found.
     confidence: verified
     sources:
     - https://www.wencor.com/wp-content/uploads/2025/05/WEN-24-055_PMA_SellSheet_FINAL_2025_web.pdf
@@ -2359,9 +2360,9 @@ targets:
       NCAMP equivalency to ND-ME 004 and the JMADD allowables (references AMS7028 for HIPed L-PBF Ti-6Al-4V)
     letter_they_provide: Specs, equivalency test plans, coupon testing
     likelihood: 4
-    likelihood_reason: University institute that works with outside builders
+    likelihood_reason: University institute that works with outside builders.
     value: 4
-    value_reason: Owns the test basis that qualifies L-PBF Ti brackets
+    value_reason: Owns the test basis that qualifies L-PBF Ti brackets.
     confidence: verified
     sources:
     - https://www.wichita.edu/industry_and_defense/NIAR/Documents/ND-ME-004_Ti64_spec_Issued.pdf
@@ -2402,9 +2403,9 @@ targets:
       Airbus material and process qualification, then EASA/FAA approval, as for its A350 Lower Frame Fitting
     letter_they_provide: Airbus-qualification know-how, comparison coupons, test support
     likelihood: 3
-    likelihood_reason: Mid-size and research-minded, but uses wire DED, not powder bed
+    likelihood_reason: Mid-size and research-minded, but uses wire DED, not powder bed.
     value: 4
-    value_reason: Supplies printed Ti structure for the A350
+    value_reason: Supplies printed Ti structure for the A350.
     confidence: verified
     sources:
     - >-
@@ -2448,9 +2449,9 @@ targets:
       Airbus design and production organization approval under Airbus material and process specs (EASA/FAA)
     letter_they_provide: Requirements; drawings unlikely
     likelihood: 2
-    likelihood_reason: Large foreign OEM; US units are production sites
+    likelihood_reason: Large foreign OEM; US units are production sites.
     value: 5
-    value_reason: Owns the anchor part
+    value_reason: Owns the anchor part.
     confidence: verified
     sources:
     - >-
@@ -2493,9 +2494,9 @@ targets:
     letter_qualification_route: Boeing material and process specs and FAA approval; NCAMP/JMADD allowables
     letter_they_provide: Bracket requirements, coupon testing
     likelihood: 2
-    likelihood_reason: Large OEM still integrating Spirit (Wichita sites joined Boeing Dec 2025)
+    likelihood_reason: Large OEM still integrating Spirit (Wichita sites joined Boeing Dec 2025).
     value: 4
-    value_reason: Makes 787 and 737 engine pylons in volume
+    value_reason: Makes 787 and 737 engine pylons in volume.
     confidence: verified
     sources:
     - https://www.spiritaero.com/company/programs/
@@ -3400,8 +3401,7 @@ targets:
     likelihood: 4
     likelihood_reason: Regional academic group with a published interest in this exact printed horn.
     value: 4
-    value_reason: >-
-      Owns the anchor part's design and could give drawings and requirements, but buys no volume.
+    value_reason: Owns the anchor part's design and could give drawings and requirements, but buys no volume.
     confidence: verified
     sources:
     - >-
