@@ -1,13 +1,14 @@
 slug: vallourec-waam-vam21-crossover-api5c5
 part: Vallourec WAAM cross-over, 9 5/8 in 53.5 ppf VAM 21 x 7 in 32 ppf 125 ksi VAM 21 (API 5C5 CAL-IV test)
 catalog_id: vallourec-waam-vam21-crossover-api5c5
-generated_utc: '2026-12-18T03:34:28Z'
+generated_utc: '2026-12-18T10:15:20Z'
 fidelity:
   grade: D
-  reason: The part name fixes the two pipe sizes and weights, and API 5CT (S2) gives their OD and wall, so those
+  reason: 'The part name fixes the two pipe sizes and weights, and API 5CT (S2) gives their OD and wall, so those
     are pinned; S1 gives the process, the tests and the loads but no drawing, length or connection dimensions (VAM
-    21 data are not public here). The box OD, thread zones, transition cone and overall length are plausible; threads
-    are drawn as annular saw-teeth, not helical.
+    21 data are not public here). Its two photos (the as-deposited blank and the machined part) give proportions
+    but no scale: a big section about 2.1 diameters long and a short cone of about 20 deg. The box OD, thread zones
+    and overall length are plausible; threads are drawn as annular saw-teeth, not helical.'
   scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
     dimension; D envelope or plausible shape
 process: WAAM (wire arc additive manufacturing) with ultrasonic inspection
@@ -21,7 +22,8 @@ sources:
     license: copyrighted, cited only
     used_for: '9 5/8 in 53.5 ppf VAM 21 x 7 in 32 ppf 125 ksi VAM 21 cross-over by WAAM, mostly carbon steel, ultrasonic
       inspection, API 5C5:2017 CAL-IV tests: about 1,000 bar internal, 600 bar external, about 500 t combined tension
-      and compression at 95% of actual yield; passed per Vallourec'
+      and compression at 95% of actual yield; passed per Vallourec; photos of the as-deposited blank on a welding
+      table and of the machined part in a lathe (read for proportions only, no scale in either)'
   S2:
     title: 'API Specification 5CT, Casing and Tubing (pipe sizes: 9 5/8 in 53.5 ppf wall 13.84 mm; 7 in 32 ppf wall
       11.51 mm)'
@@ -60,20 +62,22 @@ dimensions:
     source: 'S2 (32 ppf: 0.453 in)'
     uncertainty: +-0.3
   length:
-    value: 1000.0
+    value: 1300.0
     unit: mm
-    source: 'est.: typical length of a test cross-over'
-    uncertainty: +-250
+    source: 'est.: S1''s photo of the as-deposited blank shows at least about 1.3 m (its top is out of frame, scaled
+      from its big section); the machined length is not stated'
+    uncertainty: +-200
   box_od:
     value: 268.0
     unit: mm
     source: 'est.: VAM 21 box/coupling OD for 9 5/8 in (not public)'
     uncertainty: +-6
-  box_len:
-    value: 300.0
+  big_len:
+    value: 560.0
     unit: mm
-    source: est.
-    uncertainty: +-60
+    source: 'S1 photos: the big section is about 2.1 of its diameters long on both the as-deposited blank (305 of
+      148 px) and the machined part in the lathe'
+    uncertainty: +-80
   box_thread_len:
     value: 165.0
     unit: mm
@@ -100,14 +104,15 @@ dimensions:
     source: 'est.: pin nose (lip) wall'
     uncertainty: +-2
   cone_len:
-    value: 220.0
+    value: 120.0
     unit: mm
-    source: 'est.: transition between the pipe sizes'
-    uncertainty: +-60
+    source: 'S1 photos: a short cone, about 18 deg half angle on the blank (23 px over 70 px) and about 22 deg on
+      the machined part, from the 7 in body to the big section'
+    uncertainty: +-30
 plausible_features:
-- 1.0 m overall length
-- 268 mm box OD, 300 mm long box zone
-- 220 mm transition cone with the inside bored straight down to the small-pipe ID
+- 1.3 m overall length
+- 268 mm box OD, taken for the whole big section
+- the inside bored straight down to the small-pipe ID through the cone
 - threads as annular saw-teeth (5 TPI, 1.7 mm deep), not helical, no torque shoulder or seal geometry
 - 'carbon-steel grade (S1: primarily carbon steel)'
 pins_down:
@@ -122,35 +127,35 @@ still_guessed:
 - alloy grade and heat treatment
 model:
   bbox_mm:
-  - 267.833
+  - 1300.0
   - 267.917
-  - 1000.0
-  volume_mm3: 9021796.9
+  - 267.833
+  volume_mm3: 14305401.0
   valid_solid: true
-  mass_g_in_original_material: 70821.1
-  mass_g_in_AlSi10Mg: 24088.2
-  stl_triangles: 30944
+  mass_g_in_original_material: 112297.4
+  mass_g_in_AlSi10Mg: 38195.4
+  stl_triangles: 30372
 ft1:
   beds:
     T3 (112 x 51 mm, 11 mm tall):
       scale: 0.0411
-      up_axis: x
+      up_axis: z
       turn_deg: 0.0
       footprint_mm:
+      - 1300.0
       - 267.92
-      - 1000.0
       height_mm: 267.83
       fits_full_size: false
     D40 (39.8 mm, 15 mm tall):
-      scale: 0.035
+      scale: 0.0272
       up_axis: y
-      footprint_dia_mm: 1023.17
+      footprint_dia_mm: 1317.89
       height_mm: 267.92
       fits_full_size: false
     D25 (24.8 mm, 15 mm tall):
-      scale: 0.0203
+      scale: 0.0158
       up_axis: y
-      footprint_dia_mm: 1023.17
+      footprint_dia_mm: 1317.89
       height_mm: 267.92
       fits_full_size: false
   margin_mm: 2.0

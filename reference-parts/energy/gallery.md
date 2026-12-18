@@ -244,7 +244,7 @@ Sources: [S1](https://jpt.spe.org/3d-printing-oil-field-kicks-production-mode) 3
 
 [<img src="vallourec-waam-vam21-crossover-api5c5/render.png" width="640" alt="render of vallourec-waam-vam21-crossover-api5c5">](vallourec-waam-vam21-crossover-api5c5/RECONSTRUCTION.md)
 
-**Grade D** · Wire arc additive manufacturing with ultrasonic inspection · Steel (grade not stated) · 268 × 268 × 1000 mm · FT-1: 0.041x on T3 · status: qualification (September 2024) · [`vallourec-waam-vam21-crossover-api5c5/`](vallourec-waam-vam21-crossover-api5c5/RECONSTRUCTION.md)
+**Grade D** · Wire arc additive manufacturing with ultrasonic inspection · Steel (grade not stated) · 1300 × 268 × 268 mm · FT-1: 0.041x on T3 · status: qualification (September 2024) · [`vallourec-waam-vam21-crossover-api5c5/`](vallourec-waam-vam21-crossover-api5c5/RECONSTRUCTION.md)
 
 Sources: [S1](https://3dprint.com/313061/vallourec-3d-prints-waam-downhole-part-to-american-petroleum-institute-standards/) Vallourec 3D Prints WAAM Downhole Part to American Petroleum Institute Standards · [S2](https://www.api.org/products-and-services/standards/important-standards-announcements/api-5ct) API Specification 5CT, Casing and Tubing (pipe sizes: 9 5/8 in 53.5 ppf wall 13.84 mm; 7 i · [S3](https://www.vallourec.com/en/products-and-solutions/oil-and-gas/vam-premium-connections) VAM 21 premium connection (Vallourec)
 
