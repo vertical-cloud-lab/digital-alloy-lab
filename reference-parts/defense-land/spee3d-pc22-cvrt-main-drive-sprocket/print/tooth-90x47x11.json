@@ -1,0 +1,30 @@
+{
+ "slug": "spee3d-pc22-cvrt-main-drive-sprocket",
+ "piece": "tooth-90x47x11",
+ "scale": 1.0,
+ "tests": "one full tooth at full size on a strip of the ring below it, 11 of the ring's 13 mm thick: the sloped flanks, the flat tip and the root arcs either side, the surfaces the track's pins bear on (the real ring is cold-sprayed Al 6061; FT-1's AlSi10Mg tests the geometry). Two teeth span about 127 mm, more than T3 holds",
+ "extent_mm": [
+  90.0,
+  46.5,
+  11.0
+ ],
+ "volume_mm3": 25645.5,
+ "watertight": true,
+ "ft1_verdict": "fits full size on T3 (112 x 51 mm, 11 mm tall)",
+ "ft1_best_bed": "T3 (112 x 51 mm, 11 mm tall)",
+ "fits_full_size_on": [
+  "T3 (112 x 51 mm, 11 mm tall)"
+ ],
+ "fine_features": [
+  "none flagged"
+ ],
+ "cut": {
+  "kind": "box",
+  "x0": -45,
+  "x1": 45,
+  "y0": 196,
+  "y1": 243.5,
+  "z0": -1,
+  "z1": 11
+ }
+}

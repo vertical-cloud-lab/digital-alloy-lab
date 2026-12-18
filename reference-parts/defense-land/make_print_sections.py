@@ -167,6 +167,12 @@ SECTIONS = {
          "pin bore (the real shackle is cold-sprayed Al 6061; FT-1's AlSi10Mg tests the geometry, not a load "
          "rating)"),
     ],
+    "spee3d-pc22-cvrt-main-drive-sprocket": [
+        ("tooth-90x47x11", "box", dict(x0=-45, x1=45, y0=196, y1=243.5, z0=-1, z1=11), 1.0,
+         "one full tooth at full size on a strip of the ring below it, 11 of the ring's 13 mm thick: the sloped "
+         "flanks, the flat tip and the root arcs either side, the surfaces the track's pins bear on (the real ring is "
+         "cold-sprayed Al 6061; FT-1's AlSi10Mg tests the geometry). Two teeth span about 127 mm, more than T3 holds"),
+    ],
     "uva-scramjet-am-inconel718-cavity-flameholder-insert": [
         ("cavity-plate-60x38x10", "box", dict(x0=-16, x1=44, y0=-19, y1=19, z0=-9.5, z1=1), 1.0,
          "the full-size cavity plate, 9.5 mm deep under the flow surface: the step, the 3 x 18 mm cavity, the 22.5 "
