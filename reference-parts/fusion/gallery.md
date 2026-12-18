@@ -114,9 +114,9 @@ Sources: [S1](https://conferences.iaea.org/event/392/contributions/35630/) STEP 
 
 [<img src="tue-differ-printed-tungsten-liquid-metal-target/render.png" width="640" alt="render of tue-differ-printed-tungsten-liquid-metal-target">](tue-differ-printed-tungsten-liquid-metal-target/RECONSTRUCTION.md)
 
-**Grade C** · Metal AM (3D-printed tungsten; LPBF assumed, est.) [S1] · W · 27 × 27 × 17 mm · FT-1: 0.88x on D40 · status: tested (linear plasma device Magnum-PSI) · [`tue-differ-printed-tungsten-liquid-metal-target/`](tue-differ-printed-tungsten-liquid-metal-target/RECONSTRUCTION.md)
+**Grade C** · Metal AM (3D-printed tungsten; LPBF assumed, est.) [S1] · W · 27 × 27 × 17 mm · FT-1: 0.88x on D40 · status: tested (Magnum-PSI linear plasma device and QSPA Kh-50 plasm · [`tue-differ-printed-tungsten-liquid-metal-target/`](tue-differ-printed-tungsten-liquid-metal-target/RECONSTRUCTION.md)
 
-Sources: [S1](https://scipub.euro-fusion.org/wp-content/uploads/eurofusion/WPEDUPR18_21367_submitted.pdf) Using 3D-printed tungsten to optimize liquid metal divertor targets for flow and thermal s
+Sources: [S1](https://scipub.euro-fusion.org/wp-content/uploads/eurofusion/WPEDUPR18_21367_submitted.pdf) Using 3D-printed tungsten to optimize liquid metal divertor targets for flow and thermal s · [S3](https://conferences.iaea.org/event/392/contributions/36438/attachments/20411/34468/Garkusha_EX-M-FEC2025.pdf) Performance of Li- and Sn-filled CPS targets under the transient plasma loads in QSPA (IAE
 
 ### UIUC LiMIT-style liquid-lithium divertor plate with three DMLS 316L ordered foams (tri-fold foam plate, 60 x 120 mm; SLiDE e-beam tested to 6.8 MW/m2)
 

@@ -3,7 +3,8 @@ round top-hat of printed W, 24.5 mm across and 17 mm tall, whose closed wall and
 Tapered voids run from a 4 mm reservoir at the bottom up to 0.1 mm wicking channels at the plasma-facing surface; filled
 with lithium and tested in Magnum-PSI. Grade C: the radius (12.25 mm), the height (17 mm), the 2 mm structure at the top,
 the 4 mm reservoir and the 0.1 mm channels are dimensioned in S1 fig. 1; the void layout is traced from that photo's two
-cut faces and scaled by those dimensions; wall, floor and brim are estimated from it.
+cut faces and scaled by those dimensions; wall, floor and brim are estimated from it. S3 states the same 24.5 mm
+diameter and 17 mm height for the DIFFER target it tested in QSPA Kh-50.
 Run with the CadQuery env: python build.py
 """
 import sys
@@ -20,11 +21,17 @@ S = [Source("S1", "Using 3D-printed tungsten to optimize liquid metal divertor t
             "copyrighted, cited only", "fig. 1: photo of EDM quarter sections, dimensioned: 12.25 mm radius, 17 mm "
             "height, 2 mm structure at the top, 4 mm reservoir, 0.1 +- 0.01 mm channels; sec. 2.2: top-hat shape set "
             "by the Magnum-PSI holder, circular wall and closed bottom, a 3 mm pressure hole near the bottom, 4 mm "
-            "pores at the bottom, 1.6 g of Li stored")]
+            "pores at the bottom, 1.6 g of Li stored"),
+     Source("S3", "Performance of Li- and Sn-filled CPS targets under the transient plasma loads in QSPA (IAEA FEC 2025 "
+            "synopsis)", "NSC KIPT Kharkiv, DIFFER", "2025",
+            "https://conferences.iaea.org/event/392/contributions/36438/attachments/20411/34468/Garkusha_EX-M-FEC2025.pdf",
+            "copyrighted, cited only", "the DIFFER Sn-filled printed CPS target is 'a cylindrical sample with a diameter "
+            "of 24.5 mm and a height of 17 mm'; QSPA Kh-50 exposures of 0.25 to 3 MJ/m2 in 0.25 ms pulses")]
 d = {
-    "radius": Dim(12.25, "S1 fig. 1: 12.25 mm from the axis to the outer wall on the cut face (so 24.5 mm across)",
-                  "+-0.1"),
-    "height": Dim(17.0, "S1 fig. 1: 17 mm from the bottom of the brim to the plasma-facing surface", "+-0.3"),
+    "radius": Dim(12.25, "S1 fig. 1: 12.25 mm from the axis to the outer wall on the cut face; S3: a cylinder 24.5 mm "
+                  "in diameter", "+-0.1"),
+    "height": Dim(17.0, "S1 fig. 1: 17 mm from the bottom of the brim to the plasma-facing surface; S3: 17 mm tall",
+                  "+-0.3"),
     "wall": Dim(1.95, "S1 fig. 1 photo: the cut wall is about 2 mm thick on both faces (scaled from 12.25 mm)", "+-0.5"),
     "floor": Dim(3.0, "S1 fig. 1 photo: the reservoir floor sits about 3 mm above the bottom (scaled from 17 mm)",
                  "+-0.7"),
@@ -93,13 +100,14 @@ part = Part(
     catalog_id="tue-differ-printed-tungsten-liquid-metal-target", material="W", process="LPBF (3D-printed tungsten)",
     grade="C",
     grade_reason="the radius (12.25 mm), height (17 mm), 2 mm top structure, 4 mm reservoir and 0.1 mm channels are "
-                 "dimensioned in S1 fig. 1, and S1 states the round top-hat, closed wall and bottom and 3 mm pressure "
-                 "hole; the void layout is traced from the photo's cut faces and scaled, and wall, floor and brim are "
+                 "dimensioned in S1 fig. 1 (S3 also gives the 24.5 mm diameter and 17 mm height), and S1 states the "
+                 "round top-hat, closed wall and bottom and 3 mm pressure hole; the void layout is traced from the photo's cut faces and scaled, and wall, floor and brim are "
                  "estimated from it.",
     sources=S, dims=d,
     plausible=["voids drawn as crossing slots that give the traced profile on both cut planes",
                "about 2 mm wall, 3 mm floor and 3 mm brim", "the hole's height and direction"],
-    pins_down=["a round top-hat of printed W, 24.5 mm across and 17 mm tall, set by the Magnum-PSI holder (S1)",
+    pins_down=["a round printed W target 24.5 mm across and 17 mm tall (S1 fig. 1, S3), a top-hat shaped by the "
+               "Magnum-PSI holder (S1)",
                "a closed circular wall and bottom around the void structure, with a 3 mm pressure hole near the "
                "bottom (S1)",
                "a tree that branches twice, from a 4 mm reservoir at the bottom to 0.1 +- 0.01 mm channels about "
@@ -107,7 +115,7 @@ part = Part(
                "filled with Li (1.6 g) and tested in Magnum-PSI at about 11 MW/m2 (S1)"],
     still_guessed=["whether the branches are posts on a square grid (as drawn), rings or another arrangement: both cut "
                    "faces of S1 fig. 1 show voids at the same radii, which fits more than one",
-                   "the brim's outline and its fit in the Magnum-PSI holder",
+                   "the brim's outline and its fit in the Magnum-PSI holder (S3 gives only the 24.5 mm diameter)",
                    "the printed dot texture on the plasma-facing surface (about 125 um pitch, 100 um tall; not drawn)"],
     min_wall=0.4, min_hole=d["slot_top"].value, section_axis="y",
     method="Round body and brim; voids traced in (r, z) from both cut faces of S1 fig. 1 against its 12.25 and 17 mm "

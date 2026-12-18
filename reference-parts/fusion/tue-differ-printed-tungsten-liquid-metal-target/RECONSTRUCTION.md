@@ -2,7 +2,7 @@
 
 Printed tungsten capillary structure that holds liquid lithium or tin as a self-replenishing divertor surface.
 
-Catalog row `tue-differ-printed-tungsten-liquid-metal-target` in [`../catalog.md`](../catalog.md). Process LPBF (3D-printed tungsten), material W. **Fidelity C**: the radius (12.25 mm), height (17 mm), 2 mm top structure, 4 mm reservoir and 0.1 mm channels are dimensioned in S1 fig. 1, and S1 states the round top-hat, closed wall and bottom and 3 mm pressure hole; the void layout is traced from the photo's cut faces and scaled, and wall, floor and brim are estimated from it.
+Catalog row `tue-differ-printed-tungsten-liquid-metal-target` in [`../catalog.md`](../catalog.md). Process LPBF (3D-printed tungsten), material W. **Fidelity C**: the radius (12.25 mm), height (17 mm), 2 mm top structure, 4 mm reservoir and 0.1 mm channels are dimensioned in S1 fig. 1 (S3 also gives the 24.5 mm diameter and 17 mm height), and S1 states the round top-hat, closed wall and bottom and 3 mm pressure hole; the void layout is traced from the photo's cut faces and scaled, and wall, floor and brim are estimated from it.
 
 Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its source), `tue-differ-printed-tungsten-liquid-metal-target.step` and `tue-differ-printed-tungsten-liquid-metal-target.stl` (in the [`reference-parts-fusion` release zip](../README.md#files), not committed), [`part.yaml`](part.yaml), [`render.png`](render.png). Rebuild with `python build.py` in the CadQuery environment.
 
@@ -13,6 +13,7 @@ Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its 
 | Id | Source | License | Used for |
 |---|---|---|---|
 | S1 | [Using 3D-printed tungsten to optimize liquid metal divertor targets for flow and thermal stresses (Nucl. Fusion 59, 054001; preprint WPEDU-PR(18)21367)](https://scipub.euro-fusion.org/wp-content/uploads/eurofusion/WPEDUPR18_21367_submitted.pdf) (TU Eindhoven, DIFFER, 2019) | copyrighted, cited only | fig. 1: photo of EDM quarter sections, dimensioned: 12.25 mm radius, 17 mm height, 2 mm structure at the top, 4 mm reservoir, 0.1 +- 0.01 mm channels; sec. 2.2: top-hat shape set by the Magnum-PSI holder, circular wall and closed bottom, a 3 mm pressure hole near the bottom, 4 mm pores at the bottom, 1.6 g of Li stored |
+| S3 | [Performance of Li- and Sn-filled CPS targets under the transient plasma loads in QSPA (IAEA FEC 2025 synopsis)](https://conferences.iaea.org/event/392/contributions/36438/attachments/20411/34468/Garkusha_EX-M-FEC2025.pdf) (NSC KIPT Kharkiv, DIFFER, 2025) | copyrighted, cited only | the DIFFER Sn-filled printed CPS target is 'a cylindrical sample with a diameter of 24.5 mm and a height of 17 mm'; QSPA Kh-50 exposures of 0.25 to 3 MJ/m2 in 0.25 ms pulses |
 
 No third-party image that is not public domain or openly licensed is committed; such sources are cited above by link and figure.
 
@@ -24,8 +25,8 @@ Round body and brim; voids traced in (r, z) from both cut faces of S1 fig. 1 aga
 
 | Dimension | Value | Source | Uncertainty |
 |---|---|---|---|
-| `radius` | 12.25 mm | S1 fig. 1: 12.25 mm from the axis to the outer wall on the cut face (so 24.5 mm across) | +-0.1 |
-| `height` | 17 mm | S1 fig. 1: 17 mm from the bottom of the brim to the plasma-facing surface | +-0.3 |
+| `radius` | 12.25 mm | S1 fig. 1: 12.25 mm from the axis to the outer wall on the cut face; S3: a cylinder 24.5 mm in diameter | +-0.1 |
+| `height` | 17 mm | S1 fig. 1: 17 mm from the bottom of the brim to the plasma-facing surface; S3: 17 mm tall | +-0.3 |
 | `wall` | 1.95 mm | S1 fig. 1 photo: the cut wall is about 2 mm thick on both faces (scaled from 12.25 mm) | +-0.5 |
 | `floor` | 3 mm | S1 fig. 1 photo: the reservoir floor sits about 3 mm above the bottom (scaled from 17 mm) | +-0.7 |
 | `brim_h` | 3 mm | S1 fig. 1 photo: brim about 3 mm thick (scaled from 17 mm) | +-0.5 |
@@ -39,7 +40,7 @@ Round body and brim; voids traced in (r, z) from both cut faces of S1 fig. 1 aga
 
 ## What the evidence pins down
 
-- a round top-hat of printed W, 24.5 mm across and 17 mm tall, set by the Magnum-PSI holder (S1)
+- a round printed W target 24.5 mm across and 17 mm tall (S1 fig. 1, S3), a top-hat shaped by the Magnum-PSI holder (S1)
 - a closed circular wall and bottom around the void structure, with a 3 mm pressure hole near the bottom (S1)
 - a tree that branches twice, from a 4 mm reservoir at the bottom to 0.1 +- 0.01 mm channels about 2 mm apart at the plasma-facing surface (S1 fig. 1)
 - filled with Li (1.6 g) and tested in Magnum-PSI at about 11 MW/m2 (S1)
@@ -47,7 +48,7 @@ Round body and brim; voids traced in (r, z) from both cut faces of S1 fig. 1 aga
 ## Still guessed
 
 - whether the branches are posts on a square grid (as drawn), rings or another arrangement: both cut faces of S1 fig. 1 show voids at the same radii, which fits more than one
-- the brim's outline and its fit in the Magnum-PSI holder
+- the brim's outline and its fit in the Magnum-PSI holder (S3 gives only the 24.5 mm diameter)
 - the printed dot texture on the plasma-facing surface (about 125 um pitch, 100 um tall; not drawn)
 - **Plausible, not from evidence:** voids drawn as crossing slots that give the traced profile on both cut planes
 - **Plausible, not from evidence:** about 2 mm wall, 3 mm floor and 3 mm brim
