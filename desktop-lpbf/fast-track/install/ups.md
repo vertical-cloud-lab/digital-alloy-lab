@@ -86,7 +86,7 @@ $240 at B&H, against a $275 list (same search).
 | 24 V CTRL (SDR-240-24) | yes | the O₂ instruments, both OX-6 and K4 (argon closes on room O₂ in hardware), the valves (the idle flow), the SOLOs (their readings), the box fan, the lamps |
 | Zaber stages (PS14S-48V37) | yes | they hold position. Unpowered, they would re-home, and re-homing the piston mid-build moves the plate. |
 | Photodiode and AE decoupler adapters | yes, on load group 1, shed after 60 s on battery | nothing records while the build is held |
-| Laser (circuit A, 208/240 V, about 2 kW) | no | a single-phase 120 V UPS can't carry it. Losing it is what stops emission. |
+| Laser (circuit A, 208 V, about 2 kW) | no | a single-phase 120 V UPS can't carry it. Losing it is what stops emission. |
 | Heater supply (HRP-600-24, up to 455 W) | no | it would cut the runtime by two-thirds. The plate may cool: AlSi10Mg kept its tensile properties after pauses of 1 to 10 h (`causes.csv` F1). |
 | Scan head ±15 V (2 × HDR-150-15) | no | the galvos aren't needed while the build is held. They warm up again while the plate reheats. |
 | Loop pump or chiller (circuit C) | no | with the laser and heaters off, nothing needs cooling. The pump's stop opens K6 (PR 510). |

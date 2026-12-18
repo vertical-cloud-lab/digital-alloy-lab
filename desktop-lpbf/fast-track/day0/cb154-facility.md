@@ -29,7 +29,7 @@ CB 154 is the lab's powder room in the Clyde Building. It was renovated in 2026 
 
 ## What the fast-track laser needs, against this
 
-The fast track's laser (section 3 of [`README.md`](README.md)) asks for a dedicated **208/240 V, 15 A two-pole circuit** with a lockable disconnect, IPG's breaker at 20 A or less. Its label reads 1/N/PE 200–240 VAC, 10 A. The rest of the machine runs on one 120 V 20 A circuit, plus a chiller circuit if the laser is water-cooled. In CB 154 that means one of these:
+The fast track's laser (section 3 of [`README.md`](README.md)) asks for a dedicated **208 V, 20 A two-pole circuit** with a lockable disconnect, IPG's breaker at 20 A or less. Its label reads 1/N/PE 200–240 VAC, 10 A. The rest of the machine runs on one 120 V 20 A circuit, plus the chiller's own 120 V 20 A circuit. **Facilities' walkthrough on 2026-12-17** (issue 455) found a new 208 V circuit inside the enclosure feasible before the end of the year, about $1,000 and a day of work by Facilities' estimate; 220/240 V would need a transformer, so 208 V is the design voltage. Sterling asked for the 20 A two-pole breaker, a lockable disconnect near the machine and the chiller's circuit on the same work order. Facilities picks the receptacle (L6-20R suggested; [`../install/power.md`](../install/power.md) §2a). In CB 154 that means one of these:
 1. Re-use 1PA-3,5, if it's unused: change its receptacle to the laser's plug and confirm the breaker. This is a revision to R4939 by Facilities.
 2. A new two-pole circuit from panel 1PA, or another panel nearby, if there's space.
 3. A small panel on the transformer's 400Y/231 V secondary. Facilities would have to judge this; it's not in the drawings.
