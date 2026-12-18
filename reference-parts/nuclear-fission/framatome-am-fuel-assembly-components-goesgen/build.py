@@ -14,7 +14,7 @@ S = [
     Source('S1', '3D-printed fuel parts complete initial irradiation cycle', 'World Nuclear News', '2020-11-05',
            'https://world-nuclear-news.org/articles/3d-printed-fuel-parts-complete-initial-irradiation',
            'copyrighted, cited only', 'installation 2019, five-cycle program, materials, Erlangen lab'),
-    Source('S2', 'Framatome press release on the Gosgen first irradiation cycle', 'Framatome', '2020-11-04',
+    Source('S2', 'Framatome press release on the Gösgen first irradiation cycle', 'Framatome', '2020-11-04',
            'https://www.framatome.com/medias/?p=2792',
            'copyrighted, cited only', "NOT OPENED: refused the runner, and on 2026-12-18 the lab's network too (403, 'Maintenance en cours')"),
     Source('S3', '3D-printed fuel parts complete initial irradiation cycle', 'World Nuclear News', '2020-11-05',

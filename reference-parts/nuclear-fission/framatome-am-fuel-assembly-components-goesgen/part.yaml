@@ -2,7 +2,7 @@ slug: framatome-am-fuel-assembly-components-goesgen
 part: 'Experimental 3D-printed PWR fuel assembly components at Goesgen: representative SLM material test segment
   (Framatome; parts not named)'
 catalog_id: framatome-am-fuel-assembly-components-goesgen
-generated_utc: '2026-12-18T00:33:43Z'
+generated_utc: '2026-12-18T01:11:45Z'
 fidelity:
   grade: D
   reason: 'No public source names or shows the parts installed at Goesgen. This is a representative part, not a
@@ -24,7 +24,7 @@ sources:
     license: copyrighted, cited only
     used_for: installation 2019, five-cycle program, materials, Erlangen lab
   S2:
-    title: Framatome press release on the Gosgen first irradiation cycle
+    title: Framatome press release on the Gösgen first irradiation cycle
     org: Framatome
     date: '2020-11-04'
     url: https://www.framatome.com/medias/?p=2792
