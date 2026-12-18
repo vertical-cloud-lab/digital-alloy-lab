@@ -1,0 +1,145 @@
+slug: bae-hagglunds-microfactory-waam-hinge-bracket
+part: Hinge bracket, WAAM printed and machined by BAE Systems Hagglunds (Microfactory spare)
+catalog_id: bae-hagglunds-microfactory-waam-hinge-bracket
+generated_utc: '2026-12-17T22:33:32Z'
+fidelity:
+  grade: D
+  reason: 'a plausible clevis bracket for the arm (S1 gives only the masses and times; no photo is identified as
+    the bracket), sized so the finished part in steel weighs the stated 1.5 kg. The alloy is not published: a WAAM
+    structural steel (HSLA) is assumed.'
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: Wire arc DED (WAAM, six-axis robot and two-axis turntable), five-axis machined, painted
+material: HSLA steel
+sources:
+  S1:
+    title: 'BAE Systems Hagglunds Microfactory: a new way to fully support customers on the battlefield'
+    org: EDR Magazine
+    date: '2026-05-04'
+    url: https://www.edrmagazine.eu/bae-systems-hagglunds-microfactory-a-new-way-to-fully-support-customers-on-the-battlefield
+    license: copyrighted, cited only (photos kept out of the repo)
+    used_for: '''a hinge, made of an arm and a bracket ... The bracket took 8 hours for printing, 2.25 hours active,
+      2 hours machining, and mass was 3.7 kg after printing and 1.5 kg finished.''; in the uncaptioned hinge photo
+      (BSH_AM_05) the finished arm''s eye sits in a green block with a pressed-in bushing and a two-hole foot, which
+      we read as the bracket'
+  S2:
+    title: 'BAE Systems Hagglunds and Saab: Additive Manufacturing, the future of spare parts'
+    org: EDR Magazine
+    date: '2024-11-07'
+    url: https://www.edrmagazine.eu/bae-systems-hagglunds-and-saab-additive-manufacturing-the-future-of-spare-parts
+    license: copyrighted, cited only
+    used_for: program context only
+  S3:
+    title: '3D printing: Sweden wants to produce spare parts close to the front line'
+    org: Militaer Aktuell
+    date: '2026-02-21'
+    url: https://militaeraktuell.at/en/3d-printing-sweden-wants-to-produce-spare-parts-close-to-the-front-line/
+    license: copyrighted, cited only
+    used_for: 'program context: the FMV microfactory (four joined containers, a six-axis metal printer for objects
+      up to 1 m and 300 kg), an FMV test and trial project handed to the Swedish Armed Forces in 2026; no photo
+      of this part'
+dimensions:
+  base_l:
+    value: 108.0
+    unit: mm
+    source: 'est.: a base long enough for two M12 bolts either side of the clevis; with the other sizes it gives
+      the stated 1.5 kg finished mass in steel (S1)'
+    uncertainty: +-25 %
+    note: sets the scale (mass-matched)
+  base_w:
+    value: 68.0
+    unit: mm
+    source: 'est.: about the clevis width plus a margin'
+    uncertainty: +-25 %
+  base_t:
+    value: 16.0
+    unit: mm
+    source: est.
+    uncertainty: +-30 %
+  gap:
+    value: 21.0
+    unit: mm
+    source: 'est.: the arm''s plate thickness (about 19 mm in the arm reconstruction) plus 2 mm clearance'
+    uncertainty: +-25 %
+  cheek_t:
+    value: 16.0
+    unit: mm
+    source: est.
+    uncertainty: +-30 %
+  cheek_w:
+    value: 62.0
+    unit: mm
+    source: 'est.: about the arm''s eye diameter (60 mm in the arm reconstruction)'
+    uncertainty: +-25 %
+  pin_h:
+    value: 48.0
+    unit: mm
+    source: 'est.: pin axis height above the base underside'
+    uncertainty: +-30 %
+  pin_bore:
+    value: 33.0
+    unit: mm
+    source: 'est.: the arm reconstruction''s eye bore, which takes the bushing'
+    uncertainty: +-25 %
+  bolt_d:
+    value: 13.0
+    unit: mm
+    source: 'est.: M12 clearance, as on the arm''s foot'
+    uncertainty: +-3 mm
+plausible_features:
+- 'the whole shape: a base with two bolt holes and a two-cheek clevis around the arm''s eye'
+- the bolt hole direction (S1's photo suggests a foot with two holes)
+pins_down:
+- it is the fixed half of a two-piece hinge with the printed arm (S1)
+- 3.7 kg printed and 1.5 kg finished; 8 h printing (2.25 h active) and 2 h machining (S1)
+still_guessed:
+- every dimension
+- single lug or clevis
+- the alloy
+- the vehicle
+model:
+  bbox_mm:
+  - 108.0
+  - 68.0
+  - 79.0
+  volume_mm3: 195282.3
+  valid_solid: true
+  mass_g_in_original_material: 1533.0
+  mass_g_in_AlSi10Mg: 521.4
+  stl_triangles: 6052
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.1618
+      up_axis: y
+      turn_deg: 0.0
+      footprint_mm:
+      - 108.0
+      - 79.0
+      height_mm: 68.0
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.2206
+      up_axis: y
+      footprint_dia_mm: 115.91
+      height_mm: 68.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.1794
+      up_axis: y
+      footprint_dia_mm: 115.91
+      height_mm: 68.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.2206
+  fine_features:
+  - none flagged
+  verdict: does not fit full size; best is 0.221x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: bae-hagglunds-microfactory-waam-hinge-bracket.step
+  stl: bae-hagglunds-microfactory-waam-hinge-bracket.stl
+  render: render.png
+section_suggestion: the whole bracket at about 0.22x on D40, or a full-size 11 mm slice through one cheek and the
+  pin bore

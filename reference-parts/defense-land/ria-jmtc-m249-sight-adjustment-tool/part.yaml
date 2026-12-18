@@ -1,0 +1,130 @@
+slug: ria-jmtc-m249-sight-adjustment-tool
+part: 'M249 front-sight adjustment tool (T-handle), printed stainless steel: the Army''s first provisioned AM part'
+catalog_id: ria-jmtc-m249-sight-adjustment-tool
+generated_utc: '2026-12-17T22:01:43Z'
+fidelity:
+  grade: C
+  reason: 'shape and proportions read from the Army''s 6000 x 4000 px close-up of the tool in an M240''s front sight
+    (S1 photo 2): a rectangular T-handle bar with an oblong slot near each end on a round shaft. The scale comes
+    from the sight''s hood ring, taken as 23 mm across (an estimate, +-15 %); the tip that engages the sight post
+    is hidden and is drawn as a plausible slot. Stainless grade not published (316L assumed).'
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: Metal AM at RIA-JMTC (process not published; LPBF est.)
+material: 316L
+sources:
+  S1:
+    title: Army completes first additive manufacturing provisioned part
+    org: US Army (army.mil)
+    date: '2020-07-31'
+    url: https://www.army.mil/article/237746/army_completes_first_additive_manufacturing_provisioned_part
+    license: US-gov public domain (photos not committed)
+    used_for: 'text: ''manufactured in stainless steel'' at RIA-JMTC''s AM Center of Excellence; about 50 printed
+      and sent to Fort Benning, qualified by TACOM Fleet Maintenance Expansion armorers; the five-step process (identify,
+      certify, print, qualify, deliver). Photo 2 (close-up, 6000 x 4000 px): the T-handle tool inserted in an M240''s
+      front sight, from which the shape and proportions are read'
+dimensions:
+  handle_l:
+    value: 37.0
+    unit: mm
+    source: S1 photo 2, T-handle bar about 260 px long (0.144 mm/px from the sight ring, est.)
+    uncertainty: +-20 %
+  handle_h:
+    value: 10.0
+    unit: mm
+    source: S1 photo 2, bar about 70 px tall
+    uncertainty: +-20 %
+  handle_t:
+    value: 8.0
+    unit: mm
+    source: S1 photo 2, bar depth read from its foreshortened top face (about 0.8 of its height)
+    uncertainty: +-25 %
+  slot_l:
+    value: 6.5
+    unit: mm
+    source: S1 photo 2, an oblong through-slot near each end of the bar (about 45 px long)
+    uncertainty: +-30 %
+  slot_w:
+    value: 1.8
+    unit: mm
+    source: S1 photo 2, slots about 12 px wide
+    uncertainty: +-40 %
+  shaft_d:
+    value: 7.2
+    unit: mm
+    source: S1 photo 2, shaft about 50 px across
+    uncertainty: +-20 %
+  shaft_l:
+    value: 34.0
+    unit: mm
+    source: S1 photo 2, about 130 px of shaft above the ring plus about 15 mm down through the hood to the sight
+      post (est.)
+    uncertainty: +-25 %
+  tip_slot_w:
+    value: 1.6
+    unit: mm
+    source: 'est.: a slot across the tip that grips the front-sight post''s blade (the tip itself is hidden in the
+      hood in S1)'
+    uncertainty: +-0.5 mm
+  tip_slot_d:
+    value: 4.0
+    unit: mm
+    source: 'est.: slot depth'
+    uncertainty: +-2 mm
+plausible_features:
+- the slotted tip (hidden inside the sight hood in S1)
+- the slots running through the bar
+pins_down:
+- 'a T-handle: a rectangular bar with an oblong slot near each end and engraved markings, on a straight round shaft
+  that reaches down through the front sight''s hood ring (S1 photo 2)'
+- stainless steel, printed at RIA-JMTC; about 50 made for qualification at Fort Benning (S1)
+still_guessed:
+- absolute size (from the estimated hood ring)
+- the tip geometry
+- the stainless grade
+model:
+  bbox_mm:
+  - 37.0
+  - 8.0
+  - 44.0
+  volume_mm3: 4075.1
+  valid_solid: true
+  mass_g_in_original_material: 32.4
+  mass_g_in_AlSi10Mg: 10.9
+  stl_triangles: 1812
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 1.2703
+      up_axis: y
+      turn_deg: 90.0
+      footprint_mm:
+      - 44.0
+      - 37.0
+      height_mm: 8.0
+      fits_full_size: true
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.6951
+      up_axis: y
+      footprint_dia_mm: 51.5
+      height_mm: 8.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.4054
+      up_axis: x
+      footprint_dia_mm: 44.64
+      height_mm: 37.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on:
+  - T3 (112 x 51 mm, 11 mm tall)
+  best_bed: T3 (112 x 51 mm, 11 mm tall)
+  best_scale: 1.0
+  fine_features:
+  - none flagged
+  verdict: fits full size on T3 (112 x 51 mm, 11 mm tall)
+files:
+  step: ria-jmtc-m249-sight-adjustment-tool.step
+  stl: ria-jmtc-m249-sight-adjustment-tool.stl
+  render: render.png
+section_suggestion: the whole tool at full size, lying flat on the T3 plate (about 37 x 42 x 10 mm)

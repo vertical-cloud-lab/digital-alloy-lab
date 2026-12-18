@@ -1,0 +1,143 @@
+slug: babcock-titan-trojan-periscope-steel-am-part
+part: Titan / Trojan periscope-system part, additively manufactured in steel (Babcock, 2023)
+catalog_id: babcock-titan-trojan-periscope-steel-am-part
+generated_utc: '2026-12-17T22:23:04Z'
+fidelity:
+  grade: D
+  reason: 'outline read from Babcock''s photo of the printed parts held in gloved hands (S3): a small stepped L-shaped
+    block with a part number marked on its face, about 47 x 34 mm scaled from the gloved fingers (+-25 %). Each
+    part spans only about 30 px and its depth and any holes are not visible (S1''s photo is a stock image of the
+    vehicle, not the part), so the model is an envelope. S1 says steel; the grade is not given, so 316L is assumed
+    for the mass estimate.'
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: Metal AM ('Additive Layer Manufacturing'; LPBF est.), steel
+material: 316L
+sources:
+  S1:
+    title: Babcock produces first 3D metal parts for UK's armoured fleets
+    org: Army Technology
+    date: '2023-01-13'
+    url: https://www.army-technology.com/news/babcock-produces-first-3d-metal-parts-for-uks-armoured-fleets/
+    license: copyrighted text; photo MOD/Defence Imagery via Flickr, CC BY-SA 2.0
+    used_for: '''the steel components have been fitted onto in-service Titan and Trojan vehicle fleets''; ''used
+      on the vehicles'' periscope system''; obsolete parts printable ''in just days''. Its photo, captioned ''The
+      3D metal part featured on the Titan armoured vehicle''s periscope system'', is a stock MOD image of a Titan
+      carrying its bridge: the part itself is not visible in it'
+  S2:
+    title: Babcock installs first AM parts in active British Army vehicles
+    org: Metal AM magazine
+    date: 2023-01
+    url: https://www.metal-am.com/babcock-installs-first-3d-printed-parts-in-active-british-army-vehicles/
+    license: copyrighted, cited only
+    used_for: 'second account (not read: blocked)'
+  S3:
+    title: Babcock produces first 3D metal parts for British Army Titan and Trojan vehicle fleets
+    org: Military Leak
+    date: '2023-01-14'
+    url: https://militaryleak.com/2023/01/14/babcock-produces-first-3d-metal-parts-for-british-army-titan-and-trojan-vehicle-fleets
+    license: copyrighted, cited only (photo kept out of the repo)
+    used_for: 'Babcock''s photo ''Babcock engineers first 3D metal parts for British Army to tackle obsolescence.
+      (Photo by Babcock)'' (800 x 548 px): two engineers each hold one small printed steel part, a stepped L-shaped
+      block with a part number marked on its face, in gloved hands; shape and size are read from it'
+  S4:
+    title: British Army tackles obsolescence with their first metal 3D printed parts
+    org: 3D ADEPT Media
+    date: 2023-01
+    url: https://3dadept.com/british-army-tackles-obsolescence-with-their-first-metal-3d-printed-parts/
+    license: copyrighted, cited only
+    used_for: the same Babcock photo (465 x 350 px) and account
+dimensions:
+  length:
+    value: 47.0
+    unit: mm
+    source: S3 photo, each part spans about 30-33 px at about 1.45 mm/px (gloved fingers for scale)
+    uncertainty: +-25 %
+    note: sets the scale of the rest
+  height:
+    value: 34.0
+    unit: mm
+    source: S3, about 23-24 px tall
+    uncertainty: +-25 %
+  step_len:
+    value: 18.8
+    unit: mm
+    source: S3, the lower step takes about 0.4 of the length
+    uncertainty: +-25 %
+  step_h:
+    value: 15.64
+    unit: mm
+    source: S3, the lower step stands about 0.46 of the full height
+    uncertainty: +-25 %
+  depth:
+    value: 18.0
+    unit: mm
+    source: 'est.: not visible (the parts lie in the palm); a block about 0.4 of its length deep'
+    uncertainty: +-50 %
+  hole:
+    value: 6.6
+    unit: mm
+    source: 'est.: an M6 clearance hole through the lower step (no hole visible at this resolution)'
+    uncertainty: +-2 mm
+  edge_r:
+    value: 1.0
+    unit: mm
+    source: 'est.: edge break'
+    uncertainty: +-1 mm
+plausible_features:
+- the through hole in the lower step
+- the depth
+- edge breaks
+pins_down:
+- a small stepped (L-profile) steel block, about 47 x 34 mm, marked with a part number (S3)
+- steel, fitted to the periscope system of in-service Titan and Trojan vehicles in January 2023 (S1)
+still_guessed:
+- the depth and every hole, slot or thread
+- what the part does in the periscope mount
+- the steel grade and the printing process
+model:
+  bbox_mm:
+  - 47.0
+  - 18.0
+  - 34.0
+  volume_mm3: 21923.1
+  valid_solid: true
+  mass_g_in_original_material: 174.3
+  mass_g_in_AlSi10Mg: 58.5
+  stl_triangles: 14658
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.6111
+      up_axis: y
+      turn_deg: 0.0
+      footprint_mm:
+      - 47.0
+      - 34.0
+      height_mm: 18.0
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.6257
+      up_axis: y
+      footprint_dia_mm: 57.22
+      height_mm: 18.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.418
+      up_axis: z
+      footprint_dia_mm: 49.76
+      height_mm: 34.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.6257
+  fine_features:
+  - none flagged
+  verdict: does not fit full size; best is 0.626x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: babcock-titan-trojan-periscope-steel-am-part.step
+  stl: babcock-titan-trojan-periscope-steel-am-part.stl
+  render: render.png
+section_suggestion: the whole part fits the T3 plate at full size lying on its side (47 x 34 mm footprint) if its
+  18 mm depth is sliced into two 9 mm builds, or at 0.6x whole

@@ -1,0 +1,165 @@
+"""Cut the FT-1 print pieces for the parts in PRINT_FIRST.md out of their reconstructions.
+
+(Copied from vertical-cloud-lab/aerospace-am-reference-parts at commit 561a5fa for the defense-land field,
+digital-alloy-lab issue 575. Changes: the SECTIONS table lists this field's parts.)
+
+
+    python make_print_sections.py <slug> [<slug> ...]     (CadQuery env; one part per call keeps memory bounded)
+
+For each slug in SECTIONS this imports `<slug>/<slug>.step`, keeps the part inside a box or cylinder given in the
+model's own coordinates (or the whole part), scales it if asked, and writes `<slug>/print/<name>.step`, `.stl`, a
+preview `.png` and `<name>.json` (size, FT-1 bed and fit, fine features). The pieces are geometry for test prints:
+cut faces are flat and open any internal channels they cross, which is what lets the powder out of a coupon.
+"""
+import json
+import sys
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE / "_lib"))
+import cadquery as cq  # noqa: E402
+from refpart import _vtk_render, ft1_fit  # noqa: E402
+
+# name, kind ("whole" | "box" | "cyl"), params (model mm), scale, what it tests
+SECTIONS = {
+    "ria-jmtc-m249-sight-adjustment-tool": [
+        ("whole-part", "whole", {}, 1.0,
+         "the whole provisioned tool at full size, lying flat: the T-handle's 1.8 mm slots and the 1.6 mm tip slot; "
+         "in 316L, the stainless the real tool was printed in"),
+    ],
+    "usmc-mtvr-lvsr-steering-wheel-removal-tool-metal-am": [
+        ("center-strip-88x47x11", "box", dict(x0=-44, x1=44, y0=-23.5, y1=23.5, z0=-1, z1=11), 1.0,
+         "a full-size strip through the puller plate's center: the plate, the raised hub, the center hole and the "
+         "roots of both bolt bosses with their bores (11 of the plate's 22 mm height)"),
+    ],
+    "usmc-m1a1-abv-air-cleaner-impeller": [
+        ("blade-slice-108x47x11", "box", dict(x0=-54, x1=54, y0=-23.5, y1=23.5, z0=40, z1=51), 1.0,
+         "an 11 mm slice across the impeller at mid-height, full size: the hub and bore with the twisted blades "
+         "crossing the cut (thin, inclined free edges)"),
+    ],
+    "aedc-tunnel9-refractory-petal-orifice-liner": [
+        ("petal-flare-wall-29x47x11", "box", dict(x0=10, x1=39, y0=-23.5, y1=23.5, z0=65.2, z1=76.3), 1.0,
+         "the top 11 mm of the liner wall at full size, where the four-lobed petal flare opens toward the orifice "
+         "(a sloped inner face; geometry only, since FT-1 does not print refractory metals)"),
+    ],
+    "ria-jmtc-m113a3-fuel-shutoff-arm-lpbf": [
+        ("whole-part-0.68x", "whole", {}, 0.68,
+         "the whole arm at 0.68x in AlSi10Mg, the alloy Rock Island printed it in by LPBF: the split clamp boss, the "
+         "arm and the two lugs with their cross holes"),
+    ],
+    "m113-wheel-bearing-cover-spee3d-australian-army-2021": [
+        ("flange-corner-46x46x11", "box", dict(x0=9, x1=56, y0=9, y1=56, z0=-1, z1=11), 1.0,
+         "a full-size corner of the cover: the bolted flange with one corner bolt hole and the foot of the raised "
+         "boss"),
+    ],
+    "spee3d-pc22-m109-specialist-bolt-tool": [
+        ("ring-segment-55x47x11", "box", dict(x0=-1, x1=54, y0=-23.5, y1=23.5, z0=-1, z1=11), 1.0,
+         "a full-size segment of the socket ring: about half its circumference with two hex flats, 11 of its 20 mm "
+         "thickness (a thick aluminum section: distortion and flatness)"),
+    ],
+    "tnarng-mrap-battle-lock-handle-cold-spray": [
+        ("whole-part-0.58x", "whole", {}, 0.58,
+         "the whole handle at 0.58x in 316L (the real one is stainless): the joggled bar and the rounded-square "
+         "drive hole"),
+    ],
+    "gdls-titanium-cable-guard-ebm": [
+        ("whole-part-0.17x", "whole", {}, 0.17,
+         "the whole guard at 0.17x: the bent tube's wall comes down to about half a millimeter, a thin curved "
+         "shell built with no internal supports"),
+    ],
+    "land-rover-alternator-mount-xspee3d-9-reme-steadfast-defender-2024": [
+        ("foot-slice-108x45x11", "box", dict(x0=-54, x1=54, y0=-23.5, y1=23.5, z0=-1, z1=11), 1.0,
+         "the bottom 11 mm of the mount at full size: its foot with the bolt holes"),
+    ],
+    "usmc-aav-steel-yoke-shifter-dmls": [
+        ("whole-part-0.27x", "whole", {}, 0.27, "the whole shift fork at 0.27x"),
+    ],
+    "ria-jmtc-bdrf-four-lug-bearing-cover": [
+        ("lug-strip-47x57x11", "box", dict(x0=-23.5, x1=23.5, y0=36, y1=97, z0=-1, z1=11), 1.0,
+         "a full-size radial strip through one lug: the bore's edge, the 8 mm flange with the foot of the machined "
+         "spigot, and the lug with its bolt hole (a BDR&F temporary-use part, approved through TACOM)"),
+    ],
+    "fdf-mt-lb-fastener-lpbf": [
+        ("back-wall-42x11x40", "box", dict(x0=-22, x1=22, y0=-11, y1=1, z0=-1, z1=41), 1.0,
+         "the back 11 mm of the bracket at full size, lying on its back: the upright wall with its two small holes, "
+         "its rounded top corners and the root of the rib (the real part was LPBF, in maraging or stainless steel)"),
+    ],
+    "eaton-gvsc-amocc-lpbf-alsi10mg-vane-pump-port-pressure-plate-859339": [
+        ("pressure-face-strip-47x105x11", "box", dict(x0=-23.5, x1=23.5, y0=-91, y1=15, z0=-1, z1=11), 1.0,
+         "a full-size strip of the pressure face from across the bore to the rim: both slot rings and the spot face, "
+         "in AlSi10Mg, the alloy and process (LPBF) of the real plate"),
+    ],
+    "ria-jmtc-bdrf-tacom-12505999-004-am-eye-link-rod": [
+        ("shank-108x14x11", "box", dict(x0=86, x1=194, y0=-17, y1=18, z0=-6, z1=14), 1.0,
+         "the flat shank at full size with its raised lettering, the pointed end and the start of the neck, lying "
+         "flat (a BDR&F temporary-use part with a TACOM part number)"),
+    ],
+}
+
+
+def cut_piece(slug, name, kind, p, scale):
+    shape = cq.importers.importStep(str(HERE / slug / f"{slug}.step"))
+    if kind == "box":
+        tool = cq.Workplane("XY").box(p["x1"] - p["x0"], p["y1"] - p["y0"], p["z1"] - p["z0"], centered=False) \
+            .translate((p["x0"], p["y0"], p["z0"]))
+        shape = shape.intersect(tool)
+    elif kind == "cyl":
+        tool = cq.Workplane("XY").workplane(offset=p["z0"]).circle(p["r"]).extrude(p["z1"] - p["z0"])
+        shape = shape.intersect(tool)
+    solid = shape.val()
+    if abs(scale - 1.0) > 1e-9:
+        solid = solid.scale(scale)
+    return cq.Workplane("XY").add(solid)
+
+
+def main(slugs):
+    import trimesh
+    import yaml
+    for slug in slugs:
+        meta = yaml.safe_load((HERE / slug / "part.yaml").read_text())
+        import re
+        ff = " ".join(meta.get("ft1", {}).get("fine_features", []))
+        mw = re.search(r"smallest wall ([0-9.]+) mm full size", ff)
+        mh = re.search(r"smallest channel/hole ([0-9.]+) mm full size", ff)
+        mw, mh = (float(mw.group(1)) if mw else None), (float(mh.group(1)) if mh else None)
+        out = HERE / slug / "print"
+        out.mkdir(exist_ok=True)
+        for name, kind, p, scale, what in SECTIONS[slug]:
+            piece = cut_piece(slug, name, kind, p, scale)
+            step, stl, png = out / f"{name}.step", out / f"{name}.stl", out / f"{name}.png"
+            cq.exporters.export(piece, str(step))
+            bb = piece.val().BoundingBox()
+            tol = max(0.01, max(bb.xlen, bb.ylen, bb.zlen) / 4000)
+            cq.exporters.export(piece, str(stl), tolerance=tol, angularTolerance=0.15)
+            m = trimesh.load(stl, force="mesh")
+            if not m.is_watertight:  # fillets meeting at a point can leave zero-area triangles; drop them
+                m.merge_vertices()
+                m.update_faces(m.nondegenerate_faces(height=1e-9))
+                m.remove_unreferenced_vertices()
+                m.merge_vertices()
+                if m.is_watertight:
+                    m.export(stl)
+            fit = ft1_fit(m.vertices, mw * scale if mw else None, mh * scale if mh else None)
+            img, _ = _vtk_render(stl, (1.0, -1.2, 0.9), size=(520, 420))
+            import matplotlib
+            matplotlib.use("Agg")
+            import matplotlib.pyplot as plt
+            fig, ax = plt.subplots(figsize=(5.2, 4.4), dpi=100)
+            ax.imshow(img)
+            ax.set_axis_off()
+            ext = (m.bounds[1] - m.bounds[0]).round(1).tolist()
+            ax.set_title(f"{slug}\n{name}: {ext[0]} x {ext[1]} x {ext[2]} mm; {fit['verdict'][:60]}", fontsize=7)
+            fig.tight_layout()
+            fig.savefig(png, facecolor="white")
+            plt.close(fig)
+            rec = {"slug": slug, "piece": name, "scale": scale, "tests": what, "extent_mm": ext,
+                   "volume_mm3": round(float(piece.val().Volume()), 1), "watertight": bool(m.is_watertight),
+                   "ft1_verdict": fit["verdict"], "ft1_best_bed": fit["best_bed"],
+                   "fits_full_size_on": fit["fits_full_size_on"], "fine_features": fit["fine_features"],
+                   "cut": {"kind": kind, **p}}
+            (out / f"{name}.json").write_text(json.dumps(rec, indent=1))
+            print(slug, name, ext, "watertight" if m.is_watertight else "NOT watertight", "|", fit["verdict"])
+
+
+if __name__ == "__main__":
+    main(sys.argv[1:] or list(SECTIONS))

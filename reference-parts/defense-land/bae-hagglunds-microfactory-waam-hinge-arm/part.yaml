@@ -1,0 +1,152 @@
+slug: bae-hagglunds-microfactory-waam-hinge-arm
+part: Hinge arm, WAAM printed and machined by BAE Systems Hagglunds (Microfactory spare)
+catalog_id: bae-hagglunds-microfactory-waam-hinge-arm
+generated_utc: '2026-12-17T22:33:29Z'
+fidelity:
+  grade: D
+  reason: 'outline and features read from EDR Magazine''s uncaptioned photo of a part-machined and a finished arm
+    (S1); the photo has no scale object, so the size is set by the stated 3.5 kg finished mass (+-20 %). The alloy
+    is not published: a WAAM structural steel (HSLA) is assumed.'
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: Wire arc DED (WAAM, six-axis robot and two-axis turntable), five-axis machined, painted
+material: HSLA steel
+sources:
+  S1:
+    title: 'BAE Systems Hagglunds Microfactory: a new way to fully support customers on the battlefield'
+    org: EDR Magazine
+    date: '2026-05-04'
+    url: https://www.edrmagazine.eu/bae-systems-hagglunds-microfactory-a-new-way-to-fully-support-customers-on-the-battlefield
+    license: copyrighted, cited only (photos kept out of the repo)
+    used_for: '''a hinge, made of an arm and a bracket. The arm required 14 hours print time, of which 5 hours active
+      ... and 4 hours machining time, of which 2 hours active. After printing the mass was 8.75 kg, machining bringing
+      it to a 3.5 kg finish mass.''; uncaptioned photo BSH_AM_05 beside that paragraph: a part-machined arm (as-deposited
+      WAAM side faces, machined top strip, machined eye, two counterbored holes on a foot pad) and a finished olive-green
+      arm marked ''WAAM 10'' with its eye in a bushed clevis block'
+  S2:
+    title: 'BAE Systems Hagglunds and Saab: Additive Manufacturing, the future of spare parts'
+    org: EDR Magazine
+    date: '2024-11-07'
+    url: https://www.edrmagazine.eu/bae-systems-hagglunds-and-saab-additive-manufacturing-the-future-of-spare-parts
+    license: copyrighted, cited only
+    used_for: 'program context: generic AM capability for spares, lead time from about 30 weeks to four weeks'
+  S3:
+    title: '3D printing: Sweden wants to produce spare parts close to the front line'
+    org: Militaer Aktuell
+    date: '2026-02-21'
+    url: https://militaeraktuell.at/en/3d-printing-sweden-wants-to-produce-spare-parts-close-to-the-front-line/
+    license: copyrighted, cited only
+    used_for: 'program context: the FMV microfactory (four joined containers, a six-axis metal printer for objects
+      up to 1 m and 300 kg), an FMV test and trial project handed to the Swedish Armed Forces in 2026; no photo
+      of this part'
+dimensions:
+  L:
+    value: 352.95
+    unit: mm
+    source: sized so the finished arm in steel (7.85 g/cm3) weighs the stated 3.5 kg (S1); no scale object in S1's
+      photo
+    uncertainty: +-20 %
+    note: sets the scale; every other length is a ratio of S1 photo BSH_AM_05 times the same factor
+  foot_h:
+    value: 85.97500000000001
+    unit: mm
+    source: S1 photo, the foot end is about 0.24 of the arm's length deep
+    uncertainty: +-20 %
+  beam_h:
+    value: 49.775
+    unit: mm
+    source: S1, the beam toward the eye is about 0.14 of the length deep
+    uncertainty: +-20 %
+  keel_h:
+    value: 16.29
+    unit: mm
+    source: S1, a lower step along the middle third (the weld-bead ridge in the part-machined arm)
+    uncertainty: +-30 %
+  t:
+    value: 19.005
+    unit: mm
+    source: S1, the machined top strip is about 0.22 of the foot depth wide
+    uncertainty: +-25 %
+  eye_od:
+    value: 59.730000000000004
+    unit: mm
+    source: S1, the eye ring is about 0.17 of the length across
+    uncertainty: +-20 %
+  eye_bore:
+    value: 32.58
+    unit: mm
+    source: S1, the bore (bushing seat) is about 0.55 of the eye's outside diameter
+    uncertainty: +-20 %
+  bolt_d:
+    value: 13.0
+    unit: mm
+    source: S1, two counterbored holes on the foot pad (M12 clearance, est.)
+    uncertainty: +-3 mm
+  cbore_d:
+    value: 21.0
+    unit: mm
+    source: S1, the holes are counterbored (est. 1.6x the hole)
+    uncertainty: +-4 mm
+  pad_w:
+    value: 23.53
+    unit: mm
+    source: S1, the foot pad stands out from the side face by about the plate thickness (est.)
+    uncertainty: +-30 %
+plausible_features:
+- the exact side profile (the foot's corner chamfer, the lower step and its sloped end)
+- the foot pad standing out to one side, and the counterbore depth
+- the plate thickness (only the top strip shows it)
+pins_down:
+- 'the topology: a deep, flat arm with a pivot eye at one end and a foot with two counterbored bolt holes at the
+  other (S1)'
+- 8.75 kg printed and 3.5 kg finished; 14 h printing (5 h active) and 4 h machining (2 h active) (S1)
+still_guessed:
+- absolute size (from the mass)
+- the eye bore and the bushing
+- the alloy
+- which vehicle and which hatch or door the hinge carries
+model:
+  bbox_mm:
+  - 352.928
+  - 42.525
+  - 89.125
+  volume_mm3: 443667.4
+  valid_solid: true
+  mass_g_in_original_material: 3482.8
+  mass_g_in_AlSi10Mg: 1184.6
+  stl_triangles: 1612
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.2587
+      up_axis: y
+      turn_deg: 0.0
+      footprint_mm:
+      - 352.93
+      - 89.12
+      height_mm: 42.52
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.1013
+      up_axis: z
+      footprint_dia_mm: 353.44
+      height_mm: 89.12
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.0589
+      up_axis: z
+      footprint_dia_mm: 353.44
+      height_mm: 89.12
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: T3 (112 x 51 mm, 11 mm tall)
+  best_scale: 0.2587
+  fine_features:
+  - none flagged
+  verdict: does not fit full size; best is 0.259x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section)
+files:
+  step: bae-hagglunds-microfactory-waam-hinge-arm.step
+  stl: bae-hagglunds-microfactory-waam-hinge-arm.stl
+  render: render.png
+section_suggestion: 'the eye end: an 11 mm slice through the eye and the beam, about 100 x 50 mm, flat on T3'

@@ -1,0 +1,144 @@
+slug: himars-cab-roof-floor-cold-spray-corrosion-repair-lead
+part: M142 HIMARS crew cab roof (corrosion repaired by cold spray at Letterkenny Army Depot), typical panel
+catalog_id: himars-cab-roof-floor-cold-spray-corrosion-repair-lead
+generated_utc: '2026-12-17T22:12:29Z'
+fidelity:
+  grade: D
+  reason: 'no photo or dimension of the roof or the repair is published; the panel is a typical cab roof sized inside
+    the vehicle''s published 2.44 m width (S4), with an estimated depth, sheet thickness and stiffeners. The cab''s
+    armor and the corroded area are not published and not modeled. The alloy is not stated: LEAD repairs several
+    aluminum alloys and a high-hard steel (S2), and an aluminum armor alloy (5083) is assumed for mass.'
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: Hand-held cold spray corrosion repair on the existing cab (commercial systems, model not stated)
+material: Al 5083
+sources:
+  S1:
+    title: (Breaking Defense report on Letterkenny Army Depot modernization and cold spray)
+    org: Breaking Defense
+    date: '2022-09-06'
+    url: https://breakingdefense.com/?p=18038
+    license: copyrighted
+    used_for: 'text: replacing the HIMARS roof ''would''ve cost $750,000 and knocked the vehicle out of service
+      for over a year''; ''The cold spray completed the roof in about a week for less than $2,000''; the deposit
+      is harder than the armor; HIMARS and Patriot systems cold sprayed since March 2022. No part photo'
+  S2:
+    title: Army depot demos additive manufacturing advancements
+    org: US Army (army.mil / DVIDS)
+    date: '2023-02-17'
+    url: https://www.army.mil/article/264105
+    license: US-gov public domain
+    used_for: LEAD's cold spray demonstration (Feb 9, 2023); repairs cover several aluminum alloys and a high-hard
+      steel; no part dimensions
+  S3:
+    title: 'OIB Modernization in Action: The Impact of Cold Spray'
+    org: US Army (army.mil)
+    date: '2025'
+    url: https://www.army.mil/article/291282/oib_modernization_in_action_the_impact_of_cold_spray
+    license: US-gov public domain
+    used_for: the HIMARS cabin floor repair; LEAD's program totals (13 parts repaired); ARL-developed military specifications
+      standardize the cold spray process and powders
+  S4:
+    title: 'Fact Sheet: High Mobility Artillery Rocket System'
+    org: Singapore Ministry of Defence
+    date: '2011-09-05'
+    url: https://www.mindef.gov.sg/news-and-events/latest-releases/2011sep05-news-releases-00222/
+    license: government fact sheet
+    used_for: overall dimensions 6.94 x 2.44 x 3.18 m (L x W x H); Increased Crew Protection cabin for a crew of
+      three
+dimensions:
+  roof_w:
+    value: 2200.0
+    unit: mm
+    source: 'est.: inside the vehicle''s 2.44 m overall width (S4), less mirrors and the cab''s side slope'
+    uncertainty: +-10 %
+  roof_d:
+    value: 1500.0
+    unit: mm
+    source: 'est.: a three-seat forward-control cab roof, fore to aft'
+    uncertainty: +-20 %
+  sheet_t:
+    value: 6.0
+    unit: mm
+    source: 'est.: roof sheet thickness; the armor package is not published and not modeled'
+    uncertainty: +-50 %
+  flange_h:
+    value: 60.0
+    unit: mm
+    source: 'est.: turned-down edge flange that joins the cab sides'
+    uncertainty: +-50 %
+  rib_w:
+    value: 80.0
+    unit: mm
+    source: 'est.: two transverse channel stiffeners under the roof'
+    uncertainty: +-50 %
+  rib_h:
+    value: 40.0
+    unit: mm
+    source: 'est.: stiffener depth'
+    uncertainty: +-50 %
+  corner_r:
+    value: 120.0
+    unit: mm
+    source: 'est.: plan-view corner radius'
+    uncertainty: +-50 %
+plausible_features:
+- the panel's depth, thickness, edge flange and stiffeners
+- the alloy
+pins_down:
+- the HIMARS roof was repaired by cold spray in about a week for under $2,000, against $750,000 and more than a
+  year out of service for a replacement (S1)
+- the vehicle is 2.44 m wide overall (S4)
+- sources disagree on roof (S1, S2) versus cabin floor (S3)
+still_guessed:
+- every dimension of the roof
+- the alloy
+- where the corrosion was
+model:
+  bbox_mm:
+  - 2200.0
+  - 1500.0
+  - 60.0
+  volume_mm3: 25926944.6
+  valid_solid: true
+  mass_g_in_original_material: 68965.7
+  mass_g_in_AlSi10Mg: 69224.9
+  stl_triangles: 476
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.0313
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 2200.0
+      - 1500.0
+      height_mm: 60.0
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.0139
+      up_axis: z
+      footprint_dia_mm: 2570.06
+      height_mm: 60.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.0095
+      up_axis: y
+      footprint_dia_mm: 2200.82
+      height_mm: 1500.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: T3 (112 x 51 mm, 11 mm tall)
+  best_scale: 0.0313
+  fine_features:
+  - 'smallest wall 0.188 mm at 0.0313 scale: BELOW FT-1''s resolution (< 0.2 mm, est.)'
+  - 'smallest channel/hole 0 mm full size: BELOW FT-1''s resolution (< 0.4 mm, est.)'
+  - 'smallest channel/hole 0 mm at 0.0313 scale: BELOW FT-1''s resolution (< 0.4 mm, est.)'
+  verdict: does not fit full size; best is 0.0313x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section)
+files:
+  step: himars-cab-roof-floor-cold-spray-corrosion-repair-lead.step
+  stl: himars-cab-roof-floor-cold-spray-corrosion-repair-lead.stl
+  render: render.png
+section_suggestion: a 100 x 45 mm coupon of roof sheet with one stiffener, at full thickness, as a cold spray repair
+  substrate

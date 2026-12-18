@@ -1,0 +1,153 @@
+slug: fdf-mt-lb-pulley-lpbf
+part: MT-LB armored personnel carrier pulley (single groove, dished, long hub), LPBF printed by the Finnish Defence
+  Forces
+catalog_id: fdf-mt-lb-pulley-lpbf
+generated_utc: '2026-12-18T03:24:16Z'
+fidelity:
+  grade: D
+  reason: 'the shape is read from S1''s Picture 3(e): a pulley with one groove around its rim, a dished front face
+    and a hub tube standing proud of it. No dimension is published, the picture has no scale and S1 does not say
+    what the pulley drives, so the size is a typical small pulley''s (100 mm, +-35 %). The back face is hidden;
+    it is drawn dished like the front. S1 names two alloys for the five parts without saying which part used which;
+    maraging steel is assumed for the mass.'
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: LPBF (SLM280 Twin or EOS M290)
+material: Maraging 300
+sources:
+  S1:
+    title: 'Supporting military maintenance and repair with additive manufacturing (J. Military Studies 11(1): 23-36,
+      Rautio and Valtonen)'
+    org: National Defence University (Finland) and Aalto University, in the Journal of Military Studies
+    date: '2022'
+    url: https://doi.org/10.2478/jms-2022-0003
+    license: CC BY-NC-ND 4.0 (not committed)
+    used_for: 'Picture 3(e) ''Pulley'' (a render of the part''s model: shape and proportions); the five parts printed
+      on an SLM280 Twin and an EOS M290 in maraging steel 18Ni(300) or stainless steel (''361L'', read as 316L),
+      examined and installed'
+  S2:
+    title: Simulation analysis of additive manufacturing support for military maintenance during operations (J.
+      Defense Modeling and Simulation, Rautio, Vehvilainen and Lehtonen)
+    org: National Defence University (Finland), in SAGE's JDMS
+    date: '2026-08-27'
+    url: https://doi.org/10.1177/15485129261473305
+    license: CC BY (publisher refused the runner, HTTP 403; read through the Edison excerpts in S3)
+    used_for: the MT-LB fleet and its printable spares
+  S3:
+    title: 'Edison literature search: gap check for missing parts (edison/gap-check-missing-parts/)'
+    org: Edison Scientific
+    date: '2026-12-17'
+    url: ../edison/gap-check-missing-parts/answer.md
+    license: search summary
+    used_for: pointer to S1 and S2
+dimensions:
+  od:
+    value: 100.0
+    unit: mm
+    source: 'est.: outside diameter of a small belt or cable pulley; S1 gives no size and does not say what the
+      pulley drives'
+    uncertainty: +-35 %
+    note: sets the scale; the rest are fractions of it read from S1 Picture 3(e)
+  rim_w:
+    value: 35.0
+    unit: mm
+    source: 'S1 Picture 3(e): rim about 0.35 of the diameter wide, once the about 43 deg view angle is undone'
+    uncertainty: +-25 % relative
+  dish_d:
+    value: 63.0
+    unit: mm
+    source: 'S1 Picture 3(e): the front face is an annulus out to the rim, dished inside about 0.63 of the diameter'
+    uncertainty: +-10 % relative
+  dish_depth:
+    value: 14.0
+    unit: mm
+    source: 'S1 Picture 3(e): the web sits well back from the front face (est. 0.4 of the rim width)'
+    uncertainty: +-40 %
+  web_t:
+    value: 9.0
+    unit: mm
+    source: 'est.: web thickness behind the dish'
+    uncertainty: +-40 %
+  groove_w:
+    value: 12.0
+    unit: mm
+    source: 'S1 Picture 3(e): one groove around the rim, a little behind its middle'
+    uncertainty: +-30 %
+  groove_depth:
+    value: 7.0
+    unit: mm
+    source: 'est.: V-groove depth for a small belt or rope'
+    uncertainty: +-40 %
+  hub_od:
+    value: 30.0
+    unit: mm
+    source: 'S1 Picture 3(e): hub tube about 0.30 of the diameter'
+    uncertainty: +-15 % relative
+  bore:
+    value: 18.0
+    unit: mm
+    source: 'S1 Picture 3(e): bore about 0.6 of the hub tube'
+    uncertainty: +-15 % relative
+  hub_out:
+    value: 33.0
+    unit: mm
+    source: 'S1 Picture 3(e): the hub tube stands about 0.33 of the diameter proud of the front face'
+    uncertainty: +-30 % relative
+plausible_features:
+- the absolute size
+- the groove's profile (a V with a flat bottom)
+- the dished back
+- no keyway or set-screw hole (none shows in the picture)
+pins_down:
+- 'a single-groove pulley: wide rim, dished front face, hub tube proud of the face (S1 Picture 3(e))'
+- printed in metal by LPBF, examined and installed in an MT-LB (S1)
+still_guessed:
+- every dimension
+- which alloy
+- what it drives (belt or cable) and where it sits
+model:
+  bbox_mm:
+  - 100.0
+  - 100.0
+  - 68.0
+  volume_mm3: 203668.9
+  valid_solid: true
+  mass_g_in_original_material: 1629.4
+  mass_g_in_AlSi10Mg: 543.8
+  stl_triangles: 2856
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.1618
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 100.0
+      - 100.0
+      height_mm: 68.0
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.2206
+      up_axis: z
+      footprint_dia_mm: 100.0
+      height_mm: 68.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.208
+      up_axis: z
+      footprint_dia_mm: 100.0
+      height_mm: 68.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.2206
+  fine_features:
+  - none flagged
+  verdict: does not fit full size; best is 0.221x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: fdf-mt-lb-pulley-lpbf.step
+  stl: fdf-mt-lb-pulley-lpbf.stl
+  render: render.png
+section_suggestion: 'the whole pulley at about 0.22x standing on the D40 plate, or a full-size 11 mm slice just
+  off the axis (about 98 x 46 mm: the whole rim and the root of the hub tube) on the T3 plate'

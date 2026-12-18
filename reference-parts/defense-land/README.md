@@ -1,0 +1,152 @@
+# Defense, land and munitions: metal AM reference parts
+
+Issue [575](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/575). It is one of seven fields opened
+from issue [569](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/569); the siblings are:
+- maritime and Navy (574);
+- nuclear fission (576);
+- fusion (577);
+- power generation and other energy (578);
+- medical implants (579);
+- medical instruments (580).
+
+This folder is a catalog of real metal additively manufactured parts used by land forces: in service, approved,
+field-trialed, or in qualification testing, by any process. For each part it records:
+- its role in its system and what it has to withstand;
+- how it was qualified, and who approves it (the `regulator` column);
+- its material and its sources.
+
+Each part that may be reconstructed has a graded CadQuery model, so the lab can print its own test versions on FT-1
+([`desktop-lpbf/fast-track/`](https://github.com/vertical-cloud-lab/digital-alloy-lab/tree/claude/desktop-lpbf-fast-track/desktop-lpbf/fast-track)).
+
+The method, tools and grading follow
+[vertical-cloud-lab/aerospace-am-reference-parts](https://github.com/vertical-cloud-lab/aerospace-am-reference-parts)
+at commit [`561a5fa`](https://github.com/vertical-cloud-lab/aerospace-am-reference-parts/tree/561a5fa). Parts
+already in that catalog are left out here.
+
+<!-- status:begin -->
+**Status (2026-12-17):** catalog rows, reconstructions by grade, and catalog-only rows with their reasons are
+counted at the top of [`catalog.md`](catalog.md) and [`gallery.md`](gallery.md).
+- [`PRINT_FIRST.md`](PRINT_FIRST.md) lists the ten parts to print first, with FT-1 pieces cut and ready.
+- [`ANCHORS.md`](ANCHORS.md) gives three candidate anchor parts.
+- [`context-view/context.png`](context-view/context.png) puts printed spares in place on a tracked vehicle's running
+  gear.
+<!-- status:end -->
+
+## Scope
+
+**Included:**
+- ground vehicles and their spares;
+- the Army's arsenals and depots (Rock Island, Watervliet, Anniston, Red River, Letterkenny and others);
+- expeditionary and field-repair parts, including cold spray, wire-arc and wire-laser DED made in the field;
+- munitions;
+- hypersonic hardware that is not an aircraft or a launch vehicle (test facility hardware, ground test articles).
+
+**Excluded:** aircraft, helicopter and spacecraft parts, which are in the aerospace catalog, and naval ship parts,
+which belong to the maritime field (574). Marine Corps ground vehicles are included.
+
+**Public sources only.** Nothing marked CUI, distribution-limited, ITAR or export-controlled. The catalog names
+organizations and companies, but not individual people.
+
+## The weapons rule, and which rows have no model
+
+Munitions and weapons are cataloged from public sources, but only support and sustainment parts are reconstructed:
+brackets, housings, tooling, vehicle spares and repairs. Nothing that performs a weapon's function is reconstructed.
+Rows without a reconstruction say why in the FT-1 column of [`catalog.md`](catalog.md).
+
+**The weapons rule.** These are cataloged only:
+- barrels, receivers, firing and gas-system parts;
+- muzzle devices (suppressors, muzzle brakes, the mortar blast cone);
+- projectiles and warheads;
+- missile skins, antennas and propulsion;
+- weapons-laboratory flight test vehicles;
+- industry missile ramjets and scramjets.
+
+The Bradley 25 mm gun mount is also cataloged only, under a conservative reading: the gun sits in it, and its bore is
+what was repaired.
+
+**No part to draw.** Some rows name no specific part ("about 200 parts", "the components"). Others give no size,
+photo or material for the part they name: the night-vision mount, the Bradley shroud plate and the Patriot mast tube.
+
+**Envelope only.** The Purdue scramjet, a university ground test article, is drawn as an envelope only: its outside
+size and a plain duct, with no cooling channels, injectors or combustor shaping.
+
+## Grades
+
+The grades follow FT-1's `FIDELITY.md`, as in the aerospace catalog:
+
+| Grade | Geometry comes from |
+|---|---|
+| A | the maker's CAD |
+| B | a dimensioned drawing, a table of dimensions, or dimensions stated in the text |
+| C | photos or figures, scaled from a known dimension |
+| D | the stated envelope (or a typical part of its class) and a plausible shape |
+
+Every dimension in a `part.yaml` names its source and its uncertainty. The source is a tag such as `S2 photo`, or
+`est.` with the reasoning. Most of this field is grade C or D, because the Army and its suppliers rarely publish
+drawings. Photos and the occasional stated mass or size are what set the scale.
+
+## Layout
+
+| Path | What |
+|---|---|
+| [`catalog.md`](catalog.md), `catalog.csv` | one row per part. The columns are the aerospace catalog's, unchanged, plus `field` (always `defense-land`) and `regulator` (the program, depot or command that approves the part, and the route) |
+| `catalog_source.jsonl` | the catalog's source data, one JSON object per part; `build_catalog.py` writes both catalog files from it and from each part's `part.yaml` |
+| [`gallery.md`](gallery.md) | every render, grouped by system, with its grade, FT-1 fit and linked sources (`build_gallery.py`) |
+| [`PRINT_FIRST.md`](PRINT_FIRST.md) | the ten parts to print first on FT-1, with the reasons and links to the cut pieces |
+| [`ANCHORS.md`](ANCHORS.md) | three candidate anchor parts: customers, rough volume and price, what a new alloy or faster qualification would change, and the lab's fit |
+| [`context-view/`](context-view/) | `context.png`: printed spares from several vehicles placed on a schematic M113-class front running-gear corner, with the hull, track, wheels and transmission ghosted. Also `build_context.py`, `placements.json` and `scene.json` |
+| `<slug>/` | one folder per reconstructed part: `build.py` (parametric CadQuery), `part.yaml` (every dimension with its source and uncertainty, the model's extents and FT-1 fit), `RECONSTRUCTION.md` (what is known, what was assumed, the grade) and `render.png` (an isometric view and a half section, with a scale bar). `<slug>.step` and `<slug>.stl` are built locally and published in the release zip, not in git |
+| `<slug>/print/` | where present, FT-1-sized pieces cut from the model: a preview `.png` and a `.json` with the cut, size, bed and fine features. Their `.step` and `.stl` are in the release zip |
+| `make_print_sections.py` | cuts the `print/` pieces; its `SECTIONS` table says which box or whole part each piece keeps, and at what scale |
+| `rank_print_candidates.py` | scores every reconstruction for printing first (grade, status, FT-1 fit, material) |
+| `make_release_zip.py` | collects every STEP and STL into the release zip and writes `RELEASE_MANIFEST.csv` (file, bytes, sha256) |
+| `_lib/refpart.py`, `_lib/runbuild.py` | shared code copied from the aerospace repository at `561a5fa`: `Dim` records, FT-1 beds and thresholds, the fit search, export, render and the `part.yaml` writer; `runbuild.py` runs builds at most three at a time, each capped at 3 GB. They live in this folder, not in a shared `reference-parts/_lib/`, so the seven field PRs don't collide. Changes: densities for this field's alloys only |
+| `edison/` | the seven Edison Scientific literature searches behind the catalog (five topic searches, a gap check and the allied land forces search): queries, answers, references, artifacts and full trajectories, with e-mail addresses and phone numbers redacted by `scripts/edison_redact.py` |
+
+## STEP and STL files
+
+Every model's STEP and STL, and every print piece's STEP and STL, are in one zip on this repository's draft release
+**`reference-parts-defense-land`**: [Releases](https://github.com/vertical-cloud-lab/digital-alloy-lab/releases).
+The release is a draft, so it is visible to repository members until it is published. Inside the zip, everything
+sits under `reference-parts-defense-land/`, with paths matching this folder (`<slug>/<slug>.step`,
+`<slug>/print/<piece>.stl`). [`RELEASE_MANIFEST.csv`](RELEASE_MANIFEST.csv) lists every file with its size and
+sha256. To rebuild locally instead, use CadQuery 2.8:
+
+```bash
+python _lib/runbuild.py <slug>            # one part (or several slugs); writes STEP, STL, render, part.yaml
+python make_print_sections.py <slug>      # that part's FT-1 pieces, if it has any in SECTIONS
+python build_catalog.py && python build_gallery.py
+python context-view/build_context.py      # needs the five placed parts built first
+```
+
+## What is in the catalog, briefly
+
+Most public land-defense AM parts are field and depot spares:
+- **Cold spray** (SPEE3D's trailer and container printers): Project Convergence 2022, the Australian Army's M113
+  trials, the Tennessee Army National Guard and the British Army's REME.
+- **Laser DED and cold spray repairs** at Anniston and Letterkenny Army Depots.
+- **Wire-arc and wire-laser DED:** BAE Systems Hägglunds' Microfactory, the GDELS ASCOD door axis, NP Aerospace's
+  Mastiff differential carrier, and ORNL's printed Willys Jeep bumper.
+- **Binder jetting** for the Marine Corps.
+- **Cold spray structural repair of armor:** ARL's repair of Stryker high-hard steel panels, the one grade B
+  repair, with ballistic V50 results.
+- **A few LPBF parts:**
+  - Rock Island Arsenal JMTC's M249 sight adjustment tool, which in July 2020 was the Army's first AM part
+    qualified and provisioned for ordering;
+  - the M113A3 fuel shut-off arm, and the BDR&F eye link rod and bearing cover;
+  - five Finnish Defence Forces MT-LB spares;
+  - Eaton's AlSi10Mg vane-pump port plate, LCF-tested under a GVSC-sponsored project;
+  - the Bundeswehr WIWeB's AlSi10Mg legacy spares.
+
+Many qualification details, part numbers and approval documents are not public. The Edison searches in `edison/`
+say so explicitly, and the catalog records what is published and labels the rest.
+
+**Allied land forces.** The `edison/allied-land-forces/` search covered 26 countries and NATO programs. Beyond
+the parts already cataloged (from Finland, Sweden, the UK, Australia, Germany, the Netherlands, Turkey and Ukraine,
+and GDELS's ASCOD), it found only WIWeB's legacy spares and two BAE Systems Hägglunds thesis builds. It found no
+public metal AM land-vehicle part for Canada, New Zealand, France, Italy, Spain, Belgium, Poland, the Czech
+Republic, the Baltic states, Denmark, Norway, Israel, Japan, South Korea, Singapore or India. Two things it found are left out:
+- a Hägglunds hydraulic manifold redesigned for LPBF, whose printing was still pending in June 2025;
+- the Royal Netherlands Army's screening of Fennek, Boxer and jeep parts for its Mali base, whose 14 suitable parts
+  were assessed for a polymer printer.
+

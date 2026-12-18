@@ -1,0 +1,147 @@
+# Ten defense and land reference parts to print first on FT-1
+
+Issue 575. These are the ten reconstructions in [`catalog.md`](catalog.md) that we'd print first on FT-1
+([`desktop-lpbf/fast-track/`](https://github.com/vertical-cloud-lab/digital-alloy-lab/tree/claude/desktop-lpbf-fast-track/desktop-lpbf/fast-track)).
+Each one is a real part:
+- provisioned or approved for use (#1, #2, #8);
+- run on or installed in a vehicle (#3, #6, #10);
+- in use in a test facility (#4);
+- printed in a depot trial or moving to production (#5, #9);
+- printed in the field during an exercise (#7).
+
+Nine are grade B or C. The one grade D part (#5) is here for what it tests: an Army depot's LPBF aluminum vehicle
+part. Every piece fits an FT-1 bed: at full size, or as a whole part at the scale given.
+
+**This field's parts are mostly chunky.** Most documented metal AM parts in land defense are field and depot spares:
+- cold spray (SPEE3D's trailer and container printers);
+- wire-arc and wire-laser DED;
+- binder jetting;
+- a few LPBF parts.
+
+They are tools, handles, covers, mounts and brackets, so few pieces come near FT-1's resolution limits. No piece below
+has a wall under 0.4 mm or a channel under 0.8 mm, except the cable guard's tube wall at 0.17x (about 0.5 mm). What
+these pieces test instead:
+- whole small steel parts at full size: flatness, hole size and position;
+- thick sections, for distortion;
+- inclined thin blades;
+- the steels the real parts were made in.
+
+**Materials.** FT-1's first powder is AlSi10Mg and its second is 316L.
+- **Stainless:** #1 and #3 are stainless, so FT-1's 316L is the matching alloy family. #6 was printed by LPBF in
+  maraging or stainless steel (the source names both for its batch of five parts).
+- **17-4PH:** #2 (binder-jetted). #8's alloy is not published; its gray as-printed flange and machined spigot read
+  as steel, and 17-4PH is assumed for its mass.
+- **Aluminum:** #5 was printed by LPBF in an aluminum alloy (AlSi10Mg assumed). #7 and #10 were cold sprayed in
+  aluminum; for these, AlSi10Mg tests the geometry, not the cold-sprayed metal's properties.
+- **Geometry only:** #4 is a refractory metal and #9 Ti-6Al-4V.
+
+**Beds** (from `_lib/refpart.py`, with a 2 mm margin at each edge):
+- The T3 plate is 112 x 51 mm with 11 mm builds.
+- The D40 plate is 39.8 mm across with 15 mm builds.
+
+The FT-1 thresholds are our estimates from the 76 um spot and common LPBF practice, not FT-1 measurements. A wall
+under 0.4 mm or a channel under 0.8 mm is near the limit.
+
+**Files.** [`make_print_sections.py`](make_print_sections.py) cuts the pieces from the models. Each part's `print/`
+folder in git holds:
+- a preview `.png`;
+- a `.json` record of the cut, the size and the FT-1 fit.
+
+The pieces' STEP and STL files are in the release zip with every model (see the field [README](README.md)), at the
+same paths: `<slug>/print/<piece>.step` and `.stl`. The cut faces are flat.
+
+| # | Part | Grade | Status | Piece (full size unless noted) | Bed | What it tests |
+|---|---|---|---|---|---|---|
+| 1 | [M249 sight adjustment tool (Rock Island Arsenal JMTC)](ria-jmtc-m249-sight-adjustment-tool/RECONSTRUCTION.md) | C | qualified and provisioned for unit ordering (July 2020), the Army's first AM part to get there | [whole part, 37 x 8 x 44 mm](ria-jmtc-m249-sight-adjustment-tool/print/whole-part.png) | T3 | a whole provisioned stainless part at full size, lying flat: the T-handle's 1.8 mm slots and the 1.6 mm tip slot |
+| 2 | [MTVR/LVSR steering wheel removal device (Marine Corps)](usmc-mtvr-lvsr-steering-wheel-removal-tool-metal-am/RECONSTRUCTION.md) | C | approved as a "green bin" item for use and production across the Marine Corps (June 2021); made 36 per batch | [center strip, 86 x 47 x 11 mm](usmc-mtvr-lvsr-steering-wheel-removal-tool-metal-am/print/center-strip-88x47x11.png) | T3 | the puller plate's hub, center hole and both bolt-boss bores; the real part is binder-jetted 17-4PH, so an LPBF 316L copy compares two processes on one geometry |
+| 3 | [M1A1 Abrams air-cleaner impeller (Marine Corps)](usmc-m1a1-abv-air-cleaner-impeller/RECONSTRUCTION.md) | C | about 100 h on M1A1 tanks (Dec 2018 to Jan 2019); qualification data package in progress (2019) | [blade slice, 106 x 47 x 11 mm](usmc-m1a1-abv-air-cleaner-impeller/print/blade-slice-108x47x11.png) | T3 | twisted thin blades leaning out from the hub, cut across at mid-height; stainless, like the real impeller |
+| 4 | [AEDC Tunnel 9 petal orifice liner](aedc-tunnel9-refractory-petal-orifice-liner/RECONSTRUCTION.md) | B | in use in Tunnel 9's high-Mach runs (2021 to 2022) | [petal-flare wall, 20 x 47 x 11 mm](aedc-tunnel9-refractory-petal-orifice-liner/print/petal-flare-wall-29x47x11.png) | T3 | the field's only grade B part: the liner wall and its sloped four-lobed flare (geometry only; FT-1 does not print refractory metals) |
+| 5 | [M113A3 fuel shut-off arm (Rock Island Arsenal JMTC)](ria-jmtc-m113a3-fuel-shutoff-arm-lpbf/RECONSTRUCTION.md) | D | printed by LPBF in a July 2025 trial at Rock Island, from a scan of the cast original | [whole part at 0.68x, 71 x 35 x 11 mm](ria-jmtc-m113a3-fuel-shutoff-arm-lpbf/print/whole-part-0.68x.png) | T3 | a whole LPBF vehicle part in FT-1's own first powder (the real alloy is assumed): split clamp boss, arm and two lugs with cross holes |
+| 6 | [MT-LB fastener (Finnish Defence Forces)](fdf-mt-lb-fastener-lpbf/RECONSTRUCTION.md) | C | printed by LPBF in a batch of 20, examined and installed on an MT-LB (2018 study, reported 2022) | [back wall, 42 x 11 x 40 mm](fdf-mt-lb-fastener-lpbf/print/back-wall-42x11x40.png) | T3 | an LPBF field spare at full size, lying on its back: the upright wall with its two small holes and rounded corners, and the root of the rib |
+| 7 | [M109 specialist bolt tool (Project Convergence 2022)](spee3d-pc22-m109-specialist-bolt-tool/RECONSTRUCTION.md) | C | designed, printed and heat treated in the field at Project Convergence 2022 | [socket ring segment, 31 x 47 x 11 mm](spee3d-pc22-m109-specialist-bolt-tool/print/ring-segment-55x47x11.png) | T3 | a thick aluminum section with two hex flats: distortion and flatness |
+| 8 | [BDR&F four-lug bearing cover (Rock Island Arsenal JMTC)](ria-jmtc-bdrf-four-lug-bearing-cover/RECONSTRUCTION.md) | C | a Battle Damage Repair and Fabrication part for temporary use, made at RIA-JMTC (photographed 2024) | [lug strip, 47 x 57 x 11 mm](ria-jmtc-bdrf-four-lug-bearing-cover/print/lug-strip-47x57x11.png) | T3 | a full-size radial strip: the bore's edge, the flange with the foot of the machined spigot, and a lug with its bolt hole |
+| 9 | [Titanium cable guard (GDLS with GE Additive)](gdls-titanium-cable-guard-ebm/RECONSTRUCTION.md) | C | moving from prototype to production for a US ground combat vehicle (2019) | [whole part at 0.17x, 29 x 14 x 16 mm](gdls-titanium-cable-guard-ebm/print/whole-part-0.17x.png) | D40 | a bent thin-walled tube (about 0.5 mm wall at this scale) on a flanged base, built with no internal supports |
+| 10 | [Land Rover alternator mount (British Army REME)](land-rover-alternator-mount-xspee3d-9-reme-steadfast-defender-2024/RECONSTRUCTION.md) | C | printed during Steadfast Defender 2024 and fitted in a Land Rover's engine bay | [foot slice, 108 x 45 x 11 mm](land-rover-alternator-mount-xspee3d-9-reme-steadfast-defender-2024/print/foot-slice-108x45x11.png) | T3 | the mount's foot and bolt holes, using the whole length of the T3 plate |
+
+Also cut and ready:
+- the [Eaton vane-pump port plate's pressure-face strip, 47 x 105 x 11 mm](eaton-gvsc-amocc-lpbf-alsi10mg-vane-pump-port-pressure-plate-859339/print/pressure-face-strip-47x105x11.png)
+  (grade D). The real plate is LPBF AlSi10Mg, FT-1's own alloy and process, and passed 141,246 low-cycle fatigue
+  cycles under a GVSC-sponsored project. It would be on the list if its shape were better documented;
+- the [BDR&F eye link rod's lettered shank, 108 x 14 x 11 mm](ria-jmtc-bdrf-tacom-12505999-004-am-eye-link-rod/print/shank-108x14x11.png)
+  (grade C), the bearing cover's sibling from the same program;
+- the [M113 road-wheel bearing cover's flange corner](m113-wheel-bearing-cover-spee3d-australian-army-2021/print/flange-corner-46x46x11.png)
+  (grade C), cold sprayed, certified in the field and installed on an M113 in Exercise Koolendong 2021. It was #6
+  until the Finnish fastener, which was printed by LPBF, replaced it;
+- the [MRAP Battle Lock Handle at 0.58x](tnarng-mrap-battle-lock-handle-cold-spray/print/whole-part-0.58x.png)
+  (grade D), a long thin stainless bar that shows warping over 107 mm. It was #8 until the grade C bearing cover
+  replaced it;
+- the [AAV yoke shifter at 0.27x](usmc-aav-steel-yoke-shifter-dmls/print/whole-part-0.27x.png) (grade D). It was the
+  Marine Corps' first printed steel part, installed and driven on an AAV in 2017.
+
+## Why these ten
+
+1. **M249 sight adjustment tool.** TACOM's five-step process (identify, certify, print, qualify, deliver) made it
+   the Army's first additively manufactured part qualified and provisioned for unit ordering (July 2020).
+   - Rock Island printed about 50 in stainless steel for armorers at Fort Benning to qualify.
+   - It fits FT-1 whole at full size in the matching alloy family.
+   - The model is scaled from the Army's close-up photo, taking the sight's hood ring as 23 mm (an estimate).
+2. **MTVR/LVSR steering wheel removal device.** Marine Corps Systems Command approved it as a "green bin" item
+   under MCO 4700.4, so any unit can make and use it.
+   - It replaced a slide hammer that often broke the wheel and had a 25-day lead time.
+   - DVIDS photos show the green binder-jet parts, which the model is scaled from.
+   - A full-size strip holds every feature that matters (bores, hub, center hole).
+3. **M1A1 air-cleaner impeller.** The Marine Corps had a stainless replacement printed for the Abrams'
+   dust-scavenging impeller. It ran about 100 hours on M1A1 tanks, and a qualification data package with JHU APL
+   and DLA followed.
+   - Its twisted blades are the field's best test of thin inclined walls at full size.
+4. **AEDC Tunnel 9 liner.** AEDC states the liner's diameter, bore and length, which makes it the one dimensioned
+   (grade B) part in the field. It sits in a hypersonic test facility, the field's link to the refractory work.
+   - FT-1 cannot print the refractory alloy. The piece tests the sloped flare geometry.
+5. **M113A3 fuel shut-off arm.** Rock Island reverse engineered it from a cast-aluminum original and printed it by
+   LPBF in a 2025 training trial: the closest match in the field to FT-1's own process and first powder.
+   - The shape is a typical clamp lever (grade D). The real alloy is not published.
+6. **MT-LB fastener.** In a 2018 feasibility study, the Finnish Defence Forces printed five MT-LB spares by LPBF,
+   examined them and installed them on the vehicle. This angle bracket was printed 20 to a batch in 33 h, with no
+   supports. Its stated volume (20.6 cm³) sets the model's size.
+   - The back-wall piece holds the wall's two small holes and rounded corners at full size. The real part was
+     LPBF, FT-1's own process.
+7. **M109 specialist tool.** Designed, printed and heat treated at Project Convergence 2022, for a large hex fastener
+   on an M109's road-wheel hub.
+   - A full-size ring segment is a thick aluminum section, which tests distortion and flatness rather than
+     resolution.
+8. **BDR&F bearing cover.** A Battle Damage Repair and Fabrication part from Rock Island's AM Center of
+   Excellence: printed, then machined on its spigot and bore. TACOM approves BDR&F parts for temporary use.
+   - The lug strip is full size: flange, spigot foot, lug and bolt hole. The model is scaled from the thumb of the
+     soldier holding it in DVIDS's photo.
+9. **GDLS titanium cable guard.** One EBM part replaced an 18-piece steel assembly; GDLS said it was moving to
+   production in 2019.
+   - At 0.17x its tube wall comes down to about 0.5 mm.
+10. **Land Rover alternator mount.** The British Army's REME printed it in the field during NATO's Steadfast
+    Defender 2024 and fitted it to a vehicle.
+    - The foot slice is a full-size bolted foot the length of the T3 plate.
+
+## What was left out, and why
+
+The list starts from [`rank_print_candidates.py`](rank_print_candidates.py)'s scores (grade, status, FT-1 fit,
+material), then picks so the ten pieces test different things. Four parts that score in the top ten are left out:
+- **Babcock's Titan and Trojan periscope part:** the sources do not identify the part, and its model is a plain
+  stepped block, which would test nothing.
+- **ARL's Stryker armor panel repair (grade B):** the AM content is a cold spray deposit on a flat armor plate, so
+  it belongs with the depot repairs below.
+- **The BDR&F eye link rod:** it ties with its sibling, the bearing cover (#8), and its shank is cut too (above).
+- **The M113 road-wheel bearing cover:** it was cold sprayed, probably in copper, which FT-1 does not print. The
+  LPBF fastener (#6) took its place, and its flange corner is cut too (above).
+
+The impeller (#3), the M113A3 arm (#5) and the alternator mount (#10) score lower but stay in for what they test:
+thin inclined blades, FT-1's own process and first powder, and the length of the T3 plate.
+
+- **The large cold spray spares:** the CVR(T) sprocket ring, the Warrior towing eye, the HEMTT shackle and the
+  Bradley mount. They are 200 to 500 mm across, so a whole part on FT-1 is about 0.1x and tests nothing.
+  Full-size pieces of them are just thick aluminum, which #7 already covers.
+- **The depot repairs:** the Anniston final drive saddle, the Letterkenny actuator, the HIMARS roof and the CV90
+  door axis. There, the AM content is a deposit on an existing part. They are better used as repair-substrate
+  coupons for cold spray or DED trials than as FT-1 prints; each part's `section_suggestion` gives one.
+- **Hypersonic hardware:** the Purdue scramjet is drawn as an envelope only, and the other hypersonic rows are
+  catalog-only under the weapons rule. None tells us anything about FT-1.
+- **Weapon and munition components:** the catalog lists them from public sources but has no model of them (the
+  weapons rule).
