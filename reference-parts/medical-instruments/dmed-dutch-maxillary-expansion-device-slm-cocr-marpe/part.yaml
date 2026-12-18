@@ -2,13 +2,15 @@ slug: dmed-dutch-maxillary-expansion-device-slm-cocr-marpe
 part: 'Dutch Maxillary Expansion Device (D-MED): laser-melted CoCrW MARPE frame on four palatal mini-screws (Kapetanovic
   et al. 2022)'
 catalog_id: dmed-dutch-maxillary-expansion-device-slm-cocr-marpe
-generated_utc: '2026-12-17T22:29:10Z'
+generated_utc: '2026-12-18T09:01:19Z'
 fidelity:
-  grade: D
-  reason: S1 states only the four connector-ring dimensions (2.2 / 3.6 / 1.8 mm), the mini-screw size, the screw
-    capacity, that bands and connectors are printed in one piece and that the screw sits at the first-molar level.
-    The arch, band size, arm diameter (1.5 mm, taken from similar frames), arm paths, ring positions and screw body
-    are estimates, so D with stated ring dimensions.
+  grade: C
+  reason: 'S1 states the four connector rings (2.2 / 3.6 / 1.8 mm), the mini-screw size, the screw capacity, the
+    bands on the first molars and the cohort''s mean intermolar width (43.5 mm). Its fig. 2 is a lateral view with
+    a millimeter ruler, which gives the mini-screw spacing, the arm spacing and the frame''s height above the teeth;
+    fig. 1, the occlusal view, scaled so the rings match (they read 3.42 mm against 3.6 mm stated), gives the ring
+    and arm layout and the screw body. Band sections and the arms'' exact path up the palate are estimates: grade
+    C.'
   scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
     dimension; D envelope or plausible shape
 process: SLM (LPBF)
@@ -20,12 +22,17 @@ sources:
     org: Kapetanovic A, Odrosslij BMMJ, Baan F, Berge SJ, Noverraz RRM, Schols JGJH, Xi T
     date: '2022'
     url: https://doi.org/10.1007/s00784-022-04577-9
-    license: CC BY 4.0 (cited only; no figure reproduced)
+    license: CC BY 4.0 (text read through PMC9525423; figs. 1 and 2 measured from the publisher's image files, not
+      reproduced)
     used_for: 'Methods: individualized 3D-designed appliance from an intraoral scan, printed on a Concept Laser
       SLM machine in a Co 60.5 / Cr 28 / W 9 % alloy; supported by 4 palatal mini-screws 2.0 mm x 11 or 13 mm; connector
       rings ID 2.2, OD 3.6, 1.8 mm tall; Forestadent expansion screw (10 or 12 mm) soldered on, parallel to the
-      palate at the level of the upper first molars; molar bands and connectors. Figs. 1-2 (occlusal view of the
-      design, mini-screw positions) were not scaled: no usable scale in the figures'
+      palate at the level of the upper first molars; two bands around the upper first molars; connectors follow
+      the palatal shelves with 3 mm clearance, screw holes 2 mm from the mucosa. Table 3: mean intermolar width
+      43.50 mm and palatal alveolar width 30.96 mm at M1 before expansion. Fig. 2 (lateral view with a millimeter
+      ruler): mini-screws 19.2 mm apart, arms 10.3 mm apart rising from the band to the frame about 18.7 mm above
+      the occlusal plane. Fig. 1 (occlusal view of the design): rings, arms and screw body, scaled at 10.45 px/mm
+      (the rings then read 3.42 mm across against 3.6 mm stated)'
   S2:
     title: CAD-CAM design and 3-dimensional printing of mini-implant retained orthodontic appliances (Am J Orthod
       Dentofacial Orthop 154(6):877-882)
@@ -41,13 +48,13 @@ sources:
     date: '2015'
     url: https://doi.org/10.1016/C2012-0-01325-2
     license: copyrighted, cited only
-    used_for: mean maxillary crown sizes (MAX_TEETH in _lib/dental.py) used to place and size the bands
+    used_for: mean maxillary first molar crown, 10.0 x 11.0 mm (as in _lib/dental.py), used to size the bands
 dimensions:
   wire_dia:
-    value: 1.5
+    value: 1.6
     unit: mm
-    source: 'est.: frame arm diameter not stated in S1; printed frames of this kind use 1.2-1.5 mm (S2)'
-    uncertainty: +-0.3 mm
+    source: 'S1 fig. 1 and 2, scaled: the arms read about 1.6 mm across in both views'
+    uncertainty: +-0.2 mm
   band_t:
     value: 0.6
     unit: mm
@@ -61,28 +68,35 @@ dimensions:
   band_h:
     value: 4.0
     unit: mm
-    source: 'est.: occluso-gingival height of a molar/premolar band'
+    source: 'est.: occluso-gingival height of a molar band'
     uncertainty: +-1.0 mm
   band_z0:
     value: 2.0
     unit: mm
-    source: 'est.: band''s occlusal edge 2 mm above the occlusal plane (middle third of the crown)'
+    source: 'est.: band''s occlusal edge 2 mm above the occlusal plane; S1 fig. 2 shows the arms joining the band
+      about 2-3 mm up'
     uncertainty: +-1.0 mm
-  arch_w:
-    value: 60.0
+  imw:
+    value: 43.5
     unit: mm
-    source: 'est.: mean adult maxillary arch width across tooth centers (S3)'
-    uncertainty: +-4 mm
-  arch_d:
-    value: 42.0
+    source: 'S1 Table 3 (stated): mean intermolar width at M1 before expansion, 43.50 +- 3.08 mm (between the first
+      molars'' mesiocentral fossae); sets the band centers'
+    uncertainty: +-3.1 mm (cohort SD)
+  m1_md:
+    value: 10.0
     unit: mm
-    source: 'est.: mean adult maxillary arch depth (S3)'
-    uncertainty: +-4 mm
-  arch_p:
-    value: 2.6
-    unit: '-'
-    source: 'est.: arch-form exponent (rounder front than a parabola)'
-    uncertainty: +-0.3
+    source: 'S3: mean maxillary first molar crown, mesiodistal'
+    uncertainty: +-0.7 mm
+  m1_bl:
+    value: 11.0
+    unit: mm
+    source: 'S3: mean maxillary first molar crown, buccolingual'
+    uncertainty: +-0.7 mm
+  m1_rot:
+    value: 15.0
+    unit: mm
+    source: 'est.: first molar''s mesiodistal axis turned 15 deg from straight ahead along the arch'
+    uncertainty: +-8 deg
   ring_id:
     value: 2.2
     unit: mm
@@ -98,107 +112,113 @@ dimensions:
     unit: mm
     source: 'S1 text (stated): connector ring height 1.8 mm'
     uncertainty: exact
-  ring_z0:
-    value: 12.0
+  ring_x:
+    value: 2.5
     unit: mm
-    source: 'est.: connector ring base about 1 mm above a palatal mucosa 11 mm above the occlusal plane'
-    uncertainty: +-2 mm
-  ms_dia:
-    value: 2.0
+    source: 'S1 fig. 1, scaled: ring centers 52 px (5.0 mm) apart across the midline (S1 plans the mini-screws about
+      2 mm paramedian)'
+    uncertainty: +-0.3 mm
+  ring_y:
+    value: 9.7
     unit: mm
-    source: 'S1 text (stated): mini-screw diameter 2.0 mm (not printed; sets the ring bore)'
-    uncertainty: exact
-  ms_x:
-    value: 5.0
+    source: 'S1 fig. 2 ruler: the mini-screws 19.2 mm apart front to back; fig. 1 reads 19.7 mm'
+    uncertainty: +-0.4 mm
+  frame_z:
+    value: 19.2
     unit: mm
-    source: 'est.: paramedian, either side of the midpalatal suture'
-    uncertainty: +-1.5 mm
-  ms_dy:
-    value: 9.0
+    source: 'S1 fig. 2 ruler: rings, connectors and screw at 17.7-20.7 mm above the occlusal plane (center 19.2)'
+    uncertainty: +-0.8 mm
+  arm_y:
+    value: 5.35
     unit: mm
-    source: 'est.: the four mini-screws sit 9 mm in front of and behind the expansion screw (S1: four screws around
-      a screw at the first-molar level)'
-    uncertainty: +-3 mm
+    source: 'S1 fig. 2 ruler: the two arms 10.3 mm apart front to back; fig. 1 reads 11.1 mm'
+    uncertainty: +-0.4 mm
+  arm_att_y:
+    value: 2.75
+    unit: mm
+    source: 'S1 fig. 2 ruler: the arms'' feet turn in to join the band about 5.5 mm apart'
+    uncertainty: +-0.5 mm
+  arm_z0:
+    value: 3.5
+    unit: mm
+    source: 'S1 fig. 2 ruler: the arms leave the band about 2-3.5 mm above the occlusal plane'
+    uncertainty: +-0.8 mm
   screw_capacity:
     value: 12.0
     unit: mm
     source: 'S1 text (stated): expansion screw capacity 10 or 12 mm (12 mm drawn)'
     uncertainty: exact
   screw_w:
-    value: 11.0
+    value: 11.9
     unit: mm
-    source: 'est.: closed body of a 12 mm Forestadent-type screw (bought, drawn as a block)'
-    uncertainty: +-25 %
+    source: 'S1 fig. 1, scaled: closed screw body 124 px across (guide pins not drawn)'
+    uncertainty: +-0.5 mm
   screw_l:
-    value: 8.0
+    value: 9.3
     unit: mm
-    source: 'est.: screw body front to back'
-    uncertainty: +-25 %
+    source: 'S1 fig. 1, scaled: 89 px front to back (8.9 mm), drawn 0.4 mm longer so the arms that are soldered
+      to it touch it'
+    uncertainty: +-0.5 mm
   screw_t:
-    value: 3.6
+    value: 3.0
     unit: mm
-    source: 'est.: screw body thickness'
-    uncertainty: +-25 %
-  screw_zc:
-    value: 13.0
-    unit: mm
-    source: 'est.: screw center about 2 mm below the palatal vault at the first molars (S1: parallel to the palate)'
-    uncertainty: +-2 mm
+    source: 'S1 fig. 2 ruler: the blocks where the arms meet the frame are 3.0 mm tall'
+    uncertainty: +-0.5 mm
 plausible_features:
-- bands on the first molars and first premolars (S1 says only 'bands and connectors')
-- arms as straight 1.5 mm round wires from the screw ends to band and ring
-- the Forestadent screw drawn as a plain 11 x 8 x 3.6 mm block (a bought part, soldered on)
-- the four mini-screws 5 mm either side of the midline and 9 mm in front of and behind the screw
+- 'the arms'' path up the palatal shelf (S1: 3 mm clear of the palate; the palate is not given)'
+- the 0.6 mm band, 4 mm tall, on a mean first molar
+- the Forestadent screw drawn as a plain 11.9 x 9.3 x 3.0 mm block (a bought part, soldered on; guide pins not drawn)
 pins_down:
-- four 2.2/3.6/1.8 mm connector rings for 2.0 mm mini-screws, an expansion screw at the first-molar level, printed
-  bands and connectors in CoCrW (S1)
+- four 2.2/3.6/1.8 mm connector rings for 2.0 mm mini-screws (S1)
+- bands on the first molars 43.5 mm apart (S1 Table 3, the cohort mean)
+- rings 5.0 mm apart across and 19.4 mm front to back, arms 10.7 mm apart, the frame 19.2 mm above the occlusal
+  plane (S1 figs. 1-2, the lateral view against its ruler)
 still_guessed:
-- the patient's arch and palatal vault height
-- arm cross-sections and routes
-- band outlines
-- the screw body's real size
+- each patient's arch and palate (the frame is designed per patient)
+- band sections
+- the arms' curve up the palate
 model:
   bbox_mm:
-  - 63.565
-  - 28.974
-  - 12.8
-  volume_mm3: 800.8
+  - 55.734
+  - 23.0
+  - 18.7
+  volume_mm3: 775.8
   valid_solid: true
-  mass_g_in_original_material: 6.6
+  mass_g_in_original_material: 6.4
   mass_g_in_AlSi10Mg: 2.1
-  stl_triangles: 19168
+  stl_triangles: 33264
 ft1:
   beds:
     T3 (112 x 51 mm, 11 mm tall):
-      scale: 0.8594
+      scale: 0.5882
       up_axis: z
       turn_deg: 0.0
       footprint_mm:
-      - 63.57
-      - 28.97
-      height_mm: 12.8
+      - 55.73
+      - 23.0
+      height_mm: 18.7
       fits_full_size: false
     D40 (39.8 mm, 15 mm tall):
-      scale: 0.5632
+      scale: 0.6423
       up_axis: z
-      footprint_dia_mm: 63.57
-      height_mm: 12.8
+      footprint_dia_mm: 55.73
+      height_mm: 18.7
       fits_full_size: false
     D25 (24.8 mm, 15 mm tall):
-      scale: 0.3272
+      scale: 0.3732
       up_axis: z
-      footprint_dia_mm: 63.57
-      height_mm: 12.8
+      footprint_dia_mm: 55.73
+      height_mm: 18.7
       fits_full_size: false
   margin_mm: 2.0
   fits_full_size_on: []
-  best_bed: T3 (112 x 51 mm, 11 mm tall)
-  best_scale: 0.8594
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.6423
   fine_features:
-  - none flagged
-  verdict: does not fit full size; best is 0.859x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section)
+  - 'smallest wall 0.385 mm at 0.642 scale: near FT-1''s resolution (< 0.4 mm, est.)'
+  verdict: does not fit full size; best is 0.642x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
 files:
   step: dmed-dutch-maxillary-expansion-device-slm-cocr-marpe.step
   stl: dmed-dutch-maxillary-expansion-device-slm-cocr-marpe.stl
   render: render.png
-section_suggestion: one side's first-molar band, a connector ring and their arms at full size on the D40 plate
+section_suggestion: one side's first-molar band, a connector ring and their arms at full size

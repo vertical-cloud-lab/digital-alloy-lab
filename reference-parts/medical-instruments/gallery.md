@@ -2,7 +2,7 @@
 
 107 reconstructions of the 107 parts in [`catalog.md`](catalog.md) (issue 580). Each render is our own CadQuery model (isometric view and half section, cut faces orange), not a photo of the part. Click a render for the part's `RECONSTRUCTION.md`: sources, method, every dimension with its source and uncertainty, and how to print it on FT-1.
 
-**Fidelity grades:** A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known dimension; D envelope or plausible shape. Counts: A 0, B 16, C 15, D 76.
+**Fidelity grades:** A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known dimension; D envelope or plausible shape. Counts: A 0, B 16, C 16, D 75.
 
 **FT-1:** 48 fit a bed at full size; the rest list the largest scale that fits and a full-size section that does (beds: T3 plate 112 × 51 mm with 11 mm builds, Ø40 plate with 15 mm builds, Ø25 sleeve; 2 mm margin assumed).
 
@@ -289,6 +289,16 @@ Regulator: research only. A clinical version would combine a custom crown in a d
 
 Sources: [S1](https://doi.org/10.3390/ma19081584) Mechanical Performance of a Monolithic 3D-Printed Orthodontic Bracket-Crown System: An In-
 
+### Dutch Maxillary Expansion Device (D-MED): laser-melted CoCrW MARPE frame on four palatal mini-screws (Kapetanovic et al. 2022)
+
+[<img src="dmed-dutch-maxillary-expansion-device-slm-cocr-marpe/render.png" width="640" alt="render of dmed-dutch-maxillary-expansion-device-slm-cocr-marpe">](dmed-dutch-maxillary-expansion-device-slm-cocr-marpe/RECONSTRUCTION.md)
+
+**Grade C** · LPBF (selective laser melting) [S1] · CoCr · 56 × 23 × 19 mm · FT-1: 0.64x on D40 · status: prospective clinical cohort (34 patients), published 2022 [S · [`dmed-dutch-maxillary-expansion-device-slm-cocr-marpe/`](dmed-dutch-maxillary-expansion-device-slm-cocr-marpe/RECONSTRUCTION.md)
+
+Regulator: US: orthodontic appliance, 21 CFR 872.5410, Class I, 510(k)-exempt (read at law.cornell.edu); EU: custom-made device under MDR 2017/745 Art. 52(8)/Annex XIII; the miniscrews are separate CE-marked implantable devices (no
+
+Sources: [S1](https://doi.org/10.1007/s00784-022-04577-9) Efficacy of miniscrew-assisted rapid palatal expansion (MARPE) in late adolescents and adu · [S2](https://doi.org/10.1016/j.ajodo.2018.07.013) CAD-CAM design and 3-dimensional printing of mini-implant retained orthodontic appliances  · [S3](https://doi.org/10.1016/C2012-0-01325-2) Wheeler's Dental Anatomy, Physiology and Occlusion, 10th ed. (tooth-measurement tables)
+
 ### Personalized second-premolar bracket printed by SLM in CoCr (FastForm DeskFab X1; in-vitro slot study)
 
 [<img src="fastform-deskfab-x1-slm-cocr-personalized-bracket-invitro/render.png" width="640" alt="render of fastform-deskfab-x1-slm-cocr-personalized-bracket-invitro">](fastform-deskfab-x1-slm-cocr-personalized-bracket-invitro/RECONSTRUCTION.md)
@@ -328,16 +338,6 @@ Sources: [S1](https://doi.org/10.2147/MDER.S331127) Digital planning and manufac
 Regulator: US: custom orthodontic appliance made on prescription; orthodontic appliance and accessories, 21 CFR 872.5410: 'Class I (general controls)', exempt from premarket notification subject to 872.9 (read at law.cornell.edu); 
 
 Sources: [S1](https://doi.org/10.3390/ma13132898) A new proposal: a digital flow for the construction of a Haas-inspired rapid maxillary exp · [S2](https://doi.org/10.1016/C2012-0-01325-2) Wheeler's Dental Anatomy, Physiology and Occlusion, 10th ed. (primary-teeth measurement ta
-
-### Dutch Maxillary Expansion Device (D-MED): laser-melted CoCrW MARPE frame on four palatal mini-screws (Kapetanovic et al. 2022)
-
-[<img src="dmed-dutch-maxillary-expansion-device-slm-cocr-marpe/render.png" width="640" alt="render of dmed-dutch-maxillary-expansion-device-slm-cocr-marpe">](dmed-dutch-maxillary-expansion-device-slm-cocr-marpe/RECONSTRUCTION.md)
-
-**Grade D** · LPBF (selective laser melting) [S1] · CoCr · 64 × 29 × 13 mm · FT-1: 0.86x on T3 · status: prospective clinical cohort (34 patients), published 2022 [S · [`dmed-dutch-maxillary-expansion-device-slm-cocr-marpe/`](dmed-dutch-maxillary-expansion-device-slm-cocr-marpe/RECONSTRUCTION.md)
-
-Regulator: US: orthodontic appliance, 21 CFR 872.5410, Class I, 510(k)-exempt (read at law.cornell.edu); EU: custom-made device under MDR 2017/745 Art. 52(8)/Annex XIII; the miniscrews are separate CE-marked implantable devices (no
-
-Sources: [S1](https://doi.org/10.1007/s00784-022-04577-9) Efficacy of miniscrew-assisted rapid palatal expansion (MARPE) in late adolescents and adu · [S2](https://doi.org/10.1016/j.ajodo.2018.07.013) CAD-CAM design and 3-dimensional printing of mini-implant retained orthodontic appliances  · [S3](https://doi.org/10.1016/C2012-0-01325-2) Wheeler's Dental Anatomy, Physiology and Occlusion, 10th ed. (tooth-measurement tables)
 
 ### 3D-printed CoCr tooth-borne hyrax expander (DDMPTBE; Georgieva et al. 2026; Wirobond C+, Truprint 1000)
 
