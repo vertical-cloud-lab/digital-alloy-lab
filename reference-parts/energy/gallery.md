@@ -2,7 +2,7 @@
 
 63 reconstructions of the 63 parts in [`catalog.md`](catalog.md) (issue 578). Each render is our own CadQuery model (isometric view and half section, cut faces orange), not a photo of the part. Click a render for the part's `RECONSTRUCTION.md`: sources, method, every dimension with its source and uncertainty, and how to print it on FT-1.
 
-**Fidelity grades:** A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known dimension; D envelope or plausible shape. Counts: A 0, B 5, C 6, D 52.
+**Fidelity grades:** A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known dimension; D envelope or plausible shape. Counts: A 0, B 6, C 6, D 51.
 
 **FT-1:** 2 fit a bed at full size; the rest list the largest scale that fits and a full-size section that does (beds: T3 plate 112 × 51 mm with 11 mm builds, Ø40 plate with 15 mm builds, Ø25 sleeve; 2 mm margin assumed).
 
@@ -438,6 +438,14 @@ Sources: [S1](https://doi.org/10.1115/1.4069021) Experimental validation of a hi
 
 Sources: [S1](https://doi.org/10.1016/j.energy.2022.123961) Design optimization of an additively manufactured prototype recuperator for supercritical  · [S2](https://www.osti.gov/biblio/1827887) Design optimization of an additively manufactured prototype recuperator for supercritical  · [S3](edison/hydrogen-fuelcells-csp-hx/answer.md) Edison literature search: hydrogen, fuel cells, electrolyzers, CSP and compact heat exchan
 
+### UC Davis / CMU molten-salt to sCO2 primary heat exchanger (Gen 2), one printed unit of five plate pairs, Haynes 282 (LPBF)
+
+[<img src="ucdavis-cmu-molten-salt-sco2-primary-hx/render.png" width="640" alt="render of ucdavis-cmu-molten-salt-sco2-primary-hx">](ucdavis-cmu-molten-salt-sco2-primary-hx/RECONSTRUCTION.md)
+
+**Grade B** · LPBF · Haynes 282 · 240 × 50 × 36 mm · FT-1: 0.3x on T3 · status: rig test (four printed units, 2024) · [`ucdavis-cmu-molten-salt-sco2-primary-hx/`](ucdavis-cmu-molten-salt-sco2-primary-hx/RECONSTRUCTION.md)
+
+Sources: [S1](https://www.osti.gov/biblio/2448103) Additively Manufactured Molten Salt to Supercritical Carbon Dioxide Heat Exchanger (final  · [S2](https://www.osti.gov/biblio/2441277) A Scalable Compact Additively Manufactured Molten Salt to Supercritical Carbon Dioxide Hea · [S3](edison/hydrogen-fuelcells-csp-hx/answer.md) Edison literature search: hydrogen, fuel cells, electrolyzers, CSP and compact heat exchan
+
 ### UMD IN718 manifold-microchannel gas-to-gas heat exchanger core (DMLS), 66 x 74 x 27 mm, 211 g
 
 [<img src="umd-in718-manifold-microchannel-hx/render.png" width="640" alt="render of umd-in718-manifold-microchannel-hx">](umd-in718-manifold-microchannel-hx/RECONSTRUCTION.md)
@@ -453,14 +461,6 @@ Sources: [S1](https://drum.lib.umd.edu/items/bf38c64e-2241-46e9-b544-028830f329e
 **Grade D** · binder jetting, cured, depowdered and sintered · 316L · 32 × 26 × 15 mm · FT-1: 0.87x on D40 · status: development (material and core qualification, 2023) · [`ge-research-binder-jet-sco2-recuperator/`](ge-research-binder-jet-sco2-recuperator/RECONSTRUCTION.md)
 
 Sources: [S1](https://doi.org/10.3390/met13030617) Binder jet additive manufacturing process and material characterization for high temperatu · [S2](edison/hydrogen-fuelcells-csp-hx/answer.md) Edison literature search: hydrogen, fuel cells, electrolyzers, CSP and compact heat exchan
-
-### NREL/CMU molten-chloride-salt to sCO2 primary heat-exchanger subscale core (Haynes 282, LPBF), five channel pairs
-
-[<img src="nrel-cmu-molten-salt-sco2-primary-hx-core/render.png" width="640" alt="render of nrel-cmu-molten-salt-sco2-primary-hx-core">](nrel-cmu-molten-salt-sco2-primary-hx-core/RECONSTRUCTION.md)
-
-**Grade D** · LPBF · Haynes 282 · 70 × 40 × 28 mm · FT-1: 0.44x on D40 · status: rig test (subscale cores, 2024) · [`nrel-cmu-molten-salt-sco2-primary-hx-core/`](nrel-cmu-molten-salt-sco2-primary-hx-core/RECONSTRUCTION.md)
-
-Sources: [S2](edison/hydrogen-fuelcells-csp-hx/answer.md) Edison literature search: hydrogen, fuel cells, electrolyzers, CSP and compact heat exchan
 
 
 ## Geothermal

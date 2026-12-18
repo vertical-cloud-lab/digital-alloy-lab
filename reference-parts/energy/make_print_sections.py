@@ -70,9 +70,10 @@ SECTIONS = {
         ("swirler-sector-11mm", "box", dict(x0=40, x1=86, y0=-22, y1=22, z0=8, z1=19), 1.0,
          "an 11 mm slice of the swirler head at full size: the back plate with its fuel gallery and the roots of two hollow vanes with their fuel bores"),
     ],
-    "nrel-cmu-molten-salt-sco2-primary-hx-core": [
-        ("core-slab-11mm", "box", dict(x0=-0.5, x1=70.5, y0=-0.5, y1=40.5, z0=8, z1=19), 1.0,
-         "an 11 mm slab (several layers) through the salt and sCO2 channel field at full size"),
+    "ucdavis-cmu-molten-salt-sco2-primary-hx": [
+        ("two-plates-50x46", "box", dict(x0=-25, x1=25, y0=-23, y1=23, z0=-0.5, z1=7.4), 1.0,
+         "two sCO2 plates and the salt channel between them at full size: 1.2 mm pins in closed 1.8 mm channels "
+         "between 0.5 mm walls, and the 45 degree salt-side struts"),
     ],
     "liburdi-laser-ded-igt-blade-tip-repair": [
         ("tip-region-11mm", "box", dict(x0=-32, x1=26, y0=-22, y1=14, z0=33.5, z1=44.5), 1.0,

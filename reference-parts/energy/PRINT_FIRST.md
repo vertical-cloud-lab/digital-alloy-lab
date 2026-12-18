@@ -12,9 +12,9 @@ JSON record of the fit. The pieces' STEP and STL files are in the zip on the dra
 (linked from the [README](README.md)), not in git. The cut faces are flat and open any channels they cross, which
 also lets the powder out.
 
-**Grades.** Three of these models are grade B, built from dimensions stated in an open paper, thesis or report: the
-UTK/ORNL bipolar plate, the Stuttgart injector and the UMD heat exchanger, so their pieces test the published
-geometry itself. Two are grade C: the Dow impeller (scaled from photos with a stated diameter) and the McGill
+**Grades.** Four of these models are grade B, built from dimensions stated in an open paper, thesis or report: the
+UTK/ORNL bipolar plate, the Stuttgart injector, the UMD heat exchanger and the UC Davis/CMU heat exchanger, so their
+pieces test the published geometry itself. Two are grade C: the Dow impeller (scaled from photos with a stated diameter) and the McGill
 injectors (layout measured from the paper's dimensioned rig figure). The rest are grade D: the shape is a plausible
 part of its class, sized from a stated envelope, so their pieces test whether FT-1 can make that class of feature at
 that size, not the maker's exact geometry. Each part's `RECONSTRUCTION.md` says what is stated and what is guessed.
@@ -40,7 +40,7 @@ practice, not FT-1 measurements: a wall under 0.4 mm is near the limit and under
 | 7 | [Dow Tarragona Ti-6Al-4V vacuum pump impeller](dow-tarragona-ti64-vacuum-pump-impeller/RECONSTRUCTION.md) | C | installed (plant trial, 2022) | [rim sector, 57 x 46 x 10.5 mm](dow-tarragona-ti64-vacuum-pump-impeller/print/rim-sector-11mm.png) | T3 | the outer disc with vane roots and tips: thin standing vanes and their fillets |
 | 8 | [UMD Alloy 718 manifold-microchannel heat exchanger](umd-in718-manifold-microchannel-hx/RECONSTRUCTION.md) | B | rig test (600 C) | [core slab, 66 x 47 x 10.5 mm](umd-in718-manifold-microchannel-hx/print/core-slab-11mm.png) | T3 | the dissertation's 0.165-0.18 mm fins (leaning 45 degrees on the hot side) and 0.34-0.39 mm channels under a tapered manifold, below FT-1's expected limits: a resolution and powder-removal test, open at both cut faces |
 | 9 | [GE GT13E2 first-stage heat shield (Berlin-Mitte)](ge-gt13e2-amp-first-stage-stator-heat-shield/RECONSTRUCTION.md) | D | in service (June 2018) | [mid-axial slab, 20 x 103.3 x 11 mm](ge-gt13e2-amp-first-stage-stator-heat-shield/print/midaxial-slab-11mm.png) | T3 | the cooling cavity, hot wall and effusion holes of a printed hot-gas-path part |
-| 10 | [NREL/CMU molten-salt to sCO2 primary heat exchanger](nrel-cmu-molten-salt-sco2-primary-hx-core/RECONSTRUCTION.md) | D | rig test (subscale cores, 2024) | [core slab, 70 x 40 x 11 mm](nrel-cmu-molten-salt-sco2-primary-hx-core/print/core-slab-11mm.png) | T3 | alternating salt and sCO2 channel layers with thin separating walls |
+| 10 | [UC Davis/CMU molten-salt to sCO2 primary heat exchanger](ucdavis-cmu-molten-salt-sco2-primary-hx/RECONSTRUCTION.md) | B | rig test (four printed units, 2024) | [two plates, 50 x 46 x 7.4 mm](ucdavis-cmu-molten-salt-sco2-primary-hx/print/two-plates-50x46.png) | T3 | the report's 1.2 mm pins in closed 1.8 mm sCO2 channels between 0.5 mm walls, and the 45 degree salt-side struts: about 940 pins that must clear of powder through the cut edges |
 
 Also cut and ready: the [Sandia fractal CSP receiver tube slice](sandia-fractal-csp-receiver-prototypes/print/tube-slice-11mm.png)
 (44.2 x 19.9 x 11 mm on T3, now grade C: five 11.76 mm tubes with 1 mm walls; on-sun tested by 2015) and the [Liburdi laser-DED blade tip region](liburdi-laser-ded-igt-blade-tip-repair/print/tip-region-11mm.png)
@@ -95,5 +95,7 @@ Cut on 2026-12-18 from parts raised to grade B that day:
 9. **GE GT13E2 heat shield.** One of the first printed hot-gas-path parts in a commercially operated heavy-duty
    turbine (Vattenfall's Berlin-Mitte plant, in service since June 2018). The slab has the cooling cavity and
    effusion holes.
-10. **NREL/CMU primary heat exchanger.** A Haynes 282 molten-salt to sCO2 core for CSP; the slab tests thin walls
-    between alternating channel layers, the geometry of every compact heat exchanger in the catalog.
+10. **UC Davis/CMU primary heat exchanger.** A Haynes 282 molten-salt to sCO2 exchanger for CSP, four printed units
+    of five plate pairs, pressure tested to 200 bar at 720 C. Every core dimension is stated in the project's DOE report:
+    the piece holds 1.2 mm pins in 1.8 mm channels between 0.5 mm walls, the geometry of most compact heat exchangers
+    in the catalog. (Until 2026-12-18 this entry was listed as NREL/CMU with a plausible core.)

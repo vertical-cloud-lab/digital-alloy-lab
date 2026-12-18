@@ -195,7 +195,7 @@ against Laves and delta phase, grain size, hardness (22-40 HRC sour limits) and 
 
 - **PEM electrolyzer bipolar plates** ([row](utk-ornl-lpbf-316l-pem-electrolyzer-bipolar-plate/)): high volume, but
   stamped and coated plates are far cheaper. Printing only makes sense for research cells.
-- **sCO2 and CSP heat exchangers** ([NREL/CMU core](nrel-cmu-molten-salt-sco2-primary-hx-core/),
+- **sCO2 and CSP heat exchangers** ([UC Davis/CMU exchanger](ucdavis-cmu-molten-salt-sco2-primary-hx/),
   [GE binder-jet recuperator](ge-research-binder-jet-sco2-recuperator/)): a strong technical fit (fine channels,
   Haynes 282), but there are no paying customers yet beyond government programs. A good second-wave candidate if
   sCO2 plants are built.
