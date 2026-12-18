@@ -91,14 +91,12 @@ Who gets which circuit, depending on what Facilities finds. FT-1's laser goes on
 three-phase circuit. Written by [`circuits.py`](circuits.py):
 
 <!-- allocation-table:start -->
-| If Facilities finds | FT-1's laser | FT-1's chiller | The DED | New spaces in 1PA | Both, one visit, estimate (expected) |
-|---|---|---|---|---|---|
-| 1PA-3,5 is live, and the twist-lock is free | 1PA-3,5 | new 120 V 20 A | the twist-lock, route (b''): a JPT- or IPG-class laser | 1 (2) | $2,000-10,000 ($5,000; $6,500) |
-| 1PA-3,5 is live; the twist-lock is taken | 1PA-3,5 | new 120 V 20 A | new 208 V 40 A two-pole, route (b'); 50 A for the BOM's Raycus | 3 (4) | $2,500-15,500 ($7,500; $9,000) |
-| 1PA-3,5 isn't there or is taken; the twist-lock is free | new 208 V 15 A two-pole | new 120 V 20 A | the twist-lock, route (b''): a JPT- or IPG-class laser | 3 (4) | $2,000-13,000 ($6,500; $8,000) |
-| neither | new 208 V 15 A two-pole | new 120 V 20 A | new 208 V 40 A two-pole, route (b'); 50 A for the BOM's Raycus | 5 (6) | $3,000-18,500 ($8,500; $10,500) |
+| If Facilities finds | The DED | New spaces in 1PA, with FT-1's | The DED's circuit, estimate: model (expected); scaled to your Dec 17 figure | Added to FT-1's visit, scaled |
+|---|---|---|---|---|
+| the twist-lock is free | the twist-lock, route (b''): a JPT- or IPG-class laser | 3 (4) | $600-3,000 ($1,500); $700 | $600 |
+| the twist-lock is taken | new 208 V 40 A two-pole, route (b'); 50 A for the BOM's Raycus | 5 (6) | $1,500-9,000 ($4,500); $2,000 | $1,500 |
 
-In brackets: with the rest of FT-1 on a new 120 V circuit too, if 1PA-12 isn't free. Estimates from public data (`circuits.py`), not quotes; Facilities' own figures replace them.
+In brackets: with the rest of FT-1 on a new 120 V circuit too, if 1PA-12 isn't free (A9). FT-1's work order (laser and chiller) is in every row. Estimates from public data (`circuits.py`), scaled by the ratio of your figure for FT-1's laser circuit to the model's for the same job; not quotes.
 <!-- allocation-table:end -->
 
 ## The DED's routes in one table

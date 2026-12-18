@@ -2121,32 +2121,32 @@
  "facility": {
   "panel_1pa_volts": {
    "value": 208,
-   "status": "assumed",
-   "source": "most likely 208Y/120 V (LPBF cb154-facility.md); not on sheet E1.0. A 120/208 V three-phase twist-lock in the room shows a 208Y/120 V system is there (byu-vcl PR 441's read of the PI's videos of 2026-12-16), but not which panel feeds it",
+   "status": "confirmed by Facilities (2026-12-17)",
+   "source": "208 V at the sink's twist-lock, and no 220/240 V without a transformer, so 208 V single-phase is the design voltage (Facilities' walkthrough of 2026-12-17, as recorded in issue 455, https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/455#issuecomment-7810836166). Panel 1PA's bus rating, load and spare spaces are still not known",
    "question": "A1"
   },
   "circuit_1pa35_amps": {
    "value": 20,
    "status": "assumed",
-   "source": "two-pole circuit 1PA-3,5; breaker size not on sheet E1.0. Its Type F receptacle was never installed: the box beside the heat exchanger has a blank cover (byu-vcl PR 441's read of the PI's videos of 2026-12-16). The LPBF (PR 294) plans its laser's 208/240 V 15 A two-pole circuit here if it is live, and asks for a new 120 V 20 A circuit for its TEYU CW-6000DN chiller (budget-35k, 2026-12-17); custom-ded/day0/circuits.py allocates both machines' circuits",
+   "source": "two-pole circuit 1PA-3,5; breaker size not on sheet E1.0. Its Type F receptacle was never installed: the box beside the heat exchanger has a blank cover (byu-vcl PR 441's read of the PI's videos of 2026-12-16). FT-1's laser no longer needs it: Facilities offered a new 208 V circuit through an existing conduit instead, and Sterling's work order asks for it with a 20 A two-pole breaker (Facilities' walkthrough of 2026-12-17, as recorded in issue 455); custom-ded/day0/circuits.py allocates both machines' circuits",
    "question": "A2"
   },
   "circuit_1pa35_live": {
    "value": null,
    "status": "unknown",
-   "source": "whether 1PA-3,5 was pulled to the blank-covered box C3 beside the heat exchanger and is live, and free for FT-1's laser (True/False); with twistlock_free it picks the plan in custom-ded/day0/circuits.py",
+   "source": "whether 1PA-3,5 was pulled to the blank-covered box C3 beside the heat exchanger and is live (True/False). Since the walkthrough it picks no plan: if live and free it could take the DED's own chiller (only if the chilled-water tie-in is refused) or be retired",
    "question": "A2"
   },
   "twistlock_amps": {
    "value": 30,
-   "status": "photo",
-   "source": "a Hubbell 30 A twist-lock under a plate engraved '120/208V 3\u00d8 5W' in the sink backsplash (byu-vcl PR 441's read of the PI's videos of 2026-12-16); not on sheet E1.0; its panel, breaker and use are not known",
+   "status": "photo; 208 V confirmed by Facilities (2026-12-17)",
+   "source": "a Hubbell 30 A twist-lock under a plate engraved '120/208V 3\u00d8 5W' in the sink backsplash (byu-vcl PR 441's read of the PI's videos of 2026-12-16); Facilities confirmed it is 208 V (Facilities' walkthrough of 2026-12-17, as recorded in issue 455); not on sheet E1.0; its panel, breaker and use are not known",
    "question": "A7"
   },
   "twistlock_free": {
    "value": null,
    "status": "unknown",
-   "source": "whether the twist-lock's circuit is free and may be dedicated to the DED (True/False); it isn't on sheet E1.0, so what it was installed for isn't known. With circuit_1pa35_live it picks the plan in custom-ded/day0/circuits.py",
+   "source": "whether the twist-lock's circuit is free and may be dedicated to the DED (True/False); it isn't on sheet E1.0, so what it was installed for isn't known, and the walkthrough notes don't say. It picks the plan in custom-ded/day0/circuits.py",
    "question": "A7"
   },
   "xfmr_kva": {
@@ -2220,6 +2220,18 @@
    "status": "unknown",
    "source": "panel 1LH's rating, load and spare spaces are not known",
    "question": "B1"
+  },
+  "new_208_circuit_usd": {
+   "value": 1000,
+   "status": "Facilities' figure (2026-12-17)",
+   "source": "about $1,000 and about a day of work for a new 208 V circuit of about 30 A to FT-1's laser, inside the enclosure, run through an existing conduit, once the work order is in; under PF's $5,000 line, so it skips most of the approval and estimate steps (Facilities' walkthrough of 2026-12-17, as recorded in issue 455, https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/455#issuecomment-7810836166). custom-ded/day0/circuits.py checks routes.py's cost model against it",
+   "question": "E1"
+  },
+  "ft1_work_order": {
+   "value": "requested",
+   "status": "work order, 2026-12-17/18",
+   "source": "Sterling's work order for FT-1 asks for a 20 A two-pole breaker for its laser (IPG asks for 20 A or less) on that new 208 V circuit, a lockable disconnect near the machine, and a dedicated 120 V 20 A circuit for its TEYU CW-6000DN chiller. Facilities picks the laser's receptacle from its cut sheet; NEMA L6-20R was suggested (Facilities' walkthrough of 2026-12-17, as recorded in issue 455)",
+   "question": "A8"
   }
  },
  "secondary_limits": {

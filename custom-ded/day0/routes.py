@@ -21,7 +21,8 @@ entered in its FACILITY table flows through to the sizing here. The routes:
 - (b'')  the 30 A 120/208 V three-phase twist-lock already in the sink backsplash, if its circuit is free, extended in
          EMT into the containment enclosure (run length from byu-vcl PR 441's positions).
 
-`circuits.py` uses the same cost model for the LPBF's two circuits, so both machines can be asked for in one visit.
+`circuits.py` uses the same cost model for FT-1's circuits, and checks it against the figure Facilities gave on
+2026-12-17 for FT-1's laser circuit (`new_208_circuit_usd` in `power_budget.py`'s FACILITY table).
 
 NEC references are to NFPA 70, 2023 edition numbering (which edition Utah and BYU enforce is for Facilities to say).
 Table values used: 310.16 (copper, 60 and 75 C columns), 250.122 (equipment grounding conductors), 240.6(A) (standard
@@ -402,6 +403,15 @@ SOURCES: dict[str, tuple[str, str]] = {
            "1876A (6-20R) $4.81. Hubbell's wiring devices and IEC 60309 receptacles aren't on Digi-Key"),
     "thhn12": ("https://www.elliottelectric.com/P/Item/COP/THHN12STBK500/", "#12 THHN copper: $0.26/ft"),
     "emt12": ("https://www.elliottelectric.com/P/Item/CON/EMT12/", "1/2 in. EMT: $0.63/ft ($6.26 per 10 ft)"),
+    "dk18": ("[`digikey-2026-12-18.csv`](../digikey-2026-12-18.csv) (Digi-Key Product Information API v4, keyword "
+             "search, 2026-12-18 01:44 UTC)",
+             "NEMA L6-20R locking receptacles: ELEGRP L0620RL $15.99, Eaton AHCL620R $28.74, Molex 1301470048 $72.71; "
+             "Eaton AHCL620P (L6-20P plug) $21.84; the 50 A 125/250 V 3-pole 4-wire locking receptacle CS6369: AC "
+             "Connectors $73.94, Eaton $83.87 each in tens"),
+    "walk": (PB.WALK, "Facilities' walkthrough of CB 154, 2026-12-17, as recorded in issue 455: 208 V confirmed at the "
+                      "sink's twist-lock; no 220/240 V without a transformer; a new 208 V circuit of about 30 A for "
+                      "FT-1's laser through an existing conduit, about $1,000 and about a day of work; the receptacle "
+                      "picked from the laser's cut sheet (NEMA L6-20R suggested)"),
     "estimate": ("", "estimate"),
 }
 
@@ -422,7 +432,8 @@ PRICES: dict[str, tuple[float, float, str, str, str]] = {
     "fittings": (60.0, 200.0, "lot", "estimate", "boxes, connectors, straps, a pull box"),
     "disc_2p60": (353.0, 483.76, "each", "du222rb dg222ugb dk", "60 A 2-pole non-fused safety switch, lockable "
                   "(Square D DU222RB $353.00 at se.com and Digi-Key)"),
-    "rcpt_50": (64.58, 150.0, "each", "hbl9367 estimate", "NEMA 14-50R or 6-50R and its box (box estimate)"),
+    "rcpt_50": (64.58, 150.0, "each", "hbl9367 dk18 estimate", "NEMA 14-50R or 6-50R and its box (box estimate); "
+                "the locking 50 A 125/250 V CS6369 is $73.94-83.87 (Digi-Key, 2026-12-18), inside the same range"),
     "rcpt_ps60": (300.0, 700.0, "each", "estimate", "60 A pin-and-sleeve receptacle (UL 60 A, 4 pins: two hots, neutral, "
                   "ground) and its box: a 50 A receptacle can't go on a 60 A circuit (NEC 210.21(B)(1)); estimate"),
     "iec_rcpt60": (400.0, 1000.0, "each", "estimate", "IEC 60309 63 A (UL 60 A) 3P+N+PE 380-415 V receptacle, red, for "
@@ -462,6 +473,9 @@ PRICES: dict[str, tuple[float, float, str, str, str]] = {
                  "each in 100s at Digi-Key; an industrial-grade device and the box, estimate)"),
     "rcpt_620": (15.0, 45.0, "each", "dk estimate", "NEMA 6-20R single receptacle, box and cover (Eaton 1876A $4.81 "
                  "each in 100s at Digi-Key; an industrial-grade device and the box, estimate)"),
+    "rcpt_l620": (40.0, 100.0, "each", "dk18 estimate", "NEMA L6-20R locking receptacle, box and cover, the one "
+                  "suggested at the walkthrough (Eaton AHCL620R $28.74 to Molex 1301470048 $72.71 at Digi-Key, "
+                  "2026-12-18; the box and cover $10-30, estimate)"),
     "thhn12": (0.26, 0.40, "ft", "thhn12 estimate", "#12 THHN copper (Elliott $0.26; high +50 %, estimate)"),
     "emt12": (0.63, 1.20, "ft", "emt12 estimate", "1/2 in. EMT (Elliott $0.63/ft; high with fittings, estimate)"),
 }
@@ -539,7 +553,8 @@ def _route_defs(case: str = "expected") -> list[dict]:
                     "(A7), may trip on the laser's leakage"),
         dict(key="b'", scen="b40", name=f"A new {V1PA} V 40 A two-pole circuit (with a neutral) from panel 1PA",
              facility="A 2-pole 40 A breaker in 1PA, #8 copper (two hots and a neutral) and a #10 ground in 3/4 in. EMT, "
-                      f"about {run:.0f} m, to a lockable 60 A disconnect and a 50 A receptacle at the DED",
+                      f"about {run:.0f} m, to a lockable 60 A disconnect and a 50 A receptacle at the DED (NEMA "
+                      "14-50R, or the locking CS6369, picked from the laser's cut sheet), or hardwired",
              material=[("brk_2p40", 1), (f"thhn{w40}", lambda: 3 * rb), ("thhn10", lambda: rb),
                        ("emt34", lambda: rb), ("fittings", 1), ("disc_2p60", 1), ("rcpt_50", 1),
                        ("labels", 1)],
@@ -703,7 +718,7 @@ def fits_table(routes: list[dict]) -> list[str]:
          "(JPT-class / Raycus-class) |", "|---|---|---|---|---|---|"]
     a = capacity("a208")
     a_ipg = PB.largest_laser(SCEN["a208"], "managed", PB.WALL_PER_W_IPG)
-    L.append(f"| (a) 1PA-3,5 as it is, if 20 A at 208 V | nothing; FT-1's laser is planned on it (`circuits.py`) | no | no | no | "
+    L.append(f"| (a) 1PA-3,5 as it is, if 20 A at 208 V | nothing; FT-1's laser gets a new circuit instead (the walkthrough) | no | no | no | "
              f"{a['strict'] or 'none'} / {a['strict_raycus'] or 'none'} ({a['managed']:,} W JPT-class or {a_ipg:,} W "
              "IPG-class with the heater capped, A10) |")
     for r in routes:

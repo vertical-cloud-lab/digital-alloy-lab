@@ -132,41 +132,46 @@ LOADS = [
 # --------------------------------------------------------------------------------------------------------------------
 # 4. CB 154 facts behind the scenarios, each with its status (issue 512, 2026-12-17)
 # --------------------------------------------------------------------------------------------------------------------
-# Two sources so far, neither of them Facilities:
+# Three sources:
 # - "drawing": sheet E1.0 (2026-05-29) of BYU Facilities work order R4939, as summarized in
 #   desktop-lpbf/fast-track/day0/cb154-facility.md on PR 294's branch (the drawing is in a private lab repo);
 # - "photo": the room as built, from the PI's seven videos of 2026-12-16, read frame by frame in byu-vcl PR 441
-#   (PHOTO below, public). Where the two differ, the photo wins.
+#   (PHOTO below, public). Where the two differ, the photo wins;
+# - "Facilities": the walkthrough of 2026-12-17 (morning) with Facilities' electrical designer and an electrician, as
+#   Sterling recorded it in issue 455 (WALK below, public). It confirmed 208 V, offered FT-1's laser a new circuit, and
+#   Sterling's work order for FT-1 followed (Dec 17-18). It didn't settle the twist-lock's or 1PA-12's use.
 # When Facilities answers custom-ded/day0/facilities-questions.md, change the value here, set status to "confirmed by
 # Facilities (date)", and rerun: every scenario below is derived from this table.
-# BYU Facilities (a staff member and an electrician) visited CB 154 on the morning of 2026-12-17. What they found is not
-# recorded in this repo yet; their notes are the first thing to enter here (custom-ded/day0/facilities-request.md).
 E10 = "sheet E1.0"
 E10_LONG = ("sheet E1.0 (2026-05-29) of BYU Facilities work order R4939, as summarized in "
             "desktop-lpbf/fast-track/day0/cb154-facility.md on PR 294's branch")
 PHOTO = "https://github.com/vertical-cloud-lab/byu-vcl/blob/32cb492/docs/lab-tour/electrical/README.md"
 PH = "byu-vcl PR 441's read of the PI's videos of 2026-12-16"
+WALK = "https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/455#issuecomment-7810836166"
+WK = "Facilities' walkthrough of 2026-12-17, as recorded in issue 455"
 FACILITY = {
-    "panel_1pa_volts": dict(value=208, status="assumed",
-                            source="most likely 208Y/120 V (LPBF cb154-facility.md); not on " + E10 + ". A 120/208 V "
-                            "three-phase twist-lock in the room shows a 208Y/120 V system is there (" + PH + "), but "
-                            "not which panel feeds it", question="A1"),
+    "panel_1pa_volts": dict(value=208, status="confirmed by Facilities (2026-12-17)",
+                            source="208 V at the sink's twist-lock, and no 220/240 V without a transformer, so 208 V "
+                            "single-phase is the design voltage (" + WK + ", " + WALK + "). Panel 1PA's bus rating, "
+                            "load and spare spaces are still not known", question="A1"),
     "circuit_1pa35_amps": dict(value=20, status="assumed", source="two-pole circuit 1PA-3,5; breaker size not on "
                                + E10 + ". Its Type F receptacle was never installed: the box beside the heat exchanger "
-                               "has a blank cover (" + PH + "). The LPBF (PR 294) plans its laser's 208/240 V 15 A "
-                               "two-pole circuit here if it is live, and asks for a new 120 V 20 A circuit for its TEYU "
-                               "CW-6000DN chiller (budget-35k, 2026-12-17); custom-ded/day0/circuits.py allocates both "
-                               "machines' circuits", question="A2"),
+                               "has a blank cover (" + PH + "). FT-1's laser no longer needs it: Facilities offered a "
+                               "new 208 V circuit through an existing conduit instead, and Sterling's work order asks "
+                               "for it with a 20 A two-pole breaker (" + WK + "); custom-ded/day0/circuits.py allocates "
+                               "both machines' circuits", question="A2"),
     "circuit_1pa35_live": dict(value=None, status="unknown", source="whether 1PA-3,5 was pulled to the blank-covered "
-                               "box C3 beside the heat exchanger and is live, and free for FT-1's laser (True/False); "
-                               "with twistlock_free it picks the plan in custom-ded/day0/circuits.py", question="A2"),
-    "twistlock_amps": dict(value=30, status="photo", source="a Hubbell 30 A twist-lock under a plate engraved "
-                           "'120/208V 3Ø 5W' in the sink backsplash (" + PH + "); not on " + E10 + "; its panel, "
-                           "breaker and use are not known", question="A7"),
+                               "box C3 beside the heat exchanger and is live (True/False). Since the walkthrough it "
+                               "picks no plan: if live and free it could take the DED's own chiller (only if the "
+                               "chilled-water tie-in is refused) or be retired", question="A2"),
+    "twistlock_amps": dict(value=30, status="photo; 208 V confirmed by Facilities (2026-12-17)",
+                           source="a Hubbell 30 A twist-lock under a plate engraved '120/208V 3Ø 5W' in the sink "
+                           "backsplash (" + PH + "); Facilities confirmed it is 208 V (" + WK + "); not on " + E10 +
+                           "; its panel, breaker and use are not known", question="A7"),
     "twistlock_free": dict(value=None, status="unknown", source="whether the twist-lock's circuit is free and may be "
                            "dedicated to the DED (True/False); it isn't on " + E10 + ", so what it was installed for "
-                           "isn't known. With circuit_1pa35_live it picks the plan in custom-ded/day0/circuits.py",
-                           question="A7"),
+                           "isn't known, and the walkthrough notes don't say. It picks the plan in "
+                           "custom-ded/day0/circuits.py", question="A7"),
     "xfmr_kva": dict(value=45, status="photo", source="nameplate: Federal Pacific T48LH40-45, 45 kVA, 480 V delta to "
                      "400Y/231 V, 4.30 % impedance, 455 lb (" + PH + "). " + E10 + " drew 30 kVA", question="B2"),
     "xfmr_secondary_volts": dict(value=400, status="photo", source="nameplate: 400Y/231 V; taps from 433 to 504 V on "
@@ -201,6 +206,16 @@ FACILITY = {
                                "else on it", question="A9"),
     "panel_1lh_spare_amps": dict(value=None, status="unknown", source="panel 1LH's rating, load and spare spaces are "
                                  "not known", question="B1"),
+    "new_208_circuit_usd": dict(value=1000, status="Facilities' figure (2026-12-17)", source="about $1,000 and about "
+                                "a day of work for a new 208 V circuit of about 30 A to FT-1's laser, inside the "
+                                "enclosure, run through an existing conduit, once the work order is in; under PF's "
+                                "$5,000 line, so it skips most of the approval and estimate steps (" + WK + ", " + WALK +
+                                "). custom-ded/day0/circuits.py checks routes.py's cost model against it", question="E1"),
+    "ft1_work_order": dict(value="requested", status="work order, 2026-12-17/18", source="Sterling's work order for "
+                           "FT-1 asks for a 20 A two-pole breaker for its laser (IPG asks for 20 A or less) on that "
+                           "new 208 V circuit, a lockable disconnect near the machine, and a dedicated 120 V 20 A "
+                           "circuit for its TEYU CW-6000DN chiller. Facilities picks the laser's receptacle from its "
+                           "cut sheet; NEMA L6-20R was suggested (" + WK + ")", question="A8"),
 }
 
 
@@ -267,11 +282,11 @@ def _lim_note(key):
 SCEN = [
     dict(key="a208", label=f"(a) one existing two-pole {fact('circuit_1pa35_amps')} A circuit at {V1PA} V "
                            "(1PA-3,5 if free)", v=V1PA, breaker=fact("circuit_1pa35_amps"),
-         kind="1ph", note="panel 1PA is most likely 208Y/120 V; 1PA-3,5 breaker size is not on sheet E1.0 (20 A "
-                          "assumed); no neutral at a two-pole outlet, so every load must take 208 V. FT-1's laser "
-                          "(PR 294) is planned on this circuit if it is live"),
+         kind="1ph", note="panel 1PA is 208Y/120 V (Facilities, 2026-12-17); 1PA-3,5 breaker size is not on sheet "
+                          "E1.0 (20 A assumed); no neutral at a two-pole outlet, so every load must take 208 V. FT-1's "
+                          "laser gets a new circuit instead (Facilities' walkthrough)"),
     dict(key="a230", label="(a') the same circuit if it were 230-240 V", v=230, breaker=fact("circuit_1pa35_amps"),
-         kind="1ph", note="only if the panel is 240 V; checks the voltage sensitivity"),
+         kind="1ph", note="checks the voltage sensitivity only: Facilities says 220/240 V needs a transformer"),
     dict(key="b30", label=f"(b) new {V1PA} V 30 A two-pole circuit", v=V1PA, breaker=30, kind="1ph",
          note="needs breaker space and capacity in panel 1PA (Facilities question A3)"),
     dict(key="b40", label=f"(b') new {V1PA} V 40 A two-pole circuit", v=V1PA, breaker=40, kind="1ph", neutral=True,
@@ -553,10 +568,12 @@ def run():
         L.append(f"| {la['label']} | {total - other_typ:,.0f} | {other_typ:,} | {total:,.0f} |")
     L.append("")
     L.append("## 5. The CB 154 facts behind the scenarios, and their status\n")
-    L.append("Every scenario above is derived from this table (`FACILITY` in `power_budget.py`). **None has been "
-             "confirmed by Facilities yet.** The questions are in `custom-ded/day0/facilities-questions.md`; when an "
-             "answer comes, change the value and its status in `FACILITY` and rerun. \"Drawing\" means " + E10_LONG +
-             "; \"maker\" means the atomizer's nameplate as recorded there.\n")
+    L.append("Every scenario above is derived from this table (`FACILITY` in `power_budget.py`). **Facilities' "
+             "walkthrough of 2026-12-17 confirmed the 208 V system and gave a figure for a new 208 V circuit; the "
+             "rest is still open** ([issue 455](" + WALK + ")). The questions are in "
+             "`custom-ded/day0/facilities-questions.md`; when an answer comes, change the value and its status in "
+             "`FACILITY` and rerun. \"Drawing\" means " + E10_LONG + "; \"maker\" means the atomizer's nameplate as "
+             "recorded there.\n")
     L.append("| Fact | Value | Status | Source | Question |")
     L.append("|---|---|---|---|---|")
     for k, v in FACILITY.items():
@@ -604,10 +621,13 @@ def run():
     L.append("README.md, decisions.md (2, 3), architecture.md (section 9), fast-track/inputs.py (FW-ATOMPANEL) and "
              "compare/twin.py still quote the PR 471 numbers; they are outside issue 512's files, so the session "
              "that merges the children should update them.\n")
-    L.append("Later the same day: the LPBF moved to a chiller of its own on a new 120 V 20 A circuit, with its laser on "
-             "1PA-3,5 if that circuit is live (PR 294, budget-35k), and Facilities visited CB 154 that morning. "
-             "custom-ded/day0/circuits.py allocates the room's circuits to both machines; section 7 below is the "
-             "DED's load if it too needs a chiller.\n")
+    L.append("Later the same day: the LPBF moved to a chiller of its own on a new 120 V 20 A circuit (PR 294, "
+             "budget-35k), and Facilities walked CB 154 that morning ([issue 455](" + WALK + ")). They confirmed "
+             "208 V (220/240 V would need a transformer) and offered FT-1's laser a new 208 V circuit through an "
+             "existing conduit, about $1,000 and a day of work; Sterling's work order asks for it with a 20 A two-pole "
+             "breaker and a lockable disconnect, plus FT-1's chiller circuit. So FT-1 no longer needs 1PA-3,5, and "
+             "row (a) is no one's plan. custom-ded/day0/circuits.py allocates the room's circuits to both machines; "
+             "section 7 below is the DED's load if it too needs a chiller.\n")
     # 7. a chiller of the DED's own
     jpt = next(la for la in LASERS if la["key"] == "L1000w")
     ray = next(la for la in LASERS if la["key"] == "L1000r")

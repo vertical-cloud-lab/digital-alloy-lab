@@ -1,23 +1,34 @@
 {
  "read": "2026-12-17",
+ "walkthrough": "https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/455#issuecomment-7810836166",
  "applicable": {
   "plans": [
    "I",
-   "II",
-   "III",
-   "IV"
+   "II"
   ],
   "b": [
    "1PA-12",
    "new"
   ],
   "open": [
-   "A2",
    "A7",
    "A9"
   ],
-  "note": "plans I, II, III, IV (A2, A7, A9 not answered yet)",
-  "plans_text": "plans I, II, III and IV"
+  "note": "plans I, II (A7, A9 not answered yet)",
+  "plans_text": "plans I and II"
+ },
+ "calibration": {
+  "model": [
+   905.304494094488,
+   2434.3378023622045,
+   4543.114453149606
+  ],
+  "facilities": 1000,
+  "ratio": 0.4107893321254066,
+  "low_hours": 5.937212598425196,
+  "low_rate": 55.0,
+  "low_design": 0.0,
+  "low_permit": 0
  },
  "needs": [
   {
@@ -27,8 +38,8 @@
    "volts": 208,
    "poles": 2,
    "amps": 10.0,
-   "circuit": "208/240 V two-pole, 15 A (IPG: a breaker of 20 A or less), with a lockable disconnect within reach",
-   "src": "[control/power-budget.csv](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/06ca8fe4/desktop-lpbf/fast-track/control/power-budget.csv) row A; [day0/cb154-facility.md](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/06ca8fe4/desktop-lpbf/fast-track/day0/cb154-facility.md)"
+   "circuit": "a new 208 V two-pole circuit through an existing conduit with a 20 A breaker (IPG: 20 A or less), a lockable disconnect near the machine, and the receptacle Facilities picks from the laser's cut sheet (NEMA L6-20R suggested): in Sterling's work order of Dec 17-18",
+   "src": "[control/power-budget.csv](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/06ca8fe4/desktop-lpbf/fast-track/control/power-budget.csv) row A; [issue 455](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/455#issuecomment-7810836166) (Facilities' walkthrough, 2026-12-17)"
   },
   {
    "key": "L-C",
@@ -37,8 +48,8 @@
    "volts": 120,
    "poles": 1,
    "amps": 17.4,
-   "circuit": "120 V 20 A, dedicated (or larger, by the chiller's nameplate: 17.4 A is over 80 % of 20 A)",
-   "src": "[control/power-budget.csv](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/06ca8fe4/desktop-lpbf/fast-track/control/power-budget.csv) row C; [budget-35k/README.md](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/06ca8fe4/desktop-lpbf/fast-track/budget-35k/README.md) \"Cooling\""
+   "circuit": "120 V 20 A, dedicated, in the same work order (or larger, by the chiller's nameplate: 17.4 A is over 80 % of 20 A; question A8)",
+   "src": "[control/power-budget.csv](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/06ca8fe4/desktop-lpbf/fast-track/control/power-budget.csv) row C; [budget-35k/README.md](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/06ca8fe4/desktop-lpbf/fast-track/budget-35k/README.md) \"Cooling\"; [issue 455](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/455#issuecomment-7810836166) (Facilities' walkthrough, 2026-12-17)"
   },
   {
    "key": "L-B",
@@ -47,7 +58,7 @@
    "volts": 120,
    "poles": 1,
    "amps": 15.2,
-   "circuit": "120 V 20 A with nothing else on it",
+   "circuit": "120 V 20 A with nothing else on it (not in the work order)",
    "src": "[control/power-budget.csv](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/06ca8fe4/desktop-lpbf/fast-track/control/power-budget.csv) row B"
   },
   {
@@ -57,7 +68,7 @@
    "volts": 208,
    "poles": null,
    "amps": null,
-   "circuit": "one of routes.py's routes (below)",
+   "circuit": "one of routes.py's routes (below), at 208 V",
    "src": "[`routes.md`](routes.md); [`../design/out/power-budget.md`](../../design/out/power-budget.md)"
   },
   {
@@ -67,14 +78,22 @@
    "volts": 208,
    "poles": 2,
    "amps": 15.6,
-   "circuit": "208/240 V two-pole 20 A; a buck-boost on 208 V",
+   "circuit": "208 V two-pole 20 A; a buck-boost unless 208 V holds (A6)",
    "src": "[`../design/out/power-budget.md`](../../design/out/power-budget.md) section 7, from TEYU's page"
   }
  ],
  "existing": [
   {
+   "key": "existing conduit",
+   "what": "the conduit Facilities will pull FT-1's new laser circuit through; which one isn't recorded (perhaps the one E1.0 drew for 1PA-3,5 to box C3: an inference)",
+   "where": "from the panel into the enclosure",
+   "unknown": "its size and fill, and whether it has room for the DED's circuit too",
+   "q": "A11",
+   "fact": "new_208_circuit_usd"
+  },
+  {
    "key": "1PA-3,5",
-   "what": "two-pole circuit, 20 A assumed; E1.0 drew it for the atomizer heat exchanger's 230 V 10 A Type F receptacle, which was never installed",
+   "what": "two-pole circuit, 20 A assumed; E1.0 drew it for the atomizer heat exchanger's 230 V 10 A Type F receptacle, which was never installed. FT-1 no longer needs it",
    "where": "the blank-covered box C3 beside the heat exchanger, inside the enclosure (x 1.05 m, y 0.03 m, 0.32 m up)",
    "unknown": "whether it was pulled to that box and is live, and its breaker",
    "q": "A2",
@@ -82,9 +101,9 @@
   },
   {
    "key": "twist-lock",
-   "what": "Hubbell 30 A twist-lock, plate \"120/208V 3\u00d8 5W\" (NEMA L21-30R); not on E1.0",
+   "what": "Hubbell 30 A twist-lock, plate \"120/208V 3\u00d8 5W\" (NEMA L21-30R), 208 V as Facilities confirmed on Dec 17; not on E1.0",
    "where": "the sink backsplash, outside the enclosure (x 7.85 m, y 1.95 m, 1.1 m up)",
-   "unknown": "its panel and breaker, what it was installed for, and whether it is free",
+   "unknown": "its panel and breaker, what it was installed for, whether it is free, and whether it is on a GFCI breaker",
    "q": "A7",
    "fact": "twistlock_amps"
   },
@@ -113,17 +132,17 @@
  "plans": [
   {
    "plan": "I",
-   "when": "1PA-3,5 is live, and the twist-lock is free",
+   "when": "the twist-lock is free",
    "b": "1PA-12",
    "assign": [
     [
      "L-A",
-     "1PA-3,5",
-     "lpbf_a_reuse"
+     "new 208 V 20 A two-pole (work order)",
+     "lpbf_a_wo"
     ],
     [
      "L-C",
-     "new 120 V 20 A",
+     "new 120 V 20 A (work order)",
      "lpbf_c_new"
     ],
     [
@@ -134,45 +153,47 @@
    ],
    "alt": "",
    "keys": [
-    "lpbf_a_reuse",
+    "lpbf_a_wo",
     "lpbf_c_new",
     "b''",
     "lpbf_b_1pa12"
    ],
-   "spaces": 1,
-   "together": [
-    1759.3066354986875,
-    4972.2824671916005,
-    10011.910111548556
-   ],
-   "apart": [
-    1949.0566354986872,
-    5777.2824671916005,
-    11621.910111548557
-   ],
-   "lpbf_alone": [
-    1232.472317913386,
-    3610.4958412073493,
-    7396.113893700787
-   ],
-   "ded_alone": [
-    590.0843175853017,
-    1678.0366259842517,
-    3248.2962178477687
-   ],
-   "lpbf_share": [
-    1200.8473179133857,
-    3452.3708412073483,
-    7079.863893700787
-   ],
-   "ded_share": [
-    558.4593175853016,
-    1519.9116259842517,
-    2932.0462178477683
-   ],
-   "lead": [
-    2,
-    8
+   "spaces": 3,
+   "spaces_ft1": 3,
+   "ft1": {
+    "laser": 1000,
+    "added": [
+     629.2398179133858,
+     2080.6081350065615,
+     4540.125385826772
+    ],
+    "expected": 1854.6916261940332,
+    "model_expected": 3080.6081350065615
+   },
+   "ded": {
+    "alone": [
+     590.0843175853017,
+     1678.0366259842517,
+     3248.2962178477687
+    ],
+    "added": [
+     526.8343175853017,
+     1505.5366259842517,
+     2903.2962178477687
+    ],
+    "alone_k": 689.3195448700415,
+    "added_k": 618.4583850784088,
+    "conduit": [
+     434.10028707349073,
+     1313.9390989173226,
+     2474.594101706037
+    ],
+    "conduit_k": 539.7521648977055
+   },
+   "both_k": 2473.150011272442,
+   "ded_lead": [
+    0.5,
+    3
    ],
    "ded_route": "b''",
    "ded_cap": {
@@ -197,17 +218,17 @@
   },
   {
    "plan": "I",
-   "when": "1PA-3,5 is live, and the twist-lock is free",
+   "when": "the twist-lock is free",
    "b": "new",
    "assign": [
     [
      "L-A",
-     "1PA-3,5",
-     "lpbf_a_reuse"
+     "new 208 V 20 A two-pole (work order)",
+     "lpbf_a_wo"
     ],
     [
      "L-C",
-     "new 120 V 20 A",
+     "new 120 V 20 A (work order)",
      "lpbf_c_new"
     ],
     [
@@ -218,45 +239,47 @@
    ],
    "alt": "",
    "keys": [
-    "lpbf_a_reuse",
+    "lpbf_a_wo",
     "lpbf_c_new",
     "b''",
     "lpbf_b_new"
    ],
-   "spaces": 2,
-   "together": [
-    2259.1714534120733,
-    6513.828102198161,
-    13482.53549737533
-   ],
-   "apart": [
-    2512.171453412073,
-    7635.078102198162,
-    15725.035497375327
-   ],
-   "lpbf_alone": [
-    1732.3371358267716,
-    5152.041476213911,
-    10866.739279527557
-   ],
-   "ded_alone": [
-    590.0843175853017,
-    1678.0366259842517,
-    3248.2962178477687
-   ],
-   "lpbf_share": [
-    1700.7121358267718,
-    4993.91647621391,
-    10550.48927952756
-   ],
-   "ded_share": [
-    558.4593175853018,
-    1519.9116259842508,
-    2932.046217847771
-   ],
-   "lead": [
-    2,
-    8
+   "spaces": 4,
+   "spaces_ft1": 4,
+   "ft1": {
+    "laser": 1000,
+    "added": [
+     1129.1046358267715,
+     3622.1537700131234,
+     8010.750771653544
+    ],
+    "expected": 2487.9421280392144,
+    "model_expected": 4622.153770013123
+   },
+   "ded": {
+    "alone": [
+     590.0843175853017,
+     1678.0366259842517,
+     3248.2962178477687
+    ],
+    "added": [
+     526.8343175853017,
+     1505.5366259842517,
+     2903.2962178477687
+    ],
+    "alone_k": 689.3195448700415,
+    "added_k": 618.4583850784088,
+    "conduit": [
+     434.10028707349073,
+     1313.9390989173226,
+     2474.594101706037
+    ],
+    "conduit_k": 539.7521648977055
+   },
+   "both_k": 3106.400513117623,
+   "ded_lead": [
+    0.5,
+    3
    ],
    "ded_route": "b''",
    "ded_cap": {
@@ -281,17 +304,17 @@
   },
   {
    "plan": "II",
-   "when": "1PA-3,5 is live; the twist-lock is taken",
+   "when": "the twist-lock is taken",
    "b": "1PA-12",
    "assign": [
     [
      "L-A",
-     "1PA-3,5",
-     "lpbf_a_reuse"
+     "new 208 V 20 A two-pole (work order)",
+     "lpbf_a_wo"
     ],
     [
      "L-C",
-     "new 120 V 20 A",
+     "new 120 V 20 A (work order)",
      "lpbf_c_new"
     ],
     [
@@ -302,379 +325,45 @@
    ],
    "alt": "the DED on 50 A (b'50) instead of 40 A for the BOM's Raycus, or on 60 A (b'60) for a 1.5 kW laser",
    "keys": [
-    "lpbf_a_reuse",
-    "lpbf_c_new",
-    "b'",
-    "lpbf_b_1pa12"
-   ],
-   "spaces": 3,
-   "together": [
-    2665.1817846456693,
-    7430.159424114173,
-    15477.761475656167
-   ],
-   "apart": [
-    2918.181784645669,
-    8407.659424114172,
-    17432.761475656167
-   ],
-   "lpbf_alone": [
-    1232.472317913386,
-    3610.4958412073493,
-    7396.113893700787
-   ],
-   "ded_alone": [
-    1559.2094667322833,
-    4308.413582906824,
-    9059.14758195538
-   ],
-   "lpbf_share": [
-    1169.2223179133857,
-    3366.1208412073493,
-    6907.363893700786
-   ],
-   "ded_share": [
-    1495.959466732283,
-    4064.038582906824,
-    8570.397581955382
-   ],
-   "lead": [
-    2,
-    8
-   ],
-   "ded_route": "b'",
-   "ded_cap": {
-    "strict": 1050,
-    "managed": 1350,
-    "strict_raycus": 800,
-    "fits_1kw": true,
-    "fits_raycus": false,
-    "fits_raycus_managed": true,
-    "fits_15kw": false
-   },
-   "phases_all": [
-    40.67865564438414,
-    39.4241021432035,
-    32.599999999999994
-   ],
-   "phases_lpbf": [
-    40.67865564438414,
-    39.4241021432035,
-    32.599999999999994
-   ]
-  },
-  {
-   "plan": "II",
-   "when": "1PA-3,5 is live; the twist-lock is taken",
-   "b": "new",
-   "assign": [
-    [
-     "L-A",
-     "1PA-3,5",
-     "lpbf_a_reuse"
-    ],
-    [
-     "L-C",
-     "new 120 V 20 A",
-     "lpbf_c_new"
-    ],
-    [
-     "D-1",
-     "new 208 V 40 A two-pole, route (b'); 50 A for the BOM's Raycus",
-     "b'"
-    ]
-   ],
-   "alt": "the DED on 50 A (b'50) instead of 40 A for the BOM's Raycus, or on 60 A (b'60) for a 1.5 kW laser",
-   "keys": [
-    "lpbf_a_reuse",
-    "lpbf_c_new",
-    "b'",
-    "lpbf_b_new"
-   ],
-   "spaces": 4,
-   "together": [
-    3165.0466025590545,
-    8971.705059120733,
-    18948.38686148294
-   ],
-   "apart": [
-    3481.2966025590545,
-    10265.455059120733,
-    21535.88686148294
-   ],
-   "lpbf_alone": [
-    1732.3371358267716,
-    5152.041476213911,
-    10866.739279527557
-   ],
-   "ded_alone": [
-    1559.2094667322833,
-    4308.413582906824,
-    9059.14758195538
-   ],
-   "lpbf_share": [
-    1669.0871358267714,
-    4907.666476213911,
-    10377.98927952756
-   ],
-   "ded_share": [
-    1495.959466732283,
-    4064.038582906823,
-    8570.397581955382
-   ],
-   "lead": [
-    2,
-    8
-   ],
-   "ded_route": "b'",
-   "ded_cap": {
-    "strict": 1050,
-    "managed": 1350,
-    "strict_raycus": 800,
-    "fits_1kw": true,
-    "fits_raycus": false,
-    "fits_raycus_managed": true,
-    "fits_15kw": false
-   },
-   "phases_all": [
-    40.67865564438414,
-    39.4241021432035,
-    32.599999999999994
-   ],
-   "phases_lpbf": [
-    40.67865564438414,
-    39.4241021432035,
-    32.599999999999994
-   ]
-  },
-  {
-   "plan": "III",
-   "when": "1PA-3,5 isn't there or is taken; the twist-lock is free",
-   "b": "1PA-12",
-   "assign": [
-    [
-     "L-A",
-     "new 208 V 15 A two-pole",
-     "lpbf_a_new"
-    ],
-    [
-     "L-C",
-     "new 120 V 20 A",
-     "lpbf_c_new"
-    ],
-    [
-     "D-1",
-     "the twist-lock, route (b''): a JPT- or IPG-class laser",
-     "b''"
-    ]
-   ],
-   "alt": "",
-   "keys": [
-    "lpbf_a_new",
-    "lpbf_c_new",
-    "b''",
-    "lpbf_b_1pa12"
-   ],
-   "spaces": 3,
-   "together": [
-    2201.588078412073,
-    6281.455783497376,
-    12966.637139501312
-   ],
-   "apart": [
-    2454.5880784120727,
-    7258.955783497375,
-    14921.637139501312
-   ],
-   "lpbf_alone": [
-    1674.7537608267712,
-    4919.6691575131235,
-    10350.840921653542
-   ],
-   "ded_alone": [
-    590.0843175853017,
-    1678.0366259842517,
-    3248.2962178477687
-   ],
-   "lpbf_share": [
-    1643.1287608267712,
-    4761.5441575131235,
-    10034.590921653544
-   ],
-   "ded_share": [
-    558.459317585302,
-    1519.9116259842517,
-    2932.046217847769
-   ],
-   "lead": [
-    2,
-    8
-   ],
-   "ded_route": "b''",
-   "ded_cap": {
-    "strict": 1200,
-    "managed": 1200,
-    "strict_raycus": 900,
-    "fits_1kw": true,
-    "fits_raycus": false,
-    "fits_raycus_managed": false,
-    "fits_15kw": false
-   },
-   "phases_all": [
-    30.515476539582302,
-    34.99878748341848,
-    40.718168883207575
-   ],
-   "phases_lpbf": [
-    17.4,
-    25.2,
-    10.0
-   ]
-  },
-  {
-   "plan": "III",
-   "when": "1PA-3,5 isn't there or is taken; the twist-lock is free",
-   "b": "new",
-   "assign": [
-    [
-     "L-A",
-     "new 208 V 15 A two-pole",
-     "lpbf_a_new"
-    ],
-    [
-     "L-C",
-     "new 120 V 20 A",
-     "lpbf_c_new"
-    ],
-    [
-     "D-1",
-     "the twist-lock, route (b''): a JPT- or IPG-class laser",
-     "b''"
-    ]
-   ],
-   "alt": "",
-   "keys": [
-    "lpbf_a_new",
-    "lpbf_c_new",
-    "b''",
-    "lpbf_b_new"
-   ],
-   "spaces": 4,
-   "together": [
-    2701.452896325459,
-    7823.001418503936,
-    16437.262525328082
-   ],
-   "apart": [
-    3017.702896325459,
-    9116.751418503936,
-    19024.762525328082
-   ],
-   "lpbf_alone": [
-    2174.6185787401573,
-    6461.214792519685,
-    13821.466307480316
-   ],
-   "ded_alone": [
-    590.0843175853017,
-    1678.0366259842517,
-    3248.2962178477687
-   ],
-   "lpbf_share": [
-    2142.9935787401573,
-    6303.089792519684,
-    13505.216307480314
-   ],
-   "ded_share": [
-    558.4593175853015,
-    1519.9116259842517,
-    2932.0462178477674
-   ],
-   "lead": [
-    2,
-    8
-   ],
-   "ded_route": "b''",
-   "ded_cap": {
-    "strict": 1200,
-    "managed": 1200,
-    "strict_raycus": 900,
-    "fits_1kw": true,
-    "fits_raycus": false,
-    "fits_raycus_managed": false,
-    "fits_15kw": false
-   },
-   "phases_all": [
-    30.515476539582302,
-    34.99878748341848,
-    40.718168883207575
-   ],
-   "phases_lpbf": [
-    17.4,
-    25.2,
-    10.0
-   ]
-  },
-  {
-   "plan": "IV",
-   "when": "neither",
-   "b": "1PA-12",
-   "assign": [
-    [
-     "L-A",
-     "new 208 V 15 A two-pole",
-     "lpbf_a_new"
-    ],
-    [
-     "L-C",
-     "new 120 V 20 A",
-     "lpbf_c_new"
-    ],
-    [
-     "D-1",
-     "new 208 V 40 A two-pole, route (b'); 50 A for the BOM's Raycus",
-     "b'"
-    ]
-   ],
-   "alt": "the DED on 50 A (b'50) instead of 40 A for the BOM's Raycus, or on 60 A (b'60) for a 1.5 kW laser",
-   "keys": [
-    "lpbf_a_new",
+    "lpbf_a_wo",
     "lpbf_c_new",
     "b'",
     "lpbf_b_1pa12"
    ],
    "spaces": 5,
-   "together": [
-    3107.4632275590548,
-    8739.332740419948,
-    18432.48850360892
-   ],
-   "apart": [
-    3423.7132275590543,
-    9889.332740419946,
-    20732.48850360892
-   ],
-   "lpbf_alone": [
-    1674.7537608267712,
-    4919.6691575131235,
-    10350.840921653542
-   ],
-   "ded_alone": [
-    1559.2094667322833,
-    4308.413582906824,
-    9059.14758195538
-   ],
-   "lpbf_share": [
-    1611.5037608267712,
-    4675.2941575131235,
-    9862.09092165354
-   ],
-   "ded_share": [
-    1495.9594667322835,
-    4064.038582906824,
-    8570.397581955378
-   ],
-   "lead": [
+   "spaces_ft1": 3,
+   "ft1": {
+    "laser": 1000,
+    "added": [
+     629.2398179133858,
+     2080.6081350065615,
+     4540.125385826772
+    ],
+    "expected": 1854.6916261940332,
+    "model_expected": 3080.6081350065615
+   },
+   "ded": {
+    "alone": [
+     1559.2094667322833,
+     4308.413582906824,
+     9059.14758195538
+    ],
+    "added": [
+     1432.7094667322833,
+     3963.4135829068236,
+     8369.14758195538
+    ],
+    "alone_k": 1769.8503382423241,
+    "added_k": 1628.1280186590589,
+    "conduit": [
+     1270.3008299212597,
+     3449.853785498687,
+     6953.198763057741
+    ],
+    "conduit_k": 1417.1631324753114
+   },
+   "both_k": 3482.819644853092,
+   "ded_lead": [
     2,
     8
    ],
@@ -700,18 +389,18 @@
    ]
   },
   {
-   "plan": "IV",
-   "when": "neither",
+   "plan": "II",
+   "when": "the twist-lock is taken",
    "b": "new",
    "assign": [
     [
      "L-A",
-     "new 208 V 15 A two-pole",
-     "lpbf_a_new"
+     "new 208 V 20 A two-pole (work order)",
+     "lpbf_a_wo"
     ],
     [
      "L-C",
-     "new 120 V 20 A",
+     "new 120 V 20 A (work order)",
      "lpbf_c_new"
     ],
     [
@@ -722,43 +411,45 @@
    ],
    "alt": "the DED on 50 A (b'50) instead of 40 A for the BOM's Raycus, or on 60 A (b'60) for a 1.5 kW laser",
    "keys": [
-    "lpbf_a_new",
+    "lpbf_a_wo",
     "lpbf_c_new",
     "b'",
     "lpbf_b_new"
    ],
    "spaces": 6,
-   "together": [
-    3607.3280454724404,
-    10280.87837542651,
-    21903.11388943569
-   ],
-   "apart": [
-    3986.82804547244,
-    11747.128375426508,
-    24835.613889435695
-   ],
-   "lpbf_alone": [
-    2174.6185787401573,
-    6461.214792519685,
-    13821.466307480316
-   ],
-   "ded_alone": [
-    1559.2094667322833,
-    4308.413582906824,
-    9059.14758195538
-   ],
-   "lpbf_share": [
-    2111.3685787401573,
-    6216.839792519685,
-    13332.716307480314
-   ],
-   "ded_share": [
-    1495.959466732283,
-    4064.038582906824,
-    8570.397581955378
-   ],
-   "lead": [
+   "spaces_ft1": 4,
+   "ft1": {
+    "laser": 1000,
+    "added": [
+     1129.1046358267715,
+     3622.1537700131234,
+     8010.750771653544
+    ],
+    "expected": 2487.9421280392144,
+    "model_expected": 4622.153770013123
+   },
+   "ded": {
+    "alone": [
+     1559.2094667322833,
+     4308.413582906824,
+     9059.14758195538
+    ],
+    "added": [
+     1432.7094667322833,
+     3963.4135829068236,
+     8369.14758195538
+    ],
+    "alone_k": 1769.8503382423241,
+    "added_k": 1628.1280186590589,
+    "conduit": [
+     1270.3008299212597,
+     3449.853785498687,
+     6953.198763057741
+    ],
+    "conduit_k": 1417.1631324753114
+   },
+   "both_k": 4116.070146698274,
+   "ded_lead": [
     2,
     8
    ],

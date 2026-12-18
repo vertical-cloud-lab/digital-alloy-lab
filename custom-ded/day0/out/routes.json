@@ -163,7 +163,7 @@
    "key": "b'",
    "scen": "b40",
    "name": "A new 208 V 40 A two-pole circuit (with a neutral) from panel 1PA",
-   "facility": "A 2-pole 40 A breaker in 1PA, #8 copper (two hots and a neutral) and a #10 ground in 3/4 in. EMT, about 25 m, to a lockable 60 A disconnect and a 50 A receptacle at the DED",
+   "facility": "A 2-pole 40 A breaker in 1PA, #8 copper (two hots and a neutral) and a #10 ground in 3/4 in. EMT, about 25 m, to a lockable 60 A disconnect and a 50 A receptacle at the DED (NEMA 14-50R, or the locking CS6369, picked from the laser's cut sheet), or hardwired",
    "design_h": [
     0,
     8
@@ -266,12 +266,12 @@
      },
      {
       "item": "rcpt_50",
-      "note": "NEMA 14-50R or 6-50R and its box (box estimate)",
+      "note": "NEMA 14-50R or 6-50R and its box (box estimate); the locking 50 A 125/250 V CS6369 is $73.94-83.87 (Digi-Key, 2026-12-18), inside the same range",
       "qty": 1,
       "unit": "each",
       "low": 64.58,
       "high": 150.0,
-      "src": "hbl9367 estimate"
+      "src": "hbl9367 dk18 estimate"
      },
      {
       "item": "labels",
@@ -467,12 +467,12 @@
      },
      {
       "item": "rcpt_50",
-      "note": "NEMA 14-50R or 6-50R and its box (box estimate)",
+      "note": "NEMA 14-50R or 6-50R and its box (box estimate); the locking 50 A 125/250 V CS6369 is $73.94-83.87 (Digi-Key, 2026-12-18), inside the same range",
       "qty": 1,
       "unit": "each",
       "low": 64.58,
       "high": 150.0,
-      "src": "hbl9367 estimate"
+      "src": "hbl9367 dk18 estimate"
      },
      {
       "item": "labels",
@@ -2033,6 +2033,14 @@
    "https://www.elliottelectric.com/P/Item/CON/EMT12/",
    "1/2 in. EMT: $0.63/ft ($6.26 per 10 ft)"
   ],
+  "dk18": [
+   "[`digikey-2026-12-18.csv`](../digikey-2026-12-18.csv) (Digi-Key Product Information API v4, keyword search, 2026-12-18 01:44 UTC)",
+   "NEMA L6-20R locking receptacles: ELEGRP L0620RL $15.99, Eaton AHCL620R $28.74, Molex 1301470048 $72.71; Eaton AHCL620P (L6-20P plug) $21.84; the 50 A 125/250 V 3-pole 4-wire locking receptacle CS6369: AC Connectors $73.94, Eaton $83.87 each in tens"
+  ],
+  "walk": [
+   "https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/455#issuecomment-7810836166",
+   "Facilities' walkthrough of CB 154, 2026-12-17, as recorded in issue 455: 208 V confirmed at the sink's twist-lock; no 220/240 V without a transformer; a new 208 V circuit of about 30 A for FT-1's laser through an existing conduit, about $1,000 and about a day of work; the receptacle picked from the laser's cut sheet (NEMA L6-20R suggested)"
+  ],
   "estimate": [
    "",
    "estimate"
@@ -2106,8 +2114,8 @@
    64.58,
    150.0,
    "each",
-   "hbl9367 estimate",
-   "NEMA 14-50R or 6-50R and its box (box estimate)"
+   "hbl9367 dk18 estimate",
+   "NEMA 14-50R or 6-50R and its box (box estimate); the locking 50 A 125/250 V CS6369 is $73.94-83.87 (Digi-Key, 2026-12-18), inside the same range"
   ],
   "rcpt_ps60": [
    300.0,
@@ -2248,6 +2256,13 @@
    "each",
    "dk estimate",
    "NEMA 6-20R single receptacle, box and cover (Eaton 1876A $4.81 each in 100s at Digi-Key; an industrial-grade device and the box, estimate)"
+  ],
+  "rcpt_l620": [
+   40.0,
+   100.0,
+   "each",
+   "dk18 estimate",
+   "NEMA L6-20R locking receptacle, box and cover, the one suggested at the walkthrough (Eaton AHCL620R $28.74 to Molex 1301470048 $72.71 at Digi-Key, 2026-12-18; the box and cover $10-30, estimate)"
   ],
   "thhn12": [
    0.26,
