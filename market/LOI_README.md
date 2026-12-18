@@ -29,7 +29,7 @@ The best-scoring regional targets, covering all six parts (likelihood x value in
 | 6 | Ursa Major, Berthoud | P1 (16) | prints and hot-fires its own engines; ask for requirements and test data |
 | 7 | Beehive Industries, Centennial | P3 (16) | prints its turbojets' fuel nozzles and manifold into one part, in full-rate production (2026) |
 | 8 | AFLCMC F-22 Division (its program director and product support manager are at Hill) | P5 (15) | the natural signer of an AFWERX Phase II Government Engagement Memorandum for the bracket |
-| 9 | Agile Space Industries, Durango | P1 (12), P2 (12) | prints its own injectors and makes piston tanks; its stands are hypergolic, so ask for coupon tests |
+| 9 | Agile Space Industries, Durango | P1 (12), P2 (12) | prints its own injectors and, it says, titanium tanks developed with NASA; its stands are hypergolic, so ask for coupon tests |
 | 10 | Barnes Aerospace, Ogden | P4 (12) | makes titanium pylon fairing assemblies, with no printing yet |
 
 Just outside the ten: Williams International (Ogden, 12), whose FJ44 uses a slinger fuel nozzle, so ask about printed
@@ -68,7 +68,7 @@ Companies only (the `sector` column), best three per part, with where they are:
   for LOX and hydrogen) and Agile in Colorado, and USU's Propulsion Research Laboratory could test subscale
   injectors in Utah. Rocket Lab and Rocketdyne print injectors themselves.
 - **P2:** the tank's own team (SDL, Velo3D, and ATI, which printed the full-ESPA version), then Colorado's makers and
-  buyers. The tank paper leaves vane expulsion and real propellant for later, which a letter can ask about.
+  buyers, among them Agile, which said in 2024 that it had developed printed titanium tanks with NASA. The tank paper leaves vane expulsion and real propellant for later, which a letter can ask about.
 - **P3:** Beehive prints fuel nozzles into its turbojets' center frame; Williams uses a slinger nozzle, and Woodward
   builds nozzles in Michigan. Nationally, AA TECH (Parker and GE) builds LEAP nozzles around GE's printed tips, and
   Solar Turbines engine-tested a printed injector interchangeable with its production one (2024).
@@ -116,7 +116,7 @@ then the higher value).
 - **No contact details:** no e-mail addresses, phone numbers or street addresses; the build fails on one.
 - **Checked:** every row was read twice against its sources (the second time on 18 Dec, which changed ten scores),
   through the lab's browser route or an Internet Archive copy where a page refuses the runner. Open questions and
-  the lab's own proposals are marked in the notes. All 298 source links were checked on 18 Dec.
+  the lab's own proposals are marked in the notes. All 301 source links were checked on 18 Dec.
 - **Volumes** are thread 1's estimates (issue 570, PR #591: `market/part_volumes.csv` at `d9b69bc6`) plus figures
   specific to the target. In the letters the volume is a note for the drafter; the signer states their own need.
   Rebuild with `--volumes <file> --volumes-ref <commit>`; `--check` confirms that every output is current.

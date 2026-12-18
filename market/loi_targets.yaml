@@ -236,6 +236,7 @@ targets:
       https://www.agilespaceindustries.com/press/agile-space-industries-expands-leadership-structure-to-support-next-phase-of-growth
     - https://patents.google.com/patent/US20240401547A1/en
     - https://www.agilespaceindustries.com/manufacturing
+    - https://www.nasa.gov/saa/domestic/37043_37043_SAA8-2237043_Final_9.15.2022.pdf
     notes: >-
       Propellants on Agile's stands are hypergolic (hydrazine, MMH, MON, M20), not LOX/H2, so a LOX/GH2 injector face
       could not be hot-fired there as is; Agile's manufacturing page (read 18 Dec 2026) places its metal printing in
@@ -246,7 +247,9 @@ targets:
       US 2024/0401547 A1 (priority Aug 2021, published 5 Dec 2024, assigned to Agile Space Industries; read in part on
       Google Patents): an injector additively manufactured integral with the combustion chamber, with propellant
       management structures, cold- and hot-fire tests that measure thrust and impulse, and MMH among the propellants.
-      Also a P2 target (it makes tanks).
+      It signed a five-year reimbursable Space Act umbrella agreement with NASA Marshall, the anchor injector's owner,
+      for developing space propulsion systems in Sep 2022 (SAA8-2237043). Also a P2 target (it makes tanks, printed
+      titanium ones among them).
   - part_id: P1-injector
     target: Sierra Space
     unit_or_program: >-
@@ -403,7 +406,9 @@ targets:
       designs and tests: built an additively manufactured version of its 1.2K lbf LOX/GH2 shear-coax injector (32 elements,
       2.25 in face) in 2012 and hot-fired it in 2013 (the printed injectors have accumulated over 7,000 s); RAMPT has
       run 500 hot-fires (over 16,000 s) of printed injectors, nozzles and chambers.
-    role_to_approach: RAMPT project manager or MSFC additive manufacturing and combustion devices branch lead
+    role_to_approach: >-
+      RAMPT project manager or MSFC additive manufacturing and combustion devices branch lead; for the agreement itself,
+      MSFC's Partnerships and Opportunities Development Office
     email_hook: >-
       Your team printed it in 2012, and its printed versions have run more than 7,000 seconds of hot fire.
     gain: >-
@@ -436,14 +441,20 @@ targets:
       https://www.nasa.gov/centers-and-facilities/marshall/nasa-additive-manufacturing-project-shapes-future-for-agency-industry-rocket-makers
     - https://doi.org/10.2514/6.2023-0357
     - https://doi.org/10.2514/6.2024-1828
+    - https://ntrs.nasa.gov/citations/20260004319
+    - https://www.nasa.gov/saa/domestic/37043_37043_SAA8-2237043_Final_9.15.2022.pdf
     notes: >-
       Role only (NASA center). RAMPT's next step is a full-scale RS-25 version; Auburn University is a named academic
       partner, and Marshall co-authored two Auburn papers on printed injector elements: a high-pressure cold-flow
       facility to characterize them (AIAA SciTech, Jan 2023) and 3-D spray measurements of printed injector schemes
       (Jan 2024); titles and affiliations read through Crossref. Corrected: the printed PC020 was built in 2012 and
       hot-fired in 2013 (not printed in 2013), and the 7,000 s is for the printed injectors as a group (AIAA
-      2018-4625); PC020 has 32 elements, the 12-element core is the lab's test article. Open (proposals, not facts):
-      the Space Act Agreement route, and whether its HR-1 and GRCop-42 work covers injector features.
+      2018-4625); PC020 has 32 elements, the 12-element core is the lab's test article. The Space Act route is in use:
+      Marshall signed a five-year reimbursable Space Act umbrella agreement with Agile Space Industries for developing
+      space propulsion systems in Sep 2022 (SAA8-2237043), and its partnerships office's charts of 8 Jun 2026 (NTRS
+      20260004319) present cost-sharing industry partners on additive RS-25 parts, with NASA-STD-6030 and 6033 as the
+      qualification framework and GRCop-42 and HR-1 among the alloys NASA has supported. Open: whether its HR-1 and
+      GRCop-42 work covers injector features.
     originator: true
   - part_id: P1-injector
     target: Air Force Research Laboratory
@@ -750,18 +761,19 @@ targets:
     relation_to_part: >-
       makes: builds propellant tanks (a piston-to-stem design, with orders growing rapidly, 2026), and engines,
       thrusters and tanks for a variant of True Anomaly's Jackal (May 2024); it also runs in-house additive and
-      subtractive manufacturing. Its 2024 patent application describes a piston tank with a machined wrought titanium
-      barrel and Ti-6Al-4V domes, but its products page (Dec 2026) says its Zero Slosh Piston Tanks are built of
-      aluminum with PTFE seals.
+      subtractive manufacturing. Its Jun 2024 release names two tank technologies: piston tanks, and additively
+      manufactured titanium tanks developed with NASA, up to 36 in across with walls as thin as 0.007 in. Its 2024
+      patent application gives the piston tank a machined titanium barrel and Ti-6Al-4V domes, but its products page
+      (Dec 2026) lists only Zero Slosh Piston Tanks, built of aluminum with PTFE seals.
     role_to_approach: tank product lead or head of Agile Additive
     public_speaker: Chris Pearson, CEO (Feb 2026)
     public_speaker_source: https://payloadspace.com/agile-space-industries-closes-17m-series-a/
     email_hook: >-
-      Agile builds piston-to-stem propellant tanks, with orders growing in 2026, and built the tanks for a True
-      Anomaly Jackal.
+      Besides its piston tanks, Agile has developed printed titanium tanks with NASA, so you know what a printed tank
+      wall has to hold.
     gain: >-
-      Coupon data on printed titanium walls with integral vanes and ribs could open volume-shaped printed tanks as a
-      product beside its piston tanks.
+      Coupon data on printed titanium tank walls and vane joints, and small-lot alloy trials, for its printed titanium
+      tanks.
     letter_part: >-
       wall-and-vane coupon of a printed Ti-6Al-4V propellant tank with an integral vane PMD (the fillet where a vane
       meets the 3.2 mm sidewall), modeled on SDL's half-ESPA tank
@@ -771,13 +783,15 @@ targets:
       AIAA S-080 and NASA-STD-6030 coupon set (ASTM E8 tensile, E466/E606 fatigue, E647 crack growth) and CT of the
       vane-to-wall fillet, then tank proof, burst, pressure cycling and GEVS random vibration as planned in the SmallSat
       2024 SDL/Velo3D tank paper; engine-level tests on Agile's Durango stands
-    letter_they_provide: tank requirements and system-level engine test support (pressure testing of tanks is not confirmed)
+    letter_they_provide: >-
+      tank requirements (MEOP, wall thickness, propellant) for its printed or piston tanks, and system-level engine test
+      support (pressure testing of tanks is not confirmed)
     likelihood: 4
     likelihood_reason: Regional (Colorado), AM-friendly, growing tank line.
     value: 3
     value_reason: >-
-      Makes small-spacecraft tanks with fast-growing orders (no volume figure); its test stands are for engines, not
-      tanks.
+      Makes small-spacecraft tanks, printed titanium ones among them (2024), with fast-growing orders but no volume
+      figure; its test stands are for engines, not tanks.
     confidence: verified
     sources:
     - >-
@@ -790,17 +804,25 @@ targets:
     - https://patents.google.com/patent/US20240401547A1/en
     - https://www.agilespaceindustries.com/manufacturing
     - https://www.agilespaceindustries.com/products
+    - https://www.agilespaceindustries.com/press/propulsion-systems
+    - https://www.nasa.gov/saa/domestic/37043_37043_SAA8-2237043_Final_9.15.2022.pdf
     notes: >-
-      Its tanks are piston-to-stem (anti-slosh) types, not vane PMDs. Its patent application US 2024/0401547 A1
-      (published 5 Dec 2024; read in part on Google Patents) gives the piston tank a machined wrought titanium barrel,
-      a machined piston and Ti-6Al-4V domes, so its tanks are machined, not printed; a printed Ti-6Al-4V dome is the
-      lab's own idea to raise. Its manufacturing page (read 18 Dec 2026) does list thin-wall pressure vessels among
-      the parts it prints in Mt. Pleasant, PA, without naming a tank. Pearson described the piston tank to Payload
-      (Feb 2026) and was still CEO in Sep 2026; the P1 row cites him on printed preburners. Value lowered from 4 to 3:
-      'volume' and 'owns test capability' were overstated for tanks. Its products page (read 18 Dec 2026) gives the
-      piston tanks more than 99.75% expulsion efficiency and aluminum construction, so the titanium in the patent
-      application may not be the product's material; the letter should ask which alloy its tanks use. Its test page
-      lists engine stands only (run tanks up to 2,000 psi). Open: whether Agile can pressure-test tanks.
+      Its piston tanks are piston-to-stem (anti-slosh) types, not vane PMDs. Corrected on 18 Dec: the row had said its
+      tanks are machined, not printed. Its Jun 2024 release (the Moab, Yosemite and Ticonderoga systems, read 18 Dec
+      2026) says each system uses one of its two tank technologies: positive-displacement piston tanks, or
+      additively manufactured titanium tanks developed with NASA, up to 36 in across and as thin as 0.007 in
+      depending on operating conditions, which skip spin-formed hemispheres. Agile signed a five-year reimbursable
+      Space Act umbrella agreement with NASA Marshall for developing space propulsion systems in Sep 2022
+      (SAA8-2237043; it does not mention tanks). Its patent application US 2024/0401547 A1 (published 5 Dec 2024; read
+      in part on Google Patents) gives the piston tank a machined wrought titanium barrel, a machined piston and
+      Ti-6Al-4V domes. Its products page (read 18 Dec 2026) lists only the piston tanks: aluminum with PTFE seals,
+      more than 99.75% expulsion efficiency. So the letter should ask whether it still offers printed titanium tanks,
+      and in which alloy. Its manufacturing page (read 18 Dec 2026) lists thin-wall pressure vessels among the parts
+      it prints in Mt. Pleasant, PA. Pearson described the piston tank to Payload (Feb 2026) and was still CEO in Sep
+      2026; the P1 row cites him on printed preburners. Value lowered from 4 to 3 in the second check: 'volume' and
+      'owns test capability' were overstated for tanks; the printed-tank release gives no volume either, so it stays
+      at 3, as for Momentus. Its test page lists engine stands only (run tanks up to 2,000 psi). Open: whether Agile
+      can pressure-test tanks.
   - part_id: P2-tank
     target: True Anomaly
     unit_or_program: Jackal autonomous orbital vehicle; GravityWorks factory
@@ -1743,8 +1765,9 @@ targets:
       name comes from the Sep 2026 RTX release (older text said Power & Controls). Nikon SLM's customer story (21 Jan
       2025) says the two 12-laser machines replaced casting, forging, machining and brazing, and that turbine parts
       'such as fuel nozzles with intricate geometries' are produced faster, with production yield nearly doubled and
-      lead times cut by over 80%. That is the machine maker's claim and names no engine. Open: which engines' nozzles
-      are printed there. No speaker is named. The Collins 2022 groundbreaking page and metal-am page refused the
+      lead times cut by over 80%. That is the machine maker's claim and names no engine. The Sep 2026 release also
+      says the site holds Nadcap accreditation for additive manufacturing and employs about 300 people full time.
+      Open: which engines' nozzles are printed there. No speaker is named. The Collins 2022 groundbreaking page and metal-am page refused the
       runner.
   - part_id: P3-fuelnozzle
     target: Oklahoma City Air Logistics Complex (USAF)

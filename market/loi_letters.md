@@ -57,9 +57,9 @@ technical review or test time, if the center can offer either. No purchase langu
 qualified the reference tank with Velo3D, so open with "[Organization] designed and qualified the half-ESPA tank with
 Velo3D", name the two items its paper left for later (vane expulsion, and a hydrazine compatibility test, for which
 printed coupons can serve) as follow-on work, and drop the "Volume" paragraph unless SDL builds tanks for others),
-Agile Space Industries (Durango, CO; its tanks are machined piston types, not vane PMDs, and its products page says
-aluminum where its 2024 patent application says titanium, so ask which alloy and offer printed titanium domes or
-walls), Orbit Fab (Lafayette, CO), True Anomaly (Centennial, CO).
+Agile Space Industries (Durango, CO; it sells piston tanks, aluminum on its products page, and said in 2024 that it
+had developed printed titanium tanks with NASA, so ask which it still builds and offer wall-and-vane coupon data),
+Orbit Fab (Lafayette, CO), True Anomaly (Centennial, CO).
 
 [Organization] builds [ESPA-class spacecraft / propulsion systems] that carry hydrazine or green-propellant
 tanks. We have read the summary of "[proposal title]", in which BYU's Vertical Cloud Lab will print and test
