@@ -182,9 +182,6 @@ sources. Each line says why, so a later wave can pick them up if a test is publi
 
 **In fabrication when last reported**
 
-- MIT's monolithic GRCop-42 LHCD module for DIII-D (EOS M400, with integrated cooling and polishing access holes):
-  described as "currently underway"; the segmented GRCop-84 launcher it would replace is cataloged
-  ([`edison/heatsinks-copper-cooling/answer.md`](edison/heatsinks-copper-cooling/answer.md), entry 12).
 - Kyoto Fusioneering UK's breeder-blanket segment demonstrator for UKIFS, in LPBF Grade 91 steel with welding and
   inspection partners, in manufacture in 2025-26
   ([news release, 2026-02-24](https://kyotofusioneering.com/en/news/2026/02/24/3774)).
@@ -203,6 +200,11 @@ sources. Each line says why, so a later wave can pick them up if a test is publi
 
 **Covered by an existing row**
 
+- MIT's monolithic GRCop-42 LHCD launcher for DIII-D (EOS M400, with integrated cooling and polishing access holes):
+  printed in one piece, chemically polished and RF-validated on the bench against COMSOL in 2025, but not installed and
+  with no published geometry; noted in the row of the segmented GRCop-84 launcher it would replace
+  ([APS DPP 2025, NO05.3](https://archive.aps.org/dpp/2025/no05/3), read via search summary;
+  [`edison/heatsinks-copper-cooling/answer.md`](edison/heatsinks-copper-cooling/answer.md), entry 12).
 - JT-60SA "HV Diagonal" CuCrZr mock-up: the sister of the cataloged HV Chevron, in the same row.
 - DTT NBI single- and double-channel extraction-grid specimens (pure Cu and CuCrZr, pressure-drop tested): noted under
   the DTT acceleration-grid row; no dimensions are published.
