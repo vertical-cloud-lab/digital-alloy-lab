@@ -482,7 +482,9 @@ targets:
       NASA's GRX-810 webinar (Glenn and Marshall authors, 9 Jun 2026; NTRS 20260005133) reports printed GRX-810
       injectors hot-fired for up to 84 starts and 2,228 s on LOX/methane, with greater life than Inconel 625 or 718
       equivalents, and an Inconel 625 injector heavily eroded after 10 starts: NASA's own case for injector alloys
-      beyond the anchor's. Open: whether its HR-1 and GRCop-42 work covers injector features.
+      beyond the anchor's. The same slides say NASA developed GRX-810 for a printed jet-engine combustor fuel nozzle
+      and dome above 1,093 °C, which the P3 letter's drafter note cites. Open: whether its HR-1 and GRCop-42 work
+      covers injector features.
     originator: true
   - part_id: P1-injector
     target: Air Force Research Laboratory

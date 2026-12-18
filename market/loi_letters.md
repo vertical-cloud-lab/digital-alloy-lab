@@ -100,7 +100,9 @@ Williams International (Ogden, UT), Woodward (Fort Collins, CO), Boom Supersonic
 own prototype fuel nozzle for the engine whose technology also drives its 42 MW Superpower turbine, and Honeywell
 Aerospace (Phoenix, AZ); and Solar Turbines, which engine-tested a printed injector interchangeable with its
 production one (2024), for a DOE proposal. Williams's FJ44 uses a rotating fuel nozzle, so for Williams widen
-"fuel-nozzle tips" to printed combustor and fuel-system parts.
+"fuel-nozzle tips" to printed combustor and fuel-system parts. If a signer asks why new alloys matter for nozzles,
+NASA developed its GRX-810 alloy for a printed combustor fuel nozzle and dome running above 1,093 °C (NASA's GRX-810
+slides, Jun 2026, also cited in Marshall's row).
 
 [Organization] [makes fuel nozzles / builds gas-turbine engines / overhauls engines] for [engines or fleet]. We
 have read the summary of "[proposal title]", in which BYU's Vertical Cloud Lab will print fine-featured
