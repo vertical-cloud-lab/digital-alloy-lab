@@ -86,7 +86,8 @@ and crack growth, then proof, burst, pressure cycling and GEVS random vibration.
 
 **Fits:** fuel-nozzle and engine makers, and engine depots. Top targets: Williams International (Ogden, UT),
 Woodward (Fort Collins, CO), Beehive Industries (Centennial, CO), Honeywell Aerospace (Phoenix, AZ), and Parker
-Aerospace's fuel-nozzle division and its GE joint venture; Solar Turbines, which engine-tested a printed injector
+Aerospace's fuel-nozzle division and its GE joint venture (Parker's 2023 patent claims an airblast nozzle printed in
+one piece); Solar Turbines, which engine-tested a printed injector
 interchangeable with its production one (2024), for a DOE proposal. Williams's FJ44 uses a rotating fuel nozzle, so
 for Williams widen "fuel-nozzle tips" to printed combustor and fuel-system parts.
 

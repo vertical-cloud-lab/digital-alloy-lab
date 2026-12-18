@@ -1398,14 +1398,16 @@ targets:
       makes: AA TECH, the 50-50 Parker-GE joint venture formed in Nov 2012 to make fuel nozzles for GE's commercial
       engines, builds them at Parker's Clyde, NY site (its undated profile names LEAP, GE9X and GEnx, and an aftermarket
       site in Glendale, AZ); Parker's Gas Turbine Fuel Systems Division (Mentor, Ohio) repairs fuel nozzles (Aug 2026)
-      and in 2019 announced Parker's first contract to produce 3D printed fuel nozzles (Vericor TF50F).
+      and in 2019 announced Parker's first contract to produce 3D printed fuel nozzles (Vericor TF50F). Parker holds a
+      2023 US patent whose first claim is an airblast fuel nozzle with its fuel swirler and outer air swirler printed
+      together as one body.
     role_to_approach: AA TECH engineering or aftermarket (Glendale) manager; Parker GTFSD additive manufacturing lead
     public_speaker: Steve O'Connor, general manager, Gas Turbine Fuel Systems PowerGen Division (2019)
     public_speaker_source: >-
       https://3dprintingindustry.com/news/vericors-gas-turbine-to-use-parker-aerospace-3d-printed-parts-157390/
     email_hook: >-
-      Parker builds fuel nozzles for GE's engines through AA TECH and announced its first printed-nozzle contract in
-      2019, so you know which features limit a printed tip.
+      Parker builds fuel nozzles for GE's engines through AA TECH and patented a one-piece printed airblast nozzle in
+      2023, so you know which features limit a printed tip.
     gain: >-
       Repair and replacement data for printed CoCr tips (defect maps, in-situ monitoring, small-lot alloy trials) for
       nozzle overhaul, and faster development of printed industrial nozzles.
@@ -1424,7 +1426,8 @@ targets:
       Needs a warm introduction: Parker's Utah (Ogden) sites are flight-control actuation, not nozzles; JV work is GE-controlled
     value: 4
     value_reason: >-
-      Builds and repairs the anchor's nozzle assemblies and has a first printed-nozzle contract of its own (2019)
+      Builds and repairs the anchor's nozzle assemblies, and has its own printed-nozzle contract (2019) and a patent on
+      a one-piece printed airblast nozzle (2023).
     confidence: verified
     sources:
     - >-
@@ -1438,6 +1441,8 @@ targets:
     - https://fortune.com/2015/03/05/ge-engine-3d-printing/
     - >-
       https://www.madeinalabama.com/2021/08/ge-aviations-auburn-plant-ships-100000th-3-d-printed-fuel-nozzle/
+    - https://patents.google.com/patent/US11655979B2/en
+    - https://patents.google.com/patent/US20220099290A1/en
     notes: >-
       Confirmed: JV formed Nov 2012, 50-50, located in Parker's Clyde, NY facility (GE release); AA TECH is headquartered
       and manufactures in Clyde, with aftermarket in Glendale, AZ (its employer profile; the text still calls LEAP 'being
@@ -1450,7 +1455,12 @@ targets:
       general manager of the Gas Turbine Fuel Systems PowerGen Division and places Parker Aerospace in California; no
       newer source was found, so his role may be out of date. Parker's own pages refused the runner. The 3DPI article
       says the TF50F nozzle and manifold use electron-beam welding, so how much of the Vericor part is printed is not
-      clear.
+      clear. Patents (full text read in USPTO's Patent Public Search, 18 Dec): US 11,655,979 B2 'Airblast fuel nozzle'
+      (filed Jun 2022, granted May 2023), whose claim 1 has the fuel swirler body and the outer air swirler body
+      'additively manufactured together to form a unitary body', with a unitary fuel prefilmer in claim 2, the same
+      features as the Delavan tip's exit end; the text adds that printed internal passages can have a roughness that
+      helps balance the flow between them. Its application 'Aircraft fuel nozzle' (US 2022/0099290 A1, filed Sep 2021;
+      no grant found) forms the fuel manifold inside the nozzle body by additive manufacturing, to keep the fuel cool.
   - part_id: P3-fuelnozzle
     target: Solar Turbines (Caterpillar)
     short_name: Solar Turbines
