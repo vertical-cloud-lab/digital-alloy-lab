@@ -1,0 +1,112 @@
+{
+ "schema": "dal-coupled-provenance/1",
+ "run": "",
+ "segments": [
+  {
+   "job": "dist-T200-h1-l1",
+   "start_utc": "2026-12-17T09:34:10Z",
+   "node": {
+    "job_id": "16478898",
+    "array_job": null,
+    "array_task": null,
+    "partition": "physics2",
+    "cpus": "16",
+    "cpu_model": "AMD EPYC 7763 64-Core Processor",
+    "constraint": null
+   },
+   "git": {
+    "commit": "3939a16fca286c11015b511dd75d80c255d4a8ab",
+    "dirty": true
+   },
+   "env_lock_sha256": "8991ca84f0b8b7c240ba82e38be198339ef3de22e495f1243256113f9cc4f39a",
+   "command": "dist.sbatch T200-h1-l1",
+   "inputs": [
+    {
+     "path": "run:model.inp",
+     "bytes": 2195423,
+     "sha256": "aa2bc8fb9a6cfd8170f029bc908c00c83314b0947c932f541416c58ba1a031e1"
+    },
+    {
+     "path": "run:case_meta.json",
+     "bytes": 1398,
+     "sha256": "f81a5ada2f8684044961503a951b8ba54733eba43ba1fe4dba83f99f7dd40fa5"
+    }
+   ],
+   "end_utc": "2026-12-17T10:04:43Z",
+   "exit_code": 0,
+   "dropped": [],
+   "outputs": [
+    {
+     "path": "run:env_lock-8991ca84f0b8.txt",
+     "bytes": 90,
+     "sha256": "8991ca84f0b8b7c240ba82e38be198339ef3de22e495f1243256113f9cc4f39a"
+    },
+    {
+     "path": "run:env_lock.txt",
+     "bytes": 90,
+     "sha256": "8991ca84f0b8b7c240ba82e38be198339ef3de22e495f1243256113f9cc4f39a"
+    },
+    {
+     "path": "run:log.ccx",
+     "bytes": 348423,
+     "sha256": "9a195275642807bcc5b867ca300cf6e11ba1975b5c0de4983ba8b4d5d66d3b18"
+    },
+    {
+     "path": "run:log.ccx.time",
+     "bytes": 833,
+     "sha256": "a7296df3c31057c761f1d0f6359a6099facda52e7b7c0df3bcc91ebc1b68ffa3"
+    },
+    {
+     "path": "run:model.12d",
+     "bytes": 0,
+     "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+     "path": "run:model.cvg",
+     "bytes": 48490,
+     "sha256": "db6021e05ac99193e8a026500e60abcbe8f4df95c3926e2b4b0aeb5731074f91"
+    },
+    {
+     "path": "run:model.dat",
+     "bytes": 455658,
+     "sha256": "c8923125d05f26531deaba013178e5760415c76d49c8cf635599a587261ec35d"
+    },
+    {
+     "path": "run:model.frd",
+     "bytes": 33941180,
+     "sha256": "e07e0690130486b26e3e38967f5d6708c47b9ac421371fb037f745241d6e6839"
+    },
+    {
+     "path": "run:model.sta",
+     "bytes": 11978,
+     "sha256": "b788a8089474fc5ea813e345c67265a88068da52eea28d132e432bc6922103d4"
+    },
+    {
+     "path": "run:post.txt",
+     "bytes": 4707,
+     "sha256": "d582ff31ba9fa7dd37508556c44cb843cb901b6e9b784d2769126807beeee630"
+    },
+    {
+     "path": "run:results.json",
+     "bytes": 863,
+     "sha256": "aafb0b8b7990664a5cbbdc0f06b722023c4b51accb78ca9ff2180740b886a5d3"
+    },
+    {
+     "path": "run:slurm-script-dist.sbatch",
+     "bytes": 1398,
+     "sha256": "33bbe0c4c61ebb250dfc30b5192976e93a63f03c3c8668af9e0b29a56f76d988"
+    },
+    {
+     "path": "run:spooles.out",
+     "bytes": 11760,
+     "sha256": "4ca76a0542469791f7dc7b243514f9b5eafc4c669179e8d0ef55f418b71a963a"
+    },
+    {
+     "path": "run:steps.csv",
+     "bytes": 1793,
+     "sha256": "0aeda165b9c73d695e36fa36d338fc24c1e1eab4a16be331491539f1209dade2"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,92 @@
+{
+ "T_plate_C": 25.0,
+ "T_act_C": 563.0,
+ "h_mm": 1.0,
+ "lump_mm": 1.0,
+ "lumps": 11,
+ "elements": 21084,
+ "nodes": 24581,
+ "alloy": "AlSi10Mg",
+ "monitors": {
+  "z0.00": {
+   "c_end": 26215,
+   "c_mid": 7,
+   "o_end": 26521,
+   "o_mid": 313
+  },
+  "z1.00": {
+   "c_end": 26216,
+   "c_mid": 8,
+   "o_end": 26522,
+   "o_mid": 314
+  },
+  "z2.00": {
+   "c_end": 26217,
+   "c_mid": 9,
+   "o_end": 26523,
+   "o_mid": 315
+  },
+  "z3.00": {
+   "c_end": 26218,
+   "c_mid": 10,
+   "o_end": 26524,
+   "o_mid": 316
+  },
+  "z4.00": {
+   "c_end": 26219,
+   "c_mid": 11,
+   "o_end": 26525,
+   "o_mid": 317
+  },
+  "z5.00": {
+   "c_end": 26220,
+   "c_mid": 12,
+   "o_end": 26526,
+   "o_mid": 318
+  },
+  "z6.00": {
+   "c_end": 26221,
+   "c_mid": 13,
+   "o_end": 26527,
+   "o_mid": 319
+  },
+  "z7.00": {
+   "c_end": 26222,
+   "c_mid": 14,
+   "o_end": 26528,
+   "o_mid": 320
+  },
+  "z8.00": {
+   "c_end": 26223,
+   "c_mid": 15,
+   "o_end": 26529,
+   "o_mid": 321
+  },
+  "z9.00": {
+   "c_end": 26224,
+   "c_mid": 16,
+   "o_end": 26530,
+   "o_mid": 322
+  },
+  "z10.00": {
+   "c_end": 26225,
+   "c_mid": 17,
+   "o_end": 26531,
+   "o_mid": 323
+  },
+  "z11.00": {
+   "c_end": 26226,
+   "c_mid": 18,
+   "o_end": 26532,
+   "o_mid": 324
+  },
+  "plate": {
+   "corner": 28717,
+   "center": 1,
+   "end_mid": 28225,
+   "screw": 25561
+  }
+ },
+ "issue": 503,
+ "kind": "model (thermo-elasto-plastic FE, layer-lumped activation)"
+}
