@@ -13,7 +13,7 @@
 | services and charges (shop time, outside EDM, 80/20 cuts and taps) | 7 | 5 | 5 |
 | **cost, shop route** | **$82,007** | $62,629 | $86,236 |
 | cost, outside route | $75,375 | $59,028 | $80,586 |
-| cost, the shop plan's mix ([`order-rows.md`](order-rows.md)) | $81,712 | | |
+| cost, the shop plan's mix ([`order-rows.md`](order-rows.md)) | $81,722 | | |
 | parts.csv, low-high | $56,404-$92,542 | $40,389-$68,616 | $60,777-$93,746 |
 
 On the outside route FT-1 has 489 unique parts and 2,008 pieces: the raw stock and shop time drop out, and the made parts come in as ordered pieces. Costs include spares (10 %, at least 2, on small hardware) and whole packs, but not tax or shipping. Prices over $1,000 are rounded to the nearest $500 in prose; the tables give exact sums.
@@ -178,8 +178,8 @@ Largest differences against parts.csv's midpoint (FT-1, shop route):
 | A bought parts | 424 | $67,205 |
 | B made pieces bought outside | 41 | $2,990 |
 | C stock for pieces made here | 31 | $1,026 |
-| D shop time and services | 2 | $10,491 |
-| **total** | **498** | **$81,712** |
+| D shop time and services | 2 | $10,501 |
+| **total** | **498** | **$81,722** |
 
 | order list group | rows | cost |
 |---|---|---|
@@ -187,9 +187,9 @@ Largest differences against parts.csv's midpoint (FT-1, shop route):
 | soon | 267 | $22,009 |
 | wait | 106 | $24,071 |
 | not on the order list | 8 | $422 |
-| shop time (not an order) | 1 | $9,691 |
+| shop time (not an order) | 1 | $9,701 |
 
-Shop time follows the plan's hours (116.0 h for the pieces made here, 33.1 h of bench work on the bought ones, at $65/h) instead of parts.csv's F2b + F2d ($12,379), which assume every piece is made here. Stock rows that only serve pieces bought outside drop out.
+Shop time follows the plan's hours (116.1 h for the pieces made here, 33.1 h of bench work on the bought ones, at $65/h) instead of parts.csv's F2b + F2d ($12,379), which assume every piece is made here. Stock rows that only serve pieces bought outside drop out.
 
 ## Holes and fasteners
 

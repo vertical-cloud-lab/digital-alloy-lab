@@ -93,7 +93,7 @@ the tables give each sum to the dollar.
 <!-- BEGIN summary -->
 | | hardware | shop time and services (labor, outside the cap) |
 |---|---:|---:|
-| **Before:** the order rows as they stood (`bom-full/order-rows.csv`, PR 466's mix) | $72,021 | $9,691 |
+| **Before:** the order rows as they stood (`bom-full/order-rows.csv`, PR 466's mix) | $72,021 | $9,701 |
 | Before, with the Dec 17 reads (McMaster, Digi-Key, in-stock distributors) | $72,179 | |
 | **Now:** bought for the first working FT-1 (the Ø40 and T3 beds) | **$34,007** | |
 | + shipping known but not in the prices | $410 | |

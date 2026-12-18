@@ -1174,7 +1174,7 @@ hours left out most of the CAM and setup time. Most of it is CAM and setups, not
 cutting in all). Nothing needs a 4th axis, a long tool, honing or welding. At 5–8 shop hours a working day the shop,
 not the parts, sets FT-1's date: first coupons at 4.2–11.0 weeks, or 3.6–7.1 weeks at 12 shop hours a day.
 
-- **Matched to the shop's machine list** ([`shop/`](shop/), issue 455): a route for each of the 79 pieces on the
+- **Matched to the shop's machine list** ([`shop/`](shop/), issue 455): a route for each of the 80 pieces on the
   ST-25Y, DM-1, VF-4, routers, press brake and printers, checked against each machine's envelope and materials, with
   hours per machine and the assembly order by state.
 - **The shop calendar** ([`fab/out/plan.md`](fab/out/plan.md), round 3 on v2) puts each state's pieces against the

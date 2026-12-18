@@ -33,8 +33,9 @@ The recommendation, in order:
 4. otherwise Xometry's cheapest tier that beats the shop at no more than twice its cost; otherwise the shop.
 
 Need dates: S1 Mon Jan 4 (its frame goes up then), S2 Wed Jan 6, FT-0 Thu Jan 7, FT-1 Mon Jan 11. A piece the shop
-makes and then sends out for black anodizing (MK-19b, MK-21a) counts as done at its last shop session: the anodize is
-for stray light (the route masks the O-ring groove and the seat), so it can follow first tracks. Set ANODIZE_BD to
+makes and then sends out for black anodizing (MK-19b, MK-21a) would count as done at its last shop session: the anodize
+is for stray light (the route masks the O-ring groove and the seat), so it can follow first tracks. Both wait for now,
+with the layer camera and the raking lights (break_plan.WAIT_PIECES; budget-35k decisions B0555 and B0556). Set ANODIZE_BD to
 the anodizer's working days to make FT-0 wait for it instead (no anodizer's lead was read). MK-22b stays in the shop: its bore is cut to the collimator's
 measured diameter (its drawing), and the collimator comes with the laser.
 
@@ -329,8 +330,8 @@ def write_md(rows):
           "4. Otherwise Xometry's cheapest tier that beats the shop at no more than twice its cost; otherwise the shop.",
           "",
           "Need dates: S1 Mon Jan 4, S2 Wed Jan 6, FT-0 Thu Jan 7, FT-1 Mon Jan 11. MK-22b stays in the shop whatever "
-          "the price: its bore is cut to the measured collimator. MK-19b and MK-21a count as done at their last shop "
-          "session, with the black anodize after first tracks (a decision to confirm). The six pieces bought from "
+          "the price: its bore is cut to the measured collimator. MK-19b and MK-21a wait with the layer camera and "
+          "the raking lights, whose bars the $35,000 plan defers (issue 495). The six pieces bought from "
           "Xometry were quoted again on Dec 17 (Q45-2968-7519; set MK-05 to 10 before checkout); the rest keep their "
           "Dec 11 quotes. The SendCutSend reads, "
           "with their times, are in [`sendcutsend-cnc-2026-12-16.csv`](sendcutsend-cnc-2026-12-16.csv), with a screenshot of "

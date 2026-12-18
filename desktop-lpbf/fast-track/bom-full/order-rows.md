@@ -7,7 +7,7 @@
 | A bought parts | 424 | $67,205 |
 | B made pieces bought outside | 41 | $2,990 |
 | C stock for pieces made here | 31 | $1,026 |
-| D shop time and services | 2 | $10,491 |
+| D shop time and services | 2 | $10,501 |
 
 By the order list's groups (`../shop/out/order-now.md`; a BOM row takes the group of its parts.csv row):
 
@@ -17,11 +17,11 @@ By the order list's groups (`../shop/out/order-now.md`; a BOM row takes the grou
 | soon | 267 | $22,009 |
 | wait | 106 | $24,071 |
 | not on the order list | 8 | $421.75 |
-| shop time (not an order) | 1 | $9,691 |
+| shop time (not an order) | 1 | $9,701 |
 
 Notes:
 
-- Shop time follows the plan's hours: 116.0 h for the pieces made here and 33.1 h of bench work on the pieces bought outside, at $65/h. The BOM's shop route carries parts.csv's F2b + F2d instead ($12,379), which assume every piece is made here.
+- Shop time follows the plan's hours: 116.1 h for the pieces made here and 33.1 h of bench work on the pieces bought outside, at $65/h. The BOM's shop route carries parts.csv's F2b + F2d instead ($12,379), which assume every piece is made here.
 - The plan's prices for the 38 pieces bought outside total $2,875; the BOM's outside route prices the same pieces at $3,420.
 - "not on the order list" means the row's parts.csv id isn't one of the order list's 100 rows: mostly the hardware the model adds beyond parts.csv's kits (`reconcile.md`), and shop time.
 - stock-services.csv:5 p-2254: only for pieces bought outside or not in FT-1 (MK-02c, MK-02d, MK-02i, MK-08c, MK-28c)
@@ -146,7 +146,7 @@ Each of the order list's 100 rows, with the BOM rows that now fill it. The order
 | S27 | First aid: ANSI Z308.1 Class B kit (metal case) and a burn kit | wait | ME Orders | $217.00 | 2 | $211.00 |
 | S28 | Eyewash: self-contained gravity station, 15 min flow, ANSI Z358.1, outside the … | wait | ME Orders | $250.00 | 1 | $250.00 |
 | S3 | Class D extinguisher | wait | ME Orders | $920.22 | 1 | $920.22 |
-| S4 | Room O2-deficiency monitor | wait | ME Orders | $747.45 | 1 | $553.50 |
+| S4 | Room O2-deficiency monitor | wait | ME Orders | $553.50 | 1 | $553.50 |
 | L10 | Recirculating chiller for the water-cooled YLR-400-SM (L1) and the scan head's … | dropped |  |  |  |  |
 
 ## A bought parts
@@ -665,4 +665,4 @@ Each of the order list's 100 rows, with the BOM rows that now fill it. The order
 | group | via | approve by | vendor | part number | what | qty | packs | cost | BOM row |
 |---|---|---|---|---|---|---:|---:|---:|---|
 | wait | quote or PO | 2026-12-17 | (not chosen) |  | Wire EDM, outside service: the T3 well block's (MK-24) 112.2 x 51.2 mm R5 bore (318 mm of… | 1 job | 1 | $800.00 | B0567 |
-| shop time (not an order) |  |  | BYU shop |  | BYU shop time for FT-1's made pieces, as the shop plan routes them: 26 pieces made here (… | 149.1 h | 149.1 | $9,691 |  |
+| shop time (not an order) |  |  | BYU shop |  | BYU shop time for FT-1's made pieces, as the shop plan routes them: 26 pieces made here (… | 149.3 h | 149.3 | $9,701 |  |

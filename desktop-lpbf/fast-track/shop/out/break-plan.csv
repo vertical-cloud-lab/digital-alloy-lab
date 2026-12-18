@@ -2,11 +2,11 @@ date,weekday,person,where,machine_or_work,states,pieces_or_task,hours_low,hours_
 2026-12-17,Thu,Chris,lab printer,H2D,S1,MK-18a,2.3,5.2,7.3,"none: the lab's printer, unattended; read its nozzle diameters first"
 2026-12-17,Thu,Chris,lab bench,hand,S1,MK-18a,0.2,0.4,0.5,"none beyond the lab's rules (no laser, no powder)"
 2026-12-17,Thu,Chris,desk,CAM,S1 S2,MK-22b MK-10a MK-10c,2.5,5.4,7.8,none (desk; anywhere)
-2026-12-18,Fri,Chris,lab printer,H2D,FT-0,MK-17b MK-20a MK-20c,2.6,2.5,3.4,"none: the lab's printer, unattended; read its nozzle diameters first"
-2026-12-18,Fri,Chris,desk,CAM,S2 FT-0,MK-10c MK-06a,1.0,2.2,3.3,none (desk; anywhere)
-2026-12-21,Mon,Audrey,desk,CAM,FT-1,MK-15c MK-12,0.5,0.5,0.5,none (desk; anywhere)
+2026-12-18,Fri,Chris,desk,CAM,S2,MK-10c MK-31,1.4,3.0,4.3,none (desk; anywhere)
+2026-12-21,Mon,Audrey,desk,CAM,FT-1,MK-15c MK-12,1.2,2.2,3.0,none (desk; anywhere)
+2026-12-21,Mon,Josh,lab printer,H2D,FT-0,MK-17b MK-20a MK-20c,2.6,2.5,3.4,"none: the lab's printer, unattended; read its nozzle diameters first"
 2026-12-21,Mon,Josh,lab bench,hand,FT-0,MK-17b MK-20a MK-20c,1.2,1.1,1.6,"none beyond the lab's rules (no laser, no powder)"
-2026-12-21,Mon,Josh,desk,CAM,FT-0 FT-1,MK-06a MK-03s MK-15c,2.8,5.9,8.6,none (desk; anywhere)
+2026-12-21,Mon,Josh,desk,CAM,S2 FT-0 FT-1,MK-31 MK-06a MK-03s MK-15c,2.6,5.1,7.5,none (desk; anywhere)
 2026-12-23,Wed,Josh,lab bench,hand,S1 S2 FT-1,MK-01 MK-09a MK-09c MK-09d MK-09f MK-09g MK-02c MK-02e MK-12 MK-15a,6.7,6.9,7.6,"none beyond the lab's rules (no laser, no powder)"
 2026-12-30,Wed,Audrey,lab bench,hand,FT-0 FT-1,MK-16 MK-15b,2.5,2.5,2.7,"none beyond the lab's rules (no laser, no powder)"
 2026-12-30,Wed,Josh,lab bench,hand,S1 S2 FT-0,MK-09e MK-18b MK-22a MK-02d MK-11a MK-11b MK-16,7.0,7.0,7.6,"none beyond the lab's rules (no laser, no powder)"
@@ -14,29 +14,28 @@ date,weekday,person,where,machine_or_work,states,pieces_or_task,hours_low,hours_
 2027-01-06,Wed,Chris,117 EB,ST-25Y,S2,MK-10a,0.6,1.2,1.7,117 EB open (semester hours from Jan 6); a 117 EB lab assistant runs or signs off the Haas. Outside posted hours: permission from the lab's supervisor or Dave Laws
 2027-01-06,Wed,Chris,117 EB,DM-1,S1,MK-22b,1.1,2.6,3.8,as ST-25Y
 2027-01-06,Wed,Chris,lab bench,hand,S1,MK-22b,0.1,0.2,0.4,"none beyond the lab's rules (no laser, no powder)"
+2027-01-06,Wed,Audrey,117 EB,DM-1,S2,MK-31,0.5,0.9,1.3,as ST-25Y
 2027-01-06,Wed,Audrey,117 EB,VF-4,S2,E1 box MK-10c,2.0,3.1,4.6,as ST-25Y
-2027-01-06,Wed,Audrey,lab bench,hand,S2,MK-10a E1 box,0.6,0.9,1.4,"none beyond the lab's rules (no laser, no powder)"
 2027-01-06,Wed,Josh,117 EB,ST-25Y,S2,MK-10a,0.0,0.1,0.1,117 EB open (semester hours from Jan 6); a 117 EB lab assistant runs or signs off the Haas. Outside posted hours: permission from the lab's supervisor or Dave Laws
 2027-01-06,Wed,Josh,117 EB,VF-4,S2,MK-10a E1 box,2.4,3.9,5.8,as ST-25Y
-2027-01-06,Wed,Ronnie,117 EB,ST-25Y,FT-0,MK-06a,1.3,2.5,3.6,117 EB open (semester hours from Jan 6); a 117 EB lab assistant runs or signs off the Haas. Outside posted hours: permission from the lab's supervisor or Dave Laws
-2027-01-06,Wed,Ronnie,lab bench,hand,S2,E1 box,1.1,1.5,2.2,"none beyond the lab's rules (no laser, no powder)"
-2027-01-07,Thu,Chris,117 EB,ST-25Y,FT-0,MK-06a MK-03s,1.7,1.9,2.9,117 EB open (semester hours from Jan 6); a 117 EB lab assistant runs or signs off the Haas. Outside posted hours: permission from the lab's supervisor or Dave Laws
+2027-01-06,Wed,Ronnie,117 EB,ST-25Y,FT-0,MK-06a,0.3,0.5,0.8,117 EB open (semester hours from Jan 6); a 117 EB lab assistant runs or signs off the Haas. Outside posted hours: permission from the lab's supervisor or Dave Laws
+2027-01-06,Wed,Ronnie,117 EB,DM-1,S2,MK-31,0.4,0.7,1.0,as ST-25Y
+2027-01-06,Wed,Ronnie,lab bench,hand,S2,MK-10a E1 box MK-31,1.9,2.8,4.1,"none beyond the lab's rules (no laser, no powder)"
+2027-01-07,Thu,Chris,117 EB,ST-25Y,FT-0,MK-06a,0.9,1.9,2.7,117 EB open (semester hours from Jan 6); a 117 EB lab assistant runs or signs off the Haas. Outside posted hours: permission from the lab's supervisor or Dave Laws
 2027-01-07,Thu,Chris,117 EB,VF-4,S2,MK-10c,0.9,1.9,2.7,as ST-25Y
 2027-01-07,Thu,Chris,lab bench,hand,S2,MK-10c,0.1,0.2,0.4,"none beyond the lab's rules (no laser, no powder)"
-2027-01-07,Thu,Audrey,117 EB,VF-4,FT-0,MK-21a,0.9,0.9,1.2,as ST-25Y
-2027-01-07,Thu,Audrey,lab bench,hand,FT-0,MK-06a MK-03s MK-19b MK-21a,2.8,3.1,4.4,"none beyond the lab's rules (no laser, no powder)"
-2027-01-07,Thu,Josh,117 EB,ST-25Y,FT-0,MK-03s MK-19b MK-21a,2.2,2.2,3.0,117 EB open (semester hours from Jan 6); a 117 EB lab assistant runs or signs off the Haas. Outside posted hours: permission from the lab's supervisor or Dave Laws
-2027-01-07,Thu,Josh,117 EB,VF-4,FT-0,MK-19b MK-21a,1.8,1.8,2.4,as ST-25Y
-2027-01-07,Thu,Ronnie,117 EB,DM-1,FT-1,MK-15c,1.0,2.4,3.5,as ST-25Y
-2027-01-07,Thu,Ronnie,lab bench,hand,FT-0,MK-21a,0.1,0.1,0.2,"none beyond the lab's rules (no laser, no powder)"
-2027-01-08,Fri,Audrey,117 EB,DM-1,FT-1,MK-15c,0.5,1.1,1.7,as ST-25Y
-2027-01-08,Fri,Audrey,lab bench,hand,FT-1,MK-15c,0.1,0.2,0.4,"none beyond the lab's rules (no laser, no powder)"
+2027-01-07,Thu,Audrey,117 EB,DM-1,FT-1,MK-15c,1.3,3.2,4.8,as ST-25Y
+2027-01-07,Thu,Josh,117 EB,ST-25Y,FT-0,MK-06a MK-03s,1.9,2.1,3.3,117 EB open (semester hours from Jan 6); a 117 EB lab assistant runs or signs off the Haas. Outside posted hours: permission from the lab's supervisor or Dave Laws
+2027-01-07,Thu,Josh,lab bench,hand,FT-0,MK-06a MK-03s,0.8,1.1,1.7,"none beyond the lab's rules (no laser, no powder)"
+2027-01-07,Thu,Ronnie,117 EB,DM-1,FT-1,MK-15c,0.1,0.3,0.4,as ST-25Y
+2027-01-07,Thu,Ronnie,lab bench,hand,FT-1,MK-15c,0.1,0.2,0.4,"none beyond the lab's rules (no laser, no powder)"
 2027-01-05,Tue,Chris,CB 154,assembly,S1,"S1: unpack; bench, frame and fiber mast",,5.5,,none until the laser or powder is involved
 2027-01-05,Tue,Josh,CB 154,assembly,S1,"S1: unpack; bench, frame and fiber mast",,6.5,,none until the laser or powder is involved
 2026-12-22,Tue,Josh,CB 154,assembly,S1,"Cabinet: DIN rails cut and loaded (breaker, terminals, end brackets, ground blocks), labeled and pre-wired on the bench before the enclosure comes",,5.0,,none until the laser or powder is involved
 2027-01-05,Tue,Josh,CB 154,assembly,S1,"Control cabinet: back panel in the enclosure, supplies, relays and the Pi I/O node wired and checked on the bench",,0.5,,none until the laser or powder is involved
 2027-01-05,Tue,Audrey,CB 154,assembly,S1,"Control cabinet: back panel in the enclosure, supplies, relays and the Pi I/O node wired and checked on the bench",,7.0,,none until the laser or powder is involved
-2027-01-07,Thu,Ronnie,CB 154,assembly,S1,"Control cabinet: back panel in the enclosure, supplies, relays and the Pi I/O node wired and checked on the bench",,1.5,,none until the laser or powder is involved
+2027-01-07,Thu,Josh,CB 154,assembly,S1,"Control cabinet: back panel in the enclosure, supplies, relays and the Pi I/O node wired and checked on the bench",,0.7,,none until the laser or powder is involved
+2027-01-07,Thu,Audrey,CB 154,assembly,S1,"Control cabinet: back panel in the enclosure, supplies, relays and the Pi I/O node wired and checked on the bench",,0.8,,none until the laser or powder is involved
 2027-01-04,Mon,Chris,CB 154,assembly,FT-0,"Gas panel: regulator, valves, tees and fittings on its board, ready to leak-check (no argon until the room's O2 monitor is up)",,6.0,,none until the laser or powder is involved
 2027-01-08,Fri,Chris,CB 154,assembly,S1,"S1: laser and optics on the bench, the cabinet connected",,4.0,,none until the laser or powder is involved
 2027-01-08,Fri,Josh,CB 154,assembly,S1,"S1: laser and optics on the bench, the cabinet connected",,4.0,,none until the laser or powder is involved

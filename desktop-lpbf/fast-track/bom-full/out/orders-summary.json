@@ -15,7 +15,7 @@
   },
   "D shop time and services": {
    "rows": 2,
-   "usd": 10491.28
+   "usd": 10501.47
   }
  },
  "by_group": {
@@ -41,14 +41,14 @@
   },
   "shop time (not an order)": {
    "rows": 1,
-   "usd": 9691.28
+   "usd": 9701.47
   }
  },
- "total_usd": 81712.3,
+ "total_usd": 81722.49,
  "made_pieces_FT-1": 64,
  "made_here": 26,
  "bought_outside": 38,
- "hours_here": 116.0,
+ "hours_here": 116.1,
  "hours_bench_on_bought": 33.1,
  "bom_shop_route_usd": 82006.78,
  "bom_outside_route_usd": 75374.84,
@@ -1168,7 +1168,7 @@
    "item": "Room O2-deficiency monitor",
    "group": "wait",
    "via": "ME Orders",
-   "order_list_usd": 747.45,
+   "order_list_usd": 553.5,
    "estimate": "",
    "bom_rows": 1,
    "bom_usd": 553.5

@@ -263,7 +263,7 @@ rounds anything over $1,000 to the nearest $500.
 - **CNC pieces bought outside, since the shops are closed Dec 18 - Jan 5** (section 5b):
   - MK-09c, MK-09g from SendCutSend ($627.36): in hand Dec 23 if the office places it by 12:00 PM PT (1 pm Mountain) Friday, or Tue Dec 22 on the card by 1 pm Mountain Thursday.
   - MK-02a, MK-02b, MK-04, MK-05, MK-07, MK-03 from Xometry, quote Q45-2968-7519 (Dec 17): about $1,500 on the cheapest tier, economy (made outside the US), in hand about Jan 5 through the office or a day sooner on the card, at the same price. Set MK-05's quantity to 10 on the quote before checkout.
-  - The shop keeps MK-22b, MK-10a, MK-10c, MK-06a, MK-03s, MK-19b, MK-21a, MK-15c for January.
+  - The shop keeps MK-22b, MK-10a, MK-10c, MK-31, MK-06a, MK-03s, MK-15c for January.
 - **Can't be in hand by Wed Jan 6, even if approved on Dec 17:**
   - **B10** (80/20 knee braces): in hand about Thu Jan 7 at the high end of the lead, against S1's Mon Dec 28.
   - **B2** (the front-post foot plates): in hand about Thu Jan 7 at the high end of the lead, against S1's Mon Dec 28.
@@ -713,7 +713,7 @@ check the total at checkout. The other pieces keep their Dec 11 quotes.
 | MK-02b Window retaining flange Ø120… | S2 | Xometry, economy | 1 | $194.57 (Dec 17) | Thu Dec 17, on quote Q45-2968-7519 | about Tue Jan 5 | about Mon Jan 4 | deburr and check | economy arrives about Tue Jan 5 for $195; the shop would finish it Thu Jan 7, after Jan 6, for 3.9 h |
 | MK-04 Heater plate | FT-0 | Xometry, economy | 1 | $222.23 (Dec 17) | Thu Dec 17, on quote Q45-2968-7519 | about Tue Jan 5 | about Mon Jan 4 | deburr and check | economy arrives about Tue Jan 5 for $222; the shop would finish it Fri Jan 8, after Jan 7, for 7.0 h |
 | MK-05 Substrate discs (10) | FT-0 | Xometry, economy | 10 | $268.17 (Dec 17) | Thu Dec 17, on quote Q45-2968-7519 | about Tue Jan 5 | about Mon Jan 4 | deburr and check | economy arrives about Tue Jan 5 for $268; the shop would finish it Fri Jan 8, after Jan 7, for 5.1 h |
-| MK-07 Rod gland plate, 2 x AS568-112 rod seals | FT-0 | Xometry, economy | 1 | $203.46 (Dec 17) | Thu Dec 17, on quote Q45-2968-7519 | about Tue Jan 5 | about Mon Jan 4 | deburr and check | economy arrives about Tue Jan 5 for $203; the shop would finish it Fri Jan 8, after Jan 7, for 6.1 h |
+| MK-07 Rod gland plate, 2 x AS568-112 rod seals | FT-0 | Xometry, economy | 1 | $203.46 (Dec 17) | Thu Dec 17, on quote Q45-2968-7519 | about Tue Jan 5 | about Mon Jan 4 | deburr and check | economy arrives about Tue Jan 5 for $203; the shop would finish it Mon Jan 11, after Jan 7, for 6.1 h |
 | MK-03 Well block, 40.00 H7 bore | FT-0 | Xometry, economy | 1 | $250.57 (Dec 17) | Thu Dec 17, on quote Q45-2968-7519 | about Tue Jan 5 | about Mon Jan 4 | deburr and check | economy arrives about Tue Jan 5 for $251; the shop would finish it Fri Jan 8, after Jan 7, for 5.4 h |
 
 Kept for the shop in January (117 EB from Wed Jan 6):
@@ -721,10 +721,9 @@ Kept for the shop in January (117 EB from Wed Jan 6):
 - **MK-22b** Collimator adapter on the hurrySCAN's input plate: 84 mm… (S1, 5.2 h expected): its bore is cut to the collimator's measured diameter + 0.10 (the drawing), and the collimator comes with the laser (L1, about Dec 30).
 - **MK-10a** Beam tube center section, long (box), Ø95 (108.9 long)… (S2, 6.6 h expected): the shop finishes it Thu Jan 7, 1 working day after Jan 6; the cheapest Xometry tier in time costs about $1,000.
 - **MK-10c** Lens collar with the tube's upper spigot Ø87 (box) (S2, 5.4 h expected): the shop finishes it Thu Jan 7, 1 working day after Jan 6; the cheapest Xometry tier in time costs $708.
+- **MK-31** Dump stand: Ø88.9 x 6 plate on three Ø12 x 22 legs and an… (S2, 3.7 h expected): the shop finishes it Thu Jan 7, 1 working day after Jan 6.
 - **MK-06a** Piston rod, box (84.6 long) (FT-0, 6.4 h expected): the shop finishes it Fri Jan 8, 1 working day after Jan 7; the cheapest Xometry tier in time costs $688.
 - **MK-03s** Macor standoffs (4) (FT-0, 2.2 h expected): the shop finishes it Fri Jan 8, 1 working day after Jan 7.
-- **MK-19b** Camera port block: Ø50 flange, Ø30.5 boss bored Ø23 along… (FT-0, 3.4 h expected): the shop finishes it Fri Jan 8 (anodized after first tracks), 1 working day after Jan 7; the cheapest Xometry tier in time costs about $2,500.
-- **MK-21a** Light-port block: 46 x 46 x 6 flange, Ø36 boss bored Ø22… (FT-0, 3.5 h expected): the shop finishes it Mon Jan 11 (anodized after first tracks), 2 working days after Jan 7; the cheapest Xometry tier in time costs about $1,500.
 - **MK-15c** Rod-end block: rod clamp, lead pocket, AE face (FT-1, 6.8 h expected): the shop finishes it Mon Jan 11, by Jan 11; Xometry's economy ($244, about Jan 11) is the fallback if January's shop time runs short.
 
 ## 6. Stock for the pieces made in the shop

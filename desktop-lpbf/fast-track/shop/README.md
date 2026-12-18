@@ -36,10 +36,10 @@ in 117 EB from Jan 6.
 
 ## Short answer
 
-- **Every made piece has a route on the listed machines**: 79 pieces, 195 steps. Every step fits its machine's
+- **Every made piece has a route on the listed machines**: 80 pieces, 198 steps. Every step fits its machine's
   envelope and takes a material the machine accepts ([`out/checks.md`](out/checks.md)).
 - **The recommended mix** ([`out/routes.md`](out/routes.md), [`out/queue.md`](out/queue.md)):
-  - **47 pieces made here:** 21 on the ST-25Y, 13 on the DM-1, 6 that start on the VF-4 (it does the tilted and
+  - **48 pieces made here:** 21 on the ST-25Y, 14 on the DM-1, 6 that start on the VF-4 (it does the tilted and
     slitting steps for 4 more), 4 on the H2D, 2 on the Pro 404 router, and 1 at the bench.
   - **30 cut outside:** 23 flat plates at OSH Cut and SendCutSend, as the BYU-built study has them, and the 7 bent
     sheet pieces. That is $938 at the low end of the study's best quotes.
@@ -74,14 +74,14 @@ in 117 EB from Jan 6.
 
   | Mix | To FT-1's first coupons | Every piece (low-high) |
   |---|---:|---:|
-  | Recommended | **104 h** | 241 h (139-360) |
-  | Everything on the list's machines | 164 h | 315 h (157-473) |
+  | Recommended | **108 h** | 244 h (141-366) |
+  | Everything on the list's machines | 168 h | 319 h (159-478) |
 
-  For the recommended mix, the 104 h to FT-1 split as follows:
+  For the recommended mix, the 108 h to FT-1 split as follows:
 
   | ST-25Y | DM-1 | VF-4 | Bench | CAM |
   |---:|---:|---:|---:|---:|
-  | 19 | 13 | 8 | 31 | 34 |
+  | 19 | 14 | 8 | 31 | 36 |
 
   The H2D prints for 7.7 h unattended. The CAM figure is the fab model's allowance for writing programs fresh. The mill
   programs are already posted, so for them CAM means a Haas post and a prove-out. The ST-25Y's programs are still to
@@ -133,7 +133,7 @@ The posted programs ([`../fab/gcode/`](../fab/gcode/), [`../fab/out/setup-sheets
 were written for "a Haas VF-4 class 3-axis mill (8100 rpm)" ([`../fab/tools.py`](../fab/tools.py)). They run on either
 machine as they are: the DM-1 is also 40 taper and spins to 10,000 rpm. Two things are still open from round 3: a Haas post, and a prove-out on the control's graphics.
 
-- **DM-1 (13 here):**
+- **DM-1 (14 here):**
   - the small and medium pieces;
   - the T3 bed's milled pieces;
   - MK-03's Ø40 H7 bore, with a fine boring head as the fab plan has it. An 80 mm square block doesn't suit a
@@ -262,8 +262,8 @@ fixtures help. [`out/queue.md`](out/queue.md) lists each state's pieces by machi
 | State | Comes off | Assembly, and what the shop changes |
 |---|---|---|
 | **S1**, the optics bench (pieces by working day 4) | DM-1: angle brackets MK-09c, gussets MK-09g, collimator adapter MK-22b. H2D: target stand MK-18a. Vendor: deck MK-01, head plates MK-09a/d/e/f, target plate MK-18b, coaxial branch plate MK-22a | 80/20 frame (bought cut), head plate, gussets and far-side support on both cross-beams, then the scan head, the collimator adapter on its input plate, the coaxial branch, and the guide-laser target at the powder plane. The deck MK-01 is there from S1 and moves onto the box's panel studs in S2. Measure the collimator's Ø27 before MK-22b is bored (fab plan) |
-| **S2**, full power into the dump (day 5.5) | VF-4: the box's holes; lens collar MK-10c; the tube's seams. ST-25Y: window ring MK-02a and flange MK-02b, tube ends MK-10a. Vendor: clamp ring MK-02c, slide holder MK-02d/e. The dump stand MK-31 isn't in `fab/parts.py` yet: its legs on the ST-25Y, its plate on the DM-1 | cut the box first (VF-4); window stack on the door; collar on the lens; the half-shells on their spigots with the toggle clamps; the dump on its stand; interlocks wired and proven |
-| **FT-0**, first tracks (day 10) | ST-25Y: heater plate MK-04, discs MK-05, rod MK-06a, gland MK-07, port blocks MK-19b/21a (then the VF-4 and anodizing), Macor MK-03s. DM-1: well block MK-03. H2D: lead bracket MK-17b, camera foot MK-20a, wedges MK-20c. Vendor: nozzle MK-11a, collector MK-11b, cup MK-16 | **make MK-06a and MK-04 first:** the plate-and-rod (the heater plate on the rod, its cartridges in, their leads potted in the rod's lower end) needs an overnight cure. The well block goes on its Macor standoffs; the plate-and-rod goes down through its bore and the gland in the box's floor, held by the FT-0 collar; the nozzle, collector and cup go beside the block. FT-0 spreads layers by hand with the spreader bar. The port blocks wait on anodizing, so order it as soon as they come off the VF-4 |
+| **S2**, full power into the dump (day 5.5) | VF-4: the box's holes; lens collar MK-10c; the tube's seams. ST-25Y: window ring MK-02a and flange MK-02b, tube ends MK-10a. Vendor: clamp ring MK-02c, slide holder MK-02d/e. The dump stand MK-31: one piece on the DM-1, two setups, its programs posted (issue 495) | cut the box first (VF-4); window stack on the door; collar on the lens; the half-shells on their spigots with the toggle clamps; the dump on its stand; interlocks wired and proven |
+| **FT-0**, first tracks (day 10) | ST-25Y: heater plate MK-04, discs MK-05, rod MK-06a, gland MK-07, port blocks MK-19b/21a (then the VF-4 and anodizing; they wait with the camera and the lights), Macor MK-03s. DM-1: well block MK-03. H2D: lead bracket MK-17b, camera foot MK-20a, wedges MK-20c. Vendor: nozzle MK-11a, collector MK-11b, cup MK-16 | **make MK-06a and MK-04 first:** the plate-and-rod (the heater plate on the rod, its cartridges in, their leads potted in the rod's lower end) needs an overnight cure. The well block goes on its Macor standoffs; the plate-and-rod goes down through its bore and the gland in the box's floor, held by the FT-0 collar; the nozzle, collector and cup go beside the block. FT-0 spreads layers by hand with the spreader bar. The port blocks wait on anodizing, so order it as soon as they come off the VF-4 |
 | **FT-1**, first coupons (day 12) | DM-1: rod-end block MK-15c. Vendor: hopper walls MK-08a/b (riveted and sealed with RTV at the bench, the slit set to 1.5 with a shim), cord clamp MK-08c, arm MK-08d, carriage bracket MK-08e, shield MK-12, piston stage plates MK-15a/b, AE bridge MK-15d | the progression's FT-0 to FT-1 order of work: stage, riser and bracket plate under the box; the rod into the rod-end block; then the recoater stage, shield, arm and hopper on the deck |
 | **FT-1T3**, the T3 bed (after FT-1's first coupons) | ST-25Y: rods MK-06c/d, sleeve MK-29a, Ø25 discs and heater plate MK-29b/c, Macor MK-24s. DM-1: T3 block MK-24 (then wire EDM), heater plate MK-25, substrates MK-26, nozzle MK-27a, collector MK-27c. Pro 404: PEEK plates MK-27b/d. Bench: screen pack MK-27e. Vendor: T3 hopper MK-28a/b, clamp, arm, bracket MK-28c-e, inserts MK-29d, cup MK-30 | the T3 pieces are made while FT-1 runs on the Ø40. The block's wire EDM (6-16 working days out and back) sets the date, so send it first. The PEEK plates are bonded to the nozzle and collector with RTV and their M2 screws, with the screen pack laid in the roof groove |
 | **FT-1V**, the cube (day 17) | VF-4: cube plates MK-13, MK-14, MK-21c, deck MK-01c, collar MK-10d, the short tube's seams. ST-25Y: ring MK-02g, flange MK-02h, drop tube MK-02f, long rod MK-06b, tube ends MK-10b. DM-1: slide holder MK-02i/j, arm MK-08f. Vendor: shield MK-12b | the progression's FT-1 to FT-1V order of work. The long rod is a second plate-and-rod assembly made ahead, potted like MK-06a |
@@ -317,8 +317,7 @@ It reads `../fab/out/pieces.json` and `hours.csv`, `../flat/out/hours_flat.csv`,
   isn't counted. The mill programs still need a Haas post and a prove-out.
 - **The BYU-built study's cost model was not re-run.** Its purchases change by about -$2,700 of outside quotes for the
   10 precision pieces made here, and by +$45 for MK-02b turned. The changes in student hours aren't modeled.
-- **MK-02e and MK-02j are still unresolved** (26.6 mm tall in the model, programs for 10.9; `../fab/README.md`), and
-  MK-31 isn't in `fab/parts.py`.
+- **MK-02e and MK-02j are still unresolved** (26.6 mm tall in the model, programs for 10.9; `../fab/README.md`).
 - **The sheet-metal fallback was checked only on paper,** against the Titan 25T's published capacity and dies. There
   was no test bend, and no check against the plasma table, whose make isn't known yet.
 - **The specs are the makers' published figures, not read off the shop's machines.** Still to read there: the VF-4's
