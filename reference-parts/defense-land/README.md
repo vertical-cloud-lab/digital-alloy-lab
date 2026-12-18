@@ -44,7 +44,10 @@ three on two pages this check couldn't read: SIG's suppressor brochure, which a 
 an SME exhibitor page behind a login. `check_numbers.py` then compares the numbers each cell attributes to a
 source with that source's text. Apart from unit conversions, dates and paywalled full texts, it found two that
 the cited source doesn't state, both fixed: the Jointless Hull machine's print volume now cites the May 2024
-article that gives it, and the mortar blast cone's part reduction is given as counts, eight parts to four.
+article that gives it, and the mortar blast cone's part reduction is given as counts, eight parts to four. The
+same reading of `ANCHORS.md` (`--anchors`, plus a fetch tool for the army.mil pages the script can't read) found
+one more, also fixed: AMC's May 2026 article has planning attendees estimating that its changes "would accelerate
+parts qualification by 60%", which the old text gave as a 60 % cut to the 1,000-day backlog.
 
 <!-- status:begin -->
 **Status (2026-12-18):** catalog rows, reconstructions by grade, and catalog-only rows with their reasons are
@@ -132,7 +135,7 @@ drawings. Photos and the occasional stated mass or size are what set the scale.
 | `rank_print_candidates.py` | scores every reconstruction for printing first (grade, status, FT-1 fit, material) |
 | `make_release_zip.py` | collects every STEP and STL into the release zip and writes `RELEASE_MANIFEST.csv` (file, bytes, sha256) |
 | `check_quotes.py`, `quote_archive.csv` | fetches each cited page and checks that every quote in `catalog_source.jsonl` appears in it word for word; with `--archive` it also checks quotes it can't confirm there against the copy `quote_archive.csv` lists for that page (an Internet Archive snapshot, or the open full text behind a landing page) |
-| `check_numbers.py` | lists numbers that a catalog cell attributes to a source but that the source's cached text doesn't contain (a heuristic: most flags are unit conversions or dates; read each against the source) |
+| `check_numbers.py` | lists numbers that a catalog cell (or, with `--anchors`, a line of `ANCHORS.md`) attributes to a source but that the source's text doesn't contain (a heuristic: most flags are unit conversions or dates; read each against the source) |
 | `_lib/refpart.py`, `_lib/runbuild.py` | shared code copied from the aerospace repository at `561a5fa`: `Dim` records, FT-1 beds and thresholds, the fit search, export, render and the `part.yaml` writer; `runbuild.py` runs builds at most three at a time, each capped at 3 GB. They live in this folder, not in a shared `reference-parts/_lib/`, so the seven field PRs don't collide. Changes: densities for this field's alloys; `export_stl_watertight`, which makes sure every STL is closed (2026-12-18: three models' STLs were open while their STEP solids were valid); and each `RECONSTRUCTION.md` names its STEP and STL instead of linking them, since they are in the release zip, not in git |
 | `edison/` | the ten Edison Scientific literature searches behind the catalog (five topic searches, two gap checks, the allied land forces search, the hypersonic ground-test search and a search of university, laboratory and consortium reports): queries, answers, references, artifacts and full trajectories, with e-mail addresses and phone numbers redacted by `scripts/edison_redact.py` |
 
