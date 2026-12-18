@@ -1309,7 +1309,7 @@
    "id": "8.0025",
    "section": "Weekly, monthly, six-monthly",
    "heading": "Monthly: O₂, leaks, heater leads, module plugs",
-   "say": "Also monthly: bump-test the room oxygen monitor, hold the closed box at +10 mbar for ten minutes, and check the heater leads, the thermocouples and each module's plug. The bump-test kit waits under the cap, so borrow EHS's test gas.",
+   "say": "Also monthly: bump-test the room oxygen monitor, hold the closed box at +10 mbar for ten minutes, and check the heater leads, the thermocouples and each module's plug. Pull request 510 scripts these checks and logs each one. The bump-test kit waits, so borrow EHS's test gas.",
    "visual": {
     "type": "list",
     "title": "Monthly, the rest",
@@ -1354,10 +1354,16 @@
      "k": "Guards against",
      "v": "G3, X2, G4, P2",
      "tag": "source"
+    },
+    {
+     "k": "Scripted",
+     "v": "commission.monthly_checks (PR 510)",
+     "tag": "source"
     }
    ],
    "gap": "Later under the cap: the room O₂ monitor's bump-test kit (S23); until then, EHS's test gas",
    "prs": [
+    510,
     562
    ]
   },

@@ -1316,17 +1316,18 @@ def build_beats():
           F("Time", "30 min", "estimate"), F("Guards against", "O1, O3, L2", "source")])
     beat("Monthly: O₂, leaks, heater leads, module plugs",
          "Also monthly: bump-test the room oxygen monitor, hold the closed box at plus 10 millibar for ten minutes, "
-         "and check the heater leads, the thermocouples and each module's plug. The bump-test kit waits under the "
-         "cap, so borrow EHS's test gas.",
+         "and check the heater leads, the thermocouples and each module's plug. Pull request 510 scripts these "
+         "checks and logs each one. The bump-test kit waits, so borrow EHS's test gas.",
          lst("Monthly, the rest",
              [("Bump-test the room O₂ monitor (kit later: EHS's gas)", "10 min", "estimate"),
               ("Slow leak test: closed box at +10 mbar for 10 min", "15 min", "estimate"),
               ("Heater leads: strain relief; each thermocouple vs a reference", "15 min", "estimate"),
               ("Each module's plug: Powerpole contacts, ID resistor, TC plugs", "", "")]),
          [F("Monthly total", f"about {T_MONTHLY[0]} min", "estimate"), F("Sessions a year", "12 monthly + 2 six-monthly", "estimate"),
-          F("Kit", "Macurco OX-FTK (S23), later", "source"), F("Guards against", "G3, X2, G4, P2", "source")],
+          F("Kit", "Macurco OX-FTK (S23), later", "source"), F("Guards against", "G3, X2, G4, P2", "source"),
+          F("Scripted", "commission.monthly_checks (PR 510)", "source")],
          gap="Later under the cap: the room O₂ monitor's bump-test kit (S23); until then, EHS's test gas",
-         prs=[562])
+         prs=[510, 562])
     beat("Every six months: the analyzer and the chiller",
          "Every six months, span-check the trace analyzer against a certified gas, and change the chiller's "
          "coolant and filter to its maker's schedule. The span gas and a spare cell are now priced; both wait.",
