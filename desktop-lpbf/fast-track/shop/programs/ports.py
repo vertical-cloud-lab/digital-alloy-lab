@@ -66,7 +66,7 @@ DATE = "2026-12-18"
 # FX-3 (Op 1): the column's end (the shoulder the boss's end face seats on) above the A axis at A0, its radius (it
 # bears on the boss's end face between the SM1 thread's Ø26.29 and the boss), the SM1T2 coupler's threaded radius
 # inside the piece, and the plate (1 in. thick, its top face on the A axis; +-50 across, +-75 along A here)
-Z_SH, R_ARB, R_CPL, CPL_IN = 20.0, 14.5, 12.9, 5.6
+Z_SH, R_ARB, R_CPL, CPL_IN = 20.0, 14.5, 12.9, 5.0     # the SM1T2 (12.7 long): 7.7 in the column, 5.0 out
 PLATE = dict(t=25.4, half_w=50.0, half_l=75.0)
 JAW = dict(grip=2.5, step_in=4.0, out=45.0, below=15.0)     # Op 2's soft jaws: grip height, step width, extent
 CLR_FIX = 1.0             # the tool's tip stays this far above a fixture
@@ -646,6 +646,126 @@ def op2(c, G, plan, z_clear, sim_fn):
 
 
 # ----------------------------------------------------------------------------------------------------------------------
+# FX-3: the model and its sheet
+# ----------------------------------------------------------------------------------------------------------------------
+FX3 = dict(L=260.0, W=100.0, T=25.4, end_t=30.0, end_h=70.0, col_d=29.0, col_h=Z_SH, thread_l=8.0, cpl_l=12.7,
+           cpl_d=26.29, screw="M8 x 25 socket head from below, into a 12 deep tap in the column's base")
+
+
+def fx3_solids():
+    """FX-3 at A0 in the rotary programs' G54: X along A (0 at the column's axis), Z up, the plate's top face on the
+    A axis (Z 0)"""
+    import cadquery as cq
+    f = FX3
+    out = {}
+    plate = cq.Workplane("XY").box(f["L"], f["W"], f["T"]).translate((0, 0, -f["T"] / 2))
+    plate = plate.cut(cq.Workplane("XY").circle(4.5).extrude(f["T"] + 2).translate((0, 0, -f["T"] - 1)))
+    plate = plate.cut(cq.Workplane("XY").circle(7.5).extrude(8.5).translate((0, 0, -f["T"] - 0.1)))
+    out["FX-3a plate"] = plate
+    for sgn, name in ((-1, "FX-3b end block, faceplate side (bolted to the rotary's faceplate)"),
+                      (1, "FX-3c end block, tailstock side (60 deg center hole on the A axis)")):
+        x0 = sgn * (f["L"] / 2 + f["end_t"] / 2)
+        blk = cq.Workplane("XY").box(f["end_t"], f["W"], f["end_h"]).translate((x0, 0, -f["end_h"] / 2 + 20.0))
+        if sgn > 0:
+            blk = blk.cut(cq.Workplane("YZ").circle(3.0).extrude(8.0).translate((x0 + f["end_t"] / 2 - 8.0, 0, 0)))
+        out[name] = blk
+    col = cq.Workplane("XY").circle(f["col_d"] / 2).extrude(f["col_h"])
+    col = col.cut(cq.Workplane("XY").circle(f["cpl_d"] / 2).extrude(f["thread_l"] + 0.1).translate(
+        (0, 0, f["col_h"] - f["thread_l"])))
+    col = col.cut(cq.Workplane("XY").circle(3.4).extrude(12.0))
+    out["FX-3d column, SM1 internal thread 1.035-40 x %.0f deep in its end" % f["thread_l"]] = col
+    cpl = cq.Workplane("XY").circle(f["cpl_d"] / 2).circle(12.0).extrude(f["cpl_l"]).translate(
+        (0, 0, f["col_h"] + CPL_IN - f["cpl_l"]))
+    out["Thorlabs SM1T2 coupler (bought), %.1f out of the column" % CPL_IN] = cpl
+    return out
+
+
+def draw_fx3(path, cases):
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    from matplotlib.patches import Rectangle, Polygon
+    f = FX3
+    fig, axs = plt.subplots(1, 2, figsize=(15, 6.2), gridspec_kw=dict(width_ratios=[1.5, 1]))
+    ax = axs[0]
+    ax.add_patch(Rectangle((-f["L"] / 2 - f["end_t"] - 60, -80), 60, 160, fc="#bbb", ec="k"))
+    ax.text(-f["L"] / 2 - f["end_t"] - 30, 0, "rotary's\nfaceplate", ha="center", va="center", fontsize=8)
+    ax.add_patch(Rectangle((-f["L"] / 2, -f["T"]), f["L"], f["T"], fc="#9fb3c8", ec="k"))
+    for sgn in (-1, 1):
+        x0 = -f["L"] / 2 - f["end_t"] if sgn < 0 else f["L"] / 2
+        ax.add_patch(Rectangle((x0, 20.0 - f["end_h"]), f["end_t"], f["end_h"], fc="#9fb3c8", ec="k"))
+    ax.plot([f["L"] / 2 + f["end_t"], f["L"] / 2 + f["end_t"] + 30], [0, 0], "k-", lw=2)
+    ax.text(f["L"] / 2 + f["end_t"] + 32, 4, "tailstock's\nlive center", fontsize=8)
+    ax.add_patch(Rectangle((-f["col_d"] / 2, 0), f["col_d"], f["col_h"], fc="#7d93ad", ec="k"))
+    ax.add_patch(Rectangle((-f["cpl_d"] / 2, f["col_h"]), f["cpl_d"], CPL_IN, fc="#333", ec="k"))
+    c = cases["MK-21a@30.0"]
+    Ls = c["s_end"] - c["s_bot"]
+    ax.add_patch(Rectangle((-c["collar"] / 2, f["col_h"]), c["collar"], Ls, fc="#f2e6cf", ec="#a0703c", ls="--"))
+    ax.text(0, f["col_h"] + Ls / 2, "%s's turned body\n(%s), boss end down" % (c["pid"], c["lathe"]), ha="center",
+            va="center", fontsize=8)
+    ax.axhline(0, color="r", lw=0.6, ls="-.")
+    ax.text(-f["L"] / 2 + 5, 3, "A axis (G54 Y0 Z0)", color="r", fontsize=8)
+    ax.set_aspect("equal")
+    ax.set_xlim(-f["L"] / 2 - f["end_t"] - 70, f["L"] / 2 + f["end_t"] + 80)
+    ax.set_ylim(-90, 95)
+    ax.set_xlabel("machine X (mm), along A; G54 X0 = the column's axis")
+    ax.set_title("FX-3 at A0, seen from the front (-Y): plate %.0f x %.0f x %.1f, end blocks %.0f x %.0f x %.0f, "
+                 "column Ø%.0f x %.0f" % (f["L"], f["W"], f["T"], f["end_t"], f["W"], f["end_h"], f["col_d"],
+                                         f["col_h"]), fontsize=9)
+    ax = axs[1]
+    c = cases["MK-19b@33.9"]
+    G = Geo(c)
+    mount, _, Yc, Zf = op1_frame(G)
+
+    def poly(pts_local, **kw):
+        P = mount(np.array(pts_local, float), -c["tilt"])
+        ax.add_patch(Polygon(P[:, 1:], closed=True, **kw))
+
+    a, ap = G.axis, np.array([0.0, G.ca, -G.sa])
+    se = c["s_end"]
+    rect = lambda s0, s1, r: [s0 * a + r * ap, s1 * a + r * ap, s1 * a - r * ap, s0 * a - r * ap]
+    poly(rect(se + Z_SH, se + Z_SH + f["T"], f["W"] / 2), fc="#9fb3c8", ec="k")
+    poly(rect(se, se + Z_SH, f["col_d"] / 2), fc="#7d93ad", ec="k")
+    poly(rect(c["s_bot"], c["s_c1"], c["collar"] / 2), fc="#f2e6cf", ec="#a0703c", ls="--")
+    poly([(0, -c["R_fl"], 0), (0, c["R_fl"], 0), (0, c["R_fl"], c["t"]), (0, -c["R_fl"], c["t"])], fc="#c8c8cc", ec="k")
+    te = math.tan(G.e) * c["rb"]
+    poly([te * a + c["rb"] * ap, se * a + c["rb"] * ap, se * a - c["rb"] * ap, -te * a - c["rb"] * ap],
+         fc="#c8c8cc", ec="k")
+    ax.axhline(Zf, color="g", lw=0.8)
+    ax.text(Yc + 30, Zf + 2, "sealing face Z%.2f at A%.2f" % (Zf, -c["tilt"]), color="g", fontsize=8)
+    ax.plot([0], [0], "r+", ms=12)
+    ax.text(2, -6, "A axis", color="r", fontsize=8)
+    ax.set_aspect("equal")
+    ax.set_xlabel("machine Y (mm)")
+    ax.set_ylabel("machine Z (mm)")
+    ax.set_title("op 1 of MK-19b (box, 33.9°) at A%.3f, seen along +X: the turned body (dashed), the block (gray)"
+                 % -c["tilt"], fontsize=9)
+    ax.set_xlim(-60, 90)
+    ax.set_ylim(-45, 75)
+    import textwrap
+    fig.suptitle(textwrap.fill("FX-3, the port blocks' arbor on the rotary (issue 486), 6061. The piece screws onto a "
+                               "Thorlabs SM1T2 in the column's SM1 thread (%.1f out) until the boss's end face seats "
+                               "on the column's end, %.0f above the A axis. The column: %s." % (CPL_IN, Z_SH,
+                                                                                            FX3["screw"]), 150),
+                 fontsize=9)
+    fig.tight_layout()
+    fig.savefig(path, dpi=100)
+    plt.close(fig)
+
+
+def make_fx3(cases):
+    import cadquery as cq
+    d = HERE / "fixtures"
+    sol = fx3_solids()
+    asm = cq.Assembly()
+    for name, w in sol.items():
+        asm.add(w, name=name.split(" ")[0] + "_" + str(len(asm.children)))
+    asm.save(str(d / "FX-3.step"))
+    draw_fx3(d / "FX-3.png", cases)
+    return list(sol)
+
+
+# ----------------------------------------------------------------------------------------------------------------------
 # the check
 # ----------------------------------------------------------------------------------------------------------------------
 def grid_for(G, h, box=None):
@@ -734,6 +854,10 @@ def summarize(res):
 def main():
     want = [a for a in sys.argv[1:] if not a.startswith("-")]
     cases = load_cases()
+    if "--fx3" in sys.argv or not want:
+        print("FX-3:", make_fx3(cases))
+        if "--fx3" in sys.argv and not want:
+            return
     OUTD.mkdir(exist_ok=True)
     PLOTS.mkdir(parents=True, exist_ok=True)
     js = OUTJ / "ports.json"
