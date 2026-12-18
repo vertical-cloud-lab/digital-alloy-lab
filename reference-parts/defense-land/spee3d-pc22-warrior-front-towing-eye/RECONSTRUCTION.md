@@ -2,7 +2,7 @@
 
 Front towing eye of the British Army's Warrior infantry fighting vehicle: bolted to the hull front, it takes the tow bar or shackle used to recover a damaged, immobile vehicle. Printed with the HEMTT shackle in a combined 8 hours at Project Convergence 2022, then heat treated and machined on site (S1).
 
-Catalog row `spee3d-pc22-warrior-front-towing-eye` in [`../catalog.md`](../catalog.md). Process Cold spray AM (SPEE3D WarpSPEE3D), heat treated and machined, material Al 6061. **Fidelity D**: shape and proportions read from SPEE3D's photo of the machined part (S1): a base plate with counterbored holes along its long edges and a central lug with a sloped front and a machined pin bore. No dimension is published; the size is set so the as-printed volume matches the stated 6 kg print weight, and the gloves beside the as-sprayed part only bound it to 190-320 mm (+-25 %).
+Catalog row `spee3d-pc22-warrior-front-towing-eye` in [`../catalog.md`](../catalog.md). Process Cold spray AM (SPEE3D WarpSPEE3D), heat treated and machined, material Al 6061. **Fidelity D**: shape and proportions read from SPEE3D's photo of the machined part (S1): a base plate with counterbored holes along its long edges and a central lug with a sloped front and a machined pin bore. No dimension is published; the size is set so the as-printed volume matches the stated 6 kg print weight with a 20 % allowance, and the gloves beside the as-sprayed part bound it to under about 320 mm (+-25 %).
 
 Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its source), [`spee3d-pc22-warrior-front-towing-eye.step`](spee3d-pc22-warrior-front-towing-eye.step), [`spee3d-pc22-warrior-front-towing-eye.stl`](spee3d-pc22-warrior-front-towing-eye.stl), [`part.yaml`](part.yaml), [`render.png`](render.png). Rebuild with `python build.py` in the CadQuery environment.
 
@@ -22,7 +22,8 @@ No third-party image that is not public domain or openly licensed is committed; 
 1. S1's machined-part photo gives the proportions as ratios of the base length: base width 0.62, plate thickness
    0.09, lug thickness 0.34, lug height 0.50, pin bore 0.17; four counterbored holes along the visible long edge.
 2. The size is set so the as-printed volume (about 20 % over the machined volume) matches the stated 6 kg print
-   weight in Al 6061 (2220 cm3): a 250 mm base. The gloves beside the as-sprayed part in S1 bound it to 190-320 mm.
+   weight in Al 6061 (2220 cm3) with about 20 % allowance: a 280 mm base. The gloves beside the as-sprayed part in
+   S1 suggest up to about 320 mm.
 3. The lug rises from the front edge on a slope to a rounded top carrying the bore near the back, as in S1.
 
 ## Dimensions
@@ -62,10 +63,10 @@ No third-party image that is not public domain or openly licensed is committed; 
   - D40 (39.8 mm, 15 mm tall): largest scale 0.107 (up axis z, height 140.0 mm)
   - D25 (24.8 mm, 15 mm tall): largest scale 0.074 (up axis y, height 173.6 mm)
 - Fine features: none flagged
-- Full-size section that fits: the lug top with the pin bore: about 85 x 90 x 11 mm slices, or the whole eye at 0.34x on the T3 plate
+- Full-size section that fits: the lug top with the pin bore: an 11 mm slice about 95 x 60 mm across the bore, flat on the T3 plate
 
 ## Printing it on FT-1
 
-At about 250 x 155 x 125 mm the towing eye needs about 0.1x to fit FT-1's beds whole. Useful pieces: the lug's
+At about 280 x 174 x 140 mm the towing eye needs about 0.1x to fit FT-1's beds whole. Useful pieces: the lug's
 top with the pin bore at full size, sliced to 11 mm builds, or a 0.3-0.35x whole eye on the D40 plate (15 mm build
 height limits it). The real part is cold-sprayed Al 6061; AlSi10Mg is the LPBF stand-in.

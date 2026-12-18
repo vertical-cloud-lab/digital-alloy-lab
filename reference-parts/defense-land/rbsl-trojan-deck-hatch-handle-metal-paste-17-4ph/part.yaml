@@ -1,0 +1,201 @@
+slug: rbsl-trojan-deck-hatch-handle-metal-paste-17-4ph
+part: Trojan armored engineer vehicle deck hatch handle (locking lever), printed by Metal Paste Deposition in 17-4PH
+  stainless steel
+catalog_id: rbsl-trojan-deck-hatch-handle-metal-paste-17-4ph
+generated_utc: '2026-12-18T03:01:31Z'
+fidelity:
+  grade: D
+  reason: 'the shape is read from the one public photo (S1: the handle fitted on a vehicle deck, oblique), but nothing
+    of known size is in the frame. The scale (about 0.11 mm/px, +-30 %) comes from the lanyard cable and its crimped
+    ferrule, whose sizes are assumed, so every length is an estimate: the photo fixes proportions, not size. No
+    dimension is published.'
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: Metal Paste Deposition (Rapidia paste extrusion, then sintering), painted
+material: 17-4PH
+sources:
+  S1:
+    title: Huge opportunities but no hype (fonmag, Formnext magazine)
+    org: Mesago Messe Frankfurt (Formnext); images from Rheinmetall BAE Systems Land
+    date: '2026-09-09'
+    url: https://formnext.mesago.com/frankfurt/en/industry-insights/fonmag/fonmag_articles_new/huge-opportunities-but-no-hype.html
+    license: copyrighted, cited only (photo kept out of the repo)
+    used_for: 'photo ''Trojan deck hatch handle manufactured using Metal Paste Deposition in 17-4PH Stainless Steel.
+      Image: RBSL'' (Media-06.jpg, 1900 x 1069 px): the orange-painted lever fitted over a pivot with a round cap
+      and three washers on top, a lanyard cable with a crimped ferrule under the hub and a steel stop block beside
+      the long arm''s end; the shape, proportions and the assumed scale are read from it'
+  S2:
+    title: 3D printing bolsters tank production amid new UK investments
+    org: 3D Printing Industry
+    date: '2025-01-15'
+    url: https://3dprintingindustry.com/news/3d-printing-bolsters-tank-production-amid-new-uk-investments-235670/
+    license: copyrighted, cited only
+    used_for: 'context: RBSL''s printed spares fitted to Panther, Warrior, Challenger 2 and Titan vehicles; RBSL
+      leads their design, testing and qualification (no geometry)'
+dimensions:
+  scale:
+    value: 0.11
+    unit: mm/px
+    source: 'S1: lanyard about 30 px thick (3 mm coated wire rope, est.) and its crimped ferrule about 75 px across
+      (8 mm, est.); the washers then read about 2.5 mm thick each'
+    uncertainty: +-30 %
+    note: sets every length below
+  hub_od:
+    value: 54.0
+    unit: mm
+    source: 'S1: hub 490 px across at 0.11 mm/px'
+    uncertainty: +-30 %
+  hub_h:
+    value: 33.0
+    unit: mm
+    source: 'S1: hub''s front silhouette 260 px tall, over cos 30 deg'
+    uncertainty: +-35 %
+    note: the hub stands about 22 mm below the long arm's underside; the arms are flush with its top
+  bore:
+    value: 30.0
+    unit: mm
+    source: 'est.: pivot bore under the round cap (cap about 51 mm across in S1); not visible'
+    uncertainty: +-30 %
+  long_arm:
+    value: 113.0
+    unit: mm
+    source: 'S1: 950 px from the hub''s center to the long arm''s end, over cos 22 deg'
+    uncertainty: +-30 %
+  arm_w:
+    value: 44.0
+    unit: mm
+    source: 'S1: the long arm''s top face reads 185 px deep, over sin 30 x cos 22 deg'
+    uncertainty: +-35 %
+  arm_t:
+    value: 11.0
+    unit: mm
+    source: 'S1: the long arm''s front face reads about 88 px tall below the end block, over cos 30 deg'
+    uncertainty: +-35 %
+  block_x0:
+    value: 45.0
+    unit: mm
+    source: 'S1: the end block''s inner face sits about 410 px out from the hub''s center'
+    uncertainty: +-30 %
+  block_h:
+    value: 13.0
+    unit: mm
+    source: 'S1: the end block''s front face reads about 100 px tall above the arm''s, over cos 30 deg; flush with
+      the arm''s front, back and end faces'
+    uncertainty: +-35 %
+  short_arm:
+    value: 86.0
+    unit: mm
+    source: 'S1: 725 px from the hub''s center to the short arm''s tip, over cos 22 deg'
+    uncertainty: +-30 %
+  short_w_root:
+    value: 40.0
+    unit: mm
+    source: 'S1: the short arm is a little narrower than the long arm at the hub'
+    uncertainty: +-35 %
+  short_w_tip:
+    value: 32.0
+    unit: mm
+    source: 'S1: it tapers toward the tip'
+    uncertainty: +-35 %
+  short_t_root:
+    value: 22.0
+    unit: mm
+    source: 'S1: the short arm''s front face reads about 195 px tall at the hub, over cos 30 deg'
+    uncertainty: +-35 %
+  short_t_tip:
+    value: 10.0
+    unit: mm
+    source: 'S1: about 90 px tall at the tip, over cos 30 deg'
+    uncertainty: +-35 %
+  tip_twist:
+    value: 12.0
+    unit: deg
+    source: 'S1: the tip''s flattened top face is tilted up toward the back (read by eye)'
+    uncertainty: +-8 deg
+  root_dip:
+    value: 0.5
+    unit: mm
+    source: 'S1: the short arm''s top dips a little below the hub''s top beside it (read by eye; also keeps the
+      twisted top face off the hub''s top plane so the two fuse)'
+    uncertainty: +-2 mm
+  tip_top:
+    value: -1.0
+    unit: mm
+    source: 'S1: the tip''s top, on its center line, sits about level with the hub''s top (read by eye)'
+    uncertainty: +-3 mm
+    note: relative to the hub's top
+  tip_trim:
+    value: 2.0
+    unit: mm
+    source: 'S1: the tip''s top face is flat; the twisted section is trimmed 2 mm above the hub''s top (read by
+      eye)'
+    uncertainty: +-3 mm
+    note: relative to the hub's top
+  edge_r:
+    value: 3.0
+    unit: mm
+    source: 'est.: rounded vertical corners at the arm ends, as printed and painted'
+    uncertainty: +-2 mm
+plausible_features:
+- the bore (hidden under the cap and washers) and its size
+- the hub's underside and how far it stands below the arms (only its front is visible)
+- the short arm's twist and its sections, lofted between two rectangles
+- a straight lever (both arms on one line), read from the edge slopes
+- the end rounds
+pins_down:
+- 'a one-piece lever on a vertical pivot: a round hub under a round cap and three washers, a long flat arm with
+  a raised end block that is flush with the arm''s front, back and end faces, and a shorter arm that thins toward
+  a flattened, upturned tip (S1)'
+- the long arm's end rests beside a steel stop block on the deck, and a lanyard loops under the hub (S1)
+- 17-4PH stainless steel by Metal Paste Deposition, the first UK use of Rapidia's process (S1)
+still_guessed:
+- absolute size (the scale is from assumed cable and ferrule sizes)
+- the bore and any key, flat or spring seat inside the hub
+- the arm sections away from the photographed faces
+- whether the lever is bent in plan
+model:
+  bbox_mm:
+  - 199.0
+  - 53.988
+  - 46.0
+  volume_mm3: 167331.4
+  valid_solid: true
+  mass_g_in_original_material: 1305.2
+  mass_g_in_AlSi10Mg: 446.8
+  stl_triangles: 768
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.2391
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 199.0
+      - 53.99
+      height_mm: 46.0
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.1782
+      up_axis: y
+      footprint_dia_mm: 200.85
+      height_mm: 53.99
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.1036
+      up_axis: y
+      footprint_dia_mm: 200.85
+      height_mm: 53.99
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: T3 (112 x 51 mm, 11 mm tall)
+  best_scale: 0.2391
+  fine_features:
+  - none flagged
+  verdict: does not fit full size; best is 0.239x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section)
+files:
+  step: rbsl-trojan-deck-hatch-handle-metal-paste-17-4ph.step
+  stl: rbsl-trojan-deck-hatch-handle-metal-paste-17-4ph.stl
+  render: render.png
+section_suggestion: 'an 11 mm slab of the hub and long arm (z 22 to 33 mm: the arm''s full thickness, the top of
+  the hub with the bore), x -22 to 86 mm, clipped to 47 mm wide, flat on T3'

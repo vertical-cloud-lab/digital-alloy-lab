@@ -1,13 +1,13 @@
 slug: spee3d-pc22-warrior-front-towing-eye
 part: UK Warrior IFV front towing eye, cold-spray printed in Al 6061 at Project Convergence 2022
 catalog_id: spee3d-pc22-warrior-front-towing-eye
-generated_utc: '2026-12-17T21:50:46Z'
+generated_utc: '2026-12-18T03:01:48Z'
 fidelity:
   grade: D
   reason: 'shape and proportions read from SPEE3D''s photo of the machined part (S1): a base plate with counterbored
     holes along its long edges and a central lug with a sloped front and a machined pin bore. No dimension is published;
-    the size is set so the as-printed volume matches the stated 6 kg print weight, and the gloves beside the as-sprayed
-    part only bound it to 190-320 mm (+-25 %).'
+    the size is set so the as-printed volume matches the stated 6 kg print weight with a 20 % allowance, and the
+    gloves beside the as-sprayed part bound it to under about 320 mm (+-25 %).'
   scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
     dimension; D envelope or plausible shape
 process: Cold spray AM (SPEE3D WarpSPEE3D), heat treated and machined
@@ -141,5 +141,5 @@ files:
   step: spee3d-pc22-warrior-front-towing-eye.step
   stl: spee3d-pc22-warrior-front-towing-eye.stl
   render: render.png
-section_suggestion: 'the lug top with the pin bore: about 85 x 90 x 11 mm slices, or the whole eye at 0.34x on the
+section_suggestion: 'the lug top with the pin bore: an 11 mm slice about 95 x 60 mm across the bore, flat on the
   T3 plate'
