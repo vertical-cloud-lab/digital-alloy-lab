@@ -540,6 +540,14 @@ SECTIONS = {
         ('edge-flanges-11mm', "box", dict(x0=-46.0, x1=46.0, y0=5.0, y1=41.0, z0=-17.32, z1=-6.42), 1.0,
          'one long edge of the curved cranial mesh at full size: two fixing flanges and the perforated 1.6 mm sheet'),
     ],
+    "microport-evolution-am-biofoam-tibial-system": [
+        ("tray-and-keel-root-11mm", "box", dict(x0=-35.5, x1=35.5, y0=-26.0, y1=20.3, z0=-7.9, z1=3.1), 1.0,
+         TRAY.format(7.9)),
+    ],
+    "choicespine-harrier-sa-lumbar-interbody": [
+        ("lower-slab-11mm", "box", dict(x0=-18.5, x1=18.5, y0=-14.5, y1=14.5, z0=-6.6, z1=4.3), 1.0,
+         'the lower 10.9 mm of the titanium spacer over its whole 36 x 28 mm footprint: the graft window, one toothed endplate and the lower screw holes'),
+    ],
 }
 
 

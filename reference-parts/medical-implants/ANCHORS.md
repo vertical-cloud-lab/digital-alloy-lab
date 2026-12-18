@@ -9,7 +9,7 @@ Network News.
 
 | | 1. Porous titanium interbody cage | 2. Porous acetabular shell | 3. Patient-specific implant |
 |---|---|---|---|
-| Reference products here | [Tritanium PL](stryker-tritanium-pl-cage/RECONSTRUCTION.md), [Tritanium C](stryker-tritanium-c-anterior-cervical-cage/RECONSTRUCTION.md), [4WEB ASTS](4web-anterior-spine-truss-system-asts/RECONSTRUCTION.md), 116 more cages in the catalog | [Trident II Tritanium](stryker-trident-ii-tritanium-acetabular-shell/RECONSTRUCTION.md), [Delta TT](limacorporate-delta-tt-acetabular-cup/RECONSTRUCTION.md), [Mpact 3D Metal](medacta-mpact-3d-metal-acetabular-shell/RECONSTRUCTION.md), 18 more shells and cups | [talus spacer (HDE)](additive-orthopaedics-patient-specific-talus-spacer/RECONSTRUCTION.md), [restor3d talus (HDE)](restor3d-total-talus-replacement/RECONSTRUCTION.md), [KLS Martin IPS mandible plates](kls-martin-ips-implants-mandibular-reconstruction/RECONSTRUCTION.md), [Meticuly meshes](meticuly-patient-specific-titanium-mesh-implants/RECONSTRUCTION.md) |
+| Reference products here | [Tritanium PL](stryker-tritanium-pl-cage/RECONSTRUCTION.md), [Tritanium C](stryker-tritanium-c-anterior-cervical-cage/RECONSTRUCTION.md), [4WEB ASTS](4web-anterior-spine-truss-system-asts/RECONSTRUCTION.md), 119 more cages in the catalog | [Trident II Tritanium](stryker-trident-ii-tritanium-acetabular-shell/RECONSTRUCTION.md), [Delta TT](limacorporate-delta-tt-acetabular-cup/RECONSTRUCTION.md), [Mpact 3D Metal](medacta-mpact-3d-metal-acetabular-shell/RECONSTRUCTION.md), 20 more shells and cups | [talus spacer (HDE)](additive-orthopaedics-patient-specific-talus-spacer/RECONSTRUCTION.md), [restor3d talus (HDE)](restor3d-total-talus-replacement/RECONSTRUCTION.md), [KLS Martin IPS mandible plates](kls-martin-ips-implants-mandibular-reconstruction/RECONSTRUCTION.md), [Meticuly meshes](meticuly-patient-specific-titanium-mesh-implants/RECONSTRUCTION.md) |
 | Alloy | Ti-6Al-4V (ELI) | Ti-6Al-4V ELI | CoCr (talus), Ti-6Al-4V and CP Ti (CMF) |
 | US volume | about 455,500 spinal fusion stays a year [A1]; metal in 65 % of interbody procedures [A2] | 635,000 primary hips a year by 2030 [A3] | at most 8,000 patients a year for each HDE indication [A4] |
 | FT-1 | whole cage at full size (T3 or D40), plus its lattice coupon | the 35.7 mm polar cap (D40) and a 10 mm wall coupon, at full size | CMF plates and meshes whole on T3; an 11 mm talus slab on T3 |
@@ -19,8 +19,8 @@ Network News.
 **What it is.** A spacer placed between two vertebrae after the disc is removed. It restores disc height and
 lordosis and holds bone graft while the vertebrae fuse; pedicle screws or a plate usually carry most of the load.
 Printed cages put a stochastic or regular titanium lattice (pores of roughly 300-700 um) at the endplates or through
-the whole body, so bone grows into the implant rather than only around it. The catalog has 119 printed interbody and
-corpectomy cage products from about 90 makers; 117 of them are cleared by FDA 510(k). The other two are printed vertebral bodies from China: AK Medical's, registered
+the whole body, so bone grows into the implant rather than only around it. The catalog has 122 printed interbody and
+corpectomy cage products from about 90 makers; 120 of them are cleared by FDA 510(k). The other two are printed vertebral bodies from China: AK Medical's, registered
 with the NMPA, and a custom C2 body implanted at Peking University Third Hospital.
 
 **Customers.** Spine device makers (Stryker, Globus Medical and NuVasive, Medtronic, J&J DePuy Synthes, Orthofix and
@@ -32,7 +32,7 @@ for them. The end buyers are hospitals and ambulatory surgery centers, mostly th
 - In 2022, metal interbody devices (titanium and trabecular metal) were used in 65 % of interbody procedures in a
   244-hospital sample, PEEK in 21 % and allograft in 13 % [A2].
 - With one or two cages a level and some multilevel cases, that is **roughly 250,000-450,000 metal cages a year in
-  the US (est.)**. How many of them are printed is not published. The 119 printed products cataloged here, against few
+  the US (est.)**. How many of them are printed is not published. The 122 printed products cataloged here, against few
   new machined titanium launches, suggest most new titanium cages are printed (est.).
 - Price: no free source gives a per-cage price for metal or PEEK. A purchasing-data study says their average selling
   prices did not change significantly from 2013 to 2022, while allograft fell from $3,685 to $2,004 [A2]. **Est. $2,000-
@@ -54,8 +54,8 @@ for them. The end buyers are hospitals and ambulatory surgery centers, mostly th
   510(k) with full material characterization, which is the case a qualification twin helps.
 
 **How it fits the lab.**
-- *FT-1.* Whole cages print at full size: 92 of the 119 cage reconstructions fit a bed whole. These include the
-  28 x 9 x 9.9 mm Tritanium PL (T3 or D40) and the 17 x 14 x 5.9 mm Tritanium C. The other 27 have full-size slabs
+- *FT-1.* Whole cages print at full size: 94 of the 122 cage reconstructions fit a bed whole. These include the
+  28 x 9 x 9.9 mm Tritanium PL (T3 or D40) and the 17 x 14 x 5.9 mm Tritanium C. The other 28 have full-size slabs
   or halves in their `print/` folders.
 - *FT-1 lattices.* The cage lattices solved to published numbers have 0.16-0.37 mm struts and 0.30-0.65 mm pores.
   That is at or below FT-1's estimated limits of 0.4 mm struts and 0.8 mm pores (see the chart in
@@ -72,7 +72,7 @@ its porous outer layer (about 1-1.5 mm thick on a 3-4 mm dense wall) and optiona
 polyethylene or ceramic liner. Printing makes the porous layer and the dense shell in one piece, in place of a
 sintered-bead or plasma-sprayed coating. Printed shells have been cleared in the US since November 2010 (Exactech's
 electron-beam-melted Novation Crown Cup with InteGrip, K102975; LimaCorporate's Delta TT followed in 2012, K112898).
-The catalog has 21 printed shells and cups, plus five custom flanged cups for pelvic defects. The cementless tibial
+The catalog has 23 printed shells and cups, plus five custom flanged cups for pelvic defects. The cementless tibial
 baseplate is the same technology in the knee: Stryker reports more than 1 million printed Tritanium cementless knees
 since 2013 [A9].
 
@@ -104,7 +104,7 @@ are hospitals through group purchasing organizations.
 - *FT-1.* A 48-58 mm shell does not fit (0.52-0.63x on D40), but two full-size pieces do.
   - The wall coupon is the porous layer on a dense disc, 10 mm across, at the cup's own thicknesses. For the
     Trident II that is the 1.12 mm Voronoi layer on a 3.8 mm dense disc.
-  - The polar cap is the dome inside a 35.7 mm circle, 10.1-14.9 mm tall, with the apical hole. All 28 printed and
+  - The polar cap is the dome inside a 35.7 mm circle, 10.1-14.9 mm tall, with the apical hole. All 30 printed and
     custom cups and shells in the catalog have one.
   - Only Lima's Trabecular Titanium (0.44 mm struts, 0.84 mm pores) clears both of FT-1's estimated limits. The
     Trident II's 0.36 mm pores are below the pore limit, so its coupon is a hard test.
@@ -119,11 +119,13 @@ are hospitals through group purchasing organizations.
   and the restor3d Total Talus Replacement (HDE H230003, 2023). Both are printed in cobalt-chromium; Paragon 28 later
   added a titanium version with a TiN coating.
 - Cranio-maxillofacial plates and meshes: KLS Martin IPS mandible reconstruction plates (K163579), Materialise
-  TRUMATCH CMF titanium implants (K173039), Meticuly meshes (K232889) and others, cleared as patient-matched devices
-  within a stated design envelope.
+  TRUMATCH CMF titanium implants (K173039), Meticuly meshes (K232889), Stryker Facial iD plates (K182305) and others,
+  cleared as patient-matched devices within a stated design envelope. Printed cranial plates are cleared the same way:
+  CG Bio's EASYMADE-TI (K252251), Cusmedi's PRIMARY (K254222), and the US Army's 3D MAC plates (K253116), whose 510(k)
+  is held by the Army's own 3D Medical Applications Center.
 
 **Customers.** CMF and foot-and-ankle device makers and the startups that print per patient (KLS Martin, Materialise,
-Meticuly, restor3d, Paragon 28 in the catalog). The buyers are hospitals, case by case.
+Meticuly, restor3d, Paragon 28, Stryker, CG Bio and Cusmedi in the catalog). The buyers are hospitals, case by case.
 
 **Volume and price.**
 - An HDE device treats a condition affecting no more than 8,000 people in the US a year [A4]. Above an annual

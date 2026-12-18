@@ -38,15 +38,15 @@ were not read by hand.
 | K230607 | 2023-08-14 | ODP | Southern Medical (Pty) , Ltd. | SPICCA Cervical Fusion Cages | no AM statement | the hit is a predicate maker name |
 | K190230 | 2019-04-03 | OUR | SI-BONE, Inc. | iFuse Implant System® | covered | si-bone-ifuse-3d |
 | K140106 | 2014-03-27 | OVD | Renovis Surgical Technologies, Inc | S128 ANTERIOR LUMBAR INTERBODY FUSION (ALIF) SYSTEM | covered | Renovis S128 ALIF: PEEK or printed titanium; same family as renovis-kyocera-s-series-cages |
-| K180519 | 2018-05-16 | OVD | Choicespine, LP | HARRIER-SA Lumbar Interbody System | lead | HARRIER-SA: PEEK cage with titanium parts to ASTM F3001 |
-| K180814 | 2018-08-10 | OVD | Corelink, LLC | CoreLink® M3 Stand-Alone Anterior Lumbar System | lead | CoreLink M3: wrought or additively manufactured Ti-6Al-4V (F3001); the PDF text is garbled |
+| K180519 | 2018-05-16 | OVD | Choicespine, LP | HARRIER-SA Lumbar Interbody System | in catalog | `choicespine-harrier-sa-lumbar-interbody` |
+| K180814 | 2018-08-10 | OVD | Corelink, LLC | CoreLink® M3 Stand-Alone Anterior Lumbar System | in catalog | `corelink-foundation-3d-f3d-interbody` |
 | K190877 | 2019-05-29 | OVD | Spineart | Juliet® Ti LL Lumbar Interbody Device | covered | spineart-juliet-ti |
-| K240623 | 2024-04-24 | OVD | Omnia Medical, LLC | Omnia Medical TiBrid-SA System | lead | TiBrid-SA: PEEK and F3001 titanium hybrid cage |
+| K240623 | 2024-04-24 | OVD | Omnia Medical, LLC | Omnia Medical TiBrid-SA System | lead | TiBrid-SA: as TiBrid-SC; GUDID sizes such as 40 x 29 x 12 mm, 8 deg are ready if a source shows the printed parts |
 | K190870 | 2019-08-12 | OVE | 4Web, Inc. | Cervical Spinal Truss System-Stand Alone (CSTS-SA) | covered | 4web-lateral-posterior-cervical-truss-systems |
-| K212612 | 2022-11-15 | OVE | Omnia Medical, LLC | Omnia Medical TiBrid-SC | lead | TiBrid-SC: PEEK and F3001 titanium hybrid cage |
+| K212612 | 2022-11-15 | OVE | Omnia Medical, LLC | Omnia Medical TiBrid-SC | lead | TiBrid-SC: PEEK, F3001 titanium and tantalum hybrid cage; no source says which titanium parts are printed, so not built (GUDID has sizes) |
 | K223362 | 2023-02-02 | OVE | 4Web Medical, Inc. | Cervical Spine Truss System - Stand Alone (CSTS-SA) Interbody Fusion D | covered | 4web-lateral-posterior-cervical-truss-systems |
 | K230608 | 2023-08-14 | OVE | Southern Medical (Pty) , Ltd. | SPICCA Stand-Alone Cervical Fusion Cages | no AM statement | the hit is a predicate maker name |
-| K262726 | 2026-09-29 | OVE | Medyssey Co., Ltd. | NeckTune SA Cervical Cage | lead | NeckTune SA: F3001 plate on a PEEK spacer |
+| K262726 | 2026-09-29 | OVE | Medyssey Co., Ltd. | NeckTune SA Cervical Cage | in catalog | `medyssey-medussa-pl-and-necktune-3d` |
 | K203768 | 2022-01-27 | QFG | Insulet Corporation | Omnipod 5 ACE Pump (Pod) | not an implant | insulin pump (printed circuit board) |
 | K251032 | 2025-07-01 | QFG | Medtronic Minimed, Inc. | MiniMed 780G insulin pump | not an implant | insulin pump |
 | K253470 | 2026-01-15 | QFG | Medtronic Minimed, Inc. | MiniMed 780G Insulin Pump (MMT-1884); MiniMed 780G Insulin Pump Kit (M | not an implant | insulin pump |
@@ -62,15 +62,15 @@ were not read by hand.
 | K191057 | 2020-03-19 | HRS | Tdm Co., Ltd. | Park's Pectus System | no AM statement | "additives" in a materials statement |
 | K193614 | 2020-03-25 | HRS | Bodycad Laboratories, Inc. | FINE Osteotomy around the knee | not reviewed | the hit is the product-code name "metal/polymer + additive" or a polymer additive (likely) |
 | K203408 | 2021-07-30 | HRS | Endeavor Orthopaedics, LLC | Summit Patella Plating System | not reviewed | terms: electron beam |
-| K213005 | 2022-03-11 | HRS | Glw Medical, Inc. | Apollo Ankle Fracture Plating System | lead | GLW Apollo ankle fracture plates: Ti-6Al-4V ELI (F3001) and PEEK plates |
-| K233154 | 2023-12-21 | HRS | Sky Surgical, LLC | SkyOPS Orthopedic Plate System | no AM statement | the hit is a predicate name |
-| K241995 | 2024-11-26 | HRS | Footbridge Medical | HyperFlex Bunion Correction System | lead | HyperFlex bunion correction: additive manufacturing characterization tests |
+| K213005 | 2022-03-11 | HRS | Glw Medical, Inc. | Apollo Ankle Fracture Plating System | lead | GLW Apollo ankle plates: a printed titanium shell filled with PEEK (press release); the shell shape is not described, so not built |
+| K233154 | 2023-12-21 | HRS | Sky Surgical, LLC | SkyOPS Orthopedic Plate System | in catalog | `met-one-wrist-fracture-system` |
+| K241995 | 2024-11-26 | HRS | Footbridge Medical | HyperFlex Bunion Correction System | lead | HyperFlex bunion correction: lists additive manufacturing characterization tests but not which part is printed; stainless steel parts in this version |
 | K242939 | 2024-12-23 | HRS | Artfx Medical | ARTFX Trauma Bone Plate and Screw System | no AM statement | "additives" in a materials statement |
-| K251161 | 2025-08-18 | HRS | Globus Medical, Inc. | ANTHEM® Fracture System | lead | Globus ANTHEM fracture plates: also available additively manufactured (F3001) |
+| K251161 | 2025-08-18 | HRS | Globus Medical, Inc. | ANTHEM® Fracture System | lead | Globus ANTHEM elbow plates: "also available additively manufactured" (F3001), but neither the summary nor GUDID says which plates, so not built |
 | K252600 | 2025-10-09 | HRS | OrthoPediatrics Corp. | Pediatric Plating Platform I Small-Mini | no AM statement | "additives" in a materials statement |
-| K252997 | 2025-12-11 | HRS | Hyperflex Medical | HyperFlex® Bunion Correction System | lead | HyperFlex bunion correction |
-| K251732 | 2026-02-12 | HRS | Met One Technologies, LLC | Wrist Fracture System | lead | Met One wrist fracture plates: additively manufactured Ti-6Al-4V ELI (F3001) and CP Ti |
-| K260291 | 2026-03-25 | HRS | Nvision Biomedical Technologies, I | Vortex5 Tailor's Bunion Correction System | lead | Nvision Vortex5 tailor's bunion plate: additively manufactured titanium alloy |
+| K252997 | 2025-12-11 | HRS | Hyperflex Medical | HyperFlex® Bunion Correction System | lead | HyperFlex bunion correction, titanium version: same tests listed, printed part not stated; GUDID gives S/M/L only |
+| K251732 | 2026-02-12 | HRS | Met One Technologies, LLC | Wrist Fracture System | in catalog | `met-one-wrist-fracture-system` |
+| K260291 | 2026-03-25 | HRS | Nvision Biomedical Technologies, I | Vortex5 Tailor's Bunion Correction System | in catalog | `nvision-biomedical-vortex5-tailors-bunion-correction-system` |
 | K191393 | 2019-08-22 | HSN | Wrightmedicaltechnologyinc | INFINITY Total Ankle System, INBONE Total Ankle System | covered | stryker-infinity-total-ankle-adaptis (DMLS) |
 | K222835 | 2023-01-27 | HSN | Wrightmedicaltechnologyinc | Prophecy Preoperative Navigation Alignment System | out of scope | surgical planning and guides (issue 580) |
 | K241999 | 2024-11-01 | HSN | Wright Medical Technology, Inc. (S | Prophecy Surgical Planning System | out of scope | surgical planning and guides (issue 580) |
@@ -82,9 +82,9 @@ were not read by hand.
 | K221292 | 2023-03-10 | HSX | Overture Resurfacing, Inc. | Uni Knee Resurfacing System | in catalog | `overture-orthopaedics-overtureti-knee-resurfacing-system` |
 | K242746 | 2024-10-07 | HSX | Overture Orthopaedics | OvertureTi Knee Resurfacing SystemTM | in catalog | `overture-orthopaedics-overtureti-knee-resurfacing-system` |
 | K140962 | 2014-07-03 | HWC | Normed Nedizin Technik GmbH | NORMED VARIO SUBTALAR SCREW | not reviewed | the hit is the product-code name "metal/polymer + additive" or a polymer additive (likely) |
-| K163489 | 2017-03-08 | HWC | Ortho Solutions UK Limited | OrthoSolutions 'System26' Bone Screws | no AM statement | "additive osteosynthesis" in the indications |
-| K201556 | 2020-07-08 | HWC | Extremity Medical, LLC | Intraosseous Fixation System | lead | Extremity Medical intraosseous fixation: Ti-6Al-4V ELI to F3001 and F136 |
-| K231649 | 2023-09-29 | HWC | Auxano Medical, LLC | Intraosseous Fusion Device System | lead | Auxano intraosseous fusion device: Ti-6Al-4V to F136 and F3001 |
+| K163489 | 2017-03-08 | HWC | Ortho Solutions UK Limited | OrthoSolutions 'System26' Bone Screws | in catalog | `auxano-intreped-intraosseous-fusion-device` |
+| K201556 | 2020-07-08 | HWC | Extremity Medical, LLC | Intraosseous Fixation System | lead | Extremity Medical IO FiX: Ti-6Al-4V ELI to F3001 and F136, without saying which part is printed (likely the X-Post); GUDID has sizes |
+| K231649 | 2023-09-29 | HWC | Auxano Medical, LLC | Intraosseous Fusion Device System | in catalog | `auxano-intreped-intraosseous-fusion-device` |
 | K231453 | 2024-02-16 | HWC | Nvision Biomedical Technologies, I | SnapHammer Hammertoe Correction System | in catalog | `nvision-biomedical-snaphammer-hammertoe-correction-system` |
 | K240815 | 2024-06-13 | HWC | Arthrex, Inc. | Arthrex Cannulated Screw System | not reviewed | the hit is the product-code name "metal/polymer + additive" or a polymer additive (likely) |
 | K250613 | 2025-04-02 | HWC | Nvision Biomedical Technologies, I | SnapHammer Hammertoe Correction System | in catalog | `nvision-biomedical-snaphammer-hammertoe-correction-system` |
@@ -130,7 +130,7 @@ were not read by hand.
 | K230321 | 2023-03-08 | JWH | Zimmer, Inc. | Persona Personalized Knee System | not reviewed | the hit is the product-code name "metal/polymer + additive" or a polymer additive (likely) |
 | K230844 | 2023-04-27 | JWH | Conformis, Inc. | Identity Imprint Cruciate Retaining (CR) Knee Replacement System (KRS) | not reviewed | the hit is the product-code name "metal/polymer + additive" or a polymer additive (likely) |
 | K243574 | 2025-02-18 | JWH | Microport Orthopedics, Inc. | Evolution® Total Knee Systems - Kinematic Alignment Instrumentation an | not reviewed | the hit is the product-code name "metal/polymer + additive" or a polymer additive (likely) |
-| K253314 | 2025-10-29 | JWH | Maxx Orthopedics, Inc. | Freedom Infinia Total Knee System | lead | Maxx Freedom Infinia porous tibial base plates (printed Ti-6Al-4V ELI); compare maxx-freedom-porous-tibial-base-plate |
+| K253314 | 2025-10-29 | JWH | Maxx Orthopedics, Inc. | Freedom Infinia Total Knee System | in catalog | `maxx-freedom-porous-tibial-base-plate` |
 | K253197 | 2025-11-19 | JWH | Depuy Ireland UC | ATTUNE Total Knee System; ATTUNE Revision Sleeve LPS Femoral Adapto | not reviewed | the hit is the product-code name "metal/polymer + additive" or a polymer additive (likely) |
 | K261458 | 2026-06-25 | JWH | DePuy Ireland UC | ATTUNE Total Knee System; ATTUNE Cementless Knee System | not reviewed | the hit is the product-code name "metal/polymer + additive" or a polymer additive (likely) |
 | K233980 | 2024-03-21 | KRO | Depuy Ireland UC | ATTUNE Total Knee System, ATTUNE Cementless Knee System, LPS Limb Pres | not reviewed | the hit is the product-code name "metal/polymer + additive" or a polymer additive (likely) |
@@ -169,7 +169,7 @@ were not read by hand.
 | K243293 | 2024-12-20 | MBH | Zimmer Biomet | Zimmer® Persona® Personalized Knee System | not reviewed | the hit is the product-code name "metal/polymer + additive" or a polymer additive (likely) |
 | K243656 | 2025-07-31 | MBH | United Orthopedic Corporation | U2 Total Knee System  PF+ Patella; USTAR II System PF+ Patella | in catalog | `united-orthopedic-u2-pf-plus-patella` |
 | K252044 | 2025-10-24 | MBH | Howmedica Osteonics Corp., Dba Str | Triathlon® Total Knee System - Triathlon® Gold Femoral Components | in catalog | `stryker-triathlon-gold-femoral-component` |
-| K253728 | 2026-08-21 | MBH | Microport Orthopedics, Inc. | EVOLUTION® AM BIOFOAM® Tibial System | lead | MicroPort EVOLUTION AM BIOFOAM tibial system (printed); compare microport-biofoam-additive-manufacturing-tibial-base-and-acetabular-shell |
+| K253728 | 2026-08-21 | MBH | Microport Orthopedics, Inc. | EVOLUTION® AM BIOFOAM® Tibial System | in catalog | `microport-biofoam-additive-manufacturing-tibial-base-and-acetabular-shell` |
 | K150855 | 2015-10-21 | MEH | Lima Corporate S.P.A. | H-MAX S Femoral Hip System | covered | EBM shell of the H-MAX S system: limacorporate-delta-tt-acetabular-cup |
 | K221104 | 2022-08-04 | MEH | Conformis, Inc. | Actera hip system | not reviewed | the hit is the product-code name "metal/polymer + additive" or a polymer additive (likely) |
 | K231178 | 2023-05-23 | MEH | Conformis, Inc. | ACTERA hip system | not reviewed | the hit is the product-code name "metal/polymer + additive" or a polymer additive (likely) |
@@ -194,4 +194,4 @@ were not read by hand.
 | K252352 | 2026-01-22 | PHX | Lima Corporate S.P.A. | SMR Shoulder System; PRIMA Glenoid System; PRIMA Humeral System | covered | printed SMR TT glenoid parts: limacorporate-smr-tt-metal-back-glenoid |
 | K250644 | 2026-02-03 | PHX | Medacta International S.A. | MSS - Monobloc stem | in catalog | `medacta-mss-3d-metal-short-monobloc-stem` |
 
-Counts: 82 not reviewed, 25 in catalog, 23 covered, 15 lead, 11 no AM statement, 10 not printed, 8 out of scope, 6 not metal, 3 not an implant.
+Counts: 82 not reviewed, 35 in catalog, 23 covered, 10 not printed, 9 no AM statement, 8 out of scope, 7 lead, 6 not metal, 3 not an implant.

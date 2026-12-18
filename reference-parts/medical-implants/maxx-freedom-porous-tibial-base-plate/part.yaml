@@ -1,7 +1,7 @@
 slug: maxx-freedom-porous-tibial-base-plate
 part: Maxx Freedom Porous Tibial Base Plate, size 4 (about 70 x 47 mm asymmetric, EBM Ti-6Al-4V ELI; estimated envelope)
 catalog_id: maxx-freedom-porous-tibial-base-plate
-generated_utc: '2026-12-17T23:54:26Z'
+generated_utc: '2026-12-18T02:26:57Z'
 fidelity:
   grade: D
   reason: only the size count and the asymmetry are published (S1, S3); the size-4 envelope is a typical asymmetric
@@ -33,6 +33,14 @@ sources:
     url: https://api.fda.gov/device/udi.json?search=company_name:"Maxx+Orthopedics"+AND+device_description:"porous"
     license: US-gov public record
     used_for: 'catalog numbers: Porous Tibial Base Plate, left and right, sizes 1-8 (no dimensions)'
+  S4:
+    title: 510(k) summary K253314, Freedom Infinia Total Knee System
+    org: US FDA (510(k) summary)
+    date: '2025-10-29'
+    url: https://www.accessdata.fda.gov/cdrh_docs/pdf25/K253314.pdf
+    license: US-gov public record
+    used_for: an added brand, Freedom Infinia, the same as the Freedom predicates in design, dimensions, materials
+      and manufacturing; its porous tibial base plates are additively manufactured Ti-6Al-4V ELI
 dimensions:
   ML:
     value: 70.0
@@ -161,6 +169,6 @@ section_suggestion: the tray cut 4 mm below the plate (plate, rim and keel root,
   at full size
 field:
   field: medical-implants
-  regulator: FDA 510(k) K241597 (2025-02-13)
+  regulator: FDA 510(k) K241597 (2025-02-13); K253314 (2025-10-29)
   site: knee
   status: production; FDA cleared 2025-02 [S1]

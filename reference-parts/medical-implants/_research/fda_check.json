@@ -1385,6 +1385,13 @@
   "k_number": "K180502",
   "product_code": "OVD"
  },
+ "K180519": {
+  "applicant": "Choicespine, LP",
+  "decision_date": "2018-05-16",
+  "device_name": "HARRIER-SA\u0099 Lumbar Interbody System",
+  "k_number": "K180519",
+  "product_code": "OVD"
+ },
  "K180556": {
   "applicant": "Corelink, LLC",
   "decision_date": "2018-07-27",
@@ -1412,6 +1419,13 @@
   "device_name": "SPIRA Open Matrix LLIF",
   "k_number": "K180724",
   "product_code": "MAX"
+ },
+ "K180814": {
+  "applicant": "Corelink, LLC",
+  "decision_date": "2018-08-10",
+  "device_name": "CoreLink\u00ae M3\u0099 Stand-Alone Anterior Lumbar System",
+  "k_number": "K180814",
+  "product_code": "OVD"
  },
  "K180818": {
   "applicant": "Tenon Medical, Inc.",
@@ -3674,6 +3688,13 @@
   "k_number": "K231496",
   "product_code": "PLF"
  },
+ "K231649": {
+  "applicant": "Auxano Medical, LLC",
+  "decision_date": "2023-09-29",
+  "device_name": "Intraosseous Fusion Device System",
+  "k_number": "K231649",
+  "product_code": "HWC"
+ },
  "K231689": {
   "applicant": "SI-BONE, Inc.",
   "decision_date": "2023-06-30",
@@ -4647,6 +4668,13 @@
   "k_number": "K251718",
   "product_code": "LPH"
  },
+ "K251732": {
+  "applicant": "Met One Technologies, LLC",
+  "decision_date": "2026-02-12",
+  "device_name": "Wrist Fracture System",
+  "k_number": "K251732",
+  "product_code": "HRS"
+ },
  "K251735": {
   "applicant": "Acuity Surgical Devices, LLC",
   "decision_date": "2025-07-30",
@@ -4829,6 +4857,13 @@
   "k_number": "K253308",
   "product_code": "PPT"
  },
+ "K253314": {
+  "applicant": "Maxx Orthopedics, Inc.",
+  "decision_date": "2025-10-29",
+  "device_name": "Freedom Infinia\u0099 Total Knee System",
+  "k_number": "K253314",
+  "product_code": "JWH"
+ },
  "K253328": {
   "applicant": "Medacta International S.A.",
   "decision_date": "2026-02-26",
@@ -4891,6 +4926,13 @@
   "device_name": "Mpact 3D Metal Foam",
   "k_number": "K253630",
   "product_code": "LPH"
+ },
+ "K253728": {
+  "applicant": "Microport Orthopedics, Inc.",
+  "decision_date": "2026-08-21",
+  "device_name": "EVOLUTION\u00ae AM BIOFOAM\u00ae Tibial System",
+  "k_number": "K253728",
+  "product_code": "MBH"
  },
  "K253876": {
   "applicant": "Globus Medical, Inc.",
@@ -4961,6 +5003,13 @@
   "device_name": "KLS Martin IPS Oral-Max Implants - MR Conditional; Individual Patient Solutions - Ti (IPS-Ti); Individual Patient Solutions - PEEK (IPS-PEEK); KLS Martin Individual Patient Solutions",
   "k_number": "K260137",
   "product_code": "JEY"
+ },
+ "K260291": {
+  "applicant": "Nvision Biomedical Technologies, Inc.",
+  "decision_date": "2026-03-25",
+  "device_name": "Vortex5 Tailor's Bunion Correction System",
+  "k_number": "K260291",
+  "product_code": "HRS"
  },
  "K260506": {
   "applicant": "Spinal Elements, Inc.",
@@ -5129,6 +5178,13 @@
   "device_name": "EUROPA\u00ae SI Joint Fusion System",
   "k_number": "K262371",
   "product_code": "OUR"
+ },
+ "K262726": {
+  "applicant": "Medyssey Co., Ltd.",
+  "decision_date": "2026-09-29",
+  "device_name": "NeckTune\u0099 SA Cervical Cage",
+  "k_number": "K262726",
+  "product_code": "OVE"
  },
  "K262950": {
   "applicant": "Alphatec Spine",

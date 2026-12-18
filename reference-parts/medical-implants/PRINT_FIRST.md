@@ -105,7 +105,7 @@ Notes on the table:
 
 ## Why these ten
 
-1. **Stryker Tritanium PL cage.** Porous titanium interbody cages are the largest group in the catalog (119 of its 253
+1. **Stryker Tritanium PL cage.** Porous titanium interbody cages are the largest group in the catalog (122 of its 274
    products), and they are anchor 1 in [`ANCHORS.md`](ANCHORS.md). The PL cage's length, width,
    height and lordosis come from its FDA device-identifier (GUDID) records. It is small enough to print whole on either
    bed.
@@ -134,22 +134,25 @@ Notes on the table:
 
 ## Also cut and ready
 
-Every part that doesn't fit FT-1 whole has a full-size piece in its `print/` folder (127 pieces from 125 parts), and
+Every part that doesn't fit FT-1 whole has a full-size piece in its `print/` folder (139 pieces from 137 parts), and
 every part with a sourced lattice has a coupon (37 coupons). Each part's pieces are listed at the end of its
 `RECONSTRUCTION.md`; the lists below name the main groups.
 
 - **Acetabular polar caps, 35.7 mm (D40):**
   - shells: G7, REDAPT, Fixa Ti-Por, AK Medical 3D ACT, Novation Crown Cup, EPORE, the Dalian tantalum cup, Velora,
-    Trinity PLUS, Trinity EVO, LINK MobileLink, the Mpact 3D Metal Foam Cup and the DYNASTY BIOFOAM shell;
+    Trinity PLUS, Trinity EVO, LINK MobileLink, the Mpact 3D Metal Foam Cup, the DYNASTY BIOFOAM shell, ONVOY 3D and
+    iNSitu;
   - flanged and custom cups: the Delta Revision TT cup-cage, the ProMade custom cup, the DePuy TriFlange, aMace, Onkos
     My3D and the Fan 2015 pelvic cup.
 - **Tibial trays with the root of the keel (T3):** Persona OsseoTi, LEGION CONCELOC, ATTUNE Affixium, GMK 3D Metal,
-  Truliant and iTotal Identity.
+  Truliant, iTotal Identity and EVOLUTION AM BIOFOAM.
+- **Femoral component and limb salvage (T3):** the Triathlon Gold femoral component's distal condyles, the ELEOS
+  BIOGRIP proximal tibia's plateau slab and the Pantheon proximal femur's distal ring.
 - **Cones and sleeves:**
   - cone half-rings, the bottom 10.9 mm: the Triathlon, Medacta, Lima AMF, Link TrabecuLink and Optetrak cones;
   - ring slices: the OSS and Vanguard 360 sleeves.
 - **Spine:**
-  - lower 10.9 mm slabs: Tesera, Ventana-A, 4WEB lateral, CONDUIT, HEDRON A, MATRIXX and Anteralign TL;
+  - lower 10.9 mm slabs: Tesera, Ventana-A, 4WEB lateral, CONDUIT, HEDRON A, MATRIXX, Anteralign TL and HARRIER-SA;
   - other pieces: the half-length Cascadia lateral cage, the C2 vertebral body, the Hawkeye vertebral body replacement
     end slice, and the 14.8 mm end of the iFuse Bedrock Granite;
   - the generated cage and SI builds that don't fit whole: a lower 10.9 mm slab or the end 14.9 mm of each,
@@ -159,10 +162,12 @@ every part with a sourced lattice has a coupon (37 coupons). Each part's pieces 
   - the ankle truss cage;
   - ankle tibial trays: Kinos Axiom and APEX 3D;
   - the bone-segment ring and the TTC fusion cage slab.
-- **Shoulder, hip augment, CMF and thorax:**
-  - the SMR TT glenoid, the ProMade glenoid, the INHANCE stemless humeral implant, and the Veritas and LINK Embrace baseplates;
+- **Shoulder, hip augment, CMF, cranial and thorax:**
+  - the SMR TT glenoid, the ProMade glenoid, the INHANCE stemless humeral implant, the Veritas, LINK Embrace and
+    ReUnion AM baseplates, and the mid-plane slab of the MSS 3D Metal stem;
   - the ARTT, Mpact 3D Metal Augments II and TrabecuLink augment slabs;
-  - the TRUMATCH plate, the BioArchitects cranial plate strip;
+  - the TRUMATCH plate, the BioArchitects cranial plate strip, and edge pieces of the 3D MAC, EASYMADE-TI and PRIMARY
+    cranial plates;
   - the middle 108 mm of the Aragon and Anatomics sternal plates.
 
 Run `python make_print_sections.py <slug>` in the CadQuery environment to re-cut any piece. The SECTIONS table at the

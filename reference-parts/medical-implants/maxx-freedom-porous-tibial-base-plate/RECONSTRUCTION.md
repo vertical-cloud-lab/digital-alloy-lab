@@ -15,6 +15,7 @@ Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its 
 | S1 | [510(k) summary K241597, Freedom Total Knee System - Porous Tibial Base Plate](https://www.accessdata.fda.gov/cdrh_docs/pdf24/K241597.pdf) (US FDA (510(k) summary), 2025-02-13) | US-gov public record | EBM printing plus machining, Ti-6Al-4V ELI per ASTM F3001, eight asymmetric sizes left and right, porous distal face |
 | S2 | [510(k) summary K252777, Freedom Metaphyseal Cone Implants](https://www.accessdata.fda.gov/cdrh_docs/pdf25/K252777.pdf) (US FDA (510(k) summary), 2025-10-31) | US-gov public record | the baseplate has fins/keel that pass through the Freedom cones' 12 mm relief slots; same vendor |
 | S3 | [GUDID records for Maxx Orthopedics Freedom porous base plates (openFDA UDI API)](https://api.fda.gov/device/udi.json?search=company_name:"Maxx+Orthopedics"+AND+device_description:"porous") (US FDA / NLM GUDID, 2026-12) | US-gov public record | catalog numbers: Porous Tibial Base Plate, left and right, sizes 1-8 (no dimensions) |
+| S4 | [510(k) summary K253314, Freedom Infinia Total Knee System](https://www.accessdata.fda.gov/cdrh_docs/pdf25/K253314.pdf) (US FDA (510(k) summary), 2025-10-29) | US-gov public record | an added brand, Freedom Infinia, the same as the Freedom predicates in design, dimensions, materials and manufacturing; its porous tibial base plates are additively manufactured Ti-6Al-4V ELI |
 
 No third-party image that is not public domain or openly licensed is committed; such sources are cited above by link and figure.
 
@@ -73,7 +74,7 @@ The whole part does not fit FT-1 at full size; the largest scale that fits is 0.
 
 ## Regulatory route
 
-- Regulator: FDA 510(k) K241597 (2025-02-13)
+- Regulator: FDA 510(k) K241597 (2025-02-13); K253314 (2025-10-29)
 
 ## FT-1 pieces cut from this model
 
