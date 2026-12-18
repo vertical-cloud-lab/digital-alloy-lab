@@ -448,21 +448,16 @@ beat(S2, "Cutting the opening",
 
 beat(S2, "If it's the bought bench: assembly",
      "If the bench is bought, PR 500 gives the order. Build it upside down on blankets, legs at the 36 inch hole, "
-     "square it, turn it over with three people, place it, level it, anchor it, then torque and mark every bolt.",
-     lst("Bench assembly, in order (PR 500, bench-assembly.md §1)",
-         [L("Unpack; leave the maple a day or two to settle", "15 min", "estimate"),
-          L("Top face down; legs and top rails, at 36 in.", "914.4 mm", "source"),
-          L("Lower rails 6 in. up; diagonals equal", "within 3 mm", "estimate"),
-          L("Torque the frame in two passes, crosswise"),
-          L("Turn it over: the top alone", "about 52 kg, 3 people", "model"),
-          L("Place it, level on the glides, fit the B7 clips"),
-          L("Re-level: a clip can pull a leg"),
-          L("Torque everything; paint-pen stripe on each nut"),
-          L("Re-torque the through-maple bolts", "after 1 week, 1 month", "estimate")]),
-     [F("Who", "2 people (3 to turn it)", "estimate"),
-      F("Time", "about 1.5 h, plus drilling", "estimate"),
-      F("Global's sheet", "in the box; not in the repo", "gap")],
-     min_s=10, prs=[500])
+     "square it, turn it over with three people, place it, level it, anchor it, then torque and mark every bolt. "
+     "Re-torque the bolts through the maple after a week and a month.",
+     a("bench-b1.png"),
+     [F("Upside down, legs at", "the 36 in. hole (914.4 mm)", "source"),
+      F("Square", "diagonals within 3 mm", "source"),
+      F("Turn it over", "top about 52 kg: 3 people", "model"),
+      F("Then", "place, level, clip (B7), re-level, torque", "source"),
+      F("Re-torque the maple bolts", "after 1 week and 1 month", "estimate"),
+      F("Time", "about 1.5 h, 2 people, plus drilling", "estimate")],
+     min_s=8, prs=[500])
 
 beat(S2, "Torques for the bench and its fixings",
      "The torques are set by what gives first. In the thin steel tube, keep to two-thirds of the usual values. "
@@ -614,16 +609,12 @@ beat(S4, "Steps 0 to 4: crate to cart",
 beat(S4, "Steps 5 to 8: raise, slide, chock, route",
      "Raise the table just above the top, lock the casters, and slide the chassis back to its outline. Fit the six "
      "chocks two millimeters off it with shims as spacers, then route the fiber. No water and no power yet.",
-     lst("The lift, steps 5–8 (PR 500, laser-lift.md §1)",
-         [L("5. Table above the bench top", "5–10 mm over 914 mm", "source"),
-          L("   Roll it to the bench's front edge; lock it"),
-          L("6. Push it straight back to the taped outline", f"about {PUSH:.0f} N", "model"),
-          L("   A hand on the fiber coil the whole way"),
-          L("7. B4 chocks, 2 mm shims as spacers; shims out", "3 / 2 N·m", "estimate"),
-          L("8. Route the fiber along the CAD's path", "bends at R145", "model"),
-          L("   No water and no power yet")]),
-     [F("Without a cart", "two stages via an 18 in. platform", "source"),
-      F("That route", "needs EHS's agreement", "source"),
+     img(f"{REL}/img/lo-fiber-route.png", "Step 8: the process fiber's route, three bends at R145 (cad/out/checks.md)"),
+     [F("5. Table above the top", "5–10 mm over 914 mm", "source"),
+      F("6. Push it back", f"about {PUSH:.0f} N, a hand on the fiber", "model"),
+      F("7. Chocks, 2 mm shims", "3 / 2 N·m; shims out", "estimate"),
+      F("8. Fiber bends", "R145 (IPG: 100 mm slack)", "model"),
+      F("Without a cart", "two stages; EHS agrees first", "source"),
       F("IPG's handling guide", "read it on arrival", "gap")], min_s=8, prs=[500])
 
 beat(S4, "B4: six chocks around the laser",
@@ -643,17 +634,14 @@ B5 = PARTS["B5"]
 beat(S5, "B5: the mast's base plate and wall tie",
      "The fiber mast stands on a half-inch plate bolted through the top. A strut channel on the wall and a steel "
      "angle tie back the boom's end. The wall's material is still unknown, so its anchors aren't chosen.",
-     lst("B5 (parts.csv; ef_fixture.mast_base, boom_wall_tie)",
-         [L("Plate: 1/2 in. 6061-T651, 152 × 145 mm", "4 × M8 × 80", "source"),
-          L("M8 × 25 flat head up into the mast; 2 more brackets", "", ""),
-          L("Unistrut channel on the wall", "300 mm", "source"),
-          L("Wall anchors, 3/8 in.: type not chosen", "2", "gap"),
-          L("Steel angle to the boom's end; 2 bolts; yaw screws", "", ""),
-          L("Spare fiber on the reel", "162 mm inside radius", "model"),
-          L("IPG's bend radius: slack / under tension", "100 / 200 mm", "source")]),
-     [F("Wall", "146 mm behind the bench (assumed)", "estimate"),
-      F("Cost, B5", money(B5["unit_low"], B5["unit_high"]), "estimate"),
-      F("Time", "about 45 min", "estimate")],
+     img(f"{REL}/analysis/out/fea/struct-mast-fixed409-modes.png",
+         "ft_mast.py's modes of the mast on B5's plate, tied to the wall (issue 409; model)"),
+     [F("Plate", "1/2 in. 6061, 152 × 145, 4 × M8 × 80", "source"),
+      F("Wall tie", "Unistrut, 300 mm; steel angle to the boom", "source"),
+      F("Wall anchors, 3/8 in.", "type not chosen", "gap"),
+      F("Reel", "162 mm inside radius (IPG: 100 / 200)", "model"),
+      F("Wall", "146 mm behind the bench (assumed)", "estimate"),
+      F("Cost, B5", money(B5["unit_low"], B5["unit_high"]), "estimate")],
      "Not known: the wall's material, so the wall anchors aren't chosen", min_s=8)
 
 beat(S5, "The mast's modes, and the reel on the wall",
@@ -742,17 +730,13 @@ beat(S6, "Circuit B: the cabinet on a 15 A plug",
      f"FT-1 draws {MAINS['peak']} amps at its warm-up peak and {MAINS['held']} held. The cabinet's own plug carries "
      f"{MAINS['q1_peak']} of that. The PC and the stage supply plug into a second receptacle, because a 15 amp "
      f"receptacle on a shared circuit may carry only 12.",
-     lst("Circuit B (PR 500, power.md §2)",
-         [L("FT-1 at its warm-up peak; held", f"{MAINS['peak']} A; {MAINS['held']} A", "model"),
-          L("The cabinet's plug and Q1: peak; held", f"{MAINS['q1_peak']} A; {MAINS['q1_held']} A", "model"),
-          L("Beside it: the PC and the Zaber supply", f"{MAINS['beside_q1']} A", "model"),
-          L("A 15 A receptacle on a shared circuit", "12 A", "source"),
-          L("Q1: 2-pole 15 A, C curve (booked)", "was 20 A", "source"),
-          L("Cord: 12/3, cut from the laser's 20 ft", "1 m", "source"),
-          L("Which CB 154 circuit carries B", "not settled", "gap")]),
-     [F("E-stop", "doesn't cut mains", "source"),
-      F("Measure", "a clamp meter at warm-up (PR 561)", "source"),
-      F("Pass", "≤ 16 A on 20 A; ≤ 12 A on 15 A", "source")],
+     a("circuit-b.png"),
+     [F("FT-1: peak; held", f"{MAINS['peak']} A; {MAINS['held']} A", "model"),
+      F("Cabinet plug, Q1: peak; held", f"{MAINS['q1_peak']} A; {MAINS['q1_held']} A", "model"),
+      F("Beside it: PC, Zaber supply", f"{MAINS['beside_q1']} A", "model"),
+      F("15 A receptacle, shared", "12 A continuous", "source"),
+      F("Q1", "2-pole 15 A, C curve (was 20 A)", "source"),
+      F("E-stop", "doesn't cut mains", "source")],
      "Not settled: which CB 154 circuit carries B", min_s=8, prs=[500, 561])
 
 beat(S6, "Commissioning the circuits",
@@ -1009,6 +993,32 @@ beat(S8, "The exhaust to the building exhaust",
       F("The filter", "a fire hazard: change it under argon", "source"),
       F("Tie-in point", "not settled", "gap")],
      "Open with Facilities: where FT-1's exhaust joins the building exhaust")
+
+# --- the signs and the safety kit -------------------------------------------------------------------------------------
+S9 = "Signs and safety kit"
+beat(S9, "Outside the strip doors",
+     "Outside the strip doors go the notice sign and a holder for the posted procedures and the list of trained "
+     "users. The lit danger sign is now the LSO's option, not in FT-1's order, and the eyewash waits until EHS asks.",
+     img(f"{REL}/img/cad-safety-door.png", "The strip doors as the CAD draws them, with the notice sign"),
+     [F("Notice sign (S10)", "Thorlabs LSS10N, 10 × 14 in.", "source"),
+      F("Its price", part_cost("S10", 2), "source"),
+      F("Procedures holder (S11)", part_cost("S11") + ", not chosen", "estimate"),
+      F("Lit DANGER sign (S7)", "the LSO's pick; not in the order", "source"),
+      F("Eyewash (S28)", part_cost("S28") + ", if EHS asks", "source")],
+     "Open with the LSO: the sign's wording; a sign on CB 154's own door too?")
+
+beat(S9, "Inside, by the doors",
+     "Inside: three pairs of eyewear, a Class D extinguisher unless EHS has one within 75 feet, the lockout kit, "
+     "heat gloves and hot-surface labels, and the steel powder cabinet. The first-aid kit waits until EHS asks, "
+     "and the bump-test kit until the oxygen monitor's first test.",
+     img(f"{REL}/img/cad-safety-inside.png", "Inside the strip doors as the CAD draws it"),
+     [F("Eyewear (S2)", "3 × Thorlabs LG1, " + part_cost("S2", 2) + " each", "source"),
+      F("Class D extinguisher (S3)", part_cost("S3") + "; $0 if one is within 75 ft", "source"),
+      F("Lockout kit (S26)", "3 padlocks, 2 plug lockouts, " + part_cost("S26"), "source"),
+      F("Heat (S24)", "gloves to 500 °F, labels, " + part_cost("S24", 2), "source"),
+      F("Powder cabinet (S21)", "double-wall steel, " + part_cost("S21"), "source"),
+      F("Later: first aid (S27), bump kit (S23)", part_cost("S27") + "; " + part_cost("S23"), "source")],
+     "Open with EHS: a Class D extinguisher within 75 ft? Where the powder is stored")
 
 # --- hand-over ------------------------------------------------------------------------------------------------------
 S10 = "Hand-over"

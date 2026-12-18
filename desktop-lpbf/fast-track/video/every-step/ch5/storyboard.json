@@ -794,72 +794,48 @@
    "id": "5.0016",
    "section": "The bench and its opening",
    "heading": "If it's the bought bench: assembly",
-   "say": "If the bench is bought, PR 500 gives the order. Build it upside down on blankets, legs at the 36 inch hole, square it, turn it over with three people, place it, level it, anchor it, then torque and mark every bolt.",
+   "say": "If the bench is bought, PR 500 gives the order. Build it upside down on blankets, legs at the 36 inch hole, square it, turn it over with three people, place it, level it, anchor it, then torque and mark every bolt. Re-torque the bolts through the maple after a week and a month.",
    "visual": {
-    "type": "list",
-    "title": "Bench assembly, in order (PR 500, bench-assembly.md §1)",
-    "rows": [
-     {
-      "text": "Unpack; leave the maple a day or two to settle",
-      "value": "15 min",
-      "tag": "estimate"
-     },
-     {
-      "text": "Top face down; legs and top rails, at 36 in.",
-      "value": "914.4 mm",
-      "tag": "source"
-     },
-     {
-      "text": "Lower rails 6 in. up; diagonals equal",
-      "value": "within 3 mm",
-      "tag": "estimate"
-     },
-     {
-      "text": "Torque the frame in two passes, crosswise"
-     },
-     {
-      "text": "Turn it over: the top alone",
-      "value": "about 52 kg, 3 people",
-      "tag": "model"
-     },
-     {
-      "text": "Place it, level on the glides, fit the B7 clips"
-     },
-     {
-      "text": "Re-level: a clip can pull a leg"
-     },
-     {
-      "text": "Torque everything; paint-pen stripe on each nut"
-     },
-     {
-      "text": "Re-torque the through-maple bolts",
-      "value": "after 1 week, 1 month",
-      "tag": "estimate"
-     }
-    ]
+    "type": "image",
+    "path": "desktop-lpbf/fast-track/video/every-step/ch5/assets/bench-b1.png"
    },
    "facts": [
     {
-     "k": "Who",
-     "v": "2 people (3 to turn it)",
+     "k": "Upside down, legs at",
+     "v": "the 36 in. hole (914.4 mm)",
+     "tag": "source"
+    },
+    {
+     "k": "Square",
+     "v": "diagonals within 3 mm",
+     "tag": "source"
+    },
+    {
+     "k": "Turn it over",
+     "v": "top about 52 kg: 3 people",
+     "tag": "model"
+    },
+    {
+     "k": "Then",
+     "v": "place, level, clip (B7), re-level, torque",
+     "tag": "source"
+    },
+    {
+     "k": "Re-torque the maple bolts",
+     "v": "after 1 week and 1 month",
      "tag": "estimate"
     },
     {
      "k": "Time",
-     "v": "about 1.5 h, plus drilling",
+     "v": "about 1.5 h, 2 people, plus drilling",
      "tag": "estimate"
-    },
-    {
-     "k": "Global's sheet",
-     "v": "in the box; not in the repo",
-     "tag": "gap"
     }
    ],
    "gap": "",
    "prs": [
     500
    ],
-   "min_s": 10
+   "min_s": 8
   },
   {
    "id": "5.0017",
@@ -1450,49 +1426,34 @@
    "heading": "Steps 5 to 8: raise, slide, chock, route",
    "say": "Raise the table just above the top, lock the casters, and slide the chassis back to its outline. Fit the six chocks two millimeters off it with shims as spacers, then route the fiber. No water and no power yet.",
    "visual": {
-    "type": "list",
-    "title": "The lift, steps 5–8 (PR 500, laser-lift.md §1)",
-    "rows": [
-     {
-      "text": "5. Table above the bench top",
-      "value": "5–10 mm over 914 mm",
-      "tag": "source"
-     },
-     {
-      "text": "   Roll it to the bench's front edge; lock it"
-     },
-     {
-      "text": "6. Push it straight back to the taped outline",
-      "value": "about 200 N",
-      "tag": "model"
-     },
-     {
-      "text": "   A hand on the fiber coil the whole way"
-     },
-     {
-      "text": "7. B4 chocks, 2 mm shims as spacers; shims out",
-      "value": "3 / 2 N·m",
-      "tag": "estimate"
-     },
-     {
-      "text": "8. Route the fiber along the CAD's path",
-      "value": "bends at R145",
-      "tag": "model"
-     },
-     {
-      "text": "   No water and no power yet"
-     }
-    ]
+    "type": "image",
+    "path": "desktop-lpbf/fast-track/img/lo-fiber-route.png",
+    "caption": "Step 8: the process fiber's route, three bends at R145 (cad/out/checks.md)"
    },
    "facts": [
     {
-     "k": "Without a cart",
-     "v": "two stages via an 18 in. platform",
+     "k": "5. Table above the top",
+     "v": "5–10 mm over 914 mm",
      "tag": "source"
     },
     {
-     "k": "That route",
-     "v": "needs EHS's agreement",
+     "k": "6. Push it back",
+     "v": "about 200 N, a hand on the fiber",
+     "tag": "model"
+    },
+    {
+     "k": "7. Chocks, 2 mm shims",
+     "v": "3 / 2 N·m; shims out",
+     "tag": "estimate"
+    },
+    {
+     "k": "8. Fiber bends",
+     "v": "R145 (IPG: 100 mm slack)",
+     "tag": "model"
+    },
+    {
+     "k": "Without a cart",
+     "v": "two stages; EHS agrees first",
      "tag": "source"
     },
     {
@@ -1559,43 +1520,31 @@
    "heading": "B5: the mast's base plate and wall tie",
    "say": "The fiber mast stands on a half-inch plate bolted through the top. A strut channel on the wall and a steel angle tie back the boom's end. The wall's material is still unknown, so its anchors aren't chosen.",
    "visual": {
-    "type": "list",
-    "title": "B5 (parts.csv; ef_fixture.mast_base, boom_wall_tie)",
-    "rows": [
-     {
-      "text": "Plate: 1/2 in. 6061-T651, 152 × 145 mm",
-      "value": "4 × M8 × 80",
-      "tag": "source"
-     },
-     {
-      "text": "M8 × 25 flat head up into the mast; 2 more brackets"
-     },
-     {
-      "text": "Unistrut channel on the wall",
-      "value": "300 mm",
-      "tag": "source"
-     },
-     {
-      "text": "Wall anchors, 3/8 in.: type not chosen",
-      "value": "2",
-      "tag": "gap"
-     },
-     {
-      "text": "Steel angle to the boom's end; 2 bolts; yaw screws"
-     },
-     {
-      "text": "Spare fiber on the reel",
-      "value": "162 mm inside radius",
-      "tag": "model"
-     },
-     {
-      "text": "IPG's bend radius: slack / under tension",
-      "value": "100 / 200 mm",
-      "tag": "source"
-     }
-    ]
+    "type": "image",
+    "path": "desktop-lpbf/fast-track/analysis/out/fea/struct-mast-fixed409-modes.png",
+    "caption": "ft_mast.py's modes of the mast on B5's plate, tied to the wall (issue 409; model)"
    },
    "facts": [
+    {
+     "k": "Plate",
+     "v": "1/2 in. 6061, 152 × 145, 4 × M8 × 80",
+     "tag": "source"
+    },
+    {
+     "k": "Wall tie",
+     "v": "Unistrut, 300 mm; steel angle to the boom",
+     "tag": "source"
+    },
+    {
+     "k": "Wall anchors, 3/8 in.",
+     "v": "type not chosen",
+     "tag": "gap"
+    },
+    {
+     "k": "Reel",
+     "v": "162 mm inside radius (IPG: 100 / 200)",
+     "tag": "model"
+    },
     {
      "k": "Wall",
      "v": "146 mm behind the bench (assumed)",
@@ -1604,11 +1553,6 @@
     {
      "k": "Cost, B5",
      "v": "$150–230",
-     "tag": "estimate"
-    },
-    {
-     "k": "Time",
-     "v": "about 45 min",
      "tag": "estimate"
     }
    ],
@@ -1930,60 +1874,38 @@
    "heading": "Circuit B: the cabinet on a 15 A plug",
    "say": "FT-1 draws 14.0 amps at its warm-up peak and 10.8 held. The cabinet's own plug carries 8.5 of that. The PC and the stage supply plug into a second receptacle, because a 15 amp receptacle on a shared circuit may carry only 12.",
    "visual": {
-    "type": "list",
-    "title": "Circuit B (PR 500, power.md §2)",
-    "rows": [
-     {
-      "text": "FT-1 at its warm-up peak; held",
-      "value": "14.0 A; 10.8 A",
-      "tag": "model"
-     },
-     {
-      "text": "The cabinet's plug and Q1: peak; held",
-      "value": "8.5 A; 5.3 A",
-      "tag": "model"
-     },
-     {
-      "text": "Beside it: the PC and the Zaber supply",
-      "value": "5.5 A",
-      "tag": "model"
-     },
-     {
-      "text": "A 15 A receptacle on a shared circuit",
-      "value": "12 A",
-      "tag": "source"
-     },
-     {
-      "text": "Q1: 2-pole 15 A, C curve (booked)",
-      "value": "was 20 A",
-      "tag": "source"
-     },
-     {
-      "text": "Cord: 12/3, cut from the laser's 20 ft",
-      "value": "1 m",
-      "tag": "source"
-     },
-     {
-      "text": "Which CB 154 circuit carries B",
-      "value": "not settled",
-      "tag": "gap"
-     }
-    ]
+    "type": "image",
+    "path": "desktop-lpbf/fast-track/video/every-step/ch5/assets/circuit-b.png"
    },
    "facts": [
     {
+     "k": "FT-1: peak; held",
+     "v": "14.0 A; 10.8 A",
+     "tag": "model"
+    },
+    {
+     "k": "Cabinet plug, Q1: peak; held",
+     "v": "8.5 A; 5.3 A",
+     "tag": "model"
+    },
+    {
+     "k": "Beside it: PC, Zaber supply",
+     "v": "5.5 A",
+     "tag": "model"
+    },
+    {
+     "k": "15 A receptacle, shared",
+     "v": "12 A continuous",
+     "tag": "source"
+    },
+    {
+     "k": "Q1",
+     "v": "2-pole 15 A, C curve (was 20 A)",
+     "tag": "source"
+    },
+    {
      "k": "E-stop",
      "v": "doesn't cut mains",
-     "tag": "source"
-    },
-    {
-     "k": "Measure",
-     "v": "a clamp meter at warm-up (PR 561)",
-     "tag": "source"
-    },
-    {
-     "k": "Pass",
-     "v": "≤ 16 A on 20 A; ≤ 12 A on 15 A",
      "tag": "source"
     }
    ],
@@ -2924,6 +2846,89 @@
   },
   {
    "id": "5.0057",
+   "section": "Signs and safety kit",
+   "heading": "Outside the strip doors",
+   "say": "Outside the strip doors go the notice sign and a holder for the posted procedures and the list of trained users. The lit danger sign is now the LSO's option, not in FT-1's order, and the eyewash waits until EHS asks.",
+   "visual": {
+    "type": "image",
+    "path": "desktop-lpbf/fast-track/img/cad-safety-door.png",
+    "caption": "The strip doors as the CAD draws them, with the notice sign"
+   },
+   "facts": [
+    {
+     "k": "Notice sign (S10)",
+     "v": "Thorlabs LSS10N, 10 × 14 in.",
+     "tag": "source"
+    },
+    {
+     "k": "Its price",
+     "v": "$29.92",
+     "tag": "source"
+    },
+    {
+     "k": "Procedures holder (S11)",
+     "v": "$20–60, not chosen",
+     "tag": "estimate"
+    },
+    {
+     "k": "Lit DANGER sign (S7)",
+     "v": "the LSO's pick; not in the order",
+     "tag": "source"
+    },
+    {
+     "k": "Eyewash (S28)",
+     "v": "$0–250, if EHS asks",
+     "tag": "source"
+    }
+   ],
+   "gap": "Open with the LSO: the sign's wording; a sign on CB 154's own door too?"
+  },
+  {
+   "id": "5.0058",
+   "section": "Signs and safety kit",
+   "heading": "Inside, by the doors",
+   "say": "Inside: three pairs of eyewear, a Class D extinguisher unless EHS has one within 75 feet, the lockout kit, heat gloves and hot-surface labels, and the steel powder cabinet. The first-aid kit waits until EHS asks, and the bump-test kit until the oxygen monitor's first test.",
+   "visual": {
+    "type": "image",
+    "path": "desktop-lpbf/fast-track/img/cad-safety-inside.png",
+    "caption": "Inside the strip doors as the CAD draws it"
+   },
+   "facts": [
+    {
+     "k": "Eyewear (S2)",
+     "v": "3 × Thorlabs LG1, $217.47 each",
+     "tag": "source"
+    },
+    {
+     "k": "Class D extinguisher (S3)",
+     "v": "$920; $0 if one is within 75 ft",
+     "tag": "source"
+    },
+    {
+     "k": "Lockout kit (S26)",
+     "v": "3 padlocks, 2 plug lockouts, $255",
+     "tag": "source"
+    },
+    {
+     "k": "Heat (S24)",
+     "v": "gloves to 500 °F, labels, $56.03",
+     "tag": "source"
+    },
+    {
+     "k": "Powder cabinet (S21)",
+     "v": "double-wall steel, $821",
+     "tag": "source"
+    },
+    {
+     "k": "Later: first aid (S27), bump kit (S23)",
+     "v": "$0–211; $670",
+     "tag": "source"
+    }
+   ],
+   "gap": "Open with EHS: a Class D extinguisher within 75 ft? Where the powder is stored"
+  },
+  {
+   "id": "5.0059",
    "section": "Hand-over",
    "heading": "Still open with Facilities, EHS and the LSO",
    "say": "Still open: the receptacle, the panel's data and the chiller's circuit with Facilities; the third cylinder, the slab and the oxygen monitor with EHS; Class 1 with the LSO; and the room itself, which nobody has measured yet.",
@@ -2999,7 +3004,7 @@
    "min_s": 11
   },
   {
-   "id": "5.0058",
+   "id": "5.0060",
    "section": "Hand-over",
    "heading": "Ready for chapter 6: the checklist",
    "say": "Before chapter six powers up: the bench checked, cut, leveled and anchored; the machine, laser and mast held; the circuits live and lockable; the chiller filled and set; the oxygen monitor mounted; then the cylinder.",
@@ -3051,7 +3056,7 @@
    "min_s": 10
   },
   {
-   "id": "5.0059",
+   "id": "5.0061",
    "section": "Hand-over",
    "heading": "Chapter 6 picks up from here",
    "say": "Chapter six picks up from here: first power-on, the interlock proof, the tap test on the bench, the laser's first light into the dump, and the LSO's Class 1 check.",

@@ -499,7 +499,7 @@ def plan_v2():
     (ox0, ox1), (oy0, oy1) = FIT["bench"]["fitted_opening"]["x"], FIT["bench"]["fitted_opening"]["y"]
     rect(ax, ox0, ox1, oy0, oy1, BG, GAP, 3.0, z=6)
     w_, d_ = FIT["bench"]["fitted_opening"]["size_mm"]
-    note(ax, (ox1, oy0), f"the drive's opening, {w_:.0f} × {d_:.0f} mm", (150, -300), color=GAP)
+    note(ax, (ox1, oy0), f"the drive's opening, {w_:.0f} × {d_:.0f} mm", (-260, -575), color=GAP)
     marks = [("machine", (-28.0, 45.0)), ("control cabinet", (514.8, 105.5)), ("gas panel", (-570.0, -272.0)),
              ("O2 analyzer", (-60.0, 311.0)), ("fiber mast", (-342.9, 394.2))]
     for k, (x, y) in marks:
@@ -526,7 +526,7 @@ def floor_chart():
     rows = MOD["bench"]
     fig = cfig("The floor sets what the frame needs",
                "Spot motion (3σ) against the floor's vibration at the mode · PR 562, modules.py (model)")
-    ax = cax(fig, (0.1, 0.13, 0.6, 0.72))
+    ax = cax(fig, (0.1, 0.13, 0.56, 0.72))
     v = np.linspace(0, 200, 60)
     for r, c in zip(rows, C4):
         ax.plot(v, r["floor_band_3sigma_um"] * v / 100.0, color=c, lw=3.5)
@@ -542,11 +542,12 @@ def floor_chart():
     ax.set_xlabel("floor, 1/3-octave rms velocity at the mode (µm/s)", fontsize=FS)
     ax.set_ylabel("head-to-bed motion, 3σ (µm)", fontsize=FS)
     y = 0.80
-    fig.text(0.73, y + 0.04, "first head-to-bed mode:", color=FG, fontsize=FS)
+    fig.text(0.69, y + 0.04, "first mode: floor up to", color=FG, fontsize=FS)
     for r, c in zip(rows, C4):
         y -= 0.085
-        fig.text(0.73, y, f"{r['f_n']:g} Hz: floor up to {r['floor_max_um_s']} µm/s", color=c, fontsize=FS)
-    fig.text(0.73, y - 0.12, "the drawn frame on the\nbench: 33.7 Hz", color=DIM, fontsize=FS)
+        fig.text(0.69, y, f"{r['f_n']:g} Hz: {r['floor_max_um_s']} µm/s", color=c, fontsize=FS)
+    drawn = num(R562, r"on the anchored bench, ([\d.]+) Hz")
+    fig.text(0.69, y - 0.12, f"the drawn frame on\nthe bench: {drawn:g} Hz", color=DIM, fontsize=FS)
     save(fig, "floor.png")
 
 
@@ -558,8 +559,8 @@ def frame_modes():
         g = [float(m.group(1)) if (m := re.search(r"([\d.]+) Hz", x)) else None for x in c[1:3]]
         rows.append((c[0], g[0], g[1]))
     fig = cfig("The frame and the bench matter about equally",
-               "First head-against-bed mode, issue 409's FE (fixturing.md), as PR 562 section D reads it (model)")
-    ax = cax(fig, (0.08, 0.14, 0.88, 0.66))
+               "First head-to-bed mode: issue 409's FE, as PR 562 §D reads it (model)")
+    ax = cax(fig, (0.08, 0.14, 0.6, 0.66))
     names = ["T-slot as drawn", "joints doubled", "+ one plate in the top", "welded steel"]
     x = np.arange(len(rows))
     for i, (nm, rig, ben) in enumerate(rows):
@@ -570,14 +571,20 @@ def frame_modes():
             ax.bar(i + 0.2, ben, 0.38, color=WOOD_E)
             ax.text(i + 0.2, ben + 1, f"{ben:g}", ha="center", color=FG, fontsize=FS)
     ax.set_xticks(x)
-    ax.set_xticklabels(names[:len(rows)], fontsize=FS)
-    for f_, fl, c in ((25, 60, GAP), (33, 80, EST), (40, 100, SRC)):
-        ax.axhline(f_, color=c, ls="--", lw=2)
-        ax.text(3.62, f_ + 0.6, f"{f_} Hz on a floor < {fl} µm/s", color=c, fontsize=FS, ha="right")
+    two = {"T-slot as drawn": "T-slot\nas drawn", "joints doubled": "joints\ndoubled",
+           "+ one plate in the top": "+ one plate\nin the top", "welded steel": "welded\nsteel"}
+    ax.set_xticklabels([two.get(n, n) for n in names[:len(rows)]], fontsize=FS - 2)
+    ax.set_xlim(-0.6, len(rows) - 0.4)
+    req = re.search(r"at least (\d+) Hz on a floor under (\d+) µm/s, (\d+) Hz under (\d+) µm/s, (\d+) Hz under "
+                    r"(\d+) µm/s", R562).groups()
+    for (f_, fl), c in zip(zip(req[::2], req[1::2]), (GAP, EST, SRC)):
+        ax.axhline(float(f_), color=c, ls="--", lw=2)
+        ax.text(len(rows) - 0.4, float(f_), f"{f_} Hz: floor < {fl} µm/s", color=c, fontsize=FS, va="center",
+                clip_on=False)
     ax.set_ylabel("Hz", fontsize=FS)
     ax.set_ylim(0, 80)
-    fig.text(0.6, 0.86, "■ on a rigid base", color=ACC, fontsize=FS)
-    fig.text(0.6, 0.82, "■ on the anchored bench", color=WOOD_E, fontsize=FS)
+    fig.text(0.70, 0.76, "■ on a rigid base", color=ACC, fontsize=FS)
+    fig.text(0.70, 0.71, "■ on the anchored bench", color=WOOD_E, fontsize=FS)
     save(fig, "frame-modes.png")
 
 
@@ -589,11 +596,11 @@ def drive_depth():
             rows.append((r["part"].split(" (")[0].split(",")[0], r["depth_below_bench_top"]))
     rows.sort(key=lambda t: t[1])
     fig = cfig("How far the drive hangs under the bench top",
-               "PR 562's CAD (fit.json, model): lowest point of each drive part, measured from the top's surface")
+               "Each drive part's lowest point below the top (PR 562, fit.json; model)")
     ax = cax(fig, (0.36, 0.12, 0.6, 0.7))
     top_mm = 1.75 * IN
     ax.axvspan(0, top_mm, color=WOOD, zorder=0)
-    ax.text(top_mm / 2, len(rows) - 0.4, "the top,\n1-3/4 in.", ha="center", va="center", color=WOOD_E, fontsize=FS)
+    ax.text(2, len(rows) - 0.1, "the top, 1-3/4 in.", ha="left", va="center", color=WOOD_E, fontsize=FS)
     for i, (nm, d) in enumerate(rows):
         ax.barh(i, d, color=ACC if d > top_mm else DIM, height=0.6)
         ax.text(d + 3, i, f"{d:.0f} mm", va="center", color=FG, fontsize=FS)
@@ -603,7 +610,7 @@ def drive_depth():
     ax.set_yticks(range(len(rows)))
     ax.set_yticklabels([r[0] for r in rows], fontsize=FS)
     ax.set_xlim(0, 200)
-    ax.set_ylim(-1.3, len(rows))
+    ax.set_ylim(-1.3, len(rows) + 0.3)
     ax.set_xlabel("mm below the bench top", fontsize=FS)
     save(fig, "drive-depth.png")
 
@@ -647,7 +654,7 @@ def niosh():
     lc = num(LIFT, r"Load constant \| (\d+) kg")
     fig = cfig("Why not a two-person carry", "The revised NIOSH equation per person, crate to bench (PR 500, "
                "laser-lift.md §2; calc)")
-    ax = cax(fig, (0.08, 0.14, 0.42, 0.66))
+    ax = cax(fig, (0.25, 0.14, 0.3, 0.66))
     ks = list(mult)
     ax.barh(range(len(ks)), [mult[k] for k in ks], color=ACC, height=0.6)
     for i, k in enumerate(ks):
@@ -656,16 +663,17 @@ def niosh():
     ax.set_yticklabels(ks, fontsize=FS)
     ax.set_xlim(0, 1)
     ax.set_title("the multipliers", color=FG, fontsize=FS, loc="left")
-    ax2 = cax(fig, (0.6, 0.14, 0.36, 0.66))
-    vals = [(f"load constant", lc, DIM), ("limit, each", rwl, SRC), ("each carries", 25.0, GAP)]
+    ax2 = cax(fig, (0.64, 0.17, 0.33, 0.63))
+    each = num(LIFT, r"\*\*Lifting index\*\*, (\d+) kg each")
+    vals = [("load\nconstant", lc, DIM), ("limit,\neach", rwl, SRC), ("each\ncarries", each, GAP)]
     ax2.bar(range(3), [v[1] for v in vals], color=[v[2] for v in vals], width=0.6)
     for i, (k, v, c) in enumerate(vals):
         ax2.text(i, v + 0.6, f"{v:g} kg", ha="center", color=FG, fontsize=FS)
     ax2.set_xticks(range(3))
     ax2.set_xticklabels([v[0] for v in vals], fontsize=FS - 2)
     ax2.set_ylim(0, 30)
-    ax2.set_title(f"lifting index {li:g} (over 1: raised risk)", color=GAP, fontsize=FS, loc="left")
-    foot(fig, f"One person alone: index {li1:g}. With a lift cart, the only lift is a short slide or a 15-25 cm lift.")
+    ax2.set_title(f"lifting index {li:g}", color=GAP, fontsize=FS, loc="left")
+    foot(fig, f"An index over 1 is raised risk. One person alone: {li1:g}.")
     save(fig, "niosh.png")
 
 
@@ -676,7 +684,7 @@ def lift_plan():
     lo, hi = (float(x) for x in rx(LIFT, r"Raise the table to ([\d–-]+) mm above the bench top").replace("–", "-").split("-"))
     h = YLR["panel_t"] + 266.0 - YLR["panel_t"]
     fig, ax = canvas()
-    ax.set_xlim(-200, 3300)
+    ax.set_xlim(-420, 3300)
     ax.set_ylim(-260, 2120)
     ax.set_aspect("equal")
     ax.plot([-200, 3300], [0, 0], color=FG, lw=3)
@@ -697,7 +705,7 @@ def lift_plan():
     for x in (cx0 + 60, cx1 - 60):
         ax.add_patch(plt.Circle((x, 40), 40, color=DIM))
     rect(ax, cx0 + 150, cx0 + 150 + 497, ty, ty + h, "#1d3b5c", ACC, 2.5, ls="--", z=4)
-    ax.text(cx0 + 400, ty + h + 40, f"cart table {lo:g}-{hi:g} mm above the top", ha="center", va="bottom",
+    ax.text(cx0 - 30, ty + 20, f"cart table\n{lo:g}-{hi:g} mm above\nthe bench top", ha="right", va="bottom",
             color=FG)
     # the bench
     bx0, bx1 = cx1 + 10, cx1 + 10 + 914
@@ -715,9 +723,9 @@ def lift_plan():
     ax.annotate("", xy=(cx0 + 60, v + h / 2), xytext=(760, v + h / 2),
                 arrowprops=dict(arrowstyle="-|>", color=FG, lw=2.5, mutation_scale=24))
     ax.text(950, v + h / 2 + 50, "slide out\n(or a short lift)", ha="center", va="bottom", color=FG)
-    ax.text(-180, 2090, "The lift plan in elevation (PR 500, laser-lift.md): three people, one minding the fiber",
+    ax.text(-400, 2090, "The lift plan in elevation (PR 500, laser-lift.md): three people, one minding the fiber",
             color=DIM, va="top")
-    ax.text(-180, -230, "Fiber coiled at 400 mm across or more, strapped on foam to the chassis top", color=DIM,
+    ax.text(-400, -230, "Fiber coiled at 400 mm across or more, strapped on foam to the chassis top", color=DIM,
             va="bottom")
     save(fig, "lift.png")
 
@@ -726,13 +734,14 @@ def mast_modes():
     cases = [("as first drawn", "drawn_h8_6"), ("on B5's plate", "plate_h8_6"), ("plate + wall tie", "plate_tie_h8_6"),
              ("all four fixes (#409)", "fixed409_h8_6"), ("the same, reel off the mast", "fixed409_noreel_h8_6"),
              ("the reel on the wall", "reel_wall_h8_6")]
-    fig = cfig("The fiber mast's first mode", "PR 500's runs of ft_mast.py (struct-mast.json, model); the reel "
-               "on the wall went to issue 544's run")
+    fig = cfig("The fiber mast's first mode", "PR 500's runs of ft_mast.py (struct-mast.json; model)")
     ax = cax(fig, (0.36, 0.13, 0.6, 0.7))
     vals = [MAST5["runs"][k]["freqs_hz"][0] for _, k in cases]
-    ax.axvspan(23, 40, color=EST, alpha=0.18, zorder=0)
-    ax.text(30.3, -0.85, "fans, pump:\n23–40 Hz", color=EST, ha="center", fontsize=FS - 2)
-    ax.barh(range(len(cases)), vals, color=[ACC if v > 40 else (EST if v > 23 else GAP) for v in vals], height=0.6)
+    lo_, hi_ = (float(x) for x in rx(prf(500, I500 + "bench-stiffness.md").read_text(),
+                                     r"the fans' and pump's (\d+–\d+) Hz band").split("–"))
+    ax.axvspan(lo_, hi_, color=EST, alpha=0.18, zorder=0)
+    ax.text((lo_ * hi_) ** 0.5, -0.85, f"fans, pump:\n{lo_:g}–{hi_:g} Hz", color=EST, ha="center", fontsize=FS - 2)
+    ax.barh(range(len(cases)), vals, color=[ACC if v > hi_ else (EST if v > lo_ else GAP) for v in vals], height=0.6)
     for i, v_ in enumerate(vals):
         ax.text(v_ * 1.08, i, f"{v_:.1f} Hz", va="center", color=FG, fontsize=FS)
     ax.set_xscale("log")
@@ -755,7 +764,7 @@ def circuits():
             ("B: the cabinet's plug", mains["q1_held"], mains["q1_peak"], 15.0),
             ("C: the chiller, 120 V", chil_lo, chil_hi, 20.0)]
     fig = cfig("Each circuit's draw against its limit", "bar: typical (or held) to most · red: 80 % continuous · "
-               "white: the rating · PR 500, power.json (model, source)")
+               "white: the rating")
     ax = cax(fig, (0.3, 0.13, 0.66, 0.7))
     for i, (nm, lo, hi, rating) in enumerate(rows):
         y = len(rows) - 1 - i
@@ -769,9 +778,39 @@ def circuits():
     ax.set_yticklabels([r[0] for r in rows][::-1], fontsize=FS)
     ax.set_xlim(0, 22)
     ax.set_xlabel("amps", fontsize=FS)
-    foot(fig, "C: up to 17.4 A is over 80 % of 20 A; the chiller's nameplate (MCA, MOP) decides. B's cabinet plug "
-         "takes 8.5 A of the 14.0.")
+    foot(fig, f"PR 500, power.json (model, source). C: {chil_hi:g} A; its nameplate decides.")
     save(fig, "circuits.png")
+
+
+def circuit_b():
+    rows = [r for r in csv.DictReader(open(prf(500, "desktop-lpbf/fast-track/control/power-budget.csv")))
+            if r["circuit"].startswith("B: 120 V, 20 A") and "not fitted" not in r["circuit"]]
+    names = (("PC", "PC + monitor"), ("Scan head", "scan head, ±15 V"), ("Heaters", "bed heaters (24 V)"),
+             ("24 V CTRL", "24 V controls"), ("Zaber", "Zaber stages"), ("Raspberry", "Pi 5 + camera"),
+             ("Photodiode", "photodiode, AE, scope"))
+    short = (lambda ld: next((v for k, v in names if ld.startswith(k)), ld[:22]))
+    tot = PB5["B"]
+    mains = PJ["mains"]
+    data = [(short(r["load"]), float(r["typical_W"]) / float(r["V"]), float(r["max_A_at_supply"]), ACC) for r in rows]
+    data += [("sum of the rows", float(tot["typical_W"]) / float(tot["V"]), float(tot["max_A_at_supply"]), EST),
+             ("FT-1, ft_electrical.py", mains["held"], mains["peak"], GAP)]
+    fig = cfig("Circuit B: what plugs into it", "bar: typical to most · PR 500, power-budget.csv (estimate), "
+               "power.json (model)")
+    ax = cax(fig, (0.31, 0.12, 0.62, 0.71))
+    for i, (nm, lo, hi, c) in enumerate(data):
+        y = len(data) - 1 - i
+        ax.barh(y, max(hi - lo, 0.08), left=lo, height=0.55, color=c)
+        ax.text(hi + 0.2, y, f"{hi:g} A", va="center", color=FG, fontsize=FS - 2)
+    for a_, c, t, ha, dx in ((12.0, GAP, "15 A receptacle: 12 A", "right", -0.15),
+                             (16.0, FG, "20 A circuit: 16 A", "left", -3.6)):
+        ax.axvline(a_, color=c, ls="--", lw=2.5)
+        ax.text(a_ + dx, len(data) + 0.05, t, color=c, ha=ha, va="bottom", fontsize=FS - 2, clip_on=False)
+    ax.set_yticks(range(len(data)))
+    ax.set_yticklabels([d[0] for d in data][::-1], fontsize=FS - 2)
+    ax.set_xlim(0, 17.5)
+    ax.set_ylim(-0.6, len(data) - 0.1)
+    ax.set_xlabel("amps", fontsize=FS)
+    save(fig, "circuit-b.png")
 
 
 def volts():
@@ -825,11 +864,11 @@ def capacity():
     ht, hh = (num(COOL, r"hurrySCAN 25 \(L3\)[^|]*\| (\d+) typical, (\d+) upper bound", g) for g in (1, 2))
     cap = num(COOL, r"TEYU CW-6000DN\]\([^)]*\) \| ([\d.]+) kW") * 1000
     room = rx(COOL, r"\*\*([\d.–]+) kW\*\*, [\d.–]+ kW at peak")
-    fig = cfig("The TEYU CW-6000DN against FT-1's heat", "Heat into the water (cooling/README.md §1: IPG, SCANLAB, "
-               "estimates) against TEYU's rated cooling (source)")
-    ax = cax(fig, (0.26, 0.14, 0.7, 0.68))
+    fig = cfig("The TEYU CW-6000DN against FT-1's heat", "Heat into the water (cooling/README.md §1) against TEYU's "
+               "rated cooling")
+    ax = cax(fig, (0.24, 0.14, 0.72, 0.66))
     cases = [("typical build", typ, ht, 0.0), ("high build", high, hh, 0.0),
-             ("power check, with the dump", high, hh, peak - high - hh)]
+             ("power check\n+ beam dump", high, hh, peak - high - hh)]
     for i, (nm, la, he, du) in enumerate(cases):
         y = len(cases) - 1 - i
         ax.barh(y, la, color=ACC, height=0.55)
@@ -838,14 +877,15 @@ def capacity():
             ax.barh(y, du, left=la + he, color=EST, height=0.55)
         ax.text(la + he + du + 40, y, f"{(la + he + du) / 1000:.2f} kW", va="center", color=FG, fontsize=FS)
     ax.axvline(cap, color=GAP, lw=3)
-    ax.text(cap - 30, 2.45, f"CW-6000DN: {cap / 1000:.2f} kW", color=GAP, ha="right", fontsize=FS)
+    ax.text(cap - 30, -0.62, f"CW-6000DN: {cap / 1000:.2f} kW", color=GAP, ha="right", va="center", fontsize=FS)
+    ax.set_ylim(-0.85, 2.5)
     ax.set_yticks(range(len(cases)))
     ax.set_yticklabels([c[0] for c in cases][::-1], fontsize=FS)
     ax.set_xlim(0, 3500)
     ax.set_xlabel("W", fontsize=FS)
-    fig.text(0.26, 0.86, "■ laser", color=ACC, fontsize=FS)
-    fig.text(0.38, 0.86, "■ scan head", color=SRC, fontsize=FS)
-    fig.text(0.53, 0.86, "■ beam dump (power checks only)", color=EST, fontsize=FS)
+    fig.text(0.24, 0.835, "■ laser", color=ACC, fontsize=FS)
+    fig.text(0.36, 0.835, "■ scan head", color=SRC, fontsize=FS)
+    fig.text(0.52, 0.835, "■ beam dump (power checks only)", color=EST, fontsize=FS)
     foot(fig, f"It puts {room} kW into the room, where the building loop (later) would put 0.3 kW.")
     save(fig, "capacity.png")
 
@@ -862,8 +902,8 @@ def hookup():
             color=DIM)
     pipe = dict(color=LOOP, lw=5, solid_capstyle="round")
     yo, yi = 610, 350
-    ax.plot([270, 1010], [yo, yo], **pipe)
-    ax.plot([270, 1010], [yi, yi], **pipe)
+    ax.plot([270, 920], [yo, yo], **pipe)
+    ax.plot([270, 920], [yi, yi], **pipe)
     ax.text(285, yo + 20, "OUT", color=DIM, fontsize=FS - 2)
     ax.text(285, yi + 20, "IN", color=DIM, fontsize=FS - 2)
     for y in (yo, yi):
@@ -873,17 +913,20 @@ def hookup():
     ax.add_patch(Polygon([[430, 500], [470, 500], [450, 470]], color=EST, zorder=6))
     ax.add_patch(Polygon([[430, 440], [470, 440], [450, 470]], color=EST, zorder=6))
     ax.text(490, 470, f"bypass ball valve:\nset for {g:g} bar\non the gauge", color=EST, va="center", fontsize=FS)
-    ax.text(700, yo + 25, "3/8 in. Push-Lok, 2 m each way", color=FG, ha="center", va="bottom", fontsize=FS)
+    ax.text(660, yo + 25, "3/8 in. Push-Lok,\n2 m each way", color=FG, ha="center", va="bottom", fontsize=FS)
     ys = [780, 610, 440]
     labels = [f"laser: {br['laser']:g} L/min\nno valve; FS-150 later", f"scan head: {br['head']:g} L/min\n6 mm tube, 2 m at most",
               f"beam dump: {br['dump']:g} L/min\npower checks only"]
     for y, t in zip(ys, labels):
-        ax.plot([1010, 1010], [yi, ys[0]], **pipe)
-        ax.plot([1010, 1040], [y, y], **pipe)
-        ax.add_patch(Rectangle((1040, y - 65), 240, 130, facecolor=PANEL, edgecolor=ACC, lw=2.5, zorder=5))
-        ax.text(1160, y, t, ha="center", va="center", fontsize=FS - 2, zorder=6)
-    ax.text(40, 200, "Without the bypass the pump runs near shutoff: about 3.9 bar at the laser,\nover IPG's 3.5 bar "
-            "(model, if the DN has the 0.6 kW pump)", color=GAP, fontsize=FS, va="top")
+        ax.plot([920, 920], [yi, ys[0]], **pipe)
+        ax.plot([920, 945], [y, y], **pipe)
+        ax.add_patch(Rectangle((945, y - 65), 340, 130, facecolor=PANEL, edgecolor=ACC, lw=2.5, zorder=5))
+        ax.text(1115, y, t, ha="center", va="center", fontsize=FS - 2, zorder=6)
+    p6k = next(k for k in CHJ["pumps"] if k.startswith("0.6 kW"))
+    nb_ = CHJ["pumps"][p6k]["no_bypass_bar_all_branches"]
+    ax.text(40, 200, f"Without the bypass the pump runs near shutoff: about {nb_:.1f} bar at the laser,\nover IPG's "
+            f"{CHJ['inputs']['ipg_bar'][1]:g} bar (model, if the DN has the {p6k.split(',')[0]} pump)", color=GAP,
+            fontsize=FS, va="top")
     ax.text(40, 60, "PR 500, chilled-water.md §0.1. Booked now: the fittings and the first fill.", color=DIM,
             fontsize=FS, va="bottom")
     save(fig, "hookup.png")
@@ -921,14 +964,15 @@ def headtube():
     d = CHJ["head_lpm_at_2.3_bar"]
     xs = [float(re.match(r"([\d.]+) m", k).group(1)) for k in d]
     ys = list(d.values())
-    fig = cfig("Keep the scan head's 6 mm tube short", "Head flow against the length of 6 mm tube, in and out "
-               "together (PR 500, chiller_calc.py; model)")
+    fig = cfig("Keep the scan head's 6 mm tube short", "Head flow against 6 mm tube length, in and out (PR 500, "
+               "chiller_calc.py; model)")
     ax = cax(fig)
     ax.plot(xs, ys, "o-", color=ACC, lw=3.5, ms=14)
     for x, y in zip(xs, ys):
         ax.text(x + 0.08, y + 0.15, f"{y:g} L/min", color=FG, fontsize=FS)
-    ax.axhline(5.0, color=SRC, ls="--", lw=2.5)
-    ax.text(4.0, 5.1, "SCANLAB's typical 5 L/min", color=SRC, ha="right", fontsize=FS)
+    typ_head = CHJ["inputs"]["branches_lpm"]["head"]
+    ax.axhline(typ_head, color=SRC, ls="--", lw=2.5)
+    ax.text(4.0, typ_head + 0.1, f"SCANLAB's typical {typ_head:g} L/min", color=SRC, ha="right", fontsize=FS)
     ax.axvline(2.0, color=EST, lw=2.5)
     ax.text(2.05, 1.0, "the plan: 2 m at most,\n3/8 in. hose to within 1 m", color=EST, fontsize=FS)
     ax.set_xlim(0.5, 4.3)
@@ -941,20 +985,21 @@ def headtube():
 def bucket():
     tf = CHJ["timed_fill"]
     s = tf["seconds"]
-    fig = cfig("Measuring the laser's flow with a bucket", f"The laser's return hose into a graduated bucket for "
-               f"{s} s (PR 500, chilled-water.md §0.3 step 5)")
+    fig = cfig("Measuring the laser's flow with a bucket", f"The laser's return hose into a bucket for {s} s "
+               f"(PR 500, chilled-water.md §0.3)")
     ax = cax(fig)
     q = np.linspace(0, 7, 50)
     ax.plot(q, q * s / 60, color=ACC, lw=3.5)
-    for qq, c, t in ((3.5, GAP, "IPG's minimum"), (4.5, SRC, "pass")):
+    ipg_min = num(prf(500, I500 + "chilled-water.md").read_text(),
+                  r"IPG's minimum flow for its water-cooled YLR lasers is ([\d.]+) L/min")
+    for qq, c, t in ((ipg_min, GAP, "IPG's minimum"), (CHJ["inputs"]["branches_lpm"]["laser"], SRC, "pass")):
         ax.plot(qq, qq * s / 60, "o", color=c, ms=15)
         ax.text(qq + 0.12, qq * s / 60 - 0.25, f"{t}: {qq:g} L/min = {qq * s / 60:.2f} L", color=c, fontsize=FS)
     ax.set_xlabel("flow (L/min)", fontsize=FS)
     ax.set_ylabel(f"liters in {s} s", fontsize=FS)
     ax.set_xlim(0, 7)
     ax.set_ylim(0, 3.6)
-    foot(fig, "Write the flow and the gauge reading in the build log; measure again after any change to the hoses "
-         "or the bypass.")
+    foot(fig, "Log the flow and the gauge; measure again after any hose or bypass change.")
     save(fig, "bucket.png")
 
 
@@ -974,32 +1019,31 @@ def string():
     ax.text(40, 640, "24 V", color=FG, fontsize=FS)
     ax.text(1260, 640, "Pi WATER_OK (GPIO 2,\nthrough the opto board)", color=FG, fontsize=FS, ha="right")
     ax.text(40, 250, "Any open contact: COOLING_FAULT. No new input and no new ftctl code.", color=FG, fontsize=FS)
-    ax.text(40, 190, "Until the FS-150 is bought: the bucket check, and the laser's own overheat status (LASER_FAULT).",
-            color=EST, fontsize=FS)
-    ax.text(40, 130, "Check: stop the chiller, WATER_OK drops; unplug the alarm lead, WATER_OK drops.", color=SRC,
-            fontsize=FS)
+    ax.text(40, 190, "Until the FS-150: the bucket check and the laser's own LASER_FAULT.", color=EST, fontsize=FS)
+    ax.text(40, 130, "Check: stop the chiller, or unplug the alarm lead: WATER_OK drops.", color=SRC, fontsize=FS)
     ax.text(40, 830, "The cooling string, in series (PR 500, chilled-water.md §0.2)", color=DIM, fontsize=FS, va="top")
     save(fig, "string.png")
 
 
 def dew():
     t = SIZE["dew_point"]["table"]
-    fig = cfig("22 °C water stays above the room's dew point", "Dew point against the room (cooling.py, Magnus "
-               "formula; model) · the chiller in constant mode at 22 °C (PR 500)")
+    tw = num(prf(500, I500 + "chilled-water.md").read_text(), r"constant-temperature mode at (\d+) °C")
+    fig = cfig(f"{tw:g} °C water stays above the room's dew point", f"Dew point against the room (cooling.py, Magnus; "
+               f"model); water at {tw:g} °C (PR 500)")
     ax = cax(fig)
     x = [r["t_room"] for r in t]
     for k, c in (("rh50", SRC), ("rh60", EST), ("rh70", GAP)):
         ax.plot(x, [r[k] for r in t], "o-", color=c, lw=3, ms=9)
         ax.text(x[-1] + 0.1, t[-1][k], f"{k[2:]} % RH", color=c, va="center", fontsize=FS)
-    ax.axhline(22, color=ACC, lw=3)
-    ax.text(20.05, 22.2, "the water: 22 °C", color=ACC, fontsize=FS)
-    ax.axhspan(20, 22, color=GAP, alpha=0.12)
+    ax.axhline(tw, color=ACC, lw=3)
+    ax.text(20.05, tw + 0.2, f"the water: {tw:g} °C", color=ACC, fontsize=FS)
+    ax.axhspan(tw - 2, tw, color=GAP, alpha=0.12)
     ax.text(20.05, 20.7, "under 2 K of margin", color=GAP, fontsize=FS)
     ax.set_xlim(20, 27.3)
     ax.set_ylim(8, 24)
     ax.set_xlabel("room temperature (°C)", fontsize=FS)
     ax.set_ylabel("dew point (°C)", fontsize=FS)
-    foot(fig, "No room humidity sensor is in the now set (PR 561): read a hygrometer at the bench before arming.")
+    foot(fig, "No humidity sensor in the now set (PR 561): read a hygrometer first.")
     save(fig, "dew.png")
 
 
@@ -1012,15 +1056,16 @@ def argon():
         k = (b["module"], b["bars"])
         if k in names and b["stage"] == "A" and names[k] not in [r[0] for r in rows]:
             rows.append((names[k], b["cylinders_full"], b["cylinders_low"]))
-    fig = cfig("Argon a build, against one cylinder", "PR 562, modules.py (model). ftctl's default is full flow; "
-               "the low flow between scans waits until a build proves it")
+    fig = cfig("Argon a build, against one cylinder", "PR 562, modules.py (model). Full flow is ftctl's default "
+               "for now")
     ax = cax(fig, (0.3, 0.13, 0.66, 0.7))
     for i, (nm, full, low) in enumerate(rows):
         y = len(rows) - 1 - i
         ax.barh(y + 0.18, full[1], height=0.34, color=EST)
         ax.barh(y - 0.18, low[1], height=0.34, color=ACC)
-        ax.text(full[1] + 0.04, y + 0.18, f"{full[0]:g}–{full[1]:g} full flow", va="center", fontsize=FS - 2, color=FG)
-        ax.text(low[1] + 0.04, y - 0.18, f"{low[0]:g}–{low[1]:g} low flow", va="center", fontsize=FS - 2, color=ACC)
+        rng = (lambda v: f"{v[0]:g}" if v[0] == v[1] else f"{v[0]:g}–{v[1]:g}")
+        ax.text(full[1] + 0.04, y + 0.18, f"{rng(full)} full flow", va="center", fontsize=FS - 2, color=FG)
+        ax.text(low[1] + 0.04, y - 0.18, f"{rng(low)} low flow", va="center", fontsize=FS - 2, color=ACC)
     ax.axvline(1.0, color=GAP, lw=3)
     ax.text(1.02, len(rows) - 0.45, "one cylinder", color=GAP, fontsize=FS)
     ax.set_yticks(range(len(rows)))
@@ -1066,8 +1111,10 @@ def o2dump():
     t = AUD["GAS-32"]["value"]
     fig = cfig("If FT-1's cylinder empties into the booth", "O₂ after a full size-300 dump, perfectly mixed "
                "(PR 561's audit, EHS-23; model)")
-    ax = cax(fig, (0.1, 0.14, 0.62, 0.68))
-    rows = [("the room\n(~230 m³)", room, SRC), ("the booth,\none cylinder", booth1, EST), ("the booth,\ntwo", booth2, GAP)]
+    ax = cax(fig, (0.1, 0.14, 0.58, 0.68))
+    vol = rx(v, r"room ~(\d+) m3")
+    psig = rx(AUD["GAS-32"]["conditions"], r"at ([\d,]+) psig")
+    rows = [(f"the room\n(~{vol} m³)", room, SRC), ("the booth,\none cylinder", booth1, EST), ("the booth,\ntwo", booth2, GAP)]
     ax.bar(range(3), [r[1] for r in rows], color=[r[2] for r in rows], width=0.6)
     for i, r in enumerate(rows):
         ax.text(i, r[1] + 0.2, f"{r[1]:g} %", ha="center", color=FG, fontsize=FS)
@@ -1077,9 +1124,11 @@ def o2dump():
     ax.set_xticklabels([r[0] for r in rows], fontsize=FS)
     ax.set_ylim(10, 22)
     ax.set_ylabel("% O₂", fontsize=FS)
-    fig.text(0.75, 0.75, f"A broken 1/4 in. line\nat 2,200 psig takes the\nbooth under 19.5 %\nin {t.split(' ')[0]} s "
+    fig.text(0.72, 0.75, f"A broken 1/4 in. line\nat {psig} psig takes\nthe booth under 19.5 %\nin {t.split(' ')[0]} s "
              f"(model)", color=FG, fontsize=FS, va="top")
-    fig.text(0.75, 0.42, "The sensor's height:\n5 ft (Macurco) or\n12-18 in. for argon?\nEHS decides", color=EST,
+    n23 = next(r for r in csv.DictReader(open(FT / "parts.csv")) if r["id"] == "S23")["notes"]
+    up, arg = rx(n23, r"mounts it about (\d+ ft) up"), rx(n23, r"argon sensors at ([\d-]+ in\.)")
+    fig.text(0.72, 0.42, f"The sensor's height:\n{up} (the manual) or\n{arg} for argon?\nEHS decides", color=EST,
              fontsize=FS, va="top")
     save(fig, "o2dump.png")
 
@@ -1094,7 +1143,8 @@ def copies():
         OUT / "pr500-one-line.png")
 
 
-V2 = [plan_v2, floor_chart, frame_modes, drive_depth, level_checks, niosh, lift_plan, mast_modes, circuits, volts, cord,
+V2 = [plan_v2, floor_chart, frame_modes, drive_depth, level_checks, niosh, lift_plan, mast_modes, circuits, circuit_b,
+      volts, cord,
       capacity, hookup, bypass, headtube, bucket, string, dew, argon, cylinder, o2dump, copies]
 
 
