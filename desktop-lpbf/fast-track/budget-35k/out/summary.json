@@ -3,27 +3,27 @@
   "before_hardware_order_rows": 72021.02,
   "before_hardware_with_dec17_reads": 72179.04,
   "services_order_rows": 9691.28,
-  "now_hardware": 34241.35,
+  "now_hardware": 34007.39,
   "now_shipping_known": 410.16,
   "now_taxed_purchases": 7246.34,
   "now_sales_tax": 539.85,
-  "now_total": 35191.36,
-  "headroom": -191.36,
-  "now_total_if_tax_on_everything": 37202.49,
+  "now_total": 34957.4,
+  "headroom": 42.6,
+  "now_total_if_tax_on_everything": 36951.1,
   "later_hardware": 32367.24,
   "later_if_owned_items_fail_checks": 7211.14,
-  "full_machine_hardware": 66608.59,
-  "passes": false,
+  "full_machine_hardware": 66374.63,
+  "passes": true,
   "order_list_under_cap_by_group": {
-    "soon": 12354.27,
+    "soon": 12250.53,
     "wait": 2963.32,
-    "now": 15637.72
+    "now": 15646.46
   },
-  "order_now_total": 15637.72,
-  "order_soon_total": 12354.27,
+  "order_now_total": 15646.46,
+  "order_soon_total": 12250.53,
   "order_wait_total": 2963.32,
-  "order_list_total_now": 30955.31,
-  "not_on_order_list_now": 3286.04,
+  "order_list_total_now": 30860.31,
+  "not_on_order_list_now": 3147.08,
   "byu_later_saves": [
     3601.0,
     4091.0
@@ -39,7 +39,7 @@
   "by_area": {
     "Lab safety equipment": {
       "before": 12386.14,
-      "now": 3619.14,
+      "now": 3463.14,
       "later": 3861.0
     },
     "Monitoring": {
@@ -124,12 +124,12 @@
     },
     "Build consumables": {
       "before": 397.76,
-      "now": 397.76,
+      "now": 258.8,
       "later": 0.0
     },
     "Added lines (substitutes)": {
       "before": 0.0,
-      "now": 3980.96,
+      "now": 4041.96,
       "later": 0.0
     }
   },
@@ -422,6 +422,22 @@
       "risk": 1,
       "categories": [
         "already in the lab"
+      ]
+    },
+    {
+      "cut": "Isopropyl alcohol (B0577): one McMaster pint in place of MSC's carton of 12",
+      "saved_now": 130.22,
+      "risk": 1,
+      "categories": [
+        "substitute (issue 495: the merge's matching cut)"
+      ]
+    },
+    {
+      "cut": "Powder cans (S21's B0500): six McMaster cans in place of Uline's carton of 34",
+      "saved_now": 103.74,
+      "risk": 1,
+      "categories": [
+        "substitute (issue 495: the merge's matching cut)"
       ]
     }
   ]

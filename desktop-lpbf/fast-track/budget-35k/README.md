@@ -13,8 +13,9 @@ the tables give each sum to the dollar.
 
 ## The answer
 
-- **Being updated (Dec 18, 02:15 UTC):** merging the scan controller board (issue 551) with issue 495's build powder
-  puts now at $35,191, $191 over the cap. Issue 495's next commit adds the matching cut and the numbers here.
+- **Now: about $35,000 of hardware ($34,957), with tax and shipping where known.** That leaves $43 under the cap.
+  Issue 551's scan controller board took the headroom from $254 to $49, and issue 495's build powder, with its
+  matching cuts, adds $6 net ([below](#issue-495-the-build-powder-and-its-matching-cut)).
   It buys a working FT-1 with two beds: the Ø40 bed for first tracks and first coupons, then the T3 bed for three
   sub-size ASTM E8 tensile bars a build ([`t3.md`](t3.md), Sterling's question of 07:52 UTC). With them come:
   - the used laser, scan head, lens and scan card;
@@ -42,7 +43,8 @@ the tables give each sum to the dollar.
   - An outside shop's wire EDM is a purchase, not shop time ($800). Xometry's T3 block, bore included ($257),
     replaces it.
 
-  The Ø40-only plan's figure is being updated with the merge (see the first item).
+  The Ø40-only plan, corrected, is about $34,000 ($34,182, model): t3.md's $33,291, plus the scan controller
+  board, plus issue 495's powder less its cuts. G2b, issue 495's main cut, was already `later` in that plan.
 - **Later: about $32,500 more** ($32,367), for about $66,500 of hardware in the eventual machine. That's:
   - the monitoring and the chilled-water loop;
   - the two new Zaber stages and a glovebox;
@@ -53,16 +55,16 @@ the tables give each sum to the dollar.
   About $7,000 more is needed only if an owned item fails its check (the vacuum above all; issue 495 adds the lab's
   balance and sieve and a BYU shop's blast cabinet).
   - **That one breaks the cap:** if the Nilfisk fails, buying the vacuum ($3,190) puts the now total about $3,000
-    over ($3,143). Moving the T3 bed's lines back to `later` saves about $1,500, which still leaves about $1,500 over
-    ($1,688).
-    [`t3.md`](t3.md#the-nilfisk-check-decides-more-than-the-t3-bed)'s offsets would have to cover the rest:
-    - an existing bench;
+    over ($3,147). Moving the T3 bed's lines back to `later` now saves only $776, because its header and second
+    cylinder (G2b, $680) already wait as the powder's matching cut. That still leaves about $2,500 over ($2,371).
+    [`t3.md`](t3.md#the-nilfisk-check-decides-more-than-the-t3-bed)'s offsets come to about $1,500 ($1,621):
+    - an existing bench ($769);
     - 2 assembled scan controller boards in place of 5 (about $140);
-    - a BYU-built cabinet enclosure;
-    - the tax exemption.
+    - a BYU-built cabinet enclosure ($172 at the low end);
+    - the tax exemption ($540).
 
-    **So read the Nilfisk's nameplate before ordering.**
-- **Before: about $72,000** of hardware in the order rows ($72,002, now with the outside EDM and issue 495's rows
+    That leaves about $750 still to find (model). **So read the Nilfisk's nameplate before ordering.**
+- **Before: about $72,000** of hardware in the order rows ($72,021, now with the outside EDM and issue 495's rows
   counted; it was $62,054 without them), or about $69,500 in `bom-full`'s shop route. **BYU's own shop time, about
   $9,500, is labor and sits outside the cap** in every figure here.
 - **The second cylinder needs EHS, and is now `later`:** FT-1's own cylinder will already be a third in CB 154,
@@ -93,16 +95,16 @@ the tables give each sum to the dollar.
 |---|---:|---:|
 | **Before:** the order rows as they stood (`bom-full/order-rows.csv`, PR 466's mix) | $72,021 | $9,691 |
 | Before, with the Dec 17 reads (McMaster, Digi-Key, in-stock distributors) | $72,179 | |
-| **Now:** bought for the first working FT-1 (the Ø40 and T3 beds) | **$34,241** | |
+| **Now:** bought for the first working FT-1 (the Ø40 and T3 beds) | **$34,007** | |
 | + shipping known but not in the prices | $410 | |
 | + Utah sales tax, 7.45 %, on card and eBay buys ($7,246; ME Orders and POs are exempt) | $540 | |
-| **Now, total against the $35,000 cap** | **$35,191** | |
-| Headroom under the cap | $-191 | |
-| Now, if tax were charged on everything | $37,202 | |
+| **Now, total against the $35,000 cap** | **$34,957** | |
+| Headroom under the cap | $43 | |
+| Now, if tax were charged on everything | $36,951 | |
 | **Later:** deferred and upgrade rows (with when each is bought, [below](#later-what-waits-and-when)) | **$32,367** | |
 | Later, only if an owned item fails its check (the Nilfisk vacuum, the Class D, the respirators, the powder cabinet) | $7,211 | |
 | Later, if the glovebox, the cylinder stand and the lights are BYU-built ([below](#byu-built-options); estimates) | $28,276-28,766 | |
-| **Full machine, now + later** | **$66,609** | |
+| **Full machine, now + later** | **$66,375** | |
 <!-- END summary -->
 
 The order list has its own re-mark in [`../shop/order-now.md`](../shop/order-now.md#under-the-35000-cap-issue-544):
@@ -125,7 +127,20 @@ tools that `GAPS.md` found missing. Under the cap (Sterling's comment of Dec 17,
   ([`../lean/README.md`](../lean/README.md), "Keep the ports' places clear").
 - **The dump stand MK-31** (designed for issue 495, [`../fab/README.md`](../fab/README.md)): its 2 in. of 3-1/2 in.
   bar goes on B0557 ($18.86), paid for by MK-21a's 4 in. of B0556 ($19.24), which follows MON2 to `later`.
-- **Net:** about +$240 in `now`, so the headroom falls from $254 to $13 (model: `budget.py`).
+- **The merge's matching cut (Dec 18):** merging issue 551's scan controller board put now at $35,191, $191 over.
+  Two consumables are now bought in the sizes FT-1 uses, from McMaster, which the order list already uses. That
+  saves $234 and gives up nothing FT-1 uses (cuts 34 and 35):
+  - **the powder cans (B0500):** six 1 gal tin-plated steel cans (McMaster 4084T66, three packs of two at $17.42,
+    $52.26) in place of Uline's carton of 34 ($156). parts.csv S21 sized a carton for each of FT-0, FT-1 and FT-1V.
+    Six hold the first lots' reused powder and fines, one lot to a can ([`../supply/README.md`](../supply/README.md)
+    §9.1).
+  - **the isopropyl alcohol (B0577):** one pint of 99 % (McMaster 3190K809, $8.74), the BOM's one bottle, in place of
+    MSC's carton of 12 ($138.96). bom-full's own note on B0577 suggests it. Later bottles are an operating cost.
+  - Both were read through the lab Pi rig, Dec 18 01:49-01:50 UTC. Zoro, which lists six-packs of cans, refused the
+    rig. If more headroom is needed, the same 3M 5413 Kapton roll (B0576) is $117.15 at Ellsworth against MSC's
+    $136.86 (read Dec 18): $20.
+- **Net:** about +$6 in `now` (the powder and its freight $930, MK-31's bar $19; less G2b $680, the two bars $28 and
+  the consumables $234). The headroom goes from issue 551's $49 to $43 (model: `budget.py`).
 - **Later, new rows:** the cylinder transducers (G2d) and the MCC 118 that reads them (C3b), the automatic changeover
   (G2c), the box and HEPA transmitters (G6b, G4b), span gas (G5b), a spare trace O₂ cell (G5c) and the vacuum
   drying oven (P3). The box gauge from PR 506 shows the box pressure until G6b, and the HEPA's change point is read
@@ -182,7 +197,9 @@ in the BOM, marked with its phase.
 | 31 | 63 µm sieve (P5): the lab's | already in the lab (issue 495, new row) | $187 | 1 | $187 | if the lab's 63 µm sieve isn't stainless, or can't be kept for AlSi10Mg |
 | 32 | Windows PC for the RTC4 (C1): none now; the Pico 2 XY2-100 controller drives the head from the Pi (issue 549) | defer | $359 | 2 | $180 | only if the XY2-100 controller misses its Jan 12 bench gate: the refurbished OptiPlex 7060 (Reebelo, $414.99, read Dec 17 06:14 UTC) or CAEDM's PC at $0 with local admin and paused updates |
 | 33 | Respirators and P100 filters (S13, S14): the lab's | already in the lab | $131 | 1 | $131 | if an LPBF operator isn't one of the two fit-tested on the lab's masks; with S13 |
-| | **all cuts** | | **$37,938** | | | |
+| 34 | Isopropyl alcohol (B0577): one McMaster pint in place of MSC's carton of 12 | substitute (issue 495: the merge's matching cut) | $130 | 1 | $130 | never (later bottles are an operating cost) |
+| 35 | Powder cans (S21's B0500): six McMaster cans in place of Uline's carton of 34 | substitute (issue 495: the merge's matching cut) | $104 | 1 | $104 | never (more cans are bought as lots accumulate) |
+| | **all cuts** | | **$38,172** | | | |
 <!-- END cuts -->
 
 What each cut gives up:
@@ -221,6 +238,8 @@ What each cut gives up:
 31. **63 µm sieve (P5): the lab's** ($187, risk 1): Nothing: the lab already sieves at 250 and 63 µm.
 32. **Windows PC for the RTC4 (C1): none now; the Pico 2 XY2-100 controller drives the head from the Pi (issue 549)** ($359, risk 2): No Windows PC on hand to run the RTC4 card; borrow one for the card's one-day check inside its 30-day return window.
 33. **Respirators and P100 filters (S13, S14): the lab's** ($131, risk 1): Nothing if the operators are fit-tested on the lab's full-face P3 respirators. Nothing: the spare P3 filter set.
+34. **Isopropyl alcohol (B0577): one McMaster pint in place of MSC's carton of 12** ($130, risk 1): 11 spare bottles: the BOM counts one bottle for the build, and later ones are bought as builds use them.
+35. **Powder cans (S21's B0500): six McMaster cans in place of Uline's carton of 34** ($104, risk 1): 28 spare cans: six 1 gal steel cans hold the first lots' reused powder and fines, one lot to a can (supply/README.md 9.1); 10 kg of AlSi10Mg fills about two (estimate: about 1.4 kg/L poured, 3.8 L a can).
 <!-- END gives-up -->
 
 ## Kept: what a safety review requires
@@ -365,7 +384,7 @@ the respirators and filters ($131) and the powder cabinet ($665).
 <!-- BEGIN areas -->
 | sub-assembly | before | now | later |
 |---|---:|---:|---:|
-| Lab safety equipment | $12,386 | $3,619 | $3,861 |
+| Lab safety equipment | $12,386 | $3,463 | $3,861 |
 | Monitoring | $11,312 | $666 | $10,647 |
 | Control cabinet and wiring | $6,076 | $4,315 | $415 |
 | Powder and lab tools | $5,833 | $930 | $2,598 |
@@ -382,9 +401,9 @@ the respirators and filters ($131) and the powder cabinet ($665).
 | Safety chain | $1,221 | $1,221 | $0 |
 | Raw stock for made parts | $883 | $803 | $28 |
 | Services | $800 | $0 | $0 |
-| Build consumables | $398 | $398 | $0 |
-| Added lines (substitutes) | $0 | $3,981 | $0 |
-| **total** | **$72,179** | **$34,241** | **$32,367** |
+| Build consumables | $398 | $259 | $0 |
+| Added lines (substitutes) | $0 | $4,042 | $0 |
+| **total** | **$72,179** | **$34,007** | **$32,367** |
 <!-- END areas -->
 
 ## From PSC stock: the wire to pull

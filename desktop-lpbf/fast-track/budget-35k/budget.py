@@ -577,7 +577,8 @@ def order_now_section(t, on, adds):
     later_now = ids(lambda o: o["group_dec16"] == "now" and o["status"].startswith("later"))
     later_soon = ids(lambda o: o["group_dec16"] == "soon" and o["status"].startswith("later"))
     lab = ids(lambda o: o["status"] == "already in the lab")
-    part_lab = ids(lambda o: o["status"] == "buy now, trimmed (part in the lab)")
+    # startswith: a trimmed row can also carry an added line (S21: the cans, issue 495)
+    part_lab = ids(lambda o: o["status"].startswith("buy now, trimmed (part in the lab)"))
     subs = ids(lambda o: o["status"].startswith("substitute"))
     head = f"""## Under the $35,000 cap (issue 544)
 
@@ -605,10 +606,11 @@ a little from the single prices in the sections below. Prose rounds to the neare
     "soon". Most are the in-situ monitoring.
   - **Already in the lab, don't order:** {lab}. Each has a check first (the Nilfisk's nameplate and Nilfisk's
     written OK for AlSi10Mg; the Amerex B570 on the wall within 75 ft; the operators' fit tests). In {part_lab}, buy
-    only what the lab doesn't have (S21: the steel cans, not the cabinet).
+    only what the lab doesn't have (S21: six steel cans, McMaster 4084T66 in place of Uline's carton of 34, and not the
+    cabinet).
   - **Substituted:** {subs}: see the table.
   - **The T3 bed (three sub-size E8 bars) is in the now build, with the Ø40 bed** ([`../budget-35k/t3.md`](../budget-35k/t3.md),
-    Sterling's question of 07:52 UTC). It adds about $1,500 to the now list:
+    Sterling's question of 07:52 UTC). It adds about $800 to the now list ($776, with G2b waiting):
     - **Order now:** G1b and G10c (the 86 L/min regulator, the RMC-104 flowmeter and its hose) in place of FT-0's G1
       and G10d. They serve both beds, for about $25 more. And G3b, the box's gas line, moves up from "wait": its argon
       main valve (G-01), feed and exhaust bulkheads, tee, reducers and check valve are FT-0's purge path on Jan 12,
@@ -617,10 +619,11 @@ a little from the single prices in the sections below. Prose rounds to the neare
       Xometry's whole MK-24-S block with the bore (A22, $256.99 on quote Q23-3973-3309 of Dec 12; re-quote before
       ordering) in place of an outside shop's wire EDM ($800). Order it through ME Orders by Fri Dec 18, or on the
       card by Jan 4. The T3 hopper set (MK-28, $58.64) joins the outside pieces.
-    - **Wait:** G2b (the two-cylinder header) and G2's second cylinder, until the College industrial hygienist clears
-      a second cylinder on a manifold (issue 190, Oct 8: at most two cylinders in the booth, not manifolded), and until the
-      Nilfisk check passes. If either fails, the T3 lines move to later and the now build is the Ø40 bed alone
-      (variant (c) in t3.md, about $33,500).
+    - **Later:** G2b (the two-cylinder header) and G2's second cylinder ($680), the build powder's matching cut
+      (issue 495). FT-1's one cylinder is already a third in CB 154, pending EHS, so a second on a manifold waits for
+      the College industrial hygienist (issue 190, Oct 8: at most two cylinders in the booth, not manifolded). Until
+      then a T3 build changes cylinders partway. If the Nilfisk check fails, the T3 lines move to later and the now
+      build is the Ø40 bed alone (variant (c) in t3.md, now about $34,000).
   - **Bulk hookup wire** in C6 and H2b comes from PSC stock (the pull list is in the budget README).
   - **Interlock parts:** the Omron G9SE-201 safety relay stays on the Digi-Key order: Digi-Key's API shows 215 in
     stock (Sterling's follow-up, ~06:30 UTC; the 17 weeks is the maker's lead). Master Electronics /
