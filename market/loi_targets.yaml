@@ -1074,6 +1074,10 @@ targets:
     letter_part: >-
       printed fuel injector or nozzle tip for a small turbofan combustor (GE LEAP CoCr tip and the Delavan patent tip
       as reference geometry)
+    letter_volume_hint: >-
+      GAMA counts 133 new Citation M2 Gen2, CJ3+, CJ4 Gen2 and Pilatus PC-24 jets delivered in 2025, all twin FJ44
+      aircraft, so 266 new engines before spares and military uses (2025 shipment report, Mar 2026):
+      https://gama.aero/wp-content/uploads/2025ShipmentReport_03-02-2026.pdf
     letter_qualification_route: >-
       14 CFR 33 engine certification with FAA AC 33.15-3 for powder-bed-fusion material, after flow and spray rig tests
       to Williams' internal specs
@@ -1097,18 +1101,22 @@ targets:
     - https://patents.justia.com/patents-by-us-classification/60/745
     - https://en.wikipedia.org/wiki/Williams_FJ44
     - https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC_33.15-3.pdf
+    - https://gama.aero/wp-content/uploads/2025ShipmentReport_03-02-2026.pdf
     notes: >-
       Confirmed: Ogden since 1978, about 900 employees and a 400,000 sq ft plant, expansion of about 100,000 sq ft and
       316 jobs (Standard-Examiner, Mar 2025; state release); the 2020 expansion was up to 300 jobs (Area Development,
-      Sep 2020). Wikipedia says the FJ44 delivers fuel through an unusual rotating fuel nozzle system; Williams' patent
-      US4870825 (1989) is a rotary fuel slinger and later patents are listed in the slinger class. Fabbaloo (read with
-      the browser route, Mar 2025; a contributor column) says Williams adopted 3D printing, citing a printed airbrake
-      (its image source is a YouTube video), and that it 'tapped into the University of Utah's' metal printing resources,
-      with no project, date or source named. A search found no Williams or University of Utah page that confirms either,
-      and no Williams page on printed metal parts, so neither claim is confirmed; the piece also credits a printed heat
-      exchanger and suspension brackets to Williams' Formula 1 'racing division', which is the separate Williams Racing
-      team, not Williams International, so that claim was removed (the piece appears to conflate the two). The BYU hiring-pipeline
-      gain is a proposal idea, not a fact.
+      Sep 2020). Wikipedia says the FJ44 delivers fuel through an unusual rotating fuel nozzle system; Williams'
+      patent US4870825 (1989) is a rotary fuel slinger and later patents are listed in the slinger class. Fabbaloo
+      (read with the browser route, Mar 2025; a contributor column) says Williams adopted 3D printing, citing a
+      printed airbrake (its image source is a YouTube video), and that it 'tapped into the University of Utah's' metal
+      printing resources, with no project, date or source named. A search found no Williams or University of Utah page
+      that confirms either, and no Williams page on printed metal parts, so neither claim is confirmed; the piece also
+      credits a printed heat exchanger and suspension brackets to Williams' Formula 1 'racing division', which is the
+      separate Williams Racing team, not Williams International, so that claim was removed (the piece appears to
+      conflate the two). The BYU hiring-pipeline gain is a proposal idea, not a fact. The 2025 engine count multiplies
+      GAMA's deliveries (M2 Gen2 22, CJ3+ 31, CJ4 Gen2 30, PC-24 50) by two engines each; Wikipedia's FJ44 page gives
+      the engine for each model (FJ44-1 on the M2, FJ44-3 on the CJ3+, FJ44-4 on the CJ4 and PC-24) and also lists
+      military aircraft and drones, which are not counted.
   - part_id: P3-fuelnozzle
     target: Woodward, Inc.
     short_name: Woodward
