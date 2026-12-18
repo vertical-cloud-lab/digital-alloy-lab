@@ -322,7 +322,9 @@ patellar tendon is perpendicular to the tibial plateau, which neutralizes the fo
 the gap open with a cage (wedge spacer) and a plate or screws. The cage is porous so that bone grows in. Rows:
 
 - [rita-leibinger-tta-rapid-cpti-porous-cage](rita-leibinger-tta-rapid-cpti-porous-cage/): laser-melted porous
-  **commercially pure titanium** cage; catalog sizes 6/13, 7.5/13, 9/16 and 12/19 (width and length in mm).
+  **commercially pure titanium** cage; 59 sizes from 2/06 to 15/28 (width and depth in mm, the maker's size table),
+  of which Covetrus lists 6/13, 7.5/13, 9/16 and 12/19. The reconstruction of the 9/16 is grade C, scaled from the
+  maker's own width-and-depth diagram: 23.9 mm tall, three pairs of slotted ears.
   Distributed in North America through Veterinary Instrumentation / Covetrus. A trade article credits the series
   with over 10,000 dogs treated (https://www.digitalengineering247.com/article/3d-printed-titanium-implants-for-mans-best-friend/engineering-resources).
 - [fusion-implants-fusion-tta-printed-titanium-cage](fusion-implants-fusion-tta-printed-titanium-cage/): a UK
@@ -392,11 +394,13 @@ the gap open with a cage (wedge spacer) and a plate or screws. The cage is porou
 
 ### Fit with the lab
 
-- **Plates**: the reconstructions come out at 19 x 17 x 10 mm
-  ([TTA RAPID 9/16](rita-leibinger-tta-rapid-cpti-porous-cage/), ears included) and 15 x 21 x 11 mm
-  ([Fusion TTA](fusion-implants-fusion-tta-printed-titanium-cage/), a mid-range size), so a whole cage fits D40
-  (35.8 mm circle) at full size, several to a plate; the smallest sizes (6/13) should fit D25. Print lying down;
-  the low build height suits the atomizer's small powder batches.
+- **Plates**: the [TTA RAPID 9/16](rita-leibinger-tta-rapid-cpti-porous-cage/), scaled from the maker's diagram
+  (grade C), is 20 x 16 x 24 mm with its ears, too tall for FT-1's 15 mm builds whole: its proximal 14 mm prints at
+  full size on D40, or the whole cage at 0.9 scale. The [Fusion TTA](fusion-implants-fusion-tta-printed-titanium-cage/)
+  (grade D, a mid-range size) is 15 x 21 x 11 mm and fits D40 whole. Scaled the same way, a 6/13 cage would be about
+  19 mm tall and 13 mm deep (est.), so it would fit D40 whole lying on its medial face, and the Tiny TTA RAPID cages
+  for cats and toy breeds (2/06 to 6/13, 1.5 and 2.0 mm screws) smaller still. The small builds suit the atomizer's
+  small powder batches.
 - **Resolution**: lattice struts in vet cages are typically 0.3 to 0.6 mm [E]; FT-1 needs struts at or above 0.4 mm,
   so a first lattice series is a test of FT-1's resolution limit.
 - **Atomizer**: titanium is the hard case: oxygen and nitrogen pickup in atomization, and in handling, raise

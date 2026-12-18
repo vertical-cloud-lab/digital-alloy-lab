@@ -67,9 +67,10 @@ SECTIONS = {
          "parallel hex holes 10 mm deep, to clear of powder"),
     ],
     "rita-leibinger-tta-rapid-cpti-porous-cage": [
-        ("whole-cage", "whole", {}, 1.0,
-         "the whole 9/16 TTA cage at full size: the porous wedge, its solid shell and screw ears; strut size "
-         "and pore clearing are the tests (the lattice is representative)"),
+        ("proximal-14mm", "box", dict(x0=-11.0, x1=11.0, y0=-1.0, y1=17.0, z0=9.86, z1=24.86), 1.0,
+         "the proximal 14 mm of the 9/16 TTA cage at full size, standing on its cut face: the full-width cap, two "
+         "rows of slotted ears, the upper window and the lattice; strut size and pore clearing are the tests (the "
+         "lattice is representative); the whole cage is 24 mm tall, too tall for FT-1 at full size"),
     ],
     "toolcraft-ifw-bone-drill-internal-cooling": [
         ("whole-drill", "whole", {}, 1.0,

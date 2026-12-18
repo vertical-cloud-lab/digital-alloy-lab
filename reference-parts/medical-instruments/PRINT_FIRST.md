@@ -6,8 +6,9 @@ PR 294), picked the same way as the aerospace catalog's
 [`PRINT_FIRST.md`](https://github.com/vertical-cloud-lab/aerospace-am-reference-parts/blob/main/PRINT_FIRST.md)
 (`rank_print_candidates.py`, then by hand for spread across systems). Each is a real part: a cleared or
 commercial product, a part in clinical or veterinary use, or a prototype built and tested in a published study.
-Eight of the ten have geometry from stated dimensions or scaled figures (grade B or C); the TTA cage is grade D
-but is a serial veterinary product and one of the field's [anchors](ANCHORS.md). Every piece fits an FT-1 bed
+All ten have geometry from stated dimensions or scaled figures (grade B or C); the TTA cage, a serial veterinary
+product and one of the field's [anchors](ANCHORS.md), was lifted from D to C on 2026-12-18 by scaling the maker's
+own width-and-depth diagram. Every piece fits an FT-1 bed
 at full size.
 
 The pieces are already cut out of the models by [`make_print_sections.py`](make_print_sections.py): each part's
@@ -37,7 +38,7 @@ under 0.4 mm is below it.
 | 7 | [TVGH/ITRI ulnar-shortening jig and cutting block](tvgh-itri-uso-system-3p5mm-dcp-main-jig-cutting-blocks/RECONSTRUCTION.md) | C | sawbone-tested prototype, 5th design (2024) | [jig and block, 76.0 x 36.4 x 10.5 mm](tvgh-itri-uso-system-3p5mm-dcp-main-jig-cutting-blocks/print/whole-jig-and-block.png) | T3 | 1.2 mm saw slots between 0.6 mm septa on a 60 deg face, in 316L as the original |
 | 8 | [Western University CoCr focused anti-scatter grid](western-u-cocr-focused-2d-antiscatter-grid/RECONSTRUCTION.md) | B | prototype tested on a bench CBCT (2022): septa measured at 101 +- 16 um | [corner, 20 x 20 x 10 mm](western-u-cocr-focused-2d-antiscatter-grid/print/corner-20mm.png) | D40 | 0.1 mm septa on a 1.1 mm pitch, tilted toward the focus: below FT-1's wall limit, so a test of how thin it can go |
 | 9 | [Wolfmet/ICR tungsten hexagonal-hole collimator](wolfmet-icr-slm-tungsten-hexagonal-parallel-hole-collimator/RECONSTRUCTION.md) | B | prototype tested with a line source and attenuation disks (2018-2019) | [center disk, 34 mm across, 10 mm tall](wolfmet-icr-slm-tungsten-hexagonal-parallel-hole-collimator/print/center-34mm.png) | D40 | 0.2 mm septa between parallel hexagonal holes 10 mm deep, to be cleared of powder |
-| 10 | [TTA RAPID porous CP-Ti cage, size 9/16](rita-leibinger-tta-rapid-cpti-porous-cage/RECONSTRUCTION.md) | D | serial veterinary product; over 10,000 dogs by 2015 (maker's claim) | [whole cage, 19.0 x 17.0 x 10.0 mm](rita-leibinger-tta-rapid-cpti-porous-cage/print/whole-cage.png) | D40 | a porous wedge with a solid shell and screw ears; strut size and pore clearing (the lattice is representative) |
+| 10 | [TTA RAPID porous CP-Ti cage, size 9/16](rita-leibinger-tta-rapid-cpti-porous-cage/RECONSTRUCTION.md) | C | serial veterinary product; over 10,000 dogs by 2015 (maker's claim) | [proximal 14 mm, 20.0 x 16.0 x 14.0 mm](rita-leibinger-tta-rapid-cpti-porous-cage/print/proximal-14mm.png) | D40 | the full-width cap, two rows of slotted ears, a window in the medial plate and the porous body; strut size and pore clearing (the lattice is representative) |
 
 Also cut and ready: the [Toolcraft/IFW internally cooled bone drill](toolcraft-ifw-bone-drill-internal-cooling/print/whole-drill.png)
 (6 x 6 x 70 mm lying flat on T3; 1.2 mm coolant channels, grade D, 316L as the original), the
@@ -99,8 +100,12 @@ FT-1's slot accuracy:
 9. **Wolfmet/ICR tungsten collimator.** The best-documented imaging part (grade B, 0 of 8 dimensions estimated):
    hexagonal holes 10 mm deep between 0.2 mm septa. Powder removal from deep, narrow cells is the test.
 10. **TTA RAPID cage.** A serial product with a large installed base and a porous body, and the part closest to
-    an anchor campaign ([ANCHORS.md](ANCHORS.md), anchor 3). The geometry is grade D (the maker gives the size
-    table, not the lattice), so the print is a lattice and shell test rather than a replica.
+    an anchor campaign ([ANCHORS.md](ANCHORS.md), anchor 3). The outer shape is grade C: the maker's
+    width-and-depth diagram, whose arrows are in the 9/16's ratio within 1 %, is scaled by the stated depth, which
+    gives a 23.9 mm tall cage with a full-width cap, a wedge body, a curved lateral face and three pairs of slotted
+    ears. The lattice is still representative (the cell size is not published), so the print tests the lattice and
+    shell rather than replicating the maker's cells. The whole cage is too tall for FT-1's 15 mm builds, so the
+    piece is its proximal 14 mm (or the whole cage at 0.9 scale).
 
 ## Not on the list, and why
 
