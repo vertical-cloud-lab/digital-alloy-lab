@@ -71,7 +71,8 @@ for k in range(ni):
     a = 2 * math.pi * k / ni + 0.1
     tools.append(cq.Solid.makeCylinder(d["inj_hole"].value / 2, (rg - Rs) + 1.0,
                                        V(rg * math.cos(a), rg * math.sin(a), 40.0), V(-math.cos(a), -math.sin(a), 0)))
-body = body.cut(cq.Workplane().add(cq.Compound.makeCompound(tools)))
+for tl in tools:                      # one cut at a time: a single compound cut left the gallery closed
+    body = body.cut(cq.Workplane().add(tl))
 
 part = Part(
     slug="siemens-sgt-1000f-am-pilot-burner-head",

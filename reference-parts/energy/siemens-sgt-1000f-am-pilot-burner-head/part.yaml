@@ -1,7 +1,7 @@
 slug: siemens-sgt-1000f-am-pilot-burner-head
 part: Siemens SGT-1000F pilot-burner head (fuel-air mixer), SLM
 catalog_id: siemens-sgt-1000f-am-pilot-burner-head
-generated_utc: '2026-12-18T02:59:22Z'
+generated_utc: '2026-12-18T03:02:39Z'
 fidelity:
   grade: D
   reason: the sources give the role, process, the 0.2 mm maximum deviation and the field hours, not a dimension
@@ -109,11 +109,11 @@ model:
   - 83.948
   - 83.974
   - 70.0
-  volume_mm3: 150202.1
+  volume_mm3: 150255.9
   valid_solid: true
-  mass_g_in_original_material: 1231.7
-  mass_g_in_AlSi10Mg: 401.0
-  stl_triangles: 6592
+  mass_g_in_original_material: 1232.1
+  mass_g_in_AlSi10Mg: 401.2
+  stl_triangles: 6952
 ft1:
   beds:
     T3 (112 x 51 mm, 11 mm tall):

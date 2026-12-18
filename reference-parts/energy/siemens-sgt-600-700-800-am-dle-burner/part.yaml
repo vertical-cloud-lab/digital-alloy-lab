@@ -1,7 +1,7 @@
 slug: siemens-sgt-600-700-800-am-dle-burner
 part: Siemens SGT-600/700/800 third-generation DLE burner, one-piece AM (premix section)
 catalog_id: siemens-sgt-600-700-800-am-dle-burner
-generated_utc: '2026-12-18T03:02:09Z'
+generated_utc: '2026-12-18T03:02:33Z'
 fidelity:
   grade: D
   reason: the sources give the consolidation (13 machined parts and 18 welds into one), the savings and field hours,
@@ -127,11 +127,11 @@ model:
   - 169.839
   - 169.919
   - 272.0
-  volume_mm3: 940184.2
+  volume_mm3: 925140.3
   valid_solid: true
-  mass_g_in_original_material: 7709.5
-  mass_g_in_AlSi10Mg: 2510.3
-  stl_triangles: 9060
+  mass_g_in_original_material: 7586.2
+  mass_g_in_AlSi10Mg: 2470.1
+  stl_triangles: 15636
 ft1:
   beds:
     T3 (112 x 51 mm, 11 mm tall):

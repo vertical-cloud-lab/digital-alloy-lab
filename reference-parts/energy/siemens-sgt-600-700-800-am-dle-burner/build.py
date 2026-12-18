@@ -85,7 +85,8 @@ for k in range(N):
     for z in (tp + 14.0, tp + 30.0):
         tools.append(cq.Solid.makeCylinder(d["fuel_hole"].value / 2, d["vane_t"].value + 1.0,
                                            V(cx - nx * 3.0, cy - ny * 3.0, z), V(nx, ny, 0)))
-body = body.cut(cq.Workplane().add(cq.Compound.makeCompound(tools)))
+for tl in tools:                      # one cut at a time: a single compound cut left the gallery closed
+    body = body.cut(cq.Workplane().add(tl))
 
 part = Part(
     slug="siemens-sgt-600-700-800-am-dle-burner",

@@ -65,7 +65,7 @@ No third-party image that is not public domain or openly licensed is committed; 
 
 ## Model and FT-1
 
-- Bounding box 169.8 × 169.9 × 272.0 mm, volume 940.2 cm³ (7709.5 g in Ni-based (alloy not stated) by handbook density; 2510.3 g in AlSi10Mg), valid solid: True.
+- Bounding box 169.8 × 169.9 × 272.0 mm, volume 925.1 cm³ (7586.2 g in Ni-based (alloy not stated) by handbook density; 2470.1 g in AlSi10Mg), valid solid: True.
 - **FT-1:** does not fit full size; best is 0.0883x on D40 (39.8 mm, 15 mm tall) (or print a full-size section).
   - T3 (112 x 51 mm, 11 mm tall): largest scale 0.0648 (up axis x, height 169.84 mm)
   - D40 (39.8 mm, 15 mm tall): largest scale 0.0883 (up axis x, height 169.84 mm)
