@@ -480,7 +480,8 @@ targets:
     target_type: launch-propulsion
     relation_to_part: >-
       makes: prints the Rutherford engine's injector, thrust chamber, pumps and main valves; its CEO said in 2019 that
-      it prints all of its injectors.
+      it prints all of its injectors. Archimedes, Neutron's LOX/methane staged-combustion engine, has printed
+      preburner and main-chamber components, turbopump and valve housings (May 2024), tested at NASA Stennis.
     role_to_approach: head of propulsion manufacturing or additive manufacturing lead, Long Beach
     public_speaker: Peter Beck, CEO and CTO, Rocket Lab (2019)
     public_speaker_source: >-
@@ -506,10 +507,12 @@ targets:
       https://www.technologyreview.com/2019/06/19/134877/rocket-lab-the-small-firm-that-launched-the-3d-printed-space-revolution/
     - https://3dprintingindustry.com/news/rocket-labs-3d-printed-engine-hits-1000-units-251599/
     - https://airandspace.si.edu/collection-objects/engine-rutherford-rocket-lab/nasm_A20220292000
+    - https://satnews.com/2024/05/07/rocket-lab-completes-archimedes-engine-build-initiates-engine-test-campaign/
     confidence: verified
     notes: >-
-      Rutherford burns LOX/kerosene, not LOX/H2 or LOX/CH4, so it is not named in this part's family; Archimedes (LOX/CH4)
-      was not checked for printed injectors. Beck's quote is from 2019 and is about printing injectors, which fits the
+      Rutherford burns LOX/kerosene, not LOX/H2 or LOX/CH4, so it is not named in this part's family; Archimedes
+      (LOX/CH4) is, but the May 2024 release does not say whether its injector is printed. Beck's quote is from 2019 and
+      is about printing injectors, which fits the
       part.
   - part_id: P1-injector
     target: Blue Origin
@@ -1782,10 +1785,13 @@ targets:
       https://news.byu.edu/byu-and-air-force-enter-new-educational-partnership-to-foster-ongoing-collaboration
     - https://engineering.usu.edu/news/main-feed/2023/hill-air-force-base-and-usu-sign-historic-agreement
     - https://www.airandspaceforces.com/air-force-consolidating-f-22-depot-work-at-hill/
+    - https://www.dvidshub.net/news/printable/556309
     notes: >-
-      Lewin's title (574th AMXS director) is from Jan 2019 and may be out of date; the DVIDS page confirms he spoke
-      about the F-22 bracket. The 2013 article announced consolidation of F-22 depot work at Ogden over 31 months; the
-      current state was not checked. For AFWERX Phase II/D2P2 a CAC-signed government memo is mandatory (see the F-22
+      Lewin's title (574th AMXS director) is from Jan 2019 and may be out of date. In the DVIDS story on the bracket he
+      spoke on F-22 parts availability and said more complicated printed parts could cut 60-70 days of depot flow time;
+      he did not describe the bracket itself. The 2013 article announced consolidation of F-22 depot work at Ogden over
+      31 months, and the work is current: reservists worked on F-22s in the Ogden center's flight test section in 2025,
+      when it was short of staff (DVIDS, Jan 2026). For AFWERX Phase II/D2P2 a CAC-signed government memo is mandatory (see the F-22
       Division row); this squadron would be the end user, not the customer. The AFWERX 'end-user point of contact' role
       is from the F-22 Division row's FAQ reading.
   - part_id: P5-kickbracket
