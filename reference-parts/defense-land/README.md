@@ -187,6 +187,17 @@ plus searches by hand) found no named metal AM part for any of these:
   ([SAE 2005-01-0592](https://saemobilus.sae.org/papers/upgrading-readiness-successes-improvements-mobile-parts-hopital-2005-01-0592);
   [StrategyPage, 2013](https://www.strategypage.com/htmw/htlog/articles/20131109.aspx)). The program's 150,000-plus
   parts are not broken down by process, and no public source names a part it printed rather than machined.
+- **Army and Marine Corps announcements, 2020-2026:** a search by hand on 2026-12-18 read TACOM's, AMC's and
+  RIA-JMTC's newer articles. They describe programs, not new parts:
+  - BDR&F parts in general, four of which beat their OEM counterparts in strength tests
+    ([army.mil, April 2025](https://www.army.mil/article/284096));
+  - 48,000 secondary items under review ([army.mil, October 2020](https://www.army.mil/article/240134));
+  - the Jointless Hull machine, whose 20 x 30 x 12 ft volume could one day print tank hulls
+    ([army.mil, May 2024](https://www.army.mil/article/273022));
+  - Velo3D's 2026 qualification as a GVSC vendor;
+  - container vent replacements printed by the 10th Mountain Division's 10th Brigade Support Battalion, with no
+    material stated
+    ([3DPrint.com, October 2024](https://3dprint.com/313711/us-army-sends-digital-spares-to-soldiers-in-combat-sets-sights-on-expanding-tactical-edge-3d-printing-capabilities/)).
 
 Its only part-level finds were the two BAE Systems Hägglunds theses. The thesis text it retrieved showed that the 2022
 component was never built, so that row was dropped (see above). The 2026 spare was built, and its row now carries the
