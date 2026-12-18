@@ -1039,8 +1039,8 @@ targets:
       wall-and-vane coupon of a printed Ti-6Al-4V propellant tank with an integral vane PMD (the fillet where a vane
       meets the 3.2 mm sidewall), modeled on SDL's half-ESPA tank
     letter_volume_hint: >-
-      Four of the campaign's six half-ESPA tanks (SN3 to SN6) printed in its California development lab, about 100 hours
-      each (2024):
+      Four of the campaign's six half-ESPA tanks (SN3 to SN6) printed in its development lab, about 100 hours each
+      (2024):
       https://web.archive.org/web/20261128061109/https://digitalcommons.usu.edu/cgi/viewcontent.cgi?article=5934&context=smallsat
     letter_qualification_route: >-
       AIAA S-080 and NASA-STD-6030 coupon set (ASTM E8 tensile, E466/E606 fatigue, E647 crack growth) and CT of the
@@ -1048,11 +1048,12 @@ targets:
       tank paper
     letter_they_provide: print parameters, full-size comparison coupons, CT data
     likelihood: 3
-    likelihood_reason: Mid-size co-author of the anchor part; recovering financially (new equity in Dec 2025).
+    likelihood_reason: Mid-size co-author of the anchor part; recovering financially (new equity in Dec 2025 and Apr
+      2026).
     value: 4
     value_reason: >-
-      Partnered on the anchor part and makes the printers used for printed tanks; how many of the tanks it printed is
-      not confirmed.
+      Co-developed the anchor part and printed four of its six half-ESPA tanks, but sells printers and print services
+      rather than buying tanks.
     confidence: verified
     sources:
     - https://digitalcommons.usu.edu/smallsat/2024/all2024/128
@@ -1063,11 +1064,16 @@ targets:
     - https://velo3d.com/
     - >-
       https://satnews.com/2026/07/30/momentus-vigoride-7-completes-orbital-altitude-adjustments-as-hosted-payload-testing-progresses/
+    - >-
+      https://web.archive.org/web/20261128061109/https://digitalcommons.usu.edu/cgi/viewcontent.cgi?article=5934&context=smallsat
+    - https://ir.velo3d.com/news-events/press-releases/detail/204/velo3d-inc-announces-closing-of-50-million-underwritten
     notes: >-
-      Status: listed on Nasdaq (VELO); new equity announced in Dec 2025 (3DPrint.com, Jan 2026). Confirmed co-author
-      Sid Raje, Velo3D (digitalcommons page). Removed (the paper PDF is behind a bot check and was not reopened): that
-      Sapphire printers built all six half-ESPA tanks, that Velo3D printed four in its lab, and that others printed
-      the qualification and full-ESPA tanks. The co-authors' current roles were not checked.
+      Status: listed on Nasdaq (VELO); new equity announced in Dec 2025 (3DPrint.com, Jan 2026), and a registered direct
+      offering of about $50 million closed on 28 Apr 2026 for working capital (its release). Confirmed co-author Sid
+      Raje, Velo3D (digitalcommons page). The tank paper, read in full from the Internet Archive's copy on 18 Dec, says
+      all six half-ESPA tanks were printed on Velo3D Sapphires: SN1 (the qualified tank) at a Texas service bureau, SN2
+      at one in Oklahoma, and SN3 to SN6 at Velo3D's development lab, which the paper says is not a production
+      environment; ATI printed the full-ESPA tank on its Sapphire XC. The co-authors' current roles were not checked.
     originator: true
   - part_id: P2-tank
     target: Momentus
