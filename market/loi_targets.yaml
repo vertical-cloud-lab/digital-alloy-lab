@@ -458,8 +458,10 @@ targets:
       https://afresearchlab.com/afrl-researchers-pave-the-way-to-lighter-faster-additively-manufactured-rocket-engines/
     - https://satnews.com/2025/02/17/sierra-space-completes-vortex-lh2-engine-test-campaign/
     notes: >-
-      Role only (AFRL). Its 2024 printed chamber used laser powder DED, not LPBF (AFRL, Apr 2024). Open: whether the
-      VR35K-A tests ran on AFRL's own stands. The SBIR/STTR and AFWERX memorandum route is a proposal.
+      Role only (AFRL). Its 2024 printed chamber used laser powder DED, not LPBF (AFRL, Apr 2024). The VR35K-A
+      campaign ran under contract to AFRL's Rocket Propulsion Division but on Sierra Space's own stand, the Badger
+      Propulsion Test Facility in North Freedom, Wisconsin (Satnews, Feb 2025), so AFRL funds that engine rather than
+      testing it. The SBIR/STTR and AFWERX memorandum route is a proposal.
   - part_id: P1-injector
     target: Rocketdyne (formerly L3Harris Aerojet Rocketdyne)
     short_name: Rocketdyne (RL10)
