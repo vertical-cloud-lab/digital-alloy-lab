@@ -12,13 +12,16 @@ statement and signature); only the body is written out here.*
 
 ## P1-injector: printed injector cores
 
-**Fits:** rocket engine and thruster makers that print their injectors. Top targets: Agile Space Industries
-(Durango, CO), Ursa Major (Berthoud, CO), Sierra Space (Louisville, CO), Phantom Space (Tucson, AZ). For NASA
-Marshall, which made the PC020, use the variant at the end. No Utah maker of liquid-engine injectors was found.
+**Fits:** rocket engine and thruster makers that print engine hardware, and launch companies that buy their
+engines. Top targets: Agile Space Industries (Durango, CO), Ursa Major (Berthoud, CO), Sierra Space (Louisville,
+CO), Phantom Space (Tucson, AZ; it buys its engines, so pick "buys" in the first paragraph). Whether Ursa Major and
+Sierra Space print their injectors is not public; ask on the call. For NASA Marshall, which made the PC020, use the
+variant at the end. No Utah maker of liquid-engine injectors was found.
 
-[Organization] designs and builds [liquid rocket engines / thrusters] whose injectors are printed in nickel
-alloys. We have read the summary of "[proposal title]", in which BYU's Vertical Cloud Lab will print and qualify
-injector cores on a desktop laser powder-bed fusion machine, using small lots of new alloys and in-situ monitoring.
+[Organization] [designs and builds / buys] [liquid rocket engines / thrusters] whose injectors are [printed in
+nickel alloys / candidates for printing]. We have read the summary of "[proposal title]", in which BYU's Vertical
+Cloud Lab will print and qualify injector cores on a desktop laser powder-bed fusion machine, using small lots of
+new alloys and in-situ monitoring.
 
 **The part.** Our interest is printed Inconel 625 (and successor alloy) main-injector cores for LOX/hydrogen and
 LOX/methane engines. NASA Marshall's 1.2K lbf PC020 shear-coax injector, a public design printed in one piece and
@@ -166,8 +169,9 @@ E466), a fit check, then installation and inspection at the next depot visit, as
 
 **Fits:** microwave-sounder builders and RF hardware makers. Top targets: Weather Stream (Orbital Micro Systems,
 Boulder, CO; 118 and 183 GHz sounders, NOAA award in Aug 2026), Optisys (Salt Lake City, UT), Custom Microwave
-(Longmont, CO). For the horn's own team (CU Boulder) and for NIST, use the P1 NASA variant's wording: a useful
-reference, and what they could offer (drawings, range time).
+(Longmont, CO; its published printed feeds stop at about Ka band, so the horn's band would be new to it). For the
+horn's own team (CU Boulder) and for NIST, use the P1 NASA variant's wording: a useful reference, and what they
+could offer (drawings, range time).
 
 [Organization] [builds antennas, waveguides and feeds / builds microwave radiometers and payloads] for [missions
 or products]. We have read the summary of "[proposal title]", in which BYU's Vertical Cloud Lab will print
