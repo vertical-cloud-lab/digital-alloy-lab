@@ -1,6 +1,7 @@
 """Huisman four-prong offshore crane hook, first WAAM prototype (80 t load test; RAMLAB). Grade D: the sources give no
 dimension; S1 mentions a printed weight close to 1,000 kg. Drawn as a forged-style hub with four curved round-section prongs. Issue 574.
 Run with the CadQuery env: python build.py"""
+import math
 import sys
 from pathlib import Path
 
@@ -32,8 +33,21 @@ d = {
 }
 v = lambda k: float(d[k].value)
 R, Z = v("reach"), v("drop")
-pts = [(0.0, 0.0), (0.35 * R, -0.12 * Z), (0.85 * R, -0.45 * Z), (R, -0.78 * Z), (0.80 * R, -Z), (0.52 * R, -0.93 * Z)]
-sweep_path = cq.Edge.makeSpline([cq.Vector(x, 0, z) for x, z in pts], tangents=[cq.Vector(1, 0, 0), cq.Vector(-0.85, 0, 0.5).normalized()])
+# The bottom turn follows the circle through its three points (radius about 142 mm), with a point between each pair and
+# the tip leaving along that circle. The earlier spline turned on a 56 mm radius there, tighter than the 75 mm prong, so
+# the sweep folded over itself and the STL was not closed. Each prong starts 25 mm off the axis, inside the hub, so the
+# four sweeps' end caps no longer lie on the same planes.
+A_, B_, C_ = (R, -0.78 * Z), (0.80 * R, -Z), (0.52 * R, -0.93 * Z)
+_d = 2 * (A_[0] * (B_[1] - C_[1]) + B_[0] * (C_[1] - A_[1]) + C_[0] * (A_[1] - B_[1]))
+_ox = sum((P[0] ** 2 + P[1] ** 2) * (Q[1] - S_[1]) for P, Q, S_ in ((A_, B_, C_), (B_, C_, A_), (C_, A_, B_))) / _d
+_oz = sum((P[0] ** 2 + P[1] ** 2) * (S_[0] - Q[0]) for P, Q, S_ in ((A_, B_, C_), (B_, C_, A_), (C_, A_, B_))) / _d
+_r = math.hypot(A_[0] - _ox, A_[1] - _oz)
+_ang = [math.atan2(P[1] - _oz, P[0] - _ox) for P in (A_, B_, C_)]
+_on = lambda t: (_ox + _r * math.cos(t), _oz + _r * math.sin(t))
+pts = [(25.0, 0.0), (0.35 * R, -0.12 * Z), (0.85 * R, -0.45 * Z), A_, _on((_ang[0] + _ang[1]) / 2), B_,
+       _on((_ang[1] + _ang[2]) / 2), C_]
+_tip = cq.Vector(math.sin(_ang[2]), 0, -math.cos(_ang[2])).normalized()  # along the circle, away from B_
+sweep_path = cq.Edge.makeSpline([cq.Vector(x, 0, z) for x, z in pts], tangents=[cq.Vector(1, 0, 0), _tip])
 prong_proto = cq.Workplane(cq.Plane(origin=(0, 0, 0), xDir=(0, 1, 0), normal=(1, 0, 0))).circle(v("prong_d") / 2).sweep(cq.Workplane("XY").add(cq.Wire.assembleEdges([sweep_path])), transition="round")
 hub = cq.Workplane("XY").workplane(offset=-v("hub_h") * 0.55).circle(v("hub_d") / 2).extrude(v("hub_h"))
 s = hub
@@ -58,8 +72,8 @@ part = Part(
     min_wall=75.0, min_hole=110.0,
     section_axis="z", section_at=-150.0, view=(1.0, -1.0, 0.8),
     role="Load-bearing hook for the offshore cranes of Huisman; the first WAAM crane hook prototype made with RAMLAB, before the 36 t hook installed on OOS Serooskerke (S1, S2).",
-    method="A hub with a pin hole and four prongs, each a round bar swept along a spline that goes out, down and back in, rotated 90 deg between "
-           "prongs. No dimension is published; the prong diameter was set so the mass lands near the 1,000 kg of S1.",
+    method="A hub with a pin hole and four prongs, each a round bar swept along a spline that goes out, down and back in (its bottom turn follows a circle of "
+           "about 142 mm radius, wider than the 75 mm bar, so the sweep does not fold over itself), rotated 90 deg between prongs. No dimension is published; the prong diameter was set so the mass lands near the 1,000 kg of S1.",
     section_suggestion="a 75 mm prong cross-section is too big for FT-1 at full size; print the whole hook at 0.03x on T3 (about 33 mm wide)",
     print_note="Full size is about 1.1 x 1.1 x 1.2 m. On FT-1 print the whole hook at about 0.03x on T3 as a shape demonstrator.",
     notes="Mass and SWL are inconsistent across sources (see the catalog row); the model follows S1's 1,000 kg. The later 36 t hook is a separate row.",

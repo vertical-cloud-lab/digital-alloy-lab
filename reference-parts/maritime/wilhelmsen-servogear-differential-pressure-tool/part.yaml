@@ -1,7 +1,7 @@
 slug: wilhelmsen-servogear-differential-pressure-tool
 part: Servogear differential-pressure tool for the propulsion system (Wilhelmsen printed spare)
 catalog_id: wilhelmsen-servogear-differential-pressure-tool
-generated_utc: '2026-12-18T09:29:33Z'
+generated_utc: '2026-12-18T12:54:33Z'
 fidelity:
   grade: C
   reason: 'envelope stated on the slide (S1: 28 x 50 x 52 mm, AlSi, LPBF) and the slide shows a CAD render of this
@@ -112,11 +112,11 @@ model:
   - 52.0
   - 28.0
   - 50.0
-  volume_mm3: 13280.6
+  volume_mm3: 13253.6
   valid_solid: true
-  mass_g_in_original_material: 35.5
-  mass_g_in_AlSi10Mg: 35.5
-  stl_triangles: 8652
+  mass_g_in_original_material: 35.4
+  mass_g_in_AlSi10Mg: 35.4
+  stl_triangles: 8724
 ft1:
   beds:
     T3 (112 x 51 mm, 11 mm tall):

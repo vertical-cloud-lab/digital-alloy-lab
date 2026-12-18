@@ -43,7 +43,21 @@ All three come from CadQuery or OpenCascade defaults and are in the aerospace co
    out), OpenCascade's mesher leaves triangles with no area. They make a mesh fail trimesh's watertight check, and
    slicers want closed meshes. Before this fix, 16 of the 109 part STLs failed it. `export_stl()`
    now drops those triangles after writing (trimesh's `nondegenerate_faces`), which closed 10 of the 16. The other six
-   are left for a later run. Five have edges shared by more than two triangles, where the solid, or two of its bodies,
-   touch along a line: the tubing hanger protector, both WAAM crane hooks, the foil flap fairing and the Servogear
-   tool. Two have open edges where a face did not mesh completely: the tkMS block (266 edges) and the 80 t hook (24).
-   Their mesh volumes still match the B-rep to 0.3 %. All 30 print pieces are watertight.
+   each had a geometric cause, and a later run on 18 December fixed it in that part's `build.py`. In every case two
+   surfaces were tangent, or two solids only touched, where they should have crossed or overlapped:
+   - the foil flap fairing's flange touched the strip only along a line. It now rises 0.5 mm into the strip and runs
+     0.3 mm past its corner;
+   - the tubing hanger protector's 30 mm lifting eyes were tangent to their 30 mm lug plates, and the plates only
+     rested on the top plate. The plates are now 34 mm wide and start 1 mm inside it;
+   - the 325 t hook's 250 mm collar bore was cut 1 mm into a column whose top octagon is 250 mm across its flats,
+     so it was tangent to all eight flats. The bore now stops 1 mm above the collar's underside;
+   - the 80 t hook's prong path turned on a 56 mm radius at the bottom of the hook, tighter than the 75 mm bar, so
+     the sweep folded over itself (the open edges). The turn now follows the 142 mm circle through the same three
+     points, and the hook is 0.9 % wider;
+   - the Servogear tool's port passage stopped exactly at the bore wall. It now runs 2 mm into the bore;
+   - the TKMS block's branch channels were the same 6 mm as the passages they meet, and two equal bores that meet at
+     right angles touch tangentially at two points, where OCC left a face unmeshed (266 open edges). The branches are
+     drawn at 5.4 mm, and the vertical gallery tube and bore 0.6 mm smaller than the horizontal ones they cross.
+   Every part STL and every print piece now passes trimesh's watertight check (each edge shared by exactly two
+   triangles). The volumes moved by less than 0.3 %, except the foil flap fairing's (+5 %: its flange is 0.5 mm
+   thicker). The aerospace copy has no such parts, but its `build.py` files can make the same contacts.

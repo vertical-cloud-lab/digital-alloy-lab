@@ -57,7 +57,7 @@ RAMLAB's render in S1 (524 x 433 px) shows a hub (octagonal collar with a bore o
 
 ## Model and FT-1
 
-- Bounding box 858.2 × 858.2 × 973.4 mm, volume 125171.0 cm³ (982592.7 g in HSLA steel by handbook density; 334206.7 g in AlSi10Mg), valid solid: True.
+- Bounding box 858.2 × 858.2 × 973.4 mm, volume 125269.3 cm³ (983364.3 g in HSLA steel by handbook density; 334469.1 g in AlSi10Mg), valid solid: True.
 - **FT-1:** does not fit full size; best is 0.0175x on D40 (39.8 mm, 15 mm tall) (or print a full-size section).
   - T3 (112 x 51 mm, 11 mm tall): largest scale 0.0128 (up axis x, height 858.18 mm)
   - D40 (39.8 mm, 15 mm tall): largest scale 0.0175 (up axis x, height 858.18 mm)

@@ -298,6 +298,11 @@ and deck gear, and fixed two mesh problems:
   ten more part meshes watertight. Volumes and masses now come from a fine triangulation: `Shape.Volume()` was 30 %
   low on the DEEP blade section and 2 % low on the 350 t hook. Every other part moved by less than 0.4 %. See
   [`_lib/SOURCE.md`](_lib/SOURCE.md).
+- **The last six open meshes** (fifth attempt, 18 December 2026). Each came from two surfaces that were tangent or two
+  solids that only touched: a flange resting on a strip along a line, lifting eyes as wide as their lugs, a bore as wide
+  as the column under it, a swept prong whose bend was tighter than the prong, a passage that stopped on a bore wall,
+  and two equal bores meeting at right angles. Each `build.py` now overlaps or offsets them, so every part and print
+  piece STL is watertight; see [`_lib/SOURCE.md`](_lib/SOURCE.md).
 
 Still thin:
 

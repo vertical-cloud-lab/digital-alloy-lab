@@ -55,7 +55,9 @@ collar = (cq.Workplane("XY").workplane(offset=z_col_top - v("collar_h")).polygon
           .edges(">Z or <Z").chamfer(12.0))
 stub = cq.Workplane("XY").circle(v("stub_d") / 2).extrude(H * 0.06 + 5)
 hub = hub.union(collar).union(stub)
-hub = hub.cut(cq.Workplane("XY").workplane(offset=z_col_top - v("collar_h") - 1).circle(v("collar_bore") / 2).extrude(v("collar_h") + 2))
+# the bore stops 1 mm above the collar's underside: the column's top octagon is 250 mm across its flats, the same as the
+# bore, so a bore cut down into the column was tangent to the eight flats and left non-manifold edges in the STL
+hub = hub.cut(cq.Workplane("XY").workplane(offset=z_col_top - v("collar_h") + 1).circle(v("collar_bore") / 2).extrude(v("collar_h")))
 
 # one prong in the XZ plane (radial +X): spline centerline from inside the column, out through the seat, up to the tip
 ctrl = [(0.10 * R, 0.30 * H), (0.42 * R, 0.24 * H), (0.74 * R, 0.36 * H), (0.88 * R, 0.58 * H), (0.82 * R, 0.82 * H), (0.70 * R, H - 0.07 * H)]

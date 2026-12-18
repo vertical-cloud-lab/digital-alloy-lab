@@ -50,11 +50,11 @@ A 260 mm, 150 mm tall cap in plain CadQuery: 9 mm shell, top plate with a 120 mm
 
 ## Model and FT-1
 
-- Bounding box 272.0 × 272.0 × 202.0 mm, volume 1515.7 cm³ (12049.4 g in 316L by handbook density; 4046.8 g in AlSi10Mg), valid solid: True.
+- Bounding box 272.0 × 272.0 × 202.0 mm, volume 1519.6 cm³ (12080.9 g in 316L by handbook density; 4057.4 g in AlSi10Mg), valid solid: True.
 - **FT-1:** does not fit full size; best is 0.0743x on D40 (39.8 mm, 15 mm tall) (or print a full-size section).
-  - T3 (112 x 51 mm, 11 mm tall): largest scale 0.0545 (up axis z, height 202.0 mm)
-  - D40 (39.8 mm, 15 mm tall): largest scale 0.0743 (up axis z, height 202.0 mm)
-  - D25 (24.8 mm, 15 mm tall): largest scale 0.0743 (up axis z, height 202.0 mm)
+  - T3 (112 x 51 mm, 11 mm tall): largest scale 0.0545 (up axis z, height 201.99 mm)
+  - D40 (39.8 mm, 15 mm tall): largest scale 0.0743 (up axis z, height 201.99 mm)
+  - D25 (24.8 mm, 15 mm tall): largest scale 0.0743 (up axis z, height 201.99 mm)
 - Fine features: none flagged
 - Full-size section that fits: a full-size 11 mm ring segment of the shell and top plate (wall 9 mm, rim) fits T3 for testing thin steel walls; the whole cap at 0.07x fits D40
 

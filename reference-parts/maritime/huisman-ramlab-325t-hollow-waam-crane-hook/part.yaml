@@ -1,7 +1,7 @@
 slug: huisman-ramlab-325t-hollow-waam-crane-hook
 part: Huisman / RAMLAB hollow four-prong WAAM crane hook, SWL 325 t (2018 consortium with DNV GL, BV and ABS)
 catalog_id: huisman-ramlab-325t-hollow-waam-crane-hook
-generated_utc: '2026-12-18T09:21:55Z'
+generated_utc: '2026-12-18T12:38:34Z'
 fidelity:
   grade: C
   reason: span, height and mass stated (over 1 x 1 m, almost 1,000 kg; S1, S2); hub and prong layout and the hollow
@@ -121,11 +121,11 @@ model:
   - 858.181
   - 858.181
   - 973.433
-  volume_mm3: 125171040.9
+  volume_mm3: 125269332.1
   valid_solid: true
-  mass_g_in_original_material: 982592.7
-  mass_g_in_AlSi10Mg: 334206.7
-  stl_triangles: 92732
+  mass_g_in_original_material: 983364.3
+  mass_g_in_AlSi10Mg: 334469.1
+  stl_triangles: 92490
 ft1:
   beds:
     T3 (112 x 51 mm, 11 mm tall):

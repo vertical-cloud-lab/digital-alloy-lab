@@ -44,7 +44,7 @@ Only the purpose is published. A thin strip wraps an assumed 25 mm flap nose ove
 
 ## Model and FT-1
 
-- Bounding box 30.5 × 51.3 × 300.0 mm, volume 39.1 cm³ (173.3 g in Ti-6Al-4V by handbook density; 104.4 g in AlSi10Mg), valid solid: True.
+- Bounding box 30.5 × 51.3 × 300.0 mm, volume 41.1 cm³ (182.3 g in Ti-6Al-4V by handbook density; 109.9 g in AlSi10Mg), valid solid: True.
 - **FT-1:** does not fit full size; best is 0.36x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section).
   - T3 (112 x 51 mm, 11 mm tall): largest scale 0.36 (up axis x, height 30.53 mm)
   - D40 (39.8 mm, 15 mm tall): largest scale 0.119 (up axis y, height 51.3 mm)

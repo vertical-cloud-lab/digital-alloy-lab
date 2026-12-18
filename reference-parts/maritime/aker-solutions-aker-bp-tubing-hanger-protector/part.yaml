@@ -1,7 +1,7 @@
 slug: aker-solutions-aker-bp-tubing-hanger-protector
 part: Tubing hanger protector for a subsea well (Aker Solutions for Aker BP, LPBF)
 catalog_id: aker-solutions-aker-bp-tubing-hanger-protector
-generated_utc: '2026-12-18T09:19:59Z'
+generated_utc: '2026-12-18T12:35:15Z'
 fidelity:
   grade: D
   reason: S1 gives the powder mass (13 kg against 227 kg forged) and the function; no dimension was published, so
@@ -88,12 +88,12 @@ model:
   bbox_mm:
   - 271.957
   - 271.979
-  - 202.0
-  volume_mm3: 1515652.5
+  - 201.987
+  volume_mm3: 1519611.3
   valid_solid: true
-  mass_g_in_original_material: 12049.4
-  mass_g_in_AlSi10Mg: 4046.8
-  stl_triangles: 3442
+  mass_g_in_original_material: 12080.9
+  mass_g_in_AlSi10Mg: 4057.4
+  stl_triangles: 3346
 ft1:
   beds:
     T3 (112 x 51 mm, 11 mm tall):
@@ -103,19 +103,19 @@ ft1:
       footprint_mm:
       - 271.96
       - 271.98
-      height_mm: 202.0
+      height_mm: 201.99
       fits_full_size: false
     D40 (39.8 mm, 15 mm tall):
       scale: 0.0743
       up_axis: z
       footprint_dia_mm: 272.0
-      height_mm: 202.0
+      height_mm: 201.99
       fits_full_size: false
     D25 (24.8 mm, 15 mm tall):
       scale: 0.0743
       up_axis: z
       footprint_dia_mm: 272.0
-      height_mm: 202.0
+      height_mm: 201.99
       fits_full_size: false
   margin_mm: 2.0
   fits_full_size_on: []

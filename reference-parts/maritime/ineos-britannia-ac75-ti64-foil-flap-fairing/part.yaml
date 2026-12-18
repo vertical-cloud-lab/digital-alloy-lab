@@ -2,7 +2,7 @@ slug: ineos-britannia-ac75-ti64-foil-flap-fairing
 part: 'Foil flap fairing, INEOS Britannia (AC75): Ti-6Al-4V ELI by LPBF (typical thin curved fairing strip, size
   est.)'
 catalog_id: ineos-britannia-ac75-ti64-foil-flap-fairing
-generated_utc: '2026-12-18T09:21:30Z'
+generated_utc: '2026-12-18T12:35:11Z'
 fidelity:
   grade: D
   reason: S1 says what the fairings do and how they were supported but gives no dimension or photo; the form is
@@ -67,11 +67,11 @@ model:
   - 30.53
   - 51.296
   - 300.0
-  volume_mm3: 39113.1
+  volume_mm3: 41148.6
   valid_solid: true
-  mass_g_in_original_material: 173.3
-  mass_g_in_AlSi10Mg: 104.4
-  stl_triangles: 1200
+  mass_g_in_original_material: 182.3
+  mass_g_in_AlSi10Mg: 109.9
+  stl_triangles: 1204
 ft1:
   beds:
     T3 (112 x 51 mm, 11 mm tall):

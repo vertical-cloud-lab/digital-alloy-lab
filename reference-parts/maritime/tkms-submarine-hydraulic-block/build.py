@@ -34,10 +34,10 @@ d = {
     "bore_ratio": Dim(0.72, "S1 photo: threaded bores about 0.75 of the boss OD; drawn at the thread minor diameter", "+-0.05", unit=""),
     "thread_depth": Dim(18.0, "est.: ISO 1179 / ISO 228 G-port thread depth for 1/4-3/4 in ports", "+-4 mm"),
     "spine_y": Dim(12.0, "est.: plane behind the face where the boss backs join", "+-8 mm"),
-    "spine_od": Dim(20.0, "plausible: gallery tube joining the ports", "+-5 mm"),
-    "spine_bore": Dim(10.0, "plausible: main gallery", "+-3 mm"),
+    "spine_od": Dim(20.0, "plausible: gallery tube joining the ports (the vertical one is drawn at 19.4 mm so the two crossing tubes are not tangent)", "+-5 mm"),
+    "spine_bore": Dim(10.0, "plausible: main gallery (the vertical one is drawn at 9.4 mm, for the same reason)", "+-3 mm"),
     "link_od": Dim(12.0, "plausible: branch tubes from each boss to the gallery", "+-3 mm"),
-    "link_bore": Dim(6.0, "plausible: branch channels", "+-2 mm"),
+    "link_bore": Dim(6.0, "plausible: channels behind the ports (the branches to the gallery are drawn at 5.4 mm, so two equal bores never meet at right angles)", "+-2 mm"),
     "strut_d": Dim(6.0, "S1 photo: thin struts between neighboring bosses, about 18 px", "+-2 mm"),
     "cart_od": Dim(29.4, "S1 photo: larger boss on top, about 90 px across (29.4 rather than 30 avoids a tangency OCC cannot resolve)", "+-8 mm"),
     "cart_h": Dim(40.0, "S1 photo", "+-10 mm"),
@@ -64,11 +64,14 @@ for x, z, od, yf in BOSSES:
     tgt = (x, ys, 0.0) if abs(x) >= abs(z) else (0.0, ys, z)
     if abs(tgt[0] - x) + abs(tgt[2] - z) > 1:
         solids.append(cyl((x, ys, z), tgt, v("link_od") / 2))
-        holes.append(cyl((x, ys, z), tgt, v("link_bore") / 2))
+        # branch channels are drawn at 0.9 of the boss passage: two equal bores that meet at right angles touch
+        # tangentially at two points, which OCC could not mesh (266 open edges in the STL)
+        holes.append(cyl((x, ys, z), tgt, 0.9 * v("link_bore") / 2))
 solids.append(cyl((-64, ys, 0), (60, ys, 0), v("spine_od") / 2))
-solids.append(cyl((0, ys, -34), (0, ys, 52), v("spine_od") / 2))
+# the vertical gallery is drawn 0.6 mm smaller than the horizontal one it crosses, for the same reason
+solids.append(cyl((0, ys, -34), (0, ys, 52), v("spine_od") / 2 - 0.3))
 holes.append(cyl((-62, ys, 0), (58, ys, 0), v("spine_bore") / 2))
-holes.append(cyl((0, ys, -44), (0, ys, 80), v("spine_bore") / 2))
+holes.append(cyl((0, ys, -44), (0, ys, 80), v("spine_bore") / 2 - 0.3))
 # top cartridge boss (axis up), side boss (axis +X), two bottom ports (axis down)
 solids.append(cyl((5, ys - 7, 40), (5, ys - 7, 40 + v("cart_h")), v("cart_od") / 2))
 solids.append(cyl((0, ys, 45), (5, ys - 7, 45), v("link_od") / 2))

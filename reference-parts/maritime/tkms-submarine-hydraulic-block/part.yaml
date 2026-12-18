@@ -1,7 +1,7 @@
 slug: tkms-submarine-hydraulic-block
 part: Printed hydraulic block for a thyssenkrupp Marine Systems submarine (2.1 kg instead of 14 kg)
 catalog_id: tkms-submarine-hydraulic-block
-generated_utc: '2026-12-18T09:24:15Z'
+generated_utc: '2026-12-18T12:55:15Z'
 fidelity:
   grade: C
   reason: port layout, boss sizes, struts and the top boss are scaled from tkMS's photo of the block in a hand (S1),
@@ -58,12 +58,13 @@ dimensions:
   spine_od:
     value: 20.0
     unit: mm
-    source: 'plausible: gallery tube joining the ports'
+    source: 'plausible: gallery tube joining the ports (the vertical one is drawn at 19.4 mm so the two crossing
+      tubes are not tangent)'
     uncertainty: +-5 mm
   spine_bore:
     value: 10.0
     unit: mm
-    source: 'plausible: main gallery'
+    source: 'plausible: main gallery (the vertical one is drawn at 9.4 mm, for the same reason)'
     uncertainty: +-3 mm
   link_od:
     value: 12.0
@@ -73,7 +74,8 @@ dimensions:
   link_bore:
     value: 6.0
     unit: mm
-    source: 'plausible: branch channels'
+    source: 'plausible: channels behind the ports (the branches to the gallery are drawn at 5.4 mm, so two equal
+      bores never meet at right angles)'
     uncertainty: +-2 mm
   strut_d:
     value: 6.0
@@ -122,13 +124,13 @@ still_guessed:
 model:
   bbox_mm:
   - 153.497
-  - 62.0
+  - 61.998
   - 134.0
-  volume_mm3: 257128.7
+  volume_mm3: 257640.5
   valid_solid: true
-  mass_g_in_original_material: 2044.2
-  mass_g_in_AlSi10Mg: 686.5
-  stl_triangles: 18724
+  mass_g_in_original_material: 2048.2
+  mass_g_in_AlSi10Mg: 687.9
+  stl_triangles: 19396
 ft1:
   beds:
     T3 (112 x 51 mm, 11 mm tall):

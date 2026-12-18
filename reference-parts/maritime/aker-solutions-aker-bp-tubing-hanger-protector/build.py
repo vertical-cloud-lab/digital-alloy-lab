@@ -39,7 +39,9 @@ for k in range(6):
                 .rotate((0, 0, 0), (0, 0, 1), 60 * k + 30))
 s = s.union(cq.Workplane("XY").circle(OD / 2 + 6).circle(OD / 2 - w).extrude(12))
 for sx in (-1, 1):
-    lug = cq.Workplane("XZ").center(sx * (v("bore") / 2 + 35), H + 18).rect(30, 36).extrude(8, both=True)
+    # each lug plate is 34 mm wide and starts 1 mm inside the top plate: a 30 mm plate was tangent to the 30 mm eye and
+    # only rested on the top plate, and both contacts left non-manifold edges in the STL
+    lug = cq.Workplane("XZ").center(sx * (v("bore") / 2 + 35), H + 17.5).rect(34, 37).extrude(8, both=True)
     lug = lug.union(cq.Workplane("XZ").workplane(offset=-4).center(sx * (v("bore") / 2 + 35), H + 34).circle(18).extrude(8))
     lug = lug.cut(cq.Workplane("XZ").workplane(offset=-10).center(sx * (v("bore") / 2 + 35), H + 34).circle(v("eye_d") / 2).extrude(20))
     s = s.union(lug.translate((0, 0, 0)))

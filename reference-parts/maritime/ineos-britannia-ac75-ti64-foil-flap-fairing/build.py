@@ -35,7 +35,9 @@ prof = cq.Workplane("XY").polyline(pts_o + pts_i).close()
 strip = prof.extrude(Lf)
 # flat mounting flange along one edge, with tabs
 ex, ey = R * math.cos(a0), R * math.sin(a0)
-flange = cq.Workplane("XY").box(12.0, t * 2, Lf, centered=(False, True, False)).translate((ex - 12.0, ey - t, 0))
+# the flange (3 mm thick below the strip's end) rises 0.5 mm above the strip's outer corner and runs 0.3 mm past it,
+# so the two solids overlap; when they only touched along that corner line, the STL had a non-manifold edge there
+flange = cq.Workplane("XY").box(12.3, t * 2 + 0.5, Lf, centered=False).translate((ex - 12.0, ey - 2 * t, 0))
 body = strip.union(flange)
 nt = int(d["n_tabs"].value)
 for i in range(nt):

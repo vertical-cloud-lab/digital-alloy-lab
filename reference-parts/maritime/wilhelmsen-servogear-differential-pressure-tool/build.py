@@ -53,7 +53,9 @@ stub = cq.Workplane("YZ").workplane(offset=sx).center(0, v("stub_z")).circle(v("
 s = s.union(stub)
 # bore from the top to the cone, stub passage into the bore
 s = s.cut(cq.Workplane("XY").workplane(offset=v("z_cone_top") - 2).circle(v("bore_d") / 2).extrude(H))
-s = s.cut(cq.Workplane("YZ").workplane(offset=sx - 1).center(0, v("stub_z")).circle(v("stub_bore") / 2).extrude(L - W / 2 - v("bore_d") / 2 + 1))
+# the passage runs 2 mm into the bore: when it stopped at the bore's wall, its end face was tangent to the bore and left
+# a non-manifold edge in the STL
+s = s.cut(cq.Workplane("YZ").workplane(offset=sx - 1).center(0, v("stub_z")).circle(v("stub_bore") / 2).extrude(L - W / 2 - v("bore_d") / 2 + 3))
 SHAPE = s.translate((0, 0, -H / 2))
 
 part = Part(

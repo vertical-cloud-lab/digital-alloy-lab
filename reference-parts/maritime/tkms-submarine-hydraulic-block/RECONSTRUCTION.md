@@ -31,10 +31,10 @@ Read from tkMS's photo in S1 (downscaled to 900 px): the thumb holding the block
 | `bore_ratio` | 0.72  | S1 photo: threaded bores about 0.75 of the boss OD; drawn at the thread minor diameter | +-0.05 |
 | `thread_depth` | 18 mm | est.: ISO 1179 / ISO 228 G-port thread depth for 1/4-3/4 in ports | +-4 mm |
 | `spine_y` | 12 mm | est.: plane behind the face where the boss backs join | +-8 mm |
-| `spine_od` | 20 mm | plausible: gallery tube joining the ports | +-5 mm |
-| `spine_bore` | 10 mm | plausible: main gallery | +-3 mm |
+| `spine_od` | 20 mm | plausible: gallery tube joining the ports (the vertical one is drawn at 19.4 mm so the two crossing tubes are not tangent) | +-5 mm |
+| `spine_bore` | 10 mm | plausible: main gallery (the vertical one is drawn at 9.4 mm, for the same reason) | +-3 mm |
 | `link_od` | 12 mm | plausible: branch tubes from each boss to the gallery | +-3 mm |
-| `link_bore` | 6 mm | plausible: branch channels | +-2 mm |
+| `link_bore` | 6 mm | plausible: channels behind the ports (the branches to the gallery are drawn at 5.4 mm, so two equal bores never meet at right angles) | +-2 mm |
 | `strut_d` | 6 mm | S1 photo: thin struts between neighboring bosses, about 18 px | +-2 mm |
 | `cart_od` | 29.4 mm | S1 photo: larger boss on top, about 90 px across (29.4 rather than 30 avoids a tangency OCC cannot resolve) | +-8 mm |
 | `cart_h` | 40 mm | S1 photo | +-10 mm |
@@ -59,7 +59,7 @@ Read from tkMS's photo in S1 (downscaled to 900 px): the thumb holding the block
 
 ## Model and FT-1
 
-- Bounding box 153.5 × 62.0 × 134.0 mm, volume 257.1 cm³ (2044.2 g in 316L by handbook density; 686.5 g in AlSi10Mg), valid solid: True.
+- Bounding box 153.5 × 62.0 × 134.0 mm, volume 257.6 cm³ (2048.2 g in 316L by handbook density; 687.9 g in AlSi10Mg), valid solid: True.
 - **FT-1:** does not fit full size; best is 0.229x on D40 (39.8 mm, 15 mm tall) (or print a full-size section).
   - T3 (112 x 51 mm, 11 mm tall): largest scale 0.177 (up axis y, height 62.0 mm)
   - D40 (39.8 mm, 15 mm tall): largest scale 0.229 (up axis y, height 62.0 mm)
