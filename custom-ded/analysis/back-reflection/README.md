@@ -55,7 +55,7 @@ scripts here, a sourced value (linked), or marked *estimate*.
     enable inputs, with about 1 J into the core.
   - **The pool's slosh sets both filters** (§5, `run_slosh_trip.py`). No 10° raster, smooth or rippled, and no start
     pad reaches either level on average, but a sloshing pool sends bursts over both. Simulated in time on §2's tilt
-    maps at 0.1-0.2 rad RMS (*estimate*; no measurement exists), an unfiltered 50 % level would trip about 650-40,000
+    maps at 0.1-0.2 rad RMS (*estimate*; no measurement exists), an unfiltered 50 % level would trip about 130-40,000
     times an hour, and a 50 ms filter on the 10 % level 860 times an hour if the pool sloshes at 50 Hz (6,400 at
     20 Hz). A 2.5-4 mm pool sloshes at about 20-85 Hz (*estimate*). Through 10 ms and 500 ms, no case trips at
     20-100 Hz with the map interpolated (at most 3 an hour read at its nearest point), as long as the pool never
@@ -589,8 +589,9 @@ Head B, with smooth and rippled pools and powder (`out/monitor.md`):
   tilted, pushing.
 - **Detector-alive check:** while the laser emits, the reading must stay above 0.3 % of output, which is the ghost
   floor's 0.8 % less margin. A dead diode, a blocked port or an unplugged cable fails it.
-  It compares the unfiltered reading with the unfiltered power signal, after about 1 ms of blanking once the laser
-  comes on (*estimate*).
+  It compares the unfiltered reading, amplified ×10 (U6), with the unfiltered power signal. Without that gain, the
+  floor at the 100 W probe reads about 3.4 mV against 1.3 mV for 0.3 %, too close for the comparators' few
+  millivolts of offset (*estimate*). It waits about 1 ms after the laser comes on (*estimate*).
 
 **Two levels.** A sloshing pool sends brief bursts over both levels that carry little energy (§2), so each level has
 its own first-order filter, set from a simulated slosh (below). Both compare the same ratio and set the same latch:
@@ -611,16 +612,23 @@ its own first-order filter, set from a simulated slosh (below). Both compare the
   reading's, so both carry the same power history and their ratio stays the surface's through a ramp, the probe
   and every laser-off. With an unfiltered power signal, the reference would fall to zero within about 0.1 ms of
   every laser-off while the filtered reading lingered, and both levels would trip. The levels act only while the
-  laser emits ("emission present": the unfiltered power signal over 5 % of full scale), and each comparator needs
-  about 10 mV past its level (*estimate*), so neither trips near zero.
+  laser emits ("emission present": the unfiltered power signal over 5 % of full scale), and each is blanked for
+  about 1 ms after emission starts (*estimate*), while its inputs are still near zero and the comparators' input
+  offset of a few millivolts would decide it.
 - **The slow level holds between tracks.** An analog switch (U5) disconnects its two RCs while the laser is off,
   and a buffer (U6) reads the held capacitors, so each track starts from the last track's filtered ratio. Without
-  the hold, the filter would average only over the time since the laser came on, for the first half second of
-  every track, and pass a slosh more easily. The simulation below runs the laser continuously, which is what the
+  the hold, after any pause much longer than half a second, the filter would average only over the time since the
+  laser came on, for the first half second of the track, and pass a slosh more easily. On reset and at power-up,
+  U5's other two switches preset the capacitors (the reading's to zero, the power signal's to its full-power value),
+  so a reset after a slow trip doesn't trip again at once and the first track is filtered like the rest. Leakage
+  through the open switches drifts the held capacitors (up to about 10 mV a second, *estimate*, a few percent of
+  the slow level), so the controller presets them again after a pause of more than a few seconds. The simulation below runs the laser continuously, which is what the
   hold reproduces. The fast level needs no hold: its window is about 10 ms.
-- **The probe check.** A 20 ms probe shows the slow level only 4 % of a step (1 − e^(−20/500)), so the slow level
-  can't judge the probe. A separate comparator (U7) compares the unfiltered reading with 10 % of the unfiltered
-  power signal, enabled by the controller only during the probe, and sets the same latch (§6).
+- **The probe check.** A 20 ms probe shows the slow level only 4 % of a step (1 − e^(−20/500)), and with its RCs
+  held from a 1 kW track, the 100 W probe moves its ratio about 0.4 %, so the slow level can't judge the probe. A
+  separate comparator (U7) compares the unfiltered reading with 10 % of the unfiltered power signal, enabled by the
+  controller only during the probe, gated on emission present and blanked like the levels, and sets the same latch
+  (§6). It acts within tens of microseconds, so on a bad surface it stops the laser before the fast level can.
 
 **The filters, from a simulated slosh** (`run_slosh_trip.py`, [`out/slosh_trip.md`](out/slosh_trip.md)). §2's maps
 give the reading at every whole-pool tilt. Here the tilt moves in time, each axis a damped oscillator driven by
@@ -678,15 +686,16 @@ amplifier's 5 V rail.
 
 **Calibration at commissioning:**
 
-1. Fire the 100 W probe at a polished copper plate with the head level. The model says the tap is then 93 % of the
-   output, 93 W (floor included), so the probe check and the fast level trip within about a millisecond of the
-   laser coming on (the fast level's two RCs start together from zero, so it sees the ratio at once). Record the
-   photodiode's step on a scope from the board's BNC output. The slow level can't see a 20 ms probe; step 3 checks
-   it.
+1. Fire the 100 W probe at a polished copper plate with the head level, with the probe window held low so the probe
+   check stays off. The model says the tap is then 93 % of the output, 93 W (floor included), so the fast level
+   trips at the end of its 1 ms blanking (its two RCs start together from zero, so it sees the ratio at once).
+   Record the photodiode's step on a scope from the board's BNC output. Fire it again with the probe window on: the
+   probe check should stop it within about 0.2 ms. The slow level can't see a 20 ms probe; step 3 checks it.
 2. Set the gain so that this step is 1.86× the fast level and 9.3× the slow one.
 3. Check that the reading on the grit-blasted pad, pushing at 10°, is under a third of the slow level. Check the
    filters' delays with steps from a signal generator into the reading's input, with a fixed voltage in place of
-   the laser's power signal (which also asserts emission present): 7.7 ms for a step to 1.86× the fast level, and 0.24 s for a
+   the laser's power signal (which also asserts emission present), each step starting from the floor's 34 mV, not
+   zero, so the detector-alive check stays satisfied: 7.7 ms for a step to 1.86× the fast level, and 0.24 s for a
    step to 2.6× the slow one.
 4. Repeat step 1 with the head at 3°, 6° and 10°, and compare the readings with §11's table: the model's tilt
    dependence, checked on the real head.
@@ -713,6 +722,8 @@ wiring):
 
 - the reference comes from the analog power monitor, pin 13, buffered, then through each level's matched RC;
 - the controller's probe window (a digital output, high for the 20 ms probe) enables the probe check;
+- the controller's preset line (a digital output) presets the slow level's capacitors after a pause of more than a
+  few seconds;
 - either level sets the latch, whose output pulls the modulation and laser-enable inputs low;
 - the relay contact sits in series with safety relay 1 (`../../design/bom.csv`, the G9SE-201), which opens the
   laser's two-channel interlock;
@@ -795,11 +806,11 @@ architecture.md §11's table is regenerated from it):
 | R03 | ND filter OD 2, 25 mm (Thorlabs NE20B), only if the splitter leaks more than ~1 % | $43.55 (list) | now |
 | R04 | 600-grit ground-glass diffuser, 25 mm (Thorlabs DG10-600) | $18.95 (list) | now |
 | R05 | C-mount to SM1 adapter and SM1 tube (Thorlabs SM1A9 + SM1L10) | $39.37 (list) | now |
-| R06 | Trip board, BYU-built: amplifier, two comparator levels against the laser's own output signal (50 % through 10 ms, 10 % through 500 ms, the signal filtered the same way), a probe check, latch, MOD/EN outputs, relay contact ([`trip_board.csv`](trip_board.csv)) | $163.64 ($109.64 of parts from Mouser's API, $54 *estimate* for the PCB and passives) | now |
+| R06 | Trip board, BYU-built: amplifier, two comparator levels against the laser's own output signal (50 % through 10 ms, 10 % through 500 ms, the signal filtered the same way), a probe check, latch, MOD/EN outputs, relay contact ([`trip_board.csv`](trip_board.csv)) | $164.37 ($110.37 of parts from Mouser's API, $54 *estimate* for the PCB and passives) | now |
 | R07 | Two NC bimetal thermostats that open at 60 °C, TO-220 (Sensata 67L060), on the QBH receiver and the nozzle holder | $17.36 (Mouser's API, 2 × $8.68) | now |
 | R08 | Monitor cube, for a head without a camera port | $0 in the total ($300-800, *estimate*) | later |
 
-The subsystem comes to $545 expected, $445 low and about $2,000 high (`design/out/bom-totals.md`). The expected
+The subsystem comes to $546 expected, $445 low and about $2,000 high (`design/out/bom-totals.md`). The expected
 figure is inside the $500-1,500 that architecture.md §12 set aside; the high end, every row at its dearest, is not.
 It is CuDED-1's own BOM: FT-1's $35,000 hardware cap (the desktop LPBF, `desktop-lpbf/fast-track/budget-35k/` on
 PR 294's branch) doesn't cover it, and nothing here is added to FT-1.
@@ -807,10 +818,10 @@ PR 294's branch) doesn't cover it, and nothing here is added to FT-1.
 - Thorlabs prices were read through the lab Pi's tunnel on 2026-12-17 (the runner gets only a script stub).
 - R01 is Newark's price as listed on findchips.com (read 2026-12-17, 10:50Z); Newark had no G12180-010A in stock,
   and Mouser doesn't carry it.
-- R06 and R07 were read from Mouser's API on 2026-12-18 (01:44-01:52Z; U5-U7 at 05:28Z). `trip_board.csv` gives
+- R06 and R07 were read from Mouser's API on 2026-12-18 (01:44-01:52Z; U1, U5 and U7 at 05:28Z, U6 at 06:09Z). `trip_board.csv` gives
   each of the trip board's 21 lines: OPA2376 transimpedance amplifier, LM339 comparators (the fast and the slow
-  trip levels, detector alive, emission present), a 74HC4066 that holds the slow level's RCs between tracks and a
-  second OPA2376 that buffers them, an LM393 for the probe check, 74HC74 latch that powers up tripped, 74HCT08 gate on MOD, AQY212EH PhotoMOS in series with EN, G6K-2F relay in
+  trip levels, detector alive, emission present), a 74HC4066 that holds and presets the slow level's RCs, a quad
+  OPA4376 that buffers them and amplifies the reading for the detector-alive check, an LM393 for the probe check, 74HC74 latch that powers up tripped, 74HCT08 gate on MOD, AQY212EH PhotoMOS in series with EN, G6K-2F relay in
   safety relay 1's two channels, trimmers for the ratios, a 24-to-5 V regulator, terminals, DB25 and BNC, a 3 m RG58
   cable, a lit reset button and a Bud DMB-4772 DIN-rail box.
 - Digi-Key could not be read: on 2026-12-17 its pages showed a bot check through the tunnel and its API had used up
@@ -889,7 +900,7 @@ New for copper DED:
 - **Ripple and slosh.** The ripple's RMS slope and the slosh's RMS whole-pool tilt (0.05-0.2 rad each) are
   *estimates*: no measurement of a copper DED pool's surface was found. The frozen patterns and tilt maps cover the
   27 push beads at 10° and 15° in Cu, with the focus above the work. How long a burst lasts comes from the slosh's
-  frequency, about 20-85 Hz from the pool's size (*estimate*); the filters are set for 25-100 Hz, and the scope at
+  frequency, about 20-85 Hz from the pool's size (*estimate*); the filters are set for 20-100 Hz, and the scope at
   commissioning (§5) checks it.
 - **Reflectances.** The liquid's R 0.90 for Cu is the high end (*estimate*); NAB and CuNi 90/10 always return less
   than Cu. The nozzle's R 0.90 is an *estimate*: clean copper is 0.97, and spatter lowers it.
@@ -949,8 +960,9 @@ included; from [`out/flat.json`](out/flat.json) and [`out/flat_headC.json`](out/
   neither row means the real nozzle and holder differ from both models: trace the real ones before relying on §7's
   blind-spot numbers.
 - As a share of the probe's output, the readings are 13 %, 66 % and 0.8 % on Head B, and 48 %, 0.8 % and 0.8 % on
-  Head C. So the probe check (10 %, unfiltered) trips at 3° on both heads and at 6° on Head B, and the fast level trips
-  at 6° on Head B too (Head C's 48 % at 3° sits just under it). Those trips are expected; one that doesn't come is the failure to look for. At
+  Head C. With the probe window held low, as in §5's step 1, the fast level trips at 6° on Head B and nowhere else
+  (Head C's 48 % at 3° sits just under it); with the window on, the probe check (10 %, unfiltered) stops the 3°
+  shots on both heads and the 6° one on Head B. Those trips are expected; one that doesn't come is the failure to look for. At
   10° the reading should sit on the floor.
 
 ## Files

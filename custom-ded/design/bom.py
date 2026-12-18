@@ -162,11 +162,11 @@ R = [
      "tunnel", 39.37, 60.00),
     ("Return monitor", "Trip board: photodiode amplifier, two comparator levels against set fractions of the "
      "laser's own 0-8 V output-power signal (50 % through a 10 ms filter for the core, 10 % through a 500 ms filter for the "
-     "fiber end, the power signal filtered the same way; a probe check), latch, outputs to the laser's MOD and EN inputs, a relay contact in safety relay 1's chain. Now", "BYU-built (parts from Mouser)", "see analysis/back-reflection/trip_board.csv", 1, 163.64,
+     "fiber end, the power signal filtered the same way; a probe check), latch, outputs to the laser's MOD and EN inputs, a relay contact in safety relay 1's chain. Now", "BYU-built (parts from Mouser)", "see analysis/back-reflection/trip_board.csv", 1, 164.37,
      "listing", "https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/main/custom-ded/analysis/"
-     "back-reflection/trip_board.csv", "2026-12-18T05:28Z", "days",
-     "21 lines in analysis/back-reflection/trip_board.csv: $109.64 of parts read from Mouser's API (OPA2376 TIA, "
-     "LM339 comparators, 74HC4066 hold switch, a second OPA2376 buffer, LM393 probe comparator, 74HC74 latch, 74HCT08 MOD gate, AQY212EH on EN, G6K-2F relay, trimmers, 24-to-5 V "
+     "back-reflection/trip_board.csv", "2026-12-18T06:09Z", "days",
+     "21 lines in analysis/back-reflection/trip_board.csv: $110.37 of parts read from Mouser's API (OPA2376 TIA, "
+     "LM339 comparators, 74HC4066 hold and preset switch, an OPA4376 buffer and gain, LM393 probe comparator, 74HC74 latch, 74HCT08 MOD gate, AQY212EH on EN, G6K-2F relay, trimmers, 24-to-5 V "
      "regulator, terminals, DB25, BNC and a 3 m RG58 cable, reset button, Bud DMB-4772 DIN-rail box) and $54 "
      "estimated (bare PCB, passives). Digi-Key's API rejected its client ID on 2026-12-18. Low: a 1.5 m cable and a "
      "plain button (estimate); high: a respin or a bought limit-alarm module (estimate)", 120.00, 400.00),
