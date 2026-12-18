@@ -1237,7 +1237,7 @@ targets:
     letter_qualification_route: >-
       engine OEM approval under the engine type certificate (e.g. Pratt & Whitney for PW1000G), FAA AC 33.15-3 for PBF
       material, combustion rig tests
-    letter_they_provide: tip requirements, spray and combustion rig testing, design review
+    letter_they_provide: tip requirements, flow-stand or spray testing, design review
     likelihood: 3
     likelihood_reason: >-
       Colorado HQ is regional and it advertises AM nozzle designs, but it is a large supplier whose nozzle work is in
