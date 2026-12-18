@@ -61,8 +61,15 @@ def main():
     MC.build(ns)
     out = pathlib.Path(a.out)
     meta = json.loads((out / "case_meta.json").read_text())
-    ins, vent, closed = list(meta["inlets"]), meta["outlet"], meta["closed"]
+    ins, vent, closed = list(meta["inlets"]), meta["outlet"], list(meta["closed"])
     walls = MC.WALLS[2:-2]
+    # every port createPatch carves that is neither an inlet, the outlet nor a wall is a closed port here. The case
+    # writer's 'closed' list predates the door-top vent (PR 509), so vent_door had no entry in the 0 fields and both
+    # first cross-flow jobs (16479433-34) stopped at t = 0 on "Cannot find patchField entry for vent_door"
+    carved = re.findall(r"name\s+(\w+);", (out / "system/createPatchDict").read_text())
+    known = set(ins) | set(vent.split("|")) | set(closed) | set(walls.split("|"))
+    closed += [n for n in carved if n not in known]
+    meta["closed"] = closed
     # mesh: the cross profile's refinement, with the cell caps raised
     sh = out / "system/snappyHexMeshDict"
     s = sh.read_text().replace("maxLocalCells 3000000;", "maxLocalCells 30000000;").replace(
@@ -72,6 +79,14 @@ def main():
     for k, v in les_files(closed, MC.okey(vent), ins, walls).items():
         (out / k).write_text(v)
     (out / "0/omega").unlink(missing_ok=True)
+    # make_case wrote U and p with its own closed list: give any port it missed a closed-port entry (noSlip, zero gradient)
+    for fld, entry in (("U", "{ type noSlip; }"), ("p", "{ type zeroGradient; }")):
+        fp = out / "0" / fld
+        t = fp.read_text()
+        add = "".join(f"    {n} {entry}\n" for n in closed if not re.search(rf"[(|\s]{n}[|)\s]", t))
+        if add:
+            i = t.rindex("}")
+            fp.write_text(t[:i] + add + t[i:])
     constraint_types(out)
     # schemes: unlimited gradients, LUST for momentum
     fs = out / "system/fvSchemes"

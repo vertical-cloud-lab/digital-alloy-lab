@@ -139,9 +139,14 @@ def main():
     ap.add_argument("--np", type=int, default=128)
     ap.add_argument("--write", type=float, default=100e-6, help="full fields every ... s")
     ap.add_argument("--plane-write", type=float, default=5e-6)
+    ap.add_argument("--sigma-scale", type=float, default=1.0,
+                    help="multiply the electrical conductivity table by this. The Drude model's Fresnel absorption goes "
+                         "roughly as 1/sqrt(sigma), so 0.5 raises A by about 1.4x: a stand-in for the oxide skin and "
+                         "roughness a clean-metal Drude model leaves out (the validation runs against Bosio 2019)")
     ap.add_argument("--out", required=True)
     a = ap.parse_args()
-    M = ALLOYS[a.alloy]
+    M = dict(ALLOYS[a.alloy])
+    M['sigma_e'] = [(T, v * a.sigma_scale) for T, v in M['sigma_e']]
     tut = pathlib.Path(a.tutorial)
     out = pathlib.Path(a.out)
     if out.exists():
@@ -308,7 +313,7 @@ functions
     meta = dict(alloy=a.alloy, power_W_at_bed=a.power, speed_m_s=a.speed, spot_1e2_m=a.spot, dx_m=a.dx,
                 domain_m=[a.lx, a.ly, lz], cells=[nx, ny, nz], n_cells=nx * ny * nz, h_sub_m=a.h_sub, blade_m=a.blade,
                 track_m=[a.x0, a.x1], t_scan_s=t_scan, t_end_s=t_end, T0_K=a.T0, wavelength_m=a.wavelength,
-                bed=str(pathlib.Path(a.bed).name), spheres=len(body), np=a.np, properties=M,
+                bed=str(pathlib.Path(a.bed).name), spheres=len(body), np=a.np, properties=M, sigma_scale=a.sigma_scale,
                 energy_density_J_mm3=a.power / (a.speed * 1e3 * 0.1 * 0.03),
                 note="properties: see ALLOYS in make_meltpool.py (repo / lit / est labels)", issue=503)
     (out / "case_meta.json").write_text(json.dumps(meta, indent=1))

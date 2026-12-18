@@ -1,0 +1,27 @@
+{
+ "spheres_rained": 1373,
+ "spheres_kept": 364,
+ "lx_m": 0.0012,
+ "ly_m": 0.0004,
+ "blade_m": 5e-05,
+ "packing_fraction_below_blade": 0.2094,
+ "settled_bed_top_m": 0.00021493269883089594,
+ "kept_d10_d50_d90_um": [
+  23.5,
+  32.5,
+  44.0
+ ],
+ "model": {
+  "estar_Pa": 20000000.0,
+  "surface_energy_J_m2": 0.001,
+  "mu": 0.5,
+  "mu_r": 0.2,
+  "restitution": 0.6,
+  "rho": 2670.0,
+  "dt_s": 5.447740877505541e-08,
+  "seed": 7
+ },
+ "psd": "analysis/powder/deposit/dem.py: volume log-normal D50 37 um, sigma_ln 0.32, 20-75 um",
+ "wall_s": 186.2,
+ "kind": "simulated (DEM, rain deposition, cut at the blade height)"
+}
