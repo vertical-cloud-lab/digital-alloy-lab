@@ -2,7 +2,7 @@ slug: damen-ramlab-waampeller-stan-tug-1606
 part: 'WAAMpeller: wire-arc printed NAB propeller for the Damen Stan Tug 1606 (RAMLAB, Promarin, Autodesk, Bureau
   Veritas)'
 catalog_id: damen-ramlab-waampeller-stan-tug-1606
-generated_utc: '2026-12-18T13:04:59Z'
+generated_utc: '2026-12-18T14:37:37Z'
 fidelity:
   grade: C
   reason: diameter, blade count and mass stated (S1); hub, bore and blade outline scaled from a face-on photo (S2);
@@ -41,7 +41,8 @@ sources:
     date: 2017-11
     url: https://www.maritime-executive.com/article/first-class-approved-3d-printed-ships-propeller-unveiled
     license: copyrighted, cited only
-    used_for: Bureau Veritas approval; unveiling photo shows the propeller in its nozzle on the tug
+    used_for: Bureau Veritas approval; about 1.35 m and 200 kg for the unveiled propeller; unveiling photo shows
+      the propeller in its nozzle on the tug
   S5:
     title: The Wageningen Propeller Series (G. Kuiper)
     org: MARIN
@@ -160,8 +161,9 @@ files:
   step: damen-ramlab-waampeller-stan-tug-1606.step
   stl: damen-ramlab-waampeller-stan-tug-1606.stl
   render: render.png
-notes: The model weighs about 210 kg in NAB, about half the 400 kg in S1. Earlier reports gave about 180 kg for
-  the planned 1,300 mm propeller (S3); the 400 kg figure may be the printed blank before machining, or the hub may
-  be larger than it looks behind the lifting strap in S2's photo. Blade thickness was not inflated to match it.
+notes: The model weighs about 210 kg in NAB, about half the 400 kg in S1 but close to the about 200 kg that S4 gives
+  for the unveiled, class-approved propeller. Earlier reports gave about 180 kg for the planned 1,300 mm propeller
+  (S3). The 400 kg figure may be the printed blank before machining or the first (display) prototype, as the catalog
+  row reads it. Blade thickness was not inflated to match it.
 section_suggestion: a 100 x 45 mm tip-chord coupon from the outer blade at full thickness exceeds T3's 11 mm height;
   print the whole propeller at 0.05x (68 mm) on D40, or a full-size 11 mm slice of the trailing edge

@@ -23,7 +23,7 @@ S = [
            "copyrighted, cited only", "project start; the earlier figures (1,300 mm, about 180 kg) and the Stan Tug 1606 photo"),
     Source("S4", "First class-approved 3D printed ship's propeller unveiled", "The Maritime Executive", "2017-11",
            "https://www.maritime-executive.com/article/first-class-approved-3d-printed-ships-propeller-unveiled",
-           "copyrighted, cited only", "Bureau Veritas approval; unveiling photo shows the propeller in its nozzle on the tug"),
+           "copyrighted, cited only", "Bureau Veritas approval; about 1.35 m and 200 kg for the unveiled propeller; unveiling photo shows the propeller in its nozzle on the tug"),
     Source("S5", "The Wageningen Propeller Series (G. Kuiper)", "MARIN", "1992", "https://search.worldcat.org/search?q=ti%3AThe+Wageningen+propeller+series+au%3AKuiper",
            "copyrighted, cited only", "chord and thickness conventions behind the blade sections (shape of its class)"),
 ]
@@ -69,9 +69,10 @@ part = Part(
            "distribution with a blade area ratio of 0.65. Sections between root and tip are wrapped on their cylinders; the "
            "tip is flat-cut, as on a Ka blade that runs inside a nozzle.",
     section_suggestion="a 100 x 45 mm tip-chord coupon from the outer blade at full thickness exceeds T3's 11 mm height; print the whole propeller at 0.05x (68 mm) on D40, or a full-size 11 mm slice of the trailing edge",
-    notes="The model weighs about 210 kg in NAB, about half the 400 kg in S1. Earlier reports gave about 180 kg for the "
-          "planned 1,300 mm propeller (S3); the 400 kg figure may be the printed blank before machining, or the hub may be "
-          "larger than it looks behind the lifting strap in S2's photo. Blade thickness was not inflated to match it.",
+    notes="The model weighs about 210 kg in NAB, about half the 400 kg in S1 but close to the about 200 kg that S4 gives "
+          "for the unveiled, class-approved propeller. Earlier reports gave about 180 kg for the planned 1,300 mm propeller "
+          "(S3). The 400 kg figure may be the printed blank before machining or the first (display) prototype, as the catalog "
+          "row reads it. Blade thickness was not inflated to match it.",
     print_note="At full size (1.35 m, 400 kg of NAB) this is a WAAM part, not an FT-1 one. On FT-1: the whole propeller at about "
                "0.026x fits the Ø40 plate (35 mm across, 7 mm tall), or a 0.08x model fits T3 only if laid flat (it is too tall); the "
                "useful full-size test is a coupon cut through the blade's thin outer edge (9-20 mm thick), which tests NAB's "
