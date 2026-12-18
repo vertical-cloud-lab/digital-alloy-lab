@@ -40,6 +40,7 @@ channel under 0.8 mm is near the limit and one under 0.4 mm is below it.
 | 13 | [EPRI LPBF 316L straight pipe tee, NPS 4 (ASME data package)](epri-auburn-rolls-royce-lpbf-316l-straight-pipe-tee-asme-data-package/RECONSTRUCTION.md) | C | built by Auburn University, HIP and solution annealed, and sectioned for tensile and Charpy data for EPRI's ASME Section III data package (2020) | [crotch slab, 59 x 11 x 39 mm](epri-auburn-rolls-royce-lpbf-316l-straight-pipe-tee-asme-data-package/print/crotch-slab-11mm.png) | T3 | the 11 mm run wall turning into the 11 mm branch wall at the crotch, with the outer blend and the sharp inner corner where the bore breaks in; a code fitting's wall at full thickness |
 | 14 | [KAERI laser-DED 3 in safety class 1 valve (prototype)](kaeri-ded-3in-safety-class-1-valve-prototype/RECONSTRUCTION.md) | C | body, bonnet and cage printed in 316L, HIPed at 1100 C and tested, including pressure tests (2021); not installed | [half section at 0.21x, 63 x 46 x 11 mm](kaeri-ded-3in-safety-class-1-valve-prototype/print/half-section-0.21x.png) | T3 | the whole Class 2500, NPS 3 body as the slab behind its axis plane: the S-shaped flow path, seat deck and cage inside the outline scaled from KAERI's photo (everything inside is estimated) |
 | 15 | [EPRI/Lincoln Electric GMA-DED 8 in valve body](epri-lincoln-electric-gma-ded-316lsi-8-inch-valve-body/RECONSTRUCTION.md) | C | built (about 1000 lb as printed) and qualified to ASME IX with Code Case 3020 (2023) | [wall block, 46 x 71 x 11 mm](epri-lincoln-electric-gma-ded-316lsi-8-inch-valve-body/print/wall-block-46mm.png) | T3 | a full-size block across the main body's wall (68.5 mm in the model, est.), built in the valve's own build direction: LPBF 316L to set against the GMA-DED wall's tensile data |
+| 16 | [EPRI LPBF 316L Class 300 gate valve body (ASME data package)](epri-ornl-lpbf-316l-class-300-gate-valve-body-asme-data-package/RECONSTRUCTION.md) | C | built at ORNL in 2018-2019 for EPRI's ASME data package; the code case was submitted in 2020 | [half section at 0.27x, 55 x 46 x 11 mm](epri-ornl-lpbf-316l-class-300-gate-valve-body-asme-data-package/print/half-section-0.27x.png) | T3 | the whole body as the slab behind its axis plane: the 2 in run bore, the bonnet bore and the gate pocket inside the stated 4 in run OD and 1/2 in neck wall |
 
 ## Why these
 
@@ -83,9 +84,9 @@ channel under 0.8 mm is near the limit and one under 0.4 mm is below it.
    tests the bottom plate's ligaments and tubes at full size, and the corner tests the one-piece pin. The top plate
    is 316L, FT-1's own powder; the bottom plate's alloy is not stated.
 13. **EPRI pipe tee.** One of the three LPBF 316L components behind the ASME Section III data package, with the ring
-   flange (piece 7). Its stated 8-1/4 x 4-1/8 in are the run length and center-to-end of an NPS 4 straight tee, and
-   the wall is scaled from EPRI's CAD view (grade C). The slab tests the full 11 mm wall and the crotch, where a
-   pressure fitting is judged, in FT-1's own 316L.
+   flange (piece 7) and the gate valve body (piece 16). Its stated 8-1/4 x 4-1/8 in are the run length and
+   center-to-end of an NPS 4 straight tee, and the wall is scaled from EPRI's CAD view (grade C). The slab tests the
+   full 11 mm wall and the crotch, where a pressure fitting is judged, in FT-1's own 316L.
 14. **KAERI valve.** A Class 2500, NPS 3 globe valve body for a safety class 1 line, printed in 316L by laser DED
    with its bonnet and cage, HIPed and tested, including pressure tests (KAERI, 2021). Its outside is scaled from the
    paper's photo using the stated 300 mm length (grade C); the inside is estimated. At 0.21x the slab behind the axis
@@ -97,6 +98,10 @@ channel under 0.8 mm is near the limit and one under 0.4 mm is below it.
    slide's photo against a steel rule (grade C). FT-1 cannot print a wire-arc part, so the piece is a full-size block
    across the wall, to compare LPBF 316L with the GMA-DED wall's published room-temperature tensile data (Lincoln's
    Table 5-8: UTS 78.4-82.2 ksi and 61-70% elongation, apart from two transverse specimens).
+16. **EPRI gate valve body.** The third LPBF 316L component of the ASME Section III data package, built at ORNL: a
+   Class 300 gate valve body with a stated 2 in bore, 4 in run OD and 1/2 in wall, weighing 23.6 lb (grade C; the
+   neck is sized to that mass). At 0.27x the slab behind the axis plane shows the run bore, the bonnet bore and the
+   gate pocket in one 11 mm print. With pieces 7 and 13 it gives FT-1 all three data-package shapes in 316L.
 
 ## Not printable yet, and why
 

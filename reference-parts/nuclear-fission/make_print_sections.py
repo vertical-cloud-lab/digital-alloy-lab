@@ -102,6 +102,12 @@ SECTIONS = {
          "S-shaped flow path (inlet bore down into the chamber under the deck, up through the seat port and cage, out "
          "through the outlet bore) inside the scaled outline; print it cut face down, which lets the powder out"),
     ],
+    "epri-ornl-lpbf-316l-class-300-gate-valve-body-asme-data-package": [
+        ("half-section-0.27x", "box", dict(x0=-102.0, x1=102.0, y0=0.0, y1=40.7, z0=-51.0, z1=119.0), 0.27,
+         "the whole body at 0.27x (55 x 46 x 11 mm), as the 41 mm slab behind its axis plane: the cut face shows the "
+         "2 in run bore, the bonnet bore and the gate pocket below the run, inside the stated 4 in run OD and the 1/2 in "
+         "neck wall; print it cut face down, which lets the powder out"),
+    ],
     "epri-lincoln-electric-gma-ded-316lsi-8-inch-valve-body": [
         ("wall-block-46mm", "box", dict(x0=-23.0, x1=23.0, y0=95.0, y1=175.0, z0=150.0, z1=161.0), 1.0,
          "a full-size 11 mm block across the main body's wall, 46 mm wide: the model's 68.5 mm wall (340 mm OD scaled "
