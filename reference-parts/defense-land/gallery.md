@@ -1,8 +1,8 @@
 # Gallery: CAD reconstructions of real defense, land and munitions metal-AM parts
 
-48 reconstructions of the 90 parts in [`catalog.md`](catalog.md) (issue 575). Munitions and weapons are cataloged but only their support and sustainment parts are reconstructed. Each render is our own CadQuery model (isometric view and half section, cut faces orange), not a photo of the part. Click a render for the part's `RECONSTRUCTION.md`: sources, method, every dimension with its source and uncertainty, and how to print it on FT-1.
+51 reconstructions of the 90 parts in [`catalog.md`](catalog.md) (issue 575). Munitions and weapons are cataloged but only their support and sustainment parts are reconstructed. Each render is our own CadQuery model (isometric view and half section, cut faces orange), not a photo of the part. Click a render for the part's `RECONSTRUCTION.md`: sources, method, every dimension with its source and uncertainty, and how to print it on FT-1.
 
-**Fidelity grades:** A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known dimension; D envelope or plausible shape. Counts: A 0, B 2, C 18, D 28.
+**Fidelity grades:** A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known dimension; D envelope or plausible shape. Counts: A 0, B 2, C 20, D 29.
 
 **FT-1:** 1 fit a bed at full size; the rest list the largest scale that fits and a full-size section that does (beds: T3 plate 112 × 51 mm with 11 mm builds, Ø40 plate with 15 mm builds, Ø25 sleeve; 2 mm margin assumed).
 
@@ -246,7 +246,7 @@ Sources: [S1](https://ministryofdefence.nl/latest/news/2023/06/21/a-look-at-defe
 
 ## field-fabrication
 
-15 parts.
+17 parts.
 
 ### MTVR/LVSR steering wheel removal device (puller plate), metal binder-jet printed for the Marine Corps
 
@@ -263,6 +263,14 @@ Sources: [S1](https://www.dvidshub.net/news/398995/marines-create-innovative-veh
 **Grade C** · Cold spray additive manufacturing (SPEE3D) [S1][S2] · CP copper · 110 × 110 × 21 mm · FT-1: 0.43x on T3 · status: fielded (trial); printed, certified in the field and install · [`m113-wheel-bearing-cover-spee3d-australian-army-2021/`](m113-wheel-bearing-cover-spee3d-australian-army-2021/RECONSTRUCTION.md)
 
 Sources: [S1](https://3dprint.com/286608/australian-military-3d-prints-over-a-dozen-armoured-vehicle-parts-in-the-field/) Australian military 3D prints over a dozen armoured vehicle parts in the field · [S2](https://3dprintingindustry.com/news/australian-army-pushes-spee3d-3d-printer-to-the-limit-with-latest-field-test-198827/) Australian Army pushes SPEE3D 3D printer to the limit with latest field test · [S3](https://www.metal-am.com/australian-army-succeeds-in-producing-am-armoured-vehicle-parts-in-the-field/) Australian Army succeeds in producing AM armoured vehicle parts in the field · [S4](https://www.spee3d.com/australian-army-trial-proves-metal-armored-vehicle-parts-can-be-3d-printed-and-certified-in-the-field/) Australian Army trial proves metal armored vehicle parts can be 3D printed and certified i
+
+### Bulk fuel support module hinge (manual fuel pump mounting bracket), cold-spray printed in aluminum bronze by the Australian Army's 1CSSB, Mount Bundey 2020
+
+[<img src="au-army-bulk-fuel-module-hinge-spee3d-mount-bundey-2020/render.png" width="640" alt="render of au-army-bulk-fuel-module-hinge-spee3d-mount-bundey-2020">](au-army-bulk-fuel-module-hinge-spee3d-mount-bundey-2020/RECONSTRUCTION.md)
+
+**Grade C** · Cold spray additive manufacturing (SPEE3D CSAM) [S1] [S2] · Aluminum bronze · 70 × 54 × 70 mm · FT-1: 0.28x on D40 · status: field trial; printed and installed on the bulk fuel module a · [`au-army-bulk-fuel-module-hinge-spee3d-mount-bundey-2020/`](au-army-bulk-fuel-module-hinge-spee3d-mount-bundey-2020/RECONSTRUCTION.md)
+
+Sources: [S1](https://www.spee3d.com/australian-army-proves-metal-3d-printing-can-strengthen-sovereign-capability/) Australian Army proves metal 3D printing can strengthen sovereign capability · [S2](https://www.spee3d.com/wp-content/uploads/2021/05/SPEE3D_Bulk-Fuel-Module-Hinge-A4-2.pdf) Case study: Bulk Fuel Module Hinge
 
 ### Aluminum jack base plate used to lift a Humvee, cold-spray printed at Marine Corps ITX 4-23 (NPS CAMRE)
 
@@ -328,6 +336,14 @@ Sources: [S1](https://www.spee3d.com/spee3d-successfully-participates-in-the-arm
 
 Sources: [S1](https://meltio3d.com/point-of-need-manufacturing-metal-additive-manufacturing-in-defense/) Point of need manufacturing: Metal Additive Manufacturing in Defense
 
+### Valve cover for the Bundeswehr's multipurpose diesel generators, reverse engineered and printed by LPBF in AlSi10Mg at WIWeB (2018)
+
+[<img src="bundeswehr-wiweb-diesel-generator-valve-cover-slm-alsi10mg/render.png" width="640" alt="render of bundeswehr-wiweb-diesel-generator-valve-cover-slm-alsi10mg">](bundeswehr-wiweb-diesel-generator-valve-cover-slm-alsi10mg/RECONSTRUCTION.md)
+
+**Grade D** · Laser powder bed fusion (SLM) [S1] [S2]; 3D scan, reverse en · AlSi10Mg · 198 × 178 × 80 mm · FT-1: 0.15x on D40 · status: prototype; final functional AlSi10Mg spare made at WIWeB in  · [`bundeswehr-wiweb-diesel-generator-valve-cover-slm-alsi10mg/`](bundeswehr-wiweb-diesel-generator-valve-cover-slm-alsi10mg/RECONSTRUCTION.md)
+
+Sources: [S1](https://www.unibw.de/itpe/forschung/additive-fertigung/metalam_2018_01.pdf/@@download/file/Metalam_2018_01.pdf) Anwendung agiler Entwicklungsprinzipien fuer die Herstellung von Ersatzteilen mit additive · [S2](https://3dprint.com/227587/german-armed-forces-3d-print-obsolete-part/) German Armed Forces 3D Print Obsolete Part
+
 ### Friendly-fire prevention display mounting bracket, cold-spray printed on SPEE3D's EMU (Tennessee ARNG, 2026)
 
 [<img src="friendly-fire-display-mounting-brackets-spee3d-emu-tnarng-2026/render.png" width="640" alt="render of friendly-fire-display-mounting-brackets-spee3d-emu-tnarng-2026">](friendly-fire-display-mounting-brackets-spee3d-emu-tnarng-2026/RECONSTRUCTION.md)
@@ -371,7 +387,7 @@ Sources: [S1](https://3dprintingindustry.com/news/from-six-weeks-to-ten-hours-sp
 
 ## weapon-support
 
-1 parts.
+2 parts.
 
 ### M249 front-sight adjustment tool (T-handle), printed stainless steel: the Army's first provisioned AM part
 
@@ -380,6 +396,14 @@ Sources: [S1](https://3dprintingindustry.com/news/from-six-weeks-to-ten-hours-sp
 **Grade C** · Metal additive manufacturing (process not named) [S1] · 316L · 37 × 8 × 44 mm · FT-1: full size on T3 · status: production; qualified and provisioned for production, July 2 · [`ria-jmtc-m249-sight-adjustment-tool/`](ria-jmtc-m249-sight-adjustment-tool/RECONSTRUCTION.md)
 
 Sources: [S1](https://www.army.mil/article/237746/army_completes_first_additive_manufacturing_provisioned_part) Army completes first additive manufacturing provisioned part
+
+### Gunner's ratchet (M242 gun service multitool, ASLAV), cold-spray printed by the Australian Army's 1CSSB, Mount Bundey 2020
+
+[<img src="aslav-m242-gunners-ratchet-spee3d-1cssb-2020/render.png" width="640" alt="render of aslav-m242-gunners-ratchet-spee3d-1cssb-2020">](aslav-m242-gunners-ratchet-spee3d-1cssb-2020/RECONSTRUCTION.md)
+
+**Grade C** · Cold spray additive manufacturing (SPEE3D CSAM), then CNC fi · Not stated (dark gray as-sprayed metal) · 78 × 276 × 10 mm · FT-1: 0.39x on T3 · status: field trial; printed by 1CSSB during the 2020 Mount Bundey W · [`aslav-m242-gunners-ratchet-spee3d-1cssb-2020/`](aslav-m242-gunners-ratchet-spee3d-1cssb-2020/RECONSTRUCTION.md)
+
+Sources: [S1](https://www.spee3d.com/australian-army-proves-metal-3d-printing-can-strengthen-sovereign-capability/) Australian Army proves metal 3D printing can strengthen sovereign capability · [S2](https://www.defence.gov.au/news-events/releases/2020-08-18/australian-army-push-engineering-boundaries-their-latest-metal-3d-printing-field-trial) Australian Army push engineering boundaries in their latest metal 3D printing field trial
 
 
 ## arsenal-tooling

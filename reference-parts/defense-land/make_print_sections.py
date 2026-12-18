@@ -94,8 +94,26 @@ SECTIONS = {
          "the flat shank at full size with its raised lettering, the pointed end and the start of the neck, lying "
          "flat (a BDR&F temporary-use part with a TACOM part number)"),
     ],
+    "au-army-bulk-fuel-module-hinge-spee3d-mount-bundey-2020": [
+        ("top-flange-47x47x11", "box", dict(x0=-23.5, x1=23.5, y0=-23.5, y1=23.5, z0=59.2, z1=71), 1.0,
+         "the hinge's top flange at full size, upside down on its face: the four corner holes, the seal recess and "
+         "blind bore, and the root of the tongue (the real hinge is cold-sprayed aluminum bronze, machined)"),
+        ("base-strip-70x47x11", "box", dict(x0=-36, x1=36, y0=-27.2, y1=19.8, z0=-1, z1=11), 1.0,
+         "a full-size strip of the base plate: two corner bolt holes and the feet of both lugs and the ramped web"),
+    ],
+    "aslav-m242-gunners-ratchet-spee3d-1cssb-2020": [
+        ("jaw-end-78x47x10", "box", dict(x0=-40, x1=40, y0=-1, y1=46, z0=-1, z1=11), 1.0,
+         "the jaw end at full size, lying flat: the open-end jaw turned 15 deg and the two small holes either side"),
+        ("ratchet-head-51x46x10", "box", dict(x0=-27, x1=27, y0=229.2, y1=277, z0=-1, z1=11), 1.0,
+         "the ratchet head at full size, lying flat: the oval seat for the commercial ratchet insert and the drive "
+         "bore"),
+    ],
+    "bundeswehr-wiweb-diesel-generator-valve-cover-slm-alsi10mg": [
+        ("gasket-corner-47x47x11", "box", dict(x0=52, x1=99.5, y0=-89.5, y1=-42.5, z0=-1, z1=11), 1.0,
+         "a front corner of the cover at full size, standing on its gasket face: the 4.5 mm wall, the lip and a "
+         "corner bolt boss with its hole, in AlSi10Mg like the WIWeB part (its size is an estimate)"),
+    ],
 }
-
 
 def cut_piece(slug, name, kind, p, scale):
     shape = cq.importers.importStep(str(HERE / slug / f"{slug}.step"))
