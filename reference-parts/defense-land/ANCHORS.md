@@ -186,7 +186,7 @@ Its siblings are cold spray repairs at Letterkenny and Red River:
 - **The economics:** a small powder market whose value lies almost entirely in the repairs it enables.
 
 **What a new alloy or faster qualification changes.** Each new repair needs a powder matched to its substrate:
-- cast steel housings (the saddle);
+- cast housings such as the saddle (its alloy is not published);
 - 4340-class actuators at 40 to 44 HRC (Letterkenny);
 - aluminum and high-hard armor (the HIMARS cab).
 
