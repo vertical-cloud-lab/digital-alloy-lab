@@ -13,10 +13,13 @@ It follows [vertical-cloud-lab/aerospace-am-reference-parts](https://github.com/
 SGT-700 IN939 guide vanes and SGT-750 burner swirler) are not repeated here.
 
 <!-- status:begin -->
-**Status (2026-12-18 03:50 UTC, in progress):** 63 cataloged parts (counts by system, process, material and status
-are at the top of [`catalog.md`](catalog.md)); 44 reconstructions so far (1 grade C, 43 grade D), and the other 19
-are being built. [`ANCHORS.md`](ANCHORS.md) has the three candidate anchor parts, [`PRINT_FIRST.md`](PRINT_FIRST.md)
-the parts to print first on FT-1, and [`context/`](context/) the field's context view.
+**Status (2026-12-18 07:55 UTC, in progress):** 63 cataloged parts (counts by system, process, material and status
+are at the top of [`catalog.md`](catalog.md)), each with a reconstruction: grade A 0, B 0, C 1, D 62. Nineteen parts
+have FT-1 print pieces in their `print/` folders; [`PRINT_FIRST.md`](PRINT_FIRST.md) lists the ten to print first and
+the others that are cut and ready. [`ANCHORS.md`](ANCHORS.md) has the three candidate anchor parts and
+[`context/`](context/) the field's context view. The STEP and STL files are in
+[`reference-parts-energy.zip`](https://github.com/vertical-cloud-lab/digital-alloy-lab/releases/tag/untagged-49fb49bbe9d41cd4c580)
+on the draft release `reference-parts-energy`.
 <!-- status:end -->
 
 ## Layout
@@ -36,8 +39,11 @@ the parts to print first on FT-1, and [`context/`](context/) the field's context
 | `edison/` | the Edison literature searches behind the catalog (queries, answers, references, full trajectories) |
 | `context/` | `build_context.py`, `context.png` and `context-turntable.gif`: printed DLE burners, the vane-1 ring and the heat-shield ring in an SGT-800-class annular combustor, with the casing, liner, rotor drum and blade row ghosted |
 
-STEP and STL files are not committed (they would push the folder past its size budget); they are in one zip on the
-draft release `reference-parts-energy` of this repository.
+STEP and STL files are not committed (they would push the folder past its size budget); they are in one zip,
+`reference-parts-energy.zip` (with its sha256), on the draft release `reference-parts-energy` of this repository
+([link](https://github.com/vertical-cloud-lab/digital-alloy-lab/releases/tag/untagged-49fb49bbe9d41cd4c580); a draft
+is visible to repository members until it is published, when it moves to `releases/tag/reference-parts-energy`). The
+zip keeps the paths of this folder: `<slug>/<slug>.step`, `<slug>/<slug>.stl` and `<slug>/print/<piece>.step|.stl`.
 
 ## Grades
 
