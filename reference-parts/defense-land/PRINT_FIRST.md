@@ -4,13 +4,13 @@ Issue 575. These are the ten reconstructions in [`catalog.md`](catalog.md) that 
 ([`desktop-lpbf/fast-track/`](https://github.com/vertical-cloud-lab/digital-alloy-lab/tree/claude/desktop-lpbf-fast-track/desktop-lpbf/fast-track)).
 Each one is a real part:
 - provisioned or approved for use (#1, #2, #8);
-- run on or installed in a vehicle (#3, #6, #10);
+- run on or installed in a vehicle or its equipment (#3, #5, #6, #10);
 - in use in a test facility (#4);
-- printed in a depot trial or moving to production (#5, #9);
+- moving to production (#9);
 - printed in the field during an exercise (#7).
 
-Nine are grade B or C. The one grade D part (#5) is here for what it tests: an Army depot's LPBF aluminum vehicle
-part. Every piece fits an FT-1 bed: at full size, or as a whole part at the scale given.
+All ten are grade B or C: their shapes come from photos, figures or stated dimensions. Every piece fits an FT-1
+bed: at full size, or as a whole part at the scale given.
 
 **This field's parts are mostly chunky.** Most documented metal AM parts in land defense are field and depot spares:
 - cold spray (SPEE3D's trailer and container printers);
@@ -31,9 +31,9 @@ these pieces test instead:
   maraging or stainless steel (the source names both for its batch of five parts).
 - **17-4PH:** #2 (binder-jetted). #8's alloy is not published; its gray as-printed flange and machined spigot read
   as steel, and 17-4PH is assumed for its mass.
-- **Aluminum:** #5 was printed by LPBF in an aluminum alloy (AlSi10Mg assumed). #7 and #10 were cold sprayed in
-  aluminum; for these, AlSi10Mg tests the geometry, not the cold-sprayed metal's properties.
-- **Geometry only:** #4 is a refractory metal and #9 Ti-6Al-4V.
+- **Aluminum:** #7 and #10 were cold sprayed in aluminum; for these, AlSi10Mg tests the geometry, not the
+  cold-sprayed metal's properties.
+- **Geometry only:** #4 is a refractory metal, #5 cold-sprayed aluminum bronze and #9 Ti-6Al-4V.
 
 **Beds** (from `_lib/refpart.py`, with a 2 mm margin at each edge):
 - The T3 plate is 112 x 51 mm with 11 mm builds.
@@ -56,7 +56,7 @@ same paths: `<slug>/print/<piece>.step` and `.stl`. The cut faces are flat.
 | 2 | [MTVR/LVSR steering wheel removal device (Marine Corps)](usmc-mtvr-lvsr-steering-wheel-removal-tool-metal-am/RECONSTRUCTION.md) | C | approved as a "green bin" item for use and production across the Marine Corps (June 2021); made 36 per batch | [center strip, 86 x 47 x 11 mm](usmc-mtvr-lvsr-steering-wheel-removal-tool-metal-am/print/center-strip-88x47x11.png) | T3 | the puller plate's hub, center hole and both bolt-boss bores; the real part is binder-jetted 17-4PH, so an LPBF 316L copy compares two processes on one geometry |
 | 3 | [M1A1 Abrams air-cleaner impeller (Marine Corps)](usmc-m1a1-abv-air-cleaner-impeller/RECONSTRUCTION.md) | C | about 100 h on M1A1 tanks (Dec 2018 to Jan 2019); qualification data package in progress (2019) | [blade slice, 106 x 47 x 11 mm](usmc-m1a1-abv-air-cleaner-impeller/print/blade-slice-108x47x11.png) | T3 | twisted thin blades leaning out from the hub, cut across at mid-height; stainless, like the real impeller |
 | 4 | [AEDC Tunnel 9 petal orifice liner](aedc-tunnel9-refractory-petal-orifice-liner/RECONSTRUCTION.md) | B | in use in Tunnel 9's high-Mach runs (2021 to 2022) | [petal-flare wall, 20 x 47 x 11 mm](aedc-tunnel9-refractory-petal-orifice-liner/print/petal-flare-wall-29x47x11.png) | T3 | the field's only grade B part: the liner wall and its sloped four-lobed flare (geometry only; FT-1 does not print refractory metals) |
-| 5 | [M113A3 fuel shut-off arm (Rock Island Arsenal JMTC)](ria-jmtc-m113a3-fuel-shutoff-arm-lpbf/RECONSTRUCTION.md) | D | printed by LPBF in a July 2025 trial at Rock Island, from a scan of the cast original | [whole part at 0.68x, 71 x 35 x 11 mm](ria-jmtc-m113a3-fuel-shutoff-arm-lpbf/print/whole-part-0.68x.png) | T3 | a whole LPBF vehicle part in FT-1's own first powder (the real alloy is assumed): split clamp boss, arm and two lugs with cross holes |
+| 5 | [Bulk fuel module hinge (Australian Army, 1CSSB)](au-army-bulk-fuel-module-hinge-spee3d-mount-bundey-2020/RECONSTRUCTION.md) | C | designed, printed and fitted to the bulk fuel support module in the field at Mount Bundey (2020); the part was not in the supply system | [top flange, 45 x 45 x 11 mm](au-army-bulk-fuel-module-hinge-spee3d-mount-bundey-2020/print/top-flange-47x47x11.png), and a [base strip, 70 x 47 x 11 mm](au-army-bulk-fuel-module-hinge-spee3d-mount-bundey-2020/print/base-strip-70x47x11.png) | T3 | the pump flange face down at full size, with its four corner holes, the seal recess, the blind bore and the root of the tongue; the strip holds the base plate's bolt holes and the feet of both lugs (geometry only: the real hinge is cold-sprayed aluminum bronze) |
 | 6 | [MT-LB fastener (Finnish Defence Forces)](fdf-mt-lb-fastener-lpbf/RECONSTRUCTION.md) | C | printed by LPBF in a batch of 20, examined and installed on an MT-LB (2018 study, reported 2022) | [back wall, 42 x 11 x 40 mm](fdf-mt-lb-fastener-lpbf/print/back-wall-42x11x40.png) | T3 | an LPBF field spare at full size, lying on its back: the upright wall with its two small holes and rounded corners, and the root of the rib |
 | 7 | [M109 specialist bolt tool (Project Convergence 2022)](spee3d-pc22-m109-specialist-bolt-tool/RECONSTRUCTION.md) | C | designed, printed and heat treated in the field at Project Convergence 2022 | [socket ring segment, 31 x 47 x 11 mm](spee3d-pc22-m109-specialist-bolt-tool/print/ring-segment-55x47x11.png) | T3 | a thick aluminum section with two hex flats: distortion and flatness |
 | 8 | [BDR&F four-lug bearing cover (Rock Island Arsenal JMTC)](ria-jmtc-bdrf-four-lug-bearing-cover/RECONSTRUCTION.md) | C | a Battle Damage Repair and Fabrication part for temporary use, made at RIA-JMTC (photographed 2024) | [lug strip, 47 x 57 x 11 mm](ria-jmtc-bdrf-four-lug-bearing-cover/print/lug-strip-47x57x11.png) | T3 | a full-size radial strip: the bore's edge, the flange with the foot of the machined spigot, and a lug with its bolt hole |
@@ -77,6 +77,23 @@ Also cut and ready:
   replaced it;
 - the [AAV yoke shifter at 0.27x](usmc-aav-steel-yoke-shifter-dmls/print/whole-part-0.27x.png) (grade D). It was the
   Marine Corps' first printed steel part, installed and driven on an AAV in 2017.
+- the [M113A3 fuel shut-off arm, whole at 0.68x](ria-jmtc-m113a3-fuel-shutoff-arm-lpbf/print/whole-part-0.68x.png)
+  (grade D), printed by LPBF at Rock Island in a 2025 training trial. It was #5 until the hinge replaced it: it is
+  the field's closest match to FT-1's process and first powder, but no photo of it is public, so its shape is a
+  generic lever;
+- the ASLAV gunner's ratchet's [jaw end, 78 x 46 x 10 mm](aslav-m242-gunners-ratchet-spee3d-1cssb-2020/print/jaw-end-78x47x10.png)
+  and [ratchet head, 51 x 46 x 10 mm](aslav-m242-gunners-ratchet-spee3d-1cssb-2020/print/ratchet-head-51x46x10.png)
+  (grade C). The 1st Combat Service Support Battalion cold sprayed this M242 maintenance tool in 2020;
+- WIWeB's diesel generator valve cover's [gasket corner, 47 x 47 x 11 mm](bundeswehr-wiweb-diesel-generator-valve-cover-slm-alsi10mg/print/gasket-corner-47x47x11.png)
+  (grade D). It was printed by LPBF in AlSi10Mg, FT-1's own process and alloy, from a scan of a worn cast
+  original. Its size is an estimate;
+- RBSL's three Metal Paste Deposition parts in 17-4PH (grade D, sizes estimated from photos):
+  - the Challenger 3 counterbored block's [center, 47 x 47 x 11 mm](rbsl-challenger-3-counterbored-block-metal-paste-17-4ph/print/center-47x47x11.png);
+  - the Challenger 3 bossed plate, [whole at 0.7x](rbsl-challenger-3-bossed-plate-metal-paste-17-4ph/print/whole-part-0.7x.png)
+    and a [full-size boss corner](rbsl-challenger-3-bossed-plate-metal-paste-17-4ph/print/boss-corner-25x25x14.png) on D40;
+  - the prototype Land Rover brake pedal's [pad corner, 46 x 27 x 10 mm](rbsl-land-rover-brake-pedal-metal-paste-17-4ph-four-sections/print/pad-corner-46x27x10.png).
+
+  RBSL's photo captions call the two Challenger 3 parts prototype production parts.
 
 ## Why these ten
 
@@ -97,9 +114,14 @@ Also cut and ready:
 4. **AEDC Tunnel 9 liner.** AEDC states the liner's diameter, bore and length, which makes it the one dimensioned
    (grade B) part in the field. It sits in a hypersonic test facility, the field's link to the refractory work.
    - FT-1 cannot print the refractory alloy. The piece tests the sloped flare geometry.
-5. **M113A3 fuel shut-off arm.** Rock Island reverse engineered it from a cast-aluminum original and printed it by
-   LPBF in a 2025 training trial: the closest match in the field to FT-1's own process and first powder.
-   - The shape is a typical clamp lever (grade D). The real alloy is not published.
+5. **Bulk fuel module hinge.** The Australian Army's 1st Combat Service Support Battalion designed this two-piece
+   pump-mounting hinge in the field, printed it in aluminum bronze on a WarpSPEE3D and fitted it to the bulk fuel
+   support module at Mount Bundey in 2020, because the part was not in the supply system.
+   - SPEE3D's photos give the shape and the stated 700 g sets the size, so the model is grade C.
+   - Both pieces are full size: a machined flange face with holes and a recess, and a bolted base with two lug
+     roots.
+   - It replaced the M113A3 fuel shut-off arm (grade D), whose shape is a generic lever because no photo of the
+     printed arm is public. The arm's piece is still cut (below).
 6. **MT-LB fastener.** In a 2018 feasibility study, the Finnish Defence Forces printed five MT-LB spares by LPBF,
    examined them and installed them on the vehicle. This angle bracket was printed 20 to a batch in 33 h, with no
    supports. Its stated volume (20.6 cm³) sets the model's size.
@@ -132,8 +154,18 @@ material), then picks so the ten pieces test different things. Four parts that s
 - **The M113 road-wheel bearing cover:** it was cold sprayed, probably in copper, which FT-1 does not print. The
   LPBF fastener (#6) took its place, and its flange corner is cut too (above).
 
-The impeller (#3), the M113A3 arm (#5) and the alternator mount (#10) score lower but stay in for what they test:
-thin inclined blades, FT-1's own process and first powder, and the length of the T3 plate.
+Four picks score just below the top ten but stay in for what they test:
+- the impeller (#3): thin inclined blades;
+- the M109 tool (#7): a thick aluminum section;
+- the cable guard (#9): a thin bent tube;
+- the alternator mount (#10): the length of the T3 plate.
+
+**The newest models,** added on 2026-12-18, were scored the same way. Their pieces are cut and listed above:
+- **The bulk fuel module hinge (C)** ties for fourth and takes #5.
+- **The ASLAV gunner's ratchet (C)** ties with #7 and #9. It is a second cold-sprayed field tool, after the M109
+  tool (#7).
+- **WIWeB's generator valve cover and RBSL's three Metal Paste Deposition parts** are grade D: their sizes are
+  estimates, read from photos with nothing of known size in them.
 
 - **The large cold spray spares:** the CVR(T) sprocket ring, the Warrior towing eye, the HEMTT shackle and the
   Bradley mount. They are 200 to 500 mm across, so a whole part on FT-1 is about 0.1x and tests nothing.
