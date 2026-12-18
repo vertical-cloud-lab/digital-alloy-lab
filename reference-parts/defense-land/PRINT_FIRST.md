@@ -113,6 +113,23 @@ Also cut and ready:
   (grade D), with the rounded top and the stepped hole of the part's bored ear. The real 8.5 kg steel part was tested
   and then ran eight months on an armored vehicle without damage. Its size comes from that mass, and its layout from
   a small company graphic.
+- the CV90 final-gear hub's [radial slice, 107 x 47 x 11 mm](bae-hagglunds-cv90-final-gear-hub-am/print/radial-slice-108x47x11.png)
+  (grade C): the splined sleeve, the annular groove and its floor, and the stepped outer wall left near-net. BAE
+  Systems Hägglunds built the 25 kg hub by wire-arc DED and runs it on a Swedish Army CV90 beside a conventional
+  one. Its alloy is not published;
+- Meltio's tank track wrench, the [head face with its 36 mm cross bore, 47 x 70 x 11 mm](meltio-eda-am-village-tank-track-wrench-17-4ph/print/head-face-47x70x11.png)
+  (grade C), printed by wire-laser DED in 17-4PH on demand at the European Defence Agency's AM Village in 2026;
+- Rock Island's boiler water-pump valve cover: a [strip of the flange face, 108 x 47 x 10 mm](ria-jmtc-boiler-water-pump-valve-cover/print/face-strip-19204-108x47x10.png)
+  (grade C), with the CAGE code '19204' raised 1.5 mm in a recessed as-printed band (the preview looks at that face
+  from below). The cover was printed, machined and tested in under a week in 2025; its alloy is not published;
+- two Project Convergence 2022 cold spray spares in Al 6061 (grade C): one [tooth of the CVR(T) drive sprocket ring,
+  90 x 47 x 11 mm](spee3d-pc22-cvrt-main-drive-sprocket/print/tooth-90x47x11.png), and the [top of a HEMTT
+  tie-down shackle's leg and eye, 108 x 47 x 11 mm](spee3d-pc22-hemtt-tie-down-bow-shackle/print/eye-leg-top-108x47x11.png),
+  with its 30 mm pin bore.
+
+Four grade B and C models have no piece, because an 11 mm slice of them is a plain plate or block: ARL's Stryker
+armor panel (a flat 7.3 mm plate), the Humvee lift baseplate (its floor, rim, ribs and hub are all thicker than
+11 mm), and the wire-arc Willys Jeep bumper and Mastiff carrier (their slices are plates with holes).
 
 ## Why these ten
 
@@ -196,8 +213,9 @@ Three picks score just below the top ten but stay in for what they test:
 
 - **The large cold spray spares:** the CVR(T) sprocket ring, the Warrior towing eye, the HEMTT shackle and the
   Bradley mount. They are 200 to 500 mm across, so a whole part on FT-1 is about 0.1x and tests nothing.
-  Full-size pieces of them are just thick aluminum, which #8 already covers.
-- **The depot repairs:** the Anniston final drive saddle, the Letterkenny actuator, the HIMARS roof and the CV90
+  Full-size pieces of them are mostly thick aluminum, which #8 already covers; the sprocket's tooth and the
+  shackle's eye are cut anyway (above).
+- **The depot repairs:** the Anniston final drive saddle, the Letterkenny actuator, the HIMARS roof and the ASCOD rear
   door axis. There, the AM content is a deposit on an existing part. They are better used as repair-substrate
   coupons for cold spray or DED trials than as FT-1 prints; each part's `section_suggestion` gives one.
 - **Other hypersonic hardware:** the Purdue scramjet is drawn as an envelope only, the Zucrow injector is grade D

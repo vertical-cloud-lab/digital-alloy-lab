@@ -157,8 +157,8 @@ SECTIONS = {
         ("face-strip-19204-108x47x10", "box", dict(x0=-43, x1=65, y0=131, y1=178, z0=-1, z1=10, view=(0.5, -0.6, -1.0)), 1.0,
          "a full-size strip of the flange face through the raised '19204' (the CAGE code), 10 mm deep: the machined "
          "rim, the 3 mm recessed as-printed band and its 19 mm characters raised 1.5 mm, which test lettering on a "
-         "downward-facing recess when printed face down, or plain relief face up (the real cover is printed "
-         "stainless; FT-1 prints it in 316L)"),
+         "downward-facing recess when printed face down, or plain relief face up (the real cover's alloy is not "
+         "published; the model assumes 316L, which FT-1 prints)"),
     ],
     "spee3d-pc22-hemtt-tie-down-bow-shackle": [
         ("eye-leg-top-108x47x11", "box", dict(x0=47, x1=155, y0=60, y1=107, z0=10, z1=21), 1.0,
@@ -177,8 +177,8 @@ SECTIONS = {
         ("radial-slice-108x47x11", "box", dict(x0=50, x1=158, y0=-5.5, y1=5.5, z0=-70, z1=-23), 1.0,
          "an 11 mm radial slice of the hub at full size, from 23 to 70 mm below the flange top, printed lying on "
          "its cut face: the splined sleeve with a spline tooth, the 28 mm annular groove and its floor, the "
-         "stepped outer wall left near-net, and the root of the flange (the real hub is WAAM steel, machined; FT-1 "
-         "prints the profile in 316L or 17-4PH)"),
+         "stepped outer wall left near-net, and the root of the flange (the real hub is wire-arc DED, then machined; "
+         "its alloy is not published and the model assumes a steel; FT-1 prints the profile in 316L or 17-4PH)"),
     ],
     "uva-scramjet-am-inconel718-cavity-flameholder-insert": [
         ("cavity-plate-60x38x10", "box", dict(x0=-16, x1=44, y0=-19, y1=19, z0=-9.5, z1=1), 1.0,
