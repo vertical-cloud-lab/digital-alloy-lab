@@ -41,8 +41,11 @@ PDF, which its new host serves only to browser-like clients, and 10 of the 20 fr
 excerpts of its full text that Edison returned (`edison/gap-check-missing-parts/`). The other 10 are in those
 excerpts too, split by the paper's second column, and were checked by eye, as was one that spans a page break in
 its PDF. Three more were read on the live page through a fetch tool (BAE Systems' spare-parts story and an army.mil
-cold spray story). That leaves five from an SAE paper behind a paywall, read in an earlier run, and
-three on two pages this check couldn't read: SIG's suppressor brochure, which a script draws in the browser, and
+cold spray story). The five from ARL's Stryker armor paper that SAE keeps behind its login match the paper's
+public 2019 copy (Distribution A), which the GVSETS symposium's [record page](https://web.archive.org/web/20250120061403/http://gvsets.ndia-mich.org/publication.php?documentID=709)
+links (an Internet Archive copy; the site no longer resolves). They were matched by hand with the script's own
+matching, because that PDF's file name carries an author's name. That leaves three on two pages this check
+couldn't read: SIG's suppressor brochure, which a script draws in the browser, and
 an SME exhibitor page behind a login. Of the 243 web sources cited, four store no quote: a screenshot, Meltio's
 defense page (which doesn't name its part), an Elsevier paper the runner can't open, and UPI's story, which refuses the runner and has no usable
 archive copy. `check_numbers.py` then compares the numbers each cell attributes to a
