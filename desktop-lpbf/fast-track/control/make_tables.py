@@ -26,6 +26,7 @@ Sources (short tags in the 'source' column):
   MICRONEL Micronel U65HN data (../analysis/argon/blowers.csv SM-S13; read 2026-12-12)
   TEYU   TEYU CW-6000 page, 110 V DN model's 7.5-17.4 A (../cooling/cooling.py; #493)
   PROCON Procon 803 motor page at Fresh Water Systems, 5.0 A at 115 V (../cooling/parts-loop.csv W3, read 2026-12-12; #493)
+  FAC    Facilities' walkthrough of CB 154, 2026-12-17 (#455): 208 V single-phase for the laser, no 220/240 V without a transformer
   EST    estimate
 """
 from __future__ import annotations
@@ -40,7 +41,7 @@ IO_COLS = ["id", "device", "signal", "type", "level", "connector / pin", "from",
 #        STANDALONE (own controller), REC (fast recorder), POWER
 IO = [
     # ---------------------------------------------------------------- laser
-    ("L-01", "IPG YLR-400-SM-EOS", "AC supply", "AC power", "200-240 VAC 1/N/PE, 10 A max (label)", "rear terminal block (24-pin generation: L1/L2/PE screw terminal)", "room circuit A: 208/240 V 2-pole 15 A breaker + lockable disconnect", "laser", "POWER", "label read; connector to check", "LABEL, IPG24 p. 42", "IPG: dedicated circuit, breaker <= 20 A, within reach, marked as the disconnect"),
+    ("L-01", "IPG YLR-400-SM-EOS", "AC supply", "AC power", "200-240 VAC 1/N/PE, 10 A max (label)", "rear terminal block (24-pin generation: L1/L2/PE screw terminal)", "room circuit A: 208 V 1-phase, 20 A 2-pole breaker + lockable disconnect (requested from Facilities 2026-12-17); 12/3 SJOOW cord with an L6-20P to Facilities' receptacle (L6-20R suggested)", "laser", "POWER", "label read; connector to check", "LABEL, IPG24 p. 42, FAC", "IPG: dedicated circuit, breaker <= 20 A, within reach, marked as the disconnect"),
     ("L-02", "IPG YLR-400-SM-EOS", "Interlock channel 1", "dry contact loop", "24 VDC from the laser, < 1 A; external contacts rated > 1 A / 24 VDC; < 500 ms (<= 1000 ms with one channel failed)", "24-pin: 1-4; EOS unit: INTERLOCK connector (map on arrival)", "G9SE-201 13-14", "laser", "SAFETY", "guide; EOS pin-out to measure", "IPG24 p. 43-44", "ISO 13849-1 Cat 3 PL d in the guide; potential-free contacts only"),
     ("L-03", "IPG YLR-400-SM-EOS", "Interlock channel 2", "dry contact loop", "as L-02", "24-pin: 2-3; EOS: INTERLOCK connector", "G9SE-201 23-24", "laser", "SAFETY", "guide; EOS pin-out to measure", "IPG24 p. 43-44", "one channel open: both must open before a restart"),
     ("L-04", "IPG YLR-400-SM-EOS", "Modulation (gate) +/-", "digital in", "CMOS to 24 VDC, 6 mA sink, 20 us; up to 50 kHz", "24-pin: 15/16; EOS: MODULATION INPUT (likely BNC)", "RTC5 LASER pin 2 LASERON (TTL, <= 20 mA, ref GND2 pin 10); RTC4: 9-pin pin 2", "laser", "RTC", "guide; EOS connector to measure", "IPG24 p. 44, RTC5 p. 46", "LASERON active high (set_laser_control bit 3 = 0); 5 V TTL is inside the 5-24 V range"),
@@ -128,7 +129,8 @@ IO = [
 PW_COLS = ["circuit", "load", "supply", "V", "typical_W", "max_W", "max_A_at_supply", "basis", "source", "notes"]
 PW = [
     # circuit A: the laser
-    ("A: 208/240 V 1-phase, 15 A 2-pole", "IPG YLR-400-SM-EOS", "direct", 208, 1400, 2080, 10.0, "label 200-240 V 10 A; typical: 400 W out at ~30 % wall-plug + fans (estimate)", "LABEL, EST", "idle ~150 W (PR 266 estimate); IPG wants a breaker <= 20 A and a disconnect within reach"),
+    # (#494: 208 V single-phase from Facilities, 2026-12-17, #455; ../install/power.md section 2a)
+    ("A: 208 V 1-phase, 20 A 2-pole + lockable disconnect (Facilities)", "IPG YLR-400-SM-EOS", "direct", 208, 1400, 2080, 10.0, "label 200-240 V 10 A; typical: 400 W out at ~30 % wall-plug + fans (estimate)", "LABEL, EST, FAC", "idle ~150 W (PR 266 estimate); IPG wants a breaker <= 20 A and a disconnect within reach. Facilities (2026-12-17): a new 208 V circuit inside the enclosure is feasible; 220/240 V would need a transformer. Requested: a 20 A 2-pole breaker and a lockable disconnect near the machine; Facilities picks the receptacle (L6-20R suggested). 208 V is 4 % over the label's 200 V minimum: measure it under load (../install/power.md section 2a)"),
     # circuit B: everything else at 120 V
     ("B: 120 V, 20 A", "PC with the RTC5 (or RTC4) + monitor", "direct", 120, 200, 400, 3.3, "estimate", "EST", "-"),
     ("B: 120 V, 20 A", "Scan head +/-15 V (2 x 15 V 7 A supplies)", "2 x Mean Well LRS-100-15 class", 120, 60, 200, 1.7, "max 6 A a rail (brochure); typical while marking (estimate)", "HS, EST", "a galvo draws its peaks in accelerations"),
@@ -137,12 +139,12 @@ PW = [
     ("B: 120 V, 20 A", "Zaber stages (both)", "Zaber PS14S-48V37 (48 V 3.75 A)", 120, 20, 70, 0.7, "max 0.95 + 0.35 A at 48 V (Zaber) + supply loss", "ZAB", "-"),
     ("B: 120 V, 20 A", "Raspberry Pi 5 + HATs + camera", "27 W USB-C supply", 120, 10, 27, 0.3, "Pi docs: ~25 W ceiling", "PI", "-"),
     ("B: 120 V, 20 A", "Photodiode (LDS12B), AE decoupler (28 V), PicoScope (USB)", "own adapters", 120, 10, 15, 0.2, "LDS12B ~6 W; DCPL2 70 mA at 28 V", "THOR, AE", "-"),
-    # circuit C: only if Facilities refuses the building-water loop (#493: was a CW-5200 class, 6.7 A, too weak for L1)
-    ("C: 120 V, 20 A dedicated (only if Facilities refuses the building-water loop)", "Recirculating chiller TEYU CW-6000DN, 3.14 kW cooling (parts.csv L10, at 0; cooling/README.md section 3.2)", "direct", 110, 825, 1914, 17.4, "TEYU: 7.5-17.4 A at 110 V (cooling/cooling.py); typical: the low end, 7.5 A (estimate); max: 17.4 A x 110 V", "TEYU, EST", "a dedicated 20 A circuit, or larger by its nameplate (cooling.py). #493: this row was a CW-5200 class chiller (0.57-0.79 kW, 6.7 A), which cools 1.43 kW, under the 1.8 kW L1 needs with the scan head"),
+    # circuit C: the chiller, bought now under the $35,000 cap (budget-35k; #493: was a CW-5200 class, 6.7 A, too weak for L1)
+    ("C: 120 V, 20 A dedicated (the chiller; requested from Facilities 2026-12-17)", "Recirculating chiller TEYU CW-6000DN, 3.14 kW cooling (parts.csv L10, now; cooling/README.md section 3.2)", "direct", 110, 825, 1914, 17.4, "TEYU: 7.5-17.4 A at 110 V (cooling/cooling.py); typical: the low end, 7.5 A (estimate); max: 17.4 A x 110 V", "TEYU, EST, FAC", "a dedicated 20 A circuit, or larger by its nameplate's MCA and MOP: 17.4 A is 87 % of 20 A (../install/power.md section 2a). #493: this row was a CW-5200 class chiller (0.57-0.79 kW, 6.7 A), which cools 1.43 kW, under the 1.8 kW L1 needs with the scan head"),
     # circuit D: any 120 V receptacle by the strip doors (#412)
     ("D: 120 V receptacle by the strip doors (any room circuit)", "Lit door sign (Thorlabs LSS10) through K5 and F2 1 A", "direct", 120, 12, 15, 0.13, "LSS10 guide: 8 W at minimum brightness to 15 W at maximum", "LSS10", "on only while the G9SE's outputs are closed"),
-    # circuit F: the building-water loop's pump (#493: parts.csv counts the loop L10w, not the chiller L10)
-    ("F: 120 V receptacle with 5 A to spare, not B (the building-water loop L10w)", "Loop pump: Procon 803 1/4 hp 115 V motor (cooling/parts-loop.csv W3)", "direct", 115, 325, 575, 5.0, "5.0 A at 115 V (W3's page); typical: 250-400 W in (cooling.py PROCON_W, estimate); max: 5.0 A x 115 V", "PROCON, EST", "not on B, at 15.2 of 16 A (cooling/README.md section 3.1). The loop's valve actuator, solenoid and PID controller run from 24 V and aren't in B's 24 V row yet"),
+    # circuit F: the building-water loop's pump (#493; the loop L10w waits under the $35,000 cap, and the chiller L10 is bought now)
+    ("F: 120 V receptacle with 5 A to spare, not B (the building-water loop L10w, later)", "Loop pump: Procon 803 1/4 hp 115 V motor (cooling/parts-loop.csv W3)", "direct", 115, 325, 575, 5.0, "5.0 A at 115 V (W3's page); typical: 250-400 W in (cooling.py PROCON_W, estimate); max: 5.0 A x 115 V", "PROCON, EST", "not on B, at 15.2 of 16 A (cooling/README.md section 3.1). The loop's valve actuator, solenoid and PID controller run from 24 V and aren't in B's 24 V row yet"),
 ]
 
 # #426: loads of an option that isn't fitted (the recirculating loop): listed after the totals, not counted in them
