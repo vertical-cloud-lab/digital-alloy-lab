@@ -116,6 +116,12 @@ SECTIONS = {
          "8.9 mm tall on a 3 mm pitch, 0.49 mm flat tips and 0.54 mm grooves at the foot; pin profile and groove "
          "clearing are the tests, and a proton depth-dose scan shows any profile error"),
     ],
+    "ethz-micro-lpbf-17-4ph-compliant-continuum-mechanism": [
+        ("segment-24bb-x3", "box", dict(x0=-0.01, x1=5.6064, y0=-2.0, y1=2.0, z0=-2.0, z1=2.0), 3.0,
+         "the first 24 building blocks at 3x scale (7.7 mm across the flats, 10.2 mm corner to corner, 16.8 mm long) lying on their side in the paper's "
+         "diamond orientation: 0.24 mm ring beams and 0.54 mm square wire holes, near FT-1's wall and hole lines, to "
+         "test the design rather than the 80 um original"),
+    ],
     "bak-kohler-equine-molar-extraction-forceps-bj-tool-heads": [
         ("whole-head", "whole", {}, 1.0,
          "the whole grasping head at full size on D40, standing on its outer face with the teeth up: 13 rows of "

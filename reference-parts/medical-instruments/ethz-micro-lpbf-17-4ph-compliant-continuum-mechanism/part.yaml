@@ -1,12 +1,14 @@
 slug: ethz-micro-lpbf-17-4ph-compliant-continuum-mechanism
-part: Micro-LPBF 17-4PH compliant continuum mechanism (ETH Zurich), representative chain of building blocks
+part: Micro-LPBF 17-4PH compliant continuum mechanism (ETH Zurich), straight L1 stack of 72 building blocks
 catalog_id: ethz-micro-lpbf-17-4ph-compliant-continuum-mechanism
-generated_utc: '2026-12-17T22:50:24Z'
+generated_utc: '2026-12-18T08:25:04Z'
 fidelity:
-  grade: D
-  reason: 'Stated in the abstract: the 80 um compliant beam thickness and the 100 um actuation hole, and that the
-    mechanisms are 17-4 PH from micro-LPBF. The block diameter and height, beam width and length, block count and
-    the beam layout are estimates; the full paper was not read.'
+  grade: C
+  reason: S1, read in full, states the 3.4 mm outer contour, the 80 um beam elements, the 180 um square holes, 72
+    building blocks over L1's 17.3 mm, the machine, powder and process, and shows one building block (fig. 3a) and
+    the print orientation (fig. 7). The ring's band width and corner pads are scaled from fig. 3a; how neighboring
+    rings are joined (S1's notch volumes, sized per block in its Table 1, which was not readable) is drawn as alternating
+    bridges, and the stack is drawn straight, before shape programming.
   scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
     dimension; D envelope or plausible shape
 process: micro-LPBF
@@ -19,93 +21,107 @@ sources:
     date: '2023'
     url: https://doi.org/10.1080/17452759.2023.2174146
     license: CC BY 4.0 (cited only; no figure reproduced)
-    used_for: 'abstract only: mechanisms made by micro-laser powder bed fusion in 17-4 PH, a compliant beam thickness
-      of 80 um and an actuation hole of 100 um'
+    used_for: 'full text read through the lab''s browser rig (Table 1''s block parameters were not visible): outer
+      contour 3.4 mm, 80 um beam elements, 180 um square holes designed for a 100 um actuation hole and a 50 um
+      wire, 72 building blocks in L1 (17.3 mm long), IPS 26.8 mm long, TruPrint 1000 with a 30 um spot, 12 um layers
+      and 15 um powder, 17-4 PH (H900), supports cut off by wire EDM; fig. 3a (one building block), fig. 7 (print
+      orientation), fig. 8 (case studies with 5 mm scale bars)'
 dimensions:
+  outer:
+    value: 3.4
+    unit: mm
+    source: 'S1 (stated): the mechanisms are sized to an outer contour dimension of 3.4 mm; read as corner to corner,
+      since fig. 8''s C1 photo shows it 3.3 mm wide against its 5 mm scale bar, seen across the bending plane, and
+      S1 says the contour meets the < 4 mm size requirement for MIS'
+    uncertainty: +-0.1 mm
+  corner_r:
+    value: 0.3
+    unit: mm
+    source: 'est.: outer corner radius of the square-like contour, fig. 3a'
+    uncertainty: +-0.1 mm
+  band:
+    value: 0.18
+    unit: mm
+    source: 'S1 fig. 3a, scaled from the contour: the ring is about 1/14 of its width across'
+    uncertainty: +-0.05 mm
   beam_t:
     value: 0.08
     unit: mm
-    source: 'S1 abstract (stated): compliant beam thickness 80 um'
+    source: 'S1 (stated): beam element wall thickness t = 80 um, the ring''s thickness along the axis (fig. 7)'
     uncertainty: +-0.01 mm
-  act_hole_d:
-    value: 0.1
+  hole:
+    value: 0.18
     unit: mm
-    source: 'S1 abstract (stated): actuation hole 100 um'
-    uncertainty: +-0.01 mm
-  block_d:
-    value: 1.2
-    unit: mm
-    source: 'est.: the building block is a round disc about a dozen beam-widths across, for an instrument-size continuum
-      robot'
-    uncertainty: +-0.4 mm
-  block_h:
+    source: 'S1 (stated): an actuation hole of 180 um was chosen, in a squared design, so that it prints 100 um
+      open for a 50 um wire'
+    uncertainty: design
+  pad:
     value: 0.5
     unit: mm
-    source: 'est.: rigid disc height'
-    uncertainty: +-0.15 mm
-  beam_w:
-    value: 0.4
-    unit: mm
-    source: 'est.: beam width (aspect 5:1 to the 80 um thickness)'
-    uncertainty: +-0.15 mm
-  beam_len:
-    value: 0.35
-    unit: mm
-    source: 'est.: beam length between discs'
-    uncertainty: +-0.15 mm
-  n_blocks:
-    value: 7.0
+    source: 'est.: the corner pad that carries each hole, fig. 3a'
+    uncertainty: +-0.1 mm
+  n_bb:
+    value: 72
     unit: count
-    source: 'est.: blocks shown in the chain (representative, not the paper''s count)'
-    uncertainty: +-3
-  hole_r:
-    value: 0.45
+    source: 'S1 (stated): L1 has 72 building blocks'
+    uncertainty: exact
+  length:
+    value: 17.3
     unit: mm
-    source: 'est.: actuation hole radius from the axis (a tendon hole near the rim)'
+    source: 'S1 (stated): mechanism length L = 17.3 mm for L1'
+    uncertainty: +-0.1 mm
+  bridge:
+    value: 0.2
+    unit: mm
+    source: 'est.: length along a side of the joints between neighboring rings, drawn at the side midpoints and
+      the corners in turn (S1 joins them through notch volumes sized per block in its Table 1, which was not read)'
     uncertainty: +-0.1 mm
 plausible_features:
-- 7 rigid discs joined by pairs of beams in alternating planes
-- the 1.2 mm disc diameter and 0.5 mm height
-- beam width and length
-- the single 100 um hole at 45 deg
+- joints between neighboring rings alternating between the side midpoints and the corners (no notch volumes, like
+  S1's most flexible case C1)
+- 0.18 mm ring band, 0.5 mm corner pads and 0.3 mm corner radius
+- a straight stack (S1's mechanisms bend into their programmed curves only under the wire load)
 pins_down:
-- compliant beams 80 um thick and an actuation hole 100 um across in 17-4 PH, by micro-LPBF (S1)
+- a square-like contour 3.4 mm across, of rings with four beam elements 80 um thick (S1)
+- square actuation holes in the four corners, 180 um as designed, for 50 um wires (S1)
+- 72 building blocks over 17.3 mm in L1, so a 0.24 mm pitch (S1)
+- '17-4 PH (H900) on a TruPrint 1000: 30 um spot, 12 um layers, 15 um powder; supports cut off by wire EDM (S1)'
 still_guessed:
-- building-block size and shape (the 'shape-programmable' geometry)
-- number of blocks
-- how the mechanism is actuated
+- the joints between rings and the notch volumes that program the curve
+- the ring band width, corner pads and corner radius
+- the end fittings at the proximal constraint
 model:
   bbox_mm:
-  - 1.2
-  - 1.2
-  - 5.6
-  volume_mm3: 4.1
+  - 17.14
+  - 2.58
+  - 2.58
+  volume_mm3: 16.4
   valid_solid: true
-  mass_g_in_original_material: 0.0
+  mass_g_in_original_material: 0.1
   mass_g_in_AlSi10Mg: 0.0
-  stl_triangles: 7296
+  stl_triangles: 29952
 ft1:
   beds:
     T3 (112 x 51 mm, 11 mm tall):
-      scale: 9.1695
+      scale: 4.2637
       up_axis: y
-      turn_deg: 39.0
+      turn_deg: 0.0
       footprint_mm:
-      - 4.46
-      - 5.11
-      height_mm: 1.2
+      - 17.14
+      - 2.58
+      height_mm: 2.58
       fits_full_size: true
     D40 (39.8 mm, 15 mm tall):
-      scale: 6.251
-      up_axis: x
-      footprint_dia_mm: 5.73
-      height_mm: 1.2
+      scale: 2.0654
+      up_axis: y
+      footprint_dia_mm: 17.33
+      height_mm: 2.58
       fits_full_size: true
     D25 (24.8 mm, 15 mm tall):
-      scale: 3.6319
-      up_axis: x
-      footprint_dia_mm: 5.73
-      height_mm: 1.2
+      scale: 1.2
+      up_axis: y
+      footprint_dia_mm: 17.33
+      height_mm: 2.58
       fits_full_size: true
   margin_mm: 2.0
   fits_full_size_on:
@@ -116,11 +132,11 @@ ft1:
   best_scale: 1.0
   fine_features:
   - 'smallest wall 0.08 mm full size: BELOW FT-1''s resolution (< 0.2 mm, est.)'
-  - 'smallest channel/hole 0.1 mm full size: BELOW FT-1''s resolution (< 0.4 mm, est.)'
+  - 'smallest channel/hole 0.18 mm full size: BELOW FT-1''s resolution (< 0.4 mm, est.)'
   verdict: fits full size on T3 (112 x 51 mm, 11 mm tall), D40 (39.8 mm, 15 mm tall), D25 (24.8 mm, 15 mm tall)
 files:
   step: ethz-micro-lpbf-17-4ph-compliant-continuum-mechanism.step
   stl: ethz-micro-lpbf-17-4ph-compliant-continuum-mechanism.stl
   render: render.png
-section_suggestion: the whole chain at full size (1.2 x 1.2 x 5.6 mm), but only after scaling it 5x for FT-1 to
-  resolve the beams
+section_suggestion: '24 blocks (5.6 mm of the stack) at 3x scale: 7.7 mm across the flats, 16.8 mm long, 0.24 mm
+  beams and 0.54 mm holes, lying on its side on D40 or T3'

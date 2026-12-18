@@ -212,6 +212,10 @@ handles, drills and trial or broach parts for joint replacement. Rows:
   two cutting pliers, with the connection milled after sintering; machining them from bar removed up to 70 % of the
   block. Head #1 is about 31 x 17 x 12 mm with 13 rows of 1.1 mm pyramid teeth (grade C, scaled from a ruler photo).
   A veterinary product, but the clearest case here of printed steel instrument parts in serial production.
+- [ethz-micro-lpbf-17-4ph-compliant-continuum-mechanism](ethz-micro-lpbf-17-4ph-compliant-continuum-mechanism/):
+  ETH Zurich's steerable tip for minimally invasive instruments, 17-4PH (H900) on a TruPrint 1000 with a 30 um spot:
+  a 3.4 mm stack of square rings with 80 um beams and 100 um wire holes, printed in one piece with no assembly
+  (grade C). It shows what instrument makers gain from finer optics than FT-1's 76 um spot.
 - [polimi-binder-jet-17-4ph-lightweight-trial-femoral-stem](polimi-binder-jet-17-4ph-lightweight-trial-femoral-stem/)
   (43 % lighter hollow stem, 18 mm across and 52.5 mm long, grade C) and
   [polimi-aidro-binder-jet-broach-and-trial-shell](polimi-aidro-binder-jet-broach-and-trial-shell/) (36 mm printed

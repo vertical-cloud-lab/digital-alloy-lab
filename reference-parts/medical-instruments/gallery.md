@@ -2,7 +2,7 @@
 
 107 reconstructions of the 107 parts in [`catalog.md`](catalog.md) (issue 580). Each render is our own CadQuery model (isometric view and half section, cut faces orange), not a photo of the part. Click a render for the part's `RECONSTRUCTION.md`: sources, method, every dimension with its source and uncertainty, and how to print it on FT-1.
 
-**Fidelity grades:** A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known dimension; D envelope or plausible shape. Counts: A 0, B 16, C 11, D 80.
+**Fidelity grades:** A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known dimension; D envelope or plausible shape. Counts: A 0, B 16, C 12, D 79.
 
 **FT-1:** 48 fit a bed at full size; the rest list the largest scale that fits and a full-size section that does (beds: T3 plate 112 × 51 mm with 11 mm builds, Ø40 plate with 15 mm builds, Ø25 sleeve; 2 mm margin assumed).
 
@@ -484,6 +484,16 @@ Regulator: none stated (hospital research use); manual orthopedic instruments ar
 
 Sources: [S1](https://doi.org/10.1186/s41205-024-00224-7) Development of a 3D-printed instrument for ulnar shortening osteotomy with a 3.5 mm dynami
 
+### Micro-LPBF 17-4PH compliant continuum mechanism (ETH Zurich), straight L1 stack of 72 building blocks
+
+[<img src="ethz-micro-lpbf-17-4ph-compliant-continuum-mechanism/render.png" width="640" alt="render of ethz-micro-lpbf-17-4ph-compliant-continuum-mechanism">](ethz-micro-lpbf-17-4ph-compliant-continuum-mechanism/RECONSTRUCTION.md)
+
+**Grade C** · Micro-laser powder bed fusion (micro-LPBF) [S1] · 17-4PH · 17 × 3 × 3 mm · FT-1: full size on T3, D40, D25 · status: research prototype (2023) · [`ethz-micro-lpbf-17-4ph-compliant-continuum-mechanism/`](ethz-micro-lpbf-17-4ph-compliant-continuum-mechanism/RECONSTRUCTION.md)
+
+Regulator: none: research prototype, no submission (research use is exempt from US establishment registration, 21 CFR 807.65(f)) [S2]. If sold as part of a manual instrument: FDA Class I, 21 CFR 878.4800, 510(k)-exempt [S3]; a robo
+
+Sources: [S1](https://doi.org/10.1080/17452759.2023.2174146) Additive manufactured continuum mechanisms based on shape-programmable and micro-sized bui
+
 ### DMLS Ti-6Al-4V planar twice-folded front mass of a miniature ultrasonic bone cutter (Cleary et al. 2021)
 
 [<img src="glasgow-dmls-ti64-planar-twice-folded-ultrasonic-bone-cutter/render.png" width="640" alt="render of glasgow-dmls-ti64-planar-twice-folded-ultrasonic-bone-cutter">](glasgow-dmls-ti64-planar-twice-folded-ultrasonic-bone-cutter/RECONSTRUCTION.md)
@@ -593,16 +603,6 @@ Sources: [S1](https://doi.org/10.1016/j.wneu.2020.05.105) Three-Dimensional Prin
 Regulator: unknown; manual ENT instruments are typically FDA Class I exempt (21 CFR 874.4420 ENT manual surgical instrument)
 
 Sources: [S1](https://www.metal-am.com/max-power-life-sciences-uses-binder-jetting-for-hartmann-pliers/) Max Power Life Sciences uses Binder Jetting for Hartmann pliers
-
-### Micro-LPBF 17-4PH compliant continuum mechanism (ETH Zurich), representative chain of building blocks
-
-[<img src="ethz-micro-lpbf-17-4ph-compliant-continuum-mechanism/render.png" width="640" alt="render of ethz-micro-lpbf-17-4ph-compliant-continuum-mechanism">](ethz-micro-lpbf-17-4ph-compliant-continuum-mechanism/RECONSTRUCTION.md)
-
-**Grade D** · Micro-laser powder bed fusion (micro-LPBF) [S1] · 17-4PH · 1 × 1 × 6 mm · FT-1: full size on T3, D40, D25 · status: research prototype (2023) · [`ethz-micro-lpbf-17-4ph-compliant-continuum-mechanism/`](ethz-micro-lpbf-17-4ph-compliant-continuum-mechanism/RECONSTRUCTION.md)
-
-Regulator: none: research prototype, no submission (research use is exempt from US establishment registration, 21 CFR 807.65(f)) [S2]. If sold as part of a manual instrument: FDA Class I, 21 CFR 878.4800, 510(k)-exempt [S3]; a robo
-
-Sources: [S1](https://doi.org/10.1080/17452759.2023.2174146) Additive manufactured continuum mechanisms based on shape-programmable and micro-sized bui
 
 ### Notched-tube flexible joint for a snake-like surgical robot, printed in metal (Imperial College)
 

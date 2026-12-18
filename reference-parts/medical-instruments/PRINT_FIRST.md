@@ -54,7 +54,10 @@ loop with no outlet near the tip, so whether the powder can be cleared out throu
 three 1.6 mm ribs, a binder-jet 17-4PH design that FT-1 can make in 17-4PH. And
 [BAK Kohler's grasping tool head #1](bak-kohler-equine-molar-extraction-forceps-bj-tool-heads/print/whole-head.png)
 (31 x 17 x 12.1 mm on D40, teeth up; grade C): a serial binder-jet 17-4PH jaw insert for equine extraction forceps,
-with 13 rows of 1.1 mm pyramid teeth, the feature that was slow to machine. Then the
+with 13 rows of 1.1 mm pyramid teeth, the feature that was slow to machine. And 24 building blocks of
+[ETH Zurich's 17-4PH continuum mechanism at 3x scale](ethz-micro-lpbf-17-4ph-compliant-continuum-mechanism/print/segment-24bb-x3.png)
+(16.8 x 7.7 x 7.7 mm on its side; grade C): the original's 80 um beams are below FT-1's limits, but at 3x its 0.24 mm
+beams and 0.54 mm wire holes test the same self-supporting ring design. Then the
 [Sonova Phonak Virto B-Titanium shell](sonova-phonak-virto-b-titanium-shell/print/whole-shell.png) (9.7 x 7.0 x 18 mm on
 D25; a 0.2 mm wall on a serial product, grade D because the outline is a mean ear canal) and a
 [Philips tungsten CBCT grid piece](philips-tungsten-2d-antiscatter-grid-cbct/print/lateral-end-25mm.png) (24 x 25 x 10 mm;
