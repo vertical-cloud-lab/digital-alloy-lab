@@ -66,7 +66,8 @@ Companies only (the `sector` column), best three per part, with where they are:
 ## What the research found
 
 - **P1:** no Utah target (Northrop Grumman's Utah sites build solid motors only). The nearest injector makers are
-  in Colorado: Agile, Ursa Major and Sierra Space. Rocket Lab and Rocketdyne (the RL10 maker, sold by L3Harris in Aug 2026) print injectors in volume, but in-house.
+  in Colorado: Agile, Ursa Major and Sierra Space. Rocket Lab and Rocketdyne (the RL10 maker, sold by L3Harris in
+  Aug 2026) print injectors in volume, but in-house.
 - **P2:** the tank's designer, SDL, and its printers, Velo3D and ATI, plus Colorado's propulsion cluster. Agile also
   makes tanks; Orbit Fab, True Anomaly and Momentus use or make them. Northrop Grumman builds ESPAStar buses but
   also makes its own tanks.
@@ -74,15 +75,17 @@ Companies only (the `sector` column), best three per part, with where they are:
   rather than tips, Woodward builds its nozzles in Michigan, and Parker's Ogden site makes flight-control actuation
   (its GE joint venture, AA TECH, builds LEAP nozzles in New York). Beehive (Centennial, CO) prints small jet engines
   but names no printed injector, and Solar Turbines' printed injector tips are DOE-funded development, not
-  production.
+  production. Honeywell (Phoenix) co-designed a single-piece printed combustor with Georgia Tech in the FAA's ASCENT
+  Project 070 (2024-2025).
 - **P4:** Arconic printed the bracket in Austin in 2017 and is now Howmet, but no public source shows Howmet still
-  printing it. Utah's
-  titanium makers (Barnes, and PCC Aerostructures, formerly Klune) form and machine. Wichita State's NIAR leads the
-  JMADD allowables for L-PBF Ti-6Al-4V (spec ND-ME 004, Aug 2025).
+  printing it. Utah's titanium makers (Barnes, and PCC Aerostructures, formerly Klune) form and machine, and Wencor
+  develops PMA replacement parts at an Innovation Center in Provo. Wichita State's NIAR leads the JMADD allowables
+  for L-PBF Ti-6Al-4V (spec ND-ME 004, Aug 2025).
 - **P5:** the customer is in Utah. The F-22 program director and product support manager moved to Hill in 2020, RAPID
   prints metal parts on base, and KIHOMAC reverse-engineers and builds parts for aging aircraft in Layton.
-- **P6:** Weather Stream's NOAA award (Aug 2026) covers 118 and 183 GHz sounders, the horn's band, and the horn's
-  designers (CU Boulder) and testers (NIST) are nearby.
+- **P6:** Weather Stream builds sounders with 118 and 183 GHz channels, the horn's band, and won a NOAA award in Aug
+  2026; the horn's designers (CU Boulder) and testers (NIST) are nearby. Muon Space, the other sounder maker in that
+  NOAA round, has not published its bands.
 - **AFWERX:** Phase I needs no memo; Phase II needs a Government Engagement Memorandum with one CAC-enabled
   signature from the Air Force customer (see `loi_template.md`).
 - **Beyond aerospace:** DAL #569 and its seven threads (#574 to #580) catalog printed parts for the Navy, land
@@ -118,8 +121,9 @@ then the higher value.
   speaking on the part or its family; otherwise a role. Staff at government labs, agency research centers and the
   lab's partners are never named (CLAUDE.md). Titles from 2016-2019 sources may be out of date.
 - **No contact details**: no e-mail addresses, phone numbers or street addresses; the build fails on one.
-- **Sources** are public pages read on 2026-12-17 and 18. `verified`: every fact left in the row was read on a
-  source page. `partly verified`: the row's notes name the claim that was not. Pages that refuse the runner (af.mil,
+- **Sources** are public pages read on 2026-12-17 and 18. `verified`: every fact stated in the row was read on a
+  source page, and open questions are listed in its notes as such. `partly verified`: the notes name the claim
+  that was not read (one row: ATI, whose tank paper now sits behind a bot check). Pages that refuse the runner (af.mil,
   dla.mil, lockheedmartin.com and others) were read through the lab's browser route via a lab Pi.
 - **Volumes** are thread 1's estimates ([issue 570](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/570),
   PR #591): each part's total and exact-part rows of its `market/part_volumes.csv` at `d9b69bc6`, plus any figure

@@ -906,7 +906,7 @@ targets:
       makes: designs and builds small turbofans and their combustors in Ogden (in Ogden since 1978; about 900 employees
       in Mar 2025; a 100,000 sq ft addition with 316 new jobs backed by Ogden and state incentives in 2025). The FJ44
       combustor gets fuel through a rotating fuel nozzle (slinger-type) system, and Williams holds patents on rotary
-      and slinger fuel injection. A 2025 Fabbaloo piece says it printed an airbrake part; not confirmed.
+      and slinger fuel injection.
     role_to_approach: combustion and fuel-systems engineering manager, or head of advanced manufacturing, Ogden plant
     gain: >-
       A Utah research partner to trial printed fuel-injection and combustor details in CoCr and Ni alloys, with in-situ
@@ -925,7 +925,7 @@ targets:
     value_reason: >-
       makes combustor fuel-injection parts in-house, but its FJ44 uses a rotating (slinger-type) fuel nozzle rather
       than LEAP-style tips, so the fit with the anchor part is weak
-    confidence: partly verified
+    confidence: verified
     sources:
     - https://business.utah.gov/tax-credits/williams-international-expands-operations-in-weber-county
     - https://www.areadevelopment.com/newsItems/9-11-2020/williams-international-ogden-utah.shtml
@@ -1102,10 +1102,10 @@ targets:
     region: national
     target_type: engine-component-supplier
     relation_to_part: >-
-      makes: AA TECH, the 50-50 Parker-GE joint venture formed in 2012, designs and builds fuel nozzles for GE engines
-      (LEAP, GE9X, GEnx) at its Clyde, NY site and supports them in the aftermarket from Glendale, AZ; Parker's Gas
-      Turbine Fuel Systems Division (Mentor, Ohio) repairs fuel nozzles and in 2019 announced Parker's first contract
-      to produce 3D printed fuel nozzles (Vericor TF50F).
+      makes: AA TECH, the 50-50 Parker-GE joint venture formed in Nov 2012 to make fuel nozzles for GE's commercial
+      engines, builds them at Parker's Clyde, NY site (its undated profile names LEAP, GE9X and GEnx, and an aftermarket
+      site in Glendale, AZ); Parker's Gas Turbine Fuel Systems Division (Mentor, Ohio) repairs fuel nozzles (Aug 2026)
+      and in 2019 announced Parker's first contract to produce 3D printed fuel nozzles (Vericor TF50F).
     role_to_approach: AA TECH engineering or aftermarket (Glendale) manager; Parker GTFSD additive manufacturing lead
     public_speaker: Steve O'Connor, general manager, Gas Turbine Fuel Systems PowerGen Division (2019)
     public_speaker_source: >-
@@ -1129,7 +1129,7 @@ targets:
     value: 4
     value_reason: >-
       builds and repairs the anchor's nozzle assemblies and has a first printed-nozzle contract of its own (2019)
-    confidence: partly verified
+    confidence: verified
     sources:
     - >-
       https://www.geaerospace.com/news/press-releases/other-news-information/parker-aerospace-and-ge-aviation-launch-joint-venture
@@ -1149,11 +1149,12 @@ targets:
       capacity there. Parker's Ogden sites: a Jan 2018 state release says the Ogden operation is the Control Systems
       Division, 'flight control actuation equipment', with repair work moved there from California; so no nozzle work
       is shown in Utah. 19 nozzles per LEAP (Fortune, Mar 2015) and the 100,000th printed tip at GE Auburn (Aug 2021)
-      are confirmed. Not confirmed: that AA TECH receives GE's printed tips (inferred from its LEAP nozzle role). The
-      speaker quote is from a 19 Jun 2019 article (3D Printing Industry), which gives his title as general manager of
-      the Gas Turbine Fuel Systems PowerGen Division and places Parker Aerospace in California; no newer source was
-      found, so his role may be out of date. Parker's own pages returned 403 and were not read. The 3DPI article says
-      the TF50F nozzle and manifold use electron-beam welding, so how much of the Vericor part is printed is not clear.
+      are confirmed. Open question: whether AA TECH assembles GE's printed tips into LEAP nozzles (likely from its role,
+      not stated). The speaker quote is from a 19 Jun 2019 article (3D Printing Industry), which gives his title as
+      general manager of the Gas Turbine Fuel Systems PowerGen Division and places Parker Aerospace in California; no
+      newer source was found, so his role may be out of date. Parker's own pages refused the runner. The 3DPI article
+      says the TF50F nozzle and manifold use electron-beam welding, so how much of the Vericor part is printed is not
+      clear.
   - part_id: P3-fuelnozzle
     target: Solar Turbines (Caterpillar)
     short_name: Solar Turbines
@@ -1456,25 +1457,27 @@ targets:
       and Clearfield growing for the B-21, a military program.
   - part_id: P4-pylonbracket
     target: Wencor (HEICO Flight Support Group)
-    unit_or_program: PMA engineering and manufacturing, Springville site
-    location: Springville, Utah
+    unit_or_program: 'PMA engineering: Innovation Center in Provo, Utah, with engineering in Utah and Georgia'
+    location: Provo, Utah (PMA Innovation Center)
     region: utah
     target_type: aftermarket-pma
     relation_to_part: >-
-      makes: FAA-approved PMA replacement parts (Wencor says over 7,000 PMAs in stock and 350+ new parts a year, with
-      an FAA ODA); owned by HEICO since Aug 2023. Wencor's PMA engineering is split between Peachtree City, Georgia
-      and Springville, Utah (2015).
+      makes: FAA-approved PMA replacement parts (over 7,000 PMAs and 350+ new parts a year, with an FAA ODA since 2009);
+      owned by HEICO since Aug 2023. Its 2025 PMA sheet says it develops PMAs at an Innovation Center in Provo, Utah,
+      with in-house engineering in Utah and Georgia.
     role_to_approach: PMA engineering manager
     gain: A low-cost way to test printed Ti PMA brackets, using monitoring data toward FAA PMA approval.
     letter_part: printed Ti-6Al-4V replacement bracket for PMA (A350 pylon bracket as reference geometry)
     letter_qualification_route: FAA PMA approval under Wencor's FAA delegation
     letter_they_provide: PMA requirements, FAA-approval know-how
-    likelihood: 3
-    likelihood_reason: Utah PMA engineering office, but HEICO-owned; global HQ in Georgia
+    likelihood: 4
+    likelihood_reason: >-
+      Regional: its PMA Innovation Center is in Provo, BYU's city (2025); HEICO-owned, with headquarters in Georgia.
     value: 2
     value_reason: 'indirect: no printed or Ti-bracket PMA found'
-    confidence: partly verified
+    confidence: verified
     sources:
+    - https://www.wencor.com/wp-content/uploads/2025/05/WEN-24-055_PMA_SellSheet_FINAL_2025_web.pdf
     - >-
       https://www.accessnewswire.com/newsroom/en/aerospace-and-defense/heico-corporation-completes-wencor-group-acquisition-772365
     - >-
@@ -1482,11 +1485,10 @@ targets:
     - https://www.wencor.com/pma/
     - https://www.wencor.com/
     notes: >-
-      HEICO closed the Wencor purchase on Aug 4, 2023 ($2.05 billion). Wencor's site lists its address in Peachtree
-      City, Georgia; the 2015 Area Development item says its PMA engineering and product development support customers
-      from both Peachtree City and Springville, Utah. What Springville does today is not confirmed (Wencor's site does
-      not say). HEICO or Wencor printing metal PMA parts is not confirmed: the HEICO 2025 annual report has no additive-manufacturing
-      mention, and the only claim is a secondary blog that could not be opened.
+      HEICO closed the purchase on Aug 4, 2023. Wencor's site gives its headquarters in Georgia; its 2025 PMA sheet
+      names the Provo Innovation Center; a 2015 item placed PMA engineering in Springville, Utah, whose role today is
+      not stated. Printing of metal PMA parts by HEICO or Wencor is not confirmed (HEICO's 2025 annual report does not
+      mention additive manufacturing), so ask whether printed titanium PMA parts are on its road map.
   - part_id: P4-pylonbracket
     target: Wichita State University, National Institute for Aviation Research (NIAR)
     short_name: Wichita State's NIAR
