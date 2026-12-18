@@ -35,8 +35,8 @@ of this repository (a draft's link changes whenever the release is edited; if it
 repository's [Releases](https://github.com/vertical-cloud-lab/digital-alloy-lab/releases) page): every reconstruction's `<slug>/<slug>.step` and `.stl` and every FT-1 print piece's
 `<slug>/print/<piece>.step` and `.stl`, at the same paths as here, with `MANIFEST.sha256` (one line per file) and a
 `README.txt` naming the commit the zip was built from. The zip's own sha256 is in `reference-parts-maritime.zip.sha256`
-beside it. The current upload is as of commit `a5f50fd` (18 December 2026): all 133 reconstructions and 33 print pieces,
-45.9 MB, zip sha256 `a55700790779ded8…`, built from a scratch rebuild whose records matched the committed ones. Every STL in it is watertight, and
+beside it. The current upload is as of commit `60fecab` (18 December 2026): all 134 reconstructions and 33 print pieces,
+46.1 MB, zip sha256 `1deded3206f0d2c8…`, built from a scratch rebuild whose records matched the committed ones. Every STL in it is watertight, and
 each file with more than one closed shell has it by design (internal voids, separate solids, or a slab cut through a
 bore; the release notes list them). A draft release is visible only to members of the repository; once it is published, the link becomes
 `releases/tag/reference-parts-maritime`. Every `build.py` regenerates its own files (see *Rebuilding*).
