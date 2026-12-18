@@ -1,0 +1,396 @@
+{
+ "label": "simulated cross-sections (fieldsolve2d) on lengths measured on the routed board",
+ "width_mm": 0.25,
+ "single_ended": {
+  "B.Cu": {
+   "Z0": 58.665731673169745,
+   "eps_eff": 3.363508368561538,
+   "tpd_ps_per_mm": 6.1175221885820505
+  },
+  "F.Cu": {
+   "Z0": 58.42539531111599,
+   "eps_eff": 3.3445884941146993,
+   "tpd_ps_per_mm": 6.100292266299237
+  },
+  "In2.Cu": {
+   "Z0": 51.259687646512496,
+   "eps_eff": 4.46582870154547,
+   "tpd_ps_per_mm": 7.049045717255108
+  }
+ },
+ "single_ended_without_adjacent_pour": {
+  "B.Cu": {
+   "Z0": 125.29265585434754,
+   "eps_eff": 3.3000444801807176
+  },
+  "In2.Cu": {
+   "Z0": 107.92638207561232,
+   "eps_eff": 4.024757399578229
+  }
+ },
+ "single_ended_with_coplanar_pour_0p3mm": {
+  "B.Cu": {
+   "Z0": 56.18635903387486,
+   "eps_eff": 3.218973410614115
+  },
+  "F.Cu": {
+   "Z0": 56.09036017858255,
+   "eps_eff": 3.213305999223023
+  },
+  "In2.Cu": {
+   "Z0": 49.289300251072675,
+   "eps_eff": 4.472111330242311
+  }
+ },
+ "critical_length_mm_on_In2": {
+  "SP3485 driver, fastest (data sheet, 10-90 %)": 118.21931177059136,
+  "SP3485 driver, slowest (data sheet)": 472.87724708236544
+ },
+ "pairs": {
+  "CLK_P/CLK_N": {
+   "legs_mm": {
+    "CLK_P": {
+     "In2.Cu": 20.24,
+     "total": 20.24
+    },
+    "CLK_N": {
+     "F.Cu": 4.08,
+     "In2.Cu": 17.32,
+     "total": 21.4
+    }
+   },
+   "Z0_range_ohm": [
+    51.259687646512496,
+    58.42539531111599
+   ],
+   "Zdiff_uncoupled_ohm": [
+    102.51937529302499,
+    116.85079062223198
+   ],
+   "Z0_range_with_coplanar_pour_ohm": [
+    49.289300251072675,
+    56.09036017858255
+   ],
+   "Zdiff_uncoupled_with_coplanar_pour_ohm": [
+    98.57860050214535,
+    112.1807203571651
+   ],
+   "coupled_sections": {
+    "In2.Cu": {
+     "coupled_mm": 3.75,
+     "median_gap_mm": 0.47,
+     "Zdiff": 95.15329884076945,
+     "Zodd": 47.576649420384726,
+     "kC": 0.07193966750852517,
+     "kL": 0.0700272290957468
+    }
+   },
+   "coupled_share": 0.1752336448598131,
+   "delay_ps": {
+    "CLK_P": 142.67268531724338,
+    "CLK_N": 146.97866426935937
+   },
+   "skew_ps": 4.305978952115993,
+   "one_way_delay_ps": 146.97866426935937,
+   "edge_over_delay": {
+    "SP3485 driver, fastest (data sheet, 10-90 %)": 34.01854292835854,
+    "SP3485 driver, slowest (data sheet)": 136.07417171343417
+   },
+   "layer_changes": {
+    "CLK_P": 1,
+    "CLK_N": 2
+   }
+  },
+  "SYNC_P/SYNC_N": {
+   "legs_mm": {
+    "SYNC_P": {
+     "In2.Cu": 18.54,
+     "total": 18.54
+    },
+    "SYNC_N": {
+     "F.Cu": 5.71,
+     "In2.Cu": 15.41,
+     "total": 21.11
+    }
+   },
+   "Z0_range_ohm": [
+    51.259687646512496,
+    58.42539531111599
+   ],
+   "Zdiff_uncoupled_ohm": [
+    102.51937529302499,
+    116.85079062223198
+   ],
+   "Z0_range_with_coplanar_pour_ohm": [
+    49.289300251072675,
+    56.09036017858255
+   ],
+   "Zdiff_uncoupled_with_coplanar_pour_ohm": [
+    98.57860050214535,
+    112.1807203571651
+   ],
+   "coupled_sections": {
+    "In2.Cu": {
+     "coupled_mm": 13.75,
+     "median_gap_mm": 0.648,
+     "Zdiff": 98.27274826395524,
+     "Zodd": 49.13637413197762,
+     "kC": 0.041929938792302925,
+     "kL": 0.040559176616326305
+    }
+   },
+   "coupled_share": 0.6513500710563714,
+   "delay_ps": {
+    "SYNC_P": 130.6893075979097,
+    "SYNC_N": 143.45846334346987
+   },
+   "skew_ps": 12.76915574556017,
+   "one_way_delay_ps": 143.45846334346987,
+   "edge_over_delay": {
+    "SP3485 driver, fastest (data sheet, 10-90 %)": 34.853294002103894,
+    "SP3485 driver, slowest (data sheet)": 139.41317600841558
+   },
+   "layer_changes": {
+    "SYNC_P": 1,
+    "SYNC_N": 2
+   }
+  },
+  "X_P/X_N": {
+   "legs_mm": {
+    "X_P": {
+     "F.Cu": 7.7,
+     "In2.Cu": 20.01,
+     "total": 27.72
+    },
+    "X_N": {
+     "B.Cu": 6.58,
+     "In2.Cu": 11.44,
+     "total": 18.02
+    }
+   },
+   "Z0_range_ohm": [
+    51.259687646512496,
+    58.665731673169745
+   ],
+   "Zdiff_uncoupled_ohm": [
+    102.51937529302499,
+    117.33146334633949
+   ],
+   "Z0_range_with_coplanar_pour_ohm": [
+    49.289300251072675,
+    56.18635903387486
+   ],
+   "Zdiff_uncoupled_with_coplanar_pour_ohm": [
+    98.57860050214535,
+    112.37271806774972
+   ],
+   "coupled_sections": {
+    "F.Cu": {
+     "coupled_mm": 2.5,
+     "median_gap_mm": 0.598,
+     "Zdiff": 111.11570881863814,
+     "Zodd": 55.55785440931907,
+     "kC": 0.024993034298517222,
+     "kL": 0.07162981723604112
+    },
+    "In2.Cu": {
+     "coupled_mm": 10.5,
+     "median_gap_mm": 0.415,
+     "Zdiff": 93.70348222112733,
+     "Zodd": 46.851741110563665,
+     "kC": 0.08590256586614176,
+     "kL": 0.08380231260381095
+    }
+   },
+   "coupled_share": 0.468975468975469,
+   "delay_ps": {
+    "X_P": 188.02365525277887,
+    "X_N": 120.89437900626832
+   },
+   "skew_ps": 67.12927624651054,
+   "one_way_delay_ps": 188.02365525277887,
+   "edge_over_delay": {
+    "SP3485 driver, fastest (data sheet, 10-90 %)": 26.59239867067792,
+    "SP3485 driver, slowest (data sheet)": 106.36959468271168
+   },
+   "layer_changes": {
+    "X_P": 2,
+    "X_N": 2
+   }
+  },
+  "Y_P/Y_N": {
+   "legs_mm": {
+    "Y_P": {
+     "In2.Cu": 17.74,
+     "total": 17.74
+    },
+    "Y_N": {
+     "F.Cu": 14.67,
+     "B.Cu": 7.83,
+     "total": 22.51
+    }
+   },
+   "Z0_range_ohm": [
+    51.259687646512496,
+    58.665731673169745
+   ],
+   "Zdiff_uncoupled_ohm": [
+    102.51937529302499,
+    117.33146334633949
+   ],
+   "Z0_range_with_coplanar_pour_ohm": [
+    49.289300251072675,
+    56.18635903387486
+   ],
+   "Zdiff_uncoupled_with_coplanar_pour_ohm": [
+    98.57860050214535,
+    112.37271806774972
+   ],
+   "coupled_sections": {
+    "In2.Cu": {
+     "coupled_mm": 2.5,
+     "median_gap_mm": 0.598,
+     "Zdiff": 97.59277903792737,
+     "Zodd": 48.796389518963686,
+     "kC": 0.048545162006517845,
+     "kL": 0.047034858476877606
+    }
+   },
+   "coupled_share": 0.11106175033318524,
+   "delay_ps": {
+    "Y_P": 125.0500710241056,
+    "Y_N": 137.39148628320726
+   },
+   "skew_ps": 12.341415259101652,
+   "one_way_delay_ps": 137.39148628320726,
+   "edge_over_delay": {
+    "SP3485 driver, fastest (data sheet, 10-90 %)": 36.39235687205116,
+    "SP3485 driver, slowest (data sheet)": 145.56942748820464
+   },
+   "layer_changes": {
+    "Y_P": 1,
+    "Y_N": 2
+   }
+  },
+  "Z_P/Z_N": {
+   "legs_mm": {
+    "Z_P": {
+     "In2.Cu": 22.37,
+     "total": 22.37
+    },
+    "Z_N": {
+     "In2.Cu": 20.13,
+     "total": 20.13
+    }
+   },
+   "Z0_range_ohm": [
+    51.259687646512496,
+    51.259687646512496
+   ],
+   "Zdiff_uncoupled_ohm": [
+    102.51937529302499,
+    102.51937529302499
+   ],
+   "Z0_range_with_coplanar_pour_ohm": [
+    49.289300251072675,
+    49.289300251072675
+   ],
+   "Zdiff_uncoupled_with_coplanar_pour_ohm": [
+    98.57860050214535,
+    98.57860050214535
+   ],
+   "coupled_sections": {
+    "In2.Cu": {
+     "coupled_mm": 18.75,
+     "median_gap_mm": 0.507,
+     "Zdiff": 95.99757636923687,
+     "Zodd": 47.998788184618434,
+     "kC": 0.06397578450546476,
+     "kL": 0.06218551577609513
+    }
+   },
+   "coupled_share": 0.8381761287438534,
+   "delay_ps": {
+    "Z_P": 157.68715269499677,
+    "Z_N": 141.89729028834532
+   },
+   "skew_ps": 15.789862406651451,
+   "one_way_delay_ps": 157.68715269499677,
+   "edge_over_delay": {
+    "SP3485 driver, fastest (data sheet, 10-90 %)": 31.708353626443813,
+    "SP3485 driver, slowest (data sheet)": 126.83341450577525
+   },
+   "layer_changes": {
+    "Z_P": 1,
+    "Z_N": 1
+   }
+  },
+  "ST_P/ST_N": {
+   "legs_mm": {
+    "ST_P": {
+     "F.Cu": 4.88,
+     "In2.Cu": 25.87,
+     "total": 30.75
+    },
+    "ST_N": {
+     "F.Cu": 12.39,
+     "In2.Cu": 10.33,
+     "total": 22.72
+    }
+   },
+   "Z0_range_ohm": [
+    51.259687646512496,
+    58.42539531111599
+   ],
+   "Zdiff_uncoupled_ohm": [
+    102.51937529302499,
+    116.85079062223198
+   ],
+   "Z0_range_with_coplanar_pour_ohm": [
+    49.289300251072675,
+    56.09036017858255
+   ],
+   "Zdiff_uncoupled_with_coplanar_pour_ohm": [
+    98.57860050214535,
+    112.1807203571651
+   ],
+   "coupled_sections": {
+    "F.Cu": {
+     "coupled_mm": 2.0,
+     "median_gap_mm": 0.875,
+     "Zdiff": 113.7839831444389,
+     "Zodd": 56.89199157221945,
+     "kC": 0.01071687043309573,
+     "kL": 0.041079435024614024
+    },
+    "In2.Cu": {
+     "coupled_mm": 11.75,
+     "median_gap_mm": 0.653,
+     "Zdiff": 98.33366304337333,
+     "Zodd": 49.16683152168667,
+     "kC": 0.04132994727646888,
+     "kL": 0.039972545668863164
+    }
+   },
+   "coupled_share": 0.44715447154471544,
+   "delay_ps": {
+    "ST_P": 212.12823896492992,
+    "ST_N": 148.39926343869283
+   },
+   "skew_ps": 63.72897552623709,
+   "one_way_delay_ps": 212.12823896492992,
+   "edge_over_delay": {
+    "SP3485 driver, fastest (data sheet, 10-90 %)": 23.570647757211734,
+    "SP3485 driver, slowest (data sheet)": 94.28259102884694
+   },
+   "layer_changes": {
+    "ST_P": 2,
+    "ST_N": 2
+   }
+  }
+ },
+ "xy2_100": {
+  "clock_MHz": 2.0,
+  "note": "one-way delays of 130-300 ps against 5-20 ns edges and a 250 ns half-period: the board legs are lumped wires"
+ }
+}

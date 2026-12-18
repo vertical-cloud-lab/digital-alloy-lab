@@ -1,0 +1,49 @@
+digraph PD {
+  graph [rankdir=LR, fontname="Helvetica", fontsize=22, nodesep=0.22, ranksep=0.7, splines=true, newrank=true, labelloc=t, label=<<b>Photodiode front end, for after first coupons</b> (issue 552): a concept. The PDA36A2 stays for the coaxial channel; the box splits its output<br/>and amplifies the return photodiodes. Blue: the box's quiet ±12 V side. Purple: crosses an isolation barrier. Gray: bought, off the board. Red: the safety chain.>];
+  node [fontname="Helvetica", fontsize=14, margin="0.12,0.06"];
+  edge [fontname="Helvetica", fontsize=12, color="#374151"];
+  subgraph cluster_opt { label=<<b>Bought optics and detector</b> (budget-35k row MON4, after first coupons)>; style="dashed"; color="#6b7280";
+  dich [label=<<b>DMSP1000</b> short-pass dichroic in<br/>the head's input mirror; FBH700-40,<br/>AC254-050-B, P500K pinhole>, shape=box, style="rounded,filled", fillcolor="#f3f4f6"];
+  pda [label=<<b>PDA36A2</b>: Si, switchable gain,<br/>0-10 V (it stays)>, shape=box, style="rounded,filled", fillcolor="#f3f4f6"];
+  pick [label=<the 1070 nm return: a pick-off on<br/>the MON4 branch (rank 11), or<br/>issue 451's return ring, ND filter>, shape=box, style="rounded,filled", fillcolor="#f3f4f6"];
+  }
+  subgraph cluster_box { label=<<b>The box</b>: a Hammond 1590BB, one board>; style="rounded,bold"; color="#1d4ed8"; penwidth=2;
+  subgraph cluster_q { label=<<b>Quiet side</b>, ±12 V>; style="rounded,filled"; fillcolor="#dbeafe"; color="#93c5fd";
+  split [label=<<b>OPA2810</b>: the split, two<br/>buffered copies of the 0-10 V>, shape=box, style="rounded,filled", fillcolor="#bfdbfe"];
+  pd2 [label=<<b>MTPD1346D</b> InGaAs,<br/>1 mm, at 1070 nm>, shape=box, style="rounded,filled", fillcolor="#bfdbfe"];
+  tia2 [label=<<b>OPA380</b> TIA on 5 V (<b>ADP7118</b>);<br/>a <b>TMUX6104</b> picks 10 kΩ to 10 MΩ<br/>(DIP switch, like the PDA's knob)>, shape=box, style="rounded,filled", fillcolor="#bfdbfe"];
+  buf2 [label=<<b>OPA2810</b> on ±12 V:<br/>scaled to 0-10 V>, shape=box, style="rounded,filled", fillcolor="#bfdbfe"];
+  cmp [label=<<b>TLV3501</b> comparator,<br/><b>LVC1G74</b> latch: the trip<br/>holds until the Pi resets it>, shape=box, style="rounded,filled", fillcolor="#bfdbfe"];
+  }
+  subgraph cluster_bar { label=<<b>Isolation barriers</b>>; style="rounded,filled"; fillcolor="#ede9fe"; color="#a78bfa";
+  dc [label=<<b>RS3-2412D</b>: isolated ±12 V,<br/>3 W, from the 24 V>, shape=box, style="rounded,filled", fillcolor="#ddd6fe"];
+  opto [label=<<b>2 x TLP291</b>: the trip out;<br/>the Pi's reset in>, shape=box, style="rounded,filled", fillcolor="#ddd6fe"];
+  }
+  }
+  subgraph cluster_off { label=<<b>Bought, off the board</b>>; style="dashed"; color="#6b7280";
+  scope [label=<<b>PicoScope 4824A</b>: the recorder<br/>(P-09), 12-bit, 20 MS/s shared>, shape=box, style="rounded,filled", fillcolor="#f3f4f6"];
+  mon10 [label=<<b>MON10's front end</b> (closed loop,<br/>option at 0): 551's isolated<br/>0-10 V block, reused>, shape=box, style="rounded,filled", fillcolor="#f3f4f6"];
+  gate [label=<<b>Gate permit</b> (550's section of<br/>551's board): machine protection>, shape=box, style="rounded,filled", fillcolor="#f3f4f6"];
+  pi [label=<<b>Raspberry Pi 5</b>: reads the<br/>trip, resets the latch>, shape=box, style="rounded,filled", fillcolor="#f3f4f6"];
+  psu [label=<<b>SDR-240-24</b>: 24 V CTRL>, shape=box, style="rounded,filled", fillcolor="#f3f4f6"];
+  }
+  subgraph cluster_safe { label=<<b>Safety chain: no wire to this box</b>>; style="dashed,filled"; fillcolor="#fee2e2"; color="#dc2626"; fontcolor="#991b1b";
+  chain [label=<G9SE-201, the laser's INTERLOCK pins,<br/>E-stop, lid, tube and key switches>, shape=box, style="rounded,filled", fillcolor="#fecaca"];
+  }
+  dich -> pda [label="melt-pool light"];
+  pda -> split [label="0-10 V, SMA"];
+  pick -> pd2 [label="the return"];
+  pd2 -> tia2 [label=""];
+  tia2 -> buf2 [label=""];
+  buf2 -> cmp [label=""];
+  split -> scope [label="SMA"];
+  split -> mon10 [label="SMA (the split)"];
+  buf2 -> scope [label="SMA"];
+  cmp -> opto [label=""];
+  opto -> gate [label="trip"];
+  opto -> pi [label="trip, reset", dir=both];
+  dc -> psu [label="24 V", dir=back];
+  { rank=same; split; pd2; }
+  { rank=same; scope; mon10; pi; gate; psu; }
+  chain -> scope [style=invis];
+}
