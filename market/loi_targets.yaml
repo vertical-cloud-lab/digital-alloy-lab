@@ -1197,6 +1197,10 @@ targets:
       Fast alloy and parameter screening for printed swirlers and tips (fine 0.5-0.8 mm passages) with in-situ defect
       monitoring, cutting development lead time.
     letter_part: printed fuel nozzle tip and swirler (LEAP CoCr tip and Delavan patent tip as reference geometry)
+    letter_volume_hint: >-
+      Its Zeeland plant had a 280-person workforce on fuel nozzles and afterburners and was setting aside 15,000 sq ft
+      for laser powder bed fusion, expected to ship production parts by Jan 2022 (May 2021):
+      https://thelakeshorewm.com/lakeshore/features/Woodward_expands_manufacturing.aspx
     letter_qualification_route: >-
       engine OEM approval under the engine type certificate (e.g. Pratt & Whitney for PW1000G), FAA AC 33.15-3 for PBF
       material, combustion rig tests
@@ -2785,6 +2789,10 @@ targets:
     gain: >-
       Lighter printed aluminum feeds and waveguide parts with shorter lead times for future microwave radiometers.
     letter_part: Printed corrugated feed horn (PolarCube 118.75 GHz horn as the benchmark)
+    letter_volume_hint: >-
+      Two WSF-M satellites, one radiometer each: WSF-M1 launched in 2024, and WMO OSCAR lists WSF-M2 as planned for
+      2028 or later, later than the first half of fiscal 2027 in BAE's Nov 2026 fact sheet:
+      https://space.oscar.wmo.int/satellites/view/wsf_m2
     letter_qualification_route: Payload RF and environmental test under Space Force mission assurance.
     letter_they_provide: Requirements, RF test.
     likelihood: 2
@@ -2802,12 +2810,15 @@ targets:
       https://www.baesystems.com/en-us/article/bae-systems-built-weather-satellite-launches-as-part-of-us-space-force-environmental-monitoring-program
     - https://jobs.baesystems.com/global/en/life-in-colorado
     - https://space.oscar.wmo.int/instruments/view/mwi_wsf_m
+    - https://space.oscar.wmo.int/satellites/view/wsf_m2
     notes: >-
-      Its Nov 2026 WSF-M fact sheet (D3395) gives the second satellite's schedule and replaces the earlier, conflicting
-      dates. Its Colorado page puts Space & Mission Systems' headquarters across Broomfield, Boulder and Westminster,
-      with space-system manufacturing and large test chambers on the Boulder campus; the WSF-M build site itself is
-      not named. Value lowered from 3 to 2 on 18 Dec: WMO OSCAR lists the WSF-M imager's channels at 10.85, 18.85,
-      23.8, 36.75, 37.3 and 89 GHz, none near 118 GHz.
+      Its Nov 2026 WSF-M fact sheet (D3395) gives the second satellite's schedule and replaces the earlier,
+      conflicting dates. Its Colorado page puts Space & Mission Systems' headquarters across Broomfield, Boulder and
+      Westminster, with space-system manufacturing and large test chambers on the Boulder campus; the WSF-M build site
+      itself is not named. Value lowered from 3 to 2 on 18 Dec: WMO OSCAR lists the WSF-M imager's channels at 10.85,
+      18.85, 23.8, 36.75, 37.3 and 89 GHz, none near 118 GHz. WMO OSCAR (read 18 Dec 2026) lists WSF-M2 as planned,
+      launching in 2028 or later; the relation keeps the date in BAE's Nov 2026 sheet, the builder's own, and OSCAR's
+      page shows no update date.
   - part_id: P6-horn
     target: Muon Space
     unit_or_program: Microwave sounding instrument under NOAA TMATE
