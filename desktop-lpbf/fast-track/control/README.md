@@ -464,7 +464,7 @@ available fault current.
 | RTC | 8 | scan head link, LASERON, ANALOG OUT1, layer marker, /STOP, head status |
 | STANDALONE | 8 | two SOLO PIDs, two SSRs, the CN708, K2, heaters |
 | REC | 5 | photodiode, AE, laser power monitor, BUSY, the recorder |
-| PC | 12 | laser RS-232, Zaber chain, back-reflection status, the spare laser inputs handled over RS-232; under the $35,000 cap, the screw piston's Teensy, CL42T, switches and scale and the used X-LSM150A (M-21 to M-28, §15) |
+| PC | 12 | laser RS-232, Zaber chain, back-reflection status, the spare laser inputs handled over RS-232; under the $35,000 cap, the screw piston's Teensy, CL42T, switches and scale and the used X-LSM150A (M-21 to M-28, §15). Under the cap there is no PC: these go to the Pi 5, which runs `ftctl` (§15) |
 | POWER | 5 | laser mains, scan head ±15 V, Zaber supply, the screw piston's CL42T (M-20, §15) |
 | CL | 8 | reserved for closed-loop control (§12): the terminal block, the enable relay, its key and watchdog, the RTC4's class bits and branch input, the photodiode's buffered split |
 
