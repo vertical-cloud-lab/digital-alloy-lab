@@ -1,0 +1,1872 @@
+{
+ "read_utc": "2026-12-17T08:37:11Z to 2026-12-17T08:53:04Z (each item has its own read_utc)",
+ "how_read": "No sign-in, no cart, no upload. Headless Chrome (Playwright 1.49.0) on https://cart.jlcpcb.com/quote; clicked Layers 4, typed 166 and 100, picked the finish, the stackup and the impedance option, and logged the page's own XHR calls. Shipping rows for other weights replay the page's own freight call with a changed totalWeight (Playwright route.fetch, the page's headers reused, never read). Help, capability and news pages fetched with curl. Prices in USD as the site shows them ('The currency you select is for reference only, payments must be made in US dollars').",
+ "bare": {
+  "order": "5 pcs, FR-4, 4 layers, 166 x 100 mm (typed 166 in the first box and 100 in the second; sent as stencilLength 166, stencilWidth 100), 1.6 mm, green mask, white silkscreen, outer 1 oz, inner 0.5 oz, min via 0.3mm/(0.4/0.45mm) (JLC's default, first option), no castellated holes, no gold fingers, Single PCB, standard build",
+  "defaults_left_as_is": "Material Type FR4 TG135 ('FR4-Standard TG 135-140'); Via Covering 'Plugged' (JLC's 4-layer default; 'Tented' is grayed out at 4 layers); Via Plating 'Not Specified'; Mark on PCB 'Remove Mark'; Electrical Test 'Flying Probe Fully Test'; Board Outline Tolerance ±0.2mm; Product Type Industrial/Consumer; Package Box with JLCPCB logo",
+  "stackup_note": "JLC's quote page has 'Specify Stackup: No/Yes'. With Yes, 'Layer Stackup' lists No requirement, JLC04161H-7628, -3313, -1080, ... (18 named stackups). JLC04161H-7628 is impedanceTemplateCode 20211110053231 in POST https://cart.jlcpcb.com/api/overseas-core-platform/shoppingCart/getImpedanceTemplateSettings (7628x1 prepreg 0.2104 mm each side, core 1.065 mm, finished 1.5862 mm per the template). A separate row, 'Impedance Control', offers 'No requirement' or '±10% (±5Ω if value≤50Ω)'; its ±10% option was grayed out until a stackup was picked (seen in a screenshot). Picking the stackup alone costs nothing; asking for the ±10% impedance tolerance adds 'Impedance Control' $33.08 and forces 'Confirm Production file: Yes' (+$1.05), and drops the 2-3 day expedite.",
+  "lead_free_hasl": {
+   "no_stackup_specified": {
+    "label": "LeadFree HASL, Specify Stackup = No",
+    "read_utc": "2026-12-17T08:44:37Z",
+    "source": "https://cart.jlcpcb.com/quote (UI) and POST https://cart.jlcpcb.com/api/overseas-core-platform/shoppingCart/calculationGoodsCostsNew",
+    "status": "live",
+    "ui_charge_details_usd": {
+     "Engineering fee": 25.0,
+     "Via Covering": 0.0,
+     "Surface Finish": 5.4,
+     "Board": 10.3
+    },
+    "total_usd_web_price": 40.7,
+    "desktop_price_from_usd": 38.7,
+    "desktop_price_note": "JLC's 'Desktop Price' is for ordering through its JLCONE desktop app ('Order on JLCONE Desktop, Save $1-$20 Every Time', quote page footer); shown, not used here",
+    "api_tolls": {
+     "projectMoney (engineering fee)": 25.0,
+     "stencilMoney (board)": 10.3,
+     "adornPutMoney (surface finish)": 5.4,
+     "dummyMoney (total)": 40.7,
+     "other_nonzero": {}
+    },
+    "api_service_fees": [],
+    "build_options": [
+     {
+      "name": "3-4 days",
+      "hours": 72,
+      "usd": 0.0,
+      "expedited": false,
+      "pcba_only": false,
+      "holiday_desc_field": "5-6 days",
+      "holiday_status": false
+     },
+     {
+      "name": "3 days",
+      "hours": 70,
+      "usd": 0.0,
+      "expedited": false,
+      "pcba_only": true,
+      "holiday_desc_field": "5 days",
+      "holiday_status": false
+     },
+     {
+      "name": "2-3 days",
+      "hours": 48,
+      "usd": 66.2,
+      "expedited": true,
+      "pcba_only": false,
+      "holiday_desc_field": "4-5 days",
+      "holiday_status": false
+     }
+    ],
+    "request_echo": {
+     "stencilLayer": 4,
+     "stencilLength_mm": 166,
+     "stencilWidth_mm": 100,
+     "stencilCounts": 5,
+     "stencilPly_mm": "1.6",
+     "adornPut": "LeadFree HASL-RoHS",
+     "adornColor": "Green",
+     "charFontColor": "White",
+     "cuprumThickness_oz": 1,
+     "insideCuprumThickness_oz": 0.5,
+     "adornBestrow (via covering code)": 3,
+     "impedanceFlag": "no",
+     "impedanceTemplateCode": null,
+     "halfHole (castellated)": "no",
+     "goldFingerBevel": 0,
+     "plate (material tag)": "FR4 TG135",
+     "calculationCostsType": 1,
+     "options": {
+      "Min via hole size/diameter": "0.3mm/(0.4/0.45mm)",
+      "order_plate_brand": "No",
+      "Blind Slots": "No",
+      "Via Plating Method": "Not Specified",
+      "Press-Fit Hole": "No",
+      "4-Wire Kelvin Test": "No",
+      "Material Type": "FR4-Standard TG 135-140",
+      "Paper between PCBs": "No",
+      "Appearance Quality": "IPC Class 2 Standard",
+      "Confirm Production file": "No",
+      "Silkscreen Technology": "Ink-jet Printing Silkscreen",
+      "Package Box": "With JLCPCB logo",
+      "Inspection Report": "No",
+      "Board Outline Tolerance": "±0.2mm(Regular)",
+      "Edge Plating": "No",
+      "UL Marking": "No",
+      "Countersink Hole": "No",
+      "Backdrill": "No",
+      "Humidity Indicator Card": "No",
+      "Need 2D Barcode": "Don't Add"
+     }
+    },
+    "weight": {
+     "pcbWeight_kg": 0.28,
+     "orderTotalWeight_g": 409.5,
+     "chargeWeight_g": 409.5,
+     "ui_weight": "0.41kg",
+     "note": "chargeWeightOrderDTOS gives weight 280.0 g for count 5 at 166.0 x 100.0 mm (the boards); orderTotalWeight 409.5 g is what the page sends to the freight call (boards plus packing, inferred)"
+    }
+   },
+   "stackup_JLC04161H-7628_no_impedance_tolerance": {
+    "label": "LeadFree HASL, Specify Stackup = Yes, JLC04161H-7628, Impedance Control = No requirement",
+    "read_utc": "2026-12-17T08:44:50Z",
+    "source": "https://cart.jlcpcb.com/quote (UI) and POST https://cart.jlcpcb.com/api/overseas-core-platform/shoppingCart/calculationGoodsCostsNew",
+    "status": "live",
+    "ui_charge_details_usd": {
+     "Engineering fee": 25.0,
+     "Via Covering": 0.0,
+     "Surface Finish": 5.4,
+     "Board": 10.3
+    },
+    "total_usd_web_price": 40.7,
+    "desktop_price_from_usd": 38.7,
+    "desktop_price_note": "JLC's 'Desktop Price' is for ordering through its JLCONE desktop app ('Order on JLCONE Desktop, Save $1-$20 Every Time', quote page footer); shown, not used here",
+    "api_tolls": {
+     "projectMoney (engineering fee)": 25.0,
+     "stencilMoney (board)": 10.3,
+     "adornPutMoney (surface finish)": 5.4,
+     "dummyMoney (total)": 40.7,
+     "other_nonzero": {}
+    },
+    "api_service_fees": [],
+    "build_options": [
+     {
+      "name": "3-4 days",
+      "hours": 72,
+      "usd": 0.0,
+      "expedited": false,
+      "pcba_only": false,
+      "holiday_desc_field": "5-6 days",
+      "holiday_status": false
+     },
+     {
+      "name": "3 days",
+      "hours": 70,
+      "usd": 0.0,
+      "expedited": false,
+      "pcba_only": true,
+      "holiday_desc_field": "5 days",
+      "holiday_status": false
+     },
+     {
+      "name": "2-3 days",
+      "hours": 48,
+      "usd": 66.2,
+      "expedited": true,
+      "pcba_only": false,
+      "holiday_desc_field": "4-5 days",
+      "holiday_status": false
+     }
+    ],
+    "request_echo": {
+     "stencilLayer": 4,
+     "stencilLength_mm": 166,
+     "stencilWidth_mm": 100,
+     "stencilCounts": 5,
+     "stencilPly_mm": "1.6",
+     "adornPut": "LeadFree HASL-RoHS",
+     "adornColor": "Green",
+     "charFontColor": "White",
+     "cuprumThickness_oz": 1,
+     "insideCuprumThickness_oz": 0.5,
+     "adornBestrow (via covering code)": 3,
+     "impedanceFlag": "yes",
+     "impedanceTemplateCode": "20211110053231",
+     "halfHole (castellated)": "no",
+     "goldFingerBevel": 0,
+     "plate (material tag)": "FR4 TG135",
+     "calculationCostsType": 1,
+     "options": {
+      "Min via hole size/diameter": "0.3mm/(0.4/0.45mm)",
+      "order_plate_brand": "No",
+      "Blind Slots": "No",
+      "Impedance Control": "No requirement",
+      "Via Plating Method": "Not Specified",
+      "Press-Fit Hole": "No",
+      "4-Wire Kelvin Test": "No",
+      "Material Type": "FR4-Standard TG 135-140",
+      "Paper between PCBs": "No",
+      "Appearance Quality": "IPC Class 2 Standard",
+      "Confirm Production file": "No",
+      "Silkscreen Technology": "Ink-jet Printing Silkscreen",
+      "Package Box": "With JLCPCB logo",
+      "Inspection Report": "No",
+      "Board Outline Tolerance": "±0.2mm(Regular)",
+      "Impedance Test Report": "No",
+      "Edge Plating": "No",
+      "UL Marking": "No",
+      "Countersink Hole": "No",
+      "Backdrill": "No",
+      "Humidity Indicator Card": "No",
+      "Need 2D Barcode": "Don't Add"
+     }
+    },
+    "weight": {
+     "pcbWeight_kg": 0.28,
+     "orderTotalWeight_g": 409.5,
+     "chargeWeight_g": 409.5,
+     "ui_weight": "0.41kg",
+     "note": "chargeWeightOrderDTOS gives weight 280.0 g for count 5 at 166.0 x 100.0 mm (the boards); orderTotalWeight 409.5 g is what the page sends to the freight call (boards plus packing, inferred)"
+    }
+   },
+   "stackup_JLC04161H-7628_impedance_10pct": {
+    "label": "LeadFree HASL, JLC04161H-7628, Impedance Control = ±10% (±5Ω if value≤50Ω)",
+    "read_utc": "2026-12-17T08:44:56Z",
+    "source": "https://cart.jlcpcb.com/quote (UI) and POST https://cart.jlcpcb.com/api/overseas-core-platform/shoppingCart/calculationGoodsCostsNew",
+    "status": "live",
+    "ui_charge_details_usd": {
+     "Engineering fee": 25.0,
+     "Via Covering": 0.0,
+     "Surface Finish": 5.4,
+     "Board": 10.3,
+     "Impedance Control": 33.08,
+     "Confirm Production file": 1.05
+    },
+    "total_usd_web_price": 74.83,
+    "desktop_price_from_usd": 72.83,
+    "desktop_price_note": "JLC's 'Desktop Price' is for ordering through its JLCONE desktop app ('Order on JLCONE Desktop, Save $1-$20 Every Time', quote page footer); shown, not used here",
+    "api_tolls": {
+     "projectMoney (engineering fee)": 25.0,
+     "stencilMoney (board)": 10.3,
+     "adornPutMoney (surface finish)": 5.4,
+     "dummyMoney (total)": 74.83,
+     "other_nonzero": {}
+    },
+    "api_service_fees": [
+     {
+      "item": "Impedance Control",
+      "option": "±10% (±5Ω if value≤50Ω)",
+      "usd": 33.08
+     },
+     {
+      "item": "Confirm Production file",
+      "option": "Yes",
+      "usd": 1.05
+     }
+    ],
+    "build_options": [
+     {
+      "name": "3-4 days",
+      "hours": 72,
+      "usd": 0.0,
+      "expedited": false,
+      "pcba_only": false,
+      "holiday_desc_field": "5-6 days",
+      "holiday_status": false
+     },
+     {
+      "name": "3 days",
+      "hours": 70,
+      "usd": 0.0,
+      "expedited": false,
+      "pcba_only": true,
+      "holiday_desc_field": "5 days",
+      "holiday_status": false
+     }
+    ],
+    "request_echo": {
+     "stencilLayer": 4,
+     "stencilLength_mm": 166,
+     "stencilWidth_mm": 100,
+     "stencilCounts": 5,
+     "stencilPly_mm": "1.6",
+     "adornPut": "LeadFree HASL-RoHS",
+     "adornColor": "Green",
+     "charFontColor": "White",
+     "cuprumThickness_oz": 1,
+     "insideCuprumThickness_oz": 0.5,
+     "adornBestrow (via covering code)": 3,
+     "impedanceFlag": "yes",
+     "impedanceTemplateCode": "20211110053231",
+     "halfHole (castellated)": "no",
+     "goldFingerBevel": 0,
+     "plate (material tag)": "FR4 TG135",
+     "calculationCostsType": 1,
+     "options": {
+      "Min via hole size/diameter": "0.3mm/(0.4/0.45mm)",
+      "order_plate_brand": "No",
+      "Blind Slots": "No",
+      "Impedance Control": "±10% (±5Ω if value≤50Ω)",
+      "Via Plating Method": "Not Specified",
+      "Press-Fit Hole": "No",
+      "4-Wire Kelvin Test": "No",
+      "Material Type": "FR4-Standard TG 135-140",
+      "Paper between PCBs": "No",
+      "Appearance Quality": "IPC Class 2 Standard",
+      "Confirm Production file": "Yes",
+      "Silkscreen Technology": "Ink-jet Printing Silkscreen",
+      "Package Box": "With JLCPCB logo",
+      "Inspection Report": "No",
+      "Board Outline Tolerance": "±0.2mm(Regular)",
+      "Impedance Test Report": "No",
+      "Edge Plating": "No",
+      "UL Marking": "No",
+      "Countersink Hole": "No",
+      "Backdrill": "No",
+      "Humidity Indicator Card": "No",
+      "Need 2D Barcode": "Don't Add"
+     }
+    },
+    "weight": {
+     "pcbWeight_kg": 0.28,
+     "orderTotalWeight_g": 409.5,
+     "chargeWeight_g": 409.5,
+     "ui_weight": "0.41kg",
+     "note": "chargeWeightOrderDTOS gives weight 280.0 g for count 5 at 166.0 x 100.0 mm (the boards); orderTotalWeight 409.5 g is what the page sends to the freight call (boards plus packing, inferred)"
+    }
+   }
+  },
+  "enig": {
+   "no_stackup_specified": {
+    "label": "ENIG, Specify Stackup = No",
+    "read_utc": "2026-12-17T08:44:38Z",
+    "source": "https://cart.jlcpcb.com/quote (UI) and POST https://cart.jlcpcb.com/api/overseas-core-platform/shoppingCart/calculationGoodsCostsNew",
+    "status": "live",
+    "ui_charge_details_usd": {
+     "Engineering fee": 25.0,
+     "Via Covering": 0.0,
+     "Surface Finish": 18.5,
+     "Board": 10.3
+    },
+    "total_usd_web_price": 53.8,
+    "desktop_price_from_usd": 51.8,
+    "desktop_price_note": "JLC's 'Desktop Price' is for ordering through its JLCONE desktop app ('Order on JLCONE Desktop, Save $1-$20 Every Time', quote page footer); shown, not used here",
+    "api_tolls": {
+     "projectMoney (engineering fee)": 25.0,
+     "stencilMoney (board)": 10.3,
+     "adornPutMoney (surface finish)": 18.5,
+     "dummyMoney (total)": 53.8,
+     "other_nonzero": {}
+    },
+    "api_service_fees": [],
+    "build_options": [
+     {
+      "name": "3-4 days",
+      "hours": 72,
+      "usd": 0.0,
+      "expedited": false,
+      "pcba_only": false,
+      "holiday_desc_field": "5-6 days",
+      "holiday_status": false
+     },
+     {
+      "name": "3 days",
+      "hours": 70,
+      "usd": 0.0,
+      "expedited": false,
+      "pcba_only": true,
+      "holiday_desc_field": "5 days",
+      "holiday_status": false
+     },
+     {
+      "name": "2-3 days",
+      "hours": 48,
+      "usd": 66.2,
+      "expedited": true,
+      "pcba_only": false,
+      "holiday_desc_field": "4-5 days",
+      "holiday_status": false
+     }
+    ],
+    "request_echo": {
+     "stencilLayer": 4,
+     "stencilLength_mm": 166,
+     "stencilWidth_mm": 100,
+     "stencilCounts": 5,
+     "stencilPly_mm": "1.6",
+     "adornPut": "ENIG-RoHS",
+     "adornColor": "Green",
+     "charFontColor": "White",
+     "cuprumThickness_oz": 1,
+     "insideCuprumThickness_oz": 0.5,
+     "adornBestrow (via covering code)": 3,
+     "impedanceFlag": "no",
+     "impedanceTemplateCode": null,
+     "halfHole (castellated)": "no",
+     "goldFingerBevel": 0,
+     "plate (material tag)": "FR4 TG135",
+     "calculationCostsType": 1,
+     "options": {
+      "Min via hole size/diameter": "0.3mm/(0.4/0.45mm)",
+      "order_plate_brand": "No",
+      "Blind Slots": "No",
+      "Via Plating Method": "Not Specified",
+      "Press-Fit Hole": "No",
+      "4-Wire Kelvin Test": "No",
+      "Material Type": "FR4-Standard TG 135-140",
+      "Paper between PCBs": "No",
+      "Appearance Quality": "IPC Class 2 Standard",
+      "Confirm Production file": "No",
+      "Silkscreen Technology": "Ink-jet Printing Silkscreen",
+      "Package Box": "With JLCPCB logo",
+      "Inspection Report": "No",
+      "Board Outline Tolerance": "±0.2mm(Regular)",
+      "Edge Plating": "No",
+      "UL Marking": "No",
+      "Countersink Hole": "No",
+      "Backdrill": "No",
+      "Humidity Indicator Card": "No",
+      "Need 2D Barcode": "Don't Add"
+     }
+    },
+    "weight": {
+     "pcbWeight_kg": 0.28,
+     "orderTotalWeight_g": 409.5,
+     "chargeWeight_g": 409.5,
+     "ui_weight": "0.41kg",
+     "note": "chargeWeightOrderDTOS gives weight 280.0 g for count 5 at 166.0 x 100.0 mm (the boards); orderTotalWeight 409.5 g is what the page sends to the freight call (boards plus packing, inferred)"
+    }
+   },
+   "stackup_JLC04161H-7628_no_impedance_tolerance": {
+    "label": "ENIG, Specify Stackup = Yes, JLC04161H-7628, Impedance Control = No requirement",
+    "read_utc": "2026-12-17T08:44:51Z",
+    "source": "https://cart.jlcpcb.com/quote (UI) and POST https://cart.jlcpcb.com/api/overseas-core-platform/shoppingCart/calculationGoodsCostsNew",
+    "status": "live",
+    "ui_charge_details_usd": {
+     "Engineering fee": 25.0,
+     "Via Covering": 0.0,
+     "Surface Finish": 18.5,
+     "Board": 10.3
+    },
+    "total_usd_web_price": 53.8,
+    "desktop_price_from_usd": 51.8,
+    "desktop_price_note": "JLC's 'Desktop Price' is for ordering through its JLCONE desktop app ('Order on JLCONE Desktop, Save $1-$20 Every Time', quote page footer); shown, not used here",
+    "api_tolls": {
+     "projectMoney (engineering fee)": 25.0,
+     "stencilMoney (board)": 10.3,
+     "adornPutMoney (surface finish)": 18.5,
+     "dummyMoney (total)": 53.8,
+     "other_nonzero": {}
+    },
+    "api_service_fees": [],
+    "build_options": [
+     {
+      "name": "3-4 days",
+      "hours": 72,
+      "usd": 0.0,
+      "expedited": false,
+      "pcba_only": false,
+      "holiday_desc_field": "5-6 days",
+      "holiday_status": false
+     },
+     {
+      "name": "3 days",
+      "hours": 70,
+      "usd": 0.0,
+      "expedited": false,
+      "pcba_only": true,
+      "holiday_desc_field": "5 days",
+      "holiday_status": false
+     },
+     {
+      "name": "2-3 days",
+      "hours": 48,
+      "usd": 66.2,
+      "expedited": true,
+      "pcba_only": false,
+      "holiday_desc_field": "4-5 days",
+      "holiday_status": false
+     }
+    ],
+    "request_echo": {
+     "stencilLayer": 4,
+     "stencilLength_mm": 166,
+     "stencilWidth_mm": 100,
+     "stencilCounts": 5,
+     "stencilPly_mm": "1.6",
+     "adornPut": "ENIG-RoHS",
+     "adornColor": "Green",
+     "charFontColor": "White",
+     "cuprumThickness_oz": 1,
+     "insideCuprumThickness_oz": 0.5,
+     "adornBestrow (via covering code)": 3,
+     "impedanceFlag": "yes",
+     "impedanceTemplateCode": "20211110053231",
+     "halfHole (castellated)": "no",
+     "goldFingerBevel": 0,
+     "plate (material tag)": "FR4 TG135",
+     "calculationCostsType": 1,
+     "options": {
+      "Min via hole size/diameter": "0.3mm/(0.4/0.45mm)",
+      "order_plate_brand": "No",
+      "Blind Slots": "No",
+      "Impedance Control": "No requirement",
+      "Via Plating Method": "Not Specified",
+      "Press-Fit Hole": "No",
+      "4-Wire Kelvin Test": "No",
+      "Material Type": "FR4-Standard TG 135-140",
+      "Paper between PCBs": "No",
+      "Appearance Quality": "IPC Class 2 Standard",
+      "Confirm Production file": "No",
+      "Silkscreen Technology": "Ink-jet Printing Silkscreen",
+      "Package Box": "With JLCPCB logo",
+      "Inspection Report": "No",
+      "Board Outline Tolerance": "±0.2mm(Regular)",
+      "Impedance Test Report": "No",
+      "Edge Plating": "No",
+      "UL Marking": "No",
+      "Countersink Hole": "No",
+      "Backdrill": "No",
+      "Humidity Indicator Card": "No",
+      "Need 2D Barcode": "Don't Add"
+     }
+    },
+    "weight": {
+     "pcbWeight_kg": 0.28,
+     "orderTotalWeight_g": 409.5,
+     "chargeWeight_g": 409.5,
+     "ui_weight": "0.41kg",
+     "note": "chargeWeightOrderDTOS gives weight 280.0 g for count 5 at 166.0 x 100.0 mm (the boards); orderTotalWeight 409.5 g is what the page sends to the freight call (boards plus packing, inferred)"
+    }
+   },
+   "stackup_JLC04161H-7628_impedance_10pct": {
+    "label": "ENIG, JLC04161H-7628, Impedance Control = ±10% (±5Ω if value≤50Ω)",
+    "read_utc": "2026-12-17T08:44:57Z",
+    "source": "https://cart.jlcpcb.com/quote (UI) and POST https://cart.jlcpcb.com/api/overseas-core-platform/shoppingCart/calculationGoodsCostsNew",
+    "status": "live",
+    "ui_charge_details_usd": {
+     "Engineering fee": 25.0,
+     "Via Covering": 0.0,
+     "Surface Finish": 18.5,
+     "Board": 10.3,
+     "Impedance Control": 33.08,
+     "Confirm Production file": 1.05
+    },
+    "total_usd_web_price": 87.93,
+    "desktop_price_from_usd": 85.93,
+    "desktop_price_note": "JLC's 'Desktop Price' is for ordering through its JLCONE desktop app ('Order on JLCONE Desktop, Save $1-$20 Every Time', quote page footer); shown, not used here",
+    "api_tolls": {
+     "projectMoney (engineering fee)": 25.0,
+     "stencilMoney (board)": 10.3,
+     "adornPutMoney (surface finish)": 18.5,
+     "dummyMoney (total)": 87.93,
+     "other_nonzero": {}
+    },
+    "api_service_fees": [
+     {
+      "item": "Impedance Control",
+      "option": "±10% (±5Ω if value≤50Ω)",
+      "usd": 33.08
+     },
+     {
+      "item": "Confirm Production file",
+      "option": "Yes",
+      "usd": 1.05
+     }
+    ],
+    "build_options": [
+     {
+      "name": "3-4 days",
+      "hours": 72,
+      "usd": 0.0,
+      "expedited": false,
+      "pcba_only": false,
+      "holiday_desc_field": "5-6 days",
+      "holiday_status": false
+     },
+     {
+      "name": "3 days",
+      "hours": 70,
+      "usd": 0.0,
+      "expedited": false,
+      "pcba_only": true,
+      "holiday_desc_field": "5 days",
+      "holiday_status": false
+     }
+    ],
+    "request_echo": {
+     "stencilLayer": 4,
+     "stencilLength_mm": 166,
+     "stencilWidth_mm": 100,
+     "stencilCounts": 5,
+     "stencilPly_mm": "1.6",
+     "adornPut": "ENIG-RoHS",
+     "adornColor": "Green",
+     "charFontColor": "White",
+     "cuprumThickness_oz": 1,
+     "insideCuprumThickness_oz": 0.5,
+     "adornBestrow (via covering code)": 3,
+     "impedanceFlag": "yes",
+     "impedanceTemplateCode": "20211110053231",
+     "halfHole (castellated)": "no",
+     "goldFingerBevel": 0,
+     "plate (material tag)": "FR4 TG135",
+     "calculationCostsType": 1,
+     "options": {
+      "Min via hole size/diameter": "0.3mm/(0.4/0.45mm)",
+      "order_plate_brand": "No",
+      "Blind Slots": "No",
+      "Impedance Control": "±10% (±5Ω if value≤50Ω)",
+      "Via Plating Method": "Not Specified",
+      "Press-Fit Hole": "No",
+      "4-Wire Kelvin Test": "No",
+      "Material Type": "FR4-Standard TG 135-140",
+      "Paper between PCBs": "No",
+      "Appearance Quality": "IPC Class 2 Standard",
+      "Confirm Production file": "Yes",
+      "Silkscreen Technology": "Ink-jet Printing Silkscreen",
+      "Package Box": "With JLCPCB logo",
+      "Inspection Report": "No",
+      "Board Outline Tolerance": "±0.2mm(Regular)",
+      "Impedance Test Report": "No",
+      "Edge Plating": "No",
+      "UL Marking": "No",
+      "Countersink Hole": "No",
+      "Backdrill": "No",
+      "Humidity Indicator Card": "No",
+      "Need 2D Barcode": "Don't Add"
+     }
+    },
+    "weight": {
+     "pcbWeight_kg": 0.28,
+     "orderTotalWeight_g": 409.5,
+     "chargeWeight_g": 409.5,
+     "ui_weight": "0.41kg",
+     "note": "chargeWeightOrderDTOS gives weight 280.0 g for count 5 at 166.0 x 100.0 mm (the boards); orderTotalWeight 409.5 g is what the page sends to the freight call (boards plus packing, inferred)"
+    }
+   }
+  },
+  "pcba_toggle_on": {
+   "read_utc": "2026-12-17T08:45:04Z",
+   "source": "https://cart.jlcpcb.com/quote",
+   "status": "live",
+   "what_the_page_said": "Please upload Gerber files before proceeding to PCB Assembly",
+   "effect": "PCB price unchanged ($74.83 for the HASL + JLC04161H-7628 + ±10% case); calculationCostsType 0, madeSmt true; the PCB build option sent becomes the 70 h '3 days PCBA Only' one. No PCBA price without uploading Gerbers, BOM and CPL (not done)."
+  },
+  "build_cutoff_text": {
+   "text": "PCB orders with standard parameters paid before 6 pm (GMT+8) from Monday to Saturday will enter production the same day, if no confirmation is needed. PCB orders paid after 6 pm (GMT+8) on Saturday will not be processed until the following Monday.",
+   "source": "https://cart.jlcpcb.com/quote (PCB Build Time tooltip)",
+   "read_utc": "2026-12-17T08:39:44Z"
+  }
+ },
+ "shipping": [
+  {
+   "carrier": "UPS Express Saver(DDP)",
+   "code": "UPS Express Saver DDP",
+   "usd": 24.82,
+   "transit_days": "2-4 business days",
+   "supported": true,
+   "weight_limit": "≤10000kg",
+   "goods_value_limit": null,
+   "size_limit": "≤270cm",
+   "promo_price": null,
+   "for": "5 bare",
+   "charge_weight_g": 409.5,
+   "country": "US",
+   "source": "https://cart.jlcpcb.com/quote -> POST https://cart.jlcpcb.com/api/overseas-core-platform/shoppingCart/calculateGoodsFreight (body as the page sent it: totalWeight 409.5 g, goodsMoney 40.7)",
+   "status": "live",
+   "read_utc": "2026-12-17T08:47:04Z"
+  },
+  {
+   "carrier": "DHL Express",
+   "code": "DHL EXPRESS",
+   "usd": 30.39,
+   "transit_days": "2-4 business days",
+   "supported": true,
+   "weight_limit": "≤10000kg",
+   "goods_value_limit": null,
+   "size_limit": "≤295x195cm",
+   "promo_price": null,
+   "for": "5 bare",
+   "charge_weight_g": 409.5,
+   "country": "US",
+   "source": "https://cart.jlcpcb.com/quote -> POST https://cart.jlcpcb.com/api/overseas-core-platform/shoppingCart/calculateGoodsFreight (body as the page sent it: totalWeight 409.5 g, goodsMoney 40.7)",
+   "status": "live",
+   "read_utc": "2026-12-17T08:47:04Z"
+  },
+  {
+   "carrier": "DHL Express (DDP)",
+   "code": "DHL Express DDP",
+   "usd": 30.39,
+   "transit_days": "2-4 business days",
+   "supported": true,
+   "weight_limit": "≤10000kg",
+   "goods_value_limit": null,
+   "size_limit": "≤295x195cm",
+   "promo_price": null,
+   "for": "5 bare",
+   "charge_weight_g": 409.5,
+   "country": "US",
+   "source": "https://cart.jlcpcb.com/quote -> POST https://cart.jlcpcb.com/api/overseas-core-platform/shoppingCart/calculateGoodsFreight (body as the page sent it: totalWeight 409.5 g, goodsMoney 40.7)",
+   "status": "live",
+   "read_utc": "2026-12-17T08:47:04Z"
+  },
+  {
+   "carrier": "FedEx Express （DDP)",
+   "code": "FedEx Express DDP",
+   "usd": 29.61,
+   "transit_days": "3-5 business days",
+   "supported": true,
+   "weight_limit": "≤10000kg",
+   "goods_value_limit": null,
+   "size_limit": "≤270cm",
+   "promo_price": null,
+   "for": "5 bare",
+   "charge_weight_g": 409.5,
+   "country": "US",
+   "source": "https://cart.jlcpcb.com/quote -> POST https://cart.jlcpcb.com/api/overseas-core-platform/shoppingCart/calculateGoodsFreight (body as the page sent it: totalWeight 409.5 g, goodsMoney 40.7)",
+   "status": "live",
+   "read_utc": "2026-12-17T08:47:04Z"
+  },
+  {
+   "carrier": "Global Standard Direct Line",
+   "code": "HKTHZXR-RMB",
+   "usd": 13.2,
+   "transit_days": "8-10 business days",
+   "supported": true,
+   "weight_limit": "≤1.5kg",
+   "goods_value_limit": "≤$59",
+   "size_limit": "≤55x40cm",
+   "promo_price": null,
+   "for": "5 bare",
+   "charge_weight_g": 409.5,
+   "country": "US",
+   "source": "https://cart.jlcpcb.com/quote -> POST https://cart.jlcpcb.com/api/overseas-core-platform/shoppingCart/calculateGoodsFreight (body as the page sent it: totalWeight 409.5 g, goodsMoney 40.7)",
+   "status": "live",
+   "read_utc": "2026-12-17T08:47:04Z"
+  },
+  {
+   "carrier": "Sea Shipment",
+   "code": "SEASHIP",
+   "usd": null,
+   "transit_days": "25-35 business days",
+   "supported": false,
+   "weight_limit": "100-10000kg",
+   "goods_value_limit": null,
+   "size_limit": "",
+   "promo_price": null,
+   "for": "5 bare",
+   "charge_weight_g": 409.5,
+   "country": "US",
+   "source": "https://cart.jlcpcb.com/quote -> POST https://cart.jlcpcb.com/api/overseas-core-platform/shoppingCart/calculateGoodsFreight (body as the page sent it: totalWeight 409.5 g, goodsMoney 40.7)",
+   "status": "live",
+   "read_utc": "2026-12-17T08:47:04Z"
+  },
+  {
+   "carrier": "UPS Express Saver(DDP)",
+   "code": "UPS Express Saver DDP",
+   "usd": 29.57,
+   "transit_days": "2-4 business days",
+   "supported": true,
+   "weight_limit": "≤10000kg",
+   "goods_value_limit": null,
+   "size_limit": "≤270cm",
+   "promo_price": null,
+   "for": "5 assembled",
+   "charge_weight_g": 600,
+   "country": "US",
+   "source": "https://cart.jlcpcb.com/quote -> POST https://cart.jlcpcb.com/api/overseas-core-platform/shoppingCart/calculateGoodsFreight replayed with totalWeight 600 g",
+   "status": "live, weight assumed",
+   "read_utc": "2026-12-17T08:47:13Z",
+   "note": "inferred: JLC states an assembled order's charge weight only after BOM/CPL upload; 600 g is an assumed weight for 5 assembled boards plus packing (bare boards plus packing are 409.5 g). See shipping_weight_grid for other weights."
+  },
+  {
+   "carrier": "DHL Express",
+   "code": "DHL EXPRESS",
+   "usd": 31.77,
+   "transit_days": "2-4 business days",
+   "supported": true,
+   "weight_limit": "≤10000kg",
+   "goods_value_limit": null,
+   "size_limit": "≤295x195cm",
+   "promo_price": null,
+   "for": "5 assembled",
+   "charge_weight_g": 600,
+   "country": "US",
+   "source": "https://cart.jlcpcb.com/quote -> POST https://cart.jlcpcb.com/api/overseas-core-platform/shoppingCart/calculateGoodsFreight replayed with totalWeight 600 g",
+   "status": "live, weight assumed",
+   "read_utc": "2026-12-17T08:47:13Z",
+   "note": "inferred: JLC states an assembled order's charge weight only after BOM/CPL upload; 600 g is an assumed weight for 5 assembled boards plus packing (bare boards plus packing are 409.5 g). See shipping_weight_grid for other weights."
+  },
+  {
+   "carrier": "DHL Express (DDP)",
+   "code": "DHL Express DDP",
+   "usd": 31.77,
+   "transit_days": "2-4 business days",
+   "supported": true,
+   "weight_limit": "≤10000kg",
+   "goods_value_limit": null,
+   "size_limit": "≤295x195cm",
+   "promo_price": null,
+   "for": "5 assembled",
+   "charge_weight_g": 600,
+   "country": "US",
+   "source": "https://cart.jlcpcb.com/quote -> POST https://cart.jlcpcb.com/api/overseas-core-platform/shoppingCart/calculateGoodsFreight replayed with totalWeight 600 g",
+   "status": "live, weight assumed",
+   "read_utc": "2026-12-17T08:47:13Z",
+   "note": "inferred: JLC states an assembled order's charge weight only after BOM/CPL upload; 600 g is an assumed weight for 5 assembled boards plus packing (bare boards plus packing are 409.5 g). See shipping_weight_grid for other weights."
+  },
+  {
+   "carrier": "FedEx Express （DDP)",
+   "code": "FedEx Express DDP",
+   "usd": 41.42,
+   "transit_days": "3-5 business days",
+   "supported": true,
+   "weight_limit": "≤10000kg",
+   "goods_value_limit": null,
+   "size_limit": "≤270cm",
+   "promo_price": null,
+   "for": "5 assembled",
+   "charge_weight_g": 600,
+   "country": "US",
+   "source": "https://cart.jlcpcb.com/quote -> POST https://cart.jlcpcb.com/api/overseas-core-platform/shoppingCart/calculateGoodsFreight replayed with totalWeight 600 g",
+   "status": "live, weight assumed",
+   "read_utc": "2026-12-17T08:47:13Z",
+   "note": "inferred: JLC states an assembled order's charge weight only after BOM/CPL upload; 600 g is an assumed weight for 5 assembled boards plus packing (bare boards plus packing are 409.5 g). See shipping_weight_grid for other weights."
+  },
+  {
+   "carrier": "Global Standard Direct Line",
+   "code": "HKTHZXR-RMB",
+   "usd": 17.54,
+   "transit_days": "8-10 business days",
+   "supported": true,
+   "weight_limit": "≤1.5kg",
+   "goods_value_limit": "≤$59",
+   "size_limit": "≤55x40cm",
+   "promo_price": null,
+   "for": "5 assembled",
+   "charge_weight_g": 600,
+   "country": "US",
+   "source": "https://cart.jlcpcb.com/quote -> POST https://cart.jlcpcb.com/api/overseas-core-platform/shoppingCart/calculateGoodsFreight replayed with totalWeight 600 g",
+   "status": "live, weight assumed",
+   "read_utc": "2026-12-17T08:47:13Z",
+   "note": "inferred: JLC states an assembled order's charge weight only after BOM/CPL upload; 600 g is an assumed weight for 5 assembled boards plus packing (bare boards plus packing are 409.5 g). See shipping_weight_grid for other weights."
+  },
+  {
+   "carrier": "Sea Shipment",
+   "code": "SEASHIP",
+   "usd": null,
+   "transit_days": "25-35 business days",
+   "supported": false,
+   "weight_limit": "100-10000kg",
+   "goods_value_limit": null,
+   "size_limit": "",
+   "promo_price": null,
+   "for": "5 assembled",
+   "charge_weight_g": 600,
+   "country": "US",
+   "source": "https://cart.jlcpcb.com/quote -> POST https://cart.jlcpcb.com/api/overseas-core-platform/shoppingCart/calculateGoodsFreight replayed with totalWeight 600 g",
+   "status": "live, weight assumed",
+   "read_utc": "2026-12-17T08:47:13Z",
+   "note": "inferred: JLC states an assembled order's charge weight only after BOM/CPL upload; 600 g is an assumed weight for 5 assembled boards plus packing (bare boards plus packing are 409.5 g). See shipping_weight_grid for other weights."
+  },
+  {
+   "carrier": "UPS Express Saver(DDP)",
+   "code": "UPS Express Saver DDP",
+   "usd": 29.57,
+   "transit_days": "2-4 business days",
+   "supported": true,
+   "weight_limit": "≤10000kg",
+   "goods_value_limit": null,
+   "size_limit": "≤270cm",
+   "promo_price": null,
+   "for": "5 assembled",
+   "charge_weight_g": 1000,
+   "country": "US",
+   "source": "https://cart.jlcpcb.com/quote -> POST https://cart.jlcpcb.com/api/overseas-core-platform/shoppingCart/calculateGoodsFreight replayed with totalWeight 1000 g",
+   "status": "live, weight assumed",
+   "read_utc": "2026-12-17T08:47:14Z",
+   "note": "inferred: JLC states an assembled order's charge weight only after BOM/CPL upload; 1000 g is an assumed weight for 5 assembled boards plus packing (bare boards plus packing are 409.5 g). See shipping_weight_grid for other weights."
+  },
+  {
+   "carrier": "DHL Express",
+   "code": "DHL EXPRESS",
+   "usd": 31.77,
+   "transit_days": "2-4 business days",
+   "supported": true,
+   "weight_limit": "≤10000kg",
+   "goods_value_limit": null,
+   "size_limit": "≤295x195cm",
+   "promo_price": null,
+   "for": "5 assembled",
+   "charge_weight_g": 1000,
+   "country": "US",
+   "source": "https://cart.jlcpcb.com/quote -> POST https://cart.jlcpcb.com/api/overseas-core-platform/shoppingCart/calculateGoodsFreight replayed with totalWeight 1000 g",
+   "status": "live, weight assumed",
+   "read_utc": "2026-12-17T08:47:14Z",
+   "note": "inferred: JLC states an assembled order's charge weight only after BOM/CPL upload; 1000 g is an assumed weight for 5 assembled boards plus packing (bare boards plus packing are 409.5 g). See shipping_weight_grid for other weights."
+  },
+  {
+   "carrier": "DHL Express (DDP)",
+   "code": "DHL Express DDP",
+   "usd": 31.77,
+   "transit_days": "2-4 business days",
+   "supported": true,
+   "weight_limit": "≤10000kg",
+   "goods_value_limit": null,
+   "size_limit": "≤295x195cm",
+   "promo_price": null,
+   "for": "5 assembled",
+   "charge_weight_g": 1000,
+   "country": "US",
+   "source": "https://cart.jlcpcb.com/quote -> POST https://cart.jlcpcb.com/api/overseas-core-platform/shoppingCart/calculateGoodsFreight replayed with totalWeight 1000 g",
+   "status": "live, weight assumed",
+   "read_utc": "2026-12-17T08:47:14Z",
+   "note": "inferred: JLC states an assembled order's charge weight only after BOM/CPL upload; 1000 g is an assumed weight for 5 assembled boards plus packing (bare boards plus packing are 409.5 g). See shipping_weight_grid for other weights."
+  },
+  {
+   "carrier": "FedEx Express （DDP)",
+   "code": "FedEx Express DDP",
+   "usd": 41.42,
+   "transit_days": "3-5 business days",
+   "supported": true,
+   "weight_limit": "≤10000kg",
+   "goods_value_limit": null,
+   "size_limit": "≤270cm",
+   "promo_price": null,
+   "for": "5 assembled",
+   "charge_weight_g": 1000,
+   "country": "US",
+   "source": "https://cart.jlcpcb.com/quote -> POST https://cart.jlcpcb.com/api/overseas-core-platform/shoppingCart/calculateGoodsFreight replayed with totalWeight 1000 g",
+   "status": "live, weight assumed",
+   "read_utc": "2026-12-17T08:47:14Z",
+   "note": "inferred: JLC states an assembled order's charge weight only after BOM/CPL upload; 1000 g is an assumed weight for 5 assembled boards plus packing (bare boards plus packing are 409.5 g). See shipping_weight_grid for other weights."
+  },
+  {
+   "carrier": "Global Standard Direct Line",
+   "code": "HKTHZXR-RMB",
+   "usd": 25.77,
+   "transit_days": "8-10 business days",
+   "supported": true,
+   "weight_limit": "≤1.5kg",
+   "goods_value_limit": "≤$59",
+   "size_limit": "≤55x40cm",
+   "promo_price": null,
+   "for": "5 assembled",
+   "charge_weight_g": 1000,
+   "country": "US",
+   "source": "https://cart.jlcpcb.com/quote -> POST https://cart.jlcpcb.com/api/overseas-core-platform/shoppingCart/calculateGoodsFreight replayed with totalWeight 1000 g",
+   "status": "live, weight assumed",
+   "read_utc": "2026-12-17T08:47:14Z",
+   "note": "inferred: JLC states an assembled order's charge weight only after BOM/CPL upload; 1000 g is an assumed weight for 5 assembled boards plus packing (bare boards plus packing are 409.5 g). See shipping_weight_grid for other weights."
+  },
+  {
+   "carrier": "Sea Shipment",
+   "code": "SEASHIP",
+   "usd": null,
+   "transit_days": "25-35 business days",
+   "supported": false,
+   "weight_limit": "100-10000kg",
+   "goods_value_limit": null,
+   "size_limit": "",
+   "promo_price": null,
+   "for": "5 assembled",
+   "charge_weight_g": 1000,
+   "country": "US",
+   "source": "https://cart.jlcpcb.com/quote -> POST https://cart.jlcpcb.com/api/overseas-core-platform/shoppingCart/calculateGoodsFreight replayed with totalWeight 1000 g",
+   "status": "live, weight assumed",
+   "read_utc": "2026-12-17T08:47:14Z",
+   "note": "inferred: JLC states an assembled order's charge weight only after BOM/CPL upload; 1000 g is an assumed weight for 5 assembled boards plus packing (bare boards plus packing are 409.5 g). See shipping_weight_grid for other weights."
+  },
+  {
+   "carrier": "UPS Express Saver(DDP)",
+   "code": "UPS Express Saver DDP",
+   "usd": 24.82,
+   "transit_days": "2-4 business days",
+   "supported": true,
+   "weight_limit": "≤10000kg",
+   "goods_value_limit": null,
+   "size_limit": "≤270cm",
+   "promo_price": null,
+   "for": "public calculator, 0.1 kg (not this order)",
+   "charge_weight_g": 100,
+   "country": "US",
+   "source": "https://jlcpcb.com/shipping -> POST https://jlcpcb.com/api/overseas-core-platform/shoppingCart/queryOrderShippingVo {\"chargeWeight\":0.1,\"countryCode\":\"US\"}",
+   "status": "public page",
+   "read_utc": "2026-12-17T08:50:31Z"
+  },
+  {
+   "carrier": "DHL Express",
+   "code": "DHL EXPRESS",
+   "usd": 30.39,
+   "transit_days": "2-4 business days",
+   "supported": true,
+   "weight_limit": "≤10000kg",
+   "goods_value_limit": null,
+   "size_limit": "≤295x195cm",
+   "promo_price": null,
+   "for": "public calculator, 0.1 kg (not this order)",
+   "charge_weight_g": 100,
+   "country": "US",
+   "source": "https://jlcpcb.com/shipping -> POST https://jlcpcb.com/api/overseas-core-platform/shoppingCart/queryOrderShippingVo {\"chargeWeight\":0.1,\"countryCode\":\"US\"}",
+   "status": "public page",
+   "read_utc": "2026-12-17T08:50:31Z"
+  },
+  {
+   "carrier": "DHL Express (DDP)",
+   "code": "DHL Express DDP",
+   "usd": 30.39,
+   "transit_days": "2-4 business days",
+   "supported": true,
+   "weight_limit": "≤10000kg",
+   "goods_value_limit": null,
+   "size_limit": "≤295x195cm",
+   "promo_price": null,
+   "for": "public calculator, 0.1 kg (not this order)",
+   "charge_weight_g": 100,
+   "country": "US",
+   "source": "https://jlcpcb.com/shipping -> POST https://jlcpcb.com/api/overseas-core-platform/shoppingCart/queryOrderShippingVo {\"chargeWeight\":0.1,\"countryCode\":\"US\"}",
+   "status": "public page",
+   "read_utc": "2026-12-17T08:50:31Z"
+  },
+  {
+   "carrier": "FedEx Express （DDP)",
+   "code": "FedEx Express DDP",
+   "usd": 29.61,
+   "transit_days": "3-5 business days",
+   "supported": true,
+   "weight_limit": "≤10000kg",
+   "goods_value_limit": null,
+   "size_limit": "≤270cm",
+   "promo_price": null,
+   "for": "public calculator, 0.1 kg (not this order)",
+   "charge_weight_g": 100,
+   "country": "US",
+   "source": "https://jlcpcb.com/shipping -> POST https://jlcpcb.com/api/overseas-core-platform/shoppingCart/queryOrderShippingVo {\"chargeWeight\":0.1,\"countryCode\":\"US\"}",
+   "status": "public page",
+   "read_utc": "2026-12-17T08:50:31Z"
+  },
+  {
+   "carrier": "Global Standard Direct Line",
+   "code": "HKTHZXR-RMB",
+   "usd": 6.39,
+   "transit_days": "8-10 business days",
+   "supported": true,
+   "weight_limit": "≤1.5kg",
+   "goods_value_limit": "≤$59",
+   "size_limit": "≤55x40cm",
+   "promo_price": null,
+   "for": "public calculator, 0.1 kg (not this order)",
+   "charge_weight_g": 100,
+   "country": "US",
+   "source": "https://jlcpcb.com/shipping -> POST https://jlcpcb.com/api/overseas-core-platform/shoppingCart/queryOrderShippingVo {\"chargeWeight\":0.1,\"countryCode\":\"US\"}",
+   "status": "public page",
+   "read_utc": "2026-12-17T08:50:31Z"
+  },
+  {
+   "carrier": "Sea Shipment",
+   "code": "SEASHIP",
+   "usd": null,
+   "transit_days": "25-35 business days",
+   "supported": true,
+   "weight_limit": "100-10000kg",
+   "goods_value_limit": null,
+   "size_limit": "",
+   "promo_price": null,
+   "for": "public calculator, 0.1 kg (not this order)",
+   "charge_weight_g": 100,
+   "country": "US",
+   "source": "https://jlcpcb.com/shipping -> POST https://jlcpcb.com/api/overseas-core-platform/shoppingCart/queryOrderShippingVo {\"chargeWeight\":0.1,\"countryCode\":\"US\"}",
+   "status": "public page",
+   "read_utc": "2026-12-17T08:50:31Z"
+  }
+ ],
+ "shipping_weight_grid": {
+  "source": "https://cart.jlcpcb.com/quote -> POST https://cart.jlcpcb.com/api/overseas-core-platform/shoppingCart/calculateGoodsFreight",
+  "status": "live (replayed with changed totalWeight/goodsMoney)",
+  "base_body_sent_by_page": {
+   "batchNum": null,
+   "boardWeight": null,
+   "calculationCostsType": 1,
+   "goodsMoney": 40.7,
+   "pcbWeight": 0.28,
+   "specificationLength": 38,
+   "specificationWidth": 28,
+   "stencilCounts": 5,
+   "stencilLength": "166",
+   "stencilWidth": "100",
+   "totalWeight": 409.5
+  },
+  "rows": [
+   {
+    "charge_weight_g": 300,
+    "goodsMoney_sent": 40.7,
+    "read_utc": "2026-12-17T08:51:52Z",
+    "UPS Express Saver(DDP)": 24.82,
+    "DHL Express": 30.39,
+    "DHL Express (DDP)": 30.39,
+    "FedEx Express （DDP)": 29.61,
+    "Global Standard Direct Line": 10.56
+   },
+   {
+    "charge_weight_g": 409.5,
+    "goodsMoney_sent": 40.7,
+    "read_utc": "2026-12-17T08:47:04Z",
+    "UPS Express Saver(DDP)": 24.82,
+    "DHL Express": 30.39,
+    "DHL Express (DDP)": 30.39,
+    "FedEx Express （DDP)": 29.61,
+    "Global Standard Direct Line": 13.2
+   },
+   {
+    "charge_weight_g": 450,
+    "goodsMoney_sent": 40.7,
+    "read_utc": "2026-12-17T08:51:52Z",
+    "UPS Express Saver(DDP)": 24.82,
+    "DHL Express": 30.39,
+    "DHL Express (DDP)": 30.39,
+    "FedEx Express （DDP)": 29.61,
+    "Global Standard Direct Line": 14.18
+   },
+   {
+    "charge_weight_g": 500,
+    "goodsMoney_sent": 40.7,
+    "read_utc": "2026-12-17T08:51:54Z",
+    "UPS Express Saver(DDP)": 24.82,
+    "DHL Express": 30.39,
+    "DHL Express (DDP)": 30.39,
+    "FedEx Express （DDP)": 29.61,
+    "Global Standard Direct Line": 15.15
+   },
+   {
+    "charge_weight_g": 501,
+    "goodsMoney_sent": 40.7,
+    "read_utc": "2026-12-17T08:51:54Z",
+    "UPS Express Saver(DDP)": 24.82,
+    "DHL Express": 30.39,
+    "DHL Express (DDP)": 30.39,
+    "FedEx Express （DDP)": 29.61,
+    "Global Standard Direct Line": 15.15
+   },
+   {
+    "charge_weight_g": 550,
+    "goodsMoney_sent": 40.7,
+    "read_utc": "2026-12-17T08:51:55Z",
+    "UPS Express Saver(DDP)": 29.57,
+    "DHL Express": 31.77,
+    "DHL Express (DDP)": 31.77,
+    "FedEx Express （DDP)": 41.42,
+    "Global Standard Direct Line": 16.34
+   },
+   {
+    "charge_weight_g": 600,
+    "goodsMoney_sent": 40.7,
+    "read_utc": "2026-12-17T08:47:05Z",
+    "UPS Express Saver(DDP)": 29.57,
+    "DHL Express": 31.77,
+    "DHL Express (DDP)": 31.77,
+    "FedEx Express （DDP)": 41.42,
+    "Global Standard Direct Line": 17.54
+   },
+   {
+    "charge_weight_g": 800,
+    "goodsMoney_sent": 40.7,
+    "read_utc": "2026-12-17T08:47:07Z",
+    "UPS Express Saver(DDP)": 29.57,
+    "DHL Express": 31.77,
+    "DHL Express (DDP)": 31.77,
+    "FedEx Express （DDP)": 41.42,
+    "Global Standard Direct Line": 21.02
+   },
+   {
+    "charge_weight_g": 999,
+    "goodsMoney_sent": 40.7,
+    "read_utc": "2026-12-17T08:51:56Z",
+    "UPS Express Saver(DDP)": 29.57,
+    "DHL Express": 31.77,
+    "DHL Express (DDP)": 31.77,
+    "FedEx Express （DDP)": 41.42,
+    "Global Standard Direct Line": 25.77
+   },
+   {
+    "charge_weight_g": 1000,
+    "goodsMoney_sent": 40.7,
+    "read_utc": "2026-12-17T08:47:07Z",
+    "UPS Express Saver(DDP)": 29.57,
+    "DHL Express": 31.77,
+    "DHL Express (DDP)": 31.77,
+    "FedEx Express （DDP)": 41.42,
+    "Global Standard Direct Line": 25.77
+   },
+   {
+    "charge_weight_g": 1001,
+    "goodsMoney_sent": 40.7,
+    "read_utc": "2026-12-17T08:51:56Z",
+    "UPS Express Saver(DDP)": 29.57,
+    "DHL Express": 31.77,
+    "DHL Express (DDP)": 31.77,
+    "FedEx Express （DDP)": 41.42,
+    "Global Standard Direct Line": 25.77
+   },
+   {
+    "charge_weight_g": 1100,
+    "goodsMoney_sent": 40.7,
+    "read_utc": "2026-12-17T08:51:57Z",
+    "UPS Express Saver(DDP)": 35.82,
+    "DHL Express": 36.17,
+    "DHL Express (DDP)": 36.17,
+    "FedEx Express （DDP)": 46.08,
+    "Global Standard Direct Line": 28.15
+   },
+   {
+    "charge_weight_g": 1250,
+    "goodsMoney_sent": 40.7,
+    "read_utc": "2026-12-17T08:47:08Z",
+    "UPS Express Saver(DDP)": 35.82,
+    "DHL Express": 36.17,
+    "DHL Express (DDP)": 36.17,
+    "FedEx Express （DDP)": 46.08,
+    "Global Standard Direct Line": 31.72
+   },
+   {
+    "charge_weight_g": 1499,
+    "goodsMoney_sent": 40.7,
+    "read_utc": "2026-12-17T08:51:58Z",
+    "UPS Express Saver(DDP)": 35.82,
+    "DHL Express": 36.17,
+    "DHL Express (DDP)": 36.17,
+    "FedEx Express （DDP)": 46.08,
+    "Global Standard Direct Line": 37.66
+   },
+   {
+    "charge_weight_g": 1500,
+    "goodsMoney_sent": 40.7,
+    "read_utc": "2026-12-17T08:47:09Z",
+    "UPS Express Saver(DDP)": 35.82,
+    "DHL Express": 36.17,
+    "DHL Express (DDP)": 36.17,
+    "FedEx Express （DDP)": 46.08,
+    "Global Standard Direct Line": 37.66
+   },
+   {
+    "charge_weight_g": 1501,
+    "goodsMoney_sent": 40.7,
+    "read_utc": "2026-12-17T08:51:59Z",
+    "UPS Express Saver(DDP)": 35.82,
+    "DHL Express": 36.17,
+    "DHL Express (DDP)": 36.17,
+    "FedEx Express （DDP)": 46.08,
+    "Global Standard Direct Line": 37.66
+   },
+   {
+    "charge_weight_g": 1750,
+    "goodsMoney_sent": 40.7,
+    "read_utc": "2026-12-17T08:52:00Z",
+    "UPS Express Saver(DDP)": 40.29,
+    "DHL Express": 39.0,
+    "DHL Express (DDP)": 39.0,
+    "FedEx Express （DDP)": 49.61,
+    "Global Standard Direct Line": "not offered"
+   },
+   {
+    "charge_weight_g": 2000,
+    "goodsMoney_sent": 40.7,
+    "read_utc": "2026-12-17T08:47:09Z",
+    "UPS Express Saver(DDP)": 40.29,
+    "DHL Express": 39.0,
+    "DHL Express (DDP)": 39.0,
+    "FedEx Express （DDP)": 49.61,
+    "Global Standard Direct Line": "not offered"
+   },
+   {
+    "charge_weight_g": 3000,
+    "goodsMoney_sent": 40.7,
+    "read_utc": "2026-12-17T08:47:10Z",
+    "UPS Express Saver(DDP)": 42.64,
+    "DHL Express": 52.25,
+    "DHL Express (DDP)": 52.25,
+    "FedEx Express （DDP)": 66.43,
+    "Global Standard Direct Line": "not offered"
+   },
+   {
+    "charge_weight_g": 409.5,
+    "goodsMoney_sent": 59,
+    "read_utc": "2026-12-17T08:47:19Z",
+    "UPS Express Saver(DDP)": 24.82,
+    "DHL Express": 30.39,
+    "DHL Express (DDP)": 30.39,
+    "FedEx Express （DDP)": 29.61,
+    "Global Standard Direct Line": 13.2
+   },
+   {
+    "charge_weight_g": 409.5,
+    "goodsMoney_sent": 60,
+    "read_utc": "2026-12-17T08:47:20Z",
+    "UPS Express Saver(DDP)": 24.82,
+    "DHL Express": 30.39,
+    "DHL Express (DDP)": 30.39,
+    "FedEx Express （DDP)": 29.61,
+    "Global Standard Direct Line": 13.2
+   },
+   {
+    "charge_weight_g": 409.5,
+    "goodsMoney_sent": 74.83,
+    "read_utc": "2026-12-17T08:47:11Z",
+    "UPS Express Saver(DDP)": 24.82,
+    "DHL Express": 30.39,
+    "DHL Express (DDP)": 30.39,
+    "FedEx Express （DDP)": 29.61,
+    "Global Standard Direct Line": 13.2
+   },
+   {
+    "charge_weight_g": 600,
+    "goodsMoney_sent": 74.83,
+    "read_utc": "2026-12-17T08:47:13Z",
+    "UPS Express Saver(DDP)": 29.57,
+    "DHL Express": 31.77,
+    "DHL Express (DDP)": 31.77,
+    "FedEx Express （DDP)": 41.42,
+    "Global Standard Direct Line": 17.54
+   },
+   {
+    "charge_weight_g": 800,
+    "goodsMoney_sent": 74.83,
+    "read_utc": "2026-12-17T08:47:13Z",
+    "UPS Express Saver(DDP)": 29.57,
+    "DHL Express": 31.77,
+    "DHL Express (DDP)": 31.77,
+    "FedEx Express （DDP)": 41.42,
+    "Global Standard Direct Line": 21.02
+   },
+   {
+    "charge_weight_g": 1000,
+    "goodsMoney_sent": 74.83,
+    "read_utc": "2026-12-17T08:47:14Z",
+    "UPS Express Saver(DDP)": 29.57,
+    "DHL Express": 31.77,
+    "DHL Express (DDP)": 31.77,
+    "FedEx Express （DDP)": 41.42,
+    "Global Standard Direct Line": 25.77
+   },
+   {
+    "charge_weight_g": 1250,
+    "goodsMoney_sent": 74.83,
+    "read_utc": "2026-12-17T08:47:15Z",
+    "UPS Express Saver(DDP)": 35.82,
+    "DHL Express": 36.17,
+    "DHL Express (DDP)": 36.17,
+    "FedEx Express （DDP)": 46.08,
+    "Global Standard Direct Line": 31.72
+   },
+   {
+    "charge_weight_g": 1500,
+    "goodsMoney_sent": 74.83,
+    "read_utc": "2026-12-17T08:47:16Z",
+    "UPS Express Saver(DDP)": 35.82,
+    "DHL Express": 36.17,
+    "DHL Express (DDP)": 36.17,
+    "FedEx Express （DDP)": 46.08,
+    "Global Standard Direct Line": 37.66
+   },
+   {
+    "charge_weight_g": 2000,
+    "goodsMoney_sent": 74.83,
+    "read_utc": "2026-12-17T08:47:17Z",
+    "UPS Express Saver(DDP)": 40.29,
+    "DHL Express": 39.0,
+    "DHL Express (DDP)": 39.0,
+    "FedEx Express （DDP)": 49.61,
+    "Global Standard Direct Line": "not offered"
+   },
+   {
+    "charge_weight_g": 3000,
+    "goodsMoney_sent": 74.83,
+    "read_utc": "2026-12-17T08:47:18Z",
+    "UPS Express Saver(DDP)": 42.64,
+    "DHL Express": 52.25,
+    "DHL Express (DDP)": 52.25,
+    "FedEx Express （DDP)": 66.43,
+    "Global Standard Direct Line": "not offered"
+   },
+   {
+    "charge_weight_g": 409.5,
+    "goodsMoney_sent": 100,
+    "read_utc": "2026-12-17T08:47:21Z",
+    "UPS Express Saver(DDP)": 24.82,
+    "DHL Express": 30.39,
+    "DHL Express (DDP)": 30.39,
+    "FedEx Express （DDP)": 29.61,
+    "Global Standard Direct Line": 13.2
+   },
+   {
+    "charge_weight_g": 409.5,
+    "goodsMoney_sent": 150,
+    "read_utc": "2026-12-17T08:47:22Z",
+    "UPS Express Saver(DDP)": 24.82,
+    "DHL Express": 30.39,
+    "DHL Express (DDP)": 30.39,
+    "FedEx Express （DDP)": 29.61,
+    "Global Standard Direct Line": 13.2
+   },
+   {
+    "charge_weight_g": 1000,
+    "goodsMoney_sent": 150,
+    "read_utc": "2026-12-17T08:47:24Z",
+    "UPS Express Saver(DDP)": 29.57,
+    "DHL Express": 31.77,
+    "DHL Express (DDP)": 31.77,
+    "FedEx Express （DDP)": 41.42,
+    "Global Standard Direct Line": 25.77
+   },
+   {
+    "charge_weight_g": 409.5,
+    "goodsMoney_sent": 250,
+    "read_utc": "2026-12-17T08:47:22Z",
+    "UPS Express Saver(DDP)": 24.82,
+    "DHL Express": 30.39,
+    "DHL Express (DDP)": 30.39,
+    "FedEx Express （DDP)": 29.61,
+    "Global Standard Direct Line": 13.2
+   },
+   {
+    "charge_weight_g": 1000,
+    "goodsMoney_sent": 250,
+    "read_utc": "2026-12-17T08:47:25Z",
+    "UPS Express Saver(DDP)": 29.57,
+    "DHL Express": 31.77,
+    "DHL Express (DDP)": 31.77,
+    "FedEx Express （DDP)": 41.42,
+    "Global Standard Direct Line": 25.77
+   },
+   {
+    "charge_weight_g": 409.5,
+    "goodsMoney_sent": 400,
+    "read_utc": "2026-12-17T08:47:23Z",
+    "UPS Express Saver(DDP)": 24.82,
+    "DHL Express": 30.39,
+    "DHL Express (DDP)": 30.39,
+    "FedEx Express （DDP)": 29.61,
+    "Global Standard Direct Line": 13.2
+   },
+   {
+    "charge_weight_g": 1000,
+    "goodsMoney_sent": 400,
+    "read_utc": "2026-12-17T08:47:26Z",
+    "UPS Express Saver(DDP)": 29.57,
+    "DHL Express": 31.77,
+    "DHL Express (DDP)": 31.77,
+    "FedEx Express （DDP)": 41.42,
+    "Global Standard Direct Line": 25.77
+   },
+   {
+    "charge_weight_g": 409.5,
+    "goodsMoney_sent": 800,
+    "read_utc": "2026-12-17T08:47:24Z",
+    "UPS Express Saver(DDP)": 24.82,
+    "DHL Express": 30.39,
+    "DHL Express (DDP)": 30.39,
+    "FedEx Express （DDP)": 29.61,
+    "Global Standard Direct Line": 13.2
+   }
+  ],
+  "findings": [
+   "Express prices step at about 0.5, 1.0, 1.5 and 2.0 kg (501 g and 1001 g and 1501 g price like 500, 1000 and 1500 g, so JLC appears to round to 0.1 kg; inferred).",
+   "goodsMoney (order value) did not change any freight price from $40.70 to $800.",
+   "Global Standard Direct Line is listed as '≤1.5kg', '≤$59' order value and '≤55x40cm'; the estimate API still returned it at goods values above $59, so whether checkout honors it above $59 is unknown (not tested; needs sign-in).",
+   "Carrier promo seen only on the default $4 2-layer quote: Global Standard Direct Line special price $3.30, 3 uses, activityEndTime 1798646400000 (2026-12-31 00:00 GMT+8); it was not offered (specialPrice 0) on this order's quotes."
+  ]
+ },
+ "shipping_destination_note": "Neither freight call takes a postal code. countryCode US came from the site (the runner's IP; the header shows a US flag). So the rows are JLC's US prices, not specifically Provo 84602 (inferred: ZIP doesn't change JLC's price). Transit days are JLC's own 'day' strings.",
+ "us_import_tariff": {
+  "rate_pcb": 0.35,
+  "rate_smt": 0.35,
+  "rate_stencil": 0.9,
+  "what": "JLC pre-collects US import tariff on DDP shipments as a percentage of the order value, by product type: PCB 35.00%, SMT 35.00%, Stencil 90.00% (rates effective March 17, 2026).",
+  "source": [
+   "https://jlcpcb.com/news/logistics-update-us-china-tariff ('Updated on March 17, 2026'; table read as text)",
+   "https://jlcpcb.com/help/article/us-tariff-policy-faq ('Last updated on Oct 29, 2026'; same table as the image https://rs.jlcpcb.com/static/image/news/Tariff-us.png)"
+  ],
+  "read_utc": {
+   "news": "2026-12-17T08:49:03Z",
+   "faq": "2026-12-17T08:49:35Z",
+   "image": "2026-12-17T08:49:51Z"
+  },
+  "status": "public page",
+  "notes": [
+   "FAQ: 'For orders where we charges tariffs in the range of 35%-90%, we will not refund or charge the difference because the rate is average'.",
+   "FAQ: 'Provisional Tariff: 10% (effective Feb 24,2026-Jul 24，2026)'; '122 Tariff: 12.5% (New，effective July 24, 2026) (Official 122 Tariff is set at 12.5% but JLC Tariff is set at 10%)'; 'Section 301 Tariffs: 25%'; total 'About 35%~92.5%'.",
+   "FAQ: individual customers ship DDP; 'For U.S. Company Customer Orders: JLCPCB encourages DDP terms but also supports CPT (Carriage Paid To) terms'; with CPT the recipient pays import taxes at destination; EIN mandatory above $2,500 product value.",
+   "The quote page's shipping estimate does not show the tariff; it is charged at checkout (needs sign-in; not seen). Whether the base includes shipping is not stated on the pages read.",
+   "Old note (Apr 23, 2025, same news page): 'DHL Express and FedEx Express options are now restricted to corporate customers only' (the non-DDP ones); the live list still shows 'DHL Express' (non-DDP) next to the DDP lines."
+  ]
+ },
+ "pcba_fees": {
+  "source": "https://jlcpcb.com/help/article/pcb-assembly-price",
+  "page_last_updated": "Oct 22, 2026",
+  "read_utc": "2026-12-17T08:37:11Z",
+  "status": "public page",
+  "page_note": "Prices may vary slightly due to exchange rate fluctuations.",
+  "economic": {
+   "setup_fee_usd": 8.18,
+   "panel_extra_designs": "$8.18 x (number of designs -1)",
+   "stencil_usd": 1.53,
+   "pre_reflow_soldering": "1–1,000,000 joints: $0.016/joint",
+   "smt_assembly_per_joint": [
+    {
+     "joints": "1–100,000",
+     "usd": 0.0016
+    }
+   ],
+   "manual_assembly_per_joint": [
+    {
+     "joints": "1–10,000",
+     "usd": 0.0164
+    },
+    {
+     "joints": "10,001–30,000",
+     "usd": 0.015
+    },
+    {
+     "joints": "30,001–100,000",
+     "usd": 0.012
+    }
+   ],
+   "hand_soldering_labor_per_order_usd": 3.58,
+   "components": "Per system",
+   "feeder_loading_per_unique_extended_part_usd": 3.07,
+   "feeder_loading_row_text": "$3.07 Extend",
+   "basic_parts_loading_fee": "none listed (the Economic cell says only 'Extend'); FAQ: basic parts 'have already been loaded on P&P machines ... thus there's no labor cost'",
+   "preferred_extended_exempt": true,
+   "preferred_extended_read_utc": "2026-12-17T08:48:00Z",
+   "preferred_extended_source": "https://jlcpcb.com/help/article/pcb-assembly-faqs (Last updated Sep 09, 2026): 'The advantage of Preferred Extended Parts is that they are exempt from the Feeders Loading fee for Economic PCB assembly.'",
+   "large_size_fee_usd": 57.46,
+   "large_size_when": "Charged when PCB area > 650 cm² (this board: 166 cm², so not charged; inferred)",
+   "packing": "Free",
+   "xray_per_component_qty": [
+    "1–10 pcs: $1.64/pc",
+    "11–50 pcs: $0.82/pc",
+    "51–200 pcs: $0.49/pc",
+    "201–500 pcs: $0.33/pc",
+    "501–1,000 pcs: $0.25/pc",
+    "1,001–3,000 pcs: $0.16/pc",
+    "3,001–99,999 pcs: $0.082/pc"
+   ],
+   "handling_fee": "/ (not charged)",
+   "single_board_assembly_surcharge": "/ (not charged)",
+   "confirm_parts_placement_usd": 0.45,
+   "stencil_storage": "/",
+   "fixture": "/"
+  },
+  "standard": {
+   "setup_fee_usd": {
+    "single_side": 25.56,
+    "double_side": 51.12
+   },
+   "panel_extra_designs": "$25.56 x (number of designs -1) / Single-side; $51.12 x (number of designs -1) / Double-side",
+   "stencil_usd": {
+    "single_side": 8.21,
+    "double_side": 16.42
+   },
+   "pre_reflow_soldering": "1–1,000,000 joints: $0.016/joint",
+   "smt_assembly_per_joint": [
+    {
+     "joints": "1–50,000",
+     "usd": 0.0016
+    },
+    {
+     "joints": "50,001–100,000",
+     "usd": 0.0013
+    },
+    {
+     "joints": "100,001–1,000,000",
+     "usd": 0.0012
+    }
+   ],
+   "manual_assembly_per_joint": [
+    {
+     "joints": "1–10,000",
+     "usd": 0.0164
+    },
+    {
+     "joints": "10,001–30,000",
+     "usd": 0.015
+    },
+    {
+     "joints": "30,001–100,000",
+     "usd": 0.012
+    }
+   ],
+   "hand_soldering_labor_per_order_usd": 3.58,
+   "components": "Per system",
+   "feeder_loading_per_unique_part_usd": 1.53,
+   "feeder_loading_row_text": "$1.53 Basic/Extend",
+   "feeder_loading_text": "For Standard PCBA orders, all basic and extended components require feeder loading on pick-and-place machines. An additional labor fee applies.",
+   "large_size_fee_usd": 57.46,
+   "large_size_when": "Charged when PCB area > 650 cm²",
+   "packing": "$0.50 + $0.00003 × PCB Area (cm²)",
+   "xray_per_component_qty": "same tiers as Economic",
+   "handling_fee": "≥ $14.93: 'When both Economic PCBA and Standard PCBA are available for the same order, the total price difference between the two options must be at least $14.93. If the difference is less than $14.93, the shortfall is charged as a handling fee.'",
+   "single_board_assembly_surcharge_usd": 0.48,
+   "single_board_assembly_surcharge_text": "For bulk orders, a minimum SMT assembly charge of $0.48 per board applies. If the calculated assembly fee is below $0.48 per board, the difference is charged as a surcharge.",
+   "confirm_parts_placement_usd": 0.45,
+   "stencil_storage_usd": 4.93,
+   "fixture_storage_usd": 4.93,
+   "fixture_standard_rigid": "Fixture Fee: $8.21/fixture; 1–29 pcs: 2 fixtures → $16.42; 30–99 pcs: 3 fixtures → $24.63"
+  },
+  "capabilities": {
+   "source": "https://jlcpcb.com/capabilities/pcb-assembly-capabilities",
+   "read_utc": "2026-12-17T08:47:49Z",
+   "status": "public page",
+   "economic": {
+    "assembly_types": "Single sided placement (SMT/Thru-hole)",
+    "layers": "2,4,6-layers",
+    "thickness": "0.8mm - 1.6mm",
+    "single_pcb_size": "10x10mm - 470x500mm",
+    "panel_size": "10x10mm - 250x250mm",
+    "order_volume": "2 - 50 pcs",
+    "layer_stackup": "Standard stack-up only, special stack-up is not supported",
+    "gold_fingers_castellated_edge_plating": "Not Support",
+    "min_package": "0402",
+    "min_ic_pitch": "0.4mm",
+    "reflow": "255+/-5 °C （not adjustable)",
+    "build_time": "1 - 3 days",
+    "spec_table_rows_for_1.6mm_green": [
+     "Lead-Free:HASL / ENIG, Leaded:HASL / ENIG, Qty 2-50 (two rows)",
+     "ENIG, Qty 2-30 (last row)"
+    ],
+    "spec_table_note": "The table's Layer column is empty in the served HTML; reading its row order, the 1.0/1.2/1.6 mm Green rows after the 2-layer block are the 4-layer ones, so 4-layer 1.6 mm green allows lead-free HASL or ENIG at 2-50 pcs (inferred)."
+   },
+   "standard": {
+    "assembly_types": "Single & double sided placement (SMT/Thru-hole)",
+    "layers": "1 - 32 layers",
+    "thickness": "No limit",
+    "single_pcb_size": "70x70mm - 460x500mm",
+    "panel_size": "70x70mm - 250x250mm",
+    "order_volume": "2 - 80000 pcs",
+    "layer_stackup": "All stack-up",
+    "gold_fingers_castellated_edge_plating": "Support",
+    "min_package": "01005",
+    "min_ic_pitch": "0.35mm",
+    "reflow": "240+/-5 °C",
+    "build_time": "≥ 4 days"
+   },
+   "this_board_checks": {
+    "4_layer_on_economic": "yes ('2,4,6-layers')",
+    "166x100mm": "inside both ranges",
+    "through_hole": "both ('This service is available under both the Economic and Standard PCBA', THT by wave soldering)",
+    "one_side_only": "Economic is single sided only; Standard does single or double",
+    "jlc04161h_7628_on_economic": "unclear: Economic says 'Standard stack-up only, special stack-up is not supported'; whether a named JLC stackup with ±10% impedance counts as 'special' was not testable without a Gerber upload (not done)"
+   },
+   "tht_faq": {
+    "source": "https://jlcpcb.com/help/article/pcb-assembly-faqs",
+    "read_utc": "2026-12-17T08:48:00Z",
+    "text": "Cost: $3.5 hand-soldering labor fee + $0.0173 manual assembly fee per joint; Build time: SMT assembly service time + 1 more day",
+    "note": "This FAQ (Sep 09, 2026) still lists the older numbers (setup $8.00, stencil $1.50, SMT $0.0017/joint, hand-soldering $3.5, manual $0.0173/joint, '$3 per extended component'); the price page (Oct 22, 2026) is newer."
+   }
+  },
+  "baking": {
+   "source": "https://jlcpcb.com/help/article/smt-service-lead-time-overview",
+   "read_utc": "2026-12-17T08:48:00Z",
+   "text": "If advanced services such as component baking are selected, the required process time (e.g., 48 hours) is already calculated and included in the total lead time displayed in the system.",
+   "fee": "not listed on the price page (not found)"
+  },
+  "castellated_module_placement_fee": "not found on the pages read",
+  "attrition_and_minimum_quantities": "not found on the public pages read (https://jlcpcb.com/help/article/pcb-assembly-price, https://jlcpcb.com/help/article/pcb-assembly-faqs, https://jlcpcb.com/help/article/pcba-parts-sourcing-instruction, https://jlcpcb.com/help/article/bill-of-materials-for-pcb-assembly, https://jlcpcb.com/parts); JLC shows per-part minimums and attrition only at BOM matching after an upload (inferred; not seen)",
+  "parts_sourcing": {
+   "source": "https://jlcpcb.com/help/article/pcba-parts-sourcing-instruction",
+   "read_utc": "2026-12-17T08:48:02Z",
+   "global_sourcing_lead_time": "Lead time: 9-15 days",
+   "pre_order": "parts can only be selected for use in customers' assembly orders once they arrive at our warehouse"
+  },
+  "discounts_not_applied": [
+   {
+    "text": "Get Monthly SMT Coupons: $6 / $9 / $10 — No Setup Fee",
+    "source": "https://jlcpcb.com/pcb-assembly",
+    "read_utc": "2026-12-17T08:47:48Z"
+   },
+   {
+    "text": "Every customer receives $25 worth of PCB assembly coupons every month, including: $6 + $9 + $10 SMT service coupons ... $10 PCBA Coupon — Orders over $1 (EasyEDA-exported files required)",
+    "source": "https://jlcpcb.com/news/free-assembly-1-6-layer-pcb-discount-8-20-layer-pcba",
+    "read_utc": "2026-12-17T08:49:03Z"
+   },
+   {
+    "text": "Quote page shows coupon chips 'Save $20.00' and 'Save $15.00' (need sign-in; not applied)",
+    "source": "https://cart.jlcpcb.com/quote",
+    "read_utc": "2026-12-17T08:44:37Z"
+   },
+   {
+    "text": "News list item (Dec 26, 2025): 'JLCPCB's SMT monthly coupons will be adjusted from 9/9/6 to 9/9/?' ... 'change the original 9+9+6 structure to 9+9+mystery coupon'",
+    "source": "https://jlcpcb.com/news/page/8",
+    "read_utc": "2026-12-17T08:49:02Z"
+   }
+  ]
+ },
+ "lead_time": {
+  "bare_4_layer_live": {
+   "source": "https://cart.jlcpcb.com/quote -> https://cart.jlcpcb.com/api/overseas-core-platform/shoppingCart/calculationGoodsCostsNew",
+   "read_utc": "2026-12-17T08:44:37Z",
+   "status": "live",
+   "standard": "3-4 days (72 h), $0",
+   "pcba_only_option": "3 days (70 h), $0, 'PCBA Only'",
+   "fastest": "2-3 days (48 h), +$66.20; not offered once Impedance Control ±10% is picked",
+   "holiday_fields": "Each option also carries holidayFrontDesc (72 h: '5-6 days', 70 h: '5 days', 48 h: '4-5 days') with holidayStatus false today (inferred: the build times JLC shows during a holiday period)"
+  },
+  "build_time_definition": {
+   "source": "https://jlcpcb.com/help/article/what-is-the-build-time",
+   "read_utc": "2026-12-17T08:48:00Z",
+   "page_last_updated": "Nov 16, 2026",
+   "text": "Orders paid after Saturday 18:00 (GMT+8) and on public holidays will be processed on the next business day."
+  },
+  "pcba": {
+   "economic": "1 - 3 days",
+   "standard": "≥ 4 days",
+   "source": "https://jlcpcb.com/capabilities/pcb-assembly-capabilities",
+   "smt_after_pcb": "over 90% of PCB assembly orders complete the entire SMT process within 24–48 hours after PCB fabrication is finished",
+   "pcb_for_pcba": "For integrated PCBA orders (PCB + SMT assembly), we provide complimentary 24-hour PCB fabrication by default (for this 4-layer board the quote page offered '3 days PCBA Only', 70 h)",
+   "smt_expedite": "SMT expedited service is charged on a per-day basis, with a standard rate of USD 47.83 per day",
+   "new_part_library": "Component Library Creation ... typically completed within 48 hours",
+   "source2": "https://jlcpcb.com/help/article/smt-service-lead-time-overview (Last updated on Sep 09, 2026)",
+   "read_utc": {
+    "capabilities": "2026-12-17T08:47:49Z",
+    "smt_lead_time_page": "2026-12-17T08:48:00Z"
+   }
+  },
+  "jlc_holiday_notices": {
+   "status": "public page",
+   "read_utc": "2026-12-17T08:47:48Z to 2026-12-17T08:49:12Z (news list pages and notices); config read 2026-12-17T08:38:02Z",
+   "dec_2026_to_mid_jan_2027": "None posted. News list pages 1-9 (https://jlcpcb.com/news, https://jlcpcb.com/news/page/2 ... /9) read; the newest holiday notice is 'JLCPCB September & October 2026 Holiday Schedule Notice' (Sep 30, 2026). The quote page's config (GET https://cart.jlcpcb.com/api/overseas-core-platform/order/getOrderMaxDimensions) still holds last year's window, holidayStart 2026-02-10 00:00 and holidayEnd 2026-02-23 23:59:59 (GMT+8).",
+   "recent_notice": {
+    "url": "https://jlcpcb.com/news/jlcpcb-temporary-shipping-restrictions",
+    "date": "Dec 04, 2026",
+    "text": "freight vehicles will be prohibited from operating daily between 5:00 AM and 10:00 PM from December 7 to December 13, 2026 (past)"
+   },
+   "last_year_new_year": {
+    "url": "https://jlcpcb.com/news/new-years-day-holiday-schedule",
+    "date": "Dec 29, 2025",
+    "text": "Our factories will be closed for one day on January 1, 2026 ... DHL, FedEx, and EuroPacket services will be suspended on January 1–2, 2026 ... delivery times may be extended by 1–2 business days."
+   },
+   "last_year_spring_festival": {
+    "url": "https://jlcpcb.com/news/service-availability-during-the-annual-spring-festival",
+    "date": "Jan 27, 2026",
+    "text": "factory production line will be on holiday from February 16 to February 19. Production will resume on February 20 ... Build times may be extended by around 2 days during the Spring Festival holiday ... JLCPCB Pre-order Parts / Global Sourcing Parts: Unavailable from February 15 to February 23."
+   },
+   "spring_festival_2027": "Chinese New Year 2027 is Sat Feb 6, 2027 (given in the request); JLC has not posted a 2027 notice. In 2026 (New Year on Tue Feb 17, 2026) production stopped Feb 16-19, pre-order and global-sourcing parts paused Feb 15-23, and the quote config's holiday window ran Feb 10-23. The same offsets for 2027 give production off about Fri Feb 5 to Mon Feb 8, parts paused about Feb 4-12, and a holiday window about Jan 30 to Feb 12, 2027 (all inferred, not read). None of it falls in late December to mid-January.",
+   "peak_season_shipping": "Past pattern only: 'Notice of Temporary Shipping Price Increase' (Sep 20, 2024; period Sep 15, 2024 to Jan 31, 2025; https://jlcpcb.com/news/temporary-shipping-price-increase). The news list also shows a 'Notice of Temporary Shipping Price Increase' dated Dec 27, 2025 (not opened). Live prices above already reflect whatever applies today."
+  },
+  "us_holidays": {
+   "dates": [
+    "Thu 2026-12-24 (BYU holiday)",
+    "Fri 2026-12-25 (Christmas, federal holiday)",
+    "Thu 2026-12-31 (BYU holiday)",
+    "Fri 2027-01-01 (New Year's Day, federal holiday)",
+    "Mon 2027-01-18 (Martin Luther King Jr. Day; BYU holiday)"
+   ],
+   "carriers": "UPS and FedEx holiday pages refused the runner (UPS 'Access Denied'; FedEx WAF failover page); DHL's page failed with an HTTP/2 error. That carriers don't deliver on Dec 25 and Jan 1 is inferred, and the repo's desktop-lpbf/fast-track/execution-plan.md already assumes it ('carriers don't deliver on Dec 25 or Jan 1').",
+   "byu_dates_source": "desktop-lpbf/fast-track/shop/byu_orders.py (HOLIDAYS; hrs.byu.edu/holiday-schedule read via the Internet Archive on Dec 17)"
+  }
+ },
+ "byu_ordering_lag": {
+  "readme": "git show origin/claude/xy2-100-linux-20261217:desktop-lpbf/fast-track/control/xy2-100/README.md (branch tip 380df6dc, 2026-12-17T08:28:08Z)",
+  "readme_quotes": [
+   "Parts: order Dec 17-18, arrival about Dec 22-30, with the holidays and BYU's ordering lag.",
+   "Bench work: about Jan 5-12.",
+   "The PCB plan ... covers: ... JLCPCB's price for five boards, assembled against bare; the lead time, counting the holiday closures and BYU's ordering lag.",
+   "The gate, Jan 12. ... If not, put the RTC4 into a Windows PC: ... or the $414.99 OptiPlex, 3-7 days.",
+   "Coupons: with the RTC4 in hand, first coupons stay at about Jan 26-27 either way.",
+   "Option (b): the controller alone would put them at risk of a 1-2 week slip."
+  ],
+  "readme_summary": "The README gives no number of its own for the lag; it folds it into the Dec 22-30 arrival estimate and leaves the PCB lead time to pcb/.",
+  "model_in_repo": {
+   "file": "desktop-lpbf/fast-track/shop/byu_orders.py (this checkout; Sterling's comment of 2026-12-17 00:22 UTC, issue 455)",
+   "me_orders": "the office places the order one office day after approval (the same day at best), then the vendor's lead time runs. In stock at a US vendor, that is typically 2-4 business days from approval to in hand.",
+   "expected_case": "the office places orders on Thu-Fri Dec 17-18 and again from Mon Jan 4. Nothing approved after Fri Dec 18 is placed before Jan 4. 350 EB receives packages on every BYU working day, Dec 21-23 and Dec 28-30 included",
+   "closed_case": "350 EB receives nothing from Sat Dec 19 to Sun Jan 3. Packages that land then wait there until Mon Jan 4.",
+   "sterlings_card": "he places the order himself on the day he approves it. It is the only route that skips the office's queue, and it has the same $3,500 per-transaction limit.",
+   "receiving": "US Mail, FedEx, and UPS packages are delivered to BYU Mail Services at 701 E. University Parkway ... closed Dec 24-25 and Dec 31 - Jan 1",
+   "holidays": "Dec 24-25, Dec 31 - Jan 1 and Mon Jan 18, 2027; Winter classes start Jan 6, 2027"
+  }
+ },
+ "blocked": [
+  {
+   "route": "https://www.ups.com/us/en/support/shipping-support/shipping-services/holiday-schedule",
+   "result": "Access Denied (WAF); stopped",
+   "read_utc": "2026-12-17T08:53:04Z"
+  },
+  {
+   "route": "https://www.fedex.com/en-us/shipping/holiday-schedule.html",
+   "result": "FedEx WAF failover page; stopped",
+   "read_utc": "2026-12-17T08:53:04Z"
+  },
+  {
+   "route": "https://www.dhl.com/us-en/home/our-divisions/express/holiday-schedule.html",
+   "result": "HTTP/2 stream error, no page; stopped"
+  },
+  {
+   "route": "PCBA price on https://cart.jlcpcb.com/quote",
+   "result": "needs a Gerber upload ('Please upload Gerber files before proceeding to PCB Assembly'), then BOM/CPL; not done by rule"
+  },
+  {
+   "route": "checkout (tariff line, coupons, final shipping)",
+   "result": "needs sign-in; not attempted"
+  },
+  {
+   "route": "https://jlcpcb.com/help/article/shipping-methods, https://jlcpcb.com/help/article/delivery-time, https://jlcpcb.com/pcb-fabrication",
+   "result": "HTTP 404 (moved), not a bot check; https://jlcpcb.com/shipping used instead"
+  }
+ ],
+ "endpoints": [
+  {
+   "url": "https://cart.jlcpcb.com/api/overseas-core-platform/shoppingCart/calculationGoodsCostsNew",
+   "method": "POST",
+   "login": "not needed; the page sends its own session headers (a secret-key header and an XSRF header, values not recorded)",
+   "body_shape": {
+    "batchNum": null,
+    "achieveDate": "hours of the build option, e.g. 72",
+    "originOrderAchieveDateNum": "build option id",
+    "calculationCostsType": "1 PCB only, 0 with PCBA toggled",
+    "steelmeshGoodsRequest": null,
+    "pcbGoodsRequest": "{stencilLayer, stencilLength, stencilWidth, stencilCounts, stencilPly, adornPut ('LeadFree HASL-RoHS' | 'ENIG-RoHS' | 'HASL(with lead)' | 'OSP'), adornColor, charFontColor, cuprumThickness, insideCuprumThickness, adornBestrow, impedanceFlag ('yes'|'no'), impedanceTemplateCode, halfHole, goldFingerBevel, plateType, orderPlateBrandName, showTagValue, laminationLevels, testProduct, ...}",
+    "orderServiceConfigVos": "[{serviceConfigAccessId, serviceConfigShow, configOptionAccessId, configOptionShow}] (Min via hole size/diameter, Material Type, Impedance Control, Confirm Production file, ...)",
+    "smtGoodRequest": null,
+    "holidayFlag": null,
+    "editCartFlag": false
+   },
+   "response": "data.orderCountTolls {projectMoney, stencilMoney (board), adornPutMoney, dummyMoney (total), ...}, data.serviceFeeVoList, data.achieveDateList, data.pcbWeight, data.orderTotalWeight"
+  },
+  {
+   "url": "https://cart.jlcpcb.com/api/overseas-core-platform/shoppingCart/calculateGoodsFreight",
+   "method": "POST",
+   "login": "not needed (same page headers)",
+   "body_shape": {
+    "batchNum": null,
+    "boardWeight": null,
+    "calculationCostsType": 1,
+    "goodsMoney": 40.7,
+    "pcbWeight": 0.28,
+    "specificationLength": 38,
+    "specificationWidth": 28,
+    "stencilCounts": 5,
+    "stencilLength": "166",
+    "stencilWidth": "100",
+    "totalWeight": 409.5
+   },
+   "response": "data.orderShippingVoList [{showOptions, options, cost, day, weightLimit, priceLimit, lengthLimit, specialPrice, support, countryCode}]"
+  },
+  {
+   "url": "https://cart.jlcpcb.com/api/overseas-core-platform/shoppingCart/getImpedanceTemplateSettings",
+   "method": "POST",
+   "body_shape": {
+    "plateType": 1,
+    "cuprumThickness": 1,
+    "insideCuprumThickness": 0.5,
+    "stencilLayer": 4,
+    "stencilPly": 1.6,
+    "delamination": false
+   },
+   "response": "stackup templates (templateName, impedanceTemplateCode, layers, compressionThickness)"
+  },
+  {
+   "url": "https://jlcpcb.com/api/overseas-core-platform/shoppingCart/queryOrderShippingVo",
+   "method": "POST",
+   "body_shape": {
+    "chargeWeight": 0.1,
+    "countryCode": "US"
+   },
+   "response": "same option list as the freight call",
+   "page": "https://jlcpcb.com/shipping"
+  },
+  {
+   "url": "https://cart.jlcpcb.com/api/overseas-core-platform/order/getOrderMaxDimensions",
+   "method": "GET",
+   "response": "config incl. holidayStart/holidayEnd (ms epoch)"
+  }
+ ],
+ "notes": [
+  "Bare-board numbers are the quote page's own (UI text and API agree).",
+  "Shipping is per order, not per board: the 409.5 g charge weight is for all 5 boards plus packing.",
+  "DDP shipping lines exclude the tariff; budget 35% of the order value on top for DDP (PCB and SMT rate), per https://jlcpcb.com/help/article/us-tariff-policy-faq.",
+  "The price page (Oct 22, 2026) and the PCBA FAQ (Sep 09, 2026) disagree on the PCBA fees; the price page is newer and is the one used in pcba_fees.",
+  "Economic PCBA: 4-layer allowed, but only a 'standard stack-up'; Standard PCBA has 'All stack-up'. If the board needs JLC04161H-7628 with ±10% impedance, plan on Standard PCBA unless JLC's page accepts it as Economic at upload (not tested).",
+  "The quote page sent the board as stencilLength 166, stencilWidth 100 (first box 166, second box 100); the price depends on the area, so the order of the two doesn't matter here (inferred).",
+  "No coupon, promo or first-order discount was applied anywhere here."
+ ]
+}

@@ -1,0 +1,1306 @@
+{
+ "what": "Electric (capacitive) coupling from FT-1's neighbors onto the scan controller at P3 (model); the magnetic side is in interference.json",
+ "position": "P3",
+ "xy2_cable_m": 2.42,
+ "laser_cable_m": 1.35,
+ "assumptions": {
+  "cables": "capacitance2d.py's per-meter values for cables 40 mm above grounded metal (on the wooden bench top), interpolated in the gap along the real route; surface gap = axis distance - 8 mm",
+  "lumped": "as capacitance2d.py: GND_H held by 4.7 nF + 60 pF, head receivers 1.5 kOhm, braid 15 mOhm/m + 1 nH/m over the whole cable, pigtail 50 nH, 2 % imbalance (estimates)",
+  "board": "wire 50 mm over grounded metal, radius 0.7 mm; field at the box's nearest point, no image cancellation (bound); exposed area = outer-layer track length x (width + 2 x 0.25 mm) from the routed board; the box's E-field shielding at 0.35 / t_r",
+  "thresholds": "as interference.py"
+ },
+ "geometry_P3": [
+  {
+   "cable": "xy2",
+   "what": "XY2-100 cable, RTC4 SCAN HEAD (DB-25) to the head's DIGITAL IN (DB-25), shielded twisted pairs",
+   "length_m": 2.27,
+   "source": "CAD",
+   "to_box_mm": 113.0,
+   "to_xy2_cable_min_mm": 0.0,
+   "xy2_cable_within_50mm_m": 2.34,
+   "xy2_cable_within_100mm_m": 2.4,
+   "to_laser_cable_min_mm": 25.0,
+   "laser_cable_within_50mm_m": 0.25,
+   "laser_cable_within_100mm_m": 0.38
+  },
+  {
+   "cable": "pm15",
+   "what": "+-15 V cable, the cabinet's HDR-150-15 pair to the head's POWER IN (DB-9), 3 x 1.5 mm2 + shield",
+   "length_m": 1.93,
+   "source": "CAD",
+   "to_box_mm": 271.0,
+   "to_xy2_cable_min_mm": 15.0,
+   "xy2_cable_within_50mm_m": 1.52,
+   "xy2_cable_within_100mm_m": 1.58,
+   "to_laser_cable_min_mm": 235.0,
+   "laser_cable_within_50mm_m": 0.0,
+   "laser_cable_within_100mm_m": 0.0
+  },
+  {
+   "cable": "hose #2",
+   "what": "Head cooling water in hose, \u00d86 PU (L7)",
+   "length_m": 1.61,
+   "source": "CAD",
+   "to_box_mm": 395.0,
+   "to_xy2_cable_min_mm": 105.0,
+   "xy2_cable_within_50mm_m": 0.0,
+   "xy2_cable_within_100mm_m": 0.0,
+   "to_laser_cable_min_mm": 546.0,
+   "laser_cable_within_50mm_m": 0.0,
+   "laser_cable_within_100mm_m": 0.0
+  },
+  {
+   "cable": "hose #3",
+   "what": "Head cooling water out hose, \u00d86 PU (L7)",
+   "length_m": 1.57,
+   "source": "CAD",
+   "to_box_mm": 398.0,
+   "to_xy2_cable_min_mm": 105.0,
+   "xy2_cable_within_50mm_m": 0.0,
+   "xy2_cable_within_100mm_m": 0.0,
+   "to_laser_cable_min_mm": 550.0,
+   "laser_cable_within_50mm_m": 0.0,
+   "laser_cable_within_100mm_m": 0.0
+  },
+  {
+   "cable": "hose #4",
+   "what": "Head purge air hose, \u00d86 PU (L7)",
+   "length_m": 1.63,
+   "source": "CAD",
+   "to_box_mm": 402.0,
+   "to_xy2_cable_min_mm": 94.0,
+   "xy2_cable_within_50mm_m": 0.0,
+   "xy2_cable_within_100mm_m": 0.01,
+   "to_laser_cable_min_mm": 555.0,
+   "laser_cable_within_50mm_m": 0.0,
+   "laser_cable_within_100mm_m": 0.0
+  },
+  {
+   "cable": "laser",
+   "what": "Laser control cable, RTC4 LASER (DE-9) to the laser's control socket (DB-25), shielded",
+   "length_m": 1.19,
+   "source": "CAD",
+   "to_box_mm": 108.0,
+   "to_xy2_cable_min_mm": 25.0,
+   "xy2_cable_within_50mm_m": 0.2,
+   "xy2_cable_within_100mm_m": 0.33,
+   "to_laser_cable_min_mm": 0.0,
+   "laser_cable_within_50mm_m": 1.26,
+   "laser_cable_within_100mm_m": 1.32
+  },
+  {
+   "cable": "mains_pc",
+   "what": "Mains cord to the PC (IEC C13, 18 AWG)",
+   "length_m": 0.4,
+   "source": "CAD",
+   "to_box_mm": 98.0,
+   "to_xy2_cable_min_mm": 41.0,
+   "xy2_cable_within_50mm_m": 0.06,
+   "xy2_cable_within_100mm_m": 0.29,
+   "to_laser_cable_min_mm": 28.0,
+   "laser_cable_within_50mm_m": 0.09,
+   "laser_cable_within_100mm_m": 0.38
+  },
+  {
+   "cable": "mains_cab",
+   "what": "Mains cord into the cabinet (14 AWG SJOOW, 3 conductors)",
+   "length_m": 0.7,
+   "source": "CAD",
+   "to_box_mm": 288.0,
+   "to_xy2_cable_min_mm": 52.0,
+   "xy2_cable_within_50mm_m": 0.0,
+   "xy2_cable_within_100mm_m": 0.12,
+   "to_laser_cable_min_mm": 134.0,
+   "laser_cable_within_50mm_m": 0.0,
+   "laser_cable_within_100mm_m": 0.0
+  },
+  {
+   "cable": "eth",
+   "what": "Ethernet, the PC to the Pi node (Cat 6 S/FTP patch cable)",
+   "length_m": 0.25,
+   "source": "CAD",
+   "to_box_mm": 147.0,
+   "to_xy2_cable_min_mm": 79.0,
+   "xy2_cable_within_50mm_m": 0.0,
+   "xy2_cable_within_100mm_m": 0.19,
+   "to_laser_cable_min_mm": 63.0,
+   "laser_cable_within_50mm_m": 0.0,
+   "laser_cable_within_100mm_m": 0.15
+  },
+  {
+   "cable": "station",
+   "what": "Interlock-station cable: E-stop (2 x NC + 1 NC to K1), key switch, RESET, lamp; 12 x 0.5 mm2, oil-resistant",
+   "length_m": 1.38,
+   "source": "CAD",
+   "to_box_mm": 94.0,
+   "to_xy2_cable_min_mm": 153.0,
+   "xy2_cable_within_50mm_m": 0.0,
+   "xy2_cable_within_100mm_m": 0.0,
+   "to_laser_cable_min_mm": 152.0,
+   "laser_cable_within_50mm_m": 0.0,
+   "laser_cable_within_100mm_m": 0.0
+  },
+  {
+   "cable": "stack",
+   "what": "Stack-light cable, 5 x 0.5 mm2 (red, amber, green, buzzer, 0 V)",
+   "length_m": 1.1,
+   "source": "CAD",
+   "to_box_mm": 125.0,
+   "to_xy2_cable_min_mm": 56.0,
+   "xy2_cable_within_50mm_m": 0.0,
+   "xy2_cable_within_100mm_m": 0.96,
+   "to_laser_cable_min_mm": 76.0,
+   "laser_cable_within_50mm_m": 0.0,
+   "laser_cable_within_100mm_m": 0.12
+  },
+  {
+   "cable": "interlock",
+   "what": "Laser interlock cable, the G9SE's outputs (13-14, 23-24) to the laser's INTERLOCK, 4 x 0.5 mm2 + shield",
+   "length_m": 1.24,
+   "source": "CAD",
+   "to_box_mm": 184.0,
+   "to_xy2_cable_min_mm": 80.0,
+   "xy2_cable_within_50mm_m": 0.0,
+   "xy2_cable_within_100mm_m": 0.12,
+   "to_laser_cable_min_mm": 20.0,
+   "laser_cable_within_50mm_m": 0.1,
+   "laser_cable_within_100mm_m": 0.24
+  },
+  {
+   "cable": "heater #12",
+   "what": "Heater and thermocouple harness: 4 x 1.5 mm2 heater pairs + 2 type K pairs (shielded) in a sleeve",
+   "length_m": 1.34,
+   "source": "CAD",
+   "to_box_mm": 103.0,
+   "to_xy2_cable_min_mm": 75.0,
+   "xy2_cable_within_50mm_m": 0.0,
+   "xy2_cable_within_100mm_m": 0.26,
+   "to_laser_cable_min_mm": 114.0,
+   "laser_cable_within_50mm_m": 0.0,
+   "laser_cable_within_100mm_m": 0.0
+  },
+  {
+   "cable": "heater #13",
+   "what": "Well-block heater and TC cable, back-wall gland to the cabinet (H2)",
+   "length_m": 0.73,
+   "source": "CAD",
+   "to_box_mm": 268.0,
+   "to_xy2_cable_min_mm": 15.0,
+   "xy2_cable_within_50mm_m": 0.1,
+   "xy2_cable_within_100mm_m": 0.26,
+   "to_laser_cable_min_mm": 179.0,
+   "laser_cable_within_50mm_m": 0.0,
+   "laser_cable_within_100mm_m": 0.0
+  },
+  {
+   "cable": "fan",
+   "what": "Fan cable, 2 x 0.5 mm2",
+   "length_m": 0.63,
+   "source": "CAD",
+   "to_box_mm": 269.0,
+   "to_xy2_cable_min_mm": 25.0,
+   "xy2_cable_within_50mm_m": 0.09,
+   "xy2_cable_within_100mm_m": 0.27,
+   "to_laser_cable_min_mm": 182.0,
+   "laser_cable_within_50mm_m": 0.0,
+   "laser_cable_within_100mm_m": 0.0
+  },
+  {
+   "cable": "zaber48",
+   "what": "Zaber 48 V cord, on from motion-powder's part to the PS14S-48V37's DC boot (C5)",
+   "length_m": 1.23,
+   "source": "CAD",
+   "to_box_mm": 493.0,
+   "to_xy2_cable_min_mm": 405.0,
+   "xy2_cable_within_50mm_m": 0.0,
+   "xy2_cable_within_100mm_m": 0.0,
+   "to_laser_cable_min_mm": 122.0,
+   "laser_cable_within_50mm_m": 0.0,
+   "laser_cable_within_100mm_m": 0.0
+  },
+  {
+   "cable": "zaber_ac",
+   "what": "Zaber AC cord, IEC C13 to NEMA 5-15P (C5)",
+   "length_m": 0.24,
+   "source": "CAD",
+   "to_box_mm": 908.0,
+   "to_xy2_cable_min_mm": 833.0,
+   "xy2_cable_within_50mm_m": 0.0,
+   "xy2_cable_within_100mm_m": 0.0,
+   "to_laser_cable_min_mm": 619.0,
+   "laser_cable_within_50mm_m": 0.0,
+   "laser_cable_within_100mm_m": 0.0
+  },
+  {
+   "cable": "tc_ext #17",
+   "what": "Type K extension cable, window ring patch to the MCC 134 ch0 (C7)",
+   "length_m": 0.46,
+   "source": "CAD",
+   "to_box_mm": 318.0,
+   "to_xy2_cable_min_mm": 215.0,
+   "xy2_cable_within_50mm_m": 0.0,
+   "xy2_cable_within_100mm_m": 0.0,
+   "to_laser_cable_min_mm": 397.0,
+   "laser_cable_within_50mm_m": 0.0,
+   "laser_cable_within_100mm_m": 0.0
+  },
+  {
+   "cable": "tc_ext #18",
+   "what": "Type K extension cable, beam tube patch to the MCC 134 ch1 (C7)",
+   "length_m": 0.46,
+   "source": "CAD",
+   "to_box_mm": 312.0,
+   "to_xy2_cable_min_mm": 190.0,
+   "xy2_cable_within_50mm_m": 0.0,
+   "xy2_cable_within_100mm_m": 0.0,
+   "to_laser_cable_min_mm": 383.0,
+   "laser_cable_within_50mm_m": 0.0,
+   "laser_cable_within_100mm_m": 0.0
+  },
+  {
+   "cable": "mains_inside",
+   "what": "route estimated in interference.py (not drawn in the CAD)",
+   "length_m": 1.26,
+   "source": "estimate",
+   "to_box_mm": 371.0,
+   "to_xy2_cable_min_mm": 110.0,
+   "xy2_cable_within_50mm_m": 0.0,
+   "xy2_cable_within_100mm_m": 0.0,
+   "to_laser_cable_min_mm": 252.0,
+   "laser_cable_within_50mm_m": 0.0,
+   "laser_cable_within_100mm_m": 0.0
+  },
+  {
+   "cable": "heater_inside",
+   "what": "route estimated in interference.py (not drawn in the CAD)",
+   "length_m": 0.89,
+   "source": "estimate",
+   "to_box_mm": 371.0,
+   "to_xy2_cable_min_mm": 133.0,
+   "xy2_cable_within_50mm_m": 0.0,
+   "xy2_cable_within_100mm_m": 0.0,
+   "to_laser_cable_min_mm": 274.0,
+   "laser_cable_within_50mm_m": 0.0,
+   "laser_cable_within_100mm_m": 0.0
+  },
+  {
+   "cable": "laser_mains",
+   "what": "route estimated in interference.py (not drawn in the CAD)",
+   "length_m": 0.26,
+   "source": "estimate",
+   "to_box_mm": 1099.0,
+   "to_xy2_cable_min_mm": 867.0,
+   "xy2_cable_within_50mm_m": 0.0,
+   "xy2_cable_within_100mm_m": 0.0,
+   "to_laser_cable_min_mm": 382.0,
+   "laser_cable_within_50mm_m": 0.0,
+   "laser_cable_within_100mm_m": 0.0
+  },
+  {
+   "cable": "chiller_cord",
+   "what": "route estimated in interference.py (not drawn in the CAD)",
+   "length_m": 0.58,
+   "source": "estimate",
+   "to_box_mm": 695.0,
+   "to_xy2_cable_min_mm": 835.0,
+   "xy2_cable_within_50mm_m": 0.0,
+   "xy2_cable_within_100mm_m": 0.0,
+   "to_laser_cable_min_mm": 835.0,
+   "laser_cable_within_50mm_m": 0.0,
+   "laser_cable_within_100mm_m": 0.0
+  }
+ ],
+ "aggressors": [
+  {
+   "key": "mains_cab",
+   "label": "Cabinet mains cord (CAD)",
+   "dV_V": 2000.0,
+   "rise_s": 5e-09,
+   "carried_on": "both conductors (common-mode burst)",
+   "basis": "IEC 61000-4-4 level 3 EFT burst, 2 kV / 5 ns, as the bound for contact arcs elsewhere on the circuit (test level, not a measurement)",
+   "distance_to_box_mm": 288.0,
+   "board": {
+    "E_at_box_V_per_m": 1399.1,
+    "f_Hz": 70000000.0,
+    "box_SE_E_dB": 20.8,
+    "nets": {
+     "rs422_board": {
+      "V_open": 0.000151,
+      "V_box": 1.38e-05
+     },
+     "clock": {
+      "V_open": 0.000303,
+      "V_box": 2.77e-05
+     },
+     "analog_board": {
+      "V_open": 0.0278,
+      "V_box": 0.00254
+     },
+     "gate_board": {
+      "V_open": 0.00989,
+      "V_box": 0.000904
+     },
+     "gate_logic": {
+      "V_open": 0.00507,
+      "V_box": 0.000464
+     },
+     "wd_rc": {
+      "V_open": 7.85e-05,
+      "V_box": 7.18e-06
+     },
+     "heartbeat": {
+      "V_open": 0.00734,
+      "V_box": 0.000671
+     },
+     "permit_rc": {
+      "V_open": 2.52e-07,
+      "V_box": 2.31e-08
+     },
+     "dwell_filter": {
+      "V_open": 0.000122,
+      "V_box": 1.12e-05
+     }
+    }
+   },
+   "xy2_cable": {
+    "min_gap_mm": 45.3,
+    "run_within_100mm_m": 0.14,
+    "C_to_cable_pF": 0.1101,
+    "C_to_braid_pF": 0.1168,
+    "Vcm_unshielded_bound_V": 137.0,
+    "Vcm_unshielded_V": 0.0457,
+    "Vcm_braid_pigtail_V": 0.491,
+    "Vcm_braid_360_V": 0.0243,
+    "Vdm_unshielded_V": 0.000915,
+    "Vdm_unshielded_bound_V": 2.74,
+    "Vdm_braid_360_V": 0.000486
+   },
+   "laser_cable": {
+    "min_gap_mm": 126.5,
+    "run_within_100mm_m": 0.0,
+    "C_to_cable_pF": 0.0071,
+    "C_to_braid_pF": 0.0075,
+    "Vcm_unshielded_bound_V": 5.8,
+    "Vcm_unshielded_V": 0.156,
+    "Vcm_braid_pigtail_V": 0.0307,
+    "Vcm_braid_360_V": 0.000866,
+    "Vdm_unshielded_V": 0.00311,
+    "Vdm_unshielded_bound_V": 0.116,
+    "Vdm_braid_360_V": 1.73e-05,
+    "Vdm_seen_by_the_gate_input_V": 7.77e-07
+   }
+  },
+  {
+   "key": "station",
+   "label": "Interlock-station cable (CAD): K1's coil through the E-stop",
+   "dV_V": 500.0,
+   "rise_s": 5e-08,
+   "carried_on": "one conductor",
+   "basis": "K1's 24 VDC coil broken by the E-stop's contact with no suppressor: a showering arc, ~500 V / 50 ns (estimate)",
+   "distance_to_box_mm": 94.0,
+   "board": {
+    "E_at_box_V_per_m": 1072.0,
+    "f_Hz": 7000000.0,
+    "box_SE_E_dB": 40.8,
+    "nets": {
+     "rs422_board": {
+      "V_open": 1.16e-05,
+      "V_box": 1.06e-07
+     },
+     "clock": {
+      "V_open": 2.33e-05,
+      "V_box": 2.13e-07
+     },
+     "analog_board": {
+      "V_open": 0.0191,
+      "V_box": 0.000175
+     },
+     "gate_board": {
+      "V_open": 0.00258,
+      "V_box": 2.36e-05
+     },
+     "gate_logic": {
+      "V_open": 0.000388,
+      "V_box": 3.55e-06
+     },
+     "wd_rc": {
+      "V_open": 6.01e-05,
+      "V_box": 5.49e-07
+     },
+     "heartbeat": {
+      "V_open": 0.000562,
+      "V_box": 5.14e-06
+     },
+     "permit_rc": {
+      "V_open": 1.93e-07,
+      "V_box": 1.77e-09
+     },
+     "dwell_filter": {
+      "V_open": 9.14e-05,
+      "V_box": 8.36e-07
+     }
+    }
+   },
+   "xy2_cable": {
+    "min_gap_mm": 145.2,
+    "run_within_100mm_m": 0.0,
+    "C_to_cable_pF": 0.0031,
+    "C_to_braid_pF": 0.0033,
+    "Vcm_unshielded_bound_V": 0.445,
+    "Vcm_unshielded_V": 0.000323,
+    "Vcm_braid_pigtail_V": 3.57e-05,
+    "Vcm_braid_360_V": 2.79e-06,
+    "Vdm_unshielded_V": 6.46e-06,
+    "Vdm_unshielded_bound_V": 0.00889,
+    "Vdm_braid_360_V": 5.57e-08
+   },
+   "laser_cable": {
+    "min_gap_mm": 144.0,
+    "run_within_100mm_m": 0.0,
+    "C_to_cable_pF": 0.0049,
+    "C_to_braid_pF": 0.0051,
+    "Vcm_unshielded_bound_V": 0.467,
+    "Vcm_unshielded_V": 0.0262,
+    "Vcm_braid_pigtail_V": 5.38e-05,
+    "Vcm_braid_360_V": 2.43e-06,
+    "Vdm_unshielded_V": 0.000524,
+    "Vdm_unshielded_bound_V": 0.00935,
+    "Vdm_braid_360_V": 4.86e-08,
+    "Vdm_seen_by_the_gate_input_V": 1.31e-06
+   }
+  },
+  {
+   "key": "stack",
+   "label": "Stack-light cable (CAD)",
+   "dV_V": 24.0,
+   "rise_s": 2e-08,
+   "carried_on": "one conductor",
+   "basis": "relay contact closing on the 24 V lamps: 24 V / 20 ns (estimate)",
+   "distance_to_box_mm": 125.0,
+   "board": {
+    "E_at_box_V_per_m": 38.8,
+    "f_Hz": 17500000.0,
+    "box_SE_E_dB": 32.8,
+    "nets": {
+     "rs422_board": {
+      "V_open": 1.05e-06,
+      "V_box": 2.4e-08
+     },
+     "clock": {
+      "V_open": 2.11e-06,
+      "V_box": 4.81e-08
+     },
+     "analog_board": {
+      "V_open": 0.000744,
+      "V_box": 1.7e-05
+     },
+     "gate_board": {
+      "V_open": 0.000178,
+      "V_box": 4.07e-06
+     },
+     "gate_logic": {
+      "V_open": 3.52e-05,
+      "V_box": 8.04e-07
+     },
+     "wd_rc": {
+      "V_open": 2.18e-06,
+      "V_box": 4.98e-08
+     },
+     "heartbeat": {
+      "V_open": 5.09e-05,
+      "V_box": 1.16e-06
+     },
+     "permit_rc": {
+      "V_open": 7e-09,
+      "V_box": 1.6e-10
+     },
+     "dwell_filter": {
+      "V_open": 3.36e-06,
+      "V_box": 7.68e-08
+     }
+    }
+   },
+   "xy2_cable": {
+    "min_gap_mm": 48.3,
+    "run_within_100mm_m": 1.0,
+    "C_to_cable_pF": 0.6634,
+    "C_to_braid_pF": 0.7037,
+    "Vcm_unshielded_bound_V": 0.958,
+    "Vcm_unshielded_V": 0.0033,
+    "Vcm_braid_pigtail_V": 0.00224,
+    "Vcm_braid_360_V": 0.000133,
+    "Vdm_unshielded_V": 6.61e-05,
+    "Vdm_unshielded_bound_V": 0.0192,
+    "Vdm_braid_360_V": 2.65e-06
+   },
+   "laser_cable": {
+    "min_gap_mm": 68.5,
+    "run_within_100mm_m": 0.14,
+    "C_to_cable_pF": 0.0605,
+    "C_to_braid_pF": 0.0641,
+    "Vcm_unshielded_bound_V": 0.438,
+    "Vcm_unshielded_V": 0.0159,
+    "Vcm_braid_pigtail_V": 0.000199,
+    "Vcm_braid_360_V": 6.75e-06,
+    "Vdm_unshielded_V": 0.000318,
+    "Vdm_unshielded_bound_V": 0.00876,
+    "Vdm_braid_360_V": 1.35e-07,
+    "Vdm_seen_by_the_gate_input_V": 3.18e-07
+   }
+  },
+  {
+   "key": "interlock",
+   "label": "Laser interlock cable (CAD): the G9SE's outputs",
+   "dV_V": 24.0,
+   "rise_s": 2e-08,
+   "carried_on": "one conductor",
+   "basis": "safety-relay contact edge, 24 V / 20 ns (estimate; it switches rarely)",
+   "distance_to_box_mm": 184.0,
+   "board": {
+    "E_at_box_V_per_m": 26.3,
+    "f_Hz": 17500000.0,
+    "box_SE_E_dB": 32.8,
+    "nets": {
+     "rs422_board": {
+      "V_open": 7.13e-07,
+      "V_box": 1.63e-08
+     },
+     "clock": {
+      "V_open": 1.43e-06,
+      "V_box": 3.26e-08
+     },
+     "analog_board": {
+      "V_open": 0.000504,
+      "V_box": 1.15e-05
+     },
+     "gate_board": {
+      "V_open": 0.000121,
+      "V_box": 2.76e-06
+     },
+     "gate_logic": {
+      "V_open": 2.39e-05,
+      "V_box": 5.45e-07
+     },
+     "wd_rc": {
+      "V_open": 1.48e-06,
+      "V_box": 3.38e-08
+     },
+     "heartbeat": {
+      "V_open": 3.45e-05,
+      "V_box": 7.89e-07
+     },
+     "permit_rc": {
+      "V_open": 4.75e-09,
+      "V_box": 1.09e-10
+     },
+     "dwell_filter": {
+      "V_open": 2.28e-06,
+      "V_box": 5.21e-08
+     }
+    }
+   },
+   "xy2_cable": {
+    "min_gap_mm": 72.0,
+    "run_within_100mm_m": 0.19,
+    "C_to_cable_pF": 0.0897,
+    "C_to_braid_pF": 0.095,
+    "Vcm_unshielded_bound_V": 0.382,
+    "Vcm_unshielded_V": 0.000447,
+    "Vcm_braid_pigtail_V": 0.000303,
+    "Vcm_braid_360_V": 1.79e-05,
+    "Vdm_unshielded_V": 8.93e-06,
+    "Vdm_unshielded_bound_V": 0.00763,
+    "Vdm_braid_360_V": 3.58e-07
+   },
+   "laser_cable": {
+    "min_gap_mm": 11.9,
+    "run_within_100mm_m": 0.24,
+    "C_to_cable_pF": 0.5171,
+    "C_to_braid_pF": 0.5691,
+    "Vcm_unshielded_bound_V": 6.1,
+    "Vcm_unshielded_V": 0.136,
+    "Vcm_braid_pigtail_V": 0.00177,
+    "Vcm_braid_360_V": 5.99e-05,
+    "Vdm_unshielded_V": 0.00272,
+    "Vdm_unshielded_bound_V": 0.122,
+    "Vdm_braid_360_V": 1.2e-06,
+    "Vdm_seen_by_the_gate_input_V": 2.72e-06
+   }
+  },
+  {
+   "key": "heater_1",
+   "label": "Bed heater harness (CAD)",
+   "dV_V": 24.0,
+   "rise_s": 1e-05,
+   "carried_on": "one conductor",
+   "basis": "the D1D20 DC SSR switching 24 V in ~10 us (estimate)",
+   "distance_to_box_mm": 103.0,
+   "board": {
+    "E_at_box_V_per_m": 47.0,
+    "f_Hz": 34999.99999999999,
+    "box_SE_E_dB": 86.8,
+    "nets": {
+     "rs422_board": {
+      "V_open": 2.54e-09,
+      "V_box": 1.16e-13
+     },
+     "clock": {
+      "V_open": 5.09e-09,
+      "V_box": 2.33e-13
+     },
+     "analog_board": {
+      "V_open": 1.91e-05,
+      "V_box": 8.74e-10
+     },
+     "gate_board": {
+      "V_open": 5.85e-07,
+      "V_box": 2.68e-11
+     },
+     "gate_logic": {
+      "V_open": 8.51e-08,
+      "V_box": 3.89e-12
+     },
+     "wd_rc": {
+      "V_open": 2.24e-06,
+      "V_box": 1.02e-10
+     },
+     "heartbeat": {
+      "V_open": 1.23e-07,
+      "V_box": 5.63e-12
+     },
+     "permit_rc": {
+      "V_open": 8.47e-09,
+      "V_box": 3.87e-13
+     },
+     "dwell_filter": {
+      "V_open": 4.1e-07,
+      "V_box": 1.88e-11
+     }
+    }
+   },
+   "xy2_cable": {
+    "min_gap_mm": 67.0,
+    "run_within_100mm_m": 0.35,
+    "C_to_cable_pF": 0.101,
+    "C_to_braid_pF": 0.1069,
+    "Vcm_unshielded_bound_V": 0.464,
+    "Vcm_unshielded_V": 0.000272,
+    "Vcm_braid_pigtail_V": 1.07e-08,
+    "Vcm_braid_360_V": 9.37e-09,
+    "Vdm_unshielded_V": 5.45e-06,
+    "Vdm_unshielded_bound_V": 0.00927,
+    "Vdm_braid_360_V": 1.87e-10
+   },
+   "laser_cable": {
+    "min_gap_mm": 105.8,
+    "run_within_100mm_m": 0.0,
+    "C_to_cable_pF": 0.02,
+    "C_to_braid_pF": 0.0212,
+    "Vcm_unshielded_bound_V": 0.101,
+    "Vcm_unshielded_V": 0.000481,
+    "Vcm_braid_pigtail_V": 1.29e-09,
+    "Vcm_braid_360_V": 1.04e-09,
+    "Vdm_unshielded_V": 9.62e-06,
+    "Vdm_unshielded_bound_V": 0.00203,
+    "Vdm_braid_360_V": 2.07e-11,
+    "Vdm_seen_by_the_gate_input_V": 4.81e-06
+   }
+  },
+  {
+   "key": "heater_2",
+   "label": "Well-block heater cable, H2 (CAD)",
+   "dV_V": 24.0,
+   "rise_s": 1e-05,
+   "carried_on": "one conductor",
+   "basis": "as the bed harness",
+   "distance_to_box_mm": 268.0,
+   "board": {
+    "E_at_box_V_per_m": 18.0,
+    "f_Hz": 34999.99999999999,
+    "box_SE_E_dB": 86.8,
+    "nets": {
+     "rs422_board": {
+      "V_open": 9.76e-10,
+      "V_box": 4.46e-14
+     },
+     "clock": {
+      "V_open": 1.96e-09,
+      "V_box": 8.94e-14
+     },
+     "analog_board": {
+      "V_open": 7.34e-06,
+      "V_box": 3.36e-10
+     },
+     "gate_board": {
+      "V_open": 2.25e-07,
+      "V_box": 1.03e-11
+     },
+     "gate_logic": {
+      "V_open": 3.27e-08,
+      "V_box": 1.49e-12
+     },
+     "wd_rc": {
+      "V_open": 8.61e-07,
+      "V_box": 3.93e-11
+     },
+     "heartbeat": {
+      "V_open": 4.73e-08,
+      "V_box": 2.16e-12
+     },
+     "permit_rc": {
+      "V_open": 3.25e-09,
+      "V_box": 1.49e-13
+     },
+     "dwell_filter": {
+      "V_open": 1.58e-07,
+      "V_box": 7.2e-12
+     }
+    }
+   },
+   "xy2_cable": {
+    "min_gap_mm": 7.0,
+    "run_within_100mm_m": 0.28,
+    "C_to_cable_pF": 0.6135,
+    "C_to_braid_pF": 0.7005,
+    "Vcm_unshielded_bound_V": 8.7,
+    "Vcm_unshielded_V": 0.00166,
+    "Vcm_braid_pigtail_V": 6.98e-08,
+    "Vcm_braid_360_V": 6.14e-08,
+    "Vdm_unshielded_V": 3.31e-05,
+    "Vdm_unshielded_bound_V": 0.174,
+    "Vdm_braid_360_V": 1.23e-09
+   },
+   "laser_cable": {
+    "min_gap_mm": 170.8,
+    "run_within_100mm_m": 0.0,
+    "C_to_cable_pF": 0.0046,
+    "C_to_braid_pF": 0.0048,
+    "Vcm_unshielded_bound_V": 0.00775,
+    "Vcm_unshielded_V": 0.00011,
+    "Vcm_braid_pigtail_V": 2.95e-10,
+    "Vcm_braid_360_V": 2.37e-10,
+    "Vdm_unshielded_V": 2.21e-06,
+    "Vdm_unshielded_bound_V": 0.000155,
+    "Vdm_braid_360_V": 4.75e-12,
+    "Vdm_seen_by_the_gate_input_V": 1.11e-06
+   }
+  },
+  {
+   "key": "zaber48",
+   "label": "Zaber 48 V cord (CAD)",
+   "dV_V": 1.0,
+   "rise_s": 1e-06,
+   "carried_on": "one conductor",
+   "basis": "DC; the stepper drives are inside the stages, so the cord carries only ~1 V of ripple edges (estimate)",
+   "distance_to_box_mm": 493.0,
+   "board": {
+    "E_at_box_V_per_m": 0.4,
+    "f_Hz": 350000.0,
+    "box_SE_E_dB": 66.8,
+    "nets": {
+     "rs422_board": {
+      "V_open": 2.21e-10,
+      "V_box": 1.01e-13
+     },
+     "clock": {
+      "V_open": 4.44e-10,
+      "V_box": 2.03e-13
+     },
+     "analog_board": {
+      "V_open": 1.65e-06,
+      "V_box": 7.56e-10
+     },
+     "gate_board": {
+      "V_open": 5.1e-08,
+      "V_box": 2.33e-11
+     },
+     "gate_logic": {
+      "V_open": 7.41e-09,
+      "V_box": 3.39e-12
+     },
+     "wd_rc": {
+      "V_open": 2.26e-08,
+      "V_box": 1.03e-11
+     },
+     "heartbeat": {
+      "V_open": 1.07e-08,
+      "V_box": 4.9e-12
+     },
+     "permit_rc": {
+      "V_open": 7.37e-11,
+      "V_box": 3.37e-14
+     },
+     "dwell_filter": {
+      "V_open": 2.26e-08,
+      "V_box": 1.03e-11
+     }
+    }
+   },
+   "xy2_cable": {
+    "min_gap_mm": 397.5,
+    "run_within_100mm_m": 0.0,
+    "C_to_cable_pF": 0.0,
+    "C_to_braid_pF": 0.0,
+    "Vcm_unshielded_bound_V": 4.09e-08,
+    "Vcm_unshielded_V": 3.09e-11,
+    "Vcm_braid_pigtail_V": 1.47e-14,
+    "Vcm_braid_360_V": 6.42e-15,
+    "Vdm_unshielded_V": 6.18e-13,
+    "Vdm_unshielded_bound_V": 8.17e-10,
+    "Vdm_braid_360_V": 1.28e-16
+   },
+   "laser_cable": {
+    "min_gap_mm": 114.2,
+    "run_within_100mm_m": 0.0,
+    "C_to_cable_pF": 0.0074,
+    "C_to_braid_pF": 0.0078,
+    "Vcm_unshielded_bound_V": 0.00303,
+    "Vcm_unshielded_V": 4.96e-05,
+    "Vcm_braid_pigtail_V": 5.61e-10,
+    "Vcm_braid_360_V": 1.69e-10,
+    "Vdm_unshielded_V": 9.93e-07,
+    "Vdm_unshielded_bound_V": 6.06e-05,
+    "Vdm_braid_360_V": 3.39e-12,
+    "Vdm_seen_by_the_gate_input_V": 4.96e-08
+   }
+  },
+  {
+   "key": "pm15",
+   "label": "+-15 V head cable (CAD)",
+   "dV_V": 0.5,
+   "rise_s": 1e-06,
+   "carried_on": "one conductor",
+   "basis": "DC from the HDR-150-15s; ~0.5 V of load steps when the galvos accelerate (estimate)",
+   "distance_to_box_mm": 271.0,
+   "board": {
+    "E_at_box_V_per_m": 0.4,
+    "f_Hz": 350000.0,
+    "box_SE_E_dB": 66.8,
+    "nets": {
+     "rs422_board": {
+      "V_open": 2.01e-10,
+      "V_box": 9.19e-14
+     },
+     "clock": {
+      "V_open": 4.03e-10,
+      "V_box": 1.84e-13
+     },
+     "analog_board": {
+      "V_open": 1.5e-06,
+      "V_box": 6.87e-10
+     },
+     "gate_board": {
+      "V_open": 4.63e-08,
+      "V_box": 2.12e-11
+     },
+     "gate_logic": {
+      "V_open": 6.73e-09,
+      "V_box": 3.08e-12
+     },
+     "wd_rc": {
+      "V_open": 2.05e-08,
+      "V_box": 9.37e-12
+     },
+     "heartbeat": {
+      "V_open": 9.74e-09,
+      "V_box": 4.45e-12
+     },
+     "permit_rc": {
+      "V_open": 6.7e-11,
+      "V_box": 3.06e-14
+     },
+     "dwell_filter": {
+      "V_open": 2.05e-08,
+      "V_box": 9.38e-12
+     }
+    }
+   },
+   "xy2_cable": {
+    "min_gap_mm": 7.0,
+    "run_within_100mm_m": 1.58,
+    "C_to_cable_pF": 9.1734,
+    "C_to_braid_pF": 10.6511,
+    "Vcm_unshielded_bound_V": 0.181,
+    "Vcm_unshielded_V": 0.00089,
+    "Vcm_braid_pigtail_V": 4.72e-07,
+    "Vcm_braid_360_V": 2.06e-07,
+    "Vdm_unshielded_V": 1.78e-05,
+    "Vdm_unshielded_bound_V": 0.00363,
+    "Vdm_braid_360_V": 4.12e-09
+   },
+   "laser_cable": {
+    "min_gap_mm": 227.2,
+    "run_within_100mm_m": 0.0,
+    "C_to_cable_pF": 0.0002,
+    "C_to_braid_pF": 0.0002,
+    "Vcm_unshielded_bound_V": 1.73e-05,
+    "Vcm_unshielded_V": 7.6e-07,
+    "Vcm_braid_pigtail_V": 8.54e-12,
+    "Vcm_braid_360_V": 2.58e-12,
+    "Vdm_unshielded_V": 1.52e-08,
+    "Vdm_unshielded_bound_V": 3.47e-07,
+    "Vdm_braid_360_V": 5.16e-14,
+    "Vdm_seen_by_the_gate_input_V": 7.6e-10
+   }
+  },
+  {
+   "key": "zaber_ac",
+   "label": "Zaber AC cord (CAD)",
+   "dV_V": 2000.0,
+   "rise_s": 5e-09,
+   "carried_on": "both conductors (common-mode burst)",
+   "basis": "EFT bound as the cabinet's cord",
+   "distance_to_box_mm": 908.0,
+   "board": {
+    "E_at_box_V_per_m": 444.1,
+    "f_Hz": 70000000.0,
+    "box_SE_E_dB": 20.8,
+    "nets": {
+     "rs422_board": {
+      "V_open": 4.81e-05,
+      "V_box": 4.39e-06
+     },
+     "clock": {
+      "V_open": 9.63e-05,
+      "V_box": 8.81e-06
+     },
+     "analog_board": {
+      "V_open": 0.00882,
+      "V_box": 0.000807
+     },
+     "gate_board": {
+      "V_open": 0.00314,
+      "V_box": 0.000287
+     },
+     "gate_logic": {
+      "V_open": 0.00161,
+      "V_box": 0.000147
+     },
+     "wd_rc": {
+      "V_open": 2.49e-05,
+      "V_box": 2.28e-06
+     },
+     "heartbeat": {
+      "V_open": 0.00233,
+      "V_box": 0.000213
+     },
+     "permit_rc": {
+      "V_open": 8.01e-08,
+      "V_box": 7.32e-09
+     },
+     "dwell_filter": {
+      "V_open": 3.87e-05,
+      "V_box": 3.54e-06
+     }
+    }
+   },
+   "xy2_cable": {
+    "min_gap_mm": 825.6,
+    "run_within_100mm_m": 0.0,
+    "C_to_cable_pF": 0.0,
+    "C_to_braid_pF": 0.0,
+    "Vcm_unshielded_bound_V": 5.6e-12,
+    "Vcm_unshielded_V": 3.35e-15,
+    "Vcm_braid_pigtail_V": 3.51e-14,
+    "Vcm_braid_360_V": 1.73e-15,
+    "Vdm_unshielded_V": 6.7e-17,
+    "Vdm_unshielded_bound_V": 1.12e-13,
+    "Vdm_braid_360_V": 3.46e-17
+   },
+   "laser_cable": {
+    "min_gap_mm": 611.3,
+    "run_within_100mm_m": 0.0,
+    "C_to_cable_pF": 0.0,
+    "C_to_braid_pF": 0.0,
+    "Vcm_unshielded_bound_V": 2.7e-08,
+    "Vcm_unshielded_V": 5.38e-10,
+    "Vcm_braid_pigtail_V": 1.04e-10,
+    "Vcm_braid_360_V": 2.95e-12,
+    "Vdm_unshielded_V": 1.08e-11,
+    "Vdm_unshielded_bound_V": 5.41e-10,
+    "Vdm_braid_360_V": 5.89e-14,
+    "Vdm_seen_by_the_gate_input_V": 2.7e-15
+   }
+  },
+  {
+   "key": "laser_mains",
+   "label": "Laser mains cord (route estimated)",
+   "dV_V": 2000.0,
+   "rise_s": 5e-09,
+   "carried_on": "both conductors (common-mode burst)",
+   "basis": "EFT bound as the cabinet's cord",
+   "distance_to_box_mm": 1099.0,
+   "board": {
+    "E_at_box_V_per_m": 366.8,
+    "f_Hz": 70000000.0,
+    "box_SE_E_dB": 20.8,
+    "nets": {
+     "rs422_board": {
+      "V_open": 3.97e-05,
+      "V_box": 3.63e-06
+     },
+     "clock": {
+      "V_open": 7.96e-05,
+      "V_box": 7.28e-06
+     },
+     "analog_board": {
+      "V_open": 0.00729,
+      "V_box": 0.000666
+     },
+     "gate_board": {
+      "V_open": 0.00259,
+      "V_box": 0.000237
+     },
+     "gate_logic": {
+      "V_open": 0.00133,
+      "V_box": 0.000122
+     },
+     "wd_rc": {
+      "V_open": 2.06e-05,
+      "V_box": 1.88e-06
+     },
+     "heartbeat": {
+      "V_open": 0.00192,
+      "V_box": 0.000176
+     },
+     "permit_rc": {
+      "V_open": 6.62e-08,
+      "V_box": 6.05e-09
+     },
+     "dwell_filter": {
+      "V_open": 3.2e-05,
+      "V_box": 2.92e-06
+     }
+    }
+   },
+   "xy2_cable": {
+    "min_gap_mm": 859.1,
+    "run_within_100mm_m": 0.0,
+    "C_to_cable_pF": 0.0,
+    "C_to_braid_pF": 0.0,
+    "Vcm_unshielded_bound_V": 1.48e-12,
+    "Vcm_unshielded_V": 1.12e-15,
+    "Vcm_braid_pigtail_V": 1.17e-14,
+    "Vcm_braid_360_V": 5.79e-16,
+    "Vdm_unshielded_V": 2.24e-17,
+    "Vdm_unshielded_bound_V": 2.97e-14,
+    "Vdm_braid_360_V": 1.16e-17
+   },
+   "laser_cable": {
+    "min_gap_mm": 375.6,
+    "run_within_100mm_m": 0.0,
+    "C_to_cable_pF": 0.0,
+    "C_to_braid_pF": 0.0,
+    "Vcm_unshielded_bound_V": 0.000304,
+    "Vcm_unshielded_V": 8.5e-06,
+    "Vcm_braid_pigtail_V": 1.66e-06,
+    "Vcm_braid_360_V": 4.69e-08,
+    "Vdm_unshielded_V": 1.7e-07,
+    "Vdm_unshielded_bound_V": 6.09e-06,
+    "Vdm_braid_360_V": 9.38e-10,
+    "Vdm_seen_by_the_gate_input_V": 4.25e-11
+   }
+  },
+  {
+   "key": "chiller_cord",
+   "label": "Chiller mains cord (position estimated)",
+   "dV_V": 2000.0,
+   "rise_s": 5e-09,
+   "carried_on": "both conductors (common-mode burst)",
+   "basis": "EFT bound; the compressor's own relay is the likeliest real source",
+   "distance_to_box_mm": 695.0,
+   "board": {
+    "E_at_box_V_per_m": 579.7,
+    "f_Hz": 70000000.0,
+    "box_SE_E_dB": 20.8,
+    "nets": {
+     "rs422_board": {
+      "V_open": 6.27e-05,
+      "V_box": 5.74e-06
+     },
+     "clock": {
+      "V_open": 0.000126,
+      "V_box": 1.15e-05
+     },
+     "analog_board": {
+      "V_open": 0.0115,
+      "V_box": 0.00105
+     },
+     "gate_board": {
+      "V_open": 0.0041,
+      "V_box": 0.000375
+     },
+     "gate_logic": {
+      "V_open": 0.0021,
+      "V_box": 0.000192
+     },
+     "wd_rc": {
+      "V_open": 3.25e-05,
+      "V_box": 2.97e-06
+     },
+     "heartbeat": {
+      "V_open": 0.00304,
+      "V_box": 0.000278
+     },
+     "permit_rc": {
+      "V_open": 1.05e-07,
+      "V_box": 9.56e-09
+     },
+     "dwell_filter": {
+      "V_open": 5.05e-05,
+      "V_box": 4.62e-06
+     }
+    }
+   },
+   "xy2_cable": {
+    "min_gap_mm": 828.9,
+    "run_within_100mm_m": 0.0,
+    "C_to_cable_pF": 0.0,
+    "C_to_braid_pF": 0.0,
+    "Vcm_unshielded_bound_V": 4.91e-12,
+    "Vcm_unshielded_V": 7.6e-16,
+    "Vcm_braid_pigtail_V": 7.95e-15,
+    "Vcm_braid_360_V": 3.93e-16,
+    "Vdm_unshielded_V": 1.52e-17,
+    "Vdm_unshielded_bound_V": 9.82e-14,
+    "Vdm_braid_360_V": 7.85e-18
+   },
+   "laser_cable": {
+    "min_gap_mm": 829.0,
+    "run_within_100mm_m": 0.0,
+    "C_to_cable_pF": 0.0,
+    "C_to_braid_pF": 0.0,
+    "Vcm_unshielded_bound_V": 4.89e-12,
+    "Vcm_unshielded_V": 3.84e-14,
+    "Vcm_braid_pigtail_V": 7.4e-15,
+    "Vcm_braid_360_V": 2.09e-16,
+    "Vdm_unshielded_V": 7.69e-16,
+    "Vdm_unshielded_bound_V": 9.78e-14,
+    "Vdm_braid_360_V": 4.18e-18,
+    "Vdm_seen_by_the_gate_input_V": 1.92e-19
+   }
+  }
+ ],
+ "worst_board": {
+  "rs422_board": {
+   "thr_V": 0.2,
+   "V_open": 0.000151,
+   "V_box": 1.38e-05,
+   "worst_source": "mains_cab",
+   "margin_dB_open": 62.4,
+   "margin_dB_box": 83.2,
+   "exposed_area_mm2": 3.1,
+   "node": "SP3485 driver output ~20 ohm (estimate); the pair's own and pad capacitance"
+  },
+  "clock": {
+   "thr_V": 0.4,
+   "V_open": 0.000303,
+   "V_box": 2.77e-05,
+   "worst_source": "mains_cab",
+   "margin_dB_open": 62.4,
+   "margin_dB_box": 83.2,
+   "exposed_area_mm2": 2.4,
+   "node": "Pico and CA-IS3741 outputs ~50 ohm (estimate)"
+  },
+  "analog_board": {
+   "thr_V": 0.1,
+   "V_open": 0.0278,
+   "V_box": 0.00254,
+   "worst_source": "mains_cab",
+   "margin_dB_open": 11.1,
+   "margin_dB_box": 31.9,
+   "exposed_area_mm2": 15.3,
+   "node": "the gain-4 stage's input side: Rf || Rg = 7.5 kOhm with C44 22 pF + ~5 pF stray; the output side (OPA_OUT, AOUT) is driven through 49.9 ohm and is far quieter"
+  },
+  "gate_board": {
+   "thr_V": 1.0,
+   "V_open": 0.00989,
+   "V_box": 0.000904,
+   "worst_source": "mains_cab",
+   "margin_dB_open": 40.1,
+   "margin_dB_box": 60.9,
+   "exposed_area_mm2": 14.1,
+   "node": "NGATE: the 6N137's open collector with its 1 kOhm pull-up, ~15 pF (data sheet + est.)"
+  },
+  "gate_logic": {
+   "thr_V": 0.4,
+   "V_open": 0.00507,
+   "V_box": 0.000464,
+   "worst_source": "mains_cab",
+   "margin_dB_open": 37.9,
+   "margin_dB_box": 58.7,
+   "exposed_area_mm2": 40.9,
+   "node": "LVC gate outputs ~50 ohm (estimate)"
+  },
+  "wd_rc": {
+   "thr_V": 0.013,
+   "V_open": 7.85e-05,
+   "V_box": 7.18e-06,
+   "worst_source": "mains_cab",
+   "margin_dB_open": 44.4,
+   "margin_dB_box": 65.2,
+   "exposed_area_mm2": 6.3,
+   "node": "U10's timing node: 30.1 kOhm and 1.0 nF (spec.md)"
+  },
+  "heartbeat": {
+   "thr_V": 0.4,
+   "V_open": 0.00734,
+   "V_box": 0.000671,
+   "worst_source": "mains_cab",
+   "margin_dB_open": 34.7,
+   "margin_dB_box": 55.5,
+   "exposed_area_mm2": 59.2,
+   "node": "Pico GPIO output ~50 ohm (estimate)"
+  },
+  "permit_rc": {
+   "thr_V": 0.013,
+   "V_open": 2.52e-07,
+   "V_box": 2.31e-08,
+   "worst_source": "mains_cab",
+   "margin_dB_open": 94.3,
+   "margin_dB_box": 115.0,
+   "exposed_area_mm2": 20.4,
+   "node": "U52's timing node: 100 kOhm and 1 uF (spec.md)"
+  },
+  "dwell_filter": {
+   "thr_V": 1.0,
+   "V_open": 0.000122,
+   "V_box": 1.12e-05,
+   "worst_source": "mains_cab",
+   "margin_dB_open": 78.3,
+   "margin_dB_box": 99.0,
+   "exposed_area_mm2": 9.9,
+   "node": "R62 1 kOhm, C63 1 nF (spec.md)"
+  }
+ },
+ "worst_xy2_cable": {
+  "Vcm_unshielded_bound_V": {
+   "V": 137.0,
+   "source": "mains_cab"
+  },
+  "Vcm_unshielded_V": {
+   "V": 0.0457,
+   "source": "mains_cab"
+  },
+  "Vcm_braid_pigtail_V": {
+   "V": 0.491,
+   "source": "mains_cab"
+  },
+  "Vcm_braid_360_V": {
+   "V": 0.0243,
+   "source": "mains_cab"
+  },
+  "Vdm_unshielded_V": {
+   "V": 0.000915,
+   "source": "mains_cab"
+  },
+  "Vdm_unshielded_bound_V": {
+   "V": 2.74,
+   "source": "mains_cab"
+  },
+  "Vdm_braid_360_V": {
+   "V": 0.000486,
+   "source": "mains_cab"
+  }
+ }
+}
