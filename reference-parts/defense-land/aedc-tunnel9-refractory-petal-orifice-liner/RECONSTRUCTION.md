@@ -1,6 +1,6 @@
 # AEDC Hypervelocity Wind Tunnel 9 petal orifice liner (refractory metal, laser powder bed fusion): reconstruction
 
-Liner of the orifice between the two burst diaphragms that serve as Tunnel 9's fast-acting main valve: when the diaphragms burst they open ('petal') into this liner, which sees gas at several thousand degrees on every high-Mach run (S1, S4). Facility hardware for hypersonic ground testing, not flight or weapon hardware.
+Liner of the orifice between the two burst diaphragms that serve as Tunnel 9's high-speed valve (S5). Burst diaphragms open in petals, which the name suggests this orifice receives (our reading). It sees gas at several thousand degrees, up to about 3,000 F, in very cyclic high-pressure, high-temperature service on high-Mach runs (S4, S5). Facility hardware for hypersonic ground testing, not flight or weapon hardware.
 
 Catalog row `aedc-tunnel9-refractory-petal-orifice-liner` in [`../catalog.md`](../catalog.md). Process LPBF (laser powder bed fusion), material Refractory metal (alloy not stated). **Fidelity B**: outside and inside diameters and length are stated by the Air Force (S4, 'around' 3 in, 2 in and nominally 3 in); the four-lobed flared entry, the step and the small radial port are read from the public-domain close-up (S4) and are proportions, not stated dimensions.
 
@@ -12,10 +12,11 @@ Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its 
 
 | Id | Source | License | Used for |
 |---|---|---|---|
-| S1 | [Building upon success: Tunnel 9 team looks to take 3D printing program to next dimension](https://www.aftc.af.mil/News/Article/3129652/building-upon-success-tunnel-9-team-looks-to-take-3d-printing-program-to-next-d/) (Air Force Test Center (aftc.af.mil), 2022-08) | US-gov public domain | the part's role in Tunnel 9's double-diaphragm valve and its size |
+| S1 | [Building upon success: Tunnel 9 team looks to take 3D printing program to next dimension](https://www.aftc.af.mil/News/Article/3129652/building-upon-success-tunnel-9-team-looks-to-take-3d-printing-program-to-next-d/) (Air Force Test Center (aftc.af.mil), 2022-08) | US-gov public domain | the same story as S5; this page refuses the runner (HTTP 403, also through a university network tunnel), so it is read from its DVIDS copy (S5) |
 | S2 | [US Air Force explores hypersonics 3D printing at Arnold's base](https://3dprint.com/293433/us-air-force-explores-hypersonics-3d-printing-at-arnolds-base/) (3DPrint.com, 2022) | copyrighted, cited only | second account of the size and material |
 | S3 | [Tunnel 9 team adopts metal 3D printing for high Mach applications](https://www.metal-am.com/tunnel-9-teams-adopts-metal-3d-printing-for-high-mach-applications/) (Metal AM magazine, 2022) | copyrighted, cited only | laser powder bed fusion |
 | S4 | [DVIDS photo 7370509: close-up of an additively manufactured petal orifice liner (U.S. Air Force photo)](https://www.dvidshub.net/image/7370509/building-upon-success-tunnel-9-team-looks-take-3d-printing-program-next-dimension) (DVIDS, 2022-08) | US-gov public domain (not committed) | caption: 'refractive metal part', 'around 3 inches' OD, 'around 2 inches' ID, 'nominally 3 inches in length', reaches several thousand degrees; the photo looks down the bore: a faceted, four-lobed flared entry, a step into the round bore and one small radial port in the bore wall |
+| S5 | [Building upon success, Tunnel 9 team looks to take 3D printing program to next dimension (DVIDS news 427263, the AEDC story in full)](https://www.dvidshub.net/news/427263/building-upon-success-tunnel-9-team-looks-take-3d-printing-program-next-dimension) (Arnold Engineering Development Complex, via DVIDS, 2022-08-15) | US-gov public domain | the role: 'situated between the two burst diaphragms that Tunnel 9 uses to act as a high-speed valve', 'integral to high Mach number tunnel runs'; laser-powder bed fusion of a refractory metal, from an R&D project launched in February 2020 with two contractor teams; 'very cyclic, high-pressure and -temperature conditions', 'up to 3,000 degrees Fahrenheit'; it 'has outperformed its wrought-built counterpart that has been used for decades' |
 
 No third-party image that is not public domain or openly licensed is committed; such sources are cited above by link and figure.
 
@@ -44,7 +45,7 @@ No third-party image that is not public domain or openly licensed is committed; 
 
 - a thick-walled refractory ring, about 3 in OD x 2 in ID x 3 in long (S4)
 - a flared, lobed entry at one end and a small port in the bore (S4 photo)
-- made by laser powder bed fusion (S3)
+- made by laser powder bed fusion (S5)
 
 ## Still guessed
 

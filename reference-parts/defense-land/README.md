@@ -24,7 +24,8 @@ at commit [`561a5fa`](https://github.com/vertical-cloud-lab/aerospace-am-referen
 already in that catalog are left out here.
 
 **Sources.** Every source is public, and copyrighted photos are linked, not copied. Many news and agency pages refuse
-the runner. Those were read from their Internet Archive copies where one exists, and the source's note says so. The
+the runner. Those were read from their Internet Archive copies where one exists, or from DVIDS, which carries many
+Army and Air Force stories in full, and the source's note says so. The
 few still marked as read through a search summary have no archived copy, or their copy holds only the page frame.
 Edison searches (`edison/`) found leads; each part's facts come from the primary or press sources the row cites.
 
@@ -246,7 +247,10 @@ found:
 - **Outside the field:** a Pusan National University LPBF Inconel 718 nozzle, hot fired to measure emissivity. It
   is a bipropellant thruster test, not test-facility hardware;
 - **Not confirmed:** NASA Langley's additively manufactured titanium wind-tunnel balances, with no stated
-  hypersonic use, and Texas A&M's variable Mach 5-8 nozzle, not stated to be printed.
+  hypersonic use, and Texas A&M's variable Mach 5-8 nozzle, not stated to be printed;
+- **Not reported as used:** Tunnel 9's printed particle separator, the next part after the petal orifice liner.
+  In August 2022 AEDC hoped to use it in a test program from about September; no later report says it was
+  finished or run ([DVIDS story](https://www.dvidshub.net/news/427263/building-upon-success-tunnel-9-team-looks-take-3d-printing-program-next-dimension)).
 
 It found no printed part for any arc heater or arc jet facility.
 

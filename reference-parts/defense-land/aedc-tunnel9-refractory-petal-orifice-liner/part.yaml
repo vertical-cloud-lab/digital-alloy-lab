@@ -1,7 +1,7 @@
 slug: aedc-tunnel9-refractory-petal-orifice-liner
 part: AEDC Hypervelocity Wind Tunnel 9 petal orifice liner (refractory metal, laser powder bed fusion)
 catalog_id: aedc-tunnel9-refractory-petal-orifice-liner
-generated_utc: '2026-12-17T22:02:49Z'
+generated_utc: '2026-12-18T14:30:46Z'
 fidelity:
   grade: B
   reason: outside and inside diameters and length are stated by the Air Force (S4, 'around' 3 in, 2 in and nominally
@@ -18,7 +18,8 @@ sources:
     date: 2022-08
     url: https://www.aftc.af.mil/News/Article/3129652/building-upon-success-tunnel-9-team-looks-to-take-3d-printing-program-to-next-d/
     license: US-gov public domain
-    used_for: the part's role in Tunnel 9's double-diaphragm valve and its size
+    used_for: the same story as S5; this page refuses the runner (HTTP 403, also through a university network tunnel),
+      so it is read from its DVIDS copy (S5)
   S2:
     title: US Air Force explores hypersonics 3D printing at Arnold's base
     org: 3DPrint.com
@@ -42,6 +43,18 @@ sources:
     used_for: 'caption: ''refractive metal part'', ''around 3 inches'' OD, ''around 2 inches'' ID, ''nominally 3
       inches in length'', reaches several thousand degrees; the photo looks down the bore: a faceted, four-lobed
       flared entry, a step into the round bore and one small radial port in the bore wall'
+  S5:
+    title: Building upon success, Tunnel 9 team looks to take 3D printing program to next dimension (DVIDS news
+      427263, the AEDC story in full)
+    org: Arnold Engineering Development Complex, via DVIDS
+    date: '2022-08-15'
+    url: https://www.dvidshub.net/news/427263/building-upon-success-tunnel-9-team-looks-take-3d-printing-program-next-dimension
+    license: US-gov public domain
+    used_for: 'the role: ''situated between the two burst diaphragms that Tunnel 9 uses to act as a high-speed valve'',
+      ''integral to high Mach number tunnel runs''; laser-powder bed fusion of a refractory metal, from an R&D project
+      launched in February 2020 with two contractor teams; ''very cyclic, high-pressure and -temperature conditions'',
+      ''up to 3,000 degrees Fahrenheit''; it ''has outperformed its wrought-built counterpart that has been used
+      for decades'''
 dimensions:
   od:
     value: 76.19999999999999
@@ -89,7 +102,7 @@ plausible_features:
 pins_down:
 - a thick-walled refractory ring, about 3 in OD x 2 in ID x 3 in long (S4)
 - a flared, lobed entry at one end and a small port in the bore (S4 photo)
-- made by laser powder bed fusion (S3)
+- made by laser powder bed fusion (S5)
 still_guessed:
 - the refractory alloy
 - the lobe count and exact flare profile

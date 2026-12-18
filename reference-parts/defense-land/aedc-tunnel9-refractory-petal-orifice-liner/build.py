@@ -17,7 +17,8 @@ S = [
     Source("S1", "Building upon success: Tunnel 9 team looks to take 3D printing program to next dimension",
            "Air Force Test Center (aftc.af.mil)", "2022-08",
            "https://www.aftc.af.mil/News/Article/3129652/building-upon-success-tunnel-9-team-looks-to-take-3d-printing-program-to-next-d/",
-           "US-gov public domain", "the part's role in Tunnel 9's double-diaphragm valve and its size"),
+           "US-gov public domain", "the same story as S5; this page refuses the runner (HTTP 403, also through a "
+           "university network tunnel), so it is read from its DVIDS copy (S5)"),
     Source("S2", "US Air Force explores hypersonics 3D printing at Arnold's base", "3DPrint.com", "2022",
            "https://3dprint.com/293433/us-air-force-explores-hypersonics-3d-printing-at-arnolds-base/",
            "copyrighted, cited only", "second account of the size and material"),
@@ -31,6 +32,15 @@ S = [
            "caption: 'refractive metal part', 'around 3 inches' OD, 'around 2 inches' ID, 'nominally 3 inches in "
            "length', reaches several thousand degrees; the photo looks down the bore: a faceted, four-lobed flared "
            "entry, a step into the round bore and one small radial port in the bore wall"),
+    Source("S5", "Building upon success, Tunnel 9 team looks to take 3D printing program to next dimension (DVIDS "
+           "news 427263, the AEDC story in full)", "Arnold Engineering Development Complex, via DVIDS", "2022-08-15",
+           "https://www.dvidshub.net/news/427263/building-upon-success-tunnel-9-team-looks-take-3d-printing-program-next-dimension",
+           "US-gov public domain",
+           "the role: 'situated between the two burst diaphragms that Tunnel 9 uses to act as a high-speed valve', "
+           "'integral to high Mach number tunnel runs'; laser-powder bed fusion of a refractory metal, from an R&D "
+           "project launched in February 2020 with two contractor teams; 'very cyclic, high-pressure and "
+           "-temperature conditions', 'up to 3,000 degrees Fahrenheit'; it 'has outperformed its wrought-built "
+           "counterpart that has been used for decades'"),
 ]
 d = {
     "od": Dim(3.0 * IN, "S4 caption, 'around 3 inches' outside diameter (stated)", "+-5 %"),
@@ -75,12 +85,13 @@ part = Part(
     sources=S, dims=d,
     plausible=["the lobes as a square-section loft blending into the bore", "the port's position and the flare depth"],
     pins_down=["a thick-walled refractory ring, about 3 in OD x 2 in ID x 3 in long (S4)", "a flared, lobed entry at "
-               "one end and a small port in the bore (S4 photo)", "made by laser powder bed fusion (S3)"],
+               "one end and a small port in the bore (S4 photo)", "made by laser powder bed fusion (S5)"],
     still_guessed=["the refractory alloy", "the lobe count and exact flare profile", "any features at the hidden end"],
     min_wall=(OD - fd) / 2, min_hole=v("port_d"), section_axis="y", view=(0.8, -1.0, 1.4),
-    role="Liner of the orifice between the two burst diaphragms that serve as Tunnel 9's fast-acting main valve: "
-         "when the diaphragms burst they open ('petal') into this liner, which sees gas at several thousand degrees "
-         "on every high-Mach run (S1, S4). Facility hardware for hypersonic ground testing, not flight or weapon "
+    role="Liner of the orifice between the two burst diaphragms that serve as Tunnel 9's high-speed valve (S5). "
+         "Burst diaphragms open in petals, which the name suggests this orifice receives (our reading). It sees gas "
+         "at several thousand degrees, up to about 3,000 F, in very cyclic high-pressure, high-temperature service "
+         "on high-Mach runs (S4, S5). Facility hardware for hypersonic ground testing, not flight or weapon "
          "hardware.",
     method="""
 1. The size is stated in the Air Force's photo caption (S4): about 3 in outside diameter, 2 in inside diameter and
