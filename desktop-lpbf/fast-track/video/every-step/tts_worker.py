@@ -82,7 +82,7 @@ def main():
             time.sleep(45)
             continue
         batch = todo[:a.batch]
-        with es.heavy_slot("tts worker"):
+        with es.heavy_slot("tts worker", slots=3):   # a third slot only narration may take: it is the critical path
             t0 = time.time()
             secs = 0.0
             for n, s in batch:

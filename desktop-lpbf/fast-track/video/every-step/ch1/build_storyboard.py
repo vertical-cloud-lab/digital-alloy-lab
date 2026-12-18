@@ -653,7 +653,7 @@ def onelines(c: dict) -> dict:
     return {
         "L1": ("laser.png", "The laser: a used 400 W IPG, from OCO",
                "The laser is a used I P G Y L R-400, 400 watts, single mode, from OCO Industrial in El Paso. It is about "
-               "$2,100 on OCO's eBay listing, plus freight. Buy it on eBay, where the seller pays for a return; OCO's own "
+               "$2,000 on OCO's eBay listing, plus freight. Buy it on eBay, where the seller pays for a return; OCO's own "
                "store makes the buyer pay, and charges ten percent for a change of mind."),
         "L3": ("head.png", "The scan head: a used hurrySCAN 25",
                "The scan head is a used SCANLAB hurrySCAN 25, 25 millimeter aperture, on eBay from Leander, Texas, for "
@@ -1396,14 +1396,14 @@ def tests_section(S: Story, c: dict):
 def risks_section(S: Story, c: dict):
     sec = "Risks"
     s, sb = c["sum"], c["sum_base"]
-    m = re.search(r"puts the now total about \$[\d,]+ over \(\$([\d,]+)\)", c["readme"])
+    m = re.search(r"puts the now total about \$[\d,]+\s+over\s*\(\$([\d,]+)\)", c["readme"])
     over = num(m.group(1)) if m else None
-    m2 = re.search(r"still leaves about \$[\d,]+ over\s*\(\$([\d,]+)\)", c["readme"])
+    m2 = re.search(r"still leaves about \$[\d,]+\s+over\s*\(\$([\d,]+)\)", c["readme"])
     over2 = num(m2.group(1)) if m2 else None
     c["nilfisk"] = (over, over2)
     S.add(sec, "The Nilfisk check decides the cap",
           f"The assumptions audit ranks the thin headroom among its top risks. If the lab's Nilfisk vacuum fails its "
-          f"check, buying a listed one costs $3,190, and the plan is about ${r500(over or 0):,} over the cap. Even with "
+          f"check, buying a listed one costs about $3,000, and the plan is about ${r500(over or 0):,} over the cap. Even with "
           f"only the shallow 40 millimeter module, it is still about ${r500(over2 or 0):,} over. So read the Nilfisk's "
           "nameplate, and get Nilfisk's written approval for the alloy, before ordering.",
           img("nilfisk.png"),
