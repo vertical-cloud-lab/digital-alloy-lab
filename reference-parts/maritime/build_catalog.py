@@ -96,9 +96,9 @@ def material_class(m):
 def status_class(s):
     """Earliest status word in the field's first statement (so 'flown ... not planned for production' reads flown)."""
     s = (s or "").lower()
-    rules = ((r"(?<![a-z])(?:installed|in service|operational service|at sea|fielded|in use aboard|raced|fitted to)", "in service"),
+    rules = ((r"(?<![a-z])(?:installed|in service|operational service|at sea|fielded|in use aboard|raced|fitted to|fitted on)", "in service"),
              (r"(?<![a-z])(?:class[- ])?approved|(?<![a-z])type[- ]approv|(?<![a-z])verified|(?<![a-z])certified", "approved"),
-             (r"qualification testing|vessel testing|(?<![a-z])repair(?:ed| completed)", "tested"),
+             (r"qualification testing|vessel testing|first-article testing|(?<![a-z])repair(?:ed| completed)", "tested"),
              (r"(?<![a-z])(?:demonstrator|prototype|printed|built|produced|fabricated|pilot|use case|ordered|commercial product)", "development"),
              (r"flight[- ]spare", "tested"), (r"flight hardware delivered|delivered", "production"),
              (r"(?<![a-z])production", "production"), (r"(?<![a-z])(?:flown|flight)", "flown"),

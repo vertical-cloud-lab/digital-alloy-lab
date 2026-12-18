@@ -627,7 +627,7 @@ Sources: [S1](https://pressreleases.eagle.org/news/abs-approves-3d-printed-spare
 
 [<img src="hii-nns-gdeb-ssn802-cuni-deck-drain/render.png" width="640" alt="render of hii-nns-gdeb-ssn802-cuni-deck-drain">](hii-nns-gdeb-ssn802-cuni-deck-drain/RECONSTRUCTION.md)
 
-**Grade C** · Metal powder bed fusion (est., from the build-plate photo wi · CuNi 70/30 (C71500) · 118 × 122 × 193 mm · FT-1: 0.13x on D40 · status: Printed 2023 [S1]; installed on a new-construction submarine · regulator: NAVSEA · [`hii-nns-gdeb-ssn802-cuni-deck-drain/`](hii-nns-gdeb-ssn802-cuni-deck-drain/RECONSTRUCTION.md)
+**Grade C** · Metal powder bed fusion (est., from the build-plate photo wi · CuNi 70/30 (C71500) · 118 × 122 × 193 mm · FT-1: 0.13x on D40 · status: Installed on a new-construction submarine by Sept 2025 [S2]  · regulator: NAVSEA · [`hii-nns-gdeb-ssn802-cuni-deck-drain/`](hii-nns-gdeb-ssn802-cuni-deck-drain/RECONSTRUCTION.md)
 
 Sources: [S1](https://hii.com/news/hii-additive-manufacturing-virginia-class-submarine-newport-news-shipbuilding-2023/) HII Partners to Advance Additive Manufacturing on a Virginia-Class Submarine · [S2](https://www.nnstogo.com/articles/one-small-part-for-the-virginia-class-submarine-program-one-giant-leap-for-additive-manufacturing/) One Small Part for the Virginia-Class Submarine Program, One Giant Leap for Additive Manuf · [S3](https://www.dvidshub.net/news/556479/navy-expands-3d-printing-frontline-fleet-operations-2025) Navy Expands 3D Printing to Frontline Fleet Operations in 2025
 
@@ -747,7 +747,7 @@ Sources: [S1](https://www.stripes.com/theaters/asia_pacific/2022-07-22/navy-3d-p
 
 [<img src="rimpac2026-asterix-al-bronze-hatch-knob/render.png" width="640" alt="render of rimpac2026-asterix-al-bronze-hatch-knob">](rimpac2026-asterix-al-bronze-hatch-knob/RECONSTRUCTION.md)
 
-**Grade D** · cold spray (supersonic deposition) [S1] · CuAl8 (C61000) · 150 × 30 × 34 mm · FT-1: 0.37x on T3 · status: Printed at sea aboard MV Asterix while underway during RIMPA · regulator: none stated (shipboard fabrication) · [`rimpac2026-asterix-al-bronze-hatch-knob/`](rimpac2026-asterix-al-bronze-hatch-knob/RECONSTRUCTION.md)
+**Grade D** · cold spray (supersonic deposition) [S1] · CuAl8 (C61000) · 150 × 30 × 34 mm · FT-1: 0.37x on T3 · status: Shown fitted on a deck hatch beside an original handle [S2], · regulator: none stated (shipboard fabrication) · [`rimpac2026-asterix-al-bronze-hatch-knob/`](rimpac2026-asterix-al-bronze-hatch-knob/RECONSTRUCTION.md)
 
 Sources: [S1](https://www.spee3d.com/spee3d-joint-force-partners-use-cold-spray-to-produce-parts-at-sea/) SPEE3D joint-force partners use cold spray to produce parts at sea · [S2](https://www.spee3d.com/wp-content/uploads/2026/08/CAMRE-NPS-and-TNARNG-manufacture-Aluminium-Bronze-Hatch-Knob-on-MV-Asterix-1200x904.jpeg) Photo: CAMRE NPS and TNARNG manufacture an aluminium bronze hatch knob on MV Asterix · [S3](https://www.spee3d.com/wp-content/uploads/2026/08/Aluminium-Bronze-Hatch-Knob-printed-with-CAMRE-NPS-XSPEE3D-on-the-MV-Asterix-at-RIMPAC-2026-1200x904.jpeg) Photo: aluminium bronze hatch knob printed with the CAMRE NPS XSPEE3D on MV Asterix · [S4](https://www.marinelink.com/news/cold-spray-metal-d-printing-goes-sea-542225) Cold spray metal 3D printing goes to sea · [S5](https://www.metaltechnews.com/story/2026/09/02/tech-bytes/spee3d-takes-cold-spray-printing-to-sea/2934.html) SPEE3D takes cold spray printing to sea · [S6](https://www.spee3d.com/material/cual8-2/) Aluminum Bronze (material page)
 
@@ -842,7 +842,7 @@ Sources: [S1](https://seapowermagazine.org/depot-tackles-supply-chain-issues-wit
 
 [<img src="aml3d-dn400-dn300-sch160-reducer-lr/render.png" width="640" alt="render of aml3d-dn400-dn300-sch160-reducer-lr">](aml3d-dn400-dn300-sch160-reducer-lr/RECONSTRUCTION.md)
 
-**Grade B** · WAAM (AML3D WAM) [S1] · Low-carbon steel · 450 × 450 × 850 mm · FT-1: 0.033x on D40 · status: demonstrator completed and tested, 2021 [S1] · regulator: Lloyd's Register · [`aml3d-dn400-dn300-sch160-reducer-lr/`](aml3d-dn400-dn300-sch160-reducer-lr/RECONSTRUCTION.md)
+**Grade B** · WAAM (AML3D WAM) [S1] · Low-carbon steel · 450 × 450 × 850 mm · FT-1: 0.033x on D40 · status: tested: demonstrator completed and hydrostatically tested, 2 · regulator: Lloyd's Register · [`aml3d-dn400-dn300-sch160-reducer-lr/`](aml3d-dn400-dn300-sch160-reducer-lr/RECONSTRUCTION.md)
 
 Sources: [S1](https://doi.org/10.3390/ma19214631) Review of wire arc additive manufacturing (Materials 19(21):4631) · [S2](edison/navy-surface-submarine/answer.md) Edison Scientific search summary (this repo) · [S3](https://www.asme.org/codes-standards/find-codes-standards/b36-10-welded-seamless-wrought-steel-pipe) ASME B36.10M welded and seamless wrought steel pipe (standard tables)
 
@@ -927,7 +927,7 @@ Sources: [S1](https://equinor.com/news/archive/20200828-drone-transport-troll) E
 
 [<img src="saipem-vallourec-waam-11in-api6a-subsea-flange/render.png" width="640" alt="render of saipem-vallourec-waam-11in-api6a-subsea-flange">](saipem-vallourec-waam-11in-api6a-subsea-flange/RECONSTRUCTION.md)
 
-**Grade B** · WAAM [S1]; machined to the finished flange (est.) · HSLA steel · 654 × 654 × 244 mm · FT-1: 0.055x on D40 · status: Qualification article, printed and destructively tested (pap · regulator: DNV (DNVGL-ST-B203, AMC 3) · [`saipem-vallourec-waam-11in-api6a-subsea-flange/`](saipem-vallourec-waam-11in-api6a-subsea-flange/RECONSTRUCTION.md)
+**Grade B** · WAAM [S1]; machined to the finished flange (est.) · HSLA steel · 654 × 654 × 244 mm · FT-1: 0.055x on D40 · status: Destructively tested as a qualification article after printi · regulator: DNV (DNVGL-ST-B203, AMC 3) · [`saipem-vallourec-waam-11in-api6a-subsea-flange/`](saipem-vallourec-waam-11in-api6a-subsea-flange/RECONSTRUCTION.md)
 
 Sources: [S1](https://doi.org/10.4043/32364-MS) Wire Arc Additive Manufacturing for Subsea Components - The First of a Kind 3D Printed Sub · [S2](https://www.api.org/products-and-services/standards) API Specification 6A, Type 6BX flanges for 10,000 psi rated working pressure, 11 in row · [S3](https://www.ikm.no/getfile.php/13189030-1609850229/Import/new-equipment-catalog/WFlange%20API/472838.pdf) API flange datasheets, Type 6BX 69.0 MPa (10,000 psi), 1-13/16 to 9 in · [S4](https://cdn.shopify.com/s/files/1/0881/7528/files/TME_BX.pdf) Technical data sheet: Style BX ring type joint gasket (TME BX)
 
