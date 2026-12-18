@@ -56,7 +56,7 @@ Component grades per scene (from each shot's `scene.json`; the mesh bundle's GLB
 | `P1-injector` | Printed injector (IN625, anchor) (C) | 0 / 0 / 1 / 9 | 46,492 |
 | `P2-tank` | Printed Ti-6Al-4V tank (anchor) (C) | 0 / 1 / 1 / 12 | 25,072 |
 | `P3-fuelnozzle` | Printed CoCr fuel nozzle tip (anchor) (D) | 0 / 0 / 0 / 8 | 79,146 |
-| `P4-pylonbracket` | Printed Ti-6Al-4V bracket (anchor) (C) | 0 / 0 / 1 / 8 | 6,652 |
+| `P4-pylonbracket` | Printed Ti-6Al-4V bracket (anchor) (C) | 0 / 0 / 1 / 8 | 7,108 |
 | `P5-kickbracket` | Printed titanium kick-panel bracket (anchor) (C) | 0 / 1 / 1 / 7 | 9,072 |
 | `P6-horn` | Printed AlSi10Mg feed horn (anchor) (B) | 0 / 2 / 0 / 7 | 28,740 |
 
@@ -91,7 +91,76 @@ combustor, test articles in the cut-up station), and the camera is planned per s
 pushed in on the part). The minimum per shot, and per test station, is in
 [`visibility_summary.csv`](visibility_summary.csv):
 
-<!-- VISIBILITY -->
+| Part | Shot | Frames | Min visible | At frame | Mean | Frames < 0.5 | Last frame |
+|---|---|---|---|---|---|---|---|
+| `P1-injector` | assembly | 120 | **0.76** | 24 | 0.95 | 0 | 1.00 |
+| `P1-injector` | tests | 203 | **0.45** | 177 | 0.97 | 1 | 1.00 |
+| `P2-tank` | assembly | 120 | **0.42** | 62 | 0.99 | 1 | 1.00 |
+| `P2-tank` | tests | 237 | **0.21** | 212 | 0.99 | 2 | 1.00 |
+| `P3-fuelnozzle` | assembly | 120 | **0.37** | 53 | 0.90 | 21 | 1.00 |
+| `P3-fuelnozzle` | tests | 255 | **0.00** | 200 | 0.98 | 1 | 1.00 |
+| `P4-pylonbracket` | assembly | 120 | **0.35** | 61 | 0.95 | 1 | 0.96 |
+| `P4-pylonbracket` | tests | 135 | **0.57** | 30 | 0.93 | 0 | 0.88 |
+| `P5-kickbracket` | assembly | 120 | **0.89** | 99 | 0.98 | 0 | 0.90 |
+| `P5-kickbracket` | tests | 135 | **0.62** | 30 | 0.97 | 0 | 1.00 |
+| `P6-horn` | assembly | 120 | **0.86** | 46 | 1.00 | 0 | 1.00 |
+| `P6-horn` | tests | 237 | **0.67** | 133 | 0.97 | 0 | 0.95 |
+
+Where the minima come from:
+
+- **Assembly shots.** The dips come while the surroundings fly in, before anything is ghosted, and last one to three
+  frames: P1 at frame 24 (0.76), P2 at frames 60 to 62 (0.42), P3 at frame 53 (0.37) and P4 at frame 61 (0.35),
+  when the bracket is still only a few pixels in a wide shot of the whole pylon. P3's tip also sits in its swirler cup
+  behind the dome and liners, so from frame 66, when the combustor has closed around it, until the liners and case
+  ghost at frame 86, about 42% of it is visible. Every assembly shot ends with the part at least 90% visible (last
+  column).
+- **Test sequences.** At the cut-up stations (P1-T04, P2-T09) the saw blade passes through the part, which brings
+  P1 to 0.45 and P2 to 0.21 for a frame or two. P3's single 0.00 (frame 200) is the camera's move into the engine
+  test, when the tip is 0.1% of the frame and a fan blade crosses in front of it; the engine station starts wide,
+  with the tip ringed on screen, and pushes in to it. The last column of the station table is the part's projected
+  area as a fraction of the frame, which is what limits the wide engine shot, not occlusion.
+
+<details><summary>Minimum per test station (the dwell at each station; travel between stations excluded)</summary>
+
+| Part | Test station | Frames | Min visible | At frame | Mean | Frames < 0.5 | Min screen fraction |
+|---|---|---|---|---|---|---|---|
+| `P1-injector` | 1. ct (P1-T03) | 27 | **1.00** | 1 | 1.00 | 0 | 0.0445 |
+| `P1-injector` | 2. proof (P1-T05) | 27 | **1.00** | 35 | 1.00 | 0 | 0.0455 |
+| `P1-injector` | 3. flow (P1-T06) | 27 | **0.91** | 94 | 0.95 | 0 | 0.0427 |
+| `P1-injector` | 4. hotfire (P1-T07) | 27 | **1.00** | 103 | 1.00 | 0 | 0.0091 |
+| `P1-injector` | 5. ct_post (P1-T08) | 27 | **1.00** | 137 | 1.00 | 0 | 0.0489 |
+| `P1-injector` | 6. cutup (P1-T04) | 27 | **0.45** | 177 | 0.91 | 1 | 0.0216 |
+| `P2-tank` | 1. ct (P2-T03) | 27 | **1.00** | 1 | 1.00 | 0 | 0.0479 |
+| `P2-tank` | 2. proof (P2-T04) | 27 | **1.00** | 35 | 1.00 | 0 | 0.0494 |
+| `P2-tank` | 3. leak (P2-T05) | 27 | **1.00** | 69 | 1.00 | 0 | 0.0494 |
+| `P2-tank` | 4. vibe (P2-T06) | 27 | **1.00** | 103 | 1.00 | 0 | 0.0215 |
+| `P2-tank` | 5. cycle (P2-T07) | 27 | **1.00** | 137 | 1.00 | 0 | 0.0497 |
+| `P2-tank` | 6. burst (P2-T08) | 27 | **1.00** | 171 | 1.00 | 0 | 0.0494 |
+| `P2-tank` | 7. cutup (P2-T09) | 27 | **0.21** | 212 | 0.90 | 2 | 0.0197 |
+| `P3-fuelnozzle` | 1. ct (P3-T03) | 27 | **1.00** | 1 | 1.00 | 0 | 0.0467 |
+| `P3-fuelnozzle` | 2. proof (P3-T04) | 27 | **1.00** | 35 | 1.00 | 0 | 0.0480 |
+| `P3-fuelnozzle` | 3. flow (P3-T05) | 27 | **0.99** | 69 | 0.99 | 0 | 0.0387 |
+| `P3-fuelnozzle` | 4. vibe (P3-T06) | 27 | **1.00** | 103 | 1.00 | 0 | 0.0216 |
+| `P3-fuelnozzle` | 5. rig (P3-T07) | 27 | **0.91** | 163 | 0.97 | 0 | 0.0367 |
+| `P3-fuelnozzle` | 6. coking (P3-T08) | 27 | **0.96** | 171 | 0.98 | 0 | 0.0379 |
+| `P3-fuelnozzle` | 7. engine (P3-T09) | 45 | **1.00** | 205 | 1.00 | 0 | 0.0001 |
+| `P4-pylonbracket` | 1. ct (P4-T03) | 27 | **1.00** | 1 | 1.00 | 0 | 0.0346 |
+| `P4-pylonbracket` | 2. static (P4-T04) | 27 | **0.92** | 45 | 0.96 | 0 | 0.0204 |
+| `P4-pylonbracket` | 3. fatigue (P4-T05) | 27 | **0.75** | 87 | 0.91 | 0 | 0.0194 |
+| `P4-pylonbracket` | 4. fit (P4-T06) | 27 | **0.79** | 110 | 0.88 | 0 | 0.0653 |
+| `P5-kickbracket` | 1. ct (P5-T01) | 27 | **1.00** | 1 | 1.00 | 0 | 0.0247 |
+| `P5-kickbracket` | 2. static (P5-T02) | 27 | **0.84** | 54 | 0.92 | 0 | 0.0138 |
+| `P5-kickbracket` | 3. fatigue (P5-T03) | 27 | **0.92** | 76 | 0.99 | 0 | 0.0130 |
+| `P5-kickbracket` | 4. fit (P5-T05) | 27 | **1.00** | 103 | 1.00 | 0 | 0.0447 |
+| `P6-horn` | 1. ct (P6-T02) | 27 | **1.00** | 1 | 1.00 | 0 | 0.0304 |
+| `P6-horn` | 2. rough (P6-T03) | 27 | **0.99** | 49 | 1.00 | 0 | 0.0286 |
+| `P6-horn` | 3. s11 (P6-T04) | 27 | **0.94** | 69 | 0.94 | 0 | 0.0268 |
+| `P6-horn` | 4. pattern (P6-T05) | 27 | **0.83** | 105 | 0.88 | 0 | 0.0399 |
+| `P6-horn` | 5. vibe (P6-T06) | 27 | **0.99** | 137 | 1.00 | 0 | 0.0156 |
+| `P6-horn` | 6. tvac (P6-T07) | 27 | **1.00** | 171 | 1.00 | 0 | 0.0196 |
+| `P6-horn` | 7. s11_post (P6-T08) | 27 | **0.94** | 205 | 0.94 | 0 | 0.0269 |
+
+</details>
 
 ## Evidence
 
@@ -100,8 +169,8 @@ license and source. Public-domain US government works come first (NASA, U.S. Air
 NASA/JPL-Caltech (credited, JPL image use policy) and the catalog's own reconstructions (MIT). Copyrighted pictures of
 the real parts (SDL/Velo3D's tank, GE's nozzle, Airbus's pylon bracket, the NIST/CU Boulder horn paper) are linked,
 not shown. Test footage is NASA's and representative, never the part itself: Marshall's printed rotating detonation
-rocket engine firing (2023) for P1, the Webb telescope on Goddard's shaker (2019) for P2, and ICESat-2's ATLAS going
-into a thermal vacuum chamber (2014) for P6; NASA Glenn printing GRX-810 (2023) opens the full cut.
+rocket engine firing (2023) for P1, the Webb telescope on Goddard's shaker for P2, and ICESat-2's ATLAS going into a
+thermal vacuum chamber for P6; NASA Glenn printing GRX-810 (2023) opens the full cut.
 
 ## Narration and captions
 

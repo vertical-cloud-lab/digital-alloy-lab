@@ -71,12 +71,12 @@ FOOTAGE = {
                         say="Real footage: NASA's printed rotating detonation engine firing at Marshall in 2023. "
                             "It is a representative hot fire, not this injector."),
     "p2_tank": dict(file="v2.mp4", start=15.0, dur=8.0,
-                    what="The James Webb Space Telescope on Goddard's shaker, 2019",
+                    what="The James Webb Space Telescope on Goddard's shaker table",
                     credit="NASA/GSFC, public domain (images.nasa.gov)",
-                    say="Real footage: the Webb telescope on Goddard's shaker table in 2019, a representative "
+                    say="Real footage: the Webb telescope on Goddard's shaker table, a representative "
                         "vibration test, many times larger than this tank's."),
     "p6_horn": dict(file="v3.mp4", start=44.0, dur=8.0,
-                    what="ICESat-2's ATLAS instrument going into a thermal vacuum chamber at Goddard, 2014",
+                    what="ICESat-2's ATLAS instrument going into a thermal vacuum chamber at Goddard",
                     credit="NASA/GSFC, public domain (images.nasa.gov)",
                     say="Real footage: ICESat-2's laser instrument going into a thermal vacuum chamber at Goddard, "
                         "a representative thermal vacuum test."),
@@ -636,7 +636,7 @@ def cmd_full():
             add_part(cut, key)
     cut.frame(title_card(["Sources and credits", "assemblies/README.md and evidence_credits.csv"],
                          "Narration: Piper TTS, LJSpeech voice (public domain). Images and test footage: NASA, U.S. Air "
-                         "Force, U.S. Space Force (public domain); A350 pylon photos: Julian Herzog (CC BY 4.0); NASA/JPL-Caltech (credited); the catalog's own reconstructions (MIT)."))
+                         "Force, U.S. Space Force (public domain); A350 pylon photos: Julian Herzog (CC BY 4.0, resized); NASA/JPL-Caltech (credited); the catalog's own reconstructions (MIT)."))
     d_nar = cut.say(N.OUTRO, "outro")
     cut.hold(max(4.0, d_nar))
     os.makedirs(os.path.join(OUT, "video"), exist_ok=True)
