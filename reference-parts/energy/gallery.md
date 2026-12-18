@@ -2,7 +2,7 @@
 
 67 reconstructions of the 67 parts in [`catalog.md`](catalog.md) (issue 578). Each render is our own CadQuery model (isometric view and half section, cut faces orange), not a photo of the part. Click a render for the part's `RECONSTRUCTION.md`: sources, method, every dimension with its source and uncertainty, and how to print it on FT-1.
 
-**Fidelity grades:** A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known dimension; D envelope or plausible shape. Counts: A 0, B 6, C 17, D 44.
+**Fidelity grades:** A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known dimension; D envelope or plausible shape. Counts: A 0, B 7, C 17, D 43.
 
 **FT-1:** 2 fit a bed at full size; the rest list the largest scale that fits and a full-size section that does (beds: T3 plate 112 × 51 mm with 11 mm builds, Ø40 plate with 15 mm builds, Ø25 sleeve; 2 mm margin assumed).
 
@@ -362,6 +362,14 @@ Sources: [S1](https://solutions.vallourec.com/oil-gas/octg/products/additive-man
 
 3 parts.
 
+### Saipem / Vallourec WAAM subsea flange (OTC 32364): 11 in. API 6A 10,000 psi welding-neck flange in F65-equivalent steel
+
+[<img src="waam-subsea-flange-otc-32364/render.png" width="640" alt="render of waam-subsea-flange-otc-32364">](waam-subsea-flange-otc-32364/RECONSTRUCTION.md)
+
+**Grade B** · WAAM · Steel A694 F65 · 654 × 652 × 346 mm · FT-1: 0.043x on D40 · status: qualification (2023) · [`waam-subsea-flange-otc-32364/`](waam-subsea-flange-otc-32364/RECONSTRUCTION.md)
+
+Sources: [S1](https://doi.org/10.4043/32364-MS) Wire arc additive manufacturing for subsea components: the first of a kind 3D printed subs · [S2](edison/oil-gas/answer.md) Edison literature search: oil and gas · [S3](https://wermac.org/flanges/dimensions_api-6a_6bx-integral-flanges_2000-20000-psi.html) Dimensions of API 6A Type 6BX integral flanges, 2,000-20,000 psi working pressure · [S4](https://cdn.shopify.com/s/files/1/0881/7528/files/TME_BX.pdf) Technical data sheet: style BX ring type joint gasket
+
 ### Vallourec WAAM pipeline anchor flange, X65, 2,500 x 470 mm, 330 kg
 
 [<img src="vallourec-waam-pipeline-anchor-flange/render.png" width="640" alt="render of vallourec-waam-pipeline-anchor-flange">](vallourec-waam-pipeline-anchor-flange/RECONSTRUCTION.md)
@@ -377,14 +385,6 @@ Sources: [S1](https://solutions.vallourec.com/oil-gas/octg/products/additive-man
 **Grade D** · LPBF · 316L · 300 × 300 × 70 mm · FT-1: 0.16x on T3 · status: field trial (2023 pilot; installs not dated) · [`aker-solutions-tubing-hanger-protector/`](aker-solutions-tubing-hanger-protector/RECONSTRUCTION.md)
 
 Sources: [S1](https://www.akersolutions.com/news/news-archive/2023/the-resource-savings-in-a-3d-printing-partnership) The resource savings in a 3D printing partnership · [S2](https://3dprint.com/303280/norwegian-oil-leader-3d-prints-critical-subsea-part/) Norwegian oil leader 3D prints critical subsea part
-
-### First-of-a-kind WAAM subsea flange (OTC 32364), modeled as a B16.5 Class 900 NPS 6 weld-neck flange
-
-[<img src="waam-subsea-flange-otc-32364/render.png" width="640" alt="render of waam-subsea-flange-otc-32364">](waam-subsea-flange-otc-32364/RECONSTRUCTION.md)
-
-**Grade D** · WAAM · Steel (grade not stated) · 381 × 380 × 178 mm · FT-1: 0.084x on D40 · status: qualification (2023) · [`waam-subsea-flange-otc-32364/`](waam-subsea-flange-otc-32364/RECONSTRUCTION.md)
-
-Sources: [S1](https://doi.org/10.4043/32364-MS) Wire arc additive manufacturing for subsea components: the first of a kind 3D printed subs · [S2](edison/oil-gas/answer.md) Edison literature search: oil and gas
 
 
 ## Hydrogen
