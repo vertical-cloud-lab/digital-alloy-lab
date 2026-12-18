@@ -225,6 +225,15 @@ window, the bed heater, the front two knee braces, the rotameter, the solenoids,
 and all 10 relays and all 8 output modules are in use (C1, model). `ftctl` reads neither flowmeter, and every
 thermocouple except the stage's feeds a decision (M5, model).
 
+**Safety (X1–X7): checked for redundancy beyond the requirement, and none found** (estimate, from the BOM rows and
+the M5 fault injection):
+- The interlock chain's two door switches and two safety contactors are the dual-channel layout the G9SE-201 safety
+  relay is built for, not spares.
+- The room O₂ monitor is the only room-level reading; the trace analyzer reads the box.
+- The relief valve is the box's only over-pressure path if the exhaust line is blocked, with or without the check valve.
+- With a thermocouple removed (M5, model), the CN708 limit controller catches a hot plate at 241 °C (the software limit
+  is 225 °C), and the 75 °C bimetal switches catch the window and the beam tube. They are the second layer, not a spare.
+
 **Under-engineered: add or change.**
 - **Add the 1° head tilt** (O2) **and a 2° wedge on the window** (O5): fiber core power 4.1 → 0.89 W (model); the
   tilt alone gives 1.1 W. Confirm the laser's back-reflection protection.
@@ -272,9 +281,11 @@ The row-by-row list, with each `bom-full.csv` row, today's quantity and the prop
 ## How it was done
 
 **Candidates** ([`candidates.csv`](candidates.csv), [`model/ablations.py`](model/ablations.py)) were listed by subsystem:
-28 to judge, 4 additions FT-1 lacks, and 7 safety items not ablated. Each candidate names its `bom-full.csv` rows and
+28 to judge, 5 additions FT-1 lacks, and 7 safety items not ablated. Each candidate names its `bom-full.csv` rows and
 the share removed. [`design.md`](design.md) has the design: one-at-a-time removals, factorials where parts interact,
-and screening over all of them.
+and screening over all of them. Two items from the request have no candidate of their own. The gantry is covered by the
+60 Hz rule (S4) and the welded frame (F2). The hinge and lid come with the NEMA box (B0093, concealed hinges and a
+quarter-turn latch), which is both the Class 1 enclosure and the argon box (X2), so there is nothing separate to remove.
 
 **The streams** (each folder has its scripts in `sims/<stream>/` and its results in `results/<stream>/`):
 
