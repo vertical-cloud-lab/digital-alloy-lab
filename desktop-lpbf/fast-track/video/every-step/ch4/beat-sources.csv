@@ -1,102 +1,104 @@
-beat,heading,sources
-4.0001,4 · Wiring and gas,
-4.0002,Where this stands,desktop-lpbf/fast-track/control/README.md §11; desktop-lpbf/fast-track/cad/ft_electrical.py; desktop-lpbf/fast-track/cad/out/electrical.md; desktop-lpbf/fast-track/cad/vendor/gas-vacuum/PID.md; desktop-lpbf/fast-track/cad/vendor/gas-vacuum/FLOW.md; desktop-lpbf/fast-track/video/every-step/ch4/src/pr473-electrical.csv
-4.0003,The order of work,desktop-lpbf/fast-track/control/README.md; desktop-lpbf/fast-track/video/v4/PROCEDURE.md
-4.0004,Tools for this chapter,desktop-lpbf/fast-track/cad/vendor/gas-vacuum/README.md Assembly order; desktop-lpbf/fast-track/video/v4/PROCEDURE.md FT-0-285
-4.0005,S1 · the cabinet,
-4.0006,The cabinet's stand,"desktop-lpbf/fast-track/video/every-step/ch4/src/pr473-electrical.csv C6 stand lines; PR 473 bom-full/lines/electrical-holes.csv rows F, T"
-4.0007,Eleven gland holes in the bottom,"desktop-lpbf/fast-track/cad/ft_electrical.py GLANDS; PR 473 bom-full/lines/electrical-holes.csv rows G16, G20, G25; desktop-lpbf/fast-track/video/every-step/ch4/src/pr473-electrical.csv C6 glands"
-4.0008,Drill and tap the back panel,PR 473 bom-full/lines/electrical-holes.csv rows A-E; desktop-lpbf/fast-track/video/every-step/ch4/src/pr473-electrical.csv C6
-4.0009,"Four DIN rails, A to D",desktop-lpbf/fast-track/cad/ft_electrical.py rails; desktop-lpbf/fast-track/video/every-step/ch4/src/pr473-electrical.csv C6 rails; PR 473 bom-full/lines/electrical-holes.csv slots
-4.0010,Wiring duct and covers,desktop-lpbf/fast-track/cad/ft_electrical.py ducts; desktop-lpbf/fast-track/video/every-step/ch4/src/pr473-electrical.csv C6 duct
-4.0011,Rail A: breakers and supplies,"desktop-lpbf/fast-track/cad/ft_electrical.py rail A; desktop-lpbf/fast-track/video/every-step/ch4/src/pr473-electrical.csv C5, C6, L6, C2"
-4.0012,Rail B: the logic rail,"desktop-lpbf/fast-track/cad/ft_electrical.py rail B; desktop-lpbf/fast-track/video/every-step/ch4/src/pr473-electrical.csv S1, C3, C4"
-4.0013,"Rails C and D: heater switching, terminals","desktop-lpbf/fast-track/cad/ft_electrical.py rails C, D; desktop-lpbf/fast-track/video/every-step/ch4/src/pr473-electrical.csv C6 terminal lines"
-4.0014,"Cabinet wire, by circuit","desktop-lpbf/fast-track/video/every-step/ch4/src/pr473-electrical.csv C6 wire, ferrule, label lines"
-4.0015,Protective earth first,"desktop-lpbf/fast-track/video/every-step/ch4/src/pr473-electrical.csv C6 PE wire, ring terminals; desktop-lpbf/electrical.md §8; desktop-lpbf/fast-track/parts.csv S17"
-4.0016,Mains cord and the main breaker,"desktop-lpbf/fast-track/video/every-step/ch4/src/pr473-cables.csv mains_cab; desktop-lpbf/fast-track/video/every-step/ch4/src/pr473-electrical.csv C6 cord, plug; desktop-lpbf/fast-track/control/README.md §3; desktop-lpbf/fast-track/cad/out/electrical.md mains"
-4.0017,"Before mains power: continuity, polarity, insulation",practice: estimate; desktop-lpbf/electrical.md §8
-4.0018,Plus and minus 15 volts for the scan head,desktop-lpbf/fast-track/cad/out/electrical.md supplies; desktop-lpbf/fast-track/video/every-step/ch4/src/pr473-cables.csv pm15; desktop-lpbf/fast-track/video/every-step/ch4/src/pr473-electrical.csv L6; desktop-lpbf/fast-track/control/io-list.csv H-01
-4.0019,The head's 9-pin power plug,desktop-lpbf/fast-track/control/README.md §5; desktop-lpbf/fast-track/video/every-step/ch4/src/pr473-electrical.csv L7 hoods
-4.0020,The scan head's digital cable,desktop-lpbf/fast-track/cad/out/electrical.md cable table; desktop-lpbf/fast-track/video/every-step/ch4/src/pr473-cables.csv xy2; desktop-lpbf/fast-track/video/every-step/ch4/src/pr473-electrical.csv L7
-4.0021,The laser control cable,"desktop-lpbf/fast-track/cad/out/electrical.md; desktop-lpbf/fast-track/video/every-step/ch4/src/pr473-cables.csv laser; desktop-lpbf/fast-track/video/every-step/ch4/src/pr473-electrical.csv L7; desktop-lpbf/fast-track/control/README.md §5, §9"
-4.0022,"PC, scan card and Ethernet","desktop-lpbf/fast-track/video/every-step/ch4/src/pr473-electrical.csv C1, L5b, C2; desktop-lpbf/fast-track/video/every-step/ch4/src/pr473-cables.csv mains_pc, eth"
-4.0023,The head's hoses,"desktop-lpbf/fast-track/video/every-step/ch4/src/pr473-cables.csv hose; desktop-lpbf/fast-track/control/io-list.csv H-03, H-04"
-4.0024,S1 check: every cable rung out,desktop-lpbf/electrical.md §7; desktop-lpbf/fast-track/cad/out/electrical.md; desktop-lpbf/fast-track/control/README.md §5
-4.0025,S2 · the safety chain,
-4.0026,"Two channels, one safety relay",desktop-lpbf/fast-track/control/README.md §2.1; desktop-lpbf/fast-track/control/io-list.csv S-01..S-07
-4.0027,The interlock station,desktop-lpbf/fast-track/video/every-step/ch4/src/pr473-electrical.csv S1; desktop-lpbf/fast-track/parts.csv S1
-4.0028,Station: three things to settle,"desktop-lpbf/fast-track/control/io-list.csv S-11, S-14; desktop-lpbf/fast-track/video/every-step/ch4/src/pr473-electrical.csv S1 key switch note; PR 473 bom-full/lines/electrical-holes.csv row R"
-4.0029,Station cable: twelve cores,desktop-lpbf/fast-track/video/every-step/ch4/src/pr473-cables.csv station; desktop-lpbf/fast-track/video/every-step/ch4/src/pr473-electrical.csv S1 cable; PR 473 bom-full/lines/electrical-holes.csv row K
-4.0030,Stack light on the post,desktop-lpbf/fast-track/video/every-step/ch4/src/pr473-electrical.csv S1 stack lines; PR 473 bom-full/lines/electrical-holes.csv stack-light plate rows; desktop-lpbf/fast-track/control/io-list.csv S-15
-4.0031,Lid and beam-tube switches,"desktop-lpbf/fast-track/control/io-list.csv S-09, S-10; desktop-lpbf/fast-track/parts.csv S5; desktop-lpbf/fast-track/control/README.md §10"
-4.0032,Four 75 °C temperature switches,desktop-lpbf/fast-track/control/io-list.csv S-12; desktop-lpbf/fast-track/control/README.md §1.2; desktop-lpbf/fast-track/parts.csv S6
-4.0033,Thermocouples on the window and tube,desktop-lpbf/fast-track/control/io-list.csv P-02; desktop-lpbf/fast-track/video/every-step/ch4/src/pr473-cables.csv tc_ext; desktop-lpbf/fast-track/video/every-step/ch4/src/pr473-electrical.csv C7
-4.0034,Safety relay terminals,desktop-lpbf/fast-track/control/io-list.csv S-01..S-07; desktop-lpbf/fast-track/control/README.md §2.1
-4.0035,Interlock cable to the laser,desktop-lpbf/fast-track/video/every-step/ch4/src/pr473-cables.csv interlock; desktop-lpbf/fast-track/video/every-step/ch4/src/pr473-electrical.csv S1; desktop-lpbf/fast-track/control/README.md §5
-4.0036,K3: the scan card's hardware stop,"desktop-lpbf/fast-track/control/io-list.csv R-04, S-13; desktop-lpbf/fast-track/control/README.md §2.1"
-4.0037,K4: room oxygen cuts the argon,"desktop-lpbf/fast-track/control/io-list.csv G-07, G-08; desktop-lpbf/fast-track/control/README.md §2.1; desktop-lpbf/fast-track/cad/ft_electrical.py rail B"
-4.0038,Laser signals to the Pi and the lamps,desktop-lpbf/fast-track/control/io-list.csv L-04..L-12
-4.0039,"Every interlock: what opens it, what it cuts","desktop-lpbf/fast-track/control/README.md §1.2, §2.1; desktop-lpbf/fast-track/control/io-list.csv"
-4.0040,What the contact model already shows,"desktop-lpbf/fast-track/control/README.md §2.2, §11"
-4.0041,S2 hold point,desktop-lpbf/fast-track/video/v4/PROCEDURE.md S2-102
-4.0042,FT-0 · heaters and the I/O node,
-4.0043,The heater circuit,"desktop-lpbf/fast-track/control/README.md §2.1; desktop-lpbf/fast-track/control/io-list.csv T-01, T-07, T-08; control/diagrams/interlock-ladder.png"
-4.0044,FT-0's heater supply on its shelf,"desktop-lpbf/fast-track/video/every-step/ch4/src/pr473-electrical.csv H2, H2c; PR 473 bom-full/lines/electrical-holes.csv H2c rows"
-4.0045,"K1, K2 and the solid state relays","desktop-lpbf/fast-track/control/io-list.csv T-03, T-07, T-08; desktop-lpbf/fast-track/video/every-step/ch4/src/pr473-electrical.csv H2b, H5"
-4.0046,On the door: controllers and the limit,"desktop-lpbf/fast-track/cad/ft_electrical.py door; desktop-lpbf/fast-track/control/io-list.csv T-04, T-06; desktop-lpbf/fast-track/control/README.md §1.2; desktop-lpbf/fast-track/video/every-step/ch4/src/pr473-electrical.csv spiral wrap"
-4.0047,Heater harness and the bed's plug,desktop-lpbf/fast-track/video/every-step/ch4/src/pr473-cables.csv heater; desktop-lpbf/fast-track/video/every-step/ch4/src/pr473-electrical.csv H2b wire and plug lines
-4.0048,One thermocouple short at the T3 plug,desktop-lpbf/fast-track/control/io-list.csv T-05; desktop-lpbf/fast-track/video/every-step/ch4/src/pr473-cables.csv heater; PR 473 out/inventory.csv lead pigtail T3
-4.0049,Well-block leads through the back wall,desktop-lpbf/fast-track/video/every-step/ch4/src/pr473-electrical.csv H3 lines; PR 473 bom-full/lines/electrical-holes.csv loop clamp row; desktop-lpbf/fast-track/video/every-step/ch4/src/pr473-cables.csv heater block cable
-4.0050,Check heaters and thermocouples,"desktop-lpbf/fast-track/control/io-list.csv T-01, T-06; desktop-lpbf/electrical.md §8"
-4.0051,The Pi node,"desktop-lpbf/fast-track/video/every-step/ch4/src/pr473-electrical.csv C2, C3; desktop-lpbf/fast-track/control/io-list.csv P-01, T-04"
-4.0052,Eight Pi outputs,desktop-lpbf/fast-track/control/io-list.csv P-03; desktop-lpbf/fast-track/parts.csv C3
-4.0053,Ten Pi inputs,desktop-lpbf/fast-track/control/io-list.csv P-04; desktop-lpbf/fast-track/video/every-step/ch4/src/pr473-electrical.csv C3 opto board
-4.0054,Thermocouples and current loops,"desktop-lpbf/fast-track/control/io-list.csv P-02, G-05, G-06, G-07; desktop-lpbf/fast-track/video/every-step/ch4/src/pr473-cables.csv; PR 473 out/inventory.csv MON6"
-4.0055,When the Pi stops,desktop-lpbf/fast-track/control/README.md §1.2; desktop-lpbf/fast-track/control/io-list.csv P-03
-4.0056,FT-0 · gas,
-4.0057,The gas path,desktop-lpbf/fast-track/cad/vendor/gas-vacuum/PID.md
-4.0058,Cylinder stand and restraint,"desktop-lpbf/fast-track/parts.csv G10b, S22, G2b; desktop-lpbf/fast-track/README.md §3.7"
-4.0059,FT-0: a flowmeter-regulator on one cylinder,"desktop-lpbf/fast-track/video/every-step/ch4/src/pr473-gas-water.csv G1, G10d"
-4.0060,Thread sealant: pipe threads only,desktop-lpbf/fast-track/video/every-step/ch4/src/pr473-gas-water.csv G3b sealant line
-4.0061,The gas panel,desktop-lpbf/fast-track/video/every-step/ch4/src/pr473-gas-water.csv G10 lines
-4.0062,Four valves on the panel,"desktop-lpbf/fast-track/control/io-list.csv G-01..G-04; desktop-lpbf/fast-track/video/every-step/ch4/src/pr473-gas-water.csv G3b, G7; desktop-lpbf/fast-track/fast_track.py SOLENOID_CV"
-4.0063,"Valves, tees and connectors onto the panel","desktop-lpbf/fast-track/video/every-step/ch4/src/pr473-gas-water.csv G7, G10; desktop-lpbf/fast-track/cad/vendor/gas-vacuum/PID.md"
-4.0064,"Tube, and how tight it bends",desktop-lpbf/fast-track/video/every-step/ch4/src/pr473-gas-water.csv tube lines; desktop-lpbf/fast-track/cad/vendor/gas-vacuum/gv_model.py BEND_R
-4.0065,Making up a tube fitting,desktop-lpbf/fast-track/video/v4/PROCEDURE.md torques; Swagelok MS-13-151
-4.0066,Feed line through the left wall,"desktop-lpbf/fast-track/cad/vendor/gas-vacuum/PID.md; desktop-lpbf/fast-track/video/every-step/ch4/src/pr473-gas-water.csv G3, G3b"
-4.0067,Exhaust out of the box,desktop-lpbf/fast-track/cad/vendor/gas-vacuum/PID.md; desktop-lpbf/fast-track/video/every-step/ch4/src/pr473-gas-water.csv G3b
-4.0068,Bulkhead union 1: start on the bench,desktop-lpbf/fast-track/cad/vendor/gas-vacuum/README.md Assembly order
-4.0069,The exhaust tee before any cable,desktop-lpbf/fast-track/cad/vendor/gas-vacuum/README.md Assembly order
-4.0070,Bulkhead union 2: a crowfoot at 90°,desktop-lpbf/fast-track/cad/vendor/gas-vacuum/README.md Assembly order; desktop-lpbf/fast-track/video/every-step/ch4/src/pr473-gas-water.csv G3 cap
-4.0071,"Check valve, nipple and HEPA","desktop-lpbf/fast-track/video/every-step/ch4/src/pr473-gas-water.csv G3b, G4; desktop-lpbf/fast-track/out/summary.md; desktop-lpbf/fast-track/README.md §3.7"
-4.0072,Where the exhaust goes,desktop-lpbf/fast-track/README.md §3.7; desktop-lpbf/fast-track/cad/vendor/gas-vacuum/PID.md
-4.0073,"Box pressure, from the flow model",desktop-lpbf/fast-track/cad/vendor/gas-vacuum/FLOW.md; desktop-lpbf/fast-track/out/summary.md; desktop-lpbf/fast-track/parts.csv E6
-4.0074,The trace oxygen sample line,desktop-lpbf/fast-track/control/io-list.csv G-05; desktop-lpbf/fast-track/cad/vendor/gas-vacuum/FLOW.md; desktop-lpbf/fast-track/parts.csv G8
-4.0075,Oxygen instruments: power and signal,"desktop-lpbf/fast-track/control/io-list.csv G-05, G-06, G-07; desktop-lpbf/fast-track/parts.csv G6, S23"
-4.0076,Valve coils,desktop-lpbf/fast-track/control/io-list.csv G-01..G-04; desktop-lpbf/fast-track/control/README.md §9; desktop-lpbf/fast-track/video/every-step/ch4/src/pr473-cables.csv
-4.0077,"The purge, by the numbers",desktop-lpbf/fast-track/out/purge.csv; desktop-lpbf/fast-track/README.md §3.4; desktop-lpbf/fast-track/parts.csv G9
-4.0078,The purge sequence,desktop-lpbf/fast-track/control/README.md §1.1
-4.0079,"Leak checks, joint by joint",desktop-lpbf/fast-track/README.md §3.4; desktop-lpbf/fast-track/video/v4/PROCEDURE.md FT-0-285
-4.0080,FT-0 hold point,desktop-lpbf/fast-track/video/v4/PROCEDURE.md FT-0-285
-4.0081,FT-1 · what changes,
-4.0082,Out: FT-0's heater supply and gas inlet,"desktop-lpbf/fast-track/video/every-step/ch4/src/pr473-electrical.csv H2; desktop-lpbf/fast-track/video/every-step/ch4/src/pr473-gas-water.csv G1, G10d"
-4.0083,In: the 600 watt heater supply,desktop-lpbf/fast-track/cad/out/electrical.md; desktop-lpbf/fast-track/video/every-step/ch4/src/pr473-electrical.csv H2b; desktop-lpbf/fast-track/control/README.md §3
-4.0084,Mains current at FT-1,desktop-lpbf/fast-track/cad/out/electrical.md mains; desktop-lpbf/fast-track/control/power-budget.csv; desktop-lpbf/fast-track/control/README.md §3
-4.0085,Two cylinders on a header,desktop-lpbf/fast-track/parts.csv G2b; desktop-lpbf/fast-track/video/every-step/ch4/src/pr473-gas-water.csv G2b lines
-4.0086,The regulator and its setting,"desktop-lpbf/fast-track/fast_track.py REG_PSIG, REG_CHANGEOVER_PSIG; desktop-lpbf/fast-track/video/every-step/ch4/src/pr473-gas-water.csv G1b; desktop-lpbf/fast-track/out/summary.md"
-4.0087,Hose and the flowmeter's inlet,"desktop-lpbf/fast-track/video/every-step/ch4/src/pr473-gas-water.csv G10c, G1b; desktop-lpbf/fast-track/cad/vendor/gas-vacuum/README.md Assembly order"
-4.0088,Reading the flowmeter in Provo,desktop-lpbf/fast-track/out/summary.md; desktop-lpbf/fast-track/fast_track.py
-4.0089,Move the main valve ahead of the meter,desktop-lpbf/fast-track/cad/vendor/gas-vacuum/FLOW.md; desktop-lpbf/fast-track/out/summary.md
-4.0090,T3: nozzle and collector lines,desktop-lpbf/fast-track/video/every-step/ch4/src/pr473-gas-water.csv G3b; desktop-lpbf/fast-track/cad/vendor/gas-vacuum/FLOW.md; desktop-lpbf/fast-track/fast_track.py T3_LPM
-4.0091,T3 bed's pigtail onto its plug,desktop-lpbf/fast-track/video/every-step/ch4/src/pr473-electrical.csv H2b plug; desktop-lpbf/fast-track/control/io-list.csv T-01
-4.0092,Motion and powder wiring,"desktop-lpbf/fast-track/video/every-step/ch4/src/pr473-cables.csv zaber48, fan; desktop-lpbf/fast-track/video/every-step/ch4/src/pr473-electrical.csv C5, M1e; desktop-lpbf/fast-track/control/io-list.csv M-01..M-03, G-09; desktop-lpbf/fast-track/parts.csv E7"
-4.0093,FT-1 hold point,desktop-lpbf/fast-track/video/v4/PROCEDURE.md FT-1-136
-4.0094,"Monitoring: kept for FT-1, and left out","d; e; s; k; t; o; p; -; l; p; b; f; /; f; a; s; t; -; t; r; a; c; k; /; p; a; r; t; s; .; c; s; v;  ; M; O; N; 1; .; .; M; O; N; 1; 0; ,;  ; S; 7; ,;  ; S; 8; ,;  ; G; 1; 1"
-4.0095,Oscilloscope channels,"desktop-lpbf/fast-track/control/io-list.csv P-07, P-08, P-09, R-02, R-03, R-05, L-06; desktop-lpbf/fast-track/control/README.md §11"
-4.0096,Camera and raking lights,"desktop-lpbf/fast-track/control/io-list.csv P-05, P-06; desktop-lpbf/fast-track/control/README.md §4, §11; desktop-lpbf/fast-track/parts.csv MON1b"
-4.0097,Signals with no cable yet (1 of 2),desktop-lpbf/fast-track/control/io-list.csv; desktop-lpbf/fast-track/video/every-step/ch4/src/pr473-cables.csv
-4.0098,Signals with no cable yet (2 of 2),desktop-lpbf/fast-track/control/io-list.csv; desktop-lpbf/fast-track/video/every-step/ch4/src/pr473-cables.csv
-4.0099,The power budget,desktop-lpbf/fast-track/control/power-budget.csv
-4.0100,Before anything is powered,"desktop-lpbf/fast-track/control/README.md §5, §8; desktop-lpbf/fast-track/video/v4/PROCEDURE.md; desktop-lpbf/fast-track/control/io-list.csv"
-4.0101,Next: chapter 5,
+beat,heading,prs,sources
+4.0001,Wiring and gas,,
+4.0002,Where this stands,506 556,wiring/README.md (PR 506); control/scan-controller/README.md; control/xy2-100/README.md (PR 556)
+4.0003,What changed since the first cut,500 506 517,"V2.md; wiring/README.md §2.2, GAS.md (PR 506); install/power.md (PR 500); gas-monitoring (PR 517)"
+4.0004,Where everything sits,,img/electrical/overview-ft-1.png; enclosure/README.md; budget-35k/README.md
+4.0005,The cabinet,,
+4.0006,The cabinet's stand,,v1 ch4 4.0006; ft_electrical
+4.0007,Gland holes: the bottom and the right side,506,"wiring/README.md §3.2; out/holes-cabinet-body.csv; drawings/cabinet-bottom, cabinet-right-side (PR 506)"
+4.0008,Drill and tap the back panel,506,wiring/out/holes-back-panel.csv; drawings/back-panel (PR 506)
+4.0009,"Four DIN rails, A to D",506,wiring/README.md §4.1 (PR 506); cad/ft_electrical.py
+4.0010,Wiring duct and covers,,cad/ft_electrical.py ducts; holes-back-panel.csv (PR 506)
+4.0011,Rail A: breakers and supplies,500 506,install/power.md (PR 500); wiring/README.md §4.1 (PR 506); v1 clip
+4.0012,The drawn opto board was wrong,506,wiring/README.md §2.2; BENCH-TESTS.md §3 (PR 506)
+4.0013,Rails C and D,500 506,wiring/README.md §4.2 (PR 506); install/power.md (PR 500)
+4.0014,The wire list: 191 wires,506,"wiring/out/wire-list.csv, hookup-cuts.csv; README.md §1.2 (PR 506)"
+4.0015,Wire numbers and colors,506,wiring/README.md §1 (PR 506)
+4.0016,Protective earth first,506,"wiring/README.md §2.1, §3.4 (PR 506)"
+4.0017,Mains cord and the main breaker,500,install/power.md short answer (PR 500)
+4.0018,Field cables from five reels,506,wiring/README.md §3.1 (PR 506)
+4.0019,"The field cables, each with its gland",506,"wiring/out/field-cables.csv, off-cabinet-cables.csv (PR 506)"
+4.0020,Shields: one end only,506,wiring/README.md §3.4 (PR 506)
+4.0021,The scan controller board,,
+4.0022,Three jobs on one board,,control/scan-controller/README.md (PR 555)
+4.0023,Five boards from JLCPCB,,control/scan-controller/README.md (PR 555)
+4.0024,The head side: RS-422 to the hurrySCAN,556,"scan-controller/README.md, design/spec.md; xy2-100/README.md (PR 556)"
+4.0025,The XY2-100 frame,556,control/xy2-100/README.md (PR 556)
+4.0026,The link at 5 meters,,scan-controller/sim/spice/README.md (PR 555)
+4.0027,The laser side: gate and power,556,scan-controller/design/spec.md; README.md (PR 555); PROTOCOL.md (PR 556)
+4.0028,"Four status inputs, never in the safety chain",,scan-controller/design/spec.md; README.md (PR 555)
+4.0029,X4:27 to 32: where the cabinet meets the board,506,wiring/README.md §3.8; out/core-maps.csv (PR 506)
+4.0030,The gate permit,,"scan-controller/README.md; custom-control/gate-permit-board.md (PR 555, 553)"
+4.0031,Two watchdogs drop the gate,,"scan-controller/README.md, sim/spice/README.md (PR 555)"
+4.0032,"The firmware: lists checked, never clamped",556,"control/xy2-100/PROTOCOL.md, README.md (PR 556)"
+4.0033,"Flexibility at the top, limits at the bottom",,control/custom-control/README.md §3 (PR 553)
+4.0034,The Hammond 1590D enclosure,,scan-controller/enclosure/README.md (PR 555)
+4.0035,Inside the box,,scan-controller/enclosure/README.md; README.md (PR 555)
+4.0036,"At P3, where the PC stood",,scan-controller/enclosure/README.md; sim/fields/README.md (PR 555)
+4.0037,Noise at P3,,scan-controller/sim/fields/README.md (PR 555)
+4.0038,The RTC4: returnable insurance,506 556 561,wiring/README.md §3.8 (PR 506); xy2-100/README.md (PR 556); CTL-35 (PR 561)
+4.0039,The Jan 12 bench gate,556 561,xy2-100/README.md (PR 556); assumptions.csv CTL-35 (PR 561)
+4.0040,The piston and hopper board,,
+4.0041,What the board does,,control/custom-pcbs/README.md (PR 554)
+4.0042,"Four domains, one barrier",,control/custom-pcbs/README.md (PR 554)
+4.0043,The Pico 2 and the driver,,control/custom-pcbs/README.md (PR 554)
+4.0044,"A watchdog, but not a safety function",,control/custom-pcbs/README.md (PR 554)
+4.0045,The screw drive's motor and switches,562,build-modules/base/adds.csv A09-A14; README (PR 562); custom-pcbs README (PR 554)
+4.0046,Module ID: a resistor in the plug,517 562,build-modules/README.md; control/ftctl/modules.py (PR 562); gas-monitoring README (PR 517)
+4.0047,The safety chain,,
+4.0048,"Two channels, one safety relay",506,wiring/out/core-maps.csv (PR 506); control/README.md §2.1
+4.0049,The 24 volt ladder,500,control/diagrams/interlock-ladder (PR 500)
+4.0050,The interlock station: 18 cores,506,"wiring/out/core-maps.csv, field-cables.csv (PR 506); v1 clip"
+4.0051,"Station cable, core by core",506,wiring/out/core-maps.csv (PR 506)
+4.0052,The stack light's plate,506,wiring/drawings/stack-light-plate; README.md (PR 506)
+4.0053,The lid switch,506,wiring/drawings/lid-switch-*; BENCH-TESTS.md §1 (PR 506)
+4.0054,Two beam-tube switches,506,wiring/drawings/tube-switch-*; BENCH-TESTS.md §1 (PR 506)
+4.0055,Four 75 °C switches,506,wiring/drawings/ts-*; BENCH-TESTS.md §2 (PR 506)
+4.0056,Bench-test the switches first,506,wiring/BENCH-TESTS.md §1-2 (PR 506)
+4.0057,One input per safety contact,506 510,control/ftctl/contacts.py (PR 510); wiring/README.md §2.4 (PR 506)
+4.0058,Which way LID_CLOSED reads,506 510,BENCH-TESTS.md §1 (PR 506); contacts.py (PR 510)
+4.0059,Performance level: PL c as drawn,500 561,install/safety-pl.md (PR 500); assumptions.csv CTL-12 (PR 561)
+4.0060,K4: room oxygen cuts the argon,506 561,control/io-list.csv G-07; wiring/README.md §3.5 (PR 506); GAS-29 (PR 561)
+4.0061,"Laser status, remote key and START",506,wiring/out/core-maps.csv; README.md §3.3 (PR 506)
+4.0062,The interlock cable to the laser,506,wiring/out/field-cables.csv; README.md §1 (PR 506)
+4.0063,Thermocouples on the window and tube,506,control/io-list.csv P-02; wiring/out/field-cables.csv (PR 506)
+4.0064,Heaters and the laser's 208 volt circuit,,
+4.0065,The heater circuit,500,control/diagrams/interlock-ladder (PR 500)
+4.0066,F1: 15 amps was too small,500,install/power.md short answer (PR 500)
+4.0067,"K1, K2 and the solid state relays",500 506,install/power.md (PR 500); wiring/README.md §1.2 (PR 506)
+4.0068,Heater harness and the bed's plug,506 562,wiring/out/field-cables.csv (PR 506); build-modules README (PR 562)
+4.0069,The laser's 208 volt circuit,500,install/power.md §2a; control/diagrams/power-single-line (PR 500)
+4.0070,The laser's cord and its plug,500 561,install/power.md §2a (PR 500); THM-15 (PR 561); control/io-list.csv
+4.0071,Sensors,,
+4.0072,"Oxygen: three instruments, two now",506,control/io-list.csv G-05..G-07; wiring/README.md §3.5 (PR 506)
+4.0073,The trace analyzer's range,517 561,assumptions.csv GAS-24 (PR 561); gas-monitoring README (PR 517); ftctl config.py
+4.0074,Box pressure: a gauge on the panel,506,wiring/GAS.md §6 (PR 506)
+4.0075,Pressure transmitters: later,517,gas-monitoring/README.md parts table (PR 517)
+4.0076,Gas,,
+4.0077,"Once-through, from the cylinder",,analysis/argon/README.md; analysis/out/argon/options.md; README §3.4
+4.0078,One cylinder now,517 561,"gas-monitoring README (PR 517); EHS-18, EHS-19 (PR 561); budget-35k README"
+4.0079,"The argon line, re-plumbed",506,wiring/GAS.md §1 (PR 506)
+4.0080,"Regulator locked, and a line relief",506,wiring/GAS.md §2 (PR 506)
+4.0081,The flow cap: an orifice after the regulator,506,wiring/GAS.md §2; out/gas-calc.json (PR 506)
+4.0082,The gas panel plate,506,wiring/drawings/gas-panel-plate (PR 506)
+4.0083,Why the main valve moves ahead of the meter,506,wiring/GAS.md §1; drawings/gas-bracket-B1..B5 (PR 506)
+4.0084,Needle valves and the meter's scale,506,wiring/GAS.md §1 (PR 506)
+4.0085,Valve cords and junction boxes,506,wiring/README.md §3.5; core-maps.csv (PR 506)
+4.0086,Feed line through the left wall,506,"wiring/GAS.md §1, §5 (PR 506)"
+4.0087,The cross-flow nozzle and collector,,README §3.4; analysis/out/cfd/ft1t3.md
+4.0088,What the CFD says about the nozzle,,"README §3.4; analysis/out/cfd/ft1t3.md, results.md"
+4.0089,Fume into the collector,,"analysis/out/cfd/results.md, ft1t3.md"
+4.0090,Exhaust out of the box,,"README §3.4; parts.csv G3b, G4"
+4.0091,The HEPA's change point,506 517,gas-monitoring README §3.3 (PR 517)
+4.0092,The box relief: a pallet on the door,506,wiring/GAS.md §3; out/gas-calc.json (PR 506)
+4.0093,Why 18.5 millibar,506,wiring/GAS.md §3; out/gas-calc.json (PR 506)
+4.0094,Setting the relief on the bench,506,wiring/GAS.md §3 (PR 506)
+4.0095,The door top: relief and vent,506,wiring/GAS.md §4; drawings/door-top (PR 506)
+4.0096,The purge path: a diffuser low on the left wall,506,wiring/GAS.md §5; out/gas-calc.json (PR 506); analysis/out/cfd
+4.0097,"The purge time, settled",,"analysis/out/cfd/cfd.json, results.md; README §3.4; control/ftctl/config.py"
+4.0098,Left open during a build,506,wiring/GAS.md §5 (PR 506)
+4.0099,The pressure-decay test,506 510 561,wiring/GAS.md §7 (PR 506); assumptions.csv GAS-09 (PR 561)
+4.0100,Each PR ran the budget on its own branch,506 562,budget-35k/README.md; wiring/README.md §5 (PR 506); V2.md (PR 562); custom-pcbs README (PR 554)
+4.0101,What's still open,500 506 510 561,"wiring/README.md §6, GAS.md §8 (PR 506); PR 500; PR 561"
+4.0102,Before anything is powered,506,"wiring/BENCH-TESTS.md, GAS.md (PR 506)"
+4.0103,Next: chapter 5,,
