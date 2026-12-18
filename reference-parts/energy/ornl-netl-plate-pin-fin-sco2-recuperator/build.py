@@ -16,7 +16,7 @@ from refpart import Dim, Part, Source, finish  # noqa: E402
 
 S = [
     Source("S1", "Design optimization of an additively manufactured prototype recuperator for supercritical CO2 power "
-           "cycles (Robey et al.)", "Energy 251 (accepted manuscript OSTI 1864463; ORNL, NETL)", "2022",
+           "cycles", "Energy 251 (accepted manuscript OSTI 1864463; ORNL, NETL)", "2022",
            "https://doi.org/10.1016/j.energy.2022.123961", "copyrighted, cited only",
            "plate pin-fin (PPF) counterflow recuperator of elliptical cells stacked into an elliptical prism, hot and "
            "cold cells alternating; Table 3 Design #4 (the paper's 5 kW concept, 'most likely to fit' an LPBF platform): "

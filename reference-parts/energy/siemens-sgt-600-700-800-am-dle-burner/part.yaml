@@ -1,7 +1,7 @@
 slug: siemens-sgt-600-700-800-am-dle-burner
 part: Siemens SGT-600/700/800 third-generation DLE burner, one-piece AM (premix section)
 catalog_id: siemens-sgt-600-700-800-am-dle-burner
-generated_utc: '2026-12-18T07:41:21Z'
+generated_utc: '2026-12-18T11:21:48Z'
 fidelity:
   grade: D
   reason: the sources give the consolidation (13 machined parts and 18 welds into one), the savings and field hours,
@@ -31,7 +31,7 @@ sources:
     license: copyrighted, cited only
     used_for: 'burner-tip repair: DLE burners about 720 mm tall, the reason the SLM machine was customized'
   S3:
-    title: Gas turbines performance improvement enabled by additively manufactured components (Navrotsky et al.)
+    title: Gas turbines performance improvement enabled by additive manufacturing (Navrotsky et al.)
     org: Siemens Energy, E3S Web of Conferences 663, 01011 (IGTC 2025)
     date: '2025'
     url: https://doi.org/10.1051/e3sconf/202566301011

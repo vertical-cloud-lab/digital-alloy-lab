@@ -1,7 +1,7 @@
 slug: ornl-sandia-auto-indexer-vane-motor-rotor
 part: ORNL/Sandia Auto Indexer vane-motor rotor (18Ni300 maraging steel, LPBF, topology optimized)
 catalog_id: ornl-sandia-auto-indexer-vane-motor-rotor
-generated_utc: '2026-12-18T10:44:51Z'
+generated_utc: '2026-12-18T11:21:44Z'
 fidelity:
   grade: C
   reason: 'Sandia''s Auto Indexer final report (S4) states the 3 in. rotor, its six vanes and its bore, and its
@@ -14,7 +14,7 @@ process: LPBF (AddUp FormUp 350)
 material: Maraging 300
 sources:
   S1:
-    title: Additive manufacturing case study (2021 Geothermal Rising Conference slides)
+    title: Geothermal additive manufacturing case study (2021 Geothermal Rising Conference slides)
     org: ORNL and Sandia National Laboratories, OSTI
     date: 2021-10
     url: https://doi.org/10.2172/1888139

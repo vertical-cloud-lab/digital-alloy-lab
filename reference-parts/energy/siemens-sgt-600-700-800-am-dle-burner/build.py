@@ -24,7 +24,7 @@ S = [
            "(Navrotsky, Piegert, Andersson)", "Siemens, ASME Turbo Expo paper (as cited in the Edison answer; pp. 2-4)",
            "2018", "", "copyrighted, cited only",
            "burner-tip repair: DLE burners about 720 mm tall, the reason the SLM machine was customized"),
-    Source("S3", "Gas turbines performance improvement enabled by additively manufactured components (Navrotsky et "
+    Source("S3", "Gas turbines performance improvement enabled by additive manufacturing (Navrotsky et "
            "al.)", "Siemens Energy, E3S Web of Conferences 663, 01011 (IGTC 2025)", "2025",
            "https://doi.org/10.1051/e3sconf/202566301011", "CC BY 4.0",
            "AM burners run on fuel with up to 75 vol% hydrogen (pp. 1-2, as cited in the Edison answer)"),

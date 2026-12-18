@@ -1,7 +1,7 @@
 slug: ornl-netl-plate-pin-fin-sco2-recuperator
 part: 'ORNL/NETL 5 kW plate pin-fin sCO2 recuperator, Design #4 core (LPBF design; pins not modeled)'
 catalog_id: ornl-netl-plate-pin-fin-sco2-recuperator
-generated_utc: '2026-12-18T08:26:15Z'
+generated_utc: '2026-12-18T11:21:32Z'
 fidelity:
   grade: B
   reason: 'S1''s tables and text state the cell ellipse, the cell count, the stack height, the plate, wall and gap
@@ -15,7 +15,6 @@ material: 316L
 sources:
   S1:
     title: Design optimization of an additively manufactured prototype recuperator for supercritical CO2 power cycles
-      (Robey et al.)
     org: Energy 251 (accepted manuscript OSTI 1864463; ORNL, NETL)
     date: '2022'
     url: https://doi.org/10.1016/j.energy.2022.123961

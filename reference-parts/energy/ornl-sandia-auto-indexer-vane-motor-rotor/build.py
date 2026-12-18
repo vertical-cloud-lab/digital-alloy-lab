@@ -17,7 +17,7 @@ from refpart import Dim, Part, Source, finish  # noqa: E402
 
 LIC = "DOE report on OSTI, cited only (figures measured, not copied)"
 S = [
-    Source("S1", "Additive manufacturing case study (2021 Geothermal Rising Conference slides)", "ORNL and Sandia National Laboratories, OSTI", "2021-10",
+    Source("S1", "Geothermal additive manufacturing case study (2021 Geothermal Rising Conference slides)", "ORNL and Sandia National Laboratories, OSTI", "2021-10",
            "https://doi.org/10.2172/1888139", LIC,
            "slides read in full: the Auto Indexer (an elastomer-free downhole vane motor that turns a percussion hammer's bit) and its rotor, redesigned by topology optimization to cut rotating mass and inertia; LPBF on an AddUp FormUp 350 in gas-atomized 18Ni300 maraging steel, machined after printing and nitrided; masses of both parts within 1.6% of the solid models; testing on a Sandia dynamometer planned"),
     Source("S2", "Study of additive manufacturing applications to geothermal technologies: final project report", "ORNL and Sandia National Laboratories, OSTI", "2021",

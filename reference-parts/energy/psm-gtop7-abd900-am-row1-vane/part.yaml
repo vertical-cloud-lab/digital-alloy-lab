@@ -1,7 +1,7 @@
 slug: psm-gtop7-abd900-am-row1-vane
 part: PSM GTOP7 row-1 turbine vane in ABD-900AM (SGT6-5000F / 501F class), AM
 catalog_id: psm-gtop7-abd900-am-row1-vane
-generated_utc: '2026-12-18T03:04:33Z'
+generated_utc: '2026-12-18T11:21:39Z'
 fidelity:
   grade: D
   reason: the sources give the role, the alloy, the process family, the field hours and the plant gains, not a drawing
@@ -13,8 +13,8 @@ material: Ni-based (alloy not stated)
 sources:
   S1:
     title: Options for improving performance of additively manufactured nickel-base superalloys for gas turbine
-      applications (Bridges, Shingledecker, Clark, Crudden, Kirka, Fernandez-Zelaia)
-    org: EPRI and ORNL, ASME Turbo Expo GT2023-102648
+      applications
+    org: EPRI, Alloyed and ORNL, ASME Turbo Expo GT2023-102648
     date: '2023'
     url: https://doi.org/10.1115/gt2023-102648
     license: copyrighted, cited only

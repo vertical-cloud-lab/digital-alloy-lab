@@ -14,7 +14,7 @@ from refpart import Dim, Part, Source, finish  # noqa: E402
 CANTILEVER = False
 S = [
     Source("S1", "Options for improving performance of additively manufactured nickel-base superalloys for gas turbine "
-           "applications (Bridges, Shingledecker, Clark, Crudden, Kirka, Fernandez-Zelaia)", "EPRI and ORNL, ASME Turbo "
+           "applications", "EPRI, Alloyed and ORNL, ASME Turbo "
            "Expo GT2023-102648", "2023", "https://doi.org/10.1115/gt2023-102648", "copyrighted, cited only",
            "PSM GTOP7 row-1 AM guide vanes in ABD-900AM (about 35% gamma-prime) for two SGT6-5000F units at Vistra "
            "Ontelaunee; more than 25,000 h, planned life about 32,000 h; about 10 MW more gas-turbine and 4 MW more "
