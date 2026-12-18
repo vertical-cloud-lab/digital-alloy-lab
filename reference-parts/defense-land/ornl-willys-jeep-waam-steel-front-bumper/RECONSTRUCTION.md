@@ -34,7 +34,7 @@ No third-party image that is not public domain or openly licensed is committed; 
 | `length` | 977.9 mm | S1 Fig. 25, the bumper runs from the ruler's 0.5 in to its 39 in mark | +-3 % |
 | `height` | 88.9 mm | S1 Fig. 25, front face about 90 px tall at 25.7 px/in | +-10 % |
 | `depth` | 95.25 mm | S1 Fig. 26, the end face reads slightly deeper than tall (about 1.07x) | +-15 % |
-| `wall` | 7.62 mm | est.: one TIG bead width after machining (S1 Fig. 24 shows single-bead walls); S2 gives 0.045 in wire | +-0.1 in |
+| `wall` | 7.62 mm | est.: one TIG bead width after machining (S1 Fig. 24 shows single-bead walls); S1 gives 0.045 in wire | +-0.1 in |
 | `hole_d` | 13.462 mm | est.: 1/2 in bolts to the frame horns (holes visible near each end in Fig. 25) | +-2 mm |
 | `hole_from_end` | 152.4 mm | S1 Fig. 25, holes about 6 in in from each end (they line up with the frame horns in Fig. 27) | +-1 in |
 | `rib_w` | 15.24 mm | S1 Fig. 25, a raised rough strip runs along the back edge of the top face (as-deposited wall left proud) | +-0.3 in |

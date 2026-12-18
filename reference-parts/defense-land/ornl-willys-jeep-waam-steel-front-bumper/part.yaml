@@ -1,7 +1,7 @@
 slug: ornl-willys-jeep-waam-steel-front-bumper
 part: 1953 Willys military Jeep front bumper, robotic wire-arc (TIG) DED in mild steel, machined (ORNL)
 catalog_id: ornl-willys-jeep-waam-steel-front-bumper
-generated_utc: '2026-12-17T21:59:54Z'
+generated_utc: '2026-12-18T17:07:31Z'
 fidelity:
   grade: C
   reason: length and face height read from the report's photo of the finished bumper beside a 48 in ruler (S1 Fig.
@@ -47,7 +47,7 @@ dimensions:
   wall:
     value: 7.619999999999999
     unit: mm
-    source: 'est.: one TIG bead width after machining (S1 Fig. 24 shows single-bead walls); S2 gives 0.045 in wire'
+    source: 'est.: one TIG bead width after machining (S1 Fig. 24 shows single-bead walls); S1 gives 0.045 in wire'
     uncertainty: +-0.1 in
   hole_d:
     value: 13.462

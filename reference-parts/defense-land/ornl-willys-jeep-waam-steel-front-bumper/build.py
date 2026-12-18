@@ -29,7 +29,7 @@ d = {
     "length": Dim(38.5 * IN, "S1 Fig. 25, the bumper runs from the ruler's 0.5 in to its 39 in mark", "+-3 %"),
     "height": Dim(3.5 * IN, "S1 Fig. 25, front face about 90 px tall at 25.7 px/in", "+-10 %"),
     "depth": Dim(3.75 * IN, "S1 Fig. 26, the end face reads slightly deeper than tall (about 1.07x)", "+-15 %"),
-    "wall": Dim(0.30 * IN, "est.: one TIG bead width after machining (S1 Fig. 24 shows single-bead walls); S2 gives "
+    "wall": Dim(0.30 * IN, "est.: one TIG bead width after machining (S1 Fig. 24 shows single-bead walls); S1 gives "
                            "0.045 in wire", "+-0.1 in"),
     "hole_d": Dim(0.53 * IN, "est.: 1/2 in bolts to the frame horns (holes visible near each end in Fig. 25)", "+-2 mm"),
     "hole_from_end": Dim(6.0 * IN, "S1 Fig. 25, holes about 6 in in from each end (they line up with the frame horns "
