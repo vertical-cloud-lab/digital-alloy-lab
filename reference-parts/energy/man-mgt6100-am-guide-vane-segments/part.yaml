@@ -1,0 +1,145 @@
+slug: man-mgt6100-am-guide-vane-segments
+part: MAN MGT6100 printed turbine guide vane segment (serial production since 2017)
+catalog_id: man-mgt6100-am-guide-vane-segments
+generated_utc: '2026-12-18T07:03:48Z'
+fidelity:
+  grade: D
+  reason: S1 gives the part, the engine and its serial-production status only; S2 gives the engine's power class.
+    The stage, size, vane count, airfoil and platform shape are a plausible first-stage nozzle doublet of a 6-8
+    MW turbine; cooling, if any, is not modeled.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: Metal AM (process not stated; LPBF, est.)
+material: Ni-based (alloy not stated)
+sources:
+  S1:
+    title: MAN Diesel & Turbo now 3D-prints gas turbine components
+    org: Power Engineering
+    date: '2017-04-19'
+    url: https://www.power-eng.com/gas/turbines/man-diesel-turbo-now-3d-prints-gas-turbine-components/
+    license: copyrighted, cited only
+    used_for: additively manufactured guide vane segments in MGT6100 gas turbines, approved for serial production
+      after about a decade of R&D, with Fraunhofer ILT among the partners; a Center for Additive Manufacturing planned
+      at Oberhausen; no stage, size, alloy or process
+  S2:
+    title: Gas turbines (MGT6000 product page)
+    org: MAN Energy Solutions
+    date: n.d.
+    url: https://powerplants.man-es.com/products/gas-turbines
+    license: copyrighted, cited only
+    used_for: MGT6000 single-shaft about 6.6-7.8 MWe; two-shaft about 6.9-8.3 MW mechanical (via search summary)
+dimensions:
+  r_hub:
+    value: 210.0
+    unit: mm
+    source: 'est.: hub radius of the vane row of a 6-8 MW class turbine (S2 gives only the class)'
+    uncertainty: +-40
+  span:
+    value: 50.0
+    unit: mm
+    source: 'est.: vane height'
+    uncertainty: +-15
+  n_vanes_row:
+    value: 36
+    unit: count
+    source: est.
+    uncertainty: +-10
+  vanes_per_seg:
+    value: 2
+    unit: count
+    source: 'est.: a doublet (S1 says ''segments'')'
+    uncertainty: +-1
+  chord:
+    value: 56.0
+    unit: mm
+    source: 'est.: true chord'
+    uncertainty: +-12
+  tmax:
+    value: 0.2
+    unit: ratio
+    source: 'est.: max thickness / chord'
+    uncertainty: +-0.05
+  turning:
+    value: 70.0
+    unit: deg
+    source: 'est.: camber (flow turning) of a first-stage nozzle'
+    uncertainty: +-10
+  plat_t:
+    value: 4.0
+    unit: mm
+    source: 'est.: platform thickness'
+    uncertainty: +-1.5
+  plat_len:
+    value: 62.0
+    unit: mm
+    source: 'est.: axial length of the platforms'
+    uncertainty: +-12
+  hook_h:
+    value: 8.0
+    unit: mm
+    source: 'est.: outer hooks and inner rail height'
+    uncertainty: +-3
+  hook_w:
+    value: 5.0
+    unit: mm
+    source: est.
+    uncertainty: +-2
+plausible_features:
+- two-vane segment of a 36-vane row, 210 mm hub radius, 50 mm span
+- 56 mm chord airfoils with 70 degrees of turning and 20% thickness
+- 4 mm platforms, 62 mm long, with two outer hooks and one inner rail
+- solid airfoils (no cooling drawn)
+pins_down:
+- printed guide vane segments for the MGT6100, approved for serial production in April 2017 (S1)
+- 'the engine''s class: about 6.6-8.3 MW (S2)'
+still_guessed:
+- which stage
+- every dimension
+- the alloy and process
+- whether the vanes are cooled
+model:
+  bbox_mm:
+  - 62.0
+  - 94.465
+  - 76.842
+  volume_mm3: 72347.4
+  valid_solid: true
+  mass_g_in_original_material: 593.2
+  mass_g_in_AlSi10Mg: 193.2
+  stl_triangles: 2240
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.1774
+      up_axis: x
+      turn_deg: 0.0
+      footprint_mm:
+      - 94.46
+      - 76.84
+      height_mm: 62.0
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.2419
+      up_axis: x
+      footprint_dia_mm: 111.1
+      height_mm: 62.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.1872
+      up_axis: x
+      footprint_dia_mm: 111.1
+      height_mm: 62.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.2419
+  fine_features:
+  - 'smallest wall 0.169 mm at 0.242 scale: BELOW FT-1''s resolution (< 0.2 mm, est.)'
+  verdict: does not fit full size; best is 0.242x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: man-mgt6100-am-guide-vane-segments.step
+  stl: man-mgt6100-am-guide-vane-segments.stl
+  render: render.png
+section_suggestion: the full segment scaled to 0.5x, or a full-size 11 mm slice across the airfoils at midspan (the
+  two airfoil sections with the 0.7 mm trailing edges) on T3
