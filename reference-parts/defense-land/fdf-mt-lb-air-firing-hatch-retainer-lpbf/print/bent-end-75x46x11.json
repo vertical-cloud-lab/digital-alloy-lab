@@ -1,0 +1,30 @@
+{
+ "slug": "fdf-mt-lb-air-firing-hatch-retainer-lpbf",
+ "piece": "bent-end-75x46x11",
+ "scale": 1.0,
+ "tests": "the bent end at full size, 11 of its 12 mm thick: the bend, the small hole past it and the catch tooth hanging from the lower edge (the real retainer was LPBF, in maraging or stainless steel)",
+ "extent_mm": [
+  75.1,
+  46.2,
+  11.0
+ ],
+ "volume_mm3": 10461.7,
+ "watertight": true,
+ "ft1_verdict": "fits full size on T3 (112 x 51 mm, 11 mm tall)",
+ "ft1_best_bed": "T3 (112 x 51 mm, 11 mm tall)",
+ "fits_full_size_on": [
+  "T3 (112 x 51 mm, 11 mm tall)"
+ ],
+ "fine_features": [
+  "none flagged"
+ ],
+ "cut": {
+  "kind": "box",
+  "x0": 106,
+  "x1": 182,
+  "y0": -42,
+  "y1": 5,
+  "z0": -1,
+  "z1": 11
+ }
+}

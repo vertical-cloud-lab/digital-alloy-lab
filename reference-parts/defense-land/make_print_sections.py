@@ -84,6 +84,29 @@ SECTIONS = {
          "the back 11 mm of the bracket at full size, lying on its back: the upright wall with its two small holes, "
          "its rounded top corners and the root of the rib (the real part was LPBF, in maraging or stainless steel)"),
     ],
+    # the other four Finnish MT-LB spares (added 2026-12-18): LPBF in service, like FT-1, but grade D (sizes estimated)
+    "fdf-mt-lb-fuel-valve-handle-lpbf": [
+        ("hub-arms-108x28x8", "box", dict(x0=-54, x1=54, y0=-15, y1=15, z0=-1, z1=9), 1.0,
+         "the handle's middle 108 mm at full size and full thickness, lying flat: the hub with its square drive "
+         "socket and most of both arms (the real handle was LPBF, in maraging or stainless steel)"),
+    ],
+    "fdf-mt-lb-rear-door-interior-handle-lpbf": [
+        ("hub-arm-roots-72x47x11", "box", dict(x0=-17, x1=55, y0=-32, y1=15, z0=-1, z1=11), 1.0,
+         "the hub cut at 11 mm, with its keyed bore, and the roots of both arms, at full size; the hub's cross hole "
+         "sits above the cut "
+         "(the real handle was LPBF, in maraging or stainless steel)"),
+    ],
+    "fdf-mt-lb-air-firing-hatch-retainer-lpbf": [
+        ("bent-end-75x46x11", "box", dict(x0=106, x1=182, y0=-42, y1=5, z0=-1, z1=11), 1.0,
+         "the bent end at full size, 11 of its 12 mm thick: the bend, the small hole past it and the catch tooth "
+         "hanging from the lower edge (the real retainer was LPBF, in maraging or stainless steel)"),
+    ],
+    "fdf-mt-lb-pulley-lpbf": [
+        ("rim-slice-98x46x11", "box", dict(x0=-51, x1=51, y0=9.5, y1=20.5, z0=-1, z1=46), 1.0,
+         "an 11 mm slab just outside the bore, lying on its side: the rim with its groove profile, the dished web "
+         "and the root of the hub tube's wall, all in section "
+         "(the real pulley was LPBF, in maraging or stainless steel)"),
+    ],
     "eaton-gvsc-amocc-lpbf-alsi10mg-vane-pump-port-pressure-plate-859339": [
         ("pressure-face-strip-47x105x11", "box", dict(x0=-23.5, x1=23.5, y0=-91, y1=15, z0=-1, z1=11), 1.0,
          "a full-size strip of the pressure face from across the bore to the rim: both slot rings and the spot face, "

@@ -126,6 +126,20 @@ Also cut and ready:
   90 x 47 x 11 mm](spee3d-pc22-cvrt-main-drive-sprocket/print/tooth-90x47x11.png), and the [top of a HEMTT
   tie-down shackle's leg and eye, 108 x 47 x 11 mm](spee3d-pc22-hemtt-tie-down-bow-shackle/print/eye-leg-top-108x47x11.png),
   with its 30 mm pin bore.
+- the other four Finnish Defence Forces MT-LB spares (grade D, sizes estimated), cut on 2026-12-18. Like the
+  fastener (#7), each was printed by LPBF, FT-1's process, in maraging or stainless steel, then examined and installed
+  on an MT-LB in a 2018 feasibility study. Each piece is full size:
+  - the fuel valve handle's [hub and arms, 108 x 28 x 8 mm](fdf-mt-lb-fuel-valve-handle-lpbf/print/hub-arms-108x28x8.png),
+    with its square drive socket;
+  - the rear door handle's [hub and arm roots, 70 x 47 x 11 mm](fdf-mt-lb-rear-door-interior-handle-lpbf/print/hub-arm-roots-72x47x11.png),
+    with its keyed bore;
+  - the air firing hatch retainer's [bent end, 75 x 46 x 11 mm](fdf-mt-lb-air-firing-hatch-retainer-lpbf/print/bent-end-75x46x11.png),
+    with its small hole and catch tooth;
+  - a [slab of the pulley, 98 x 46 x 11 mm](fdf-mt-lb-pulley-lpbf/print/rim-slice-98x46x11.png), cut just outside the
+    bore, with the grooved rim, the dished web and the hub tube's wall in section.
+
+  With the fastener's piece, they make a set of five field spares that FT-1 can print by the process they were
+  made by in service, one piece per T3 plate.
 
 Four grade B and C models have no piece, because an 11 mm slice of them is a plain plate or block: ARL's Stryker
 armor panel (a flat 7.3 mm plate), the Humvee lift baseplate (its floor, rim, ribs and hub are all thicker than
