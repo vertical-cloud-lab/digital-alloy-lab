@@ -103,9 +103,10 @@ X264 = ["-c:v", "libx264", "-preset", "veryfast", "-crf", "22", "-pix_fmt", "yuv
 
 # ----------------------------------------------------------------------------------------------- slots
 @contextlib.contextmanager
-def heavy_slot(label: str = "", slots: int = 2):
-    """At most `slots` heavy jobs at once across every agent and worktree on this runner (flock on /tmp)."""
-    d = SCR / "slots"
+def heavy_slot(label: str = "", slots: int = 2, pool: str = "slots"):
+    """At most `slots` heavy jobs at once across every agent and worktree on this runner (flock on /tmp). The
+    narration workers use a pool of their own (`pool="slots-tts"`), so they never starve the renders."""
+    d = SCR / pool
     d.mkdir(parents=True, exist_ok=True)
     t0, said = time.time(), False
     while True:

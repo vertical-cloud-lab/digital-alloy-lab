@@ -39,7 +39,7 @@ def still_v1(n: int, p: Path) -> bool:
     return bool(_V1[n]) and p.read_bytes() == _V1[n]
 
 
-def pending(chapters=range(0, 9)):
+def pending(chapters=range(0, 9), first=()):
     todo, seen = [], set()
     for rank, r in enumerate(roots()):
         for n in chapters:
@@ -61,7 +61,7 @@ def pending(chapters=range(0, 9)):
                     if not es.tts_path(s).exists():
                         todo.append((r == MAIN, n, s))
     # worktrees before the main checkout, then chapters in playing order, so the early ones finish first
-    todo.sort(key=lambda x: (x[0], x[1]))
+    todo.sort(key=lambda x: (x[1] not in first, x[0], x[1]))
     return [(n, s) for _, n, s in todo]
 
 
@@ -71,8 +71,11 @@ def main():
     ap.add_argument("--batch", type=int, default=30)
     ap.add_argument("--chapters", default="0,1,2,3,4,5,6,7,8",
                     help="only these chapters (run two workers on disjoint sets to narrate faster)")
+    ap.add_argument("--first", default="", help="chapters to narrate before the others (the ones ready to render)")
+    ap.add_argument("--slots", type=int, default=2, help="narration jobs at once, across workers")
     a = ap.parse_args()
     chs = [int(x) for x in a.chapters.split(",") if x.strip()]
+    first = [int(x) for x in a.first.split(",") if x.strip()]
     hh, mm = map(int, a.until.split(":"))
     done = 0
     t_start = time.time()
@@ -81,12 +84,12 @@ def main():
         if (now.tm_hour, now.tm_min) >= (hh, mm):
             print("time's up", flush=True)
             return
-        todo = pending(chs)
+        todo = pending(chs, first)
         if not todo:
             time.sleep(45)
             continue
         batch = todo[:a.batch]
-        with es.heavy_slot("tts worker", slots=3):   # a third slot only narration may take: it is the critical path
+        with es.heavy_slot("tts worker", slots=a.slots, pool="slots-tts"):   # narration has its own pool
             t0 = time.time()
             secs = 0.0
             for n, s in batch:
