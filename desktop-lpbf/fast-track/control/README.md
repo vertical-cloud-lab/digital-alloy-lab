@@ -886,19 +886,37 @@ builds, and until the LSO and EHS have reviewed them. Until then, every fault en
   - the list stops, EMOFF;
   - the stages and the vibrator stop;
   - the argon drops to the idle flow (with the loop fitted, the loop goes to rest);
+  - the PicoScope's stream stops;
   - the heaters stay on while the box is under 1 % O₂ (the rule for starting them);
   - the partial layer is logged with `held = 1`;
   - the state goes to HELD and `<name>-state.json` says `held`, with the layer to redo;
+  - a request file left from before the hold is deleted, so it can't resume this one;
   - the operator is prompted.
+
+  An EMOFF the laser doesn't take ends the build instead of holding it.
 
   HELD is not the existing HOLD state. HOLD is the preflight wait inside a layer (O₂ or box air too high). HELD is
   the build stopped and waiting for a person.
 - **A person** clears the cause, looks at the last frame, and runs `python -m ftctl resume --name <build>`, which
   writes `resume` to `<name>-request`. A stop in the hold ends the build.
+- **At the machine, before anything moves** (added after an independent review, 2026-12-18): a request alone moves,
+  heats and fires nothing. The person turns the key off and on, which drops the chain and the laser's supply; this
+  step is skipped when the chain is already open, as after the lid or the E-stop. If K7 dropped, they press the
+  loop pump's START, then SAFETY RESET. All of it must happen within `Hold.gate_timeout_s` (900 s, an estimate), or the
+  request lapses with a warning (RESUME_GATE) and the build stays held. A request made while the Pi isn't answering
+  waits for it.
 - **The resume:** purge back under the start O₂, heat, re-home both stages hot, and move the piston to that layer's
-  height (never above it, because a part is on the plate). Then SAFETY RESET, LASER START and, if K7 dropped, the
-  pump's START, all by hand. Then the interrupted layer is redone from its spread. Any part of it already scanned is
-  scanned again. The new row has `redo = 1`, and the summary lists each hold's code, layer, length and resume time.
+  height (never above it, because a part is on the plate). The screw piston's latched flags (its alarm, the
+  over-travel switch, the watchdog, a home not found) are cleared first, with a warning (STAGE_LATCH_CLEARED). In the
+  hold they only warn (STAGE_LATCHED). The chain must stay closed until the laser is armed: opening it holds the build
+  again. Then LASER START by hand, since the key's turn dropped the laser's supply.
+- **What is redone:** the interrupted layer, from its spread, and any part of it already scanned is scanned again.
+  There are two exceptions:
+  - a fault in the dwell after a layer's scan goes on with the next layer, since that layer was scanned whole;
+  - a hold asked for (`request_hold`, OPERATOR_HOLD) waits for the scan under way to end, and holds before the next
+    layer.
+
+  The new row has `redo = 1`, and the summary lists each hold's code, layer, next layer, length and resume time.
 - **Limits:**
   - 10 h in one hold (HOLD_TIMEOUT): AlSi10Mg paused 1-10 h kept its tensile properties, 16 h did not (Moser et al.
     2024, in [`../../reliability/maintenance-plan.md`](../../reliability/maintenance-plan.md));
@@ -908,9 +926,9 @@ builds, and until the LSO and EHS have reviewed them. Until then, every fault en
 
   Each of these ends the build. Keep held builds out of fatigue tests unless the mark at that layer is machined away
   (the maintenance plan's rule).
-- **In simulation** (model): a lid opened on layer 3 and held for 300 s was resumed in 12 s, because the box was still
-  inert and hot, and all 8 layers were finished. After a 300 s power cut on the UPS, the resume took 275 s, because
-  the heaters had been off.
+- **In simulation** (model): a lid was opened on layer 3, and the resume was asked for 300 s later. The hold lasted
+  303 s, the last 3 s for SAFETY RESET, and the resume took 9 s, because the box was still inert and hot. All 8
+  layers were finished. After a 300 s power cut on the UPS, the resume took 263 s, because the heaters had been off.
 - **A supervisor that died** (a crash, or a power cut that took its computer down: under the cap the Pi, §15):
   - The state file is rewritten at the start (`starting`), after every layer (`running`), in a hold (`held`), and at
     a safe stop mid-build (`ended`) or the end (`done`).
@@ -918,8 +936,15 @@ builds, and until the LSO and EHS have reviewed them. Until then, every fault en
     the kernel drops the lock when the process dies.
   - `resume` therefore sends the request file only to a supervisor that is still running. A `running`, `held` or
     `starting` file with nobody holding the lock is taken up like an `ended` one: a new run, `<name>-r1`, starting at
-    the layer that was in progress (`Supervisor.run(layers, resume_layer=k)`).
+    the layer that was in progress (`Supervisor.run(layers, resume_layer=k)`). The take-up waits for the same key
+    turn and SAFETY RESET before it purges, heats or moves anything.
+  - A build is taken up once. Under the build's lock, `resume` marks its state file `taken_up_by`, and a second
+    `resume` refuses.
+  - A HOLD_TIMEOUT end is never taken up. A BACK_REFLECTION end (faults.py: inspect the plate and the layer first)
+    and a layer that reached the hold limit are taken up only with `--inspected`.
   - A second run of a build that is still running is refused before anything moves.
+  - The state and request files are written to a temporary file, fsync'd and renamed (`runlock.write_durably`), so a
+    power cut leaves the old file or the new one, never a torn one.
   - Keep the log directory on a local drive that keeps its writes. A lock on a network share may not hold, and on the
     Pi's read-only root the state file would be in RAM and gone after a power cut. Under the cap that drive is a USB
     drive of its own on the Pi ([`recovery.md`](recovery.md) §3.1).
@@ -964,7 +989,8 @@ Chapter 8 (8.0084) asks for a UPS on the controls. Hold and resume needs five th
      person.
    - `--ups` in `simulate` models it, with `power_cut@...` as the fault.
 5. **Nothing restarts on its own.** That stays as it is: the G9SE needs SAFETY RESET, the laser LASER START, and the
-   loop's pump START (K7 is sealed in). The resume asks for each.
+   loop's pump START (K7 is sealed in). The resume asks for each. If the chain stayed closed through the cut, it
+   also asks for a turn of the key first, so that SAFETY RESET and LASER START are always pressed by hand (§14.1).
 
 **Without a UPS** (the machine under the cap: the UPS is a `later` line), the Pi dies with the build, and `ftctl` with
 it:
@@ -1125,6 +1151,9 @@ callback, and `monthly_checks` writes `monthly-<date>.json` with a ready `downti
   the $35,000 cap they are `later`, with the SHT45 and the PicoScope; [`bom-rows-490.csv`](bom-rows-490.csv) lists
   them with their phase (§15.6).
 - **No operator UI:** prompts are console messages and log events.
+- **The resume's steps at the machine aren't in the written procedures yet.** That is the key turned off and on, the
+  pump's START, and SAFETY RESET within 15 min (§14.1). PR 505 (procedures, open on 2026-12-18) should add them, with
+  [`recovery.md`](recovery.md)'s `findmnt /srv/ft1` start-of-day check.
 - **No command runs a build on the machine yet.** `simulate` builds the supervisor from the simulated backends; a `run`
   command that builds it from the real ones (the Pi node, the stages, the laser, and under the cap PR 556's `Xy2Scan`)
   is still to write. [`recovery.md`](recovery.md)'s `--out /srv/ft1/builds` is meant for it.
