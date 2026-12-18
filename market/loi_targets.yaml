@@ -3531,14 +3531,16 @@ targets:
     - https://doi.org/10.1017/S1759078725000364
     - >-
       https://www.nasa.gov/blogs/smallsatellites/2026/06/05/nasas-incus-mission-on-road-to-launch-study-storms-from-space/
+    - https://space.oscar.wmo.int/instruments/view/mm_radiometer
     notes: >-
       Read in the open-access paper (CC BY 4.0, 2025); its authors are JPL staff, so the row gives a role only, as for
       national labs. Its own printed horn matched predictions except for a slight gain loss, which the paper traces to
       surface accuracy. Custom Microwave's printed prototype weighed 372 g, the cast one 144 g and a machined one 167
       g; the machined one missed the reflection requirement. The paper gives a 2026 launch; NASA's Jun 2026 post says
       2027, with Blue Canyon in Lafayette, CO integrating the buses (see the MDA Space USA rows) and Tendeg in
-      Louisville, CO making the reflector. The middle satellite also carries a JPL radiometer, whose bands were not
-      checked. Custom Microwave's row has the same finding.
+      Louisville, CO making the reflector. The middle satellite also carries a millimeter-wave radiometer, which WMO
+      OSCAR lists with INCUS channels at 87, 165, 174, 178 and 181 GHz, none near 118 GHz. Custom Microwave's row has
+      the same finding.
   - part_id: P6-horn
     target: Custom Microwave Inc. (Vitesse Systems, now Lyntris)
     short_name: Custom Microwave
