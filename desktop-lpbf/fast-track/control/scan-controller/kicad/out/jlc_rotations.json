@@ -1,0 +1,617 @@
+{
+ "source_repo": "https://github.com/Bouni/kicad-jlcpcb-tools",
+ "commit": "c6842d8c4bb9ed3488878b74e6faf7dad5a5ce70",
+ "commit_date": "2026-12-17T03:40:59Z",
+ "files": [
+  "https://raw.githubusercontent.com/Bouni/kicad-jlcpcb-tools/c6842d8c4bb9ed3488878b74e6faf7dad5a5ce70/correction_data.py",
+  "https://raw.githubusercontent.com/Bouni/kicad-jlcpcb-tools/c6842d8c4bb9ed3488878b74e6faf7dad5a5ce70/fabrication.py",
+  "https://raw.githubusercontent.com/Bouni/kicad-jlcpcb-tools/c6842d8c4bb9ed3488878b74e6faf7dad5a5ce70/library.py",
+  "https://raw.githubusercontent.com/Bouni/kicad-jlcpcb-tools/c6842d8c4bb9ed3488878b74e6faf7dad5a5ce70/corrections.py",
+  "https://raw.githubusercontent.com/Bouni/kicad-jlcpcb-tools/c6842d8c4bb9ed3488878b74e6faf7dad5a5ce70/footprint_helpers.py",
+  "https://raw.githubusercontent.com/Bouni/kicad-jlcpcb-tools/c6842d8c4bb9ed3488878b74e6faf7dad5a5ce70/CORRECTIONS.md",
+  "https://raw.githubusercontent.com/Bouni/kicad-jlcpcb-tools/c6842d8c4bb9ed3488878b74e6faf7dad5a5ce70/README.md",
+  "https://raw.githubusercontent.com/Bouni/kicad-jlcpcb-tools/c6842d8c4bb9ed3488878b74e6faf7dad5a5ce70/jlcfootprint/README.md",
+  "https://raw.githubusercontent.com/Bouni/kicad-jlcpcb-tools/c6842d8c4bb9ed3488878b74e6faf7dad5a5ce70/tests/fixtures/jlcfootprint/truth_presses.csv",
+  "https://raw.githubusercontent.com/Bouni/kicad-jlcpcb-tools/c6842d8c4bb9ed3488878b74e6faf7dad5a5ce70/tests/fixtures/jlcfootprint/truth.csv",
+  "https://raw.githubusercontent.com/Bouni/kicad-jlcpcb-tools/c6842d8c4bb9ed3488878b74e6faf7dad5a5ce70/tests/fixtures/jlcfootprint/boards/corner_case/cases.csv",
+  "https://raw.githubusercontent.com/matthewlai/JLCKicadTools/500a9fff5998edb23f9bc36920a6f8f598f4ff67/jlc_kicad_tools/cpl_rotations_db.csv"
+ ],
+ "default_table": {
+  "what": "The plugin ships no rotation table of its own. On first start (when it creates the global correction database) and on the Corrections Manager's download button, library.py fetch_remote_corrections() downloads this CSV from the master branch of matthewlai/JLCKicadTools and adds its patterns to the SQLite correction table.",
+  "url_fetched_by_plugin": "https://raw.githubusercontent.com/matthewlai/JLCKicadTools/master/jlc_kicad_tools/cpl_rotations_db.csv",
+  "repo": "https://github.com/matthewlai/JLCKicadTools",
+  "commit": "500a9fff5998edb23f9bc36920a6f8f598f4ff67",
+  "commit_date": "2025-05-01T16:56:44Z",
+  "file_last_changed": {
+   "commit": "50ab53794357e2217bf56cae1381be5ff23dbb37",
+   "date": "2024-09-11T22:15:43Z"
+  },
+  "sot23_rule_changed": {
+   "commit": "d4887f1baffdcd400bdd2c098bd6fd6e9a34c821",
+   "date": "2024-09-11T21:35:02Z",
+   "change": "^SOT-23 from 180 to -90"
+  },
+  "sha256": "fce26b890863fa56c6fc8d91a44241d9f3b420c78da28a10bc13204903542698",
+  "rules": 59,
+  "has_offsets": "yes: columns Offset X, Offset Y (mm); only two rules set them, and neither matches this board"
+ },
+ "match_rule": "fabrication.py Fabrication._correction_for_footprint() calls correction_data.match_correction(corrections, reference, value, str(footprint.GetFPID().GetLibItemName()), lcsc): the footprint text is the library item name only, without the 'Lib:' nickname. An exact LCSC-part-number rule wins first (the default table has none); otherwise the reference, then the Value, then the footprint name are tried in that order, and the first field that any pattern matches decides. Within a field, find_correction() runs re.compile(pattern).search(text) for every rule (case-sensitive, anchored only where the pattern has ^) and keeps the rule whose match.group(0) is longest, so it is not simply first-match; ties keep database order, which library.py reads as ORDER BY regex ASC, rowid ASC. A match of 0 degrees still blocks lower-priority rules. _rotation_for_match() takes footprint.GetOrientation().AsDegrees(), mirrors bottom-side parts as (180 - angle) % 360, and rotate() returns (angle + correction % 360) % 360, so for top-side parts CPL Rotation = (KiCad angle + correction) mod 360, with -90 adding 270. An offset (x, y) in mm is turned by the uncorrected KiCad angle (x' = x cos a + y sin a, y' = -x sin a + y cos a, x' negated on the bottom) and added to the center of the soldered pads' bounding box, relative to the aux origin; Mid Y is written negated. DNP and exclude_from_pos_files footprints are left out of the CPL. The newer jlcfootprint EasyEDA pad-fit check is not yet wired into the CPL at this commit (its README lists 'The CPL path' as still to come). This file reimplements match_correction in Python over the pinned CSV; no plugin code was run. No reference or value on this board matches any pattern, and no footprint matches more than one, so ties do not arise.",
+ "read_utc": "2026-12-17T08:46:01Z",
+ "board_check": "scan-controller.kicad_pcb: 186 footprints, all on F.Cu; references, values and footprint names agree with design.py PARTS.",
+ "note": "These are the corrections the plugin's default table would apply, not verified JLC orientations. JLC's engineers review placement in the DFM preview before production, so treat them as a starting point and check every footprint marked uncertain there. Exact LCSC-number rules (Corrections Manager, 'LCSC part, matched exactly') override the pattern rules per part.",
+ "footprints": {
+  "Capacitor_SMD:C_0603_1608Metric": {
+   "refs": [
+    "C6",
+    "C7",
+    "C8",
+    "C14",
+    "C15",
+    "C16",
+    "C17",
+    "C22",
+    "C23",
+    "C24",
+    "C25",
+    "C26",
+    "C27",
+    "C28",
+    "C29",
+    "C30",
+    "C31",
+    "C37",
+    "C38",
+    "C39",
+    "C42",
+    "C43",
+    "C44",
+    "C45",
+    "C47",
+    "C48",
+    "C50",
+    "C52",
+    "C53",
+    "C54"
+   ],
+   "assembled": true,
+   "regex": null,
+   "rotation_deg": 0,
+   "offset_mm": null,
+   "uncertain": false,
+   "note": "No rule matches. Non-polar two-terminal part: 0 and 180 are equivalent."
+  },
+  "Capacitor_SMD:C_0805_2012Metric": {
+   "refs": [
+    "C10",
+    "C12",
+    "C18",
+    "C19",
+    "C33",
+    "C34",
+    "C35",
+    "C36",
+    "C40",
+    "C41",
+    "C46",
+    "C49",
+    "C51"
+   ],
+   "assembled": true,
+   "regex": null,
+   "rotation_deg": 0,
+   "offset_mm": null,
+   "uncertain": false,
+   "note": "No rule matches. Non-polar two-terminal part: 0 and 180 are equivalent. DNP, left out of the CPL: C12, C51."
+  },
+  "Capacitor_SMD:C_1206_3216Metric": {
+   "refs": [
+    "C4",
+    "C5",
+    "C13",
+    "C20",
+    "C32"
+   ],
+   "assembled": true,
+   "regex": null,
+   "rotation_deg": 0,
+   "offset_mm": null,
+   "uncertain": false,
+   "note": "No rule matches. Non-polar two-terminal part: 0 and 180 are equivalent. DNP, left out of the CPL: C13."
+  },
+  "Capacitor_SMD:C_1210_3225Metric": {
+   "refs": [
+    "C2",
+    "C3"
+   ],
+   "assembled": true,
+   "regex": null,
+   "rotation_deg": 0,
+   "offset_mm": null,
+   "uncertain": false,
+   "note": "No rule matches. Non-polar two-terminal part: 0 and 180 are equivalent."
+  },
+  "Capacitor_SMD:CP_Elec_10x10": {
+   "refs": [
+    "C1"
+   ],
+   "assembled": true,
+   "regex": "^CP_Elec_10x10",
+   "rotation_deg": 180,
+   "offset_mm": [
+    0.0,
+    0.0
+   ],
+   "uncertain": true,
+   "note": "Matched ^CP_Elec_10x10 (180). Polarized can (C45162): the right turn depends on the LCSC part's EasyEDA drawing, not on the KiCad footprint. In the plugin's own JLC-preview fixtures, cans on CP_Elec_6.3x7.7 (which this table also turns 180) needed 0 for C134220 and C88744 but 180 for C3338. Check the + mark in the preview."
+  },
+  "Connector_Dsub:DSUB-25_Socket_Horizontal_P2.77x2.84mm_EdgePinOffset9.90mm_Housed_MountingHolesOffset11.32mm": {
+   "refs": [
+    "J2"
+   ],
+   "assembled": true,
+   "regex": null,
+   "rotation_deg": 0,
+   "offset_mm": null,
+   "uncertain": true,
+   "note": "No rule matches. Through-hole (C77838): JLC hand-solders through-hole parts, so the CPL angle is mostly moot; the 13 + 12 pin field fits only one way."
+  },
+  "Connector_Phoenix_MC:PhoenixContact_MC_1,5_4-G-3.81_1x04_P3.81mm_Horizontal": {
+   "refs": [
+    "J3"
+   ],
+   "assembled": true,
+   "regex": null,
+   "rotation_deg": 0,
+   "offset_mm": null,
+   "uncertain": true,
+   "note": "No rule matches. Through-hole pluggable header: JLC hand-solders through-hole parts, so the CPL angle is mostly moot for the machine, but a single row of pins fits either way round; check in the DFM preview that the plug opening faces the board edge."
+  },
+  "Connector_Phoenix_MC:PhoenixContact_MC_1,5_5-G-3.81_1x05_P3.81mm_Horizontal": {
+   "refs": [
+    "J4"
+   ],
+   "assembled": true,
+   "regex": null,
+   "rotation_deg": 0,
+   "offset_mm": null,
+   "uncertain": true,
+   "note": "No rule matches. Through-hole pluggable header: JLC hand-solders through-hole parts, so the CPL angle is mostly moot for the machine, but a single row of pins fits either way round; check in the DFM preview that the plug opening faces the board edge."
+  },
+  "Connector_Phoenix_MSTB:PhoenixContact_MSTBA_2,5_2-G-5,08_1x02_P5.08mm_Horizontal": {
+   "refs": [
+    "J1"
+   ],
+   "assembled": true,
+   "regex": null,
+   "rotation_deg": 0,
+   "offset_mm": null,
+   "uncertain": true,
+   "note": "No rule matches. Through-hole pluggable header: JLC hand-solders through-hole parts, so the CPL angle is mostly moot for the machine, but a single row of pins fits either way round; check in the DFM preview that the plug opening faces the board edge."
+  },
+  "Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical": {
+   "refs": [
+    "J8"
+   ],
+   "assembled": false,
+   "regex": null,
+   "rotation_deg": 0,
+   "offset_mm": null,
+   "uncertain": false,
+   "note": "No rule matches. DNP: the plugin leaves it out of the CPL."
+  },
+  "Connector_PinHeader_2.54mm:PinHeader_1x04_P2.54mm_Vertical": {
+   "refs": [
+    "J7"
+   ],
+   "assembled": false,
+   "regex": null,
+   "rotation_deg": 0,
+   "offset_mm": null,
+   "uncertain": false,
+   "note": "No rule matches. DNP: the plugin leaves it out of the CPL."
+  },
+  "Connector_PinHeader_2.54mm:PinHeader_2x05_P2.54mm_Vertical": {
+   "refs": [
+    "J6"
+   ],
+   "assembled": false,
+   "regex": null,
+   "rotation_deg": 0,
+   "offset_mm": null,
+   "uncertain": false,
+   "note": "No rule matches: ^PinHeader_2x05_P1\\.27mm_Vertical (90, offset 2.54/0.635) is for the 1.27 mm header. DNP: the plugin leaves it out of the CPL."
+  },
+  "Diode_SMD:D_SMA": {
+   "refs": [
+    "D1",
+    "D10",
+    "D11"
+   ],
+   "assembled": true,
+   "regex": null,
+   "rotation_deg": 0,
+   "offset_mm": null,
+   "uncertain": true,
+   "note": "No rule matches, so 0. In the plugin's JLC-preview fixtures, D_SMA parts C2480 and C2836396 with pad 1 = cathode were right at 0 (band on KiCad's pad 1); these parts are untested. D1 (SS210, pin 1 = K) is right at 0 if its drawing matches. D10 and D11 are unidirectional TVS (SMAJ12A C113957, SMAJ15A C113958) drawn with the two-pin Device:D_TVS symbol and pin 1 on GND_L, so pad 1, which KiCad's silkscreen marks as the cathode, is the ground side: at 0 JLC would likely put the band on ground, reversing them. They need 180 (an exact LCSC-number rule outranks footprint rules) or their pins swapped."
+  },
+  "Diode_SMD:D_SMB": {
+   "refs": [
+    "D2"
+   ],
+   "assembled": true,
+   "regex": null,
+   "rotation_deg": 0,
+   "offset_mm": null,
+   "uncertain": true,
+   "note": "No rule matches, so 0. In the plugin's fixtures, D_SMB parts C13762 and C553979 with pad 1 = cathode were right at 0. D2 (SMBJ58A C135085, unidirectional) has pin 1 on GND, and its design note puts the cathode on pin 2 (+24V), so at 0 the band would likely land on the ground pad, reversing it. It needs 180 (an LCSC rule for C135085) or its pins swapped."
+  },
+  "Diode_SMD:D_SOD-123": {
+   "refs": [
+    "D3",
+    "D51",
+    "D52",
+    "D53",
+    "D54"
+   ],
+   "assembled": true,
+   "regex": null,
+   "rotation_deg": 0,
+   "offset_mm": null,
+   "uncertain": true,
+   "note": "No rule matches, so 0. The plugin's JLC-preview fixture for C81598 (1N4148W, the part used for D51 to D54) on D_SOD-123 with pin 1 = K was right at 0. D3 (B5819W C8598, pin 1 = K) is untested; check its band."
+  },
+  "Fuse:Fuse_1206_3216Metric": {
+   "refs": [
+    "F1"
+   ],
+   "assembled": true,
+   "regex": null,
+   "rotation_deg": 0,
+   "offset_mm": null,
+   "uncertain": false,
+   "note": "No rule matches. Non-polar two-terminal part: 0 and 180 are equivalent."
+  },
+  "Inductor_SMD:L_Sunlord_SWPA6045S": {
+   "refs": [
+    "L1"
+   ],
+   "assembled": true,
+   "regex": null,
+   "rotation_deg": 0,
+   "offset_mm": null,
+   "uncertain": true,
+   "note": "No rule matches. Non-polar (C83451): 0 and 180 are equivalent; only a 90-degree error would matter."
+  },
+  "LED_SMD:LED_0603_1608Metric": {
+   "refs": [
+    "D4",
+    "D5",
+    "D6",
+    "D7",
+    "D8",
+    "D9",
+    "D41",
+    "D42",
+    "D43",
+    "D44"
+   ],
+   "assembled": true,
+   "regex": null,
+   "rotation_deg": 0,
+   "offset_mm": null,
+   "uncertain": true,
+   "note": "No rule matches, so 0. All use pin 1 = K. In the plugin's fixtures, C2286 (the red LED used for D5 and D9) was right at 0, while another maker's 0603 LED (C50494) needed 180. The green C12624 and yellow C2287 are untested; check the cathode mark in the preview."
+  },
+  "Module:RaspberryPi_Pico_SMD": {
+   "refs": [
+    "A1"
+   ],
+   "assembled": true,
+   "regex": null,
+   "rotation_deg": 0,
+   "offset_mm": null,
+   "uncertain": true,
+   "note": "No rule matches, so 0. Castellated module (Pico 2, C41407547): JLC's drawing for it is untested here and modules are often placed by hand. Check the USB end and pin 1 in the preview."
+  },
+  "MountingHole:MountingHole_3.2mm_M3_Pad_Via": {
+   "refs": [
+    "MH1",
+    "MH2",
+    "MH3",
+    "MH4"
+   ],
+   "assembled": false,
+   "regex": null,
+   "rotation_deg": 0,
+   "offset_mm": null,
+   "uncertain": false,
+   "note": "No rule matches. Mounting holes carry exclude_from_pos_files and exclude_from_bom: not in the CPL."
+  },
+  "Package_DIP:SMDIP-8_W9.53mm": {
+   "refs": [
+    "U20",
+    "U21"
+   ],
+   "assembled": true,
+   "regex": null,
+   "rotation_deg": 0,
+   "offset_mm": null,
+   "uncertain": true,
+   "note": "No rule matches, so 0, which is likely wrong: JLC's DIP and SOIC drawings usually put pin 1 at the bottom left, and the plugin's DIP-8 fixture (NE555P, C46749) needed 270. Expect 270 for the 6N137S (C16496); check pin 1 in the preview."
+  },
+  "Package_SO:HSOP-8-1EP_3.9x4.9mm_P1.27mm_EP2.41x3.1mm": {
+   "refs": [
+    "U1"
+   ],
+   "assembled": true,
+   "regex": null,
+   "rotation_deg": 0,
+   "offset_mm": null,
+   "uncertain": true,
+   "note": "No rule matches, so 0: ^SOIC- does not match, and ^SOP-(?!18_) is anchored, so the leading H defeats it. It is the SOIC-8 outline, which the table and the plugin's SOIC-8 fixture (C7950) put at 270, so 270 is likely for the LM5164DDAR (C477928); check pin 1 in the preview."
+  },
+  "Package_SO:SO-4_4.4x3.6mm_P2.54mm": {
+   "refs": [
+    "U41",
+    "U42",
+    "U43",
+    "U44"
+   ],
+   "assembled": true,
+   "regex": null,
+   "rotation_deg": 0,
+   "offset_mm": null,
+   "uncertain": true,
+   "note": "No rule matches, so 0. The table's ^SOP-4_ rule (0) covers KiCad's SOP-4 footprints but not this SO-4 name; 0 is plausible but untested for the EL357N (C359074). Check pin 1 in the preview."
+  },
+  "Package_SO:SOIC-16W_7.5x10.3mm_P1.27mm": {
+   "refs": [
+    "U23",
+    "U31"
+   ],
+   "assembled": true,
+   "regex": "^SOIC-",
+   "rotation_deg": 270,
+   "offset_mm": [
+    0.0,
+    0.0
+   ],
+   "uncertain": true,
+   "note": "Matched ^SOIC- (270). Untested for C428890 and C4944981; JLC's SOIC drawings usually put pin 1 at the bottom left, which is what 270 corrects for."
+  },
+  "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm": {
+   "refs": [
+    "U26",
+    "U32",
+    "U33",
+    "U34",
+    "U35",
+    "U36",
+    "U37",
+    "U38"
+   ],
+   "assembled": true,
+   "regex": "^SOIC-",
+   "rotation_deg": 270,
+   "offset_mm": [
+    0.0,
+    0.0
+   ],
+   "uncertain": true,
+   "note": "Matched ^SOIC- (270). The plugin's JLC-preview fixture LM358DR2G (C7950) on this footprint needed 270, placed at 0 and 90 on top and on the bottom; these parts (C428884, C8963, C79274) are untested but likely drawn the same way."
+  },
+  "Package_SO:VSSOP-8_2.3x2mm_P0.5mm": {
+   "refs": [
+    "U10",
+    "U12"
+   ],
+   "assembled": true,
+   "regex": "^VSSOP-8_",
+   "rotation_deg": 180,
+   "offset_mm": [
+    0.0,
+    0.0
+   ],
+   "uncertain": true,
+   "note": "Matched the generic ^VSSOP-8_ (180). Untested for C77273, and the table does not say which part the 180 came from; a drawing with pin 1 at the bottom left would need 270. Check pin 1 in the preview."
+  },
+  "Package_SO:VSSOP-8_3x3mm_P0.65mm": {
+   "refs": [
+    "U24"
+   ],
+   "assembled": true,
+   "regex": "^VSSOP-8_",
+   "rotation_deg": 180,
+   "offset_mm": [
+    0.0,
+    0.0
+   ],
+   "uncertain": true,
+   "note": "Matched the generic ^VSSOP-8_ (180). The table's specific rule ^VSSOP-8_3.0x3.0mm_P0.65mm (270) was written for an older KiCad name and does not match KiCad 9's VSSOP-8_3x3mm_P0.65mm (the regex needs '3.0x3.0'). 270 is the likelier need for the DAC8551 (C524800); check pin 1 in the preview."
+  },
+  "Package_TO_SOT_SMD:SOT-223-3_TabPin2": {
+   "refs": [
+    "U2",
+    "U30"
+   ],
+   "assembled": true,
+   "regex": "^SOT-223",
+   "rotation_deg": 180,
+   "offset_mm": [
+    0.0,
+    0.0
+   ],
+   "uncertain": true,
+   "note": "Matched ^SOT-223 (180). The plugin's JLC-preview fixture for the same LCSC part (C6186, AMS1117-3.3) on this footprint needed 180, so this value has direct evidence; flagged only for a look in the preview, where a wrong turn would put the tab over the three small pads. DNP, left out of the CPL: U2."
+  },
+  "Package_TO_SOT_SMD:SOT-23": {
+   "refs": [
+    "D20",
+    "D21",
+    "D22",
+    "D23",
+    "D24",
+    "D25",
+    "Q1",
+    "Q2",
+    "U25"
+   ],
+   "assembled": true,
+   "regex": "^SOT-23",
+   "rotation_deg": -90,
+   "offset_mm": [
+    0.0,
+    0.0
+   ],
+   "uncertain": true,
+   "note": "Matched ^SOT-23 (-90, which the plugin writes as +270). Conflicting evidence: the table's author changed this rule from 180 to -90 in September 2024 (JLCKicadTools commit d4887f1, 'verified by uploading a project to JLCPCB'), but the plugin's own JLC-preview fixture for a SOT-23 (2SA812, C2132, placed at 0, 90, 180 and 270, top and bottom) needed 180, and its jlcfootprint README says a SOT-23 needs 180. It depends on each part's EasyEDA drawing (C8545, C32677, C11334 untested); check pin 1 in the preview."
+  },
+  "Package_TO_SOT_SMD:SOT-23-5": {
+   "refs": [
+    "U11",
+    "U13",
+    "U27"
+   ],
+   "assembled": true,
+   "regex": "^SOT-23",
+   "rotation_deg": -90,
+   "offset_mm": [
+    0.0,
+    0.0
+   ],
+   "uncertain": true,
+   "note": "Matched ^SOT-23 (-90), a rule written for the 3-pin SOT-23 that also catches SOT-23-5. The plugin's JLC-preview fixture for a SOT-23-5 (LMV321IDBVR, C3014306) needed 180. Untested for C7666 and C99395; check pin 1 in the preview."
+  },
+  "Package_TO_SOT_SMD:SOT-89-3": {
+   "refs": [
+    "U22"
+   ],
+   "assembled": true,
+   "regex": "^SOT-89",
+   "rotation_deg": 180,
+   "offset_mm": [
+    0.0,
+    0.0
+   ],
+   "uncertain": true,
+   "note": "Matched ^SOT-89 (180). Untested for the 78L05 (C347258) and no fixture covers SOT-89; check the tab and pin 1 in the preview."
+  },
+  "Resistor_SMD:R_0603_1608Metric": {
+   "refs": [
+    "R1",
+    "R2",
+    "R3",
+    "R4",
+    "R5",
+    "R6",
+    "R7",
+    "R8",
+    "R9",
+    "R10",
+    "R11",
+    "R12",
+    "R13",
+    "R14",
+    "R15",
+    "R16",
+    "R17",
+    "R18",
+    "R19",
+    "R20",
+    "R21",
+    "R22",
+    "R24",
+    "R26",
+    "R27",
+    "R28",
+    "R29",
+    "R30",
+    "R31",
+    "R32",
+    "R33",
+    "R34",
+    "R35",
+    "R36",
+    "R38",
+    "R51",
+    "R52",
+    "R53",
+    "R54"
+   ],
+   "assembled": true,
+   "regex": null,
+   "rotation_deg": 0,
+   "offset_mm": null,
+   "uncertain": false,
+   "note": "No rule matches. Non-polar two-terminal part: 0 and 180 are equivalent."
+  },
+  "Resistor_SMD:R_0805_2012Metric": {
+   "refs": [
+    "R23",
+    "R37"
+   ],
+   "assembled": true,
+   "regex": null,
+   "rotation_deg": 0,
+   "offset_mm": null,
+   "uncertain": false,
+   "note": "No rule matches. Non-polar two-terminal part: 0 and 180 are equivalent."
+  },
+  "Resistor_SMD:R_1206_3216Metric": {
+   "refs": [
+    "R41",
+    "R42",
+    "R43",
+    "R44"
+   ],
+   "assembled": true,
+   "regex": null,
+   "rotation_deg": 0,
+   "offset_mm": null,
+   "uncertain": false,
+   "note": "No rule matches. Non-polar two-terminal part: 0 and 180 are equivalent."
+  },
+  "scan_controller:SIP-4_B05xxS-1WR3": {
+   "refs": [
+    "PS1",
+    "PS2"
+   ],
+   "assembled": true,
+   "regex": null,
+   "rotation_deg": 0,
+   "offset_mm": null,
+   "uncertain": true,
+   "note": "Custom footprint (lib/scan_controller.pretty), no rule matches, so 0. Through-hole module (C512048, C7465188), hand-soldered by JLC, so the CPL angle is mostly moot, but four holes in a row fit the module either way round: check the pin-1 side in the preview."
+  },
+  "TestPoint:TestPoint_Pad_D1.5mm": {
+   "refs": [
+    "TP1",
+    "TP2",
+    "TP3",
+    "TP10",
+    "TP11",
+    "TP12",
+    "TP13",
+    "TP14",
+    "TP15",
+    "TP16",
+    "TP17",
+    "TP18",
+    "TP30",
+    "TP31",
+    "TP40",
+    "TP41",
+    "TP42",
+    "TP43",
+    "TP44",
+    "TP45"
+   ],
+   "assembled": false,
+   "regex": null,
+   "rotation_deg": 0,
+   "offset_mm": null,
+   "uncertain": false,
+   "note": "No rule matches. Test pads carry exclude_from_pos_files and exclude_from_bom: not in the CPL."
+  }
+ }
+}

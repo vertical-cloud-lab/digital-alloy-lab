@@ -1,0 +1,179 @@
+{
+ "stripline": {
+  "case": "zero-thickness centered stripline, w 0.3, b 1.0 mm, er 4.4",
+  "Z0_exact": 61.68699107526909,
+  "rows": [
+   {
+    "fine_mm": 0.01,
+    "Z0_fd": 60.81003039987391,
+    "eps_eff": 4.399999999999966,
+    "err_pct": -1.4216298446541737
+   },
+   {
+    "fine_mm": 0.005,
+    "Z0_fd": 61.188162692199306,
+    "eps_eff": 4.399999999999998,
+    "err_pct": -0.8086443744048498
+   },
+   {
+    "fine_mm": 0.0025,
+    "Z0_fd": 61.35678472562903,
+    "eps_eff": 4.399999999999952,
+    "err_pct": -0.5352933315180625
+   },
+   {
+    "fine_mm": 0.00125,
+    "Z0_fd": 61.45985536351608,
+    "eps_eff": 4.400000000000065,
+    "err_pct": -0.3682068257728254
+   }
+  ],
+  "note": "the error falls with the grid step (the strip edges' field singularity); 0.5 % at 2.5 um"
+ },
+ "microstrip": {
+  "case": "L1 microstrip over L2, h 0.2104 mm, t 0.035 mm, er 4.4, no solder mask",
+  "rows": [
+   {
+    "w_mm": 0.1,
+    "Z0_fd": 87.3746997939675,
+    "Z0_hj": 88.02334416288934,
+    "err_pct": -0.7369003928338808,
+    "eps_eff_fd": 2.8352421138065838,
+    "eps_eff_hj": 2.818848209425729
+   },
+   {
+    "w_mm": 0.15,
+    "Z0_fd": 75.94851429196902,
+    "Z0_hj": 76.43773854269743,
+    "err_pct": -0.6400297288428229,
+    "eps_eff_fd": 2.927816091264867,
+    "eps_eff_hj": 2.914985658830369
+   },
+   {
+    "w_mm": 0.2,
+    "Z0_fd": 67.6168324800116,
+    "Z0_hj": 67.98771457179004,
+    "err_pct": -0.5455133976989571,
+    "eps_eff_fd": 3.0022044009135778,
+    "eps_eff_hj": 2.992866315873976
+   },
+   {
+    "w_mm": 0.25,
+    "Z0_fd": 61.13665328638309,
+    "Z0_hj": 61.42560314601789,
+    "err_pct": -0.470406222870824,
+    "eps_eff_fd": 3.065808674045219,
+    "eps_eff_hj": 3.0588706678578723
+   },
+   {
+    "w_mm": 0.3,
+    "Z0_fd": 55.897622965972786,
+    "Z0_hj": 56.13190192265704,
+    "err_pct": -0.41737220485966237,
+    "eps_eff_fd": 3.1218459330749853,
+    "eps_eff_hj": 3.116193975026563
+   },
+   {
+    "w_mm": 0.4,
+    "Z0_fd": 47.86897213080455,
+    "Z0_hj": 48.04201545759969,
+    "err_pct": -0.3601916471382445,
+    "eps_eff_fd": 3.217466474182225,
+    "eps_eff_hj": 3.2122592679234554
+   },
+   {
+    "w_mm": 0.6,
+    "Z0_fd": 37.392175559336934,
+    "Z0_hj": 37.52388393763151,
+    "err_pct": -0.350998789233781,
+    "eps_eff_fd": 3.363366959194629,
+    "eps_eff_hj": 3.357361482712053
+   },
+   {
+    "w_mm": 1.0,
+    "Z0_fd": 26.203073981338868,
+    "Z0_hj": 26.31552712865657,
+    "err_pct": -0.42732621986980635,
+    "eps_eff_fd": 3.5525566808069864,
+    "eps_eff_hj": 3.5497003450106654
+   }
+  ],
+  "note": "Hammerstad-Jensen (1980) with the thickness correction is quoted to ~1 % in this range"
+ },
+ "atlc": {
+  "case": "enclosed coupled microstrip w 0.25, s 0.2, g 1.0, h 0.2104, t 0.035 mm, er 4.4 (atlc's own geometry)",
+  "atlc_bitmap": "1922 x 304 px (-b 7)",
+  "atlc_seconds": 38.9,
+  "compare": {
+   "Zodd": {
+    "atlc": 51.154,
+    "fieldsolve2d": 50.12800808324052,
+    "diff_pct": -2.0056924517329633
+   },
+   "Zeven": {
+    "atlc": 70.147,
+    "fieldsolve2d": 70.41747542717027,
+    "diff_pct": 0.38558374152888686
+   },
+   "Zdiff": {
+    "atlc": 102.308,
+    "fieldsolve2d": 100.25601616648105,
+    "diff_pct": -2.0056924517329633
+   },
+   "Er_odd": {
+    "atlc": 2.663,
+    "fieldsolve2d": 2.681823353638319,
+    "diff_pct": 0.70684767699284
+   },
+   "Er_even": {
+    "atlc": 3.232,
+    "fieldsolve2d": 3.306403487747045,
+    "diff_pct": 2.3020881109852955
+   }
+  },
+  "atlc_line": "/tmp/atlc_7a7wsmdr/pair.bmp 3 Er_odd=   2.663 Er_even=   3.232 Zodd=  51.154 Zeven=  70.147 Zo=  59.903 Zdiff= 102.308 Zcomm=  35.073 Ohms VERSION=4.6.1"
+ },
+ "atlc_finer": {
+  "note": "one-off atlc run on the same geometry at -b 9 (4x finer pixels than -b 7; ~13 min per mode, so validate.py does not repeat it): atlc moves toward fieldsolve2d as its grid is refined",
+  "atlc_b9": {
+   "Er_odd": 2.675,
+   "Er_even": 3.244,
+   "Zodd": 50.362,
+   "Zeven": 69.4,
+   "Zdiff": 100.723
+  },
+  "compare": {
+   "Er_odd": {
+    "atlc_b7": 2.663,
+    "atlc_b9": 2.675,
+    "fieldsolve2d": 2.681823353638319,
+    "diff_b9_pct": 0.255078640684836
+   },
+   "Er_even": {
+    "atlc_b7": 3.232,
+    "atlc_b9": 3.244,
+    "fieldsolve2d": 3.306403487747045,
+    "diff_b9_pct": 1.9236586851740123
+   },
+   "Zodd": {
+    "atlc_b7": 51.154,
+    "atlc_b9": 50.362,
+    "fieldsolve2d": 50.12800808324052,
+    "diff_b9_pct": -0.46461998482879574
+   },
+   "Zeven": {
+    "atlc_b7": 70.147,
+    "atlc_b9": 69.4,
+    "fieldsolve2d": 70.41747542717027,
+    "diff_b9_pct": 1.4661029209946275
+   },
+   "Zdiff": {
+    "atlc_b7": 102.308,
+    "atlc_b9": 100.723,
+    "fieldsolve2d": 100.25601616648105,
+    "diff_b9_pct": -0.4636317757800601
+   }
+  },
+  "atlc_line": "pair.bmp 3 Er_odd=   2.675 Er_even=   3.244 Zodd=  50.362 Zeven=  69.400 Zo=  59.119 Zdiff= 100.723 Zcomm=  34.700 Ohms VERSION=4.6.1"
+ }
+}
