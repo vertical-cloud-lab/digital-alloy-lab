@@ -2553,8 +2553,8 @@ targets:
       comparison at 118 GHz.
     letter_part: 118.75 GHz corrugated feed horn
     letter_qualification_route: >-
-      Space qualification of printed feed assemblies (a printed Vitesse antenna has flown; qualification of the K/Ka
-      cluster is not confirmed) plus RF test.
+      Space qualification of printed feed assemblies, which its 2023 paper says it completed for K/Ka-band feeds, plus
+      RF test; a printed Vitesse antenna flew on Tomorrow.io's Tomorrow-R1 (launched May 2023).
     letter_they_provide: RF design review and test, electroformed comparison parts.
     likelihood: 3
     likelihood_reason: Private-equity-owned (Trive Capital) Vitesse unit; plausible with an introduction.
@@ -2709,10 +2709,11 @@ targets:
       buys: flies TROPICS-derived microwave sounders on 6U CubeSats, with its 10th and 11th sounder satellites launched
       in Jan 2026 (the first two in Aug 2024); the sounder has seven channels around 118.75 GHz (WMO OSCAR). MIT
       Lincoln Laboratory transferred the design through a CRADA begun in 2022, and Tomorrow.io ordered 18 sounder
-      CubeSats from Blue Canyon in Boulder (Aug 2022).
+      CubeSats from Blue Canyon in Boulder (Aug 2022). It has flown printed RF hardware: a passive antenna printed by
+      Vitesse Systems, Custom Microwave's parent, on its Tomorrow-R1 radar satellite (launched May 2023).
     role_to_approach: Head of space hardware, or the microwave sounder payload lead
     email_hook: >-
-      Your TROPICS-derived sounder has seven channels around 118.75 GHz, and you've launched 11 of them.
+      Your Tomorrow-R1 flew a printed antenna in 2023, and your sounders carry seven channels around 118.75 GHz.
     gain: >-
       A second, cheaper source for the 118 GHz feed horn of each new sounder, with printed-horn gain and pattern data
       to compare against its current horns.
@@ -2730,7 +2731,8 @@ targets:
       licensed from MIT Lincoln Laboratory.
     value: 4
     value_reason: >-
-      Flies sounders in the anchor's band at constellation scale: 11 launched, 18 ordered.
+      Flies sounders in the anchor's band at constellation scale (11 launched, 18 ordered) and has flown a printed
+      antenna.
     confidence: verified
     sources:
     - https://space.oscar.wmo.int/instruments/view/tms_1_1_tomorrow
@@ -2744,13 +2746,16 @@ targets:
     - https://mdaspaceusa.com/?p=3329
     - https://www.nanosats.eu/sat/tomorrow-s
     - https://news.mit.edu/2026/how-tiny-satellites-help-track-hurricanes-0121
+    - https://www.d2pmagazine.com/?p=20715
     - https://www.tomorrow.io/llms.txt
     notes: >-
       The 11 is from Seraphim Space's news page (Jan 2026), which credits the 10th and 11th sounder satellites with
       completing the first constellation; Via Satellite (Jan 2026) counts 11 satellites in orbit with
       radar and sounders, and nanosats.eu lists Tomorrow-S1 to S11 as launched. Boston headquarters is from the
-      company's own site. MIT News (Jan 2026) says it licensed the technology. Open: who makes its feed horns, and
-      whether its next constellation keeps the 118 GHz band.
+      company's own site. MIT News (Jan 2026) says it licensed the technology. The Tomorrow-R1 antenna is from D2P
+      (undated, about Apr 2024), quoting Vitesse's CTO, who said Vitesse began working with Tomorrow.io in 2020; it
+      flew on a radar satellite, not a sounder. Open: who makes its feed horns, and whether its next constellation
+      keeps the 118 GHz band.
   - part_id: P2-tank
     target: ATI (ATI Additive Manufacturing Products)
     short_name: ATI Additive Manufacturing Products
