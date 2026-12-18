@@ -1,0 +1,8 @@
+budget-35k as merged:
+  now: hardware $33,765 + shipping $410 + tax $571 = $34,746 against $35,000 (PASS, headroom $254)
+
+with the piston and hopper board (A23 $232.00; A11 dropped; B0397 and B0398 trimmed by one each):
+  now: hardware $33,913 + shipping $410 + tax $571 = $34,894 against $35,000 (PASS, headroom $106)
+
+and the 24 V branch fuses (A24 $68.85):
+  now: hardware $33,982 + shipping $410 + tax $571 = $34,963 against $35,000 (PASS, headroom $37)

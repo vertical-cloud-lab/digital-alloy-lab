@@ -1,0 +1,287 @@
+{
+ "what": "GetDP + Gmsh 2D magnetodynamic check of the magnetic shielding formula (simulated vs model)",
+ "setup": "uniform transverse B0 from a_z = B0 y on a circle of radius 15 a; B at the center; wall meshed with structured quads (Bump progression, >= 6 layers per skin depth); ring: inner radius 69 mm; rect: 1590D long section 187.75 x 56 mm outside, compared with the cylinder formula at the area-equivalent radius",
+ "cases": [
+  {
+   "geometry": "ring",
+   "field_along": "x",
+   "material": "al_diecast",
+   "f_Hz": 60.0,
+   "skin_depth_mm": 17.3652,
+   "a_model_m": 0.069,
+   "elements": 21128,
+   "mesh": {
+    "n_theta": 256,
+    "n_across": 6
+   },
+   "SE_fem_dB_simulated": 0.82,
+   "SE_kaden_cylinder_dB_model": 0.86,
+   "diff_dB": -0.03,
+   "seconds": 5.8
+  },
+  {
+   "geometry": "ring",
+   "field_along": "x",
+   "material": "al_diecast",
+   "f_Hz": 1000.0,
+   "skin_depth_mm": 4.2536,
+   "a_model_m": 0.069,
+   "elements": 21128,
+   "mesh": {
+    "n_theta": 256,
+    "n_across": 6
+   },
+   "SE_fem_dB_simulated": 17.72,
+   "SE_kaden_cylinder_dB_model": 17.89,
+   "diff_dB": -0.18,
+   "seconds": 3.5
+  },
+  {
+   "geometry": "ring",
+   "field_along": "x",
+   "material": "al_diecast",
+   "f_Hz": 20000.0,
+   "skin_depth_mm": 0.9511,
+   "a_model_m": 0.069,
+   "elements": 22920,
+   "mesh": {
+    "n_theta": 256,
+    "n_across": 13
+   },
+   "SE_fem_dB_simulated": 46.4,
+   "SE_kaden_cylinder_dB_model": 46.63,
+   "diff_dB": -0.23,
+   "seconds": 3.2
+  },
+  {
+   "geometry": "ring",
+   "field_along": "x",
+   "material": "al_diecast",
+   "f_Hz": 100000.0,
+   "skin_depth_mm": 0.4254,
+   "a_model_m": 0.069,
+   "elements": 27016,
+   "mesh": {
+    "n_theta": 256,
+    "n_across": 29
+   },
+   "SE_fem_dB_simulated": 75.77,
+   "SE_kaden_cylinder_dB_model": 76.07,
+   "diff_dB": -0.3,
+   "seconds": 2.4
+  },
+  {
+   "geometry": "ring",
+   "field_along": "x",
+   "material": "steel_din",
+   "f_Hz": 60.0,
+   "skin_depth_mm": 1.8757,
+   "a_model_m": 0.069,
+   "elements": 21118,
+   "mesh": {
+    "n_theta": 256,
+    "n_across": 6
+   },
+   "SE_fem_dB_simulated": 7.75,
+   "SE_kaden_cylinder_dB_model": 7.83,
+   "diff_dB": -0.08,
+   "seconds": 1.4
+  },
+  {
+   "geometry": "ring",
+   "field_along": "x",
+   "material": "steel_din",
+   "f_Hz": 1000.0,
+   "skin_depth_mm": 0.4594,
+   "a_model_m": 0.069,
+   "elements": 23166,
+   "mesh": {
+    "n_theta": 256,
+    "n_across": 14
+   },
+   "SE_fem_dB_simulated": 17.35,
+   "SE_kaden_cylinder_dB_model": 17.52,
+   "diff_dB": -0.17,
+   "seconds": 1.3
+  },
+  {
+   "geometry": "ring",
+   "field_along": "x",
+   "material": "steel_din",
+   "f_Hz": 20000.0,
+   "skin_depth_mm": 0.1027,
+   "a_model_m": 0.069,
+   "elements": 286970,
+   "mesh": {
+    "n_theta": 1056,
+    "n_across": 59
+   },
+   "SE_fem_dB_simulated": 88.22,
+   "SE_kaden_cylinder_dB_model": 88.59,
+   "diff_dB": -0.37,
+   "seconds": 18.7
+  },
+  {
+   "geometry": "ring",
+   "field_along": "x",
+   "material": "electrifi",
+   "f_Hz": 100000.0,
+   "skin_depth_mm": 12.3281,
+   "a_model_m": 0.069,
+   "elements": 21380,
+   "mesh": {
+    "n_theta": 256,
+    "n_across": 7
+   },
+   "SE_fem_dB_simulated": 4.56,
+   "SE_kaden_cylinder_dB_model": 4.72,
+   "diff_dB": -0.16,
+   "seconds": 1.0
+  },
+  {
+   "geometry": "ring",
+   "field_along": "x",
+   "material": "electrifi",
+   "f_Hz": 2000000.0,
+   "skin_depth_mm": 2.7566,
+   "a_model_m": 0.069,
+   "elements": 21380,
+   "mesh": {
+    "n_theta": 256,
+    "n_across": 7
+   },
+   "SE_fem_dB_simulated": 28.96,
+   "SE_kaden_cylinder_dB_model": 29.21,
+   "diff_dB": -0.26,
+   "seconds": 0.9
+  },
+  {
+   "geometry": "rect",
+   "field_along": "x (along the 187.75 mm side)",
+   "material": "al_diecast",
+   "f_Hz": 60.0,
+   "skin_depth_mm": 17.3652,
+   "a_model_m": 0.0551,
+   "elements": 15970,
+   "mesh": {
+    "n_across": 6
+   },
+   "SE_fem_dB_simulated": 0.35,
+   "SE_kaden_cylinder_dB_model": 0.57,
+   "diff_dB": -0.22,
+   "seconds": 0.9
+  },
+  {
+   "geometry": "rect",
+   "field_along": "x (along the 187.75 mm side)",
+   "material": "al_diecast",
+   "f_Hz": 1000.0,
+   "skin_depth_mm": 4.2536,
+   "a_model_m": 0.0551,
+   "elements": 15970,
+   "mesh": {
+    "n_across": 6
+   },
+   "SE_fem_dB_simulated": 14.28,
+   "SE_kaden_cylinder_dB_model": 16.03,
+   "diff_dB": -1.75,
+   "seconds": 2.0
+  },
+  {
+   "geometry": "rect",
+   "field_along": "x (along the 187.75 mm side)",
+   "material": "al_diecast",
+   "f_Hz": 20000.0,
+   "skin_depth_mm": 0.9511,
+   "a_model_m": 0.0551,
+   "elements": 18640,
+   "mesh": {
+    "n_across": 13
+   },
+   "SE_fem_dB_simulated": 42.91,
+   "SE_kaden_cylinder_dB_model": 44.71,
+   "diff_dB": -1.81,
+   "seconds": 1.1
+  },
+  {
+   "geometry": "rect",
+   "field_along": "x (along the 187.75 mm side)",
+   "material": "al_diecast",
+   "f_Hz": 100000.0,
+   "skin_depth_mm": 0.4254,
+   "a_model_m": 0.0551,
+   "elements": 29926,
+   "mesh": {
+    "n_across": 29
+   },
+   "SE_fem_dB_simulated": 72.25,
+   "SE_kaden_cylinder_dB_model": 74.13,
+   "diff_dB": -1.89,
+   "seconds": 1.8
+  },
+  {
+   "geometry": "rect_y",
+   "field_along": "y (across the 56 mm side)",
+   "material": "al_diecast",
+   "f_Hz": 60.0,
+   "skin_depth_mm": 17.3652,
+   "a_model_m": 0.0551,
+   "elements": 15970,
+   "mesh": {
+    "n_across": 6
+   },
+   "SE_fem_dB_simulated": 1.49,
+   "SE_kaden_cylinder_dB_model": 0.57,
+   "diff_dB": 0.92,
+   "seconds": 2.9
+  },
+  {
+   "geometry": "rect_y",
+   "field_along": "y (across the 56 mm side)",
+   "material": "al_diecast",
+   "f_Hz": 1000.0,
+   "skin_depth_mm": 4.2536,
+   "a_model_m": 0.0551,
+   "elements": 15970,
+   "mesh": {
+    "n_across": 6
+   },
+   "SE_fem_dB_simulated": 25.08,
+   "SE_kaden_cylinder_dB_model": 16.03,
+   "diff_dB": 9.05,
+   "seconds": 1.1
+  },
+  {
+   "geometry": "rect_y",
+   "field_along": "y (across the 56 mm side)",
+   "material": "al_diecast",
+   "f_Hz": 20000.0,
+   "skin_depth_mm": 0.9511,
+   "a_model_m": 0.0551,
+   "elements": 18640,
+   "mesh": {
+    "n_across": 13
+   },
+   "SE_fem_dB_simulated": 54.49,
+   "SE_kaden_cylinder_dB_model": 44.71,
+   "diff_dB": 9.77,
+   "seconds": 1.2
+  },
+  {
+   "geometry": "rect_y",
+   "field_along": "y (across the 56 mm side)",
+   "material": "al_diecast",
+   "f_Hz": 100000.0,
+   "skin_depth_mm": 0.4254,
+   "a_model_m": 0.0551,
+   "elements": 29926,
+   "mesh": {
+    "n_across": 29
+   },
+   "SE_fem_dB_simulated": 83.99,
+   "SE_kaden_cylinder_dB_model": 74.13,
+   "diff_dB": 9.86,
+   "seconds": 1.8
+  }
+ ]
+}

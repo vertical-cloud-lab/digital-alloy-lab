@@ -1,0 +1,48 @@
+* B0505S calibration iso_cal_B0505S_1
+
+.subckt pp vi vo gi go params: n=1.18 rs=1.0 lm=100u inl=8m fsw=270k tdead=100n
+Iq vi gi {inl}
+Lp1 pa vi {lm}
+Lp2 vi pb {lm}
+Ls1 sa go {lm*n*n}
+Ls2 go sb {lm*n*n}
+K12 Lp1 Lp2 0.998
+K13 Lp1 Ls1 0.998
+K14 Lp1 Ls2 0.998
+K23 Lp2 Ls1 0.998
+K24 Lp2 Ls2 0.998
+K34 Ls1 Ls2 0.998
+S1 pa gi c1 gi sws
+S2 pb gi c2 gi sws
+.model sws sw vt=0.5 vh=0.05 ron=0.15 roff=1e6
+Dba gi pa dbd
+Dbb gi pb dbd
+.model dbd d is=1e-12 n=1.5 rs=0.1
+Rsna pa sna 22
+Csna sna gi 470p
+Rsnb pb snb 22
+Csnb snb gi 470p
+Vc1 c1 gi PULSE(0 1 0 5n 5n {0.5/fsw - 10n - tdead} {1/fsw})
+Vc2 c2 gi PULSE(0 1 {0.5/fsw} 5n 5n {0.5/fsw - 10n - tdead} {1/fsw})
+Rsa sa sa2 {rs}
+Rsb sb sb2 {rs}
+Da sa2 vo dsch
+Db sb2 vo dsch
+.model dsch d is=2e-6 n=1.2 rs=0.05 cjo=50p
+Co vo go 1u
+.ends
+
+Vin vi 0 5.0
+Cin vi 0 4.7u
+X1 vi vo 0 0 pp n=1.16380 rs=1.57788 inl=0.008
+Co vo 0 1e-05
+Iload vo 0 0.2
+.options method=gear reltol=1e-4
+.control
+set wr_singlescale
+set wr_vecnames
+option numdgt=10
+tran 10n 1.5e-3 0 50n uic
+wrdata out/iso_cal_B0505S_1.txt v(vo) i(Vin)
+.endc
+.end
