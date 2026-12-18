@@ -31,15 +31,15 @@ with a bot check, so the 2026 MT-LB follow-up paper is read only through Edison'
 as read through a search summary have no archived copy, or their copy holds only the page frame.
 Edison searches (`edison/`) found leads; each part's facts come from the primary or press sources the row cites.
 On 2026-12-18 every stored quote was checked against its source, after eight reworded or paraphrased ones were
-replaced with the page's own words. `check_quotes.py --archive` finds 322 of the 400 word for word: 245 on the
-live page and 77 in the copy that [`quote_archive.csv`](quote_archive.csv) lists for a page that refuses the
+replaced with the page's own words. `check_quotes.py --archive` finds 323 of the 400 word for word: 245 on the
+live page and 78 in the copy that [`quote_archive.csv`](quote_archive.csv) lists for a page that refuses the
 runner or holds no full text (an Internet Archive snapshot of the same page, or the open full text behind a DOI
 or repository landing page). The same matching finds all 45 quotes from the 2022 MT-LB paper in its open-access
 PDF, which its new host serves only to browser-like clients, and 10 of the 20 from SAGE's 2026 MT-LB paper in the
 excerpts of its full text that Edison returned (`edison/gap-check-missing-parts/`). The other 10 are in those
 excerpts too, split by the paper's second column, and were checked by eye, as was one that spans a page break in
-its PDF. Four more were read on the live page through a fetch tool (BAE Systems' spare-parts story and two army.mil
-stories). That leaves five from an SAE paper behind a paywall, read in an earlier run, and
+its PDF. Three more were read on the live page through a fetch tool (BAE Systems' spare-parts story and an army.mil
+cold spray story). That leaves five from an SAE paper behind a paywall, read in an earlier run, and
 three on two pages this check couldn't read: SIG's suppressor brochure, which a script draws in the browser, and
 an SME exhibitor page behind a login. `check_numbers.py` then compares the numbers each cell attributes to a
 source with that source's text. Apart from unit conversions, dates and paywalled full texts, it found two that
