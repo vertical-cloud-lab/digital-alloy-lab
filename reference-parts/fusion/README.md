@@ -18,10 +18,11 @@ pressure), how it was tested and where the information comes from. Each part als
 reconstruction with an FT-1 fit, so the lab can print its own test versions.
 
 <!-- status:begin -->
-**Status (2026-12-18, draft):** 38 cataloged parts, each with a reconstruction (9 grade B, 11 C, 18 D); 12 of them
-were installed or tested in a fusion device. FT-1 pieces are cut for 34 of them, and [`PRINT_FIRST.md`](PRINT_FIRST.md)
-picks ten to print first. [`ANCHORS.md`](ANCHORS.md) proposes three anchor part families. Counts by system, process,
-material and status are at the top of [`catalog.md`](catalog.md).
+**Status (2026-12-18, draft):** 42 cataloged parts, each with a reconstruction (10 grade B, 13 C, 19 D); 13 of them
+were installed or exposed in a fusion device, and 20 more were tested as components. FT-1 pieces are cut for 38 of
+them, and [`PRINT_FIRST.md`](PRINT_FIRST.md) picks ten to print first. [`ANCHORS.md`](ANCHORS.md) proposes three
+anchor part families. Counts by system, process, material and status are at the top of [`catalog.md`](catalog.md);
+candidates that were searched but left out are listed [below](#searched-not-cataloged).
 <!-- status:end -->
 
 ![Printed parts in a sector of DIII-D's lower divertor: the printed tungsten tile pair in a row of ghosted conventional tiles, and the DiMES port with its seven 6 mm sample buttons](context/context.png)
@@ -126,6 +127,70 @@ python make_print_sections.py <slug>    # that part's print/ pieces
 python rank_print_candidates.py         # print-first ranking
 python context/build_context.py         # context/context.png (after diii-d-ebpbf-tungsten-divertor-tiles is built)
 ```
+
+## Searched, not cataloged
+
+The catalog lists parts that were installed in a fusion device, qualified, or tested as components. The candidates
+below came up in the Edison searches ([`edison/`](edison/)) and the manual sweeps but were left out after reading the
+sources. Each line says why, so a later wave can pick them up if a test is published.
+
+**Built, but no component test is published** (fabrication or geometry demonstrators)
+
+- UKAEA's LPBF tungsten pin-fin and gyroid heat-exchanger trials, the LPBF tantalum manifold with many small pipes,
+  the LPBF tantalum pressure thimbles and thin-wall trials, an LPBF vanadium parallel-channel element, and an LPBF
+  molybdenum HIVE test plate (cracking kept it from being leak-tight, so it never went into HIVE). An EBM copper / LPBF
+  tungsten actively cooled prototype failed its vacuum leak test. Source: the AMAZE and HIVE work in Hancock,
+  *Employing additive manufacturing for fusion high heat flux structures* (thesis, 2018), as summarized in
+  [`edison/blanket-structural-steels/answer.md`](edison/blanket-structural-steels/answer.md) (entries 16-19). The
+  copper-tungsten HIVE comparator that was tested is the AMAZE element in the catalog.
+- UKAEA HIVE Inconel 718 gyroid and pin-fin cooling articles: no heat-flux test found.
+- Forschungszentrum Jülich E-PBF tungsten monoblocks: demonstrators only.
+- DTT ECRH: a second LPBF CuCrZr transmission-line mirror with TPMS cooling, made to study printability and powder
+  removal, and an AM AISI 316 launcher mirror (M2) with a TPMS layer that was analyzed but not heat-tested; the team
+  chose the spiral channel instead, which is the cataloged DTT mirror
+  ([`edison/heatsinks-copper-cooling/answer.md`](edison/heatsinks-copper-cooling/answer.md), entries 9-10).
+- PolarOnyx AM tungsten buttons for DiMES: proposed for exposure; no exposure found
+  ([`edison/pfc-tungsten/answer.md`](edison/pfc-tungsten/answer.md), entry 11).
+
+**In fabrication when last reported**
+
+- MIT's monolithic GRCop-42 LHCD module for DIII-D (EOS M400, with integrated cooling and polishing access holes):
+  described as "currently underway"; the segmented GRCop-84 launcher it would replace is cataloged
+  ([`edison/heatsinks-copper-cooling/answer.md`](edison/heatsinks-copper-cooling/answer.md), entry 12).
+
+**Covered by an existing row**
+
+- JT-60SA "HV Diagonal" CuCrZr mock-up: the sister of the cataloged HV Chevron, in the same row.
+- DTT NBI single- and double-channel extraction-grid specimens (pure Cu and CuCrZr, pressure-drop tested): noted under
+  the DTT acceleration-grid row; no dimensions are published.
+- JET: Hancock (2018) says two AM components were installed in JET without naming them; one is likely the first-mirror
+  aperture cones, which are cataloged.
+
+**Process demonstrations, not parts**
+
+- ORNL's Maintainable Fusion Pilot Plant work: robotic wire-arc (GTAW and plasma-arc) deposition of 410 stainless
+  steel to fill slots and pockets in a first-wall test tile, and tungsten wire trials, to show in-situ repair
+  ([`edison/companies-labs-programs/answer.md`](edison/companies-labs-programs/answer.md)).
+- ARPA-E-funded ODS steel made by gas-atomization reaction synthesis and friction consolidation: stock for coupons, not
+  a printed part.
+
+**Organizations with no public metal AM fusion part found** (beyond what is cataloged)
+
+- Private companies: Commonwealth Fusion Systems' SPARC (its cataloged parts are ORNL's WAAM demonstrators for ARC),
+  Tokamak Energy, TAE Technologies, General Fusion, Helion, Zap Energy (a thesis mentions a "3D printed periscope",
+  not shown to be metal), Pacific Fusion, Focused Energy, Proxima Fusion, Thea Energy, Realta Fusion, Gauss Fusion,
+  Renaissance Fusion, Novatron and Avalanche Energy. Kyoto Fusioneering mentions AM prototyping for heat exchangers
+  but names no part.
+- ITER and Fusion for Energy: nothing printed is installed on ITER. The cataloged F4E items are the first-wall beam
+  mock-ups and the tungsten parts ordered for JT-60SA; SPIDER and MITICA grids, cryopumps, in-vessel coils, blanket
+  modules and port plugs are conventionally made.
+- China (EAST, CFETR, HL-3, BEST, CRAFT, Energy Singularity, Startorus), Japan beyond JT-60SA and NIFS, Korea beyond
+  KSTAR's ECH mirror and KAERI's mock-ups, India (SST-1, IPR) and Russia (T-15MD): no metal AM part with a published
+  test in the sources we could read. China's tested W/Cu and W/ODS-Cu/RAFM mock-ups are not described as printed.
+- Pulsed and inertial fusion: Sandia's Z (MagLIF liners are not described as printed), NIF and OMEGA.
+
+These are negative findings from the sources we could read, not proof that no such part exists: company work is often
+unpublished, and some papers sit behind paywalls or browser checks that we did not get past.
 
 ## Sources and copyright
 
