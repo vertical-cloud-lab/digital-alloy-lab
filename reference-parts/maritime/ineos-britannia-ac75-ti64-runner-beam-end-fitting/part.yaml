@@ -1,0 +1,134 @@
+slug: ineos-britannia-ac75-ti64-runner-beam-end-fitting
+part: 'Runner beam end-fitting, INEOS Britannia (AC75): Ti-6Al-4V ELI by LPBF (typical socket-and-tang fitting,
+  size est.)'
+catalog_id: ineos-britannia-ac75-ti64-runner-beam-end-fitting
+generated_utc: '2026-12-18T08:04:14Z'
+fidelity:
+  grade: D
+  reason: S1 names the part and two design details (22 mm of machining stock; a stiffening ring inside the cylinder)
+    but no dimension or photo; the form is a typical socket-and-tang end fitting.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: LPBF (Renishaw RenAM 500Q), Ti6Al4V ELI-406, with 22 mm of stock for finish machining (S1)
+material: Ti-6Al-4V
+sources:
+  S1:
+    title: Renishaw brings AM expertise to INEOS Britannia America's Cup team
+    org: Renishaw
+    date: '2024'
+    url: https://www.renishaw.com/en/renishaw-brings-am-expertise-to-ineos-britannia-americas-cup-team--49395
+    license: copyrighted, cited only
+    used_for: names the runner beam end-fitting; the team machined it after the build, so 22 mm of stock was added
+      for clamping; to keep the cylinder from distorting during the build, a 'right-angle diameter' was added inside
+      it; all parts on the RenAM 500Q in Ti6Al4V ELI-406; the runner is the rigging element from the back of the
+      boat to the top of the rig
+dimensions:
+  socket_od:
+    value: 76.0
+    unit: mm
+    source: 'est.: socket over the end of the runner beam'
+    uncertainty: +-20 mm
+  socket_id:
+    value: 60.0
+    unit: mm
+    source: est.
+    uncertainty: +-15 mm
+  socket_l:
+    value: 110.0
+    unit: mm
+    source: est.
+    uncertainty: +-30 mm
+  ring_t:
+    value: 6.0
+    unit: mm
+    source: 'est.: the stiffening ring S1 describes inside the cylinder (''a right-angle diameter'')'
+    uncertainty: +-3 mm
+  ring_hole:
+    value: 30.0
+    unit: mm
+    source: est.
+    uncertainty: +-10 mm
+  tang_t:
+    value: 20.0
+    unit: mm
+    source: 'est.: tang for the runner''s pin'
+    uncertainty: +-6 mm
+  tang_l:
+    value: 70.0
+    unit: mm
+    source: 'est.: beyond the socket''s end'
+    uncertainty: +-20 mm
+  tang_w:
+    value: 60.0
+    unit: mm
+    source: est.
+    uncertainty: +-15 mm
+  pin_d:
+    value: 22.0
+    unit: mm
+    source: 'est.: runner pin'
+    uncertainty: +-5 mm
+  stock:
+    value: 22.0
+    unit: mm
+    source: 'S1: 22 mm of machining stock added for clamping; removed in the finished part modeled here'
+    uncertainty: stated
+plausible_features:
+- a 76 mm socket 110 mm long over the beam end, with an internal stiffening ring
+- a 20 mm tang with a 22 mm pin hole for the runner
+- two bolt holes through the socket
+pins_down:
+- a runner beam end-fitting with a cylindrical body, printed in Ti6Al4V ELI on a RenAM 500Q and then machined (S1)
+- 22 mm of stock was added to clamp it for machining, and a stiffening ring inside the cylinder kept it from distorting
+  (S1)
+still_guessed:
+- every dimension and the form
+- how the runner attaches
+model:
+  bbox_mm:
+  - 192.0
+  - 76.0
+  - 75.976
+  volume_mm3: 320773.6
+  valid_solid: true
+  mass_g_in_original_material: 1421.0
+  mass_g_in_AlSi10Mg: 856.5
+  stl_triangles: 2762
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.1448
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 192.0
+      - 76.0
+      height_mm: 75.98
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.1794
+      up_axis: z
+      footprint_dia_mm: 199.51
+      height_mm: 75.98
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.1043
+      up_axis: z
+      footprint_dia_mm: 199.51
+      height_mm: 75.98
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.1794
+  fine_features:
+  - none flagged
+  verdict: does not fit full size; best is 0.179x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: ineos-britannia-ac75-ti64-runner-beam-end-fitting.step
+  stl: ineos-britannia-ac75-ti64-runner-beam-end-fitting.stl
+  render: render.png
+notes: The race boat Britannia, the prototype RB1 and the T5 test boat all carried Renishaw-printed parts (S1);
+  S1 does not say which boat this fitting sailed on.
+section_suggestion: 'none cut: a guessed shape (grade D); the 60 mm wide tang is wider than T3''s 47 mm, so an 11
+  mm slab of it would fit T3 at about 0.75x'

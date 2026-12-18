@@ -1,8 +1,8 @@
 # Gallery: CAD reconstructions of real maritime and naval metal-AM parts
 
-100 reconstructions of the 100 parts in [`catalog.md`](catalog.md) (issue 574). Each render is our own CadQuery model (isometric view and half section, cut faces orange), not a photo of the part. Click a render for the part's `RECONSTRUCTION.md`: sources, method, every dimension with its source and uncertainty, and how to print it on FT-1.
+106 reconstructions of the 106 parts in [`catalog.md`](catalog.md) (issue 574). Each render is our own CadQuery model (isometric view and half section, cut faces orange), not a photo of the part. Click a render for the part's `RECONSTRUCTION.md`: sources, method, every dimension with its source and uncertainty, and how to print it on FT-1.
 
-**Fidelity grades:** A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known dimension; D envelope or plausible shape. Counts: A 0, B 4, C 34, D 62.
+**Fidelity grades:** A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known dimension; D envelope or plausible shape. Counts: A 0, B 4, C 34, D 68.
 
 **FT-1:** 0 fit a bed at full size; the rest list the largest scale that fits and a full-size section that does (beds: T3 plate 112 × 51 mm with 11 mm builds, Ø40 plate with 15 mm builds, Ø25 sleeve; 2 mm margin assumed).
 
@@ -613,7 +613,7 @@ Sources: [S1](https://pressreleases.eagle.org/news/abs-approves-3d-printed-spare
 
 ## hull-deck
 
-9 parts.
+15 parts.
 
 ### Copper-nickel deck drain assembly, Virginia-class submarine Oklahoma (SSN 802), Newport News Shipbuilding
 
@@ -670,6 +670,54 @@ Sources: [S1](https://nmis.scot/what-we-do/case-studies/marilight2advancingsusta
 **Grade D** · Laser powder bed fusion [S4] · 316L · 70 × 45 × 55 mm · FT-1: 0.33x on D40 · status: Installed on two ships; provisioned [S1] · regulator: NAVSEA · [`nswcpd-amcoe-ddg-hangar-door-prox-switch-bracket/`](nswcpd-amcoe-ddg-hangar-door-prox-switch-bracket/RECONSTRUCTION.md)
 
 Sources: [S1](https://www.dvidshub.net/news/570334/nswcpd-helo-hangar-door-team-earns-navsea-readiness-generation-award) NSWCPD helo hangar door team earns NAVSEA Readiness Generation Award · [S2](https://3dprintingindustry.com/news/interview-why-3d-printing-is-poised-to-accelerate-u-s-navy-shipbuilding-240965/) Interview: why 3D printing is poised to accelerate US Navy shipbuilding · [S3](https://www.navsea.navy.mil/Media/News/Article-View/Article/4213160/nswcpd-honors-employees-at-third-quarter-awards-ceremony/) NSWCPD honors employees at third quarter awards ceremony · [S4](https://news.usni.org/?p=123296) The Navy's Big 3-D Printing Bet
+
+### Foil flap fairing, INEOS Britannia (AC75): Ti-6Al-4V ELI by LPBF (typical thin curved fairing strip, size est.)
+
+[<img src="ineos-britannia-ac75-ti64-foil-flap-fairing/render.png" width="640" alt="render of ineos-britannia-ac75-ti64-foil-flap-fairing">](ineos-britannia-ac75-ti64-foil-flap-fairing/RECONSTRUCTION.md)
+
+**Grade D** · LPBF [S1] · Ti-6Al-4V · 31 × 51 × 300 mm · FT-1: 0.36x on T3 · status: Built for the 2024 campaign's boats (S1 does not say which b · regulator: none stated (AC75 Class Rule) · [`ineos-britannia-ac75-ti64-foil-flap-fairing/`](ineos-britannia-ac75-ti64-foil-flap-fairing/RECONSTRUCTION.md)
+
+Sources: [S1](https://www.renishaw.com/en/renishaw-brings-am-expertise-to-ineos-britannia-americas-cup-team--49395) Renishaw brings AM expertise to INEOS Britannia America's Cup team
+
+### Outhaul sheave box, INEOS Britannia (AC75): Ti-6Al-4V ELI by LPBF (typical thin-walled sheave housing, size est.)
+
+[<img src="ineos-britannia-ac75-ti64-outhaul-sheave-box/render.png" width="640" alt="render of ineos-britannia-ac75-ti64-outhaul-sheave-box">](ineos-britannia-ac75-ti64-outhaul-sheave-box/RECONSTRUCTION.md)
+
+**Grade D** · LPBF [S1] · Ti-6Al-4V · 180 × 102 × 60 mm · FT-1: 0.19x on D40 · status: Built for the 2024 campaign's boats (S1 does not say which b · regulator: none stated (AC75 Class Rule) · [`ineos-britannia-ac75-ti64-outhaul-sheave-box/`](ineos-britannia-ac75-ti64-outhaul-sheave-box/RECONSTRUCTION.md)
+
+Sources: [S1](https://www.renishaw.com/en/renishaw-brings-am-expertise-to-ineos-britannia-americas-cup-team--49395) Renishaw brings AM expertise to INEOS Britannia America's Cup team
+
+### Runner beam end-fitting, INEOS Britannia (AC75): Ti-6Al-4V ELI by LPBF (typical socket-and-tang fitting, size est.)
+
+[<img src="ineos-britannia-ac75-ti64-runner-beam-end-fitting/render.png" width="640" alt="render of ineos-britannia-ac75-ti64-runner-beam-end-fitting">](ineos-britannia-ac75-ti64-runner-beam-end-fitting/RECONSTRUCTION.md)
+
+**Grade D** · LPBF [S1] · Ti-6Al-4V · 192 × 76 × 76 mm · FT-1: 0.18x on D40 · status: Built for the 2024 campaign's boats (S1 does not say which b · regulator: none stated (AC75 Class Rule) · [`ineos-britannia-ac75-ti64-runner-beam-end-fitting/`](ineos-britannia-ac75-ti64-runner-beam-end-fitting/RECONSTRUCTION.md)
+
+Sources: [S1](https://www.renishaw.com/en/renishaw-brings-am-expertise-to-ineos-britannia-americas-cup-team--49395) Renishaw brings AM expertise to INEOS Britannia America's Cup team
+
+### Bowsprit end fitting, INEOS Britannia prototype RB1: Ti-6Al-4V ELI by LPBF (typical socket-and-tack-lug fitting, size est.)
+
+[<img src="ineos-britannia-rb1-ti64-bowsprit-end-fitting/render.png" width="640" alt="render of ineos-britannia-rb1-ti64-bowsprit-end-fitting">](ineos-britannia-rb1-ti64-bowsprit-end-fitting/RECONSTRUCTION.md)
+
+**Grade D** · LPBF [S1] · Ti-6Al-4V · 200 × 64 × 64 mm · FT-1: 0.17x on D40 · status: Prototyped on RB1 [S1] · regulator: none stated (AC75 Class Rule) · [`ineos-britannia-rb1-ti64-bowsprit-end-fitting/`](ineos-britannia-rb1-ti64-bowsprit-end-fitting/RECONSTRUCTION.md)
+
+Sources: [S1](https://www.renishaw.com/en/renishaw-brings-am-expertise-to-ineos-britannia-americas-cup-team--49395) Renishaw brings AM expertise to INEOS Britannia America's Cup team
+
+### Mainsheet sheave end, INEOS Britannia T6 test boat: Ti-6Al-4V ELI by LPBF (typical sheave end sized to the stated 1.9 kg)
+
+[<img src="ineos-britannia-t6-ti64-mainsheet-sheave-end/render.png" width="640" alt="render of ineos-britannia-t6-ti64-mainsheet-sheave-end">](ineos-britannia-t6-ti64-mainsheet-sheave-end/RECONSTRUCTION.md)
+
+**Grade D** · LPBF [S1] · Ti-6Al-4V · 100 × 80 × 232 mm · FT-1: 0.15x on D40 · status: In use on the T6 test boat (2024) [S1] · regulator: none stated (AC75 Class Rule) · [`ineos-britannia-t6-ti64-mainsheet-sheave-end/`](ineos-britannia-t6-ti64-mainsheet-sheave-end/RECONSTRUCTION.md)
+
+Sources: [S1](https://www.renishaw.com/en/ineos-britannia-sailing-towards-a-sustainable-future-with-am--49519) INEOS Britannia: sailing towards a sustainable future with AM · [S2](https://www.renishaw.com/en/renishaw-brings-am-expertise-to-ineos-britannia-americas-cup-team--49395) Renishaw brings AM expertise to INEOS Britannia America's Cup team
+
+### Mast ball (mast step), INEOS TEAM UK T5 test boat: printed by Renishaw, material not stated (typical hollow mast step ball, size est.)
+
+[<img src="ineos-team-uk-t5-mast-ball/render.png" width="640" alt="render of ineos-team-uk-t5-mast-ball">](ineos-team-uk-t5-mast-ball/RECONSTRUCTION.md)
+
+**Grade D** · metal AM by Renishaw (LPBF, est.) [S1] · Ti-6Al-4V · 90 × 90 × 143 mm · FT-1: 0.17x on D40 · status: In use on the T5 test boat [S1] · regulator: none stated (AC75 Class Rule) · [`ineos-team-uk-t5-mast-ball/`](ineos-team-uk-t5-mast-ball/RECONSTRUCTION.md)
+
+Sources: [S1](https://www.renishaw.com/en/ineos-team-uk-innovates-structural-components-with-additive-manufacturing--45058) INEOS TEAM UK innovates structural components with additive manufacturing (case study vide · [S2](https://www.renishaw.com/en/renishaw-brings-am-expertise-to-ineos-britannia-americas-cup-team--49395) Renishaw brings AM expertise to INEOS Britannia America's Cup team · [S3](https://doi.org/10.1007/978-3-031-05863-9_6) Applications of AM (Godec et al.), Springer Tracts in Additive Manufacturing
 
 ### Fire hose spanner wrench, USS Essex (LHD 2): 4008 aluminum on an ElemX (typical universal hose spanner, size est.)
 
