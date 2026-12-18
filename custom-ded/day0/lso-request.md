@@ -102,11 +102,11 @@ All in [`lso-numbers.md`](lso-numbers.md). The headlines, at 1 kW (1.5 kW in bra
 - **A window that the mirror return can reach:** about 1,700 W/cm² (2,600 W/cm²) at 0.3 m, which no plastic filter
   holds.
 - **A steel skin that the mirror return can reach:** about 600–1,700 W/cm² (900–2,600 W/cm²) on the walls at
-  0.3–0.5 m, on a spot about 12 mm across. The roof just outside its opening is closer late in a build: about 0.2 m
-  from the pool at 200 mm, where the spot is about 8 mm across and the peak about 3,900 W/cm² (5,800 W/cm²). With no
-  heat conducted away, the return melts through a 2–3 mm wall at 0.3 m in about 1.4–6 s (1–4 s), oxidized or coated
-  steel the fast end, and through the 6 mm roof at 0.2 m in about 1.9–5 s (1.3–3 s). Conduction lengthens these, and
-  a clean 3 mm wall may hold, but nothing here shows a skin holding it for hours (R2).
+  0.3–0.5 m, on a spot about 12 mm across. The roof just outside its opening comes closer as a build rises: about
+  0.2 m from the pool at the top of a 200 mm build, where the spot is about 8 mm across and the peak about 3,900 W/cm²
+  (5,800 W/cm²). With no heat conducted away, the return melts through a 2–3 mm wall at 0.3 m in about 1.4–6 s
+  (1–4 s), oxidized or coated steel the fast end, and through the 6 mm roof at 0.2 m in about 1.9–5 s (1.3–3 s).
+  Conduction lengthens these, and a clean 3 mm wall may hold, but nothing here shows a skin holding it for hours (R2).
 - **Energy on a spot before the beam stops:** 15 J (22.5 J) through the safety relay alone (15 ms at most). With the
   force-guided relays (§1.3, about 10 ms to release) and the laser's own interlock-to-off time, which its documents
   don't give (up to 10 ms assumed), about 25–35 J (37.5–52.5 J) for 25–35 ms: an estimate until measured.
