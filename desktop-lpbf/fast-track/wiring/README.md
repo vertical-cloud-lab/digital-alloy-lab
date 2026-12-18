@@ -20,7 +20,7 @@ python desktop-lpbf/fast-track/wiring/positions.py       # (with CadQuery, about
 
 | Asked in issue 488 | Where | State |
 |---|---|---|
-| The cabinet's point-to-point wire list | [`out/wire-list.csv`](out/wire-list.csv): 192 wires, each with from, to, size, color, ferrule, length, function; [`out/tables.md`](out/tables.md) §6 | done |
+| The cabinet's point-to-point wire list | [`out/wire-list.csv`](out/wire-list.csv): 191 wires, each with from, to, size, color, ferrule, length, function; [`out/tables.md`](out/tables.md) §6 | done |
 | Terminal strips X1-X5 | [`out/terminals.csv`](out/terminals.csv); tables.md §1 | done |
 | The station cable's core-by-core map | [`out/core-maps.csv`](out/core-maps.csv) (every multicore cable); tables.md §2 | done |
 | The cables missing from the BOM: the O₂ instruments' power and signal, four valve cables, the scope's six signal cables, laser status, remote key, START, serial; each with route, length and gland | [`out/field-cables.csv`](out/field-cables.csv) (through a gland) and [`out/off-cabinet-cables.csv`](out/off-cabinet-cables.csv) (no gland: the scope's six, the serial link); tables.md §3; §3 below | done. Remote key and START ride in the laser status cable (cores 5-8). |
@@ -98,8 +98,23 @@ python desktop-lpbf/fast-track/wiring/positions.py       # (with CadQuery, about
 | The Pi's 5 V feed | 16 AWG | 1.5 mm² |
 
 The hookup wire comes from PSC stock at no cost (Dec 17 follow-up), so [`out/tables.md`](out/tables.md) §7 and
-[`out/hookup-cuts.csv`](out/hookup-cuts.csv) give **cut lengths, not spools**: 117 m over 167 wires, 153 m with 20%
-for routing (model + estimate). The biggest is 18 AWG blue: 46 m.
+[`out/hookup-cuts.csv`](out/hookup-cuts.csv) give **cut lengths, not spools**: 116 m over 166 wires, 151 m with 20%
+for routing (model + estimate). The biggest is 18 AWG blue: 45 m.
+
+**Two conductors to a clamp at most.** Every terminal has two clamps, one each side. Where two conductors share a
+clamp, crimp them into one twin ferrule. No terminal takes more than four conductors (checked over the wire list
+and the core maps):
+- **X2 (DC distribution):** the +24 V feeds spread over the bridged X2:1-4, and the 0 V returns over X2:5-8.
+  The scan controller's 24 V and 0 V, and the opto board's input common, come from the top (panel side) of X3's
+  bridged field groups (X3:34, X3:30, X3:26).
+- **Mixed pairs:** at X4:19, 20 and 22, an 18 AWG panel wire shares a twin ferrule with a 20 AWG core. Use the
+  2 × 1.0 mm² twin ferrule and pull-test a sample crimp first.
+- **X1 (mains, open):** X1:4, 5, 7 and 8 each take a pair of 14 AWG wires (2 × 2.5 mm²). A 4 mm² (12 AWG) block
+  usually takes twin ferrules only up to 2 × 1.5 mm² (estimate; check the X1 blocks' data). If the pair doesn't
+  fit:
+  - land the second supply's L at its branch breaker, if the breaker's terminal takes two conductors;
+  - or fit 6 mm² blocks at those four positions. They are wider, and rail D has no room left (model), so
+    something on rail D would have to move.
 
 ## 2. Devices in the cabinet
 
@@ -249,8 +264,8 @@ bench. The cabinet leaves it room on X4:27-32, through two new glands on the cab
 | 28 | TRACE_SAMPLE: G-04's coil voltage (from X3:22) | J4 IN2 |
 | 29 | SAFETY_OK (from A1 X1, about 5 mA more on that output; estimate) | J4 IN3 |
 | 30 | the host's heartbeat, ≥ 20 Hz | J4 IN4 |
-| 31 | +24 V (from X2:3) | J1 +24 V |
-| 32 | 0 V (from X2:7) | J1 0 V and J4 0V_F |
+| 31 | +24 V (from X3:34, the bridged +24 V field group) | J1 +24 V |
+| 32 | 0 V (from X3:30, the 0 V group's spare) | J1 0 V and J4 0V_F |
 
 - **The cables:**
   - `scan_status`: 12 cores, shielded, M20 gland;
@@ -328,6 +343,7 @@ rails, and moving the PC link and the second plug lockout to `later` pay for mos
 - **CAD:** the FT-1 model still draws the RS-485 opto board, the FB3W-413Z box and two D4NS-2CF switches. This folder
   uses the BYU-built board, the FB3W-512Z box (for START) and three D4NS-4CF.
 - **The S5 counts:** `bom-full`'s S5 line and `parts.csv` S5's counts still say two switches. The budget buys three.
+- **X1's mains pairs:** check that the 14 AWG twin ferrules fit (§1.2).
 - **Contacts:** KEY_ON is open (§2.4). The AO3000's alarm setting and the chiller's alarm contact are checked on
   arrival.
 - **B0382 is backordered:** the M20 6-12 mm glands. Order early, or use a second BMSPX-23-W pack where a cable is

@@ -26,14 +26,14 @@ Every table here is generated from `make_wiring.py`, `cores.py` and the FT-1 mod
 
 | pos | label | use |
 |---|---|---|
-| 1 | +24 V | G1:+V in; bridged 1-4 |
+| 1 | +24 V | G1:+V in; bridged 1-4; the door loop's +24 V (A3, A5) |
 | 2 | +24 V | G6:Vin+, A1 (G9SE) A1 |
 | 3 | +24 V | -> X3, X4 feeds |
-| 4 | +24 V | -> door (A3-A5), K-coil commons |
-| 5 | 0 V | G1:-V in; bridged 5-8 |
-| 6 | 0 V | G6:Vin-, A1 A2 |
-| 7 | 0 V | -> X3, X4 returns |
-| 8 | 0 V | -> X1:9 PE bond; door |
+| 4 | +24 V | -> K1, K4 contacts; the MOS modules' 24 V side |
+| 5 | 0 V | G1:-V in; bridged 5-8; K3, K4 coils |
+| 6 | 0 V | G6:Vin-, A1 A2; K1's coil; the door's SOLO plate |
+| 7 | 0 V | -> X3's 0 V group, X4:20; the heater supply's - |
+| 8 | 0 V | -> X1:9 PE bond; the MOS modules, the relay coils, U11's GND |
 | 9 | +15 V | G2:+V; bridged 9-10 |
 | 10 | +15 V | pm15 cable core 1 (head POWER IN 4, 5, 9) |
 | 11 | 0 V head | G2:-V and G3:+V (midpoint); bridged 11-12 |
@@ -72,15 +72,15 @@ Every table here is generated from `make_wiring.py`, `cores.py` and the FT-1 mod
 | 23 | VIB+ | vibration motor (M3) <- KA5:11 (COM) |
 | 24 | LED+ | LED drivers' trigger <- KA7:14 (+5 V) |
 | 25 | 0V | G-01 -; bridged 25-30; one wire to X2:7 |
-| 26 | 0V | G-02 - |
+| 26 | 0V | G-02 -; top: the opto board's input common |
 | 27 | 0V | G-03 - |
 | 28 | 0V | G-04 - |
 | 29 | 0V | fan - |
-| 30 | 0V | spare 0 V |
+| 30 | 0V | spare 0 V; top: the scan controller's 0 V (X4:32) |
 | 31 | VIB- | vibration motor return -> G6:Vout- (and KA5:12, the brake) |
 | 32 | LED- | LED drivers' trigger return -> X2:16 (Pi GND) |
 | 33 | +24V | fan +; bridged 33-38; one wire from X2:3 |
-| 34 | +24V | room OX-6 (G-07) + |
+| 34 | +24V | room OX-6 (G-07) +; top: the scan controller's +24 V (X4:31) |
 | 35 | +24V | exhaust OX-6 (G-06) + |
 | 36 | +24V | AO3000 (G-05) 29 (+) |
 | 37 | +24V | room OX-6 alarm relay COM |
@@ -130,8 +130,8 @@ Every table here is generated from `make_wiring.py`, `cores.py` and the FT-1 mod
 | 28 | lower | SC_TS | X3:22 (V4+, TRACE_SAMPLE's coil) -> scan status core 2 (J4 IN2) |
 | 29 | upper | SC_SOK | A1 X1 (SAFETY_OK) -> scan status core 3 (J4 IN3) |
 | 30 | lower | SC_HB | the host heartbeat (a USB GPIO adapter on the Pi, issue 549's pick) -> scan status core 4 (J4 IN4) |
-| 31 | upper | SC24+ | +24 V from X2:3 -> scan 24 V core 1 (J1 +24 V) |
-| 32 | lower | SC0V | 0 V from X2:7 -> scan 24 V core 2 (J1 0 V) + scan status core 5 (J4 0V_F) (twin ferrule) |
+| 31 | upper | SC24+ | +24 V from X3:34 -> scan 24 V core 1 (J1 +24 V) |
+| 32 | lower | SC0V | 0 V from X3:30 -> scan 24 V core 2 (J1 0 V) + scan status core 5 (J4 0V_F) (twin ferrule) |
 
 ## 2. Core maps
 
@@ -412,7 +412,7 @@ Cabinet end: cabinet X4:31-32, M16 gland 'scan_24v'. Far end: the scan controlle
 
 | core | cabinet end | far end | signal | note |
 |---|---|---|---|---|
-| 1 | X4:31 (+24 V from X2:3) | J1 +24 V | supply | its input protection is on the board |
+| 1 | X4:31 (+24 V from X3:34) | J1 +24 V | supply | its input protection is on the board |
 | 2 | X4:32 (0 V) | J1 0 V | return |  |
 | 3-5 | - | - | spare |  |
 
@@ -580,7 +580,7 @@ Seen from outside. Hole sizes: the metric thread's clearance (M16 16.5, M20 20.5
 
 ## 6. Wire list
 
-192 wires; the full list with every function and note is [`wire-list.csv`](wire-list.csv). Length = along the ducts + 150 mm of ends + 100 mm slack (estimate).
+191 wires; the full list with every function and note is [`wire-list.csv`](wire-list.csv). Length = along the ducts + 150 mm of ends + 100 mm slack (estimate).
 
 | wire | from | to | size | color | ferrule | length_mm |
 |---|---|---|---|---|---|---|
@@ -633,16 +633,16 @@ Seen from outside. Hole sizes: the metric thread's clearance (M16 16.5, M20 20.5
 | 200-14 | X2:4 | U1:+24V | 18 AWG | blue | 1.0 mm2 | 950.0 |
 | 201-7 | X2:8 | U1:0V | 18 AWG | white/blue | 1.0 mm2 | 930.0 |
 | 201-8 | X2:8 | KA1:A2 | 18 AWG | white/blue | 1.0 mm2 | 970.0 |
-| 201-9 | X2:8 | K1:A2 | 18 AWG | white/blue | 1.0 mm2 | 990.0 |
+| 201-9 | X2:6 | K1:A2 | 18 AWG | white/blue | 1.0 mm2 | 1000.0 |
 | 201-10 | K1:A2 | K2:A2 | 18 AWG | white/blue | 1.0 mm2 | 350.0 |
-| 201-11 | X2:7 | U10.1:IN- | 18 AWG | white/blue | 1.0 mm2 | 880.0 |
-| 200-15 | X2:4 | A3:12 | 18 AWG | blue | 1.0 mm2 | 1650.0 |
-| 201-12 | X2:8 | A3:11 | 18 AWG | white/blue | 1.0 mm2 | 1630.0 |
+| 201-11 | X3:26 | U10.1:IN- | 18 AWG | white/blue | 1.0 mm2 | 520.0 |
+| 200-15 | X2:1 | A3:12 | 18 AWG | blue | 1.0 mm2 | 1670.0 |
+| 201-12 | X2:6 | A3:11 | 18 AWG | white/blue | 1.0 mm2 | 1640.0 |
 | 200-16 | A3:12 | A4:12 | 18 AWG | blue | 1.0 mm2 | 220.0 |
 | 201-13 | A3:11 | A4:11 | 18 AWG | white/blue | 1.0 mm2 | 220.0 |
 | 200-17 | A4:12 | A5:7 | 18 AWG | blue | 1.0 mm2 | 220.0 |
 | 201-14 | A4:11 | A5:8 | 18 AWG | white/blue | 1.0 mm2 | 220.0 |
-| 200-18 | X2:4 | A5:10 | 18 AWG | blue | 1.0 mm2 | 1790.0 |
+| 200-18 | X2:1 | A5:10 | 18 AWG | blue | 1.0 mm2 | 1810.0 |
 | 212-1 | A5:11 | K2:A1 | 18 AWG | blue | 1.0 mm2 | 1120.0 |
 | 213-1 | A3:2 | SSR1:3 | 18 AWG | red | 1.0 mm2 | 1030.0 |
 | 214-1 | A3:1 | SSR1:4 | 18 AWG | black | 1.0 mm2 | 1030.0 |
@@ -670,16 +670,15 @@ Seen from outside. Hole sizes: the metric thread's clearance (M16 16.5, M20 20.5
 | 330-3 | U10.1:IN+ | X3:46 | 18 AWG | blue | 1.0 mm2 | 620.0 |
 | 200-19 | X2:3 | X3:18 | 18 AWG | blue | 1.0 mm2 | 770.0 |
 | 201-15 | X3:47 | X3:25 | 18 AWG | white/blue | 1.0 mm2 | 450.0 |
-| 201-16 | X2:8 | K3:A2 | 18 AWG | white/blue | 1.0 mm2 | 990.0 |
+| 201-16 | X2:5 | K3:A2 | 18 AWG | white/blue | 1.0 mm2 | 1000.0 |
 | 331-1 | K3:11 | k3stop core 1 | Belden 8723 pair 1 | pair |  |  |
 | 332-1 | K3:12 | k3stop core 2 | Belden 8723 pair 1 | pair |  |  |
 | 341-1 | A1:13 | interlock core 1 | interlock cable | cable |  |  |
 | 342-1 | A1:14 | interlock core 2 | interlock cable | cable |  |  |
 | 343-1 | A1:23 | interlock core 3 | interlock cable | cable |  |  |
 | 344-1 | A1:24 | interlock core 4 | interlock cable | cable |  |  |
-| 201-17 | X2:8 | K4:A2 | 18 AWG | white/blue | 1.0 mm2 | 980.0 |
+| 201-17 | X2:5 | K4:A2 | 18 AWG | white/blue | 1.0 mm2 | 990.0 |
 | 345-1 | X3:45 | K4:A1 | 18 AWG | blue | 1.0 mm2 | 720.0 |
-| 200-20 | X2:3 | X3:37 | 18 AWG | blue | 1.0 mm2 | 670.0 |
 | 230-1 | K4:14 | KA1:11 | 18 AWG | blue | 1.0 mm2 | 330.0 |
 | 230-2 | KA1:11 | KA2:11 | 18 AWG | blue | 1.0 mm2 | 330.0 |
 | 230-3 | KA2:11 | U10.6:IN+ | 18 AWG | blue | 1.0 mm2 | 730.0 |
@@ -768,8 +767,8 @@ Seen from outside. Hole sizes: the metric thread's clearance (M16 16.5, M20 20.5
 | 524-2 | X3:22 | X4:28 | 18 AWG | blue | 1.0 mm2 | 460.0 |
 | 330-4 | A1:X1 | X4:29 | 18 AWG | blue | 1.0 mm2 | 940.0 |
 | 851-1 | (USB GPIO adapter, issue 549) | X4:30 | 22 AWG | violet | 0.34 mm2 |  |
-| 200-21 | X2:3 | X4:31 | 18 AWG | blue | 1.0 mm2 | 610.0 |
-| 201-18 | X2:7 | X4:32 | 18 AWG | white/blue | 1.0 mm2 | 590.0 |
+| 200-20 | X3:34 | X4:31 | 18 AWG | blue | 1.0 mm2 | 410.0 |
+| 201-18 | X3:30 | X4:32 | 18 AWG | white/blue | 1.0 mm2 | 430.0 |
 | 810-1 | X4:24 | (input chosen by the supervisor run) | 18 AWG | blue | 1.0 mm2 |  |
 | 811-1 | X4:25 | (input chosen by the supervisor run) | 18 AWG | blue | 1.0 mm2 |  |
 | 812-1 | X4:26 | (input chosen by the supervisor run) | 18 AWG | blue | 1.0 mm2 |  |
@@ -795,14 +794,14 @@ The panel's hookup wire (12-22 AWG) comes from PSC stock at no cost (issue 488's
 | 16 AWG | black | 1 | 0.8 | 2 |
 | 16 AWG | red | 1 | 0.8 | 2 |
 | 18 AWG | black | 6 | 5.7 | 7 |
-| 18 AWG | blue | 63 | 38.1 | 46 |
+| 18 AWG | blue | 62 | 37.2 | 45 |
 | 18 AWG | green/yellow | 1 | 0.3 | 1 |
 | 18 AWG | orange | 3 | 1.7 | 3 |
 | 18 AWG | red | 4 | 4.1 | 5 |
-| 18 AWG | white/blue | 17 | 12.5 | 16 |
+| 18 AWG | white/blue | 17 | 12.1 | 15 |
 | 22 AWG | black | 4 | 2.5 | 4 |
 | 22 AWG | red | 3 | 3.0 | 4 |
 | 22 AWG | violet | 19 | 8.9 | 11 |
 | 22 AWG | white | 3 | 2.5 | 3 |
-| all |  | 167 | 117.4 | 153 |
+| all |  | 166 | 116.1 | 151 |
 

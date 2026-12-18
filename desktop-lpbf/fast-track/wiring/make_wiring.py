@@ -172,10 +172,10 @@ X1 = [
 ]
 # X2: DC distribution, rail D (16 as drawn)
 X2 = [
-    ("1", "+24 V", "G1:+V in; bridged 1-4"), ("2", "+24 V", "G6:Vin+, A1 (G9SE) A1"), ("3", "+24 V", "-> X3, X4 feeds"),
-    ("4", "+24 V", "-> door (A3-A5), K-coil commons"),
-    ("5", "0 V", "G1:-V in; bridged 5-8"), ("6", "0 V", "G6:Vin-, A1 A2"), ("7", "0 V", "-> X3, X4 returns"),
-    ("8", "0 V", "-> X1:9 PE bond; door"),
+    ("1", "+24 V", "G1:+V in; bridged 1-4; the door loop's +24 V (A3, A5)"), ("2", "+24 V", "G6:Vin+, A1 (G9SE) A1"), ("3", "+24 V", "-> X3, X4 feeds"),
+    ("4", "+24 V", "-> K1, K4 contacts; the MOS modules' 24 V side"),
+    ("5", "0 V", "G1:-V in; bridged 5-8; K3, K4 coils"), ("6", "0 V", "G6:Vin-, A1 A2; K1's coil; the door's SOLO plate"), ("7", "0 V", "-> X3's 0 V group, X4:20; the heater supply's -"),
+    ("8", "0 V", "-> X1:9 PE bond; the MOS modules, the relay coils, U11's GND"),
     ("9", "+15 V", "G2:+V; bridged 9-10"), ("10", "+15 V", "pm15 cable core 1 (head POWER IN 4, 5, 9)"),
     ("11", "0 V head", "G2:-V and G3:+V (midpoint); bridged 11-12"), ("12", "0 V head", "pm15 core 2 (pins 3, 7, 8)"),
     ("13", "-15 V", "G3:-V; bridged 13-14"), ("14", "-15 V", "pm15 core 3 (pins 1, 2, 6)"),
@@ -196,11 +196,12 @@ X3 = [
     ("19", "V1+", "G-01 argon main valve + <- KA1:14"), ("20", "V2+", "G-02 argon low-flow valve + <- KA2:14"),
     ("21", "V3+", "G-03 vent valve + <- KA3:14"), ("22", "V4+", "G-04 trace-cell valve + <- KA4:14"),
     ("23", "VIB+", "vibration motor (M3) <- KA5:11 (COM)"), ("24", "LED+", "LED drivers' trigger <- KA7:14 (+5 V)"),
-    ("25", "0V", "G-01 -; bridged 25-30; one wire to X2:7"), ("26", "0V", "G-02 -"), ("27", "0V", "G-03 -"),
-    ("28", "0V", "G-04 -"), ("29", "0V", "fan -"), ("30", "0V", "spare 0 V"),
+    ("25", "0V", "G-01 -; bridged 25-30; one wire to X2:7"), ("26", "0V", "G-02 -; top: the opto board's input "
+     "common"), ("27", "0V", "G-03 -"),
+    ("28", "0V", "G-04 -"), ("29", "0V", "fan -"), ("30", "0V", "spare 0 V; top: the scan controller's 0 V (X4:32)"),
     ("31", "VIB-", "vibration motor return -> G6:Vout- (and KA5:12, the brake)"),
     ("32", "LED-", "LED drivers' trigger return -> X2:16 (Pi GND)"),
-    ("33", "+24V", "fan +; bridged 33-38; one wire from X2:3"), ("34", "+24V", "room OX-6 (G-07) +"),
+    ("33", "+24V", "fan +; bridged 33-38; one wire from X2:3"), ("34", "+24V", "room OX-6 (G-07) +; top: the scan controller's +24 V (X4:31)"),
     ("35", "+24V", "exhaust OX-6 (G-06) +"), ("36", "+24V", "AO3000 (G-05) 29 (+)"),
     ("37", "+24V", "room OX-6 alarm relay COM"), ("38", "+24V", "water flow switch core 1 (+24 V)"),
     ("39", "0V-AI", "room OX-6 -; bridged 39-41; one wire to the MCC 128's AGND (the analog reference)"),
@@ -245,8 +246,8 @@ X4 = [
     ("28", "SC_TS", "X3:22 (V4+, TRACE_SAMPLE's coil) -> scan status core 2 (J4 IN2)"),
     ("29", "SC_SOK", "A1 X1 (SAFETY_OK) -> scan status core 3 (J4 IN3)"),
     ("30", "SC_HB", "the host heartbeat (a USB GPIO adapter on the Pi, issue 549's pick) -> scan status core 4 (J4 IN4)"),
-    ("31", "SC24+", "+24 V from X2:3 -> scan 24 V core 1 (J1 +24 V)"),
-    ("32", "SC0V", "0 V from X2:7 -> scan 24 V core 2 (J1 0 V) + scan status core 5 (J4 0V_F) (twin ferrule)"),
+    ("31", "SC24+", "+24 V from X3:34 -> scan 24 V core 1 (J1 +24 V)"),
+    ("32", "SC0V", "0 V from X3:30 -> scan 24 V core 2 (J1 0 V) + scan status core 5 (J4 0V_F) (twin ferrule)"),
 ]
 # spare cores are not landed: left full length, insulated and coiled in the duct (cores.py)
 
@@ -314,18 +315,18 @@ w(200, "K1:13", "K2:13", "18 AWG", DCP, "+24 V link to K2's aux NO (LIMIT_OK)")
 w(200, "X2:4", "U1:+24V", "18 AWG", DCP, "+24 V to the MOS modules' output side (bridged U1-U8)")
 w(201, "X2:8", "U1:0V", "18 AWG", DC0, "0 V to the MOS modules' output side (bridged U1-U8)")
 w(201, "X2:8", "KA1:A2", "18 AWG", DC0, "0 V to the relay coils' A2 (bridged KA1-KA8, K3, K4)")
-w(201, "X2:8", "K1:A2", "18 AWG", DC0, "0 V to K1's coil")
+w(201, "X2:6", "K1:A2", "18 AWG", DC0, "0 V to K1's coil")
 w(201, "K1:A2", "K2:A2", "18 AWG", DC0, "0 V link to K2's coil")
-w(201, "X2:7", "U10.1:IN-", "18 AWG", DC0, "0 V to the opto board's input common (one terminal for all 12 "
-  "channels)")
+w(201, "X3:26", "U10.1:IN-", "18 AWG", DC0, "0 V from the field group's top (X3:26) to the opto board's input "
+  "common (one terminal for all 12 channels)")
 # --- 210: the door's controllers (through the hinge loop)
-w(200, "X2:4", "A3:12", "18 AWG", DCP, "SOLO plate: power + (door loop)")
-w(201, "X2:8", "A3:11", "18 AWG", DC0, "SOLO plate: power 0 V (door loop)")
+w(200, "X2:1", "A3:12", "18 AWG", DCP, "SOLO plate: power + (door loop)")
+w(201, "X2:6", "A3:11", "18 AWG", DC0, "SOLO plate: power 0 V (door loop)")
 w(200, "A3:12", "A4:12", "18 AWG", DCP, "SOLO block: power + (on the door)")
 w(201, "A3:11", "A4:11", "18 AWG", DC0, "SOLO block: power 0 V (on the door)")
 w(200, "A4:12", "A5:7", "18 AWG", DCP, "CN708: power (24 VAC/VDC, no polarity)")
 w(201, "A4:11", "A5:8", "18 AWG", DC0, "CN708: power")
-w(200, "X2:4", "A5:10", "18 AWG", DCP, "CN708 relay COM (door loop)")
+w(200, "X2:1", "A5:10", "18 AWG", DCP, "CN708 relay COM (door loop)")
 w(212, "A5:11", "K2:A1", "18 AWG", DCP, "CN708 relay NO -> K2 coil (c3 = No: energized while OK, drops in alarm or "
   "on power loss; manual M4628 p. 2)")
 w(213, "A3:2", "SSR1:3", "18 AWG", "red", "SOLO plate OUT1 + (voltage pulse, 14 V) -> SSR1 control + (door loop)")
@@ -358,7 +359,7 @@ w(330, "K3:A1", "U10.1:IN+", "18 AWG", DCP, "-> opto SAFETY_OK")
 w(330, "U10.1:IN+", "X3:46", "18 AWG", DCP, "-> door-sign relay K5 (option #412)")
 w(200, "X2:3", "X3:18", "18 AWG", DCP, "+24 V for the door sign's interlock contact (option #412)")
 w(201, "X3:47", "X3:25", "18 AWG", DC0, "K5 coil return to the 0 V field group (option #412)")
-w(201, "X2:8", "K3:A2", "18 AWG", DC0, "K3 coil 0 V (bridged with KA1-KA8 A2)")
+w(201, "X2:5", "K3:A2", "18 AWG", DC0, "K3 coil 0 V (bridged with KA1-KA8 A2)")
 w(331, "K3:11", "k3stop core 1", "Belden 8723 pair 1", "pair", "K3 COM -> RTC4 LASER pin 9 (/STOP)")
 w(332, "K3:12", "k3stop core 2", "Belden 8723 pair 1", "pair", "K3 NC -> RTC4 LASER pin 5 (GND): closed when the chain "
   "is open, so the card stops its list (hw/rtc4.py)")
@@ -367,10 +368,9 @@ w(341, "A1:13", "interlock core 1", "interlock cable", "cable", "safety output 1
 w(342, "A1:14", "interlock core 2", "interlock cable", "cable", "safety output 1 return")
 w(343, "A1:23", "interlock core 3", "interlock cable", "cable", "safety output 2 -> laser interlock channel 2")
 w(344, "A1:24", "interlock core 4", "interlock cable", "cable", "safety output 2 return")
-w(201, "X2:8", "K4:A2", "18 AWG", DC0, "K4 coil 0 V")
+w(201, "X2:5", "K4:A2", "18 AWG", DC0, "K4 coil 0 V")
 w(345, "X3:45", "K4:A1", "18 AWG", DCP, "room OX-6 alarm relay (closed = O2 OK) -> K4 coil")
-w(200, "X2:3", "X3:37", "18 AWG", DCP, "+24 V to the room OX-6 alarm relay's COM (X3:37 is in the bridged 33-38 group)",
-  "covered by the bridge; listed so the relay's feed is explicit")
+# (the room OX-6 alarm relay's COM, X3:37, takes its +24 V from the bridged 33-38 group: no wire of its own)
 w(230, "K4:14", "KA1:11", "18 AWG", DCP, "argon permit (K4 NO) -> ARGON relay COM")
 w(230, "KA1:11", "KA2:11", "18 AWG", DCP, "argon permit -> ARGON_LOW relay COM")
 w(230, "KA2:11", "U10.6:IN+", "18 AWG", DCP, "argon permit -> opto ROOM_O2_OK (replaces io-list G-08's second NO: "
@@ -458,8 +458,10 @@ w(330, "A1:X1", "X4:29", "18 AWG", DCP, "SAFETY_OK -> the scan controller's IN3 
   "estimate)")
 w(851, "(USB GPIO adapter, issue 549)", "X4:30", "22 AWG", LOG, "host heartbeat (>= 20 Hz) -> the scan controller's IN4",
   "the adapter is issue 549's choice: open")
-w(200, "X2:3", "X4:31", "18 AWG", DCP, "+24 V -> the scan controller's J1 (its own input protection: issue 551)")
-w(201, "X2:7", "X4:32", "18 AWG", DC0, "0 V -> the scan controller's J1 and J4 0V_F")
+w(200, "X3:34", "X4:31", "18 AWG", DCP, "+24 V from the field group's top (X3:34) -> the scan controller's J1 (its "
+  "own input protection: issue 551)")
+w(201, "X3:30", "X4:32", "18 AWG", DC0, "0 V from the field group's spare (X3:30) -> the scan controller's J1 and "
+  "J4 0V_F")
 # --- reserved for the supervisor run (an input per safety contact; README.md 2.4)
 for i, (term, what) in enumerate((("X4:24", "beam-tube switch NO 33-34 (BEAM_TUBE_IN)"),
                                   ("X4:25", "E-stop NO block (ESTOP_OK)"), ("X4:26", "key switch KEY_ON (open: station core 17)"),

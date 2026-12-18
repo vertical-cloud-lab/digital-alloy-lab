@@ -11,14 +11,14 @@ X1,9,,PE,PE: 0 V bond from X2:8 (earthed control circuit)
 X1,10,,L4 (Q4),Q4:2 -> G5:L
 X1,11,,N,N bus -> G5:N
 X1,12,,PE,PE: G5:FG; shield bar
-X2,1,,+24 V,G1:+V in; bridged 1-4
+X2,1,,+24 V,"G1:+V in; bridged 1-4; the door loop's +24 V (A3, A5)"
 X2,2,,+24 V,"G6:Vin+, A1 (G9SE) A1"
 X2,3,,+24 V,"-> X3, X4 feeds"
-X2,4,,+24 V,"-> door (A3-A5), K-coil commons"
-X2,5,,0 V,G1:-V in; bridged 5-8
-X2,6,,0 V,"G6:Vin-, A1 A2"
-X2,7,,0 V,"-> X3, X4 returns"
-X2,8,,0 V,-> X1:9 PE bond; door
+X2,4,,+24 V,"-> K1, K4 contacts; the MOS modules' 24 V side"
+X2,5,,0 V,"G1:-V in; bridged 5-8; K3, K4 coils"
+X2,6,,0 V,"G6:Vin-, A1 A2; K1's coil; the door's SOLO plate"
+X2,7,,0 V,"-> X3's 0 V group, X4:20; the heater supply's -"
+X2,8,,0 V,"-> X1:9 PE bond; the MOS modules, the relay coils, U11's GND"
 X2,9,,+15 V,G2:+V; bridged 9-10
 X2,10,,+15 V,"pm15 cable core 1 (head POWER IN 4, 5, 9)"
 X2,11,,0 V head,G2:-V and G3:+V (midpoint); bridged 11-12
@@ -52,15 +52,15 @@ X3,22,,V4+,G-04 trace-cell valve + <- KA4:14
 X3,23,,VIB+,vibration motor (M3) <- KA5:11 (COM)
 X3,24,,LED+,LED drivers' trigger <- KA7:14 (+5 V)
 X3,25,,0V,G-01 -; bridged 25-30; one wire to X2:7
-X3,26,,0V,G-02 -
+X3,26,,0V,G-02 -; top: the opto board's input common
 X3,27,,0V,G-03 -
 X3,28,,0V,G-04 -
 X3,29,,0V,fan -
-X3,30,,0V,spare 0 V
+X3,30,,0V,spare 0 V; top: the scan controller's 0 V (X4:32)
 X3,31,,VIB-,"vibration motor return -> G6:Vout- (and KA5:12, the brake)"
 X3,32,,LED-,LED drivers' trigger return -> X2:16 (Pi GND)
 X3,33,,+24V,fan +; bridged 33-38; one wire from X2:3
-X3,34,,+24V,room OX-6 (G-07) +
+X3,34,,+24V,room OX-6 (G-07) +; top: the scan controller's +24 V (X4:31)
 X3,35,,+24V,exhaust OX-6 (G-06) +
 X3,36,,+24V,AO3000 (G-05) 29 (+)
 X3,37,,+24V,room OX-6 alarm relay COM
@@ -105,5 +105,5 @@ X4,27,upper,SC_O2,"field side: ao3000 core 6 (the AO3000's alarm contact, +24 V 
 X4,28,lower,SC_TS,"X3:22 (V4+, TRACE_SAMPLE's coil) -> scan status core 2 (J4 IN2)"
 X4,29,upper,SC_SOK,A1 X1 (SAFETY_OK) -> scan status core 3 (J4 IN3)
 X4,30,lower,SC_HB,"the host heartbeat (a USB GPIO adapter on the Pi, issue 549's pick) -> scan status core 4 (J4 IN4)"
-X4,31,upper,SC24+,+24 V from X2:3 -> scan 24 V core 1 (J1 +24 V)
-X4,32,lower,SC0V,0 V from X2:7 -> scan 24 V core 2 (J1 0 V) + scan status core 5 (J4 0V_F) (twin ferrule)
+X4,31,upper,SC24+,+24 V from X3:34 -> scan 24 V core 1 (J1 +24 V)
+X4,32,lower,SC0V,0 V from X3:30 -> scan 24 V core 2 (J1 0 V) + scan status core 5 (J4 0V_F) (twin ferrule)

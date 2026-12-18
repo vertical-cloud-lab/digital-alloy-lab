@@ -128,7 +128,7 @@ scan_status,4,X4:30 (SC_HB),J4 IN4,"the host's heartbeat, >= 20 Hz",the USB GPIO
 scan_status,5,X4:32 (0 V; twin ferrule with scan 24 V core 2),J4 0V_F,the inputs' return,
 scan_status,6-11,-,-,spare,
 scan_status,shield,shield bar,not connected,one end only,
-scan_24v,1,X4:31 (+24 V from X2:3),J1 +24 V,supply,its input protection is on the board
+scan_24v,1,X4:31 (+24 V from X3:34),J1 +24 V,supply,its input protection is on the board
 scan_24v,2,X4:32 (0 V),J1 0 V,return,
 scan_24v,3-5,-,-,spare,
 vibrator,1,"X3:23 (VIB+, KA5 COM)",motor +,12 V on,io-list G-09

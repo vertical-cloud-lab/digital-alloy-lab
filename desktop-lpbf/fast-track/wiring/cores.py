@@ -309,7 +309,7 @@ CORES = {
         cable="Scan controller 24 V (issue 551's J1), 5 x 20 AWG (H62023-1, the stack light's reel)",
         ends=("cabinet X4:31-32, M16 gland 'scan_24v'", "the scan controller's J1"),
         rows=[
-            ("1", "X4:31 (+24 V from X2:3)", "J1 +24 V", "supply", "its input protection is on the board"),
+            ("1", "X4:31 (+24 V from X3:34)", "J1 +24 V", "supply", "its input protection is on the board"),
             ("2", "X4:32 (0 V)", "J1 0 V", "return", ""),
             ("3-5", "-", "-", "spare", ""),
         ]),

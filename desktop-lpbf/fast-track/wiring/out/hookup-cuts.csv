@@ -11,13 +11,13 @@ size,color,wires,sum_m,cut_m
 16 AWG,black,1,0.8,2
 16 AWG,red,1,0.8,2
 18 AWG,black,6,5.7,7
-18 AWG,blue,63,38.1,46
+18 AWG,blue,62,37.2,45
 18 AWG,green/yellow,1,0.3,1
 18 AWG,orange,3,1.7,3
 18 AWG,red,4,4.1,5
-18 AWG,white/blue,17,12.5,16
+18 AWG,white/blue,17,12.1,15
 22 AWG,black,4,2.5,4
 22 AWG,red,3,3.0,4
 22 AWG,violet,19,8.9,11
 22 AWG,white,3,2.5,3
-all,,167,117.4,153
+all,,166,116.1,151
