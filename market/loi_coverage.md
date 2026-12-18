@@ -12,6 +12,7 @@ without a row of their own, each with its reason. Checked 17 and 18 Dec 2026.*
 | York Space Systems | P2 | its buses use Hall-effect electric propulsion, not liquid tanks |
 | Impulse Space, Benchmark | P2 | no public printed tank |
 | Keystone Engineering | P2 | makes welded rolling-diaphragm tanks (named in Moog's patent), but no company page could be found to cite |
+| Kratos, with GE Aerospace | P3 | builds small expendable turbojets, like Beehive (the GEK800, now the F143, is a [JASSM second source](https://www.geaerospace.com/news/press-releases/ge-aerospace-and-kratos-gek800-engine-receives-us-military-type-designation-f143-zz), Aug 2026), but no printed fuel nozzle is public, and it is building a casting supply base, citing castings that can now make shapes that once needed laser powder-bed printing ([Jul 2026](https://interestingengineering.com/military/kratos-rangeview-superalloy-castings)) |
 | Sierra Turbines | P3 | a printed microturbine with a lattice fuel injector, but in California, and nothing recent was found |
 | StandardAero, Delta TechOps | P3 | licensed LEAP shops outside the region, and the tip is GE's in-house part; StandardAero's LEAP work is [in Texas](https://www.aviationpros.com/aircraft/maintenance-providers/mro/press-release/53029249/cfm-international-cfm-cfm-and-standardaero-expand-leap-open-mro-network) |
 | Moog | P5 | its Utah site [assembles a turret](https://www.moog.com/news/operating-group-news/2018/Moog-SLC-Operations.html); Moog is a P2 row |
