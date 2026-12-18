@@ -171,6 +171,7 @@ around the vertical axis so the parts behind the manifold and pump show; every f
 | Titomic and Fincantieri Australia's evaluation of titanium cold spray (Kinetic Fusion) for ship components (2018 MoU and materials testing) | an evaluation; no part named or fitted | [Metal AM](https://www.metal-am.com/titomic-and-fincantieri-to-develop-titanium-additive-manufacturing-for-shipbuilding/) |
 | Domin's printed servo valves, reported in a trade summary as supplied to INEOS Britannia | not confirmed in a primary source (Domin's own pages describe printed valves for aerospace and industry, not the team) | search summaries only |
 | 3D printed titanium hardware on Hinckley's Dasher electric yacht (2017) | no part named | [3DPrint.com, 2017-09-15](https://3dprint.com/187865/hinckley-dasher-3d-print-parts/) |
+| Metal pieces Hodgdon Tenders prints for its yacht tenders (light fixtures, door latches, actuator mounting brackets; 2024) | no single part, alloy, tender or installation named | [Heesen Yachts, 2024-04-04](https://heesenyachts.com/articles/how-3d-printing-is-revolutionizing-yachting) |
 | Petrobras P-58 printed part | not verified in a primary source | — |
 | Printed hull of Anduril's Dive-LD UUV (delivered to the Navy's UUV Squadron One, April 2025) | no source shows that the printed hull is metal | Edison wave 5 ([`edison/conference-reports-patents/`](edison/conference-reports-patents/answer.md)) |
 | Aidro's stackable hydraulic valve (5 kg to 1.3 kg) | no marine installation or test named; Aidro's HD3-AMES valve is cataloged | Edison wave 5 |
