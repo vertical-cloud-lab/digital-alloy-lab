@@ -179,7 +179,7 @@ def main():
             T0 = round(float(r["T0_K"]) - 273.15)
             tag = "T25" if case.endswith("T25") else "T100" if case.endswith("T100") else "200C ref (503)"
             for pl, nm in (("xsec1", "x1 section (0.35 mm)"), ("xsec", "mid section (0.60 mm)")):
-                if r.get(f"width_{pl}_um") in (None, "") or float(r[f"beam_past_{pl}_um"]) < 150.0:
+                if r.get(f"width_{pl}_um") in (None, "") or float(r[f"beam_past_{pl}_um"]) < 110.0:
                     continue          # the pool's widest part has not gone past yet
                 for f_, u in (("width", "um"), ("depth", "um")):
                     v = float(r[f"{f_}_{pl}_um"])
@@ -189,6 +189,36 @@ def main():
                         "simulated", "ORC abl558-melt (503's case, only T0 changed); sims/optics_melt/lbf_xsec_series.py",
                         job.get(tag[:4], "503: 16496944-63"), f"run at t = {float(r['t_ms']):.3f} ms of 0.82; beam {float(r['beam_past_'+pl+'_um']):.0f} um past the plane; "
                         "depth below the substrate top; the x1 section sits in the start-up transient")
+    # ---- rows the system model picks directly (fixed names)
+    for A in (0.14, 0.199):
+        k25, k200 = f"A{A}_T25", f"A{A}_T200"
+        for key, name in (("tang_at_ft_point", f"tang_ft_point_A{A}_cal"), ("P_min_no_lof_at_1.25", f"p_min_no_lof_W_A{A}_cal")):
+            v25, v200 = et["maps"][k25]["calibrated"][key], et["maps"][k200]["calibrated"][key]
+            add("H1", "T25", name, v25, "" if "tang" in key else "W", v200, "model", src_et, a.job_et,
+                "Eagar-Tsai calibrated to laserbeamFoam (503, 200 C tracks: W x %.2f, D(+30 um layer) x %.2f), 110 um spot, 0.10 mm hatch, 30 um; baseline = T200; "
+                "Tang <= 1 is fusion-safe%s" % (et["maps"][k25]["calibrated"]["W_scale"], et["maps"][k25]["calibrated"]["D_scale"],
+                                               "; None/blank = no power up to 400 W works" if v25 is None else ""))
+    cs_ = et["maps"]["A0.14_T25"]["calibrated"]
+    pt0 = et["point"]["A0.14_T25"]; pt1 = et["point"]["A0.14_T25_slides_removed_uncoated"]
+    cal_t = lambda p_: (100.0 / (cs_["W_scale"] * p_["W_um"])) ** 2 + (30.0 / (cs_["D_scale"] * p_["D_um"])) ** 2
+    add("O1", "no_cover_slide", "tang_ft_point_A0.14_T25_slides_removed", cal_t(pt1), "", cal_t(pt0), "model", src_et, a.job_et,
+        "calibrated Tang, A 0.14, 25 C plate; same laser setting, bed power 255 -> %.0f W (BOM uncoated slide, transmission 0.915 -> 0.980); baseline = 255 W with slide. "
+        "With a V-coated slide the gain is only +0.5 %%" % pt1["P"])
+    for key, nm in (("window_needed_t3_mm", "T3 plate 112 x 51"), ("window_needed_d40_mm", "O40 bed")):
+        worst = max(cone[f"{nm}, k {k}"]["rows"][3]["needed_diameter_mm"] for k in (0.58, 0.72, 0.86))
+        add("O3", "small_window_O50.8", key, worst, "mm", 90.0, "model", "sims/optics_melt/window_cone.py", "local",
+            "aperture needed at the window's lower face (z 152.0): smallest circle holding every chief ray plus 2 w (beam radius), worst over k 0.58-0.86; "
+            "baseline = the O100 window's 90 mm clear aperture as drawn (beamline.py WIN_Z note, Edmund #29-606); the small window offers 50.8 mm. "
+            + ("FAILS for T3" if worst > 50.8 else "passes"))
+    for name, cell in (("as_drawn_baseline", base), ("no_cover_slide", (0, 0, 0, 0, 1)), ("add_head_tilt_1deg", (1, 1, 0, 0, 1))):
+        aid = {"as_drawn_baseline": "baseline", "no_cover_slide": "O1", "add_head_tilt_1deg": "O2"}[name]
+        for key, mname in (("core_W_rule", "fiber_core_W_worst"), ("cladding_W_rule", "fiber_cladding_W_worst")):
+            w_ = max(float(g(*cell, "t3", sf)[key]) for sf in ("polished", "blasted", "pool", "powder"))
+            b_ = max(float(g(*base, "t3", sf)[key]) for sf in ("polished", "blasted", "pool", "powder"))
+            add(aid, name, mname, w_, "W", b_, "model", BR_SRC, a.job_br,
+                "400 W, T3 plate, 16 mm keep-out on, ftctl hatch rule on, worst over polished/blasted/melt pool/powder (pool dominates). "
+                + ("Core limit 1 W = fiber-fuse threshold, back-reflection README sec. 1 'Thresholds (D)' and the fiber-fuse paragraph (~1 W); no maker publishes a limit. "
+                   + ("PASS" if w_ <= 1.0 else "FAIL") if "core" in mname else "No published cladding limit (data gap); compare with the baseline only."))
     out.mkdir(parents=True, exist_ok=True)
     with open(out / "optics_melt_results.csv", "w", newline="") as f:
         w = csv.writer(f)

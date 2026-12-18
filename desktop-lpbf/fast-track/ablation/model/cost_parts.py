@@ -8,6 +8,7 @@ category (ASSY_MIN below) plus each ablation's commissioning hours. Writes resul
 ../candidates.csv.
 
     python3 desktop-lpbf/fast-track/ablation/model/cost_parts.py
+    python3 desktop-lpbf/fast-track/ablation/model/cost_parts.py --set G3,S1,S2 results/cost/lean_set.json
 """
 import csv, json, sys
 from pathlib import Path
@@ -116,7 +117,45 @@ def score(a, rows, plan):
     return d
 
 
+def combined(ids, rows, plan):
+    """A set of ablations at once: each BOM row is removed by the largest share any of them takes (not added up, so
+    overlapping removals are not counted twice); additions and commissioning hours add."""
+    by = {a['id']: a for a in A}
+    rem = {}
+    for i in ids:
+        a = by[i]
+        r_ = a['remove'] if isinstance(a['remove'], dict) else special(a['remove'], rows)
+        for bid, share in r_.items():
+            rem[bid] = max(rem.get(bid, 0.0), share)
+    merged = dict(remove=rem, add=[x for i in ids for x in by[i]['add']], commission_h=sum(by[i]['commission_h'] for i in ids))
+    return score(merged, rows, plan)
+
+
+def lean_set(ids, out):
+    rows, plan = load()
+    base = json.loads((FT / 'ablation' / 'results' / 'cost' / 'baseline.json').read_text())
+    budget = json.load(open(FT / 'budget-35k' / 'out' / 'summary.json'))
+    d = combined(ids, rows, plan)
+    tax_share = budget['now_sales_tax'] / budget['now_hardware']  # the plan's tax per hardware dollar, applied pro rata
+    res = dict(ids=ids, removed=dict(unique=d['d_unique'], pieces=round(d['d_pieces'], 1),
+                                     pieces_with_spares=round(d['d_pieces_spares'], 1), now_usd=round(d['d_now'], 2),
+                                     later_usd=round(d['d_later'], 2), assembly_h=round(d['d_assy_h'], 1),
+                                     bom_rows=d['bom_rows']),
+               baseline=base,
+               lean=dict(unique_parts=base['unique_parts'] - d['d_unique'], pieces=round(base['pieces'] - d['d_pieces']),
+                         pieces_with_spares=round(base['pieces_with_spares'] - d['d_pieces_spares']),
+                         now_hardware_usd=round(base['plan_rows_now_usd'] - d['d_now'], 2),
+                         now_total_usd_estimate=round(budget['now_total'] - d['d_now'] * (1 + tax_share), 2),
+                         later_hardware_usd=round(base['plan_rows_later_usd'] - d['d_later'], 2),
+                         assembly_h_estimate=round(base['assembly_h_estimate'] - d['d_assy_h'], 1)),
+               notes='now_total_usd_estimate takes the plan\'s sales tax off pro rata (estimate); shipping unchanged.')
+    Path(out).write_text(json.dumps(res, indent=1))
+    print(json.dumps({k: res[k] for k in ('removed', 'lean')}, indent=1))
+
+
 def main():
+    if len(sys.argv) > 2 and sys.argv[1] == '--set':
+        return lean_set(sys.argv[2].split(','), sys.argv[3] if len(sys.argv) > 3 else 'lean_set.json')
     rows, plan = load()
     tot = dict(unique=sum(1 for r in rows.values() if live(r)),
                pieces=sum(f(r['qty_FT-1']) for r in rows.values() if live(r) and r['unit'] in COUNTABLE),

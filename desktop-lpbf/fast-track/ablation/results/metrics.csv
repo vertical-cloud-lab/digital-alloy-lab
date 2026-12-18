@@ -12,3 +12,7 @@ build_h_t3,h,9.62,12.0,max,model,true,"ftctl simulate, T3 three-bar build (366 l
 availability_pct,%,58.63,56.63,min,model,true,"reliability Monte Carlo (job 16498051), 'ours' scenario; limit assumed: 2 points below as drawn"
 lost_builds_per_year,builds/yr,61.0,67.1,max,model,true,reliability Monte Carlo (job 16498051); limit assumed: 10 % above as drawn
 recoater_stage_max_C,C,39.0,50,max,simulated,true,"structure stream H2 thermal (ft_thermal.py, T3 bed at 200 C, box fan on); limit: the X-LSM stage's 50 C rating"
+tang_ft_point,,0.8117,1.0,max,model,true,"optics_melt stream: Eagar-Tsai calibrated to issue 503's laserbeamFoam, Tang sum at the FT-1 point (255 W, 1.25 m/s, 0.10 mm hatch, 30 um layer, A 0.14); Tang <= 1 means no lack of fusion"
+fiber_core_W,W,4.0977,4.0977,max,model,true,"optics_melt stream: back-reflection trace, 400 W, T3 plate, keep-out and hatch rule on, worst surface (the melt pool). Limit: no worse than as drawn, because as drawn already exceeds the 1 W fiber-fuse threshold (see the under-engineered list)"
+fiber_cladding_W,W,16.0511,,max,model,true,"optics_melt stream, as fiber_core_W; no published cladding limit (reported only)"
+window_margin_t3_mm,mm,-4.63,-4.63,min,model,true,"optics_melt stream: clear aperture minus the aperture the T3 scan cone needs at the window's lower face, worst k (0.58). Limit: no worse than as drawn; as drawn the Ø100 window (90 mm clear) is 4.6 mm short at k 0.58 and clears at k 0.72-0.86"

@@ -105,6 +105,40 @@
    "sense": "max",
    "label": "simulated",
    "source": "structure stream H2 thermal (ft_thermal.py, T3 bed at 200 C, box fan on); limit: the X-LSM stage's 50 C rating"
+  },
+  "tang_ft_point": {
+   "unit": "",
+   "baseline": 0.8117,
+   "limit": 1.0,
+   "sense": "max",
+   "label": "model",
+   "source": "optics_melt stream: Eagar-Tsai calibrated to issue 503's laserbeamFoam, Tang sum at the FT-1 point (255 W, 1.25 m/s, 0.10 mm hatch, 30 um layer, A 0.14); Tang <= 1 means no lack of fusion"
+  },
+  "fiber_core_W": {
+   "unit": "W",
+   "baseline": 4.0977,
+   "limit": 4.0977,
+   "sense": "max",
+   "label": "model",
+   "abs_limit": 1.0,
+   "source": "optics_melt stream: back-reflection trace, 400 W, T3 plate, keep-out and hatch rule on, worst surface (the melt pool). Limit: no worse than as drawn, because as drawn already exceeds the 1 W fiber-fuse threshold (see the under-engineered list)"
+  },
+  "fiber_cladding_W": {
+   "unit": "W",
+   "baseline": 16.0511,
+   "limit": null,
+   "sense": "max",
+   "label": "model",
+   "source": "optics_melt stream, as fiber_core_W; no published cladding limit (reported only)"
+  },
+  "window_margin_t3_mm": {
+   "unit": "mm",
+   "baseline": -4.63,
+   "limit": -4.63,
+   "sense": "min",
+   "label": "model",
+   "abs_limit": 0.0,
+   "source": "optics_melt stream: clear aperture minus the aperture the T3 scan cone needs at the window's lower face, worst k (0.58). Limit: no worse than as drawn; as drawn the Ø100 window (90 mm clear) is 4.6 mm short at k 0.58 and clears at k 0.72-0.86"
   }
  },
  "picks": [
@@ -211,6 +245,48 @@
    "stream_metric": "recoater_stage_temp_max_C[fan]",
    "metric": "recoater_stage_max_C",
    "why": "H2 as costed: eight aluminum standoffs in place of the Macor and rope; steel standoffs give 41.6 C"
+  },
+  {
+   "ablation": "H1",
+   "file": "optics_melt",
+   "stream_ablation": "H1",
+   "variant": "T25",
+   "stream_metric": "tang_ft_point_A0.14_cal",
+   "metric": "tang_ft_point",
+   "why": "a 25 C plate at the same laser setting; at A 0.199 it is 0.82 -> 1.30, the same verdict"
+  },
+  {
+   "ablation": "O1",
+   "file": "optics_melt",
+   "stream_ablation": "O1",
+   "variant": "no_cover_slide",
+   "stream_metric": "fiber_core_W_worst",
+   "metric": "fiber_core_W"
+  },
+  {
+   "ablation": "O1",
+   "file": "optics_melt",
+   "stream_ablation": "O1",
+   "variant": "no_cover_slide",
+   "stream_metric": "fiber_cladding_W_worst",
+   "metric": "fiber_cladding_W"
+  },
+  {
+   "ablation": "O2",
+   "file": "optics_melt",
+   "stream_ablation": "O2",
+   "variant": "add_head_tilt_1deg",
+   "stream_metric": "fiber_core_W_worst",
+   "metric": "fiber_core_W",
+   "why": "an addition: the 1 deg head tilt FT-1 lacks"
+  },
+  {
+   "ablation": "O2",
+   "file": "optics_melt",
+   "stream_ablation": "O2",
+   "variant": "add_head_tilt_1deg",
+   "stream_metric": "fiber_cladding_W_worst",
+   "metric": "fiber_cladding_W"
   }
  ],
  "lookups": [
@@ -326,5 +402,15 @@
   "G6": "Deferred (the loop is a later item): its effect is relative to the later plan, reported in the README.",
   "R3": "Absent from FT-1: an addition, reported in the README.",
   "R4": "Absent from FT-1: an addition, identical to the hopper in DEM."
- }
+ },
+ "window_note": "O3's window margin is written directly below (not a stream delta): 50.8 mm offered against 94.6 mm needed, so 50.8 - 94.63 = -43.83 mm, a change of -39.2 mm from as drawn.",
+ "direct": [
+  {
+   "ablation": "O3",
+   "metric": "window_margin_t3_mm",
+   "delta": -39.2,
+   "label": "model",
+   "source": "optics_melt: O3/small_window_O50.8 window_needed_t3_mm 94.63 mm vs 50.8 mm offered (as drawn 90 mm clear)"
+  }
+ ]
 }

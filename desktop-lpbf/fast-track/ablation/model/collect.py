@@ -75,7 +75,8 @@ def lookups():
 
 
 def main():
-    eff = reliability() + picks()
+    eff = reliability() + picks() + [dict(ablation_id=x['ablation'], metric=x['metric'], delta=x['delta'], label=x['label'],
+                                          source=x['source']) for x in PICKS.get('direct', [])]
     keep = {(e['ablation_id'], e['metric']): e for e in eff}
     rows = [dict(ablation_id=a, **{'with': ''}, metric=m, delta=round(e['delta'], 6), label=e['label'], source=e['source'])
             for (a, m), e in sorted(keep.items())]

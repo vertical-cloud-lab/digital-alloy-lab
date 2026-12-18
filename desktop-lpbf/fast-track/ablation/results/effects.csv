@@ -21,6 +21,7 @@ H1,,build_h_t3,6.692222,model,"recoat_control: H1/no_heater_band30 total_h_t3_bu
 H1,,curl_inbuild_um,4.7418,simulated,structure: H1/T25_no_heater max_inbuild_curl_at_bar_ends_um (16478897)
 H1,,lost_builds_per_year,0.411506,model,"reliability Monte Carlo (job 16498051), mean of 5 seeds, on estimated cause changes"
 H1,,plate_bow_um,218.2858,simulated,structure: H1/T25_no_heater plate_bow_after_release_um (16478897)
+H1,,tang_ft_point,0.509244,model,optics_melt: H1/T25 tang_ft_point_A0.14_cal (16498859)
 H2,,availability_pct,-0.273254,model,"reliability Monte Carlo (job 16498051), mean of 5 seeds, on estimated cause changes"
 H2,,lost_builds_per_year,0.948777,model,"reliability Monte Carlo (job 16498051), mean of 5 seeds, on estimated cause changes"
 H2,,recoater_stage_max_C,4.66,simulated,structure: H2/al_standoffs recoater_stage_temp_max_C[fan] (16498774)
@@ -35,11 +36,16 @@ M5,,availability_pct,-0.009433,model,"reliability Monte Carlo (job 16499867, v2)
 M6,,availability_pct,-0.134645,model,"reliability Monte Carlo (job 16498051), mean of 5 seeds, on estimated cause changes"
 M6,,lost_builds_per_year,0.134806,model,"reliability Monte Carlo (job 16498051), mean of 5 seeds, on estimated cause changes"
 O1,,availability_pct,-4.381326,model,"reliability Monte Carlo (job 16498051), mean of 5 seeds, on estimated cause changes"
+O1,,fiber_cladding_W,2.358,model,optics_melt: O1/no_cover_slide fiber_cladding_W_worst (16498783)
+O1,,fiber_core_W,0.60199,model,optics_melt: O1/no_cover_slide fiber_core_W_worst (16498783)
 O1,,lost_builds_per_year,0.612903,model,"reliability Monte Carlo (job 16498051), mean of 5 seeds, on estimated cause changes"
 O2,,availability_pct,0.482808,model,"reliability Monte Carlo (job 16498051), mean of 5 seeds, on estimated cause changes"
+O2,,fiber_cladding_W,-7.96251,model,optics_melt: O2/add_head_tilt_1deg fiber_cladding_W_worst (16498783)
+O2,,fiber_core_W,-2.98962,model,optics_melt: O2/add_head_tilt_1deg fiber_core_W_worst (16498783)
 O2,,lost_builds_per_year,-0.094377,model,"reliability Monte Carlo (job 16498051), mean of 5 seeds, on estimated cause changes"
 O3,,availability_pct,-0.778601,model,"reliability Monte Carlo (job 16498051), mean of 5 seeds, on estimated cause changes"
 O3,,lost_builds_per_year,2.078688,model,"reliability Monte Carlo (job 16498051), mean of 5 seeds, on estimated cause changes"
+O3,,window_margin_t3_mm,-39.2,model,optics_melt: O3/small_window_O50.8 window_needed_t3_mm 94.63 mm vs 50.8 mm offered (as drawn 90 mm clear)
 R1,,availability_pct,-3.952914,model,"reliability Monte Carlo (job 16498051), mean of 5 seeds, on estimated cause changes"
 R1,,hopper_discharge_mg_mm_s,-35.0,simulated,recoat_control: R1/no_hopper_vibration slit_discharge_d40
 R1,,lost_builds_per_year,102.026462,model,"reliability Monte Carlo (job 16498051), mean of 5 seeds, on estimated cause changes"
