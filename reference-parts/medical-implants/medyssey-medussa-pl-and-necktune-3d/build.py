@@ -1,5 +1,5 @@
-"""Medussa-PL Cage, Triton Cage and NeckTune 3D SA Cervical Cage: cervical interbody cage (Additive manufacturing (powder bed fusion type not stated); FDA 510(k), Class II: K170341 (2017-11-02, product code MAX, 21 CFR 888.3080, Medussa-PL Cage); K183407 (2019-08-30, product code MAX,...).
-Reconstruction for issue 579, grade D: no size is stated in the sources read; a typical envelope for this kind of implant.
+"""Medussa-PL Cage, Triton Cage and NeckTune 3D SA Cervical Cage: modeled as the Medussa-PL posterior lumbar (PLIF) cage (MP42711CS) (Additive manufacturing (powder bed fusion type not stated); FDA 510(k), Class II: K170341 (2017-11-02, product code MAX, 21 CFR 888.3080, Medussa-PL Cage); K183407 (2019-08-30, product code MAX,...).
+Reconstruction for issue 579, grade B: the modeled size's length, width, height and lordosis are stated in its GUDID record (S8, MP42711CS: Medussa-PL Cage, 3D Porous matrix, 4°, L27, W10, H11); windows, teeth, holes and the porous matrix are plausible. The build models the Medussa-PL posterior lumbar cage, the row's additively made cage (S1); GUDID has no NeckTune 3D or Triton titanium record with a size.
 Written by _research/gen_wave3_builds.py from the research row's hints; edit freely (the generator keeps an existing build.py).
 Run with the CadQuery env: python build.py (or python ../_lib/runbuild.py <slug>)
 """
@@ -8,34 +8,38 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / "_lib"))
-from refpart import Dim, Part  # noqa: E402
+from refpart import Dim, Part, Source  # noqa: E402
 import medlib  # noqa: E402
 
 SLUG = HERE.name
-S = medlib.sources_from_catalog(SLUG)
+S = medlib.sources_from_catalog(SLUG, extra=(
+    Source("S8", "GUDID record MP42711CS: Medussa-PL Cage, sterile (gamma), posterior lumbar interbody fusion cage, 3D Porous matrix, (Angle)4°, (L)27mm, (W)10mm, (H)11mm", "US FDA (GUDID, via openFDA)", "2026-12",
+           "https://api.fda.gov/device/udi.json?search=version_or_model_number:%22MP42711CS%22",
+           "US-gov public record", "length (27 mm), width (10 mm), height (11 mm) and lordosis (4 deg) of the modeled size; the record is filed under K170341 (S1), the Medussa-PL Cage, and names the 3D porous matrix (the printed titanium version)"),
+))
 d = {
-    "L": Dim(15, "est.: a typical cervical footprint", "+-20 %"),
-    "W": Dim(13, "est.: a typical cervical footprint", "+-20 %"),
-    "lordosis": Dim(6, "est.: a typical cervical lordosis", "+-4", unit="deg"),
-    "H": Dim(7, "est.: a typical cervical height", "+-20 %"),
-    "tooth_pitch": Dim(1.2, "est.: endplate teeth", "+-0.4"),
-    "tooth_depth": Dim(0.4, "est.", "+-0.2"),
+    "L": Dim(27, "S8 GUDID MP42711CS (stated: (L)27mm)", "exact"),
+    "W": Dim(10, "S8 GUDID MP42711CS (stated: (W)10mm)", "exact"),
+    "lordosis": Dim(4, "S8 GUDID MP42711CS (stated: (Angle)4°)", "exact", unit="deg"),
+    "H": Dim(11, "S8 GUDID MP42711CS (stated: (H)11mm; drawn as the tallest height)", "exact"),
+    "tooth_pitch": Dim(1.5, "est.: endplate teeth of a lumbar cage", "+-0.4"),
+    "tooth_depth": Dim(0.5, "est.", "+-0.2"),
 }
 D = {k: float(v.value) for k, v in d.items()}
-body, h_low = medlib.cage_from_dims("cervical", D["L"], D["W"], D["H"], D["lordosis"],
+body, h_low = medlib.cage_from_dims("bullet", D["L"], D["W"], D["H"], D["lordosis"],
                                      tooth_pitch=D["tooth_pitch"], tooth_depth=D["tooth_depth"])
 part = Part(
-    slug=SLUG, name="Medussa-PL Cage, Triton Cage and NeckTune 3D SA Cervical Cage: typical cervical interbody cage, 15 x 13 mm, 7 mm tall, 6 deg (3D-printed Ti-6Al-4V ELI)",
+    slug=SLUG, name="Medussa-PL Cage MP42711CS: posterior lumbar (PLIF) cage, 27 x 10 mm, 11 mm tall, 4 deg (3D-printed Ti-6Al-4V ELI)",
     catalog_id=SLUG, material="Ti-6Al-4V ELI", process="Additive manufacturing (powder bed fusion type not stated)",
-    grade="D", grade_reason="no size is stated in the sources read; a typical envelope for this kind of implant",
+    grade="B", grade_reason="the modeled size's length, width, height and lordosis are stated in its GUDID record (S8, MP42711CS: Medussa-PL Cage, 3D Porous matrix, 4°, L27, W10, H11); windows, teeth, holes and the porous matrix are plausible. The build models the Medussa-PL posterior lumbar cage, the row's additively made cage (S1); GUDID has no NeckTune 3D or Triton titanium record with a size",
     sources=S, dims=d,
     plausible=["outline", "graft window", "endplate teeth", "inserter hole (where the wall is tall enough)", "the porous lattice is drawn solid in the envelope"],
-    pins_down=["none: no size is stated in the sources read"],
-    still_guessed=["window sizes and positions", "tooth form", "inserter thread", "porous lattice", "L", "W", "lordosis", "H"],
+    pins_down=["L 27 and W 10 (S8 GUDID MP42711CS: (L)27mm, (W)10mm)", "H 11 (S8: (H)11mm)", "lordosis 4 deg (S8: (Angle)4°)"],
+    still_guessed=["window sizes and positions", "tooth form", "inserter thread", "porous matrix (drawn solid)", "nose shape", "whether 11 mm is the anterior (tallest) height"],
     min_wall=0.6, min_hole=3.0, section_axis="x",
-    method="Generated by `_research/gen_wave3_builds.py`: a rounded-rectangle (cervical) outline extruded and cut by a lordosis wedge (`medlib.cage_from_dims`), with a graft window, endplate teeth and an inserter hole.",
+    method="Generated by `_research/gen_wave3_builds.py`: a bullet-nosed (PLIF) outline extruded and cut by a lordosis wedge (`medlib.cage_from_dims`), with a graft window, endplate teeth and an inserter hole.",
     print_note="{fit} Lay it on an endplate; the teeth, the graft window and any screw holes are the features to check.",
-    role="Placed from the front of the neck into a cervical disc space (ACDF) to restore disc height and hold bone graft until the vertebrae fuse.",
+    role="Inserted from the back, in pairs, into a lumbar disc space (PLIF) to restore disc height and hold bone graft until the vertebrae fuse.",
     view=(1, -1.3, 0.9),
 )
 medlib.finish_implant(part, body, HERE, lattice=None, field_meta=medlib.field_meta(SLUG))
