@@ -116,6 +116,12 @@ SECTIONS = {
          "8.9 mm tall on a 3 mm pitch, 0.49 mm flat tips and 0.54 mm grooves at the foot; pin profile and groove "
          "clearing are the tests, and a proton depth-dose scan shows any profile error"),
     ],
+    "bak-kohler-equine-molar-extraction-forceps-bj-tool-heads": [
+        ("whole-head", "whole", {}, 1.0,
+         "the whole grasping head at full size on D40, standing on its outer face with the teeth up: 13 rows of "
+         "1.1 mm pyramid teeth, the rounded tip and the obround connection stub (which BAK Kohler mills after "
+         "sintering, so leave stock on it if the print is to fit a handle)"),
+    ],
     "polimi-binder-jet-17-4ph-lightweight-trial-femoral-stem": [
         ("distal-14mm", "box", dict(x0=0.0, x1=14.0, y0=-10.0, y1=10.0, z0=-1.0, z1=19.0), 1.0,
          "the distal 14 mm of the 18 mm hollow trial stem standing on its cut face: the ogive tip, its three "

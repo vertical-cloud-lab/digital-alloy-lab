@@ -51,7 +51,10 @@ length scaled from the maker's photo). Its two 1.2 mm channels follow the helix 
 loop with no outlet near the tip, so whether the powder can be cleared out through the cut end is the test. Also the
 [PoliMi lightweight trial femoral stem's distal 14 mm](polimi-binder-jet-17-4ph-lightweight-trial-femoral-stem/print/distal-14mm.png)
 (14 x 18 x 18 mm on D40 or D25; grade C): the ogive tip, its three 11.5 x 4 mm powder openings and the 2 mm wall with
-three 1.6 mm ribs, a binder-jet 17-4PH design that FT-1 can make in 17-4PH. Then the
+three 1.6 mm ribs, a binder-jet 17-4PH design that FT-1 can make in 17-4PH. And
+[BAK Kohler's grasping tool head #1](bak-kohler-equine-molar-extraction-forceps-bj-tool-heads/print/whole-head.png)
+(31 x 17 x 12.1 mm on D40, teeth up; grade C): a serial binder-jet 17-4PH jaw insert for equine extraction forceps,
+with 13 rows of 1.1 mm pyramid teeth, the feature that was slow to machine. Then the
 [Sonova Phonak Virto B-Titanium shell](sonova-phonak-virto-b-titanium-shell/print/whole-shell.png) (9.7 x 7.0 x 18 mm on
 D25; a 0.2 mm wall on a serial product, grade D because the outline is a mean ear canal) and a
 [Philips tungsten CBCT grid piece](philips-tungsten-2d-antiscatter-grid-cbct/print/lateral-end-25mm.png) (24 x 25 x 10 mm;

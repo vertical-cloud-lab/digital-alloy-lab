@@ -203,10 +203,17 @@ handles, drills and trial or broach parts for joint replacement. Rows:
   stainless version is the obvious variant).
 - [max-power-hartmann-pliers-honeycomb-handle](max-power-hartmann-pliers-honeycomb-handle/): binder-jet 17-4PH
   handle, about 40 % lighter, tensile strength above 1,200 N/mm^2.
-- [toolcraft-ifw-bone-drill-internal-cooling](toolcraft-ifw-bone-drill-internal-cooling/): 316L drill with 1.2 mm
-  internal cooling channels, LPBF then ground; keeps bone below the 50 C necrosis threshold.
+- [toolcraft-ifw-bone-drill-internal-cooling](toolcraft-ifw-bone-drill-internal-cooling/): 6 mm 316L (1.4404)
+  drill, about 136 mm long, with a closed 1.2 mm coolant loop running along the helix to just behind the point and
+  back to a non-rotating attachment on the spindle; LPBF, then machined to size. IFW measured around 70 % lower bone
+  temperature (grade C: length scaled from the maker's photo).
+- [bak-kohler-equine-molar-extraction-forceps-bj-tool-heads](bak-kohler-equine-molar-extraction-forceps-bj-tool-heads/):
+  binder-jet 17-4PH jaw inserts for 38 cm equine extraction forceps, made in series for four extraction forceps and
+  two cutting pliers, with the connection milled after sintering; machining them from bar removed up to 70 % of the
+  block. Head #1 is about 31 x 17 x 12 mm with 13 rows of 1.1 mm pyramid teeth (grade C, scaled from a ruler photo).
+  A veterinary product, but the clearest case here of printed steel instrument parts in serial production.
 - [polimi-binder-jet-17-4ph-lightweight-trial-femoral-stem](polimi-binder-jet-17-4ph-lightweight-trial-femoral-stem/)
-  (43 % lighter hollow stem) and
+  (43 % lighter hollow stem, 18 mm across and 52.5 mm long, grade C) and
   [polimi-aidro-binder-jet-broach-and-trial-shell](polimi-aidro-binder-jet-broach-and-trial-shell/) (36 mm printed
   broach section, 47.6 mm trial shell). Binder-jet 17-4PH: Rp0.2 669 to 701 MPa, UTS 886 to 966 MPa, elongation 9.9
   to 11.5 % (catalog row).
