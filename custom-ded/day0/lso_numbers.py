@@ -45,8 +45,12 @@ T_STOP_S = ((0.001, 0.001, "the laser's modulation input and wiring, 1 ms (estim
 # A steel skin under the mirror return (IEC 60825-4 4.3.1 asks an unattended machine's guard to hold its foreseeable
 # exposure for at least 8 h). Screening estimates, not a guard test:
 SKIN_MM = (2.0, 3.0)        # mm, the chamber's steel walls and door (architecture.md section 6)
-ROOF_MM = 6.0               # mm, the roof plate (cad/README.md section 2; parts-for-cad.md)
-SKIN_M = (0.3, 0.5)         # estimate: the chamber's walls and roof from the melt pool (850 x 750 x 600 mm inside)
+ROOF_MM = 6.0               # mm, the roof plate (cad/README.md section 1)
+SKIN_M = (0.3, 0.5)         # estimate: the chamber's walls and door from the melt pool (850 x 750 x 600 mm inside;
+                            # cad/model.py puts every wall at least 0.375 m from the head's axis)
+ROOF_M = 0.2                # m: the roof just outside its Ø250 mm opening, late in a 200 mm build. cad/README.md
+                            # section 1: the roof's underside at Z 1450, the substrate's top at Z 1092, so 158 mm
+                            # above a 200 mm build's top, and 125 mm off the axis: about 0.2 m along the return
 STEEL_ABS = (0.30, 0.80)    # estimate: absorptance of mild steel near 1 um, from clean (0.3-0.4) to oxidized,
                             # painted or fume-coated (0.6-0.8), as a chamber's inner walls become
 STEEL_ALPHA = (4e-6, 1.3e-5)  # m2/s, estimate: thermal diffusivity of stainless (4e-6) to mild steel (1.3e-5),
@@ -142,17 +146,27 @@ def main() -> None:
     v = both(lambda p: LH.e_direct(p, WINDOW_M[0], cone[0], r_cu), lambda x: f"{x:,.0f} W/cm²")
     row(f"Irradiance on a window {WINDOW_M[0]:.1f} m away that the mirror return reaches (narrowest cone)", *v,
         "no plastic filter holds this: keep the window out of every specular path, or use a camera")
-    spot_mm = cone[0] * SKIN_M[0] * 1000
-    row(f"The mirror return's spot {SKIN_M[0]:.1f} m from the pool (1/e² diameter, narrowest cone)",
-        f"{spot_mm:.0f} mm", "same", f"{cone[0]:.2f} rad x {SKIN_M[0]:.1f} m: what a sensor on the skin has to see")
+    row(f"The mirror return's spot {ROOF_M:.1f}-{SKIN_M[0]:.1f} m from the pool (1/e² diameter, narrowest cone)",
+        f"{cone[0] * ROOF_M * 1000:.0f}-{cone[0] * SKIN_M[0] * 1000:.0f} mm", "same",
+        f"{cone[0]:.2f} rad x {ROOF_M:.1f}-{SKIN_M[0]:.1f} m (the roof by its opening, the nearest wall): what a sensor "
+        "on the skin has to see")
     v = both(lambda p: (LH.e_direct(p, SKIN_M[1], cone[0], r_cu), LH.e_direct(p, SKIN_M[0], cone[0], r_cu)),
              lambda x: f"{x[0]:,.0f}-{x[1]:,.0f} W/cm²")
-    row(f"Irradiance on a steel skin {SKIN_M[0]:.1f}-{SKIN_M[1]:.1f} m away (walls, roof) that the mirror return "
+    row(f"Irradiance on a steel skin {SKIN_M[0]:.1f}-{SKIN_M[1]:.1f} m away (walls, door) that the mirror return "
         "reaches (narrowest cone)", *v, "the roof's Ø250 mm opening around the head is closed by a fabric bellows "
         "(silicone-coated glass fabric, BOM E06), not steel, and a return off a slightly tilted part goes up toward it")
 
-    def melt_s(p, t_lo, t_hi):
-        e = LH.e_direct(p, SKIN_M[0], cone[0], r_cu)
+    def e_peak(p, d_m):
+        """Peak irradiance of the mirror return at d_m, W/cm²: laser_hazard.e_direct without its 7 mm pupil cap,
+        which is for the eye, not for steel."""
+        return 4 * r_cu * p / (math.pi * (cone[0] / math.sqrt(2) * d_m * 100) ** 2)
+
+    v = both(lambda p: e_peak(p, ROOF_M), lambda x: f"{x:,.0f} W/cm²")
+    row(f"Peak irradiance on the roof just outside its opening, {ROOF_M:.1f} m from the pool late in a 200 mm build",
+        *v, "the same cone, without the 7 mm pupil cap the eye rows use; the fabric bellows in the opening is as close or closer")
+
+    def melt_s(p, t_lo, t_hi, d_m=SKIN_M[0]):
+        e = e_peak(p, d_m)
         return (STEEL_J_CM3 * t_lo / 10 / (STEEL_ABS[1] * e), STEEL_J_CM3 * t_hi / 10 / (STEEL_ABS[0] * e))
     v = both(lambda p: melt_s(p, *SKIN_MM), lambda x: f"{x[0]:.1f}-{x[1]:.1f} s")
     row(f"Time for that return to melt through a {SKIN_MM[0]:.0f}-{SKIN_MM[1]:.0f} mm steel wall or door "
@@ -167,9 +181,9 @@ def main() -> None:
         f"α = {STEEL_ALPHA[0] * 1e6:.0f} (stainless) to {STEEL_ALPHA[1] * 1e6:.0f} mm²/s (mild steel), handbook values "
         "(estimate). A thermal switch farther than this from the spot barely warms before the wall is through, "
         "so switches would need a pitch of a few cm over every surface the return can reach")
-    v = both(lambda p: melt_s(p, ROOF_MM, ROOF_MM), lambda x: f"{x[0]:.1f}-{x[1]:.1f} s")
-    row(f"The same for the {ROOF_MM:.0f} mm roof plate {SKIN_M[0]:.1f} m away", *v,
-        "as above; the fabric bellows in the roof's opening would go much faster")
+    v = both(lambda p: melt_s(p, ROOF_MM, ROOF_MM, ROOF_M), lambda x: f"{x[0]:.1f}-{x[1]:.1f} s")
+    row(f"The same for the {ROOF_MM:.0f} mm roof plate just outside its opening, {ROOF_M:.1f} m away late in a "
+        "200 mm build", *v, "as above; the fabric bellows in the opening would go much faster")
     for t0, t1, lab in T_STOP_S:
         v = both(lambda p: (p * t0, p * t1),
                  lambda x: f"{x[0]:.3g} J" if x[0] == x[1] else f"{x[0]:.3g}-{x[1]:.3g} J")

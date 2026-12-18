@@ -35,8 +35,9 @@ quote, given both as the model's expected value and scaled to Facilities' figure
   priced (the circuit, without the disconnect asked for afterward), the model gives $600–4,000, about $2,000 expected.
   Facilities' "day of work" matches the model's expected hours (about 8), so the difference is the rest: $1,000 less
   the materials leaves about $45–90/h for labor, where the model assumes $100/h, and an in-house job this size
-  carries no design hours, permit, markup or contingency. So each cost here is also given scaled to that figure, at 0.50 of the model's expected value (0.41 if the
-  $1,000 included the disconnect). One data point, so these are estimates too.
+  evidently carries no design hours, permit, markup or contingency (question E3). So each cost here is also given
+  scaled to that figure, at 0.50 of the model's expected value (0.41 if the $1,000 included the disconnect). One data
+  point, so these are estimates too.
 - **The DED on the twist-lock** (route b'') carries a 1 kW laser that draws up to about 3.7 kW from the wall with
   every load at its maximum: a JPT or IPG laser (3.0 or 2.5 kW) fits. It costs about $1,500 ($600–3,000) by the
   model, about $850 scaled, and takes a few weeks, including a run of about 9 m into the enclosure. It doesn't carry
@@ -83,7 +84,7 @@ applies and drop the other from the request's table.
 | [`facilities-request.md`](facilities-request.md) | The one-page request to BYU Facilities for CuDED-1's circuit, following up the Dec 17 walkthrough: the message to send |
 | [`circuits.py`](circuits.py) → [`out/circuits.md`](out/circuits.md) | Who gets which circuit, FT-1 or the DED, in two plans set by the answer to A7, after Facilities' walkthrough: new spaces in panel 1PA, load per phase, FT-1's work order and the DED's cost (the model, and scaled to Facilities' figure), a shared-conduit check, heat into the room |
 | [`one_line.py`](one_line.py) → [`out/one-line.png`](out/one-line.png) ([svg](out/one-line.svg)) | One-line diagram of CB 154: what PR 441 saw and E1.0 draws, FT-1's work-order circuits, and what each plan adds for the DED |
-| [`check_day0.py`](check_day0.py) | Reruns the generators in a scratch copy to catch stale outputs (and a PNG rendered from an older SVG), and checks 83 numbers typed in the requests, this README, the questions and BOM line F02's note against the models (a row in `../check_all.py`) |
+| [`check_day0.py`](check_day0.py) | Reruns the generators in a scratch copy to catch stale outputs (and a PNG rendered from an older SVG), and checks 91 numbers typed in the requests, this README, the questions and BOM line F02's note against the models (a row in `../check_all.py`) |
 | [`check_answers.py`](check_answers.py) | Sets A7 and A9 in `FACILITY` to yes, no or open (9 combinations) in a scratch copy, and checks that the generators run, that the request's table keeps only the plans the answers allow, and that `circuits.py` names the plan; it also lists the hand-typed numbers each answer would make wrong (a row in `../check_all.py`) |
 | [`facilities-questions.md`](facilities-questions.md) | Every question for Facilities, why it matters, and which fact in the power budget it settles |
 | [`routes.py`](routes.py) → [`out/routes.md`](out/routes.md) | The routes to a circuit: NEC sizing, the voltage at the laser, cost and lead time from public contractor data (estimates) |
@@ -165,18 +166,19 @@ Found here, but in files this ping doesn't own:
   ([`lso-request.md`](lso-request.md) §1.3), and the BOM has no line for them. Their release time goes into the stop
   energy (25–35 ms, estimate).
 - **`../design/architecture.md` §10 item 4** allows the guide laser with the door open, but item 1 drops the laser's
-  mains contactor when the door opens, and the RFL-C1000's guide laser runs only while the laser is powered and not
-  emitting (user guide §4.7.6). Either the guide laser is used with the door closed, through the camera, or a keyed
-  alignment mode keeps the mains on with the interlock loop open, if the laser's guide laser runs then (LSO request
-  §1.3 and R1).
+  mains contactor when the door opens, and the RFL-C1000's guide laser runs only while the laser is powered with
+  emission off (user guide §4.7.6). The I/O table's "guide laser on" DB25 output has no pin in the user guide's Table
+  10: the guide laser just follows LASER EN. Either the guide laser is used with the door closed, through the camera,
+  or a keyed alignment mode keeps the mains on with the interlock loop open, if the laser's guide laser runs then (LSO
+  request §1.3 and R1).
 - **The thermal switches** (`../safety/README.md` hazard 5 and §1.5, budget line LZ-11) would make the
   chamber an IEC 60825-4 active guard only if they trip before the mirror return melts through the skin. Heat spreads
-  only 5–17 mm along a 2–3 mm wall in the 1.5–6 s that takes ([`lso-numbers.md`](lso-numbers.md)), so switches
+  only 5–17 mm along a 2–3 mm wall in the 1.4–6 s that takes ([`lso-numbers.md`](lso-numbers.md)), so switches
   would have to sit a few cm apart over every surface the return reaches. Whole-surface detection, such as a double
   wall with a sensor in the gap, may be simpler (LSO request §1.3 and R2).
 - **The roof's fabric bellows (BOM E06)** closes the Ø250 mm opening right above the melt pool. It is silicone-coated
-  glass fabric, so it is a guard surface for IEC 60825-4 like the steel skins, and it can't carry sensors: a steel
-  shroud inside it, or a rating for it (LSO request R2).
+  glass fabric, so it is a guard surface for IEC 60825-4 like the steel skins, and it can't carry sensors: shroud it
+  in steel that is itself part of the active guard, or rate it as a guard (LSO request R2).
 - **`../safety/README.md` §1.4** sets the interlock chain at PL d from "the robot's own level". CuDED-1 has no robot,
   so the level should come from an ISO 13849-1 risk assessment.
 - **`../safety/laser_hazard.py`** cites "Z136.1 Table 5a" and "Table 7" through the NIU manual. NIU reproduces

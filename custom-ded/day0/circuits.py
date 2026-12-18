@@ -584,7 +584,9 @@ def write_md(rows: list[dict]) -> str:
                "the same")
         ded = next(sup for n, sup, _ in r["assign"] if n == "D-1")
         L.append(f"| {r['plan']} | {ded} | {pa[0]:.1f} / {pa[1]:.1f} / {pa[2]:.1f} | {max(pa):.1f} | {alt} |")
-    L += ["", "1PA-12 is in E1.0's design already (the printer), so with 1PA-12 the loads E1.0 didn't plan for are "
+    L += ["", f"With the BOM's Raycus RFL-C1000 on a new 50 A circuit (route b'50) in plan II, the busiest phase carries "
+          f"{busiest_raycus():.1f} A.", "",
+          "1PA-12 is in E1.0's design already (the printer), so with 1PA-12 the loads E1.0 didn't plan for are "
           "FT-1's laser and chiller and the DED. E1.0 also put the heat exchanger's 10 A on 1PA-3,5, a receptacle "
           "never installed; if it stays unused, that load is not on 1PA. The twist-lock's panel is not known.", ""]
     L += ["## 7. Heat into CB 154 from both machines (question F5)", "",
@@ -625,7 +627,8 @@ def write_md(rows: list[dict]) -> str:
         L.append(f"| the DED, route ({k}): {r['name'][0].lower() + r['name'][1:]} | {RT.money_range(t[0], t[2])} "
                  f"({money(t[1])}) | {money(scaled(t[1]))} | {r['lead_wk'][0]:g}-{r['lead_wk'][1]:g} weeks |")
     L += ["", f"FT-1's laser circuit is the job Facilities priced, plus the lockable disconnect asked for afterward. "
-          f"Facilities' figure, about ${cal['facilities']:,.0f} and a day of work, is for the circuit alone, and the "
+          f"Facilities' figure, about ${cal['facilities']:,.0f} and a day of work, is taken to be for the circuit alone "
+          "(section 5; question E1), and the "
           "job is feasible before the end of the year, so its lead time here is 0.5-2 weeks (estimate). The chiller's "
           "circuit is in the same work order, so it should come at the same time, not after the model's 2-8 weeks.",
           ""]

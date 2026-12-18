@@ -177,6 +177,8 @@ def prose_checks():
          r"the model", [money(CI.scaled(c3[1])), money(c3[1]), money(cpp[1])]
          if money(CI.scaled(c3[1])) == money(CI.scaled(cpp[1])) and 5000 < CI.scaled(c3[1]) else ["?", "?", "?"],
          "routes c'3 and c'' against PF's $5,000 line"),
+        ("facilities-request.md", r"The shared receptacle \(c'1\) is under it either way \(about (\$[\d,]+)\)",
+         [money(route_total("c'1")[1])] if route_total("c'1")[2] < 5000 else ["?"], "route c'1 against PF's $5,000 line"),
         ("facilities-request.md", r"up to about ([\d.]+) kVA \(([\d.]+) kVA",
          [half(kva["ded_jpt"]), half(kva["ded_raycus"])], "CuDED-1 at most, kVA (JPT-class, Raycus)"),
         ("facilities-request.md", r"extended about (\d+) m", [f"{RT.RUN_TL_M['expected']:g}"],
@@ -188,7 +190,8 @@ def prose_checks():
          r"busiest phase", [f"{round(max(max(r['phases_all']) for r in rows))}", f"{round(CI.busiest_raycus())}"],
          "busiest phase on 1PA, A (JPT-class; Raycus on 50 A)"),
         ("facilities-request.md", r"a 208 V two-pole circuit of (\d+)–(\d+) A \((\d+) A for a 1\.5 kW laser\)",
-         [f"{CI.DED_OCPD[k]}" for k in ("b'", "b'50", "b'60")], "the note: the DED's breaker sizes"),
+         [f"{two_pole_for(lasers['L1000w'])}", f"{two_pole_for(ray)}", f"{two_pole_for(ray15)}"],
+         "the note: the DED's breaker (JPT-class, Raycus, 1.5 kW)"),
         ("facilities-request.md", r"take about ([\d.]+)–([\d.]+) kW more", [half(heat_lo / 1e3), half(heat_hi / 1e3)],
          "heat from both machines, kW"),
         ("facilities-request.md", r"\((\d+)–(\d+) kW if CuDED-1 needs", [f"{round(both_ch[0] / 1e3):d}",
@@ -324,9 +327,10 @@ def prose_checks():
     chain_key = next(k for k in hz if k.startswith("Energy on a stationary spot before the beam stops: the chain"))
     chain_row, chain_ms = hz[chain_key], re.search(r"(\d+-\d+) ms", chain_key).group(1)
     hundred = lambda cell: f"{round(float(num(cell).replace(',', '')), -2):,.0f}"
-    # seconds as the request rounds them: to 0.5 s below 2 s, to whole seconds above
-    secs = lambda cell: "-".join(f"{round(float(x) * 2) / 2:g}" if float(x) < 2 else f"{round(float(x))}"
+    # seconds as the request rounds them: one decimal below 2 s (as the table has them), whole seconds above
+    secs = lambda cell: "-".join(f"{float(x):g}" if float(x) < 2 else f"{round(float(x))}"
                                  for x in num(cell).split("-"))
+    spot = num(row("The mirror return's spot")[0]).split("-")             # roof, nearest wall
     C += [
         ("lso-request.md", r"Direct beam past the focus:\*\* above the eye MPE for ([\d–]+) m \(([\d–]+) m\)",
          [num(x) for x in row("NHZ, direct beam past the focus")], "LSO: NHZ, direct beam"),
@@ -344,17 +348,32 @@ def prose_checks():
          [x.split()[-1] for x in row("EN 207 damage scale, the collimated beam")], "LSO: EN 207 scale"),
         ("lso-request.md", r"about ([\d,]+) W/cm² \(([\d,]+) W/cm²\) at 0\.3 m",
          [hundred(x) for x in row("Irradiance on a window 0.3 m away")], "LSO: window irradiance (to 100 W/cm²)"),
-        ("lso-request.md", r"about ([\d,]+)–([\d,]+) W/cm² \(([\d,]+)–([\d,]+) W/cm²\) at 0\.3–0\.5 m",
+        ("lso-request.md", r"about ([\d,]+)–([\d,]+) W/cm² \(([\d,]+)–([\d,]+) W/cm²\) on the walls at 0\.3–0\.5 m",
          [hundred(v) for x in row("Irradiance on a steel skin") for v in num(x).split("-")],
          "LSO: steel-skin irradiance (to 100 W/cm²)"),
-        ("lso-request.md", r"on a spot about (\d+) mm across", [num(row("The mirror return's spot")[0])],
-         "LSO: the mirror return's spot on the skin"),
-        ("lso-request.md", r"melts through a 2–3 mm wall in about ([\d.–]+) s \(([\d.–]+) s\)",
+        ("lso-request.md", r"on a spot about (\d+) mm across\.", [spot[1]], "LSO: the mirror return's spot on a wall"),
+        ("lso-request.md", r"where the spot is about (\d+) mm across and the peak about ([\d,]+) W/cm² \(([\d,]+) W/cm²\)",
+         [spot[0]] + [hundred(x) for x in row("Peak irradiance on the roof")], "LSO: the roof by its opening"),
+        ("lso-request.md", r"melts through a 2–3 mm wall at 0\.3 m in about ([\d.–]+) s \(([\d.–]+) s\)",
          [secs(x) for x in row("Time for that return to melt through")], "LSO: melt-through time, walls"),
-        ("lso-request.md", r"through the 6 mm roof in about ([\d.–]+) s \(([\d.–]+) s\)",
+        ("lso-request.md", r"through the 6 mm roof at 0\.2 m in about ([\d.–]+) s \(([\d.–]+) s\)",
          [secs(x) for x in row("The same for the 6 mm roof")], "LSO: melt-through time, roof"),
         ("lso-request.md", r"Heat spreads only ([\d–]+) mm along the wall",
          [num(row("How far heat spreads")[0])], "LSO: heat spread along the wall"),
+        ("lso-request.md", r"the mirror return's (\d+)–(\d+) mm spot wherever it can land", spot, "LSO 1.3: the spot"),
+        ("lso-request.md", r"in ([\d.–]+) s for a 2–3 mm wall and ([\d.–]+) s for the roof by its opening",
+         [secs(row("Time for that return to melt through")[0]), secs(row("The same for the 6 mm roof")[0])],
+         "LSO 1.3: melt-through, walls and roof"),
+        ("lso-request.md", r"melts through a 2–3 mm wall in about ([\d.–]+) s and the 6 mm roof, about 0\.2 m above a "
+         r"tall build, in about ([\d.–]+) s",
+         [secs(row("Time for that return to melt through")[0]), secs(row("The same for the 6 mm roof")[0])],
+         "LSO R2: melt-through, walls and roof"),
+        ("lso-request.md", r"see the return's (\d+)–(\d+) mm spot wherever it lands", spot, "LSO R2: the spot"),
+        ("lso-request.md", r"heat spreads only ([\d–]+) mm along a wall in that time", [num(row("How far heat spreads")[0])],
+         "LSO R2: heat spread"),
+        ("README.md", r"Heat spreads only ([\d–]+) mm along a 2–3 mm wall in the ([\d.–]+) s that takes",
+         [num(row("How far heat spreads")[0]), secs(row("Time for that return to melt through")[0])],
+         "README: heat spread and the walls' melt-through"),
         ("lso-request.md", r"(\d+) J \(([\d.]+) J\) through the safety relay alone \((\d+) ms at most\)",
          [num(x) for x in relay_row] + [f"{relay_ms}"], "LSO: energy through the relay alone (J = W x s)"),
         ("lso-request.md", r"about ([\d.–]+) J \(([\d.–]+) J\) for ([\d–]+) ms",

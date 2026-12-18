@@ -73,6 +73,8 @@ Both machines' loads on panel 1PA, spread over its three phases, largest first, 
 | I | the twist-lock, route (b''): a JPT- or IPG-class laser | 30.5 / 35.0 / 40.7 | 40.7 | 17.4 / 25.2 / 10.0 (busiest 25.2) |
 | II | new 208 V 40 A two-pole, route (b'); 50 A for the BOM's Raycus | 40.7 / 39.4 / 32.6 | 40.7 | the same |
 
+With the BOM's Raycus RFL-C1000 on a new 50 A circuit (route b'50) in plan II, the busiest phase carries 44.5 A.
+
 1PA-12 is in E1.0's design already (the printer), so with 1PA-12 the loads E1.0 didn't plan for are FT-1's laser and chiller and the DED. E1.0 also put the heat exchanger's 10 A on 1PA-3,5, a receptacle never installed; if it stays unused, that load is not on 1PA. The twist-lock's panel is not known.
 
 ## 7. Heat into CB 154 from both machines (question F5)
@@ -110,5 +112,5 @@ Each job alone (`routes.py`'s prices and hours; sources in [`routes.md`](routes.
 | the DED, route (b'50): a new 208 V 50 A two-pole circuit (for the BOM's Raycus) | $1,500-9,000 ($4,500) | $2,000 | 2-8 weeks |
 | the DED, route (c'1): one receptacle, two plugs: the DED shares the atomizer's IEC 60309 receptacle | $150-1,000 ($600) | $300 | 0.5-2 weeks |
 
-FT-1's laser circuit is the job Facilities priced, plus the lockable disconnect asked for afterward. Facilities' figure, about $1,000 and a day of work, is for the circuit alone, and the job is feasible before the end of the year, so its lead time here is 0.5-2 weeks (estimate). The chiller's circuit is in the same work order, so it should come at the same time, not after the model's 2-8 weeks.
+FT-1's laser circuit is the job Facilities priced, plus the lockable disconnect asked for afterward. Facilities' figure, about $1,000 and a day of work, is taken to be for the circuit alone (section 5; question E1), and the job is feasible before the end of the year, so its lead time here is 0.5-2 weeks (estimate). The chiller's circuit is in the same work order, so it should come at the same time, not after the model's 2-8 weeks.
 

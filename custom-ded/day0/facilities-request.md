@@ -39,8 +39,8 @@ read on 2026-12-17 through the lab's BYU network link (read-only):
   largest), and by the public-data model too, except the 60 A circuit for a 1.5 kW laser, at about $5,000. Of the
   transformer routes, the double-throw switch (c'2) is under it scaled (about $3,500) but over it by the model (about
   $7,500). The interlocked panel (c'3) and the route that lets both machines run at once (c'') are over it either
-  way: about $8,000 scaled, and $15,500 or $16,000 by the model. A request canceled after the estimate is charged
-  1 %.
+  way: about $8,000 scaled, and $15,500 or $16,000 by the model. The shared receptacle (c'1) is under it either way
+  (about $600). A request canceled after the estimate is charged 1 %.
 
 **Send with it:** the one-line diagram, [`out/one-line.png`](out/one-line.png), which shows what is there, FT-1's new
 circuits and what each plan adds for CuDED-1; byu-vcl PR 441's floor plan
