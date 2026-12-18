@@ -1,0 +1,30 @@
+{
+ "slug": "sandia-mykonos-lpbf-316l-powerflow-cathode",
+ "piece": "neck-and-hollow-tip",
+ "scale": 1.0,
+ "tests": "the 8 mm neck, the taper and the hollow 3 mm tip with its 0.5 mm wall and closed end, full size, lying along the bed (38 x 9 x 9 mm, T3); prints with supports under the round neck, in 316L like the original",
+ "extent_mm": [
+  36.5,
+  8.0,
+  8.0
+ ],
+ "volume_mm3": 606.3,
+ "watertight": true,
+ "ft1_verdict": "fits full size on T3 (112 x 51 mm, 11 mm tall)",
+ "ft1_best_bed": "T3 (112 x 51 mm, 11 mm tall)",
+ "fits_full_size_on": [
+  "T3 (112 x 51 mm, 11 mm tall)"
+ ],
+ "fine_features": [
+  "none flagged"
+ ],
+ "cut": {
+  "kind": "box",
+  "x0": 46.0,
+  "x1": 84.0,
+  "y0": -4.5,
+  "y1": 4.5,
+  "z0": -4.5,
+  "z1": 4.5
+ }
+}

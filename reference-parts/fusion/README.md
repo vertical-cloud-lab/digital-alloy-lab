@@ -150,12 +150,31 @@ sources. Each line says why, so a later wave can pick them up if a test is publi
   ([`edison/heatsinks-copper-cooling/answer.md`](edison/heatsinks-copper-cooling/answer.md), entries 9-10).
 - PolarOnyx AM tungsten buttons for DiMES: proposed for exposure; no exposure found
   ([`edison/pfc-tungsten/answer.md`](edison/pfc-tungsten/answer.md), entry 11).
+- CFETR blanket: an SLM RAFM-steel first-wall mock-up; only coupon tests of the printed steel are published
+  ([Nucl. Fusion 65, 2025](https://doi.org/10.1088/1741-4326/adef67)).
+- Calabazas Creek Research and NC State: a 1.5 MW CW gyrotron RF load whose miter-mirror assembly has CuCrZr printed
+  onto its stainless support plate; only analysis of the printed part is published
+  ([EPJ Web Conf. 277, 04008, 2023](https://doi.org/10.1051/epjconf/202327704008)).
+- An LPBF Eurofer97 part from the University of Cambridge and UKAEA: printed, not tested.
+- University of Lorraine and CEA: AM tungsten lattices for liquid-metal infiltration, not plasma exposed (27th PSI,
+  poster 3.094). PPPL's printed molybdenum lattices: lithium wetting tests only.
 
 **In fabrication when last reported**
 
 - MIT's monolithic GRCop-42 LHCD module for DIII-D (EOS M400, with integrated cooling and polishing access holes):
   described as "currently underway"; the segmented GRCop-84 launcher it would replace is cataloged
   ([`edison/heatsinks-copper-cooling/answer.md`](edison/heatsinks-copper-cooling/answer.md), entry 12).
+- Kyoto Fusioneering UK's breeder-blanket segment demonstrator for UKIFS, in LPBF Grade 91 steel with welding and
+  inspection partners, in manufacture in 2025-26
+  ([news release, 2026-02-24](https://kyotofusioneering.com/en/news/2026/02/24/3774)).
+
+**Design or analysis only**
+
+- EAST: a conceptual 3D-printed liquid-lithium divertor test module
+  ([Fusion Eng. Des. 202, 2024](https://doi.org/10.1016/j.fusengdes.2024.114376)).
+- ORNL: an integrated additively manufactured test article for plasma-facing components, designed and analyzed
+  ([Fusion Sci. Technol. 81, 2025](https://doi.org/10.1080/15361055.2025.2476850)).
+- MIT and Bridge12 (ARPA-E): AM GRCop-84 and GRCop-42 gyrotron collectors, analysis only.
 
 **Covered by an existing row**
 
@@ -164,6 +183,9 @@ sources. Each line says why, so a later wave can pick them up if a test is publi
   the DTT acceleration-grid row; no dimensions are published.
 - JET: Hancock (2018) says two AM components were installed in JET without naming them; one is likely the first-mirror
   aperture cones, which are cataloged.
+- CIEMAT OLMAT's tin-filled printed-W CPS target (58 MW/m2, 2022): a mock-up of the ASDEX Upgrade tin module's surface,
+  added to that row. ORNL's second-generation rectangular LPBF helium channels for the HFLE visualization upgrade:
+  noted in the ORNL ribbed-channel row. The cold-spray Ta coatings exposed in DiMES: noted in the DiMES W row.
 
 **Process demonstrations, not parts**
 
@@ -172,21 +194,29 @@ sources. Each line says why, so a later wave can pick them up if a test is publi
   ([`edison/companies-labs-programs/answer.md`](edison/companies-labs-programs/answer.md)).
 - ARPA-E-funded ODS steel made by gas-atomization reaction synthesis and friction consolidation: stock for coupons, not
   a printed part.
+- Coupons: cold-sprayed W and Ta coatings on steel taken to 4 MW/m2 steady state and about 40 MW/m2 transients; Plasma
+  Processes' AM IN625 ICRF electrodes with a Mo coating, sent for breakdown tests with no results published (OSTI
+  1508337); UIUC's AM tungsten samples exposed in the HIDRA stellarator (up to 10,000 s; 27th PSI, poster 2.117), whose
+  process and shape are not stated.
 
 **Organizations with no public metal AM fusion part found** (beyond what is cataloged)
 
 - Private companies: Commonwealth Fusion Systems' SPARC (its cataloged parts are ORNL's WAAM demonstrators for ARC),
-  Tokamak Energy, TAE Technologies, General Fusion, Helion, Zap Energy (a thesis mentions a "3D printed periscope",
+  Tokamak Energy, TAE Technologies (an EOS case study shows an unnamed 2 kg printed "research reactor
+  component" with no material, test or installation stated), General Fusion, Helion, Zap Energy (a thesis mentions a "3D printed periscope",
   not shown to be metal), Pacific Fusion, Focused Energy, Proxima Fusion, Thea Energy, Realta Fusion, Gauss Fusion,
-  Renaissance Fusion, Novatron and Avalanche Energy. Kyoto Fusioneering mentions AM prototyping for heat exchangers
-  but names no part.
+  Renaissance Fusion, Novatron and Avalanche Energy. Thea Energy's Canis magnet array is conventionally made. Kyoto
+  Fusioneering's printed blanket demonstrator is listed above as in fabrication.
 - ITER and Fusion for Energy: nothing printed is installed on ITER. The cataloged F4E items are the first-wall beam
   mock-ups and the tungsten parts ordered for JT-60SA; SPIDER and MITICA grids, cryopumps, in-vessel coils, blanket
   modules and port plugs are conventionally made.
 - China (EAST, CFETR, HL-3, BEST, CRAFT, Energy Singularity, Startorus), Japan beyond JT-60SA and NIFS, Korea beyond
   KSTAR's ECH mirror and KAERI's mock-ups, India (SST-1, IPR) and Russia (T-15MD): no metal AM part with a published
-  test in the sources we could read. China's tested W/Cu and W/ODS-Cu/RAFM mock-ups are not described as printed.
-- Pulsed and inertial fusion: Sandia's Z (MagLIF liners are not described as printed), NIF and OMEGA.
+  test in the sources we could read. China's tested W/Cu and W/ODS-Cu/RAFM mock-ups are not described as printed, and
+  SWIP's printed hypervapotron has no open source.
+- Pulsed and inertial fusion: Sandia's Z (MagLIF liners are not described as printed; the printed power-flow cathode
+  tested on Mykonos is cataloged), NIF and OMEGA (printed targets are polymer). Elsewhere: NSTX-U (polymer stand-ins
+  only) and RFX-mod2 (a printing partner is named, but no parts).
 
 These are negative findings from the sources we could read, not proof that no such part exists: company work is often
 unpublished, and some papers sit behind paywalls or browser checks that we did not get past.

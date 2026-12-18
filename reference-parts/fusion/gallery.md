@@ -1,8 +1,8 @@
 # Gallery: CAD reconstructions of real fusion metal-AM parts
 
-48 reconstructions of the 48 parts in [`catalog.md`](catalog.md) (issue 577). Each render is our own CadQuery model (isometric view and half section, cut faces orange), not a photo of the part. Click a render for the part's `RECONSTRUCTION.md`: sources, method, every dimension with its source and uncertainty, and how to print it on FT-1.
+49 reconstructions of the 49 parts in [`catalog.md`](catalog.md) (issue 577). Each render is our own CadQuery model (isometric view and half section, cut faces orange), not a photo of the part. Click a render for the part's `RECONSTRUCTION.md`: sources, method, every dimension with its source and uncertainty, and how to print it on FT-1.
 
-**Fidelity grades:** A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known dimension; D envelope or plausible shape. Counts: A 0, B 12, C 15, D 21.
+**Fidelity grades:** A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known dimension; D envelope or plausible shape. Counts: A 0, B 12, C 15, D 22.
 
 **FT-1:** 6 fit a bed at full size; the rest list the largest scale that fits and a full-size section that does (beds: T3 plate 112 × 51 mm with 11 mm builds, Ø40 plate with 15 mm builds, Ø25 sleeve; 2 mm margin assumed).
 
@@ -415,7 +415,7 @@ Sources: [S1](https://www.osti.gov/servlets/purl/1433180) Additive manufacture o
 
 ## inertial
 
-1 parts.
+2 parts.
 
 ### First Light Fusion LPBF tantalum pressure amplifier (grade D stand-in)
 
@@ -424,6 +424,14 @@ Sources: [S1](https://www.osti.gov/servlets/purl/1433180) Additive manufacture o
 **Grade D** · LPBF [S1] · Ta · 24 × 24 × 16 mm · FT-1: 0.94x on D40 · status: in qualification testing (integrated gas-gun tests, 2025) · [`first-light-fusion-lpbf-tantalum-pressure-amplifier/`](first-light-fusion-lpbf-tantalum-pressure-amplifier/RECONSTRUCTION.md)
 
 Sources: [S1](https://firstlightfusion.com/media/first-light-fusion-pressure-amplifier-production-additive-manufacturing/) First Light Fusion scales up its Pressure Amplifier production with additive manufacturing · [S2](https://doi.org/10.1063/5.0264514) Equation of state measurements of additively manufactured tantalum up to 437 GPa (J. Appl.
+
+### Sandia fully LPBF 316L power-flow cathode (base and hollow tip) tested on the Mykonos LTD at about 800 kA (stand-in shape)
+
+[<img src="sandia-mykonos-lpbf-316l-powerflow-cathode/render.png" width="640" alt="render of sandia-mykonos-lpbf-316l-powerflow-cathode">](sandia-mykonos-lpbf-316l-powerflow-cathode/RECONSTRUCTION.md)
+
+**Grade D** · LPBF [S1] · 316L · 88 × 110 × 110 mm · FT-1: 0.17x on D40 · status: tested (pulsed-power test bed: Mykonos LTD, about 800 kA, 20 · [`sandia-mykonos-lpbf-316l-powerflow-cathode/`](sandia-mykonos-lpbf-316l-powerflow-cathode/RECONSTRUCTION.md)
+
+Sources: [S1](https://www.sandia.gov/app/uploads/sites/293/2025/04/Rose-PPC-Presentation-2023-SAND2023-05568C.pdf) Hybrid metalized polymer core hardware: design and initial results for prototype mass opti
 
 
 ## other
