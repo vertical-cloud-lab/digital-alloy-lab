@@ -171,6 +171,14 @@ def section_market(D, pid) -> str:
     return "\n".join(L)
 
 
+def _short(test: str, n: int = 70) -> str:
+    """A test's name up to its first colon or bracket, cut at a word boundary if longer than n characters."""
+    t = test.split(":")[0].split(" (")[0]
+    if len(t) <= n:
+        return t
+    return t[:n].rsplit(" ", 1)[0].rstrip(",;") + "..."
+
+
 def section_where(D, pid) -> str:
     t_s, t_label, caption = B.T2_MEDIA[pid]
     still = B.url_raw("t2", f"assemblies/stills/{pid}-in-place.jpg")
@@ -198,7 +206,7 @@ def section_where(D, pid) -> str:
           "|---|---|---|"]
     for i in range(max(len(order2), len(final))):
         a = f"{order2[i]['row_id']} {order2[i]['station']}" if i < len(order2) else "-"
-        b = f"{final[i]['row_id']} {final[i]['test'].split(':')[0].split(' (')[0][:70]}" if i < len(final) else "-"
+        b = f"{final[i]['row_id']} {_short(final[i]['test'])}" if i < len(final) else "-"
         L.append(f"| {i + 1} | {a} | {b} |")
     L += ["", ("The order and the tests match." if same else
                "**The two differ**; see [CONSISTENCY.md](CONSISTENCY.md#c2-thread-2s-test-animations-follow-thread-3s-draft-order)."),

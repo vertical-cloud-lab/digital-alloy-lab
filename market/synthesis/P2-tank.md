@@ -59,8 +59,8 @@ Source: thread 1, [`market/part_volumes.csv`](https://github.com/vertical-cloud-
 | 2 | P2-T04 proof | P2-T04 Proof test at 1.5x MEOP |
 | 3 | P2-T05 leak | P2-T08 Burst pressure hold at 2x MEOP |
 | 4 | P2-T06 vibe | P2-T07 Pressure cycling 50-400 psi, 80 cycles |
-| 5 | P2-T07 cycle | P2-T06 Random vibration at GEVS qualification level, 14.1 Grms, 3 axes, at ME |
-| 6 | P2-T08 burst | P2-T11 Thermal cycling, 12 cycles from -20 C to 80 C, at MEOP with nitrogen,  |
+| 5 | P2-T07 cycle | P2-T06 Random vibration at GEVS qualification level, 14.1 Grms, 3 axes, at... |
+| 6 | P2-T08 burst | P2-T11 Thermal cycling, 12 cycles from -20 C to 80 C, at MEOP with nitrogen... |
 | 7 | P2-T09 cutup | P2-T05 Leak tests at MEOP |
 | 8 | - | P2-T09 CT after testing |
 | 9 | - | P2-T12 Pressure cycling to failure on SN2 |

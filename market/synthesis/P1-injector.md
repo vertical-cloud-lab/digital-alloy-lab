@@ -58,10 +58,10 @@ Source: thread 1, [`market/part_volumes.csv`](https://github.com/vertical-cloud-
 | 1 | P1-T03 ct | P1-T03 CT and first article inspection of each article |
 | 2 | P1-T05 proof | P1-T05 Proof pressure |
 | 3 | P1-T06 flow | P1-T06 Water cold-flow calibration |
-| 4 | P1-T07 hotfire | P1-T07 Hot-fire qualification of two units, to at least 2x the service life i |
+| 4 | P1-T07 hotfire | P1-T07 Hot-fire qualification of two units, to at least 2x the service life... |
 | 5 | P1-T08 ct_post | P1-T08 Post-fire CT, flow re-check and sectioning of one unit |
 | 6 | P1-T04 cutup | P1-T04 Pre-production article cut-up |
-| 7 | - | P1-T11 Qualification pressure test of the third unit at 1.5x MEOP, then taken |
+| 7 | - | P1-T11 Qualification pressure test of the third unit at 1.5x MEOP, then... |
 
 **The two differ**; see [CONSISTENCY.md](CONSISTENCY.md#c2-thread-2s-test-animations-follow-thread-3s-draft-order).
 

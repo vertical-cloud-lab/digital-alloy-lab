@@ -57,7 +57,7 @@ Source: thread 1, [`market/part_volumes.csv`](https://github.com/vertical-cloud-
 | 1 | P5-T01 ct | P5-T01 First article inspection, CT and fit check against the kick panel |
 | 2 | P5-T02 static | P5-T02 Static |
 | 3 | P5-T03 fatigue | P5-T03 Durability test of the bracket |
-| 4 | P5-T05 fit | P5-T05 Trial installation on one aircraft and in-service monitoring until it  |
+| 4 | P5-T05 fit | P5-T05 Trial installation on one aircraft and in-service monitoring until it... |
 
 The order and the tests match.
 
