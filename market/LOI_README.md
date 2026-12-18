@@ -23,7 +23,7 @@ The best-scoring regional targets, covering all six parts (likelihood x value in
 |---|---|---|---|
 | 1 | Ogden Air Logistics Complex, Hill AFB: the 574th AMXS (the F-22 depot) and RAPID (its reverse-engineering and AM lab) | P5 (20), P4 (16) | installed the anchor bracket in Dec 2018; BYU's 2022 education partnership agreement with the Air Force covers work with Hill personnel |
 | 2 | Space Dynamics Laboratory, North Logan | P2 (20) | co-designed and qualified the anchor tank with Velo3D (2024) |
-| 3 | Weather Stream (Orbital Micro Systems), Boulder | P6 (20) | flew a printed 118 GHz feedhorn on its first satellite (2019) and builds its sounders in-house; NOAA award in Aug 2026 |
+| 3 | Weather Stream (Orbital Micro Systems), Boulder | P6 (20) | flew a printed feedhorn of the anchor's design on its first satellite (2019) and builds its sounders in-house; NOAA award in Aug 2026 |
 | 4 | Optisys, Salt Lake City | P6 (16) | prints aluminum antennas and waveguides; pitch the lab as an alloy and process partner, not a rival |
 | 5 | University of Colorado Boulder, PolarCube team | P6 (16) | designed the anchor horn; ask with Weather Stream, which its professor helped found |
 | 6 | Ursa Major, Berthoud | P1 (16) | prints and hot-fires its own engines; ask for requirements and test data, since it keeps injector designs in-house |
@@ -79,11 +79,12 @@ Companies only (the `sector` column), best three per part, with where they are:
   L-PBF Ti-6Al-4V allowables work.
 - **P5:** the customer is in Utah: the F-22 depot, the program office's leads and RAPID are at Hill, and KIHOMAC
   (Layton) reverse-engineers parts for aging aircraft.
-- **P6:** a printed feedhorn flew in this band in 2019, on Weather Stream's first satellite, and the horn's
-  designers (CU Boulder) and testers (NIST) are nearby. The band also flies in volume: Tomorrow.io has launched 11
-  TROPICS-derived sounders with seven channels near 118.75 GHz, and ordered 18 from Blue Canyon's Boulder CubeSat
-  factory (now MDA Space USA). TROPICS uses two feed horns per satellite, and the ones St Andrews describes were
-  made in the UK. Custom Microwave's printed feeds stop at about Ka band, and Spire's new sounder skips 118 GHz.
+- **P6:** a printed feedhorn of the anchor's design flew in 2019, in CU's MiniRad radiometer on Weather Stream's
+  first satellite, and the horn's designers (CU Boulder) and testers (NIST) are nearby. The band also flies in
+  volume: Tomorrow.io has launched 11 TROPICS-derived sounders with seven channels near 118.75 GHz, and ordered 18
+  from Blue Canyon's Boulder CubeSat factory (now MDA Space USA). TROPICS uses two feed horns per satellite, and the
+  ones St Andrews describes were made in the UK. Custom Microwave's printed feeds stop at about Ka band, and Spire's
+  new sounder skips 118 GHz.
 - **Checked and left out:** York Space Systems (P2: its buses use Hall-effect electric propulsion), Spire (P6: its
   sounder has no channel near 118 GHz) and Thomas Keating (P6: it made the TROPICS feedhorns, but it is in the UK),
   each explained in a row's notes; and Moog (P5), whose Salt Lake County site assembles a turreted weapon system

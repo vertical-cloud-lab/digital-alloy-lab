@@ -2572,7 +2572,8 @@ targets:
     relation_to_part: >-
       makes and has flown the part's family: its first satellite, IOD-1 GEMS (deployed from the ISS on 3 Jul 2019),
       carried CU Boulder's MiniRad, PolarCube's eight-channel 118.75 GHz radiometer, with what the company called the
-      first 3D-printed feedhorn for millimeter-wave radiometry in space. GEMS2-Amethyst's radiometer was designed and
+      first 3D-printed feedhorn for millimeter-wave radiometry in space; CU's 2019 MiniRad dissertation gives that
+      radiometer the same printed corrugated horn design as PolarCube's. GEMS2-Amethyst's radiometer was designed and
       built in-house in Boulder (first light Jun 2026). Won a NOAA award in Aug 2026 to develop, launch and operate a
       sounder.
     role_to_approach: CEO, or the payload and antenna lead
@@ -2581,7 +2582,8 @@ targets:
       feedhorn
     public_speaker_source: https://satnews.com/2019/08/20/earth-observation-breakthroughs-achieved-by-orbital-micro-systems/
     email_hook: >-
-      Your IOD-1 GEMS flew what you called the first 3D-printed feedhorn for millimeter-wave radiometry in space.
+      Your IOD-1 GEMS flew what you called the first 3D-printed feedhorn for millimeter-wave radiometry in space, a
+      MiniRad horn of that same design.
     gain: >-
       Faster, cheaper 118 and 183 GHz feed horns and waveguide parts for a growing constellation, with data on printed
       corrugation fidelity and surface finish.
@@ -2599,7 +2601,7 @@ targets:
       new NOAA funding; no BYU or Utah link found.
     value: 5
     value_reason: >-
-      Flew a printed feedhorn in the anchor's band (2019) and builds its flight radiometers in-house, so it makes or
+      Flew a printed feedhorn of the anchor's design (2019) and builds its flight radiometers in-house, so it makes or
       buys horns like the anchor.
     confidence: verified
     sources:
@@ -2613,13 +2615,17 @@ targets:
     - https://space.oscar.wmo.int/instruments/view/gems2
     - https://www.colorado.edu/today/2019/05/03/constellation-weather-satellites-cover-globe
     - https://www.weatherstream.com/about-us
+    - https://scholar.colorado.edu/downloads/kk91fk84m
     notes: >-
       Still operating: NOAA lists it as Orbital Micro Systems DBA Weather Stream (Aug 2026), and its CEO announced
       GEMS2-Amethyst's first light on 29 Jun 2026 (Business Wire release, reprinted). The 2019 feedhorn claim is the
       CTO's, in reported speech (Satnews; eoPortal cites the same release). The CU professor who co-authored the horn
       paper helped found the company in 2013 and was its chief scientist in 2019 (CU Today); its site lists both men
-      on the founding team. Open: whether IOD-1 GEMS's printed feedhorn is the anchor horn's design and who printed
-      it (no source says).
+      on the founding team. CU's 2019 MiniRad dissertation (CU Scholar, read in the Internet Archive's copy) applies
+      one antenna design, a spinning offset reflector with a stationary 3D-printed corrugated feed horn for 110 to 127
+      GHz (AlSi10Mg, laser powder bed on an EOS M 280), to both the PolarCube and GEMS-01A MiniRads, and says the
+      GEMS-01A MiniRad was built for Orbital Micro Systems. Open: who printed the flight horn (the dissertation does
+      not say).
   - part_id: P6-horn
     target: University of Colorado Boulder
     unit_or_program: >-

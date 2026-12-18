@@ -172,14 +172,14 @@ E466), a fit check, then installation and inspection at the next depot visit, as
 ## P6-horn: printed aluminum feed horns and waveguides
 
 **Fits:** microwave-sounder builders and RF hardware makers. Top targets: Weather Stream (Orbital Micro Systems,
-Boulder, CO; flew a printed 118 GHz feedhorn on IOD-1 GEMS in 2019, builds 118 and 183 GHz sounders in-house, NOAA
-award in Aug 2026), Optisys (Salt Lake City, UT), Custom Microwave (Longmont, CO; its published printed feeds stop
-at about Ka band, so the horn's band would be new to it). For sounder constellations, Tomorrow.io (11
-TROPICS-derived sounders launched, each with seven channels near 118.75 GHz) and MDA Space USA (formerly Blue
-Canyon, whose Boulder factory took Tomorrow.io's order for 18) can state a horn count per satellite (TROPICS uses
-two). For the horn's own team (CU Boulder) and for NIST, use the P1 NASA variant's wording: a useful reference, and
-what they could offer (drawings, range time). NIST's letter can state an intent to collaborate but not an
-endorsement (5 CFR 2635.702(c)).
+Boulder, CO; flew MiniRad's printed feedhorn, the anchor's design, on IOD-1 GEMS in 2019, builds 118 and 183 GHz
+sounders in-house, NOAA award in Aug 2026), Optisys (Salt Lake City, UT), Custom Microwave (Longmont, CO; its
+published printed feeds stop at about Ka band, so the horn's band would be new to it). For sounder constellations,
+Tomorrow.io (11 TROPICS-derived sounders launched, each with seven channels near 118.75 GHz) and MDA Space USA
+(formerly Blue Canyon, whose Boulder factory took Tomorrow.io's order for 18) can state a horn count per satellite
+(TROPICS uses two). For the horn's own team (CU Boulder) and for NIST, use the P1 NASA variant's wording: a useful
+reference, and what they could offer (drawings, range time). NIST's letter can state an intent to collaborate but
+not an endorsement (5 CFR 2635.702(c)).
 
 [Organization] [builds antennas, waveguides and feeds / builds microwave radiometers and payloads] for [missions
 or products]. We have read the summary of "[proposal title]", in which BYU's Vertical Cloud Lab will print
@@ -189,8 +189,8 @@ aluminum alloys for space.
 **The part.** Our interest is printed corrugated feed horns and waveguide parts for small-satellite radiometers and
 links. The PolarCube 118.75 GHz horn, printed in AlSi10Mg and measured at NIST in 2017 (20.3 dB gain against 22.2 dB
 simulated, with patterns matching simulation within 30 degrees of the main beam), is the reference, and a printed
-feedhorn flew at this band in 2019. As a first article we would review the lab's print of its aperture end: 0.28 mm
-corrugation teeth between 0.56 mm slots, built cone-up without supports.
+horn of the same design flew in 2019. As a first article we would review the lab's print of its aperture end:
+0.28 mm corrugation teeth between 0.56 mm slots, built cone-up without supports.
 
 **Why it matters to us.** [Machined or electroformed horns at these bands take N weeks.] [A one-piece horn with an
 integral transition removes a flange and its alignment.]
