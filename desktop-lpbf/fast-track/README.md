@@ -531,7 +531,7 @@ in headed Chrome with real mouse clicks. Each finding below links the folder wit
 | **The RTC5 can't drive the 2003 hurrySCAN 25**: its head connector speaks only SL2-100, the head XY2-100 | [`control/`](control/README.md) §6 | a used **RTC4 PCIe ($400)**, which drives XY2-100 natively, replaces the RTC5 ($1,499.99); the supervisor has backends for both. Unconfirmed: a 64-bit DLL for the RTC4 |
 | **Zaber's own STEP shows the X-LSQ075B is 285.9 mm long**, not the ~241 mm estimated last round, so it doesn't fit the deck or the cube | [`cad/`](cad/README.md) | the recoater is the **X-LSM100B-E03** (239.2 mm, 101.6 mm travel, $2,871, 1–5 days); the deck is 245 mm |
 | The other bought parts measured from the makers' files: X-VSR20A 88 × 101 mm; hurrySCAN 20/30 housing 206.9 × 140 × 180 mm, 5.8 kg; LINOS working distance 296.2 mm; the box is a real part (Saginaw SCE-16EL1208SSLP, $694.24) | [`cad/`](cad/README.md), [`live-reads-2026-11-27.csv`](live-reads-2026-11-27.csv) | the model is redrawn on them (CAD v2) |
-| **The laser's rating label** (listing photos): made Feb 2015, 1/N/PE 200–240 VAC, 10 A | [`control/`](control/README.md) §3 | the laser needs its **own 208/240 V, 15 A two-pole circuit**: a Physical Facilities request on day 0. Everything else is ~440 W on one 120 V 20 A circuit |
+| **The laser's rating label** (listing photos): made Feb 2015, 1/N/PE 200–240 VAC, 10 A | [`control/`](control/README.md) §3 | the laser needs its **own 208 V, 20 A two-pole circuit**: a Physical Facilities request on day 0 (requested 2026-12-17 after Facilities' walkthrough, issue 455; [`install/power.md`](install/power.md) §2a). Everything else is ~440 W on one 120 V 20 A circuit |
 | **Safety chain:** Omron documents the G9SE-201 only with direct-opening switches and Type 4 OSSD sensors, and two lid switches in series mask each other's stuck contacts | [`control/`](control/README.md) §2 | **one Omron D4NS-2CF tongue switch per guard** (lid, beam tube), $96.91 each today; a contact-level check of the whole chain (1,048,576 transitions) never emits with a contact open |
 | **The trace O₂ analyzer reads only to 10,000 ppm**, so it can't show the box is safe to open | [`control/`](control/README.md) §1 | a percent-range O₂ transmitter on the exhaust, a valve that keeps the trace cell out of air, possibly a sample pump |
 | **The plate's heat sets the build time.** The thermal FEA (CalculiX, CAD v2) gives 0.67 W/K from the substrate top to the block (0.83 W/K across the 0.1 mm argon gap); without a dwell the substrate runs 41–106 K over 200 °C | [`analysis/out/fea/`](analysis/out/fea/), [`control/`](control/README.md) §7 | a dwell takes most of each layer: at the FE conductance a 10 mm build takes 2.1–4.2 h with the block at setpoint, **0.8–1.8 h with the block 20 K below the plate** (round 1 assumed 1.2–1.8 h with no dwell) |
@@ -1208,7 +1208,7 @@ not the parts, sets FT-1's date: first coupons at 4.2–11.0 weeks, or 3.6–7.1
     [`export-control-closed-loop.md`](../drafts/export-control-closed-loop.md) (and its
     [`closed-loop.md`](../monitoring/closed-loop.md) §6) to BYU's export control office before FT-1's closed-loop
     hardware (parts.csv MON10) is ordered. Nobody has been contacted;
-  - check the room's power for the laser: it needs its own 208/240 V, 15 A two-pole circuit (rating label 200–240 V,
+  - check the room's power for the laser: it needs its own 208 V, 20 A two-pole circuit (rating label 200–240 V,
     10 A); if there is none, file the Physical Facilities request the same day;
   - book the shop: 81–165 hours to FT-1 on CAD v2 ([`fab/`](fab/)), so two people for the first 11 working days if
     the date matters, and 42–86 more for FT-1T3's pieces, made while FT-1 is commissioned on the Ø40;
@@ -1490,7 +1490,8 @@ first does not delay FT-1: its commissioning happens while the shop makes FT-1's
    full time for the first 11 working days keep FT-1's first coupons at 3.5 weeks (4.6 at the high hours); one person
    full time gives 5.5 weeks, and 5 shop hours a day up to 11 weeks. Sending the plates and sheet parts out is the
    alternative.
-5. **Ask Physical Facilities for the laser's 208/240 V, 15 A two-pole circuit on day 0** if the room has none.
+5. **Ask Physical Facilities for the laser's 208 V, 20 A two-pole circuit on day 0** if the room has none (CB 154's
+   was requested on 2026-12-17, issue 455).
 6. **Monitoring from FT-0** (camera, raking lights, coaxial photodiode, digitizer, $4.7k–6.4k) or later? The
    photodiode's dichroic sits in the beam path, so it is cheapest to fit at S1 when the head is first aligned.
 7. Who asks BYU's metal-AM lab about a reduced-build-volume insert for its Concept Laser M2?
