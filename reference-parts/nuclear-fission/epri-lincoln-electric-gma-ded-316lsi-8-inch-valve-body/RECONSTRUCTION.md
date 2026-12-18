@@ -78,8 +78,8 @@ The NRC workshop slide (S1 p.2) shows the as-printed body standing on its build 
   - D40 (39.8 mm, 15 mm tall): largest scale 0.0274 (up axis y, height 547.66 mm)
   - D25 (24.8 mm, 15 mm tall): largest scale 0.0243 (up axis y, height 547.66 mm)
 - Fine features: none flagged
-- Full-size section that fits: a full-size 79 x 47 x 11 mm block across the as-deposited wall (the thick PQR wall), on the T3 plate
+- Full-size section that fits: a full-size 46 x 71 x 11 mm block across the main body's wall (68.5 mm in the model, est.), on the T3 plate
 
 ## Printing it on FT-1
 
-At 0.73 x 0.55 x 0.64 m this is the largest part in the set; FT-1 can only take a ~0.03x shape model. A wire-arc preform is not an LPBF part: the useful FT-1 print is a full-size block across the 79 mm PQR wall, to compare LPBF 316L with the GMA-DED wall's properties.
+At 0.73 x 0.55 x 0.64 m it goes on FT-1 only as a ~0.03x shape model. A wire-arc preform is not an LPBF part: the useful FT-1 print is a full-size block across the body's wall (68.5 mm in the model, near the 3.1 in, 78.7 mm, thick wall Lincoln deposited for its ASME IX qualification), to compare LPBF 316L with the GMA-DED wall's properties.

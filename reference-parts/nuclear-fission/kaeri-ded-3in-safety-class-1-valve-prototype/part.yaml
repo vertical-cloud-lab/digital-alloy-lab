@@ -1,7 +1,7 @@
 slug: kaeri-ded-3in-safety-class-1-valve-prototype
 part: 3-inch nuclear safety class 1 valve (body, bonnet and cage) made by laser DED, prototype
 catalog_id: kaeri-ded-3in-safety-class-1-valve-prototype
-generated_utc: '2026-12-18T00:44:43Z'
+generated_utc: '2026-12-18T01:06:14Z'
 fidelity:
   grade: C
   reason: The body's outside is scaled from the paper's side photo of the printed body (S1 Fig. 9, seen as reproduced
@@ -273,5 +273,5 @@ files:
   step: kaeri-ded-3in-safety-class-1-valve-prototype.step
   stl: kaeri-ded-3in-safety-class-1-valve-prototype.stl
   render: render.png
-section_suggestion: an 11 mm slab through the seat deck and seat port, trimmed to 108 x 47 mm, on the T3 plate;
-  or the bowl and deck at 0.3x on D40
+section_suggestion: an 11 mm slab through the seat deck and seat port, 107 x 46 mm, on the T3 plate (estimated interior
+  only; the cut print piece is the body at 0.21x)

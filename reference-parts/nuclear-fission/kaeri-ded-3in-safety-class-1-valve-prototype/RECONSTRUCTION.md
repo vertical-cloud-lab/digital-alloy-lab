@@ -80,8 +80,8 @@ The paper's Fig. 9 (reproduced in S2) is a side photo of the printed body, butt-
   - D40 (39.8 mm, 15 mm tall): largest scale 0.0968 (up axis y, height 154.95 mm)
   - D25 (24.8 mm, 15 mm tall): largest scale 0.0665 (up axis z, height 218.0 mm)
 - Fine features: none flagged
-- Full-size section that fits: an 11 mm slab through the seat deck and seat port, trimmed to 108 x 47 mm, on the T3 plate; or the bowl and deck at 0.3x on D40
+- Full-size section that fits: an 11 mm slab through the seat deck and seat port, 107 x 46 mm, on the T3 plate (estimated interior only; the cut print piece is the body at 0.21x)
 
 ## Printing it on FT-1
 
-The body is about 300 x 155 x 218 mm, so FT-1 takes it only as a ~0.07x shape model. The DED-specific features are the thick Class 2500 walls and the internal S-path; a full-size slab through the seat deck shows the deck, port and chamber walls, printed flat on T3.
+The body is about 300 x 155 x 218 mm, so FT-1 takes it whole only as a ~0.1x shape model. The useful print is the body at 0.21x as the slab behind its axis plane (63 x 46 x 11 mm on T3): its cut face shows the S-shaped flow path and the thick Class 2500 walls inside the scaled outline. A full-size piece would test only the estimated interior.

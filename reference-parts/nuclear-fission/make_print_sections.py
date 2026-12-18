@@ -96,6 +96,19 @@ SECTIONS = {
          "the last 15 mm of one printed 316L rodlet at full size: the reduced tip and conical point (print it "
          "point-up)"),
     ],
+    "kaeri-ded-3in-safety-class-1-valve-prototype": [
+        ("half-section-0.21x", "box", dict(x0=-151.0, x1=151.0, y0=0.0, y1=52.0, z0=-80.0, z1=140.0), 0.21,
+         "the whole body at 0.21x (63 x 46 x 11 mm), as the 52 mm slab behind its axis plane: the cut face shows the "
+         "S-shaped flow path (inlet bore down into the chamber under the deck, up through the seat port and cage, out "
+         "through the outlet bore) inside the scaled outline; print it cut face down, which lets the powder out"),
+    ],
+    "epri-lincoln-electric-gma-ded-316lsi-8-inch-valve-body": [
+        ("wall-block-46mm", "box", dict(x0=-23.0, x1=23.0, y0=95.0, y1=175.0, z0=150.0, z1=161.0), 1.0,
+         "a full-size 11 mm block across the main body's wall, 46 mm wide: the model's 68.5 mm wall (340 mm OD scaled "
+         "from the photo, 8 in bore estimated), close to the 3.1 in (78.7 mm) thick wall Lincoln deposited for its "
+         "ASME IX qualification; built in the valve's own build direction, it gives LPBF 316L to set against the GMA-DED "
+         "wall's tensile data"),
+    ],
 }
 
 

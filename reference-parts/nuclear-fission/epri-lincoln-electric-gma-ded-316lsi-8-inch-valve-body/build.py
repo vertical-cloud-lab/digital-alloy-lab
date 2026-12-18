@@ -111,8 +111,8 @@ part = Part(
     view=(1, -1, 0.5),
     role='Near-net wire-arc DED preform for an 8 in 316L valve body replacement, built to qualify GMA-DED under ASME IX and the Section III arc-DED code case [S1][S2][S4]',
     method='The NRC workshop slide (S1 p.2) shows the as-printed body standing on its build plate, captioned "8in Valve ~1000 lbs (EPRI/Lincoln Electric)", with a steel rule in inches against it. The inch-label period along the rule, measured by autocorrelation, is 17.5 px/in on its upper half and 15.0 px/in on its lower half, so each feature is scaled at the rule\'s local value (1.45 mm/px at the neck to 1.69 at the stub). The run is a 247 mm stub (93 mm), a 340 mm main body (395 mm), a 42 mm coned shoulder and a 254 mm neck (105 mm), 635 mm in all; the branch leaves it 327 mm above the plate as a 326 mm cylinder to a 383 mm hub ring and a 548 mm flange 75 mm thick; a 110 mm boss stands opposite. 8 in bores (est.) run through the run and the branch. build.py prints the mass, 447 kg against the stated ~454 kg. Lincoln\'s slides (S2 p.20) show two such bodies machined, with the run ends bored and coned and the flange at the base.',
-    section_suggestion='a full-size 79 x 47 x 11 mm block across the as-deposited wall (the thick PQR wall), on the T3 plate',
-    print_note='At 0.73 x 0.55 x 0.64 m this is the largest part in the set; FT-1 can only take a ~0.03x shape model. A wire-arc preform is not an LPBF part: the useful FT-1 print is a full-size block across the 79 mm PQR wall, to compare LPBF 316L with the GMA-DED wall\'s properties.',
+    section_suggestion='a full-size 46 x 71 x 11 mm block across the main body\'s wall (68.5 mm in the model, est.), on the T3 plate',
+    print_note='At 0.73 x 0.55 x 0.64 m it goes on FT-1 only as a ~0.03x shape model. A wire-arc preform is not an LPBF part: the useful FT-1 print is a full-size block across the body\'s wall (68.5 mm in the model, near the 3.1 in, 78.7 mm, thick wall Lincoln deposited for its ASME IX qualification), to compare LPBF 316L with the GMA-DED wall\'s properties.',
 )
 if __name__ == "__main__":
     finish(part, SHAPE, HERE, tol=0.05, angtol=0.2)

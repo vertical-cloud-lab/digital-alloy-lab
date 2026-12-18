@@ -38,6 +38,8 @@ channel under 0.8 mm is near the limit and one under 0.4 mm is below it.
 | 11 | [Westinghouse AM Alloy 718 17x17 bottom-nozzle plate (ANL NDT article)](westinghouse-am-in718-17x17-bottom-nozzle-plate-anl-ndt-article/RECONSTRUCTION.md) | C | printed by Westinghouse; imaged whole by ANL's pulsed thermal tomography (reported 2019) | [strip of the top 11 mm, 94.5 x 44.1 x 11 mm](westinghouse-am-in718-17x17-bottom-nozzle-plate-anl-ndt-article/print/gt-strip-7.5x3.5-pitch.png) | T3 | three guide-thimble features (5.4 mm bores in 11.3 mm ringed recesses) among 4.6 mm flow holes on the half-pitch grid |
 | 12 | [Westinghouse AM flow plates for VVER-440 fuel (NOVA E)](westinghouse-am-flow-plates-vver-440-nova-e/RECONSTRUCTION.md) | C | in serial production since 2023 (first for a Rivne 2 reload region); more than 1,500 plates made | [bottom-plate strip, 100 x 45 x 11 mm](westinghouse-am-flow-plates-vver-440-nova-e/print/bottom-plate-strip-100x45.png) and [top-plate corner with its pin, 27.5 x 24 x 14.5 mm](westinghouse-am-flow-plates-vver-440-nova-e/print/top-plate-corner-pin.png) | T3 and D40 | the bottom plate's 5.5 mm rod holes and 5.6 mm flow holes on the 12.2 mm triangular lattice (about 1.5 mm ligaments) over 9.4 mm tubes; the top plate's 1.5 x 5 mm ribs and the one-piece 5 mm pin that replaced a welded one |
 | 13 | [EPRI LPBF 316L straight pipe tee, NPS 4 (ASME data package)](epri-auburn-rolls-royce-lpbf-316l-straight-pipe-tee-asme-data-package/RECONSTRUCTION.md) | C | built by Auburn University, HIP and solution annealed, and sectioned for tensile and Charpy data for EPRI's ASME Section III data package (2020) | [crotch slab, 59 x 11 x 39 mm](epri-auburn-rolls-royce-lpbf-316l-straight-pipe-tee-asme-data-package/print/crotch-slab-11mm.png) | T3 | the 11 mm run wall turning into the 11 mm branch wall at the crotch, with the outer blend and the sharp inner corner where the bore breaks in; a code fitting's wall at full thickness |
+| 14 | [KAERI laser-DED 3 in safety class 1 valve (prototype)](kaeri-ded-3in-safety-class-1-valve-prototype/RECONSTRUCTION.md) | C | body, bonnet and cage printed in 316L, HIPed at 1100 C and tested, including pressure tests (2021); not installed | [half section at 0.21x, 63 x 46 x 11 mm](kaeri-ded-3in-safety-class-1-valve-prototype/print/half-section-0.21x.png) | T3 | the whole Class 2500, NPS 3 body as the slab behind its axis plane: the S-shaped flow path, seat deck and cage inside the outline scaled from KAERI's photo (everything inside is estimated) |
+| 15 | [EPRI/Lincoln Electric GMA-DED 8 in valve body](epri-lincoln-electric-gma-ded-316lsi-8-inch-valve-body/RECONSTRUCTION.md) | C | built (about 1000 lb as printed) and qualified to ASME IX with Code Case 3020 (2023) | [wall block, 46 x 71 x 11 mm](epri-lincoln-electric-gma-ded-316lsi-8-inch-valve-body/print/wall-block-46mm.png) | T3 | a full-size block across the main body's wall (68.5 mm in the model, est.), built in the valve's own build direction: LPBF 316L to set against the GMA-DED wall's tensile data |
 
 ## Why these
 
@@ -84,6 +86,17 @@ channel under 0.8 mm is near the limit and one under 0.4 mm is below it.
    flange (piece 7). Its stated 8-1/4 x 4-1/8 in are the run length and center-to-end of an NPS 4 straight tee, and
    the wall is scaled from EPRI's CAD view (grade C). The slab tests the full 11 mm wall and the crotch, where a
    pressure fitting is judged, in FT-1's own 316L.
+14. **KAERI valve.** A Class 2500, NPS 3 globe valve body for a safety class 1 line, printed in 316L by laser DED
+   with its bonnet and cage, HIPed and tested, including pressure tests (KAERI, 2021). Its outside is scaled from the
+   paper's photo using the stated 300 mm length (grade C); the inside is estimated. At 0.21x the slab behind the axis
+   plane shows the S-shaped flow path, the seat deck and the cage in one 11 mm print in FT-1's own 316L. It is a shape
+   model, not a test of the DED walls.
+15. **EPRI/Lincoln valve body.** The largest part on this list: an 8 in valve body of about 1000 lb, deposited by
+   gas metal arc DED in ER316LSi wire (316L with more silicon, for arc welding) and qualified to ASME IX with Code
+   Case 3020, the wire-DED route behind anchor C in [`ANCHORS.md`](ANCHORS.md). Its outside is scaled from the NRC
+   slide's photo against a steel rule (grade C). FT-1 cannot print a wire-arc part, so the piece is a full-size block
+   across the wall, to compare LPBF 316L with the GMA-DED wall's published room-temperature tensile data (Lincoln's
+   Table 5-8: UTS 78.4-82.2 ksi and 61-70% elongation, apart from two transverse specimens).
 
 ## Not printable yet, and why
 

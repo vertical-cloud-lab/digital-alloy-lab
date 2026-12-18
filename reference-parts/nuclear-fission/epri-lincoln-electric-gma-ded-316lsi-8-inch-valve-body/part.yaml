@@ -1,7 +1,7 @@
 slug: epri-lincoln-electric-gma-ded-316lsi-8-inch-valve-body
 part: 8 in valve body printed by gas metal arc DED in ER316LSi (replacement for a 316L valve body)
 catalog_id: epri-lincoln-electric-gma-ded-316lsi-8-inch-valve-body
-generated_utc: '2026-12-18T00:51:12Z'
+generated_utc: '2026-12-18T01:05:39Z'
 fidelity:
   grade: C
   reason: 'The as-printed body is scaled from the S1 p.2 photo, which has a steel rule in inches standing against
@@ -261,5 +261,5 @@ files:
   step: epri-lincoln-electric-gma-ded-316lsi-8-inch-valve-body.step
   stl: epri-lincoln-electric-gma-ded-316lsi-8-inch-valve-body.stl
   render: render.png
-section_suggestion: a full-size 79 x 47 x 11 mm block across the as-deposited wall (the thick PQR wall), on the
-  T3 plate
+section_suggestion: a full-size 46 x 71 x 11 mm block across the main body's wall (68.5 mm in the model, est.),
+  on the T3 plate
