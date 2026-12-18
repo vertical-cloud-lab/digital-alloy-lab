@@ -174,9 +174,11 @@ E466), a fit check, then installation and inspection at the next depot visit, as
 **Fits:** microwave-sounder builders and RF hardware makers. Top targets: Weather Stream (Orbital Micro Systems,
 Boulder, CO; flew a printed 118 GHz feedhorn on IOD-1 GEMS in 2019, builds 118 and 183 GHz sounders in-house, NOAA
 award in Aug 2026), Optisys (Salt Lake City, UT), Custom Microwave (Longmont, CO; its published printed feeds stop
-at about Ka band, so the horn's band would be new to it). For the horn's own team (CU Boulder) and for NIST, use the
-P1 NASA variant's wording: a useful reference, and what they could offer (drawings, range time). NIST's letter can
-state an intent to collaborate but not an endorsement (5 CFR 2635.702(c)).
+at about Ka band, so the horn's band would be new to it). For sounder constellations, Tomorrow.io (11
+TROPICS-derived sounders launched, each with seven channels near 118.75 GHz) and MDA Space USA (formerly Blue
+Canyon, whose Boulder factory took Tomorrow.io's order for 18) can state a horn count per satellite. For the horn's
+own team (CU Boulder) and for NIST, use the P1 NASA variant's wording: a useful reference, and what they could offer
+(drawings, range time). NIST's letter can state an intent to collaborate but not an endorsement (5 CFR 2635.702(c)).
 
 [Organization] [builds antennas, waveguides and feeds / builds microwave radiometers and payloads] for [missions
 or products]. We have read the summary of "[proposal title]", in which BYU's Vertical Cloud Lab will print

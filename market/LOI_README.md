@@ -38,7 +38,7 @@ and can introduce the lab to its more than 200 members.
 ## Top targets per part
 
 <!-- BEGIN:top -->
-58 targets (41 companies); 36 in Utah or the Intermountain West; 16 with a named public speaker; volumes from thread 1's `part_volumes.csv` at commit d9b69bc6 (estimates). Score in brackets is likelihood x value; the CSV has every row, with roles and reasons.
+60 targets (43 companies); 37 in Utah or the Intermountain West; 16 with a named public speaker; volumes from thread 1's `part_volumes.csv` at commit d9b69bc6 (estimates). Score in brackets is likelihood x value; the CSV has every row, with roles and reasons.
 
 | Part | 1 | 2 | 3 | 4 | 5 |
 |---|---|---|---|---|---|
@@ -47,7 +47,7 @@ and can introduce the lab to its more than 200 members.
 | `P3-fuelnozzle` (9) | Williams International (12) | Woodward (12) | Beehive Industries (12) | Honeywell Aerospace (12) | Parker Aerospace (12) |
 | `P4-pylonbracket` (10) | Ogden ALC (574th AMXS and RAPID) (16) | Wichita State's NIAR (16) | Barnes Aerospace (12) | Norsk Titanium (12) | Airbus (10) |
 | `P5-kickbracket` (9) | Ogden ALC, 574th AMXS (F-22 depot) (20) | Ogden ALC, RAPID lab (16) | AFLCMC F-22 Division (15) | KIHOMAC (12) | Lockheed Martin F-22 Sustainment (10) |
-| `P6-horn` (9) | Weather Stream (Orbital Micro Systems) (20) | Optisys (16) | University of Colorado Boulder (16) | Custom Microwave (12) | NIST Boulder (12) |
+| `P6-horn` (11) | Weather Stream (Orbital Micro Systems) (20) | Optisys (16) | University of Colorado Boulder (16) | Custom Microwave (12) | NIST Boulder (12) |
 
 Companies only (the `sector` column), best three per part, with where they are:
 
@@ -66,11 +66,11 @@ Companies only (the `sector` column), best three per part, with where they are:
 - **P1:** no Utah maker of liquid-engine injectors (Northrop Grumman's Utah sites build solid motors); the nearest
   are Ursa Major, Sierra Space and Agile in Colorado. Rocket Lab and Rocketdyne print injectors themselves and
   score low on likelihood.
-- **P2:** the tank's own team (SDL, Velo3D, and ATI, which printed the full-ESPA version), then Colorado's
-  cluster: Agile makes piston tanks, Lockheed Martin printed titanium tank domes, Orbit Fab's shuttles and depots
-  carry propellant, and True Anomaly and Blue Canyon buy tanks or propulsion. Momentus (California) designed its
-  own printed tank. The tank paper leaves vane expulsion and use with real propellant unqualified, and SDL says
-  it wants to pursue both.
+- **P2:** the tank's own team (SDL, Velo3D, and ATI, which printed the full-ESPA version), then Colorado's cluster:
+  Agile makes piston tanks, Lockheed Martin printed titanium tank domes, Orbit Fab's shuttles and depots carry
+  propellant, and True Anomaly and MDA Space USA (formerly Blue Canyon) buy tanks or propulsion. Momentus
+  (California) designed its own printed tank. The tank paper leaves vane expulsion and use with real propellant
+  unqualified, and SDL says it wants to pursue both.
 - **P3:** the weakest regional link. Williams (Ogden) uses a slinger nozzle, Woodward builds nozzles in Michigan,
   Parker's Ogden site makes flight-control actuation, and Beehive names no printed injector. Honeywell (Phoenix)
   co-designed a printed combustor in the FAA's ASCENT Project 070.
@@ -81,8 +81,10 @@ Companies only (the `sector` column), best three per part, with where they are:
   (Layton) reverse-engineers parts for aging aircraft.
 - **P6:** a printed feedhorn has already flown in this band. Weather Stream's first satellite (2019) carried CU's
   MiniRad, PolarCube's radiometer, with what the company called the first printed feedhorn for millimeter-wave
-  radiometry in space. The horn's designers (CU Boulder) and testers (NIST) are nearby. Custom Microwave's printed
-  feeds stop at about Ka band.
+  radiometry in space. The horn's designers (CU Boulder) and testers (NIST) are nearby. The band also flies in
+  volume: Tomorrow.io has launched 11 TROPICS-derived sounders with seven channels near 118.75 GHz, and ordered 18
+  from Blue Canyon's Boulder CubeSat factory (now MDA Space USA). Custom Microwave's printed feeds stop at about Ka
+  band, and Spire's new sounder has no 118 GHz channel.
 - **AFWERX:** Phase I needs no memo; Phase II needs a Government Engagement Memorandum with one CAC signature from the
   Air Force customer (see `loi_template.md`).
 - **Beyond aerospace:** DAL #569 and its threads catalog printed parts for the Navy, land defense, fission, fusion,
@@ -114,7 +116,7 @@ then the higher value).
   role. Never staff at government labs or at the lab's partners. Titles from past years may be out of date.
 - **No contact details:** no e-mail addresses, phone numbers or street addresses; the build fails on one.
 - **Every row was read twice,** when written and again on 18 Dec against its own sources (pages that refuse the
-  runner through the lab's browser route). The second reading corrected most rows and changed five scores. All 58
+  runner through the lab's browser route). The second reading corrected most rows and changed five scores. All 60
   rows are `verified`: every fact in the row was read on a source page, and open questions and the lab's own
   proposals are marked in the notes. The SDL tank paper was read from the Internet Archive's copy, since the
   original sits behind a bot check.

@@ -989,8 +989,8 @@ targets:
       tank, so that the tank flew is not confirmed. Vigoride uses water propellant (Wikipedia). Rood was CEO as of Mar
       2026 and spoke on the tank in Jan 2026 (3DPrint.com).
   - part_id: P2-tank
-    target: Blue Canyon Technologies (RTX)
-    short_name: Blue Canyon Technologies
+    target: MDA Space USA (formerly Blue Canyon Technologies)
+    short_name: MDA Space USA (Blue Canyon)
     unit_or_program: >-
       Small-satellite buses (X-SAT Saturn, an ESPA Grande-class bus; Saturn-400, up to 600 kg payload, unveiled Aug
       2025)
@@ -1003,7 +1003,8 @@ targets:
       satellites launched and more than 160 spacecraft orders (Aug 2025).
     role_to_approach: Saturn-class bus program manager or propulsion subsystem lead
     email_hook: >-
-      Blue Canyon buys chemical propulsion, tanks included, for ESPA Grande-class buses such as X-SAT Saturn.
+      In 2022 you picked Dawn Aerospace to supply chemical propulsion, tanks included, for your ESPA Grande-class X-SAT
+      Saturn bus.
     gain: >-
       Printed conformal tanks would let its propulsion suppliers fit more propellant into ESPA-class buses, and coupon
       data on the wall-and-vane joint would let it judge printed tanks before specifying one.
@@ -1011,7 +1012,9 @@ targets:
       Bus-level tank requirements (envelope, MEOP, propellant), introductions to its propulsion suppliers, and environmental-test
       data.
     likelihood: 2
-    likelihood_reason: RTX-owned and buys propulsion rather than making it, so a letter goes through corporate review.
+    likelihood_reason: >-
+      Bought by MDA Space in Nov 2026, and buys propulsion rather than making it, so a letter goes through corporate
+      review.
     value: 3
     value_reason: Buys ESPA-class propulsion systems, tanks included, through suppliers.
     confidence: verified
@@ -1022,9 +1025,13 @@ targets:
       https://satnews.com/2022/05/10/dawn-aerospace-wins-blue-canyons-x-sat-saturn-class-propulsion-business/
     - >-
       https://satnews.com/2026/03/12/york-space-systems-acquires-orbion-space-technology-to-deepen-vertical-integration-for-sda-constellations/
+    - https://coloradobiz.com/mda-space-acquires-colorado-blue-canyon-technologies/
+    - >-
+      https://mda.space/article/mda-space-announces-definitive-agreement-to-acquire-us-based-blue-canyon-technologies-llc
     notes: >-
-      It does not make propulsion, so a letter would state the bus maker's need, and its tank suppliers would make the
-      part. Open: whether the Dawn arrangement still holds in 2026 (source is May 2022), and whether Saturn-400 is ESPA-class
+      MDA Space completed its purchase of Blue Canyon from RTX on 27 Nov 2026 and runs it as MDA Space USA
+      (ColoradoBiz, Dec 2026); the bus facts above are from Blue Canyon's RTX years. It does not make propulsion, so a
+      letter would state the bus maker's need, and its tank suppliers would make the part. Open: whether the Dawn arrangement still holds in 2026 (source is May 2022), and whether Saturn-400 is ESPA-class
       (the RTX release does not say). York Space Systems (Colorado) was considered and left out: its buses use Hall-effect
       electric propulsion (it bought Orbion in March 2026), not liquid-propellant tanks.
   # ---------------------------------------------------------------- P3-fuelnozzle
@@ -2630,10 +2637,118 @@ targets:
     - >-
       https://www.satellitetoday.com/government-military/2026/08/26/noaa-contracts-muon-space-weather-stream-and-spire-for-tmate-project/
     - https://www.executivegov.com/articles/noaa-muon-space-weather-stream-spire-global
+    - https://space.oscar.wmo.int/satellites/view/hyms_iod
+    - https://www.ralspace.stfc.ac.uk/case-studies/hyms-case-study
     notes: >-
       Not confirmed: whether its sounder uses 118 GHz or 183 GHz. NOAA's release, Via Satellite and ExecutiveGov do
       not state bands, and Muon's home page has nothing on it. A sounder measuring temperature and water vapor would
-      normally use oxygen and water-vapor bands, but that is inference.
+      normally use oxygen and water-vapor bands, but that is inference. Spire, the third TMATE awardee (Vienna,
+      Virginia), was checked and left out: its Hyperspectral Microwave Sounder demonstrator (launched 11 Jan 2026,
+      receivers from RAL Space in the UK) covers 50 to 57.5, 89 and 183 to 191 GHz, with no channel near 118 GHz
+      (WMO OSCAR).
+  - part_id: P6-horn
+    target: MDA Space USA (formerly Blue Canyon Technologies)
+    short_name: MDA Space USA (Blue Canyon)
+    unit_or_program: >-
+      Boulder CubeSat factory: 18 microwave-sounder CubeSats for Tomorrow.io (ordered Aug 2022), with TROPICS heritage
+    location: Boulder, Colorado
+    region: intermountain-west
+    target_type: smallsat-bus
+    relation_to_part: >-
+      makes: as Blue Canyon, it won Tomorrow.io's order for 18 integrated CubeSats with passive microwave sounders, and
+      their payload elements (Aug 2022), to be designed, built and tested in its Boulder CubeSat factory, with payload
+      integration and environmental testing. The sounder has seven channels around 118.75 GHz (WMO OSCAR). MDA Space
+      completed its purchase of Blue Canyon on 27 Nov 2026 and runs it as MDA Space USA.
+    role_to_approach: CubeSat program lead for the sounder satellites, or the payload integration lead
+    email_hook: >-
+      In 2022 Tomorrow.io picked your Boulder factory to build its 18 sounder CubeSats, whose radiometers sound seven
+      channels around 118.75 GHz.
+    gain: >-
+      A Colorado source of printed feed horns for the sounder CubeSats it builds, with gain and pattern data measured
+      in Boulder, and a cheaper horn for future sounder orders.
+    letter_part: 118.75 GHz corrugated feed horn for sounder CubeSats (PolarCube horn as the benchmark), AlSi10Mg
+    letter_volume_hint: >-
+      18 sounder CubeSats ordered by Tomorrow.io (Aug 2022): https://mdaspaceusa.com/?p=3329
+    letter_qualification_route: >-
+      Gain and pattern test against the 2017 NIST reference, then the satellite's environmental tests, which it runs
+      for Tomorrow.io.
+    letter_they_provide: >-
+      Horn envelope and interface requirements, environmental-test data, and introductions to its payload suppliers.
+    likelihood: 2
+    likelihood_reason: >-
+      Changed owners in Nov 2026, and the sounder design belongs to its customer, so a letter goes through corporate
+      review and may need Tomorrow.io's consent.
+    value: 4
+    value_reason: >-
+      Builds sounder CubeSats with 118.75 GHz channels, payload elements included, in Boulder at constellation volume.
+    confidence: verified
+    sources:
+    - https://mdaspaceusa.com/?p=3329
+    - https://space.oscar.wmo.int/instruments/view/tms_1_1_tomorrow
+    - https://www.nanosats.eu/sat/tomorrow-s
+    - https://coloradobiz.com/mda-space-acquires-colorado-blue-canyon-technologies/
+    - >-
+      https://mda.space/article/mda-space-announces-definitive-agreement-to-acquire-us-based-blue-canyon-technologies-llc
+    notes: >-
+      The 2022 release (now on MDA Space USA's site) does not say whether its "payload elements" include the feed
+      horns, and MIT Lincoln Laboratory passed the sounder design to Tomorrow.io (CRADA begun 2022), so who makes the
+      horns is not public. nanosats.eu lists "AIVT by Blue Canyon" for the Tomorrow-S satellites. The same company is
+      a P2 target for its buses' propulsion. Open: how many of the 18 it has delivered (Tomorrow.io had launched 11
+      sounder satellites by Jan 2026).
+  - part_id: P6-horn
+    target: Tomorrow.io
+    unit_or_program: >-
+      Tomorrow Microwave Sounder (TMS) CubeSats, derived from NASA's TROPICS (12 channels, seven of them around 118.75
+      GHz)
+    location: Boston, Massachusetts
+    region: national
+    target_type: spacecraft-instrument
+    relation_to_part: >-
+      buys: flies TROPICS-derived microwave sounders on 6U CubeSats, with its 10th and 11th sounder satellites launched
+      in Jan 2026 (the first two in Aug 2024); the sounder has seven channels around 118.75 GHz (WMO OSCAR). MIT
+      Lincoln Laboratory transferred the design through a CRADA begun in 2022, and Tomorrow.io ordered 18 sounder
+      CubeSats from Blue Canyon in Boulder (Aug 2022).
+    role_to_approach: Head of space hardware, or the microwave sounder payload lead
+    email_hook: >-
+      Your TROPICS-derived sounder has seven channels around 118.75 GHz, and you've launched 11 of them.
+    gain: >-
+      A second, cheaper source for the 118 GHz feed horn of each new sounder, with printed-horn gain and pattern data
+      to compare against its current horns.
+    letter_part: 118.75 GHz corrugated feed horn (PolarCube horn as the benchmark), AlSi10Mg
+    letter_volume_hint: >-
+      11 sounder satellites launched by Jan 2026: https://seraphim.vc/news/tomorrowio-first-constellation ; 18 sounder
+      CubeSats ordered from Blue Canyon (Aug 2022): https://mdaspaceusa.com/?p=3329
+    letter_qualification_route: >-
+      Gain and pattern test against the 2017 NIST reference and against one of its own horns, then the satellite's
+      environmental tests.
+    letter_they_provide: Horn requirements, one of its current horns to measure against, and RF test data.
+    likelihood: 3
+    likelihood_reason: >-
+      Commercial and buying sounders in volume, but no regional or BYU link, and its horns come with a design it
+      licensed from MIT Lincoln Laboratory.
+    value: 4
+    value_reason: >-
+      Flies sounders in the anchor's band at constellation scale: 11 launched, 18 ordered.
+    confidence: verified
+    sources:
+    - https://space.oscar.wmo.int/instruments/view/tms_1_1_tomorrow
+    - https://space.oscar.wmo.int/satellites/view/tomorrow_s1
+    - >-
+      https://www.ll.mit.edu/news/miniature-microwave-sounders-transferred-industry-expand-storm-forecasting-capabilities
+    - https://www.tomorrow.io/blog/tomorrow-io-expands-global-constellation-with-microwave-sounders-launch/
+    - https://seraphim.vc/news/tomorrowio-first-constellation
+    - >-
+      https://satellitetoday.com/imagery-and-sensing/2026/01/22/tomorrow-io-plans-new-weather-monitoring-constellation-called-deepsky/
+    - https://mdaspaceusa.com/?p=3329
+    - https://www.nanosats.eu/sat/tomorrow-s
+    - https://news.mit.edu/2026/how-tiny-satellites-help-track-hurricanes-0121
+    - https://www.tomorrow.io/llms.txt
+    notes: >-
+      The 11 is from Seraphim Space's news page (Jan 2026), which credits the 10th and 11th sounder satellites with
+      completing the first constellation; Via Satellite (Jan 2026) counts 11 satellites in orbit with
+      radar and sounders, and nanosats.eu lists Tomorrow-S1 to S11 as launched. Boston headquarters is from the
+      company's own site. MIT News (Jan 2026) says it licensed the technology. Open: who makes its feed horns, and
+      whether its next constellation keeps the 118 GHz band.
   - part_id: P2-tank
     target: ATI (ATI Additive Manufacturing Products)
     short_name: ATI Additive Manufacturing Products
