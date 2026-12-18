@@ -2,11 +2,14 @@
 from __future__ import annotations
 
 import csv
+import json
 import math
 import re
+import statistics
 
 import build_synthesis as B
 from build_synthesis import HERE, INP, money, n0, num
+from pages import GATE_NAME
 
 # The twin's property checks (thread 5, twin/parts6/network.py at the pinned commit: Part.needs and REQ_*), and
 # what thread 3's G3 rows test for the same part. Written out here because network.py is code, not a table.
@@ -133,11 +136,67 @@ def letters_check(D) -> str:
     return out + "\n"
 
 
+# ------------------------------------------------------------------ the quick local twin check (twin_check/)
+TC = HERE / "twin_check" / "runs"
+TC_GATES = ("D1", "D2", "D3", "G3", "G4", "G5")
+TC_ALL = ("D1", "D2", "D3", "G1", "G2", "G3", "G4", "G5")
+TC_SETS = [("pkgfn", "base", "pkgfn_base.jsonl"), ("pkgfn", "t3", "pkgfn_t3.jsonl"),
+           ("bofn", "base", "bo_base.jsonl"), ("bofn", "t3", "bo_t3.jsonl"),
+           ("gp", "base", "bo_base.jsonl"), ("gp", "t3", "bo_t3.jsonl"),
+           ("conventional", "base", "conventional_base.jsonl"), ("conventional", "t3", "conventional_t3.jsonl")]
+TC_LABEL = {"base": "as reported (tensile, fatigue, conductivity)", "t3": "thread 3's (tensile only)"}
+
+
+def _jsonl(path):
+    return [json.loads(x) for x in path.read_text().splitlines() if x.strip()] if path.exists() else []
+
+
+def _day(r, g):
+    d = r["gates_d"].get(g)
+    return d if (d is not None and d <= B.HORIZON) else math.inf
+
+
+def _tc_cell(R, g):
+    v = sorted(_day(r, g) for r in R)
+    m = statistics.median(v)
+    n = sum(x != math.inf for x in v)
+    return ("**not reached**" if m == math.inf else f"**{m:,.0f}**") + f" ({n}/{len(R)})"
+
+
+def _seeds(R):
+    s = sorted(r["seed"] for r in R)
+    return f"{s[0]}-{s[-1]}" if s == list(range(s[0], s[-1] + 1)) else ", ".join(map(str, s))
+
+
+def twin_check_md() -> str:
+    """P6 on thread 5's engine with the reported checks and with thread 3's, from twin_check/runs/."""
+    log = {(r["arm"], r["seed"]): r for r in _jsonl(TC / "thread5_P6.jsonl")}
+    L = ["| Arm | Property checks | Seeds | " + " | ".join(f"{g} {GATE_NAME[g]}" for g in TC_GATES) +
+         " | Design values failed per campaign, median | Same days as thread 5's log |",
+         "|---|---|---|" + "---|" * (len(TC_GATES) + 2)]
+    for arm, var, fn in TC_SETS:
+        R = [r for r in _jsonl(TC / fn) if r["arm"] == arm]
+        if not R:
+            L.append(f"| {B.ARM_LABEL[arm]} | {TC_LABEL[var]} | not run |" + " |" * (len(TC_GATES) + 2))
+            continue
+        same = "-"
+        if var == "base":
+            k = sum(all(abs(_day(r, g) - _day(log[(arm, r["seed"])], g)) < 1e-6 if _day(r, g) != math.inf
+                        else _day(log[(arm, r["seed"])], g) == math.inf for g in TC_ALL) for r in R)
+            same = f"{k} of {len(R)}"
+        dv = statistics.median((r.get("final") or {}).get("dv_fail", 0) for r in R)
+        L.append(f"| {B.ARM_LABEL[arm]} | {TC_LABEL[var]} | {_seeds(R)} | " +
+                 " | ".join(_tc_cell(R, g) for g in TC_GATES) + f" | {dv:g} | {same} |")
+    return "\n".join(L) + "\n"
+
+
 def write(D) -> None:
     blocks = {"c1": c1_table(D), "c2": c2_table(D), "c3": c3_table(D), "c5": c5_table(D),
-              "letters": letters_check(D)}
+              "letters": letters_check(D), "twin_check": twin_check_md()}
     path = HERE / "CONSISTENCY.md"
     text = path.read_text()
     for k, v in blocks.items():
+        if k == "twin_check" and "BEGIN generated: twin_check" not in text:
+            continue                       # the section is added once the check's runs are in
         text = B.replace_block(text, k, v)
     path.write_text(text)

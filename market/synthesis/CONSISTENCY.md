@@ -211,6 +211,15 @@ at FT-1 scale (thread 5's caveat: a production program would buy kilogram lots).
 <!-- END generated: letters -->
   Thread 4 read thread 1 at `d9b69bc6`, and `part_volumes.csv` did not change between that commit and the final
   `8d87766`.
+- **Letters' qualification routes and tests.** For P1, P2, P5 and P6, the top letters (thread 4's
+  `letter_qualification_route`) name the route and tests that thread 3 costs:
+  - P1: CT, cold flow and hot fire, with NASA-STD-6030 as the reference.
+  - P2: the AIAA S-080 and NASA-STD-6030 coupon set, CT of the vane-to-wall fillet, then proof, pressure cycling and
+    burst.
+  - P5: the Air Force's in-service evaluation until the next depot visit.
+  - P6: gain and patterns against the 2017 NIST measurement, then vibration and thermal vacuum.
+
+  P3 and P4 differ (C8 and C9).
 - **Nozzles per LEAP engine.** Thread 3 and thread 4's P3 letter say 19. Thread 1 uses 18.5 (18-19 per engine), and
   thread 2's narration says 18 or 19. The letter should say "18 or 19". Thread 1's volume already uses the average.
 - **Where the 319 alloy lives.** The issue 568 plan and thread 3's P6-M01 row point to issue 279 for the 319-type
