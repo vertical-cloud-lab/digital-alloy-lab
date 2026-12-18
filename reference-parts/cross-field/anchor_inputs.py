@@ -141,10 +141,12 @@ ANCHORS = [
                                  "or alloy into lead use assemblies a year or more sooner",
         lab_note="316L and IN718; FT-1 prints the filter strip at full size",
         qual_difficulty=5, qual_why="NRC-licensed fuel: lead use assemblies and years of in-reactor evidence",
-        imw=1, imw_names="Arizona Public Service (Palo Verde, Arizona; Westinghouse and Framatome fuel)",
+        imw=1, imw_names="Arizona Public Service (Palo Verde, Arizona: Westinghouse makes its fuel, and APS asked the "
+                         "NRC in 2018 to license Framatome fuel as well)",
         imw_sources="https://world-nuclear-news.org/articles/next-generation-fuel-for-palo-verde ; "
                     "https://www.nrc.gov/docs/ML1933/ML19331A361.pdf",
-        imw_watch="",
+        imw_watch="neither source names the bottom nozzle; the tie is the fuel assemblies the plant loads, one "
+                  "bottom nozzle (lower end fitting) each",
     ),
     dict(
         id="N2-irradiation-capsule", field="nuclear-fission",

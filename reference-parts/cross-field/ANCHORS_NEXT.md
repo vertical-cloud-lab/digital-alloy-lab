@@ -220,9 +220,12 @@ These are the gaps.
 ### `N1-debris-filter`
 
 - **Market.** The field counts US assemblies (7,561 a year) and the three US vendors but doesn't say which plants buy
-  from which vendor. It needs a buyer table by unit, starting with Palo Verde (three Combustion Engineering units, on
-  Westinghouse and Framatome fuel), and the printed share Westinghouse expects once it reaches region-reload
-  readiness, which it targets for 2028.
+  from which vendor. It needs a buyer table by unit, starting with Palo Verde: three Combustion Engineering units
+  whose fuel Westinghouse makes
+  ([World Nuclear News, 2015](https://world-nuclear-news.org/articles/next-generation-fuel-for-palo-verde)), where
+  APS asked the NRC in 2018 to license Framatome fuel as well
+  ([APS letter to the NRC, 2019](https://www.nrc.gov/docs/ML1933/ML19331A361.pdf)). It also needs the printed share
+  Westinghouse expects once it reaches region-reload readiness, which it targets for 2028.
 - **Letters of intent.** The field's ask goes to fuel vendors only. A utility letter from Arizona Public Service on
   its debris-failure history and its interest in a finer filter at reload would add the buyer's side.
 - **Twin.** The field's go criterion is strut diameter within about 10 %. Debris capture and pressure drop need a
