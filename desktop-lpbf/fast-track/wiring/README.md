@@ -302,8 +302,13 @@ the building-water loop is `later`.
     ([`../cooling/README.md`](../cooling/README.md) §2.5), which opens the laser's interlock in hardware.
   - **To check on arrival:** the alarm output's contact type, rating and connector, from TEYU's manual. Until then
     it stays open.
+  - **Where the series joint is made:** at the flow switch, not in the cabinet. X3 has no free position and the
+    cabinet no spare gland. A 2-core lead runs from the chiller's alarm port to the switch. There the contact
+    goes between the `water` cable's core 1 (+24 V) and the switch's C, in a sealed in-line splice (estimate).
   - **The lead:** 2 cores off the 5-core reel's 2.7 m spare reach a chiller standing within about 2 m of the
-    cabinet's gland (estimate).
+    flow switch (estimate).
+  - **Fail-safe:** the contact must be closed when the chiller is OK. If TEYU's output closes on alarm, it needs
+    a relay to invert it, which the budget doesn't carry.
 
 ## 4. Layout
 
