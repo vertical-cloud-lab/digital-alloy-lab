@@ -408,7 +408,7 @@ Sources: [S1](https://doi.org/10.1016/j.fusengdes.2020.111841) Design of endosco
 
 [<img src="west-ornl-am-grcop42-actively-cooled-probe-head/render.png" width="640" alt="render of west-ornl-am-grcop42-actively-cooled-probe-head">](west-ornl-am-grcop42-actively-cooled-probe-head/RECONSTRUCTION.md)
 
-**Grade C** · Additive manufacturing [S1][S2]; specific process not stated · GRCop-42 · 40 × 40 × 100 mm · FT-1: 0.34x on D40 · status: in qualification testing (probe end printed in GRCop-42 with · [`west-ornl-am-grcop42-actively-cooled-probe-head/`](west-ornl-am-grcop42-actively-cooled-probe-head/RECONSTRUCTION.md)
+**Grade C** · Additive manufacturing [S1][S2]; powder-bed laser melting, c · GRCop-42 · 40 × 40 × 100 mm · FT-1: 0.34x on D40 · status: in qualification testing (probe end printed in GRCop-42 with · [`west-ornl-am-grcop42-actively-cooled-probe-head/`](west-ornl-am-grcop42-actively-cooled-probe-head/RECONSTRUCTION.md)
 
 Sources: [S1](https://www.osti.gov/biblio/2438961) Design and analysis of actively-cooled, edge-transport diagnostic for long-pulsed operatio · [S2](https://meetings-archive.aps.org/dpp/2025/bo05/10) Tungsten coatings on an actively-cooled, additively-manufactured, reciprocating probe in t
 
