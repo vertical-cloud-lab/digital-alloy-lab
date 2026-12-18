@@ -1,0 +1,41 @@
+| id | phase | what | seller, part | qty | ext. | basis | budget row | replaces |
+|---|---|---|---|---:|---:|---|---|---|
+| W01 | now | 18-core control cable, 20 AWG, unshielded, oil-resistant (Lapp OLFLEX 190 18C): the interlock station, the J1 gantry trunk and the lid switch, cut from one 24 ft length | AutomationDirect, L602018-1 | 24 ft | $126.24 | source: AutomationDirect page: $105.20 for the 20 ft minimum, then by the foot; in stock | A40 | B0425 |
+| W02 | now | 12-core shielded control cable, 20 AWG (LUTZE Silflex): laser status, room O2 monitor, AO3000 (with its alarm relay) and the scan controller's STATUS IN, 30 ft | AutomationDirect, A3092012-1 | 30 ft | $115.20 | source: AutomationDirect page: $76.80 for the 20 ft minimum, then by the foot; in stock | A41 |  |
+| W03 | now | SJOOW 16/3 cord for the four valve cables G-01 to G-04 (DIN plugs), 40 ft | AutomationDirect, H11131603-1 | 40 ft | $36.40 | source: AutomationDirect page: $18.20 for 20 ft, in stock (the 18/3 H11131803-1, $14.40, is on backorder) | A42 |  |
+| W04 | now | M20 x 1.5 cable glands, 10-14 mm, locknut included (Bimed), 5/pk | AutomationDirect, BMSPX-23-W | 2 pack | $23.00 | source: AutomationDirect page, in stock | A43 |  |
+| W05 | now | M16 x 1.5 cable glands, 5-10 mm, locknut included (Bimed), 5/pk: one more pack with B0384's two | AutomationDirect, BMSPX-21-W | 1 pack | $6.25 | source: AutomationDirect page, in stock | A44 |  |
+| W06 | now | Double-level feed-through terminal block, 2.5 mm2 (Phoenix UTTB 2,5): X4, 32 positions on 16 blocks + 1 spare | Digi-Key, 3044636 | 17 each | $48.96 | source: Digi-Key API: 13,698 in stock | A45 |  |
+| W07 | now | End plate for X4 (Phoenix D-UTTB 2,5, blue; the gray 3074376 is out of stock) | Digi-Key, 3047455 | 2 each | $2.26 | source: Digi-Key API: 84 in stock | A46 |  |
+| W08 | now | START push button, white, flush, 1 NO (IDEC HW1B-M1F10-W), the station's fifth hole | RS, HW1B-M1F10-W | 1 each | $6.86 | source: RS on findchips.com: 4 in stock (Newark: 15 at $10.46) | A47 |  |
+| W09 | now | USB to RS-232 cable for the laser's serial port (FTDI US232R-100, 1 m, DB9 male) and a 6 ft DB9 M-F extension | Digi-Key, US232R-100-BULK | 1 each | $34.80 | source: Digi-Key API: $26.80, 576 in stock; the extension $8.00 (estimate) | A48 |  |
+| W10 | now | NEMA L6-20P plug, 20 A 250 V, for the laser's cord (Facilities' new 208 V circuit; L6-20R suggested, Facilities picks) | Digi-Key, ASEL620P | 1 each | $22.63 | source: Digi-Key API: AC Works, 405 in stock | A49 |  |
+| W11 | now | Flow cap: O'Keefe No. 81 metal orifice, E type (1/4 NPT male hex nipple), 303 SS, right after the regulator | O'Keefe Controls, E-81-SS (inferred) | 1 each | $30.00 | estimate: estimate; O'Keefe's site didn't answer the runner | A50 |  |
+| W12 | now | 40 psig line relief after the regulator: brass 1/4 NPT ASME pop-safety valve, preset, for inert gas | (class part, not chosen) | 1 each | $40.00 | estimate: estimate ($30-60, GAS.md section 2) | A51 |  |
+| W13 | now | Box pressure gauge: Dwyer Magnehelic 2010, 0-10 in. w.c., on the gas panel | Global Test Supply, 2010 | 1 each | $79.00 | source: Global Test Supply, read 2026-12-17 (GAS.md section 6; Instrumart $92) | A52 |  |
+| W14 | now | Box tap and gauge line: 1/8 NPT brass bulkhead with a 3/16 in. barb on the back wall, 5 ft of 3/16 in. ID tubing (the Magnehelic ships with its 1/8 NPT tubing adapters) | (not chosen) | 1 set | $15.00 | estimate: estimate | A53 |  |
+| W15 | now | Purge branch to the diffuser: a 3/8 in. brass compression union tee and a 3/8 in. brass ball valve (the GAS.md 3-way valve's job, split in two) | (not chosen) | 1 set | $30.00 | estimate: estimate | A54 |  |
+| W16 | now | Key switch, 2 positions, maintained, key out in both (Schneider XB5AG21) + 2 x ZBE101 NO blocks: 3 NO | Digi-Key, XB5AG21 + 2 x ZBE101 | 1 set | $114.51 | source: Digi-Key API: XB5AG21 $90.41 (10 in stock), ZBE101 $12.05 (3,867) | A55 | B0435 |
+| W17 | now | Station box, 5 holes for 22 mm operators (IDEC FB3W-512Z): E-stop, key, RESET, START, EMISSION | RS, FB3W-512Z | 1 each | $57.59 | source: RS on findchips.com: 19 in stock | A56 | B0426 |
+| W18 | now | Safety relay Omron G9SE-201 (the same part) | Newark, G9SE-201 (Newark 44AC2478) | 1 each | $202.56 | source: Newark on findchips.com: 25 in stock | reads overlay | B0430 |
+| W19 | now | EMISSION pilot light IDEC HW1P-1FQD-R-24V (the same part) | Newark, HW1P-1FQD-R-24V | 1 each | $26.93 | source: Newark on findchips.com: 571 in stock | reads overlay | B0436 |
+| W20 | now | RESET push button IDEC HW1B-M1F10-S (the same part) | RS, HW1B-M1F10-S | 1 each | $15.03 | source: RS on findchips.com: 81 in stock | reads overlay | B0434 |
+| W21 | now | Safety door switch Omron D4NS-4CF (2NC/1NO, M20 entry) x 3: the lid and the beam tube's two half-shells | Sager, D4NS-4CF | 3 each | $209.34 | source: Sager on findchips.com: 4 in stock (Newark: 19 at $77.01; Digi-Key $96.91) | A57 | B0433 |
+| W22 | now | Operation key Omron D4DS-K1 x 2 (the same part) | RS, D4DS-K1 | 2 each | $25.18 | source: RS on findchips.com: 209 in stock | reads overlay | B0432 |
+| W23 | now | Operation key Omron D4DS-K1, the third (the beam tube's second half-shell) | RS, D4DS-K1 | 1 each | $12.59 | source: RS on findchips.com: 209 in stock | A58 |  |
+| W24 | now | DIN rail end bracket Phoenix CLIPFIX 35 x 10 | Digi-Key, 3022218 | 10 each | $12.30 | source: Digi-Key API: 42,366 in stock | A59 | B0370 |
+| W25 | now | DIN rail 35 x 7.5, perforated, 2 m (Phoenix NS 35/7.5): rails B, C, D (1.171 m) | Digi-Key, 0801733 | 1 each | $13.94 | source: Digi-Key API: 7,340 in stock | A60 | B0372 |
+| W26 | now | DIN rail 35 x 15, perforated, 1.5 mm, 2 m (Phoenix NS 35/15): rail A (480 mm), as #408 asks | RS, 1201730 | 1 each | $8.49 | source: RS on findchips.com: 727 in stock, minimum 1 | A61 | B0371 |
+| W27 | now | Terminal block jumpers DN-24J2Y, one pack of 5 (the 5 the strips need, no spares) | AutomationDirect, DN-24J2Y | 1 pack | $33.00 | source: AutomationDirect page | A62 | B0405 |
+| W28 | now | BYU-built Pi input board: 12 opto inputs (3 x Lite-On LTV-847, 4.7 kohm 0.5 W, 1N4148, LEDs), a 2 x 20 header and ribbon to the Pi, screw terminals for the 12 inputs and the Pi's 8 outputs (X5), on perfboard and a printed DIN carrier | Digi-Key (parts); BYU (build), LTV-847 + passives | 1 set | $35.00 | estimate: LTV-847 $1.80 (Digi-Key API, 19,806 in stock); the rest estimate | A63 | B0369 |
+| W29 | now | BYU-built dead-weight pallet relief on the door's top: stock for the body, cap and pallet (drawings/relief-*) | (stock; BYU shop) | 1 set | $30.00 | estimate: estimate | A64 | B0101 |
+| W30 | later | Snap-in terminal tags DN-LA100 (B0385, backordered) | AutomationDirect, DN-LA100 | 1 each | $66.00 | source: AutomationDirect page (backordered) | later | B0385 |
+| W31 | later | Cat 6 S/FTP patch cable, the PC to the Pi (B0356) | AutomationDirect, C6A-STPBL-S7 | 1 each | $19.50 | source: bom-full B0356 | later | B0356 |
+| W32 | later | Second plug-cover lockout (B0522: two to one) | Uline, H-3435 | 1 each | $20.00 | source: bom-full B0522 | later | B0522 |
+| W33 | later | DIN-rail breakout for the Pi's 40-pin header (Winford BRKG2X20-L-DIN) and a ribbon, if the BYU board's terminals prove awkward | Winford, BRKG2X20-L-DIN | 1 each | $44.50 | source: Winford page: $39.50; ribbon $5.00 (estimate) | later |  |
+| W34 | later | Opto input modules Phoenix PLC-OSC- 24DC/ 48DC/100 x 10 (the BYU board's upgrade) | Digi-Key, 2966728 | 10 each | $318.00 | source: Digi-Key API, 2026-12-17: 77 in stock | later |  |
+| W35 | later | Exhaust O2 transmitter cable (G6, the second OX-6): 4-core shielded, 20 ft | AutomationDirect, A3092004-1 | 20 ft | $37.80 | source: AutomationDirect page | later |  |
+| W36 | later | K3 to the RTC4's /STOP (Belden 8723 class, 2 m) and an M16 4-8 mm gland: the RTC4 fallback | (not chosen) | 1 set | $15.00 | estimate: estimate | later |  |
+| W37 | later | Monitoring cables: scope_A-F (RG58 BNC, MON8), led_trig (LED drivers), tc_ch2 and tc_ch3 (type K extension), the layer camera's link | (not chosen) | 1 set | $120.00 | estimate: estimate | later |  |
+| | **now** | | | | **$1,413.06** | | | |
+| | **later** | | | | **$640.80** | | | |
