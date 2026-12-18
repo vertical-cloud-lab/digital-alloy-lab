@@ -1,7 +1,7 @@
 slug: khnp-daegun-am-gcb-cooling-fan-impeller-saeul-1
 part: Multi-blade (forward-curved, sirocco-type) cooling fan impeller for the generator circuit breaker
 catalog_id: khnp-daegun-am-gcb-cooling-fan-impeller-saeul-1
-generated_utc: '2026-12-17T22:17:35Z'
+generated_utc: '2026-12-18T00:34:43Z'
 fidelity:
   grade: D
   reason: No dimension is published. The type (forward-curved multi-blade wheel with a back plate and a front ring,
@@ -34,8 +34,10 @@ sources:
     date: 2026-09
     url: https://www.metal-am.com/daegun-techs-am-impeller-completes-18-months-in-nuclear-plant/
     license: copyrighted, cited only
-    used_for: 316L LPBF by Daegun Tech for Saeul Unit 1, 18 months (page blocked by a bot check; facts from the
-      search-engine extract)
+    used_for: 'Metal AM, October 8, 2026: Daegun Tech (Changwon) printed a multi-blade 316L impeller by PBF-LB on
+      one of its own machines for the cooling system of Saeul Unit 1''s generator circuit breaker, blades and plate
+      in one piece, with KHNP and other Korean companies; it completed 18 months of operation (read through the
+      lab''s network)'
   S4:
     title: Korea Hydro & Nuclear Power to Manufacture Nuclear Power Plant Parts Using 3D Printers
     org: Asia Economy (asiae.co.kr)

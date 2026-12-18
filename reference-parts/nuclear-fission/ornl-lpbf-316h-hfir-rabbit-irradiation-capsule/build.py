@@ -29,6 +29,9 @@ S = [
     Source('S6', 'AMMT FY23 HFIR Irradiation Test Matrix - Supported by the Design of a Miniature Bend Bar Irradiation Vehicle (ORNL/TM-2023/3037)', 'Oak Ridge National Laboratory', '2023-08',
            'https://www.osti.gov/biblio/1996657',
            'US-gov public domain', 'standard HFIR rabbit capsules are 64 mm long aluminum cylinders; housing inner diameter 9.519 mm in the thermal models'),
+    Source('S7', 'Advanced Materials and Manufacturing Technologies (AMMT) program roadmap, 2025 update', 'US DOE Office of Nuclear Energy, AMMT program (national laboratory report)', '2025',
+           'https://doi.org/10.2172/3001694',
+           'US-gov public domain', 'states that a printed 316H specimen capsule completed the HFIR insertion-qualification sequence as a safety-critical HFIR pressure boundary, the first AM component reported qualified for that role (found by the Edison advanced-reactors run, edison/advanced-reactors)'),
 ]
 d = {
     'housing_od': Dim(11.0, "S1 Sec. 2 (stated 'around 11 mm') and S1 Fig. 1 ('~11 mm')", '+-0.2', unit='mm', note='housing OD'),

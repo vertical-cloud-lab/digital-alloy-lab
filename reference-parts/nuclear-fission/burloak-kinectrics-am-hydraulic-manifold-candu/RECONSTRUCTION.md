@@ -2,7 +2,7 @@
 
 Pressure-retaining hydraulic manifold for a CANDU plant system, printed as an obsolescence replacement demonstrator [S1][S2]
 
-Catalog row `burloak-kinectrics-am-hydraulic-manifold-candu` in [`../catalog.md`](../catalog.md). Process LPBF (PBF-LB, EOS M290), HIP and CNC machining, material 17-4PH. **Fidelity D**: No dimension is published; only the proof pressure (2,812 psig) is stated (S1). Kinectrics' photo of the printed and conventional manifolds side by side (S1 Fig. 2) fixes the features (round body, milled flat with two stacked ports, window, D-shaped head with three ports, grooved lower band), but the scale rests on an assumed ~1 in port size (+-30 %).
+Catalog row `burloak-kinectrics-am-hydraulic-manifold-candu` in [`../catalog.md`](../catalog.md). Process LPBF (PBF-LB, EOS M290), heat treatment and CNC machining, material 17-4PH. **Fidelity D**: No dimension is published; only the proof pressure (2,812 psig) is stated (S1). Kinectrics' photo of the printed and conventional manifolds side by side (S1 Fig. 2) fixes the features (round body, milled flat with two stacked ports, window, D-shaped head with three ports, grooved lower band), but the scale rests on an assumed ~1 in port size (+-30 %).
 
 Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its source), [`burloak-kinectrics-am-hydraulic-manifold-candu.step`](burloak-kinectrics-am-hydraulic-manifold-candu.step), [`burloak-kinectrics-am-hydraulic-manifold-candu.stl`](burloak-kinectrics-am-hydraulic-manifold-candu.stl), [`part.yaml`](part.yaml), [`render.png`](render.png). Rebuild with `python build.py` in the CadQuery environment.
 
@@ -12,9 +12,9 @@ Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its 
 
 | Id | Source | License | Used for |
 |---|---|---|---|
-| S1 | [Suitability for metal additive manufacturing in nuclear applications (project case study)](https://www.kinectrics.com/projects/suitability-for-metal-additive-manufacturing-in-nuclear-applications) (Kinectrics, 2025) | copyrighted, cited only | 17-4PH, EOS M290, HIP, CNC, 2,812 psig proof test, density, photo of printed vs conventional manifold |
+| S1 | [Suitability for metal additive manufacturing in nuclear applications (project case study)](https://www.kinectrics.com/projects/suitability-for-metal-additive-manufacturing-in-nuclear-applications) (Kinectrics, 2025) | copyrighted, cited only | 17-4PH, EOS M290, NADCAP heat treatment (its capabilities include HIP), CNC, 2,812 psig proof test, density, photo of printed vs conventional manifold |
 | S2 | [Kinectrics and Burloak Technologies demonstrate suitability for metal additive manufacturing in nuclear applications](https://www.kinectrics.com/media-center/news-releases/2025-kinectrics-burloak-technologies-demonstrate-suitability-for-metal-additive-manufacturing-in-nuclear-applications) (Kinectrics, 2025-09-18) | copyrighted, cited only | pressure-retaining manifold, CANDU obsolescence focus, partnership since 2021 |
-| S3 | [Kinectrics and Burloak address obsolescence with nuclear-grade AM parts](https://www.metal-am.com/kinectrics-and-burloak-address-obsolescence-with-nuclear-grade-am-parts/) (Metal AM magazine (Inovar Communications), 2025) | copyrighted, cited only | 17-4PH on EOS M290 PBF-LB, density > 99.9%, AS9100/ISO 9001 facility (seen via search summary; page returned 403 to direct fetch) |
+| S3 | [Kinectrics and Burloak address obsolescence with nuclear-grade AM parts](https://www.metal-am.com/kinectrics-and-burloak-address-obsolescence-with-nuclear-grade-am-parts/) (Metal AM magazine (Inovar Communications), 2025-09-22) | copyrighted, cited only | 17-4 PH on an EOS M290 PBF-LB machine at Burloak's AS9100 and ISO 9001 certified facility; internal passageways; NADCAP heat treatment, five-axis CNC machining, ISO 17025 lab testing and metrology; CANDU obsolescence first, SMRs later; photo of the printed and conventional manifolds (read through the lab's network on 2026-12-18) |
 
 No third-party image that is not public domain or openly licensed is committed; such sources are cited above by link and figure.
 
@@ -65,7 +65,7 @@ Kinectrics' case study shows the printed manifold beside the conventionally made
 
 - cylindrical machined-bar style body, length about 2.2-2.5 x diameter (S1 Fig. 2)
 - a milled flat carrying two stacked large ports, a long window above them, a D-shaped head with three ports and bolt holes, and a grooved band near the base (S1 Fig. 2)
-- 17-4PH by PBF-LB on an EOS M290, HIP, machined; hydrostatic proof test at 2,812 psig for 10 min (S1)
+- 17-4PH by PBF-LB on an EOS M290, heat-treated, machined; hydrostatic proof test at 2,812 psig for 10 min (S1)
 
 ## Still guessed
 

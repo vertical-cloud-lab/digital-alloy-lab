@@ -1,7 +1,7 @@
 slug: ornl-lpbf-316h-hfir-rabbit-irradiation-capsule
 part: 'HFIR irradiation capsule (''rabbit''): LPBF 316H housing with two printed end caps (solid and perforated)'
 catalog_id: ornl-lpbf-316h-hfir-rabbit-irradiation-capsule
-generated_utc: '2026-12-17T21:57:42Z'
+generated_utc: '2026-12-18T00:33:43Z'
 fidelity:
   grade: B
   reason: 'The housing OD (~11 mm), bore (9.520 mm), end counterbore (10.00 mm) and cap OD (9.95 mm) are stated
@@ -63,6 +63,15 @@ sources:
     license: US-gov public domain
     used_for: standard HFIR rabbit capsules are 64 mm long aluminum cylinders; housing inner diameter 9.519 mm in
       the thermal models
+  S7:
+    title: Advanced Materials and Manufacturing Technologies (AMMT) program roadmap, 2025 update
+    org: US DOE Office of Nuclear Energy, AMMT program (national laboratory report)
+    date: '2025'
+    url: https://doi.org/10.2172/3001694
+    license: US-gov public domain
+    used_for: states that a printed 316H specimen capsule completed the HFIR insertion-qualification sequence as
+      a safety-critical HFIR pressure boundary, the first AM component reported qualified for that role (found by
+      the Edison advanced-reactors run, edison/advanced-reactors)
 dimensions:
   housing_od:
     value: 11.0

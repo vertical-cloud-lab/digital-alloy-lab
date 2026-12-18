@@ -15,8 +15,8 @@ plant's change process (in the US, 10 CFR 50.59) or loaded as lead test assembli
 
 | Part | Plant | Route | Source |
 |---|---|---|---|
-| Thimble plugging device, LPBF 316L rodlets on a wrought 304 base plate (Westinghouse) | Byron Unit 1, spring 2020 outage (March 2020). The NRC's 2025 slides (slide 8) say Unit 2; Westinghouse and the NEUP abstract say Unit 1 | 10 CFR 50.59: equivalent in form, fit and function, no Technical Specification change; removed fall 2024 after about 1.8 dpa (est.) for post-irradiation examination | Westinghouse NRC decks [ML20344A013](https://www.nrc.gov/docs/ML2034/ML20344A013.pdf) and [ML23324A243](https://www.nrc.gov/docs/ML2332/ML23324A243.pdf); [INL NEUP 2025 abstract](https://neup.inl.gov/content/uploads/14/2026/03/2025-CFA-Project-Abstract-25-34084-1.pdf); [row](westinghouse-am-thimble-plugging-device-byron-1/RECONSTRUCTION.md) |
-| Four LPBF stainless channel fasteners on ATRIUM 10XM fuel (Framatome, printed by ORNL) | Browns Ferry Unit 2, April 2021 | not named for this part (est.: 10 CFR 50.59, the route the NRC gives for "a couple of components" in US plants, slide 6); one harvested each cycle from 2023 to 2027 | [NRC slides, April 2025](https://lwrs.inl.gov/content/uploads/11/2025/04/17_AMT-NRC.pdf), slide 8; [row](ornl-framatome-am-channel-fastener-browns-ferry-2/RECONSTRUCTION.md) |
+| Thimble plugging device, LPBF 316L rodlets on a wrought 304 base plate (Westinghouse) | Byron Unit 1, spring 2020 outage (March 2020). The NRC's 2025 slides (slide 8) say Unit 2; the NRC AMT page, Westinghouse and the NEUP abstract say Unit 1 | 10 CFR 50.59: equivalent in form, fit and function, no Technical Specification change; removed fall 2024 after about 1.8 dpa (est.) for post-irradiation examination | [NRC AMT page](https://www.nrc.gov/reactors/power/amts.html); Westinghouse NRC decks [ML20344A013](https://www.nrc.gov/docs/ML2034/ML20344A013.pdf) and [ML23324A243](https://www.nrc.gov/docs/ML2332/ML23324A243.pdf); [INL NEUP 2025 abstract](https://neup.inl.gov/content/uploads/14/2026/03/2025-CFA-Project-Abstract-25-34084-1.pdf); [row](westinghouse-am-thimble-plugging-device-byron-1/RECONSTRUCTION.md) |
+| Four LPBF stainless channel fasteners on ATRIUM 10XM fuel (Framatome, printed by ORNL) | Browns Ferry Unit 2, April 2021 | not named for this part (est.: 10 CFR 50.59, the route the NRC gives for "a couple of components" in US plants, slide 6); one harvested each cycle from 2023 to 2027 | [NRC AMT page](https://www.nrc.gov/reactors/power/amts.html); [NRC slides, April 2025](https://lwrs.inl.gov/content/uploads/11/2025/04/17_AMT-NRC.pdf), slide 8; [row](ornl-framatome-am-channel-fastener-browns-ferry-2/RECONSTRUCTION.md) |
 | Others (Krško impeller 2017, Gösgen fuel-assembly parts 2019 (which parts is not stated), Neles valve housing at Olkiluoto 2021, Olkiluoto 2 and Oskarshamn 3 debris filters 2022, Forsmark 3 tie plate grids 2022, VVER-440 flow plates in serial production from 2023, Farley bottom nozzles 2024, Ringhals 4 anti-debris filters 2024, Saeul 1 impeller 2025, the Leibstadt piping bracket (date not stated), and spares at Dukovany, Ringhals 3 and 4, Belleville-sur-Loire and Daya Bay) | see [`catalog.md`](catalog.md) | not stated in the cited sources (each row's `regulator`) | each row's sources |
 
 The NRC's own summary (April 2025): "A couple of components have been introduced into US plants using the 50.59
@@ -62,10 +62,11 @@ into a few patterns (each claim is sourced in the linked row):
 experiments, the route used so far); and **10 CFR 50.55a**, by which the NRC endorses ASME code editions and code
 cases on AMTs or accepts alternatives under 50.55a(z). Design and fabrication code cases are endorsed through
 Regulatory Guide 1.84 (background, not on the slide). A pressure-retaining Class 1, 2 or 3 printed part would need
-an endorsed code case or a 50.55a(z) alternative (our reading). The [NRC AMT page](https://www.nrc.gov/reactors/power/amts.html)
-cites a 2020 NRC summary that revised guidance to make clear that the regulatory requirements and processes do not
-differ with the manufacturing technique used to make a component (paraphrase; the page was read earlier in this run
-and later refused the runner).
+an endorsed code case or a 50.55a(z) alternative (our reading). On new alloys: asked at a July 2020 public meeting
+about new materials designed for AM (the example given was functionally graded materials), NRC staff said the draft
+AMT guidance framework would apply to them and "there is no difference in process as long as it is demonstrated that
+the applicable requirements, regulations, and design criteria are met"
+([meeting summary, ML20240A077](https://www.nrc.gov/docs/ML2024/ML20240A077.pdf), p. 5-6).
 
 **The Advanced Manufacturing Technologies (AMT) Action Plan.** January 2019 (ADAMS ML19029B355; listed as a draft
 on the NRC AMT page, and as Revision 0 of January 25, 2019 in the Edison answer);
@@ -164,11 +165,16 @@ maximum design temperature to at least 25 C (50 F) below where time-dependent pr
 - Printed parts reach reactors today as **non-pressure-boundary hardware** (fuel-assembly end fittings, debris
   filters, plugs, fasteners, pump impellers) through a plant's change process and lead test programs. That is where
   a new alloy or a faster qualification can land first, before any ASME code case exists.
+- A **new alloy** takes the same regulatory route as printed 316L: NRC staff said in 2020 that the AMT framework
+  applies to new materials designed for AM, with no difference in process once the applicable requirements are shown
+  to be met (ML20240A077, above). What it needs is the data, and for a code part its own acceptance into ASME
+  Sections II and III, which wrought 316L already has.
 - A **pressure-retaining** printed part in the US needs an ASME Section III code case (LPBF and arc DED 316L in
   preparation; LPBF 316H for Division 5 drafted) and NRC endorsement through RG 1.84, or a 50.55a(z) alternative.
 - The **data gap** the NRC names is environmental effects (corrosion, irradiation), with reliable NDE of printed
-  parts. For the lab we read that as IASCC in LWR water and corrosion in salt and sodium (our reading). Printed 316L has HFIR tensile data to 10 dpa; printed
-  316H, 718 and Grade 91 have low-dose data; printed ODS steels have only ion-irradiation data.
+  parts. For the lab we read that as IASCC in LWR water and corrosion in salt and sodium (our reading). Printed 316L
+  has HFIR tensile data to 10 dpa; printed 316H, 718 and Grade 91 have low-dose data; printed ODS steels have only
+  ion-irradiation data.
 
 ## Edison searches behind this page
 

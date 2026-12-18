@@ -1,12 +1,12 @@
 slug: cnnc-cap1400-am-lower-tube-socket-prototype
 part: 3D-printed lower tube socket (bottom nozzle) prototype for CAP1400 fuel (CNNC, China North Nuclear Fuel)
 catalog_id: cnnc-cap1400-am-lower-tube-socket-prototype
-generated_utc: '2026-12-17T22:47:16Z'
+generated_utc: '2026-12-18T00:34:11Z'
 fidelity:
   grade: D
   reason: 'No image or dimension of the printed part was examined. The model is a conventional 17x17 debris filter
     bottom nozzle in the AP1000 envelope (S4: 8.426 in, 0.496 in pitch; the AP1000 bottom nozzle is a DFBN), with
-    flow holes sized from the conventional DFBN patent (S5); CAP1400 is assumed to keep the AP1000 17x17 assembly
+    flow holes sized from the conventional DFBN patent (S7); CAP1400 is assumed to keep the AP1000 17x17 assembly
     (est.).'
   scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
     dimension; D envelope or plausible shape
@@ -42,6 +42,20 @@ sources:
     license: copyrighted, cited only
     used_for: 17x17 overall 8.426 x 8.426 in, rod pitch 0.496 in
   S5:
+    title: China uses 3D printing in fuel assembly manufacture
+    org: Nuclear Engineering International
+    date: '2016-01-20'
+    url: https://www.neimagazine.com/news/china-uses-3d-printing-in-fuel-assembly-manufacture-4788787/
+    license: copyrighted, cited only
+    used_for: CAP1400 lower tube socket, CNNC units and NanFang AM, BLT printer, pre-acceptance
+  S6:
+    title: A Review of the Latest Developments in the Field of Additive Manufacturing Techniques for Nuclear Reactors
+    org: Nuclear Power Institute of China, Crystals 12(7) 918
+    date: '2022-06-28'
+    url: https://doi.org/10.3390/cryst12070918
+    license: CC BY 4.0
+    used_for: '''the bottom nozzle of a fuel assembly with 304L steel'''
+  S7:
     title: US 4,900,507 A, Nuclear fuel assembly debris filter bottom nozzle
     org: Westinghouse Electric Corp.
     date: '1990-02-13'
@@ -66,13 +80,13 @@ dimensions:
   flow_hole:
     value: 4.83
     unit: mm
-    source: S5 (0.190 in, stated for the conventional DFBN); the AP1000 bottom nozzle is a DFBN (S4)
+    source: S7 (0.190 in, stated for the conventional DFBN); the AP1000 bottom nozzle is a DFBN (S4)
     uncertainty: +-0.2
     note: flow hole diameter
   hole_pitch:
     value: 6.299
     unit: mm
-    source: S5 (about 16 holes per square inch) drawn as four holes per rod cell on half the rod pitch (16.3 per
+    source: S7 (about 16 holes per square inch) drawn as four holes per rod cell on half the rod pitch (16.3 per
       square inch)
     uncertainty: +-0.3
     note: flow hole pitch
@@ -145,7 +159,7 @@ pins_down:
 - a CAP1400 lower tube socket (bottom nozzle) prototype printed on 2016-01-09 at China North Nuclear Fuel (S1, S2)
 - AP1000 17x17 envelope 8.426 in square and 0.496 in rod pitch (S4); the AP1000 bottom nozzle is a debris filter
   bottom nozzle whose flow passages limit debris size (S4)
-- conventional DFBN flow holes about 0.190 in at about 16 per square inch (S5)
+- conventional DFBN flow holes about 0.190 in at about 16 per square inch (S7)
 still_guessed:
 - 'everything specific to the CNNC prototype: material, hole layout, height, legs'
 - whether the CAP1400 assembly keeps the AP1000 envelope

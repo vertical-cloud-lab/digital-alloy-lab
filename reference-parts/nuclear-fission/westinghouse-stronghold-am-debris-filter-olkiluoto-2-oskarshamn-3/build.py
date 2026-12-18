@@ -23,6 +23,9 @@ S = [
     Source('S4', 'US 5,519,746 A, Large BWR fuel channel design (background)', 'General Electric Co.', '1996-05-21',
            'https://patents.google.com/patent/US5519746A/en',
            'US patent (public domain drawings)', 'background: typical BWR fuel assembly (channel) size 5.518 x 5.518 in square by 166.9 in long'),
+    Source('S5', 'First use of 3D-printed nuclear fuel debris filters', 'World Nuclear News', '2022-06-14',
+           'https://world-nuclear-news.org/articles/first-use-of-3d-printed-nuclear-fuel-debris-filter',
+           'copyrighted, cited only', "filters made by Westinghouse Electric Sweden AB and fully 3D-printed; two fuel assemblies with them loaded at Olkiluoto 2 in a refueling outage; also installed at Oskarshamn 3 (read through the lab's network on 2026-12-18)"),
 ]
 d = {
     'cell_count_across': Dim(17, 'est.: counted on the photo released with S1', '+-1', unit='count', note='cell count across (photo)'),

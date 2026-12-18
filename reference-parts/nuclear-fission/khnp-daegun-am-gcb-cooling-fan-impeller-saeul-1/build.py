@@ -19,7 +19,7 @@ S = [
            'copyrighted, cited only', '316L, powder bed fusion, heat treatment, airflow test, partners KEPCO KPS, Daegun Tech, Taeil Blower; previously imported; photo (KHNP)'),
     Source('S3', "Daegun Tech's AM impeller completes 18 months in nuclear plant", 'Metal AM magazine (Inovar Communications)', '2026-09',
            'https://www.metal-am.com/daegun-techs-am-impeller-completes-18-months-in-nuclear-plant/',
-           'copyrighted, cited only', '316L LPBF by Daegun Tech for Saeul Unit 1, 18 months (page blocked by a bot check; facts from the search-engine extract)'),
+           'copyrighted, cited only', "Metal AM, October 8, 2026: Daegun Tech (Changwon) printed a multi-blade 316L impeller by PBF-LB on one of its own machines for the cooling system of Saeul Unit 1's generator circuit breaker, blades and plate in one piece, with KHNP and other Korean companies; it completed 18 months of operation (read through the lab's network)"),
     Source('S4', 'Korea Hydro & Nuclear Power to Manufacture Nuclear Power Plant Parts Using 3D Printers', 'Asia Economy (asiae.co.kr)', '2022-05-27',
            'https://view.asiae.co.kr/en/article/2022052709560305108',
            'copyrighted, cited only', 'KHNP-KINGS impeller R&D since 2020; mechanical tests similar to conventional'),

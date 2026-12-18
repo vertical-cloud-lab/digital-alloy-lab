@@ -1,7 +1,7 @@
 slug: westinghouse-am-bottom-nozzle-ambn-farley
 part: Additively manufactured debris-filtering bottom nozzle, Alloy 718 (Westinghouse AMBN, Farley lead use assemblies)
 catalog_id: westinghouse-am-bottom-nozzle-ambn-farley
-generated_utc: '2026-12-17T22:00:02Z'
+generated_utc: '2026-12-18T00:36:12Z'
 fidelity:
   grade: C
   reason: The envelope (8.426 in square, S8), the 17 x 17 cell grid on the 12.598 mm pitch (S5) and the 25 bosses
@@ -91,6 +91,25 @@ sources:
     license: US patent (public domain drawings)
     used_for: 'conventional DFBN (FIGS. 1-3 of US 11,120,918 cite it): flow holes ~0.190 +-0.008 in diameter at
       ~16 per square inch with ~0.140 in long 12-15 deg inlet chamfers; earlier nozzles used 0.25 and 0.50 in holes'
+  S10:
+    title: US 12,683,033 B2, Debris filtering arrangement for nuclear fuel assembly bottom nozzle and bottom nozzle
+      including same
+    org: Westinghouse Electric Co LLC
+    date: '2026-07-14'
+    url: https://patents.google.com/patent/US12683033B2/en
+    license: US patent (public domain drawings)
+    used_for: fine-mesh spire filters housed inside the nozzle body; double nested filter layers (120, 220) spaced
+      ~0.050-0.25 in; spire height h2 0.250-0.600 in; lattice width 0.005-0.075 in, thickness 0.010-0.100 in; apertures
+      stop 0.040-0.100 in debris; venturi holes 0.020-0.200 in; conventional DFBN passes debris below ~0.200 in;
+      embodiments made by direct metal laser melting
+  S11:
+    title: US 12,531,164 B2, Bottom nozzle with internal debris filter
+    org: Westinghouse Electric Co LLC
+    date: '2026-01-20'
+    url: https://patents.google.com/patent/US12531164B2/en
+    license: US patent (public domain drawings)
+    used_for: venturi flow passages with X-shaped filtering ligaments co-formed by AM; ligament thickness T 0.005-0.050
+      in; passage bore 0.100-0.500 in; stops ~0.08 in debris vs ~0.2 in for the conventional DFBN
 dimensions:
   width:
     value: 214.02

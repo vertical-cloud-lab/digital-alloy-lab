@@ -1,7 +1,7 @@
 slug: framatome-ksb-am-upper-tie-plate-grid-atrium-11-forsmark-3
 part: ATRIUM 11 upper tie plate grid, 3D-printed stainless steel (Framatome with KSB, Forsmark 3)
 catalog_id: framatome-ksb-am-upper-tie-plate-grid-atrium-11-forsmark-3
-generated_utc: '2026-12-17T22:21:05Z'
+generated_utc: '2026-12-18T00:35:10Z'
 fidelity:
   grade: D
   reason: No dimension is public. The 11 x 11 lattice comes from the product name and the boss count on the photo
@@ -22,10 +22,12 @@ sources:
   S2:
     title: Framatome installs first 3D printed stainless steel fuel component at Forsmark NPP
     org: Nuclear Engineering International
-    date: 2022-09
+    date: '2022-09-22'
     url: https://www.neimagazine.com/news/framatome-installs-first-3d-printed-stainless-steel-fuel-component-at-forsmark-npp-10026030/
     license: copyrighted, cited only
-    used_for: restates installation (not opened in full)
+    used_for: installation at Forsmark 3 for a multi-year irradiation program with KSB; stainless steel; a non-structural
+      weight-bearing part that secures the fuel rods and keeps larger debris out from the top; conventional grids
+      are laser-welded from stamped comb-like sheets (read through the lab's network on 2026-12-18)
   S3:
     title: US 5,519,746 A, Large BWR fuel channel design (background)
     org: General Electric Co.

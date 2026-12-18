@@ -38,6 +38,12 @@ S = [
     Source('S9', 'US 4,900,507 A, Nuclear fuel assembly debris filter bottom nozzle', 'Westinghouse Electric Corp.', '1990-02-13',
            'https://patents.google.com/patent/US4900507A/en',
            'US patent (public domain drawings)', 'conventional DFBN (FIGS. 1-3 of US 11,120,918 cite it): flow holes ~0.190 +-0.008 in diameter at ~16 per square inch with ~0.140 in long 12-15 deg inlet chamfers; earlier nozzles used 0.25 and 0.50 in holes'),
+    Source('S10', 'US 12,683,033 B2, Debris filtering arrangement for nuclear fuel assembly bottom nozzle and bottom nozzle including same', 'Westinghouse Electric Co LLC', '2026-07-14',
+           'https://patents.google.com/patent/US12683033B2/en',
+           'US patent (public domain drawings)', 'fine-mesh spire filters housed inside the nozzle body; double nested filter layers (120, 220) spaced ~0.050-0.25 in; spire height h2 0.250-0.600 in; lattice width 0.005-0.075 in, thickness 0.010-0.100 in; apertures stop 0.040-0.100 in debris; venturi holes 0.020-0.200 in; conventional DFBN passes debris below ~0.200 in; embodiments made by direct metal laser melting'),
+    Source('S11', 'US 12,531,164 B2, Bottom nozzle with internal debris filter', 'Westinghouse Electric Co LLC', '2026-01-20',
+           'https://patents.google.com/patent/US12531164B2/en',
+           'US patent (public domain drawings)', 'venturi flow passages with X-shaped filtering ligaments co-formed by AM; ligament thickness T 0.005-0.050 in; passage bore 0.100-0.500 in; stops ~0.08 in debris vs ~0.2 in for the conventional DFBN'),
 ]
 d = {
     'width': Dim(214.02, 'S8 Table 4.1-1 (17x17 overall assembly dimensions 8.426 in, stated); the AMBN keeps the existing envelope (S7)', '+-0.3',
