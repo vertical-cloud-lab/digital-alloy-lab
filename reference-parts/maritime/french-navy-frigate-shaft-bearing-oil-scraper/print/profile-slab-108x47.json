@@ -1,0 +1,30 @@
+{
+ "slug": "french-navy-frigate-shaft-bearing-oil-scraper",
+ "piece": "profile-slab-108x47",
+ "scale": 1.0,
+ "tests": "an 11 mm slab of the side-view profile at full size, printed flat: the 2.5 mm end wall, the 3 mm central web and the pad's R 298.4 convex face of the aluminum scraper, in FT-1's own alloy family (AlSi10Mg); the end wall prints as a separate strip, because the flange that joins it to the rest lies above the cut",
+ "extent_mm": [
+  105.0,
+  11.0,
+  46.7
+ ],
+ "volume_mm3": 16198.4,
+ "watertight": true,
+ "ft1_verdict": "fits full size on T3 (112 x 51 mm, 11 mm tall)",
+ "ft1_best_bed": "T3 (112 x 51 mm, 11 mm tall)",
+ "fits_full_size_on": [
+  "T3 (112 x 51 mm, 11 mm tall)"
+ ],
+ "fine_features": [
+  "none flagged"
+ ],
+ "cut": {
+  "kind": "box",
+  "x0": -56,
+  "x1": 51.7,
+  "y0": -5.5,
+  "y1": 5.5,
+  "z0": -62.5,
+  "z1": -15.3
+ }
+}

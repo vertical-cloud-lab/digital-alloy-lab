@@ -83,6 +83,12 @@ SECTIONS = {
          "one wall of the NPS 4 x 3 reducer through its axis at full size: both straight bands and the S-shaped cone, "
          "the wall-thickness transition HII had to qualify for its 316L fittings"),
     ],
+    "french-navy-frigate-shaft-bearing-oil-scraper": [
+        ("profile-slab-108x47", "box", dict(x0=-56, x1=51.7, y0=-5.5, y1=5.5, z0=-62.5, z1=-15.3), 1.0,
+         "an 11 mm slab of the side-view profile at full size, printed flat: the 2.5 mm end wall, the 3 mm central web "
+         "and the pad's R 298.4 convex face of the aluminum scraper, in FT-1's own alloy family (AlSi10Mg); the end "
+         "wall prints as a separate strip, because the flange that joins it to the rest lies above the cut"),
+    ],
     "lpd22-elemx-sound-powered-phone-cap": [
         ("whole-part-0.93x", "whole", {}, 0.93,
          "the whole cap at 0.93x: a real part printed aboard USS San Diego (11-lobe scalloped rim, recessed face, "

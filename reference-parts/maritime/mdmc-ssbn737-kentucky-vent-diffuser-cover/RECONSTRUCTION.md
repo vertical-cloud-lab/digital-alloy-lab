@@ -2,7 +2,7 @@
 
 Cover on a ventilation outlet in the living or working spaces of an Ohio-class ballistic missile submarine (S1, S2).
 
-Catalog row `mdmc-ssbn737-kentucky-vent-diffuser-cover` in [`../catalog.md`](../catalog.md). Process LPBF (EOS, written '400-1'; likely an EOS M 400-1), material AlSi10Mg. **Fidelity D**: the layout follows the catalog row's description of the USMC photo (not retrieved in this run) and the size is its 5-6 in estimate; every dimension is an estimate.
+Catalog row `mdmc-ssbn737-kentucky-vent-diffuser-cover` in [`../catalog.md`](../catalog.md). Process LPBF (EOS, written '400-1'; likely an EOS M 400-1), material AlSi10Mg. **Fidelity D**: the layout follows the USMC photo 221024-M-ML346-001 (S3), which shows nothing of known size, so the size is the catalog's 5-6 in estimate; every dimension is an estimate.
 
 Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its source), `mdmc-ssbn737-kentucky-vent-diffuser-cover.step` and `mdmc-ssbn737-kentucky-vent-diffuser-cover.stl` (in the [release zip](../README.md#cad-files-step-and-stl); `build.py` regenerates them), [`part.yaml`](part.yaml), [`render.png`](render.png). Rebuild with `python build.py` in the CadQuery environment.
 
@@ -14,6 +14,7 @@ Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its 
 |---|---|---|---|
 | S1 | [Depot tackles supply chain issues with advanced manufacturing](https://seapowermagazine.org/depot-tackles-supply-chain-issues-with-advanced-manufacturing/) (Marine Corps Logistics Command (via Seapower Magazine), 2023-09-06) | copyrighted (reprint of a USMC release) | cover for a ventilation system on USS Kentucky; drawings re-engineered for printing; aluminum, EOS '400-1'; the catalog row describes USMC photo 221024-M-ML346-001 (about 13 covers on a table), which is no longer on this page |
 | S2 | [Depot tackles supply chain issues with advanced manufacturing](https://www.logcom.marines.mil/News/Article/3566744/depot-tackles-supply-chain-issues-with-advanced-manufacturing/) (US Marine Corps Logistics Command, 2023-10-24) | US-gov public domain | the same release (text only on this page) |
+| S3 | [Photo 221024-M-ML346-001: aluminum covers printed by MDMC Production Plant Barstow for USS Kentucky](https://www.logcom.marines.mil/News/Article/3566744/depot-tackles-supply-chain-issues-with-advanced-manufacturing/) (US Marine Corps (media.defense.gov), 2023-10-24) | US-gov public domain | 13 covers on a desk mat, one standing face-up (read for layout; no object of known size) |
 
 No third-party image that is not public domain or openly licensed is committed; such sources are cited above by link and figure.
 
@@ -67,4 +68,4 @@ No dimension is published and the photo the catalog row describes was not on the
 
 ## Notes
 
-If the USMC photo 221024-M-ML346-001 turns up (DVIDS or a USMC page), rescale from it: the covers lie flat on a table, so a known table or hand would fix the diameter.
+Re-checked 2026-12-18: the USMC photo (221024-M-ML346-001, S3) is retrievable from a Wayback copy of the media.defense.gov file. It shows 13 covers fanned out on a desk mat, with one standing face-up: a round cover with a rim, three to four concentric stepped arc louvers, a solid sector, a radial rib and a central hub with a threaded hole, matching the model's layout. Nothing in it has a known size (the desk mat's printed seal is of unknown diameter, no hand or ruler), so the grade stays D. A known size for the mat or the hub screw would fix the scale.

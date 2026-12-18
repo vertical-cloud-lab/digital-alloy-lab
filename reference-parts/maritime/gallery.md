@@ -2,7 +2,7 @@
 
 96 reconstructions of the 96 parts in [`catalog.md`](catalog.md) (issue 574). Each render is our own CadQuery model (isometric view and half section, cut faces orange), not a photo of the part. Click a render for the part's `RECONSTRUCTION.md`: sources, method, every dimension with its source and uncertainty, and how to print it on FT-1.
 
-**Fidelity grades:** A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known dimension; D envelope or plausible shape. Counts: A 0, B 3, C 23, D 70.
+**Fidelity grades:** A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known dimension; D envelope or plausible shape. Counts: A 0, B 3, C 25, D 68.
 
 **FT-1:** 0 fit a bed at full size; the rest list the largest scale that fits and a full-size section that does (beds: T3 plate 112 × 51 mm with 11 mm builds, Ø40 plate with 15 mm builds, Ø25 sleeve; 2 mm margin assumed).
 
@@ -29,6 +29,14 @@ Sources: [S1](https://doi.org/10.3940/rina.icsoti.2010.15) Laser cladding repair
 **Grade C** · WAAM (wire-arc DED) with industrial robotic arms, hybrid wit · NAB (C95800) · 427 × 1344 × 1274 mm · FT-1: 0.026x on T3 · status: Class-approved (Bureau Veritas) and sea-tested; unveiled at  · regulator: Bureau Veritas · [`damen-ramlab-waampeller-stan-tug-1606/`](damen-ramlab-waampeller-stan-tug-1606/RECONSTRUCTION.md)
 
 Sources: [S1](https://www.metal-am.com/worlds-first-metal-additively-manufactured-ship-propeller-nears-completion/) Metal-AM: World's first metal additively manufactured ship propeller nears completion · [S2](https://3dprint.com/195791/3d-printed-waampeller-verified/) 3D printed WAAMpeller verified · [S3](https://3dprintingindustry.com/news/damen-shipyards-group-develop-first-3d-printed-ship-propeller-ramlab-113433/) Damen Shipyards Group develop first 3D printed ship propeller with RAMLAB · [S4](https://www.maritime-executive.com/article/first-class-approved-3d-printed-ships-propeller-unveiled) First class-approved 3D printed ship's propeller unveiled · [S5](https://www.marin.nl/en/publications/the-wageningen-propeller-series) The Wageningen Propeller Series (G. Kuiper)
+
+### Oil scraper for propeller shaft-line bearings of a French Navy frigate, LPBF aluminum (AddUp FormUp 350)
+
+[<img src="french-navy-frigate-shaft-bearing-oil-scraper/render.png" width="640" alt="render of french-navy-frigate-shaft-bearing-oil-scraper">](french-navy-frigate-shaft-bearing-oil-scraper/RECONSTRUCTION.md)
+
+**Grade C** · LPBF [S1] · AlSi10Mg · 127 × 38 × 62 mm · FT-1: 0.29x on T3 · status: tested aboard; AddUp now referenced by the French Navy as a  · regulator: French Navy (SSF), no class society stated · [`french-navy-frigate-shaft-bearing-oil-scraper/`](french-navy-frigate-shaft-bearing-oil-scraper/RECONSTRUCTION.md)
+
+Sources: [S1](https://addupsolutions.com/applications/french-navy-scraper) French Navy oil scraper case study · [S2](https://addupsolutions.com/wp-content/uploads/2023/10/Oil-Scraper-Case-Study_French.pdf) Racleur - Marine, case study (PDF, French)
 
 ### Three-blade 316L replacement propeller, wire-arc printed from a 3D scan (JOME Engineering, Dubai, on a Caracol Vipra AM)
 
@@ -93,14 +101,6 @@ Sources: [S1](https://www1.ru/news/2024/03/26/inzenery-zvezdocki-nacali-pecatat-
 **Grade D** · WAAM (wire-arc DED), large-format robotic system [S1][S2] · NAB (C95800) · 307 × 1190 × 1190 mm · FT-1: 0.036x on T3 · status: class-certified by LR and ABS, reported October 2026 [S1]; 2 · regulator: Lloyd's Register; ABS · [`mencast-waam-bronze-propeller-lr-abs/`](mencast-waam-bronze-propeller-lr-abs/RECONSTRUCTION.md)
 
 Sources: [S1](https://3dprintingindustry.com/news/mencast-marines-waam-propeller-earns-dual-class-certification-255241/) Mencast Marine's WAAM propeller earns dual class certification · [S2](https://ww2.eagle.org/en/newsdetail.500d3be2.html) ABS Sets Sight on Ambitious Project to Class 3D-Printed Propeller · [S3](https://www.marin.nl/en/publications/the-wageningen-propeller-series) The Wageningen Propeller Series (G. Kuiper)
-
-### Oil scraper for propeller shaft-line bearings of a French Navy ship, LPBF aluminum alloy (AddUp)
-
-[<img src="french-navy-frigate-shaft-bearing-oil-scraper/render.png" width="640" alt="render of french-navy-frigate-shaft-bearing-oil-scraper">](french-navy-frigate-shaft-bearing-oil-scraper/RECONSTRUCTION.md)
-
-**Grade D** · LPBF [S1] · AlSi10Mg · 186 × 91 × 36 mm · FT-1: 0.31x on T3 · status: tested aboard; AddUp now referenced by the French Navy as a  · regulator: French Navy (SSF), no class society stated · [`french-navy-frigate-shaft-bearing-oil-scraper/`](french-navy-frigate-shaft-bearing-oil-scraper/RECONSTRUCTION.md)
-
-Sources: [S1](https://addupsolutions.com/applications/french-navy-scraper) French Navy oil scraper case study · [S2](https://addupsolutions.com/wp-content/uploads/2023/10/Oil-Scraper-Case-Study_French.pdf) Oil scraper case study (PDF)
 
 ### Propeller blade demonstrator in aluminum bronze, laser powder DED, conventional and recycled powder (FlexiMan)
 
@@ -577,7 +577,7 @@ Sources: [S1](https://www.sintef.no/contentassets/2b8ec8146d3c4de2a6b0ad8143aa64
 
 [<img src="wilhelmsen-kawasaki-mma-monarch-cooling-water-pipe-connector/render.png" width="640" alt="render of wilhelmsen-kawasaki-mma-monarch-cooling-water-pipe-connector">](wilhelmsen-kawasaki-mma-monarch-cooling-water-pipe-connector/RECONSTRUCTION.md)
 
-**Grade D** · AM (process not stated) [S1][S2] · Bronze (C90300) · 110 × 125 × 125 mm · FT-1: 0.14x on D40 · status: delivered to the vessel, April 2021 [S1][S2] · regulator: none stated (DNV-endorsed QA framework) · [`wilhelmsen-kawasaki-mma-monarch-cooling-water-pipe-connector/`](wilhelmsen-kawasaki-mma-monarch-cooling-water-pipe-connector/RECONSTRUCTION.md)
+**Grade D** · AM (process not stated) [S1][S2] · 316L · 63 × 42 × 37 mm · FT-1: 0.41x on D40 · status: delivered to the vessel, April 2021 [S1][S2] · regulator: none stated (DNV-endorsed QA framework) · [`wilhelmsen-kawasaki-mma-monarch-cooling-water-pipe-connector/`](wilhelmsen-kawasaki-mma-monarch-cooling-water-pipe-connector/RECONSTRUCTION.md)
 
 Sources: [S1](https://3dprint.com/281008/kawasakis-3d-printed-spare-part-flown-to-ship-via-drone/) Kawasaki's 3D printed spare part flown to ship via drone · [S2](https://www.wilhelmsen.com/marine-products/digital-ventures-mp/3d-printing-Offering-A-Stronger-and-More-Resilient-Supply-Chain-for-Spare-Parts/) Wilhelmsen: 3D printing, a stronger and more resilient supply chain for spare parts · [S3](https://www.sintef.no/contentassets/2b8ec8146d3c4de2a6b0ad8143aa6444/namc-2023---wilhelmsen---on-demand-manufacturing-of-spare-parts.pdf) Wilhelmsen, On-demand manufacturing of spare parts (NAMC 2023 slides)
 
@@ -607,6 +607,14 @@ Sources: [S1](https://pressreleases.eagle.org/news/abs-approves-3d-printed-spare
 
 Sources: [S1](https://hii.com/news/hii-additive-manufacturing-virginia-class-submarine-newport-news-shipbuilding-2023/) HII Partners to Advance Additive Manufacturing on a Virginia-Class Submarine · [S2](https://www.nnstogo.com/articles/one-small-part-for-the-virginia-class-submarine-program-one-giant-leap-for-additive-manufacturing/) One Small Part for the Virginia-Class Submarine Program, One Giant Leap for Additive Manuf · [S3](https://www.dvidshub.net/news/556479/navy-expands-3d-printing-frontline-fleet-operations-2025) Navy Expands 3D Printing to Frontline Fleet Operations in 2025
 
+### Mooring bollard, WAAM steel, Port of Rotterdam (RAMLAB, first six installed July 2021)
+
+[<img src="port-of-rotterdam-ramlab-waam-steel-mooring-bollards/render.png" width="640" alt="render of port-of-rotterdam-ramlab-waam-steel-mooring-bollards">](port-of-rotterdam-ramlab-waam-steel-mooring-bollards/RECONSTRUCTION.md)
+
+**Grade C** · Wire arc additive manufacturing (WAAM), robotic welding of l · Low-carbon steel · 850 × 850 × 455 mm · FT-1: 0.03x on D40 · status: Installed: first six installed 9 July 2021, the rest of the  · regulator: none stated · [`port-of-rotterdam-ramlab-waam-steel-mooring-bollards/`](port-of-rotterdam-ramlab-waam-steel-mooring-bollards/RECONSTRUCTION.md)
+
+Sources: [S1](https://www.hellenicshippingnews.com/world-premiere-first-series-of-3d-printed-bollards-in-rotterdam-harbour/) World premiere: first series of 3D-printed bollards in Rotterdam harbour (Port of Rotterda · [S2](https://maritime-executive.com/article/first-3d-printed-bollards-installed-at-rotterdam-as-technology-trial) First 3D-printed bollards installed at Rotterdam as technology trial · [S3](https://3dprinting.com/metal/rotterdam-port-installs-bollards/) Rotterdam port installs 3D printed bollards
+
 ### Fin stabilizer seal housing, USCGC Forward (WMEC 911): stainless steel LPBF (Navy AM Center of Excellence)
 
 [<img src="uscg-wmec911-fin-stabilizer-seal-housing/render.png" width="640" alt="render of uscg-wmec911-fin-stabilizer-seal-housing">](uscg-wmec911-fin-stabilizer-seal-housing/RECONSTRUCTION.md)
@@ -630,14 +638,6 @@ Sources: [S1](https://www.dnv.com/news/2021/keppel-receives-dnv-verification-cer
 **Grade D** · Laser powder bed fusion [S4] · 316L · 70 × 45 × 55 mm · FT-1: 0.33x on D40 · status: Installed on two ships; provisioned [S1] · regulator: NAVSEA · [`nswcpd-amcoe-ddg-hangar-door-prox-switch-bracket/`](nswcpd-amcoe-ddg-hangar-door-prox-switch-bracket/RECONSTRUCTION.md)
 
 Sources: [S1](https://www.dvidshub.net/news/570334/nswcpd-helo-hangar-door-team-earns-navsea-readiness-generation-award) NSWCPD helo hangar door team earns NAVSEA Readiness Generation Award · [S2](https://3dprintingindustry.com/news/interview-why-3d-printing-is-poised-to-accelerate-u-s-navy-shipbuilding-240965/) Interview: why 3D printing is poised to accelerate US Navy shipbuilding · [S3](https://www.navsea.navy.mil/Media/News/Article-View/Article/4213160/nswcpd-honors-employees-at-third-quarter-awards-ceremony/) NSWCPD honors employees at third quarter awards ceremony · [S4](https://news.usni.org/?p=123296) The Navy's Big 3-D Printing Bet
-
-### Mooring bollard, WAAM steel, Port of Rotterdam (RAMLAB, first six installed July 2021)
-
-[<img src="port-of-rotterdam-ramlab-waam-steel-mooring-bollards/render.png" width="640" alt="render of port-of-rotterdam-ramlab-waam-steel-mooring-bollards">](port-of-rotterdam-ramlab-waam-steel-mooring-bollards/RECONSTRUCTION.md)
-
-**Grade D** · Wire arc additive manufacturing (WAAM), robotic welding of l · Low-carbon steel · 450 × 450 × 280 mm · FT-1: 0.054x on D40 · status: Installed: first six installed 9 July 2021, the rest of the  · regulator: none stated · [`port-of-rotterdam-ramlab-waam-steel-mooring-bollards/`](port-of-rotterdam-ramlab-waam-steel-mooring-bollards/RECONSTRUCTION.md)
-
-Sources: [S1](https://www.hellenicshippingnews.com/world-premiere-first-series-of-3d-printed-bollards-in-rotterdam-harbour/) World premiere: first series of 3D-printed bollards in Rotterdam harbour (Port of Rotterda · [S2](https://maritime-executive.com/article/first-3d-printed-bollards-installed-at-rotterdam-as-technology-trial) First 3D-printed bollards installed at Rotterdam as technology trial · [S3](https://3dprinting.com/metal/rotterdam-port-installs-bollards/) Rotterdam port installs 3D printed bollards
 
 ### Fire hose spanner wrench, USS Essex (LHD 2): 4008 aluminum on an ElemX (typical universal hose spanner, size est.)
 
@@ -719,7 +719,7 @@ Sources: [S1](https://www.dvidshub.net/news/476635/3d-printer-solves-engineering
 
 **Grade D** · Laser powder bed fusion (EOS machine) [S1] · AlSi10Mg · 140 × 140 × 18 mm · FT-1: 0.34x on T3 · status: Delivered to TRF Bangor (2023) [S1]; installation not report · regulator: NAVSEA (TRF Bangor) · [`mdmc-ssbn737-kentucky-vent-diffuser-cover/`](mdmc-ssbn737-kentucky-vent-diffuser-cover/RECONSTRUCTION.md)
 
-Sources: [S1](https://seapowermagazine.org/depot-tackles-supply-chain-issues-with-advanced-manufacturing/) Depot tackles supply chain issues with advanced manufacturing · [S2](https://www.logcom.marines.mil/News/Article/3566744/depot-tackles-supply-chain-issues-with-advanced-manufacturing/) Depot tackles supply chain issues with advanced manufacturing
+Sources: [S1](https://seapowermagazine.org/depot-tackles-supply-chain-issues-with-advanced-manufacturing/) Depot tackles supply chain issues with advanced manufacturing · [S2](https://www.logcom.marines.mil/News/Article/3566744/depot-tackles-supply-chain-issues-with-advanced-manufacturing/) Depot tackles supply chain issues with advanced manufacturing · [S3](https://www.logcom.marines.mil/News/Article/3566744/depot-tackles-supply-chain-issues-with-advanced-manufacturing/) Photo 221024-M-ML346-001: aluminum covers printed by MDMC Production Plant Barstow for USS
 
 
 ## offshore-topside

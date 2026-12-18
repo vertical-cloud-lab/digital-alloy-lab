@@ -1,15 +1,15 @@
 slug: wilhelmsen-kawasaki-mma-monarch-cooling-water-pipe-connector
 part: Cooling water pipe connector, Kawasaki engine on an MMA Offshore vessel (Wilhelmsen printed spare)
 catalog_id: wilhelmsen-kawasaki-mma-monarch-cooling-water-pipe-connector
-generated_utc: '2026-12-17T22:59:38Z'
+generated_utc: '2026-12-18T03:05:52Z'
 fidelity:
   grade: D
-  reason: the sources show a photo of the connector but give no dimension, process or material; the form is a typical
-    short flanged cooling-water connector at DN50 size.
+  reason: the photo (S1) gives the form and its proportions as ratios, but nothing in it has a known size and no
+    dimension, material or process is published, so the absolute size (a DN25 spigot) is an estimate.
   scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
     dimension; D envelope or plausible shape
-process: AM (process not stated)
-material: Bronze (C90300)
+process: AM, metal (process not stated; the as-built flange and machined spigot suggest laser powder bed fusion)
+material: 316L
 sources:
   S1:
     title: Kawasaki's 3D printed spare part flown to ship via drone
@@ -17,7 +17,9 @@ sources:
     date: '2021-04-27'
     url: https://3dprint.com/281008/kawasakis-3d-printed-spare-part-flown-to-ship-via-drone/
     license: copyrighted, cited only
-    used_for: photo 'The 3D printed cooling water pipe connector' (credit Wilhelmsen); no dimensions
+    used_for: 'photo ''The 3D printed cooling water pipe connector'' (credit Wilhelmsen, 1000 x 750 px): an oval
+      two-bolt flange, a round spigot with two O-ring grooves near its machined end and a small hole in the end
+      face, on a white surface; no dimensions and no object of known size'
   S2:
     title: 'Wilhelmsen: 3D printing, a stronger and more resilient supply chain for spare parts'
     org: Wilhelmsen
@@ -33,107 +35,111 @@ sources:
     license: copyrighted, cited only
     used_for: 'slide 3: obsolete legacy part with a 135-day lead time'
 dimensions:
-  L:
-    value: 110.0
+  spigot_d:
+    value: 33.7
     unit: mm
-    source: 'est.: a connector between two engine cooling-water pipes; no size published'
+    source: 'est.: DN25 pipe OD (ASME B36.10) as the size of a small engine cooling-water connection; S1 gives no
+      scale'
     uncertainty: +-40 %
-  pipe_od:
-    value: 60.3
+  flange_l:
+    value: 63.0
     unit: mm
-    source: 'est.: DN50 pipe (ASME B36.10, 2 in), a usual cooling-water line on a medium-speed engine'
-    uncertainty: +-30 %
-  bore:
-    value: 46.0
+    source: 'S1 photo: flange length about 1.9 x the spigot diameter (perspective-reduced)'
+    uncertainty: +-40 %
+  boss_d:
+    value: 15.5
     unit: mm
-    source: 'est.: pipe OD less two 7 mm walls'
-    uncertainty: +-30 %
-  fl_od:
-    value: 125.0
+    source: 'S1 photo: bolt boss about 0.46 x the spigot diameter'
+    uncertainty: +-40 %
+  hole_d:
+    value: 7.4
     unit: mm
-    source: 'est.: DN50 PN10 flange OD per EN 1092-1 (165 mm) reduced to a compact 125 mm connector flange'
-    uncertainty: +-30 %
-  fl_t:
-    value: 14.0
+    source: 'S1 photo: bolt hole about 0.22 x the spigot diameter'
+    uncertainty: +-40 %
+  flange_t:
+    value: 7.0
     unit: mm
-    source: 'est.: flange thickness'
-    uncertainty: +-30 %
-  bc:
-    value: 95.0
+    source: 'S1 photo: flange thickness about 0.2 x the spigot diameter'
+    uncertainty: +-40 %
+  spigot_len:
+    value: 30.0
     unit: mm
-    source: 'est.: bolt circle for the 125 mm flange'
-    uncertainty: +-20 %
-  bolt:
-    value: 13.5
+    source: 'S1 photo: spigot stands about 0.9 x its diameter off the flange face'
+    uncertainty: +-40 %
+  groove_w:
+    value: 2.4
     unit: mm
-    source: 'est.: four M12 clearance holes'
-    uncertainty: +-10 %
-  body_od:
-    value: 70.0
+    source: 'S1 photo: two O-ring grooves, each about 0.07 x the spigot diameter wide'
+    uncertainty: +-40 %
+  groove_depth:
+    value: 1.8
     unit: mm
-    source: 'est.: connector body OD with a 12 mm wall'
-    uncertainty: +-30 %
-  mid_od:
-    value: 90.0
+    source: 'S1 photo: groove depth, shallow'
+    uncertainty: +-50 %
+  end_hole:
+    value: 5.4
     unit: mm
-    source: 'est.: a raised central bead (sensor or drain boss, assumed)'
-    uncertainty: +-30 %
+    source: 'S1 photo: small hole in the end face, about 0.16 x the spigot diameter'
+    uncertainty: +-40 %
 plausible_features:
-- flanged two-way connector, DN50 class
-- a central bead with a small port
-- bronze as the alloy (not stated; the row notes the part may not be metal)
+- a DN25-class spigot of 33.7 mm
+- the blind end-face hole depth and whether it opens into the part
+- stainless steel 316L (the surface looks like stainless; not stated)
+- flange thickness and the fillets between flange and spigot
 pins_down:
 - a printed cooling water pipe connector, a legacy part with a 135-day lead time, delivered by drone to a vessel
   in 2021 (S1, S3)
+- oval two-bolt flange, a round spigot with two O-ring grooves and a small hole in its end face (S1 photo)
 still_guessed:
-- all dimensions
+- absolute size
 - material and process
-- flange or threaded ends
+- the inside (bore, how the end-face hole connects)
 model:
   bbox_mm:
-  - 110.0
-  - 124.961
-  - 125.0
-  volume_mm3: 525027.2
+  - 63.0
+  - 41.7
+  - 37.0
+  volume_mm3: 36587.1
   valid_solid: true
-  mass_g_in_original_material: 4620.2
-  mass_g_in_AlSi10Mg: 1401.8
-  stl_triangles: 4144
+  mass_g_in_original_material: 290.9
+  mass_g_in_AlSi10Mg: 97.7
+  stl_triangles: 2484
 ft1:
   beds:
     T3 (112 x 51 mm, 11 mm tall):
-      scale: 0.1
-      up_axis: x
+      scale: 0.2973
+      up_axis: z
       turn_deg: 0.0
       footprint_mm:
-      - 124.96
-      - 125.0
-      height_mm: 110.0
+      - 63.0
+      - 41.7
+      height_mm: 37.0
       fits_full_size: false
     D40 (39.8 mm, 15 mm tall):
-      scale: 0.1364
-      up_axis: x
-      footprint_dia_mm: 125.0
-      height_mm: 110.0
+      scale: 0.4054
+      up_axis: z
+      footprint_dia_mm: 63.0
+      height_mm: 37.0
       fits_full_size: false
     D25 (24.8 mm, 15 mm tall):
-      scale: 0.1364
-      up_axis: x
-      footprint_dia_mm: 125.0
-      height_mm: 110.0
+      scale: 0.3302
+      up_axis: z
+      footprint_dia_mm: 63.0
+      height_mm: 37.0
       fits_full_size: false
   margin_mm: 2.0
   fits_full_size_on: []
   best_bed: D40 (39.8 mm, 15 mm tall)
-  best_scale: 0.1364
+  best_scale: 0.4054
   fine_features:
   - none flagged
-  verdict: does not fit full size; best is 0.136x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+  verdict: does not fit full size; best is 0.405x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
 files:
   step: wilhelmsen-kawasaki-mma-monarch-cooling-water-pipe-connector.step
   stl: wilhelmsen-kawasaki-mma-monarch-cooling-water-pipe-connector.stl
   render: render.png
-notes: The row flags that the material is not stated and may not be metal; the model assumes bronze for the density
-  only.
-section_suggestion: the whole connector at 0.3x fits D40 (36 mm long), or a full-size 11 mm slice through one flange
-  and the pipe wall on T3
+notes: 'Earlier versions drew a DN50 four-bolt tube; the photo (S1) shows an oval two-bolt flange with an O-ring
+  spigot. The row''s note that the material may not be metal still stands: the part in the photo is silvery, likely
+  stainless.'
+section_suggestion: the whole connector (63 x 42 x 37 mm) fits D40 only at about 0.4x; a full-size 11 mm slice through
+  the flange and the spigot base fits T3

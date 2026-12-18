@@ -1,11 +1,11 @@
 slug: mdmc-ssbn737-kentucky-vent-diffuser-cover
 part: 'Louvered ventilation cover (diffuser), USS Kentucky (SSBN 737): aluminum LPBF, MDMC Production Plant Barstow'
 catalog_id: mdmc-ssbn737-kentucky-vent-diffuser-cover
-generated_utc: '2026-12-17T22:27:44Z'
+generated_utc: '2026-12-18T03:07:54Z'
 fidelity:
   grade: D
-  reason: the layout follows the catalog row's description of the USMC photo (not retrieved in this run) and the
-    size is its 5-6 in estimate; every dimension is an estimate.
+  reason: the layout follows the USMC photo 221024-M-ML346-001 (S3), which shows nothing of known size, so the size
+    is the catalog's 5-6 in estimate; every dimension is an estimate.
   scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
     dimension; D envelope or plausible shape
 process: LPBF (EOS, written '400-1'; likely an EOS M 400-1)
@@ -27,6 +27,13 @@ sources:
     url: https://www.logcom.marines.mil/News/Article/3566744/depot-tackles-supply-chain-issues-with-advanced-manufacturing/
     license: US-gov public domain
     used_for: the same release (text only on this page)
+  S3:
+    title: 'Photo 221024-M-ML346-001: aluminum covers printed by MDMC Production Plant Barstow for USS Kentucky'
+    org: US Marine Corps (media.defense.gov)
+    date: '2023-10-24'
+    url: https://www.logcom.marines.mil/News/Article/3566744/depot-tackles-supply-chain-issues-with-advanced-manufacturing/
+    license: US-gov public domain
+    used_for: 13 covers on a desk mat, one standing face-up (read for layout; no object of known size)
 dimensions:
   od:
     value: 139.7
@@ -136,7 +143,11 @@ files:
   step: mdmc-ssbn737-kentucky-vent-diffuser-cover.step
   stl: mdmc-ssbn737-kentucky-vent-diffuser-cover.stl
   render: render.png
-notes: 'If the USMC photo 221024-M-ML346-001 turns up (DVIDS or a USMC page), rescale from it: the covers lie flat
-  on a table, so a known table or hand would fix the diameter.'
+notes: 'Re-checked 2026-12-18: the USMC photo (221024-M-ML346-001, S3) is retrievable from a Wayback copy of the
+  media.defense.gov file. It shows 13 covers fanned out on a desk mat, with one standing face-up: a round cover
+  with a rim, three to four concentric stepped arc louvers, a solid sector, a radial rib and a central hub with
+  a threaded hole, matching the model''s layout. Nothing in it has a known size (the desk mat''s printed seal is
+  of unknown diameter, no hand or ruler), so the grade stays D. A known size for the mat or the hub screw would
+  fix the scale.'
 section_suggestion: the whole cover (140 mm) is too wide for T3; a full-size 100 x 45 mm segment of the louvered
   half (11 mm of its 18 mm depth, or the full depth at 0.6x) fits T3

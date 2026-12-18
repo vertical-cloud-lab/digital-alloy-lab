@@ -21,6 +21,9 @@ S = [
     Source("S2", "Depot tackles supply chain issues with advanced manufacturing", "US Marine Corps Logistics Command", "2023-10-24",
            "https://www.logcom.marines.mil/News/Article/3566744/depot-tackles-supply-chain-issues-with-advanced-manufacturing/",
            "US-gov public domain", "the same release (text only on this page)"),
+    Source("S3", "Photo 221024-M-ML346-001: aluminum covers printed by MDMC Production Plant Barstow for USS Kentucky", "US Marine Corps (media.defense.gov)",
+           "2023-10-24", "https://www.logcom.marines.mil/News/Article/3566744/depot-tackles-supply-chain-issues-with-advanced-manufacturing/",
+           "US-gov public domain", "13 covers on a desk mat, one standing face-up (read for layout; no object of known size)"),
 ]
 d = {
     "od": Dim(5.5 * IN, "est.: catalog row reads the photo as about 5-6 in across (not scaled here)", "+-15 mm"),
@@ -60,8 +63,8 @@ part = Part(
     material="AlSi10Mg",
     process="LPBF (EOS, written '400-1'; likely an EOS M 400-1)",
     grade="D",
-    grade_reason="the layout follows the catalog row's description of the USMC photo (not retrieved in this run) and the size "
-                 "is its 5-6 in estimate; every dimension is an estimate.",
+    grade_reason="the layout follows the USMC photo 221024-M-ML346-001 (S3), which shows nothing of known size, so the "
+                 "size is the catalog's 5-6 in estimate; every dimension is an estimate.",
     plausible=["140 mm OD, 18 mm deep, 7 mm rim", "four 45 deg concentric louvers on one half, a 3 mm solid plate on the other",
                "M6 tapped hole in a 20 mm hub; 3 mm web", "AlSi10Mg (S1: aluminum)"],
     pins_down=["round aluminum cover with a solid half and a half of concentric arc louvers, a center hub with a tapped hole and "
@@ -80,8 +83,10 @@ part = Part(
     print_note="140 x 140 x 18 mm: wider than T3 and taller than its 11 mm. The whole cover fits at about 0.33x on D40 or "
                "0.6x on T3 laid flat; a full-size segment of the louvered half tests 1.8 mm louvers at 45 deg, printable "
                "without supports if the louvers are oriented toward the build direction.",
-    notes="If the USMC photo 221024-M-ML346-001 turns up (DVIDS or a USMC page), rescale from it: the covers lie flat on a "
-          "table, so a known table or hand would fix the diameter.",
+    notes="Re-checked 2026-12-18: the USMC photo (221024-M-ML346-001, S3) is retrievable from a Wayback copy of the media.defense.gov file. It shows "
+          "13 covers fanned out on a desk mat, with one standing face-up: a round cover with a rim, three to four concentric stepped arc louvers, "
+          "a solid sector, a radial rib and a central hub with a threaded hole, matching the model's layout. Nothing in it has a known size (the "
+          "desk mat's printed seal is of unknown diameter, no hand or ruler), so the grade stays D. A known size for the mat or the hub screw would fix the scale.",
 )
 if __name__ == "__main__":
     finish(part, SHAPE, HERE, tol=0.05, angtol=0.2)

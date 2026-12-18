@@ -1,12 +1,12 @@
 slug: port-of-rotterdam-ramlab-waam-steel-mooring-bollards
 part: Mooring bollard, WAAM steel, Port of Rotterdam (RAMLAB, first six installed July 2021)
 catalog_id: port-of-rotterdam-ramlab-waam-steel-mooring-bollards
-generated_utc: '2026-12-17T23:18:14Z'
+generated_utc: '2026-12-18T03:10:15Z'
 fidelity:
-  grade: D
-  reason: the press photo (S2) shows the base plate, its four corner holes and the column at an oblique angle, with
-    gloved hands as the only scale (no stated dimension), and the head is hidden under a protective wrap; so the
-    size and the head are estimates for a small quay bollard, and only the proportions come from the photo.
+  grade: C
+  reason: the column, plate, holes and foot fillet are scaled from the press photo (S2) at about 4.0 mm/px, a scale
+    taken from the 90 mm yellow lifting sling, a work glove and a hard hat that agree to about 15 % (+-20 % overall);
+    the head is hidden under a protective wrap, so its shape and thickness, and the wall, are estimates.
   scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
     dimension; D envelope or plausible shape
 process: 'Wire arc additive manufacturing (WAAM): robotic welding of layers deposited on top of each other (S1)'
@@ -29,7 +29,8 @@ sources:
     license: 'copyrighted, cited only (photo: Port of Rotterdam Authority)'
     used_for: 'the press photo (643 x 361 px) of a bollard being set on the quay by two workers: the square black
       base plate with four corner holes, the round column with a fillet at its foot, the head under a white protective
-      wrap; first six of a series of twelve'
+      wrap; first six of a series of twelve; scale from the yellow 90 mm sling, a work glove and a hard hat in the
+      picture'
   S3:
     title: Rotterdam port installs 3D printed bollards
     org: 3DPrinting.com
@@ -39,130 +40,129 @@ sources:
     used_for: the same project and photo; gives the series as eleven
 dimensions:
   col_d:
-    value: 185.0
+    value: 360.0
     unit: mm
-    source: 'S2 photo: column about 91 px across at about 2.0 mm/px (glove as scale)'
-    uncertainty: +-40 mm
+    source: 'S2 photo: column about 91 px across at about 4.0 mm/px (sling, glove and hard hat as scale)'
+    uncertainty: +-70 mm
   col_h:
-    value: 170.0
+    value: 300.0
     unit: mm
-    source: 'S2 photo: about 75 px of column show between the plate and the wrapped head, and the wrap hides its
-      top'
-    uncertainty: +-40 mm
+    source: 'S2 photo: about 75 px of column show between the plate and the wrapped head at 4.0 mm/px; the wrap
+      hides its top'
+    uncertainty: +-60 mm
   plate:
-    value: 450.0
+    value: 850.0
     unit: mm
-    source: 'S2 photo: the plate''s right-hand edge, the least foreshortened, is about 2.3 column diameters long,
-      about 2.4 allowing for its angle'
-    uncertainty: +-80 mm
+    source: 'S2 photo: the plate''s front edge is about 213 px (2.4 column diameters), 4.0 mm/px'
+    uncertainty: +-150 mm
   plate_t:
-    value: 30.0
+    value: 40.0
     unit: mm
-    source: 'S2 photo: the plate''s side face is about 10-15 px tall at the near corner'
-    uncertainty: +-10 mm
+    source: 'S2 photo: the plate''s side face is about 10 px tall at the near corner, 4.0 mm/px'
+    uncertainty: +-12 mm
   hole_d:
-    value: 50.0
+    value: 120.0
     unit: mm
-    source: 'S2 photo: the corner holes are about a quarter of the column''s width across (long axis of the right-hand
-      hole''s ellipse); fits anchor bolts of about M42 (est.)'
-    uncertainty: +-15 mm
+    source: 'S2 photo: the right-hand corner hole''s long axis is about 30 px at 4.0 mm/px (a third of the column''s
+      width); a very large hole, so it may be a sleeve or pocket rather than a bolt hole'
+    uncertainty: +-30 mm
   hole_in:
-    value: 60.0
+    value: 140.0
     unit: mm
     source: 'S2 photo: hole centers a little more than a hole diameter in from both edges'
-    uncertainty: +-20 mm
+    uncertainty: +-35 mm
   head_d:
-    value: 280.0
+    value: 540.0
     unit: mm
-    source: 'S2 photo: the white wrap over the head is about 1.5 column diameters across; the head inside it is
-      assumed to fill it'
-    uncertainty: +-50 mm
+    source: 'S2 photo: the white wrap over the head is about 1.5 column diameters across (about 142 px); the head
+      inside it is assumed to fill it'
+    uncertainty: +-90 mm
   head_h:
-    value: 70.0
+    value: 100.0
     unit: mm
-    source: 'est.: mushroom head of a small quay bollard, about 0.4 of the column diameter thick; the wrap is about
-      25-35 px thick at its front edge'
-    uncertainty: +-25 mm
+    source: 'est.: mushroom head of a quay bollard; the wrap is about 30 px (120 mm) thick at its front edge and
+      includes padding'
+    uncertainty: +-35 mm
   head_r:
-    value: 20.0
+    value: 30.0
     unit: mm
     source: 'est.: rounded head edge, so mooring lines are not cut'
-    uncertainty: +-10 mm
+    uncertainty: +-12 mm
   dome:
-    value: 10.0
-    unit: mm
-    source: 'est.: shallow crown on the head (sheds water)'
-    uncertainty: +-10 mm
-  foot_r:
     value: 15.0
     unit: mm
-    source: 'S2 photo: a fillet ring at the column foot, about 6-8 px tall'
-    uncertainty: +-5 mm
+    source: 'est.: shallow crown on the head (sheds water)'
+    uncertainty: +-12 mm
+  foot_r:
+    value: 28.0
+    unit: mm
+    source: 'S2 photo: a fillet ring at the column foot, about 7 px tall at 4.0 mm/px'
+    uncertainty: +-10 mm
   neck_r:
-    value: 12.0
+    value: 20.0
     unit: mm
     source: 'est.: radius under the head, where the line bears'
-    uncertainty: +-6 mm
+    uncertainty: +-8 mm
   wall:
-    value: 20.0
+    value: 30.0
     unit: mm
     source: 'est.: hollow column, as cast bollards are (filled with concrete on site) and as WAAM builds walls;
       not visible'
-    uncertainty: +-10 mm
+    uncertainty: +-12 mm
 plausible_features:
-- a mushroom head 280 mm across and 70 mm thick (hidden under the wrap in S2)
-- a hollow column with a 20 mm wall, open through the plate for concrete fill (not visible)
+- a mushroom head about 540 mm across and 100 mm thick (hidden under the wrap in S2)
+- a hollow column with a 30 mm wall, open through the plate for concrete fill (not visible)
 - low-carbon steel (S1 says only 'steel'; WAAM steel wire of the ER70S-6 class is typical, est.)
 pins_down:
 - a square base plate with four corner bolt holes, a round column with a fillet at its foot, and a head wider than
   the column (S2 photo)
 - WAAM steel, installed on a working quay, tested against cast steel (S1)
 still_guessed:
-- absolute size (from the glove width)
+- absolute size to +-20 % (sling, glove and hard hat as scale)
 - head shape
 - whether the plate is printed or a cut plate the column is printed onto
 - the wall and the inside
 - steel grade and load rating
 model:
   bbox_mm:
-  - 450.0
-  - 450.0
-  - 280.0
-  volume_mm3: 11379245.4
+  - 850.0
+  - 850.0
+  - 455.0
+  volume_mm3: 56803839.4
   valid_solid: true
-  mass_g_in_original_material: 89327.1
-  mass_g_in_AlSi10Mg: 30382.6
+  mass_g_in_original_material: 445910.1
+  mass_g_in_AlSi10Mg: 151666.3
   stl_triangles: 4947
 ft1:
   beds:
     T3 (112 x 51 mm, 11 mm tall):
-      scale: 0.0393
+      scale: 0.0242
       up_axis: z
       turn_deg: 0.0
       footprint_mm:
-      - 450.0
-      - 450.0
-      height_mm: 280.0
+      - 850.0
+      - 850.0
+      height_mm: 455.0
       fits_full_size: false
     D40 (39.8 mm, 15 mm tall):
-      scale: 0.0536
+      scale: 0.0298
       up_axis: z
-      footprint_dia_mm: 636.4
-      height_mm: 280.0
+      footprint_dia_mm: 1202.08
+      height_mm: 455.0
       fits_full_size: false
     D25 (24.8 mm, 15 mm tall):
-      scale: 0.0333
+      scale: 0.0176
       up_axis: x
-      footprint_dia_mm: 471.53
-      height_mm: 450.0
+      footprint_dia_mm: 866.88
+      height_mm: 850.0
       fits_full_size: false
   margin_mm: 2.0
   fits_full_size_on: []
   best_bed: D40 (39.8 mm, 15 mm tall)
-  best_scale: 0.0536
+  best_scale: 0.0298
   fine_features:
   - none flagged
-  verdict: does not fit full size; best is 0.0536x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+  verdict: does not fit full size; best is 0.0298x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
 files:
   step: port-of-rotterdam-ramlab-waam-steel-mooring-bollards.step
   stl: port-of-rotterdam-ramlab-waam-steel-mooring-bollards.stl
@@ -170,5 +170,5 @@ files:
 notes: 'No dimension, mass, steel grade or load rating is published. The bollard shape is a copy of the cast one,
   to be redesigned for AM later (S1 notes). The sources disagree on the series size: twelve (S1, S2) or eleven (S3).
   Port equipment, in scope as ship-handling equipment. Photo credit: Port of Rotterdam Authority.'
-section_suggestion: a vertical slab through the head, the column wall and the plate at about 0.25x (108 x 47 mm
+section_suggestion: a vertical slab through the head, the column wall and the plate at about 0.12x (108 x 47 mm
   on T3, 11 mm thick), to show the wall and the fillets

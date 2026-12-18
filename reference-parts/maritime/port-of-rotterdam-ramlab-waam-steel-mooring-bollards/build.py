@@ -1,9 +1,10 @@
 """Mooring bollard printed in steel by wire arc additive manufacturing (WAAM) at RAMLAB for the Port of Rotterdam
 Authority: the first six of a series of eleven or twelve were installed on the new Sleepboothaven quay at Heijplaat on
-9 July 2021, after external tests judged them at least equal to cast steel ones. Grade D: the press photo shows the
-square base plate with four corner holes and a round column at an oblique angle, with gloved hands as the only scale,
-and the head is hidden under a protective wrap, so the size and the head are estimates and the proportions come from
-the photo. The first design copies the cast bollard's shape. Issue 574. Run with the CadQuery env: python build.py"""
+9 July 2021, after external tests judged them at least equal to cast steel ones. Grade C: the press photo shows the square base plate with four corner holes and a round column with the head under a
+protective wrap; its scale (about 4.0 mm/px) is taken from three things in the picture that agree to about 15 %: the
+yellow lifting sling (a 3 t flat sling is 90 mm wide), the length of the work glove on the right hand and the length of
+a hard hat. The head is hidden under the wrap, so its shape is an estimate. The first design copies the cast bollard's
+shape. Issue 574. Run with the CadQuery env: python build.py"""
 import sys
 from pathlib import Path
 
@@ -24,35 +25,37 @@ S = [
            "copyrighted, cited only (photo: Port of Rotterdam Authority)",
            "the press photo (643 x 361 px) of a bollard being set on the quay by two workers: the square black base plate "
            "with four corner holes, the round column with a fillet at its foot, the head under a white protective wrap; "
-           "first six of a series of twelve"),
+           "first six of a series of twelve; scale from the yellow 90 mm sling, a work glove and a hard hat in the picture"),
     Source("S3", "Rotterdam port installs 3D printed bollards", "3DPrinting.com", "2021-07-12",
            "https://3dprinting.com/metal/rotterdam-port-installs-bollards/", "copyrighted, cited only",
            "the same project and photo; gives the series as eleven"),
 ]
-# Photo readings (S2, 643 x 361 px; a 3x crop of the bollard region was read): the column is about 91 px across;
-# the gloved hand resting on its head (an adult work glove, about 95 mm across the knuckles) is about 47 px across,
-# about 2.0 mm/px at the column's depth. The camera looks down at about 18 degrees (the column's top and foot
-# ellipses are about 0.31 as tall as they are wide), so vertical lengths are nearly true.
+# Photo readings (S2, 643 x 361 px, read in a 4x crop). Scale about 4.0 mm/px (+-20 %) at the column, from: the yellow
+# flat lifting sling (20 px wide; EN 1492-1 colors yellow = 3 t, 90 mm wide, so 4.5 mm/px), the gray work glove on the
+# right hand (about 57 px from wrist to fingertips, a glove about 230 mm long, so 4.0 mm/px) and the hard hat of the
+# right worker (about 61 px long, a hard hat about 270 mm long, so 4.4 mm/px; foreshortened). The first run took the
+# glove as 47 px across the knuckles at 95 mm (2.0 mm/px); the three references above disagree with that by a factor of 2.
+# The camera looks down at about 18 degrees (the column's top and foot ellipses are about 0.31 as tall as they are
+# wide), so vertical lengths are nearly true.
 d = {
-    "col_d": Dim(185.0, "S2 photo: column about 91 px across at about 2.0 mm/px (glove as scale)", "+-40 mm"),
-    "col_h": Dim(170.0, "S2 photo: about 75 px of column show between the plate and the wrapped head, and the wrap hides "
-                        "its top", "+-40 mm"),
-    "plate": Dim(450.0, "S2 photo: the plate's right-hand edge, the least foreshortened, is about 2.3 column diameters "
-                        "long, about 2.4 allowing for its angle", "+-80 mm"),
-    "plate_t": Dim(30.0, "S2 photo: the plate's side face is about 10-15 px tall at the near corner", "+-10 mm"),
-    "hole_d": Dim(50.0, "S2 photo: the corner holes are about a quarter of the column's width across (long axis of the "
-                        "right-hand hole's ellipse); fits anchor bolts of about M42 (est.)", "+-15 mm"),
-    "hole_in": Dim(60.0, "S2 photo: hole centers a little more than a hole diameter in from both edges", "+-20 mm"),
-    "head_d": Dim(280.0, "S2 photo: the white wrap over the head is about 1.5 column diameters across; the head inside "
-                         "it is assumed to fill it", "+-50 mm"),
-    "head_h": Dim(70.0, "est.: mushroom head of a small quay bollard, about 0.4 of the column diameter thick; the wrap "
-                        "is about 25-35 px thick at its front edge", "+-25 mm"),
-    "head_r": Dim(20.0, "est.: rounded head edge, so mooring lines are not cut", "+-10 mm"),
-    "dome": Dim(10.0, "est.: shallow crown on the head (sheds water)", "+-10 mm"),
-    "foot_r": Dim(15.0, "S2 photo: a fillet ring at the column foot, about 6-8 px tall", "+-5 mm"),
-    "neck_r": Dim(12.0, "est.: radius under the head, where the line bears", "+-6 mm"),
-    "wall": Dim(20.0, "est.: hollow column, as cast bollards are (filled with concrete on site) and as WAAM builds "
-                      "walls; not visible", "+-10 mm"),
+    "col_d": Dim(360.0, "S2 photo: column about 91 px across at about 4.0 mm/px (sling, glove and hard hat as scale)", "+-70 mm"),
+    "col_h": Dim(300.0, "S2 photo: about 75 px of column show between the plate and the wrapped head at 4.0 mm/px; the wrap "
+                        "hides its top", "+-60 mm"),
+    "plate": Dim(850.0, "S2 photo: the plate's front edge is about 213 px (2.4 column diameters), 4.0 mm/px", "+-150 mm"),
+    "plate_t": Dim(40.0, "S2 photo: the plate's side face is about 10 px tall at the near corner, 4.0 mm/px", "+-12 mm"),
+    "hole_d": Dim(120.0, "S2 photo: the right-hand corner hole's long axis is about 30 px at 4.0 mm/px (a third of the "
+                         "column's width); a very large hole, so it may be a sleeve or pocket rather than a bolt hole", "+-30 mm"),
+    "hole_in": Dim(140.0, "S2 photo: hole centers a little more than a hole diameter in from both edges", "+-35 mm"),
+    "head_d": Dim(540.0, "S2 photo: the white wrap over the head is about 1.5 column diameters across (about 142 px); "
+                         "the head inside it is assumed to fill it", "+-90 mm"),
+    "head_h": Dim(100.0, "est.: mushroom head of a quay bollard; the wrap is about 30 px (120 mm) thick at its front edge "
+                         "and includes padding", "+-35 mm"),
+    "head_r": Dim(30.0, "est.: rounded head edge, so mooring lines are not cut", "+-12 mm"),
+    "dome": Dim(15.0, "est.: shallow crown on the head (sheds water)", "+-12 mm"),
+    "foot_r": Dim(28.0, "S2 photo: a fillet ring at the column foot, about 7 px tall at 4.0 mm/px", "+-10 mm"),
+    "neck_r": Dim(20.0, "est.: radius under the head, where the line bears", "+-8 mm"),
+    "wall": Dim(30.0, "est.: hollow column, as cast bollards are (filled with concrete on site) and as WAAM builds "
+                      "walls; not visible", "+-12 mm"),
 }
 v = lambda k: float(d[k].value)
 Rc, Hc, Rh, hh, re_, rf, rn = v("col_d") / 2, v("col_h"), v("head_d") / 2, v("head_h"), v("head_r"), v("foot_r"), v("neck_r")
@@ -90,33 +93,34 @@ part = Part(
     catalog_id="port-of-rotterdam-ramlab-waam-steel-mooring-bollards",
     material="Low-carbon steel",
     process="Wire arc additive manufacturing (WAAM): robotic welding of layers deposited on top of each other (S1)",
-    grade="D",
-    grade_reason="the press photo (S2) shows the base plate, its four corner holes and the column at an oblique angle, "
-                 "with gloved hands as the only scale (no stated dimension), and the head is hidden under a protective "
-                 "wrap; so the size and the head are estimates for a small quay bollard, and only the proportions come "
-                 "from the photo.",
-    plausible=["a mushroom head 280 mm across and 70 mm thick (hidden under the wrap in S2)",
-               "a hollow column with a 20 mm wall, open through the plate for concrete fill (not visible)",
+    grade="C",
+    grade_reason="the column, plate, holes and foot fillet are scaled from the press photo (S2) at about 4.0 mm/px, a scale "
+                 "taken from the 90 mm yellow lifting sling, a work glove and a hard hat that agree to about 15 % (+-20 % "
+                 "overall); the head is hidden under a protective wrap, so its shape and thickness, and the wall, are estimates.",
+    plausible=["a mushroom head about 540 mm across and 100 mm thick (hidden under the wrap in S2)",
+               "a hollow column with a 30 mm wall, open through the plate for concrete fill (not visible)",
                "low-carbon steel (S1 says only 'steel'; WAAM steel wire of the ER70S-6 class is typical, est.)"],
     pins_down=["a square base plate with four corner bolt holes, a round column with a fillet at its foot, and a head "
                "wider than the column (S2 photo)", "WAAM steel, installed on a working quay, tested against cast steel "
                "(S1)"],
-    still_guessed=["absolute size (from the glove width)", "head shape", "whether the plate is printed or a cut plate the "
+    still_guessed=["absolute size to +-20 % (sling, glove and hard hat as scale)", "head shape", "whether the plate is printed or a cut plate the "
                    "column is printed onto", "the wall and the inside", "steel grade and load rating"],
-    min_wall=20.0, min_hole=50.0,
+    min_wall=30.0, min_hole=120.0,
     section_axis="y", section_at=0.0, view=(1.0, -1.1, 0.75),
     role="A quay bollard: the steel post on the quay edge that vessels' mooring lines are made fast to. It carries the "
          "line pull, sideways and upward, into the quay through its base plate and anchor bolts. These moor vessels "
          "for a marine contractor at the new Sleepboothaven quay (S1).",
-    method="S2's photo was read in a 3x crop. The gloved hand on the head (about 95 mm across the knuckles, about 47 px) "
-           "gives about 2.0 mm/px at the column, so the column is about 185 mm across; the plate, holes and column "
-           "height are scaled from it as ratios. The camera looks down only about 18 degrees, so heights are nearly "
-           "true. The head is hidden under a white protective wrap about 1.5 column diameters across, so it is modeled "
-           "as the mushroom head of a typical small quay bollard. The column is hollow and open through the plate, as "
-           "a cast bollard's is for concrete fill (est.).",
-    section_suggestion="a vertical slab through the head, the column wall and the plate at about 0.25x (108 x 47 mm on "
+    method="S2's photo was read in a 4x crop. Scale: the yellow flat sling (20 px, a 3 t sling is 90 mm: 4.5 mm/px), the gray work "
+           "glove on the right hand (57 px, about 230 mm long: 4.0 mm/px) and the right worker's hard hat (61 px, about 270 mm: "
+           "4.4 mm/px) give about 4.0 mm/px at the column, so the column is about 360 mm across; the plate (2.4 column "
+           "diameters, about 850 mm), the holes (about 120 mm) and the column height (about 300 mm) are scaled from it. An earlier "
+           "version read the glove as 47 px across at 95 mm (2.0 mm/px), which the sling and hard hat contradict. The camera "
+           "looks down only about 18 degrees, so heights are nearly true. The head is hidden under a white protective wrap about "
+           "1.5 column diameters across, so it is modeled as the mushroom head of a typical quay bollard. The column is hollow "
+           "and open through the plate, as a cast bollard's is for concrete fill (est.).",
+    section_suggestion="a vertical slab through the head, the column wall and the plate at about 0.12x (108 x 47 mm on "
                        "T3, 11 mm thick), to show the wall and the fillets",
-    print_note="About 450 x 450 x 250 mm: far larger than FT-1's beds, and a WAAM part with a few-millimeter bead. FT-1 "
+    print_note="About 850 x 850 x 400 mm: far larger than FT-1's beds, and a WAAM part with a few-millimeter bead. FT-1 "
                "could only show a scaled section, or test the alloy (a mild steel or a weathering steel) on coupons.",
     notes="No dimension, mass, steel grade or load rating is published. The bollard shape is a copy of the cast one, to "
           "be redesigned for AM later (S1 notes). The sources disagree on the series size: twelve (S1, S2) or eleven "
