@@ -399,6 +399,12 @@ and deck gear, and fixed two mesh problems:
   query's list of cataloged parts names USS *Albany* for the cold-sprayed dive plane operating rod; the cataloged rod
   is USS *Virginia*'s (SSN 774). The L22 and 3AL.25 runs, the 1999 abstract and KIMI's profile were checked at the
   source; the 2015 and 2017 reviews and the Moog case are as the answer reports them.
+- **Web searches** (retry of the fifth attempt). Repair shops were searched by name: LaserBond, Hardchrome, Goltens,
+  Damen, Wilhelmsen, KIMI, Gall & Seitz, WWG Engineering, Laser Cladding Singapore, Laser Cladding Venture, Stork and
+  DCS Group. Other searches covered MarineShaft's remaining Ship Technology notes, searches in Dutch, German, Chinese
+  and Japanese, LinkedIn, printed heat exchangers, and Navy and class-society news from late 2026. They added the
+  *Husky* shaft. Everything else they found is already cataloged or is now under *Screened out*: the DEME, DCS,
+  KARNO and Radian Forge rows, MarineShaft's remaining notes, and two Chinese papers.
 - **Features that had dropped out** (fifth attempt). A check ran every `build.py` with CadQuery's `cut` and `union`
   wrapped to log any step that left the volume unchanged, and a contact sheet of the 73 grade D renders was read by eye.
   Three models had lost a feature without an error:
