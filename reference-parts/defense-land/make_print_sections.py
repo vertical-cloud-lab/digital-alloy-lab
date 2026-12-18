@@ -173,6 +173,13 @@ SECTIONS = {
          "flanks, the flat tip and the root arcs either side, the surfaces the track's pins bear on (the real ring is "
          "cold-sprayed Al 6061; FT-1's AlSi10Mg tests the geometry). Two teeth span about 127 mm, more than T3 holds"),
     ],
+    "bae-hagglunds-cv90-final-gear-hub-am": [
+        ("radial-slice-108x47x11", "box", dict(x0=50, x1=158, y0=-5.5, y1=5.5, z0=-70, z1=-23), 1.0,
+         "an 11 mm radial slice of the hub at full size, from 23 to 70 mm below the flange top, printed lying on "
+         "its cut face: the splined sleeve with a spline tooth, the 28 mm annular groove and its floor, the "
+         "stepped outer wall left near-net, and the root of the flange (the real hub is WAAM steel, machined; FT-1 "
+         "prints the profile in 316L or 17-4PH)"),
+    ],
     "uva-scramjet-am-inconel718-cavity-flameholder-insert": [
         ("cavity-plate-60x38x10", "box", dict(x0=-16, x1=44, y0=-19, y1=19, z0=-9.5, z1=1), 1.0,
          "the full-size cavity plate, 9.5 mm deep under the flow surface: the step, the 3 x 18 mm cavity, the 22.5 "
