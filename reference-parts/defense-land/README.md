@@ -169,7 +169,11 @@ say so explicitly, and the catalog records what is published and labels the rest
 the parts already cataloged (from Finland, Sweden, the UK, Australia, Germany, the Netherlands, Turkey and Ukraine,
 and GDELS's ASCOD), it found only WIWeB's legacy spares and two BAE Systems Hägglunds theses. It found no
 public metal AM land-vehicle part for Canada, New Zealand, France, Italy, Spain, Belgium, Poland, the Czech
-Republic, the Baltic states, Denmark, Norway, Israel, Japan, South Korea, Singapore or India. Three things it found are left out:
+Republic, the Baltic states, Denmark, Norway, Israel, Japan, Singapore or India. South Korea comes closest: the
+Republic of Korea Marine Corps Logistics Group runs a containerized Meltio wire-laser cell to make "discontinued and
+hard-to-source components" for its amphibious assault vehicles (KAAV), but no part is named
+([3D Printing Industry, April 2025](https://3dprintingindustry.com/news/korean-army-validates-meltio-metal-3d-printing-in-first-asian-deployment-237967/)).
+Three things the search found are left out:
 - a Hägglunds hydraulic manifold redesigned for LPBF, whose printing was still pending in June 2025;
 - a topology-optimized Hägglunds vehicle component from a 2022 thesis, which was never built. The thesis's own
   conclusion says "The goal of this master thesis is to manufacture a specific vehicle component. This has not been
@@ -198,7 +202,12 @@ plus searches by hand) found no named metal AM part for any of these:
   - 48,000 secondary items under review ([army.mil, October 2020](https://www.army.mil/article/240134));
   - the Jointless Hull machine, whose 20 x 30 x 12 ft volume could one day print tank hulls
     ([army.mil, May 2024](https://www.army.mil/article/273022));
-  - Velo3D's 2026 qualification as a GVSC vendor;
+  - Velo3D's and Divergent's 2026 qualifications as GVSC vendors; Divergent's came through a Complex AM Assembly
+    Printing Pilot CRADA for its PBF-LB process, and neither names a part
+    ([Metal AM, February 2026](https://www.metal-am.com/divergent-technologies-qualified-for-us-army-ground-vehicle-parts-production/));
+  - the II MEF Innovation Campus's 2025 output, which included "Amphibious Combat Vehicle washers, Joint Light
+    Tactical Vehicle parts, radio dust covers and communication system brackets", with no material or process
+    stated ([Metal AM, April 2026](https://www.metal-am.com/2nd-marine-logistics-group-earns-am-education-award/));
   - container vent replacements printed by the 10th Mountain Division's 10th Brigade Support Battalion, with no
     material stated
     ([3DPrint.com, October 2024](https://3dprint.com/313711/us-army-sends-digital-spares-to-soldiers-in-combat-sets-sights-on-expanding-tactical-edge-3d-printing-capabilities/)).
@@ -209,7 +218,10 @@ thesis's details: its features, build, checks and the LPBF and casting compariso
 - the Hawkei's prototype steering pump bracket, which CSIRO cast in a 3D-printed sand mold
   ([archived page](http://web.archive.org/web/20260607140236/https://www.csiro.au/en/research/technology-space/it/Lab22/Rapid-Prototyping-for-the-Hawkei));
 - the LVSR step ladders printed through the Marine Corps' Digital Manufacturing Exchange in Japan during Valiant
-  Shield 2026, whose material and process are not public;
+  Shield 2026, whose material and process are not public. In the same exercise 3rd Maintenance Battalion
+  cold-sprayed worn metal parts with aluminum and nickel powder, and Oak Ridge's Manufacturing Demonstration
+  Facility scanned and recreated damaged components on a wire-fed hybrid machine, but no part is named
+  ([DVIDS, July 2026](https://www.dvidshub.net/news/570138/us-marines-bring-advanced-manufacturing-front-lines-during-valiant-shield-26));
 - unnamed tools and vehicle parts that a SPEE3D container printer made below freezing at CRREL, in the DoD's Point of
   Need challenge.
 
