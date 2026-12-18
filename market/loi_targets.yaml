@@ -1594,13 +1594,17 @@ targets:
     - https://www.ge.com/news/reports/big-data-meets-3-d-printing-big-data-to-monitor
     - >-
       https://cdn.shopify.com/s/files/1/0608/1308/2817/files/GE_PDS_CoCrMo_DMLM_r1_19Aug2020.pdf
+    - >-
+      https://www.manufacturing.net/home/news/13232197/new-york-governor-announces-expansion-of-advanced-atomization-technologies
     notes: >-
       Speaker confirmed in the Aug 2021 article (plant leader, GE Aviation Auburn, quoted on the plant's fuel nozzle
       work); the role may have changed, and no 2025-2026 page naming the current plant leader was found. The alloy is
       cobalt-chrome-molybdenum: GE Reports (Jun 2013) names it for the printed nozzle, and GE Additive's CoCrMo powder
       data sheet (Aug 2020; ASTM F75 chemistry) cites its use in the LEAP fuel nozzle. The Mar 2019 state release says
       GE planned to add a second printed engine part at Auburn. A search on 18 Dec 2026 found nothing on the plant's
-      output newer than Aug 2021.
+      output newer than Aug 2021. The tips go to AA TECH, GE's 50-50 fuel-nozzle venture with Parker in Clyde, NY,
+      which assembles and tests the nozzles (New York State release, Oct 2014; see the Parker row), so a letter from
+      either side of the venture covers the same part.
   - part_id: P3-fuelnozzle
     target: Collins Aerospace (RTX)
     unit_or_program: >-
