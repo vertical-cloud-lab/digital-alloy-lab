@@ -19,12 +19,12 @@ Sibling fields: [574](https://github.com/vertical-cloud-lab/digital-alloy-lab/is
 <!-- status:begin -->
 **Status (2026-12-18):**
 
-- **Catalog:** 240 products: 116 spine, 26 knee, 25 foot and ankle, 22 hip, 19 sacroiliac joint, 11 shoulder, 10 cranio-maxillofacial, 5 pelvic reconstruction, and 6 others (cranial, limb salvage, thorax, trauma).
-- **Reconstructions:** all 240, graded 104 B, 18 C, 118 D, each with a render, `part.yaml` and `RECONSTRUCTION.md`. No maker
+- **Catalog:** 245 products: 116 spine, 26 knee, 25 foot and ankle, 25 hip, 21 sacroiliac joint, 11 shoulder, 10 cranio-maxillofacial, 5 pelvic reconstruction, and 6 others (cranial, limb salvage, thorax, trauma).
+- **Reconstructions:** all 245, graded 124 B, 28 C, 93 D, each with a render, `part.yaml` and `RECONSTRUCTION.md`. No maker
   publishes CAD for these implants, so there are no A grades.
-- **Lattices:** 36 products have a solved lattice and a full-scale FT-1 lattice coupon.
-- **FT-1:** 131 parts fit a bed whole at full size. Every part that doesn't has at least one full-size piece; there
-  are 117 pieces from 115 parts in all.
+- **Lattices:** 37 products have a solved lattice and a full-scale FT-1 lattice coupon.
+- **FT-1:** 132 parts fit a bed whole at full size. Every part that doesn't has at least one full-size piece; there
+  are 124 pieces from 122 parts in all.
 - **Write-ups:** [`PRINT_FIRST.md`](PRINT_FIRST.md) and [`ANCHORS.md`](ANCHORS.md).
 - **STEP and STL files:** in the zip on the draft release [`reference-parts-medical-implants`](https://github.com/vertical-cloud-lab/digital-alloy-lab/releases/tag/untagged-92e0eee20072f379b02e).
 <!-- status:end -->
@@ -107,6 +107,8 @@ the boolean union of hundreds of struts is too slow.
 The third search wave added 95 spine and SI products, most of them cages from small makers documented only by a 510(k) summary and their GUDID records. Rather than hand-write 95 near-identical builds, [`_research/gen_wave3_builds.py`](_research/gen_wave3_builds.py) writes one short `build.py` per product. Each calls `medlib.cage_from_dims` (eight outline kinds: ALIF, cervical, lateral, bullet, banana, expandable, corpectomy column, flat) or `medlib.threaded_si_screw` with the product's own stated length, width, height and lordosis. Where a value is not stated, it uses a typical size for the kind, marked `est.`. The grade follows: B when the footprint, height and lordosis are all stated, C when some are, D when none are.
 
 These builds are templates. They get the envelope, the class of shape, the graft windows, the teeth and any integrated screw holes right, but not each maker's own window pattern or surface texture. A `build.py` that already exists is left alone unless `--force` is given, so hand edits survive.
+
+Since they were generated, many have been edited by hand: a size from one GUDID record added as a source (each such build cites the record's model number), and, in a few, a different kind or product of the same row where only that one has a stated size (Innovasis TxTi, Medussa-PL, SABER-C). The BowTie build no longer uses the generator's screw: its 510(k) summary says only the interarticular implant is printed, so that is what it draws.
 
 ## FT-1 fit
 

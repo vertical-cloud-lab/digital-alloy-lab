@@ -9,7 +9,7 @@ Network News.
 
 | | 1. Porous titanium interbody cage | 2. Porous acetabular shell | 3. Patient-specific implant |
 |---|---|---|---|
-| Reference products here | [Tritanium PL](stryker-tritanium-pl-cage/RECONSTRUCTION.md), [Tritanium C](stryker-tritanium-c-anterior-cervical-cage/RECONSTRUCTION.md), [4WEB ASTS](4web-anterior-spine-truss-system-asts/RECONSTRUCTION.md), 112 more cages in the catalog | [Trident II Tritanium](stryker-trident-ii-tritanium-acetabular-shell/RECONSTRUCTION.md), [Delta TT](limacorporate-delta-tt-acetabular-cup/RECONSTRUCTION.md), [Mpact 3D Metal](medacta-mpact-3d-metal-acetabular-shell/RECONSTRUCTION.md), 16 more shells and cups | [talus spacer (HDE)](additive-orthopaedics-patient-specific-talus-spacer/RECONSTRUCTION.md), [restor3d talus (HDE)](restor3d-total-talus-replacement/RECONSTRUCTION.md), [KLS Martin IPS mandible plates](kls-martin-ips-implants-mandibular-reconstruction/RECONSTRUCTION.md), [Meticuly meshes](meticuly-patient-specific-titanium-mesh-implants/RECONSTRUCTION.md) |
+| Reference products here | [Tritanium PL](stryker-tritanium-pl-cage/RECONSTRUCTION.md), [Tritanium C](stryker-tritanium-c-anterior-cervical-cage/RECONSTRUCTION.md), [4WEB ASTS](4web-anterior-spine-truss-system-asts/RECONSTRUCTION.md), 112 more cages in the catalog | [Trident II Tritanium](stryker-trident-ii-tritanium-acetabular-shell/RECONSTRUCTION.md), [Delta TT](limacorporate-delta-tt-acetabular-cup/RECONSTRUCTION.md), [Mpact 3D Metal](medacta-mpact-3d-metal-acetabular-shell/RECONSTRUCTION.md), 18 more shells and cups | [talus spacer (HDE)](additive-orthopaedics-patient-specific-talus-spacer/RECONSTRUCTION.md), [restor3d talus (HDE)](restor3d-total-talus-replacement/RECONSTRUCTION.md), [KLS Martin IPS mandible plates](kls-martin-ips-implants-mandibular-reconstruction/RECONSTRUCTION.md), [Meticuly meshes](meticuly-patient-specific-titanium-mesh-implants/RECONSTRUCTION.md) |
 | Alloy | Ti-6Al-4V (ELI) | Ti-6Al-4V ELI | CoCr (talus), Ti-6Al-4V and CP Ti (CMF) |
 | US volume | about 455,500 spinal fusion stays a year [A1]; metal in 65 % of interbody procedures [A2] | 635,000 primary hips a year by 2030 [A3] | at most 8,000 patients a year for each HDE indication [A4] |
 | FT-1 | whole cage at full size (T3 or D40), plus its lattice coupon | the 35.7 mm polar cap (D40) and a 10 mm wall coupon, at full size | CMF plates and meshes whole on T3; an 11 mm talus slab on T3 |
@@ -54,8 +54,8 @@ for them. The end buyers are hospitals and ambulatory surgery centers, mostly th
   510(k) with full material characterization, which is the case a qualification twin helps.
 
 **How it fits the lab.**
-- *FT-1.* Whole cages print at full size: 90 of the 115 cage reconstructions fit a bed whole. These include the
-  28 x 9 x 9.9 mm Tritanium PL (T3 or D40) and the 17 x 14 x 5.9 mm Tritanium C. The other 25 have full-size slabs
+- *FT-1.* Whole cages print at full size: 89 of the 115 cage reconstructions fit a bed whole. These include the
+  28 x 9 x 9.9 mm Tritanium PL (T3 or D40) and the 17 x 14 x 5.9 mm Tritanium C. The other 26 have full-size slabs
   or halves in their `print/` folders.
 - *FT-1 lattices.* The cage lattices solved to published numbers have 0.16-0.37 mm struts and 0.30-0.65 mm pores.
   That is at or below FT-1's estimated limits of 0.4 mm struts and 0.8 mm pores (see the chart in
@@ -72,7 +72,7 @@ its porous outer layer (about 1-1.5 mm thick on a 3-4 mm dense wall) and optiona
 polyethylene or ceramic liner. Printing makes the porous layer and the dense shell in one piece, in place of a
 sintered-bead or plasma-sprayed coating. Printed shells have been cleared in the US since November 2010 (Exactech's
 electron-beam-melted Novation Crown Cup with InteGrip, K102975; LimaCorporate's Delta TT followed in 2012, K112898).
-The catalog has 19 printed shells and cups, plus five custom flanged cups for pelvic defects. The cementless tibial
+The catalog has 21 printed shells and cups, plus five custom flanged cups for pelvic defects. The cementless tibial
 baseplate is the same technology in the knee: Stryker reports more than 1 million printed Tritanium cementless knees
 since 2013 [A9].
 
@@ -104,8 +104,8 @@ are hospitals through group purchasing organizations.
 - *FT-1.* A 48-58 mm shell does not fit (0.52-0.63x on D40), but two full-size pieces do.
   - The wall coupon is the porous layer on a dense disc, 10 mm across, at the cup's own thicknesses. For the
     Trident II that is the 1.12 mm Voronoi layer on a 3.8 mm dense disc.
-  - The polar cap is the dome inside a 35.7 mm circle, 10.1-14.9 mm tall, with the apical hole. All 25 printed and
-    custom cups have one.
+  - The polar cap is the dome inside a 35.7 mm circle, 10.1-14.9 mm tall, with the apical hole. All 28 printed and
+    custom cups and shells in the catalog have one.
   - Only Lima's Trabecular Titanium (0.44 mm struts, 0.84 mm pores) clears both of FT-1's estimated limits. The
     Trident II's 0.36 mm pores are below the pore limit, so its coupon is a hard test.
 - *Atomizer.* ELI-grade titanium powder with controlled oxygen, to map how reuse and oxygen pick-up move the
