@@ -8,13 +8,17 @@ sources.json (the commit each field was read at). Outputs in anchors/:
 - anchor_inputs.csv   the inputs, flattened, with links to each field's ANCHORS.md section at its pinned commit
 - anchor_scores.csv   sub-scores, weighted score, rank, pick, and how the rank moves under the weight changes
 - sensitivity.csv     the six picks under each of the 10 weight changes
+- judgment_check.csv  the six picks when one anchor's leverage or qualification difficulty moves one step
 - anchor_scores.png   weighted contributions per anchor, picks marked
 
 Rule. Each criterion becomes a sub-score from 0 to 1:
   value      log10 of the middle of the annual value range (geometric mean of low and high), scaled from the
              smallest to the largest of the 21
   leverage   (leverage - 1) / 4
-  lab fit    (lab_fit - 1) / 4
+  lab fit    mean of three parts, each 0 to 1: alloy in the lab's Al, steel, Ni or Ti work (1/0); FT-1 prints
+             the representative part whole at full size (1), a full-size piece of it (0.5) or only a scaled
+             copy (0); the field file says the atomizer can make the powder (1), hedges (0.5) or calls it the
+             hard case (0). See LAB_FIT in anchor_inputs.py.
   ease       (5 - qual_difficulty) / 4, so an easier route scores higher
   buyers     min(Intermountain West buyers, 3) / 3: one documented buyer is enough for a letter of intent,
              three or more is full marks
@@ -36,7 +40,7 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 
-from anchor_inputs import ANCHORS  # noqa: E402
+from anchor_inputs import ANCHORS, LAB_FIT  # noqa: E402
 
 HERE = Path(__file__).resolve().parent
 OUT = HERE / "anchors"
@@ -46,6 +50,7 @@ WEIGHTS = {"value": 0.25, "leverage": 0.20, "lab_fit": 0.25, "ease": 0.15, "buye
 CRIT_LABEL = {"value": "Annual value", "leverage": "Leverage (new alloy or faster qualification)",
               "lab_fit": "Lab fit", "ease": "Qualification ease", "buyers": "Intermountain West buyers"}
 N_PICKS, MAX_PER_FIELD = 6, 2
+FT1_PART = {"whole part at full size": 1.0, "full-size piece cut": 0.5, "scaled whole part only": 0.0}
 
 # aerospace anchors from #568; noted where a candidate does a similar job
 AERO_NEAR = {"E1-h2-burner": "P1 (injector) and P3 (fuel-nozzle tip) are also fuel-injection hardware, in "
@@ -78,7 +83,7 @@ def subscores(rows):
     for r in rows:
         r["s_value"] = (math.log10(r["value_mid"]) - lo) / (hi - lo)
         r["s_leverage"] = (r["leverage"] - 1) / 4
-        r["s_lab_fit"] = (r["lab_fit"] - 1) / 4
+        r["s_lab_fit"] = (r["lab_family"] + r["lab_ft1"] + r["lab_atomizer"]) / 3
         r["s_ease"] = (5 - r["qual_difficulty"]) / 4
         r["s_buyers"] = min(r["imw"], 3) / 3
 
@@ -136,6 +141,10 @@ def main():
                            f"#{gh_slug(a['heading'])}")
         r["issue"], r["pr"] = s["issue"], s["pr"]
         r["near_aerospace_anchor"] = AERO_NEAR.get(a["id"], "")
+        fam, atom, line, quote = LAB_FIT[a["id"]]
+        r["lab_family"], r["lab_atomizer"], r["lab_atomizer_quote"] = fam, atom, quote
+        r["lab_ft1"] = FT1_PART[part["ft1_class"]]
+        r["lab_atomizer_url"] = f"https://github.com/{s['repo']}/blob/{s['commit']}/{s['path']}ANCHORS.md#L{line}"
         rows.append(r)
     subscores(rows)
     field_of = {r["id"]: r["field"] for r in rows}
@@ -144,7 +153,7 @@ def main():
     cols_in = ["id", "field", "issue", "pr", "title", "rep_xf_id", "rep_slug", "rep_part", "rep_grade", "rep_material",
                "rep_ft1_class", "rep_ft1_best_scale", "units_low", "units_high", "price_low", "price_high",
                "value_low", "value_high", "value_mid", "value_flag", "value_basis", "leverage", "leverage_why",
-               "lab_fit", "lab_fit_why", "qual_difficulty", "qual_why", "imw", "imw_names", "imw_sources", "imw_watch",
+               "lab_family", "lab_ft1", "lab_atomizer", "lab_atomizer_quote", "lab_atomizer_url", "lab_note", "qual_difficulty", "qual_why", "imw", "imw_names", "imw_sources", "imw_watch",
                "near_aerospace_anchor", "source_url", "rep_url"]
     with open(OUT / "anchor_inputs.csv", "w", newline="", encoding="utf-8") as fh:
         w = csv.writer(fh)
@@ -190,6 +199,30 @@ def main():
                        + [f"{same}/{N_PICKS}", " ".join(sorted(set(base["picks"]) - set(v["picks"]))),
                           " ".join(sorted(set(v["picks"]) - set(base["picks"])))])
 
+    # judged inputs: move each anchor's leverage or qualification difficulty by one step, at base weights
+    flips = []
+    for r in rows:
+        for key, sub in (("leverage", "s_leverage"), ("qual_difficulty", "s_ease")):
+            for d in (-1, 1):
+                v = r[key] + d
+                if not 1 <= v <= 5:
+                    continue
+                keep = r[sub]
+                r[sub] = (v - 1) / 4 if key == "leverage" else (5 - v) / 4
+                p = pick(ranking(score(rows, WEIGHTS)), field_of)
+                r[sub] = keep
+                flips.append([r["id"], key, f"{r[key]} -> {v}", " ".join(p),
+                              " ".join(sorted(set(base["picks"]) - set(p))),
+                              " ".join(sorted(set(p) - set(base["picks"])))])
+    with open(OUT / "judgment_check.csv", "w", newline="", encoding="utf-8") as fh:
+        w = csv.writer(fh)
+        w.writerow(["anchor", "input", "change", "picks", "dropped", "added"])
+        w.writerows(flips)
+    changed = [f for f in flips if f[4]]
+    print(f"judged-input steps: {len(flips)} cases, {len(changed)} change the picks")
+    for f in changed:
+        print("   ", f[0], f[1], f[2], "| dropped:", f[4], "| added:", f[5])
+
     plot(order, base, in_picks)
     print("base picks:", base["picks"])
     for name, v in results.items():
@@ -217,7 +250,9 @@ def plot(order, base, in_picks):
     for yy, r, tot in zip(y, order, left):
         i = r["id"]
         tag = "  pick" if i in base["picks"] else ""
-        ax.text(tot + 0.006, yy, f"{tot:.3f}   in picks {in_picks[i]}/10{tag}", va="center", ha="left",
+        last = max(base["rank"][k] for k in base["picks"])
+        skip = "  (skipped: its field already has two picks)" if not tag and base["rank"][i] < last else ""
+        ax.text(tot + 0.006, yy, f"{tot:.3f}   in picks {in_picks[i]}/10{tag}{skip}", va="center", ha="left",
                 fontsize=8, color=INK if tag else INK2, fontweight="bold" if tag else "normal")
     ax.set_yticks(y)
     ax.set_yticklabels([f"{base['rank'][i]:>2d}. {i}" for i in ids], fontsize=8.5)

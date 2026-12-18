@@ -8,10 +8,12 @@ Each anchor is scored on five criteria (see score_anchors.py for the rule):
 - leverage (1-5): how much a new alloy or faster qualification would change the part's market.
   5 = the field file names a gap that a new alloy or faster qualification removes (no qualified powder,
   part-by-part qualification); 3 = a cost or lead-time gain; 1 = little change.
-- lab_fit (1-5): fit to the lab: FT-1, the atomizer, and the aluminum, steel, nickel and titanium work.
-  5 = one of those four families, the part or a full-size piece prints on FT-1, and the atomizer can make the
-  powder; each missing piece takes a point off; 2 = alloy outside the four families and FT-1 gets coupons or
-  sections only.
+- lab fit: three equal parts, each 0 to 1, from the field files and the catalog (see LAB_FIT below):
+  family   1 if the anchor's alloy is in the lab's aluminum, steel, nickel or titanium work, else 0;
+  FT-1     1 if the representative part prints whole at full size on FT-1, 0.5 if a full-size piece does,
+           0 if only a scaled copy fits (the catalog's ft1_class);
+  atomizer 1 if the field file says the lab's atomizer can make the anchor's powder, 0.5 if it hedges (an
+           estimate, "to be confirmed", medium difficulty), 0 if it calls it the hard case or out of reach.
 - qual_difficulty (1-5): how hard qualification is. 1 = exempt or no premarket review; 2 = customer or local
   engineering approval; 3 = an established route with predicates or a printed-part standard; 4 = a
   safety-critical route with part-by-part evidence; 5 = in-core, in-vessel or hot-section life evidence that
@@ -35,7 +37,7 @@ ANCHORS = [
                     "each (At a glance table, both estimates)",
         leverage=5, leverage_why="no qualified CuNi powder route today; one alloy and wall range could qualify a "
                                  "family of fittings instead of part by part; castings take about 17 months",
-        lab_fit=3, lab_fit_why="copper is outside the four families, but the atomizer can make CuNi and FT-1 prints "
+        lab_note="copper is outside the four families, but the atomizer can make CuNi and FT-1 prints "
                                "full-size slabs of the tailpiece, deck drain and PRV body",
         qual_difficulty=4, qual_why="SUBSAFE Level I; PPD 802-8436658 (Aug 2026) opens cast-to-printed substitution",
         imw=0, imw_names="", imw_sources="",
@@ -51,7 +53,7 @@ ANCHORS = [
                     "$3,000-15,000 each (At a glance table, both estimates)",
         leverage=3, leverage_why="a cheaper alloy than IN625 for seawater, or a body family qualified on one data "
                                  "package; printing already cut a 29-week lead time by 70 %",
-        lab_fit=4, lab_fit_why="IN625, IN718 and 316L are the lab's nickel and steel work; FT-1 prints full-size "
+        lab_note="IN625, IN718 and 316L are the lab's nickel and steel work; FT-1 prints full-size "
                                "slabs, not whole bodies",
         qual_difficulty=3, qual_why="NAVSEA's three printed-alloy specifications (Jan 2026); shock and vibration tests "
                                     "already passed for the MV286A body",
@@ -67,7 +69,7 @@ ANCHORS = [
                     "estimates)",
         leverage=3, leverage_why="an Al-Mg(-Sc/Zr) alloy with 5xxx seawater resistance would let printed aluminum go "
                                  "where AlSi10Mg is not accepted; approval is already local",
-        lab_fit=5, lab_fit_why="AlSi10Mg is FT-1's first powder; whole parts at 0.75-0.93x and a full-size slab of "
+        lab_note="AlSi10Mg is FT-1's first powder; whole parts at 0.75-0.93x and a full-size slab of "
                                "the oil scraper; the atomizer can make Al-Mg-Sc/Zr",
         qual_difficulty=2, qual_why="non-critical parts approved locally by the maintenance activity",
         imw=0, imw_names="", imw_sources="", imw_watch="none found",
@@ -84,7 +86,7 @@ ANCHORS = [
                     "estimate; $65 sourced for a binder-jetted MTVR tool)",
         leverage=3, leverage_why="the gain is in the qualification route (50-piece lots, TACOM approvals); the alloys "
                                  "(17-4PH and other stainless) are standard",
-        lab_fit=5, lab_fit_why="steel; the M249 tool prints whole at full size on FT-1",
+        lab_note="steel; the M249 tool prints whole at full size on FT-1",
         qual_difficulty=2, qual_why="Army engineering approval of non-critical tools and spares",
         imw=0, imw_names="", imw_sources="",
         imw_watch="no metal AM found at Tooele Army Depot, the Utah Guard or Fort Carson",
@@ -99,7 +101,7 @@ ANCHORS = [
                     "than $1,500 each for a conventionally supplied impeller",
         leverage=4, leverage_why="a printable high-strength steel and a faster route for rotating parts; the printed "
                                  "impeller cost about a third as much, in a third of the time",
-        lab_fit=3, lab_fit_why="steel, but the impeller fits FT-1 only scaled or as a cut piece",
+        lab_note="steel, but the impeller fits FT-1 only scaled or as a cut piece",
         qual_difficulty=4, qual_why="a rotating part, with safety-of-use review",
         imw=0, imw_names="", imw_sources="",
         imw_watch="Fort Carson's 3rd ABCT gave up its Abrams in July 2026 (army.mil 293975) and Idaho's 116th "
@@ -116,7 +118,7 @@ ANCHORS = [
                     "entirely in the repairs, which it did not size per year",
         leverage=4, leverage_why="qualified repair powders are what the repairs wait on; repairs cost under $300 to "
                                  "$2,250 against $910 to $8,297 new",
-        lab_fit=4, lab_fit_why="the atomizer's own product (aluminum and steel powders); FT-1 makes coupons, but the "
+        lab_note="the atomizer's own product (aluminum and steel powders); FT-1 makes coupons, but the "
                                "repairs are cold spray and DED",
         qual_difficulty=3, qual_why="depot engineering approval under existing repair standards (MIL-STD-3021 for "
                                     "cold spray)",
@@ -135,7 +137,7 @@ ANCHORS = [
                     "assembly's fabrication cost: $63-210 million a year if all were printed (field estimate)",
         leverage=4, leverage_why="a qualified strut-scale powder and process window would bring a new filter geometry "
                                  "or alloy into lead use assemblies a year or more sooner",
-        lab_fit=4, lab_fit_why="316L and IN718; FT-1 prints the filter strip at full size",
+        lab_note="316L and IN718; FT-1 prints the filter strip at full size",
         qual_difficulty=5, qual_why="NRC-licensed fuel: lead use assemblies and years of in-reactor evidence",
         imw=1, imw_names="Arizona Public Service (Palo Verde, Arizona; Westinghouse and Framatome fuel)",
         imw_sources="https://www.world-nuclear-news.org/ (Next-generation fuel for Palo Verde); NRC ML19331A361",
@@ -151,7 +153,7 @@ ANCHORS = [
                     "test reactors (field estimate), at $500-3,000 per printed capsule (field estimate)",
         leverage=5, leverage_why="capsules gate every irradiation test, so printed capsules put new alloys into "
                                  "reactors sooner",
-        lab_fit=5, lab_fit_why="316H and 316L; FT-1 prints the whole capsule at full size",
+        lab_note="316H and 316L; FT-1 prints the whole capsule at full size",
         qual_difficulty=2, qual_why="experiment hardware under the reactor's quality program, not a licensed component",
         imw=1, imw_names="Idaho National Laboratory (ATR and the Nuclear Science User Facilities)",
         imw_sources="field file, section B", imw_watch="",
@@ -166,7 +168,7 @@ ANCHORS = [
                     "says thousands over a plant life) at $5,000-50,000 each (our estimate; no price is public)",
         leverage=4, leverage_why="lead time (25 weeks to under one week) and avoided design changes, which cost "
                                  "$300,000-500,000 each",
-        lab_fit=3, lab_fit_why="mixed alloys (cast stainless, bronze, cast aluminum); the impeller fits FT-1 only scaled",
+        lab_note="mixed alloys (cast stainless, bronze, cast aluminum); the impeller fits FT-1 only scaled",
         qual_difficulty=4, qual_why="commercial-grade dedication under 10 CFR 50 Appendix B and Part 21",
         imw=1, imw_names="Arizona Public Service (Palo Verde, Arizona), as an operating plant",
         imw_sources="NRC ML19331A361", imw_watch="no printed spare at Palo Verde found",
@@ -182,7 +184,7 @@ ANCHORS = [
                     "of about 60,000 monoblocks a year at about EUR 490 ($515) each (field estimates)",
         leverage=4, leverage_why="printed CuCrZr heat sinks and W armor would cut machining and bonding steps for "
                                  "replacement divertors",
-        lab_fit=2, lab_fit_why="copper alloy and tungsten are outside the four families; FT-1 gets a full-size "
+        lab_note="copper alloy and tungsten are outside the four families; FT-1 gets a full-size "
                                "piece of the heat sink",
         qual_difficulty=4, qual_why="high-heat-flux testing and the device owner's acceptance (ITER, F4E, QST)",
         imw=0, imw_names="", imw_sources="",
@@ -198,7 +200,7 @@ ANCHORS = [
                     "440 ITER beams over the program) at $2,500-10,000 each (field estimates for a printed beam and a "
                     "wire-arc shield)",
         leverage=4, leverage_why="RAFM and ODS steels are scarce as powder; irradiation data gate every design",
-        lab_fit=4, lab_fit_why="steel; the atomizer could make small RAFM and ODS batches; FT-1 prints full-size "
+        lab_note="steel; the atomizer could make small RAFM and ODS batches; FT-1 prints full-size "
                                "pieces of the 0.8 mm walls",
         qual_difficulty=5, qual_why="in-vessel nuclear code (RCC-MRx) and irradiation evidence",
         imw=0, imw_names="", imw_sources="", imw_watch="none found",
@@ -213,7 +215,7 @@ ANCHORS = [
                     "the field's $300-1,500 small AlSi10Mg frame and its $20,000-100,000 meter-class plate)",
         leverage=3, leverage_why="lead time and accuracy (a coil iteration waits on its frame); a cryogenic aluminum "
                                  "alloy from the atomizer",
-        lab_fit=5, lab_fit_why="AlSi10Mg and 316L; FT-1's first powder; the atomizer for cryogenic aluminum",
+        lab_note="AlSi10Mg and 316L; FT-1's first powder; the atomizer for cryogenic aluminum",
         qual_difficulty=2, qual_why="customer acceptance; no nuclear code covers coil frames",
         imw=0, imw_names="", imw_sources="", imw_watch="none found",
     ),
@@ -228,7 +230,7 @@ ANCHORS = [
                     "(field estimate), at $10,000-40,000 each (field estimate)",
         leverage=5, leverage_why="each hydrogen blend step needs new burner geometry; faster qualification of each "
                                  "step is the bottleneck",
-        lab_fit=4, lab_fit_why="IN718 is the lab's nickel work; the micro-injector prints whole at full size on FT-1",
+        lab_note="IN718 is the lab's nickel work; the micro-injector prints whole at full size on FT-1",
         qual_difficulty=3, qual_why="OEM rig and engine tests; no external certifying body",
         imw=1, imw_names="Intermountain Power Agency (IPP Renewed, Delta, Utah: M501JAC units start on 30 % "
                          "hydrogen, toward 100 % by 2045)",
@@ -246,7 +248,7 @@ ANCHORS = [
                     "hot-gas-path inspection every 24,000-32,000 h (field, sourced) gives up to 1,750 sets a year; "
                     "100 is our floor; $1-3 million a set (field estimate)",
         leverage=5, leverage_why="crack-free printable superalloys and new cooling geometry against long-lead castings",
-        lab_fit=3, lab_fit_why="nickel, but the vanes are large: FT-1 prints sections only",
+        lab_note="nickel, but the vanes are large: FT-1 prints sections only",
         qual_difficulty=5, qual_why="hot-gas-path life evidence from engine operation",
         imw=1, imw_names="Intermountain Power Agency (owner of the M501JAC units; hot-gas-path parts come "
                          "through the OEM)",
@@ -262,7 +264,7 @@ ANCHORS = [
         value_basis="thousands of trim parts a year across the industry (field estimate, 1,000-10,000) at "
                     "$2,000-15,000 per cage or trim set (field estimate)",
         leverage=4, leverage_why="NACE-compliant alloys and lead time for obsolete or long-lead trim",
-        lab_fit=4, lab_fit_why="IN718 is the lab's nickel work; FT-1 prints a full-size slab of the cage",
+        lab_note="IN718 is the lab's nickel work; FT-1 prints a full-size slab of the cage",
         qual_difficulty=3, qual_why="API 20S for printed parts and NACE MR0175 / ISO 15156",
         imw=1, imw_names="Chevron (Salt Lake refinery); the company has bought printed pressure parts",
         imw_sources="https://saltlakecity.chevron.com/about ; catalog row "
@@ -280,7 +282,7 @@ ANCHORS = [
                     "metal share) at $2,000-5,000 each (field estimate)",
         leverage=4, leverage_why="each line extension must be argued as covered by a worst-case device; a twin over "
                                  "the design envelope speeds that",
-        lab_fit=4, lab_fit_why="Ti-6Al-4V is the lab's titanium work; the cage prints whole at full size on FT-1",
+        lab_note="Ti-6Al-4V is the lab's titanium work; the cage prints whole at full size on FT-1",
         qual_difficulty=3, qual_why="510(k) with predicates under FDA's guidance on additively manufactured devices",
         imw=1, imw_names="Xtant Medical (Belgrade, Montana: Fortilink-TC, SLM Ti6Al4V)",
         imw_sources="https://xtantmedical.com/?p=4203",
@@ -295,7 +297,7 @@ ANCHORS = [
         value_basis="100,000-250,000 printed shells a year in the US at $1,000-2,000 for the shell alone (both field "
                     "estimates)",
         leverage=3, leverage_why="a mature printed product; gains are in porous-structure qualification and cost",
-        lab_fit=4, lab_fit_why="Ti-6Al-4V ELI; FT-1 prints a full-size piece of the shell",
+        lab_note="Ti-6Al-4V ELI; FT-1 prints a full-size piece of the shell",
         qual_difficulty=3, qual_why="510(k) with predicates",
         imw=0, imw_names="", imw_sources="", imw_watch="none confirmed",
     ),
@@ -308,7 +310,7 @@ ANCHORS = [
         value_basis="500-8,000 implants a year (8,000 is the HDE cap per indication, sourced; 500 is our floor) at "
                     "$10,000-25,000 each (field estimate)",
         leverage=5, leverage_why="every part is a new geometry, so qualification is the product",
-        lab_fit=4, lab_fit_why="CP Ti and Ti-6Al-4V; the plate prints whole at full size on FT-1",
+        lab_note="CP Ti and Ti-6Al-4V; the plate prints whole at full size on FT-1",
         qual_difficulty=4, qual_why="HDE for the talus devices; patient-matched design envelopes",
         imw=1, imw_names="Paragon 28 (Englewood, Colorado; now Zimmer Biomet): HDE H200001, Patient Specific Talus "
                          "Spacer, production moved to Colorado in 2024",
@@ -326,7 +328,7 @@ ANCHORS = [
         value_basis="1-5 million printed frameworks a year in the US (field estimate) at $20-60 for the printed metal "
                     "unit (our estimate; no coping-only price is public, metal is cents to a dollar a unit)",
         leverage=3, leverage_why="a new alloy sells on process benefits and regulatory comfort, not raw cost",
-        lab_fit=3, lab_fit_why="CoCr is outside the four families, but copings print whole at full size on FT-1",
+        lab_note="CoCr is outside the four families, but copings print whole at full size on FT-1",
         qual_difficulty=2, qual_why="class II, exempt from 510(k) subject to 872.9 (a new composition may need a "
                                     "pre-submission)",
         imw=0, imw_names="", imw_sources="",
@@ -342,7 +344,7 @@ ANCHORS = [
         value_basis="10-30 printed designs a year (our estimate) x hundreds to a thousand items each (field estimate) "
                     "at tens to hundreds of dollars each (field estimate, $50-500 here)",
         leverage=3, leverage_why="lighter or patient-matched instruments; low volume, high mix",
-        lab_fit=5, lab_fit_why="316L and 17-4PH; the gripper prints whole at full size on FT-1",
+        lab_note="316L and 17-4PH; the gripper prints whole at full size on FT-1",
         qual_difficulty=1, qual_why="manual surgical instruments are class I and 510(k)-exempt",
         imw=0, imw_names="", imw_sources="", imw_watch="none found",
     ),
@@ -355,10 +357,45 @@ ANCHORS = [
         value_basis="45,000-75,000 TTAs a year in the US (field estimate) at $130-700 per cage (the field's two "
                     "retail points, $128.99 and about $718)",
         leverage=3, leverage_why="a small market where TPLO dominates; a porous cage that fuses faster is the gain",
-        lab_fit=4, lab_fit_why="CP Ti; FT-1 prints the cage at 0.94x or as a full-size piece",
+        lab_note="CP Ti; FT-1 prints the cage at 0.94x or as a full-size piece",
         qual_difficulty=1, qual_why="veterinary devices need no FDA premarket review",
         imw=1, imw_names="Colorado State University veterinary teaching hospital (publishes TTA work)",
         imw_sources="field file, Anchor 3, Who to approach for an LOI",
         imw_watch="purchasing not confirmed",
     ),
 ]
+
+
+# lab fit, family and atomizer parts: (family, atomizer, ANCHORS.md line, what the field file says there)
+LAB_FIT = {
+    "M1-cuni-fittings": (0, 1, 236, "The atomizer can make CuNi 70/30 and 90/10 powder"),
+    "M2-valve-bodies": (1, 1, 308, "The atomizer can make the nickel and duplex powders"),
+    "M3-aluminum-spares": (1, 1, 375, "The atomizer can make the Al-Mg-Sc/Zr powders for the alloy campaign "
+                                      "(aluminum needs care in atomization)"),
+    "D1-steel-tools": (1, 1, 85, "a natural route to small lots of 17-4PH and low-alloy steel powders"),
+    "D2-powertrain-impeller": (1, 1, 144, "a natural extension of the atomizer and Bayesian-optimization alloy work"),
+    "D3-repair-powders": (1, 1, 211, "the strongest fit of the three anchors: small lots of substrate-matched "
+                                     "repair powders"),
+    "N1-debris-filter": (1, 1, 86, "nickel powder, which the lab's atomizer can make in small lots"),
+    "N2-irradiation-capsule": (1, 1, 143, "an easy custom lot for the atomizer"),
+    "N3-obsolete-spares": (1, 1, 209, "The atomizer can make matched lots for an equivalency study"),
+    "F1-divertor-target": (0, 0.5, 118, "the atomizer could likely make CuCrZr or Cu-Cr-Nb powders (est.; not "
+                                        "checked). Tungsten is beyond both"),
+    "F2-blanket-steel": (1, 0.5, 181, "within the lab's steel work and its atomizer's reach (est.)"),
+    "F3-hts-coil-frame": (1, 0.5, 231, "atomizer could make small batches of aluminum alloys designed for "
+                                       "cryogenic service (est.)"),
+    "E1-h2-burner": (1, 1, 73, "The atomizer can make small lots of a custom nickel alloy for a burner-rig trial"),
+    "E2-cooled-vane": (1, 1, 125, "The atomizer makes the candidate alloys in kilogram lots"),
+    "E3-sour-valve-trim": (1, 1, 192, "The atomizer can make 718 variants with tighter niobium and carbon control"),
+    "I1-interbody-cage": (1, 0.5, 63, "if the atomizer can melt reactive titanium cleanly (to be confirmed)"),
+    "I2-acetabular-shell": (1, 0.5, 111, "ELI-grade titanium powder with controlled oxygen (the same reactive-"
+                                         "titanium caveat as line 63)"),
+    "I3-patient-specific": (1, 0.5, 162, "Small custom lots for per-patient alloys are not needed. The atomizer's "
+                                         "role is powder-lot qualification data"),
+    "T1-dental-framework": (0, 0.5, 152, "refractory W and Mo raise the superheat needed and make composition "
+                                         "control the question (atomizer difficulty: medium)"),
+    "T2-steel-instrument": (1, 1, 293, "stainless steels and 420 are the easy end of the atomizer's range"),
+    "T3-vet-tta-cage": (1, 0, 426, "titanium is the hard case: oxygen and nitrogen pickup (atomizer difficulty: "
+                                   "high)"),
+}
+assert set(LAB_FIT) == {a["id"] for a in ANCHORS}
