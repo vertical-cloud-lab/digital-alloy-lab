@@ -2321,7 +2321,8 @@ targets:
     relation_to_part: >-
       makes: engine, nacelle and airframe precision components (complex fabrication, new product introduction); its
       Ogden page lists pylon fairing assemblies among its parts, and superplastic forming, diffusion bonding, titanium
-      (alloyed and commercially pure) and nickel alloys among its capabilities.
+      (alloyed and commercially pure) and nickel alloys among its capabilities. In 2018 Barnes signed a long-term
+      agreement with Boeing to make formed titanium parts for the 737 MAX nacelle.
     role_to_approach: New product introduction engineering manager, Ogden
     email_hook: >-
       Barnes' Ogden site makes titanium pylon fairing assemblies by superplastic forming and diffusion bonding, so
@@ -2341,12 +2342,17 @@ targets:
     confidence: verified
     sources:
     - https://barnesaero.com/ogden
+    - https://barnesaero.com/what-we-make/
+    - >-
+      https://www.airframer.com/news/release/barnes-aerospace-announces-long-term-agreement-with-boeing-for-737-max
     - >-
       https://barnesaero.com/blog/barnes-completes-separation-into-two-companies-barnes-aerospace-and-the-industrial-solutions-group/
     notes: >-
-      Apollo funds acquired Barnes Group in Jan 2025 (Barnes press release, Oct 2025); Barnes Aerospace separated into
-      a standalone company in Oct 2025. The Ogden page (read Dec 2026) lists no additive manufacturing. Capability and
-      parts lists were read in the page's HTML.
+      Apollo funds acquired Barnes Group in Jan 2025 (Barnes press release, Oct 2025); Barnes Aerospace separated into a
+      standalone company in Oct 2025. The Ogden page (read Dec 2026) lists no additive manufacturing; the company's
+      product page lists pylon details and assemblies. Its long-term agreement with Boeing Propulsion (30 Oct 2018) is
+      for titanium 737 MAX nacelle components made by hot and superplastic forming; the release does not name the site.
+      Capability and parts lists were read in the pages' HTML.
   - part_id: P4-pylonbracket
     target: PCC Aerostructures (formerly Klune Industries)
     unit_or_program: Spanish Fork site
