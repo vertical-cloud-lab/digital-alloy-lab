@@ -5,14 +5,15 @@ Rendered assemblies and test-sequence animations for the six anchor parts of
 [issue 571](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/571). For each part: where it sits in its
 rocket, spacecraft, engine or aircraft (an exploded still and an assembly animation that ends on the part,
 highlighted), and one animation of its tests in test order, with real photos, drawings and test footage beside the
-renders, narration and captions.
+renders, narration and captions. The test order is thread 3's final matrix (see [Test order](#test-order): P1, P2 and
+P3 were re-cut to it on 18 December).
 
 **Videos, meshes and data** are on the draft release **"Issue 571: where the parts sit and how they're tested (draft
 renders)"** on this repo's [releases page](https://github.com/vertical-cloud-lab/digital-alloy-lab/releases) (a draft
 is visible to the repo's members until someone publishes it; it then moves to
 [`releases/tag/assemblies-571-draft-1`](https://github.com/vertical-cloud-lab/digital-alloy-lab/releases/tag/assemblies-571-draft-1)):
 
-- `six-parts-full-cut.mp4` (8:46, with `.srt` captions and chapters) and one video per part, `P1-injector.mp4` to
+- `six-parts-full-cut.mp4` (10:03, with `.srt` captions and chapters) and one video per part, `P1-injector.mp4` to
   `P6-horn.mp4`, each with its `.srt`;
 - `assemblies-571-mesh-bundle.zip`: each assembled scene as glTF (`.glb`, one node per component with its label,
   role and fidelity grade), the animated `.blend` scenes for every assembly and test shot, and the six anchor meshes;
@@ -21,8 +22,9 @@ is visible to the repo's members until someone publishes it; it then moves to
 - `assemblies-571-visibility-per-frame.zip`: the part's visible fraction for every frame of every shot;
 - `SHA256SUMS`.
 
-**Watch the full cut:** [YouTube, unlisted](https://www.youtube.com/watch?v=pXD0CqHUCnk) (preliminary: draft renders,
-so it went up unlisted).
+**Watch the full cut:** [YouTube, unlisted](https://www.youtube.com/watch?v=6qb_C5pOjGg) (preliminary: draft renders,
+so it went up unlisted). The first upload, [`pXD0CqHUCnk`](https://www.youtube.com/watch?v=pXD0CqHUCnk), has P1 to P3
+in the superseded draft order; the lab's upload token cannot delete it.
 
 The anchor parts' meshes come from
 [aerospace-am-reference-parts](https://github.com/vertical-cloud-lab/aerospace-am-reference-parts) at `561a5fa`
@@ -122,11 +124,11 @@ pushed in on the part). The minimum per shot, and per test station, is in
 | Part | Shot | Frames | Min visible | At frame | Mean | Frames < 0.5 | Last frame |
 |---|---|---|---|---|---|---|---|
 | `P1-injector` | assembly | 120 | **0.76** | 24 | 0.95 | 0 | 1.00 |
-| `P1-injector` | tests | 203 | **0.45** | 177 | 0.97 | 1 | 1.00 |
+| `P1-injector` | tests | 237 | **0.73** | 166 | 0.99 | 0 | 1.00 |
 | `P2-tank` | assembly | 120 | **0.42** | 62 | 0.99 | 1 | 1.00 |
-| `P2-tank` | tests | 237 | **0.21** | 212 | 0.99 | 2 | 1.00 |
+| `P2-tank` | tests | 339 | **0.94** | 232 | 1.00 | 0 | 1.00 |
 | `P3-fuelnozzle` | assembly | 120 | **0.37** | 53 | 0.90 | 21 | 1.00 |
-| `P3-fuelnozzle` | tests | 255 | **0.00** | 200 | 0.98 | 1 | 1.00 |
+| `P3-fuelnozzle` | tests | 289 | **0.00** | 234 | 0.98 | 1 | 1.00 |
 | `P4-pylonbracket` | assembly | 120 | **0.35** | 61 | 0.95 | 1 | 0.96 |
 | `P4-pylonbracket` | tests | 135 | **0.57** | 30 | 0.93 | 0 | 0.88 |
 | `P5-kickbracket` | assembly | 120 | **0.89** | 99 | 0.98 | 0 | 0.90 |
@@ -142,11 +144,17 @@ Where the minima come from:
   behind the dome and liners, so from frame 66, when the combustor has closed around it, until the liners and case
   ghost at frame 86, about 42% of it is visible. Every assembly shot ends with the part at least 90% visible (last
   column).
-- **Test sequences.** At the cut-up stations (P1-T04, P2-T09) the saw blade passes through the part, which brings
-  P1 to 0.45 and P2 to 0.21 for a frame or two. P3's single 0.00 (frame 200) is the camera's move into the engine
-  test, when the tip is 0.1% of the frame and a fan blade crosses in front of it; the engine station starts wide,
-  with the tip ringed on screen, and pushes in to it. The last column of the station table is the part's projected
-  area as a fraction of the frame, which is what limits the wide engine shot, not occlusion.
+- **Test sequences.** Every station's dwell stays at 0.75 or more; the lowest frames are travel between stations.
+  P1's lowest is frame 166 (0.73), as the injector rises out of the CT cabinet behind its detector panel; P2's is
+  frame 232 (0.94), leaving the leak station. P3's single 0.00 (frame 234) is the camera's move into the engine test,
+  when the tip is 0.1% of the frame and a fan blade crosses in front of it; the engine station starts wide, with the
+  tip ringed on screen, and pushes in to it. The last column of the station table is the part's projected area as a
+  fraction of the frame, which is what limits the wide engine shot, not occlusion.
+- **The cut-up, measured again.** The first cuts reported 0.45 for P1 and 0.21 for P2 while the saw passed through
+  the part. Those numbers drew their samples from the part as the cut-up had already sectioned it: the cut-up was the
+  last station, and the samples were drawn in the state the setup left the scene in. `measure_visibility` now samples
+  at frame 1, with the part whole. In the re-cut, P1's cut-up measures 0.89 at the saw, and P2 has no cut-up. No
+  other shot cuts its part, so the other numbers are unchanged.
 
 <details><summary>Minimum per test station (the dwell at each station; travel between stations excluded)</summary>
 
@@ -154,24 +162,29 @@ Where the minima come from:
 |---|---|---|---|---|---|---|---|
 | `P1-injector` | 1. ct (P1-T03) | 27 | **1.00** | 1 | 1.00 | 0 | 0.0445 |
 | `P1-injector` | 2. proof (P1-T05) | 27 | **1.00** | 35 | 1.00 | 0 | 0.0455 |
-| `P1-injector` | 3. flow (P1-T06) | 27 | **0.91** | 94 | 0.95 | 0 | 0.0427 |
+| `P1-injector` | 3. flow (P1-T06) | 27 | **0.98** | 95 | 0.99 | 0 | 0.0427 |
 | `P1-injector` | 4. hotfire (P1-T07) | 27 | **1.00** | 103 | 1.00 | 0 | 0.0091 |
 | `P1-injector` | 5. ct_post (P1-T08) | 27 | **1.00** | 137 | 1.00 | 0 | 0.0489 |
-| `P1-injector` | 6. cutup (P1-T04) | 27 | **0.45** | 177 | 0.91 | 1 | 0.0216 |
+| `P1-injector` | 6. cutup (P1-T04) | 27 | **0.89** | 177 | 0.98 | 0 | 0.0222 |
+| `P1-injector` | 7. burst (P1-T11) | 27 | **1.00** | 205 | 1.00 | 0 | 0.0454 |
 | `P2-tank` | 1. ct (P2-T03) | 27 | **1.00** | 1 | 1.00 | 0 | 0.0479 |
 | `P2-tank` | 2. proof (P2-T04) | 27 | **1.00** | 35 | 1.00 | 0 | 0.0494 |
-| `P2-tank` | 3. leak (P2-T05) | 27 | **1.00** | 69 | 1.00 | 0 | 0.0494 |
-| `P2-tank` | 4. vibe (P2-T06) | 27 | **1.00** | 103 | 1.00 | 0 | 0.0215 |
-| `P2-tank` | 5. cycle (P2-T07) | 27 | **1.00** | 137 | 1.00 | 0 | 0.0497 |
-| `P2-tank` | 6. burst (P2-T08) | 27 | **1.00** | 171 | 1.00 | 0 | 0.0494 |
-| `P2-tank` | 7. cutup (P2-T09) | 27 | **0.21** | 212 | 0.90 | 2 | 0.0197 |
+| `P2-tank` | 3. hold (P2-T08) | 27 | **1.00** | 69 | 1.00 | 0 | 0.0494 |
+| `P2-tank` | 4. cycle (P2-T07) | 27 | **1.00** | 103 | 1.00 | 0 | 0.0494 |
+| `P2-tank` | 5. vibe (P2-T06) | 27 | **1.00** | 137 | 1.00 | 0 | 0.0218 |
+| `P2-tank` | 6. thermal (P2-T11) | 27 | **1.00** | 171 | 1.00 | 0 | 0.0388 |
+| `P2-tank` | 7. leak (P2-T05) | 27 | **1.00** | 205 | 1.00 | 0 | 0.0494 |
+| `P2-tank` | 8. ct_post (P2-T09) | 27 | **1.00** | 239 | 1.00 | 0 | 0.0470 |
+| `P2-tank` | 9. cycle_fail (P2-T12) | 27 | **1.00** | 273 | 1.00 | 0 | 0.0494 |
+| `P2-tank` | 10. burst (P2-T13) | 27 | **1.00** | 307 | 1.00 | 0 | 0.0493 |
 | `P3-fuelnozzle` | 1. ct (P3-T03) | 27 | **1.00** | 1 | 1.00 | 0 | 0.0467 |
 | `P3-fuelnozzle` | 2. proof (P3-T04) | 27 | **1.00** | 35 | 1.00 | 0 | 0.0480 |
 | `P3-fuelnozzle` | 3. flow (P3-T05) | 27 | **0.99** | 69 | 0.99 | 0 | 0.0387 |
-| `P3-fuelnozzle` | 4. vibe (P3-T06) | 27 | **1.00** | 103 | 1.00 | 0 | 0.0216 |
-| `P3-fuelnozzle` | 5. rig (P3-T07) | 27 | **0.91** | 163 | 0.97 | 0 | 0.0367 |
-| `P3-fuelnozzle` | 6. coking (P3-T08) | 27 | **0.96** | 171 | 0.98 | 0 | 0.0379 |
-| `P3-fuelnozzle` | 7. engine (P3-T09) | 45 | **1.00** | 205 | 1.00 | 0 | 0.0001 |
+| `P3-fuelnozzle` | 4. burst (P3-T11) | 27 | **1.00** | 103 | 1.00 | 0 | 0.0480 |
+| `P3-fuelnozzle` | 5. vibe (P3-T06) | 27 | **1.00** | 137 | 1.00 | 0 | 0.0216 |
+| `P3-fuelnozzle` | 6. rig (P3-T07) | 27 | **0.91** | 197 | 0.97 | 0 | 0.0367 |
+| `P3-fuelnozzle` | 7. coking (P3-T08) | 27 | **0.96** | 205 | 0.98 | 0 | 0.0379 |
+| `P3-fuelnozzle` | 8. engine (P3-T09) | 45 | **1.00** | 239 | 1.00 | 0 | 0.0001 |
 | `P4-pylonbracket` | 1. ct (P4-T03) | 27 | **1.00** | 1 | 1.00 | 0 | 0.0346 |
 | `P4-pylonbracket` | 2. static (P4-T04) | 27 | **0.92** | 45 | 0.96 | 0 | 0.0204 |
 | `P4-pylonbracket` | 3. fatigue (P4-T05) | 27 | **0.75** | 87 | 0.91 | 0 | 0.0194 |

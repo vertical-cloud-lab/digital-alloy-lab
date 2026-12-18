@@ -764,6 +764,9 @@ def measure_visibility(anchor_objs, frames, n=1200, every=1):
     from bpy_extras.object_utils import world_to_camera_view
     sc = bpy.context.scene
     cam = sc.camera
+    # sample the part as it is at frame 1: whole. Sampling in whatever state setup left the scene in drew the old
+    # P1 and P2 test samples from the part as the cut-up station had sectioned it (it was their last station).
+    sc.frame_set(1)
     samples = _sample_surface(anchor_objs, n)
     anchor_set = set(anchor_objs)
     rows = []
