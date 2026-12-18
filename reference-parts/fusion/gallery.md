@@ -114,7 +114,7 @@ Sources: [S1](https://conferences.iaea.org/event/392/contributions/35630/) STEP 
 
 [<img src="tue-differ-printed-tungsten-liquid-metal-target/render.png" width="640" alt="render of tue-differ-printed-tungsten-liquid-metal-target">](tue-differ-printed-tungsten-liquid-metal-target/RECONSTRUCTION.md)
 
-**Grade C** · Metal AM (3D-printed tungsten; LPBF assumed, est.) [S1] · W · 28 × 28 × 20 mm · FT-1: 0.75x on D40 · status: tested (linear plasma device Magnum-PSI) · [`tue-differ-printed-tungsten-liquid-metal-target/`](tue-differ-printed-tungsten-liquid-metal-target/RECONSTRUCTION.md)
+**Grade C** · Metal AM (3D-printed tungsten; LPBF assumed, est.) [S1] · W · 27 × 27 × 17 mm · FT-1: 0.88x on D40 · status: tested (linear plasma device Magnum-PSI) · [`tue-differ-printed-tungsten-liquid-metal-target/`](tue-differ-printed-tungsten-liquid-metal-target/RECONSTRUCTION.md)
 
 Sources: [S1](https://scipub.euro-fusion.org/wp-content/uploads/eurofusion/WPEDUPR18_21367_submitted.pdf) Using 3D-printed tungsten to optimize liquid metal divertor targets for flow and thermal s
 
@@ -170,7 +170,7 @@ Sources: [S1](https://arxiv.org/abs/2607.23400) Comparative qualification of adv
 
 [<img src="scu-psi-3d-printed-tungsten-liquid-lithium-divertor-target/render.png" width="640" alt="render of scu-psi-3d-printed-tungsten-liquid-lithium-divertor-target">](scu-psi-3d-printed-tungsten-liquid-lithium-divertor-target/RECONSTRUCTION.md)
 
-**Grade D** · Metal 3D printing, used to set the size of the internal capi · W · 25 × 25 × 6 mm · FT-1: full size on T3, D40 · status: Tested: wicking tests at 600 C and plasma exposure in the SC · [`scu-psi-3d-printed-tungsten-liquid-lithium-divertor-target/`](scu-psi-3d-printed-tungsten-liquid-lithium-divertor-target/RECONSTRUCTION.md)
+**Grade D** · Metal 3D printing, used to set the size of the internal capi · W · 25 × 25 × 6 mm · FT-1: full size on T3, D40 · status: tested (wicking tests at 600 C and plasma exposure in the SC · [`scu-psi-3d-printed-tungsten-liquid-lithium-divertor-target/`](scu-psi-3d-printed-tungsten-liquid-lithium-divertor-target/RECONSTRUCTION.md)
 
 Sources: [S1](https://doi.org/10.1088/2058-6272/ad3c6b) Design of a 3D-printed liquid lithium divertor target plate and its interaction with high- · [S2](https://doi.org/10.3390/pr10091852) Study of plasma interaction with liquid lithium multichannel capillary porous systems in S
 
@@ -360,7 +360,7 @@ Sources: [S1](https://nifs-repository.repo.nii.ac.jp/record/11604/files/13439_Re
 
 [<img src="dtt-ppr-dmls-maraging-steel-bistatic-hog-horn-antenna/render.png" width="640" alt="render of dtt-ppr-dmls-maraging-steel-bistatic-hog-horn-antenna">](dtt-ppr-dmls-maraging-steel-bistatic-hog-horn-antenna/RECONSTRUCTION.md)
 
-**Grade B** · Direct metal laser sintering (laser powder bed fusion), laye · Maraging 300 · 25 × 40 × 118 mm · FT-1: 0.44x on T3 · status: Development: printed prototype, bench-tested at 18-110 GHz a · [`dtt-ppr-dmls-maraging-steel-bistatic-hog-horn-antenna/`](dtt-ppr-dmls-maraging-steel-bistatic-hog-horn-antenna/RECONSTRUCTION.md)
+**Grade B** · Direct metal laser sintering (laser powder bed fusion), laye · Maraging 300 · 25 × 40 × 118 mm · FT-1: 0.44x on T3 · status: development (printed prototype, bench-tested at 18-110 GHz a · [`dtt-ppr-dmls-maraging-steel-bistatic-hog-horn-antenna/`](dtt-ppr-dmls-maraging-steel-bistatic-hog-horn-antenna/RECONSTRUCTION.md)
 
 Sources: [S1](https://doi.org/10.1016/j.fusengdes.2024.114275) Design and performance analysis of a High Field Side antenna for Plasma Position Reflectom
 
@@ -376,7 +376,7 @@ Sources: [S1](https://doi.org/10.1063/5.0024115) A 1D Lyman-alpha profile camera
 
 [<img src="jet-slm-inconel718-iter-like-first-mirror-aperture-cones/render.png" width="640" alt="render of jet-slm-inconel718-iter-like-first-mirror-aperture-cones">](jet-slm-inconel718-iter-like-first-mirror-aperture-cones/RECONSTRUCTION.md)
 
-**Grade C** · Selective laser melting (laser powder bed fusion), ~30 um la · IN718 · 131 × 137 × 280 mm · FT-1: 0.11x on D40 · status: In device: installed in JET by remote handling in the 2014-1 · [`jet-slm-inconel718-iter-like-first-mirror-aperture-cones/`](jet-slm-inconel718-iter-like-first-mirror-aperture-cones/RECONSTRUCTION.md)
+**Grade C** · Selective laser melting (laser powder bed fusion), ~30 um la · IN718 · 131 × 137 × 280 mm · FT-1: 0.11x on D40 · status: in device (installed in JET by remote handling in the 2014-1 · [`jet-slm-inconel718-iter-like-first-mirror-aperture-cones/`](jet-slm-inconel718-iter-like-first-mirror-aperture-cones/RECONSTRUCTION.md)
 
 Sources: [S1](https://scipub.euro-fusion.org/wp-content/uploads/eurofusion/NJOCCP16_15442_submitted.pdf) Engineering design and analysis of an ITER-like first mirror test assembly on JET (EUROfus · [S2](https://doi.org/10.1088/1741-4326/abdb92) First mirror erosion-deposition studies in JET using an ITER-like mirror test assembly (Nu
 
@@ -392,7 +392,7 @@ Sources: [S1](https://doi.org/10.1016/j.fusengdes.2020.111841) Design of endosco
 
 [<img src="west-ornl-am-grcop42-actively-cooled-probe-head/render.png" width="640" alt="render of west-ornl-am-grcop42-actively-cooled-probe-head">](west-ornl-am-grcop42-actively-cooled-probe-head/RECONSTRUCTION.md)
 
-**Grade C** · Additive manufacturing [S1][S2]; specific process not stated · GRCop-42 · 40 × 40 × 100 mm · FT-1: 0.34x on D40 · status: In qualification: probe end printed in GRCop-42 with a thin  · [`west-ornl-am-grcop42-actively-cooled-probe-head/`](west-ornl-am-grcop42-actively-cooled-probe-head/RECONSTRUCTION.md)
+**Grade C** · Additive manufacturing [S1][S2]; specific process not stated · GRCop-42 · 40 × 40 × 100 mm · FT-1: 0.34x on D40 · status: in qualification testing (probe end printed in GRCop-42 with · [`west-ornl-am-grcop42-actively-cooled-probe-head/`](west-ornl-am-grcop42-actively-cooled-probe-head/RECONSTRUCTION.md)
 
 Sources: [S1](https://www.osti.gov/biblio/2438961) Design and analysis of actively-cooled, edge-transport diagnostic for long-pulsed operatio · [S2](https://meetings-archive.aps.org/dpp/2025/bo05/10) Tungsten coatings on an actively-cooled, additively-manufactured, reciprocating probe in t
 

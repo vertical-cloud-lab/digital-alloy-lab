@@ -80,9 +80,10 @@ SECTIONS = {
          "the braze seat; print it armor-face down"),
     ],
     "tue-differ-printed-tungsten-liquid-metal-target": [
-        ("slot-profile-slab-11mm", "box", dict(x0=-14, x1=14, y0=-5.5, y1=5.5, z0=-0.5, z1=20.5), 1.0,
-         "an 11 mm slab through the middle, base included, laid on its cut face: each layer holds the whole slot "
-         "profile, from the 2-4 mm cavities to the 0.1 mm gaps (below FT-1's resolution), so it shows where slots close"),
+        ("slot-profile-slab-11mm", "box", dict(x0=-14, x1=14, y0=-5.5, y1=5.5, z0=-0.5, z1=17.5), 1.0,
+         "an 11 mm slab through the middle, brim and floor included, laid on its cut face: each layer holds the whole "
+         "void profile inside the closed wall, from the 4 mm reservoir to the 0.1 mm gaps (below FT-1's resolution), so "
+         "it shows where gaps close"),
     ],
     "kit-slm-dcll-flow-channel-insert": [
         ("open-end-double-wall-11mm", "box", dict(x0=-25, x1=25, y0=-15, y1=15, z0=-0.5, z1=11.0), 1.0,
