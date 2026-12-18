@@ -89,12 +89,15 @@ NAVSEA, the class society, or "none stated".
 
 ![Printed parts in a generic shipboard pump room](context/pump-room-context.png)
 
+![The same pump room turned once around the vertical axis](context/pump-room-turntable.gif)
+
 [`context/build.py`](context/build.py) places five reconstructions at full scale in a generic pump room: the CVN 80
 valve manifold, the Woodside Okha seawater lift pump inducer (in a ghosted inline pump), the Marotta MV286A
 chilled-water valve body, the Seawolf flushing-water PRV body and the SSN 802 deck drain (set in the deck plating).
 The pump, motor, valve bonnets and handwheels, piping, deck and supports are ghosted generic shapes drawn for the
 picture, not taken from any source, and the layout is illustrative: the parts come from a carrier, a destroyer, two
-submarines and an FPSO.
+submarines and an FPSO. The turntable (`python build.py --turntable` in `context/`, 36 frames, about 1 MB) turns the same scene once
+around the vertical axis so the parts behind the manifold and pump show; every frame keeps the same scale bar.
 
 ## Screened out
 

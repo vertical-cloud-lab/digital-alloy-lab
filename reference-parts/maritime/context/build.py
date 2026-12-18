@@ -149,3 +149,11 @@ render_scene(items, str(HERE / "pump-room-context.png"),
              "ships)\nprinted parts solid at full scale; pump, valves, piping, deck and supports ghosted",
              view=(1.0, -1.25, 0.75), size=(1600, 1100), legend_title="Printed parts (solid) and ghosted system")
 print("wrote", HERE / "pump-room-context.png")
+if "--turntable" in sys.argv:
+    # the same scene turned once around the vertical axis (python build.py --turntable)
+    from ghost_render import render_turntable  # noqa: E402
+    render_turntable(items, str(HERE / "pump-room-turntable.gif"),
+                     "Printed maritime parts in a generic shipboard pump room (illustrative layout: the parts come from different "
+                     "ships)\nprinted parts solid at full scale; pump, valves, piping, deck and supports ghosted",
+                     legend_title="Printed parts (solid) and ghosted system")
+    print("wrote", HERE / "pump-room-turntable.gif")
