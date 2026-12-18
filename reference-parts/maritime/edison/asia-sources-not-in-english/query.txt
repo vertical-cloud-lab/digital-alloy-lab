@@ -1,0 +1,17 @@
+Context. A university lab is cataloging REAL metal additively manufactured (AM) parts in the maritime field (surface
+ships, the non-nuclear systems of submarines, offshore platforms and commercial shipping), to make CAD
+reconstructions from public information. Earlier searches used English sources only. Search the Japanese, Korean and
+Chinese literature and trade press (and English sources from the region) for SPECIFIC, NAMED metal AM parts that were
+installed aboard, approved by a class society, or put through qualification testing. Examples of who to look at:
+Japan (Mitsubishi Heavy Industries, Kawasaki Heavy Industries, IHI, Japan Marine United, Mitsui E&S, Nakashima
+Propeller, NYK, MOL, K Line, ClassNK, the Japan Maritime Self-Defense Force); Korea (HD Hyundai Heavy Industries, HD
+Korea Shipbuilding & Offshore Engineering, Samsung Heavy Industries, Hanwha Ocean, HMM, Korean Register, the Republic
+of Korea Navy, KITECH, InssTek); China (China Classification Society certificates for AM marine parts, COSCO
+Shipping, China Merchants, shipyard repair programs; commercial and civil parts only); Singapore (Seatrium, ST
+Engineering, Wilhelmsen's Singapore AM program, the Maritime and Port Authority's AM programs); Taiwan (CSBC). For each
+part give: the ship, platform or class; the system it serves and what it connects to; what it replaced; material
+grade; AM process and machine; every published dimension (diameter, length, pipe size, mass) and what a photo shows
+next to the part for scale; service conditions (pressure, temperature, loads, seawater or other fluid); tests and
+class approval; date; and the primary source URL or DOI (give the original-language title as well). Give a table
+first, then a short paragraph per part. Skip anything marked CUI, distribution-limited, ITAR or export-controlled,
+skip military weapons and naval nuclear propulsion, and skip polymer parts.

@@ -1,0 +1,19 @@
+Context. A university lab has cataloged about 100 real metal additively manufactured (AM) parts for ships, the
+non-nuclear systems of submarines and offshore platforms (seawater and chilled-water valve bodies, copper-nickel
+deck drains, flanges and tailpieces, pump impellers and inducers, propellers, hydraulic manifolds, ventilation
+diffusers, crane hooks, engine parts). Most public sources about these parts do not state the service requirements
+the part had to meet. From the open literature, public standards and public Navy and class-society documents, what
+are the service conditions and qualification requirements for metal parts in each of these shipboard systems:
+(1) seawater piping and valves (firemain, auxiliary seawater cooling, drains) on surface ships and submarines;
+(2) chilled-water and fresh-water systems; (3) hydraulic systems (system pressures); (4) pump impellers and
+inducers in seawater service (cavitation, erosion-corrosion); (5) propellers and propulsor blades (fatigue,
+class-society load and material rules, e.g. DNV, ABS, Lloyd's Register, Bureau Veritas); (6) lifting gear and crane
+hooks (proof loads); (7) ventilation and habitability parts. For each give typical design pressure and temperature
+ranges, the fluid and corrosion environment (seawater velocity limits for 90/10 and 70/30 copper-nickel,
+nickel-aluminum bronze, duplex and super duplex steels), shock and vibration requirements (for example MIL-DTL-901E
+and MIL-STD-167-1A), the NDT and material standards that apply (for example NAVSEA technical publications
+S9074-A2-GIB-010/AM-PBF, T9074-AS-GIB-010/271, MIL-STD-2035, DNV-ST-B203, ABS Requirements for Additive
+Manufacturing, the Lloyd's Register guidance notes), and the published mechanical-property and corrosion data for
+printed copper-nickel, nickel-aluminum bronze, 316L, duplex, IN625 and Ti-6Al-4V in seawater. Cite primary sources
+(standards, Navy and class documents, peer-reviewed papers with DOIs). Give a table first, then a paragraph per
+system. Use only public, distribution-unlimited sources; skip naval nuclear propulsion.
