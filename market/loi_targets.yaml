@@ -1659,12 +1659,14 @@ targets:
     target_type: engine-oem
     relation_to_part: >-
       makes: designs and builds small turbojets (Frenzy) for drones and missiles under USAF contracts, with engines
-      made largely by metal additive manufacturing (a Jul 2026 report says Frenzy has entered full-rate manufacturing).
-      Its chief product officer said in Aug 2026 that Frenzy's center frame, holding the combustor case and liner,
-      bearing housings, first-stage turbine nozzle, fuel nozzles and fuel manifold, is printed as one part, and that
-      Beehive also casts fuel nozzles in ceramic molds it prints. A specimen-fabrication partner in AFRL's L-PBF
-      material database program (JMADD). Its 2026 patent applications cover a combustor printed in one piece and
-      fuel-metering holes finer than direct printing can make.
+      made largely by metal additive manufacturing (a Jul 2026 report says Frenzy has entered full-rate
+      manufacturing). An Apr 2026 Air Force contract ($29.7M) covers Frenzy 8's flight testing and qualification for
+      the Family of Affordable Mass Missiles, which had $620M in FY2026 with $973M requested for FY2027. Its chief
+      product officer said in Aug 2026 that Frenzy's center frame, holding the combustor case and liner, bearing
+      housings, first-stage turbine nozzle, fuel nozzles and fuel manifold, is printed as one part, and that Beehive
+      also casts fuel nozzles in ceramic molds it prints. A specimen-fabrication partner in AFRL's L-PBF material
+      database program (JMADD). Its 2026 patent applications cover a combustor printed in one piece and fuel-metering
+      holes finer than direct printing can make.
     role_to_approach: Head of additive manufacturing or combustor and fuel-system design lead
     email_hook: >-
       Beehive prints Frenzy's fuel nozzles and manifold into one center-frame part, and has applied for patents on
@@ -1679,7 +1681,10 @@ targets:
       Printed fuel injector or nozzle tip for a small expendable turbojet combustor (LEAP CoCr tip as reference)
     letter_volume_hint: >-
       Building toward more than 8,000 engines a year as its Frenzy engine enters full-rate production (Jul 2026):
-      https://3dprintingindustry.com/news/beehive-industries-buys-two-cincinnati-machine-shops-252831/
+      https://3dprintingindustry.com/news/beehive-industries-buys-two-cincinnati-machine-shops-252831/ ; 3,000 to
+      5,000 engines expected in 2027, with 'hundreds of engines' built and ready to ship after flight testing (its
+      chief product officer, Apr 2026):
+      https://www.airandspaceforces.com/air-force-contract-beehive-small-disposable-jet-engines
     letter_qualification_route: >-
       USAF engine qualification and airworthiness for expendable engines (AFLCMC/AFRL test), with L-PBF material allowables
       of the JMADD type
@@ -1707,6 +1712,7 @@ targets:
     - https://patents.google.com/patent/WO2026143109A1/en
     - https://patents.google.com/patent/WO2026147947A1/en
     - https://www.engineering.com/this-is-how-you-do-am-for-defense/
+    - https://www.airandspaceforces.com/air-force-contract-beehive-small-disposable-jet-engines
     notes: >-
       Score change 18 Dec: value 3 to 4, after engineering.com's Aug 2026 interview (read through an Internet Archive
       copy of Oct 2026, since the page refuses the runner) with its chief product officer, who spent more than twenty
