@@ -1,0 +1,151 @@
+slug: ineos-britannia-t6-ti64-mainsheet-sheave-end
+part: 'Mainsheet sheave end, INEOS Britannia T6 test boat: Ti-6Al-4V ELI by LPBF (typical sheave end sized to the
+  stated 1.9 kg)'
+catalog_id: ineos-britannia-t6-ti64-mainsheet-sheave-end
+generated_utc: '2026-12-18T09:22:38Z'
+fidelity:
+  grade: D
+  reason: S1 gives the part's mass (1.9 kg) and the powder and energy used, but no dimension, drawing or identified
+    photo; the form is a typical sheave end sized so the solid weighs about 1.9 kg.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: LPBF (Renishaw RenAM 500), Ti6Al4V ELI; finish machining, polishing and heat treatment not costed (S1)
+material: Ti-6Al-4V
+sources:
+  S1:
+    title: 'INEOS Britannia: sailing towards a sustainable future with AM'
+    org: Renishaw
+    date: '2024'
+    url: https://www.renishaw.com/en/ineos-britannia-sailing-towards-a-sustainable-future-with-am--49519
+    license: copyrighted, cited only
+    used_for: 'the mainsheet sheave end for the T6 test boat, worked example table: billet 21.5 kg, final machined
+      part 1.9 kg, waste 19.7 kg, buy-to-fly 11.6; AM: powder 2.5 kg, final printed part 1.9 kg, waste 0.7 kg, buy-to-fly
+      1.4; processing energy 453 kWh machined vs 57 kWh AM; embodied carbon ratio 7.9; the team used RenAM 500 systems
+      for numerous metal parts on its race and test yachts. A depowdering photo on the page shows a twin-cheek part
+      on a build plate, not identified'
+  S2:
+    title: Renishaw brings AM expertise to INEOS Britannia America's Cup team
+    org: Renishaw
+    date: '2024'
+    url: https://www.renishaw.com/en/renishaw-brings-am-expertise-to-ineos-britannia-americas-cup-team--49395
+    license: copyrighted, cited only
+    used_for: all parts built on the RenAM 500Q in Ti6Al4V ELI-406 powder; test boat T5, prototype RB1 and race
+      boat Britannia
+dimensions:
+  mass:
+    value: 1900.0
+    unit: g
+    source: 'S1 table: final part 1.9 kg (both routes); the model below is sized to about this mass'
+    uncertainty: +-0.05 kg
+  socket_od:
+    value: 80.0
+    unit: mm
+    source: 'est.: socket over the end of a carbon spar or strut'
+    uncertainty: +-20 mm
+  socket_id:
+    value: 68.0
+    unit: mm
+    source: est.
+    uncertainty: +-15 mm
+  socket_l:
+    value: 70.0
+    unit: mm
+    source: est.
+    uncertainty: +-20 mm
+  plate_t:
+    value: 12.0
+    unit: mm
+    source: 'est.: end plate joining the socket and cheeks'
+    uncertainty: +-4 mm
+  cheek_t:
+    value: 10.0
+    unit: mm
+    source: est.
+    uncertainty: +-3 mm
+  cheek_w:
+    value: 100.0
+    unit: mm
+    source: est.
+    uncertainty: +-25 mm
+  cheek_h:
+    value: 150.0
+    unit: mm
+    source: 'est.: to the top of the rounded end'
+    uncertainty: +-40 mm
+  gap:
+    value: 30.0
+    unit: mm
+    source: 'est.: room for a sheave about 28 mm wide'
+    uncertainty: +-8 mm
+  axle_d:
+    value: 18.0
+    unit: mm
+    source: 'est.: sheave axle'
+    uncertainty: +-4 mm
+  pin_d:
+    value: 10.0
+    unit: mm
+    source: 'est.: line guard pin below the sheave'
+    uncertainty: +-3 mm
+  lighten_d:
+    value: 25.0
+    unit: mm
+    source: 'est.: lightening hole in each cheek'
+    uncertainty: +-8 mm
+plausible_features:
+- an 80 mm socket, a 12 mm end plate and two 10 mm cheeks 100 x 150 mm, 30 mm apart, with an 18 mm axle hole
+- the line guard pin and lightening holes
+pins_down:
+- a mainsheet sheave end for the T6 test boat, printed in Ti6Al4V ELI on a RenAM 500 (S1, S2)
+- 1.9 kg finished, from 2.5 kg of powder (0.7 kg of AM waste), against a 21.5 kg billet for machining (S1)
+still_guessed:
+- every dimension and the form
+- how it attaches to the spar or strut
+model:
+  bbox_mm:
+  - 100.0
+  - 80.0
+  - 231.974
+  volume_mm3: 435455.8
+  valid_solid: true
+  mass_g_in_original_material: 1929.1
+  mass_g_in_AlSi10Mg: 1162.7
+  stl_triangles: 2906
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.1375
+      up_axis: y
+      turn_deg: 0.0
+      footprint_mm:
+      - 100.0
+      - 231.97
+      height_mm: 80.0
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.1499
+      up_axis: y
+      footprint_dia_mm: 238.88
+      height_mm: 80.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.0871
+      up_axis: y
+      footprint_dia_mm: 238.88
+      height_mm: 80.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.1499
+  fine_features:
+  - none flagged
+  verdict: does not fit full size; best is 0.15x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: ineos-britannia-t6-ti64-mainsheet-sheave-end.step
+  stl: ineos-britannia-t6-ti64-mainsheet-sheave-end.stl
+  render: render.png
+notes: 'Raced only on the T6 test boat as far as S1 says. Renishaw''s comparison: the machined route needs a billet
+  8.5 times the mass of the AM powder and makes 19.7 kg of swarf (S1).'
+section_suggestion: 'none cut: a guessed shape (grade D); the rounded top of one cheek with the axle hole (100 x
+  47 mm, 10 mm thick) would fit T3 at full size'

@@ -1,0 +1,187 @@
+slug: lhd5-dbac-sprayer-plate
+part: 'Sprayer plate for a de-ballast air compressor, USS Bataan (LHD 5): stainless steel, laser wire DED and machined
+  aboard'
+catalog_id: lhd5-dbac-sprayer-plate
+generated_utc: '2026-12-18T09:22:36Z'
+fidelity:
+  grade: C
+  reason: outline from the CAD model on screen and size from the replica held in two hands, both in APL's photos
+    (S2), scaled from finger widths (+-15-20 %); the oil passages and jets are plausible, not evidenced.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: Laser wire DED (Meltio head on a Haas TM-1, Phillips Additive Hybrid), machined and drilled in the same
+  machine
+material: 316L
+sources:
+  S1:
+    title: NAVSEA Improves Readiness of USS Bataan with New 3D Printing Capability
+    org: NAVSEA via navy.mil
+    date: '2023-08-15'
+    url: https://www.navy.mil/Press-Office/News-Stories/display-news/Article/3494213/navsea-improves-readiness-of-uss-bataan-with-new-3d-printing-capability/
+    license: US-gov public domain
+    used_for: the part (DBAC sprayer plate), the hybrid printer, CAD made by measuring a working plate from another
+      DBAC
+  S2:
+    title: Navy 3D Prints Critical Part With APL-Installed Manufacturing System
+    org: Johns Hopkins APL
+    date: '2023-11-13'
+    url: https://www.jhuapl.edu/news/news-releases/231113-navy-3d-prints-critical-part-with-apl-installed-manufacturing-system
+    license: copyrighted, cited only
+    used_for: stainless steel; sprays lube and cooling oil on the helical gears and their bearings; drilled holes;
+      photo 20231113-Sprayer-Plate-Software (CAD model on screen, a printed plate in hand) for the outline; photo
+      20231113-Sprayer-Plate-Team (replica held in two hands) for the size, the boss and its holes
+  S3:
+    title: Edison literature summary, part geometry details (part 14), citing Stavropoulos et al., J. Manuf. Mater.
+      Process. 10 (2026) 428
+    org: Edison Scientific literature agent (issue 574; edison/part-geometry-details/answer.md)
+    date: 2026-12
+    url: https://doi.org/10.3390/jmmp10100428
+    license: copyrighted, cited only
+    used_for: Bataan's hybrid system prints 316L stainless wire; no dimensions of the plate are published
+dimensions:
+  width:
+    value: 155.0
+    unit: mm
+    source: 'S2 team photo: about 455 px at about 0.36 mm/px (finger widths as the scale)'
+    uncertainty: +-25 mm
+  height:
+    value: 75.0
+    unit: mm
+    source: 'S2 photos: horns about 0.45-0.5 of the width long (CAD view and hand photo)'
+    uncertainty: +-15 mm
+  thick:
+    value: 12.0
+    unit: mm
+    source: 'S2 team photo: plate edge about 33 px'
+    uncertainty: +-4 mm
+  horn_w:
+    value: 27.0
+    unit: mm
+    source: 'S2 CAD view: horn about 55 of 310 px across'
+    uncertainty: +-6 mm
+  notch_r:
+    value: 19.5
+    unit: mm
+    source: 'S2 CAD view: round notches about 78 of 310 px across'
+    uncertainty: +-5 mm
+  bar:
+    value: 25.0
+    unit: mm
+    source: 'S2 photos: solid bar above the notches about a third of the height'
+    uncertainty: +-6 mm
+  tongue_short:
+    value: 15.0
+    unit: mm
+    source: 'S2 CAD view: the center tongue stops short of the horn tips'
+    uncertainty: +-6 mm
+  chamfer:
+    value: 8.0
+    unit: mm
+    source: 'S2 photos: outer corners of the horn tips cut at an angle'
+    uncertainty: +-4 mm
+  boss_base:
+    value: 58.0
+    unit: mm
+    source: 'S2 team photo: triangular boss about 175 px across its top'
+    uncertainty: +-10 mm
+  boss_h:
+    value: 45.0
+    unit: mm
+    source: 'S2 team photo: boss tapers to a blunt point down the tongue'
+    uncertainty: +-10 mm
+  boss_t:
+    value: 16.0
+    unit: mm
+    source: 'S2 team photo: boss face about 50 px tall above the plate'
+    uncertainty: +-5 mm
+  bolt_hole:
+    value: 8.5
+    unit: mm
+    source: 'est.: M8 clearance; S2 shows four holes in the boss, three counterbored'
+    uncertainty: +-2 mm
+  cbore_d:
+    value: 13.5
+    unit: mm
+    source: 'est.: M8 socket-head counterbore'
+    uncertainty: +-2 mm
+  oil_in:
+    value: 8.0
+    unit: mm
+    source: 'est.: oil supply hole at the center of the boss'
+    uncertainty: +-2 mm
+  gallery:
+    value: 5.0
+    unit: mm
+    source: 'plausible: gallery drilled along the bar from one end and plugged (S2: ''several holes that we had
+      to drill'')'
+    uncertainty: +-2 mm
+  horn_drill:
+    value: 4.0
+    unit: mm
+    source: 'plausible: passage drilled down each horn from its tip and plugged'
+    uncertainty: +-1.5 mm
+  jet:
+    value: 2.0
+    unit: mm
+    source: 'plausible: spray jets aimed from the horns at the gear mesh'
+    uncertainty: +-1 mm
+plausible_features:
+- oil gallery along the bar, passages down the horns, 2 mm spray jets (S2 only says holes were drilled)
+- M8 counterbored bolt holes and a central oil inlet in the boss
+- '316L (S2: stainless steel; S3: the printer runs 316L wire)'
+pins_down:
+- a thick plate with two horns, two round notches and a short center tongue (CAD on screen, S2)
+- a raised triangular boss at the center with four holes, three of them counterbored (S2 team photo)
+- stainless steel, printed and machined aboard in under five days; sprays lube and cooling oil on helical gears
+  (S1, S2)
+still_guessed:
+- absolute size (+-25 mm on the width)
+- every internal passage and jet
+- plate thickness
+model:
+  bbox_mm:
+  - 155.0
+  - 75.0
+  - 28.0
+  volume_mm3: 105739.5
+  valid_solid: true
+  mass_g_in_original_material: 840.6
+  mass_g_in_AlSi10Mg: 282.3
+  stl_triangles: 4302
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.3929
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 155.0
+      - 75.0
+      height_mm: 28.0
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.212
+      up_axis: z
+      footprint_dia_mm: 168.86
+      height_mm: 28.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.1338
+      up_axis: y
+      footprint_dia_mm: 155.46
+      height_mm: 75.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: T3 (112 x 51 mm, 11 mm tall)
+  best_scale: 0.3929
+  fine_features:
+  - 'smallest channel/hole 0.786 mm at 0.393 scale: near FT-1''s resolution (< 0.8 mm, est.)'
+  verdict: does not fit full size; best is 0.393x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section)
+files:
+  step: lhd5-dbac-sprayer-plate.step
+  stl: lhd5-dbac-sprayer-plate.stl
+  render: render.png
+notes: The sources name the plate and its job but publish no drawing; its mounting inside the DBAC is not described.
+section_suggestion: the whole plate is 155 x 75 x 28 mm; an 11 mm-thick slice through the plate (gallery and jets)
+  of one horn and half the bar, about 75 x 45 mm, fits T3

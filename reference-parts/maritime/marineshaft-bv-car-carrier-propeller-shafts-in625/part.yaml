@@ -1,0 +1,129 @@
+slug: marineshaft-bv-car-carrier-propeller-shafts-in625
+part: Propeller shaft (one of two, Ø200 x 8,535 mm) of a car carrier, journals and coupling end rebuilt with Inconel
+  625 by laser cladding (BV-approved repair plan)
+catalog_id: marineshaft-bv-car-carrier-propeller-shafts-in625
+generated_utc: '2026-12-18T15:09:23Z'
+fidelity:
+  grade: D
+  reason: S1 states each shaft's envelope (Ø200 x 8,535 mm) and the cladding; the cone, nut end, coupling end and
+    where the journals are are not described, so a plain shaft with a typical propeller cone is drawn (the stated
+    envelope and a plausible shape).
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: Cold straightening, then powder laser cladding (DED) of Inconel 625, two layers, on the journals and coupling
+  ends; machined
+material: HSLA steel
+sources:
+  S1:
+    title: Class-approved laser cladding (MarineShaft press release)
+    org: Ship Technology (GlobalData)
+    date: undated (its image's path suggests 2023; page seen 2026-12-18)
+    url: https://www.ship-technology.com/contractors/bearings/marineshaft/pressreleases/class-approved-laser-cladding/
+    license: copyrighted, cited only
+    used_for: '''the cold straightening and laser cladding of two propeller shafts'', ''Ø200, x 8535mm, belonging
+      to a car carrier''; PS and STB shafts with wear and minor deflection; repair plan approved by BV; journals
+      and coupling ends machined after cold straightening, then two layers of Inconel 625; MarineShaft says it has
+      full class approval for laser cladding on various materials. Read with a fetch tool because the page refuses
+      the runner'
+dimensions:
+  D:
+    value: 200.0
+    unit: mm
+    source: 'S1 stated: Ø200 mm'
+    uncertainty: +-0 (stated)
+  L:
+    value: 8535.0
+    unit: mm
+    source: 'S1 stated: 8,535 mm long'
+    uncertainty: +-0 (stated)
+  n_layers:
+    value: 2
+    unit: count
+    source: 'S1 stated: two layers of Inconel 625'
+    uncertainty: stated
+  layer_t:
+    value: 0.8
+    unit: mm
+    source: 'est.: 0.8 mm per layer, MarineShaft''s figure in other case notes'
+    uncertainty: +-0.3 mm
+  cone_len:
+    value: 400.0
+    unit: mm
+    source: 'est.: propeller cone about 2 shaft diameters'
+    uncertainty: +-25 %
+  taper:
+    value: 0.08333333333333333
+    unit: ratio
+    source: 'est.: 1:12 on diameter, a common propeller-cone taper'
+    uncertainty: 1:10 to 1:15
+  nut_d:
+    value: 120.0
+    unit: mm
+    source: 'est.: threaded end for the propeller nut, about 0.6 D'
+    uncertainty: +-20 %
+  nut_len:
+    value: 70.0
+    unit: mm
+    source: est.
+    uncertainty: +-30 %
+plausible_features:
+- a 1:12 propeller cone 400 mm long and a 120 mm nut end
+- a plain forward coupling end (for a sleeve coupling; not described)
+- no journals, liners or keyways drawn (the clad journals were machined back to the shaft's size)
+- shaft steel drawn as HSLA steel (7.85 g/cm3); the grade is not stated
+pins_down:
+- two shafts, port and starboard, each Ø200 x 8,535 mm (S1)
+- cold straightened, then two layers of Inconel 625 laser clad on the journals and coupling ends (S1)
+- Bureau Veritas approved the repair plan (S1)
+still_guessed:
+- the cone, nut end and coupling end
+- where the journals are and how long
+- the vessel (not named) and the date
+model:
+  bbox_mm:
+  - 8535.0
+  - 200.0
+  - 199.441
+  volume_mm3: 264718939.2
+  valid_solid: true
+  mass_g_in_original_material: 2078043.7
+  mass_g_in_AlSi10Mg: 706799.6
+  stl_triangles: 668
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.0135
+      up_axis: y
+      turn_deg: 22.0
+      footprint_mm:
+      - 7973.28
+      - 3345.2
+      height_mm: 200.0
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.0042
+      up_axis: y
+      footprint_dia_mm: 8536.58
+      height_mm: 200.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.0024
+      up_axis: y
+      footprint_dia_mm: 8536.58
+      height_mm: 200.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: T3 (112 x 51 mm, 11 mm tall)
+  best_scale: 0.0135
+  fine_features:
+  - none flagged
+  verdict: does not fit full size; best is 0.0135x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section)
+files:
+  step: marineshaft-bv-car-carrier-propeller-shafts-in625.step
+  stl: marineshaft-bv-car-carrier-propeller-shafts-in625.stl
+  render: render.png
+notes: Car carriers usually have one shaft; this one has port and starboard shafts (S1), so it may be a smaller
+  ro-ro type. Not named.
+section_suggestion: the shaft is 200 mm across and 8.5 m long; a full-size 11 mm radial slab through the clad journal
+  (Inconel 625 over steel, about 100 x 20 x 11 mm) fits T3

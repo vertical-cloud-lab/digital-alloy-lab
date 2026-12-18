@@ -1,0 +1,124 @@
+slug: lhd2-elemx-antenna-seal-band-bracket
+part: 'Antenna seal band bracket, USS Essex (LHD 2): 4008 aluminum on an ElemX (typical band saddle bracket, size
+  est.)'
+catalog_id: lhd2-elemx-antenna-seal-band-bracket
+generated_utc: '2026-12-18T09:22:55Z'
+fidelity:
+  grade: D
+  reason: the Navy's list names the part only; no photo, size or function is given, and the shape is a guess from
+    the name.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: ADDiTEC ElemX liquid-metal printing (aluminum wire), aboard (S1, S2)
+material: AlSi10Mg
+sources:
+  S1:
+    title: Navy ship gets large metal printer (Stars and Stripes)
+    org: Stars and Stripes
+    date: '2022-07-22'
+    url: https://www.stripes.com/theaters/asia_pacific/2022-07-22/navy-3d-printer-elemx-rimpac-6729038.html
+    license: copyrighted, cited only
+    used_for: USS Essex printed 4008 aluminum parts aboard on an ADDiTEC ElemX; lists the parts; no part photo
+  S2:
+    title: Navy ship gets large metal printer (Popular Science)
+    org: Popular Science
+    date: '2022-07-22'
+    url: https://www.popsci.com/technology/navy-ship-gets-large-metal-printer/
+    license: copyrighted, cited only
+    used_for: the Navy spokesperson names the printed parts; no part photo
+dimensions:
+  base_l:
+    value: 70.0
+    unit: mm
+    source: est.
+    uncertainty: +-20 mm
+  base_w:
+    value: 36.0
+    unit: mm
+    source: est.
+    uncertainty: +-10 mm
+  t:
+    value: 5.0
+    unit: mm
+    source: est.
+    uncertainty: +-1.5 mm
+  saddle_h:
+    value: 22.0
+    unit: mm
+    source: 'est.: height of the saddle that carries the band'
+    uncertainty: +-8 mm
+  band_w:
+    value: 19.0
+    unit: mm
+    source: 'est.: a 3/4 in stainless band clamp'
+    uncertainty: +-3 mm
+  band_t:
+    value: 1.2
+    unit: mm
+    source: 'est.: band thickness; slot is 1.2 mm over this'
+    uncertainty: +-0.4 mm
+  slot_w:
+    value: 7.0
+    unit: mm
+    source: 'est.: M6 mounting slots'
+    uncertainty: +-1 mm
+  slot_l:
+    value: 16.0
+    unit: mm
+    source: est.
+    uncertainty: +-4 mm
+plausible_features:
+- a slotted base, a saddle and a band slot
+- 70 x 36 mm base, 5 mm thick
+- AlSi10Mg as the closest density key for 4008 aluminum
+pins_down:
+- an 'antenna seal band bracket' was among the parts printed aboard USS Essex (S2)
+still_guessed:
+- what it is and every dimension
+model:
+  bbox_mm:
+  - 70.0
+  - 36.0
+  - 22.0
+  volume_mm3: 23259.9
+  valid_solid: true
+  mass_g_in_original_material: 62.1
+  mass_g_in_AlSi10Mg: 62.1
+  stl_triangles: 988
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.5
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 70.0
+      - 36.0
+      height_mm: 22.0
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.4749
+      up_axis: z
+      footprint_dia_mm: 75.39
+      height_mm: 22.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.2964
+      up_axis: y
+      footprint_dia_mm: 70.18
+      height_mm: 36.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: T3 (112 x 51 mm, 11 mm tall)
+  best_scale: 0.5
+  fine_features:
+  - 'smallest channel/hole 0.6 mm at 0.5 scale: near FT-1''s resolution (< 0.8 mm, est.)'
+  verdict: does not fit full size; best is 0.5x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section)
+files:
+  step: lhd2-elemx-antenna-seal-band-bracket.step
+  stl: lhd2-elemx-antenna-seal-band-bracket.stl
+  render: render.png
+notes: 'Sketchy by design: only the name is known.'
+section_suggestion: the whole bracket (70 x 36 x 22 mm) is too tall for T3's 11 mm build; at full size laid on its
+  side it is 70 x 22 mm by 36 mm, also too tall; print at 0.5x on T3

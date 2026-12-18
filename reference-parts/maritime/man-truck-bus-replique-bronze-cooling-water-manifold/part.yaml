@@ -1,0 +1,172 @@
+slug: man-truck-bus-replique-bronze-cooling-water-manifold
+part: MAN marine engine cooling-water manifold (elbow distributor), LPBF bronze re-make by Replique
+catalog_id: man-truck-bus-replique-bronze-cooling-water-manifold
+generated_utc: '2026-12-18T13:59:51Z'
+fidelity:
+  grade: B
+  reason: main dimensions read off the part's engineering drawing shown in S1 (95, [72], R12/R11.5, Ø40, Ø25, 15
+    deg, R1/2, 13, 25, 49, Ø45, Ø37); plate thickness, boss sizes and spigot length scaled from S1's photo.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: LPBF (SLM), threads and sealing face machined
+material: CuSn10 bronze (m4p Brz10)
+sources:
+  S1:
+    title: Bronze manifolds a marine engine
+    org: Formnext magazine (Mesago)
+    date: '2023-12-14'
+    url: https://formnext.mesago.com/frankfurt/en/industry-insights/fonmag/fonmag_articles/articles/Bronze-manifolds-a-marine-engine.html
+    license: copyrighted, cited only
+    used_for: 'image ''MAN-Kruemmer-Drawing'' (the original part drawing with a CAD render): dimensions read off
+      it; image ''MAN-Kruemmer'' (printed manifolds on a table): flange plate, bolt bosses, top boss and spigot
+      proportions; 10 + 10 units, m4p Brz10, SLM'
+dimensions:
+  fl_len:
+    value: 95.0
+    unit: mm
+    source: 'S1 drawing (stated: 95)'
+    uncertainty: +-0.5 mm
+  bolt_pitch:
+    value: 72.0
+    unit: mm
+    source: S1 drawing (basic dimension [72])
+    uncertainty: exact
+  lobe_r:
+    value: 11.75
+    unit: mm
+    source: 'S1 drawing: R12 and R11.5 at the two lobes (mean); consistent with 72 + 2 x 11.75 = 95.5'
+    uncertainty: +-0.3 mm
+  fl_center_d:
+    value: 60.0
+    unit: mm
+    source: 'S1 drawing: ''60'' in the plan view, read as the flange''s central diameter'
+    uncertainty: +-5 mm
+    note: the plan view's R40 and R10 (blend radii) are not modeled
+  plate_t:
+    value: 10.0
+    unit: mm
+    source: 'S1 photo: flange plate about a fifth of the 49 mm height'
+    uncertainty: +-3 mm
+  boss_h:
+    value: 16.0
+    unit: mm
+    source: 'S1 photo: bolt-lobe bosses about 1.6 x the plate'
+    uncertainty: +-4 mm
+  bolt_hole:
+    value: 11.0
+    unit: mm
+    source: 'est.: M10 clearance; the drawing''s hole is about 0.45 of the lobe width'
+    uncertainty: +-1.5 mm
+  bore_face:
+    value: 40.0
+    unit: mm
+    source: 'S1 drawing (stated: Ø40 at the mounting face)'
+    uncertainty: +-0.3 mm
+  bore:
+    value: 25.0
+    unit: mm
+    source: 'S1 drawing (stated: Ø25)'
+    uncertainty: +-0.3 mm
+  taper:
+    value: 15.0
+    unit: deg
+    source: 'S1 drawing (stated: 15 deg, read as the cone half-angle from Ø40 to Ø25)'
+    uncertainty: +-1
+  spigot_z:
+    value: 25.0
+    unit: mm
+    source: 'S1 drawing: ''25'' in the section, read as the spigot axis height above the mounting face'
+    uncertainty: +-3 mm
+  height:
+    value: 49.0
+    unit: mm
+    source: 'S1 drawing (stated: 49, mounting face to the top of the R1/2 boss)'
+    uncertainty: +-0.5 mm
+  thread_len:
+    value: 13.0
+    unit: mm
+    source: 'S1 drawing (stated: 13, the R1/2 boss/thread length)'
+    uncertainty: +-0.5 mm
+  r12_tap:
+    value: 18.6
+    unit: mm
+    source: 'standard: tap drill of an R1/2 (1/2 in BSPT) female thread; thread not drawn'
+    uncertainty: +-0.3 mm
+  top_boss_d:
+    value: 30.0
+    unit: mm
+    source: 'S1 photo: machined top boss about 0.65 of the spigot OD'
+    uncertainty: +-3 mm
+  spigot_od:
+    value: 45.0
+    unit: mm
+    source: 'S1 drawing (stated: Ø45)'
+    uncertainty: +-0.3 mm
+  spigot_id:
+    value: 37.0
+    unit: mm
+    source: 'S1 drawing (stated: Ø37)'
+    uncertainty: +-0.3 mm
+  spigot_len:
+    value: 70.0
+    unit: mm
+    source: 'S1 photo: spigot end about 1.5 spigot diameters from the body axis (perspective)'
+    uncertainty: +-8 mm
+plausible_features:
+- flange outline as a Ø60 disc plus a bridge to the bolt lobes (the drawing's R10 blends and R40 arc not modeled)
+- elbow drawn as a ball joining the vertical neck and the horizontal spigot; spigot perpendicular to the bolt line
+pins_down:
+- two-bolt flange 95 mm long with bolts 72 mm apart, Ø40 face bore tapering at 15 deg to Ø25 (S1 drawing)
+- R1/2 port on top with 13 mm thread, 49 mm overall height, Ø45/Ø37 hose spigot (S1 drawing)
+- m4p Brz10 bronze, LPBF, 10 + 10 units for MAN marine engines, 2023 (S1)
+still_guessed:
+- flange plate and boss thickness
+- spigot length and exact direction
+- bolt hole size
+model:
+  bbox_mm:
+  - 99.976
+  - 95.5
+  - 49.0
+  volume_mm3: 74535.7
+  valid_solid: true
+  mass_g_in_original_material: 654.4
+  mass_g_in_AlSi10Mg: 199.0
+  stl_triangles: 3686
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.2245
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 99.98
+      - 95.5
+      height_mm: 49.0
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.3061
+      up_axis: z
+      footprint_dia_mm: 107.21
+      height_mm: 49.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.194
+      up_axis: z
+      footprint_dia_mm: 107.21
+      height_mm: 49.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.3061
+  fine_features:
+  - none flagged
+  verdict: does not fit full size; best is 0.306x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: man-truck-bus-replique-bronze-cooling-water-manifold.step
+  stl: man-truck-bus-replique-bronze-cooling-water-manifold.stl
+  render: render.png
+notes: The drawing's R1/2 is a British taper pipe thread (1/2 in BSPT), drawn here as its tap drill.
+section_suggestion: the whole manifold (about 92 x 95 x 49 mm) exceeds T3's 11 mm height; print it at 0.22x whole,
+  or a full-size 11 mm slab through the flange with both bolt lobes (95 x 47 mm) on T3

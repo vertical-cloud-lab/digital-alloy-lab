@@ -1,0 +1,42 @@
+Context. A university lab is building a small desktop laser powder bed fusion (LPBF) machine: a 400 W single-mode
+1070 nm fiber laser with a galvo scanner (76 um spot), argon, 30 um layers, a 112 x 51 mm build plate (11 mm tall
+builds) and a 40 mm diameter plate (15 mm builds); AlSi10Mg first, then 316L, nickel and titanium alloys. To pick
+realistic test pieces, it is cataloging REAL maritime and naval parts (surface ships, the non-nuclear systems of
+submarines, offshore platforms and commercial shipping) that have been made by metal additive manufacturing: LPBF
+first but also DED (powder and wire, including WAAM, EBAM and laser-wire), cold spray, binder jetting and others. It
+will make CAD reconstructions of each from public geometry (papers, Navy and shipyard releases, DVIDS, class-society
+approvals, patents, company case studies, photos).
+
+For EVERY specific, named part you can find (not generic test coupons or hypothetical designs), give:
+1. the part, the navy / shipyard / OEM / shipowner / supplier, and the ship class, hull or platform it is on;
+2. its role in the larger system: subsystem, function, and what it connects to;
+3. process, machine model, material (e.g. nickel-aluminum bronze, 70/30 or 90/10 copper-nickel, duplex or
+   super-duplex stainless, 316L, Inconel 625, Monel K-500, Ti-6Al-4V), and heat treatment / HIP / finishing;
+4. size, mass, build orientation, with numbers where published;
+5. what it replaced (a casting, a forging, an obsolete spare) and the savings in lead time, cost or mass;
+6. performance requirements: seawater corrosion, pressure (e.g. submarine depth, piping class), temperature,
+   shock (e.g. MIL-S-901D), vibration, fatigue, cavitation and erosion;
+7. qualification and certification: NAVSEA technical warrant or approval (e.g. NAVSEA Technical Publication
+   T9074-AX-GIB-010/100), Level I / SUBSAFE status if public, class-society approval (ABS, DNV, Lloyd's Register,
+   Bureau Veritas, ClassNK, KR), standards used (e.g. ASTM F3184, F3187, AWS D20.1, ISO/ASTM 52900 series, DNV-ST-B203,
+   ABS Guide for Additive Manufacturing), test results (tensile, fatigue, corrosion, hydrostatic, shock), CT/NDE;
+8. status (development, tested, installed aboard for evaluation, approved, in service, in serial production) with dates;
+9. sources with DOI or URL, and which figure or table in each source shows the part's geometry or dimensions.
+Prefer primary sources (NAVSEA, NAVSEA warfare centers, DVIDS and navy.mil releases, shipyard and OEM statements,
+class-society releases, journal and conference papers, patents). Say clearly when a number is not published. Skip
+anything marked CUI, distribution-limited, ITAR or export-controlled, and skip naval nuclear propulsion entirely
+(reactor plant and its propulsion steam plant). Be exhaustive: list as many distinct real parts as you can find, as
+a table first and then a short paragraph per part.
+
+Scope: commercial shipping, ferries, cruise ships, tugs, workboats, dredgers, yachts, fishing vessels, offshore oil
+and gas platforms and FPSOs (topside and subsea production equipment, but not downhole tools), offshore wind
+vessels and cranes. Class-society-approved or certified printed parts (ABS, DNV, Lloyd's Register, Bureau Veritas,
+ClassNK, Korean Register, RINA, CCS) and on-demand spare-part programs. Examples to check and go beyond: the
+WAAMpeller (Damen, RAMLAB, Promarin, Autodesk, Bureau Veritas), printed crane hooks (Huisman), Wilhelmsen and
+Ivaldi spare parts delivered to shipowners (Berge Bulk, Carnival, Thome, OSM), thyssenkrupp and Wilhelmsen,
+Wartsila, MAN Energy Solutions, ABB Turbocharging, Kongsberg Maritime, Voith, Alfa Laval, Hyundai Heavy Industries /
+HD KSOE, Samsung Heavy Industries, Hanwha Ocean, Sembcorp / Seatrium and Keppel, 3D Metalforge, Equinor (Johan
+Sverdrup, Grane and others), Aker BP, ConocoPhillips, Vaar Energi, TotalEnergies, Shell, Petrobras, BP, TechnipFMC,
+Baker Hughes and Aker Solutions subsea parts, ExxonMobil, Saudi Aramco offshore, Siemens Energy offshore compressor
+parts, Royal IHC dredge pump parts, and ship-engine parts (pistons, valves, fuel injectors, turbocharger nozzle
+rings, cylinder-head parts) printed or repaired by DED.

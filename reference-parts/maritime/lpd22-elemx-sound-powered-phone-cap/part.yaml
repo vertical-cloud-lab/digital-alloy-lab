@@ -1,0 +1,130 @@
+slug: lpd22-elemx-sound-powered-phone-cap
+part: 'Sound-powered phone cap, USS San Diego (LPD 22): aluminum on an ElemX (scalloped round cap, size from a photo)'
+catalog_id: lpd22-elemx-sound-powered-phone-cap
+generated_utc: '2026-12-18T09:23:03Z'
+fidelity:
+  grade: C
+  reason: the outline and features are read from the sailor's photo (S2); the size is scaled from finger widths
+    (+-15 %); wall and rim height are estimates.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: ADDiTEC ElemX liquid-metal printing (aluminum wire), aboard (S1)
+material: AlSi10Mg
+sources:
+  S1:
+    title: 3D printing creates new possibilities onboard USS San Diego (LPD 22)
+    org: US Navy via DVIDS
+    date: '2024-04-04'
+    url: https://www.dvidshub.net/news/469181/3d-printing-creates-new-possibilities-onboard-uss-san-diego
+    license: US-gov public domain
+    used_for: the ElemX printer and the aluminum parts printed aboard (phone cap, test fitting, toggle pins, nozzle
+      covers)
+  S2:
+    title: Sailor shows an aluminum sound-powered phone cap (DVIDS image 8360265)
+    org: US Navy via DVIDS
+    date: '2024-01-18'
+    url: https://www.dvidshub.net/image/8360265/3d-printing-creates-new-possibilities-onboard-uss-san-diego-lpd-22
+    license: US-gov public domain
+    used_for: 'the cap in a hand: scalloped rim of 11 lobes, a recessed face and a central round boss; also images
+      8360266 and 8360268'
+dimensions:
+  dia:
+    value: 51.0
+    unit: mm
+    source: 'S2 photo: about 165 px at about 0.31 mm/px (finger widths of 52-60 px taken as 17-18 mm)'
+    uncertainty: +-8 mm
+  lobes:
+    value: 11
+    unit: '-'
+    source: 'S2 photo: lobes counted around the rim'
+    uncertainty: +-1
+  lobe_r:
+    value: 2.6
+    unit: mm
+    source: 'S2 photo: lobe radius about 8 px'
+    uncertainty: +-1 mm
+  height:
+    value: 10.0
+    unit: mm
+    source: 'est.: rim height, from the perspective of the tilted cap in S2'
+    uncertainty: +-3 mm
+  wall:
+    value: 2.5
+    unit: mm
+    source: 'est.: rim wall'
+    uncertainty: +-1 mm
+  floor:
+    value: 2.5
+    unit: mm
+    source: 'est.: closed face thickness'
+    uncertainty: +-1 mm
+  boss_d:
+    value: 15.0
+    unit: mm
+    source: 'S2 photo: boss about 48 px at 0.31 mm/px'
+    uncertainty: +-3 mm
+  boss_h:
+    value: 5.0
+    unit: mm
+    source: 'S2 photo: boss stands about as tall as half the rim; est.'
+    uncertainty: +-2 mm
+plausible_features:
+- rim wall 2.5 mm and floor 2.5 mm
+- rim height 10 mm
+- 'AlSi10Mg as the density key: S2 says only aluminum; the ElemX printers aboard other ships use 4008 (Al-Si-Mg)
+  wire, closest to AlSi10Mg in the key list'
+pins_down:
+- a round cap with a scalloped rim of about 11 lobes, a recessed face and a central boss (S2)
+- printed in aluminum aboard USS San Diego (S1, S2)
+still_guessed:
+- rim height and wall
+- absolute diameter (+-8 mm)
+- alloy
+model:
+  bbox_mm:
+  - 50.072
+  - 50.534
+  - 10.0
+  volume_mm3: 8663.4
+  valid_solid: true
+  mass_g_in_original_material: 23.1
+  mass_g_in_AlSi10Mg: 23.1
+  stl_triangles: 2080
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.9386
+      up_axis: z
+      turn_deg: 90.0
+      footprint_mm:
+      - 50.53
+      - 50.07
+      height_mm: 10.0
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.702
+      up_axis: z
+      footprint_dia_mm: 51.0
+      height_mm: 10.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.4078
+      up_axis: z
+      footprint_dia_mm: 51.0
+      height_mm: 10.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: T3 (112 x 51 mm, 11 mm tall)
+  best_scale: 0.9386
+  fine_features:
+  - none flagged
+  verdict: does not fit full size; best is 0.939x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section)
+files:
+  step: lpd22-elemx-sound-powered-phone-cap.step
+  stl: lpd22-elemx-sound-powered-phone-cap.stl
+  render: render.png
+notes: Three DVIDS photos of the same cap exist (8360265, 8360266, 8360268). Captions date them 2023-01-18; VIRIN
+  and Date Taken say 2024-01-18.
+section_suggestion: the whole cap (50 x 51 x 10 mm) is just wider than T3 allows (47 mm usable), so print it at
+  0.93x on T3, or a full-size 11 mm-tall half

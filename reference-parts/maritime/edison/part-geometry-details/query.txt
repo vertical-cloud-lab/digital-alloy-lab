@@ -1,0 +1,35 @@
+Context. A university lab is making CAD reconstructions of REAL metal additively manufactured (AM) maritime and naval
+parts from public information only, to print test versions on a small laser powder bed fusion machine. For each part
+below, find every published number that fixes its GEOMETRY and the figures or photos that show it: overall dimensions,
+diameter, length, wall thickness, pipe size (NPS/DN), flange size and pressure class, bolt count, port sizes, blade
+count, pitch, hub diameter, mass, and what a photo shows next to the part for scale (a hand, a person, a ruler, a
+known pipe size). Also give the material grade, process, machine, post-processing, the ship or system it serves, what
+it replaced, the tests run (hydrostatic, shock MIL-S-901E, vibration MIL-STD-167-1, sea trials) and the approval route
+(NAVSEA, Bureau Veritas, DNV, ABS, Lloyd's Register). Give the primary source URL or DOI for each number, and say
+clearly when a number is not published. Skip anything marked CUI, distribution-limited, ITAR or export-controlled,
+and skip naval nuclear propulsion.
+
+Parts:
+1. Copper-nickel deck drain printed for the Virginia-class submarine Oklahoma (SSN 802) by Huntington Ingalls Newport
+   News and General Dynamics Electric Boat (2023-2025).
+2. The first AM valve installed on a US Navy submarine (Hunt Valve with Lincoln Electric, copper-nickel, April 2024).
+3. Marotta Controls MV286A cold/chilled-water valve body in Inconel 625 by LPBF for a US Navy destroyer (2025).
+4. The 15-inch stainless-steel fin-stabilizer seal housing printed by the Navy's AM Center of Excellence for the US
+   Coast Guard cutter Forward (WMEC 911), installed January 2025.
+5. Seawolf-class submarine flushing-water pressure-reducing valve body (copper-nickel, LPBF; Penn United, VACCO,
+   Puget Sound Naval Shipyard, 2026).
+6. The copper-nickel welded flange installed on USS Washington (SSN 787) by Portsmouth Naval Shipyard (2026), and the
+   AM metal parts reported aboard USS Nevada (SSBN 733).
+7. The valve-manifold assembly (about 5 ft, 1,000 lb) installed in a pump room of the carrier Enterprise (CVN 80) by
+   Newport News Shipbuilding: which system it serves and its geometry.
+8. AML3D's wire-arc copper-nickel tailpieces (and other parts) for the US submarine industrial base, and AML3D's
+   DN400/DN300 Schedule 160 reducer tested with Lloyd's Register.
+9. Naval Group's WAAM nickel-aluminum-bronze propeller blades for the French Navy minehunter Andromede (2021):
+   blade count, diameter, blade mass, hub type (controllable pitch or fixed), skew.
+10. Huisman's WAAM four-prong (quad) offshore crane hook: span, mass, lifting capacity, alloy, section sizes.
+11. SY Metal / Hyundai / KITECH 2 m four-blade WAAM propeller and its sacrificial blade, approved by DNV.
+12. Kawasaki Heavy Industries and Pelagus 3D's printed NAB propeller blade for the gas carrier Epic Salina (2024).
+13. The eductors printed by FDRMC Rota for a DDG-51 destroyer's vacuum collection, holding and transfer (VCHT)
+    system (2025), and the helicopter hangar door bracket and valve subplates printed for DDG-51 ships.
+14. USS Bataan (LHD 5) parts printed on its Phillips/Meltio hybrid system (e.g. a sprayer plate), and the parts
+    printed on USS Essex (LHD 2) with the Xerox ElemX (handwheels, brackets, spanner wrenches).

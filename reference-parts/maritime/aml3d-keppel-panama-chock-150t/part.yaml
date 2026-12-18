@@ -1,0 +1,132 @@
+slug: aml3d-keppel-panama-chock-150t
+part: Keppel / AML3D deck-mounted Panama chock, SWL 150 t (WAAM ER70S-6 steel, DNV verified)
+catalog_id: aml3d-keppel-panama-chock-150t
+generated_utc: '2026-12-18T09:20:09Z'
+fidelity:
+  grade: C
+  reason: shape and proportions from DNV's two photos of the printed chock (S1); absolute size set so the solid
+    weighs the stated 1,450 kg (S1).
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: WAAM (AML3D WAM, ER70S-6 wire), machined
+material: Low-carbon steel
+sources:
+  S1:
+    title: Keppel receives DNV verification certificate for the world's largest 3D printed shipboard fitting
+    org: DNV
+    date: '2021-09-14'
+    url: https://www.dnv.com/news/2021/keppel-receives-dnv-verification-certificate-for-the-world-s-largest-3d-printed-shipboard-fitting-206884/
+    license: copyrighted, cited only
+    used_for: 1,450 kg, deck-mounted type, SWL 150 t, ER70S-6, proof load +20 %; photos 'panama-chock-testing(2)-in-singapore-laboratory'
+      (the chock on timbers, and an inspection sheet with five views) used for shape and proportions
+  S2:
+    title: Additive Manufacturing enters the maritime mainstream
+    org: DNV
+    date: '2022-03-24'
+    url: https://www.dnv.com/expert-story/maritime-impact/Additive-Manufacturing-enters-the-maritime-mainstream/
+    license: copyrighted, cited only
+    used_for: WAAM-produced non-class Panama chock, 'a special type of hawse hole'
+dimensions:
+  mass:
+    value: 1450.0
+    unit: kg
+    source: S1 (stated)
+    uncertainty: +-2 %
+    note: the model is scaled so its solid volume x 7.85 g/cm3 gives this
+  H:
+    value: 766.0
+    unit: mm
+    source: 'S1 mass: overall height (deck to top of the lip) solved so the solid weighs 1,450 kg'
+    uncertainty: +-10 %
+    note: value filled in at build time; see part.yaml
+  base_len:
+    value: 1.45
+    unit: x H
+    source: 'S1 photo 1: straight deck edge about 1.45 x the height (555 px vs 370 px, oblique view)'
+    uncertainty: +-0.15
+  hole_d:
+    value: 0.45
+    unit: x H
+    source: 'S1 photo 1: throat about 178 px of 370 px height'
+    uncertainty: +-0.05
+  lip_r:
+    value: 0.45
+    unit: x H
+    source: 'S1 photos: the round end follows the hole with a ring about as wide as the throat radius'
+    uncertainty: +-0.05
+  thick:
+    value: 0.55
+    unit: x H
+    source: 'S1 photo 2 (side panels): face-to-face thickness along the line about 0.55 x the height'
+    uncertainty: +-0.1
+  bell_r:
+    value: 0.12
+    unit: x H
+    source: 'S1 photo 2: generously rounded throat (bell mouth) on both faces'
+    uncertainty: +-0.04
+  pocket:
+    value: 0.22
+    unit: x H
+    source: 'S1 photo 2 (lower right panel): open box with a central web in the sloping side; pocket depth about
+      0.22 x H'
+    uncertainty: +-0.08
+plausible_features:
+- round throat (the real one may be slightly oval, like the 250 x 310 mm minimum often quoted for Panama chocks)
+- flat faces; the photos show slightly concave (waisted) faces between the flared lips
+- two pockets either side of a central web in the sloping side, depth guessed
+pins_down:
+- deck-mounted Panama chock, SWL 150 t, 1,450 kg, ER70S-6 WAAM by AML3D for Keppel, DNV verification 2021 (S1)
+- 'D-shaped body: round lip around the throat, flat deck base, a sloping side with an open box and a web (S1 photos)'
+- proof load tested to 20 % above the working load; yield strength twice the cast original's (S1)
+still_guessed:
+- exact throat size and shape, lip radius
+- pocket layout and wall thickness
+- weld preparation at the deck edge
+model:
+  bbox_mm:
+  - 1110.7
+  - 421.3
+  - 765.965
+  volume_mm3: 184724190.0
+  valid_solid: true
+  mass_g_in_original_material: 1450084.9
+  mass_g_in_AlSi10Mg: 493213.6
+  stl_triangles: 8664
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.0261
+      up_axis: y
+      turn_deg: 0.0
+      footprint_mm:
+      - 1110.7
+      - 765.97
+      height_mm: 421.3
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.0293
+      up_axis: y
+      footprint_dia_mm: 1223.75
+      height_mm: 421.3
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.0175
+      up_axis: z
+      footprint_dia_mm: 1187.92
+      height_mm: 765.97
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.0293
+  fine_features:
+  - none flagged
+  verdict: does not fit full size; best is 0.0293x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: aml3d-keppel-panama-chock-150t.step
+  stl: aml3d-keppel-panama-chock-150t.stl
+  render: render.png
+notes: Panama chocks are often quoted with a minimum opening of about 250 x 310 mm (Panama Canal rules, from memory,
+  not checked here); the scaled throat here is round, see part.yaml for its size.
+section_suggestion: a full-size 11 mm slab of the lip with the bell-mouth radius (about 108 x 47 mm) fits T3; or
+  the whole chock at 0.07x

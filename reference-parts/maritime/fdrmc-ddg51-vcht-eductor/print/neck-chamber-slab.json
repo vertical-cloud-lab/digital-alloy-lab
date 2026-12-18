@@ -1,0 +1,30 @@
+{
+ "slug": "fdrmc-ddg51-vcht-eductor",
+ "piece": "neck-chamber-slab",
+ "scale": 1.0,
+ "tests": "an 11 mm slab through the axis where the motive-inlet neck enters the suction chamber, at full size: the neck wall around the 40 mm motive bore and the cap of the 8 mm spherical chamber wall, from the stainless eductor that replaced a cast bronze one",
+ "extent_mm": [
+  47.0,
+  11.0,
+  105.5
+ ],
+ "volume_mm3": 10580.2,
+ "watertight": true,
+ "ft1_verdict": "fits full size on T3 (112 x 51 mm, 11 mm tall)",
+ "ft1_best_bed": "T3 (112 x 51 mm, 11 mm tall)",
+ "fits_full_size_on": [
+  "T3 (112 x 51 mm, 11 mm tall)"
+ ],
+ "fine_features": [
+  "none flagged"
+ ],
+ "cut": {
+  "kind": "box",
+  "x0": 108,
+  "x1": 155,
+  "y0": -5.5,
+  "y1": 5.5,
+  "z0": -54,
+  "z1": 54
+ }
+}

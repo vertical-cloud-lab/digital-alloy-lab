@@ -1,0 +1,27 @@
+1. (godec2022applicationsofam pages 224-227): Damir Godec, Tomislav Breški, Miodrag Katalenić, Axel Nordin, Olaf Diegel, Per Kristav, Damien Motte, and Jože Tavčar. Applications of am. Springer Tracts in Additive Manufacturing, pages 149-229, Jan 2022. URL: https://doi.org/10.1007/978-3-031-05863-9\_6, doi:10.1007/978-3-031-05863-9\_6. This article has 12 citations.
+
+2. (ziołkowski2020possibleapplicationsof pages 13-16): Marcin Ziółkowski and Tomasz Dyl. Possible applications of additive manufacturing technologies in shipbuilding: a review. Machines, 8:84, Dec 2020. URL: https://doi.org/10.3390/machines8040084, doi:10.3390/machines8040084. This article has 174 citations.
+
+3. (dyl2026theanalysisof pages 6-9): Tomasz Cyryl Dyl. The analysis of additive manufacturing parameters to evaluate the feasibility of using spare parts in the shipbuilding industry. Materials, 19:4631, Oct 2026. URL: https://doi.org/10.3390/ma19214631, doi:10.3390/ma19214631. This article has 0 citations.
+
+4. (tang2026applicationofadditive pages 7-9): Hangbin Tang, Zhenyun Ma, Haiwen Ge, Wei Hua, and Pengpeng Dong. Application of additive manufacturing technology in marine equipment: a review. Metals, 16:596, May 2026. URL: https://doi.org/10.3390/met16060596, doi:10.3390/met16060596. This article has 2 citations.
+
+5. (tang2026applicationofadditive pages 23-24): Hangbin Tang, Zhenyun Ma, Haiwen Ge, Wei Hua, and Pengpeng Dong. Application of additive manufacturing technology in marine equipment: a review. Metals, 16:596, May 2026. URL: https://doi.org/10.3390/met16060596, doi:10.3390/met16060596. This article has 2 citations.
+
+6. (stavropoulos2026additivemanufacturingin pages 6-7): Panagiotis G. Stavropoulos, H. Bikas, and Fotis Stamatopoulos. Additive manufacturing in defense: applications and implementation framework for smaller nations. Journal of Manufacturing and Materials Processing, 10:428, Oct 2026. URL: https://doi.org/10.3390/jmmp10100428, doi:10.3390/jmmp10100428. This article has 0 citations.
+
+7. (stavropoulos2026additivemanufacturingin pages 7-9): Panagiotis G. Stavropoulos, H. Bikas, and Fotis Stamatopoulos. Additive manufacturing in defense: applications and implementation framework for smaller nations. Journal of Manufacturing and Materials Processing, 10:428, Oct 2026. URL: https://doi.org/10.3390/jmmp10100428, doi:10.3390/jmmp10100428. This article has 0 citations.
+
+8. (junghans2020certificationofadditively pages 1-2): Eva Junghans, Ramesh Babu Govindaraj, Isak Andersen, and Norbert Worm. Certification of additively manufactured materials for maritime application. ArXiv, Feb 2020. URL: https://doi.org/10.1002/mdp2.144, doi:10.1002/mdp2.144. This article has 7 citations.
+
+9. (junghans2020certificationofadditively pages 5-6): Eva Junghans, Ramesh Babu Govindaraj, Isak Andersen, and Norbert Worm. Certification of additively manufactured materials for maritime application. ArXiv, Feb 2020. URL: https://doi.org/10.1002/mdp2.144, doi:10.1002/mdp2.144. This article has 7 citations.
+
+10. (tang2026applicationofadditive pages 9-11): Hangbin Tang, Zhenyun Ma, Haiwen Ge, Wei Hua, and Pengpeng Dong. Application of additive manufacturing technology in marine equipment: a review. Metals, 16:596, May 2026. URL: https://doi.org/10.3390/met16060596, doi:10.3390/met16060596. This article has 2 citations.
+
+11. (sozen2024acriticalsystematic pages 13-14): Ayberk Sözen and Gökdeniz Neşer. A critical systematic scoping review on the applications of additive manufacturing (am) in the marine industry. Polymers, 17:4, Dec 2024. URL: https://doi.org/10.3390/polym17010004, doi:10.3390/polym17010004. This article has 18 citations.
+
+12. (ziołkowski2020possibleapplicationsof pages 16-19): Marcin Ziółkowski and Tomasz Dyl. Possible applications of additive manufacturing technologies in shipbuilding: a review. Machines, 8:84, Dec 2020. URL: https://doi.org/10.3390/machines8040084, doi:10.3390/machines8040084. This article has 174 citations.
+
+13. (govindaraj2025characterisationofmarine pages 1-9): RB Govindaraj. Characterisation of marine components produced by wire arc additive manufacturing. 2025. URL: https://doi.org/10.15626/lnulic.52.2025, doi:10.15626/lnulic.52.2025.
+
+14. (govindaraj2025characterisationofmarine pages 9-17): RB Govindaraj. Characterisation of marine components produced by wire arc additive manufacturing. 2025. URL: https://doi.org/10.15626/lnulic.52.2025, doi:10.15626/lnulic.52.2025.

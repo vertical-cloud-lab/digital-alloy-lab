@@ -1,0 +1,24 @@
+Context. A university lab is cataloging REAL metal additively manufactured (AM) parts used in maritime systems: every part
+must be documented in a public source as installed, in service, raced, qualified, or in qualification testing (not a
+concept or a printer purchase), and made by a metal AM process (laser or electron-beam powder bed fusion, directed energy
+deposition including wire-arc, cold spray, binder jetting, or similar). Skip anything marked CUI, distribution-limited,
+ITAR or export-controlled, and skip naval nuclear propulsion.
+
+Find such parts in these corners of the maritime world, which earlier searches covered least:
+1. Racing and leisure boats: America's Cup teams other than INEOS (Emirates Team New Zealand, Luna Rossa, American Magic,
+   Alinghi Red Bull Racing, Orient Express), SailGP F50s, IMOCA and Ultim offshore racers, Olympic classes (49er, Nacra 17,
+   iQFoil, Formula Kite), foiling Moths; superyacht builders (Feadship, Lurssen, Oceanco, Royal Huisman, Heesen, Benetti,
+   Sanlorenzo, Baglietto); deck hardware makers (Harken, Ronstan, Karver, Antal, Wichard, Allen).
+2. Workboats and other civil ships: dredgers (Van Oord, Boskalis, DEME, Jan De Nul), tugs (Svitzer, Boluda, Smit), ferries
+   (Stena, Fjord1, Color Line, BC Ferries, Washington State Ferries), fishing vessels, research ships and icebreakers
+   (NOAA, British Antarctic Survey, Alfred Wegener Institute), cruise ships.
+3. Offshore wind installation and service vessels, and port and harbor equipment (cranes, bollards, fenders, lock gates).
+
+Already cataloged, so do not repeat: INEOS Britannia's and INEOS TEAM UK's Renishaw titanium parts, ORACLE TEAM USA's APWorks
+Scalmalloy organiser, Land Rover BAR's hydraulic manifold, the Italian Nacra 17 titanium pulley, the RAMLAB/Damen WAAMpeller,
+Rotterdam's WAAM bollards, the MX3D/KM Yachtbuilders keel, JOME's Caracol stainless propeller, Huisman's crane hooks, Keppel's
+Panama chock, Wilhelmsen's and ConocoPhillips' (Polar Endeavour) spare parts.
+
+For each part found give: the part and what it does, the vessel or operator, the maker and printer, the process and alloy,
+the date and status (installed, raced, approved by a class society, in testing), any published size or mass, and the source
+URL or DOI with the sentence that supports it. Say clearly when a corner yielded nothing.

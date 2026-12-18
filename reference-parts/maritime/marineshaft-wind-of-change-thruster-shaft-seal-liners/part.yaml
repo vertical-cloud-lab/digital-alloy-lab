@@ -1,0 +1,125 @@
+slug: marineshaft-wind-of-change-thruster-shaft-seal-liners
+part: Shaft seal liner (one of two), tunnel thruster of M/V Wind of Change, duplex, sealing surface rebuilt by Stellite
+  laser cladding
+catalog_id: marineshaft-wind-of-change-thruster-shaft-seal-liners
+generated_utc: '2026-12-18T15:03:58Z'
+fidelity:
+  grade: B
+  reason: S1 states the liner's outside diameter, bore and length and the clad build (3 layers of 0.8 mm); a plain
+    sleeve is fully defined by those three numbers, so only the edge chamfers are guessed.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: Powder laser cladding (DED) of Stellite on a duplex liner after the worn chromium layer was machined off;
+  3 layers of 0.8 mm; machined back to size
+material: Duplex 2205
+sources:
+  S1:
+    title: Urgent repair of two Duplex Shaft seal liners for Tunnel Thruster
+    org: Cyprus Shipping News (MarineShaft's case note)
+    date: '2024-03-08'
+    url: https://cyprusshippingnews.com/2024/03/08/urgent-repair-of-two-duplex-shaft-seal-liners-for-tunnel-thruster/
+    license: copyrighted, cited only
+    used_for: '''Each liner measured Ø339,85/270 x 185,5 mm''; duplex liners; vessel M/V Wind of Change docked in
+      Poland, liners shipped to the Danish workshop; chromium layer machined off, liquid penetrant test, Stellite
+      laser cladding at 0.8 mm per layer, 3 layers, machined back to the original dimensions, second penetrant test;
+      4 days'
+  S2:
+    title: Urgent repair of crankshaft coupling end and shaft seal liners (MarineShaft press release)
+    org: Ship Technology (GlobalData)
+    date: undated (page seen 2026-12-18)
+    url: https://www.ship-technology.com/contractors/bearings/marineshaft/pressreleases/urgent-repair-of-crankshaft-coupling-end-and-shaft-seal-liners/
+    license: copyrighted, cited only
+    used_for: the same liner case (size, Stellite, 3 layers, penetrant tests, 4 days); read with a fetch tool because
+      the page refuses the runner
+dimensions:
+  od:
+    value: 339.85
+    unit: mm
+    source: 'S1, S2 stated: ''Ø339,85/270 x 185,5 mm'' (outside diameter, the sealing surface)'
+    uncertainty: +-0 (stated)
+  bore:
+    value: 270.0
+    unit: mm
+    source: 'S1, S2 stated: the 270 mm in ''Ø339,85/270'' (bore)'
+    uncertainty: +-0 (stated)
+  length:
+    value: 185.5
+    unit: mm
+    source: 'S1, S2 stated: 185.5 mm long'
+    uncertainty: +-0 (stated)
+  layer_t:
+    value: 0.8
+    unit: mm
+    source: 'S1 stated: each laser-cladding layer adds 0.8 mm'
+    uncertainty: stated
+  n_layers:
+    value: 3
+    unit: count
+    source: 'S1 stated: 3 layers rebuilt the liner to its original dimensions'
+    uncertainty: stated
+  chamfer:
+    value: 1.5
+    unit: mm
+    source: 'est.: edge chamfers on the outside (not described)'
+    uncertainty: +-1 mm
+plausible_features:
+- 1.5 mm chamfers on the outside edges (not described)
+- duplex grade drawn as 2205 (S1 says only 'Duplex')
+- Stellite layer not separated in the solid (it lies within the stated outside diameter)
+pins_down:
+- each liner Ø339.85 / 270 x 185.5 mm (S1, S2)
+- chromium surface machined off, then 3 Stellite layers of 0.8 mm laser-clad and machined back to the original size
+  (S1)
+- penetrant tests before and after; the job took 4 days (S1)
+still_guessed:
+- which grade of duplex and of Stellite
+- the clad band's length along the liner (the sealing track), drawn as the whole outside
+- seal grooves, keys or set-screw holes, if any (none described)
+model:
+  bbox_mm:
+  - 185.5
+  - 339.85
+  - 339.85
+  volume_mm3: 6203125.9
+  valid_solid: true
+  mass_g_in_original_material: 48384.4
+  mass_g_in_AlSi10Mg: 16562.3
+  stl_triangles: 1064
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.0593
+      up_axis: x
+      turn_deg: 0.0
+      footprint_mm:
+      - 339.85
+      - 339.85
+      height_mm: 185.5
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.0809
+      up_axis: x
+      footprint_dia_mm: 339.85
+      height_mm: 185.5
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.0612
+      up_axis: x
+      footprint_dia_mm: 339.85
+      height_mm: 185.5
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.0809
+  fine_features:
+  - none flagged
+  verdict: does not fit full size; best is 0.0809x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: marineshaft-wind-of-change-thruster-shaft-seal-liners.step
+  stl: marineshaft-wind-of-change-thruster-shaft-seal-liners.stl
+  render: render.png
+notes: Both liners are the same size (S1); one is modeled. The client and the liner maker are not named; the vessel
+  is named but its type is not.
+section_suggestion: the liner is 340 mm across; a full-size 11 mm-thick radial slab through the 35 mm wall (35 x
+  100 x 11 mm, cut along the length) fits T3 and could carry a Stellite-type hardfacing over a duplex base

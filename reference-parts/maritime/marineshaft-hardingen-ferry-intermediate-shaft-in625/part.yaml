@@ -1,0 +1,118 @@
+slug: marineshaft-hardingen-ferry-intermediate-shaft-in625
+part: Intermediate shaft of the ferry M/F Hardingen, damaged surface areas rebuilt with two layers of Inconel 625
+  by laser cladding
+catalog_id: marineshaft-hardingen-ferry-intermediate-shaft-in625
+generated_utc: '2026-12-18T15:25:50Z'
+fidelity:
+  grade: D
+  reason: S1 states the cladding (two 0.8 mm layers of Inconel 625) but no size of the shaft, so a typical flanged
+    intermediate shaft is drawn (a plausible shape).
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: Cold straightening, then powder laser cladding (DED) of Inconel 625, two layers of 0.8 mm; machined and
+  polished
+material: HSLA steel
+sources:
+  S1:
+    title: Maintaining the Shaft Line
+    org: Ship Technology (MarineShaft press release)
+    date: undated
+    url: https://ship-technology.com/contractors/bearings/marineshaft/pressreleases/maintaining-shaft-line
+    license: copyrighted, cited only
+    used_for: 'ferry M/F Hardingen (built 1993): ''Surface areas of the intermediate shaft were damaged and needed
+      to be restored.''; machined to prepare for laser cladding; deflection found, shaft cold straightened; MPI
+      before and after straightening; ''We applied 2 layers of the Inconel 625. Each layer is 0.8mm.''; final polishing
+      of the clad transitions in a lathe; NDT after cladding; ''MarineShaft have class-approval to weld on running
+      shafts using our laser cladding welding equipment.'''
+dimensions:
+  n_layers:
+    value: 2
+    unit: count
+    source: 'S1 stated: two layers of Inconel 625'
+    uncertainty: stated
+  layer_t:
+    value: 0.8
+    unit: mm
+    source: 'S1 stated: each layer 0.8 mm'
+    uncertainty: +-0 (stated)
+  D:
+    value: 200.0
+    unit: mm
+    source: 'est.: intermediate shaft of a small car ferry (not stated)'
+    uncertainty: +-40 %
+  L:
+    value: 4000.0
+    unit: mm
+    source: est.
+    uncertainty: +-50 %
+  flange_od:
+    value: 400.0
+    unit: mm
+    source: 'est.: forged coupling flange, about 2 D'
+    uncertainty: +-25 %
+  flange_t:
+    value: 50.0
+    unit: mm
+    source: 'est.: about 0.25 D'
+    uncertainty: +-30 %
+plausible_features:
+- 200 mm across and 4 m long, with forged flanges 400 mm across at both ends (none stated)
+- flange bolt holes not drawn
+- shaft steel drawn as HSLA steel (7.85 g/cm3); the grade is not stated
+pins_down:
+- the intermediate shaft of M/F Hardingen (built 1993) (S1)
+- damaged surface areas rebuilt with two layers of Inconel 625, 0.8 mm each, by laser cladding, after cold straightening
+  (S1)
+- MPI before and after straightening; NDT after cladding (S1)
+still_guessed:
+- every size of the shaft
+- where the damaged areas were
+- the class society (S1 names none)
+model:
+  bbox_mm:
+  - 4000.0
+  - 400.0
+  - 399.211
+  volume_mm3: 135074487.8
+  valid_solid: true
+  mass_g_in_original_material: 1060334.7
+  mass_g_in_AlSi10Mg: 360648.9
+  stl_triangles: 564
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.0276
+      up_axis: z
+      turn_deg: 19.0
+      footprint_mm:
+      - 3912.3
+      - 1680.48
+      height_mm: 399.21
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.0089
+      up_axis: y
+      footprint_dia_mm: 4019.88
+      height_mm: 400.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.0052
+      up_axis: y
+      footprint_dia_mm: 4019.88
+      height_mm: 400.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: T3 (112 x 51 mm, 11 mm tall)
+  best_scale: 0.0276
+  fine_features:
+  - none flagged
+  verdict: does not fit full size; best is 0.0276x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section)
+files:
+  step: marineshaft-hardingen-ferry-intermediate-shaft-in625.step
+  stl: marineshaft-hardingen-ferry-intermediate-shaft-in625.stl
+  render: render.png
+notes: The same note describes a cargo ship's fixed propeller with a new bronze blade tip cut from plate and welded
+  on, and two new tail shafts made for an emergency response vessel; neither is additive, so they are not cataloged.
+section_suggestion: the shaft is about 200 mm across; a full-size 11 mm radial slab through a clad area (two Inconel
+  625 layers over steel, about 100 x 20 x 11 mm) fits T3

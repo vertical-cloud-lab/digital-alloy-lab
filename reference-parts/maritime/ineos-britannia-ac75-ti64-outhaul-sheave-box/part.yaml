@@ -1,0 +1,121 @@
+slug: ineos-britannia-ac75-ti64-outhaul-sheave-box
+part: 'Outhaul sheave box, INEOS Britannia (AC75): Ti-6Al-4V ELI by LPBF (typical thin-walled sheave housing, size
+  est.)'
+catalog_id: ineos-britannia-ac75-ti64-outhaul-sheave-box
+generated_utc: '2026-12-18T09:22:34Z'
+fidelity:
+  grade: D
+  reason: S1 names the part and what it does but gives no dimension or photo; the form is a typical sheave housing.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: LPBF (Renishaw RenAM 500Q), Ti6Al4V ELI-406, built on 10 mm support pillars (S1)
+material: Ti-6Al-4V
+sources:
+  S1:
+    title: Renishaw brings AM expertise to INEOS Britannia America's Cup team
+    org: Renishaw
+    date: '2024'
+    url: https://www.renishaw.com/en/renishaw-brings-am-expertise-to-ineos-britannia-americas-cup-team--49395
+    license: copyrighted, cited only
+    used_for: 'names the outhaul sheave box: it houses the mechanics of the many boom systems, used to control the
+      mainsails; it had to be an optimum shape and weight to fit the components without taking much space, which
+      could not be made by traditional methods; 10 mm support pillars kept it from peeling off the plate; RenAM
+      500Q, Ti6Al4V ELI-406'
+dimensions:
+  L:
+    value: 180.0
+    unit: mm
+    source: est.
+    uncertainty: +-50 mm
+  W:
+    value: 70.0
+    unit: mm
+    source: est.
+    uncertainty: +-20 mm
+  H:
+    value: 60.0
+    unit: mm
+    source: est.
+    uncertainty: +-20 mm
+  wall:
+    value: 3.0
+    unit: mm
+    source: 'est.: thin walls, since S1 stresses weight'
+    uncertainty: +-1 mm
+  axle_d:
+    value: 12.0
+    unit: mm
+    source: 'est.: sheave axles'
+    uncertainty: +-3 mm
+  port_w:
+    value: 30.0
+    unit: mm
+    source: 'est.: line ports in the end walls'
+    uncertainty: +-10 mm
+  port_h:
+    value: 18.0
+    unit: mm
+    source: est.
+    uncertainty: +-6 mm
+  tab_hole:
+    value: 8.5
+    unit: mm
+    source: 'est.: M8 clearance in the mounting tabs'
+    uncertainty: +-1 mm
+plausible_features:
+- a 180 x 70 x 60 mm open box with 3 mm walls
+- two 12 mm sheave axles with bosses
+- line ports in both ends and four mounting tabs
+pins_down:
+- an outhaul sheave box that houses the boom systems' mechanics in a compact, light shape, printed in Ti6Al4V ELI
+  (S1)
+still_guessed:
+- every dimension and the form
+- the number of sheaves
+model:
+  bbox_mm:
+  - 180.0
+  - 102.0
+  - 60.0
+  volume_mm3: 123646.3
+  valid_solid: true
+  mass_g_in_original_material: 547.8
+  mass_g_in_AlSi10Mg: 330.1
+  stl_triangles: 3840
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.1833
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 180.0
+      - 102.0
+      height_mm: 60.0
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.1854
+      up_axis: z
+      footprint_dia_mm: 193.13
+      height_mm: 60.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.1096
+      up_axis: y
+      footprint_dia_mm: 189.74
+      height_mm: 102.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.1854
+  fine_features:
+  - none flagged
+  verdict: does not fit full size; best is 0.185x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: ineos-britannia-ac75-ti64-outhaul-sheave-box.step
+  stl: ineos-britannia-ac75-ti64-outhaul-sheave-box.stl
+  render: render.png
+notes: S1 does not say which boat it sailed on.
+section_suggestion: 'none cut: a guessed shape (grade D); one end of the box (corner radii, 3 mm walls, line port)
+  as an 11 mm slab would fit T3 at about 0.65x'

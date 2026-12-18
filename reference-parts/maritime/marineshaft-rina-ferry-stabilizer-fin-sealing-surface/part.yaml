@@ -1,0 +1,157 @@
+slug: marineshaft-rina-ferry-stabilizer-fin-sealing-surface
+part: Stabilizer fin of a ferry (about 25 t), sealing surfaces rebuilt by laser cladding, four layers (RINA, about
+  2023)
+catalog_id: marineshaft-rina-ferry-stabilizer-fin-sealing-surface
+generated_utc: '2026-12-18T16:24:14Z'
+fidelity:
+  grade: D
+  reason: S1 states the fin's mass and the cladding but no size or shape, and not where the sealing surfaces are;
+    a typical fin and shaft are drawn, with the skin thickness solved from the stated 25 t (a stated mass and a
+    plausible shape).
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: Powder laser cladding (DED), four layers of 0.8 mm on the sealing surfaces, the head moving in a circle
+  around the fin; machined with a tool fitted to a horizontal boring machine
+material: HSLA steel
+sources:
+  S1:
+    title: Repair of Sealing Surface of a Heavy Stabiliser Fin
+    org: Ship Technology (MarineShaft press release)
+    date: undated (feature image uploaded 2023-02)
+    url: https://www.ship-technology.com/contractors/bearings/marineshaft/pressreleases/repair-sealing-surface-heavy-stabiliser-fin/
+    license: copyrighted, cited only
+    used_for: a ferry's stabilizer system leaked; the fins' sealing surfaces were worn; 'Each stabiliser fin weighed
+      25 tons and was too big to place in our lathes'; the numerically controlled cladding head was programmed to
+      move in a circle; 0.8 mm per layer; 'We used a stainless-steel material/powder to build up the surface' and
+      'we welded up four layers of Inconel 625 for this repair'; the sealing surface machined before and after cladding
+      with a tool fitted to a horizontal boring machine; liquid penetrant inspection before and after; 'The involved
+      classification society in this case was RINA'; finished within the planned docking
+dimensions:
+  mass:
+    value: 25000.0
+    unit: kg
+    source: 'S1 stated: each fin weighed 25 tons (taken as metric tons, fin with its shaft)'
+    uncertainty: +-5 %
+  n_layers:
+    value: 4
+    unit: count
+    source: 'S1 stated: four layers'
+    uncertainty: stated
+  layer_t:
+    value: 0.8
+    unit: mm
+    source: 'S1 stated: 0.8 mm of material per layer'
+    uncertainty: +-0 (stated)
+  chord:
+    value: 3200.0
+    unit: mm
+    source: 'est.: a large ferry''s fin of about 15 m2'
+    uncertainty: +-25 %
+  span:
+    value: 4800.0
+    unit: mm
+    source: 'est.: aspect ratio about 1.5'
+    uncertainty: +-25 %
+  tc:
+    value: 0.2
+    unit: ratio
+    source: 'est.: NACA 0020 section, about 20 % thick'
+    uncertainty: 0.15 to 0.25
+  shaft_d:
+    value: 560.0
+    unit: mm
+    source: 'est.: fin shaft, where the hull seal runs (the sealing surface taken to be on it)'
+    uncertainty: +-25 %
+  shaft_len:
+    value: 1400.0
+    unit: mm
+    source: 'est.: shaft standing inboard of the fin''s root'
+    uncertainty: +-30 %
+  shaft_x:
+    value: 0.3
+    unit: ratio
+    source: 'est.: shaft axis at 30 % of the chord, near the center of pressure'
+    uncertainty: 0.25 to 0.35
+  cav_x0:
+    value: 0.08
+    unit: ratio
+    source: 'est.: front spar at 8 % of the chord'
+    uncertainty: +-0.04
+  cav_x1:
+    value: 0.8
+    unit: ratio
+    source: 'est.: rear spar at 80 % of the chord'
+    uncertainty: +-0.05
+  t:
+    value: 83.0
+    unit: mm
+    source: 'S1 mass: skin thickness solved so the fin and its shaft weigh 25 t; it stands for the plating and the
+      internal frames, which are not drawn'
+    uncertainty: +-40 %
+    note: filled in at build time
+plausible_features:
+- a rectangular fin 3.2 m in chord and 4.8 m in span with a NACA 0020 section (not stated)
+- hollow between two spars, with a skin thickness solved from the mass that stands for the plating and internal
+  frames
+- a 560 mm shaft 1.4 m long at 30 % of the chord, taken to carry the sealing surface (S1 does not say where it is)
+- steel drawn as HSLA steel (7.85 g/cm3); the fin's metal is not stated
+pins_down:
+- a ferry's stabilizer fins, about 25 t each, too large for MarineShaft's lathes (S1)
+- worn sealing surfaces rebuilt with four layers of 0.8 mm by laser cladding and machined on a horizontal boring
+  machine (S1)
+- liquid penetrant inspection before and after; RINA the class society involved; done within the planned docking
+  (S1)
+still_guessed:
+- every size of the fin and its shaft
+- where the sealing surfaces are
+- 'the cladding alloy: S1 names both ''a stainless-steel material/powder'' and ''four layers of Inconel 625'''
+- the ferry and the stabilizer's maker (not named)
+model:
+  bbox_mm:
+  - 3200.0
+  - 640.17
+  - 6200.0
+  volume_mm3: 3178568430.8
+  valid_solid: true
+  mass_g_in_original_material: 24951762.2
+  mass_g_in_AlSi10Mg: 8486777.7
+  stl_triangles: 5118
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.0147
+      up_axis: y
+      turn_deg: 90.0
+      footprint_mm:
+      - 6200.0
+      - 3200.0
+      height_mm: 640.17
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.0053
+      up_axis: y
+      footprint_dia_mm: 6732.51
+      height_mm: 640.17
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.0033
+      up_axis: x
+      footprint_dia_mm: 6229.09
+      height_mm: 3200.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: T3 (112 x 51 mm, 11 mm tall)
+  best_scale: 0.0147
+  fine_features:
+  - none flagged
+  verdict: does not fit full size; best is 0.0147x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section)
+files:
+  step: marineshaft-rina-ferry-stabilizer-fin-sealing-surface.step
+  stl: marineshaft-rina-ferry-stabilizer-fin-sealing-surface.stl
+  render: render.png
+notes: S1 also says laser cladding suits hub seal surfaces and that two layers of bronze were applied 'for this
+  repair'; it is not clear whether that refers to this ferry. The hub case cataloged as marineshaft-abs-zf-cpp-hub-blade-carriers-bronze-in625
+  is a different ship (a chemical tanker, ABS).
+section_suggestion: the fin is 4.8 m in span; a full-size 11 mm slab through the clad sealing surface (cladding
+  over the shaft steel, about 100 x 30 x 11 mm) fits T3

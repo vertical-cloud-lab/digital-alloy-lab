@@ -1,0 +1,5 @@
+# STEP and STL files go in the release zip (draft release reference-parts-maritime), not in git
+*.step
+*.stl
+*.zip
+__pycache__/

@@ -1,0 +1,153 @@
+slug: nswcpd-lhd-lcc-bcms-boiler-wallbox
+part: 'Boiler combustion monitoring system wallbox (Wasp class and USS Blue Ridge): Inconel, wider cooling-air gap
+  (typical wallbox, size est.)'
+catalog_id: nswcpd-lhd-lcc-bcms-boiler-wallbox
+generated_utc: '2026-12-18T13:51:39Z'
+fidelity:
+  grade: D
+  reason: S1 describes the function (a path for a furnace camera lens tube and an inspection light, protected by
+    cooling air), the alloy family (Inconel) and the wider cooling gap, but gives no photo or dimension; every dimension
+    is an estimate.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: Additive manufacturing (process not stated), S1
+material: IN625
+sources:
+  S1:
+    title: NSWCPD engineers use additive manufacturing to modernize boiler monitoring system
+    org: NAVSEA (NSWC Philadelphia Division)
+    date: '2026-06-11'
+    url: https://www.navsea.navy.mil/Media/News/Article-View/Article/4515044/nswcpd-engineers-use-additive-manufacturing-to-modernize-boiler-monitoring-syst/
+    license: US-gov public domain
+    used_for: wallbox function, ships, carbon steel to Inconel, wider cooling-air gap; text only
+dimensions:
+  plate_w:
+    value: 220.0
+    unit: mm
+    source: 'est.: mounting plate on the boiler casing'
+    uncertainty: +-40 mm
+  plate_h:
+    value: 180.0
+    unit: mm
+    source: est.
+    uncertainty: +-40 mm
+  plate_t:
+    value: 8.0
+    unit: mm
+    source: est.
+    uncertainty: +-3 mm
+  box_w:
+    value: 130.0
+    unit: mm
+    source: 'est.: air plenum box behind the plate'
+    uncertainty: +-30 mm
+  box_h:
+    value: 130.0
+    unit: mm
+    source: est.
+    uncertainty: +-30 mm
+  box_d:
+    value: 90.0
+    unit: mm
+    source: 'est.: plenum depth'
+    uncertainty: +-25 mm
+  wall:
+    value: 3.0
+    unit: mm
+    source: 'est.: thin Inconel AM walls'
+    uncertainty: +-1 mm
+  lens_bore:
+    value: 50.0
+    unit: mm
+    source: 'est.: furnace camera lens tube passes through'
+    uncertainty: +-12 mm
+  lens_sleeve:
+    value: 80.0
+    unit: mm
+    source: 'est.: sleeve bore in the plate, leaving a cooling-air annulus; S1 says the redesign widens this gap'
+    uncertainty: +-15 mm
+  light_bore:
+    value: 26.0
+    unit: mm
+    source: 'est.: inspection light tube'
+    uncertainty: +-6 mm
+  light_sleeve:
+    value: 40.0
+    unit: mm
+    source: est.
+    uncertainty: +-8 mm
+  air_port:
+    value: 32.0
+    unit: mm
+    source: 'est.: cooling-air inlet nipple'
+    uncertainty: +-8 mm
+  tube_len:
+    value: 150.0
+    unit: mm
+    source: 'est.: sleeve length into the furnace wall'
+    uncertainty: +-40 mm
+  bolt_d:
+    value: 11.0
+    unit: mm
+    source: 'est.: mounting bolt clearance'
+    uncertainty: +-2 mm
+plausible_features:
+- 220 x 180 mm mounting plate with four bolts
+- a thin-walled air plenum behind the plate with a cooling-air inlet
+- lens and light sleeves into the furnace with an air annulus around the lens tube
+- IN625 as the Inconel (S1 does not say which)
+pins_down:
+- wallbox passes a furnace camera lens tube and an inspection light while camera and light stay outside (S1)
+- redesigned in Inconel from carbon steel, with a larger cooling-air gap (S1)
+- six Wasp-class ships and USS Blue Ridge, conventional steam boilers (S1)
+still_guessed:
+- every dimension and the layout
+- Inconel grade and the AM process
+- how cooling air enters and leaves
+model:
+  bbox_mm:
+  - 220.0
+  - 185.0
+  - 248.0
+  volume_mm3: 814437.1
+  valid_solid: true
+  mass_g_in_original_material: 6873.8
+  mass_g_in_AlSi10Mg: 2174.5
+  stl_triangles: 2446
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.0595
+      up_axis: y
+      turn_deg: 0.0
+      footprint_mm:
+      - 220.0
+      - 248.0
+      height_mm: 185.0
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.0811
+      up_axis: y
+      footprint_dia_mm: 283.81
+      height_mm: 185.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.0733
+      up_axis: y
+      footprint_dia_mm: 283.81
+      height_mm: 185.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.0811
+  fine_features:
+  - 'smallest wall 0.243 mm at 0.0811 scale: near FT-1''s resolution (< 0.4 mm, est.)'
+  verdict: does not fit full size; best is 0.0811x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: nswcpd-lhd-lcc-bcms-boiler-wallbox.step
+  stl: nswcpd-lhd-lcc-bcms-boiler-wallbox.stl
+  render: render.png
+notes: A placeholder until a photo or drawing appears. Individuals named in S1 are omitted.
+section_suggestion: the whole wallbox (220 x 185 x 248 mm) is too big for FT-1; a full-size 100 x 45 mm slice through
+  the plate, plenum wall and the lens sleeve's cooling annulus, 11 mm thick, fits T3
