@@ -87,6 +87,10 @@ Companies only (the `sector` column), best three per part, with where they are:
   also flies in volume: Tomorrow.io has launched 15 of the 18 TROPICS-derived sounder CubeSats it ordered from Blue
   Canyon's Boulder factory (now MDA Space USA), each with seven channels near 118.75 GHz and, in TROPICS' layout,
   two feed horns. Custom Microwave's printed feeds stop at about Ka band.
+- **Patents** in the part families: Parker (a one-piece printed airblast nozzle, 2023) and Woodward (a partly printed
+  swirler tip, 2021) for P3, and Beehive's pending one-piece combustor and sub-0.33 mm metering holes; Agile (an
+  injector printed with its chamber, published 2024) for P1; Optisys (one-piece printed dual-band feeds, 2025) for P6.
+  USPTO lists none for Ursa Major. Offer these makers process and alloy data, not designs.
 - **Checked and left out:** York Space Systems (P2: electric propulsion), Spire (P6: no channel near 118 GHz) and
   Thomas Keating (P6: it made the TROPICS feedhorns, but in the UK), each explained in a row's notes; and Moog (P5),
   whose Salt Lake County site assembles a turreted weapon system
