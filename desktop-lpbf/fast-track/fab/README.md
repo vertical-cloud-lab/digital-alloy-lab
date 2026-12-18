@@ -114,9 +114,10 @@ them (their hull, +1.2 cm³, clear of both banjos' barbs and hoses), and the dra
 uses `more=` and `face_all`, so no other program changes. In setup B the jaws hold at most the lower 5 mm, because
 the last Adaptive pass runs at z 6, out past the bar's OD. The set is now 80 pieces, with 140 mill setups and 434
 operations in `out/cam.json` (138 and 426 before). `plan.py` and `setup_sheets.py` are re-run too: both were older
-than Dec 17's hour changes and MK-06's notch. The contact sheet isn't redrawn.
+than Dec 17's hour changes and MK-06's notch. The contact sheet is redrawn with MK-31 (the other 79 sheets redraw
+unchanged, apart from a 0.1 in one of MK-02b's notes, left as committed).
 
-![The 79 drawing sheets (#363)](img/drawings-contact.png)
+![The 80 drawing sheets (#363; MK-31 from issue 495)](img/drawings-contact.png)
 
 ## FT-1T3 (2026-12-09): the T3 bed, the Ø100 window stack and the X-LSM150B
 
