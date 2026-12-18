@@ -79,7 +79,8 @@ Companies only (the `sector` column; issue 568 asks for letters "more on the com
 - **P3:** Beehive prints fuel nozzles into its turbojets' center frame, and Boom (Denver) rig-tests its own prototype
   nozzle; Williams uses a slinger nozzle, and Woodward builds nozzles in Michigan. Nationally, AA TECH (Parker and
   GE) builds LEAP nozzles around GE's printed tips, and Solar Turbines engine-tested an interchangeable printed
-  injector (2024).
+  injector (2024). Among small expendable engines, Pratt & Whitney's TJ150 is now nearly 60% printed (2026), while
+  Kratos is building a casting supply base (both in `loi_coverage.md`).
 - **P4:** Arconic printed the bracket in 2017 and is now Howmet, with no public sign it still does. Utah's titanium
   shops form and machine; Wichita State's NIAR leads the L-PBF Ti-6Al-4V allowables work.
 - **P5:** the customer is at Hill: the F-22 depot, the program office's leads and RAPID. KIHOMAC and Kitco Defense
