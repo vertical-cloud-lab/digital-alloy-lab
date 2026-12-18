@@ -81,10 +81,10 @@ Companies only (the `sector` column), best three per part, with where they are:
   (Layton) reverse-engineers parts for aging aircraft.
 - **P6:** a printed feedhorn from the anchor's own manufacturing batch flew in 2019, in CU's MiniRad radiometer on
   Weather Stream's first satellite, and the horn's designers (CU Boulder) and testers (NIST) are nearby. The band
-  also flies in volume: Tomorrow.io has launched 11 TROPICS-derived sounders with seven channels near 118.75 GHz,
-  and ordered 18 from Blue Canyon's Boulder CubeSat factory (now MDA Space USA). TROPICS uses two feed horns per
-  satellite, and the ones St Andrews describes were made in the UK. Custom Microwave's printed feeds stop at about
-  Ka band, and Spire's new sounder skips 118 GHz.
+  also flies in volume: Tomorrow.io has launched 15 of the 18 TROPICS-derived sounder CubeSats it ordered from Blue
+  Canyon's Boulder factory (now MDA Space USA), each with seven channels near 118.75 GHz. TROPICS uses two feed
+  horns per satellite, and the ones St Andrews describes were made in the UK. Custom Microwave's printed feeds stop
+  at about Ka band, and Spire's new sounder skips 118 GHz.
 - **Checked and left out:** York Space Systems (P2: its buses use Hall-effect electric propulsion), Spire (P6: its
   sounder has no channel near 118 GHz) and Thomas Keating (P6: it made the TROPICS feedhorns, but it is in the UK),
   each explained in a row's notes; and Moog (P5), whose Salt Lake County site assembles a turreted weapon system

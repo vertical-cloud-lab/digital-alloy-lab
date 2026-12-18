@@ -2763,7 +2763,7 @@ targets:
       https://www.prweb.com/releases/vitesse-announces-multi-million-dollar-expansion-of-its-additive-manufacturing-capability-302444654.html
     letter_qualification_route: >-
       Space qualification of printed feed assemblies, which its 2023 paper says it completed for K/Ka-band feeds, plus
-      RF test; a printed Vitesse antenna flew on Tomorrow.io's Tomorrow-R1 (launched May 2023).
+      RF test; a printed Vitesse antenna flew on Tomorrow.io's Tomorrow-R1 (launched Apr 2023, WMO OSCAR).
     letter_they_provide: RF design review and test, electroformed comparison parts.
     likelihood: 3
     likelihood_reason: Private-equity-owned (Trive Capital) Vitesse unit; plausible with an introduction.
@@ -2778,6 +2778,7 @@ targets:
     - https://www.d2pmagazine.com/?p=20715
     - >-
       https://www.prweb.com/releases/vitesse-announces-multi-million-dollar-expansion-of-its-additive-manufacturing-capability-302444654.html
+    - https://space.oscar.wmo.int/satellites/view/tomorrow_r1
     notes: >-
       Acquired by Trive-backed Vitesse Systems, announced 21 Jun 2022; the release names its electroforming and additive
       manufacturing. The 2023 paper says printing is limited to about Ka band and below (losses and roughness grow above
@@ -2892,7 +2893,9 @@ targets:
       in Boulder, and a cheaper horn for future sounder orders.
     letter_part: 118.75 GHz corrugated feed horn for sounder CubeSats (PolarCube horn as the benchmark), AlSi10Mg
     letter_volume_hint: >-
-      18 sounder CubeSats ordered by Tomorrow.io (Aug 2022): https://mdaspaceusa.com/?p=3329
+      18 sounder CubeSats ordered by Tomorrow.io (Aug 2022): https://mdaspaceusa.com/?p=3329 ; 15 launched by 20 Oct
+      2026, each on a Blue Canyon 6U bus, with three still to fly (Gunter's Space Page, Dec 2026):
+      https://space.skyrocket.de/doc_sdat/tomorrow-s1.htm
     letter_qualification_route: >-
       Gain and pattern test against the 2017 NIST reference, then the satellite's environmental tests, which it runs
       for Tomorrow.io.
@@ -2918,14 +2921,15 @@ targets:
       https://www.ll.mit.edu/news/miniature-microwave-sounders-transferred-industry-expand-storm-forecasting-capabilities
     - https://seraphim.vc/news/tomorrowio-first-constellation
     - https://mmwave.wp.st-andrews.ac.uk/?p=976
+    - https://space.skyrocket.de/doc_sdat/tomorrow-s1.htm
     notes: >-
       The 2022 release (now on MDA Space USA's site) does not say whether its "payload elements" include the feed
       horns, and MIT Lincoln Laboratory passed the sounder design to Tomorrow.io (CRADA begun 2022), so who makes the
       horns is not public. nanosats.eu lists "AIVT by Blue Canyon" for the Tomorrow-S satellites. The same company is
-      a P2 target for its buses' propulsion. Open: how many of the 18 it has delivered (Tomorrow.io had launched 11
-      sounder satellites by Jan 2026). The University of St Andrews says the dual-band feedhorns of NASA's TROPICS,
-      the design's forerunner, were made by Thomas Keating Ltd in the UK (Oct 2021); who supplies the horns for
-      Tomorrow.io's satellites is not public.
+      a P2 target for its buses' propulsion. Gunter's Space Page (updated 14 Dec 2026) lists 15 of the 18 launched by
+      20 Oct 2026, each a Tomorrow.io sounder on a Blue Canyon 6U bus, and the other three with no launch date. The
+      University of St Andrews says the dual-band feedhorns of NASA's TROPICS, the design's forerunner, were made by
+      Thomas Keating Ltd in the UK (Oct 2021); who supplies the horns for Tomorrow.io's satellites is not public.
   - part_id: P6-horn
     target: Tomorrow.io
     unit_or_program: >-
@@ -2935,12 +2939,12 @@ targets:
     region: national
     target_type: spacecraft-instrument
     relation_to_part: >-
-      buys: flies TROPICS-derived microwave sounders on 6U CubeSats, with its 10th and 11th sounder satellites
-      launched in Jan 2026 (the first two in Aug 2024); the sounder has seven channels around 118.75 GHz (WMO OSCAR).
-      MIT Lincoln Laboratory transferred the design through a CRADA begun in 2022, and Tomorrow.io ordered 18 sounder
-      CubeSats from Blue Canyon (now MDA Space USA) in Boulder (Aug 2022). It has flown printed RF hardware: a passive
-      antenna printed by Vitesse Systems, Custom Microwave's parent, on its Tomorrow-R1 radar satellite (launched May
-      2023).
+      buys: flies TROPICS-derived microwave sounders on 6U CubeSats, with 15 sounder satellites launched by Oct 2026
+      (the first two in Aug 2024, the latest four in Oct 2026); the sounder has seven channels around 118.75 GHz (WMO
+      OSCAR). MIT Lincoln Laboratory transferred the design through a CRADA begun in 2022, and Tomorrow.io ordered 18
+      sounder CubeSats from Blue Canyon (now MDA Space USA) in Boulder (Aug 2022). It has flown printed RF hardware: a
+      passive antenna printed by Vitesse Systems, Custom Microwave's parent, on its Tomorrow-R1 radar satellite
+      (launched Apr 2023).
     role_to_approach: Head of space hardware, or the microwave sounder payload lead
     email_hook: >-
       Your Tomorrow-R1 flew a printed antenna in 2023, and your sounders carry seven channels around 118.75 GHz.
@@ -2950,10 +2954,11 @@ targets:
       horns.
     letter_part: 118.75 GHz corrugated feed horn (PolarCube horn as the benchmark), AlSi10Mg
     letter_volume_hint: >-
-      11 sounder satellites launched by Jan 2026: https://seraphim.vc/news/tomorrowio-first-constellation ; 18 sounder
-      CubeSats ordered from Blue Canyon (Aug 2022): https://mdaspaceusa.com/?p=3329 ; TROPICS feeds its reflector with
-      two horns per satellite (one for 90 to 119 GHz, one for 183 to 206 GHz), so 18 satellites of that layout need 36
-      (2018): https://ntrs.nasa.gov/api/citations/20190001205/downloads/20190001205.pdf
+      15 sounder satellites launched by 20 Oct 2026, with three of the 18 still to fly (Gunter's Space Page, Dec
+      2026): https://space.skyrocket.de/doc_sdat/tomorrow-s1.htm ; 18 sounder CubeSats ordered from Blue Canyon (Aug
+      2022): https://mdaspaceusa.com/?p=3329 ; TROPICS feeds its reflector with two horns per satellite (one for 90 to
+      119 GHz, one for 183 to 206 GHz), so 18 satellites of that layout need 36 (2018):
+      https://ntrs.nasa.gov/api/citations/20190001205/downloads/20190001205.pdf
     letter_qualification_route: >-
       Gain and pattern test against the 2017 NIST reference and against one of its own horns, then the satellite's
       environmental tests.
@@ -2964,7 +2969,7 @@ targets:
       licensed from MIT Lincoln Laboratory.
     value: 4
     value_reason: >-
-      Flies sounders in the anchor's band at constellation scale (11 launched, 18 ordered) and has flown a printed
+      Flies sounders in the anchor's band at constellation scale (15 launched, 18 ordered) and has flown a printed
       antenna.
     confidence: verified
     sources:
@@ -2983,15 +2988,28 @@ targets:
     - https://www.tomorrow.io/llms.txt
     - https://ntrs.nasa.gov/api/citations/20190001205/downloads/20190001205.pdf
     - https://mmwave.wp.st-andrews.ac.uk/?p=976
+    - https://space.skyrocket.de/doc_sdat/tomorrow-s1.htm
+    - https://space.oscar.wmo.int/satellites/view/tomorrow_s12
+    - https://space.oscar.wmo.int/satellites/view/tomorrow_r1
+    - https://ipwg12.imgw.pl/wp-content/uploads/2026/07/S6.3_Munchak.pdf
+    - https://www.tomorrow.io/space/deepsky/microwave-sounder/
+    - https://payloadspace.com/tomorrow-io-unveils-next-gen-weather-forecasting-instruments/
+    - https://space.skyrocket.de/doc_sdat/tomorrow-r1.htm
     notes: >-
-      The 11 is from Seraphim Space's news page (Jan 2026), which credits the 10th and 11th sounder satellites with
-      completing the first constellation; Via Satellite (Jan 2026) counts 11 satellites in orbit with radar and
-      sounders, and nanosats.eu lists Tomorrow-S1 to S11 as launched. Boston headquarters is from the company's own
-      site. MIT News (Jan 2026) says it licensed the technology. The Tomorrow-R1 antenna is from D2P (undated, about
-      Apr 2024), quoting Vitesse's CTO, who said Vitesse began working with Tomorrow.io in 2020; it flew on a radar
-      satellite, not a sounder. NASA's TROPICS overview (Proc. SPIE, 2018) says each satellite's offset reflector is
-      fed by two physically separate feed horns, one per radiometer (eight channels from 90 to 119 GHz, four from 183
-      to 206 GHz); the University of St Andrews (Oct 2021) says TROPICS' dual-band feedhorns were designed there and
-      made by Thomas Keating Ltd (UK) for MIT Lincoln Laboratory; it mentions two pairs, so whether they cover every
-      TROPICS satellite is not stated. Thomas Keating was not added as a target because it is outside the US. Open:
-      who makes Tomorrow.io's own horns, and whether its next constellation keeps the 118 GHz band.
+      Launches are from Gunter's Space Page (updated 14 Dec 2026): Tomorrow-S12 and S13 on 1 Oct 2026, S14 and S15 on
+      20 Oct 2026, and S16 to S18 with no date, each a sounder built by Tomorrow.io on a Blue Canyon 6U bus; WMO OSCAR
+      lists S12 as launched on 1 Oct 2026. Seraphim Space (Jan 2026) credited the 10th and 11th with completing the
+      first constellation, and Tomorrow.io's IPWG poster (Jul 2026) planned more for the end of 2026 and an upgraded
+      version from 2027/28. DeepSky, its next constellation (Via Satellite, Jan 2026), carries a microwave sounder:
+      Payload (Sep 2026) recaps 12 satellites of about 800 kg, with York Space Systems as prime for the first phase,
+      and Tomorrow.io's DeepSky sounder page (Sep 2026) names oxygen bands near 50 to 60 GHz and 118 GHz for the
+      method but says DeepSky's own channel set is not public. Boston headquarters is from the company's own site. MIT
+      News (Jan 2026) says it licensed the technology. The Tomorrow-R1 antenna is from D2P (undated, about Apr 2024),
+      quoting Vitesse's CTO, who said Vitesse began working with Tomorrow.io in 2020; it flew on a radar satellite,
+      not a sounder. D2P dates that launch to May 2023; WMO OSCAR and Gunter's Space Page give 15 Apr 2023, used here.
+      NASA's TROPICS overview (Proc. SPIE, 2018) says each satellite's offset reflector is fed by two physically
+      separate feed horns, one per radiometer (eight channels from 90 to 119 GHz, four from 183 to 206 GHz); the
+      University of St Andrews (Oct 2021) says TROPICS' dual-band feedhorns were designed there and made by Thomas
+      Keating Ltd (UK) for MIT Lincoln Laboratory; it mentions two pairs, so whether they cover every TROPICS
+      satellite is not stated. Thomas Keating was not added as a target because it is outside the US. Open: who makes
+      the horns for the sounder Tomorrow.io builds, and whether DeepSky's sounder keeps a 118 GHz channel.
