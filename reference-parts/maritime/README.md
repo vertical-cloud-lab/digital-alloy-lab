@@ -9,7 +9,7 @@ method, tools and columns of
 (read only, commit `561a5fa`), so the two catalogs merge.
 
 <!-- status:begin -->
-**Status (18 December 2026):** 113 cataloged parts, each with a reconstruction (grade B 5, C 35, D 73; the aerospace catalog is 59 % grade D, this one 65 %), 30 FT-1 print pieces, [`PRINT_FIRST.md`](PRINT_FIRST.md), three candidate anchors in [`ANCHORS.md`](ANCHORS.md) (with what has been published on printed copper-nickel and who could sign a letter of intent for each lead part), the context view, eight Edison literature waves (18 tasks), and the STEP and STL files on the draft release (below). Every part and print piece STL is watertight. Work continues in [PR 623](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/623).
+**Status (18 December 2026):** 113 cataloged parts, each with a reconstruction (grade B 5, C 35, D 73; the aerospace catalog is 59 % grade D, this one 65 %), 30 FT-1 print pieces, [`PRINT_FIRST.md`](PRINT_FIRST.md), three candidate anchors in [`ANCHORS.md`](ANCHORS.md) (with what has been published on printed copper-nickel and who could sign a letter of intent for each lead part), the context view, nine Edison literature waves (20 tasks), and the STEP and STL files on the draft release (below). Every part and print piece STL is watertight. Work continues in [PR 623](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/623).
 <!-- status:end -->
 
 ## Layout
@@ -310,6 +310,16 @@ and deck gear, and fixed two mesh problems:
   shown fitted on a deck hatch beside the original (grade D). Earlier runs had screened the knob out because its
   installation was not stated. The cover was not in their notes; Marine Link, which carries both photos, refused the
   runner then.
+- **Edison wave 9** (fifth attempt): published dimensions for 14 groups of grade D parts added since wave 6
+  ([`edison/dimensions-propulsion-engines-hooks/`](edison/dimensions-propulsion-engines-hooks/answer.md),
+  [`edison/dimensions-valves-piping-repairs/`](edison/dimensions-valves-piping-repairs/answer.md)). Almost none are
+  published. The one number for a part is the four-prong Huisman hook's span: 1 m, with a weight of 1 t and a hollow
+  interior, from an open-access 2020 review ([doi:10.3390/machines8040084](https://doi.org/10.3390/machines8040084)).
+  The 80 t prototype's model now spans 1 m. The valves search led to the Naval Postgraduate School's article that
+  names the LPD 25 part a stainless steel sprocket bushing, made on Snowbird Technologies' hybrid wire-laser machine.
+  That row is updated, and the model is now a split taper bushing, from NPS's public-domain photo. Class-typical values
+  for large two-stroke fuel nozzles (five holes of 0.75 to 1 mm on a tip about 15 mm across, from studies of other
+  makers' nozzles) were not applied to the MAN nozzle, whose own sizes are still unpublished.
 
 Still thin:
 

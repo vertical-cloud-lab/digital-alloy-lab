@@ -20,20 +20,25 @@ S = [
     Source("S3", "Huisman and RAMLAB initiate consortium to produce world's heaviest 3D printed steel crane hook", "JPT / SPE", "2018-06-10",
            "https://jpt.spe.org/huisman-and-ramlab-initiate-consortium-produce-worlds-heaviest-3d-printed-steel-crane-hook", "copyrighted, cited only",
            "80 t SWL hook; the rendering there is of a later hollow hook"),
+    Source("S4", "Possible applications of additive manufacturing technologies in shipbuilding: a review (Ziolkowski and Dyl), Machines 8(4):84",
+           "MDPI", "2020-11-27", "https://doi.org/10.3390/machines8040084", "CC BY 4.0",
+           "section 4.1: the RAMLAB hook for Huisman 'had four arms with a span of 1 m and its weight was 1 t', with empty spaces modeled in its "
+           "interior (a hollow shell), made with DNV GL, Bureau Veritas and ABS; Fig. 10 shows a hook in its first layers (no scale)"),
 ]
 d = {
-    "mass": Dim(1000.0, "S1 text: printed weight close to 1,000 kg (the row notes S2 calls it a 10-ton prototype and LR implies a much smaller first hook)", "+-50 %", unit="kg"),
+    "mass": Dim(1000.0, "S1 text: printed weight close to 1,000 kg; S4: 'its weight was 1 t' (S2 calls it a 10-ton prototype)", "+-20 %", unit="kg"),
     "swl": Dim(80.0, "S3: 80 t (load test of the prototype)", "stated", unit="t"),
     "hub_d": Dim(300.0, "est.: central hub about 2x the prong diameter", "+-30 %"),
     "hub_h": Dim(260.0, "est.: hub height", "+-30 %"),
     "eye_d": Dim(110.0, "est.: pin hole for the shackle, across the hub", "+-30 %"),
-    "prong_d": Dim(150.0, "est.: prong diameter chosen so the model's mass is near S1's 1,000 kg", "+-30 %"),
-    "reach": Dim(520.0, "est.: radial spread of the prongs, hook width about 1.2 m", "+-30 %"),
-    "drop": Dim(900.0, "est.: vertical extent of the prongs below the hub", "+-30 %"),
+    "prong_d": Dim(170.0, "est.: solid prongs about as heavy as the 1 t hook allows at a 1 m span (S4 says the real interior is hollow, so its prongs are likely fatter)", "+-30 %"),
+    "span": Dim(1000.0, "S4: 'four arms with a span of 1 m'", "stated (rounded)"),
+    "reach": Dim(420.0, "set so the four prongs span about 1.0 m (S4)", "+-5 %"),
+    "drop": Dim(727.0, "est.: scaled with the reach from the earlier 0.9 m drop, keeping the prong shape", "+-30 %"),
 }
 v = lambda k: float(d[k].value)
 R, Z = v("reach"), v("drop")
-# The bottom turn follows the circle through its three points (radius about 142 mm), with a point between each pair and
+# The bottom turn follows the circle through its three points (radius about 115 mm), with a point between each pair and
 # the tip leaving along that circle. The earlier spline turned on a 56 mm radius there, tighter than the 75 mm prong, so
 # the sweep folded over itself and the STL was not closed. Each prong starts 25 mm off the axis, inside the hub, so the
 # four sweeps' end caps no longer lie on the same planes.
@@ -64,18 +69,21 @@ part = Part(
     material="HSLA steel",
     process="WAAM (wire-arc DED)",
     grade="D",
-    grade_reason="S1 to S3 give 'four-prong', the 80 t load test and a weight near 1,000 kg, but no dimension and no photo that was scaled.",
+    grade_reason="S1 to S4 give 'four-prong', the 80 t load test, a weight of 1 t and a span of 1 m (S4), but no other dimension and no photo that was scaled.",
     plausible=["four round-section prongs curved out, down and in, on a cylindrical hub", "a single cross pin hole through the hub",
-               "all diameters and the width (about 1.1 m) and drop (0.9 m)", "steel grade (S1: high-grade tensile steel)"],
-    pins_down=["four-prong hook, WAAM in steel, load tested to 80 t (S1, S2, S3)", "printed weight close to 1,000 kg (S1)"],
-    still_guessed=["the form of the prongs (a four-prong grapple is assumed)", "all sizes", "internal structure"],
+               "all diameters and the drop (0.73 m)", "solid prongs (S4: the real hook has empty spaces in its interior)", "steel grade (S1: high-grade tensile steel)"],
+    pins_down=["four-prong hook, WAAM in steel, load tested to 80 t (S1, S2, S3)", "printed weight close to 1,000 kg (S1), 1 t (S4)",
+               "four arms with a span of 1 m (S4)"],
+    still_guessed=["the form of the prongs (a four-prong grapple is assumed)", "all sizes but the span", "internal structure (hollow per S4, not modeled)"],
     min_wall=75.0, min_hole=110.0,
     section_axis="z", section_at=-150.0, view=(1.0, -1.0, 0.8),
     role="Load-bearing hook for the offshore cranes of Huisman; the first WAAM crane hook prototype made with RAMLAB, before the 36 t hook installed on OOS Serooskerke (S1, S2).",
     method="A hub with a pin hole and four prongs, each a round bar swept along a spline that goes out, down and back in (its bottom turn follows a circle of "
-           "about 142 mm radius, wider than the 75 mm bar, so the sweep does not fold over itself), rotated 90 deg between prongs. No dimension is published; the prong diameter was set so the mass lands near the 1,000 kg of S1.",
-    section_suggestion="a 75 mm prong cross-section is too big for FT-1 at full size; print the whole hook at 0.03x on T3 (about 33 mm wide)",
-    print_note="Full size is about 1.1 x 1.1 x 1.2 m. On FT-1 print the whole hook at about 0.03x on T3 as a shape demonstrator.",
+           "about 115 mm radius, wider than the 85 mm bar radius, so the sweep does not fold over itself), rotated 90 deg between prongs. The reach is set so the "
+           "prongs span about 1 m, the one dimension published (S4); the drop is scaled with it, and the prong diameter keeps the solid model near "
+           "0.8 t (S4 gives 1 t for the real, partly hollow hook).",
+    section_suggestion="a 170 mm prong cross-section is too big for FT-1 at full size; print the whole hook scaled to fit T3 or D40",
+    print_note="Full size is about 1.02 x 1.02 x 0.93 m. On FT-1 print the whole hook at about 0.016x on D40 as a shape demonstrator.",
     notes="Mass and SWL are inconsistent across sources (see the catalog row); the model follows S1's 1,000 kg. The later 36 t hook is a separate row.",
 )
 if __name__ == "__main__":

@@ -1,11 +1,11 @@
 slug: huisman-waam-offshore-crane-hook-80t-prototype
 part: Huisman four-prong offshore crane hook, first WAAM prototype (80 t load test)
 catalog_id: huisman-waam-offshore-crane-hook-80t-prototype
-generated_utc: '2026-12-18T12:55:35Z'
+generated_utc: '2026-12-18T13:33:15Z'
 fidelity:
   grade: D
-  reason: S1 to S3 give 'four-prong', the 80 t load test and a weight near 1,000 kg, but no dimension and no photo
-    that was scaled.
+  reason: S1 to S4 give 'four-prong', the 80 t load test, a weight of 1 t and a span of 1 m (S4), but no other dimension
+    and no photo that was scaled.
   scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
     dimension; D envelope or plausible shape
 process: WAAM (wire-arc DED)
@@ -33,13 +33,22 @@ sources:
     url: https://jpt.spe.org/huisman-and-ramlab-initiate-consortium-produce-worlds-heaviest-3d-printed-steel-crane-hook
     license: copyrighted, cited only
     used_for: 80 t SWL hook; the rendering there is of a later hollow hook
+  S4:
+    title: 'Possible applications of additive manufacturing technologies in shipbuilding: a review (Ziolkowski and
+      Dyl), Machines 8(4):84'
+    org: MDPI
+    date: '2020-11-27'
+    url: https://doi.org/10.3390/machines8040084
+    license: CC BY 4.0
+    used_for: 'section 4.1: the RAMLAB hook for Huisman ''had four arms with a span of 1 m and its weight was 1
+      t'', with empty spaces modeled in its interior (a hollow shell), made with DNV GL, Bureau Veritas and ABS;
+      Fig. 10 shows a hook in its first layers (no scale)'
 dimensions:
   mass:
     value: 1000.0
     unit: kg
-    source: 'S1 text: printed weight close to 1,000 kg (the row notes S2 calls it a 10-ton prototype and LR implies
-      a much smaller first hook)'
-    uncertainty: +-50 %
+    source: 'S1 text: printed weight close to 1,000 kg; S4: ''its weight was 1 t'' (S2 calls it a 10-ton prototype)'
+    uncertainty: +-20 %
   swl:
     value: 80.0
     unit: t
@@ -61,77 +70,85 @@ dimensions:
     source: 'est.: pin hole for the shackle, across the hub'
     uncertainty: +-30 %
   prong_d:
-    value: 150.0
+    value: 170.0
     unit: mm
-    source: 'est.: prong diameter chosen so the model''s mass is near S1''s 1,000 kg'
+    source: 'est.: solid prongs about as heavy as the 1 t hook allows at a 1 m span (S4 says the real interior is
+      hollow, so its prongs are likely fatter)'
     uncertainty: +-30 %
+  span:
+    value: 1000.0
+    unit: mm
+    source: 'S4: ''four arms with a span of 1 m'''
+    uncertainty: stated (rounded)
   reach:
-    value: 520.0
+    value: 420.0
     unit: mm
-    source: 'est.: radial spread of the prongs, hook width about 1.2 m'
-    uncertainty: +-30 %
+    source: set so the four prongs span about 1.0 m (S4)
+    uncertainty: +-5 %
   drop:
-    value: 900.0
+    value: 727.0
     unit: mm
-    source: 'est.: vertical extent of the prongs below the hub'
+    source: 'est.: scaled with the reach from the earlier 0.9 m drop, keeping the prong shape'
     uncertainty: +-30 %
 plausible_features:
 - four round-section prongs curved out, down and in, on a cylindrical hub
 - a single cross pin hole through the hub
-- all diameters and the width (about 1.1 m) and drop (0.9 m)
+- all diameters and the drop (0.73 m)
+- 'solid prongs (S4: the real hook has empty spaces in its interior)'
 - 'steel grade (S1: high-grade tensile steel)'
 pins_down:
 - four-prong hook, WAAM in steel, load tested to 80 t (S1, S2, S3)
-- printed weight close to 1,000 kg (S1)
+- printed weight close to 1,000 kg (S1), 1 t (S4)
+- four arms with a span of 1 m (S4)
 still_guessed:
 - the form of the prongs (a four-prong grapple is assumed)
-- all sizes
-- internal structure
+- all sizes but the span
+- internal structure (hollow per S4, not modeled)
 model:
   bbox_mm:
-  - 1205.989
-  - 1206.069
-  - 1095.846
-  volume_mm3: 97675345.1
+  - 1023.62
+  - 1023.62
+  - 932.533
+  volume_mm3: 97295093.7
   valid_solid: true
-  mass_g_in_original_material: 766751.5
-  mass_g_in_AlSi10Mg: 260793.2
-  stl_triangles: 42888
+  mass_g_in_original_material: 763766.5
+  mass_g_in_AlSi10Mg: 259777.9
+  stl_triangles: 35206
 ft1:
   beds:
     T3 (112 x 51 mm, 11 mm tall):
-      scale: 0.01
+      scale: 0.0118
       up_axis: z
       turn_deg: 0.0
       footprint_mm:
-      - 1205.99
-      - 1206.07
-      height_mm: 1095.85
+      - 1023.62
+      - 1023.62
+      height_mm: 932.53
       fits_full_size: false
     D40 (39.8 mm, 15 mm tall):
-      scale: 0.0137
+      scale: 0.0161
       up_axis: z
-      footprint_dia_mm: 1206.09
-      height_mm: 1095.85
+      footprint_dia_mm: 1023.66
+      height_mm: 932.53
       fits_full_size: false
     D25 (24.8 mm, 15 mm tall):
-      scale: 0.0137
+      scale: 0.0161
       up_axis: z
-      footprint_dia_mm: 1206.09
-      height_mm: 1095.85
+      footprint_dia_mm: 1023.66
+      height_mm: 932.53
       fits_full_size: false
   margin_mm: 2.0
   fits_full_size_on: []
   best_bed: D40 (39.8 mm, 15 mm tall)
-  best_scale: 0.0137
+  best_scale: 0.0161
   fine_features:
   - none flagged
-  verdict: does not fit full size; best is 0.0137x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+  verdict: does not fit full size; best is 0.0161x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
 files:
   step: huisman-waam-offshore-crane-hook-80t-prototype.step
   stl: huisman-waam-offshore-crane-hook-80t-prototype.stl
   render: render.png
 notes: Mass and SWL are inconsistent across sources (see the catalog row); the model follows S1's 1,000 kg. The
   later 36 t hook is a separate row.
-section_suggestion: a 75 mm prong cross-section is too big for FT-1 at full size; print the whole hook at 0.03x
-  on T3 (about 33 mm wide)
+section_suggestion: a 170 mm prong cross-section is too big for FT-1 at full size; print the whole hook scaled to
+  fit T3 or D40
