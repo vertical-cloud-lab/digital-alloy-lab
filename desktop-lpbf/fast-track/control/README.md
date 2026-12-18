@@ -1256,12 +1256,13 @@ None added: the drift check and the scale's lag are STROKE_LOAD, the driver's fl
 
 ### 15.6 What the issue 490 features need that the cap doesn't buy now
 
-[`bom-rows-490.csv`](bom-rows-490.csv) lists the parts each issue 490 feature needs: 24 rows, each with its phase,
+[`bom-rows-490.csv`](bom-rows-490.csv) lists the parts each issue 490 feature needs: 25 rows, each with its phase,
 and with `already_in` naming any row of `bom-full` or `parts.csv` that has it already, so `new_usd` counts nothing
 twice.
 
-- **Now: about $7** (two page prices and an estimate): the screw piston's interface on a perfboard, with a 74AHCT125
-  buffer for STEP, DIR and ENA, and the two switches' 22k / 3.3k dividers (R490-01 to R490-03). They aren't in
+- **Now: about $7** (a Mouser API read, a page price and an estimate): the screw piston's interface on a perfboard,
+  with a 74AHCT125 buffer for STEP, DIR and ENA, and the two switches' 22k / 3.3k dividers (R490-01 to R490-03). They
+  aren't in
   [`../budget-35k/adds.csv`](../budget-35k/adds.csv) yet. They fit in its $49 of headroom, and belong with A11 (the
   Teensy) the next time `budget.py` runs. The beam-tube switch's NO needs nothing new: S5 buys two D4NS-2CF. The
   build data's USB drive ([`recovery.md`](recovery.md) §3.1) comes from the lab's stock.
