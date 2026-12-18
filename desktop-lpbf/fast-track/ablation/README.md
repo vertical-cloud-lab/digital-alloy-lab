@@ -68,9 +68,10 @@ the room O₂ monitor, the Class D extinguisher, relief, HEPA, PPE and lockout) 
 4. **Where FT-1 is under-engineered** (this matters more than the savings):
    - **Back reflection into the fiber** (model): as drawn, the worst case puts **4.1 W into the fiber core**, against
      a fiber-fuse threshold of about 1 W. The source is the melt pool at 400 W on the T3 plate, with `ftctl`'s keep-out
-     and hatch rules on. The **1° head tilt** FT-1 lacks brings this to 1.1 W. Add it, tilted the right way: the wrong
-     way puts 10.3 W into the core. `ftctl`'s hatch rule is what keeps this low: with any scan direction allowed, the
-     core could take 29 W as drawn. Also confirm with IPG that the used laser has back-reflection protection (README
+     and hatch rules on. The **1° head tilt** FT-1 lacks brings this to 1.1 W, still just over 1 W. A **2° wedge on the
+     window** as well brings it to **0.89 W**. Add both, the right way round: a tilt the wrong way puts 10.3 W into the
+     core, and a wedge the wrong way 4.3 W. `ftctl`'s hatch rule is what keeps this low: with any scan direction allowed,
+     the core could take 29 W as drawn. Also confirm with IPG that the used laser has back-reflection protection (README
      risk 1).
    - **The Ø100 window and the T3 plate** (model): at the low end of the scan head's k (0.58), the T3 scan cone needs
      94.6 mm at the window's lower face, against 90 mm of clear aperture. At k of 0.72–0.86 it clears.
@@ -125,10 +126,13 @@ Savings and assembly hours are estimates (cost model on `bom-full.csv` and `plan
 | R2 | Rigid steel blade instead of the silicone cord | −$13 | $0 | 0 | −1 | -0.1 | Holes in the layer: 9.00% → 20.0% (≤ 14.0%) | simulated | keep |
 <!-- /tables:ablation -->
 
-The seven safety items (X1–X7, in [`candidates.csv`](candidates.csv)) were not ablated. Four more are additions FT-1
+The seven safety items (X1–X7, in [`candidates.csv`](candidates.csv)) were not ablated. Five more are additions FT-1
 doesn't have:
 - **The 1° head tilt (O2): add it.** Power into the fiber core goes from 4.1 to 1.1 W and into the cladding from 16 to
   8 W (model), and availability rises 0.5 points (model).
+- **A 2° wedge on the window (O5): add it with the tilt.** Alone it acts like a 0.5° tilt (1.4 W into the core). With
+  the tilt the core gets 0.89 W and the cladding 7.3 W, the only cells of the factorial under 1 W (model). The wedge
+  was traced in the optics factorial but not run through the system model.
 - **Two-sided recoat (R3): don't add it.** It saves 1.5 s a recoat, but the plate's heat paces the layers, so a T3 build
   gets 0.04–0.15 h shorter (model). Its layers are worse: 45 % coverage and 12 % holes (simulated).
 - **A doser line (R4): no gain.** Its layers are the same as the hopper's (simulated).
@@ -216,7 +220,8 @@ and all 10 relays and all 8 output modules are in use (C1, model). `ftctl` reads
 thermocouple except the stage's feeds a decision (M5, model).
 
 **Under-engineered: add or change.**
-- **Add the 1° head tilt** (O2): fiber core power 4.1 → 1.1 W (model). Confirm the laser's back-reflection protection.
+- **Add the 1° head tilt** (O2) **and a 2° wedge on the window** (O5): fiber core power 4.1 → 0.89 W (model); the
+  tilt alone gives 1.1 W. Confirm the laser's back-reflection protection.
 - **Check the T3 scan cone against the window's clear aperture** at the scan head's real k. Below k = 0.72, use a window
   with at least 95 mm of clear aperture or trim the T3 field.
 - **Site the machine on a slab, or measure the floor** before relying on the 76 µm spot: 47 µm of 3σ error on an office
@@ -243,13 +248,15 @@ The row-by-row list, with each `bom-full.csv` row, today's quantity and the prop
 | L10w | Chilled-water loop: off the `later` plan; the TEYU chiller stays | $3,472 `later` | H3 |
 | G6 | Exhaust percent-O₂ transmitter: off the `later` plan | $554 `later` | M4 |
 | G8 | Sample pump: off the `later` plan unless the box can't push the sample | $791 `later` | M6 |
-| (new) | **Add** a 1° tilt wedge under the scan head, tilted inward as issue 451's tracer and `ftctl`'s back-reflection rule have it | about $50 (estimate) | O2 |
+| (new) | **Add** a 1° tilt shim under the scan head, tilted the way issue 451's tracer has it (+1°) | about $50 (estimate) | O2 |
+| (window row, B0095) | **Change** the plane Ø100 window to one with a 2° wedge, thick edge toward +y | to quote | O5 |
 
 **CAD:**
 - Base frame: delete the eight base 30-2565 supports (B10); keep the two front knee braces.
 - Exhaust: delete the check valve after the HEPA (G3b).
 - Bed: the MK-03s and MK-24s standoffs become aluminum; the wiper grooves and rope are unchanged.
-- Scan-head mount: add the 1° wedge.
+- Scan-head mount: add the 1° tilt shim.
+- Window: a 2° wedge, thick edge toward +y; the cell's seat takes the thicker edge.
 - Cabinet, monitoring brackets and beam-dump mounts: two-screw patterns where four are drawn on non-structural joints.
 
 **Control (`ftctl`):**
@@ -325,7 +332,10 @@ multipliers carry at most 8 % of any metric's variance, so the verdicts don't hi
 - **Spot error** is a modal-superposition model on generic floor spectra, since the repo has no floor survey. Damping
   of 1 % or 4 % scales every number by about 1.5× or 0.65×; the ranking holds.
 - **The melt-pool verdict on the heater** rests on Eagar–Tsai calibrated to laserbeamFoam at 200 °C. The laserbeamFoam
-  runs at 25 and 100 °C check it directly; see the data table for their state.
+  runs at 25 and 100 °C check it directly, and so far they agree (simulated, partial): at the section 0.35 mm along
+  the track, the pool is 150 × 29 µm at 200 °C, 120 × 24 µm at 100 °C and 110 × 17.5 µm at 25 °C (width × depth below
+  the plate), which gives Tang sums of 0.70, 1.00 and 1.22. That section sits in the track's start transient, and both
+  runs are still going (the 25 °C one ends about 06:00–07:00 UTC; see the jobs below).
 - **The bench (S6)** rests on a softer support model whose low modes move head and bed together (mode share 0.42–0.45,
   just under the 0.5 line). A tap test decides.
 - Costs are the plan rows' `now` and `later` dollars; tax is taken off pro rata, and shipping is unchanged.

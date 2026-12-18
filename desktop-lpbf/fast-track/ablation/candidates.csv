@@ -17,6 +17,7 @@ O1,no_cover_slide,Optics,candidate,No cover slides,Drop the two Ø101.6 mm cover
 O2,no_head_tilt,Optics,absent,No 1° scan-head tilt (shim not yet in the BOM),"Mount the head square to the plate, as the BOM has it today.",optics_melt,back-reflection trace (2^5); reliability,,
 O3,small_window,Optics,candidate,Ø50.8 mm window instead of Ø100 mm,A Ø50.8 x 5 mm fused-silica window and Ø50.8 mm cover slides.,optics_melt,scan-cone geometry; fluence,B0095 B0096,
 O4,return_ring,Optics,absent,Return ring (not in FT-1),Add the return ring the tracer studied.,optics_melt,back-reflection trace (2^5),,
+O5,window_wedge,Optics,absent,2° wedge on the window (not in FT-1),"Replace the plane Ø100 mm window with one wedged 2°, thick edge toward +y, as the tracer studied.",optics_melt,back-reflection trace (2^5),,
 S1,no_base_braces,Structure,candidate,No 45° base-frame supports (the front two knee braces stay),"Drop eight of the ten 80/20 30-2565 45° supports (kits with their screws and T-nuts): the base frame's eight. The structure stream found the front two knee braces hold the frame (without them: 24 Hz, 79 um).",structure,CalculiX modal -> spot error,B0002,
 S2,no_foot_plates,Structure,candidate,No foot plates and fender washers,Drop the fender washers under the frame and cabinet.,structure,CalculiX modal -> spot error,B0021 B0412,
 S4,relax_60Hz,Structure,candidate,Drop the 60 Hz rule,Keep the as-drawn gantry (33.7 Hz) and stop stiffening.,structure,CalculiX modal -> spot error,,"a requirement, no parts by itself"

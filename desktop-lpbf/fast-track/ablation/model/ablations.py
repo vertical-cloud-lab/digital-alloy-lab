@@ -89,6 +89,9 @@ ab('O3', 'small_window', 'Optics', 'Ø50.8 mm window instead of Ø100 mm',
    stream='optics_melt', methods='scan-cone geometry; fluence')
 ab('O4', 'return_ring', 'Optics', 'Return ring (not in FT-1)', 'Add the return ring the tracer studied.',
    status='absent', stream='optics_melt', methods='back-reflection trace (2^5)')
+ab('O5', 'window_wedge', 'Optics', '2° wedge on the window (not in FT-1)',
+   'Replace the plane Ø100 mm window with one wedged 2°, thick edge toward +y, as the tracer studied.',
+   status='absent', stream='optics_melt', methods='back-reflection trace (2^5)')
 
 # ---------------------------------------------------------------- Structure
 ab('S1', 'no_base_braces', 'Structure', 'No 45° base-frame supports (the front two knee braces stay)',
