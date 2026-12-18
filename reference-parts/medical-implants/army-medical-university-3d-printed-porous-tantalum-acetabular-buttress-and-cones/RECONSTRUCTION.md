@@ -4,7 +4,7 @@ Rebuilds a massive superior acetabular defect in complex hip arthroplasty: screw
 
 Catalog row `army-medical-university-3d-printed-porous-tantalum-acetabular-buttress-and-cones` in [`../catalog.md`](../catalog.md). Process EBM (electron beam powder bed fusion, Sailong Y150), material Ta. **Fidelity D**: the buttress is patient-matched and S1 gives no dimensions; only the paired cup size, the screw count and the lattice ranges are stated, so the envelope is a plausible one
 
-Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its source), [`army-medical-university-3d-printed-porous-tantalum-acetabular-buttress-and-cones.step`](army-medical-university-3d-printed-porous-tantalum-acetabular-buttress-and-cones.step), [`army-medical-university-3d-printed-porous-tantalum-acetabular-buttress-and-cones.stl`](army-medical-university-3d-printed-porous-tantalum-acetabular-buttress-and-cones.stl), [`part.yaml`](part.yaml), [`render.png`](render.png). Rebuild with `python build.py` in the CadQuery environment.
+Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its source), `army-medical-university-3d-printed-porous-tantalum-acetabular-buttress-and-cones.step`, `army-medical-university-3d-printed-porous-tantalum-acetabular-buttress-and-cones.stl`, [`part.yaml`](part.yaml), [`render.png`](render.png). Rebuild with `python build.py` in the CadQuery environment. STEP and STL files are in the zip on the draft release `reference-parts-medical-implants`, not in git.
 
 ![render](render.png)
 
@@ -65,4 +65,29 @@ The part of a thick spherical shell (inner radius the cup radius plus a cement g
 
 ## Printing it on FT-1
 
-{fit} Worth printing at full size: the 11 mm slice next to the cup rim, laid on its flat rim-side face, with three screw holes, plus the lattice coupon.
+The whole part does not fit FT-1 at full size; the largest scale that fits is 0.49x, on D40 (39.8 mm, 15 mm tall). Worth printing at full size: the 11 mm slice next to the cup rim, laid on its flat rim-side face, with three screw holes, plus the lattice coupon.
+
+## Regulatory route
+
+- Regulator: custom device under hospital ethics approval (China); no registration stated
+
+## Lattice (representative unit cell)
+
+The outer envelope above is the reconstruction; the porous structure is represented by one parametric unit cell, solved so its computed porosity and pore size match the sourced values (method in `../_lib/medlib.py`). It is a stand-in with the right numbers, not a copy of the maker's lattice.
+
+![lattice](lattice.png)
+
+- Cell type: **octet** (est.: S1 gives pore and strut ranges but no cell type; an octet truss (a strut lattice) stands in. At S1's mid-range pore and strut sizes it is about 50 % porous, below the 75-80 % design porosity S2 gives for the same center's cones)
+- Sourced pore um: 400 (S1, middle of the 250-550 um design pore range)
+- Sourced strut um: 350 (S1, middle of the 250-450 um design strut range)
+- Modeled: cell 1.47 x 1.47 x 1.47 mm, strut 0.35 mm (cell size solved so the computed pore size matches the sourced one at the sourced strut size)
+- Computed on the model: porosity 50.5 %, pore size 406 um (mean local thickness), largest sphere 664 um, mean void intercept 487 um
+- FT-1 coupon `print/lattice-coupon.stl` (in the release zip): [8.0, 8.0, 4.0] mm, fits full size on T3 (112 x 51 mm, 11 mm tall), D40 (39.8 mm, 15 mm tall), D25 (24.8 mm, 15 mm tall); smallest wall 0.35 mm full size: near FT-1's resolution (< 0.4 mm, est.); smallest channel/hole 0.406 mm full size: near FT-1's resolution (< 0.8 mm, est.)
+
+## FT-1 pieces cut from this model
+
+Cut by [`../make_print_sections.py`](../make_print_sections.py); the STL and STEP files are in the release zip, and each piece's `.json` beside its preview records the fit.
+
+| Piece | Size (mm) | Bed | What it tests |
+|---|---|---|---|
+| `print/lower-slab-11mm.stl` ([preview](print/lower-slab-11mm.png)) | 70 x 33.3 x 10.8 | T3 | the buttress's lower 10.9 mm at full size, cut flat: its porous body and the screw holes through it |

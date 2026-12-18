@@ -9,10 +9,12 @@ SpineArt JULIET Ti (dodecahedron),dodecahedron,0.249,0.65,73.4,stated,yes,spinea
 Lima Delta Revision TT (hexagonal),hexagonal,0.381,0.64,65.6,"range midpoint, threshold or estimate",no,limacorporate-delta-revision-tt-cup-cage limacorporate-promade-custom-acetabular-pelvic-implant
 Camber SPIRA (diamond),diamond,0.181,0.5,79.8,stated,no,camber-spira-open-matrix-family
 Nexxt MATRIXX (octet),octet,0.319,0.5,62.9,"range midpoint, threshold or estimate",no,nexxt-spine-matrixx
-Zimmer Biomet OsseoTi (Voronoi),voronoi,0.283,0.476,70.1,stated,yes,zimmer-biomet-g7-osseoti-acetabular-shell zimmer-biomet-oss-osseoti-sleeves-and-augments zimmer-biomet-persona-osseoti-keel-tibia zimmer-biomet-vanguard-360-osseoti-tibial-sleeve-augment
+permedica-jump-system-traser-acetabular-cup,voronoi,0.297,0.5,70.1,"range midpoint, threshold or estimate",no,permedica-jump-system-traser-acetabular-cup
+Zimmer Biomet OsseoTi (Voronoi),voronoi,0.283,0.476,70.1,stated,yes,zimmer-biomet-g7-osseoti-acetabular-shell zimmer-biomet-oss-osseoti-sleeves-and-augments zimmer-biomet-persona-osseoti-keel-tibia zimmer-biomet-tithon-staple-osseoti zimmer-biomet-vanguard-360-osseoti-tibial-sleeve-augment
 Stryker Triathlon Tritanium (Voronoi),voronoi,0.33,0.46,64.0,stated,no,stryker-triathlon-tritanium-cone-augments stryker-triathlon-tritanium-metal-backed-patella stryker-triathlon-tritanium-tibial-baseplate
 Stryker Tritanium cages (Voronoi),voronoi,0.373,0.451,60.0,"range midpoint, threshold or estimate",yes,stryker-tritanium-c-anterior-cervical-cage stryker-tritanium-pl-cage stryker-tritanium-tl-curved-cage stryker-tritanium-x-expandable-cage
 Smith+Nephew CONCELOC (Voronoi),voronoi,0.179,0.429,79.9,"range midpoint, threshold or estimate",no,smith-nephew-legion-conceloc-porous-tibia-baseplate-and-patella smith-nephew-redapt-conceloc-porous-acetabular-shell-and-augments
+army-medical-university-3d-printed-porous-tantalum-acetabular-buttress-and-cones,octet,0.35,0.406,50.5,"range midpoint, threshold or estimate",no,army-medical-university-3d-printed-porous-tantalum-acetabular-buttress-and-cones
 K2M Cascadia (cubic),cubic,0.19,0.399,70.1,"range midpoint, threshold or estimate",yes,k2m-cascadia-an-3d-interbody k2m-cascadia-lateral-3d-interbody k2m-cascadia-tl-3d-interbody
 Stryker Trident II Tritanium (Voronoi),voronoi,0.349,0.359,53.6,stated,yes,stryker-trident-ii-tritanium-acetabular-shell
 Globus HEDRON (Voronoi),voronoi,0.178,0.301,70.1,"range midpoint, threshold or estimate",yes,globus-hedron-a-ia-alif-spacers globus-hedron-c-ic-l-cervical-lateral globus-hedron-t-p-lumbar-spacers

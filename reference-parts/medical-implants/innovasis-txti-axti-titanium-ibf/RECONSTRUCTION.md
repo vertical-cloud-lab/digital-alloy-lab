@@ -73,3 +73,11 @@ The whole part does not fit FT-1 at full size; the largest scale that fits is 0.
 ## Regulatory route
 
 - Regulator: FDA 510(k) K182139 (2019-06); K183064 (2019-06); K201614 (2020-07); K212967 (2021-10) and 1 more
+
+## FT-1 pieces cut from this model
+
+Cut by [`../make_print_sections.py`](../make_print_sections.py); the STL and STEP files are in the release zip, and each piece's `.json` beside its preview records the fit.
+
+| Piece | Size (mm) | Bed | What it tests |
+|---|---|---|---|
+| `print/lower-slab-11mm.stl` ([preview](print/lower-slab-11mm.png)) | 36 x 27 x 10.9 | T3 | the lower 10.9 mm of the part at full size, cut flat: its lower endplate teeth, graft window and walls |

@@ -68,3 +68,11 @@ The whole part does not fit FT-1 at full size; the largest scale that fits is 0.
 ## Regulatory route
 
 - Regulator: FDA 510(k) K223024 (2023-03-07); K223421 (2023-09-20); K241811 (2025-03-13)
+
+## FT-1 pieces cut from this model
+
+Cut by [`../make_print_sections.py`](../make_print_sections.py); the STL and STEP files are in the release zip, and each piece's `.json` beside its preview records the fit.
+
+| Piece | Size (mm) | Bed | What it tests |
+|---|---|---|---|
+| `print/one-slot-15mm.stl` ([preview](print/one-slot-15mm.png)) | 20.4 x 9.9 x 14.9 | D40 | one flanged saw slot with about 10 mm of strip on each side, cut off just above the lip: checks that the 1.0 mm slot stays open |

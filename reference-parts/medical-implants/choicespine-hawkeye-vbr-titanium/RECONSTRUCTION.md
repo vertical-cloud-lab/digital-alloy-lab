@@ -74,3 +74,11 @@ The whole part does not fit FT-1 at full size; the largest scale that fits is 0.
 ## Regulatory route
 
 - Regulator: FDA 510(k) K171686 (2017-09-15); K183588 (2019-03-06)
+
+## FT-1 pieces cut from this model
+
+Cut by [`../make_print_sections.py`](../make_print_sections.py); the STL and STEP files are in the release zip, and each piece's `.json` beside its preview records the fit.
+
+| Piece | Size (mm) | Bed | What it tests |
+|---|---|---|---|
+| `print/end-slice-15mm.stl` ([preview](print/end-slice-15mm.png)) | 16 x 14 x 14.8 | D40 | a 14.9 mm end slice of the vertebral body replacement at full size: the serrated end face and one row of windows |

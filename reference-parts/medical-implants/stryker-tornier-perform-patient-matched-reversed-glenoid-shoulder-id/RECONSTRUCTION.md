@@ -81,3 +81,11 @@ The whole part does not fit FT-1 at full size; the largest scale that fits is 0.
 ## Regulatory route
 
 - Regulator: FDA 510(k) K211359 (2021-11-12); K241491 (2024-10-10)
+
+## FT-1 pieces cut from this model
+
+Cut by [`../make_print_sections.py`](../make_print_sections.py); the STL and STEP files are in the release zip, and each piece's `.json` beside its preview records the fit.
+
+| Piece | Size (mm) | Bed | What it tests |
+|---|---|---|---|
+| `print/plate-and-augment-15mm.stl` ([preview](print/plate-and-augment-15mm.png)) | 25 x 25 x 14.7 | D40 | the baseplate with its patient-matched augment and the first 4.3 mm of the post, at full size |

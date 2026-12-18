@@ -70,3 +70,11 @@ The whole part does not fit FT-1 at full size; the largest scale that fits is 0.
 ## Regulatory route
 
 - Regulator: FDA 510(k) K232595 (2023-11-28); K241482 (2024-07-22)
+
+## FT-1 pieces cut from this model
+
+Cut by [`../make_print_sections.py`](../make_print_sections.py); the STL and STEP files are in the release zip, and each piece's `.json` beside its preview records the fit.
+
+| Piece | Size (mm) | Bed | What it tests |
+|---|---|---|---|
+| `print/tray-and-stem-root-11mm.stl` ([preview](print/tray-and-stem-root-11mm.png)) | 28 x 38 x 10.8 | T3 | the tibial tray with the root of its stem at full size |

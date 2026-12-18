@@ -85,3 +85,11 @@ The outer envelope above is the reconstruction; the porous structure is represen
 - Modeled: cell 1.3 x 2.25 x 1.3 mm, strut 0.438 mm (cell size from the sourced pore size, strut diameter from the sourced porosity)
 - Computed on the model: porosity 70.9 %, pore size 841 um (mean local thickness), largest sphere 1066 um, mean void intercept 867 um
 - FT-1 coupon `print/lattice-coupon.stl` (in the release zip): [10.0, 10.0, 4.0] mm, fits full size on T3 (112 x 51 mm, 11 mm tall), D40 (39.8 mm, 15 mm tall), D25 (24.8 mm, 15 mm tall); none flagged
+
+## FT-1 pieces cut from this model
+
+Cut by [`../make_print_sections.py`](../make_print_sections.py); the STL and STEP files are in the release zip, and each piece's `.json` beside its preview records the fit.
+
+| Piece | Size (mm) | Bed | What it tests |
+|---|---|---|---|
+| `print/plate-and-peg-root-11mm.stl` ([preview](print/plate-and-peg-root-11mm.png)) | 27 x 27 x 10.9 | D40 | the whole baseplate at full size with the root 6.9 mm of its central peg |

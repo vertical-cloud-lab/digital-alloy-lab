@@ -1,7 +1,7 @@
 slug: nvision-trigon-ti-stand-alone-wedge-fixation-system
 part: Nvision Trigon Ti stand-alone Cotton wedge, 16 x 16 mm, 8 mm (AM titanium)
 catalog_id: nvision-trigon-ti-stand-alone-wedge-fixation-system
-generated_utc: '2026-12-18T00:12:38Z'
+generated_utc: '2026-12-18T00:15:37Z'
 fidelity:
   grade: D
   reason: S1 states only footprint and thickness ranges and the screw size; the modeled size is the smallest stated
@@ -19,6 +19,14 @@ sources:
     license: US-gov public record
     used_for: '510(k) summary: AM titanium with an organized lattice; footprints 16 x 16 to 20 x 22 mm, thickness
       5-12 mm; two 2.5 mm screws 10-20 mm long; rectangular and kidney-shaped footprints'
+  S2:
+    title: 'GUDID record COP-16-16-08: Implant: 16mm x 16mm x 8mm Cotton PEEK HA Wedge (Trigon HA, the PEEK sibling)'
+    org: US FDA (GUDID, via openFDA)
+    date: 2026-12
+    url: https://api.fda.gov/device/udi.json?search=version_or_model_number:%22COP-16-16-08%22
+    license: US-gov public record
+    used_for: 'supporting only: the Trigon family lists a 16 x 16 x 8 mm Cotton size (length 16, width 16, depth
+      8 mm) for its PEEK HA wedge; GUDID has no Trigon Ti wedge records, so the Ti size is not confirmed'
 dimensions:
   L:
     value: 16.0
@@ -33,7 +41,8 @@ dimensions:
   t_big:
     value: 8.0
     unit: mm
-    source: 'est.: a thickness inside S1''s stated 5-12 mm range, a mid Cotton correction'
+    source: 'est.: a thickness inside S1''s stated 5-12 mm range; the PEEK HA sibling has a 16 x 16 x 8 mm Cotton
+      size (S2)'
     uncertainty: +-3
   t_small:
     value: 2.0

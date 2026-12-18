@@ -1,7 +1,9 @@
 """Cut the FT-1 print pieces for the parts in PRINT_FIRST.md out of their reconstructions.
 
 Copied from vertical-cloud-lab/aerospace-am-reference-parts at commit 561a5fa56a93718f6a9e7147e54f46e1080f60ee;
-only the SECTIONS table is this field's (medical implants). The code below it is unchanged.
+only the SECTIONS table is this field's (medical implants). The code below it has one change (issue 579): a
+piece whose mesh is still open after the repair is tessellated again at other tolerances (half, then 2x and 5x),
+which closes the sphere seams some cup cuts leave open.
 
     python make_print_sections.py <slug> [<slug> ...]     (CadQuery env; one part per call keeps memory bounded)
 
@@ -346,6 +348,122 @@ SECTIONS = {
         ("lower-slab-11mm", "box", dict(x0=-18.0, x1=18.0, y0=-14.5, y1=14.5, z0=-7.59, z1=3.41), 1.0,
          'the lower 10.9 mm of the part at full size, cut flat: its lower endplate teeth, graft window and walls'),
     ],
+    "restor3d-veritas-reverse-shoulder-system": [
+        ("plate-and-post-root-15mm", "box", dict(x0=-14.5, x1=14.5, y0=-14.5, y1=14.5, z0=-5.7, z1=9.1), 1.0,
+         "the baseplate at full size with its central boss and the first 5.7 mm of the post, printed bone face down: the plate's screw seats and the post's root"),
+    ],
+    "stryker-tornier-perform-reversed-glenoid-adaptis": [
+        ("baseplate", "box", dict(x0=-13.0, x1=13.0, y0=-13.0, y1=13.0, z0=0.01, z1=5.1), 1.0,
+         'the 25 mm baseplate alone at full size, bone face down: its screw holes and the central socket the post loads into'),
+        ("post", "box", dict(x0=-4.5, x1=4.5, y0=-4.5, y1=4.5, z0=-15.1, z1=-0.01), 1.0,
+         'the 15 mm press-fit post alone at full size, lying on its side'),
+    ],
+    "stryker-tornier-perform-patient-matched-reversed-glenoid-shoulder-id": [
+        ("plate-and-augment-15mm", "box", dict(x0=-13.0, x1=13.0, y0=-13.0, y1=13.0, z0=-10.7, z1=4.1), 1.0,
+         'the baseplate with its patient-matched augment and the first 4.3 mm of the post, at full size'),
+    ],
+    "materialise-glenius-personalized-glenoid-implant": [
+        ("plate-and-augment-top-15mm", "box", dict(x0=-15.0, x1=15.0, y0=-15.0, y1=15.0, z0=-7.2, z1=7.6), 1.0,
+         'the plate, its boss and the upper half of the patient-matched augment at full size: the angled screw tunnels'),
+    ],
+    "depuy-synthes-inhance-ignite-stemless-humeral-implant": [
+        ("collar-and-crown-15mm", "box", dict(x0=-14.5, x1=14.5, y0=-14.5, y1=14.5, z0=-14.7, z1=0.1), 1.0,
+         "the implant at full size without the last 1.8 mm of the crown's tip, collar down: the windowed crown and the taper hub"),
+    ],
+    "exactech-equinoxe-stemless-humeral-component": [
+        ("collar-cage-and-fins-15mm", "box", dict(x0=-15.5, x1=15.5, y0=-15.5, y1=15.5, z0=-14.7, z1=0.1), 1.0,
+         "the implant at full size without the last 2.3 mm of its tip, collar down: the cage's windows and the four fins"),
+    ],
+    "stryker-tornier-perform-humeral-stemless-nucleus": [
+        ("collar-and-fins-15mm", "box", dict(x0=-14.5, x1=14.5, y0=-14.5, y1=14.5, z0=-14.7, z1=0.1), 1.0,
+         'the implant at full size without the last 3.3 mm of its tip, collar down: the four windowed fins as thin walls'),
+    ],
+    "ak-medical-3d-printed-pelvic-defect-matching-prosthesis": [
+        ("pole-cap-36mm", "cyl", dict(r=17.85, z0=-26.13, z1=-10.93), 1.0,
+         POLE),
+        ("iliac-flange", "box", dict(x0=-15.5, x1=15.5, y0=65.8, y1=100.1, z0=-5.1, z1=-1.9), 1.0,
+         'the iliac flange at full size, cut off where it leaves the body and laid flat: a 3 mm plate with its screw holes'),
+    ],
+    "exactech-vantage-3d-tibial-plates": [
+        ("plate-and-cage-root-11mm", "box", dict(x0=-13.0, x1=13.0, y0=-17.0, y1=17.0, z0=-5.6, z1=5.0), 1.0,
+         "the tibial plate at full size with the first 5 mm of its central cage, bearing rails down: the plate's porous bone face and the cage's windows"),
+    ],
+    "restor3d-axiom-psr-titanium-resection-guides": [
+        ("slot-slab-10mm", "box", dict(x0=-23.0, x1=23.0, y0=-0.5, y1=15.5, z0=8.3, z1=18.3), 1.0,
+         'a 10 mm slab of the guide through the horizontal saw slot, lying on its cut face: the 1.3 mm slot and the pin holes'),
+    ],
+    "medcad-accuplan-accustride-titanium-psi-guides": [
+        ("one-slot-15mm", "box", dict(x0=2.0, x1=22.9, y0=25.7, y1=44.2, z0=0.1, z1=15.1), 1.0,
+         'one flanged saw slot with about 10 mm of strip on each side, cut off just above the lip: checks that the 1.0 mm slot stays open'),
+    ],
+    "globus-actify-3d-total-knee-tibial-tray": [
+        ("tray-and-keel-root-11mm", "box", dict(x0=-35.5, x1=35.5, y0=-22.7, y1=23.5, z0=-7.9, z1=3.1), 1.0,
+         TRAY.format(7.9)),
+    ],
+    "maxx-freedom-porous-tibial-base-plate": [
+        ("tray-and-keel-root-11mm", "box", dict(x0=-35.5, x1=35.5, y0=-27.6, y1=19.2, z0=-7.9, z1=3.1), 1.0,
+         TRAY.format(7.9)),
+    ],
+    "limacorporate-physica-tt-tibial-plate": [
+        ("tray-and-keel-root-11mm", "box", dict(x0=-35.5, x1=35.5, y0=-22.7, y1=23.5, z0=-7.9, z1=3.1), 1.0,
+         TRAY.format(7.9)),
+    ],
+    "abonisi-knee-prosthesis-system-3d-printed": [
+        ("tray-and-keel-root-11mm", "box", dict(x0=-35.5, x1=35.5, y0=-22.7, y1=23.5, z0=-7.9, z1=3.1), 1.0,
+         TRAY.format(7.9)),
+    ],
+    "optimotion-blue-total-knee-am-porous-tibial-baseplate-and-patella": [
+        ("tray-and-keel-root-11mm", "box", dict(x0=-36.0, x1=36.0, y0=-23.1, y1=23.7, z0=-7.9, z1=3.1), 1.0,
+         TRAY.format(7.9)),
+    ],
+    "naton-additive-manufacturing-matching-knee-prosthesis": [
+        ("lower-slab-11mm", "box", dict(x0=-33.0, x1=33.0, y0=-23.1, y1=23.7, z0=-9.4, z1=1.5), 1.0,
+         "the lowest 10.9 mm of the femoral component as modeled, at full size, cut flat and trimmed to the T3 plate: the condyles' outer surface and the bone face behind it"),
+    ],
+    "maxx-freedom-metaphyseal-cones": [
+        ("ring-slice-11mm", "box", dict(x0=-12.0, x1=12.0, y0=-15.0, y1=15.0, z0=-0.1, z1=10.8), 1.0,
+         "the cone's bottom 10.9 mm at full size: the porous wall on its dense inner skin, cut flat on both faces"),
+    ],
+    "depuy-synthes-attune-revision-cones-affixium-3dp": [
+        ("ring-slice-11mm", "box", dict(x0=-17.5, x1=17.5, y0=-17.5, y1=17.5, z0=-0.1, z1=10.8), 1.0,
+         "the cone's bottom 10.9 mm at full size: the porous wall on its dense inner skin, cut flat on both faces"),
+    ],
+    "enovis-empowr-revision-knee-symmetric-tt-cones": [
+        ("ring-slice-11mm", "box", dict(x0=-22.5, x1=22.5, y0=-17.5, y1=17.5, z0=-0.1, z1=10.8), 1.0,
+         "the cone's bottom 10.9 mm at full size: the porous wall on its dense inner skin, cut flat on both faces"),
+    ],
+    "ortho-development-bks-revision-trabecular-tibial-cone-augments": [
+        ("lower-slab-11mm", "box", dict(x0=-27.0, x1=27.0, y0=-16.8, y1=16.8, z0=-0.1, z1=10.8), 1.0,
+         "the augment's lower 10.9 mm at full size, cut flat: its porous walls and the central cone opening"),
+    ],
+    "army-medical-university-3d-printed-porous-tantalum-acetabular-buttress-and-cones": [
+        ("lower-slab-11mm", "box", dict(x0=-35.5, x1=35.5, y0=7.5, y1=44.5, z0=-26.1, z1=-15.2), 1.0,
+         "the buttress's lower 10.9 mm at full size, cut flat: its porous body and the screw holes through it"),
+    ],
+    "zhejiang-xiangya-patient-specific-3d-printed-porous-tantalum-blocks": [
+        ("lower-slab-11mm", "box", dict(x0=-23.0, x1=23.0, y0=-0.5, y1=34.9, z0=-0.1, z1=10.8), 1.0,
+         "the block's lower 10.9 mm at full size, cut flat: its porous body, the cup seat's edge and the screw holes"),
+    ],
+    "kyocera-renovis-tesera-t3-acetabular-shell": [
+        ("pole-cap-36mm", "cyl", dict(r=17.85, z0=-26.9, z1=-11.95), 1.0,
+         POLE),
+    ],
+    "microport-prime-dynasty-am-acetabular-shells": [
+        ("pole-cap-36mm", "cyl", dict(r=17.85, z0=-27.9, z1=-12.95), 1.0,
+         POLE),
+    ],
+    "corentec-bencox-mirabo-z-cup-cortinium": [
+        ("pole-cap-36mm", "cyl", dict(r=17.85, z0=-26.1, z1=-11.15), 1.0,
+         POLE),
+    ],
+    "permedica-jump-system-traser-acetabular-cup": [
+        ("pole-cap-36mm", "cyl", dict(r=17.85, z0=-25.9, z1=-10.95), 1.0,
+         POLE),
+    ],
+    "dalian-zhongshan-3d-printed-porous-tantalum-integrated-acetabular-prosthesis": [
+        ("pole-cap-36mm", "cyl", dict(r=17.85, z0=-25.1, z1=-10.15), 1.0,
+         POLE),
+    ],
 }
 
 
@@ -382,15 +500,19 @@ def main(slugs):
             cq.exporters.export(piece, str(step))
             bb = piece.val().BoundingBox()
             tol = max(0.01, max(bb.xlen, bb.ylen, bb.zlen) / 4000)
-            cq.exporters.export(piece, str(stl), tolerance=tol, angularTolerance=0.15)
-            m = trimesh.load(stl, force="mesh")
-            if not m.is_watertight:  # fillets meeting at a point can leave zero-area triangles; drop them
-                m.merge_vertices()
-                m.update_faces(m.nondegenerate_faces(height=1e-9))
-                m.remove_unreferenced_vertices()
-                m.merge_vertices()
+            # issue 579: a sphere seam can stay open at one tolerance and close at another
+            for k, ang in ((1, 0.15), (0.5, 0.1), (2, 0.2), (5, 0.3)):
+                cq.exporters.export(piece, str(stl), tolerance=k * tol, angularTolerance=ang)
+                m = trimesh.load(stl, force="mesh")
+                if not m.is_watertight:  # fillets meeting at a point can leave zero-area triangles; drop them
+                    m.merge_vertices()
+                    m.update_faces(m.nondegenerate_faces(height=1e-9))
+                    m.remove_unreferenced_vertices()
+                    m.merge_vertices()
+                    if m.is_watertight:
+                        m.export(stl)
                 if m.is_watertight:
-                    m.export(stl)
+                    break
             fit = ft1_fit(m.vertices, mw * scale if mw else None, mh * scale if mh else None)
             img, _ = _vtk_render(stl, (1.0, -1.2, 0.9), size=(520, 420))
             import matplotlib

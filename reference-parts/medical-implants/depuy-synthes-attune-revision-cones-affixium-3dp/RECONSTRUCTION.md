@@ -63,3 +63,11 @@ The whole part does not fit FT-1 at full size; the largest scale that fits is 0.
 ## Regulatory route
 
 - Regulator: FDA 510(k) K212746 (2022-10-17); K230295 (2023-03-10)
+
+## FT-1 pieces cut from this model
+
+Cut by [`../make_print_sections.py`](../make_print_sections.py); the STL and STEP files are in the release zip, and each piece's `.json` beside its preview records the fit.
+
+| Piece | Size (mm) | Bed | What it tests |
+|---|---|---|---|
+| `print/ring-slice-11mm.stl` ([preview](print/ring-slice-11mm.png)) | 30 x 30 x 10.8 | D40 | the cone's bottom 10.9 mm at full size: the porous wall on its dense inner skin, cut flat on both faces |

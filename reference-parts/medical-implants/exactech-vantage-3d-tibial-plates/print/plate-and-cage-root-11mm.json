@@ -1,0 +1,30 @@
+{
+ "slug": "exactech-vantage-3d-tibial-plates",
+ "piece": "plate-and-cage-root-11mm",
+ "scale": 1.0,
+ "tests": "the tibial plate at full size with the first 5 mm of its central cage, bearing rails down: the plate's porous bone face and the cage's windows",
+ "extent_mm": [
+  25.0,
+  33.0,
+  10.5
+ ],
+ "volume_mm3": 3470.5,
+ "watertight": true,
+ "ft1_verdict": "fits full size on T3 (112 x 51 mm, 11 mm tall)",
+ "ft1_best_bed": "T3 (112 x 51 mm, 11 mm tall)",
+ "fits_full_size_on": [
+  "T3 (112 x 51 mm, 11 mm tall)"
+ ],
+ "fine_features": [
+  "none flagged"
+ ],
+ "cut": {
+  "kind": "box",
+  "x0": -13.0,
+  "x1": 13.0,
+  "y0": -17.0,
+  "y1": 17.0,
+  "z0": -5.6,
+  "z1": 5.0
+ }
+}

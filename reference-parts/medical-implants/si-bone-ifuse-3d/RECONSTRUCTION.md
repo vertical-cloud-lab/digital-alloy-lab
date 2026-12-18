@@ -83,3 +83,11 @@ The outer envelope above is the reconstruction; the porous structure is represen
 - Modeled: cell 0.68 x 0.68 x 0.68 mm, strut 0.16 mm (cell size from the sourced pore size, strut diameter from the sourced porosity)
 - Computed on the model: porosity 57.8 %, pore size 299 um (mean local thickness), largest sphere 379 um, mean void intercept 239 um
 - FT-1 coupon `print/lattice-coupon.stl` (in the release zip): [8.0, 8.0, 2.75] mm, fits full size on T3 (112 x 51 mm, 11 mm tall), D40 (39.8 mm, 15 mm tall), D25 (24.8 mm, 15 mm tall); smallest wall 0.16 mm full size: BELOW FT-1's resolution (< 0.2 mm, est.); smallest channel/hole 0.299 mm full size: BELOW FT-1's resolution (< 0.4 mm, est.)
+
+## FT-1 pieces cut from this model
+
+Cut by [`../make_print_sections.py`](../make_print_sections.py); the STL and STEP files are in the release zip, and each piece's `.json` beside its preview records the fit.
+
+| Piece | Size (mm) | Bed | What it tests |
+|---|---|---|---|
+| `print/whole-part.stl` ([preview](print/whole-part.png)) | 10.7 x 9.5 x 45 | T3 | the whole implant at full size, lying on a flat face: the triangular rod, its porous skin and cannulation |

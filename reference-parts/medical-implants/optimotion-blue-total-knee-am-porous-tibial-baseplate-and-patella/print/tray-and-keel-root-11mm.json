@@ -1,0 +1,30 @@
+{
+ "slug": "optimotion-blue-total-knee-am-porous-tibial-baseplate-and-patella",
+ "piece": "tray-and-keel-root-11mm",
+ "scale": 1.0,
+ "tests": "the whole tray at full size with the root 7.9 mm of its keel and pegs (cut flat there): the plate, its porous underside and the junction where the keel meets the plate",
+ "extent_mm": [
+  71.0,
+  46.4,
+  10.9
+ ],
+ "volume_mm3": 11991.1,
+ "watertight": true,
+ "ft1_verdict": "fits full size on T3 (112 x 51 mm, 11 mm tall)",
+ "ft1_best_bed": "T3 (112 x 51 mm, 11 mm tall)",
+ "fits_full_size_on": [
+  "T3 (112 x 51 mm, 11 mm tall)"
+ ],
+ "fine_features": [
+  "none flagged"
+ ],
+ "cut": {
+  "kind": "box",
+  "x0": -36.0,
+  "x1": 36.0,
+  "y0": -23.1,
+  "y1": 23.7,
+  "z0": -7.9,
+  "z1": 3.1
+ }
+}

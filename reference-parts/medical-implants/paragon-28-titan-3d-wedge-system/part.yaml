@@ -1,7 +1,7 @@
 slug: paragon-28-titan-3d-wedge-system
 part: Paragon 28 TITAN 3-D Wedge, Cotton 6 mm (P03-COT-1006-S; AM Ti-6Al-4V)
 catalog_id: paragon-28-titan-3d-wedge-system
-generated_utc: '2026-12-17T23:52:36Z'
+generated_utc: '2026-12-18T00:15:33Z'
 fidelity:
   grade: D
   reason: only the 6 mm correction height is stated (S4); the footprint is a typical medial-cuneiform size and the
@@ -32,7 +32,8 @@ sources:
     date: 2026-02
     url: https://paragon28.com/app/uploads/2026/02/P03-STG-1001_RevF_TITAN3DWedgeSystem_STG_CEMarked.pdf
     license: copyrighted, cited only
-    used_for: 'technique guide: Cotton 5-8 mm and Evans 6-12 mm corrections, screw passed through the opening'
+    used_for: 'technique guide: Cotton 5-8 mm and Evans 6-12 mm corrections; smooth back, spikes, tapered nose and
+      an alignment hole on the Cotton wedge; the Evans opening lies between two legs and passes the screw'
   S4:
     title: GUDID records for TITAN 3-D Wedge System (openFDA UDI API)
     org: US FDA / NLM GUDID
@@ -88,8 +89,29 @@ dimensions:
   slot_l:
     value: 9.0
     unit: mm
-    source: 'est.: opening length from the plantar end, about half the depth (S2 photo shows two legs)'
+    source: 'est.: opening length from the plantar end, about half the depth (S3 p. 15 places the Evans wedge''s
+      opening between two legs; the Cotton''s is drawn the same way)'
     uncertainty: +-3
+  thread_d:
+    value: 2.5
+    unit: mm
+    source: 'est.: threaded hole in the back face for the inserter''s threaded post (S2 p. 3; size not stated)'
+    uncertainty: +-0.5
+  thread_depth:
+    value: 4.0
+    unit: mm
+    source: est.
+    uncertainty: +-1.5
+  align_d:
+    value: 1.5
+    unit: mm
+    source: 'est.: alignment hole for the inserter''s alignment pin (S3 labels it; size not stated)'
+    uncertainty: +-0.5
+  align_y:
+    value: 4.0
+    unit: mm
+    source: 'est.: alignment hole offset from the threaded hole'
+    uncertainty: +-1.5
   corner_r:
     value: 2.0
     unit: mm
@@ -108,26 +130,29 @@ dimensions:
 plausible_features:
 - 18 x 14 mm footprint
 - thin-end height
-- opening size
+- opening size and its open plantar end
 - spike size and pitch
+- inserter thread and alignment hole sizes
 - the open scaffold is drawn solid in the envelope
 pins_down:
 - Cotton wedge, 6 mm correction (S4)
-- taper, spikes on both faces, smooth back face, central screw opening for a 3.5 or 4.0 mm screw (S2, S3)
+- taper, spikes on both faces, smooth back face, tapered nose, central screw opening for a 3.5 or 4.0 mm screw,
+  alignment hole, inserter threaded onto the back (S2, S3)
 - Ti-6Al-4V per ASTM F2924 (S1)
 still_guessed:
 - footprint and thin-end height
+- whether the Cotton's opening is open at the nose like the Evans's or a closed window
 - the scaffold's cell, strut and pore sizes (not published)
 model:
   bbox_mm:
   - 18.0
   - 14.0
   - 6.0
-  volume_mm3: 664.3
+  volume_mm3: 640.3
   valid_solid: true
-  mass_g_in_original_material: 2.9
-  mass_g_in_AlSi10Mg: 1.8
-  stl_triangles: 1124
+  mass_g_in_original_material: 2.8
+  mass_g_in_AlSi10Mg: 1.7
+  stl_triangles: 1628
 ft1:
   beds:
     T3 (112 x 51 mm, 11 mm tall):

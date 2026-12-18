@@ -77,3 +77,12 @@ The whole part does not fit FT-1 at full size; the largest scale that fits is 0.
 ## Regulatory route
 
 - Regulator: FDA 510(k) K161742 (2016-11-15); K183696 (2019-01-30); K260102 (2026-06-12)
+
+## FT-1 pieces cut from this model
+
+Cut by [`../make_print_sections.py`](../make_print_sections.py); the STL and STEP files are in the release zip, and each piece's `.json` beside its preview records the fit.
+
+| Piece | Size (mm) | Bed | What it tests |
+|---|---|---|---|
+| `print/baseplate.stl` ([preview](print/baseplate.png)) | 25 x 25 x 5 | T3 | the 25 mm baseplate alone at full size, bone face down: its screw holes and the central socket the post loads into |
+| `print/post.stl` ([preview](print/post.png)) | 8 x 8 x 15 | D40 | the 15 mm press-fit post alone at full size, lying on its side |

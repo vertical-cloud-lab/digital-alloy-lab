@@ -62,7 +62,7 @@ medlib.acetabular_shell with the 1 mm lattice (S1) on an estimated 3 mm solid sh
   - D40 (39.8 mm, 15 mm tall): largest scale 0.581 (up axis z, height 25.8 mm)
   - D25 (24.8 mm, 15 mm tall): largest scale 0.385 (up axis z, height 25.8 mm)
 - Fine features: smallest wall 0.3 mm full size: near FT-1's resolution (< 0.4 mm, est.); smallest wall 0.174 mm at 0.581 scale: BELOW FT-1's resolution (< 0.2 mm, est.); smallest channel/hole 0.5 mm full size: near FT-1's resolution (< 0.8 mm, est.); smallest channel/hole 0.291 mm at 0.581 scale: BELOW FT-1's resolution (< 0.4 mm, est.)
-- Full-size section that fits: the polar cap inside a 35.8 mm circle (about 13 mm tall, with the flat and the apical hole) fits D40 at full size
+- Full-size section that fits: the polar cap inside a 35.8 mm circle (about 11 mm tall, with the flat and the apical hole) fits D40 at full size
 
 ## Printing it on FT-1
 
@@ -85,3 +85,11 @@ The outer envelope above is the reconstruction; the porous structure is represen
 - Modeled: cell 1.94 x 1.94 x 1.94 mm, strut 0.297 mm (cell size from the sourced pore size, strut diameter from the sourced porosity)
 - Computed on the model: porosity 70.1 %, pore size 500 um (mean local thickness), largest sphere 884 um, mean void intercept 851 um
 - FT-1 coupon `print/lattice-coupon.stl` (in the release zip): [8.0, 8.0, 4.0] mm, fits full size on T3 (112 x 51 mm, 11 mm tall), D40 (39.8 mm, 15 mm tall), D25 (24.8 mm, 15 mm tall); smallest wall 0.297 mm full size: near FT-1's resolution (< 0.4 mm, est.); smallest channel/hole 0.5 mm full size: near FT-1's resolution (< 0.8 mm, est.)
+
+## FT-1 pieces cut from this model
+
+Cut by [`../make_print_sections.py`](../make_print_sections.py); the STL and STEP files are in the release zip, and each piece's `.json` beside its preview records the fit.
+
+| Piece | Size (mm) | Bed | What it tests |
+|---|---|---|---|
+| `print/pole-cap-36mm.stl` ([preview](print/pole-cap-36mm.png)) | 35.7 x 35.7 x 11.3 | D40 | the polar cap at full size, inside a 35.7 mm circle and 14.9 mm tall: the dome's porous outer layer on the dense wall, the apical hole and the edges of the nearest screw holes |

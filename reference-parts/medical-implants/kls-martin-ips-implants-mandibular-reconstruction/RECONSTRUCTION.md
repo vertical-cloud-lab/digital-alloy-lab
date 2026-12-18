@@ -63,3 +63,11 @@ The whole part fits FT-1 at full size on T3 (112 x 51 mm, 11 mm tall). Lay it fl
 ## Regulatory route
 
 - Regulator: FDA 510(k) K163579 (2017-11-21)
+
+## FT-1 pieces cut from this model
+
+Cut by [`../make_print_sections.py`](../make_print_sections.py); the STL and STEP files are in the release zip, and each piece's `.json` beside its preview records the fit.
+
+| Piece | Size (mm) | Bed | What it tests |
+|---|---|---|---|
+| `print/whole-part.stl` ([preview](print/whole-part.png)) | 86.4 x 28.5 x 2.5 | T3 | the whole plate at full size, flat: 2.5 mm bar, screw holes and the curved outline |

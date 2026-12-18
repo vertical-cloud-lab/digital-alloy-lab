@@ -2,14 +2,16 @@
 "fits full size" when nothing fits, or "too long", "too tall" or "does not fit" when the whole part fits. It reads
 the "Printing it on FT-1" section of each RECONSTRUCTION.md and `ft1` in part.yaml. A heuristic: read the notes too.
 
-Usage: python check_print_notes.py FIELD_DIR [slug ...]
+Usage: python check_print_notes.py [FIELD_DIR] [slug ...]   (FIELD_DIR defaults to this file's folder)
 """
 import re, sys
 from pathlib import Path
 import yaml
 
-field = Path(sys.argv[1])
-only = set(sys.argv[2:])
+args = sys.argv[1:]
+field = Path(args.pop(0)) if args and Path(args[0]).is_dir() else Path(__file__).resolve().parent
+only = set(args)
+checked = flagged = 0
 for pd in sorted(p for p in field.iterdir() if (p / "part.yaml").exists()):
     if only and pd.name not in only:
         continue
@@ -37,7 +39,10 @@ for pd in sorted(p for p in field.iterdir() if (p / "part.yaml").exists()):
         flags.append("note says it fits full size, verdict: " + str(ft.get("verdict")))
     if full and re.search(r"too (long|tall|wide|big)|does not fit|doesn't fit", low):
         flags.append("note says too big, but it fits full size on " + ", ".join(full))
+    checked += 1
     if flags:
+        flagged += 1
         print(f"{pd.name}: best {best:.3f}x, full on {full or 'none'}")
         for f in flags:
             print("   -", f)
+print(f"{checked} print notes checked, {flagged} flagged")

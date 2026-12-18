@@ -13,6 +13,7 @@ Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its 
 | Id | Source | License | Used for |
 |---|---|---|---|
 | S1 | [510(k) summary K192645, Trigon Ti Stand-Alone Wedge Fixation System](https://www.accessdata.fda.gov/cdrh_docs/pdf19/K192645.pdf) (US FDA (510(k) summary), 2019-12-23) | US-gov public record | 510(k) summary: AM titanium with an organized lattice; footprints 16 x 16 to 20 x 22 mm, thickness 5-12 mm; two 2.5 mm screws 10-20 mm long; rectangular and kidney-shaped footprints |
+| S2 | [GUDID record COP-16-16-08: Implant: 16mm x 16mm x 8mm Cotton PEEK HA Wedge (Trigon HA, the PEEK sibling)](https://api.fda.gov/device/udi.json?search=version_or_model_number:%22COP-16-16-08%22) (US FDA (GUDID, via openFDA), 2026-12) | US-gov public record | supporting only: the Trigon family lists a 16 x 16 x 8 mm Cotton size (length 16, width 16, depth 8 mm) for its PEEK HA wedge; GUDID has no Trigon Ti wedge records, so the Ti size is not confirmed |
 
 No third-party image that is not public domain or openly licensed is committed; such sources are cited above by link and figure.
 
@@ -26,7 +27,7 @@ medlib.wedge with a central graft window; two inclined 2.7 mm holes with counter
 |---|---|---|---|
 | `L` | 16 mm | S1 (stated smallest footprint, 16 x 16 mm); depth along the taper | exact |
 | `W` | 16 mm | S1 (stated smallest footprint, 16 x 16 mm) | exact |
-| `t_big` | 8 mm | est.: a thickness inside S1's stated 5-12 mm range, a mid Cotton correction | +-3 |
+| `t_big` | 8 mm | est.: a thickness inside S1's stated 5-12 mm range; the PEEK HA sibling has a 16 x 16 x 8 mm Cotton size (S2) | +-3 |
 | `t_small` | 2 mm | est.: thin end of the taper | +-1 |
 | `screw_d` | 2.5 mm | S1 (stated): 2.5 mm screws | exact |
 | `hole_d` | 2.7 mm | est.: screw clearance hole | +-0.2 |

@@ -1,7 +1,7 @@
 slug: permedica-jump-system-traser-acetabular-cup
 part: Permedica JUMP System TRASER acetabular cup, 54 mm (SLM Ti-6Al-4V with a 1 mm lattice; estimated size)
 catalog_id: permedica-jump-system-traser-acetabular-cup
-generated_utc: '2026-12-18T00:11:36Z'
+generated_utc: '2026-12-18T00:15:43Z'
 fidelity:
   grade: D
   reason: S1 describes the shape (flattened pole, three holes) and the lattice but gives no cup sizes, so the 54
@@ -134,7 +134,7 @@ files:
   step: permedica-jump-system-traser-acetabular-cup.step
   stl: permedica-jump-system-traser-acetabular-cup.stl
   render: render.png
-section_suggestion: the polar cap inside a 35.8 mm circle (about 13 mm tall, with the flat and the apical hole)
+section_suggestion: the polar cap inside a 35.8 mm circle (about 11 mm tall, with the flat and the apical hole)
   fits D40 at full size
 field:
   field: medical-implants

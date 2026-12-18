@@ -16,15 +16,25 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / "_lib"))
 from refpart import Dim, Part  # noqa: E402
 import medlib  # noqa: E402
+import refpart  # noqa: E402
 
 SLUG = HERE.name
-S = medlib.sources_from_catalog(SLUG, used_for={
-    "S1": "510(k) summary: AM titanium with an organized lattice; footprints 16 x 16 to 20 x 22 mm, thickness 5-12 mm; "
-          "two 2.5 mm screws 10-20 mm long; rectangular and kidney-shaped footprints"})
+S = medlib.sources_from_catalog(
+    SLUG,
+    used_for={"S1": "510(k) summary: AM titanium with an organized lattice; footprints 16 x 16 to 20 x 22 mm, thickness "
+                    "5-12 mm; two 2.5 mm screws 10-20 mm long; rectangular and kidney-shaped footprints"},
+    extra=(refpart.Source(
+        "S2", "GUDID record COP-16-16-08: Implant: 16mm x 16mm x 8mm Cotton PEEK HA Wedge (Trigon HA, the PEEK sibling)",
+        "US FDA (GUDID, via openFDA)", "2026-12",
+        "https://api.fda.gov/device/udi.json?search=version_or_model_number:%22COP-16-16-08%22", "US-gov public record",
+        "supporting only: the Trigon family lists a 16 x 16 x 8 mm Cotton size (length 16, width 16, depth 8 mm) for "
+        "its PEEK HA wedge; GUDID has no Trigon Ti wedge records, so the Ti size is not confirmed"),),
+)
 d = {
     "L": Dim(16.0, "S1 (stated smallest footprint, 16 x 16 mm); depth along the taper", "exact"),
     "W": Dim(16.0, "S1 (stated smallest footprint, 16 x 16 mm)", "exact"),
-    "t_big": Dim(8.0, "est.: a thickness inside S1's stated 5-12 mm range, a mid Cotton correction", "+-3"),
+    "t_big": Dim(8.0, "est.: a thickness inside S1's stated 5-12 mm range; the PEEK HA sibling has a 16 x 16 x 8 mm "
+                       "Cotton size (S2)", "+-3"),
     "t_small": Dim(2.0, "est.: thin end of the taper", "+-1"),
     "screw_d": Dim(2.5, "S1 (stated): 2.5 mm screws", "exact"),
     "hole_d": Dim(2.7, "est.: screw clearance hole", "+-0.2"),

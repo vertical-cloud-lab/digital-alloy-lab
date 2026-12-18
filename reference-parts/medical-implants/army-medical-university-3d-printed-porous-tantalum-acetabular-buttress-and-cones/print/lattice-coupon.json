@@ -2,13 +2,13 @@
  "slug": "army-medical-university-3d-printed-porous-tantalum-acetabular-buttress-and-cones",
  "piece": "lattice-coupon",
  "scale": 1.0,
- "tests": "the dodecahedron lattice at full scale (1.15 mm cell, 0.35 mm struts) on a 0.8 mm solid base",
+ "tests": "the octet lattice at full scale (1.47 mm cell, 0.35 mm struts) on a 0.8 mm solid base",
  "extent_mm": [
   8.0,
   8.0,
   4.0
  ],
- "volume_mm3": 137.2,
+ "volume_mm3": 119.0,
  "watertight": true,
  "ft1_verdict": "fits full size on T3 (112 x 51 mm, 11 mm tall), D40 (39.8 mm, 15 mm tall), D25 (24.8 mm, 15 mm tall)",
  "ft1_best_bed": "D40 (39.8 mm, 15 mm tall)",
@@ -19,7 +19,7 @@
  ],
  "fine_features": [
   "smallest wall 0.35 mm full size: near FT-1's resolution (< 0.4 mm, est.)",
-  "smallest channel/hole 0.418 mm full size: near FT-1's resolution (< 0.8 mm, est.)"
+  "smallest channel/hole 0.406 mm full size: near FT-1's resolution (< 0.8 mm, est.)"
  ],
  "cut": {
   "kind": "lattice coupon",

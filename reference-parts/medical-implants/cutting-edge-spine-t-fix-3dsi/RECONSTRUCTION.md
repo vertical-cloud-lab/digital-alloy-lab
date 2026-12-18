@@ -62,3 +62,11 @@ The whole part does not fit FT-1 at full size; the largest scale that fits is 0.
 ## Regulatory route
 
 - Regulator: FDA 510(k) K214123 (2022-06); K230689 (2023-04)
+
+## FT-1 pieces cut from this model
+
+Cut by [`../make_print_sections.py`](../make_print_sections.py); the STL and STEP files are in the release zip, and each piece's `.json` beside its preview records the fit.
+
+| Piece | Size (mm) | Bed | What it tests |
+|---|---|---|---|
+| `print/tip-end-15mm.stl` ([preview](print/tip-end-15mm.png)) | 11.5 x 11.5 x 14.9 | D40 | the leading 14.9 mm of the screw at full size, printed standing on its cut face: the tapered tip, the ring teeth and the cannula |
