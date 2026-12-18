@@ -303,8 +303,13 @@ def run():
                         return
                     tc_for(t)
                     n, f = top_face()
+                    ns = [n]
+                    if su.get("face_all"):
+                        # every face at the top (parts.py Piece.setup's face_all): MillFace's box then spans them all
+                        # (separate bosses' tops, MK-31); the largest one's box alone leaves the others standing
+                        ns = [m for m, g in up_faces() if abs(g.BoundBox.ZMax - sbb.ZMax) < 0.01]
                     op = Path.Op.MillFace.Create("Face", parentJob=job)
-                    op.Base = [(base, [n])]
+                    op.Base = [(base, ns)]
                     op.BoundaryShape = "Boundbox"
                     op.StepOver = 70
                     op.ClearEdges = True
@@ -406,12 +411,15 @@ def run():
                         # material round a boss: Adaptive outside the boss's top face, down to the face round it
                         p = rot(up, f["probe"])
                         n, face = face_at(p)
+                        # the other tops of a boss group (parts.py Piece.boss's more): every selected face is an
+                        # island of the Adaptive, so it goes round all of them (MK-31's three legs and its M6 boss)
+                        ns = [n] + [face_at(rot(up, q))[0] for q in f.get("more", [])]
                         ex = list(f["probe"])
                         ex[AXIS_I[f["axis"][1]]] = f["z_base"]
                         z_base = rot(up, ex)[2]
                         tc_for(t)
                         op = Path.Op.Adaptive.Create("Adaptive", parentJob=job)
-                        op.Base = [(base, [n])]
+                        op.Base = [(base, ns)]
                         op.Side = "Outside"
                         op.OperationType = "Clearing"
                         op.UseOutline = True

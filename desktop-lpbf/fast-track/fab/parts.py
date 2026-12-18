@@ -126,6 +126,17 @@ def slot_xy(x0, x1, y0, y1, z0, z1):
     return s.val()
 
 
+def hull2(r1, c1, r2, c2, z0, z1):
+    """the convex hull of two vertical cylinders (radius r1 at c1, r2 at c2), z0 to z1: a web joining them"""
+    (x1, y1), (x2, y2) = c1, c2
+    a = math.atan2(y2 - y1, x2 - x1)
+    th = math.acos((r1 - r2) / math.hypot(x2 - x1, y2 - y1))   # the outer tangents touch both at a +- th
+    pts = [(x + r * math.cos(a + sg * th), y + r * math.sin(a + sg * th))
+           for sg, ends in ((1, ((x1, y1, r1), (x2, y2, r2))), (-1, ((x2, y2, r2), (x1, y1, r1)))) for (x, y, r) in ends]
+    web = cq.Workplane("XY").workplane(offset=z0).polyline(pts).close().extrude(z1 - z0).val()
+    return web.fuse(cyl(r1, z0, z1, x1, y1)).fuse(cyl(r2, z0, z1, x2, y2)).clean()
+
+
 def polar(r, deg):
     a = math.radians(deg)
     return (r * math.cos(a), r * math.sin(a))
@@ -230,10 +241,14 @@ class Piece:
         self.features.append(dict(kind=kind, name=name, axis=axis, tool=tool, probe=list(probe), note=note,
                                   z_top=z_top))
 
-    def boss(self, name, probe, z_base, axis="-z", tool=2):
+    def boss(self, name, probe, z_base, axis="-z", tool=2, more=()):
         """material round a boss that stands up from a face: Adaptive outside the boss's top face (probe = a point on
-        it, part frame) down to z_base (the face round it, along the axis). The piece solid already has the boss."""
+        it, part frame) down to z_base (the face round it, along the axis). The piece solid already has the boss.
+        more = a point on each other top the same Adaptive must go round (separate bosses on one face, MK-31's legs):
+        with one probe only, the Adaptive clears every other boss down to z_base."""
         self.features.append(dict(kind="boss", name=name, axis=axis, tool=tool, probe=list(probe), z_base=z_base))
+        if more:
+            self.features[-1]["more"] = [list(q) for q in more]
 
     def opening(self, name, solid, probe, z_exit, axis="-z", tool=3):
         """a through opening (non-round): profiled round its inside. probe = a point on the entry face next to it;
@@ -251,12 +266,15 @@ class Piece:
         self.features.append(dict(kind="bore", name=name, axis=axis, tool=tool, r=r, xy=[x, y], z_top=z_top,
                                   z_bot=z_bot, finish=finish))
 
-    def setup(self, up, *, face=None, outline=None, label="", hold="", stock_note="", repeat=1):
+    def setup(self, up, *, face=None, outline=None, label="", hold="", stock_note="", repeat=1, face_all=False):
         """face: (tool, z_to) in the setup frame; outline: (tool, z_to) adaptive outside of the setup's top face;
-        repeat: the same program run this many times (an indexed feature)"""
+        repeat: the same program run this many times (an indexed feature); face_all: face every face at the top
+        (separate bosses' tops, MK-31), not only the box round the largest one"""
         n = "ABCDEFG"[len(self.setups)]
         self.setups.append(dict(name="%s_%s" % (self.pid, n), up=up, face=face, outline=outline, label=label,
                                 hold=hold, stock_note=stock_note, repeat=repeat))
+        if face_all:
+            self.setups[-1]["face_all"] = True
 
     def lathe_op(self, what, minutes):
         self.lathe.append((what, round(minutes, 2)))
@@ -3404,9 +3422,12 @@ def mk31():
     for (x, y) in legs:
         pc.solid = pc.solid.fuse(cyl(6.0, t - 0.01, H, x, y))
     pc.solid = pc.solid.fuse(cyl(5.0, t - 0.01, H, mx, 0.0)).clean()
-    pc.cam_solid = pc.solid
-    pc.boss("three legs Ø12 and the M6 boss Ø10, 22 tall: Adaptive round them to the plate's top (all four tops at "
-            "z %.0f)" % H, (legs[0][0], legs[0][1], H), t, tool=2)
+    # the 165 deg leg and the M6 boss stand 2.5 apart, too close for the 12.7 end mill to pass between them: a web
+    # joins them (their hull), one island for the Adaptive (without it the cutter leaves the gap full anyway)
+    pc.solid = pc.solid.fuse(hull2(6.0, legs[1], 5.0, (mx, 0.0), t - 0.01, H)).clean()
+    pc.boss("three legs Ø12 and the M6 boss Ø10, 22 tall, the boss joined to the 165 deg leg by a web: Adaptive "
+            "round the three islands to the plate's top (all tops at z %.0f)" % H, (legs[0][0], legs[0][1], H), t,
+            tool=2, more=[(x, y, H) for (x, y) in legs[1:]])      # each a point on one island's top (the web's: a leg)
     for bx in E["barb"]:
         pc.bore("banjo bolt head clearance Ø16 through the plate (the hex 12 heads stand 2 above it)", 8.0, bx, 0.0,
                 t, 0.0, tool=2)
@@ -3419,7 +3440,8 @@ def mk31():
              hold="vise with V or soft jaws on the bar's OD")
     pc.setup("+Z", face=(2, H), label="top up: face to height %.0f; Adaptive round the legs and the boss to z %.0f; "
              "the two Ø16 holes (helix)" % (H, t),
-             hold="soft jaws on the plate's OD (its lower 5 mm), the base on parallels")
+             hold="soft jaws on the plate's OD (its lower 5 mm at most: the Adaptive's last pass runs at z 6, out past "
+                  "the OD), the base on parallels", face_all=True)
     pc.manual.append(("saw the 2 in. piece to 31 long", 5.0))
     pc.tol += ["height %.2f +-0.05: the dump's aperture as S2's checks place it" % H,
                "the legs' and the boss's tops in one plane, parallel to the base within 0.05",
@@ -3429,9 +3451,10 @@ def mk31():
                    "inside its edge, and the bar costs less than 4 in. bar" % (2 * R, d_model, R - 42.0),
                    "the M6 x 30 flat head sits in a Ø%.0f x %.1f recess: flush under the plate it would reach %.0f mm "
                    "into the dump's M6, here %.1f" % (rd, hd, DUMP_SCREW_L - H, reach)]
-    pc.notes += ["no CAM program yet: cam.py (FreeCAD) wasn't run for it, so hours.py counts its setups, CAM and "
-                 "deburr but not its mill time (estimate: 25-40 min, mostly the Adaptive round the legs, about "
-                 "130 cm3 of chips)"]
+    pc.notes += ["CAM (issue 495): 2 setups, 8 operations in FreeCAD 1.0.2, 9.1 min by the recount; the voxel check "
+                 "removes all of blank - piece with no gouge. Its first post cut away two legs and the boss: the "
+                 "Adaptive went round only the probe's top (hence Piece.boss's more) and the facing only that top's "
+                 "box (Piece.setup's face_all)"]
     return pc
 
 

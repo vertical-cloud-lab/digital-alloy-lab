@@ -79,17 +79,17 @@
 | MK-29c | Ø25 heater plate (Ø24.8 x 24, one heater on the axis) | FT-1T3 | 1 | lathe + CNC mill | 3 / 2 | 4 (3) | 0.2 | 3.36 | 3.25 | 0.08 | 0.25 | 2.7 | **6.9** | 10.2 |
 | MK-29d | Hopper outlet inserts, 30 mm (2 blocks for the Ø40 hopper) | FT-1T3 | 2 | CNC mill | 1 / 0 | 0 (0) | 0.4 | 1.10 | 0.75 | 0.17 | 0.30 | 1.5 | **2.3** | 3.2 |
 | MK-30 | T3 overflow cup (inside 7.4 x 58 x 20.7) | FT-1T3 | 1 | CNC mill | 2 / 0 | 0 (0) | 1.3 | 1.70 | 1.50 | 0.03 | 0.25 | 1.6 | **3.5** | 5.0 |
-| MK-31 | Dump stand: Ø88.9 x 6 plate on three Ø12 x 22 legs and an M6 boss (S2's beam dump) | S2 | 1 | CNC mill | 2 / 0 | 1 (0) | 0.0 | 1.71 | 1.50 | 0.08 | 0.25 | 1.7 | **3.5** | 5.1 |
+| MK-31 | Dump stand: Ø88.9 x 6 plate on three Ø12 x 22 legs and an M6 boss (S2's beam dump) | S2 | 1 | CNC mill | 2 / 0 | 1 (0) | 9.1 | 1.71 | 1.50 | 0.24 | 0.25 | 1.9 | **3.7** | 5.3 |
 
 | State | Pieces | Low / expected / high h | Cumulative low / expected / high h | Study | Cumulative at $65/h, low / expected / high | Outsourced split, BYU h (cumulative) |
 |---|---:|---|---|---|---|---:|
 | S1 | 11 | 20.9 / 49.3 / 67.8 | 20.9 / **49.3** / 67.8 | - | $1,360 / 3,210 / 4,410 | 33.7 (33.7) |
-| S2 | 8 | 16.6 / 31.3 / 48.3 | 37.5 / **80.6** / 116.0 | - | $2,440 / 5,240 / 7,540 | 28.1 (61.7) |
-| FT-0 | 15 | 36.0 / 61.2 / 98.7 | 73.4 / **141.8** / 214.7 | 10-15 h | $4,770 / 9,220 / 13,960 | 61.2 (122.9) |
-| FT-1 | 10 | 16.1 / 33.7 / 47.2 | 89.5 / **175.5** / 262.0 | 25-40 h | $5,820 / 11,400 / 17,030 | 28.4 (151.3) |
-| FT-1T3 (after FT-1) | 22 | 44.5 / 90.3 / 139.6 | 134.1 / **265.8** / 401.5 | 40-60 h | $8,720 / 17,280 / 26,100 | 90.3 (241.7) |
-| FT-1V (after FT-1) | 14 | 32.5 / 62.9 / 91.5 | 122.1 / **238.4** / 353.4 | 30-48 h | $7,940 / 15,490 / 22,970 | 57.6 (208.9) |
-| every piece | 80 | | 166.6 / **328.7** / 493.0 | | $10,830 / 21,370 / 32,050 | 299.2 |
+| S2 | 8 | 16.7 / 31.5 / 48.5 | 37.6 / **80.8** / 116.3 | - | $2,450 / 5,250 / 7,560 | 28.2 (61.9) |
+| FT-0 | 15 | 36.0 / 61.2 / 98.7 | 73.6 / **141.9** / 214.9 | 10-15 h | $4,780 / 9,230 / 13,970 | 61.2 (123.1) |
+| FT-1 | 10 | 16.1 / 33.7 / 47.2 | 89.7 / **175.6** / 262.2 | 25-40 h | $5,830 / 11,420 / 17,040 | 28.4 (151.5) |
+| FT-1T3 (after FT-1) | 22 | 44.5 / 90.3 / 139.6 | 134.2 / **265.9** / 401.8 | 40-60 h | $8,730 / 17,290 / 26,110 | 90.3 (241.8) |
+| FT-1V (after FT-1) | 14 | 32.5 / 62.9 / 91.5 | 122.2 / **238.5** / 353.6 | 30-48 h | $7,950 / 15,510 / 22,990 | 57.6 (209.1) |
+| every piece | 80 | | 166.8 / **328.9** / 493.2 | | $10,840 / 21,380 / 32,060 | 299.4 |
 
 FT-1T3 and FT-1V each build on FT-1, so their cumulative figures do not include each other. Outside work (not in the hours): MK-24: wire EDM, outside: the 112.2 x 51.2 R5 bore (318 mm of path) and the 5 x 57 overflow slot (124 mm) through 40 mm of 6061, rough and two skims, $350-1,250, 6-16 working days (estimate, no shop asked: wire time from PR 339 §4.1 (FT-1T's 112.2 x 34.2 bore, 3-5 h) scaled by the cut length (x 1.56, same 40 mm); cost parts.csv F1e's $250-900 for the bore scaled by the cut area (x 1.39 with the slot); lead time fast_track.py's 6-16 working days).
 
@@ -98,9 +98,9 @@ Round 3, the reviewed case (review-r3.md section 4 per piece; programs fixed and
 | State | Mill / lathe setups (cumulative) | Machinist, cumulative h | Machinist and student, cumulative h | The set's low / expected / high, cumulative h |
 |---|---|---|---|---|
 | S1 | 24 / 0 | 29.4-37.5 | 34.9-47.3 | 20.9 / 49.3 / 67.8 |
-| S2 | 38 / 2 | 50.2-64.0 | 60.2-81.8 | 37.5 / 80.6 / 116.0 |
-| FT-0 | 59 / 15 | 96.9-130.4 | 119.1-173.5 | 73.4 / 141.8 / 214.7 |
-| FT-1 | 76 / 15 | 118.3-157.9 | 143.9-207.2 | 89.5 / 175.5 / 262.0 |
-| FT-1T3 | 116 / 27 | 177.3-237.1 | 215.9-311.5 | 134.1 / 265.8 / 401.5 |
-| FT-1V | 100 / 21 | 161.9-216.5 | 198.1-286.3 | 122.1 / 238.4 / 353.4 |
+| S2 | 38 / 2 | 50.3-64.2 | 60.4-82.0 | 37.6 / 80.8 / 116.3 |
+| FT-0 | 59 / 15 | 97.1-130.6 | 119.3-173.7 | 73.6 / 141.9 / 214.9 |
+| FT-1 | 76 / 15 | 118.5-158.1 | 144.0-207.4 | 89.7 / 175.6 / 262.2 |
+| FT-1T3 | 116 / 27 | 177.5-237.2 | 216.1-311.7 | 134.2 / 265.9 / 401.8 |
+| FT-1V | 100 / 21 | 162.1-216.6 | 198.2-286.5 | 122.2 / 238.5 / 353.6 |
 | FT-1T3 alone | 40 / 12 | 59.0-79.2 | 72.1-104.3 | 44.5 / 90.3 / 139.6 |

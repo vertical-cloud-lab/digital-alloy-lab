@@ -95,9 +95,26 @@ MK-21a get their first, and the contact sheet is redrawn.
 entry. It now has one and a drawing ([`drawings/MK-31.pdf`](drawings/MK-31.pdf)): one piece from Speedy's 3-1/2 in.
 round bar (p-2472, 2 in., $18.86 on bom-full B0557), the plate left at the bar's Ø88.9 (the model's Ø100), three Ø12 ×
 22 legs and an Ø10 M6 boss, 28 tall, in two setups on the DM-1. The M6 × 30 flat head (B0330) sits in a Ø14 × 2.5
-recess under the plate, so it reaches 5.0 mm into the dump's 6.5 mm deep M6; flush, it would reach 2 mm (model). Its
-CAM isn't written yet (`cam.py` needs FreeCAD), so `hours.py` counts its setups, CAM and deburr (3.5 h) but no mill
-time (estimate: 25-40 min), and the contact sheet isn't redrawn.
+recess under the plate, so it reaches 5.0 mm into the dump's 6.5 mm deep M6; flush, it would reach 2 mm (model).
+
+**MK-31's programs are posted (Dec 18, FreeCAD 1.0.2).** [`gcode/MK-31_A.ngc`](gcode/MK-31_A.ngc) faces the base and
+cuts the recess, the c'sink and the Ø6.6 through; [`gcode/MK-31_B.ngc`](gcode/MK-31_B.ngc) faces the tops to 28,
+clears round the legs and the boss to the plate (Adaptive) and helix-bores the two Ø16 holes. That is 8 operations and
+9.1 min by the recount (12.6 by FreeCAD), against the 25-40 min estimated, so MK-31's expected hours go from 3.55 to
+3.71. The voxel check removes 100.0 % of blank - piece, with no gouge, nothing left and no rapid through the piece.
+The first post failed that check, and three fixes came out of it:
+- `mk31()` set its CAM model before the holes were cut, so CAM saw no holes. That line is gone.
+- The Adaptive went round only the leg its probe names, and cut away the other two legs and the boss (4.9 cm³ of
+  gouge). `Piece.boss()` now takes a point on each other top (`more=`), and `cam.py` makes every one an island.
+- The facing covered only the box round the largest top, one leg, and left the other tops 1.5 mm above the
+  28.00 ±0.05 height. With `Piece.setup(face_all=True)`, MillFace's box spans every top.
+
+The 165° leg stands 2.5 mm from the M6 boss, less than the 12.7 mm cutter, which left the gap full. A web now joins
+them (their hull, +1.2 cm³, clear of both banjos' barbs and hoses), and the drawing is redrawn with it. Only MK-31
+uses `more=` and `face_all`, so no other program changes. In setup B the jaws hold at most the lower 5 mm, because
+the last Adaptive pass runs at z 6, out past the bar's OD. The set is now 80 pieces, with 140 mill setups and 434
+operations in `out/cam.json` (138 and 426 before). `plan.py` and `setup_sheets.py` are re-run too: both were older
+than Dec 17's hour changes and MK-06's notch. The contact sheet isn't redrawn.
 
 ![The 79 drawing sheets (#363)](img/drawings-contact.png)
 
@@ -190,12 +207,12 @@ changed four things (the fourth, MK-02b, again for d82410f) and added the CFD's 
 | State | Pieces, round 3 -> now | This state, low / expected / high h, round 3 -> **now** | Cumulative (the machine), low / expected / high h, round 3 -> **now** | Reviewed, cumulative: machinist / with a student, h, round 3 -> **now** | Outside (not in the hours) |
 |---|---|---|---|---|---|
 | S1 | 10 -> 11 | 19.3 / 45.8 / 62.8 -> **20.9 / 49.3 / 67.8** | 19.3 / 45.8 / 62.8 -> **20.9 / 49.3 / 67.8** | 27-35 / 32-44 -> **29-38 / 35-47** | - |
-| S2 | 8 -> 8 | 15.5 / 29.1 / 45.1 -> **16.6 / 31.3 / 48.3** | 34.8 / 74.9 / 107.8 -> **37.5 / 80.6 / 116.0** | 46-59 / 56-75 -> **50-64 / 60-82** | - |
-| FT-0 | 14 -> 15 | 31.1 / 58.1 / 94.6 -> **36.0 / 61.2 / 98.7** | 65.9 / 133.1 / 202.4 -> **73.4 / 141.8 / 214.7** | 86-111 / 105-145 -> **97-130 / 119-174** | - |
-| FT-1 | 9 -> 10 | 15.4 / 32.9 / 46.5 -> **16.1 / 33.7 / 47.2** | 81.2 / 165.9 / 248.9 -> **89.5 / 175.5 / 262.0** | 107-137 / 129-177 -> **118-158 / 144-207** | - |
-| FT-1T3 (FT-1 + the T3 bed) | - -> 22 | - -> **44.5 / 90.3 / 139.6** | - -> **134.1 / 265.8 / 401.5** | - -> **177-237 / 216-312** | $350-1,250 |
-| FT-1V (FT-1 + the cube) | 6 -> 14 | 18.1 / 33.8 / 47.0 -> **32.5 / 62.9 / 91.5** | 99.3 / 199.8 / 295.9 -> **122.1 / 238.4 / 353.4** | 132-173 / 161-228 -> **162-216 / 198-286** | - |
-| every piece | 47 -> 80 | | 99.3 / 199.8 / 295.9 -> **166.6 / 328.7 / 493.0** | | |
+| S2 | 8 -> 8 | 15.5 / 29.1 / 45.1 -> **16.7 / 31.4 / 48.5** | 34.8 / 74.9 / 107.8 -> **37.6 / 80.8 / 116.3** | 46-59 / 56-75 -> **50-64 / 60-82** | - |
+| FT-0 | 14 -> 15 | 31.1 / 58.1 / 94.6 -> **36.0 / 61.2 / 98.7** | 65.9 / 133.1 / 202.4 -> **73.6 / 141.9 / 214.9** | 86-111 / 105-145 -> **97-131 / 119-174** | - |
+| FT-1 | 9 -> 10 | 15.4 / 32.9 / 46.5 -> **16.1 / 33.7 / 47.2** | 81.2 / 165.9 / 248.9 -> **89.7 / 175.6 / 262.2** | 107-137 / 129-177 -> **118-158 / 144-207** | - |
+| FT-1T3 (FT-1 + the T3 bed) | - -> 22 | - -> **44.5 / 90.3 / 139.6** | - -> **134.2 / 265.9 / 401.8** | - -> **178-237 / 216-312** | $350-1,250 |
+| FT-1V (FT-1 + the cube) | 6 -> 14 | 18.1 / 33.8 / 47.0 -> **32.5 / 62.9 / 91.5** | 99.3 / 199.8 / 295.9 -> **122.2 / 238.5 / 353.6** | 132-173 / 161-228 -> **162-217 / 198-287** | - |
+| every piece | 47 -> 80 | | 99.3 / 199.8 / 295.9 -> **166.8 / 328.9 / 493.2** | | |
 <!-- /T3_STATES -->
 
 The pieces added or changed since round 3:
@@ -254,7 +271,7 @@ The pieces added or changed since round 3:
 | MK-29c | Ø25 heater plate (Ø24.8 x 24, one heater on the axis) | FT-1T3 | lathe + CNC mill | 3 / 2 | 0.2 / 0.4 | 2.7 | **6.9** | 10.2 | new |
 | MK-29d | Hopper outlet inserts, 30 mm (2 blocks for the Ø40 hopper) | FT-1T3 | CNC mill | 1 / 0 | 0.4 / 0.5 | 1.5 | **2.3** | 3.2 | new |
 | MK-30 | T3 overflow cup (inside 7.4 x 58 x 20.7) | FT-1T3 | CNC mill | 2 / 0 | 1.3 / 1.7 | 1.6 | **3.5** | 5.0 | new |
-| MK-31 | Dump stand: Ø88.9 x 6 plate on three Ø12 x 22 legs and an M6 boss (S2's beam dump) | S2 | CNC mill | 2 / 0 | 0.0 / 0.0 | 1.7 | **3.5** | 5.1 | new |
+| MK-31 | Dump stand: Ø88.9 x 6 plate on three Ø12 x 22 legs and an M6 boss (S2's beam dump) | S2 | CNC mill | 2 / 0 | 9.1 / 12.6 | 1.9 | **3.7** | 5.3 | new |
 | MK-19 | Port ring: camera port (MK-19) and the two light ports (MK-21), one design (x3) | FT-0 | dropped | | | | | | 4.7 |
 | MK-23 | Deck clamps on the box's panel studs (4) | S2 | dropped | | | | | | 2.3 |
 <!-- /T3_PIECES -->
@@ -267,20 +284,20 @@ working days (low / expected / high) after the block's own milling.
 <!-- T3_PLAN -->
 | Hours | People | Variant | Pieces done, working day (need): S1 | S2 | FT-0 | FT-1 | FT-1V | FT-1T3 pieces / T3 block back from EDM | Milestones, weeks: S1 / S2 / FT-0 tracks / FT-1 coupons / FT-1V coupons |
 |---|---:|---|---|---|---|---|---|---|---|
-| low | 1 | – | 2.7 (4) | 4.5 (5.5) | 9.0 (10) | 11.0 (12) | 15.1 (17) | 20.6 / 22.2 | 1.4 / 1.6 / 2.4 / 3.6 / 4.0 / 4.2 |
-| low | 2 | – | 1.9 (4) | 2.5 (5.5) | 5.0 (10) | 5.5 (12) | 11.6 (17) | 9.9 / 13.8 | 1.4 / 1.6 / 1.8 / 2.8 / 3.2 / 3.4 |
-| low | 3 | – | 1.7 (4) | 2.1 (5.5) | 5.1 (10) | 5.1 (12) | 11.3 (17) | 6.7 / 11.1 | 1.4 / 1.6 / 1.8 / 2.8 / 3.2 / 3.4 |
-| expected | 1 | – | **6.2** (4) | **9.6** (5.5) | **17.3** (10) | **21.5** (12) | **29.3** (17) | 40.6 / 42.7 | **1.8** / **2.5** / **4.0** / **5.7** / **6.1** / **6.9** |
-| expected | 2 | – | 3.2 (4) | 4.8 (5.5) | 8.7 (10) | 10.9 (12) | 14.8 (17) | 20.5 / 27.3 | 1.4 / 1.6 / 2.3 / 3.6 / 4.0 / 4.2 |
-| expected | 3 | – | 2.4 (4) | 3.5 (5.5) | 5.9 (10) | 7.4 (12) | 11.7 (17) | 13.7 / 21.3 | 1.4 / 1.6 / 1.8 / 3.0 / 3.4 / 3.6 |
-| high | 1 | – | **8.5** (4) | **13.9** (5.5) | **26.2** (10) | **32.1** (12) | **43.5** (17) | 61.0 / 62.9 | **2.3** / **3.4** / **5.8** / **7.8** / **8.2** / **9.7** |
-| high | 2 | – | **4.5** (4) | **7.0** (5.5) | **13.1** (10) | **16.3** (12) | **22.0** (17) | 30.6 / 40.1 | **1.5** / **2.0** / **3.2** / **4.7** / **5.1** / **5.4** |
-| high | 3 | – | 3.3 (4) | 5.0 (5.5) | 9.0 (10) | 11.2 (12) | 14.7 (17) | 20.6 / 32.0 | 1.4 / 1.6 / 2.4 / 3.6 / 4.0 / 4.2 |
-| expected | 1 | FT-1 plates out | **6.2** (4) | **9.6** (5.5) | **17.3** (10) | **20.8** (12) | **28.7** (17) | 40.0 / 42.0 | **1.8** / **2.5** / **4.0** / **5.6** / **6.0** / **6.7** |
-| expected | 2 | FT-1 plates out | 3.2 (4) | 4.8 (5.5) | 8.7 (10) | 10.7 (12) | 14.5 (17) | 20.2 / 26.9 | 1.4 / 1.6 / 2.3 / 3.5 / 4.0 / 4.2 |
-| expected | 2 | stock day 2 | 4.0 (4) | 4.8 (5.5) | 8.7 (10) | 10.9 (12) | 14.8 (17) | 20.5 / 27.3 | 1.4 / 1.6 / 2.3 / 3.6 / 4.0 / 4.2 |
-| expected | 3 | stock day 2 | 3.5 (4) | 4.2 (5.5) | 5.9 (10) | 7.4 (12) | 11.7 (17) | 13.7 / 21.3 | 1.4 / 1.6 / 1.8 / 3.0 / 3.4 / 3.6 |
-| *network as drawn* | | | 3.6 | 5.5 | 10 | 12 | 15.1 | - | 1.4 / 1.7 / 2.6 / 3.8 / 4.2 / 4.4 |
+| low | 1 | – | 2.7 (4) | 4.7 (5.5) | 9.2 (10) | 11.2 (12) | 15.3 (17) | 20.9 / 22.4 | 1.4 / 1.6 / 2.4 / 3.6 / 4.0 / 4.2 |
+| low | 2 | – | 1.9 (4) | 2.6 (5.5) | 5.1 (10) | 5.7 (12) | 11.6 (17) | 10.0 / 13.9 | 1.4 / 1.6 / 1.8 / 2.8 / 3.2 / 3.4 |
+| low | 3 | – | 1.7 (4) | 2.1 (5.5) | 5.0 (10) | 5.2 (12) | 11.3 (17) | 6.8 / 11.1 | 1.4 / 1.6 / 1.8 / 2.8 / 3.2 / 3.4 |
+| expected | 1 | – | **6.2** (4) | **10.1** (5.5) | **17.7** (10) | **21.9** (12) | **29.8** (17) | 41.1 / 43.1 | **1.8** / **2.6** / **4.2** / **5.8** / **6.2** / **7.0** |
+| expected | 2 | – | 3.2 (4) | 5.3 (5.5) | 8.9 (10) | 11.2 (12) | 15.1 (17) | 20.8 / 27.5 | 1.4 / 1.6 / 2.4 / 3.6 / 4.0 / 4.2 |
+| expected | 3 | – | 2.4 (4) | 3.5 (5.5) | 6.1 (10) | 7.6 (12) | 11.8 (17) | 13.8 / 21.4 | 1.4 / 1.6 / 1.8 / 3.0 / 3.4 / 3.6 |
+| high | 1 | – | **8.5** (4) | **14.5** (5.5) | **26.9** (10) | **32.8** (12) | **44.2** (17) | 61.6 / 63.6 | **2.3** / **3.5** / **6.0** / **8.0** / **8.3** / **9.8** |
+| high | 2 | – | **4.5** (4) | **7.6** (5.5) | **13.5** (10) | **16.7** (12) | **22.3** (17) | 30.9 / 40.5 | **1.5** / **2.1** / **3.3** / **4.7** / **5.1** / **5.5** |
+| high | 3 | – | 3.3 (4) | 5.0 (5.5) | 9.1 (10) | 11.3 (12) | 14.9 (17) | 20.8 / 32.2 | 1.4 / 1.6 / 2.4 / 3.7 / 4.1 / 4.3 |
+| expected | 1 | FT-1 plates out | **6.2** (4) | **10.1** (5.5) | **17.7** (10) | **21.3** (12) | **29.1** (17) | 40.4 / 42.5 | **1.8** / **2.6** / **4.2** / **5.7** / **6.1** / **6.8** |
+| expected | 2 | FT-1 plates out | 3.2 (4) | 5.3 (5.5) | 8.9 (10) | 11.0 (12) | 14.7 (17) | 20.4 / 27.2 | 1.4 / 1.6 / 2.4 / 3.6 / 4.0 / 4.2 |
+| expected | 2 | stock day 2 | 4.0 (4) | 5.2 (5.5) | 8.9 (10) | 11.2 (12) | 15.1 (17) | 20.8 / 27.5 | 1.4 / 1.6 / 2.4 / 3.6 / 4.0 / 4.2 |
+| expected | 3 | stock day 2 | 3.5 (4) | 4.1 (5.5) | 6.1 (10) | 7.5 (12) | 11.8 (17) | 13.8 / 21.5 | 1.4 / 1.6 / 1.8 / 3.0 / 3.4 / 3.6 |
+| *network as drawn* | | | 3.6 | 5.7 | 10.2 | 12.2 | 15.1 | - | 1.4 / 1.7 / 2.6 / 3.8 / 4.2 / 4.4 |
 <!-- /T3_PLAN -->
 
 **Voxel check of the new and changed programs** (`sim.py`, as round 3). The model leaves out the hand-programmed
@@ -347,7 +364,8 @@ moved 24 mm in the hopper's frame with the longer arm, so its program was redone
 | MK-29c | 3 | 0.12 | 0.1 of 0.1 (99.9 %) | 0.000 (0.00) | 0.000 (0.24) | 0.0 | 0 | 0.2 / 0.2 / 0.4 |
 | MK-29d | 1 | 0.12 | 2.3 of 2.5 (93.5 %) | 0.000 (0.00) | 0.031 (0.48) | 0.0 | 0 | 0.2 / 0.2 / 0.3 |
 | MK-30 | 2 | 0.14 | 15.1 of 15.2 (99.2 %) | 0.000 (0.00) | 0.000 (0.54) | 0.0 | 0 | 1.3 / 1.3 / 1.7 |
-| **All** | 115 | | | | | | | **438.9 / 435.6 / 599.8** |
+| MK-31 | 2 | 0.29 | 149.0 of 148.9 (100.0 %) | 0.000 (0.29) | 0.000 (0.58) | 0.0 | 0 | 9.1 / 9.1 / 12.6 |
+| **All** | 117 | | | | | | | **448.0 / 444.8 / 612.5** |
 <!-- /T3_SIM -->
 
 **What the fab still does differently from `ft_model.py`** (94e5d3f; each piece's `changes` gives the reason). CAD

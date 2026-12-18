@@ -1,5 +1,5 @@
 {
- "made": "2026-12-17 09:33 UTC",
+ "made": "2026-12-18 02:23 UTC",
  "pieces": [
   {
    "pid": "MK-01",
@@ -27817,11 +27817,11 @@
     0.0,
     28.0
    ],
-   "volume_cm3": 42.62,
+   "volume_cm3": 43.79,
    "features": [
     {
      "kind": "boss",
-     "name": "three legs \u00d812 and the M6 boss \u00d810, 22 tall: Adaptive round them to the plate's top (all four tops at z 28)",
+     "name": "three legs \u00d812 and the M6 boss \u00d810, 22 tall, the boss joined to the 165 deg leg by a web: Adaptive round the three islands to the plate's top (all tops at z 28)",
      "axis": "-z",
      "tool": 2,
      "probe": [
@@ -27829,7 +27829,19 @@
       25.45584412271571,
       28.0
      ],
-     "z_base": 6.0
+     "z_base": 6.0,
+     "more": [
+      [
+       -34.77332974640645,
+       9.317485623690757,
+       28.0
+      ],
+      [
+       9.31748562369073,
+       -34.77332974640646,
+       28.0
+      ]
+     ]
     },
     {
      "kind": "bore",
@@ -27946,9 +27958,10 @@
      ],
      "outline": null,
      "label": "top up: face to height 28; Adaptive round the legs and the boss to z 6; the two \u00d816 holes (helix)",
-     "hold": "soft jaws on the plate's OD (its lower 5 mm), the base on parallels",
+     "hold": "soft jaws on the plate's OD (its lower 5 mm at most: the Adaptive's last pass runs at z 6, out past the OD), the base on parallels",
      "stock_note": "",
-     "repeat": 1
+     "repeat": 1,
+     "face_all": true
     }
    ],
    "lathe": [],
@@ -27964,7 +27977,7 @@
     "the M6 hole at x -25.0 +-0.1 from the legs' circle's center (the dump's M6 on EKSMA's drawing)"
    ],
    "notes": [
-    "no CAM program yet: cam.py (FreeCAD) wasn't run for it, so hours.py counts its setups, CAM and deburr but not its mill time (estimate: 25-40 min, mostly the Adaptive round the legs, about 130 cm3 of chips)"
+    "CAM (issue 495): 2 setups, 8 operations in FreeCAD 1.0.2, 9.1 min by the recount; the voxel check removes all of blank - piece with no gouge. Its first post cut away two legs and the boss: the Adaptive went round only the probe's top (hence Piece.boss's more) and the facing only that top's box (Piece.setup's face_all)"
    ],
    "changes": [
     "new (issue 495): ft_model's MK-31 had no fab entry (bom-full gaps.md)",

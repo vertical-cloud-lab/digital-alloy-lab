@@ -2656,6 +2656,53 @@
    "rapid_hits": [],
    "slugs_dropped_cm3": 0.0,
    "seconds": 6.9
+  },
+  {
+   "pid": "MK-31",
+   "res_mm": 0.288,
+   "grid": [
+    319,
+    319,
+    118
+   ],
+   "setups": [
+    {
+     "setup": "MK-31_A",
+     "up": "-Z",
+     "segments": 71,
+     "removed_cm3": 10.39,
+     "minutes_from_moves": 0.75,
+     "minutes_recount": 0.75,
+     "minutes_freecad": 0.93,
+     "stamp_s": 0.4,
+     "rapid_moves_through_target": 0
+    },
+    {
+     "setup": "MK-31_B",
+     "up": "+Z",
+     "segments": 12671,
+     "removed_cm3": 138.57,
+     "minutes_from_moves": 8.38,
+     "minutes_recount": 8.38,
+     "minutes_freecad": 11.7,
+     "stamp_s": 1.4,
+     "rapid_moves_through_target": 0
+    }
+   ],
+   "start_cm3": 193.08,
+   "target_cm3": 44.14,
+   "expected_removal_cm3": 148.94,
+   "removed_cm3": 148.96,
+   "removed_pct_of_expected": 100.0,
+   "gouge_cm3": 0.036,
+   "gouge_deep_cm3": 0.0,
+   "gouge_max_depth_mm": 0.29,
+   "left_cm3": 0.015,
+   "left_thick_cm3": 0.0,
+   "left_max_thickness_mm": 0.58,
+   "rapid_hits": [],
+   "slugs_dropped_cm3": 0.0,
+   "seconds": 5.3
   }
  ]
 }
