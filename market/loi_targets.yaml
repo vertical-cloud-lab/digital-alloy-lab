@@ -484,35 +484,42 @@ targets:
   - part_id: P1-injector
     target: Blue Origin
     unit_or_program: BE-7 LOX/LH2 lunar lander engine (Blue Moon)
-    location: Kent, WA
+    location: Kent, WA (headquarters); BE-7 build site not confirmed
     region: national
     target_type: launch-propulsion
     relation_to_part: >-
-      makes: BE-7, a 10,000 lbf LOX/LH2 dual-expander engine that Blue Origin calls additively manufactured; BE-7
-      is named in this part's market family. A printed BE-7 injector specifically was not confirmed.
+      makes: BE-7, a 10,000 lbf (throttling to 2,000 lbf) LOX/LH2 engine that Blue Origin itself calls additively manufactured
+      (Dec 2020 release); it is slated to fly first on the Blue Moon Mark 1 lander. BE-7 is named in this part's market
+      family. A printed BE-7 injector specifically was not confirmed.
     role_to_approach: BE-7 combustion devices lead or additive manufacturing lead
-    gain: >-
-      Fine-feature and alloy data for printed LOX/H2 injector faces from small, monitored builds.
+    gain: Fine-feature and alloy data for printed LOX/H2 injector faces from small, monitored builds.
     letter_part: >-
       printed LOX/H2 main-injector face core (test article: the 36 mm shear-coax face core with 12 elements and 0.35
       mm annular gaps, modeled on NASA MSFC's PC020)
-    letter_qualification_route: >-
-      Blue Origin's engine acceptance under its NASA Human Landing System contract; NASA-STD-6030
+    letter_qualification_route: Blue Origin's engine acceptance under its NASA Human Landing System contract; NASA-STD-6030
     letter_they_provide: element requirements; drawings unlikely
     likelihood: 2
-    likelihood_reason: Large company that prints in-house and rarely signs outside letters.
+    likelihood_reason: Large company that prints in-house and rarely signs outside letters; no regional or BYU link
+      found.
     value: 4
     value_reason: Makes a LOX/H2 engine in the anchor's family for NASA's lunar program.
     sources:
+    - https://www.blueorigin.com/news/be7-engine-testing
+    - https://www.blueorigin.com/engines
     - >-
       https://3dprint.com/276466/blue-origin-3d-printed-lunar-lander-engine-could-take-first-woman-to-the-moon/
+    - >-
+      https://www.nasa.gov/missions/artemis/blue-origin-moon-lander-completes-testing-at-nasa-vacuum-chamber/
     - https://en.wikipedia.org/wiki/BE-7
     confidence: partly verified
     notes: >-
-      Production site and current BE-7 status (a 2026 long-duration firing is reported only on Wikipedia) were not
-      checked.
-
-  # ---------------------------------------------------------------- P2-tank
+      Confirmed on Blue Origin's own pages: BE-7 is LOX/LH2, 10,000 lbf, 'additively manufactured' (Dec 2020 release,
+      thrust chamber tests at NASA Marshall). Wikipedia (read Dec 2026) lists a 2,500 s continuous firing on Jun 17,
+      2026 and a 72 minute firing announced by the CEO on Dec 6, 2026; both rest on social-media posts and an aggregator,
+      not on a page read from Blue Origin or the press, so they are not confirmed and were left out of the row. NASA
+      reported (May 2026) that Blue Moon Mark 1 finished thermal-vacuum testing; launch date unconfirmed (one listing
+      says early 2027). Not confirmed: where BE-7 is built (Kent is the headquarters), that the injector is printed,
+      and any Blue Origin statement on printed BE-7 parts beyond 'additively manufactured'.
   - part_id: P2-tank
     target: Space Dynamics Laboratory (Utah State University)
     short_name: Space Dynamics Laboratory
@@ -738,14 +745,15 @@ targets:
       not powder bed, so the lab's coupon data would be for smaller, thinner-walled tanks.
   - part_id: P2-tank
     target: Northrop Grumman
-    unit_or_program: >-
-      Tactical Space Systems: ESPAStar platforms (propulsive LDPE missions); Gilbert satellite factory
+    unit_or_program: 'Tactical Space Systems: ESPAStar platforms (propulsive LDPE missions); Gilbert satellite factory'
     location: Gilbert, AZ
     region: intermountain-west
     target_type: smallsat-bus
     relation_to_part: >-
-      buys and integrates: builds ESPAStar buses on an ESPA ring with added propulsion (ESPAStar-D shipped from Gilbert);
-      the platform flew three propulsive LDPE missions for the Space Force.
+      buys and integrates: builds ESPAStar buses on an ESPA ring with added propulsion (an ESPAStar-D bus was delivered
+      from Gilbert in Jul 2021); Northrop Grumman-built LDPE-1 (STP-3, Dec 2021), LDPE-2 (USSF-44, Nov 2022) and LDPE-3A
+      (USSF-67, Jan 2023) flew for the Space Force. ESPAStar is also the platform for its in-space refueling demonstration
+      (Apr 2025 award).
     role_to_approach: ESPAStar propulsion subsystem lead
     gain: >-
       Volume-shaped printed tanks could add propellant to ESPA-class platforms; coupon data lowers the risk of adopting
@@ -754,25 +762,34 @@ targets:
       wall-and-vane coupon of a printed Ti-6Al-4V propellant tank with an integral vane PMD (the fillet where a vane
       meets the 3.2 mm sidewall), modeled on SDL's half-ESPA tank
     letter_volume_hint: >-
-      Three LDPE missions flown (STP-3 2021, USSF-44 2022, USSF-67): https://cdn.northropgrumman.com/-/media/wp-content/uploads/ESPAStar-Product-Line-Datasheet.pdf
+      Three LDPE missions flown (STP-3 Dec 2021, USSF-44 Nov 2022, USSF-67 Jan 2023): https://spacenews.com/?p=205784
+      and https://www.northropgrumman.com/what-we-do/space/missions/stp-3-mission
     letter_qualification_route: >-
       AIAA S-080 and NASA-STD-6030 coupon set (ASTM E8 tensile, E466/E606 fatigue, E647 crack growth) and CT of the
       vane-to-wall fillet, then tank proof, burst, pressure cycling and GEVS random vibration as in SSC24-XI-06; Space
       Systems Command mission assurance
     letter_they_provide: requirements; letter through business development
     likelihood: 2
-    likelihood_reason: Large prime; letters go through corporate review.
+    likelihood_reason: Large prime that also makes its own propulsion tanks; letters go through corporate review.
     value: 4
-    value_reason: Buys propellant tanks for propulsive ESPA-class platforms.
+    value_reason: Integrates propellant tanks on propulsive ESPA-class platforms, but also makes tanks itself.
     confidence: partly verified
     sources:
     - https://satnews.com/2021/07/06/15106/
-    - >-
-      https://cdn.northropgrumman.com/-/media/wp-content/uploads/ESPAStar-Product-Line-Datasheet.pdf
     - https://spacenews.com/?p=205784
+    - https://www.northropgrumman.com/what-we-do/space/missions/stp-3-mission
+    - https://www.northropgrumman.com/what-we-do/space/mission-enabling-products/propulsion-tanks
+    - >-
+      https://satnews.com/2025/04/03/northrop-grumman-selected-for-in-space-demo-of-refueling-technologies/
     notes: >-
-      Gilbert is confirmed for ESPAStar-D (2021); where the LDPE buses were built was not. NG's tank line (Commerce,
-      CA) was not checked; it would be a tank maker and possible competitor.
+      Confirmed: an ESPAStar-D bus shipped from Gilbert (Jul 2021, with a 100,000 sq ft expansion); LDPE-1, LDPE-2 and
+      LDPE-3A are Northrop Grumman-built ESPAStar buses and flew Dec 2021, Nov 2022 and Jan 2023. Not confirmed: that
+      the LDPE buses were built in Gilbert (no page says so; the 2021 release is for ESPAStar-D only). Northrop Grumman's
+      propulsion tanks page says it designs, makes and tests propulsion and pressurant tanks (PMD, diaphragm); job postings
+      place the tank work in Commerce, CA, so it is also a tank maker and a possible competitor or in-house source.
+      Scores kept: the buses still need tanks, but the in-house tank line weakens the case for an outside tank. The
+      ESPAStar datasheet PDF could not be read as text; the program facts above come from the pages listed. No 2026
+      ESPAStar program news was found beyond the Apr 2025 refueling demonstration award.
   - part_id: P2-tank
     target: Velo3D
     unit_or_program: Rapid Production Solutions (print services for space and defense); Sapphire printers
@@ -886,34 +903,32 @@ targets:
     region: utah
     target_type: engine-oem
     relation_to_part: >-
-      makes: designs and builds small turbofans, combustors and their fuel injection in Ogden (in Ogden since 1978,
-      expanding); its patents cover rotary and slinger fuel injection, and trade press reports printed parts (an airbrake
-      part, a heat exchanger).
-    role_to_approach: >-
-      combustion and fuel-systems engineering manager, or head of advanced manufacturing, Ogden plant
+      makes: designs and builds small turbofans and their combustors in Ogden (in Ogden since 1978; about 900 employees
+      in Mar 2025; a 100,000 sq ft addition with 316 new jobs backed by Ogden and state incentives in 2025). The FJ44
+      combustor gets fuel through a rotating fuel nozzle (slinger-type) system, and Williams holds patents on rotary
+      and slinger fuel injection. A 2025 Fabbaloo piece says it printed an airbrake part; not confirmed.
+    role_to_approach: combustion and fuel-systems engineering manager, or head of advanced manufacturing, Ogden plant
     gain: >-
       A Utah research partner to trial printed fuel-injection and combustor details in CoCr and Ni alloys, with in-situ
       monitoring and small-lot alloy screening, plus a BYU hiring pipeline for its Ogden expansion.
     letter_part: >-
-      printed fuel injector or nozzle tip for a small turbofan combustor (GE LEAP CoCr tip and the Delavan patent
-      tip as reference geometry)
+      printed fuel injector or nozzle tip for a small turbofan combustor (GE LEAP CoCr tip and the Delavan patent tip
+      as reference geometry)
     letter_qualification_route: >-
-      14 CFR 33 engine certification with FAA AC 33.15-3 for powder-bed-fusion material, after flow and spray rig
-      tests to Williams' internal specs
+      14 CFR 33 engine certification with FAA AC 33.15-3 for powder-bed-fusion material, after flow and spray rig tests
+      to Williams' internal specs
     letter_they_provide: >-
       small-engine injector requirements, flow or spray rig testing, engine-test path; in-kind engineering time
     likelihood: 4
-    likelihood_reason: Utah engine OEM that uses 3D printing; no verified BYU link yet
+    likelihood_reason: Utah engine OEM; regional, but no BYU or University of Utah link confirmed.
     value: 3
     value_reason: >-
-      makes combustor fuel-injection parts in-house, but its engines may use slinger injection rather than LEAP-style
-      tips
+      makes combustor fuel-injection parts in-house, but its FJ44 uses a rotating (slinger-type) fuel nozzle rather
+      than LEAP-style tips, so the fit with the anchor part is weak
     confidence: partly verified
     sources:
-    - >-
-      https://business.utah.gov/tax-credits/williams-international-expands-operations-in-weber-county
-    - >-
-      https://www.areadevelopment.com/newsItems/9-11-2020/williams-international-ogden-utah.shtml
+    - https://business.utah.gov/tax-credits/williams-international-expands-operations-in-weber-county
+    - https://www.areadevelopment.com/newsItems/9-11-2020/williams-international-ogden-utah.shtml
     - >-
       https://www.standard.net/news/2025/mar/13/rda-gives-local-manufacturer-a-major-boost-as-it-seeks-to-expand
     - >-
@@ -923,9 +938,17 @@ targets:
     - https://en.wikipedia.org/wiki/Williams_FJ44
     - https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC_33.15-3.pdf
     notes: >-
-      The 3D-printing and University of Utah claims come only from a 2025 Fabbaloo piece seen as a search summary
-      (page returned 403). Which injector the FJ44 uses was not confirmed; Williams' patents favor rotary 'slinger'
-      injection.
+      Confirmed: Ogden since 1978, about 900 employees and a 400,000 sq ft plant, expansion of about 100,000 sq ft and
+      316 jobs (Standard-Examiner, Mar 2025; state release); the 2020 expansion was up to 300 jobs (Area Development,
+      Sep 2020). Wikipedia says the FJ44 delivers fuel through an unusual rotating fuel nozzle system; Williams' patent
+      US4870825 (1989) is a rotary fuel slinger and later patents are listed in the slinger class. Fabbaloo (read with
+      the browser route, Mar 2025; a contributor column) says Williams adopted 3D printing, citing a printed airbrake
+      (its image source is a YouTube video), and that it 'tapped into the University of Utah's' metal printing resources,
+      with no project, date or source named. A search found no Williams or University of Utah page that confirms either,
+      and no Williams page on printed metal parts, so neither claim is confirmed; the piece also credits a printed heat
+      exchanger and suspension brackets to Williams' Formula 1 'racing division', which is the separate Williams Racing
+      team, not Williams International, so that claim was removed (the piece appears to conflate the two). The BYU hiring-pipeline
+      gain is a proposal idea, not a fact.
   - part_id: P3-fuelnozzle
     target: Woodward, Inc.
     short_name: Woodward
@@ -971,13 +994,17 @@ targets:
       Zeeland AM article is undated. Region set by the Fort Collins HQ; the nozzle plant itself is national.
   - part_id: P3-fuelnozzle
     target: Beehive Industries
-    unit_or_program: Small printed jet engines (Frenzy family); Production AM Center of Excellence in Knoxville
-    location: Englewood or Centennial, Colorado (HQ); Knoxville, Tennessee (production)
+    unit_or_program: >-
+      Small printed jet engines (Frenzy family); Production Additive Manufacturing Center of Excellence in Knoxville
+    location: >-
+      Centennial, Colorado (headquarters); Knoxville, Tennessee (printing); Cincinnati area, Ohio (machining)
     region: intermountain-west
     target_type: engine-oem
     relation_to_part: >-
-      makes: designs and builds small, mostly printed turbojets for drones and missiles under USAF contracts, and
-      is a build site in AFRL's L-PBF material database program (JMADD).
+      makes: designs and builds small turbojets (Frenzy) for drones and missiles under USAF contracts, with engines
+      made largely by metal additive manufacturing (a Jul 2026 report says Frenzy has entered full-rate manufacturing);
+      a specimen-fabrication partner in AFRL's L-PBF material database program (JMADD). Printed fuel injectors are not
+      named publicly.
     role_to_approach: head of additive manufacturing or combustor and fuel-system design lead
     gain: >-
       Rapid screening of new alloys and parameters for printed injectors and combustor parts, plus in-situ monitoring
@@ -987,28 +1014,34 @@ targets:
     letter_qualification_route: >-
       USAF engine qualification and airworthiness for expendable engines (AFLCMC/AFRL test), with L-PBF material allowables
       of the JMADD type
-    letter_they_provide: >-
-      injector requirements, engine or rig test opportunities, possible cost share on an STTR/AFWERX topic
+    letter_they_provide: injector requirements, engine or rig test opportunities, possible cost share on an STTR/AFWERX
+      topic
     likelihood: 4
-    likelihood_reason: Colorado-based startup that publicly partners with research labs (ORNL)
+    likelihood_reason: Colorado-based startup that publicly partners with research labs (ORNL) and the Air Force.
     value: 3
-    value_reason: prints engine hot-section parts, small volumes for now
+    value_reason: prints engine parts in volume for expendable engines, but no printed fuel injector is named publicly
     confidence: partly verified
     sources:
+    - https://ornl.gov/news/how-beehive-industries-ornl-are-advancing-aerospace-additive-manufacturing
     - >-
-      https://ornl.gov/news/how-beehive-industries-ornl-are-advancing-aerospace-additive-manufacturing
-    - https://ats.rippling.com/beehive-industries/jobs/cf629259-71ca-48f9-b3c3-87ec80043371
+      https://www.metal-am.com/beehive-industries-opens-advanced-manufacturing-facility-for-aerospace-and-defence-in-colorado/
     - >-
       https://3dprint.com/314095/us-air-force-awards-beehive-industries-12-4m-to-3d-print-engines-for-unmanned-vehicles/
     - >-
       https://www.tomshardware.com/3d-printing/startup-secures-usd30-million-contract-to-3d-print-jet-engines-for-the-usaf-company-to-test-and-develop-small-turbojets-for-drones-and-long-range-weapons
+    - https://thedefensepost.com/2026/07/02/beehive-ohio-machine-shops-acquisition/
     - >-
-      https://secure.businesswire.com/news/home/20260630557141/en/Beehive-Industries-Acquires-Two-Cincinnati-Area-Machine-Shops-to-Accelerate-Production-Scale-for-3D-Printed-Jet-Engines
-    - >-
-      https://wichita.edu/industry_and_defense/NIAR/Documents/5511.001-Joint-Metal-Additive-Database-Defenition-JMADD-AFRL-2024-1140.pdf
+      https://3dprintingindustry.com/news/beehive-industries-expands-ohio-operations-with-70m-investment-200-new-jobs-253395/
+    - https://www.wichita.edu/industry_and_defense/NIAR/Documents/JMADD_and_JMADX-SAMPE_2025_v2.pdf
     notes: >-
-      HQ city differs by source (Englewood vs Centennial vs Denver). Printed fuel injectors are not named publicly;
-      the link is its printed engines.
+      HQ: Metal AM (Dec 2024) reports the ribbon-cutting of its new headquarters in Centennial, Colorado (about 60,000
+      sq ft, two engine test cells), and its job board lists Centennial; some listings say Englewood (the postal name
+      for the area) and Built In says Denver, so Centennial is used. Sites: Knoxville is the additive center and the
+      Cincinnati-area machine shops (Able Tool and Planet Products, bought Jun 2026) the machining center (Defense Post,
+      Jul 2026); a $70M Ohio expansion was announced in Jul 2026 (3D Printing Industry). JMADD: the NIAR deck (May 2025)
+      lists Beehive as 'specimen fabrication' with 6 Beehive builds (an EOS M290). Beehive prints aluminum RL10 parts
+      with ORNL (ORNL, Apr 2025). Not found: any public Beehive fuel injector or combustor part. The 2026 Businesswire
+      releases returned 403 and were not read; the Cincinnati facts are from the Defense Post.
   - part_id: P3-fuelnozzle
     target: Honeywell Aerospace
     unit_or_program: Engines and APUs, Phoenix complex; metal additive manufacturing program
@@ -1016,9 +1049,12 @@ targets:
     region: intermountain-west
     target_type: engine-oem
     relation_to_part: >-
-      designs: makes turbofan, turboprop and APU combustors in Phoenix, runs its metal AM program there (since 2007),
-      certified the first flight-critical printed engine part (ATF3-6 bearing housing, 2020) and qualifies outside
-      printers (Sintavia, Velo3D).
+      designs: makes turbofan, turboprop and APU engines in Phoenix and runs its metal AM program from the Phoenix complex
+      (metal AM since about 2007; first Phoenix AM facility opened 2014); announced in Aug 2020 the first FAA-certified
+      flight-critical printed engine part (ATF3-6 #4/5 bearing housing); approved Sintavia as its first outside printer
+      for production parts and chose Velo3D's Sapphire for qualification in Phoenix. A Georgia Tech emissions study
+      (2025 report) printed a test combustor and used Honeywell APU fuel injectors supplied by Honeywell; no printed
+      Honeywell fuel nozzle is public.
     role_to_approach: >-
       director of additive manufacturing, Honeywell Aerospace Phoenix; combustion and fuel-systems engineering lead
     gain: >-
@@ -1032,56 +1068,67 @@ targets:
     letter_they_provide: >-
       requirements, material allowables targets, access to its supplier-qualification process; possible test support
     likelihood: 3
-    likelihood_reason: Intermountain West and publicly qualifies outside AM suppliers, but a large OEM
+    likelihood_reason: >-
+      Phoenix is in the Intermountain West and Honeywell qualifies outside AM suppliers, but it is a large OEM with
+      no BYU link found.
     value: 3
-    value_reason: owns combustors and AM qualification, but no public printed fuel-nozzle program found
+    value_reason: >-
+      owns combustors and AM qualification, but no public printed fuel-nozzle or combustor program was found
     confidence: partly verified
     sources:
     - >-
-      https://aerospace.honeywell.com/us/en/about-us/press-release/2020/08/faa-certification-for-first-flight-critical-engine
+      https://www.militaryaerospace.com/commercial-aerospace/article/14231626/honeywell-earns-faa-certification-for-flight-critical-engine-part-built-from-additive-manufacturing
+    - >-
+      https://3dprintingindustry.com/news/honeywell-receives-faa-certification-for-its-first-3d-printed-flight-critical-engine-component-174980/
     - >-
       https://www.metal-am.com/articles/honeywell-driving-3d-printing-application-supply-chain-development-aerospace/
-    - >-
-      https://www.honeywellaerospace.com/us/en/about-us/blogs/three-things-about-additive-manufacturing
     - https://3dprint.com/200060/sintavia-approval-honeywell/
     - >-
       https://3dprint.com/263290/honeywell-aerospace-to-qualify-velo3ds-metal-3d-printing-for-end-use-parts/
+    - https://s3.wp.wsu.edu/uploads/sites/2479/2026/04/ASCENT-Project-070-2025-Annual-Report.pdf
     - https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC_33.15-3.pdf
     notes: >-
-      No Honeywell printed fuel nozzle or APU fuel-system part found; the link is through its combustors and Phoenix
-      AM program.
+      Confirmed: Phoenix is where the metal AM program is run (Metal AM, 2017); #4/5 bearing housing for the ATF3-6,
+      in production, announced Aug 2020 (Military & Aerospace Electronics, 3D Printing Industry, Aug 2020); Sintavia
+      approval and Velo3D qualification at Phoenix (3DPrint.com). The 2007 start date comes from Honeywell's own 2020
+      release as quoted in search results; the release page itself would not load, and the Metal AM article only says
+      'a decade ago' (2017), so 2007 is stated as about 2007. The Georgia Tech project report was seen as a search snippet
+      only, not opened. No Honeywell printed fuel nozzle, injector or combustor part found; the link is through its
+      combustors and Phoenix AM program. Honeywell says in Metal AM (2017) it picks non-life-critical parts first.
   - part_id: P3-fuelnozzle
     target: Parker Aerospace
     unit_or_program: Gas Turbine Fuel Systems Division, incl. AA TECH (50-50 fuel-nozzle JV with GE Aerospace)
-    location: >-
-      Mentor, Ohio (division); Clyde, New York (AA TECH); Glendale, Arizona (AA TECH aftermarket)
+    location: Mentor, Ohio (division); Clyde, New York (AA TECH); Glendale, Arizona (AA TECH aftermarket)
     region: national
     target_type: engine-component-supplier
     relation_to_part: >-
-      makes: AA TECH builds the fuel nozzles for LEAP, GE9X and GEnx in Clyde, NY and supports them in the aftermarket
-      from Glendale, AZ; the division made Parker's first printed fuel nozzles (Vericor TF50F, 2019).
-    role_to_approach: >-
-      AA TECH engineering or aftermarket (Glendale) manager; Parker GTFSD additive manufacturing lead
+      makes: AA TECH, the 50-50 Parker-GE joint venture formed in 2012, designs and builds fuel nozzles for GE engines
+      (LEAP, GE9X, GEnx) at its Clyde, NY site and supports them in the aftermarket from Glendale, AZ; Parker's Gas
+      Turbine Fuel Systems Division (Mentor, Ohio) repairs fuel nozzles and in 2019 announced Parker's first contract
+      to produce 3D printed fuel nozzles (Vericor TF50F).
+    role_to_approach: AA TECH engineering or aftermarket (Glendale) manager; Parker GTFSD additive manufacturing lead
     public_speaker: Steve O'Connor, general manager, Gas Turbine Fuel Systems PowerGen Division (2019)
     public_speaker_source: >-
       https://3dprintingindustry.com/news/vericors-gas-turbine-to-use-parker-aerospace-3d-printed-parts-157390/
     gain: >-
-      Repair and replacement data for printed CoCr tips (defect maps, in-situ monitoring, small-lot alloy trials)
-      for nozzle overhaul, and faster development of printed industrial nozzles.
+      Repair and replacement data for printed CoCr tips (defect maps, in-situ monitoring, small-lot alloy trials) for
+      nozzle overhaul, and faster development of printed industrial nozzles.
     letter_part: >-
       LEAP fuel nozzle tip (CoCr, LPBF) and its repair or replacement in nozzle overhaul; printed industrial gas turbine
       nozzle tip
     letter_volume_hint: >-
-      19 nozzles per LEAP engine (https://fortune.com/2015/03/05/ge-engine-3d-printing/); GE Auburn shipped its
-      100,000th printed tip in summer 2021 (https://www.madeinalabama.com/2021/08/ge-aviations-auburn-plant-ships-100000th-3-d-printed-fuel-nozzle/)
+      19 nozzles per LEAP engine (https://fortune.com/2015/03/05/ge-engine-3d-printing/); GE Auburn shipped its 100,000th
+      printed tip in Aug 2021 (https://www.madeinalabama.com/2021/08/ge-aviations-auburn-plant-ships-100000th-3-d-printed-fuel-nozzle/)
     letter_qualification_route: >-
       GE/CFM engineering approval within the FAA/EASA-certified LEAP type design; GE-approved repair procedures for
       overhaul; customer approval for industrial nozzles
     letter_they_provide: nozzle requirements, flow and spray test support, repair findings
     likelihood: 3
-    likelihood_reason: warm-intro path via Parker's Ogden, Utah sites; JV work is GE-controlled
+    likelihood_reason: >-
+      needs a warm introduction: Parker's Utah (Ogden) sites are flight-control actuation, not nozzles; JV work is GE-controlled
     value: 4
-    value_reason: builds and repairs the anchor's nozzle assemblies and has printed its own nozzles
+    value_reason: >-
+      builds and repairs the anchor's nozzle assemblies and has a first printed-nozzle contract of its own (2019)
     confidence: partly verified
     sources:
     - >-
@@ -1089,16 +1136,24 @@ targets:
     - https://app.joinhandshake.com/employers/advanced-atomization-technologies-171989
     - >-
       https://3dprintingindustry.com/news/vericors-gas-turbine-to-use-parker-aerospace-3d-printed-parts-157390/
+    - https://www.jobsohio.com/newsroom/ohio-success/parker-hannifin
     - >-
-      https://www.parker.com/us/en/divisions/gas-turbine-fuel-systems-division/solutions/atomization.html
+      https://www.tradeandindustrydev.com/industry/aerospace-defense/news/ut-parker-hannifin-move-additional-repair-13602
+    - https://fortune.com/2015/03/05/ge-engine-3d-printing/
     - >-
-      https://parker.com/content/dam/parker/na/united-states/industries/aerospace/pdfs-aerospace/Capabilities%20for%20Large%20Fan%20Engines.pdf
-    - >-
-      https://www.tradeandindustrydev.com/industry/aerospace-defense/news/ut-parker-hannifin-move-additional-repair-operatio-13602
+      https://www.madeinalabama.com/2021/08/ge-aviations-auburn-plant-ships-100000th-3-d-printed-fuel-nozzle/
     notes: >-
-      That AA TECH receives GE's printed tips is inferred from its LEAP nozzle role, not stated. O'Connor quote is
-      from 2019 and may be out of date. Parker's Utah sites (Ogden) are flight controls, not nozzles. 3DPI places
-      the PowerGen division in California.
+      Confirmed: JV formed Nov 2012, 50-50, located in Parker's Clyde, NY facility (GE release); AA TECH is headquartered
+      and manufactures in Clyde, with aftermarket in Glendale, AZ (its employer profile; the text still calls LEAP 'being
+      developed', so it is old). Mentor, Ohio: JobsOhio (Aug 2026) says the division invested $10M in nozzle repair
+      capacity there. Parker's Ogden sites: a Jan 2018 state release says the Ogden operation is the Control Systems
+      Division, 'flight control actuation equipment', with repair work moved there from California; so no nozzle work
+      is shown in Utah. 19 nozzles per LEAP (Fortune, Mar 2015) and the 100,000th printed tip at GE Auburn (Aug 2021)
+      are confirmed. Not confirmed: that AA TECH receives GE's printed tips (inferred from its LEAP nozzle role). The
+      speaker quote is from a 19 Jun 2019 article (3D Printing Industry), which gives his title as general manager of
+      the Gas Turbine Fuel Systems PowerGen Division and places Parker Aerospace in California; no newer source was
+      found, so his role may be out of date. Parker's own pages returned 403 and were not read. The 3DPI article says
+      the TF50F nozzle and manifold use electron-beam welding, so how much of the Vericor part is printed is not clear.
   - part_id: P3-fuelnozzle
     target: Solar Turbines (Caterpillar)
     short_name: Solar Turbines
@@ -1107,31 +1162,44 @@ targets:
     region: national
     target_type: engine-oem
     relation_to_part: >-
-      designs: ran DOE-funded projects on printed Ni-alloy fuel injector parts (with EWI, 2014-2017) and on AM fuel
-      injector design (with Penn State, 2019-2023).
+      designs: industrial gas turbine maker (14,500 units installed per its 2016 DOE review) that took part in DOE-funded
+      projects on printed fuel injectors: with EWI on laser powder bed fusion of a nickel-alloy injector tip (2014-2017)
+      and with Penn State on a fuel injector design method using hybrid additive manufacturing (Oct 2019 to Sep 2022,
+      extended to Sep 2024). In both Solar was the industry partner. No printed injector in production is public.
     role_to_approach: combustion engineering manager or materials and processes manager for fuel injectors
     gain: >-
-      Small-lot alloy and parameter screening for printed injector tips with in-situ monitoring, extending its DOE
-      injector work to new alloys.
+      Small-lot alloy and parameter screening for printed injector tips with in-situ monitoring, extending its DOE injector
+      work to new alloys.
     letter_part: >-
-      additively manufactured fuel injector tip for an industrial gas turbine (Delavan patent tip and LEAP tip as
-      reference)
+      additively manufactured fuel injector tip for an industrial gas turbine (Delavan patent tip and LEAP tip as reference)
     letter_qualification_route: DOE-funded rig tests, then Solar's internal engine qualification
     letter_they_provide: injector requirements, combustion rig access, cost share as in its DOE projects
     likelihood: 3
-    likelihood_reason: routinely partners with universities on DOE turbine projects
-    value: 4
-    value_reason: makes fuel injectors for its turbines in volume and owns the rig tests
+    likelihood_reason: routinely partners with universities on DOE turbine projects (EWI, Penn State) and gives cost
+      share
+    value: 3
+    value_reason: >-
+      an industrial gas turbine maker that has worked on printed injector tips; no production use of printed injectors
+      found
     confidence: partly verified
     sources:
     - >-
-      https://www.netl.doe.gov/File%20Library/Events/2015/crosscutting/Crosscutting_20150428_Poster03_EWI.pdf
-    - >-
-      https://netl.doe.gov/sites/default/files/2017-12/Presentantion_20160419_0900A_FE0023974_EWI.pdf
+      https://www.netl.doe.gov/sites/default/files/event-proceedings/2015/crosscutting/Crosscutting_20150428_Poster03_EWI.pdf
+    - https://netl.doe.gov/sites/default/files/2017-12/Presentantion_20160419_0900A_FE0023974_EWI.pdf
     - https://www.osti.gov/servlets/purl/2483903
     - https://netl.doe.gov/sites/default/files/netl-file/23UTSR_30_OConnor.pdf
+    - https://netl.doe.gov/sites/default/files/netl-file/24UTSR/24UTSR_OConnor.pdf
     notes: >-
-      No evidence that printed injectors are in production at Solar. Strong fit for a DOE proposal.
+      Confirmed from the DOE documents (read as PDFs): the EWI 2015 poster (EWI and Solar authors; injector tip is hard
+      to cast with long lead time; powders, AM parameters, heat treatment), the Apr 2016 EWI annual review (tip in 'Alloy
+      X', a Ni-Cr-Fe-Mo alloy; Solar at San Diego, 7,000 employees), the Penn State final report (Solar as industry
+      cost-share partner, advising on manufacturing and combustion) and the Penn State reviews of Oct 2023 and Sep 2024
+      (project Oct 2019 to Sep 2022, extended to Sep 2024; printed Inconel 718 injector geometries per a search summary).
+      The EWI project dates (Nov 2014 to Oct 2017) come from the final report as quoted in a search result, not opened.
+      Newest public source: Sep 2024. No evidence that printed injectors are in production at Solar; the projects are
+      DOE-funded development. Value lowered from 4 to 3 because the 'makes injectors in volume and owns the rig tests'
+      claim was not found: Solar is the industry partner and the rig work in the Penn State project is at the university.
+      Strong fit for a DOE proposal.
   - part_id: P3-fuelnozzle
     target: GE Aerospace
     unit_or_program: Auburn additive manufacturing plant (LEAP fuel nozzle tips)

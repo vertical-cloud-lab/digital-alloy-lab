@@ -23,7 +23,7 @@ are likelihood x value.
 
 | # | Target | Parts | Why first |
 |---|---|---|---|
-| 1 | Ogden Air Logistics Complex, Hill AFB (574th AMXS, the F-22 depot; RAPID, its reverse-engineering and AM lab) | P5 (20), P4 (16) | installed the anchor bracket in Dec 2018; BYU's five-year Educational Partnership Agreement with the Air Force (Sept 2022) covers work with Hill personnel |
+| 1 | Ogden Air Logistics Complex, Hill AFB (574th AMXS, the F-22 depot; RAPID, its reverse-engineering and AM lab) | P5 (20), P4 (16) | installed the anchor bracket in Dec 2018; BYU's five-year Educational Partnership Agreement with the Air Force (Sep 2022) covers work with Hill personnel |
 | 2 | Space Dynamics Laboratory, North Logan | P2 (20), P6 (8) | designed and qualified the anchor tank (2024); also ran ground operations for microwave-sounder CubeSats, and has vibration and thermal-vacuum chambers for its own missions |
 | 3 | Weather Stream (Orbital Micro Systems), Boulder | P6 (20) | builds 118 and 183 GHz small-satellite sounders, the anchor horn's band, with a NOAA award from Aug 2026 |
 | 4 | Agile Space Industries, Durango | P1 (16), P2 (16) | prints thruster and preburner hardware, makes propellant tanks, and runs hot-fire stands for outside customers |
@@ -31,7 +31,7 @@ are likelihood x value.
 | 6 | University of Colorado Boulder, PolarCube team | P6 (16) | designed the anchor horn and co-authored its 2017 NIST measurement |
 | 7 | Ursa Major, Berthoud | P1 (16) | prints and hot-fires its own engines; keeps injector designs in-house, so ask for requirements and test data |
 | 8 | AFLCMC F-22 Division (program director and product support manager at Hill since 2020) | P5 (15) | the office that would sign an AFWERX Phase II Government Engagement Memorandum for the bracket |
-| 9 | Williams International, Ogden | P3 (12) | Utah's engine maker; check first whether its combustors use nozzle tips of this kind or rotary injection |
+| 9 | Williams International, Ogden | P3 (12) | Utah's engine maker, adding 316 jobs in Ogden (2025); its FJ44 feeds fuel through a rotating (slinger) nozzle, not LEAP-style tips, so ask about printed combustor and fuel-system parts in general |
 | 10 | Barnes Aerospace, Ogden | P4 (12) | lists pylon fairing assemblies, superplastic forming, diffusion bonding and titanium among its products and capabilities, and no printing |
 
 The 47G UAMMI Institute (Utah's aerospace and defense association, merged with UAMMI in May 2024) scores lower (10)
@@ -46,7 +46,7 @@ because its letter would be general, but it is an easy ask and can introduce the
 |---|---|---|---|---|---|
 | `P1-injector` (10) | Agile Space Industries (16) | Ursa Major (16) | NASA Marshall (15) | Sierra Space (12) | Phantom Space (12) |
 | `P2-tank` (11) | Space Dynamics Laboratory (20) | Agile Space Industries (16) | Orbit Fab (12) | True Anomaly (12) | Velo3D (12) |
-| `P3-fuelnozzle` (9) | Williams International (12) | Woodward (12) | Beehive Industries (12) | Parker Aerospace (12) | Solar Turbines (12) |
+| `P3-fuelnozzle` (9) | Williams International (12) | Woodward (12) | Beehive Industries (12) | Parker Aerospace (12) | Collins Aerospace (RTX) (10) |
 | `P4-pylonbracket` (10) | Ogden ALC (574th AMXS and RAPID) (16) | Wichita State's NIAR (16) | Barnes Aerospace (12) | Norsk Titanium (12) | Airbus (10) |
 | `P5-kickbracket` (9) | Ogden ALC, 574th AMXS (F-22 depot) (20) | Ogden ALC, RAPID lab (16) | AFLCMC F-22 Division (15) | KIHOMAC (12) | Lockheed Martin F-22 Sustainment (10) |
 | `P6-horn` (9) | Weather Stream (Orbital Micro Systems) (20) | Optisys (16) | University of Colorado Boulder (16) | Custom Microwave (12) | NIST Boulder (12) |
@@ -68,10 +68,13 @@ Companies only (the `sector` column), best three per part, with where they are:
 - **P1:** no Utah target (Northrop Grumman's Utah sites build solid motors only). The nearest injector makers are
   in Colorado: Agile, Ursa Major and Sierra Space. Rocket Lab and Rocketdyne (the RL10 maker, sold by L3Harris in Aug 2026) print injectors in volume, but in-house.
 - **P2:** the tank's designer, SDL, and its printers, Velo3D and ATI, plus Colorado's propulsion cluster. Agile also
-  makes tanks; Orbit Fab, True Anomaly and Momentus use or make them.
-- **P3:** the Utah link is weak. Williams (Ogden) may use rotary injection rather than nozzle tips, Woodward builds
-  its nozzles in Michigan, and Parker's Utah sites make flight controls (its GE joint venture, AA TECH, builds LEAP
-  nozzles in New York).
+  makes tanks; Orbit Fab, True Anomaly and Momentus use or make them. Northrop Grumman builds ESPAStar buses but
+  also makes its own tanks.
+- **P3:** the Utah link is weak. Williams (Ogden) feeds its FJ44 combustor through a rotating (slinger) nozzle
+  rather than tips, Woodward builds its nozzles in Michigan, and Parker's Ogden site makes flight-control actuation
+  (its GE joint venture, AA TECH, builds LEAP nozzles in New York). Beehive (Centennial, CO) prints small jet engines
+  but names no printed injector, and Solar Turbines' printed injector tips are DOE-funded development, not
+  production.
 - **P4:** Arconic printed the bracket in Austin in 2017 and is now Howmet, but no public source shows Howmet still
   printing it. Utah's
   titanium makers (Barnes, and PCC Aerostructures, formerly Klune) form and machine. Wichita State's NIAR leads the
