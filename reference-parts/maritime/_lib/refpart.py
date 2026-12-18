@@ -483,7 +483,10 @@ def write_md(part: Part, rec: dict, here: Path):
           "[`render.png`](render.png). Rebuild with `python build.py` in the CadQuery environment.", "",
           "![render](render.png)", "", "## Sources", "", "| Id | Source | License | Used for |", "|---|---|---|---|"]
     for s_ in part.sources:
-        L.append(f"| {s_.id} | [{s_.title}]({s_.url}) ({s_.org}, {s_.date}) | {s_.license} | {s_.used_for} |")
+        # a source inside the field folder (an Edison answer) is linked relative to the field root; this file is one
+        # level down, in the part's folder
+        url = s_.url if "://" in s_.url or s_.url.startswith(("/", "#", "../")) else "../" + s_.url
+        L.append(f"| {s_.id} | [{s_.title}]({url}) ({s_.org}, {s_.date}) | {s_.license} | {s_.used_for} |")
     if part.images:
         L += ["", "Committed reference images (public domain or openly licensed only):", ""]
         for f, sid, lic, what in part.images:

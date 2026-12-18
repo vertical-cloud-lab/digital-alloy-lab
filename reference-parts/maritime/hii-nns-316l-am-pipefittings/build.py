@@ -30,7 +30,7 @@ d = {
     "l_small": Dim(round(92 * MMPX), "S1 photo: straight small-end band about 92 px", "+-6 mm"),
     "t_large": Dim(6.02, "standard: ASME B36.19 Sch 40S wall for NPS 4 (est. schedule)", "Sch 10S would be 3.05"),
     "t_small": Dim(5.49, "standard: Sch 40S wall for NPS 3 (est. schedule)", "Sch 10S would be 3.05"),
-    "bevel": Dim(37.5, "standard: ASME B16.25 butt-weld bevel (est.: the photo's ends look square, so it is not drawn)", "", unit="deg"),
+    "bevel": Dim(37.5, "standard: ASME B16.25 butt-weld bevel (est.: the photo's ends look square, so it is not drawn)", "standard value; not drawn", unit="deg"),
 }
 v = lambda k: float(d[k].value)
 L, R1, R2 = v("length"), v("od_large") / 2, v("od_small") / 2

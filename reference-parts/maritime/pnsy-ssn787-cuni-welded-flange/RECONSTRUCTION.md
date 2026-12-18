@@ -30,7 +30,7 @@ No geometry is published. A standard ASME B16.5 Class 150 NPS 4 weld-neck flange
 | `od` | 228.6 mm | S3 ASME B16.5 Cl 150, NPS 4 (a standard, not S1) | +-0 if the part follows B16.5 |
 | `thick` | 23.9 mm | S3 ASME B16.5 Cl 150, NPS 4 | +-0 if B16.5 |
 | `bc` | 190.5 mm | S3 ASME B16.5 Cl 150, NPS 4 | +-0 if B16.5 |
-| `n_bolts` | 8 - | S3 ASME B16.5 Cl 150, NPS 4 |  |
+| `n_bolts` | 8 - | S3 ASME B16.5 Cl 150, NPS 4 | exact for the standard (the flange class is assumed) |
 | `hole` | 19.1 mm | S3 ASME B16.5 Cl 150, NPS 4 | +-0 if B16.5 |
 | `neck_od` | 114.3 mm | S3 ASME B36.10 pipe OD, NPS 4 | +-0 |
 | `bore` | 101.6 mm | est.: neck OD less two 6.35 mm walls (Sch 40-ish copper-nickel pipe) | +-3 mm |

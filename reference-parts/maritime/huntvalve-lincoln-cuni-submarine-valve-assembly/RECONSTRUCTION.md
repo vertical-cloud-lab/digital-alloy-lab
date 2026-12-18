@@ -33,7 +33,7 @@ Scaled from the finished valve in S1's photo pair (right half, enlarged 2x): 455
 | `lower_w` | 138 mm | S1 photo: lower chamber about 230 px wide | +-20 % |
 | `lower_d` | 124 mm | est.: lower chamber depth, its flat face is seen head-on | +-25 % |
 | `port_z` | 63 mm | S1 photo: port axes 105 px above the bottom | +-20 % |
-| `mass_assembly` | 32 kg | S1 (stated) |  |
+| `mass_assembly` | 32 kg | S1 (stated) | stated |
 | `socket_d` | 61.1 mm | standard: ASME B16.11 socket bore for NPS 2 (pipe OD 60.3 mm) | +-0.3 mm |
 | `socket_depth` | 16 mm | standard: B16.11 minimum socket depth for NPS 2 is 16 mm | min |
 | `bore` | 49 mm | est.: NPS 2 Sch 80 bore | +-5 mm |

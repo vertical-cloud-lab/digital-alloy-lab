@@ -13,7 +13,7 @@ Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its 
 | Id | Source | License | Used for |
 |---|---|---|---|
 | S1 | [Review of additive manufacturing in marine and offshore applications (Metals 16:596)](https://doi.org/10.3390/met16060596) (MDPI Metals, 2026-05) | CC BY 4.0 | Ramen Valves Grade 5 titanium control valves by EBM, for seawater resistance |
-| S2 | [Edison Scientific search summary (this repo)](edison/propulsors-pumps-valves/answer.md) (Edison Scientific, 2026-12-17) | search summary (this repo) | table row 13 |
+| S2 | [Edison Scientific search summary (this repo)](../edison/propulsors-pumps-valves/answer.md) (Edison Scientific, 2026-12-17) | search summary (this repo) | table row 13 |
 
 No third-party image that is not public domain or openly licensed is committed; such sources are cited above by link and figure.
 
@@ -54,11 +54,11 @@ No third-party image that is not public domain or openly licensed is committed; 
   - D40 (39.8 mm, 15 mm tall): largest scale 0.0963 (up axis y, height 152.35 mm)
   - D25 (24.8 mm, 15 mm tall): largest scale 0.0608 (up axis x, height 203.0 mm)
 - Fine features: none flagged
-- Full-size section that fits: an 11 mm slice through the body wall and one flange (about 80 mm wide at 0.6x) on T3, or the whole body at 0.17x on D40
+- Full-size section that fits: an 11 mm slice through the body wall and one flange (about 80 mm wide at 0.6x) on T3, or the whole body at 0.09x on D40
 
 ## Printing it on FT-1
 
-Print the half-section of the body at 0.17x on D40 for the form, or a flange-and-wall slice at 0.5x on T3 for Ti-6Al-4V wall testing.
+Print the half-section of the body at 0.09x on D40 for the form, or a flange-and-wall slice at 0.5x on T3 for Ti-6Al-4V wall testing.
 
 ## Notes
 

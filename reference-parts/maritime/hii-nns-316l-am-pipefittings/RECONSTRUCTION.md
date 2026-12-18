@@ -31,7 +31,7 @@ HII's lead photo (S1) shows five printed concentric reducers. The largest is 250
 | `l_small` | 42 mm | S1 photo: straight small-end band about 92 px | +-6 mm |
 | `t_large` | 6.02 mm | standard: ASME B36.19 Sch 40S wall for NPS 4 (est. schedule) | Sch 10S would be 3.05 |
 | `t_small` | 5.49 mm | standard: Sch 40S wall for NPS 3 (est. schedule) | Sch 10S would be 3.05 |
-| `bevel` | 37.5 deg | standard: ASME B16.25 butt-weld bevel (est.: the photo's ends look square, so it is not drawn) |  |
+| `bevel` | 37.5 deg | standard: ASME B16.25 butt-weld bevel (est.: the photo's ends look square, so it is not drawn) | standard value; not drawn |
 
 ## What the evidence pins down
 

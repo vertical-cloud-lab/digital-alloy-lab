@@ -29,7 +29,7 @@ Nothing about the shape is published. A typical flanged two-end ball valve body 
 | `flange_od` | 152.4 mm | S2 ASME B16.5 Cl 150, NPS 2 (est. class size) | typical |
 | `flange_t` | 19.1 mm | S2 ASME B16.5 Cl 150, NPS 2 | typical |
 | `bc` | 120.7 mm | S2 ASME B16.5 Cl 150, NPS 2 | typical |
-| `n_bolts` | 4 - | S2 |  |
+| `n_bolts` | 4 - | S2 | exact for the standard (the flange class is assumed) |
 | `hole` | 19.1 mm | S2 | typical |
 | `bore` | 38 mm | est.: standard-port bore of a 2 in ball valve | +-4 mm |
 | `body_d` | 88 mm | est.: barrel around the ball | +-8 mm |

@@ -13,7 +13,7 @@ Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its 
 | Id | Source | License | Used for |
 |---|---|---|---|
 | S1 | [Review of wire arc additive manufacturing (Materials 19(21):4631)](https://doi.org/10.3390/ma19214631) (MDPI Materials, 2026-10) | CC BY 4.0 | AML3D reducer, 940 kg, 850 x 450 mm, 41 mm wall, 35 MPa for 60 min, LR witnessed |
-| S2 | [Edison Scientific search summary (this repo)](edison/navy-surface-submarine/answer.md) (Edison Scientific, 2026-12-17) | search summary (this repo) | table row on the AML3D reducer |
+| S2 | [Edison Scientific search summary (this repo)](../edison/navy-surface-submarine/answer.md) (Edison Scientific, 2026-12-17) | search summary (this repo) | table row on the AML3D reducer |
 | S3 | [ASME B36.10M welded and seamless wrought steel pipe (standard tables)](https://www.asme.org/codes-standards/find-codes-standards/b36-10-welded-seamless-wrought-steel-pipe) (ASME, 2018) | copyrighted, cited only | NPS 16 OD 406.4 mm, Sch 160 wall 40.5 mm; NPS 12 OD 323.9 mm, Sch 160 wall 33.3 mm |
 
 No third-party image that is not public domain or openly licensed is committed; such sources are cited above by link and figure.

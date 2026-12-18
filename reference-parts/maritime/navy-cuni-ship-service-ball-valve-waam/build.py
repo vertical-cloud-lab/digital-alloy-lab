@@ -24,7 +24,7 @@ d = {
     "flange_od": Dim(fl[0], "S2 ASME B16.5 Cl 150, NPS 2 (est. class size)", "typical"),
     "flange_t": Dim(fl[1], "S2 ASME B16.5 Cl 150, NPS 2", "typical"),
     "bc": Dim(fl[2], "S2 ASME B16.5 Cl 150, NPS 2", "typical"),
-    "n_bolts": Dim(fl[3], "S2", "", unit="-"),
+    "n_bolts": Dim(fl[3], "S2", "exact for the standard (the flange class is assumed)", unit="-"),
     "hole": Dim(fl[4], "S2", "typical"),
     "bore": Dim(38.0, "est.: standard-port bore of a 2 in ball valve", "+-4 mm"),
     "body_d": Dim(88.0, "est.: barrel around the ball", "+-8 mm"),

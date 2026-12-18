@@ -13,7 +13,7 @@ Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its 
 | Id | Source | License | Used for |
 |---|---|---|---|
 | S1 | [2205 duplex bolt by coaxial wire-laser DED (J. Mater. Eng. Perform. 35:20770-20790)](https://doi.org/10.1007/s11665-025-11152-2) (Springer / ASM, 2026-03) | copyrighted, cited only | abstract: 2205 bolt by wire-laser DED, solution annealing, -46 C Charpy, 6.6x cost against a bar-stock bolt |
-| S2 | [Edison Scientific search summary (this repo)](edison/more-parts-asia-offshore-repair/answer.md) (Edison Scientific, 2026-12-17) | search summary (this repo) | table row 5: a narrow, tall bolt |
+| S2 | [Edison Scientific search summary (this repo)](../edison/more-parts-asia-offshore-repair/answer.md) (Edison Scientific, 2026-12-17) | search summary (this repo) | table row 5: a narrow, tall bolt |
 | S3 | [ISO 4014 / ISO 4017 hexagon head bolts (standard dimensions)](https://www.iso.org/standard/50386.html) (ISO, 2011) | copyrighted, cited only | M16: 24 mm across flats, 10 mm head height, 2 mm pitch |
 
 No third-party image that is not public domain or openly licensed is committed; such sources are cited above by link and figure.

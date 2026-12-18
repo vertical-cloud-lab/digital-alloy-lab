@@ -2,7 +2,7 @@ slug: huntvalve-lincoln-cuni-submarine-valve-assembly
 part: 'Copper-nickel globe valve body for US Navy submarines: wire-arc DED by Lincoln Electric, assembled by Hunt
   Valve'
 catalog_id: huntvalve-lincoln-cuni-submarine-valve-assembly
-generated_utc: '2026-12-17T22:31:08Z'
+generated_utc: '2026-12-18T03:18:33Z'
 fidelity:
   grade: C
   reason: outline read from the finished valve's photo (S1), scaled so the body is about 20 kg of the stated 32
@@ -74,7 +74,7 @@ dimensions:
     value: 32.0
     unit: kg
     source: S1 (stated)
-    uncertainty: ''
+    uncertainty: stated
   socket_d:
     value: 61.1
     unit: mm

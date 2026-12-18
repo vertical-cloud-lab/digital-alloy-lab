@@ -28,7 +28,7 @@ d = {
     "od": Dim(fl[0], "S3 ASME B16.5 Cl 150, NPS 4 (a standard, not S1)", "+-0 if the part follows B16.5"),
     "thick": Dim(fl[1], "S3 ASME B16.5 Cl 150, NPS 4", "+-0 if B16.5"),
     "bc": Dim(fl[2], "S3 ASME B16.5 Cl 150, NPS 4", "+-0 if B16.5"),
-    "n_bolts": Dim(fl[3], "S3 ASME B16.5 Cl 150, NPS 4", "", unit="-"),
+    "n_bolts": Dim(fl[3], "S3 ASME B16.5 Cl 150, NPS 4", "exact for the standard (the flange class is assumed)", unit="-"),
     "hole": Dim(fl[4], "S3 ASME B16.5 Cl 150, NPS 4", "+-0 if B16.5"),
     "neck_od": Dim(PIPE_OD[4.0], "S3 ASME B36.10 pipe OD, NPS 4", "+-0"),
     "bore": Dim(101.6, "est.: neck OD less two 6.35 mm walls (Sch 40-ish copper-nickel pipe)", "+-3 mm"),

@@ -29,7 +29,7 @@ Nothing about the shape is published. A typical tailpiece stands in: a Class 150
 | `flange_od` | 152.4 mm | S3 ASME B16.5 Cl 150, NPS 2 (est. class size; S1 gives none) | typical |
 | `flange_t` | 19.1 mm | S3 ASME B16.5 Cl 150, NPS 2 | typical |
 | `bc` | 120.7 mm | S3 ASME B16.5 Cl 150, NPS 2 | typical |
-| `n_bolts` | 4 - | S3 ASME B16.5 Cl 150, NPS 2 |  |
+| `n_bolts` | 4 - | S3 ASME B16.5 Cl 150, NPS 2 | exact for the standard (the flange class is assumed) |
 | `hole` | 19.1 mm | S3 ASME B16.5 Cl 150, NPS 2 | typical |
 | `pipe_od` | 60.3 mm | S3 ASME B36.10, NPS 2 | typical |
 | `bore` | 48 mm | est.: full-port bore of a 2 in valve | +-4 mm |

@@ -36,7 +36,7 @@ d = {
     "lower_w": Dim(round(230 * MMPX), "S1 photo: lower chamber about 230 px wide", "+-20 %"),
     "lower_d": Dim(round(0.7 * 295 * MMPX), "est.: lower chamber depth, its flat face is seen head-on", "+-25 %"),
     "port_z": Dim(round(105 * MMPX), "S1 photo: port axes 105 px above the bottom", "+-20 %"),
-    "mass_assembly": Dim(32.0, "S1 (stated)", "", unit="kg"),
+    "mass_assembly": Dim(32.0, "S1 (stated)", "stated", unit="kg"),
     "socket_d": Dim(61.1, "standard: ASME B16.11 socket bore for NPS 2 (pipe OD 60.3 mm)", "+-0.3 mm"),
     "socket_depth": Dim(16.0, "standard: B16.11 minimum socket depth for NPS 2 is 16 mm", "min"),
     "bore": Dim(49.0, "est.: NPS 2 Sch 80 bore", "+-5 mm"),

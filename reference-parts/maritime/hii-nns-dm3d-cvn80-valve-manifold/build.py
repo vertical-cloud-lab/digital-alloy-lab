@@ -53,7 +53,7 @@ d = {
     "nozzle_od": Dim(150.0, "S1 photo: outlet nozzles about 78 px across", "+-20 mm"),
     "seat_d": Dim(100.0, "est.: 4 in outlet port, the valve seat at the bottom of the header", "+-15 mm"),
     "outlet_face_z": Dim(240.0, "S1 photo: outlet flange joints about 110-125 px below the header axis", "+-25 mm"),
-    "outlet_nps": Dim(4.0, "est.: outlet flanges about 110 px (215 mm) across; drawn as ASME B16.5 Class 150 NPS 4 (229 mm)", "", unit="in"),
+    "outlet_nps": Dim(4.0, "est.: outlet flanges about 110 px (215 mm) across; drawn as ASME B16.5 Class 150 NPS 4 (229 mm)", "+-1 size (NPS 3 to 5)", unit="in"),
     "inlet_fl_od": Dim(360.0, "S1 photo: inlet flange about 180 px across", "+-30 mm"),
     "inlet_fl_t": Dim(35.0, "est.", "+-8 mm"),
     "inlet_bc": Dim(318.0, "est.: 12 bolts (S1 photo shows about 8 on the visible half)", "+-15 mm"),

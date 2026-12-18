@@ -43,7 +43,7 @@ d = {
     "cart_h": Dim(40.0, "S1 photo", "+-10 mm"),
     "side_od": Dim(24.0, "S1 photo: a boss facing right behind the largest port", "+-6 mm"),
     "bottom_od": Dim(14.0, "S1 photo: two small ports facing down under the block", "+-4 mm"),
-    "mass_printed": Dim(2.1, "S1 (stated: 2.1 kg printed, 14 kg conventional)", "", unit="kg"),
+    "mass_printed": Dim(2.1, "S1 (stated: 2.1 kg printed, 14 kg conventional)", "stated", unit="kg"),
 }
 v = lambda k: float(d[k].value)
 ys = v("spine_y")

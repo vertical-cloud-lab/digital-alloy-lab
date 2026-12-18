@@ -2,7 +2,7 @@ slug: navy-cuni-ship-service-ball-valve-waam
 part: 'Copper-nickel ship service ball valve body (wire arc AM, Maritime Industrial Base): typical NPS 2 flanged
   ball valve'
 catalog_id: navy-cuni-ship-service-ball-valve-waam
-generated_utc: '2026-12-17T23:05:54Z'
+generated_utc: '2026-12-18T03:18:16Z'
 fidelity:
   grade: D
   reason: S1 names the part type, the alloy family and the process only; the body is a typical 2 in flanged ball
@@ -53,7 +53,7 @@ dimensions:
     value: 4
     unit: '-'
     source: S2
-    uncertainty: ''
+    uncertainty: exact for the standard (the flange class is assumed)
   hole:
     value: 19.1
     unit: mm

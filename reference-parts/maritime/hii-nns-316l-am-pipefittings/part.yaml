@@ -1,7 +1,7 @@
 slug: hii-nns-316l-am-pipefittings
 part: 316L AM pipe fitting (concentric reducer, NPS 4 x 3), Newport News Shipbuilding's NAVSEA-approved family
 catalog_id: hii-nns-316l-am-pipefittings
-generated_utc: '2026-12-17T22:37:00Z'
+generated_utc: '2026-12-18T03:18:19Z'
 fidelity:
   grade: C
   reason: the end sizes are standard pipe ODs matched to the photo's ratio (S1); the length and transition are scaled
@@ -59,7 +59,7 @@ dimensions:
     value: 37.5
     unit: deg
     source: 'standard: ASME B16.25 butt-weld bevel (est.: the photo''s ends look square, so it is not drawn)'
-    uncertainty: ''
+    uncertainty: standard value; not drawn
 plausible_features:
 - Sch 40S walls (schedule not stated)
 - square ends (a weld bevel would be machined)

@@ -27,7 +27,7 @@ d = {
     "flange_od": Dim(fl[0], "S3 ASME B16.5 Cl 150, NPS 3 (est. class size; S1 gives none)", "typical"),
     "flange_t": Dim(fl[1], "S3 ASME B16.5 Cl 150, NPS 3", "typical"),
     "bc": Dim(fl[2], "S3 ASME B16.5 Cl 150, NPS 3", "typical"),
-    "n_bolts": Dim(fl[3], "S3 ASME B16.5 Cl 150, NPS 3", "", unit="-"),
+    "n_bolts": Dim(fl[3], "S3 ASME B16.5 Cl 150, NPS 3", "exact for the standard (the flange class is assumed)", unit="-"),
     "hole": Dim(fl[4], "S3 ASME B16.5 Cl 150, NPS 3", "typical"),
     "pipe_od": Dim(PIPE_OD[3.0], "S3 ASME B36.10, NPS 3", "typical"),
     "wall": Dim(7.0, "est.: heavy-wall copper-nickel tail for a valve end", "+-2 mm"),

@@ -9,7 +9,7 @@ at commit [`561a5fa`](https://github.com/vertical-cloud-lab/aerospace-am-referen
 
 | File | Source | Changes |
 |---|---|---|
-| `_lib/refpart.py` | `_lib/refpart.py` | marine alloys added to `DENSITY` (NAB, CuNi, duplex, Monel, CP Ti, HSLA, 5xxx Al); `RECONSTRUCTION.md` links the release zip for STEP and STL (`RELEASE_ZIP_URL`), since they are not in git here |
+| `_lib/refpart.py` | `_lib/refpart.py` | marine alloys added to `DENSITY` (NAB, CuNi, duplex, Monel, CP Ti, HSLA, 5xxx Al); `RECONSTRUCTION.md` links the release zip for STEP and STL (`RELEASE_ZIP_URL`), since they are not in git here, and links sources inside the field folder (Edison answers) relative to the part's folder |
 | `_lib/runbuild.py` | `_lib/runbuild.py` | none |
 | `../build_catalog.py` | `build_catalog.py` | adds the `field` and `regulator` columns at the end of `catalog.csv` (every aerospace column kept, in order); maritime system order; material classes for bronze, copper-nickel, duplex and Monel; an `in service` status class for parts installed aboard |
 | `../build_gallery.py` | `build_gallery.py` | maritime system order and titles |

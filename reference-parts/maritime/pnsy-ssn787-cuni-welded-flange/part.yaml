@@ -1,7 +1,7 @@
 slug: pnsy-ssn787-cuni-welded-flange
 part: 'Welded copper-nickel flange, USS Washington (SSN 787): typical NPS 4 Class 150 weld-neck flange (size est.)'
 catalog_id: pnsy-ssn787-cuni-welded-flange
-generated_utc: '2026-12-17T23:05:49Z'
+generated_utc: '2026-12-18T03:18:11Z'
 fidelity:
   grade: D
   reason: S1 names the part, the alloy family and the weld qualification but publishes no photo, size, pressure
@@ -58,7 +58,7 @@ dimensions:
     value: 8
     unit: '-'
     source: S3 ASME B16.5 Cl 150, NPS 4
-    uncertainty: ''
+    uncertainty: exact for the standard (the flange class is assumed)
   hole:
     value: 19.1
     unit: mm

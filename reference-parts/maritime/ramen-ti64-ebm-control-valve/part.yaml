@@ -1,7 +1,7 @@
 slug: ramen-ti64-ebm-control-valve
 part: Ramen Valves Ti-6Al-4V (Grade 5) control valve with a printed body, seawater service (EBM)
 catalog_id: ramen-ti64-ebm-control-valve
-generated_utc: '2026-12-17T23:01:19Z'
+generated_utc: '2026-12-18T03:18:53Z'
 fidelity:
   grade: D
   reason: S1 gives only the alloy, the process and the service (seawater); no dimension or photo, so the valve is
@@ -117,4 +117,4 @@ files:
   render: render.png
 notes: FT-1's laser powder bed is not EBM; the part is for the form and the thin Ti wall only.
 section_suggestion: an 11 mm slice through the body wall and one flange (about 80 mm wide at 0.6x) on T3, or the
-  whole body at 0.17x on D40
+  whole body at 0.09x on D40

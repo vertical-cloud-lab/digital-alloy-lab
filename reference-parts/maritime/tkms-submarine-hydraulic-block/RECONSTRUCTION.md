@@ -40,7 +40,7 @@ Read from tkMS's photo in S1 (downscaled to 900 px): the thumb holding the block
 | `cart_h` | 40 mm | S1 photo | +-10 mm |
 | `side_od` | 24 mm | S1 photo: a boss facing right behind the largest port | +-6 mm |
 | `bottom_od` | 14 mm | S1 photo: two small ports facing down under the block | +-4 mm |
-| `mass_printed` | 2.1 kg | S1 (stated: 2.1 kg printed, 14 kg conventional) |  |
+| `mass_printed` | 2.1 kg | S1 (stated: 2.1 kg printed, 14 kg conventional) | stated |
 
 ## What the evidence pins down
 

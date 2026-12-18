@@ -1,7 +1,7 @@
 slug: hii-nns-dm3d-cvn80-valve-manifold
 part: 'Valve manifold body, aircraft carrier Enterprise (CVN 80): laser-powder DED by DM3D for Newport News Shipbuilding'
 catalog_id: hii-nns-dm3d-cvn80-valve-manifold
-generated_utc: '2026-12-17T22:21:14Z'
+generated_utc: '2026-12-18T03:18:28Z'
 fidelity:
   grade: C
   reason: 'length and assembly mass stated (S1, S3, S4); the header, four valve bosses, four outlet nozzles and
@@ -127,7 +127,7 @@ dimensions:
     value: 4.0
     unit: in
     source: 'est.: outlet flanges about 110 px (215 mm) across; drawn as ASME B16.5 Class 150 NPS 4 (229 mm)'
-    uncertainty: ''
+    uncertainty: +-1 size (NPS 3 to 5)
   inlet_fl_od:
     value: 360.0
     unit: mm
