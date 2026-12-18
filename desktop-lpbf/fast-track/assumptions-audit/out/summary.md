@@ -7,5 +7,5 @@
 - by consequence: H: 92 | M: 111 | L: 68
 - by confidence: H: 17 | M: 135 | L: 119
 - high consequence and low confidence: 52
-- errors: 0; warnings (value not found near a cited line): 34
+- errors: 0; warnings (value not found near a cited line): 22
 

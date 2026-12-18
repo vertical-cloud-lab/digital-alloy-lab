@@ -40,8 +40,12 @@ def value_tokens(value: str) -> list[str]:
     toks = re.findall(r"\d[\d,]*(?:\.\d+)?", value)
     out = set()
     for t in toks:
+        bare = t.replace(",", "")
         out.add(t)
-        out.add(t.replace(",", ""))
+        out.add(bare)
+        whole, _, frac = bare.partition(".")
+        if len(whole) > 3:  # '3189.78' is often written '3,189.78' in a source
+            out.add(f"{int(whole):,}" + (f".{frac}" if frac else ""))
     return [t for t in out if len(t.replace(",", "").replace(".", "")) >= 2 or t.isdigit()]
 
 

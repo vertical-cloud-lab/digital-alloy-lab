@@ -165,10 +165,10 @@ High-consequence rows that aren't settled, least confident first. Each one's ful
 | STR-01 | frame minimum: first head-against-bed mode | 60 (100 goal) Hz | inconsistent, L | If the real forcing is within ~3x of 562's estimates, any frame >= 25 Hz holds spot motion under ~10 um (10 % of the 80-110 um spot); then the 60 Hz line, and the welded… |
 | CST-16 | first coupons week (FT-1) | Thu Feb 4 (Feb 9 high) date | stale, L | n/a |
 | CTL-28 | Reliability model: FT-1 first-year availability | 59 as designed; 84 with the changes % | stale, L | If true availability is 40 % not 59 %, schedule slips; spares purchase does not change unless a single item dominates |
-| CST-05 | Nilfisk CFM 118EXP passes as the NFPA 484 vacuum (cost if it fails) | 3189.78 USD | unverified, L | Any failure of either check flips: +3,190 against 49 of headroom. |
-| CST-06 | T3 well block MK-24-S from Xometry with the bore included in price | 256.99 USD | unverified, L | If the re-quote drops the bore: F1e fallback 350-1,250 (est.) => +93 to +993 over a 254 headroom for the high end; above about +254 net breaks cap. |
+| CST-05 | Nilfisk CFM 118EXP passes as the NFPA 484 vacuum (cost if it fails) | 3189.78 (README: $3,190) USD | unverified, L | Any failure of either check flips: +3,190 against 49 of headroom. |
+| CST-06 | T3 well block MK-24-S from Xometry with the bore included in price | 256.99 (README: $257) USD | unverified, L | If the re-quote drops the bore: F1e fallback 350-1,250 (est.) => +93 to +993 over a 254 headroom for the high end; above about +254 net breaks cap. |
 | CST-07 | second cylinder and two-cylinder header (G2b) cleared by EHS | 480 USD | unverified, L | EHS no: T3 bed moves to later; saves about 1,500 now but first-bar (T3) slips past first coupons. |
-| CST-10 | used Zaber X-LSM150A (recoater) price, shipping and import fee | 1318 USD | unverified, L | Listing sold: back to new stage 3,004 + PO delay (first coupons about Feb 4) and about 1,700 more cost. |
+| CST-10 | used Zaber X-LSM150A (recoater) price, shipping and import fee | 1318 (999 + 199 expedited shipping + 120 import fee, estima… | unverified, L | Listing sold: back to new stage 3,004 + PO delay (first coupons about Feb 4) and about 1,700 more cost. |
 | CST-11 | CW-6000DN chiller price, stock and freight | 999 USD | unverified, L | Ships from China (3-6 weeks): S2 full power slips weeks; US dealer +200-400. |
 | CST-18 | person-hours per day after Jan 6 | 4 h per person per day | unverified, L | At 2 h/day instead of 4 from Jan 6, first tracks past Jan 15 and shop pieces past Jan 8. |
 | CST-20 | critical path: LSO, Facilities, EKSMA beam dump, EHS field evaluation | Jan 11-13 date | unverified, L | Any gate after Jan 13 moves first tracks one-for-one. |
@@ -472,8 +472,9 @@ changed row's `open_prs` cell quotes them.
   [`method/extraction-brief.md`](method/extraction-brief.md).
 - [`check_register.py`](check_register.py): checks the register (columns, allowed values, that every cited file and
   line exists, and that the value appears near the cited line). It writes `out/summary.md`, `out/ranked.csv` and
-  `out/check-warnings.txt`. The latest run: 0 errors and 34 warnings, mostly values written with a `$` or a thousands
-  separator in the source.
+  `out/check-warnings.txt`. The latest run: 0 errors and 22 warnings. They are values derived from the cited line (a
+  sum or a variable, such as `o2_trip_ppm`), rows marked inconsistent whose other sources differ, and dates written
+  out in words.
 - [`make_readme.py`](make_readme.py): writes this README's three tables from the register.
 - [`method/fold_recomputes.py`](method/fold_recomputes.py): folds the recomputes, the PR 554/555 merge and the open-PR
   reads into the register. Each change carries its reason, and the script is safe to re-run.

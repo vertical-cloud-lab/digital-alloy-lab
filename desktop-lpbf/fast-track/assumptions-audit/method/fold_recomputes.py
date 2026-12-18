@@ -45,7 +45,18 @@ CHANGES: dict[str, dict[str, str]] = {
                    used_in=f"{B}/README.md:44 | {B}/README.md:94 | {B}/out/summary.json:13",
                    why="later total after PRs 554 and 555: 24,531.24 -> 24,946.23 (the Windows PC and two "
                        "assembled-board options moved to later)."),
-    "CST-05": dict(flip_threshold="Any failure of either check flips: +3,190 against 49 of headroom.",
+    "CST-04": dict(value="9460.97 (README: $9,461)",
+                   used_in=f"{B}/README.md:86 | {B}/t3.md:25 | {B}/out/summary.json:5",
+                   why="lines moved by the PR 554/555 merge."),
+    "CST-06": dict(value="256.99 (README: $257)",
+                   used_in=f"{B}/adds.csv:19 | {B}/t3.md:83 | {B}/README.md:40",
+                   why="lines moved by the PR 554/555 merge."),
+    "CST-07": dict(used_in=f"{B}/t3.md:111 | {B}/t3.md:63 | desktop-lpbf/fast-track/parts.csv:76",
+                   why="the budget README no longer states the header's $480 after the PR 554/555 merge; t3.md's "
+                       "row does."),
+    "CST-05": dict(value="3189.78 (README: $3,190)",
+                   used_in=f"{B}/README.md:123 | {B}/t3.md:175 | desktop-lpbf/fast-track/parts.csv:125",
+                   flip_threshold="Any failure of either check flips: +3,190 against 49 of headroom.",
                    why="headroom is now 49 USD (CST-02). R19 (C67) agrees the Group E listing is conditional: get "
                        "Nilfisk's written approval for AlSi10Mg."),
     "CST-21": dict(used_in=f"{B}/README.md:90", why="line moved by the PR 554/555 merge."),
@@ -164,7 +175,8 @@ CHANGES: dict[str, dict[str, str]] = {
                        "guarantee, 220 V single phase, freight not shown; the row's $2,399.99 is that plus $300 of "
                        "the $300-600 LTL freight (budget.py SHIPPING adds the other $300). Matches. eBay's page "
                        "errored twice."),
-    "CST-11": dict(why="PR 563 (open): Cloudray gives no 30-day return on items of $1,000 or more (the DN is $999), "
+    "CST-11": dict(used_in=f"{B}/adds.csv:4 | {B}/adds.csv:18 | {B}/reads-2026-12-17.csv:4",
+                   why="PR 563 (open): Cloudray gives no 30-day return on items of $1,000 or more (the DN is $999), "
                        "charges 15-20 % fees on returns, may ship from China, and lists it 'Not in Stock, Consult'. "
                        "Get a ship date and return terms in writing, or buy from a US TEYU dealer. "
                        "Pi-rig read Dec 17 23:54 UTC: still $999, 'Not in Stock, Consult before your purchase', "
@@ -181,8 +193,11 @@ CHANGES: dict[str, dict[str, str]] = {
     # --- listings read through the lab's Pi rig, Dec 17 23:52-23:56 UTC (out/listing-reads-2026-12-18.csv) ---
     "CST-09": dict(why="Pi-rig read Dec 17 23:55 UTC: eBay 358291508540 returned eBay's error page twice (not a bot "
                        "check), so the listing's state is unknown; last read Dec 17 morning (PR 563)."),
-    "CST-10": dict(why="Pi-rig read Dec 17 23:53 UTC: eBay 257294464067 showed a bot check (not solved, not retried); "
-                       "unread."),
+    "CST-10": dict(value="1318 (999 + 199 expedited shipping + 120 import fee, estimate)",
+                   used_in=f"{B}/adds.csv:15 | {B}/adds.csv:16 | {B}/adds.csv:17 | "
+                           f"{B}/reads-2026-12-17.csv:13",
+                   why="Pi-rig read Dec 17 23:53 UTC: eBay 257294464067 showed a bot check (not solved, not retried); "
+                       "unread. adds.csv rows A17-A19 moved to lines 15-17 in the PR 554/555 merge."),
     "CTL-08": dict(why="Pi-rig read Dec 17 23:56 UTC: the RTC4 card (eBay 366737163447) is live at $340 with free "
                        "FedEx and 30-day returns (buyer pays), against the plan's $400 + $8.80 (about $69 lower before "
                        "tax). PR 556's 12-bit DAC would give 0.1 W steps in place of the RTC4's 0.39 W."),
