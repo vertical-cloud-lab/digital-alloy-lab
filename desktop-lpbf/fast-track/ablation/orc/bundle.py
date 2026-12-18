@@ -41,7 +41,7 @@ def build_scrubber():
         if h:
             pats.append((re.compile(re.escape(h)), '<host>', h))
     pats.append((re.compile(r'\b[\w.-]+\.(?:rc\.)?byu\.edu\b'), '<host>', 'byu.edu'))
-    pats.append((re.compile(r'\b[mngl]\d{1,2}[a-z]?-\d+-\d+\b'), '<host>', None))
+    pats.append((re.compile(r'\b(?:[mngl]\d{1,2}[a-z]?|phys)-\d+-\d+\b'), '<host>', None))  # m12-.., m9g-.., phys-.. (physics2)
     pats.append((re.compile(r'\blogin\d*(?:\.[\w.-]+)?\b(?=[\s:"\']|$)'), '<host>', 'login'))
     pats.append((re.compile(r'[\w.+-]+@[\w-]+(?:\.[\w-]+)+'), '<email>', '@'))
 
