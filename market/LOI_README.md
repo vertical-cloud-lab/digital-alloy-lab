@@ -44,8 +44,8 @@ because its letter would be general, but it is an easy ask and can introduce the
 
 | Part | 1 | 2 | 3 | 4 | 5 |
 |---|---|---|---|---|---|
-| `P1-injector` (10) | Agile Space Industries (16) | Ursa Major (16) | NASA Marshall (15) | Sierra Space (12) | Phantom Space (12) |
-| `P2-tank` (11) | Space Dynamics Laboratory (20) | Agile Space Industries (16) | Orbit Fab (12) | True Anomaly (12) | Velo3D (12) |
+| `P1-injector` (10) | Ursa Major (16) | NASA Marshall (15) | Sierra Space (12) | Agile Space Industries (12) | Phantom Space (12) |
+| `P2-tank` (11) | Space Dynamics Laboratory (20) | Agile Space Industries (12) | Orbit Fab (12) | True Anomaly (12) | Velo3D (12) |
 | `P3-fuelnozzle` (9) | Williams International (12) | Woodward (12) | Beehive Industries (12) | Honeywell Aerospace (12) | Parker Aerospace (12) |
 | `P4-pylonbracket` (10) | Ogden ALC (574th AMXS and RAPID) (16) | Wichita State's NIAR (16) | Barnes Aerospace (12) | Norsk Titanium (12) | Airbus (10) |
 | `P5-kickbracket` (9) | Ogden ALC, 574th AMXS (F-22 depot) (20) | Ogden ALC, RAPID lab (16) | AFLCMC F-22 Division (15) | KIHOMAC (12) | Lockheed Martin F-22 Sustainment (10) |
@@ -55,8 +55,8 @@ Companies only (the `sector` column), best three per part, with where they are:
 
 | Part | 1 | 2 | 3 |
 |---|---|---|---|
-| `P1-injector` | Agile Space Industries, CO (16) | Ursa Major, CO (16) | Sierra Space, CO (12) |
-| `P2-tank` | Agile Space Industries, CO (16) | Orbit Fab, CO (12) | True Anomaly, CO (12) |
+| `P1-injector` | Ursa Major, CO (16) | Sierra Space, CO (12) | Agile Space Industries, CO (12) |
+| `P2-tank` | Agile Space Industries, CO (12) | Orbit Fab, CO (12) | True Anomaly, CO (12) |
 | `P3-fuelnozzle` | Williams International, UT (12) | Woodward, CO (12) | Beehive Industries, CO (12) |
 | `P4-pylonbracket` | Barnes Aerospace, UT (12) | Norsk Titanium, NY (12) | Airbus, NC (10) |
 | `P5-kickbracket` | KIHOMAC, UT (12) | Lockheed Martin F-22 Sustainment, UT (10) |  |
