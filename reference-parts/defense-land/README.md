@@ -169,7 +169,8 @@ Most public land-defense AM parts are field and depot spares:
 - **Cold spray** (SPEE3D's trailer and container printers): Project Convergence 2022, the Australian Army's 2020
   and 2021 field trials (M113 parts, a bulk fuel module hinge and an ASLAV gunner's ratchet), the Tennessee Army
   National Guard and the British Army's REME.
-- **Laser DED and cold spray repairs** at Anniston and Letterkenny Army Depots.
+- **Laser DED and cold spray repairs** at Anniston and Letterkenny Army Depots, among them the Army's laser DED
+  repairs of AGT1500 turbine rotors and a nozzle in Inconel 713, at under 40 % of a new part's cost.
 - **Wire-arc and wire-laser DED:** BAE Systems Hägglunds' Microfactory, the GDELS ASCOD door axis, NP Aerospace's
   Mastiff differential carrier, Nurol Makina's field-trialed connection component, and ORNL's printed Willys Jeep
   bumper.
