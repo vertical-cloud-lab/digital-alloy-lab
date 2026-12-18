@@ -18,9 +18,9 @@ S = [
            'https://3dprint.com/240973/kiwi-companies-build-3d-printed-training-prosthetics-for-female-para-athletes/', 'copyrighted',
            'maker, process, machines, purpose; photos; process and machines used; nothing on shape'),
     Source('S2', 'Zenith Tecnica and HPSNZ collaborate on AM equipment for para athletes',
-           'Metal AM magazine', '2019',
+           'Metal AM magazine', '2019-04-12',
            'https://www.metal-am.com/zenith-tecnica-and-hpsnz-collaborate-on-am-equipment-for-para-athletes/', 'copyrighted',
-           'search snippet only: EBM titanium attachments for gym training, not running'),
+           'read on 2026-12-18 in the Wayback copy of 2025-10-14: EBAM titanium prosthetics for two para athletes, for training'),
 ]
 d = {
     "bar_d": Dim(25.0, "est.: women's Olympic barbell grip diameter (25 mm); S1 gives no bar, no size", "+-3 mm"),

@@ -2,7 +2,7 @@ slug: dentaurum-remanium-mlab-3-unit-fdp-framework
 part: SLM CoCrW three-unit posterior bridge framework, maxillary first premolar to first molar (Dentaurum remanium
   star, Concept Laser Mlab; in-vitro fit study)
 catalog_id: dentaurum-remanium-mlab-3-unit-fdp-framework
-generated_utc: '2026-12-17T22:01:20Z'
+generated_utc: '2026-12-18T11:48:21Z'
 fidelity:
   grade: B
   reason: 'the framework design is stated in S1''s Methods: 0.5 mm copings, a 70 um cement space sparing the 0.5
@@ -39,13 +39,13 @@ sources:
     used_for: mean crown mesiodistal and buccolingual widths and cervico-occlusal heights of the maxillary first
       and second premolar and first molar (also in _lib/dental.py MAX_TEETH)
   S3:
-    title: 'GUDID device record: remanium (Dentaurum)'
+    title: 'GUDID device record: remanium star CL (Dentaurum)'
     org: US NLM AccessGUDID
-    date: ''
+    date: '2019-11-20'
     url: https://accessgudid.nlm.nih.gov/devices/J011102403890
     license: US-gov public domain
-    used_for: the remanium alloy line is a listed US dental device (search snippet); remanium star is Dentaurum's
-      Co-Cr-W crown and bridge alloy (S1)
+    used_for: 'record read on 2026-12-18: remanium star CL, model 102-403-89, product code EJH, exempt from premarket
+      submission; remanium star is Dentaurum''s Co-Cr-W crown and bridge alloy (S1)'
 dimensions:
   pm1_md:
     value: 7.0

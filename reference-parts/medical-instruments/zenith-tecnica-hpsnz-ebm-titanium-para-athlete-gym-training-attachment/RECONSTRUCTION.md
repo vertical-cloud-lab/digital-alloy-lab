@@ -13,7 +13,7 @@ Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its 
 | Id | Source | License | Used for |
 |---|---|---|---|
 | S1 | [Kiwi companies build 3D printed training prosthetics for female para athletes](https://3dprint.com/240973/kiwi-companies-build-3d-printed-training-prosthetics-for-female-para-athletes/) (3DPrint.com, 2019-04-10) | copyrighted | maker, process, machines, purpose; photos; process and machines used; nothing on shape |
-| S2 | [Zenith Tecnica and HPSNZ collaborate on AM equipment for para athletes](https://www.metal-am.com/zenith-tecnica-and-hpsnz-collaborate-on-am-equipment-for-para-athletes/) (Metal AM magazine, 2019) | copyrighted | search snippet only: EBM titanium attachments for gym training, not running |
+| S2 | [Zenith Tecnica and HPSNZ collaborate on AM equipment for para athletes](https://www.metal-am.com/zenith-tecnica-and-hpsnz-collaborate-on-am-equipment-for-para-athletes/) (Metal AM magazine, 2019-04-12) | copyrighted | read on 2026-12-18 in the Wayback copy of 2025-10-14: EBAM titanium prosthetics for two para athletes, for training |
 
 No third-party image that is not public domain or openly licensed is committed; such sources are cited above by link and figure.
 

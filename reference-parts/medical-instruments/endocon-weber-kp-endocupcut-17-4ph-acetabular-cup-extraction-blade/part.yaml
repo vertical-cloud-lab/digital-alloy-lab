@@ -1,7 +1,7 @@
 slug: endocon-weber-kp-endocupcut-17-4ph-acetabular-cup-extraction-blade
 part: endoCupcut 17-4PH acetabular cup extraction blade insert (Endocon / Weber-KP), 54 mm long blade
 catalog_id: endocon-weber-kp-endocupcut-17-4ph-acetabular-cup-extraction-blade
-generated_utc: '2026-12-18T09:26:26Z'
+generated_utc: '2026-12-18T11:48:07Z'
 fidelity:
   grade: D
   reason: 'S1 states the blades are 17-4PH, printed on a Concept Laser Mlab, and sized 44 to 72 mm to match the
@@ -31,10 +31,11 @@ sources:
   S3:
     title: Additively manufactured cutting blades enable improved medical implant extraction
     org: Metal AM magazine
-    date: '2018'
+    date: '2018-09-18'
     url: https://www.metal-am.com/additively-manufactured-cutting-blades-enable-improved-medical-implant-extraction/
     license: copyrighted
-    used_for: search snippet only (page returned 403); same case
+    used_for: 'read on 2026-12-18 in the Wayback copy of 2025-07-18: 17-4 PH blades on a Concept Laser Mlab Cusing
+      100R, up to fifteen blades of 44-72 mm'
   S4:
     title: endoCupcut - Acetabular cup cutter (product page) and endocon Product Catalog EN, pp. 18-20
     org: endocon GmbH

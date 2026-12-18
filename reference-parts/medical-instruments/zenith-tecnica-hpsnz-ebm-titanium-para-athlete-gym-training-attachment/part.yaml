@@ -1,7 +1,7 @@
 slug: zenith-tecnica-hpsnz-ebm-titanium-para-athlete-gym-training-attachment
 part: Para-athlete gym training attachment, EBM titanium (HPSNZ / Zenith Tecnica), placeholder hook terminal
 catalog_id: zenith-tecnica-hpsnz-ebm-titanium-para-athlete-gym-training-attachment
-generated_utc: '2026-12-18T03:29:59Z'
+generated_utc: '2026-12-18T11:48:11Z'
 fidelity:
   grade: D
   reason: 'S1 and S2 state only that the attachment is EBM titanium (Arcam Q10plus and Q20plus) for upper-limb gym
@@ -23,10 +23,11 @@ sources:
   S2:
     title: Zenith Tecnica and HPSNZ collaborate on AM equipment for para athletes
     org: Metal AM magazine
-    date: '2019'
+    date: '2019-04-12'
     url: https://www.metal-am.com/zenith-tecnica-and-hpsnz-collaborate-on-am-equipment-for-para-athletes/
     license: copyrighted
-    used_for: 'search snippet only: EBM titanium attachments for gym training, not running'
+    used_for: 'read on 2026-12-18 in the Wayback copy of 2025-10-14: EBAM titanium prosthetics for two para athletes,
+      for training'
 dimensions:
   bar_d:
     value: 25.0

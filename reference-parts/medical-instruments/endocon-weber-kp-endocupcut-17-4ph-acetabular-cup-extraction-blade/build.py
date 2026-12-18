@@ -23,9 +23,9 @@ S = [
            'https://www.ge.com/additive/blog/additive-cutting-edge-joint-replacement-surgery', 'copyrighted',
            'search snippet only (page returned 404 when fetched)'),
     Source('S3', 'Additively manufactured cutting blades enable improved medical implant extraction',
-           'Metal AM magazine', '2018',
+           'Metal AM magazine', '2018-09-18',
            'https://www.metal-am.com/additively-manufactured-cutting-blades-enable-improved-medical-implant-extraction/', 'copyrighted',
-           'search snippet only (page returned 403); same case'),
+           'read on 2026-12-18 in the Wayback copy of 2025-07-18: 17-4 PH blades on a Concept Laser Mlab Cusing 100R, up to fifteen blades of 44-72 mm'),
     Source('S4', 'endoCupcut - Acetabular cup cutter (product page) and endocon Product Catalog EN, pp. 18-20',
            'endocon GmbH', 'read 2026-12-18', 'https://www.endocon.de/endocupcut.html', 'copyrighted, cited only',
            'blade inserts by cup diameter 42 to 72 mm, short and long (art. nos.), ball heads 22 to 36 mm steel and 38 to '

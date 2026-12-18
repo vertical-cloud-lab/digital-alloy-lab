@@ -15,7 +15,8 @@ from refpart import Dim, Part, Source, finish  # noqa: E402
 
 S = [
     Source("S1", "Cat with 4 frostbitten paws gets new feet made of titanium", "Live Science (relaying Tomsk Polytechnic University)", "2020-01-31", "https://www.livescience.com/cat-titanium-prosthetic-paws.html", "copyrighted", "read in full on 2026-12-18; quotes: 3D-printed prosthetics made from titanium / a coating made of calcium phosphate to help mount the titanium implants that were inserted and fused into her leg bones"),
-    Source("S2", "Frostbitten cat gets new lease on life thanks to titanium feet (search snippet)", "Fox News", "2020-02", "https://www.foxnews.com/science/frostbitten-cat-gets-new-lease-on-life-thanks-to-titanium-feet", "copyrighted", "search snippet"),
+    Source("S2", "Frostbitten cat gets new lease on life thanks to titanium paws", "Fox News", "2020-02-03", "https://www.foxnews.com/science/frostbitten-cat-gets-new-lease-on-life-thanks-to-titanium-feet", "copyrighted",
+           "read on 2026-12-18 in the Wayback copy of 2024-04-14: paws printed in titanium, calcium phosphate coating by micro-arc oxidation"),
 ]
 d = {
     "stem_d": Dim(5.0, "est.: stem diameter, a little under the canal of a cat tibia or radius (about 6-7 mm)", "+-1.5 mm"),

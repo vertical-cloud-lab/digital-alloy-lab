@@ -32,7 +32,7 @@ Sources: [S1](https://pmc.ncbi.nlm.nih.gov/articles/PMC7386369/) Fit of cobalt-c
 
 Regulator: FDA: base metal alloy 21 CFR 872.3710 (EJH), Class II; no K number found for remanium star
 
-Sources: [S1](https://doi.org/10.1007/s00784-025-06221-8) Comparison of the overall fit of three-unit posterior fixed dental prostheses fabricated w · [S2](https://shop.elsevier.com/books/wheelers-dental-anatomy-physiology-and-occlusion/nelson/978-0-323-26323-2) Wheeler's Dental Anatomy, Physiology and Occlusion, 10th ed., tooth-measurement tables (me · [S3](https://accessgudid.nlm.nih.gov/devices/J011102403890) GUDID device record: remanium (Dentaurum)
+Sources: [S1](https://doi.org/10.1007/s00784-025-06221-8) Comparison of the overall fit of three-unit posterior fixed dental prostheses fabricated w · [S2](https://shop.elsevier.com/books/wheelers-dental-anatomy-physiology-and-occlusion/nelson/978-0-323-26323-2) Wheeler's Dental Anatomy, Physiology and Occlusion, 10th ed., tooth-measurement tables (me · [S3](https://accessgudid.nlm.nih.gov/devices/J011102403890) GUDID device record: remanium star CL (Dentaurum)
 
 ### DMLS CoCr molar crown coping (EOS CobaltChrome SP2, EOSINT M270; in-vitro fit study on a turned master die)
 
@@ -1092,7 +1092,7 @@ Sources: [S1](https://doi.org/10.2460/javma.251.5.566) Clinical outcomes of pati
 
 Regulator: veterinary: no FDA premarket review: FDA 'does not require submission of a 510(k), PMA, or any pre-market approval for devices intended for animal use'; makers and distributors carry safety/labeling responsibility; FDA c
 
-Sources: [S1](https://www.livescience.com/cat-titanium-prosthetic-paws.html) Cat with 4 frostbitten paws gets new feet made of titanium · [S2](https://www.foxnews.com/science/frostbitten-cat-gets-new-lease-on-life-thanks-to-titanium-feet) Frostbitten cat gets new lease on life thanks to titanium feet (search snippet)
+Sources: [S1](https://www.livescience.com/cat-titanium-prosthetic-paws.html) Cat with 4 frostbitten paws gets new feet made of titanium · [S2](https://www.foxnews.com/science/frostbitten-cat-gets-new-lease-on-life-thanks-to-titanium-feet) Frostbitten cat gets new lease on life thanks to titanium paws
 
 ### Patient-specific titanium skull roof with porous edge (Utrecht / 3D Systems, husky; representative size)
 

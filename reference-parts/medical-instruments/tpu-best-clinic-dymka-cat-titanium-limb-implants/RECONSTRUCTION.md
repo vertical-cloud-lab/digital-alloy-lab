@@ -13,7 +13,7 @@ Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its 
 | Id | Source | License | Used for |
 |---|---|---|---|
 | S1 | [Cat with 4 frostbitten paws gets new feet made of titanium](https://www.livescience.com/cat-titanium-prosthetic-paws.html) (Live Science (relaying Tomsk Polytechnic University), 2020-01-31) | copyrighted | read in full on 2026-12-18; quotes: 3D-printed prosthetics made from titanium / a coating made of calcium phosphate to help mount the titanium implants that were inserted and fused into her leg bones |
-| S2 | [Frostbitten cat gets new lease on life thanks to titanium feet (search snippet)](https://www.foxnews.com/science/frostbitten-cat-gets-new-lease-on-life-thanks-to-titanium-feet) (Fox News, 2020-02) | copyrighted | search snippet |
+| S2 | [Frostbitten cat gets new lease on life thanks to titanium paws](https://www.foxnews.com/science/frostbitten-cat-gets-new-lease-on-life-thanks-to-titanium-feet) (Fox News, 2020-02-03) | copyrighted | read on 2026-12-18 in the Wayback copy of 2024-04-14: paws printed in titanium, calcium phosphate coating by micro-arc oxidation |
 
 No third-party image that is not public domain or openly licensed is committed; such sources are cited above by link and figure.
 

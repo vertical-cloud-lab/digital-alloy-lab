@@ -1,7 +1,7 @@
 slug: tpu-best-clinic-dymka-cat-titanium-limb-implants
 part: Titanium intraosseous transcutaneous limb implant (Tomsk Polytechnic / BEST clinic, cat; one limb, mean size)
 catalog_id: tpu-best-clinic-dymka-cat-titanium-limb-implants
-generated_utc: '2026-12-18T11:07:54Z'
+generated_utc: '2026-12-18T11:48:03Z'
 fidelity:
   grade: D
   reason: 'stated: CT-based titanium implants fused to the bones with a calcium-phosphate coating, carrying an external
@@ -20,12 +20,13 @@ sources:
     used_for: 'read in full on 2026-12-18; quotes: 3D-printed prosthetics made from titanium / a coating made of
       calcium phosphate to help mount the titanium implants that were inserted and fused into her leg bones'
   S2:
-    title: Frostbitten cat gets new lease on life thanks to titanium feet (search snippet)
+    title: Frostbitten cat gets new lease on life thanks to titanium paws
     org: Fox News
-    date: 2020-02
+    date: '2020-02-03'
     url: https://www.foxnews.com/science/frostbitten-cat-gets-new-lease-on-life-thanks-to-titanium-feet
     license: copyrighted
-    used_for: search snippet
+    used_for: 'read on 2026-12-18 in the Wayback copy of 2024-04-14: paws printed in titanium, calcium phosphate
+      coating by micro-arc oxidation'
 dimensions:
   stem_d:
     value: 5.0

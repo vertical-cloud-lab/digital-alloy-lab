@@ -33,9 +33,10 @@ S = [
            "copyrighted, cited only",
            "mean crown mesiodistal and buccolingual widths and cervico-occlusal heights of the maxillary first and "
            "second premolar and first molar (also in _lib/dental.py MAX_TEETH)"),
-    Source("S3", "GUDID device record: remanium (Dentaurum)", "US NLM AccessGUDID", "",
+    Source("S3", "GUDID device record: remanium star CL (Dentaurum)", "US NLM AccessGUDID", "2019-11-20",
            "https://accessgudid.nlm.nih.gov/devices/J011102403890", "US-gov public domain",
-           "the remanium alloy line is a listed US dental device (search snippet); remanium star is Dentaurum's "
+           "record read on 2026-12-18: remanium star CL, model 102-403-89, product code EJH, exempt from premarket "
+           "submission; remanium star is Dentaurum's "
            "Co-Cr-W crown and bridge alloy (S1)"),
 ]
 d = {
