@@ -1,0 +1,30 @@
+{
+ "slug": "stryker-reunion-rsa-am-glenoid-baseplate",
+ "piece": "plate-and-post-15mm",
+ "scale": 1.0,
+ "tests": "the whole 28 mm plate and the first 10.2 mm of the hollow central post at full size, plate down: the screw holes, taper recess and post",
+ "extent_mm": [
+  28.0,
+  28.0,
+  14.7
+ ],
+ "volume_mm3": 2546.4,
+ "watertight": true,
+ "ft1_verdict": "fits full size on D40 (39.8 mm, 15 mm tall)",
+ "ft1_best_bed": "D40 (39.8 mm, 15 mm tall)",
+ "fits_full_size_on": [
+  "D40 (39.8 mm, 15 mm tall)"
+ ],
+ "fine_features": [
+  "none flagged"
+ ],
+ "cut": {
+  "kind": "box",
+  "x0": -14.5,
+  "x1": 14.5,
+  "y0": -14.5,
+  "y1": 14.5,
+  "z0": -10.2,
+  "z1": 4.6
+ }
+}

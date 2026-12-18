@@ -832,6 +832,13 @@
   "k_number": "K161120",
   "product_code": "PHX"
  },
+ "K161184": {
+  "applicant": "Theken Companies, LLC",
+  "decision_date": "2016-10-14",
+  "device_name": "iNSitu Total Hip System",
+  "k_number": "K161184",
+  "product_code": "LPH"
+ },
  "K161470": {
   "applicant": "KLS Martin L.P.",
   "decision_date": "2016-12-01",
@@ -1188,6 +1195,13 @@
   "device_name": "Idys\u0099 TLIF 3DTi Cages",
   "k_number": "K172465",
   "product_code": "MAX"
+ },
+ "K172501": {
+  "applicant": "Theken Companies, LLC",
+  "decision_date": "2017-09-21",
+  "device_name": "iNSitu Total Hip System",
+  "k_number": "K172501",
+  "product_code": "LPH"
  },
  "K172551": {
   "applicant": "Corin U.S.A. Limited",
@@ -1553,6 +1567,13 @@
   "k_number": "K182221",
   "product_code": "LPH"
  },
+ "K182305": {
+  "applicant": "Stryker",
+  "decision_date": "2019-01-07",
+  "device_name": "Stryker Facial iD Plating System",
+  "k_number": "K182305",
+  "product_code": "JEY"
+ },
  "K182321": {
   "applicant": "Waldemar Link GmbH & Co. KG",
   "decision_date": "2019-05-24",
@@ -1868,6 +1889,13 @@
   "k_number": "K191906",
   "product_code": "MAX"
  },
+ "K191936": {
+  "applicant": "Thecken Companies, LLC",
+  "decision_date": "2019-08-20",
+  "device_name": "iNSitu Total Hip System",
+  "k_number": "K191936",
+  "product_code": "LPH"
+ },
  "K192097": {
   "applicant": "Exactech, Inc.",
   "decision_date": "2020-04-29",
@@ -1951,6 +1979,13 @@
   "device_name": "Hexanium\u00ae ACIF",
   "k_number": "K193000",
   "product_code": "OVE"
+ },
+ "K193143": {
+  "applicant": "Stryker",
+  "decision_date": "2020-03-26",
+  "device_name": "Stryker Facial iD Plating System",
+  "k_number": "K193143",
+  "product_code": "JEY"
  },
  "K193153": {
   "applicant": "Camber Spine Technologies",
@@ -2449,6 +2484,13 @@
   "k_number": "K203065",
   "product_code": "KWQ"
  },
+ "K203090": {
+  "applicant": "Onkos Surgical",
+  "decision_date": "2020-12-11",
+  "device_name": "ELEOS Limb Salvage System featuring BIOGRIP",
+  "k_number": "K203090",
+  "product_code": "JDI"
+ },
  "K203108": {
   "applicant": "Ignite Orthopedics, LLC",
   "decision_date": "2021-07-16",
@@ -2539,6 +2581,13 @@
   "device_name": "IdentiTi ALIF Standalone Interbody System",
   "k_number": "K203742",
   "product_code": "OVD"
+ },
+ "K203815": {
+  "applicant": "Onkos Surgical",
+  "decision_date": "2021-06-09",
+  "device_name": "ELEOS Limb Salvage System with BioGrip",
+  "k_number": "K203815",
+  "product_code": "JDI"
  },
  "K210090": {
   "applicant": "Degen Medical",
@@ -2644,6 +2693,13 @@
   "device_name": "KLS Martin Individual Patient Solutions",
   "k_number": "K210731",
   "product_code": "JEY"
+ },
+ "K210861": {
+  "applicant": "Stryker GmbH",
+  "decision_date": "2021-09-03",
+  "device_name": "ReUnion Reversible Fracture System (RFX), ReUnion Reverse Shoulder Arthroplasty System (RSA), ReUnion Total Shoulder Arthroplasty System (TSA)",
+  "k_number": "K210861",
+  "product_code": "KWS"
  },
  "K211111": {
   "applicant": "Additive Implants, Inc.",
@@ -3106,6 +3162,13 @@
   "device_name": "Cervical Spine Truss System (CSTS) Interbody Fusion Device",
   "k_number": "K221266",
   "product_code": "ODP"
+ },
+ "K221292": {
+  "applicant": "Overture Resurfacing, Inc.",
+  "decision_date": "2023-03-10",
+  "device_name": "Uni Knee Resurfacing System",
+  "k_number": "K221292",
+  "product_code": "HSX"
  },
  "K221324": {
   "applicant": "Camber Spine Technologies",
@@ -3590,6 +3653,13 @@
   "k_number": "K231445",
   "product_code": "PHX"
  },
+ "K231453": {
+  "applicant": "Nvision Biomedical Technologies, Inc.",
+  "decision_date": "2024-02-16",
+  "device_name": "SnapHammer Hammertoe Correction System",
+  "k_number": "K231453",
+  "product_code": "HWC"
+ },
  "K231486": {
   "applicant": "Nexus Spine, LLC",
   "decision_date": "2023-10-12",
@@ -3701,6 +3771,13 @@
   "device_name": "RIGEL\u0099 3DR Standalone Anterior Cervical Interbody Fusion System",
   "k_number": "K232348",
   "product_code": "OVE"
+ },
+ "K232350": {
+  "applicant": "Stryker Craniomaxillofacial",
+  "decision_date": "2024-01-13",
+  "device_name": "Stryker Facial iD System",
+  "k_number": "K232350",
+  "product_code": "JEY"
  },
  "K232432": {
   "applicant": "Evolution Spine",
@@ -4003,6 +4080,13 @@
   "k_number": "K241019",
   "product_code": "MAX"
  },
+ "K241059": {
+  "applicant": "Adler Ortho S.P.A",
+  "decision_date": "2025-01-13",
+  "device_name": "Pantheon Proximal Femur Reconstruction (PFR) System",
+  "k_number": "K241059",
+  "product_code": "LPH"
+ },
  "K241077": {
   "applicant": "Degen Medical",
   "decision_date": "2024-10-29",
@@ -4220,6 +4304,13 @@
   "k_number": "K242744",
   "product_code": "LPH"
  },
+ "K242746": {
+  "applicant": "Overture Orthopaedics",
+  "decision_date": "2024-10-07",
+  "device_name": "OvertureTi Knee Resurfacing SystemTM",
+  "k_number": "K242746",
+  "product_code": "HSX"
+ },
  "K242771": {
   "applicant": "Kyocera Medical Technologies, Inc.",
   "decision_date": "2025-03-20",
@@ -4262,6 +4353,13 @@
   "k_number": "K243386",
   "product_code": "OVD"
  },
+ "K243456": {
+  "applicant": "Globus Medical, Inc.",
+  "decision_date": "2025-06-06",
+  "device_name": "ONVOY\u0099 Acetabular System",
+  "k_number": "K243456",
+  "product_code": "LPH"
+ },
  "K243565": {
   "applicant": "Promethean Restorative, LLC",
   "decision_date": "2025-02-28",
@@ -4282,6 +4380,13 @@
   "device_name": "restor3d Reverse Total Shoulder Arthroplasty System",
   "k_number": "K243643",
   "product_code": "PHX"
+ },
+ "K243656": {
+  "applicant": "United Orthopedic Corporation",
+  "decision_date": "2025-07-31",
+  "device_name": "U2 Total Knee System \u0096 PF+ Patella; USTAR II System\u0096 PF+ Patella",
+  "k_number": "K243656",
+  "product_code": "MBH"
  },
  "K243673": {
   "applicant": "Xenco Medical, LLC",
@@ -4360,12 +4465,26 @@
   "k_number": "K250335",
   "product_code": "ODP"
  },
+ "K250613": {
+  "applicant": "Nvision Biomedical Technologies, Inc.",
+  "decision_date": "2025-04-02",
+  "device_name": "SnapHammer Hammertoe Correction System",
+  "k_number": "K250613",
+  "product_code": "HWC"
+ },
  "K250641": {
   "applicant": "Paragon 28, Inc.",
   "decision_date": "2025-05-01",
   "device_name": "APEX 3D Total Ankle Replacement System",
   "k_number": "K250641",
   "product_code": "HSN"
+ },
+ "K250644": {
+  "applicant": "Medacta International S.A.",
+  "decision_date": "2026-02-03",
+  "device_name": "MSS - Monobloc stem",
+  "k_number": "K250644",
+  "product_code": "PHX"
  },
  "K250647": {
   "applicant": "Sivantage",
@@ -4549,6 +4668,13 @@
   "k_number": "K251829",
   "product_code": "OVD"
  },
+ "K252044": {
+  "applicant": "Howmedica Osteonics Corp., Dba Stryker Orthopaedics",
+  "decision_date": "2025-10-24",
+  "device_name": "Triathlon\u00ae Total Knee System - Triathlon\u00ae Gold Femoral Components",
+  "k_number": "K252044",
+  "product_code": "MBH"
+ },
  "K252064": {
   "applicant": "Medcad",
   "decision_date": "2026-03-27",
@@ -4562,6 +4688,13 @@
   "device_name": "Velora Acetabular System",
   "k_number": "K252067",
   "product_code": "LPH"
+ },
+ "K252251": {
+  "applicant": "CG Bio Co., Ltd.",
+  "decision_date": "2026-04-09",
+  "device_name": "EASYMADE-TI",
+  "k_number": "K252251",
+  "product_code": "GXN"
  },
  "K252351": {
   "applicant": "Cg Medtech Co., Ltd.",
@@ -4660,6 +4793,13 @@
   "device_name": "iFuse Bedrock Granite Implant System",
   "k_number": "K253094",
   "product_code": "OUR"
+ },
+ "K253116": {
+  "applicant": "The Surgeon General, Department of the Army (TSG-DA)",
+  "decision_date": "2026-06-18",
+  "device_name": "3D MAC Titanium Cranial Plate (TCP) System",
+  "k_number": "K253116",
+  "product_code": "GXN"
  },
  "K253200": {
   "applicant": "4Web Medical, Inc.",
@@ -4786,6 +4926,13 @@
   "device_name": "MectaLIF 3D Metal Anterior",
   "k_number": "K254202",
   "product_code": "OVD"
+ },
+ "K254222": {
+  "applicant": "Cusmedi Co., Ltd.",
+  "decision_date": "2026-11-06",
+  "device_name": "PRIMARY (CP.A.B.C.D); PRIMARY (UP.A.B.C.D); PRIMARY-Z (PS.A.B.C.D); PRIMARY-Z (PSS.A.B.C.D); PRIMARY-Z (PSD.A.B.C.D); PRIMARY-O (OR.A.B.C.D); PRIMARY-O (ORS.A.B.C.D); PRIMARY-O (ORD.A.B.C.D)",
+  "k_number": "K254222",
+  "product_code": "GXN"
  },
  "K260036": {
   "applicant": "Medyssey Co, Ltd.",

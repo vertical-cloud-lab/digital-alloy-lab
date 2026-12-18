@@ -6275,45 +6275,220 @@
  },
  "medtronic-anteralign-tl-ls-am-cages": {
   "K212524": {
-   "k_number": "K212524",
    "applicant": "Medtronic Sofamor Danek USA, Inc.",
-   "device_name": "Anteralign Spinal System with Titan nanoLOCK Surface Technology",
    "decision_date": "2021-12-08",
+   "device_name": "Anteralign Spinal System with Titan nanoLOCK Surface Technology",
+   "k_number": "K212524",
    "product_code": "MAX"
   },
   "K214010": {
-   "k_number": "K214010",
    "applicant": "Medtronic Sofamor Danek USA",
-   "device_name": "Anteralign Spinal System with Titan nanoLOCK Surface Technology",
    "decision_date": "2022-04-12",
+   "device_name": "Anteralign Spinal System with Titan nanoLOCK Surface Technology",
+   "k_number": "K214010",
    "product_code": "MAX"
   }
  },
  "flospine-ti-largo-cervical-interbody": {
   "K223231": {
-   "k_number": "K223231",
    "applicant": "Flospine",
-   "device_name": "Ti-Largo Cervical Interbody System",
    "decision_date": "2023-02-24",
+   "device_name": "Ti-Largo Cervical Interbody System",
+   "k_number": "K223231",
    "product_code": "ODP"
   }
  },
  "allumin8-a8-integr8-porous-pedicle-screw": {
   "K242827": {
-   "k_number": "K242827",
    "applicant": "Allumin8, Inc.",
-   "device_name": "A8 INTEGR8\u0099 Porous Pedicle Screws",
    "decision_date": "2025-10-20",
+   "device_name": "A8 INTEGR8\u0099 Porous Pedicle Screws",
+   "k_number": "K242827",
    "product_code": "NKB"
   }
  },
  "eminent-spine-3d-titanium-pedicle-screw": {
   "K241663": {
-   "k_number": "K241663",
    "applicant": "Eminent Spine",
-   "device_name": "Eminent Spine 3D Titanium Pedicle Screw System",
    "decision_date": "2025-04-28",
+   "device_name": "Eminent Spine 3D Titanium Pedicle Screw System",
+   "k_number": "K241663",
    "product_code": "NKB"
+  }
+ },
+ "globus-onvoy-3d-acetabular-shell": {
+  "K243456": {
+   "k_number": "K243456",
+   "applicant": "Globus Medical, Inc.",
+   "device_name": "ONVOY\u0099 Acetabular System",
+   "decision_date": "2025-06-06",
+   "product_code": "LPH"
+  }
+ },
+ "stryker-triathlon-gold-femoral-component": {
+  "K252044": {
+   "k_number": "K252044",
+   "applicant": "Howmedica Osteonics Corp., Dba Stryker Orthopaedics",
+   "device_name": "Triathlon\u00ae Total Knee System - Triathlon\u00ae Gold Femoral Components",
+   "decision_date": "2025-10-24",
+   "product_code": "MBH"
+  }
+ },
+ "nextstep-arthropedix-insitu-acetabular-cup": {
+  "K161184": {
+   "k_number": "K161184",
+   "applicant": "Theken Companies, LLC",
+   "device_name": "iNSitu Total Hip System",
+   "decision_date": "2016-10-14",
+   "product_code": "LPH"
+  },
+  "K172501": {
+   "k_number": "K172501",
+   "applicant": "Theken Companies, LLC",
+   "device_name": "iNSitu Total Hip System",
+   "decision_date": "2017-09-21",
+   "product_code": "LPH"
+  },
+  "K191936": {
+   "k_number": "K191936",
+   "applicant": "Thecken Companies, LLC",
+   "device_name": "iNSitu Total Hip System",
+   "decision_date": "2019-08-20",
+   "product_code": "LPH"
+  }
+ },
+ "stryker-facial-id-patient-specific-cmf-plates": {
+  "K182305": {
+   "k_number": "K182305",
+   "applicant": "Stryker",
+   "device_name": "Stryker Facial iD Plating System",
+   "decision_date": "2019-01-07",
+   "product_code": "JEY"
+  },
+  "K193143": {
+   "k_number": "K193143",
+   "applicant": "Stryker",
+   "device_name": "Stryker Facial iD Plating System",
+   "decision_date": "2020-03-26",
+   "product_code": "JEY"
+  },
+  "K232350": {
+   "k_number": "K232350",
+   "applicant": "Stryker Craniomaxillofacial",
+   "device_name": "Stryker Facial iD System",
+   "decision_date": "2024-01-13",
+   "product_code": "JEY"
+  }
+ },
+ "us-army-3d-mac-titanium-cranial-plate": {
+  "K253116": {
+   "k_number": "K253116",
+   "applicant": "The Surgeon General, Department of the Army (TSG-DA)",
+   "device_name": "3D MAC Titanium Cranial Plate (TCP) System",
+   "decision_date": "2026-06-18",
+   "product_code": "GXN"
+  }
+ },
+ "cg-bio-easymade-ti-patient-specific-cranial-implant": {
+  "K252251": {
+   "k_number": "K252251",
+   "applicant": "CG Bio Co., Ltd.",
+   "device_name": "EASYMADE-TI",
+   "decision_date": "2026-04-09",
+   "product_code": "GXN"
+  }
+ },
+ "cusmedi-primary-system-patient-specific-cranial-implant": {
+  "K254222": {
+   "k_number": "K254222",
+   "applicant": "Cusmedi Co., Ltd.",
+   "device_name": "PRIMARY (CP.A.B.C.D); PRIMARY (UP.A.B.C.D); PRIMARY-Z (PS.A.B.C.D); PRIMARY-Z (PSS.A.B.C.D); PRIMARY-Z (PSD.A.B.C.D); PRIMARY-O (OR.A.B.C.D); PRIMARY-O (ORS.A.B.C.D); PRIMARY-O (ORD.A.B.C.D)",
+   "decision_date": "2026-11-06",
+   "product_code": "GXN"
+  }
+ },
+ "stryker-reunion-rsa-am-glenoid-baseplate": {
+  "K210861": {
+   "k_number": "K210861",
+   "applicant": "Stryker GmbH",
+   "device_name": "ReUnion Reversible Fracture System (RFX), ReUnion Reverse Shoulder Arthroplasty System (RSA), ReUnion Total Shoulder Arthroplasty System (TSA)",
+   "decision_date": "2021-09-03",
+   "product_code": "KWS"
+  }
+ },
+ "overture-orthopaedics-overtureti-knee-resurfacing-system": {
+  "K221292": {
+   "k_number": "K221292",
+   "applicant": "Overture Resurfacing, Inc.",
+   "device_name": "Uni Knee Resurfacing System",
+   "decision_date": "2023-03-10",
+   "product_code": "HSX"
+  },
+  "K242746": {
+   "k_number": "K242746",
+   "applicant": "Overture Orthopaedics",
+   "device_name": "OvertureTi Knee Resurfacing SystemTM",
+   "decision_date": "2024-10-07",
+   "product_code": "HSX"
+  }
+ },
+ "united-orthopedic-u2-pf-plus-patella": {
+  "K243656": {
+   "k_number": "K243656",
+   "applicant": "United Orthopedic Corporation",
+   "device_name": "U2 Total Knee System \u0096 PF+ Patella; USTAR II System\u0096 PF+ Patella",
+   "decision_date": "2025-07-31",
+   "product_code": "MBH"
+  }
+ },
+ "onkos-surgical-eleos-biogrip-proximal-tibia": {
+  "K203090": {
+   "k_number": "K203090",
+   "applicant": "Onkos Surgical",
+   "device_name": "ELEOS Limb Salvage System featuring BIOGRIP",
+   "decision_date": "2020-12-11",
+   "product_code": "JDI"
+  },
+  "K203815": {
+   "k_number": "K203815",
+   "applicant": "Onkos Surgical",
+   "device_name": "ELEOS Limb Salvage System with BioGrip",
+   "decision_date": "2021-06-09",
+   "product_code": "JDI"
+  }
+ },
+ "medacta-mss-3d-metal-short-monobloc-stem": {
+  "K250644": {
+   "k_number": "K250644",
+   "applicant": "Medacta International S.A.",
+   "device_name": "MSS - Monobloc stem",
+   "decision_date": "2026-02-03",
+   "product_code": "PHX"
+  }
+ },
+ "adler-ortho-pantheon-proximal-femur-reconstruction-system": {
+  "K241059": {
+   "k_number": "K241059",
+   "applicant": "Adler Ortho S.P.A",
+   "device_name": "Pantheon Proximal Femur Reconstruction (PFR) System",
+   "decision_date": "2025-01-13",
+   "product_code": "LPH"
+  }
+ },
+ "nvision-biomedical-snaphammer-hammertoe-correction-system": {
+  "K231453": {
+   "k_number": "K231453",
+   "applicant": "Nvision Biomedical Technologies, Inc.",
+   "device_name": "SnapHammer Hammertoe Correction System",
+   "decision_date": "2024-02-16",
+   "product_code": "HWC"
+  },
+  "K250613": {
+   "k_number": "K250613",
+   "applicant": "Nvision Biomedical Technologies, Inc.",
+   "device_name": "SnapHammer Hammertoe Correction System",
+   "decision_date": "2025-04-02",
+   "product_code": "HWC"
   }
  }
 }

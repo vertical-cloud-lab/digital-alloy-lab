@@ -19,12 +19,12 @@ Sibling fields: [574](https://github.com/vertical-cloud-lab/digital-alloy-lab/is
 <!-- status:begin -->
 **Status (2026-12-18):**
 
-- **Catalog:** 253 products: 122 spine, 26 knee, 25 foot and ankle, 26 hip, 21 sacroiliac joint, 12 shoulder, 10 cranio-maxillofacial, 5 pelvic reconstruction, and 6 others (cranial, limb salvage, thorax, trauma).
-- **Reconstructions:** all 253, graded 130 B, 29 C, 94 D, each with a render, `part.yaml` and `RECONSTRUCTION.md`. No maker
+- **Catalog:** 267 products: 122 spine, 29 knee, 26 foot and ankle, 28 hip, 21 sacroiliac joint, 14 shoulder, 11 cranio-maxillofacial, 5 pelvic reconstruction, and 11 others (cranial, limb salvage, thorax, trauma).
+- **Reconstructions:** all 267, graded 135 B, 35 C, 97 D, each with a render, `part.yaml` and `RECONSTRUCTION.md`. No maker
   publishes CAD for these implants, so there are no A grades.
 - **Lattices:** 37 products have a solved lattice and a full-scale FT-1 lattice coupon.
-- **FT-1:** 137 parts fit a bed whole at full size. Every part that doesn't has at least one full-size piece; there
-  are 127 pieces from 125 parts in all.
+- **FT-1:** 141 parts fit a bed whole at full size. Every part that doesn't has at least one full-size piece; there
+  are 137 pieces from 135 parts in all.
 - **Write-ups:** [`PRINT_FIRST.md`](PRINT_FIRST.md) and [`ANCHORS.md`](ANCHORS.md).
 - **STEP and STL files:** in the zip on the draft release [`reference-parts-medical-implants`](https://github.com/vertical-cloud-lab/digital-alloy-lab/releases/tag/untagged-92e0eee20072f379b02e).
 <!-- status:end -->
@@ -46,7 +46,7 @@ Sibling fields: [574](https://github.com/vertical-cloud-lab/digital-alloy-lab/is
 | `_lib/medlib.py` | this field's additions: implant envelopes (acetabular shell, interbody cage, tibial baseplate, cone, SI implant, wedge, plates) and the lattice solver |
 | `build_catalog.py`, `build_gallery.py`, `make_print_sections.py`, `rank_print_candidates.py` | copied from the aerospace repository at `561a5fa`, with the changes listed in each file's docstring |
 | `lattice_chart.py`, `note_print_pieces.py`, `check_print_notes.py` | this field's: the lattice-limits chart; the list of cut FT-1 pieces at the end of each `RECONSTRUCTION.md`; and a check that no part's print note contradicts its computed FT-1 fit |
-| `_research/` | how the rows were checked: `merge_rows.py`, `merge_part_sources.py` (sources a build adds, copied into its row), `check_fda.py` (every FDA number looked up in openFDA or FDA's HDE database: `fda_check.json`), `add_later_clearances.py` (later clearances for products already listed), and `recon_hints.jsonl` (the dimensions and lattice values each search pass found, with sources). `gen_wave3_builds.py` wrote the `build.py` of the 95 spine and SI products added in the third search wave, from each product's own stated sizes (see [Generated builds](#generated-builds)) |
+| `_research/` | how the rows were checked: `merge_rows.py`, `merge_part_sources.py` (sources a build adds, copied into its row), `check_fda.py` (every FDA number looked up in openFDA or FDA's HDE database: `fda_check.json`), `add_later_clearances.py` (later clearances for products already listed), `recon_hints.jsonl` (the dimensions and lattice values each search pass found, with sources), and `am_wording_scan.md` (the 510(k) summaries since 2014 whose text says printed or names a printed-alloy standard, each marked as in the catalog, covered, a lead, or not printed metal). `gen_wave3_builds.py` wrote the `build.py` of the 95 spine and SI products added in the third search wave, from each product's own stated sizes (see [Generated builds](#generated-builds)) |
 | `edison/` | the Edison literature searches behind the catalog (queries, answers, references, full trajectories) |
 
 STEP and STL files are not in git (see `.gitignore`); they are in one zip on the draft release
@@ -73,6 +73,12 @@ the medical meaning differs; `catalog.md` labels them for this field:
 
 Every FDA number in the catalog was looked up in openFDA (510(k)) or FDA's HDE database by `_research/check_fda.py`;
 the applicant, device name and decision date it found are in `_research/fda_check.json`.
+
+The last search pass was mechanical. Every 510(k) summary since 2014 under the spine, SI, joint, CMF, cranial and
+bone plate and screw product codes that the catalog did not already cite (3,728 summaries) was searched for printing
+wording and the printed-alloy standards (ASTM F3001, F2924, F3302). The hits, and what became of each, are in
+[`_research/am_wording_scan.md`](_research/am_wording_scan.md). Products found only that way are listed there as
+leads where the run ended before they were built.
 
 ## How sure each reconstruction is
 

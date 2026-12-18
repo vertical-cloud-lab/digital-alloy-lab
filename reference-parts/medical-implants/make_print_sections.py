@@ -502,6 +502,44 @@ SECTIONS = {
         ("lower-slab-11mm", "box", dict(x0=-25.5, x1=25.5, y0=-10.5, y1=10.5, z0=-7.1, z1=3.8), 1.0,
          'the lower 10.9 mm of the cage at full size over its whole footprint: both graft windows, the side windows and one toothed endplate'),
     ],
+    "globus-onvoy-3d-acetabular-shell": [
+        ("pole-cap-36mm", "cyl", dict(r=17.85, z0=-26.93, z1=-12.03), 1.0, POLE),
+    ],
+    "stryker-triathlon-gold-femoral-component": [
+        ("lower-slab-11mm", "box", dict(x0=-34.5, x1=34.5, y0=-22.88, y1=23.92, z0=-9.35, z1=1.55), 1.0,
+         "the lowest 10.9 mm of the femoral component as modeled, at full size, cut flat and trimmed to the T3 plate: both distal condyles' outer surface and the bone face behind them"),
+    ],
+    "nextstep-arthropedix-insitu-acetabular-cup": [
+        ("pole-cap-36mm", "cyl", dict(r=17.85, z0=-26.93, z1=-12.03), 1.0, POLE),
+    ],
+    "stryker-reunion-rsa-am-glenoid-baseplate": [
+        ("plate-and-post-15mm", "box", dict(x0=-14.5, x1=14.5, y0=-14.5, y1=14.5, z0=-10.2, z1=4.6), 1.0,
+         'the whole 28 mm plate and the first 10.2 mm of the hollow central post at full size, plate down: the screw holes, taper recess and post'),
+    ],
+    "us-army-3d-mac-titanium-cranial-plate": [
+        ('end-rim-11mm', "box", dict(x0=20.0, x1=50.5, y0=-23.4, y1=23.4, z0=-18.85, z1=-7.95), 1.0,
+         'one end of the curved cranial plate at full size: the rim with three screw holes and 2 mm wall'),
+    ],
+    "onkos-surgical-eleos-biogrip-proximal-tibia": [
+        ('plateau-slab-11mm', "box", dict(x0=-33.5, x1=33.5, y0=-22.49, y1=23.5, z0=-10.8, z1=0.1), 1.0,
+         'the top 10.9 mm of the proximal tibia body at full size, cut flat: the oval plateau with the hinge-post bore'),
+    ],
+    "cg-bio-easymade-ti-patient-specific-cranial-implant": [
+        ('edge-flanges-11mm', "box", dict(x0=-41.0, x1=41.0, y0=5.0, y1=31.2, z0=-14.63, z1=-3.73), 1.0,
+         'one long edge of the curved mesh at full size: two screw flanges and the perforated 0.8 mm sheet'),
+    ],
+    "adler-ortho-pantheon-proximal-femur-reconstruction-system": [
+        ("lower-slab-11mm", "box", dict(x0=-36.9, x1=14.5, y0=-13.5, y1=13.5, z0=-0.1, z1=10.8), 1.0,
+         'the distal 10.9 mm of the proximal body at full size, cut flat: a ring around the female taper for the shaft or stem'),
+    ],
+    "medacta-mss-3d-metal-short-monobloc-stem": [
+        ("mid-plane-slab-11mm", "box", dict(x0=-0.5, x1=90.81, y0=-19.24, y1=19.26, z0=-5.4, z1=5.4), 1.0,
+         'a 10.8 mm full-size slice through the stem axis, lying flat: the whole stem length, taper and flare, and the metaphysis with its liner recess'),
+    ],
+    "cusmedi-primary-system-patient-specific-cranial-implant": [
+        ('edge-flanges-11mm', "box", dict(x0=-46.0, x1=46.0, y0=5.0, y1=41.0, z0=-17.32, z1=-6.42), 1.0,
+         'one long edge of the curved cranial mesh at full size: two fixing flanges and the perforated 1.6 mm sheet'),
+    ],
 }
 
 

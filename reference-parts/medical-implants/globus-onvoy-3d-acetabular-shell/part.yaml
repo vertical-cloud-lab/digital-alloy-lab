@@ -1,0 +1,149 @@
+slug: globus-onvoy-3d-acetabular-shell
+part: Globus Medical ONVOY 3D acetabular shell 1235.0454S, 54 mm, cluster hole (AM titanium alloy, K243456)
+catalog_id: globus-onvoy-3d-acetabular-shell
+generated_utc: '2026-12-18T02:00:44Z'
+fidelity:
+  grade: B
+  reason: the outer diameter of the modeled size (54 mm) is stated in its GUDID record (S2); the wall, the hole
+    cluster, the liner seat and the porous structure are estimates
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: powder bed fusion (AM per ASTM F3001; the summary names no machine)
+material: Ti-6Al-4V ELI
+sources:
+  S1:
+    title: ONVOY Acetabular System 510(k) summary (K243456)
+    org: US FDA
+    date: '2025-06-06'
+    url: https://www.accessdata.fda.gov/cdrh_docs/pdf24/K243456.pdf
+    license: US-gov public record
+    used_for: additively manufactured from titanium alloy powder per ASTM F3001; cluster-hole design; takes polyethylene
+      and CoCr dual mobility liners
+  S2:
+    title: FDA GUDID device record 1235.0454S, ONVOY 3D Acetabular Shell, Cluster Hole, 54mm (openFDA UDI API)
+    org: US FDA / NLM
+    date: 2026-12
+    url: https://api.fda.gov/device/udi.json?search=brand_name:%22ONVOY%22+AND+device_description:shell&limit=100
+    license: US-gov public record
+    used_for: 54 mm outer diameter of 1235.0454S (series 42-74 mm)
+dimensions:
+  od:
+    value: 54.0
+    unit: mm
+    source: 'S2 GUDID 1235.0454S (stated: ONVOY 3D Acetabular Shell, Cluster Hole, 54mm)'
+    uncertainty: exact
+  wall:
+    value: 5.0
+    unit: mm
+    source: 'est.: comparable additive shells measure 5-6.4 mm overall (Trident II 4.96 mm, Delta TT 5.97 mm)'
+    uncertainty: +-1
+  n_holes:
+    value: 3
+    unit: count
+    source: 'est.: a cluster of three screw holes in the dome (S1 says cluster-hole; count not stated)'
+    uncertainty: +-1
+  hole_polar_top:
+    value: 24.0
+    unit: deg
+    source: 'est.: the cluster''s upper hole, near the pole; layout not published'
+    uncertainty: +-8
+  hole_polar_low:
+    value: 46.0
+    unit: deg
+    source: 'est.: the cluster''s two lower holes, flanking the upper one'
+    uncertainty: +-8
+  hole_az_spread:
+    value: 26.0
+    unit: deg
+    source: 'est.: azimuth of each lower hole either side of the cluster''s center line'
+    uncertainty: +-8
+  hole_d:
+    value: 6.9
+    unit: mm
+    source: 'est.: clearance for 6.5 mm bone screws'
+    uncertainty: +-0.3
+  apex_hole_d:
+    value: 6.0
+    unit: mm
+    source: 'est.: apical threaded hole for the inserter, typical of the cup family'
+    uncertainty: +-1.5
+  rim_band:
+    value: 5.0
+    unit: mm
+    source: 'est.: liner taper seat at the rim (S1 names polyethylene and CoCr dual mobility liners)'
+    uncertainty: +-2
+  rim_taper:
+    value: 9.0
+    unit: deg
+    source: 'est.: liner taper half-angle'
+    uncertainty: +-3
+  n_scallops:
+    value: 12
+    unit: count
+    source: 'est.: anti-rotation scallops for the polyethylene liner'
+    uncertainty: +-4
+plausible_features:
+- 5 mm wall
+- three screw holes clustered in one quadrant of the dome, at least 3.1 mm of metal between neighbors at the inner
+  surface
+- an apical inserter hole
+- liner taper band and anti-rotation scallops
+- porous outer structure drawn solid in the envelope
+pins_down:
+- OD 54 mm (S2 GUDID 1235.0454S)
+- additive titanium alloy per ASTM F3001 (S1)
+- cluster-hole design (S1)
+still_guessed:
+- wall and porous-layer thickness
+- hole count and positions within the cluster
+- apical hole, liner taper and scallops
+model:
+  bbox_mm:
+  - 53.966
+  - 53.983
+  - 26.833
+  volume_mm3: 17819.2
+  valid_solid: true
+  mass_g_in_original_material: 78.9
+  mass_g_in_AlSi10Mg: 47.6
+  stl_triangles: 3736
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.4099
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 53.97
+      - 53.98
+      height_mm: 26.83
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.559
+      up_axis: z
+      footprint_dia_mm: 54.0
+      height_mm: 26.83
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.3852
+      up_axis: z
+      footprint_dia_mm: 54.0
+      height_mm: 26.83
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.559
+  fine_features:
+  - none flagged
+  verdict: does not fit full size; best is 0.559x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: globus-onvoy-3d-acetabular-shell.step
+  stl: globus-onvoy-3d-acetabular-shell.stl
+  render: render.png
+section_suggestion: the polar cap inside a 35.7 mm circle, 14.8 mm tall, fits D40 at full size
+field:
+  field: medical-implants
+  regulator: FDA 510(k) K243456 (2025-06)
+  site: hip
+  status: production; GUDID records published 2025-07-14, in commercial distribution [S2]

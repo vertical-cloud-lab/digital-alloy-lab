@@ -1,0 +1,129 @@
+slug: cusmedi-primary-system-patient-specific-cranial-implant
+part: Cusmedi PRIMARY CP-type cranial mesh, 90 x 70 x 1.6 mm, four fixing flanges (representative)
+catalog_id: cusmedi-primary-system-patient-specific-cranial-implant
+generated_utc: '2026-12-18T02:12:29Z'
+fidelity:
+  grade: C
+  reason: the summary states size ranges A-D per model (S1), but their labels are only in pictures and the outline,
+    curvature, mesh and flanges are patient specific; a case inside the ranges is drawn
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: LPBF (laser powder bed fusion, SLM)
+material: Ti-6Al-4V ELI (grade 23)
+sources:
+  S1:
+    title: PRIMARY SYSTEM (PRIMARY, PRIMARY-Z, PRIMARY-O) 510(k) summary (K254222)
+    org: US FDA
+    date: '2026-11-06'
+    url: https://www.accessdata.fda.gov/cdrh_docs/pdf25/K254222.pdf
+    license: US-gov public record
+    used_for: LPBF Ti6Al4V ELI; PRIMARY CP mesh sizes A 20-135, B 20-135, C 1.6-55, D 1.6-3.0 mm; customized flanges
+      and fixing holes
+dimensions:
+  A_length:
+    value: 90.0
+    unit: mm
+    source: 'S1 (stated): PRIMARY CP mesh A 20-135 mm, read as length; value inside the range'
+    uncertainty: range
+  B_width:
+    value: 70.0
+    unit: mm
+    source: 'S1 (stated): B 20-135 mm, read as width; value inside the range'
+    uncertainty: range
+  D_thick:
+    value: 1.6
+    unit: mm
+    source: 'S1 (stated): D 1.6-3.0 mm for mesh, read as thickness; the minimum is drawn'
+    uncertainty: range
+  R:
+    value: 85.0
+    unit: mm
+    source: 'est.: skull radius of curvature; gives a height (C) of about 15 mm, inside the stated 1.6-55 mm (S1)'
+    uncertainty: +-15
+  mesh_pitch:
+    value: 5.0
+    unit: mm
+    source: 'est.: perforation grid pitch; mesh pattern not published'
+    uncertainty: +-1.5
+  mesh_hole:
+    value: 2.5
+    unit: mm
+    source: 'est.: perforation diameter'
+    uncertainty: +-0.7
+  flange_len:
+    value: 8.0
+    unit: mm
+    source: 'est.: flange reach beyond the mesh edge (customized flanges are stated, S1)'
+    uncertainty: +-3
+  flange_w:
+    value: 6.0
+    unit: mm
+    source: 'est.: flange width'
+    uncertainty: +-2
+  screw_hole:
+    value: 1.8
+    unit: mm
+    source: 'est.: fixing hole for a commercially available titanium screw'
+    uncertainty: +-0.3
+plausible_features:
+- mesh structure (PRIMARY CP model, S1)
+- elliptical outline on a skull-radius sphere
+- customized flanges with fixing holes (S1)
+pins_down:
+- PRIMARY CP mesh A 20-135 mm, B 20-135 mm, C 1.6-55 mm, D 1.6-3.0 mm (S1)
+still_guessed:
+- meaning of A-D (read as length, width, height, thickness)
+- outline
+- curvature
+- mesh pattern
+- flange count and shape
+model:
+  bbox_mm:
+  - 90.0
+  - 81.218
+  - 17.211
+  volume_mm3: 7407.8
+  valid_solid: true
+  mass_g_in_original_material: null
+  mass_g_in_AlSi10Mg: 19.8
+  stl_triangles: 66180
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.5787
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 90.0
+      - 81.22
+      height_mm: 17.21
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.3684
+      up_axis: z
+      footprint_dia_mm: 97.19
+      height_mm: 17.21
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.214
+      up_axis: z
+      footprint_dia_mm: 97.19
+      height_mm: 17.21
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: T3 (112 x 51 mm, 11 mm tall)
+  best_scale: 0.5787
+  fine_features:
+  - none flagged
+  verdict: does not fit full size; best is 0.579x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section)
+files:
+  step: cusmedi-primary-system-patient-specific-cranial-implant.step
+  stl: cusmedi-primary-system-patient-specific-cranial-implant.stl
+  render: render.png
+section_suggestion: the edge-flanges-11mm piece (89 x 36 x 10.8 mm, two flanges) fits T3 at full size
+field:
+  field: medical-implants
+  regulator: FDA 510(k) K254222 (2026-11)
+  site: cranial
+  status: cleared 2026-11 [S1]

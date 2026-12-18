@@ -54,9 +54,9 @@ were not read by hand.
 | K231834 | 2024-04-04 | GWO | 3D Systems, Inc. | VSP PEEK Cranial Implant | not metal | PEEK cranial implant |
 | K250297 | 2025-10-27 | GWO | Techfit Digital Surgery, Inc. | TECHFIT Patient-Specific Cranial System | not metal | printed resin anatomic models |
 | K180064 | 2018-07-27 | GXN | Oxford Performance Materials, Inc. | OsteoFab Patient Specific Cranial Device | not metal | printed PEKK |
-| K252251 | 2026-04-09 | GXN | CG Bio Co., Ltd. | EASYMADE-TI | lead | printed metal stated in the summary; not added by the end of the run |
-| K253116 | 2026-06-18 | GXN | The Surgeon General, Department of | 3D MAC Titanium Cranial Plate (TCP) System | lead | printed metal stated in the summary; not added by the end of the run |
-| K254222 | 2026-11-06 | GXN | Cusmedi Co., Ltd. | PRIMARY (CP.A.B.C.D); PRIMARY (UP.A.B.C.D); PRIMARY-Z (PS.A.B.C.D); PR | lead | printed metal stated in the summary; not added by the end of the run |
+| K252251 | 2026-04-09 | GXN | CG Bio Co., Ltd. | EASYMADE-TI | in catalog | `cg-bio-easymade-ti-patient-specific-cranial-implant` |
+| K253116 | 2026-06-18 | GXN | The Surgeon General, Department of | 3D MAC Titanium Cranial Plate (TCP) System | in catalog | `us-army-3d-mac-titanium-cranial-plate` |
+| K254222 | 2026-11-06 | GXN | Cusmedi Co., Ltd. | PRIMARY (CP.A.B.C.D); PRIMARY (UP.A.B.C.D); PRIMARY-Z (PS.A.B.C.D); PR | in catalog | `cusmedi-primary-system-patient-specific-cranial-implant` |
 | K151735 | 2016-01-29 | HRS | TriMed, Inc. | TriMed Humeral Supracondylar Fixation System | not reviewed | the hit is the product-code name "metal/polymer + additive" or a polymer additive (likely) |
 | K180821 | 2018-12-21 | HRS | Synthes (Usa), LLC | TruMatch Graft Cage - Long Bone | not metal | printed resorbable graft cage |
 | K191057 | 2020-03-19 | HRS | Tdm Co., Ltd. | Park's Pectus System | no AM statement | "additives" in a materials statement |
@@ -79,22 +79,22 @@ were not read by hand.
 | K203697 | 2021-03-12 | HSX | Bodycad Laboratories, Inc. | BC Reflex Uni Knee System | not reviewed | the hit is the product-code name "metal/polymer + additive" or a polymer additive (likely) |
 | K211512 | 2021-09-16 | HSX | Smith & Nephew, Inc. | VISIONAIRE UK Patient Matched Cutting Guides | out of scope | patient-specific cutting guides (issue 580) |
 | K212307 | 2021-10-12 | HSX | Bodycad Laboratories, Inc. | BC Reflex Uni Knee System | not reviewed | the hit is the product-code name "metal/polymer + additive" or a polymer additive (likely) |
-| K221292 | 2023-03-10 | HSX | Overture Resurfacing, Inc. | Uni Knee Resurfacing System | lead | printed metal stated in the summary; not added by the end of the run |
-| K242746 | 2024-10-07 | HSX | Overture Orthopaedics | OvertureTi Knee Resurfacing SystemTM | lead | printed metal stated in the summary; not added by the end of the run |
+| K221292 | 2023-03-10 | HSX | Overture Resurfacing, Inc. | Uni Knee Resurfacing System | in catalog | `overture-orthopaedics-overtureti-knee-resurfacing-system` |
+| K242746 | 2024-10-07 | HSX | Overture Orthopaedics | OvertureTi Knee Resurfacing SystemTM | in catalog | `overture-orthopaedics-overtureti-knee-resurfacing-system` |
 | K140962 | 2014-07-03 | HWC | Normed Nedizin Technik GmbH | NORMED VARIO SUBTALAR SCREW | not reviewed | the hit is the product-code name "metal/polymer + additive" or a polymer additive (likely) |
 | K163489 | 2017-03-08 | HWC | Ortho Solutions UK Limited | OrthoSolutions 'System26' Bone Screws | no AM statement | "additive osteosynthesis" in the indications |
 | K201556 | 2020-07-08 | HWC | Extremity Medical, LLC | Intraosseous Fixation System | lead | Extremity Medical intraosseous fixation: Ti-6Al-4V ELI to F3001 and F136 |
 | K231649 | 2023-09-29 | HWC | Auxano Medical, LLC | Intraosseous Fusion Device System | lead | Auxano intraosseous fusion device: Ti-6Al-4V to F136 and F3001 |
-| K231453 | 2024-02-16 | HWC | Nvision Biomedical Technologies, I | SnapHammer Hammertoe Correction System | lead | printed metal stated in the summary; not added by the end of the run |
+| K231453 | 2024-02-16 | HWC | Nvision Biomedical Technologies, I | SnapHammer Hammertoe Correction System | in catalog | `nvision-biomedical-snaphammer-hammertoe-correction-system` |
 | K240815 | 2024-06-13 | HWC | Arthrex, Inc. | Arthrex Cannulated Screw System | not reviewed | the hit is the product-code name "metal/polymer + additive" or a polymer additive (likely) |
-| K250613 | 2025-04-02 | HWC | Nvision Biomedical Technologies, I | SnapHammer Hammertoe Correction System | lead | printed metal stated in the summary; not added by the end of the run |
+| K250613 | 2025-04-02 | HWC | Nvision Biomedical Technologies, I | SnapHammer Hammertoe Correction System | in catalog | `nvision-biomedical-snaphammer-hammertoe-correction-system` |
 | K142295 | 2014-09-15 | JDI | Biomet, Inc. | Sirius Femoral Stem, Size 30A | not reviewed | the hit is the product-code name "metal/polymer + additive" or a polymer additive (likely) |
-| K203090 | 2020-12-11 | JDI | Onkos Surgical | ELEOS Limb Salvage System featuring BIOGRIP | lead | printed metal stated in the summary; not added by the end of the run |
-| K203815 | 2021-06-09 | JDI | Onkos Surgical | ELEOS Limb Salvage System with BioGrip | lead | printed metal stated in the summary; not added by the end of the run |
-| K182305 | 2019-01-07 | JEY | Stryker | Stryker Facial iD Plating System | lead | printed metal stated in the summary; not added by the end of the run |
-| K193143 | 2020-03-26 | JEY | Stryker | Stryker Facial iD Plating System | lead | printed metal stated in the summary; not added by the end of the run |
+| K203090 | 2020-12-11 | JDI | Onkos Surgical | ELEOS Limb Salvage System featuring BIOGRIP | in catalog | `onkos-surgical-eleos-biogrip-proximal-tibia` |
+| K203815 | 2021-06-09 | JDI | Onkos Surgical | ELEOS Limb Salvage System with BioGrip | in catalog | `onkos-surgical-eleos-biogrip-proximal-tibia` |
+| K182305 | 2019-01-07 | JEY | Stryker | Stryker Facial iD Plating System | in catalog | `stryker-facial-id-patient-specific-cmf-plates` |
+| K193143 | 2020-03-26 | JEY | Stryker | Stryker Facial iD Plating System | in catalog | `stryker-facial-id-patient-specific-cmf-plates` |
 | K192747 | 2020-06-17 | JEY | Reoss GmbH | Yxoss CBR® | out of scope | dental bone augmentation mesh (issue 580) |
-| K232350 | 2024-01-13 | JEY | Stryker Craniomaxillofacial | Stryker Facial iD System | lead | printed metal stated in the summary; not added by the end of the run |
+| K232350 | 2024-01-13 | JEY | Stryker Craniomaxillofacial | Stryker Facial iD System | in catalog | `stryker-facial-id-patient-specific-cmf-plates` |
 | K233874 | 2024-07-11 | JEY | Techmah Cmf | tmCMF Solution | no AM statement | the hit is a predicate name |
 | K252246 | 2026-04-02 | JEY | Jeil Medical Corporation | Leforte MMF System | not reviewed | the hit is the product-code name "metal/polymer + additive" or a polymer additive (likely) |
 | K133560 | 2014-03-28 | JWH | Conformis, Inc. | ITOTAL CRUCIATE RETAINING KNEE REPLACMENT SYSTEM | not reviewed | the hit is the product-code name "metal/polymer + additive" or a polymer additive (likely) |
@@ -136,20 +136,20 @@ were not read by hand.
 | K233980 | 2024-03-21 | KRO | Depuy Ireland UC | ATTUNE Total Knee System, ATTUNE Cementless Knee System, LPS Limb Pres | not reviewed | the hit is the product-code name "metal/polymer + additive" or a polymer additive (likely) |
 | K160555 | 2016-06-10 | KWS | Tornier S.A.S. | BLUEPRINT Patient Specific Instrumentation | out of scope | patient-specific instruments (issue 580) |
 | K161789 | 2016-12-27 | KWS | Tornier S.A.S. | BLUEPRINT Patient Specific Instrumentation | out of scope | patient-specific instruments (issue 580) |
-| K210861 | 2021-09-03 | KWS | Stryker GmbH | ReUnion Reversible Fracture System (RFX), ReUnion Reverse Shoulder Art | lead | printed metal stated in the summary; not added by the end of the run |
+| K210861 | 2021-09-03 | KWS | Stryker GmbH | ReUnion Reversible Fracture System (RFX), ReUnion Reverse Shoulder Art | in catalog | `stryker-reunion-rsa-am-glenoid-baseplate` |
 | K190595 | 2019-06-05 | KWT | Orthosoft Inc (D/B/A Zimmer Cas) | Signature ONE System | out of scope | patient-specific instruments (issue 580) |
 | K132572 | 2014-03-28 | LPH | Iconacy Orthopedic Implants, LLC | I-HIP TOTAL HIP SYSTEM | not reviewed | the hit is the product-code name "metal/polymer + additive" or a polymer additive (likely) |
 | K142882 | 2015-02-10 | LPH | Biomet, Inc. | G7 Freedom and Offset Liners, Freedom Head, Size 32 | not reviewed | the hit is the product-code name "metal/polymer + additive" or a polymer additive (likely) |
 | K150522 | 2015-05-01 | LPH | Biomet, Inc. | G7 Dual Mobility System | not reviewed | the hit is the product-code name "metal/polymer + additive" or a polymer additive (likely) |
-| K161184 | 2016-10-14 | LPH | Theken Companies, LLC | iNSitu Total Hip System | lead | printed metal stated in the summary; not added by the end of the run |
+| K161184 | 2016-10-14 | LPH | Theken Companies, LLC | iNSitu Total Hip System | in catalog | `nextstep-arthropedix-insitu-acetabular-cup` |
 | K162719 | 2017-06-14 | LPH | Conformis, Inc. | iTotal® Hip Replacement System | not reviewed | the hit is the product-code name "metal/polymer + additive" or a polymer additive (likely) |
-| K172501 | 2017-09-21 | LPH | Theken Companies, LLC | iNSitu Total Hip System | lead | printed metal stated in the summary; not added by the end of the run |
+| K172501 | 2017-09-21 | LPH | Theken Companies, LLC | iNSitu Total Hip System | in catalog | `nextstep-arthropedix-insitu-acetabular-cup` |
 | K171768 | 2017-10-02 | LPH | Howmedica Osteonics Corp. A.K.A. S | Trident® II Acetabular System | covered | stryker-trident-ii-tritanium-acetabular-shell |
 | K182109 | 2018-11-16 | LPH | Smith & Nephew, Inc. | REDAPT Modular Acetabular Shell | covered | smith-nephew-redapt-conceloc-porous-acetabular-shell-and-augments |
 | K190057 | 2019-06-07 | LPH | Encore Medical L.P. | DJO Acetabular System | not reviewed | the hit is the product-code name "metal/polymer + additive" or a polymer additive (likely) |
 | K183457 | 2019-11-05 | LPH | Zimmer, Inc. | Zimmer Biomet 12/14 CoCr Femoral Head and Freedom Head | not reviewed | the hit is the product-code name "metal/polymer + additive" or a polymer additive (likely) |
 | K190656 | 2019-12-06 | LPH | Zimmer, Inc. | Dual Mobility - Longevity and Vivacit-E Polyethylene Hip Bearings | not reviewed | the hit is the product-code name "metal/polymer + additive" or a polymer additive (likely) |
-| K241059 | 2025-01-13 | LPH | Adler Ortho S.P.A | Pantheon Proximal Femur Reconstruction (PFR) System | lead | printed metal stated in the summary; not added by the end of the run |
+| K241059 | 2025-01-13 | LPH | Adler Ortho S.P.A | Pantheon Proximal Femur Reconstruction (PFR) System | in catalog | `adler-ortho-pantheon-proximal-femur-reconstruction-system` |
 | K243456 | 2025-06-06 | LPH | Globus Medical, Inc. | ONVOY Acetabular System | in catalog | `globus-onvoy-3d-acetabular-shell` |
 | K261453 | 2026-09-23 | LPH | Zimmer Biomet | G7® Acetabular System | not reviewed | the hit is the product-code name "metal/polymer + additive" or a polymer additive (likely) |
 | K141653 | 2014-08-18 | LZO | Biomet, Inc. | BIOLOX DELTA CERAMIC OPTION HEADS | not reviewed | the hit is the product-code name "metal/polymer + additive" or a polymer additive (likely) |
@@ -167,8 +167,8 @@ were not read by hand.
 | K240393 | 2024-10-03 | MBH | Exactech, Inc. | Exactech® TRULIANT® Knee System | covered | exactech-truliant-porous-tibial-tray |
 | K243247 | 2024-10-29 | MBH | Zimmer, Inc. | Persona the Personalized Knee System | not reviewed | the hit is the product-code name "metal/polymer + additive" or a polymer additive (likely) |
 | K243293 | 2024-12-20 | MBH | Zimmer Biomet | Zimmer® Persona® Personalized Knee System | not reviewed | the hit is the product-code name "metal/polymer + additive" or a polymer additive (likely) |
-| K243656 | 2025-07-31 | MBH | United Orthopedic Corporation | U2 Total Knee System  PF+ Patella; USTAR II System PF+ Patella | lead | printed metal stated in the summary; not added by the end of the run |
-| K252044 | 2025-10-24 | MBH | Howmedica Osteonics Corp., Dba Str | Triathlon® Total Knee System - Triathlon® Gold Femoral Components | lead | printed metal stated in the summary; not added by the end of the run |
+| K243656 | 2025-07-31 | MBH | United Orthopedic Corporation | U2 Total Knee System  PF+ Patella; USTAR II System PF+ Patella | in catalog | `united-orthopedic-u2-pf-plus-patella` |
+| K252044 | 2025-10-24 | MBH | Howmedica Osteonics Corp., Dba Str | Triathlon® Total Knee System - Triathlon® Gold Femoral Components | in catalog | `stryker-triathlon-gold-femoral-component` |
 | K253728 | 2026-08-21 | MBH | Microport Orthopedics, Inc. | EVOLUTION® AM BIOFOAM® Tibial System | lead | MicroPort EVOLUTION AM BIOFOAM tibial system (printed); compare microport-biofoam-additive-manufacturing-tibial-base-and-acetabular-shell |
 | K150855 | 2015-10-21 | MEH | Lima Corporate S.P.A. | H-MAX S Femoral Hip System | covered | EBM shell of the H-MAX S system: limacorporate-delta-tt-acetabular-cup |
 | K221104 | 2022-08-04 | MEH | Conformis, Inc. | Actera hip system | not reviewed | the hit is the product-code name "metal/polymer + additive" or a polymer additive (likely) |
@@ -192,6 +192,6 @@ were not read by hand.
 | K251184 | 2025-05-16 | PHX | Encore Medical L.P. | AltiVate Reverse Shoulder System; RSP Shoulder System; SMR Shoulder Sy | covered | printed SMR TT glenoid parts: limacorporate-smr-tt-metal-back-glenoid |
 | K243826 | 2025-07-03 | PHX | Lima Corporate S.P.A. | SMR Reverse HP Shoulder System | covered | printed SMR TT glenoid parts: limacorporate-smr-tt-metal-back-glenoid |
 | K252352 | 2026-01-22 | PHX | Lima Corporate S.P.A. | SMR Shoulder System; PRIMA Glenoid System; PRIMA Humeral System | covered | printed SMR TT glenoid parts: limacorporate-smr-tt-metal-back-glenoid |
-| K250644 | 2026-02-03 | PHX | Medacta International S.A. | MSS - Monobloc stem | lead | printed metal stated in the summary; not added by the end of the run |
+| K250644 | 2026-02-03 | PHX | Medacta International S.A. | MSS - Monobloc stem | in catalog | `medacta-mss-3d-metal-short-monobloc-stem` |
 
-Counts: 82 not reviewed, 34 lead, 23 covered, 11 no AM statement, 10 not printed, 8 out of scope, 6 in catalog, 6 not metal, 3 not an implant.
+Counts: 82 not reviewed, 25 in catalog, 23 covered, 15 lead, 11 no AM statement, 10 not printed, 8 out of scope, 6 not metal, 3 not an implant.
