@@ -274,7 +274,7 @@ Sources: [S1](https://ec-nantes.fr/presse/presse-kit/naval-group-et-lecole-centr
 
 [<img src="naval-group-ecn-ramsses-hollow-blade-1m/render.png" width="640" alt="render of naval-group-ecn-ramsses-hollow-blade-1m">](naval-group-ecn-ramsses-hollow-blade-1m/RECONSTRUCTION.md)
 
-**Grade D** · WAAM (wire-arc DED), 6-dof robot; blade tilted after about o · Duplex 2205 · 619 × 789 × 1011 mm · FT-1: 0.024x on D40 · status: Demonstrator built, announced April 2019 [S1][S2] · regulator: none stated · [`naval-group-ecn-ramsses-hollow-blade-1m/`](naval-group-ecn-ramsses-hollow-blade-1m/RECONSTRUCTION.md)
+**Grade D** · WAAM (wire-arc DED), 6-dof robot; blade tilted after about o · Duplex 2205 · 619 × 789 × 1011 mm · FT-1: 0.024x on D40 · status: Demonstrator built, announced April 2019 [S4][S3] · regulator: none stated · [`naval-group-ecn-ramsses-hollow-blade-1m/`](naval-group-ecn-ramsses-hollow-blade-1m/RECONSTRUCTION.md)
 
 Sources: [S1](https://arxiv.org/abs/2609.17104) Hollow propeller blade by WAAM, Naval Group and Centrale Nantes (RAMSSES) · [S2](https://zenodo.org/records/2635190/files/paperSMP19_final.pdf) Design of hollow propeller blades (SIREHNA, Naval Group) · [S3](https://research.ec-nantes.fr/en/reinvent-engineering/naval-group-and-centrale-nantes-print-the-worlds-first-hollow-propeller-blade) Naval Group and Centrale Nantes print the world's first hollow propeller blade
 
