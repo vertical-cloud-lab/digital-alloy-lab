@@ -18,9 +18,10 @@ pressure), how it was tested and where the information comes from. Each part als
 reconstruction with an FT-1 fit, so the lab can print its own test versions.
 
 <!-- status:begin -->
-**Status (2026-12-18, draft):** 32 cataloged parts, each with a reconstruction (7 grade B, 7 C, 18 D). FT-1 pieces are
-cut for 18 of them ([`PRINT_FIRST.md`](PRINT_FIRST.md)), and [`ANCHORS.md`](ANCHORS.md) proposes three anchor part
-families. Counts by system, process, material and status are at the top of [`catalog.md`](catalog.md).
+**Status (2026-12-18, draft):** 38 cataloged parts, each with a reconstruction (9 grade B, 11 C, 18 D); 12 of them
+were installed or tested in a fusion device. FT-1 pieces are cut for 34 of them, and [`PRINT_FIRST.md`](PRINT_FIRST.md)
+picks ten to print first. [`ANCHORS.md`](ANCHORS.md) proposes three anchor part families. Counts by system, process,
+material and status are at the top of [`catalog.md`](catalog.md).
 <!-- status:end -->
 
 ![Printed parts in a sector of DIII-D's lower divertor: the printed tungsten tile pair in a row of ghosted conventional tiles, and the DiMES port with its seven 6 mm sample buttons](context/context.png)
@@ -94,8 +95,9 @@ Fusion requirements go in the aerospace columns as follows (the markdown relabel
 | Germany (W7-X, ASDEX Upgrade) | Radiation Protection Act (StrlSchG), state authority (est.) | not checked against a primary source |
 | Japan (JT-60SA) | NRA, radioisotope (RI Act) licensing (est.) | not checked against a primary source |
 | Italy (DTT) | ISIN (est.) | not checked against a primary source |
+| Korea (KSTAR) | NSSC, the Nuclear Safety and Security Commission (est.) | not checked against a primary source |
 | EU DEMO mock-ups | none yet (design stage); the host country's regulator (est.) | |
-| Test devices without fusion neutrons (Magnum-PSI, GLADIS, EPOS, cryogenic coil tests) | none for the test itself | |
+| Test devices without fusion neutrons (Magnum-PSI, GLADIS, HADES, JUDITH, KoHLT-EB, Kh-50, EPOS, cryogenic coil tests) | none for the test itself | |
 
 ## How sure each reconstruction is
 
