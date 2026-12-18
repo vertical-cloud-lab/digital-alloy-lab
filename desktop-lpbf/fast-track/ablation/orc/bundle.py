@@ -27,27 +27,30 @@ def build_scrubber():
     user = os.environ.get('USER') or getpass.getuser()
     home = os.path.expanduser('~')
     uid = str(os.getuid())
-    pats = []
+    pats = []   # (regex, replacement, needle): a regex runs only on text that contains its literal needle (None: always)
     nb = os.path.join(home, 'nobackup')
     for h, rep in sorted([(nb, '~/nobackup'), (os.path.realpath(nb), '~/nobackup'), (home, '~'),
                           (os.path.realpath(home), '~')], key=lambda t: -len(t[0])):
-        pats.append((re.compile(re.escape(h)), rep))
-    pats.append((re.compile(r'(?<![\w.-])' + re.escape(user) + r'(?![\w.-])'), '<user>'))
-    pats.append((re.compile(re.escape(user)), '<user>'))
-    pats.append((re.compile(r'(?<![\w.])' + re.escape(uid) + r'(?![\w.])'), '<uid>'))
+        pats.append((re.compile(re.escape(h)), rep, h))
+    pats.append((re.compile(r'(?<![\w.-])' + re.escape(user) + r'(?![\w.-])'), '<user>', user))
+    pats.append((re.compile(re.escape(user)), '<user>', user))
+    pats.append((re.compile(r'(?<![\w.])' + re.escape(uid) + r'(?![\w.])'), '<uid>', uid))
     host = socket.gethostname()
     hosts = {host, host.split('.')[0]}
     for h in sorted(hosts, key=len, reverse=True):
         if h:
-            pats.append((re.compile(re.escape(h)), '<host>'))
-    pats.append((re.compile(r'\b[\w.-]+\.(?:rc\.)?byu\.edu\b'), '<host>'))
-    pats.append((re.compile(r'\b[mngl]\d{1,2}[a-z]?-\d+-\d+\b'), '<host>'))
-    pats.append((re.compile(r'\blogin\d*(?:\.[\w.-]+)?\b(?=[\s:"\']|$)'), '<host>'))
-    pats.append((re.compile(r'[\w.+-]+@[\w-]+(?:\.[\w-]+)+'), '<email>'))
+            pats.append((re.compile(re.escape(h)), '<host>', h))
+    pats.append((re.compile(r'\b[\w.-]+\.(?:rc\.)?byu\.edu\b'), '<host>', 'byu.edu'))
+    pats.append((re.compile(r'\b[mngl]\d{1,2}[a-z]?-\d+-\d+\b'), '<host>', None))
+    pats.append((re.compile(r'\blogin\d*(?:\.[\w.-]+)?\b(?=[\s:"\']|$)'), '<host>', 'login'))
+    pats.append((re.compile(r'[\w.+-]+@[\w-]+(?:\.[\w-]+)+'), '<email>', '@'))
 
     def scrub(s):
-        for rx, rep in pats:
-            s = rx.sub(rep, s)
+        # The literal check is C-speed; the backtracking regexes (byu.edu, e-mail) were what made multi-GB OpenFOAM
+        # field text take hours. Skipping a regex whose needle is absent cannot change the output.
+        for rx, rep, needle in pats:
+            if needle is None or needle in s:
+                s = rx.sub(rep, s)
         return s
     return scrub
 
