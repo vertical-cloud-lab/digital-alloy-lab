@@ -1365,9 +1365,9 @@ def build_beats():
     # ---------------------------------------------------------------------------------------------- the new parts
     sec("Servicing the new parts")
     beat("The screw drive: keep the plate level",
-         f"Under the bench, one BYU-built screw drive moves all three modules, {STROKE} millimeters on two rails. "
-         f"The audit flags them: class C rails could tilt the plate {TILT_C} micrometers over a 15 millimeter "
-         "build. Check with a dial indicator at four heights.",
+         f"Under the bench, one screw drive, built at BYU, moves all three modules, {STROKE} millimeters on two "
+         f"rails. The audit flags the rails: class C rails could tilt the plate {TILT_C} micrometers over a 15 "
+         "millimeter build. Check with a dial indicator at four heights.",
          img("drive-section-top.png", caption="The tall Ø40 module and the screw drive, top of the stroke (PR 562)"),
          [F("Stroke", f"{STROKE} mm", "source"), F("Between hard stops", f"{HARD_STOPS} mm", "model"),
           F("Tilt change, class C rails", f"{TILT_C} µm over 15 mm", "source"),
@@ -1393,9 +1393,9 @@ def build_beats():
           F("Hotter recipe", "MODULE_MISMATCH", "source"), F("Higher, later", "FFKM, not priced", "gap"),
           F("Spare seals", "none bought; the sets in the module lines")], prs=[562])
     beat("The tall module's tube runs hot",
-         f"That tube is one piece with the 200 degree well top: it sits at {TUBE_C.replace('-', ' to ')} degrees "
-         f"and draws {TUBE_W.replace('-', ' to ')} watts, with four well-top heaters and a guard under the box. "
-         "Touch nothing there until it has cooled.",
+         f"That tube is one piece with the well top, held at {SEAL_C} degrees: the tube sits at "
+         f"{TUBE_C.replace('-', ' to ')} degrees and draws {TUBE_W.replace('-', ' to ')} watts, with four well-top "
+         "heaters and a guard under the box. Touch nothing there until it has cooled.",
          rimg(f"{FT}/img/cad-ft-1-bed-d40.png", caption="FT-1's Ø40 bed in the box (CAD)"),
          [F("Tube", f"{TUBE_C} °C", "model"), F("Heat it draws", f"{TUBE_W} W", "model"),
           F("Well-top heaters", "4 × 50 W", "source"), F("Guard", "on the tube, under the box", "source"),
@@ -1554,9 +1554,9 @@ def build_beats():
          [F("File", "one HDF5 a build", "source"), F("Where", "/srv/ft1, a writable partition of the card", "source"),
           F("A 400-layer build", "about 4 MB", "model")], prs=[510])
     beat("Hold and resume, now written",
-         f"v1 had every fault end the build. Open pull request 510 adds a hold: the beam off, the argon on, the "
-         f"heaters on while the box stays under 1 percent oxygen, for up to {hold_h:.0f} hours. It ships turned off "
-         f"until the first builds and a safety review.",
+         "Until now, every fault ended the build. Open pull request 510 adds a hold: the beam off, the argon on, "
+         f"the heaters on while the box stays under {HOLD_HEAT / 10000:g} percent oxygen, for up to {hold_h:.0f} "
+         "hours. It ships turned off until the first builds and a safety review.",
          img("hold-resume.png"),
          [F("Faults that may hold", f"{len(HOLD_CODES)}", "source"), F("Hold limit", f"{hold_h:.0f} h", HOLD_TO_T),
           F("Heaters on below", f"{HOLD_HEAT:,.0f} ppm O₂", HOLD_HEAT_T),
@@ -1598,8 +1598,8 @@ def build_beats():
     sec("1 · First-year design faults")
     beat("1 · First-year design faults",
          "The largest cause is an unbuilt design meeting reality: parts that don't fit or wear too fast. FT-1 now "
-         f"has more BYU-built parts than the study saw. Expect 3 to 10 such faults, about {days('X4'):.0f} working "
-         "days; after each fix, rerun that part's commissioning check.",
+         f"has more parts built at BYU than the study saw. Expect 3 to 10 such faults, about {days('X4'):.0f} "
+         "working days; after each fix, rerun that part's commissioning check.",
          img("fault-x4.png"),
          [F("How often", rate("X4"), "estimate"), F("Hands-on", f"{fixh('X4')} each", "estimate"),
           F("Remade parts", partsw("X4"), "estimate"), F("Days a year", dd("X4"), "model"),
@@ -1894,9 +1894,9 @@ def build_beats():
           F("Heat-up timeout", f"{HEAT_TO / 60:.0f} min", HEAT_TO_T), F("Faults", "TC_OPEN, HEAT_TIMEOUT", "source"),
           F("How often", rate("P2"), "estimate")], prs=[562])
     beat("Heat: diagnose, fix, restart",
-         f"Check each cartridge and thermocouple for continuity, power off, and check the module's plug. If the "
-         f"{LIMIT_C:.0f} degree limit tripped, it latches: find out why before resetting it. Then heat and hold "
-         f"{SET_C:.0f} for a minute.",
+         "Check each cartridge and thermocouple for continuity, power off, and check the module's plug. If the "
+         f"hard limit at {LIMIT_C:.0f} degrees tripped, it latches: find out why before resetting it. Then heat and "
+         f"hold {SET_C:.0f} for a minute.",
          img("fault-heat.png"),
          [F("Swap", fixh("P2"), "estimate"), F("Cartridge", "24 V 50 W, $20–30", "source"),
           F("Thermocouple", "type K, $15–30", "estimate"), F("Ready", f"±{BAND_K:.0f} K for 60 s", BAND_T),

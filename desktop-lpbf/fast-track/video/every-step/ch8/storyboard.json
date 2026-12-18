@@ -1526,7 +1526,7 @@
    "id": "8.0029",
    "section": "Servicing the new parts",
    "heading": "The screw drive: keep the plate level",
-   "say": "Under the bench, one BYU-built screw drive moves all three modules, 120 mm on two rails. The audit flags them: class C rails could tilt the plate 20-25 micrometers over a 15 mm build. Check with a dial indicator at four heights.",
+   "say": "Under the bench, one screw drive, built at BYU, moves all three modules, 120 mm on two rails. The audit flags the rails: class C rails could tilt the plate 20-25 micrometers over a 15 mm build. Check with a dial indicator at four heights.",
    "visual": {
     "type": "image",
     "path": "desktop-lpbf/fast-track/video/every-step/ch8/assets/drive-section-top.png",
@@ -1661,7 +1661,7 @@
    "id": "8.0032",
    "section": "Servicing the new parts",
    "heading": "The tall module's tube runs hot",
-   "say": "That tube is one piece with the 200 °C well top: it sits at 168 to 195 °C and draws 37 to 105 W, with four well-top heaters and a guard under the box. Touch nothing there until it has cooled.",
+   "say": "That tube is one piece with the well top, held at 200 °C: the tube sits at 168 to 195 °C and draws 37 to 105 W, with four well-top heaters and a guard under the box. Touch nothing there until it has cooled.",
    "visual": {
     "type": "image",
     "path": "desktop-lpbf/fast-track/img/cad-ft-1-bed-d40.png",
@@ -2427,7 +2427,7 @@
    "id": "8.0046",
    "section": "When something fails",
    "heading": "Hold and resume, now written",
-   "say": "v1 had every fault end the build. Open pull request 510 adds a hold: the beam off, the argon on, the heaters on while the box stays under 1 % oxygen, for up to 10 hours. It ships turned off until the first builds and a safety review.",
+   "say": "Until now, every fault ended the build. Open pull request 510 adds a hold: the beam off, the argon on, the heaters on while the box stays under 1 % oxygen, for up to 10 hours. It ships turned off until the first builds and a safety review.",
    "visual": {
     "type": "image",
     "path": "desktop-lpbf/fast-track/video/every-step/ch8/assets/hold-resume.png"
@@ -2608,7 +2608,7 @@
    "id": "8.0050",
    "section": "1 · First-year design faults",
    "heading": "1 · First-year design faults",
-   "say": "The largest cause is an unbuilt design meeting reality: parts that don't fit or wear too fast. FT-1 now has more BYU-built parts than the study saw. Expect 3 to 10 such faults, about 15 working days; after each fix, rerun that part's commissioning check.",
+   "say": "The largest cause is an unbuilt design meeting reality: parts that don't fit or wear too fast. FT-1 now has more parts built at BYU than the study saw. Expect 3 to 10 such faults, about 15 working days; after each fix, rerun that part's commissioning check.",
    "visual": {
     "type": "image",
     "path": "desktop-lpbf/fast-track/video/every-step/ch8/assets/fault-x4.png"
@@ -3983,7 +3983,7 @@
    "id": "8.0080",
    "section": "13 · Heat",
    "heading": "Heat: diagnose, fix, restart",
-   "say": "Check each cartridge and thermocouple for continuity, power off, and check the module's plug. If the 240 °C limit tripped, it latches: find out why before resetting it. Then heat and hold 200 for a minute.",
+   "say": "Check each cartridge and thermocouple for continuity, power off, and check the module's plug. If the hard limit at 240 °C tripped, it latches: find out why before resetting it. Then heat and hold 200 for a minute.",
    "visual": {
     "type": "image",
     "path": "desktop-lpbf/fast-track/video/every-step/ch8/assets/fault-heat.png"
