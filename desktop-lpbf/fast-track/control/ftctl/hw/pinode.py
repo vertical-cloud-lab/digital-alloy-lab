@@ -107,9 +107,12 @@ class SoloPid(HeaterZone):
 
 class DiModule:
     """The 8-channel opto-isolated RS-485 Modbus RTU input module (io-list P-10): read() -> 8 bools (True = 24 V on
-    the input, the contact closed). One request for all eight, at most every min_period_s."""
+    the input, the contact closed). One request for all eight, at most every min_period_s. A failed request is kept
+    for min_period_s too, and raised again without touching the bus: a dead module cost its 0.2 s timeout once per
+    input in a snapshot, about 2 s, and the snapshot came back as IO_LINK_LOST (issue 490 review)."""
 
-    def __init__(self, port: str, address: int = DI_ADDRESS, instrument=None, min_period_s: float = 0.1):
+    def __init__(self, port: str, address: int = DI_ADDRESS, instrument=None, min_period_s: float = 0.1,
+                 clock: Callable[[], float] = time.monotonic):
         if instrument is None:
             import minimalmodbus
             instrument = minimalmodbus.Instrument(port, address)
@@ -117,16 +120,24 @@ class DiModule:
             instrument.serial.timeout = 0.2
         self.ins = instrument
         self.min_period_s = min_period_s
+        self.clock = clock
         self._t = -1e9
         self._bits: List[bool] = [False] * 8
+        self._err: Optional[Exception] = None
 
     def read(self) -> List[bool]:
-        now = time.monotonic()
-        if now - self._t >= self.min_period_s:
+        if self.clock() - self._t < self.min_period_s:
+            if self._err is not None:
+                raise self._err
+            return self._bits
+        try:
             with _BUS:
-                self._bits = [bool(b) for b in self.ins.read_bits(0, 8, functioncode=2)]
-            self._t = now
-        return self._bits
+                bits = [bool(b) for b in self.ins.read_bits(0, 8, functioncode=2)]
+        except Exception as e:                           # noqa: BLE001 (kept, and raised again until min_period_s)
+            self._t, self._err = self.clock(), e         # from the end of the failed request
+            raise
+        self._t, self._err, self._bits = self.clock(), None, bits
+        return bits
 
 
 class PiCamera:
