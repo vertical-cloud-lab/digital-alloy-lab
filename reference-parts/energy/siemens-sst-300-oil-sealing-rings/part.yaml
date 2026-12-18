@@ -1,0 +1,139 @@
+slug: siemens-sst-300-oil-sealing-rings
+part: Siemens SST-300 bearing oil sealing ring (AM, consolidated from a two-part ring)
+catalog_id: siemens-sst-300-oil-sealing-rings
+generated_utc: '2026-12-18T03:18:30Z'
+fidelity:
+  grade: D
+  reason: The Siemens feature (read) states two rings, the plant, a metal AM process and the lead-time saving; no
+    size, material or drawing. The ring is a typical bearing oil seal ring at a plausible size.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: metal AM (technology not stated)
+material: Steel (grade not stated)
+sources:
+  S1:
+    title: 'Siemens sets innovation milestone: first 3D-printed parts for industrial steam turbine'
+    org: Siemens
+    date: n.d.
+    url: https://press.siemens.com/global/en/feature/siemens-sets-innovation-milestone-first-3d-printed-parts-industrial-steam-turbine
+    license: copyrighted, cited only
+    used_for: 'page read: two oil sealing rings 3D-printed from metal for an SST-300 at JSW Steel, Salem, India;
+      lead time cut by up to 40 %; no size, alloy or drawing'
+  S2:
+    title: 'Edison literature search: industrial and power-generation gas turbines'
+    org: this repository, edison/gas-turbines-power/answer.md
+    date: '2026-12-17'
+    url: edison/gas-turbines-power/answer.md
+    license: search summary (ours)
+    used_for: summary
+dimensions:
+  od:
+    value: 300.0
+    unit: mm
+    source: 'est.: bearing seal ring for the shaft of a mid-size industrial steam turbine (SST-300, up to ~ 100
+      MW class)'
+    uncertainty: +-35 %
+  bore:
+    value: 200.0
+    unit: mm
+    source: 'est.: shaft journal diameter plus clearance'
+    uncertainty: +-35 %
+  width:
+    value: 40.0
+    unit: mm
+    source: est.
+    uncertainty: +-35 %
+  teeth:
+    value: 4
+    unit: count
+    source: 'plausible: labyrinth ridges in the bore'
+    uncertainty: +-2
+  tooth_t:
+    value: 1.2
+    unit: mm
+    source: plausible
+    uncertainty: +-0.5
+  tooth_h:
+    value: 2.5
+    unit: mm
+    source: plausible
+    uncertainty: +-1
+  gallery_w:
+    value: 8.0
+    unit: mm
+    source: 'plausible: oil gallery width'
+    uncertainty: unknown
+  feed_hole:
+    value: 2.0
+    unit: mm
+    source: 'plausible: oil holes from gallery to bore'
+    uncertainty: unknown
+  feed_count:
+    value: 24
+    unit: count
+    source: plausible
+    uncertainty: +-12
+  drain_count:
+    value: 6
+    unit: count
+    source: plausible
+    uncertainty: +-3
+plausible_features:
+- 300 mm OD, 200 mm bore, 40 mm wide
+- four labyrinth ridges, an internal oil gallery with 24 holes of 2 mm into the bore, six 6 mm drain holes
+- material (the page says only metal; steel assumed for density)
+pins_down:
+- two oil sealing rings of an SST-300 industrial steam turbine, 3D-printed from metal, for JSW Steel at Salem, India
+  (S1)
+- lead time cut by up to 40 % (S1)
+still_guessed:
+- all dimensions
+- alloy
+- the internal oil channels
+- process
+model:
+  bbox_mm:
+  - 310.0
+  - 309.133
+  - 40.0
+  volume_mm3: 1505070.4
+  valid_solid: true
+  mass_g_in_original_material: 11814.8
+  mass_g_in_AlSi10Mg: 4018.5
+  stl_triangles: 8430
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.152
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 310.0
+      - 309.13
+      height_mm: 40.0
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.1155
+      up_axis: z
+      footprint_dia_mm: 310.0
+      height_mm: 40.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.0671
+      up_axis: z
+      footprint_dia_mm: 310.0
+      height_mm: 40.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: T3 (112 x 51 mm, 11 mm tall)
+  best_scale: 0.152
+  fine_features:
+  - 'smallest channel/hole 0.304 mm at 0.152 scale: BELOW FT-1''s resolution (< 0.4 mm, est.)'
+  verdict: does not fit full size; best is 0.152x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section)
+files:
+  step: siemens-sst-300-oil-sealing-rings.step
+  stl: siemens-sst-300-oil-sealing-rings.stl
+  render: render.png
+section_suggestion: a 100 mm arc segment of the ring, 11 mm wide slice through the oil holes, about 100 x 50 mm,
+  full size on the T3 plate

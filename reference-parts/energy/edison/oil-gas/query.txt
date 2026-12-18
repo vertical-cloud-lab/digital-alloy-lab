@@ -1,0 +1,43 @@
+Context. A university lab is building a small desktop laser powder bed fusion (LPBF) machine: a 400 W single-mode
+1070 nm fiber laser with a galvo scanner (76 um spot), argon, 30 um layers, a 112 x 51 mm build plate (11 mm tall
+builds) and a 40 mm diameter plate (15 mm builds); AlSi10Mg first, then 316L, nickel alloys and titanium. It runs a
+powder atomizer and develops new aluminum, steel, nickel and titanium alloys. To pick realistic test pieces and
+target applications, it is cataloging REAL energy-sector parts (power generation, oil and gas, geothermal,
+hydrogen, fuel cells, electrolyzers, concentrated solar power, compact heat exchangers) made by metal additive
+manufacturing: LPBF first, but also EBM, DED (powder and wire, WAAM, laser cladding used as AM repair), binder
+jetting, cold spray and others. It will make CAD reconstructions of each from public geometry (papers, DOE and
+national-lab reports, patents, OEM case studies, conference talks, photos).
+
+For EVERY specific, named part you can find (in service, qualified, or in qualification testing; not generic test
+coupons, lattices or hypothetical designs), give:
+1. the part, the OEM / operator / supplier, and the machine, plant, field or well it serves;
+2. its role in the larger system: subsystem, function, and what it connects to;
+3. process, machine model, material (exact alloy), and heat treatment / HIP / finishing;
+4. size, mass, build orientation, with numbers where published;
+5. how many parts it replaced and the savings in cost, lead time, weight or efficiency;
+6. performance requirements: temperatures, pressures, loads, fatigue life, vibration, corrosion or sour service
+   (H2S, CO2, chlorides), erosion, hydrogen embrittlement, fluids carried;
+7. qualification and the code or standards route: API (20S, 6A, 17D, 20A-20H, 6DSS), DNV (DNV-ST-B203,
+   DNV-CG-0197, DNVGL-RP-B204), ASME (BPVC Section VIII, B31.3, code cases), NORSOK, ISO/ASTM 52900-series,
+   ASTM F3184/F3055/F3302, NACE MR0175/ISO 15156, EPRI guidance, or the plant owner's own procedure; engine or field
+   test hours, installed count, published tensile/fatigue/corrosion/CT data on the part or its witness coupons;
+8. status (development, field trial, qualified, in service, serial production) with dates;
+9. sources with DOI or URL, and which figure or table in each source shows the part's geometry or dimensions.
+Prefer primary sources (journal papers, DOE/OSTI and national-lab reports, ASME Turbo Expo and OTC/SPE papers,
+patents, OEM and operator statements). Say clearly when a number is not published. Skip anything marked
+export-controlled, CUI or proprietary. Be exhaustive: list as many distinct real parts as you can find, as a table
+first and then a short paragraph per part.
+
+Scope: oil and gas, upstream to downstream, onshore, offshore and subsea: downhole tools (drill bits and bit
+bodies, MWD/LWD housings, reamers, stabilizers, packers, liner hangers, flow-control and inflow-control devices,
+perforating-gun hardware, sand screens, ESP pump stages and impellers, mud motor parts), wellhead and Christmas
+tree parts, valves (control valve trim and cages such as anti-cavitation trim, choke trim, ball valve parts, valve
+bodies), pumps and compressors (impellers, diffusers, labyrinth seals), subsea parts (manifolds, hydraulic
+blocks, connectors, ROV tooling), process-plant spares (refinery, LNG, petrochemical), and heat exchangers.
+Companies: Baker Hughes, Halliburton, SLB (Schlumberger), Weatherford, NOV, TechnipFMC, OneSubsea, Aker
+Solutions, Emerson (Fisher), Flowserve, Sulzer, Siemens Energy (Dresser-Rand compressors), Shell, Equinor,
+TotalEnergies, BP, ExxonMobil, Chevron, ConocoPhillips, Aramco, ADNOC, Petrobras, Woodside, Vallourec, Wood,
+Ivaldi Group, Oceaneering. Note every part qualified to API 20S (and API 20S's application in API 6A/16A/17D
+equipment), or through the Joint Industry Programs (TWI, DNV JIP), and the first AM parts installed by each operator
+(for example Equinor's first AM part on Troll or Oseberg, Shell Pernis/Moerdijk printed parts, TotalEnergies'
+qualified printed impellers or valves, ConocoPhillips, Woodside).

@@ -1,0 +1,138 @@
+slug: ornl-tva-rapid-runners-francis-runners
+part: ORNL/TVA RAPID Francis runner, the largest one (about 15 ft, wire-arc AM in TVA 410 stainless)
+catalog_id: ornl-tva-rapid-runners-francis-runners
+generated_utc: '2026-12-18T03:23:42Z'
+fidelity:
+  grade: D
+  reason: ORNL states the diameter (about 15 ft), height (about 8 ft), mass (over 46 tons) and the steel; the crown,
+    band and blade shapes are sized from typical Francis proportions.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: robotic wire-arc AM, then machining
+material: 420 stainless
+sources:
+  S1:
+    title: Novel ORNL-led manufacturing effort focuses on large parts for clean energy in hydropower
+    org: ORNL news release
+    date: n.d.
+    url: https://www.ornl.gov/news/novel-ornl-led-manufacturing-effort-focuses-large-parts-hydropower
+    license: copyrighted, cited only
+    used_for: Francis runners made by robotic wire arc AM then machining, in TVA 410 stainless; prototype about
+      5 ft, largest about 15 ft diameter and 8 ft tall, over 46 tons (catalog row; page not re-read)
+  S2:
+    title: 'Edison literature search: geothermal, hydro and plant spares'
+    org: this repository, edison/geothermal-hydro-plant-spares/answer.md
+    date: '2026-12-17'
+    url: ''
+    license: search summary (ours)
+    used_for: summary
+dimensions:
+  od:
+    value: 4570.0
+    unit: mm
+    source: 'S1 (stated): about 15 ft diameter'
+    uncertainty: +-3 %
+  height:
+    value: 2440.0
+    unit: mm
+    source: 'S1 (stated): about 8 ft tall'
+    uncertainty: +-3 %
+  mass:
+    value: 46000.0
+    unit: kg
+    source: 'S1 (stated): over 46 tons'
+    uncertainty: lower bound
+  blades:
+    value: 15
+    unit: count
+    source: 'est.: typical Francis runner of this size'
+    uncertainty: +-3
+  blade_t:
+    value: 100.0
+    unit: mm
+    source: est.
+    uncertainty: +-30 %
+  wrap:
+    value: 65.0
+    unit: deg
+    source: 'est.: blade wrap from the outlet to the inlet edge'
+    uncertainty: +-20
+  crown_t:
+    value: 130.0
+    unit: mm
+    source: est.
+    uncertainty: +-30 %
+  band_t:
+    value: 120.0
+    unit: mm
+    source: est.
+    uncertainty: +-30 %
+  hub_r:
+    value: 620.0
+    unit: mm
+    source: 'est.: hub (shaft flange) outer radius'
+    uncertainty: +-25 %
+  hub_bore:
+    value: 330.0
+    unit: mm
+    source: est.
+    uncertainty: +-30 %
+plausible_features:
+- 15 blades, 100 mm thick, 65 deg wrap, stepped in 20 radial slabs
+- 130 mm crown and 120 mm band
+- the hub flange and bore
+- 420 stainless density stands for TVA 410 (a 13Cr martensitic grade, 7.74 g/cm3)
+pins_down:
+- Francis runners by robotic wire-arc AM then machining, TVA 410 stainless; largest about 15 ft diameter and 8 ft
+  tall, over 46 tons; prototype about 5 ft (S1)
+still_guessed:
+- blade count and shape
+- crown and band contours
+- hub
+- how much is machined away
+model:
+  bbox_mm:
+  - 4577.496
+  - 4573.917
+  - 2440.0
+  volume_mm3: 6704116157.2
+  valid_solid: true
+  mass_g_in_original_material: 51889859.1
+  mass_g_in_AlSi10Mg: 17899990.1
+  stl_triangles: 28468
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.0045
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 4577.5
+      - 4573.92
+      height_mm: 2440.0
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.0061
+      up_axis: z
+      footprint_dia_mm: 4585.09
+      height_mm: 2440.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.0045
+      up_axis: z
+      footprint_dia_mm: 4585.09
+      height_mm: 2440.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.0061
+  fine_features:
+  - none flagged
+  verdict: does not fit full size; best is 0.0061x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: ornl-tva-rapid-runners-francis-runners.step
+  stl: ornl-tva-rapid-runners-francis-runners.stl
+  render: render.png
+section_suggestion: an 11 mm slab of a blade section across its 100 mm thickness (about 100 x 75 mm), full size
+  on the T3 plate

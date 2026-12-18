@@ -1,0 +1,42 @@
+Context. A university lab is building a small desktop laser powder bed fusion (LPBF) machine: a 400 W single-mode
+1070 nm fiber laser with a galvo scanner (76 um spot), argon, 30 um layers, a 112 x 51 mm build plate (11 mm tall
+builds) and a 40 mm diameter plate (15 mm builds); AlSi10Mg first, then 316L, nickel alloys and titanium. It runs a
+powder atomizer and develops new aluminum, steel, nickel and titanium alloys. To pick realistic test pieces and
+target applications, it is cataloging REAL energy-sector parts (power generation, oil and gas, geothermal,
+hydrogen, fuel cells, electrolyzers, concentrated solar power, compact heat exchangers) made by metal additive
+manufacturing: LPBF first, but also EBM, DED (powder and wire, WAAM, laser cladding used as AM repair), binder
+jetting, cold spray and others. It will make CAD reconstructions of each from public geometry (papers, DOE and
+national-lab reports, patents, OEM case studies, conference talks, photos).
+
+For EVERY specific, named part you can find (in service, qualified, or in qualification testing; not generic test
+coupons, lattices or hypothetical designs), give:
+1. the part, the OEM / operator / supplier, and the machine, plant, field or well it serves;
+2. its role in the larger system: subsystem, function, and what it connects to;
+3. process, machine model, material (exact alloy), and heat treatment / HIP / finishing;
+4. size, mass, build orientation, with numbers where published;
+5. how many parts it replaced and the savings in cost, lead time, weight or efficiency;
+6. performance requirements: temperatures, pressures, loads, fatigue life, vibration, corrosion or sour service
+   (H2S, CO2, chlorides), erosion, hydrogen embrittlement, fluids carried;
+7. qualification and the code or standards route: API (20S, 6A, 17D, 20A-20H, 6DSS), DNV (DNV-ST-B203,
+   DNV-CG-0197, DNVGL-RP-B204), ASME (BPVC Section VIII, B31.3, code cases), NORSOK, ISO/ASTM 52900-series,
+   ASTM F3184/F3055/F3302, NACE MR0175/ISO 15156, EPRI guidance, or the plant owner's own procedure; engine or field
+   test hours, installed count, published tensile/fatigue/corrosion/CT data on the part or its witness coupons;
+8. status (development, field trial, qualified, in service, serial production) with dates;
+9. sources with DOI or URL, and which figure or table in each source shows the part's geometry or dimensions.
+Prefer primary sources (journal papers, DOE/OSTI and national-lab reports, ASME Turbo Expo and OTC/SPE papers,
+patents, OEM and operator statements). Say clearly when a number is not published. Skip anything marked
+export-controlled, CUI or proprietary. Be exhaustive: list as many distinct real parts as you can find, as a table
+first and then a short paragraph per part.
+
+Scope: the qualification and code routes themselves, and the specific energy-sector parts that went through each.
+For each route list the named parts that were qualified, installed or certified through it, with dates and the
+data published: API Standard 20S (Additively Manufactured Metallic Components for Use in the Petroleum and Natural
+Gas Industries, 2021) and its component specification levels AMSL 1-3; API 20 series supply-chain standards; DNV-ST-
+B203 (Additively manufactured metallic parts) and DNV-CG-0197 approvals of named parts; DNV's and TWI's AM joint
+industry projects with Equinor, Shell, TotalEnergies, ConocoPhillips, Aker BP and others; ASME BPVC code cases for
+AM (Section VIII and Section I; Section III is out of scope here) and ASME B31.3 use; ASME's AM pressure equipment
+work; the EPRI additive manufacturing program for power-plant parts; Lloyd's Register and ABS AM guidance where used
+for offshore energy parts; NORSOK M-650/M-630 links; and OEM internal qualification (Siemens Energy, GE Vernova,
+Baker Hughes, Ansaldo Energia, Sulzer). Also report the published material allowables, sour-service test results
+(NACE TM0177/TM0284) and hydrogen-embrittlement data on AM 316L, 17-4PH, 718, 625, duplex 2205/2507 and super duplex
+parts used in energy.

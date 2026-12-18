@@ -1,0 +1,164 @@
+slug: nrel-cmu-molten-salt-sco2-primary-hx-core
+part: NREL/CMU molten-chloride-salt to sCO2 primary heat-exchanger subscale core (Haynes 282, LPBF), five channel
+  pairs
+catalog_id: nrel-cmu-molten-salt-sco2-primary-hx-core
+generated_utc: '2026-12-18T03:12:21Z'
+fidelity:
+  grade: D
+  reason: S1 (through the Edison answer) states the module size (about 24 x 24 x 20 cm, 167.5 kW), the alloy and
+    machine, the five channel pairs of the subscale cores and the test conditions, but no dimensioned drawing was
+    read. The modeled subscale core's size, channel dimensions and header layout are plausible.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: LPBF (EOS M290)
+material: Haynes 282
+sources:
+  S1:
+    title: Additively manufactured high pressure high temperature heat exchangers for solar thermal applications
+      (thesis/report)
+    org: Carnegie Mellon University and NREL (as cited by the Edison answer)
+    date: '2024'
+    url: ''
+    license: copyrighted, cited only
+    used_for: Haynes 282 cores (Haynes 230 also studied) on an EOS M290; module about 24 x 24 x 20 cm (167.5 kW);
+      subscale cores of five channel pairs; 720 C hot chloride-salt inlet, 500 C cold inlet; air-sCO2 tests at 100-200
+      bar transferred 3.0-8.4 kW; read through the Edison literature answer
+  S2:
+    title: 'Edison literature search: hydrogen, fuel cells, electrolyzers, CSP and compact heat exchangers'
+    org: this repository, edison/hydrogen-fuelcells-csp-hx/answer.md
+    date: '2026-12-17'
+    url: edison/hydrogen-fuelcells-csp-hx/answer.md
+    license: search summary (ours)
+    used_for: summary
+dimensions:
+  module_x:
+    value: 240.0
+    unit: mm
+    source: S1 (stated module size, not modeled)
+    uncertainty: +-10
+  module_y:
+    value: 240.0
+    unit: mm
+    source: S1 (stated module size, not modeled)
+    uncertainty: +-10
+  module_z:
+    value: 200.0
+    unit: mm
+    source: S1 (stated module size, not modeled)
+    uncertainty: +-10
+  channel_pairs:
+    value: 5
+    unit: count
+    source: 'S1 (stated: subscale cores have five channel pairs)'
+    uncertainty: '0'
+  core_x:
+    value: 70.0
+    unit: mm
+    source: 'est.: subscale core length'
+    uncertainty: +-25 %
+  core_y:
+    value: 40.0
+    unit: mm
+    source: est.
+    uncertainty: +-25 %
+  layer_pitch:
+    value: 2.6
+    unit: mm
+    source: est.
+    uncertainty: +-0.8
+  salt_h:
+    value: 1.6
+    unit: mm
+    source: 'plausible: salt-side channel height'
+    uncertainty: +-0.6
+  salt_w:
+    value: 2.0
+    unit: mm
+    source: plausible
+    uncertainty: +-0.8
+  salt_pitch:
+    value: 3.0
+    unit: mm
+    source: plausible
+    uncertainty: +-0.8
+  co2_h:
+    value: 1.0
+    unit: mm
+    source: 'plausible: sCO2 microchannel'
+    uncertainty: +-0.4
+  co2_w:
+    value: 1.0
+    unit: mm
+    source: plausible
+    uncertainty: +-0.4
+  co2_pitch:
+    value: 2.0
+    unit: mm
+    source: plausible
+    uncertainty: +-0.5
+  plenum_len:
+    value: 6.0
+    unit: mm
+    source: plausible
+    uncertainty: +-2
+plausible_features:
+- subscale core 70 x 40 x 28 mm
+- five salt layers (2.0 x 1.6 mm channels, 9 per layer) alternating with five sCO2 layers (1.0 x 1.0 mm, 18 per
+  layer) at a 2.6 mm pitch
+- counterflow along x, salt through the end faces, sCO2 through end plenums and two vertical risers
+- no external headers, flanges or pressure shell
+pins_down:
+- module about 24 x 24 x 20 cm, 167.5 kW (S1; the dimensions in the file are for the module, not drawn)
+- subscale cores of five channel pairs (S1)
+- Haynes 282 by LPBF on an EOS M290 (S1)
+- 720 C salt hot inlet, 500 C cold inlet; sCO2 at 100-200 bar; 3.0-8.4 kW transferred in air-sCO2 tests (S1)
+still_guessed:
+- channel sizes and pitch
+- core length and width
+- header and plenum design
+- whether channel cross-sections are rectangular, rounded or teardrop
+model:
+  bbox_mm:
+  - 70.0
+  - 40.0
+  - 28.0
+  volume_mm3: 60004.0
+  valid_solid: true
+  mass_g_in_original_material: 497.4
+  mass_g_in_AlSi10Mg: 160.2
+  stl_triangles: 3084
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.3929
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 70.0
+      - 40.0
+      height_mm: 28.0
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.444
+      up_axis: z
+      footprint_dia_mm: 80.62
+      height_mm: 28.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.2759
+      up_axis: y
+      footprint_dia_mm: 75.39
+      height_mm: 40.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.444
+  fine_features:
+  - 'smallest channel/hole 0.444 mm at 0.444 scale: near FT-1''s resolution (< 0.8 mm, est.)'
+  verdict: does not fit full size; best is 0.444x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: nrel-cmu-molten-salt-sco2-primary-hx-core.step
+  stl: nrel-cmu-molten-salt-sco2-primary-hx-core.stl
+  render: render.png
+section_suggestion: a 47 x 40 x 11 mm slab (four layers) through the channel field, full size on the T3 plate

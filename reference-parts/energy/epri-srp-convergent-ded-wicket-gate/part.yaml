@@ -1,0 +1,136 @@
+slug: epri-srp-convergent-ded-wicket-gate
+part: 'EPRI/SRP wicket gate: wire-arc DED leaf printed onto a forged bar (CF3M stainless)'
+catalog_id: epri-srp-convergent-ded-wicket-gate
+generated_utc: '2026-12-18T03:20:07Z'
+fidelity:
+  grade: D
+  reason: S1 gives the material (CF3M, close to 316L), masses (casting about 550 lb, about 250 lb of wire) and the
+    install date, with photos but no dimension. The gate is sized from the casting mass.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: wire arc DED (Convergent), leaf on forged bar
+material: 316L
+sources:
+  S1:
+    title: How EPRI's convergent approach proves the potential of large-area DED 3D printing
+    org: 3DPrint.com
+    date: '2025'
+    url: https://3dprint.com/324049/how-epris-convergent-approach-proves-the-potential-of-large-area-ded-3d-printing/
+    license: copyrighted, cited only
+    used_for: wicket gate leaf printed by wire arc DED onto a forged bar; CF3M stainless (close to 316L); casting
+      about 550 lb before machining; about 250 lb of wire per AM gate; installation 2025 (catalog row; photos only,
+      no dimensions)
+  S2:
+    title: 'Edison literature search: geothermal, hydro and plant spares'
+    org: this repository, edison/geothermal-hydro-plant-spares/answer.md
+    date: '2026-12-17'
+    url: ''
+    license: search summary (ours)
+    used_for: summary
+dimensions:
+  height:
+    value: 1000.0
+    unit: mm
+    source: 'est.: sized from the 550 lb (250 kg) casting; Salt River Project''s units are mid-size'
+    uncertainty: +-30 %
+  leaf_len:
+    value: 780.0
+    unit: mm
+    source: 'est.: leaf (hydrofoil) height between the trunnions'
+    uncertainty: +-30 %
+  chord:
+    value: 430.0
+    unit: mm
+    source: est.
+    uncertainty: +-30 %
+  tmax:
+    value: 0.2
+    unit: '-'
+    source: 'est.: max thickness / chord'
+    uncertainty: +-0.05
+  camber:
+    value: 10.0
+    unit: deg
+    source: 'est.: turning of the mean line'
+    uncertainty: +-5
+  bar_w:
+    value: 70.0
+    unit: mm
+    source: 'plausible: forged bar the leaf is printed on'
+    uncertainty: +-30 %
+  trunnion_od:
+    value: 150.0
+    unit: mm
+    source: est.
+    uncertainty: +-30 %
+  trunnion_len:
+    value: 110.0
+    unit: mm
+    source: est.
+    uncertainty: +-30 %
+  bolt_bore:
+    value: 30.0
+    unit: mm
+    source: 'plausible: axial bore in the upper trunnion'
+    uncertainty: unknown
+plausible_features:
+- 1,000 mm overall, 780 mm leaf, 430 mm chord, 20 % thick, 10 deg camber
+- a rectangular forged bar through the leaf and two 150 mm trunnions
+- 30 mm axial bores in the trunnions
+- solid leaf; the AM gate is machined after printing
+- 'density of 316L stands for CF3M (S1: close to 316L)'
+pins_down:
+- wicket gate leaf printed by wire arc DED onto a forged bar, CF3M stainless (S1)
+- casting about 550 lb before machining; about 250 lb of wire per AM gate (S1)
+- installed 2025 at a hydro plant (S1)
+still_guessed:
+- all dimensions
+- the bar's cross-section
+- how the leaf is divided in layers
+- trunnion detail
+model:
+  bbox_mm:
+  - 428.677
+  - 149.891
+  - 1000.0
+  volume_mm3: 24085608.3
+  valid_solid: true
+  mass_g_in_original_material: 191480.6
+  mass_g_in_AlSi10Mg: 64308.6
+  stl_triangles: 1064
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.0734
+      up_axis: y
+      turn_deg: 73.0
+      footprint_mm:
+      - 1000.16
+      - 638.0
+      height_mm: 149.89
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.0354
+      up_axis: y
+      footprint_dia_mm: 1011.19
+      height_mm: 149.89
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.0206
+      up_axis: x
+      footprint_dia_mm: 1011.13
+      height_mm: 428.68
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: T3 (112 x 51 mm, 11 mm tall)
+  best_scale: 0.0734
+  fine_features:
+  - none flagged
+  verdict: does not fit full size; best is 0.0734x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section)
+files:
+  step: epri-srp-convergent-ded-wicket-gate.step
+  stl: epri-srp-convergent-ded-wicket-gate.stl
+  render: render.png
+section_suggestion: an 11 mm slab of the leaf at mid-height, near the trailing edge (about 100 x 40 mm of the section),
+  full size on the T3 plate

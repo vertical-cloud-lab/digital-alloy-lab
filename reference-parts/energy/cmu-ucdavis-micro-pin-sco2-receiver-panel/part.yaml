@@ -1,0 +1,168 @@
+slug: cmu-ucdavis-micro-pin-sco2-receiver-panel
+part: CMU/UC Davis micro-pin-array sCO2 solar receiver panel (Haynes 282, LPBF)
+catalog_id: cmu-ucdavis-micro-pin-sco2-receiver-panel
+generated_utc: '2026-12-18T03:31:42Z'
+fidelity:
+  grade: D
+  reason: S1 (via the Edison answer) gives the alloy, the 500 C inlet, 720 C design outlet, 200 bar and the hot-test
+    history, but no panel size or drawing was read. The panel, headers, pin core and ports are plausible shapes.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: LPBF (as reported for the project)
+material: Haynes 282
+sources:
+  S1:
+    title: Design of additively manufactured micro-pin array solar thermal receiver panels for sCO2 power cycle
+      (thesis)
+    org: as cited by the Edison answer (CMU and UC Davis, with NREL)
+    date: '2024'
+    url: ''
+    license: copyrighted, cited only
+    used_for: Haynes 282 panels with headers feeding an internal micro-pin heat-transfer core; 500 C inlet, 720
+      C design outlet, 200 bar; the second panel (machined and heat treated) held 750 C and 200 bar for 2 h and
+      survived 20 pressure-relief cycles; the first panel failed in hot testing; read through the Edison literature
+      answer
+  S2:
+    title: 'Edison literature search: hydrogen, fuel cells, electrolyzers, CSP and compact heat exchangers'
+    org: this repository, edison/hydrogen-fuelcells-csp-hx/answer.md
+    date: '2026-12-17'
+    url: edison/hydrogen-fuelcells-csp-hx/answer.md
+    license: search summary (ours)
+    used_for: summary
+dimensions:
+  panel_x:
+    value: 76.0
+    unit: mm
+    source: 'est.: laboratory receiver panel'
+    uncertainty: +-40 %
+  panel_y:
+    value: 44.0
+    unit: mm
+    source: est.
+    uncertainty: +-40 %
+  panel_z:
+    value: 9.0
+    unit: mm
+    source: est.
+    uncertainty: +-30 %
+  face_t:
+    value: 1.5
+    unit: mm
+    source: 'est.: irradiated-side plate over the pins'
+    uncertainty: +-0.5
+  core_h:
+    value: 1.6
+    unit: mm
+    source: 'plausible: pin height'
+    uncertainty: +-0.8
+  pin_dia:
+    value: 0.7
+    unit: mm
+    source: 'plausible: micro-pin'
+    uncertainty: +-0.3
+  pin_pitch:
+    value: 1.7
+    unit: mm
+    source: plausible
+    uncertainty: +-0.5
+  core_x:
+    value: 40.0
+    unit: mm
+    source: est.
+    uncertainty: +-30 %
+  core_y:
+    value: 30.0
+    unit: mm
+    source: est.
+    uncertainty: +-30 %
+  header_w:
+    value: 8.0
+    unit: mm
+    source: est.
+    uncertainty: +-3
+  header_h:
+    value: 4.0
+    unit: mm
+    source: 'est.: header depth'
+    uncertainty: +-1.5
+  port_dia:
+    value: 6.0
+    unit: mm
+    source: est.
+    uncertainty: +-2
+  inlet_c:
+    value: 500.0
+    unit: C
+    source: S1 (stated)
+    uncertainty: '0'
+  outlet_c:
+    value: 720.0
+    unit: C
+    source: S1 (stated design outlet)
+    uncertainty: '0'
+  pressure_bar:
+    value: 200.0
+    unit: bar
+    source: S1 (stated)
+    uncertainty: '0'
+plausible_features:
+- 76 x 44 x 9 mm panel with a 1.5 mm irradiated plate
+- a 40 x 30 mm pin core 1.6 mm tall with about 400 staggered 0.7 mm pins on a 1.7 mm pitch
+- two 8 mm x 4 mm headers with 6 mm ports on the back face
+- no flanges, tube stubs or mounting features
+pins_down:
+- micro-pin-array receiver panel with headers feeding an internal pin core, Haynes 282 (S1)
+- design 500 C in, 720 C out, 200 bar; second panel held 750 C and 200 bar for 2 h and survived 20 pressure-relief
+  cycles; the first failed hot testing (S1)
+- the second panel was machined and heat treated after printing (S1)
+still_guessed:
+- panel size
+- pin size, pitch and height
+- header and port design
+- face-plate thickness
+model:
+  bbox_mm:
+  - 76.0
+  - 44.0
+  - 9.0
+  volume_mm3: 26298.8
+  valid_solid: true
+  mass_g_in_original_material: 218.0
+  mass_g_in_AlSi10Mg: 70.2
+  stl_triangles: 100648
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 1.0682
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 76.0
+      - 44.0
+      height_mm: 9.0
+      fits_full_size: true
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.4077
+      up_axis: z
+      footprint_dia_mm: 87.82
+      height_mm: 9.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.2718
+      up_axis: y
+      footprint_dia_mm: 76.53
+      height_mm: 44.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on:
+  - T3 (112 x 51 mm, 11 mm tall)
+  best_bed: T3 (112 x 51 mm, 11 mm tall)
+  best_scale: 1.0
+  fine_features:
+  - none flagged
+  verdict: fits full size on T3 (112 x 51 mm, 11 mm tall)
+files:
+  step: cmu-ucdavis-micro-pin-sco2-receiver-panel.step
+  stl: cmu-ucdavis-micro-pin-sco2-receiver-panel.stl
+  render: render.png
+section_suggestion: the whole panel (76 x 44 x 9 mm), full size on the T3 plate

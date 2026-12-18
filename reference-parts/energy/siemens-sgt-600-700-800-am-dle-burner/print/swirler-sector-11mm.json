@@ -1,0 +1,30 @@
+{
+ "slug": "siemens-sgt-600-700-800-am-dle-burner",
+ "piece": "swirler-sector-11mm",
+ "scale": 1.0,
+ "tests": "an 11 mm slice of the swirler head at full size: the back plate with its fuel gallery and the roots of two hollow vanes with their fuel bores",
+ "extent_mm": [
+  44.9,
+  44.0,
+  11.0
+ ],
+ "volume_mm3": 12035.3,
+ "watertight": true,
+ "ft1_verdict": "fits full size on T3 (112 x 51 mm, 11 mm tall)",
+ "ft1_best_bed": "T3 (112 x 51 mm, 11 mm tall)",
+ "fits_full_size_on": [
+  "T3 (112 x 51 mm, 11 mm tall)"
+ ],
+ "fine_features": [
+  "none flagged"
+ ],
+ "cut": {
+  "kind": "box",
+  "x0": 40,
+  "x1": 86,
+  "y0": -22,
+  "y1": 22,
+  "z0": 8,
+  "z1": 19
+ }
+}

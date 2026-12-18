@@ -1,0 +1,73 @@
+# Ten energy reference parts to print first on FT-1
+
+Issue 578. These are the ten reconstructions in [`catalog.md`](catalog.md) that we'd print first on FT-1
+([`desktop-lpbf/fast-track/`](https://github.com/vertical-cloud-lab/digital-alloy-lab/tree/claude/desktop-lpbf-fast-track/desktop-lpbf/fast-track)).
+Each one is a real energy part that is in service, in an engine or field trial, or rig-tested. Each piece fits an
+FT-1 bed at full size and carries the feature that makes its part hard to make: in-wall cooling channels, film holes,
+fuel galleries in a swirler, microchannels or a thin-walled flow field.
+
+The pieces are already cut out of the models by [`make_print_sections.py`](make_print_sections.py)
+(`python make_print_sections.py <slug>` after the part's build). Each part's `print/` folder has a preview PNG and a
+JSON record of the fit. The pieces' STEP and STL files are in the zip on the draft release `reference-parts-energy`
+(linked from the [README](README.md)), not in git. The cut faces are flat and open any channels they cross, which
+also lets the powder out.
+
+**Grades.** All but one of these models are grade D: the shape is a plausible part of its class, sized from a stated
+envelope (see each part's `RECONSTRUCTION.md` for what is stated and what is guessed). So the pieces test whether FT-1
+can make that class of feature at that size, not the maker's exact geometry. The Dow impeller is grade C (scaled from
+photos with a stated diameter).
+
+**Materials.** FT-1's first powder is AlSi10Mg and its second is 316L. Only the UTK/ORNL bipolar plate was made in
+316L; the others were nickel superalloys, Alloy 718 or 625, Haynes 282 or Ti-6Al-4V. Printed in AlSi10Mg or 316L,
+the pieces test the geometry (resolution, overhangs, powder removal, distortion), not the real part's strength or
+temperature capability.
+
+**Beds** (from `refpart.py`, with a 2 mm margin at each edge): the T3 plate is 112 x 51 mm with 11 mm builds; the D40
+plate is 39.8 mm across with 15 mm builds. The FT-1 thresholds are our estimates from the 76 um spot and common LPBF
+practice, not FT-1 measurements: a wall under 0.4 mm is near the limit and under 0.2 mm is below it; a channel under
+0.8 mm is near the limit and under 0.4 mm is below it.
+
+| # | Part | Grade | Status | Piece (full size) | Bed | What it tests |
+|---|---|---|---|---|---|---|
+| 1 | [UTK/ORNL LPBF 316L PEM electrolyzer bipolar plate](utk-ornl-lpbf-316l-pem-electrolyzer-bipolar-plate/RECONSTRUCTION.md) | D | cell-tested prototype (2017-2018) | [flow field, 46 x 46 x 5.4 mm](utk-ornl-lpbf-316l-pem-electrolyzer-bipolar-plate/print/flow-field-46mm.png) | T3 | parallel flow channels and lands in 316L, the original's alloy and FT-1's second powder; flatness of a thin plate |
+| 2 | [Stuttgart micro-injector with porous pilot](stuttgart-am-micro-injector-porous-pilot/RECONSTRUCTION.md) | D | rig test (2025) | [whole part, 28 x 28 x 12 mm](stuttgart-am-micro-injector-porous-pilot/print/whole-part.png) | D40 | 0.4 mm microchannels and 0.2 mm pores with 0.14 mm webs, below FT-1's limits: a resolution and powder-removal benchmark |
+| 3 | [Siemens SGT-600/700/800 DLE burner](siemens-sgt-600-700-800-am-dle-burner/RECONSTRUCTION.md) | D | serial production; field-validated from 2017 | [swirler sector, 44.9 x 44 x 11 mm](siemens-sgt-600-700-800-am-dle-burner/print/swirler-sector-11mm.png) | T3 | the back plate's fuel gallery and the roots of two hollow swirl vanes with fuel bores: closed internal passages |
+| 4 | [Siemens SGT-800 vane 1](siemens-sgt-800-am-vane-1/RECONSTRUCTION.md) | D | full-load engine validation (2023) | [airfoil slice, 66.4 x 57.8 x 11 mm](siemens-sgt-800-am-vane-1/print/airfoil-slice-11mm.png) | T3 | in-wall cooling channels just under the hot surface, the central cavity and a thin trailing edge |
+| 5 | [Baker Hughes NovaLT12 stage-1 nozzle sector](baker-hughes-novalt12-am-s1n-nozzle-sector/RECONSTRUCTION.md) | D | field trial in a commercial engine (over 20,000 h by 2023) | [mid-span slice, 46 x 54.6 x 11 mm](baker-hughes-novalt12-am-s1n-nozzle-sector/print/midspan-slice-11mm.png) | T3 | hollow airfoil walls, the cooling cavity and 0.6 mm film holes (near the limit) |
+| 6 | [McGill/NRC premix-micromix hydrogen injector](mcgill-nrc-premix-micromix-h2-injector-array/RECONSTRUCTION.md) | D | rig test (2024) | [one injector, 24 x 24 x 14 mm](mcgill-nrc-premix-micromix-h2-injector-array/print/one-injector-24mm.png) | D40 | a hydrogen injector's premix bore and small fuel passages, the feature behind anchor 1 in [ANCHORS.md](ANCHORS.md) |
+| 7 | [Dow Tarragona Ti-6Al-4V vacuum pump impeller](dow-tarragona-ti64-vacuum-pump-impeller/RECONSTRUCTION.md) | C | installed (plant trial, 2022) | [rim sector, 57 x 46 x 10.5 mm](dow-tarragona-ti64-vacuum-pump-impeller/print/rim-sector-11mm.png) | T3 | the outer disc with vane roots and tips: thin standing vanes and their fillets |
+| 8 | [UMD Alloy 718 manifold-microchannel heat exchanger](umd-in718-manifold-microchannel-hx/RECONSTRUCTION.md) | D | rig test | [core slab, 67 x 47 x 11 mm](umd-in718-manifold-microchannel-hx/print/core-slab-11mm.png) | T3 | manifold feeds over a 0.6 mm microchannel field (near the limit), open at both cut faces |
+| 9 | [GE GT13E2 first-stage heat shield (Berlin-Mitte)](ge-gt13e2-amp-first-stage-stator-heat-shield/RECONSTRUCTION.md) | D | in service (June 2018) | [mid-axial slab, 20 x 103.3 x 11 mm](ge-gt13e2-amp-first-stage-stator-heat-shield/print/midaxial-slab-11mm.png) | T3 | the cooling cavity, hot wall and effusion holes of a printed hot-gas-path part |
+| 10 | [NREL/CMU molten-salt to sCO2 primary heat exchanger](nrel-cmu-molten-salt-sco2-primary-hx-core/RECONSTRUCTION.md) | D | rig test (subscale cores, 2024) | [core slab, 70 x 40 x 11 mm](nrel-cmu-molten-salt-sco2-primary-hx-core/print/core-slab-11mm.png) | T3 | alternating salt and sCO2 channel layers with thin separating walls |
+
+Also cut and ready: the [Sandia fractal CSP receiver tube slice](sandia-fractal-csp-receiver-prototypes/print/tube-slice-11mm.png)
+(51 x 15.8 x 11 mm on T3; on-sun tested by 2015) and the [Liburdi laser-DED blade tip region](liburdi-laser-ded-igt-blade-tip-repair/print/tip-region-11mm.png)
+(55.6 x 35.1 x 10.5 mm on T3; squealer rim, tip cap and cooling holes of a production repair).
+
+## Why these ten
+
+1. **UTK/ORNL bipolar plate.** The only part here printed in 316L, FT-1's second powder, so a print compares
+   directly with the published plate (2.0 A/cm2 at 1.779 V and 83.4% efficiency in the UTK/ORNL cell tests). The
+   flow field is a thin plate of parallel channels: flatness, channel depth and surface roughness are the measures.
+2. **Stuttgart micro-injector.** The whole part fits the D40 plate at full size, and its pilot plate carries 0.4 mm
+   microchannels and 0.2 mm pores, at and below FT-1's estimated limits. It is the cleanest resolution and
+   powder-removal test in the energy catalog.
+3. **Siemens DLE burner.** The most-flown printed energy part in the catalog: serial AM burners for the SGT-600,
+   700 and 800, field-validated from 2017 (Philippsthal, more than 8,000 h on the first). The swirler sector holds a
+   fuel gallery and hollow vane roots with fuel bores, which test closed internal passages and powder removal.
+4. **SGT-800 vane 1.** A printed, cooled first-stage vane that completed full-load engine validation in 2023 (anchor
+   2 in [ANCHORS.md](ANCHORS.md)). The slice has in-wall cooling channels close to the hot surface, the feature that
+   only AM can make and the reason the vane was printed.
+5. **NovaLT12 nozzle sector.** Baker Hughes' stage-1 nozzle in a gamma-prime alloy (NP110), with more than
+   20,000 h of field trial by 2023. The slice tests hollow airfoil walls and 0.6 mm film holes, near FT-1's limit.
+6. **McGill/NRC hydrogen injector.** One injector of a premix-micromix hydrogen array in IN625 (rig-tested in 2024).
+   Hydrogen burner tips are anchor 1: this piece checks the small fuel passages that set the flame.
+7. **Dow vacuum pump impeller.** A printed Ti-6Al-4V impeller installed at Dow's Tarragona site, and the one grade C
+   model in this list. The rim sector tests thin standing vanes on a disc, the shape of most printed pump spares.
+8. **UMD manifold-microchannel heat exchanger.** A compact heat exchanger core in Alloy 718 with 0.6 mm channels
+   under manifold feeds; the slab is open at both cut faces, so powder removal can be checked.
+9. **GE GT13E2 heat shield.** One of the first printed hot-gas-path parts in a commercially operated heavy-duty
+   turbine (Vattenfall's Berlin-Mitte plant, in service since June 2018). The slab has the cooling cavity and
+   effusion holes.
+10. **NREL/CMU primary heat exchanger.** A Haynes 282 molten-salt to sCO2 core for CSP; the slab tests thin walls
+    between alternating channel layers, the geometry of every compact heat exchanger in the catalog.

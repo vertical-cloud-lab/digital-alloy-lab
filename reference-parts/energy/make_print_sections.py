@@ -1,0 +1,145 @@
+"""Cut the FT-1 print pieces for the parts in PRINT_FIRST.md out of their reconstructions.
+
+Energy field (digital-alloy-lab issue 578); copied from vertical-cloud-lab/aerospace-am-reference-parts@561a5fa
+(`make_print_sections.py`). Changes: the SECTIONS table names the energy parts' pieces, and a "cyl" piece may be
+off-center (optional cx, cy; default 0, so the aerospace entries would cut the same). The pieces' STEP and STL files
+are gitignored here and go in the release zip with the full models; the preview PNG and JSON are committed.
+
+    python make_print_sections.py <slug> [<slug> ...]     (CadQuery env; one part per call keeps memory bounded)
+
+For each slug in SECTIONS this imports `<slug>/<slug>.step`, keeps the part inside a box or cylinder given in the
+model's own coordinates (or the whole part), scales it if asked, and writes `<slug>/print/<name>.step`, `.stl`, a
+preview `.png` and `<name>.json` (size, FT-1 bed and fit, fine features). The pieces are geometry for test prints:
+cut faces are flat and open any internal channels they cross, which is what lets the powder out of a coupon.
+"""
+import json
+import sys
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE / "_lib"))
+import cadquery as cq  # noqa: E402
+from refpart import _vtk_render, ft1_fit  # noqa: E402
+
+# name, kind ("whole" | "box" | "cyl"), params (model mm), scale, what it tests
+SECTIONS = {
+    "stuttgart-am-micro-injector-porous-pilot": [
+        ("whole-part", "whole", {}, 1.0, "the whole insert at full size: 0.4 mm microchannels and 0.2 mm pores in the "
+         "pilot plate, at and below FT-1's limits; a direct resolution and powder-removal benchmark"),
+    ],
+    "utk-ornl-lpbf-316l-pem-electrolyzer-bipolar-plate": [
+        ("flow-field-46mm", "box", dict(x0=-23, x1=23, y0=-23, y1=23, z0=-1, z1=6), 1.0,
+         "a 46 mm square of the cathode plate through the parallel flow field at full size, in 316L as the original"),
+    ],
+    "baker-hughes-novalt12-am-s1n-nozzle-sector": [
+        ("midspan-slice-11mm", "box", dict(x0=-23, x1=29, y0=-32, y1=28, z0=-5.5, z1=5.5), 1.0,
+         "an 11 mm mid-span slice of the nozzle sector: the hollow airfoil walls, internal cooling cavity and film "
+         "holes, cut open so the powder can be cleared"),
+    ],
+    "siemens-sgt-800-am-vane-1": [
+        ("airfoil-slice-11mm", "box", dict(x0=-48, x1=30, y0=-42, y1=28, z0=31, z1=42), 1.0,
+         "an 11 mm mid-span slice of the airfoil: the in-wall cooling channels near the hot surface, the central "
+         "cavity and the trailing edge"),
+    ],
+    "dow-tarragona-ti64-vacuum-pump-impeller": [
+        ("rim-sector-11mm", "box", dict(x0=58, x1=115.5, y0=-23, y1=23, z0=-0.5, z1=10.5), 1.0,
+         "the outer 57 mm of the disc with the vane roots and tips at full size, 11 mm tall"),
+    ],
+    "umd-in718-manifold-microchannel-hx": [
+        ("core-slab-11mm", "box", dict(x0=-0.5, x1=67.5, y0=13.5, y1=60.5, z0=8, z1=19), 1.0,
+         "an 11 mm slab through the manifold and microchannel field at full size, open at both cut faces"),
+    ],
+    "sandia-fractal-csp-receiver-prototypes": [
+        ("tube-slice-11mm", "box", dict(x0=-29, x1=29, y0=-8, y1=15, z0=20, z1=31), 1.0,
+         "an 11 mm slice of the light-trapping tube rows at full size"),
+    ],
+    "mcgill-nrc-premix-micromix-h2-injector-array": [
+        ("one-injector-24mm", "box", dict(x0=-12, x1=12, y0=-12, y1=12, z0=-0.5, z1=14.5), 1.0,
+         "one premix/micromix injector at full size with its bore and fuel passages, in the D40 circle"),
+    ],
+    "ge-gt13e2-amp-first-stage-stator-heat-shield": [
+        ("midaxial-slab-11mm", "box", dict(x0=-2.5, x1=25.5, y0=-52, y1=52, z0=-5.5, z1=5.5), 1.0,
+         "an 11 mm slab across the shield at mid-axial position: the cooling cavity, hot wall and effusion holes"),
+    ],
+    "siemens-sgt-600-700-800-am-dle-burner": [
+        ("swirler-sector-11mm", "box", dict(x0=40, x1=86, y0=-22, y1=22, z0=8, z1=19), 1.0,
+         "an 11 mm slice of the swirler head at full size: the back plate with its fuel gallery and the roots of two hollow vanes with their fuel bores"),
+    ],
+    "nrel-cmu-molten-salt-sco2-primary-hx-core": [
+        ("core-slab-11mm", "box", dict(x0=-0.5, x1=70.5, y0=-0.5, y1=40.5, z0=8, z1=19), 1.0,
+         "an 11 mm slab (several layers) through the salt and sCO2 channel field at full size"),
+    ],
+    "liburdi-laser-ded-igt-blade-tip-repair": [
+        ("tip-region-11mm", "box", dict(x0=-32, x1=26, y0=-22, y1=14, z0=33.5, z1=44.5), 1.0,
+         "the rebuilt blade tip at full size: squealer rim, tip cap and cooling holes; the deposit zone of the repair"),
+    ],
+}
+
+
+def cut_piece(slug, name, kind, p, scale):
+    shape = cq.importers.importStep(str(HERE / slug / f"{slug}.step"))
+    if kind == "box":
+        tool = cq.Workplane("XY").box(p["x1"] - p["x0"], p["y1"] - p["y0"], p["z1"] - p["z0"], centered=False) \
+            .translate((p["x0"], p["y0"], p["z0"]))
+        shape = shape.intersect(tool)
+    elif kind == "cyl":
+        tool = cq.Workplane("XY").workplane(offset=p["z0"]).center(p.get("cx", 0.0), p.get("cy", 0.0)) \
+            .circle(p["r"]).extrude(p["z1"] - p["z0"])
+        shape = shape.intersect(tool)
+    solid = shape.val()
+    if abs(scale - 1.0) > 1e-9:
+        solid = solid.scale(scale)
+    return cq.Workplane("XY").add(solid)
+
+
+def main(slugs):
+    import trimesh
+    import yaml
+    for slug in slugs:
+        meta = yaml.safe_load((HERE / slug / "part.yaml").read_text())
+        import re
+        ff = " ".join(meta.get("ft1", {}).get("fine_features", []))
+        mw = re.search(r"smallest wall ([0-9.]+) mm full size", ff)
+        mh = re.search(r"smallest channel/hole ([0-9.]+) mm full size", ff)
+        mw, mh = (float(mw.group(1)) if mw else None), (float(mh.group(1)) if mh else None)
+        out = HERE / slug / "print"
+        out.mkdir(exist_ok=True)
+        for name, kind, p, scale, what in SECTIONS[slug]:
+            piece = cut_piece(slug, name, kind, p, scale)
+            step, stl, png = out / f"{name}.step", out / f"{name}.stl", out / f"{name}.png"
+            cq.exporters.export(piece, str(step))
+            bb = piece.val().BoundingBox()
+            tol = max(0.01, max(bb.xlen, bb.ylen, bb.zlen) / 4000)
+            cq.exporters.export(piece, str(stl), tolerance=tol, angularTolerance=0.15)
+            m = trimesh.load(stl, force="mesh")
+            if not m.is_watertight:  # fillets meeting at a point can leave zero-area triangles; drop them
+                m.merge_vertices()
+                m.update_faces(m.nondegenerate_faces(height=1e-9))
+                m.remove_unreferenced_vertices()
+                m.merge_vertices()
+                if m.is_watertight:
+                    m.export(stl)
+            fit = ft1_fit(m.vertices, mw * scale if mw else None, mh * scale if mh else None)
+            img, _ = _vtk_render(stl, (1.0, -1.2, 0.9), size=(520, 420))
+            import matplotlib
+            matplotlib.use("Agg")
+            import matplotlib.pyplot as plt
+            fig, ax = plt.subplots(figsize=(5.2, 4.4), dpi=100)
+            ax.imshow(img)
+            ax.set_axis_off()
+            ext = (m.bounds[1] - m.bounds[0]).round(1).tolist()
+            ax.set_title(f"{slug}\n{name}: {ext[0]} x {ext[1]} x {ext[2]} mm; {fit['verdict'][:60]}", fontsize=7)
+            fig.tight_layout()
+            fig.savefig(png, facecolor="white")
+            plt.close(fig)
+            rec = {"slug": slug, "piece": name, "scale": scale, "tests": what, "extent_mm": ext,
+                   "volume_mm3": round(float(piece.val().Volume()), 1), "watertight": bool(m.is_watertight),
+                   "ft1_verdict": fit["verdict"], "ft1_best_bed": fit["best_bed"],
+                   "fits_full_size_on": fit["fits_full_size_on"], "fine_features": fit["fine_features"],
+                   "cut": {"kind": kind, **p}}
+            (out / f"{name}.json").write_text(json.dumps(rec, indent=1))
+            print(slug, name, ext, "watertight" if m.is_watertight else "NOT watertight", "|", fit["verdict"])
+
+
+if __name__ == "__main__":
+    main(sys.argv[1:] or list(SECTIONS))

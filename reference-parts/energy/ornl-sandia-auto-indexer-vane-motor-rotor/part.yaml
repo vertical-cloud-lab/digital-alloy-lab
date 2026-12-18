@@ -1,0 +1,155 @@
+slug: ornl-sandia-auto-indexer-vane-motor-rotor
+part: ORNL/Sandia Auto Indexer vane-motor rotor (18Ni300 maraging steel, LPBF, topology optimized)
+catalog_id: ornl-sandia-auto-indexer-vane-motor-rotor
+generated_utc: '2026-12-18T03:27:33Z'
+fidelity:
+  grade: D
+  reason: S1 (a US government work) states the process, alloy, machine, post-processing, the topology-optimization
+    goal (about 50% less rotational inertia) and that printed masses were within 1.6% of CAD. No overall size or
+    drawing was read; a 60 mm x 90 mm slotted rotor with lightening voids is a typical vane-motor rotor shape, with
+    the voids standing in for the optimized topology.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: LPBF (AddUp FormUp 350)
+material: Maraging 300
+sources:
+  S1:
+    title: Geothermal additive manufacturing case study (Geothermal Rising 2021; Polsky et al.)
+    org: ORNL and Sandia National Laboratories, OSTI
+    date: '2021'
+    url: https://doi.org/10.2172/1888139
+    license: US government work
+    used_for: topology-optimized Auto Indexer vane-motor rotor; LPBF on an AddUp FormUp 350 in gas-atomized 18Ni300
+      maraging steel; post-machined and nitrided; about 50% lower rotational inertia; printed masses within 1.6%
+      of CAD; read through the Edison literature answer
+  S2:
+    title: 'Study of additive manufacturing applications to geothermal technologies: final project report'
+    org: ORNL and Sandia, OSTI
+    date: '2021'
+    url: https://doi.org/10.2172/1778076
+    license: US government work
+    used_for: 'context: AM for geothermal drilling tools'
+  S3:
+    title: 'Edison literature search: geothermal, hydropower, wind, grid and plant spares'
+    org: this repository, edison/geothermal-hydro-plant-spares/answer.md
+    date: '2026-12-17'
+    url: edison/geothermal-hydro-plant-spares/answer.md
+    license: search summary (ours)
+    used_for: summary
+dimensions:
+  rotor_dia:
+    value: 60.0
+    unit: mm
+    source: 'est.: downhole vane motor for a ~100 mm tool'
+    uncertainty: +-25 %
+  rotor_len:
+    value: 90.0
+    unit: mm
+    source: est.
+    uncertainty: +-25 %
+  stub_dia:
+    value: 28.0
+    unit: mm
+    source: est.
+    uncertainty: +-6
+  stub_len:
+    value: 22.0
+    unit: mm
+    source: est.
+    uncertainty: +-8
+  vane_slots:
+    value: 6
+    unit: count
+    source: plausible
+    uncertainty: +-2
+  slot_w:
+    value: 3.2
+    unit: mm
+    source: plausible
+    uncertainty: +-0.6
+  slot_d:
+    value: 11.0
+    unit: mm
+    source: plausible
+    uncertainty: +-3
+  lighten_holes:
+    value: 6
+    unit: count
+    source: 'plausible: stand-in for the topology-optimized voids'
+    uncertainty: +-2
+  lighten_dia:
+    value: 14.0
+    unit: mm
+    source: plausible
+    uncertainty: +-4
+  lighten_pcd:
+    value: 34.0
+    unit: mm
+    source: plausible
+    uncertainty: +-6
+  inertia_saving:
+    value: 50.0
+    unit: '%'
+    source: S1 (stated, topology optimization)
+    uncertainty: +-10
+plausible_features:
+- 60 mm rotor, 90 mm long, with 28 mm journals
+- six 3.2 mm vane slots 11 mm deep
+- six 14 mm lightening cavities with 4 mm radial depowdering ports
+- 6 mm shaft bore
+pins_down:
+- topology-optimized rotor of the Auto Indexer downhole vane motor, which turns a percussion bit between blows (S1)
+- LPBF on an AddUp FormUp 350 in gas-atomized 18Ni300 maraging steel (S1)
+- machined and nitrided after printing (S1)
+- about 50% lower rotational inertia; printed masses within 1.6% of CAD (S1)
+still_guessed:
+- all dimensions
+- the optimized voids' shape
+- vane slot count and geometry
+- journal and shaft details
+model:
+  bbox_mm:
+  - 59.995
+  - 60.0
+  - 134.0
+  volume_mm3: 188225.4
+  valid_solid: true
+  mass_g_in_original_material: 1505.8
+  mass_g_in_AlSi10Mg: 502.6
+  stl_triangles: 6720
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.1833
+      up_axis: x
+      turn_deg: 0.0
+      footprint_mm:
+      - 60.0
+      - 134.0
+      height_mm: 60.0
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.25
+      up_axis: x
+      footprint_dia_mm: 136.89
+      height_mm: 60.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.1519
+      up_axis: y
+      footprint_dia_mm: 136.89
+      height_mm: 60.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.25
+  fine_features:
+  - none flagged
+  verdict: does not fit full size; best is 0.25x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: ornl-sandia-auto-indexer-vane-motor-rotor.step
+  stl: ornl-sandia-auto-indexer-vane-motor-rotor.stl
+  render: render.png
+section_suggestion: a 35.8 mm circle, 15 mm tall, cut from the rotor's cross-section through the slots and cavities,
+  full size on D40 (the rotor is 60 mm across, so cut a 15 mm slab and trim)

@@ -1,0 +1,128 @@
+slug: ge-research-binder-jet-sco2-recuperator
+part: GE Research binder-jet 316L sCO2 recuperator core (trifurcating flow cells, 1-2 mm channels)
+catalog_id: ge-research-binder-jet-sco2-recuperator
+generated_utc: '2026-12-18T03:32:51Z'
+fidelity:
+  grade: D
+  reason: S1 (CC BY) states the channel size (1-2 mm), the trifurcating-cell concept (split and merge every 1-3
+    diameters), the alloy, the sintered density and the service conditions, but no core size or drawing was read.
+    The four-layer crossflow core and the cell geometry are estimates built around those stated features.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: Binder jetting (cured, depowdered, sintered)
+material: 316L
+sources:
+  S1:
+    title: Binder jet additive manufacturing process and material characterization for high temperature recuperators
+    org: Metals 13(3):617
+    date: '2023'
+    url: https://doi.org/10.3390/met13030617
+    license: CC BY 4.0
+    used_for: 316L binder-jet recuperator core, 98-98.7% dense after sintering; curved trifurcating flow cells that
+      split and merge every 1-3 channel diameters; 1-2 mm channels; about 590 C cyclic, above 90 bar; creep design
+      point about 588 C and 68 MPa wall stress; cured, depowdered and sintered; read through the Edison literature
+      answer
+  S2:
+    title: 'Edison literature search: hydrogen, fuel cells, electrolyzers, CSP and compact heat exchangers'
+    org: this repository, edison/hydrogen-fuelcells-csp-hx/answer.md
+    date: '2026-12-17'
+    url: edison/hydrogen-fuelcells-csp-hx/answer.md
+    license: search summary (ours)
+    used_for: summary
+dimensions:
+  chan_dia:
+    value: 1.5
+    unit: mm
+    source: S1 (stated 1-2 mm channels; mid-range drawn)
+    uncertainty: +-0.5
+  cell_len:
+    value: 4.5
+    unit: mm
+    source: S1 (cells split and merge every 1-3 channel diameters; 3 diameters drawn)
+    uncertainty: +-1.5
+  branch_off:
+    value: 2.0
+    unit: mm
+    source: 'plausible: lateral offset of the two side branches'
+    uncertainty: +-0.6
+  lane_pitch:
+    value: 6.2
+    unit: mm
+    source: est.
+    uncertainty: +-1
+  layers:
+    value: 4
+    unit: count
+    source: 'est.: two hot (along x) and two cold (along y) layers in a small crossflow core'
+    uncertainty: +-2
+  layer_pitch:
+    value: 3.4
+    unit: mm
+    source: est.
+    uncertainty: +-0.8
+  density:
+    value: 98.35
+    unit: '%'
+    source: S1 (stated 98-98.7% of full density)
+    uncertainty: +-0.4
+plausible_features:
+- a 32 x 25 x 15 mm crossflow core of two hot and two cold layers
+- 1.5 mm channels in lanes of 4.5 mm cells, each with a straight branch and two curved side branches 2.0 mm off
+  axis
+- no headers, ports or shell
+pins_down:
+- trifurcating flow cells that split and merge every 1-3 channel diameters, 1-2 mm channels (S1)
+- 316L, 98-98.7% dense after sintering (S1)
+- about 590 C cyclic service above 90 bar; creep design point about 588 C and 68 MPa (S1)
+- binder jet, then cure, depowder and sinter (S1)
+still_guessed:
+- core size and layer count
+- cell geometry and lane layout
+- headers and ports
+- sinter shrinkage compensation
+model:
+  bbox_mm:
+  - 32.0
+  - 25.8
+  - 15.2
+  volume_mm3: 10064.2
+  valid_solid: true
+  mass_g_in_original_material: 80.0
+  mass_g_in_AlSi10Mg: 26.9
+  stl_triangles: 170412
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.7237
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 32.0
+      - 25.8
+      height_mm: 15.2
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.8709
+      up_axis: z
+      footprint_dia_mm: 41.11
+      height_mm: 15.2
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.5814
+      up_axis: y
+      footprint_dia_mm: 35.43
+      height_mm: 25.8
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.8709
+  fine_features:
+  - none flagged
+  verdict: does not fit full size; best is 0.871x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: ge-research-binder-jet-sco2-recuperator.step
+  stl: ge-research-binder-jet-sco2-recuperator.stl
+  render: render.png
+section_suggestion: 'the whole core is about 32 x 25 x 15 mm: print a 15 mm tall version on D40 at 0.8 scale, or
+  a full-size 32 x 25 x 11 mm slice (three layers) on T3'

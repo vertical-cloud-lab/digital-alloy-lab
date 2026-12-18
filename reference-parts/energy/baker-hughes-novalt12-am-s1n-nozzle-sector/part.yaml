@@ -1,0 +1,162 @@
+slug: baker-hughes-novalt12-am-s1n-nozzle-sector
+part: Baker Hughes NovaLT12 S1N first-stage nozzle sector (DMLM, NP110), doublet sector of a 22-sector ring
+catalog_id: baker-hughes-novalt12-am-s1n-nozzle-sector
+generated_utc: '2026-12-18T03:03:40Z'
+fidelity:
+  grade: D
+  reason: Tripoli et al. (S1) give the 22-sector ring, process, alloy family and test record, but no dimension is
+    published; the ring size comes from the ~12 MW class and the airfoil, platforms and cooling are plausible.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: DMLM
+material: CM247LC
+sources:
+  S1:
+    title: 'Additive Manufacturing Gas Turbine High Pressure Nozzles: Design and Validation (Tripoli, Wluka, Colantoni,
+      Del Turco)'
+    org: Baker Hughes / Nuovo Pignone, 11th International Gas Turbine Conference (IGTC 2023)
+    date: '2023'
+    url: ''
+    license: copyrighted, cited only
+    used_for: NovaLT12 S1N cooled nozzle ring of 22 sectors; DMLM in NP110 (gamma-prime Ni superalloy of the Rene
+      108 / CM247LC family, patent EP3426811B1), HIP, heat treatment and machining; prototype ring with cast and
+      AM 'rainbow' sectors completed 56 cycles and 81 firing hours; five AM sectors in a commercial NovaLT12 ran
+      more than 20,000 h, borescope every 8,000 h; trailing-edge hub fillet the most demanding location; geometry
+      in Figs. 2-5 (as cited in the Edison answers; no dimensions)
+  S2:
+    title: Nickel-based superalloy for additive manufacturing (patent EP3426811B1)
+    org: Baker Hughes
+    date: n.d.
+    url: https://patents.google.com/patent/EP3426811B1
+    license: copyrighted, cited only
+    used_for: NP110 alloy (as cited in the Edison answer; not read here)
+dimensions:
+  sectors:
+    value: 22
+    unit: count
+    source: 'S1: 22 sectors in the S1N ring'
+    uncertainty: stated
+  airfoils_per_sector:
+    value: 2
+    unit: count
+    source: 'est.: doublet sectors, 44 vanes (S1 states sectors, not vanes per sector)'
+    uncertainty: +-1
+  r_in:
+    value: 150.0
+    unit: mm
+    source: 'est.: ~12 MW class, first-stage nozzle'
+    uncertainty: +-20 %
+  span:
+    value: 38.0
+    unit: mm
+    source: est.
+    uncertainty: +-30 %
+  chord:
+    value: 42.0
+    unit: mm
+    source: est.
+    uncertainty: +-30 %
+  turning:
+    value: 70.0
+    unit: deg
+    source: 'est.: typical first-stage nozzle'
+    uncertainty: +-10 deg
+  tmax:
+    value: 0.3
+    unit: '-'
+    source: est.
+    uncertainty: +-0.05
+  te_thk:
+    value: 1.4
+    unit: mm
+    source: est.
+    uncertainty: +-0.5
+  platform_t:
+    value: 4.0
+    unit: mm
+    source: est.
+    uncertainty: +-1.5
+  cavity_wall:
+    value: 1.6
+    unit: mm
+    source: plausible
+    uncertainty: +-0.6
+  film_hole:
+    value: 0.6
+    unit: mm
+    source: plausible
+    uncertainty: unknown
+  film_rows:
+    value: 4
+    unit: count
+    source: 'plausible: film rows on the airfoil'
+    uncertainty: +-2
+  te_slots:
+    value: 8
+    unit: count
+    source: plausible
+    uncertainty: +-4
+plausible_features:
+- 150 mm inner radius, 38 mm span, 42 mm chord, two airfoils per sector
+- a hollow airfoil with 0.6 mm film holes and 8 trailing-edge slots, feed open through the outer platform
+- plain platforms with two hooks (the real ones have seals and splitlines)
+- 'density: NP110 is a proprietary gamma-prime Ni superalloy of the Rene 108 / CM247LC family, so CM247LC''s density
+  is used'
+pins_down:
+- 22 sectors in the NovaLT12 S1N ring; five AM sectors in a commercial unit (S1)
+- DMLM in NP110 (Rene 108 / CM247LC family), then HIP, heat treatment and machining (S1, S2)
+- 'prototype ring with cast and AM sectors: 56 cycles, 81 firing hours; commercial: more than 20,000 h, borescope
+  every 8,000 h (S1)'
+- the trailing-edge hub fillet is the most demanding location (S1)
+still_guessed:
+- all dimensions
+- airfoils per sector
+- the internal cooling scheme
+- platform detail
+model:
+  bbox_mm:
+  - 53.313
+  - 58.516
+  - 54.0
+  volume_mm3: 36646.8
+  valid_solid: true
+  mass_g_in_original_material: 313.0
+  mass_g_in_AlSi10Mg: 97.8
+  stl_triangles: 13936
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.2063
+      up_axis: x
+      turn_deg: 0.0
+      footprint_mm:
+      - 58.52
+      - 54.0
+      height_mm: 53.31
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.2814
+      up_axis: x
+      footprint_dia_mm: 76.83
+      height_mm: 53.31
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.2778
+      up_axis: z
+      footprint_dia_mm: 72.31
+      height_mm: 54.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.2814
+  fine_features:
+  - 'smallest channel/hole 0.6 mm full size: near FT-1''s resolution (< 0.8 mm, est.)'
+  - 'smallest channel/hole 0.169 mm at 0.281 scale: BELOW FT-1''s resolution (< 0.4 mm, est.)'
+  verdict: does not fit full size; best is 0.281x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: baker-hughes-novalt12-am-s1n-nozzle-sector.step
+  stl: baker-hughes-novalt12-am-s1n-nozzle-sector.stl
+  render: render.png
+section_suggestion: one airfoil with its platform strips cut to 11 mm of span (42 mm chord, hollow wall and film
+  holes) full size on the T3 plate
