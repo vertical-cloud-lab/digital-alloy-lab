@@ -3456,6 +3456,51 @@ targets:
       printed horns were AlSi10Mg, with copper waveguides bent with tooling and soldered at the flanges, and that its
       prototype weighed 372 g against 144 g for the cast one; NASA's JPL row has the rest.
   - part_id: P6-horn
+    target: Frontgrade Technologies
+    unit_or_program: Antennas and apertures, and waveguide and passive RF products (Exeter, NH site)
+    location: Colorado Springs, Colorado (HQ); Exeter, New Hampshire (antennas and waveguides)
+    region: intermountain-west
+    target_type: rf-component-maker
+    relation_to_part: >-
+      makes: conical, pyramidal and sectoral horn antennas, which it calls the main feed type for reflector antennas,
+      and waveguides from a few hundred MHz to 100 GHz, offering integrated waveguides 'from cast to 3D printed to
+      hybrid' (product pages, read 18 Dec 2026). For NASA's INCUS radars it machined a seven-horn feed prototype from
+      a block of 6061 aluminum, one of three that JPL compared with printed and cast ones (2025).
+    role_to_approach: >-
+      Antennas and waveguides engineering manager, Exeter; or the RF systems lead at the Colorado Springs HQ
+    email_hook: >-
+      Frontgrade builds horn antennas and waveguides, machined, cast or printed, so you know how fine a printed horn
+      has to be.
+    gain: >-
+      A printed route to one-piece horns with doubly curved waveguide transitions, which the INCUS paper says
+      machining from a block can't make and which gave better return loss, plus alloy data for its printed waveguides.
+    letter_part: >-
+      Printed aluminum feed horns with integrated waveguide transitions (PolarCube 118.75 GHz horn as the benchmark)
+    letter_qualification_route: >-
+      Its AS9100 quality system and the customer's RF and environmental acceptance tests: return loss, port coupling
+      and patterns, as JPL measured for INCUS, then vibration and thermal vacuum
+    letter_they_provide: RF test of printed samples, horn and waveguide requirements, and machined comparison parts
+    likelihood: 3
+    likelihood_reason: >-
+      Colorado HQ is regional and it already offers printed waveguides, but its antenna work is in New Hampshire;
+      needs an introduction.
+    value: 3
+    value_reason: Makes horns and waveguides, some printed, for space and defense; no flight horn of this class found.
+    confidence: verified
+    sources:
+    - https://www.frontgrade.com/products/horn-antennas
+    - https://www.frontgrade.com/products/waveguides
+    - https://www.frontgrade.com/locations
+    - https://doi.org/10.1017/S1759078725000364
+    notes: >-
+      Product and location pages read 18 Dec 2026: the locations page lists Exeter, New Hampshire for antennas and
+      apertures, waveguides and RF assemblies, and Colorado Springs as headquarters. In the INCUS paper (JPL, 2025,
+      open access), its machined prototype (6061 waveguides with dip-brazed flanges, 167 g) did not meet the -27 dB
+      reflection requirement and was not tested further; the paper notes that machining allows only a linear
+      rectangular-to-circular transition in one piece, and that a doubly curved one gave better return loss. No
+      printed horn and no space heritage for its horn line were found, so value is 3. Mention the INCUS result only if
+      they raise it.
+  - part_id: P6-horn
     target: BAE Systems Space & Mission Systems (formerly Ball Aerospace)
     unit_or_program: Weather System Follow-on Microwave (WSF-M) satellite and microwave imager
     location: Boulder, Colorado (spacecraft manufacturing campus)

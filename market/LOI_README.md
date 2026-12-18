@@ -40,7 +40,7 @@ its more than 200 members.
 ## Top targets per part
 
 <!-- BEGIN:top -->
-68 targets, 48 of them at 44 companies; 40 in Utah or the Intermountain West; 21 with a named public speaker; 56 with a volume figure of their own; volumes from thread 1's `part_volumes.csv` at commit d9b69bc6 (estimates). Score in brackets is likelihood x value; the CSV has every row, with roles and reasons.
+69 targets, 49 of them at 45 companies; 41 in Utah or the Intermountain West; 21 with a named public speaker; 56 with a volume figure of their own; volumes from thread 1's `part_volumes.csv` at commit d9b69bc6 (estimates). Score in brackets is likelihood x value; the CSV has every row, with roles and reasons.
 
 | Part | 1 | 2 | 3 | 4 | 5 |
 |---|---|---|---|---|---|
@@ -49,7 +49,7 @@ its more than 200 members.
 | `P3-fuelnozzle` (9) | Beehive Industries (16) | Parker Aerospace (15) | Williams International (12) | Woodward (12) | Honeywell Aerospace (12) |
 | `P4-pylonbracket` (10) | Ogden ALC (574th AMXS and RAPID) (16) | Wichita State's NIAR (16) | Barnes Aerospace (12) | Norsk Titanium (12) | Airbus (10) |
 | `P5-kickbracket` (11) | Ogden ALC, 574th AMXS (F-22 depot) (20) | Ogden ALC, RAPID lab (16) | AFLCMC F-22 Division (15) | KIHOMAC (12) | Kitco Defense (12) |
-| `P6-horn` (13) | Weather Stream (Orbital Micro Systems) (20) | Optisys (16) | University of Colorado Boulder (16) | Custom Microwave (12) | NIST Boulder (12) |
+| `P6-horn` (14) | Weather Stream (Orbital Micro Systems) (20) | Optisys (16) | University of Colorado Boulder (16) | Custom Microwave (12) | NIST Boulder (12) |
 
 Companies only (the `sector` column), best three per part, with where they are:
 
@@ -91,7 +91,8 @@ Companies only (the `sector` column), best three per part, with where they are:
 - **Checked and left out:** SpaceX (P1: prints Raptor 3 parts in-house and licensed Velo3D's technology for its own
   use, [2024](https://www.metal-am.com/spacex-debuts-raptor-3-engine-further-enhanced-with-metal-additive-manufacturing/),
   with no link to the lab), York Space Systems (P2: electric propulsion), Spire (P6: no channel near 118 GHz),
-  Thomas Keating (P6: in the UK), Sierra Turbines (P3: in California, nothing recent), StandardAero (P3: LEAP work
+  Thomas Keating (P6: in the UK), Golden Devices (P6: in Germany; its cast feed won INCUS's flight hardware),
+  Sierra Turbines (P3: in California, nothing recent), StandardAero (P3: LEAP work
   [in Texas](https://www.aviationpros.com/aircraft/maintenance-providers/mro/press-release/53029249/cfm-international-cfm-cfm-and-standardaero-expand-leap-open-mro-network),
   component repair [in Ohio, Florida and Ireland](https://standardaero.com/wp-content/uploads/2025/02/SA_CFMLeap-1A1B_ComponentRepairServicesGuide.pdf))
   and Moog (P5: its Utah site [assembles a turret](https://www.moog.com/news/operating-group-news/2018/Moog-SLC-Operations.html),
@@ -129,7 +130,7 @@ then the higher value).
 - **No contact details:** no e-mail addresses, phone numbers or street addresses; the build fails on one.
 - **Checked:** every row was read against its sources on 18 Dec (earlier runs' rows twice, which changed ten
   scores), through the lab's browser route or an Internet Archive copy where a page refuses the runner. Open
-  questions and the lab's own proposals are marked in the notes. All 327 source links were checked on 18 Dec.
+  questions and the lab's own proposals are marked in the notes. All 330 source links were checked on 18 Dec.
 - **Volumes** are thread 1's estimates (issue 570, PR #591: `market/part_volumes.csv` at `d9b69bc6`) plus figures
   specific to the target. In the letters the volume is a note for the drafter; the signer states their own need.
   Rebuild with `--volumes <file> --volumes-ref <commit>`; `--check` confirms that every output is current.
