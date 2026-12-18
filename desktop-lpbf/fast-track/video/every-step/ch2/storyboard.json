@@ -626,12 +626,12 @@
    "facts": [
     {
      "k": "Haas post",
-     "v": "% , O number, T M06, G43 H, G53 end",
+     "v": "%, an O number, T M06, G43 H, G53 end",
      "tag": "source"
     },
     {
      "k": "Tools",
-     "v": "up to pocket 13 on the Haas",
+     "v": "up to pocket 13 (the DM-1 holds 18+1)",
      "tag": "source"
     },
     {
@@ -785,27 +785,23 @@
     "type": "table",
     "title": "Bench sessions (PR 545, out/break-plan.csv)",
     "cols": [
-     "Day",
-     "Who",
+     "Day, who",
      "Pieces",
      "Hours"
     ],
     "rows": [
      [
-      "Wed Dec 23",
-      "Josh",
+      "Wed Dec 23, Josh",
       "MK-01 MK-09a MK-09c MK-09d MK-09f MK-09g MK-02c MK-02e MK-12 MK-15a",
       "6.9"
      ],
      [
-      "Wed Dec 30",
-      "Audrey",
+      "Wed Dec 30, Audrey",
       "MK-16 MK-15b",
       "2.5"
      ],
      [
-      "Wed Dec 30",
-      "Josh",
+      "Wed Dec 30, Josh",
       "MK-09e MK-18b MK-22a MK-02d MK-11a MK-11b MK-16",
       "7.0"
      ]
@@ -1164,7 +1160,7 @@
    "id": "2.0024",
    "section": "Bought CNC pieces",
    "heading": "MK-02a: the window ring",
-   "say": "The window ring's seat holds the laser window against its face seal, so its floor has to be flat to two hundredths of a millimeter with a circular lay. Xometry turns it; at receiving the seat's flatness is swept with an indicator and its finish compared against the comparator plate.",
+   "say": "The window ring's seat holds the laser window against its face seal, so its floor has to be flat to two hundredths of a millimeter with a circular lay. Its gate was written for the shop: the seat's flatness swept with an indicator on the machine, and its finish against the comparator plate. Xometry turns it, and Chris checks it against its drawing on January 5.",
    "visual": {
     "type": "image",
     "path": "desktop-lpbf/fast-track/video/every-step/ch2/assets/drw-MK-02a.png"
@@ -1182,7 +1178,7 @@
     },
     {
      "k": "Gate",
-     "v": "flatness by indicator sweep on the machine, Ra against the comparator ",
+     "v": "flatness by indicator sweep on the machine, Ra against the comparator plate",
      "tag": "source"
     },
     {
@@ -1259,7 +1255,7 @@
     },
     {
      "k": "Gate",
-     "v": "recess 0.70 +0.05/0 by depth micrometer; spigot by micrometer",
+     "v": "recess depth 0.70 +0.05/0 by depth micrometer; spigot by micrometer",
      "tag": "source"
     },
     {
@@ -1295,7 +1291,7 @@
     },
     {
      "k": "Gate",
-     "v": "slides through MK-03's bore; Ø39.80 0/-0.025",
+     "v": "slides through MK-03's bore; OD 39.80 0/-0.025",
      "tag": "source"
     },
     {
@@ -1372,7 +1368,7 @@
     },
     {
      "k": "Gate",
-     "v": "thickness 6.00 and the top face, each disc",
+     "v": "OD 39.80 0/-0.025; thickness 6.00 ±0.03; top face flatness 0.02",
      "tag": "source"
     },
     {
@@ -1431,7 +1427,7 @@
    "id": "2.0031",
    "section": "Bought CNC pieces",
    "heading": "MK-03: the shallow module's well block",
-   "say": "The well block is the shallow module's build well: a 40 millimeter H7 bore through a 40 millimeter block, and a powder plane flat to two hundredths. It is the one piece with a new gauge: a 35 to 60 millimeter dial bore gauge, bought for it.",
+   "say": "The well block is the shallow module's build well: a 40 millimeter H7 bore through a 40 millimeter block, and a powder plane flat to two hundredths. It has its own gauge on the order list: a 35 to 60 millimeter dial bore gauge.",
    "visual": {
     "type": "image",
     "path": "desktop-lpbf/fast-track/video/every-step/ch2/assets/drw-MK-03.png"
@@ -1449,7 +1445,7 @@
     },
     {
      "k": "Gate",
-     "v": "bore 40.000-40.025 at 3 depths by dial bore gauge (K1); Ra 0.8",
+     "v": "bore 40.000-40.025 at 3 depths by dial bore gauge; Ra 0.8 against K11",
      "tag": "source"
     },
     {
@@ -1542,7 +1538,7 @@
     },
     {
      "k": "Gate",
-     "v": "bore 40.000-40.025 at 3 depths",
+     "v": "bore 40.000-40.025 at 3 depths by dial bore gauge",
      "tag": "source"
     }
    ],
@@ -1736,7 +1732,7 @@
    "id": "2.0039",
    "section": "117 EB, Jan 6-8",
    "heading": "MK-22b, setup B: the sleeve and the bore",
-   "say": "Setup B flips it: the sleeve's outside, the clamp bore and the flange's holes. The bore in this program is the drawing's 27.10, from photos of the collimator; Jacob re-posts it once the real one is measured.",
+   "say": "Setup B, sleeve end up: face to 36 millimeters, mill the sleeve and its boss round down to the flange, then the collimator bore and the first set of holes. The bore in this program is the drawing's 27.10, from photos of the collimator; Jacob re-posts it once the real one is measured.",
    "visual": {
     "type": "clip",
     "path": "/tmp/es/ch2/MK-22b_B.mp4",
@@ -1823,7 +1819,7 @@
    "id": "2.0041",
    "section": "117 EB, Jan 6-8",
    "heading": "MK-10c: the lens collar",
-   "say": "On the V F 4: the lens collar, which seats the F theta lens and carries the beam tube's upper spigot. The lens seat is 121.2 millimeters across and 34 deep on a six millimeter floor, all from one piece of inch and three quarter plate.",
+   "say": "On the V F 4: the lens collar, which seats the lens and carries the beam tube's upper spigot. The lens seat is 121.2 millimeters across and 34 deep on a six millimeter floor, all from one piece of inch and three quarter plate.",
    "visual": {
     "type": "image",
     "path": "desktop-lpbf/fast-track/video/every-step/ch2/assets/drw-MK-10c.png"
@@ -1892,7 +1888,7 @@
    "id": "2.0043",
    "section": "117 EB, Jan 6-8",
    "heading": "MK-10c, setup B: the spigot and the tube bore",
-   "say": "Setup B, flipped: the spigot that the beam tube slides over, and the tube bore through the floor.",
+   "say": "Setup B, floor up: face to the spigot, finish the outline, round the spigot that the beam tube's center section slides over, and helix the 80 millimeter tube bore through the floor and the spigot.",
    "visual": {
     "type": "clip",
     "path": "/tmp/es/ch2/MK-10c_B.mp4",
@@ -1930,7 +1926,7 @@
    "id": "2.0044",
    "section": "117 EB, Jan 6-8",
    "heading": "MK-10c on the rotary: the radial holes",
-   "say": "The radial holes go in on the V F 4's rotary instead of a setup on its side: pull request 504's program indexes the collar and drills and taps them, and a voxel check confirms each hole and that nothing else is cut.",
+   "say": "The radial holes go in on the V F 4's rotary instead of a setup on its side: pull request 504's program indexes the collar to three angles, spots the four holes and drills them to tap size, two for M3 and two for M4 through the wall into the lens bore. A voxel check confirms each hole and that nothing else is cut.",
    "visual": {
     "type": "image",
     "path": "desktop-lpbf/fast-track/video/every-step/ch2/assets/pr504-rot-MK-10c.png"
@@ -1955,6 +1951,11 @@
      "k": "Checked",
      "v": "voxel model, every hole",
      "tag": "model"
+    },
+    {
+     "k": "Tapping",
+     "v": "routes.csv: on the 4th axis; O31031 drills only",
+     "tag": "gap"
     }
    ],
    "gap": "",
@@ -2057,7 +2058,7 @@
     },
     {
      "k": "Gate",
-     "v": "OD at the gland zone 12.62-12.73 by micrometer (tooling-bom K2)",
+     "v": "OD at the gland zone 12.62-12.73 by micrometer",
      "tag": "source"
     },
     {
@@ -2137,7 +2138,7 @@
     },
     {
      "k": "Gate",
-     "v": "seat flatness 0.02 and face Ra 0.4 (K11); the SM1 thread check",
+     "v": "seat flatness 0.02 and face Ra 0.4; the SM1 thread checked",
      "tag": "source"
     },
     {
@@ -2204,7 +2205,7 @@
    "id": "2.0051",
    "section": "117 EB, Jan 6-8",
    "heading": "The door: window bore and camera port",
-   "say": "The door's program cuts the 94 millimeter window bore with eight holes on a 55 millimeter circle, the camera port and two latch cutouts. The voxel check found one conflict: the maker's own latch cutout stays in the door and reaches under the window ring's gasket face.",
+   "say": "The door's program cuts the 94 millimeter window bore with eight holes on a 55 millimeter radius, the camera port and two latch cutouts. The voxel check found one conflict: the maker's own latch cutout stays in the door and reaches under the window ring's gasket face.",
    "visual": {
     "type": "image",
     "path": "desktop-lpbf/fast-track/video/every-step/ch2/assets/pr504-box-door.png"
@@ -2277,7 +2278,7 @@
    "id": "2.0053",
    "section": "117 EB, Jan 6-8",
    "heading": "MK-15c: the rod-end block, replaced",
-   "say": "The break plan still has the rod-end block on the D M 1 on January 7 and 8: it clamped the rod to the Zaber piston stage. Pull request 562 replaces that stage with the B Y U screw drive, and the block with a twenty millimeter split collar on the drive's carriage arm. So this piece drops out, and its six or seven hours go to the drive's own parts.",
+   "say": "The break plan still has the rod-end block on the D M 1 on January 7 and 8: it clamped the rod to the Zaber piston stage. Pull request 562 replaces that stage with the B Y U screw drive, and the block with a twenty millimeter split collar on the drive's carriage arm. So this piece drops out, and its 7 expected hours go to the drive's own parts.",
    "visual": {
     "type": "image",
     "path": "desktop-lpbf/fast-track/video/every-step/ch2/assets/drw-MK-15c.png",
@@ -2390,8 +2391,8 @@
      "tag": "model"
     },
     {
-     "k": "BK10 under the box",
-     "v": "7.4 mm",
+     "k": "Over-travel",
+     "v": "22 mm top, 7.3 mm bottom",
      "tag": "model"
     },
     {
@@ -2436,12 +2437,12 @@
      ],
      [
       "Split collar Ø32 × 20 on the rod",
-      "from the arm's stock",
+      "not on the stock list",
       "CAD only"
      ],
      [
       "MGN12 rail bases, 31 mm",
-      "1/2 × 6 in. 6061 (A15)",
+      "A15's 1/2 × 6 in. bar: too thin",
       "CAD only"
      ],
      [
@@ -2723,7 +2724,7 @@
    "id": "2.0062",
    "section": "Screw drive and modules",
    "heading": "The tall Ø40: one piece, bored 150 deep",
-   "say": "The tall module's well top and its 52 millimeter tube are one piece of 6061, from seven inches of three and a half inch square bar, bored 40.00 through, 150 millimeters under the powder plane. That bore is the hardest cut in the new parts: a 40 millimeter bore almost four diameters deep.",
+   "say": "The tall module's well top and its 52 millimeter tube are one piece of 6061, from seven inches of three and a half inch square bar, bored 40.00 through, 150 millimeters under the powder plane: a 40 millimeter bore almost four diameters deep.",
    "visual": {
     "type": "table",
     "title": "Tall Ø40 module made at BYU (PR 562)",
@@ -3078,7 +3079,7 @@
    "id": "2.0069",
    "section": "Flat parts",
    "heading": "What the vendors cut",
-   "say": "17 flat pieces were approved on December 17 for about about $800. O S H Cut, in Spanish Fork, cuts, taps and countersinks the plates, and its will-call pickup skips the shipping days. SendCutSend cuts the thinner layers. B Y U does what neither will: a few counterbores, and the bench checks.",
+   "say": "16 flat pieces were approved on December 17 for about about $800. O S H Cut, in Spanish Fork, cuts, taps and countersinks the plates, and its will-call pickup skips the shipping days. SendCutSend cuts the rest. B Y U does what neither will: a few counterbores, and the bench checks.",
    "visual": {
     "type": "table",
     "title": "Outside-cut pieces approved Dec 17 (order-now.md §5, PR 562)",
@@ -3203,8 +3204,8 @@
      "tag": "source"
     },
     {
-     "k": "Becomes",
-     "v": "flat (OSH Cut): 6061-T6 3/8 in. (tapped 4 x M5; 8 countersunk); ",
+     "k": "Flat version",
+     "v": "6061-T6 3/8 in.; laser cut, tapped, countersunk",
      "tag": "source"
     },
     {
@@ -3244,8 +3245,8 @@
      "tag": "source"
     },
     {
-     "k": "Becomes",
-     "v": "flat (OSH Cut): 6061-T6 1/2 in. (tapped 4 x M5; 10 countersunk; ",
+     "k": "Flat version",
+     "v": "6061-T6 1/2 in.; laser cut, tapped, countersunk",
      "tag": "source"
     }
    ],
@@ -3280,8 +3281,8 @@
      "tag": "source"
     },
     {
-     "k": "Becomes",
-     "v": "flat (OSH Cut): 6061-T6 1/2 in. (14 countersunk); laser cut, cou",
+     "k": "Flat version",
+     "v": "6061-T6 1/2 in.; laser cut, countersunk",
      "tag": "source"
     }
    ],
@@ -3316,8 +3317,8 @@
      "tag": "source"
     },
     {
-     "k": "Becomes",
-     "v": "flat (OSH Cut): 6061-T6 3/8 in. (tapped 4 x M5; 4 countersunk); ",
+     "k": "Flat version",
+     "v": "6061-T6 3/8 in.; laser cut, tapped, countersunk",
      "tag": "source"
     }
    ],
@@ -3352,8 +3353,8 @@
      "tag": "source"
     },
     {
-     "k": "Becomes",
-     "v": "flat (OSH Cut): 6061-T6 1/4 in. (tapped 8 x M3, 4 x M4); laser c",
+     "k": "Flat version",
+     "v": "6061-T6 1/4 in.; laser cut, tapped",
      "tag": "source"
     }
    ],
@@ -3388,8 +3389,8 @@
      "tag": "source"
     },
     {
-     "k": "Becomes",
-     "v": "flat (OSH Cut): 6061-T6 3/16 in. + 6061-T6 0.063 in.; laser cut",
+     "k": "Flat version",
+     "v": "6061-T6 3/16 in. + 6061-T6 0.063 in.; laser cut",
      "tag": "source"
     }
    ],
@@ -3424,8 +3425,8 @@
      "tag": "source"
     },
     {
-     "k": "Becomes",
-     "v": "flat (OSH Cut): 6061-T6 3/8 in.; laser cut",
+     "k": "Flat version",
+     "v": "6061-T6 3/8 in.; laser cut",
      "tag": "source"
     },
     {
@@ -3465,8 +3466,8 @@
      "tag": "source"
     },
     {
-     "k": "Becomes",
-     "v": "flat (OSH Cut): 5052-H32 0.080 in. + 2 x 5052-H32 0.160 in. + 50",
+     "k": "Flat version",
+     "v": "5052-H32 0.080 in. + 2 x 5052-H32 0.160 in. + 5052-H32 1/8 in. + 5052-H32 0.100",
      "tag": "source"
     }
    ],
@@ -3501,8 +3502,8 @@
      "tag": "source"
     },
     {
-     "k": "Becomes",
-     "v": "flat (OSH Cut): 5052-H32 0.080 in. + 2 x 5052-H32 1/4 in. + 5052",
+     "k": "Flat version",
+     "v": "5052-H32 0.080 in. + 2 x 5052-H32 1/4 in. + 5052-H32 1/8 in. + 5052-H32 0.090",
      "tag": "source"
     }
    ],
@@ -3515,7 +3516,7 @@
    "id": "2.0080",
    "section": "Flat parts",
    "heading": "MK-16: the overflow cup",
-   "say": "The overflow cup is a thin bottom and four bonded frames in place of a 20 millimeter deep milled pocket. Pull request 562's port takes 47 percent of the floor under it, which is why port plate S gets a boss.",
+   "say": "The overflow cup is a thin bottom and four bonded frames in place of a pocket milled about 21 millimeters deep. Pull request 562's port takes 47 percent of the floor under it, which is why port plate S gets a boss.",
    "visual": {
     "type": "image",
     "path": "desktop-lpbf/fast-track/video/every-step/ch2/assets/flat-MK-16.png"
@@ -3537,8 +3538,8 @@
      "tag": "source"
     },
     {
-     "k": "Becomes",
-     "v": "flat (OSH Cut): 5052-H32 0.063 in. + 4 x 5052-H32 3/16 in.; lase",
+     "k": "Flat version",
+     "v": "5052-H32 0.063 in. + 4 x 5052-H32 3/16 in.; laser-cut",
      "tag": "source"
     },
     {
@@ -3578,8 +3579,8 @@
      "tag": "source"
     },
     {
-     "k": "Becomes",
-     "v": "already sheet (OSH Cut): 2 x 6061-T6 1/8 in. (4 countersunk)",
+     "k": "Flat version",
+     "v": "already sheet: 2 x 6061-T6 1/8 in.",
      "tag": "source"
     }
    ],
@@ -3614,8 +3615,8 @@
      "tag": "source"
     },
     {
-     "k": "Becomes",
-     "v": "flat (OSH Cut): 6061-T6 3/16 in. (8 countersunk; with 1 x Thorla",
+     "k": "Flat version",
+     "v": "6061-T6 3/16 in.; laser cut, countersunk",
      "tag": "source"
     }
    ],
@@ -3650,8 +3651,8 @@
      "tag": "source"
     },
     {
-     "k": "Becomes",
-     "v": "already sheet (OSH Cut): 304 #2B 0.036 in. (2 bends)",
+     "k": "Flat version",
+     "v": "already sheet: 304 #2B 0.036 in.",
      "tag": "source"
     }
    ],
@@ -3773,7 +3774,7 @@
    "id": "2.0086",
    "section": "Printed parts",
    "heading": "MK-20a: the camera post foot",
-   "say": "The camera post's foot is a quarter-hour print. It waits with the layer camera, but it costs three grams, so it prints with the rest.",
+   "say": "The camera post's foot and the three wedges belong to the layer camera, which waits with the monitoring. They are small prints, so they print now, in the same session as FT-0's bracket.",
    "visual": {
     "type": "image",
     "path": "desktop-lpbf/fast-track/video/every-step/ch2/assets/drw-MK-20a.png"
@@ -3796,7 +3797,7 @@
    "id": "2.0087",
    "section": "Printed parts",
    "heading": "MK-17b: FT-0's lead terminal bracket",
-   "say": "The lead terminal bracket holds the heater and thermocouple leads under the gland on F T 0. At the bench, Chris removes the supports and checks it against its drawing on December 18.",
+   "say": "The lead terminal bracket holds the heater and thermocouple leads under the gland on F T 0. Chris finishes it at the bench on December 18.",
    "visual": {
     "type": "image",
     "path": "desktop-lpbf/fast-track/video/every-step/ch2/assets/drw-MK-17b.png"
@@ -3935,10 +3936,10 @@
    "id": "2.0091",
    "section": "Boards and enclosure",
    "heading": "Top and bottom, as routed",
-   "say": "The routed board, top and bottom. The four isolated islands sit across the board: logic, the head's R S 422 drivers, the laser's gate and analog output, and the field inputs.",
+   "say": "The routed board, top and bottom. J L C places every part on the top side from the placement file and the parts list, and each line of the parts list carries an L C S C number.",
    "visual": {
     "type": "image",
-    "path": "desktop-lpbf/fast-track/control/scan-controller/kicad/renders/top.png"
+    "path": "desktop-lpbf/fast-track/video/every-step/ch2/assets/sc-top-bottom.png"
    },
    "facts": [
     {

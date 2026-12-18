@@ -154,6 +154,7 @@ def load() -> dict:
         sheets[m.group(1)] = {"hold": re.search(r"\*\*Holding:\*\* (.*)", blk).group(1),
                               "setup": re.search(r"\*\*Setup:\*\* (.*)", blk).group(1),
                               "stock": st.group(1) if st else "",
+                              "ops": (re.search(r"\*\*Operations:\*\* (.*)", blk) or [None, ""])[1],
                               "g54": tuple(float(g.group(i)) for i in (1, 2, 3)) if g else None,
                               "tools": re.findall(r"\n  - (T\d+) ", blk)}
     c["sheets"] = sheets
@@ -292,6 +293,11 @@ def base_img(rel: str, name: str, title: str, sub: str = "", caption: str = "") 
     return img(name, caption)
 
 
+def base_img_pair(rels: list[str], name: str, title: str, sub: str = "", caption: str = "") -> dict:
+    JOBS.append(("compose_pair", [B(r) for r in rels], name, title, sub))
+    return img(name, caption)
+
+
 # ------------------------------------------------------------------------------------------- helpers on the data
 def sessions(c, pid_or_task: str, where: str | None = None) -> list[dict]:
     out = []
@@ -343,6 +349,16 @@ def clip_facts(c, setup: str, extra=()) -> list[dict]:
 
 def gate(c, pid: str) -> str:
     return c["routes"].get(pid, {}).get("gate", "")
+
+
+def short(s: str, n: int = 62, parts: int | None = None) -> str:
+    """File text for a fact panel: no parentheticals, the first `parts` clauses, cut at a word, no dangling ;:,"""
+    s = re.sub(r"\s*\([^()]*\)", "", s).replace("+-", "±").strip()
+    if parts:
+        s = "; ".join(s.split("; ")[:parts])
+    if len(s) > n:
+        s = s[:n].rsplit(" ", 1)[0]
+    return s.rstrip(" ;:,-")
 
 
 def cnc(c, pid: str) -> dict:
@@ -527,6 +543,8 @@ def before(S: Story, c: dict):
            F("Fit-check", "Mon Dec 21, Josh and Jacob", "source"),
            F("Where", "117 EB's printers, collected by 5 pm", "source")], prs=[545])
     cam_rows = [r for r in c["bp"] if r["machine_or_work"] == "CAM"]
+    al = re.search(r"CAM allowance covers this work:\s+(\d+) h for the pieces kept for January\s+\(([\d-]+) h\)",
+                   c["bpmd"])
     S.add(sec, "The January CAM, Dec 17 and 18",
           "At a desk, Chris and Jacob write the January programs before Chris leaves at midday on December 18. "
           "Jacob has run CNC machines, written toolpaths and done manual machining, so the plan gives him the "
@@ -538,7 +556,8 @@ def before(S: Story, c: dict):
                 tags=["estimate"] * len(cam_rows)),
           [F("Jacob", "in person Dec 17-22, remote to Jan 5", "source"),
            F("117 EB read-off", "Dec 17: holders, turret, jaws, control", "source"),
-           F("CAM allowance", "14 h for January's pieces (7-20)", "estimate")], min_s=9, prs=[545])
+           F("CAM allowance", f"{al.group(1)} h for January's pieces ({al.group(2)})", "estimate")], min_s=9,
+          prs=[545])
     hs = c["haas"]["summary"]
     S.add(sec, "Jacob's remote list, and what PR 504 already did",
           "From December 23 Jacob works remotely: Haas posts for the mills, the S T 25 Y programs, the collimator "
@@ -553,11 +572,11 @@ def before(S: Story, c: dict):
               ["MK-22b's bore, after the collimator is measured", "waits: collimator about Dec 30"],
               ["Jan 6-8 run sheet, by Jan 4", "not written"],
           ], tags=["source", "source", "source", "source", "gap", "gap"]),
-          [F("Haas post", "% , O number, T M06, G43 H, G53 end", "source"),
-           F("Tools", f"up to pocket {hs['max_pocket']} on the Haas", "source"),
+          [F("Haas post", "%, an O number, T M06, G43 H, G53 end", "source"),
+           F("Tools", f"up to pocket {hs['max_pocket']} (the DM-1 holds "
+             f"{re.search(r'(\d+\+\d+) side-mount', c['machines']['DM-1']['key_specs']).group(1)})", "source"),
            F("Run on a machine", "none yet", "gap")], min_s=11, prs=[504, 545])
     # prove-out ladder
-    steps = re.findall(r"^\d+\. \*\*(.+?)\*\*", c["proveout"], flags=re.M)
     S.add(sec, "Proving a program out on the Haas",
           "Every new program climbs the same ladder at the control: the Haas graphics with no part, then a dry run "
           "with Z set 50 millimeters high and rapids at a quarter speed, then cheap stock, then the first article on "
@@ -579,7 +598,8 @@ def before(S: Story, c: dict):
           "are late.",
           pr_img(504, "shop/programs/fixtures/FX-1.png", "pr504-fx1.png", "FX-1: the ten-pocket plate",
                  "PR 504, shop/programs/fixtures/FX-1.png"),
-          [F("Plate", "1/2 in., 260 × 120, ten Ø39.85 pockets", "source"),
+          [F("Plate", "{}, {} × {}, {} pockets".format(*re.search(
+              r"is a (1/2 in\.) plate, (\d+) x (\d+), with (ten Ø[\d.]+)", c["sp_readme"]).groups()), "source"),
            F("Programs", ", ".join(p["onum"] for p in c["fix"]["fx1_programs"]), "source"),
            F("Run", f"{sum(p['run_min'] for p in c['fix']['fx1_programs']):.1f} min, three setups", "model"),
            F("Needed", "only if Xometry's MK-05 is late", "estimate")], prs=[504])
@@ -599,9 +619,9 @@ def before(S: Story, c: dict):
           "Two bench days finish what the vendors send. On December 23 Josh deburrs and checks the SendCutSend "
           "brackets and gussets and the first laser-cut plates, and taps the gussets by hand. On December 30 Josh "
           "and Audrey do the rest of the flat parts as they land.",
-          table("Bench sessions (PR 545, out/break-plan.csv)", ["Day", "Who", "Pieces", "Hours"],
-                [[dmd(j23["date"]), j23["person"], j23["pieces_or_task"], j23["hours_expected"]]] +
-                [[dmd(r["date"]), r["person"], r["pieces_or_task"], r["hours_expected"]] for r in j30],
+          table("Bench sessions (PR 545, out/break-plan.csv)", ["Day, who", "Pieces", "Hours"],
+                [[f"{dmd(j23['date'])}, {j23['person']}", j23["pieces_or_task"], j23["hours_expected"]]] +
+                [[f"{dmd(r['date'])}, {r['person']}", r["pieces_or_task"], r["hours_expected"]] for r in j30],
                 tags=["estimate"] * (1 + len(j30))),
           [F("Work", "deburr, tap, counterbore, check", "source"),
            F("Where", "CB 154's bench", "source"),
@@ -702,9 +722,10 @@ def bought(S: Story, c: dict):
 
     xom_part("MK-02a", "MK-02a: the window ring",
              "The window ring's seat holds the laser window against its face seal, so its floor has to be flat to "
-             "two hundredths of a millimeter with a circular lay. Xometry turns it; at receiving the seat's "
-             "flatness is swept with an indicator and its finish compared against the comparator plate.",
-             gate(c, "MK-02a").split(":", 1)[-1].strip()[:70],
+             "two hundredths of a millimeter with a circular lay. Its gate was written for the shop: the seat's "
+             "flatness swept with an indicator on the machine, and its finish against the comparator plate. "
+             "Xometry turns it, and Chris checks it against its drawing on January 5.",
+             short(gate(c, "MK-02a").split(":", 1)[-1], 80),
              [F("Seat", "Ø100.5 +0.10/0, floor flat 0.02", "source")])
     st_fallback("MK-02a", "MK-02a: BYU's fallback on the ST-25Y",
                 "If the ring is late or fails its check, the S T 25 Y can make it: pull request 504's first operation "
@@ -713,13 +734,13 @@ def bought(S: Story, c: dict):
     xom_part("MK-02b", "MK-02b: the window retaining flange",
              "The retaining flange clamps the window from above. Its 0.70 millimeter recess sets how hard the "
              "window's gaskets are squeezed, so its depth is the gate: plus five hundredths, minus nothing, by "
-             "depth micrometer.", "recess 0.70 +0.05/0 by depth micrometer; spigot by micrometer",
+             "depth micrometer.", short(gate(c, "MK-02b"), 80),
              [F("Why turned", "one chucking: recess, bore, spigot", "source")])
     xom_part("MK-04", "MK-04: the heater plate",
              "The heater plate carries the shallow module's cartridges under the substrate. It slides in the well "
              "block's H7 bore, so its diameter is 39.80, zero to minus 25 microns, and the check is simple: it has "
              "to slide through the well block that arrives in the same box.",
-             "slides through MK-03's bore; Ø39.80 0/-0.025",
+             "slides through MK-03's bore; " + short(c["pieces"]["MK-04"]["tol"][0], 40, parts=1),
              [F("Fits", "the shallow Ø40 module", "source")])
     st_fallback("MK-04", "MK-04: BYU's fallback on the ST-25Y",
                 "The fallback turns the heater plate from inch and three quarter bar in two operations: the bottom "
@@ -728,7 +749,7 @@ def bought(S: Story, c: dict):
     xom_part("MK-05", "MK-05: ten substrate discs",
              "The substrate discs are what the first tracks and coupons are printed on, ten of them. The order has "
              "to be set to ten before checkout, because Xometry's quote ended at one.",
-             "thickness 6.00 and the top face, each disc",
+             short(c["pieces"]["MK-05"]["tol"][0], 80),
              [F("Quantity", "10 (the quote ended at 1)", "source")])
     xom_part("MK-07", "MK-07: the rod gland plate, as drawn before PR 562",
              "The rod gland plate seals the piston rod where it passes the box floor, with two rod seals in a "
@@ -740,9 +761,9 @@ def bought(S: Story, c: dict):
              gap="Conflict: Xometry's MK-07 is the old gland; PR 562's port plate S isn't drawn", prs=(562,))
     xom_part("MK-03", "MK-03: the shallow module's well block",
              "The well block is the shallow module's build well: a 40 millimeter H7 bore through a 40 millimeter "
-             "block, and a powder plane flat to two hundredths. It is the one piece with a new gauge: a 35 to 60 "
-             "millimeter dial bore gauge, bought for it.",
-             "bore 40.000-40.025 at 3 depths by dial bore gauge (K1); Ra 0.8",
+             "block, and a powder plane flat to two hundredths. It has its own gauge on the order list: a 35 to 60 "
+             "millimeter dial bore gauge.",
+             short(gate(c, "MK-03"), 80, parts=2),
              [F("Gauge", "dial bore gauge 35-60 mm (K1)", "source")])
     S.add(sec, "MK-03: BYU's fallback, setup A",
           "If the well block is late or out of tolerance, B Y U's fallback is the D M 1 program the fab plan "
@@ -755,7 +776,7 @@ def bought(S: Story, c: dict):
           "Setup B flips the block and does the bottom half the same way, so the bore meets in the middle. That "
           "join is where the bore gauge looks first.",
           clip(c, "MK-03_B", "fallback: setup B, the bottom half"),
-          clip_facts(c, "MK-03_B", [F("Gate", "bore 40.000-40.025 at 3 depths", "source")]), prs=[504])
+          clip_facts(c, "MK-03_B", [F("Gate", short(gate(c, "MK-03"), 60, parts=1), "source")]), prs=[504])
     # T3 block
     a22 = c["adds"]["A22"]
     S.add(sec, "MK-24-S: the T3 block, with its bore",
@@ -766,7 +787,7 @@ def bought(S: Story, c: dict):
           img("drw-MK-24.png", "MK-24 as drawn; Xometry's MK-24-S includes the bore and slot"),
           [F("Price", f"{money(num(a22['ext_usd']))}, economy (Dec 12)", "source"),
            F("Bore", "112.20 × 51.20 mm, R5, through 40", "source"),
-           F("Gate", gate(c, "MK-24")[:60], "source"),
+           F("Gate", short(gate(c, "MK-24"), 62), "source"),
            F("Budget line", "A22 (replaces F1e's wire EDM)", "source"),
            F("Re-quote", "before ordering", "gap")], prs=[562])
 
@@ -804,8 +825,11 @@ def january(S: Story, c: dict):
           "Setup A, plate face up: face the top, cut the flange's outline, and helix the 18 millimeter beam hole "
           "through the three millimeter lip.", clip(c, "MK-22b_A"), clip_facts(c, "MK-22b_A"), prs=[504])
     S.add(sec, "MK-22b, setup B: the sleeve and the bore",
-          "Setup B flips it: the sleeve's outside, the clamp bore and the flange's holes. The bore in this program "
-          "is the drawing's 27.10, from photos of the collimator; Jacob re-posts it once the real one is measured.",
+          "Setup B, sleeve end up: face to "
+          f"{float(re.search(r'face to ([\d.]+)', c['sheets']['MK-22b_B']['setup']).group(1)):.0f} millimeters, mill "
+          "the sleeve and its boss round down to the flange, then the collimator bore and the first set of holes. "
+          "The bore in this program is the drawing's "
+          "27.10, from photos of the collimator; Jacob re-posts it once the real one is measured.",
           clip(c, "MK-22b_B"), clip_facts(c, "MK-22b_B", [F("Bore as posted", "27.10 +0.05/0 (from photos)",
                                                              "estimate")]),
           gap="Bore re-posted after the collimator is measured (about Dec 30)", prs=[504])
@@ -816,9 +840,9 @@ def january(S: Story, c: dict):
           prs=[504])
     # MK-10c
     S.add(sec, "MK-10c: the lens collar",
-          "On the V F 4: the lens collar, which seats the F theta lens and carries the beam tube's upper spigot. "
-          "The lens seat is 121.2 millimeters across and 34 deep on a six millimeter floor, all from one piece of "
-          "inch and three quarter plate.",
+          "On the V F 4: the lens collar, which seats the lens and carries the beam tube's upper spigot. The lens "
+          "seat is 121.2 millimeters across and 34 deep on a six millimeter floor, all from one piece of inch and "
+          "three quarter plate.",
           img("drw-MK-10c.png"),
           [F("Stock", c["sheets"]["MK-10c_A"]["stock"], "source"),
            F("Session", shop_sessions(c, "MK-10c"), "estimate"),
@@ -828,20 +852,24 @@ def january(S: Story, c: dict):
           "lens bore with a three quarter inch end mill.", clip(c, "MK-10c_A"), clip_facts(c, "MK-10c_A"),
           prs=[504])
     S.add(sec, "MK-10c, setup B: the spigot and the tube bore",
-          "Setup B, flipped: the spigot that the beam tube slides over, and the tube bore through the floor.",
+          "Setup B, floor up: face to the spigot, finish the outline, round the spigot that the beam tube's center "
+          f"section slides over, and helix the {re.search(r'tube bore (\d+)', c['sheets']['MK-10c_B']['ops']).group(1)} "
+          "millimeter tube bore through the floor and the spigot.",
           clip(c, "MK-10c_B"), clip_facts(c, "MK-10c_B"), prs=[504])
     r = c["rot"]["MK-10c"]
     S.add(sec, "MK-10c on the rotary: the radial holes",
           "The radial holes go in on the V F 4's rotary instead of a setup on its side: pull request 504's program "
-          "indexes the collar and drills and taps them, and a voxel check confirms each hole and that nothing else "
-          "is cut.",
+          "indexes the collar to three angles, spots the four holes and drills them to tap size, two for M3 and two "
+          "for M4 through the wall into the lens bore. A voxel check confirms each hole and that nothing else is "
+          "cut.",
           pr_img(504, "shop/programs/out/rotary-backplot/O31031_MK-10c_C4.png", "pr504-rot-MK-10c.png",
                  "MK-10c on the VF-4's rotary (O31031)", "PR 504 backplot: toolpath and the result"),
           [F("Program", r["onum"], "source"),
            F("Run", f"{r['run_min']} min", "model"),
            F("Indexes", str(len(r["indexes"])) if isinstance(r.get("indexes"), list) else str(r.get("indexes")),
              "source"),
-           F("Checked", "voxel model, every hole", "model")], prs=[504])
+           F("Checked", "voxel model, every hole", "model"),
+           F("Tapping", "routes.csv: on the 4th axis; O31031 drills only", "gap")], prs=[504])
     # MK-10a
     ps = st_progs(c, "MK-10a")
     JOBS.append(("compose_pair", [P(504, f"shop/programs/out/st25y-backplot/{Path(q['file']).stem}.png")
@@ -878,7 +906,7 @@ def january(S: Story, c: dict):
           img("bp-MK-06a.png"),
           [F("Stock", ps[0]["stock"].split(", sawn")[0], "source"),
            F("Run", f"{st_min(c, 'MK-06a'):.1f} min, simulated", "model"),
-           F("Gate", gate(c, "MK-06a").split(";")[0], "source"),
+           F("Gate", short(gate(c, "MK-06a"), 62, parts=1), "source"),
            F("Session", shop_sessions(c, "MK-06a"), "estimate"),
            F("Length", "84.6 for the X-VSR20A; the BYU drive's: not re-drawn", "gap")],
           gap="Not re-drawn: the rod's length for the BYU drive's clamp (PR 562)", prs=[504, 545, 562])
@@ -903,7 +931,7 @@ def january(S: Story, c: dict):
           pr_img(504, "shop/programs/out/ports-backplot/O31921_MK-19b-box_OP1.png", "pr504-port-MK-19b.png",
                  "MK-19b on the rotary at 33.9° (O31921)", "PR 504 backplot: op 1 on FX-3"),
           [F("Tilts", "MK-19b 33.9°, 24.8°; MK-21a 15°, 30°", "source"),
-           F("Gate", gate(c, "MK-19b")[:62], "source"),
+           F("Gate", short(gate(c, "MK-19b"), 62), "source"),
            F("Sessions", shop_sessions(c, "MK-19b"), "estimate"),
            F("Anodize", "black, after first tracks", "source"),
            F("FX-3 and the blocks", "later, in PR 504", "source")],
@@ -924,7 +952,7 @@ def january(S: Story, c: dict):
            F("Sessions", shop_sessions(c, "E1"), "estimate")], prs=[504, 545])
     cf = bx["conflicts"][0]
     S.add(sec, "The door: window bore and camera port",
-          "The door's program cuts the 94 millimeter window bore with eight holes on a 55 millimeter circle, the "
+          "The door's program cuts the 94 millimeter window bore with eight holes on a 55 millimeter radius, the "
           "camera port and two latch cutouts. The voxel check found one conflict: the maker's own latch cutout "
           "stays in the door and reaches under the window ring's gasket face.",
           pr_img(504, "shop/programs/out/box-backplot/O51001_BOX-DOOR.png", "pr504-box-door.png",
@@ -950,8 +978,8 @@ def january(S: Story, c: dict):
     S.add(sec, "MK-15c: the rod-end block, replaced",
           "The break plan still has the rod-end block on the D M 1 on January 7 and 8: it clamped the rod to the "
           "Zaber piston stage. Pull request 562 replaces that stage with the B Y U screw drive, and the block with a "
-          "twenty millimeter split collar on the drive's carriage arm. So this piece drops out, and its six or seven "
-          "hours go to the drive's own parts.",
+          "twenty millimeter split collar on the drive's carriage arm. So this piece drops out, and its "
+          f"{round(num(c['cnc']['MK-15c']['make_hours_expected']))} expected hours go to the drive's own parts.",
           img("drw-MK-15c.png", "v1's rod-end block: no longer in the design"),
           [F("Break plan", shop_sessions(c, "MK-15c"), "estimate"),
            F("Expected", f"{c['cnc']['MK-15c']['make_hours_expected']} h", "model"),
@@ -989,7 +1017,8 @@ def modules(S: Story, c: dict):
                  "the stroke", "PR 562, build-modules/cad/out/section-y0.png"),
           [F("Tube in port", f"{fit['port']['tube_radial_clearance']} mm a side", "model"),
            F("Screw to tube", f"{fit['drive']['screw_axis_to_tube_axis_mm']:.0f} mm", "model"),
-           F("BK10 under the box", f"{fit['drive']['bk10_locknut_below_box_underside_mm']} mm", "model"),
+           F("Over-travel", f"{fit['drive']['over_travel_top_mm']:.0f} mm top, "
+             f"{fit['drive']['over_travel_bottom_mm']} mm bottom", "model"),
            F("Kit", "mounted flipped: BF10 top, BK10 + motor bottom", "source")], prs=[562])
     a43, a15 = c["adds"]["A43"], c["adds"]["A15"]
     S.add(sec, "The drive's own parts, made at BYU",
@@ -1001,8 +1030,8 @@ def modules(S: Story, c: dict):
               ["Tower plate, 4 × 11.5 in.", "1/2 × 4 in. 6061 (A43)", "CAD only"],
               ["Hanger plate, on both support rails", "1/2 × 4 in. 6061 (A43)", "CAD only"],
               ["Carriage arm: carriage plate, nut bracket, arm", "1/2 × 4 in. 6061 (A43)", "CAD only"],
-              ["Split collar Ø32 × 20 on the rod", "from the arm's stock", "CAD only"],
-              ["MGN12 rail bases, 31 mm", "1/2 × 6 in. 6061 (A15)", "CAD only"],
+              ["Split collar Ø32 × 20 on the rod", "not on the stock list", "CAD only"],
+              ["MGN12 rail bases, 31 mm", "A15's 1/2 × 6 in. bar: too thin", "CAD only"],
               ["Motor bracket", "1/2 × 6 in. 6061 (A15)", "CAD only"],
           ], tags=["gap"] * 6),
           [F("A43 stock", money(num(a43["ext_usd"])), "source"),
@@ -1060,8 +1089,8 @@ def modules(S: Story, c: dict):
     a45 = c["adds"]["A45"]
     S.add(sec, "The tall Ø40: one piece, bored 150 deep",
           "The tall module's well top and its 52 millimeter tube are one piece of 6061, from seven inches of three "
-          "and a half inch square bar, bored 40.00 through, 150 millimeters under the powder plane. That bore is "
-          "the hardest cut in the new parts: a 40 millimeter bore almost four diameters deep.",
+          "and a half inch square bar, bored 40.00 through, 150 millimeters under the powder plane: a 40 "
+          "millimeter bore almost four diameters deep.",
           table("Tall Ø40 module made at BYU (PR 562)", ["Piece", "Stock"], [
               ["MK-40 well top + Ø52 tube, bored Ø40.00 × 150", "3-1/2 in. square 6061, 7 in. (A45)"],
               ["Ø39.6 heater plate and ten Ø39.6 substrates", "2-1/2 in. round 6061, 4 in. (A46)"],
@@ -1145,7 +1174,7 @@ def modules(S: Story, c: dict):
 def flat_parts(S: Story, c: dict):
     sec = "Flat parts"
     oc = outside_cut(c)
-    now = [r for r in oc if r["approve"] not in ("-", "")]
+    now = [r for r in oc if r["approve"] not in ("-", "") and not r["vendor"].startswith("Ruland")]
     tot = sum(num(r["price"]) for r in now)
     S.title(sec, "Flat parts from the laser cutters", "OSH Cut and SendCutSend: plates, rings, nozzle layers, the "
             "overflow cup", "The flat parts, laser cut by two vendors.", prs=[562])
@@ -1154,8 +1183,7 @@ def flat_parts(S: Story, c: dict):
     S.add(sec, "What the vendors cut",
           f"{len(now)} flat pieces were approved on December 17 for about {say_money(tot)}. O S H Cut, in Spanish "
           "Fork, cuts, taps and countersinks the plates, and its will-call pickup skips the shipping days. "
-          "SendCutSend cuts the thinner layers. B Y U does what neither will: a few counterbores, and the bench "
-          "checks.",
+          "SendCutSend cuts the rest. B Y U does what neither will: a few counterbores, and the bench checks.",
           table("Outside-cut pieces approved Dec 17 (order-now.md §5, PR 562)", ["Vendor", "Pieces", "In hand by"],
                 [["OSH Cut", ", ".join(r["piece"].split()[0] for r in osh), osh[0]["in hand by"] if osh else ""],
                  ["SendCutSend", ", ".join(r["piece"].split()[0] for r in scs), scs[0]["in hand by"] if scs else ""]],
@@ -1181,7 +1209,7 @@ def flat_parts(S: Story, c: dict):
             fs += [F("Vendor", r["vendor"], "source"), F("Price", r["price"], "source"),
                    F("In hand by", r["in hand by"] or "waits", "source" if r["in hand by"] not in ("-", "") else "gap")]
         if fl:
-            fs.append(F("Becomes", fl["becomes"][:64], "source"))
+            fs.append(F("Flat version", short(re.sub(r"^flat:\s*", "", short(fl["becomes"], 300)), 80), "source"))
         S.add(sec, heading, say, img(f"flat-{pid}.png"), (fs + list(extra))[:6], gap=gap, prs=list(prs))
 
     flat_beat("MK-01", "MK-01: the deck plate",
@@ -1206,8 +1234,9 @@ def flat_parts(S: Story, c: dict):
               "on a 3/16 inch base, so no pocket has to be milled.")
     flat_beat("MK-02e", "MK-02e: the cover-slide holder cover",
               "The cover is a 3/8 inch ring with clearance holes. Its height is a known open item from v1: the box "
-              "roof made the cover 26.6 millimeters tall, more than its plate, and its M4 screws no longer reach.",
-              [F("Open since v1", "26.6 tall on 3/8 in. plate", "source")],
+              f"roof made the cover {c['pieces']['MK-02e']['bbox'][5]:.1f} millimeters tall, more than its plate, and "
+              "its M4 screws no longer reach.",
+              [F("Open since v1", f"{c['pieces']['MK-02e']['bbox'][5]:.1f} tall on 3/8 in. plate", "source")],
               gap="Open: the cover-slide holder's height and its screws")
     flat_beat("MK-11a", "MK-11a: the slot nozzle, four layers",
               "The shallow module's slot nozzle is four laser-cut aluminum layers screwed down by the same two M3 "
@@ -1216,9 +1245,10 @@ def flat_parts(S: Story, c: dict):
               "The exhaust collector is the same idea on the far side of the plate: four layers, the second one "
               "the inlet window.")
     flat_beat("MK-16", "MK-16: the overflow cup",
-              "The overflow cup is a thin bottom and four bonded frames in place of a 20 millimeter deep milled "
-              "pocket. Pull request 562's port takes 47 percent of the floor under it, which is why port plate S "
-              "gets a boss.", [F("PR 562", "port plate S's boss keeps its floor", "source")])
+              "The overflow cup is a thin bottom and four bonded frames in place of a pocket milled about "
+              f"{round(float(re.search(r'replace the ([\d.]+) mm deep milled pocket', c['flat']['MK-16']['why']).group(1)))} "
+              "millimeters deep. Pull request 562's port takes 47 percent of the floor under it, which is why port "
+              "plate S gets a boss.", [F("PR 562", "port plate S's boss keeps its floor", "source")])
     flat_beat("MK-18b", "MK-18b: the target plates",
               "Two eighth-inch target plates go on the guide-laser stand, black anodized, with four countersunk "
               "holes.")
@@ -1259,14 +1289,14 @@ def printed(S: Story, c: dict):
            F("Times", "PrusaSlicer estimates, ±30 %", "estimate"),
            F("bom-full", "marks these four 'not for FT-1'", "gap")], min_s=9)
     S.add(sec, "MK-20a: the camera post foot",
-          "The camera post's foot is a quarter-hour print. It waits with the layer camera, but it costs three grams, "
-          "so it prints with the rest.",
+          "The camera post's foot and the three wedges belong to the layer camera, which waits with the "
+          "monitoring. They are small prints, so they print now, in the same session as FT-0's bracket.",
           img("drw-MK-20a.png"),
           [F("Time", f"{sl['MK-20a']['hours_each']} h, {sl['MK-20a']['filament_g_total']} g", "model"),
            F("Profile", sl["MK-20a"]["profile"].split(", ", 1)[1], "source")])
     S.add(sec, "MK-17b: FT-0's lead terminal bracket",
-          "The lead terminal bracket holds the heater and thermocouple leads under the gland on F T 0. At the "
-          "bench, Chris removes the supports and checks it against its drawing on December 18.",
+          "The lead terminal bracket holds the heater and thermocouple leads under the gland on F T 0. Chris "
+          "finishes it at the bench on December 18.",
           img("drw-MK-17b.png"),
           [F("Time", f"{sl['MK-17b']['hours_each']} h, {sl['MK-17b']['filament_g_total']} g", "model"),
            F("Bench", sess_txt(sessions(c, "MK-17b", "lab bench")[0]), "estimate"),
@@ -1284,7 +1314,16 @@ def printed(S: Story, c: dict):
 # ------------------------------------------------------------------------------------------- 8. the boards
 def boards(S: Story, c: dict):
     sec = "Boards and enclosure"
-    j = c["jlc"]
+    j, rd = c["jlc"], c["sc_readme"]
+    W = {"one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "seven": 7, "eight": 8, "nine": 9}
+    drc = re.search(r"KiCad reports (\d+) DRC errors, (\d+) unconnected nets.*?and\s+(\d+) ERC messages", rd, re.S)
+    faults = re.search(r"pinout review against the data sheets found (\w+) faults", rd.replace("\n", " ")).group(1)
+    n_cpl = re.search(r"\((\d+)\s+placements\)", rd).group(1)
+    n_bom = re.search(r"\((\d+) lines, every one with", rd).group(1)
+    save2 = re.search(r"instead of five would save about (\$\d+)", rd).group(1)
+    econ = re.search(r"Economic assembly at (\$\d+)", rd).group(1)
+    shield = re.search(r"It gives (\d+-\d+) dB", rd.replace("\n", " ")).group(1)
+    clashes = re.search(r"P3: \*\*(\d+) clashes\*\*", c["encl_readme"]).group(1)
     S.title(sec, "The two boards and their enclosure", "The scan controller board; the piston and hopper board; "
             "the Hammond 1590D, machined at BYU", "The two circuit boards and the scan controller's enclosure.")
     S.add(sec, "The scan controller board",
@@ -1293,15 +1332,17 @@ def boards(S: Story, c: dict):
           "optocoupler behind two watchdogs, and sets the laser's power with an isolated zero to ten volt output.",
           repo_img("desktop-lpbf/fast-track/control/scan-controller/kicad/renders/hero-iso.png"),
           [F("Board", "4 layers, 166 × 100 mm, Pico 2", "source"),
-           F("KiCad", "0 DRC errors, 0 unconnected, 0 ERC", "source"),
-           F("Pinout review", "5 faults found, all fixed", "source"),
+           F("KiCad", f"{drc.group(1)} DRC errors, {drc.group(2)} unconnected, {drc.group(3)} ERC", "source"),
+           F("Pinout review", f"{W.get(faults, faults)} faults found, all fixed", "source"),
            F("Built or measured", "not yet", "gap")])
     S.add(sec, "Top and bottom, as routed",
-          "The routed board, top and bottom. The four isolated islands sit across the board: logic, the head's "
-          "R S 422 drivers, the laser's gate and analog output, and the field inputs.",
-          repo_img("desktop-lpbf/fast-track/control/scan-controller/kicad/renders/top.png"),
-          [F("Placements", "190 (CPL)", "source"),
-           F("BOM lines", "84, each with an LCSC number", "source"),
+          "The routed board, top and bottom. J L C places every part on the top side from the placement file and "
+          "the parts list, and each line of the parts list carries an L C S C number.",
+          base_img_pair(["control/scan-controller/kicad/renders/top.png",
+                         "control/scan-controller/kicad/renders/bottom.png"], "sc-top-bottom.png",
+                        "The scan controller board, top and bottom", "control/scan-controller/kicad/renders/"),
+          [F("Placements", f"{n_cpl} (CPL)", "source"),
+           F("BOM lines", f"{n_bom}, each with an LCSC number", "source"),
            F("Files", "kicad/out/jlc/", "source")])
     S.add(sec, "JLCPCB builds and assembles it",
           f"J L C P C B makes and assembles it: five boards, standard assembly on the top side. The Pico 2 module "
@@ -1318,7 +1359,7 @@ def boards(S: Story, c: dict):
     S.add(sec, "Before ordering: check every placement",
           "Before the order goes in, every part is checked in J L C's placement preview, because the rotations "
           "are a tool's default corrections, not verified ones. The three surge diodes come first: their band goes "
-          "on the rail side. Two boards instead of five would save about $140.",
+          f"on the rail side. Two boards instead of five would save about {save2}.",
           lst("Ordering at JLCPCB (scan-controller/README.md)", [
               ("4 layers, 1.6 mm, JLC04161H-7628 stackup", "", "source"),
               ("PCB Assembly, Standard, top side", "", "source"),
@@ -1326,7 +1367,7 @@ def boards(S: Story, c: dict):
               ("Check every part's rotation in the preview", "", ""),
               ("... the surge diodes D2, D10, D11 first", "", "source"),
               ("Order through ME Orders", "A30", "source"),
-              ("Option: Pico 2 soldered at BYU, Economic assembly", "$315", "estimate"),
+              ("Option: Pico 2 soldered at BYU, Economic assembly", econ, "estimate"),
           ]), [F("ME Orders", "through Fri Dec 18, then from Jan 4", "source"),
                F("Rotations", "not verified JLC orientations", "gap")], min_s=9)
     S.add(sec, "Bring-up on the bench",
@@ -1345,12 +1386,12 @@ def boards(S: Story, c: dict):
     S.add(sec, "The Hammond 1590D enclosure",
           "The board goes in a Hammond 1590D die-cast aluminum box, with a bent aluminum hood over its three "
           "pluggable terminals that carries the cable glands. It sits on the bench where the P C tower stood, and "
-          "gives 52 to 53 decibels of shielding at the scan clock's 2 megahertz.",
+          f"gives {shield.replace('-', ' to ')} decibels of shielding at the scan clock's 2 megahertz.",
           repo_img("desktop-lpbf/fast-track/control/scan-controller/enclosure/img/enclosure-exploded.png"),
           [F("Box", f"Hammond 1590D, {money(num(box['ext_usd']))}" if box else "Hammond 1590D", "source"),
            F("All its parts", money(eb), "source"),
-           F("Shielding at 2 MHz", "52-53 dB", "model"),
-           F("Clashes at P3", "0", "model")])
+           F("Shielding at 2 MHz", f"{shield} dB", "model"),
+           F("Clashes at P3", clashes, "model")])
     S.add(sec, "BYU machines the box and bends the hood",
           "B Y U's part is the box's openings and the hood. The box gets a D-sub cutout and spot-face, three "
           "rectangular cutouts, a U S B slot, eight holes and three M3 taps, and engraved labels. The hood is 1.5 "
