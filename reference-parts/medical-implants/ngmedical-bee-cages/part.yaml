@@ -1,11 +1,11 @@
 slug: ngmedical-bee-cages
-part: 'BEE Cages (cervical) and BEE PLIF Cage: typical cervical interbody cage, 15 x 13 mm, 7 mm tall, 6 deg (3D-printed
-  Ti-6Al-4V ELI)'
+part: 'BEE Cervical Cage B716L8: cervical interbody cage, 16 mm wide, 7 mm tall, 8 deg (3D-printed Ti-6Al-4V ELI)'
 catalog_id: ngmedical-bee-cages
-generated_utc: '2026-12-18T00:08:59Z'
+generated_utc: '2026-12-18T00:53:55Z'
 fidelity:
-  grade: D
-  reason: no size is stated in the sources read; a typical envelope for this kind of implant
+  grade: C
+  reason: 'the modeled size''s height, width and lordosis are stated in its GUDID record (S6, B716L8: 7x16 mm 8°),
+    but not its depth, which is estimated; the domed cranial side, pins, windows and teeth are plausible'
   scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
     dimension; D envelope or plausible shape
 process: Additive manufacturing (powder bed fusion type not stated)
@@ -46,27 +46,38 @@ sources:
     url: https://api.fda.gov/device/udi.json?search=brand_name:%22BEE%22
     license: US-gov public record
     used_for: catalog sizes in device descriptions
+  S6:
+    title: 'GUDID record B716L8: BEE Cervical Cage, BEE Cage cervical 7x16 mm 8°, titanium alloy (Ti6Al4V_ELI) per
+      ASTM F3001, sterile'
+    org: US FDA (GUDID, via openFDA)
+    date: 2026-12
+    url: https://api.fda.gov/device/udi.json?search=catalog_number:%22B716L8%22
+    license: US-gov public record
+    used_for: height (7 mm), the 16 mm footprint size (read as the width) and lordosis (8 deg) of the modeled size;
+      the record is filed under K231371, a later BEE cervical cage 510(k), and names the AM titanium alloy (ASTM
+      F3001)
 dimensions:
   L:
-    value: 15
+    value: 16
     unit: mm
-    source: 'est.: a typical cervical footprint'
-    uncertainty: +-20 %
+    source: 'S6 GUDID B716L8 (stated: 7x16 mm; 16 read as the width, the larger footprint size)'
+    uncertainty: exact
   W:
     value: 13
     unit: mm
-    source: 'est.: a typical cervical footprint'
-    uncertainty: +-20 %
+    source: 'est.: depth is not in the record (S6 gives height and one footprint size); a typical depth for a 16
+      mm wide cervical cage'
+    uncertainty: +-2
   lordosis:
-    value: 6
+    value: 8
     unit: deg
-    source: 'est.: a typical cervical lordosis'
-    uncertainty: +-4
+    source: 'S6 GUDID B716L8 (stated: 8°)'
+    uncertainty: exact
   H:
     value: 7
     unit: mm
-    source: 'est.: a typical cervical height'
-    uncertainty: +-20 %
+    source: 'S6 GUDID B716L8 (stated: 7x16 mm; 7 read as the height)'
+    uncertainty: exact
   tooth_pitch:
     value: 1.2
     unit: mm
@@ -84,26 +95,26 @@ plausible_features:
 - inserter hole (where the wall is tall enough)
 - the porous lattice is drawn solid in the envelope
 pins_down:
-- 'none: no size is stated in the sources read'
+- 'H 7 and the 16 mm footprint size, read as the width (S6 GUDID B716L8: 7x16 mm)'
+- 'lordosis 8 deg (S6: 8°)'
 still_guessed:
+- depth (W)
+- which footprint direction the 16 mm is (read as the width)
+- the domed cranial side (drawn flat)
+- the four pins on each endplate (drawn as teeth)
 - window sizes and positions
-- tooth form
 - inserter thread
 - porous lattice
-- L
-- W
-- lordosis
-- H
 model:
   bbox_mm:
-  - 15.0
+  - 16.0
   - 13.0
   - 7.0
-  volume_mm3: 877.2
+  volume_mm3: 901.7
   valid_solid: true
-  mass_g_in_original_material: 3.9
-  mass_g_in_AlSi10Mg: 2.3
-  stl_triangles: 1104
+  mass_g_in_original_material: 4.0
+  mass_g_in_AlSi10Mg: 2.4
+  stl_triangles: 1100
 ft1:
   beds:
     T3 (112 x 51 mm, 11 mm tall):
@@ -111,21 +122,21 @@ ft1:
       up_axis: z
       turn_deg: 0.0
       footprint_mm:
-      - 15.0
+      - 16.0
       - 13.0
       height_mm: 7.0
       fits_full_size: true
     D40 (39.8 mm, 15 mm tall):
-      scale: 2.0197
+      scale: 1.933
       up_axis: z
-      footprint_dia_mm: 17.73
+      footprint_dia_mm: 18.52
       height_mm: 7.0
       fits_full_size: true
     D25 (24.8 mm, 15 mm tall):
-      scale: 1.1735
-      up_axis: z
-      footprint_dia_mm: 17.73
-      height_mm: 7.0
+      scale: 1.1538
+      up_axis: y
+      footprint_dia_mm: 17.29
+      height_mm: 13.0
       fits_full_size: true
   margin_mm: 2.0
   fits_full_size_on:

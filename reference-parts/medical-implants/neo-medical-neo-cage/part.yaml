@@ -1,11 +1,13 @@
 slug: neo-medical-neo-cage
-part: 'Neo Cage System: typical posterior lumbar interbody cage, 26 x 10 mm, 10 mm tall, 5 deg (3D-printed Ti-6Al-4V
-  ELI)'
+part: 'Neo Cage AS-22-09-04: straight posterior lumbar cage, 22 x 10 mm (width est.), 9-10 mm tall, 4 deg (3D-printed
+  Ti-6Al-4V ELI)'
 catalog_id: neo-medical-neo-cage
-generated_utc: '2026-12-18T00:08:49Z'
+generated_utc: '2026-12-18T00:54:11Z'
 fidelity:
-  grade: D
-  reason: no size is stated in the sources read; a typical envelope for this kind of implant
+  grade: C
+  reason: the modeled size's length, height range and lordosis are stated in its GUDID record (S3, AS-22-09-04),
+    but not its width, and the record does not say what the 9-10 mm height range means; windows, teeth and holes
+    are plausible
   scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
     dimension; D envelope or plausible shape
 process: 'powder bed fusion (inferred: the material is specified to ASTM F3001/F2924, the PBF Ti-6Al-4V standards)'
@@ -25,27 +27,36 @@ sources:
     url: https://api.fda.gov/device/510k.json?search=applicant:%22Neo%20Medical%20SA%22
     license: US-gov public record
     used_for: K-numbers, decision dates, product codes
+  S3:
+    title: 'GUDID record AS-22-09-04: Neo Medical cage Kit, Cage anatomical straight 22mm, 9-10 mm, 4 ° (sterile;
+      K191796)'
+    org: US FDA (GUDID, via openFDA)
+    date: 2026-12
+    url: https://api.fda.gov/device/udi.json?search=version_or_model_number:%22AS-22-09-04%22
+    license: US-gov public record
+    used_for: length (22 mm), height (stated as 9-10 mm; drawn 10 mm at its tallest) and lordosis (4 deg) of the
+      modeled size; the record states no width
 dimensions:
   L:
-    value: 26
+    value: 22
     unit: mm
-    source: 'est.: a typical bullet footprint'
-    uncertainty: +-20 %
+    source: 'S3 GUDID AS-22-09-04 (stated: 22mm)'
+    uncertainty: exact
   W:
     value: 10
     unit: mm
-    source: 'est.: a typical bullet footprint'
+    source: 'est.: width, not in the GUDID record; a typical posterior lumbar cage width'
     uncertainty: +-20 %
   lordosis:
-    value: 5
+    value: 4
     unit: deg
-    source: 'est.: a typical bullet lordosis'
-    uncertainty: +-4
+    source: 'S3 GUDID AS-22-09-04 (stated: 4 °)'
+    uncertainty: exact
   H:
     value: 10
     unit: mm
-    source: 'est.: a typical bullet height'
-    uncertainty: +-20 %
+    source: 'S3 GUDID AS-22-09-04 (stated: 9-10 mm; drawn 10 mm at the tallest point)'
+    uncertainty: exact
   tooth_pitch:
     value: 1.5
     unit: mm
@@ -63,26 +74,27 @@ plausible_features:
 - inserter hole (where the wall is tall enough)
 - the porous lattice is drawn solid in the envelope
 pins_down:
-- 'none: no size is stated in the sources read'
+- 'L 22 (S3 GUDID AS-22-09-04: 22mm)'
+- H 9-10 mm, drawn 10 at the tallest (S3)
+- 'lordosis 4 deg (S3: 4 °)'
 still_guessed:
+- W
+- what the 9-10 mm height range means (drawn as a 4 deg wedge 10 mm at its tallest)
+- the anatomical (domed) endplate form
 - window sizes and positions
 - tooth form
 - inserter thread
 - porous lattice
-- L
-- W
-- lordosis
-- H
 model:
   bbox_mm:
-  - 26.0
+  - 22.0
   - 10.0
   - 10.0
-  volume_mm3: 1490.2
+  volume_mm3: 1287.4
   valid_solid: true
-  mass_g_in_original_material: 6.6
-  mass_g_in_AlSi10Mg: 4.0
-  stl_triangles: 982
+  mass_g_in_original_material: 5.7
+  mass_g_in_AlSi10Mg: 3.4
+  stl_triangles: 918
 ft1:
   beds:
     T3 (112 x 51 mm, 11 mm tall):
@@ -90,20 +102,20 @@ ft1:
       up_axis: y
       turn_deg: 0.0
       footprint_mm:
-      - 26.0
+      - 22.0
       - 10.0
       height_mm: 10.0
       fits_full_size: true
     D40 (39.8 mm, 15 mm tall):
-      scale: 1.3224
+      scale: 1.5
       up_axis: z
-      footprint_dia_mm: 27.07
+      footprint_dia_mm: 23.26
       height_mm: 10.0
       fits_full_size: true
     D25 (24.8 mm, 15 mm tall):
-      scale: 0.7684
+      scale: 0.8942
       up_axis: z
-      footprint_dia_mm: 27.07
+      footprint_dia_mm: 23.26
       height_mm: 10.0
       fits_full_size: false
   margin_mm: 2.0

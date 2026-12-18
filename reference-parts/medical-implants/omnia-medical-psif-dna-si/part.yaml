@@ -1,10 +1,11 @@
 slug: omnia-medical-psif-dna-si
-part: 'PsiF DNA System: typical SI joint fusion screw, 11 x 45 mm (3D-printed Ti-6Al-4V ELI)'
+part: 'PsiF DNA Screw 11-0P-0001-38: SI joint fusion screw, 11 mm (est.) x 38 mm (3D-printed Ti-6Al-4V ELI)'
 catalog_id: omnia-medical-psif-dna-si
-generated_utc: '2026-12-18T00:11:19Z'
+generated_utc: '2026-12-18T00:54:48Z'
 fidelity:
-  grade: D
-  reason: no size is stated in the sources read; a typical envelope for this kind of implant
+  grade: C
+  reason: the modeled screw's length is stated in its GUDID record (S4, 11-0P-0001-38), but not its diameter (S1
+    says there is one diameter without giving it); thread, tip, drive, barrel window and fenestrations are plausible
   scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
     dimension; D envelope or plausible shape
 process: 'powder bed fusion (inferred: the material is specified to ASTM F3001/F2924, the PBF Ti-6Al-4V standards)'
@@ -31,17 +32,28 @@ sources:
     url: https://api.fda.gov/device/udi.json?search=brand_name:%22PsiF%22
     license: US-gov public record
     used_for: catalog sizes in device descriptions
+  S4:
+    title: 'GUDID record 11-0P-0001-38: Omnia Medical PSiFDNA, PsiF DNA Screw, 38mm (supplied nonsterile, steam
+      sterilized before use; K242431)'
+    org: US FDA (GUDID, via openFDA)
+    date: 2026-12
+    url: https://api.fda.gov/device/udi.json?search=version_or_model_number:%2211-0P-0001-38%22
+    license: US-gov public record
+    used_for: length (38 mm) of the modeled screw, from the record's description (its structured size field reads
+      Length 28 mm on all three PsiF DNA screw records, 28, 38 and 44 mm, so it is taken as a filing error); the
+      record states no diameter, and S1 says the screws come in one diameter
 dimensions:
   major_d:
     value: 11
     unit: mm
-    source: 'est.: a typical SI fusion screw diameter (10-12.5 mm across cleared systems)'
+    source: 'est.: diameter not in the GUDID record (S1: one diameter, not stated); a typical SI fusion screw diameter
+      (10-12.5 mm across cleared systems)'
     uncertainty: +-20 %
   length:
-    value: 45
+    value: 38
     unit: mm
-    source: 'est.: a typical SI screw length (30-110 mm across cleared systems)'
-    uncertainty: +-20 %
+    source: 'S4 GUDID 11-0P-0001-38 (stated: PsiF DNA Screw, 38mm)'
+    uncertainty: exact
 plausible_features:
 - ring teeth in place of a helical thread
 - tip taper
@@ -50,23 +62,24 @@ plausible_features:
 - cross fenestrations
 - the porous region is drawn solid in the envelope
 pins_down:
-- 'none: no size is stated in the sources read'
+- 'length 38 (S4 GUDID 11-0P-0001-38: PsiF DNA Screw, 38mm)'
+- one screw diameter across the lengths (S1)
 still_guessed:
+- major_d
 - thread pitch and depth
 - tip, drive and fenestrations
+- 'the graft barrel (S1: bone graft is placed in the barrel of the implant), drawn as the cannula'
 - porous region
-- major_d
-- length
 model:
   bbox_mm:
   - 11.0
   - 11.0
-  - 45.0
-  volume_mm3: 2365.9
+  - 38.0
+  volume_mm3: 1893.7
   valid_solid: true
-  mass_g_in_original_material: 10.5
-  mass_g_in_AlSi10Mg: 6.3
-  stl_triangles: 11292
+  mass_g_in_original_material: 8.4
+  mass_g_in_AlSi10Mg: 5.1
+  stl_triangles: 10042
 ft1:
   beds:
     T3 (112 x 51 mm, 11 mm tall):
@@ -75,19 +88,19 @@ ft1:
       turn_deg: 0.0
       footprint_mm:
       - 11.0
-      - 45.0
+      - 38.0
       height_mm: 11.0
       fits_full_size: true
     D40 (39.8 mm, 15 mm tall):
-      scale: 0.7838
+      scale: 0.9227
       up_axis: y
-      footprint_dia_mm: 45.68
+      footprint_dia_mm: 38.8
       height_mm: 11.0
       fits_full_size: false
     D25 (24.8 mm, 15 mm tall):
-      scale: 0.4554
+      scale: 0.5361
       up_axis: y
-      footprint_dia_mm: 45.68
+      footprint_dia_mm: 38.8
       height_mm: 11.0
       fits_full_size: false
   margin_mm: 2.0

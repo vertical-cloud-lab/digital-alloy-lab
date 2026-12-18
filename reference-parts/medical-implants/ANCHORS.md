@@ -47,7 +47,9 @@ for them. The end buyers are hospitals and ambulatory surgery centers, mostly th
   porosity and fatigue strength from the build position and machine record, validated on coupons, would shrink that
   matrix. That matters most to the many small spine companies, each with a dozen sizes per product.
 - *New alloy.* Ti-6Al-4V is about 110 GPa; the lattice is the only lever on stiffness. A low-modulus beta alloy such
-  as Ti-24Nb-4Zr-8Sn (about 42 GPa) has been printed by LPBF but is preclinical for AM [A7]. Tantalum is radiopaque and
+  as Ti-24Nb-4Zr-8Sn has been printed by LPBF but is preclinical for AM: about 50 GPa as built and after solution
+  treatment, 73-76 GPa after aging or furnace cooling, against 42-55 GPa reported for the alloy made by other routes
+  [A7]. So the heat treatment, not only the alloy, sets the stiffness a printed cage would get. Tantalum is radiopaque and
   osteoconductive; one printed tantalum cage is reported cleared in China, none by FDA [A8]. Either would need a new
   510(k) with full material characterization, which is the case a qualification twin helps.
 
@@ -128,9 +130,12 @@ Meticuly, restor3d, Paragon 28 in the catalog). The buyers are hospitals, case b
   distribution number the sponsor may not profit [A4].
 - The talus devices are small programs: about 50 patients in each post-approval study [A13]. The restor3d summary
   reports 96.3 % device survivorship [A13].
-- Price: patient-specific cranial implants are estimated at $10,000-20,000 or more per case, from a market-report
-  summary that is not verified [A14]. **Est. $10,000-25,000 per patient-specific talus or CMF reconstruction
-  implant.** Volume is low and the price per part is high.
+- Price: no public source gives a device price. In a single-center Canadian study (costs standardized to 2014-15), a
+  cranioplasty with a custom patient-specific titanium implant cost CAD$31,956 +- 31,206 in total, against CAD$18,335
+  +- 10,265 with titanium mesh shaped by hand in the operating room [A14]. The difference, about CAD$13,600 (about
+  US$10,000 at 2015 exchange rates), is an upper bound on what the custom implant added, with a wide spread.
+  **Est. $10,000-25,000 per patient-specific talus or CMF reconstruction implant.** Volume is low and the price per
+  part is high.
 
 **What a new alloy or faster qualification would change.** Here every part is a new geometry, so qualification is the
 product.
@@ -165,11 +170,11 @@ product.
 | A4 | FDA, [Humanitarian device exemption](https://www.fda.gov/medical-devices/premarket-submissions-selecting-and-preparing-correct-submission) (8,000-patient cap from the 21st Century Cures Act; profit limit above the annual distribution number) |
 | A5 | Clinical and cost-effectiveness of lumbar interbody fusion using Tritanium posterolateral cage vs PEEK, Spine Surg Relat Res 2022, [doi:10.22603/ssrr.2021-0252](https://doi.org/10.22603/ssrr.2021-0252) (228 patients; read 2026-12-17) |
 | A6 | FDA, [Technical considerations for additive manufactured medical devices](https://www.fda.gov/media/97633/download), guidance, 2017-12-05 |
-| A7 | Heat treatments of Ti-24Nb-4Zr-8Sn by laser powder bed fusion, Materials 2022, [PMC9181302](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC9181302/) (search summary; not read in full) |
+| A7 | Heat treatments of Ti-24Nb-4Zr-8Sn by laser powder bed fusion, Materials 2022, [PMC9181302](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC9181302/) (abstract, introduction and Table 3 read 2026-12-18: Young's moduli about 50 GPa as built and about 75 GPa after aging; 42-55 GPa for the alloy in the literature it cites) |
 | A8 | Additive Manufacturing Media, [NMPA certifies Farsoon 3D printed tantalum interspinal fusion cage](https://www.additivemanufacturing.media/news/nmpa-certifies-farsoon-3d-printed-tantalum-interspinal-fusion-cage) (company claim) |
 | A9 | VoxelMatters, [Stryker 3D printed over 2 million Tritanium implants since 2013](https://www.voxelmatters.com/stryker-3d-printed-over-2-million-tritanium-implants-since-2013/), 2023-05-29: "over 1 million" cementless knees, citing Stryker's 2022 Comprehensive Report; the 2 million total is the article's own estimate (read 2026-12-17) |
-| A10 | AJRR 2024 annual report summary, [PMC12192333](https://pmc.ncbi.nlm.nih.gov/articles/PMC12192333/) (cemented stems 5.1 % of elective primary hips in 2023; search-pass reading) |
-| A11 | Voronoi, [What the same hip implant costs around the world](https://www.voronoiapp.com/healthcare/Charted-What-the-Same-Hip-Implant-Costs-Around-the-World-9211), citing Orthopedic Network News, 2023 average $4,443 (search-pass reading) |
-| A12 | ASTM F3001-14(2021), [Ti-6Al-4V ELI by powder bed fusion](https://store.astm.org/standards/f3001) (0.13 wt % oxygen maximum as commonly cited; the standard itself was not read) |
+| A10 | AJRR 2024 annual report summary, [PMC12192333](https://pmc.ncbi.nlm.nih.gov/articles/PMC12192333/) (read 2026-12-18: "Utilization rates of cemented femoral stem fixation in elective primary THA increased in 2023 to 5.1%") |
+| A11 | Voronoi, [What the same hip implant costs around the world](https://www.voronoiapp.com/healthcare/Charted-What-the-Same-Hip-Implant-Costs-Around-the-World-9211), 2026-10-14 (read 2026-12-18: US hospitals paid an average of $4,443 in 2023 for a standard cup, liner, head and stem, as reported by a self-selected group of hospitals to Orthopedic Network News) |
+| A12 | ASTM F3001-14(2021), [Ti-6Al-4V ELI by powder bed fusion](https://store.astm.org/standards/f3001). The standard itself was not read; the 0.13 wt % oxygen maximum is as stated by Derimow et al., Sintered powder oxidation variation as a function of build height for titanium alloy produced by electron beam powder-bed fusion, Additive Manufacturing Letters 2021 (NIST), [doi:10.1016/j.addlet.2021.100023](https://doi.org/10.1016/j.addlet.2021.100023): "the maximum allowable oxygen is only 0.13 wt.% in material specifications (ASTM F3001-14)" |
 | A13 | FDA, [restor3d Total Talus Replacement, H230003](https://www.fda.gov/medical-devices/recently-approved-devices/restor3d-total-talus-replacement-h230003); FDA HDE database [H200001](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfhde/hde.cfm?id=H200001); Paragon 28 [press release](https://www.businesswire.com/news/home/20211213005859/en), 2021-12-13 |
-| A14 | Mordor Intelligence, [Craniomaxillofacial implants market](https://www.mordorintelligence.com/industry-reports/craniomaxillofacial-implants-market) (market-report summary, not verified) |
+| A14 | Comparative cost-effectiveness of cranioplasty implants, Plastic Surgery 2020 (online 2019), [doi:10.1177/2292550319880922](https://doi.org/10.1177/2292550319880922) (abstract read through Europe PMC, 2026-12-18; 119 cranioplasties at one Canadian center, total hospital costs standardized to 2014-15). It replaces a market-report summary whose page could not be read from the runner |
