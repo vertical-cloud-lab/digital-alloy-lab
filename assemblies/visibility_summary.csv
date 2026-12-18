@@ -21,15 +21,14 @@ P2-tank,tests,8. ct_post (P2-T09),27,1.0,239,1.0,0,1.0,1.0,0.047
 P2-tank,tests,9. cycle_fail (P2-T12),27,1.0,273,1.0,0,1.0,1.0,0.0494
 P2-tank,tests,10. burst (P2-T13),27,1.0,307,1.0,0,1.0,1.0,0.0493
 P3-fuelnozzle,assembly,,120,0.368,53,0.895,21,1.0,1.0,0.0007
-P3-fuelnozzle,tests,,289,0.0,234,0.984,1,1.0,0.964,0.0001
+P3-fuelnozzle,tests,,315,0.638,203,0.984,0,0.984,0.964,0.0216
 P3-fuelnozzle,tests,1. ct (P3-T03),27,1.0,1,1.0,0,1.0,1.0,0.0467
 P3-fuelnozzle,tests,2. proof (P3-T04),27,1.0,35,1.0,0,1.0,1.0,0.048
 P3-fuelnozzle,tests,3. flow (P3-T05),27,0.992,69,0.992,0,0.992,1.0,0.0387
 P3-fuelnozzle,tests,4. burst (P3-T11),27,1.0,103,1.0,0,1.0,1.0,0.048
 P3-fuelnozzle,tests,5. vibe (P3-T06),27,1.0,137,1.0,0,1.0,1.0,0.0216
 P3-fuelnozzle,tests,6. rig (P3-T07),27,0.909,197,0.968,0,0.909,1.0,0.0367
-P3-fuelnozzle,tests,7. coking (P3-T08),27,0.96,205,0.984,0,0.984,1.0,0.0379
-P3-fuelnozzle,tests,8. engine (P3-T09),45,1.0,239,1.0,0,1.0,1.0,0.0001
+P3-fuelnozzle,tests,7. coking (P3-T08),105,0.96,205,0.985,0,0.984,1.0,0.0379
 P4-pylonbracket,assembly,,120,0.35,61,0.955,1,0.958,1.0,0.0
 P4-pylonbracket,tests,,135,0.574,30,0.928,0,0.877,1.0,0.0194
 P4-pylonbracket,tests,1. ct (P4-T03),27,1.0,1,1.0,0,1.0,1.0,0.0346
