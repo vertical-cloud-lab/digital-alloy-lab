@@ -1862,6 +1862,7 @@ targets:
     - https://patents.google.com/patent/WO2026147947A1/en
     - https://www.engineering.com/this-is-how-you-do-am-for-defense/
     - https://www.airandspaceforces.com/air-force-contract-beehive-small-disposable-jet-engines
+    - https://3dprintingindustry.com/news/beehive-industries-buys-two-cincinnati-machine-shops-252831/
     notes: >-
       Score change 18 Dec: value 3 to 4, after engineering.com's Aug 2026 interview (read through an Internet Archive
       copy of Oct 2026, since the page refuses the runner) with its chief product officer, who spent more than twenty
@@ -2725,6 +2726,7 @@ targets:
       https://airbus.com/en/newsroom/stories/2026-01-how-airbus-is-pioneering-aircraft-manufacturing-with-titanium-3d-printing
     - >-
       https://www.airbus.com/en/newsroom/press-releases/2026-12-airbus-expands-operations-at-its-kinston-north-carolina-facility
+    - https://www.ch-aviation.com/news/162656-airbus-delivered-793-commercial-jets-in-2025
     notes: >-
       Arconic (now Howmet) printed the bracket in Austin, Texas (Arconic release, Sept 2017; Airbus's own release does
       not name Arconic); no evidence Howmet still runs that site. Kinston is a composite site, so it is a US presence
@@ -2767,6 +2769,7 @@ targets:
     - >-
       https://wichita.edu/industry_and_defense/NIAR/Documents/5511.001-Joint-Metal-Additive-Database-Defenition-JMADD-AFRL-2024-1140.pdf
     - https://www.airframer.com/news/release/spirit-aerosystems-to-deliver-first-3d-printed-commercial-aircraft-part
+    - https://www.spiritaero.com/company/programs
     notes: >-
       Boeing's release is dated Dec 8, 2025 and says Spirit's commercial operations in Wichita, Dallas, Tulsa and
       Prestwick begin integrating into Boeing. Spirit's program page says the 787 engine pylons are built in Wichita;
@@ -2977,6 +2980,7 @@ targets:
     - >-
       https://www.af.mil/News/Article-Display/Article/1734558/first-metallic-3d-printed-part-installed-on-f-22/
     - https://www.airandspaceforces.com/ndaa-air-force/
+    - https://www.airandspaceforces.com/weapons-platforms/f-22/
     notes: >-
       AFWERX: a Phase I open topic expects no particular customer, and letters are not required (July 2025 FAQ). Phase
       II and D2P2 need a CAC-signed memo: a Customer Memorandum with three signatures (TPOC, customer, end user; the
@@ -3148,6 +3152,7 @@ targets:
     - >-
       https://www.lockheedmartin.com/en-us/who-we-are/business-areas/aeronautics/sustainment/f-22-sustainment.html
     - https://www.airandspaceforces.com/ndaa-air-force/
+    - https://www.airandspaceforces.com/weapons-platforms/f-22/
     notes: >-
       Speaker confirmed: the Jan 2019 article quotes a Lockheed Martin modifications manager on the printed bracket;
       the title is from 2019 and may be out of date. Lockheed's page is undated. The af.mil article and Lockheed's page
@@ -3281,6 +3286,8 @@ targets:
     - https://www.airandspaceforces.com/air-force-depot-advanced-manufacturing/
     - >-
       https://www.tinker.af.mil/News/Article-Display/Article/4362517/react-engine-for-innovation/
+    - >-
+      https://www.af.mil/News/Article-Display/Article/2298254/tinker-afb-units-produce-first-3d-printed-engine-component/
     notes: >-
       Read through the lab's browser route (af.mil refuses the runner). The 2020 Air Force article and Air & Space
       Forces (Oct 2024) carry the facts; the Dec 2025 Tinker page is a short video.
