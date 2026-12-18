@@ -49,6 +49,10 @@ SECTIONS = {
         ("core-slab-11mm", "box", dict(x0=-0.5, x1=67.5, y0=13.5, y1=60.5, z0=-0.5, z1=10.5), 1.0,
          "the bottom 10.5 mm at full size: skin, hot manifold, 45 degree hot fins, 0.5 mm sheet and cold fins, open at both cut faces"),
     ],
+    "cmu-ucdavis-micro-pin-sco2-receiver-panel": [
+        ("pin-field-50x40", "box", dict(x0=-25, x1=25, y0=-20, y1=20, z0=-0.5, z1=4.6), 1.0,
+         "a 50 x 40 mm piece of the pin field at full size: 0.5 mm plates, 1.2 mm pins in the 2.1 mm channel, back ribs"),
+    ],
     "sandia-fractal-csp-receiver-prototypes": [
         ("tube-slice-11mm", "box", dict(x0=-23, x1=23, y0=-7, y1=15, z0=20, z1=31), 1.0,
          "an 11 mm slice of the five light-trapping tubes at full size"),
@@ -123,6 +127,10 @@ def cut_piece(slug, name, kind, p, scale):
             .circle(p["r"]).extrude(p["z1"] - p["z0"])
         shape = shape.intersect(tool)
     solid = shape.val()
+    if solid.ShapeType() == "Compound" and len(solid.Solids()) > 1:
+        # a part stored as several bodies (the UC Davis panel keeps its pins as separate solids) prints as one
+        sols = solid.Solids()
+        solid = sols[0].fuse(*sols[1:]).clean()
     if abs(scale - 1.0) > 1e-9:
         solid = solid.scale(scale)
     return cq.Workplane("XY").add(solid)
