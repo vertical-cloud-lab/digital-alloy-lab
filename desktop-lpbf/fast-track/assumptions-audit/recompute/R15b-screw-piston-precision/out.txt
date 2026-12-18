@@ -1,0 +1,92 @@
+== 1. Resolution ==
+full step = 20.0 um; encoder 4x = 1.00 um/count
+layer 30 um = 1.50 full steps; microstep m=2,4,8,16,32 -> um/microstep: [10.0, 5.0, 2.5, 1.25, 0.62]  microsteps/layer (m=16): 24.0
+layer 20 um = 1.00 full steps; microstep m=2,4,8,16,32 -> um/microstep: [10.0, 5.0, 2.5, 1.25, 0.62]  microsteps/layer (m=16): 16.0
+
+Static deflection of the motor under axial load (sine torque-angle, ignores detent harmonics):
+ F=33 N eta=0.8: load torque 2.63 N.cm = 5.1% of holding; lag 2.89 elec deg = 0.032 full step = 0.64 um
+ F=33 N eta=0.9: load torque 2.33 N.cm = 4.5% of holding; lag 2.57 elec deg = 0.029 full step = 0.57 um
+ F=62 N eta=0.8: load torque 4.93 N.cm = 9.5% of holding; lag 5.44 elec deg = 0.060 full step = 1.21 um
+ F=62 N eta=0.9: load torque 4.39 N.cm = 8.4% of holding; lag 4.84 elec deg = 0.054 full step = 1.08 um
+ load change 5 N -> motor lag change 0.09 um (open loop)
+ load change 15 N -> motor lag change 0.26 um (open loop)
+ load change 30 N -> motor lag change 0.52 um (open loop)
+ microstep nonlinearity low: +-0.03 full step = +-0.60 um position; layer-to-layer difference <= 1.20 um (worst), RSS 0.85
+ microstep nonlinearity exp: +-0.08 full step = +-1.60 um position; layer-to-layer difference <= 3.20 um (worst), RSS 2.26
+ microstep nonlinearity high: +-0.15 full step = +-3.00 um position; layer-to-layer difference <= 6.00 um (worst), RSS 4.24
+ screw shaft axial stiffness over 60 mm: 243 N/um
+ screw shaft axial stiffness over 120 mm: 121 N/um
+ nut+bearing stiffness 20 N/um (assumed), load change 10 N -> 0.50 um
+ nut+bearing stiffness 20 N/um (assumed), load change 30 N -> 1.50 um
+ nut+bearing stiffness 50 N/um (assumed), load change 10 N -> 0.20 um
+ nut+bearing stiffness 50 N/um (assumed), load change 30 N -> 0.60 um
+ nut+bearing stiffness 100 N/um (assumed), load change 10 N -> 0.10 um
+ nut+bearing stiffness 100 N/um (assumed), load change 30 N -> 0.30 um
+
+Lead error (travel error per 300 mm, THK: C7 +-50 um, C8 +-100, C10 +-210)
+ C7: +-50/300 mm -> +-2.5 um over 15 mm (linear part); per 30 um layer 5.000 nm trend; (periodic part: see below)
+ C10: +-210/300 mm -> +-10.5 um over 15 mm (linear part); per 30 um layer 21.000 nm trend; (periodic part: see below)
+ 2x C7 (real cheap): +-100/300 mm -> +-5.0 um over 15 mm (linear part); per 30 um layer 10.000 nm trend; (periodic part: see below)
+ periodic lead error amplitude 0.5 um/rev -> max layer thickness error 0.024 um
+ periodic lead error amplitude 1.0 um/rev -> max layer thickness error 0.047 um
+ periodic lead error amplitude 2.0 um/rev -> max layer thickness error 0.094 um
+
+== 2. Backlash ==
+ axial play 20 um = 0.7 layers of 30 um, 1.0 of 20 um, 1.8 deg of screw
+ axial play 50 um = 1.7 layers of 30 um, 2.5 of 20 um, 4.5 deg of screw
+ axial play 100 um = 3.3 layers of 30 um, 5.0 of 20 um, 9.0 deg of screw
+ axial play 150 um = 5.0 layers of 30 um, 7.5 of 20 um, 13.5 deg of screw
+
+== 3. Tilt (HIWIN MG manual GW-11-5-EN-2207-K Table 3.86 / 3.88) ==
+ class C, rail 100 mm: running parallelism <= 14 um p-p over full length
+ class C, rail 150 mm: running parallelism <= 15 um p-p over full length
+ class H, rail 100 mm: running parallelism <= 8 um p-p over full length
+ class H, rail 150 mm: running parallelism <= 9 um p-p over full length
+ class P, rail 100 mm: running parallelism <= 3.5 um p-p over full length
+ class P, rail 150 mm: running parallelism <= 4.0 um p-p over full length
+ low  (H class, P=9, rails 80 mm apart, blocks 60 mm apart, 25% of p-p in window, RSS): roll change across plate 4.5 um, pitch change 5.9 um; worst-corner 5.2 um
+ exp  (C class, P=15, 60/45 mm, 50% of p-p in window, RSS): roll change across plate 19.8 um, pitch change 26.4 um; worst-corner 23.1 um
+ high (unclassed ~2x C=30, 40/35 mm, 100% in window, worst opposing): roll change across plate 168.0 um, pitch change 192.0 um; worst-corner 180.0 um
+ (plate-tilt model assumes rail errors independent; correlated rails ground in the same setup would be smaller)
+ ZF clearance 4-10 um over block 45.4 mm length (MGN12H): rocking [9.9, 24.7] um across plate if load direction reverses; Z0 0-3 um: 7.4
+ mounting flatness MGN12 0.050/200 mm (ZF/Z0; halve for Z1 or >1 rail on a surface): over 112 mm = 28.0 um
+ height-tolerance coefficient K=1.0e-4 (ZF/Z0), rails 60 mm apart: S1 = 6.0 um allowed height difference between rails; Z1 K=0.24e-4: 1.4400000000000002
+ tilt change 5 um over 112 mm = 0.045 mrad = 9 arcsec; ratio to 30 um layer 0.17
+ tilt change 10 um over 112 mm = 0.089 mrad = 18 arcsec; ratio to 30 um layer 0.33
+ tilt change 20 um over 112 mm = 0.179 mrad = 37 arcsec; ratio to 30 um layer 0.67
+
+== 4. Back-driving ==
+lead angle 6.06 deg
+ mu=0.003: forward eta=0.972 reverse eta=0.971  (catalogs: 0.9 fwd; 0.8-0.9 rev)
+ mu=0.005: forward eta=0.954 reverse eta=0.952  (catalogs: 0.9 fwd; 0.8-0.9 rev)
+ mu=0.01: forward eta=0.913 reverse eta=0.905  (catalogs: 0.9 fwd; 0.8-0.9 rev)
+ detent 1.5 + drag 0.5 N.cm, eta_rev 0.8: back-drives above 25 N axial
+ detent 1.5 + drag 0.5 N.cm, eta_rev 0.9: back-drives above 28 N axial
+ detent 1.5 + drag 1.0 N.cm, eta_rev 0.8: back-drives above 31 N axial
+ detent 1.5 + drag 1.0 N.cm, eta_rev 0.9: back-drives above 35 N axial
+ detent 1.5 + drag 2.0 N.cm, eta_rev 0.8: back-drives above 44 N axial
+ detent 1.5 + drag 2.0 N.cm, eta_rev 0.9: back-drives above 49 N axial
+ detent 2.5 + drag 0.5 N.cm, eta_rev 0.8: back-drives above 38 N axial
+ detent 2.5 + drag 0.5 N.cm, eta_rev 0.9: back-drives above 42 N axial
+ detent 2.5 + drag 1.0 N.cm, eta_rev 0.8: back-drives above 44 N axial
+ detent 2.5 + drag 1.0 N.cm, eta_rev 0.9: back-drives above 49 N axial
+ detent 2.5 + drag 2.0 N.cm, eta_rev 0.8: back-drives above 57 N axial
+ detent 2.5 + drag 2.0 N.cm, eta_rev 0.9: back-drives above 64 N axial
+ detent 4.0 + drag 0.5 N.cm, eta_rev 0.8: back-drives above 57 N axial
+ detent 4.0 + drag 0.5 N.cm, eta_rev 0.9: back-drives above 64 N axial
+ detent 4.0 + drag 1.0 N.cm, eta_rev 0.8: back-drives above 63 N axial
+ detent 4.0 + drag 1.0 N.cm, eta_rev 0.9: back-drives above 71 N axial
+ detent 4.0 + drag 2.0 N.cm, eta_rev 0.8: back-drives above 75 N axial
+ detent 4.0 + drag 2.0 N.cm, eta_rev 0.9: back-drives above 85 N axial
+ axial force 10 N: back-drive torque 0.51 N.cm (eta_rev 0.8)
+ axial force 10 N: back-drive torque 0.57 N.cm (eta_rev 0.9)
+ axial force 20 N: back-drive torque 1.02 N.cm (eta_rev 0.8)
+ axial force 20 N: back-drive torque 1.15 N.cm (eta_rev 0.9)
+ axial force 33 N: back-drive torque 1.68 N.cm (eta_rev 0.8)
+ axial force 33 N: back-drive torque 1.89 N.cm (eta_rev 0.9)
+ axial force 62 N: back-drive torque 3.16 N.cm (eta_rev 0.8)
+ axial force 62 N: back-drive torque 3.55 N.cm (eta_rev 0.9)
+
+== power loss: fall distance if screw back-drives at net force Fn above threshold ~ travel limited by drag; O-ring static friction supports piston up to its breakout (about 33-62 N incl. drag) ==
+
+== 5. Dial-indicator pass marks: see result.md ==
