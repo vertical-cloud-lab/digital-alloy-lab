@@ -286,7 +286,7 @@ and screening over all of them.
 | Optics and melt pool | Back-reflection trace, 2⁵ (tilt × slide × wedge × ring × keep-out) on four surfaces; window-cone geometry; Eagar–Tsai maps calibrated to issue 503's laserbeamFoam; laserbeamFoam at 25 and 100 °C plates | 16498052, 16498783, 16498859, 16498862, 16497984, 16497985 | model; laserbeamFoam simulated |
 | Reliability | The repo's availability Monte Carlo (`desktop-lpbf/reliability/`), 28 variants × 5 seeds × 200,000 years on common random numbers; v2 reran G3 and M5 once the gas and control streams had numbers | 16498051, 16499867 | model |
 | Cost and part count | [`model/cost_parts.py`](model/cost_parts.py) on `bom-full.csv` and `budget-35k/out/plan-rows.csv`; part counts follow `bom_full.py` | runner | estimate |
-| System model and screening | [`model/system_model.py`](model/system_model.py): each ablation is a switch with its effect on each metric from one stream row ([`model/picks.json`](model/picks.json)), widened by its label's uncertainty (simulated ±15 %, model ±35 %, estimate ±60 %). The gas factorial is read whole, so its interactions are exact. Morris (r = 64, 4 levels) and Saltelli–Sobol (N = 2¹³) over 26 switches and their uncertainties, 8 seeds; the lean search | 16500135 | model |
+| System model and screening | [`model/system_model.py`](model/system_model.py): each ablation is a switch with its effect on each metric from one stream row ([`model/picks.json`](model/picks.json)), widened by its label's uncertainty (simulated ±15 %, model ±35 %, estimate ±60 %). The gas factorial is read whole, so its interactions are exact. Morris (r = 64, 4 levels) and Saltelli–Sobol (N = 2¹³) over 26 switches and their uncertainties, 8 seeds; the lean search | 16500135, 16501439 | model |
 
 MuJoCo was tried for assembly time and reach (`control/mj` on ORC). Its step times are compute time, not modeled
 operation time, so assembly hours stay an estimate, from minutes per piece by category in `cost_parts.py`.
@@ -311,8 +311,9 @@ operation time, so assembly hours stay an estimate, from minutes per piece by ca
 Argon a purge, plate bow, and power into the cladding are reported without a limit.
 
 **Screening.** Each metric is driven by one or two ablations. The Sobol total effects are in
-[`results/screening/screen_summary.csv`](results/screening/screen_summary.csv), stable to ±0.00 across 8 seeds. The
-door vent and the diffuser interact: their total effects on purge time add up to 1.34, more than 1. With a bare jet,
+[`results/screening/screen_summary.csv`](results/screening/screen_summary.csv), stable to ±0.00 across 8 seeds (job
+16501439, rerun on the final inputs; the first run, 16500135, gave the same picture). The door vent and the diffuser
+interact: their total effects on purge time are 0.76 and 0.53, which add up to more than 1. With a bare jet,
 dropping the vent costs little (588 s to 100 ppm against 602 s), because the jet mixes the box. The uncertainty
 multipliers carry at most 8 % of any metric's variance, so the verdicts don't hinge on the labels' widths.
 
