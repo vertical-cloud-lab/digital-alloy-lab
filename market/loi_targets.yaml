@@ -1277,9 +1277,9 @@ targets:
       Beehive's Frenzy turbojets are largely printed, and it has applied for patents on one-piece printed combustors
       and fuel-metering holes below 0.33 mm, so you know what limits printed combustor parts.
     gain: >-
-      Rapid screening of new alloys and parameters for printed injectors and combustor parts, data on the finest fuel
-      passages that print true (its own 2026 application puts the limit of direct printing at 0.013 in, about 0.33 mm),
-      and in-situ monitoring data to speed qualification of expendable engines.
+      Rapid alloy and parameter screening for printed injector and combustor parts, data on the finest fuel passages
+      that print true (its 2026 application puts the limit at about 0.33 mm), and in-situ monitoring data for
+      qualifying expendable engines.
     letter_part: >-
       printed fuel injector or nozzle tip for a small expendable turbojet combustor (LEAP CoCr tip as reference)
     letter_volume_hint: >-
