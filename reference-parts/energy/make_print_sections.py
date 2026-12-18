@@ -158,6 +158,11 @@ SECTIONS = {
          "an 11 mm axial-plane slab of the 9 5/8 in box wall at full size, lying on its side: the seal-groove stand-in and "
          "the first 57 mm of thread teeth (5 mm pitch, 1.7 mm deep); checks the thread form, not FT-1's limit"),
     ],
+    "vallourec-weatherford-viv-ttr-hw-lifting-plug": [
+        ("pin-wall-slab-11mm", "box", dict(x0=165, x1=205, y0=-5.5, y1=5.5, z0=270, z1=378), 1.0,
+         "an 11 mm slab at full size through the top 108 mm of the pin, lying on its side: the 26 mm wall with its "
+         "photo-scaled 7.9 mm-pitch thread teeth (2 mm deep, plausible); checks the thread form, not FT-1's limit"),
+    ],
     "waam-subsea-flange-otc-32364": [
         ("groove-slab-11mm", "box", dict(x0=138, x1=246, y0=-5.5, y1=5.5, z0=0, z1=47), 1.0,
          "an 11 mm radial slab at full size, lying on its side: the bore edge, the raised face with its step, the BX-158 "

@@ -69,7 +69,7 @@ No third-party image that is not public domain or openly licensed is committed; 
   - D40 (39.8 mm, 15 mm tall): largest scale 0.0397 (up axis z, height 378.0 mm)
   - D25 (24.8 mm, 15 mm tall): largest scale 0.0397 (up axis z, height 378.0 mm)
 - Fine features: none flagged
-- Full-size section that fits: not a resolution piece: a full-size 11 mm slab through the pin wall and threads (26 mm wall, 2 mm teeth) on T3, or a 0.04x scale model on D40
+- Full-size section that fits: not a resolution piece: print/pin-wall-slab-11mm, a full-size 26 x 11 x 108 mm slab through the pin wall and threads (26 mm wall, 2 mm teeth) on T3, or a 0.04x scale model on D40
 
 ## Printing it on FT-1
 

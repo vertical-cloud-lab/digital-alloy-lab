@@ -1,7 +1,7 @@
 slug: vallourec-weatherford-viv-ttr-hw-lifting-plug
 part: Vallourec WAAM riser lifting plug, VAM TTR HW connection, 100 t, 175 kg, 50 cm (Timor Sea workover, 2021-22)
 catalog_id: vallourec-weatherford-viv-ttr-hw-lifting-plug
-generated_utc: '2026-12-18T10:01:17Z'
+generated_utc: '2026-12-18T11:52:58Z'
 fidelity:
   grade: C
   reason: 'The outer profile, a 500 mm flange and a threaded pin, is measured from the photo of the finished plug
@@ -160,5 +160,5 @@ files:
   step: vallourec-weatherford-viv-ttr-hw-lifting-plug.step
   stl: vallourec-weatherford-viv-ttr-hw-lifting-plug.stl
   render: render.png
-section_suggestion: 'not a resolution piece: a full-size 11 mm slab through the pin wall and threads (26 mm wall,
-  2 mm teeth) on T3, or a 0.04x scale model on D40'
+section_suggestion: 'not a resolution piece: print/pin-wall-slab-11mm, a full-size 26 x 11 x 108 mm slab through
+  the pin wall and threads (26 mm wall, 2 mm teeth) on T3, or a 0.04x scale model on D40'

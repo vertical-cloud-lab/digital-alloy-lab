@@ -106,7 +106,8 @@ part = Part(
    photo's crest spacing (7.9 mm), with 5 mm chamfers and two 26 mm radial holes at the flange's mid-height.
 3. The bore is not visible: a 343 mm through bore puts the model's mass in steel at about the stated 175 kg.
 """,
-    section_suggestion="not a resolution piece: a full-size 11 mm slab through the pin wall and threads (26 mm wall, 2 mm teeth) on T3, or a 0.04x scale model on D40",
+    section_suggestion="not a resolution piece: print/pin-wall-slab-11mm, a full-size 26 x 11 x 108 mm slab through the pin "
+                       "wall and threads (26 mm wall, 2 mm teeth) on T3, or a 0.04x scale model on D40",
     print_note="""
 The plug is 500 mm across and 378 mm tall, a WAAM part. On FT-1 it is only useful as a scale model (0.04x fits the D40
 bed) or a full-size slab through the threaded pin wall; its point is the WAAM near-net shape plus machining route,
