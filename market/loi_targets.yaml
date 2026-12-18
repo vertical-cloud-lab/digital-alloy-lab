@@ -137,8 +137,12 @@ targets:
       LPBF shear-coax injector face core (36 mm, 12 coax elements, 0.35 mm annular gaps), modeled on NASA MSFC's 1.2K
       lbf LOX/GH2 PC020 injector
     letter_volume_hint: >-
-      About 2,500 printed parts integrated into engines and hot-fire tested (2024): https://3dprint.com/307910/hypersonic-heats-up-ceo-joe-laurienti-on-the-success-of-ursa-majors-3d-printed-engine/
-      ; more than 200 engines ordered by Phantom Space (2022): https://techcrunch.com/2022/05/04/ursa-major-lands-order-for-200-rocket-engines-from-phantom-space
+      About 2,500 printed parts integrated into engines and hot-fire tested (2024):
+      https://3dprint.com/307910/hypersonic-heats-up-ceo-joe-laurienti-on-the-success-of-ursa-majors-3d-printed-engine/
+      ; more than 200 engines ordered by Phantom Space (2022):
+      https://techcrunch.com/2022/05/04/ursa-major-lands-order-for-200-rocket-engines-from-phantom-space ; more than
+      5,500 ground tests and 140,000 s of testing, and engines on more than a dozen hypersonic missions (Aug 2026):
+      https://ursamajor.com/media/press-release/ursa-major-to-go-public/
     letter_qualification_route: >-
       CT and water cold-flow of printed elements, then subscale hot-fire on Ursa Major's Colorado stands; NASA-STD-6030
       part classification as the reference
