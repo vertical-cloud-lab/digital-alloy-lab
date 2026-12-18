@@ -491,9 +491,9 @@ Sources: [S1](https://www.aftc.af.mil/News/Article/3129652/building-upon-success
 
 [<img src="purdue-pari-full-scale-am-scramjet/render.png" width="640" alt="render of purdue-pari-full-scale-am-scramjet">](purdue-pari-full-scale-am-scramjet/RECONSTRUCTION.md)
 
-**Grade D** · Metal additive manufacturing (process not stated) [S1] · IN718 · 1200 × 230 × 230 mm · FT-1: 0.048x on T3 · status: tested; ground hot-fire tests in 2024 [S1] · [`purdue-pari-full-scale-am-scramjet/`](purdue-pari-full-scale-am-scramjet/RECONSTRUCTION.md)
+**Grade D** · Laser powder bed fusion [S2] · IN718 · 1200 × 230 × 230 mm · FT-1: 0.048x on T3 · status: tested; ground hot-fire tests in 2024 [S1] · [`purdue-pari-full-scale-am-scramjet/`](purdue-pari-full-scale-am-scramjet/RECONSTRUCTION.md)
 
-Sources: [S1](https://www.purdue.edu/research/features/stories/pari-students-successfully-test-full-scale-additively-manufactured-scramjet/) PARI students successfully test full-scale, additively manufactured scramjet
+Sources: [S1](https://www.purdue.edu/research/features/stories/pari-students-successfully-test-full-scale-additively-manufactured-scramjet/) PARI students successfully test full-scale, additively manufactured scramjet · [S2](https://www.purdue.edu/research/features/stories/scramjet-prototype-tests-purdue-hypersonics-additive-manufacturing-capabilities/) Scramjet prototype tests Purdue hypersonics additive-manufacturing capabilities
 
 ### Fuel injector for Purdue Zucrow Laboratories' hypersonic ground-test combustor, printed in Hastelloy X
 

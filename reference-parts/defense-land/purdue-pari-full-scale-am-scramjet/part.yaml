@@ -1,7 +1,7 @@
 slug: purdue-pari-full-scale-am-scramjet
 part: Full-scale AM scramjet test article (Purdue PARI HAMTC), envelope only
 catalog_id: purdue-pari-full-scale-am-scramjet
-generated_utc: '2026-12-17T22:11:33Z'
+generated_utc: '2026-12-18T13:57:20Z'
 fidelity:
   grade: D
   reason: 'only the end flange and bore are seen (end-on, in a copyrighted press photo scaled from a person, about
@@ -10,7 +10,8 @@ fidelity:
     and are not drawn. Useful for size, mass and print behavior only.'
   scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
     dimension; D envelope or plausible shape
-process: Metal AM (process and alloy not published; LPBF in a nickel superalloy assumed)
+process: Laser powder bed fusion on a GE Concept Laser X Line 2000R at PARI (S2); alloy not published (a nickel
+  superalloy assumed)
 material: IN718
 sources:
   S1:
@@ -24,6 +25,17 @@ sources:
       Mach 5 with heater air above 2,000 F, fired several times and undamaged. Lead photo (800 x 533 px): the engine
       on the Zucrow test stand seen end-on, a flanged round duct ringed by fuel and instrument lines, with a researcher''s
       hands on it for scale'
+  S2:
+    title: Scramjet prototype tests Purdue hypersonics additive-manufacturing capabilities
+    org: Purdue University
+    date: '2024-03-15'
+    url: https://www.purdue.edu/research/features/stories/scramjet-prototype-tests-purdue-hypersonics-additive-manufacturing-capabilities/
+    license: copyrighted, cited only
+    used_for: 'the printer and process: ''This effort is accomplished with the GE Concept Laser X Line 2000R, a
+      printer used for large-scale metal manufacturing. The X Line 2000R employs a process called laser-powder bed
+      fusion''; its large capacity means ''fewer parts are required to build the engine''. One of five projects
+      funded by the OSD Manufacturing Science and Technology Program, with NSWC Crane and NSTXL S2MARTS. No alloy
+      or dimension'
 dimensions:
   flange_od:
     value: 230.0

@@ -21,6 +21,15 @@ S = [
            "with heater air above 2,000 F, fired several times and undamaged. Lead photo (800 x 533 px): the engine on "
            "the Zucrow test stand seen end-on, a flanged round duct ringed by fuel and instrument lines, with a "
            "researcher's hands on it for scale"),
+    Source("S2", "Scramjet prototype tests Purdue hypersonics additive-manufacturing capabilities", "Purdue University",
+           "2024-03-15",
+           "https://www.purdue.edu/research/features/stories/scramjet-prototype-tests-purdue-hypersonics-additive-manufacturing-capabilities/",
+           "copyrighted, cited only",
+           "the printer and process: 'This effort is accomplished with the GE Concept Laser X Line 2000R, a printer "
+           "used for large-scale metal manufacturing. The X Line 2000R employs a process called laser-powder bed "
+           "fusion'; its large capacity means 'fewer parts are required to build the engine'. One of five projects "
+           "funded by the OSD Manufacturing Science and Technology Program, with NSWC Crane and NSTXL S2MARTS. No "
+           "alloy or dimension"),
 ]
 # S1 lead photo: the end flange is about 115 px across and its bore about 85 px; the researcher's hand beside it is
 # about 45 px across the knuckles (an adult hand is about 85 mm, est.) and his head about 70 px wide (about 155 mm,
@@ -58,7 +67,7 @@ part = Part(
     slug="purdue-pari-full-scale-am-scramjet",
     name="Full-scale AM scramjet test article (Purdue PARI HAMTC), envelope only",
     catalog_id="purdue-pari-full-scale-am-scramjet", material="IN718",
-    process="Metal AM (process and alloy not published; LPBF in a nickel superalloy assumed)",
+    process="Laser powder bed fusion on a GE Concept Laser X Line 2000R at PARI (S2); alloy not published (a nickel superalloy assumed)",
     grade="D",
     grade_reason="only the end flange and bore are seen (end-on, in a copyrighted press photo scaled from a person, "
                  "about +-25 %); the length is an estimate for an X-51A-class direct-connect engine. The flowpath is "
