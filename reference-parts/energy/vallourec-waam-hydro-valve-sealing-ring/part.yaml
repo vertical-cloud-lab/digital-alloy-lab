@@ -1,0 +1,132 @@
+slug: vallourec-waam-hydro-valve-sealing-ring
+part: Vallourec WAAM sealing ring for a hydroelectric valve, 13Cr-4Ni, 900 mm
+catalog_id: vallourec-waam-hydro-valve-sealing-ring
+generated_utc: '2026-12-18T10:07:32Z'
+fidelity:
+  grade: C
+  reason: 'The 900 mm diameter and the alloy are stated (S1); the bore (791 mm) and the axial width (68 mm) are
+    read from S1''s photo of the machined ring, scaled to the stated diameter, with the ring''s turn (59 deg) solved
+    from its outer and bore outlines. The groove is as seen; its depth and the chamfers are plausible. The stated
+    180 kg does not match: the measured ring weighs about 74 kg, so the 180 kg may be the as-printed blank or another
+    ring of the series.'
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: WAAM (wire-arc DED), machined
+material: 13Cr-4Ni (CA6NM)
+sources:
+  S1:
+    title: 'Additive manufacturing solutions (WAAM part examples: sealing ring)'
+    org: Vallourec
+    date: c. 2024
+    url: https://solutions.vallourec.com/oil-gas/octg/products/additive-manufacturing-solutions
+    license: copyrighted, cited only
+    used_for: '''Sealing ring for hydroelectric valve'', dimensions 900 mm diameter, weight 180 kg, grade 13Cr-4Ni,
+      made by WAAM; one studio photo (1536 x 1152 px) of the machined ring standing on edge and turned about 59
+      deg from the camera: outer extent 836 px tall and 485 px wide, the bore 735 px tall and 325 px wide, a groove
+      about 13 px wide around the outer face, a chamfer or step at the inner edge and a few small holes on the outer
+      face'
+dimensions:
+  od:
+    value: 900.0
+    unit: mm
+    source: 'S1 (stated: 900 mm diameter; 836 px tall in the photo)'
+    uncertainty: +-3
+  id:
+    value: 791.0
+    unit: mm
+    source: 'S1 photo: the bore is 735 px tall (top and bottom bands 47 to 57 px)'
+    uncertainty: +-3 %
+  width:
+    value: 68.0
+    unit: mm
+    source: 'S1 photo: from the outer and bore widths (485 and 325 px) of a ring turned 59 deg: (OD + ID) cos t
+      = 872 mm and (OD - ID) cos t + 2 w sin t = 172 mm'
+    uncertainty: +-15 %
+  groove_w:
+    value: 14.0
+    unit: mm
+    source: 'S1 photo: about 13 px across the outer face'
+    uncertainty: +-4
+  groove_z:
+    value: 26.0
+    unit: mm
+    source: 'S1 photo: the groove sits a little off center, about 0.4 of the width from one face'
+    uncertainty: +-8
+  groove_d:
+    value: 5.0
+    unit: mm
+    source: 'plausible: depth not visible'
+    uncertainty: +-3
+  inner_chamfer:
+    value: 6.0
+    unit: mm
+    source: S1 photo shows a chamfer or step at the inner edge; size plausible
+    uncertainty: +-3
+  edge_chamfer:
+    value: 2.0
+    unit: mm
+    source: plausible
+    uncertainty: +-1
+  mass_kg:
+    value: 180.0
+    unit: kg
+    source: S1 (stated); the measured ring weighs about 74 kg in 13Cr-4Ni, so this may be the as-printed weight
+      or a different ring
+    uncertainty: unknown
+plausible_features:
+- a plain rectangular section with one outer groove 5 mm deep (the seal face profile is not visible)
+- a 6 mm inner chamfer and 2 mm edge chamfers
+- no holes (the photo shows a few small ones on the outer face)
+pins_down:
+- a sealing ring for a hydroelectric valve, 900 mm diameter, 13Cr-4Ni, made by WAAM (S1)
+- 'a narrow machined ring: bore about 791 mm, about 68 mm wide, with a groove around the outer face (S1 photo)'
+still_guessed:
+- the seal-face profile and any seal seats
+- the groove depth
+- the holes
+- why the stated mass is 2.4 times the measured ring's
+model:
+  bbox_mm:
+  - 899.441
+  - 899.72
+  - 68.0
+  volume_mm3: 9585890.4
+  valid_solid: true
+  mass_g_in_original_material: 73811.4
+  mass_g_in_AlSi10Mg: 25594.3
+  stl_triangles: 1512
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.0523
+      up_axis: z
+      turn_deg: 10.0
+      footprint_mm:
+      - 899.72
+      - 899.44
+      height_mm: 68.0
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.0398
+      up_axis: z
+      footprint_dia_mm: 900.0
+      height_mm: 68.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.0231
+      up_axis: z
+      footprint_dia_mm: 900.0
+      height_mm: 68.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: T3 (112 x 51 mm, 11 mm tall)
+  best_scale: 0.0523
+  fine_features:
+  - none flagged
+  verdict: does not fit full size; best is 0.0523x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section)
+files:
+  step: vallourec-waam-hydro-valve-sealing-ring.step
+  stl: vallourec-waam-hydro-valve-sealing-ring.stl
+  render: render.png
+section_suggestion: an 11 mm thick radial slice of the 55 x 68 mm section at 0.65x on T3 (36 x 44 mm)

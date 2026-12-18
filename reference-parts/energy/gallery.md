@@ -1,8 +1,8 @@
 # Gallery: CAD reconstructions of real energy-sector metal-AM parts
 
-64 reconstructions of the 64 parts in [`catalog.md`](catalog.md) (issue 578). Each render is our own CadQuery model (isometric view and half section, cut faces orange), not a photo of the part. Click a render for the part's `RECONSTRUCTION.md`: sources, method, every dimension with its source and uncertainty, and how to print it on FT-1.
+66 reconstructions of the 66 parts in [`catalog.md`](catalog.md) (issue 578). Each render is our own CadQuery model (isometric view and half section, cut faces orange), not a photo of the part. Click a render for the part's `RECONSTRUCTION.md`: sources, method, every dimension with its source and uncertainty, and how to print it on FT-1.
 
-**Fidelity grades:** A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known dimension; D envelope or plausible shape. Counts: A 0, B 6, C 11, D 47.
+**Fidelity grades:** A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known dimension; D envelope or plausible shape. Counts: A 0, B 6, C 13, D 47.
 
 **FT-1:** 2 fit a bed at full size; the rest list the largest scale that fits and a full-size section that does (beds: T3 plate 112 × 51 mm with 11 mm builds, Ø40 plate with 15 mm builds, Ø25 sleeve; 2 mm margin assumed).
 
@@ -352,7 +352,15 @@ Sources: [S1](https://doi.org/10.1039/C8RA03194K) A review on additive manufactu
 
 ## Subsea
 
-2 parts.
+3 parts.
+
+### Vallourec WAAM pipeline anchor flange, X65, 2,500 x 470 mm, 330 kg
+
+[<img src="vallourec-waam-pipeline-anchor-flange/render.png" width="640" alt="render of vallourec-waam-pipeline-anchor-flange">](vallourec-waam-pipeline-anchor-flange/RECONSTRUCTION.md)
+
+**Grade C** · WAAM · Steel X65 · 2500 × 469 × 470 mm · FT-1: 0.024x on T3 · status: example part (no installation reported) · [`vallourec-waam-pipeline-anchor-flange/`](vallourec-waam-pipeline-anchor-flange/RECONSTRUCTION.md)
+
+Sources: [S1](https://solutions.vallourec.com/oil-gas/octg/products/additive-manufacturing-solutions) Additive manufacturing solutions (WAAM part examples: anchor flange) · [S2](https://www.vallourec.com/app/uploads/sites/2/2024/07/Vallourec_Additive_Manufacturing_Brochure.pdf) Vallourec WAAM brochure and success stories (material families and part examples)
 
 ### Aker Solutions / Aker BP printed subsea tubing hanger protector (recycled steel powder, DNV-ST-B203)
 
@@ -494,7 +502,7 @@ Sources: [S1](https://doi.org/10.2172/1888139) Geothermal additive manufacturing
 
 ## Hydropower
 
-3 parts.
+4 parts.
 
 ### EPRI/SRP wicket gate: wire-arc DED leaf printed onto a forged 316L bar (replaces a CF3M casting)
 
@@ -503,6 +511,14 @@ Sources: [S1](https://doi.org/10.2172/1888139) Geothermal additive manufacturing
 **Grade C** · Wire arc DED, convergent with forged bar · 316L · 1309 × 122 × 457 mm · FT-1: 0.084x on T3 · status: installed (2025 outage; article February 2026) · [`epri-srp-convergent-ded-wicket-gate/`](epri-srp-convergent-ded-wicket-gate/RECONSTRUCTION.md)
 
 Sources: [S1](https://3dprint.com/324049/how-epris-convergent-approach-proves-the-potential-of-large-area-ded-3d-printing/) How EPRI's convergent approach proves the potential of large-area DED 3D printing
+
+### Vallourec WAAM sealing ring for a hydroelectric valve, 13Cr-4Ni, 900 mm
+
+[<img src="vallourec-waam-hydro-valve-sealing-ring/render.png" width="640" alt="render of vallourec-waam-hydro-valve-sealing-ring">](vallourec-waam-hydro-valve-sealing-ring/RECONSTRUCTION.md)
+
+**Grade C** · WAAM · 13Cr-4Ni (CA6NM) · 899 × 900 × 68 mm · FT-1: 0.052x on T3 · status: example part (no installation reported) · [`vallourec-waam-hydro-valve-sealing-ring/`](vallourec-waam-hydro-valve-sealing-ring/RECONSTRUCTION.md)
+
+Sources: [S1](https://solutions.vallourec.com/oil-gas/octg/products/additive-manufacturing-solutions) Additive manufacturing solutions (WAAM part examples: sealing ring)
 
 ### Andritz MicroGuss Pelton runner for Sy-Sima, 5,020 mm (WAAM buckets on a forged disc)
 
