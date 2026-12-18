@@ -45,6 +45,11 @@ SECTIONS = {
          "a 20 mm arc of the bobbin at the loop's long side, full size: the 5 mm web, both 5 x 10 mm channels and the 3 mm "
          "separator; print it on its inner face so the channels open upward, in AlSi10Mg like the original"),
     ],
+    "uiuc-limit-dmls-316l-ordered-foam-lithium-plate": [
+        ("af-lattice-36mm-11mm", "box", dict(x0=20.5, x1=56.5, y0=-18, y1=18, z0=1.5, z1=12.5), 1.0,
+         "a 36 x 36 mm piece of the Af zone, full size: 0.5 mm square struts at 3 mm pitch, three cells tall, on the top "
+         "1.5 mm of the base plate (11 mm in all, T3); print it base down, same alloy as FT-1's 316L"),
+    ],
     "kit-ebm-tungsten-armor-mockups": [
         ("roof-and-fins-11mm", "box", dict(x0=-29, x1=29, y0=-14, y1=14, z0=4.0, z1=15.0), 1.0,
          "the hypervapotron channel's roof with its 4 mm fins at 3 mm pitch and the channel side walls; print it "

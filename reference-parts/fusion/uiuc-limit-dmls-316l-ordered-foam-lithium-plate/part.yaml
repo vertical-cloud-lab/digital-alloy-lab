@@ -1,0 +1,159 @@
+slug: uiuc-limit-dmls-316l-ordered-foam-lithium-plate
+part: UIUC LiMIT-style liquid-lithium divertor plate with three DMLS 316L ordered foams (tri-fold foam plate, 60
+  x 120 mm; SLiDE e-beam tested to 6.8 MW/m2)
+catalog_id: uiuc-limit-dmls-316l-ordered-foam-lithium-plate
+generated_utc: '2026-12-18T07:55:03Z'
+fidelity:
+  grade: C
+  reason: plate size and the three lattices' strut sizes and pitches are stated in S1; foam height, zone layout,
+    base thickness and screw holes are scaled from S1 fig. 3 using the 120 mm plate length.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: LPBF
+material: 316L
+sources:
+  S1:
+    title: Structured large-pore foams improve thermal performance of LiMIT-style liquid lithium PFC (Nucl. Fusion
+      62, 016022; accepted manuscript OSTI 1846951)
+    org: University of Illinois Urbana-Champaign
+    date: '2022'
+    url: https://www.osti.gov/servlets/purl/1846951
+    license: accepted manuscript, cited only
+    used_for: 'sec. 2.1 and fig. 2: cubic lattices of square struts in 316L, Af 0.5 x 0.5 mm struts at 3 mm, Bf
+      1 x 1 mm at 3 mm, Cf 1 x 1 mm at 2 mm; DMLS by Protolabs on the standard-resolution 30 um printer, built corner
+      up at 45 degrees from each axis to avoid supports inside the foams; fig. 3 the tri-fold plate in the base
+      module, side view and close-up; sec. 2.3: 60 mm by 120 mm removable topside plates on a common base module;
+      sec. 3: 20 psi helium cooling, 0.02-0.07 T flow tests; e-beam to 300 mA, 6.8 MW/m2 peak held 5 s, bulk lithium
+      under 300 C, no dryout'
+  S2:
+    title: Doi link to the published article
+    org: IOP Publishing
+    date: '2022'
+    url: https://doi.org/10.1088/1741-4326/ac39f3
+    license: copyrighted, cited only
+    used_for: the published version of S1
+dimensions:
+  plate_l:
+    value: 120.0
+    unit: mm
+    source: 'S1 sec. 2.3: 60 mm by 120 mm removable topside plates'
+    uncertainty: +-0
+  plate_w:
+    value: 60.0
+    unit: mm
+    source: 'S1 sec. 2.3: 60 mm wide'
+    uncertainty: +-0
+  base_t:
+    value: 3.0
+    unit: mm
+    source: 'est.: base plate under the foams (S1 fig. 3 side view, scaled from the 120 mm length)'
+    uncertainty: +-1.5
+  foam_h:
+    value: 9.5
+    unit: mm
+    source: 'est.: foam height above the base, about three 3 mm cells (S1 fig. 3 side view)'
+    uncertainty: +-3
+  zone_l:
+    value: 37.0
+    unit: mm
+    source: 'est.: length of each of the three foam zones along the plate (S1 fig. 3)'
+    uncertainty: +-3
+  zone_w:
+    value: 50.0
+    unit: mm
+    source: 'est.: width of the foam zones, leaving margins for the screws (S1 fig. 3)'
+    uncertainty: +-4
+  af_s:
+    value: 0.5
+    unit: mm
+    source: 'S1 fig. 2: case Af, 0.5 x 0.5 mm struts'
+    uncertainty: +-0
+  af_p:
+    value: 3.0
+    unit: mm
+    source: 'S1 fig. 2: case Af, 3 mm lattice dimension'
+    uncertainty: +-0
+  bf_s:
+    value: 1.0
+    unit: mm
+    source: 'S1 fig. 2: case Bf, 1 x 1 mm struts'
+    uncertainty: +-0
+  bf_p:
+    value: 3.0
+    unit: mm
+    source: 'S1 fig. 2: case Bf, 3 mm lattice dimension'
+    uncertainty: +-0
+  cf_s:
+    value: 1.0
+    unit: mm
+    source: 'S1 fig. 2: case Cf, 1 x 1 mm struts'
+    uncertainty: +-0
+  cf_p:
+    value: 2.0
+    unit: mm
+    source: 'S1 fig. 2: case Cf, 2 mm lattice dimension'
+    uncertainty: +-0
+  screw_d:
+    value: 3.4
+    unit: mm
+    source: 'est.: four screw holes at the zone boundaries holding the plate to the base module (S1 fig. 3)'
+    uncertainty: +-1
+plausible_features:
+- three equal zones in the order Cf, Bf, Af along the plate (S1 fig. 3)
+- foam height about 9.5 mm
+- four screw holes at the zone boundaries
+- 3 mm base plate
+pins_down:
+- 60 mm x 120 mm removable topside plate (S1)
+- Af 0.5 mm struts at 3 mm; Bf 1 mm at 3 mm; Cf 1 mm at 2 mm; cubic lattices of square struts in 316L (S1)
+- DMLS by Protolabs, 30 um layers, built corner up at 45 degrees without supports inside the foams (S1)
+- 6.8 MW/m2 peak in SLiDE with no dryout (S1)
+still_guessed:
+- foam height and how the lattice meets the base
+- zone boundaries and screw positions
+model:
+  bbox_mm:
+  - 120.0
+  - 60.0
+  - 13.0
+  volume_mm3: 39156.9
+  valid_solid: true
+  mass_g_in_original_material: 311.3
+  mass_g_in_AlSi10Mg: 104.5
+  stl_triangles: 83452
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.7833
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 120.0
+      - 60.0
+      height_mm: 13.0
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.2668
+      up_axis: z
+      footprint_dia_mm: 134.16
+      height_mm: 13.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.1733
+      up_axis: y
+      footprint_dia_mm: 120.04
+      height_mm: 60.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: T3 (112 x 51 mm, 11 mm tall)
+  best_scale: 0.7833
+  fine_features:
+  - 'smallest wall 0.392 mm at 0.783 scale: near FT-1''s resolution (< 0.4 mm, est.)'
+  - 'smallest channel/hole 0.783 mm at 0.783 scale: near FT-1''s resolution (< 0.8 mm, est.)'
+  verdict: does not fit full size; best is 0.783x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section)
+files:
+  step: uiuc-limit-dmls-316l-ordered-foam-lithium-plate.step
+  stl: uiuc-limit-dmls-316l-ordered-foam-lithium-plate.stl
+  render: render.png
+section_suggestion: a 36 x 36 mm piece of the Af lattice (0.5 mm struts at 3 mm) with its base
