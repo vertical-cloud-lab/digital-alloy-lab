@@ -163,6 +163,11 @@ SECTIONS = {
          "an 11 mm slab at full size through the top 108 mm of the pin, lying on its side: the 26 mm wall with its "
          "photo-scaled 7.9 mm-pitch thread teeth (2 mm deep, plausible); checks the thread form, not FT-1's limit"),
     ],
+    "vallourec-dnv-gl-jip-waam-circulating-head": [
+        ("cone-wall-slab-11mm", "box", dict(x0=770, x1=878, y0=-5.5, y1=5.5, z0=49, z1=96), 1.0,
+         "an 11 mm axial slab at full size, lying on its side: the outer cone from the 83 mm neck up to the 190 mm body, "
+         "the bore's step inside it and 51 mm of the 20 mm body wall (bore plausible)"),
+    ],
     "waam-subsea-flange-otc-32364": [
         ("groove-slab-11mm", "box", dict(x0=138, x1=246, y0=-5.5, y1=5.5, z0=0, z1=47), 1.0,
          "an 11 mm radial slab at full size, lying on its side: the bore edge, the raised face with its step, the BX-158 "

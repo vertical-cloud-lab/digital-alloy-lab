@@ -1,7 +1,7 @@
 slug: vallourec-dnv-gl-jip-waam-circulating-head
 part: Vallourec WAAM circulating head, DNV GL AM JIP demonstrator (about 1.2 m, tested to 9,000 psi)
 catalog_id: vallourec-dnv-gl-jip-waam-circulating-head
-generated_utc: '2026-12-18T09:56:42Z'
+generated_utc: '2026-12-18T11:54:17Z'
 fidelity:
   grade: C
   reason: The outer profile (collar, shoulder, slender body, cone and large body) is measured from the paper's one
@@ -192,5 +192,5 @@ files:
   step: vallourec-dnv-gl-jip-waam-circulating-head.step
   stl: vallourec-dnv-gl-jip-waam-circulating-head.stl
   render: render.png
-section_suggestion: an axial slab 11 mm thick across the cone and large-body wall (the step from the 83 mm neck
-  to the 190 mm body), full size on T3
+section_suggestion: print/cone-wall-slab-11mm, an axial slab 11 mm thick across the cone and large-body wall (the
+  step from the 83 mm neck to the 190 mm body), 105 x 11 x 46 mm, full size on T3

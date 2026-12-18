@@ -77,7 +77,7 @@ No third-party image that is not public domain or openly licensed is committed; 
   - D40 (39.8 mm, 15 mm tall): largest scale 0.0324 (up axis z, height 190.3 mm)
   - D25 (24.8 mm, 15 mm tall): largest scale 0.0188 (up axis z, height 190.3 mm)
 - Fine features: none flagged
-- Full-size section that fits: an axial slab 11 mm thick across the cone and large-body wall (the step from the 83 mm neck to the 190 mm body), full size on T3
+- Full-size section that fits: print/cone-wall-slab-11mm, an axial slab 11 mm thick across the cone and large-body wall (the step from the 83 mm neck to the 190 mm body), 105 x 11 x 46 mm, full size on T3
 
 ## Printing it on FT-1
 

@@ -115,7 +115,8 @@ part = Part(
    tapers from 190 to 180 mm stand in for them, with annular saw-teeth for threads. A 50 mm bore runs through the small
    end and slender body and opens to 150 mm in the large body and pin.
 """,
-    section_suggestion="an axial slab 11 mm thick across the cone and large-body wall (the step from the 83 mm neck to the 190 mm body), full size on T3",
+    section_suggestion="print/cone-wall-slab-11mm, an axial slab 11 mm thick across the cone and large-body wall (the step "
+                       "from the 83 mm neck to the 190 mm body), 105 x 11 x 46 mm, full size on T3",
     print_note="""
 The head is about 1.1 m long without its protectors and 190 mm across the large body, so FT-1 can only take a coupon: an
 axial slab 11 mm thick through the wall at the cone, which shows the steep neck-to-body step. It is a WAAM part with no
