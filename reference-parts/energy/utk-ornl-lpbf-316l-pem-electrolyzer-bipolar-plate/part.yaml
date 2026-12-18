@@ -1,12 +1,14 @@
 slug: utk-ornl-lpbf-316l-pem-electrolyzer-bipolar-plate
 part: UTK/ORNL LPBF 316L PEM-electrolyzer cathode bipolar plate, parallel flow field, 5 cm2 active area
 catalog_id: utk-ornl-lpbf-316l-pem-electrolyzer-bipolar-plate
-generated_utc: '2026-12-18T03:07:24Z'
+generated_utc: '2026-12-18T08:23:47Z'
 fidelity:
-  grade: D
-  reason: S1 and S2 (read through the Edison answer) state the process, the alloy, the 5 cm2 active area and, for
-    the integrated plate, about 148 g; no dimensioned drawing was read. The plate outline, channel width and depth,
-    ports and bolt ring are estimates, with the plate thickness tuned to the stated mass.
+  grade: B
+  reason: S1 states the plate's size (60.7 x 60.7 x 5.4 mm), its 147.5 g and the 5 cm2 active area; S2 and S3 state
+    1 mm wide, 1 mm deep channels. The flow-field layout and the four holes are measured from the plate photos in
+    S2 and S3, scaled to the stated plate width. The photos show 13-14 channels at about 1.57 mm pitch, finer than
+    the stated land widths (1.5 mm in S2, 1 mm in S3) allow; the model follows the photos for the count and pitch
+    and the text for the channel width, so its lands are 0.57 mm.
   scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
     dimension; D envelope or plausible shape
 process: LPBF (Renishaw AM250)
@@ -15,23 +17,34 @@ sources:
   S1:
     title: Additive manufactured bipolar plate for high-efficiency hydrogen production in proton exchange membrane
       electrolyzer cells (Yang et al.)
-    org: Int. J. Hydrogen Energy 42:14734-14740
+    org: Int. J. Hydrogen Energy 42:14734-14740 (accepted manuscript OSTI 1361233)
     date: '2017'
     url: https://doi.org/10.1016/j.ijhydene.2017.04.100
     license: copyrighted, cited only
-    used_for: '316L LPBF cathode plate on a Renishaw AM250 (200 W, 50 um layers), 5 cm2 active area, 80 C test:
-      2.0 A/cm2 at 1.779 V, 83.4%; milled, polished, ultrasonically cleaned; read through the Edison literature
-      answer'
+    used_for: polished AM plate 147.5 g and 5.4 x 60.7 x 60.7 mm, against 21.0 x 76.2 x 76.2 mm for the graphite
+      plate and copper distributor it replaces; 5 cm2 active area; cell clamped by eight 1/4-20 bolts through the
+      end plates, not the AM plate; 316L on a Renishaw AM250 (200 W, 50 um layers); 2.0 A/cm2 at 1.779 V, 83.4 %
+      at 80 C
   S2:
-    title: Development of water electrolyzers with additive manufacturing for efficient and low-cost energy conversion
-      and storage (dissertation)
-    org: University of Tennessee (as cited by the Edison answer)
+    title: Fully printed and integrated electrolyzer cells with additive manufacturing for high-efficiency water
+      splitting (Yang et al.)
+    org: Applied Energy 215 (accepted manuscript OSTI 1424892)
     date: '2018'
-    url: ''
+    url: https://doi.org/10.1016/j.apenergy.2018.02.001
     license: copyrighted, cited only
-    used_for: integrated plate (plate, pin flow field, LGDL, gasket and current distributor in one part), about
-      148 g, 86.48%; three plates in about 1.6 h
+    used_for: plates 0.5 x 6.0 x 6.0 cm with a 5 cm2 active area; parallel channels 1 mm wide, lands 1.5 mm wide
+      and 1 mm high; pin and integrated pin + LGDL variants, about 148 g each, three plates in about 1.6 h; Fig.
+      3 photos of the polished plates (20 mm scale bar)
   S3:
+    title: Bipolar plate development with additive manufacturing and protective coating for durable and high-efficiency
+      hydrogen production (Yang et al.)
+    org: Journal of Power Sources (accepted manuscript OSTI 1458817)
+    date: '2018'
+    url: https://doi.org/10.1016/j.jpowsour.2018.06.078
+    license: copyrighted, cited only
+    used_for: the same 0.5 x 6.0 x 6.0 cm plate, 5 cm2; channels 1 mm wide, lands 1 mm wide and 1 mm high; Fig.
+      3 photos of the as-printed, polished and gold-coated plate (1 cm scale bars)
+  S4:
     title: 'Edison literature search: hydrogen, fuel cells, electrolyzers, CSP and compact heat exchangers'
     org: this repository, edison/hydrogen-fuelcells-csp-hx/answer.md
     date: '2026-12-17'
@@ -39,109 +52,139 @@ sources:
     license: search summary (ours)
     used_for: summary
 dimensions:
-  active_area:
-    value: 5.0
-    unit: cm2
-    source: S1 (stated)
-    uncertainty: '0'
-  field_side:
-    value: 22.4
-    unit: mm
-    source: 'S1: 5 cm2 active area taken as a square (sqrt(5) = 2.24 cm)'
-    uncertainty: +-2
   plate_w:
-    value: 60.0
+    value: 60.7
     unit: mm
-    source: 'est.: 5 cm2 cell hardware with a bolt ring'
-    uncertainty: +-10
+    source: 'S1 (stated: 5.4 x 60.7 x 60.7 mm; S2 and S3 round it to 6.0 cm)'
+    uncertainty: +-0.3
   plate_t:
     value: 5.4
     unit: mm
-    source: 'est.: tuned so the plate lands near S2''s 148 g (that mass is for the integrated design)'
-    uncertainty: +-1.5
+    source: S1 (stated; S2 and S3 give 0.5 cm)
+    uncertainty: +-0.2
+  mass:
+    value: 147.5
+    unit: g
+    source: S1 (stated, polished plate)
+    uncertainty: +-1
+  active_area:
+    value: 5.0
+    unit: cm2
+    source: S1, S2, S3 (stated)
+    uncertainty: '0'
   chan_w:
     value: 1.0
     unit: mm
-    source: 'plausible: typical parallel-channel plate'
-    uncertainty: +-0.4
+    source: 'S2, S3 (stated: channels 1 mm wide)'
+    uncertainty: +-0.2
   chan_d:
     value: 1.0
     unit: mm
-    source: plausible
-    uncertainty: +-0.4
+    source: 'S2, S3 (stated: lands 1 mm high)'
+    uncertainty: +-0.1
+  n_chan:
+    value: 14
+    unit: count
+    source: S2 Fig. 3d and S3 Fig. 3b (13-14 channels counted in photos of the parallel plate); the stated 1.5 mm
+      lands (S2) would allow only about 9 in the field
+    uncertainty: +-1
   chan_pitch:
-    value: 2.0
+    value: 1.57
     unit: mm
-    source: plausible (1 mm channel, 1 mm land)
-    uncertainty: +-0.5
-  port_dia:
-    value: 4.0
+    source: S3 Fig. 3b (14 channels and 13 lands over 161 px, scaled to the 60.7 mm plate; the 1 cm bar gives 1.80
+      mm); S2 Fig. 3d gives 1.5-1.6 mm. The stated widths give 2.0-2.5 mm
+    uncertainty: +-0.15
+  field:
+    value: 21.5
     unit: mm
-    source: est.
+    source: S2 Fig. 3, S3 Fig. 3 (field about 21-22 mm square, scaled to the 60.7 mm plate; 5 cm2)
     uncertainty: +-1
-  bolt_dia:
-    value: 4.5
+  slot_w:
+    value: 1.3
     unit: mm
-    source: est.
+    source: S2 Fig. 3 (inlet and outlet distribution slots along two edges of the field)
+    uncertainty: +-0.3
+  slot_ext:
+    value: 5.0
+    unit: mm
+    source: 'S2 Fig. 3 (each slot runs about 5 mm past the field, one down and one up: a Z layout)'
+    uncertainty: +-1.5
+  hole_d:
+    value: 3.0
+    unit: mm
+    source: S2 Fig. 3e (four holes at the edge midpoints, about 3.0 mm; S3 gives about 3.3 mm)
+    uncertainty: +-0.4
+  hole_in:
+    value: 5.0
+    unit: mm
+    source: S2 Fig. 3e (hole centers about 5 mm in from the edges, a 50 mm diamond)
     uncertainty: +-1
+  port_d:
+    value: 1.3
+    unit: mm
+    source: 'plausible: a through-hole at the far end of each slot; the papers show no port'
+    uncertainty: unknown
+  model_mass:
+    value: 154.7
+    unit: g
+    source: 'computed: the model in 316L at 7.99 g/cm3 (S1 states 147.5 g for the polished plate)'
+    uncertainty: '-'
 plausible_features:
-- 60 mm square plate with six bolt holes
-- 11 parallel channels 1.0 mm wide and 1.0 mm deep on a 2.0 mm pitch
-- header and feed grooves to two 4 mm ports
-- plate thickness tuned to 148 g (the integrated plate's stated mass, not this plain plate's)
+- a 1.3 mm through-port at the far end of each slot (the papers show none)
+- square field and slots with sharp corners
 pins_down:
-- 316L LPBF on a Renishaw AM250, 200 W, 50 um layers (S1)
-- 5 cm2 active area (S1)
-- integrated plate about 148 g, replacing plate, LGDL, gasket and current distributor (S2)
-- 2.0 A/cm2 at 1.779 V, 83.4% efficiency at 80 C (S1)
+- 60.7 x 60.7 x 5.4 mm and 147.5 g polished, replacing a 21.0 x 76.2 x 76.2 mm graphite plate and copper distributor
+  (S1)
+- 5 cm2 active area; channels 1 mm wide and 1 mm deep (S1, S2, S3)
+- about 14 parallel channels at about 1.57 mm pitch in a field about 21.5 mm square, fed by Z-type edge slots; four
+  holes of about 3 mm at the edge midpoints, 5 mm in (S2, S3 photos)
+- 316L on a Renishaw AM250, 200 W, 50 um layers; 2.0 A/cm2 at 1.779 V, 83.4 % at 80 C (S1)
 still_guessed:
-- plate outline and thickness
-- channel count, width, depth and land
-- port and bolt layout
-- whether the real field is serpentine or parallel at this pitch
+- the split between channel and land at the photographed pitch
+- the ports
+- the back face
 model:
   bbox_mm:
-  - 60.0
-  - 60.0
+  - 60.7
+  - 60.7
   - 5.4
-  volume_mm3: 18391.8
+  volume_mm3: 19362.2
   valid_solid: true
-  mass_g_in_original_material: 146.2
-  mass_g_in_AlSi10Mg: 49.1
-  stl_triangles: 2312
+  mass_g_in_original_material: 153.9
+  mass_g_in_AlSi10Mg: 51.7
+  stl_triangles: 1792
 ft1:
   beds:
     T3 (112 x 51 mm, 11 mm tall):
-      scale: 0.7833
+      scale: 0.7743
       up_axis: z
       turn_deg: 0.0
       footprint_mm:
-      - 60.0
-      - 60.0
+      - 60.7
+      - 60.7
       height_mm: 5.4
       fits_full_size: false
     D40 (39.8 mm, 15 mm tall):
-      scale: 0.4219
+      scale: 0.417
       up_axis: z
-      footprint_dia_mm: 84.85
+      footprint_dia_mm: 85.84
       height_mm: 5.4
       fits_full_size: false
     D25 (24.8 mm, 15 mm tall):
-      scale: 0.25
+      scale: 0.2471
       up_axis: x
-      footprint_dia_mm: 60.24
-      height_mm: 60.0
+      footprint_dia_mm: 60.94
+      height_mm: 60.7
       fits_full_size: false
   margin_mm: 2.0
   fits_full_size_on: []
   best_bed: T3 (112 x 51 mm, 11 mm tall)
-  best_scale: 0.7833
+  best_scale: 0.7743
   fine_features:
-  - 'smallest channel/hole 0.783 mm at 0.783 scale: near FT-1''s resolution (< 0.8 mm, est.)'
-  verdict: does not fit full size; best is 0.783x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section)
+  - none flagged
+  verdict: does not fit full size; best is 0.774x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section)
 files:
   step: utk-ornl-lpbf-316l-pem-electrolyzer-bipolar-plate.step
   stl: utk-ornl-lpbf-316l-pem-electrolyzer-bipolar-plate.stl
   render: render.png
-section_suggestion: 'a 47 x 47 mm square through the flow field, full size, on the T3 plate (11 mm build height
-  not needed: 5.4 mm tall)'
+section_suggestion: a 46 mm square of the plate through the flow field and slots, full size on T3 (5.4 mm tall)

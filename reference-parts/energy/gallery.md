@@ -2,7 +2,7 @@
 
 63 reconstructions of the 63 parts in [`catalog.md`](catalog.md) (issue 578). Each render is our own CadQuery model (isometric view and half section, cut faces orange), not a photo of the part. Click a render for the part's `RECONSTRUCTION.md`: sources, method, every dimension with its source and uncertainty, and how to print it on FT-1.
 
-**Fidelity grades:** A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known dimension; D envelope or plausible shape. Counts: A 0, B 1, C 5, D 57.
+**Fidelity grades:** A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known dimension; D envelope or plausible shape. Counts: A 0, B 2, C 5, D 56.
 
 **FT-1:** 3 fit a bed at full size; the rest list the largest scale that fits and a full-size section that does (beds: T3 plate 112 × 51 mm with 11 mm builds, Ø40 plate with 15 mm builds, Ø25 sleeve; 2 mm margin assumed).
 
@@ -392,9 +392,9 @@ Sources: [S1](https://doi.org/10.1051/e3sconf/202566301012) AM enabled injection
 
 [<img src="utk-ornl-lpbf-316l-pem-electrolyzer-bipolar-plate/render.png" width="640" alt="render of utk-ornl-lpbf-316l-pem-electrolyzer-bipolar-plate">](utk-ornl-lpbf-316l-pem-electrolyzer-bipolar-plate/RECONSTRUCTION.md)
 
-**Grade D** · LPBF (SLM) · 316L · 60 × 60 × 5 mm · FT-1: 0.78x on T3 · status: prototype (cell tests 2017-2018) · [`utk-ornl-lpbf-316l-pem-electrolyzer-bipolar-plate/`](utk-ornl-lpbf-316l-pem-electrolyzer-bipolar-plate/RECONSTRUCTION.md)
+**Grade B** · LPBF (SLM) · 316L · 61 × 61 × 5 mm · FT-1: 0.77x on T3 · status: prototype (cell tests 2017-2018) · [`utk-ornl-lpbf-316l-pem-electrolyzer-bipolar-plate/`](utk-ornl-lpbf-316l-pem-electrolyzer-bipolar-plate/RECONSTRUCTION.md)
 
-Sources: [S1](https://doi.org/10.1016/j.ijhydene.2017.04.100) Additive manufactured bipolar plate for high-efficiency hydrogen production in proton exch · [S3](edison/hydrogen-fuelcells-csp-hx/answer.md) Edison literature search: hydrogen, fuel cells, electrolyzers, CSP and compact heat exchan
+Sources: [S1](https://doi.org/10.1016/j.ijhydene.2017.04.100) Additive manufactured bipolar plate for high-efficiency hydrogen production in proton exch · [S2](https://doi.org/10.1016/j.apenergy.2018.02.001) Fully printed and integrated electrolyzer cells with additive manufacturing for high-effic · [S3](https://doi.org/10.1016/j.jpowsour.2018.06.078) Bipolar plate development with additive manufacturing and protective coating for durable a · [S4](edison/hydrogen-fuelcells-csp-hx/answer.md) Edison literature search: hydrogen, fuel cells, electrolyzers, CSP and compact heat exchan
 
 
 ## Concentrated solar power
