@@ -549,8 +549,10 @@ def write_md(part: Part, rec: dict, here: Path):
     fit = rec["ft1"]
     L += ["", "## Model and FT-1", "",
           f"- Bounding box {m['bbox_mm'][0]:.1f} × {m['bbox_mm'][1]:.1f} × {m['bbox_mm'][2]:.1f} mm, volume "
-          f"{m['volume_mm3'] / 1000:.1f} cm³ ({m['mass_g_in_original_material']} g in {part.material} by handbook "
-          f"density; {m['mass_g_in_AlSi10Mg']} g in AlSi10Mg), valid solid: {m['valid_solid']}.",
+          f"{m['volume_mm3'] / 1000:.1f} cm³ ("
+          + (f"{m['mass_g_in_original_material']} g in {part.material} by handbook density"
+             if m['mass_g_in_original_material'] is not None else f"no handbook density for {part.material}")
+          + f"; {m['mass_g_in_AlSi10Mg']} g in AlSi10Mg), valid solid: {m['valid_solid']}.",
           f"- **FT-1:** {fit['verdict']}."]
     for bed, r in fit["beds"].items():
         L.append(f"  - {bed}: largest scale {r['scale']:.3g} (up axis {r['up_axis']}, height {r['height_mm']} mm)")
