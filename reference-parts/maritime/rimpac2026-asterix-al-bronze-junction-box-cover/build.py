@@ -87,10 +87,10 @@ part = Part(
     grade_reason="the outline and features are read from two SPEE3D photos (S2, S3); the size is scaled from the bolt heads (taken as M8) "
                  "and the fingers holding the cover, which agree within 15 %; the height, dome and walls are estimates.",
     plausible=["rim and ears 6 mm thick", "dome 24 mm tall, bowl 18 mm deep with a 6 mm top", "a 1.5 mm gasket seat",
-               "CuAl8 (C61000) as the density key: S1 says aluminium bronze, and SPEE3D's aluminum bronze is Al 7-8 %, Cu balance (S4)"],
+               "CuAl8 (C61000) as the density key: S1 says 'aluminium bronze', and SPEE3D's aluminum bronze is Al 7-8 %, Cu balance (S4)"],
     pins_down=["a round lid with two diagonal bolt ears, a flat rim, a domed center and a flat top boss (S2)",
                "a gasket ring near the rim and a bowl-shaped inside (S3)", "bolted to a bronze cable junction box with 8.8 hex bolts (S2, S3)",
-               "aluminium bronze, printed and machined ashore, installed on MV Asterix during RIMPAC 2026 (S1)"],
+               "aluminum bronze, printed and machined ashore, installed on MV Asterix during RIMPAC 2026 (S1)"],
     still_guessed=["diameter (+-10 %)", "height, dome profile and wall thickness", "gasket seat", "the alloy's exact grade"],
     min_wall=4.0, min_hole=9.0,
     section_axis="y", section_at=0.0, view=(0.6, -1, 1.0),

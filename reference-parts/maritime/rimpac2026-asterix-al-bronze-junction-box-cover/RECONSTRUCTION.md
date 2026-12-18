@@ -48,7 +48,7 @@ S2 shows the fitted cover head-on: the body circle is about 343 px across, the d
 - a round lid with two diagonal bolt ears, a flat rim, a domed center and a flat top boss (S2)
 - a gasket ring near the rim and a bowl-shaped inside (S3)
 - bolted to a bronze cable junction box with 8.8 hex bolts (S2, S3)
-- aluminium bronze, printed and machined ashore, installed on MV Asterix during RIMPAC 2026 (S1)
+- aluminum bronze, printed and machined ashore, installed on MV Asterix during RIMPAC 2026 (S1)
 
 ## Still guessed
 
@@ -59,7 +59,7 @@ S2 shows the fitted cover head-on: the body circle is about 343 px across, the d
 - **Plausible, not from evidence:** rim and ears 6 mm thick
 - **Plausible, not from evidence:** dome 24 mm tall, bowl 18 mm deep with a 6 mm top
 - **Plausible, not from evidence:** a 1.5 mm gasket seat
-- **Plausible, not from evidence:** CuAl8 (C61000) as the density key: S1 says aluminium bronze, and SPEE3D's aluminum bronze is Al 7-8 %, Cu balance (S4)
+- **Plausible, not from evidence:** CuAl8 (C61000) as the density key: S1 says 'aluminium bronze', and SPEE3D's aluminum bronze is Al 7-8 %, Cu balance (S4)
 
 ## Model and FT-1
 

@@ -2,7 +2,7 @@ slug: rimpac2026-asterix-al-bronze-junction-box-cover
 part: 'Junction box cover (''cover box''), MV Asterix at RIMPAC 2026: aluminum bronze, cold spray printed and machined
   ashore'
 catalog_id: rimpac2026-asterix-al-bronze-junction-box-cover
-generated_utc: '2026-12-18T13:23:27Z'
+generated_utc: '2026-12-18T16:23:43Z'
 fidelity:
   grade: C
   reason: the outline and features are read from two SPEE3D photos (S2, S3); the size is scaled from the bolt heads
@@ -132,13 +132,13 @@ plausible_features:
 - rim and ears 6 mm thick
 - dome 24 mm tall, bowl 18 mm deep with a 6 mm top
 - a 1.5 mm gasket seat
-- 'CuAl8 (C61000) as the density key: S1 says aluminium bronze, and SPEE3D''s aluminum bronze is Al 7-8 %, Cu balance
-  (S4)'
+- 'CuAl8 (C61000) as the density key: S1 says ''aluminium bronze'', and SPEE3D''s aluminum bronze is Al 7-8 %, Cu
+  balance (S4)'
 pins_down:
 - a round lid with two diagonal bolt ears, a flat rim, a domed center and a flat top boss (S2)
 - a gasket ring near the rim and a bowl-shaped inside (S3)
 - bolted to a bronze cable junction box with 8.8 hex bolts (S2, S3)
-- aluminium bronze, printed and machined ashore, installed on MV Asterix during RIMPAC 2026 (S1)
+- aluminum bronze, printed and machined ashore, installed on MV Asterix during RIMPAC 2026 (S1)
 still_guessed:
 - diameter (+-10 %)
 - height, dome profile and wall thickness

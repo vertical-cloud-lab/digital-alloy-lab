@@ -72,10 +72,10 @@ part = Part(
     grade_reason="the shape is read from two SPEE3D photos (S2, S3), but nothing of known size is beside the knob, so every dimension is "
                  "an estimate (+-30 %).",
     plausible=["150 mm span, 30 mm hub, 34 mm tall", "a 16 mm spindle socket and a 7 mm screw hole through the top",
-               "CuAl8 (C61000) as the density key: S1 says aluminium bronze, and SPEE3D's aluminum bronze is Al 7-8 %, Cu balance (S6)"],
+               "CuAl8 (C61000) as the density key: S1 says 'aluminium bronze', and SPEE3D's aluminum bronze is Al 7-8 %, Cu balance (S6)"],
     pins_down=["a round hub with a T-bar of two tapered arms, flush on top, and a small hole in the top (S2)",
                "printed with the T-bar flat on the build plate and the hub standing up (S3)",
-               "aluminium bronze, printed at sea aboard MV Asterix during RIMPAC 2026 (S1, S5), shown fitted on a hatch dog pad (S2)"],
+               "aluminum bronze, printed at sea aboard MV Asterix during RIMPAC 2026 (S1, S5), shown fitted on a hatch dog pad (S2)"],
     still_guessed=["every dimension (+-30 %)", "the socket and how it is fixed to the spindle", "the alloy's exact grade"],
     min_wall=5.0, min_hole=7.0,
     section_axis="y", section_at=0.0, view=(1.0, -1.2, 0.8),
