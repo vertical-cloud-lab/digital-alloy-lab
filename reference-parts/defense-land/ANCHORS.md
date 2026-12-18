@@ -31,6 +31,14 @@ Siblings in the catalog:
 - **TACOM's Battle Damage Repair and Fabrication (BDRF) parts:** more than 50 lines approved for temporary use, in
   titanium and steel, including an M88 actuating arm that outperformed the original in key tests [A3].
 - **Rock Island's M113A3 fuel shut-off arm:** printed by LPBF in a 2025 trial.
+- **Two more BDR&F parts from Rock Island's AM Center of Excellence,** both modeled from DVIDS photos: an eye link
+  rod marked with its TACOM part number, and a four-lug bearing cover with a machined spigot. Both are cut as
+  full-size FT-1 pieces ([eye link rod](ria-jmtc-bdrf-tacom-12505999-004-am-eye-link-rod/RECONSTRUCTION.md),
+  [bearing cover](ria-jmtc-bdrf-four-lug-bearing-cover/RECONSTRUCTION.md)).
+- **An allied army doing the same by LPBF:** the Finnish Defence Forces printed five MT-LB spares (a fastener, a
+  rear-door handle, a hatch retainer, a fuel-valve handle and a pulley) in maraging or stainless steel, examined
+  them and installed them on the vehicle. A batch of 20 fasteners took 33 h to print with no supports [A15]. These
+  are the closest match in the catalog to what FT-1 does: small steel spares, made by LPBF.
 
 **Customers.**
 - **Approvers:** TACOM, through its Integrated Logistics Support Center for provisioning and its engineering support
@@ -84,6 +92,13 @@ Its sibling is ARL's AF-96 impeller fan for the Abrams powertrain:
 - a printed proof of concept that ARL said is "not a qualified part" [A8];
 - intended for erosive sand-and-dust service, with a harder surface as a design goal [A4].
 
+An aluminum sibling shows the same route working under fatigue. Under the Ground Vehicle Systems Center's AM of
+Critical Components project, Eaton redesigned a vane-pump port and pressure plate (P/N 859339) for LPBF in
+AlSi10Mg, with a cold-sprayed tungsten carbide face. It replaced a wrought, machined plate, and the first one ran
+141,246 low-cycle fatigue cycles from 0 to at least 2,000 psid with no crack [A16]
+([model](eaton-gvsc-amocc-lpbf-alsi10mg-vane-pump-port-pressure-plate-859339/RECONSTRUCTION.md), grade D). It is
+FT-1's own alloy and process.
+
 **Customers.**
 - **Program and depot:** the Abrams program office and TACOM; Anniston Army Depot, which overhauls the AGT1500 and
   the powertrain.
@@ -131,6 +146,12 @@ Its siblings are cold spray repairs at Letterkenny and Red River:
   [A11].
 - **Letterkenny ball screw actuator:** its damaged chromium plating was replaced with a cold spray deposit.
 - **Letterkenny's program totals:** 13 parts repaired, $6 million in direct savings for $82,000 invested [A12].
+- **Stryker armor:** ARL repaired corrosion in high-hard steel armor panels with chromium carbide-nickel powders
+  made to its military specification. Against armor-piercing rounds, the repaired 12 x 12 in panels reached 98 to
+  108 % of the pristine panel's V50. The only approved repair had been to cut out and weld in a whole panel. The
+  authors estimate about $2,500 in expendables per panel, under $15,000 with equipment and inspection, against
+  about $4 to 5 million for a Stryker scrapped as too costly to repair [A17]
+  ([model](arl-stryker-hh-armor-panel-cold-spray-repair/RECONSTRUCTION.md), grade B).
 
 **Customers.**
 - **Users:** the Army depots (Anniston, Letterkenny, Red River, Tobyhanna, Sierra) and National Guard field
@@ -171,9 +192,9 @@ demand and the approval. They are named as organizations only, and none has been
 | | 1. Small steel spares (M249 tool) | 2. Powertrain parts where the alloy matters (impeller) | 3. Depot repair powders (final drive saddle) |
 |---|---|---|---|
 | **Market questions** | How many AM part lines TACOM and the Marine Corps have approved, and each line's yearly demand (DLA's demand history) | Yearly demand for Abrams-family impellers and fans across the Army and allied fleets, and what an hour of erosion life is worth | Repairs per year at each depot, and the powder each repair uses |
-| **Letter-of-intent targets** | RIA-JMTC's Advanced Manufacturing Center of Excellence; TACOM's Integrated Logistics Support Center; DEVCOM Armaments Center and GVSC as engineering support activities; the Marine Corps' Advanced Manufacturing Operations Cell | PM Abrams and TACOM; Anniston Army Depot; DEVCOM GVSC and ARL | DEVCOM ARL's cold spray work; Letterkenny, Red River and Anniston Army Depots; National Guard field maintenance shops |
+| **Letter-of-intent targets** | RIA-JMTC's Advanced Manufacturing Center of Excellence; TACOM's Integrated Logistics Support Center; DEVCOM Armaments Center and GVSC as engineering support activities; the Marine Corps' Advanced Manufacturing Operations Cell | PM Abrams and TACOM; Anniston Army Depot; DEVCOM GVSC and ARL | DEVCOM ARL's cold spray work; Letterkenny, Red River and Anniston Army Depots; PM Stryker and TACOM engineering, for the armor panel repair; National Guard field maintenance shops |
 | **Digital-twin campaign** | 316L and 17-4PH by LPBF: predict, then measure, distortion, flatness and hole position on the M249 tool and the MTVR strip, with tensile and hardness coupons from the same plates | Screen printable martensitic and AF-96-like steels (phases, hardness, printability) on atomizer lots, with erosion and fatigue as the targets | Substrate-matched powders from the atomizer: predict, then test, bond strength and porosity on 4340 at 40 to 44 HRC, the substrate of ARL's lug-shear test for the Letterkenny actuator repair (28 ksi) [A14] |
-| **First FT-1 piece** | the M249 tool, whole ([PRINT_FIRST](PRINT_FIRST.md) #1) | the impeller's blade slice (#3) | each repair part's `section_suggestion`, as a substrate coupon |
+| **First FT-1 piece** | the M249 tool, whole ([PRINT_FIRST](PRINT_FIRST.md) #1); then the BDR&F bearing cover's lug strip and the Finnish MT-LB fastener's back wall, both full size | the impeller's blade slice (#3), and the Eaton port plate's pressure-face strip in AlSi10Mg | each repair part's `section_suggestion`, as a substrate coupon |
 
 ## Sources
 
@@ -204,3 +225,10 @@ demand and the approval. They are named as organizations only, and none has been
   https://www.marcorsyscom.marines.mil/News/Article/2856751/force-design-2030-divesting-to-meet-the-future-threat/
 - [A14] Army Research Laboratory, "Cold Spray Technology and Experience in Army Applications" (briefing,
   Distribution A, hosted by the US NRC, 2020-12-07): https://www.nrc.gov/docs/ML2033/ML20339A653.pdf
+- [A15] "Supporting military maintenance and repair with additive manufacturing", Journal of Military Studies
+  11(1): 23-36 (2022), National Defence University (Finland) and Aalto University: https://doi.org/10.2478/jms-2022-0003
+- [A16] NCMS for DEVCOM GVSC, "Additive Manufacturing of Critical Components - Phase II, Final Report" (project
+  142094, CTMA program, Distribution Statement A, 2024-11):
+  https://ncms.org/wp-content/uploads/2025/08/142094-AM-of-Critical-Components-II-Final-Report-OPSEC9316.pdf
+- [A17] ARL with VRC Metal Systems, "Structural Repair for Stryker HH Steel Body Panels Using Cold Spray" (GVSETS
+  2019; reissued as SAE Technical Paper 2024-01-3814): https://doi.org/10.4271/2024-01-3814
