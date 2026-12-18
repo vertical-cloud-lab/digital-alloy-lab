@@ -12,10 +12,12 @@ JSON record of the fit. The pieces' STEP and STL files are in the zip on the dra
 (linked from the [README](README.md)), not in git. The cut faces are flat and open any channels they cross, which
 also lets the powder out.
 
-**Grades.** All but one of these models are grade D: the shape is a plausible part of its class, sized from a stated
-envelope (see each part's `RECONSTRUCTION.md` for what is stated and what is guessed). So the pieces test whether FT-1
-can make that class of feature at that size, not the maker's exact geometry. The Dow impeller is grade C (scaled from
-photos with a stated diameter).
+**Grades.** Three of these models are grade B, built from dimensions stated in an open paper, thesis or report: the
+UTK/ORNL bipolar plate, the Stuttgart injector and the UMD heat exchanger, so their pieces test the published
+geometry itself. Two are grade C: the Dow impeller (scaled from photos with a stated diameter) and the McGill
+injectors (layout measured from the paper's dimensioned rig figure). The rest are grade D: the shape is a plausible
+part of its class, sized from a stated envelope, so their pieces test whether FT-1 can make that class of feature at
+that size, not the maker's exact geometry. Each part's `RECONSTRUCTION.md` says what is stated and what is guessed.
 
 **Materials.** FT-1's first powder is AlSi10Mg and its second is 316L. Only the UTK/ORNL bipolar plate was made in
 316L; the others were nickel superalloys, Alloy 718 or 625, Haynes 282 or Ti-6Al-4V. Printed in AlSi10Mg or 316L,
@@ -81,12 +83,15 @@ Cut on 2026-12-18 from parts raised to grade B that day:
    only AM can make and the reason the vane was printed.
 5. **NovaLT12 nozzle sector.** Baker Hughes' stage-1 nozzle in a gamma-prime alloy (NP110), with more than
    20,000 h of field trial by 2023. The slice tests hollow airfoil walls and 0.6 mm film holes, near FT-1's limit.
-6. **McGill/NRC hydrogen injector.** One injector of a premix-micromix hydrogen array in IN625 (rig-tested in 2024).
-   Hydrogen burner tips are anchor 1: this piece checks the small fuel passages that set the flame.
-7. **Dow vacuum pump impeller.** A printed Ti-6Al-4V impeller installed at Dow's Tarragona site, and the one grade C
-   model in this list. The rim sector tests thin standing vanes on a disc, the shape of most printed pump spares.
-8. **UMD manifold-microchannel heat exchanger.** A compact heat exchanger core in Alloy 718 with 0.6 mm channels
-   under manifold feeds; the slab is open at both cut faces, so powder removal can be checked.
+6. **McGill/NRC hydrogen injector.** One of five premix-micromix hydrogen injectors, each printed on its own in IN625
+   (rig-tested in 2024). Hydrogen burner tips are anchor 1: this segment of the exit wall checks the small fuel
+   passages that set the flame (a gallery in a 3.9 mm wall feeding 0.6 mm jets). The paper gives the layout but not the
+   hole sizes, so those are plausible.
+7. **Dow vacuum pump impeller.** A printed Ti-6Al-4V impeller installed at Dow's Tarragona site (grade C, scaled
+   from photos). The rim sector tests thin standing vanes on a disc, the shape of most printed pump spares.
+8. **UMD manifold-microchannel heat exchanger.** A compact heat exchanger core in Alloy 718 with the dissertation's
+   0.34-0.39 mm channels and 0.17 mm fins under manifold feeds; the slab is open at both cut faces, so powder removal
+   can be checked.
 9. **GE GT13E2 heat shield.** One of the first printed hot-gas-path parts in a commercially operated heavy-duty
    turbine (Vattenfall's Berlin-Mitte plant, in service since June 2018). The slab has the cooling cavity and
    effusion holes.
