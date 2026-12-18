@@ -40,7 +40,9 @@ def run(folder):
     if not (folder / "build.py").exists():
         print(f"[{folder.name}] no build.py"); return 2
     slot, fh = acquire()
-    unit = f"refpart-{folder.name[:40]}-{int(time.time())}"
+    # the slot number keeps the unit name unique when two slugs share their first 40 characters and start in the
+    # same second (two such builds collided on 2026-12-18 and one stopped the other)
+    unit = f"refpart-{folder.name[:40]}-{int(time.time())}-s{slot}"
     try:
         while avail_mb() < 3500:
             time.sleep(5)

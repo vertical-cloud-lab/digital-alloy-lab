@@ -30,6 +30,38 @@ builds of hundreds of kilograms, far from what FT-1 and the atomizer make; they 
 
 Volumes and prices marked estimate are ours, with the reasoning in each section; the rest are cited there.
 
+### What a printed part has to beat
+
+A printed part that replaces a casting must at least meet the minimum properties of the specification it replaces,
+and NAVSEA or the class society may ask for more (NDE, a weld procedure, shock). These are the floors the twin
+campaigns aim at. Several standards pages refuse the runner, so some values below come from a web search's summary
+of the standard rather than from the page itself; the Source column says which. Check the current revision of each
+specification before relying on them. For the copper alloys, yield is measured at 0.5 % extension under load, not
+at 0.2 % offset.
+
+| Anchor | Material the printed part replaces or is judged against | Tensile, min | Yield, min | Elongation, min | Source |
+|---|---|---|---|---|---|
+| 1 | 70/30 CuNi sand casting, C96400 (ASTM B369; also MIL-C-20159) | 60 ksi (415 MPa) | 32 ksi (220 MPa) | 20 % | ASTM B369/B369M-20, from a search summary of its [preview](https://cdn.standards.iteh.ai/samples/105935/66d24a5e8d8d40b6906b11faf7613c60/ASTM-B369-B369M-20.pdf); [Johnson Centrifugal](https://johnsoncentrifugal.com/metal-alloys/high-copper/jc-70-30) lists the same figures for its B369 C96400 alloy (as typical values) |
+| 1 | 90/10 CuNi sand casting, C96200 (ASTM B369) | 45 ksi (310 MPa) | 25 ksi (170 MPa) | 20 % | the same search summary of ASTM B369 |
+| 1 | 70/30 CuNi continuous casting, C96400 (ASTM B505) | 65 ksi (448 MPa) | 35 ksi (241 MPa) | 25 % | [Concast, C96400](https://www.concast.com/c96400.php) (page read) |
+| 2 | cast valve brass, for example leaded red brass C83600 (ASTM B505; B62 is similar). Marotta says only that the MV286A body it replaced was sand-cast brass | 36 ksi (248 MPa) | 19 ksi (131 MPa) | 15 % | [Concast, C83600](https://www.concast.com/c83600.php) (page read) |
+| 2 | wrought alloy 625, annealed (ASTM B446 Grade 1, up to 4 in.), the usual yardstick for printed IN625 | 120 ksi (827 MPa) | 60 ksi (414 MPa) | 30 % | ASTM B446-00e1 (superseded), from a search summary of its [preview](https://cdn.standards.iteh.ai/samples/15835/edd2a47dabef48659017314bc503a0ab/ASTM-B446-00e1.pdf) |
+| 3 | aluminum sand castings, 356.0-T6 and A356.0-T6 (ASTM B26) | 30 and 34 ksi (207 and 234 MPa) | 20 and 24 ksi (138 and 165 MPa) | 3 and 3.5 % | ASTM B26, from a search summary of copies of its table (separately cast test bars; properties cut from a casting can be lower) |
+
+These floors are a starting line, not the bar a printed part will be held to: NAVSEA's AM publications and the class
+rules add NDE and part-specific tests, and the Navy may ask a printed part to match the wrought grade rather than
+the casting it replaces. For anchors 2 and 3 the question is consistency, defects and corrosion as much as strength,
+because IN625 and AlSi10Mg are well-established LPBF alloys. CuNi is the open question: we found little published
+property data for printed CuNi, and copper-rich alloys are the hardest of the three to print dense on a 1 µm laser.
+
+### A first twin campaign for each anchor
+
+| | Pieces already cut for FT-1 ([`PRINT_FIRST.md`](PRINT_FIRST.md)) | Coupons | Tests, against the floors above | What the twin predicts |
+|---|---|---|---|---|
+| **1. CuNi fittings** | SUBSAFE tailpiece flange, land and spigot (#9); SSN 802 deck drain mouth (#6); Seawolf PRV port axes (#5) | density cubes over a laser power and speed grid; tensile bars built flat and upright, from atomizer CuNi 70/30 | Archimedes density and CT; tensile (ASTM E8/E8M) against C96400; erosion-corrosion in flowing seawater against wrought C71500; a weld bead on the flange slab | porosity and lack of fusion against power, speed and hatch for a copper-rich melt pool at FT-1's spot size; distortion of the 24 mm flange |
+| **2. Valve bodies** | MV286A flow-axis slab (#4); Seawolf PRV slab (#5); Vår Energi DBB hub (also cut) | the same tensile and density set in 316L (FT-1's second powder) and IN625 where powder allows; flat plates at the 5 mm wall thickness | tensile against B446 Grade 1 and the cast-brass floor; CT of the seat partition and bores; hydrostatic proof of a printed wall section | porosity and roughness against wall thickness and bore orientation; residual stress at the seat partition |
+| **3. Aluminum parts** | oil scraper profile (#8); San Diego phone cap (#3) and air test fitting (#10) | tensile bars in AlSi10Mg and in an atomizer Al-Mg-Sc/Zr candidate | tensile against B26 356.0-T6 and A356.0-T6; salt fog (ASTM B117); galvanic coupling to steel | hot cracking of the Al-Mg candidate against scan strategy; accuracy of the 2.5 mm walls |
+
 ---
 
 ## 1. Copper-nickel seawater fittings for submarines (deck drains, flanges, tailpieces, valve bodies)

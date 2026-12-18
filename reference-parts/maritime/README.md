@@ -9,7 +9,7 @@ method, tools and columns of
 (read only, commit `561a5fa`), so the two catalogs merge.
 
 <!-- status:begin -->
-**Status:** work in progress (catalog draft and reconstructions being added in batches).
+**Status (18 December 2026):** 96 cataloged parts, each with a reconstruction (grade B 3, C 33, D 60; the aerospace catalog is 59 % grade D, this one 63 %), 18 FT-1 print pieces, [`PRINT_FIRST.md`](PRINT_FIRST.md), three candidate anchors in [`ANCHORS.md`](ANCHORS.md), the context view, and the STEP and STL files on the draft release (below). Work continues in [PR 610](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/610).
 <!-- status:end -->
 
 ## Layout
@@ -28,9 +28,13 @@ method, tools and columns of
 
 ## CAD files (STEP and STL)
 
-The STEP and STL files are not kept in git, to keep this folder small. They are in one zip on the draft release
-`reference-parts-maritime` of this repository (link added when the release is made), and every `build.py`
-regenerates its own.
+The STEP and STL files are not kept in git, to keep this folder small. They are in one zip on the **draft** release
+[`reference-parts-maritime`](https://github.com/vertical-cloud-lab/digital-alloy-lab/releases/tag/untagged-7184e97344f2bfe2abe9)
+of this repository: every reconstruction's `<slug>/<slug>.step` and `.stl` and every FT-1 print piece's
+`<slug>/print/<piece>.step` and `.stl`, at the same paths as here, with `MANIFEST.sha256` (one line per file) and a
+`README.txt` naming the commit the zip was built from. The zip's own sha256 is in `reference-parts-maritime.zip.sha256`
+beside it. A draft release is visible only to members of the repository; once it is published, the link becomes
+`releases/tag/reference-parts-maritime`. Every `build.py` regenerates its own files (see *Rebuilding*).
 
 ## Grades and FT-1 fit
 
