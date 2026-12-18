@@ -2,7 +2,7 @@ slug: imi-critical-in718-choke-valve-cage
 part: IMI Critical Engineering LPBF Inconel 718 choke-valve trim (cage) with a DRAG multi-stage flow path (API 20S
   AMSL 3)
 catalog_id: imi-critical-in718-choke-valve-cage
-generated_utc: '2026-12-18T10:39:46Z'
+generated_utc: '2026-12-18T10:45:11Z'
 fidelity:
   grade: C
   reason: 'Velo3D''s case study (S3) states the trim as 106 mm diameter x 150 mm tall, and Velo3D''s side-on photo
@@ -223,5 +223,5 @@ files:
   step: imi-critical-in718-choke-valve-cage.step
   stl: imi-critical-in718-choke-valve-cage.stl
   render: render.png
-section_suggestion: an axial slab 11 mm thick and 108 mm long through the wall on T3, covering the hole band, a
-  lug and the grooves, or the D40 circle around the hole band
+section_suggestion: 'an 11 mm axial slab through the wall, 23.5 x 106.5 mm on T3 (print/wall-slab-11mm): one hole
+  column with its channel and inner ports, a lug with its U-slot and the top seal groove'

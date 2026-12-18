@@ -159,12 +159,12 @@ part = Part(
 4. The interior is plausible: six columns of five closed cells between the slots, with a depowdering channel each, sized so
    the polar moment is {ratio:.2f} of the same rotor solid (S2 states roughly half). The real optimized topology is not published.
 """,
-    section_suggestion="a full-size 120 deg sector of a cross-section slab through a cell row (two cells, one vane slot and the bore), 66 x 38 mm and 11 mm tall, on T3",
+    section_suggestion="an 11 mm slab across the body through the middle row of cells, 66 x 34 mm on T3 (print/cell-slab-11mm): three cells, two vane slots and half the bore",
     print_note="""
-The rotor (76 mm across, 255 mm long) does not fit FT-1 whole at a useful scale. The most useful print is a full-size 120 deg
-sector of a slab cut across the body through a row of cells, 66 x 38 mm and 11 mm tall on T3: it carries one 4.0 mm x 16.7 mm
-vane slot, two closed cells with 2 mm walls and 3 mm skins, and part of the 26.4 mm bore. 18Ni300 maraging steel is close
-to FT-1's steel targets (316L and 17-4PH first).
+The rotor (76 mm across, 255 mm long) does not fit FT-1 whole at a useful scale. The print piece is an 11 mm slab cut
+across the body through the middle row of cells, 66 x 34 mm on T3 (print/cell-slab-11mm): three closed cells cut open
+at both faces, two 4.0 mm x 16.7 mm vane slots with 2 mm walls beside them, the 3 mm skin and half the 26.4 mm bore.
+18Ni300 maraging steel is close to FT-1's steel targets (316L and 17-4PH first).
 """,
 )
 if __name__ == "__main__":

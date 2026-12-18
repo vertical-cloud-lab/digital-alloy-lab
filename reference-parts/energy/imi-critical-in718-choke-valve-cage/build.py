@@ -152,11 +152,12 @@ part = Part(
 4. The bore (60 mm) and the DRAG path in the wall (a channel behind each hole column, inner ports between the outlet rows,
    so the flow turns twice) are plausible: S4 shows neither.
 """,
-    section_suggestion="an axial slab 11 mm thick and 108 mm long through the wall on T3, covering the hole band, a lug and the grooves, or the D40 circle around the hole band",
+    section_suggestion="an 11 mm axial slab through the wall, 23.5 x 106.5 mm on T3 (print/wall-slab-11mm): one hole column with its channel and inner ports, a lug with its U-slot and the top seal groove",
     print_note="""
-The trim is 150 mm tall and 106 mm across, so it does not fit FT-1 whole. A full-size axial slab through the wall (11 mm x
-108 mm on T3) carries the eleven rows of 1 mm outlet holes, the channels behind them, one lug and the seal grooves. The 1 mm
-holes are at FT-1's small-hole limit: print them, but expect them to need reaming, as the real part's finishing would.
+The trim is 150 mm tall and 106 mm across, so it does not fit FT-1 whole. The print piece is an 11 mm axial slab through
+the wall, 23.5 x 11 x 106.5 mm lying on its side on T3 (print/wall-slab-11mm): a column of eleven 1 mm outlet holes, the
+2 mm channel behind it and its three inner ports, a castellation lug with its U-slot, and the top seal groove. The 1 mm
+holes are near FT-1's small-hole limit: print them, but expect them to need reaming, as the real part's finishing would.
 """,
 )
 

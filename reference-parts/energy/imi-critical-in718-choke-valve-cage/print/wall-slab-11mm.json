@@ -1,0 +1,30 @@
+{
+ "slug": "imi-critical-in718-choke-valve-cage",
+ "piece": "wall-slab-11mm",
+ "scale": 1.0,
+ "tests": "an 11 mm axial slab through the wall at full size, lying on its side: one column of eleven 1 mm outlet holes, the 2 mm channel behind it and its inner ports, a castellation lug with its U-slot and the top seal groove, in Inconel 718 as the original",
+ "extent_mm": [
+  23.5,
+  11.0,
+  106.5
+ ],
+ "volume_mm3": 16707.1,
+ "watertight": true,
+ "ft1_verdict": "fits full size on T3 (112 x 51 mm, 11 mm tall)",
+ "ft1_best_bed": "T3 (112 x 51 mm, 11 mm tall)",
+ "fits_full_size_on": [
+  "T3 (112 x 51 mm, 11 mm tall)"
+ ],
+ "fine_features": [
+  "none flagged"
+ ],
+ "cut": {
+  "kind": "box",
+  "x0": 28.5,
+  "x1": 54.5,
+  "y0": -5.5,
+  "y1": 5.5,
+  "z0": 43.5,
+  "z1": 150.5
+ }
+}

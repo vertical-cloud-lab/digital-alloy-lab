@@ -1,7 +1,7 @@
 slug: ornl-sandia-auto-indexer-vane-motor-rotor
 part: ORNL/Sandia Auto Indexer vane-motor rotor (18Ni300 maraging steel, LPBF, topology optimized)
 catalog_id: ornl-sandia-auto-indexer-vane-motor-rotor
-generated_utc: '2026-12-18T10:29:21Z'
+generated_utc: '2026-12-18T10:44:51Z'
 fidelity:
   grade: C
   reason: 'Sandia''s Auto Indexer final report (S4) states the 3 in. rotor, its six vanes and its bore, and its
@@ -227,5 +227,5 @@ files:
   step: ornl-sandia-auto-indexer-vane-motor-rotor.step
   stl: ornl-sandia-auto-indexer-vane-motor-rotor.stl
   render: render.png
-section_suggestion: a full-size 120 deg sector of a cross-section slab through a cell row (two cells, one vane slot
-  and the bore), 66 x 38 mm and 11 mm tall, on T3
+section_suggestion: 'an 11 mm slab across the body through the middle row of cells, 66 x 34 mm on T3 (print/cell-slab-11mm):
+  three cells, two vane slots and half the bore'

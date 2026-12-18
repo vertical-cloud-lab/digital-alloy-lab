@@ -125,6 +125,18 @@ SECTIONS = {
          "an 11 mm radial slab of the closed impeller's outer 50 mm at full size, lying on its side: hub disc, "
          "shroud and the vane passage between them, the down-facing shroud being the hard part"),
     ],
+    # pieces for parts raised to grade C later on 2026-12-18
+    "imi-critical-in718-choke-valve-cage": [
+        ("wall-slab-11mm", "box", dict(x0=28.5, x1=54.5, y0=-5.5, y1=5.5, z0=43.5, z1=150.5), 1.0,
+         "an 11 mm axial slab through the wall at full size, lying on its side: one column of eleven 1 mm outlet "
+         "holes, the 2 mm channel behind it and its inner ports, a castellation lug with its U-slot and the top seal "
+         "groove, in Inconel 718 as the original"),
+    ],
+    "ornl-sandia-auto-indexer-vane-motor-rotor": [
+        ("cell-slab-11mm", "box", dict(x0=107.2, x1=118.2, y0=-33, y1=33, z0=4, z1=39), 1.0,
+         "an 11 mm slab across the body through the middle row of cells at full size: three closed cells cut open at "
+         "both faces, two 4.0 x 16.7 mm vane slots with 2 mm walls beside them, the 3 mm skin and half the 26.4 mm bore"),
+    ],
 }
 
 

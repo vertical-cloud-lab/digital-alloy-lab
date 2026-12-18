@@ -84,10 +84,11 @@ No third-party image that is not public domain or openly licensed is committed; 
   - D40 (39.8 mm, 15 mm tall): largest scale 0.142 (up axis y, height 105.97 mm)
   - D25 (24.8 mm, 15 mm tall): largest scale 0.123 (up axis y, height 105.97 mm)
 - Fine features: smallest channel/hole 0.142 mm at 0.142 scale: BELOW FT-1's resolution (< 0.4 mm, est.)
-- Full-size section that fits: an axial slab 11 mm thick and 108 mm long through the wall on T3, covering the hole band, a lug and the grooves, or the D40 circle around the hole band
+- Full-size section that fits: an 11 mm axial slab through the wall, 23.5 x 106.5 mm on T3 (print/wall-slab-11mm): one hole column with its channel and inner ports, a lug with its U-slot and the top seal groove
 
 ## Printing it on FT-1
 
-The trim is 150 mm tall and 106 mm across, so it does not fit FT-1 whole. A full-size axial slab through the wall (11 mm x
-108 mm on T3) carries the eleven rows of 1 mm outlet holes, the channels behind them, one lug and the seal grooves. The 1 mm
-holes are at FT-1's small-hole limit: print them, but expect them to need reaming, as the real part's finishing would.
+The trim is 150 mm tall and 106 mm across, so it does not fit FT-1 whole. The print piece is an 11 mm axial slab through
+the wall, 23.5 x 11 x 106.5 mm lying on its side on T3 (print/wall-slab-11mm): a column of eleven 1 mm outlet holes, the
+2 mm channel behind it and its three inner ports, a castellation lug with its U-slot, and the top seal groove. The 1 mm
+holes are near FT-1's small-hole limit: print them, but expect them to need reaming, as the real part's finishing would.
