@@ -92,13 +92,14 @@ part = Part(
    from the picture once the view angle is undone. The hidden back is drawn dished like the front, leaving a 9 mm
    web.
 """,
-    section_suggestion="the whole pulley at about 0.35x on the D40 plate, or a full-size 11 mm slice across the rim "
-                       "and groove (a 47 x 104 mm strip through the hub) on the T3 plate",
+    section_suggestion="the whole pulley at about 0.22x standing on the D40 plate, or a full-size 11 mm slice just "
+                       "off the axis (about 98 x 46 mm: the whole rim and the root of the hub tube) on the T3 plate",
     print_note="""
-At about 100 mm across and 68 mm long (an estimated size) the pulley fits FT-1 whole only at about 0.2-0.35x. At full
-size, an 11 mm slice through the axis lying flat on the T3 plate (a 47 x 104 mm strip through the hub) shows the
-groove profile, the dish and the hub tube in section. LPBF in maraging steel or 316L, so a 316L print on FT-1
-matches the process.
+At about 100 mm across and 68 mm long (an estimated size) the pulley fits FT-1 whole only at about 0.22x, standing on
+the D40 plate (its length sets the limit). At full size, an 11 mm slice just off the axis (y 9.6 to 20.4 mm, clear of
+the 18 mm bore so the piece stays in one) and cut to the back 46 mm lies flat on the T3 plate as a 98 x 46 mm piece:
+the groove profile, the dish, the web and the hub tube's wall in section. LPBF in maraging steel or 316L, so a 316L
+print on FT-1 matches the process.
 """,
 )
 if __name__ == "__main__":

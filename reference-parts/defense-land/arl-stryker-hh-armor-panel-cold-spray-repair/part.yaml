@@ -1,0 +1,114 @@
+slug: arl-stryker-hh-armor-panel-cold-spray-repair
+part: Stryker high hard steel armor body panel, cold spray structural repair (12 x 12 in ballistic test panel)
+catalog_id: arl-stryker-hh-armor-panel-cold-spray-repair
+generated_utc: '2026-12-18T03:32:49Z'
+fidelity:
+  grade: B
+  reason: 'every dimension is stated in S1: 12 x 12 in test panels, 7.3 mm thick, with 1 mm of steel removed and
+    replaced by cold spray. What is modeled is the ballistic test panel, not a Stryker hull panel, whose size S1
+    does not give; the model is one solid, so the 1 mm deposit is the top of the plate rather than a separate body.'
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: High-pressure cold spray repair (VRC Gen III; CrC-Ni or CrC-NiCr deposit)
+material: Armor steel
+sources:
+  S1:
+    title: Structural Repair for Stryker HH Steel Body Panels Using Cold Spray (Proceedings of the 2019 Ground Vehicle
+      Systems Engineering and Technology Symposium, GVSETS; reissued as SAE Technical Paper 2024-01-3814)
+    org: US Army Research Laboratory with VRC Metal Systems; published by the NDIA Michigan Chapter
+    date: '2019-08-13'
+    url: https://doi.org/10.4271/2024-01-3814
+    license: copyrighted (abstract read at SAE; full text read through the excerpts in the Edison trajectory, S3)
+    used_for: 'section 2.1: CrC-Ni (WIP-C1) and CrC-NiCr (WIP-C2) powders, ASTM grade HH steel from Anniston Army
+      Depot, nitrogen at 650 psi and 700 C; section 3.3: 12 x 12 in HH steel armor test panels, 7.3 mm thick, 1
+      mm removed and replaced by cold spray; figure 3: V50 as a share of the baseline'
+  S2:
+    title: Cold Spray gains momentum as Army's ultimate repair technique
+    org: US Army CCDC Army Research Laboratory Public Affairs, on DVIDS
+    date: '2020-06-02'
+    url: https://www.dvidshub.net/news/371256/cold-spray-gains-momentum-armys-ultimate-repair-technique
+    license: US government work (public domain)
+    used_for: the repair of high hard armor listed among the cold spray applications ARL was transitioning; Stryker
+      armor and corrosion
+  S3:
+    title: 'Edison literature search: gap check for missing parts (edison/gap-check-missing-parts/)'
+    org: Edison Scientific
+    date: '2026-12-17'
+    url: ../edison/gap-check-missing-parts/answer.md
+    license: search summary
+    used_for: pointer to S1, with excerpts of its pages 3 to 7
+dimensions:
+  side:
+    value: 304.8
+    unit: mm
+    source: 'S1 section 3.3: ''12" x 12" high hard steel armor test panels'' (stated)'
+    uncertainty: +-1 mm (nominal)
+  thick:
+    value: 7.3
+    unit: mm
+    source: 'S1 section 3.3: ''The original panel thickness was 7.3 mm'' (stated); the panels were repaired back
+      to full thickness'
+    uncertainty: +-0.1 mm
+  repair:
+    value: 1.0
+    unit: mm
+    source: 'S1 section 3.3: panels ''prepared by first removing 1mm of steel from the surface, then replacing that
+      material with the Cold Sprayed material'' (stated)'
+    uncertainty: +-0.1 mm
+    note: the top 1 mm of the plate; S1 does not say whether the whole face or a central area was milled, so the
+      model cannot show the layer's edge
+plausible_features:
+- the repair layer covering the whole face (S1 says only 'from the surface')
+pins_down:
+- 'the test panel: 12 x 12 in high hard steel, 7.3 mm thick (S1)'
+- 'the repair: 1 mm milled off, then rebuilt to full thickness by high-pressure cold spray of CrC-Ni (WIP-C1) or
+  CrC-NiCr (WIP-C2) (S1)'
+still_guessed:
+- the outline of the milled area
+- the deposit's finish (ground flush, est.)
+model:
+  bbox_mm:
+  - 304.8
+  - 304.8
+  - 7.3
+  volume_mm3: 678192.2
+  valid_solid: true
+  mass_g_in_original_material: 5323.8
+  mass_g_in_AlSi10Mg: 1810.8
+  stl_triangles: 12
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.1542
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 304.8
+      - 304.8
+      height_mm: 7.3
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.0831
+      up_axis: z
+      footprint_dia_mm: 431.05
+      height_mm: 7.3
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.0492
+      up_axis: x
+      footprint_dia_mm: 304.89
+      height_mm: 304.8
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: T3 (112 x 51 mm, 11 mm tall)
+  best_scale: 0.1542
+  fine_features:
+  - none flagged
+  verdict: does not fit full size; best is 0.154x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section)
+files:
+  step: arl-stryker-hh-armor-panel-cold-spray-repair.step
+  stl: arl-stryker-hh-armor-panel-cold-spray-repair.stl
+  render: render.png
+section_suggestion: a full-thickness 107 x 46 x 7.3 mm strip of the panel on the T3 plate; whole, the panel fits
+  only at about 0.15x

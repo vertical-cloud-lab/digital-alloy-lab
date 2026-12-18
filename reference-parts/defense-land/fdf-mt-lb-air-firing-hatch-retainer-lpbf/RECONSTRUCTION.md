@@ -69,7 +69,7 @@ No third-party image that is not public domain or openly licensed is committed; 
 
 ## Printing it on FT-1
 
-At about 185 x 60 x 12 mm (an estimated size) the retainer fits FT-1 whole only at about 0.6x on the T3 plate,
+At about 179 x 56 x 12 mm (an estimated size) the retainer fits FT-1 whole only at about 0.6x on the T3 plate,
 lying flat. At full size, the bent end with the catch tooth and the small hole (about 75 x 47 mm, cut to 11 mm thick)
 fits the T3 plate; the tooth's root is where a latch takes its load. LPBF in maraging steel or 316L, so a 316L print
 on FT-1 matches the process.

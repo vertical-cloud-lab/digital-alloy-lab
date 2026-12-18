@@ -2,7 +2,7 @@ slug: fdf-mt-lb-pulley-lpbf
 part: MT-LB armored personnel carrier pulley (single groove, dished, long hub), LPBF printed by the Finnish Defence
   Forces
 catalog_id: fdf-mt-lb-pulley-lpbf
-generated_utc: '2026-12-18T03:21:55Z'
+generated_utc: '2026-12-18T03:24:16Z'
 fidelity:
   grade: D
   reason: 'the shape is read from S1''s Picture 3(e): a pulley with one groove around its rim, a dished front face
@@ -149,5 +149,5 @@ files:
   step: fdf-mt-lb-pulley-lpbf.step
   stl: fdf-mt-lb-pulley-lpbf.stl
   render: render.png
-section_suggestion: the whole pulley at about 0.35x on the D40 plate, or a full-size 11 mm slice across the rim
-  and groove (a 47 x 104 mm strip through the hub) on the T3 plate
+section_suggestion: 'the whole pulley at about 0.22x standing on the D40 plate, or a full-size 11 mm slice just
+  off the axis (about 98 x 46 mm: the whole rim and the root of the hub tube) on the T3 plate'
