@@ -843,9 +843,9 @@ Chapters 5, 7 and 8 of the every-step video ([YouTube](https://youtu.be/fHOmK-BA
 [`../video/every-step/GAPS.md`](../video/every-step/GAPS.md), rows 5.0051, 5.0056, 7.0026, 7.0044, 7.0054, 8.0011-8.0084)
 list what `ftctl` didn't do yet. This section is what issue 490 added. Everything runs in simulation or against stand-ins:
 a fake ps4000a driver, a fake `upsd`, gpiozero's mock pins and fake Modbus and I2C devices. Nothing has run on the
-machine. On this branch the suite has 277 tests (all pass, 2026-12-17), 99 of them new (`tests/test_hold.py`,
-`test_features_490.py`, `test_units_490.py`, `test_monthly.py`, `test_ups_resume.py`, and §15's
-`test_now_set_544.py`). Six fault codes are added at the end of `faults.py`: DEW_POINT, STROKE_LOAD, SPREAD_CHECK,
+machine. On this branch the suite has 295 tests (all pass, 2026-12-18), 117 of them new (`tests/test_hold.py`,
+`test_features_490.py`, `test_units_490.py`, `test_monthly.py`, `test_ups_resume.py`, §15's `test_now_set_544.py`,
+and `test_review_490.py`, one test for each fix from an independent review on 2026-12-18). Six fault codes are added at the end of `faults.py`: DEW_POINT, STROKE_LOAD, SPREAD_CHECK,
 POWER_LOST, HOLD_TIMEOUT and OPERATOR_HOLD.
 
 | Module | What it does |

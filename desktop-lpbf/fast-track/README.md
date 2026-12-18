@@ -32,7 +32,7 @@ BYU's own shop time (about $9,500) is labor and sits outside the cap; bought ser
 | [`../edison/ft-fast-track-review/`](../edison/ft-fast-track-review/) | Edison `LITERATURE_HIGH` review of minimal LPBF builds (query, answer, references, trajectory) |
 | [`live-reads-2026-11-27.csv`](live-reads-2026-11-27.csv) | round 2's reads through the lab Pi (headed Chrome, real mouse clicks): eBay, Zaber, Thorlabs, Digi-Key, Digilent, box and heater vendors |
 | [`process/`](process/README.md) | rounds 2–3: optics chain, back reflection, thermal lens, AlSi10Mg melt-pool model and starting set, the first build's scan program and RTC lists, build times |
-| [`control/`](control/README.md) | round 2: the build supervisor `ftctl` (simulated and real backends, 277 tests; hold and resume, the stroke, spread, dew-point and contact checks, issue 490), interlock check, I/O list, power budget, wiring diagrams, dwell study, commissioning, [recovery](control/recovery.md) |
+| [`control/`](control/README.md) | round 2: the build supervisor `ftctl` (simulated and real backends, 295 tests; hold and resume, the stroke, spread, dew-point and contact checks, issue 490), interlock check, I/O list, power budget, wiring diagrams, dwell study, commissioning, [recovery](control/recovery.md) |
 | [`analysis/`](analysis/) | rounds 2–3: structural and thermal FEA (CalculiX) and gas CFD (OpenFOAM) of FT-1/FT-1V, on CAD v2 since round 3 |
 | [`fab/`](fab/) | rounds 2–3: fabrication-ready parts (CAD v2 since round 3), FreeCAD CAM and G-code, voxel checks, drawings, shop hours |
 | [`../edison/ft-round2-review/`](../edison/ft-round2-review/answer.md) | Edison round 2: seven design risks and the top five with first-week checks |
