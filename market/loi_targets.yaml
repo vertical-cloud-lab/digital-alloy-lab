@@ -3238,12 +3238,16 @@ targets:
     sources:
     - >-
       https://www.airuniversity.af.edu/News/MAJCOM/Display/Article/4397520/robins-afb-additive-manufacturing-lab-boosts-air-force-readiness/
+    - https://www.dvidshub.net/news/557434/robins-afb-additive-manufacturing-lab-boosts-air-force-readiness
+    - https://www.dvidshub.net/image/9506569/robins-afb-additive-manufacturing-lab-boosts-air-force-readiness
     notes: >-
-      Read through an Internet Archive copy of Air University's repost (af.mil sites refuse the runner); the article
-      is by the 78th Air Base Wing's public affairs office, 4 Feb 2026. Its staff speak on legacy parts in general,
-      not on this bracket, so the row gives roles only. The lead says much of the work replaces metal parts and tools
-      with polymer ones. Not confirmed: which metals it prints, and whether a printed metal part has flown. Thread 1
-      names Warner Robins among this part's depot buyers.
+      Read through an Internet Archive copy of Air University's repost (af.mil sites refuse the runner), and again on 18
+      Dec in DVIDS's copy, which answers a script; the article is by the 78th Air Base Wing's public affairs office, 4
+      Feb 2026. Its photo captions (May 2025) show laser powder unpacked from a metal printer and a qualification build
+      printed each year to show the printer meets its specification. Its staff speak on legacy parts in general, not on
+      this bracket, so the row gives roles only. The lead says much of the work replaces metal parts and tools with
+      polymer ones. Not confirmed: which metals it prints, and whether a printed metal part has flown. Thread 1 names
+      Warner Robins among this part's depot buyers.
   # ---------------------------------------------------------------- P6-horn
   - part_id: P6-horn
     target: Optisys
@@ -3622,9 +3626,9 @@ targets:
     relation_to_part: >-
       tests and buys: for NASA's INCUS mission it built each of three smallsats' Ka-band radars, fed by a seven-horn
       feed at 35.755 GHz. It printed a single horn itself, then had three companies prototype the assembly: Custom
-      Microwave's printed AlSi10Mg horns (the anchor's alloy, with copper waveguides) and a German start-up's cast
-      aluminum both met its requirements, and it chose the one-piece cast feed for flight to drop interfaces,
-      fasteners and mass (paper, 2025). Launch is planned for 2027.
+      Microwave's printed AlSi10Mg horns (the anchor's alloy, with copper waveguides) and a German start-up's aluminum
+      feed, cast in one piece from a printed wax model, both met its requirements, and it chose the cast feed for flight
+      to drop interfaces, fasteners and mass (paper, 2025). Launch is planned for 2027.
     role_to_approach: >-
       Antenna or RF hardware group supervisor for smallsat radar and radiometer instruments (role only)
     email_hook: >-
@@ -3661,8 +3665,11 @@ targets:
     notes: >-
       Read in the open-access paper (CC BY 4.0, 2025); its authors are JPL staff, so the row gives a role only, as for
       national labs. Its own printed horn matched predictions except for a slight gain loss, which the paper traces to
-      surface accuracy. Custom Microwave's printed prototype weighed 372 g, the cast one 144 g and a machined one 167
-      g; the machined one missed the reflection requirement. The paper gives a 2026 launch; NASA's Jun 2026 post says
+      surface accuracy. Custom Microwave's printed prototype weighed 372 g, the cast one 144 g and a machined one 167 g;
+      the machined one missed the reflection requirement. The cast feed's maker prints a polymer model of the whole
+      feed, then a wax model that goes into a gypsum mold, and casts the feed in one piece in Peraluman 30 aluminum; the
+      paper gives the flight assembly's surface roughness as better than 5 µm and its surface accuracy as better than 20
+      µm, the bar a one-piece printed horn would have to meet. The paper gives a 2026 launch; NASA's Jun 2026 post says
       2027, with Blue Canyon in Lafayette, CO integrating the buses (see the MDA Space USA rows) and Tendeg in
       Louisville, CO making the reflector. The middle satellite also carries a millimeter-wave radiometer, which WMO
       OSCAR lists with INCUS channels at 87, 165, 174, 178 and 181 GHz, none near 118 GHz. Custom Microwave's row has

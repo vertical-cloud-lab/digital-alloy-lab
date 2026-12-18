@@ -86,8 +86,9 @@ Companies only (the `sector` column; issue 568 asks for letters "more on the com
   City and Warner Robins depots print parts too, but for other fleets.
 - **P6:** a horn from the anchor's own batch flew in 2019 on Weather Stream's first satellite, and its designers (CU)
   and testers (NIST) are nearby. Tomorrow.io has launched 15 of 18 TROPICS-derived sounders with channels near 118.75
-  GHz. For NASA's INCUS radars, JPL chose a one-piece cast feed over Custom Microwave's printed AlSi10Mg horns
-  (2025), for less mass and no fasteners: a one-piece print with fine surfaces is what to show.
+  GHz. For NASA's INCUS radars, JPL chose a feed cast in one piece from a printed wax model over Custom Microwave's
+  printed AlSi10Mg horns (2025), for less mass and no fasteners: a one-piece print with roughness better than 5 µm
+  and accuracy better than 20 µm, as the cast flight feed has, is what to show.
 - **Patents** in the families (Parker, Woodward and Beehive for P3; Agile for P1; Optisys for P6): offer these makers
   process and alloy data, not designs.
 - **Beyond aerospace** (DAL #569's threads, #574 to #580): Solar Turbines, GE Vernova (a printed nozzle for its 7E
@@ -124,7 +125,7 @@ then the higher value).
 - **No contact details:** no e-mail addresses, phone numbers or street addresses; the build fails on one.
 - **Checked:** every row was read against its sources on 18 Dec (earlier runs' rows twice, which changed eleven
   scores), through the lab's browser route or an Internet Archive copy where a page refuses the runner. Open
-  questions and the lab's own proposals are marked in the notes. All 355 source links were checked on 18 Dec.
+  questions and the lab's own proposals are marked in the notes. All 357 source links were checked on 18 Dec.
 - **Volumes** are thread 1's estimates (issue 570, PR #591: `market/part_volumes.csv` at `d9b69bc6`) plus figures
   specific to the target. In the letters the volume is a note for the drafter; the signer states their own need.
 - **Qualification routes** use the standards in thread 3's `qualification/test_matrix.csv` (issue 572, at

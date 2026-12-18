@@ -16,7 +16,7 @@ without a row of their own, each with its reason. Checked 17 and 18 Dec 2026.*
 | StandardAero, Delta TechOps | P3 | licensed LEAP shops outside the region, and the tip is GE's in-house part; StandardAero's LEAP work is [in Texas](https://www.aviationpros.com/aircraft/maintenance-providers/mro/press-release/53029249/cfm-international-cfm-cfm-and-standardaero-expand-leap-open-mro-network) |
 | Moog | P5 | its Utah site [assembles a turret](https://www.moog.com/news/operating-group-news/2018/Moog-SLC-Operations.html); Moog is a P2 row |
 | Spire | P6 | its sounder (receivers from RAL Space in the UK) has no channel near 118 GHz |
-| Makers and buyers outside the US | all | the brief asks for regional, then national, targets: Thomas Keating (UK; TROPICS' horns), Golden Devices (Germany; its cast feed won INCUS's flight hardware), Safran and the LEAP shops abroad, ESA, and thread 1's Premium Aerotec, Liebherr, Thales Alenia Space, SWISSto12, Fleet Space, Kepler and Dawn Aerospace |
+| Makers and buyers outside the US | all | the brief asks for regional, then national, targets: Thomas Keating (UK; TROPICS' horns), Golden Devices (Germany; its feed, cast in one piece from a printed wax model, won INCUS's flight hardware), Safran and the LEAP shops abroad, ESA, and thread 1's Premium Aerotec, Liebherr, Thales Alenia Space, SWISSto12, Fleet Space, Kepler and Dawn Aerospace |
 
 ## Thread 1's other buyers, without a row
 
