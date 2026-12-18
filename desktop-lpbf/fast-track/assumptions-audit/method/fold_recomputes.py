@@ -113,9 +113,11 @@ CHANGES: dict[str, dict[str, str]] = {
                        "over 80-200 mm). The Amazon pair (adds.csv A08, $22.79) states no class. Pass <= 10 um, "
                        "fail above 20 um (then H-class rails or a tilt adjustment)."),
     # --- recomputes: notes on rows that keep their status ---
-    "GAS-18": dict(why="R07 (C31) expects 23.7 std m3 (9.1-42.3), 3.1 size-300 cylinders; R14 about 16-18. Every "
-                       "estimate needs more than one cylinder; above ~17.4 two manifolded cylinders run out. PR 562 "
-                       "(open) avoids it by building one bar at a time (0.6-0.7 cylinder)."),
+    "GAS-18": dict(why="R07 (C31) expects 23.7 std m3 (9.1-42.3), 3.1 size-300 cylinders; R14 19-21 m3 at box "
+                       "conditions, about 16-18 std m3. Every estimate needs more than one cylinder; above ~17.4 two "
+                       "manifolded cylinders run out. PR 562 (open) builds one bar at a time: 5.8-6.3 std m3 "
+                       "(0.6-0.7 cylinder) only with the low flow between scans, which is off by default in "
+                       "config.py on PRs 562 and 510 (GAS-19); 10.7-11.2 (1.1-1.2 cylinders) at ftctl's default."),
     "EHS-10": dict(why="R11 (C44): a focused stationary 400 W beam burns through 1.9 mm 304 in 5 ms (0.2-110), "
                        "100x faster than the 500-1,000 ms interlock stop. The wall's passive rating at a stray "
                        "beam's real spot size needs the burn test."),
@@ -173,8 +175,9 @@ CHANGES: dict[str, dict[str, str]] = {
     "EHS-21": dict(why="PR 562 (open) puts the OX-6 room monitor (S4, $553.50) in its now total and asks the "
                        "hygienist; the base branch doesn't carry it now."),
     "EHS-19": dict(why="PR 562 (open) moves the header (G2b) and the second cylinder to later ($680) and builds the "
-                       "T3 bars one at a time, 0.6-0.7 cylinder each, which keeps FT-1 to one cylinder under EHS's "
-                       "rule."),
+                       "T3 bars one at a time. That keeps FT-1 to one cylinder (0.6-0.7 per bar) only if the low "
+                       "flow between scans passes its O2 check; at ftctl's default (full flow, GAS-19) a bar takes "
+                       "1.1-1.2 cylinders. Either way FT-1's cylinder is the booth's third (EHS-18)."),
     # --- listings read through the lab's Pi rig, Dec 17 23:52-23:56 UTC (out/listing-reads-2026-12-18.csv) ---
     "CST-09": dict(why="Pi-rig read Dec 17 23:55 UTC: eBay 358291508540 returned eBay's error page twice (not a bot "
                        "check), so the listing's state is unknown; last read Dec 17 morning (PR 563)."),
@@ -289,9 +292,21 @@ def main() -> None:
         rows = list(reader)
     by_id = {r["id"]: r for r in rows}
 
-    def add_note(r: dict, tag: str) -> None:
-        if tag not in r["check_notes"]:
-            r["check_notes"] = (r["check_notes"].rstrip() + " " + tag).strip()
+    def add_note(r: dict, tag: str, prefix: str = "") -> None:
+        """Append tag to check_notes once. With a prefix, an older tag that starts with it is replaced,
+        so a corrected reason or a changed recompute doesn't leave the stale tag behind."""
+        notes = r["check_notes"]
+        if tag in notes:
+            return
+        if prefix and prefix in notes:
+            i = notes.index(prefix)
+            depth, j = 0, i
+            for j in range(i, len(notes)):
+                depth += {"[": 1, "]": -1}.get(notes[j], 0)
+                if depth == 0:
+                    break
+            notes = (notes[:i].rstrip() + " " + notes[j + 1:].lstrip()).strip()
+        r["check_notes"] = (notes.rstrip() + " " + tag).strip()
 
     with open(CMP, newline="", encoding="utf-8") as f:
         for c in csv.DictReader(f):
@@ -299,7 +314,7 @@ def main() -> None:
             tag = f"[{c['id']} {c['recompute']} {c['verdict']}: {nums} {c['units']}]"
             for rid in [s.strip() for s in c["register_rows"].split(",") if s.strip()]:
                 if rid in by_id:
-                    add_note(by_id[rid], tag)
+                    add_note(by_id[rid], tag, prefix=f"[{c['id']} {c['recompute']} ")
 
     for rid, ch in CHANGES.items():
         r = by_id[rid]
@@ -308,7 +323,7 @@ def main() -> None:
             if k != "why":
                 r[k] = v
         if why:
-            add_note(r, f"[fold Dec 18: {why}]")
+            add_note(r, f"[fold Dec 18: {why}]", prefix="[fold Dec 18: ")
 
     for n in NEW:  # a NEW row is rewritten from its definition every run
         if n["id"] in by_id:

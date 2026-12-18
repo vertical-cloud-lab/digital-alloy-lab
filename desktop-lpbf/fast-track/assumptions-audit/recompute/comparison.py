@@ -120,8 +120,8 @@ ROWS = [
     # R07 purge and O2
     ("C28", "R07", "purge time to 1000 ppm", "GAS-02", "3.1 (CFD, Ø40 box v2: stale)",
      "4.8", "8", "7.5", "min", "disagree", "2.58",
-     "Perfect mixing gives 6.3 min. R07 worked from memory (no web). No decision flips: the start is at 1000 ppm "
-     "and the purge timeout is 60 min."),
+     "Perfect mixing gives 6.3 min. R07 worked from memory (no web), and its high (7.5) is below its expected (8); "
+     "both are kept as R07 wrote them. No decision flips: the start is at 1000 ppm and the purge timeout is 60 min."),
     ("C29", "R07", "purge time to 100 ppm", "GAS-03", "4.9 (extrapolated)",
      "9.5", "21", "73", "min", "disagree", "4.29",
      "R07's high case passes ftctl's 3,600 s purge timeout (CTL-16), but 100 ppm is a goal, not the start rule."),
@@ -130,7 +130,8 @@ ROWS = [
      "Agrees with the 0-D budget; ftctl's 150 ppm sits at R07's high end (conservative)."),
     ("C31", "R07", "argon per T3 build (three bars)", "GAS-18, EHS-20, GAS-20", "15.1 (14.9-15.3); 18.4-18.8 at ftctl's default",
      "9.1", "23.7", "42.3", "std m3", "disagree", "1.57",
-     "1.1/3.1/6.1 size-300 cylinders. R14 got about 16-18 std m3 (lasing time alone is 15.4). Every estimate needs "
+     "1.1/3.1/6.1 size-300 cylinders. R14 got 19-21 m3 at box conditions, about 16-18 std m3 (x0.843; lasing "
+     "time alone is 15.4 std m3). Every estimate needs "
      "more than one cylinder, and above ~17.4 std m3 two manifolded cylinders run out mid-build, against EHS's "
      "'at most two, not manifolded' (EHS-18)."),
     # R08 cross-flow
@@ -162,8 +163,10 @@ ROWS = [
     ("C38", "R09", "powder to buy for 5 Ø40 + 3 T3 builds", "POW-15", "10 kg bought",
      "0.7", "0.8", "1.0", "kg with reuse (1.3 kg without)", "agree", "", "The bought lot covers it many times over."),
     # R10 atomizer
-    ("C39", "R10", "atomizer yield in 20-63 um, share of charge", "POW-16", "17 (8-30); PR 481: 5-30",
+    ("C39", "R10", "atomizer yield, share of charge (design: 15-63 um cut; R10: 20-63 um)", "POW-16", "17 (8-30); PR 481: 5-30",
      "25", "50", "80", "% (35 kHz)", "disagree", "2.94",
+     "The cuts differ: the design's 17 % and PR 481's 10 % (5-30) are for 15-63 um, R10's for 20-63 um at 35 kHz, "
+     "so R10's would be a little higher on the design's cut. "
      "R10 had no web access and no measured Al size distribution; 20 kHz gives 13/26/69 %. The lab's measured Al "
      "SEM fractions (1.6-12 %) favor the design's lower figure. No decision flips: FT-1's powder is bought."),
     # R11 laser safety

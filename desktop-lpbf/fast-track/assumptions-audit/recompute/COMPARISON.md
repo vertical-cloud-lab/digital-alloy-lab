@@ -34,7 +34,7 @@ reflection's order of magnitude (C11, C12), and the screw piston's step, lead er
    sides. R02 worked from memory, and the design's 0.20 was fitted mostly on Cu-bearing tracks, so neither is solid.
    The first cubes settle it.
 3. **Argon per T3 build (C31): 23.7 std m³ expected (9.1-42.3), against the design's 15.1.** Every estimate, including
-   R14's 16-18 std m³, needs more than one size-300 cylinder. Above about 17.4 std m³ two cylinders run out mid-build.
+   R14's 19-21 m³ at box conditions (about 16-18 std m³), needs more than one size-300 cylinder. Above about 17.4 std m³ two cylinders run out mid-build.
    EHS allows at most two in the booth, not manifolded.
 4. **The cross-flow at 86 L/min is above R08's lift onset for AlSi10Mg (C32): 66 L/min (52-83).** The removal need
    is met from about 63-92 L/min (C33), so the window is 63-83 L/min at best, and may be empty. R08's compromise is
@@ -60,7 +60,8 @@ reflection's order of magnitude (C11, C12), and the screw piston's step, lead er
     hopper's "stops when the vibrator stops" lean optimistic. That's ORC session 501's question.
 12. **Purge times (C28, C29)** are 2.6-4.3× the stale CFD figures. Nothing flips: the start rule is 1000 ppm, and
     the timeout is 60 min.
-13. **Atomizer yield (C39):** R10 is 3× more optimistic than the design (no sources, no web). The lab's measured Al
+13. **Atomizer yield (C39):** R10 is 3× more optimistic than the design (no sources, no web), on a narrower cut
+    (20-63 µm against the design's 15-63 µm), so the gap is wider than the ratio shows. The lab's measured Al
     fractions favor the design. Nothing flips, because FT-1's powder is bought.
 
 ## Brief errors and cases not compared
@@ -106,10 +107,10 @@ reflection's order of magnitude (C11, C12), and the screw piston's step, lead er
 | C25 | R06 | frame stiffness requirement (head against bed) | STR-01 | 60 (100 goal), unsourced | - / - / - Hz | **disagree** | R06: 60 Hz is reasonable, not sharp; the floor sets it. At VC-A floor velocity the spot moves 12 um (3-sigma) at 34 Hz, 6.7 um at 60 Hz. PR 562's bound ('any frame >= 25 Hz holds') leaves the floor out, so it is too lenient if the floor is VC-A or worse. Settled by a floor-velocity reading at the bench. |
 | C26 | R06 | allowed spot motion | STR-02 | 8-11 (10 % of spot) | 5 / 10 / 20 um peak | **agree** |  |
 | C27 | R06 | forcing lines against the modes | STR-03, STR-05, STR-11, STR-12, STR-13 | fans 33.3 and 48.3 Hz; pump 28.75 Hz | - / - / - - | **new** | The NF-F12 at full speed (33.3 Hz) sits on the 34 Hz bench mode (r 0.98) and the 4414F (48.3 Hz) on the 46 Hz rigid-base mode (r 1.05). Keep fans and pump off the frame, or fix their speeds 25 % or more off a mode. |
-| C28 | R07 | purge time to 1000 ppm | GAS-02 | 3.1 (CFD, Ø40 box v2: stale) | 4.8 / 8 / 7.5 min | **disagree** | Perfect mixing gives 6.3 min. R07 worked from memory (no web). No decision flips: the start is at 1000 ppm and the purge timeout is 60 min. |
+| C28 | R07 | purge time to 1000 ppm | GAS-02 | 3.1 (CFD, Ø40 box v2: stale) | 4.8 / 8 / 7.5 min | **disagree** | Perfect mixing gives 6.3 min. R07 worked from memory (no web), and its high (7.5) is below its expected (8); both are kept as R07 wrote them. No decision flips: the start is at 1000 ppm and the purge timeout is 60 min. |
 | C29 | R07 | purge time to 100 ppm | GAS-03 | 4.9 (extrapolated) | 9.5 / 21 / 73 min | **disagree** | R07's high case passes ftctl's 3,600 s purge timeout (CTL-16), but 100 ppm is a goal, not the start rule. |
 | C30 | R07 | box O2 floor at 2 L/min (leaks, permeation) | GAS-08 | 150 (ftctl) vs 2-50 (0-D budget) | 2 / 16 / 185 ppm | **agree** | Agrees with the 0-D budget; ftctl's 150 ppm sits at R07's high end (conservative). |
-| C31 | R07 | argon per T3 build (three bars) | GAS-18, EHS-20, GAS-20 | 15.1 (14.9-15.3); 18.4-18.8 at ftctl's default | 9.1 / 23.7 / 42.3 std m3 | **disagree** | 1.1/3.1/6.1 size-300 cylinders. R14 got about 16-18 std m3 (lasing time alone is 15.4). Every estimate needs more than one cylinder, and above ~17.4 std m3 two manifolded cylinders run out mid-build, against EHS's 'at most two, not manifolded' (EHS-18). |
+| C31 | R07 | argon per T3 build (three bars) | GAS-18, EHS-20, GAS-20 | 15.1 (14.9-15.3); 18.4-18.8 at ftctl's default | 9.1 / 23.7 / 42.3 std m3 | **disagree** | 1.1/3.1/6.1 size-300 cylinders. R14 got 19-21 m3 at box conditions, about 16-18 std m3 (x0.843; lasing time alone is 15.4 std m3). Every estimate needs more than one cylinder, and above ~17.4 std m3 two manifolded cylinders run out mid-build, against EHS's 'at most two, not manifolded' (EHS-18). |
 | C32 | R08 | flow at which the leading edge starts to lift AlSi10Mg | GAS-14, GAS-12 | 86 L/min in use; CFD shear over the pick-up band on 0.4-0.5 % of the plate | 52 / 66 / 83 L/min | **disagree** | 86 L/min is above the whole lift range. Best single flow for AlSi10Mg: 60-70 L/min (2.1-2.4 m/s at the slot). For 316L the lift onset is 73/87/110 L/min, so 86 L/min fits. |
 | C33 | R08 | flow at which the trailing-edge speed meets the 2 m/s removal need | GAS-11, GAS-12 | 2.5 m/s mean at 3 mm (72 L/min x 1.2 = 86) | 63 / 77 / 92 L/min | **agree** | The overlap of 'enough to remove' and 'below lift' is 63-83 L/min at best and may be empty. |
 | C34 | R08 | slot exit speed at 86 L/min (120 x 4 mm) | GAS-12 | 3.0 | 2.99 / 2.99 / 3.79 m/s | **agree** | 3.53-3.79 m/s if the 86 is standard L/min: the flowmeter's units (SCFH air on the RMC-104) need converting. |
@@ -117,7 +118,7 @@ reflection's order of magnitude (C11, C12), and the screw piston's step, lead er
 | C36 | R09 | powder per Ø40 build (cubes) | POW-01, POW-05 | 30 / 45 (10 / 15 mm), 33 / 50 at DF 2.0 | 31 / 56 / 87 g | **disagree** | R09 assumed four or three cubes 10-15 mm on a 3 mm base. 56 g is over the Ø40 hopper's ~27.5 g usable fill (POW-05), so a Ø40 15 mm build needs refills too, or hand dosing. |
 | C37 | R09 | hopper: 42 g against ~125 cm3 | POW-05, POW-11 | Ø40 hopper ~30 cm3 (42 g); T3 hopper ~125 cm3 (175 g) | - / - / - - | **not-comparable** | Brief error: the brief merged the Ø40 hopper's 42 g with the T3 hopper's 125 cm3, so R09's 'badly undersized for its volume' is an artifact. Its numbers are still usable per bed (C35, C36). |
 | C38 | R09 | powder to buy for 5 Ø40 + 3 T3 builds | POW-15 | 10 kg bought | 0.7 / 0.8 / 1.0 kg with reuse (1.3 kg without) | **agree** | The bought lot covers it many times over. |
-| C39 | R10 | atomizer yield in 20-63 um, share of charge | POW-16 | 17 (8-30); PR 481: 5-30 | 25 / 50 / 80 % (35 kHz) | **disagree** | R10 had no web access and no measured Al size distribution; 20 kHz gives 13/26/69 %. The lab's measured Al SEM fractions (1.6-12 %) favor the design's lower figure. No decision flips: FT-1's powder is bought. |
+| C39 | R10 | atomizer yield, share of charge (design: 15-63 um cut; R10: 20-63 um) | POW-16 | 17 (8-30); PR 481: 5-30 | 25 / 50 / 80 % (35 kHz) | **disagree** | The cuts differ: the design's 17 % and PR 481's 10 % (5-30) are for 15-63 um, R10's for 20-63 um at 35 kHz, so R10's would be a little higher on the design's cut. R10 had no web access and no measured Al size distribution; 20 kHz gives 13/26/69 %. The lab's measured Al SEM fractions (1.6-12 %) favor the design's lower figure. No decision flips: FT-1's powder is bought. |
 | C40 | R11 | eye MPE at 1070 nm, 10 s and longer | EHS-03 | 5.0 | - / 5.06 / - mW/cm2 | **agree** | ANSI Z136.1 and IEC 60825-1 give the same value. |
 | C41 | R11 | NOHD, collimated 5 mm beam | EHS-08 | 10.6 | 10.6 / 15 / 21 km | **agree** | The design's figure is R11's low (top-hat average vs Gaussian peak). |
 | C42 | R11 | eyewear OD for the direct collimated beam | EHS-06 | >= 5.3 | 5.3 / 5.9 / 5.9 OD | **agree** | R11's expected uses the Gaussian peak. The LG1's OD 7+ covers both. |

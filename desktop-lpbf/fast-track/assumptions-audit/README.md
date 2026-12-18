@@ -15,84 +15,87 @@ Ranked by what a wrong value would cost. Safety and whether FT-1 may run at all 
 laser, then whether FT-1 makes a dense part, then money and time. Each risk lists the cheap measurement that would
 settle it; they're collected in the [day-0/1 list](#cheap-measurements-on-day-0-or-1) below.
 
-1. **Argon: FT-1 has no cylinder that EHS's rule allows, and a three-bar T3 build needs 1.6-3 cylinders.**
-   EHS's Oct 8 email allows at most two argon cylinders in the booth, not manifolded, with no dewar (EHS-18). The
-   atomizer already has two, so FT-1's first cylinder is a third (EHS-18's note, Sterling, Dec 17). The register's
-   15.1 std m³ per T3 build assumes the flow drops to 2 L/min whenever the laser is off. ftctl's default keeps full
-   flow through every recoat, which gives 18.4-18.8 std m³ (GAS-18). The independent recomputes get 23.7 std m³
-   (9.1-42.3, R07) and about 16-18 (R14): more than one cylinder in every case (C31). Two manifolded cylinders run
-   out above about 17.4 std m³ (GAS-20). **Flips if:** EHS agrees to a third cylinder, or to a manifold (EHS-19),
-   or FT-1 builds one bar at a time, at 0.6-0.7 of a cylinder, as open PR 562 proposes. **Settle it:** ask EHS in
-   writing about a third cylinder and where it may stand, then read the regulator's gauge before and after the first
-   purge and the first Ø40 build to get real std m³ per hour at each flow.
+1. **Argon: FT-1 has no cylinder that EHS's rule allows, and a three-bar T3 build needs 1.6-3 cylinders.** EHS's Oct 8
+   email allows at most two argon cylinders in the booth, not manifolded, with no dewar (EHS-18). The atomizer already
+   has two, so FT-1's first cylinder is a third (EHS-18's note, Sterling, Dec 17). The register's 15.1 std m³ per T3
+   build assumes the flow drops to 2 L/min whenever the laser is off. ftctl's default keeps full flow through every
+   recoat, which gives 18.4-18.8 std m³ (GAS-18). The independent recomputes get 23.7 std m³ (9.1-42.3, R07) and 19-21
+   m³ at box conditions, about 16-18 std m³ (R14): more than one cylinder in every case (C31). Two manifolded
+   cylinders run out above about 17.4 std m³ (GAS-20). **Flips if:** EHS agrees to a third cylinder, or to a manifold
+   (EHS-19), or FT-1 builds one bar at a time, as open PR 562 proposes. One bar fits in one cylinder (0.6-0.7) only
+   with the low flow between scans, which is still off by default in ftctl (GAS-19) until a build shows the gas sheet
+   recovers in time. At full flow, one bar takes 1.1-1.2 cylinders. **Settle it:** ask EHS in writing about a third
+   cylinder and where it may stand, then read the regulator's gauge before and after the first purge and the first Ø40
+   build to get real std m³ per hour at each flow.
 2. **Class 1 rests on the housing and interlock. As drawn, the interlocks reach PL c, not PL d, and a stray focused
-   beam beats the laser's stop time.** No eyewear covers a focused hit (OD 9.5 needed, C43), so the LSO's
-   acceptance of Class 1 (EHS-01, not yet given) depends on the enclosure. Open PR 500 finds that the lid, beam-tube
-   and E-stop functions reach PL c and the key PL b (EHS-11, CTL-12). PL d needs one or two Dold LG5925 relays
-   ($143-286), which aren't under the cap. The laser drops diode power within 500 ms, or 1,000 ms with one loop
-   failed (CTL-02). A focused, stationary 400 W beam goes through 1.9 mm stainless in about 5 ms (0.2-110, C44).
-   **Flips if:** the wall's passive rating at a stray beam's real spot size covers the stop time, and the LSO
-   accepts PL c with the daily proof test. **Settle it:** time the laser's emission-off at low power with a
-   photodiode and a scope when the lid opens. Then run a burn test on a wall coupon at the stray-beam spot size,
-   scaled down in power. Put both, and PR 500's PL finding, to the LSO.
-3. **The chiller bought now has nothing holding the laser under IPG's 3.5 bar, and it may overload its 20 A
-   circuit.** The CW-6000DN's pump reaches 2.7 / 2.8-4 / 5.2 bar near shut-off (R13, C49). The cooling README
-   asks for a bypass under 3.5 bar. The PR 547/557 cut, though, moved the loop's relief valve, bypass and gauges to
-   `later` with L10w, and the chiller came in without them (THM-32). Open PR 500 adds a ball-valve bypass, but no
-   relief or gauge. TEYU lists 7.5-17.4 A for the DN against 16 A continuous on a 20 A circuit (THM-14, C48).
-   Cloudray lists it "Not in Stock, Consult", with no 30-day return on items of $1,000 or more (CST-11).
-   **Flips if:** the pump's dead-head pressure is under about 3.2 bar and the nameplate is 16 A or less.
-   **Settle it:** before connecting the laser, dead-head the pump into a $10-35 gauge and read the nameplate.
-   Clamp-meter it at full load.
-4. **The process window was checked at a 30 µm layer, but the powder makes about 60 µm, and the absorptivity
-   could be higher than the model's.** At steady state the powder layer is the step divided by its packing:
-   55/60/70 µm for a 30 µm step (R18, C64; the design's own powder notes agree). The process model tests lack of
-   fusion at 30 µm (PW-04). Its Tang sum for the 255 W, 1.25 m/s, 0.10 mm set reaches 1.0 at about 66 µm, so the
-   margin is almost gone. On the other side, R02 expects a melt-pool absorptivity of 0.35 (0.25-0.50, C06), above
-   the set's own keyhole flip at 0.27. The model's 0.20 was fitted mostly on AlSi10Mg + 4 % Cu tracks (PW-05,
-   LAS-13). The window narrows from both sides. **Flips if:** the effective layer is above about 66 µm (lack of
-   fusion) or A is above 0.27 (keyhole). **Settle it:** weigh ten dry-spread layers on a tared plate to get the
-   real packing and layer. Then run the first cube ladder across both edges (King 13-30, Tang 0.7-1.2) and
-   section it.
+   beam beats the laser's stop time.** No eyewear covers a focused hit (OD 9.5 needed, C43), so the LSO's acceptance
+   of Class 1 (EHS-01, not yet given) depends on the enclosure. Open PR 500 finds that the lid, beam-tube and E-stop
+   functions reach PL c and the key PL b (EHS-11, CTL-12). PL d needs one or two Dold LG5925 relays ($143-286), which
+   aren't under the cap. The laser drops diode power within 500 ms, or 1,000 ms with one loop failed (CTL-02). A
+   focused, stationary 400 W beam goes through 1.9 mm stainless in about 5 ms (0.2-110, C44). **Flips if:** the wall's
+   passive rating at a stray beam's real spot size covers the stop time, and the LSO accepts PL c with the daily proof
+   test. **Settle it:** time the laser's emission-off at low power with a photodiode and a scope when the lid opens.
+   Then run a burn test on a wall coupon at the stray-beam spot size, scaled down in power. Put both, and PR 500's PL
+   finding, to the LSO.
+3. **The chiller bought now has nothing holding the laser under IPG's 3.5 bar, and it may overload its 20 A circuit.**
+   The CW-6000DN's pump reaches 2.7 / 2.8-4 / 5.2 bar near shut-off (R13, C49). The cooling README asks for a bypass
+   under 3.5 bar. The PR 547/557 cut, though, moved the loop's relief valve, bypass and gauges to `later` with L10w,
+   and the chiller came in without them (THM-32). Open PR 500 adds a ball-valve bypass, but no relief or gauge. TEYU
+   lists 7.5-17.4 A for the DN against 16 A continuous on a 20 A circuit (THM-14, C48). Cloudray lists it "Not in
+   Stock, Consult". The $999 shown is the default 220 V variant's price; the DN's wasn't confirmed, and Cloudray's
+   30-day return excludes items of $1,000 or more (CST-11). **Flips if:** the pump's dead-head pressure is under about
+   3.2 bar and the nameplate is 16 A or less. **Settle it:** before connecting the laser, dead-head the pump into a
+   $10-35 gauge and read the nameplate. Clamp-meter it at full load.
+4. **The process window was checked at a 30 µm layer, but the powder makes about 60 µm, and the absorptivity could be
+   higher than the model's.** At steady state the powder layer is the step divided by its packing: 55/60/70 µm for a
+   30 µm step (R18, C64; the design's own powder notes agree). The process model tests lack of fusion at 30 µm
+   (PW-04). Its Tang sum for the 255 W, 1.25 m/s, 0.10 mm set reaches 1.0 at about 66 µm, so the margin is almost
+   gone. On the other side, R02 expects a melt-pool absorptivity of 0.35 (0.25-0.50, C06), above the set's own keyhole
+   flip at 0.27. The model's 0.20 was fitted mostly on AlSi10Mg + 4 % Cu tracks (PW-05, LAS-13). The window narrows
+   from both sides. **Flips if:** the effective layer is above about 66 µm (lack of fusion) or A is above 0.27
+   (keyhole). **Settle it:** weigh ten dry-spread layers on a tared plate to get the real packing and layer. Then run
+   the first cube ladder across both edges (King 13-30, Tang 0.7-1.2) and section it.
 5. **A cross-flow of 86 L/min is above the lift onset for AlSi10Mg.** R08 puts the onset at 66 L/min (52-83) at the
    plate's leading edge. The design's own CFD has the shear over the pick-up band on part of the plate (GAS-14,
-   GAS-12, C32). Removal needs 63-92 L/min (C33), so the window is 63-83 L/min at best, and may be empty. For 316L,
-   86 L/min fits. **Flips if:** a spread layer stays put at 86 L/min. **Settle it:** blow test with the laser off.
-   Spread a layer, run 50, 65 and 86 L/min for a minute each, then photograph and weigh the layer.
+   GAS-12, C32). Removal needs 63-92 L/min (C33), so the window is 63-83 L/min at best, and may be empty. For 316L, 86
+   L/min fits. **Flips if:** a spread layer stays put at 86 L/min. **Settle it:** blow test with the laser off. Spread
+   a layer, run 50, 65 and 86 L/min for a minute each, then photograph and weigh the layer.
 6. **$49 of headroom, against several open items that each cost more.** The `now` total is $34,950.98 (CST-01,
-   CST-02). Still open: the Nilfisk vacuum's Group E approval for AlSi10Mg ($3,190 if it fails; EHS-26, CST-05,
-   C67), a Windows PC if the XY2-100 controller misses its Jan 12 bench gate ($414.99, or $0 from CAEDM; CTL-35),
-   PL d relays ($143-286), the chiller path's relief and gauge (about $125-160, THM-32) and the chiller's freight
-   ($200 assumed). Open PRs 562, 556 and 500 each recompute the total: $983.47, $45.34 and $20.99 of headroom.
-   **Flips if:** any one of these lands. **Settle it:** get Nilfisk's written approval for AlSi10Mg (and read the
-   vacuum's nameplate), ask CAEDM for the loan PC now, and get Cloudray's freight and ship date in writing. The RTC4 card's live price
-   ($340 with free shipping) frees about $69.
+   CST-02). Still open: the Nilfisk vacuum's Group E approval for AlSi10Mg ($3,190 if it fails; EHS-26, CST-05, C67),
+   a Windows PC if the XY2-100 controller misses its Jan 12 bench gate ($414.99, or $0 from CAEDM; CTL-35), PL d
+   relays ($143-286), the chiller path's relief and gauge (about $125-160, THM-32) and the chiller's freight ($200
+   assumed). Open PRs 562, 556 and 500 each recompute the total: $983.47, $45.34 and $20.99 of headroom. **Flips if:**
+   any one of these lands. **Settle it:** get Nilfisk's written approval for AlSi10Mg (and read the vacuum's
+   nameplate), ask CAEDM for the loan PC now, and get Cloudray's freight and ship date in writing. The RTC4 card is
+   budgeted at $408.80 (its $400 row plus $8.80 shipping in `budget.py`); its listing now shows $340 with free
+   shipping, which frees about $69 (CTL-08).
 7. **The T3 hopper is short, and the dose factor is about 2.1, not 1.8.** Once the denser melted layer over the bars
-   is counted (they cover 71 % of the plate), the T3 build needs 198 g (157-255, R09, C35). That's above the
-   hopper's ~175 g brim fill (POW-11). The real-size spreading run on ORC (PR 539, still running) lands 47-49 % of
-   the dose on the plate, so the dose factor is about 2.1 (POW-02). Its hopper also flows about 30 % faster than the
-   coarse-grain runs (POW-26). A Ø40 build of 10-15 mm cubes needs 56 g (31-87) against the Ø40 hopper's ~27.5 g
-   usable fill (C36, POW-05). **Flips if:** the measured dose factor is under about 1.7 and the hopper fill is over
-   200 g. **Settle it:** measure the bought lot's apparent and tap density. Calibrate the dose per stroke by
-   weighing ten strokes, and run a 20-layer dry spread, weighing what lands and what overflows.
+   is counted (they cover 71 % of the plate), the T3 build needs 198 g (157-255, R09, C35). That's above the hopper's
+   ~175 g brim fill (POW-11). The real-size spreading run on ORC (PR 539, still running) lands 47-49 % of the dose on
+   the plate, so the dose factor is about 2.1 (POW-02). Its hopper also flows about 30 % faster than the coarse-grain
+   runs (POW-26). A Ø40 build of 10-15 mm cubes needs 56 g (31-87) against the Ø40 hopper's ~27.5 g usable fill (C36,
+   POW-05). **Flips if:** the measured dose factor is under about 1.7 and the hopper fill is over 200 g. **Settle
+   it:** measure the bought lot's apparent and tap density. Calibrate the dose per stroke by weighing ten strokes, and
+   run a 20-layer dry spread, weighing what lands and what overflows.
 8. **A three-bar build takes 18.5 h unless the block runs below the plate's set point.** With the block at set point
    and the controller's +5 K band, R14 gets 18.5 h (7.3-62, C51), against the design's 5.5-11 h (PW-15). With the
    block 20 K below, it gets 5.4 h, which agrees with the design's 4.1-6.2 h (C52). The absorbed fraction (0.3-0.6,
-   PW-13) and the conductance (CTL-21) drive it, and neither has been measured. **Flips if:** G is 2.5 W/K or more
-   and the absorbed fraction 0.3 or less. **Settle it:** run a decay test (heat to 200 °C, cut the heaters, log plate
-   and block) to get G. Then a one-layer heat test, scanning a known energy and logging the plate's rise, to get the
-   absorbed fraction.
+   PW-13) and the conductance (CTL-21) drive it, and neither has been measured. At R14's expected conductance (2.5
+   W/K), even the low absorbed fraction (0.3) takes 14.1 h. **Flips if:** the block runs about 20 K below the plate's
+   set point (5.4 h), or the decay test finds G near 5 W/K with an absorbed fraction near 0.3 (7.3 h, R14's low case).
+   **Settle it:** run a decay test (heat to 200 °C, cut the heaters, log plate and block) to get G. Then a one-layer
+   heat test, scanning a known energy and logging the plate's rise, to get the absorbed fraction.
 9. **The screw piston's rails may tilt the plate by most of a layer over a build.** With class C MGN12 rails, the
    plate's tilt across 112 mm changes by 20-25 µm over 15 mm. Unclassed rails aren't bounded by any catalog. The
-   $22.79 Amazon pair states no class (STR-19, C71). The per-layer step error is ±2 µm (1-5) at 8-16 microsteps
-   (STR-17, C68). **Flips if:** the tilt change is over 20 µm. Then fit H-class rails or a tilt adjustment.
-   **Settle it:** a dial-indicator test, with R15b's pass marks.
+   $22.79 Amazon pair states no class (STR-19), so treat it as unclassed (C71). The per-layer step error is ±2 µm
+   (1-5) at 8-16 microsteps (STR-17, C68). **Flips if:** the tilt change is over 20 µm. Then fit H-class rails or a
+   tilt adjustment. **Settle it:** a dial-indicator test, with R15b's pass marks.
 10. **The frame target is unsettled: 60 Hz in the base, 25 Hz in PR 562, 60 Hz again in PR 500, and the floor is
-    unmeasured.** R06 finds that the floor's vibration sets what the frame needs. At VC-A the spot moves 12 µm at
-    34 Hz and 6.7 µm at 60 Hz (C25). The as-drawn frame's modes sit on the fans' lines: 33.3 Hz on the 34 Hz bench
-    mode and 48.3 Hz on the 46 Hz rigid-base mode (C27). **Flips if:** the floor is under VC-C (12.5 µm/s). Then the
-    as-drawn 34 Hz frame passes. **Settle it:** a knock test on the frame and the bench, and a floor-velocity
-    reading at the bench (a phone accelerometer will do for a first look; STR-27).
+    unmeasured.** R06 finds that the floor's vibration sets what the frame needs. At VC-A the spot moves 12 µm at 34
+    Hz and 6.7 µm at 60 Hz (C25). The as-drawn frame's modes sit on the fans' lines: 33.3 Hz on the 34 Hz bench mode
+    and 48.3 Hz on the 46 Hz rigid-base mode (C27). **Flips if:** the floor is under VC-C (12.5 µm/s). Then the
+    as-drawn 34 Hz frame passes. **Settle it:** a knock test on the frame and the bench, and a floor-velocity reading
+    at the bench (a phone accelerometer will do for a first look; STR-27).
 
 Also consequential, but bounded or with a known fix:
 
@@ -305,14 +308,14 @@ and 4 answered a different case than the design uses. The disagreements, largest
 |---|---|---|---|
 | C64, C65 | effective powder layer for a 30 µm step; melt depth needed | 30 µm; ~36 µm | 55 / 60 / 70 µm; 55-65 / 70 / 85 µm |
 | C06 | AlSi10Mg melt-pool absorptivity (conduction) | 0.20 | 0.25 / 0.35 / 0.50 (R02, from memory) |
-| C31 | argon per T3 build | 15.1 std m³ | 9.1 / 23.7 / 42.3 std m³ (R07, from memory) |
+| C31 | argon per T3 build | 15.1 std m³ | 9.1 / 23.7 / 42.3 std m³ (R07, from memory); 19-21 m³ at box conditions, about 16-18 std m³ (R14) |
 | C32 | flow at which AlSi10Mg lifts at the plate's leading edge | 86 L/min in use | 52 / 66 / 83 L/min |
 | C51 | T3 build, block at set point, +5 K band | 5.5-11 h | 7.3 / 18.5 / 62 h |
 | C35, C36 | powder per build, T3 and Ø40 | 164-174 g; 30-50 g | 157 / 198 / 255 g; 31 / 56 / 87 g |
 | C25 | frame requirement | 60 Hz (PR 562: 25 Hz) | the floor decides: 34 Hz fails at VC-A, passes under VC-C |
 | C61 | DEM work of adhesion | 1.0 mJ/m² | 0.06 / 0.1-0.2 / 0.3 mJ/m² (PR 540's prior: 0.2) |
-| C28, C29 | purge to 1000 and 100 ppm | 3.1 and 4.9 min (stale CFD) | 4.8-8 and 9.5 / 21 / 73 min |
-| C39 | atomizer yield, 20-63 µm | 17 % (PR 481: 10 %) | 25 / 50 / 80 % (R10, no sources) |
+| C28, C29 | purge to 1000 and 100 ppm | 3.1 and 4.9 min (stale CFD) | 4.8 / 8 / 7.5 (R07's high is below its expected) and 9.5 / 21 / 73 min |
+| C39 | atomizer yield | 17 % of charge in 15-63 µm (PR 481: 10 %, 5-30) | 25 / 50 / 80 % in 20-63 µm at 35 kHz (R10, no sources) |
 
 The recomputes also raised seven things the design doesn't carry: the chiller path's missing relief (C49), the
 burn-through time against the stop time (C44), a pool tilted at exactly the beam's angle (C13), the fans and pump on
@@ -420,7 +423,9 @@ is comfortable: CST-02's $49 of headroom is confirmed, and it is still risk 6. T
   - **The f-theta lens:** live at $539.99, matches.
   - **The RTC4 card:** live at $340 with free shipping, against the plan's $408.80, so about $69 of headroom before
     tax.
-  - **The chiller:** still $999 and "Not in Stock, Consult".
+  - **The chiller:** "Not in Stock, Consult". The $999 shown is the default 220 V (AH) variant's price; selecting
+    the DN didn't change the page, so the DN's price isn't confirmed, nor the freight. Cloudray's 30-day return
+    excludes items of $1,000 or more, so whether this one can go back depends on that price.
   - **Not read:** the hurrySCAN 25 (eBay's error page, twice) and the X-LSM150A (a bot check, not attempted again).
     Both were last read on Dec 17 morning (PR 563).
 
@@ -432,7 +437,7 @@ changed row's `open_prs` cell quotes them.
 
 | PR | what it changes | state | current value |
 |---|---|---|---|
-| 562 (issue 544, build modules) | frame line 25 Hz (STR-01); the CB 154 bench (STR-09); T3 one bar at a time and the second cylinder and header to later (EHS-19, CST-07); an OX-6 room monitor in now (EHS-21); now $34,016.53, headroom $983.47; first coupons Jan 26-27 | proposed | base: 60 Hz, $49.02 headroom |
+| 562 (issue 544, build modules) | frame line 25 Hz (STR-01); the CB 154 bench (STR-09); T3 one bar at a time and the second cylinder and header to later (EHS-19, CST-07; one cylinder only with the low flow between scans, which is off by default, GAS-19); an OX-6 room monitor in now (EHS-21); now $34,016.53, headroom $983.47; first coupons Jan 26-27 | proposed | base: 60 Hz, $49.02 headroom |
 | 500 (issue 494, install and power) | interlocks at PL c (EHS-11, CTL-12); a ball-valve bypass for the chiller (THM-07, THM-32); a 20 A F1 breaker (THM-18); circuit B 14.0 A, 15.0-15.5 A with a UPS (THM-16); welded pedestal 81.9 Hz (STR-07); headroom $20.99 | proposed (PL analysis done) | PR 500's PL c is the better-supported finding |
 | 556 (issue 549, XY2-100 controller) | gate drop 30 µs, watchdog 250 ms, heartbeat 5 ms (CTL-10, CTL-27); 12-bit power at 0.1 W (CTL-08); headroom $45.34 | proposed | the merged budget already buys its board |
 | 563 (issue 559, returns) | return terms and windows (CST-08 to CST-11, CST-25); RTC4 $340 with free shipping | final | PR's terms (read Dec 17) |
