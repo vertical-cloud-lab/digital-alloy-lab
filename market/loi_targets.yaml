@@ -270,14 +270,17 @@ targets:
       LPBF shear-coax injector face core (36 mm, 12 coax elements, 0.35 mm annular gaps), modeled on NASA MSFC's 1.2K
       lbf LOX/GH2 PC020 injector
     letter_qualification_route: >-
-      CT and cold-flow of printed elements, then subscale LOX/H2 hot-fire at Sierra's Badger facility or AFRL Edwards;
-      NASA-STD-6030
-    letter_they_provide: injector-element requirements, test support, a route into its AFRL-funded engine maturation
+      CT and cold-flow of printed elements, then subscale LOX/H2 hot-fire in Sierra's own test cells (it sells test
+      time, 1 to 150,000 lbf) or at AFRL Edwards; NASA-STD-6030
+    letter_they_provide: >-
+      injector-element requirements, LOX/H2 hot-fire test time and spray diagnostics, a route into its AFRL-funded
+      engine maturation
     likelihood: 3
     likelihood_reason: >-
       Headquarters is regional but propulsion work is in Wisconsin; mid-size company with a new CEO (March 2026).
     value: 4
-    value_reason: Develops a LOX/LH2 engine with printed parts and owns its own test facility.
+    value_reason: >-
+      Develops a LOX/LH2 engine with printed parts and sells time on its own test cells, which burn LOX and hydrogen.
     confidence: verified
     sources:
     - https://satnews.com/2025/02/17/sierra-space-completes-vortex-lh2-engine-test-campaign/
@@ -286,11 +289,16 @@ targets:
       https://3dprint.com/305220/sierra-spaces-new-engine-uses-agile-spaces-3d-printed-preburner-for-better-propulsion/
     - >-
       https://aviationweek.com/space/launch-vehicles-propulsion/sierra-space-names-ex-ursa-major-leader-new-ceo
+    - https://www.sierraspace.com/space-technology/spaceflight-hardware/propulsion/
+    - https://www.sierraspace.com/space-technology/rocket-engines-propulsion-systems/
     notes: >-
       Whether the VORTEX injector itself is printed was not confirmed; its US patents (USPTO search, 18 Dec) cover
       vortex hybrid motors, a hybrid's liquid injector and vortex reaction-control thrusters, and none describes a
-      printed injector. Its CEO since March 2026 previously ran Ursa Major, a possible warm path. A Madison, WI propulsion office appears only in older coverage and was dropped. No
-      2026 VORTEX news found.
+      printed injector. Its CEO since March 2026 previously ran Ursa Major, a possible warm path. A Madison, WI
+      propulsion office appears only in older coverage and was dropped. Its own propulsion pages (read 18 Dec 2026)
+      say the VR35K-A is in final integration and testing, list four test cells for engines up to 150,000 lbf with
+      cryogenic propellants, and offer testing as a service from 1 to 150,000 lbf (configured for LOX, RP-1, GH2 and
+      GOX among others, with upgrades for LH2 and LCH4), plus spray analysis; the pages do not name the test site.
   - part_id: P1-injector
     target: Phantom Space
     unit_or_program: Daytona launch vehicle

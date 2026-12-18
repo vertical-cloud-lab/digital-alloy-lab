@@ -63,10 +63,10 @@ Companies only (the `sector` column), best three per part, with where they are:
 
 ## What the research found
 
-- **P1:** no Utah maker of liquid-engine injectors (Northrop Grumman's Utah sites build solid motors); the nearest
-  are Ursa Major, Sierra Space and Agile in Colorado. In Utah, USU's Propulsion Research Laboratory could cold-flow
-  and hot-fire subscale injectors on campus (8). Rocket Lab and Rocketdyne print injectors themselves and score
-  low on likelihood.
+- **P1:** no Utah maker of liquid-engine injectors (Northrop Grumman's Utah sites build solid motors); the nearest are
+  Ursa Major, Sierra Space and Agile in Colorado, and Sierra Space sells hot-fire time on test cells that burn LOX and
+  hydrogen, the anchor's propellants. In Utah, USU's Propulsion Research Laboratory could cold-flow and hot-fire
+  subscale injectors on campus (8). Rocket Lab and Rocketdyne print injectors themselves and score low on likelihood.
 - **P2:** the tank's own team (SDL, Velo3D, and ATI, which printed the full-ESPA version), then Colorado's cluster:
   Agile's piston tanks, Lockheed Martin's printed titanium tank domes, Orbit Fab's shuttles and depots, and True
   Anomaly and MDA Space USA (formerly Blue Canyon), which buy tanks or propulsion. Momentus (California) flew its
@@ -133,10 +133,10 @@ then the higher value).
 - **Every row was read twice** against its own sources, the second time on 18 Dec, which corrected most rows and
   changed nine scores (each is in the commit history); USU's Propulsion Research Laboratory (P1) was added that day.
   The top companies' own sites were also read that day, which corrected Agile's tank alloy and updated Ursa Major,
-  Optisys, Weather Stream and Custom Microwave (on its parent Lyntris's site). All 61 rows are `verified`: every fact
-  was read on a source page (through the lab's browser route, an Internet Archive copy or USPTO's patent search where
-  a page refuses the runner), and open questions and the lab's own proposals are marked in the notes. All 289 source
-  links were checked on 18 Dec; only BAE's two WSF-M pages could not be reached.
+  Optisys, Weather Stream, Sierra Space and Custom Microwave (on its parent Lyntris's site). All 61 rows are
+  `verified`: every fact was read on a source page (through the lab's browser route, an Internet Archive copy or
+  USPTO's patent search where a page refuses the runner), and open questions and the lab's own proposals are marked in
+  the notes. All 291 source links were checked on 18 Dec; only BAE's two WSF-M pages could not be reached.
 - **Volumes** are thread 1's estimates (issue 570, PR #591: `market/part_volumes.csv` at `d9b69bc6`), plus figures
   specific to the target; rebuild with `--volumes <file> --volumes-ref <commit>`, and add `--check` to confirm the
   CSV, README table, letters and this file's link count are current. In the letters the volume is a note for the
