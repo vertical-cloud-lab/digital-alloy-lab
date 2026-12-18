@@ -2,7 +2,7 @@
 
 67 reconstructions of the 67 parts in [`catalog.md`](catalog.md) (issue 578). Each render is our own CadQuery model (isometric view and half section, cut faces orange), not a photo of the part. Click a render for the part's `RECONSTRUCTION.md`: sources, method, every dimension with its source and uncertainty, and how to print it on FT-1.
 
-**Fidelity grades:** A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known dimension; D envelope or plausible shape. Counts: A 0, B 6, C 14, D 47.
+**Fidelity grades:** A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known dimension; D envelope or plausible shape. Counts: A 0, B 6, C 15, D 46.
 
 **FT-1:** 2 fit a bed at full size; the rest list the largest scale that fits and a full-size section that does (beds: T3 plate 112 × 51 mm with 11 mm builds, Ø40 plate with 15 mm builds, Ø25 sleeve; 2 mm margin assumed).
 
@@ -277,6 +277,14 @@ Sources: [S1](https://www.offshore-mag.com/regional-reports/australia-new-zealan
 
 Sources: [S2](edison/oil-gas/answer.md) Edison literature search: oil and gas · [S3](edison/geothermal-hydro-plant-spares/answer.md) Edison literature search: geothermal, hydropower, wind, grid and plant spares
 
+### IMI Critical Engineering LPBF Inconel 718 choke-valve trim (cage) with a DRAG multi-stage flow path (API 20S AMSL 3)
+
+[<img src="imi-critical-in718-choke-valve-cage/render.png" width="640" alt="render of imi-critical-in718-choke-valve-cage">](imi-critical-in718-choke-valve-cage/RECONSTRUCTION.md)
+
+**Grade C** · LPBF · IN718 · 106 × 106 × 150 mm · FT-1: 0.14x on D40 · status: field trial (December 2021); first printed November 2020 · [`imi-critical-in718-choke-valve-cage/`](imi-critical-in718-choke-valve-cage/RECONSTRUCTION.md)
+
+Sources: [S1](https://www.laserfocusworld.com/industrial-laser-solutions/article/14213498/laying-the-groundwork-for-industrial-3d-printed-parts) Laying the groundwork for industrial 3D-printed parts · [S2](https://www.api.org/products-and-services/standards/important-standards-announcements/api-20s) API Specification 20S, Additively Manufactured Metallic Components for Use in the Petroleu · [S3](https://web.archive.org/web/20240919181958/https://velo3d.com/wp-content/uploads/2023/09/Print-and-Repeat-Validating-Metal-AM-Part-Repeatability-Scalability-Final.pdf) Print and repeat: validating metal AM part repeatability and scalability (case study) · [S4](https://cdn.goengineer.com/velo3d-imi-critical-engineering-case-study-goengineer.pdf) Industrial 3D-printed parts for oil and gas field service applications (case study)
+
 ### Vallourec WAAM circulating head, DNV GL AM JIP demonstrator (about 1.2 m, tested to 9,000 psi)
 
 [<img src="vallourec-dnv-gl-jip-waam-circulating-head/render.png" width="640" alt="render of vallourec-dnv-gl-jip-waam-circulating-head">](vallourec-dnv-gl-jip-waam-circulating-head/RECONSTRUCTION.md)
@@ -332,14 +340,6 @@ Sources: [S1](https://doi.org/10.1109/ACCESS.2020.2982841) A general framework f
 **Grade D** · Wire arc additive manufacturing (nickel wire) · Alloy 617 · 900 × 324 × 492 mm · FT-1: 0.038x on D40 · status: installed (2022) · [`chevron-lincoln-electric-hydrogen-furnace-pressure-components/`](chevron-lincoln-electric-hydrogen-furnace-pressure-components/RECONSTRUCTION.md)
 
 Sources: [S1](https://3dprint.com/290876/chevron-avoids-refinery-shutdown-thanks-to-3d-printed-replacement-parts/) Chevron avoids refinery shutdown thanks to 3D printed replacement parts · [S2](https://s203.q4cdn.com/573539267/files/doc_news/Lincoln-Electric-Works-With-Chevron-to-Accelerate-Refinery-Maintenance-Using-Lincoln-Electrics-3D-Metal-Printing-Solution-2022.pdf) Lincoln Electric works with Chevron to accelerate refinery maintenance using Lincoln Elect · [S3](https://ammt.ornl.gov/wp-content/uploads/2023/05/4_AMMT-Melfi-final-May-2023.pdf) Search summaries of Lincoln Electric's case study and an ORNL AMMT talk (May 2023)
-
-### IMI Critical Engineering LPBF Inconel 718 choke-valve cage with a DRAG multi-stage flow path (API 20S AMSL 3)
-
-[<img src="imi-critical-in718-choke-valve-cage/render.png" width="640" alt="render of imi-critical-in718-choke-valve-cage">](imi-critical-in718-choke-valve-cage/RECONSTRUCTION.md)
-
-**Grade D** · LPBF · IN718 · 112 × 112 × 150 mm · FT-1: 0.13x on D40 · status: field trial (December 2021) · [`imi-critical-in718-choke-valve-cage/`](imi-critical-in718-choke-valve-cage/RECONSTRUCTION.md)
-
-Sources: [S1](https://www.laserfocusworld.com/industrial-laser-solutions/article/14213498/laying-the-groundwork-for-industrial-3d-printed-parts) Laying the groundwork for industrial 3D-printed parts · [S2](https://www.api.org/products-and-services/standards/important-standards-announcements/api-20s) API Specification 20S, Additively Manufactured Metallic Components for Use in the Petroleu
 
 ### Safer Plug Ti-6Al-4V gateway manifold for a 6-inch pipeline isolation tool (LPBF, 1 mm internal channels)
 

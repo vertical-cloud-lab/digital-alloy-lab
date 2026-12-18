@@ -137,8 +137,9 @@ cracking, gamma-prime fraction and stress-rupture.
 ## 3. Sour-service valve trim and pressure parts for oil and gas
 
 **The part.** Flow-control and pressure-containing parts that see erosion and sour (H2S) service.
-- IMI Critical's IN718 choke valve cage, printed on a Velo3D Sapphire by Knust-Godwin, met API 20S at AMSL 3 (the
-  highest specification level) and went to an operator's field trial ([row](imi-critical-in718-choke-valve-cage/)).
+- IMI Critical's IN718 choke valve cage (106 mm x 150 mm), printed on a Velo3D Sapphire by Knust-Godwin, met API 20S
+  at AMSL 3 (the highest specification level) and went to an operator's field trial. Velo3D reports the same print file
+  built six times, two trims per build, in six locations ([row](imi-critical-in718-choke-valve-cage/), grade C).
 - Shell printed a 1.5 in Class 150 gate valve in 316L. DNV certified it under the Pressure Equipment Directive with a
   Particular Material Appraisal ([row](shell-bonney-forge-gate-valve-1p5-in-class150/)).
 - Vallourec qualified a WAAM crossover to API 5C5 ([row](vallourec-waam-vam21-crossover-api5c5/)).
