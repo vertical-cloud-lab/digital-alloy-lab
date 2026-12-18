@@ -108,7 +108,7 @@ Companies only (the `sector` column), best three per part, with where they are:
   nozzle for 7E and 9E turbines, for power generation (#578); ATI, which prints naval nuclear parts for Bechtel Plant
   Machinery (2024), for the Navy (#574) and fission (#576); Norsk Titanium, on a submarine contract (2026), for the
   Navy. Printed titanium implants cite ASTM F2924 and F3001 (#579, PR #600), so the titanium coupon data would serve
-  a medical wave too.
+  a medical wave too. The template fits any part, so those threads can reuse it for their own letters.
 
 ## Alternates: keep the six anchors
 
