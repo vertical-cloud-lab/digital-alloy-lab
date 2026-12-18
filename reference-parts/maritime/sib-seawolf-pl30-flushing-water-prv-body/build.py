@@ -120,7 +120,7 @@ part = Part(
            "spring-loaded PRV's stack: inlet chamber, seat partition, outlet chamber, and the bonnet's piston or diaphragm "
            "bore at the top. The valve faces the camera at about 30 deg, so lengths along the ports carry +-25 %.",
     section_suggestion="an 11 mm slab through the port axes, trimmed to 108 x 47 mm around the seat partition and outlet port, fits T3 at full size",
-    print_note="About 145 x 76 x 125 mm: too big for FT-1 at full size. Print the whole body at about 0.1x on D40, or a "
+    print_note="About 145 x 76 x 125 mm: too big for FT-1 at full size. Print the whole body at about 0.2x on D40, or a "
                "full-size 11 mm slab through the seat partition and outlet port trimmed to 108 x 47 mm, which tests CuNi "
                "walls and a 16 mm seat bore of the size that must pass the hydrostatic test (S1).",
     notes="The hull and system are not named in S1 beyond 'flushing water'; on submarines that is the sanitary system's "

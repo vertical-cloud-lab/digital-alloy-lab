@@ -111,7 +111,7 @@ part = Part(
     section_suggestion="a full-size 11 mm slab of the lip with the bell-mouth radius (about 108 x 47 mm) fits T3; or the whole chock at 0.07x",
     notes="Panama chocks are often quoted with a minimum opening of about 250 x 310 mm (Panama Canal rules, from memory, not "
           "checked here); the scaled throat here is round, see part.yaml for its size.",
-    print_note="A 1.45 t WAAM part; on FT-1 print the whole chock at about 0.07x on T3 (lying on a face), or a full-size "
+    print_note="A 1.45 t WAAM part; on FT-1 print the whole chock at about 0.03x on D40 or T3, or a full-size "
                "11 mm coupon through the lip and bell mouth, which carries the line load and wear.",
 )
 if __name__ == "__main__":

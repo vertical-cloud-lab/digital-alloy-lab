@@ -118,7 +118,7 @@ part = Part(
            "Thin struts tie neighboring bosses; a larger boss sits on top, one faces right, two small ports face down. "
            "Behind the face, the model joins every port to a horizontal and a vertical gallery tube, the simplest routing "
            "that matches a manifold whose solid block was cut away. The model's mass in 316L is close to the stated 2.1 kg.",
-    section_suggestion="a full-size 11 mm slab through the gallery plane (about 108 x 47 mm of the port cluster) fits T3; the whole block is about 0.3x on D40",
+    section_suggestion="a full-size 11 mm slab through the gallery plane (about 108 x 47 mm of the port cluster) fits T3; the whole block is about 0.23x on D40",
     print_note="About 150 x 90 x 135 mm: too big for FT-1 at full size, but a natural LPBF part. Print the whole block at "
                "about 0.25x on D40, or a full-size 11 mm slab through the gallery and branch channels (6-10 mm bores, 3 mm "
                "walls), which tests powder removal from internal channels.",

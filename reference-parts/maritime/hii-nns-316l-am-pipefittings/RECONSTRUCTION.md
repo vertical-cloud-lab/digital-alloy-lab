@@ -58,7 +58,7 @@ HII's lead photo (S1) shows five printed concentric reducers. The largest is 250
 
 ## Printing it on FT-1
 
-114 x 114 x 169 mm: too big for FT-1. The whole reducer fits at about 0.09x on D40; better tests are a full-size slab through the cone wall (5.5-6 mm, 316L) or one of the family's small reducers at full size.
+114 x 114 x 169 mm: too big for FT-1. The whole reducer fits at about 0.13x on D40; better tests are a full-size slab through the cone wall (5.5-6 mm, 316L) or one of the family's small reducers at full size.
 
 ## Notes
 

@@ -54,7 +54,7 @@ No third-party image that is not public domain or openly licensed is committed; 
 
 ## Printing it on FT-1
 
-Print the half-section at 0.12x on D40 to show the form, or an 11 mm wall coupon (10 mm 316L + 3 mm IN625) to test the lining bond.
+Print the half-section at about 0.06x on D40 to show the form, or an 11 mm wall coupon (10 mm 316L + 3 mm IN625) to test the lining bond.
 
 ## Notes
 

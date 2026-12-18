@@ -90,7 +90,7 @@ part = Part(
            "eight radial ribs from a central hub, a radial side port and an end-plate bolt circle. Proportions are scaled from the stated "
            "7.5 in diameter in Riptide's photo (S2 fig. 4).",
     section_suggestion="an 11 mm slab through the end plate, a rib and the wall fits T3 at full size (the wall-to-end-plate corner is the pressure-critical region)",
-    print_note="190 x 190 x 168 mm: no. Whole at about 0.2x on D40, or full-size slabs: an 11 mm slab of end plate, rib and wall on T3.",
+    print_note="190 x 190 x 168 mm: no. Whole at about 0.09x on D40 (its 168 mm length against 15 mm), or full-size slabs: an 11 mm slab of end plate, rib and wall on T3.",
     notes="A DARPA-funded development vehicle, not a weapon. The nose was also printed titanium (S1); only the tail is pictured with a scale. "
           "Riptide was later acquired by BAE Systems.",
 )

@@ -66,7 +66,7 @@ A revolved shell: a machined lower body with a shallow domed bottom, a band at t
 
 ## Printing it on FT-1
 
-400 x 400 x 380 mm: no. A full-size 11 mm slab of wall through the equatorial band and cone on T3, or the whole tank at about 0.1x on D40.
+400 x 400 x 380 mm: no. A full-size 11 mm slab of wall through the equatorial band and cone on T3, or the whole tank at about 0.04x on D40 (its 380 mm height against 15 mm).
 
 ## Notes
 

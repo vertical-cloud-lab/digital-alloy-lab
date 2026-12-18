@@ -77,7 +77,7 @@ part = Part(
            "proud), a machined cone up to a top boss with a port. Proportions follow Sciaky's photo (S1); the overall size is an "
            "estimate. The black frame in the photo is not part of the printed tank.",
     section_suggestion="an 11 mm slab through the wall at the as-deposited band and the cone joint fits T3 at full size",
-    print_note="400 x 400 x 380 mm: no. A full-size 11 mm slab of wall through the equatorial band and cone on T3, or the whole tank at about 0.1x on D40.",
+    print_note="400 x 400 x 380 mm: no. A full-size 11 mm slab of wall through the equatorial band and cone on T3, or the whole tank at about 0.04x on D40 (its 380 mm height against 15 mm).",
     notes="Replaced a forging whose overseas supplier had closed. ISE said it planned to print other critical titanium parts with EBAM (S1). "
           "The vehicle was for the University of Tasmania (S1).",
 )

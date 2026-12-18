@@ -71,7 +71,7 @@ Toray's photos (620 x 430 px, S3) show a volute casing. Scaled from the stated 1
 
 ## Printing it on FT-1
 
-The casing is 150 mm across and 50 mm tall. Print it at 0.25x on D40 (the 2.5 mm vanes become 0.6 mm), or print only an 11 mm slice of the vane ring at full size on T3 to test thin Inconel vanes.
+The casing is 150 mm across and 50 mm tall. Print it at about 0.22x on T3 or 0.19x on D40 (the 2.5 mm vanes become about 0.5 mm), or print only an 11 mm slice of the vane ring at full size on T3 to test thin Inconel vanes.
 
 ## Notes
 

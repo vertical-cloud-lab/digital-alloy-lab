@@ -70,4 +70,4 @@ Two HII photos (S1). Photo 2 shows the finished part held at chest height; with 
 
 ## Printing it on FT-1
 
-The whole drain (about 120 x 120 x 180 mm) is far larger than FT-1's beds: about 0.07x fits T3 lying down. The useful full-size piece is a T3 slab (108 x 47 x 11 mm) through the tilted lip and the 4 mm funnel wall, which tests a copper-nickel thin wall and an inclined lip; for AlSi10Mg first, print the cup's top 11 mm with the cross and post at 0.4x on the D40 plate.
+The whole drain (about 120 x 120 x 180 mm) is far larger than FT-1's beds: about 0.09x fits T3 lying down (0.13x on D40). The useful full-size piece is a T3 slab (108 x 47 x 11 mm) through the tilted lip and the 4 mm funnel wall, which tests a copper-nickel thin wall and an inclined lip; for AlSi10Mg first, print the cup's top 11 mm with the cross and post at about 0.29x on the D40 plate (the 120 mm lip sets the scale).

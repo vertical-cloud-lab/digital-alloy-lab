@@ -68,7 +68,7 @@ part = Part(
            "and the S-shaped transition are scaled from it; the reducer on the left then reads NPS 3 x 2-1/2, which agrees. "
            "Walls are Sch 40S.",
     section_suggestion="an 11 mm slab through the axis, trimmed to 108 x 47 mm across the cone, fits T3 at full size; the smaller reducers in the family (NPS 1 and below) fit D40 laid on their side only if under 15 mm",
-    print_note="114 x 114 x 169 mm: too big for FT-1. The whole reducer fits at about 0.09x on D40; better tests are a full-size "
+    print_note="114 x 114 x 169 mm: too big for FT-1. The whole reducer fits at about 0.13x on D40; better tests are a full-size "
                "slab through the cone wall (5.5-6 mm, 316L) or one of the family's small reducers at full size.",
     notes="NNS's first metal AM part (a piping assembly for USS Harry S. Truman, 2019) is a steam-plant part and is screened "
           "out of this catalog; this fitting family is not tied to any plant in S1.",

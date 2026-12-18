@@ -41,7 +41,7 @@ part = Part(
     method="`flanged_globe_valve_body()` from `_lib/marine_shapes.py` at NPS 4, 292 mm face to face (ASME B16.10), 13 mm wall. The 3 mm lining "
            "is a layer inside that wall (the density used is 316L/IN625, a blend).",
     section_suggestion="an 11 mm slice across the body wall and one flange (about 100 mm wide) on T3, to test the 316L/IN625 interface",
-    print_note="Print the half-section at 0.12x on D40 to show the form, or an 11 mm wall coupon (10 mm 316L + 3 mm IN625) to test the lining bond.",
+    print_note="Print the half-section at about 0.06x on D40 to show the form, or an 11 mm wall coupon (10 mm 316L + 3 mm IN625) to test the lining bond.",
     notes="The row's valve type is not stated in S1; a globe body is a stand-in.",
 )
 if __name__ == "__main__":

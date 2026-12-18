@@ -1,7 +1,7 @@
 slug: tkms-submarine-hydraulic-block
 part: Printed hydraulic block for a thyssenkrupp Marine Systems submarine (2.1 kg instead of 14 kg)
 catalog_id: tkms-submarine-hydraulic-block
-generated_utc: '2026-12-18T03:18:45Z'
+generated_utc: '2026-12-18T07:20:03Z'
 fidelity:
   grade: C
   reason: port layout, boss sizes, struts and the top boss are scaled from tkMS's photo of the block in a hand (S1),
@@ -166,4 +166,4 @@ files:
 notes: tkMS named neither the boat class nor the process; its 2020 statement says printed plastic parts were already
   in service and metal ones planned for new builds and spares (S1).
 section_suggestion: a full-size 11 mm slab through the gallery plane (about 108 x 47 mm of the port cluster) fits
-  T3; the whole block is about 0.3x on D40
+  T3; the whole block is about 0.23x on D40

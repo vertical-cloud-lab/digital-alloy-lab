@@ -76,8 +76,8 @@ part = Part(
            "The stated 50 mm is the vertical scale (about 11.9 px/mm after the elevation correction); the turned body is a revolved profile, the flange a loft "
            "from the round body to a 28 mm square, and the stub a cylinder along -X. The flange diagonal and the horizontal span cross-check the scale (8 % and 4 %).",
     section_suggestion="a full-size 11 mm slice through the ports (28 x 52 mm) fits T3; the whole tool at 0.30x fits D40",
-    print_note="The tool is 50 mm tall in the printed orientation, too tall for D40 (15 mm) and T3 (11 mm). Print a full-size 11 mm slice through the "
-               "the stub on T3 (28 x 52 mm fits), or the whole tool at 0.30x on D40 (limited by the 50 mm height against 15 mm).",
+    print_note="The tool is 50 mm tall in the printed orientation, too tall for D40 (15 mm) and T3 (11 mm). Print a full-size 11 mm slice through "
+               "the stub on T3 (28 x 52 mm fits), or the whole tool at about 0.53x on D40 lying on its side (0.30x standing up, limited by the 50 mm height against 15 mm).",
     notes="The assignment of 28, 50 and 52 to axes is inferred from the render, which shows a tall turned body with a side stub.",
 )
 if __name__ == "__main__":

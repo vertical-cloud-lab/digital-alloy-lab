@@ -64,7 +64,7 @@ Slide 8 states the size (28 x 50 x 52 mm) and shows a CAD render of the part (33
 
 ## Printing it on FT-1
 
-The tool is 50 mm tall in the printed orientation, too tall for D40 (15 mm) and T3 (11 mm). Print a full-size 11 mm slice through the the stub on T3 (28 x 52 mm fits), or the whole tool at 0.30x on D40 (limited by the 50 mm height against 15 mm).
+The tool is 50 mm tall in the printed orientation, too tall for D40 (15 mm) and T3 (11 mm). Print a full-size 11 mm slice through the stub on T3 (28 x 52 mm fits), or the whole tool at about 0.53x on D40 lying on its side (0.30x standing up, limited by the 50 mm height against 15 mm).
 
 ## Notes
 

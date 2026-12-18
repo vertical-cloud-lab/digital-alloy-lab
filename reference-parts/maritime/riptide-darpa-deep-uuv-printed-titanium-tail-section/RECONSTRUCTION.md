@@ -70,7 +70,7 @@ A cup: a 190.5 mm cylinder closed at one end, with a machined 173 mm seal spigot
 
 ## Printing it on FT-1
 
-190 x 190 x 168 mm: no. Whole at about 0.2x on D40, or full-size slabs: an 11 mm slab of end plate, rib and wall on T3.
+190 x 190 x 168 mm: no. Whole at about 0.09x on D40 (its 168 mm length against 15 mm), or full-size slabs: an 11 mm slab of end plate, rib and wall on T3.
 
 ## Notes
 

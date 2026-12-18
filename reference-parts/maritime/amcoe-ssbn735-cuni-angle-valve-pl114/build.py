@@ -94,7 +94,7 @@ part = Part(
     section_suggestion="an 11 mm slab through both port axes (108 x 47 mm around the seat and the elbow of the flow path) fits T3 at full size",
     print_note="About 120 x 155 x 151 mm in the model: larger than FT-1's beds. Print a full-size 11 mm slab through both "
                "port axes around the seat (the turn of the flow path and the seat partition), or the whole body at about "
-               "0.2x on D40. CuNi is the material to test (see ANCHORS.md, anchor 1).",
+               "0.12x on D40. CuNi is the material to test (see ANCHORS.md, anchor 1).",
     notes="Only the type (angle valve), alloy family, machine, boat and requester are published. The system is not named; "
           "the part is kept because nothing in the source ties it to the reactor or propulsion plant (as for the CVN 80 "
           "manifold).",

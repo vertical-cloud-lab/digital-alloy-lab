@@ -111,7 +111,7 @@ part = Part(
            "(radius 55 to 75 mm) 50 mm tall with rounded edges, a flat top ring (116 mm) with an 80 mm eye, 22 thin vanes between a hub disk and the eye, and a "
            "36 mm tangential outlet pipe ending in a 50 mm rounded-square flange with four holes.",
     section_suggestion="the whole casing at 0.25x fits D40; a full-size 11 mm sector slice through three vanes (about 70 x 50 mm; T3's depth limit is 47 mm) at 0.9x fits T3",
-    print_note="The casing is 150 mm across and 50 mm tall. Print it at 0.25x on D40 (the 2.5 mm vanes become 0.6 mm), or print only an 11 mm "
+    print_note="The casing is 150 mm across and 50 mm tall. Print it at about 0.22x on T3 or 0.19x on D40 (the 2.5 mm vanes become about 0.5 mm), or print only an 11 mm "
                "slice of the vane ring at full size on T3 to test thin Inconel vanes.",
     notes="S2 says it replaces a multi-part casing and guide-vane assembly. Photo 1 shows the maker's name embossed on the outlet pipe.",
 )

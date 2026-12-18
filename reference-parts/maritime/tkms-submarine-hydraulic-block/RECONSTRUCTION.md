@@ -65,7 +65,7 @@ Read from tkMS's photo in S1 (downscaled to 900 px): the thumb holding the block
   - D40 (39.8 mm, 15 mm tall): largest scale 0.229 (up axis y, height 62.0 mm)
   - D25 (24.8 mm, 15 mm tall): largest scale 0.133 (up axis y, height 62.0 mm)
 - Fine features: none flagged
-- Full-size section that fits: a full-size 11 mm slab through the gallery plane (about 108 x 47 mm of the port cluster) fits T3; the whole block is about 0.3x on D40
+- Full-size section that fits: a full-size 11 mm slab through the gallery plane (about 108 x 47 mm of the port cluster) fits T3; the whole block is about 0.23x on D40
 
 ## Printing it on FT-1
 

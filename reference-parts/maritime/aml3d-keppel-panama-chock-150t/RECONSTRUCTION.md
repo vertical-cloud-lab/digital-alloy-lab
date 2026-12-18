@@ -61,7 +61,7 @@ S1's first photo shows the chock on timbers, face-on but oblique: the straight d
 
 ## Printing it on FT-1
 
-A 1.45 t WAAM part; on FT-1 print the whole chock at about 0.07x on T3 (lying on a face), or a full-size 11 mm coupon through the lip and bell mouth, which carries the line load and wear.
+A 1.45 t WAAM part; on FT-1 print the whole chock at about 0.03x on D40 or T3, or a full-size 11 mm coupon through the lip and bell mouth, which carries the line load and wear.
 
 ## Notes
 

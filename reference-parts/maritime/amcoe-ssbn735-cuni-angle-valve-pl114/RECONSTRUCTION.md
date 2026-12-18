@@ -68,7 +68,7 @@ S1 gives the valve type, alloy family, machine, boat and requester, and nothing 
 
 ## Printing it on FT-1
 
-About 120 x 155 x 151 mm in the model: larger than FT-1's beds. Print a full-size 11 mm slab through both port axes around the seat (the turn of the flow path and the seat partition), or the whole body at about 0.2x on D40. CuNi is the material to test (see ANCHORS.md, anchor 1).
+About 120 x 155 x 151 mm in the model: larger than FT-1's beds. Print a full-size 11 mm slab through both port axes around the seat (the turn of the flow path and the seat partition), or the whole body at about 0.12x on D40. CuNi is the material to test (see ANCHORS.md, anchor 1).
 
 ## Notes
 

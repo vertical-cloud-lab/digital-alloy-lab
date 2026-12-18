@@ -74,7 +74,7 @@ Scaled from VACCO's photo in S1 (sub-valve.jpg, enlarged 3x): the right-hand uni
 
 ## Printing it on FT-1
 
-About 145 x 76 x 125 mm: too big for FT-1 at full size. Print the whole body at about 0.1x on D40, or a full-size 11 mm slab through the seat partition and outlet port trimmed to 108 x 47 mm, which tests CuNi walls and a 16 mm seat bore of the size that must pass the hydrostatic test (S1).
+About 145 x 76 x 125 mm: too big for FT-1 at full size. Print the whole body at about 0.2x on D40, or a full-size 11 mm slab through the seat partition and outlet port trimmed to 108 x 47 mm, which tests CuNi walls and a 16 mm seat bore of the size that must pass the hydrostatic test (S1).
 
 ## Notes
 
