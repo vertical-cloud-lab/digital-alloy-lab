@@ -76,7 +76,10 @@ static void stopNow(int why) {     // from the timer or from loop(): no more pul
 }
 
 void tick() {
-  if (pulseHigh) { digitalWriteFast(PIN_STEP, LOW); pulseHigh = false; return; }
+  // the tick that ends a pulse still advances the motion (issue 490 review: returning here lost one tick a pulse,
+  // so a move ran up to 10 % slow at 10,000 pulses/s); a pulse due on it waits one tick, so the low time is >= 10 us
+  bool lowered = pulseHigh;
+  if (pulseHigh) { digitalWriteFast(PIN_STEP, LOW); pulseHigh = false; }
   if (!moving) return;
   if (almActive()) { almLatched = true; stopNow(E_ALM); return; }
   if (dir > 0 && otActive()) { otLatched = true; stopNow(E_OT); return; }
@@ -89,7 +92,7 @@ void tick() {
   if (vel > vmax) vel = vmax;
   if (vel < V_MIN) vel = V_MIN;
   phase += vel * dt;
-  if (phase >= 1.0f) {
+  if (phase >= 1.0f && !lowered) {
     phase -= 1.0f;
     digitalWriteFast(PIN_STEP, HIGH);
     pulseHigh = true;
