@@ -297,7 +297,10 @@ operators replacing obsolete or long-lead valves (Vår Energi, Woodside, TotalEn
   moving that way: in January 2026 it released three material specifications for printed alloys (MIL-PRF-32802,
   -32803 and -32804) and cut its testing requirements by more than 60 %
   ([DVIDS, 21 Jan 2026](https://www.dvidshub.net/news/printable/556479)). A twin campaign that shows a new alloy or
-  process meets one of those specifications would reach every body in the family at once.
+  process meets one of those specifications would reach every body in the family at once. Offshore, the class route
+  is DNV-ST-B203 (the Valland valve was qualified at its AMC Level 2), and since March 2025 the class societies share
+  IACS Rec. 186, which scales the testing to the part's criticality in three AM levels (see the README's
+  *Context: who approves a printed part at sea*).
 
 **How it fits the lab.** IN625 and IN718 are in the lab's nickel work, and 316L is FT-1's second powder. The MV286A
 body (125 x 74 x 83 mm in our model) is larger than FT-1's beds, so the test piece is an 11 mm slab through the flow
