@@ -11,3 +11,4 @@ plate_bow_um,um,665.9,,max,simulated,true,"issue 503 CalculiX, plate bow after r
 build_h_t3,h,9.62,12.0,max,model,true,"ftctl simulate, T3 three-bar build (366 layers); limit assumed: a quarter longer than as drawn"
 availability_pct,%,58.63,56.63,min,model,true,"reliability Monte Carlo (job 16498051), 'ours' scenario; limit assumed: 2 points below as drawn"
 lost_builds_per_year,builds/yr,61.0,67.1,max,model,true,reliability Monte Carlo (job 16498051); limit assumed: 10 % above as drawn
+recoater_stage_max_C,C,39.0,50,max,simulated,true,"structure stream H2 thermal (ft_thermal.py, T3 bed at 200 C, box fan on); limit: the X-LSM stage's 50 C rating"

@@ -23,7 +23,13 @@ def stream_rows(name):
 
 
 def reliability():
+    redo = set()
     rows = list(csv.DictReader(open(RES / 'reliability' / 'reliability_runs.csv')))
+    v2p = RES / 'reliability' / 'reliability_runs_v2.csv'
+    if v2p.exists():  # v2 reran the variants whose cause changes were revised from the streams' results
+        v2 = list(csv.DictReader(open(v2p)))
+        redo = {r['variant'] for r in v2} - {'baseline'}
+        rows = [r for r in rows if r['variant'] not in redo] + [r for r in v2 if r['variant'] != 'baseline']
     base = {r['seed']: r for r in rows if r['variant'] == 'baseline'}
     acc = defaultdict(lambda: defaultdict(list))
     for r in rows:
@@ -36,8 +42,9 @@ def reliability():
             continue
         for m, xs in d.items():
             if m in METRICS and abs(st.mean(xs)) > 1e-9:
+                job = '16499867, v2' if v in redo else '16498051'
                 out.append(dict(ablation_id=v, metric=m, delta=st.mean(xs), label='model',
-                                source='reliability Monte Carlo (job 16498051), mean of 5 seeds, on estimated cause changes'))
+                                source=f'reliability Monte Carlo (job {job}), mean of 5 seeds, on estimated cause changes'))
     return out
 
 

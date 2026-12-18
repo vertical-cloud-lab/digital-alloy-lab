@@ -97,6 +97,14 @@
    "sense": "max",
    "label": "model",
    "source": "reliability Monte Carlo (job 16498051); limit assumed: 10 % above as drawn"
+  },
+  "recoater_stage_max_C": {
+   "unit": "C",
+   "baseline": 39.0,
+   "limit": 50,
+   "sense": "max",
+   "label": "simulated",
+   "source": "structure stream H2 thermal (ft_thermal.py, T3 bed at 200 C, box fan on); limit: the X-LSM stage's 50 C rating"
   }
  },
  "picks": [
@@ -194,6 +202,15 @@
    "stream_metric": "total_h_t3_build",
    "metric": "build_h_t3",
    "why": "the plate held within 30 K of its start; the default dwell gives 35.7 h, no dwell 5.7 h with the plate drifting from 25 to 179 C"
+  },
+  {
+   "ablation": "H2",
+   "file": "structure",
+   "stream_ablation": "H2",
+   "variant": "al_standoffs",
+   "stream_metric": "recoater_stage_temp_max_C[fan]",
+   "metric": "recoater_stage_max_C",
+   "why": "H2 as costed: eight aluminum standoffs in place of the Macor and rope; steel standoffs give 41.6 C"
   }
  ],
  "lookups": [

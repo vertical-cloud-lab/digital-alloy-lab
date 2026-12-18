@@ -148,6 +148,7 @@ def judged(v, p_max):
     return all(x['p_violate'] is None or x['p_violate'] <= p_max for x in v.values())
 
 
+CAPABILITY = {'B1': 'dropping the Ø40 bed leaves only T3 (4.5x the powder a layer) for first coupons and commissioning'}
 ARGON_USD_PER_L = 130.0 / 9400  # lean/prices.csv argon_refill: $110-150 for a size-300 cylinder, 9.3-9.5 std m3
 PURGES = 100                    # estimate: about two builds a week for a year
 
@@ -171,7 +172,9 @@ def lean(out, p_max=0.10, limits=None):
     now = {i: float(cost[i]['d_now_usd']) for i in ids}
     later = {i: float(cost[i]['d_later_usd']) for i in ids}
     pieces = {i: float(cost[i]['d_pieces']) for i in ids}
-    saves = [i for i in ids if now[i] + later[i] > 0 or pieces[i] > 0]
+    # a removal must save money; a change that costs more but cuts pieces (the welded frame) is a trade, and a
+    # capability (the Ø40 bed: the cheap path to first coupons, a quarter of T3's powder a layer) is the plan's call
+    saves = [i for i in ids if now[i] + later[i] > 0 and i not in CAPABILITY]
     order = sorted([i for i in saves if status[i] == 'candidate'], key=lambda i: (-now[i], -pieces[i])) + \
         sorted([i for i in saves if status[i] == 'deferred'], key=lambda i: (-later[i], -pieces[i]))
     why, chosen = {}, []
@@ -204,7 +207,10 @@ def lean(out, p_max=0.10, limits=None):
         else:
             why[f] = w
     for i in ids:
-        if i not in saves:
+        if i in CAPABILITY:
+            bad = [m for m, x in oat[i].items() if x['p_violate'] is not None and x['p_violate'] > p_max]
+            why[i] = 'capability, not a removal: ' + CAPABILITY[i] + ('; alone it fails ' + ', '.join(bad) if bad else '; passes alone')
+        elif i not in saves:
             bad = [m for m, x in oat[i].items() if x['p_violate'] is not None and x['p_violate'] > p_max]
             why[i] = ('saves nothing (a rule or operating change)' if now[i] + later[i] == 0 and pieces[i] <= 0
                       else 'costs more than it saves (a trade)') + ('; alone it fails ' + ', '.join(bad) if bad else '; passes alone')
