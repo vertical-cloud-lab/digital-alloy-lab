@@ -1,0 +1,124 @@
+# BYU-built recoater: requirements from the design
+
+Written by [`../requirements.py`](../requirements.py). Every number is labeled: published (with its source),
+model, or estimate. Frame and parks as `control/ftctl/config.py` and `cad/ft_model.py` on the base branch.
+
+## 1. Blade height from stroke to stroke (the tight one)
+
+- A layer's powder thickness is t_n = s + (h_n - h_(n-1)), with s = 30 µm the piston's step and h_n the
+  blade's height on stroke n. A fixed bow along the travel is in both strokes and cancels from the second layer
+  on. A stroke-to-stroke scatter doesn't add up over a build, but enters every layer twice.
+- **Process margin (model):** for the AlSi10Mg starting set (255 W, 1.25 m/s, 0.10 mm hatch) the Eagar-Tsai pool
+  is 176 µm wide and 83 µm deep at a 200 °C plate (`process/README.md`). Tang's lack-of-fusion sum is
+  0.45 at 30 µm, 0.56 for a 40 µm layer, and reaches 1 only at a 68 µm layer, 38 µm over
+  the nominal. A blade that comes down 5 µm low on one stroke and 5 µm high on the next makes one 40 µm layer:
+  it uses about a quarter of that margin.
+- **The powder is coarser than that (model):** the DEM's spread layers have a roughness Sa of 18-34 µm,
+  and the lots' D50 is 35-44 µm. ±5 µm of blade height sits inside the powder's own texture.
+
+**Target: each stroke within ±5 µm of the mean at every point over the plate, and sigma <= 1.5 µm (goal ±3 µm),
+measured on the bench with the hopper on (test T1).**
+
+What that gives over a 20 mm build (667 layers), with the BYU piston's step error (Monte Carlo, model):
+
+| blade sigma_h (µm) | piston sigma_p (µm) | layer RMS (µm) | worst layer, mean of 400 builds (µm) | worst as % of 30 µm |
+|---:|---:|---:|---:|---:|
+| 0.5 | 0.73 | 1.02 | 3.4 | 11 % |
+| 0.5 | 1.11 | 1.31 | 4.4 | 15 % |
+| 1.0 | 0.73 | 1.59 | 5.3 | 18 % |
+| 1.0 | 1.11 | 1.80 | 6.0 | 20 % |
+| 1.5 | 0.73 | 2.24 | 7.4 | 25 % |
+| 1.5 | 1.11 | 2.39 | 7.9 | 26 % |
+| 2.0 | 0.73 | 2.92 | 9.6 | 32 % |
+| 2.0 | 1.11 | 3.04 | 10.0 | 33 % |
+| 2.5 | 0.73 | 3.61 | 11.9 | 40 % |
+| 2.5 | 1.11 | 3.70 | 12.2 | 41 % |
+
+- At sigma_h = 1.5 µm the layer RMS is about 2.2 µm (7 % of a layer) and the worst layer of a build is about
+  8 µm, inside the process margin above.
+- **Why 1.5 µm on the bench and not looser:** the bench test runs clean, so it sees the stage's share only. In FT-1
+  the arm adds its own 0.55-1.7 µm on the X-LSM and 0.5-1.2 µm on the BYU stage (the scatter of the powder's push,
+  next table), which brings sigma_h to about 1.6-2.3 µm (1.6-1.9 µm on the BYU stage) and the layer RMS to about
+  2.4-3.3 µm: right at this PR's 10 %-of-a-layer mark for the piston (P2). A looser bench mark would spend that
+  margin before the powder arrives.
+- **Straightness is a separate, loose number.** The first powder layer copies the bow; after that it cancels. Keep
+  it within one layer, 30 µm over the T3 plate's 112 mm, or level the plate to the travel when the plate is touched
+  off, and spread three to five powder-only layers before the first exposure. It's recorded in T1, not gated.
+
+### Where the scatter comes from (one sigma, µm)
+
+| source | BYU module | used X-LSM150A | basis |
+|---|---:|---:|---|
+| guide running scatter (ball passage, clean raceways) | 0.40-1.20 | 0.40-1.50 | estimate: recirculating-ball guides; the bench test (T1) measures it. Zaber publishes <3 µm along x, nothing in z |
+| carriage roll under the hopper's weight, its scatter (+-15 % stiffness with ball phase) | 0.10-0.30 | 0.20-0.80 | model: 0.6 N·m on two blocks 35 mm apart (BYU) or one carriage (X-LSM); see roll_scatter() |
+| arm and hopper compliance x the scatter of the powder's push on the blade (+-0.05-0.1 N) | 0.51-1.22 | 0.55-1.68 | model: at the blade, 10.2-12.2 µm/N for the BYU arm and its seat (fe/arm_fe.py: CalculiX by the bed-recoater FE's method, plus the seat's contacts by Hertz; out/arm_fe.md) and 11.0-16.8 µm/N for the hopper on the X-LSM's upright with the carriage rigid (this PR's requirements.csv R6, bed-recoater FE), x the DEM force's scatter (estimate) |
+| vibration during the strike-off (motor ripple; the hopper's vibrator is braked before the plate) | 0.10-0.30 | 0.10-0.30 | estimate; config.py: the vibrator is off by the time the cord reaches the plate |
+| thermal drift between two strokes (box air steady to 0.1 K a minute) | 0.02-0.05 | 0.02-0.05 | model: 2.3 µm/K (BYU stack) and 1.6 µm/K (X-LSM stack) x 0.01-0.02 K between strokes; see thermal() |
+| **root sum of squares** | **0.7-1.8** | **0.7-2.4** | |
+
+- Both stages carry the same hopper, but not the same arm, and the arm's share (the scatter of the powder's push
+  times the arm's compliance at the blade) is as large as the guide's. On the X-LSM the hopper hangs from a 121 mm
+  upright: 11.0-16.8 µm/N with the carriage taken rigid (bed-recoater FE). The BYU arm is shorter (a 60 mm riser
+  on the T3, none on the Ø40) and sits on the kinematic seat: CalculiX by the same method gives 10.2-12.2 µm/N
+  with the seat's six ball-on-pin contacts added by Hertz (about 3 µm/N of it; `out/arm_fe.md`, model). The bench
+  test runs clean, without powder, so it measures the stage's share; the arm's share shows up in FT-1's first
+  layers. T1b in `tests/README.md` measures the stiffness at the blade on both stages.
+- **Roll (model):** the hopper's 0.60 N·m roll moment on two blocks 35 mm apart is a couple of 17 N, which
+  seats both blocks the same way every stroke. The blade sags 1.9 µm (constant) and scatters about 0.29 µm.
+  One X-LSM carriage, at 20-60 µrad per N·m (estimate), sags 1-4 µm and scatters 0.2-0.6 µm.
+- **Thermal (model):** the blade moves 1.9 µm/K (BYU stack) and 1.7 µm/K (X-LSM stack) against the
+  deck as the box air warms. That is drift, not scatter: start the build once the box air has settled (ftctl's
+  preheat), as for any stage.
+
+## 2. Travel, speed and position
+
+- **Travel:** the T3 parks are at x -64.0 and +76.5 (140.5 mm, `config.py PARKS`), the Ø40's at -31.1 and +35.5
+  (66.6 mm). Keep the Zaber's 152.4 mm (carriage center -69.95 to +82.45), so ftctl's offset of 69.95 mm and the
+  parks stay as they are, with home and over-travel switches just outside it.
+- **Speed:** 40 mm/s steady over the plate, the powder studies' speed (`config.py spread_speed`); the cord reaches
+  the T3 plate 25 mm after the left park, and at 1000 mm/s2 the stage is at speed in 0.8 mm. Return 104 mm/s.
+  The used X-LSM150A tops out at 26 mm/s (Zaber's page, this PR's round 3).
+- **Velocity ripple:** within ±5 % over the plate (estimate; a closed-loop stepper on a 10 mm lead runs 4 rev/s
+  while spreading, far from the low-speed resonance of a NEMA 17).
+- **Stopping:** ±0.5 mm at the parks (`requirements.csv` R7; the T3's blade goes 1.5 mm into the overflow slot).
+  The motor's 1000-line encoder reads 2.5 µm a count on a 10 mm lead, and a C7 screw is ±50 µm per 300 mm, so a
+  millimeter is easy. An inductive home repeats to about 0.05 mm (estimate).
+- **Clear of the scan field:** the hopper parks where the Zaber's did, so `ft_checks`' beam checks stand. The new
+  carriage bracket stays behind the hopper (y > 37), and the beam's cone narrows toward the lens axis at y -30
+  as it rises.
+- **Both beds:** the same travel serves the Ø40 and the T3. Each bed's hopper (MK-08 for the Ø40, MK-28 for the T3) keeps its own arm (MK-47, MK-46), and both arms drop onto the same kinematic seat on the carriage.
+
+## 3. Loads
+
+- **Spreading:** about 1.9 N (0.4 N of DEM powder drag, 0.5 kg at 1 m/s2, about 1 N of friction; this PR's R3).
+  A closed-loop NEMA 17 on a 10 mm lead gives about 200 N at stall (estimate), 100 times what's needed.
+- **Crash limit: 20 N at the blade.** The 5 N cap in this PR's option A protected the Thorlabs stage's carriage
+  (0.7 N·m). The now plan's piston is the BYU-built screw stage: 0.123 N·m per N of side push (piston_fe.py),
+  so 20 N is 2.46 N·m on blocks rated 36.26 N·m each (`pareto/byu-built/checks.md`, a factor of 14.7).
+  20 N is also the thrust the bed-recoater run asked of the Zaber.
+- **A motor current can't hold that limit on a ball screw (model).** In a hard crash the stored momentum hits
+  before the current matters: F = v sqrt(m_eff k), with the motor's and screw's inertia reflected through the lead
+  and k the arm's stiffness at the blade (11-17 µm/N):
+
+| stage | lead (mm) | effective mass (kg) | speed (m/s) | peak force on a hard hit (N) |
+|---|---:|---:|---:|---:|
+| BYU, SFU1610, 10 mm lead | 10 | 10.8 | 0.040 | 36 |
+| BYU, SFU1204, 4 mm lead | 4 | 34.8 | 0.040 | 65 |
+| used X-LSM150A (low rotor estimate) | 0.6096 | 22.0 | 0.026 | 33 |
+| used X-LSM150A (high rotor estimate) | 0.6096 | 96.4 | 0.026 | 70 |
+| BYU with the breakaway (hopper and arm only) | 10 | 0.5 | 0.040 | 8 |
+
+- So the BYU design caps a crash mechanically: the arm sits on the carriage bracket through a **magnetic kinematic
+  mount** (three balls in V-grooves, two NdFeB magnets) that lets go at about 8-10 N at the blade and drops back
+  to the same place within a few µm. The CL42T's position-error alarm then stops the motor. The same mount makes
+  hopper swaps repeatable.
+- The used X-LSM150A's fine lead makes its effective mass larger still; its run current alone doesn't cap a hard
+  crash either (model, with its rotor inertia estimated).
+- **A 50 N hit** (the desktop-LPBF recoater's FE case) with the seat jammed: on the T3 arm's 16 x 8 mm bar, about
+  18 MPa in torsion and up to 15 MPa in bending, about 35 MPa combined, against 6061-T6's 276 MPa yield (a factor
+  of about 8), and about 5 N·m on the MGN12H blocks (hand calc, `README.md`, Checks). CalculiX on the arm and
+  hopper with the seat held rigid agrees away from the joints (99.9th percentile 36-45 MPa in the 6061); the
+  peaks are at the sharp corner where the arm meets the hopper's end wall, 78-123 MPa in the 6061 and 143-168 MPa
+  in the 304 sheet, against its 205 MPa (annealed, minimum). Nothing yields; the hopper, the same on both stages,
+  is the closest (`out/arm_fe.md`, model).
+
