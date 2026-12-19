@@ -506,7 +506,10 @@ full answer is in [`byu-recoater/README.md`](byu-recoater/README.md).
   - the dates (`dates.py` on `shop/byu_orders.py`);
   - every layer-error number in section 3 (`loop_sim.py`), from published, modeled and estimated inputs that are
     labeled in the script;
-  - the loads, moments and temperatures, from the repo's FE and thermal runs.
+  - the loads, moments and temperatures, from the repo's FE and thermal runs;
+  - section 5's: the BYU arm's stiffness and its 50 N hit (CalculiX, `byu-recoater/fe/arm_fe.py`), the breakaway
+    seat's statics (`byu-recoater/fe/seat_statics.py`), the precision budget and crash peaks
+    (`byu-recoater/requirements.py`), and the purge (`byu-recoater/out/purge_model.md`).
 - **Estimated:**
   - one O-ring's drag at 15 % (half of two). The seal's drag is the biggest unknown in section 3, and `struct.md`
     says to measure it on the bench;
@@ -538,5 +541,5 @@ full answer is in [`byu-recoater/README.md`](byu-recoater/README.md).
 | [`out/loop_sim.md`](out/loop_sim.md), [`out/loop_sim.csv`](out/loop_sim.csv), [`out/loop_sim.png`](out/loop_sim.png) | every simulated case at 30 and 15 µm |
 | [`sensors.md`](sensors.md) | the sensors for question 3, every number labeled published, model or estimate |
 | [`cad/fit_check.md`](cad/fit_check.md), [`cad/fit_check.py`](cad/fit_check.py), [`cad/fit_check.json`](cad/fit_check.json) | the CAD fit checks for A and B on the Ø40 bed: clashes, travel, moments, the tower's stiffness, the KDC101's place, B's stack |
-| [`byu-recoater/`](byu-recoater/README.md) | section 5: the BYU-built recoater's requirements, CAD, fit check, drawings, argon review, BOM and cap scenarios, schedule, and the January test checklist |
+| [`byu-recoater/`](byu-recoater/README.md) | section 5: the BYU-built recoater's requirements, CAD, fit check, drawings, FE of the arm and the seat's statics, argon review, BOM and cap scenarios, schedule, and the January test checklist |
 | [`cad/bridge/`](cad/bridge/) | option A's three bridge pieces as modeled and as drawn with holes (STEP), and the plates' outlines (DXF) |
