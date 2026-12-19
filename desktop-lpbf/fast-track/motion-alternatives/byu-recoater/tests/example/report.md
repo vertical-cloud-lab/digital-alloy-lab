@@ -180,6 +180,6 @@ Pass: sigma <= 0.5 um, or, for a 1 um indicator, every read on two adjacent digi
 | T3 purge, idle floor, hold, water (B against A) | **FAIL** | PASS |
 | Seal check on the pot (proposed mark) | PASS | - |
 
-**Rule:** return the Zaber only if the BYU stage passes T1, T1b, T2 (with T1 after it) and T3 by Tue Jan 19; open the eBay return by Wed Jan 20 (the window closes about Jan 29: read the date off the order). Otherwise keep the Zaber.
+**Rule:** return the Zaber only if the BYU stage passes T1, T1b, T2 (with T1 after it) and T3 by Tue Jan 19; open the eBay return by Wed Jan 20 (any return by Fri Jan 22; the window closes about Jan 29: read the date off the order). Otherwise keep the Zaber.
 
 **From these data: the BYU stage has not passed every gate: keep the Zaber.**

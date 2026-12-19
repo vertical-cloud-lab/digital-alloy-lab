@@ -31,7 +31,9 @@ Jan 20.
   - route B saves about $1,100 and leaves January's cap alone;
   - route C saves $1,900-2,200, if it passes.
 - **Test the Zaber when it lands, whichever route.** It is used and has no encoder, so T0 and T1 on Dec 30 (or
-  Jan 4-5) are its acceptance test before the window closes about Jan 29. If it fails, it goes back. The
+  Jan 4-5, by Fri Jan 8 at the latest) are its acceptance test. If it fails, it goes back: any return on it is
+  opened by Fri Jan 22, a week inside the window that closes about Jan 29 (the base branch's rubber-duck,
+  `shop/rubber-duck-dec18.md` section 7). The
   indicator for it (the iGaging 35-A67-25 on the shop's stand, $129 with tax) is needed on either route.
 - **Route B's risk is the Zaber's own T1.**
   - On a clean bench (no powder, so without the arm's share), the model gives the used Zaber 0.5-1.6 µm of scatter
@@ -107,8 +109,8 @@ From [`tests/README.md`](tests/README.md), which has the steps as a checklist. E
 | Seal check (proposed) | the turning shaft's seal leaks ≤ 0.02 mbar·L/s more than a blank flange |
 
 **Rule (route C):** return the Zaber only if the BYU stage passes T1, T1b, T2 (with T1 after it) and T3 by Tue Jan 19.
-Sterling decides and opens the eBay return on Wed Jan 20. If the Zaber fails its own T1, return it whatever the BYU
-result. If a BYU test is late or unclear, keep the Zaber. On route B the same marks decide whether the BYU stage
+Sterling decides and opens the eBay return on Wed Jan 20, and any return on the stage by Fri Jan 22 at the latest.
+If the Zaber fails its own T1, return it whatever the BYU result. If a BYU test is late or unclear, keep the Zaber. On route B the same marks decide whether the BYU stage
 replaces the X-LSM150B upgrade.
 
 ## Dates
@@ -122,7 +124,7 @@ ME Orders, on the same sequence.
 | by Mon Dec 21 | Sterling picks the route. On route C, he orders `bom.csv`'s `now` lines and the lean `tool` lines on the card; on route B, only the indicator (the iGaging 35-A67-25) for the Zaber's T1 |
 | by about Dec 22 | The recoater's step/direction channel goes onto the piston and hopper board before its JLC order |
 | Dec 22-30 | Parts arrive; the screw kit is measured and `SCREW_EXTRA` set; CAM (Audrey, Brandon reviews) |
-| Dec 30 (or Jan 4-5) | T0 and T1 on the Zaber at 26/26 mm/s, and T1b's stiffness check (Josh, Audrey) |
+| Dec 30 (or Jan 4-5) | T0 and T1 on the Zaber at 26/26 mm/s, and T1b's stiffness check (Josh, Audrey); its acceptance by Fri Jan 8 at the latest |
 | Mon Jan 4 | The deck MK-01 goes to OSH Cut with the ten M5 holes added to its DXF, whichever route |
 | Jan 6-11 | Made parts in 117 EB in the hours the shop plan leaves free: 18.5 h of machine time (one of Jacob, Carl or Gage; Ronnie on Jan 8) |
 | Fri Jan 8 | T1b's early seat check: the carriage and the Ø40 arm on the bench, 20 doses read, 3,000 more, 20 read again (about 1 h). If the seat doesn't come back, the BYU route stops that day |
@@ -131,6 +133,7 @@ ME Orders, on the same sequence.
 | Thu-Fri Jan 14-15 | T2, 3,000 strokes; T1 after T2 |
 | Tue Jan 19 | T3: the module goes into FT-1's box as its recoater (Chris, Josh) |
 | **Wed Jan 20** | **Decision; Sterling opens the eBay return if the BYU stage passed** |
+| Fri Jan 22 | The last day to open any return on the Zaber |
 | about Fri Jan 29 | The return window closes |
 
 - **First tracks (about Jan 14) don't move.** FT-0 is spread by hand, without stages.

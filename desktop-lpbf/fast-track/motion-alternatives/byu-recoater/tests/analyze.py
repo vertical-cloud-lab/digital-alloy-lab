@@ -728,7 +728,8 @@ def main(argv):
           "| Seal check on the pot (proposed mark) | %s | - |" % yn(seal_ok), "",
           "**Rule:** return the Zaber only if the BYU stage passes T1, T1b, T2 (with T1 after it) and T3 by Tue Jan 19; "
           "open "
-          "the eBay return by Wed Jan 20 (the window closes about Jan 29: read the date off the order). Otherwise "
+          "the eBay return by Wed Jan 20 (any return by Fri Jan 22; the window closes about Jan 29: read the date off the "
+          "order). Otherwise "
           "keep the Zaber.", "",
           "**From these data: %s**" % (
               "the Zaber failed its own T1: open its return whatever the BYU result (README, decision sheet)."

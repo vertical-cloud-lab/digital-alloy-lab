@@ -473,7 +473,7 @@ full answer is in [`byu-recoater/README.md`](byu-recoater/README.md).
   - the ten M5 holes added to the deck's DXF before its Jan 4 OSH Cut order, whichever route;
   - parts made Jan 6-11, in the shop hours the plan leaves free, with T1b's early seat check on Jan 8;
   - T1 and T1b on Jan 13, T2 on Jan 14-15, T3 on Jan 19;
-  - decision on Wed Jan 20.
+  - decision on Wed Jan 20, and any return on the Zaber opened by Fri Jan 22 (its own acceptance by Fri Jan 8).
 - **What it moves:** first tracks don't move. On route C, first coupons move 0-1 working day; route B moves nothing.
 - **Cost** ([`byu-recoater/out/cost.md`](byu-recoater/out/cost.md)): `budget-35k` is unchanged and its cap check
   passes. The swap is an option for Sterling.

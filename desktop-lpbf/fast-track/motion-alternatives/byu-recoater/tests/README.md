@@ -398,10 +398,11 @@ Fill it from `report/report.md` (its last section builds the same table) on Tue 
 | Seal check (proposed mark) | | - |
 
 - **Rule:** return the Zaber only if the BYU stage passes T1, T1b, T2 (with T1 after it) and T3 by **Tue Jan 19**.
-  Sterling opens the eBay return by **Wed Jan 20**. The window closes about Jan 29, 30 days from delivery: read the
-  exact date off the order. Otherwise keep the Zaber.
-- **If the Zaber fails its own T1:** a used stage that doesn't repeat is not as described. Open the return whatever
-  the BYU result. FT-1 then needs the BYU stage, or the X-LSM150B-E03 on a requisition (first coupons slip to
+  Sterling opens the eBay return by **Wed Jan 20**, and any return on the stage by **Fri Jan 22** at the latest. The
+  window closes about Jan 29, 30 days from delivery: read the exact date off the order. Otherwise keep the Zaber.
+- **If the Zaber fails its own T1:** open the return whatever the BYU result. If it repeats worse than Zaber's own
+  3 µm at point C, that is a not-as-described return, opened the same day (the base branch's rubber-duck, section 7);
+  otherwise it works as described and goes back as a remorse return, which the buyer pays for. FT-1 then needs the BYU stage, or the X-LSM150B-E03 on a requisition (first coupons slip to
   February, PR 484).
   - On route B (the default) the Zaber's T1 runs first, on Dec 30 or Jan 4-5, before any BYU parts are bought.
   - A fail there turns route B into route C: order the BYU parts that day, with the refund making room under the
