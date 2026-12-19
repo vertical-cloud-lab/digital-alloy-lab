@@ -69,7 +69,7 @@ With the pending orders at the plan's prices the now total is $34,213 (headroom 
   eBay buys, against $35,000.** The rest of FT-1's hardware, $25,346, waits for a later budget.
 - **Thursday morning changes** (section 0):
   - **Don't send the Zaber requisition.** The recoater is the used X-LSM150A from eBay (257294464067), bought
-    Dec 18 (above). Zaber's 48 V supply (C5) was bought with it on Dec 18; the X-USBDC (M1e, added line A42) is a
+    Dec 18 (above). Zaber's 48 V supply (C5) was bought with it on Dec 18; the X-USBDC (M1e, added line A70) is a
     pending order. The piston is the BYU-built screw stage (issue 435): its parts are on the card (Amazon,
     StepperOnline) and through ME Orders (AutomationDirect, Digi-Key). The X-VSR20A and X-LSM150B-E03 wait.
   - **The used one-offs:** L1, L3, L4 and G5 were bought Dec 18 (above); L5b, the RTC4 card, waits as the fallback.

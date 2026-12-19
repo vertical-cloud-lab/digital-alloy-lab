@@ -33,7 +33,7 @@ the tables give each sum to the dollar.
     $1,131 planned ($311 less, after a holiday discount of about $400).
   - **Dearer:** the HRP-600-24 ($47 more, from Mouser with shipping and tax), the T3 block MK-24-S ($33 more: re-priced
     at $271, plus tax), the CN708 with its M8 plug ($26 more) and Zaber's 48 V supply ($8 more).
-  - **New line:** the Zaber X-USBDC (A42, $46 plus tax). `parts.csv` listed it under M1e, but the order rows had no
+  - **New line:** the Zaber X-USBDC (A70, $46 plus tax; A42-A66 are taken by lines on open PRs 562 and 506). `parts.csv` listed it under M1e, but the order rows had no
     line for it.
   - **MK-07 was not bought, and that changes nothing here:** its $203.46 row stays in the plan until PR 562's port
     plate S replaces it.
