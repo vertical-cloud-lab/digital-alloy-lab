@@ -95,7 +95,9 @@ def t0_floor(rows, runs):
     indicator that shows the same digit 20 times has a floor of 0.29 um, not 0."""
     res = []
     for (stage, run), rs in groups(rows, "stage", "run").items():
-        if (runs.get(run, {}).get("test") or "").strip().upper() == "T0B" or run.lower().endswith("t0b"):
+        tests = {(r.get("test") or "").strip().upper() for r in rs}
+        tests.add((runs.get(run, {}).get("test") or "").strip().upper())
+        if "T0B" in tests or "t0b" in (run.lower()[:3], run.lower()[-3:]):
             continue                    # T0b is a diagnostic (the indicator on the stage's stand), not the floor
         x = np.array([v for v in (num(r["reading_um"]) for r in rs) if v is not None])
         if len(x) < 2:

@@ -40,16 +40,18 @@ The worst is a pocket that empties in 20-50 min: about 35-40 min to 100 ppm. A t
 
 ### The vent, buoyant (model, estimates)
 
-T3 passes run B if it reaches 1000 ppm within 1.3 times run A's time: 3.94 min, with the box alone here as A. The vented case above meets that only because it assumes 1 L/min; a constant exchange needs at least 0.99 L/min. What drives a vent is buoyancy: argon is 38 % denser than air, so it flows in through the gap at the bottom, and the exchange slows with the air left in the pocket (q falls with the square root of the contrast):
+T3 passes run B if it reaches 1000 ppm within 1.3 times run A's time: 3.94 min, with the box alone here as A. The vented case above meets that only because it assumes 1 L/min. Searched over 0.5-10 L/min, a constant exchange needs at least 0.99 L/min. A very slow one also meets it, because the pocket hardly joins the box (at 0.1 L/min, 1000 ppm in 3.7 min), but then holds air: 100 ppm takes 25 min (the scan above). What drives a vent is buoyancy: argon is 38 % denser than air, so it flows in through the gap at the bottom, and the exchange slows with the air left in the pocket (q falls with the square root of the contrast):
 
 | how the pocket exchanges | at full contrast (L/min) | to 1000 ppm (min) | to 100 ppm (min) | the pocket adds at 30 min: 20 / 5 L/min (ppm) |
 |---|---:|---:|---:|---|
 | the gap alone, the pocket's gas mixed | 2.48 | 3.6 | 6.5 | 0.83 / 3.3 |
-| through the top cover's lips, 10 mm² of gaps (the argon layered under the air) | 0.22 | 4.4 | 18.3 | 31 / 124 |
-| through the top cover's lips, 50 mm² of gaps (the argon layered under the air) | 1.12 | 4.0 | 8.8 | 2.7 / 11 |
-| through the top cover's lips, 100 mm² of gaps (the argon layered under the air) | 2.24 | 3.7 | 6.7 | 0.94 / 3.8 |
+| through the top cover's lips, 10 mm² of gaps (the argon layered under the air; indicative) | 0.22 | 4.4 | 18.3 | 31 / 124 |
+| through the top cover's lips, 50 mm² of gaps (the argon layered under the air; indicative) | 1.12 | 4.0 | 8.8 | 2.7 / 11 |
+| through the top cover's lips, 100 mm² of gaps (the argon layered under the air; indicative) | 2.24 | 3.7 | 6.7 | 0.94 / 3.8 |
 
 **So the vent isn't a remedy to count on.** If the pocket's gas stays mixed, the 5 × 330 mm gap alone exchanges about 2.5 L/min and passes. But once the argon inside rises past a gap at the pocket's bottom, the lighter air above can only leave through the top cover's lipped slot, and the lips' gaps, which aren't known within a factor of ten, set the time: 3.7-4.4 min across 10-100 mm², against the 3.94 min mark. The swept case (1.5 L/min of the purge argon into the pocket) is forced flow and doesn't depend on any of this.
+
+The lips' rows are indicative: they take the flow from a layered pocket but then treat the pocket's gas as mixed to get its O₂. A separate check with the air displaced instead (the second review's, not in this script) gave 2.9-5.7 min across the same gaps, which still straddles the mark, so the conclusion stands.
 
 Inputs (estimates unless marked):
 

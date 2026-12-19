@@ -138,7 +138,7 @@ The Zaber puts about 30 g of polymer and electronics in the box. In the purge mo
 | Fomblin RT15 / Y VAC3 | PFPE, PTFE | −20 to 200 °C | not confirmed (an SDS bound only) | – | snippets [8] |
 
 **The temperatures:**
-- Every moving part sits in the box air: 35-39 °C with the fan and 71 °C without (requirements R8).
+- Every moving part sits in the box air: 35-39 °C with the fan and 71 °C without (requirements R12).
 - The T3 block's back face (200 °C) is about 40 mm in front of the concept's rail plate (model: `ft_model.py` T3
   well at y −37..54; the plate's front face at y 95). The rails are behind 12.7 mm of plate.
 - A bare 6061 face at that distance takes about 0.26 W from the block by radiation (model, ε 0.08; review_calcs
@@ -346,12 +346,14 @@ plate's foot (estimates). "Over the bed" is the chord over the T3 plate's 112 mm
 | BYU, no covers (crevices only) | 3.0 | 4.3 | 1.5 / 0.17 / 0.07 |
 | BYU, covered, tight lips (concept) | 2.9 | **7.8** | **95 / 78 / 58** |
 | BYU, covered, loose covers | 3.7 | **25.0** | 408 / 57 / 3.0 |
-| BYU, covered, vented under the back cover (1 L/min; buoyant, 3.6-4.4 min to 1000 ppm) | 3.9 | 6.5 | 4.2 / 0.20 / 0.08 |
+| BYU, covered, vented under the back cover (1 L/min; buoyant through the top cover's lips, 3.7-4.4 min to 1000 ppm) | 3.9 | 6.5 | 4.2 / 0.20 / 0.08 |
 | **BYU, covered, swept 1.5 L/min** | **3.2** | **4.7** | 1.8 / 0.18 / 0.07 |
 
 **The pocket's exchange is the largest unknown.** Across 0.005-1 L/min, 100 ppm takes 4.5-39.5 min; the worst is
 τ 20-50 min (the scan in `out/purge_model.md`). Only a sweep makes the answer independent of the covers: a vent's
-buoyant flow still runs through the top cover's lips, and fails T3's 1.3 A mark below about 1 L/min (the same file).
+buoyant flow still runs through the top cover's lips, and fails T3's 1.3 A mark at about 0.12-1 L/min of exchange.
+Slower than that it meets the mark only because the pocket hardly joins the box, and then holds air: 100 ppm takes
+over 20 min (the same file).
 
 **After the purge,** the flow drops and the same O₂ source divides into less gas: ×0.23 at the T3's 86 L/min, ×4 at
 the 5 L/min idle, ×10 at a 2 L/min loop bleed. A tight pocket would keep the loop's boost (on above 100 ppm) running

@@ -67,7 +67,7 @@ BODY = [(0.129, (0.0, 8.5, 45.0), (30.0, 57.0, 95.0), 1.4), (0.175, (0.0, 8.5, 4
         (0.006, (-16.5, 108.0, 26.5), (16.0, 16.0, 3.0), 1.0), (0.006, (16.5, 108.0, 26.5), (16.0, 16.0, 3.0), 1.0)]
 MINDLIN = 2 * (1 - 0.30) / (2 - 0.30)       # tangential over normal stiffness of a stuck Hertz contact (steel)
 E_STAR = 200e9 / (2 * (1 - 0.30 ** 2))      # Pa, 440C ball on a steel pin
-PIN_YIELD = {"416, Rockwell C36 (as ordered)": (0.90e9, 1.00e9), "52100, Rockwell C52 min": (1.70e9, 2.00e9)}  # Pa (estimate)
+PIN_YIELD = {"416, Rockwell C36 (first drawn)": (0.90e9, 1.00e9), "52100, Rockwell C52 min": (1.70e9, 2.00e9)}  # Pa (estimate)
 
 
 def contacts(kin_r=B.KIN_R, kin_yc=B.KIN_YC):
@@ -355,8 +355,8 @@ def main():
           "before each stroke) and its early bench check measure the first; the bench check repeated after 3,000 "
           "doses measures the second (T2 can't: with AlSi10Mg in air the brushed vibrator stays off).",
           f"- **The 416 pins are at their limit before any chatter:** {hertz_p0(f0.max()) / 1e9:.1f} GPa against first "
-          f"yield at about {1.6 * PIN_YIELD['416, Rockwell C36 (as ordered)'][0] / 1e9:.1f}-"
-          f"{1.6 * PIN_YIELD['416, Rockwell C36 (as ordered)'][1] / 1e9:.1f} GPa, so the balls dent them, and the "
+          f"yield at about {1.6 * PIN_YIELD['416, Rockwell C36 (first drawn)'][0] / 1e9:.1f}-"
+          f"{1.6 * PIN_YIELD['416, Rockwell C36 (first drawn)'][1] / 1e9:.1f} GPa, so the balls dent them, and the "
           "dents grow under chatter. Hardened 52100 pins (same size) stay elastic up to about "
           f"{(1.6 * PIN_YIELD['52100, Rockwell C52 min'][0] / hertz_p0(f0.max())) ** 3:.0f} times the drawn preload.",
           "- **If T1b's dosing run fails:** run the vibrator slower (its force falls with the speed squared, if the "

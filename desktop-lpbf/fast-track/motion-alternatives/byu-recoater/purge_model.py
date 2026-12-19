@@ -312,13 +312,16 @@ def main():
     A1 = base[1]
     mark = min(T3_MARK[0] * A1, A1 + T3_MARK[1])
     qt = vent_threshold(mark)
+    slow = pocket_scan((0.1,))[0]          # a very slow exchange: the pocket hardly joins the box
     vr = [("the gap alone, the pocket's gas mixed", vent_q_gap())]
-    vr += [(f"through the top cover's lips, {a:g} mm² of gaps (the argon layered under the air)", vent_q_stack(a))
-           for a in LIPS_MM2]
+    vr += [(f"through the top cover's lips, {a:g} mm² of gaps (the argon layered under the air; indicative)",
+            vent_q_stack(a)) for a in LIPS_MM2]
     L += ["### The vent, buoyant (model, estimates)", "",
           f"T3 passes run B if it reaches 1000 ppm within 1.3 times run A's time: {mark:.2f} min, with the box alone "
-          f"here as A. The vented case above meets that only because it assumes 1 L/min; a constant exchange needs at "
-          f"least {qt:.2f} L/min. What drives "
+          f"here as A. The vented case above meets that only because it assumes 1 L/min. Searched over 0.5-10 L/min, a "
+          f"constant exchange needs at least {qt:.2f} L/min. A very slow one also meets it, because the pocket hardly "
+          f"joins the box (at {slow[0]:g} L/min, 1000 ppm in {slow[2]:.1f} min), but then holds air: 100 ppm takes "
+          f"{slow[3]:.0f} min (the scan above). What drives "
           "a vent is buoyancy: argon is 38 % denser than air, so it flows in through the gap at the bottom, and the "
           "exchange slows with the air left in the pocket (q falls with the square root of the contrast):", "",
           "| how the pocket exchanges | at full contrast (L/min) | to 1000 ppm (min) | to 100 ppm (min) | the pocket "
@@ -334,6 +337,9 @@ def main():
           "gaps, which aren't known within a factor of ten, set the time: "
           f"{min(vent_t[1:]):.1f}-{max(vent_t[1:]):.1f} min across 10-100 mm², against the {mark:.2f} min mark. The "
           "swept case (1.5 L/min of the purge argon into the pocket) is forced flow and doesn't depend on any of this.",
+          "", "The lips' rows are indicative: they take the flow from a layered pocket but then treat the pocket's gas "
+          "as mixed to get its O₂. A separate check with the air displaced instead (the second review's, not in this "
+          "script) gave 2.9-5.7 min across the same gaps, which still straddles the mark, so the conclusion stands.",
           ""]
     L += [
           "Inputs (estimates unless marked):", "",

@@ -52,7 +52,7 @@ and caps each at 7 h a day (5.5 h on Tuesdays). The recoater uses only what is l
 | MK-43 carriage (two setups, reamed pin holes, magnet taps) | DM-1 | 6061 block | 2.0 | Fri Jan 8 (DM-1 has 5.9 h free) |
 | MK-48m motor plate | DM-1 | 6061, 1/4 in. | 1.0 | Fri Jan 8 |
 | MK-40 base plate (counterbores, x-slots) | VF-4 | 6061, 1/4 in. | 1.5 | Thu Jan 7 (VF-4 has 2.5 h free) |
-| MK-42a/b end plates (and MK-42d if `SCREW_EXTRA` > 0) | VF-4 | 6061, 3/8 in. | 1.5 | Fri Jan 8 |
+| MK-42a/b end plates (and MK-42d if `SCREW_EXTRA` > 0) | VF-4 | 6061, 1/2 in., faced to 10 mm | 1.5 | Fri Jan 8 |
 | MK-46 T3 arm (foot, riser, arm, gusset, ball seats) | VF-4 | 6061 block | 2.5 | Mon Jan 11 |
 | **Machines** | | | **18.5** | low 11, high 27 |
 | Covers MK-49a/b and the blank flange (shear, Titan 25T brake), wiper retainers, flags; the seal shaft cut to 93 mm with an abrasive wheel (it is hardened) | bench | 304 and 430 sheet, 420 shaft | 2.3 | Mon Jan 11 (the helper), Tue Jan 12 |
@@ -64,9 +64,10 @@ and caps each at 7 h a day (5.5 h on Tuesdays). The recoater uses only what is l
 | **Bench** | | | **10.3** | |
 | CAM (before the shop opens) | remote | | 6.0 | Dec 28 - Jan 5 |
 
-That is about 35 h of people's time before the tests and about 22.5 h of tests (T0 1 h, T1 5 h, T1b 2 h, T2 6 h,
-T1 again 2.5 h, T3 4 h, seal check 1 h, decision 1 h). The base plan's assembly days are untouched: the recoater's
-machine hours sit in the gaps, and its people are the plan's open slot and Ronnie's free days (Jan 8, Jan 12-15).
+That is about 35 h of people's time before the tests and about 22.5 h of tests (T0 1 h, T1 5 h, T1b 2 h, T2 6 h at
+the bench's 104 mm/s return, about 8 h at 40 mm/s; T1 again 2.5 h, T3 4 h, seal check 1 h, decision 1 h). The base
+plan's assembly days are untouched: the recoater's machine hours sit in the gaps, and its people are the plan's open
+slot and Ronnie's free days (Jan 8, Jan 12-15).
 
 **To take hours off January:** SendCutSend could cut MK-40, MK-42a/b, MK-47 and MK-48m from the DXFs
 (`cad/drawings/`), ordered Dec 21 and in hand about Jan 4, which saves about 4 h of machine time. It also adds cost

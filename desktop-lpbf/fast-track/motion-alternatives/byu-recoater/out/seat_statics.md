@@ -36,7 +36,7 @@ The QFF-130 on the T3 arm's top face turns 27.5 g·mm of unbalance (7.2 g at 3.8
 **Dynamics:** the arm and hopper as one rigid body (0.46 kg, center of mass at y 34, z 52) on the six contacts' Hertz stiffness (11 N/µm each at the drawn preload, `out/arm_fe_t3.json`). Lowest modes, contacts sliding: 130, 149, 377 Hz; contacts stuck: 168, 231, 452 Hz. Each contact's force swing over its 10 N preload at 8,000, 9,625, 11,000 rpm: 69, 29, 18 (sliding) and 7, 33, 25 (stuck), with 0.03 damping. A linear model stops applying once a contact opens; it shows only that nothing between the motor and the seat isolates it.
 
 **The pins:** each contact carries 9.8-10.0 N at the drawn pull, a peak Hertz pressure of 1.9 GPa (2.9 GPa at 108 N). Contact yield starts near 1.6 times the softer part's yield strength (Johnson, *Contact Mechanics*, 1985, ch. 6):
-- 416, Rockwell C36 (as ordered): yield about 0.9-1.0 GPa (estimate), so first yield at 1.4-1.6 GPa.
+- 416, Rockwell C36 (first drawn): yield about 0.9-1.0 GPa (estimate), so first yield at 1.4-1.6 GPa.
 - 52100, Rockwell C52 min: yield about 1.7-2.0 GPa (estimate), so first yield at 2.7-3.2 GPa.
 
 ## What the vibration means

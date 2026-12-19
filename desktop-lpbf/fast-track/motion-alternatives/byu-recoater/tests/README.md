@@ -159,7 +159,7 @@ blade's stiffness on each stage. Model ([`../out/requirements.md`](../out/requir
   onset without friction, and the most friction can hold). The blade is 91.5 mm in front of the 11 mm seat, so the
   twist sets it. R10's crash limit is 20 N;
 - the magnets hold the arm against tipping forward up to 3.3-3.6 N pulled down at the blade (an estimated 46 N of
-  pull at the 0.5 mm gap, 13.5 mm behind the front balls, against the hopper's weight 86 mm in front);
+  pull at the 0.5 mm gap, 13.5 mm behind the front balls, against the hopper's weight about 66 mm in front);
 - **the hopper's vibration motor opens the seat at every dose** ([`../out/seat_statics.md`](../out/seat_statics.md)):
   its unbalance turns 19-36 N at 133-183 Hz, the seat holds 2.4-3.6 N at the motor, and the arm and hopper on the
   seat have modes in that band, so nothing isolates it. Since the vibrator stops before the plate, what matters is
@@ -318,9 +318,10 @@ and a 1,000-stroke rerun if it fits before Jan 19; otherwise keep the Zaber.
 
 ### If EHS hasn't cleared powder by Thu Jan 14
 
-- Run all 3,000 strokes on a non-combustible surrogate of the same size: 20-63 µm soda-lime glass beads (spherical,
-  about 2.5 g/cm³ against AlSi10Mg's 2.67, estimate) or alumina of that cut (angular and harder: the harsher case for
-  wear). Wear the respirator: it is a fine dust.
+- Run all 3,000 strokes on a non-combustible surrogate: T05's glass beads (McMaster 3398K15, 170-325 mesh, about
+  45-90 µm: coarser than AlSi10Mg's 20-63 µm, and no finer one was read; spherical, about 2.5 g/cm³ against
+  AlSi10Mg's 2.67, estimate), or alumina of the powder's cut (angular and harder: the harsher case for wear). Wear
+  the respirator: it is a fine dust.
 - After the approvals, repeat a short run with AlSi10Mg in FT-1 under argon: 300 strokes, a home check every 100,
   current logged, then T1 at one point.
 - Say "surrogate" on the decision sheet. The return can wait for the short AlSi10Mg run if it's done by about
@@ -394,9 +395,10 @@ Fill it from `report/report.md` (its last section builds the same table) on Tue 
 | T0 indicator floor | | (same indicator) |
 | T1, clean (40/104 and 26/26 for BYU; 26/26 for the Zaber) | | |
 | T1b, release, tip, vibration, re-seat (stiffness recorded) | | stiffness only |
-| T1b dosing runs: on the bench (Jan 8, before and after 3,000 doses) and on the stage (Jan 13) | | - |
+| T1b dosing run on the stage (Jan 13): T1's marks at C with a dose before each stroke | | - |
 | T2, 3,000 strokes (AlSi10Mg or surrogate: say which) | | not run |
-| Heights moved ≤ 5 µm: T1 after T2, and the bench seat after 3,000 doses | | not run |
+| T1 after T2: every point within T1's marks, heights moved ≤ 5 µm | | - |
+| T1b's bench seat (Jan 8): 20 doses within T1's marks before and after 3,000 more, moved ≤ 5 µm | | - |
 | T3, B (and C) against A | | (optional) |
 | Seal check (proposed mark) | | - |
 
@@ -434,8 +436,8 @@ The BYU stage's motor turns the screw through a 1:1 GT2 belt outside the wall, s
 steps/rev set the scale: 1600 / 10 mm = 160 steps/mm on the SFU1610 (`LEAD_MM = 10`), 400 on the SFU1204 fallback
 (`LEAD_MM = 4`). `bench_stroke.py`'s defaults are the piston and hopper board's pins (`control/custom-pcbs/README.md`) with
 `BOARD = False` for a bare Pico. Its smoke test, with the step generator and switches simulated in desktop Python, ran
-homing, strokes and 250 T2 strokes with a 0.075 mm slip injected; the next home check caught it. It has not run on
-hardware. Before the first move: set the CL42T's steps/rev to `STEPS_PER_REV`, its S3 switch to 5 V, and check every
+homing, strokes and 250 T2 strokes with a 0.15 mm slip injected: the next home check caught it against the ±0.1 mm
+mark, and a `q` at its prompt printed the resume command. It has not run on hardware. Before the first move: set the CL42T's steps/rev to `STEPS_PER_REV`, its S3 switch to 5 V, and check every
 input's level with `pins` (put the flag in front of each switch; unplug the encoder with power off, then power up, to
 see the ALM level).
 

@@ -201,7 +201,7 @@ check: [`out/fit_check.md`](out/fit_check.md).
   - bent 304 sheet in two halves, with PTFE lips over the carriage's slot;
   - FKM wipers in 304 retainers on both ends of each block;
   - an end cap over the floating bearing.
-- **Purge:** the covered pocket holds 0.92 L of gas (CAD). A 1/8 in. 316 branch from a new left-wall bulkhead
+- **Purge:** the covered pocket holds 0.92 L of gas (CAD; the purge model takes 1.0 L). A 1/8 in. 316 branch from a new left-wall bulkhead
   sweeps it at 1.5 L/min. The box then reaches 100 ppm O₂ in 4.7 min, against 4.4 min with no stage
   ([`out/purge_model.md`](out/purge_model.md), model).
 - **Grounding (S17):** a braid from the carriage to the fixed holder bar, and a jumper across the breakaway (not
@@ -294,7 +294,7 @@ The reads are in [`reads/`](reads/). With 7.45 % tax on the card:
 | phase | what | total |
 |---|---|---:|
 | now | the January build: 27 lines | **$1,561** |
-| tool | the indicator kit for T0-T2 (lean: iGaging 35-A67-25 on the shop's stand, a current sensor, a humidity sensor) | $155 lean, $547 with the Mitutoyo set |
+| tool | the indicator kit for T0-T2 (lean: iGaging 35-A67-25 on the shop's stand, a current sensor, a humidity sensor) | $155 lean, $518 with the Mitutoyo set ($547 with T05's glass beads) |
 | fallback | the SFU1204 kit, only if the SFU1610 hasn't shipped by Wed Dec 23 | $67 |
 | later | the box version's upgrades (full-metal sensors, Krytox LVP, a stainless braid, a thermocouple; THK guides and PTFE cordsets need quotes) | $444 so far |
 
@@ -399,7 +399,7 @@ scenario, with the refund and tax arithmetic, is in [`out/cost.md`](out/cost.md)
   - part of the 6061 bar and some shipping;
   - the seal and the stainless braid, from search snippets.
   - The remedies' coupling and brass-fitting prices weren't read either.
-- **The vented option** (no purge branch) isn't a design, and the buoyant model says it may fail T3: 3.6-4.4 min to
+- **The vented option** (no purge branch) isn't a design, and the buoyant model says it may fail T3: 3.7-4.4 min to
   1000 ppm against the 3.94 min mark, set by the top cover's lips ([`out/purge_model.md`](out/purge_model.md)). The
   CAD draws the branch, and the remedies count brass fittings for it instead.
 

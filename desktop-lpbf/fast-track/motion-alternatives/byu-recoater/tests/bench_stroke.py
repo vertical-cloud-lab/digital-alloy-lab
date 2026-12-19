@@ -624,7 +624,7 @@ def t2(run, strokes=3000, home_every=100, pause_every=300, spread=SPREAD, ret=RE
                                       "q to stop for the day)" % (k, "the hopper" if dose else "the tray's left end")),
                         k):
                     return
-            if _poll.poll(0) and sys.stdin.read(1) in "pP":
+            if _poll.poll(0) and sys.stdin.read(1) in ("p", "P"):   # not "pP": an empty read is in every string
                 if stop(wait_continue("paused at stroke %d: press the button to go on (or type q to stop for the "
                                       "day)" % k), k):
                     return
