@@ -49,6 +49,10 @@ the Zaber goes back only if the BYU stage passes T1, T1b, T2 and T3 by Tue Jan 1
     are about 3 µm/N of that (Hertz).
   - The rest is the guide's running scatter, an estimate for both. Only T1 can say which stage is better, so T1
     runs on both, and T1b measures each arm's stiffness.
+- **Its crash breakaway lets go lower than first drawn:** 2.5-4 N along x at the blade, not 8-10 N
+  ([`out/seat_statics.md`](out/seat_statics.md), model). That protects the stage with room to spare, and while
+  spreading the seat still holds about 5 times the powder's drag. T1b checks that it holds under the hopper's
+  vibration; a larger seat is the fix if it doesn't.
 - **It does what the used Zaber can't:**
   - 40 mm/s spreading, where the used Zaber tops out at 26 mm/s;
   - a closed loop: the CL42T's encoder reads 2.5 µm a count, and the X-LSM150A has no encoder;
@@ -304,6 +308,8 @@ scenario, with the refund and tax arithmetic, is in [`out/cost.md`](out/cost.md)
     at the blade, about 5 times the powder's 0.4 N of drag, and the hopper's vibration motor shakes it.
   - It tips forward at 3.3 N pulled down at the blade, from an estimated 46 N of pull at the 0.5 mm gap (K&J rates
     each magnet 54 N on thick steel with no gap). Its contacts add about 3 µm/N at the blade (Hertz).
+  - The vibration motor's force isn't published. If it lifts the seat at every dose, the seat re-seats every layer
+    and its re-seat scatter joins every stroke's, which the precision budget doesn't count.
   - T1b measures all of it. If the seat slips, a 14 mm seat radius on a larger foot gives 3.4-5.3 N, or 5.3-8.9 N with
     the magnets at full pull (model): a new foot and mount block, about 2-3 h in the shop.
 - **The screw kit's journals are unknown** until it arrives. The CAD adapts (`SCREW_EXTRA`), but the drawings of
@@ -343,6 +349,7 @@ scenario, with the refund and tax arithmetic, is in [`out/cost.md`](out/cost.md)
 | [`cad/byu_recoater.py`](cad/byu_recoater.py) | the module (CadQuery 2.8): `python byu_recoater.py` writes `cad/step/` |
 | [`cad/fit_check.py`](cad/fit_check.py), [`out/fit_check*.md`](out/fit_check.md) | the fit check in FT-1's model (both beds; `sfu1204`; `BYU_SCREW_EXTRA`) |
 | [`fe/arm_fe.py`](fe/arm_fe.py), [`out/arm_fe.md`](out/arm_fe.md) | CalculiX on the BYU arm and hopper by the base FE's method: the lift at the blade per newton, and the 50 N hit with the seat jammed (gmsh and ccx; about 2 min a bed) |
+| [`fe/seat_statics.py`](fe/seat_statics.py), [`out/seat_statics.md`](out/seat_statics.md) | the breakaway seat's six contacts: the release along x, the tip and the lift at the blade, without friction and with it (numpy and scipy) |
 | [`cad/drawings.py`](cad/drawings.py), [`cad/drawings/`](cad/drawings/README.md) | the made parts: DXF profiles, STEP solids, an index |
 | [`cad/render.py`](cad/render.py), `out/render_*.png`, `out/drawings_*.png` | renders and drawing sheets |
 | [`argon-review.md`](argon-review.md), [`review_calcs.py`](review_calcs.py), [`purge_model.py`](purge_model.py) | the dry-argon and powder review and its arithmetic |

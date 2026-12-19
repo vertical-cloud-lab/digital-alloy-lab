@@ -169,10 +169,13 @@ a 10 N spring scale is about $15-30, estimate). The hopper's vibration motor on 
       a wire loop around the hopper's bottom at its middle, next to the target; read 3 times. Then 200 g, then none
       again. Check `stiffness`, trial 1-4, `load_n` 0, 0.98, 1.96, 0. On the Zaber, stop here.
 - [ ] **Vibration (BYU):** read once (kind `before`). Run the vibration motor for 30 s at its dosing voltage, as in a
-      dose, stop it, wait 5 s, read once (`after`). 5 times (check `vibration`, trial 1-5).
+      dose, stop it, wait 5 s, read once (`after`). 5 times (check `vibration`, trial 1-5). Listen and feel for the
+      seat chattering while it runs, and note it. A seat that chatters re-seats at every dose, so its re-seat scatter
+      joins every stroke's.
 - [ ] **Tip (BYU):** retract the tip and swing the indicator clear. Hook the force gauge on the wire loop and pull
       straight down, slowly, until the back ball lifts off its pins (watch the gap against a light). Note the force
-      and let the arm back down gently. 3 times (check `tip`, `load_n`).
+      and let the arm back down gently. 3 times (check `tip`, `load_n`). The tip force also gives the magnets'
+      real pull (model: 0.8 N at 30 N of pull, 3.3 N at 46 N, 8.7 N at 80 N, 13.1 N at 108 N; `../out/seat_statics.md`).
 - [ ] **Release (BYU):** indicator still clear. Pull along +x at the loop, slowly, until the arm lets go; note the
       peak (check `release+x`). Let it drop back by itself, don't push it. 5 times, then 5 along -x (`release-x`).
 - [ ] **Re-seat (BYU):** after each of the first 5 releases, swing the indicator back and read the target at C once

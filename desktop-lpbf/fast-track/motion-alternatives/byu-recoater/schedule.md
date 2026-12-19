@@ -61,8 +61,8 @@ and caps each at 7 h a day (5.5 h on Tuesdays). The recoater uses only what is l
 | **Bench** | | | **10.3** | |
 | CAM (before the shop opens) | remote | | 6.0 | Dec 28 - Jan 5 |
 
-That is about 35 h of people's time before the tests and about 21 h of tests (T0 1 h, T1 5 h, T2 6 h, T1 again
-2.5 h, T3 4 h, seal check 1 h, decision 1 h). The base plan's assembly days are untouched: the recoater's machine
+That is about 35 h of people's time before the tests and about 21 h of tests (T0 1 h, T1 5 h, T1b 0.75 h, T2 6 h,
+T1 again 2.5 h, T3 4 h, seal check 1 h, decision 1 h). The base plan's assembly days are untouched: the recoater's machine
 hours sit in the gaps, and its people are the plan's open slot and Ronnie's free days (Jan 8, Jan 12-15).
 
 **To take hours off January:** SendCutSend could cut MK-40, MK-42a/b, MK-47 and MK-48m from the DXFs
