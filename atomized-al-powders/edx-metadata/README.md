@@ -7,12 +7,21 @@ Duane-Hunt fits and the DTSA-II rerun are in `atomized-al-powders/` on branch
 `claude/issue-159-20261217-2144`. This folder holds two Edison literature checks on how often SEM and
 EDS files record wrong acquisition metadata, and what to do about it.
 
+**Correction (Dec 18).** Ronnie confirmed that the probe current is the only field typed into TEAM; the
+kV and the other beam fields come from the instrument, and he had not seen it record a wrong kV before.
+So the "typed in, or left from an earlier session" failure that Edison describes below does not fit this
+setup as written, and why the header says 15.0 kV is still open. The landing energy is settled, though:
+his Al, Si and MgO standards measured at 5 kV (bulk; the Al and Si also conductive) have Duane-Hunt
+limits of 5.06-5.11 keV, the same as the powder spectra (see section 0 of [`../README.md`](../README.md)). He made
+labeled 5 kV copies of the eight files and quantified them against those standards, as recommended
+below.
+
 ## The header fields
 
 | Field (EDAX TEAM EDS v4.5 export) | Value in all eight files | Comment |
 |---|---|---|
 | `BEAMKV` | 15.0 kV | wrong: the spectra end at 5.04-5.09 keV, and the column was set to 5 kV |
-| `PROBECUR` | 3.32 nA | matches the Faraday-cup reading taken before the session, so it was most likely typed in; it isn't measured per spectrum |
+| `PROBECUR` | 3.32 nA | the Faraday-cup reading taken before the session, typed in by the operator; it isn't measured per spectrum |
 | `REALTIME` | 0.0 s | missing: the real time (and so the dead time) isn't recorded in the export |
 | `ELEVANGLE` / `##TakeOff Angle` | 35.0 / 38.7 degrees | two angles that may use different conventions; check against the detector geometry |
 | `##Elements` | includes 69 (Tm), 35 (Br), and on some 65 (Tb), 29 (Cu) | automatic peak identification: Br L and Tm M sit on Al K, Tb M on Mg K |

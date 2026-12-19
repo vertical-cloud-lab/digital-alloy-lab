@@ -8,6 +8,10 @@ attachments to the issue.
 
 ## In short
 
+- **Dec 18 update ([section 0](#0-dec-18-update-ronnies-requant-at-5-kv)):** Ronnie's 5 kV standards settle the beam
+  energy at 5 kV, his 5 kV requant reproduces exactly, and it agrees with this analysis's 5 keV route. The
+  mixture u23y78 still reads like 6063: at the design's 18.6 wt % powder, Si sits 0.32 wt % below the straight
+  line between the lots.
 - **No public Box share holds these files.** Through the CubXL Pi (BYU network) every Box share posted in this repo and
   its related repos was listed. The only SEM-related one (caliber issue 8) is an EBSD "example" folder for AlSi10Mg from
   July. Everything here comes from the GitHub attachments.
@@ -45,6 +49,111 @@ attachments to the issue.
   megohm contacts, so a particle charges negatively. It looks bright because its field pushes its secondary electrons
   out. It darkens its neighbors because the same field deflects theirs. Charge spreading and local breakdown in the
   oxide make the moving "lava" contrast (literature below).
+
+## 0. Dec 18 update: Ronnie's requant at 5 kV
+
+Ronnie made copies of the eight spectra with the header's beam energy set to 5 kV and quantified them in DTSA-II
+against MgO, Al and Si standards he measured at 5 kV
+([report](https://github.com/user-attachments/files/36576965/5kV.edited.Al.Atomized.samples.Dec.17.2026.pdf),
+[spectra](https://github.com/user-attachments/files/36577018/5kV.edited.copies.of.EDX.atomized.Al.Dec.17.2026.zip)).
+The script for this section is `scripts/edx_5kv.py` (with `scripts/dtsa2_matrix_check_5kv.py` for the DTSA-II step).
+
+**The copies and the beam energy**
+
+- **Only the header changed.** In all eight copies the one difference from the original is line 18,
+  `#BEAMKV -kV: 15.0` → `5.0`. Every channel is identical (`data/edx-2026-12-17/MANIFEST_5kV_copies.csv` has the
+  sha256 sums).
+- **The beam was at 5 kV.** His 5 kV standards are bulk (Al and Si also conductive), and DTSA-II puts their
+  Duane-Hunt limits at 5.055 (Al), 5.076 (Si) and 5.107 keV (MgO). With the header at 5 kV, the same routine now works on the powder
+  spectra and gives 5.016–5.092 keV (mean 5.050), in line with the straight-line fits above (5.04–5.09).
+  - Charging would put the powder's limit below the standards' by the charging voltage. The two agree to within a
+    few tens of volts, so the powders did not charge enough to matter for EDS.
+  - His screenshots in the issue (9fxeqt next to the Al standard at 5 and at 15 kV) show the same thing.
+  - So the 15.0 kV in the header is wrong. Why TEAM wrote it is still open (see `edx-metadata/README.md`).
+
+**The DTSA-II numbers reproduce, and the first analysis predicted them**
+
+| Check | Result |
+|---|---|
+| His k-ratios through XPP at 5 keV, standards at 5 keV, MgO entered as MgO, 35° take-off | His mass fractions and sums to the 4th decimal, all eight spectra (`data/dtsa2/matrix_check_5kV.csv`) |
+| The first analysis's fit against standards DTSA-II simulates at 5 keV | Normalized Si 0.04–0.05 wt % higher than his, Mg 0.1–0.3 wt % (about 8 %) higher |
+| Un-normalized sums, simulated standards ÷ his measured standards | 2.568 ± 0.003, the same for all eight spectra: the simulated detector collects 2.57× fewer X-rays than the real one, which cancels on normalizing |
+| The same k-ratios with the MgO standard entered as pure Mg (the mistake to avoid) | Mg about 1.8× too high (9fxeqt cluster: 3.65 instead of 2.06 wt %); Al and Si barely move |
+
+**The totals are now 23–47 %, not 4–8 %.** The rest of the gap is geometry. The raster covers gaps, tape and particle
+faces turned away from the detector. The broad areas, with more tape, total 23–27 %; the dense clusters 34–47 %.
+
+**Composition at 5 kV** (normalized to Mg + Al + Si; `data/edx_5kv_summary.csv`)
+
+| Lot | Si, wt % (cluster / broad) | Mg, wt % (cluster / broad) | Total (cluster / broad) |
+|---|---|---|---|
+| 9fxeqt (logged as 4047) | 2.12 / 2.67 | 2.05 / 2.35 | 0.47 / 0.24 |
+| c3k0n5 (4047, Oct 22) | 2.66 / 2.61 | 3.21 / 2.86 | 0.38 / 0.27 |
+| u23y78 (4047 powder in a 6063 cup, Oct 2) | 1.51 / 1.50 | 1.39 / 1.72 | 0.34 / 0.25 |
+| 4yghtr (6063, Oct 6) | 1.69 / 1.65 | 1.51 / 1.40 | 0.35 / 0.23 |
+| 4047 specification | 11–13 | ≤ 0.10 | |
+| 6063 specification | 0.2–0.6 | 0.45–0.9 | |
+
+The counting uncertainties are 0.04–0.17 wt % (1σ, from the report).
+
+- **The conclusions of sections 3 and 4 hold, now with measured standards.**
+  - The two "4047" lots carry about 1.5× the Si of the 6063 lot, but only about a fifth of 4047's 11–13 %.
+  - Mg reads high in every lot, and highest in c3k0n5, a lot logged as 4047.
+- **The 6063 lot reads about 1 wt % high in both Si (1.65–1.69 against 0.2–0.6) and Mg (1.40–1.51 against
+  0.45–0.9).** Either the top ~0.3 µm a 5 keV beam samples is richer in Si and Mg than the bulk (for Mg, an oxide film
+  enriched in Mg is well documented), or the method has an offset at these levels.
+  - One check separates the two: quantify the 5 kV Al standard spectrum as if it were an unknown. More than about
+    0.2 wt % Si or Mg there would be an instrumental floor.
+
+**Rule of mixtures at 5 kV.** The ratio of powder to rod for u23y78 comes from the charge design, not a weighing.
+byu-vcl's [`atomizer-charge/composition_spread.py`](https://github.com/vertical-cloud-lab/byu-vcl/blob/2a608d69/atomizer-charge/README.md#composition-spread-4047-powder-in-6063-cups-264)
+records the Oct 2 run as one full as-made cup:
+
+- 38.7 ± 0.7 g of 6063 (cup and plug);
+- 8.8 ± 0.4 g of 4047 powder, at 1.60 g/cm³ tapped;
+- so **18.6 wt % powder**. Since the tapped density was assumed, the gray band in the figure spans 16–20 %.
+
+![5 kV mixing test](figures/edx_5kv_mixing.png)
+
+*Si (A) and Mg (B) from Ronnie's 5 kV quant, plotted against the share of 4047 in each charge. The two 4047 lots
+both sit at 100 % and are drawn side by side. Bars are the report's 1σ counting uncertainties. The dashed line joins
+the mean of the 6063 lot to the mean of the two 4047 lots. The diamond is where that line puts u23y78 at the design
+fraction.*
+
+| | Si, wt % | Mg, wt % |
+|---|---|---|
+| 4047 lots (mean of four areas) | 2.52 | 2.62 |
+| 6063 lot (4yghtr) | 1.67 | 1.46 |
+| u23y78 predicted by the line at 18.6 % | 1.83 ± 0.07 | 1.67 ± 0.12 |
+| u23y78 measured | 1.50 | 1.55 |
+| 4047 fraction the measurement implies (design: 0.19) | −0.20 ± 0.11 | +0.09 ± 0.15 |
+| For comparison: nominal bulk at 18.6 %, from the specifications | 2.2–2.9 | 0.37–0.75 |
+
+The uncertainties use half the difference between a lot's two areas, at least 0.05 wt %, as in section 4.
+
+- **Si: the mixture is not on the line.** It reads 0.32 wt % below it (3.8σ) and 0.17 wt % below the 6063 lot itself.
+  The same holds on every route and with either 4047 lot as the end member: f from Si is −0.15 to −0.24
+  (`data/mixing_5kv.csv`).
+- **Mg is consistent with the line, but tests little.** At 18.6 % the line rises only 0.2 wt % above 6063. That is less
+  than the 1.2 wt % spread between the four 4047 areas.
+- **Read this as "no sign of the packed powder's Si in the product", not as a measured fraction.**
+  - The 0.17 wt % gap below 6063 is about 10 % relative. That is the size of bias to expect between a coarse,
+    irregular lot (u23y78, volume D50 267 µm) and a finer, rounder one (4yghtr, 97 µm): Al absorbs Si Kα about 9×
+    more strongly than Al Kα (3,300 against 372 cm²/g; Mg Kα 593), so particle shape moves Si/Al far more than
+    Mg/Al.
+  - Measured against the nominal compositions instead, 18.6 % of real 4047 powder would add about 2.2 wt % Si
+    (bulk). Nothing like that is seen.
+- **Three ways the powder's Si could be missing:**
+  1. **The powder never joined the melt.** Each particle's oxide skin keeps it from coalescing, so packed powder can
+     stay behind as dross. The Oct 2 run also atomized only part of its charge.
+  2. **The powder that atomized came early in the pour,** before the melt was mixed.
+  3. **The 5 kV signal comes from a surface that doesn't follow the bulk** (above).
+- **What would test linear mixing:**
+  - weigh the cup, plug and powder before the run, and the product and crucible residue after;
+  - keep a sample of each input;
+  - measure bulk composition: ICP-OES, or polished cross-sections at 15 kV against standards also measured at 15 kV.
+  - The `gd4e` (7.5 %) and `8mmz` (15 %) cups in byu-vcl's charge plan, already dosed with 3.04 g and 6.57 g of
+    powder, would add two more points on the line, if they haven't been run yet.
 
 ## 1. Box
 
@@ -263,6 +372,10 @@ manual search.
   - `matrix_check.csv`, `requant.csv`: DTSA-II reruns.
   - `simulated_{5,15}keV.csv`: DTSA-II simulations of nominal 4047, 6063 and pure Al.
   - `duane_hunt_epq.csv`: DTSA-II's own Duane-Hunt routines, which return 0 for these spectra.
+- `data/edx-2026-12-17/MANIFEST_5kV_copies.csv`: sha256 sums of Ronnie's 5 kV copies, his Dec 18 report and the zip.
+- `data/dtsa2/matrix_check_5kV.csv`: his Dec 18 k-ratios through XPP at 5 keV (MgO, and pure Mg for contrast).
+- `data/edx_5kv_summary.csv`, `data/mixing_5kv.csv`: the 5 kV compositions next to the first analysis's routes,
+  and the mixing test on every route.
 - `data/edx_summary.csv`: per spectrum: count rate, Duane-Hunt limit, net peak counts and ratios, and the compositions
   by every route.
 - `data/mixing.csv`: the 4047 fraction implied by each element and route.
@@ -274,6 +387,7 @@ manual search.
     because EPQ 15.1.58 is built for it.
   - `dtsa2_matrix_check.py`, `dtsa2_requant.py`: the DTSA-II steps (Jython 2.7).
   - `edx_analysis.py`: Duane-Hunt fits, peak fits, mixing and figures.
+  - `dtsa2_matrix_check_5kv.py`, `edx_5kv.py`: the Dec 18 requant at 5 kV (section 0).
   - `u23y78_psd.py`: segmentation of u23y78.
 - `edison/`: the two Edison literature tasks (charging, and EDS on loose powder and mixed melts). Each has its query,
   answer and full trajectory, redacted with `scripts/edison_redact.py`. `run_edison.py submit | wait | fetch`.
@@ -283,7 +397,8 @@ To rebuild:
 ```
 DTSA2_HOME=... JAVA26=... scripts/run_dtsa2.sh scripts/dtsa2_matrix_check.py
 DTSA2_HOME=... JAVA26=... scripts/run_dtsa2.sh scripts/dtsa2_requant.py
-cd scripts && python edx_analysis.py && python u23y78_psd.py
+DTSA2_HOME=... JAVA26=... scripts/run_dtsa2.sh scripts/dtsa2_matrix_check_5kv.py
+cd scripts && python edx_analysis.py && python edx_5kv.py && python u23y78_psd.py
 ```
 
 The last step needs PR 288's head (`9ae2c34`) fetched.
