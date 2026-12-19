@@ -28,12 +28,12 @@ If the Zaber goes back, eBay refunds the stage and its tax ($1,073). The seller 
 | The Zaber only, with the indicator for its own T0 and T1 (iGaging, on the shop's stand) | $34,342 | $658 | the used stage has no encoder, so T1 is its acceptance test before the window closes, whichever way FT-1 goes |
 | January, both held (BYU parts + the lean tools) | $35,930 | -$930 | the overlap: the BYU parts bought Dec 21, the Zaber returnable to about Jan 29 |
 | January, both held (BYU parts + the Mitutoyo indicator and stand) | $36,293 | -$1,293 | the same, with the more expensive indicator set |
-| January, both held, with every remedy below (lean tools) | $35,431 | -$431 | the remedies are estimates, so this is the margin they would buy, not a promise |
+| January, both held, with every remedy below (lean tools) | $35,432 | -$432 | the remedies are estimates, so this is the margin they would buy, not a promise |
 | BYU passes, the Zaber goes back (lean tools) | $35,056 | -$56 | the low refund ($873) |
 | BYU passes, the Zaber goes back (lean tools, full refund) | $34,757 | $243 | the high refund ($1,172) |
 | BYU fails, the Zaber stays (lean tools) | $35,930 | -$930 | the BYU parts are spent; the CL42T kit, sensors and bearings become the piston's spares |
 
-So the brief's "about $1,300 of headroom" after a return doesn't hold. The BYU parts cost $1,561 and a return brings back $873-1,172, so a pass and a return leave -$56 to $243 of headroom. Holding both through January is $930 over the cap with the lean tools, and stays over if the BYU stage fails. Every remedy below together takes off about $499, which leaves January $431 over: the rest would have to come out of the base plan's now list.
+So the brief's "about $1,300 of headroom" after a return doesn't hold. The BYU parts cost $1,561 and a return brings back $873-1,172, so a pass and a return leave -$56 to $243 of headroom. Holding both through January is $930 over the cap with the lean tools, and stays over if the BYU stage fails. Every remedy below together takes off about $498, which leaves January $432 over: the rest would have to come out of the base plan's now list.
 
 ### Remedies for January's overlap (Sterling's choice; none is in `bom.csv`)
 
@@ -46,8 +46,8 @@ So the brief's "about $1,300 of headroom" after a return doesn't hold. The BYU p
 | Screws, washers and nuts from the shop's stock | $43 | B21 (itself an estimate) |
 | SMT's all-440C S6000ZZ bearings | $35 | B07 at $18.34 each (search snippet, reads 9-alt) |
 | 3/8 in. 416 sheet (1323T202), with MK-41 redrawn at 9 mm | $24 | S01 at $192.06 (read) |
-| Order the parts that can wait through ME Orders on Jan 4 (tax exempt; in hand about Jan 6-11, before the Jan 12 assembly). The stock, the eBay screw kit (its journals set the end plates' drawing), the GT2 drive (VXB ships in 5-10 business days) and the seat's magnets, balls, pins and grease (the seat check is Fri Jan 8) still go on the card on Dec 21 | $35 | the tax on B02, B03, B04, B05, B06, B07, B08, B09, B11, B15, B17, B18, B19, B20, B21 |
-| **All of them (the brass branch, not venting)** | **$499** | against $930 over |
+| Order the parts that can wait through ME Orders on Jan 4 (tax exempt; in hand about Jan 6-11, before the Jan 12 assembly). The stock, the eBay screw kit (its journals set the end plates' drawing), the GT2 drive (VXB ships in 5-10 business days) and the seat's magnets, balls, pins, grease and ground braid (the seat check is Fri Jan 8) still go on the card on Dec 21 | $33 | the tax on B02, B03, B04, B05, B06, B07, B08, B09, B11, B17, B18, B19, B20, B21 |
+| **All of them (the brass branch, not venting)** | **$498** | against $930 over |
 
 ## The whole machine: now plus later
 
@@ -62,6 +62,6 @@ So the brief's "about $1,300 of headroom" after a return doesn't hold. The BYU p
 | D. The BYU stage in January fails; the Zaber stays, the X-LSM150B later | $35,930 | -$930 | $25,346 | $61,276 | +$1,588 |
 
 - **B** leaves January's cap as it is and still replaces the X-LSM150B, but it keeps the Zaber, so its $873-1,172 refund is forgone.
-- **C** saves the most, but January's overlap stays over the cap even with every remedy, so it needs about $431 from the base plan's now list as well as a pass.
+- **C** saves the most, but January's overlap stays over the cap even with every remedy, so it needs about $432 from the base plan's now list as well as a pass.
 - **D** is C's downside. The parts aren't wasted: a stage that fails a January test can still be fixed and become B's later upgrade.
 

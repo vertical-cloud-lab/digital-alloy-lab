@@ -703,13 +703,13 @@ def main(argv):
     byu_t2 = [d for d in t2 if d["stage"] == "byu"]
     t2_ok = bool(byu_t2) and all(d["ok_done"] and d["ok_alarm"] and d["ok_edge"] and d["ok_rise"] for d in byu_t2)
     def repeat_ok(pick):
-        """The BYU runs with a baseline that pick() selects: None if there are none; else True only if each is
-        complete within T1's marks and every point's height (master-referenced) moved <= T2_SHIFT."""
+        """The BYU runs with a baseline that pick() selects: None if there are none; else True only if each run and
+        its baseline are complete within T1's marks and every point's height (master-referenced) moved <= T2_SHIFT."""
         rr = [r for (s, r) in t1 if s == "byu" and runs.get(r, {}).get("baseline") and pick(r)]
         if not rr:
             return None
-        return all(t1[("byu", r)]["ok"] and [x for x in sh if x["run"] == r]
-                   and all(x["ok"] for x in sh if x["run"] == r) for r in rr)
+        return all(t1[("byu", r)]["ok"] and t1.get(("byu", runs[r]["baseline"]), {}).get("ok")
+                   and [x for x in sh if x["run"] == r] and all(x["ok"] for x in sh if x["run"] == r) for r in rr)
 
     post_ok = repeat_ok(lambda r: not bench(r))    # T1 after T2 (byu-40-postT2, baseline byu-40)
     bench_ok = repeat_ok(bench)                    # the bench seat after 3,000 doses (baseline byu-dose-bench)

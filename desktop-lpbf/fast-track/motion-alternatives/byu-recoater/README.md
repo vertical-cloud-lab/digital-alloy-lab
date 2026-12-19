@@ -24,7 +24,7 @@ Jan 20.
   - So holding both through January is $930 over the cap, and stays over if the BYU stage fails. A pass and a
     return leave between $56 over and $243 under, not about $1,300 of headroom.
   - The remedies (brass fittings for the purge branch, the shop's 6061 and screws, a beam coupling, ME Orders) find
-    about $500, mostly estimates. That still leaves January $431 over. Venting the pocket instead of sweeping it
+    about $500, mostly estimates. That still leaves January $432 over. Venting the pocket instead of sweeping it
     would save about $100 more than the brass branch, but the buoyant model says the vent may fail T3
     ([`out/purge_model.md`](out/purge_model.md)).
 - **Over the whole machine, both BYU routes beat the base plan,** because the stage replaces the later X-LSM150B:
@@ -309,7 +309,7 @@ the 6061 bar ($121), the bearings ($88) and the 303 housing bar ($85 with shippi
 | Today, base branch: the Zaber bought | $34,213 | $787 |
 | The Zaber only, with the indicator for its T0 and T1 | $34,342 | $658 |
 | January, both held | $35,930 | **-$930** |
-| January, both held, with every remedy | $35,431 | **-$431** |
+| January, both held, with every remedy | $35,432 | **-$432** |
 | The BYU stage passes and the Zaber goes back | $34,757-35,056 | $243 to -$56 |
 | The BYU stage fails and the Zaber stays | $35,930 | **-$930** |
 
@@ -321,11 +321,11 @@ the 6061 bar ($121), the bearings ($88) and the 303 housing bar ($85 with shippi
 - a one-piece all-metal beam coupling instead of the bellows, about $109;
 - SMT's all-440C bearings, $35;
 - 3/8 in. 416 with the plate redrawn at 9 mm, $24;
-- the parts that can wait through ME Orders on Jan 4, $35 of tax. The eBay screw kit (its journals set the end
-  plates' drawing), the GT2 drive (VXB ships in 5-10 business days) and the seat's magnets, balls, pins and grease
-  (the seat check is Fri Jan 8) still go on the card on Dec 21.
+- the parts that can wait through ME Orders on Jan 4, $33 of tax. The eBay screw kit (its journals set the end
+  plates' drawing), the GT2 drive (VXB ships in 5-10 business days) and the seat's magnets, balls, pins, grease and
+  ground braid (the seat check is Fri Jan 8) still go on the card on Dec 21.
 
-Together that is about $500 ($499), against the $930 needed.
+Together that is about $500 ($498), against the $930 needed.
 
 **The whole machine, now plus later, against the base plan (A):**
 

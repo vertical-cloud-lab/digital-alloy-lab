@@ -462,6 +462,9 @@ def wait_continue(prompt):
                 return ""
         if _poll.poll(0):
             ch = sys.stdin.read(1)
+            if not ch:              # an empty read (a closed stream) isn't Enter: keep waiting for the button
+                time.sleep_ms(5)
+                continue
             prev, _last_ch = _last_ch, ch
             if ch == "\n" and prev == "\r":
                 continue

@@ -96,16 +96,16 @@ def remedies(by_id, line_total):
     ]
     # the non-stock lines that can wait for ME Orders on Jan 4 (tax exempt) and still be in hand for the Jan 12
     # assembly. On the card on Dec 21 stay: the eBay screw kit (its journals set the end plates' drawing, made Jan 8),
-    # the GT2 drive (VXB takes 5-10 business days), and the seat's magnets, balls, pins and grease (the seat check is
-    # Fri Jan 8)
-    card = {"B01", "B10", "B12", "B13", "B14", "B16"}
+    # the GT2 drive (VXB takes 5-10 business days), and the seat's magnets, balls, pins, grease and ground braid (the
+    # seat check is Fri Jan 8 and fits the jumper)
+    card = {"B01", "B10", "B12", "B13", "B14", "B15", "B16"}
     cut = {"B06": 50.0, "B07": 3 * 18.34, "B20": 90.0, "B21": 0.0}   # the remedies above: brass branch, stock screws
     nonstock = sum(cut.get(i, pre(i)) for i, r in by_id.items() if r["phase"] == "now" and not i.startswith("S")
                    and i not in card and r["ext_usd"])
     out.append(("Order the parts that can wait through ME Orders on Jan 4 (tax exempt; in hand about Jan 6-11, before "
                 "the Jan 12 assembly). The stock, the eBay screw kit (its journals set the end plates' drawing), the "
-                "GT2 drive (VXB ships in 5-10 business days) and the seat's magnets, balls, pins and grease (the seat "
-                "check is Fri Jan 8) still go on the card on Dec 21", TAX * nonstock,
+                "GT2 drive (VXB ships in 5-10 business days) and the seat's magnets, balls, pins, grease and ground braid "
+                "(the seat check is Fri Jan 8) still go on the card on Dec 21", TAX * nonstock,
                 "the tax on " + ", ".join(sorted(i for i, r in by_id.items() if r["phase"] == "now"
                                                  and not i.startswith("S") and i not in card and r["ext_usd"])), True))
     return out

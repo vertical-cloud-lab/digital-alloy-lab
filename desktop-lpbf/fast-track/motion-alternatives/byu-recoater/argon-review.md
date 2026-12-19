@@ -1,7 +1,7 @@
 # Argon and powder review of the BYU-built recoater, concept v1 (2026-12-19)
 
 This checks concept v1 (two MGN12H rails on the back face of a vertical 6061 rail plate, a ball screw behind the
-carriage, the motor outside the left wall through a two-O-ring seal, covers over the module) against Sterling's rules
+carriage, the motor outside the left wall through a sealed shaft, covers over the module) against Sterling's rules
 for dry argon and AlSi10Mg powder. Each rule gets what the concept does, what still breaks it, and the fix.
 
 Every number is labeled **published** (a maker's sheet, a paper or FT-1's own config; numbered sources at the end),
@@ -68,7 +68,7 @@ home and over-travel are inductive; the carriage is strapped to the box; the rai
 
 ## 1. Materials (rule: inside the box, metal, PTFE, PEEK and FKM only)
 
-**The concept:** metal frame and covers, FKM wipers and O-rings, PTFE or FKM lip strips, PFPE grease, the motor and
+**The concept:** metal frame and covers, FKM wipers, shaft seals and O-ring, PTFE or FKM lip strips, PFPE grease, the motor and
 driver outside.
 
 **What still breaks the rule:** the bought parts' hidden polymers, the sensors' faces and cables, the glands, the
@@ -352,8 +352,8 @@ plate's foot (estimates). "Over the bed" is the chord over the T3 plate's 112 mm
 **The pocket's exchange is the largest unknown.** Across 0.005-1 L/min, 100 ppm takes 4.5-39.5 min; the worst is
 τ 20-50 min (the scan in `out/purge_model.md`). Only a sweep makes the answer independent of the covers: a vent's
 buoyant flow still runs through the top cover's lips, and fails T3's 1.3 A mark at about 0.12-1 L/min of exchange.
-Slower than that it meets the mark only because the pocket hardly joins the box, and then holds air: 100 ppm takes
-over 20 min (the same file).
+Slower than that it meets the mark only because the pocket hardly joins the box, and then holds air: at 0.02-0.12
+L/min, 100 ppm takes 23-39 min, and a tighter pocket holds tens of ppm for an hour (the same file).
 
 **After the purge,** the flow drops and the same O₂ source divides into less gas: ×0.23 at the T3's 86 L/min, ×4 at
 the 5 L/min idle, ×10 at a 2 L/min loop bleed. A tight pocket would keep the loop's boost (on above 100 ppm) running
