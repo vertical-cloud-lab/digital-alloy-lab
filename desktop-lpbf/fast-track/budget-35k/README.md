@@ -13,10 +13,12 @@ the tables give each sum to the dollar.
 
 ## The answer
 
-- **Bought on Fri Dec 18: seven orders, about $7,000 ($7,110) paid, shipping and tax included**
+- **Bought on Fri Dec 18: twelve orders in two rounds, about $9,000 ($8,820) paid, shipping and tax included**
   ([below](#bought-on-dec-18), [`bought.csv`](bought.csv)). Another $120 or so of import fee is due when the used
-  Zaber is delivered. **Left to buy now: about $27,000 ($27,131)**, with its tax and known shipping.
-- **Now: about $34,500 of hardware ($34,361), with tax and shipping where known.** That leaves $639 under the cap.
+  Zaber is delivered. Four more orders placed that evening (about $875) are pending and still sit in the plan at its
+  prices. **Left to buy now: about $25,500 ($25,273)**, with its tax and known shipping.
+- **Now: about $34,000 of hardware ($34,213), with tax and shipping where known.** That leaves $787 under the cap
+  ($781 if the pending four went through as recorded).
   It buys a working FT-1 with two beds: the Ø40 bed for first tracks and first coupons, then the T3 bed for three
   sub-size ASTM E8 tensile bars a build ([`t3.md`](t3.md), Sterling's question of 07:52 UTC). With them come:
   - the used laser, scan head and lens;
@@ -26,7 +28,17 @@ the tables give each sum to the dollar.
   - a used Zaber recoater and a BYU-built screw piston;
   - the scan controller board and its enclosure (issue 551), in place of a Windows PC and the RTC4 card;
   - a chiller with a booster pump, for the laser, the scan head and the dump in series.
-- **Dec 19, Sterling's follow-up: the now total fell by $590, from $34,951.**
+- **Dec 19, round 2 (the evening orders): the now total fell by another $148, from $34,361.**
+  - **Cheaper:** Xometry's five pieces (MK-02a, MK-02b, MK-03, MK-04 and ten MK-05 discs) were about $820 paid, against
+    $1,131 planned ($311 less, after a holiday discount of about $400).
+  - **Dearer:** the HRP-600-24 ($47 more, from Mouser with shipping and tax), the T3 block MK-24-S ($33 more: re-priced
+    at $271, plus tax), the CN708 with its M8 plug ($26 more) and Zaber's 48 V supply ($8 more).
+  - **New line:** the Zaber X-USBDC (A42, $46 plus tax). `parts.csv` listed it under M1e, but the order rows had no
+    line for it.
+  - **MK-07 was not bought, and that changes nothing here:** its $203.46 row stays in the plan until PR 562's port
+    plate S replaces it.
+  - Each of these buys is checked in [`../shop/rubber-duck-dec18.md`](../shop/rubber-duck-dec18.md).
+- **Dec 19, Sterling's first follow-up: the now total fell by $590, from $34,951.**
   - **Cheaper:**
     - The laser was about $2,190 paid, against $2,880 planned with freight and tax ($689 less). It's $2,099.99 now,
       not $2,399.99, and came by UPS, not LTL freight.
@@ -115,19 +127,19 @@ the tables give each sum to the dollar.
 |---|---:|---:|
 | **Before:** the order rows as they stood (`bom-full/order-rows.csv`, PR 466's mix) | $61,754 | $9,461 |
 | Before, with the Dec 17 reads (McMaster, Digi-Key, in-stock distributors) | $61,913 | |
-| **Now:** the first working FT-1 (the Ø40 and T3 beds), with the Dec 18 buys at what was paid | **$34,323** | |
+| **Now:** the first working FT-1 (the Ø40 and T3 beds), with the Dec 18 buys at what was paid | **$34,171** | |
 | + shipping known but not in the prices (rows still to buy) | $0 | |
-| + Utah sales tax, 7.45 %, on the card and eBay buys still to make ($518; ME Orders and POs are exempt) | $39 | |
-| **Now, total against the $35,000 cap** | **$34,361** | |
-| Headroom under the cap | $639 | |
-| of which bought on Dec 18 ([`bought.csv`](bought.csv); paid, shipping and tax included) | $7,110 | |
+| + Utah sales tax, 7.45 %, on the card and eBay buys still to make ($564; ME Orders and POs are exempt) | $42 | |
+| **Now, total against the $35,000 cap** | **$34,213** | |
+| Headroom under the cap | $787 | |
+| of which bought on Dec 18 ([`bought.csv`](bought.csv); paid, shipping and tax included) | $8,820 | |
 | of which due on delivery (the used Zaber's import fee, estimate) | $120 | |
-| **of which left to buy now**, with its tax and known shipping | **$27,131** | |
-| Now, if tax were charged on everything still to buy | $36,341 | |
+| **of which left to buy now**, with its tax and known shipping | **$25,273** | |
+| Now, if tax were charged on everything still to buy | $36,051 | |
 | **Later:** deferred and upgrade rows (with when each is bought, [below](#later-what-waits-and-when)) | **$25,346** | |
 | Later, only if an owned item fails its check (the Nilfisk vacuum, the Class D, the respirators, the powder cabinet) | $4,906 | |
 | Later, if the glovebox, the cylinder stand and the lights are BYU-built ([below](#byu-built-options); estimates) | $21,255-21,745 | |
-| **Full machine, now + later** | **$59,669** | |
+| **Full machine, now + later** | **$59,518** | |
 <!-- END summary -->
 
 The order list has its own re-mark in [`../shop/order-now.md`](../shop/order-now.md#under-the-35000-cap-issue-544):
@@ -142,12 +154,13 @@ With the T3 bed in the now build, order now went up from about $13,500: G1b and 
 
 ## Bought on Dec 18
 
-Sterling placed seven orders on Fri Dec 18, all on the card. The prices are rounded and include shipping and sales
+Sterling placed twelve orders on Fri Dec 18, in two rounds, all on the card. Four more from that evening are
+pending (the second table). The prices are rounded and include shipping and sales
 tax: Sterling's figures, from [`bought.csv`](bought.csv). `budget.py` lays each over the plan rows it covers and adds
 no more shipping or tax to them. Order numbers and card details stay out of the repo.
 
 <!-- BEGIN bought -->
-| row | bought | item | vendor | paid, shipping and tax included | arrives (vendor's estimate) | needed by |
+| row | bought | item | vendor | paid, shipping and tax included | arrives | needed by |
 |---|---|---|---|---:|---|---|
 | L1 | Dec 18 | IPG YLR-400-SM-EOS (M6860), 400 W single-mode fiber laser, used | OCO Industrial (El Paso) | about $2,190 | late Dec (vendor estimate); UPS, not LTL freight | Dec 28: S1 (laser on the bench Jan 8; full power at S2 about Jan 13) |
 | L3 | Dec 18 | SCANLAB hurrySCAN 25 scan head, used | eBay (CDN Systems) | about $1,435 | Dec 22-26 (vendor estimate) | Dec 28: S1 |
@@ -156,7 +169,24 @@ no more shipping or tax to them. Order numbers and card details stay out of the 
 | L4 | Dec 18 | LINOS F-Theta-Ronar 4401-288-000-20 f-theta lens, f = 254 mm, used | eBay (Maverick Industrial Sales) | about $555 | Dec 22-28 (vendor estimate) | Dec 28: S1 |
 | L9 | Dec 18 | Kentek TRAP-IT ABD-2CNP water-cooled beam dump, 2 in. target, 1 kW, 10 mm OD water tube | Kentek | about $420 | ships in 2 days (vendor); about Dec 28-31 by ground from New Hampshire (estimate) | Jan 4: S2 (full power into the dump about Jan 13) |
 | A30 | Dec 18 | Scan controller board (issue 551), rev A, 5 assembled: Standard PCBA, top side, Confirm Parts Placement on | JLCPCB | about $580 | about 10-12 working days (vendor estimate) | Jan 12: the board's bench gate; S1's scanner checks (Jan 11-12) |
-| | | **all seven** | | **about $7,110** + about $120 due on delivery | | |
+| C5 | Dec 18 | Zaber PS14S-48V37 power supply, 48 V 3.75 A (for the used X-LSM150A) | Zaber | about $120 | no date given; about Dec 28-Jan 6 (estimate: it ships from Vancouver, BC, and crosses the border) | Dec 30: the used X-LSM150A's bench test, inside its return window (FT-1 itself needs it Jan 11) |
+| H2b + M1e | Dec 18 | Omega CN708 temperature limit controller (H2b) and Murrelektronik 7000-08611-0000000 field-wireable M8 male plug (M1e) | Digi-Key | about $280 | no date given; about Dec 22-28 (estimate: Digi-Key ships from Minnesota within a day) | Jan 11: FT-1's bed heat (the CN708 is K2's limit); the plug ends the recoater's cordset |
+| H2b | Dec 18 | Mean Well HRP-600-24 enclosed supply, 24 V 27 A (the bed heaters) | Mouser | about $200 | no date given; about Dec 22-28 (estimate: Mouser ships from Texas within a day) | Jan 11: FT-1's bed heat |
+| F1e | Dec 18 | MK-24-S, the T3 well block, 6061, bore 112.20 x 51.20 mm R5 and the overflow slot included | Xometry | about $290 | no date given; about Jan 5-8 on the economy tier (estimate from the Dec 12 quote: 18 days) | Jan 11: FT-1 (the T3 bed) |
+| L8 + bed | Dec 18 | MK-02a window ring, MK-02b window flange, MK-03 well block (40.000 H7 bore), MK-04 heater plate, MK-05 substrate discs x 10 | Xometry | about $820 | about Jan 6, economy tier (vendor estimate) | Jan 6: S2 (the window stack, Jan 6) and FT-0 (the bed, Jan 7) |
+| | | **all twelve** | | **about $8,820** + about $120 due on delivery | | |
+
+**Pending: four orders placed on the evening of Dec 18 that were not confirmed when this was written.** Sterling: to confirm one, change its `status` in [`bought.csv`](bought.csv) from `pending` to `bought`, fill in `bought` (the date), correct `paid_usd` and the arrival columns, and run `python3 budget.py`. If one did not go through, delete its row: the plan already carries it at the plan price, and it joins the Jan 4 list.
+
+| row | item | vendor | about, if it went through | plan price | needed by | confirmed? |
+|---|---|---|---:|---:|---|---|
+| E1 | Saginaw SCE-16EL1208SSLP stainless box, 16 x 12 x 8 in., NEMA 4X (the process box) | (not stated) | about $690 | $694.24 | Jan 4: the box's cutouts on the VF-4 from Wed Jan 6, then S2 | not yet |
+| L6 | 2 x Mean Well HDR-150-15 DIN-rail supply, 15 V 9.5 A (the scan head, +/-15 V) | Mouser | about $110 | $96.36 | Dec 28: S1 (the scan head's power) | not yet |
+| M1e | Zaber X-USBDC, M8 to USB-A adapter cable, 2 m (the PC to the used X-LSM150A) | Zaber | about $50 | $49.43 | Dec 30: the used X-LSM150A's bench test, inside its return window | not yet |
+| C3 | eletechsup 24DIA16 16-channel input board (RS485 Modbus RTU) and a USB to RS485 adapter | (not stated) | about $25 | $32.99 | Jan 4: the cabinet wiring (Jan 5-7) and the interlock inputs | not yet |
+| | **all four** | | **about $875** | **$873.02** | | |
+
+With the pending orders at the plan's prices the now total is $34,213 (headroom $787). If all four went through as recorded it is $34,219 (headroom $781).
 <!-- END bought -->
 
 **Against the schedule** ([`../shop/break-plan.md`](../shop/break-plan.md); the parts' need-by dates are
@@ -213,18 +243,18 @@ in the BOM, marked with its phase.
 | 9 | Bulk hookup wire (C6, H2b): PSC stock | from PSC stock | $893 | 1 | $893 |  |
 | 10 | Chilled-water loop (L10w): a CW-5300DH chiller with a Procon booster | substitute | $1,741 | 2 | $871 | if Facilities approves the tie-in and a later budget pays for it |
 | 11 | Layer camera and its port windows (MON1, MK-19, MK-20) | defer | $1,570 | 2 | $785 | after first coupons |
-| 12 | Zaber X-LSM150B recoater (M1d): the used X-LSM150A on eBay | substitute | $1,614 | 3 | $538 | upgrade (encoder, 104 mm/s) |
+| 12 | Zaber X-LSM150B recoater (M1d): the used X-LSM150A on eBay | substitute | $1,568 | 3 | $523 | upgrade (encoder, 104 mm/s) |
 | 13 | Eyewash and first-aid kits (S28, S27) | defer | $461 | 1 | $461 | if EHS asks |
 | 14 | Trace analyzer sample pump (G8) | defer | $791 | 2 | $396 | at commissioning, only if the box can't push the trace analyzer's sample |
 | 15 | RTC4 card and its Windows PC (L5b, C1): none now; the scan controller board (issues 549, 551) drives the head from the Pi | defer | $732 | 2 | $366 | only if the scan controller board (A30) misses its Jan 12 bench gate: a used RTC4 card then (Dec 11's eBay listing was $400 + $8.80 shipping), with C1's PC; with the RTC4 card, only if the scan controller board (A30) misses its Jan 12 bench gate: the refurbished OptiPlex 7060 (Reebelo, $414.99, read Dec 17 06:14 UTC) or CAEDM's PC at $0 with local admin and paused updates |
 | 16 | O2 monitor bump-test kit (S23) | defer | $670 | 2 | $335 | before the room O2 monitor's first scheduled bump test (within the first month) |
 | 17 | Powder cabinet (S21): the atomizer's storage | already in the lab | $665 | 2 | $332 | if EHS asks for a cabinet of the machine's own |
-| 18 | Outside wire EDM of the T3 bore (F1e): Xometry's block, bore included | substitute | $595 | 2 | $298 | never, if Xometry's re-quote holds with the bore; otherwise BYU's own wire EDM (PF Manufacturing Shop, CTB 108, or the MFGEN lab, CTB 101), then an outside shop's quote |
-| 19 | Extra thermocouples (MON6, C7) | defer | $289 | 1 | $289 | after first coupons |
-| 20 | Exhaust percent-O2 transmitter (G6) | defer | $569 | 2 | $285 | after first coupons |
+| 18 | Extra thermocouples (MON6, C7) | defer | $289 | 1 | $289 | after first coupons |
+| 19 | Exhaust percent-O2 transmitter (G6) | defer | $569 | 2 | $285 | after first coupons |
+| 20 | Outside wire EDM of the T3 bore (F1e): Xometry's block, bore included | substitute | $562 | 2 | $281 | never, if Xometry's re-quote holds with the bore; otherwise BYU's own wire EDM (PF Manufacturing Shop, CTB 108, or the MFGEN lab, CTB 101), then an outside shop's quote |
 | 21 | Cylinder stand (G10b): S22's wall bracket and two wall rails | substitute | $440 | 2 | $220 | if EHS wants the two cylinders on a stand rather than in S22's wall brackets |
 | 22 | Respirators and P100 filters (S13, S14): the lab's | already in the lab | $131 | 1 | $131 | if an LPBF operator isn't one of the two fit-tested on the lab's masks; with S13 |
-| | **all cuts** | | **$27,980** | | | |
+| | **all cuts** | | **$27,901** | | | |
 <!-- END cuts -->
 
 What each cut gives up:
@@ -241,15 +271,15 @@ What each cut gives up:
 9. **Bulk hookup wire (C6, H2b): PSC stock** ($893, risk 1): Nothing: 12 AWG MTW black. Nothing: 12 AWG MTW red. Nothing: 14 AWG MTW green/yellow. Nothing: 14 AWG MTW black. Nothing: 14 AWG MTW white. Nothing: 16 AWG MTW black from the PSC's spools. Nothing: 16 AWG MTW red. Nothing: 18 AWG MTW white/blue. Nothing: 18 AWG MTW blue. Nothing: 22 AWG hook-up wire in several colors.
 10. **Chilled-water loop (L10w): a CW-5300DH chiller with a Procon booster** ($1,741, risk 2): A CW-5300DH chiller with a stainless Procon booster behind a 3.1 bar relief, on the 120 V / 20 A circuit C (Facilities' work, kept apart), puts about 2-2.5 kW into the room, where the loop puts 0.3 kW; the laser, the head and the dump run in series at about 4.2 L/min.
 11. **Layer camera and its port windows (MON1, MK-19, MK-20)** ($1,570, risk 2): The camera and light port windows and seals (the port places stay clear). No layer camera: spreading is judged by eye through the door after each test layer, not logged. The T3 plate's 8 mm lens and its 30 mm post (MON1's 16 mm lens is the Ø40's).
-12. **Zaber X-LSM150B recoater (M1d): the used X-LSM150A on eBay** ($1,614, risk 3): A used Zaber X-LSM150A from eBay (issue 483's option H): no encoder (re-home on its Hall sensor every few layers), 26 mm/s top speed against the 40 mm/s the powder studies spread at, last unit, 30-day returns.
+12. **Zaber X-LSM150B recoater (M1d): the used X-LSM150A on eBay** ($1,568, risk 3): A used Zaber X-LSM150A from eBay (issue 483's option H): no encoder (re-home on its Hall sensor every few layers), 26 mm/s top speed against the 40 mm/s the powder studies spread at, last unit, 30-day returns.
 13. **Eyewash and first-aid kits (S28, S27)** ($461, risk 1): No self-contained eyewash at the bench (AlSi10Mg isn't a corrosive; the building's plumbed eyewash applies). The building's first-aid kits serve the room.
 14. **Trace analyzer sample pump (G8)** ($791, risk 2): If the box's 5-10 mbar can't push the sample, the analyzer reads late until the pump is bought (1-5 days).
 15. **RTC4 card and its Windows PC (L5b, C1): none now; the scan controller board (issues 549, 551) drives the head from the Pi** ($732, risk 2): No RTC4 card on hand: if the board misses its bench gate, the head waits for a used card to be found and shipped (about a week). No Windows PC on hand: one is bought (or CAEDM's borrowed) only with an RTC4 card, if the scan controller board misses its Jan 12 bench gate.
 16. **O2 monitor bump-test kit (S23)** ($670, risk 2): The OX-6 runs on its factory calibration until the first test; borrow EHS's test gas if it has one.
 17. **Powder cabinet (S21): the atomizer's storage** ($665, risk 2): The 1 kg bottle stays sealed in the atomizer's powder storage in CB 154; the steel cans (B0500) are still bought for spent powder.
-18. **Outside wire EDM of the T3 bore (F1e): Xometry's block, bore included** ($595, risk 2): Xometry makes the whole T3 block (MK-24-S), bore and overflow slot included: BYU drills its four heater holes and the thermocouple hole (35 min) and doesn't mill it (7.3 h); the Dec 12 instant quote must hold when re-quoted with the bore's wire-EDM callouts. The 6 in. of 2 x 4 in. bar for MK-24, which Xometry machines from its own stock.
-19. **Extra thermocouples (MON6, C7)** ($289, risk 1): No extra box-air and plate-surface thermocouples (C3 still reads the bed's own). Extension cable and sockets for MON6.
-20. **Exhaust percent-O2 transmitter (G6)** ($569, risk 2): No percent-range O2 reading on the exhaust; the lid opens after a timed air purge, and the room O2 monitor (S4) still guards people.
+18. **Extra thermocouples (MON6, C7)** ($289, risk 1): No extra box-air and plate-surface thermocouples (C3 still reads the bed's own). Extension cable and sockets for MON6.
+19. **Exhaust percent-O2 transmitter (G6)** ($569, risk 2): No percent-range O2 reading on the exhaust; the lid opens after a timed air purge, and the room O2 monitor (S4) still guards people.
+20. **Outside wire EDM of the T3 bore (F1e): Xometry's block, bore included** ($562, risk 2): Xometry makes the whole T3 block (MK-24-S), bore and overflow slot included: BYU drills its four heater holes and the thermocouple hole (35 min) and doesn't mill it (7.3 h); the Dec 12 instant quote must hold when re-quoted with the bore's wire-EDM callouts. The 6 in. of 2 x 4 in. bar for MK-24, which Xometry machines from its own stock.
 21. **Cylinder stand (G10b): S22's wall bracket and two wall rails** ($440, risk 2): The two cylinders stand in S22's two-cylinder wall brackets, and the gas panel plate and the Harris header's wall bracket go on two wall rails, not on Justrite's stand.
 22. **Respirators and P100 filters (S13, S14): the lab's** ($131, risk 1): Nothing if the operators are fit-tested on the lab's full-face P3 respirators. Nothing: the spare P3 filter set.
 <!-- END gives-up -->
@@ -410,11 +440,11 @@ the respirators and filters ($131) and the powder cabinet ($665).
 |---|---:|---:|---:|
 | Lab safety equipment | $12,386 | $3,619 | $3,861 |
 | Monitoring | $11,312 | $676 | $10,647 |
-| Control cabinet and wiring | $6,076 | $4,315 | $415 |
-| Bed and piston drive | $5,563 | $2,396 | $3,025 |
-| Laser and beam path | $5,415 | $5,268 | $400 |
+| Control cabinet and wiring | $6,076 | $4,429 | $415 |
+| Bed and piston drive | $5,563 | $1,663 | $3,025 |
+| Laser and beam path | $5,415 | $5,698 | $400 |
 | Beam dump and cooling water | $4,355 | $416 | $3,472 |
-| Recoater | $3,343 | $339 | $3,004 |
+| Recoater | $3,343 | $298 | $3,004 |
 | Gas panel and argon supply | $2,971 | $2,448 | $522 |
 | Box enclosure | $2,382 | $2,382 | $0 |
 | Bench and base frame | $1,711 | $1,711 | $0 |
@@ -424,8 +454,8 @@ the respirators and filters ($131) and the powder cabinet ($665).
 | Raw stock for made parts | $865 | $812 | $0 |
 | Services | $800 | $0 | $0 |
 | Build consumables | $398 | $398 | $0 |
-| Added lines (substitutes) | $0 | $5,206 | $0 |
-| **total** | **$61,913** | **$34,323** | **$25,346** |
+| Added lines (substitutes) | $0 | $5,285 | $0 |
+| **total** | **$61,913** | **$34,171** | **$25,346** |
 <!-- END areas -->
 
 ## From PSC stock: the wire to pull
@@ -502,7 +532,7 @@ Sterling's follow-up (Dec 17, 05:48 UTC): the Project Support Center has spools.
 | [`budget.py`](budget.py) | the plan: reads the order rows, applies the decisions and the added lines, writes `out/`, the tables here and the cap section of [`../shop/order-now.md`](../shop/order-now.md); `--check` exits 1 over $35,000; `--mark` writes the `phase`, `phase_when`, `phase_note` and `price_status` columns into `parts.csv` and `bom-full.csv` (rerun it after `bom_full.py` and `orders.py`) |
 | [`decisions.csv`](decisions.csv) | one row a decision: key, action (later, lab, psc, qty, sub, trim), category, risk, when it's bought later, what it gives up, evidence |
 | [`adds.csv`](adds.csv) | the 30 lines bought now in place of cut ones, with vendor, part number, price basis, read time and returns |
-| [`bought.csv`](bought.csv) | the seven orders of Dec 18: the plan rows each covers, what was paid (rounded, shipping and tax included), anything due on delivery, the vendor's arrival estimate, the need-by date and the return terms. No order numbers or card details |
+| [`bought.csv`](bought.csv) | the orders of Dec 18, each with a `status` (`bought`, or `pending` for one not yet confirmed): the plan rows each covers, what was paid (rounded, shipping and tax included), anything due on delivery, the vendor's arrival estimate, the need-by date and the return terms. No order numbers or card details |
 | [`t3.md`](t3.md), [`t3.py`](t3.py) | the T3 bed in the now build (Sterling's question of 07:52 UTC): three priced variants, every T3-only cost, the schedule and the order-now changes; `t3.py` computes them from PR 547's decisions and added lines, kept in [`merged/`](merged/), and writes [`out/t3-variants.json`](out/t3-variants.json) |
 | [`mcmaster-2026-12-17.csv`](mcmaster-2026-12-17.csv), [`digikey-2026-12-17.csv`](digikey-2026-12-17.csv) | the Dec 17 live reads from Sterling's machine, and Digi-Key's API reads from his follow-up (Digi-Key is the data source) |
 | [`byu-built.csv`](byu-built.csv) | the BYU-built options (Sterling's follow-up of 06:35 UTC): bought price, BYU-built parts and their basis, build hours, risk, whether a safety review needs the bought one, verdict |

@@ -11,9 +11,10 @@ Inputs (all in the repo):
   digikey-2026-12-17.csv       order rows' prices
   reads-2026-12-17.csv         this run's second pass through the lab Pi rig; rows with a bom_id and use_price=yes
                                (in-stock distributors for parts Digi-Key quotes months out) are laid over last
-  bought.csv                   what has been bought (the seven orders of Dec 18): each purchase's paid price, which
-                               includes its shipping and tax, replaces the rows it covers, and those rows get no
-                               further shipping or tax
+  bought.csv                   what has been bought (the orders of Dec 18, in two rounds): each purchase's paid price,
+                               which includes its shipping and tax, replaces the rows it covers, and those rows get no
+                               further shipping or tax. A row with status "pending" is an order that was placed but not
+                               confirmed: it is listed, and its rows stay at the plan's price until it is confirmed
 
 Outputs:
   out/plan-rows.csv    every order row and added line: phase (now, later, dropped), source, cost now, cost later
@@ -49,7 +50,7 @@ ADDS = HERE / "adds.csv"
 MCMASTER = HERE / "mcmaster-2026-12-17.csv"
 DIGIKEY = HERE / "digikey-2026-12-17.csv"
 READS = HERE / "reads-2026-12-17.csv"
-BOUGHT = HERE / "bought.csv"  # Sterling's follow-up of Dec 19: the seven FT-1 orders placed on Dec 18
+BOUGHT = HERE / "bought.csv"  # Sterling's follow-ups of Dec 19: the FT-1 orders placed on Dec 18, in two rounds
 BYU = HERE / "byu-built.csv"  # Sterling's follow-up of Dec 17 06:35 UTC: BYU-built options, like the screw piston
 
 # Vendors whose pages refused the runner and the Pi (bom-full/README.md, "Blocked"). Their prices stand as read
@@ -136,12 +137,23 @@ def overlay_prices(rows):
     return notes
 
 
-def read_bought():
+def is_pending(b):
+    """A purchase that was placed but not confirmed (bought.csv, status 'pending')."""
+    return (b.get("status") or "bought").strip().lower() == "pending"
+
+
+def bought_rows(pending=False):
+    """bought.csv's confirmed purchases, or its pending ones."""
+    return [b for b in (read(BOUGHT) if BOUGHT.exists() else []) if is_pending(b) == pending]
+
+
+def read_bought(with_pending=False):
     """{plan key: (purchase, role)} from bought.csv. A purchase covers one or more plan rows (bom ids or added lines'
     ids): the first carries the paid price ('main'), the one named in due_row carries what is due on delivery ('due',
-    an estimate until it's paid), and the rest are inside the paid price ('in', $0)."""
+    an estimate until it's paid), and the rest are inside the paid price ('in', $0). Pending purchases are left out
+    unless with_pending is set (the what-if total: every pending order went through at its recorded price)."""
     idx = {}
-    for b in read(BOUGHT) if BOUGHT.exists() else []:
+    for b in bought_rows() + (bought_rows(pending=True) if with_pending else []):
         keys = b["covers"].split()
         for k in keys:
             idx[k] = (b, "main" if k == keys[0] else ("due" if k == b["due_row"] else "in"))
@@ -154,16 +166,18 @@ def bought_cost(b, role):
 
 def day(iso):
     """'2026-12-18' -> 'Dec 18'."""
+    if not iso:
+        return "not confirmed"
     y, m, d = (int(x) for x in iso.split("-"))
     return ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"][m - 1] + f" {d}"
 
 
-def load():
+def load(with_pending=False):
     rows = read(ORDER_ROWS)
     live = overlay_prices(rows)
     decisions = read(DECISIONS)
     adds = read(ADDS)
-    bought = read_bought()
+    bought = read_bought(with_pending)
     for a in adds:  # a bought added line carries what was paid (or is due on delivery), not its listing
         if a["add_id"] in bought:
             a["listed_usd"] = a["ext_usd"]
@@ -446,6 +460,10 @@ def order_now_status(prow, adds):
             if any(r["phase"] == "now" and r["cost_now"] > 0 and not r["bought"] for r in rs) or any(
                     not ap[a["add_id"]]["bought"] for a in subs):
                 status += "; the rest still to buy"
+        pend_here = sorted({b["row"] for b in bought_rows(pending=True)
+                            if set(b["covers"].split()) & ({r["bom_id"] for r in rs} | {a["add_id"] for a in subs})})
+        if pend_here:
+            status += "; an order placed Dec 18 is pending (confirm in bought.csv)"
         d = next((r for r in rs if r["decision"]), None)
         grp = o["group"] if o["group"] != "dropped" else (subs[0]["group"] if subs else "dropped")
         grp = GROUP_CAP.get(o["id"], grp)
@@ -649,20 +667,49 @@ def md_order_rows(on):
 ORDER_NOW_MD = FT / "shop" / "order-now.md"
 
 
-def md_bought(t):
-    """The Dec 18 purchases (bought.csv), for the README and the top of shop/order-now.md."""
-    rows = read(BOUGHT) if BOUGHT.exists() else []
-    if not rows:
+COUNT_WORDS = ["no", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve",
+               "thirteen", "fourteen", "fifteen", "sixteen", "seventeen", "eighteen", "nineteen", "twenty"]
+
+
+def count_word(n):
+    return COUNT_WORDS[n] if 0 <= n < len(COUNT_WORDS) else str(n)
+
+
+def md_bought(t, link="bought.csv"):
+    """The Dec 18 purchases (bought.csv), for the README and the top of shop/order-now.md: the confirmed orders, then
+    the pending ones with a place to confirm each."""
+    rows, pend = bought_rows(), bought_rows(pending=True)
+    if not rows and not pend:
         return ""
-    out = ["| row | bought | item | vendor | paid, shipping and tax included | arrives (vendor's estimate) | needed by |",
+    out = ["| row | bought | item | vendor | paid, shipping and tax included | arrives | needed by |",
            "|---|---|---|---|---:|---|---|"]
     for b in rows:
         paid = f"about {usd(MONEY(b['paid_usd']))}" + (f" + about {usd(MONEY(b['due_on_delivery_usd']))} due on delivery"
                                                        if MONEY(b["due_on_delivery_usd"]) else "")
         out.append(f"| {b['row']} | {day(b['bought'])} | {b['item']} | {b['vendor']} | {paid} | {b['arrives_note']} | "
                    f"{day(b['need_by'])}: {b['need_for']} |")
-    out.append(f"| | | **all seven** | | **about {usd(t['bought_paid'])}** + about {usd(t['bought_due_on_delivery'])} "
-               f"due on delivery | | |")
+    out.append(f"| | | **all {count_word(len(rows))}** | | **about {usd(t['bought_paid'])}** + about "
+               f"{usd(t['bought_due_on_delivery'])} due on delivery | | |")
+    if pend:
+        out += ["",
+                f"**Pending: {count_word(len(pend))} orders placed on the evening of Dec 18 that were not confirmed when "
+                "this was written.** Sterling: to confirm one, change its `status` in [`bought.csv`](" + link + ") "
+                "from `pending` to `bought`, fill in `bought` (the date), correct `paid_usd` and the arrival columns, and "
+                "run `python3 budget.py`. If one did not go through, delete its row: the plan already carries it at the "
+                "plan price, and it joins the Jan 4 list.",
+                "",
+                "| row | item | vendor | about, if it went through | plan price | needed by | confirmed? |",
+                "|---|---|---|---:|---:|---|---|"]
+        for b in pend:
+            out.append(f"| {b['row']} | {b['item']} | {b['vendor']} | about {usd(MONEY(b['paid_usd']))} | "
+                       f"{usd(t['pending_plan_by_row'].get(b['row'], 0.0), True)} | {day(b['need_by'])}: {b['need_for']} | "
+                       f"not yet |")
+        out.append(f"| | **all {count_word(len(pend))}** | | **about {usd(t['pending_recorded'])}** | "
+                   f"**{usd(t['pending_plan'], True)}** | | |")
+        out += ["",
+                f"With the pending orders at the plan's prices the now total is {usd(t['now_total'])} (headroom "
+                f"{usd(t['headroom'])}). If all {count_word(len(pend))} went through as recorded it is "
+                f"{usd(t['now_total_if_pending_bought'])} (headroom {usd(t['headroom_if_pending_bought'])})."]
     return "\n".join(out)
 
 
@@ -691,8 +738,8 @@ def order_now_section(t, on, adds):
     subs = ids(lambda o: o["status"].startswith("substitute"))
     head = f"""## Under the $35,000 cap (issue 544)
 
-**Re-marked Thu Dec 17 for Sterling's $35,000 hardware budget (labor excluded), and on Sat Dec 19 for the seven orders
-placed Fri Dec 18.** Every row keeps its line below, and the table here says whether it's bought, still to buy now,
+**Re-marked Thu Dec 17 for Sterling's $35,000 hardware budget (labor excluded), and on Sat Dec 19 for the orders
+placed Fri Dec 18 ({count_word(t['bought_orders'])} bought in two rounds, {count_word(t['pending_orders'])} pending).** Every row keeps its line below, and the table here says whether it's bought, still to buy now,
 bought in part, substituted, already in the lab, or waits for a later budget. The plan and its reasons are in [`../budget-35k/README.md`](../budget-35k/README.md); costs here are the BOM's
 order rows ([`../bom-full/order-rows.csv`](../bom-full/order-rows.csv)), so they include packs and spares and can differ
 a little from the single prices in the sections below. Prose rounds to the nearest $500.
@@ -700,11 +747,17 @@ a little from the single prices in the sections below. Prose rounds to the neare
 **Bought Fri Dec 18** ([`../budget-35k/bought.csv`](../budget-35k/bought.csv); rounded, shipping and tax included; no
 order numbers or card details here):
 
-{md_bought(t)}
+{md_bought(t, "../budget-35k/bought.csv")}
 
-- **Spent: about {usd(t['bought_paid'])}**, plus about {usd(t['bought_due_on_delivery'])} of import fee on the used
-  Zaber at delivery. **Left to buy now: {usd(t['left_to_buy_total'])}** with its tax and known shipping, for a now
-  total of {usd(t['now_total'])} against $35,000.
+- **Spent: about {usd(t['bought_paid'])}** on {count_word(t['bought_orders'])} orders, plus about
+  {usd(t['bought_due_on_delivery'])} of import fee on the used Zaber at delivery. **Left to buy now:
+  {usd(t['left_to_buy_total'])}** with its tax and known shipping (the pending orders included, at the plan's prices),
+  for a now total of {usd(t['now_total'])} against $35,000.
+- **Round 2 (the evening of Dec 18):** Zaber's 48 V supply, the CN708 limit controller with the M8 plug, the
+  HRP-600-24, Xometry's T3 block (MK-24-S) and five of Xometry's six CNC pieces. **MK-07, the rod gland plate, was
+  left out on purpose** (PR 562 plans a redrawn port plate S), so its row stays in the plan at $203.46 until that
+  lands. What was checked about each buy, and what to do before the parts arrive, is in
+  [`rubber-duck-dec18.md`](rubber-duck-dec18.md).
 - **Not bought: the RTC4 card (L5b).** It is the fallback only if the scan controller board (A30) misses its Jan 12
   bench gate, so it waits with C1's Windows PC.
 - **The used Zaber (M1d) is a hedge.** PR 484's custom recoater decides by about Jan 20 whether it goes back; its
@@ -725,8 +778,8 @@ order numbers or card details here):
   eBay buys, against $35,000.** The rest of FT-1's hardware, {usd(t['later_hardware'])}, waits for a later budget.
 - **Thursday morning changes** (section 0):
   - **Don't send the Zaber requisition.** The recoater is the used X-LSM150A from eBay (257294464067), bought
-    Dec 18 (above). Zaber's 48 V supply and X-USBDC (C5, M1e) are
-    still needed for it. The piston is the BYU-built screw stage (issue 435): its parts are on the card (Amazon,
+    Dec 18 (above). Zaber's 48 V supply (C5) was bought with it on Dec 18; the X-USBDC (M1e, added line A42) is a
+    pending order. The piston is the BYU-built screw stage (issue 435): its parts are on the card (Amazon,
     StepperOnline) and through ME Orders (AutomationDirect, Digi-Key). The X-VSR20A and X-LSM150B-E03 wait.
   - **The used one-offs:** L1, L3, L4 and G5 were bought Dec 18 (above); L5b, the RTC4 card, waits as the fallback.
     Their backups (section 1a, about $5,500) are not under the cap.
@@ -744,8 +797,7 @@ order numbers or card details here):
       not only the T3 bed's.
     - **Order soon:** F1t (the T3 pieces' stock and hardware, for BYU's January shop time) and F1e, which is now
       Xometry's whole MK-24-S block with the bore (A22, $256.99 on quote Q23-3973-3309 of Dec 12; re-quote before
-      ordering) in place of an outside shop's wire EDM ($800). Order it through ME Orders by Fri Dec 18, or on the
-      card by Jan 4. The T3 hopper set (MK-28, $58.64) joins the outside pieces.
+      ordering) in place of an outside shop's wire EDM ($800). Bought Dec 18 on the card, re-priced at $271 (above). The T3 hopper set (MK-28, $58.64) joins the outside pieces.
     - **Wait:** G2b (the two-cylinder header) and G2's second cylinder, until the College industrial hygienist clears
       a second cylinder on a manifold (issue 190, Oct 8: at most two cylinders in the booth, not manifolded), and until the
       Nilfisk check passes. If either fails, the T3 lines move to later and the now build is the Ø40 bed alone
@@ -756,8 +808,8 @@ order numbers or card details here):
     Onlinecomponents.com has 30 at $217.00 if the lower price matters. The IDEC FB3W-413Z control box has none at
     Digi-Key (27 weeks): buy it from RS, formerly Allied (17 in stock, $54.61, Findchips, Dec 17 06:12 UTC), or
     another in-stock 4-hole 22 mm box. Confirm RS's count at checkout: its page refused the rig.
-  - **Low stock:** the Omega CN708 limit controller (H2b) has only 6 at Digi-Key (12 weeks after that), so order it
-    in the first Digi-Key batch.
+  - **Low stock:** the Omega CN708 limit controller (H2b) had only 6 at Digi-Key (12 weeks after that); it was
+    bought Dec 18 (above).
   - **BYU-built options** (Sterling's follow-up of 06:35 UTC): nothing on this list changes. The workbench, the beam
     dump and both boxes stay bought. The glovebox, the cylinder stand and the lights get built later. The beam dump is
     Kentek's, bought Dec 18; the copper cone dump stays a recorded fallback (the budget README's BYU-built table).
@@ -812,6 +864,35 @@ def compute():
     t["order_wait_total"] = round(on_groups.get("wait", 0), 2)
     t["order_list_total_now"] = round(sum(on_groups.values()), 2)
     t["not_on_order_list_now"] = round(t["now_hardware"] - t["order_list_total_now"], 2)
+    # the pending orders (bought.csv, status "pending"): what the plan carries for them, and the total if every one
+    # went through at its recorded price
+    pend = bought_rows(pending=True)
+    by_key = {r["bom_id"]: r for r in prow}
+    add_tax = {a["add_id"]: a["taxable"] == "yes" for a in adds}
+    plan_by_row = {}
+    for b in pend:
+        c = 0.0
+        for k in b["covers"].split():
+            r = by_key.get(k)
+            if r is None:
+                raise SystemExit(f"bought.csv {b['row']}: {k} is not an order row or an added line")
+            taxed = add_tax.get(k, False) if r["kind"] == "added line" else taxable(r)
+            c += r["cost_now"] * (1 + TAX if taxed else 1)
+        plan_by_row[b["row"]] = round(c, 2)
+    t["pending_orders"] = len(pend)
+    t["pending_recorded"] = round(sum(MONEY(b["paid_usd"]) + MONEY(b["due_on_delivery_usd"]) for b in pend), 2)
+    t["pending_plan_by_row"] = plan_by_row
+    t["pending_plan"] = round(sum(plan_by_row.values()), 2)
+    if pend:
+        rows2, live2, decisions2, adds2, bought2 = load(with_pending=True)
+        decide(rows2, decisions2)
+        t2 = totals(plan(rows2, adds2, live2, bought2), adds2)
+        t["now_total_if_pending_bought"] = t2["now_total"]
+        t["headroom_if_pending_bought"] = t2["headroom"]
+    else:
+        t["now_total_if_pending_bought"] = t["now_total"]
+        t["headroom_if_pending_bought"] = t["headroom"]
+    t["bought_orders"] = len(bought_rows())
     b, brows = byu_totals()
     if brows:
         t["byu_later_saves"] = [round(b["later_saves_low"], 2), round(b["later_saves_high"], 2)]

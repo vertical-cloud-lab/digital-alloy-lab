@@ -3,32 +3,44 @@
   "before_hardware_order_rows": 61754.49,
   "before_hardware_with_dec17_reads": 61912.51,
   "services_order_rows": 9460.97,
-  "now_hardware": 34322.89,
+  "now_hardware": 34171.3,
   "now_shipping_known": 0,
-  "now_taxed_purchases": 517.99,
-  "now_sales_tax": 38.59,
-  "now_total": 34361.48,
-  "headroom": 638.52,
-  "bought_paid": 7110.0,
+  "now_taxed_purchases": 563.99,
+  "now_sales_tax": 42.02,
+  "now_total": 34213.32,
+  "headroom": 786.68,
+  "bought_paid": 8820.0,
   "bought_due_on_delivery": 120.0,
-  "left_to_buy_hardware": 27092.89,
-  "left_to_buy_total": 27131.48,
+  "left_to_buy_hardware": 25231.3,
+  "left_to_buy_total": 25273.32,
   "shipping_counted": [],
-  "now_total_if_tax_on_everything": 36341.31,
+  "now_total_if_tax_on_everything": 36051.03,
   "later_hardware": 25346.23,
   "later_if_owned_items_fail_checks": 4906.0,
-  "full_machine_hardware": 59669.12,
+  "full_machine_hardware": 59517.53,
   "passes": true,
   "order_list_under_cap_by_group": {
-    "soon": 14294.85,
+    "soon": 14327.86,
     "wait": 1314.32,
-    "now": 15427.68
+    "now": 15554.43
   },
-  "order_now_total": 15427.68,
-  "order_soon_total": 14294.85,
+  "order_now_total": 15554.43,
+  "order_soon_total": 14327.86,
   "order_wait_total": 1314.32,
-  "order_list_total_now": 31036.85,
-  "not_on_order_list_now": 3286.04,
+  "order_list_total_now": 31196.61,
+  "not_on_order_list_now": 2974.69,
+  "pending_orders": 4,
+  "pending_recorded": 875.0,
+  "pending_plan_by_row": {
+    "E1": 694.24,
+    "L6": 96.36,
+    "M1e": 49.43,
+    "C3": 32.99
+  },
+  "pending_plan": 873.02,
+  "now_total_if_pending_bought": 34219.03,
+  "headroom_if_pending_bought": 780.97,
+  "bought_orders": 12,
   "byu_later_saves": [
     3601.0,
     4091.0
@@ -54,17 +66,17 @@
     },
     "Control cabinet and wiring": {
       "before": 6075.83,
-      "now": 4314.83,
+      "now": 4428.86,
       "later": 414.99
     },
     "Bed and piston drive": {
       "before": 5562.51,
-      "now": 2395.51,
+      "now": 1662.54,
       "later": 3025.0
     },
     "Laser and beam path": {
       "before": 5414.65,
-      "now": 5268.38,
+      "now": 5698.0,
       "later": 400.0
     },
     "Beam dump and cooling water": {
@@ -74,7 +86,7 @@
     },
     "Recoater": {
       "before": 3343.37,
-      "now": 339.37,
+      "now": 298.09,
       "later": 3004.0
     },
     "Gas panel and argon supply": {
@@ -124,7 +136,7 @@
     },
     "Added lines (substitutes)": {
       "before": 0.0,
-      "now": 5205.51,
+      "now": 5284.52,
       "later": 0.0
     }
   },
@@ -245,7 +257,7 @@
     },
     {
       "cut": "Zaber X-LSM150B recoater (M1d): the used X-LSM150A on eBay",
-      "saved_now": 1614.0,
+      "saved_now": 1568.0,
       "risk": 3,
       "categories": [
         "substitute"
@@ -292,14 +304,6 @@
       ]
     },
     {
-      "cut": "Outside wire EDM of the T3 bore (F1e): Xometry's block, bore included",
-      "saved_now": 595.27,
-      "risk": 2,
-      "categories": [
-        "substitute"
-      ]
-    },
-    {
       "cut": "Extra thermocouples (MON6, C7)",
       "saved_now": 288.64,
       "risk": 1,
@@ -313,6 +317,14 @@
       "risk": 2,
       "categories": [
         "defer"
+      ]
+    },
+    {
+      "cut": "Outside wire EDM of the T3 bore (F1e): Xometry's block, bore included",
+      "saved_now": 562.26,
+      "risk": 2,
+      "categories": [
+        "substitute"
       ]
     },
     {
