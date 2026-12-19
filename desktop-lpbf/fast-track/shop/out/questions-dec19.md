@@ -40,7 +40,8 @@ matters and which section it comes from.
 6. **RMS (the Laser Safety Officer) and EHS:**
    - If the laser registration and the aluminum powder review are sent Dec 21, each with PR 505's procedure drafts and
      their questions (`questions-ehs-lso.md`, one message per office), and
-     S2's procedure follows by Wed Dec 30 (section 6), when can each answer come? How long does an SOP review take?
+     S2's procedure follows by Wed Dec 30 (section 6), as a revision of PR 505's alignment tasks A7 and A8, which will
+     change, when can each answer come? How long does an SOP review take?
    - Does anyone review over the break?
 
    *Why:* nothing in `day0/` has been sent. The float is 3-9 working days, and −1 to 5 if the S1 batch comes early;
