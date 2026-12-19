@@ -20,7 +20,7 @@ Jan 20.
 - **The money doesn't work the way the brief expected:**
   - The BYU parts come to $1,561 with tax and shipping. A Zaber return brings back only $873-1,172, because the
     import fee and the return shipping stay spent.
-  - The base plan itself has only $787 of headroom today (base branch 0605bf17, Dec 19).
+  - The base plan itself has only $787 of headroom today (base branch bab8a046, Dec 19).
   - So holding both through January is $930 over the cap, and stays over if the BYU stage fails. A pass and a
     return leave between $56 over and $243 under, not about $1,300 of headroom.
   - The remedies (brass fittings for the purge branch, the shop's 6061 and screws, a beam coupling, ME Orders) find
@@ -123,6 +123,7 @@ ME Orders, on the same sequence.
 | by about Dec 22 | The recoater's step/direction channel goes onto the piston and hopper board before its JLC order |
 | Dec 22-30 | Parts arrive; the screw kit is measured and `SCREW_EXTRA` set; CAM (Audrey, Brandon reviews) |
 | Dec 30 (or Jan 4-5) | T0 and T1 on the Zaber at 26/26 mm/s, and T1b's stiffness check (Josh, Audrey) |
+| Mon Jan 4 | The deck MK-01 goes to OSH Cut with the ten M5 holes added to its DXF, whichever route |
 | Jan 6-11 | Made parts in 117 EB in the hours the shop plan leaves free: 18.5 h of machine time (one of Jacob, Carl or Gage; Ronnie on Jan 8) |
 | Fri Jan 8 | T1b's early seat check: the carriage and the Ø40 arm on the bench, 20 doses read, 3,000 more, 20 read again (about 1 h). If the seat doesn't come back, the BYU route stops that day |
 | Tue Jan 12 | Bench work, seal check, assembly (Ronnie and the helper) |
@@ -208,7 +209,9 @@ check: [`out/fit_check.md`](out/fit_check.md).
 
 **What changes in FT-1:**
 - two holes in the box's left wall (Ø40 for the housing, Ø12 for the purge bulkhead);
-- ten M5 tapped holes in the deck MK-01;
+- ten M5 tapped holes in the deck MK-01. Add them to its DXF before the Jan 4 OSH Cut order whichever route is
+  chosen, as the base branch's rubber-duck asks: cut there they cost nothing, while a finished deck goes back on the
+  VF-4 for about 1.5-2.5 h (its estimate). The deck sits inside the box, so unused holes don't leak;
 - the well-block leads re-routed over the module's left end to their gland;
 - the vibration motor's cable re-routed over the back cover;
 - the Zaber, its shield MK-12 and its bracket out.
@@ -271,7 +274,7 @@ the no-brushes rule for FT-1 whichever stage carries it. It belongs to the hoppe
 
 From [`bom.csv`](bom.csv) and [`cost.py`](cost.py) → [`out/cost.md`](out/cost.md). It reads the base branch's
 `budget-35k` without changing it, and the cap check (`bom-full/check.py --cap`) still passes on the base branch as it
-is now (0605bf17, Dec 19): $34,213 now, $787 of headroom.
+is now (bab8a046, Dec 19): $34,213 now, $787 of headroom.
 
 All but two of the BOM's 39 lines have a price:
 - 31 from the vendors' pages. Four of these have an estimated part: a pulley, a cut length, a bar size, or
@@ -354,6 +357,9 @@ scenario, with the refund and tax arithmetic, is in [`out/cost.md`](out/cost.md)
     the dose would need checking again (a base-design question).
   - T1b measures all of it. If the seat slips while spreading, a 14 mm seat radius on a larger foot gives 3.4-5.3 N,
     or 5.3-8.9 N with the magnets at full pull (model): a new foot and mount block, about 2-3 h in the shop.
+- **Part numbers clash with PR 562,** which uses MK-40 (its tall well) and MK-41 (its hopper). The base branch's
+  rubber-duck asks for one set to be renumbered before either PR merges; this PR's MK-40 to MK-49 aren't renumbered
+  yet.
 - **The screw kit's journals are unknown** until it arrives. The CAD adapts (`SCREW_EXTRA`), but the drawings of
   MK-40, MK-42b and MK-42d wait for the measurement.
 - **The ten new M5 holes in MK-01:** checked against the deck's DXF (`flat/out/dxf/MK-01.dxf` on the base branch).
