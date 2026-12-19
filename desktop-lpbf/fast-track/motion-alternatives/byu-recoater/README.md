@@ -82,7 +82,7 @@ Jan 20.
   - Route C is over the cap even with every remedy.
   - The breakaway's response to the vibrator is unknown until the early seat check on Fri Jan 8, after the parts
     are bought.
-  - January's shop and people are already busy with FT-1. Route C fits about 35 h of making and 22 h of tests into
+  - January's shop and people are already busy with FT-1. Route C fits about 35 h of making and 22.5 h of tests into
     the gaps; route B does the same work after first coupons.
   - First coupons were already planned on the used Zaber ([the PR's answer](../README.md#the-answer)), and its
     section 1 accepts slower spreading for them, so route B changes nothing there.
@@ -97,7 +97,7 @@ From [`tests/README.md`](tests/README.md), which has the steps as a checklist. E
 |---|---|
 | T0, indicator floor | sigma ≤ 0.5 µm; for an indicator with 1 µm counts, all 20 readings on two adjacent digits |
 | T1, blade-height repeatability: 20 strokes at each of L, C, R (x = -45, 0, +45) and both ends of the cord | at every point: sigma ≤ 1.5 µm; every stroke within ±5 µm of the point's mean (goal ±3 µm); the last five strokes' mean within 2 µm of the first five's. Straightness is recorded and flagged over 30 µm, not gated |
-| T1b, the arm and the breakaway (BYU; the stiffness on both) | release along ±x between 2 and 20 N at the blade (model 2.5-4.2); tipping forward takes ≥ 2 N pulled down at the blade; 30 s of the hopper's vibration moves the blade ≤ 5 µm; every re-seat (after a release, or set back by hand) within ±5 µm of their mean; the dosing run (T1 at point C, a dose at the left park before each stroke) passes T1's marks. The blade's stiffness is recorded and flagged over 25 µm/N (model about 12 for the BYU T3 arm) |
+| T1b, the arm and the breakaway (BYU; the stiffness on both) | early, on the bench: 20 doses read at the blade meet T1's marks, before and after 3,000 more, and the height moves ≤ 5 µm; release along ±x between 2 and 20 N at the blade (model 2.5-4.2); tipping forward takes ≥ 2 N pulled down at the blade; 30 s of the hopper's vibration moves the blade ≤ 5 µm; every re-seat (after a release, or set back by hand) within ±5 µm of their mean; the dosing run (T1 at point C, a dose at the left park before each stroke) passes T1's marks. The blade's stiffness is recorded and flagged over 25 µm/N (model about 12 for the BYU T3 arm) |
 | T2, 3,000 strokes in AlSi10Mg (or the surrogate) | no CL42T alarm; every home edge within ±0.05 mm of the first homing; the spread current's median over the last 100 strokes ≤ 1.2 times the first 100's; then T1 passes again, with each point's height moved ≤ 5 µm |
 | T3, the box with the module (B) against FT-0's purge (A) | to 1000 ppm O₂: ≤ A + 1 min and ≤ 1.3 A; idle floor ≤ A + 50 ppm and < 500 ppm; O₂ rise in a 30 min hold ≤ 1.5 times A's; water at the end of the purge no higher than A's within the sensor's resolution |
 | Seal check (proposed) | the turning shaft's seal leaks ≤ 0.02 mbar·L/s more than a blank flange |
@@ -120,7 +120,7 @@ ME Orders, on the same sequence.
 | Dec 22-30 | Parts arrive; the screw kit is measured and `SCREW_EXTRA` set; CAM (Audrey, Brandon reviews) |
 | Dec 30 (or Jan 4-5) | T0 and T1 on the Zaber at 26/26 mm/s, and T1b's stiffness check (Josh, Audrey) |
 | Jan 6-11 | Made parts in 117 EB in the hours the shop plan leaves free: 18.5 h of machine time (one of Jacob, Carl or Gage; Ronnie on Jan 8) |
-| Fri Jan 8 | T1b's early seat check: the carriage and the Ø40 arm on the bench, 20 doses (30 min). If the seat doesn't come back, the BYU route stops that day |
+| Fri Jan 8 | T1b's early seat check: the carriage and the Ø40 arm on the bench, 20 doses read, 3,000 more, 20 read again (about 1 h). If the seat doesn't come back, the BYU route stops that day |
 | Tue Jan 12 | Bench work, seal check, assembly (Ronnie and the helper) |
 | Wed Jan 13 | T0 again; T1 at 40/104 and 26/26 mm/s; T1b, the arm and the breakaway, with its dosing run |
 | Thu-Fri Jan 14-15 | T2, 3,000 strokes; T1 after T2 |
@@ -326,7 +326,8 @@ scenario, with the refund and tax arithmetic, is in [`out/cost.md`](out/cost.md)
   - The hopper's vibration motor will open it at every dose (model: 19-36 N turning at 133-183 Hz against
     2.4-3.6 N held at the motor, with the arm's modes in that band). The seat then re-seats every layer, and its
     re-seat scatter joins every stroke's, which the precision budget doesn't count. The chatter also hammers the
-    contacts; the pins are now hardened 52100 for that. T1b's dosing run and T2's dosing strokes measure both. If the
+    contacts; the pins are now hardened 52100 for that. T1b measures both: the dosing run, and the early bench check
+    before and after 3,000 doses (T2 can't: with AlSi10Mg in air the brushed vibrator stays off). If the
     dosing run fails, the fixes are a slower vibrator (if the hopper still doses) or a bolted arm, whose crash force
     then rests on the CL42T's position-error alarm.
   - A sturdier redesign, not drawn: carry the arm on a short slide along x (a mini rail) with a detent that lets go

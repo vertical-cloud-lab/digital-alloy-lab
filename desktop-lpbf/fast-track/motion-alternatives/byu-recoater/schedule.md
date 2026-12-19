@@ -20,7 +20,7 @@ the parts ordered through ME Orders.
 | Dec 28 - Jan 5 | Measure the screw's journals; set `SCREW_EXTRA` (and the option) in `cad/byu_recoater.py`, then run `python byu_recoater.py`, `python fit_check.py` and `python drawings.py`. CAM for the made parts (about 6 h) | Audrey (CAM), Brandon reviews |
 | Tue Dec 29 - Wed Dec 30 | The Zaber lands: photos, serial number, box kept; T0 and its T1 at 26/26 mm/s if the indicator, the 48 V supply (C5) and the X-USBDC are in; otherwise Mon-Tue Jan 4-5 | Josh, Audrey |
 | Wed Jan 6 - Mon Jan 11 | Made parts in 117 EB, in the hours the shop plan leaves free (below) | one of Jacob, Carl or Gage (the plan's open slot); Ronnie on Fri Jan 8 |
-| Fri Jan 8 | T1b's early seat check, once MK-43 is made (30 min): the carriage on the bench, the Ø40 arm and a hopper with its vibration motor, 20 doses read at the blade. If the seat doesn't come back within T1's marks, Sterling stops the BYU route that day and the Zaber stays | Ronnie |
+| Fri Jan 8 | T1b's early seat check, once MK-43 is made (about 1 h): the carriage on the bench, the Ø40 arm and a hopper with its vibration motor; 20 doses read at the blade, 3,000 more unattended, then 20 read again. If the seat doesn't come back within T1's marks, or moves more than 5 µm, Sterling stops the BYU route that day and the Zaber stays | Ronnie |
 | Tue Jan 12 | Bench (rails cut, covers bent, wipers and lips cut), the seal check on a pot, assembly | Ronnie and the helper |
 | Wed Jan 13 | Alignment and PFPE; T0 again; T1 on the BYU stage, `byu-40` and `byu-26`; T1b with its dosing run (1 h) | Ronnie and the helper |
 | Thu Jan 14 - Fri Jan 15 | T2, 3,000 strokes in two sessions (AlSi10Mg if EHS has cleared it, else the surrogate); T1 after T2 on Friday | Ronnie and the helper |
@@ -62,7 +62,7 @@ and caps each at 7 h a day (5.5 h on Tuesdays). The recoater uses only what is l
 | **Bench** | | | **10.3** | |
 | CAM (before the shop opens) | remote | | 6.0 | Dec 28 - Jan 5 |
 
-That is about 35 h of people's time before the tests and about 22 h of tests (T0 1 h, T1 5 h, T1b 1.5 h, T2 6 h,
+That is about 35 h of people's time before the tests and about 22.5 h of tests (T0 1 h, T1 5 h, T1b 2 h, T2 6 h,
 T1 again 2.5 h, T3 4 h, seal check 1 h, decision 1 h). The base plan's assembly days are untouched: the recoater's
 machine hours sit in the gaps, and its people are the plan's open slot and Ronnie's free days (Jan 8, Jan 12-15).
 

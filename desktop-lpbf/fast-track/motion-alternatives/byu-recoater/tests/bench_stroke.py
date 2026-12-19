@@ -642,7 +642,8 @@ HELP = """commands:
                        dose at the left park before each stroke (T1b: t1p byu-dose C 40 104 dose)
   t2 RUN [N] [START]   T2, N strokes (3000); START > 1 resumes
   every N P            N full strokes, one every P s (T3's hold: every 60 30)
-  vib [S]              run the hopper's vibrator S s (default DOSE_S), then brake (T1b's early seat check)
+  vib [S] [N] [P]      run the hopper's vibrator S s (default DOSE_S), then brake; N times, one every P s
+                       (T1b's early seat check: vib for one dose, vib 0.15 3000 0.6 for 3,000)
   op XY                operator initials
   quit"""
 
@@ -707,9 +708,19 @@ def main():
             elif c == "every":
                 every(int(f[0]) if f else 60, f[1] if len(f) > 1 else 30.0)
             elif c == "vib":
-                vib_run()
-                time.sleep_ms(int((f[0] if f else DOSE_S) * 1000))
-                vib_brake()
+                on = f[0] if f else DOSE_S
+                reps = int(f[1]) if len(f) > 1 else 1
+                period = max(f[2] if len(f) > 2 else 1.0, on + 0.1)
+                for k in range(reps):
+                    t = time.ticks_ms()
+                    vib_run()
+                    nap(on)                        # nap() keeps the board's watchdog fed
+                    vib_brake()
+                    if reps > 1 and (k + 1) % 100 == 0:
+                        print("dose %d/%d at %s" % (k + 1, reps, stamp()))
+                    rest = period - time.ticks_diff(time.ticks_ms(), t) / 1000
+                    if reps > 1 and rest > 0:
+                        nap(rest)
             elif c == "op":
                 OPERATOR = a[1]
             elif c == "quit":

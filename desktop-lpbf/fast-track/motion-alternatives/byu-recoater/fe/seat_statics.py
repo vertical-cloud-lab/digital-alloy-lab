@@ -351,7 +351,8 @@ def main():
           "- **It matters only through the re-seat.** The vibrator runs at the left park and is braked before the cord "
           "reaches the plate (config.py), so the seat has the move out to settle. Each stroke then carries the "
           "re-seat's scatter, and every dose hammers the contacts. T1b's dosing run (T1 at point C with a dose "
-          "before each stroke) measures the first; T2's dosing strokes and the T1 after it measure the second.",
+          "before each stroke) and its early bench check measure the first; the bench check repeated after 3,000 "
+          "doses measures the second (T2 can't: with AlSi10Mg in air the brushed vibrator stays off).",
           f"- **The 416 pins are at their limit before any chatter:** {hertz_p0(f0.max()) / 1e9:.1f} GPa against first "
           f"yield at about {1.6 * PIN_YIELD['416, Rockwell C36 (as ordered)'][0] / 1e9:.1f}-"
           f"{1.6 * PIN_YIELD['416, Rockwell C36 (as ordered)'][1] / 1e9:.1f} GPa, so the balls dent them, and the "

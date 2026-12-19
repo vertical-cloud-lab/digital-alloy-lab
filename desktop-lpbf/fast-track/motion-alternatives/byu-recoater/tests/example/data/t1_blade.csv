@@ -571,3 +571,29 @@ T1,byu,SYN-byu-dose-bench,C,target,20,6,,15:05:00,XX,SYNTHETIC; vib 0.15 s
 T1,byu,SYN-byu-dose-bench,C,master,20,21,,15:05:30,XX,SYNTHETIC
 T1,byu,SYN-byu-dose-bench,C,master,20,22,,15:05:30,XX,SYNTHETIC
 T1,byu,SYN-byu-dose-bench,C,master,20,23,,15:05:30,XX,SYNTHETIC
+T1,byu,SYN-byu-dose-bench-3000,C,master,0,31,,15:55:00,XX,SYNTHETIC
+T1,byu,SYN-byu-dose-bench-3000,C,master,0,31,,15:55:00,XX,SYNTHETIC
+T1,byu,SYN-byu-dose-bench-3000,C,master,0,31,,15:55:00,XX,SYNTHETIC
+T1,byu,SYN-byu-dose-bench-3000,C,target,1,15,,15:55:15,XX,SYNTHETIC; vib 0.15 s
+T1,byu,SYN-byu-dose-bench-3000,C,target,2,14,,15:55:30,XX,SYNTHETIC; vib 0.15 s
+T1,byu,SYN-byu-dose-bench-3000,C,target,3,17,,15:55:45,XX,SYNTHETIC; vib 0.15 s
+T1,byu,SYN-byu-dose-bench-3000,C,target,4,14,,15:56:00,XX,SYNTHETIC; vib 0.15 s
+T1,byu,SYN-byu-dose-bench-3000,C,target,5,14,,15:56:15,XX,SYNTHETIC; vib 0.15 s
+T1,byu,SYN-byu-dose-bench-3000,C,target,6,13,,15:56:30,XX,SYNTHETIC; vib 0.15 s
+T1,byu,SYN-byu-dose-bench-3000,C,target,7,12,,15:56:45,XX,SYNTHETIC; vib 0.15 s
+T1,byu,SYN-byu-dose-bench-3000,C,target,8,14,,15:57:00,XX,SYNTHETIC; vib 0.15 s
+T1,byu,SYN-byu-dose-bench-3000,C,target,9,14,,15:57:15,XX,SYNTHETIC; vib 0.15 s
+T1,byu,SYN-byu-dose-bench-3000,C,target,10,13,,15:57:30,XX,SYNTHETIC; vib 0.15 s
+T1,byu,SYN-byu-dose-bench-3000,C,target,11,13,,15:57:45,XX,SYNTHETIC; vib 0.15 s
+T1,byu,SYN-byu-dose-bench-3000,C,target,12,15,,15:58:00,XX,SYNTHETIC; vib 0.15 s
+T1,byu,SYN-byu-dose-bench-3000,C,target,13,14,,15:58:15,XX,SYNTHETIC; vib 0.15 s
+T1,byu,SYN-byu-dose-bench-3000,C,target,14,14,,15:58:30,XX,SYNTHETIC; vib 0.15 s
+T1,byu,SYN-byu-dose-bench-3000,C,target,15,14,,15:58:45,XX,SYNTHETIC; vib 0.15 s
+T1,byu,SYN-byu-dose-bench-3000,C,target,16,13,,15:59:00,XX,SYNTHETIC; vib 0.15 s
+T1,byu,SYN-byu-dose-bench-3000,C,target,17,14,,15:59:15,XX,SYNTHETIC; vib 0.15 s
+T1,byu,SYN-byu-dose-bench-3000,C,target,18,12,,15:59:30,XX,SYNTHETIC; vib 0.15 s
+T1,byu,SYN-byu-dose-bench-3000,C,target,19,15,,15:59:45,XX,SYNTHETIC; vib 0.15 s
+T1,byu,SYN-byu-dose-bench-3000,C,target,20,13,,16:00:00,XX,SYNTHETIC; vib 0.15 s
+T1,byu,SYN-byu-dose-bench-3000,C,master,20,32,,16:00:30,XX,SYNTHETIC
+T1,byu,SYN-byu-dose-bench-3000,C,master,20,31,,16:00:30,XX,SYNTHETIC
+T1,byu,SYN-byu-dose-bench-3000,C,master,20,31,,16:00:30,XX,SYNTHETIC

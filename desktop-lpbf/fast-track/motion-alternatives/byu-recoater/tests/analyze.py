@@ -158,7 +158,8 @@ def t1_points(rows, runs, t0):
 
 
 def t1_shifts(t1, runs):
-    """Runs with a baseline in runs.csv (the T1 repeat after T2): each point's height change."""
+    """Runs with a baseline in runs.csv (the T1 repeat after T2, and T1b's bench check after 3,000 doses): each
+    point's height change."""
     res = []
     for (stage, run), d in t1.items():
         base = runs.get(run, {}).get("baseline", "")
@@ -600,7 +601,8 @@ def main(argv):
                 L += ["", "- alarm: %s" % n]
     else:
         L += ["No T2 data yet."]
-    L += ["", "**T1 after T2** (each point's height against the run named as its baseline in runs.csv):", ""]
+    L += ["", "**Heights against a baseline** (T1 after T2, and T1b's bench check after 3,000 doses: each point's "
+          "height against the run named as its baseline in runs.csv):", ""]
     if sh:
         L += ["| run | baseline | point | change (um) | by | <= %g um |" % T2_SHIFT, "|---|---|---|---:|---|---|"]
         L += ["| %s | %s | %s | %+.1f | %s | %s |" % (r["run"], r["base"], r["point"], r["delta"], r["by"], pf(r["ok"]))
@@ -664,7 +666,8 @@ def main(argv):
           "| T1b dosing run: T1's marks at C with a dose before each stroke | %s | - |" % yn(
               all(byu_dose) if byu_dose else None),
           "| T2 endurance in powder | %s | not run (no powder on the Zaber) |" % yn(t2_ok if byu_t2 else None),
-          "| T1 again after T2, heights moved <= %g um | %s | - |" % (T2_SHIFT, yn(rep_ok if sh else None)),
+          "| Heights moved <= %g um (T1 after T2; T1b's bench seat after 3,000 doses) | %s | - |" % (
+              T2_SHIFT, yn(rep_ok if sh else None)),
           "| T3 purge, idle floor, hold, water (B against A) | %s | %s |" % (
               yn(t3_ok if b3 else None), yn(all(ok for run, st, m in mk if st == "zaber" for _, ok in m.values())
                                             if any(st == "zaber" for _, st, _m in mk) else None)),
