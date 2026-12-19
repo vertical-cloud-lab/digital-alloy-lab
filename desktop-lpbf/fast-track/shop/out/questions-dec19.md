@@ -115,7 +115,8 @@ matters and which section it comes from.
    unpaid over the break, the box waits while eBay's 30 days run, and eBay's guarantee doesn't cover it (sections
    7 and 9).
 2. What firmware does it report, and is its power receptacle green or black? Was it working when removed, and was it
-   reset? *Why:* below firmware 7.25 the planned programs reject every move (section 7).
+   reset? *Why:* below firmware 7.25 ftctl's move call rejects every move; PR 484's bench program now handles it
+   (section 7).
 3. Would you extend the return window to 45 days, given BYU's closure? (section 7)
 
 ## Zaber (closed Dec 25, Dec 28 and Jan 1)

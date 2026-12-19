@@ -65,7 +65,7 @@ a reviewer who doubts it, and checks it against the repo, the open PRs and the v
 | 3 | Xometry part data | change, watch | Send the note and the corrected STEP now. Watch the holds over the break and the blast | A hold longer than about 11 working days moves S2 (model) |
 | 4 | MK-03 and plan (a) | keep, change | Port plate S needs an owner this week: drawn by Dec 28, made Jan 6-8 | Found missing when the box closes (about Jan 20): about 8 working days from Xometry, so FT-0 slips 4-5 days; or 6 h at BYU |
 | 5 | The chiller and loop | change, watch | Loop R; booster relief at 35 psi; the CW-6000 if Boss confirms 110 V and the cap can go about $400 over, else the CW-5200 | A06 as written buys a 1.43 kW chiller as if it were 2.4 kW |
-| 6 | Laser safety before full power | change | Move the dump's lens to h ≈ 120 mm, with the target 137 mm or more below; center it to ±0.5 mm; confirm the 5 mm collimator; a parked-beam mode in ftctl; send the LSO, SOP and IPG questions | A burned target or lens ($420 or $145) and a week; a fiber fuse if IPG's trip is missing |
+| 6 | Laser safety before full power | change | Move the dump's lens to h ≈ 120 mm, with the target 137 mm or more below; center it to ±0.5 mm; confirm the 5 mm collimator; a parked-beam mode in ftctl; send the LSO's request and IPG's questions, and write the S2 SOP by Jan 8 | A burned target or lens ($420 or $145) and a week; a fiber fuse if IPG's trip is missing |
 | 7 | The used Zaber | keep, change, watch | Accept it by Fri Jan 8, Wed Jan 13 at the latest, and open any return by Fri Jan 22. Fix ftctl's move call for the firmware (PR 484 has fixed its own). Watch the X-USBDC and the import fee | About $1,500 for a stage that fails after its window |
 | 8 | Power supplies | keep, change, watch | Add the laser's C13 cord (rated to match the breaker), the XY2-100 cable's part numbers, A30's plugs, a USB-RS232 set and two diodes. Lash up the head by Jan 15 | A faulty head, about $1,500, with no return |
 | 9 | Receiving | change, watch | Carrier alerts, a BYU employee's name on every label, same-day redirects; the laser is a 100 lb parcel | About $6,100 of used one-offs (about $7,000 with the new parts) on their way back by about Jan 5 |
@@ -2119,8 +2119,8 @@ Sterling sends these; nobody has contacted anyone. The full list, with every que
 1. **ME office, and Mail Services as the fallback:** who takes in 350 EB's parcels on Dec 21-23 and Dec 28-30? A
    missed parcel goes back after three attempts (section 9).
 2. **ME Finance Business Partner (to Card Management):** on what day does the card's monthly cycle close? Can the
-   limit go up for Dec 21-31? Or can the department custodian's card place about $7,000 of S1 orders this week? Bought Dec 22-30, they move first tracks from Jan 28
-   to Jan 22 (model, section 1).
+   limit go up for Dec 21-31? Or can the department custodian's card place about $7,000 of S1 orders this week?
+   Bought Dec 22-30, they move first tracks from Jan 28 to Jan 22 (model, section 1).
 3. **Physical Facilities:** the date for the laser's 208 V circuit, and its receptacle. The laser takes a C13 cord,
    rated 15 A at most, and its label reads 10 A: can the circuit be a 15 A two-pole breaker with an L6-15R? If it
    stays 20 A, will the electrician accept a listed 14 AWG cord set on it? Also tell them the chiller now draws at
@@ -2166,7 +2166,8 @@ Sterling sends these; nobody has contacted anyone. The full list, with every que
   - can the aiming beam be switched on over RS-232 with the interlock loop open (section 8)?
 - **The Zaber's eBay seller:**
   - which carrier is it on, and is the import fee collected before delivery?
-  - which firmware does the stage report? Below 7.25, the planned programs reject every move (sections 7 and 9).
+  - which firmware does the stage report? Below 7.25, ftctl's move call rejects every move; PR 484's bench program
+    now handles it (sections 7 and 9).
 
 ## What this review changed in the repo
 
