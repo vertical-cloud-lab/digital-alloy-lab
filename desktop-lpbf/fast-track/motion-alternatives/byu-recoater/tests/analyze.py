@@ -71,7 +71,11 @@ def load(path):
         return []
     with open(path, newline="") as f:
         lines = [ln for ln in f if ln.strip() and not ln.lstrip().startswith("#")]
-    return list(csv.DictReader(lines))
+    rows = list(csv.DictReader(lines))
+    for r in rows:                      # a hand-typed "BYU" or " byu" is still the BYU stage
+        if r.get("stage") is not None:
+            r["stage"] = r["stage"].strip().lower()
+    return rows
 
 
 def pf(ok):
@@ -716,7 +720,8 @@ def main(argv):
     rep_ok = bool(post_ok) and bool(bench_ok)
     b3 = [m for run, stage, m in mk if stage == "byu"]
     t3_ok = bool(b3) and all(ok for m in b3 for _, ok in m.values())
-    seal_ok = all(r["ok"] for r in seal if r["ok"] is not None) if seal else None
+    seal_oks = [r["ok"] for r in seal if r["ok"] is not None]   # a turning run without its shaft_rpm isn't a pass
+    seal_ok = all(seal_oks) if seal_oks else None
     b1b = [d for d in t1b if d["stage"] == "byu"]
     t1b_ok = bool(b1b) and all(d["ok"] for d in b1b)
     zab_fail = any(st is False for st, _ in zab_t1)

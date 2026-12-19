@@ -101,17 +101,22 @@ section 7). Its rows go to its own `zaber_accept.csv`; T0 and T1 here follow it.
 **Setup:**
 - The hopper on its bracket on the carriage, with its vibration motor and cord, empty, with a 100 g steel weight
   inside for the powder charge. Weigh the moving assembly; record it in `runs.csv` (`moving_mass_g`). The BYU stage
-  uses its new bracket (or a dummy of the same mass and reach), the Zaber the drawn one.
+  uses its new bracket (or a dummy of the same mass and reach), the Zaber the drawn one. The T3 hopper set (MK-28) is
+  on the base branch's "order soon" list, not yet placed (`shop/order-now.md`): until a hopper is made, use a dummy
+  of the same mass and reach on both stages, the same one, and say so in `runs.csv`. The Jan 8 seat check and T2
+  need a real hopper with its vibration motor.
 - Marked spots on the base plate for the stand and the master at each point: L, C, R under x = -45, 0, +45 mm
   (hopper center, over the T3 plate); E1, E2 at x = 0 under the two ends of the cord (the roll check: move the target
   to each end).
-- BYU: `home`, then put the hopper's center over the x = 0 mark (`goto 0`, `jog`) and type `setx0`. The Zaber uses
-  ftctl's offset (69.95 mm) and homes itself.
+- BYU: do [Before the first run](#before-the-first-run-software-wiring-first-move) once. Then `home`, put the hopper's
+  center over the x = 0 mark (`goto 0`, `jog`) and type `setx0`. The Zaber uses ftctl's offset (69.95 mm) and homes
+  itself.
 
 **Steps (each run):**
 - [ ] Row in `runs.csv`: run name (`zaber-26`, `byu-40`, `byu-26`), speeds, indicator, mass, room temperature.
 - [ ] Settle 30 min with the stage powered.
-- [ ] Start: Zaber `python zaber_bench.py --port COM5 --run zaber-26 --operator XY`; BYU `t1 byu-40` (40/104 mm/s) or
+- [ ] Retract the tip and take the master off first: the stage moves as soon as the run starts. Start: Zaber
+      `python zaber_bench.py --port COM5 --run zaber-26 --operator XY`; BYU `t1 byu-40` (40/104 mm/s) or
       `t1 byu-26 26 26` at the Pico prompt. Each runs 50 warm-up strokes, park to park (x -64.0 to +76.5).
       `zaber_bench.py` prints the stage's firmware. Below 7.25 a move can't carry its own speed, so it sets the
       stage's `maxspeed` and `accel` settings instead and puts them back at the end (the base branch's
@@ -120,10 +125,12 @@ section 7). Its rows go to its own `zaber_accept.csv`; T0 and T1 here follow it.
       (`--points C`). `analyze.py` then shows the Zaber's T1 as incomplete, not failed: only a measured point
       outside its marks fails it. Route C's comparison needs all five points.
 - [ ] At each point's prompt: set the stand on its mark, place the master, read it 3 times (retract, release, wait
-      2 s, read, type), remove the master.
+      2 s, read, type), remove the master. At E1 and E2, first move the gauge block to that end of the cord, and back
+      to the middle after E2.
 - [ ] 20 strokes. The program moves from the left park to the point at the spread speed (approached from the left),
       stops and waits 1 s. Release the tip onto the target, wait 2 s, read, type the reading, **retract the tip
-      fully**, press Enter or the button. It then finishes the stroke to the right park and returns to the left park
+      fully**, press Enter. Press the button instead only when the reading is written on paper: it logs an empty
+      reading and drops anything typed. It then finishes the stroke to the right park and returns to the left park
       at the return speed.
 - [ ] After the 20th: read the master 3 times again. Next point.
 - [ ] Copy the rows into `data/t1_blade.csv` (the Zaber script appends them itself; the BYU ones are in
@@ -142,7 +149,7 @@ section 7). Its rows go to its own `zaber_accept.csv`; T0 and T1 here follow it.
 - [ ] sigma ≤ 1.5 µm;
 - [ ] every stroke within ±5 µm of the point's mean (goal ±3 µm, reported only);
 - [ ] the last five strokes' mean within 2 µm of the first five's. At sigma 1.5 µm, noise alone fails this about
-      1 time in 30 (model), so rerun a point once before calling it drift. If the master drifted by the same amount,
+      1 time in 30 (model), so rerun a point once (`t1p`, below) before calling it drift. If the master drifted by the same amount,
       the setup moved, not the stage.
 - Recorded, not marks: straightness (point C against the line through L and R; flagged over 30 µm) and E2 minus E1.
 
@@ -185,7 +192,8 @@ air the brushed vibrator stays off.
 - [ ] T1's indicator on its stand, the tip on a target under the blade's middle. Read the master 3 times.
 - [ ] 20 times: type `vib` at the Pico prompt (0.15 s, then braked, as a dose), wait 2 s, read the blade.
 - [ ] Read the master 3 times. Type the rows into `data/t1_blade.csv` as run `byu-dose-bench`, point C (kind
-      `master`, stroke 0 before and 20 after; kind `target`, strokes 1-20), with a row in `runs.csv` (test `T1b`).
+      `master`, stroke 0 before and 20 after; kind `target`, strokes 1-20; stage `byu` on every row), with a row in
+      `runs.csv` (test `T1b`, stage `byu`).
 - [ ] Retract the tip. `vib 0.15 3000 0.6`: 3,000 doses, one every 0.6 s, about 30 min (nobody needs to read).
 - [ ] The same 20 doses and reads again, with the masters, as run `byu-dose-bench-3000`; in `runs.csv` its
       `baseline` is `byu-dose-bench`. Run `analyze.py`: it reports both with the dosing runs, and the height change.
@@ -197,14 +205,14 @@ air the brushed vibrator stays off.
 **Steps (T3 arm, MK-46; repeat the release and re-seat on the Ø40 arm, MK-47, if time allows).** Fit the short ground
 jumper across the breakaway ([`../argon-review.md`](../argon-review.md) §4) and route the vibration motor's cable as
 drawn, as they will be in FT-1: at 2.5-4 N of release, either can pull the arm off its seat.
-- [ ] Row in `runs.csv` (run `byu-t1b` or `zaber-t1b`, test `T1b`). Stop the stage at x = 0 (BYU: `home`, then
+- [ ] Row in `runs.csv` (run `byu-t1b` or `zaber-t1b`, test `T1b`, stage `byu` or `zaber`). Stop the stage at x = 0 (BYU: `home`, then
       `goto 0` at the Pico prompt; Zaber: `python zaber_bench.py --port COM5 --park 0`), the tip under the target at
       point C. One row per reading in `data/t1b_arm.csv`.
 - [ ] **Stiffness (both stages):** read 3 times with nothing hung (retract, release, wait 2 s, read). Hang 100 g from
       a wire loop around the hopper's bottom at its middle, next to the target; read 3 times. Then 200 g, then none
       again. Check `stiffness`, trial 1-4, `load_n` 0, 0.98, 1.96, 0. On the Zaber, stop here.
-- [ ] **Vibration (BYU):** read once (kind `before`). Run the vibration motor for 30 s at its dosing voltage, as in a
-      dose, stop it, wait 5 s, read once (`after`). 5 times (check `vibration`, trial 1-5). Listen and feel for the
+- [ ] **Vibration (BYU):** read once (kind `before`). Run the vibration motor for 30 s at its dosing voltage (`vib 30`
+      at the Pico prompt), wait 5 s after it stops, read once (`after`). 5 times (check `vibration`, trial 1-5). Listen and feel for the
       seat chattering while it runs, and note it (the model says it will). This is the worst case: a dose is 0.15 s.
 - [ ] **Dosing run (BYU):** wedge the 100 g weight in the hopper with a PTFE block so it can't rattle. At the Pico
       prompt: `t1p byu-dose C 40 104 dose`. That is T1 at point C (master reads before and after, 20 stop-and-read
@@ -280,13 +288,15 @@ ACS724 current sensor in the 48 V feed; the inductive home switch; S17's groundi
 `home`; check `pins`; hopper filled; box shut.
 
 **Steps:**
-- [ ] `t2 byu-t2` at the Pico prompt. Each stroke: the vibrator pulses 0.15 s at the left park (`config.py` DOSE_S,
-      T3), the spread to the right park at 40 mm/s starts 0.05 s after it, the return at 104 mm/s. The supply current
+- [ ] At the Pico prompt: with AlSi10Mg in air, `t2 byu-t2 3000 1 50 nodose` (the vibrator off, a pause every 50
+      strokes, above); with the surrogate, `t2 byu-t2 3000 1 150`. Each stroke: the vibrator (unless `nodose`) pulses
+      0.15 s at the left park (`config.py` DOSE_S, T3), the spread to the right park at 40 mm/s starts 0.05 s after
+      it, the return at 104 mm/s. The supply current
       is averaged over each move. Every 100 strokes it creeps onto the home switch and logs the edge in the first
-      homing's frame. Every 300 it pauses.
-- [ ] At each pause, return the tray's and pans' powder to the hopper with the scoop, shut the box, press the button.
-      At the T3 dose (0.60 g a stroke, `config.py`) 100 g lasts about 165 strokes, so with the vibrator running start
-      T2 as `t2 byu-t2 3000 1 150` for a pause every 150 strokes (type `p` for an extra one).
+      homing's frame. It pauses every 50 or 150 strokes, as started.
+- [ ] At each pause, return the tray's and pans' powder with the scoop (to the hopper, or with `nodose` to the tray's
+      left end), shut the box, press the button. At the T3 dose (0.60 g a stroke, `config.py`) 100 g lasts about 165
+      strokes, hence the pause every 150 (type `p` and Enter for an extra one).
 - [ ] It stops on any CL42T alarm, over-travel or home edge out of tolerance: write down what you saw and heard,
       photograph it, fix it, press the button (it re-homes and goes on).
 - [ ] To stop for the day: at any pause (or type `p` for one), type `q` and Enter. It logs the stop and prints the
@@ -377,8 +387,11 @@ two A runs agree to well under a minute.
 - [ ] The seal housing (shaft, bearings, both lip seals, PFPE grease) bolted over its face O-ring to a small sealed pot
       (1-2 L, with a valve, and a gauge reading 0.1 mbar). Write down the pot's volume.
 - [ ] Three runs, each: +20 mbar, valve shut, 5 min to settle, then the pressure every 30 s for 10 min: `blank` (a
-      blank flange in place of the housing), `still` (housing, shaft still), `turning` (the shaft at the return's
-      speed: about 620 rpm on a 10 mm lead, 1,560 rpm on a 4 mm lead, at 104 mm/s). Rows in `t3_seal.csv`.
+      blank flange in place of the housing), `still` (housing, shaft still), `turning` (the shaft at the bench's
+      104 mm/s return: about 620 rpm on a 10 mm lead, 1,560 rpm on a 4 mm lead; a build's 40 mm/s is 240 rpm). Turn
+      it with a cordless drill on the shaft's outer end and read the speed with a phone tachometer app or a strobe.
+      Rows in `t3_seal.csv`, with `shaft_rpm` on every row (0 for `blank` and `still`): a turning run with no rpm
+      reads as not run.
 - [ ] Hands off the pot: 1 K moves its pressure about 3 mbar (model).
 - Proposed pass: the turning seal leaks ≤ 0.02 mbar·L/s more than the blank (estimate: 15 % of the 0.13 mbar·L/s that
   would empty the box's +10 mbar in a 30 min hold).
@@ -442,9 +455,30 @@ steps/rev set the scale: 1600 / 10 mm = 160 steps/mm on the SFU1610 (`LEAD_MM = 
 (`LEAD_MM = 4`). `bench_stroke.py`'s defaults are the piston and hopper board's pins (`control/custom-pcbs/README.md`) with
 `BOARD = False` for a bare Pico. Its smoke test, with the step generator and switches simulated in desktop Python, ran
 homing, strokes and 250 T2 strokes with a 0.15 mm slip injected: the next home check caught it against the ±0.1 mm
-mark, and a `q` at its prompt printed the resume command. It has not run on hardware. Before the first move: set the CL42T's steps/rev to `STEPS_PER_REV`, its S3 switch to 5 V, and check every
-input's level with `pins` (put the flag in front of each switch; unplug the encoder with power off, then power up, to
-see the ALM level).
+mark, and a `q` at its prompt printed the resume command. It has not run on hardware.
+
+### Before the first run (software, wiring, first move)
+
+- [ ] **PC:** Python 3 with `pip install zaber-motion numpy matplotlib` (`zaber_bench.py` and `analyze.py`), and
+      Thonny for the Pico. The X-USBDC shows up as its own serial port (Device Manager on Windows, `/dev/ttyUSB*` on
+      Linux): use that port, not the examples' COM5. The base branch's `shop/zaber_accept.py` is on branch
+      `claude/desktop-lpbf-fast-track`, not this one.
+- [ ] **Pico:** flash MicroPython's UF2 for the Pico 2 (hold BOOTSEL, plug in, drop the file). In Thonny, open
+      `bench_stroke.py`, set the CONFIG block, save it to the Pico as `main.py` (or press F5 to run it), and type
+      `op XY` (your initials) after each start.
+- [ ] **Bench wiring for a bare Pico** (`BOARD = False`; the header of `bench_stroke.py`): a 74AHCT125 buffer for PUL
+      and DIR, PC817-class opto modules for the 24 V switches and ALM, a 24 V supply for the switches, a push button,
+      and for `vib` a logic-level MOSFET with a flyback diode on GP16 (a bare Pico can't brake the vibrator). Only
+      the current sensor is in `../bom.csv`; the rest comes from the lab's stock (estimate). The piston and hopper
+      board has all of it once its recoater channel is built.
+- [ ] **First move, before the first `home`:** set the CL42T's steps/rev to `STEPS_PER_REV` and its S3 switch to
+      5 V. With `pins`, put the flag in front of each switch and set `HOME_ACTIVE` and `OT_ACTIVE` to the levels you
+      read; power up with the encoder unplugged to read `ALM_ACTIVE`. Then `jog 5`: the carriage must move away from
+      the home switch, toward the right park; if it doesn't, flip `DIR_PLUS`. `home` doesn't watch the over-travel
+      switch, so a reversed direction would drive into the far end. Measure the travel from the home edge to the
+      over-travel side and set `TRAVEL_MM`.
+- [ ] **To redo a point** (T1's drift rule): `t1p <new run> C 40 104` (or the point and speeds needed), with its own
+      row in `runs.csv`. Never reuse a run name: the files append.
 
 ## Open points (risks in this plan)
 

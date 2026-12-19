@@ -559,7 +559,9 @@ def t1(run, points="L C R E1 E2", n=20, spread=SPREAD, ret=RETURN, warm=50, mast
     for p in points.split():
         x = POINTS[p]
         move_x(PARK_L, ret)
-        wait_continue("\nPOINT %s (x = %+.1f): set the indicator under it, then press the button" % (p, x))
+        wait_continue("\nPOINT %s (x = %+.1f): %sset the indicator under it, then press the button" % (
+            p, x, {"E1": "move the gauge block to the cord's first end, ", "E2": "move the gauge block to the "
+                   "cord's other end (back to the middle after this point), "}.get(p, "")))
         for k in range(masters):
             r = ask_reading("  master %s before, read %d/%d: type um (or Enter)" % (p, k + 1, masters))
             log("T1,%s,%s,%s,master,0,%s,,%s,%s," % (STAGE, run, p, r, stamp(), OPERATOR))
@@ -628,6 +630,10 @@ def t2(run, strokes=3000, home_every=100, pause_every=300, spread=SPREAD, ret=RE
                         k):
                     return
             if _poll.poll(0) and sys.stdin.read(1) in ("p", "P"):   # not "pP": an empty read is in every string
+                nap(0.05)
+                while _poll.poll(0):            # drop the line end the terminal sends after the p (Thonny: CR LF)
+                    if not sys.stdin.read(1):
+                        break
                 if stop(wait_continue("paused at stroke %d: press the button to go on (or type q to stop for the "
                                       "day)" % k), k):
                     return
@@ -727,14 +733,17 @@ def main():
                 print("zero %.4f V (saved)" % I_ZERO_V)
             elif c == "warm":
                 warmup(int(f[0]) if f else 50, f[1] if len(f) > 1 else SPREAD, f[2] if len(f) > 2 else RETURN)
-            elif c == "t1":
-                t1(a[1], spread=f[0] if f else SPREAD, ret=f[1] if len(f) > 1 else RETURN)
-            elif c == "t1p":
-                t1(a[1], points=a[2].replace(",", " "), spread=f[0] if f else SPREAD,
-                   ret=f[1] if len(f) > 1 else RETURN, warm=0, dose="dose" in a[3:])
+            elif c == "t1":                    # the numbers after the run name only (MicroPython reads "E1" as 0)
+                g = nums(a[2:])
+                t1(a[1], spread=g[0] if g else SPREAD, ret=g[1] if len(g) > 1 else RETURN)
+            elif c == "t1p":                   # t1p RUN POINTS [SPREAD RETURN] [dose]
+                g = nums(a[3:])
+                t1(a[1], points=a[2].replace(",", " "), spread=g[0] if g else SPREAD,
+                   ret=g[1] if len(g) > 1 else RETURN, warm=0, dose="dose" in a[3:])
             elif c == "t2":
-                t2(a[1], strokes=int(f[0]) if f else 3000, start=int(f[1]) if len(f) > 1 else 1,
-                   pause_every=int(f[2]) if len(f) > 2 else 300, dose="nodose" not in a[2:])
+                g = nums(a[2:])
+                t2(a[1], strokes=int(g[0]) if g else 3000, start=int(g[1]) if len(g) > 1 else 1,
+                   pause_every=int(g[2]) if len(g) > 2 else 300, dose="nodose" not in a[2:])
             elif c == "every":
                 every(int(f[0]) if f else 60, f[1] if len(f) > 1 else 30.0)
             elif c == "vib":
