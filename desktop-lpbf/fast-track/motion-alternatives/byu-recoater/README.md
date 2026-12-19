@@ -214,7 +214,9 @@ check: [`out/fit_check.md`](out/fit_check.md).
   VF-4 for about 1.5-2.5 h (its estimate). The deck sits inside the box, so unused holes don't leak;
 - the well-block leads re-routed over the module's left end to their gland;
 - the vibration motor's cable re-routed over the back cover;
-- the Zaber, its shield MK-12 and its bracket out.
+- the Zaber, its shield MK-12 and its bracket out;
+- in ftctl's `config.py`, the recoater on the second step/direction axis and `return_speed` 40 mm/s, so a hit on the
+  fresh layer stays inside the crash limit (`out/requirements.md` §3).
 
 If the Zaber stays, the Ø40 hole gets the blank flange and the Ø12 hole a plug.
 
@@ -268,7 +270,8 @@ the no-brushes rule for FT-1 whichever stage carries it. It belongs to the hoppe
   - 416 plate sliding on the base plate: 0.0 µm/K in z, 1.6 µm/K sideways over 300 mm.
   - Bolted along its foot, as first drawn, it would be 1.0 µm/K in z, and up to 2.7 µm/K counting the deck under
     the base plate. The 0.0 assumes the Belleville washers let the plate slip in its slots; no test here checks it.
-  - The motor outside: the seal's 2-6.5 W per return stroke goes into the housing and the wall.
+  - The motor outside: the shaft seal's 0.8-2.5 W while turning at 40 mm/s (2.0-6.5 W at ftctl's 104 mm/s return)
+    goes into the housing and the wall.
 
 ## Cost and the $35,000 cap
 

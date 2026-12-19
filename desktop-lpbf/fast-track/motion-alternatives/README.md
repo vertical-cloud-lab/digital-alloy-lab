@@ -440,9 +440,10 @@ full answer is in [`byu-recoater/README.md`](byu-recoater/README.md).
     a 1:1 belt and a sealed stainless housing.
   - Crash: a magnetic kinematic breakaway under each bed's arm lets go at about 2.5-4 N along x at the blade
     (model; first estimated at 8-10 N). A hard hit then peaks at 8-15 N, inside the 20 N limit, if the return also
-    runs at 40 mm/s (22-40 N at ftctl's 104 mm/s; upper bounds). The hopper's vibration motor will open it at every dose (model: 19-36 N
-    turning at 133-183 Hz against 2.4-3.6 N held at the motor). T1b checks whether it comes back to the same height
-    after a dose, on the bench on Jan 8 and on the stage on Jan 13; if not, the arm gets bolted down, a redesign.
+    runs at 40 mm/s (22-40 N at ftctl's 104 mm/s; upper bounds).
+  - The hopper's vibration motor will open the breakaway at every dose (model: 19-36 N turning at 133-183 Hz against
+    2.4-3.6 N held at the motor). T1b checks whether it comes back to the same height after a dose, on the bench on
+    Jan 8 and on the stage on Jan 13; if not, the arm gets bolted down, a redesign.
   - Covers and purge: bent 304 covers, with a 1.5 L/min argon sweep through the covered pocket.
   - Fit: it fits in the X-LSM150B's place with 0 clashes on both beds
     ([`byu-recoater/out/fit_check.md`](byu-recoater/out/fit_check.md)).

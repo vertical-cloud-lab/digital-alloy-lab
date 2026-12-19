@@ -59,7 +59,8 @@ home and over-travel are inductive; the carriage is strapped to the box; the rai
    brushed (inference). That breaks the no-brushes rule, and graphite brushes wear fast in dry gas (published, GE
    patent). Flag it to the hopper's owner.
 5. **Use the 10 mm lead.** The two FKM shaft O-rings need 0.03-0.10 N·m (estimate), 6-19 % of the motor's 0.52 N·m.
-   On the 4 mm lead they turn 2.5 times faster: 5-16 W of seal heat on each return stroke instead of 2-6.5 W.
+   On the 4 mm lead they turn 2.5 times faster: at a 104 mm/s return, 5-16 W of seal heat instead of 2-6.5 W
+   (at the BYU stage's 40 mm/s return, 1.9-6.3 W instead of 0.8-2.5 W).
 6. **Lubricant:**
    - Krytox LVP on the O-rings (1 × 10⁻¹³ torr at 20 °C, published).
    - Krytox GPL 205 or Braycote 601EF as a thin film on the rails, screw and bearings.
