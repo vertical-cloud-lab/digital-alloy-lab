@@ -162,10 +162,10 @@ def main():
                              int(round(zero - k_um_n * load + r2.normal(0, 0.5))), "", "XX", SYN])
         if stage == "zaber":
             continue
-        for check, mean in (("release+x", 9.0), ("release-x", 8.6)):
-            rows += [["T1b", stage, run, check, k, "", "%.1f" % (mean + r2.normal(0, 0.6)), "", "", "XX", SYN]
+        for check, mean in (("release+x", 3.4), ("release-x", 3.2)):
+            rows += [["T1b", stage, run, check, k, "", "%.1f" % (mean + r2.normal(0, 0.3)), "", "", "XX", SYN]
                      for k in range(1, 6)]
-        rows += [["T1b", stage, run, "tip", k, "", "%.1f" % (3.8 + r2.normal(0, 0.2)), "", "", "XX", SYN]
+        rows += [["T1b", stage, run, "tip", k, "", "%.1f" % (3.4 + r2.normal(0, 0.2)), "", "", "XX", SYN]
                  for k in range(1, 4)]
         for k in range(1, 6):
             before = zero + r2.normal(0, 0.5)

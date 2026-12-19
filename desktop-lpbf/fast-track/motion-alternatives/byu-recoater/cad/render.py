@@ -229,8 +229,8 @@ def breakaway():
                      color=INK, loc="left")
     draw(axs[1], arm_, view=(-0.6, -1.0, -1.1), clip=(-40, 40, 30, 125, 20, 50))
     axs[1].set_title("The T3 arm's foot from below: three 440C balls, two 416 strikers", fontsize=8, color=INK, loc="left")
-    fig.suptitle("Magnetic kinematic breakaway: the arm lets go at about 8-10 N at the blade and drops back to the same "
-                 "place", fontsize=9, color=INK, x=0.02, ha="left")
+    fig.suptitle("Magnetic kinematic breakaway: the arm lets go at about 2.5-4 N along x at the blade (model) and drops "
+                 "back to the same place", fontsize=9, color=INK, x=0.02, ha="left")
     fig.savefig(OUT / "render_breakaway.png", bbox_inches="tight", facecolor="white")
     plt.close(fig)
 

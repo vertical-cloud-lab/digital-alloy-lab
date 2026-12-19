@@ -8,6 +8,6 @@ R6,Return speed,104 mm/s,capability,sets the layer time only,config.py return_sp
 R7,Stopping at the parks,±0.5 mm (T3 ±0.1 mm preferred),accuracy (loose),"dose position, overflow, the beam's keep-out",this PR's requirements.csv R7,estimate
 R8,Parking clear of the scan field,hopper parks as drawn; bracket behind the hopper (y > 37),fit,ft_checks beam checks,cad/ft_model.py,CAD
 R9,Spreading force,about 1.9 N; drive >= 10x,capability,DEM drag 0.4 N + 0.5 kg at 1 m/s2 + 1 N friction,this PR's requirements.csv R3,model + estimate
-R10,Crash limit at the blade,"<= 20 N, by a magnetic kinematic breakaway at 8-10 N, not by motor current",capability,BYU piston: 0.123 N·m per N on blocks rated 36.26 N·m; F = v sqrt(m_eff k) on a hard hit,pareto/byu-built/checks.md; requirements.py crash(),model + estimate
+R10,Crash limit at the blade,"<= 20 N, by a magnetic kinematic breakaway at about 2.5-4 N along x, not by motor current",capability,BYU piston: 0.123 N·m per N on blocks rated 36.26 N·m; F = v sqrt(m_eff k) on a hard hit,pareto/byu-built/checks.md; requirements.py crash(); fe/seat_statics.py,model + estimate
 R11,A 50 N hit,"no yield in the upright, arm or carriage",capability,the desktop-LPBF recoater's FE case,"desktop-lpbf/analysis/out/fea/fea.md case 4; fe/arm_fe.py (the BYU arm, seat jammed)",model
 R12,Box environment,"35-39 C with the fan, 71 C without; argon at +5-20 mbar; AlSi10Mg fines",environment,Sterling's argon and powder rules,analysis/out/fea/thermal.md; argon-review.md,model

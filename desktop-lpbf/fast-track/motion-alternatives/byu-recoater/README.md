@@ -83,7 +83,7 @@ From [`tests/README.md`](tests/README.md), which has the steps as a checklist. E
 |---|---|
 | T0, indicator floor | sigma ≤ 0.5 µm; for an indicator with 1 µm counts, all 20 readings on two adjacent digits |
 | T1, blade-height repeatability: 20 strokes at each of L, C, R (x = -45, 0, +45) and both ends of the cord | at every point: sigma ≤ 1.5 µm; every stroke within ±5 µm of the point's mean (goal ±3 µm); the last five strokes' mean within 2 µm of the first five's. Straightness is recorded and flagged over 30 µm, not gated |
-| T1b, the arm and the breakaway (BYU; the stiffness on both) | release along ±x between 5 and 20 N at the blade; tipping forward takes ≥ 2 N pulled down at the blade; 30 s of the hopper's vibration moves the blade ≤ 5 µm; every re-seat (after a release, or set back by hand) within ±5 µm of their mean. The blade's stiffness is recorded and flagged over 25 µm/N (model about 12 for the BYU T3 arm) |
+| T1b, the arm and the breakaway (BYU; the stiffness on both) | release along ±x between 2 and 20 N at the blade (model 2.5-4.2); tipping forward takes ≥ 2 N pulled down at the blade; 30 s of the hopper's vibration moves the blade ≤ 5 µm; every re-seat (after a release, or set back by hand) within ±5 µm of their mean. The blade's stiffness is recorded and flagged over 25 µm/N (model about 12 for the BYU T3 arm) |
 | T2, 3,000 strokes in AlSi10Mg (or the surrogate) | no CL42T alarm; every home edge within ±0.05 mm of the first homing; the spread current's median over the last 100 strokes ≤ 1.2 times the first 100's; then T1 passes again, with each point's height moved ≤ 5 µm |
 | T3, the box with the module (B) against FT-0's purge (A) | to 1000 ppm O₂: ≤ A + 1 min and ≤ 1.3 A; idle floor ≤ A + 50 ppm and < 500 ppm; O₂ rise in a 30 min hold ≤ 1.5 times A's; water at the end of the purge no higher than A's within the sensor's resolution |
 | Seal check (proposed) | the turning shaft's seal leaks ≤ 0.02 mbar·L/s more than a blank flange |
@@ -135,7 +135,9 @@ check: [`out/fit_check.md`](out/fit_check.md).
     ([`out/review_calcs.md`](out/review_calcs.md) F1/F2).
 - **Carriage MK-43:** one 6061 piece. Its top carries a magnetic kinematic seat:
   - three 440C balls in the arm's foot sit in three pairs of pins;
-  - two pot magnets set the release force, 8-10 N at the blade, tuned with 304 shims.
+  - two pot magnets hold it down, with 304 shims to set their gap;
+  - along x the arm lets go at about 2.5-4 N at the blade ([`out/seat_statics.md`](out/seat_statics.md), model).
+    The blade is 91.5 mm in front of an 11 mm seat, so the twist sets the release more than the magnets do.
   - Each bed keeps its own arm and hopper: MK-46 for the T3, MK-47 for the Ø40. Both keep the base arm's front end,
     so the hoppers bolt on as drawn.
   - In a crash the arm tips off the seat. It doesn't drive the blade into the plate.
@@ -294,10 +296,16 @@ scenario, with the refund and tax arithmetic, is in [`out/cost.md`](out/cost.md)
 - **FE covers only the arm and hopper.** CalculiX gives their stiffness and the 50 N hit, with bonded joints on a
   rigid seat (lower bounds on the compliance, as in the base FE). The rail plate's curl, the carriage and the
   blocks are hand calculations and beam models.
-- **The breakaway seat is a model.** Its six ball-on-pin contacts add about 3 µm/N at the blade (Hertz), and the
-  magnets hold the arm against about 4 N pulled down at the blade, from an estimated 46 N of pull at the 0.5 mm gap
-  (K&J rates each magnet 54 N on thick steel with no gap). T1b measures the release, the tip, the vibration hold, the
-  re-seat and the stiffness; shims under the magnets tune the first two together.
+- **The breakaway seat is a model, and it lets go lower than first drawn.**
+  - Statics of its six contacts ([`out/seat_statics.md`](out/seat_statics.md)) put the release along x at 2.5-4.2 N
+    at the blade, not the 8-10 N first estimated. More magnet pull barely raises it (3.4-5.8 N at K&J's full rating),
+    because the blade's 91.5 mm reach twists an 11 mm seat.
+  - That meets the 20 N crash limit easily. The risk runs the other way: while spreading, the seat holds 1.9 N more
+    at the blade, about 5 times the powder's 0.4 N of drag, and the hopper's vibration motor shakes it.
+  - It tips forward at 3.3 N pulled down at the blade, from an estimated 46 N of pull at the 0.5 mm gap (K&J rates
+    each magnet 54 N on thick steel with no gap). Its contacts add about 3 µm/N at the blade (Hertz).
+  - T1b measures all of it. If the seat slips, a 14 mm seat radius on a larger foot gives 3.4-5.3 N, or 5.3-8.9 N with
+    the magnets at full pull (model): a new foot and mount block, about 2-3 h in the shop.
 - **The screw kit's journals are unknown** until it arrives. The CAD adapts (`SCREW_EXTRA`), but the drawings of
   MK-40, MK-42b and MK-42d wait for the measurement.
 - **The ten new M5 holes in MK-01:** checked against the deck's DXF (`flat/out/dxf/MK-01.dxf` on the base branch).

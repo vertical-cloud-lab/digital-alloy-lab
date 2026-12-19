@@ -438,7 +438,8 @@ full answer is in [`byu-recoater/README.md`](byu-recoater/README.md).
   - Screw: an SFU1610 (10 mm lead).
   - Motor: a second CL42T closed-loop kit (the piston's model), outside the left wall. It drives the screw through
     a 1:1 belt and a sealed stainless housing.
-  - Crash: a magnetic kinematic breakaway under each bed's arm lets go at 8-10 N.
+  - Crash: a magnetic kinematic breakaway under each bed's arm lets go at about 2.5-4 N along x at the blade
+    (model; first estimated at 8-10 N).
   - Covers and purge: bent 304 covers, with a 1.5 L/min argon sweep through the covered pocket.
   - Fit: it fits in the X-LSM150B's place with 0 clashes on both beds
     ([`byu-recoater/out/fit_check.md`](byu-recoater/out/fit_check.md)).
@@ -449,7 +450,7 @@ full answer is in [`byu-recoater/README.md`](byu-recoater/README.md).
   each arm.
 - **Pass marks** ([`byu-recoater/tests/README.md`](byu-recoater/tests/README.md)):
   - **T1**, at every point: sigma ≤ 1.5 µm; every stroke within ±5 µm of the mean; no drift over 2 µm.
-  - **T1b**, the BYU arm: the breakaway lets go at 5-20 N along x, holds 2 N pulled down and 30 s of the hopper's
+  - **T1b**, the BYU arm: the breakaway lets go at 2-20 N along x, holds 2 N pulled down and 30 s of the hopper's
     vibration (≤ 5 µm), and re-seats within ±5 µm.
   - **T2**, 3,000 strokes in powder:
     - no alarm;

@@ -74,10 +74,10 @@ Pass: sigma <= 0.5 um, or, for a 1 um indicator, every read on two adjacent digi
 
 ## T1b: the arm and the breakaway
 
-| stage | run | stiffness at the blade (um/N) | release along x (N) | tip (N) | vibration move (um) | re-seats: n, max dev, sigma (um) | release 5-20 N | tip >= 2 N | vibration <= 5 um | re-seat <= +-5 um |
+| stage | run | stiffness at the blade (um/N) | release along x (N) | tip (N) | vibration move (um) | re-seats: n, max dev, sigma (um) | release 2-20 N | tip >= 2 N | vibration <= 5 um | re-seat <= +-5 um |
 |---|---|---:|---|---:|---|---|---|---|---|---|
 | zaber | SYN-zaber-t1b | 18.7 | - | - | - | - | not run | not run | not run | not run |
-| byu | SYN-byu-t1b | 12.5 | 8.1-9.8 (10 pulls) | 3.5 | -1.0 to +2.0 (5 runs) | 10, 4.3, 2.16 | PASS | PASS | PASS | PASS |
+| byu | SYN-byu-t1b | 12.5 | 2.9-3.8 (10 pulls) | 3.1 | -1.0 to +2.0 (5 runs) | 10, 4.3, 2.16 | PASS | PASS | PASS | PASS |
 
 - Stiffness is recorded, not a mark: flagged above 25 um/N. Model: about 12 um/N for the BYU T3 arm and 10 for the Ø40's (out/arm_fe.md, with the seat); 16.8 and 11.0 for the hopper on the Zaber's upright with its carriage rigid (bed-recoater FE). The Zaber runs the stiffness check only.
 

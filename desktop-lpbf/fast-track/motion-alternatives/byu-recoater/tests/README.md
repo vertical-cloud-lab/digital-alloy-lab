@@ -148,8 +148,10 @@ loads the two blocks as designed; one fix and a rerun by Fri Jan 15. Zaber: see 
 **Purpose:** T1 runs with no load on the blade, so it can't see the arm. T1b checks what the BYU arm adds: the
 magnetic kinematic seat must let go in a crash and only then, and come back to the same height. It also measures the
 blade's stiffness on each stage. Model ([`../out/requirements.md`](../out/requirements.md) §1, §3):
-- release along x at about 8-10 N at the blade (R10: at most 20 N);
-- the magnets hold the arm against tipping forward up to about 4 N pulled down at the blade (an estimated 46 N of
+- release along x at 2.5-4.2 N at the blade's middle ([`../out/seat_statics.md`](../out/seat_statics.md): the
+  onset without friction, and the most friction can hold). The blade is 91.5 mm in front of the 11 mm seat, so the
+  twist sets it. R10's crash limit is 20 N;
+- the magnets hold the arm against tipping forward up to 3.3-3.6 N pulled down at the blade (an estimated 46 N of
   pull at the 0.5 mm gap, 13.5 mm behind the front balls, against the hopper's weight 86 mm in front);
 - about 12 µm/N at the blade for the BYU T3 arm and 10 µm/N for the Ø40's: CalculiX on the arm held at the balls,
   plus about 3 µm/N for the seat's contacts (Hertz; [`../out/arm_fe.md`](../out/arm_fe.md)). On the Zaber, 16.8 and
@@ -157,8 +159,8 @@ blade's stiffness on each stage. Model ([`../out/requirements.md`](../out/requir
   unknown.
 
 **Equipment:** T1's indicator, stand and target. Two slotted masses, 100 g and 200 g, on a wire hook (a lab balance
-set). A push-pull force gauge or a digital luggage scale that reads 0.1 N, up to at least 30 N: borrow one (not in
-the BOM; a luggage scale is about $15-20, estimate). The hopper's vibration motor on its 12 V supply.
+set). A push-pull force gauge or a spring scale that reads 0.1 N, up to at least 10 N: borrow one (not in the BOM;
+a 10 N spring scale is about $15-30, estimate). The hopper's vibration motor on its 12 V supply.
 
 **Steps (T3 arm, MK-46; repeat the release and re-seat on the Ø40 arm, MK-47, if time allows):**
 - [ ] Row in `runs.csv` (run `byu-t1b` or `zaber-t1b`, test `T1b`). Stage stopped at x = 0, the tip under the target
@@ -179,7 +181,8 @@ the BOM; a luggage scale is about $15-20, estimate). The hopper's vibration moto
 - [ ] Run `analyze.py`.
 
 **Pass (BYU):**
-- [ ] every release along ±x between 5 and 20 N (5 N is 2.5 times the 1.9 N spreading load; 20 N is the crash limit);
+- [ ] every release along ±x between 2 and 20 N (2 N is 5 times the powder's 0.4 N of drag; 20 N is the crash
+      limit; model 2.5-4.2 N);
 - [ ] tipping forward takes at least 2 N pulled down at the blade;
 - [ ] each 30 s of vibration moves the blade by at most 5 µm (T1's stroke mark);
 - [ ] every re-seat within ±5 µm of the re-seats' mean.
@@ -187,9 +190,10 @@ the BOM; a luggage scale is about $15-20, estimate). The hopper's vibration moto
   predicted scatter passes the top of the budget (`analyze.py` reports it).
 
 **Time:** 45 min on the BYU stage, 15 min on the Zaber (estimate).
-**If it fails:** the release force and the tipping margin both rise with the magnets' pull. Thinner 304 shims under
-the magnets close the gap and raise both; thicker shims lower both. Change them and rerun T1b (15 min). If no shim
-gives both marks, the magnets need to move back from the front balls: a new foot (MK-46) and mount block, about 2 h of
+**If it fails:** thinner 304 shims under the magnets close the gap and raise the pull. That raises the tipping
+margin a lot and the release along x only a little (model). Change them and rerun T1b (15 min). A release under 2 N,
+or a seat that moves under the vibration, needs a larger seat: a 14 mm radius gives 3.4-5.3 N, or 5.3-8.9 N with the
+magnets at full pull (model). That is a new foot (MK-46) and mount block, about 2-3 h of
 shop time. A re-seat out of the mark: clean the balls and pins, check the pins are pressed home, rerun.
 
 ## T2: endurance in powder (BYU stage only)

@@ -267,9 +267,11 @@ def main():
         w(f"| {nm} | {lead:g} | {m:.1f} | {v:.3f} | {F:.0f} |")
     w("")
     w("- So the BYU design caps a crash mechanically: the arm sits on the carriage bracket through a **magnetic kinematic")
-    w("  mount** (three balls in V-grooves, two NdFeB magnets) that lets go at about 8-10 N at the blade and drops back")
-    w("  to the same place within a few µm. The CL42T's position-error alarm then stops the motor. The same mount makes")
-    w("  hopper swaps repeatable.")
+    w("  mount** (three balls in V-grooves, two NdFeB magnets) that lets go at about 2.5-4 N along x at the blade and")
+    w("  drops back to the same place within a few µm (`out/seat_statics.md`, model: the blade is 91.5 mm in front of an")
+    w("  11 mm seat, so the twist sets the release). The CL42T's position-error alarm then stops the motor. The same mount")
+    w("  makes hopper swaps repeatable. While spreading, the seat still holds 1.9 N more at the blade, about 5 times the")
+    w("  powder's drag (frictionless, model).")
     w("- The used X-LSM150A's fine lead makes its effective mass larger still; its run current alone doesn't cap a hard")
     w("  crash either (model, with its rotor inertia estimated).")
     w("- **A 50 N hit** (the desktop-LPBF recoater's FE case) with the seat jammed: on the T3 arm's 16 x 8 mm bar, about")
@@ -301,9 +303,9 @@ def main():
          "ft_checks beam checks", "cad/ft_model.py", "CAD"),
         ("R9", "Spreading force", "about 1.9 N; drive >= 10x", "capability", "DEM drag 0.4 N + 0.5 kg at 1 m/s2 + 1 N friction",
          "this PR's requirements.csv R3", "model + estimate"),
-        ("R10", "Crash limit at the blade", "<= 20 N, by a magnetic kinematic breakaway at 8-10 N, not by motor current",
+        ("R10", "Crash limit at the blade", "<= 20 N, by a magnetic kinematic breakaway at about 2.5-4 N along x, not by motor current",
          "capability", "BYU piston: 0.123 N·m per N on blocks rated 36.26 N·m; F = v sqrt(m_eff k) on a hard hit",
-         "pareto/byu-built/checks.md; requirements.py crash()", "model + estimate"),
+         "pareto/byu-built/checks.md; requirements.py crash(); fe/seat_statics.py", "model + estimate"),
         ("R11", "A 50 N hit", "no yield in the upright, arm or carriage", "capability", "the desktop-LPBF recoater's FE case",
          "desktop-lpbf/analysis/out/fea/fea.md case 4; fe/arm_fe.py (the BYU arm, seat jammed)", "model"),
         ("R12", "Box environment", "35-39 C with the fan, 71 C without; argon at +5-20 mbar; AlSi10Mg fines", "environment",

@@ -109,9 +109,11 @@ What that gives over a 20 mm build (667 layers), with the BYU piston's step erro
 | BYU with the breakaway (hopper and arm only) | 10 | 0.5 | 0.040 | 8 |
 
 - So the BYU design caps a crash mechanically: the arm sits on the carriage bracket through a **magnetic kinematic
-  mount** (three balls in V-grooves, two NdFeB magnets) that lets go at about 8-10 N at the blade and drops back
-  to the same place within a few µm. The CL42T's position-error alarm then stops the motor. The same mount makes
-  hopper swaps repeatable.
+  mount** (three balls in V-grooves, two NdFeB magnets) that lets go at about 2.5-4 N along x at the blade and
+  drops back to the same place within a few µm (`out/seat_statics.md`, model: the blade is 91.5 mm in front of an
+  11 mm seat, so the twist sets the release). The CL42T's position-error alarm then stops the motor. The same mount
+  makes hopper swaps repeatable. While spreading, the seat still holds 1.9 N more at the blade, about 5 times the
+  powder's drag (frictionless, model).
 - The used X-LSM150A's fine lead makes its effective mass larger still; its run current alone doesn't cap a hard
   crash either (model, with its rotor inertia estimated).
 - **A 50 N hit** (the desktop-LPBF recoater's FE case) with the seat jammed: on the T3 arm's 16 x 8 mm bar, about
