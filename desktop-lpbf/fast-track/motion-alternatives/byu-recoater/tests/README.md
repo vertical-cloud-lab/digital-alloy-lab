@@ -236,10 +236,11 @@ the pins are pressed home, rerun.
 
 **A dosing run out of T1's marks** can't be fixed by pull or seat size (model: even 300 N holds only 5.6-11 N at the
 motor). Try the vibrator at a lower voltage and rerun, if the hopper still doses (its force falls with the speed
-squared). Otherwise give up the breakaway: a new arm (MK-46) with a flat foot bolted to the carriage, about 3 h in
-the shop (estimate; bolting the present foot down would crush the balls into the pins). A hard hit then peaks at
-about 36 N, but the motor pushes on until the CL42T's position-error alarm trips, so that limit must be set tight
-and tested. A bolted arm is a redesign: keep the Zaber.
+squared). Otherwise give up the breakaway: new arms (MK-46 and MK-47) with flat feet bolted to the carriage, about
+3.5 h in the shop (estimate; bolting the present feet down would crush the balls into the pins). A hard hit then
+peaks at 39-71 N at 40 mm/s on the T3 and Ø40 arms ([`../out/requirements.md`](../out/requirements.md) §3, model,
+upper bounds), past the 20 N limit, and the motor pushes on until the CL42T's position-error alarm trips, so that
+limit must be set tight and tested. A bolted arm is a redesign: keep the Zaber.
 
 ## T2: endurance in powder (BYU stage only)
 
@@ -301,7 +302,8 @@ return currents, alarm).
 - [ ] T1 after T2 passes, and each point's height (master-referenced) moved ≤ 5 µm.
 
 **Time:** about 5.3 s a stroke (model, from the speeds and 1,000 mm/s²), so 3,000 strokes take about 4.5 h, plus
-about 1.5 h of pauses. **If it fails:** an alarm: read the CL42T's LED code. An edge out of tolerance: check the
+about 1.5 h of pauses. The bench returns at ftctl's 104 mm/s, harder on the stage than the 40 mm/s a BYU build would
+use (requirements R6, for the crash limit), and quicker. **If it fails:** an alarm: read the CL42T's LED code. An edge out of tolerance: check the
 couplings' set screws and the nut. Rising current: powder in the blocks or nut; inspect the wipers and covers. One fix
 and a 1,000-stroke rerun if it fits before Jan 19; otherwise keep the Zaber.
 

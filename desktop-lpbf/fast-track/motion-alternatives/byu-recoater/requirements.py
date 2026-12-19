@@ -122,24 +122,52 @@ def thermal():
     return byu * 1e3, zab * 1e3            # µm/K
 
 
+# Stiffness along x at the blade's middle, FE with the seat or the upright's foot held rigid (lower bounds on the
+# compliance, so the forces below are upper bounds): the BYU arms (out/arm_fe_t3.json, out/arm_fe_d40.json, load_x)
+# and the base's upright on the Zaber (pareto/bed-recoater/sim/fea/out/blade_t3.json, blade_d40.json, load_x).
+ARM_X_UM_PER_N = {"T3": 11.48, "Ø40": 3.38}
+UPRIGHT_X_UM_PER_N = {"T3": 18.99, "Ø40": 6.41}
+SPREAD_V, RETURN_V, ZABER_TOP_V = 0.040, 0.104, 0.026   # m/s: config.py spread_speed, return_speed; the X-LSM150A's top
+ACCEL = 1.0                                             # m/s2 (bench_stroke.py, 1000 mm/s2)
+T3_RETURN_MM = 140.5                                    # the T3 parks, right to left (config.py PARKS)
+CORNER_SS_50N = {"T3": 142.7, "Ø40": 168.1}             # MPa, the 304 hopper corner's peak at a 50 N hit (out/arm_fe.md)
+SS_YIELD = 205.0                                        # MPa, 304 annealed, minimum
+
+
 def crash():
-    """Peak force on a hard crash at the blade: F = v sqrt(m_eff k) (an undamped mass on the arm's spring), model."""
-    k_arm = 1.0 / 13.3e-6                  # N/m: 11-17 µm/N at the blade (this PR's R6), mid
+    """Peak force on a hard hit at the blade, F = v sqrt(m_eff k): the moving mass on the arm's spring along x, model.
+
+    A rigid obstacle, no damping, and the silicone cord (which a low curl meets first) left out, so upper bounds.
+    Rows: (stage, lead mm, m_eff kg, spread m/s, F T3, F Ø40, return m/s, F T3, F Ø40)."""
     two_pi = 2 * math.pi
+
+    def hit(v, m, comp):
+        return [v * math.sqrt(m / (comp[b] * 1e-6)) for b in ("T3", "Ø40")]
+
     rows = []
-    # BYU: closed-loop NEMA 17 rotor 68 g·cm2 (estimate), SFU1610 x 300 mm screw (steel), couplings and seal shaft
+    # BYU, the seat jammed: closed-loop NEMA 17 rotor 68 g·cm2 (estimate), the screw (steel), couplings and seal shaft
     j_rot, j_scr, j_cpl = 68e-7, math.pi * 7850 * 0.30 * 0.016 ** 4 / 32, 2.0e-6
-    for lead, nm in ((0.010, "BYU, SFU1610, 10 mm lead"), (0.004, "BYU, SFU1204, 4 mm lead")):
+    for lead, nm in ((0.010, "BYU, SFU1610, 10 mm lead, seat jammed"), (0.004, "BYU, SFU1204, 4 mm lead, seat jammed")):
         j = j_rot + (j_scr * (0.012 / 0.016) ** 4 if lead == 0.004 else j_scr) + j_cpl
         m = j * (two_pi / lead) ** 2 + 1.3              # + carriage, bracket and hopper (estimate)
-        rows.append((nm, lead * 1000, m, 0.040, 0.040 * math.sqrt(m * k_arm)))
-    # used X-LSM150A: 0.6096 mm lead, its own small stepper 2-9 g·cm2 (estimate; Zaber doesn't publish it)
+        rows.append((nm, lead * 1000, m, SPREAD_V, *hit(SPREAD_V, m, ARM_X_UM_PER_N),
+                     RETURN_V, *hit(RETURN_V, m, ARM_X_UM_PER_N)))
+    # BYU with the magnetic kinematic breakaway: only the hopper and arm (0.5 kg) hit before the seat lets go
+    rows.append(("BYU with the breakaway (hopper and arm only)", 10.0, 0.5, SPREAD_V, *hit(SPREAD_V, 0.5, ARM_X_UM_PER_N),
+                 RETURN_V, *hit(RETURN_V, 0.5, ARM_X_UM_PER_N)))
+    # used X-LSM150A: 0.6096 mm lead, its own small stepper 2-9 g·cm2 (estimate; Zaber doesn't publish it); the base's
+    # upright; both strokes at its top speed
     for j, tag in ((2e-7, "low"), (9e-7, "high")):
         m = j * (two_pi / 0.0006096) ** 2 + 0.8
-        rows.append((f"used X-LSM150A ({tag} rotor estimate)", 0.6096, m, 0.026, 0.026 * math.sqrt(m * k_arm)))
-    # BYU with the magnetic kinematic breakaway: only the hopper and arm (0.5 kg) hit before the mount lets go
-    rows.append(("BYU with the breakaway (hopper and arm only)", 10.0, 0.5, 0.040, 0.040 * math.sqrt(0.5 * k_arm)))
+        f = hit(ZABER_TOP_V, m, UPRIGHT_X_UM_PER_N)
+        rows.append((f"used X-LSM150A ({tag} rotor estimate), the base's upright", 0.6096, m, ZABER_TOP_V, *f,
+                     ZABER_TOP_V, *f))
     return rows
+
+
+def return_time(v):
+    """Seconds for the T3 return, park to park, at speed v (m/s) with ACCEL (trapezoid)."""
+    return T3_RETURN_MM / 1000 / v + v / ACCEL
 
 
 def main():
@@ -240,7 +268,8 @@ def main():
     w("  (66.6 mm). Keep the Zaber's 152.4 mm (carriage center -69.95 to +82.45), so ftctl's offset of 69.95 mm and the")
     w("  parks stay as they are, with home and over-travel switches just outside it.")
     w("- **Speed:** 40 mm/s steady over the plate, the powder studies' speed (`config.py spread_speed`); the cord reaches")
-    w("  the T3 plate 25 mm after the left park, and at 1000 mm/s2 the stage is at speed in 0.8 mm. Return 104 mm/s.")
+    w("  the T3 plate 25 mm after the left park, and at 1000 mm/s2 the stage is at speed in 0.8 mm. Return 40 mm/s on")
+    w("  the BYU stage, not ftctl's 104, so a hit on the fresh layer stays inside the crash limit (§3).")
     w("  The used X-LSM150A tops out at 26 mm/s (Zaber's page, this PR's round 3).")
     w("- **Velocity ripple:** within ±5 % over the plate (estimate; a closed-loop stepper on a 10 mm lead runs 4 rev/s")
     w("  while spreading, far from the low-speed resonance of a NEMA 17).")
@@ -263,28 +292,54 @@ def main():
     w("  20 N is also the thrust the bed-recoater run asked of the Zaber.")
     w("- **A motor current can't hold that limit on a ball screw (model).** In a hard crash the stored momentum hits")
     w("  before the current matters: F = v sqrt(m_eff k), with the motor's and screw's inertia reflected through the lead")
-    w("  and k the arm's stiffness at the blade (11-17 µm/N):")
+    w("  and k the stiffness along x at the blade (FE with the seat held rigid: the BYU arms %.1f µm/N on the T3 and %.1f"
+      % (ARM_X_UM_PER_N["T3"], ARM_X_UM_PER_N["Ø40"]))
+    w("  on the Ø40; the base's upright on the Zaber %.1f and %.1f). These are upper bounds: a rigid obstacle, no damping,"
+      % (UPRIGHT_X_UM_PER_N["T3"], UPRIGHT_X_UM_PER_N["Ø40"]))
+    w("  and the silicone cord, which a low curl meets first, left out. **The return is the stroke to size for:** it is")
+    w("  the faster one, and it passes over the freshly scanned layer before the plate steps down (`supervisor.py`), so")
+    w("  a curl from that layer meets the blade there first.")
     w("")
-    w("| stage | lead (mm) | effective mass (kg) | speed (m/s) | peak force on a hard hit (N) |")
-    w("|---|---:|---:|---:|---:|")
-    for nm, lead, m, v, F in cr:
-        w(f"| {nm} | {lead:g} | {m:.1f} | {v:.3f} | {F:.0f} |")
+    w("| stage | lead (mm) | effective mass (kg) | spread (mm/s) | T3 arm (N) | Ø40 arm (N) | return (mm/s) | T3 arm (N) | Ø40 arm (N) |")
+    w("|---|---:|---:|---:|---:|---:|---:|---:|---:|")
+    for nm, lead, m, vs, fs3, fs4, vr, fr3, fr4 in cr:
+        w(f"| {nm} | {lead:g} | {m:.1f} | {vs * 1000:.0f} | {fs3:.0f} | {fs4:.0f} | {vr * 1000:.0f} | {fr3:.0f} | {fr4:.0f} |")
     w("")
+    brk = next(r for r in cr if r[0].startswith("BYU with the breakaway"))
+    jam = cr[0]
+    zl, zh = cr[-2], cr[-1]
+    t104, t40, t26 = return_time(RETURN_V), return_time(SPREAD_V), return_time(ZABER_TOP_V)
     w("- So the BYU design caps a crash mechanically: the arm sits on the carriage bracket through a **magnetic kinematic")
     w("  mount** (three balls in V-grooves, two NdFeB magnets) that lets go at about 2.5-4 N along x at the blade and")
     w("  drops back to the same place within a few µm (`out/seat_statics.md`, model: the blade is 91.5 mm in front of an")
     w("  11 mm seat, so the twist sets the release). The CL42T's position-error alarm then stops the motor. The same mount")
     w("  makes hopper swaps repeatable. While spreading, the seat still holds 1.9 N more at the blade, about 5 times the")
     w("  powder's drag (frictionless, model).")
-    w("- The used X-LSM150A's fine lead makes its effective mass larger still; its run current alone doesn't cap a hard")
-    w("  crash either (model, with its rotor inertia estimated).")
+    w(f"- **Even with the breakaway, the hopper and arm alone** peak at {brk[4]:.0f}-{brk[5]:.0f} N on the spread but"
+      f" {brk[7]:.0f}-{brk[8]:.0f} N on a")
+    w("  return at 104 mm/s (T3 and Ø40 arms, the table). **So on the BYU stage the return runs at 40 mm/s too** (ftctl's")
+    w(f"  `return_speed`, a setting): the T3 return then takes {t40:.1f} s, not {t104:.1f} s, about {t40 - t104:.1f} s more a layer"
+      f" and still {t26 - t40:.1f} s")
+    w(f"  less than the used X-LSM150A's {t26:.1f} s at its 26 mm/s top (model, 1000 mm/s2). That keeps both strokes inside 20 N.")
+    w(f"- The used X-LSM150A's fine lead makes its effective mass larger still: {zl[4]:.0f}-{zh[4]:.0f} N on the T3 and"
+      f" {zl[5]:.0f}-{zh[5]:.0f} N on the Ø40,")
+    w("  both strokes at its 26 mm/s top, with no breakaway on the base's upright. Its run current alone doesn't cap a")
+    w("  hard crash either (model, with its rotor inertia estimated).")
+    y3, y4 = (50.0 * SS_YIELD / CORNER_SS_50N[b] for b in ("T3", "Ø40"))
     w("- **A 50 N hit** (the desktop-LPBF recoater's FE case) with the seat jammed: on the T3 arm's 16 x 8 mm bar, about")
     w("  18 MPa in torsion and up to 15 MPa in bending, about 35 MPa combined, against 6061-T6's 276 MPa yield (a factor")
     w("  of about 8), and about 5 N·m on the MGN12H blocks (hand calc, `README.md`, Checks). CalculiX on the arm and")
     w("  hopper with the seat held rigid agrees away from the joints (99.9th percentile 36-45 MPa in the 6061); the")
     w("  peaks are at the sharp corner where the arm meets the hopper's end wall, 78-123 MPa in the 6061 and 143-168 MPa")
-    w("  in the 304 sheet, against its 205 MPa (annealed, minimum). Nothing yields; the hopper, the same on both stages,")
-    w("  is the closest (`out/arm_fe.md`, model).")
+    w("  in the 304 sheet, against its 205 MPa (annealed, minimum). Nothing yields at 50 N; the hopper, the same on both")
+    w("  stages, is the closest (`out/arm_fe.md`, model).")
+    w(f"- **A jammed seat (or T1b's bolted-arm fallback) hits harder:** {jam[4]:.0f}-{jam[5]:.0f} N at 40 mm/s and"
+      f" {jam[7]:.0f}-{jam[8]:.0f} N at 104 mm/s")
+    w(f"  (the table). Scaled linearly, the 304 corner's peak reaches its yield at about {y3:.0f} N on the T3 arm and {y4:.0f} N")
+    w("  on the Ø40's, so a jammed hit at 104 mm/s would yield it locally, and one at 40 mm/s on the Ø40 is at the edge.")
+    w("  That peak sits at a sharp corner in a linear model, so it is mesh-sensitive and a small plastic zone, not a")
+    w("  failure; a fillet or the real riveted joint would ease it. One more reason to keep the breakaway and the slower")
+    w("  return.")
     w("")
     (OUT / "requirements.md").write_text("\n".join(lines) + "\n")
 
@@ -300,15 +355,17 @@ def main():
          "T3 parks -64.0 / +76.5; Ø40 -31.1 / +35.5; ftctl offset 69.95 kept", "config.py PARKS, recoater_offset_mm", "design"),
         ("R5", "Spread speed", ">= 40 mm/s steady over the plate, ripple within ±5 %", "capability",
          "the powder studies' speed; the used X-LSM150A tops out at 26 mm/s", "config.py spread_speed", "design + estimate"),
-        ("R6", "Return speed", "104 mm/s", "capability", "sets the layer time only", "config.py return_speed", "design"),
+        ("R6", "Return speed", "40 mm/s on the BYU stage (ftctl's 104 mm/s would break R10 on a hit); the used X-LSM150A's top is 26 mm/s",
+         "capability", "the return passes the fresh layer before the plate steps; at 40 mm/s the T3 return takes about 2.1 s more a layer",
+         "config.py return_speed; supervisor.py; requirements.py crash()", "design + model"),
         ("R7", "Stopping at the parks", "±0.5 mm (T3 ±0.1 mm preferred)", "accuracy (loose)",
          "dose position, overflow, the beam's keep-out", "this PR's requirements.csv R7", "estimate"),
         ("R8", "Parking clear of the scan field", "hopper parks as drawn; bracket behind the hopper (y > 37)", "fit",
          "ft_checks beam checks", "cad/ft_model.py", "CAD"),
         ("R9", "Spreading force", "about 1.9 N; drive >= 10x", "capability", "DEM drag 0.4 N + 0.5 kg at 1 m/s2 + 1 N friction",
          "this PR's requirements.csv R3", "model + estimate"),
-        ("R10", "Crash limit at the blade", "<= 20 N, by a magnetic kinematic breakaway at about 2.5-4 N along x, not by motor current",
-         "capability", "BYU piston: 0.123 N·m per N on blocks rated 36.26 N·m; F = v sqrt(m_eff k) on a hard hit",
+        ("R10", "Crash limit at the blade", "<= 20 N, by a magnetic kinematic breakaway at about 2.5-4 N along x, not by motor current, with the return at 40 mm/s",
+         "capability", "BYU piston: 0.123 N·m per N on blocks rated 36.26 N·m; F = v sqrt(m_eff k) on a hard hit, upper bound: 8-15 N at 40 mm/s, 22-40 N at 104 mm/s",
          "pareto/byu-built/checks.md; requirements.py crash(); fe/seat_statics.py", "model + estimate"),
         ("R11", "A 50 N hit", "no yield in the upright, arm or carriage", "capability", "the desktop-LPBF recoater's FE case",
          "desktop-lpbf/analysis/out/fea/fea.md case 4; fe/arm_fe.py (the BYU arm, seat jammed)", "model"),

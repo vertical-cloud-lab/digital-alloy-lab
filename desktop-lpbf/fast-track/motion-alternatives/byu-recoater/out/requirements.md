@@ -80,7 +80,8 @@ What that gives over a 20 mm build (667 layers), with the BYU piston's step erro
   (66.6 mm). Keep the Zaber's 152.4 mm (carriage center -69.95 to +82.45), so ftctl's offset of 69.95 mm and the
   parks stay as they are, with home and over-travel switches just outside it.
 - **Speed:** 40 mm/s steady over the plate, the powder studies' speed (`config.py spread_speed`); the cord reaches
-  the T3 plate 25 mm after the left park, and at 1000 mm/s2 the stage is at speed in 0.8 mm. Return 104 mm/s.
+  the T3 plate 25 mm after the left park, and at 1000 mm/s2 the stage is at speed in 0.8 mm. Return 40 mm/s on
+  the BYU stage, not ftctl's 104, so a hit on the fresh layer stays inside the crash limit (§3).
   The used X-LSM150A tops out at 26 mm/s (Zaber's page, this PR's round 3).
 - **Velocity ripple:** within ±5 % over the plate (estimate; a closed-loop stepper on a 10 mm lead runs 4 rev/s
   while spreading, far from the low-speed resonance of a NEMA 17).
@@ -102,15 +103,19 @@ What that gives over a 20 mm build (667 layers), with the BYU piston's step erro
   20 N is also the thrust the bed-recoater run asked of the Zaber.
 - **A motor current can't hold that limit on a ball screw (model).** In a hard crash the stored momentum hits
   before the current matters: F = v sqrt(m_eff k), with the motor's and screw's inertia reflected through the lead
-  and k the arm's stiffness at the blade (11-17 µm/N):
+  and k the stiffness along x at the blade (FE with the seat held rigid: the BYU arms 11.5 µm/N on the T3 and 3.4
+  on the Ø40; the base's upright on the Zaber 19.0 and 6.4). These are upper bounds: a rigid obstacle, no damping,
+  and the silicone cord, which a low curl meets first, left out. **The return is the stroke to size for:** it is
+  the faster one, and it passes over the freshly scanned layer before the plate steps down (`supervisor.py`), so
+  a curl from that layer meets the blade there first.
 
-| stage | lead (mm) | effective mass (kg) | speed (m/s) | peak force on a hard hit (N) |
-|---|---:|---:|---:|---:|
-| BYU, SFU1610, 10 mm lead | 10 | 10.8 | 0.040 | 36 |
-| BYU, SFU1204, 4 mm lead | 4 | 34.8 | 0.040 | 65 |
-| used X-LSM150A (low rotor estimate) | 0.6096 | 22.0 | 0.026 | 33 |
-| used X-LSM150A (high rotor estimate) | 0.6096 | 96.4 | 0.026 | 70 |
-| BYU with the breakaway (hopper and arm only) | 10 | 0.5 | 0.040 | 8 |
+| stage | lead (mm) | effective mass (kg) | spread (mm/s) | T3 arm (N) | Ø40 arm (N) | return (mm/s) | T3 arm (N) | Ø40 arm (N) |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| BYU, SFU1610, 10 mm lead, seat jammed | 10 | 10.8 | 40 | 39 | 71 | 104 | 101 | 186 |
+| BYU, SFU1204, 4 mm lead, seat jammed | 4 | 34.8 | 40 | 70 | 128 | 104 | 181 | 334 |
+| BYU with the breakaway (hopper and arm only) | 10 | 0.5 | 40 | 8 | 15 | 104 | 22 | 40 |
+| used X-LSM150A (low rotor estimate), the base's upright | 0.6096 | 22.0 | 26 | 28 | 48 | 26 | 28 | 48 |
+| used X-LSM150A (high rotor estimate), the base's upright | 0.6096 | 96.4 | 26 | 59 | 101 | 26 | 59 | 101 |
 
 - So the BYU design caps a crash mechanically: the arm sits on the carriage bracket through a **magnetic kinematic
   mount** (three balls in V-grooves, two NdFeB magnets) that lets go at about 2.5-4 N along x at the blade and
@@ -118,13 +123,24 @@ What that gives over a 20 mm build (667 layers), with the BYU piston's step erro
   11 mm seat, so the twist sets the release). The CL42T's position-error alarm then stops the motor. The same mount
   makes hopper swaps repeatable. While spreading, the seat still holds 1.9 N more at the blade, about 5 times the
   powder's drag (frictionless, model).
-- The used X-LSM150A's fine lead makes its effective mass larger still; its run current alone doesn't cap a hard
-  crash either (model, with its rotor inertia estimated).
+- **Even with the breakaway, the hopper and arm alone** peak at 8-15 N on the spread but 22-40 N on a
+  return at 104 mm/s (T3 and Ø40 arms, the table). **So on the BYU stage the return runs at 40 mm/s too** (ftctl's
+  `return_speed`, a setting): the T3 return then takes 3.6 s, not 1.5 s, about 2.1 s more a layer and still 1.9 s
+  less than the used X-LSM150A's 5.4 s at its 26 mm/s top (model, 1000 mm/s2). That keeps both strokes inside 20 N.
+- The used X-LSM150A's fine lead makes its effective mass larger still: 28-59 N on the T3 and 48-101 N on the Ø40,
+  both strokes at its 26 mm/s top, with no breakaway on the base's upright. Its run current alone doesn't cap a
+  hard crash either (model, with its rotor inertia estimated).
 - **A 50 N hit** (the desktop-LPBF recoater's FE case) with the seat jammed: on the T3 arm's 16 x 8 mm bar, about
   18 MPa in torsion and up to 15 MPa in bending, about 35 MPa combined, against 6061-T6's 276 MPa yield (a factor
   of about 8), and about 5 N·m on the MGN12H blocks (hand calc, `README.md`, Checks). CalculiX on the arm and
   hopper with the seat held rigid agrees away from the joints (99.9th percentile 36-45 MPa in the 6061); the
   peaks are at the sharp corner where the arm meets the hopper's end wall, 78-123 MPa in the 6061 and 143-168 MPa
-  in the 304 sheet, against its 205 MPa (annealed, minimum). Nothing yields; the hopper, the same on both stages,
-  is the closest (`out/arm_fe.md`, model).
+  in the 304 sheet, against its 205 MPa (annealed, minimum). Nothing yields at 50 N; the hopper, the same on both
+  stages, is the closest (`out/arm_fe.md`, model).
+- **A jammed seat (or T1b's bolted-arm fallback) hits harder:** 39-71 N at 40 mm/s and 101-186 N at 104 mm/s
+  (the table). Scaled linearly, the 304 corner's peak reaches its yield at about 72 N on the T3 arm and 61 N
+  on the Ø40's, so a jammed hit at 104 mm/s would yield it locally, and one at 40 mm/s on the Ø40 is at the edge.
+  That peak sits at a sharp corner in a linear model, so it is mesh-sensitive and a small plastic zone, not a
+  failure; a fillet or the real riveted joint would ease it. One more reason to keep the breakaway and the slower
+  return.
 

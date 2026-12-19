@@ -52,8 +52,10 @@ Jan 20.
     runs on both, and T1b measures each arm's stiffness.
   - Not counted: the BYU seat's re-seat after each dose (below), which no model gives.
 - **Its crash breakaway lets go lower than first drawn:** 2.5-4 N along x at the blade, not 8-10 N
-  ([`out/seat_statics.md`](out/seat_statics.md), model). That protects the stage with room to spare, and while
-  spreading the seat still holds about 5 times the powder's drag.
+  ([`out/seat_statics.md`](out/seat_statics.md), model), and while spreading the seat still holds about 5 times the
+  powder's drag. A hit then peaks at 8-15 N, inside the 20 N limit, if the return also runs at 40 mm/s. At ftctl's
+  104 mm/s the hopper and arm alone could reach 22-40 N on the fresh layer ([`out/requirements.md`](out/requirements.md)
+  §3, upper bounds).
 - **But the hopper's vibration motor will knock it loose at every dose** (same file, model). The motor's unbalance
   turns 19-36 N at 133-183 Hz; the seat holds 2.4-3.6 N at the motor, and the arm on its seat has modes in that band,
   so nothing isolates it. More magnet pull or a bigger seat can't close that gap. The vibrator stops before the
@@ -232,9 +234,14 @@ the no-brushes rule for FT-1 whichever stage carries it. It belongs to the hoppe
   - for both beds and both screws, and with the longer screw;
   - the drive outside the wall clears the gantry's brace pivot and back upright.
 - **Crash, model ([`out/requirements.md`](out/requirements.md) §3):**
-  - A hard hit at the return speed peaks at F = v·√(m·k). That is about 36 N with the BYU stage's 10 mm lead, 33-70 N
-    for the X-LSM150A, and about 8 N once the breakaway lets go.
-  - The crash limit is 20 N at the blade, set by the breakaway, not by motor current.
+  - A hard hit peaks at F = v·√(m·k), with k the arm's stiffness along x at the blade. These are upper bounds: a
+    rigid obstacle, no damping, and the silicone cord, which a low curl meets first, left out.
+  - With the seat jammed, the BYU stage's 10 mm lead gives 39-71 N at 40 mm/s and 101-186 N at 104 mm/s (T3 and
+    Ø40 arms). The X-LSM150A gives 28-101 N at its 26 mm/s top, with no breakaway.
+  - Once the breakaway lets go, only the hopper and arm hit: 8-15 N at 40 mm/s, but 22-40 N at ftctl's 104 mm/s
+    return, which passes over the fresh layer before the plate steps down. So the BYU stage returns at 40 mm/s too
+    (a setting: about 2.1 s more a layer, still about 1.9 s quicker than the used Zaber).
+  - The crash limit is then 20 N at the blade on both strokes, set by the breakaway, not by motor current.
 - **A 50 N hit with the seat jammed (hand calc, this README, and CalculiX):**
   - Load: 50 N in x at the blade, 91 mm below the T3 arm's center line. That twists the arm by 4.6 N·m, and bends
     it by up to 5 N·m where the gusset ends (y 63), for a hit at the blade's far end.
@@ -247,6 +254,10 @@ the no-brushes rule for FT-1 whichever stage carries it. It belongs to the hoppe
     meets the hopper's end wall: 78-123 MPa in the 6061, and 143-168 MPa in the 304 sheet, which yields at about
     205 MPa (annealed, minimum). Nothing yields. The hopper, the same on both stages, comes closest, and a fillet
     or the real riveted joint would ease the corner.
+  - A jammed seat can hit harder than 50 N (above). Scaled linearly, the 304 corner's peak reaches its yield at
+    about 72 N on the T3 arm and 61 N on the Ø40's. So a jammed hit at 104 mm/s would yield it locally, and one at
+    40 mm/s on the Ø40 is at the edge: a mesh-sensitive peak at a sharp corner, a small plastic zone rather than a
+    failure, and one more reason for the breakaway and the slower return.
   - The MGN12H blocks see about 5 N·m; HIWIN rates their static moments in the tens of N·m.
 - **Thermal ([`out/review_calcs.md`](out/review_calcs.md)):**
   - 416 plate sliding on the base plate: 0.0 µm/K in z, 1.6 µm/K sideways over 300 mm.
@@ -319,8 +330,9 @@ scenario, with the refund and tax arithmetic, is in [`out/cost.md`](out/cost.md)
   - Statics of its six contacts ([`out/seat_statics.md`](out/seat_statics.md)) put the release along x at 2.5-4.2 N
     at the blade, not the 8-10 N first estimated. More magnet pull barely raises it (3.4-5.8 N at K&J's full rating),
     because the blade's 91.5 mm reach twists an 11 mm seat.
-  - That meets the 20 N crash limit easily. The risk runs the other way: while spreading, the seat holds 1.9 N more
-    at the blade, about 5 times the powder's 0.4 N of drag, and the hopper's vibration motor shakes it.
+  - That meets the 20 N crash limit, with the return at 40 mm/s (Checks). The risk runs the other way: while
+    spreading, the seat holds 1.9 N more at the blade, about 5 times the powder's 0.4 N of drag, and the hopper's
+    vibration motor shakes it.
   - It tips forward at 3.3 N pulled down at the blade, from an estimated 46 N of pull at the 0.5 mm gap (K&J rates
     each magnet 54 N on thick steel with no gap). Its contacts add about 3 µm/N at the blade (Hertz).
   - The hopper's vibration motor will open it at every dose (model: 19-36 N turning at 133-183 Hz against
@@ -328,8 +340,9 @@ scenario, with the refund and tax arithmetic, is in [`out/cost.md`](out/cost.md)
     re-seat scatter joins every stroke's, which the precision budget doesn't count. The chatter also hammers the
     contacts; the pins are now hardened 52100 for that. T1b measures both: the dosing run, and the early bench check
     before and after 3,000 doses (T2 can't: with AlSi10Mg in air the brushed vibrator stays off). If the
-    dosing run fails, the fixes are a slower vibrator (if the hopper still doses) or a bolted arm, whose crash force
-    then rests on the CL42T's position-error alarm.
+    dosing run fails, the fixes are a slower vibrator (if the hopper still doses) or a bolted arm. A hard hit on a
+    bolted arm peaks at 39-71 N at 40 mm/s (model, upper bounds), and the CL42T's position-error alarm must then stop
+    the push.
   - A sturdier redesign, not drawn: carry the arm on a short slide along x (a mini rail) with a detent that lets go
     along x only, and turn the vibrator so its force turns in y-z. The rail then holds the blade's height through
     the vibration, and a crash slides the arm back without lifting the blade. It changes how the hopper shakes, so

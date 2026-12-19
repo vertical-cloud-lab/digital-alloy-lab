@@ -280,7 +280,8 @@ def main():
           f"{PULL_DRAWN:.0f} N of pull. The twist about z sets it, so more pull barely helps: "
           f"{rows[108.0]['x_on']:.1f}-{min(friction_hold(base_loads(108.0), BLADE['center'], d, P, N, 0.15) for d in ((1, 0, 0), (-1, 0, 0))):.1f} N "
           "even at the magnets' full rating.",
-          "- **The crash limit (20 N) holds with room to spare.** The risk runs the other way: the seat must hold "
+          "- **The crash limit (20 N) holds, with the return at 40 mm/s** (a hard hit peaks at 8-15 N, `out/requirements.md` "
+          "§3, model). The risk runs the other way: the seat must hold "
           f"while spreading, with {worst:.1f} N of margin against 0.4 N of drag, and against the vibration motor.",
           f"- **Tipping forward** takes {on['dn_on']:.1f} N pulled down at the blade (onset), and lifting it "
           f"{on['up_on']:.1f} N pushed up. The powder pushes up 0.2-0.8 N along the cord (bed-recoater FE note).",
@@ -360,7 +361,8 @@ def main():
           f"{(1.6 * PIN_YIELD['52100, Rockwell C52 min'][0] / hertz_p0(f0.max())) ** 3:.0f} times the drawn preload.",
           "- **If T1b's dosing run fails:** run the vibrator slower (its force falls with the speed squared, if the "
           "hopper still doses), or bolt the arm to the carriage and give up the breakaway. A hard hit then peaks at "
-          "about 36 N, inside the X-LSM150A's 33-70 N (`out/requirements.md` §3), but the motor pushes on, up to "
+          "39-71 N at 40 mm/s on the T3 and Ø40 arms, against the X-LSM150A's 28-101 N at 26 mm/s (`out/requirements.md` "
+          "§3, upper bounds), and the motor pushes on, up to "
           "about 200 N at stall, until the CL42T's position-error alarm trips: that limit would have to be set tight "
           "and tested."]
     (OUT / "seat_statics.md").write_text("\n".join(L) + "\n")
