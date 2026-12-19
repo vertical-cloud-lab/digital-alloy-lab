@@ -1,0 +1,11 @@
+{
+  "submitted_utc": "2026-12-17T21:56:27Z",
+  "jobs": {
+    "literature_high_powder_charging_sem": "job-futurehouse-paperqa3-high",
+    "literature_eds_on_loose_powder_and_mixed_melt": "job-futurehouse-paperqa3"
+  },
+  "tasks": {
+    "literature_high_powder_charging_sem": "80bd5023-8fd1-4414-bac4-3dcf843e98b7",
+    "literature_eds_on_loose_powder_and_mixed_melt": "ec7f084b-f50d-4865-96b7-24d72119ab9c"
+  }
+}
