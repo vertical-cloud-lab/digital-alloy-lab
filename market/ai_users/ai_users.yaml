@@ -830,3 +830,48 @@ targets:
       - https://techcrunch.com/2026/11/05/a-yc-startup-is-putting-1m-behind-five-unsolved-materials-science-problems-for-ai/
     notes: >-
       The lab doesn't measure thermal properties today; grain structure would come from its microscopy.
+
+  - id: orbital-industries
+    org: Orbital Industries (formerly Orbital Materials)
+    program: AI-designed data-center cooling hardware (Orbital IT)
+    category: computational-materials-ai
+    hq: London, UK (direct-to-chip cooling team in San Francisco)
+    region: international
+    advertised: >-
+      Raised $50 million (28 May 2026) for an "AI industrial" model that joins materials discovery, engineering and
+      manufacturing. It starts with cooling and deployment systems for dense AI data centers: a PFAS-free dielectric
+      cooling fluid found with its discovery platform, and a refrigeration system.
+    outside_lab_use: >-
+      None found; it has its own wet lab and tests its own hardware.
+    could_run: >-
+      Printed aluminum cold-plate or heat-exchanger test pieces in alloys made for heat transfer (a lab proposal; the
+      lab doesn't measure thermal properties).
+    gain: >-
+      Small lots of printed metal parts, and alloy options, for direct-to-chip cooling prototypes.
+    ask: >-
+      An introductory call about printed metal parts for its direct-to-chip prototypes.
+    role: Direct-to-chip cooling team lead (San Francisco)
+    named_speaker:
+      name: Jonathan Godwin
+      title: Co-founder and CEO (tech.eu, 28 May 2026)
+      link: https://tech.eu/2026/05/28/orbital-industries-secures-50m-to-scale-data-centre-infrastructure-systems/
+    channel: >-
+      Cold e-mail. byu-vcl #155's profile lists a direct-to-chip team in San Francisco hiring a test engineer and a
+      prototype researcher (9 Oct 2026).
+    github_hint: >-
+      byu-vcl #155's profile of Orbital: rebranded in 2026 and moved from materials discovery to data-center
+      hardware (cooling fluids and a modular compute platform).
+    likelihood: 2
+    likelihood_reason: Builds and tests its own cooling hardware; no outside-lab use or link found.
+    value: 3
+    value_reason: A credible pilot user if its cold plates or heat exchangers use printed metal.
+    email_draft: 4
+    email_hook: >-
+      Orbital IT is building direct-to-chip cooling for dense AI data centers, and printed aluminum cold plates need
+      alloys made for heat transfer.
+    sources:
+      - https://tech.eu/2026/05/28/orbital-industries-secures-50m-to-scale-data-centre-infrastructure-systems/
+      - https://github.com/vertical-cloud-lab/byu-vcl/blob/claude/issue-155-20261009-0342/docs/startup-landscape/companies/orbital-materials.md
+    notes: >-
+      Open: whether its direct-to-chip hardware uses metal cold plates made outside. A fit only if the lab can test
+      what heat-transfer parts need; it measures density and tensile strength, not thermal properties.

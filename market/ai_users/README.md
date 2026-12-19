@@ -57,7 +57,8 @@ Score is likelihood x value (both 1 to 5; see "How the scores work"). The CSV ha
 | 16 | CuspAI | AI Materials Foundry | 9 (3 x 3) | Research membership in the Foundry, or a pilot with one of its members. | AI Materials Foundry partnerships lead |
 | 17 | Periodic Labs | Autonomous materials lab and the Neon model | 8 (2 x 4) | An introductory call; a letter if a fit appears. | Materials science lead |
 | 18 | Radical AI | Self-driving lab for alloys | 6 (2 x 3) | A pilot on one alloy. | Alloy programs lead |
-| 19 | Discovered Materials | AI materials discovery for chips; $1M grand challenges | 4 (2 x 2) | A call about supplying measured data for the challenge. | Co-founders |
+| 19 | Orbital Industries (formerly Orbital Materials) | AI-designed data-center cooling hardware (Orbital IT) | 6 (2 x 3) | An introductory call about printed metal parts for its direct-to-chip prototypes. | Direct-to-chip cooling team lead (San Francisco) |
+| 20 | Discovered Materials | AI materials discovery for chips; $1M grand challenges | 4 (2 x 2) | A call about supplying measured data for the challenge. | Co-founders |
 <!-- END ai_users table -->
 
 ## Findings
@@ -89,10 +90,18 @@ Score is likelihood x value (both 1 to 5; see "How the scores work"). The CSV ha
   plate-based biology lab. What the lab adds is a printed part and its tensile data, a check that screens and
   simulations can't give. Amazon's rule that a material counts only "when it works in the real world" makes the
   same point.
+- **AI labs hire for biology, not materials.** Anthropic's open roles in life sciences, healthcare and biosecurity
+  rose from 10 in March to 37 on 3 Dec 2026, and OpenAI had 21
+  ([Epoch AI](https://epoch.ai/data-insights/anthropic-life-sciences-hiring)). None of the posts found mentions
+  metals, so a materials pitch competes with biology for these teams' attention. The MHS preview, which is
+  about hardware rather than a field, is the exception.
 - **Heat is a common thread.** Amazon's first Discovery Labs programs include data-center cooling. PSI earns its
   revenue so far by simulating heat and power in data centers. Periodic Labs is helping a chip maker with heat
   dissipation ([its site](https://periodic.com/)), and one of Discovered Materials' challenges maps grain
-  structure to thermal properties. Printed aluminum heat exchangers would be the lab's nearest offer. The lab
+  structure to thermal properties. Orbital Industries, formerly Orbital Materials, now builds data-center cooling
+  and has a direct-to-chip team
+  ([tech.eu](https://tech.eu/2026/05/28/orbital-industries-secures-50m-to-scale-data-centre-infrastructure-systems/)).
+  Printed aluminum heat exchangers would be the lab's nearest offer. The lab
   measures density and tensile properties, not thermal ones, so this needs a partner instrument (a proposal,
   not a capability yet).
 - **Two warm leads already exist in the GitHub.** Lila Sciences expressed interest in self-driving-lab efforts
@@ -164,5 +173,6 @@ Score is likelihood x value (both 1 to 5; see "How the scores work"). The CSV ha
   row.
 - **Oracle** is exploring the Model Hardware Standard for robots in data centers and automated labs
   ([16 Dec 2026](https://www.anthropic.com/news/model-hardware-standard-arm)). No science program was found.
-- **Not yet checked:** IBM Research (a Genesis Mission signatory) and Hugging Face (adding MHS support to its
-  LeRobot robotics library).
+- **IBM Research** signed a Genesis Mission agreement (Dec 2025), and its RoboRXN turns chemistry procedures into
+  lab automation steps. No 2026 science program or use of outside labs was found.
+- **Hugging Face** is adding MHS support to its LeRobot robotics library. It is a tool partner, not a user.
