@@ -1197,7 +1197,7 @@ procedures?
 | 2 | Registration, written SOP with an emergency section, training, authorized-user list (the LSO asked for written alignment and maintenance procedures, `budget-35k/README.md`) | **not written** (only the questions, §5 Q7, and the posting S11) | Sterling and the commissioning lead | draft by Jan 8 for the LSO |
 | 3 | The closed box: Saginaw box (E1), door and beam-tube switches (S5, D4NS-2CF), G9SE-201 chain (S1), E-stop, key | `day0/safety-equipment.md` §1-§2; `control/README.md` §2. **E1 is a pending order; S1 and S5 are Jan 4 lines** | Sterling (orders), the controls lead (wiring) | confirm E1 Dec 21; parts in hand by Jan 8 |
 | 4 | Chain proof test with the laser off; drop timing with the supply on and emission off (EMOFF), < 500 ms | `control/ftctl/commission.py` `chain_proof_test`; `day0/safety-equipment.md` §2 #6 | the controls lead, witnessed by the LSO | S2 day, before the first EMON |
-| 5 | Eyewear: three Thorlabs LG1 (OD 7+, D LB6 at 1070 nm), worn until the Class 1 check passes; NOTICE sign posted. D LB6 holds the collimated beam only to 98 W, and 300 W only from 0.44 m past the focus (figured at 300 W, `day0/safety-equipment.md` §3.1): a backup for a leak at the 50-400 W steps, not protection from a direct hit. Rerun `safety-kit-numbers.md` A and B at 400 W for the LSO | `day0/safety-equipment.md` §1, §3.1-3.2 (S2, S10: Jan 4 lines) | Sterling | in hand by Jan 11 |
+| 5 | Eyewear: three Thorlabs LG1 (OD 7+, D LB6 at 1070 nm), worn until the Class 1 check passes; NOTICE sign posted. `day0/safety_kit.py` works at 300 W, the laser planned before Dec 18. At the bought laser's 400 W, LG1 still has OD margin (5.3 needed against 7+), but D LB6 holds the collimated beam only to 98 W, and the full 400 W only from 0.51 m past the focus, against 0.44 m at 300 W (model, [`duck/safety_400.py`](duck/safety_400.py)). So the eyewear is a backup for a leak at the 100-400 W steps, not protection from a direct hit. Give the LSO the 400 W numbers | `day0/safety-equipment.md` §1, §3.1-3.2 (S2, S10: Jan 4 lines) | Sterling | in hand by Jan 11 |
 | 6 | Cooling on and proven: laser water in IPG's window (21-25 °C; 1.5-3.5 bar and ≥ 3.5 L/min on the YLR-500-WC sheet; L1's own sheet not read), the head's aperture, and the dump at ≥ 2.84 L/min for 201-500 W (0.95 L/min up to 200 W), ≤ 50 psi (Kentek, vendor) | `cooling/series.md`; `control/README.md` COOLING_FAULT (**the head's flow switch only**). Under section 5's loop R the dump runs on tap water to the drain (20 psi regulator), the head's branch has a needle valve and a spinner, and nothing interlocks the dump's flow. The Jan 4 list now moves L11 to the dump's tap line, set at about 3 L/min (Kentek wants 2.84 L/min or more above 200 W), on a spare input of C3's board; until ftctl reads it, read the dump's flow at each power step (a spinner, or a timed bucket at the drain). **Not written** | the cooling lead | S2 day: flow read at each step |
 | 7 | The dump's 150 W/cm² rule: lens #21-027 (or an Ø8 mm × −12 mm), its holder and the dump's stand drawn for h ≈ 120 mm and the target ≥ 137 mm below the lens (drawn at 140) | README §3.2 item 4 (part number fixed at `c1cb8fcd`; **h 140 collides with the slide holder; stand and holder not drawn**) | the CAD and fab leads | drawn by Jan 6, made by Jan 11 |
 | 8 | The collimator's beam diameter read (5 or 7.5 mm): it decides whether the Ø6 lens works | README §3.2 item 3; PR 563 T-L1 step 1 photographs the label | the unboxer (Dec 30); IPG with the serial number | Dec 30 to Jan 4 |
@@ -2090,8 +2090,10 @@ Sterling sends these; nobody has contacted anyone. The full list, with every que
 2. **Finance Business Partner, to Card Management:** can the card's limit go up for Dec 21-31? Or can the department
    custodian's card place about $7,000 of S1 orders this week? Bought Dec 22-30, they move first tracks from Jan 28
    to Jan 22 (model, section 1).
-3. **Physical Facilities:** the date for the laser's 208 V circuit, and its receptacle (NEMA L6-20R?). Also tell
-   them the chiller now draws at most about 10.2 A, not 17.4 A (sections 1, 5 and 8).
+3. **Physical Facilities:** the date for the laser's 208 V circuit, and its receptacle. The laser takes a C13 cord,
+   rated 15 A at most, and its label reads 10 A: can the circuit be a 15 A two-pole breaker with an L6-15R? If it
+   stays 20 A, will the electrician accept a listed 14 AWG cord set on it? Also tell them the chiller now draws at
+   most about 10.2 A, not 17.4 A (sections 1, 5 and 8).
 4. **RMS (the LSO) and EHS:** the laser registration, the SOP and the powder review, all sent the same day. When
    can each answer come (sections 1 and 6)?
 
@@ -2111,7 +2113,7 @@ Sterling sends these; nobody has contacted anyone. The full list, with every que
 3. Does it have an alarm output? Which contact is closed while it runs without an alarm, and does it open on power
    loss? What are the water connections (Rp 1/2 thread or barb)?
 
-**IPG Photonics (with the serial number, read at unboxing about Dec 28-30):**
+**IPG Photonics (with the serial number, read at unboxing, Dec 28-30 or Jan 4):**
 
 1. Is the back-reflection sensor fitted and enabled, at what returned power does it trip, and does it see the
    cladding? The model puts 0.9-4.3 W into the core at 400 W. The 1 W limit used here is our own estimate
@@ -2148,12 +2150,13 @@ All on this PR's branch, Dec 19, 01:37-06:50 UTC.
   - `README.md` §3.2 item 4 places the dump's lens at h ≈ 120 mm, clear of the slide holder, with the Kentek's
     target 137 mm or more below, drawn at 140 (Edmund's focal length taken at 1070 nm, −12.24 mm). It also adds
     centering to ±0.5 mm, the power steps with the window and slide out, and a 5-10 W burn check.
-  - `day0/safety-equipment.md` row 14: reference crosses go in the T3 plate's strips only once k2 ≥ 0.73 is
-    measured along both galvos.
+  - `day0/safety-equipment.md`: D LB6's distance at 400 W (0.51 m) beside the 300 W figure. Row 14: reference
+    crosses go in the T3 plate's strips only once k2 ≥ 0.73 is measured along both galvos.
   - `process/README.md` §2.2: until the head is tilted, every line above 50 W goes 30 mm or more from the lens axis.
   - `process/out/ft1t3-optics.md` §2: corrected for the two galvos' separate pivots (k1 = k2 − 0.117).
-  - New: [`duck/window_cone.py`](duck/window_cone.py), [`duck/dump_lens.py`](duck/dump_lens.py) and
-    [`duck/tilt_cells.py`](duck/tilt_cells.py), with their outputs in `duck/out/`.
+  - New: [`duck/window_cone.py`](duck/window_cone.py), [`duck/dump_lens.py`](duck/dump_lens.py),
+    [`duck/tilt_cells.py`](duck/tilt_cells.py) and [`duck/safety_400.py`](duck/safety_400.py) (`day0/safety_kit.py`'s
+    eyewear numbers at the bought laser's 400 W), with their outputs in `duck/out/`.
 - **Cooling** (section 5):
   - new [`../cooling/layouts.py`](../cooling/layouts.py), with its outputs `cooling/out/layouts.md` and
     `layouts.json`. It models the loop layouts against the laser's unpublished pressure drop;

@@ -124,7 +124,8 @@ strip doors, away from powder. The dispenser (S12) is optional.
 **Is LG1 enough?**
 - **OD.** The OD is ample: 5.3 is needed for the full 400 W beam (`lso-numbers.md`), and 5.2 at 300 W.
 - **Damage rating.** D LB6 holds the collimated beam only up to 98 W, and the full 300 W only from 0.44 m past the
-  focus ([`safety-kit-numbers.md`](safety-kit-numbers.md) A and B).
+  focus ([`safety-kit-numbers.md`](safety-kit-numbers.md) A and B). At the full 400 W of the laser bought on Dec 18
+  (L1), that distance is 0.51 m (model, [`../shop/duck/safety_400.py`](../shop/duck/safety_400.py), Dec 19).
 - **Why that is now acceptable.** #412 met the damage limit with the 30 W rule. The trimmed kit meets it by never
   having the beam out of the box. The eyewear is the backup for a leak found at the Class 1 check, not the main
   protection.

@@ -56,7 +56,7 @@ matters and which section it comes from.
 6. If the unit arrives damaged or isn't the model ordered, who pays the return freight, and how fast? *Why:* 125
    lb back to Florida is about $150-300 (estimate) (section 5).
 
-## IPG Photonics (with the serial number, read at unboxing about Dec 28-30)
+## IPG Photonics (with the serial number, read at unboxing, Dec 28-30 or Jan 4)
 
 1. For YLR-400-SM-EOS serial ___: is the back-reflection sensor fitted and enabled? At what returned power does it
    switch emission off? Does it see the cladding, or only the core? *Why:* the model puts 0.9-4.3 W into the core

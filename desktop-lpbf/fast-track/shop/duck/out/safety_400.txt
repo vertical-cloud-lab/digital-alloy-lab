@@ -1,0 +1,32 @@
+Eyewear: Thorlabs LG1, OD 7+ and D LB6 at 950-1080 nm (vendor, as in safety_kit.py)
+Beam: 5 mm collimated (1/e2), M2 1.1, f-theta 254 mm
+
+At 300 W:
+  A. OD needed (ANSI Z136.1, 7 mm pupil): 5.19; LG1's 7+ leaves 1.8
+     specular off bare Al (0.9 x): 5.15
+  B. collimated beam (scan head off): needs D LB7; D LB6 is rated for it only up to 98 W
+     past the f-theta's focus, D LB6 holds the full 300 W from 0.44 m on
+     0.1 m past focus: 1/e diameter 1.4 mm, 1.97e+08 W/m2, needs D LB8 (LG1 NOT rated)
+     0.2 m past focus: 1/e diameter 2.8 mm, 4.93e+07 W/m2, needs D LB7 (LG1 NOT rated)
+     0.3 m past focus: 1/e diameter 4.2 mm, 2.19e+07 W/m2, needs D LB7 (LG1 NOT rated)
+     0.5 m past focus: 1/e diameter 7.0 mm, 7.89e+06 W/m2, needs D LB6 (LG1 holds)
+     1.0 m past focus: 1/e diameter 13.9 mm, 1.97e+06 W/m2, needs D LB6 (LG1 holds)
+     2.0 m past focus: 1/e diameter 27.8 mm, 4.93e+05 W/m2, needs D LB5 (LG1 holds)
+
+At 400 W:
+  A. OD needed (ANSI Z136.1, 7 mm pupil): 5.32; LG1's 7+ leaves 1.7
+     specular off bare Al (0.9 x): 5.27
+  B. collimated beam (scan head off): needs D LB7; D LB6 is rated for it only up to 98 W
+     past the f-theta's focus, D LB6 holds the full 400 W from 0.51 m on
+     0.1 m past focus: 1/e diameter 1.4 mm, 2.62e+08 W/m2, needs D LB8 (LG1 NOT rated)
+     0.2 m past focus: 1/e diameter 2.8 mm, 6.57e+07 W/m2, needs D LB7 (LG1 NOT rated)
+     0.3 m past focus: 1/e diameter 4.2 mm, 2.92e+07 W/m2, needs D LB7 (LG1 NOT rated)
+     0.5 m past focus: 1/e diameter 7.0 mm, 1.05e+07 W/m2, needs D LB7 (LG1 NOT rated)
+     1.0 m past focus: 1/e diameter 13.9 mm, 2.63e+06 W/m2, needs D LB6 (LG1 holds)
+     2.0 m past focus: 1/e diameter 27.8 mm, 6.57e+05 W/m2, needs D LB5 (LG1 holds)
+
+The power steps at S2 (50, 100, 200, 400 W) on the collimated beam, against D LB6's limit:
+  50 W: within D LB6's 98 W for a 5 mm beam
+  100 W: over D LB6's 98 W for a 5 mm beam
+  200 W: over D LB6's 98 W for a 5 mm beam
+  400 W: over D LB6's 98 W for a 5 mm beam
