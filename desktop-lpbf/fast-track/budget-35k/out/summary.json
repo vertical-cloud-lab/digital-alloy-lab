@@ -3,31 +3,31 @@
   "before_hardware_order_rows": 61754.49,
   "before_hardware_with_dec17_reads": 61912.51,
   "services_order_rows": 9460.97,
-  "now_hardware": 33645.93,
+  "now_hardware": 34322.89,
   "now_shipping_known": 0,
   "now_taxed_purchases": 517.99,
   "now_sales_tax": 38.59,
-  "now_total": 33684.52,
-  "headroom": 1315.48,
+  "now_total": 34361.48,
+  "headroom": 638.52,
   "bought_paid": 7110.0,
   "bought_due_on_delivery": 120.0,
-  "left_to_buy_hardware": 26415.93,
-  "left_to_buy_total": 26454.52,
+  "left_to_buy_hardware": 27092.89,
+  "left_to_buy_total": 27131.48,
   "shipping_counted": [],
-  "now_total_if_tax_on_everything": 35613.92,
+  "now_total_if_tax_on_everything": 36341.31,
   "later_hardware": 25346.23,
   "later_if_owned_items_fail_checks": 4906.0,
-  "full_machine_hardware": 58992.16,
+  "full_machine_hardware": 59669.12,
   "passes": true,
   "order_list_under_cap_by_group": {
-    "soon": 12563.89,
-    "wait": 2513.32,
-    "now": 15282.68
+    "soon": 14294.85,
+    "wait": 1314.32,
+    "now": 15427.68
   },
-  "order_now_total": 15282.68,
-  "order_soon_total": 12563.89,
-  "order_wait_total": 2513.32,
-  "order_list_total_now": 30359.89,
+  "order_now_total": 15427.68,
+  "order_soon_total": 14294.85,
+  "order_wait_total": 1314.32,
+  "order_list_total_now": 31036.85,
   "not_on_order_list_now": 3286.04,
   "byu_later_saves": [
     3601.0,
@@ -124,7 +124,7 @@
     },
     "Added lines (substitutes)": {
       "before": 0.0,
-      "now": 4528.55,
+      "now": 5205.51,
       "later": 0.0
     }
   },
@@ -196,14 +196,6 @@
       ]
     },
     {
-      "cut": "Chilled-water loop (L10w): a TEYU CW-6000DN chiller",
-      "saved_now": 2273.22,
-      "risk": 2,
-      "categories": [
-        "substitute"
-      ]
-    },
-    {
       "cut": "Acoustic emission (MON5)",
       "saved_now": 1014.54,
       "risk": 1,
@@ -233,6 +225,14 @@
       "risk": 1,
       "categories": [
         "from PSC stock"
+      ]
+    },
+    {
+      "cut": "Chilled-water loop (L10w): a CW-5300DH chiller with a Procon booster",
+      "saved_now": 1741.26,
+      "risk": 2,
+      "categories": [
+        "substitute"
       ]
     },
     {
@@ -329,14 +329,6 @@
       "risk": 1,
       "categories": [
         "already in the lab"
-      ]
-    },
-    {
-      "cut": "EKSMA beam dump (L9): the Kentek TRAP-IT ABD-2CNP, bought Dec 18",
-      "saved_now": 18.08,
-      "risk": 2,
-      "categories": [
-        "substitute"
       ]
     }
   ]

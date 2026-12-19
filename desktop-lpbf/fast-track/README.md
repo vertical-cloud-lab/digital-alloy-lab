@@ -677,7 +677,9 @@ by its datasheet), with interference, beam, travel and fit checks. The structura
     bench, hang free in the model: a post or wall hook behind the bench must hold the riser and the coil, and something
     must hold the run's corner over the laser, so the fiber's weight doesn't hang on the collimator. Or the laser goes
     on a cart behind the bench.
-  - **The beam dump is Standa's 10BDWC01-2, and Standa publishes its CAD.** EKSMA's 990-0820 has Standa's description
+  - **Superseded on Dec 18:** Kentek's TRAP-IT ABD-2CNP was bought in place of the EKSMA (item 4 of the laser's
+    checks below), and the CAD still draws the EKSMA until Kentek's drawing is in hand.
+    **The beam dump is Standa's 10BDWC01-2, and Standa publishes its CAD.** EKSMA's 990-0820 has Standa's description
     word for word and the same drawing, so the dump is now drawn from Standa's STEP (grade A; ours differs from it
     only by the water passages inside, [`vendor_cad.md`](cad/vendor/laser-optics/out/vendor_cad.md)), and Standa is a
     second source while EKSMA's is out of stock. Its water ports are M8 × 1.25, and the barbed elbows sold with an M8
@@ -716,13 +718,45 @@ by its datasheet), with interference, beam, travel and fit checks. The structura
   3. whether the fibre ends in a collimator, and its beam diameter, from the collimator's label or from IPG with the
      serial number, not by firing the beam with the path open. IPG's standard beams are 5 mm (76 µm spot at
      f = 254 mm) and 7.5 mm (51 µm). A used IPG collimator was listed at $495 on 2026-11-20;
-  4. output power against setpoint, with a calorimetric check: a 1 kW water-cooled dump (EKSMA 990-0820, $376, out of
-     stock on 2026-11-27, and Standa's 10BDWC01-2 under its maker's name, a second source; round 1's Thorlabs LB2 is
-     an 80 W block), a flowmeter (Gems FT-110 173931, #348) and two
-     type-T probes (Omega TC-T-NPT-U-72, in Parker 2203P-4 tees) (power = flow ×
-     heat capacity × temperature rise). Then the spot: burn a focus ladder of
-     short lines on anodised aluminium at low power, stepping the plate height, and measure the line widths (at S2,
-     on a metal plate at the powder plane in the closed box). Edison
+  4. output power against setpoint, with a calorimetric check (power = flow × heat capacity × temperature rise):
+     - **The dump is Kentek's TRAP-IT ABD-2CNP** (L9, bought Dec 18 for about $420): water-cooled, a 2 in. target,
+       rated to 1 kW. It replaces EKSMA's 990-0820, which was out of stock; the copper cone dump
+       ([`budget-35k/byu-built.csv`](budget-35k/byu-built.csv)) stays only as a recorded fallback. Kentek's TRAP-IT
+       listing gives its limits: under 150 W/cm² on the target, 10 mm OD tube, 50 psi (3.4 bar) at most, and 3/4 gpm
+       (2.8 L/min) of water for 201–500 W.
+     - **At 400 W the beam must be at least about 19 mm across on the target** (400 W over 2.7 cm²; 29 mm at 1 kW).
+       The beam is Gaussian, and its center runs at twice the average, so aim for 26 mm (1/e²), which keeps the peak
+       under 150 W/cm² too.
+     - **Defocusing can't get there inside the box.** After the f-theta, a 5 mm beam converges to the 76 µm spot at the
+       powder plane, so in the box it is never wider than about 2.8 mm (just under the window). It would be 19 mm only
+       about 965 mm past focus, and a dump near focus takes the full 400 W in a spot. Without optics the Kentek takes
+       about 9 W at most.
+     - **So a diverging lens goes on the dump's stand**, between the window and the target: a UV fused silica
+       plano-concave lens V-coated for 1064 nm (fine at 1070 nm), such as Edmund's 6.0 mm × −12 mm (#47-630, about
+       $145 as a search listing showed it, not read live).
+       - Placed h above the focal plane, with h more than |f|, the lens turns the converging beam (5h/254 mm across
+         at the lens) into one that diverges from a point s = h|f|/(h − |f|) above the lens, so it is
+         5h/254 × (1 + L/s) mm across at a distance L below the lens.
+       - With the lens about 140 mm above the focal plane (just under the window) and the target 100–140 mm below
+         the lens, f = −12 mm gives 24–32 mm; f = −15 mm gives 20–26 mm; −20 mm gives 15–19 mm and is too weak.
+       - Tilt the lens 2–3° so its reflections miss the head. Park the beam at the field's center: the lens is 6 mm
+         across, so S2 fires no vectors into the dump. `ftctl`'s S2 field (Ø62.1 mm, set by EKSMA's Ø66.3 mouth in
+         [`control/ftctl/config.py`](control/ftctl/config.py)) still has to be redone for the Kentek.
+       - Check the spot on the target with the guide laser before the lid closes. Then step the power up (50, 100,
+         200, 400 W), reading the probes at each step.
+     - **Water:** the dump is last in the series loop (laser, then head, then dump), so it takes the loop's whole flow,
+       about 4.5 L/min, at the loop's lowest pressure, well under its 50 psi. At 400 W that warms the water about
+       1.3 K (2.0 K at Kentek's 2.8 L/min). So zero the two probes against each other with the beam off, in the same
+       flow; their difference is then good to about 0.05 K, or about 4 %.
+     - **Parts:** a flowmeter (Gems FT-110 173931, 0.5–5 L/min, #348) and two type-T probes (Omega TC-T-NPT-U-72, in
+       Parker 2203P-4 tees). The Kentek's 10 mm tubes meet the 3/8 in. lines in AutomationDirect NITRA MS10M-14N-B
+       push-to-connect fittings (10 mm × 1/4 NPT, nickel-plated brass, rated for water) screwed into Parker
+       126HBL-6-4 barbs. EKSMA's banjos, bolts, washers, spacers, 1/4 in. hose and reducers are dropped.
+     - The CAD still draws the EKSMA on its 28 mm stand (MK-31). The stand and the lens holder are redrawn once
+       Kentek's drawing is in hand.
+
+     Then the spot: burn a focus ladder of short lines on anodized aluminum at low power, stepping the plate height,
+     and measure the line widths (at S2, on a metal plate at the powder plane in the closed box). Edison
      found no published acceptance test of ex-EOS IPG lasers, and recommends exactly these checks plus a fibre
      inspection and a scanner field calibration before any powder;
   5. the scan head's mirrors and coatings (it is rated to 1500 W at 1064 nm), its ±15 V supply, its XY2-100 link to the

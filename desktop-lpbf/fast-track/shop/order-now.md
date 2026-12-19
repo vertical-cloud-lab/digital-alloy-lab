@@ -3,26 +3,54 @@
 <!-- BEGIN budget-35k -->
 ## Under the $35,000 cap (issue 544)
 
-**Re-marked Thu Dec 17 for Sterling's $35,000 hardware budget (labor excluded).** Every row keeps its line below, and
-the table here says whether it's still bought, bought in part, substituted, already in the lab, or waits for a later
-budget. The plan and its reasons are in [`../budget-35k/README.md`](../budget-35k/README.md); costs here are the BOM's
+**Re-marked Thu Dec 17 for Sterling's $35,000 hardware budget (labor excluded), and on Sat Dec 19 for the seven orders
+placed Fri Dec 18.** Every row keeps its line below, and the table here says whether it's bought, still to buy now,
+bought in part, substituted, already in the lab, or waits for a later budget. The plan and its reasons are in [`../budget-35k/README.md`](../budget-35k/README.md); costs here are the BOM's
 order rows ([`../bom-full/order-rows.csv`](../bom-full/order-rows.csv)), so they include packs and spares and can differ
 a little from the single prices in the sections below. Prose rounds to the nearest $500.
 
+**Bought Fri Dec 18** ([`../budget-35k/bought.csv`](../budget-35k/bought.csv); rounded, shipping and tax included; no
+order numbers or card details here):
+
+| row | bought | item | vendor | paid, shipping and tax included | arrives (vendor's estimate) | needed by |
+|---|---|---|---|---:|---|---|
+| L1 | Dec 18 | IPG YLR-400-SM-EOS (M6860), 400 W single-mode fiber laser, used | OCO Industrial (El Paso) | about $2,190 | late Dec (vendor estimate); UPS, not LTL freight | Dec 28: S1 (laser on the bench Jan 8; full power at S2 about Jan 13) |
+| L3 | Dec 18 | SCANLAB hurrySCAN 25 scan head, used | eBay (CDN Systems) | about $1,435 | Dec 22-26 (vendor estimate) | Dec 28: S1 |
+| M1d | Dec 18 | Zaber X-LSM150A recoater stage, 152.4 mm, used (eBay 257294464067) | eBay (business seller in Israel) | about $1,270 + about $120 due on delivery | Dec 29-30 (vendor estimate); import fee due on delivery | Jan 11: FT-1 |
+| G5 | Dec 18 | Alpha Omega Series 3000 trace O2 analyzer, used | eBay (Surplus Asset Holdings) | about $660 | Dec 23-30 (vendor estimate) | Jan 7: FT-0 (the purge on Jan 12-13) |
+| L4 | Dec 18 | LINOS F-Theta-Ronar 4401-288-000-20 f-theta lens, f = 254 mm, used | eBay (Maverick Industrial Sales) | about $555 | Dec 22-28 (vendor estimate) | Dec 28: S1 |
+| L9 | Dec 18 | Kentek TRAP-IT ABD-2CNP water-cooled beam dump, 2 in. target, 1 kW, 10 mm OD water tube | Kentek | about $420 | ships in 2 days (vendor); about Dec 28-31 by ground from New Hampshire (estimate) | Jan 4: S2 (full power into the dump about Jan 13) |
+| A30 | Dec 18 | Scan controller board (issue 551), rev A, 5 assembled: Standard PCBA, top side, Confirm Parts Placement on | JLCPCB | about $580 | about 10-12 working days (vendor estimate) | Jan 12: the board's bench gate (Jan 12); S1's scanner checks |
+| | | **all seven** | | **about $7,110** + about $120 due on delivery | | |
+
+- **Spent: about $7,110**, plus about $120 of import fee on the used
+  Zaber at delivery. **Left to buy now: $27,131** with its tax and known shipping, for a now
+  total of $34,361 against $35,000.
+- **Not bought: the RTC4 card (L5b).** It is the fallback only if the scan controller board (A30) misses its Jan 12
+  bench gate, so it waits with C1's Windows PC.
+- **The used Zaber (M1d) is a hedge.** PR 484's custom recoater decides by about Jan 20 whether it goes back; its
+  30-day return window closes about Jan 29.
+- **The beam dump (L9) is Kentek's ABD-2CNP**, in place of EKSMA's (out of stock). EKSMA's banjos, bolts, washers,
+  spacers, 1/4 in. hose and reducers drop out; AutomationDirect's 10 mm push-to-connect fittings (MS10M-14N-B),
+  Parker 126HBL-6-4 barbs and a diverging lens (Edmund #47-630) come in. The Kentek takes under 150 W/cm², so at 400 W
+  the beam must be at least about 19 mm across on its target, which the f-theta can't give inside the box: the lens on
+  the dump's stand does ([`../README.md`](../README.md) §3.2, item 4). The copper cone dump stays a recorded fallback.
+- **The chiller (L10) is not bought yet:** the pick is a CW-5300DH (Boss Laser, $747, US stock) with a stainless Procon booster behind a 3.1 bar relief, a 0.5 gpm flow switch in the laser's interlock and a needle valve across the scan head, about $2,000 with fittings and freight. Order it through ME Orders on Mon Jan 4 (in hand about Jan 8-12, before S2's full power about Jan 13), or on the card by Tue Dec 29 if it ships as freight. No single 120 V unit in US stock passed: [`../cooling/series.md`](../cooling/series.md) has the search, the series loop (laser, then head, then dump) and each pump against it.
+
 - **New order-now total: about $15,500** (the Dec 16 list said about $21,500).
-  Order soon: about $12,500 (was about $17,500). Wait: about
-  $2,500 (was about $16,000).
+  Order soon: about $14,500 (was about $17,500). Wait: about
+  $1,500 (was about $16,000).
 - **Also bought now, outside these rows:** about $3,500 of made pieces bought outside
   (sections 5 and 5b) and build consumables.
-- **All of it: $33,646 of hardware, $33,685 with known shipping and the tax on card and
+- **All of it: $34,323 of hardware, $34,361 with known shipping and the tax on card and
   eBay buys, against $35,000.** The rest of FT-1's hardware, $25,346, waits for a later budget.
 - **Thursday morning changes** (section 0):
-  - **Don't send the Zaber requisition.** The recoater is the used X-LSM150A on eBay (257294464067, $999 + $199
-    shipping + an import fee; last unit, 30-day returns): buy it first. Zaber's 48 V supply and X-USBDC (C5, M1e) are
+  - **Don't send the Zaber requisition.** The recoater is the used X-LSM150A from eBay (257294464067), bought
+    Dec 18 (above). Zaber's 48 V supply and X-USBDC (C5, M1e) are
     still needed for it. The piston is the BYU-built screw stage (issue 435): its parts are on the card (Amazon,
     StepperOnline) and through ME Orders (AutomationDirect, Digi-Key). The X-VSR20A and X-LSM150B-E03 wait.
-  - **Still order now:** the five used one-offs (L1, L3, L4, L5b, G5). Their backups (section 1a, about $5,500) are
-    not under the cap.
+  - **The used one-offs:** L1, L3, L4 and G5 were bought Dec 18 (above); L5b, the RTC4 card, waits as the fallback.
+    Their backups (section 1a, about $5,500) are not under the cap.
   - **Don't order now; these wait** (the table says until when): L5b, MON1, MON2, MON4 from "now"; C7, G6, MON6, MON8, MON8b, S23 from
     "soon". Most are the in-situ monitoring.
   - **Already in the lab, don't order:** S13, S14, S20, S3. Each has a check first (the Nilfisk's nameplate and Nilfisk's
@@ -52,18 +80,18 @@ a little from the single prices in the sections below. Prose rounds to the neare
   - **Low stock:** the Omega CN708 limit controller (H2b) has only 6 at Digi-Key (12 weeks after that), so order it
     in the first Digi-Key batch.
   - **BYU-built options** (Sterling's follow-up of 06:35 UTC): nothing on this list changes. The workbench, the beam
-    dump and both boxes stay bought. The glovebox, the cylinder stand and the lights get built later, and the copper
-    cone dump is the fallback if EKSMA gives no ship date by Dec 22 (the budget README's BYU-built table).
-  - **Chiller (L10, wait):** Cloudray lists the S&A (TEYU) CW-6000DN, 110 V 60 Hz, at $999 but says to ask before
-    buying (not in stock); with about $200 of freight estimated, it carries about $1,000 of the wait total.
+    dump and both boxes stay bought. The glovebox, the cylinder stand and the lights get built later. The beam dump is
+    Kentek's, bought Dec 18; the copper cone dump stays a recorded fallback (the budget README's BYU-built table).
+  - **Chiller (L10, wait):** the CW-6000DN of Dec 17 is ruled out (up to 16.3 A on the 120 V / 20 A circuit, and not
+    in stock); the pick is a CW-5300DH (Boss Laser, $747, US stock) with a stainless Procon booster behind a 3.1 bar relief, a 0.5 gpm flow switch in the laser's interlock and a needle valve across the scan head, about $2,000 with fittings and freight. Order it through ME Orders on Mon Jan 4 (in hand about Jan 8-12, before S2's full power about Jan 13), or on the card by Tue Dec 29 if it ships as freight. No single 120 V unit in US stock passed: [`../cooling/series.md`](../cooling/series.md) has the search, the series loop (laser, then head, then dump) and each pump against it.
 
 | group | rows | before (order rows) | under the cap, bought now |
 |---|---:|---:|---:|
-| now | 23 | $22,466 | $14,605 |
-| soon | 59 | $18,925 | $12,564 |
-| wait | 17 | $17,225 | $2,513 |
+| now | 23 | $22,466 | $14,750 |
+| soon | 59 | $18,925 | $14,295 |
+| wait | 17 | $17,225 | $1,314 |
 | dropped | 1 | $0 | $0 |
-| **total** | **100** | **$58,616** | **$29,682** |
+| **total** | **100** | **$58,616** | **$30,359** |
 
 | id | item | Dec 16 group | under the cap | now | later | when |
 |---|---|---|---|---:|---:|---|
@@ -80,7 +108,7 @@ a little from the single prices in the sections below. Prose rounds to the neare
 | L4 | f-theta lens, f = 254 mm, 1064 nm | now | bought Dec 18 ($555 paid) | $555 | $0 |  |
 | L5b | Scan controller card, RTC4 PCIe (drives XY2-100 heads native | now | later | $0 | $400 | only if the scan controller board (A30) misses its Jan 12 bench gate: a used RTC4 card then (Dec 11's eBay listing was $400 + $8.80 shipping), with C1's PC |
 | L8b | Chamber window for the box | now | buy now | $1,150 | $0 |  |
-| L9 | Calorimetric power check | now | bought Dec 18: Kentek TRAP-IT ABD-2CNP water-cooled beam dump ($420 paid); in place of the row's own part; the rest still to buy | $804 | $0 |  |
+| L9 | Calorimetric power check | now | bought Dec 18: Kentek TRAP-IT ABD-2CNP water-cooled beam dump ($420 paid); in place of the row's own part; the rest still to buy | $949 | $0 |  |
 | M1d | Recoater stage | now | bought Dec 18: Used Zaber X-LSM150A linear stage ($1,270 paid, about $120 due on delivery); the part it replaces waits for later; the rest still to buy | $1,404 | $3,004 | upgrade (encoder, 104 mm/s) |
 | M1e | Recoater chain cabling | now | buy now | $61 | $0 |  |
 | M2 | Piston stage | now | substitute now: BYU-built piston; this row later | $348 | $3,025 | upgrade only: the screw piston carries both beds (about 294 N usable against the T3 bed's 61.8 N with two O-rings) |
@@ -166,7 +194,7 @@ a little from the single prices in the sections below. Prose rounds to the neare
 | S28 | Eyewash | wait | later | $0 | $250 | if EHS asks |
 | S3 | Class D extinguisher | wait | already in the lab | $0 | $0 | never (unless EHS wants a second unit at the bench) |
 | S4 | Room O2-deficiency monitor | wait | buy now | $554 | $0 |  |
-| L10 | Recirculating chiller for the water-cooled YLR-400-SM (L1) a | dropped | back in, as the substitute for L10w | $1,199 | $0 |  |
+| L10 | Recirculating chiller for the water-cooled YLR-400-SM (L1) a | dropped | back in, as the substitute for L10w | $1,731 | $0 |  |
 <!-- END budget-35k -->
 
 Issue 455, from Sterling's follow-ups of 2026-12-16 and his comment of 2026-12-17 00:22 UTC, which adds BYU's own

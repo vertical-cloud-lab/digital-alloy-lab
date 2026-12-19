@@ -644,6 +644,32 @@ def md_order_rows(on):
 ORDER_NOW_MD = FT / "shop" / "order-now.md"
 
 
+def md_bought(t):
+    """The Dec 18 purchases (bought.csv), for the README and the top of shop/order-now.md."""
+    rows = read(BOUGHT) if BOUGHT.exists() else []
+    if not rows:
+        return ""
+    out = ["| row | bought | item | vendor | paid, shipping and tax included | arrives (vendor's estimate) | needed by |",
+           "|---|---|---|---|---:|---|---|"]
+    for b in rows:
+        paid = f"about {usd(MONEY(b['paid_usd']))}" + (f" + about {usd(MONEY(b['due_on_delivery_usd']))} due on delivery"
+                                                       if MONEY(b["due_on_delivery_usd"]) else "")
+        out.append(f"| {b['row']} | {day(b['bought'])} | {b['item']} | {b['vendor']} | {paid} | {b['arrives_note']} | "
+                   f"{day(b['need_by'])}: {b['need_for']} |")
+    out.append(f"| | | **all seven** | | **about {usd(t['bought_paid'])}** + about {usd(t['bought_due_on_delivery'])} "
+               f"due on delivery | | |")
+    return "\n".join(out)
+
+
+# The chiller under the cap (L10 in place of the loop, L10w): Sterling's follow-up of Dec 19 asked for a fresh pick.
+CHILLER_NOTE = ("the pick is a CW-5300DH (Boss Laser, $747, US stock) with a stainless Procon booster behind a 3.1 bar "
+                "relief, a 0.5 gpm flow switch in the laser's interlock and a needle valve across the scan head, about "
+                "$2,000 with fittings and freight. Order it through ME Orders on Mon Jan 4 (in hand about Jan 8-12, before "
+                "S2's full power about Jan 13), or on the card by Tue Dec 29 if it ships as freight. No single 120 V unit "
+                "in US stock passed: [`../cooling/series.md`](../cooling/series.md) has the search, the series loop "
+                "(laser, then head, then dump) and each pump against it")
+
+
 def order_now_section(t, on, adds):
     """The 'Under the $35,000 cap' section at the top of shop/order-now.md."""
     g = t["order_list_under_cap_by_group"]
@@ -660,11 +686,30 @@ def order_now_section(t, on, adds):
     subs = ids(lambda o: o["status"].startswith("substitute"))
     head = f"""## Under the $35,000 cap (issue 544)
 
-**Re-marked Thu Dec 17 for Sterling's $35,000 hardware budget (labor excluded).** Every row keeps its line below, and
-the table here says whether it's still bought, bought in part, substituted, already in the lab, or waits for a later
-budget. The plan and its reasons are in [`../budget-35k/README.md`](../budget-35k/README.md); costs here are the BOM's
+**Re-marked Thu Dec 17 for Sterling's $35,000 hardware budget (labor excluded), and on Sat Dec 19 for the seven orders
+placed Fri Dec 18.** Every row keeps its line below, and the table here says whether it's bought, still to buy now,
+bought in part, substituted, already in the lab, or waits for a later budget. The plan and its reasons are in [`../budget-35k/README.md`](../budget-35k/README.md); costs here are the BOM's
 order rows ([`../bom-full/order-rows.csv`](../bom-full/order-rows.csv)), so they include packs and spares and can differ
 a little from the single prices in the sections below. Prose rounds to the nearest $500.
+
+**Bought Fri Dec 18** ([`../budget-35k/bought.csv`](../budget-35k/bought.csv); rounded, shipping and tax included; no
+order numbers or card details here):
+
+{md_bought(t)}
+
+- **Spent: about {usd(t['bought_paid'])}**, plus about {usd(t['bought_due_on_delivery'])} of import fee on the used
+  Zaber at delivery. **Left to buy now: {usd(t['left_to_buy_total'])}** with its tax and known shipping, for a now
+  total of {usd(t['now_total'])} against $35,000.
+- **Not bought: the RTC4 card (L5b).** It is the fallback only if the scan controller board (A30) misses its Jan 12
+  bench gate, so it waits with C1's Windows PC.
+- **The used Zaber (M1d) is a hedge.** PR 484's custom recoater decides by about Jan 20 whether it goes back; its
+  30-day return window closes about Jan 29.
+- **The beam dump (L9) is Kentek's ABD-2CNP**, in place of EKSMA's (out of stock). EKSMA's banjos, bolts, washers,
+  spacers, 1/4 in. hose and reducers drop out; AutomationDirect's 10 mm push-to-connect fittings (MS10M-14N-B),
+  Parker 126HBL-6-4 barbs and a diverging lens (Edmund #47-630) come in. The Kentek takes under 150 W/cm², so at 400 W
+  the beam must be at least about 19 mm across on its target, which the f-theta can't give inside the box: the lens on
+  the dump's stand does ([`../README.md`](../README.md) §3.2, item 4). The copper cone dump stays a recorded fallback.
+- **The chiller (L10) is not bought yet:** {CHILLER_NOTE}.
 
 - **New order-now total: about {usd500(t['order_now_total'])}** (the Dec 16 list said about {usd500(was['now'])}).
   Order soon: about {usd500(t['order_soon_total'])} (was about {usd500(was['soon'])}). Wait: about
@@ -674,12 +719,12 @@ a little from the single prices in the sections below. Prose rounds to the neare
 - **All of it: {usd(t['now_hardware'])} of hardware, {usd(t['now_total'])} with known shipping and the tax on card and
   eBay buys, against $35,000.** The rest of FT-1's hardware, {usd(t['later_hardware'])}, waits for a later budget.
 - **Thursday morning changes** (section 0):
-  - **Don't send the Zaber requisition.** The recoater is the used X-LSM150A on eBay (257294464067, $999 + $199
-    shipping + an import fee; last unit, 30-day returns): buy it first. Zaber's 48 V supply and X-USBDC (C5, M1e) are
+  - **Don't send the Zaber requisition.** The recoater is the used X-LSM150A from eBay (257294464067), bought
+    Dec 18 (above). Zaber's 48 V supply and X-USBDC (C5, M1e) are
     still needed for it. The piston is the BYU-built screw stage (issue 435): its parts are on the card (Amazon,
     StepperOnline) and through ME Orders (AutomationDirect, Digi-Key). The X-VSR20A and X-LSM150B-E03 wait.
-  - **Still order now:** the five used one-offs (L1, L3, L4, L5b, G5). Their backups (section 1a, about $5,500) are
-    not under the cap.
+  - **The used one-offs:** L1, L3, L4 and G5 were bought Dec 18 (above); L5b, the RTC4 card, waits as the fallback.
+    Their backups (section 1a, about $5,500) are not under the cap.
   - **Don't order now; these wait** (the table says until when): {later_now} from "now"; {later_soon} from
     "soon". Most are the in-situ monitoring.
   - **Already in the lab, don't order:** {lab}. Each has a check first (the Nilfisk's nameplate and Nilfisk's
@@ -709,10 +754,10 @@ a little from the single prices in the sections below. Prose rounds to the neare
   - **Low stock:** the Omega CN708 limit controller (H2b) has only 6 at Digi-Key (12 weeks after that), so order it
     in the first Digi-Key batch.
   - **BYU-built options** (Sterling's follow-up of 06:35 UTC): nothing on this list changes. The workbench, the beam
-    dump and both boxes stay bought. The glovebox, the cylinder stand and the lights get built later, and the copper
-    cone dump is the fallback if EKSMA gives no ship date by Dec 22 (the budget README's BYU-built table).
-  - **Chiller (L10, wait):** Cloudray lists the S&A (TEYU) CW-6000DN, 110 V 60 Hz, at $999 but says to ask before
-    buying (not in stock); with about $200 of freight estimated, it carries about $1,000 of the wait total.
+    dump and both boxes stay bought. The glovebox, the cylinder stand and the lights get built later. The beam dump is
+    Kentek's, bought Dec 18; the copper cone dump stays a recorded fallback (the budget README's BYU-built table).
+  - **Chiller (L10, wait):** the CW-6000DN of Dec 17 is ruled out (up to 16.3 A on the 120 V / 20 A circuit, and not
+    in stock); {CHILLER_NOTE}.
 
 """
     return head + md_order_now(on, adds) + "\n\n" + md_order_rows(on) + "\n"
