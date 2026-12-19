@@ -4,7 +4,7 @@ A draft for the people named to confirm, built on the base branch's shop plan
 ([`shop/break-plan.md`](../../shop/break-plan.md), scenario C, expected hours). Nothing here is booked or ordered.
 The machine hours are this plan's estimates (expected; low about 0.6 times, high about 1.5 times).
 
-**These dates are route C, the January bake-off** ([README](README.md#recommendation)). It runs only if about $450 of
+**These dates are route C, the January bake-off** ([README](README.md#recommendation)). It runs only if about $1,100 of
 the cap is cleared by Mon Dec 21 ([`out/cost.md`](out/cost.md)). On route B, the default, only the Zaber's own T0 and
 T1 stay in December and January. The BYU build follows the same sequence after first coupons (about Jan 28 on), with
 the parts ordered through ME Orders.

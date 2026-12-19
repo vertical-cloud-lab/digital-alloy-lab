@@ -3,25 +3,27 @@
 **Dec 19, 2026.** Sterling bought the used Zaber X-LSM150A (eBay 257294464067) on Dec 18 as the hedge. It lands
 about Dec 29-30, and its 30-day return window closes about Jan 29 (`budget-35k/bought.csv` M1d). This folder
 designs a BYU-built recoater that could replace it, plans the bench tests that decide between them by Jan 20, and
-prices both against the $35,000 cap. Every number is labeled published, model or estimate where it's first used; the tests turn the estimates into
-measurements.
+prices both against the $35,000 cap. Every number is labeled published, model or estimate where it's first used;
+the tests turn the estimates into measurements.
 
 ![The module in FT-1's box, T3 bed, left park](out/render_iso.png)
 
 ## Recommendation
 
 **Zaber now and custom later.** Keep the used Zaber for first coupons, and build the BYU stage after them as the
-upgrade in place of the base plan's $3,004 X-LSM150B (route B in [Cost](#cost-and-the-35000-cap)). Run the January
-plan below instead (route C) only if Sterling clears about $450 of the cap by Mon Dec 21. In that case, the Zaber
-goes back only if the BYU stage passes T1, T2 and T3 by Tue Jan 19, and he decides on Wed Jan 20.
+upgrade in place of the base plan's $3,004 X-LSM150B (route B in [Cost](#cost-and-the-35000-cap)). The January
+bake-off below (route C) doesn't fit under the cap. It would need about $1,100 of room by Mon Dec 21; the remedies
+here find about $600, and the rest would have to come out of the base plan's now list. If Sterling finds that room,
+the Zaber goes back only if the BYU stage passes T1, T2 and T3 by Tue Jan 19, and he decides on Wed Jan 20.
 
 - **The money doesn't work the way the brief expected:**
   - The BYU parts come to $1,571 with tax and shipping. A Zaber return brings back only $873-1,172, because the
     import fee and the return shipping stay spent.
-  - So a pass and a return leave $462-761 of headroom, not about $1,300.
-  - Holding both through January is $411 over the cap, and stays over if the BYU stage fails.
+  - The base plan itself has only $639 of headroom today (base branch 03bf559c, Dec 19).
+  - So holding both through January is $1,088 over the cap, and stays over if the BYU stage fails. A pass and a
+    return leave between $215 over and $84 under, not about $1,300 of headroom.
   - The remedies (venting the pocket instead of the purge branch, the shop's 6061 and screws, a beam coupling, ME
-    Orders) find about $600, mostly estimates.
+    Orders) find about $600, mostly estimates. That still leaves January $486 over.
 - **Over the whole machine, both BYU routes beat the base plan,** because the stage replaces the later X-LSM150B:
   - route B saves about $1,100 and leaves January's cap alone;
   - route C saves $1,900-2,200, if it passes.
@@ -50,8 +52,8 @@ goes back only if the BYU stage passes T1, T2 and T3 by Tue Jan 19, and he decid
   - Nothing is tested yet.
   - The SFU1610 kit's only US seller has no feedback.
   - Returning the Zaber before the tests would bet the first coupons on an unproven stage.
-- **Why route B by default, not route C:**
-  - Route C is over the cap until the remedies come through, and the margin they buy is about $190.
+- **Why route B, not route C:**
+  - Route C is over the cap even with every remedy.
   - January's shop and people are already busy with FT-1. Route C fits about 35 h of making and 21 h of tests into
     the gaps; route B does the same work after first coupons.
   - First coupons were already planned on the used Zaber ([the PR's answer](../README.md#the-answer)), and its
@@ -125,6 +127,11 @@ check: [`out/fit_check.md`](out/fit_check.md).
 
   ![The breakaway seat and the arm's foot](out/render_breakaway.png)
 - **Screw:** an SFU1610 (16 mm, 10 mm lead, C7) on a BK12, floating in a 440C 6000-2Z at the right.
+  - The desktop-LPBF recoater's screw is McMaster's M12 x 10 mm (4566N101 with its 4566N401 nut). That costs $433
+    before supports, and it comes 500 mm long with plain ends, so BYU would cut it and turn both journals.
+  - The SFU1610 kit has the same lead, machined ends and both supports for $57
+    ([`reads/bom-reads-2026-12-19.md`](reads/bom-reads-2026-12-19.md) §1). McMaster's delivers next day, so it is
+    the backup if the kit's seller doesn't ship.
   - The piston's SFU1204 is the drawn fallback, and it also fits (`python fit_check.py sfu1204`).
   - The kits are sold 300 mm overall, and the drawing has 280.5 mm. Measure the kit and set `SCREW_EXTRA`: the
     floating bearing moves into a block MK-42d past the right end plate. 26.5 mm fits with no clashes
@@ -205,8 +212,8 @@ the no-brushes rule for FT-1 whichever stage carries it. It belongs to the hoppe
 ## Cost and the $35,000 cap
 
 From [`bom.csv`](bom.csv) and [`cost.py`](cost.py) → [`out/cost.md`](out/cost.md). It reads the base branch's
-`budget-35k` without changing it, and the cap check (`bom-full/check.py --cap`) still passes:
-$33,685 now, $1,315 of headroom.
+`budget-35k` without changing it, and the cap check (`bom-full/check.py --cap`) still passes on the base branch as it
+is now (03bf559c, Dec 19): $34,361 now, $639 of headroom.
 
 All but two of the BOM's 39 lines have a price:
 - 31 from the vendors' pages. Four of these have an estimated part: a pulley, a cut length, a bar size, or
@@ -230,12 +237,12 @@ the 6061 bar ($121), the bearings ($88) and the 303 housing bar ($85 with shippi
 
 | scenario | now total | headroom |
 |---|---:|---:|
-| Today, base branch: the Zaber bought | $33,685 | $1,315 |
-| The Zaber only, with the indicator kit for its T1 | $33,840 | $1,160 |
-| January, both held | $35,411 | **-$411** |
-| January, both held, with every remedy | $34,809 | $191 |
-| The BYU stage passes and the Zaber goes back | $34,239-34,538 | $462-761 |
-| The BYU stage fails and the Zaber stays | $35,411 | **-$411** |
+| Today, base branch: the Zaber bought | $34,361 | $639 |
+| The Zaber only, with the indicator kit for its T1 | $34,517 | $483 |
+| January, both held | $36,088 | **-$1,088** |
+| January, both held, with every remedy | $35,486 | **-$486** |
+| The BYU stage passes and the Zaber goes back | $34,916-35,215 | $84 to -$215 |
+| The BYU stage fails and the Zaber stays | $36,088 | **-$1,088** |
 
 **Remedies for the overlap** (Sterling's choice; none is in `bom.csv`):
 - vent the pocket instead of sweeping it, $220. The model gives 3.9 min to 1000 ppm, right at T3's limit;
@@ -245,16 +252,16 @@ the 6061 bar ($121), the bearings ($88) and the 303 housing bar ($85 with shippi
 - 3/8 in. 416 with the plate redrawn at 9 mm, $24;
 - the non-stock parts through ME Orders on Jan 4, $41 of tax.
 
-Together that is about $600, against the $411 needed.
+Together that is about $600, against the $1,088 needed.
 
 **The whole machine, now plus later, against the base plan (A):**
 
 | route | now | later | against A |
 |---|---:|---:|---:|
-| A. The Zaber kept, the X-LSM150B later (the base plan) | $33,840 | $25,346 | $0 |
-| B. The Zaber kept, the BYU stage after first coupons in place of the X-LSM150B | $33,840 | $24,224 | **-$1,123** |
-| C. The BYU stage in January passes, the Zaber goes back | $34,239-34,538 | $22,755 | **-$1,893 to -$2,192** |
-| D. The BYU stage in January fails, the X-LSM150B later | $35,411 | $25,346 | +$1,571 |
+| A. The Zaber kept, the X-LSM150B later (the base plan) | $34,517 | $25,346 | $0 |
+| B. The Zaber kept, the BYU stage after first coupons in place of the X-LSM150B | $34,517 | $24,224 | **-$1,123** |
+| C. The BYU stage in January passes, the Zaber goes back | $34,916-35,215 | $22,755 | **-$1,893 to -$2,192** |
+| D. The BYU stage in January fails, the X-LSM150B later | $36,088 | $25,346 | +$1,571 |
 
 D's parts aren't wasted: a stage that fails a January test can be fixed and become B's later upgrade. Every
 scenario, with the refund and tax arithmetic, is in [`out/cost.md`](out/cost.md).

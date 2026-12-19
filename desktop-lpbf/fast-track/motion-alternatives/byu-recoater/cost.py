@@ -6,8 +6,8 @@ out/plan-rows.csv). It changes nothing in budget-35k: the swap is an option for 
     python cost.py [--budget PATH_TO/budget-35k]
 
 The default budget path is ../../budget-35k (where it sits once this PR's base is merged in). This PR's branch
-predates budget-35k, so this run used a checkout of the base branch (claude/desktop-lpbf-fast-track at 8bca4e2b,
-the Dec 18 purchases).
+predates budget-35k, so this run used a checkout of the base branch (claude/desktop-lpbf-fast-track at 03bf559c,
+Dec 19: the Dec 18 purchases and the rows added after them).
 """
 from __future__ import annotations
 
@@ -128,7 +128,7 @@ def main():
 
     L = ["# Cost: the BYU-built recoater against the $35,000 cap", "",
          f"Written by [`../cost.py`](../cost.py) from [`../bom.csv`](../bom.csv) and the base branch's `budget-35k` "
-         f"(commit {b['commit']}, the Dec 18 purchases). `budget-35k` is unchanged; its cap check passes as it "
+         f"(commit {b['commit']}). `budget-35k` is unchanged; its cap check passes as it "
          f"stands. Prices are before tax unless marked; tax is Provo's {TAX * 100:.2f} % on card and eBay buys "
          f"(ME Orders and POs are exempt but take until about Jan 4).", "",
          "## The BOM", "",
@@ -177,10 +177,14 @@ def main():
     row("BYU passes, the Zaber goes back (lean tools, full refund)", both - net_hi, f"the high refund ({usd(net_hi)})")
     row("BYU fails, the Zaber stays (lean tools)", both,
         "the BYU parts are spent; the CL42T kit, sensors and bearings become the piston's spares")
-    L += ["", f"So the brief's \"about $1,300 of headroom\" after a return doesn't hold: the BYU parts cost {usd(now)} "
+    over = both - b["cap"]
+    L += ["", f"So the brief's \"about $1,300 of headroom\" after a return doesn't hold. The BYU parts cost {usd(now)} "
           f"and a return brings back {usd(net_lo)}-{net_hi:,.0f}, so a pass and a return leave "
-          f"{usd(b['cap'] - both + net_lo)}-{b['cap'] - both + net_hi:,.0f}. Holding both through January is "
-          f"{usd(both - b['cap'])} over the cap with the lean tools, and stays over if the BYU stage fails.", "",
+          f"{usd(b['cap'] - both + net_lo)} to {usd(b['cap'] - both + net_hi)} of headroom. Holding both through "
+          f"January is {usd(over)} over the cap with the lean tools, and stays over if the BYU stage fails. Every "
+          f"remedy below together takes off about {usd(rem_total)}"
+          + (f", which leaves January {usd(over - rem_total)} over: the rest would have to come out of the base "
+             f"plan's now list." if rem_total < over else f", which leaves {usd(rem_total - over)} to spare.") , "",
           "### Remedies for January's overlap (Sterling's choice; none is in `bom.csv`)", "",
           "| remedy | saves | basis |", "|---|---:|---|"]
     for name, save, basis, counted in rem:
@@ -214,7 +218,9 @@ def main():
                  f"{'+' if d > 0 else ('-' if d < 0 else '')}{usd(abs(d))} |")
     L += ["", "- **B** leaves January's cap as it is and still replaces the X-LSM150B, but it keeps the Zaber, so "
           f"its {usd(net_lo)}-{net_hi:,.0f} refund is forgone.",
-          "- **C** saves the most, but it needs January's overlap under the cap first (the remedies), and a pass.",
+          ("- **C** saves the most, but January's overlap stays over the cap even with every remedy, so it needs "
+           f"about {usd(over - rem_total)} from the base plan's now list as well as a pass." if rem_total < over else
+           "- **C** saves the most, but it needs January's overlap under the cap first (the remedies), and a pass."),
           "- **D** is C's downside. The parts aren't wasted: a stage that fails a January test can still be fixed "
           "and become B's later upgrade.", ""]
     (HERE / "out" / "cost.md").write_text("\n".join(L) + "\n")
