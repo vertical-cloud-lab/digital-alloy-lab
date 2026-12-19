@@ -324,6 +324,10 @@ scenario, with the refund and tax arithmetic, is in [`out/cost.md`](out/cost.md)
     contacts; the pins are now hardened 52100 for that. T1b's dosing run and T2's dosing strokes measure both. If the
     dosing run fails, the fixes are a slower vibrator (if the hopper still doses) or a bolted arm, whose crash force
     then rests on the CL42T's position-error alarm.
+  - A sturdier redesign, not drawn: carry the arm on a short slide along x (a mini rail) with a detent that lets go
+    along x only, and turn the vibrator so its force turns in y-z. The rail then holds the blade's height through
+    the vibration, and a crash slides the arm back without lifting the blade. It changes how the hopper shakes, so
+    the dose would need checking again (a base-design question).
   - T1b measures all of it. If the seat slips while spreading, a 14 mm seat radius on a larger foot gives 3.4-5.3 N,
     or 5.3-8.9 N with the magnets at full pull (model): a new foot and mount block, about 2-3 h in the shop.
 - **The screw kit's journals are unknown** until it arrives. The CAD adapts (`SCREW_EXTRA`), but the drawings of
