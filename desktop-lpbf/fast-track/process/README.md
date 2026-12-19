@@ -608,6 +608,12 @@ The scanning columns use a 2D thin-plate solve of the element with the first bui
 
   Every line runs along +X, the field is scanned from +Y to −Y, and all of it lies within r = 14 mm of the plate
   centre.
+- **Until the head is tilted** (Dec 19 rubber-duck, `../shop/rubber-duck-dec18.md` §2): every line above 50 W goes
+  30 mm or more from the lens axis, on the plate's back half (y ≥ 0 about its center). With the head level a melt
+  pool returns 4.1 W into the fiber's core at 16–20 mm from the axis and 0.9 W beyond 30 mm, at 400 W
+  ([back reflection §10.4](../../analysis/optics/back-reflection/README.md), model). Re-lay the rung programs to suit,
+  for example as lines along Y stacked in X inside r = 18 mm. With the head tilted 1.5° about the bed, every plate
+  point 16 mm or more from the axis returns 0.93 W or less (simulated with PR 564's `br_cell.py`).
 - **Speed:** the hatch speed sits at the hurrySCAN 25's 1.27 m/s marking speed at f = 254.4. The window reaches past
   2 m/s if the delays are tuned for it.
 - **Calibration:** rung 3's widths and depths re-fit A, and the cube set moves with them. The model and the tables

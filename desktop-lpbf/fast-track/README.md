@@ -739,11 +739,25 @@ by its datasheet), with interference, beam, travel and fit checks. The structura
          5h/254 × (1 + L/s) mm across at a distance L below the lens.
        - With the lens about 140 mm above the focal plane (just under the window) and the target 100–140 mm below
          the lens, f = −12 mm gives 24–32 mm; f = −15 mm gives 20–26 mm; −20 mm gives 15–19 mm and is too weak.
+       - **Placement, checked in the Dec 19 rubber-duck (`shop/rubber-duck-dec18.md` §6, `shop/duck/dump_lens.py`):**
+         the cover-slide holder's lower lip is at z 125.5, so with the holder in, the lens's center goes at about
+         h = 120 mm. The beam on it is then 2.36 mm (1/e²), 18 kW/cm² peak. The target has to sit 134 mm or more
+         below the lens (26.1 mm spot, 150 W/cm² peak at 400 W); at 100 mm it would see 253 W/cm². With the holder
+         out, h = 140 works with the target 112 mm or more below.
+       - #21-027's clear aperture is 5.4 mm. At h = 120 with a 5 mm beam it puts 0.01 W on its rim centered, 0.09 W
+         at 0.5 mm off and 1.4 W at 1.0 mm off: set it on the guide beam to ±0.5 mm. With a 7.5 mm collimator it
+         puts 3.8 W on its rim even centered, so read the collimator's label first and use an Ø8 mm × −12 mm or
+         Edmund #21-029 (Ø9 × −13.5 mm) if it says 7.5 mm.
+       - Run the power steps with the window and the cover slide out (MK-02b bolted down and the tube seated on it
+         keep the stack closed). With the window in, the parked beam would park the window's ghosts inside the
+         f-theta's last element (4 W a face with NIR II, 13.5 W uncoated). With both out, the reading loses only
+         the lens's 0.5 % and the target's reflectance.
        - Tilt the lens 2–3° so its reflections miss the head. Park the beam at the field's center: the lens is 6 mm
          across, so S2 fires no vectors into the dump. `ftctl`'s S2 field (Ø62.1 mm, set by EKSMA's Ø66.3 mouth in
          [`control/ftctl/config.py`](control/ftctl/config.py)) still has to be redone for the Kentek.
-       - Check the spot on the target with the guide laser before the lid closes. Then step the power up (50, 100,
-         200, 400 W), reading the probes at each step.
+       - Check the spot on the target with the guide laser before the lid closes. Then a 5–10 W shot of under 1 s on
+         burn paper over the lens holder (centering) and at the target plane (spot 26 mm or more). Then step the
+         power up (50, 100, 200, 400 W), reading the probes at each step.
      - **Water:** the dump is last in the series loop (laser, then head, then dump), so it takes the loop's whole flow,
        about 4.5 L/min, at the loop's lowest pressure, well under its 50 psi. At 400 W that warms the water about
        1.3 K (2.0 K at Kentek's 2.8 L/min). So zero the two probes against each other with the beam off, in the same

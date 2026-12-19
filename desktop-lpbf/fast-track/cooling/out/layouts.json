@@ -1,0 +1,3795 @@
+{
+ "inputs": {
+  "q_min": 3.5,
+  "p_in": [
+   1.5,
+   3.5
+  ],
+  "q_target": 4.0,
+  "laser_dp_sweep": [
+   0.6,
+   0.9,
+   1.2,
+   1.5,
+   2.0
+  ],
+  "head_q": 1.0,
+  "head_tube_id_m": {
+   "6 mm tube (4 mm bore)": 0.004,
+   "8 mm tube (6 mm bore)": 0.006
+  },
+  "dump_q": 2.84,
+  "set_point_C": 22.0
+ },
+ "parallel": {
+  "source_lpm": 11.5,
+  "source_bar": 2.48,
+  "sources_at_11_5": {
+   "CW-5300DI alone (I pump), straight line": 0.69,
+   "CW-5300DI alone (I pump), parabola": 1.18,
+   "CW-5300DI alone (I pump), straight line to 10 L/min": 0.0,
+   "CW-5200, CW-5300 or CW-6000 with the H pump alone, straight line": 0.14,
+   "TEYU chiller + Procon booster, relief cracking at 3.1 bar": 0.0,
+   "TEYU chiller + Procon booster, relief cracking at 2.4 bar": 0.0,
+   "ThermoFlex 1400 P1, bypass set to 2.4 bar": 0.0
+  }
+ },
+ "drops_at_4": {
+  "supply": 0.054,
+  "strainer": 0.012,
+  "switch": 0.111,
+  "hose_lh": 0.047,
+  "head": 0.064,
+  "hose_hd": 0.054,
+  "dump_tubes": 0.152,
+  "dump": 0.599,
+  "meter": 0.192,
+  "ret": 0.062,
+  "head tubes, 6 mm tube (4 mm bore)": 1.105,
+  "head tubes, 8 mm tube (6 mm bore)": 0.189
+ },
+ "drops_at_1": {
+  "head tubes, 6 mm tube (4 mm bore)": 0.084,
+  "head tubes, 8 mm tube (6 mm bore)": 0.014,
+  "head": 0.004
+ },
+ "need": [
+  {
+   "layout": "S1 laser-head-dump",
+   "head": "6 mm tube (4 mm bore)",
+   "laser_dp35": 0.6,
+   "at_3_5": {
+    "source_lpm": 3.5,
+    "source_bar": 2.5,
+    "laser_inlet_bar": 2.36,
+    "over_max": false
+   },
+   "at_4_0": {
+    "source_lpm": 4.0,
+    "source_bar": 3.24,
+    "laser_inlet_bar": 3.06,
+    "over_max": false
+   }
+  },
+  {
+   "layout": "S1 laser-head-dump",
+   "head": "6 mm tube (4 mm bore)",
+   "laser_dp35": 0.9,
+   "at_3_5": {
+    "source_lpm": 3.5,
+    "source_bar": 2.8,
+    "laser_inlet_bar": 2.66,
+    "over_max": false
+   },
+   "at_4_0": {
+    "source_lpm": 4.0,
+    "source_bar": 3.63,
+    "laser_inlet_bar": 3.45,
+    "over_max": false
+   }
+  },
+  {
+   "layout": "S1 laser-head-dump",
+   "head": "6 mm tube (4 mm bore)",
+   "laser_dp35": 1.2,
+   "at_3_5": {
+    "source_lpm": 3.5,
+    "source_bar": 3.1,
+    "laser_inlet_bar": 2.96,
+    "over_max": false
+   },
+   "at_4_0": {
+    "source_lpm": 4.0,
+    "source_bar": 4.02,
+    "laser_inlet_bar": 3.84,
+    "over_max": true
+   }
+  },
+  {
+   "layout": "S1 laser-head-dump",
+   "head": "6 mm tube (4 mm bore)",
+   "laser_dp35": 1.5,
+   "at_3_5": {
+    "source_lpm": 3.5,
+    "source_bar": 3.4,
+    "laser_inlet_bar": 3.26,
+    "over_max": false
+   },
+   "at_4_0": {
+    "source_lpm": 4.0,
+    "source_bar": 4.41,
+    "laser_inlet_bar": 4.23,
+    "over_max": true
+   }
+  },
+  {
+   "layout": "S1 laser-head-dump",
+   "head": "6 mm tube (4 mm bore)",
+   "laser_dp35": 2.0,
+   "at_3_5": {
+    "source_lpm": 3.5,
+    "source_bar": 3.9,
+    "laser_inlet_bar": 3.76,
+    "over_max": true
+   },
+   "at_4_0": {
+    "source_lpm": 4.0,
+    "source_bar": 5.06,
+    "laser_inlet_bar": 4.89,
+    "over_max": true
+   }
+  },
+  {
+   "layout": "S1 laser-head-dump",
+   "head": "8 mm tube (6 mm bore)",
+   "laser_dp35": 0.6,
+   "at_3_5": {
+    "source_lpm": 3.5,
+    "source_bar": 1.78,
+    "laser_inlet_bar": 1.65,
+    "over_max": false
+   },
+   "at_4_0": {
+    "source_lpm": 4.0,
+    "source_bar": 2.32,
+    "laser_inlet_bar": 2.14,
+    "over_max": false
+   }
+  },
+  {
+   "layout": "S1 laser-head-dump",
+   "head": "8 mm tube (6 mm bore)",
+   "laser_dp35": 0.9,
+   "at_3_5": {
+    "source_lpm": 3.5,
+    "source_bar": 2.08,
+    "laser_inlet_bar": 1.95,
+    "over_max": false
+   },
+   "at_4_0": {
+    "source_lpm": 4.0,
+    "source_bar": 2.71,
+    "laser_inlet_bar": 2.53,
+    "over_max": false
+   }
+  },
+  {
+   "layout": "S1 laser-head-dump",
+   "head": "8 mm tube (6 mm bore)",
+   "laser_dp35": 1.2,
+   "at_3_5": {
+    "source_lpm": 3.5,
+    "source_bar": 2.38,
+    "laser_inlet_bar": 2.25,
+    "over_max": false
+   },
+   "at_4_0": {
+    "source_lpm": 4.0,
+    "source_bar": 3.1,
+    "laser_inlet_bar": 2.93,
+    "over_max": false
+   }
+  },
+  {
+   "layout": "S1 laser-head-dump",
+   "head": "8 mm tube (6 mm bore)",
+   "laser_dp35": 1.5,
+   "at_3_5": {
+    "source_lpm": 3.5,
+    "source_bar": 2.68,
+    "laser_inlet_bar": 2.55,
+    "over_max": false
+   },
+   "at_4_0": {
+    "source_lpm": 4.0,
+    "source_bar": 3.5,
+    "laser_inlet_bar": 3.32,
+    "over_max": false
+   }
+  },
+  {
+   "layout": "S1 laser-head-dump",
+   "head": "8 mm tube (6 mm bore)",
+   "laser_dp35": 2.0,
+   "at_3_5": {
+    "source_lpm": 3.5,
+    "source_bar": 3.18,
+    "laser_inlet_bar": 3.05,
+    "over_max": false
+   },
+   "at_4_0": {
+    "source_lpm": 4.0,
+    "source_bar": 4.15,
+    "laser_inlet_bar": 3.97,
+    "over_max": true
+   }
+  },
+  {
+   "layout": "S1 with the head's bypass",
+   "head": "6 mm tube (4 mm bore)",
+   "laser_dp35": 0.6,
+   "at_3_5": {
+    "source_lpm": 3.5,
+    "source_bar": 1.71,
+    "laser_inlet_bar": 1.57,
+    "over_max": false
+   },
+   "at_4_0": {
+    "source_lpm": 4.0,
+    "source_bar": 2.19,
+    "laser_inlet_bar": 2.01,
+    "over_max": false
+   }
+  },
+  {
+   "layout": "S1 with the head's bypass",
+   "head": "6 mm tube (4 mm bore)",
+   "laser_dp35": 0.9,
+   "at_3_5": {
+    "source_lpm": 3.5,
+    "source_bar": 2.01,
+    "laser_inlet_bar": 1.87,
+    "over_max": false
+   },
+   "at_4_0": {
+    "source_lpm": 4.0,
+    "source_bar": 2.58,
+    "laser_inlet_bar": 2.4,
+    "over_max": false
+   }
+  },
+  {
+   "layout": "S1 with the head's bypass",
+   "head": "6 mm tube (4 mm bore)",
+   "laser_dp35": 1.2,
+   "at_3_5": {
+    "source_lpm": 3.5,
+    "source_bar": 2.31,
+    "laser_inlet_bar": 2.17,
+    "over_max": false
+   },
+   "at_4_0": {
+    "source_lpm": 4.0,
+    "source_bar": 2.97,
+    "laser_inlet_bar": 2.8,
+    "over_max": false
+   }
+  },
+  {
+   "layout": "S1 with the head's bypass",
+   "head": "6 mm tube (4 mm bore)",
+   "laser_dp35": 1.5,
+   "at_3_5": {
+    "source_lpm": 3.5,
+    "source_bar": 2.61,
+    "laser_inlet_bar": 2.47,
+    "over_max": false
+   },
+   "at_4_0": {
+    "source_lpm": 4.0,
+    "source_bar": 3.37,
+    "laser_inlet_bar": 3.19,
+    "over_max": false
+   }
+  },
+  {
+   "layout": "S1 with the head's bypass",
+   "head": "6 mm tube (4 mm bore)",
+   "laser_dp35": 2.0,
+   "at_3_5": {
+    "source_lpm": 3.5,
+    "source_bar": 3.11,
+    "laser_inlet_bar": 2.97,
+    "over_max": false
+   },
+   "at_4_0": {
+    "source_lpm": 4.0,
+    "source_bar": 4.02,
+    "laser_inlet_bar": 3.84,
+    "over_max": true
+   }
+  },
+  {
+   "layout": "S1 with the head's bypass",
+   "head": "8 mm tube (6 mm bore)",
+   "laser_dp35": 0.6,
+   "at_3_5": {
+    "source_lpm": 3.5,
+    "source_bar": 1.61,
+    "laser_inlet_bar": 1.48,
+    "over_max": false
+   },
+   "at_4_0": {
+    "source_lpm": 4.0,
+    "source_bar": 2.09,
+    "laser_inlet_bar": 1.91,
+    "over_max": false
+   }
+  },
+  {
+   "layout": "S1 with the head's bypass",
+   "head": "8 mm tube (6 mm bore)",
+   "laser_dp35": 0.9,
+   "at_3_5": {
+    "source_lpm": 3.5,
+    "source_bar": 1.91,
+    "laser_inlet_bar": 1.78,
+    "over_max": false
+   },
+   "at_4_0": {
+    "source_lpm": 4.0,
+    "source_bar": 2.48,
+    "laser_inlet_bar": 2.31,
+    "over_max": false
+   }
+  },
+  {
+   "layout": "S1 with the head's bypass",
+   "head": "8 mm tube (6 mm bore)",
+   "laser_dp35": 1.2,
+   "at_3_5": {
+    "source_lpm": 3.5,
+    "source_bar": 2.21,
+    "laser_inlet_bar": 2.08,
+    "over_max": false
+   },
+   "at_4_0": {
+    "source_lpm": 4.0,
+    "source_bar": 2.88,
+    "laser_inlet_bar": 2.7,
+    "over_max": false
+   }
+  },
+  {
+   "layout": "S1 with the head's bypass",
+   "head": "8 mm tube (6 mm bore)",
+   "laser_dp35": 1.5,
+   "at_3_5": {
+    "source_lpm": 3.5,
+    "source_bar": 2.51,
+    "laser_inlet_bar": 2.38,
+    "over_max": false
+   },
+   "at_4_0": {
+    "source_lpm": 4.0,
+    "source_bar": 3.27,
+    "laser_inlet_bar": 3.09,
+    "over_max": false
+   }
+  },
+  {
+   "layout": "S1 with the head's bypass",
+   "head": "8 mm tube (6 mm bore)",
+   "laser_dp35": 2.0,
+   "at_3_5": {
+    "source_lpm": 3.5,
+    "source_bar": 3.01,
+    "laser_inlet_bar": 2.88,
+    "over_max": false
+   },
+   "at_4_0": {
+    "source_lpm": 4.0,
+    "source_bar": 3.92,
+    "laser_inlet_bar": 3.74,
+    "over_max": true
+   }
+  },
+  {
+   "layout": "S2 head-laser, dump apart",
+   "head": "6 mm tube (4 mm bore)",
+   "laser_dp35": 0.6,
+   "at_3_5": {
+    "source_lpm": 3.5,
+    "source_bar": 2.58,
+    "laser_inlet_bar": 1.5,
+    "over_max": false
+   },
+   "at_4_0": {
+    "source_lpm": 4.0,
+    "source_bar": 2.89,
+    "laser_inlet_bar": 1.5,
+    "over_max": false
+   }
+  },
+  {
+   "layout": "S2 head-laser, dump apart",
+   "head": "6 mm tube (4 mm bore)",
+   "laser_dp35": 0.9,
+   "at_3_5": {
+    "source_lpm": 3.5,
+    "source_bar": 2.58,
+    "laser_inlet_bar": 1.5,
+    "over_max": false
+   },
+   "at_4_0": {
+    "source_lpm": 4.0,
+    "source_bar": 2.89,
+    "laser_inlet_bar": 1.5,
+    "over_max": false
+   }
+  },
+  {
+   "layout": "S2 head-laser, dump apart",
+   "head": "6 mm tube (4 mm bore)",
+   "laser_dp35": 1.2,
+   "at_3_5": {
+    "source_lpm": 3.5,
+    "source_bar": 2.58,
+    "laser_inlet_bar": 1.5,
+    "over_max": false
+   },
+   "at_4_0": {
+    "source_lpm": 4.0,
+    "source_bar": 3.02,
+    "laser_inlet_bar": 1.63,
+    "over_max": false
+   }
+  },
+  {
+   "layout": "S2 head-laser, dump apart",
+   "head": "6 mm tube (4 mm bore)",
+   "laser_dp35": 1.5,
+   "at_3_5": {
+    "source_lpm": 3.5,
+    "source_bar": 2.63,
+    "laser_inlet_bar": 1.55,
+    "over_max": false
+   },
+   "at_4_0": {
+    "source_lpm": 4.0,
+    "source_bar": 3.41,
+    "laser_inlet_bar": 2.02,
+    "over_max": false
+   }
+  },
+  {
+   "layout": "S2 head-laser, dump apart",
+   "head": "6 mm tube (4 mm bore)",
+   "laser_dp35": 2.0,
+   "at_3_5": {
+    "source_lpm": 3.5,
+    "source_bar": 3.13,
+    "laser_inlet_bar": 2.05,
+    "over_max": false
+   },
+   "at_4_0": {
+    "source_lpm": 4.0,
+    "source_bar": 4.07,
+    "laser_inlet_bar": 2.67,
+    "over_max": false
+   }
+  },
+  {
+   "layout": "S2 head-laser, dump apart",
+   "head": "8 mm tube (6 mm bore)",
+   "laser_dp35": 0.6,
+   "at_3_5": {
+    "source_lpm": 3.5,
+    "source_bar": 1.87,
+    "laser_inlet_bar": 1.5,
+    "over_max": false
+   },
+   "at_4_0": {
+    "source_lpm": 4.0,
+    "source_bar": 1.98,
+    "laser_inlet_bar": 1.5,
+    "over_max": false
+   }
+  },
+  {
+   "layout": "S2 head-laser, dump apart",
+   "head": "8 mm tube (6 mm bore)",
+   "laser_dp35": 0.9,
+   "at_3_5": {
+    "source_lpm": 3.5,
+    "source_bar": 1.87,
+    "laser_inlet_bar": 1.5,
+    "over_max": false
+   },
+   "at_4_0": {
+    "source_lpm": 4.0,
+    "source_bar": 1.98,
+    "laser_inlet_bar": 1.5,
+    "over_max": false
+   }
+  },
+  {
+   "layout": "S2 head-laser, dump apart",
+   "head": "8 mm tube (6 mm bore)",
+   "laser_dp35": 1.2,
+   "at_3_5": {
+    "source_lpm": 3.5,
+    "source_bar": 1.87,
+    "laser_inlet_bar": 1.5,
+    "over_max": false
+   },
+   "at_4_0": {
+    "source_lpm": 4.0,
+    "source_bar": 2.11,
+    "laser_inlet_bar": 1.63,
+    "over_max": false
+   }
+  },
+  {
+   "layout": "S2 head-laser, dump apart",
+   "head": "8 mm tube (6 mm bore)",
+   "laser_dp35": 1.5,
+   "at_3_5": {
+    "source_lpm": 3.5,
+    "source_bar": 1.92,
+    "laser_inlet_bar": 1.55,
+    "over_max": false
+   },
+   "at_4_0": {
+    "source_lpm": 4.0,
+    "source_bar": 2.5,
+    "laser_inlet_bar": 2.02,
+    "over_max": false
+   }
+  },
+  {
+   "layout": "S2 head-laser, dump apart",
+   "head": "8 mm tube (6 mm bore)",
+   "laser_dp35": 2.0,
+   "at_3_5": {
+    "source_lpm": 3.5,
+    "source_bar": 2.42,
+    "laser_inlet_bar": 2.05,
+    "over_max": false
+   },
+   "at_4_0": {
+    "source_lpm": 4.0,
+    "source_bar": 3.15,
+    "laser_inlet_bar": 2.67,
+    "over_max": false
+   }
+  },
+  {
+   "layout": "R laser alone, head on a 1 L/min branch, dump apart",
+   "head": "any",
+   "laser_dp35": 0.6,
+   "at_3_5": {
+    "source_lpm": 4.5,
+    "source_bar": 1.67,
+    "laser_inlet_bar": 1.5,
+    "over_max": false
+   },
+   "at_4_0": {
+    "source_lpm": 5.0,
+    "source_bar": 1.71,
+    "laser_inlet_bar": 1.5,
+    "over_max": false
+   }
+  },
+  {
+   "layout": "R laser alone, head on a 1 L/min branch, dump apart",
+   "head": "any",
+   "laser_dp35": 0.9,
+   "at_3_5": {
+    "source_lpm": 4.5,
+    "source_bar": 1.67,
+    "laser_inlet_bar": 1.5,
+    "over_max": false
+   },
+   "at_4_0": {
+    "source_lpm": 5.0,
+    "source_bar": 1.71,
+    "laser_inlet_bar": 1.5,
+    "over_max": false
+   }
+  },
+  {
+   "layout": "R laser alone, head on a 1 L/min branch, dump apart",
+   "head": "any",
+   "laser_dp35": 1.2,
+   "at_3_5": {
+    "source_lpm": 4.5,
+    "source_bar": 1.67,
+    "laser_inlet_bar": 1.5,
+    "over_max": false
+   },
+   "at_4_0": {
+    "source_lpm": 5.0,
+    "source_bar": 1.87,
+    "laser_inlet_bar": 1.66,
+    "over_max": false
+   }
+  },
+  {
+   "layout": "R laser alone, head on a 1 L/min branch, dump apart",
+   "head": "any",
+   "laser_dp35": 1.5,
+   "at_3_5": {
+    "source_lpm": 4.5,
+    "source_bar": 1.74,
+    "laser_inlet_bar": 1.58,
+    "over_max": false
+   },
+   "at_4_0": {
+    "source_lpm": 5.0,
+    "source_bar": 2.26,
+    "laser_inlet_bar": 2.05,
+    "over_max": false
+   }
+  },
+  {
+   "layout": "R laser alone, head on a 1 L/min branch, dump apart",
+   "head": "any",
+   "laser_dp35": 2.0,
+   "at_3_5": {
+    "source_lpm": 4.5,
+    "source_bar": 2.24,
+    "laser_inlet_bar": 2.08,
+    "over_max": false
+   },
+   "at_4_0": {
+    "source_lpm": 5.0,
+    "source_bar": 2.92,
+    "laser_inlet_bar": 2.7,
+    "over_max": false
+   }
+  }
+ ],
+ "run": [
+  {
+   "source": "CW-5300DI alone (I pump), straight line",
+   "layout": "S1 laser-head-dump",
+   "head": "6 mm tube (4 mm bore)",
+   "laser_dp35": 0.6,
+   "laser_lpm": 3.1,
+   "laser_inlet_bar": 1.87,
+   "source_bar": 1.98,
+   "meets": false,
+   "meets_target": false
+  },
+  {
+   "source": "CW-5300DI alone (I pump), straight line",
+   "layout": "S1 laser-head-dump",
+   "head": "6 mm tube (4 mm bore)",
+   "laser_dp35": 0.9,
+   "laser_lpm": 2.95,
+   "laser_inlet_bar": 1.9,
+   "source_bar": 2.0,
+   "meets": false,
+   "meets_target": false
+  },
+  {
+   "source": "CW-5300DI alone (I pump), straight line",
+   "layout": "S1 laser-head-dump",
+   "head": "6 mm tube (4 mm bore)",
+   "laser_dp35": 1.2,
+   "laser_lpm": 2.81,
+   "laser_inlet_bar": 1.93,
+   "source_bar": 2.02,
+   "meets": false,
+   "meets_target": false
+  },
+  {
+   "source": "CW-5300DI alone (I pump), straight line",
+   "layout": "S1 laser-head-dump",
+   "head": "6 mm tube (4 mm bore)",
+   "laser_dp35": 1.5,
+   "laser_lpm": 2.69,
+   "laser_inlet_bar": 1.95,
+   "source_bar": 2.04,
+   "meets": false,
+   "meets_target": false
+  },
+  {
+   "source": "CW-5300DI alone (I pump), straight line",
+   "layout": "S1 laser-head-dump",
+   "head": "6 mm tube (4 mm bore)",
+   "laser_dp35": 2.0,
+   "laser_lpm": 2.53,
+   "laser_inlet_bar": 1.99,
+   "source_bar": 2.06,
+   "meets": false,
+   "meets_target": false
+  },
+  {
+   "source": "CW-5300DI alone (I pump), straight line",
+   "layout": "S1 laser-head-dump",
+   "head": "8 mm tube (6 mm bore)",
+   "laser_dp35": 0.6,
+   "laser_lpm": 3.61,
+   "laser_inlet_bar": 1.75,
+   "source_bar": 1.9,
+   "meets": true,
+   "meets_target": false
+  },
+  {
+   "source": "CW-5300DI alone (I pump), straight line",
+   "layout": "S1 laser-head-dump",
+   "head": "8 mm tube (6 mm bore)",
+   "laser_dp35": 0.9,
+   "laser_lpm": 3.37,
+   "laser_inlet_bar": 1.81,
+   "source_bar": 1.93,
+   "meets": false,
+   "meets_target": false
+  },
+  {
+   "source": "CW-5300DI alone (I pump), straight line",
+   "layout": "S1 laser-head-dump",
+   "head": "8 mm tube (6 mm bore)",
+   "laser_dp35": 1.2,
+   "laser_lpm": 3.17,
+   "laser_inlet_bar": 1.85,
+   "source_bar": 1.96,
+   "meets": false,
+   "meets_target": false
+  },
+  {
+   "source": "CW-5300DI alone (I pump), straight line",
+   "layout": "S1 laser-head-dump",
+   "head": "8 mm tube (6 mm bore)",
+   "laser_dp35": 1.5,
+   "laser_lpm": 3.01,
+   "laser_inlet_bar": 1.89,
+   "source_bar": 1.99,
+   "meets": false,
+   "meets_target": false
+  },
+  {
+   "source": "CW-5300DI alone (I pump), straight line",
+   "layout": "S1 laser-head-dump",
+   "head": "8 mm tube (6 mm bore)",
+   "laser_dp35": 2.0,
+   "laser_lpm": 2.78,
+   "laser_inlet_bar": 1.94,
+   "source_bar": 2.02,
+   "meets": false,
+   "meets_target": false
+  },
+  {
+   "source": "CW-5300DI alone (I pump), straight line",
+   "layout": "S1 with the head's bypass",
+   "head": "6 mm tube (4 mm bore)",
+   "laser_dp35": 0.6,
+   "laser_lpm": 3.69,
+   "laser_inlet_bar": 1.73,
+   "source_bar": 1.89,
+   "meets": true,
+   "meets_target": false
+  },
+  {
+   "source": "CW-5300DI alone (I pump), straight line",
+   "layout": "S1 with the head's bypass",
+   "head": "6 mm tube (4 mm bore)",
+   "laser_dp35": 0.9,
+   "laser_lpm": 3.42,
+   "laser_inlet_bar": 1.8,
+   "source_bar": 1.93,
+   "meets": false,
+   "meets_target": false
+  },
+  {
+   "source": "CW-5300DI alone (I pump), straight line",
+   "layout": "S1 with the head's bypass",
+   "head": "6 mm tube (4 mm bore)",
+   "laser_dp35": 1.2,
+   "laser_lpm": 3.2,
+   "laser_inlet_bar": 1.84,
+   "source_bar": 1.96,
+   "meets": false,
+   "meets_target": false
+  },
+  {
+   "source": "CW-5300DI alone (I pump), straight line",
+   "layout": "S1 with the head's bypass",
+   "head": "6 mm tube (4 mm bore)",
+   "laser_dp35": 1.5,
+   "laser_lpm": 3.03,
+   "laser_inlet_bar": 1.88,
+   "source_bar": 1.99,
+   "meets": false,
+   "meets_target": false
+  },
+  {
+   "source": "CW-5300DI alone (I pump), straight line",
+   "layout": "S1 with the head's bypass",
+   "head": "6 mm tube (4 mm bore)",
+   "laser_dp35": 2.0,
+   "laser_lpm": 2.79,
+   "laser_inlet_bar": 1.94,
+   "source_bar": 2.02,
+   "meets": false,
+   "meets_target": false
+  },
+  {
+   "source": "CW-5300DI alone (I pump), straight line",
+   "layout": "S1 with the head's bypass",
+   "head": "8 mm tube (6 mm bore)",
+   "laser_dp35": 0.6,
+   "laser_lpm": 3.78,
+   "laser_inlet_bar": 1.71,
+   "source_bar": 1.87,
+   "meets": true,
+   "meets_target": false
+  },
+  {
+   "source": "CW-5300DI alone (I pump), straight line",
+   "layout": "S1 with the head's bypass",
+   "head": "8 mm tube (6 mm bore)",
+   "laser_dp35": 0.9,
+   "laser_lpm": 3.5,
+   "laser_inlet_bar": 1.78,
+   "source_bar": 1.91,
+   "meets": true,
+   "meets_target": false
+  },
+  {
+   "source": "CW-5300DI alone (I pump), straight line",
+   "layout": "S1 with the head's bypass",
+   "head": "8 mm tube (6 mm bore)",
+   "laser_dp35": 1.2,
+   "laser_lpm": 3.28,
+   "laser_inlet_bar": 1.83,
+   "source_bar": 1.95,
+   "meets": false,
+   "meets_target": false
+  },
+  {
+   "source": "CW-5300DI alone (I pump), straight line",
+   "layout": "S1 with the head's bypass",
+   "head": "8 mm tube (6 mm bore)",
+   "laser_dp35": 1.5,
+   "laser_lpm": 3.1,
+   "laser_inlet_bar": 1.87,
+   "source_bar": 1.98,
+   "meets": false,
+   "meets_target": false
+  },
+  {
+   "source": "CW-5300DI alone (I pump), straight line",
+   "layout": "S1 with the head's bypass",
+   "head": "8 mm tube (6 mm bore)",
+   "laser_dp35": 2.0,
+   "laser_lpm": 2.85,
+   "laser_inlet_bar": 1.92,
+   "source_bar": 2.01,
+   "meets": false,
+   "meets_target": false
+  },
+  {
+   "source": "CW-5300DI alone (I pump), straight line",
+   "layout": "S2 head-laser, dump apart",
+   "head": "6 mm tube (4 mm bore)",
+   "laser_dp35": 0.6,
+   "laser_lpm": 2.49,
+   "laser_inlet_bar": 1.5,
+   "source_bar": 2.07,
+   "meets": false,
+   "meets_target": false,
+   "valve_open_lpm": 3.66,
+   "valve_open_inlet_bar": 0.71,
+   "needs_back_pressure": true
+  },
+  {
+   "source": "CW-5300DI alone (I pump), straight line",
+   "layout": "S2 head-laser, dump apart",
+   "head": "6 mm tube (4 mm bore)",
+   "laser_dp35": 0.9,
+   "laser_lpm": 2.49,
+   "laser_inlet_bar": 1.5,
+   "source_bar": 2.07,
+   "meets": false,
+   "meets_target": false,
+   "valve_open_lpm": 3.41,
+   "valve_open_inlet_bar": 0.9,
+   "needs_back_pressure": true
+  },
+  {
+   "source": "CW-5300DI alone (I pump), straight line",
+   "layout": "S2 head-laser, dump apart",
+   "head": "6 mm tube (4 mm bore)",
+   "laser_dp35": 1.2,
+   "laser_lpm": 2.49,
+   "laser_inlet_bar": 1.5,
+   "source_bar": 2.07,
+   "meets": false,
+   "meets_target": false,
+   "valve_open_lpm": 3.2,
+   "valve_open_inlet_bar": 1.05,
+   "needs_back_pressure": true
+  },
+  {
+   "source": "CW-5300DI alone (I pump), straight line",
+   "layout": "S2 head-laser, dump apart",
+   "head": "6 mm tube (4 mm bore)",
+   "laser_dp35": 1.5,
+   "laser_lpm": 2.49,
+   "laser_inlet_bar": 1.5,
+   "source_bar": 2.07,
+   "meets": false,
+   "meets_target": false,
+   "valve_open_lpm": 3.03,
+   "valve_open_inlet_bar": 1.16,
+   "needs_back_pressure": true
+  },
+  {
+   "source": "CW-5300DI alone (I pump), straight line",
+   "layout": "S2 head-laser, dump apart",
+   "head": "6 mm tube (4 mm bore)",
+   "laser_dp35": 2.0,
+   "laser_lpm": 2.49,
+   "laser_inlet_bar": 1.5,
+   "source_bar": 2.07,
+   "meets": false,
+   "meets_target": false,
+   "valve_open_lpm": 2.8,
+   "valve_open_inlet_bar": 1.31,
+   "needs_back_pressure": true
+  },
+  {
+   "source": "CW-5300DI alone (I pump), straight line",
+   "layout": "S2 head-laser, dump apart",
+   "head": "8 mm tube (6 mm bore)",
+   "laser_dp35": 0.6,
+   "laser_lpm": 3.62,
+   "laser_inlet_bar": 1.5,
+   "source_bar": 1.9,
+   "meets": true,
+   "meets_target": false,
+   "valve_open_lpm": 4.61,
+   "valve_open_inlet_bar": 1.12,
+   "needs_back_pressure": true
+  },
+  {
+   "source": "CW-5300DI alone (I pump), straight line",
+   "layout": "S2 head-laser, dump apart",
+   "head": "8 mm tube (6 mm bore)",
+   "laser_dp35": 0.9,
+   "laser_lpm": 3.62,
+   "laser_inlet_bar": 1.5,
+   "source_bar": 1.9,
+   "meets": true,
+   "meets_target": false,
+   "valve_open_lpm": 4.12,
+   "valve_open_inlet_bar": 1.31,
+   "needs_back_pressure": true
+  },
+  {
+   "source": "CW-5300DI alone (I pump), straight line",
+   "layout": "S2 head-laser, dump apart",
+   "head": "8 mm tube (6 mm bore)",
+   "laser_dp35": 1.2,
+   "laser_lpm": 3.62,
+   "laser_inlet_bar": 1.5,
+   "source_bar": 1.9,
+   "meets": true,
+   "meets_target": false,
+   "valve_open_lpm": 3.77,
+   "valve_open_inlet_bar": 1.45,
+   "needs_back_pressure": true
+  },
+  {
+   "source": "CW-5300DI alone (I pump), straight line",
+   "layout": "S2 head-laser, dump apart",
+   "head": "8 mm tube (6 mm bore)",
+   "laser_dp35": 1.5,
+   "laser_lpm": 3.5,
+   "laser_inlet_bar": 1.55,
+   "source_bar": 1.91,
+   "meets": false,
+   "meets_target": false,
+   "valve_open_lpm": 3.5,
+   "valve_open_inlet_bar": 1.55,
+   "needs_back_pressure": false
+  },
+  {
+   "source": "CW-5300DI alone (I pump), straight line",
+   "layout": "S2 head-laser, dump apart",
+   "head": "8 mm tube (6 mm bore)",
+   "laser_dp35": 2.0,
+   "laser_lpm": 3.15,
+   "laser_inlet_bar": 1.66,
+   "source_bar": 1.97,
+   "meets": false,
+   "meets_target": false,
+   "valve_open_lpm": 3.15,
+   "valve_open_inlet_bar": 1.66,
+   "needs_back_pressure": false
+  },
+  {
+   "source": "CW-5300DI alone (I pump), straight line",
+   "layout": "R laser alone, head on a 1 L/min branch, dump apart",
+   "head": "any",
+   "laser_dp35": 0.6,
+   "laser_lpm": 3.89,
+   "laser_inlet_bar": 1.5,
+   "source_bar": 1.7,
+   "meets": true,
+   "meets_target": false,
+   "valve_open_lpm": 4.83,
+   "valve_open_inlet_bar": 1.26,
+   "needs_back_pressure": true
+  },
+  {
+   "source": "CW-5300DI alone (I pump), straight line",
+   "layout": "R laser alone, head on a 1 L/min branch, dump apart",
+   "head": "any",
+   "laser_dp35": 0.9,
+   "laser_lpm": 3.89,
+   "laser_inlet_bar": 1.5,
+   "source_bar": 1.7,
+   "meets": true,
+   "meets_target": false,
+   "valve_open_lpm": 4.23,
+   "valve_open_inlet_bar": 1.42,
+   "needs_back_pressure": true
+  },
+  {
+   "source": "CW-5300DI alone (I pump), straight line",
+   "layout": "R laser alone, head on a 1 L/min branch, dump apart",
+   "head": "any",
+   "laser_dp35": 1.2,
+   "laser_lpm": 3.82,
+   "laser_inlet_bar": 1.52,
+   "source_bar": 1.71,
+   "meets": true,
+   "meets_target": false,
+   "valve_open_lpm": 3.82,
+   "valve_open_inlet_bar": 1.52,
+   "needs_back_pressure": false
+  },
+  {
+   "source": "CW-5300DI alone (I pump), straight line",
+   "layout": "R laser alone, head on a 1 L/min branch, dump apart",
+   "head": "any",
+   "laser_dp35": 1.5,
+   "laser_lpm": 3.51,
+   "laser_inlet_bar": 1.59,
+   "source_bar": 1.76,
+   "meets": true,
+   "meets_target": false,
+   "valve_open_lpm": 3.51,
+   "valve_open_inlet_bar": 1.59,
+   "needs_back_pressure": false
+  },
+  {
+   "source": "CW-5300DI alone (I pump), straight line",
+   "layout": "R laser alone, head on a 1 L/min branch, dump apart",
+   "head": "any",
+   "laser_dp35": 2.0,
+   "laser_lpm": 3.14,
+   "laser_inlet_bar": 1.68,
+   "source_bar": 1.82,
+   "meets": false,
+   "meets_target": false,
+   "valve_open_lpm": 3.14,
+   "valve_open_inlet_bar": 1.68,
+   "needs_back_pressure": false
+  },
+  {
+   "source": "CW-5300DI alone (I pump), parabola",
+   "layout": "S1 laser-head-dump",
+   "head": "6 mm tube (4 mm bore)",
+   "laser_dp35": 0.6,
+   "laser_lpm": 3.39,
+   "laser_inlet_bar": 2.21,
+   "source_bar": 2.34,
+   "meets": false,
+   "meets_target": false
+  },
+  {
+   "source": "CW-5300DI alone (I pump), parabola",
+   "layout": "S1 laser-head-dump",
+   "head": "6 mm tube (4 mm bore)",
+   "laser_dp35": 0.9,
+   "laser_lpm": 3.2,
+   "laser_inlet_bar": 2.24,
+   "source_bar": 2.35,
+   "meets": false,
+   "meets_target": false
+  },
+  {
+   "source": "CW-5300DI alone (I pump), parabola",
+   "layout": "S1 laser-head-dump",
+   "head": "6 mm tube (4 mm bore)",
+   "laser_dp35": 1.2,
+   "laser_lpm": 3.05,
+   "laser_inlet_bar": 2.26,
+   "source_bar": 2.36,
+   "meets": false,
+   "meets_target": false
+  },
+  {
+   "source": "CW-5300DI alone (I pump), parabola",
+   "layout": "S1 laser-head-dump",
+   "head": "6 mm tube (4 mm bore)",
+   "laser_dp35": 1.5,
+   "laser_lpm": 2.91,
+   "laser_inlet_bar": 2.27,
+   "source_bar": 2.37,
+   "meets": false,
+   "meets_target": false
+  },
+  {
+   "source": "CW-5300DI alone (I pump), parabola",
+   "layout": "S1 laser-head-dump",
+   "head": "6 mm tube (4 mm bore)",
+   "laser_dp35": 2.0,
+   "laser_lpm": 2.72,
+   "laser_inlet_bar": 2.29,
+   "source_bar": 2.38,
+   "meets": false,
+   "meets_target": false
+  },
+  {
+   "source": "CW-5300DI alone (I pump), parabola",
+   "layout": "S1 laser-head-dump",
+   "head": "8 mm tube (6 mm bore)",
+   "laser_dp35": 0.6,
+   "laser_lpm": 3.98,
+   "laser_inlet_bar": 2.12,
+   "source_bar": 2.3,
+   "meets": true,
+   "meets_target": false
+  },
+  {
+   "source": "CW-5300DI alone (I pump), parabola",
+   "layout": "S1 laser-head-dump",
+   "head": "8 mm tube (6 mm bore)",
+   "laser_dp35": 0.9,
+   "laser_lpm": 3.7,
+   "laser_inlet_bar": 2.17,
+   "source_bar": 2.32,
+   "meets": true,
+   "meets_target": false
+  },
+  {
+   "source": "CW-5300DI alone (I pump), parabola",
+   "layout": "S1 laser-head-dump",
+   "head": "8 mm tube (6 mm bore)",
+   "laser_dp35": 1.2,
+   "laser_lpm": 3.46,
+   "laser_inlet_bar": 2.2,
+   "source_bar": 2.34,
+   "meets": false,
+   "meets_target": false
+  },
+  {
+   "source": "CW-5300DI alone (I pump), parabola",
+   "layout": "S1 laser-head-dump",
+   "head": "8 mm tube (6 mm bore)",
+   "laser_dp35": 1.5,
+   "laser_lpm": 3.27,
+   "laser_inlet_bar": 2.23,
+   "source_bar": 2.35,
+   "meets": false,
+   "meets_target": false
+  },
+  {
+   "source": "CW-5300DI alone (I pump), parabola",
+   "layout": "S1 laser-head-dump",
+   "head": "8 mm tube (6 mm bore)",
+   "laser_dp35": 2.0,
+   "laser_lpm": 3.01,
+   "laser_inlet_bar": 2.26,
+   "source_bar": 2.36,
+   "meets": false,
+   "meets_target": false
+  },
+  {
+   "source": "CW-5300DI alone (I pump), parabola",
+   "layout": "S1 with the head's bypass",
+   "head": "6 mm tube (4 mm bore)",
+   "laser_dp35": 0.6,
+   "laser_lpm": 4.1,
+   "laser_inlet_bar": 2.1,
+   "source_bar": 2.29,
+   "meets": true,
+   "meets_target": true
+  },
+  {
+   "source": "CW-5300DI alone (I pump), parabola",
+   "layout": "S1 with the head's bypass",
+   "head": "6 mm tube (4 mm bore)",
+   "laser_dp35": 0.9,
+   "laser_lpm": 3.77,
+   "laser_inlet_bar": 2.16,
+   "source_bar": 2.31,
+   "meets": true,
+   "meets_target": false
+  },
+  {
+   "source": "CW-5300DI alone (I pump), parabola",
+   "layout": "S1 with the head's bypass",
+   "head": "6 mm tube (4 mm bore)",
+   "laser_dp35": 1.2,
+   "laser_lpm": 3.52,
+   "laser_inlet_bar": 2.19,
+   "source_bar": 2.33,
+   "meets": true,
+   "meets_target": false
+  },
+  {
+   "source": "CW-5300DI alone (I pump), parabola",
+   "layout": "S1 with the head's bypass",
+   "head": "6 mm tube (4 mm bore)",
+   "laser_dp35": 1.5,
+   "laser_lpm": 3.31,
+   "laser_inlet_bar": 2.22,
+   "source_bar": 2.35,
+   "meets": false,
+   "meets_target": false
+  },
+  {
+   "source": "CW-5300DI alone (I pump), parabola",
+   "layout": "S1 with the head's bypass",
+   "head": "6 mm tube (4 mm bore)",
+   "laser_dp35": 2.0,
+   "laser_lpm": 3.03,
+   "laser_inlet_bar": 2.26,
+   "source_bar": 2.36,
+   "meets": false,
+   "meets_target": false
+  },
+  {
+   "source": "CW-5300DI alone (I pump), parabola",
+   "layout": "S1 with the head's bypass",
+   "head": "8 mm tube (6 mm bore)",
+   "laser_dp35": 0.6,
+   "laser_lpm": 4.18,
+   "laser_inlet_bar": 2.09,
+   "source_bar": 2.28,
+   "meets": true,
+   "meets_target": true
+  },
+  {
+   "source": "CW-5300DI alone (I pump), parabola",
+   "layout": "S1 with the head's bypass",
+   "head": "8 mm tube (6 mm bore)",
+   "laser_dp35": 0.9,
+   "laser_lpm": 3.85,
+   "laser_inlet_bar": 2.14,
+   "source_bar": 2.31,
+   "meets": true,
+   "meets_target": false
+  },
+  {
+   "source": "CW-5300DI alone (I pump), parabola",
+   "layout": "S1 with the head's bypass",
+   "head": "8 mm tube (6 mm bore)",
+   "laser_dp35": 1.2,
+   "laser_lpm": 3.59,
+   "laser_inlet_bar": 2.18,
+   "source_bar": 2.33,
+   "meets": true,
+   "meets_target": false
+  },
+  {
+   "source": "CW-5300DI alone (I pump), parabola",
+   "layout": "S1 with the head's bypass",
+   "head": "8 mm tube (6 mm bore)",
+   "laser_dp35": 1.5,
+   "laser_lpm": 3.38,
+   "laser_inlet_bar": 2.21,
+   "source_bar": 2.34,
+   "meets": false,
+   "meets_target": false
+  },
+  {
+   "source": "CW-5300DI alone (I pump), parabola",
+   "layout": "S1 with the head's bypass",
+   "head": "8 mm tube (6 mm bore)",
+   "laser_dp35": 2.0,
+   "laser_lpm": 3.09,
+   "laser_inlet_bar": 2.25,
+   "source_bar": 2.36,
+   "meets": false,
+   "meets_target": false
+  },
+  {
+   "source": "CW-5300DI alone (I pump), parabola",
+   "layout": "S2 head-laser, dump apart",
+   "head": "6 mm tube (4 mm bore)",
+   "laser_dp35": 0.6,
+   "laser_lpm": 3.1,
+   "laser_inlet_bar": 1.5,
+   "source_bar": 2.36,
+   "meets": false,
+   "meets_target": false,
+   "valve_open_lpm": 4.05,
+   "valve_open_inlet_bar": 0.87,
+   "needs_back_pressure": true
+  },
+  {
+   "source": "CW-5300DI alone (I pump), parabola",
+   "layout": "S2 head-laser, dump apart",
+   "head": "6 mm tube (4 mm bore)",
+   "laser_dp35": 0.9,
+   "laser_lpm": 3.1,
+   "laser_inlet_bar": 1.5,
+   "source_bar": 2.36,
+   "meets": false,
+   "meets_target": false,
+   "valve_open_lpm": 3.75,
+   "valve_open_inlet_bar": 1.09,
+   "needs_back_pressure": true
+  },
+  {
+   "source": "CW-5300DI alone (I pump), parabola",
+   "layout": "S2 head-laser, dump apart",
+   "head": "6 mm tube (4 mm bore)",
+   "laser_dp35": 1.2,
+   "laser_lpm": 3.1,
+   "laser_inlet_bar": 1.5,
+   "source_bar": 2.36,
+   "meets": false,
+   "meets_target": false,
+   "valve_open_lpm": 3.5,
+   "valve_open_inlet_bar": 1.25,
+   "needs_back_pressure": true
+  },
+  {
+   "source": "CW-5300DI alone (I pump), parabola",
+   "layout": "S2 head-laser, dump apart",
+   "head": "6 mm tube (4 mm bore)",
+   "laser_dp35": 1.5,
+   "laser_lpm": 3.1,
+   "laser_inlet_bar": 1.5,
+   "source_bar": 2.36,
+   "meets": false,
+   "meets_target": false,
+   "valve_open_lpm": 3.3,
+   "valve_open_inlet_bar": 1.38,
+   "needs_back_pressure": true
+  },
+  {
+   "source": "CW-5300DI alone (I pump), parabola",
+   "layout": "S2 head-laser, dump apart",
+   "head": "6 mm tube (4 mm bore)",
+   "laser_dp35": 2.0,
+   "laser_lpm": 3.03,
+   "laser_inlet_bar": 1.54,
+   "source_bar": 2.36,
+   "meets": false,
+   "meets_target": false,
+   "valve_open_lpm": 3.03,
+   "valve_open_inlet_bar": 1.54,
+   "needs_back_pressure": false
+  },
+  {
+   "source": "CW-5300DI alone (I pump), parabola",
+   "layout": "S2 head-laser, dump apart",
+   "head": "8 mm tube (6 mm bore)",
+   "laser_dp35": 0.6,
+   "laser_lpm": 4.94,
+   "laser_inlet_bar": 1.5,
+   "source_bar": 2.22,
+   "meets": true,
+   "meets_target": true,
+   "valve_open_lpm": 5.17,
+   "valve_open_inlet_bar": 1.41,
+   "needs_back_pressure": true
+  },
+  {
+   "source": "CW-5300DI alone (I pump), parabola",
+   "layout": "S2 head-laser, dump apart",
+   "head": "8 mm tube (6 mm bore)",
+   "laser_dp35": 0.9,
+   "laser_lpm": 4.59,
+   "laser_inlet_bar": 1.63,
+   "source_bar": 2.25,
+   "meets": true,
+   "meets_target": true,
+   "valve_open_lpm": 4.59,
+   "valve_open_inlet_bar": 1.63,
+   "needs_back_pressure": false
+  },
+  {
+   "source": "CW-5300DI alone (I pump), parabola",
+   "layout": "S2 head-laser, dump apart",
+   "head": "8 mm tube (6 mm bore)",
+   "laser_dp35": 1.2,
+   "laser_lpm": 4.17,
+   "laser_inlet_bar": 1.77,
+   "source_bar": 2.28,
+   "meets": true,
+   "meets_target": true,
+   "valve_open_lpm": 4.17,
+   "valve_open_inlet_bar": 1.77,
+   "needs_back_pressure": false
+  },
+  {
+   "source": "CW-5300DI alone (I pump), parabola",
+   "layout": "S2 head-laser, dump apart",
+   "head": "8 mm tube (6 mm bore)",
+   "laser_dp35": 1.5,
+   "laser_lpm": 3.84,
+   "laser_inlet_bar": 1.87,
+   "source_bar": 2.31,
+   "meets": true,
+   "meets_target": false,
+   "valve_open_lpm": 3.84,
+   "valve_open_inlet_bar": 1.87,
+   "needs_back_pressure": false
+  },
+  {
+   "source": "CW-5300DI alone (I pump), parabola",
+   "layout": "S2 head-laser, dump apart",
+   "head": "8 mm tube (6 mm bore)",
+   "laser_dp35": 2.0,
+   "laser_lpm": 3.44,
+   "laser_inlet_bar": 1.98,
+   "source_bar": 2.34,
+   "meets": false,
+   "meets_target": false,
+   "valve_open_lpm": 3.44,
+   "valve_open_inlet_bar": 1.98,
+   "needs_back_pressure": false
+  },
+  {
+   "source": "CW-5300DI alone (I pump), parabola",
+   "layout": "R laser alone, head on a 1 L/min branch, dump apart",
+   "head": "any",
+   "laser_dp35": 0.6,
+   "laser_lpm": 5.55,
+   "laser_inlet_bar": 1.66,
+   "source_bar": 2.04,
+   "meets": true,
+   "meets_target": true,
+   "valve_open_lpm": 5.55,
+   "valve_open_inlet_bar": 1.66,
+   "needs_back_pressure": false
+  },
+  {
+   "source": "CW-5300DI alone (I pump), parabola",
+   "layout": "R laser alone, head on a 1 L/min branch, dump apart",
+   "head": "any",
+   "laser_dp35": 0.9,
+   "laser_lpm": 4.82,
+   "laser_inlet_bar": 1.83,
+   "source_bar": 2.13,
+   "meets": true,
+   "meets_target": true,
+   "valve_open_lpm": 4.82,
+   "valve_open_inlet_bar": 1.83,
+   "needs_back_pressure": false
+  },
+  {
+   "source": "CW-5300DI alone (I pump), parabola",
+   "layout": "R laser alone, head on a 1 L/min branch, dump apart",
+   "head": "any",
+   "laser_dp35": 1.2,
+   "laser_lpm": 4.32,
+   "laser_inlet_bar": 1.94,
+   "source_bar": 2.18,
+   "meets": true,
+   "meets_target": true,
+   "valve_open_lpm": 4.32,
+   "valve_open_inlet_bar": 1.94,
+   "needs_back_pressure": false
+  },
+  {
+   "source": "CW-5300DI alone (I pump), parabola",
+   "layout": "R laser alone, head on a 1 L/min branch, dump apart",
+   "head": "any",
+   "laser_dp35": 1.5,
+   "laser_lpm": 3.96,
+   "laser_inlet_bar": 2.01,
+   "source_bar": 2.21,
+   "meets": true,
+   "meets_target": false,
+   "valve_open_lpm": 3.96,
+   "valve_open_inlet_bar": 2.01,
+   "needs_back_pressure": false
+  },
+  {
+   "source": "CW-5300DI alone (I pump), parabola",
+   "layout": "R laser alone, head on a 1 L/min branch, dump apart",
+   "head": "any",
+   "laser_dp35": 2.0,
+   "laser_lpm": 3.51,
+   "laser_inlet_bar": 2.09,
+   "source_bar": 2.26,
+   "meets": true,
+   "meets_target": false,
+   "valve_open_lpm": 3.51,
+   "valve_open_inlet_bar": 2.09,
+   "needs_back_pressure": false
+  },
+  {
+   "source": "CW-5300DI alone (I pump), straight line to 10 L/min",
+   "layout": "S1 laser-head-dump",
+   "head": "6 mm tube (4 mm bore)",
+   "laser_dp35": 0.6,
+   "laser_lpm": 2.93,
+   "laser_inlet_bar": 1.67,
+   "source_bar": 1.77,
+   "meets": false,
+   "meets_target": false
+  },
+  {
+   "source": "CW-5300DI alone (I pump), straight line to 10 L/min",
+   "layout": "S1 laser-head-dump",
+   "head": "6 mm tube (4 mm bore)",
+   "laser_dp35": 0.9,
+   "laser_lpm": 2.79,
+   "laser_inlet_bar": 1.71,
+   "source_bar": 1.8,
+   "meets": false,
+   "meets_target": false
+  },
+  {
+   "source": "CW-5300DI alone (I pump), straight line to 10 L/min",
+   "layout": "S1 laser-head-dump",
+   "head": "6 mm tube (4 mm bore)",
+   "laser_dp35": 1.2,
+   "laser_lpm": 2.67,
+   "laser_inlet_bar": 1.75,
+   "source_bar": 1.83,
+   "meets": false,
+   "meets_target": false
+  },
+  {
+   "source": "CW-5300DI alone (I pump), straight line to 10 L/min",
+   "layout": "S1 laser-head-dump",
+   "head": "6 mm tube (4 mm bore)",
+   "laser_dp35": 1.5,
+   "laser_lpm": 2.57,
+   "laser_inlet_bar": 1.78,
+   "source_bar": 1.86,
+   "meets": false,
+   "meets_target": false
+  },
+  {
+   "source": "CW-5300DI alone (I pump), straight line to 10 L/min",
+   "layout": "S1 laser-head-dump",
+   "head": "6 mm tube (4 mm bore)",
+   "laser_dp35": 2.0,
+   "laser_lpm": 2.42,
+   "laser_inlet_bar": 1.83,
+   "source_bar": 1.89,
+   "meets": false,
+   "meets_target": false
+  },
+  {
+   "source": "CW-5300DI alone (I pump), straight line to 10 L/min",
+   "layout": "S1 laser-head-dump",
+   "head": "8 mm tube (6 mm bore)",
+   "laser_dp35": 0.6,
+   "laser_lpm": 3.37,
+   "laser_inlet_bar": 1.53,
+   "source_bar": 1.66,
+   "meets": false,
+   "meets_target": false
+  },
+  {
+   "source": "CW-5300DI alone (I pump), straight line to 10 L/min",
+   "layout": "S1 laser-head-dump",
+   "head": "8 mm tube (6 mm bore)",
+   "laser_dp35": 0.9,
+   "laser_lpm": 3.16,
+   "laser_inlet_bar": 1.6,
+   "source_bar": 1.71,
+   "meets": false,
+   "meets_target": false
+  },
+  {
+   "source": "CW-5300DI alone (I pump), straight line to 10 L/min",
+   "layout": "S1 laser-head-dump",
+   "head": "8 mm tube (6 mm bore)",
+   "laser_dp35": 1.2,
+   "laser_lpm": 2.99,
+   "laser_inlet_bar": 1.65,
+   "source_bar": 1.75,
+   "meets": false,
+   "meets_target": false
+  },
+  {
+   "source": "CW-5300DI alone (I pump), straight line to 10 L/min",
+   "layout": "S1 laser-head-dump",
+   "head": "8 mm tube (6 mm bore)",
+   "laser_dp35": 1.5,
+   "laser_lpm": 2.85,
+   "laser_inlet_bar": 1.7,
+   "source_bar": 1.79,
+   "meets": false,
+   "meets_target": false
+  },
+  {
+   "source": "CW-5300DI alone (I pump), straight line to 10 L/min",
+   "layout": "S1 laser-head-dump",
+   "head": "8 mm tube (6 mm bore)",
+   "laser_dp35": 2.0,
+   "laser_lpm": 2.65,
+   "laser_inlet_bar": 1.76,
+   "source_bar": 1.84,
+   "meets": false,
+   "meets_target": false
+  },
+  {
+   "source": "CW-5300DI alone (I pump), straight line to 10 L/min",
+   "layout": "S1 with the head's bypass",
+   "head": "6 mm tube (4 mm bore)",
+   "laser_dp35": 0.6,
+   "laser_lpm": 3.42,
+   "laser_inlet_bar": 1.51,
+   "source_bar": 1.64,
+   "meets": false,
+   "meets_target": false
+  },
+  {
+   "source": "CW-5300DI alone (I pump), straight line to 10 L/min",
+   "layout": "S1 with the head's bypass",
+   "head": "6 mm tube (4 mm bore)",
+   "laser_dp35": 0.9,
+   "laser_lpm": 3.2,
+   "laser_inlet_bar": 1.59,
+   "source_bar": 1.7,
+   "meets": false,
+   "meets_target": false
+  },
+  {
+   "source": "CW-5300DI alone (I pump), straight line to 10 L/min",
+   "layout": "S1 with the head's bypass",
+   "head": "6 mm tube (4 mm bore)",
+   "laser_dp35": 1.2,
+   "laser_lpm": 3.01,
+   "laser_inlet_bar": 1.64,
+   "source_bar": 1.75,
+   "meets": false,
+   "meets_target": false
+  },
+  {
+   "source": "CW-5300DI alone (I pump), straight line to 10 L/min",
+   "layout": "S1 with the head's bypass",
+   "head": "6 mm tube (4 mm bore)",
+   "laser_dp35": 1.5,
+   "laser_lpm": 2.86,
+   "laser_inlet_bar": 1.69,
+   "source_bar": 1.79,
+   "meets": false,
+   "meets_target": false
+  },
+  {
+   "source": "CW-5300DI alone (I pump), straight line to 10 L/min",
+   "layout": "S1 with the head's bypass",
+   "head": "6 mm tube (4 mm bore)",
+   "laser_dp35": 2.0,
+   "laser_lpm": 2.65,
+   "laser_inlet_bar": 1.76,
+   "source_bar": 1.84,
+   "meets": false,
+   "meets_target": false
+  },
+  {
+   "source": "CW-5300DI alone (I pump), straight line to 10 L/min",
+   "layout": "S1 with the head's bypass",
+   "head": "8 mm tube (6 mm bore)",
+   "laser_dp35": 0.6,
+   "laser_lpm": 3.51,
+   "laser_inlet_bar": 1.48,
+   "source_bar": 1.62,
+   "meets": false,
+   "meets_target": false
+  },
+  {
+   "source": "CW-5300DI alone (I pump), straight line to 10 L/min",
+   "layout": "S1 with the head's bypass",
+   "head": "8 mm tube (6 mm bore)",
+   "laser_dp35": 0.9,
+   "laser_lpm": 3.27,
+   "laser_inlet_bar": 1.56,
+   "source_bar": 1.68,
+   "meets": false,
+   "meets_target": false
+  },
+  {
+   "source": "CW-5300DI alone (I pump), straight line to 10 L/min",
+   "layout": "S1 with the head's bypass",
+   "head": "8 mm tube (6 mm bore)",
+   "laser_dp35": 1.2,
+   "laser_lpm": 3.08,
+   "laser_inlet_bar": 1.62,
+   "source_bar": 1.73,
+   "meets": false,
+   "meets_target": false
+  },
+  {
+   "source": "CW-5300DI alone (I pump), straight line to 10 L/min",
+   "layout": "S1 with the head's bypass",
+   "head": "8 mm tube (6 mm bore)",
+   "laser_dp35": 1.5,
+   "laser_lpm": 2.92,
+   "laser_inlet_bar": 1.67,
+   "source_bar": 1.77,
+   "meets": false,
+   "meets_target": false
+  },
+  {
+   "source": "CW-5300DI alone (I pump), straight line to 10 L/min",
+   "layout": "S1 with the head's bypass",
+   "head": "8 mm tube (6 mm bore)",
+   "laser_dp35": 2.0,
+   "laser_lpm": 2.71,
+   "laser_inlet_bar": 1.74,
+   "source_bar": 1.82,
+   "meets": false,
+   "meets_target": false
+  },
+  {
+   "source": "CW-5300DI alone (I pump), straight line to 10 L/min",
+   "layout": "S2 head-laser, dump apart",
+   "head": "6 mm tube (4 mm bore)",
+   "laser_dp35": 0.6,
+   "laser_lpm": 2.2,
+   "laser_inlet_bar": 1.5,
+   "source_bar": 1.95,
+   "meets": false,
+   "meets_target": false,
+   "valve_open_lpm": 3.41,
+   "valve_open_inlet_bar": 0.62,
+   "needs_back_pressure": true
+  },
+  {
+   "source": "CW-5300DI alone (I pump), straight line to 10 L/min",
+   "layout": "S2 head-laser, dump apart",
+   "head": "6 mm tube (4 mm bore)",
+   "laser_dp35": 0.9,
+   "laser_lpm": 2.2,
+   "laser_inlet_bar": 1.5,
+   "source_bar": 1.95,
+   "meets": false,
+   "meets_target": false,
+   "valve_open_lpm": 3.19,
+   "valve_open_inlet_bar": 0.79,
+   "needs_back_pressure": true
+  },
+  {
+   "source": "CW-5300DI alone (I pump), straight line to 10 L/min",
+   "layout": "S2 head-laser, dump apart",
+   "head": "6 mm tube (4 mm bore)",
+   "laser_dp35": 1.2,
+   "laser_lpm": 2.2,
+   "laser_inlet_bar": 1.5,
+   "source_bar": 1.95,
+   "meets": false,
+   "meets_target": false,
+   "valve_open_lpm": 3.02,
+   "valve_open_inlet_bar": 0.93,
+   "needs_back_pressure": true
+  },
+  {
+   "source": "CW-5300DI alone (I pump), straight line to 10 L/min",
+   "layout": "S2 head-laser, dump apart",
+   "head": "6 mm tube (4 mm bore)",
+   "laser_dp35": 1.5,
+   "laser_lpm": 2.2,
+   "laser_inlet_bar": 1.5,
+   "source_bar": 1.95,
+   "meets": false,
+   "meets_target": false,
+   "valve_open_lpm": 2.87,
+   "valve_open_inlet_bar": 1.04,
+   "needs_back_pressure": true
+  },
+  {
+   "source": "CW-5300DI alone (I pump), straight line to 10 L/min",
+   "layout": "S2 head-laser, dump apart",
+   "head": "6 mm tube (4 mm bore)",
+   "laser_dp35": 2.0,
+   "laser_lpm": 2.2,
+   "laser_inlet_bar": 1.5,
+   "source_bar": 1.95,
+   "meets": false,
+   "meets_target": false,
+   "valve_open_lpm": 2.66,
+   "valve_open_inlet_bar": 1.19,
+   "needs_back_pressure": true
+  },
+  {
+   "source": "CW-5300DI alone (I pump), straight line to 10 L/min",
+   "layout": "S2 head-laser, dump apart",
+   "head": "8 mm tube (6 mm bore)",
+   "laser_dp35": 0.6,
+   "laser_lpm": 2.94,
+   "laser_inlet_bar": 1.5,
+   "source_bar": 1.76,
+   "meets": false,
+   "meets_target": false,
+   "valve_open_lpm": 4.19,
+   "valve_open_inlet_bar": 0.93,
+   "needs_back_pressure": true
+  },
+  {
+   "source": "CW-5300DI alone (I pump), straight line to 10 L/min",
+   "layout": "S2 head-laser, dump apart",
+   "head": "8 mm tube (6 mm bore)",
+   "laser_dp35": 0.9,
+   "laser_lpm": 2.94,
+   "laser_inlet_bar": 1.5,
+   "source_bar": 1.76,
+   "meets": false,
+   "meets_target": false,
+   "valve_open_lpm": 3.8,
+   "valve_open_inlet_bar": 1.12,
+   "needs_back_pressure": true
+  },
+  {
+   "source": "CW-5300DI alone (I pump), straight line to 10 L/min",
+   "layout": "S2 head-laser, dump apart",
+   "head": "8 mm tube (6 mm bore)",
+   "laser_dp35": 1.2,
+   "laser_lpm": 2.94,
+   "laser_inlet_bar": 1.5,
+   "source_bar": 1.76,
+   "meets": false,
+   "meets_target": false,
+   "valve_open_lpm": 3.51,
+   "valve_open_inlet_bar": 1.25,
+   "needs_back_pressure": true
+  },
+  {
+   "source": "CW-5300DI alone (I pump), straight line to 10 L/min",
+   "layout": "S2 head-laser, dump apart",
+   "head": "8 mm tube (6 mm bore)",
+   "laser_dp35": 1.5,
+   "laser_lpm": 2.94,
+   "laser_inlet_bar": 1.5,
+   "source_bar": 1.76,
+   "meets": false,
+   "meets_target": false,
+   "valve_open_lpm": 3.27,
+   "valve_open_inlet_bar": 1.36,
+   "needs_back_pressure": true
+  },
+  {
+   "source": "CW-5300DI alone (I pump), straight line to 10 L/min",
+   "layout": "S2 head-laser, dump apart",
+   "head": "8 mm tube (6 mm bore)",
+   "laser_dp35": 2.0,
+   "laser_lpm": 2.94,
+   "laser_inlet_bar": 1.5,
+   "source_bar": 1.76,
+   "meets": false,
+   "meets_target": false,
+   "valve_open_lpm": 2.98,
+   "valve_open_inlet_bar": 1.48,
+   "needs_back_pressure": true
+  },
+  {
+   "source": "CW-5300DI alone (I pump), straight line to 10 L/min",
+   "layout": "R laser alone, head on a 1 L/min branch, dump apart",
+   "head": "any",
+   "laser_dp35": 0.6,
+   "laser_lpm": 2.59,
+   "laser_inlet_bar": 1.5,
+   "source_bar": 1.6,
+   "meets": false,
+   "meets_target": false,
+   "valve_open_lpm": 4.21,
+   "valve_open_inlet_bar": 0.97,
+   "needs_back_pressure": true
+  },
+  {
+   "source": "CW-5300DI alone (I pump), straight line to 10 L/min",
+   "layout": "R laser alone, head on a 1 L/min branch, dump apart",
+   "head": "any",
+   "laser_dp35": 0.9,
+   "laser_lpm": 2.59,
+   "laser_inlet_bar": 1.5,
+   "source_bar": 1.6,
+   "meets": false,
+   "meets_target": false,
+   "valve_open_lpm": 3.76,
+   "valve_open_inlet_bar": 1.12,
+   "needs_back_pressure": true
+  },
+  {
+   "source": "CW-5300DI alone (I pump), straight line to 10 L/min",
+   "layout": "R laser alone, head on a 1 L/min branch, dump apart",
+   "head": "any",
+   "laser_dp35": 1.2,
+   "laser_lpm": 2.59,
+   "laser_inlet_bar": 1.5,
+   "source_bar": 1.6,
+   "meets": false,
+   "meets_target": false,
+   "valve_open_lpm": 3.43,
+   "valve_open_inlet_bar": 1.23,
+   "needs_back_pressure": true
+  },
+  {
+   "source": "CW-5300DI alone (I pump), straight line to 10 L/min",
+   "layout": "R laser alone, head on a 1 L/min branch, dump apart",
+   "head": "any",
+   "laser_dp35": 1.5,
+   "laser_lpm": 2.59,
+   "laser_inlet_bar": 1.5,
+   "source_bar": 1.6,
+   "meets": false,
+   "meets_target": false,
+   "valve_open_lpm": 3.19,
+   "valve_open_inlet_bar": 1.31,
+   "needs_back_pressure": true
+  },
+  {
+   "source": "CW-5300DI alone (I pump), straight line to 10 L/min",
+   "layout": "R laser alone, head on a 1 L/min branch, dump apart",
+   "head": "any",
+   "laser_dp35": 2.0,
+   "laser_lpm": 2.59,
+   "laser_inlet_bar": 1.5,
+   "source_bar": 1.6,
+   "meets": false,
+   "meets_target": false,
+   "valve_open_lpm": 2.88,
+   "valve_open_inlet_bar": 1.41,
+   "needs_back_pressure": true
+  },
+  {
+   "source": "CW-5200, CW-5300 or CW-6000 with the H pump alone, straight line",
+   "layout": "S1 laser-head-dump",
+   "head": "6 mm tube (4 mm bore)",
+   "laser_dp35": 0.6,
+   "laser_lpm": 2.16,
+   "laser_inlet_bar": 0.93,
+   "source_bar": 0.98,
+   "meets": false,
+   "meets_target": false
+  },
+  {
+   "source": "CW-5200, CW-5300 or CW-6000 with the H pump alone, straight line",
+   "layout": "S1 laser-head-dump",
+   "head": "6 mm tube (4 mm bore)",
+   "laser_dp35": 0.9,
+   "laser_lpm": 2.05,
+   "laser_inlet_bar": 0.94,
+   "source_bar": 0.99,
+   "meets": false,
+   "meets_target": false
+  },
+  {
+   "source": "CW-5200, CW-5300 or CW-6000 with the H pump alone, straight line",
+   "layout": "S1 laser-head-dump",
+   "head": "6 mm tube (4 mm bore)",
+   "laser_dp35": 1.2,
+   "laser_lpm": 1.96,
+   "laser_inlet_bar": 0.96,
+   "source_bar": 1.0,
+   "meets": false,
+   "meets_target": false
+  },
+  {
+   "source": "CW-5200, CW-5300 or CW-6000 with the H pump alone, straight line",
+   "layout": "S1 laser-head-dump",
+   "head": "6 mm tube (4 mm bore)",
+   "laser_dp35": 1.5,
+   "laser_lpm": 1.88,
+   "laser_inlet_bar": 0.97,
+   "source_bar": 1.01,
+   "meets": false,
+   "meets_target": false
+  },
+  {
+   "source": "CW-5200, CW-5300 or CW-6000 with the H pump alone, straight line",
+   "layout": "S1 laser-head-dump",
+   "head": "6 mm tube (4 mm bore)",
+   "laser_dp35": 2.0,
+   "laser_lpm": 1.76,
+   "laser_inlet_bar": 0.98,
+   "source_bar": 1.02,
+   "meets": false,
+   "meets_target": false
+  },
+  {
+   "source": "CW-5200, CW-5300 or CW-6000 with the H pump alone, straight line",
+   "layout": "S1 laser-head-dump",
+   "head": "8 mm tube (6 mm bore)",
+   "laser_dp35": 0.6,
+   "laser_lpm": 2.54,
+   "laser_inlet_bar": 0.88,
+   "source_bar": 0.95,
+   "meets": false,
+   "meets_target": false
+  },
+  {
+   "source": "CW-5200, CW-5300 or CW-6000 with the H pump alone, straight line",
+   "layout": "S1 laser-head-dump",
+   "head": "8 mm tube (6 mm bore)",
+   "laser_dp35": 0.9,
+   "laser_lpm": 2.37,
+   "laser_inlet_bar": 0.9,
+   "source_bar": 0.97,
+   "meets": false,
+   "meets_target": false
+  },
+  {
+   "source": "CW-5200, CW-5300 or CW-6000 with the H pump alone, straight line",
+   "layout": "S1 laser-head-dump",
+   "head": "8 mm tube (6 mm bore)",
+   "laser_dp35": 1.2,
+   "laser_lpm": 2.23,
+   "laser_inlet_bar": 0.92,
+   "source_bar": 0.98,
+   "meets": false,
+   "meets_target": false
+  },
+  {
+   "source": "CW-5200, CW-5300 or CW-6000 with the H pump alone, straight line",
+   "layout": "S1 laser-head-dump",
+   "head": "8 mm tube (6 mm bore)",
+   "laser_dp35": 1.5,
+   "laser_lpm": 2.11,
+   "laser_inlet_bar": 0.94,
+   "source_bar": 0.99,
+   "meets": false,
+   "meets_target": false
+  },
+  {
+   "source": "CW-5200, CW-5300 or CW-6000 with the H pump alone, straight line",
+   "layout": "S1 laser-head-dump",
+   "head": "8 mm tube (6 mm bore)",
+   "laser_dp35": 2.0,
+   "laser_lpm": 1.95,
+   "laser_inlet_bar": 0.96,
+   "source_bar": 1.0,
+   "meets": false,
+   "meets_target": false
+  },
+  {
+   "source": "CW-5200, CW-5300 or CW-6000 with the H pump alone, straight line",
+   "layout": "S1 with the head's bypass",
+   "head": "6 mm tube (4 mm bore)",
+   "laser_dp35": 0.6,
+   "laser_lpm": 2.52,
+   "laser_inlet_bar": 0.88,
+   "source_bar": 0.95,
+   "meets": false,
+   "meets_target": false
+  },
+  {
+   "source": "CW-5200, CW-5300 or CW-6000 with the H pump alone, straight line",
+   "layout": "S1 with the head's bypass",
+   "head": "6 mm tube (4 mm bore)",
+   "laser_dp35": 0.9,
+   "laser_lpm": 2.33,
+   "laser_inlet_bar": 0.91,
+   "source_bar": 0.97,
+   "meets": false,
+   "meets_target": false
+  },
+  {
+   "source": "CW-5200, CW-5300 or CW-6000 with the H pump alone, straight line",
+   "layout": "S1 with the head's bypass",
+   "head": "6 mm tube (4 mm bore)",
+   "laser_dp35": 1.2,
+   "laser_lpm": 2.18,
+   "laser_inlet_bar": 0.93,
+   "source_bar": 0.98,
+   "meets": false,
+   "meets_target": false
+  },
+  {
+   "source": "CW-5200, CW-5300 or CW-6000 with the H pump alone, straight line",
+   "layout": "S1 with the head's bypass",
+   "head": "6 mm tube (4 mm bore)",
+   "laser_dp35": 1.5,
+   "laser_lpm": 2.06,
+   "laser_inlet_bar": 0.94,
+   "source_bar": 0.99,
+   "meets": false,
+   "meets_target": false
+  },
+  {
+   "source": "CW-5200, CW-5300 or CW-6000 with the H pump alone, straight line",
+   "layout": "S1 with the head's bypass",
+   "head": "6 mm tube (4 mm bore)",
+   "laser_dp35": 2.0,
+   "laser_lpm": 1.89,
+   "laser_inlet_bar": 0.97,
+   "source_bar": 1.01,
+   "meets": false,
+   "meets_target": false
+  },
+  {
+   "source": "CW-5200, CW-5300 or CW-6000 with the H pump alone, straight line",
+   "layout": "S1 with the head's bypass",
+   "head": "8 mm tube (6 mm bore)",
+   "laser_dp35": 0.6,
+   "laser_lpm": 2.64,
+   "laser_inlet_bar": 0.86,
+   "source_bar": 0.94,
+   "meets": false,
+   "meets_target": false
+  },
+  {
+   "source": "CW-5200, CW-5300 or CW-6000 with the H pump alone, straight line",
+   "layout": "S1 with the head's bypass",
+   "head": "8 mm tube (6 mm bore)",
+   "laser_dp35": 0.9,
+   "laser_lpm": 2.45,
+   "laser_inlet_bar": 0.89,
+   "source_bar": 0.96,
+   "meets": false,
+   "meets_target": false
+  },
+  {
+   "source": "CW-5200, CW-5300 or CW-6000 with the H pump alone, straight line",
+   "layout": "S1 with the head's bypass",
+   "head": "8 mm tube (6 mm bore)",
+   "laser_dp35": 1.2,
+   "laser_lpm": 2.29,
+   "laser_inlet_bar": 0.91,
+   "source_bar": 0.97,
+   "meets": false,
+   "meets_target": false
+  },
+  {
+   "source": "CW-5200, CW-5300 or CW-6000 with the H pump alone, straight line",
+   "layout": "S1 with the head's bypass",
+   "head": "8 mm tube (6 mm bore)",
+   "laser_dp35": 1.5,
+   "laser_lpm": 2.16,
+   "laser_inlet_bar": 0.93,
+   "source_bar": 0.98,
+   "meets": false,
+   "meets_target": false
+  },
+  {
+   "source": "CW-5200, CW-5300 or CW-6000 with the H pump alone, straight line",
+   "layout": "S1 with the head's bypass",
+   "head": "8 mm tube (6 mm bore)",
+   "laser_dp35": 2.0,
+   "laser_lpm": 1.99,
+   "laser_inlet_bar": 0.95,
+   "source_bar": 1.0,
+   "meets": false,
+   "meets_target": false
+  },
+  {
+   "source": "CW-5200, CW-5300 or CW-6000 with the H pump alone, straight line",
+   "layout": "S2 head-laser, dump apart",
+   "head": "6 mm tube (4 mm bore)",
+   "laser_dp35": 0.6,
+   "laser_lpm": 0.0,
+   "laser_inlet_bar": 0.0,
+   "source_bar": 0.0,
+   "meets": false,
+   "meets_target": false,
+   "valve_open_lpm": 2.56,
+   "valve_open_inlet_bar": 0.35,
+   "needs_back_pressure": true
+  },
+  {
+   "source": "CW-5200, CW-5300 or CW-6000 with the H pump alone, straight line",
+   "layout": "S2 head-laser, dump apart",
+   "head": "6 mm tube (4 mm bore)",
+   "laser_dp35": 0.9,
+   "laser_lpm": 0.0,
+   "laser_inlet_bar": 0.0,
+   "source_bar": 0.0,
+   "meets": false,
+   "meets_target": false,
+   "valve_open_lpm": 2.38,
+   "valve_open_inlet_bar": 0.44,
+   "needs_back_pressure": true
+  },
+  {
+   "source": "CW-5200, CW-5300 or CW-6000 with the H pump alone, straight line",
+   "layout": "S2 head-laser, dump apart",
+   "head": "6 mm tube (4 mm bore)",
+   "laser_dp35": 1.2,
+   "laser_lpm": 0.0,
+   "laser_inlet_bar": 0.0,
+   "source_bar": 0.0,
+   "meets": false,
+   "meets_target": false,
+   "valve_open_lpm": 2.24,
+   "valve_open_inlet_bar": 0.51,
+   "needs_back_pressure": true
+  },
+  {
+   "source": "CW-5200, CW-5300 or CW-6000 with the H pump alone, straight line",
+   "layout": "S2 head-laser, dump apart",
+   "head": "6 mm tube (4 mm bore)",
+   "laser_dp35": 1.5,
+   "laser_lpm": 0.0,
+   "laser_inlet_bar": 0.0,
+   "source_bar": 0.0,
+   "meets": false,
+   "meets_target": false,
+   "valve_open_lpm": 2.12,
+   "valve_open_inlet_bar": 0.57,
+   "needs_back_pressure": true
+  },
+  {
+   "source": "CW-5200, CW-5300 or CW-6000 with the H pump alone, straight line",
+   "layout": "S2 head-laser, dump apart",
+   "head": "6 mm tube (4 mm bore)",
+   "laser_dp35": 2.0,
+   "laser_lpm": 0.0,
+   "laser_inlet_bar": 0.0,
+   "source_bar": 0.0,
+   "meets": false,
+   "meets_target": false,
+   "valve_open_lpm": 1.96,
+   "valve_open_inlet_bar": 0.64,
+   "needs_back_pressure": true
+  },
+  {
+   "source": "CW-5200, CW-5300 or CW-6000 with the H pump alone, straight line",
+   "layout": "S2 head-laser, dump apart",
+   "head": "8 mm tube (6 mm bore)",
+   "laser_dp35": 0.6,
+   "laser_lpm": 0.0,
+   "laser_inlet_bar": 0.0,
+   "source_bar": 0.0,
+   "meets": false,
+   "meets_target": false,
+   "valve_open_lpm": 3.26,
+   "valve_open_inlet_bar": 0.56,
+   "needs_back_pressure": true
+  },
+  {
+   "source": "CW-5200, CW-5300 or CW-6000 with the H pump alone, straight line",
+   "layout": "S2 head-laser, dump apart",
+   "head": "8 mm tube (6 mm bore)",
+   "laser_dp35": 0.9,
+   "laser_lpm": 0.0,
+   "laser_inlet_bar": 0.0,
+   "source_bar": 0.0,
+   "meets": false,
+   "meets_target": false,
+   "valve_open_lpm": 2.91,
+   "valve_open_inlet_bar": 0.66,
+   "needs_back_pressure": true
+  },
+  {
+   "source": "CW-5200, CW-5300 or CW-6000 with the H pump alone, straight line",
+   "layout": "S2 head-laser, dump apart",
+   "head": "8 mm tube (6 mm bore)",
+   "laser_dp35": 1.2,
+   "laser_lpm": 0.0,
+   "laser_inlet_bar": 0.0,
+   "source_bar": 0.0,
+   "meets": false,
+   "meets_target": false,
+   "valve_open_lpm": 2.66,
+   "valve_open_inlet_bar": 0.72,
+   "needs_back_pressure": true
+  },
+  {
+   "source": "CW-5200, CW-5300 or CW-6000 with the H pump alone, straight line",
+   "layout": "S2 head-laser, dump apart",
+   "head": "8 mm tube (6 mm bore)",
+   "laser_dp35": 1.5,
+   "laser_lpm": 0.0,
+   "laser_inlet_bar": 0.0,
+   "source_bar": 0.0,
+   "meets": false,
+   "meets_target": false,
+   "valve_open_lpm": 2.46,
+   "valve_open_inlet_bar": 0.77,
+   "needs_back_pressure": true
+  },
+  {
+   "source": "CW-5200, CW-5300 or CW-6000 with the H pump alone, straight line",
+   "layout": "S2 head-laser, dump apart",
+   "head": "8 mm tube (6 mm bore)",
+   "laser_dp35": 2.0,
+   "laser_lpm": 0.0,
+   "laser_inlet_bar": 0.0,
+   "source_bar": 0.0,
+   "meets": false,
+   "meets_target": false,
+   "valve_open_lpm": 2.22,
+   "valve_open_inlet_bar": 0.82,
+   "needs_back_pressure": true
+  },
+  {
+   "source": "CW-5200, CW-5300 or CW-6000 with the H pump alone, straight line",
+   "layout": "R laser alone, head on a 1 L/min branch, dump apart",
+   "head": "any",
+   "laser_dp35": 0.6,
+   "laser_lpm": 0.0,
+   "laser_inlet_bar": 0.0,
+   "source_bar": 0.0,
+   "meets": false,
+   "meets_target": false,
+   "valve_open_lpm": 3.36,
+   "valve_open_inlet_bar": 0.63,
+   "needs_back_pressure": true
+  },
+  {
+   "source": "CW-5200, CW-5300 or CW-6000 with the H pump alone, straight line",
+   "layout": "R laser alone, head on a 1 L/min branch, dump apart",
+   "head": "any",
+   "laser_dp35": 0.9,
+   "laser_lpm": 0.0,
+   "laser_inlet_bar": 0.0,
+   "source_bar": 0.0,
+   "meets": false,
+   "meets_target": false,
+   "valve_open_lpm": 2.94,
+   "valve_open_inlet_bar": 0.7,
+   "needs_back_pressure": true
+  },
+  {
+   "source": "CW-5200, CW-5300 or CW-6000 with the H pump alone, straight line",
+   "layout": "R laser alone, head on a 1 L/min branch, dump apart",
+   "head": "any",
+   "laser_dp35": 1.2,
+   "laser_lpm": 0.0,
+   "laser_inlet_bar": 0.0,
+   "source_bar": 0.0,
+   "meets": false,
+   "meets_target": false,
+   "valve_open_lpm": 2.65,
+   "valve_open_inlet_bar": 0.74,
+   "needs_back_pressure": true
+  },
+  {
+   "source": "CW-5200, CW-5300 or CW-6000 with the H pump alone, straight line",
+   "layout": "R laser alone, head on a 1 L/min branch, dump apart",
+   "head": "any",
+   "laser_dp35": 1.5,
+   "laser_lpm": 0.0,
+   "laser_inlet_bar": 0.0,
+   "source_bar": 0.0,
+   "meets": false,
+   "meets_target": false,
+   "valve_open_lpm": 2.44,
+   "valve_open_inlet_bar": 0.78,
+   "needs_back_pressure": true
+  },
+  {
+   "source": "CW-5200, CW-5300 or CW-6000 with the H pump alone, straight line",
+   "layout": "R laser alone, head on a 1 L/min branch, dump apart",
+   "head": "any",
+   "laser_dp35": 2.0,
+   "laser_lpm": 0.0,
+   "laser_inlet_bar": 0.0,
+   "source_bar": 0.0,
+   "meets": false,
+   "meets_target": false,
+   "valve_open_lpm": 2.18,
+   "valve_open_inlet_bar": 0.82,
+   "needs_back_pressure": true
+  },
+  {
+   "source": "TEYU chiller + Procon booster, relief cracking at 3.1 bar",
+   "layout": "S1 laser-head-dump",
+   "head": "6 mm tube (4 mm bore)",
+   "laser_dp35": 0.6,
+   "laser_lpm": 4.02,
+   "laser_inlet_bar": 3.09,
+   "source_bar": 3.27,
+   "meets": true,
+   "meets_target": true
+  },
+  {
+   "source": "TEYU chiller + Procon booster, relief cracking at 3.1 bar",
+   "layout": "S1 laser-head-dump",
+   "head": "6 mm tube (4 mm bore)",
+   "laser_dp35": 0.9,
+   "laser_lpm": 3.8,
+   "laser_inlet_bar": 3.12,
+   "source_bar": 3.28,
+   "meets": true,
+   "meets_target": false
+  },
+  {
+   "source": "TEYU chiller + Procon booster, relief cracking at 3.1 bar",
+   "layout": "S1 laser-head-dump",
+   "head": "6 mm tube (4 mm bore)",
+   "laser_dp35": 1.2,
+   "laser_lpm": 3.61,
+   "laser_inlet_bar": 3.14,
+   "source_bar": 3.28,
+   "meets": true,
+   "meets_target": false
+  },
+  {
+   "source": "TEYU chiller + Procon booster, relief cracking at 3.1 bar",
+   "layout": "S1 laser-head-dump",
+   "head": "6 mm tube (4 mm bore)",
+   "laser_dp35": 1.5,
+   "laser_lpm": 3.44,
+   "laser_inlet_bar": 3.16,
+   "source_bar": 3.29,
+   "meets": false,
+   "meets_target": false
+  },
+  {
+   "source": "TEYU chiller + Procon booster, relief cracking at 3.1 bar",
+   "layout": "S1 laser-head-dump",
+   "head": "6 mm tube (4 mm bore)",
+   "laser_dp35": 2.0,
+   "laser_lpm": 3.21,
+   "laser_inlet_bar": 3.18,
+   "source_bar": 3.3,
+   "meets": false,
+   "meets_target": false
+  },
+  {
+   "source": "TEYU chiller + Procon booster, relief cracking at 3.1 bar",
+   "layout": "S1 laser-head-dump",
+   "head": "8 mm tube (6 mm bore)",
+   "laser_dp35": 0.6,
+   "laser_lpm": 4.74,
+   "laser_inlet_bar": 3.0,
+   "source_bar": 3.24,
+   "meets": true,
+   "meets_target": true
+  },
+  {
+   "source": "TEYU chiller + Procon booster, relief cracking at 3.1 bar",
+   "layout": "S1 laser-head-dump",
+   "head": "8 mm tube (6 mm bore)",
+   "laser_dp35": 0.9,
+   "laser_lpm": 4.39,
+   "laser_inlet_bar": 3.04,
+   "source_bar": 3.26,
+   "meets": true,
+   "meets_target": true
+  },
+  {
+   "source": "TEYU chiller + Procon booster, relief cracking at 3.1 bar",
+   "layout": "S1 laser-head-dump",
+   "head": "8 mm tube (6 mm bore)",
+   "laser_dp35": 1.2,
+   "laser_lpm": 4.1,
+   "laser_inlet_bar": 3.08,
+   "source_bar": 3.27,
+   "meets": true,
+   "meets_target": true
+  },
+  {
+   "source": "TEYU chiller + Procon booster, relief cracking at 3.1 bar",
+   "layout": "S1 laser-head-dump",
+   "head": "8 mm tube (6 mm bore)",
+   "laser_dp35": 1.5,
+   "laser_lpm": 3.87,
+   "laser_inlet_bar": 3.11,
+   "source_bar": 3.27,
+   "meets": true,
+   "meets_target": false
+  },
+  {
+   "source": "TEYU chiller + Procon booster, relief cracking at 3.1 bar",
+   "layout": "S1 laser-head-dump",
+   "head": "8 mm tube (6 mm bore)",
+   "laser_dp35": 2.0,
+   "laser_lpm": 3.56,
+   "laser_inlet_bar": 3.14,
+   "source_bar": 3.28,
+   "meets": true,
+   "meets_target": false
+  },
+  {
+   "source": "TEYU chiller + Procon booster, relief cracking at 3.1 bar",
+   "layout": "S1 with the head's bypass",
+   "head": "6 mm tube (4 mm bore)",
+   "laser_dp35": 0.6,
+   "laser_lpm": 4.92,
+   "laser_inlet_bar": 2.97,
+   "source_bar": 3.24,
+   "meets": true,
+   "meets_target": true
+  },
+  {
+   "source": "TEYU chiller + Procon booster, relief cracking at 3.1 bar",
+   "layout": "S1 with the head's bypass",
+   "head": "6 mm tube (4 mm bore)",
+   "laser_dp35": 0.9,
+   "laser_lpm": 4.52,
+   "laser_inlet_bar": 3.03,
+   "source_bar": 3.25,
+   "meets": true,
+   "meets_target": true
+  },
+  {
+   "source": "TEYU chiller + Procon booster, relief cracking at 3.1 bar",
+   "layout": "S1 with the head's bypass",
+   "head": "6 mm tube (4 mm bore)",
+   "laser_dp35": 1.2,
+   "laser_lpm": 4.2,
+   "laser_inlet_bar": 3.07,
+   "source_bar": 3.26,
+   "meets": true,
+   "meets_target": true
+  },
+  {
+   "source": "TEYU chiller + Procon booster, relief cracking at 3.1 bar",
+   "layout": "S1 with the head's bypass",
+   "head": "6 mm tube (4 mm bore)",
+   "laser_dp35": 1.5,
+   "laser_lpm": 3.94,
+   "laser_inlet_bar": 3.1,
+   "source_bar": 3.27,
+   "meets": true,
+   "meets_target": false
+  },
+  {
+   "source": "TEYU chiller + Procon booster, relief cracking at 3.1 bar",
+   "layout": "S1 with the head's bypass",
+   "head": "6 mm tube (4 mm bore)",
+   "laser_dp35": 2.0,
+   "laser_lpm": 3.6,
+   "laser_inlet_bar": 3.14,
+   "source_bar": 3.28,
+   "meets": true,
+   "meets_target": false
+  },
+  {
+   "source": "TEYU chiller + Procon booster, relief cracking at 3.1 bar",
+   "layout": "S1 with the head's bypass",
+   "head": "8 mm tube (6 mm bore)",
+   "laser_dp35": 0.6,
+   "laser_lpm": 5.0,
+   "laser_inlet_bar": 2.96,
+   "source_bar": 3.23,
+   "meets": true,
+   "meets_target": true
+  },
+  {
+   "source": "TEYU chiller + Procon booster, relief cracking at 3.1 bar",
+   "layout": "S1 with the head's bypass",
+   "head": "8 mm tube (6 mm bore)",
+   "laser_dp35": 0.9,
+   "laser_lpm": 4.59,
+   "laser_inlet_bar": 3.02,
+   "source_bar": 3.25,
+   "meets": true,
+   "meets_target": true
+  },
+  {
+   "source": "TEYU chiller + Procon booster, relief cracking at 3.1 bar",
+   "layout": "S1 with the head's bypass",
+   "head": "8 mm tube (6 mm bore)",
+   "laser_dp35": 1.2,
+   "laser_lpm": 4.26,
+   "laser_inlet_bar": 3.06,
+   "source_bar": 3.26,
+   "meets": true,
+   "meets_target": true
+  },
+  {
+   "source": "TEYU chiller + Procon booster, relief cracking at 3.1 bar",
+   "layout": "S1 with the head's bypass",
+   "head": "8 mm tube (6 mm bore)",
+   "laser_dp35": 1.5,
+   "laser_lpm": 4.0,
+   "laser_inlet_bar": 3.09,
+   "source_bar": 3.27,
+   "meets": true,
+   "meets_target": true
+  },
+  {
+   "source": "TEYU chiller + Procon booster, relief cracking at 3.1 bar",
+   "layout": "S1 with the head's bypass",
+   "head": "8 mm tube (6 mm bore)",
+   "laser_dp35": 2.0,
+   "laser_lpm": 3.65,
+   "laser_inlet_bar": 3.13,
+   "source_bar": 3.28,
+   "meets": true,
+   "meets_target": false
+  },
+  {
+   "source": "TEYU chiller + Procon booster, relief cracking at 3.1 bar",
+   "layout": "S2 head-laser, dump apart",
+   "head": "6 mm tube (4 mm bore)",
+   "laser_dp35": 0.6,
+   "laser_lpm": 4.51,
+   "laser_inlet_bar": 1.5,
+   "source_bar": 3.25,
+   "meets": true,
+   "meets_target": true,
+   "valve_open_lpm": 4.84,
+   "valve_open_inlet_bar": 1.24,
+   "needs_back_pressure": true
+  },
+  {
+   "source": "TEYU chiller + Procon booster, relief cracking at 3.1 bar",
+   "layout": "S2 head-laser, dump apart",
+   "head": "6 mm tube (4 mm bore)",
+   "laser_dp35": 0.9,
+   "laser_lpm": 4.46,
+   "laser_inlet_bar": 1.54,
+   "source_bar": 3.25,
+   "meets": true,
+   "meets_target": true,
+   "valve_open_lpm": 4.46,
+   "valve_open_inlet_bar": 1.54,
+   "needs_back_pressure": false
+  },
+  {
+   "source": "TEYU chiller + Procon booster, relief cracking at 3.1 bar",
+   "layout": "S2 head-laser, dump apart",
+   "head": "6 mm tube (4 mm bore)",
+   "laser_dp35": 1.2,
+   "laser_lpm": 4.16,
+   "laser_inlet_bar": 1.76,
+   "source_bar": 3.26,
+   "meets": true,
+   "meets_target": true,
+   "valve_open_lpm": 4.16,
+   "valve_open_inlet_bar": 1.76,
+   "needs_back_pressure": false
+  },
+  {
+   "source": "TEYU chiller + Procon booster, relief cracking at 3.1 bar",
+   "layout": "S2 head-laser, dump apart",
+   "head": "6 mm tube (4 mm bore)",
+   "laser_dp35": 1.5,
+   "laser_lpm": 3.91,
+   "laser_inlet_bar": 1.93,
+   "source_bar": 3.27,
+   "meets": true,
+   "meets_target": false,
+   "valve_open_lpm": 3.91,
+   "valve_open_inlet_bar": 1.93,
+   "needs_back_pressure": false
+  },
+  {
+   "source": "TEYU chiller + Procon booster, relief cracking at 3.1 bar",
+   "layout": "S2 head-laser, dump apart",
+   "head": "6 mm tube (4 mm bore)",
+   "laser_dp35": 2.0,
+   "laser_lpm": 3.59,
+   "laser_inlet_bar": 2.15,
+   "source_bar": 3.28,
+   "meets": true,
+   "meets_target": false,
+   "valve_open_lpm": 3.59,
+   "valve_open_inlet_bar": 2.15,
+   "needs_back_pressure": false
+  },
+  {
+   "source": "TEYU chiller + Procon booster, relief cracking at 3.1 bar",
+   "layout": "S2 head-laser, dump apart",
+   "head": "8 mm tube (6 mm bore)",
+   "laser_dp35": 0.6,
+   "laser_lpm": 6.26,
+   "laser_inlet_bar": 2.06,
+   "source_bar": 3.19,
+   "meets": true,
+   "meets_target": true,
+   "valve_open_lpm": 6.26,
+   "valve_open_inlet_bar": 2.06,
+   "needs_back_pressure": false
+  },
+  {
+   "source": "TEYU chiller + Procon booster, relief cracking at 3.1 bar",
+   "layout": "S2 head-laser, dump apart",
+   "head": "8 mm tube (6 mm bore)",
+   "laser_dp35": 0.9,
+   "laser_lpm": 5.5,
+   "laser_inlet_bar": 2.33,
+   "source_bar": 3.22,
+   "meets": true,
+   "meets_target": true,
+   "valve_open_lpm": 5.5,
+   "valve_open_inlet_bar": 2.33,
+   "needs_back_pressure": false
+  },
+  {
+   "source": "TEYU chiller + Procon booster, relief cracking at 3.1 bar",
+   "layout": "S2 head-laser, dump apart",
+   "head": "8 mm tube (6 mm bore)",
+   "laser_dp35": 1.2,
+   "laser_lpm": 4.97,
+   "laser_inlet_bar": 2.51,
+   "source_bar": 3.23,
+   "meets": true,
+   "meets_target": true,
+   "valve_open_lpm": 4.97,
+   "valve_open_inlet_bar": 2.51,
+   "needs_back_pressure": false
+  },
+  {
+   "source": "TEYU chiller + Procon booster, relief cracking at 3.1 bar",
+   "layout": "S2 head-laser, dump apart",
+   "head": "8 mm tube (6 mm bore)",
+   "laser_dp35": 1.5,
+   "laser_lpm": 4.57,
+   "laser_inlet_bar": 2.63,
+   "source_bar": 3.25,
+   "meets": true,
+   "meets_target": true,
+   "valve_open_lpm": 4.57,
+   "valve_open_inlet_bar": 2.63,
+   "needs_back_pressure": false
+  },
+  {
+   "source": "TEYU chiller + Procon booster, relief cracking at 3.1 bar",
+   "layout": "S2 head-laser, dump apart",
+   "head": "8 mm tube (6 mm bore)",
+   "laser_dp35": 2.0,
+   "laser_lpm": 4.07,
+   "laser_inlet_bar": 2.77,
+   "source_bar": 3.27,
+   "meets": true,
+   "meets_target": true,
+   "valve_open_lpm": 4.07,
+   "valve_open_inlet_bar": 2.77,
+   "needs_back_pressure": false
+  },
+  {
+   "source": "TEYU chiller + Procon booster, relief cracking at 3.1 bar",
+   "layout": "R laser alone, head on a 1 L/min branch, dump apart",
+   "head": "any",
+   "laser_dp35": 0.6,
+   "laser_lpm": 6.92,
+   "laser_inlet_bar": 2.56,
+   "source_bar": 3.13,
+   "meets": true,
+   "meets_target": true,
+   "valve_open_lpm": 6.92,
+   "valve_open_inlet_bar": 2.56,
+   "needs_back_pressure": false
+  },
+  {
+   "source": "TEYU chiller + Procon booster, relief cracking at 3.1 bar",
+   "layout": "R laser alone, head on a 1 L/min branch, dump apart",
+   "head": "any",
+   "laser_dp35": 0.9,
+   "laser_lpm": 5.92,
+   "laser_inlet_bar": 2.74,
+   "source_bar": 3.17,
+   "meets": true,
+   "meets_target": true,
+   "valve_open_lpm": 5.92,
+   "valve_open_inlet_bar": 2.74,
+   "needs_back_pressure": false
+  },
+  {
+   "source": "TEYU chiller + Procon booster, relief cracking at 3.1 bar",
+   "layout": "R laser alone, head on a 1 L/min branch, dump apart",
+   "head": "any",
+   "laser_dp35": 1.2,
+   "laser_lpm": 5.26,
+   "laser_inlet_bar": 2.85,
+   "source_bar": 3.19,
+   "meets": true,
+   "meets_target": true,
+   "valve_open_lpm": 5.26,
+   "valve_open_inlet_bar": 2.85,
+   "needs_back_pressure": false
+  },
+  {
+   "source": "TEYU chiller + Procon booster, relief cracking at 3.1 bar",
+   "layout": "R laser alone, head on a 1 L/min branch, dump apart",
+   "head": "any",
+   "laser_dp35": 1.5,
+   "laser_lpm": 4.78,
+   "laser_inlet_bar": 2.92,
+   "source_bar": 3.21,
+   "meets": true,
+   "meets_target": true,
+   "valve_open_lpm": 4.78,
+   "valve_open_inlet_bar": 2.92,
+   "needs_back_pressure": false
+  },
+  {
+   "source": "TEYU chiller + Procon booster, relief cracking at 3.1 bar",
+   "layout": "R laser alone, head on a 1 L/min branch, dump apart",
+   "head": "any",
+   "laser_dp35": 2.0,
+   "laser_lpm": 4.21,
+   "laser_inlet_bar": 2.99,
+   "source_bar": 3.23,
+   "meets": true,
+   "meets_target": true,
+   "valve_open_lpm": 4.21,
+   "valve_open_inlet_bar": 2.99,
+   "needs_back_pressure": false
+  },
+  {
+   "source": "TEYU chiller + Procon booster, relief cracking at 2.4 bar",
+   "layout": "S1 laser-head-dump",
+   "head": "6 mm tube (4 mm bore)",
+   "laser_dp35": 0.6,
+   "laser_lpm": 3.53,
+   "laser_inlet_bar": 2.4,
+   "source_bar": 2.54,
+   "meets": true,
+   "meets_target": false
+  },
+  {
+   "source": "TEYU chiller + Procon booster, relief cracking at 2.4 bar",
+   "layout": "S1 laser-head-dump",
+   "head": "6 mm tube (4 mm bore)",
+   "laser_dp35": 0.9,
+   "laser_lpm": 3.34,
+   "laser_inlet_bar": 2.42,
+   "source_bar": 2.55,
+   "meets": false,
+   "meets_target": false
+  },
+  {
+   "source": "TEYU chiller + Procon booster, relief cracking at 2.4 bar",
+   "layout": "S1 laser-head-dump",
+   "head": "6 mm tube (4 mm bore)",
+   "laser_dp35": 1.2,
+   "laser_lpm": 3.17,
+   "laser_inlet_bar": 2.44,
+   "source_bar": 2.55,
+   "meets": false,
+   "meets_target": false
+  },
+  {
+   "source": "TEYU chiller + Procon booster, relief cracking at 2.4 bar",
+   "layout": "S1 laser-head-dump",
+   "head": "6 mm tube (4 mm bore)",
+   "laser_dp35": 1.5,
+   "laser_lpm": 3.03,
+   "laser_inlet_bar": 2.45,
+   "source_bar": 2.56,
+   "meets": false,
+   "meets_target": false
+  },
+  {
+   "source": "TEYU chiller + Procon booster, relief cracking at 2.4 bar",
+   "layout": "S1 laser-head-dump",
+   "head": "6 mm tube (4 mm bore)",
+   "laser_dp35": 2.0,
+   "laser_lpm": 2.83,
+   "laser_inlet_bar": 2.47,
+   "source_bar": 2.56,
+   "meets": false,
+   "meets_target": false
+  },
+  {
+   "source": "TEYU chiller + Procon booster, relief cracking at 2.4 bar",
+   "layout": "S1 laser-head-dump",
+   "head": "8 mm tube (6 mm bore)",
+   "laser_dp35": 0.6,
+   "laser_lpm": 4.18,
+   "laser_inlet_bar": 2.33,
+   "source_bar": 2.53,
+   "meets": true,
+   "meets_target": true
+  },
+  {
+   "source": "TEYU chiller + Procon booster, relief cracking at 2.4 bar",
+   "layout": "S1 laser-head-dump",
+   "head": "8 mm tube (6 mm bore)",
+   "laser_dp35": 0.9,
+   "laser_lpm": 3.87,
+   "laser_inlet_bar": 2.37,
+   "source_bar": 2.53,
+   "meets": true,
+   "meets_target": false
+  },
+  {
+   "source": "TEYU chiller + Procon booster, relief cracking at 2.4 bar",
+   "layout": "S1 laser-head-dump",
+   "head": "8 mm tube (6 mm bore)",
+   "laser_dp35": 1.2,
+   "laser_lpm": 3.62,
+   "laser_inlet_bar": 2.4,
+   "source_bar": 2.54,
+   "meets": true,
+   "meets_target": false
+  },
+  {
+   "source": "TEYU chiller + Procon booster, relief cracking at 2.4 bar",
+   "layout": "S1 laser-head-dump",
+   "head": "8 mm tube (6 mm bore)",
+   "laser_dp35": 1.5,
+   "laser_lpm": 3.41,
+   "laser_inlet_bar": 2.42,
+   "source_bar": 2.55,
+   "meets": false,
+   "meets_target": false
+  },
+  {
+   "source": "TEYU chiller + Procon booster, relief cracking at 2.4 bar",
+   "layout": "S1 laser-head-dump",
+   "head": "8 mm tube (6 mm bore)",
+   "laser_dp35": 2.0,
+   "laser_lpm": 3.13,
+   "laser_inlet_bar": 2.44,
+   "source_bar": 2.55,
+   "meets": false,
+   "meets_target": false
+  },
+  {
+   "source": "TEYU chiller + Procon booster, relief cracking at 2.4 bar",
+   "layout": "S1 with the head's bypass",
+   "head": "6 mm tube (4 mm bore)",
+   "laser_dp35": 0.6,
+   "laser_lpm": 4.31,
+   "laser_inlet_bar": 2.32,
+   "source_bar": 2.52,
+   "meets": true,
+   "meets_target": true
+  },
+  {
+   "source": "TEYU chiller + Procon booster, relief cracking at 2.4 bar",
+   "layout": "S1 with the head's bypass",
+   "head": "6 mm tube (4 mm bore)",
+   "laser_dp35": 0.9,
+   "laser_lpm": 3.96,
+   "laser_inlet_bar": 2.36,
+   "source_bar": 2.53,
+   "meets": true,
+   "meets_target": false
+  },
+  {
+   "source": "TEYU chiller + Procon booster, relief cracking at 2.4 bar",
+   "layout": "S1 with the head's bypass",
+   "head": "6 mm tube (4 mm bore)",
+   "laser_dp35": 1.2,
+   "laser_lpm": 3.68,
+   "laser_inlet_bar": 2.39,
+   "source_bar": 2.54,
+   "meets": true,
+   "meets_target": false
+  },
+  {
+   "source": "TEYU chiller + Procon booster, relief cracking at 2.4 bar",
+   "layout": "S1 with the head's bypass",
+   "head": "6 mm tube (4 mm bore)",
+   "laser_dp35": 1.5,
+   "laser_lpm": 3.45,
+   "laser_inlet_bar": 2.41,
+   "source_bar": 2.55,
+   "meets": false,
+   "meets_target": false
+  },
+  {
+   "source": "TEYU chiller + Procon booster, relief cracking at 2.4 bar",
+   "layout": "S1 with the head's bypass",
+   "head": "6 mm tube (4 mm bore)",
+   "laser_dp35": 2.0,
+   "laser_lpm": 3.15,
+   "laser_inlet_bar": 2.44,
+   "source_bar": 2.55,
+   "meets": false,
+   "meets_target": false
+  },
+  {
+   "source": "TEYU chiller + Procon booster, relief cracking at 2.4 bar",
+   "layout": "S1 with the head's bypass",
+   "head": "8 mm tube (6 mm bore)",
+   "laser_dp35": 0.6,
+   "laser_lpm": 4.4,
+   "laser_inlet_bar": 2.31,
+   "source_bar": 2.52,
+   "meets": true,
+   "meets_target": true
+  },
+  {
+   "source": "TEYU chiller + Procon booster, relief cracking at 2.4 bar",
+   "layout": "S1 with the head's bypass",
+   "head": "8 mm tube (6 mm bore)",
+   "laser_dp35": 0.9,
+   "laser_lpm": 4.04,
+   "laser_inlet_bar": 2.35,
+   "source_bar": 2.53,
+   "meets": true,
+   "meets_target": true
+  },
+  {
+   "source": "TEYU chiller + Procon booster, relief cracking at 2.4 bar",
+   "layout": "S1 with the head's bypass",
+   "head": "8 mm tube (6 mm bore)",
+   "laser_dp35": 1.2,
+   "laser_lpm": 3.75,
+   "laser_inlet_bar": 2.38,
+   "source_bar": 2.54,
+   "meets": true,
+   "meets_target": false
+  },
+  {
+   "source": "TEYU chiller + Procon booster, relief cracking at 2.4 bar",
+   "layout": "S1 with the head's bypass",
+   "head": "8 mm tube (6 mm bore)",
+   "laser_dp35": 1.5,
+   "laser_lpm": 3.52,
+   "laser_inlet_bar": 2.41,
+   "source_bar": 2.54,
+   "meets": true,
+   "meets_target": false
+  },
+  {
+   "source": "TEYU chiller + Procon booster, relief cracking at 2.4 bar",
+   "layout": "S1 with the head's bypass",
+   "head": "8 mm tube (6 mm bore)",
+   "laser_dp35": 2.0,
+   "laser_lpm": 3.22,
+   "laser_inlet_bar": 2.44,
+   "source_bar": 2.55,
+   "meets": false,
+   "meets_target": false
+  },
+  {
+   "source": "TEYU chiller + Procon booster, relief cracking at 2.4 bar",
+   "layout": "S2 head-laser, dump apart",
+   "head": "6 mm tube (4 mm bore)",
+   "laser_dp35": 0.6,
+   "laser_lpm": 3.44,
+   "laser_inlet_bar": 1.5,
+   "source_bar": 2.55,
+   "meets": false,
+   "meets_target": false,
+   "valve_open_lpm": 4.26,
+   "valve_open_inlet_bar": 0.96,
+   "needs_back_pressure": true
+  },
+  {
+   "source": "TEYU chiller + Procon booster, relief cracking at 2.4 bar",
+   "layout": "S2 head-laser, dump apart",
+   "head": "6 mm tube (4 mm bore)",
+   "laser_dp35": 0.9,
+   "laser_lpm": 3.44,
+   "laser_inlet_bar": 1.5,
+   "source_bar": 2.55,
+   "meets": false,
+   "meets_target": false,
+   "valve_open_lpm": 3.92,
+   "valve_open_inlet_bar": 1.19,
+   "needs_back_pressure": true
+  },
+  {
+   "source": "TEYU chiller + Procon booster, relief cracking at 2.4 bar",
+   "layout": "S2 head-laser, dump apart",
+   "head": "6 mm tube (4 mm bore)",
+   "laser_dp35": 1.2,
+   "laser_lpm": 3.44,
+   "laser_inlet_bar": 1.5,
+   "source_bar": 2.55,
+   "meets": false,
+   "meets_target": false,
+   "valve_open_lpm": 3.66,
+   "valve_open_inlet_bar": 1.36,
+   "needs_back_pressure": true
+  },
+  {
+   "source": "TEYU chiller + Procon booster, relief cracking at 2.4 bar",
+   "layout": "S2 head-laser, dump apart",
+   "head": "6 mm tube (4 mm bore)",
+   "laser_dp35": 1.5,
+   "laser_lpm": 3.44,
+   "laser_inlet_bar": 1.5,
+   "source_bar": 2.55,
+   "meets": false,
+   "meets_target": false,
+   "valve_open_lpm": 3.44,
+   "valve_open_inlet_bar": 1.5,
+   "needs_back_pressure": true
+  },
+  {
+   "source": "TEYU chiller + Procon booster, relief cracking at 2.4 bar",
+   "layout": "S2 head-laser, dump apart",
+   "head": "6 mm tube (4 mm bore)",
+   "laser_dp35": 2.0,
+   "laser_lpm": 3.15,
+   "laser_inlet_bar": 1.67,
+   "source_bar": 2.55,
+   "meets": false,
+   "meets_target": false,
+   "valve_open_lpm": 3.15,
+   "valve_open_inlet_bar": 1.67,
+   "needs_back_pressure": false
+  },
+  {
+   "source": "TEYU chiller + Procon booster, relief cracking at 2.4 bar",
+   "layout": "S2 head-laser, dump apart",
+   "head": "8 mm tube (6 mm bore)",
+   "laser_dp35": 0.6,
+   "laser_lpm": 5.52,
+   "laser_inlet_bar": 1.6,
+   "source_bar": 2.49,
+   "meets": true,
+   "meets_target": true,
+   "valve_open_lpm": 5.52,
+   "valve_open_inlet_bar": 1.6,
+   "needs_back_pressure": false
+  },
+  {
+   "source": "TEYU chiller + Procon booster, relief cracking at 2.4 bar",
+   "layout": "S2 head-laser, dump apart",
+   "head": "8 mm tube (6 mm bore)",
+   "laser_dp35": 0.9,
+   "laser_lpm": 4.85,
+   "laser_inlet_bar": 1.82,
+   "source_bar": 2.51,
+   "meets": true,
+   "meets_target": true,
+   "valve_open_lpm": 4.85,
+   "valve_open_inlet_bar": 1.82,
+   "needs_back_pressure": false
+  },
+  {
+   "source": "TEYU chiller + Procon booster, relief cracking at 2.4 bar",
+   "layout": "S2 head-laser, dump apart",
+   "head": "8 mm tube (6 mm bore)",
+   "laser_dp35": 1.2,
+   "laser_lpm": 4.38,
+   "laser_inlet_bar": 1.95,
+   "source_bar": 2.52,
+   "meets": true,
+   "meets_target": true,
+   "valve_open_lpm": 4.38,
+   "valve_open_inlet_bar": 1.95,
+   "needs_back_pressure": false
+  },
+  {
+   "source": "TEYU chiller + Procon booster, relief cracking at 2.4 bar",
+   "layout": "S2 head-laser, dump apart",
+   "head": "8 mm tube (6 mm bore)",
+   "laser_dp35": 1.5,
+   "laser_lpm": 4.03,
+   "laser_inlet_bar": 2.05,
+   "source_bar": 2.53,
+   "meets": true,
+   "meets_target": true,
+   "valve_open_lpm": 4.03,
+   "valve_open_inlet_bar": 2.05,
+   "needs_back_pressure": false
+  },
+  {
+   "source": "TEYU chiller + Procon booster, relief cracking at 2.4 bar",
+   "layout": "S2 head-laser, dump apart",
+   "head": "8 mm tube (6 mm bore)",
+   "laser_dp35": 2.0,
+   "laser_lpm": 3.59,
+   "laser_inlet_bar": 2.15,
+   "source_bar": 2.54,
+   "meets": true,
+   "meets_target": false,
+   "valve_open_lpm": 3.59,
+   "valve_open_inlet_bar": 2.15,
+   "needs_back_pressure": false
+  },
+  {
+   "source": "TEYU chiller + Procon booster, relief cracking at 2.4 bar",
+   "layout": "R laser alone, head on a 1 L/min branch, dump apart",
+   "head": "any",
+   "laser_dp35": 0.6,
+   "laser_lpm": 6.1,
+   "laser_inlet_bar": 2.0,
+   "source_bar": 2.45,
+   "meets": true,
+   "meets_target": true,
+   "valve_open_lpm": 6.1,
+   "valve_open_inlet_bar": 2.0,
+   "needs_back_pressure": false
+  },
+  {
+   "source": "TEYU chiller + Procon booster, relief cracking at 2.4 bar",
+   "layout": "R laser alone, head on a 1 L/min branch, dump apart",
+   "head": "any",
+   "laser_dp35": 0.9,
+   "laser_lpm": 5.21,
+   "laser_inlet_bar": 2.13,
+   "source_bar": 2.47,
+   "meets": true,
+   "meets_target": true,
+   "valve_open_lpm": 5.21,
+   "valve_open_inlet_bar": 2.13,
+   "needs_back_pressure": false
+  },
+  {
+   "source": "TEYU chiller + Procon booster, relief cracking at 2.4 bar",
+   "layout": "R laser alone, head on a 1 L/min branch, dump apart",
+   "head": "any",
+   "laser_dp35": 1.2,
+   "laser_lpm": 4.63,
+   "laser_inlet_bar": 2.21,
+   "source_bar": 2.49,
+   "meets": true,
+   "meets_target": true,
+   "valve_open_lpm": 4.63,
+   "valve_open_inlet_bar": 2.21,
+   "needs_back_pressure": false
+  },
+  {
+   "source": "TEYU chiller + Procon booster, relief cracking at 2.4 bar",
+   "layout": "R laser alone, head on a 1 L/min branch, dump apart",
+   "head": "any",
+   "laser_dp35": 1.5,
+   "laser_lpm": 4.21,
+   "laser_inlet_bar": 2.27,
+   "source_bar": 2.5,
+   "meets": true,
+   "meets_target": true,
+   "valve_open_lpm": 4.21,
+   "valve_open_inlet_bar": 2.27,
+   "needs_back_pressure": false
+  },
+  {
+   "source": "TEYU chiller + Procon booster, relief cracking at 2.4 bar",
+   "layout": "R laser alone, head on a 1 L/min branch, dump apart",
+   "head": "any",
+   "laser_dp35": 2.0,
+   "laser_lpm": 3.71,
+   "laser_inlet_bar": 2.33,
+   "source_bar": 2.51,
+   "meets": true,
+   "meets_target": false,
+   "valve_open_lpm": 3.71,
+   "valve_open_inlet_bar": 2.33,
+   "needs_back_pressure": false
+  },
+  {
+   "source": "ThermoFlex 1400 P1, bypass set to 2.4 bar",
+   "layout": "S1 laser-head-dump",
+   "head": "6 mm tube (4 mm bore)",
+   "laser_dp35": 0.6,
+   "laser_lpm": 3.53,
+   "laser_inlet_bar": 2.4,
+   "source_bar": 2.53,
+   "meets": true,
+   "meets_target": false
+  },
+  {
+   "source": "ThermoFlex 1400 P1, bypass set to 2.4 bar",
+   "layout": "S1 laser-head-dump",
+   "head": "6 mm tube (4 mm bore)",
+   "laser_dp35": 0.9,
+   "laser_lpm": 3.33,
+   "laser_inlet_bar": 2.42,
+   "source_bar": 2.54,
+   "meets": false,
+   "meets_target": false
+  },
+  {
+   "source": "ThermoFlex 1400 P1, bypass set to 2.4 bar",
+   "layout": "S1 laser-head-dump",
+   "head": "6 mm tube (4 mm bore)",
+   "laser_dp35": 1.2,
+   "laser_lpm": 3.17,
+   "laser_inlet_bar": 2.43,
+   "source_bar": 2.55,
+   "meets": false,
+   "meets_target": false
+  },
+  {
+   "source": "ThermoFlex 1400 P1, bypass set to 2.4 bar",
+   "layout": "S1 laser-head-dump",
+   "head": "6 mm tube (4 mm bore)",
+   "laser_dp35": 1.5,
+   "laser_lpm": 3.02,
+   "laser_inlet_bar": 2.45,
+   "source_bar": 2.55,
+   "meets": false,
+   "meets_target": false
+  },
+  {
+   "source": "ThermoFlex 1400 P1, bypass set to 2.4 bar",
+   "layout": "S1 laser-head-dump",
+   "head": "6 mm tube (4 mm bore)",
+   "laser_dp35": 2.0,
+   "laser_lpm": 2.82,
+   "laser_inlet_bar": 2.47,
+   "source_bar": 2.56,
+   "meets": false,
+   "meets_target": false
+  },
+  {
+   "source": "ThermoFlex 1400 P1, bypass set to 2.4 bar",
+   "layout": "S1 laser-head-dump",
+   "head": "8 mm tube (6 mm bore)",
+   "laser_dp35": 0.6,
+   "laser_lpm": 4.17,
+   "laser_inlet_bar": 2.32,
+   "source_bar": 2.51,
+   "meets": true,
+   "meets_target": true
+  },
+  {
+   "source": "ThermoFlex 1400 P1, bypass set to 2.4 bar",
+   "layout": "S1 laser-head-dump",
+   "head": "8 mm tube (6 mm bore)",
+   "laser_dp35": 0.9,
+   "laser_lpm": 3.86,
+   "laser_inlet_bar": 2.36,
+   "source_bar": 2.52,
+   "meets": true,
+   "meets_target": false
+  },
+  {
+   "source": "ThermoFlex 1400 P1, bypass set to 2.4 bar",
+   "layout": "S1 laser-head-dump",
+   "head": "8 mm tube (6 mm bore)",
+   "laser_dp35": 1.2,
+   "laser_lpm": 3.61,
+   "laser_inlet_bar": 2.39,
+   "source_bar": 2.53,
+   "meets": true,
+   "meets_target": false
+  },
+  {
+   "source": "ThermoFlex 1400 P1, bypass set to 2.4 bar",
+   "layout": "S1 laser-head-dump",
+   "head": "8 mm tube (6 mm bore)",
+   "laser_dp35": 1.5,
+   "laser_lpm": 3.4,
+   "laser_inlet_bar": 2.41,
+   "source_bar": 2.54,
+   "meets": false,
+   "meets_target": false
+  },
+  {
+   "source": "ThermoFlex 1400 P1, bypass set to 2.4 bar",
+   "layout": "S1 laser-head-dump",
+   "head": "8 mm tube (6 mm bore)",
+   "laser_dp35": 2.0,
+   "laser_lpm": 3.13,
+   "laser_inlet_bar": 2.44,
+   "source_bar": 2.55,
+   "meets": false,
+   "meets_target": false
+  },
+  {
+   "source": "ThermoFlex 1400 P1, bypass set to 2.4 bar",
+   "layout": "S1 with the head's bypass",
+   "head": "6 mm tube (4 mm bore)",
+   "laser_dp35": 0.6,
+   "laser_lpm": 4.3,
+   "laser_inlet_bar": 2.31,
+   "source_bar": 2.51,
+   "meets": true,
+   "meets_target": true
+  },
+  {
+   "source": "ThermoFlex 1400 P1, bypass set to 2.4 bar",
+   "layout": "S1 with the head's bypass",
+   "head": "6 mm tube (4 mm bore)",
+   "laser_dp35": 0.9,
+   "laser_lpm": 3.95,
+   "laser_inlet_bar": 2.35,
+   "source_bar": 2.52,
+   "meets": true,
+   "meets_target": false
+  },
+  {
+   "source": "ThermoFlex 1400 P1, bypass set to 2.4 bar",
+   "layout": "S1 with the head's bypass",
+   "head": "6 mm tube (4 mm bore)",
+   "laser_dp35": 1.2,
+   "laser_lpm": 3.67,
+   "laser_inlet_bar": 2.38,
+   "source_bar": 2.53,
+   "meets": true,
+   "meets_target": false
+  },
+  {
+   "source": "ThermoFlex 1400 P1, bypass set to 2.4 bar",
+   "layout": "S1 with the head's bypass",
+   "head": "6 mm tube (4 mm bore)",
+   "laser_dp35": 1.5,
+   "laser_lpm": 3.45,
+   "laser_inlet_bar": 2.4,
+   "source_bar": 2.54,
+   "meets": false,
+   "meets_target": false
+  },
+  {
+   "source": "ThermoFlex 1400 P1, bypass set to 2.4 bar",
+   "layout": "S1 with the head's bypass",
+   "head": "6 mm tube (4 mm bore)",
+   "laser_dp35": 2.0,
+   "laser_lpm": 3.15,
+   "laser_inlet_bar": 2.43,
+   "source_bar": 2.55,
+   "meets": false,
+   "meets_target": false
+  },
+  {
+   "source": "ThermoFlex 1400 P1, bypass set to 2.4 bar",
+   "layout": "S1 with the head's bypass",
+   "head": "8 mm tube (6 mm bore)",
+   "laser_dp35": 0.6,
+   "laser_lpm": 4.39,
+   "laser_inlet_bar": 2.3,
+   "source_bar": 2.51,
+   "meets": true,
+   "meets_target": true
+  },
+  {
+   "source": "ThermoFlex 1400 P1, bypass set to 2.4 bar",
+   "layout": "S1 with the head's bypass",
+   "head": "8 mm tube (6 mm bore)",
+   "laser_dp35": 0.9,
+   "laser_lpm": 4.03,
+   "laser_inlet_bar": 2.34,
+   "source_bar": 2.52,
+   "meets": true,
+   "meets_target": true
+  },
+  {
+   "source": "ThermoFlex 1400 P1, bypass set to 2.4 bar",
+   "layout": "S1 with the head's bypass",
+   "head": "8 mm tube (6 mm bore)",
+   "laser_dp35": 1.2,
+   "laser_lpm": 3.75,
+   "laser_inlet_bar": 2.37,
+   "source_bar": 2.53,
+   "meets": true,
+   "meets_target": false
+  },
+  {
+   "source": "ThermoFlex 1400 P1, bypass set to 2.4 bar",
+   "layout": "S1 with the head's bypass",
+   "head": "8 mm tube (6 mm bore)",
+   "laser_dp35": 1.5,
+   "laser_lpm": 3.51,
+   "laser_inlet_bar": 2.4,
+   "source_bar": 2.53,
+   "meets": true,
+   "meets_target": false
+  },
+  {
+   "source": "ThermoFlex 1400 P1, bypass set to 2.4 bar",
+   "layout": "S1 with the head's bypass",
+   "head": "8 mm tube (6 mm bore)",
+   "laser_dp35": 2.0,
+   "laser_lpm": 3.21,
+   "laser_inlet_bar": 2.43,
+   "source_bar": 2.54,
+   "meets": false,
+   "meets_target": false
+  },
+  {
+   "source": "ThermoFlex 1400 P1, bypass set to 2.4 bar",
+   "layout": "S2 head-laser, dump apart",
+   "head": "6 mm tube (4 mm bore)",
+   "laser_dp35": 0.6,
+   "laser_lpm": 3.42,
+   "laser_inlet_bar": 1.5,
+   "source_bar": 2.54,
+   "meets": false,
+   "meets_target": false,
+   "valve_open_lpm": 4.25,
+   "valve_open_inlet_bar": 0.95,
+   "needs_back_pressure": true
+  },
+  {
+   "source": "ThermoFlex 1400 P1, bypass set to 2.4 bar",
+   "layout": "S2 head-laser, dump apart",
+   "head": "6 mm tube (4 mm bore)",
+   "laser_dp35": 0.9,
+   "laser_lpm": 3.42,
+   "laser_inlet_bar": 1.5,
+   "source_bar": 2.54,
+   "meets": false,
+   "meets_target": false,
+   "valve_open_lpm": 3.91,
+   "valve_open_inlet_bar": 1.18,
+   "needs_back_pressure": true
+  },
+  {
+   "source": "ThermoFlex 1400 P1, bypass set to 2.4 bar",
+   "layout": "S2 head-laser, dump apart",
+   "head": "6 mm tube (4 mm bore)",
+   "laser_dp35": 1.2,
+   "laser_lpm": 3.42,
+   "laser_inlet_bar": 1.5,
+   "source_bar": 2.54,
+   "meets": false,
+   "meets_target": false,
+   "valve_open_lpm": 3.65,
+   "valve_open_inlet_bar": 1.36,
+   "needs_back_pressure": true
+  },
+  {
+   "source": "ThermoFlex 1400 P1, bypass set to 2.4 bar",
+   "layout": "S2 head-laser, dump apart",
+   "head": "6 mm tube (4 mm bore)",
+   "laser_dp35": 1.5,
+   "laser_lpm": 3.42,
+   "laser_inlet_bar": 1.5,
+   "source_bar": 2.54,
+   "meets": false,
+   "meets_target": false,
+   "valve_open_lpm": 3.44,
+   "valve_open_inlet_bar": 1.49,
+   "needs_back_pressure": true
+  },
+  {
+   "source": "ThermoFlex 1400 P1, bypass set to 2.4 bar",
+   "layout": "S2 head-laser, dump apart",
+   "head": "6 mm tube (4 mm bore)",
+   "laser_dp35": 2.0,
+   "laser_lpm": 3.15,
+   "laser_inlet_bar": 1.66,
+   "source_bar": 2.55,
+   "meets": false,
+   "meets_target": false,
+   "valve_open_lpm": 3.15,
+   "valve_open_inlet_bar": 1.66,
+   "needs_back_pressure": false
+  },
+  {
+   "source": "ThermoFlex 1400 P1, bypass set to 2.4 bar",
+   "layout": "S2 head-laser, dump apart",
+   "head": "8 mm tube (6 mm bore)",
+   "laser_dp35": 0.6,
+   "laser_lpm": 5.5,
+   "laser_inlet_bar": 1.59,
+   "source_bar": 2.47,
+   "meets": true,
+   "meets_target": true,
+   "valve_open_lpm": 5.5,
+   "valve_open_inlet_bar": 1.59,
+   "needs_back_pressure": false
+  },
+  {
+   "source": "ThermoFlex 1400 P1, bypass set to 2.4 bar",
+   "layout": "S2 head-laser, dump apart",
+   "head": "8 mm tube (6 mm bore)",
+   "laser_dp35": 0.9,
+   "laser_lpm": 4.84,
+   "laser_inlet_bar": 1.81,
+   "source_bar": 2.49,
+   "meets": true,
+   "meets_target": true,
+   "valve_open_lpm": 4.84,
+   "valve_open_inlet_bar": 1.81,
+   "needs_back_pressure": false
+  },
+  {
+   "source": "ThermoFlex 1400 P1, bypass set to 2.4 bar",
+   "layout": "S2 head-laser, dump apart",
+   "head": "8 mm tube (6 mm bore)",
+   "laser_dp35": 1.2,
+   "laser_lpm": 4.37,
+   "laser_inlet_bar": 1.94,
+   "source_bar": 2.51,
+   "meets": true,
+   "meets_target": true,
+   "valve_open_lpm": 4.37,
+   "valve_open_inlet_bar": 1.94,
+   "needs_back_pressure": false
+  },
+  {
+   "source": "ThermoFlex 1400 P1, bypass set to 2.4 bar",
+   "layout": "S2 head-laser, dump apart",
+   "head": "8 mm tube (6 mm bore)",
+   "laser_dp35": 1.5,
+   "laser_lpm": 4.02,
+   "laser_inlet_bar": 2.04,
+   "source_bar": 2.52,
+   "meets": true,
+   "meets_target": true,
+   "valve_open_lpm": 4.02,
+   "valve_open_inlet_bar": 2.04,
+   "needs_back_pressure": false
+  },
+  {
+   "source": "ThermoFlex 1400 P1, bypass set to 2.4 bar",
+   "layout": "S2 head-laser, dump apart",
+   "head": "8 mm tube (6 mm bore)",
+   "laser_dp35": 2.0,
+   "laser_lpm": 3.58,
+   "laser_inlet_bar": 2.15,
+   "source_bar": 2.53,
+   "meets": true,
+   "meets_target": false,
+   "valve_open_lpm": 3.58,
+   "valve_open_inlet_bar": 2.15,
+   "needs_back_pressure": false
+  },
+  {
+   "source": "ThermoFlex 1400 P1, bypass set to 2.4 bar",
+   "layout": "R laser alone, head on a 1 L/min branch, dump apart",
+   "head": "any",
+   "laser_dp35": 0.6,
+   "laser_lpm": 6.07,
+   "laser_inlet_bar": 1.98,
+   "source_bar": 2.43,
+   "meets": true,
+   "meets_target": true,
+   "valve_open_lpm": 6.07,
+   "valve_open_inlet_bar": 1.98,
+   "needs_back_pressure": false
+  },
+  {
+   "source": "ThermoFlex 1400 P1, bypass set to 2.4 bar",
+   "layout": "R laser alone, head on a 1 L/min branch, dump apart",
+   "head": "any",
+   "laser_dp35": 0.9,
+   "laser_lpm": 5.19,
+   "laser_inlet_bar": 2.12,
+   "source_bar": 2.45,
+   "meets": true,
+   "meets_target": true,
+   "valve_open_lpm": 5.19,
+   "valve_open_inlet_bar": 2.12,
+   "needs_back_pressure": false
+  },
+  {
+   "source": "ThermoFlex 1400 P1, bypass set to 2.4 bar",
+   "layout": "R laser alone, head on a 1 L/min branch, dump apart",
+   "head": "any",
+   "laser_dp35": 1.2,
+   "laser_lpm": 4.61,
+   "laser_inlet_bar": 2.2,
+   "source_bar": 2.47,
+   "meets": true,
+   "meets_target": true,
+   "valve_open_lpm": 4.61,
+   "valve_open_inlet_bar": 2.2,
+   "needs_back_pressure": false
+  },
+  {
+   "source": "ThermoFlex 1400 P1, bypass set to 2.4 bar",
+   "layout": "R laser alone, head on a 1 L/min branch, dump apart",
+   "head": "any",
+   "laser_dp35": 1.5,
+   "laser_lpm": 4.19,
+   "laser_inlet_bar": 2.25,
+   "source_bar": 2.48,
+   "meets": true,
+   "meets_target": true,
+   "valve_open_lpm": 4.19,
+   "valve_open_inlet_bar": 2.25,
+   "needs_back_pressure": false
+  },
+  {
+   "source": "ThermoFlex 1400 P1, bypass set to 2.4 bar",
+   "layout": "R laser alone, head on a 1 L/min branch, dump apart",
+   "head": "any",
+   "laser_dp35": 2.0,
+   "laser_lpm": 3.7,
+   "laser_inlet_bar": 2.31,
+   "source_bar": 2.5,
+   "meets": true,
+   "meets_target": false,
+   "valve_open_lpm": 3.7,
+   "valve_open_inlet_bar": 2.31,
+   "needs_back_pressure": false
+  }
+ ],
+ "dump_on_chiller": [
+  {
+   "source": "CW-5300DI alone (I pump), straight line (head's branch closed)",
+   "laser_dp35": 0.6,
+   "laser_lpm": 2.39,
+   "laser_inlet_bar": 1.5,
+   "meets": false
+  },
+  {
+   "source": "CW-5300DI alone (I pump), straight line (head's branch closed)",
+   "laser_dp35": 0.9,
+   "laser_lpm": 2.39,
+   "laser_inlet_bar": 1.5,
+   "meets": false
+  },
+  {
+   "source": "CW-5300DI alone (I pump), straight line (head's branch closed)",
+   "laser_dp35": 1.2,
+   "laser_lpm": 2.39,
+   "laser_inlet_bar": 1.5,
+   "meets": false
+  },
+  {
+   "source": "CW-5300DI alone (I pump), straight line (head's branch closed)",
+   "laser_dp35": 1.5,
+   "laser_lpm": 2.39,
+   "laser_inlet_bar": 1.5,
+   "meets": false
+  },
+  {
+   "source": "CW-5300DI alone (I pump), straight line (head's branch closed)",
+   "laser_dp35": 2.0,
+   "laser_lpm": 2.39,
+   "laser_inlet_bar": 1.5,
+   "meets": false
+  },
+  {
+   "source": "CW-5300DI alone (I pump), parabola (head's branch closed)",
+   "laser_dp35": 0.6,
+   "laser_lpm": 4.83,
+   "laser_inlet_bar": 1.5,
+   "meets": true
+  },
+  {
+   "source": "CW-5300DI alone (I pump), parabola (head's branch closed)",
+   "laser_dp35": 0.9,
+   "laser_lpm": 4.41,
+   "laser_inlet_bar": 1.61,
+   "meets": true
+  },
+  {
+   "source": "CW-5300DI alone (I pump), parabola (head's branch closed)",
+   "laser_dp35": 1.2,
+   "laser_lpm": 3.98,
+   "laser_inlet_bar": 1.71,
+   "meets": true
+  },
+  {
+   "source": "CW-5300DI alone (I pump), parabola (head's branch closed)",
+   "laser_dp35": 1.5,
+   "laser_lpm": 3.66,
+   "laser_inlet_bar": 1.79,
+   "meets": true
+  },
+  {
+   "source": "CW-5300DI alone (I pump), parabola (head's branch closed)",
+   "laser_dp35": 2.0,
+   "laser_lpm": 3.26,
+   "laser_inlet_bar": 1.87,
+   "meets": false
+  },
+  {
+   "source": "TEYU chiller + Procon booster, relief cracking at 2.4 bar (head on as well)",
+   "laser_dp35": 0.6,
+   "laser_lpm": 4.96,
+   "laser_inlet_bar": 1.5,
+   "meets": true
+  },
+  {
+   "source": "TEYU chiller + Procon booster, relief cracking at 2.4 bar (head on as well)",
+   "laser_dp35": 0.9,
+   "laser_lpm": 4.82,
+   "laser_inlet_bar": 1.96,
+   "meets": true
+  },
+  {
+   "source": "TEYU chiller + Procon booster, relief cracking at 2.4 bar (head on as well)",
+   "laser_dp35": 1.2,
+   "laser_lpm": 4.3,
+   "laser_inlet_bar": 2.04,
+   "meets": true
+  },
+  {
+   "source": "TEYU chiller + Procon booster, relief cracking at 2.4 bar (head on as well)",
+   "laser_dp35": 1.5,
+   "laser_lpm": 3.92,
+   "laser_inlet_bar": 2.09,
+   "meets": true
+  },
+  {
+   "source": "TEYU chiller + Procon booster, relief cracking at 2.4 bar (head on as well)",
+   "laser_dp35": 2.0,
+   "laser_lpm": 3.47,
+   "laser_inlet_bar": 2.15,
+   "meets": false
+  }
+ ],
+ "deadhead_bar": {
+  "crack 2.4 bar, rise 10 %": 2.64,
+  "crack 2.4 bar, rise 20 %": 2.88,
+  "crack 3.1 bar, rise 10 %": 3.41,
+  "crack 3.1 bar, rise 20 %": 3.72
+ },
+ "dump_on_tap": {
+  "lpm": 2.84,
+  "parts_bar": {
+   "hose_in": 0.038,
+   "meter": 0.097,
+   "dump_tubes": 0.08,
+   "dump": 0.302,
+   "hose_out": 0.033
+  },
+  "total_bar": 0.55,
+  "total_bar_x1_5": 0.83,
+  "regulator_set_bar": 1.4,
+  "kentek_max_bar": 3.45,
+  "rise_K_at_400W": 2.02,
+  "rise_K_at_255W": 1.29,
+  "liters_per_10_min": 28.0
+ }
+}
