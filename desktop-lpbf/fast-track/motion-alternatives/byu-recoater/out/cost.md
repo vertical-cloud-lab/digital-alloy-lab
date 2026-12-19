@@ -6,10 +6,10 @@ Written by [`../cost.py`](../cost.py) from [`../bom.csv`](../bom.csv) and the ba
 
 | phase | lines priced | lines still pending | parts | shipping | tax | total |
 |---|---:|---:|---:|---:|---:|---:|
-| now | 13 | 14 (B08, B10, B11, B12, B14, B17, B18, B19, B20, S01, S02, S03, S04, S06) | $611 | $30 | $46 | **$687** |
-| tool | 4 | 1 (T05) | $482 | $0 | $36 | **$518** |
+| now | 27 | 0 | $1,383 | $85 | $103 | **$1,571** |
+| tool | 5 | 0 | $509 | $0 | $38 | **$547** |
 | fallback | 1 | 0 | $62 | $0 | $5 | **$67** |
-| later | 2 | 4 (L01, L03, L05, L06) | $311 | $0 | $23 | **$335** |
+| later | 4 | 2 (L01, L03) | $413 | $0 | $31 | **$444** |
 
 - **now:** what the January build and tests need, bought on Sterling's card by Mon Dec 21.
 - **tool:** the bench tests' indicator and stand, a current sensor and a humidity sensor. The indicator also serves the piston's layer check. The lean set is the iGaging 35-A67-25 ($119.95) on the shop's stand.
@@ -25,14 +25,43 @@ If the Zaber goes back, eBay refunds the stage and its tax ($1,073). The seller 
 | scenario | now total | headroom | notes |
 |---|---:|---:|---|
 | Today: the Zaber bought, nothing else | $33,685 | $1,315 | base branch |
-| January, both held (BYU parts + the lean tools) | $34,527 | $473 | the overlap: the BYU parts bought Dec 21, the Zaber returnable to about Jan 29 |
-| January, both held (BYU parts + the Mitutoyo indicator and stand) | $34,890 | $110 | the same, with the dearer indicator set |
-| BYU passes, the Zaber goes back (lean tools) | $33,653 | $1,347 | the low refund ($873) |
-| BYU passes, the Zaber goes back (lean tools, full refund) | $33,354 | $1,646 | the high refund ($1,172) |
-| BYU fails, the Zaber stays (lean tools) | $34,527 | $473 | the BYU parts are sunk; the CL42T kit, sensors and bearings become the piston's spares |
+| The Zaber only, with the lean tools for its own T1 | $33,840 | $1,160 | the used stage has no encoder, so T1 is its acceptance test before the window closes, whichever way FT-1 goes |
+| January, both held (BYU parts + the lean tools) | $35,411 | -$411 | the overlap: the BYU parts bought Dec 21, the Zaber returnable to about Jan 29 |
+| January, both held (BYU parts + the Mitutoyo indicator and stand) | $35,774 | -$774 | the same, with the more expensive indicator set |
+| January, both held, with every remedy below (lean tools) | $34,809 | $191 | the remedies are estimates, so this is the margin they would buy, not a promise |
+| BYU passes, the Zaber goes back (lean tools) | $34,538 | $462 | the low refund ($873) |
+| BYU passes, the Zaber goes back (lean tools, full refund) | $34,239 | $761 | the high refund ($1,172) |
+| BYU fails, the Zaber stays (lean tools) | $35,411 | -$411 | the BYU parts are spent; the CL42T kit, sensors and bearings become the piston's spares |
 
-## Later (outside the cap's `now`)
+So the brief's "about $1,300 of headroom" after a return doesn't hold: the BYU parts cost $1,571 and a return brings back $873-1,172, so a pass and a return leave $462-761. Holding both through January is $411 over the cap with the lean tools, and stays over if the BYU stage fails.
 
-- The base plan buys the Zaber X-LSM150B-E03 linear stage later as the upgrade (**$3,004**, `plan-rows.csv` B0227): an encoder and 104 mm/s. The BYU stage has both (the CL42T's encoder, 40/104 mm/s), so if it passes, that row goes. Its own later lines add $335 so far (priced lines only; the THK guides need a quote).
-- So if the BYU stage passes, `later` ($25,346 today, before tax) drops by about $2,669 plus whatever the THK quote saves against its row.
+### Remedies for January's overlap (Sterling's choice; none is in `bom.csv`)
+
+| remedy | saves | basis |
+|---|---:|---|
+| Vent the pocket instead of sweeping it: a 5 mm gap under the back cover, and no purge branch or Ø12 wall hole. The model gives 3.9 min to 1000 ppm, right at T3's 1.3 A mark, so buy the branch only if T3 asks | $220 | B20, all of it; `out/purge_model.md`, the vented case |
+| (Or, keeping the sweep) brass compression fittings and copper tube for the branch: metal, so allowed inside | $123 (not in the total) | B20 at about $90 with the same valve (estimate, not read) |
+| Take the 6061 from the shop's own stock, if it has it (ask Ronnie) | $130 | S04, all of it |
+| A one-piece beam coupling, all metal, in place of the bellows | $109 | B06 at about $50 (estimate, not read) |
+| Screws, washers and nuts from the shop's stock | $43 | B21 (itself an estimate) |
+| SMT's all-440C S6000ZZ bearings | $35 | B07 at $18.34 each (search snippet, reads 9-alt) |
+| 3/8 in. 416 sheet (1323T202), with MK-41 redrawn at 9 mm | $24 | S01 at $192.06 (read) |
+| Order the other parts through ME Orders on Jan 4 (tax exempt; in hand about Jan 5-8, before the Jan 12 assembly); the stock still goes on the card on Dec 21 | $41 | the tax on the remaining B lines |
+| **All of them (venting, not the brass branch)** | **$602** | against $411 over |
+
+## The whole machine: now plus later
+
+`now` is on the card with tax; `later` is the base plan's later hardware ($25,346, before tax), bought through ME Orders. The base plan buys the Zaber X-LSM150B-E03 linear stage later as the upgrade (**$3,004**, `plan-rows.csv` B0227) for an encoder and 104 mm/s, which the BYU stage has. The BYU stage's own later lines add $413 before tax (priced lines only: the THK guides and the PTFE cordsets need quotes).
+
+| route | now | headroom | later | now + later | against A |
+|---|---:|---:|---:|---:|---:|
+| A. Base plan: the Zaber now and kept, the X-LSM150B later | $33,840 | $1,160 | $25,346 | $59,186 | $0 |
+| B. The Zaber now and kept; the BYU stage built after first coupons, in place of the X-LSM150B | $33,840 | $1,160 | $24,224 | $58,063 | -$1,123 |
+| C. The BYU stage in January passes; the Zaber goes back (low refund) | $34,538 | $462 | $22,755 | $57,293 | -$1,893 |
+| C'. The same, full refund | $34,239 | $761 | $22,755 | $56,994 | -$2,192 |
+| D. The BYU stage in January fails; the Zaber stays, the X-LSM150B later | $35,411 | -$411 | $25,346 | $60,757 | +$1,571 |
+
+- **B** leaves January's cap as it is and still replaces the X-LSM150B, but it keeps the Zaber, so its $873-1,172 refund is forgone.
+- **C** saves the most, but it needs January's overlap under the cap first (the remedies), and a pass.
+- **D** is C's downside. The parts aren't wasted: a stage that fails a January test can still be fixed and become B's later upgrade.
 

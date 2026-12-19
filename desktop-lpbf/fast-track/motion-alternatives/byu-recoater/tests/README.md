@@ -7,6 +7,11 @@ place. The rule
 The dates and names are a draft for the people below to confirm. Numbers are labeled measured, model or estimate;
 every pass mark is this plan's (estimate) unless it says otherwise.
 
+The dates below are route C, the January bake-off. The [recommendation](../README.md#recommendation) defaults to route
+B, because holding both stages through January is over the cap: there, only T0 and T1 on the Zaber run now, as its
+acceptance test inside the return window. The BYU tests run after first coupons, with the same marks, and decide
+whether the BYU stage replaces the X-LSM150B upgrade.
+
 | Test | Question | Stage | When (draft) | Who (draft) | Time |
 |---|---|---|---|---|---|
 | T0 | Is the indicator good enough? | none | Wed Dec 30, or Mon-Tue Jan 4-5 | Josh, Audrey | 30 min |

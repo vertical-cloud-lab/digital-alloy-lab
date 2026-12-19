@@ -14,7 +14,7 @@ Written by `drawings.py` (SFU1610 layout). Sizes are the part's bounding box in 
 | MK-44b | Sensor holder bar | 304, 8 x 10 bar | 1 | front | 214.5 x 10.0 x 8.00 | 2 |
 | MK-46 | Arm, T3 (foot, riser, arm, gusset) | 6061-T651 block, 40 x 80 x 75 | 1 | side | 80.0 x 68.0 x 50.00 | 2 |
 | MK-47 | Arm, Ø40 (foot and arm) | 6061-T651, 8 mm | 1 | top | 50.0 x 94.0 x 8.00 | 0 |
-| MK-48 | Wall seal housing (section through the axis) | 304 round bar, Ø80 | 1 | front | 29.9 x 76.0 x 38.01 | 0 |
-| MK-48m | Motor plate | 6061-T651, 6 mm | 1 | side | 104.5 x 56.0 x 27.80 | 1 |
+| MK-48 | Wall seal housing (section through the axis) | 303 round bar, Ø3 in. | 1 | front | 29.9 x 76.0 x 38.01 | 0 |
+| MK-48m | Motor plate | 6061-T651, 6 mm | 1 | side | 102.5 x 56.0 x 27.80 | 2 |
 | MK-49a | Top cover, front half | 304, 0.8 mm (0.032 in.) | 1 | top | 269.3 x 22.3 x 0.80 | 0 |
 | MK-49b | Top cover, back half and back wall | 304, 0.8 mm | 1 | side | 56.1 x 61.7 x 269.30 | 0 |

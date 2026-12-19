@@ -2,18 +2,32 @@
 
 **Dec 19, 2026.** Sterling bought the used Zaber X-LSM150A (eBay 257294464067) on Dec 18 as the hedge. It lands
 about Dec 29-30, and its 30-day return window closes about Jan 29 (`budget-35k/bought.csv` M1d). This folder
-designs a BYU-built recoater that could replace it, and plans the bench tests that decide between them by Jan 20.
-Every number is labeled published, model or estimate where it's first used; the tests turn the estimates into
+designs a BYU-built recoater that could replace it, plans the bench tests that decide between them by Jan 20, and
+prices both against the $35,000 cap. Every number is labeled published, model or estimate where it's first used; the tests turn the estimates into
 measurements.
 
 ![The module in FT-1's box, T3 bed, left park](out/render_iso.png)
 
 ## Recommendation
 
-**Zaber now, the BYU-built stage built in parallel: return the Zaber only if the BYU stage passes T1, T2 and T3 by
-Wed Jan 20.** Of the three choices in the brief, this is "Zaber now and custom later", with January's tests setting
-when "later" is.
+**Zaber now and custom later.** Keep the used Zaber for first coupons, and build the BYU stage after them as the
+upgrade in place of the base plan's $3,004 X-LSM150B (route B in [Cost](#cost-and-the-35000-cap)). Run the January
+plan below instead (route C) only if Sterling clears about $450 of the cap by Mon Dec 21. In that case, the Zaber
+goes back only if the BYU stage passes T1, T2 and T3 by Tue Jan 19, and he decides on Wed Jan 20.
 
+- **The money doesn't work the way the brief expected:**
+  - The BYU parts come to $1,571 with tax and shipping. A Zaber return brings back only $873-1,172, because the
+    import fee and the return shipping stay spent.
+  - So a pass and a return leave $462-761 of headroom, not about $1,300.
+  - Holding both through January is $411 over the cap, and stays over if the BYU stage fails.
+  - The remedies (venting the pocket instead of the purge branch, the shop's 6061 and screws, a beam coupling, ME
+    Orders) find about $600, mostly estimates.
+- **Over the whole machine, both BYU routes beat the base plan,** because the stage replaces the later X-LSM150B:
+  - route B saves about $1,100 and leaves January's cap alone;
+  - route C saves $1,900-2,200, if it passes.
+- **Test the Zaber when it lands, whichever route.** It is used and has no encoder, so T0 and T1 on Dec 30 (or
+  Jan 4-5) are its acceptance test before the window closes about Jan 29. If it fails, it goes back. The lean
+  indicator kit ($155 with tax) is needed for that on either route.
 - **On paper the BYU stage is as precise as the Zaber, and no more.**
   - Predicted blade-height scatter: 0.7-2.1 µm (one sigma) for the BYU stage, against 0.7-2.4 µm for the
     X-LSM150A ([`out/requirements.md`](out/requirements.md) §1, model).
@@ -23,9 +37,8 @@ when "later" is.
   - 40 mm/s spreading, where the used Zaber tops out at 26 mm/s;
   - a closed loop: the CL42T's encoder reads 2.5 µm a count, and the X-LSM150A has no encoder;
   - no motor or electronics inside the box.
-  - If it passes, the base plan's later X-LSM150B upgrade ($3,004, `plan-rows.csv` B0227) isn't needed.
 - **It is built for dry argon and powder, but not yet tested in them.**
-  - The frame is metal, and the motor sits outside the box behind a sealed 304 housing.
+  - The frame is metal, and the motor sits outside the box behind a sealed stainless housing.
   - The switches are inductive, and the covered pocket is swept with argon.
   - The review is in [`argon-review.md`](argon-review.md). What still breaks Sterling's materials rule as bought:
     - the MGN12H's plastic end caps;
@@ -36,14 +49,14 @@ when "later" is.
 - **Why not "custom" now:**
   - Nothing is tested yet.
   - The SFU1610 kit's only US seller has no feedback.
-  - January's shop is already full; the stage fits only in the hours left over.
   - Returning the Zaber before the tests would bet the first coupons on an unproven stage.
-- **Why not just keep the Zaber:**
-  - It is slower (26 mm/s), has no encoder, and still leaves the $3,004 upgrade for later.
-  - Holding it until Jan 20 keeps it as the fallback at the cost of some cap headroom. If it fails its own T1, it
-    goes back either way.
-- **The money:** see [Cost](#cost-and-the-35000-cap). Holding both through January is the tight point. A return
-  brings back $873-1,172, not the $1,390 the stage cost, because the import fee and the return shipping stay spent.
+- **Why route B by default, not route C:**
+  - Route C is over the cap until the remedies come through, and the margin they buy is about $190.
+  - January's shop and people are already busy with FT-1. Route C fits about 35 h of making and 21 h of tests into
+    the gaps; route B does the same work after first coupons.
+  - First coupons were already planned on the used Zaber ([the PR's answer](../README.md#the-answer)), and its
+    section 1 accepts slower spreading for them, so route B changes nothing there.
+  - Route C's gain over route B is the Zaber's refund, about $800-1,100, and only if it passes.
 
 ## Pass marks
 
@@ -58,20 +71,24 @@ From [`tests/README.md`](tests/README.md), which has the steps as a checklist. E
 | T3, the box with the module (B) against FT-0's purge (A) | to 1000 ppm O₂: ≤ A + 1 min and ≤ 1.3 A; idle floor ≤ A + 50 ppm and < 500 ppm; O₂ rise in a 30 min hold ≤ 1.5 times A's; water at the end of the purge no higher than A's within the sensor's resolution |
 | Seal check (proposed) | the turning shaft's seal leaks ≤ 0.02 mbar·L/s more than a blank flange |
 
-**Rule:** return the Zaber only if the BYU stage passes T1, T2 (with T1 after it) and T3 by Wed Jan 20. If the
-Zaber fails its own T1, return it whatever the BYU result. If a BYU test is late or unclear, keep the Zaber.
+**Rule (route C):** return the Zaber only if the BYU stage passes T1, T2 (with T1 after it) and T3 by Tue Jan 19.
+Sterling decides and opens the eBay return on Wed Jan 20. If the Zaber fails its own T1, return it whatever the BYU
+result. If a BYU test is late or unclear, keep the Zaber. On route B the same marks decide whether the BYU stage
+replaces the X-LSM150B upgrade.
 
 ## Dates
 
-From [`schedule.md`](schedule.md), a draft for the people named to confirm.
+From [`schedule.md`](schedule.md), a draft for the people named to confirm. The table is route C. On route B only the
+Zaber's own T0 and T1 stay in December and January; the BYU build and tests run after first coupons, ordered through
+ME Orders, on the same sequence.
 
 | Date | What |
 |---|---|
-| by Mon Dec 21 | Sterling orders `bom.csv`'s `now` and `tool` lines on the card |
+| by Mon Dec 21 | Sterling picks the route. On route C, he orders `bom.csv`'s `now` lines and the lean `tool` lines on the card; on route B, only the lean `tool` lines (the indicator kit for the Zaber's T1) |
 | by about Dec 22 | The recoater's step/direction channel goes onto the piston and hopper board before its JLC order |
 | Dec 22-30 | Parts arrive; the screw kit is measured and `SCREW_EXTRA` set; CAM (Audrey, Brandon reviews) |
 | Dec 30 (or Jan 4-5) | T0 and T1 on the Zaber at 26/26 mm/s (Josh, Audrey) |
-| Jan 6-11 | Made parts in 117 EB in the hours the shop plan leaves free: 18 h of machine time (one of Jacob, Carl or Gage; Ronnie on Jan 8) |
+| Jan 6-11 | Made parts in 117 EB in the hours the shop plan leaves free: 18.5 h of machine time (one of Jacob, Carl or Gage; Ronnie on Jan 8) |
 | Tue Jan 12 | Bench work, seal check, assembly (Ronnie and the helper) |
 | Wed Jan 13 | T0 again; T1 at 40/104 and 26/26 mm/s |
 | Thu-Fri Jan 14-15 | T2, 3,000 strokes; T1 after T2 |
@@ -115,12 +132,21 @@ check: [`out/fit_check.md`](out/fit_check.md).
 - **Motor, outside the box:**
   - A second 1-CL42T-S05-V41 kit, the piston's own model: one driver type, and ftctl's step/direction backend for
     both axes.
-  - It turns the screw through a 1:1 GT2 belt and a Ø10 h6 chrome shaft. The shaft runs in a turned 304 housing
-    MK-48 through the left wall, with two 440C bearings, two FKM lip seals and an FKM face O-ring.
-  - The belt is there because FT-1's gantry has a brace pivot right in line with the screw outside the wall.
+  - It turns the screw through a 1:1 GT2 belt (30T pulleys, 56 mm centers) and a Ø10 h6 hardened 420 stainless
+    shaft. The shaft runs in a turned 303 housing MK-48 through the left wall, with two 440C bearings, two FKM lip
+    seals and an FKM face O-ring.
+  - The belt is there because FT-1's gantry has a brace pivot right in line with the screw outside the wall. The
+    motor slides 2.5 mm either way on its plate to tension it.
   - An all-metal bellows coupling joins the shaft to the screw inside.
 - **Sensors:** inductive M8 home and over-travel sensors (no contacts in the box), on a 304 bar above the nut,
   facing 430 flags on the carriage. Their cordsets leave through the box's existing M20 gland.
+- **What it shares with the piston:** the CL42T kit and ftctl's step/direction backend, MGN12 rails and the
+  DW-AS-623 sensors. It doesn't use the piston's AS5311 magnetic scale:
+  - on the piston, the scale checks step-to-step travel, which sets the layer thickness;
+  - the recoater only has to stop to about a millimeter in x, and the CL42T's encoder already reads 2.5 µm a count
+    ([`out/requirements.md`](out/requirements.md) §2);
+  - a scale would put a powered board and a moving cable in the box and still wouldn't measure blade height. T1
+    measures that directly.
 - **Covers:**
   - bent 304 sheet in two halves, with PTFE lips over the carriage's slot;
   - FKM wipers in 304 retainers on both ends of each block;
@@ -144,7 +170,7 @@ check: [`out/fit_check.md`](out/fit_check.md).
 If the Zaber stays, the Ø40 hole gets the blank flange and the Ø12 hole a plug.
 
 **Inside the box:**
-- 6061, 416, 304, 316, 430 and 440C;
+- 6061, 416, 304, 316, 430 and 440C, plus the 303 housing and the 420 shaft where the drive comes through the wall;
 - NdFeB magnets in plated steel cups;
 - FKM, PTFE, PFPE grease;
 - as bought, also the MGN12H's end caps, the ball nut's parts and the PVC cordset jackets (the `later` lines).
@@ -182,7 +208,56 @@ From [`bom.csv`](bom.csv) and [`cost.py`](cost.py) → [`out/cost.md`](out/cost.
 `budget-35k` without changing it, and the cap check (`bom-full/check.py --cap`) still passes:
 $33,685 now, $1,315 of headroom.
 
-The scenario table is in [`out/cost.md`](out/cost.md). Lines still being priced are marked `pending` in `bom.csv`.
+All but two of the BOM's 39 lines have a price:
+- 31 from the vendors' pages. Four of these have an estimated part: a pulley, a cut length, a bar size, or
+  shipping.
+- 3 from search snippets, and 3 estimates.
+- The two left are later lines that need quotes.
+
+The reads are in [`reads/`](reads/). With 7.45 % tax on the card:
+
+| phase | what | total |
+|---|---|---:|
+| now | the January build: 27 lines | **$1,571** |
+| tool | the indicator kit for T0-T2 (lean: iGaging 35-A67-25 on the shop's stand, a current sensor, a humidity sensor) | $155 lean, $547 with the Mitutoyo set |
+| fallback | the SFU1204 kit, only if the SFU1610 hasn't shipped by Wed Dec 23 | $67 |
+| later | the box version's upgrades (full-metal sensors, Krytox LVP, a stainless braid, a thermocouple; THK guides and PTFE cordsets need quotes) | $444 so far |
+
+The biggest `now` lines are the 416 rail-plate sheet ($215), the purge branch ($204), the bellows coupling ($152),
+the 6061 bar ($121), the bearings ($88) and the 303 housing bar ($85 with shipping).
+
+**Against the cap (lean tools):**
+
+| scenario | now total | headroom |
+|---|---:|---:|
+| Today, base branch: the Zaber bought | $33,685 | $1,315 |
+| The Zaber only, with the indicator kit for its T1 | $33,840 | $1,160 |
+| January, both held | $35,411 | **-$411** |
+| January, both held, with every remedy | $34,809 | $191 |
+| The BYU stage passes and the Zaber goes back | $34,239-34,538 | $462-761 |
+| The BYU stage fails and the Zaber stays | $35,411 | **-$411** |
+
+**Remedies for the overlap** (Sterling's choice; none is in `bom.csv`):
+- vent the pocket instead of sweeping it, $220. The model gives 3.9 min to 1000 ppm, right at T3's limit;
+- the shop's own 6061, $130, and its screws, $43;
+- a one-piece all-metal beam coupling instead of the bellows, about $109;
+- SMT's all-440C bearings, $35;
+- 3/8 in. 416 with the plate redrawn at 9 mm, $24;
+- the non-stock parts through ME Orders on Jan 4, $41 of tax.
+
+Together that is about $600, against the $411 needed.
+
+**The whole machine, now plus later, against the base plan (A):**
+
+| route | now | later | against A |
+|---|---:|---:|---:|
+| A. The Zaber kept, the X-LSM150B later (the base plan) | $33,840 | $25,346 | $0 |
+| B. The Zaber kept, the BYU stage after first coupons in place of the X-LSM150B | $33,840 | $24,224 | **-$1,123** |
+| C. The BYU stage in January passes, the Zaber goes back | $34,239-34,538 | $22,755 | **-$1,893 to -$2,192** |
+| D. The BYU stage in January fails, the X-LSM150B later | $35,411 | $25,346 | +$1,571 |
+
+D's parts aren't wasted: a stage that fails a January test can be fixed and become B's later upgrade. Every
+scenario, with the refund and tax arithmetic, is in [`out/cost.md`](out/cost.md).
 
 ## Not done, and open risks
 
@@ -201,8 +276,19 @@ The scenario table is in [`out/cost.md`](out/cost.md). Lines still being priced 
 - **The vibration motor's brushes** (a base-design issue, flagged here).
 - **The piston and hopper board** needs the recoater's channel before its JLC order (about Dec 22). Otherwise the
   recoater runs from a bare Pico 2.
-- **January's people:** the plan needs one of Jacob, Carl or Gage from Jan 6. Ronnie alone moves the decision to
-  about Jan 26.
+- **January's people (route C):** the plan needs one of Jacob, Carl or Gage from Jan 6. Ronnie alone moves the
+  decision to about Jan 26.
+- **The GT2 pulleys have no in-stock US source yet.**
+  - The 30T x 10 mm from VXB takes 5-10 business days to ship.
+  - No in-stock 30T x 5 mm was found (DigiKey's is back Jan 22).
+  - Confirm both with VXB on Dec 21, or change the belt drive to pulleys McMaster stocks.
+- **Prices still estimated** (`bom.csv` marks each):
+  - the O-ring order, the screws, the current sensor;
+  - part of the 6061 bar and some shipping;
+  - the seal and the stainless braid, from search snippets.
+  - The remedies' coupling and brass-fitting prices weren't read either.
+- **The vented option** (no purge branch) is a model result at T3's limit, not a design: the CAD still draws the
+  branch.
 
 ## Files
 

@@ -241,8 +241,9 @@ def main():
     w("  hopper swaps repeatable.")
     w("- The used X-LSM150A's fine lead makes its effective mass larger still; its run current alone doesn't cap a hard")
     w("  crash either (model, with its rotor inertia estimated).")
-    w("- **A 50 N hit** (the desktop-LPBF recoater's FE case): the new upright and FT-1's arm stay under 20 MPa (beam")
-    w("  estimate, `../cad/README.md`), against 6061-T6's 276 MPa yield.")
+    w("- **A 50 N hit** (the desktop-LPBF recoater's FE case) with the seat jammed: about 5 MPa in torsion and under")
+    w("  2 MPa in bending on the arm's 50 x 8 mm section, against 6061-T6's 276 MPa yield, and about 5 N·m on the")
+    w("  MGN12H blocks (hand calc, `README.md`, Checks).")
     w("")
     (OUT / "requirements.md").write_text("\n".join(lines) + "\n")
 

@@ -109,6 +109,7 @@ What that gives over a 20 mm build (667 layers), with the BYU piston's step erro
   hopper swaps repeatable.
 - The used X-LSM150A's fine lead makes its effective mass larger still; its run current alone doesn't cap a hard
   crash either (model, with its rotor inertia estimated).
-- **A 50 N hit** (the desktop-LPBF recoater's FE case): the new upright and FT-1's arm stay under 20 MPa (beam
-  estimate, `../cad/README.md`), against 6061-T6's 276 MPa yield.
+- **A 50 N hit** (the desktop-LPBF recoater's FE case) with the seat jammed: about 5 MPa in torsion and under
+  2 MPa in bending on the arm's 50 x 8 mm section, against 6061-T6's 276 MPa yield, and about 5 N·m on the
+  MGN12H blocks (hand calc, `README.md`, Checks).
 

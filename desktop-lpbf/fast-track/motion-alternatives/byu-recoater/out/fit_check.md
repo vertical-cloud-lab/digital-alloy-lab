@@ -41,11 +41,11 @@ Tightest clearances at the parks (module part, nearest FT-1 part, mm):
 | Wall seal housing, turned 304: 2 x 6000-2Z 440C, 2 x FKM shaft seals 10x22x7 (MK-48) | Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body) | 0.00 |
 | Housing backing nut, M36 x 1.5, 304 (MK-48n) | Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body) | 0.30 |
 | Face O-ring on the wall, FKM 2-030 (in the flange's groove) | Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body) | 0.00 |
-| Seal shaft, Ø10 h6, hardened and chrome-plated (MK-48s) | Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body) | 15.00 |
+| Seal shaft, Ø10 h6, hardened 420 stainless (MK-48s) | Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body) | 15.00 |
 | GT2 pulleys, 30T, bores 10 and 5 mm (outside the box) | Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body) | 10.80 |
-| GT2 belt, 6 mm, 176 mm closed loop (outside the box) | Brace pivots: 80/20 14014 (8), both ends of the side diagonals and the | 17.00 |
+| GT2 belt, 6 mm, 172 mm closed loop (outside the box) | Brace pivots: 80/20 14014 (8), both ends of the side diagonals and the | 17.00 |
 | Closed-loop NEMA 17 (a second 1-CL42T-S05-V41 kit), outside the box | Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body) | 8.80 |
 | Motor plate and 4 standoffs, 6061 (outside the box) (MK-48m) | Gantry uprights | 2.92 |
-| Purge branch into the module, 1/8 in. 304 tube (G9t) | Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body) | 4.41 |
+| Purge branch into the module, 1/8 in. 316 tube (G9t) | Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body) | 4.41 |
 | Purge branch bulkhead, 1/8 in., left wall (G9t) | Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body) | 0.00 |
 

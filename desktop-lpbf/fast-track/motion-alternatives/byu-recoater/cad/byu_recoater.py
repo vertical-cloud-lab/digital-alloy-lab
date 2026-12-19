@@ -114,7 +114,8 @@ MOTOR = dict(sq=42.3, L=48.0, enc=20.0, shaft_d=5.0, shaft_L=24.0, pilot_d=22.0,
 HOUSING = dict(d=36.0, flange_d=76.0, flange_t=5.0, out=10.0, inn=18.0, nut_d=50.0, nut_t=6.0, hole_d=40.0)
 SEAL_SHAFT_D = 10.0
 SENSOR = dict(d=8.0, L=40.0)                  # M8 inductive, flush (home and over-travel)
-GT2 = dict(d=20.0, w=16.0, belt_w=6.0, pitch_d=19.10, center=58.0)   # 30T pulleys (bores 10 and 5), a 176 mm belt (88 T)
+GT2 = dict(d=20.0, w=16.0, belt_w=6.0, pitch_d=19.10, center=56.0)   # 30T pulleys (bores 10 and 5), a 172 mm belt (86 T,
+#   McMaster 7947K725; no 176 mm belt is stocked): centers = (172 - 30 x 2) / 2 = 56 mm, set by sliding the motor in y
 POT = dict(d=16.0, h=4.5)                     # NdFeB pot magnets, M4 stud (estimate)
 
 
@@ -494,7 +495,7 @@ STRIKER_T, MAG_GAP = 2.0, 0.5
 
 
 def pot_magnets(hx) -> list[cq.Shape]:
-    zt = FOOT_Z0 - STRIKER_T - MAG_GAP                    # the 430 strikers hang 2 mm under the foot
+    zt = FOOT_Z0 - STRIKER_T - MAG_GAP                    # the 416 strikers hang 2 mm under the foot
     return [cyl(POT["d"] / 2, (xm, MAG_Y, zt - POT["h"]), "z", POT["h"]) for xm in (hx - MAG_X, hx + MAG_X)]
 
 
@@ -507,7 +508,7 @@ def magnet_shims(hx) -> list[cq.Shape]:
 
 # ---------------------------------------------------------------- the arms (one per hopper) -------------------
 def arm(hx, bed) -> tuple[str, cq.Shape, list[cq.Shape]]:
-    """The arm assembly that drops onto the kinematic seat: foot, riser (T3) and arm in one 6061 piece, and two 430
+    """The arm assembly that drops onto the kinematic seat: foot, riser (T3) and arm in one 6061 piece, and two 416
     strikers. Its front end is where the base branch has MK-28's and MK-08's arm (16 x 8, from the hopper's back wall
     at y hy + hw/2), so the hopper, its rivets and the vibration motor's saddle bolt on as drawn there."""
     H = HOPPER[bed]
@@ -528,7 +529,7 @@ def arm(hx, bed) -> tuple[str, cq.Shape, list[cq.Shape]]:
         c, sn = math.cos(math.radians(th)), math.sin(math.radians(th))
         s = s.cut(sphere(BALL_D / 2, (hx + KIN_R * c, KIN_YC + KIN_R * sn, ball_center_z())))
     strikers = []
-    for xm in (hx - MAG_X, hx + MAG_X):                                      # 430 strikers, screwed into pockets
+    for xm in (hx - MAG_X, hx + MAG_X):                                      # 416 strikers (S01 offcut), in pockets
         s = s.cut(box(xm - 8.0, xm + 8.0, MAG_Y - 8.0, MAG_Y + 8.0, FOOT_Z0 - 0.01, FOOT_Z0 + 1.0))
         strikers.append(box(xm - 8.0, xm + 8.0, MAG_Y - 8.0, MAG_Y + 8.0, FOOT_Z0 - STRIKER_T, FOOT_Z0 + 1.0))
     return name, s.clean(), strikers
@@ -540,7 +541,7 @@ DRIVE = {}
 
 def drive_parts() -> list[Part]:
     """Outside the left wall the side brace's lower pivot (80/20 14014) sits 42 mm out at y 108-156, z -15.5 up, right
-    in line with the screw. So the motor sits 58 mm in front of the screw's axis, below the brace, and drives the seal
+    in line with the screw. So the motor sits 56 mm in front of the screw's axis, below the brace, and drives the seal
     shaft through a 1:1 GT2 belt that runs between the wall and the pivot."""
     out = []
     y, z = SCREW_Y, SCREW_Z
@@ -557,25 +558,25 @@ def drive_parts() -> list[Part]:
     for dy in (-16.0, 16.0):                                 # M4 taps for the motor plate's standoffs
         for dz in (-22.0, 22.0):
             hous = hous.cut(cyl(1.65, (WALL_L_OUT - HOUSING["flange_t"] - 0.01, y + dy, z + dz), "x", 4.0))
-    out.append(Part("Wall seal housing, turned 304: 2 x 6000-2Z 440C, 2 x FKM shaft seals 10x22x7 (MK-48)", hous, "ss",
-                    "MK-48", "made", material="304"))
+    out.append(Part("Wall seal housing, turned 303: 2 x 6000-2Z 440C, 2 x FKM shaft seals 10x22x7 (MK-48)", hous, "ss",
+                    "MK-48", "made", material="303"))
     bn = cyl(HOUSING["nut_d"] / 2, (WALL_L_IN + 0.3, y, z), "x", HOUSING["nut_t"])
     bn = bn.cut(cyl(HOUSING["d"] / 2, (WALL_L_IN, y, z), "x", HOUSING["nut_t"] + 2))
-    out.append(Part("Housing backing nut, M36 x 1.5, 304 (MK-48n)", bn, "ss", "MK-48", "made", material="304"))
+    out.append(Part("Housing backing nut, M36 x 1.5, 303 (MK-48n)", bn, "ss", "MK-48", "made", material="303"))
     oring = cyl(27.0, (WALL_L_OUT - 0.3, y, z), "x", 0.3).cut(cyl(24.0, (WALL_L_OUT - 1, y, z), "x", 2))
     out.append(Part("Face O-ring on the wall, FKM 2-030 (in the flange's groove)", oring, "black", "RB11", "bought"))
     px1 = hx_out - 0.8                                      # the pulleys: from just outside the housing
     px0 = px1 - GT2["w"]
     sx_in = b_left + 12.0                                   # 12 mm into the bellows' left hub
     sh = cyl(SEAL_SHAFT_D / 2, (px0 + 0.5, y, z), "x", sx_in - px0 - 0.5)
-    out.append(Part("Seal shaft, Ø10 h6, hardened and chrome-plated (MK-48s)", sh, "steel", "MK-48", "made",
-                    material="52100, chrome-plated"))
+    out.append(Part("Seal shaft, Ø10 h6, hardened 420 stainless (MK-48s)", sh, "steel", "MK-48", "made",
+                    material="420 stainless, HRC 52"))
     pul = [cyl(GT2["d"] / 2, (px0, yy, z), "x", GT2["w"]) for yy in (y, ym)]
     out.append(Part("GT2 pulleys, 30T, bores 10 and 5 mm (outside the box)", comp(pul), "alu", "RB12", "bought"))
     bx = px0 + 2.0
     r = GT2["pitch_d"] / 2
     belt = comp([box(bx, bx + GT2["belt_w"], ym, y, z + r, z + r + 1.4), box(bx, bx + GT2["belt_w"], ym, y, z - r - 1.4, z - r)])
-    out.append(Part("GT2 belt, 6 mm, 176 mm closed loop (outside the box)", belt, "black", "RB12", "bought"))
+    out.append(Part("GT2 belt, 6 mm, 172 mm closed loop (outside the box)", belt, "black", "RB12", "bought"))
     mp0 = px0 - 6.0                                          # the motor plate, its inner face on the pulleys' outer side
     mx1 = mp0                                                # the motor's face against the plate's outer face
     mot = box(mx1 - MOTOR["L"], mx1, ym - MOTOR["sq"] / 2, ym + MOTOR["sq"] / 2, z - MOTOR["sq"] / 2, z + MOTOR["sq"] / 2)
@@ -584,10 +585,14 @@ def drive_parts() -> list[Part]:
     out.append(Part("Closed-loop NEMA 17 (a second 1-CL42T-S05-V41 kit), outside the box", comp([mot, enc, shaft]), "black",
                     "RB15", "bought"))
     mp = box(mp0, mp0 + 6.0, ym - 26.0, y + 20.5, z - 28.0, z + 28.0)      # stops short of the back post (y 155.8)
-    mp = mp.cut(cyl(MOTOR["pilot_d"] / 2 + 0.2, (mp0 - 1, ym, z), "x", 8.0))
-    for dy in (-15.5, 15.5):                                 # the motor's M3 slots (belt tension along y)
+    # the motor slides +-2.5 mm in y to tension the belt: its pilot and its four M3 screws all sit in y-slots
+    # (a round pilot hole would lock it in place)
+    rp = MOTOR["pilot_d"] / 2 + 0.2
+    mp = mp.cut(fuse([cyl(rp, (mp0 - 1, ym + dy, z), "x", 8.0) for dy in (-2.5, 2.5)]
+                     + [box(mp0 - 1, mp0 + 7, ym - 2.5, ym + 2.5, z - rp, z + rp)]))
+    for dy in (-15.5, 15.5):
         for dz in (-15.5, 15.5):
-            mp = mp.cut(box(mp0 - 1, mp0 + 7, ym + dy - 3.0, ym + dy + 3.0, z + dz - 1.7, z + dz + 1.7))
+            mp = mp.cut(box(mp0 - 1, mp0 + 7, ym + dy - 4.2, ym + dy + 4.2, z + dz - 1.7, z + dz + 1.7))
     stand = [cyl(3.0, (mp0 + 6.0, y + dy, z + dz), "x", WALL_L_OUT - HOUSING["flange_t"] - mp0 - 6.0)
              for dy in (-16.0, 16.0) for dz in (-22.0, 22.0)]
     out.append(Part("Motor plate and 4 standoffs, 6061 (outside the box) (MK-48m)", fuse([mp] + stand), "alu", "MK-48",
@@ -611,11 +616,11 @@ def wire_routes(bed) -> list[Part]:
 
 def purge_branch() -> list[Part]:
     """Argon review: tee 1.5 L/min off the purge line into the covered module, so its pocket purges with the box. A
-    1/8 in. 304 line from a new bulkhead in the left wall to a port in the left end cover, under the exhaust line."""
+    1/8 in. 316 line from a new bulkhead in the left wall to a port in the left end cover, under the exhaust line."""
     pts = [(BP_X[0], 160.0, -35.0), (-170.0, 168.0, -38.0), (-205.0, 175.0, -40.0), (WALL_L_IN, 175.0, -40.0)]
     tube = pipe(pts, 3.175 / 2)
     bh = cyl(6.0, (WALL_L_IN, 175.0, -40.0), "x", 10.0).fuse(cyl(6.0, (WALL_L_OUT - 12.0, 175.0, -40.0), "x", 12.0))
-    return [Part("Purge branch into the module, 1/8 in. 304 tube (G9t)", tube, "ss", "G9t", "wire"),
+    return [Part("Purge branch into the module, 1/8 in. 316 tube (G9t)", tube, "ss", "G9t", "wire"),
             Part("Purge branch bulkhead, 1/8 in., left wall (G9t)", bh, "ss", "G9t", "bought")]
 
 
@@ -687,7 +692,7 @@ def moving_parts(hx, bed) -> list[Part]:
     pid = "MK-46" if bed == "t3" else "MK-47"
     out.append(Part(name, s, "alu", pid, "made", True, "6061"))
     for st in strikers:
-        out.append(Part(f"Striker plate, 430 stainless ({pid})", st, "ss", pid, "made", True, "430"))
+        out.append(Part(f"Striker plate, 416 stainless ({pid})", st, "ss", pid, "made", True, "416"))
     out += lips_parts(hx)
     return out
 

@@ -24,7 +24,7 @@ ITEM_TAXED = True               # eBay charged sales tax on the item (bought.csv
 
 
 def usd(x):
-    return f"${x:,.0f}"
+    return f"-${-x:,.0f}" if x < -0.5 else f"${abs(x):,.0f}"
 
 
 def read_csv(p):
@@ -70,6 +70,35 @@ def base_budget(bdir: Path):
                 due=float(bought["M1d"]["due_on_delivery_usd"]), upgrade=float(upgrade["cost_listed"]),
                 upgrade_desc=upgrade["description"], commit=commit)
 
+
+def remedies(by_id, line_total):
+    """Ways to bring January's overlap under the cap: (what, saves with tax, basis, counted in the total). Estimates
+    are marked. The brass purge branch is the alternative to venting, so it isn't counted."""
+    pre = lambda i: float(by_id[i]["ext_usd"]) - float(by_id[i]["shipping_usd"] or 0)
+    out = [
+        ("Vent the pocket instead of sweeping it: a 5 mm gap under the back cover, and no purge branch or Ø12 wall "
+         "hole. The model gives 3.9 min to 1000 ppm, right at T3's 1.3 A mark, so buy the branch only if T3 asks",
+         line_total("B20"), "B20, all of it; `out/purge_model.md`, the vented case", True),
+        ("(Or, keeping the sweep) brass compression fittings and copper tube for the branch: metal, so allowed inside",
+         (pre("B20") - 90.0) * (1 + TAX), "B20 at about $90 with the same valve (estimate, not read)", False),
+        ("Take the 6061 from the shop's own stock, if it has it (ask Ronnie)", line_total("S04"), "S04, all of it",
+         True),
+        ("A one-piece beam coupling, all metal, in place of the bellows", (pre("B06") - 50.0) * (1 + TAX),
+         "B06 at about $50 (estimate, not read)", True),
+        ("Screws, washers and nuts from the shop's stock", line_total("B21"), "B21 (itself an estimate)", True),
+        ("SMT's all-440C S6000ZZ bearings", (pre("B07") - 3 * 18.34) * (1 + TAX),
+         "B07 at $18.34 each (search snippet, reads 9-alt)", True),
+        ("3/8 in. 416 sheet (1323T202), with MK-41 redrawn at 9 mm", (pre("S01") - 192.06) * (1 + TAX),
+         "S01 at $192.06 (read)", True),
+    ]
+    # the non-stock lines through ME Orders on Jan 4 (tax exempt): in hand about Jan 5-8, before the Jan 12 assembly
+    cut = {"B06": 50.0, "B07": 3 * 18.34, "B20": 0.0, "B21": 0.0}
+    nonstock = sum(cut.get(i, pre(i)) for i, r in by_id.items() if r["phase"] == "now" and not i.startswith("S")
+                   and r["ext_usd"])
+    out.append(("Order the other parts through ME Orders on Jan 4 (tax exempt; in hand about Jan 5-8, before the "
+                "Jan 12 assembly); the stock still goes on the card on Dec 21", TAX * nonstock,
+                "the tax on the remaining B lines", True))
+    return out
 
 def main():
     ap = argparse.ArgumentParser()
@@ -131,24 +160,63 @@ def main():
     def row(name, total, note):
         L.append(f"| {name} | {usd(total)} | {usd(b['cap'] - total)} | {note} |")
 
+    zaber_only = b["now"] + tools_lean
+    both = b["now"] + now + tools_lean
+    rem = remedies(by_id, line_total)
+    rem_total = sum(x[1] for x in rem if x[3])
     row("Today: the Zaber bought, nothing else", b["now"], "base branch")
-    row("January, both held (BYU parts + the lean tools)", b["now"] + now + tools_lean,
+    row("The Zaber only, with the lean tools for its own T1", zaber_only,
+        "the used stage has no encoder, so T1 is its acceptance test before the window closes, whichever way FT-1 goes")
+    row("January, both held (BYU parts + the lean tools)", both,
         "the overlap: the BYU parts bought Dec 21, the Zaber returnable to about Jan 29")
     row("January, both held (BYU parts + the Mitutoyo indicator and stand)", b["now"] + now + tools_full,
-        "the same, with the dearer indicator set")
-    row("BYU passes, the Zaber goes back (lean tools)", b["now"] + now + tools_lean - net_lo,
-        f"the low refund ({usd(net_lo)})")
-    row("BYU passes, the Zaber goes back (lean tools, full refund)", b["now"] + now + tools_lean - net_hi,
-        f"the high refund ({usd(net_hi)})")
-    row("BYU fails, the Zaber stays (lean tools)", b["now"] + now + tools_lean,
-        "the BYU parts are sunk; the CL42T kit, sensors and bearings become the piston's spares")
-    L += ["", "## Later (outside the cap's `now`)", "",
-          f"- The base plan buys the {b['upgrade_desc'].split(',')[0]} later as the upgrade "
-          f"(**{usd(b['upgrade'])}**, `plan-rows.csv` B0227): an encoder and 104 mm/s. The BYU stage has both "
-          f"(the CL42T's encoder, 40/104 mm/s), so if it passes, that row goes. Its own later lines add "
-          f"{usd(later_byu)} so far (priced lines only; the THK guides need a quote).",
-          f"- So if the BYU stage passes, `later` ({usd(b['later'])} today, before tax) drops by about "
-          f"{usd(b['upgrade'] - later_byu)} plus whatever the THK quote saves against its row.", ""]
+        "the same, with the more expensive indicator set")
+    row("January, both held, with every remedy below (lean tools)", both - rem_total,
+        "the remedies are estimates, so this is the margin they would buy, not a promise")
+    row("BYU passes, the Zaber goes back (lean tools)", both - net_lo, f"the low refund ({usd(net_lo)})")
+    row("BYU passes, the Zaber goes back (lean tools, full refund)", both - net_hi, f"the high refund ({usd(net_hi)})")
+    row("BYU fails, the Zaber stays (lean tools)", both,
+        "the BYU parts are spent; the CL42T kit, sensors and bearings become the piston's spares")
+    L += ["", f"So the brief's \"about $1,300 of headroom\" after a return doesn't hold: the BYU parts cost {usd(now)} "
+          f"and a return brings back {usd(net_lo)}-{net_hi:,.0f}, so a pass and a return leave "
+          f"{usd(b['cap'] - both + net_lo)}-{b['cap'] - both + net_hi:,.0f}. Holding both through January is "
+          f"{usd(both - b['cap'])} over the cap with the lean tools, and stays over if the BYU stage fails.", "",
+          "### Remedies for January's overlap (Sterling's choice; none is in `bom.csv`)", "",
+          "| remedy | saves | basis |", "|---|---:|---|"]
+    for name, save, basis, counted in rem:
+        L.append(f"| {name} | {usd(save)}{'' if counted else ' (not in the total)'} | {basis} |")
+    L += [f"| **All of them (venting, not the brass branch)** | **{usd(rem_total)}** | against "
+          f"{usd(both - b['cap'])} over |", ""]
+
+    # the whole machine: now (card, taxed) plus later (ME Orders, untaxed), against the base plan
+    byu_pre = bt["now"]["pre"] + bt["now"]["ship"]
+    later_pre = bt.get("later", {}).get("pre", 0.0)
+    routes = [
+        ("A. Base plan: the Zaber now and kept, the X-LSM150B later", zaber_only, b["later"]),
+        ("B. The Zaber now and kept; the BYU stage built after first coupons, in place of the X-LSM150B",
+         zaber_only, b["later"] - b["upgrade"] + byu_pre + later_pre),
+        ("C. The BYU stage in January passes; the Zaber goes back (low refund)", both - net_lo,
+         b["later"] - b["upgrade"] + later_pre),
+        ("C'. The same, full refund", both - net_hi, b["later"] - b["upgrade"] + later_pre),
+        ("D. The BYU stage in January fails; the Zaber stays, the X-LSM150B later", both, b["later"]),
+    ]
+    base_total = routes[0][1] + routes[0][2]
+    L += ["## The whole machine: now plus later", "",
+          f"`now` is on the card with tax; `later` is the base plan's later hardware ({usd(b['later'])}, before tax), "
+          f"bought through ME Orders. The base plan buys the {b['upgrade_desc'].split(',')[0]} later as the upgrade "
+          f"(**{usd(b['upgrade'])}**, `plan-rows.csv` B0227) for an encoder and 104 mm/s, which the BYU stage has. "
+          f"The BYU stage's own later lines add {usd(later_pre)} before tax (priced lines only: the THK guides and "
+          f"the PTFE cordsets need quotes).", "",
+          "| route | now | headroom | later | now + later | against A |", "|---|---:|---:|---:|---:|---:|"]
+    for name, n, lt in routes:
+        d = n + lt - base_total
+        L.append(f"| {name} | {usd(n)} | {usd(b['cap'] - n)} | {usd(lt)} | {usd(n + lt)} | "
+                 f"{'+' if d > 0 else ('-' if d < 0 else '')}{usd(abs(d))} |")
+    L += ["", "- **B** leaves January's cap as it is and still replaces the X-LSM150B, but it keeps the Zaber, so "
+          f"its {usd(net_lo)}-{net_hi:,.0f} refund is forgone.",
+          "- **C** saves the most, but it needs January's overlap under the cap first (the remedies), and a pass.",
+          "- **D** is C's downside. The parts aren't wasted: a stage that fails a January test can still be fixed "
+          "and become B's later upgrade.", ""]
     (HERE / "out" / "cost.md").write_text("\n".join(L) + "\n")
     print("wrote", HERE / "out" / "cost.md")
 

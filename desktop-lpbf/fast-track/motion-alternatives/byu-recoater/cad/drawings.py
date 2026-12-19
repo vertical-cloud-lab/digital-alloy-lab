@@ -117,7 +117,7 @@ def register():
          "three Ø6 ball seats (press fit) and two striker pockets under the foot; hopper screws at the front as MK-28"),
         ("MK-47", "Arm, Ø40 (foot and arm)", "6061-T651, 8 mm", 1, "top", pick(mov40, "Arm, Ø40"),
          "as MK-46's foot; hopper screws at the front as MK-08"),
-        ("MK-48", "Wall seal housing (section through the axis)", "304 round bar, Ø80", 1, "front",
+        ("MK-48", "Wall seal housing (section through the axis)", "303 round bar, Ø3 in.", 1, "front",
          pick(fixed, "Wall seal housing").intersect(B.box(-400, 400, B.SCREW_Y - 0.01, 400, -400, 400)),
          "lathe: bores for 2 x 6000-2Z and 2 x 10x22x7 FKM seals; M36 x 1.5 thread; face O-ring groove for 2-030"),
         ("MK-48m", "Motor plate", "6061-T651, 6 mm", 1, "side", pick(fixed, "Motor plate"),

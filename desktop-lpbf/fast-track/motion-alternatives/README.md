@@ -3,7 +3,9 @@
 **Sat Dec 19:** Sterling bought the used X-LSM150A (option H's recoater) on Dec 18 as the hedge. The piston is
 BYU-built. [Section 5](#5-a-byu-built-recoater-and-the-january-tests-dec-19) designs a BYU-built recoater that could
 replace the Zaber, and plans the January tests that decide between them. The design and the tests are in
-[`byu-recoater/`](byu-recoater/README.md).
+[`byu-recoater/`](byu-recoater/README.md). Its recommendation is to keep the Zaber now and build the BYU stage
+later, in place of the X-LSM150B upgrade. Holding both stages through January would put FT-1 $411 over the cap, so
+the January bake-off runs only if that room is found first.
 
 **Updated Thu Dec 17, about 05:30 UTC.** The first answer (questions 1, 2 and 4, and the order rows) went up at
 03:50 UTC. Since then:
@@ -425,13 +427,16 @@ Option D was ranked down because the box is drawn around the X-LSM150B. The box 
 rule it out. What matters is whether a BYU-built axis is precise enough and survives dry argon and powder. The
 full answer is in [`byu-recoater/README.md`](byu-recoater/README.md).
 
-- **Recommendation: Zaber now, the BYU-built stage built in parallel.** Return the used Zaber only if the BYU stage
-  passes T1, T2 and T3 by Wed Jan 20. The return window closes about Jan 29.
+- **Recommendation: Zaber now and custom later.** Keep the used Zaber for first coupons, and build the BYU stage
+  after them as the upgrade in place of the $3,004 X-LSM150B (route B). Build and test it in January instead
+  (route C) only if about $450 of the cap is cleared by Mon Dec 21. On route C, return the Zaber only if the BYU stage
+  passes T1, T2 and T3 by Tue Jan 19; Sterling decides on Wed Jan 20. Either way, run T0 and T1 on the Zaber when it
+  lands: that is its acceptance test before the window closes about Jan 29.
 - **The design:**
   - Guide: two MGN12 rails on a vertical 416 stainless plate behind the bed.
   - Screw: an SFU1610 (10 mm lead).
   - Motor: a second CL42T closed-loop kit (the piston's model), outside the left wall. It drives the screw through
-    a 1:1 belt and a sealed 304 housing.
+    a 1:1 belt and a sealed stainless housing.
   - Crash: a magnetic kinematic breakaway under each bed's arm lets go at 8-10 N.
   - Covers and purge: bent 304 covers, with a 1.5 L/min argon sweep through the covered pocket.
   - Fit: it fits in the X-LSM150B's place with 0 clashes on both beds
@@ -456,9 +461,16 @@ full answer is in [`byu-recoater/README.md`](byu-recoater/README.md).
   - parts made Jan 6-11, in the shop hours the plan leaves free;
   - T1 on Jan 13, T2 on Jan 14-15, T3 on Jan 19;
   - decision on Wed Jan 20.
-- **What it moves:** first tracks don't move. First coupons move 0-1 working day.
+- **What it moves:** first tracks don't move. On route C, first coupons move 0-1 working day; route B moves nothing.
 - **Cost** ([`byu-recoater/out/cost.md`](byu-recoater/out/cost.md)): `budget-35k` is unchanged and its cap check
-  passes. The swap is an option for Sterling. A Zaber return brings back $873-1,172 of the $1,390 the stage cost.
+  passes. The swap is an option for Sterling.
+  - The BYU parts come to $1,571 with tax and shipping, and a Zaber return brings back only $873-1,172 of the
+    $1,390 the stage cost.
+  - Holding both through January is $411 over the cap. A pass and a return leave $462-761 of headroom, not about
+    $1,300.
+  - The listed remedies find about $600, mostly estimates.
+  - Against the base plan over the whole machine: route B saves about $1,100, and route C $1,900-2,200 if it
+    passes.
 
 ## Measured, modeled or estimated
 
