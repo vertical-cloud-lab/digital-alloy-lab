@@ -19,9 +19,11 @@ matters and which section it comes from.
 4. **ME Finance Business Partner (to Card Management):**
    - On what day does the card's monthly cycle close?
    - Can the monthly limit go up for Dec 21-31?
-   - Or can the department custodian's card ($20,000 a month) place about $7,000 of FT-1 orders this week?
+   - Or can the department custodian's card (a higher monthly limit) place about $7,000 of FT-1 orders this week?
+   - A vendor with S1 lines and later lines would then get two orders, one on the card and one from the office, each
+     under $3,500: is that fine?
 
-   *Why:* the card is nearly used up this cycle. The S1 batch bought Dec 22-30 moves first tracks from Jan 28 to
+   *Why:* the card is nearly used up this cycle. The S1 batch bought Dec 22-28 moves first tracks from Jan 28 to
    Jan 22 (model, section 1).
 5. **Physical Facilities (the work order of Dec 17-18):**
    - When will the 208 V two-pole circuit for the laser be live?
@@ -39,8 +41,8 @@ matters and which section it comes from.
      Dec 30 (section 6), when can each answer come? How long does an SOP review take?
    - Does anyone review over the break?
 
-   *Why:* nothing in `day0/` has been sent. The float is 7-9 working days, and 2-5 if the S1 batch comes early
-   (sections 1 and 6).
+   *Why:* nothing in `day0/` has been sent. The float is 3-9 working days, and −1 to 5 if the S1 batch comes early;
+   the SOP's review sets the low end (sections 1 and 6).
 
 ## Boss Laser (the chiller seller), Dec 21-23
 
@@ -55,7 +57,7 @@ matters and which section it comes from.
 4. Does it have TEYU's alarm output? Which contact is closed while it runs without an alarm, does that contact open
    on power loss, and what are its rating and connector? *Why:* it goes in series with the laser's flow switch and
    stops the booster (section 5).
-5. Are the water connections Rp 1/2 threads or barbs? *Why:* the adapters go on the same Jan 4 order (section 5).
+5. Are the water connections Rp 1/2 threads or barbs? *Why:* the chiller-side adapters go with A41 on the Jan 4 list (section 5).
 6. If the unit arrives damaged or isn't the model ordered, who pays the return freight, and how fast? *Why:* 125
    lb back to Florida is about $150-300 (estimate) (section 5).
 
@@ -168,7 +170,7 @@ matters and which section it comes from.
   - Does one end-tapped line hold up the whole order? (section 1)
 - **Mouser:** did the 2 × HDR-150-15 order go through, and when does it ship? *Why:* if not, buy from stock, never
   a 19-week backorder (section 8).
-- **TRC Electronics:** the SDR-240-24 (or NDR-240-24) and DDR-30G-12 in stock to ship Jan 4? (section 1)
+- **TRC Electronics:** the DDR-30G-12 in stock to ship Jan 4? The SDR-240-24 now comes from Mouser's stock (section 1).
 - **Global Industrial:** the ship date and carrier for the workbench to BYU's freight dock (section 1).
 - **SendCutSend and Speedy Metals:** expedited production on a Jan 4 order, and its cost (section 1).
 - **AutomationDirect:** the voltage and current ratings of Murrelektronik 7000-08101-0310500 (it would carry the

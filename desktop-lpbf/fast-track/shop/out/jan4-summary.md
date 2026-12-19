@@ -1,14 +1,14 @@
 # The Jan 4 ME Orders list: summary by vendor (Dec 19 review)
 
-`out/jan4.csv` has **413 lines**: every `now` line of the $35k cap plan (`budget-35k/out/plan-rows.csv` on this branch) not bought on Dec 18, plus port plate S, with the optics, power and cooling reviewers' change files merged (`shop/jan4-changes/`, 54 change lines). Prices are list prices before tax and shipping: vendor reads Dec 12-19, repo reads (Digi-Key and Mouser refused the rig Dec 19) and estimates, labeled on each line.
+`out/jan4.csv` has **414 lines**: every `now` line of the $35k cap plan (`budget-35k/out/plan-rows.csv` on this branch) not bought on Dec 18, plus port plate S, with the optics, power and cooling reviewers' change files merged (`shop/jan4-changes/`, 55 change lines). Prices are list prices before tax and shipping: vendor reads Dec 12-19, repo reads (Digi-Key and Mouser refused the rig Dec 19) and estimates, labeled on each line.
 
 - **Unconditional lines: $25,571.46** (about $25,500); before the merge, $24,315.29.
 - **Conditional lines: $1,277.17**: the pending four $848.43 (only if the Dec 18 order did not go through) and $428.74 of extras (tools only if none can be borrowed, the PTB2 plugs, the DB-25 bench cable, the inhibitor only if the manual asks). **Alternatives: $3,097.00**, not added anywhere: each replaces a listed line only if its condition holds.
 - **Against the cap** (`budget-35k/out/summary.json`): the plan's left-to-buy hardware is $25,231.30 and its headroom $786.68. Unconditional lines plus the pending four come to $26,419.89: $1,188.59 more than the plan, so the plan goes $401.91 over the cap (estimate, before shipping and duties). The chiller change (CW-6000 at $1,395 and $250 freight against $747 and $100) is $798.00 of it.
 - **No vendor's order passes $3,500**: the largest is AutomationDirect at $2,919.60. An order over $3,500 becomes a purchase order (5-15 office days, `byu_orders.py`); don't split one vendor's order to stay under it.
-- **39 lines have no vendor yet** ((vendor to choose), $1,108.40): name one before approving.
+- **40 lines have no vendor yet** ((vendor to choose), $1,108.40): name one before approving.
 - **Priority:** D = drop; C<n> = conditional or an alternative (the reviewers' '0'), n its slack class; 1 = one working day of slack or less in the middle or high case; 2 = 2-3 days; 3 = 4-8; 4 = more (the note gives the latest approval date still in time); S = PSC stock, not a purchase.
-- **Need-by** is the late date of the step a line feeds in `jan4_v2.py`'s middle case: S1's frame and the cabinet wiring 2027-01-19, S1's optics 2027-01-20, S2's box 2027-01-22, full power 2027-01-25, FT-0 in the box 2027-01-26, purge 2027-01-27, first tracks 2027-01-28; 117 EB's stock 2027-01-13, the flat pieces 2027-01-14; the cooling loop 3 working days before S2's box (commissioning); the used stage's test Jan 20; FT-1's parts by first tracks. A reviewer's earlier date is kept where it comes from a return window, a bench gate or the stage's keep/return test.
+- **Need-by** is the late date of the step a line feeds in `jan4_v2.py`'s middle case: S1's frame and the cabinet wiring 2027-01-19, S1's optics 2027-01-20, S2's box 2027-01-22, full power 2027-01-25, FT-0 in the box 2027-01-26, purge 2027-01-27, first tracks 2027-01-28; 117 EB's stock 2027-01-13, the flat pieces 2027-01-14; the cooling loop 3 working days before S2's box (commissioning); the used stage's acceptance test Jan 13; FT-1's parts by first tracks. A reviewer's earlier date is kept where it comes from a return window, a bench gate or the stage's keep/return test.
 
 ## By vendor (in the order to place them)
 
@@ -86,7 +86,7 @@
 | 70 | Fisher Scientific | 1 | $0.00 | $120.00 |  | 2027-01-19 | C3 | estimate | B0302 (L10w) |
 | 71 | Waveshare | 1 | $0.00 | $12.99 |  | 2027-01-19 | C3 | vendor | C3 |
 | 72 | Solutions Direct (Saginaw) | 1 | $0.00 | $694.24 |  | 2027-01-22 | C3 | vendor | E1 |
-|  | (vendor to choose) | 40 | $1,108.40 | $18.00 | $700.00 | 2027-01-08 | 1 | vendor, estimate | M1d (tool), E1 alt, A30 (new), L6 (new), L7, L12, F1, A41, B0301... |
+|  | (vendor to choose) | 41 | $1,108.40 | $18.00 | $700.00 | 2027-01-08 | 1 | vendor, estimate | M1d (tool), E1 alt, A30 (new), L6 (new), L7, L12, F1, A41, A41b... |
 |  | 117 EB (make) or Xometry (fallback) | 1 | $0.00 |  |  | 2027-01-26 | 1 | no quote | F0a |
 
 **Rows two reviewers change** (each line keeps every note and starts with FLAG): C5 (decision-1 and power); S1 (decision-1 and optics).
@@ -141,13 +141,14 @@
 | cooling | 8 | CHANGE | A39 | Aquatrol 55B-50 | A39 |
 | cooling | 9 | CHANGE | A40 | Gems FS-380 168433 | A40 |
 | cooling | 10 | CHANGE | A41 |  | A41 |
-| cooling | 11 | ADD | new | G25-SL60-4CB | a new line |
-| cooling | 12 | ADD | new | VYSS1-038-100mc | a new line |
-| cooling | 13 | ADD | new | Digital Loggers IoT Power Relay v2 | a new line |
-| cooling | 14 | ADD | new | 4350K47 (or equal) | a new line |
-| cooling | 15 | ADD | new |  | a new line |
-| cooling | 16 | ADD | B0301 (L10w) |  | a new line |
-| cooling | 17 | ONLY IF | B0302 (L10w) | Opti Temp OptiShield II | a new line |
-| cooling | 18 | CHANGE | L11 (B0332) |  | L11 (B0332) |
+| cooling | 11 | ADD | A41b (new) |  | a new line |
+| cooling | 12 | ADD | new | G25-SL60-4CB | a new line |
+| cooling | 13 | ADD | new | VYSS1-038-100mc | a new line |
+| cooling | 14 | ADD | new | Digital Loggers IoT Power Relay v2 | a new line |
+| cooling | 15 | ADD | new | 4350K47 (or equal) | a new line |
+| cooling | 16 | ADD | new |  | a new line |
+| cooling | 17 | ADD | B0301 (L10w) |  | a new line |
+| cooling | 18 | ONLY IF | B0302 (L10w) | Opti Temp OptiShield II | a new line |
+| cooling | 19 | CHANGE | L11 (B0332) |  | L11 (B0332) |
 
 An ONLY IF line with a target turns it conditional; CHANGE replaces the target's vendor, part, quantity and price; an ALT line is a new alternative; a DROP with no target is kept as a D line so the office doesn't add it. Lines two reviewers change carry a FLAG and both notes.
