@@ -353,8 +353,8 @@ scenario, with the refund and tax arithmetic, is in [`out/cost.md`](out/cost.md)
     vibration motor shakes it.
   - Nothing here models whether the seat comes back to the same height after it lets go; T1b measures it. Nothing
     detects a release either: the motor then feels no load, so the CL42T's position-error alarm doesn't trip, and
-    the build would go on without a blade until someone sees it. A sensor at the seat would catch it; none is
-    drawn.
+    the build would go on without a blade until someone sees it. A third inductive sensor that sees a flag on the
+    arm whenever the carriage parks at the left would catch it within a stroke; it isn't drawn or priced.
   - It tips forward at 3.3 N pulled down at the blade, from an estimated 46 N of pull at the 0.5 mm gap (K&J rates
     each magnet 54 N on thick steel with no gap). Its contacts add about 3 µm/N at the blade (Hertz).
   - The hopper's vibration motor will open it at every dose (model: 19-36 N turning at 133-183 Hz against
