@@ -147,9 +147,8 @@ def main():
           f"(**{usd(b['upgrade'])}**, `plan-rows.csv` B0227): an encoder and 104 mm/s. The BYU stage has both "
           f"(the CL42T's encoder, 40/104 mm/s), so if it passes, that row goes. Its own later lines add "
           f"{usd(later_byu)} so far (priced lines only; the THK guides need a quote).",
-          f"- Full machine, now + later: {usd(b['now'] + b['later'])} today; about "
-          f"{usd(b['now'] + now + tools_lean - (net_lo + net_hi) / 2 + b['later'] - b['upgrade'] + later_byu)} "
-          f"with the BYU stage (mid refund).", ""]
+          f"- So if the BYU stage passes, `later` ({usd(b['later'])} today, before tax) drops by about "
+          f"{usd(b['upgrade'] - later_byu)} plus whatever the THK quote saves against its row.", ""]
     (HERE / "out" / "cost.md").write_text("\n".join(L) + "\n")
     print("wrote", HERE / "out" / "cost.md")
 

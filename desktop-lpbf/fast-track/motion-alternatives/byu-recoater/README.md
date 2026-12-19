@@ -189,7 +189,11 @@ The scenario table is in [`out/cost.md`](out/cost.md). Lines still being priced 
 - **No FE.** The rail plate's curl and the arm's 50 N hit are hand calculations and beam models.
 - **The screw kit's journals are unknown** until it arrives. The CAD adapts (`SCREW_EXTRA`), but the drawings of
   MK-40, MK-42b and MK-42d wait for the measurement.
-- **The ten new M5 holes in MK-01** were not checked against the deck's existing holes.
+- **The ten new M5 holes in MK-01:** checked against the deck's DXF (`flat/out/dxf/MK-01.dxf` on the base branch).
+  - The nearest existing hole is the Zaber's M3 tap at (103.7, 96), 5.4 mm edge to edge from the new one at
+    (112, 93).
+  - The deck's Ø5.5 back-right corner hole at (114.9, 137.1) sits under the base plate, just as it sits under the
+    Zaber. Whatever goes in it must stay flush with the deck.
 - **Materials as bought** break the rule in three places (the guide's end caps, the nut's plastics, the PVC
   cordsets). The THK guides have no price or lead time yet.
 - **PFPE breakdown on fresh aluminum** (Nye: "Lewis acid sites ... on metal surfaces"). Check the grease's color at

@@ -34,5 +34,5 @@ If the Zaber goes back, eBay refunds the stage and its tax ($1,073). The seller 
 ## Later (outside the cap's `now`)
 
 - The base plan buys the Zaber X-LSM150B-E03 linear stage later as the upgrade (**$3,004**, `plan-rows.csv` B0227): an encoder and 104 mm/s. The BYU stage has both (the CL42T's encoder, 40/104 mm/s), so if it passes, that row goes. Its own later lines add $335 so far (priced lines only; the THK guides need a quote).
-- Full machine, now + later: $59,031 today; about $56,181 with the BYU stage (mid refund).
+- So if the BYU stage passes, `later` ($25,346 today, before tax) drops by about $2,669 plus whatever the THK quote saves against its row.
 

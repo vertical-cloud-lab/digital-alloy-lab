@@ -199,7 +199,7 @@ and eBay item pages through the Pi rig. `new-`, `used-` and `sensors-2026-12-17.
     257294464067, $999 or best offer + $199 expedited + an import fee due before delivery, from Israel, delivery
     Dec 28-29, 30-day returns. The seller is a business with 4,098 feedback (99.9 %). This is option H.
   - **Zaber's spec pages, side by side** (read at 04:29 UTC, [`reads/round3-2026-12-17.csv`](reads/round3-2026-12-17.csv)):
-    - **The same:** 152.4 mm travel, mounting interface (M3 and M6 holes, M4 centre hole), guide, stiffness, moving
+    - **The same:** 152.4 mm travel, mounting interface (M3 and M6 holes, M4 center hole), guide, stiffness, moving
       mass, the locking M8 data connector, the 2-pin power terminal, and the ASCII protocol.
     - **The X-LSM150A differs:**
       - no encoder (the E03 has a 200-count quadrature encoder);
