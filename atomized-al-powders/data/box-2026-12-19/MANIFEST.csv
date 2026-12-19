@@ -1,0 +1,77 @@
+repo_file,box_path,bytes,sha256,use
+spectra/2026-10-26_9fxeqt_area.msa,/2026-10-27/9fxeqt/EDS 9fxeqt_1.msa,90592,38e7e88ead41000179106f653bf032e642de6d5b386f04bea741f85573a03424,spectrum
+spectra/2026-10-26_4yghtr_broad.msa,/2026-10-27/4yghtr/EDS broader sarea_1.msa,90573,e8786a025c4a3b0522cbe0f78d0a8125e8fc2678483586abb907998795022eb5,spectrum
+spectra/2026-10-26_4yghtr_spot.msa,/2026-10-27/4yghtr/EDS sun spot_1.msa,90597,05dfce5cf804d8690c3dad75e4d94a7a3a38b0e6327f0e8486f38e77a14c6949,spectrum
+spectra/2026-10-28_u23y78_area.msa,/2026-10-28/u23y78/eds_analysis_1.msa,90958,4fdbbd6ec3ab4fd241891f382cb43e942c70012621676a54da59e885cbdea83b,spectrum
+spectra/2026-10-28_by02uy_area.msa,/2026-10-28/by02uy/eds_analysis_1.msa,91001,f4c674bb7d0731cfb73525ba33316c94b03ed957f046baaee11a35324ff0ee93,spectrum
+spectra/2026-10-28_09pol5_area.msa,/2026-10-28/09pol5/eds_analysis_1.msa,91018,57f9e556e0bd36b0ef1043d424bc3aa93ca727ea7c606fdc625c83daee22a734,spectrum
+spectra/2026-10-28_lo7ty1_area.msa,/2026-10-28/lo7ty1_powder/eds_analysis_1.msa,91003,e123d2c7132ea72b3ba451b2f6772f837c227612115898344624dd80645f9eb5,spectrum
+spectra/2026-11-13_Al_standard_5kV.msa,/Caliber Nov 13 2026/Al standard 3_1.msa,90546,218358c1051ff8cd33e319a4767e2a9d7bf05452dc0ef3c92d4aa88d63057c82,spectrum
+spectra/2026-11-13_Al_standard_10kV.msa,/Caliber Nov 13 2026/Al standard 3_2.msa,91446,eab2ba9f26e251e039188574df165ecdd6199515109b6e2bbe73343eed825cf3,spectrum
+spectra/2026-11-13_Al_standard_15kV.msa,/Caliber Nov 13 2026/Al standard 3_3.msa,91600,deb91da048687ea4576cc44745726acba3ce38a4de0591c2f8bd4555f2b7db40,spectrum
+spectra/2026-11-13_Al_standard_20kV.msa,/Caliber Nov 13 2026/Al standard 3_4.msa,91917,601b239553047a4c08418d9c5938584164fb9b22bb24451faba11b070bfe53de,spectrum
+spectra/2026-11-13_Al_standard_25kV.msa,/Caliber Nov 13 2026/Al standard 3_5.msa,92473,87dace2a3d09388f1225f3b5e5c90b76d5543566ab79cd97e685202099c071dc,spectrum
+spectra/2026-08-19_AlSi10Mg_polished_5kV.msa,/2026-08-19/EDS/AlSi10Mg EDS Map_1.msa,90464,41b9402381d41469c8ac13084272587c38e555338ae1b19a23b3854ae9e95353,spectrum
+spectra/2026-09-16_AlSi10Mg_5kV_100s.msa,/2026-09-17/EDS/Acquisition time 1/1.54M/1_1.msa,90975,32a419f8266a1c77a7e1b33f2b59bd505d1c9087989ff6130ce694c82991e420,spectrum
+spectra/2026-09-16_AlSi10Mg_5kV_200s.msa,/2026-09-17/EDS/Acquisition time 1/3.08M/3_1.msa,91201,cafa9c9fd43e09a588428864e206796ccb139ecff4b335bd4d01c57409b8342e,spectrum
+spectra/2026-09-23_AlSi10Mg_5kV_47s.msa,/9-23-2026/47sec/47sec_1.msa,90582,3495461dca141803c3e0f7d93a4df09aae5f5213aeb02c43fab7f8ae0b74db23,spectrum
+spectra/2026-09-23_AlSi10Mg_5kV_380s.msa,/9-23-2026/380sec/380sec_1.msa,91502,2cc4c37313f68e9b29f97656692336fef0a738da0c0d97298f5decfcdb44a740,spectrum
+spectra/2026-04-30_AlSi10Mg_print_polished_15kV.msa,/3d print/EDS_Spectrum_AlSi10Mg_3d_1.msa,93438,5b8920a7d43142b22fcc3426221aa68601747194e56351bafcb52f2833bd048f,spectrum
+spectra/2026-04-17_AlSi10Mg_powder_15kV.msa,/Raw Powder Images 04_17_2026/AlSi10Mg_40_Micron/AlSi10Mg_40_Micron_1.msa,91306,d56a81a8ff9bdd6822668c267a3593f3039ef6f4be243302b048126692883af0,spectrum
+,/2026-08-19/EDS/AlSi10Mg EDS Map.tif,57654,838bd12f0696e89995323a5a83c338ff60cad55286a23d4cd730c1ad76405a33,"SEM image (metadata, figures, sizing)"
+,/2026-08-19/EDS/AlSi10Mg SEM Image of burning.tif,20203701,ef55c010fa92760610b31952bcdb4f077fc962a4341758b2ece6fa09b31daa39,"SEM image (metadata, figures, sizing)"
+,/2026-09-17/EDS/Acquisition time 1/1.54M/SmartQuantResults.csv,547,baf5a57128bee2e898bf3a759a2d033c250973250cc7b8e68b015168ff17746c,header and TEAM record
+,/2026-09-17/EDS/Acquisition time 1/3.08M/SmartQuantResults.csv,547,407fdc7cc3ecc25ae975492bf779e2f2ca95eb9562e1eb35037b402c281bcb5f,header and TEAM record
+,/2026-09-17/EDS/Acquisition time 1/770k/quant_results.csv,653,74ca88fad45d7628441cbc0724983e2ac9dc8c409a8bd2d4ea69118dd088fc9a,header and TEAM record
+,/2026-09-17/Training/Test _01.tif,6760578,3b3ab63d5641a5402dd0d44acab5876f3f6ddbd05121013331d8ea826415eb41,"SEM image (metadata, figures, sizing)"
+,/2026-10-28/09pol5/sem_annotations_001.tif,6760593,4ffd02fb049f55b2bf09a394f405d01c4cb96bc7b19eaec9cfb822eacebaa5a3,"SEM image (metadata, figures, sizing)"
+,/2026-10-28/09pol5/sem_annotations_002.tif,6760590,471b9078cc92b1413d5c14764627de1f5ab1db31e631dda0124493e2d79c4c62,"SEM image (metadata, figures, sizing)"
+,/2026-10-28/by02uy/sem_annotations_001.tif,6760581,bf335b1fc68078e89043f73c4ea2272a16d176ed576eb00d165171d35e6603af,"SEM image (metadata, figures, sizing)"
+,/2026-10-28/by02uy/sem_annotations_002.tif,6760579,3110e674082bcc011b387a9adeedc7330ae0576df10d49786ba55ca2e975f027,"SEM image (metadata, figures, sizing)"
+,/2026-10-28/lo7ty1_powder/particle_size1.tif,6760609,ba655cc8d9d8fcd6f4e5c6c0517af303023f8a4443098c3ab924a45a9ae39b28,"SEM image (metadata, figures, sizing)"
+,/2026-10-28/lo7ty1_powder/particle_size1_annotations.tif,6760609,d54f853764366c1fb3b6a2be847072eeb4f770d289b39b2f70399779a2f92912,"SEM image (metadata, figures, sizing)"
+,/2026-10-28/lo7ty1_powder/particle_size1_annotations_002.tif,6760605,5dc636d32518168f12ccd8f3eef5b155f259d196dd7860243bd904775f3d42d8,"SEM image (metadata, figures, sizing)"
+,/2026-10-28/u23y78/sem_annotations_001.tif,6760588,f5a5aba75289089a7f57243d05c968b929ae43fe6545432bece3d3a39d98a432,"SEM image (metadata, figures, sizing)"
+,/2026-10-28/u23y78/sem_annotations_002.tif,6760585,369eb9e7df5bf3e77ef3a900498b31c2eb95e1f280261da1bbb177ef6ee5450c,"SEM image (metadata, figures, sizing)"
+,/9-23-2026/67sec/67sec.xml,1457,ff2671286981071f1410ad6b0210ca7cb9853f001cb7251f4eff2fe7928bd64c,header and TEAM record
+,/Al Dec 17 2026/4yghtr/4yghtr EDX scan 5kV 3_2nA broader area.spc,20994,6076861ece9f3a8073eab45386d49e6167459b2845e6d304fed40b5f29cb7d35,header and TEAM record
+,/Al Dec 17 2026/4yghtr/4yghtr EDX scan 5kV 3_2nA broader area.xml,347,fcc14f3a93bc9171c6b7ad2c80d7b21e938d357103435e3959996c685bb43c30,header and TEAM record
+,/Al Dec 17 2026/4yghtr/4yghtr EDX scan 5kV 3_2nA broader area_1.msa,90576,1de5e78480e01881afee0b480424e9c734922cbd2f2fb7311a41516a645a1129,header and TEAM record
+,/Al Dec 17 2026/4yghtr/4yghtr EDX scan 5kV 3_2nA.spc,20994,645bf2f0afe5c3e86d9e2ab524c0292afca4ac59c12a619877583cb92ebb6132,header and TEAM record
+,/Al Dec 17 2026/4yghtr/4yghtr EDX scan 5kV 3_2nA.xml,426,aa3e7fc124c106ecc5fca61ded736d5769a8db84ea5d48eafb551b9ff3c21f0e,header and TEAM record
+,/Al Dec 17 2026/4yghtr/4yghtr EDX scan 5kV 3_2nA_1.msa,90588,b55f22396a1351e727e8e44da924201a9bab52684f8cc74aa5aae370d2e7dc1f,header and TEAM record
+,/Al Dec 17 2026/4yghtr/4yghtr charging broad area.tif,6760584,f480362128fa2fac314305ded3fc3f5db3b31718f1434e1bacf44894f075126c,"SEM image (metadata, figures, sizing)"
+,/Al Dec 17 2026/4yghtr/4yghtr charging line.tif,6760586,337d6710cdf72e202dee321d22325d1c7acadc74997226185d15565b20b41836,"SEM image (metadata, figures, sizing)"
+,/Al Dec 17 2026/4yghtr/4yghtr charging zoomed area_001.tif,6760594,760c168abf0253d753d59a9bb2bf52a895182dec9eee2f7fd377996da149d449,"SEM image (metadata, figures, sizing)"
+,/Al Dec 17 2026/4yghtr/4yghtr charging zoomed area_002.tif,6760592,659546d8b56634f1ec7ac97105e84ebf2d1737fdce12966c26e528c82dd4fd65,"SEM image (metadata, figures, sizing)"
+,/Al Dec 17 2026/4yghtr/4yghtr edx scanned area.tif,6760580,3bef996cb3b77c315af94d996394d816b9dfa1a24a097692927493aa42420d11,"SEM image (metadata, figures, sizing)"
+,/Al Dec 17 2026/4yghtr/4yghtr edx scanned broader area.tif,6760585,126c71d34215a911c77e909f647b76636c95e5210e28af27ee2f3e6a394bcf17,"SEM image (metadata, figures, sizing)"
+,/Al Dec 17 2026/9fxeqt/5kV 3_2nA.spc,20994,0a3b7b31e31d860776291734099a877a15a8d3e4bcd9d7ce97135f9d3a7d8e28,header and TEAM record
+,/Al Dec 17 2026/9fxeqt/5kV 3_2nA.xml,428,56884b1d3eb3b5ec899601ac5ae79340ce15b356a329097eccd967a3e71cbc2a,header and TEAM record
+,/Al Dec 17 2026/9fxeqt/5kV 3_2nA_1.msa,90640,2b58708a1aa68db68fef8af09566946a21b0fac61f737eeb206492183657347c,header and TEAM record
+,/Al Dec 17 2026/9fxeqt/9fxeqt EDX scan 5kV 3_2nA broader area.spc,20994,2a12e460694be6a06478c49183a7621d209ceea5592aef7db9d86213d85a9376,header and TEAM record
+,/Al Dec 17 2026/9fxeqt/9fxeqt EDX scan 5kV 3_2nA broader area.xml,347,fcc14f3a93bc9171c6b7ad2c80d7b21e938d357103435e3959996c685bb43c30,header and TEAM record
+,/Al Dec 17 2026/9fxeqt/9fxeqt EDX scan 5kV 3_2nA broader area_1.msa,90578,9554d305d18f89fc2fc23b235ae8b9c95adf8fbb5cae2e07c127320f04e17e25,header and TEAM record
+,/Al Dec 17 2026/9fxeqt/9fxeqt edx area.tif,6760595,65ac47785f869816c04def6e1514a247a5f34b239b40049ac4f5b52f9e58b8fb,"SEM image (metadata, figures, sizing)"
+,/Al Dec 17 2026/9fxeqt/9fxeqt edx broader area_003.tif,6760582,69e4605ab20cf87a99ddbcf89d225de9a3f5a6a3ef7c802a7a9581c9df8a6523,"SEM image (metadata, figures, sizing)"
+,/Al Dec 17 2026/c3k0n5/c3k0n5 EDX 5kV 3.2nA.spc,20994,838c37fea04383ef719f96ab74396ed95914871c937b0e1598e8ad3806941e76,header and TEAM record
+,/Al Dec 17 2026/c3k0n5/c3k0n5 EDX 5kV 3.2nA.xml,347,fcc14f3a93bc9171c6b7ad2c80d7b21e938d357103435e3959996c685bb43c30,header and TEAM record
+,/Al Dec 17 2026/c3k0n5/c3k0n5 EDX 5kV 3_2.msa,90607,8bd45e451b11e77a68be21ae04a816ee9d8cf8760f2b810e64fd94eed2cc83d7,header and TEAM record
+,/Al Dec 17 2026/c3k0n5/c3k0n5 EDX scan 5kV 3_2nA broader area.spc,20994,25ca62b8e667cc2ba8343e6ba1000c10da57ede32572e286bc7014643b59d7e1,header and TEAM record
+,/Al Dec 17 2026/c3k0n5/c3k0n5 EDX scan 5kV 3_2nA broader area.xml,347,fcc14f3a93bc9171c6b7ad2c80d7b21e938d357103435e3959996c685bb43c30,header and TEAM record
+,/Al Dec 17 2026/c3k0n5/c3k0n5 EDX scan 5kV 3_2nA broader area_1.msa,90594,b22b1528e6ed2d8a33c24da2903b594736e75b8eb1f3542340383f9384b39dd9,header and TEAM record
+,/Al Dec 17 2026/c3k0n5/c3k0n5 edx area_001.tif,6760603,fd09be684440d0a42bf5b32023853e3ff7853266ec12d1756e5fb6f39a811220,"SEM image (metadata, figures, sizing)"
+,/Al Dec 17 2026/c3k0n5/c3k0n5 edx broader area_002.tif,6760584,559e116622587ead3730da4f1aa8cef781c1a90f9e111d1f4c136b2be24af6a4,"SEM image (metadata, figures, sizing)"
+,/Al Dec 17 2026/u23y78/u23y78 EDX scan 5kV 3_2nA broader area.spc,20994,39f838a53a8eb8a309e06d789cb1c81e529466e2baece4ef88e18c190d9a462a,header and TEAM record
+,/Al Dec 17 2026/u23y78/u23y78 EDX scan 5kV 3_2nA broader area.xml,347,fcc14f3a93bc9171c6b7ad2c80d7b21e938d357103435e3959996c685bb43c30,header and TEAM record
+,/Al Dec 17 2026/u23y78/u23y78 EDX scan 5kV 3_2nA broader area_1.msa,90589,383195ce954124f10dedc7e49c255593caf022a3c5d887479040c339358f52ca,header and TEAM record
+,/Al Dec 17 2026/u23y78/u23y78 EDX scan 5kV 3_2nA.spc,20994,f882bb392ef9e397d5b5aa5e62eb71bd55304e87b61df0f469cd18718d8d0996,header and TEAM record
+,/Al Dec 17 2026/u23y78/u23y78 EDX scan 5kV 3_2nA.xml,347,fcc14f3a93bc9171c6b7ad2c80d7b21e938d357103435e3959996c685bb43c30,header and TEAM record
+,/Al Dec 17 2026/u23y78/u23y78 EDX scan 5kV 3_2nA_1.msa,90609,e9455149507e1f2f2e7da77d77f1a3d183b18d75f0e0f9a510f50919d3d80f00,header and TEAM record
+,/Al Dec 17 2026/u23y78/u23y78 edx area.tif,6760597,40aaf6ee5e465965d7d5d71464a2ca5486f63d9356932aec2b50e2d34ca7b62e,"SEM image (metadata, figures, sizing)"
+,/Al Dec 17 2026/u23y78/u23y78 edx broader area_001.tif,6760578,1a4d225a46bcffe65b0e6c324bc1a6581da7df16f7fc918f8c8fe9524fee363e,"SEM image (metadata, figures, sizing)"
+,/Caliber Nov 13 2026/Al standard 3.2nA 10kv.spc,20994,c6766ca28ac7b19fcd8180104caa9ac0bee96c53a3327e79e23b576ab4a8da8f,header and TEAM record
+,/Caliber Nov 13 2026/Al standard 3.2nA 15kv.spc,20994,32f917c91c0eff52948db9a1da849ce3b70d944d1e078257ae3476ff5f5f79bb,header and TEAM record
+,/Caliber Nov 13 2026/Al standard 3.2nA 20kv.spc,20994,bd3f719168d4b496c856de6339339cc5f94108a2123006da521ed23db06a2fe4,header and TEAM record
+,/Caliber Nov 13 2026/Al standard 3.2nA 25kv.spc,20994,f3a3ecb90899385a7f7255c2dd25acf37898fb98348aae2180cef318e5aecc10,header and TEAM record
+,/Caliber Nov 13 2026/Al standard 3.2nA 5kv.spc,20994,ec8f6619d13dd2523ea9319ed2890b20f9f794f74ea52b582378a115e5498b0a,header and TEAM record

@@ -8,6 +8,15 @@ attachments to the issue.
 
 ## In short
 
+- **Dec 19 update ([section 00](#00-dec-19-update-what-the-box-copy-adds)), from the Box copy:**
+  - The SEM's own record in every Dec 17 TIFF is 5.00 kV. TEAM's 15 kV was stale, and so were its working distance and
+    take-off angle. The same happened on Oct 26, when TEAM wrote 20 kV.
+  - An Al standard read as an unknown shows no Si floor. AlSi10Mg on the same SEM at 5 kV reads 6–9× the Si/Al of the
+    "4047" lots, so those lots really are Si-poor.
+  - The lots' Si/Al and Mg/Al repeat across sessions about as well as two areas on one stub. With all sessions
+    pooled, u23y78 still shows no sign of the packed powder's Si (f = −0.03 ± 0.07 against 0.19).
+  - The "charging particle" is a thin, crumpled flake, likely oxide, not a metal sphere.
+  - Volume D50 repeats within 2–15 % on new fields; number-weighted sizes don't.
 - **Dec 18 update ([section 0](#0-dec-18-update-ronnies-requant-at-5-kv)):** Ronnie's 5 kV standards settle the beam
   energy at 5 kV, his 5 kV requant reproduces exactly, and it agrees with this analysis's 5 keV route. The
   mixture u23y78 still reads like 6063: at the design's 18.6 wt % powder, Si sits 0.32 wt % below the straight
@@ -49,6 +58,144 @@ attachments to the issue.
   megohm contacts, so a particle charges negatively. It looks bright because its field pushes its secondary electrons
   out. It darkens its neighbors because the same field deflects theirs. Charge spreading and local breakdown in the
   oxide make the moving "lava" contrast (literature below).
+
+## 00. Dec 19 update: what the Box copy adds
+
+On Dec 19 Sterling shared a copy of Ronnie's SEM folder on Box, because the original can't be given a public link.
+The link is in the issue and isn't repeated here. The copy has 454 items, and the runner can read it directly, with
+no Pi needed. It holds:
+
+- the Dec 17 session: the spectra in all four of EDAX's formats, an SEM image of each EDX area, and four images of
+  the charging;
+- the Oct 26 and Oct 28 sessions on the same lots, with spectra and full-resolution TIFFs;
+- an Al standard measured at 5, 10, 15, 20 and 25 kV on Nov 13;
+- AlSi10Mg spectra from April to September.
+
+**It doesn't hold the Dec 16/18 MgO, Al and Si standard spectra or the DTSA-II session**, so a refit against the
+measured standards still isn't possible. The scripts are `scripts/box_followup.py` (EDX, metadata and figures) and
+`scripts/box_psd.py` (size and shape). Their outputs are in `data/box-2026-12-19/`, whose `MANIFEST.csv` gives the Box
+path, size and sha256 of every file used. Renamed copies of the spectra used are in `spectra/`.
+
+### The beam was at 5 kV; TEAM's record was stale on Oct 26 and Dec 17
+
+All 12 Dec 17 TIFFs carry the SEM's own record (Thermo Fisher Apreo, FEI tag 34682): **HV 5.00 kV, 3.2 nA, spot 13,
+working distance 9.60–10.11 mm**. The data bars burned into the images say the same, and Ronnie's own file names on
+Box already say "5kV" (`data/box-2026-12-19/tiff_metadata.csv`).
+
+| Session | TEAM's kV | TEAM's take-off / working distance | Amp time | Duane-Hunt limit | SEM's own HV |
+|---|---|---|---|---|---|
+| Aug 19, Sep 16, Sep 23 (AlSi10Mg) | 5 | 35.0–36.0° / 9.97–10.82 mm | 7.68 µs | 4.99–5.04 keV | 5.00 kV (Aug 19 TIFF) |
+| **Oct 26** (9fxeqt, 4yghtr) | **20** | **52.7° / 30.00 mm** | 7.68 µs | **5.05–5.10 keV** | 5 kV (data bars of the day's images) |
+| Oct 28 (u23y78, lo7ty1, by02uy, 09pol5) | 5 | 35.1–35.4° / 10.04–10.30 mm | 7.68 µs | 5.04–5.07 keV | 5.00 kV (TIFFs; WD 10.0–10.2 mm) |
+| Nov 13 (Al standard, five kV) | 5, 10, 15, 20, 25 | 35.4° | 7.68 µs | 4.99, 9.82 keV, then past 12 keV | (no TIFF) |
+| **Dec 17** (four lots) | **15** | **38.7° / 13.26 mm** | **1.92 µs** | **5.04–5.09 keV** | **5.00 kV (12 TIFFs; WD 9.60–10.11 mm)** |
+
+(`data/box-2026-12-19/session_check.csv`. Above 10 kV the straight-line Duane-Hunt fit reads low, because the
+detector's efficiency falls off. There it only shows that the continuum reaches past 12 keV.)
+
+- **When TEAM's kV is right, its working distance matches the SEM's (about 10 mm) and its take-off angle is 35°.**
+  - On Oct 26 and Dec 17, TEAM held a working distance the stage wasn't at (30.00 and 13.26 mm) and a kV the column
+    wasn't at (20 and 15 kV). So in those sessions TEAM was not picking up the microscope's state; it kept values from
+    an earlier setup.
+  - On Nov 13, TEAM's kV followed the column through all five settings.
+  - The `.spc` files, TEAM's own format, carry the same 15.0 and 20.0 kV, so this is not an export problem.
+  - On Dec 17 the amplifier time was also 1.92 µs instead of the usual 7.68 µs (resolution 130.4 eV against 127.9 eV).
+    That is another sign that a different saved setup was loaded.
+- **This also explains the 38.7° take-off angle** that section 2 found in the headers. TEAM computes the take-off
+  angle from its working distance, so on Oct 26 and Dec 17 its own eZAF quant used 52.7° and 38.7°. Ronnie's DTSA-II
+  runs used 35°, which is right for a 10 mm working distance.
+- **A quick check for every session:** before acquiring, compare the kV and working distance in TEAM with the SEM's
+  data bar. If they disagree, TEAM isn't reading the microscope. A Duane-Hunt fit on any spectrum catches the kV
+  afterwards.
+
+### No instrument floor, and the method finds Si when it is there
+
+![Si/Al and Mg/Al by lot and session](figures/edx_sessions.png)
+
+*Si Kα/Al Kα (A) and Mg Kα/Al Kα (B) of every 5 kV spectrum in the copy, from the same Gaussian fit as section 3.
+Color is the session; open circles are the Dec 17 broad areas. The dashed lines are DTSA-II's simulated flat 4047 and
+6063 at 5 keV. Gray squares are the controls (`data/box-2026-12-19/edx_sessions.csv`).*
+
+- **The Al standard, quantified as an unknown** (Nov 13, 5 kV): Si/Al = 0.0000, and Mg/Al = 0.0024 ± 0.0011, about
+  0.16 wt % on section 3's peak-ratio scale. There is no Si floor, and the Mg floor is a tenth of what the 6063 lot
+  shows. That rules out the instrumental offset that section 0 left open.
+- **AlSi10Mg on the same SEM and detector at 5 kV:** Si/Al = 0.0835–0.0851 across five spectra (the polished Aug 19
+  sample, and four from Sep 16 and 23). TEAM's own eZAF puts these at 10.5–10.7 wt % Si.
+  - The "4047" lots give 0.009–0.013, a sixth to a ninth of that. The 6063 lot gives 0.005–0.007.
+- **Powder shape costs some Si signal, but not that much.** AlSi10Mg powder (Apr 17, 15 kV) gives Si/Al 0.048–0.050,
+  against 0.061 for a polished AlSi10Mg print at the same kV: about 20 % lower, not 85 %.
+- **So the "4047" lots really do carry only about 1–2 wt % Si.** Neither a 5 kV beam nor loose powder explains it.
+  Either the rods logged as 4047 aren't 4047, or the lots are mislabeled.
+  - One session settles it: a polished slice of a leftover rod at 5 kV, next to the AlSi10Mg sample.
+- **Mg:** the polished AlSi10Mg reads Mg/Al 0.0060–0.0065, about 0.4 wt % Mg on the same scale, inside AlSi10Mg's
+  0.20–0.45 %. So the peak ratio measures Mg correctly on a flat sample.
+  - The powders' 2.4–5.4× the value for simulated 6063 is therefore real surface Mg, which fits a Mg-rich oxide skin.
+  - TEAM's standardless eZAF reads 1.5–1.6 wt % Mg on that same AlSi10Mg, so don't use its Mg numbers at 5 kV.
+
+### The same lots repeat across sessions
+
+| Lot | Si Kα/Al Kα, Oct 26 or 28 | Si Kα/Al Kα, Dec 17 (cluster / broad) | Mg Kα/Al Kα, Oct 26 or 28 | Mg Kα/Al Kα, Dec 17 (cluster / broad) |
+|---|---|---|---|---|
+| 9fxeqt (logged 4047) | 0.0093 | 0.0094 / 0.0133 | 0.040 | 0.036 / 0.041 |
+| 4yghtr (6063) | 0.0055 (broad), 0.0047 (one particle) | 0.0065 / 0.0063 | 0.025, 0.034 | 0.027 / 0.025 |
+| u23y78 (mix) | 0.0058 | 0.0054 / 0.0054 | 0.024 | 0.025 / 0.030 |
+
+- **Sessions seven to eight weeks apart differ about as much as two areas in one session do.** Across all of a lot's
+  spectra, Si/Al varies by 4–21 % (coefficient of variation). The largest difference, 40 %, is between 9fxeqt's two
+  Dec 17 areas. The ranking of the lots holds.
+- **Rule of mixtures, with every session pooled** (`data/box-2026-12-19/mixing_pooled.csv`, standard errors of the
+  means):
+  - From Si/Al the implied 4047 fraction is **−0.03 ± 0.07**, 2.9σ below the design's 0.19.
+  - From Mg/Al it is −0.08 ± 0.17, which can't tell 0 from 0.19.
+  - Section 0's "3.8σ" used only the spread between two areas in one session. With the spread between sessions
+    included, the conclusion stands at about 3σ: no sign of the packed powder's Si in u23y78.
+- **The three other Oct 28 lots, whose alloy isn't recorded:**
+  - lo7ty1 and by02uy read like 6063 (Si/Al 0.004–0.006, Mg/Al 0.024–0.025).
+  - **09pol5 has the most Si of any lot** (Si/Al 0.026, roughly 3.5 wt %) and the least Mg. That is still only a
+    third of AlSi10Mg's Si. If 09pol5 was a 4047 run, it is the only lot with a clear Si excess.
+
+### The charging particle is a flake, not a sphere
+
+![The charging flake on 4yghtr, Dec 17](figures/charging_flake.jpg)
+
+*4yghtr on Dec 17, 5.00 kV and 3.2 nA. Left: 200x. The box is the right-hand field, placed from the two images' stage
+coordinates. Right: 1500x of the bright object.*
+
+- **Ronnie's four "charging" images of 4yghtr show one object:** a thin, crumpled sheet about 130 µm across, lying on
+  top of a dog-bone particle.
+  - It is bright, with streaked contrast that smears from scan line to scan line (at 1200x).
+  - The spheres under and around it image normally. At 200x the field right around it is darker.
+- **The 69x "charging line" image is a different object:** a bright, wavy filament that crosses the whole 3 mm field,
+  probably a fiber.
+- **A thin, folded sheet with torn edges looks like an oxide film skimmed from the melt surface (dross), not a
+  metal droplet.**
+  - An insulating sheet resting on other particles has no path to ground, which explains why it charges while the
+    spheres don't.
+  - It could also be a flake of crucible coating or of tape.
+  - One 5 kV spot spectrum on it would tell: O, Mg and Al for oxide; B, N or C for coating or tape.
+  - If it is oxide, it is an inclusion, which matters more for LPBF feedstock than the charging does.
+
+### Size and shape from the new fields
+
+`scripts/box_psd.py` runs PR 226's pipeline on two sets of fields. The first is the Dec 17 low-magnification EDX field
+of each lot: a second, independent field, imaged seven to eight weeks later. The second is u23y78's
+Oct 28 fields at full resolution, 0.90 µm/px instead of the 2.51 µm/px of the exports used in section 5
+(`data/box-2026-12-19/psd/psd_by_session.csv`).
+
+| Lot | Volume D50, Oct 26/28 (all / unflagged), µm | Volume D50, Dec 17 (all / unflagged), µm |
+|---|---|---|
+| 4yghtr | 97 / 93 | 112 / 99 |
+| 9fxeqt | 161 / 147 | 169 / 158 |
+| c3k0n5 | 106 / 99 | 115 / 103 |
+| u23y78 | 267 / 180 (exports); **261 / 172 (full resolution)** | 252 / 169 |
+
+- **Volume-weighted sizes repeat to within 2–15 %** between fields, and u23y78's full-resolution fields confirm its
+  coarse volume D50.
+- **Number-weighted D10 and D50, and the shape medians over all particles, do not repeat.** The Dec 17 fields count
+  many more small regions: fines, fragments, and partial outlines of dim spheres. So those statistics depend on the
+  field and the pixel size more than on the powder. For c3k0n5, number D50 drops from 78 to 23 µm.
+  - Read the shape medians from the unflagged particles only; those agree (circularity 0.97–0.99 in every lot).
+  - A sieve or laser-diffraction PSD is still needed for anything number-weighted.
 
 ## 0. Dec 18 update: Ronnie's requant at 5 kV
 
@@ -157,7 +304,7 @@ The uncertainties use half the difference between a lot's two areas, at least 0.
 
 ## 1. Box
 
-Sterling asked for the files through whatever public Box share had been posted. With the Pi as a SOCKS proxy, the shares
+*Superseded on Dec 19 by the copy in section 00.* Sterling asked for the files through whatever public Box share had been posted. With the Pi as a SOCKS proxy, the shares
 posted in this repo, byu-vcl, caliber, powder-doser, tensegrity-optimization, digital-wetlab and custom-induction-furnace
 were listed (about 40 links). They hold drop-test data, videos, photos, furnace documents and, in caliber issue 8, the AlSi10Mg
 EBSD patterns. None holds the Dec 17 session or the Oct 26/28 SEM sessions. A share of the Dec 17 folder would add:
@@ -353,10 +500,10 @@ manual search.
 
 ## 7. Next steps, fastest first
 
-1. **From the Dec 17 session:** read the HV off an image data bar. Post a share of the folder with the SEM images, the
-   three standard spectra and the DTSA-II session.
-2. **One spectrum on the bare stub or carbon tape** at the session's settings, fitted for its Duane-Hunt limit. That
-   separates a 5 kV beam from charging.
+1. **Done (section 00):** the Dec 17 TIFFs record 5.00 kV. Still missing from the Box copy: the three 5 kV standard
+   spectra and the DTSA-II session, needed to refit against the measured standards.
+2. **Before each session, compare TEAM's kV and working distance with the SEM's data bar** (section 00). A mismatch
+   means TEAM isn't reading the microscope. A spot spectrum on the flake in 4yghtr would say whether it is oxide.
 3. **EDS of the rod stock logged as 4047:** a polished slice at 15 kV, with the MgO, Al and Si standards measured at the
    same kV and working distance. That shows in one session whether the rods are 4047.
 4. **Powder in a polished conductive mount** (or pressed into In foil), at 15 kV with matched standards. Check that the
@@ -381,6 +528,11 @@ manual search.
 - `data/mixing.csv`: the 4047 fraction implied by each element and route.
 - `data/psd_shape_by_lot.csv`, `data/psd/u23y78/`: size and shape (u23y78 segmentation, overlays and summary).
 - `data/simulation_ratios.json`: the simulated peak ratios used for scaling.
+- `data/box-2026-12-19/` (section 00): `MANIFEST.csv` (Box path, size and sha256 of every file used), `spectra/`
+  (renamed copies), `session_check.csv` (TEAM's kV, take-off angle, amp time and the Duane-Hunt limit per spectrum),
+  `tiff_metadata.csv` (the SEM's own record for every TIFF read), `edx_sessions.csv` (Si/Al and Mg/Al per 5 kV
+  spectrum), `mixing_pooled.csv`, and `psd/` (sizes from the new fields, `psd_by_session.csv`).
+- `scripts/box_followup.py`, `scripts/box_psd.py`: section 00. Both need a local copy of the Box folder for the TIFFs.
 - `scripts/`:
   - `run_dtsa2.sh`: runs a Jython script against DTSA-II headless. Install DTSA-II Polaris with
     `java -jar dtsa2_Polaris_nojre.jar -options opts.properties`, and use a Java 26 runtime with `--enable-preview`,

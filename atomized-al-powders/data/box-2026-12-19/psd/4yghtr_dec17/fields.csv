@@ -1,0 +1,2 @@
+field,file,nx,ny,px_um,hfw_um,stage_x_um,stage_y_um,stage_r,stage_t,scan_rotation,hv_kV,current_nA,detector,dwell_us,acquired,acq_order,bg_mode,bg_valley,sigma_bg,threshold_above_bg,foreground_fraction,edge_offset_px,edge_offset_n,gx0,gy0,stage_sign,priority,grid_um,own_area_um2
+4yghtr_dec17_1,4yghtr_dec17_1.tif,3072,2048,0.98376,3022.11,-10694.300000000001,25594.7,3.23048e-05,0.0,0.0,5.0,3.2,ETD SE,0.19999999999999998,12/17/2026 10:16:11 AM,0,42,54,5.829,29.15,0.4553,0.449,27,0.0,0.0,"(0, 0)",0,3.93504,6088768.802625945
