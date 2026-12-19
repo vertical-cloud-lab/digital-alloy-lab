@@ -43,8 +43,8 @@ Jan 20.
   - If it does, it goes back, and the BYU stage is built in January on route C's dates with the refund paying for
     it. That lands at the cap ($56 over to $243 under before remedies), so take the brass branch or the shop's 6061
     as well.
-  - Order the BYU parts the day T1 fails. If the stock lands by Jan 6, the shop dates hold; first coupons wait for
-    the BYU stage.
+  - Order the BYU parts the day T1 fails. If that is Dec 30 and the stock lands by Jan 6, the shop dates hold; a
+    fail on Jan 8-13 moves them by about as many days. Either way, first coupons wait for the BYU stage.
 - **On paper the BYU stage is a little more precise than the Zaber, because its arm is stiffer.**
   - Predicted blade-height scatter in FT-1: 0.7-1.8 µm (one sigma) for the BYU stage, against 0.7-2.4 µm for the
     X-LSM150A ([`out/requirements.md`](out/requirements.md) §1, model). On the clean bench: 0.4-1.3 µm and
