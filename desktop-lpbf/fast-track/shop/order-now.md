@@ -48,7 +48,9 @@ With the pending orders at the plan's prices the now total is $34,213 (headroom 
   HRP-600-24, Xometry's T3 block (MK-24-S) and five of Xometry's six CNC pieces. **MK-07, the rod gland plate, was
   left out on purpose** (PR 562 plans a redrawn port plate S), so its row stays in the plan at $203.46 until that
   lands. What was checked about each buy, and what to do before the parts arrive, is in
-  [`rubber-duck-dec18.md`](rubber-duck-dec18.md).
+  [`rubber-duck-dec18.md`](rubber-duck-dec18.md). Its corrected ME Orders list for Mon Jan 4 is
+  [`out/jan4.csv`](out/jan4.csv), with the vendor orders in the order to place them in
+  [`out/jan4-doc.md`](out/jan4-doc.md).
 - **Not bought: the RTC4 card (L5b).** It is the fallback only if the scan controller board (A30) misses its Jan 12
   bench gate, so it waits with C1's Windows PC.
 - **The used Zaber (M1d) is a hedge.** PR 484's custom recoater decides by about Jan 20 whether it goes back; its

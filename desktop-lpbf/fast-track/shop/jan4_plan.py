@@ -4,8 +4,8 @@ vendor's dates, and everything else is approved on Mon Jan 4, 2027 (the ME offic
 A review driver, not a replacement for break_plan.py. It imports break_plan.py and byu_orders.py unchanged, then
 replaces their inputs in memory:
 
-- the calendar runs to Fri Feb 26 (break_plan.py stops on Jan 15), with Martin Luther King Jr. Day (Jan 18) a
-  holiday and everyone at a class day (4 h) on each BYU working day from Jan 6;
+- the calendar runs to Fri Feb 26 (break_plan.py stops on Jan 15), with Martin Luther King Jr. Day (Jan 18) and
+  Presidents' Day (Feb 15) holidays, and everyone at a class day (4 h) on each BYU working day from Jan 6;
 - arrivals(): each out/order-now.csv row gets byu_orders.when(via, lead, approve=Jan 4): the office places it on
   Tue Jan 5 (Mon Jan 4 in the best case), and the row's own lead time runs from then. Rows bought on Dec 18
   (budget-35k/bought.csv) keep the vendor's arrival window; the four pending buys (E1's box, L6's HDR-150-15, C3's

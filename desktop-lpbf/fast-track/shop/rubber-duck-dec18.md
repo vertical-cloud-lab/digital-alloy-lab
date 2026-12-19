@@ -16,7 +16,7 @@ a reviewer who doubts it, and checks it against the repo, the open PRs and the v
 ### The three findings that matter most
 
 1. **The used one-offs could go back to their sellers before anyone tests them** (sections 7, 8 and 9).
-   - **Missed deliveries:** about $6,100 of used one-offs are due Dec 22-31: the laser, the head, the stage, the
+   - **Missed deliveries:** about $6,100 of used one-offs are due Dec 22-30: the laser, the head, the stage, the
      f-theta and the analyzer. Counting the new parts due then, it is about $7,000. BYU is closed Dec 24-25 and
      Dec 31-Jan 1. UPS and FedEx try three times, then send a parcel back; they don't hold it until Jan 4 (vendor).
      The fix is free:
@@ -57,10 +57,10 @@ a reviewer who doubts it, and checks it against the repo, the open PRs and the v
 | 3 | Xometry part data | change, watch | Send the note and the corrected STEP now. Watch the holds over the break and the blast | A hold longer than about 11 working days moves S2 (model) |
 | 4 | MK-03 and plan (a) | keep, change | Port plate S needs an owner and a date this week | Found missing when the box closes (about Jan 20): about 8 working days from Xometry, so FT-0 slips 4-5 days; or 6 h at BYU |
 | 5 | The chiller and loop | change, watch | Loop R; booster relief at 35 psi; the CW-6000 if Boss confirms 110 V and the cap can go about $400 over, else the CW-5200 | A06 as written buys a 1.43 kW chiller as if it were 2.4 kW |
-| 6 | Laser safety before full power | change | Move the dump's lens to h ≈ 120 mm; center it to ±0.5 mm; confirm the 5 mm collimator; a parked-beam mode in ftctl; send the LSO, SOP and IPG questions | A burned target or lens ($420 or $145) and a week; a fiber fuse if IPG's trip is missing |
+| 6 | Laser safety before full power | change | Move the dump's lens to h ≈ 120 mm, with the target 137 mm or more below; center it to ±0.5 mm; confirm the 5 mm collimator; a parked-beam mode in ftctl; send the LSO, SOP and IPG questions | A burned target or lens ($420 or $145) and a week; a fiber fuse if IPG's trip is missing |
 | 7 | The used Zaber | keep, change, watch | Accept it by Wed Jan 13 at the latest and open any return by Fri Jan 22. Fix the programs' move calls for the firmware. Watch the X-USBDC and the import fee | About $1,500 for a stage that fails after its window |
-| 8 | Power supplies | keep, change, watch | Add the laser's C13 cord, the XY2-100 cable's part numbers, A30's plugs, a USB-RS232 set and two diodes. Lash up the head by Jan 15 | A faulty head, about $1,500, with no return |
-| 9 | Receiving | change, watch | Carrier alerts, a BYU employee's name on every label, same-day redirects; the laser is a 100 lb parcel | About $7,000 of one-offs on their way back by about Jan 5 |
+| 8 | Power supplies | keep, change, watch | Add the laser's C13 cord (rated to match the breaker), the XY2-100 cable's part numbers, A30's plugs, a USB-RS232 set and two diodes. Lash up the head by Jan 15 | A faulty head, about $1,500, with no return |
+| 9 | Receiving | change, watch | Carrier alerts, a BYU employee's name on every label, same-day redirects; the laser is a 100 lb parcel | About $6,100 of used one-offs (about $7,000 with the new parts) on their way back by about Jan 5 |
 | 10 | The budget | keep, watch | Round 2 kept the cap ($787 of headroom). This review's changes then cost about $1,190 more with the CW-6000 (about $400 over) or about $390 more with the CW-5200 (about $400 left) | The CW-6000 puts the plan about $400 over the $35,000 cap |
 
 **The Jan 4 list** is [below](#the-jan-4-me-orders-list), with every line in [`out/jan4.csv`](out/jan4.csv):
@@ -186,7 +186,7 @@ actually sets S1, S2, FT-0 and FT-1 now."
   - C5's supply bought from a distributor's own stock (2-4 days);
   - 350 EB taking nothing in Dec 19 - Jan 3, but only if every missed parcel is redirected to a carrier hold and
     collected. UPS and FedEx return a parcel after three delivery attempts (section 9; Dec 24 is a carrier
-    day but a BYU holiday). Without the redirect, the used one-offs due Dec 22-31 go back to their sellers: the head,
+    day but a BYU holiday). Without the redirect, the used one-offs due Dec 22-30 go back to their sellers: the head,
     lens, analyzer, laser and stage, about $6,100. That means replacements bought Jan 4 or later, 1-3 weeks
     (**estimate**).
   - SendCutSend's black anodizing on MK-18b, S1's target plate: their anodizing page says clear and black add 1-3 days
@@ -2146,8 +2146,8 @@ All on this PR's branch, Dec 19, 01:37-06:50 UTC.
   `budget-35k/adds.csv` A35, `budget.py`, `order-now.md` and the fast-track `README.md` §3.2 item 4.
 - **Optics** (sections 2 and 6):
   - `README.md` §3.2 item 4 places the dump's lens at h ≈ 120 mm, clear of the slide holder, with the Kentek's
-    target 137 mm or more below, drawn at 140 (Edmund's focal length taken at 1070 nm, −12.24 mm). It also adds centering to ±0.5 mm, the power steps with the window and slide out,
-    and a 5-10 W burn check.
+    target 137 mm or more below, drawn at 140 (Edmund's focal length taken at 1070 nm, −12.24 mm). It also adds
+    centering to ±0.5 mm, the power steps with the window and slide out, and a 5-10 W burn check.
   - `day0/safety-equipment.md` row 14: reference crosses go in the T3 plate's strips only once k2 ≥ 0.73 is
     measured along both galvos.
   - `process/README.md` §2.2: until the head is tilted, every line above 50 W goes 30 mm or more from the lens axis.
@@ -2170,6 +2170,8 @@ All on this PR's branch, Dec 19, 01:37-06:50 UTC.
   - after the review's own check: Presidents' Day (Mon Feb 15) in `jan4_plan.py`'s calendar, L11's flow switch
     moved to the dump's tap line (about 3 L/min), and the laser's cord held until Facilities names the breaker.
 - **The questions:** [`out/questions-dec19.md`](out/questions-dec19.md).
+- **Pointers:** `order-now.md` (through `budget.py`) and this folder's `README.md` file table now point to this
+  review, the Jan 4 list and the questions.
 
 **Left for Sterling, on purpose:**
 

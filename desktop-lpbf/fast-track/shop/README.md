@@ -297,6 +297,11 @@ isn't on the list.
 | [`out/sendcutsend-cnc-2026-12-16.csv`](out/sendcutsend-cnc-2026-12-16.csv), [`out/sendcutsend-cnc-2026-12-16/`](out/sendcutsend-cnc-2026-12-16/) | SendCutSend's CNC prices and dates, read live on Dec 16 with no login, and a screenshot of each read |
 | [`break-plan.md`](break-plan.md), [`break_plan.py`](break_plan.py) | the break's day-by-day schedule and the script that writes its tables |
 | [`out/break-days.md`](out/break-days.md), [`out/break-summary.md`](out/break-summary.md), [`out/break-plan.csv`](out/break-plan.csv), [`out/break-plan.ics`](out/break-plan.ics) | the schedule by session, by day, as a CSV and as a calendar |
+| [`rubber-duck-dec18.md`](rubber-duck-dec18.md) | the Dec 19 review of the Dec 18 buys: a verdict on each decision, the Jan 4 list, the questions to send and what the review changed |
+| [`jan4_list.py`](jan4_list.py), [`jan4_summary.py`](jan4_summary.py), [`jan4-changes/`](jan4-changes/), [`out/jan4.csv`](out/jan4.csv), [`out/jan4-doc.md`](out/jan4-doc.md), [`out/jan4-summary.md`](out/jan4-summary.md), [`out/jan4-totals.json`](out/jan4-totals.json) | the corrected ME Orders list for Mon Jan 4: the cap plan's unbought lines with the review's changes merged, by vendor in the order to place them |
+| [`jan4_plan.py`](jan4_plan.py), [`jan4_v2.py`](jan4_v2.py), [`out/jan4-v2.md`](out/jan4-v2.md), [`out/late-dates.json`](out/late-dates.json) | the schedule with everything else ordered on Jan 4: S1, S2, first tracks and FT-1 by case |
+| [`out/questions-dec19.md`](out/questions-dec19.md) | the questions for Sterling to send to vendors and BYU offices |
+| [`duck/`](duck/), [`zaber_accept.py`](zaber_accept.py) | the review's optics models (window cone, dump lens, head tilt) and the used stage's acceptance test |
 | [`out/break-scenarios.md`](out/break-scenarios.md), [`out/break-plan.json`](out/break-plan.json) | finish dates by scenario (no shop until Jan 6 with the CNC pieces bought or all made here, 101 CTB's Dec 21 session, and the plan before the closure; two, three or four people; low, expected and high hours) |
 
 ```bash
@@ -304,6 +309,9 @@ python3 desktop-lpbf/fast-track/shop/route.py
 python3 desktop-lpbf/fast-track/shop/cnc_compare.py   # reads out/sendcutsend-cnc-2026-12-16.csv and ../fab/out/xometry-quotes.csv
 python3 desktop-lpbf/fast-track/shop/order_list.py    # reads out/cnc-compare.csv
 python3 desktop-lpbf/fast-track/shop/break_plan.py    # reads out/order-now.csv and out/cnc-compare.csv
+python3 desktop-lpbf/fast-track/shop/jan4_list.py     # the cap plan's unbought lines and jan4-changes/ -> out/jan4.csv
+python3 desktop-lpbf/fast-track/shop/jan4_summary.py  # out/jan4.csv -> out/jan4-summary.md and out/jan4-doc.md
+python3 desktop-lpbf/fast-track/shop/jan4_v2.py > desktop-lpbf/fast-track/shop/out/jan4-v2.md
 ```
 
 It reads `../fab/out/pieces.json` and `hours.csv`, `../flat/out/hours_flat.csv`, `../printed/out/slice.csv` and
