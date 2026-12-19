@@ -225,9 +225,11 @@ G.append(f"- **Approve the list in ME Orders by Wed Dec 23**, so the office plac
          f"answered by Dec 23.** Send those as one second request the day the laser's rear panel and labels are read, "
          f"Tue Jan 5 at the latest, so the office places it by Wed Jan 6. Place the orders in the order of the table below. No vendor's order passes $3,500 (the largest "
          f"is {ad['vendor']}, {r500(ad['usd'])}), so each is one card purchase by the office; don't split one "
-         f"further. **Leave out of the request whatever will go on the card**: the cord, and with a raised limit the S1 "
-         f"wall's rows, A36-A39 and perhaps the chiller (section 1, What to do 3), whose vendors then get one card order "
-         f"and one office order (question 2 under Questions to send). Nothing is then bought twice.")
+         f"further. **Leave out of the request whatever will go on the card**: the cord; the X-USBDC (with its two PTB2) "
+         f"and the two HDR-150-15 if they are reordered on the card (sections 7 and 8); and, with a raised limit, the S1 "
+         f"wall's rows, A36-A39 and perhaps the chiller (only 80/20's order if the raise is small; section 1, What to do "
+         f"3). A vendor with lines in both then gets one card order and one office order (question 2 under Questions to "
+         f"send). Nothing is then bought twice.")
 G.append("- **80/20 cut only.** The two end-tap lines are dropped (D): tap the 15 center bores in 117 EB (about 1 h, "
          "estimate). With the taps, 80/20 ships on its 7-10 day machining schedule and every state slips 5 working "
          "days (model).")
@@ -256,8 +258,9 @@ G.append(f"- **Before approving:** name a vendor for the {unnamed['n'] - len(lat
          + f"). Decide A06 if Boss Laser has answered by Dec 23: the CW-6000 only with Boss's word that SKU 400019 "
          f"ships as a 110 V DH or DI **and** Sterling's OK to go about $400 over the cap; otherwise the CW-5200 (A06 "
          f"alt, whose freight on A21 is about $100 rather than $250, estimate; section 5). If Boss hasn't answered, "
-         f"leave A06, A06 alt and A21 out and send the chiller in the second request (the CW-5200 if Boss is still "
-         f"silent the day it goes in). Settle MK-02d and MK-02e's DXFs: redrawn for the head tilt by Dec 23, or bought as drawn "
+         f"leave A06, A06 alt and A21 out. Buy the chiller on the card by Mon Dec 28 if the limit is raised for the S1 "
+         f"wall, Boss answers and the cap is settled by then (section 1, What to do 3; section 5); otherwise send it in "
+         f"the second request (the CW-5200 if Boss is still silent the day it goes in). Settle MK-02d and MK-02e's DXFs: redrawn for the head tilt by Dec 23, or bought as drawn "
          f"(section 2). "
          + (f"{'One line needs' if len(early_lines) == 1 else str(len(early_lines)) + ' lines need'} "
             f"to be in hand before Jan 4 ("

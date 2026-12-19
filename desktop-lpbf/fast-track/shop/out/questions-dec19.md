@@ -19,7 +19,7 @@ matters and which section it comes from.
 4. **ME Finance Business Partner (to Card Management):**
    - On what day does the card's monthly cycle close?
    - Can the monthly limit go up for Dec 21-31?
-   - Or can the department custodian's card (a higher monthly limit) place about $7,000 of S1 orders Dec 22-28, and
+   - Or can the department custodian's card (a higher monthly limit) place about $7,000 of S1 orders Dec 22-30 (by Dec 28 for the full gain), and
      about $1,300-2,100 more for the chiller and booster?
    - A vendor with S1 lines and later lines would then get two orders, one on the card and one from the office, each
      under $3,500: is that fine?
@@ -38,12 +38,13 @@ matters and which section it comes from.
    receptacle and breaker set the cord: PR 500 books 12/3 cord so the 20 A breaker protects it, and no C13 cord is
    that heavy (sections 1, 5 and 8).
 6. **RMS (the Laser Safety Officer) and EHS:**
-   - If the laser registration with PR 505's procedure drafts and the aluminum powder review are sent Dec 21, and
+   - If the laser registration and the aluminum powder review are sent Dec 21, each with PR 505's procedure drafts and
+     their questions (`questions-ehs-lso.md`, one message per office), and
      S2's procedure follows by Wed Dec 30 (section 6), when can each answer come? How long does an SOP review take?
    - Does anyone review over the break?
 
    *Why:* nothing in `day0/` has been sent. The float is 3-9 working days, and −1 to 5 if the S1 batch comes early;
-   the SOP's review sets the low end (sections 1 and 6).
+   S2's procedure's review sets the low end (sections 1 and 6).
 
 ## Boss Laser (the chiller seller), Dec 21-23
 
