@@ -17,10 +17,10 @@ holes only; no cover off; keep the box. Its top speed is 26 mm/s, so spread and 
 from __future__ import annotations
 
 import argparse
+import atexit
 import csv
 import datetime as dt
 import os
-import sys
 import time
 
 PARK_L, PARK_R = -64.0, 76.5                 # T3 hopper parks, machine x (ftctl config.py PARKS["t3"])
@@ -35,6 +35,9 @@ class SimAxis:
     """Stands in for zaber_motion's Axis: prints nothing, just keeps the position."""
     def __init__(self):
         self.pos = 0.0
+
+    def restore(self):
+        pass
 
     def home(self):
         self.pos = 0.0
@@ -63,17 +66,45 @@ class ZaberAxis:
             raise SystemExit("no X-LSM150 found on %s (found: %s)" % (port, [d.name for d in devs]))
         self.dev = named[0]
         self.ax = self.dev.get_axis(1)
-        print("found %s, serial %s, firmware %s" % (self.dev.name, self.dev.serial_number, self.dev.firmware_version))
+        fw = self.dev.firmware_version
+        print("found %s, serial %s, firmware %s" % (self.dev.name, self.dev.serial_number, fw))
+        # A speed and an acceleration with each move need firmware 7.25 or later ("Introduced in 7.25", Zaber's ASCII
+        # protocol manual, as the base branch's shop/rubber-duck-dec18.md section 7 read it on Dec 19). A used stage
+        # may be older: then set the maxspeed and accel settings before the moves instead, and put them back at the end.
+        self.per_move = (fw.major, fw.minor) >= (7, 25)
+        self.units = {"maxspeed": self.U.VELOCITY_MILLIMETRES_PER_SECOND,
+                      "accel": self.U.ACCELERATION_MILLIMETRES_PER_SECOND_SQUARED}
+        self.saved, self.now = {}, {}
+        if not self.per_move:
+            self.saved = {k: self.ax.settings.get(k, u) for k, u in self.units.items()}
+            print("firmware below 7.25: speed and accel go through the maxspeed and accel settings (was %s); "
+                  "they are put back at the end" % ", ".join("%s %g" % kv for kv in self.saved.items()))
 
     def home(self):
         self.ax.home()
 
+    def _set(self, k, v):
+        if self.now.get(k) != v:
+            self.ax.settings.set(k, v, self.units[k])
+            self.now[k] = v
+
     def move_absolute(self, mm, speed, accel):
         U = self.U
-        kw = dict(velocity=speed, velocity_unit=U.VELOCITY_MILLIMETRES_PER_SECOND)
+        if self.per_move:
+            kw = dict(velocity=speed, velocity_unit=U.VELOCITY_MILLIMETRES_PER_SECOND)
+            if accel > 0:
+                kw.update(acceleration=accel, acceleration_unit=U.ACCELERATION_MILLIMETRES_PER_SECOND_SQUARED)
+            self.ax.move_absolute(mm, U.LENGTH_MILLIMETRES, wait_until_idle=True, **kw)
+            return
+        self._set("maxspeed", speed)
         if accel > 0:
-            kw.update(acceleration=accel, acceleration_unit=U.ACCELERATION_MILLIMETRES_PER_SECOND_SQUARED)
-        self.ax.move_absolute(mm, U.LENGTH_MILLIMETRES, wait_until_idle=True, **kw)
+            self._set("accel", accel)
+        self.ax.move_absolute(mm, U.LENGTH_MILLIMETRES, wait_until_idle=True)
+
+    def restore(self):
+        """Put back the speed and accel settings changed on firmware below 7.25."""
+        for k, v in self.saved.items():
+            self.ax.settings.set(k, v, self.units[k])
 
     def get_position(self):
         return self.ax.get_position(self.U.LENGTH_MILLIMETRES)
@@ -109,6 +140,7 @@ def main():
     if not a.run and a.park is None:
         ap.error("give --run (T1), or --park X (T1b)")
     ax = SimAxis() if a.sim else ZaberAxis(a.port)
+    atexit.register(ax.restore)              # also after a fault, a q or Ctrl-C
     if a.park is not None:
         assert 1.0 <= a.park + OFFSET <= TRAVEL - 1.0, a.park
         ax.home()

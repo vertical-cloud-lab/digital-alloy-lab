@@ -114,7 +114,7 @@ Pass: sigma <= 0.5 um, or, for a 1 um indicator, every read on two adjacent digi
 
 ![T2: home edge and stroke current](t2.png)
 
-| run | strokes | alarms | worst home edge (mm) | current rise | 3000 strokes | no alarm | edge <= 0.05 mm | rise <= 20 % |
+| run | strokes | alarms | worst home edge (mm) | current rise | 3000 strokes | no alarm | edge <= 0.1 mm | rise <= 20 % |
 |---|---:|---:|---:|---:|---|---|---|---|
 | SYN-T2 | 3000 | 0 | 0.013 | +8.1 % | PASS | PASS | PASS | PASS |
 

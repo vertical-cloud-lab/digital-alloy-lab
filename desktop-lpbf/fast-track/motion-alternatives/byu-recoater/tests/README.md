@@ -112,6 +112,12 @@ powder. **Equipment:** as above, plus the stage and its controller: the BYU modu
 - [ ] Settle 30 min with the stage powered.
 - [ ] Start: Zaber `python zaber_bench.py --port COM5 --run zaber-26 --operator XY`; BYU `t1 byu-40` (40/104 mm/s) or
       `t1 byu-26 26 26` at the Pico prompt. Each runs 50 warm-up strokes, park to park (x -64.0 to +76.5).
+      `zaber_bench.py` prints the stage's firmware. Below 7.25 a move can't carry its own speed, so it sets the
+      stage's `maxspeed` and `accel` settings instead and puts them back at the end (the base branch's
+      `shop/rubber-duck-dec18.md`, section 7, found this).
+- [ ] The Zaber's acceptance on route B (the same rubber-duck, section 7, step 5) runs point C only
+      (`--points C`). `analyze.py` then shows the Zaber's T1 as incomplete, not failed: only a measured point
+      outside its marks fails it. Route C's comparison needs all five points.
 - [ ] At each point's prompt: set the stand on its mark, place the master, read it 3 times (retract, release, wait
       2 s, read, type), remove the master.
 - [ ] 20 strokes. The program moves from the left park to the point at the spread speed (approached from the left),
@@ -417,7 +423,7 @@ Fill it from `report/report.md` (its last section builds the same table) on Tue 
 | [`data/t3_seal.csv`](data/t3_seal.csv) | one row per 30 s: run (`blank`, `still`, `turning`), shaft rpm, `t_s`, pot pressure (mbar gauge), pot volume (L) |
 | [`analyze.py`](analyze.py) | `python analyze.py` writes `report/report.md` and charts: each mark PASS or FAIL, and the decision table. numpy and matplotlib only. It removes only each point's mean (and the master, for heights) |
 | [`bench_stroke.py`](bench_stroke.py) | MicroPython for the Pico 2 (or RP2040): step and direction into the CL42T with trapezoidal moves, homing on the inductive switch, T1's stop-and-read, T2's loop, T3's `every`. Pins, lead, steps/rev and speeds at the top; `help` lists the commands |
-| [`zaber_bench.py`](zaber_bench.py) | T1 on the Zaber from a PC (`pip install zaber-motion`), 26 mm/s at most; logs the stage's position after each stop; `--sim` runs it without the stage |
+| [`zaber_bench.py`](zaber_bench.py) | T1 on the Zaber from a PC (`pip install zaber-motion`), 26 mm/s at most, on any firmware (below 7.25 through the speed settings, put back at the end); logs the stage's position after each stop; `--sim` runs it without the stage |
 | [`example/`](example/) | **synthetic** data from `make_example.py` and the report it gives ([`example/report.md`](example/report.md)). Its run B misses the 1000 ppm mark on purpose, to show a FAIL |
 
 The BYU stage's motor turns the screw through a 1:1 GT2 belt outside the wall, so the screw's lead and the CL42T's

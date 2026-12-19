@@ -664,9 +664,10 @@ def main(argv):
     order = {r: i for i, r in enumerate(runs)}          # runs.csv's row order: a later run redoes an earlier one
 
     def clean_t1(stage, speeds):
-        """The clean T1 at each required spread speed: every point present with T1_N strokes, judged on the latest
-        run (runs.csv order) that measured it, so a point redone in a later run replaces the first try."""
-        oks = []
+        """The clean T1 at each required spread speed, each point judged on the latest run (runs.csv order) that
+        measured it with T1_N strokes, so a point redone in a later run replaces the first try. Per speed: (True if
+        every point passes, False if any measured point fails, None if none fails but points are missing; missing)."""
+        res = []
         for sp in speeds:
             pts = {}
             for (s_, r), d in sorted(t1.items(), key=lambda kv: order.get(kv[0][1], -1)):
@@ -677,9 +678,20 @@ def main(argv):
                 for q, v in d["points"].items():
                     if v["n"] >= T1_N:
                         pts[q] = v
-            oks.append(all(q in pts for q in T1_POINTS) and all(
-                pts[q]["ok_sigma"] and pts[q]["ok_dev"] and pts[q]["ok_drift"] for q in T1_POINTS))
-        return oks
+            bad = [q for q, v in pts.items() if not (v["ok_sigma"] and v["ok_dev"] and v["ok_drift"])]
+            missing = [q for q in T1_POINTS if q not in pts]
+            res.append((False if bad else (None if missing else True), missing))
+        return res
+
+    def t1_cell(res, speeds):
+        if not res:
+            return "not run"
+        if any(st is False for st, _ in res):
+            return pf(False)
+        if all(st is True for st, _ in res):
+            return pf(True)
+        return "incomplete: " + "; ".join("%g mm/s %s" % (sp, " ".join(m) if m else "done")
+                                           for sp, (st, m) in zip(speeds, res)) + " still to run"
 
     any_t1 = lambda stage: any(s_ == stage and not dose(r) and not runs.get(r, {}).get("baseline") for s_, r in t1)
     byu_t1 = clean_t1("byu", (40.0, 26.0)) if any_t1("byu") else []
@@ -694,13 +706,15 @@ def main(argv):
     seal_ok = all(r["ok"] for r in seal if r["ok"] is not None) if seal else None
     b1b = [d for d in t1b if d["stage"] == "byu"]
     t1b_ok = bool(b1b) and all(d["ok"] for d in b1b)
-    verdict = bool(byu_t1) and all(byu_t1) and t1b_ok and bool(byu_dose) and all(byu_dose) and t2_ok and rep_ok and t3_ok
+    zab_fail = any(st is False for st, _ in zab_t1)
+    verdict = (bool(byu_t1) and all(st is True for st, _ in byu_t1) and t1b_ok and bool(byu_dose) and all(byu_dose)
+               and t2_ok and rep_ok and t3_ok)
     yn = lambda v: "not run" if v is None else pf(v)
     L += ["## Decision sheet", "",
           "| test | BYU stage | Zaber X-LSM150A |", "|---|---|---|",
           "| T0 indicator floor | %s | (same indicator) |" % yn(all(r["ok"] for r in t0) if t0 else None),
           "| T1 blade height, clean (BYU at 40 and 26 mm/s, the Zaber at 26; every point, %d strokes) | %s | %s |" % (
-              T1_N, yn(all(byu_t1) if byu_t1 else None), yn(all(zab_t1) if zab_t1 else None)),
+              T1_N, t1_cell(byu_t1, (40.0, 26.0)), t1_cell(zab_t1, (26.0,))),
           "| T1b arm and breakaway (release, tip, vibration, re-seat) | %s | stiffness only |" % yn(
               t1b_ok if b1b else None),
           "| T1b dosing run: T1's marks at C with a dose before each stroke | %s | - |" % yn(
@@ -718,10 +732,10 @@ def main(argv):
           "keep the Zaber.", "",
           "**From these data: %s**" % (
               "the Zaber failed its own T1: open its return whatever the BYU result (README, decision sheet)."
-              if zab_t1 and not all(zab_t1) else
+              if zab_fail else
               "the BYU stage passes every gate: return the Zaber." if verdict else
               "the BYU stage has not passed every gate: keep the Zaber."), ""]
-    if zab_t1 and not all(zab_t1):
+    if zab_fail:
         L += ["FT-1 then needs the BYU stage (route C's dates) or the X-LSM150B on a requisition.", ""]
     with open(os.path.join(out, "report.md"), "w") as f:
         f.write("\n".join(L))
