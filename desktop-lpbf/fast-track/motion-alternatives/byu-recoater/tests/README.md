@@ -378,8 +378,9 @@ Fill it from `report/report.md` (its last section builds the same table) on Tue 
 | T0 indicator floor | | (same indicator) |
 | T1, clean (40/104 and 26/26 for BYU; 26/26 for the Zaber) | | |
 | T1b, release, tip, vibration, re-seat (stiffness recorded) | | stiffness only |
+| T1b dosing runs: on the bench (Jan 8, before and after 3,000 doses) and on the stage (Jan 13) | | - |
 | T2, 3,000 strokes (AlSi10Mg or surrogate: say which) | | not run |
-| T1 after T2, heights moved ≤ 5 µm | | not run |
+| Heights moved ≤ 5 µm: T1 after T2, and the bench seat after 3,000 doses | | not run |
 | T3, B (and C) against A | | (optional) |
 | Seal check (proposed mark) | | - |
 
@@ -393,6 +394,8 @@ Fill it from `report/report.md` (its last section builds the same table) on Tue 
   - A fail there turns route B into route C: order the BYU parts that day, with the refund making room under the
     cap ([`../out/cost.md`](../out/cost.md)), and run these dates with the BYU stage as FT-1's only recoater.
 - **If T2 ran on the surrogate:** return only once the short AlSi10Mg run in FT-1 is clean (by about Mon Jan 25).
+- **If the early seat check fails on Fri Jan 8:** stop the BYU route that day and keep the Zaber; the rest of the
+  shop hours go back to the plan.
 - **If any BYU test is late or unclear:** keep the Zaber. It is the hedge.
 
 ## Data and programs
