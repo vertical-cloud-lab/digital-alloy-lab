@@ -109,10 +109,10 @@ From [`tests/README.md`](tests/README.md), which has the steps as a checklist. E
 | T3, the box with the module (B) against FT-0's purge (A) | to 1000 ppm O₂: ≤ A + 1 min and ≤ 1.3 A; idle floor ≤ A + 50 ppm and < 500 ppm; O₂ rise in a 30 min hold ≤ 1.5 times A's; water at the end of the purge no higher than A's within the sensor's resolution |
 | Seal check (proposed) | the turning shaft's seal leaks ≤ 0.02 mbar·L/s more than a blank flange |
 
-**Rule (route C):** return the Zaber only if the BYU stage passes T1, T1b, T2 (with T1 after it) and T3 by Tue Jan 19.
-Sterling decides and opens the eBay return on Wed Jan 20, and any return on the stage by Fri Jan 22 at the latest.
-If the Zaber fails its own T1, return it whatever the BYU result. If a BYU test is late or unclear, keep the Zaber. On route B the same marks decide whether the BYU stage
-replaces the X-LSM150B upgrade.
+**Rule (route C):** return the Zaber only if the BYU stage passes T1, T1b, T2 (with T1 after it) and T3 by Tue Jan
+19. Sterling decides and opens the eBay return on Wed Jan 20, and any return on the stage by Fri Jan 22 at the
+latest. If the Zaber fails its own T1, return it whatever the BYU result. If a BYU test is late or unclear, keep the
+Zaber. On route B the same marks decide whether the BYU stage replaces the X-LSM150B upgrade.
 
 ## Dates
 
