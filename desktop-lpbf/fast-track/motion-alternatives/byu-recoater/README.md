@@ -20,7 +20,7 @@ Jan 20.
 - **The money doesn't work the way the brief expected:**
   - The BYU parts come to $1,561 with tax and shipping. A Zaber return brings back only $873-1,172, because the
     import fee and the return shipping stay spent.
-  - The base plan itself has only $787 of headroom today (base branch 83b7c326, Dec 19).
+  - The base plan itself has only $787 of headroom today (base branch 5e5e60ac, Dec 19).
   - So holding both through January is $930 over the cap, and stays over if the BYU stage fails. A pass and a
     return leave between $56 over and $243 under, not about $1,300 of headroom.
   - The remedies (brass fittings for the purge branch, the shop's 6061 and screws, a beam coupling, ME Orders) find
@@ -282,7 +282,7 @@ the no-brushes rule for FT-1 whichever stage carries it. It belongs to the hoppe
 
 From [`bom.csv`](bom.csv) and [`cost.py`](cost.py) → [`out/cost.md`](out/cost.md). It reads the base branch's
 `budget-35k` without changing it, and the cap check (`bom-full/check.py --cap`) still passes on the base branch as it
-is now (83b7c326, Dec 19): $34,213 now, $787 of headroom.
+is now (5e5e60ac, Dec 19): $34,213 now, $787 of headroom.
 
 All but two of the BOM's 39 lines have a price:
 - 31 from the vendors' pages. Four of these have an estimated part: a pulley, a cut length, a bar size, or

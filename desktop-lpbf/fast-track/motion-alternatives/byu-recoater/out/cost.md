@@ -1,6 +1,6 @@
 # Cost: the BYU-built recoater against the $35,000 cap
 
-Written by [`../cost.py`](../cost.py) from [`../bom.csv`](../bom.csv) and the base branch's `budget-35k` (commit 83b7c326). `budget-35k` is unchanged; its cap check passes as it stands. Prices are before tax unless marked; tax is Provo's 7.45 % on card and eBay buys (ME Orders and POs are exempt but take until about Jan 4).
+Written by [`../cost.py`](../cost.py) from [`../bom.csv`](../bom.csv) and the base branch's `budget-35k` (commit 5e5e60ac). `budget-35k` is unchanged; its cap check passes as it stands. Prices are before tax unless marked; tax is Provo's 7.45 % on card and eBay buys (ME Orders and POs are exempt but take until about Jan 4).
 
 ## The BOM
 

@@ -484,7 +484,7 @@ full answer is in [`byu-recoater/README.md`](byu-recoater/README.md).
   passes. The swap is an option for Sterling.
   - The BYU parts come to $1,561 with tax and shipping, and a Zaber return brings back only $873-1,172 of the
     $1,390 the stage cost.
-  - The base plan has $787 of headroom today (base branch 83b7c326, the same as bab8a046 and 0605bf17).
+  - The base plan has $787 of headroom today (base branch 5e5e60ac, the same as 83b7c326, bab8a046 and 0605bf17).
   - Holding both through January is $930 over the cap. A pass and a return leave between $56 over and $243
     under, not about $1,300 of headroom.
   - The listed remedies find about $500, mostly estimates, which still leaves January $432 over (venting the
