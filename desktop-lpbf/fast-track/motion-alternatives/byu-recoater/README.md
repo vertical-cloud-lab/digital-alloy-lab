@@ -13,8 +13,9 @@ the tests turn the estimates into measurements.
 **Zaber now and custom later.** Keep the used Zaber for first coupons, and build the BYU stage after them as the
 upgrade in place of the base plan's $3,004 X-LSM150B (route B in [Cost](#cost-and-the-35000-cap)). The January
 bake-off below (route C) doesn't fit under the cap. It would need about $930 of room by Mon Dec 21; the remedies
-here find about $600, and the other $330 or so would have to come out of the base plan's now list. If Sterling finds that room,
-the Zaber goes back only if the BYU stage passes T1, T1b, T2 and T3 by Tue Jan 19, and he decides on Wed Jan 20.
+here find about $600, and the other $330 or so would have to come out of the base plan's now list. If Sterling finds
+that room, the Zaber goes back only if the BYU stage passes T1, T1b, T2 and T3 by Tue Jan 19, and he decides on Wed
+Jan 20.
 
 - **The money doesn't work the way the brief expected:**
   - The BYU parts come to $1,561 with tax and shipping. A Zaber return brings back only $873-1,172, because the
@@ -322,8 +323,8 @@ scenario, with the refund and tax arithmetic, is in [`out/cost.md`](out/cost.md)
     contacts; the pins are now hardened 52100 for that. T1b's dosing run and T2's dosing strokes measure both. If the
     dosing run fails, the fixes are a slower vibrator (if the hopper still doses) or a bolted arm, whose crash force
     then rests on the CL42T's position-error alarm.
-  - T1b measures all of it. If the seat slips while spreading, a 14 mm seat radius on a larger foot gives 3.4-5.3 N, or 5.3-8.9 N with
-    the magnets at full pull (model): a new foot and mount block, about 2-3 h in the shop.
+  - T1b measures all of it. If the seat slips while spreading, a 14 mm seat radius on a larger foot gives 3.4-5.3 N,
+    or 5.3-8.9 N with the magnets at full pull (model): a new foot and mount block, about 2-3 h in the shop.
 - **The screw kit's journals are unknown** until it arrives. The CAD adapts (`SCREW_EXTRA`), but the drawings of
   MK-40, MK-42b and MK-42d wait for the measurement.
 - **The ten new M5 holes in MK-01:** checked against the deck's DXF (`flat/out/dxf/MK-01.dxf` on the base branch).

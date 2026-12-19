@@ -207,14 +207,17 @@ drawn, as they will be in FT-1: at 2.5-4 N of release, either can pull the arm o
 
 **Time:** 1 h on the BYU stage with the dosing run, 15 min on the Zaber (estimate).
 **If it fails:** thinner 304 shims under the magnets close the gap and raise the pull. That raises the tipping
-margin a lot and the release along x only a little (model). Change them and rerun T1b (15 min). A release under 2 N,
+margin a lot and the release along x only a little (model). Change them and rerun T1b (15 min). A release under 2 N
 needs a larger seat: a 14 mm radius gives 3.4-5.3 N, or 5.3-8.9 N with the magnets at full pull (model). That is a
 new foot (MK-46) and mount block, about 2-3 h of shop time. A re-seat out of the mark: clean the balls and pins, check
-the pins are pressed home, rerun. **A dosing run out of T1's marks** can't be fixed by pull or seat size (model: even
-300 N holds only 5.6-11 N at the motor). Try the vibrator at a lower voltage, if the hopper still doses (its force
-falls with the speed squared). Otherwise bolt the foot down (M4 screws up through the magnets' stud holes into the foot,
-tapped for them) and give up the breakaway: a hard hit then peaks at about 36 N, but the motor pushes on until the CL42T's position-error alarm
-trips, so that limit must be set tight and tested. Either way it's a redesign, so keep the Zaber.
+the pins are pressed home, rerun.
+
+**A dosing run out of T1's marks** can't be fixed by pull or seat size (model: even 300 N holds only 5.6-11 N at the
+motor). Try the vibrator at a lower voltage and rerun, if the hopper still doses (its force falls with the speed
+squared). Otherwise give up the breakaway: a new arm (MK-46) with a flat foot bolted to the carriage, about 3 h in
+the shop (estimate; bolting the present foot down would crush the balls into the pins). A hard hit then peaks at
+about 36 N, but the motor pushes on until the CL42T's position-error alarm trips, so that limit must be set tight
+and tested. A bolted arm is a redesign: keep the Zaber.
 
 ## T2: endurance in powder (BYU stage only)
 
