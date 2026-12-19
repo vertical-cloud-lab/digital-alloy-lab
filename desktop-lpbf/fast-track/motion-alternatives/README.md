@@ -453,7 +453,8 @@ full answer is in [`byu-recoater/README.md`](byu-recoater/README.md).
 - **Pass marks** ([`byu-recoater/tests/README.md`](byu-recoater/tests/README.md)):
   - **T1**, at every point: sigma ≤ 1.5 µm; every stroke within ±5 µm of the mean; no drift over 2 µm.
   - **T1b**, the BYU arm: the breakaway lets go at 2-20 N along x, holds 2 N pulled down and 30 s of the hopper's
-    vibration (≤ 5 µm), and re-seats within ±5 µm; T1 at point C with a dose before each stroke passes T1's marks.
+    vibration (≤ 5 µm), and re-seats within ±5 µm; T1 at point C with a dose before each stroke passes T1's marks;
+    and on the bench, 20 doses read at the blade pass T1's marks before and after 3,000 more, moving ≤ 5 µm.
   - **T2**, 3,000 strokes in powder:
     - no alarm;
     - home within ±0.05 mm;
