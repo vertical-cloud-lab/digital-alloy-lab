@@ -55,6 +55,7 @@ What that gives over a 20 mm build (667 layers), with the BYU piston's step erro
 | vibration during the strike-off (motor ripple; the hopper's vibrator is braked before the plate) | 0.10-0.30 | 0.10-0.30 | estimate; config.py: the vibrator is off by the time the cord reaches the plate |
 | thermal drift between two strokes (box air steady to 0.1 K a minute) | 0.02-0.05 | 0.02-0.05 | model: the BYU and X-LSM stacks' µm/K (the Thermal note below; thermal()) x 0.01-0.02 K between strokes |
 | **root sum of squares** | **0.7-1.8** | **0.7-2.4** | |
+| root sum of squares without the arm (the clean bench, T1) | 0.4-1.3 | 0.5-1.6 | no powder, so no drag on the blade |
 
 - Both stages carry the same hopper, but not the same arm, and the arm's share (the scatter of the powder's push
   times the arm's compliance at the blade) is as large as the guide's. On the X-LSM the hopper hangs from a 121 mm

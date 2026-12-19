@@ -240,6 +240,10 @@ def main():
             tot["zab"][i] += z[i] ** 2
     w(f"| **root sum of squares** | **{math.sqrt(tot['byu'][0]):.1f}-{math.sqrt(tot['byu'][1]):.1f}** | "
       f"**{math.sqrt(tot['zab'][0]):.1f}-{math.sqrt(tot['zab'][1]):.1f}** | |")
+    bench = {k: [math.sqrt(sum(c[j][i] ** 2 for c in CONTRIB if c[0] != "arm")) for i in (0, 1)]
+             for k, j in (("byu", 2), ("zab", 3))}
+    w(f"| root sum of squares without the arm (the clean bench, T1) | {bench['byu'][0]:.1f}-{bench['byu'][1]:.1f} | "
+      f"{bench['zab'][0]:.1f}-{bench['zab'][1]:.1f} | no powder, so no drag on the blade |")
     w("")
     w("- Both stages carry the same hopper, but not the same arm, and the arm's share (the scatter of the powder's push")
     w("  times the arm's compliance at the blade) is as large as the guide's. On the X-LSM the hopper hangs from a 121 mm")

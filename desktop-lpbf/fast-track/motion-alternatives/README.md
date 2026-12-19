@@ -447,7 +447,7 @@ full answer is in [`byu-recoater/README.md`](byu-recoater/README.md).
   - Fit: it fits in the X-LSM150B's place with 0 clashes on both beds
     ([`byu-recoater/out/fit_check.md`](byu-recoater/out/fit_check.md)).
 - **Precision (model):** predicted blade-height scatter in FT-1 of 0.7-1.8 µm (one sigma) for the BYU stage
-  against 0.7-2.4 µm for the X-LSM150A, and 0.4-1.3 µm against 0.5-1.7 µm on the clean bench. The difference in
+  against 0.7-2.4 µm for the X-LSM150A, and 0.4-1.3 µm against 0.5-1.6 µm on the clean bench. The difference in
   FT-1 is the arm: CalculiX gives the BYU arm and its seat 10.2-12.2 µm/N at the blade, against 11.0-16.8 µm/N for
   the hopper on the X-LSM's upright with its carriage rigid. Not counted: the BYU seat's re-seat after each dose.
   T1 measures both stages the same way, and T1b measures each arm and the re-seat.

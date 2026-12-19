@@ -34,7 +34,7 @@ Jan 20.
   Jan 4-5) are its acceptance test before the window closes about Jan 29. If it fails, it goes back. The
   indicator for it (the iGaging 35-A67-25 on the shop's stand, $129 with tax) is needed on either route.
 - **Route B's risk is the Zaber's own T1.**
-  - On a clean bench (no powder, so without the arm's share), the model gives the used Zaber 0.5-1.7 µm of scatter
+  - On a clean bench (no powder, so without the arm's share), the model gives the used Zaber 0.5-1.6 µm of scatter
     and the BYU stage 0.4-1.3 µm, against the 1.5 µm mark ([`out/requirements.md`](out/requirements.md) §1). So
     the Zaber could fail.
   - If it does, it goes back, and the BYU stage is built in January on route C's dates with the refund paying for
@@ -45,7 +45,7 @@ Jan 20.
 - **On paper the BYU stage is a little more precise than the Zaber, because its arm is stiffer.**
   - Predicted blade-height scatter in FT-1: 0.7-1.8 µm (one sigma) for the BYU stage, against 0.7-2.4 µm for the
     X-LSM150A ([`out/requirements.md`](out/requirements.md) §1, model). On the clean bench: 0.4-1.3 µm and
-    0.5-1.7 µm.
+    0.5-1.6 µm.
   - Much of it is the arm and the powder's push on the blade. CalculiX, by the base FE's method, gives the BYU arm
     and its seat 10.2-12.2 µm/N of lift at the blade (Ø40-T3), against 11.0-16.8 µm/N for the hopper on the
     X-LSM's upright with its carriage taken rigid ([`out/arm_fe.md`](out/arm_fe.md), model). The seat's contacts
