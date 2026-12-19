@@ -20,7 +20,7 @@ order numbers or card details here):
 | G5 | Dec 18 | Alpha Omega Series 3000 trace O2 analyzer, used | eBay (Surplus Asset Holdings) | about $660 | Dec 23-30 (vendor estimate) | Jan 7: FT-0 (the purge on Jan 12-13) |
 | L4 | Dec 18 | LINOS F-Theta-Ronar 4401-288-000-20 f-theta lens, f = 254 mm, used | eBay (Maverick Industrial Sales) | about $555 | Dec 22-28 (vendor estimate) | Dec 28: S1 |
 | L9 | Dec 18 | Kentek TRAP-IT ABD-2CNP water-cooled beam dump, 2 in. target, 1 kW, 10 mm OD water tube | Kentek | about $420 | ships in 2 days (vendor); about Dec 28-31 by ground from New Hampshire (estimate) | Jan 4: S2 (full power into the dump about Jan 13) |
-| A30 | Dec 18 | Scan controller board (issue 551), rev A, 5 assembled: Standard PCBA, top side, Confirm Parts Placement on | JLCPCB | about $580 | about 10-12 working days (vendor estimate) | Jan 12: the board's bench gate (Jan 12); S1's scanner checks |
+| A30 | Dec 18 | Scan controller board (issue 551), rev A, 5 assembled: Standard PCBA, top side, Confirm Parts Placement on | JLCPCB | about $580 | about 10-12 working days (vendor estimate) | Jan 12: the board's bench gate; S1's scanner checks (Jan 11-12) |
 | | | **all seven** | | **about $7,110** + about $120 due on delivery | | |
 
 - **Spent: about $7,110**, plus about $120 of import fee on the used

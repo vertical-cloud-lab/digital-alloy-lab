@@ -13,60 +13,90 @@ the tables give each sum to the dollar.
 
 ## The answer
 
-- **Now: about $35,000 of hardware ($34,951), with tax and shipping where known.** That leaves $49 under the cap.
+- **Bought on Fri Dec 18: seven orders, about $7,000 ($7,110) paid, shipping and tax included**
+  ([below](#bought-on-dec-18), [`bought.csv`](bought.csv)). Another $120 or so of import fee is due when the used
+  Zaber is delivered. **Left to buy now: about $27,000 ($27,131)**, with its tax and known shipping.
+- **Now: about $34,500 of hardware ($34,361), with tax and shipping where known.** That leaves $639 under the cap.
   It buys a working FT-1 with two beds: the Ø40 bed for first tracks and first coupons, then the T3 bed for three
   sub-size ASTM E8 tensile bars a build ([`t3.md`](t3.md), Sterling's question of 07:52 UTC). With them come:
-  - the used laser, scan head, lens and scan card;
+  - the used laser, scan head and lens;
   - the sealed Class 1 box and its interlocks, eyewear, the room O₂ monitor and the beam dump;
   - the 86 L/min gas line;
   - the control cabinet;
   - a used Zaber recoater and a BYU-built screw piston;
-  - the scan controller board and its enclosure (issue 551), in place of a Windows PC.
+  - the scan controller board and its enclosure (issue 551), in place of a Windows PC and the RTC4 card;
+  - a chiller with a booster pump, for the laser, the scan head and the dump in series.
+- **Dec 19, Sterling's follow-up: the now total fell by $590, from $34,951.**
+  - **Cheaper:**
+    - The laser was about $2,190 paid, against $2,880 planned with freight and tax ($689 less). It's $2,099.99 now,
+      not $2,399.99, and came by UPS, not LTL freight.
+    - The RTC4 card (L5b) wasn't bought, which takes $439 off now. It waits with C1's PC as the fallback, used only if
+      the scan controller board misses its Jan 12 bench gate.
+  - **Dearer:**
+    - The chiller with its booster costs $532 more than the CW-6000DN ([`../cooling/series.md`](../cooling/series.md)).
+    - The Kentek dump with its diverging lens costs $93 more than the EKSMA with its banjos.
+    - The other five buys came to $87 less, net, than planned.
+- **Beam dump (L9): Kentek's TRAP-IT ABD-2CNP**, bought Dec 18 in place of EKSMA's 990-0820 (out of stock).
+  - The Kentek takes under 150 W/cm², so at 400 W the beam must be at least about 19 mm across on its target (26 mm
+    at 1/e²).
+  - Inside the box the f-theta's beam is never wider than about 2.8 mm. So the power check puts a −12 mm V-coated
+    lens (A35, $145) on the dump's stand, spreading the beam to 24-32 mm
+    ([`../README.md`](../README.md) §3.2, item 4).
+  - EKSMA's banjos, bolts, washers, spacers, 1/4 in. hose and reducer drop out. AutomationDirect's 10 mm push-to-connect
+    fittings (A33) and Parker barbs (A34) take the Kentek's 10 mm tubes into the 3/8 in. lines.
+  - The copper cone dump stays a recorded fallback only.
+- **Chiller (L10): a CW-5300DH with a Procon booster, about $2,000 ($1,731),** through ME Orders on Mon Jan 4.
+  - Every 120 V chiller in US stock had either too weak a pump or too high a current. The CW-6000DN draws up to
+    16.3 A, over the 16 A a 20 A circuit carries, and isn't in stock. The CW-5200s and CW-5300DHs make only 1.0-1.6
+    bar.
+  - So a stainless rotary-vane booster behind a 3.1 bar relief does the work. The laser, the head and the dump run in
+    series at about 4.2 L/min, with 3.0 bar at the laser's inlet.
+  - Two more parts come with it: a needle valve across the scan head, whose Ø6 mm push-ins are the line's
+    bottleneck, and a 0.5 gpm flow switch in the laser's interlock.
+  - [Cooling](#cooling-a-chiller-now-the-loop-later-and-not-once-through) and
+    [`../cooling/series.md`](../cooling/series.md) have the search, the pump curves and the 208 V answer.
 - **Scan path without Windows (issue 551, [`../control/scan-controller/`](../control/scan-controller/README.md)):**
-  - **Board (A30):** 5 boards assembled by JLCPCB, $552.69 delivered: $387.50 for the boards, the parts and the
-    assembly, $29.57 of UPS shipping and JLC's 35 % tariff. It is an estimate built from live reads: JLC's checkout
-    total needs a sign-in. The board is the PCB form of issue 549's Pico 2 XY2-100 controller.
+  - **Board (A30):** 5 boards assembled by JLCPCB, bought Dec 18 for about $580: about $390 for the boards, the parts
+    and the assembly, and about $190 of UPS DDP shipping, duties and fees. Due about Jan 4-7, ahead of the Jan 12
+    bench gate. The board is the PCB form of issue 549's Pico 2 XY2-100 controller.
   - **Enclosure (A31):** a Hammond 1590D die-cast aluminum box with a hood, EMC glands and a ground stud: $97.93
     ($77.44 quoted, $20.49 estimated). BYU cuts its openings and bends the hood (labor).
-  - **Windows PC (C1):** moves to later, as in issue 549's plan. The refurbished OptiPlex ($415) or CAEDM's PC ($0)
-    is bought only if the controller misses its Jan 12 bench gate. The RTC4 card stays on the now list as the
-    fallback.
-  - **Effect:** now rises by $207, from $34,746, and later by $415. If headroom is needed, 2 assembled boards and 3
-    bare ones in place of 5 assembled save about $140 (estimate). [`t3.md`](t3.md)'s tables were computed before
-    these rows; each of its `now` totals is $207 higher with them.
+  - **Windows PC (C1) and RTC4 card (L5b):** both later, bought only if the board misses its Jan 12 bench gate: the
+    refurbished OptiPlex ($415) or CAEDM's PC ($0), and a used RTC4 found then (Dec 11's listing was $400 + $8.80).
 - **Two corrections to PR 547's plan** ([`t3.md`](t3.md#the-answer)):
   - FT-1's gas line was missing from `now`. G3b's argon main valve, bulkheads, tee and check valve serve either bed:
     about $1,000 ($1,130).
   - An outside shop's wire EDM is a purchase, not shop time ($800). Xometry's T3 block, bore included ($257),
     replaces it.
 
-  The Ø40-only plan, corrected, is about $33,500 ($33,498 with the scan controller board).
-- **Later: about $25,000 more** ($24,946), for about $59,000 of hardware in the eventual machine. That's:
+  [`t3.md`](t3.md)'s totals were computed on Dec 17, before the scan controller board and the Dec 18 buys.
+- **Later: about $25,500 more** ($25,346), for about $59,500 ($59,669) of hardware in the eventual machine. That's:
   - the monitoring and the chilled-water loop;
   - the two new Zaber stages and a glovebox;
+  - the RTC4 card and a PC, if the board misses its gate;
   - the safety items EHS hasn't asked for yet.
 
   About $5,000 more is needed only if an owned item fails its check (the vacuum above all).
-  - **That one breaks the cap:** if the Nilfisk fails, buying the vacuum ($3,190) puts the now total about $3,000
-    over ($3,143). Moving the T3 bed's lines back to `later` saves about $1,500, which still leaves about $1,500 over
-    ($1,688).
+  - **That one breaks the cap:** if the Nilfisk fails, buying the vacuum ($3,190) puts the now total about $2,500
+    over ($2,551). Moving the T3 bed's lines back to `later` saves about $1,500, which still leaves about $1,000 over
+    ($1,096).
     [`t3.md`](t3.md#the-nilfisk-check-decides-more-than-the-t3-bed)'s offsets would have to cover the rest:
-    - an existing bench;
-    - 2 assembled scan controller boards in place of 5 (about $140);
-    - a BYU-built cabinet enclosure;
-    - the tax exemption.
+    - an existing bench ($769);
+    - a BYU-built cabinet enclosure ($172-292);
+    - buying on ME Orders rather than the card (only about $39 of tax is left to save).
 
-    **So read the Nilfisk's nameplate before ordering.**
-- **Before: about $62,000** of hardware in the order rows ($62,054, now with the outside EDM counted), or about $59,500
-  in `bom-full`'s shop route. **BYU's own shop time, about $9,500, is labor and sits outside the cap** in every figure
+    Two of the Dec 17 offsets are gone: the scan controller boards are bought, and so is the dump. **So read the
+    Nilfisk's nameplate before ordering.**
+- **Before: about $62,000** of hardware in the order rows ($61,754, with the laser at $2,099.99), or about $59,500 in
+  `bom-full`'s shop route. **BYU's own shop time, about $9,500, is labor and sits outside the cap** in every figure
   here.
 - **The second cylinder needs EHS:** the T3 bed's two-cylinder header (G2b) and second cylinder wait in the now
   budget until the College industrial hygienist clears a second cylinder on a manifold
   ([below](#kept-what-a-safety-review-requires)). If the answer is no, the T3 bed goes back to `later`.
 - **BYU-built** (Sterling's follow-up of 06:35 UTC, [below](#byu-built-options)): nothing on the now list changes.
   Building the glovebox, the cylinder stand and the lights later takes about $3,500-4,000 off the later list, for
-  17-34 hours of BYU labor. The bench, the beam dump and the machine's sealed box stay bought. The control cabinet's
-  enclosure (about $200) and an existing bench ($769) are now-list options if headroom is needed.
+  17-34 hours of BYU labor. The bench, the beam dump (now Kentek's) and the machine's sealed box stay bought. The
+  control cabinet's enclosure (about $200) and an existing bench ($769) are now-list options if headroom is needed.
 - **Nothing a safety review requires is cut** ([below](#kept-what-a-safety-review-requires)). The Class D stays: it's
   the room's own Amerex B570.
 - **What gets it there,** in dollars (ranked by dollars per unit of risk [below](#the-cut-plan-ranked-by-dollars-saved-per-unit-of-risk)):
@@ -75,22 +105,25 @@ the tables give each sum to the dollar.
   - the lab already has the NFPA 484 vacuum, the Class D extinguisher and the respirators: about $4,000;
   - the two Zaber stages become a used Zaber recoater and a BYU-built screw piston: about $4,500;
   - a glove bag in place of the glovebox: about $2,500;
-  - a chiller in place of the chilled-water loop: about $2,500;
+  - a chiller in place of the chilled-water loop: about $1,500 ($1,741);
   - Xometry's T3 block with the bore in its price, in place of an outside shop's wire EDM: $595;
-  - the rest (PSC's wire, a refurbished PC, the cylinder stand, the bump-test kit, eyewash and first aid, and the
-    atomizer's powder storage in place of a new cabinet): about $3,500.
+  - the rest (PSC's wire, the RTC4 card and its PC, the cylinder stand, the bump-test kit, eyewash and first aid, and
+    the atomizer's powder storage in place of a new cabinet): about $4,000.
 
 <!-- BEGIN summary -->
 | | hardware | shop time and services (labor, outside the cap) |
 |---|---:|---:|
 | **Before:** the order rows as they stood (`bom-full/order-rows.csv`, PR 466's mix) | $61,754 | $9,461 |
 | Before, with the Dec 17 reads (McMaster, Digi-Key, in-stock distributors) | $61,913 | |
-| **Now:** bought for the first working FT-1 (the Ø40 and T3 beds) | **$34,323** | |
-| + shipping known but not in the prices | $0 | |
-| + Utah sales tax, 7.45 %, on card and eBay buys ($518; ME Orders and POs are exempt) | $39 | |
+| **Now:** the first working FT-1 (the Ø40 and T3 beds), with the Dec 18 buys at what was paid | **$34,323** | |
+| + shipping known but not in the prices (rows still to buy) | $0 | |
+| + Utah sales tax, 7.45 %, on the card and eBay buys still to make ($518; ME Orders and POs are exempt) | $39 | |
 | **Now, total against the $35,000 cap** | **$34,361** | |
 | Headroom under the cap | $639 | |
-| Now, if tax were charged on everything | $36,341 | |
+| of which bought on Dec 18 ([`bought.csv`](bought.csv); paid, shipping and tax included) | $7,110 | |
+| of which due on delivery (the used Zaber's import fee, estimate) | $120 | |
+| **of which left to buy now**, with its tax and known shipping | **$27,131** | |
+| Now, if tax were charged on everything still to buy | $36,341 | |
 | **Later:** deferred and upgrade rows (with when each is bought, [below](#later-what-waits-and-when)) | **$25,346** | |
 | Later, only if an owned item fails its check (the Nilfisk vacuum, the Class D, the respirators, the powder cabinet) | $4,906 | |
 | Later, if the glovebox, the cylinder stand and the lights are BYU-built ([below](#byu-built-options); estimates) | $21,255-21,745 | |
@@ -98,9 +131,60 @@ the tables give each sum to the dollar.
 <!-- END summary -->
 
 The order list has its own re-mark in [`../shop/order-now.md`](../shop/order-now.md#under-the-35000-cap-issue-544):
-**order now about $15,000, order soon about $12,500, wait about $3,000** (each row's status there), plus about
-$3,500 of made pieces bought outside and build consumables that sit in its sections 5 and 5b. With the T3 bed in
-the now build, order now went up from about $13,500: G1b and all of G3b ([`t3.md`](t3.md#order-now-changes)).
+**order now about $15,500 (the Dec 18 buys among them), order soon about $14,500, wait about $1,500** (each row's
+status there). On top of that come about $3,500 of made pieces bought outside and build consumables, which sit in its
+sections 5 and 5b. Two moves since Dec 17:
+- the chiller and its booster moved from "wait" to "soon", since they go through ME Orders on Jan 4;
+- the RTC4 card left "now".
+
+With the T3 bed in the now build, order now went up from about $13,500: G1b and all of G3b
+([`t3.md`](t3.md#order-now-changes)).
+
+## Bought on Dec 18
+
+Sterling placed seven orders on Fri Dec 18, all on the card. The prices are rounded and include shipping and sales
+tax: Sterling's figures, from [`bought.csv`](bought.csv). `budget.py` lays each over the plan rows it covers and adds
+no more shipping or tax to them. Order numbers and card details stay out of the repo.
+
+<!-- BEGIN bought -->
+| row | bought | item | vendor | paid, shipping and tax included | arrives (vendor's estimate) | needed by |
+|---|---|---|---|---:|---|---|
+| L1 | Dec 18 | IPG YLR-400-SM-EOS (M6860), 400 W single-mode fiber laser, used | OCO Industrial (El Paso) | about $2,190 | late Dec (vendor estimate); UPS, not LTL freight | Dec 28: S1 (laser on the bench Jan 8; full power at S2 about Jan 13) |
+| L3 | Dec 18 | SCANLAB hurrySCAN 25 scan head, used | eBay (CDN Systems) | about $1,435 | Dec 22-26 (vendor estimate) | Dec 28: S1 |
+| M1d | Dec 18 | Zaber X-LSM150A recoater stage, 152.4 mm, used (eBay 257294464067) | eBay (business seller in Israel) | about $1,270 + about $120 due on delivery | Dec 29-30 (vendor estimate); import fee due on delivery | Jan 11: FT-1 |
+| G5 | Dec 18 | Alpha Omega Series 3000 trace O2 analyzer, used | eBay (Surplus Asset Holdings) | about $660 | Dec 23-30 (vendor estimate) | Jan 7: FT-0 (the purge on Jan 12-13) |
+| L4 | Dec 18 | LINOS F-Theta-Ronar 4401-288-000-20 f-theta lens, f = 254 mm, used | eBay (Maverick Industrial Sales) | about $555 | Dec 22-28 (vendor estimate) | Dec 28: S1 |
+| L9 | Dec 18 | Kentek TRAP-IT ABD-2CNP water-cooled beam dump, 2 in. target, 1 kW, 10 mm OD water tube | Kentek | about $420 | ships in 2 days (vendor); about Dec 28-31 by ground from New Hampshire (estimate) | Jan 4: S2 (full power into the dump about Jan 13) |
+| A30 | Dec 18 | Scan controller board (issue 551), rev A, 5 assembled: Standard PCBA, top side, Confirm Parts Placement on | JLCPCB | about $580 | about 10-12 working days (vendor estimate) | Jan 12: the board's bench gate; S1's scanner checks (Jan 11-12) |
+| | | **all seven** | | **about $7,110** + about $120 due on delivery | | |
+<!-- END bought -->
+
+**Against the schedule** ([`../shop/break-plan.md`](../shop/break-plan.md); the parts' need-by dates are
+[`../shop/order_list.py`](../shop/order_list.py)'s):
+- **S1** (parts by Mon Dec 28; the laser, head and optics go on the bench Fri Jan 8; guide-laser and scanner checks Jan
+  11-12):
+  - The head (Dec 22-26) and the lens (Dec 22-28) are on time, the lens just.
+  - The laser's "late Dec" can miss Dec 28 by a few days and still leave a week before the bench work on Jan 8.
+  - The board's Jan 4-7 leaves 5-8 days before its Jan 12 bench gate.
+  - If 350 EB takes in nothing over the break (the order list's bracketed case), whatever lands Dec 22-31 waits for Mon
+    Jan 4, which is still ahead of Jan 8.
+- **S2** (parts by Mon Jan 4; the box and interlocks Jan 11; full power into the dump about Wed Jan 13):
+  - The Kentek ships about Dec 22 and lands about Dec 28-31.
+  - Still to buy for it:
+    - the lens (A35), the 10 mm fittings (A33) and the barbs (A34), through ME Orders on Jan 4 at the latest
+      (in hand about Jan 6-8);
+    - the chiller and its booster, through ME Orders on Jan 4, in hand about Jan 8-12. That leaves a day to build and
+      leak-test the loop before Jan 13. On the card by Tue Dec 29 if it ships as freight
+      ([`../cooling/series.md`](../cooling/series.md#when-its-needed-and-the-latest-order-date)).
+- **FT-0** (parts by Thu Jan 7; the purge and heat Jan 12-13): the trace O₂ analyzer (Dec 23-30) is a week early.
+- **FT-1** (parts by Mon Jan 11):
+  - The used Zaber (Dec 29-30) is about 12 days early. It no longer waits on a Zaber requisition, which had first
+    coupons about Thu Feb 4 ([`../shop/break-plan.md`](../shop/break-plan.md)).
+  - FT-1 now waits on the BYU-built piston (its screw kit lands about Jan 7) and on FT-0's first tracks (about Jan
+    14-15).
+  - **The recoater is a hedge:** PR 484's custom recoater decides by about Jan 20 whether the Zaber goes back, and the
+    30-day return window closes about Jan 29.
+
 
 ## The cut plan, ranked by dollars saved per unit of risk
 

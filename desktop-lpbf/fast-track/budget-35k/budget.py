@@ -514,13 +514,18 @@ def md_summary(t, prow):
         f"| **Before:** the order rows as they stood (`bom-full/order-rows.csv`, PR 466's mix) | "
         f"{usd(t['before_hardware_order_rows'])} | {usd(t['services_order_rows'])} |",
         f"| Before, with the Dec 17 reads (McMaster, Digi-Key, in-stock distributors) | {usd(t['before_hardware_with_dec17_reads'])} | |",
-        f"| **Now:** bought for the first working FT-1 (the Ø40 and T3 beds) | **{usd(t['now_hardware'])}** | |",
-        f"| + shipping known but not in the prices | {usd(t['now_shipping_known'])} | |",
-        f"| + Utah sales tax, 7.45 %, on card and eBay buys ({usd(t['now_taxed_purchases'])}; ME Orders and POs are exempt) "
-        f"| {usd(t['now_sales_tax'])} | |",
+        f"| **Now:** the first working FT-1 (the Ø40 and T3 beds), with the Dec 18 buys at what was paid | "
+        f"**{usd(t['now_hardware'])}** | |",
+        f"| + shipping known but not in the prices (rows still to buy) | {usd(t['now_shipping_known'])} | |",
+        f"| + Utah sales tax, 7.45 %, on the card and eBay buys still to make ({usd(t['now_taxed_purchases'])}; ME Orders "
+        f"and POs are exempt) | {usd(t['now_sales_tax'])} | |",
         f"| **Now, total against the $35,000 cap** | **{usd(t['now_total'])}** | |",
         f"| Headroom under the cap | {usd(t['headroom'])} | |",
-        f"| Now, if tax were charged on everything | {usd(t['now_total_if_tax_on_everything'])} | |",
+        f"| of which bought on Dec 18 ([`bought.csv`](bought.csv); paid, shipping and tax included) | "
+        f"{usd(t['bought_paid'])} | |",
+        f"| of which due on delivery (the used Zaber's import fee, estimate) | {usd(t['bought_due_on_delivery'])} | |",
+        f"| **of which left to buy now**, with its tax and known shipping | **{usd(t['left_to_buy_total'])}** | |",
+        f"| Now, if tax were charged on everything still to buy | {usd(t['now_total_if_tax_on_everything'])} | |",
         f"| **Later:** deferred and upgrade rows (with when each is bought, [below](#later-what-waits-and-when)) | "
         f"**{usd(t['later_hardware'])}** | |",
         f"| Later, only if an owned item fails its check (the Nilfisk vacuum, the Class D, the respirators, the powder cabinet) | "
@@ -921,6 +926,7 @@ def main(argv):
     if readme.exists():
         txt = readme.read_text()
         txt = replace_block(txt, "summary", md_summary(t, prow))
+        txt = replace_block(txt, "bought", md_bought(t))
         txt = replace_block(txt, "cuts", md_cuts(gc))
         txt = replace_block(txt, "gives-up", md_gives_up(gc))
         txt = replace_block(txt, "later", md_later(cs))
