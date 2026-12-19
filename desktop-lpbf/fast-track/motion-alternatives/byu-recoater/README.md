@@ -30,6 +30,15 @@ the Zaber goes back only if the BYU stage passes T1, T2 and T3 by Tue Jan 19, an
 - **Test the Zaber when it lands, whichever route.** It is used and has no encoder, so T0 and T1 on Dec 30 (or
   Jan 4-5) are its acceptance test before the window closes about Jan 29. If it fails, it goes back. The
   indicator for it (the iGaging 35-A67-25 on the shop's stand, $129 with tax) is needed on either route.
+- **Route B's risk is the Zaber's own T1.**
+  - On a clean bench (no powder, so without the arm's share), the model gives the used Zaber 0.5-1.7 µm of scatter
+    and the BYU stage 0.4-1.3 µm, against the 1.5 µm mark ([`out/requirements.md`](out/requirements.md) §1). So
+    the Zaber could fail.
+  - If it does, it goes back, and the BYU stage is built in January on route C's dates with the refund paying for
+    it. That lands within about $200 of the cap either way ($215 over to $84 under before remedies), so take the
+    venting or the shop's 6061 as well.
+  - Order the BYU parts the day T1 fails. If the stock lands by Jan 6, the shop dates hold; first coupons wait for
+    the BYU stage.
 - **On paper the BYU stage is as precise as the Zaber, and no more.**
   - Predicted blade-height scatter: 0.7-2.1 µm (one sigma) for the BYU stage, against 0.7-2.4 µm for the
     X-LSM150A ([`out/requirements.md`](out/requirements.md) §1, model).

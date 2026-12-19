@@ -431,7 +431,8 @@ full answer is in [`byu-recoater/README.md`](byu-recoater/README.md).
   after them as the upgrade in place of the $3,004 X-LSM150B (route B). Build and test it in January instead
   (route C) only if about $1,100 of the cap is cleared by Mon Dec 21. On route C, return the Zaber only if the BYU
   stage passes T1, T2 and T3 by Tue Jan 19; Sterling decides on Wed Jan 20. Either way, run T0 and T1 on the Zaber
-  when it lands: that is its acceptance test before the window closes about Jan 29.
+  when it lands: that is its acceptance test before the window closes about Jan 29. If it fails, it goes back, and
+  the BYU stage is built in January after all, paid for by the refund.
 - **The design:**
   - Guide: two MGN12 rails on a vertical 416 stainless plate behind the bed.
   - Screw: an SFU1610 (10 mm lead).

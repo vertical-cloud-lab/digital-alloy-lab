@@ -285,6 +285,9 @@ Fill it from `report/report.md` (its last section builds the same table) on Tue 
 - **If the Zaber fails its own T1:** a used stage that doesn't repeat is not as described. Open the return whatever
   the BYU result. FT-1 then needs the BYU stage, or the X-LSM150B-E03 on a requisition (first coupons slip to
   February, PR 484).
+  - On route B (the default) the Zaber's T1 runs first, on Dec 30 or Jan 4-5, before any BYU parts are bought.
+  - A fail there turns route B into route C: order the BYU parts that day, with the refund making room under the
+    cap ([`../out/cost.md`](../out/cost.md)), and run these dates with the BYU stage as FT-1's only recoater.
 - **If T2 ran on the surrogate:** return only once the short AlSi10Mg run in FT-1 is clean (by about Mon Jan 25).
 - **If any BYU test is late or unclear:** keep the Zaber. It is the hedge.
 
