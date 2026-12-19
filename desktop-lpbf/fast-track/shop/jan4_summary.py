@@ -220,7 +220,7 @@ G.append(f"- **Approve the list in ME Orders by Wed Dec 23**, so the office plac
          f"sooner on every state than Tue Jan 5 (model, section 1). **Leave out these rows, which wait on the laser's "
          f"unboxing** (read the working day after it lands, Dec 29 to Jan 5): L1/C2 (new) USB-RS232 set; L1 (new) M12 "
          f"mates (vendor to choose; not L-com's PPA00017-6FT cord); L7 (new) DA-15 and BNC lead (vendor to choose; not "
-         f"L-com's CSMN25MM-10); A35 (or A35 alt) lens, if S2 uses the parked beam (section 6); A41b, the laser's BSPP water adapters; and B0302 (L10w), the "
+         f"L-com's CSMN25MM-10); A35 (or A35 alt) lens, which goes in the second request only if S2 uses the parked beam (section 6); A41b, the laser's BSPP water adapters; and B0302 (L10w), the "
          f"inhibitor, only if the laser's manual asks for it. **Leave out A06, A06 alt and A21 too if Boss hasn't "
          f"answered by Dec 23.** Send those as one second request the day the laser's rear panel and labels are read, "
          f"Tue Jan 5 at the latest, so the office places it by Wed Jan 6. Place the orders in the order of the table below. No vendor's order passes $3,500 (the largest "
