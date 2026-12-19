@@ -80,6 +80,11 @@ def holes_of(face_shape):
     return sorted(set(out))
 
 
+def openings(face_shape):
+    """Holes and slots in the section: its faces' inner loops (a slot counts once; holes_of() sees only circles)."""
+    return sum(len(f.innerWires()) for f in face_shape.Faces())
+
+
 PARTS = []   # (code, name, material, qty, view, shape builder, note)
 
 
@@ -184,11 +189,11 @@ def export():
         except Exception as e:  # noqa: BLE001
             print("dxf failed", code, e)
         rows.append((code, name, mat, qty, view, f"{bb.xlen:.1f} x {bb.ylen:.1f} x {bb.zlen:.2f}",
-                     len(holes_of(mid_section(s, code)))))
+                     openings(mid_section(s, code))))
     L = ["# Made parts: drawing index", "",
          f"Written by `drawings.py` ({B.SCREW_OPTION.upper()} layout). Sizes are the part's bounding box in its own view "
          "frame (mm). DXF: the profile at mid-thickness. STEP: the part in that frame.", "",
-         "| code | part | material | qty | view | size (mm) | holes in the profile |", "|---|---|---|---:|---|---|---:|"]
+         "| code | part | material | qty | view | size (mm) | holes and slots in the profile |", "|---|---|---|---:|---|---|---:|"]
     for r in rows:
         L.append("| " + " | ".join(str(v) for v in r) + " |")
     (OUT / "README.md").write_text("\n".join(L) + "\n")
