@@ -75,13 +75,15 @@ def remedies(by_id, line_total):
     """Ways to bring January's overlap under the cap: (what, saves with tax, basis, counted in the total). Estimates
     are marked. Venting is the alternative to the brass purge branch, and it may fail T3, so it isn't counted."""
     pre = lambda i: float(by_id[i]["ext_usd"]) - float(by_id[i]["shipping_usd"] or 0)
+    brass = (pre("B20") - 90.0) * (1 + TAX)
     out = [
         ("Brass compression fittings and copper tube for the purge branch: metal, so allowed inside; the sweep stays",
-         (pre("B20") - 90.0) * (1 + TAX), "B20 at about $90 with the same valve (estimate, not read)", True),
+         brass, "B20 at about $90 with the same valve (estimate, not read)", True),
         ("(Or) vent the pocket instead of sweeping it: a 5 mm gap under the back cover, no purge branch or Ø12 wall "
          "hole. The buoyant model gives 3.7-4.4 min to 1000 ppm against T3's 3.94 min mark, set by the top cover's "
          "lips, so it may fail T3",
-         line_total("B20"), "B20, all of it; `out/purge_model.md`, the vent, buoyant", False),
+         line_total("B20"), f"B20, all of it, so {usd(line_total('B20') - brass)} more than the brass branch; "
+         "`out/purge_model.md`, the vent, buoyant", False),
         ("Take the 6061 from the shop's own stock, if it has it (ask Ronnie)", line_total("S04"), "S04, all of it",
          True),
         ("A one-piece beam coupling, all metal, in place of the bellows", (pre("B06") - 50.0) * (1 + TAX),
@@ -92,13 +94,20 @@ def remedies(by_id, line_total):
         ("3/8 in. 416 sheet (1323T202), with MK-41 redrawn at 9 mm", (pre("S01") - 192.06) * (1 + TAX),
          "S01 at $192.06 (read)", True),
     ]
-    # the non-stock lines through ME Orders on Jan 4 (tax exempt): in hand about Jan 5-8, before the Jan 12 assembly
+    # the non-stock lines that can wait for ME Orders on Jan 4 (tax exempt) and still be in hand for the Jan 12
+    # assembly. On the card on Dec 21 stay: the eBay screw kit (its journals set the end plates' drawing, made Jan 8),
+    # the GT2 drive (VXB takes 5-10 business days), and the seat's magnets, balls, pins and grease (the seat check is
+    # Fri Jan 8)
+    card = {"B01", "B10", "B12", "B13", "B14", "B16"}
     cut = {"B06": 50.0, "B07": 3 * 18.34, "B20": 90.0, "B21": 0.0}   # the remedies above: brass branch, stock screws
     nonstock = sum(cut.get(i, pre(i)) for i, r in by_id.items() if r["phase"] == "now" and not i.startswith("S")
-                   and r["ext_usd"])
-    out.append(("Order the other parts through ME Orders on Jan 4 (tax exempt; in hand about Jan 5-8, before the "
-                "Jan 12 assembly); the stock still goes on the card on Dec 21", TAX * nonstock,
-                "the tax on the remaining B lines", True))
+                   and i not in card and r["ext_usd"])
+    out.append(("Order the parts that can wait through ME Orders on Jan 4 (tax exempt; in hand about Jan 6-11, before "
+                "the Jan 12 assembly). The stock, the eBay screw kit (its journals set the end plates' drawing), the "
+                "GT2 drive (VXB ships in 5-10 business days) and the seat's magnets, balls, pins and grease (the seat "
+                "check is Fri Jan 8) still go on the card on Dec 21", TAX * nonstock,
+                "the tax on " + ", ".join(sorted(i for i, r in by_id.items() if r["phase"] == "now"
+                                                 and not i.startswith("S") and i not in card and r["ext_usd"])), True))
     return out
 
 def main():
