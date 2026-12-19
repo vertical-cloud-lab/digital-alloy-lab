@@ -440,8 +440,8 @@ full answer is in [`byu-recoater/README.md`](byu-recoater/README.md).
     a 1:1 belt and a sealed stainless housing.
   - Crash: a magnetic kinematic breakaway under each bed's arm lets go at about 2.5-4 N along x at the blade
     (model; first estimated at 8-10 N). The hopper's vibration motor will open it at every dose (model: 19-36 N
-    turning at 133-183 Hz against 2.4-3.6 N held at the motor). T1b's dosing run measures whether it comes back to
-    the same height each time; if not, the arm gets bolted down, a redesign.
+    turning at 133-183 Hz against 2.4-3.6 N held at the motor). T1b checks whether it comes back to the same height
+    after a dose, on the bench on Jan 8 and on the stage on Jan 13; if not, the arm gets bolted down, a redesign.
   - Covers and purge: bent 304 covers, with a 1.5 L/min argon sweep through the covered pocket.
   - Fit: it fits in the X-LSM150B's place with 0 clashes on both beds
     ([`byu-recoater/out/fit_check.md`](byu-recoater/out/fit_check.md)).
@@ -467,7 +467,7 @@ full answer is in [`byu-recoater/README.md`](byu-recoater/README.md).
 - **Dates** ([`byu-recoater/schedule.md`](byu-recoater/schedule.md)):
   - orders by Mon Dec 21;
   - the Zaber's own T1 on Dec 30 (or Jan 4-5);
-  - parts made Jan 6-11, in the shop hours the plan leaves free;
+  - parts made Jan 6-11, in the shop hours the plan leaves free, with T1b's early seat check on Jan 8;
   - T1 and T1b on Jan 13, T2 on Jan 14-15, T3 on Jan 19;
   - decision on Wed Jan 20.
 - **What it moves:** first tracks don't move. On route C, first coupons move 0-1 working day; route B moves nothing.

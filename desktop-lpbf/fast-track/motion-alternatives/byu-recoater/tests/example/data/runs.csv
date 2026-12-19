@@ -8,3 +8,4 @@ SYN-T2,T2,byu,2027-01-13,40,104,,,520,,21.0,21.9,XX,SYNTHETIC: surrogate
 SYN-zaber-t1b,T1b,zaber,2026-12-30,,,1 um indicator #1,1,520,,21.9,22.0,XX,SYNTHETIC
 SYN-byu-t1b,T1b,byu,2027-01-12,,,1 um indicator #1,1,520,,21.8,21.9,XX,SYNTHETIC
 SYN-byu-dose,T1b,byu,2027-01-12,40,104,1 um indicator #1,1,520,,21.9,22.0,XX,SYNTHETIC
+SYN-byu-dose-bench,T1b,byu,2027-01-08,,,1 um indicator #1,1,520,,21.0,21.1,XX,"SYNTHETIC: the early seat check, MK-43 on the bench"

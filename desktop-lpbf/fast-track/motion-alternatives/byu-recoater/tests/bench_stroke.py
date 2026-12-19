@@ -642,6 +642,7 @@ HELP = """commands:
                        dose at the left park before each stroke (T1b: t1p byu-dose C 40 104 dose)
   t2 RUN [N] [START]   T2, N strokes (3000); START > 1 resumes
   every N P            N full strokes, one every P s (T3's hold: every 60 30)
+  vib [S]              run the hopper's vibrator S s (default DOSE_S), then brake (T1b's early seat check)
   op XY                operator initials
   quit"""
 
@@ -705,6 +706,10 @@ def main():
                 t2(a[1], strokes=int(f[0]) if f else 3000, start=int(f[1]) if len(f) > 1 else 1)
             elif c == "every":
                 every(int(f[0]) if f else 60, f[1] if len(f) > 1 else 30.0)
+            elif c == "vib":
+                vib_run()
+                time.sleep_ms(int((f[0] if f else DOSE_S) * 1000))
+                vib_brake()
             elif c == "op":
                 OPERATOR = a[1]
             elif c == "quit":

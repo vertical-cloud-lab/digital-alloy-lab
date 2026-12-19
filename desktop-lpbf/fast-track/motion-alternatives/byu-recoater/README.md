@@ -57,9 +57,10 @@ Jan 20.
 - **But the hopper's vibration motor will knock it loose at every dose** (same file, model). The motor's unbalance
   turns 19-36 N at 133-183 Hz; the seat holds 2.4-3.6 N at the motor, and the arm on its seat has modes in that band,
   so nothing isolates it. More magnet pull or a bigger seat can't close that gap. The vibrator stops before the
-  plate, so this costs precision only if the seat doesn't come back to the same height after each dose. T1b's new
-  dosing run (T1 at point C with a dose before each stroke) measures exactly that. If it fails, the arm gets bolted
-  down and the breakaway goes, which is a redesign: one more reason not to bet January on the BYU stage.
+  plate, so this costs precision only if the seat doesn't come back to the same height after each dose. T1b
+  measures exactly that: first the seat alone on the bench on Fri Jan 8, then a dosing run (T1 at point C with a
+  dose before each stroke) on Jan 13. If it fails, the arm gets bolted down and the breakaway goes, which is a
+  redesign: one more reason not to bet January on the BYU stage.
 - **It does what the used Zaber can't:**
   - 40 mm/s spreading, where the used Zaber tops out at 26 mm/s;
   - a closed loop: the CL42T's encoder reads 2.5 µm a count, and the X-LSM150A has no encoder;
@@ -79,8 +80,9 @@ Jan 20.
   - Returning the Zaber before the tests would bet the first coupons on an unproven stage.
 - **Why route B, not route C:**
   - Route C is over the cap even with every remedy.
-  - The breakaway's response to the vibrator is unknown until T1b on Jan 13, a week before the decision.
-  - January's shop and people are already busy with FT-1. Route C fits about 35 h of making and 21.5 h of tests into
+  - The breakaway's response to the vibrator is unknown until the early seat check on Fri Jan 8, after the parts
+    are bought.
+  - January's shop and people are already busy with FT-1. Route C fits about 35 h of making and 22 h of tests into
     the gaps; route B does the same work after first coupons.
   - First coupons were already planned on the used Zaber ([the PR's answer](../README.md#the-answer)), and its
     section 1 accepts slower spreading for them, so route B changes nothing there.
@@ -118,6 +120,7 @@ ME Orders, on the same sequence.
 | Dec 22-30 | Parts arrive; the screw kit is measured and `SCREW_EXTRA` set; CAM (Audrey, Brandon reviews) |
 | Dec 30 (or Jan 4-5) | T0 and T1 on the Zaber at 26/26 mm/s, and T1b's stiffness check (Josh, Audrey) |
 | Jan 6-11 | Made parts in 117 EB in the hours the shop plan leaves free: 18.5 h of machine time (one of Jacob, Carl or Gage; Ronnie on Jan 8) |
+| Fri Jan 8 | T1b's early seat check: the carriage and the Ø40 arm on the bench, 20 doses (30 min). If the seat doesn't come back, the BYU route stops that day |
 | Tue Jan 12 | Bench work, seal check, assembly (Ronnie and the helper) |
 | Wed Jan 13 | T0 again; T1 at 40/104 and 26/26 mm/s; T1b, the arm and the breakaway, with its dosing run |
 | Thu-Fri Jan 14-15 | T2, 3,000 strokes; T1 after T2 |

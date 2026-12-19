@@ -80,6 +80,14 @@ Pass: sigma <= 0.5 um, or, for a 1 um indicator, every read on two adjacent digi
 
 - **Run verdict: PASS** (every point's sigma, deviation and drift marks). Height is the target's mean minus the master's (the raw mean where no master was read), in um.
 
+### byu, run SYN-byu-dose-bench (no stage moves; floor 0.50 um)
+
+| point | n | height | sigma | sigma, floor removed | range | max dev | last 5 - first 5 | master drift | sigma <= 1.5 | all within +-5 | goal +-3 | drift <= 2 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---|---|---|---|
+| C | 20 | -16.0 | 0.95 | 0.81 | 4.0 | 2.2 | -0.2 | -0.3 | PASS | PASS | met | PASS |
+
+- **Run verdict: PASS** (every point's sigma, deviation and drift marks). Height is the target's mean minus the master's (the raw mean where no master was read), in um.
+
 ## T1b: the arm and the breakaway
 
 | stage | run | stiffness at the blade (um/N) | release along x (N) | tip (N) | vibration move (um) | re-seats: n, max dev, sigma (um) | release 2-20 N | tip >= 2 N | vibration <= 5 um | re-seat <= +-5 um |
@@ -91,6 +99,7 @@ Pass: sigma <= 0.5 um, or, for a 1 um indicator, every read on two adjacent digi
 
 **Dosing run** (T1 at point C with the vibrator's dose at the left park before each stroke, as in FT-1; the seat opens at every dose (model, out/seat_statics.md), so this measures how it comes back): T1's marks apply.
 - SYN-byu-dose, point C: sigma 1.00 um, max dev 2.4 um, drift +0.0 um: PASS
+- SYN-byu-dose-bench, point C: sigma 0.95 um, max dev 2.2 um, drift -0.2 um: PASS
 
 ## T2: endurance in powder (BYU stage)
 

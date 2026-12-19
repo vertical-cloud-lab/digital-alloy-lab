@@ -19,6 +19,7 @@ marks, and decide whether the BYU stage replaces the X-LSM150B upgrade.
 | T1b (stiffness only) | How far does the blade give under load? | Zaber | with T0 | Josh, Audrey | 15 min |
 | Seal check | Does the shaft seal leak? | seal housing on a pot | Tue Jan 12 | Ronnie | 1 h |
 | T0 again, T1 | the same | BYU (made Jan 6-11, assembled Tue Jan 12) | Wed Jan 13 | Ronnie, with one of Jacob, Carl or Gage | 5.5 h (two runs) |
+| T1b, early seat check | Does the seat come back to the same height after a dose? | MK-43 and an arm on the bench | Fri Jan 8 | Ronnie | 30 min |
 | T1b | Does the breakaway let go only in a crash, and come back to the same height, also after each dose? | BYU | Wed Jan 13, after T1 | the same | 1 h |
 | T2 | Does it keep working in powder? | BYU | Thu Jan 14 - Fri Jan 15 | Ronnie, with the same helper | 6 h over 2 sessions |
 | T1 again | Did powder change the blade height? | BYU | Fri Jan 15 | Ronnie, with the same helper | 2.5 h |
@@ -166,6 +167,22 @@ blade's stiffness on each stage. Model ([`../out/requirements.md`](../out/requir
 set). A push-pull force gauge or a spring scale that reads 0.1 N, up to at least 10 N: borrow one (not in the BOM;
 a 10 N spring scale is about $15-30, estimate). The hopper's vibration motor on its 12 V supply.
 
+**Early seat check (BYU, Fri Jan 8, once MK-43 is made; 30 min).** No stage needed. It tells, a week before the rest
+of T1b, whether the seat comes back to the same height after a dose, so a seat that doesn't stops the BYU route
+before most of the shop hours are spent.
+- [ ] Clamp the carriage MK-43 (pins pressed in, magnets and shims fitted) to a surface plate or the T1 base plate.
+      Set the arm that's made (MK-47, the Ø40's, from Jan 6) on the seat, with a hopper (MK-08 or MK-28, whichever is
+      built) and its vibration motor on it, and the 100 g weight wedged in with a PTFE block. Fit the ground jumper
+      and route the motor's cable as drawn.
+- [ ] T1's indicator on its stand, the tip on a target under the blade's middle. Read the master 3 times.
+- [ ] 20 times: type `vib` at the Pico prompt (0.15 s, then braked, as a dose), wait 2 s, read the blade.
+- [ ] Read the master 3 times. Type the rows into `data/t1_blade.csv` as run `byu-dose-bench`, point C (kind
+      `master`, stroke 0 before and 20 after; kind `target`, strokes 1-20), with a row in `runs.csv` (test `T1b`).
+      Run `analyze.py`: it reports this with the dosing runs.
+- **Pass:** T1's marks: sigma ≤ 1.5 µm, every reading within ±5 µm of the mean, the last five within 2 µm of the
+  first five. **If it fails,** tell Sterling the same day. The BYU route stops there, the Zaber stays, and the
+  remaining shop hours go back to the plan.
+
 **Steps (T3 arm, MK-46; repeat the release and re-seat on the Ø40 arm, MK-47, if time allows).** Fit the short ground
 jumper across the breakaway ([`../argon-review.md`](../argon-review.md) §4) and route the vibration motor's cable as
 drawn, as they will be in FT-1: at 2.5-4 N of release, either can pull the arm off its seat.
@@ -205,7 +222,7 @@ drawn, as they will be in FT-1: at 2.5-4 N of release, either can pull the arm o
 - Recorded, not a mark: the stiffness at the blade on each stage, flagged over 25 µm/N. Above that, FT-1's
   predicted scatter passes the top of the budget (`analyze.py` reports it).
 
-**Time:** 1 h on the BYU stage with the dosing run, 15 min on the Zaber (estimate).
+**Time:** 30 min for the early seat check; 1 h on the BYU stage with the dosing run; 15 min on the Zaber (estimate).
 **If it fails:** thinner 304 shims under the magnets close the gap and raise the pull. That raises the tipping
 margin a lot and the release along x only a little (model). Change them and rerun T1b (15 min). A release under 2 N
 needs a larger seat: a 14 mm radius gives 3.4-5.3 N, or 5.3-8.9 N with the magnets at full pull (model). That is a

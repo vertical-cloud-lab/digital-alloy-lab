@@ -50,6 +50,8 @@ def main():
         ["SYN-zaber-t1b", "T1b", "zaber", "2026-12-30", "", "", "1 um indicator #1", 1, 520, "", 21.9, 22.0, "XX", SYN],
         ["SYN-byu-t1b", "T1b", "byu", "2027-01-12", "", "", "1 um indicator #1", 1, 520, "", 21.8, 21.9, "XX", SYN],
         ["SYN-byu-dose", "T1b", "byu", "2027-01-12", 40, 104, "1 um indicator #1", 1, 520, "", 21.9, 22.0, "XX", SYN],
+        ["SYN-byu-dose-bench", "T1b", "byu", "2027-01-08", "", "", "1 um indicator #1", 1, 520, "", 21.0, 21.1, "XX",
+         SYN + ": the early seat check, MK-43 on the bench"],
     ])
 
     # T0: a still gauge block, 20 lift-and-drop reads, 0.45 um of noise, shown to 1 um
@@ -94,6 +96,18 @@ def main():
     for k in range(3):
         rows.append(["T1", "byu", "SYN-byu-dose", "C", "master", 20, int(round(25.0 - zero + 0.3 + rd.normal(0, 0.3))),
                      "", clock(t + 30, "14:00:00"), "XX", SYN])
+    # T1b's early seat check: the carriage on the bench, 20 doses (vib), read after each; no stage
+    rb, t, zero = np.random.default_rng(20261221), 0, 3.0
+    for k in range(3):
+        rows.append(["T1", "byu", "SYN-byu-dose-bench", "C", "master", 0, int(round(25.0 - zero + rb.normal(0, 0.3))),
+                     "", clock(t, "15:00:00"), "XX", SYN])
+    for k in range(1, 21):
+        t += 15
+        rows.append(["T1", "byu", "SYN-byu-dose-bench", "C", "target", k, int(round(9 - zero + rb.normal(0, 0.9))), "",
+                     clock(t, "15:00:00"), "XX", SYN + "; vib 0.15 s"])
+    for k in range(3):
+        rows.append(["T1", "byu", "SYN-byu-dose-bench", "C", "master", 20, int(round(25.0 - zero + rb.normal(0, 0.3))),
+                     "", clock(t + 30, "15:00:00"), "XX", SYN])
     write("t1_blade.csv", T1H, rows)
 
     # T2: 3,000 strokes, a home check every 100, a powder pause every 300; the spread current creeps up 8 %

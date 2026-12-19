@@ -523,8 +523,9 @@ def main(argv):
         L += ["![T1: each stroke's reading minus its point's mean](t1.png)", ""]
         for (stage, run), d in t1.items():
             meta = runs.get(run, {})
-            L += ["### %s, run %s (%s/%s mm/s; floor %s um)" % (stage, run, meta.get("spread_mm_s", "?"),
-                                                              meta.get("return_mm_s", "?"), fmt(d["floor"])), ""]
+            sp, rt = meta.get("spread_mm_s") or "", meta.get("return_mm_s") or ""
+            how = "%s/%s mm/s" % (sp, rt) if sp or rt else "no stage moves"
+            L += ["### %s, run %s (%s; floor %s um)" % (stage, run, how, fmt(d["floor"])), ""]
             L += ["| point | n | height | sigma | sigma, floor removed | range | max dev | last 5 - first 5 | master drift "
                   "| sigma <= %g | all within +-%g | goal +-%g | drift <= %g |" % (T1_SIGMA, T1_DEV, T1_GOAL, T1_DRIFT),
                   "|---|---:|---:|---:|---:|---:|---:|---:|---:|---|---|---|---|"]
