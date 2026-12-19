@@ -51,10 +51,13 @@ Score is likelihood x value (both 1 to 5; see "How the scores work"). The CSV ha
 | 10 | Edison Scientific | Kosmos (AI scientist) | 12 (4 x 3) | A joint case study (Kosmos proposes, the lab tests), credits for the lab, and a letter. | Kosmos product or partnerships lead |
 | 11 | Meta | FAIR chemistry and the BoTorch/Ax team (an existing partner) | 12 (4 x 3) | Extend the existing letter to a data collaboration. | The BoTorch team (existing contact); staff are not named here because Meta is a partner |
 | 12 | Project Prometheus | AI for physical engineering ("artificial general engineer") | 10 (2 x 5) | A data pilot. | Head of data or manufacturing partnerships |
-| 13 | QuesTek Innovations | Computational alloy design (ICMD) | 9 (3 x 3) | A screening pilot and a letter of collaboration. | Additive-manufacturing alloy programs lead |
-| 14 | CuspAI | AI Materials Foundry | 9 (3 x 3) | Research membership in the Foundry, or a pilot with one of its members. | AI Materials Foundry partnerships lead |
-| 15 | Periodic Labs | Autonomous materials lab and the Neon model | 8 (2 x 4) | An introductory call; a letter if a fit appears. | Materials science lead |
-| 16 | Radical AI | Self-driving lab for alloys | 6 (2 x 3) | A pilot on one alloy. | Alloy programs lead |
+| 13 | Citrine Informatics | AI platform for materials R&D (Catalyst, Apex) | 9 (3 x 3) | A referral pilot, platform access for the lab, and a letter of collaboration. | Academic and startup programs lead |
+| 14 | Physical Superintelligence (PSI) | AI-native physics lab | 9 (3 x 3) | An introductory call and a small pilot if a prediction fits the lab's line. | Head of experimental validation, or the CEO |
+| 15 | QuesTek Innovations | Computational alloy design (ICMD) | 9 (3 x 3) | A screening pilot and a letter of collaboration. | Additive-manufacturing alloy programs lead |
+| 16 | CuspAI | AI Materials Foundry | 9 (3 x 3) | Research membership in the Foundry, or a pilot with one of its members. | AI Materials Foundry partnerships lead |
+| 17 | Periodic Labs | Autonomous materials lab and the Neon model | 8 (2 x 4) | An introductory call; a letter if a fit appears. | Materials science lead |
+| 18 | Radical AI | Self-driving lab for alloys | 6 (2 x 3) | A pilot on one alloy. | Alloy programs lead |
+| 19 | Discovered Materials | AI materials discovery for chips; $1M grand challenges | 4 (2 x 2) | A call about supplying measured data for the challenge. | Co-founders |
 <!-- END ai_users table -->
 
 ## Findings
@@ -69,6 +72,13 @@ Score is likelihood x value (both 1 to 5; see "How the scores work"). The CSV ha
   - Amazon is putting up to $100 million into Lila Sciences' autonomous labs
     ([1 Dec 2026](https://press.aboutamazon.com/2026/12/amazon-launches-discovery-labs-to-find-new-materials-faster)).
   - None of these connects to a metals or printing lab.
+- **Computational-only results now arrive monthly, each with an outside check.** OpenAI released results in
+  mathematics, computer science and physics and asked outside experts to form groups to check them
+  ([26 Oct 2026](https://openai.com/index/building-scientific-understanding-with-academic-communities/)).
+  Physical Superintelligence proved a quantum-computing conjecture with an Anthropic model, and its CEO says
+  the company is working out how to validate computational results with experiments
+  ([TechCrunch, 10 Nov 2026](https://techcrunch.com/2026/11/10/psi-is-trying-to-make-a-business-out-of-ai-driven-scientific-discovery/)).
+  Math can be checked in Lean; a materials claim can only be checked by an experiment.
 - **Anthropic now pays outside labs to check what its agents find.** Claude Conjectures offers up to
   $100 million for biology. Its Model Hardware Standard is the most concrete opening for this lab, because the
   preview asks for advanced manufacturers and runs on hardware the lab already uses.
@@ -122,7 +132,7 @@ Score is likelihood x value (both 1 to 5; see "How the scores work"). The CSV ha
 - **Value** to the lab. 5: could fund sustained use (repeat campaigns, six-figure awards or more) and bring
   national visibility; 4: credits, tools or a platform listing from a major organization, or a strong letter;
   3: a credible pilot user or collaborator; 2: indirect (a network or data exchange); 1: minimal.
-- Ties go to the higher value, then the higher likelihood, then US organizations.
+- Ties go to the higher value, then the higher likelihood, then US organizations, then alphabetical order.
 
 ## Rules this list follows
 
@@ -138,3 +148,15 @@ Score is likelihood x value (both 1 to 5; see "How the scores work"). The CSV ha
 - **Ginkgo Bioworks and Molecule.one** run the cloud labs that OpenAI and Microsoft used. They are peers that
   offer lab capacity, not users of it.
 - **Mattiq** sells experimental materials data for AI (byu-vcl #155), the same thing the lab would offer.
+- **xAI** signed a Genesis Mission agreement (Dec 2025). No 2026 science program or use of outside labs was
+  found.
+- **Sakana AI** (Tokyo): its AI Scientist ([Nature paper, Mar 2026](https://www.cs.ubc.ca/news/2026/03/ai-scientist))
+  does computational research only. No experimental partners were found, and it is outside the US.
+- **Ai2** (Seattle): Asta and [AutoDiscovery](https://allenai.org/blog/autodiscovery) (Feb 2026) analyze
+  literature and datasets. No lab work was found.
+- **FutureHouse**, Edison Scientific's nonprofit parent, works on biology, with its own wet lab. Edison has a
+  row.
+- **Oracle** is exploring the Model Hardware Standard for robots in data centers and automated labs
+  ([16 Dec 2026](https://www.anthropic.com/news/model-hardware-standard-arm)). No science program was found.
+- **Not yet checked:** IBM Research (a Genesis Mission signatory) and Hugging Face (adding MHS support to its
+  LeRobot robotics library).

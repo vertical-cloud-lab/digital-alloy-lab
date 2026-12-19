@@ -225,7 +225,9 @@ targets:
     region: us
     advertised: >-
       Started a science blog (15 Nov 2026) that lists its results in mathematics and physics, among them a proof
-      addressing the Navier-Stokes problem. GPT-Rosalind for the life sciences. For the Genesis Mission:
+      addressing the Navier-Stokes problem. On 26 Oct 2026 it released results in mathematics, computer science
+      and physics and asked outside experts to form groups to check and explain them, alongside a $5 million
+      Simons Foundation initiative. GPT-Rosalind for the life sciences. For the Genesis Mission:
       $4 million in Codex access for about 2,000 researchers and $3 million in API support for two large
       scientific campaigns.
     outside_lab_use: >-
@@ -258,6 +260,7 @@ targets:
       - https://openai.com/index/our-new-blog-for-science/
       - https://openai.com/index/advancing-the-next-era-of-national-science/
       - https://openai.com/science/
+      - https://openai.com/index/building-scientific-understanding-with-academic-communities/
     notes: >-
       The Ginkgo post's "what's next" stays in biology. The lab's atomizer makes one to three compositions a day,
       far fewer than a plate-based lab, so the pitch is fidelity (printed parts and tensile data), not volume.
@@ -688,3 +691,125 @@ targets:
       - https://www.governor.ny.gov/news/governor-hochul-celebrates-radical-ai-establishing-new-yorks-first-fully-autonomous-materials
     notes: >-
       Open: how Radical makes its samples, and whether it already has a powder or printing route.
+
+  - id: physical-superintelligence
+    org: Physical Superintelligence (PSI)
+    program: AI-native physics lab
+    category: ai-scientist
+    hq: Cambridge, MA
+    region: us
+    advertised: >-
+      Came out of stealth on 1 Sep 2026 as an AI-native physics lab. A staff member used early access to
+      Anthropic's Fable 5.2 to prove the 18-year-old Aaronson-Ambainis conjecture in quantum computing (Nov 2026).
+      Its revenue so far comes from simulating heat, power and water in data centers.
+    outside_lab_use: >-
+      None found. Its CEO said the company is working out "how to take computational results and validate them
+      with experiments in the most efficient way possible" (Nov 2026).
+    could_run: >-
+      Experimental checks of its physics predictions that involve metals, for example how heat moves through
+      printed aluminum parts of different grain structure.
+    gain: >-
+      A cheap, fast experimental loop for its computational results.
+    ask: >-
+      An introductory call and a small pilot if a prediction fits the lab's line.
+    role: Head of experimental validation, or the CEO
+    named_speaker:
+      name: Matt Pines
+      title: CEO; spoke to TechCrunch on validating computational results with experiments
+      link: https://techcrunch.com/2026/11/10/psi-is-trying-to-make-a-business-out-of-ai-driven-scientific-discovery/
+    channel: >-
+      Cold e-mail; it is in Cambridge, MA, near the Boston autonomous-lab community.
+    github_hint: >-
+      None found in the lab's GitHub.
+    likelihood: 3
+    likelihood_reason: Says it needs efficient experimental validation, but has no link to the lab.
+    value: 3
+    value_reason: A credible pilot user with funding and data-center work.
+    email_draft: 4
+    email_hook: >-
+      Your CEO said PSI is working out how to check computational results against experiments, and metals are an
+      inexpensive place to start.
+    sources:
+      - https://techcrunch.com/2026/11/10/psi-is-trying-to-make-a-business-out-of-ai-driven-scientific-discovery/
+      - https://www.hpcwire.com/off-the-wire/physical-superintelligence-raises-58m-to-develop-ai-physics-platform/
+    notes: >-
+      Proposal (the lab's own): heat flow in printed aluminum. The lab measures density and tensile properties
+      today, not thermal ones, so that would need a partner instrument.
+
+  - id: citrine-informatics
+    org: Citrine Informatics
+    program: AI platform for materials R&D (Catalyst, Apex)
+    category: computational-materials-ai
+    hq: Redwood City, CA
+    region: us
+    advertised: >-
+      Launched Catalyst and Apex (Jul 2026). Citrine says Apex has cut the experiments needed to reach target
+      properties by up to 50%, and that its platform generates 70,000 experiment suggestions a month. A
+      Capgemini partnership runs from PFAS-free coatings to cost-resilient alloys.
+    outside_lab_use: >-
+      Its customers run the suggested experiments in their own labs.
+    could_run: >-
+      Experiments for customers or academic users who have no metals lab: Citrine suggests alloy compositions,
+      and the lab makes and tests them.
+    gain: >-
+      A place to send alloy experiments that its customers can't run themselves.
+    ask: >-
+      A referral pilot, platform access for the lab, and a letter of collaboration.
+    role: Academic and startup programs lead
+    channel: >-
+      Its academic and startup pilot programs; company-landscape.md already lists it as a possible partner.
+    github_hint: >-
+      company-landscape.md (Citrine as a possible partner with an academic program).
+    likelihood: 3
+    likelihood_reason: Runs academic and startup programs, but its customers own their labs; no link.
+    value: 3
+    value_reason: A credible collaborator that could send outside users.
+    email_draft: 4
+    email_hook: >-
+      Apex cuts the experiments a customer needs by up to half, and some of your customers have no metals lab to
+      run them.
+    sources:
+      - https://citrine.io/media-post/citrine-launches-catalyst-and-apex-to-make-ai-easier-for-materials-scientists-to-use-and-trust/
+      - https://www.capgemini.com/capgemini-and-citrine/
+    notes: >-
+      Open: whether Citrine refers customers to outside labs at all.
+
+  - id: discovered-materials
+    org: Discovered Materials
+    program: AI materials discovery for chips; $1M grand challenges
+    category: computational-materials-ai
+    hq: San Francisco, CA
+    region: us
+    advertised: >-
+      A Y Combinator startup (spring 2026) using AI models to find materials for advanced chips. On 5 Nov 2026 it
+      put $1 million behind five open problems for AI, one of them "a numerical method to map grain structure to
+      thermal properties".
+    outside_lab_use: >-
+      None found.
+    could_run: >-
+      Measured grain structures and properties of printed metal, as test data for its grain-structure problem.
+    gain: >-
+      Ground truth for a problem it has put money behind.
+    ask: >-
+      A call about supplying measured data for the challenge.
+    role: Co-founders
+    named_speaker:
+      name: Advaith Sridhar
+      title: Co-founder; spoke to TechCrunch on the challenges
+      link: https://techcrunch.com/2026/11/05/a-yc-startup-is-putting-1m-behind-five-unsolved-materials-science-problems-for-ai/
+    channel: >-
+      Cold e-mail; it is months old and small.
+    github_hint: >-
+      None found in the lab's GitHub.
+    likelihood: 2
+    likelihood_reason: A young computational startup; its challenges ask for methods, not experiments.
+    value: 2
+    value_reason: Indirect, as test data for a challenge rather than paid use.
+    email_draft: 4
+    email_hook: >-
+      One of your grand challenges maps grain structure to thermal properties, and printed metal can supply
+      measured grain structures.
+    sources:
+      - https://techcrunch.com/2026/11/05/a-yc-startup-is-putting-1m-behind-five-unsolved-materials-science-problems-for-ai/
+    notes: >-
+      The lab doesn't measure thermal properties today; grain structure would come from its microscopy.
