@@ -80,10 +80,11 @@ targets:
     hq: San Francisco, CA
     region: us
     advertised: >-
-      Claude Science, an AI workbench for scientists (30 Jun 2026, built for the life sciences). 10,000 free and
-      discounted Claude seats for academic scientists (Oct 2026). Claude Conjectures (17 Dec 2026): several
-      hundred biology conjectures found by thousands of Claude agents, with up to $100 million in grants for labs
-      that test them.
+      Claude Science, an AI workbench for scientists (30 Jun 2026, built for the life sciences), and 10,000 free
+      and discounted Claude seats for academic scientists. $150 million over three years for the Genesis Mission
+      (8 Oct 2026). Since 28 Oct 2026, NSF, Sloan, Simons, Schmidt Sciences and others hand out its credits. Claude
+      Conjectures (17 Dec 2026): several hundred biology conjectures found by thousands of Claude agents, with up
+      to $100 million in grants for labs that test them.
     outside_lab_use: >-
       Conjectures grants pay outside labs to run the experiments: $120,000 in cash (up to $20,000 of it for
       indirect costs) plus $100,000 in Claude credits per accepted project, for academic or nonprofit labs.
@@ -104,7 +105,7 @@ targets:
       byu-vcl #325 (the AI for Science application) and #326 (Claude Science); the digital-wetlab funding notes
       list Anthropic's credits (up to $50K, reviewed monthly).
     likelihood: 4
-    likelihood_reason: The credit application is already in and the programs are open, but none covers materials yet.
+    likelihood_reason: The credit application is in and the programs are open, but they focus on biology.
     value: 4
     value_reason: Credits now, and Conjectures-sized grants if a materials edition comes.
     email_draft: 1
@@ -114,13 +115,16 @@ targets:
       - https://www.anthropic.com/conjectures
       - https://www.anthropic.com/news/claude-science-ai-workbench
       - https://www.anthropic.com/news/genesis-mission-commitment
+      - https://www.anthropic.com/news/ai-for-science-expands-foundations-research-institutions
       - https://support.claude.com/en/articles/11199177-anthropic-s-ai-for-science-program
       - https://github.com/vertical-cloud-lab/byu-vcl/issues/325
     notes: >-
       Conjectures grants need an academic or nonprofit affiliation, the institution's approval, and Claude
       Enterprise or Team access (the Team plan for scientists counts). Reviews start in the first week of January
       2027. All current conjectures are biology; the VCL's wet lab could apply for one that fits its liquid
-      handling. Proposal (the lab's own): a materials edition of Conjectures.
+      handling. The AI for Science help page says the program focuses on biology and the life sciences, and none
+      of the 20 partners named on 28 Oct 2026 works on materials. NSF and Schmidt Sciences now distribute its
+      credits, a second route. Proposal (the lab's own): a materials edition of Conjectures.
 
   - id: microsoft-discovery
     org: Microsoft
@@ -209,6 +213,7 @@ targets:
       Your labs found 2,942 catalysts in three months, and Amazon now asks that discoveries work outside the lab.
     sources:
       - https://www.lila.ai/news/amazon-taps-lilas-autonomous-labs-for-nine-of-its-hardest-problems
+      - https://www.lila.ai/news/how-an-ai-run-lab-cracked-open-green-hydrogens-catalyst-problem
       - https://press.aboutamazon.com/2026/12/amazon-launches-discovery-labs-to-find-new-materials-faster
       - https://blogs.nvidia.com/blog/ai-for-science-software-cuda/
       - https://github.com/vertical-cloud-lab/structural-alloy-sdl-workshop/pull/2#issuecomment-4894418097
@@ -227,9 +232,9 @@ targets:
       Started a science blog (15 Nov 2026) that lists its results in mathematics and physics, among them a proof
       addressing the Navier-Stokes problem. On 26 Oct 2026 it released results in mathematics, computer science
       and physics and asked outside experts to form groups to check and explain them, alongside a $5 million
-      Simons Foundation initiative. GPT-Rosalind for the life sciences. For the Genesis Mission:
-      $4 million in Codex access for about 2,000 researchers and $3 million in API support for two large
-      scientific campaigns.
+      Simons Foundation initiative. GPT-Rosalind for the life sciences. For Genesis Mission researchers at
+      national laboratories and universities: $4 million in Codex access, $3 million in API support for two large
+      scientific campaigns, and up to $10 million in API use for $2.5 million spent.
     outside_lab_use: >-
       Twice ran its models on outside automated labs: GPT-5 on Ginkgo Bioworks' cloud lab (5 Feb 2026; 36,000
       reaction compositions on 580 plates, protein cost down 40%), and GPT-5.4 with Molecule.one's Maria lab
@@ -401,11 +406,11 @@ targets:
     hq: San Francisco, CA
     region: us
     advertised: >-
-      Kosmos, its AI scientist, is in use at biopharma companies (Incyte, May 2026; Eli Lilly). It reports
-      demonstrations across fields including materials science.
+      Kosmos, its AI scientist, is in use at several biopharma companies, including Incyte (19 May 2026).
     outside_lab_use: >-
-      None in materials found. Its May 2026 post says it validated Kosmos by reproducing stages of a drug's
-      clinical development, and its 2026 deals are with biopharma companies.
+      Says it worked with groups from Stanford, MIT, UCSF and other institutions to check that Kosmos proposes
+      and validates hypotheses at an expert level, and that a Nature paper showed a full lab-in-the-loop campaign
+      from disease to a new therapeutic (18 May 2026). Nothing in materials found.
     could_run: >-
       Kosmos hypotheses about aluminum alloys, tested on the lab's line; the lab already runs Edison jobs from
       GitHub.
@@ -414,6 +419,10 @@ targets:
     ask: >-
       A joint case study (Kosmos proposes, the lab tests), credits for the lab, and a letter.
     role: Kosmos product or partnerships lead
+    named_speaker:
+      name: Andrew White
+      title: Co-founder; co-wrote "How We Built Kosmos"
+      link: https://labs.edisonscientific.com/research/how-we-built-kosmos/
     channel: >-
       The lab's existing account; this repo runs Edison jobs through its API.
     github_hint: >-
@@ -514,7 +523,7 @@ targets:
     advertised: >-
       Launched the AI Materials Foundry on 20 Jul 2026 with more than 45 founding members (NVIDIA, Meta, Samsung,
       Hyundai, Applied Materials and others), built on its MIRA platform for "full discovery cycles from design
-      through experimental validation". The Henry Royce Institute and A*STAR joined as research members.
+      through experimental validation". The UK's Henry Royce Institute joined as a founding member.
     outside_lab_use: >-
       Relies on members' labs for experimental validation.
     could_run: >-
@@ -627,10 +636,12 @@ targets:
     hq: Menlo Park, CA
     region: us
     advertised: >-
-      Periodic Neon (Sep 2026), a model that reads X-ray diffraction from its own lab's search for superconductors
-      and magnets. Signed a Genesis Mission agreement (Dec 2025).
+      Periodic Neon (15 Sep 2026), a trillion-parameter model trained on its own lab data to read X-ray
+      diffraction, from high-throughput labs in Menlo Park that run around the clock to find superconductors and
+      magnets. Its site says it is also helping a semiconductor maker with heat dissipation on its chips. Signed a
+      Genesis Mission agreement (Dec 2025).
     outside_lab_use: >-
-      Runs its own lab in Menlo Park; no outside lab use found.
+      Runs its own labs; its thesis is that its own lab data trains its AI. No outside lab use found.
     could_run: >-
       Bulk and powder processing of metallic candidates it finds (magnets), if any reach that stage.
     gain: >-
@@ -650,11 +661,12 @@ targets:
     email_hook: >-
       Neon reads your diffraction data, and printed bulk samples are the step after a phase looks promising.
     sources:
-      - https://runtimewire.com/article/periodic-labs-neon-reinforcement-learning-infrastructure
+      - https://periodic.com/news/building-labs-that-learn
+      - https://periodic.com/
       - https://www.energy.gov/articles/energy-department-announces-collaboration-agreements-24-organizations-advance-genesis
       - https://github.com/vertical-cloud-lab/structural-alloy-sdl-workshop/pull/2#issuecomment-4894418097
     notes: >-
-      Open: a primary source for Neon (only secondary coverage was read so far).
+      Open: whether its chip heat-dissipation work involves metal parts, where printed aluminum could help.
 
   - id: radical-ai
     org: Radical AI
@@ -663,7 +675,8 @@ targets:
     hq: New York, NY
     region: us
     advertised: >-
-      Runs New York's first fully autonomous materials lab (Jan 2026). Purdue's torch test of one of its alloys
+      Is building New York's first fully autonomous materials lab, for about 100 AI-driven experiments a day, at
+      the Brooklyn Navy Yard (27 Jan 2026). Purdue's torch test of one of its alloys
       showed 125 times the environmental survivability of the aerospace alloy C103. A TIME Best Invention of 2026,
       and a Sandia partnership on hydrogen-separation materials (Sep 2026).
     outside_lab_use: >-
@@ -731,7 +744,7 @@ targets:
       inexpensive place to start.
     sources:
       - https://techcrunch.com/2026/11/10/psi-is-trying-to-make-a-business-out-of-ai-driven-scientific-discovery/
-      - https://www.hpcwire.com/off-the-wire/physical-superintelligence-raises-58m-to-develop-ai-physics-platform/
+      - https://theaiinsider.tech/2026/09/07/physical-superintelligence-raises-58m-to-develop-ai-physics-platform/
     notes: >-
       Proposal (the lab's own): heat flow in printed aluminum. The lab measures density and tensile properties
       today, not thermal ones, so that would need a partner instrument.
@@ -743,9 +756,9 @@ targets:
     hq: Redwood City, CA
     region: us
     advertised: >-
-      Launched Catalyst and Apex (Jul 2026). Citrine says Apex has cut the experiments needed to reach target
-      properties by up to 50%, and that its platform generates 70,000 experiment suggestions a month. A
-      Capgemini partnership runs from PFAS-free coatings to cost-resilient alloys.
+      Launched Catalyst and Apex (7 Jul 2026). Citrine says Apex has cut the experiments needed on complex
+      problems by up to 50%, and that its platform generates 70,000 experiment suggestions a month. Its
+      Capgemini partnership runs "from PFAS-free coatings to cost-resilient alloys".
     outside_lab_use: >-
       Its customers run the suggested experiments in their own labs.
     could_run: >-
@@ -756,6 +769,10 @@ targets:
     ask: >-
       A referral pilot, platform access for the lab, and a letter of collaboration.
     role: Academic and startup programs lead
+    named_speaker:
+      name: Greg Mulholland
+      title: CEO; quoted on Catalyst and Apex
+      link: https://chemanager-online.com/en/news/citrine-launches-catalyst-and-apex-to-make-ai-easier-for-materials-scientists-to-use-and-trust
     channel: >-
       Its academic and startup pilot programs; company-landscape.md already lists it as a possible partner.
     github_hint: >-
@@ -769,7 +786,7 @@ targets:
       Apex cuts the experiments a customer needs by up to half, and some of your customers have no metals lab to
       run them.
     sources:
-      - https://citrine.io/media-post/citrine-launches-catalyst-and-apex-to-make-ai-easier-for-materials-scientists-to-use-and-trust/
+      - https://chemanager-online.com/en/news/citrine-launches-catalyst-and-apex-to-make-ai-easier-for-materials-scientists-to-use-and-trust
       - https://www.capgemini.com/capgemini-and-citrine/
     notes: >-
       Open: whether Citrine refers customers to outside labs at all.

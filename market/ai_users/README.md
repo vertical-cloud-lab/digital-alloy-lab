@@ -89,6 +89,12 @@ Score is likelihood x value (both 1 to 5; see "How the scores work"). The CSV ha
   plate-based biology lab. What the lab adds is a printed part and its tensile data, a check that screens and
   simulations can't give. Amazon's rule that a material counts only "when it works in the real world" makes the
   same point.
+- **Heat is a common thread.** Amazon's first Discovery Labs programs include data-center cooling. PSI earns its
+  revenue so far by simulating heat and power in data centers. Periodic Labs is helping a chip maker with heat
+  dissipation ([its site](https://periodic.com/)), and one of Discovered Materials' challenges maps grain
+  structure to thermal properties. Printed aluminum heat exchangers would be the lab's nearest offer. The lab
+  measures density and tensile properties, not thermal ones, so this needs a partner instrument (a proposal,
+  not a capability yet).
 - **Two warm leads already exist in the GitHub.** Lila Sciences expressed interest in self-driving-lab efforts
   (your note on the workshop's sponsor list), and the lab is already a customer of Edison Scientific. Meta is
   already a partner through the BoTorch letter, so it is listed only so that it isn't approached twice.
