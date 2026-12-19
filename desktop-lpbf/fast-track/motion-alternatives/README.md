@@ -448,8 +448,8 @@ full answer is in [`byu-recoater/README.md`](byu-recoater/README.md).
 - **Precision (model):** predicted blade-height scatter in FT-1 of 0.7-1.8 µm (one sigma) for the BYU stage
   against 0.7-2.4 µm for the X-LSM150A, and 0.4-1.3 µm against 0.5-1.7 µm on the clean bench. The difference in
   FT-1 is the arm: CalculiX gives the BYU arm and its seat 10.2-12.2 µm/N at the blade, against 11.0-16.8 µm/N for
-  the hopper on the X-LSM's upright with its carriage rigid. T1 measures both stages the same way, and T1b measures
-  each arm.
+  the hopper on the X-LSM's upright with its carriage rigid. Not counted: the BYU seat's re-seat after each dose.
+  T1 measures both stages the same way, and T1b measures each arm and the re-seat.
 - **Pass marks** ([`byu-recoater/tests/README.md`](byu-recoater/tests/README.md)):
   - **T1**, at every point: sigma ≤ 1.5 µm; every stroke within ±5 µm of the mean; no drift over 2 µm.
   - **T1b**, the BYU arm: the breakaway lets go at 2-20 N along x, holds 2 N pulled down and 30 s of the hopper's

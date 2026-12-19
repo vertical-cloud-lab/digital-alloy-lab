@@ -260,6 +260,8 @@ ACS724 current sensor in the 48 V feed; the inductive home switch; S17's groundi
 - [ ] To stop for the day: `p` at a pause, then `quit`. To resume: `t2 byu-t2 3000 <next stroke>`.
 - [ ] After stroke 3,000: photos of the rails, wipers, screw cover, seal housing and box, before any cleaning. Wipe
       the module's outside only (no new grease) and run T1 `byu-40-postT2` with the same target and master.
+- [ ] Then lift the arm off its seat and photograph the balls and pins under a 10x loupe: dents, fretting marks,
+      powder in the grooves. The seat chattered at every dose (model, [`../out/seat_statics.md`](../out/seat_statics.md)).
 - [ ] Then clean the module and box (NFPA 484 vacuum, wipe) for T3.
 
 **Data:** `t2_<run>.csv` on the Pico into `data/t2_endurance.csv` (stroke, event, time, home edge, rest, spread and

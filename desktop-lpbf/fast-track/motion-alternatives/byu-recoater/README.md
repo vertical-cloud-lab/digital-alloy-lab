@@ -50,6 +50,7 @@ Jan 20.
     are about 3 µm/N of that (Hertz).
   - The rest is the guide's running scatter, an estimate for both. Only T1 can say which stage is better, so T1
     runs on both, and T1b measures each arm's stiffness.
+  - Not counted: the BYU seat's re-seat after each dose (below), which no model gives.
 - **Its crash breakaway lets go lower than first drawn:** 2.5-4 N along x at the blade, not 8-10 N
   ([`out/seat_statics.md`](out/seat_statics.md), model). That protects the stage with room to spare, and while
   spreading the seat still holds about 5 times the powder's drag.
