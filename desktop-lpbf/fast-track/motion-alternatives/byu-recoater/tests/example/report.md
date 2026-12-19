@@ -26,7 +26,7 @@ Pass: sigma <= 0.5 um, or, for a 1 um indicator, every read on two adjacent digi
 | E1 | 20 | 5.1 | 0.69 | 0.47 | 3.0 | 1.5 | +0.6 | 0.7 | PASS | PASS | met | PASS |
 | E2 | 20 | 26.7 | 0.66 | 0.42 | 2.0 | 1.3 | +1.0 | 0.0 | PASS | PASS | met | PASS |
 
-- **Run verdict: PASS** (every point's sigma, deviation and drift marks). Height is the target's mean minus the master's (the raw mean where no master was read), in um.
+- **Run verdict: PASS** (every point's sigma, deviation and drift marks, and every point run: L, C, R, E1, E2, 20 strokes each). Height is the target's mean minus the master's (the raw mean where no master was read), in um.
 - Straightness (point C against the line through L and R): +26.9 um. Recorded, not a mark.
 - Roll check: blade end E2 minus E1, +21.6 um (master-referenced). Recorded.
 
@@ -40,7 +40,7 @@ Pass: sigma <= 0.5 um, or, for a 1 um indicator, every read on two adjacent digi
 | E1 | 20 | -20.8 | 0.94 | 0.80 | 3.0 | 1.6 | +0.2 | 0.7 | PASS | PASS | met | PASS |
 | E2 | 20 | -10.0 | 0.83 | 0.66 | 3.0 | 1.8 | +0.8 | 0.3 | PASS | PASS | met | PASS |
 
-- **Run verdict: PASS** (every point's sigma, deviation and drift marks). Height is the target's mean minus the master's (the raw mean where no master was read), in um.
+- **Run verdict: PASS** (every point's sigma, deviation and drift marks, and every point run: L, C, R, E1, E2, 20 strokes each). Height is the target's mean minus the master's (the raw mean where no master was read), in um.
 - Straightness (point C against the line through L and R): +3.2 um. Recorded, not a mark.
 - Roll check: blade end E2 minus E1, +10.8 um (master-referenced). Recorded.
 
@@ -54,7 +54,7 @@ Pass: sigma <= 0.5 um, or, for a 1 um indicator, every read on two adjacent digi
 | E1 | 20 | -21.3 | 0.89 | 0.73 | 3.0 | 1.5 | +0.6 | -0.3 | PASS | PASS | met | PASS |
 | E2 | 20 | -9.6 | 0.85 | 0.69 | 3.0 | 1.9 | +0.0 | 0.7 | PASS | PASS | met | PASS |
 
-- **Run verdict: PASS** (every point's sigma, deviation and drift marks). Height is the target's mean minus the master's (the raw mean where no master was read), in um.
+- **Run verdict: PASS** (every point's sigma, deviation and drift marks, and every point run: L, C, R, E1, E2, 20 strokes each). Height is the target's mean minus the master's (the raw mean where no master was read), in um.
 - Straightness (point C against the line through L and R): +3.4 um. Recorded, not a mark.
 - Roll check: blade end E2 minus E1, +11.8 um (master-referenced). Recorded.
 
@@ -68,7 +68,7 @@ Pass: sigma <= 0.5 um, or, for a 1 um indicator, every read on two adjacent digi
 | E1 | 20 | -19.7 | 1.03 | 0.89 | 4.0 | 2.0 | +0.4 | 0.7 | PASS | PASS | met | PASS |
 | E2 | 20 | -7.7 | 0.83 | 0.66 | 3.0 | 1.5 | +0.2 | 1.0 | PASS | PASS | met | PASS |
 
-- **Run verdict: PASS** (every point's sigma, deviation and drift marks). Height is the target's mean minus the master's (the raw mean where no master was read), in um.
+- **Run verdict: PASS** (every point's sigma, deviation and drift marks, and every point run: L, C, R, E1, E2, 20 strokes each). Height is the target's mean minus the master's (the raw mean where no master was read), in um.
 - Straightness (point C against the line through L and R): +4.3 um. Recorded, not a mark.
 - Roll check: blade end E2 minus E1, +12.0 um (master-referenced). Recorded.
 
@@ -78,7 +78,7 @@ Pass: sigma <= 0.5 um, or, for a 1 um indicator, every read on two adjacent digi
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---|---|---|---|
 | C | 20 | -16.4 | 1.00 | 0.86 | 4.0 | 2.4 | +0.0 | 0.0 | PASS | PASS | met | PASS |
 
-- **Run verdict: PASS** (every point's sigma, deviation and drift marks). Height is the target's mean minus the master's (the raw mean where no master was read), in um.
+- **Run verdict: PASS** (every point's sigma, deviation and drift marks, and every point run: C, 20 strokes each). Height is the target's mean minus the master's (the raw mean where no master was read), in um.
 
 ### byu, run SYN-byu-dose-bench (no stage moves; floor 0.50 um)
 
@@ -86,7 +86,7 @@ Pass: sigma <= 0.5 um, or, for a 1 um indicator, every read on two adjacent digi
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---|---|---|---|
 | C | 20 | -16.0 | 0.95 | 0.81 | 4.0 | 2.2 | -0.2 | -0.3 | PASS | PASS | met | PASS |
 
-- **Run verdict: PASS** (every point's sigma, deviation and drift marks). Height is the target's mean minus the master's (the raw mean where no master was read), in um.
+- **Run verdict: PASS** (every point's sigma, deviation and drift marks, and every point run: C, 20 strokes each). Height is the target's mean minus the master's (the raw mean where no master was read), in um.
 
 ### byu, run SYN-byu-dose-bench-3000 (no stage moves; floor 0.50 um)
 
@@ -94,7 +94,7 @@ Pass: sigma <= 0.5 um, or, for a 1 um indicator, every read on two adjacent digi
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---|---|---|---|
 | C | 20 | -17.3 | 1.14 | 1.02 | 5.0 | 3.2 | -1.4 | 0.3 | PASS | PASS | not met | PASS |
 
-- **Run verdict: PASS** (every point's sigma, deviation and drift marks). Height is the target's mean minus the master's (the raw mean where no master was read), in um.
+- **Run verdict: PASS** (every point's sigma, deviation and drift marks, and every point run: C, 20 strokes each). Height is the target's mean minus the master's (the raw mean where no master was read), in um.
 
 ## T1b: the arm and the breakaway
 
@@ -172,7 +172,7 @@ Pass: sigma <= 0.5 um, or, for a 1 um indicator, every read on two adjacent digi
 | test | BYU stage | Zaber X-LSM150A |
 |---|---|---|
 | T0 indicator floor | PASS | (same indicator) |
-| T1 blade height, clean | PASS | PASS |
+| T1 blade height, clean (BYU at 40 and 26 mm/s, the Zaber at 26; every point, 20 strokes) | PASS | PASS |
 | T1b arm and breakaway (release, tip, vibration, re-seat) | PASS | stiffness only |
 | T1b dosing run: T1's marks at C with a dose before each stroke | PASS | - |
 | T2 endurance in powder | PASS | not run (no powder on the Zaber) |

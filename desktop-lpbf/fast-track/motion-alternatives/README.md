@@ -457,7 +457,7 @@ full answer is in [`byu-recoater/README.md`](byu-recoater/README.md).
     and on the bench, 20 doses read at the blade pass T1's marks before and after 3,000 more, moving ≤ 5 µm.
   - **T2**, 3,000 strokes in powder:
     - no alarm;
-    - home within ±0.05 mm;
+    - home within ±0.1 mm;
     - stroke current up no more than 20 %;
     - heights moved ≤ 5 µm.
   - **T3**, the box with the module against FT-0's purge:

@@ -135,7 +135,7 @@ powder. **Equipment:** as above, plus the stage and its controller: the BYU modu
 - [ ] sigma ≤ 1.5 µm;
 - [ ] every stroke within ±5 µm of the point's mean (goal ±3 µm, reported only);
 - [ ] the last five strokes' mean within 2 µm of the first five's. At sigma 1.5 µm, noise alone fails this about
-      1 time in 25 (model), so rerun a point once before calling it drift. If the master drifted by the same amount,
+      1 time in 30 (model), so rerun a point once before calling it drift. If the master drifted by the same amount,
       the setup moved, not the stage.
 - Recorded, not marks: straightness (point C against the line through L and R; flagged over 30 µm) and E2 minus E1.
 
@@ -292,8 +292,12 @@ return currents, alarm).
 
 **Pass:**
 - [ ] no CL42T alarm;
-- [ ] every home edge within ±0.05 mm of the first homing (a coupling or nut slip the motor's encoder can't see);
-- [ ] spread-stroke current: the last 100 strokes' median ≤ 1.2 × the first 100's;
+- [ ] every home edge within ±0.1 mm of the first homing (a coupling or nut slip the motor's encoder can't see). The
+      switch alone repeats to about 0.05 mm (estimate), and the module warms 13-17 K over T2, so a tighter mark would
+      fail a healthy stage;
+- [ ] spread-stroke current: the last 100 strokes' median ≤ 1.2 × the first 100's. It is read on the 48 V feed, where
+      the seal's friction and the driver dominate (the spread itself takes about 0.08 W), so it catches only gross
+      binding; the home edge and T1 after T2 are the finer checks;
 - [ ] T1 after T2 passes, and each point's height (master-referenced) moved ≤ 5 µm.
 
 **Time:** about 5.3 s a stroke (model, from the speeds and 1,000 mm/s²), so 3,000 strokes take about 4.5 h, plus
@@ -326,9 +330,10 @@ shaft.
 - The same analyzer plumbing, valve and sample flow (write the flow down). Log every 10 s: O2, RH and temperature (or
   frost point), box pressure, flow. The Pi I/O node logs G5 if it is wired; otherwise film its display.
 - The trace cell opens only below 1.5 % O2 (`config.py` trace_open_below_pct). The exhaust's percent-range
-  transmitter waits in budget-35k, so read a borrowed 0-25 % O2 meter on the exhaust, or open the cell at 2.5 min (the
-  CFD has 1.5 % at about 1.5 min and 1000 ppm at 3.1 min, model). The cell reads low until the box's gas reaches it;
-  `analyze.py` takes the time after which O2 stays below each mark.
+  transmitter waits in budget-35k, so read a borrowed 0-25 % O2 meter on the exhaust, or open the cell by 2.0 min (the
+  CFD has 1.5 % at about 1.5 min and 1000 ppm at 3.1 min, model). The cell reads low until the box's gas reaches it
+  (t90 about 30 s), so opened at 2.75 min or later it can miss run A's 1000 ppm crossing altogether, and the run is
+  lost. `analyze.py` takes the time after which O2 stays below each mark.
 
 **Runs:** **A**, the baseline: no module, the left-wall hole blanked (FT-0's own purge on Wed Jan 13 counts if logged
 the same way). **B**, the BYU module, its seal housing in the left wall, the motor outside. **C** (optional), the

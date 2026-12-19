@@ -36,9 +36,11 @@ T1B_VIB = 5.0             # um, the blade's move over 30 s of the hopper's vibra
 T1B_RESEAT = 5.0          # um, every re-seat within this of the re-seats' mean
 T1B_STIFF_FLAG = 25.0     # um/N at the blade, flagged above (model about 12 for the BYU T3 arm); recorded, not a mark
 T2_STROKES = 3000
-T2_HOME_MM = 0.05         # the home edge stays within this of the first homing
+T2_HOME_MM = 0.10         # the home edge stays within this of the first homing (the switch alone: ~0.05 mm)
 T2_CURRENT_RISE = 0.20    # last 100 strokes' median spread current over the first 100's
 T2_SHIFT = 5.0            # um, each T1 point's height after T2 minus before
+T1_POINTS = ("L", "C", "R", "E1", "E2")   # every T1 run covers these, T1_N strokes each (T1b's dosing runs: C only)
+T1_N = 20
 T3_ADD_MIN, T3_RATIO = 1.0, 1.3        # B's time to 1000 ppm <= A's + 1 min and <= 1.3 x A's
 T3_FLOOR_ADD, T3_FLOOR_MAX = 50.0, 500.0
 T3_HOLD_RATIO = 1.5
@@ -93,6 +95,8 @@ def t0_floor(rows, runs):
     indicator that shows the same digit 20 times has a floor of 0.29 um, not 0."""
     res = []
     for (stage, run), rs in groups(rows, "stage", "run").items():
+        if (runs.get(run, {}).get("test") or "").strip().upper() == "T0B" or run.lower().endswith("t0b"):
+            continue                    # T0b is a diagnostic (the indicator on the stage's stand), not the floor
         x = np.array([v for v in (num(r["reading_um"]) for r in rs) if v is not None])
         if len(x) < 2:
             continue
@@ -101,7 +105,7 @@ def t0_floor(rows, runs):
         q = res_um / math.sqrt(12)
         # a 1 um indicator whose reads split between two digits shows sigma ~0.51 however good it is, so for it the
         # mark is "every read on two adjacent digits" (range <= one count)
-        two = res_um >= 1.0 and float(np.ptp(x)) <= res_um
+        two = res_um >= 1.0 and float(np.ptp(x)) <= res_um + 1e-6       # 12.70 / 13.97 is 1.27, not 1.2700000000000014
         res.append(dict(stage=stage, run=run, n=len(x), mean=float(x.mean()), sigma=s, rng=float(np.ptp(x)),
                         used=max(s, q), two=two, ok=s <= T0_SIGMA or two))
     return res
@@ -143,9 +147,11 @@ def t1_points(rows, runs, t0):
                           goal=float(np.abs(dev).max()) <= T1_GOAL, ok_drift=abs(drift) <= T1_DRIFT)
         if pts:
             out[(stage, run)] = dict(points=pts, floor=flo)
-    for key, d in out.items():
+    for (stage, run), d in out.items():
         P = d["points"]
-        d["ok"] = all(p["ok_sigma"] and p["ok_dev"] and p["ok_drift"] for p in P.values())
+        need = ("C",) if "dose" in run else T1_POINTS
+        d["missing"] = [q for q in need if q not in P or P[q]["n"] < T1_N]
+        d["ok"] = all(p["ok_sigma"] and p["ok_dev"] and p["ok_drift"] for p in P.values()) and not d["missing"]
         d["straight"], d["straight_note"] = None, ""
         if all(q in P for q in "LCR"):
             use = "height" if all(P[q]["height"] is not None for q in "LCR") else "mean"
@@ -322,16 +328,22 @@ def t3_marks(t3):
             m["time to 1000 ppm <= A + %g min and <= %g x A" % (T3_ADD_MIN, T3_RATIO)] = (
                 "%.2f vs %.2f min" % (b["t1000"], a["t1000"]),
                 b["t1000"] <= a["t1000"] + T3_ADD_MIN and b["t1000"] <= T3_RATIO * a["t1000"])
+        elif a["t1000"]:
+            m["time to 1000 ppm"] = ("B never reached it, or its sensor missed it", False)
         else:
-            m["time to 1000 ppm"] = ("not reached or not seen", False if a["t1000"] else None)
+            m["time to 1000 ppm"] = ("A's crossing not seen (open the trace cell by 2.0 min); rerun A", False)
+        k = "idle floor <= A + %g ppm and < %g ppm" % (T3_FLOOR_ADD, T3_FLOOR_MAX)
         if a["floor"] is not None and b["floor"] is not None:
-            m["idle floor <= A + %g ppm and < %g ppm" % (T3_FLOOR_ADD, T3_FLOOR_MAX)] = (
-                "%.0f vs %.0f ppm" % (b["floor"], a["floor"]),
-                b["floor"] <= a["floor"] + T3_FLOOR_ADD and b["floor"] < T3_FLOOR_MAX)
+            m[k] = ("%.0f vs %.0f ppm" % (b["floor"], a["floor"]),
+                    b["floor"] <= a["floor"] + T3_FLOOR_ADD and b["floor"] < T3_FLOOR_MAX)
+        else:
+            m[k] = ("missing: no idle data for %s" % ("A" if a["floor"] is None else run), False)
+        k = "hold O2 rise <= %g x A (A taken as at least %g ppm/min)" % (T3_HOLD_RATIO, T3_SLOPE_FLOOR)
         if a["hold_slope"] is not None and b["hold_slope"] is not None:
             ref = max(a["hold_slope"], T3_SLOPE_FLOOR)
-            m["hold O2 rise <= %g x A (A taken as at least %g ppm/min)" % (T3_HOLD_RATIO, T3_SLOPE_FLOOR)] = (
-                "%.2f vs %.2f ppm/min" % (b["hold_slope"], a["hold_slope"]), b["hold_slope"] <= T3_HOLD_RATIO * ref)
+            m[k] = ("%.2f vs %.2f ppm/min" % (b["hold_slope"], a["hold_slope"]), b["hold_slope"] <= T3_HOLD_RATIO * ref)
+        else:
+            m[k] = ("missing: no hold data for %s" % ("A" if a["hold_slope"] is None else run), False)
         tc = min(a["t_purge_end"] or 0, b["t_purge_end"] or 0)
         ha, hb = h2o_at(a, tc), h2o_at(b, tc)
         if ha is not None and hb is not None:
@@ -343,6 +355,8 @@ def t3_marks(t3):
                 lab = "%g %%RH" % RH_TOL
             m["water at %.1f min (the shorter purge's end) <= A + %s (%.0f ppmv)" % (tc, lab, tol)] = (
                 "%.0f vs %.0f ppmv" % (hb, ha), hb <= ha + tol)
+        else:
+            m["water at the end of the purge"] = ("missing: no humidity data", False)
         marks.append((run, b["stage"], m))
     return marks
 
@@ -538,8 +552,12 @@ def main(argv):
                     pf(q["ok_drift"]) + (" (the master drifted too)" if not q["ok_drift"] and q["mdrift"] is not None
                                          and abs(q["drift"] - q["mdrift"]) <= T1_DRIFT else ""))]
             s = d["straight"]
-            L += ["", "- **Run verdict: %s** (every point's sigma, deviation and drift marks). Height is the target's "
-                  "mean minus the master's (the raw mean where no master was read), in um." % pf(d["ok"])]
+            L += ["", "- **Run verdict: %s** (every point's sigma, deviation and drift marks, and every point run: %s, "
+                  "%d strokes each). Height is the target's mean minus the master's (the raw mean where no master "
+                  "was read), in um." % (pf(d["ok"]), "C" if "dose" in run else ", ".join(T1_POINTS), T1_N)]
+            if d["missing"]:
+                L += ["- **Missing or short:** %s. A point redone in a later run under the same speeds replaces this "
+                      "one in the decision sheet." % ", ".join(d["missing"])]
             if s is not None:
                 L += ["- Straightness (point C against the line through L and R): %+.1f um%s%s. Recorded, not a mark."
                       % (s, " **FLAG: over %g um**" % T1_STRAIGHT_FLAG if abs(s) > T1_STRAIGHT_FLAG else "",
@@ -643,9 +661,30 @@ def main(argv):
 
     # the decision sheet
     dose = lambda r: "dose" in r            # T1b's dosing run: T1 at C with a dose before each stroke (byu-dose)
-    byu_t1 = [d["ok"] for (s, r), d in t1.items() if s == "byu" and not runs.get(r, {}).get("baseline") and not dose(r)]
+    order = {r: i for i, r in enumerate(runs)}          # runs.csv's row order: a later run redoes an earlier one
+
+    def clean_t1(stage, speeds):
+        """The clean T1 at each required spread speed: every point present with T1_N strokes, judged on the latest
+        run (runs.csv order) that measured it, so a point redone in a later run replaces the first try."""
+        oks = []
+        for sp in speeds:
+            pts = {}
+            for (s_, r), d in sorted(t1.items(), key=lambda kv: order.get(kv[0][1], -1)):
+                if s_ != stage or dose(r) or runs.get(r, {}).get("baseline"):
+                    continue
+                if num(runs.get(r, {}).get("spread_mm_s")) != sp:
+                    continue
+                for q, v in d["points"].items():
+                    if v["n"] >= T1_N:
+                        pts[q] = v
+            oks.append(all(q in pts for q in T1_POINTS) and all(
+                pts[q]["ok_sigma"] and pts[q]["ok_dev"] and pts[q]["ok_drift"] for q in T1_POINTS))
+        return oks
+
+    any_t1 = lambda stage: any(s_ == stage and not dose(r) and not runs.get(r, {}).get("baseline") for s_, r in t1)
+    byu_t1 = clean_t1("byu", (40.0, 26.0)) if any_t1("byu") else []
     byu_dose = [d["ok"] for (s, r), d in t1.items() if s == "byu" and dose(r)]
-    zab_t1 = [d["ok"] for (s, r), d in t1.items() if s == "zaber"]
+    zab_t1 = clean_t1("zaber", (26.0,)) if any_t1("zaber") else []
     byu_t2 = [d for d in t2 if d["stage"] == "byu"]
     t2_ok = bool(byu_t2) and all(d["ok_done"] and d["ok_alarm"] and d["ok_edge"] and d["ok_rise"] for d in byu_t2)
     rep_ok = bool(sh) and all(r["ok"] for r in sh) and all(t1[(s, r)]["ok"] for (s, r) in t1
@@ -660,7 +699,8 @@ def main(argv):
     L += ["## Decision sheet", "",
           "| test | BYU stage | Zaber X-LSM150A |", "|---|---|---|",
           "| T0 indicator floor | %s | (same indicator) |" % yn(all(r["ok"] for r in t0) if t0 else None),
-          "| T1 blade height, clean | %s | %s |" % (yn(all(byu_t1) if byu_t1 else None), yn(all(zab_t1) if zab_t1 else None)),
+          "| T1 blade height, clean (BYU at 40 and 26 mm/s, the Zaber at 26; every point, %d strokes) | %s | %s |" % (
+              T1_N, yn(all(byu_t1) if byu_t1 else None), yn(all(zab_t1) if zab_t1 else None)),
           "| T1b arm and breakaway (release, tip, vibration, re-seat) | %s | stiffness only |" % yn(
               t1b_ok if b1b else None),
           "| T1b dosing run: T1's marks at C with a dose before each stroke | %s | - |" % yn(
@@ -676,10 +716,13 @@ def main(argv):
           "open "
           "the eBay return by Wed Jan 20 (the window closes about Jan 29: read the date off the order). Otherwise "
           "keep the Zaber.", "",
-          "**From these data: %s**" % ("the BYU stage passes every gate: return the Zaber." if verdict else
-                                       "the BYU stage has not passed every gate: keep the Zaber."), ""]
+          "**From these data: %s**" % (
+              "the Zaber failed its own T1: open its return whatever the BYU result (README, decision sheet)."
+              if zab_t1 and not all(zab_t1) else
+              "the BYU stage passes every gate: return the Zaber." if verdict else
+              "the BYU stage has not passed every gate: keep the Zaber."), ""]
     if zab_t1 and not all(zab_t1):
-        L += ["The Zaber failed its own T1: see the README's decision sheet before anything else.", ""]
+        L += ["FT-1 then needs the BYU stage (route C's dates) or the X-LSM150B on a requisition.", ""]
     with open(os.path.join(out, "report.md"), "w") as f:
         f.write("\n".join(L))
     print("wrote", os.path.join(out, "report.md"))
