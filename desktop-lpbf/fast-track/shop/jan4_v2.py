@@ -199,6 +199,8 @@ def main():
     print(hdr)
     C = [("80/20 group on the card Dec 18 (the rest Jan 4)", run2(card=("80/20",), card_day=D(2026, 12, 18))),
          ("80/20 group on the card Mon Dec 28", run2(card=("80/20",), card_day=D(2026, 12, 28))),
+         ("80/20 group on the card Mon Dec 28, C5's 24 V supply from a distributor's stock on Jan 4 (2-4)",
+          run2(card=("80/20",), card_day=D(2026, 12, 28), c5="stock")),
          ("80/20 group on the card Fri Jan 1 - Sun Jan 3 (80/20 has it Mon Jan 4)",
           run2(card=("80/20",), card_day=D(2027, 1, 1))),
          ("80/20 + bench + cabinet electronics + AutomationDirect cabinet on the card Fri Jan 1 - Sun Jan 3",

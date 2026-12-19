@@ -49,6 +49,7 @@ high case, what sets each step:
 |---|---|---|---|---|
 | 80/20 group on the card Dec 18 (the rest Jan 4) | Wed Jan 20 (-1) | Fri Jan 22 (-1) | Wed Jan 27 (-1) | Fri Feb 5 (-1) |
 | 80/20 group on the card Mon Dec 28 | Wed Jan 20 (-1) | Fri Jan 22 (-1) | Wed Jan 27 (-1) | Fri Feb 5 (-1) |
+| 80/20 group on the card Mon Dec 28, C5's 24 V supply from a distributor's stock on Jan 4 (2-4) | Tue Jan 19 (-2) | Thu Jan 21 (-2) | Tue Jan 26 (-2) | Thu Feb 4 (-2) |
 | 80/20 group on the card Fri Jan 1 - Sun Jan 3 (80/20 has it Mon Jan 4) | Wed Jan 20 (-1) | Fri Jan 22 (-1) | Wed Jan 27 (-1) | Fri Feb 5 (-1) |
 | 80/20 + bench + cabinet electronics + AutomationDirect cabinet on the card Fri Jan 1 - Sun Jan 3 | Tue Jan 19 (-2) | Thu Jan 21 (-2) | Tue Jan 26 (-2) | Thu Feb 4 (-2) |
 | those four groups on the card Mon Dec 28 | Fri Jan 15 (-3) | Wed Jan 20 (-3) | Mon Jan 25 (-3) | Wed Feb 3 (-3) |

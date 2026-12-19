@@ -211,7 +211,7 @@ actually sets S1, S2, FT-0 and FT-1 now."
 
 | item | deferred to Jan 4 costs | bought early would have taken | note |
 |---|---|---|---|
-| 80/20 lengths (all 17 80/20 Inc. lines, $1,596 plus shipping) | 1 / 1 / 1 / 1 (high case: 1) | $1,596 of card room | the same 1 day bought Dec 18, Dec 22 or Dec 28; with C5's SDR-240-24 (about $95 from Mouser's stock; TRC had none on Dec 18) it is 2 days (model, at TRC's lead time; not re-run at Mouser's) |
+| 80/20 lengths (all 17 80/20 Inc. lines, $1,596 plus shipping) | 1 / 1 / 1 / 1 (high case: 1) | $1,596 of card room | the same 1 day bought Dec 18, Dec 22 or Dec 28; with C5's SDR-240-24 ordered Jan 4 from Mouser's stock (TRC had none on Dec 18), the same card buy gives 2 days (model, re-run Dec 19: first tracks Tue Jan 26, `out/jan4-v2.md`) |
 | Saginaw box E1 (pending, $694) | 0 if in hand by **Wed Jan 20** (Fri Jan 22 high), then day for day; backordered 15-25 working days: +9 on S2, FT-0 and FT-1 | $694 (spent, if it went through) | the Jan 6 VF-4 cut isn't on the path: the box has about 9 working days of float after it. Its risk is the ship date: none shown (rig, 02:21 UTC), and AutomationDirect showed "Backordered" on Dec 18 |
 | 2 x SL4848-VR-D ($286) | 0 (FT-0's heat has about 12 working days of float) | $286 | scarce, not slow: 3 available (rig, 02:20 UTC). The SL4848-VR (AC supply, $143, 37 available) is a same-price fallback |
 | 2 x HDR-150-15 (pending, about $110) | 0: a Jan 4 order (2-4 days) lands Jan 8, against S1's optics on Jan 20 | $110 | none |
@@ -241,7 +241,8 @@ actually sets S1, S2, FT-0 and FT-1 now."
     - **A card order Dec 22-23 or Dec 28-30 gains 1 to 4 working days.** It is possible only with a raised limit, the
       department custodian's card, or a cycle that closed before then:
       - the 80/20 order alone: 1 day;
-      - with C5's SDR-240-24 (Mouser's stock; TRC had none): 2 days at TRC's lead time (model, not re-run);
+      - the 80/20 order on the card and C5's SDR-240-24 from Mouser's stock on the Jan 4 list: 2 days (model,
+        re-run Dec 19: first tracks Tue Jan 26);
       - the whole "S1 wall" (the 80/20 order, the bench, the cabinet's electronics, AutomationDirect's cabinet lines and
         the S1-FT-0 flat pieces): about $7,000 in about a dozen vendors' orders, each under $3,500, spread over at least
         two card days (BYU's page: "typically 5-10 transactions per day"). That gives S1 Thu Jan 14,
@@ -309,8 +310,8 @@ actually sets S1, S2, FT-0 and FT-1 now."
    - For a temporary monthly limit for the S1 wall, or the department custodian's card ($20,000 a month).
 
    If either comes through by Dec 23, buy the S1 wall on the card Dec 22-23 or Dec 28-30: first tracks Jan 22 against
-   Jan 28. If the raise is small, buy 80/20's order (cut only) and the SDR-240-24 from a distributor's stock (2 days;
-   the DDR-30G-12 isn't needed for S1). Don't split a vendor's order. **Strike whatever goes on the card from the Jan
+   Jan 28. If the raise is small, buy only 80/20's order (cut only) on the card. With the SDR-240-24 from Mouser's stock on
+   the Jan 4 list, that gives 2 days (model); the DDR-30G-12 isn't needed for S1. Don't split a vendor's order. **Strike whatever goes on the card from the Jan
    4 request before it is approved**, so nothing is bought twice. The S1 wall's parcels then join section 9's
    receiving plan, and the bench's freight needs the ELLB dock on a working day (Dec 28-30 or Jan 4).
 4. **Sterling, Mon Dec 21: send the LSO and EHS requests in `day0/`** if they haven't gone, and ask Facilities for the
