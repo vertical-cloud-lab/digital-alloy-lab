@@ -1,4 +1,4 @@
-"""Review driver v2 (Dec 19): jan4_plan.py (commit acf95c56) with its inputs corrected for the $35k cap plan and the
+"""Review driver v2 (Dec 19): jan4_plan.py (the first attempt's driver, committed here with this review) with its inputs corrected for the $35k cap plan and the
 Dec 18 round-2 buys, FT-1 (first coupons) added, and the five items the earlier review ranked higher costed one at a
 time. Imports jan4_plan.py, break_plan.py and byu_orders.py unchanged and patches their inputs in memory.
 
@@ -21,7 +21,7 @@ ranked higher, gate floats and arrivals; writes nothing unless --json is given.
 
     python3 desktop-lpbf/fast-track/shop/jan4_v2.py [--json out.json] [--late]
 
-Needs jan4_plan.py (commit acf95c56) next to it. Standard library only.
+Needs jan4_plan.py next to it. Standard library only.
 """
 from __future__ import annotations
 

@@ -716,7 +716,7 @@ def md_bought(t, link="bought.csv"):
 # The chiller under the cap (L10 in place of the loop, L10w): Sterling's follow-up of Dec 19 asked for a fresh pick.
 CHILLER_NOTE = ("changed by the Dec 19 rubber-duck ([`rubber-duck-dec18.md`](rubber-duck-dec18.md) §5). Boss's shop "
                 "lists no CW-5300: its $747 item is the CW-5200 110 V (SKU 400018), rated 1.43 kW. Buy Boss's CW-6000 "
-                "($1,395) if Boss confirms a 110 V DH or DI and Sterling accepts about $340 over the cap, else the "
+                "($1,395) if Boss confirms a 110 V DH or DI and Sterling accepts about $400 over the cap, else the "
                 "CW-5200; either way with the Procon booster, its relief at 35 psi, on loop R (the laser alone on the "
                 "chiller line, the head on a needle-valved branch, the dump on tap water). Order it through ME Orders on "
                 "Mon Jan 4, by Thu Jan 7 at the latest. The pick before the review was a CW-5300DH with the booster in a "

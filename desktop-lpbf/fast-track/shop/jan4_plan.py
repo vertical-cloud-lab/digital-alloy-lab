@@ -162,6 +162,9 @@ def arrivals(which="mid", pending=True, closed=False, dec17=(), card=()):
 def setup_calendar():
     B.END = END
     B.HOLIDAYS[D(2027, 1, 18)] = "BYU holiday (Martin Luther King Jr. Day)"
+    # Presidents' Day, Mon Feb 15, 2027 (hrs.byu.edu's holiday list; added Dec 19 by the review's check)
+    B.HOLIDAYS[D(2027, 2, 15)] = "BYU holiday (Presidents' Day)"
+    O.HOLIDAYS.add(D(2027, 2, 15))
     d = B.CLASSES
     while d <= END:
         if O.byu_day(d):

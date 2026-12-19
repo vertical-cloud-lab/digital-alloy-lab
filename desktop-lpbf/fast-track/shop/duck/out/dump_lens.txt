@@ -1,0 +1,50 @@
+The slide holder's lower lip is at z 125.5: with the holder in, the lens's center can be at about h 120 at most.
+
+On the #21-027 (5 mm beam): h, beam on the lens, peak / average irradiance, W per cm of diameter
+  h 100: 1.97 mm, 26.4 / 13.2 kW/cm2, 2035 W/cm
+  h 120: 2.36 mm, 18.3 / 9.2 kW/cm2, 1696 W/cm
+  h 140: 2.75 mm, 13.5 / 6.7 kW/cm2, 1454 W/cm
+
+W on the lens's rim and mount at 400 W (centered / 0.5 mm / 1.0 mm off), and the target distance for 26.1 mm:
+  #21-027 Ø6 x -12 (CA 5.4, vendor), Dc 5.0, h 100: 0.000 / 0.004 / 0.183 W; target >= 171 mm below the lens
+  #21-027 Ø6 x -12 (CA 5.4, vendor), Dc 5.0, h 120: 0.011 / 0.094 / 1.354 W; target >= 137 mm below the lens
+  #21-027 Ø6 x -12 (CA 5.4, vendor), Dc 5.0, h 140: 0.181 / 0.703 / 4.717 W; target >= 114 mm below the lens
+  #21-027 Ø6 x -12 (CA 5.4, vendor), Dc 7.5, h 100: 0.486 / 1.455 / 7.420 W; target >= 110 mm below the lens
+  #21-027 Ø6 x -12 (CA 5.4, vendor), Dc 7.5, h 120: 3.786 / 6.898 / 19.772 W; target >= 87 mm below the lens
+  #21-027 Ø6 x -12 (CA 5.4, vendor), Dc 7.5, h 140: 13.049 / 18.466 / 37.171 W; target >= 71 mm below the lens
+  Ø8 x -12 (CA ~7.2, estimate), Dc 5.0, h 100: 0.000 / 0.000 / 0.000 W; target >= 171 mm below the lens
+  Ø8 x -12 (CA ~7.2, estimate), Dc 5.0, h 120: 0.000 / 0.000 / 0.004 W; target >= 137 mm below the lens
+  Ø8 x -12 (CA ~7.2, estimate), Dc 5.0, h 140: 0.000 / 0.004 / 0.062 W; target >= 114 mm below the lens
+  Ø8 x -12 (CA ~7.2, estimate), Dc 7.5, h 100: 0.003 / 0.015 / 0.166 W; target >= 110 mm below the lens
+  Ø8 x -12 (CA ~7.2, estimate), Dc 7.5, h 120: 0.101 / 0.271 / 1.326 W; target >= 87 mm below the lens
+  Ø8 x -12 (CA ~7.2, estimate), Dc 7.5, h 140: 0.908 / 1.639 / 4.853 W; target >= 71 mm below the lens
+  #21-029 Ø9 x -13.5 (CA ~8.1, estimate), Dc 5.0, h 100: 0.000 / 0.000 / 0.000 W; target >= 196 mm below the lens
+  #21-029 Ø9 x -13.5 (CA ~8.1, estimate), Dc 5.0, h 120: 0.000 / 0.000 / 0.000 W; target >= 157 mm below the lens
+  #21-029 Ø9 x -13.5 (CA ~8.1, estimate), Dc 5.0, h 140: 0.000 / 0.000 / 0.004 W; target >= 130 mm below the lens
+  #21-029 Ø9 x -13.5 (CA ~8.1, estimate), Dc 7.5, h 100: 0.000 / 0.001 / 0.015 W; target >= 125 mm below the lens
+  #21-029 Ø9 x -13.5 (CA ~8.1, estimate), Dc 7.5, h 120: 0.011 / 0.037 / 0.240 W; target >= 99 mm below the lens
+  #21-029 Ø9 x -13.5 (CA ~8.1, estimate), Dc 7.5, h 140: 0.181 / 0.373 / 1.344 W; target >= 81 mm below the lens
+
+On the Kentek's target (#21-027 at 1070 nm, f -12.24 mm; 5 mm beam): spot (1/e2) and Gaussian peak at 400 W
+  h 120: virtual source 13.6 mm above the lens; 26.1 mm needs L >= 137.2 mm
+  h 120, L 100: 19.7 mm, 263 W/cm2
+  h 120, L 112: 21.7 mm, 215 W/cm2
+  h 120, L 114: 22.1 mm, 209 W/cm2
+  h 120, L 120: 23.1 mm, 190 W/cm2
+  h 120, L 134: 25.6 mm, 156 W/cm2
+  h 120, L 137: 26.1 mm, 150 W/cm2
+  h 120, L 140: 26.6 mm, 144 W/cm2
+  h 140: virtual source 13.4 mm above the lens; 26.1 mm needs L >= 113.8 mm
+  h 140, L 100: 23.3 mm, 188 W/cm2
+  h 140, L 112: 25.7 mm, 154 W/cm2
+  h 140, L 114: 26.1 mm, 149 W/cm2
+  h 140, L 120: 27.4 mm, 136 W/cm2
+  h 140, L 134: 30.2 mm, 111 W/cm2
+  h 140, L 137: 30.9 mm, 107 W/cm2
+  h 140, L 140: 31.5 mm, 103 W/cm2
+
+The lens's own reflections (Rabs < 0.25 % a face: at most 1 W each at 400 W):
+  plano face up at h 120: ghost focus at z 240; core coupling on the lens axis 1.0e-03 (1.04 mW of 1 W)
+  concave face up at h 120: focus 2.75 mm above it, then a ±23° cone, radius 76 mm at the lens nose: 5.5 mW/cm2
+  plano face up at h 140: ghost focus at z 280; core coupling on the lens axis 7.7e-04 (0.77 mW of 1 W)
+  concave face up at h 140: focus 2.75 mm above it, then a ±27° cone, radius 79 mm at the lens nose: 5.1 mW/cm2

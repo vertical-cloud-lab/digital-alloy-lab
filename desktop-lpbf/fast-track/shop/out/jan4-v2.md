@@ -3,17 +3,17 @@
 | scenario | S1 done (checks) | S2 done (full power) | FT-0 first tracks | FT-1 first coupons |
 |---|---|---|---|---|
 | middle: office places Tue Jan 5, middle leads (pending four through) | Thu Jan 21 (0) | Mon Jan 25 (0) | Thu Jan 28 (0) | Mon Feb 8 (0) |
-| high: office places Tue Jan 5, high leads | Mon Jan 25 (+2) | Wed Jan 27 (+2) | Mon Feb 1 (+2) | Mon Feb 15 (+5) |
+| high: office places Tue Jan 5, high leads | Mon Jan 25 (+2) | Wed Jan 27 (+2) | Mon Feb 1 (+2) | Tue Feb 16 (+5) |
 | best: office places Mon Jan 4, low leads | Thu Jan 14 (-4) | Tue Jan 19 (-4) | Fri Jan 22 (-4) | Fri Jan 29 (-6) |
 | middle, approved before the break ends (office places Mon Jan 4) | Wed Jan 20 (-1) | Fri Jan 22 (-1) | Wed Jan 27 (-1) | Fri Feb 5 (-1) |
 | middle, office backlog (places Wed Jan 6) | Fri Jan 22 (+1) | Tue Jan 26 (+1) | Fri Jan 29 (+1) | Tue Feb 9 (+1) |
-| high, office backlog (places Wed Jan 6) | Tue Jan 26 (+3) | Thu Jan 28 (+3) | Tue Feb 2 (+3) | Tue Feb 16 (+6) |
+| high, office backlog (places Wed Jan 6) | Tue Jan 26 (+3) | Thu Jan 28 (+3) | Tue Feb 2 (+3) | Wed Feb 17 (+6) |
 | middle, C5's 24 V supply from a distributor's stock (2-4) | Thu Jan 21 (0) | Mon Jan 25 (0) | Thu Jan 28 (0) | Mon Feb 8 (0) |
 | middle, the pending four did NOT go through | Thu Jan 21 (0) | Mon Jan 25 (0) | Thu Jan 28 (0) | Mon Feb 8 (0) |
-| high, the pending four did NOT go through | Mon Jan 25 (+2) | Wed Jan 27 (+2) | Mon Feb 1 (+2) | Mon Feb 15 (+5) |
+| high, the pending four did NOT go through | Mon Jan 25 (+2) | Wed Jan 27 (+2) | Mon Feb 1 (+2) | Tue Feb 16 (+5) |
 | middle, 350 EB takes in nothing Dec 19 - Jan 3 (only if every missed parcel is redirected to a carrier hold and collected) | Thu Jan 21 (0) | Mon Jan 25 (0) | Thu Jan 28 (0) | Mon Feb 8 (0) |
 | middle, high hours | Fri Jan 22 (+1) | Tue Jan 26 (+1) | Fri Jan 29 (+1) | Tue Feb 9 (+1) |
-| high leads and high hours | Tue Jan 26 (+3) | Thu Jan 28 (+3) | Tue Feb 2 (+3) | Tue Feb 16 (+6) |
+| high leads and high hours | Tue Jan 26 (+3) | Thu Jan 28 (+3) | Tue Feb 2 (+3) | Wed Feb 17 (+6) |
 | middle, Dec 17 plan's order dates (check) | Tue Jan 12 (-6) | Wed Jan 13 (-7) | Fri Jan 15 (-8) | Wed Feb 3 (-3) |
 
 ## B. What sets each step (corrected middle case), latest constraints first
@@ -30,7 +30,7 @@
 - F0b (FT-0 purge and heat): done Wed Jan 27; starts no earlier than Wed Jan 27 (after F0a); Wed Jan 20 (after F0g); Tue Jan 19 (G1b); Thu Jan 14 (G7)
 - F0c (FT-0 first tracks): done Thu Jan 28; starts no earlier than Thu Jan 28 (after F0b); Tue Jan 26 (after S2b); Thu Jan 14 (GATE-EHS); Wed Jan 13 (FT-0's shop pieces)
 - FT-1 (first coupons): Mon Feb 8 = 7 working days after the latest of: Thu Jan 28 (first tracks); Mon Jan 25 (the BYU-built piston (A07-A16 in, plus 3 days to make and fit)); Tue Jan 19 (G1b); Fri Jan 15 (M1e); Thu Jan 14 (G3b)
-- high case FT-1: Mon Feb 15, after: Mon Feb 1 (first tracks); Wed Jan 27 (the BYU-built piston (A07-A16 in, plus 3 days to make and fit)); Fri Jan 22 (G1b)
+- high case FT-1: Tue Feb 16, after: Mon Feb 1 (first tracks); Wed Jan 27 (the BYU-built piston (A07-A16 in, plus 3 days to make and fit)); Fri Jan 22 (G1b)
 
 high case, what sets each step:
 - S1a: done Wed Jan 20; Wed Jan 20 (L12); Wed Jan 20 (E4); Wed Jan 20 (B9)
@@ -54,8 +54,8 @@ high case, what sets each step:
 | those four groups on the card Mon Dec 28 | Fri Jan 15 (-3) | Wed Jan 20 (-3) | Mon Jan 25 (-3) | Wed Feb 3 (-3) |
 | 80/20, bench, cabinet electronics, AD cabinet, flat-cut, gas panel on the card Mon Dec 28 | Thu Jan 14 (-4) | Tue Jan 19 (-4) | Fri Jan 22 (-4) | Wed Feb 3 (-3) |
 | box (E1) not through, Jan 4 order, 3-10 days | Thu Jan 21 (0) | Mon Jan 25 (0) | Thu Jan 28 (0) | Mon Feb 8 (0) |
-| box (E1) not through, backordered: 15-25 days | Thu Jan 21 (0) | Fri Feb 5 (+9) | Wed Feb 10 (+9) | Fri Feb 19 (+9) |
-| box (E1) not through, high leads | Mon Jan 25 (+2) | Wed Jan 27 (+2) | Mon Feb 1 (+2) | Mon Feb 15 (+5) |
+| box (E1) not through, backordered: 15-25 days | Thu Jan 21 (0) | Fri Feb 5 (+9) | Wed Feb 10 (+9) | Mon Feb 22 (+9) |
+| box (E1) not through, high leads | Mon Jan 25 (+2) | Wed Jan 27 (+2) | Mon Feb 1 (+2) | Tue Feb 16 (+5) |
 | HDR-150-15 (L6) not through, Jan 4 order 2-4 | Thu Jan 21 (0) | Mon Jan 25 (0) | Thu Jan 28 (0) | Mon Feb 8 (0) |
 | H2b's SL4848-VR-D gone: fallback SL4848-VR, assumed 3-8 | Thu Jan 21 (0) | Mon Jan 25 (0) | Thu Jan 28 (0) | Mon Feb 8 (0) |
 | X-USBDC not through (FT-1 only) | Thu Jan 21 (0) | Mon Jan 25 (0) | Thu Jan 28 (0) | Mon Feb 8 (0) |

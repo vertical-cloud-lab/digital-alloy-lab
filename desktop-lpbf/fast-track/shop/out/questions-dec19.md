@@ -23,12 +23,15 @@ matters and which section it comes from.
    Jan 22 (model, section 1).
 5. **Physical Facilities (the work order of Dec 17-18):**
    - When will the 208 V two-pole circuit for the laser be live?
-   - Which receptacle goes on it (20 A, NEMA L6-20R), and is it GFCI-protected?
+   - Which receptacle goes on it, and is it GFCI-protected? The laser takes a C13 cord, which is rated 15 A at most,
+     and its label reads 10 A. Could the circuit be a 15 A two-pole breaker with an L6-15R? If it stays 20 A
+     (L6-20R), will the electrician accept a listed 14 AWG L6-20P to C13 cord set on it?
    - The chiller's 120 V 20 A circuit now feeds at most about 10.2 A, not the CW-6000DN's 17.4 A. Does that settle
      it at 20 A?
 
    *Why:* the laser can't boot or show its guide beam without the circuit, and OCO's 30 days end Jan 27-30. The
-   receptacle sets the cord (sections 1, 5 and 8).
+   receptacle and breaker set the cord: PR 500 books 12/3 cord so the 20 A breaker protects it, and no C13 cord is
+   that heavy (sections 1, 5 and 8).
 6. **RMS (the Laser Safety Officer) and EHS:**
    - If the laser registration, the SOP and the aluminum powder review are sent Dec 21, when can each answer come?
    - Does anyone review over the break?
@@ -96,7 +99,7 @@ matters and which section it comes from.
 
 ## Edmund Optics
 
-1. #29-606 (Ø100 × 5 mm, NIR II): when can one ship? *Why:* S2's focus ladder and FT-0 need it by about Jan 11. The
+1. #29-606 (Ø100 × 5 mm, NIR II): when can one ship? *Why:* S2's focus ladder and FT-0 need it by about Jan 22. The
    fallback, #29-605, is the last unit (section 2).
 2. #29-605 (NIR I): what is its reflectance per face at 1070 nm? *Why:* NIR I's band ends near 1050 nm (section 2).
 3. #21-027 (Ø6 × −12 mm, 1064 nm V-coat): is there a CW damage figure at 1064-1070 nm? And #21-029 (Ø9 × −13.5

@@ -8,6 +8,9 @@ LC4291-1064; CA taken as 90 %, estimate) and Edmund #21-029, Ø9 mm x -13.5 mm (
 Beam: Gaussian, collimated 1/e2 diameter Dc = 5.0 mm (IPG's usual) or 7.5 mm, converging from the f-theta
 (F = 254.4 mm) toward the focal plane; the lens sits h above it. Kentek ABD-2CNP: 50.8 mm target, 150 W/cm2 (vendor);
 the peak of a Gaussian is 2 P / (pi w^2), so 400 W needs a 1/e2 diameter of 26.1 mm or more.
+Focal lengths: Edmund gives -12.00 mm at 587.6 nm. At 1070 nm UV fused silica's index is 1.4496 against 1.4585, so the
+lens is f = -12.0 x 0.4585 / 0.4496 = -12.24 mm there (model; corrected Dec 19 after the review's check, which found
+the 587.6 nm figure used as is). The other two lenses are scaled the same way (estimate for the Thorlabs part).
 
   python dump_lens.py
 """
@@ -18,9 +21,17 @@ import numpy as np
 F, P = 254.4, 400.0
 Z_R = 3.88            # Rayleigh range at the focus (5 mm beam, M2 1.1; ft1t3-optics.md)
 SLIDE_HOLDER_LIP = 125.5
-LENSES = (("#21-027 Ø6 x -12 (CA 5.4, vendor)", 5.4, -12.0),
-          ("Ø8 x -12 (CA ~7.2, estimate)", 7.2, -12.0),
-          ("#21-029 Ø9 x -13.5 (CA ~8.1, estimate)", 8.1, -13.5))
+N_D, N_1070 = 1.4585, 1.4496   # UV fused silica (Corning 7980) at 587.6 nm and at 1070 nm (Malitson's formula)
+
+
+def f1070(f_d):
+    """A singlet's focal length at 1070 nm from the catalog's 587.6 nm value."""
+    return f_d * (N_D - 1) / (N_1070 - 1)
+
+
+LENSES = (("#21-027 Ø6 x -12 (CA 5.4, vendor)", 5.4, f1070(-12.0)),
+          ("Ø8 x -12 (CA ~7.2, estimate)", 7.2, f1070(-12.0)),
+          ("#21-029 Ø9 x -13.5 (CA ~8.1, estimate)", 8.1, f1070(-13.5)))
 
 
 def at_lens(dc, h):
@@ -66,10 +77,12 @@ def main():
                 c = [clipped(w, ca / 2, dx) * P for dx in (0.0, 0.5, 1.0)]
                 print(f"  {name}, Dc {dc}, h {h}: {c[0]:.3f} / {c[1]:.3f} / {c[2]:.3f} W; target >= "
                       f"{need_L(dc, h, f):.0f} mm below the lens")
-    print("\nOn the Kentek's target (#21-027, 5 mm beam): spot (1/e2) and Gaussian peak at 400 W")
+    f = f1070(-12.0)
+    print(f"\nOn the Kentek's target (#21-027 at 1070 nm, f {f:.2f} mm; 5 mm beam): spot (1/e2) and Gaussian peak at 400 W")
     for h in (120, 140):
-        for L in (100, 112, 120, 134, 140):
-            d = spot(5.0, h, -12.0, L)
+        print(f"  h {h}: virtual source {source(h, f):.1f} mm above the lens; 26.1 mm needs L >= {need_L(5.0, h, f):.1f} mm")
+        for L in (100, 112, 114, 120, 134, 137, 140):
+            d = spot(5.0, h, f, L)
             print(f"  h {h}, L {L}: {d:.1f} mm, {8 * P / (math.pi * (d / 10) ** 2):.0f} W/cm2")
     print("\nThe lens's own reflections (Rabs < 0.25 % a face: at most 1 W each at 400 W):")
     for h in (120, 140):

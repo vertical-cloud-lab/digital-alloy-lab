@@ -741,9 +741,10 @@ by its datasheet), with interference, beam, travel and fit checks. The structura
          the lens, f = −12 mm gives 24–32 mm; f = −15 mm gives 20–26 mm; −20 mm gives 15–19 mm and is too weak.
        - **Placement, checked in the Dec 19 rubber-duck (`shop/rubber-duck-dec18.md` §6, `shop/duck/dump_lens.py`):**
          the cover-slide holder's lower lip is at z 125.5, so with the holder in, the lens's center goes at about
-         h = 120 mm. The beam on it is then 2.36 mm (1/e²), 18 kW/cm² peak. The target has to sit 134 mm or more
-         below the lens (26.1 mm spot, 150 W/cm² peak at 400 W); at 100 mm it would see 253 W/cm². With the holder
-         out, h = 140 works with the target 112 mm or more below.
+         h = 120 mm. The beam on it is then 2.36 mm (1/e²), 18 kW/cm² peak. Edmund's −12.00 mm focal length is at
+         587.6 nm; at 1070 nm (n 1.4496) it is −12.24 mm (model). The target has to sit 137 mm or more below the
+         lens, so draw it at 140 (26.1 mm spot, 150 W/cm² peak at 400 W); at 100 mm it would see 263 W/cm². With
+         the holder out, h = 140 works with the target 114 mm or more below.
        - #21-027's clear aperture is 5.4 mm. At h = 120 with a 5 mm beam it puts 0.01 W on its rim centered, 0.09 W
          at 0.5 mm off and 1.4 W at 1.0 mm off: set it on the guide beam to ±0.5 mm. With a 7.5 mm collimator it
          puts 3.8 W on its rim even centered, so read the collimator's label first and use an Ø8 mm × −12 mm or

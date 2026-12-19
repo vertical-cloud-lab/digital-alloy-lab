@@ -1,5 +1,5 @@
 {
- "total": 25511.46,
+ "total": 25571.46,
  "conditional": 1277.17,
  "alternatives": 2397.0,
  "lines": 412,
@@ -9,9 +9,9 @@
  },
  "merge_change_by_vendor": {
   "Boss Laser (S&A / TEYU dealer)": 798.0,
+  "(vendor to choose)": 245.5,
   "TEquipment or RS (Gems Sensors)": -210.0,
   "SIM Supply": 201.78,
-  "(vendor to choose)": 185.5,
   "TRC Electronics": -104.38,
   "Mouser": 94.2,
   "McMaster-Carr": 90.0,
@@ -493,7 +493,7 @@
   {
    "reviewer": "cooling",
    "line": 18,
-   "action": "DROP",
+   "action": "CHANGE",
    "row": "L11 (B0332)",
    "part": "",
    "targets": [
@@ -503,7 +503,7 @@
  ],
  "by_priority": {
   "D": {
-   "n": 6,
+   "n": 5,
    "usd": 0.0
   },
   "C1": {
@@ -527,8 +527,8 @@
    "usd": 1377.88
   },
   "3": {
-   "n": 140,
-   "usd": 11205.59
+   "n": 141,
+   "usd": 11265.59
   },
   "4": {
    "n": 159,
@@ -567,8 +567,8 @@
    ]
   },
   "(vendor to choose)": {
-   "n": 38,
-   "usd": 1048.4,
+   "n": 39,
+   "usd": 1108.4,
    "cond": 18.0,
    "alt": 0.0,
    "priorities": [
@@ -593,6 +593,7 @@
     "H3",
     "L1",
     "L1/C2",
+    "L11",
     "L12",
     "L6",
     "L7",

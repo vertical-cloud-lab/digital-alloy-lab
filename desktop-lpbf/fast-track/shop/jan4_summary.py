@@ -234,9 +234,9 @@ G.append(f"- **Before approving:** name a vendor for the {unnamed['n']} lines ma
          + (f"{'One line needs' if len(early_lines) == 1 else str(len(early_lines)) + ' lines need'} "
             f"to be in hand before Jan 4 ("
             + ", ".join(f"{short_item(r['item'])}, {r['vendor']}, ${ext(r):,.0f}" for r in early_lines)
-            + f"): put {'it' if len(early_lines) == 1 else 'them'} on the card by Dec 23 if December's room allows "
-            f"(sections 1 and 8)." if early_lines else ""))
-G.append(f"- **Against the cap:** the merged lines cost about ${round(over / 50) * 50:,.0f} more than the plan's lines "
+            + f"): put {'it' if len(early_lines) == 1 else 'them'} on the card by Dec 23 if December's room allows, "
+            f"once Facilities names the laser's breaker and receptacle (sections 1 and 8)." if early_lines else ""))
+G.append(f"- **Against the cap:** the merged lines cost about ${round(over / 10) * 10:,.0f} more than the plan's lines "
          f"(${chiller:,.0f} of it the chiller change), against ${head:,.0f} of headroom, so the list goes over the $35k "
          f"cap by about ${round((over - head) / 50) * 50:,.0f} before shipping and duties (estimate). With the CW-5200 "
          f"and its $100 freight, about ${round((head - over + chiller) / 50) * 50:,.0f} of headroom is left. So the "

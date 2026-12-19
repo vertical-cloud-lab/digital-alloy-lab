@@ -2,7 +2,7 @@
 
 > **Changed by the Dec 19 rubber-duck ([`rubber-duck-dec18.md`](../shop/rubber-duck-dec18.md) §5).** Boss Laser's shop
 > lists no CW-5300: its $747 item is the CW-5200 110 V (SKU 400018), rated 1.43 kW (vendor, read Dec 19). The pick is
-> Boss's CW-6000 ($1,395) if Boss confirms a 110 V DH or DI and Sterling accepts about $340 over the cap, else the
+> Boss's CW-6000 ($1,395) if Boss confirms a 110 V DH or DI and Sterling accepts about $400 over the cap, else the
 > CW-5200. Either way the booster stays, with its relief at 35 psi (2.4 bar), on loop R: the laser alone on the
 > chiller line, the head on a needle-valved branch and the dump on tap water ([`layouts.py`](layouts.py)).
 
