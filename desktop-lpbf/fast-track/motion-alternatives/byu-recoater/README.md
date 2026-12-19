@@ -12,18 +12,18 @@ the tests turn the estimates into measurements.
 
 **Zaber now and custom later.** Keep the used Zaber for first coupons, and build the BYU stage after them as the
 upgrade in place of the base plan's $3,004 X-LSM150B (route B in [Cost](#cost-and-the-35000-cap)). The January
-bake-off below (route C) doesn't fit under the cap. It would need about $1,100 of room by Mon Dec 21; the remedies
-here find about $600, and the rest would have to come out of the base plan's now list. If Sterling finds that room,
+bake-off below (route C) doesn't fit under the cap. It would need about $950 of room by Mon Dec 21; the remedies
+here find about $600, and the other $350 or so would have to come out of the base plan's now list. If Sterling finds that room,
 the Zaber goes back only if the BYU stage passes T1, T1b, T2 and T3 by Tue Jan 19, and he decides on Wed Jan 20.
 
 - **The money doesn't work the way the brief expected:**
   - The BYU parts come to $1,571 with tax and shipping. A Zaber return brings back only $873-1,172, because the
     import fee and the return shipping stay spent.
-  - The base plan itself has only $639 of headroom today (base branch 03bf559c, Dec 19).
-  - So holding both through January is $1,088 over the cap, and stays over if the BYU stage fails. A pass and a
-    return leave between $215 over and $84 under, not about $1,300 of headroom.
+  - The base plan itself has only $787 of headroom today (base branch 0605bf17, Dec 19).
+  - So holding both through January is $940 over the cap, and stays over if the BYU stage fails. A pass and a
+    return leave between $67 over and $232 under, not about $1,300 of headroom.
   - The remedies (venting the pocket instead of the purge branch, the shop's 6061 and screws, a beam coupling, ME
-    Orders) find about $600, mostly estimates. That still leaves January $486 over.
+    Orders) find about $600, mostly estimates. That still leaves January $338 over.
 - **Over the whole machine, both BYU routes beat the base plan,** because the stage replaces the later X-LSM150B:
   - route B saves about $1,100 and leaves January's cap alone;
   - route C saves $1,900-2,200, if it passes.
@@ -35,8 +35,8 @@ the Zaber goes back only if the BYU stage passes T1, T1b, T2 and T3 by Tue Jan 1
     and the BYU stage 0.4-1.3 µm, against the 1.5 µm mark ([`out/requirements.md`](out/requirements.md) §1). So
     the Zaber could fail.
   - If it does, it goes back, and the BYU stage is built in January on route C's dates with the refund paying for
-    it. That lands within about $200 of the cap either way ($215 over to $84 under before remedies), so take the
-    venting or the shop's 6061 as well.
+    it. That lands at the cap ($67 over to $232 under before remedies), so take the venting or the shop's 6061 as
+    well.
   - Order the BYU parts the day T1 fails. If the stock lands by Jan 6, the shop dates hold; first coupons wait for
     the BYU stage.
 - **On paper the BYU stage is a little more precise than the Zaber, because its arm is stiffer.**
@@ -242,7 +242,7 @@ the no-brushes rule for FT-1 whichever stage carries it. It belongs to the hoppe
 
 From [`bom.csv`](bom.csv) and [`cost.py`](cost.py) → [`out/cost.md`](out/cost.md). It reads the base branch's
 `budget-35k` without changing it, and the cap check (`bom-full/check.py --cap`) still passes on the base branch as it
-is now (03bf559c, Dec 19): $34,361 now, $639 of headroom.
+is now (0605bf17, Dec 19): $34,213 now, $787 of headroom.
 
 All but two of the BOM's 39 lines have a price:
 - 31 from the vendors' pages. Four of these have an estimated part: a pulley, a cut length, a bar size, or
@@ -266,12 +266,12 @@ the 6061 bar ($121), the bearings ($88) and the 303 housing bar ($85 with shippi
 
 | scenario | now total | headroom |
 |---|---:|---:|
-| Today, base branch: the Zaber bought | $34,361 | $639 |
-| The Zaber only, with the indicator for its T0 and T1 | $34,490 | $510 |
-| January, both held | $36,088 | **-$1,088** |
-| January, both held, with every remedy | $35,486 | **-$486** |
-| The BYU stage passes and the Zaber goes back | $34,916-35,215 | $84 to -$215 |
-| The BYU stage fails and the Zaber stays | $36,088 | **-$1,088** |
+| Today, base branch: the Zaber bought | $34,213 | $787 |
+| The Zaber only, with the indicator for its T0 and T1 | $34,342 | $658 |
+| January, both held | $35,940 | **-$940** |
+| January, both held, with every remedy | $35,338 | **-$338** |
+| The BYU stage passes and the Zaber goes back | $34,768-35,067 | $232 to -$67 |
+| The BYU stage fails and the Zaber stays | $35,940 | **-$940** |
 
 **Remedies for the overlap** (Sterling's choice; none is in `bom.csv`):
 - vent the pocket instead of sweeping it, $220. The model gives 3.9 min to 1000 ppm, right at T3's limit;
@@ -281,16 +281,16 @@ the 6061 bar ($121), the bearings ($88) and the 303 housing bar ($85 with shippi
 - 3/8 in. 416 with the plate redrawn at 9 mm, $24;
 - the non-stock parts through ME Orders on Jan 4, $41 of tax.
 
-Together that is about $600, against the $1,088 needed.
+Together that is about $600, against the $940 needed.
 
 **The whole machine, now plus later, against the base plan (A):**
 
 | route | now | later | against A |
 |---|---:|---:|---:|
-| A. The Zaber kept, the X-LSM150B later (the base plan) | $34,490 | $25,346 | $0 |
-| B. The Zaber kept, the BYU stage after first coupons in place of the X-LSM150B | $34,490 | $24,248 | **-$1,098** |
-| C. The BYU stage in January passes, the Zaber goes back | $34,916-35,215 | $22,755 | **-$1,867 to -$2,166** |
-| D. The BYU stage in January fails, the X-LSM150B later | $36,088 | $25,346 | +$1,598 |
+| A. The Zaber kept, the X-LSM150B later (the base plan) | $34,342 | $25,346 | $0 |
+| B. The Zaber kept, the BYU stage after first coupons in place of the X-LSM150B | $34,342 | $24,248 | **-$1,098** |
+| C. The BYU stage in January passes, the Zaber goes back | $34,768-35,067 | $22,755 | **-$1,867 to -$2,166** |
+| D. The BYU stage in January fails, the X-LSM150B later | $35,940 | $25,346 | +$1,598 |
 
 D's parts aren't wasted: a stage that fails a January test can be fixed and become B's later upgrade. Every
 scenario, with the refund and tax arithmetic, is in [`out/cost.md`](out/cost.md).

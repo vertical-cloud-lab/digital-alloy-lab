@@ -6,8 +6,8 @@ out/plan-rows.csv). It changes nothing in budget-35k: the swap is an option for 
     python cost.py [--budget PATH_TO/budget-35k]
 
 The default budget path is ../../budget-35k (where it sits once this PR's base is merged in). This PR's branch
-predates budget-35k, so this run used a checkout of the base branch (claude/desktop-lpbf-fast-track at 03bf559c,
-Dec 19: the Dec 18 purchases and the rows added after them).
+predates budget-35k, so this run used a checkout of the base branch (claude/desktop-lpbf-fast-track at 0605bf17,
+Dec 19: the Dec 18 purchases, the rows added after them and the pending orders).
 """
 from __future__ import annotations
 

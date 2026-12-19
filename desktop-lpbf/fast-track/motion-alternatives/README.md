@@ -4,8 +4,8 @@
 BYU-built. [Section 5](#5-a-byu-built-recoater-and-the-january-tests-dec-19) designs a BYU-built recoater that could
 replace the Zaber, and plans the January tests that decide between them. The design and the tests are in
 [`byu-recoater/`](byu-recoater/README.md). Its recommendation is to keep the Zaber now and build the BYU stage
-later, in place of the X-LSM150B upgrade. The base plan has $639 of headroom today, so holding both stages
-through January would put FT-1 $1,088 over the cap. The January bake-off runs only if that room is found first.
+later, in place of the X-LSM150B upgrade. The base plan has $787 of headroom today, so holding both stages
+through January would put FT-1 $940 over the cap. The January bake-off runs only if that room is found first.
 
 **Updated Thu Dec 17, about 05:30 UTC.** The first answer (questions 1, 2 and 4, and the order rows) went up at
 03:50 UTC. Since then:
@@ -429,7 +429,7 @@ full answer is in [`byu-recoater/README.md`](byu-recoater/README.md).
 
 - **Recommendation: Zaber now and custom later.** Keep the used Zaber for first coupons, and build the BYU stage
   after them as the upgrade in place of the $3,004 X-LSM150B (route B). Build and test it in January instead
-  (route C) only if about $1,100 of the cap is cleared by Mon Dec 21. On route C, return the Zaber only if the BYU
+  (route C) only if about $950 of the cap is cleared by Mon Dec 21. On route C, return the Zaber only if the BYU
   stage passes T1, T1b, T2 and T3 by Tue Jan 19; Sterling decides on Wed Jan 20. Either way, run T0 and T1 on the Zaber
   when it lands: that is its acceptance test before the window closes about Jan 29. If it fails, it goes back, and
   the BYU stage is built in January after all, paid for by the refund.
@@ -473,10 +473,10 @@ full answer is in [`byu-recoater/README.md`](byu-recoater/README.md).
   passes. The swap is an option for Sterling.
   - The BYU parts come to $1,571 with tax and shipping, and a Zaber return brings back only $873-1,172 of the
     $1,390 the stage cost.
-  - The base plan has $639 of headroom today (base branch 03bf559c).
-  - Holding both through January is $1,088 over the cap. A pass and a return leave between $215 over and $84
+  - The base plan has $787 of headroom today (base branch 0605bf17).
+  - Holding both through January is $940 over the cap. A pass and a return leave between $67 over and $232
     under, not about $1,300 of headroom.
-  - The listed remedies find about $600, mostly estimates, which still leaves January $486 over.
+  - The listed remedies find about $600, mostly estimates, which still leaves January $338 over.
   - Against the base plan over the whole machine: route B saves about $1,100, and route C $1,900-2,200 if it
     passes.
 
