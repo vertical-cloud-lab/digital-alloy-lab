@@ -28,8 +28,8 @@ the Zaber goes back only if the BYU stage passes T1, T2 and T3 by Tue Jan 19, an
   - route B saves about $1,100 and leaves January's cap alone;
   - route C saves $1,900-2,200, if it passes.
 - **Test the Zaber when it lands, whichever route.** It is used and has no encoder, so T0 and T1 on Dec 30 (or
-  Jan 4-5) are its acceptance test before the window closes about Jan 29. If it fails, it goes back. The lean
-  indicator kit ($155 with tax) is needed for that on either route.
+  Jan 4-5) are its acceptance test before the window closes about Jan 29. If it fails, it goes back. The
+  indicator for it (the iGaging 35-A67-25 on the shop's stand, $129 with tax) is needed on either route.
 - **On paper the BYU stage is as precise as the Zaber, and no more.**
   - Predicted blade-height scatter: 0.7-2.1 µm (one sigma) for the BYU stage, against 0.7-2.4 µm for the
     X-LSM150A ([`out/requirements.md`](out/requirements.md) §1, model).
@@ -86,7 +86,7 @@ ME Orders, on the same sequence.
 
 | Date | What |
 |---|---|
-| by Mon Dec 21 | Sterling picks the route. On route C, he orders `bom.csv`'s `now` lines and the lean `tool` lines on the card; on route B, only the lean `tool` lines (the indicator kit for the Zaber's T1) |
+| by Mon Dec 21 | Sterling picks the route. On route C, he orders `bom.csv`'s `now` lines and the lean `tool` lines on the card; on route B, only the indicator (the iGaging 35-A67-25) for the Zaber's T1 |
 | by about Dec 22 | The recoater's step/direction channel goes onto the piston and hopper board before its JLC order |
 | Dec 22-30 | Parts arrive; the screw kit is measured and `SCREW_EXTRA` set; CAM (Audrey, Brandon reviews) |
 | Dec 30 (or Jan 4-5) | T0 and T1 on the Zaber at 26/26 mm/s (Josh, Audrey) |
@@ -238,7 +238,7 @@ the 6061 bar ($121), the bearings ($88) and the 303 housing bar ($85 with shippi
 | scenario | now total | headroom |
 |---|---:|---:|
 | Today, base branch: the Zaber bought | $34,361 | $639 |
-| The Zaber only, with the indicator kit for its T1 | $34,517 | $483 |
+| The Zaber only, with the indicator for its T0 and T1 | $34,490 | $510 |
 | January, both held | $36,088 | **-$1,088** |
 | January, both held, with every remedy | $35,486 | **-$486** |
 | The BYU stage passes and the Zaber goes back | $34,916-35,215 | $84 to -$215 |
@@ -258,10 +258,10 @@ Together that is about $600, against the $1,088 needed.
 
 | route | now | later | against A |
 |---|---:|---:|---:|
-| A. The Zaber kept, the X-LSM150B later (the base plan) | $34,517 | $25,346 | $0 |
-| B. The Zaber kept, the BYU stage after first coupons in place of the X-LSM150B | $34,517 | $24,224 | **-$1,123** |
-| C. The BYU stage in January passes, the Zaber goes back | $34,916-35,215 | $22,755 | **-$1,893 to -$2,192** |
-| D. The BYU stage in January fails, the X-LSM150B later | $36,088 | $25,346 | +$1,571 |
+| A. The Zaber kept, the X-LSM150B later (the base plan) | $34,490 | $25,346 | $0 |
+| B. The Zaber kept, the BYU stage after first coupons in place of the X-LSM150B | $34,490 | $24,248 | **-$1,098** |
+| C. The BYU stage in January passes, the Zaber goes back | $34,916-35,215 | $22,755 | **-$1,867 to -$2,166** |
+| D. The BYU stage in January fails, the X-LSM150B later | $36,088 | $25,346 | +$1,598 |
 
 D's parts aren't wasted: a stage that fails a January test can be fixed and become B's later upgrade. Every
 scenario, with the refund and tax arithmetic, is in [`out/cost.md`](out/cost.md).
@@ -288,7 +288,8 @@ scenario, with the refund and tax arithmetic, is in [`out/cost.md`](out/cost.md)
 - **The GT2 pulleys have no in-stock US source yet.**
   - The 30T x 10 mm from VXB takes 5-10 business days to ship.
   - No in-stock 30T x 5 mm was found (DigiKey's is back Jan 22).
-  - Confirm both with VXB on Dec 21, or change the belt drive to pulleys McMaster stocks.
+  - On route C, confirm both with VXB on Dec 21, or change the belt drive to pulleys McMaster stocks. On route B,
+    VXB's lead time and DigiKey's restock both land before the build.
 - **Prices still estimated** (`bom.csv` marks each):
   - the O-ring order, the screws, the current sensor;
   - part of the 6061 bar and some shipping;

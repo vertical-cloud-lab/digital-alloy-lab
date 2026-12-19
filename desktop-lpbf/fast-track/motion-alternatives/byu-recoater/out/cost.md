@@ -12,7 +12,7 @@ Written by [`../cost.py`](../cost.py) from [`../bom.csv`](../bom.csv) and the ba
 | later | 4 | 2 (L01, L03) | $413 | $0 | $31 | **$444** |
 
 - **now:** what the January build and tests need, bought on Sterling's card by Mon Dec 21.
-- **tool:** the bench tests' indicator and stand, a current sensor and a humidity sensor. The indicator also serves the piston's layer check. The lean set is the iGaging 35-A67-25 ($119.95) on the shop's stand.
+- **tool:** the bench tests' indicator and stand, a current sensor and a humidity sensor. The indicator also serves the piston's layer check. The lean set is the iGaging 35-A67-25 ($119.95) on the shop's stand, plus the two sensors (T2 and T3 only). The Zaber's own T0 and T1 need only the indicator.
 - **fallback:** the SFU1204 kit, only if the SFU1610 hasn't shipped by Wed Dec 23.
 - **later:** the box version's upgrades (full-metal sensors, PTFE cordsets, Krytox LVP, a stainless braid, a rail-plate thermocouple); the THK high-temperature guides need a quote.
 
@@ -25,7 +25,7 @@ If the Zaber goes back, eBay refunds the stage and its tax ($1,073). The seller 
 | scenario | now total | headroom | notes |
 |---|---:|---:|---|
 | Today: the Zaber bought, nothing else | $34,361 | $639 | base branch |
-| The Zaber only, with the lean tools for its own T1 | $34,517 | $483 | the used stage has no encoder, so T1 is its acceptance test before the window closes, whichever way FT-1 goes |
+| The Zaber only, with the indicator for its own T0 and T1 (iGaging, on the shop's stand) | $34,490 | $510 | the used stage has no encoder, so T1 is its acceptance test before the window closes, whichever way FT-1 goes |
 | January, both held (BYU parts + the lean tools) | $36,088 | -$1,088 | the overlap: the BYU parts bought Dec 21, the Zaber returnable to about Jan 29 |
 | January, both held (BYU parts + the Mitutoyo indicator and stand) | $36,451 | -$1,451 | the same, with the more expensive indicator set |
 | January, both held, with every remedy below (lean tools) | $35,486 | -$486 | the remedies are estimates, so this is the margin they would buy, not a promise |
@@ -55,11 +55,11 @@ So the brief's "about $1,300 of headroom" after a return doesn't hold. The BYU p
 
 | route | now | headroom | later | now + later | against A |
 |---|---:|---:|---:|---:|---:|
-| A. Base plan: the Zaber now and kept, the X-LSM150B later | $34,517 | $483 | $25,346 | $59,863 | $0 |
-| B. The Zaber now and kept; the BYU stage built after first coupons, in place of the X-LSM150B | $34,517 | $483 | $24,224 | $58,740 | -$1,123 |
-| C. The BYU stage in January passes; the Zaber goes back (low refund) | $35,215 | -$215 | $22,755 | $57,970 | -$1,893 |
-| C'. The same, full refund | $34,916 | $84 | $22,755 | $57,671 | -$2,192 |
-| D. The BYU stage in January fails; the Zaber stays, the X-LSM150B later | $36,088 | -$1,088 | $25,346 | $61,434 | +$1,571 |
+| A. Base plan: the Zaber now and kept, the X-LSM150B later | $34,490 | $510 | $25,346 | $59,837 | $0 |
+| B. The Zaber now and kept; the BYU stage built after first coupons, in place of the X-LSM150B | $34,490 | $510 | $24,248 | $58,738 | -$1,098 |
+| C. The BYU stage in January passes; the Zaber goes back (low refund) | $35,215 | -$215 | $22,755 | $57,970 | -$1,867 |
+| C'. The same, full refund | $34,916 | $84 | $22,755 | $57,671 | -$2,166 |
+| D. The BYU stage in January fails; the Zaber stays, the X-LSM150B later | $36,088 | -$1,088 | $25,346 | $61,434 | +$1,598 |
 
 - **B** leaves January's cap as it is and still replaces the X-LSM150B, but it keeps the Zaber, so its $873-1,172 refund is forgone.
 - **C** saves the most, but January's overlap stays over the cap even with every remedy, so it needs about $486 from the base plan's now list as well as a pass.

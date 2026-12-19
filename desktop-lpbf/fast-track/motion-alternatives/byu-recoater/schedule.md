@@ -13,7 +13,7 @@ the parts ordered through ME Orders.
 
 | Date | What | Who |
 |---|---|---|
-| Sat Dec 19 - Mon Dec 21 | Choose the route (the [README](README.md#recommendation)). Route C: order `bom.csv`'s `now` lines and the lean `tool` lines on the card. Route B: only the lean `tool` lines, for the Zaber's T1 | Sterling |
+| Sat Dec 19 - Mon Dec 21 | Choose the route (the [README](README.md#recommendation)). Route C: order `bom.csv`'s `now` lines and the lean `tool` lines on the card. Route B: only the indicator (the iGaging 35-A67-25), for the Zaber's T1 | Sterling |
 | Mon Dec 21 - Tue Dec 22 | Add the recoater's channel to the piston and hopper board before its JLC order (about Dec 22): STEP, DIR, ENA (a second SN74ACT126, or its spare channel plus two), ALM, and the two switch inputs. Otherwise the recoater runs from a bare Pico 2, as in the bench tests | the board's owner |
 | Tue Dec 22 - Wed Dec 30 | Parts arrive (in-stock US orders, if 350 EB takes in packages; Mon Jan 4 if not) | Audrey (receiving) |
 | Wed Dec 23 | If the SFU1610 kit hasn't shipped, buy the SFU1204 kit (`bom.csv` F01, the drawn fallback) | Sterling |

@@ -118,8 +118,10 @@ def main():
 
     now = bt.get("now", {}).get("total", 0.0)
     tools_full = sum(line_total(i) for i in ("T01", "T02", "T03", "T04") if by_id[i]["ext_usd"])
-    igaging = 119.95 * (1 + TAX)
-    tools_lean = igaging + sum(line_total(i) for i in ("T03", "T04") if by_id[i]["ext_usd"])   # the shop's stand
+    igaging = 119.95 * (1 + TAX)                           # the Zaber's own T0 and T1 need only this (shop's stand)
+    tools_byu = sum(line_total(i) for i in ("T03", "T04") if by_id[i]["ext_usd"])   # T2's current, T3's humidity
+    tools_byu_pre = sum(float(by_id[i]["ext_usd"]) for i in ("T03", "T04") if by_id[i]["ext_usd"])
+    tools_lean = igaging + tools_byu
     tax_back = TAX * b["item"] if ITEM_TAXED else 0.0
     refund_lo = b["item"] + tax_back                       # the seller keeps the original shipping (allowed)
     refund_hi = refund_lo + b["ship"]                      # the seller refunds it too
@@ -142,7 +144,8 @@ def main():
                  f" | {usd(t['pre'])} | {usd(t['ship'])} | {usd(t['tax'])} | **{usd(t['total'])}** |")
     L += ["", "- **now:** what the January build and tests need, bought on Sterling's card by Mon Dec 21.",
           "- **tool:** the bench tests' indicator and stand, a current sensor and a humidity sensor. The indicator "
-          "also serves the piston's layer check. The lean set is the iGaging 35-A67-25 ($119.95) on the shop's stand.",
+          "also serves the piston's layer check. The lean set is the iGaging 35-A67-25 ($119.95) on the shop's stand, "
+          "plus the two sensors (T2 and T3 only). The Zaber's own T0 and T1 need only the indicator.",
           "- **fallback:** the SFU1204 kit, only if the SFU1610 hasn't shipped by Wed Dec 23.",
           "- **later:** the box version's upgrades (full-metal sensors, PTFE cordsets, Krytox LVP, a stainless braid, "
           "a rail-plate thermocouple); the THK high-temperature guides need a quote.", "",
@@ -160,12 +163,12 @@ def main():
     def row(name, total, note):
         L.append(f"| {name} | {usd(total)} | {usd(b['cap'] - total)} | {note} |")
 
-    zaber_only = b["now"] + tools_lean
+    zaber_only = b["now"] + igaging
     both = b["now"] + now + tools_lean
     rem = remedies(by_id, line_total)
     rem_total = sum(x[1] for x in rem if x[3])
     row("Today: the Zaber bought, nothing else", b["now"], "base branch")
-    row("The Zaber only, with the lean tools for its own T1", zaber_only,
+    row("The Zaber only, with the indicator for its own T0 and T1 (iGaging, on the shop's stand)", zaber_only,
         "the used stage has no encoder, so T1 is its acceptance test before the window closes, whichever way FT-1 goes")
     row("January, both held (BYU parts + the lean tools)", both,
         "the overlap: the BYU parts bought Dec 21, the Zaber returnable to about Jan 29")
@@ -198,7 +201,7 @@ def main():
     routes = [
         ("A. Base plan: the Zaber now and kept, the X-LSM150B later", zaber_only, b["later"]),
         ("B. The Zaber now and kept; the BYU stage built after first coupons, in place of the X-LSM150B",
-         zaber_only, b["later"] - b["upgrade"] + byu_pre + later_pre),
+         zaber_only, b["later"] - b["upgrade"] + byu_pre + tools_byu_pre + later_pre),
         ("C. The BYU stage in January passes; the Zaber goes back (low refund)", both - net_lo,
          b["later"] - b["upgrade"] + later_pre),
         ("C'. The same, full refund", both - net_hi, b["later"] - b["upgrade"] + later_pre),
