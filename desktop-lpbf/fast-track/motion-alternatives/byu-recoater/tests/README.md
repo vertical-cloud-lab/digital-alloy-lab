@@ -36,7 +36,7 @@ stays in; if not, the Zaber goes in its drawn place the next day. The build that
   powder). Use its own mounting holes, take no cover off, add no grease, keep the box and packing, photograph it and
   note its serial number on arrival.
 - **No powder in CB 154 before EHS clears it** (`shop/break-plan.md`). T0, T1, T1b and T3 are clean. T2 runs on a
-  non-combustible surrogate until then ([T2 fallback](#if-ehs-hasnt-cleared-powder-by-wed-jan-13)).
+  non-combustible surrogate until then ([T2 fallback](#if-ehs-hasnt-cleared-powder-by-thu-jan-14)).
 - **Every reading goes into a CSV in `data/`**, one row per reading, the same day. Paper is a backup only. Then run
   `python analyze.py` and read `report/report.md` before the next run. Commit the CSVs and the report.
 - **Temperature:** let the stage, stand and room settle 30 min with hands off; log the room temperature at the start
