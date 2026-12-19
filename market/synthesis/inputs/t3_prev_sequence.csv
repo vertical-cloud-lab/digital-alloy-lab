@@ -1,0 +1,41 @@
+part_id,row_id,gate,sequence,test,cost_low_usd,cost_high_usd,days_low,days_high,depends_on
+P1-injector,P1-T03,G4,1,"CT and first article inspection of each article (passages, trapped powder, dimensions)",2700,22000,7,21,P1-T02; P1-P06
+P1-injector,P1-T04,G4,6,"Pre-production article cut-up: metallography of posts, manifolds and face",3000,10000,10,30,P1-T03
+P1-injector,P1-T05,G4,2,Proof pressure (1.2x) and helium leak test of each circuit of each unit,4500,19500,5,15,P1-T03
+P1-injector,P1-T06,G4,3,"Water cold-flow calibration: flow coefficient per circuit, element uniformity",1500,24000,10,30,P1-T05
+P1-injector,P1-T07,G4,4,"Hot-fire qualification of two units, to at least 2x the service life in starts and seconds",70000,500000,56,140,P1-T06; P1-M02; P1-M08; P1-M09
+P1-injector,P1-T08,G4,5,"Post-fire CT, flow re-check and sectioning of one unit",5000,20000,15,40,P1-T07
+P1-injector,P1-T11,G4,7,"Qualification pressure test of the third unit at 1.5x MEOP, then taken to failure",3000,12000,5,20,P1-T06
+P2-tank,P2-T03,G4,1,"CT before testing: wall thickness, vanes, voids, inclusions, internal volume",10500,42000,10,30,P2-T02; P2-P04
+P2-tank,P2-T04,G4,2,Proof test at 1.5x MEOP (600 psi),3000,12000,3,10,P2-T03
+P2-tank,P2-T08,G4,3,"Burst pressure hold at 2x MEOP (800 psi) on SN1, no deformation or leak",3000,12000,3,10,P2-T04
+P2-tank,P2-T07,G4,4,"Pressure cycling 50-400 psi, 80 cycles (4x mission safe life) on SN1",8000,30000,5,20,P2-T08
+P2-tank,P2-T06,G4,5,"Random vibration at GEVS qualification level, 14.1 Grms, 3 axes, at MEOP with nitrogen, 70% water fill",12000,26000,15,45,P2-T07
+P2-tank,P2-T11,G4,6,"Thermal cycling, 12 cycles from -20 C to 80 C, at MEOP with nitrogen, 13 thermocouples",4000,15000,7,21,P2-T06
+P2-tank,P2-T05,G4,7,"Leak tests at MEOP: helium sniffer, helium vacuum leak, nitrogen pressure decay",500,2500,3,10,P2-T11
+P2-tank,P2-T09,G4,8,CT after testing: no deformation or damage against the pre-test scan,3000,12000,7,21,P2-T05
+P2-tank,P2-T12,G4,9,"Pressure cycling to failure on SN2 (more than 1,000 cycles against the 80 required)",8000,30000,10,30,P2-T04
+P2-tank,P2-T13,G4,10,"Burst to failure on SN6 (1,875 psi = 4.7x MEOP; crack through the 0.125 in wall, leak before burst) and fractography",5000,18000,7,25,P2-T04
+P3-fuelnozzle,P3-T03,G4,1,CT and first article inspection,8700,102000,10,30,P3-T02; P3-P05
+P3-fuelnozzle,P3-T04,G4,2,"Proof pressure (the greatest of 1.1x max working, 1.33x normal working, or normal + 5 psi; 1-min hold) and leak test of each nozzle",36000,156000,10,25,P3-T03
+P3-fuelnozzle,P3-T05,G4,3,Flow number and spray pattern (patternation) of each nozzle,2400,36000,5,20,P3-T04
+P3-fuelnozzle,P3-T11,G4,4,"Burst test of three tips (the greatest of 1.15x max possible, 1.5x max working, or max possible + 5 psi)",9000,36000,10,30,P3-T05
+P3-fuelnozzle,P3-T06,G4,5,Component vibration endurance on a shaker,24000,52000,15,40,P3-T05
+P3-fuelnozzle,P3-T07,G4,6,"Combustor rig: ignition, lean blowout, emissions, pattern factor",300000,1400000,60,180,P3-T05
+P3-fuelnozzle,P3-T08,G4,7,Fuel coking and thermal cycling durability rig,100000,600000,60,180,P3-T05
+P3-fuelnozzle,P3-T09,G4,8,"Engine tests: 150-h endurance (25 x 6-h sequence), initial maintenance inspection test, teardown",2000000,20000000,120,365,P3-T06; P3-T07; P3-T08; P3-T11; P3-M02; P3-M04; P3-M09
+P4-pylonbracket,P4-T03,G4,1,CT and first article inspection,3300,30000,7,21,P4-T02
+P4-pylonbracket,P4-T04,G4,2,"Static test: limit load (no detrimental deformation) and ultimate load (1.5x limit, held 3 s)",2400,45000,10,30,P4-T03
+P4-pylonbracket,P4-T05,G4,3,Part fatigue test to 2-3 design lives,4000,80000,30,90,P4-T03
+P4-pylonbracket,P4-T06,G4,4,Installation and fit check on the pylon,2000,10000,5,20,P4-T03
+P5-kickbracket,P5-T01,G4,1,"First article inspection, CT and fit check against the kick panel",1900,16000,7,21,P5-P03
+P5-kickbracket,P5-T02,G4,2,"Static (""stress"") test of the bracket to limit and ultimate load",2400,45000,10,30,P5-T01
+P5-kickbracket,P5-T03,G4,3,Durability test of the bracket (only if the part category calls for it),2000,40000,20,60,P5-T01
+P5-kickbracket,P5-T05,G5,4,Trial installation on one aircraft and in-service monitoring until it returns to depot,5000,30000,365,2190,P5-T04
+P6-horn,P6-T02,G4,1,CT and dimensional check of corrugations and aperture,600,3000,5,20,P6-T01
+P6-horn,P6-T03,G4,2,Surface roughness of the bore and corrugations,150,600,1,5,P6-T02; P6-P04
+P6-horn,P6-T04,G4,3,Return loss (S11) near 118.75 GHz,2100,9000,5,20,P6-T03
+P6-horn,P6-T05,G4,4,Gain and far-field patterns at 118.75 GHz,5000,20000,10,45,P6-T04
+P6-horn,P6-T06,G4,5,"Random vibration at protoflight level, 14.1 Grms for 1 min per axis (component) or CubeSat level",12000,26000,10,30,P6-T05
+P6-horn,P6-T07,G4,6,Thermal vacuum cycling at protoflight margins,17500,50000,10,30,P6-T06
+P6-horn,P6-T08,G4,7,Post-environment RF re-check (S11 and a pattern cut),3000,15000,5,30,P6-T07
