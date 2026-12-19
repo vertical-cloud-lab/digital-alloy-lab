@@ -55,7 +55,7 @@ With the pending orders at the plan's prices the now total is $34,213 (headroom 
   30-day return window closes about Jan 29.
 - **The beam dump (L9) is Kentek's ABD-2CNP**, in place of EKSMA's (out of stock). EKSMA's banjos, bolts, washers,
   spacers, 1/4 in. hose and reducers drop out; AutomationDirect's 10 mm push-to-connect fittings (MS10M-14N-B),
-  Parker 126HBL-6-4 barbs and a diverging lens (Edmund #47-630) come in. The Kentek takes under 150 W/cm², so at 400 W
+  Parker 126HBL-6-4 barbs and a diverging lens (Edmund #21-027) come in. The Kentek takes under 150 W/cm², so at 400 W
   the beam must be at least about 19 mm across on its target, which the f-theta can't give inside the box: the lens on
   the dump's stand does ([`../README.md`](../README.md) §3.2, item 4). The copper cone dump stays a recorded fallback.
 - **The chiller (L10) is not bought yet:** the pick is a CW-5300DH (Boss Laser, $747, US stock) with a stainless Procon booster behind a 3.1 bar relief, a 0.5 gpm flow switch in the laser's interlock and a needle valve across the scan head, about $2,000 with fittings and freight. Order it through ME Orders on Mon Jan 4 (in hand about Jan 8-12, before S2's full power about Jan 13), or on the card by Tue Dec 29 if it ships as freight. No single 120 V unit in US stock passed: [`../cooling/series.md`](../cooling/series.md) has the search, the series loop (laser, then head, then dump) and each pump against it.

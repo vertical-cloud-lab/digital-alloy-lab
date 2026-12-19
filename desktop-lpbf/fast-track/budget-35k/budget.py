@@ -764,7 +764,7 @@ order numbers or card details here):
   30-day return window closes about Jan 29.
 - **The beam dump (L9) is Kentek's ABD-2CNP**, in place of EKSMA's (out of stock). EKSMA's banjos, bolts, washers,
   spacers, 1/4 in. hose and reducers drop out; AutomationDirect's 10 mm push-to-connect fittings (MS10M-14N-B),
-  Parker 126HBL-6-4 barbs and a diverging lens (Edmund #47-630) come in. The Kentek takes under 150 W/cm², so at 400 W
+  Parker 126HBL-6-4 barbs and a diverging lens (Edmund #21-027) come in. The Kentek takes under 150 W/cm², so at 400 W
   the beam must be at least about 19 mm across on its target, which the f-theta can't give inside the box: the lens on
   the dump's stand does ([`../README.md`](../README.md) §3.2, item 4). The copper cone dump stays a recorded fallback.
 - **The chiller (L10) is not bought yet:** {CHILLER_NOTE}.

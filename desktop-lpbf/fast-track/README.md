@@ -732,8 +732,8 @@ by its datasheet), with interference, beam, travel and fit checks. The structura
        about 965 mm past focus, and a dump near focus takes the full 400 W in a spot. Without optics the Kentek takes
        about 9 W at most.
      - **So a diverging lens goes on the dump's stand**, between the window and the target: a UV fused silica
-       plano-concave lens V-coated for 1064 nm (fine at 1070 nm), such as Edmund's 6.0 mm × −12 mm (#47-630, about
-       $145 as a search listing showed it, not read live).
+       plano-concave lens V-coated for 1064 nm (fine at 1070 nm), such as Edmund's 6.0 mm × −12 mm (Stock #21-027,
+       $145, 3 in stock on Dec 19; earlier notes called it #47-630, which is only its page's id).
        - Placed h above the focal plane, with h more than |f|, the lens turns the converging beam (5h/254 mm across
          at the lens) into one that diverges from a point s = h|f|/(h − |f|) above the lens, so it is
          5h/254 × (1 + L/s) mm across at a distance L below the lens.

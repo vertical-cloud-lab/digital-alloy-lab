@@ -12,7 +12,7 @@ a reviewer who doubts it, and checks it against the repo, the open PRs and the v
 - Nothing here was ordered, booked or sent. No vendor was contacted.
 
 <!-- BEGIN top -->
-Sections 1, 2 and 5 to 9 are being written (Dec 19, 02:00 UTC).
+Sections 1, 2 and 5 to 8 are being written (Dec 19, 02:35 UTC).
 <!-- END top -->
 
 ## 3. Xometry part data
@@ -164,6 +164,134 @@ definitions and with MK-24-S, and does PR 484's BYU-built recoater change the be
 4. **Before either PR merges:** renumber one set of MK-40s.
 
 **Verdict: keep** MK-03, MK-04, MK-05 and MK-24-S. **Change:** port plate S needs an owner and a date this week.
+
+## 9. Receiving over the break
+
+**The question.** Sixteen orders (twelve bought, four pending) land from about Tue Dec 22 to Fri Jan 8, while BYU is on
+break. What arrives when? What happens to a package nobody signs for? Which are fragile or heavy, and which need the
+ELLB dock?
+
+**What was checked.**
+
+- [`../budget-35k/bought.csv`](../budget-35k/bought.csv) (each vendor's date) and [`break-plan.md`](break-plan.md)
+  (receiving: Audrey on Dec 21-23, Dec 28-30 and Jan 4, Josh on Jan 5; whether the ME office takes in parcels at
+  350 EB over the break has been an open question since Dec 16).
+- BYU's own pages, read through the lab Pi's browser on Dec 19 at 02:28 UTC (vendor):
+  - [HR's holiday schedule](https://hrs.byu.edu/holiday-schedule): Christmas Dec 24-25, New Year's Dec 31 - Jan 1,
+    and Martin Luther King Jr. Day on Mon Jan 18, 2027.
+  - [BYU Mail Services](https://print-mail.byu.edu/mail): Mon-Fri 8:15-5:15, closed on the same holidays.
+  - [The College of Engineering's Capstone shipping page](https://capstone.byu.edu/shipping-and-receiving). It says
+    "All packages sent to BYU must be addressed to a full-time BYU employee". Items "more than 70 pounds need to be
+    shipped by freight rather than by parcel services". Freight goes to 2350 N Freedom Blvd, and "Regular packages
+    must NOT be sent to the freight address."
+- The carriers' rules (vendor; read from search results, Dec 19):
+  - **UPS** "may make up to three delivery attempts", and an undeliverable package goes back to the sender after the
+    last one ([InfoNotice](https://www.ups.com/us/en/support/tracking-support/where-is-my-package/how-to-use-infonotice)).
+    A UPS Access Point holds a package for 7 calendar days.
+  - **FedEx** reattempts "up to three times", then returns the package to the shipper
+    ([delivery options](https://www.fedex.com/en-us/delivery-options.html)). FedEx's pages give 5, 7 or 10 days for
+    a hold at one of its locations.
+  - **eBay** sellers need signature confirmation on orders of $750 or more, shipping and tax included, to be protected
+    against an item-not-received claim
+    ([policy](https://www.ebay.com/help/policies/member-behavior-policies/signature-confirmation-policy?id=5154)).
+  - **UPS's year-end schedule** ([`order-now.md` §8](order-now.md#8-holiday-closures-and-shipping-cut-offs)): no
+    delivery on Dec 25 or Jan 1, and Air only on Dec 31.
+- [Zaber's U.S. tariff FAQ](https://www.zaber.com/tariff-faqs) (vendor, read 02:31 UTC):
+  - Import costs "are not included in Zaber's prices or shipping fees".
+  - The carrier or broker bills them "prior to delivery, as a separate invoice after delivery, or charged directly
+    to the recipient's shipping account".
+  - "Grippers, cables, power supplies, parts, and accessories of Chinese-origin" carry Section 301 at 25 %.
+  - Tariffs aren't refunded on a 30-day return.
+- Vendor banners (read 02:20 UTC):
+  - Zaber: "closed Dec 25, Dec 28, and Jan 1", with "limited service from Dec 24 — Jan 1".
+  - AutomationDirect: closed Dec 24-25, with no UPS shipping on Wed Dec 23.
+
+**Every arrival, in date order.** Dates are the vendors' estimates from `bought.csv`. Signature and fee are estimates
+from the rules above unless the order said so.
+
+| Lands | Row | What | From; carrier | Signature or fee | Handling | Return window closes | Check on the day it lands |
+|---|---|---|---|---|---|---|---|
+| Dec 22-26 | L3 | hurrySCAN 25 head, used | eBay (CDN Systems); carrier not stated | likely a signature (over $750) | **fragile:** galvo mirrors; keep it upright and the apertures capped | Jan 21-25 (30 days) | photos, the label, mirrors and windows by flashlight, the connector pins |
+| Dec 22-28 | L4 | LINOS f-theta lens, used | eBay (Maverick Industrial Sales) | under $750, may be left without one | **fragile:** glass; let it warm up before opening | Jan 21-27 | both faces, the M85 × 1 thread, the label (4401-288-000-20) |
+| Dec 22-28 | H2b + M1e | Omega CN708 and the M8 plug | Digi-Key, from Minnesota | none expected | - | Digi-Key's terms | count against the order |
+| Dec 22-28 | H2b | Mean Well HRP-600-24 | Mouser, from Texas | none expected | - | Mouser's terms | the label |
+| Dec 23-30 | G5 | Alpha Omega Series 3000 O₂ analyzer, used | eBay (Surplus Asset Holdings) | under $750 | **fragile:** its sensor; keep it upright and above freezing (estimate) | Jan 22-29 | power it and read room air (20.9 %); the sensor's date |
+| Dec 28-31 | L1 | IPG YLR-400-SM-EOS laser, used, about **100 lb** | OCO Industrial, El Paso; **UPS parcel**, not freight | likely a signature | **heavy:** two people and a hand truck. **Fragile:** the fiber and its collimator. Water may be left in its circuit | Jan 27-30 (OCO's 30 days, with an RMA) | outside only: the label, the fiber jacket, the QBH cap, water at the ports. No water, no power |
+| Dec 28-31 | L9 | Kentek ABD-2CNP dump | Kentek, from New Hampshire, by ground | - | - | Kentek's terms (not read) | the target face; the 10 mm tubes |
+| Dec 29-30 | M1d | Zaber X-LSM150A, used | eBay, from Israel; carrier not stated | **about $120 import fee before or at delivery** | keep it flat | about Jan 28-29; buyer pays return shipping; the fee isn't refunded | the bench test (section 7) |
+| Dec 28 - Jan 6 | C5 | Zaber PS14S-48V37 supply | Zaber, from Vancouver; carrier not stated | **tariffs not in the price; may be billed before delivery** | - | Zaber's 30 days; tariffs not refunded | the label |
+| Jan 4-7 | A30 | 5 scan controller boards | JLCPCB; UPS, duties prepaid | none (prepaid) | keep in their antistatic bags | none (custom) | count; look for lifted parts |
+| Jan 5-8 | F1e | MK-24-S | Xometry, economy | none expected | - | remade if out of tolerance | measure against its drawing |
+| about Jan 6 | L8 + bed | MK-02a, MK-02b, MK-03, MK-04, MK-05 × 10 | Xometry, economy (made outside the US) | none expected | - | remade if out of tolerance | measure (section 3: MK-05's diameter and countersinks) |
+| if confirmed | E1 | Saginaw 16 × 12 × 8 in. stainless box | Solutions Direct (no ship date shown) | - | about 20-25 lb (estimate) | the seller's terms | the door gasket and latches |
+| if confirmed | L6 | 2 × Mean Well HDR-150-15 | Mouser | none expected | - | Mouser's terms | the labels |
+| if confirmed | M1e | Zaber X-USBDC cable | Zaber, from Vancouver | Section 301 at 25 % if Chinese origin | - | Zaber's 30 days | - |
+| if confirmed | C3 | eletechsup 24DIA16 and a USB to RS485 adapter | China | duty may be due on delivery | - | - | - |
+
+**What I found.**
+
+1. **No Dec 18 order needs the ELLB dock now. The laser comes to the parcel address as a 100 lb parcel.**
+   - The break plan sends the laser "through the ELLB freight dock". It now ships by UPS, and BYU's rule is that
+     regular packages must not go to the freight address. So it comes wherever the order sends parcels, presumably
+     350 EB.
+   - It is over BYU's 70 lb line between parcel and freight. Whoever receives it needs a second person, a hand truck
+     and a place to keep it closed until the check-in.
+   - The dock is for the Jan 4 list's freight: the bench (B1), and the chiller if it ships LTL. Give those orders the
+     freight address and every other order the parcel address.
+2. **A missed delivery doesn't wait for Jan 4. After three attempts it goes back to the seller.**
+   - The break plan's fallback reads "if 350 EB takes in no packages Dec 19 - Jan 3, everything due in that window
+     arrives Mon Jan 4 instead". That assumes the carriers hold parcels for two weeks.
+   - They don't. UPS and FedEx try up to three times, then return the package. A held package waits 5 to 10 days at
+     most.
+   - Dec 24 is a carrier delivery day but a BYU holiday, so it can use up an attempt. A UPS package first missed on
+     Wed Dec 23 can be tried Dec 23, Dec 24 and Mon Dec 28 (model). It is safe only if someone takes it on Dec 28.
+   - The used one-offs (head, lens, analyzer, laser, stage) may not be listed again, and the card can't pay for a
+     replacement before Jan 4.
+3. **Someone has to take each parcel on the day it comes, or redirect each missed one that day.** It costs nothing,
+   and it has to be set up before Mon Dec 21:
+   - **Sterling:** list each order's carrier and tracking number privately (not in this repo). Turn on the carriers'
+     free delivery alerts (UPS My Choice, FedEx Delivery Manager) for every one.
+   - **Audrey, Mon Dec 21 at 8:15:** ask the ME office whether 350 EB takes in parcels on Dec 21-23 and Dec 28-30. If
+     it doesn't, ask BYU Mail Services where UPS and FedEx leave 350 EB's parcels over the break.
+   - **On a missed attempt:** redirect the package that day to a hold at a UPS Access Point or customer center, or a
+     FedEx location, and collect it within the hold.
+   - **Check the ship-to name on every order.** BYU's rule is "addressed to a full-time BYU employee": Sterling, not a
+     student. eBay sellers who haven't shipped can still change it.
+4. **Three or four parcels may be held until a duty is paid.** These are the used Zaber (about $120), Zaber's 48 V
+   supply and its X-USBDC cable (Section 301 at 25 % if Chinese origin), and the eletechsup board from China.
+   - The importer is the consignee, BYU, through Sterling. The carrier's notice goes to the buyer's e-mail or phone.
+   - **Pay each one the day it comes.** An unpaid import is held, then sent back. On a returned stage the import fee
+     and the return shipping are both lost.
+   - **The 48 V supply's tariff isn't in `bought.csv`:** about $28 (model: 25 % of the $112 plan price) plus the
+     carrier's brokerage fee (not stated). It comes out of the cap's $787 of headroom (section 10).
+5. **The cold:**
+   - **Let each optic warm up before it is opened.** Provo's late-December nights are below freezing (estimate), and
+     parcels sit overnight in trucks and on docks. Leave the head and the lens closed for a few hours and the laser
+     overnight, so water doesn't condense on the mirrors, the lens or the fiber's end.
+   - **Ask OCO whether the laser's water circuit was drained and blown dry before it shipped.** Water left in a
+     cold-plate can freeze in transit (estimate). Look for water at its ports when it is unboxed.
+6. **The return windows close soon after the first powered tests.**
+   - **The hurrySCAN 25:** its eBay window closes Jan 21-25. It first moves at S1's scanner checks, Jan 11-12 in the
+     Dec 17 plan (section 1 has today's dates). That needs the ±15 V supplies (L6, pending) and a command source (the
+     A30 boards, Jan 4-7). That leaves about 10 days to find a fault and open a return.
+   - **The laser:** OCO's 30 days close Jan 27-30. It can't lase before the chiller (L10, not bought; Jan 4 at the
+     earliest) and S2's box and interlocks. S2's full power falls about Jan 22-25 (section 1), which leaves 2 to 8
+     days.
+   - **The used Zaber:** its window closes about Jan 28-29, and PR 484 decides by about Jan 20 (section 7).
+   - **What to do:**
+     - Do every check that needs no power on the day each part lands: photos, the label, the optics by eye.
+     - Read the O₂ analyzer on room air the day it lands.
+     - Ask OCO now whether its 30 days can run from first power, or be extended to mid-February because of the
+       break.
+
+**Cost of being wrong.** Suppose no one takes in parcels on Dec 21-30 and the missed ones aren't redirected. Then
+about $7,000 of the Dec 18 orders (everything due before Dec 31) could be on their way back to the sellers by about
+Jan 5 (model). The one-offs can't be bought again before ME Orders on Jan 4, and S1 would wait for replacements:
+1-3 weeks (estimate).
+
+**Verdict: change** the receiving plan: carrier alerts on every order, a BYU employee's name on every label, a
+same-day redirect for each missed delivery, and the laser treated as a 100 lb parcel, not freight. **Watch** the duty
+notices and the return windows: the head Jan 21-25, the laser Jan 27-30, the stage Jan 28-29.
 
 ## 10. The budget
 
