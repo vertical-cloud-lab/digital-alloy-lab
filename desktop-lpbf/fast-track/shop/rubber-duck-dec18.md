@@ -38,10 +38,11 @@ a reviewer who doubts it, and checks it against the repo, the open PRs and the v
    - Order the 80/20 lengths cut only. The 15 end taps put the whole order on a 7-10 day schedule: 5 working days on
      every state. Dropping them saves $46 and costs about an hour of tapping in 117 EB.
    - Get the Jan 4 list approved by Wed Dec 23: 1 day. The few lines that wait on the laser's unboxing or on Boss's
-     answer go in a second request then.
+     answer go in a second request, by Thu Jan 7 at the latest.
    - On Mon Dec 21, ask the ME Finance Business Partner when the card's cycle closes, and for a higher limit or the
-     department custodian's card, to buy the S1 parts (about $7,000) Dec 22-30. Strike what is bought from the Jan 4
-     request. First tracks then move to about Fri Jan 22 (up to 2 working days later if the chiller waits for Jan 4).
+     department custodian's card, to buy the S1 parts (about $7,000) Dec 22-30. Leave what goes on the card out of the
+     Dec 23 approval. First tracks then move to about Fri Jan 22 (up to 2 working days later if the chiller waits for
+     the second request).
    - Send the LSO's and EHS's requests on Dec 21 too. They have 7-9 working days of float, or 2-5 if S1 comes early.
 3. **The chiller line names a unit Boss doesn't sell, and its series loop runs the laser at the top of IPG's 1.5-3.5
    bar window, past it if a line blocks** (model, section 5).
@@ -51,35 +52,38 @@ a reviewer who doubts it, and checks it against the repo, the open PRs and the v
    - **Either way:** the Procon booster with its relief at 35 psi, the laser alone on the chiller line, the head on a
      needle-valved branch and the dump on tap water. Order by Thu Jan 7.
    - **The cap:** with this review's other changes, the CW-6000 puts the plan about $400 over the
-     $35,000 cap, and the CW-5200 leaves about $400 (estimate, before shipping, about $70-110 of duties and
-     any of the $429 of conditional tools). So the CW-6000 also needs Sterling's OK to go over, or that much
-     cut elsewhere. Without it, buy the CW-5200 and log its water temperature for 30 minutes at S2's first
-     full-power run.
+     $35,000 cap, and the CW-5200 leaves about $400 (estimate). That is before shipping, about $70-110 of
+     duties, any of the $429 of conditional tools, a second box (E1 alt, about $700) if Saginaw ships late,
+     and a blast cabinet ($150-300) if none can be borrowed (section 3). So the CW-6000 also needs
+     Sterling's OK to go over, or that much cut elsewhere. Without it, buy the CW-5200 and log its water
+     temperature for 30 minutes at S2's first full-power run.
 
 ### Verdicts
 
 | § | Decision | Verdict | What to do | Cost of being wrong |
 |---|---|---|---|---|
-| 1 | Ranking and critical path | keep, change, watch | Order the 80/20 cut only, approve the Jan 4 list by Wed Dec 23, and ask for a card limit for the S1 parts. Watch the box's ship date and the LSO, EHS and 208 V gates | 5 working days for the end taps; 1 day for a late approval; first tracks Jan 22 against Jan 28 for the S1 parts (model) |
+| 1 | Ranking and critical path | keep, change, watch | Order the 80/20 cut only, approve the Jan 4 list by Wed Dec 23, and ask for a card limit for the S1 parts. Watch the box's ship date and the LSO, EHS and 208 V gates | 5 working days for the end taps; 1 day for a late approval; first tracks Jan 22 against Jan 28 for the S1 parts, if the chiller comes early too (model) |
 | 2 | The window stack | keep, change, watch | Keep the flat window. Plan a 1.5° head tilt rather than a wedge. Measure k along both galvos at S2. Watch #29-606's ship date | A wedge now is about $1,000-2,000 (estimate) and February. The flat stack wrong costs only scan length on the T3 blanks |
 | 3 | Xometry part data | change, watch | Send the note and the corrected STEP now. Watch the holds over the break and the blast | A hold longer than about 11 working days moves S2 (model) |
 | 4 | MK-03 and plan (a) | keep, change | Port plate S needs an owner this week: drawn by Dec 28, made Jan 6-8 | Found missing when the box closes (about Jan 20): about 8 working days from Xometry, so FT-0 slips 4-5 days; or 6 h at BYU |
 | 5 | The chiller and loop | change, watch | Loop R; booster relief at 35 psi; the CW-6000 if Boss confirms 110 V and the cap can go about $400 over, else the CW-5200 | A06 as written buys a 1.43 kW chiller as if it were 2.4 kW |
-| 6 | Laser safety before full power | change | Move the dump's lens to h ≈ 120 mm, with the target 137 mm or more below; center it to ±0.5 mm; confirm the 5 mm collimator; a parked-beam mode in ftctl; send the LSO's request and IPG's questions, and write the S2 SOP by Jan 8 | A burned target or lens ($420 or $145) and a week; a fiber fuse if IPG's trip is missing |
+| 6 | Laser safety before full power | change | Move the dump's lens to h ≈ 120 mm, with the target 137 mm or more below; center it to ±0.5 mm; confirm the 5 mm collimator; a parked-beam mode in ftctl; send the LSO's request and IPG's questions, and draft the S2 SOP by Wed Dec 30 | A burned target or lens ($420 or $145) and a week; a fiber fuse if IPG's trip is missing |
 | 7 | The used Zaber | keep, change, watch | Accept it by Fri Jan 8, Wed Jan 13 at the latest, and open any return by Fri Jan 22. Fix ftctl's move call for the firmware (PR 484 has fixed its own). Watch the X-USBDC and the import fee | About $1,500 for a stage that fails after its window |
 | 8 | Power supplies | keep, change, watch | Add the laser's C13 cord (rated to match the breaker), the XY2-100 cable's part numbers, A30's plugs, a USB-RS232 set and two diodes. Lash up the head by Jan 15 | A faulty head, about $1,500, with no return |
 | 9 | Receiving | change, watch | Carrier alerts, a BYU employee's name on every label, same-day redirects; the laser is a 100 lb parcel | About $6,100 of used one-offs (about $7,000 with the new parts) on their way back by about Jan 5 |
 | 10 | The budget | keep, watch | Round 2 kept the cap ($787 of headroom). This review's changes then cost about $1,190 more with the CW-6000 (about $400 over) or about $390 more with the CW-5200 (about $400 left) | The CW-6000 puts the plan about $400 over the $35,000 cap |
 
 **Owners to name on Mon Dec 21 (Sterling):** the commissioning lead, the controls lead, the cooling lead, the CAD and
-fab leads, and who unboxes the head and the laser. The sections give these roles dates from Dec 22 on.
+fab leads, and who unboxes the head (the laser, the stage and PR 484's T1 are Audrey's or Josh's, sections 7-9).
+The sections give these roles dates from Dec 22 on.
 
 **The Jan 4 list** is [below](#the-jan-4-me-orders-list), with every line in [`out/jan4.csv`](out/jan4.csv):
 413 lines, about $25,500 unconditional at list prices, in 65 vendor orders, plus 7 conditional ones and 39
-lines that still need a vendor named. No vendor's order is over $3,500. Approve it in ME Orders by Wed
-Dec 23. Up to three lines go on the card before Jan 4: the laser's power cord (about $32), once
-Facilities names the receptacle and breaker, and the X-USBDC and the two HDR-150-15 if their Dec 18
-orders didn't go through (sections 7 and 8). Strike each from the Jan 4 request once it is bought.
+lines that still need a vendor named (40 with E1 alt, whose vendor is picked only if it is needed). No
+vendor's order is over $3,500. Approve it in ME Orders by Wed Dec 23. Up to four lines go on the card
+before Jan 4: the laser's power cord (about $32), once Facilities names the receptacle and breaker, and
+the X-USBDC (with its two PTB2) and the two HDR-150-15 if their Dec 18 orders didn't go through (sections
+7 and 8). Leave out of the Dec 23 approval whatever is already on the card.
 
 The questions for Sterling to send are in [Questions to send](#questions-to-send), and in full in
 [`out/questions-dec19.md`](out/questions-dec19.md).
@@ -250,7 +254,7 @@ actually sets S1, S2, FT-0 and FT-1 now."
     - The gain comes from the break days (Josh and Audrey 7 h on Dec 28-30 and Jan 4-5), which sit idle while nothing
       for S1 is in hand.
 - **What gates the dates that isn't a purchase.** Each gate's float is in working days (**model**), and shrinks to 2-5
-  days if the S1 wall comes early:
+  days if the S1 wall comes early (the chiller's to 0 to −2 unless it goes on the card too):
 
   | gate | assumed (not anyone's commitment) | float, middle (to) | float, high | float, best / S1 wall early |
   |---|---|---|---|---|
@@ -268,8 +272,8 @@ actually sets S1, S2, FT-0 and FT-1 now."
     S1's guide-laser checks (by Jan 21) if the YLR's guide laser needs mains power: the laser has one 200-240 V input,
     "1/N/PE 200-240 VAC, 10 A" on its label.
   - **Port plate S** (review section 4): not drawn yet. FT-0 in the box can take it as late as Tue Jan 26. Made in 117
-    EB (about 6 h, 3-13) or ordered Jan 4 at Xometry's US-made "Fastest" option (about Jan 15, **estimate**; not the one labeled "Standard",
-    which takes 8 days), it is in time if it
+    EB (about 6 h, 3-13) or ordered Jan 4 at Xometry's US-made "Fastest" option (about Jan 15, **estimate**: 4 days of lead plus transit; not the option labeled
+    "Standard", whose lead alone is 8 days), it is in time if it
     is drawn by early January.
   - **The box's cutouts on the VF-4:** 4 h plus 2 h of fitting. They fit before Jan 20 if the box is in.
   - **Receiving:** the laser ships UPS as a parcel (about 100 lb) to the parcel address, not the freight dock. BYU's
@@ -293,7 +297,8 @@ actually sets S1, S2, FT-0 and FT-1 now."
 - **The LSO, EHS or the 208 V circuit past its float:** day for day, from S1 Jan 21, S2 Jan 25 and first tracks Jan 28.
 - **The SL4848-VR-D sold out:** $0 and 0 days (the SL4848-VR at the same price).
 - **The S1 wall bought early on a raised limit** (about $7,000): no change to the $35k cap, since it is the same lines
-  sooner. It does take the gates' float down to 2-5 days.
+  sooner. It does take the gates' float down to 2-5 days, and the chiller's to 0 to −2 unless the chiller and booster
+  go on the card too (about $2,100 at list with the CW-6000, about $1,300 with the CW-5200).
 
 **What to do.**
 
@@ -301,19 +306,25 @@ actually sets S1, S2, FT-0 and FT-1 now."
    x 2), so the order is cut only, and tap the 15 center bores in 117 EB. That is 5 working days on every state
    ([`out/jan4.csv`](out/jan4.csv), priority D).
 2. **Sterling, by Wed Dec 23:** approve the Jan 4 list in the ME Orders system, so the office places it Mon Jan 4
-   and not Tue Jan 5. Leave out the few lines that wait on the laser's unboxing (Dec 28-30, or Jan 4) or on Boss's
-   answer, and send them as a second request then (the Jan 4 list below). That gains 1 working day on every state and costs nothing.
+   and not Tue Jan 5. Leave out the few lines that wait on the laser's unboxing (read the working day after it
+   lands, Dec 29 to Jan 5) or on Boss's answer, and send them as one second request the day the laser's labels are
+   read, by Thu Jan 7 at the latest (the Jan 4 list below). That gains 1 working day on every state and costs nothing.
    Priority-1 lines first ([`out/jan4.csv`](out/jan4.csv)).
 3. **Sterling, Mon Dec 21: ask the ME Finance Business Partner two things.** These are BYU working days, as are Dec 22-23
    and 28-30.
    - When the card's monthly cycle closes.
    - For a temporary monthly limit for the S1 wall, or the department custodian's card ($20,000 a month).
 
-   If either comes through by Dec 23, buy the S1 wall on the card Dec 22-23 or Dec 28-30: first tracks Jan 22 against
-   Jan 28. If the raise is small, buy only 80/20's order (cut only) on the card. With the SDR-240-24 from Mouser's stock on
-   the Jan 4 list, that gives 2 days (model); the DDR-30G-12 isn't needed for S1. Don't split a vendor's order. **Strike whatever goes on the card from the Jan
-   4 request before it is approved**, so nothing is bought twice. The S1 wall's parcels then join section 9's
-   receiving plan, and the bench's freight needs the ELLB dock on a working day (Dec 28-30 or Jan 4).
+   If either comes through by Dec 23, leave the S1 wall's lines out of the Dec 23 approval and buy them on the card
+   Dec 22-23 or Dec 28-30, with the chiller and booster by Mon Dec 28 if Boss has answered and the cap is settled:
+   first tracks Jan 22 against Jan 28 (up to 2 working days later if the chiller waits for the second request). If
+   the raise is small, buy only 80/20's order (cut only) on the card. With the SDR-240-24 from Mouser's stock on the
+   Jan 4 list, that gives 2 days (model); the DDR-30G-12 isn't needed for S1. Don't split a vendor's order.
+   **Leave out of the Dec 23 approval whatever goes on the card**, so nothing is bought twice, and put any line the
+   card doesn't buy in the second request. If the raise comes after Dec 23, buy on the card only what ME Orders
+   confirms it has taken off the approved request (question 5 under Questions to send). The S1 wall's parcels then
+   join section 9's receiving plan, and the bench's freight (and an LTL chiller's) needs the ELLB dock on a working
+   day (Dec 28-30 or Jan 4).
 4. **Sterling, Mon Dec 21: send the LSO and EHS requests in `day0/`** if they haven't gone, and ask Facilities for the
    208 V circuit's date. Their float is 7-9 working days now, and 2-5 if the S1 wall comes early.
 5. **Sterling, before Jan 4: get the Saginaw box's ship date** from Solutions Direct or the order confirmation. If it is
@@ -321,11 +332,11 @@ actually sets S1, S2, FT-0 and FT-1 now."
    the list's conditional line E1 alt).
    A second box costs about $700 more unless the first order can be canceled, on a plan that is already about $400
    over the cap with the CW-6000, or about $400 under with the CW-5200 (section 10).
-6. **Jan 4, first thing: order the two SL4848-VR-D** (3 left; the SL4848-VR is the fallback). If the Dec 18 X-USBDC
-   order didn't go through, reorder it on the card before Dec 24 (section 7), and test the used stage the day it
-   lands, Wed Jan 13 at the latest.
-7. **Port plate S:** drawn by Dec 28 (PR 562), with its 117 EB time booked for Jan 6-8 (review section 4).
-8. **Sterling (or whoever collects), Dec 21-31:** redirect any parcel that misses 350 EB to a carrier hold, and collect
+6. **Mon Dec 21 (Sterling):** if the Dec 18 X-USBDC order didn't go through, reorder it, with its two PTB2, on the
+   card before Dec 24 (section 7). Test the used stage the day its X-USBDC lands, Wed Jan 13 at the latest.
+7. **Jan 4, first thing: order the two SL4848-VR-D** (3 left; the SL4848-VR is the fallback).
+8. **Port plate S:** drawn by Dec 28 (PR 562), with its 117 EB time booked for Jan 6-8 (review section 4).
+9. **Sterling (or whoever collects), Dec 21-31:** redirect any parcel that misses 350 EB to a carrier hold, and collect
    it. Address every Jan 4 order to a full-time BYU employee. The bench and an LTL chiller go to the freight dock;
    everything else goes to the parcel address.
 
@@ -585,8 +596,9 @@ the real k of the bought hurrySCAN 25 with the f = 254 mm LINOS?
      cleared for the nose's 7.8 mm move;
    - the cover-slide holder redrawn with a Ø94 bore centered at (0, −5), and its slide ledge checked. MK-02d
      (SendCutSend) and MK-02e (OSH Cut) are on the Jan 4 list as drawn (Ø92 at (0, −3)), which works until the tilt
-     goes in. Change their DXFs before the list is approved on Dec 23 (it costs nothing at the cutters), or buy them as
-     drawn and remake both before the tilt (about $80, vendor prices on the list);
+     goes in. Sterling decides by Tue Dec 22: a CAD run redraws their bore by Dec 23 (it costs nothing at the cutters),
+     or the list buys them as drawn (the default) and both are remade with the tilt (about $80, vendor prices on the
+     list);
    - sign and pivot checked with the guide beam as README §3.2 item 6 writes it.
    - Until it is fitted, single tracks and pads go 30 mm or more from the lens axis (the Ø40 bed's back half). Put
      that in `process/README.md` §2.2 rungs 1-3 (done in this review).
@@ -1023,7 +1035,8 @@ What it gets right: a positive-displacement booster behind a relief is the one w
 1. **Mon Dec 21 to Wed Dec 23 (Sterling, 10 minutes): ask Boss Laser** about SKU 400019: which S&A model and suffix
    it ships to a 120 V 60 Hz customer, its rated current and pump, stock in Sanford, freight or parcel, and whether
    it arrives charged ([questions](out/questions-dec19.md), Boss Laser).
-2. **Mon Jan 4 (ME Orders):**
+2. **In the Dec 23 approval if Boss has answered by then; otherwise in the second request (section 1, What to do 2),
+   placed by Thu Jan 7 at the latest:**
    - **Pick:** Boss Laser's CW-6000 (SKU 400019, $1,395), if Boss confirms a 110 V 60 Hz DH or DI of 10.2 A or
      less, **and** Sterling accepts going about $400 over the $35,000 cap, or cuts that much elsewhere. With this
      review's other changes the Jan 4 list costs about $1,190 more than the plan, against $787 of headroom, and
@@ -1032,13 +1045,13 @@ What it gets right: a positive-displacement booster behind a relief is the one w
      or if the cap holds. It leaves about $400 of headroom, and step 6 tells whether the CW-6000 is needed.
    - Either way, add the booster set (A36–A39) and the R parts in [`out/jan4.csv`](out/jan4.csv). Drop series.md's bypass valve across the head
      (A41 keeps the head branch's own needle valve and spinner). Keep L11's switch, moved to the dump's tap line at
-     about 3 L/min (section 6, row 6). Place the order by Thu Jan 7 at the latest for the middle case. Holding the Dec 17 plan
+     about 3 L/min (section 6, row 6). Placed by Thu Jan 7, it holds the middle case. Holding the Dec 17 plan
      instead takes a card order by Mon Dec 28.
 3. **The day the head lands, Dec 22–26 (the unboxer):** measure the head's WATER push-ins (6 or 8 mm).
-4. **The day after the laser lands (Dec 29-30, or Tue Jan 5 if it lands Jan 4; the unboxer):** read the laser's
+4. **The working day after the laser lands (Dec 29 to Jan 5; the unboxer):** read the laser's
    water fittings and its manual's cooling page: the pressure, whether water must flow while it is powered, and any
-   filter rule. Buy the BSPP adapters in the second request after the unboxing (section 1, What to do 2).
-5. **At commissioning (the day before S2a; whoever builds the cooling):**
+   filter rule. Buy A41, with its BSPP adapters, in the second request (section 1, What to do 2).
+5. **At commissioning (the day before S2a; the cooling lead):**
    - fill with distilled water (and the inhibitor, if the laser's manual asks for one), and run the booster and
      chiller with the laser's line on the gauges;
    - set the relief to 35 psi;
@@ -1217,18 +1230,18 @@ procedures?
 | # | Item | Where it is written (branch `claude/desktop-lpbf-fast-track` unless named) | Who confirms | By when |
 |---:|---|---|---|---|
 | 1 | The LSO's sign-off: Class 1 in operation, first light before the Class 1 check, eyewear, signs, interlock proof | questions in `day0/README.md` §1 and `day0/safety-equipment.md` §5; PR 563 T-L1: "No emission before the LSO's sign-off". **No reply recorded** | Sterling with the LSO | send Mon Dec 21; signed by Jan 12 |
-| 2 | Registration, written SOP with an emergency section, training, authorized-user list (the LSO asked for written alignment and maintenance procedures, `budget-35k/README.md`) | **not written** (only the questions, §5 Q7, and the posting S11) | Sterling and the commissioning lead | draft by Jan 8 for the LSO |
+| 2 | Registration, written SOP with an emergency section, training, authorized-user list (the LSO asked for written alignment and maintenance procedures, `budget-35k/README.md`) | **not written** (only the questions, §5 Q7, and the posting S11) | Sterling and the commissioning lead | draft by Wed Dec 30 for the LSO (with 2-3 weeks of review, estimate, back by Jan 13-20, before S2) |
 | 3 | The closed box: Saginaw box (E1), door and beam-tube switches (row S5, D4NS-2CF), G9SE-201 chain (row S1), E-stop, key | `day0/safety-equipment.md` §1-§2; `control/README.md` §2. **E1 is a pending order; rows S1 and S5 are Jan 4 lines** | Sterling (orders), the controls lead (wiring) | confirm E1's ship date Dec 21; the box in hand by Wed Jan 20, the switches and chain by Jan 8 |
 | 4 | Chain proof test with the laser off; drop timing with the supply on and emission off (EMOFF), < 500 ms | `control/ftctl/commission.py` `chain_proof_test`; `day0/safety-equipment.md` §2 #6 | the controls lead, witnessed by the LSO | S2 day, before the first EMON |
 | 5 | Eyewear: three Thorlabs LG1 (OD 7+, D LB6 at 1070 nm), worn until the Class 1 check passes; NOTICE sign posted. `day0/safety_kit.py` works at 300 W, the laser planned before Dec 18. At the bought laser's 400 W, LG1 still has OD margin (5.3 needed against 7+), but D LB6 holds the collimated beam only to 98 W, and the full 400 W only from 0.51 m past the focus, against 0.44 m at 300 W (model, [`duck/safety_400.py`](duck/safety_400.py)). So the eyewear is a backup for a leak at the 100-400 W steps, not protection from a direct hit. Give the LSO the 400 W numbers | `day0/safety-equipment.md` §1, §3.1-3.2 (rows S2 and S10: Jan 4 lines) | Sterling | in hand by Jan 11 |
 | 6 | Cooling on and proven: laser water in IPG's window (21-25 °C; 1.5-3.5 bar and ≥ 3.5 L/min on the YLR-500-WC sheet; L1's own sheet not read), the head's aperture, and the dump at ≥ 2.84 L/min for 201-500 W (0.95 L/min up to 200 W), ≤ 50 psi (Kentek, vendor) | `cooling/series.md`; `control/README.md` COOLING_FAULT (**the head's flow switch only**). Under section 5's loop R the dump runs on tap water to the drain (20 psi regulator), the head's branch has a needle valve and a spinner, and nothing interlocks the dump's flow. The Jan 4 list now moves L11 to the dump's tap line, set at about 3 L/min (Kentek wants 2.84 L/min or more above 200 W), on a spare input of C3's board; until ftctl reads it, read the dump's flow at each power step (a spinner, or a timed bucket at the drain). **Not written** | the cooling lead | S2 day: flow read at each step |
 | 7 | The dump's 150 W/cm² rule: lens #21-027 (or an Ø8 mm × −12 mm), its holder and the dump's stand drawn for h ≈ 120 mm and the target ≥ 137 mm below the lens (drawn at 140) | README §3.2 item 4 (part number fixed at `c1cb8fcd`; **h 140 collides with the slide holder; stand and holder not drawn**) | the CAD and fab leads | drawn by Jan 6, made by Jan 11 |
-| 8 | The collimator's beam diameter read (5 or 7.5 mm): it decides whether the Ø6 lens works | README §3.2 item 3; PR 563 T-L1 step 1 photographs the label | the unboxer (Dec 30); IPG with the serial number | Dec 30 to Jan 4 |
+| 8 | The collimator's beam diameter read (5 or 7.5 mm): it decides whether the Ø6 lens works | README §3.2 item 3; PR 563 T-L1 step 1 photographs the label | the unboxer (the working day after the laser lands); IPG with the serial number | Dec 29 to Jan 5 |
 | 9 | Beam position and size proven before power: guide beam centered on the lens; then a short low-power shot (5-10 W, under 1 s) on thermal paper or a black-anodized coupon over the lens holder (centering) and on the target plane (spot ≥ 26 mm) | README §3.2 item 4 (this review's edit) has the guide-beam check and the 5-10 W burn check; **not yet in an SOP** | the commissioning lead | S2, before 50 W |
 | 10 | ftctl's S2 mode: a parked beam allowed only with the dump fitted, at a fixed galvo command on the lens; S2's field replaced (Ø62.1 → the lens) | **not written** (`config.py` still EKSMA; `backref.py` refuses parked beams) | the controls lead | by Jan 11 |
 | 11 | The power ramp and who stops it: 50, 100, 200, 400 W, with the hold criteria at each step (ΔT matches the setpoint within the stack's loss; STA bit 3 clear; no rise on the head or collimator; camera clear) and a named person at the E-stop | steps: README §3.2 item 4, PR 563 T-L1 step 4 (10/25/50 %). **Hold criteria and the stop person not written** | the commissioning lead, the LSO present | in the SOP (row 2) |
 | 12 | Back-reflection checks before melting: 50 W lines on a bead-blasted plate, with STA bit 3 watched; ftctl's keep-out, speed floor and inward hatch on | README §3.2 item 6; `process/README.md` §2.2 rung 1; `backref.py`. **The blasted disc is missing** (section 3) | the commissioning lead | FT-0 (not S2) |
-| 13 | IPG's answer on back-reflection protection for this serial number (sensor fitted, trip level, cladding, collimator rating, beam diameter) | question written (control README; back-reflection §10.8 rank 13), **not sent** | Sterling | send with the serial (Dec 30); answer before FT-0's first melt pool |
+| 13 | IPG's answer on back-reflection protection for this serial number (sensor fitted, trip level, cladding, collimator rating, beam diameter) | question written (control README; back-reflection §10.8 rank 13), **not sent** | Sterling | send with the serial the day the label is read (What to do 4); answer before FT-0's first melt pool |
 | 14 | The head tilt (1.5°: 0.89 W into the core on the blanks, simulated, section 2), turned about the bed, sign and pivot checked with the guide beam, or tracks kept 30 mm or more from the lens axis until it is fitted | README §3.2 item 6 (the check); `process/README.md` §5 item 6 (optional only). **The mount is not drawn, and the 30 mm rule is not written** (this review adds it to `process/README.md` §2.2) | the CAD lead; the commissioning lead | before FT-0's first track |
 | 15 | The window and cover slide out for the parked power steps, and fitted for anything at the powder plane (focus ladder, field grid, FT-0); the beam tube seated on MK-02b for every shot | `cad/ft_model.py` `P['win_t3']`; `day0/safety-equipment.md` §2 #7. **The window isn't ordered** (section 2) | the commissioning lead | S2's ladder; Jan 4 order |
 
@@ -1262,19 +1275,22 @@ procedures?
      114 mm or more below;
    - the lens tilted 2°.
    - Read Kentek's drawing first (through the lab Pi's browser if Kentek's site refuses the runner).
-3. **The day after the laser lands (Dec 29-30, or Tue Jan 5 if it lands Jan 4; the unboxer):** read the
+3. **The working day after the laser lands (Dec 29 to Jan 5; the unboxer):** read the
    collimator's label for its beam diameter. If it says 7.5 mm, order an Ø8 mm
-   × −12 mm or Edmund #21-029 (Ø9 mm × −13.5 mm, 1 in stock on the Canadian listing) on Jan 4 in place of #21-027.
+   × −12 mm or Edmund #21-029 (Ø9 mm × −13.5 mm, 1 in stock on the Canadian listing) in the second request (section 1, What to do 2) in place of #21-027.
    At h 120 they clip 0.10 W and 0.01 W centered, against 3.8 W on the Ø6 (model; CA taken as 90 % of the diameter,
    estimate), and the target then needs 87 mm (Ø8) or 99 mm (Ø9) below the lens. With only the Ø6 in hand, lower it
    to h ≈ 100 (0.5 W clipped centered; target 110 mm or more below).
 4. **Send IPG the back-reflection questions with the serial number** ([questions](out/questions-dec19.md)), the day the label is read.
-5. **By Jan 8 (Sterling and the commissioning lead):** write the S2 SOP from rows 1-15, with:
+5. **By Wed Dec 30 (Sterling and the commissioning lead):** draft the S2 SOP from rows 1-15, with:
    - the hold criteria at each power step;
    - the low-power burn check of the beam's position and size (row 9);
    - the window and the slide out for the power steps;
    - the stack and lens losses in the power reading;
-   - and who stops the ramp. Send it to the LSO with the sign-off questions.
+   - and who stops the ramp.
+
+   Send it to the LSO (the sign-off questions went Mon Dec 21, row 1). With 2-3 weeks of review (estimate) it comes
+   back Jan 13-20, before S2 (Mon Jan 25 in the middle case, section 1). A Jan 8 draft would come back Jan 22-29.
 6. **By Jan 11 (controls run):** an ftctl S2 dump mode (parked beam allowed only in S2 with a `dump_fitted` flag, at
    one galvo command; field = the lens), and a routine for the 50/100/200/400 W steps that logs the dump's ΔT and the
    STA word.
@@ -1289,7 +1305,7 @@ But S2 as written can't run:
 - and the LSO, the SOP and IPG are all still open.
 
 None needs money beyond about $145. Each row needs a named owner by Mon Dec 21: the collimator read comes the day
-after the laser lands, the stand and lens holder are due Jan 6, and the SOP draft Jan 8.
+after the laser lands, the stand and lens holder are due Jan 6, and the SOP draft Wed Dec 30.
 
 ## 7. The used Zaber and its hedge
 
@@ -1444,8 +1460,9 @@ Findings:
 - **The PS14S or the X-USBDC comes late** (Zaber closed Dec 25, 28 and Jan 1): no money lost. The PC test moves from
   Dec 30 to Jan 4-8, and the knob test still runs on the day the stage lands. If the stage then fails, the BYU fallback
   starts that much later, and first coupons slip day for day (model).
-- **The firmware is older than 7.25 and nobody checks first:** both programs reject every move on test day. It costs
-  no money and about 1 h to patch (estimate).
+- **The firmware is older than 7.25 and nobody checks first:** PR 484's bench program and `zaber_accept.py` handle
+  it, but ftctl's move call (PR 510) rejects every move at FT-1. It costs no money and about 1 h to patch
+  (estimate).
   - Older than 7.07: no drift check in FT-1, only full re-homes.
   - Older than 6.14: no ASCII through the Motion Library, so ftctl needs a binary-protocol path (1-2 days, estimate)
     or Zaber replaces the controller (a quote, weeks).
@@ -1521,11 +1538,11 @@ Findings:
    - JB1's parts;
    - A12 with one DW-AS-624-M8-001 (normally closed) for over-travel.
    ([`out/jan4.csv`](out/jan4.csv))
-6. **The dates (Sterling):**
-   - Keep Wed Jan 20 as route C's decision date.
-   - Add **Fri Jan 22 as the last day to open any return** on this stage.
-   - Drop the Jan 25 surrogate clause.
-   - Read the real close date off the order the day it lands (30 days from the estimate or the earlier actual
+6. **The dates: done on PR 484** (`38a48235` to `8edaf679`, read Dec 19 04:40 UTC):
+   - Wed Jan 20 kept as route C's decision date;
+   - **Fri Jan 22 the last day to open any return** on this stage, with acceptance by Wed Jan 13 at the latest;
+   - the Jan 25 surrogate clause gone: the short AlSi10Mg run counts only if it is clean by Jan 22.
+   - Still for Sterling: read the real close date off the order the day it lands (30 days from the estimate or the earlier actual
      delivery).
 
 **Verdict: keep** the stage: it is the hedge the cap allows, and its supply fits. **Change** the dates (acceptance by
@@ -1608,7 +1625,8 @@ Findings:
   - **The cord this review first picked doesn't suit a 20 A breaker either.** A C13 cord is rated 15 A at most (L-com's
     PPA00017-6FT: 15 A, 14 AWG). PR 500 books 12/3 SJOOW with an L6-20P "so the 20 A breaker protects it (14/3 would
     not be)". So ask Facilities (Dec 21, with the date question) for a **15 A two-pole breaker and an L6-15R**: the
-    laser's label reads 10 A, and IPG allows a breaker up to 20 A. Then buy an L6-15P to C13 cord of the same class.
+    laser's label reads 10 A, and IPG allows a breaker up to 20 A. Then buy an L6-15P to C13 cord of the same class (no part named yet: a
+    Dec 19 web search found only L6-20P and 5-15P versions at L-com; name one the day Facilities answers).
     If the circuit stays 20 A, buy PPA00017-6FT only once the electrician accepts a listed cord set on it in writing.
   - PR 528 also notes that the label reads 1/N/PE. On 208 V two-pole, the "N" terminal sits 120 V from ground, which
     is safe only if the laser fuses and switches both lines: read IPG's manual before first power.
@@ -1669,15 +1687,16 @@ Findings:
    - Ask Facilities for the 208 V circuit's install date and its receptacle ([questions](out/questions-dec19.md)). If it is after Fri Jan 15,
      find another 208/240 V receptacle on campus for a one-hour boot test, so the laser is checked inside OCO's
      window.
-2. **The day the laser lands, Dec 28-30 or Mon Jan 4 (Audrey or Josh):** photograph its rear panel. Confirm the C14 inlet, the
-   RS-232 connector's gender, the DA-15, and the M12 receptacles' coding and pin count. These set four Jan 4 lines:
-   the C13 cord, the USB-RS232 set, the M12 mates and A30's laser lead.
+2. **The working day after the laser lands, Dec 29 to Jan 5, once it has warmed up overnight (Audrey or Josh):**
+   photograph its rear panel. Confirm the C14 inlet, the
+   RS-232 connector's gender, the DA-15, and the M12 receptacles' coding and pin count. These set three lines of the
+   second request (the USB-RS232 set, the M12 mates and A30's laser lead), and confirm the C13 cord's inlet end.
 3. **Before Jan 4 (a run on PR 506, or Sterling):** fill L7's blanks. A 5-pair 24 AWG foil-and-braid cable (Belden
    8105 class) about 3 m long, two DB-25 male solder cups with the two HARTING hoods already listed, and a 9- or
    12-core 20 AWG shielded cable for the head's power (AutomationDirect A3092012-1 is already in PR 506's rows). Drop
    L7's RTC4-era laser lines: the laser has a DA-15 and a BNC, not a DB-25.
 4. **The Jan 4 list** ([`out/jan4.csv`](out/jan4.csv)):
-   - the laser's C13 cord, only if it couldn't go on the card by Dec 23 (L6-15P or L6-20P, above);
+   - the laser's C13 cord, only if it isn't bought on the card (L6-15P or L6-20P, above);
    - a USB-RS232 adapter with a straight extension and a null-modem adapter;
    - A30's mating plugs, two of each (six);
    - two Schottky diodes for the ±15 V pair;
@@ -1853,7 +1872,6 @@ the cap result?
 |---|---:|---:|---:|
 | now total, with tax and known shipping | $34,361 | **$34,213** | $34,219 |
 | headroom under $35,000 | $639 | **$787** | $781 |
-| paid on Dec 18 | $7,110 | $8,820 | $9,695 |
 | left to buy now | $27,131 | $25,273 | $24,404 |
 | result | PASS | **PASS** | PASS |
 
@@ -1889,13 +1907,13 @@ it, and the CW-6000 fits only if Sterling accepts about $400 over the cap (secti
 
 `shop/jan4_list.py` builds the list from the $35k cap plan's unbought lines and merges the optics, power and cooling reviewers' changes (`shop/jan4-changes/`). It has 413 lines: about $25,500 unconditional, plus $848 of conditional reorders and $429 of conditional extras, at list prices before tax and shipping (vendor reads, repo reads and estimates, labeled per line).
 
-- **Approve the list in ME Orders by Wed Dec 23**, so the office places it Mon Jan 4 (ask the ME Orders office whether an approval through Jan 3 still makes Jan 4: question 3 in `out/questions-dec19.md`). That is 1 working day sooner on every state than Tue Jan 5 (model, section 1). **Leave out the lines that wait on the laser's unboxing** (Dec 28-30, or Jan 4): the C13 cord's plug, the USB-RS232 set, the M12 mates, A30's laser lead, the BSPP water adapters and A35's lens. Send those as a second request the day after the unboxing. Place the orders in the order of the table below. No vendor's order passes $3,500 (the largest is AutomationDirect, about $3,000), so each is one card purchase by the office; don't split one. **Strike from the request whatever goes on the card first**, so nothing is bought twice.
+- **Approve the list in ME Orders by Wed Dec 23**, so the office places it Mon Jan 4 (ask the ME Orders office whether an approval through Jan 3 still makes Jan 4, and whether a line can be taken off an approved request: question 5 under Questions to send, question 3 in `out/questions-dec19.md`). That is 1 working day sooner on every state than Tue Jan 5 (model, section 1). **Leave out these rows, which wait on the laser's unboxing** (read the working day after it lands, Dec 29 to Jan 5): L1/C2 (new) USB-RS232 set, L1 (new) M12 mates, L7 (new) DA-15 and BNC lead, A35 (or A35 alt) lens, and A41 (the loop's fittings: its BSPP adapters wait on the laser's water fittings). **Leave out A06, A06 alt and A21 too if Boss hasn't answered by Dec 23.** Send those as one second request the day the laser's rear panel and labels are read, by Thu Jan 7 at the latest. Place the orders in the order of the table below. No vendor's order passes $3,500 (the largest is AutomationDirect, about $3,000), so each is one card purchase by the office; don't split one. **Leave out of the request whatever is bought on the card**, so nothing is bought twice.
 - **80/20 cut only.** The two end-tap lines are dropped (D): tap the 15 center bores in 117 EB (about 1 h, estimate). With the taps, 80/20 ships on its 7-10 day machining schedule and every state slips 5 working days (model).
-- **Conditional lines (C) aren't in the total.** The pending four ($848) are reorders only if a Dec 18 order didn't go through: check Mon Dec 21, and reorder the X-USBDC on the card before Dec 24. The tools are bought only if none can be borrowed, and the inhibitor only if the laser's manual asks. The alternatives (A06's CW-5200, A35's Ø9 lens, L8b's #29-605 and #17-561 windows, E1's in-stock box) replace their line only if its condition holds.
+- **Conditional lines (C) aren't in the total.** The pending four ($848) are reorders only if a Dec 18 order didn't go through: check Mon Dec 21, and reorder the X-USBDC on the card before Dec 24. The tools are bought only if none can be borrowed, and the inhibitor only if the laser's manual asks. The alternatives (A06's CW-5200, A35's Ø9 lens, L8b's #29-605 and #17-561 windows) replace their line only if its condition holds. E1 alt doesn't replace a line: it buys a second box (about $700) unless Saginaw's order can be canceled.
 - **Addresses.** Address every package to a full-time BYU employee. The bench (B1, Global Industrial) and the chiller (A06, if it ships LTL) go to the freight address (ELLB dock, 2350 N Freedom Blvd). Everything else goes to the parcel address.
-- **Before approving:** name a vendor for the 39 lines marked 'vendor to choose' (about $1,000, mostly estimates), and decide A06: the CW-6000 only with Boss Laser's word that SKU 400019 ships as a 110 V DH or DI (ask by Dec 23, decide by Jan 4 at the latest) **and** Sterling's OK to go about $400 over the cap; otherwise the CW-5200 (A06 alt, section 5). One line needs to be in hand before Jan 4 (Power cord to IEC C13, L-com, $32): put it on the card by Dec 23 if December's room allows, once Facilities names the laser's breaker and receptacle, and strike it from the request (sections 1 and 8).
+- **Before approving:** name a vendor for the 39 lines marked 'vendor to choose' (about $1,000, mostly estimates; 40 with E1 alt, whose vendor is picked only if it is needed). Decide A06 if Boss Laser has answered by Dec 23: the CW-6000 only with Boss's word that SKU 400019 ships as a 110 V DH or DI **and** Sterling's OK to go about $400 over the cap; otherwise the CW-5200 (A06 alt, whose freight on A21 is about $100 rather than $250, estimate; section 5). If Boss hasn't answered, leave A06, A06 alt and A21 out and send the chiller in the second request (the CW-5200 if Boss is still silent on Jan 4). Settle MK-02d and MK-02e's DXFs: redrawn for the head tilt by Dec 23, or bought as drawn (section 2). One line needs to be in hand before Jan 4 (Power cord to IEC C13, L-com, $32): buy it on the card the day Facilities names the laser's receptacle and breaker, and leave it out of the Dec 23 approval. If Facilities hasn't answered by then, add it to the second request the day it does (sections 1 and 8).
 - **Late in both cases at list leads** (priority 1 and 2; working days against the line's need-by): A30 (new) Pluggable terminal plug, 2-pin 5.08 mm (-1/-2); L6 (new) Schottky diode 15 A 45 V, axial (-1/-2); L12 (B0076) PVC pipe, 12 in. Schedule 40 (OD 12.75 in.) (-2/-2). Buy these from local or distributor stock the week of Jan 4 (estimate), or check that their step can start without them.
-- **Against the cap:** the merged lines cost about $1,190 more than the plan's lines ($798 of it the chiller change), against $787 of headroom, so the list goes over the $35k cap by about $400 before shipping and duties (estimate). With the CW-5200 and its $100 freight, about $400 of headroom is left. So the CW-6000 needs Sterling's OK to go over the cap, or that much cut elsewhere; without it, buy the CW-5200 (section 5). Conditional extras bought ($429) would come out of the headroom too.
+- **Against the cap:** the merged lines cost about $1,190 more than the plan's lines ($798 of it the chiller change), against $787 of headroom, so the list goes over the $35k cap by about $400 before shipping and duties (estimate). With the CW-5200 and its $100 freight, about $400 of headroom is left. So the CW-6000 needs Sterling's OK to go over the cap, or that much cut elsewhere; without it, buy the CW-5200 (section 5). Conditional extras bought ($429), a second box (E1 alt, about $700) if Saginaw ships late, and a blast cabinet ($150-300, section 3) if none can be borrowed would come out of the headroom too.
 
 **The vendor orders, in the order to place them** (highest priority, then first need-by; list prices):
 
@@ -1993,10 +2011,10 @@ Lines of priority D, C, 1 and 2, and every line a reviewer changed or added (eac
 | C1 | L7 (new) | L-com | CSMN25MM-10 | 1 | Molded shielded DB-25 male-male straight-through cable | $30.79 vendor | 2027-01-11 | power: optional: not twisted pairs; fine for a 2-3 m bench check (estimate); lead 2-4 d, slack 1/0 d, reviewer's need-by |
 | C1 | C3 (B0369) | eletechsup | 24DIA16_R | 1 | eletechsup 24DIA16_R 16-channel NPN opto input board | $20.00 vendor | 2027-01-19 | CONDITIONAL: order only if the Dec 18 order (C3) did not go through; lead 6-10 d, slack 1/1 d |
 | C3 | A06 alt | Boss Laser (S&A / TEYU dealer) | CW-5200 110V (SKU 400018) | 1 | Recirculating chiller, S&A (TEYU) CW-5200, 110 V | $747.00 vendor | 2027-01-19 | cooling: FALLBACK for A06, if Boss says SKU 400019 is a DN or 220 V, hasn't answered by Jan 4, or Sterling keeps the...; lead 3-5 d, slack 5/6 d |
-| C3 | B0302 (L10w) | Fisher Scientific | Opti Temp OptiShield II | 1 | Corrosion inhibitor for laser loops | $120.00 estimate | 2027-01-19 | cooling: HOLD: buy only if the laser's manual (unboxing Dec 28-30 or Jan 4) asks for an inhibitor; IPG's sheet says...; lead 2-5 d, slack 5/6 d |
+| C3 | B0302 (L10w) | Fisher Scientific | Opti Temp OptiShield II | 1 | Corrosion inhibitor for laser loops | $120.00 estimate | 2027-01-19 | cooling: HOLD: buy only if the laser's manual (read the working day after the laser lands, Dec 29 to Jan 5) asks for...; lead 2-5 d, slack 5/6 d |
 | C3 | C3 (B0361) | Waveshare | USB TO RS485 (SKU 17286) | 1 | Waveshare USB TO RS485 adapter (FT232 | $12.99 vendor | 2027-01-19 | CONDITIONAL: order only if the Dec 18 order (C3) did not go through; lead 2-4 d, slack 6/7 d |
+| C3 | E1 alt | (vendor to choose) |  | 1 | Stainless NEMA 4X box, 16 x 12 x 8 in., from stock | $700.00 estimate | 2027-01-20 | power: FALLBACK for E1, only if Saginaw's ship date (Solutions Direct, asked Dec 21) is after about Jan 15 (section 1...; lead 2-5 d, slack 6/5 d, reviewer's need-by |
 | C3 | E1 (B0093) | Solutions Direct (Saginaw) | SCE-16EL1208SSLP | 1 | 304 stainless NEMA 4X wall-mount box | $694.24 vendor | 2027-01-22 | CONDITIONAL: order only if the Dec 18 order (E1) did not go through; lead 3-10 d, slack 5/4 d |
-| C3 | E1 alt | (vendor to choose) |  | 1 | Stainless NEMA 4X box, 16 x 12 x 8 in., from stock | $700.00 estimate | 2027-01-22 | power: FALLBACK for E1, only if Saginaw's ship date (Solutions Direct, asked Dec 21) is after about Jan 15 (section 1...; lead 2-5 d, slack 8/9 d |
 | C4 | A35 alt | Edmund Optics | 21-029 | 1 | Diverging lens Ø9.0 mm x -13.5 mm FL | $150.00 estimate | 2027-01-25 | optics: CHANGE A35 to this only if the collimator reads 7.5 mm: 0.01 W clipped centered at h 120 against 3.8 W on the...; lead 2-4 d, slack 10/11 d |
 | C4 | L8b alt 1 | Edmund Optics | 29-605 | 1 | Chamber window Ø100 x 5 mm fused silica | $905.00 vendor | 2027-01-25 | optics: CHANGE to this if #29-606 can't be in hand by about Jan 22, or Edmund gives no date by Jan 4. It is the last...; lead 2-4 d, slack 10/11 d |
 | C4 | L8b alt 2 | Edmund Optics | 17-561 | 1 | Chamber window Ø100 x 5 mm fused silica | $595.00 vendor | 2027-01-25 | optics: Only if #29-605 is gone too. 3.4 % a face: 6.7 % of the beam lost, and its ghosts on the lens's nose are 3.4...; lead 2-4 d, slack 10/11 d |
@@ -2083,7 +2101,7 @@ Lines of priority D, C, 1 and 2, and every line a reviewer changed or added (eac
 | 2 | B1 (B0004) | Global Industrial | 606987BL | 1 | Workbench 72 x 36 in. | $769.00 vendor | 2027-01-19 | ship to the freight address (ELLB dock, 2350 N Freedom Blvd), addressed to a full-time BYU employee; lead 3-7 d, slack 2/2 d |
 | 2 | C5 (B0391) | TRC Electronics | DDR-30G-12 | 1 | Mean Well DDR-30G-12 DIN-rail DC-DC converter | $35.36 vendor | 2027-01-19 | two reviewers; power: keep as planned; not needed for S1. Load about 0.45-1.0 A of 2.5 A; lead 5-9 d, slack 2/2 d |
 | 2 | L12 (B0059) | SendCutSend |  | 1 | Reel disc, 5052-H32 aluminum 1/4 in. | $60.00 vendor | 2027-01-19 | lead 4-7 d, slack 3/4 d |
-| 3 | A41 | (vendor to choose) |  | 1 | Loop R fittings: tees and adapters | $180.00 estimate | 2027-01-19 | cooling: CHANGE A41 ($225, estimate): drop the needle valve across the head; the gauges and the strainer get their own...; lead 3-7 d, slack 4/4 d |
+| 3 | A41 | (vendor to choose) |  | 1 | Loop R fittings: tees and adapters | $180.00 estimate | 2027-01-19 | cooling: CHANGE A41 from $225 to $180 (estimate): drop series.md's bypass valve across the head, and keep the head...; lead 3-7 d, slack 4/4 d |
 | 3 | new (cooling) | DirectMaterial | VYSS1-038-100mc | 1 | Y-strainer, 3/8 in. FNPT | $18.85 vendor | 2027-01-19 | cooling: ADD (was inside A41); lead 3-6 d, slack 4/5 d |
 | 3 | A39 | Jahnda | Aquatrol 55B-50 | 1 | Relief valve, Aquatrol 55B-50 | $48.97 vendor | 2027-01-19 | cooling: CHANGE the setting only: 35 psi, not 45. At 45 psi a blocked laser line reads 3.4-3.7 bar at the laser, at or...; lead 3-7 d, slack 4/4 d |
 | 3 | B0301 (L10w) | (vendor to choose) |  | 1 | Distilled water, 5 gal | $10.00 estimate | 2027-01-19 | cooling: ADD back from the deferred L10w list: nothing else on the Jan 4 list fills the chiller; lead 2-5 d, slack 5/6 d |
@@ -2095,15 +2113,15 @@ Lines of priority D, C, 1 and 2, and every line a reviewer changed or added (eac
 | 3 | new (cooling) | AutomationDirect | G25-SL60-4CB | 2 | Pressure gauge, ProSense | $22.00 vendor | 2027-01-19 | cooling: ADD. The bottom-mount G25-SL60-4LB is backordered to Jan 25. AutomationDirect is closed Dec 24-25. WIKA...; lead 1-2 d, slack 7/9 d |
 | 3 | new (cooling) | McMaster-Carr | 4350K47 (or equal) | 1 | Flowmeter, variable area | $90.00 estimate | 2027-01-19 | cooling: ADD. The 0.5 gpm switch opens at 1.2-1.8 L/min, so only this meter shows a flow between that and IPG's 3.5; lead 1-2 d, slack 7/9 d |
 | 3 | L1/C2 (new) | (vendor to choose) | USB to RS-232 DE-9 male... | 1 | USB-RS232 set for the laser's RS-232 (guide beam on with ABN | $40.00 estimate | 2027-01-20 | power: ADD: on no base-branch list (PR 506's FTDI US232R-10 showed 0 in stock and 34 weeks in a Digi-Key snippet)....; lead 2-5 d, slack 6/7 d |
-| 3 | M1e (new: JB1) | (vendor to choose) | JB1 | 1 | JB1 junction box outside the process box | $35.00 estimate | 2027-01-20 | power: ADD: not in budget-35k; PR 484 lists it 'through ME Orders'. Needs part numbers before Jan 4: a small box, two...; lead 2-5 d, slack 6/5 d |
 | 3 | L11 (B0332) | (vendor to choose) |  | 1 | Water-flow switch, set point about 3 L/min (0.8 gpm | $60.00 estimate | 2027-01-21 | cooling: CHANGE (the review's check, Dec 19): under loop R the dump runs on tap water and nothing proves its flow, so...; lead 3-10 d, slack 4/3 d |
-| 3 | L1 (new) | (vendor to choose) | M12 field-wireable plug... | 2 | Mates for the laser's INTERLOCK and RESET M12 receptacles | $22.00 estimate | 2027-01-22 | power: ADD after the rear-panel photos (Dec 28-30 or Jan 4). Never jumper the loops; lead 2-5 d, slack 8/9 d |
+| 3 | L1 (new) | (vendor to choose) | M12 field-wireable plug... | 2 | Mates for the laser's INTERLOCK and RESET M12 receptacles | $22.00 estimate | 2027-01-22 | power: ADD after the rear-panel photos (the working day after the laser lands, Dec 29 to Jan 5). Never jumper the loops; lead 2-5 d, slack 8/9 d |
 | 4 | A30 (new) | (vendor to choose) | Phoenix 1803594 (MC... | 2 | Pluggable terminal plug, 4-pin 3.81 mm | $2.00 estimate | 2027-01-25 | power: ADD: as above (header KF2EDGR-3.81-4P); lead 2-5 d, slack 9/10 d |
 | 4 | A30 (new) | (vendor to choose) | Phoenix 1803604 (MC... | 2 | Pluggable terminal plug, 5-pin 3.81 mm | $2.50 estimate | 2027-01-25 | power: ADD: as above (header KF2EDGR-3.81-5P); lead 2-5 d, slack 9/10 d |
 | 4 | L7 (new) | (vendor to choose) | DA-15 male + hood, BNC cable | 1 | A30's J3 (gate, 0-10 V) to the laser's DA-15 and... | $20.00 estimate | 2027-01-25 | power: ADD after the rear-panel photos confirm the connectors; lead 2-5 d, slack 9/10 d |
 | 4 | new (cooling) | (vendor to choose) |  | 1 | The dump's tap-water kit | $60.00 estimate | 2027-01-25 | cooling: ADD. Takes the dump off the chiller: 0.55-0.83 bar at 2.84 L/min, 2.0 K rise at 400 W, about 28 L per 10 min...; lead 2-5 d, slack 9/10 d |
 | 4 | new (optics) | (vendor to choose) |  | 1 | Thermal (fax) paper roll or laser burn paper | $20.00 estimate | 2027-01-25 | optics: NEW: the burn check in section 6 row 9 (5-10 W, under 1 s). Black-anodized offcuts from the shop do as well.; lead 2-5 d, slack 9/10 d |
 | 4 | new (optics) | (vendor to choose) |  | 1 | Digital angle gauge | $40.00 estimate | 2027-01-26 | optics: NEW: README §3.2 item 6 reads the head's tilt with 'a digital angle gauge on the head's mounting face', and no...; lead 2-5 d, slack 10/11 d |
+| 4 | M1e (new: JB1) | (vendor to choose) | JB1 | 1 | JB1 junction box outside the process box | $35.00 estimate | 2027-01-28 | power: ADD: not in budget-35k; PR 484 lists it 'through ME Orders'. Needs part numbers before Jan 4: a small box, two...; lead 2-5 d, slack 12/13 d |
 | 4 | A12 | AutomationDirect | DW-AS-623-M8-001 | 1 | BYU-built piston: home and over-travel inductive prox... | $23.50 vendor | 2027-01-28 | power: (split) 1 of this line's qty becomes DW-AS-624-M8-001, the next line; lead 2-4 d, slack 13/14 d |
 | 4 | A12 | AutomationDirect | DW-AS-624-M8-001 | 1 | Inductive prox switch, M8, normally closed | $20.00 estimate | 2027-01-28 | power: CHANGE A12: one of its two DW-AS-623-M8-001 (normally open, $23.50) becomes this. These M8 switches are the...; lead 2-4 d, slack 13/14 d |
 | 4 | M1e (B0211) | AutomationDirect | 7000-08101-0310500 | 1 | Murrelektronik M8 female right-angle cordset | $15.00 vendor | 2027-01-28 | power: CHANGE: in place of Tameson 7000-08101-6310500 ($19.82, ships from Europe, in hand about Jan 22 per...; lead 1-2 d, slack 14/16 d |
@@ -2127,9 +2145,12 @@ Sterling sends these; nobody has contacted anyone. The full list, with every que
    stays 20 A, will the electrician accept a listed 14 AWG cord set on it? Also tell them the chiller now draws at
    most about 10.2 A, not 17.4 A (sections 1, 5 and 8).
 4. **RMS (the LSO) and EHS:** the laser registration with the sign-off questions, and the powder review, sent Mon
-   Dec 21; the SOP follows by Jan 8 (section 6). When can each answer come (sections 1 and 6)?
+   Dec 21; the S2 SOP's draft follows by Wed Dec 30 (section 6). When can each answer come, and how long does an
+   SOP review take (sections 1 and 6)?
 5. **ME Orders office:** is the last day to approve for a Mon Jan 4 placement Wed Dec 23, or any day through Jan 3?
-   The lines that wait on the laser's unboxing (Dec 28-30) would go in a second request (section 1).
+   Can a line be taken off a request after it is approved, if it is bought on the card first? The lines that wait
+   on the laser's unboxing (read the working day after it lands, Dec 29 to Jan 5) would go in a second request
+   (section 1).
 
 **Edmund Optics (by Wed Dec 23):**
 
@@ -2147,7 +2168,7 @@ Sterling sends these; nobody has contacted anyone. The full list, with every que
 3. Does it have an alarm output? Which contact is closed while it runs without an alarm, and does it open on power
    loss? What are the water connections (Rp 1/2 thread or barb)?
 
-**IPG Photonics (with the serial number, read at unboxing, Dec 28-30 or Jan 4):**
+**IPG Photonics (with the serial number, read the working day after the laser lands, Dec 29 to Jan 5):**
 
 1. Is the back-reflection sensor fitted and enabled, at what returned power does it trip, and does it see the
    cladding? The model puts 0.9-4.3 W into the core at 400 W. The 1 W limit used here is our own estimate
@@ -2172,7 +2193,7 @@ Sterling sends these; nobody has contacted anyone. The full list, with every que
 
 ## What this review changed in the repo
 
-All on this PR's branch, Dec 19, 01:37-06:50 UTC.
+All on this PR's branch, Dec 19, from 01:37 UTC (the branch's log has each commit's time).
 
 - **Round 2 recorded** (first attempt; section 10):
   - `budget-35k/bought.csv` and the table in `budget-35k/README.md`, with the four pending orders marked;
@@ -2220,5 +2241,6 @@ All on this PR's branch, Dec 19, 01:37-06:50 UTC.
   buys the CW-5200.
 - **The 80/20 rows' end taps** (B5 and B2). Dropping them is section 1's change, made on the Jan 4 list, not in
   `order-now.md`.
-- **PR 484's dates** (section 7). They are on that PR's branch.
+- **The stage's return window:** read its real close date off the order the day the stage lands (section 7). PR 484
+  took the acceptance and return dates on its own branch (`38a48235` to `8edaf679`).
 - **Every vendor and BYU question.** Nobody was contacted.

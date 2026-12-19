@@ -215,35 +215,47 @@ G.append(f"`shop/jan4_list.py` builds the list from the $35k cap plan's unbought
          f"plus ${pend:,.0f} of conditional reorders and ${extra_cond:,.0f} of conditional extras, at list prices "
          f"before tax and shipping (vendor reads, repo reads and estimates, labeled per line).\n")
 G.append(f"- **Approve the list in ME Orders by Wed Dec 23**, so the office places it Mon Jan 4 (ask the ME Orders "
-         f"office whether an approval through Jan 3 still makes Jan 4: question 3 in `out/questions-dec19.md`). That "
-         f"is 1 working day sooner on every state than Tue Jan 5 (model, section 1). **Leave out the lines that wait on "
-         f"the laser's unboxing** (Dec 28-30, or Jan 4): the C13 cord's plug, the USB-RS232 set, the M12 mates, A30's "
-         f"laser lead, the BSPP water adapters and A35's lens. Send those as a second request the day after the "
-         f"unboxing. Place the orders in the order of the table below. No vendor's order passes $3,500 (the largest is "
-         f"{ad['vendor']}, {r500(ad['usd'])}), so each is one card purchase by the office; don't split one. **Strike "
-         f"from the request whatever goes on the card first**, so nothing is bought twice.")
+         f"office whether an approval through Jan 3 still makes Jan 4, and whether a line can be taken off an approved "
+         f"request: question 5 under Questions to send, question 3 in `out/questions-dec19.md`). That is 1 working day "
+         f"sooner on every state than Tue Jan 5 (model, section 1). **Leave out these rows, which wait on the laser's "
+         f"unboxing** (read the working day after it lands, Dec 29 to Jan 5): L1/C2 (new) USB-RS232 set, L1 (new) M12 "
+         f"mates, L7 (new) DA-15 and BNC lead, A35 (or A35 alt) lens, and A41 (the loop's fittings: its BSPP adapters "
+         f"wait on the laser's water fittings). **Leave out A06, A06 alt and A21 too if Boss hasn't answered by Dec "
+         f"23.** Send those as one second request the day the laser's rear panel and labels are read, by Thu Jan 7 at "
+         f"the latest. Place the orders in the order of the table below. No vendor's order passes $3,500 (the largest "
+         f"is {ad['vendor']}, {r500(ad['usd'])}), so each is one card purchase by the office; don't split one. **Leave "
+         f"out of the request whatever is bought on the card**, so nothing is bought twice.")
 G.append("- **80/20 cut only.** The two end-tap lines are dropped (D): tap the 15 center bores in 117 EB (about 1 h, "
          "estimate). With the taps, 80/20 ships on its 7-10 day machining schedule and every state slips 5 working "
          "days (model).")
 G.append(f"- **Conditional lines (C) aren't in the total.** The pending four ({'$' + format(pend, ',.0f')}) are reorders "
          f"only if a Dec 18 order didn't go through: check Mon Dec 21, and reorder the X-USBDC on the card before "
          f"Dec 24. The tools are bought only if none can be borrowed, and the inhibitor only if the laser's manual "
-         f"asks. The alternatives (A06's CW-5200, A35's Ø9 lens, L8b's #29-605 and #17-561 windows, E1's in-stock "
-         f"box) replace their line only if its condition holds.")
+         f"asks. The alternatives (A06's CW-5200, A35's Ø9 lens, L8b's #29-605 and #17-561 windows) replace their "
+         f"line only if its condition holds. E1 alt doesn't replace a line: it buys a second box (about $700) unless "
+         f"Saginaw's order can be canceled.")
 G.append("- **Addresses.** Address every package to a full-time BYU employee. The bench (B1, Global Industrial) and "
          "the chiller (A06, if it ships LTL) go to the freight address (ELLB dock, 2350 N Freedom Blvd). Everything "
          "else goes to the parcel address.")
 early_lines = [r for r in rows if r["need_by"] and r["need_by"] < "2027-01-04" and kind(r) == "now"]
+alt_unnamed = [r["row"] for r in rows if r["vendor"] == UNNAMED and kind(r) == "alt"]
 G.append(f"- **Before approving:** name a vendor for the {unnamed['n']} lines marked 'vendor to choose' "
-         f"({r500(unnamed['usd'])}, mostly estimates), and decide A06: the CW-6000 only with Boss Laser's word that "
-         f"SKU 400019 ships as a 110 V DH or DI (ask by Dec 23, decide by Jan 4 at the latest) **and** Sterling's OK "
-         f"to go about $400 over the cap; otherwise the CW-5200 (A06 alt, section 5). "
+         f"({r500(unnamed['usd'])}, mostly estimates"
+         + (f"; {unnamed['n'] + len(alt_unnamed)} with {', '.join(alt_unnamed)}, whose vendor is picked only if it is "
+            f"needed" if alt_unnamed else "")
+         + f"). Decide A06 if Boss Laser has answered by Dec 23: the CW-6000 only with Boss's word that SKU 400019 "
+         f"ships as a 110 V DH or DI **and** Sterling's OK to go about $400 over the cap; otherwise the CW-5200 (A06 "
+         f"alt, whose freight on A21 is about $100 rather than $250, estimate; section 5). If Boss hasn't answered, "
+         f"leave A06, A06 alt and A21 out and send the chiller in the second request (the CW-5200 if Boss is still "
+         f"silent on Jan 4). Settle MK-02d and MK-02e's DXFs: redrawn for the head tilt by Dec 23, or bought as drawn "
+         f"(section 2). "
          + (f"{'One line needs' if len(early_lines) == 1 else str(len(early_lines)) + ' lines need'} "
             f"to be in hand before Jan 4 ("
             + ", ".join(f"{short_item(r['item'])}, {r['vendor']}, ${ext(r):,.0f}" for r in early_lines)
-            + f"): put {'it' if len(early_lines) == 1 else 'them'} on the card by Dec 23 if December's room allows, "
-            f"once Facilities names the laser's breaker and receptacle, and strike "
-            f"{'it' if len(early_lines) == 1 else 'them'} from the request (sections 1 and 8)." if early_lines else ""))
+            + f"): buy {'it' if len(early_lines) == 1 else 'them'} on the card the day Facilities names the laser's "
+            f"receptacle and breaker, and leave {'it' if len(early_lines) == 1 else 'them'} out of the Dec 23 "
+            f"approval. If Facilities hasn't answered by then, add {'it' if len(early_lines) == 1 else 'them'} to the "
+            f"second request the day it does (sections 1 and 8)." if early_lines else ""))
 late = []
 for r in rows:
     m = re.search(r"slack (-?\d+) working days middle, (-?\d+) high", r["note"])
@@ -259,7 +271,9 @@ G.append(f"- **Against the cap:** the merged lines cost about ${round(over / 10)
          f"cap by about ${round((over - head) / 50) * 50:,.0f} before shipping and duties (estimate). With the CW-5200 "
          f"and its $100 freight, about ${round((head - over + chiller) / 50) * 50:,.0f} of headroom is left. So the "
          f"CW-6000 needs Sterling's OK to go over the cap, or that much cut elsewhere; without it, buy the CW-5200 "
-         f"(section 5). Conditional extras bought (${extra_cond:,.0f}) would come out of the headroom too.\n")
+         f"(section 5). Conditional extras bought (${extra_cond:,.0f}), a second box (E1 alt, about $700) if Saginaw "
+         f"ships late, and a blast cabinet ($150-300, section 3) if none can be borrowed would come out of the "
+         f"headroom too.\n")
 G.append("**The vendor orders, in the order to place them** (highest priority, then first need-by; list prices):\n")
 G.append("| order # | vendor | lines | total | first need-by | highest priority | rows |")
 G.append("|---:|---|---:|---|---|---|---|")

@@ -46,12 +46,12 @@ STEPS = ["S1r", "S1a", "S1w", "F0g", "S1b", "S1c", "S2a", "S2b", "F0a", "F0b", "
 start = {k: V.late_date(k, "mid", mid) for k in STEPS}          # need-by = the step's late date (no state moves)
 start_hi = {k: V.late_date(k, "hi", hi) for k in STEPS}
 early = {k: c[0][0] for k, c in mid["why"].items() if c}
-XTEST_DAY = D(2027, 1, 20)      # the used stage's bench test, inside its 30-day return window (closes about Jan 29)
+XTEST_DAY = D(2027, 1, 13)      # the used stage's acceptance test: by Fri Jan 8, Wed Jan 13 at the latest (review section 7)
 COMMISSION_DAYS = 3             # the cooling loop filled, leak-tested and run in before S2's WATER_OK interlock (cooling
                                 # reviewer, review section 5: in hand by Jan 19 for S2a's Jan 22 in the middle case)
 NAMES = {a["key"]: a["short"] for a in B.ASSEMBLY}
-NAMES.update(XTEST="the used X-LSM150A's bench test inside its return window (closes about Jan 29; PR 484 decides "
-                   "by about Jan 20)", FT1="FT-1's parts, in by first tracks", SHOP="117 EB's stock for the pieces made here",
+NAMES.update(XTEST="the used X-LSM150A's acceptance test (by Fri Jan 8, Wed Jan 13 at the latest; any return "
+                   "opened by Fri Jan 22, before its window closes about Jan 29)", FT1="FT-1's parts, in by first tracks", SHOP="117 EB's stock for the pieces made here",
              FLAT="the flat pieces bought outside (S1-FT-0)", STOCK="117 EB's stock for the pieces made here",
              COOL="the cooling loop, commissioned before S2's interlocks (WATER_OK)")
 for k in list(NAMES):
@@ -271,6 +271,10 @@ for r in plan:
         notes.append(f"CONDITIONAL: order only if the Dec 18 order ({cond}) did not go through")
     if bom in CHANGE:
         notes.append(CHANGE[bom])
+    if pn in ("MK-02d", "MK-02e"):
+        notes.append("WATCH: Sterling decides by Tue Dec 22 whether a CAD run redraws the cover-slide holder's bore for "
+                     "the 1.5 degree head tilt (Ø94 at (0, -5)) by Dec 23; if not, buy as drawn (the default) and remake "
+                     "MK-02d and MK-02e with the tilt (about $80 for both). Review section 2, What to do 6")
     if pn == "MK-18b":
         notes.append("black anodized: SendCutSend's anodizing page says black adds 1-3 days (older pages: 7-10), read via "
                      "search Dec 19 02:41 UTC; the plate is for S1's checks (late date Jan 21), so no state moves (estimate)")
@@ -328,7 +332,7 @@ for x in out:
 # ---------------------------------------------------------------- merge the other reviewers' change files
 ACTIONS = (("KEEP", "KEEP"), ("CHANGE", "CHANGE"), ("ADD", "ADD"), ("NEW", "ADD"), ("DROP", "DROP"),
            ("DON'T ORDER", "DROP"), ("ONLY IF", "ONLY IF"), ("OPTIONAL", "ONLY IF"), ("HOLD", "ONLY IF"))
-EARLY_KEYS = ("ebay window", "return window", "keep/return", "bench gate", "bench check", "30 days", "acceptance test", "knob test",
+EARLY_KEYS = ("ebay window", "return window", "keep/return", "bench gate", "bench check", "30 days", "acceptance test", "knob test", "vf-4",
               "xy2-100", "+-15 v")
 # a price a change line left blank, filled from another repo read
 PRICE_FILL = {("power", "A3092012-1"): (20, 3.84, "vendor (AutomationDirect: '$76.80 for the 20 ft minimum, then by "
@@ -396,6 +400,8 @@ def map_step(nf, reviewer):
     low = nf.strip().lower()
     if reviewer == "cooling":       # the loop is dated by its commissioning before S2a; the dump's tap water by S2b
         return "S2b" if low.startswith("s2b") else "COOL"
+    if low.startswith("ft-1"):      # e.g. JB1: the stage inside the box, not its bench test (review section 7)
+        return "FT1"
     if any(k in low for k in ("x-lsm150a", "zaber", "knob test")):
         return "XTEST"
     if low.startswith("s2a"):

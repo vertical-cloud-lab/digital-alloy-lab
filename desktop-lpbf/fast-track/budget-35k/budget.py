@@ -763,10 +763,10 @@ order numbers or card details here):
   [`out/jan4-doc.md`](out/jan4-doc.md).
 - **Not bought: the RTC4 card (L5b).** It is the fallback only if the scan controller board (A30) misses its Jan 12
   bench gate, so it waits with C1's Windows PC.
-- **The used Zaber (M1d) is a hedge.** PR 484's custom recoater decides by about Jan 20 whether it goes back; its
-  30-day return window closes about Jan 29. On route B the acceptance test decides: by Fri Jan 8 (Wed Jan 13 at the
-  latest), with any return opened by Fri Jan 22 ([`rubber-duck-dec18.md`](rubber-duck-dec18.md) §7; PR 484 has
-  taken these dates).
+- **The used Zaber (M1d) is a hedge.** Its acceptance test is by Fri Jan 8 (Wed Jan 13 at the latest). PR 484 picks
+  between it and its custom recoater on Wed Jan 20 (route C), and any return is opened by Fri Jan 22, before the
+  30-day window closes about Jan 29 ([`rubber-duck-dec18.md`](rubber-duck-dec18.md) §7; PR 484 has taken these
+  dates).
 - **The beam dump (L9) is Kentek's ABD-2CNP**, in place of EKSMA's (out of stock). EKSMA's banjos, bolts, washers,
   spacers, 1/4 in. hose and reducers drop out; AutomationDirect's 10 mm push-to-connect fittings (MS10M-14N-B),
   Parker 126HBL-6-4 barbs and a diverging lens (Edmund #21-027) come in. The Kentek takes under 150 W/cm², so at 400 W

@@ -12,8 +12,9 @@ matters and which section it comes from.
 2. **BYU Mail Services:** will it hold carrier parcels for the ME department over the break? *Why:* the fallback
    if 350 EB is closed (section 9).
 3. **ME Orders office:** if the Jan 4 list is approved in the system before the break ends, will it be placed Mon
-   Jan 4? Is the last day to approve for that Wed Dec 23, or any day through Sun Jan 3 (a second request after the
-   laser's unboxing, Dec 28-30)? How big a queue is expected that morning? *Why:* each office day is a working day on every state. Placed
+   Jan 4? Is the last day to approve for that Wed Dec 23, or any day through Sun Jan 3 (a second request follows
+   the laser's unboxing, read the working day after it lands, Dec 29 to Jan 5)? Can a line be taken off a request
+   after it is approved, if it is bought on the card first? How big a queue is expected that morning? *Why:* each office day is a working day on every state. Placed
    Jan 4, first tracks are Jan 27; Jan 5, Jan 28; Jan 6, Jan 29 (model, section 1).
 4. **ME Finance Business Partner (to Card Management):**
    - On what day does the card's monthly cycle close?
@@ -34,7 +35,8 @@ matters and which section it comes from.
    receptacle and breaker set the cord: PR 500 books 12/3 cord so the 20 A breaker protects it, and no C13 cord is
    that heavy (sections 1, 5 and 8).
 6. **RMS (the Laser Safety Officer) and EHS:**
-   - If the laser registration, the SOP and the aluminum powder review are sent Dec 21, when can each answer come?
+   - If the laser registration and the aluminum powder review are sent Dec 21, and the S2 SOP's draft follows by Wed
+     Dec 30 (section 6), when can each answer come? How long does an SOP review take?
    - Does anyone review over the break?
 
    *Why:* nothing in `day0/` has been sent. The float is 7-9 working days, and 2-5 if the S1 batch comes early
@@ -57,7 +59,7 @@ matters and which section it comes from.
 6. If the unit arrives damaged or isn't the model ordered, who pays the return freight, and how fast? *Why:* 125
    lb back to Florida is about $150-300 (estimate) (section 5).
 
-## IPG Photonics (with the serial number, read at unboxing, Dec 28-30 or Jan 4)
+## IPG Photonics (with the serial number, read the working day after the laser lands, Dec 29 to Jan 5)
 
 1. For YLR-400-SM-EOS serial ___: is the back-reflection sensor fitted and enabled? At what returned power does it
    switch emission off? Does it see the cladding, or only the core? *Why:* the model puts 0.9-4.3 W into the core
@@ -97,6 +99,8 @@ matters and which section it comes from.
    (section 8)
 6. Can the 30-day guarantee run from first power, or end mid-February? *Why:* BYU is closed Dec 24-25 and Dec 31 -
    Jan 1, and the laser can't be cooled before the chiller lands (sections 8 and 9).
+7. Can the aiming beam be switched on over RS-232 (`ABN`) with the interlock loop open? *Why:* if it needs the loop
+   closed, the M12 mates are needed for S1's guide-beam checks, not only S2 (section 8).
 
 ## Edmund Optics
 
