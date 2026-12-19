@@ -86,7 +86,7 @@ Score is likelihood x value (both 1 to 5; see "How the scores work"). The CSV ha
 - **Computational firms say they need lab partners.** SandboxAQ's $500 million CHIPS award screens millions of
   materials and then validates "with lab partners", including magnets free of rare earths. CuspAI's AI
   Materials Foundry (more than 45 founding members) runs "design through experimental validation".
-- **The pitch is fidelity, not volume.** The atomizer makes one to three compositions a day, far fewer than a
+- **The pitch is fidelity, not volume.** The lab plans up to three compositions a day, far fewer than a
   plate-based biology lab. What the lab adds is a printed part and its tensile data, a check that screens and
   simulations can't give. Amazon's rule that a material counts only "when it works in the real world" makes the
   same point.
@@ -128,12 +128,15 @@ Score is likelihood x value (both 1 to 5; see "How the scores work"). The CSV ha
 
 ## What the lab can offer, and its limits
 
-- **Now:** small-batch alloy powder from an ultrasonic atomizer (aluminum and bronze runs so far; an outside
-  academic group's Al-Si-Cu bar is due in Feb 2027, issue 480); printing on a University of Utah laser powder
-  bed fusion machine; density and tensile tests; CALPHAD and Bayesian optimization; runs planned and logged on
-  GitHub, where agents can read the atomizer's panel through Raspberry Pi cameras.
+- **Now:** an AMAZEMET ultrasonic atomizer that melts a few hundred grams per run. Two of five bronze runs made
+  powder, at high yield, but the five aluminum runs since training (October 2026) made too little to weigh
+  ([200 W study](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/claude/desktop-lpbf-fast-track/desktop-lpbf/200w-induction/README.md)).
+  An outside academic group's Al-Si-Cu bar is due in Feb 2027 (issue 480). Also printing on a University of
+  Utah laser powder bed fusion machine; density and tensile tests; CALPHAD and Bayesian optimization; and runs
+  planned and logged on GitHub, where agents read the atomizer's panel through Raspberry Pi cameras.
 - **In build:** the lab's own desktop laser powder bed fusion printer.
-- **Limits:** one to three compositions a day; no open instrument drivers yet (byu-vcl #380 plans them); any
+- **Limits:** the proposal plans up to three compositions a day, a rate not yet reached; aluminum powder is
+  still being tuned; no open instrument drivers yet (byu-vcl #380 plans them); no thermal measurements; any
   pilot goes through BYU's agreements for outside users, as in issue 480.
 
 ## How the scores work

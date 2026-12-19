@@ -34,10 +34,10 @@ targets:
       faster, Genentech automated a protein assay, and QuEra stabilized lasers in its quantum computers.
       Universal Robots, Raspberry Pi, AWS, Automata, Tecan and others are adding MHS support.
     could_run: >-
-      MHS drivers for the lab's metals line: the Universal Robots arms and Raspberry Pi cameras the lab
-      already runs (both vendors are adding MHS support), camera reading of the atomizer's closed controls,
-      and later the desktop LPBF printer's laser and stages. Agents would run powder and print campaigns under
-      per-device safety limits.
+      MHS drivers for the VCL's instruments that already have interfaces (Universal Robots, MiR, OT-2 and CubXL,
+      per byu-vcl #380), the Raspberry Pi cameras that read the atomizer's closed controls (Universal Robots and
+      Raspberry Pi are both adding MHS support), and later the desktop LPBF printer's laser and stages. Agents
+      would run powder and print campaigns under per-device safety limits.
     gain: >-
       A metals and additive-manufacturing site for its safety evaluations, with hazards that biology labs
       don't have (fine metal powder, inert gas, a melt, a laser), and fault data from real runs. No named
@@ -267,8 +267,9 @@ targets:
       - https://openai.com/science/
       - https://openai.com/index/building-scientific-understanding-with-academic-communities/
     notes: >-
-      The Ginkgo post's "what's next" stays in biology. The lab's atomizer makes one to three compositions a day,
-      far fewer than a plate-based lab, so the pitch is fidelity (printed parts and tensile data), not volume.
+      The Ginkgo post's "what's next" stays in biology. The lab plans up to three compositions a day (the
+      proposal's target, not yet reached), far fewer than a plate-based lab, so the pitch is fidelity (printed
+      parts and tensile data), not volume.
 
   - id: amazon-discovery-labs
     org: Amazon
@@ -867,8 +868,8 @@ targets:
     value_reason: A credible pilot user if its cold plates or heat exchangers use printed metal.
     email_draft: 4
     email_hook: >-
-      Orbital IT is building direct-to-chip cooling for dense AI data centers, and printed aluminum cold plates need
-      alloys made for heat transfer.
+      Orbital IT is building direct-to-chip cooling for dense AI data centers, and printed aluminum cold plates
+      would gain from alloys made for heat transfer.
     sources:
       - https://tech.eu/2026/05/28/orbital-industries-secures-50m-to-scale-data-centre-infrastructure-systems/
       - https://github.com/vertical-cloud-lab/byu-vcl/blob/claude/issue-155-20261009-0342/docs/startup-landscape/companies/orbital-materials.md
