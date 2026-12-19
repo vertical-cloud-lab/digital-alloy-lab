@@ -318,6 +318,8 @@ def main():
     on46 = stat[PULL_DRAWN][0]
     f_iso = min(r / 60 / math.sqrt(1 + f / on46) for r, f in zip(RPMS, F))
     passed = [f / abs((r / 60 / f1) ** 2 - 1) for r, f in zip(RPMS, F) for f1 in (60.0, 100.0)]   # one mode, undamped
+    big_m = {pull: (rotating(base_loads(pull), MOTOR, P2, N2), rotating(base_loads(pull), MOTOR, P2, N2, mu=0.15))
+             for pull in (46.0, 108.0)}                                       # the 14 mm seat, at the motor
     L += ["", f"**Dynamics:** the arm and hopper as one rigid body ({mt:.2f} kg, center of mass at y {cg[1]:.0f}, "
           f"z {cg[2]:.0f}) on the six contacts' Hertz stiffness ({kn * 1e-6:.0f} N/µm each at the drawn preload, "
           f"`out/arm_fe_t3.json`). Lowest modes, contacts sliding: {', '.join(f'{v:.0f}' for v in sl['modes_hz'][:3])} Hz; "
@@ -342,9 +344,10 @@ def main():
           f"about {min(passed):.0f}-{max(passed):.0f} N still reaches the seat. To cut it below the onset the arm and "
           "hopper would need every mode "
           f"under about {f_iso:.0f} Hz: an arm 10-30 times softer than the blade's height needs.",
-          f"- **More pull doesn't fix it.** 300 N, nearly three times the two magnets' rating, holds {stat[300.0][0]:.1f}-"
-          f"{stat[300.0][1]:.1f} N. Turning the motor 90° helps less than a factor of 2. The twist about z through the "
-          "11 mm seat sets it, as for the crash release.",
+          f"- **More pull or a bigger seat doesn't fix it.** 300 N, nearly three times the two magnets' rating, holds "
+          f"{stat[300.0][0]:.1f}-{stat[300.0][1]:.1f} N. The 14 mm seat holds {big_m[46.0][0]:.1f}-{big_m[46.0][1]:.1f} N "
+          f"at 46 N of pull and {big_m[108.0][0]:.1f}-{big_m[108.0][1]:.1f} N at 108 N. Turning the motor 90° helps less "
+          "than a factor of 2. The twist about z through the seat's small radius sets it, as for the crash release.",
           "- **It matters only through the re-seat.** The vibrator runs at the left park and is braked before the cord "
           "reaches the plate (config.py), so the seat has the move out to settle. Each stroke then carries the "
           "re-seat's scatter, and every dose hammers the contacts. T1b's dosing run (T1 at point C with a dose "

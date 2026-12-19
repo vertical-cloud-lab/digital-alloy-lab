@@ -119,7 +119,7 @@ ME Orders, on the same sequence.
 | Dec 30 (or Jan 4-5) | T0 and T1 on the Zaber at 26/26 mm/s, and T1b's stiffness check (Josh, Audrey) |
 | Jan 6-11 | Made parts in 117 EB in the hours the shop plan leaves free: 18.5 h of machine time (one of Jacob, Carl or Gage; Ronnie on Jan 8) |
 | Tue Jan 12 | Bench work, seal check, assembly (Ronnie and the helper) |
-| Wed Jan 13 | T0 again; T1 at 40/104 and 26/26 mm/s; T1b, the arm and the breakaway |
+| Wed Jan 13 | T0 again; T1 at 40/104 and 26/26 mm/s; T1b, the arm and the breakaway, with its dosing run |
 | Thu-Fri Jan 14-15 | T2, 3,000 strokes; T1 after T2 |
 | Tue Jan 19 | T3: the module goes into FT-1's box as its recoater (Chris, Josh) |
 | **Wed Jan 20** | **Decision; Sterling opens the eBay return if the BYU stage passed** |
@@ -154,6 +154,8 @@ check: [`out/fit_check.md`](out/fit_check.md).
   - Each bed keeps its own arm and hopper: MK-46 for the T3, MK-47 for the Ø40. Both keep the base arm's front end,
     so the hoppers bolt on as drawn.
   - In a crash the arm tips off the seat. It doesn't drive the blade into the plate.
+  - The hopper's vibrator lifts it at every dose (model), so it re-seats before every stroke. T1b's dosing run
+    measures how well.
 
   ![The breakaway seat and the arm's foot](out/render_breakaway.png)
 - **Screw:** an SFU1610 (16 mm, 10 mm lead, C7) on a BK12, floating in a 440C 6000-2Z at the right.
