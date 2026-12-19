@@ -162,7 +162,9 @@ blade's stiffness on each stage. Model ([`../out/requirements.md`](../out/requir
 set). A push-pull force gauge or a spring scale that reads 0.1 N, up to at least 10 N: borrow one (not in the BOM;
 a 10 N spring scale is about $15-30, estimate). The hopper's vibration motor on its 12 V supply.
 
-**Steps (T3 arm, MK-46; repeat the release and re-seat on the Ø40 arm, MK-47, if time allows):**
+**Steps (T3 arm, MK-46; repeat the release and re-seat on the Ø40 arm, MK-47, if time allows).** Fit the short ground
+jumper across the breakaway ([`../argon-review.md`](../argon-review.md) §4) and route the vibration motor's cable as
+drawn, as they will be in FT-1: at 2.5-4 N of release, either can pull the arm off its seat.
 - [ ] Row in `runs.csv` (run `byu-t1b` or `zaber-t1b`, test `T1b`). Stop the stage at x = 0 (BYU: `home`, then
       `goto 0` at the Pico prompt; Zaber: `python zaber_bench.py --port COM5 --park 0`), the tip under the target at
       point C. One row per reading in `data/t1b_arm.csv`.

@@ -95,7 +95,7 @@ it holds about a third of that (PA66 2.6 % against 8.5 %) or less (POM 0.3 % [23
 | IP68 glands (2) | nylon bodies, as the box's other glands in `parts.csv` E8; TPE or NBR insert (estimate) | 7 | 6.7-9, PA6 (snippet, BASF range) | 470-630 | breaks | stainless gland, PVDF insert, FKM seal: HUMMEL HSK-INOX-PVDF 1676120051, M12, 2-5 mm (snippet [16]); or a potted M8 bulkhead [17] |
 | Slot lip strips | PTFE or FKM | 10 | < 0.01, PTFE (24 h, snippet [26]) | ≤ 5 | OK | – |
 | Shaft and face O-rings | FKM | 2 | low; vacuum mass loss 0.07-0.09 % [30] | 2 | OK | – |
-| Breakaway magnets (3) | NdFeB, Ni-Cu-Ni plating | 10 | 0 | 0 | OK; heat grade | SH/UH grade or SmCo (N grades are rated to about 80 °C, estimate; the box is 71 °C without its fan) |
+| Breakaway magnets (2) | NdFeB, Ni-Cu-Ni plating | 10 | 0 | 0 | OK; heat grade | SH/UH grade or SmCo (N grades are rated to about 80 °C, estimate; the box is 71 °C without its fan) |
 | Breakaway balls and V-grooves | stainless | – | 0 | 0 | OK | strap across it (§4) |
 | On the arm, existing: vibration motor QFF-130DHVZ-12290 | PMDC (snippet [20]): brushes, plastic end bell (estimate) | 3 polymer (estimate) | – | 30-250 | breaks: brushes and polymer | a brushless vibrator or a coil-and-magnet actuator; outside this module |
 | On the hopper, existing: 3 mm cord | silicone (VMQ) | 1 | not found | – | not on the list | FKM cord (`low-profile.md` lists both) |
