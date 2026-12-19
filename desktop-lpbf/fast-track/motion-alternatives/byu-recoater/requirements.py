@@ -43,9 +43,11 @@ CONTRIB = [
      "estimate: recirculating-ball guides; the bench test (T1) measures it. Zaber publishes <3 µm along x, nothing in z"),
     ("roll", "carriage roll under the hopper's weight, its scatter (+-15 % stiffness with ball phase)", (0.1, 0.3),
      (0.2, 0.8), "model: 0.6 N·m on two blocks 35 mm apart (BYU) or one carriage (X-LSM); see roll_scatter()"),
-    ("arm", "arm and hopper compliance x the scatter of the powder drag (+-0.05-0.1 N)", (0.55, 1.7), (0.55, 1.7),
-     "model: 11-17 µm/N at the blade (requirements.csv R6, bed-recoater FE) x the DEM drag's scatter (estimate); "
-     "the same arm on both stages"),
+    ("arm", "arm and hopper compliance x the scatter of the powder's push on the blade (+-0.05-0.1 N)", (0.55, 2.0),
+     (0.55, 1.7),
+     "model: 11-17 µm/N at the blade (this PR's requirements.csv R6, from the bed-recoater FE with the carriage rigid) "
+     "x the DEM force's scatter (estimate). The BYU seat adds about 2.9 µm/N (Hertz, model), counted at the high end; "
+     "its 60 mm riser, against the 121 mm upright, may win that back (no FE)"),
     ("vib", "vibration during the strike-off (motor ripple; the hopper's vibrator is braked before the plate)", (0.1, 0.3),
      (0.1, 0.3), "estimate; config.py: the vibrator is off by the time the cord reaches the plate"),
     ("therm", "thermal drift between two strokes (box air steady to 0.1 K a minute)", (0.02, 0.05), (0.02, 0.05),
@@ -102,7 +104,7 @@ def thermal():
 
 def crash():
     """Peak force on a hard crash at the blade: F = v sqrt(m_eff k) (an undamped mass on the arm's spring), model."""
-    k_arm = 1.0 / 13.3e-6                  # N/m: 11-17 µm/N at the blade (R6), mid
+    k_arm = 1.0 / 13.3e-6                  # N/m: 11-17 µm/N at the blade (this PR's R6), mid
     two_pi = 2 * math.pi
     rows = []
     # BYU: closed-loop NEMA 17 rotor 68 g·cm2 (estimate), SFU1610 x 300 mm screw (steel), couplings and seal shaft
@@ -165,9 +167,10 @@ def main():
     w("- At sigma_h = 1.5 µm the layer RMS is about 2.2 µm (7 % of a layer) and the worst layer of a build is about")
     w("  8 µm, inside the process margin above.")
     w("- **Why 1.5 µm on the bench and not looser:** the bench test runs clean, so it sees the stage's share only. In FT-1")
-    w("  the arm adds its own 0.55-1.7 µm (the powder drag's scatter, next table), which brings sigma_h to about 1.6-2.3 µm")
-    w("  and the layer RMS to about 2.4-3.3 µm: right at this PR's 10 %-of-a-layer mark for the piston (P2). A looser bench")
-    w("  mark would spend that margin before the powder arrives.")
+    w("  the arm adds its own 0.55-1.7 µm on the X-LSM and 0.55-2.0 µm on the BYU stage (the scatter of the powder's push,")
+    w("  next table), which brings sigma_h to about 1.6-2.5 µm and the layer RMS to about 2.4-3.7 µm: at or a little past")
+    w("  this PR's 10 %-of-a-layer mark for the piston (P2). A looser bench mark would spend that margin before the powder")
+    w("  arrives.")
     w("- **Straightness is a separate, loose number.** The first powder layer copies the bow; after that it cancels. Keep")
     w("  it within one layer, 30 µm over the T3 plate's 112 mm, or level the plate to the travel when the plate is touched")
     w("  off, and spread three to five powder-only layers before the first exposure. It's recorded in T1, not gated.")
@@ -185,9 +188,13 @@ def main():
     w(f"| **root sum of squares** | **{math.sqrt(tot['byu'][0]):.1f}-{math.sqrt(tot['byu'][1]):.1f}** | "
       f"**{math.sqrt(tot['zab'][0]):.1f}-{math.sqrt(tot['zab'][1]):.1f}** | |")
     w("")
-    w("- Both stages carry the same hopper and arm, so the arm's share (the powder drag's scatter on an arm that gives")
-    w("  11-17 µm per newton) is common, and it's as large as the guide's. The bench test runs clean, without powder, so")
-    w("  it measures the stage's share; the arm's share shows up in FT-1's first layers.")
+    w("- Both stages carry the same hopper, so the arm's share (the scatter of the powder's push on a carrier that gives")
+    w("  11-17 µm per newton, bed-recoater FE) is nearly common, and it's as large as the guide's. The BYU stage hangs")
+    w("  the hopper on a shorter arm (a 60 mm riser, against the X-LSM upright's 121 mm) through the kinematic seat. The")
+    w("  seat's six ball-on-pin contacts, held by about 46 N of magnets, add about 2.9 µm/N at the blade (Hertz,")
+    w("  model; the blade is 91.5 mm in front of the seat's center). No FE covers the new arm, so the table counts the")
+    w("  seat at the high end only. The bench test runs clean, without powder, so it measures the stage's share; the")
+    w("  arm's share shows up in FT-1's first layers. T1b in `tests/README.md` measures the arm and seat at the blade.")
     b = rs["byu"]
     w(f"- **Roll (model):** the hopper's {b['M']:.2f} N·m roll moment on two blocks 35 mm apart is a couple of "
       f"{b['F']:.0f} N, which")
@@ -241,9 +248,9 @@ def main():
     w("  hopper swaps repeatable.")
     w("- The used X-LSM150A's fine lead makes its effective mass larger still; its run current alone doesn't cap a hard")
     w("  crash either (model, with its rotor inertia estimated).")
-    w("- **A 50 N hit** (the desktop-LPBF recoater's FE case) with the seat jammed: about 5 MPa in torsion and under")
-    w("  2 MPa in bending on the arm's 50 x 8 mm section, against 6061-T6's 276 MPa yield, and about 5 N·m on the")
-    w("  MGN12H blocks (hand calc, `README.md`, Checks).")
+    w("- **A 50 N hit** (the desktop-LPBF recoater's FE case) with the seat jammed: on the T3 arm's 16 x 8 mm bar, about")
+    w("  18 MPa in torsion and up to 15 MPa in bending, about 35 MPa combined, against 6061-T6's 276 MPa yield (a factor")
+    w("  of about 8), and about 5 N·m on the MGN12H blocks (hand calc, `README.md`, Checks).")
     w("")
     (OUT / "requirements.md").write_text("\n".join(lines) + "\n")
 

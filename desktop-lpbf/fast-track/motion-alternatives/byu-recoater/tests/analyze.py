@@ -6,7 +6,7 @@ mark and charts. Python 3 with numpy and matplotlib only.
     python analyze.py example/data example     # the synthetic example
 
 Reads whichever of these exist (formats in the README, section "Data"): runs.csv, t0_floor.csv, t1_blade.csv,
-t2_endurance.csv, t3_purge.csv, t3_seal.csv. Rows starting with # are skipped. Nothing is fitted or subtracted from
+t1b_arm.csv, t2_endurance.csv, t3_purge.csv, t3_seal.csv. Rows starting with # are skipped. Nothing is fitted or subtracted from
 the T1 readings except each point's own mean (and the master, for heights between sessions).
 """
 from __future__ import annotations
@@ -30,6 +30,11 @@ T1_DEV = 5.0              # um, every stroke within this of the point's mean
 T1_GOAL = 3.0             # um, the goal (reported, not a pass mark)
 T1_DRIFT = 2.0            # um, mean of the last five minus the first five
 T1_STRAIGHT_FLAG = 30.0   # um, straightness is recorded and flagged above this
+T1B_RELEASE = (5.0, 20.0)  # N at the blade, along x: above the 1.9 N spreading load x 2.5, under the 20 N crash limit
+T1B_TIP_MIN = 2.0         # N pulled down at the blade before the back ball lifts (model about 4 N)
+T1B_VIB = 5.0             # um, the blade's move over 30 s of the hopper's vibration motor
+T1B_RESEAT = 5.0          # um, every re-seat within this of the re-seats' mean
+T1B_STIFF_FLAG = 25.0     # um/N at the blade, flagged above (model about 20 for the BYU T3 arm); recorded, not a mark
 T2_STROKES = 3000
 T2_HOME_MM = 0.05         # the home edge stays within this of the first homing
 T2_CURRENT_RISE = 0.20    # last 100 strokes' median spread current over the first 100's
@@ -173,6 +178,47 @@ def t1_shifts(t1, runs):
 
 
 # ------------------------------------------------------------------------------------------------------- T2
+def t1b_summary(rows):
+    """T1b, the arm and the breakaway: per stage and run, the stiffness at the blade (um/N, least squares over the
+    loads), the release forces along +x and -x, the tipping force, the vibration check and the re-seats."""
+    res = []
+    for (stage, run), rs in groups(rows, "stage", "run").items():
+        by = lambda c: [r for r in rs if (r.get("check") or "").strip() == c]
+        d = dict(stage=stage, run=run)
+        st = [(num(r["load_n"]), num(r["reading_um"])) for r in by("stiffness")]
+        st = [(f, h) for f, h in st if f is not None and h is not None]
+        d["stiff"] = None
+        if len(st) >= 3 and len({f for f, _ in st}) >= 2:
+            f, h = np.array(st).T
+            d["stiff"] = abs(float(np.polyfit(f, h, 1)[0]))
+        rel = [num(r["load_n"]) for c in ("release+x", "release-x") for r in by(c)]
+        rel = [v for v in rel if v is not None]
+        d["release"] = rel
+        d["ok_release"] = (all(T1B_RELEASE[0] <= v <= T1B_RELEASE[1] for v in rel)) if rel else None
+        tip = [num(r["load_n"]) for r in by("tip")]
+        tip = [v for v in tip if v is not None]
+        d["tip"] = min(tip) if tip else None
+        d["ok_tip"] = (d["tip"] >= T1B_TIP_MIN) if tip else None
+        vib = []
+        for (trial,), vs in groups(by("vibration"), "trial").items():
+            b = [num(r["reading_um"]) for r in vs if r.get("kind") == "before"]
+            a = [num(r["reading_um"]) for r in vs if r.get("kind") == "after"]
+            if b and a and None not in b + a:
+                vib.append(float(np.mean(a) - np.mean(b)))
+        d["vib"] = vib
+        d["ok_vib"] = all(abs(v) <= T1B_VIB for v in vib) if vib else None
+        rs_ = [num(r["reading_um"]) for r in by("reseat")]
+        rs_ = [v for v in rs_ if v is not None]
+        d["reseat_n"] = len(rs_)
+        d["reseat_dev"] = float(np.max(np.abs(np.array(rs_) - np.mean(rs_)))) if len(rs_) >= 2 else None
+        d["reseat_sigma"] = float(np.std(rs_, ddof=1)) if len(rs_) >= 2 else None
+        d["ok_reseat"] = (d["reseat_dev"] <= T1B_RESEAT) if d["reseat_dev"] is not None else None
+        marks = [d[k] for k in ("ok_release", "ok_tip", "ok_vib", "ok_reseat")]
+        d["ok"] = None if all(m is None for m in marks) else all(m is not False for m in marks) and None not in marks
+        res.append(d)
+    return res
+
+
 def t2_summary(rows):
     out = []
     for (stage, run), rs in groups(rows, "stage", "run").items():
@@ -445,7 +491,7 @@ def main(argv):
     out = argv[2] if len(argv) > 2 else os.path.join(os.path.dirname(os.path.abspath(__file__)), "report")
     os.makedirs(out, exist_ok=True)
     R = {n: load(os.path.join(data, n + ".csv")) for n in
-         ("runs", "t0_floor", "t1_blade", "t2_endurance", "t3_purge", "t3_seal")}
+         ("runs", "t0_floor", "t1_blade", "t1b_arm", "t2_endurance", "t3_purge", "t3_seal")}
     runs = {r["run"]: r for r in R["runs"]}
     synthetic = any("SYNTHETIC" in (r.get("notes") or "") for rs in R.values() for r in rs)
     banner = "SYNTHETIC DATA: made up by example/make_example.py, not measured" if synthetic else ""
@@ -501,6 +547,30 @@ def main(argv):
             L += [""]
     else:
         L += ["No T1 data yet.", ""]
+
+    t1b = t1b_summary(R["t1b_arm"])
+    L += ["## T1b: the arm and the breakaway", ""]
+    if t1b:
+        L += ["| stage | run | stiffness at the blade (um/N) | release along x (N) | tip (N) | vibration move (um) | "
+              "re-seats: n, max dev, sigma (um) | release %g-%g N | tip >= %g N | vibration <= %g um | re-seat <= +-%g um |"
+              % (T1B_RELEASE[0], T1B_RELEASE[1], T1B_TIP_MIN, T1B_VIB, T1B_RESEAT),
+              "|---|---|---:|---|---:|---|---|---|---|---|---|"]
+        for d in t1b:
+            stiff = "-" if d["stiff"] is None else "%.1f%s" % (d["stiff"], " **FLAG**" if d["stiff"] > T1B_STIFF_FLAG else "")
+            rel = "-" if not d["release"] else "%.1f-%.1f (%d pulls)" % (min(d["release"]), max(d["release"]),
+                                                                       len(d["release"]))
+            vib = "-" if not d["vib"] else "%+.1f to %+.1f (%d runs)" % (min(d["vib"]), max(d["vib"]), len(d["vib"]))
+            rsd = "-" if d["reseat_dev"] is None else "%d, %.1f, %.2f" % (d["reseat_n"], d["reseat_dev"], d["reseat_sigma"])
+            yn_ = lambda v: "not run" if v is None else pf(v)
+            L += ["| %s | %s | %s | %s | %s | %s | %s | %s | %s | %s | %s |" % (
+                d["stage"], d["run"], stiff, rel, fmt(d["tip"], 1), vib, rsd, yn_(d["ok_release"]), yn_(d["ok_tip"]),
+                yn_(d["ok_vib"]), yn_(d["ok_reseat"]))]
+        L += ["", "- Stiffness is recorded, not a mark: flagged above %g um/N (model: about 20 um/N for the BYU T3 arm, "
+              "16.8 from the bed-recoater FE plus 2.9 for the seat). The Zaber runs the stiffness check only." %
+              T1B_STIFF_FLAG]
+    else:
+        L += ["No T1b data yet."]
+    L += [""]
 
     sh = t1_shifts(t1, runs)
     t2 = t2_summary(R["t2_endurance"])
@@ -568,19 +638,24 @@ def main(argv):
     b3 = [m for run, stage, m in mk if stage == "byu"]
     t3_ok = bool(b3) and all(ok for m in b3 for _, ok in m.values())
     seal_ok = all(r["ok"] for r in seal if r["ok"] is not None) if seal else None
-    verdict = bool(byu_t1) and all(byu_t1) and t2_ok and rep_ok and t3_ok
+    b1b = [d for d in t1b if d["stage"] == "byu"]
+    t1b_ok = bool(b1b) and all(d["ok"] for d in b1b)
+    verdict = bool(byu_t1) and all(byu_t1) and t1b_ok and t2_ok and rep_ok and t3_ok
     yn = lambda v: "not run" if v is None else pf(v)
     L += ["## Decision sheet", "",
           "| test | BYU stage | Zaber X-LSM150A |", "|---|---|---|",
           "| T0 indicator floor | %s | (same indicator) |" % yn(all(r["ok"] for r in t0) if t0 else None),
           "| T1 blade height, clean | %s | %s |" % (yn(all(byu_t1) if byu_t1 else None), yn(all(zab_t1) if zab_t1 else None)),
+          "| T1b arm and breakaway (release, tip, vibration, re-seat) | %s | stiffness only |" % yn(
+              t1b_ok if b1b else None),
           "| T2 endurance in powder | %s | not run (no powder on the Zaber) |" % yn(t2_ok if byu_t2 else None),
           "| T1 again after T2, heights moved <= %g um | %s | - |" % (T2_SHIFT, yn(rep_ok if sh else None)),
           "| T3 purge, idle floor, hold, water (B against A) | %s | %s |" % (
               yn(t3_ok if b3 else None), yn(all(ok for run, st, m in mk if st == "zaber" for _, ok in m.values())
                                             if any(st == "zaber" for _, st, _m in mk) else None)),
           "| Seal check on the pot (proposed mark) | %s | - |" % yn(seal_ok), "",
-          "**Rule:** return the Zaber only if the BYU stage passes T1, T2 (with T1 after it) and T3 by Tue Jan 19; open "
+          "**Rule:** return the Zaber only if the BYU stage passes T1, T1b, T2 (with T1 after it) and T3 by Tue Jan 19; "
+          "open "
           "the eBay return by Wed Jan 20 (the window closes about Jan 29: read the date off the order). Otherwise "
           "keep the Zaber.", "",
           "**From these data: %s**" % ("the BYU stage passes every gate: return the Zaber." if verdict else

@@ -37,9 +37,10 @@ What that gives over a 20 mm build (667 layers), with the BYU piston's step erro
 - At sigma_h = 1.5 µm the layer RMS is about 2.2 µm (7 % of a layer) and the worst layer of a build is about
   8 µm, inside the process margin above.
 - **Why 1.5 µm on the bench and not looser:** the bench test runs clean, so it sees the stage's share only. In FT-1
-  the arm adds its own 0.55-1.7 µm (the powder drag's scatter, next table), which brings sigma_h to about 1.6-2.3 µm
-  and the layer RMS to about 2.4-3.3 µm: right at this PR's 10 %-of-a-layer mark for the piston (P2). A looser bench
-  mark would spend that margin before the powder arrives.
+  the arm adds its own 0.55-1.7 µm on the X-LSM and 0.55-2.0 µm on the BYU stage (the scatter of the powder's push,
+  next table), which brings sigma_h to about 1.6-2.5 µm and the layer RMS to about 2.4-3.7 µm: at or a little past
+  this PR's 10 %-of-a-layer mark for the piston (P2). A looser bench mark would spend that margin before the powder
+  arrives.
 - **Straightness is a separate, loose number.** The first powder layer copies the bow; after that it cancels. Keep
   it within one layer, 30 µm over the T3 plate's 112 mm, or level the plate to the travel when the plate is touched
   off, and spread three to five powder-only layers before the first exposure. It's recorded in T1, not gated.
@@ -50,14 +51,18 @@ What that gives over a 20 mm build (667 layers), with the BYU piston's step erro
 |---|---:|---:|---|
 | guide running scatter (ball passage, clean raceways) | 0.40-1.20 | 0.40-1.50 | estimate: recirculating-ball guides; the bench test (T1) measures it. Zaber publishes <3 µm along x, nothing in z |
 | carriage roll under the hopper's weight, its scatter (+-15 % stiffness with ball phase) | 0.10-0.30 | 0.20-0.80 | model: 0.6 N·m on two blocks 35 mm apart (BYU) or one carriage (X-LSM); see roll_scatter() |
-| arm and hopper compliance x the scatter of the powder drag (+-0.05-0.1 N) | 0.55-1.70 | 0.55-1.70 | model: 11-17 µm/N at the blade (requirements.csv R6, bed-recoater FE) x the DEM drag's scatter (estimate); the same arm on both stages |
+| arm and hopper compliance x the scatter of the powder's push on the blade (+-0.05-0.1 N) | 0.55-2.00 | 0.55-1.70 | model: 11-17 µm/N at the blade (this PR's requirements.csv R6, from the bed-recoater FE with the carriage rigid) x the DEM force's scatter (estimate). The BYU seat adds about 2.9 µm/N (Hertz, model), counted at the high end; its 60 mm riser, against the 121 mm upright, may win that back (no FE) |
 | vibration during the strike-off (motor ripple; the hopper's vibrator is braked before the plate) | 0.10-0.30 | 0.10-0.30 | estimate; config.py: the vibrator is off by the time the cord reaches the plate |
 | thermal drift between two strokes (box air steady to 0.1 K a minute) | 0.02-0.05 | 0.02-0.05 | model: 2.3 µm/K (BYU stack) and 1.6 µm/K (X-LSM stack) x 0.01-0.02 K between strokes; see thermal() |
-| **root sum of squares** | **0.7-2.1** | **0.7-2.4** | |
+| **root sum of squares** | **0.7-2.4** | **0.7-2.4** | |
 
-- Both stages carry the same hopper and arm, so the arm's share (the powder drag's scatter on an arm that gives
-  11-17 µm per newton) is common, and it's as large as the guide's. The bench test runs clean, without powder, so
-  it measures the stage's share; the arm's share shows up in FT-1's first layers.
+- Both stages carry the same hopper, so the arm's share (the scatter of the powder's push on a carrier that gives
+  11-17 µm per newton, bed-recoater FE) is nearly common, and it's as large as the guide's. The BYU stage hangs
+  the hopper on a shorter arm (a 60 mm riser, against the X-LSM upright's 121 mm) through the kinematic seat. The
+  seat's six ball-on-pin contacts, held by about 46 N of magnets, add about 2.9 µm/N at the blade (Hertz,
+  model; the blade is 91.5 mm in front of the seat's center). No FE covers the new arm, so the table counts the
+  seat at the high end only. The bench test runs clean, without powder, so it measures the stage's share; the
+  arm's share shows up in FT-1's first layers. T1b in `tests/README.md` measures the arm and seat at the blade.
 - **Roll (model):** the hopper's 0.60 N·m roll moment on two blocks 35 mm apart is a couple of 17 N, which
   seats both blocks the same way every stroke. The blade sags 1.9 µm (constant) and scatters about 0.29 µm.
   One X-LSM carriage, at 20-60 µrad per N·m (estimate), sags 1-4 µm and scatters 0.2-0.6 µm.
@@ -109,7 +114,7 @@ What that gives over a 20 mm build (667 layers), with the BYU piston's step erro
   hopper swaps repeatable.
 - The used X-LSM150A's fine lead makes its effective mass larger still; its run current alone doesn't cap a hard
   crash either (model, with its rotor inertia estimated).
-- **A 50 N hit** (the desktop-LPBF recoater's FE case) with the seat jammed: about 5 MPa in torsion and under
-  2 MPa in bending on the arm's 50 x 8 mm section, against 6061-T6's 276 MPa yield, and about 5 N·m on the
-  MGN12H blocks (hand calc, `README.md`, Checks).
+- **A 50 N hit** (the desktop-LPBF recoater's FE case) with the seat jammed: on the T3 arm's 16 x 8 mm bar, about
+  18 MPa in torsion and up to 15 MPa in bending, about 35 MPa combined, against 6061-T6's 276 MPa yield (a factor
+  of about 8), and about 5 N·m on the MGN12H blocks (hand calc, `README.md`, Checks).
 

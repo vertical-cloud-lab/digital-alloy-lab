@@ -3,21 +3,23 @@
 These tests decide whether FT-1 keeps the used Zaber X-LSM150A (from eBay; it lands about Dec 29-30, and the 30-day
 return window closes about Jan 29, `budget-35k/bought.csv` M1d) or the BYU-built recoater in [`../`](../) takes its
 place. The rule
-([decision sheet](#decision-sheet)): **return the Zaber only if the BYU stage passes T1, T2 and T3 by Tue Jan 19.**
+([decision sheet](#decision-sheet)): **return the Zaber only if the BYU stage passes T1, T1b, T2 and T3 by Tue Jan 19.**
 The dates and names are a draft for the people below to confirm. Numbers are labeled measured, model or estimate;
 every pass mark is this plan's (estimate) unless it says otherwise.
 
 The dates below are route C, the January bake-off. The [recommendation](../README.md#recommendation) defaults to route
-B, because holding both stages through January is over the cap: there, only T0 and T1 on the Zaber run now, as its
-acceptance test inside the return window. The BYU tests run after first coupons, with the same marks, and decide
-whether the BYU stage replaces the X-LSM150B upgrade.
+B, because holding both stages through January is over the cap. There, only the Zaber's T0, T1 and T1b's stiffness
+check run now, as its acceptance test inside the return window. The BYU tests run after first coupons, with the same
+marks, and decide whether the BYU stage replaces the X-LSM150B upgrade.
 
 | Test | Question | Stage | When (draft) | Who (draft) | Time |
 |---|---|---|---|---|---|
 | T0 | Is the indicator good enough? | none | Wed Dec 30, or Mon-Tue Jan 4-5 | Josh, Audrey | 30 min |
 | T1 | Does the blade come back to the same height every stroke? | Zaber | with T0 | Josh, Audrey | 2.5 h |
+| T1b (stiffness only) | How far does the blade give under load? | Zaber | with T0 | Josh, Audrey | 15 min |
 | Seal check | Does the shaft seal leak? | seal housing on a pot | Tue Jan 12 | Ronnie | 1 h |
 | T0 again, T1 | the same | BYU (made Jan 6-11, assembled Tue Jan 12) | Wed Jan 13 | Ronnie, with one of Jacob, Carl or Gage | 5.5 h (two runs) |
+| T1b | Does the breakaway let go only in a crash, and come back to the same height? | BYU | Wed Jan 13, after T1 | the same | 45 min |
 | T2 | Does it keep working in powder? | BYU | Thu Jan 14 - Fri Jan 15 | Ronnie, with the same helper | 6 h over 2 sessions |
 | T1 again | Did powder change the blade height? | BYU | Fri Jan 15 | Ronnie, with the same helper | 2.5 h |
 | T3 | Does the module slow the purge or let O2 and water in? | FT-1's box with BYU (run A: FT-0's purge on Jan 13) | Tue Jan 19, when the recoater goes into FT-1 | Chris, Josh | half a day |
@@ -33,7 +35,7 @@ stays in; if not, the Zaber goes in its drawn place the next day. The build that
 - **The Zaber stays returnable.** No powder near it, ever (it never goes into T2's box or a box that has seen
   powder). Use its own mounting holes, take no cover off, add no grease, keep the box and packing, photograph it and
   note its serial number on arrival.
-- **No powder in CB 154 before EHS clears it** (`shop/break-plan.md`). T0, T1 and T3 are clean. T2 runs on a
+- **No powder in CB 154 before EHS clears it** (`shop/break-plan.md`). T0, T1, T1b and T3 are clean. T2 runs on a
   non-combustible surrogate until then ([T2 fallback](#if-ehs-hasnt-cleared-powder-by-wed-jan-13)).
 - **Every reading goes into a CSV in `data/`**, one row per reading, the same day. Paper is a backup only. Then run
   `python analyze.py` and read `report/report.md` before the next run. Commit the CSVs and the report.
@@ -140,6 +142,53 @@ powder. **Equipment:** as above, plus the stage and its controller: the BYU modu
 **If it fails:** run T0b; check the master's drift; look for one bad point (debris on a rail, a damaged ball) against
 all points (preload, a loose bracket or clamp). BYU: check the rail and bracket bolts and that the hopper's moment
 loads the two blocks as designed; one fix and a rerun by Fri Jan 15. Zaber: see the [decision sheet](#decision-sheet).
+
+## T1b: the arm and the breakaway (BYU; stiffness on both)
+
+**Purpose:** T1 runs with no load on the blade, so it can't see the arm. T1b checks what the BYU arm adds: the
+magnetic kinematic seat must let go in a crash and only then, and come back to the same height. It also measures the
+blade's stiffness on each stage. Model ([`../out/requirements.md`](../out/requirements.md) §1, §3):
+- release along x at about 8-10 N at the blade (R10: at most 20 N);
+- the magnets hold the arm against tipping forward up to about 4 N pulled down at the blade (an estimated 46 N of
+  pull at the 0.5 mm gap, 13.5 mm behind the front balls, against the hopper's weight 86 mm in front);
+- about 20 µm/N at the blade for the BYU T3 arm: 16.8 µm/N for the carrier (bed-recoater FE, carriage rigid) plus
+  about 2.9 µm/N for the seat (Hertz). The Zaber's carriage adds its own, unknown.
+
+**Equipment:** T1's indicator, stand and target. Two slotted masses, 100 g and 200 g, on a wire hook (a lab balance
+set). A push-pull force gauge or a digital luggage scale that reads 0.1 N, up to at least 30 N: borrow one (not in
+the BOM; a luggage scale is about $15-20, estimate). The hopper's vibration motor on its 12 V supply.
+
+**Steps (T3 arm, MK-46; repeat the release and re-seat on the Ø40 arm, MK-47, if time allows):**
+- [ ] Row in `runs.csv` (run `byu-t1b` or `zaber-t1b`, test `T1b`). Stage stopped at x = 0, the tip under the target
+      at point C. One row per reading in `data/t1b_arm.csv`.
+- [ ] **Stiffness (both stages):** read 3 times with nothing hung (retract, release, wait 2 s, read). Hang 100 g from
+      a wire loop around the hopper's bottom at its middle, next to the target; read 3 times. Then 200 g, then none
+      again. Check `stiffness`, trial 1-4, `load_n` 0, 0.98, 1.96, 0. On the Zaber, stop here.
+- [ ] **Vibration (BYU):** read once (kind `before`). Run the vibration motor for 30 s at its dosing voltage, as in a
+      dose, stop it, wait 5 s, read once (`after`). 5 times (check `vibration`, trial 1-5).
+- [ ] **Tip (BYU):** retract the tip and swing the indicator clear. Hook the force gauge on the wire loop and pull
+      straight down, slowly, until the back ball lifts off its pins (watch the gap against a light). Note the force
+      and let the arm back down gently. 3 times (check `tip`, `load_n`).
+- [ ] **Release (BYU):** indicator still clear. Pull along +x at the loop, slowly, until the arm lets go; note the
+      peak (check `release+x`). Let it drop back by itself, don't push it. 5 times, then 5 along -x (`release-x`).
+- [ ] **Re-seat (BYU):** after each of the first 5 releases, swing the indicator back and read the target at C once
+      (check `reseat`, kind `release`). Then lift the arm off by hand and set it back 5 times, as for a hopper swap,
+      reading after each (kind `hand`).
+- [ ] Run `analyze.py`.
+
+**Pass (BYU):**
+- [ ] every release along ±x between 5 and 20 N (5 N is 2.5 times the 1.9 N spreading load; 20 N is the crash limit);
+- [ ] tipping forward takes at least 2 N pulled down at the blade;
+- [ ] each 30 s of vibration moves the blade by at most 5 µm (T1's stroke mark);
+- [ ] every re-seat within ±5 µm of the re-seats' mean.
+- Recorded, not a mark: the stiffness at the blade on each stage, flagged over 25 µm/N. Above that, FT-1's
+  predicted scatter passes the top of the budget (`analyze.py` reports it).
+
+**Time:** 45 min on the BYU stage, 15 min on the Zaber (estimate).
+**If it fails:** the release force and the tipping margin both rise with the magnets' pull. Thinner 304 shims under
+the magnets close the gap and raise both; thicker shims lower both. Change them and rerun T1b (15 min). If no shim
+gives both marks, the magnets need to move back from the front balls: a new foot (MK-46) and mount block, about 2 h of
+shop time. A re-seat out of the mark: clean the balls and pins, check the pins are pressed home, rerun.
 
 ## T2: endurance in powder (BYU stage only)
 
@@ -274,12 +323,13 @@ Fill it from `report/report.md` (its last section builds the same table) on Tue 
 |---|---|---|
 | T0 indicator floor | | (same indicator) |
 | T1, clean (40/104 and 26/26 for BYU; 26/26 for the Zaber) | | |
+| T1b, release, tip, vibration, re-seat (stiffness recorded) | | stiffness only |
 | T2, 3,000 strokes (AlSi10Mg or surrogate: say which) | | not run |
 | T1 after T2, heights moved ≤ 5 µm | | not run |
 | T3, B (and C) against A | | (optional) |
 | Seal check (proposed mark) | | - |
 
-- **Rule:** return the Zaber only if the BYU stage passes T1, T2 (with T1 after it) and T3 by **Tue Jan 19**.
+- **Rule:** return the Zaber only if the BYU stage passes T1, T1b, T2 (with T1 after it) and T3 by **Tue Jan 19**.
   Sterling opens the eBay return by **Wed Jan 20**. The window closes about Jan 29, 30 days from delivery: read the
   exact date off the order. Otherwise keep the Zaber.
 - **If the Zaber fails its own T1:** a used stage that doesn't repeat is not as described. Open the return whatever
@@ -297,6 +347,7 @@ Fill it from `report/report.md` (its last section builds the same table) on Tue 
 |---|---|
 | [`data/runs.csv`](data/runs.csv) | one row per run: test, stage, date, speeds, indicator and resolution, moving mass, `baseline` (the run a repeat compares against), room temperature |
 | [`data/t0_floor.csv`](data/t0_floor.csv), [`data/t1_blade.csv`](data/t1_blade.csv) | one row per reading: `test, stage, run, point, kind, stroke, reading_um, stop_mm, time, operator, notes`. Points L, C, R, E1, E2 (T0: `floor`); kind `target` or `master` (masters: stroke 0 before, 20 after) |
+| [`data/t1b_arm.csv`](data/t1b_arm.csv) | one row per reading: `test, stage, run, check, trial, kind, load_n, reading_um, time, operator, notes`. Checks `stiffness`, `vibration` (kind `before` or `after`), `tip`, `release+x`, `release-x`, `reseat` (kind `release` or `hand`) |
 | [`data/t2_endurance.csv`](data/t2_endurance.csv) | one row per stroke or event (`stroke`, `home`, `pause`, `alarm`, `end`): time, home edge (mm), rest, spread and return currents (A) |
 | [`data/t3_purge.csv`](data/t3_purge.csv) | one row per 10 s: run (A, B, C), phase, `t_s` from argon on, O2 (ppm), RH (%) and gas temperature, or frost point (°C), box pressure (mbar gauge), flow, shaft on or off |
 | [`data/t3_seal.csv`](data/t3_seal.csv) | one row per 30 s: run (`blank`, `still`, `turning`), shaft rpm, `t_s`, pot pressure (mbar gauge), pot volume (L) |

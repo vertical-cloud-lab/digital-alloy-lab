@@ -21,7 +21,7 @@ the parts ordered through ME Orders.
 | Tue Dec 29 - Wed Dec 30 | The Zaber lands: photos, serial number, box kept; T0 and its T1 at 26/26 mm/s if the indicator, the 48 V supply (C5) and the X-USBDC are in; otherwise Mon-Tue Jan 4-5 | Josh, Audrey |
 | Wed Jan 6 - Mon Jan 11 | Made parts in 117 EB, in the hours the shop plan leaves free (below) | one of Jacob, Carl or Gage (the plan's open slot); Ronnie on Fri Jan 8 |
 | Tue Jan 12 | Bench (rails cut, covers bent, wipers and lips cut), the seal check on a pot, assembly | Ronnie and the helper |
-| Wed Jan 13 | Alignment and PFPE; T0 again; T1 on the BYU stage, `byu-40` and `byu-26` | Ronnie and the helper |
+| Wed Jan 13 | Alignment and PFPE; T0 again; T1 on the BYU stage, `byu-40` and `byu-26`; T1b (45 min) | Ronnie and the helper |
 | Thu Jan 14 - Fri Jan 15 | T2, 3,000 strokes in two sessions (AlSi10Mg if EHS has cleared it, else the surrogate); T1 after T2 on Friday | Ronnie and the helper |
 | Mon Jan 18 | MLK Day, a BYU holiday (to confirm) | - |
 | Tue Jan 19 | T3: the module goes into FT-1's box as its recoater (the two left-wall holes drilled), and its purge is logged against FT-0's of Jan 13 (run A) | Chris, Josh |

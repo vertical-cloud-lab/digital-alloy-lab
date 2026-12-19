@@ -47,6 +47,8 @@ def main():
         ["SYN-byu-40-postT2", "T1", "byu", "2027-01-15", 40, 104, "1 um indicator #1", 1, 520, "SYN-byu-40", 21.3,
          21.5, "XX", SYN],
         ["SYN-T2", "T2", "byu", "2027-01-13", 40, 104, "", "", 520, "", 21.0, 21.9, "XX", SYN + ": surrogate"],
+        ["SYN-zaber-t1b", "T1b", "zaber", "2026-12-30", "", "", "1 um indicator #1", 1, 520, "", 21.9, 22.0, "XX", SYN],
+        ["SYN-byu-t1b", "T1b", "byu", "2027-01-12", "", "", "1 um indicator #1", 1, 520, "", 21.8, 21.9, "XX", SYN],
     ])
 
     # T0: a still gauge block, 20 lift-and-drop reads, 0.45 um of noise, shown to 1 um
@@ -147,6 +149,32 @@ def main():
             rows.append(["SEAL", run, rpm, t, "%.2f" % (20.0 + rate * t / 60 + rng.normal(0, 0.03)), 1.0, 21.5,
                          clock(t, "14:00:00"), "XX", SYN])
     write("t3_seal.csv", ["test", "run", "shaft_rpm", "t_s", "p_mbar", "pot_volume_L", "room_C", "time", "operator",
+                          "notes"], rows)
+
+    # T1b: the arm and the breakaway. Its own generator, so the T0-T3 numbers above stay as they were
+    r2 = np.random.default_rng(20261219)
+    rows = []
+    for stage, run, k_um_n in (("zaber", "SYN-zaber-t1b", 22.0), ("byu", "SYN-byu-t1b", 19.5)):
+        zero = r2.uniform(-40, 40)
+        for trial, load in enumerate((0.0, 0.98, 1.96, 0.0), 1):
+            for _ in range(3):
+                rows.append(["T1b", stage, run, "stiffness", trial, "", load,
+                             int(round(zero - k_um_n * load + r2.normal(0, 0.5))), "", "XX", SYN])
+        if stage == "zaber":
+            continue
+        for check, mean in (("release+x", 9.0), ("release-x", 8.6)):
+            rows += [["T1b", stage, run, check, k, "", "%.1f" % (mean + r2.normal(0, 0.6)), "", "", "XX", SYN]
+                     for k in range(1, 6)]
+        rows += [["T1b", stage, run, "tip", k, "", "%.1f" % (3.8 + r2.normal(0, 0.2)), "", "", "XX", SYN]
+                 for k in range(1, 4)]
+        for k in range(1, 6):
+            before = zero + r2.normal(0, 0.5)
+            rows.append(["T1b", stage, run, "vibration", k, "before", "", int(round(before)), "", "XX", SYN])
+            rows.append(["T1b", stage, run, "vibration", k, "after", "", int(round(before + r2.normal(0, 1.2))), "",
+                         "XX", SYN])
+        rows += [["T1b", stage, run, "reseat", k, "release" if k <= 5 else "hand", "",
+                  int(round(zero + r2.normal(0, 1.5))), "", "XX", SYN] for k in range(1, 11)]
+    write("t1b_arm.csv", ["test", "stage", "run", "check", "trial", "kind", "load_n", "reading_um", "time", "operator",
                           "notes"], rows)
 
     subprocess.run([sys.executable, os.path.join(HERE, "..", "analyze.py"), D, HERE], check=True)

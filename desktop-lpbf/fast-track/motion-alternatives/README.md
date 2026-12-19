@@ -430,7 +430,7 @@ full answer is in [`byu-recoater/README.md`](byu-recoater/README.md).
 - **Recommendation: Zaber now and custom later.** Keep the used Zaber for first coupons, and build the BYU stage
   after them as the upgrade in place of the $3,004 X-LSM150B (route B). Build and test it in January instead
   (route C) only if about $1,100 of the cap is cleared by Mon Dec 21. On route C, return the Zaber only if the BYU
-  stage passes T1, T2 and T3 by Tue Jan 19; Sterling decides on Wed Jan 20. Either way, run T0 and T1 on the Zaber
+  stage passes T1, T1b, T2 and T3 by Tue Jan 19; Sterling decides on Wed Jan 20. Either way, run T0 and T1 on the Zaber
   when it lands: that is its acceptance test before the window closes about Jan 29. If it fails, it goes back, and
   the BYU stage is built in January after all, paid for by the refund.
 - **The design:**
@@ -442,10 +442,13 @@ full answer is in [`byu-recoater/README.md`](byu-recoater/README.md).
   - Covers and purge: bent 304 covers, with a 1.5 L/min argon sweep through the covered pocket.
   - Fit: it fits in the X-LSM150B's place with 0 clashes on both beds
     ([`byu-recoater/out/fit_check.md`](byu-recoater/out/fit_check.md)).
-- **Precision (model):** predicted blade-height scatter of 0.7-2.1 µm (one sigma), against 0.7-2.4 µm for the
-  X-LSM150A. The arm's share is common to both, so T1 measures both stages the same way.
+- **Precision (model):** predicted blade-height scatter in FT-1 of 0.7-2.4 µm (one sigma) for both stages, and
+  0.4-1.3 µm (BYU) against 0.5-1.7 µm (X-LSM150A) on the clean bench. The BYU arm's kinematic seat adds about
+  2.9 µm/N at the blade (Hertz, model), so T1 measures both stages the same way and T1b measures the arm.
 - **Pass marks** ([`byu-recoater/tests/README.md`](byu-recoater/tests/README.md)):
   - **T1**, at every point: sigma ≤ 1.5 µm; every stroke within ±5 µm of the mean; no drift over 2 µm.
+  - **T1b**, the BYU arm: the breakaway lets go at 5-20 N along x, holds 2 N pulled down and 30 s of the hopper's
+    vibration (≤ 5 µm), and re-seats within ±5 µm.
   - **T2**, 3,000 strokes in powder:
     - no alarm;
     - home within ±0.05 mm;
@@ -460,7 +463,7 @@ full answer is in [`byu-recoater/README.md`](byu-recoater/README.md).
   - orders by Mon Dec 21;
   - the Zaber's own T1 on Dec 30 (or Jan 4-5);
   - parts made Jan 6-11, in the shop hours the plan leaves free;
-  - T1 on Jan 13, T2 on Jan 14-15, T3 on Jan 19;
+  - T1 and T1b on Jan 13, T2 on Jan 14-15, T3 on Jan 19;
   - decision on Wed Jan 20.
 - **What it moves:** first tracks don't move. On route C, first coupons move 0-1 working day; route B moves nothing.
 - **Cost** ([`byu-recoater/out/cost.md`](byu-recoater/out/cost.md)): `budget-35k` is unchanged and its cap check

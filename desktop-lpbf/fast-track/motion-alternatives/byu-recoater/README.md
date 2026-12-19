@@ -14,7 +14,7 @@ the tests turn the estimates into measurements.
 upgrade in place of the base plan's $3,004 X-LSM150B (route B in [Cost](#cost-and-the-35000-cap)). The January
 bake-off below (route C) doesn't fit under the cap. It would need about $1,100 of room by Mon Dec 21; the remedies
 here find about $600, and the rest would have to come out of the base plan's now list. If Sterling finds that room,
-the Zaber goes back only if the BYU stage passes T1, T2 and T3 by Tue Jan 19, and he decides on Wed Jan 20.
+the Zaber goes back only if the BYU stage passes T1, T1b, T2 and T3 by Tue Jan 19, and he decides on Wed Jan 20.
 
 - **The money doesn't work the way the brief expected:**
   - The BYU parts come to $1,571 with tax and shipping. A Zaber return brings back only $873-1,172, because the
@@ -40,10 +40,12 @@ the Zaber goes back only if the BYU stage passes T1, T2 and T3 by Tue Jan 19, an
   - Order the BYU parts the day T1 fails. If the stock lands by Jan 6, the shop dates hold; first coupons wait for
     the BYU stage.
 - **On paper the BYU stage is as precise as the Zaber, and no more.**
-  - Predicted blade-height scatter: 0.7-2.1 µm (one sigma) for the BYU stage, against 0.7-2.4 µm for the
-    X-LSM150A ([`out/requirements.md`](out/requirements.md) §1, model).
-  - Half of it is the arm and the powder's drag, which both stages share. The rest is the guide's running scatter,
-    an estimate for both. Only T1 can say which stage is better, so T1 runs on both.
+  - Predicted blade-height scatter in FT-1: 0.7-2.4 µm (one sigma) for both the BYU stage and the X-LSM150A
+    ([`out/requirements.md`](out/requirements.md) §1, model). On the clean bench: 0.4-1.3 µm and 0.5-1.7 µm.
+  - Half of it is the arm and the powder's push on the blade. The BYU stage's kinematic seat adds about 2.9 µm/N to
+    the arm's 11-17 µm/N (Hertz, model), and its shorter riser may win that back; no FE covers the new arm, and T1b
+    measures it. The rest is the guide's running scatter, an estimate for both. Only T1 can say which stage is
+    better, so T1 runs on both.
 - **It does what the used Zaber can't:**
   - 40 mm/s spreading, where the used Zaber tops out at 26 mm/s;
   - a closed loop: the CL42T's encoder reads 2.5 µm a count, and the X-LSM150A has no encoder;
@@ -78,11 +80,12 @@ From [`tests/README.md`](tests/README.md), which has the steps as a checklist. E
 |---|---|
 | T0, indicator floor | sigma ≤ 0.5 µm; for an indicator with 1 µm counts, all 20 readings on two adjacent digits |
 | T1, blade-height repeatability: 20 strokes at each of L, C, R (x = -45, 0, +45) and both ends of the cord | at every point: sigma ≤ 1.5 µm; every stroke within ±5 µm of the point's mean (goal ±3 µm); the last five strokes' mean within 2 µm of the first five's. Straightness is recorded and flagged over 30 µm, not gated |
+| T1b, the arm and the breakaway (BYU; the stiffness on both) | release along ±x between 5 and 20 N at the blade; tipping forward takes ≥ 2 N pulled down at the blade; 30 s of the hopper's vibration moves the blade ≤ 5 µm; every re-seat (after a release, or set back by hand) within ±5 µm of their mean. The blade's stiffness is recorded and flagged over 25 µm/N (model about 20) |
 | T2, 3,000 strokes in AlSi10Mg (or the surrogate) | no CL42T alarm; every home edge within ±0.05 mm of the first homing; the spread current's median over the last 100 strokes ≤ 1.2 times the first 100's; then T1 passes again, with each point's height moved ≤ 5 µm |
 | T3, the box with the module (B) against FT-0's purge (A) | to 1000 ppm O₂: ≤ A + 1 min and ≤ 1.3 A; idle floor ≤ A + 50 ppm and < 500 ppm; O₂ rise in a 30 min hold ≤ 1.5 times A's; water at the end of the purge no higher than A's within the sensor's resolution |
 | Seal check (proposed) | the turning shaft's seal leaks ≤ 0.02 mbar·L/s more than a blank flange |
 
-**Rule (route C):** return the Zaber only if the BYU stage passes T1, T2 (with T1 after it) and T3 by Tue Jan 19.
+**Rule (route C):** return the Zaber only if the BYU stage passes T1, T1b, T2 (with T1 after it) and T3 by Tue Jan 19.
 Sterling decides and opens the eBay return on Wed Jan 20. If the Zaber fails its own T1, return it whatever the BYU
 result. If a BYU test is late or unclear, keep the Zaber. On route B the same marks decide whether the BYU stage
 replaces the X-LSM150B upgrade.
@@ -98,10 +101,10 @@ ME Orders, on the same sequence.
 | by Mon Dec 21 | Sterling picks the route. On route C, he orders `bom.csv`'s `now` lines and the lean `tool` lines on the card; on route B, only the indicator (the iGaging 35-A67-25) for the Zaber's T1 |
 | by about Dec 22 | The recoater's step/direction channel goes onto the piston and hopper board before its JLC order |
 | Dec 22-30 | Parts arrive; the screw kit is measured and `SCREW_EXTRA` set; CAM (Audrey, Brandon reviews) |
-| Dec 30 (or Jan 4-5) | T0 and T1 on the Zaber at 26/26 mm/s (Josh, Audrey) |
+| Dec 30 (or Jan 4-5) | T0 and T1 on the Zaber at 26/26 mm/s, and T1b's stiffness check (Josh, Audrey) |
 | Jan 6-11 | Made parts in 117 EB in the hours the shop plan leaves free: 18.5 h of machine time (one of Jacob, Carl or Gage; Ronnie on Jan 8) |
 | Tue Jan 12 | Bench work, seal check, assembly (Ronnie and the helper) |
-| Wed Jan 13 | T0 again; T1 at 40/104 and 26/26 mm/s |
+| Wed Jan 13 | T0 again; T1 at 40/104 and 26/26 mm/s; T1b, the arm and the breakaway |
 | Thu-Fri Jan 14-15 | T2, 3,000 strokes; T1 after T2 |
 | Tue Jan 19 | T3: the module goes into FT-1's box as its recoater (Chris, Josh) |
 | **Wed Jan 20** | **Decision; Sterling opens the eBay return if the BYU stage passed** |
@@ -209,9 +212,12 @@ the no-brushes rule for FT-1 whichever stage carries it. It belongs to the hoppe
     for the X-LSM150A, and about 8 N once the breakaway lets go.
   - The crash limit is 20 N at the blade, set by the breakaway, not by motor current.
 - **A 50 N hit with the seat jammed (hand calc, this README):**
-  - Load: 50 N in x at the blade, about 91 mm below the T3 arm's top. That is 4.6 N·m on the arm.
-  - On the arm's 50 x 8 mm section it gives about 5 MPa in torsion and under 2 MPa in bending.
-  - 6061-T6 yields at 276 MPa, so nothing yields.
+  - Load: 50 N in x at the blade, 91 mm below the T3 arm's center line. That twists the arm by 4.6 N·m, and bends
+    it by up to 5 N·m where the gusset ends (y 63), for a hit at the blade's far end.
+  - On the arm's 16 x 8 mm bar that is about 18 MPa in torsion and up to 15 MPa in bending: about 35 MPa combined
+    (von Mises, with both peaks taken at one point). The riser's 40 x 8 mm section sees up to 9 MPa in torsion and
+    under 1 MPa in bending.
+  - 6061-T6 yields at 276 MPa, a factor of about 8, so nothing yields.
   - The MGN12H blocks see about 5 N·m; HIWIN rates their static moments in the tens of N·m.
 - **Thermal ([`out/review_calcs.md`](out/review_calcs.md)):**
   - 416 plate sliding on the base plate: 0.0 µm/K in z, 1.6 µm/K sideways over 300 mm.
@@ -278,6 +284,10 @@ scenario, with the refund and tax arithmetic, is in [`out/cost.md`](out/cost.md)
 ## Not done, and open risks
 
 - **No FE.** The rail plate's curl and the arm's 50 N hit are hand calculations and beam models.
+- **The breakaway seat is a model.** Its six ball-on-pin contacts add about 2.9 µm/N at the blade (Hertz), and the
+  magnets hold the arm against about 4 N pulled down at the blade, from an estimated 46 N of pull at the 0.5 mm gap
+  (K&J rates each magnet 54 N on thick steel with no gap). T1b measures the release, the tip, the vibration hold, the
+  re-seat and the stiffness; shims under the magnets tune the first two together.
 - **The screw kit's journals are unknown** until it arrives. The CAD adapts (`SCREW_EXTRA`), but the drawings of
   MK-40, MK-42b and MK-42d wait for the measurement.
 - **The ten new M5 holes in MK-01:** checked against the deck's DXF (`flat/out/dxf/MK-01.dxf` on the base branch).

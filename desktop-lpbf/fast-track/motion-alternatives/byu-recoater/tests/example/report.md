@@ -72,6 +72,15 @@ Pass: sigma <= 0.5 um, or, for a 1 um indicator, every read on two adjacent digi
 - Straightness (point C against the line through L and R): +4.3 um. Recorded, not a mark.
 - Roll check: blade end E2 minus E1, +12.0 um (master-referenced). Recorded.
 
+## T1b: the arm and the breakaway
+
+| stage | run | stiffness at the blade (um/N) | release along x (N) | tip (N) | vibration move (um) | re-seats: n, max dev, sigma (um) | release 5-20 N | tip >= 2 N | vibration <= 5 um | re-seat <= +-5 um |
+|---|---|---:|---|---:|---|---|---|---|---|---|
+| zaber | SYN-zaber-t1b | 22.0 | - | - | - | - | not run | not run | not run | not run |
+| byu | SYN-byu-t1b | 19.3 | 8.1-9.8 (10 pulls) | 3.5 | -1.0 to +2.0 (5 runs) | 10, 4.3, 2.16 | PASS | PASS | PASS | PASS |
+
+- Stiffness is recorded, not a mark: flagged above 25 um/N (model: about 20 um/N for the BYU T3 arm, 16.8 from the bed-recoater FE plus 2.9 for the seat). The Zaber runs the stiffness check only.
+
 ## T2: endurance in powder (BYU stage)
 
 ![T2: home edge and stroke current](t2.png)
@@ -134,11 +143,12 @@ Pass: sigma <= 0.5 um, or, for a 1 um indicator, every read on two adjacent digi
 |---|---|---|
 | T0 indicator floor | PASS | (same indicator) |
 | T1 blade height, clean | PASS | PASS |
+| T1b arm and breakaway (release, tip, vibration, re-seat) | PASS | stiffness only |
 | T2 endurance in powder | PASS | not run (no powder on the Zaber) |
 | T1 again after T2, heights moved <= 5 um | PASS | - |
 | T3 purge, idle floor, hold, water (B against A) | **FAIL** | PASS |
 | Seal check on the pot (proposed mark) | PASS | - |
 
-**Rule:** return the Zaber only if the BYU stage passes T1, T2 (with T1 after it) and T3 by Tue Jan 19; open the eBay return by Wed Jan 20 (the window closes about Jan 29: read the date off the order). Otherwise keep the Zaber.
+**Rule:** return the Zaber only if the BYU stage passes T1, T1b, T2 (with T1 after it) and T3 by Tue Jan 19; open the eBay return by Wed Jan 20 (the window closes about Jan 29: read the date off the order). Otherwise keep the Zaber.
 
 **From these data: the BYU stage has not passed every gate: keep the Zaber.**
