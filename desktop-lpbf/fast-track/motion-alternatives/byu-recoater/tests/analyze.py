@@ -662,7 +662,7 @@ def main(argv):
     L += [""]
 
     # the decision sheet
-    dose = lambda r: "dose" in r            # T1b's dosing run: T1 at C with a dose before each stroke (byu-dose)
+    dose = lambda r: "dose" in r.lower()    # T1b's dosing run: T1 at C with a dose before each stroke (byu-dose)
     order = {r: i for i, r in enumerate(runs)}          # runs.csv's row order: a later run redoes an earlier one
 
     def clean_t1(stage, speeds):
