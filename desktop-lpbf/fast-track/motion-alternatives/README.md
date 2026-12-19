@@ -1,5 +1,10 @@
 # FT-1's two Zaber stages: what they need and what could replace them (issue 483)
 
+**Sat Dec 19:** Sterling bought the used X-LSM150A (option H's recoater) on Dec 18 as the hedge. The piston is
+BYU-built. [Section 5](#5-a-byu-built-recoater-and-the-january-tests-dec-19) designs a BYU-built recoater that could
+replace the Zaber, and plans the January tests that decide between them. The design and the tests are in
+[`byu-recoater/`](byu-recoater/README.md).
+
 **Updated Thu Dec 17, about 05:30 UTC.** The first answer (questions 1, 2 and 4, and the order rows) went up at
 03:50 UTC. Since then:
 
@@ -129,7 +134,7 @@ All the rows, with links, are in [`orders-thursday.csv`](orders-thursday.csv). I
 | 2 | **H.** Used X-LSM150A from eBay (257294464067) + a new Zaber piston on the card | about $4,500 + import fee | about Jan 27 | the cheaper way to keep both Zabers and the drawn piston, if BYU can pay eBay and the import fee; its recoater has no encoder |
 | 3 | **B.** Zaber recoater + BYU-built ball-screw piston (closed-loop kit, 40 N spring) | about $3,500 | about Jan 27 (Feb 2 if the ball screw comes late) | the cheapest way, if someone builds it over the break. It fits beside the rod in A's place with its motor folded on a belt, not under the rod ([`cad/fit_check.md`](cad/fit_check.md)) |
 | 4 | **C.** Both Zabers on one requisition (the plan of Dec 16) | about $6,000 | about Feb 4 (Feb 9 high, Feb 16 slow) | the fallback |
-| 5 | **D.** Zaber piston + BYU-built belt recoater in the box | about $3,500 | about Jan 27 | no: the box is drawn around the X-LSM150B |
+| 5 | **D.** Zaber piston + BYU-built belt recoater in the box | about $3,500 | about Jan 27 | no: the box is drawn around the X-LSM150B. Revisited in [section 5](#5-a-byu-built-recoater-and-the-january-tests-dec-19): a BYU-built screw recoater fits in the X-LSM150B's place, and January's tests decide it against the used Zaber |
 | 6 | **E.** Used X-LSM100A from eBay ($675) + Zaber piston | about $4,000 | about Jan 27, Ø40 only | no: no-feedback seller, no returns, and too short for the T3 |
 | 7 | **F.** Cheap stages on both axes, Zabers later | about $500-2,000 | about Jan 27 if both builds finish | no: two new axes at once, one in the box |
 | 8 | **G.** As A, but a used MTS50-Z8 from eBay ($475) + new KDC101 | about $4,500 | as A | only if saving about $600 beats the paperwork |
@@ -414,6 +419,47 @@ The full table, with every number labeled, is in [`sensors.md`](sensors.md).
   - All of that is before first tracks (Jan 14), so the 7 working days after first tracks set the date.
   - If 350 EB is closed over the break, everything lands by Jan 6, and the date holds.
 
+## 5. A BYU-built recoater, and the January tests (Dec 19)
+
+Option D was ranked down because the box is drawn around the X-LSM150B. The box is generated, so that alone doesn't
+rule it out. What matters is whether a BYU-built axis is precise enough and survives dry argon and powder. The
+full answer is in [`byu-recoater/README.md`](byu-recoater/README.md).
+
+- **Recommendation: Zaber now, the BYU-built stage built in parallel.** Return the used Zaber only if the BYU stage
+  passes T1, T2 and T3 by Wed Jan 20. The return window closes about Jan 29.
+- **The design:**
+  - Guide: two MGN12 rails on a vertical 416 stainless plate behind the bed.
+  - Screw: an SFU1610 (10 mm lead).
+  - Motor: a second CL42T closed-loop kit (the piston's model), outside the left wall. It drives the screw through
+    a 1:1 belt and a sealed 304 housing.
+  - Crash: a magnetic kinematic breakaway under each bed's arm lets go at 8-10 N.
+  - Covers and purge: bent 304 covers, with a 1.5 L/min argon sweep through the covered pocket.
+  - Fit: it fits in the X-LSM150B's place with 0 clashes on both beds
+    ([`byu-recoater/out/fit_check.md`](byu-recoater/out/fit_check.md)).
+- **Precision (model):** predicted blade-height scatter of 0.7-2.1 µm (one sigma), against 0.7-2.4 µm for the
+  X-LSM150A. The arm's share is common to both, so T1 measures both stages the same way.
+- **Pass marks** ([`byu-recoater/tests/README.md`](byu-recoater/tests/README.md)):
+  - **T1**, at every point: sigma ≤ 1.5 µm; every stroke within ±5 µm of the mean; no drift over 2 µm.
+  - **T2**, 3,000 strokes in powder:
+    - no alarm;
+    - home within ±0.05 mm;
+    - stroke current up no more than 20 %;
+    - heights moved ≤ 5 µm.
+  - **T3**, the box with the module against FT-0's purge:
+    - to 1000 ppm O₂ within A + 1 min and 1.3 A;
+    - idle floor ≤ A + 50 ppm;
+    - hold rise ≤ 1.5 A;
+    - no more water.
+- **Dates** ([`byu-recoater/schedule.md`](byu-recoater/schedule.md)):
+  - orders by Mon Dec 21;
+  - the Zaber's own T1 on Dec 30 (or Jan 4-5);
+  - parts made Jan 6-11, in the shop hours the plan leaves free;
+  - T1 on Jan 13, T2 on Jan 14-15, T3 on Jan 19;
+  - decision on Wed Jan 20.
+- **What it moves:** first tracks don't move. First coupons move 0-1 working day.
+- **Cost** ([`byu-recoater/out/cost.md`](byu-recoater/out/cost.md)): `budget-35k` is unchanged and its cap check
+  passes. The swap is an option for Sterling. A Zaber return brings back $873-1,172 of the $1,390 the stage cost.
+
 ## Measured, modeled or estimated
 
 - **Read live on Dec 17** (page reads, timestamped in `reads/`):
@@ -472,4 +518,5 @@ The full table, with every number labeled, is in [`sensors.md`](sensors.md).
 | [`out/loop_sim.md`](out/loop_sim.md), [`out/loop_sim.csv`](out/loop_sim.csv), [`out/loop_sim.png`](out/loop_sim.png) | every simulated case at 30 and 15 µm |
 | [`sensors.md`](sensors.md) | the sensors for question 3, every number labeled published, model or estimate |
 | [`cad/fit_check.md`](cad/fit_check.md), [`cad/fit_check.py`](cad/fit_check.py), [`cad/fit_check.json`](cad/fit_check.json) | the CAD fit checks for A and B on the Ø40 bed: clashes, travel, moments, the tower's stiffness, the KDC101's place, B's stack |
+| [`byu-recoater/`](byu-recoater/README.md) | section 5: the BYU-built recoater's requirements, CAD, fit check, drawings, argon review, BOM and cap scenarios, schedule, and the January test checklist |
 | [`cad/bridge/`](cad/bridge/) | option A's three bridge pieces as modeled and as drawn with holes (STEP), and the plates' outlines (DXF) |

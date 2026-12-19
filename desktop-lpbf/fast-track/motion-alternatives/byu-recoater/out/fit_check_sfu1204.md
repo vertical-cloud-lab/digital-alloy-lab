@@ -29,7 +29,7 @@ Tightest clearances at the parks (module part, nearest FT-1 part, mm):
 |---|---|---:|
 | Arm, Ø40: foot and arm (MK-47) | Hopper, 20 x 46: bent 0.79 mm 304, walls A and B (MK-08a/b) | 0.00 |
 | Vibration motor cable, re-routed (M3) | Vibration motor, QFF-130DHVZ-12290 (12 V, 11000 rpm) | 0.27 |
-| Rail plate, 1/2 in. 416 stainless (MK-41) | Exhaust hose to the HEPA: 3/8 in. x 0.035 304 tube from MK-11b's back  | 1.74 |
+| Rail plate, 10 mm 416 stainless (MK-41) | Exhaust hose to the HEPA: 3/8 in. x 0.035 304 tube from MK-11b's back  | 1.74 |
 | Top cover, front half (MK-49a) | Exhaust hose to the HEPA: 3/8 in. x 0.035 304 tube from MK-11b's back  | 6.75 |
 | Bellows coupling, all-metal, 8 to 10 mm | Exhaust bulkhead 2 capped inside (Swagelok SS-810-C) | 6.77 |
 

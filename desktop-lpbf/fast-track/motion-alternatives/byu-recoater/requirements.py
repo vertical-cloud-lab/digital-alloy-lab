@@ -215,7 +215,8 @@ def main():
     w("- **Clear of the scan field:** the hopper parks where the Zaber's did, so `ft_checks`' beam checks stand. The new")
     w("  carriage bracket stays behind the hopper (y > 37), and the beam's cone narrows toward the lens axis at y -30")
     w("  as it rises.")
-    w("- **Both beds:** the same travel serves the Ø40 and the T3; the hoppers (MK-08, MK-28) bolt to the same arm.")
+    w("- **Both beds:** the same travel serves the Ø40 and the T3. Each bed's hopper (MK-08 for the Ø40, MK-28 for the T3) "
+      "keeps its own arm (MK-47, MK-46), and both arms drop onto the same kinematic seat on the carriage.")
     w("")
     w("## 3. Loads")
     w("")
