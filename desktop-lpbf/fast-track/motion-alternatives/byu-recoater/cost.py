@@ -162,7 +162,8 @@ def main():
           "## Against the cap", "",
           f"Today (base branch): **{usd(b['now'])} now, {usd(b['headroom'])} of headroom.** That already counts the "
           f"used Zaber: {usd(b['paid'])} paid (the {usd(b['item'])} stage, {usd(b['ship'])} shipping and tax) and "
-          f"about {usd(b['due'])} of import fee due on delivery.", "",
+          f"about {usd(b['due'])} of import fee due on delivery. The base branch's Dec 19 review expects the fee nearer "
+          f"$150 (Zaber's 15 %, estimate), which would take about $30 more off every row's headroom below.", "",
           f"If the Zaber goes back, eBay refunds the stage and its tax ({usd(refund_lo)}). The seller may keep the "
           f"{usd(b['ship'])} shipping (eBay's policy allows it when shipping wasn't free). The import fee "
           f"({usd(b['import_fee'])}) doesn't come back, and FT-1 pays the return shipping to Israel "

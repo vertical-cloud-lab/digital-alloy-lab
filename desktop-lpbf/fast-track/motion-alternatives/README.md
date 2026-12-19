@@ -471,17 +471,18 @@ full answer is in [`byu-recoater/README.md`](byu-recoater/README.md).
     - no more water.
 - **Dates** ([`byu-recoater/schedule.md`](byu-recoater/schedule.md)):
   - orders by Mon Dec 21;
-  - the Zaber's own T1 on Dec 30 (or Jan 4-5);
+  - the Zaber's own T1 the day its X-USBDC lands (Dec 30, or about Jan 8-13 if Zaber's holidays hold it);
   - the ten M5 holes added to the deck's DXF before its Jan 4 OSH Cut order, whichever route;
   - parts made Jan 6-11, in the shop hours the plan leaves free, with T1b's early seat check on Jan 8;
   - T1 and T1b on Jan 13, T2 on Jan 14-15, T3 on Jan 19;
-  - decision on Wed Jan 20, and any return on the Zaber opened by Fri Jan 22 (its own acceptance by Fri Jan 8).
+  - decision on Wed Jan 20, and any return on the Zaber opened by Fri Jan 22 (its own acceptance by Wed Jan 13 at
+    the latest).
 - **What it moves:** first tracks don't move. On route C, first coupons move 0-1 working day; route B moves nothing.
 - **Cost** ([`byu-recoater/out/cost.md`](byu-recoater/out/cost.md)): `budget-35k` is unchanged and its cap check
   passes. The swap is an option for Sterling.
   - The BYU parts come to $1,561 with tax and shipping, and a Zaber return brings back only $873-1,172 of the
     $1,390 the stage cost.
-  - The base plan has $787 of headroom today (base branch bab8a046, the same as 0605bf17).
+  - The base plan has $787 of headroom today (base branch 83b7c326, the same as bab8a046 and 0605bf17).
   - Holding both through January is $930 over the cap. A pass and a return leave between $56 over and $243
     under, not about $1,300 of headroom.
   - The listed remedies find about $500, mostly estimates, which still leaves January $431 over (venting the

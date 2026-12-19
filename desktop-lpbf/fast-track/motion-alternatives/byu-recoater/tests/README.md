@@ -14,7 +14,7 @@ marks, and decide whether the BYU stage replaces the X-LSM150B upgrade.
 
 | Test | Question | Stage | When (draft) | Who (draft) | Time |
 |---|---|---|---|---|---|
-| T0 | Is the indicator good enough? | none | Wed Dec 30, or Mon-Tue Jan 4-5 | Josh, Audrey | 30 min |
+| T0 | Is the indicator good enough? | none | Wed Dec 30, or the day the Zaber's X-USBDC lands (by Wed Jan 13) | Josh, Audrey | 30 min |
 | T1 | Does the blade come back to the same height every stroke? | Zaber | with T0 | Josh, Audrey | 2.5 h |
 | T1b (stiffness only) | How far does the blade give under load? | Zaber | with T0 | Josh, Audrey | 15 min |
 | Seal check | Does the shaft seal leak? | seal housing on a pot | Tue Jan 12 | Ronnie | 1 h |
@@ -324,8 +324,9 @@ and a 1,000-stroke rerun if it fits before Jan 19; otherwise keep the Zaber.
   the respirator: it is a fine dust.
 - After the approvals, repeat a short run with AlSi10Mg in FT-1 under argon: 300 strokes, a home check every 100,
   current logged, then T1 at one point.
-- Say "surrogate" on the decision sheet. The return can wait for the short AlSi10Mg run if it's done by about
-  Mon Jan 25, inside the window.
+- Say "surrogate" on the decision sheet. The short AlSi10Mg run counts only if it is clean by Fri Jan 22, the last
+  day to open a return. Without it, Sterling decides on the surrogate's result by then; a decision not made by
+  Jan 22 keeps the Zaber (the base branch's rubber-duck, section 7).
 
 ## T3: the box with the stage inside
 
@@ -409,10 +410,13 @@ Fill it from `report/report.md` (its last section builds the same table) on Tue 
   3 µm at point C, that is a not-as-described return, opened the same day (the base branch's rubber-duck, section 7);
   otherwise it works as described and goes back as a remorse return, which the buyer pays for. FT-1 then needs the BYU stage, or the X-LSM150B-E03 on a requisition (first coupons slip to
   February, PR 484).
-  - On route B (the default) the Zaber's T1 runs first, on Dec 30 or Jan 4-5, before any BYU parts are bought.
+  - On route B (the default) the Zaber's T1 runs first, the day its X-USBDC lands (Dec 30, or about Jan 8-13 if
+    Zaber's holidays hold it; Wed Jan 13 at the latest), before any BYU parts are bought.
   - A fail there turns route B into route C: order the BYU parts that day, with the refund making room under the
-    cap ([`../out/cost.md`](../out/cost.md)), and run these dates with the BYU stage as FT-1's only recoater.
-- **If T2 ran on the surrogate:** return only once the short AlSi10Mg run in FT-1 is clean (by about Mon Jan 25).
+    cap ([`../out/cost.md`](../out/cost.md)), and run these dates with the BYU stage as FT-1's only recoater. They
+    assume the parts are ordered Dec 21, so a later fail moves them by about as many days.
+- **If T2 ran on the surrogate:** the short AlSi10Mg run in FT-1 counts only if it is clean by Fri Jan 22. Without
+  it, Sterling decides on the surrogate's result by then; a decision not made by Jan 22 keeps the Zaber.
 - **If the early seat check fails on Fri Jan 8:** stop the BYU route that day and keep the Zaber; the rest of the
   shop hours go back to the plan.
 - **If any BYU test is late or unclear:** keep the Zaber. It is the hedge.

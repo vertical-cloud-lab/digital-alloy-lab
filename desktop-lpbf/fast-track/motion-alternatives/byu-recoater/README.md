@@ -20,7 +20,7 @@ Jan 20.
 - **The money doesn't work the way the brief expected:**
   - The BYU parts come to $1,561 with tax and shipping. A Zaber return brings back only $873-1,172, because the
     import fee and the return shipping stay spent.
-  - The base plan itself has only $787 of headroom today (base branch bab8a046, Dec 19).
+  - The base plan itself has only $787 of headroom today (base branch 83b7c326, Dec 19).
   - So holding both through January is $930 over the cap, and stays over if the BYU stage fails. A pass and a
     return leave between $56 over and $243 under, not about $1,300 of headroom.
   - The remedies (brass fittings for the purge branch, the shop's 6061 and screws, a beam coupling, ME Orders) find
@@ -30,9 +30,10 @@ Jan 20.
 - **Over the whole machine, both BYU routes beat the base plan,** because the stage replaces the later X-LSM150B:
   - route B saves about $1,100 and leaves January's cap alone;
   - route C saves $1,900-2,200, if it passes.
-- **Test the Zaber when it lands, whichever route.** It is used and has no encoder, so T0 and T1 on Dec 30 (or
-  Jan 4-5, by Fri Jan 8 at the latest) are its acceptance test. If it fails, it goes back: any return on it is
-  opened by Fri Jan 22, a week inside the window that closes about Jan 29 (the base branch's rubber-duck,
+- **Test the Zaber when it lands, whichever route.** It is used and has no encoder, so T0 and T1 are its
+  acceptance test, run the day its X-USBDC lands: Dec 30 if it is in, but Zaber's holiday notice may hold it to
+  about Jan 8-13 (estimate), so by Wed Jan 13 at the latest. If it fails, it goes back: any return on it is opened
+  by Fri Jan 22, a week inside the window that closes about Jan 29 (the base branch's rubber-duck,
   `shop/rubber-duck-dec18.md` section 7). The
   indicator for it (the iGaging 35-A67-25 on the shop's stand, $129 with tax) is needed on either route.
 - **Route B's risk is the Zaber's own T1.**
@@ -124,7 +125,7 @@ ME Orders, on the same sequence.
 | by Mon Dec 21 | Sterling picks the route. On route C, he orders `bom.csv`'s `now` lines and the lean `tool` lines on the card; on route B, only the indicator (the iGaging 35-A67-25) for the Zaber's T1 |
 | by about Dec 22 | The recoater's step/direction channel goes onto the piston and hopper board before its JLC order |
 | Dec 22-30 | Parts arrive; the screw kit is measured and `SCREW_EXTRA` set; CAM (Audrey, Brandon reviews) |
-| Dec 30 (or Jan 4-5) | T0 and T1 on the Zaber at 26/26 mm/s, and T1b's stiffness check (Josh, Audrey); its acceptance by Fri Jan 8 at the latest |
+| Dec 30, or the day its X-USBDC lands (about Jan 8-13 if Zaber's holidays hold it) | T0 and T1 on the Zaber at 26/26 mm/s, and T1b's stiffness check (Josh, Audrey); its acceptance by Wed Jan 13 at the latest |
 | Mon Jan 4 | The deck MK-01 goes to OSH Cut with the ten M5 holes added to its DXF, whichever route |
 | Jan 6-11 | Made parts in 117 EB in the hours the shop plan leaves free: 18.5 h of machine time (one of Jacob, Carl or Gage; Ronnie on Jan 8) |
 | Fri Jan 8 | T1b's early seat check: the carriage and the Ø40 arm on the bench, 20 doses read, 3,000 more, 20 read again (about 1 h). If the seat doesn't come back, the BYU route stops that day |
@@ -281,7 +282,7 @@ the no-brushes rule for FT-1 whichever stage carries it. It belongs to the hoppe
 
 From [`bom.csv`](bom.csv) and [`cost.py`](cost.py) → [`out/cost.md`](out/cost.md). It reads the base branch's
 `budget-35k` without changing it, and the cap check (`bom-full/check.py --cap`) still passes on the base branch as it
-is now (bab8a046, Dec 19): $34,213 now, $787 of headroom.
+is now (83b7c326, Dec 19): $34,213 now, $787 of headroom.
 
 All but two of the BOM's 39 lines have a price:
 - 31 from the vendors' pages. Four of these have an estimated part: a pulley, a cut length, a bar size, or

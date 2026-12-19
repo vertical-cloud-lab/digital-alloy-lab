@@ -1,6 +1,6 @@
 # Cost: the BYU-built recoater against the $35,000 cap
 
-Written by [`../cost.py`](../cost.py) from [`../bom.csv`](../bom.csv) and the base branch's `budget-35k` (commit bab8a046). `budget-35k` is unchanged; its cap check passes as it stands. Prices are before tax unless marked; tax is Provo's 7.45 % on card and eBay buys (ME Orders and POs are exempt but take until about Jan 4).
+Written by [`../cost.py`](../cost.py) from [`../bom.csv`](../bom.csv) and the base branch's `budget-35k` (commit 83b7c326). `budget-35k` is unchanged; its cap check passes as it stands. Prices are before tax unless marked; tax is Provo's 7.45 % on card and eBay buys (ME Orders and POs are exempt but take until about Jan 4).
 
 ## The BOM
 
@@ -18,7 +18,7 @@ Written by [`../cost.py`](../cost.py) from [`../bom.csv`](../bom.csv) and the ba
 
 ## Against the cap
 
-Today (base branch): **$34,213 now, $787 of headroom.** That already counts the used Zaber: $1,270 paid (the $999 stage, $199 shipping and tax) and about $120 of import fee due on delivery.
+Today (base branch): **$34,213 now, $787 of headroom.** That already counts the used Zaber: $1,270 paid (the $999 stage, $199 shipping and tax) and about $120 of import fee due on delivery. The base branch's Dec 19 review expects the fee nearer $150 (Zaber's 15 %, estimate), which would take about $30 more off every row's headroom below.
 
 If the Zaber goes back, eBay refunds the stage and its tax ($1,073). The seller may keep the $199 shipping (eBay's policy allows it when shipping wasn't free). The import fee ($120) doesn't come back, and FT-1 pays the return shipping to Israel ($100-200, estimate). So a return brings back **$873-1,172**, not the $1,390 it cost.
 
