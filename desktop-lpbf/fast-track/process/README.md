@@ -609,7 +609,8 @@ The scanning columns use a 2D thin-plate solve of the element with the first bui
   Every line runs along +X, the field is scanned from +Y to −Y, and all of it lies within r = 14 mm of the plate
   centre.
 - **Until the head is tilted** (Dec 19 rubber-duck, `../shop/rubber-duck-dec18.md` §2): every line above 50 W goes
-  30 mm or more from the lens axis, on the plate's back half (y ≥ 0 about its center). With the head level a melt
+  30 mm or more from the lens axis. The plate's center sits about 30 mm off that axis, so this is the plate's back
+  half (y ≥ 0 about its center). With the head level a melt
   pool returns 4.1 W into the fiber's core at 16–20 mm from the axis and 0.9 W beyond 30 mm, at 400 W
   ([back reflection §10.4](../../analysis/optics/back-reflection/README.md), model). Re-lay the rung programs to suit,
   for example as lines along Y stacked in X inside r = 18 mm. With the head tilted 1.5° about the bed, every plate
