@@ -41,16 +41,17 @@ NOTES = {
                "qualification, a CT technique demonstration for the 0.008 in flaw, the range-safety package)."),
         twin=("FT-1 prints a wall-and-vane coupon as a stand-in for Ti-6Al-4V. P2, P4 and P5 share one Ti-6Al-4V "
               "truth and the same seeds, so P2's and P4's discovery milestones D1 and D2 are identical. The rerun did "
-              "not touch P2, and its campaigns repeat the earlier run bit for bit. The twin still values a month "
-              "sooner at thread 1's earlier $163K, where thread 1 now has $148K (C11)."),
+              "not touch P2, and its campaigns repeat the earlier run bit for bit. Since thread 5's P3 rerun the twin "
+              "values a month sooner at thread 1's $148K instead of the earlier $163K, so only the dollar value of "
+              "P2's speed-up moved (C11)."),
         issues=[("c1", "resolved in thread 1 (`1fa0c42`); small for P2."),
                 ("c2", "resolved in thread 2 (`f6e24b1`): the animation follows SDL's campaign in thread 3's order, "
                        "with thermal cycling on SN1, cycling to failure on SN2 and burst on SN6."),
                 ("c4", "resolved in thread 1 (`1fa0c42`): the printed tank is $60K at the mid estimate, so the "
                        "annual value is $5.1M; $40K stays as SDL's 2024 estimate at the low end."),
                 ("c7", "the lead time is resolved in thread 1 (`1fa0c42`): 8-16 weeks printed."),
-                ("c11", "the twin still uses thread 1's earlier $163K a month for P2; at $148K the value of its "
-                        "speed-up falls by 9%. Its days do not change.")],
+                ("c11", "resolved in thread 5 (`b88bf82`, results at `d3754b6`): the twin values P2's month at "
+                        "$148K, as thread 1 does. The value of its speed-up fell by 9%; no day moved.")],
     ),
     "P3-fuelnozzle": dict(
         route=("14 CFR Part 33 with FAA AC 33.15-3 (2023) for powder-bed-fusion engine parts: design minimums with "
@@ -62,23 +63,30 @@ NOTES = {
         twin=("FT-1 prints the Delavan exit end as the geometry proxy; the alloy (CoCr) is not confirmed for the "
               "LEAP tip. Since thread 5's rerun the twin checks yield at 870 and 650 C and fatigue at 650 C, as thread "
               "3 does, and makes 10 powder lots. Its stand-in factors for the hot properties (0.36 and 0.90 of room "
-              "temperature) shrink the feasible region from 6.5% to 1.7% of designs, which is why P3 got slower. The "
-              "twin still runs thread 3's engine-test row (P3-T09), which thread 3 dropped after the twin read it. "
-              "Without it, every qualification program would reach G4 and G5 about 120-320 days sooner (C10)."),
-        issues=[("c1", "resolved for the other parts, but thread 1 read thread 3 at `a92010e`, as this check asked, "
-                       "while thread 3 was fixing P3: its P3 columns still say $2.87M-$24.3M and 13.0-37.5 months "
-                       "(C10)."),
-                ("c2", "resolved in thread 2 (`962afc3`): P3-T11, the burst test, is animated in place. The "
-                       "animation still ends with the engine test, which thread 3 has since dropped (C10)."),
+              "temperature) shrink the feasible region from 6.5% to 1.7% of designs, which is why P3 is the slowest "
+              "part. Its 96 campaigns were then rerun without the engine row (P3-T09), on another machine than the "
+              "other five parts, with a control on the old matrix on the same machine. Of pKGFN's 97 days sooner at "
+              "G4, 39 are the machine's and 58 the row's; the standard GP's 68 are all the row's, and BOFN's median "
+              "seed qualifies again. The twin draws each G4 verdict from the stream discovery also uses, so a G4 "
+              "that comes sooner is drawn again: in 26 of the 72 optimizer campaigns the first G4 came out "
+              "differently, both ways. The four arms share one machine on P3, so they compare fairly with each "
+              "other; P3's days beside another part's come from two machines (C10)."),
+        issues=[("c1", "resolved in thread 1 (`ecbe7c8`): P3's columns now come from thread 3 at `0270678`, "
+                       "$870K-$4.29M and 9.0-25.5 months, and its value of a 40% faster qualification is $2.98M."),
+                ("c2", "resolved in thread 2: the burst test, P3-T11, is animated in place (`962afc3`), and the "
+                       "sequence now ends at the coking rig, P3-T08 (`50df319`, re-cut and re-spliced at "
+                       "`83c8b68`)."),
                 ("c5", "resolved in thread 5 (`394e5fa`): hot yield at 870 and 650 C, fatigue at 650 C. P3 got "
                        "slower for every arm."),
                 ("c6", "resolved in thread 5 (`1ae4030`): the twin makes 10 powder lots."),
-                ("c7", "thread 3 now says 18 or 19 nozzles per LEAP engine; thread 4's P3 letter still says 19."),
+                ("c7", "resolved in thread 4 (`03bc386`): its P3 letter and its Parker and GE Aerospace rows say "
+                       "18 or 19 nozzles per LEAP engine, as threads 1, 2 and 3 do."),
                 ("c9", "resolved in thread 3 (`155a475`): P3 is scoped as P1, with the engine-level tests left to "
                        "the engine program. Its mid cost falls from $13.6M to $2.58M and it moves from fifth to "
                        "fourth."),
-                ("c10", "thread 1's qualification columns, thread 2's animation and thread 5's campaigns all still "
-                        "include the engine row.")],
+                ("c10", "resolved in thread 1 (`ecbe7c8`), thread 2 (`83c8b68`) and thread 5 (`27ca4d1`): none "
+                        "includes the engine row now. On the twin pKGFN reaches G5 on day 1,251 instead of 1,365; "
+                        "about 39 of its 97 days at G4 are the machine's, not the row's.")],
     ),
     "P4-pylonbracket": dict(
         route=("CS-25 / 14 CFR Part 25 with EASA CM-S-008 Issue 04 (2025): A- or B-basis design values (25.613), a "
@@ -123,8 +131,8 @@ NOTES = {
                 ("c5", "resolved in thread 5 (`394e5fa`): tensile only. The full grid confirms the quick local "
                        "check: the three vertical-lab arms finish within 17 days of each other, and the conventional "
                        "lab gets the horn approved in 6 of 24 seeds instead of 10."),
-                ("c7", "resolved in thread 3 (`155a475`): P6-M01 cites issue 480 for the 319-type alloy. Optisys "
-                       "is still in West Jordan in thread 1 and Salt Lake City in thread 4.")],
+                ("c7", "resolved in thread 3 (`155a475`): P6-M01 cites issue 480 for the 319-type alloy; and in "
+                       "thread 1 (`ecbe7c8`): Optisys is in Salt Lake City, as in thread 4.")],
     ),
 }
 
@@ -139,7 +147,7 @@ ISSUE_TITLES = {
     "c8": "P4's top letter targets sign for military or general brackets, not the A350 part",
     "c9": "P3's letter targets qualify on lighter routes than Part 33",
     "c10": "Thread 3's P3 fix landed after threads 1, 2 and 5 read it",
-    "c11": "The twin still values P2's time at thread 1's earlier price",
+    "c11": "The twin valued P2's time at thread 1's earlier price",
 }
 
 
@@ -218,16 +226,14 @@ def section_where(D, pid) -> str:
         L.append(f"- **Visibility:** in the assembly shot the part is never less than {float(vis['min_visible']):.0%} "
                  f"visible (mean {float(vis['mean_visible']):.0%}, last frame {float(vis['last_frame_visible']):.0%}).")
     L += ["", "**Test order** as thread 2 animated it, against thread 3's matrix:", "",
-          f"| # | Animated (thread 2, `{B.PINS['t2']['commit'][:7]}`, from thread 3's `{B.PINS['t3_prev']['commit'][:7]}`) "
-          f"| Matrix (thread 3, `{B.PINS['t3']['commit'][:7]}`) |",
+          f"| # | Animated (thread 2, `{B.PINS['t2']['commit'][:7]}`) | Matrix (thread 3, `{B.PINS['t3']['commit'][:7]}`) |",
           "|---|---|---|"]
     for i in range(max(len(order2), len(final))):
         a = f"{order2[i]['row_id']} {order2[i]['station']}" if i < len(order2) else "-"
         b = f"{final[i]['row_id']} {_short(final[i]['test'])}" if i < len(final) else "-"
         L.append(f"| {i + 1} | {a} | {b} |")
     L += ["", ("The order and the tests match." if same else
-               f"**The two differ**: the animation still ends with a test that thread 3 has since dropped; see "
-               f"[C10](CONSISTENCY.md#{anchor('c10')})."),
+               f"**The two differ**; see [C2](CONSISTENCY.md#{anchor('c2')})."),
           "",
           f"Source: thread 2, [`assemblies/README.md`]({B.url_blob('t2', 'assemblies/README.md')}) and "
           f"[`test_order.csv`]({B.url_blob('t2', 'assemblies/test_order.csv')}) ([PR {B.PINS['t2']['pr']}]"
@@ -401,11 +407,9 @@ def page(D, pid, rows, rank, scen) -> str:
         "", "## 5. Letters of intent: the top three (thread 4)", "", section_loi(D, pid),
         "", "## 6. Where the threads disagree for this part", "",
     ]
-    body.append(f"For all six parts, the volumes in thread 4's letters match thread 1's "
-                f"([C7](CONSISTENCY.md#{anchor('c7')})). Thread 5's rerun read threads 1 and 3 one commit before "
-                f"their latest fixes ([C3](CONSISTENCY.md#{anchor('c3')})), which matters for P3's engine row "
-                f"([C10](CONSISTENCY.md#{anchor('c10')})) and P2's value of time "
-                f"([C11](CONSISTENCY.md#{anchor('c11')})). For this part:")
+    body.append(f"For all six parts, the volumes in thread 4's letters match thread 1's head "
+                f"([C7](CONSISTENCY.md#{anchor('c7')})), and what thread 5 reads from threads 1 and 3 matches their "
+                f"heads ([C3](CONSISTENCY.md#{anchor('c3')})). For this part:")
     body.append("")
     for cid, note in NOTES[pid]["issues"]:
         body.append(f"- **[{cid.upper()}. {ISSUE_TITLES[cid]}](CONSISTENCY.md#{anchor(cid)}):** {note}")
@@ -426,26 +430,27 @@ TAKEAWAY: dict = {
         "yield at thread 3's 538 C, and the medians did not move (thread 5). Ursa Major in Berthoud, Colorado, leads "
         "the 15 letter targets. No Utah injector maker was found, and 6 of the 15 targets are regional (thread 4)."),
     "P2-tank": (
-        "**Rank 5, down from 4.** The tank has the best-documented qualification of the six and one of the smallest "
-        "markets. SDL published its own 2024 campaign, and thread 3 follows it: $725K and 360 days at the mid case. "
-        "About 85 ESPA-class and smaller tanks are bought a year, $5.1M a year at SDL's 2025 price of $60K, which "
-        "thread 1 now uses. The higher price lifts P2's score by half, but the fuel nozzle tip passes it once its "
-        "engine tests leave its qualification cost. All four arms qualify the tank on the twin, and the rerun did "
-        "not touch it. BOFN is fastest, reaching G5 on day 577, and the conventional lab follows on day 792. At "
-        "thread 1's $148K a month, that 7-month gap is worth about $1.0M (thread 5, which still uses thread 1's "
-        "earlier $163K; see [C11](CONSISTENCY.md#c11-the-twin-still-values-p2s-time-at-thread-1s-earlier-price)). "
-        "The anchor's own designer, the Space Dynamics Laboratory in North Logan, is first of thread 4's 76 targets "
-        "(score 20, tied with two others)."),
+        "**Rank 5.** The tank has the best-documented qualification of the six and one of the smallest markets. SDL "
+        "published its own 2024 campaign, and thread 3 follows it: $725K and 360 days at the mid case. About 85 "
+        "ESPA-class and smaller tanks are bought a year, $5.1M a year at SDL's 2025 price of $60K, which thread 1 "
+        "uses. The higher price lifted P2's score by half, but the fuel nozzle tip passed it once its engine tests "
+        "left its qualification cost. All four arms qualify the tank on the twin, and neither rerun changed its "
+        "days. BOFN is fastest, reaching G5 on day 577, and the conventional lab follows on day 792. At thread 1's "
+        "$148K a month, which the twin now uses too, that 7-month gap is worth about $1.0M (thread 5; see "
+        "[C11](CONSISTENCY.md#c11-the-twin-valued-p2s-time-at-thread-1s-earlier-price)). The anchor's own designer, "
+        "the Space Dynamics Laboratory in North Logan, is first of thread 4's 76 targets (score 20, tied with two "
+        "others)."),
     "P3-fuelnozzle": (
-        "**Rank 4, up from 5.** The fuel nozzle tip is the largest market and the hardest door to open. GE prints "
-        "every LEAP tip at Auburn, about 42,000 a year, worth $84.0M at an estimated $2,000 each, and no outsider can "
-        "sell this part (thread 1). Thread 3 now scopes it as it scopes the injector, with the engine-level tests "
-        "left to the engine program. That takes its qualification from $13.6M to $2.58M and from 768 to 525 days at "
-        "the mid case. The two rig campaigns are now about half the cost, and the rows BYU runs with an outside lab "
-        "are 8% (thread 3). On the twin, thread 3's hot checks made P3 the slowest part. pKGFN and the standard GP "
-        "qualify it in 17 of 24 seeds and reach G5 on day 1,365 and day 1,327, BOFN's median seed misses, and the "
-        "conventional lab qualifies it in none (thread 5). The twin still runs the dropped engine row; without it, "
-        "pKGFN's and the standard GP's median seeds would reach G5 about 140-180 days sooner "
+        "**Rank 4, close behind the kick-panel bracket.** The fuel nozzle tip is the largest market and the hardest "
+        "door to open. GE prints every LEAP tip at Auburn, about 42,000 a year, worth $84.0M at an estimated $2,000 "
+        "each, and no outsider can sell this part (thread 1). Thread 3 scopes it as it scopes the injector, with the "
+        "engine-level tests left to the engine program: $2.58M and 525 days at the mid case, instead of $13.6M and "
+        "768 days with them. The two rig campaigns are about half the cost, and the rows BYU runs with an outside "
+        "lab are 8% (thread 3). Threads 1, 2 and 5 now use the same scope. On the twin, thread 3's hot checks make "
+        "P3 the slowest part, but without the engine row every vertical-lab arm qualifies it. pKGFN reaches G5 on "
+        "day 1,251 (20 of 24 seeds), the standard GP on day 1,279 and BOFN on day 1,287 (17 each), and the "
+        "conventional lab qualifies it in no seed (thread 5). P3 ran on another machine than the other parts, "
+        "which accounts for 39 of pKGFN's 97 days sooner at G4 "
         "([C10](CONSISTENCY.md#c10-thread-3s-p3-fix-landed-after-threads-1-2-and-5-read-it)). The regional letter "
         "targets, led by Beehive Industries in Centennial, Colorado, build nozzles for other engines on lighter "
         "routes than Part 33 (thread 4; see "

@@ -36,27 +36,30 @@ DAL = "vertical-cloud-lab/digital-alloy-lab"
 BYU = "vertical-cloud-lab/byu-vcl"
 
 # The final PR of each thread and the commit read (issue 568's synthesis comment names the PRs; the heads after the
-# fixes from CONSISTENCY.md, as listed in PR 629's refresh request of 18 December).
+# last round of fixes from CONSISTENCY.md, as listed in PR 629's final refresh request of 19 December).
 PINS = {
     "t1": dict(repo=DAL, pr=591, issue=570, branch="claude/issue-570-20261217-2131",
-               commit="1fa0c42aabb7791353d774131aeba5d6abdef9a5", title="Thread 1: customers and market volumes"),
+               commit="ecbe7c8e0902d4ab54fa1796ecb23cedf3e2af27", title="Thread 1: customers and market volumes"),
     "t2": dict(repo=DAL, pr=598, issue=571, branch="claude/issue-571-20261217-2131",
-               commit="65be096d4c336de8e82163f707dda86a0f8b7106", title="Thread 2: assemblies and test renders"),
+               commit="83c8b68346952dcb8288368a8ae2b9af053dd502", title="Thread 2: assemblies and test renders"),
     "t3": dict(repo=DAL, pr=590, issue=572, branch="claude/retry-issue-572-20261217-2207",
                commit="0270678da69721d73c7b0a1a928796b9d20801d1", title="Thread 3: qualification"),
     "t4": dict(repo=DAL, pr=626, issue=573, branch="claude/retry-issue-573-20261218-1534",
-               commit="465716691d3c7fe0cf6e3973bb0cb98e2ec57d38", title="Thread 4: letters of intent"),
+               commit="03bc3867862862693a870d981d749dd024118a1c", title="Thread 4: letters of intent"),
     "t5": dict(repo=BYU, pr=580, issue=579, branch="claude/issue-579-20261217-2131",
-               commit="394e5fabe8fa122b5888bdd20bdf01774bff3c95", title="Thread 5: twin campaigns"),
-    # the commits the other threads read, one before the latest fixes; used only by CONSISTENCY.md and the
-    # "before the fixes" scenarios. Thread 3 before its P3 fix: read by thread 1 (summary.csv), thread 2 (the test
-    # order) and thread 5 (test_matrix.csv). Thread 1 before its C1 and C4 fixes: read by thread 5.
+               commit="27ca4d1aa7c2228a5e23807f2126937c450b6b03", title="Thread 5: twin campaigns"),
+    # earlier commits, used only by CONSISTENCY.md and the "before the fixes" scenarios. Thread 3 before its P3 fix
+    # (a92010e): what threads 1, 2 and 5 read in the second round. Thread 1 before its C1 and C4 fixes (8d87766): what
+    # thread 5 read until its P3 rerun. Thread 1 at the second round's head (1fa0c42): what thread 5's P3 rerun read.
     "t3_prev": dict(repo=DAL, pr=590, issue=572, branch="claude/retry-issue-572-20261217-2207",
                     commit="a92010e16296af06452385784465d8bce1ec8ca3",
-                    title="Thread 3 before the P3 fix, read by threads 1, 2 and 5"),
+                    title="Thread 3 before the P3 fix (read by threads 1, 2 and 5 in the second round)"),
     "t1_prev": dict(repo=DAL, pr=591, issue=570, branch="claude/issue-570-20261217-2131",
                     commit="8d8776629c996e4cd09d6052139b1fd93646607f",
-                    title="Thread 1 before the C1 and C4 fixes, read by thread 5"),
+                    title="Thread 1 before the C1 and C4 fixes (read by thread 5 until its P3 rerun)"),
+    "t1_r2": dict(repo=DAL, pr=591, issue=570, branch="claude/issue-570-20261217-2131",
+                  commit="1fa0c42aabb7791353d774131aeba5d6abdef9a5",
+                  title="Thread 1 at the second round's head (read by thread 5's P3 rerun)"),
 }
 
 PARTS = ["P1-injector", "P2-tank", "P3-fuelnozzle", "P4-pylonbracket", "P5-kickbracket", "P6-horn"]
@@ -85,15 +88,16 @@ STRONG = 12                     # thread 4's likelihood x value; 12 and up is it
 
 # Thread 2's media. The per-part cuts are assets of a draft release (visible to repository members only); the full
 # cut is on YouTube, unlisted, with these chapter times (six-parts-full-cut.chapters.txt on that draft release, sha256
-# af0c200d2f7b3e12..., as listed in the release's SHA256SUMS; the full cut re-cut on 18 December, 10:03).
-YOUTUBE = "https://www.youtube.com/watch?v=6qb_C5pOjGg"
+# d6a09f8d98440..., as listed in the release's SHA256SUMS; the full cut re-spliced on 18 December without P3's engine
+# scene, 10:02).
+YOUTUBE = "https://www.youtube.com/watch?v=sNtYsQkBKns"
 T2_MEDIA = {
     "P1-injector": (27, "0:27", "the injector at the head of the chamber"),
     "P2-tank": (138, "2:18", "the tank on the propulsion deck"),
     "P3-fuelnozzle": (284, "4:44", "the tip in its swirler cup"),
-    "P4-pylonbracket": (371, "6:11", "the bracket on a pylon rib, holding a harness clamp"),
-    "P5-kickbracket": (442, "7:22", "the bracket on the floor against the left kick panel"),
-    "P6-horn": (510, "8:30", "the horn on the receiver, facing the reflector"),
+    "P4-pylonbracket": (370, "6:10", "the bracket on a pylon rib, holding a harness clamp"),
+    "P5-kickbracket": (441, "7:21", "the bracket on the floor against the left kick panel"),
+    "P6-horn": (509, "8:29", "the horn on the receiver, facing the reflector"),
 }
 T2_RELEASE = f"https://github.com/{DAL}/releases"
 
@@ -241,6 +245,9 @@ def fetch() -> None:
                "value_per_month_earlier_usd_mid", "lead_am_weeks_low", "lead_am_weeks_high", "qual_cost_usd_low",
                "qual_cost_usd_high", "qual_time_months_low", "qual_time_months_high"])
 
+    # thread 1 at the second round's head (1fa0c42), which thread 5's P3 rerun copied: only its sha256 is used (C3)
+    take("t1_r2", "market/part_volumes.csv")
+
     # thread 4: the ranked targets, without named people or e-mail drafts
     t4 = rows_of(take("t4", "market/loi_targets.csv"))
     write_csv(INP / "t4_targets.csv", t4,
@@ -250,8 +257,10 @@ def fetch() -> None:
     take("t4", "market/LOI_README.md")
     take("t4", "market/loi_letters.md")
 
-    # thread 5: summary.json flattened (the rerun, and the run before it that thread 5 keeps in before-4cd5c94/), the
-    # inputs it copied, its network definitions, and the P3 campaigns' pace and gate days (for C10)
+    # thread 5: summary.json flattened for its three runs (the head, with P3 rerun on thread 3 at 0270678; the run
+    # reported at 394e5fa, kept in before-394e5fa/; and the run before the property checks, kept in before-4cd5c94/),
+    # the P3 campaigns of the head, of 394e5fa and of the control (P3 on a92010e on the rerun's runner), the inputs it
+    # copied, and its network definitions
     def flatten(s5, tag):
         gates, parts = [], []
         for pid, arms in s5["parts"].items():
@@ -265,22 +274,32 @@ def fetch() -> None:
         write_csv(INP / f"t5{tag}_gates.csv", gates)
         write_csv(INP / f"t5{tag}_arms.csv", parts)
     flatten(json.loads(take("t5", "vertical-lab/out/parts6/summary.json")), "")
+    flatten(json.loads(take("t5", "vertical-lab/out/parts6/before-394e5fa/summary.json")), "_r2")
     flatten(json.loads(take("t5", "vertical-lab/out/parts6/before-4cd5c94/summary.json")), "_before")
-    p3runs = []
-    for line in take("t5", "vertical-lab/out/parts6/runs/runs.jsonl").decode().splitlines():
-        r = json.loads(line) if line.strip() else None
-        if r and r["part"] == "P3-fuelnozzle":
-            p3runs.append(dict(arm=r["arm"], seed=r["seed"], q_theta=r["q_theta"], G3=r["gates_d"].get("G3"),
-                               G4=r["gates_d"].get("G4"), G5=r["gates_d"].get("G5"),
-                               programs=r["counts"]["programs"], qual_fail=r["counts"]["qual_fail"],
-                               spend_qual_usd=r["spend_usd"].get("qual")))
-    write_csv(INP / "t5_p3_runs.csv", sorted(p3runs, key=lambda r: (r["arm"], r["seed"])))
+
+    def p3_runs(path, out):
+        rows = []
+        for line in take("t5", path).decode().splitlines():
+            r = json.loads(line) if line.strip() else None
+            if r and r["part"] == "P3-fuelnozzle":
+                g4 = r["gates_counts"].get("G4") or {}
+                rows.append(dict(arm=r["arm"], seed=r["seed"], q_theta=r["q_theta"], G3=r["gates_d"].get("G3"),
+                                 G4=r["gates_d"].get("G4"), G5=r["gates_d"].get("G5"),
+                                 programs=r["counts"]["programs"], qual_fail=r["counts"]["qual_fail"],
+                                 g4_programs=g4.get("programs", ""), g4_qual_fail=g4.get("qual_fail", ""),
+                                 spend_qual_usd=r["spend_usd"].get("qual"), tag=r.get("tag", ""),
+                                 matrix=r["sources"]["gates"]["commit"][:7]))
+        write_csv(INP / out, sorted(rows, key=lambda r: (r["arm"], r["seed"])))
+    p3_runs("vertical-lab/out/parts6/runs/runs.jsonl", "t5_p3_runs.csv")
+    p3_runs("vertical-lab/out/parts6/before-394e5fa/runs.jsonl", "t5_r2_p3_runs.csv")
+    p3_runs("vertical-lab/out/parts6/runs/p3_control_a92010e.jsonl", "t5_p3_control.csv")
     for p in ("vertical-lab/out/parts6/sources/sources.json", "vertical-lab/out/parts6/sources/part_volumes.csv",
               "vertical-lab/out/parts6/sources/test_matrix.csv", "vertical-lab/out/parts6/tables.md",
               "vertical-lab/out/parts6/compare.md", "vertical-lab/out/parts6/README.md",
+              "vertical-lab/out/parts6/before-394e5fa/README.md", "vertical-lab/out/parts6/runs/env_p3_rerun.json",
               "vertical-lab/out/parts6/why_conventional_p6.md", "vertical-lab/out/parts6/why_conventional_p3.md",
               "vertical-lab/twin/parts6/network.py", "vertical-lab/twin/parts6/sources_map.py",
-              "vertical-lab/twin/parts6/engine.py"):
+              "vertical-lab/twin/parts6/engine.py", "vertical-lab/twin/parts6/compare.py"):
         take("t5", p)
     (INP / "sources.json").write_text(json.dumps(srcs, indent=1) + "\n")
     print("fetched", sum(len(v["files"]) for v in srcs.values()), "files")
@@ -303,18 +322,24 @@ def load() -> dict:
         t4=read_csv(INP / "t4_targets.csv"),
         t5_gates=read_csv(INP / "t5_gates.csv"),
         t5_arms={(r["part_id"], r["arm"]): r for r in read_csv(INP / "t5_arms.csv")},
+        t5_r2_gates=read_csv(INP / "t5_r2_gates.csv"),
+        t5_r2_arms={(r["part_id"], r["arm"]): r for r in read_csv(INP / "t5_r2_arms.csv")},
         t5_before_gates=read_csv(INP / "t5_before_gates.csv"),
         t5_before_arms={(r["part_id"], r["arm"]): r for r in read_csv(INP / "t5_before_arms.csv")},
         t5_p3_runs=read_csv(INP / "t5_p3_runs.csv"),
+        t5_r2_p3_runs=read_csv(INP / "t5_r2_p3_runs.csv"),
+        t5_p3_control=read_csv(INP / "t5_p3_control.csv"),
         sources=json.loads((INP / "sources.json").read_text()),
     )
     D["t5"] = {(r["part_id"], r["arm"], r["gate"]): r for r in D["t5_gates"]}
+    D["t5_r2"] = {(r["part_id"], r["arm"], r["gate"]): r for r in D["t5_r2_gates"]}
     D["t5_before"] = {(r["part_id"], r["arm"], r["gate"]): r for r in D["t5_before_gates"]}
     return D
 
 
 def t5_cell(D, pid, arm, gate, which="t5") -> dict:
-    """One gate of one arm on one part: thread 5's rerun ("t5") or the run before it ("t5_before")."""
+    """One gate of one arm on one part: thread 5's head ("t5"), the run reported at 394e5fa ("t5_r2") or the run at
+    4cd5c94, before the property checks ("t5_before")."""
     r = D[which][(pid, arm, gate)]
     n, reached = int(r["n"]), int(r["reached"])
     med = num(r["median"])
@@ -545,8 +570,8 @@ def fig_summary(rows: list[dict], rank: list[dict], path: Path) -> None:
             "\nRegional = Utah plus the rest of the Intermountain West (thread 4's region column). Qualification: "
             "thread 3's mid case; twin: median seed of 24, five-year horizon (1,826 days). Every number is an estimate "
             "or a simulation.\n\"> 1,826\": the median seed did not reach G5 within the five years; P5's G5 includes thread 3's "
-            "in-service evaluation (365-2,190 days).\nP3's twin days still include the engine tests that thread 3 has since "
-            "left to the engine program (CONSISTENCY.md, C10).", fontsize=8.3, color=TXT2, va="top", linespacing=1.35)
+            "in-service evaluation (365-2,190 days).\nP3's twin days come from thread 5's rerun without the engine tests, "
+            "on another machine than the other five parts (CONSISTENCY.md, C10).", fontsize=8.3, color=TXT2, va="top", linespacing=1.35)
     fig.savefig(path, dpi=150, facecolor="white")
     plt.close(fig)
 
@@ -688,7 +713,9 @@ def md_sensitivity(scen: list[dict], base: dict) -> str:
 def md_sources(D) -> str:
     """One row per thread: the PR, the commit read and every file read (sha256 in inputs/sources.json)."""
     L = ["| Thread | PR | Commit read | Files read |", "|---|---|---|---|"]
-    for key, src in D["sources"].items():
+    keys = [k for k in ("t1", "t2", "t3", "t4", "t5", "t1_r2", "t1_prev", "t3_prev") if k in D["sources"]]
+    for key in keys + [k for k in D["sources"] if k not in keys]:
+        src = D["sources"][key]
         pin = PINS[key]
         repo = "byu-vcl " if pin["repo"] == BYU else ""
         files = ", ".join(f"[`{f}`]({v['url']})" for f, v in src["files"].items())

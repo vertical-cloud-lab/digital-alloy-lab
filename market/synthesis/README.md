@@ -14,27 +14,25 @@ own alloy, and 12 of its 15 letter-of-intent targets are in Utah or the rest of 
 any part (thread 4). The injector has five times the horn's market ($47.2M a year), but it costs nine times as much
 to qualify and has half as many regional targets. The kick-panel bracket is cheap to qualify ($290K) and has 7
 targets in Utah, more than any other part, most of them at or near Hill AFB. But its in-service evaluation stretches
-approval to about 52 months, the longest of the six. **What moved in this refresh: the LEAP fuel nozzle tip (P3) rose
-from fifth to fourth, past the tank (P2).** Thread 3 now leaves P3's engine-level tests to the engine program, as it
-does for the injector, so P3's qualification costs $2.58M instead of $13.6M. With the largest market of the six
-($84.0M a year), that multiplies its score by five. The tank's price went from $40K to $60K, which lifts its score
-by half but not enough to stay ahead. The top three did not change.
+approval to about 52 months, the longest of the six. The LEAP fuel nozzle tip (P3) is fourth, 10% behind the bracket.
+Thread 3 leaves its engine-level tests to the engine program, as it does the injector's, so it costs $2.58M to
+qualify, and it has the largest market of the six ($84.0M a year). The tank (P2) and the pylon bracket (P4) follow.
+**This final round moved nothing in the ranking.** The threads' last fixes changed none of its inputs, so the order
+and every score are as they were after the second round.
 
-**The order still holds at the top, but third place is now contested, and on the twin the vertical lab still gets
-every part approved first.** In 36 tests, one input of one part was moved to its low or high estimate. The horn
-stayed first in 33 of them, as before. The same three parts stayed on top in 27, down from 35: P3's score is now 10%
-below P5's, and P3 enters the top three in the other 9, passing P5 in 6. The horn loses first place only if its own
-market is at thread 1's low ($1.17M a year instead of $9.76M), or if the injector's or the bracket's market is at its
-high end. Thread 5 reran its 576 campaigns with thread 3's property checks. With pKGFN, the vertical lab still reaches
-approval (G5) before the conventional lab for all six parts, at the median of 24 seeds. For the horn, the three
-vertical-lab arms now finish within 17 days of each other, so pKGFN's lead is gone, and the conventional lab gets the
-horn approved in 6 of 24 seeds instead of 10. That confirms the quick local check this synthesis ran on P6. The
-kick-panel bracket is qualified 43-90 days sooner in the vertical lab. The fuel nozzle tip got much slower, because
-its hot properties are now checked at 870 C and in fatigue at 650 C. The consistency check marks seven of its nine
-items resolved. It finds two new ones, neither of which moves the ranking. First, thread 3's P3 fix landed while
-threads 1, 2 and 5 were reading thread 3's previous commit, so all three still include P3's engine row. On the twin,
-that row adds about 140-180 days to P3's approval at the median seed. Second, the twin still values the tank's time
-at thread 1's earlier price ([CONSISTENCY.md](CONSISTENCY.md)).
+**The order holds at the top, third place is contested, and on the twin the vertical lab gets every part approved
+first.** In 36 tests, one input of one part was moved to its low or high estimate. The horn stayed first in 33 of
+them, and the same three parts stayed on top in 27. P3 enters the top three in the other 9 and passes P5 in 6. The
+horn loses first place only if its own market is at thread 1's low ($1.17M a year instead of $9.76M), or if the
+injector's or the bracket's market is at its high end. On thread 5's twin, with thread 3's property checks and with
+P3 rerun without its engine tests, pKGFN gets every part approved (G5) before the conventional lab, at the median of
+24 seeds. For the horn, the three vertical-lab arms finish within 17 days of each other, and the conventional lab
+gets it approved in only 6 of 24 seeds. The fuel nozzle tip is the slowest part. With its engine tests gone, pKGFN
+gets it approved on day 1,251 instead of 1,365, and the standard GP and BOFN on days 1,279 and 1,287. The
+conventional lab gets it approved in none of the 24 seeds. About 39 of pKGFN's 97 days sooner at G4 come from the
+machine the rerun ran on, not from the matrix. The consistency check marks ten of its eleven items resolved, each
+with the commit that resolved it. What is left (P4's letter targets and a few notes on wording and provenance) moves
+no number ([CONSISTENCY.md](CONSISTENCY.md)).
 
 ## Ranking
 
@@ -129,12 +127,14 @@ What this means:
 - **P5 is the least certain part.** Thread 1's range for its market runs from $390K to $100M a year, the widest of
   the six. Across that range P5 goes from sixth to first. A better count of printed military spares would settle
   more of this ranking than any other input.
-- **The fixes moved P3, not P2.** P3 passes P2 because of its cost alone (`prefix-P3-engine` puts the old order
-  back). P2's higher price does not reorder anything (`prefix-P2-price`). P2 passes P3 again only if P2's
-  qualification cost is at its low end or P3's market at its low end.
+- **The second round's fixes moved P3, not P2, and the final round moved nothing.** P3 passes P2 because of its
+  cost alone (`prefix-P3-engine` puts the earlier order back). P2's higher price does not reorder anything
+  (`prefix-P2-price`). P2 passes P3 again only if P2's qualification cost is at its low end or P3's market at its low
+  end.
 - **Changing the rule.** Valuing parts by thread 1's yearly benefit of a qualified new alloy, instead of today's
   spend, puts P5 first and P6 second. Using the regional share instead of the count, or also dividing by the twin's
-  years to G5, leaves the order as it is.
+  years to G5, leaves the order as it is. P3's faster approval on the twin, after its rerun, raises its `rule-time`
+  score from 43.6 to 47.5, still fourth.
 
 ## Summary table
 
@@ -144,7 +144,7 @@ What this means:
 | 1 | [`P6-horn`](P6-horn.md) mm-wave feed horn (Al) | $9.76M (2,440 × $4,000) | $120K ($51.4K-$188K) | 6 (2-10) | 510 (24/24 seeds) | not reached by day 1,826 (6/24 seeds reach it) | 15 / 12 / 3 |
 | 2 | [`P1-injector`](P1-injector.md) LOX/H2 main injector | $47.2M (900 × $52.5K) | $1.10M ($354K-$1.85M) | 18 (10-27) | 866 (23/24 seeds) | 1,543 (14/24 seeds reach it) | 15 / 6 / 1 |
 | 3 | [`P5-kickbracket`](P5-kickbracket.md) F-22 kick-panel bracket | $7.50M (5,000 × $1,500) | $290K ($83.1K-$497K) | 52 (17-88) | 1,159 (19/24 seeds) | 1,326 (17/24 seeds reach it) | 11 / 7 / 7 |
-| 4 | [`P3-fuelnozzle`](P3-fuelnozzle.md) LEAP fuel nozzle tip | $84.0M (42,000 × $2,000) | $2.58M ($870K-$4.29M) | 17 (9-26) | 1,365 (17/24 seeds) | not reached by day 1,826 (0/24 seeds reach it) | 11 / 5 / 1 |
+| 4 | [`P3-fuelnozzle`](P3-fuelnozzle.md) LEAP fuel nozzle tip | $84.0M (42,000 × $2,000) | $2.58M ($870K-$4.29M) | 17 (9-26) | 1,251 (20/24 seeds) | not reached by day 1,826 (0/24 seeds reach it) | 11 / 5 / 1 |
 | 5 | [`P2-tank`](P2-tank.md) Ti propellant tank | $5.10M (85 × $60K) | $725K ($258K-$1.19M) | 12 (6-18) | 667 (24/24 seeds) | 792 (22/24 seeds reach it) | 14 / 9 / 1 |
 | 6 | [`P4-pylonbracket`](P4-pylonbracket.md) A350 pylon bracket | $1.31M (530 × $2,480) | $482K ($120K-$843K) | 10 (5-16) | 563 (24/24 seeds) | 634 (22/24 seeds reach it) | 10 / 5 / 5 |
 <!-- END generated: summary -->
@@ -156,10 +156,10 @@ What this means:
 - **Qualification cost and months:** thread 3's `qualification/summary.csv`. The cost is the sum of every row, and
   the months are the critical-path days divided by 30.44.
 - **Twin:** days from funding to G5 (approved for flight or service) at the median of 24 seeds, from thread 5's
-  rerun with thread 3's property checks (`vertical-lab/out/parts6/summary.json`), with the number of seeds that reach
-  G5 within 1,826 days. P3's days still include the engine row that thread 3 has since dropped (C10). The vertical
-  lab's fastest arm is BOFN for P2, P4 and P5 and the standard GP for P3. Those arms' days, the G4 days and the
-  25th-75th percentiles are in [`summary.csv`](summary.csv) and on each page.
+  head (`vertical-lab/out/parts6/summary.json`), with the number of seeds that reach G5 within 1,826 days. All six
+  parts are checked as thread 3 tests them. P3 was rerun without its engine tests, on another machine than the other
+  five parts (C10). The vertical lab's fastest arm to G5 is BOFN for P2, P4 and P5, and pKGFN for P1, P3 and P6.
+  Those arms' days, the G4 days and the 25th-75th percentiles are in [`summary.csv`](summary.csv) and on each page.
 - **Letter targets:** thread 4's `market/loi_targets.csv`: every ranked target for the part, those in Utah or the
   rest of the Intermountain West, and those in Utah.
 
@@ -175,51 +175,53 @@ for (thread 4); and where the threads disagree for that part.
 | 1 | [P6, PolarCube feed horn](P6-horn.md) | Cheapest and quickest to qualify, the only anchor FT-1 prints in its own alloy, and 12 regional targets. |
 | 2 | [P1, NASA LOX/GH2 injector](P1-injector.md) | Large, mostly captive market; on the twin, the vertical lab's clearest win (677 days ahead of the conventional lab at G5). |
 | 3 | [P5, F-22 kick-panel bracket](P5-kickbracket.md) | Hill AFB next door and 7 Utah targets; cheap to qualify but slow to approve, with P3 close behind. |
-| 4 | [P3, LEAP fuel nozzle tip](P3-fuelnozzle.md) | The largest market; without engine tests its qualification costs $2.58M, but on the twin it is now the slowest part. |
+| 4 | [P3, LEAP fuel nozzle tip](P3-fuelnozzle.md) | The largest market; without engine tests its qualification costs $2.58M; on the twin it is the slowest part, but every vertical-lab arm qualifies it. |
 | 5 | [P2, SDL half-ESPA tank](P2-tank.md) | The best-documented qualification (SDL's own campaign) and a small market; SDL is thread 4's first target. |
 | 6 | [P4, A350 pylon bracket](P4-pylonbracket.md) | The smallest market, printing costs twice what machining does, and the regional signers would back other brackets. |
 
 ## Consistency check
 
 [CONSISTENCY.md](CONSISTENCY.md) checks the threads against each other. For each mismatch it gives the two values,
-which one is right and why, and what changes downstream. After this refresh:
-- **Resolved:** thread 1's qualification columns (C1) and P2's price (C4); thread 2's test animations for P1, P2 and
-  P3 (C2); the twin's property checks and P3's powder lots (C5, C6); the small differences in threads 1 and 3 (C7);
-  and P3's engine tests in thread 3 (C9). Each entry names the commit that resolved it.
-- **The rerun against the quick check:** the full grid confirms the quick local P6 run in direction and in the
-  conventional lab's numbers. The [comparison](CONSISTENCY.md#p6-the-rerun-against-the-quick-local-check) replaces
-  the quick check, whose files stay in this PR's history.
-- **New, C10:** thread 3's P3 fix landed while threads 1, 2 and 5 were reading its previous commit, so thread 1's P3
-  qualification columns, thread 2's P3 animation and thread 5's P3 campaigns still include the engine row. On the
-  twin it adds 121-317 days to every P3 qualification program.
-- **New, C11:** the twin still values P2's time at $163K a month, where thread 1 now has $148K. Only the dollar value
-  of P2's speed-up changes.
-- **Still open:** P4's regional signers would sign for a different route than thread 3 costs (C8). Two wordings are
-  left: thread 4's P3 letter says 19 nozzles per engine, and thread 1 places Optisys in West Jordan (C7).
-
-Short follow-up requests for threads 1, 2, 4 and 5 are at the end of CONSISTENCY.md, ready to post. None has been
-posted.
+which one is right and why, and what changes downstream. After the final round:
+- **Resolved, each with its commit:** C1-C7 and C9-C11. This round resolved the last ones. Thread 1 took P3's
+  qualification columns from thread 3's head and moved Optisys to Salt Lake City (C10, C7; `ecbe7c8`). Thread 2's P3
+  sequence now ends at the coking rig, and the full cut is re-spliced (C10; `83c8b68`). Thread 4 says "18 or 19
+  nozzles" (C7; `03bc386`). Thread 5 reran P3 without the engine row and values P2's time as thread 1 does (C10, C11;
+  `b88bf82` to `27ca4d1`).
+- **The P3 rerun against this check's estimate:** where a G4 verdict held, the engine row's days came off exactly,
+  as estimated. But the twin draws each G4 verdict again, so the medians moved otherwise than estimated (the
+  standard GP's by 68 days instead of 137). About 39 of pKGFN's 97 days at G4 come from the machine
+  ([details](CONSISTENCY.md#p3-the-rerun-without-the-engine-row)).
+- **The P6 rerun against the quick check:** the full grid confirmed the quick local P6 run, in direction and in the
+  conventional lab's numbers ([comparison](CONSISTENCY.md#p6-the-rerun-against-the-quick-local-check)).
+- **Still disagreeing, with no request:** P4's regional signers would sign for a different route than thread 3
+  costs (C8). Threads 1 and 5 each describe the other as it was before the last fixes, and P3's twin days come from
+  another machine than the other parts'. A few provenance details are left
+  ([list](CONSISTENCY.md#what-still-disagrees)). None of these moves a number here.
 
 ## Where the numbers come from
 
 <!-- BEGIN generated: sources -->
 | Thread | PR | Commit read | Files read |
 |---|---|---|---|
-| Thread 1: customers and market volumes | [PR 591](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/591) | `1fa0c42` | [`market/part_volumes.csv`](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/1fa0c42aabb7791353d774131aeba5d6abdef9a5/market/part_volumes.csv), [`market/README.md`](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/1fa0c42aabb7791353d774131aeba5d6abdef9a5/market/README.md), [`market/build_part_volumes.py`](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/1fa0c42aabb7791353d774131aeba5d6abdef9a5/market/build_part_volumes.py) |
-| Thread 2: assemblies and test renders | [PR 598](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/598) | `65be096` | [`assemblies/test_order.csv`](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/65be096d4c336de8e82163f707dda86a0f8b7106/assemblies/test_order.csv), [`assemblies/visibility_summary.csv`](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/65be096d4c336de8e82163f707dda86a0f8b7106/assemblies/visibility_summary.csv), [`assemblies/README.md`](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/65be096d4c336de8e82163f707dda86a0f8b7106/assemblies/README.md), [`assemblies/scripts/narration.py`](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/65be096d4c336de8e82163f707dda86a0f8b7106/assemblies/scripts/narration.py) |
+| Thread 1: customers and market volumes | [PR 591](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/591) | `ecbe7c8` | [`market/part_volumes.csv`](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/ecbe7c8e0902d4ab54fa1796ecb23cedf3e2af27/market/part_volumes.csv), [`market/README.md`](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/ecbe7c8e0902d4ab54fa1796ecb23cedf3e2af27/market/README.md), [`market/build_part_volumes.py`](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/ecbe7c8e0902d4ab54fa1796ecb23cedf3e2af27/market/build_part_volumes.py) |
+| Thread 2: assemblies and test renders | [PR 598](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/598) | `83c8b68` | [`assemblies/test_order.csv`](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/83c8b68346952dcb8288368a8ae2b9af053dd502/assemblies/test_order.csv), [`assemblies/visibility_summary.csv`](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/83c8b68346952dcb8288368a8ae2b9af053dd502/assemblies/visibility_summary.csv), [`assemblies/README.md`](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/83c8b68346952dcb8288368a8ae2b9af053dd502/assemblies/README.md), [`assemblies/scripts/narration.py`](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/83c8b68346952dcb8288368a8ae2b9af053dd502/assemblies/scripts/narration.py) |
 | Thread 3: qualification | [PR 590](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/590) | `0270678` | [`qualification/summary.csv`](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/0270678da69721d73c7b0a1a928796b9d20801d1/qualification/summary.csv), [`qualification/gates.csv`](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/0270678da69721d73c7b0a1a928796b9d20801d1/qualification/gates.csv), [`qualification/test_matrix.csv`](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/0270678da69721d73c7b0a1a928796b9d20801d1/qualification/test_matrix.csv), [`qualification/README.md`](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/0270678da69721d73c7b0a1a928796b9d20801d1/qualification/README.md) |
-| Thread 3 before the P3 fix, read by threads 1, 2 and 5 | [PR 590](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/590) | `a92010e` | [`qualification/test_matrix.csv`](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/a92010e16296af06452385784465d8bce1ec8ca3/qualification/test_matrix.csv), [`qualification/summary.csv`](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/a92010e16296af06452385784465d8bce1ec8ca3/qualification/summary.csv) |
-| Thread 1 before the C1 and C4 fixes, read by thread 5 | [PR 591](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/591) | `8d87766` | [`market/part_volumes.csv`](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/8d8776629c996e4cd09d6052139b1fd93646607f/market/part_volumes.csv) |
-| Thread 4: letters of intent | [PR 626](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/626) | `4657166` | [`market/loi_targets.csv`](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/465716691d3c7fe0cf6e3973bb0cb98e2ec57d38/market/loi_targets.csv), [`market/LOI_README.md`](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/465716691d3c7fe0cf6e3973bb0cb98e2ec57d38/market/LOI_README.md), [`market/loi_letters.md`](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/465716691d3c7fe0cf6e3973bb0cb98e2ec57d38/market/loi_letters.md) |
-| Thread 5: twin campaigns | [byu-vcl PR 580](https://github.com/vertical-cloud-lab/byu-vcl/pull/580) | `394e5fa` | [`vertical-lab/out/parts6/summary.json`](https://github.com/vertical-cloud-lab/byu-vcl/blob/394e5fabe8fa122b5888bdd20bdf01774bff3c95/vertical-lab/out/parts6/summary.json), [`vertical-lab/out/parts6/before-4cd5c94/summary.json`](https://github.com/vertical-cloud-lab/byu-vcl/blob/394e5fabe8fa122b5888bdd20bdf01774bff3c95/vertical-lab/out/parts6/before-4cd5c94/summary.json), [`vertical-lab/out/parts6/runs/runs.jsonl`](https://github.com/vertical-cloud-lab/byu-vcl/blob/394e5fabe8fa122b5888bdd20bdf01774bff3c95/vertical-lab/out/parts6/runs/runs.jsonl), [`vertical-lab/out/parts6/sources/sources.json`](https://github.com/vertical-cloud-lab/byu-vcl/blob/394e5fabe8fa122b5888bdd20bdf01774bff3c95/vertical-lab/out/parts6/sources/sources.json), [`vertical-lab/out/parts6/sources/part_volumes.csv`](https://github.com/vertical-cloud-lab/byu-vcl/blob/394e5fabe8fa122b5888bdd20bdf01774bff3c95/vertical-lab/out/parts6/sources/part_volumes.csv), [`vertical-lab/out/parts6/sources/test_matrix.csv`](https://github.com/vertical-cloud-lab/byu-vcl/blob/394e5fabe8fa122b5888bdd20bdf01774bff3c95/vertical-lab/out/parts6/sources/test_matrix.csv), [`vertical-lab/out/parts6/tables.md`](https://github.com/vertical-cloud-lab/byu-vcl/blob/394e5fabe8fa122b5888bdd20bdf01774bff3c95/vertical-lab/out/parts6/tables.md), [`vertical-lab/out/parts6/compare.md`](https://github.com/vertical-cloud-lab/byu-vcl/blob/394e5fabe8fa122b5888bdd20bdf01774bff3c95/vertical-lab/out/parts6/compare.md), [`vertical-lab/out/parts6/README.md`](https://github.com/vertical-cloud-lab/byu-vcl/blob/394e5fabe8fa122b5888bdd20bdf01774bff3c95/vertical-lab/out/parts6/README.md), [`vertical-lab/out/parts6/why_conventional_p6.md`](https://github.com/vertical-cloud-lab/byu-vcl/blob/394e5fabe8fa122b5888bdd20bdf01774bff3c95/vertical-lab/out/parts6/why_conventional_p6.md), [`vertical-lab/out/parts6/why_conventional_p3.md`](https://github.com/vertical-cloud-lab/byu-vcl/blob/394e5fabe8fa122b5888bdd20bdf01774bff3c95/vertical-lab/out/parts6/why_conventional_p3.md), [`vertical-lab/twin/parts6/network.py`](https://github.com/vertical-cloud-lab/byu-vcl/blob/394e5fabe8fa122b5888bdd20bdf01774bff3c95/vertical-lab/twin/parts6/network.py), [`vertical-lab/twin/parts6/sources_map.py`](https://github.com/vertical-cloud-lab/byu-vcl/blob/394e5fabe8fa122b5888bdd20bdf01774bff3c95/vertical-lab/twin/parts6/sources_map.py), [`vertical-lab/twin/parts6/engine.py`](https://github.com/vertical-cloud-lab/byu-vcl/blob/394e5fabe8fa122b5888bdd20bdf01774bff3c95/vertical-lab/twin/parts6/engine.py) |
+| Thread 4: letters of intent | [PR 626](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/626) | `03bc386` | [`market/loi_targets.csv`](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/03bc3867862862693a870d981d749dd024118a1c/market/loi_targets.csv), [`market/LOI_README.md`](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/03bc3867862862693a870d981d749dd024118a1c/market/LOI_README.md), [`market/loi_letters.md`](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/03bc3867862862693a870d981d749dd024118a1c/market/loi_letters.md) |
+| Thread 5: twin campaigns | [byu-vcl PR 580](https://github.com/vertical-cloud-lab/byu-vcl/pull/580) | `27ca4d1` | [`vertical-lab/out/parts6/summary.json`](https://github.com/vertical-cloud-lab/byu-vcl/blob/27ca4d1aa7c2228a5e23807f2126937c450b6b03/vertical-lab/out/parts6/summary.json), [`vertical-lab/out/parts6/before-394e5fa/summary.json`](https://github.com/vertical-cloud-lab/byu-vcl/blob/27ca4d1aa7c2228a5e23807f2126937c450b6b03/vertical-lab/out/parts6/before-394e5fa/summary.json), [`vertical-lab/out/parts6/before-4cd5c94/summary.json`](https://github.com/vertical-cloud-lab/byu-vcl/blob/27ca4d1aa7c2228a5e23807f2126937c450b6b03/vertical-lab/out/parts6/before-4cd5c94/summary.json), [`vertical-lab/out/parts6/runs/runs.jsonl`](https://github.com/vertical-cloud-lab/byu-vcl/blob/27ca4d1aa7c2228a5e23807f2126937c450b6b03/vertical-lab/out/parts6/runs/runs.jsonl), [`vertical-lab/out/parts6/before-394e5fa/runs.jsonl`](https://github.com/vertical-cloud-lab/byu-vcl/blob/27ca4d1aa7c2228a5e23807f2126937c450b6b03/vertical-lab/out/parts6/before-394e5fa/runs.jsonl), [`vertical-lab/out/parts6/runs/p3_control_a92010e.jsonl`](https://github.com/vertical-cloud-lab/byu-vcl/blob/27ca4d1aa7c2228a5e23807f2126937c450b6b03/vertical-lab/out/parts6/runs/p3_control_a92010e.jsonl), [`vertical-lab/out/parts6/sources/sources.json`](https://github.com/vertical-cloud-lab/byu-vcl/blob/27ca4d1aa7c2228a5e23807f2126937c450b6b03/vertical-lab/out/parts6/sources/sources.json), [`vertical-lab/out/parts6/sources/part_volumes.csv`](https://github.com/vertical-cloud-lab/byu-vcl/blob/27ca4d1aa7c2228a5e23807f2126937c450b6b03/vertical-lab/out/parts6/sources/part_volumes.csv), [`vertical-lab/out/parts6/sources/test_matrix.csv`](https://github.com/vertical-cloud-lab/byu-vcl/blob/27ca4d1aa7c2228a5e23807f2126937c450b6b03/vertical-lab/out/parts6/sources/test_matrix.csv), [`vertical-lab/out/parts6/tables.md`](https://github.com/vertical-cloud-lab/byu-vcl/blob/27ca4d1aa7c2228a5e23807f2126937c450b6b03/vertical-lab/out/parts6/tables.md), [`vertical-lab/out/parts6/compare.md`](https://github.com/vertical-cloud-lab/byu-vcl/blob/27ca4d1aa7c2228a5e23807f2126937c450b6b03/vertical-lab/out/parts6/compare.md), [`vertical-lab/out/parts6/README.md`](https://github.com/vertical-cloud-lab/byu-vcl/blob/27ca4d1aa7c2228a5e23807f2126937c450b6b03/vertical-lab/out/parts6/README.md), [`vertical-lab/out/parts6/before-394e5fa/README.md`](https://github.com/vertical-cloud-lab/byu-vcl/blob/27ca4d1aa7c2228a5e23807f2126937c450b6b03/vertical-lab/out/parts6/before-394e5fa/README.md), [`vertical-lab/out/parts6/runs/env_p3_rerun.json`](https://github.com/vertical-cloud-lab/byu-vcl/blob/27ca4d1aa7c2228a5e23807f2126937c450b6b03/vertical-lab/out/parts6/runs/env_p3_rerun.json), [`vertical-lab/out/parts6/why_conventional_p6.md`](https://github.com/vertical-cloud-lab/byu-vcl/blob/27ca4d1aa7c2228a5e23807f2126937c450b6b03/vertical-lab/out/parts6/why_conventional_p6.md), [`vertical-lab/out/parts6/why_conventional_p3.md`](https://github.com/vertical-cloud-lab/byu-vcl/blob/27ca4d1aa7c2228a5e23807f2126937c450b6b03/vertical-lab/out/parts6/why_conventional_p3.md), [`vertical-lab/twin/parts6/network.py`](https://github.com/vertical-cloud-lab/byu-vcl/blob/27ca4d1aa7c2228a5e23807f2126937c450b6b03/vertical-lab/twin/parts6/network.py), [`vertical-lab/twin/parts6/sources_map.py`](https://github.com/vertical-cloud-lab/byu-vcl/blob/27ca4d1aa7c2228a5e23807f2126937c450b6b03/vertical-lab/twin/parts6/sources_map.py), [`vertical-lab/twin/parts6/engine.py`](https://github.com/vertical-cloud-lab/byu-vcl/blob/27ca4d1aa7c2228a5e23807f2126937c450b6b03/vertical-lab/twin/parts6/engine.py), [`vertical-lab/twin/parts6/compare.py`](https://github.com/vertical-cloud-lab/byu-vcl/blob/27ca4d1aa7c2228a5e23807f2126937c450b6b03/vertical-lab/twin/parts6/compare.py) |
+| Thread 1 at the second round's head (read by thread 5's P3 rerun) | [PR 591](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/591) | `1fa0c42` | [`market/part_volumes.csv`](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/1fa0c42aabb7791353d774131aeba5d6abdef9a5/market/part_volumes.csv) |
+| Thread 1 before the C1 and C4 fixes (read by thread 5 until its P3 rerun) | [PR 591](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/591) | `8d87766` | [`market/part_volumes.csv`](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/8d8776629c996e4cd09d6052139b1fd93646607f/market/part_volumes.csv) |
+| Thread 3 before the P3 fix (read by threads 1, 2 and 5 in the second round) | [PR 590](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/590) | `a92010e` | [`qualification/test_matrix.csv`](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/a92010e16296af06452385784465d8bce1ec8ca3/qualification/test_matrix.csv), [`qualification/summary.csv`](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/a92010e16296af06452385784465d8bce1ec8ca3/qualification/summary.csv) |
 <!-- END generated: sources -->
 
 Each file's sha256, size and read time are in [`inputs/sources.json`](inputs/sources.json). The extracts in
 [`inputs/`](inputs/) hold only the columns used here. Thread 4's extract leaves out the named speakers, outreach
-drafts and notes. Thread 5's flattens its rerun's `summary.json` into `t5_gates.csv` and `t5_arms.csv`, and the run
-before it (`before-4cd5c94/summary.json`) into `t5_before_*.csv`. `t5_p3_runs.csv` keeps each P3 campaign's pace and
-gate days, for C10. Thread 3 at `a92010e` and thread 1 at `8d87766`, which the other threads read, are used only by
-the consistency check and the "before the fixes" scenarios. Thread 2's chapter times come from
+drafts and notes. Thread 5's flattens the head's `summary.json` into `t5_gates.csv` and `t5_arms.csv`, the run
+reported at `394e5fa` (`before-394e5fa/summary.json`) into `t5_r2_*.csv`, and the run before the property checks
+(`before-4cd5c94/summary.json`) into `t5_before_*.csv`. For C10, `t5_r2_p3_runs.csv`, `t5_p3_control.csv` and
+`t5_p3_runs.csv` keep each P3 campaign's pace and gate days at `394e5fa`, in the control and in the rerun. Thread 3
+at `a92010e` and thread 1 at `8d87766` and `1fa0c42`, which other threads read, are used only by the consistency
+check and the "before the fixes" scenarios. Thread 2's chapter times come from
 `six-parts-full-cut.chapters.txt` on its draft release (sha256 checked against the release's `SHA256SUMS`). None of
 the child branches is merged into this one.
 
@@ -231,7 +233,7 @@ the child branches is merged into this one.
 | [`summary.csv`](summary.csv), [`summary.png`](summary.png) | The one-table summary, one row per part, with low, mid and high columns |
 | [`ranking.csv`](ranking.csv) | The ranking at the mid estimates |
 | [`sensitivity.csv`](sensitivity.csv), [`sensitivity.png`](sensitivity.png) | All 56 scenarios, each with its order, ranks and scores |
-| [`CONSISTENCY.md`](CONSISTENCY.md) | The consistency check, the rerun's comparison with the quick check, and follow-ups for the threads |
+| [`CONSISTENCY.md`](CONSISTENCY.md) | The consistency check, the twin reruns against this check's estimates, and what still disagrees |
 | [`build_synthesis.py`](build_synthesis.py) | Fetches the threads' files, then builds every table, figure and generated block |
 | [`pages.py`](pages.py), [`consistency.py`](consistency.py) | The part pages and the consistency tables (the prose of both lives here) |
 | [`inputs/`](inputs/) | The extracts read by the build, and `sources.json` |

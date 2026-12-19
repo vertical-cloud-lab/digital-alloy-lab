@@ -3,7 +3,7 @@
 *One of six part pages in the [synthesis of DAL issue 568](README.md). Every number is an estimate or a simulation, and each section ends with the thread file it comes from. Built by [`build_synthesis.py`](build_synthesis.py); edit the prose in [`pages.py`](pages.py).*
 
 <!-- BEGIN generated: takeaway -->
-**Rank 5, down from 4.** The tank has the best-documented qualification of the six and one of the smallest markets. SDL published its own 2024 campaign, and thread 3 follows it: $725K and 360 days at the mid case. About 85 ESPA-class and smaller tanks are bought a year, $5.1M a year at SDL's 2025 price of $60K, which thread 1 now uses. The higher price lifts P2's score by half, but the fuel nozzle tip passes it once its engine tests leave its qualification cost. All four arms qualify the tank on the twin, and the rerun did not touch it. BOFN is fastest, reaching G5 on day 577, and the conventional lab follows on day 792. At thread 1's $148K a month, that 7-month gap is worth about $1.0M (thread 5, which still uses thread 1's earlier $163K; see [C11](CONSISTENCY.md#c11-the-twin-still-values-p2s-time-at-thread-1s-earlier-price)). The anchor's own designer, the Space Dynamics Laboratory in North Logan, is first of thread 4's 76 targets (score 20, tied with two others).
+**Rank 5.** The tank has the best-documented qualification of the six and one of the smallest markets. SDL published its own 2024 campaign, and thread 3 follows it: $725K and 360 days at the mid case. About 85 ESPA-class and smaller tanks are bought a year, $5.1M a year at SDL's 2025 price of $60K, which thread 1 uses. The higher price lifted P2's score by half, but the fuel nozzle tip passed it once its engine tests left its qualification cost. All four arms qualify the tank on the twin, and neither rerun changed its days. BOFN is fastest, reaching G5 on day 577, and the conventional lab follows on day 792. At thread 1's $148K a month, which the twin now uses too, that 7-month gap is worth about $1.0M (thread 5; see [C11](CONSISTENCY.md#c11-the-twin-valued-p2s-time-at-thread-1s-earlier-price)). The anchor's own designer, the Space Dynamics Laboratory in North Logan, is first of thread 4's 76 targets (score 20, tied with two others).
 <!-- END generated: takeaway -->
 
 | | |
@@ -39,21 +39,21 @@
 - **Yearly benefit of a qualified new alloy or process, mid:** $1.78M, so one month sooner is worth $148K (thread 1's value of time, which thread 5 also uses).
 - **Status:** estimate.
 
-Source: thread 1, [`market/part_volumes.csv`](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/1fa0c42aabb7791353d774131aeba5d6abdef9a5/market/part_volumes.csv) and its [README](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/1fa0c42aabb7791353d774131aeba5d6abdef9a5/market/README.md) ([PR 591](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/591), `1fa0c42`).
+Source: thread 1, [`market/part_volumes.csv`](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/ecbe7c8e0902d4ab54fa1796ecb23cedf3e2af27/market/part_volumes.csv) and its [README](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/ecbe7c8e0902d4ab54fa1796ecb23cedf3e2af27/market/README.md) ([PR 591](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/591), `ecbe7c8`).
 
 ## 2. Where it sits (thread 2)
 
-![P2-tank in place: the tank on the propulsion deck](https://raw.githubusercontent.com/vertical-cloud-lab/digital-alloy-lab/65be096d4c336de8e82163f707dda86a0f8b7106/assemblies/stills/P2-tank-in-place.jpg)
+![P2-tank in place: the tank on the propulsion deck](https://raw.githubusercontent.com/vertical-cloud-lab/digital-alloy-lab/83c8b68346952dcb8288368a8ae2b9af053dd502/assemblies/stills/P2-tank-in-place.jpg)
 
-*The tank on the propulsion deck: the last frame of thread 2's assembly animation, with the part highlighted and its occluders ghosted (thread 2's [`assemblies/stills/`](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/65be096d4c336de8e82163f707dda86a0f8b7106/assemblies/stills)).*
+*The tank on the propulsion deck: the last frame of thread 2's assembly animation, with the part highlighted and its occluders ghosted (thread 2's [`assemblies/stills/`](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/83c8b68346952dcb8288368a8ae2b9af053dd502/assemblies/stills)).*
 
-- **Animation:** the assembly and the test sequence, in [the full cut on YouTube at 2:18](https://www.youtube.com/watch?v=6qb_C5pOjGg&t=138s) (unlisted, a preliminary draft render). The part's own cut, `P2-tank.mp4` with captions, is on thread 2's draft release on the [releases page](https://github.com/vertical-cloud-lab/digital-alloy-lab/releases) (visible to repository members until it is published).
-- **Exploded view:** [`P2-tank-exploded.jpg`](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/65be096d4c336de8e82163f707dda86a0f8b7106/assemblies/stills/P2-tank-exploded.jpg).
+- **Animation:** the assembly and the test sequence, in [the full cut on YouTube at 2:18](https://www.youtube.com/watch?v=sNtYsQkBKns&t=138s) (unlisted, a preliminary draft render). The part's own cut, `P2-tank.mp4` with captions, is on thread 2's draft release on the [releases page](https://github.com/vertical-cloud-lab/digital-alloy-lab/releases) (visible to repository members until it is published).
+- **Exploded view:** [`P2-tank-exploded.jpg`](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/83c8b68346952dcb8288368a8ae2b9af053dd502/assemblies/stills/P2-tank-exploded.jpg).
 - **Visibility:** in the assembly shot the part is never less than 42% visible (mean 99%, last frame 100%).
 
 **Test order** as thread 2 animated it, against thread 3's matrix:
 
-| # | Animated (thread 2, `65be096`, from thread 3's `a92010e`) | Matrix (thread 3, `0270678`) |
+| # | Animated (thread 2, `83c8b68`) | Matrix (thread 3, `0270678`) |
 |---|---|---|
 | 1 | P2-T03 ct | P2-T03 CT before testing |
 | 2 | P2-T04 proof | P2-T04 Proof test at 1.5x MEOP |
@@ -68,7 +68,7 @@ Source: thread 1, [`market/part_volumes.csv`](https://github.com/vertical-cloud-
 
 The order and the tests match.
 
-Source: thread 2, [`assemblies/README.md`](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/65be096d4c336de8e82163f707dda86a0f8b7106/assemblies/README.md) and [`test_order.csv`](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/65be096d4c336de8e82163f707dda86a0f8b7106/assemblies/test_order.csv) ([PR 598](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/598), `65be096`).
+Source: thread 2, [`assemblies/README.md`](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/83c8b68346952dcb8288368a8ae2b9af053dd502/assemblies/README.md) and [`test_order.csv`](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/83c8b68346952dcb8288368a8ae2b9af053dd502/assemblies/test_order.csv) ([PR 598](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/598), `83c8b68`).
 
 ## 3. How it gets qualified (thread 3)
 
@@ -123,13 +123,13 @@ Days from the day the money arrives, median seed in bold, then the 25th-75th per
 | standard GP (vertical lab) | **112** (72-163; 24/24) | **290** (255-314; 24/24) | **356** (320-387; 24/24) | **375** (339-411; 24/24) | **509** (442-557; 24/24) | **542** (469-586; 24/24) | **592** (512-639; 24/24) | **642** (560-703; 24/24) |
 | conventional lab | **164** (157-175; 24/24) | **227** (218-280; 22/24) | **344** (295-669; 22/24) | **497** (452-769; 22/24) | **620** (553-869; 22/24) | **664** (582-896; 22/24) | **716** (623-960; 22/24) | **792** (656-1,030; 22/24) |
 
-**What the speed-up is worth.** Reaching G4 sooner than the conventional lab, at the twin's $163K a month (thread 1's value before its C4 fix; thread 1 now has $148K, which scales these by 0.91, [C11](CONSISTENCY.md#c11-the-twin-still-values-p2s-time-at-thread-1s-earlier-price)): pKGFN 3.5 months, $577K; BOFN 5.8 months, $947K; standard GP 4.0 months, $657K. The fastest arm to G4 here is BOFN (vertical lab).
+**What the speed-up is worth.** Reaching G4 sooner than the conventional lab, at thread 1's $148K a month: pKGFN 3.5 months, $527K; BOFN 5.8 months, $865K; standard GP 4.0 months, $600K. The fastest arm to G4 here is BOFN (vertical lab).
 
-**Caveat for this part.** FT-1 prints a wall-and-vane coupon as a stand-in for Ti-6Al-4V. P2, P4 and P5 share one Ti-6Al-4V truth and the same seeds, so P2's and P4's discovery milestones D1 and D2 are identical. The rerun did not touch P2, and its campaigns repeat the earlier run bit for bit. The twin still values a month sooner at thread 1's earlier $163K, where thread 1 now has $148K (C11).
+**Caveat for this part.** FT-1 prints a wall-and-vane coupon as a stand-in for Ti-6Al-4V. P2, P4 and P5 share one Ti-6Al-4V truth and the same seeds, so P2's and P4's discovery milestones D1 and D2 are identical. The rerun did not touch P2, and its campaigns repeat the earlier run bit for bit. Since thread 5's P3 rerun the twin values a month sooner at thread 1's $148K instead of the earlier $163K, so only the dollar value of P2's speed-up moved (C11).
 
-Figures: the part's [function network](https://github.com/vertical-cloud-lab/byu-vcl/blob/394e5fabe8fa122b5888bdd20bdf01774bff3c95/vertical-lab/out/parts6/fig/dag_P2-tank.png) in FLAIME's style, and the [network beside the vertical lab's floor plan](https://github.com/vertical-cloud-lab/byu-vcl/blob/394e5fabe8fa122b5888bdd20bdf01774bff3c95/vertical-lab/out/parts6/fig/dag_floor_P2-tank.png), with each station marked by the nodes it serves.
+Figures: the part's [function network](https://github.com/vertical-cloud-lab/byu-vcl/blob/27ca4d1aa7c2228a5e23807f2126937c450b6b03/vertical-lab/out/parts6/fig/dag_P2-tank.png) in FLAIME's style, and the [network beside the vertical lab's floor plan](https://github.com/vertical-cloud-lab/byu-vcl/blob/27ca4d1aa7c2228a5e23807f2126937c450b6b03/vertical-lab/out/parts6/fig/dag_floor_P2-tank.png), with each station marked by the nodes it serves.
 
-Source: thread 5, [`vertical-lab/out/parts6/tables.md`](https://github.com/vertical-cloud-lab/byu-vcl/blob/394e5fabe8fa122b5888bdd20bdf01774bff3c95/vertical-lab/out/parts6/tables.md) and [`summary.json`](https://github.com/vertical-cloud-lab/byu-vcl/blob/394e5fabe8fa122b5888bdd20bdf01774bff3c95/vertical-lab/out/parts6/summary.json) ([byu-vcl PR 580](https://github.com/vertical-cloud-lab/byu-vcl/pull/580), `394e5fa`). Every number is simulated.
+Source: thread 5, [`vertical-lab/out/parts6/tables.md`](https://github.com/vertical-cloud-lab/byu-vcl/blob/27ca4d1aa7c2228a5e23807f2126937c450b6b03/vertical-lab/out/parts6/tables.md) and [`summary.json`](https://github.com/vertical-cloud-lab/byu-vcl/blob/27ca4d1aa7c2228a5e23807f2126937c450b6b03/vertical-lab/out/parts6/summary.json) ([byu-vcl PR 580](https://github.com/vertical-cloud-lab/byu-vcl/pull/580), `27ca4d1`). Every number is simulated.
 
 ## 5. Letters of intent: the top three (thread 4)
 
@@ -142,14 +142,14 @@ Source: thread 5, [`vertical-lab/out/parts6/tables.md`](https://github.com/verti
 14 targets for this part, 9 of them in Utah or the rest of the Intermountain West (1 in Utah); 5 of the regional ones score 12 or more.
 Best companies (thread 4's `sector` column): Agile Space Industries (12); Astroscale U.S. (12); Orbit Fab (12).
 
-Source: thread 4, [`market/loi_targets.csv`](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/465716691d3c7fe0cf6e3973bb0cb98e2ec57d38/market/loi_targets.csv), with each part's letter in [`loi_letters.md`](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/465716691d3c7fe0cf6e3973bb0cb98e2ec57d38/market/loi_letters.md) ([PR 626](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/626), `4657166`). Roles only; thread 4's CSV names people only where they spoke in public on the part.
+Source: thread 4, [`market/loi_targets.csv`](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/03bc3867862862693a870d981d749dd024118a1c/market/loi_targets.csv), with each part's letter in [`loi_letters.md`](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/03bc3867862862693a870d981d749dd024118a1c/market/loi_letters.md) ([PR 626](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/626), `03bc386`). Roles only; thread 4's CSV names people only where they spoke in public on the part.
 
 ## 6. Where the threads disagree for this part
 
-For all six parts, the volumes in thread 4's letters match thread 1's ([C7](CONSISTENCY.md#c7-small-differences-with-no-downstream-effect)). Thread 5's rerun read threads 1 and 3 one commit before their latest fixes ([C3](CONSISTENCY.md#c3-thread-5s-market-and-test-inputs-match-the-final-files)), which matters for P3's engine row ([C10](CONSISTENCY.md#c10-thread-3s-p3-fix-landed-after-threads-1-2-and-5-read-it)) and P2's value of time ([C11](CONSISTENCY.md#c11-the-twin-still-values-p2s-time-at-thread-1s-earlier-price)). For this part:
+For all six parts, the volumes in thread 4's letters match thread 1's head ([C7](CONSISTENCY.md#c7-small-differences-with-no-downstream-effect)), and what thread 5 reads from threads 1 and 3 matches their heads ([C3](CONSISTENCY.md#c3-thread-5s-market-and-test-inputs-match-the-final-files)). For this part:
 
 - **[C1. Thread 1's qualification columns come from thread 3's superseded draft](CONSISTENCY.md#c1-thread-1s-qualification-columns-come-from-thread-3s-superseded-draft):** resolved in thread 1 (`1fa0c42`); small for P2.
 - **[C2. Thread 2's test animations follow thread 3's draft order](CONSISTENCY.md#c2-thread-2s-test-animations-follow-thread-3s-draft-order):** resolved in thread 2 (`f6e24b1`): the animation follows SDL's campaign in thread 3's order, with thermal cycling on SN1, cycling to failure on SN2 and burst on SN6.
 - **[C4. P2's printed price: $40K (thread 1) or under $60K (thread 3)](CONSISTENCY.md#c4-p2s-printed-price-40k-thread-1-or-under-60k-thread-3):** resolved in thread 1 (`1fa0c42`): the printed tank is $60K at the mid estimate, so the annual value is $5.1M; $40K stays as SDL's 2024 estimate at the low end.
 - **[C7. Small differences with no downstream effect](CONSISTENCY.md#c7-small-differences-with-no-downstream-effect):** the lead time is resolved in thread 1 (`1fa0c42`): 8-16 weeks printed.
-- **[C11. The twin still values P2's time at thread 1's earlier price](CONSISTENCY.md#c11-the-twin-still-values-p2s-time-at-thread-1s-earlier-price):** the twin still uses thread 1's earlier $163K a month for P2; at $148K the value of its speed-up falls by 9%. Its days do not change.
+- **[C11. The twin valued P2's time at thread 1's earlier price](CONSISTENCY.md#c11-the-twin-valued-p2s-time-at-thread-1s-earlier-price):** resolved in thread 5 (`b88bf82`, results at `d3754b6`): the twin values P2's month at $148K, as thread 1 does. The value of its speed-up fell by 9%; no day moved.
