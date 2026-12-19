@@ -14,6 +14,12 @@ Prices are rounded to the nearest $500 in the text. [`parts-loop.csv`](parts-loo
 > the CW-6000DN below, which draws up to 16.3 A (over a 20 A circuit's 16 A continuous) and isn't in stock. It is a
 > CW-5300DH with a Procon booster pump, about $2,000, whose pump curve is checked against the laser, head and dump in
 > series in [`series.md`](series.md). The sections below are the issue 411 study as written on Dec 12-16.
+>
+> **Changed by the Dec 19 rubber-duck ([`rubber-duck-dec18.md`](../shop/rubber-duck-dec18.md) §5).** Boss Laser's shop
+> lists no CW-5300: its $747 item is the CW-5200 110 V (SKU 400018), rated 1.43 kW (vendor, read Dec 19). The pick is
+> Boss's CW-6000 ($1,395) if Boss confirms a 110 V DH or DI and Sterling accepts about $340 over the cap, else the
+> CW-5200. Either way the booster stays, with its relief at 35 psi (2.4 bar), on loop R: the laser alone on the
+> chiller line, the head on a needle-valved branch and the dump on tap water ([`layouts.py`](layouts.py)).
 
 ## Short answer
 

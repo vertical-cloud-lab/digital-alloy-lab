@@ -58,6 +58,12 @@ the tables give each sum to the dollar.
     fittings (A33) and Parker barbs (A34) take the Kentek's 10 mm tubes into the 3/8 in. lines.
   - The copper cone dump stays a recorded fallback only.
 - **Chiller (L10): a CW-5300DH with a Procon booster, about $2,000 ($1,731),** through ME Orders on Mon Jan 4.
+  - **Changed by the Dec 19 rubber-duck ([`rubber-duck-dec18.md`](../shop/rubber-duck-dec18.md) §5).** Boss Laser's
+    shop lists no CW-5300: its $747 item is the CW-5200 110 V (SKU 400018), rated 1.43 kW (vendor, read Dec 19). The
+    pick is Boss's CW-6000 ($1,395) if Boss confirms a 110 V DH or DI and Sterling accepts about $340 over the cap,
+    else the CW-5200. Either way the booster stays, with its relief at 35 psi (2.4 bar), on loop R: the laser alone on
+    the chiller line, the head on a needle-valved branch and the dump on tap water
+    ([`layouts.py`](../cooling/layouts.py)).
   - Every 120 V chiller in US stock had either too weak a pump or too high a current. The CW-6000DN draws up to
     16.3 A, over the 16 A a 20 A circuit carries, and isn't in stock. The CW-5200s and CW-5300DHs make only 1.0-1.6
     bar.
@@ -349,6 +355,8 @@ Sterling's follow-up of Dec 17 (05:51 UTC) settled this: eBay is allowed, and th
   the loop again.
 - **The chiller: a CW-5300DH with a booster pump, about $2,000** ($1,731 in the plan, with fittings and freight), is
   the `now` choice, re-picked on Dec 19 ([`../cooling/series.md`](../cooling/series.md)).
+  - **Changed by the Dec 19 rubber-duck** ([`../shop/rubber-duck-dec18.md`](../shop/rubber-duck-dec18.md) §5): the
+    $747 item is the CW-5200, and the loop is R. See the chiller bullet near the top of this file.
   - **What it is:** Boss Laser's S&A (TEYU) CW-5300DH, 110 V 60 Hz, $747 in US stock, behind which sit:
     - a stainless Procon rotary-vane booster on a 1/4 hp motor;
     - a 45 psi (3.1 bar) relief valve back to the chiller;

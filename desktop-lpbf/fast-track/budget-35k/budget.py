@@ -714,12 +714,13 @@ def md_bought(t, link="bought.csv"):
 
 
 # The chiller under the cap (L10 in place of the loop, L10w): Sterling's follow-up of Dec 19 asked for a fresh pick.
-CHILLER_NOTE = ("the pick is a CW-5300DH (Boss Laser, $747, US stock) with a stainless Procon booster behind a 3.1 bar "
-                "relief, a 0.5 gpm flow switch in the laser's interlock and a needle valve across the scan head, about "
-                "$2,000 with fittings and freight. Order it through ME Orders on Mon Jan 4 (in hand about Jan 8-12, before "
-                "S2's full power about Jan 13), or on the card by Tue Dec 29 if it ships as freight. No single 120 V unit "
-                "in US stock passed: [`../cooling/series.md`](../cooling/series.md) has the search, the series loop "
-                "(laser, then head, then dump) and each pump against it")
+CHILLER_NOTE = ("changed by the Dec 19 rubber-duck ([`rubber-duck-dec18.md`](rubber-duck-dec18.md) §5). Boss's shop "
+                "lists no CW-5300: its $747 item is the CW-5200 110 V (SKU 400018), rated 1.43 kW. Buy Boss's CW-6000 "
+                "($1,395) if Boss confirms a 110 V DH or DI and Sterling accepts about $340 over the cap, else the "
+                "CW-5200; either way with the Procon booster, its relief at 35 psi, on loop R (the laser alone on the "
+                "chiller line, the head on a needle-valved branch, the dump on tap water). Order it through ME Orders on "
+                "Mon Jan 4, by Thu Jan 7 at the latest. The pick before the review was a CW-5300DH with the booster in a "
+                "series loop ([`../cooling/series.md`](../cooling/series.md))")
 
 
 def order_now_section(t, on, adds):

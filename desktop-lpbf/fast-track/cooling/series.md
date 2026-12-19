@@ -1,5 +1,11 @@
 # The chiller for FT-1: a series loop on the 120 V / 20 A circuit (Dec 19)
 
+> **Changed by the Dec 19 rubber-duck ([`rubber-duck-dec18.md`](../shop/rubber-duck-dec18.md) §5).** Boss Laser's shop
+> lists no CW-5300: its $747 item is the CW-5200 110 V (SKU 400018), rated 1.43 kW (vendor, read Dec 19). The pick is
+> Boss's CW-6000 ($1,395) if Boss confirms a 110 V DH or DI and Sterling accepts about $340 over the cap, else the
+> CW-5200. Either way the booster stays, with its relief at 35 psi (2.4 bar), on loop R: the laser alone on the
+> chiller line, the head on a needle-valved branch and the dump on tap water ([`layouts.py`](layouts.py)).
+
 **Question (Sterling's follow-up of Dec 19, PR 294):** the chiller (L10) wasn't bought on Dec 18 and needs a fresh
 pick. Find a 110-120 V, 60 Hz chiller of at least 1.5 kW (2.5 kW covers the dump too) that draws under 16 A, with a
 pump that makes at least 2 bar at the loop's design flow, in US stock; or a CW-5200-class unit with an inline booster
