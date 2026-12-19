@@ -43,7 +43,7 @@ a reviewer who doubts it, and checks it against the repo, the open PRs and the v
      department custodian's card, to buy the S1 parts (about $7,000) Dec 22-28. Leave what goes on the card out of the
      Dec 23 approval. First tracks then move to about Fri Jan 22 if every card order is placed by Mon Dec 28 (up to 2
      working days later if the chiller is placed Mon Jan 4, and a day more for each day after).
-   - Send the LSO's and EHS's requests on Dec 21 too. They have 3-9 working days of float, or −1 to 5 if S1 comes early (the SOP's review sets the low end).
+   - Send the LSO's and EHS's requests on Dec 21 too, with PR 505's procedure drafts. They have 3-9 working days of float, or −1 to 5 if S1 comes early (the SOP's review sets the low end).
 3. **The chiller line names a unit Boss doesn't sell, and its series loop runs the laser at the top of IPG's 1.5-3.5
    bar window, past it if a line blocks** (model, section 5).
    - **A06:** its "$747 CW-5300DH" is Boss's CW-5200, rated 1.43 kW (vendor), against a load of 1.2-1.5 kW (estimate).
@@ -67,7 +67,7 @@ a reviewer who doubts it, and checks it against the repo, the open PRs and the v
 | 3 | Xometry part data | change, watch | Send the note and the corrected STEP now. Watch the holds over the break and the blast | A hold longer than about 11 working days moves S2 (model) |
 | 4 | MK-03 and plan (a) | keep, change | Port plate S needs an owner this week: drawn by Dec 28, made Jan 6-8 | Found missing when the box closes (about Jan 20): about 8 working days from Xometry, so FT-0 slips 4-5 days; or 6 h at BYU |
 | 5 | The chiller and loop | change, watch | Loop R; booster relief at 35 psi; the CW-6000 if Boss confirms 110 V and the cap can go about $400 over, else the CW-5200 | A06 as written buys a 1.43 kW chiller as if it were 2.4 kW |
-| 6 | Laser safety before full power | change | Move the dump's lens to h ≈ 120 mm, with the target 137 mm or more below; center it to ±0.5 mm; confirm the 5 mm collimator; a parked-beam mode in ftctl; send the LSO's request and IPG's questions, and draft the S2 SOP by Wed Dec 30 | A burned target or lens ($420 or $145) and a week; a fiber fuse if IPG's trip is missing |
+| 6 | Laser safety before full power | change | Move the dump's lens to h ≈ 120 mm, with the target 137 mm or more below; center it to ±0.5 mm; confirm the 5 mm collimator; a parked-beam mode in ftctl; send the LSO's request and IPG's questions, and draft S2's procedure by Wed Dec 30 (PR 505 has the operating SOP's draft) | A burned target or lens ($420 or $145) and a week; a fiber fuse if IPG's trip is missing |
 | 7 | The used Zaber | keep, change, watch | Accept it by Fri Jan 8, Wed Jan 13 at the latest, and open any return by Fri Jan 22. Fix ftctl's move call for the firmware (PR 484 has fixed its own). Watch the X-USBDC and the import fee | About $1,500 for a stage that fails after its window |
 | 8 | Power supplies | keep, change, watch | Add the laser's C13 cord (rated to match the breaker), the XY2-100 cable's part numbers, A30's plugs, a USB-RS232 set and two diodes. Lash up the head by Jan 15 | A faulty head, about $1,500, with no return |
 | 9 | Receiving | change, watch | Carrier alerts, a BYU employee's name on every label, same-day redirects; the laser is a 100 lb parcel | About $6,100 of used one-offs (about $7,000 with the new parts) on their way back by about Jan 5 |
@@ -339,7 +339,8 @@ actually sets S1, S2, FT-0 and FT-1 now."
    approved request (question 5). The S1 wall's parcels then
    join section 9's receiving plan, and the bench's freight (and an LTL chiller's) needs the ELLB dock on a working
    day (Dec 28-30 or Jan 4).
-4. **Sterling, Mon Dec 21: send the LSO and EHS requests in `day0/`** if they haven't gone, and ask Facilities for the
+4. **Sterling, Mon Dec 21: send the LSO and EHS requests in `day0/`**, with PR 505's procedure drafts, if they haven't
+   gone, and ask Facilities for the
    208 V circuit's date. Their float is 3-9 working days now, and −1 to 5 if the S1 wall comes early (the SOP's
    review sets the low end, section 6).
 5. **Sterling, before Jan 4: get the Saginaw box's ship date** from Solutions Direct or the order confirmation. If it is
@@ -1249,7 +1250,7 @@ procedures?
 | # | Item | Where it is written (branch `claude/desktop-lpbf-fast-track` unless named) | Who confirms | By when |
 |---:|---|---|---|---|
 | 1 | The LSO's sign-off: Class 1 in operation, first light before the Class 1 check, eyewear, signs, interlock proof | questions in `day0/README.md` §1 and `day0/safety-equipment.md` §5; PR 563 T-L1: "No emission before the LSO's sign-off". **No reply recorded** | Sterling with the LSO | send Mon Dec 21; signed by Jan 12 |
-| 2 | Registration, written SOP with an emergency section, training, authorized-user list (the LSO asked for written alignment and maintenance procedures, `budget-35k/README.md`) | **not written** (only the questions, §5 Q7, and the posting S11) | Sterling and the commissioning lead | draft by Wed Dec 30 for the LSO (with 2-3 weeks of review, estimate, back by Jan 13-20, before S2 in the middle case) |
+| 2 | Registration, written SOP with an emergency section, training, authorized-user list (the LSO asked for written alignment and maintenance procedures, `budget-35k/README.md`) | **drafts on PR 505** (open, Dec 18; none approved): `procedures/06a-operating-sop.md` with its posted emergency section, `06b-service.md`, `06c-training-records.md`, `06d-alignment.md`, `08c-incident-plan.md` and `questions-ehs-lso.md`. The operating SOP leaves commissioning (S1, S2, FT-0) to README §3.11, so **S2's procedure is not written** | Sterling and the commissioning lead | PR 505's drafts to the LSO Mon Dec 21; S2's procedure by Wed Dec 30 (with 2-3 weeks of review, estimate, back by Jan 13-20, before S2 in the middle case) |
 | 3 | The closed box: Saginaw box (E1), door and beam-tube switches (row S5, D4NS-2CF), G9SE-201 chain (row S1), E-stop, key | `day0/safety-equipment.md` §1-§2; `control/README.md` §2. **E1 is a pending order; rows S1 and S5 are Jan 4 lines** | Sterling (orders), the controls lead (wiring) | confirm E1's ship date Dec 21; the box in hand by Wed Jan 20, the switches and chain by Jan 8 |
 | 4 | Chain proof test with the laser off; drop timing with the supply on and emission off (EMOFF), < 500 ms | `control/ftctl/commission.py` `chain_proof_test`; `day0/safety-equipment.md` §2 #6 | the controls lead, witnessed by the LSO | S2 day, before the first EMON |
 | 5 | Eyewear: three Thorlabs LG1 (OD 7+, D LB6 at 1070 nm), worn until the Class 1 check passes; NOTICE sign posted. `day0/safety_kit.py` works at 300 W, the laser planned before Dec 18. At the bought laser's 400 W, LG1 still has OD margin (5.3 needed against 7+), but D LB6 holds the collimated beam only to 98 W, and the full 400 W only from 0.51 m past the focus, against 0.44 m at 300 W (model, [`duck/safety_400.py`](duck/safety_400.py)). So the eyewear is a backup for a leak at the 100-400 W steps, not protection from a direct hit. Give the LSO the 400 W numbers | `day0/safety-equipment.md` §1, §3.1-3.2 (rows S2 and S10: Jan 4 lines) | Sterling | in hand by Jan 11 |
@@ -1301,14 +1302,16 @@ procedures?
    estimate), and the target then needs 87 mm (Ø8) or 99 mm (Ø9) below the lens. With only the Ø6 in hand, lower it
    to h ≈ 100 (0.5 W clipped centered; target 110 mm or more below).
 4. **Send IPG the back-reflection questions with the serial number** ([questions](out/questions-dec19.md)), the day the label is read.
-5. **By Wed Dec 30 (Sterling and the commissioning lead):** draft the S2 SOP from rows 1-15, with:
+5. **By Wed Dec 30 (Sterling and the commissioning lead):** draft S2's procedure from rows 1-15, as an addition to
+   PR 505's drafts (its operating SOP leaves commissioning to README §3.11; its alignment procedure, `06d-alignment.md`,
+   already has the guide-laser and closed-box rules), with:
    - the hold criteria at each power step;
    - the low-power burn check of the beam's position and size (row 9);
    - the window and the slide out for the power steps;
    - the stack and lens losses in the power reading;
    - and who stops the ramp.
 
-   Send it to the LSO (the sign-off questions went Mon Dec 21, row 1). With 2-3 weeks of review (estimate) it comes
+   Send it to the LSO (the sign-off questions and PR 505's drafts went Mon Dec 21, rows 1 and 2). With 2-3 weeks of review (estimate) it comes
    back Jan 13-20, before S2 in the middle case (Mon Jan 25, section 1); with the S1 wall bought early (S2 Tue Jan 19),
    only a two-week review is in time. A Jan 8 draft would come back Jan 22-29. The lens, the stand and ftctl's S2
    mode (rows 7, 8 and 10) follow in a revision.
@@ -1326,7 +1329,7 @@ But S2 as written can't run:
 - and the LSO, the SOP and IPG are all still open.
 
 None needs money beyond about $145. Each row needs a named owner by Mon Dec 21: the collimator read comes the day
-after the laser lands, the stand and lens holder are due Jan 6, and the SOP draft Wed Dec 30.
+after the laser lands, the stand and lens holder are due Jan 6, and S2's procedure Wed Dec 30 (PR 505 has the other procedures in draft).
 
 ## 7. The used Zaber and its hedge
 
@@ -1868,7 +1871,8 @@ from the rules above unless the order said so.
    - **The used Zaber:** its window closes about Jan 28-29: accept it by Fri Jan 8 (Wed Jan 13 at the latest) and
      open any return by Fri Jan 22 (section 7).
    - **What to do:**
-     - Do every check that needs no power on the day each part lands: photos, the label, the optics by eye.
+     - Do every check that needs no power on the day each part lands: photos, the label, the optics by eye. PR 505's
+       draft receiving procedure (`procedures/01-receiving.md`, not merged) lists the checks for each box.
      - Read the O₂ analyzer on room air the day it lands.
      - Ask OCO now whether its 30 days can run from first power, or be extended to mid-February because of the
        break.
@@ -2172,8 +2176,8 @@ Sterling sends these; nobody has contacted anyone. The full list, with every que
    rated 15 A at most, and its label reads 10 A: can the circuit be a 15 A two-pole breaker with an L6-15R? If it
    stays 20 A, will the electrician accept a listed 14 AWG cord set on it? Also tell them the chiller now draws at
    most about 10.2 A, not 17.4 A (sections 1, 5 and 8).
-4. **RMS (the LSO) and EHS:** the laser registration with the sign-off questions, and the powder review, sent Mon
-   Dec 21; the S2 SOP's draft follows by Wed Dec 30 (section 6). When can each answer come, and how long does an
+4. **RMS (the LSO) and EHS:** the laser registration with the sign-off questions and PR 505's procedure drafts, and
+   the powder review, sent Mon Dec 21; S2's procedure follows by Wed Dec 30 (section 6). When can each answer come, and how long does an
    SOP review take (sections 1 and 6)?
 5. **ME Orders office:** is the last day to approve for a Mon Jan 4 placement Wed Dec 23, or any day through Jan 3?
    Can a line be taken off a request after it is approved, if it is bought on the card first? The lines that wait

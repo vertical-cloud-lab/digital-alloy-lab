@@ -38,8 +38,8 @@ matters and which section it comes from.
    receptacle and breaker set the cord: PR 500 books 12/3 cord so the 20 A breaker protects it, and no C13 cord is
    that heavy (sections 1, 5 and 8).
 6. **RMS (the Laser Safety Officer) and EHS:**
-   - If the laser registration and the aluminum powder review are sent Dec 21, and the S2 SOP's draft follows by Wed
-     Dec 30 (section 6), when can each answer come? How long does an SOP review take?
+   - If the laser registration with PR 505's procedure drafts and the aluminum powder review are sent Dec 21, and
+     S2's procedure follows by Wed Dec 30 (section 6), when can each answer come? How long does an SOP review take?
    - Does anyone review over the break?
 
    *Why:* nothing in `day0/` has been sent. The float is 3-9 working days, and −1 to 5 if the S1 batch comes early;
