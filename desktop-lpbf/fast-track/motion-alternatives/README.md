@@ -431,8 +431,9 @@ full answer is in [`byu-recoater/README.md`](byu-recoater/README.md).
   after them as the upgrade in place of the $3,004 X-LSM150B (route B). Build and test it in January instead
   (route C) only if about $930 of the cap is cleared by Mon Dec 21. On route C, return the Zaber only if the BYU
   stage passes T1, T1b, T2 and T3 by Tue Jan 19; Sterling decides on Wed Jan 20. Either way, run T0 and T1 on the Zaber
-  when it lands: that is its acceptance test before the window closes about Jan 29. If it fails, it goes back, and
-  the BYU stage is built in January after all, paid for by the refund.
+  the day its X-USBDC lands, by Wed Jan 13 at the latest: that is its acceptance test, and any return is opened by
+  Fri Jan 22, a week before the window closes about Jan 29. If it fails, it goes back, and the BYU stage is built in
+  January after all, paid for by the refund.
 - **The design:**
   - Guide: two MGN12 rails on a vertical 416 stainless plate behind the bed.
   - Screw: an SFU1610 (10 mm lead).
@@ -442,7 +443,8 @@ full answer is in [`byu-recoater/README.md`](byu-recoater/README.md).
     (model; first estimated at 8-10 N). A hard hit then peaks at 8-15 N, inside the 20 N limit, if the return also
     runs at 40 mm/s (22-40 N at ftctl's 104 mm/s; upper bounds). Whether it comes back to the same height isn't
     modeled (T1b measures it), and nothing detects a release: the motor then feels no load, so the CL42T's alarm
-    doesn't trip. A sensor at the seat would catch it; none is drawn.
+    doesn't trip. A third inductive sensor that sees a flag on the arm at the left park would catch it; it isn't
+    drawn.
   - The hopper's vibration motor will open the breakaway at every dose (model: 19-36 N turning at 133-183 Hz against
     2.4-3.6 N held at the motor). T1b checks whether it comes back to the same height after a dose, on the bench on
     Jan 8 and on the stage on Jan 13; if not, the arm gets bolted down, a redesign.
