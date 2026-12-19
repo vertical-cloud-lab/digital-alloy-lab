@@ -19,7 +19,7 @@ marks, and decide whether the BYU stage replaces the X-LSM150B upgrade.
 | T1b (stiffness only) | How far does the blade give under load? | Zaber | with T0 | Josh, Audrey | 15 min |
 | Seal check | Does the shaft seal leak? | seal housing on a pot | Tue Jan 12 | Ronnie | 1 h |
 | T0 again, T1 | the same | BYU (made Jan 6-11, assembled Tue Jan 12) | Wed Jan 13 | Ronnie, with one of Jacob, Carl or Gage | 5.5 h (two runs) |
-| T1b | Does the breakaway let go only in a crash, and come back to the same height? | BYU | Wed Jan 13, after T1 | the same | 45 min |
+| T1b | Does the breakaway let go only in a crash, and come back to the same height, also after each dose? | BYU | Wed Jan 13, after T1 | the same | 1 h |
 | T2 | Does it keep working in powder? | BYU | Thu Jan 14 - Fri Jan 15 | Ronnie, with the same helper | 6 h over 2 sessions |
 | T1 again | Did powder change the blade height? | BYU | Fri Jan 15 | Ronnie, with the same helper | 2.5 h |
 | T3 | Does the module slow the purge or let O2 and water in? | FT-1's box with BYU (run A: FT-0's purge on Jan 13) | Tue Jan 19, when the recoater goes into FT-1 | Chris, Josh | half a day |
@@ -153,6 +153,10 @@ blade's stiffness on each stage. Model ([`../out/requirements.md`](../out/requir
   twist sets it. R10's crash limit is 20 N;
 - the magnets hold the arm against tipping forward up to 3.3-3.6 N pulled down at the blade (an estimated 46 N of
   pull at the 0.5 mm gap, 13.5 mm behind the front balls, against the hopper's weight 86 mm in front);
+- **the hopper's vibration motor opens the seat at every dose** ([`../out/seat_statics.md`](../out/seat_statics.md)):
+  its unbalance turns 19-36 N at 133-183 Hz, the seat holds 2.4-3.6 N at the motor, and the arm and hopper on the
+  seat have modes in that band, so nothing isolates it. Since the vibrator stops before the plate, what matters is
+  whether the seat comes back to the same height after each dose. The dosing run below measures that;
 - about 12 µm/N at the blade for the BYU T3 arm and 10 µm/N for the Ø40's: CalculiX on the arm held at the balls,
   plus about 3 µm/N for the seat's contacts (Hertz; [`../out/arm_fe.md`](../out/arm_fe.md)). On the Zaber, 16.8 and
   11.0 µm/N for the hopper on its upright with the carriage taken rigid (bed-recoater FE), plus the carriage's own,
@@ -173,8 +177,12 @@ drawn, as they will be in FT-1: at 2.5-4 N of release, either can pull the arm o
       again. Check `stiffness`, trial 1-4, `load_n` 0, 0.98, 1.96, 0. On the Zaber, stop here.
 - [ ] **Vibration (BYU):** read once (kind `before`). Run the vibration motor for 30 s at its dosing voltage, as in a
       dose, stop it, wait 5 s, read once (`after`). 5 times (check `vibration`, trial 1-5). Listen and feel for the
-      seat chattering while it runs, and note it. A seat that chatters re-seats at every dose, so its re-seat scatter
-      joins every stroke's.
+      seat chattering while it runs, and note it (the model says it will). This is the worst case: a dose is 0.15 s.
+- [ ] **Dosing run (BYU):** wedge the 100 g weight in the hopper with a PTFE block so it can't rattle. At the Pico
+      prompt: `t1p byu-dose C 40 104 dose`. That is T1 at point C (master reads before and after, 20 stop-and-read
+      strokes), with the vibrator's 0.15 s dose at the left park before each stroke and braked during the move out,
+      as in FT-1 (`config.py` DOSE_S). Row in `runs.csv` (run `byu-dose`, test `T1b`); copy `t1_byu-dose.csv` into
+      `data/t1_blade.csv`.
 - [ ] **Tip (BYU):** retract the tip and swing the indicator clear. Hook the force gauge on the wire loop and pull
       straight down, slowly, until the back ball lifts off its pins (watch the gap against a light). Note the force
       and let the arm back down gently. 3 times (check `tip`, `load_n`). The tip force also gives the magnets'
@@ -191,16 +199,22 @@ drawn, as they will be in FT-1: at 2.5-4 N of release, either can pull the arm o
       limit; model 2.5-4.2 N);
 - [ ] tipping forward takes at least 2 N pulled down at the blade;
 - [ ] each 30 s of vibration moves the blade by at most 5 µm (T1's stroke mark);
+- [ ] the dosing run passes T1's marks at C: sigma ≤ 1.5 µm, every stroke within ±5 µm of the mean, the last five
+      within 2 µm of the first five (`analyze.py` reports it under T1b and gates the decision on it);
 - [ ] every re-seat within ±5 µm of the re-seats' mean.
 - Recorded, not a mark: the stiffness at the blade on each stage, flagged over 25 µm/N. Above that, FT-1's
   predicted scatter passes the top of the budget (`analyze.py` reports it).
 
-**Time:** 45 min on the BYU stage, 15 min on the Zaber (estimate).
+**Time:** 1 h on the BYU stage with the dosing run, 15 min on the Zaber (estimate).
 **If it fails:** thinner 304 shims under the magnets close the gap and raise the pull. That raises the tipping
 margin a lot and the release along x only a little (model). Change them and rerun T1b (15 min). A release under 2 N,
-or a seat that moves under the vibration, needs a larger seat: a 14 mm radius gives 3.4-5.3 N, or 5.3-8.9 N with the
-magnets at full pull (model). That is a new foot (MK-46) and mount block, about 2-3 h of
-shop time. A re-seat out of the mark: clean the balls and pins, check the pins are pressed home, rerun.
+needs a larger seat: a 14 mm radius gives 3.4-5.3 N, or 5.3-8.9 N with the magnets at full pull (model). That is a
+new foot (MK-46) and mount block, about 2-3 h of shop time. A re-seat out of the mark: clean the balls and pins, check
+the pins are pressed home, rerun. **A dosing run out of T1's marks** can't be fixed by pull or seat size (model: even
+300 N holds only 5.6-11 N at the motor). Try the vibrator at a lower voltage, if the hopper still doses (its force
+falls with the speed squared). Otherwise bolt the foot down (M4 screws up through the magnets' stud holes into the foot,
+tapped for them) and give up the breakaway: a hard hit then peaks at about 36 N, but the motor pushes on until the CL42T's position-error alarm
+trips, so that limit must be set tight and tested. Either way it's a redesign, so keep the Zaber.
 
 ## T2: endurance in powder (BYU stage only)
 

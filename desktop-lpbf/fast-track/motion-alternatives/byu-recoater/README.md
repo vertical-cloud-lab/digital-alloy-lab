@@ -12,18 +12,18 @@ the tests turn the estimates into measurements.
 
 **Zaber now and custom later.** Keep the used Zaber for first coupons, and build the BYU stage after them as the
 upgrade in place of the base plan's $3,004 X-LSM150B (route B in [Cost](#cost-and-the-35000-cap)). The January
-bake-off below (route C) doesn't fit under the cap. It would need about $950 of room by Mon Dec 21; the remedies
-here find about $600, and the other $350 or so would have to come out of the base plan's now list. If Sterling finds that room,
+bake-off below (route C) doesn't fit under the cap. It would need about $930 of room by Mon Dec 21; the remedies
+here find about $600, and the other $330 or so would have to come out of the base plan's now list. If Sterling finds that room,
 the Zaber goes back only if the BYU stage passes T1, T1b, T2 and T3 by Tue Jan 19, and he decides on Wed Jan 20.
 
 - **The money doesn't work the way the brief expected:**
-  - The BYU parts come to $1,571 with tax and shipping. A Zaber return brings back only $873-1,172, because the
+  - The BYU parts come to $1,561 with tax and shipping. A Zaber return brings back only $873-1,172, because the
     import fee and the return shipping stay spent.
   - The base plan itself has only $787 of headroom today (base branch 0605bf17, Dec 19).
-  - So holding both through January is $940 over the cap, and stays over if the BYU stage fails. A pass and a
-    return leave between $67 over and $232 under, not about $1,300 of headroom.
+  - So holding both through January is $930 over the cap, and stays over if the BYU stage fails. A pass and a
+    return leave between $56 over and $243 under, not about $1,300 of headroom.
   - The remedies (venting the pocket instead of the purge branch, the shop's 6061 and screws, a beam coupling, ME
-    Orders) find about $600, mostly estimates. That still leaves January $338 over.
+    Orders) find about $600, mostly estimates. That still leaves January $329 over.
 - **Over the whole machine, both BYU routes beat the base plan,** because the stage replaces the later X-LSM150B:
   - route B saves about $1,100 and leaves January's cap alone;
   - route C saves $1,900-2,200, if it passes.
@@ -35,7 +35,7 @@ the Zaber goes back only if the BYU stage passes T1, T1b, T2 and T3 by Tue Jan 1
     and the BYU stage 0.4-1.3 µm, against the 1.5 µm mark ([`out/requirements.md`](out/requirements.md) §1). So
     the Zaber could fail.
   - If it does, it goes back, and the BYU stage is built in January on route C's dates with the refund paying for
-    it. That lands at the cap ($67 over to $232 under before remedies), so take the venting or the shop's 6061 as
+    it. That lands at the cap ($56 over to $243 under before remedies), so take the venting or the shop's 6061 as
     well.
   - Order the BYU parts the day T1 fails. If the stock lands by Jan 6, the shop dates hold; first coupons wait for
     the BYU stage.
@@ -51,8 +51,13 @@ the Zaber goes back only if the BYU stage passes T1, T1b, T2 and T3 by Tue Jan 1
     runs on both, and T1b measures each arm's stiffness.
 - **Its crash breakaway lets go lower than first drawn:** 2.5-4 N along x at the blade, not 8-10 N
   ([`out/seat_statics.md`](out/seat_statics.md), model). That protects the stage with room to spare, and while
-  spreading the seat still holds about 5 times the powder's drag. T1b checks that it holds under the hopper's
-  vibration; a larger seat is the fix if it doesn't.
+  spreading the seat still holds about 5 times the powder's drag.
+- **But the hopper's vibration motor will knock it loose at every dose** (same file, model). The motor's unbalance
+  turns 19-36 N at 133-183 Hz; the seat holds 2.4-3.6 N at the motor, and the arm on its seat has modes in that band,
+  so nothing isolates it. More magnet pull or a bigger seat can't close that gap. The vibrator stops before the
+  plate, so this costs precision only if the seat doesn't come back to the same height after each dose. T1b's new
+  dosing run (T1 at point C with a dose before each stroke) measures exactly that. If it fails, the arm gets bolted
+  down and the breakaway goes, which is a redesign: one more reason not to bet January on the BYU stage.
 - **It does what the used Zaber can't:**
   - 40 mm/s spreading, where the used Zaber tops out at 26 mm/s;
   - a closed loop: the CL42T's encoder reads 2.5 µm a count, and the X-LSM150A has no encoder;
@@ -72,7 +77,8 @@ the Zaber goes back only if the BYU stage passes T1, T1b, T2 and T3 by Tue Jan 1
   - Returning the Zaber before the tests would bet the first coupons on an unproven stage.
 - **Why route B, not route C:**
   - Route C is over the cap even with every remedy.
-  - January's shop and people are already busy with FT-1. Route C fits about 35 h of making and 21 h of tests into
+  - The breakaway's response to the vibrator is unknown until T1b on Jan 13, a week before the decision.
+  - January's shop and people are already busy with FT-1. Route C fits about 35 h of making and 21.5 h of tests into
     the gaps; route B does the same work after first coupons.
   - First coupons were already planned on the used Zaber ([the PR's answer](../README.md#the-answer)), and its
     section 1 accepts slower spreading for them, so route B changes nothing there.
@@ -87,7 +93,7 @@ From [`tests/README.md`](tests/README.md), which has the steps as a checklist. E
 |---|---|
 | T0, indicator floor | sigma ≤ 0.5 µm; for an indicator with 1 µm counts, all 20 readings on two adjacent digits |
 | T1, blade-height repeatability: 20 strokes at each of L, C, R (x = -45, 0, +45) and both ends of the cord | at every point: sigma ≤ 1.5 µm; every stroke within ±5 µm of the point's mean (goal ±3 µm); the last five strokes' mean within 2 µm of the first five's. Straightness is recorded and flagged over 30 µm, not gated |
-| T1b, the arm and the breakaway (BYU; the stiffness on both) | release along ±x between 2 and 20 N at the blade (model 2.5-4.2); tipping forward takes ≥ 2 N pulled down at the blade; 30 s of the hopper's vibration moves the blade ≤ 5 µm; every re-seat (after a release, or set back by hand) within ±5 µm of their mean. The blade's stiffness is recorded and flagged over 25 µm/N (model about 12 for the BYU T3 arm) |
+| T1b, the arm and the breakaway (BYU; the stiffness on both) | release along ±x between 2 and 20 N at the blade (model 2.5-4.2); tipping forward takes ≥ 2 N pulled down at the blade; 30 s of the hopper's vibration moves the blade ≤ 5 µm; every re-seat (after a release, or set back by hand) within ±5 µm of their mean; the dosing run (T1 at point C, a dose at the left park before each stroke) passes T1's marks. The blade's stiffness is recorded and flagged over 25 µm/N (model about 12 for the BYU T3 arm) |
 | T2, 3,000 strokes in AlSi10Mg (or the surrogate) | no CL42T alarm; every home edge within ±0.05 mm of the first homing; the spread current's median over the last 100 strokes ≤ 1.2 times the first 100's; then T1 passes again, with each point's height moved ≤ 5 µm |
 | T3, the box with the module (B) against FT-0's purge (A) | to 1000 ppm O₂: ≤ A + 1 min and ≤ 1.3 A; idle floor ≤ A + 50 ppm and < 500 ppm; O₂ rise in a 30 min hold ≤ 1.5 times A's; water at the end of the purge no higher than A's within the sensor's resolution |
 | Seal check (proposed) | the turning shaft's seal leaks ≤ 0.02 mbar·L/s more than a blank flange |
@@ -138,7 +144,8 @@ check: [`out/fit_check.md`](out/fit_check.md).
     x-slots elsewhere, so what bow is left goes sideways, not up and down
     ([`out/review_calcs.md`](out/review_calcs.md) F1/F2).
 - **Carriage MK-43:** one 6061 piece. Its top carries a magnetic kinematic seat:
-  - three 440C balls in the arm's foot sit in three pairs of pins;
+  - three 440C balls in the arm's foot sit in three pairs of hardened 52100 pins (416 pins would dent: 1.9 GPa of
+    contact pressure at rest, [`out/seat_statics.md`](out/seat_statics.md));
   - two pot magnets hold it down, with 304 shims to set their gap;
   - along x the arm lets go at about 2.5-4 N at the blade ([`out/seat_statics.md`](out/seat_statics.md), model).
     The blade is 91.5 mm in front of an 11 mm seat, so the twist sets the release more than the magnets do.
@@ -198,7 +205,8 @@ check: [`out/fit_check.md`](out/fit_check.md).
 If the Zaber stays, the Ø40 hole gets the blank flange and the Ø12 hole a plug.
 
 **Inside the box:**
-- 6061, 416, 304, 316, 430 and 440C, plus the 303 housing and the 420 shaft where the drive comes through the wall;
+- 6061, 416, 304, 316, 430 and 440C, the seat's 52100 pins, plus the 303 housing and the 420 shaft where the drive
+  comes through the wall;
 - NdFeB magnets in plated steel cups;
 - FKM, PTFE, PFPE grease;
 - as bought, also the MGN12H's end caps, the ball nut's parts and the PVC cordset jackets (the `later` lines).
@@ -254,7 +262,7 @@ The reads are in [`reads/`](reads/). With 7.45 % tax on the card:
 
 | phase | what | total |
 |---|---|---:|
-| now | the January build: 27 lines | **$1,571** |
+| now | the January build: 27 lines | **$1,561** |
 | tool | the indicator kit for T0-T2 (lean: iGaging 35-A67-25 on the shop's stand, a current sensor, a humidity sensor) | $155 lean, $547 with the Mitutoyo set |
 | fallback | the SFU1204 kit, only if the SFU1610 hasn't shipped by Wed Dec 23 | $67 |
 | later | the box version's upgrades (full-metal sensors, Krytox LVP, a stainless braid, a thermocouple; THK guides and PTFE cordsets need quotes) | $444 so far |
@@ -268,10 +276,10 @@ the 6061 bar ($121), the bearings ($88) and the 303 housing bar ($85 with shippi
 |---|---:|---:|
 | Today, base branch: the Zaber bought | $34,213 | $787 |
 | The Zaber only, with the indicator for its T0 and T1 | $34,342 | $658 |
-| January, both held | $35,940 | **-$940** |
-| January, both held, with every remedy | $35,338 | **-$338** |
-| The BYU stage passes and the Zaber goes back | $34,768-35,067 | $232 to -$67 |
-| The BYU stage fails and the Zaber stays | $35,940 | **-$940** |
+| January, both held | $35,930 | **-$930** |
+| January, both held, with every remedy | $35,329 | **-$329** |
+| The BYU stage passes and the Zaber goes back | $34,757-35,056 | $243 to -$56 |
+| The BYU stage fails and the Zaber stays | $35,930 | **-$930** |
 
 **Remedies for the overlap** (Sterling's choice; none is in `bom.csv`):
 - vent the pocket instead of sweeping it, $220. The model gives 3.9 min to 1000 ppm, right at T3's limit;
@@ -279,18 +287,18 @@ the 6061 bar ($121), the bearings ($88) and the 303 housing bar ($85 with shippi
 - a one-piece all-metal beam coupling instead of the bellows, about $109;
 - SMT's all-440C bearings, $35;
 - 3/8 in. 416 with the plate redrawn at 9 mm, $24;
-- the non-stock parts through ME Orders on Jan 4, $41 of tax.
+- the non-stock parts through ME Orders on Jan 4, $40 of tax.
 
-Together that is about $600, against the $940 needed.
+Together that is about $600, against the $930 needed.
 
 **The whole machine, now plus later, against the base plan (A):**
 
 | route | now | later | against A |
 |---|---:|---:|---:|
 | A. The Zaber kept, the X-LSM150B later (the base plan) | $34,342 | $25,346 | $0 |
-| B. The Zaber kept, the BYU stage after first coupons in place of the X-LSM150B | $34,342 | $24,248 | **-$1,098** |
-| C. The BYU stage in January passes, the Zaber goes back | $34,768-35,067 | $22,755 | **-$1,867 to -$2,166** |
-| D. The BYU stage in January fails, the X-LSM150B later | $35,940 | $25,346 | +$1,598 |
+| B. The Zaber kept, the BYU stage after first coupons in place of the X-LSM150B | $34,342 | $24,239 | **-$1,108** |
+| C. The BYU stage in January passes, the Zaber goes back | $34,757-35,056 | $22,755 | **-$1,877 to -$2,176** |
+| D. The BYU stage in January fails, the X-LSM150B later | $35,930 | $25,346 | +$1,588 |
 
 D's parts aren't wasted: a stage that fails a January test can be fixed and become B's later upgrade. Every
 scenario, with the refund and tax arithmetic, is in [`out/cost.md`](out/cost.md).
@@ -308,9 +316,13 @@ scenario, with the refund and tax arithmetic, is in [`out/cost.md`](out/cost.md)
     at the blade, about 5 times the powder's 0.4 N of drag, and the hopper's vibration motor shakes it.
   - It tips forward at 3.3 N pulled down at the blade, from an estimated 46 N of pull at the 0.5 mm gap (K&J rates
     each magnet 54 N on thick steel with no gap). Its contacts add about 3 µm/N at the blade (Hertz).
-  - The vibration motor's force isn't published. If it lifts the seat at every dose, the seat re-seats every layer
-    and its re-seat scatter joins every stroke's, which the precision budget doesn't count.
-  - T1b measures all of it. If the seat slips, a 14 mm seat radius on a larger foot gives 3.4-5.3 N, or 5.3-8.9 N with
+  - The hopper's vibration motor will open it at every dose (model: 19-36 N turning at 133-183 Hz against
+    2.4-3.6 N held at the motor, with the arm's modes in that band). The seat then re-seats every layer, and its
+    re-seat scatter joins every stroke's, which the precision budget doesn't count. The chatter also hammers the
+    contacts; the pins are now hardened 52100 for that. T1b's dosing run and T2's dosing strokes measure both. If the
+    dosing run fails, the fixes are a slower vibrator (if the hopper still doses) or a bolted arm, whose crash force
+    then rests on the CL42T's position-error alarm.
+  - T1b measures all of it. If the seat slips while spreading, a 14 mm seat radius on a larger foot gives 3.4-5.3 N, or 5.3-8.9 N with
     the magnets at full pull (model): a new foot and mount block, about 2-3 h in the shop.
 - **The screw kit's journals are unknown** until it arrives. The CAD adapts (`SCREW_EXTRA`), but the drawings of
   MK-40, MK-42b and MK-42d wait for the measurement.
@@ -349,7 +361,7 @@ scenario, with the refund and tax arithmetic, is in [`out/cost.md`](out/cost.md)
 | [`cad/byu_recoater.py`](cad/byu_recoater.py) | the module (CadQuery 2.8): `python byu_recoater.py` writes `cad/step/` |
 | [`cad/fit_check.py`](cad/fit_check.py), [`out/fit_check*.md`](out/fit_check.md) | the fit check in FT-1's model (both beds; `sfu1204`; `BYU_SCREW_EXTRA`) |
 | [`fe/arm_fe.py`](fe/arm_fe.py), [`out/arm_fe.md`](out/arm_fe.md) | CalculiX on the BYU arm and hopper by the base FE's method: the lift at the blade per newton, and the 50 N hit with the seat jammed (gmsh and ccx; about 2 min a bed) |
-| [`fe/seat_statics.py`](fe/seat_statics.py), [`out/seat_statics.md`](out/seat_statics.md) | the breakaway seat's six contacts: the release along x, the tip and the lift at the blade, without friction and with it (numpy and scipy) |
+| [`fe/seat_statics.py`](fe/seat_statics.py), [`out/seat_statics.md`](out/seat_statics.md) | the breakaway seat's six contacts: the release along x, the tip and the lift at the blade, without friction and with it; the hopper's vibration motor against the seat (statics, and the arm as a rigid body on the contacts' Hertz stiffness); the pins' contact pressure (numpy and scipy) |
 | [`cad/drawings.py`](cad/drawings.py), [`cad/drawings/`](cad/drawings/README.md) | the made parts: DXF profiles, STEP solids, an index |
 | [`cad/render.py`](cad/render.py), `out/render_*.png`, `out/drawings_*.png` | renders and drawing sheets |
 | [`argon-review.md`](argon-review.md), [`review_calcs.py`](review_calcs.py), [`purge_model.py`](purge_model.py) | the dry-argon and powder review and its arithmetic |

@@ -41,7 +41,7 @@ import blade_fe as F  # noqa: E402  the base FE: hopper geometry, materials, ele
 import byu_recoater as B  # noqa: E402  the BYU CAD's constants (no geometry is built here)
 
 BALL_R_FIX = 2.0        # mm, the footprint of each bonded ball held fixed
-E_STEEL, NU_STEEL = 200e3, 0.30   # MPa: 440C balls on hardened 416 pins (Hertz)
+E_STEEL, NU_STEEL = 200e3, 0.30   # MPa: 440C balls on hardened steel pins (Hertz)
 MAG_PULL_N = 46.0       # N, the two pot magnets at the 0.5 mm gap (estimate; K&J rates 54 N each at contact)
 BASE_RESULT = {"t3": 16.76518230193906, "d40": None}   # µm/N mean lift, base FE (blade_t3.json; d40 read below)
 

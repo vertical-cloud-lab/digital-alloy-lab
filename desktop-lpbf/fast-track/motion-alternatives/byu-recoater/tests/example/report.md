@@ -72,6 +72,14 @@ Pass: sigma <= 0.5 um, or, for a 1 um indicator, every read on two adjacent digi
 - Straightness (point C against the line through L and R): +4.3 um. Recorded, not a mark.
 - Roll check: blade end E2 minus E1, +12.0 um (master-referenced). Recorded.
 
+### byu, run SYN-byu-dose (40/104 mm/s; floor 0.50 um)
+
+| point | n | height | sigma | sigma, floor removed | range | max dev | last 5 - first 5 | master drift | sigma <= 1.5 | all within +-5 | goal +-3 | drift <= 2 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---|---|---|---|
+| C | 20 | -16.4 | 1.00 | 0.86 | 4.0 | 2.4 | +0.0 | 0.0 | PASS | PASS | met | PASS |
+
+- **Run verdict: PASS** (every point's sigma, deviation and drift marks). Height is the target's mean minus the master's (the raw mean where no master was read), in um.
+
 ## T1b: the arm and the breakaway
 
 | stage | run | stiffness at the blade (um/N) | release along x (N) | tip (N) | vibration move (um) | re-seats: n, max dev, sigma (um) | release 2-20 N | tip >= 2 N | vibration <= 5 um | re-seat <= +-5 um |
@@ -80,6 +88,9 @@ Pass: sigma <= 0.5 um, or, for a 1 um indicator, every read on two adjacent digi
 | byu | SYN-byu-t1b | 12.5 | 2.9-3.8 (10 pulls) | 3.1 | -1.0 to +2.0 (5 runs) | 10, 4.3, 2.16 | PASS | PASS | PASS | PASS |
 
 - Stiffness is recorded, not a mark: flagged above 25 um/N. Model: about 12 um/N for the BYU T3 arm and 10 for the Ø40's (out/arm_fe.md, with the seat); 16.8 and 11.0 for the hopper on the Zaber's upright with its carriage rigid (bed-recoater FE). The Zaber runs the stiffness check only.
+
+**Dosing run** (T1 at point C with the vibrator's dose at the left park before each stroke, as in FT-1; the seat opens at every dose (model, out/seat_statics.md), so this measures how it comes back): T1's marks apply.
+- SYN-byu-dose, point C: sigma 1.00 um, max dev 2.4 um, drift +0.0 um: PASS
 
 ## T2: endurance in powder (BYU stage)
 
@@ -144,6 +155,7 @@ Pass: sigma <= 0.5 um, or, for a 1 um indicator, every read on two adjacent digi
 | T0 indicator floor | PASS | (same indicator) |
 | T1 blade height, clean | PASS | PASS |
 | T1b arm and breakaway (release, tip, vibration, re-seat) | PASS | stiffness only |
+| T1b dosing run: T1's marks at C with a dose before each stroke | PASS | - |
 | T2 endurance in powder | PASS | not run (no powder on the Zaber) |
 | T1 again after T2, heights moved <= 5 um | PASS | - |
 | T3 purge, idle floor, hold, water (B against A) | **FAIL** | PASS |

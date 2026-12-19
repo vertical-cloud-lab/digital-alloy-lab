@@ -570,6 +570,16 @@ def main(argv):
               "with its carriage rigid (bed-recoater FE). The Zaber runs the stiffness check only." % T1B_STIFF_FLAG]
     else:
         L += ["No T1b data yet."]
+    drs = [(r, d) for (st, r), d in t1.items() if st == "byu" and "dose" in r]
+    L += ["", "**Dosing run** (T1 at point C with the vibrator's dose at the left park before each stroke, as in FT-1; "
+          "the seat opens at every dose (model, out/seat_statics.md), so this measures how it comes back): "
+          "T1's marks apply."]
+    for r, d in drs:
+        for pt, q in d["points"].items():
+            L += ["- %s, point %s: sigma %.2f um, max dev %.1f um, drift %+.1f um: %s" % (
+                r, pt, q["sigma"], q["maxdev"], q["drift"], pf(q["ok_sigma"] and q["ok_dev"] and q["ok_drift"]))]
+    if not drs:
+        L += ["- not run yet."]
     L += [""]
 
     sh = t1_shifts(t1, runs)
@@ -629,7 +639,9 @@ def main(argv):
     L += [""]
 
     # the decision sheet
-    byu_t1 = [d["ok"] for (s, r), d in t1.items() if s == "byu" and not runs.get(r, {}).get("baseline")]
+    dose = lambda r: "dose" in r            # T1b's dosing run: T1 at C with a dose before each stroke (byu-dose)
+    byu_t1 = [d["ok"] for (s, r), d in t1.items() if s == "byu" and not runs.get(r, {}).get("baseline") and not dose(r)]
+    byu_dose = [d["ok"] for (s, r), d in t1.items() if s == "byu" and dose(r)]
     zab_t1 = [d["ok"] for (s, r), d in t1.items() if s == "zaber"]
     byu_t2 = [d for d in t2 if d["stage"] == "byu"]
     t2_ok = bool(byu_t2) and all(d["ok_done"] and d["ok_alarm"] and d["ok_edge"] and d["ok_rise"] for d in byu_t2)
@@ -640,7 +652,7 @@ def main(argv):
     seal_ok = all(r["ok"] for r in seal if r["ok"] is not None) if seal else None
     b1b = [d for d in t1b if d["stage"] == "byu"]
     t1b_ok = bool(b1b) and all(d["ok"] for d in b1b)
-    verdict = bool(byu_t1) and all(byu_t1) and t1b_ok and t2_ok and rep_ok and t3_ok
+    verdict = bool(byu_t1) and all(byu_t1) and t1b_ok and bool(byu_dose) and all(byu_dose) and t2_ok and rep_ok and t3_ok
     yn = lambda v: "not run" if v is None else pf(v)
     L += ["## Decision sheet", "",
           "| test | BYU stage | Zaber X-LSM150A |", "|---|---|---|",
@@ -648,6 +660,8 @@ def main(argv):
           "| T1 blade height, clean | %s | %s |" % (yn(all(byu_t1) if byu_t1 else None), yn(all(zab_t1) if zab_t1 else None)),
           "| T1b arm and breakaway (release, tip, vibration, re-seat) | %s | stiffness only |" % yn(
               t1b_ok if b1b else None),
+          "| T1b dosing run: T1's marks at C with a dose before each stroke | %s | - |" % yn(
+              all(byu_dose) if byu_dose else None),
           "| T2 endurance in powder | %s | not run (no powder on the Zaber) |" % yn(t2_ok if byu_t2 else None),
           "| T1 again after T2, heights moved <= %g um | %s | - |" % (T2_SHIFT, yn(rep_ok if sh else None)),
           "| T3 purge, idle floor, hold, water (B against A) | %s | %s |" % (

@@ -4,7 +4,7 @@ A draft for the people named to confirm, built on the base branch's shop plan
 ([`shop/break-plan.md`](../../shop/break-plan.md), scenario C, expected hours). Nothing here is booked or ordered.
 The machine hours are this plan's estimates (expected; low about 0.6 times, high about 1.5 times).
 
-**These dates are route C, the January bake-off** ([README](README.md#recommendation)). It runs only if about $950 of
+**These dates are route C, the January bake-off** ([README](README.md#recommendation)). It runs only if about $930 of
 the cap is cleared by Mon Dec 21 ([`out/cost.md`](out/cost.md)). On route B, the default, only the Zaber's own T0 and
 T1 stay in December and January. The BYU build follows the same sequence after first coupons (about Jan 28 on), with
 the parts ordered through ME Orders.
@@ -21,7 +21,7 @@ the parts ordered through ME Orders.
 | Tue Dec 29 - Wed Dec 30 | The Zaber lands: photos, serial number, box kept; T0 and its T1 at 26/26 mm/s if the indicator, the 48 V supply (C5) and the X-USBDC are in; otherwise Mon-Tue Jan 4-5 | Josh, Audrey |
 | Wed Jan 6 - Mon Jan 11 | Made parts in 117 EB, in the hours the shop plan leaves free (below) | one of Jacob, Carl or Gage (the plan's open slot); Ronnie on Fri Jan 8 |
 | Tue Jan 12 | Bench (rails cut, covers bent, wipers and lips cut), the seal check on a pot, assembly | Ronnie and the helper |
-| Wed Jan 13 | Alignment and PFPE; T0 again; T1 on the BYU stage, `byu-40` and `byu-26`; T1b (45 min) | Ronnie and the helper |
+| Wed Jan 13 | Alignment and PFPE; T0 again; T1 on the BYU stage, `byu-40` and `byu-26`; T1b with its dosing run (1 h) | Ronnie and the helper |
 | Thu Jan 14 - Fri Jan 15 | T2, 3,000 strokes in two sessions (AlSi10Mg if EHS has cleared it, else the surrogate); T1 after T2 on Friday | Ronnie and the helper |
 | Mon Jan 18 | MLK Day, a BYU holiday (to confirm) | - |
 | Tue Jan 19 | T3: the module goes into FT-1's box as its recoater (the two left-wall holes drilled), and its purge is logged against FT-0's of Jan 13 (run A) | Chris, Josh |
@@ -61,7 +61,7 @@ and caps each at 7 h a day (5.5 h on Tuesdays). The recoater uses only what is l
 | **Bench** | | | **10.3** | |
 | CAM (before the shop opens) | remote | | 6.0 | Dec 28 - Jan 5 |
 
-That is about 35 h of people's time before the tests and about 21 h of tests (T0 1 h, T1 5 h, T1b 0.75 h, T2 6 h,
+That is about 35 h of people's time before the tests and about 21.5 h of tests (T0 1 h, T1 5 h, T1b 1 h, T2 6 h,
 T1 again 2.5 h, T3 4 h, seal check 1 h, decision 1 h). The base plan's assembly days are untouched: the recoater's machine
 hours sit in the gaps, and its people are the plan's open slot and Ronnie's free days (Jan 8, Jan 12-15).
 

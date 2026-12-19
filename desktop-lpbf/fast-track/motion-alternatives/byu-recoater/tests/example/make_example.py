@@ -49,6 +49,7 @@ def main():
         ["SYN-T2", "T2", "byu", "2027-01-13", 40, 104, "", "", 520, "", 21.0, 21.9, "XX", SYN + ": surrogate"],
         ["SYN-zaber-t1b", "T1b", "zaber", "2026-12-30", "", "", "1 um indicator #1", 1, 520, "", 21.9, 22.0, "XX", SYN],
         ["SYN-byu-t1b", "T1b", "byu", "2027-01-12", "", "", "1 um indicator #1", 1, 520, "", 21.8, 21.9, "XX", SYN],
+        ["SYN-byu-dose", "T1b", "byu", "2027-01-12", 40, 104, "1 um indicator #1", 1, 520, "", 21.9, 22.0, "XX", SYN],
     ])
 
     # T0: a still gauge block, 20 lift-and-drop reads, 0.45 um of noise, shown to 1 um
@@ -79,6 +80,20 @@ def main():
                 rows.append(["T1", stage, run, p, "master", 20, int(round(master - zero + 0.4 + rng.normal(0, 0.3))),
                              "", clock(t + 30), "XX", SYN])
             t += 300
+    # T1b's dosing run: T1 at C with a dose before each stroke; the seat's re-seat adds scatter (its own stream, so
+    # the rows above don't change)
+    rd, t, zero = np.random.default_rng(20261220), 0, 17.0
+    for k in range(3):
+        rows.append(["T1", "byu", "SYN-byu-dose", "C", "master", 0, int(round(25.0 - zero + rd.normal(0, 0.3))), "",
+                     clock(t, "14:00:00"), "XX", SYN])
+    for k in range(1, 21):
+        t += 27
+        r = heights["byu"]["C"] - zero + rd.normal(0, 1.3)
+        rows.append(["T1", "byu", "SYN-byu-dose", "C", "target", k, int(round(r)), "69.9500", clock(t, "14:00:00"), "XX",
+                     SYN + "; 40/104 mm/s; dose 0.15s"])
+    for k in range(3):
+        rows.append(["T1", "byu", "SYN-byu-dose", "C", "master", 20, int(round(25.0 - zero + 0.3 + rd.normal(0, 0.3))),
+                     "", clock(t + 30, "14:00:00"), "XX", SYN])
     write("t1_blade.csv", T1H, rows)
 
     # T2: 3,000 strokes, a home check every 100, a powder pause every 300; the spread current creeps up 8 %

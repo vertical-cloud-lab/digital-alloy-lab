@@ -5,7 +5,7 @@ BYU-built. [Section 5](#5-a-byu-built-recoater-and-the-january-tests-dec-19) des
 replace the Zaber, and plans the January tests that decide between them. The design and the tests are in
 [`byu-recoater/`](byu-recoater/README.md). Its recommendation is to keep the Zaber now and build the BYU stage
 later, in place of the X-LSM150B upgrade. The base plan has $787 of headroom today, so holding both stages
-through January would put FT-1 $940 over the cap. The January bake-off runs only if that room is found first.
+through January would put FT-1 $930 over the cap. The January bake-off runs only if that room is found first.
 
 **Updated Thu Dec 17, about 05:30 UTC.** The first answer (questions 1, 2 and 4, and the order rows) went up at
 03:50 UTC. Since then:
@@ -429,7 +429,7 @@ full answer is in [`byu-recoater/README.md`](byu-recoater/README.md).
 
 - **Recommendation: Zaber now and custom later.** Keep the used Zaber for first coupons, and build the BYU stage
   after them as the upgrade in place of the $3,004 X-LSM150B (route B). Build and test it in January instead
-  (route C) only if about $950 of the cap is cleared by Mon Dec 21. On route C, return the Zaber only if the BYU
+  (route C) only if about $930 of the cap is cleared by Mon Dec 21. On route C, return the Zaber only if the BYU
   stage passes T1, T1b, T2 and T3 by Tue Jan 19; Sterling decides on Wed Jan 20. Either way, run T0 and T1 on the Zaber
   when it lands: that is its acceptance test before the window closes about Jan 29. If it fails, it goes back, and
   the BYU stage is built in January after all, paid for by the refund.
@@ -439,7 +439,9 @@ full answer is in [`byu-recoater/README.md`](byu-recoater/README.md).
   - Motor: a second CL42T closed-loop kit (the piston's model), outside the left wall. It drives the screw through
     a 1:1 belt and a sealed stainless housing.
   - Crash: a magnetic kinematic breakaway under each bed's arm lets go at about 2.5-4 N along x at the blade
-    (model; first estimated at 8-10 N).
+    (model; first estimated at 8-10 N). The hopper's vibration motor will open it at every dose (model: 19-36 N
+    turning at 133-183 Hz against 2.4-3.6 N held at the motor). T1b's dosing run measures whether it comes back to
+    the same height each time; if not, the arm gets bolted down, a redesign.
   - Covers and purge: bent 304 covers, with a 1.5 L/min argon sweep through the covered pocket.
   - Fit: it fits in the X-LSM150B's place with 0 clashes on both beds
     ([`byu-recoater/out/fit_check.md`](byu-recoater/out/fit_check.md)).
@@ -451,7 +453,7 @@ full answer is in [`byu-recoater/README.md`](byu-recoater/README.md).
 - **Pass marks** ([`byu-recoater/tests/README.md`](byu-recoater/tests/README.md)):
   - **T1**, at every point: sigma ≤ 1.5 µm; every stroke within ±5 µm of the mean; no drift over 2 µm.
   - **T1b**, the BYU arm: the breakaway lets go at 2-20 N along x, holds 2 N pulled down and 30 s of the hopper's
-    vibration (≤ 5 µm), and re-seats within ±5 µm.
+    vibration (≤ 5 µm), and re-seats within ±5 µm; T1 at point C with a dose before each stroke passes T1's marks.
   - **T2**, 3,000 strokes in powder:
     - no alarm;
     - home within ±0.05 mm;
@@ -471,12 +473,12 @@ full answer is in [`byu-recoater/README.md`](byu-recoater/README.md).
 - **What it moves:** first tracks don't move. On route C, first coupons move 0-1 working day; route B moves nothing.
 - **Cost** ([`byu-recoater/out/cost.md`](byu-recoater/out/cost.md)): `budget-35k` is unchanged and its cap check
   passes. The swap is an option for Sterling.
-  - The BYU parts come to $1,571 with tax and shipping, and a Zaber return brings back only $873-1,172 of the
+  - The BYU parts come to $1,561 with tax and shipping, and a Zaber return brings back only $873-1,172 of the
     $1,390 the stage cost.
   - The base plan has $787 of headroom today (base branch 0605bf17).
-  - Holding both through January is $940 over the cap. A pass and a return leave between $67 over and $232
+  - Holding both through January is $930 over the cap. A pass and a return leave between $56 over and $243
     under, not about $1,300 of headroom.
-  - The listed remedies find about $600, mostly estimates, which still leaves January $338 over.
+  - The listed remedies find about $600, mostly estimates, which still leaves January $329 over.
   - Against the base plan over the whole machine: route B saves about $1,100, and route C $1,900-2,200 if it
     passes.
 
@@ -508,8 +510,9 @@ full answer is in [`byu-recoater/README.md`](byu-recoater/README.md).
     labeled in the script;
   - the loads, moments and temperatures, from the repo's FE and thermal runs;
   - section 5's: the BYU arm's stiffness and its 50 N hit (CalculiX, `byu-recoater/fe/arm_fe.py`), the breakaway
-    seat's statics (`byu-recoater/fe/seat_statics.py`), the precision budget and crash peaks
-    (`byu-recoater/requirements.py`), and the purge (`byu-recoater/out/purge_model.md`).
+    seat's statics and its response to the hopper's vibration motor (`byu-recoater/fe/seat_statics.py`), the
+    precision budget and crash peaks (`byu-recoater/requirements.py`), and the purge
+    (`byu-recoater/out/purge_model.md`).
 - **Estimated:**
   - one O-ring's drag at 15 % (half of two). The seal's drag is the biggest unknown in section 3, and `struct.md`
     says to measure it on the bench;

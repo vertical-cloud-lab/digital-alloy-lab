@@ -63,6 +63,10 @@ What that gives over a 20 mm build (667 layers), with the BYU piston's step erro
   with the seat's six ball-on-pin contacts added by Hertz (about 3 µm/N of it; `out/arm_fe.md`, model). The bench
   test runs clean, without powder, so it measures the stage's share; the arm's share shows up in FT-1's first
   layers. T1b in `tests/README.md` measures the stiffness at the blade on both stages.
+- **Not counted: the BYU seat's re-seat after each dose.** The hopper's vibration motor will open the seat at
+  every dose (19-36 N turning at 133-183 Hz against 2.4-3.6 N held at the motor; `out/seat_statics.md`, model).
+  The vibrator stops before the plate, so the seat has the move out to settle, but its re-seat scatter then joins
+  every stroke's. No model gives it; T1b's dosing run (T1 at point C with a dose before each stroke) measures it.
 - **Roll (model):** the hopper's 0.60 N·m roll moment on two blocks 35 mm apart is a couple of 17 N, which
   seats both blocks the same way every stroke. The blade sags 1.9 µm (constant) and scatters about 0.29 µm.
   One X-LSM carriage, at 20-60 µrad per N·m (estimate), sags 1-4 µm and scatters 0.2-0.6 µm.

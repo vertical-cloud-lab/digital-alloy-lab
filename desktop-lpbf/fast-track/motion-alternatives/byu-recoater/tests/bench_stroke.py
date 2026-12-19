@@ -505,13 +505,19 @@ T1_HEADER = "test,stage,run,point,kind,stroke,reading_um,stop_mm,time,operator,n
 T2_HEADER = "test,stage,run,stroke,event,t_s,x_mm,home_edge_mm,i_rest_A,i_spread_A,i_return_A,alarm,time,operator,notes"
 
 
-def stroke(spread=SPREAD, ret=RETURN, stop_at=None):
-    """One stroke from the left park: (stop at x, return), on to the right park, back at ret."""
+def stroke(spread=SPREAD, ret=RETURN, stop_at=None, dose=False):
+    """One stroke from the left park: (stop at x, return), on to the right park, back at ret. dose: the vibrator runs
+    DOSE_S at the left park first and brakes during the move out, as in FT-1 and T2 (T1b's dosing run)."""
     move_x(PARK_L, ret)
+    off = None
+    if dose and DOSE_S > 0:
+        vib_run()
+        off = time.ticks_add(time.ticks_ms(), int(DOSE_S * 1000))
+        time.sleep_ms(int(DOSE_LEAD_S * 1000))
     if stop_at is not None:
-        move_x(stop_at, spread)
+        move_x(stop_at, spread, vib_off=off)
         return
-    move_x(PARK_R, spread)
+    move_x(PARK_R, spread, vib_off=off)
     move_x(PARK_L, ret)
 
 
@@ -534,8 +540,9 @@ def every(n=60, period=30.0, spread=SPREAD, ret=RETURN):
             nap(rest)
 
 
-def t1(run, points="L C R E1 E2", n=20, spread=SPREAD, ret=RETURN, warm=50, masters=3):
-    """T1: per point, the master read before and after, and n stop-and-read strokes approached from the left."""
+def t1(run, points="L C R E1 E2", n=20, spread=SPREAD, ret=RETURN, warm=50, masters=3, dose=False):
+    """T1: per point, the master read before and after, and n stop-and-read strokes approached from the left.
+    dose: a dose at the left park before each stroke (T1b's dosing run: does the seat come back after the vibrator?)."""
     log_open("t1_%s.csv" % run, T1_HEADER)
     if warm:
         warmup(warm, spread, ret)
@@ -547,11 +554,12 @@ def t1(run, points="L C R E1 E2", n=20, spread=SPREAD, ret=RETURN, warm=50, mast
             r = ask_reading("  master %s before, read %d/%d: type um (or Enter)" % (p, k + 1, masters))
             log("T1,%s,%s,%s,master,0,%s,,%s,%s," % (STAGE, run, p, r, stamp(), OPERATOR))
         for k in range(1, n + 1):
-            stroke(spread, ret, stop_at=x)
+            stroke(spread, ret, stop_at=x, dose=dose)
             nap(SETTLE_S)
             r = ask_reading("  %s stroke %d/%d at x %+.1f: tip onto the target, read, retract; type um" % (p, k, n, x))
-            log("T1,%s,%s,%s,target,%d,%s,%.4f,%s,%s,%g/%g mm/s" % (STAGE, run, p, k, r, pos / SPM, stamp(),
-                                                                      OPERATOR, spread, ret))
+            log("T1,%s,%s,%s,target,%d,%s,%.4f,%s,%s,%g/%g mm/s%s" % (STAGE, run, p, k, r, pos / SPM, stamp(),
+                                                                        OPERATOR, spread, ret,
+                                                                        "; dose %gs" % DOSE_S if dose else ""))
             move_x(PARK_R, spread)
             move_x(PARK_L, ret)
         for k in range(masters):
@@ -630,7 +638,8 @@ HELP = """commands:
   zero                 with the 48 V OFF: save the current sensor's zero
   warm [N] [S] [R]     N full strokes (default 50) at S/R mm/s
   t1 RUN [S] [R]       T1, points L C R E1 E2, 20 strokes each (S/R default 40/104; 26 26 for the slow run)
-  t1p RUN L,C [S] [R]  T1 at the points named, no warm-up (to redo a point)
+  t1p RUN L,C [S] [R] [dose]  T1 at the points named, no warm-up (to redo a point); dose: the vibrator's
+                       dose at the left park before each stroke (T1b: t1p byu-dose C 40 104 dose)
   t2 RUN [N] [START]   T2, N strokes (3000); START > 1 resumes
   every N P            N full strokes, one every P s (T3's hold: every 60 30)
   op XY                operator initials
@@ -691,7 +700,7 @@ def main():
                 t1(a[1], spread=f[0] if f else SPREAD, ret=f[1] if len(f) > 1 else RETURN)
             elif c == "t1p":
                 t1(a[1], points=a[2].replace(",", " "), spread=f[0] if f else SPREAD,
-                   ret=f[1] if len(f) > 1 else RETURN, warm=0)
+                   ret=f[1] if len(f) > 1 else RETURN, warm=0, dose="dose" in a[3:])
             elif c == "t2":
                 t2(a[1], strokes=int(f[0]) if f else 3000, start=int(f[1]) if len(f) > 1 else 1)
             elif c == "every":

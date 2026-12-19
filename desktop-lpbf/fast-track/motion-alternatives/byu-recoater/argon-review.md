@@ -96,7 +96,7 @@ it holds about a third of that (PA66 2.6 % against 8.5 %) or less (POM 0.3 % [23
 | Slot lip strips | PTFE or FKM | 10 | < 0.01, PTFE (24 h, snippet [26]) | ≤ 5 | OK | – |
 | Shaft and face O-rings | FKM | 2 | low; vacuum mass loss 0.07-0.09 % [30] | 2 | OK | – |
 | Breakaway magnets (2) | NdFeB, Ni-Cu-Ni plating | 10 | 0 | 0 | OK; heat grade | SH/UH grade or SmCo (N grades are rated to about 80 °C, estimate; the box is 71 °C without its fan) |
-| Breakaway balls and V-grooves | stainless | – | 0 | 0 | OK | strap across it (§4) |
+| Breakaway balls and pins | 440C balls; 52100 pins (hardened steel, bare: a PFPE film keeps them from rusting in air) | – | 0 | 0 | OK | strap across it (§4) |
 | On the arm, existing: vibration motor QFF-130DHVZ-12290 | PMDC (snippet [20]): brushes, plastic end bell (estimate) | 3 polymer (estimate) | – | 30-250 | breaks: brushes and polymer | a brushless vibrator or a coil-and-magnet actuator; outside this module |
 | On the hopper, existing: 3 mm cord | silicone (VMQ) | 1 | not found | – | not on the list | FKM cord (`low-profile.md` lists both) |
 

@@ -519,3 +519,29 @@ T1,byu,SYN-byu-40-postT2,E2,target,20,-5,69.9500,10:01:40,XX,SYNTHETIC; 40/104 m
 T1,byu,SYN-byu-40-postT2,E2,master,20,1,,10:02:10,XX,SYNTHETIC
 T1,byu,SYN-byu-40-postT2,E2,master,20,2,,10:02:10,XX,SYNTHETIC
 T1,byu,SYN-byu-40-postT2,E2,master,20,2,,10:02:10,XX,SYNTHETIC
+T1,byu,SYN-byu-dose,C,master,0,8,,14:00:00,XX,SYNTHETIC
+T1,byu,SYN-byu-dose,C,master,0,8,,14:00:00,XX,SYNTHETIC
+T1,byu,SYN-byu-dose,C,master,0,8,,14:00:00,XX,SYNTHETIC
+T1,byu,SYN-byu-dose,C,target,1,-10,69.9500,14:00:27,XX,SYNTHETIC; 40/104 mm/s; dose 0.15s
+T1,byu,SYN-byu-dose,C,target,2,-7,69.9500,14:00:54,XX,SYNTHETIC; 40/104 mm/s; dose 0.15s
+T1,byu,SYN-byu-dose,C,target,3,-9,69.9500,14:01:21,XX,SYNTHETIC; 40/104 mm/s; dose 0.15s
+T1,byu,SYN-byu-dose,C,target,4,-8,69.9500,14:01:48,XX,SYNTHETIC; 40/104 mm/s; dose 0.15s
+T1,byu,SYN-byu-dose,C,target,5,-6,69.9500,14:02:15,XX,SYNTHETIC; 40/104 mm/s; dose 0.15s
+T1,byu,SYN-byu-dose,C,target,6,-8,69.9500,14:02:42,XX,SYNTHETIC; 40/104 mm/s; dose 0.15s
+T1,byu,SYN-byu-dose,C,target,7,-10,69.9500,14:03:09,XX,SYNTHETIC; 40/104 mm/s; dose 0.15s
+T1,byu,SYN-byu-dose,C,target,8,-8,69.9500,14:03:36,XX,SYNTHETIC; 40/104 mm/s; dose 0.15s
+T1,byu,SYN-byu-dose,C,target,9,-10,69.9500,14:04:03,XX,SYNTHETIC; 40/104 mm/s; dose 0.15s
+T1,byu,SYN-byu-dose,C,target,10,-9,69.9500,14:04:30,XX,SYNTHETIC; 40/104 mm/s; dose 0.15s
+T1,byu,SYN-byu-dose,C,target,11,-9,69.9500,14:04:57,XX,SYNTHETIC; 40/104 mm/s; dose 0.15s
+T1,byu,SYN-byu-dose,C,target,12,-9,69.9500,14:05:24,XX,SYNTHETIC; 40/104 mm/s; dose 0.15s
+T1,byu,SYN-byu-dose,C,target,13,-9,69.9500,14:05:51,XX,SYNTHETIC; 40/104 mm/s; dose 0.15s
+T1,byu,SYN-byu-dose,C,target,14,-8,69.9500,14:06:18,XX,SYNTHETIC; 40/104 mm/s; dose 0.15s
+T1,byu,SYN-byu-dose,C,target,15,-9,69.9500,14:06:45,XX,SYNTHETIC; 40/104 mm/s; dose 0.15s
+T1,byu,SYN-byu-dose,C,target,16,-8,69.9500,14:07:12,XX,SYNTHETIC; 40/104 mm/s; dose 0.15s
+T1,byu,SYN-byu-dose,C,target,17,-8,69.9500,14:07:39,XX,SYNTHETIC; 40/104 mm/s; dose 0.15s
+T1,byu,SYN-byu-dose,C,target,18,-8,69.9500,14:08:06,XX,SYNTHETIC; 40/104 mm/s; dose 0.15s
+T1,byu,SYN-byu-dose,C,target,19,-8,69.9500,14:08:33,XX,SYNTHETIC; 40/104 mm/s; dose 0.15s
+T1,byu,SYN-byu-dose,C,target,20,-8,69.9500,14:09:00,XX,SYNTHETIC; 40/104 mm/s; dose 0.15s
+T1,byu,SYN-byu-dose,C,master,20,8,,14:09:30,XX,SYNTHETIC
+T1,byu,SYN-byu-dose,C,master,20,8,,14:09:30,XX,SYNTHETIC
+T1,byu,SYN-byu-dose,C,master,20,8,,14:09:30,XX,SYNTHETIC

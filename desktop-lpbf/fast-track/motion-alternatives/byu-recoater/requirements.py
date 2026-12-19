@@ -219,6 +219,10 @@ def main():
     w("  with the seat's six ball-on-pin contacts added by Hertz (about 3 µm/N of it; `out/arm_fe.md`, model). The bench")
     w("  test runs clean, without powder, so it measures the stage's share; the arm's share shows up in FT-1's first")
     w("  layers. T1b in `tests/README.md` measures the stiffness at the blade on both stages.")
+    w("- **Not counted: the BYU seat's re-seat after each dose.** The hopper's vibration motor will open the seat at")
+    w("  every dose (19-36 N turning at 133-183 Hz against 2.4-3.6 N held at the motor; `out/seat_statics.md`, model).")
+    w("  The vibrator stops before the plate, so the seat has the move out to settle, but its re-seat scatter then joins")
+    w("  every stroke's. No model gives it; T1b's dosing run (T1 at point C with a dose before each stroke) measures it.")
     b = rs["byu"]
     w(f"- **Roll (model):** the hopper's {b['M']:.2f} N·m roll moment on two blocks 35 mm apart is a couple of "
       f"{b['F']:.0f} N, which")
