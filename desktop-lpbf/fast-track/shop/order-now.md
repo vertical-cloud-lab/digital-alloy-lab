@@ -270,7 +270,9 @@ rounds anything over $1,000 to the nearest $500.
 - **Wait: 17 rows, about $16,000,** each on one decision (section 3). The biggest
   decisions are Facilities' answers on the chilled-water tie-in (L10w, about $3,500 of parts) and the T3 bed. When
   they're made after Fri Dec 18, the card is the only way to place them before Jan 4.
-- **Dropped:** L10, the chiller. The laser is cooled from the building's chilled water, so L10w replaces it.
+- **Dropped:** L10, the chiller. The laser is cooled from the building's chilled water, so L10w replaces it. (Under the
+  $35,000 cap, Dec 19, L10 is back in as a CW-5300DH with a booster, and L10w waits for later: see the cap section
+  above.)
 - **Outside-cut pieces:** $803.45 at OSH Cut and SendCutSend for the S1-to-FT-1 pieces, approved Dec 17
   (section 5). Another $150.19 waits on the feed-piston study (issue 422), MON5 and the T3 bed.
 - **CNC pieces bought outside, since the shops are closed Dec 18 - Jan 5** (section 5b):
@@ -637,7 +639,9 @@ inside its 30-day guarantee.
 ## 4. Dropped
 
 - **L10, the recirculating chiller.** The laser is cooled from the building's chilled water (Sterling, 2026-12-16).
-  The L10w loop (`cooling/parts-loop.csv`) replaces it and waits on Facilities (section 3).
+  The L10w loop (`cooling/parts-loop.csv`) replaces it and waits on Facilities (section 3). Under the $35,000 cap
+  (Dec 19) it is back in as a CW-5300DH with a Procon booster, about $2,000, through ME Orders on Jan 4
+  ([`../cooling/series.md`](../cooling/series.md)).
 
 ## 5. Outside-cut pieces
 
