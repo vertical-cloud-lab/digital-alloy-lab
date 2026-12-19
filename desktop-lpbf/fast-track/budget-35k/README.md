@@ -216,7 +216,7 @@ in the BOM, marked with its phase.
 | 12 | Zaber X-LSM150B recoater (M1d): the used X-LSM150A on eBay | substitute | $1,614 | 3 | $538 | upgrade (encoder, 104 mm/s) |
 | 13 | Eyewash and first-aid kits (S28, S27) | defer | $461 | 1 | $461 | if EHS asks |
 | 14 | Trace analyzer sample pump (G8) | defer | $791 | 2 | $396 | at commissioning, only if the box can't push the trace analyzer's sample |
-| 15 | RTC4 card and its Windows PC (L5b, C1): none now; the scan controller board (issues 549, 551) drives the head from the Pi | defer | $732 | 2 | $366 | only if the scan controller board (A30) misses its Jan 12 bench gate: a used RTC4 card then (Dec 11's eBay listing was $400 + $8.80 shipping), with C1's PC; only if the XY2-100 controller misses its Jan 12 bench gate: the refurbished OptiPlex 7060 (Reebelo, $414.99, read Dec 17 06:14 UTC) or CAEDM's PC at $0 with local admin and paused updates |
+| 15 | RTC4 card and its Windows PC (L5b, C1): none now; the scan controller board (issues 549, 551) drives the head from the Pi | defer | $732 | 2 | $366 | only if the scan controller board (A30) misses its Jan 12 bench gate: a used RTC4 card then (Dec 11's eBay listing was $400 + $8.80 shipping), with C1's PC; with the RTC4 card, only if the scan controller board (A30) misses its Jan 12 bench gate: the refurbished OptiPlex 7060 (Reebelo, $414.99, read Dec 17 06:14 UTC) or CAEDM's PC at $0 with local admin and paused updates |
 | 16 | O2 monitor bump-test kit (S23) | defer | $670 | 2 | $335 | before the room O2 monitor's first scheduled bump test (within the first month) |
 | 17 | Powder cabinet (S21): the atomizer's storage | already in the lab | $665 | 2 | $332 | if EHS asks for a cabinet of the machine's own |
 | 18 | Outside wire EDM of the T3 bore (F1e): Xometry's block, bore included | substitute | $595 | 2 | $298 | never, if Xometry's re-quote holds with the bore; otherwise BYU's own wire EDM (PF Manufacturing Shop, CTB 108, or the MFGEN lab, CTB 101), then an outside shop's quote |
@@ -268,7 +268,8 @@ What each cut gives up:
   - the room O₂ monitor (S4), kept;
   - Class D: the room's Amerex B570 (issue 126, in CB 154 since February 2026) covers the bench if it hangs within 75 ft
     of travel (NFPA 10). S19's Met-L-X pail, non-sparking dustpan and pails are kept.
-- **Also kept:** the beam dump (L9) for alignment and power checks, the FR lab coats (S15), grounding cables (S17),
+- **Also kept:** the beam dump (L9, now Kentek's TRAP-IT, bought Dec 18, with a diverging lens) for alignment and
+  power checks, the FR lab coats (S15), grounding cables (S17),
   non-sparking scoop and spatula (S18), the cylinder wall bracket (S22), lockout/tagout (S26), gloves (S16, S24),
   the trace O₂ analyzer (G5) that tells the box is inert before the laser fires, and the sealed steel cans for spent
   powder (S21's cans).
@@ -286,11 +287,15 @@ What each cut gives up:
 Sterling's follow-up of Dec 17 (05:51 UTC) settled this: eBay is allowed, and the `now` plan builds the piston.
 
 - **Recoater: the used Zaber X-LSM150A** on eBay ([257294464067](https://www.ebay.com/itm/257294464067)), issue
-  483's option H. $999 or best offer, $199 expedited shipping from Israel, and an import fee due at delivery (no amount
-  shown; $120 assumed). The seller is a business with 4,098 feedback at 99.9 %; 30-day returns, buyer pays the return
-  shipping; it's the last unit. PR 484 found its STEP envelope the same as the drawn X-LSM150B-E03, so the deck and
-  brackets stand. What it gives up: no encoder (ftctl re-homes it on its Hall sensor every few layers and after any
-  fault), and 26 mm/s at most against the 40 mm/s the powder studies spread at.
+  483's option H, **bought Dec 18 for about $1,270** with shipping and tax, plus an import fee of about $120 due on
+  delivery. It ships from Israel and arrives Dec 29-30 (the seller's estimate), against FT-1's Jan 11.
+  - **It is a hedge.** PR 484's custom recoater decides by about Jan 20 whether it goes back. Returns close about Jan
+    29 (30 days from delivery), and the buyer pays the return shipping.
+  - The listing was $999 or best offer, with $199 of expedited shipping. The seller is a business with 4,098 feedback
+    at 99.9 %.
+  - PR 484 found its STEP envelope the same as the drawn X-LSM150B-E03, so the deck and brackets stand.
+  - What it gives up: no encoder (ftctl re-homes it on its Hall sensor every few layers and after any fault), and
+    26 mm/s at most against the 40 mm/s the powder studies spread at.
 - **Piston: the BYU-built screw stage** from issue 435 ([`../../pareto/byu-built/checks.md`](../../pareto/byu-built/checks.md)):
   an SFU1204 C7 ball screw with BK10/BF10 supports, two MGN12H rails, a closed-loop NEMA 17 with a 1000-line encoder,
   inductive home and over-travel switches, and a magnetic linear scale (AS5311 on a 1 mm strip) for step-to-step
@@ -312,11 +317,29 @@ Sterling's follow-up of Dec 17 (05:51 UTC) settled this: eBay is allowed, and th
   21-25 °C at the inlet, "always above dew point". Water under the dew point condenses inside the laser, and this
   laser is used, with a 30-day guarantee. Raising the water's temperature takes a heat exchanger and a pump, which is
   the loop again.
-- **The chiller, about $1,000 with freight**, is the `now` choice. Cloudray lists the S&A (TEYU) CW-6000DN, 110 V
-  60 Hz, at $999 (read Dec 17 06:14 UTC), but the listing says it's not in stock and to ask before buying; freight
-  isn't shown, so $200 is assumed. If it can't ship by mid-January, other dealers ran about $1,500-2,500 (eBay
-  snippets in `bom-full`), which still fits under the cap. It needs a dedicated 120 V 20 A circuit, which is
-  Facilities' work and sits outside the cap, and it puts 1.9-2.5 kW into the room, where the loop puts 0.3 kW.
+- **The chiller: a CW-5300DH with a booster pump, about $2,000** ($1,731 in the plan, with fittings and freight), is
+  the `now` choice, re-picked on Dec 19 ([`../cooling/series.md`](../cooling/series.md)).
+  - **What it is:** Boss Laser's S&A (TEYU) CW-5300DH, 110 V 60 Hz, $747 in US stock, behind which sit:
+    - a stainless Procon rotary-vane booster on a 1/4 hp motor;
+    - a 45 psi (3.1 bar) relief valve back to the chiller;
+    - a 0.5 gpm flow switch in the laser's interlock;
+    - a needle valve across the scan head's 6 mm push-ins.
+  - **What it gives:**
+    - The laser, the head and the Kentek in series get about 4.2 L/min, with 3.0 bar at the laser's inlet, inside
+      IPG's 3.5 L/min and 1.5-3.5 bar.
+    - All wetted parts are stainless, carbon-graphite, nitrile, bronze or brass, with no aluminum.
+    - It draws 15.2 A at most, under the 16 A continuous of a dedicated 120 V 20 A circuit. That circuit is
+      Facilities' work and sits outside the cap.
+    - The chiller puts about 2 kW into the room, where the loop puts 0.3 kW.
+  - **Why the Dec 17 pick fell:** Cloudray's CW-6000DN draws up to 16.3 A and isn't in stock.
+  - **What else failed on Dec 18-19:**
+    - Cloudray's CW-5300 ships only by DHL from China.
+    - The CW-5200s and CW-5300DH sold in the US pump only about 1.0-1.6 bar at no flow: hence the booster.
+    - No single 120 V unit passed every test.
+    - TEYU's CWFL-500DN draws up to 25.1 A and is quote-only.
+    - A 220-240 V unit may not run on the laser's dedicated 208 V circuit.
+  - **When to order:** it's needed for full power at S2 (about Jan 13). Order through ME Orders on Mon Jan 4 (in hand
+    about Jan 8-12), or on the card by Tue Dec 29 if it has to ship as freight.
 - **The chilled-water loop (L10w, about $3,500)** moves to the later list, for when Facilities approves the tie-in.
 
 ## BYU-built options
@@ -358,7 +381,7 @@ Building the glovebox, the cylinder stand and the lights later takes **$3,601-4,
 | MON4 | 10 | $1,872 | after first coupons |
 | MON2 | 4 | $1,428 | after first coupons |
 | MON5 | 5 | $1,015 | after first coupons |
-| C1 | 1 | $1,010 | only if the XY2-100 controller misses its Jan 12 bench gate: the refurbished OptiPlex 7060 (Reebelo, $414.99, read Dec 17 06:14 UTC) or CAEDM's PC at $0 with local admin and paused updates |
+| C1 | 1 | $1,010 | with the RTC4 card, only if the scan controller board (A30) misses its Jan 12 bench gate: the refurbished OptiPlex 7060 (Reebelo, $414.99, read Dec 17 06:14 UTC) or CAEDM's PC at $0 with local admin and paused updates |
 | MON1 | 7 | $819 | after first coupons |
 | G8 | 1 | $791 | at commissioning, only if the box can't push the trace analyzer's sample |
 | S23 | 1 | $670 | before the room O2 monitor's first scheduled bump test (within the first month) |
@@ -449,7 +472,8 @@ Sterling's follow-up (Dec 17, 05:48 UTC): the Project Support Center has spools.
     formerly Allied ($54.61), and none at Newark, Mouser, Sager or Master; the plan buys it from RS at $54.61. The
     distributors' own pages refused the rig, so confirm the count at checkout. Every listing calls the FB3W-413Z a 4-hole box, which fits the station's four
     operators (E-stop, key switch, RESET, EMISSION lamp). `bom-full` row B0426 said 3 holes; its text now says 4.
-  - **The chiller:** $999 at Cloudray (above), against the $2,000 estimate.
+  - **The chiller:** the CW-6000DN at $999 at Cloudray, against the $2,000 estimate. It was ruled out on Dec 18
+    (Cooling, above).
   - **The piston and the PC:** StepperOnline, AutomationDirect and Reebelo confirmed their prices and stock.
   - **Blocked, not retried:** eBay answered with a 403 error page (Sterling's read of the used Zaber stands), and
     Amazon answered the second page with a notice that access by an unauthorized AI agent violates its Conditions of
@@ -459,10 +483,17 @@ Sterling's follow-up (Dec 17, 05:48 UTC): the Project Support Center has spools.
   `out/plan-rows.csv`, `parts.csv` and `bom-full.csv`. After the reads above, only one `now` row is left: Phoenix
   Contact's UM 72 module carrier (B0373, $20). Once PR 546 is merged, runs can read Digi-Key's API themselves;
   Mouser's key comes next.
-- **Tax:** BYU's Utah sales-tax exemption covers ME Orders and purchase orders. Card and eBay buys are taxed here at
-  Provo's 7.45 % (eBay collects Utah's tax); the summary also shows the total if tax were charged on everything.
-- **Shipping:** counted where a page showed it (the laser's freight at the high end of OCO's $300-600, the scan head,
-  the RTC4 card, the O₂ analyzer, the used Zaber). Elsewhere the listing's price stands.
+- **Tax:** BYU's Utah sales-tax exemption covers ME Orders and purchase orders. Card and eBay buys still to make are
+  taxed here at Provo's 7.45 % (eBay collects Utah's tax). The summary also shows the total if tax were charged on
+  everything still to buy.
+- **Shipping:**
+  - On Dec 17 it was counted where a page showed it: the laser's freight at the high end of OCO's $300-600, the scan
+    head, the RTC4 card, the O₂ analyzer and the used Zaber.
+  - The Dec 18 buys now carry what was paid, shipping and tax included ([`bought.csv`](bought.csv)), so `budget.py`
+    adds none to them. The laser came by UPS for about $95, not by freight.
+  - The RTC4 card's shipping waits with the card in `later`.
+  - The chiller set's freight is an estimate line (A21, $100).
+  - Elsewhere the listing's price stands.
 
 ## Files
 
@@ -470,7 +501,8 @@ Sterling's follow-up (Dec 17, 05:48 UTC): the Project Support Center has spools.
 |---|---|
 | [`budget.py`](budget.py) | the plan: reads the order rows, applies the decisions and the added lines, writes `out/`, the tables here and the cap section of [`../shop/order-now.md`](../shop/order-now.md); `--check` exits 1 over $35,000; `--mark` writes the `phase`, `phase_when`, `phase_note` and `price_status` columns into `parts.csv` and `bom-full.csv` (rerun it after `bom_full.py` and `orders.py`) |
 | [`decisions.csv`](decisions.csv) | one row a decision: key, action (later, lab, psc, qty, sub, trim), category, risk, when it's bought later, what it gives up, evidence |
-| [`adds.csv`](adds.csv) | the 19 lines bought now in place of cut ones, with vendor, part number, price basis, read time and returns |
+| [`adds.csv`](adds.csv) | the 30 lines bought now in place of cut ones, with vendor, part number, price basis, read time and returns |
+| [`bought.csv`](bought.csv) | the seven orders of Dec 18: the plan rows each covers, what was paid (rounded, shipping and tax included), anything due on delivery, the vendor's arrival estimate, the need-by date and the return terms. No order numbers or card details |
 | [`t3.md`](t3.md), [`t3.py`](t3.py) | the T3 bed in the now build (Sterling's question of 07:52 UTC): three priced variants, every T3-only cost, the schedule and the order-now changes; `t3.py` computes them from PR 547's decisions and added lines, kept in [`merged/`](merged/), and writes [`out/t3-variants.json`](out/t3-variants.json) |
 | [`mcmaster-2026-12-17.csv`](mcmaster-2026-12-17.csv), [`digikey-2026-12-17.csv`](digikey-2026-12-17.csv) | the Dec 17 live reads from Sterling's machine, and Digi-Key's API reads from his follow-up (Digi-Key is the data source) |
 | [`byu-built.csv`](byu-built.csv) | the BYU-built options (Sterling's follow-up of 06:35 UTC): bought price, BYU-built parts and their basis, build hours, risk, whether a safety review needs the bought one, verdict |

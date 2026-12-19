@@ -177,7 +177,7 @@ order numbers or card details here):
 | S26 | Lockout/tagout | soon | buy now | $255 | $0 |  |
 | S5 | Direct-opening tongue switches, 2NC/1NO, with operation keys | soon | buy now | $242 | $0 |  |
 | S6 | Bimetal NC temperature switches, ~75 C (4) | soon | buy now | $33 | $0 |  |
-| C1 | PC with a free PCIe slot (Windows) for the RTC4 | wait | later | $0 | $415 | only if the XY2-100 controller misses its Jan 12 bench gate: the refurbished OptiPlex 7060 (Reebelo, $414.99, read Dec 17 06:14 UTC) or CAEDM's PC at $0 with local admin and paused updates |
+| C1 | PC with a free PCIe slot (Windows) for the RTC4 | wait | later | $0 | $415 | with the RTC4 card, only if the scan controller board (A30) misses its Jan 12 bench gate: the refurbished OptiPlex 7060 (Reebelo, $414.99, read Dec 17 06:14 UTC) or CAEDM's PC at $0 with local admin and paused updates |
 | F1e | Wire EDM of the T3 block's 112.2 x 51.2 mm R5 bore and its 5 | wait | substitute now: T3 well block MK-24-S from Xometry, 6061, bore 1; this row dropped | $257 | $0 | never, if Xometry's re-quote holds with the bore; otherwise BYU's own wire EDM (PF Manufacturing Shop, CTB 108, or the MFGEN lab, CTB 101), then an outside shop's quote |
 | F1t | FT-1T3 stock | wait | buy now | $187 | $0 |  |
 | G2b | Second size-300 argon cylinder (rental and fill) and a two-c | wait | buy now | $480 | $0 |  |

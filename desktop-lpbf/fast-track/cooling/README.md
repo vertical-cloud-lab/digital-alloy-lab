@@ -10,6 +10,11 @@ first job is to send Facilities [`../day0/chilled-water-questions.md`](../day0/c
 Prices are rounded to the nearest $500 in the text. [`parts-loop.csv`](parts-loop.csv) keeps the prices as read on
 2026-12-12, with links.
 
+> **Update, Dec 19 (PR 294):** the $35,000 plan now buys a chiller, with the loop moved to later. The chiller is not
+> the CW-6000DN below, which draws up to 16.3 A (over a 20 A circuit's 16 A continuous) and isn't in stock. It is a
+> CW-5300DH with a Procon booster pump, about $2,000, whose pump curve is checked against the laser, head and dump in
+> series in [`series.md`](series.md). The sections below are the issue 411 study as written on Dec 12-16.
+
 ## Short answer
 
 - **It can, through a closed loop of its own.** A brazed-plate heat exchanger takes the heat out of a small loop of
