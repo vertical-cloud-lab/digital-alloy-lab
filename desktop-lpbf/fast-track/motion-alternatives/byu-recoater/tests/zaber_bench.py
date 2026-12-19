@@ -9,6 +9,7 @@ rows to data/t1_blade.csv in the shared format.
     python zaber_bench.py --port COM5 --run zaber-26 --operator JS            # Windows
     python zaber_bench.py --port /dev/ttyUSB0 --run zaber-26 --points C        # one point
     python zaber_bench.py --sim --run test --n 3 --warm 2                      # no stage: checks the script
+    python zaber_bench.py --port COM5 --park 0                                 # T1b: home, stop at x = 0, hold
 
 The Zaber goes back to eBay if the BYU stage wins, so keep it returnable: no powder near it, ever; its own mounting
 holes only; no cover off; keep the box. Its top speed is 26 mm/s, so spread and return both run at 26.
@@ -85,7 +86,8 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--port", help="serial port of the X-USBDC (COM5, /dev/ttyUSB0)")
     ap.add_argument("--sim", action="store_true", help="no stage: check the script")
-    ap.add_argument("--run", required=True, help="run name, e.g. zaber-26 (starts with a letter)")
+    ap.add_argument("--run", help="run name, e.g. zaber-26 (starts with a letter); not needed with --park")
+    ap.add_argument("--park", type=float, help="T1b: home, move to this machine x (mm), stop and hold there; no rows")
     ap.add_argument("--points", default="L C R E1 E2")
     ap.add_argument("--n", type=int, default=20, help="strokes per point")
     ap.add_argument("--warm", type=int, default=50, help="warm-up strokes")
@@ -104,7 +106,20 @@ def main():
         assert 1.0 <= x + OFFSET <= TRAVEL - 1.0, x
     if not (a.sim or a.port):
         ap.error("give --port, or --sim")
+    if not a.run and a.park is None:
+        ap.error("give --run (T1), or --park X (T1b)")
     ax = SimAxis() if a.sim else ZaberAxis(a.port)
+    if a.park is not None:
+        assert 1.0 <= a.park + OFFSET <= TRAVEL - 1.0, a.park
+        ax.home()
+        pos = a.park + OFFSET
+        if a.sim:
+            ax.move_absolute(pos)
+        else:
+            ax.move_absolute(pos, min(a.speed, VMAX), a.accel)
+        print("parked at machine x %+.2f (stage %.2f mm). The stage holds it while powered; run T1b's stiffness "
+              "check now." % (a.park, ax.get_position()))
+        return
     new = not os.path.exists(a.out) or os.path.getsize(a.out) == 0
     f = open(a.out, "a", newline="")
     w = csv.writer(f)

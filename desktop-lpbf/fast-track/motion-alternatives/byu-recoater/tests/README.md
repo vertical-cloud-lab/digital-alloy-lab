@@ -163,8 +163,9 @@ set). A push-pull force gauge or a spring scale that reads 0.1 N, up to at least
 a 10 N spring scale is about $15-30, estimate). The hopper's vibration motor on its 12 V supply.
 
 **Steps (T3 arm, MK-46; repeat the release and re-seat on the Ø40 arm, MK-47, if time allows):**
-- [ ] Row in `runs.csv` (run `byu-t1b` or `zaber-t1b`, test `T1b`). Stage stopped at x = 0, the tip under the target
-      at point C. One row per reading in `data/t1b_arm.csv`.
+- [ ] Row in `runs.csv` (run `byu-t1b` or `zaber-t1b`, test `T1b`). Stop the stage at x = 0 (BYU: `home`, then
+      `goto 0` at the Pico prompt; Zaber: `python zaber_bench.py --port COM5 --park 0`), the tip under the target at
+      point C. One row per reading in `data/t1b_arm.csv`.
 - [ ] **Stiffness (both stages):** read 3 times with nothing hung (retract, release, wait 2 s, read). Hang 100 g from
       a wire loop around the hopper's bottom at its middle, next to the target; read 3 times. Then 200 g, then none
       again. Check `stiffness`, trial 1-4, `load_n` 0, 0.98, 1.96, 0. On the Zaber, stop here.
