@@ -317,11 +317,13 @@ def main():
     zl, zh = cr[-2], cr[-1]
     t104, t40, t26 = return_time(RETURN_V), return_time(SPREAD_V), return_time(ZABER_TOP_V)
     w("- So the BYU design caps a crash mechanically: the arm sits on the carriage bracket through a **magnetic kinematic")
-    w("  mount** (three balls in V-grooves, two NdFeB magnets) that lets go at about 2.5-4 N along x at the blade and")
-    w("  drops back to the same place within a few µm (`out/seat_statics.md`, model: the blade is 91.5 mm in front of an")
-    w("  11 mm seat, so the twist sets the release). The CL42T's position-error alarm then stops the motor. The same mount")
-    w("  makes hopper swaps repeatable. While spreading, the seat still holds 1.9 N more at the blade, about 5 times the")
-    w("  powder's drag (frictionless, model).")
+    w("  mount** (three balls in V-grooves, two NdFeB magnets) that lets go at about 2.5-4 N along x at the blade")
+    w("  (`out/seat_statics.md`, model: the blade is 91.5 mm in front of an 11 mm seat, so the twist sets the release).")
+    w("  Nothing here models whether it drops back to the same height; T1b measures it. Nothing detects a release")
+    w("  either: once the arm lets go the motor feels no load, so the CL42T's position-error alarm doesn't trip, and the")
+    w("  build would go on without a blade until someone sees it (a sensor at the seat would catch it; none is drawn).")
+    w("  The same mount makes hopper swaps quick. While spreading, the seat still holds 1.9 N more at the blade, about")
+    w("  5 times the powder's drag (frictionless, model).")
     w(f"- **Even with the breakaway, the hopper and arm alone** peak at {brk[4]:.0f}-{brk[5]:.0f} N on the spread but"
       f" {brk[7]:.0f}-{brk[8]:.0f} N on a")
     w("  return at 104 mm/s (T3 and Ø40 arms, the table). **So on the BYU stage the return runs at 40 mm/s too** (ftctl's")
@@ -343,7 +345,8 @@ def main():
     w(f"- **A jammed seat (or T1b's bolted-arm fallback) hits harder:** {jam[4]:.0f}-{jam[5]:.0f} N at 40 mm/s and"
       f" {jam[7]:.0f}-{jam[8]:.0f} N at 104 mm/s")
     w(f"  (the table). Scaled linearly, the 304 corner's peak reaches its yield at about {y3:.0f} N on the T3 arm and {y4:.0f} N")
-    w("  on the Ø40's, so a jammed hit at 104 mm/s would yield it locally, and one at 40 mm/s on the Ø40 is at the edge.")
+    w(f"  on the Ø40's, so a jammed hit at 104 mm/s would yield it locally on either arm, and so would one at 40 mm/s on")
+    w(f"  the Ø40 ({jam[5]:.0f} N, about {(jam[5] / y4 - 1) * 100:.0f} % past its {y4:.0f} N).")
     w("  That peak sits at a sharp corner in a linear model, so it is mesh-sensitive and a small plastic zone, not a")
     w("  failure; a fillet or the real riveted joint would ease it. One more reason to keep the breakaway and the slower")
     w("  return.")

@@ -75,7 +75,7 @@ Gradients (model, a single 6061 plate, no rails needed):
 
 Exposed case area 98 cm² (four sides and the back; estimate). Radiation is the same in both gases; argon's lower conductivity cuts the convection by about a quarter.
 
-## 3. Two FKM O-rings on the 10 mm shaft (motor outside): torque and heat (estimate)
+## 3. Two FKM lip seals on the 10 mm shaft (motor outside): torque and heat (estimate)
 
 | lead | stroke | shaft speed (rev/s) | surface speed (m/s) | seal torque (N m) | seal heat while moving (W) | stroke torque at 1.9 N (N m) |
 |---|---|---:|---:|---:|---:|---:|
@@ -85,6 +85,8 @@ Exposed case area 98 cm² (four sides and the back; estimate). Radiation is the 
 | 10 mm | return 104 mm/s | 10.4 | 0.33 | 0.03-0.10 | 2.0-6.5 | 0.0034 |
 
 The motor holds 0.52 N m (published). The seals take 6-19 % of it; the stroke itself well under 1 %.
+
+The BYU stage returns at 40 mm/s too (requirements R6), so on it both strokes take the 40 mm/s rows; the 104 mm/s rows are ftctl's default return. The drag per seal is the range first taken for O-rings, kept until the bench measures the torque (a spring scale on a lever).
 
 ## 4. Small checks quoted in the review (model on estimates)
 

@@ -440,7 +440,9 @@ full answer is in [`byu-recoater/README.md`](byu-recoater/README.md).
     a 1:1 belt and a sealed stainless housing.
   - Crash: a magnetic kinematic breakaway under each bed's arm lets go at about 2.5-4 N along x at the blade
     (model; first estimated at 8-10 N). A hard hit then peaks at 8-15 N, inside the 20 N limit, if the return also
-    runs at 40 mm/s (22-40 N at ftctl's 104 mm/s; upper bounds).
+    runs at 40 mm/s (22-40 N at ftctl's 104 mm/s; upper bounds). Whether it comes back to the same height isn't
+    modeled (T1b measures it), and nothing detects a release: the motor then feels no load, so the CL42T's alarm
+    doesn't trip. A sensor at the seat would catch it; none is drawn.
   - The hopper's vibration motor will open the breakaway at every dose (model: 19-36 N turning at 133-183 Hz against
     2.4-3.6 N held at the motor). T1b checks whether it comes back to the same height after a dose, on the bench on
     Jan 8 and on the stage on Jan 13; if not, the arm gets bolted down, a redesign.

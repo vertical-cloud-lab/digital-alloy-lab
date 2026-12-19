@@ -119,11 +119,13 @@ What that gives over a 20 mm build (667 layers), with the BYU piston's step erro
 | used X-LSM150A (high rotor estimate), the base's upright | 0.6096 | 96.4 | 26 | 59 | 101 | 26 | 59 | 101 |
 
 - So the BYU design caps a crash mechanically: the arm sits on the carriage bracket through a **magnetic kinematic
-  mount** (three balls in V-grooves, two NdFeB magnets) that lets go at about 2.5-4 N along x at the blade and
-  drops back to the same place within a few µm (`out/seat_statics.md`, model: the blade is 91.5 mm in front of an
-  11 mm seat, so the twist sets the release). The CL42T's position-error alarm then stops the motor. The same mount
-  makes hopper swaps repeatable. While spreading, the seat still holds 1.9 N more at the blade, about 5 times the
-  powder's drag (frictionless, model).
+  mount** (three balls in V-grooves, two NdFeB magnets) that lets go at about 2.5-4 N along x at the blade
+  (`out/seat_statics.md`, model: the blade is 91.5 mm in front of an 11 mm seat, so the twist sets the release).
+  Nothing here models whether it drops back to the same height; T1b measures it. Nothing detects a release
+  either: once the arm lets go the motor feels no load, so the CL42T's position-error alarm doesn't trip, and the
+  build would go on without a blade until someone sees it (a sensor at the seat would catch it; none is drawn).
+  The same mount makes hopper swaps quick. While spreading, the seat still holds 1.9 N more at the blade, about
+  5 times the powder's drag (frictionless, model).
 - **Even with the breakaway, the hopper and arm alone** peak at 8-15 N on the spread but 22-40 N on a
   return at 104 mm/s (T3 and Ø40 arms, the table). **So on the BYU stage the return runs at 40 mm/s too** (ftctl's
   `return_speed`, a setting): the T3 return then takes 3.6 s, not 1.5 s, about 2.1 s more a layer and still 1.9 s
@@ -140,7 +142,8 @@ What that gives over a 20 mm build (667 layers), with the BYU piston's step erro
   stages, is the closest (`out/arm_fe.md`, model).
 - **A jammed seat (or T1b's bolted-arm fallback) hits harder:** 39-71 N at 40 mm/s and 101-186 N at 104 mm/s
   (the table). Scaled linearly, the 304 corner's peak reaches its yield at about 72 N on the T3 arm and 61 N
-  on the Ø40's, so a jammed hit at 104 mm/s would yield it locally, and one at 40 mm/s on the Ø40 is at the edge.
+  on the Ø40's, so a jammed hit at 104 mm/s would yield it locally on either arm, and so would one at 40 mm/s on
+  the Ø40 (71 N, about 17 % past its 61 N).
   That peak sits at a sharp corner in a linear model, so it is mesh-sensitive and a small plastic zone, not a
   failure; a fillet or the real riveted joint would ease it. One more reason to keep the breakaway and the slower
   return.

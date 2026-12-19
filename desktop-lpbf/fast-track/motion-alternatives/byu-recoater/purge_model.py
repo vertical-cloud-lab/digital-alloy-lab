@@ -96,7 +96,7 @@ PARTS = [
     ("BYU as bought", "ball nut wipers and return parts", "PA66 or POM (estimate)", 5.0, 0.026, 1.0, 5e-13),
     ("BYU as bought", "BK/BF bearing seals and cages", "NBR, PA66 (estimate)", 1.5, 0.015, 0.5, 5e-12),
     ("BYU as bought", "two M8 sensors' faces and potting", "PBT, epoxy (estimate)", 3.0, 0.003, 1.0, 1e-12),
-    ("BYU substituted", "FKM wipers, FKM lip strips, FKM O-rings", "FKM", 3.0, 0.0005, 1.0, 1e-12),
+    ("BYU substituted", "FKM wipers, lip strips, shaft seals, face O-ring", "FKM", 3.0, 0.0005, 1.0, 1e-12),
     ("Zaber X-LSM150A", "controller PCB (built in)", "FR-4 (estimate)", 12.0, 0.0015, 0.8, 1e-12),
     ("Zaber X-LSM150A", "stepper: bobbins, slot liners, leads", "PA66/PBT, enamel (estimate)", 4.0, 0.015, 0.5, 5e-13),
     ("Zaber X-LSM150A", "M8 and power connectors", "PBT/PA (estimate)", 4.0, 0.015, 1.0, 5e-13),

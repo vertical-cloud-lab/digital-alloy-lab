@@ -21,7 +21,7 @@ fixes. Where the two differ, the CAD and this table are current; the sections be
 | 3. Hidden polymers | The January build uses the MGN12H blocks, the SFU1610 nut, the BK12 and the DW-AS-623 sensors as bought: flush the grease, take the nut's wipers off, check each for plastic on arrival | THK RSR12M1N blocks, a full-metal sensor and PTFE cordsets need quotes. They are the "later" rows of the BOM, for the box version if T3 or the moisture reading asks for them |
 | 4. Brushed vibration motor | Not changed: it belongs to the hopper, which the BYU design keeps as drawn. Flagged in the README; the bench tests dose AlSi10Mg by hand | A brushless vibrator for the hopper (a base-design change) |
 | 5. Lead | SFU1610, 10 mm lead, is the default; the SFU1204 (4 mm) is the drawn fallback | – |
-| 6. Lubricant | GPL 205 on the rails, screw and bearings, after a solvent flush; the same on the seal O-rings for January | Krytox LVP on the O-rings (2 oz, $159-218) is a later upgrade |
+| 6. Lubricant | GPL 205 on the rails, screw and bearings, after a solvent flush; the same on the shaft lip seals and the face O-ring for January | Krytox LVP on the seals (2 oz, $159-218) is a later upgrade |
 | Motor | Outside: a second CL42T on a 6061 plate below the gantry's side brace, driving the seal shaft through a 1:1 GT2 belt | – |
 | Grounding | S17 braid (McMaster 69925K32, tinned copper, 229 mm) from the sensor holder bar to the carriage's back | A short jumper across the breakaway (not drawn); stainless braid instead of tinned copper if Sterling wants no Cu or Sn in the box |
 | Powder | Bent 304 covers in two halves, PTFE 0.25 mm lips over the slot, FKM wipers in 304 retainers on both blocks' ends, a cover over the floating bearing | FKM lips (§5 prefers them to PTFE): try both in T2 |
@@ -58,11 +58,11 @@ home and over-travel are inductive; the carriage is strapped to the box; the rai
 4. **The hopper's vibration motor is a PMDC motor inside the box** (snippet), and a 130-size PMDC motor is normally
    brushed (inference). That breaks the no-brushes rule, and graphite brushes wear fast in dry gas (published, GE
    patent). Flag it to the hopper's owner.
-5. **Use the 10 mm lead.** The two FKM shaft O-rings need 0.03-0.10 N·m (estimate), 6-19 % of the motor's 0.52 N·m.
+5. **Use the 10 mm lead.** The two FKM shaft lip seals need 0.03-0.10 N·m (estimate), 6-19 % of the motor's 0.52 N·m.
    On the 4 mm lead they turn 2.5 times faster: at a 104 mm/s return, 5-16 W of seal heat instead of 2-6.5 W
    (at the BYU stage's 40 mm/s return, 1.9-6.3 W instead of 0.8-2.5 W).
 6. **Lubricant:**
-   - Krytox LVP on the O-rings (1 × 10⁻¹³ torr at 20 °C, published).
+   - Krytox LVP on the shaft seals and the face O-ring (1 × 10⁻¹³ torr at 20 °C, published).
    - Krytox GPL 205 or Braycote 601EF as a thin film on the rails, screw and bearings.
    - Watch for PFPE breakdown on fresh metal from worn-in powder (Nye).
 
@@ -96,7 +96,7 @@ it holds about a third of that (PA66 2.6 % against 8.5 %) or less (POM 0.3 % [23
 | M8 cordsets, 2 × 0.5 m inside | PVC jacket (AutomationDirect CD08-0A-020-A1, `bom.csv` B05) | 11 | about 1.5 (estimate; no source found) | 165 | breaks, and its core carries room air (§3) | PTFE-jacketed M8 cordsets: Turck HT-SKP3-2/S2430 [14], Escha 8039972 [15] (snippets) |
 | Cable gland: none new; the cordsets use the box's existing M20 gland, in the box with either stage | nylon body, as the box's other glands in `parts.csv` E8; TPE or NBR insert (estimate) | 7 | 6.7-9, PA6 (snippet, BASF range) | 470-630 | breaks, but not added by the module | stainless gland, PVDF insert, FKM seal: HUMMEL HSK-INOX-PVDF 1676120051, M12, 2-5 mm (snippet [16]); or a potted M8 bulkhead [17] |
 | Slot lip strips | PTFE or FKM | 10 | < 0.01, PTFE (24 h, snippet [26]) | ≤ 5 | OK | – |
-| Shaft and face O-rings | FKM | 2 | low; vacuum mass loss 0.07-0.09 % [30] | 2 | OK | – |
+| Shaft lip seals (2, `bom.csv` B08) and face O-ring | FKM | 2 | low; vacuum mass loss 0.07-0.09 % [30] | 2 | OK | – |
 | Breakaway magnets (2) | NdFeB, Ni-Cu-Ni plating | 10 | 0 | 0 | OK; heat grade | SH/UH grade or SmCo (N grades are rated to about 80 °C, estimate; the box is 71 °C without its fan) |
 | Breakaway balls and pins | 440C balls; 52100 pins (hardened steel, bare: a PFPE film keeps them from rusting in air) | – | 0 | 0 | OK | strap across it (§4) |
 | On the arm, existing: vibration motor QFF-130DHVZ-12290 | PMDC (snippet [20]): brushes, plastic end bell (estimate) | 3 polymer (estimate) | – | 30-250 | breaks: brushes and polymer | a brushless vibrator or a coil-and-magnet actuator; outside this module |
@@ -149,7 +149,7 @@ The Zaber puts about 30 g of polymer and electronics in the box. In the purge mo
   grease's (estimate for the mineral grease), so they shouldn't film the cover slide.
 
 **Which grease where:**
-- **Rotary O-rings and the face O-ring:** Krytox LVP, a smear. It has the lowest vapor pressure. A stiff grease suits
+- **The shaft lip seals and the face O-ring:** Krytox LVP, a smear. It has the lowest vapor pressure. A stiff grease suits
   a slow seal.
 - **Rails, blocks, ball screw, bearings:** Krytox GPL 205 or Braycote 601EF, a thin film, not packed. Grease that
   stands proud collects powder into a paste.
@@ -248,10 +248,10 @@ slot while the sweep runs.
 ## 6. Heat (rule: the motor outside, or inside only if its few watts check out in argon)
 
 **Motor outside (the concept): the seal is the heat source** (model, [`out/review_calcs.md`](out/review_calcs.md) §3).
-- Two FKM O-rings on the Ø10 shaft: 0.03-0.10 N·m (estimate, 3-10 N of drag each), against a stroke torque of
+- Two FKM lip seals (`bom.csv` B08) on the Ø10 shaft: 0.03-0.10 N·m (estimate, 3-10 N of drag each), against a stroke torque of
   0.0013 N·m (4 mm lead) or 0.0034 N·m (10 mm lead).
-- **10 mm lead:** 4 and 10.4 rev/s for the 40 and 104 mm/s strokes, 0.13-0.33 m/s at the seal, 0.8-2.5 W while
-  spreading and 2.0-6.5 W while returning.
+- **10 mm lead:** 4 rev/s at 40 mm/s, 0.13 m/s at the seal, 0.8-2.5 W. On the BYU stage that is both strokes,
+  since it returns at 40 mm/s too (R6). At ftctl's 104 mm/s return it would be 10.4 rev/s and 2.0-6.5 W.
 - **4 mm lead:** 10 and 26 rev/s, 0.31-0.82 m/s at the seal, 1.9-16.3 W.
 - Averaged over a layer that is a watt or less. It goes into the seal housing and the wall.
 - The motor's torque falls with speed: at 26 rev/s (1,560 rpm) the seal takes a large share of what a NEMA 17 has
@@ -358,7 +358,7 @@ the 5 L/min idle, ×10 at a 2 L/min loop bleed. A tight pocket would keep the lo
 for hours.
 
 **Blind holes and the inter-seal space don't matter:** blind holes add under 0.2 ppm (use vented screws anyway,
-`low-profile.md`), and the space between the shaft O-rings sits on the air side of the inner ring. What matters is a
+`low-profile.md`), and the space between the shaft seals sits on the air side of the inner ring. What matters is a
 semi-closed liter with τ between minutes and hours; a sweep makes it part of the box.
 
 **H₂O** (model on estimates): at 20 L/min after 1 h (86 L/min in brackets), the as-bought BYU module adds 10 ppm

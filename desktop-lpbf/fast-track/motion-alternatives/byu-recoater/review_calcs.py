@@ -13,7 +13,8 @@ Writes out/review_calcs.md next to this file. Every input below is labeled:
    repeatable.
 2. Motor heat. Laminar natural convection on the motor's vertical faces (Churchill-Chu), with argon's properties from
    NIST and air's from Incropera, plus radiation to the box walls, solved for the case temperature.
-3. Seal. Friction torque of two FKM O-rings on a 10 mm shaft (estimate) times the shaft speed at the stroke speeds.
+3. Seal. Friction torque of the two FKM lip seals (bom.csv B08) on the 10 mm shaft (estimate) times the shaft speed
+   at the stroke speeds.
 """
 from __future__ import annotations
 
@@ -164,8 +165,9 @@ def motor_T(gas, P, Tbox, G=0.0):
 
 
 # ---------------- 3. the shaft seal, motor outside ----------------
-F_RING = (3.0, 10.0)            # N of drag per FKM O-ring on a 10 mm shaft, lightly squeezed and PFPE-greased (estimate)
-R_SHAFT = 0.005                 # m (concept: 10 mm ground 316 shaft)
+F_RING = (3.0, 10.0)            # N of drag per FKM lip seal on the 10 mm shaft, PFPE-greased (estimate; the range first
+                                # taken for O-rings, kept until the bench measures the torque)
+R_SHAFT = 0.005                 # m (the 10 mm hardened 420 shaft, bom.csv B11)
 SPEEDS = (40.0, 104.0)          # mm/s spread and return (requirements.csv R2)
 F_STROKE, ETA = 1.9, 0.9        # N (requirements.csv R3); ball-screw efficiency (estimate)
 T_HOLD = 0.52                   # N m [motor]
@@ -253,7 +255,7 @@ def main():
           "gases; argon's lower conductivity cuts the convection by about a quarter."]
 
     # seal
-    L += ["", "## 3. Two FKM O-rings on the 10 mm shaft (motor outside): torque and heat (estimate)", "",
+    L += ["", "## 3. Two FKM lip seals on the 10 mm shaft (motor outside): torque and heat (estimate)", "",
           "| lead | stroke | shaft speed (rev/s) | surface speed (m/s) | seal torque (N m) | seal heat while moving (W) | "
           "stroke torque at 1.9 N (N m) |", "|---|---|---:|---:|---:|---:|---:|"]
     for lead in (4.0, 10.0):
@@ -264,7 +266,10 @@ def main():
             Tload = F_STROKE * lead * 1e-3 / (2 * math.pi * ETA)
             L.append(f"| {lead:g} mm | {name} | {rps:.1f} | {w * R_SHAFT:.2f} | {Tlo:.2f}-{Thi:.2f} | "
                      f"{Tlo * w:.1f}-{Thi * w:.1f} | {Tload:.4f} |")
-    L += ["", f"The motor holds {T_HOLD} N m (published). The seals take 6-19 % of it; the stroke itself well under 1 %."]
+    L += ["", f"The motor holds {T_HOLD} N m (published). The seals take 6-19 % of it; the stroke itself well under 1 %.",
+          "", "The BYU stage returns at 40 mm/s too (requirements R6), so on it both strokes take the 40 mm/s rows; "
+          "the 104 mm/s rows are ftctl's default return. The drag per seal is the range first taken for O-rings, "
+          "kept until the bench measures the torque (a spring scale on a lever)."]
     L += ["", "## 4. Small checks quoted in the review (model on estimates)", ""] + small_checks()
     (OUT / "review_calcs.md").write_text("\n".join(L) + "\n")
     print("\n".join(L))

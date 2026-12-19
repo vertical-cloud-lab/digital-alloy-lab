@@ -265,9 +265,10 @@ the no-brushes rule for FT-1 whichever stage carries it. It belongs to the hoppe
     205 MPa (annealed, minimum). Nothing yields. The hopper, the same on both stages, comes closest, and a fillet
     or the real riveted joint would ease the corner.
   - A jammed seat can hit harder than 50 N (above). Scaled linearly, the 304 corner's peak reaches its yield at
-    about 72 N on the T3 arm and 61 N on the Ø40's. So a jammed hit at 104 mm/s would yield it locally, and one at
-    40 mm/s on the Ø40 is at the edge: a mesh-sensitive peak at a sharp corner, a small plastic zone rather than a
-    failure, and one more reason for the breakaway and the slower return.
+    about 72 N on the T3 arm and 61 N on the Ø40's. So a jammed hit at 104 mm/s would yield it locally on either
+    arm, and so would one at 40 mm/s on the Ø40 (71 N, about 17 % past its 61 N). It is a mesh-sensitive peak at a
+    sharp corner, a small plastic zone rather than a failure, and one more reason for the breakaway and the slower
+    return.
   - The MGN12H blocks see about 5 N·m; HIWIN rates their static moments in the tens of N·m.
 - **Thermal ([`out/review_calcs.md`](out/review_calcs.md)):**
   - 416 plate sliding on the base plate: 0.0 µm/K in z, 1.6 µm/K sideways over 300 mm.
@@ -349,6 +350,10 @@ scenario, with the refund and tax arithmetic, is in [`out/cost.md`](out/cost.md)
   - That meets the 20 N crash limit, with the return at 40 mm/s (Checks). The risk runs the other way: while
     spreading, the seat holds 1.9 N more at the blade, about 5 times the powder's 0.4 N of drag, and the hopper's
     vibration motor shakes it.
+  - Nothing here models whether the seat comes back to the same height after it lets go; T1b measures it. Nothing
+    detects a release either: the motor then feels no load, so the CL42T's position-error alarm doesn't trip, and
+    the build would go on without a blade until someone sees it. A sensor at the seat would catch it; none is
+    drawn.
   - It tips forward at 3.3 N pulled down at the blade, from an estimated 46 N of pull at the 0.5 mm gap (K&J rates
     each magnet 54 N on thick steel with no gap). Its contacts add about 3 µm/N at the blade (Hertz).
   - The hopper's vibration motor will open it at every dose (model: 19-36 N turning at 133-183 Hz against

@@ -371,7 +371,7 @@ two A runs agree to well under a minute.
       (the shorter purge's end): 0.25 %RH for the SHT45, 2 °C of frost point for a hygrometer (estimates).
 
 **Seal check on the bench (before the module goes in):**
-- [ ] The seal housing (shaft, bearings, both O-rings, PFPE grease) bolted over its face O-ring to a small sealed pot
+- [ ] The seal housing (shaft, bearings, both lip seals, PFPE grease) bolted over its face O-ring to a small sealed pot
       (1-2 L, with a valve, and a gauge reading 0.1 mbar). Write down the pot's volume.
 - [ ] Three runs, each: +20 mbar, valve shut, 5 min to settle, then the pressure every 30 s for 10 min: `blank` (a
       blank flange in place of the housing), `still` (housing, shaft still), `turning` (the shaft at the return's
