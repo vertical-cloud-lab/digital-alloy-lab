@@ -34,7 +34,7 @@ T1B_RELEASE = (5.0, 20.0)  # N at the blade, along x: above the 1.9 N spreading 
 T1B_TIP_MIN = 2.0         # N pulled down at the blade before the back ball lifts (model about 4 N)
 T1B_VIB = 5.0             # um, the blade's move over 30 s of the hopper's vibration motor
 T1B_RESEAT = 5.0          # um, every re-seat within this of the re-seats' mean
-T1B_STIFF_FLAG = 25.0     # um/N at the blade, flagged above (model about 20 for the BYU T3 arm); recorded, not a mark
+T1B_STIFF_FLAG = 25.0     # um/N at the blade, flagged above (model about 12 for the BYU T3 arm); recorded, not a mark
 T2_STROKES = 3000
 T2_HOME_MM = 0.05         # the home edge stays within this of the first homing
 T2_CURRENT_RISE = 0.20    # last 100 strokes' median spread current over the first 100's
@@ -565,9 +565,9 @@ def main(argv):
             L += ["| %s | %s | %s | %s | %s | %s | %s | %s | %s | %s | %s |" % (
                 d["stage"], d["run"], stiff, rel, fmt(d["tip"], 1), vib, rsd, yn_(d["ok_release"]), yn_(d["ok_tip"]),
                 yn_(d["ok_vib"]), yn_(d["ok_reseat"]))]
-        L += ["", "- Stiffness is recorded, not a mark: flagged above %g um/N (model: about 20 um/N for the BYU T3 arm, "
-              "16.8 from the bed-recoater FE plus 2.9 for the seat). The Zaber runs the stiffness check only." %
-              T1B_STIFF_FLAG]
+        L += ["", "- Stiffness is recorded, not a mark: flagged above %g um/N. Model: about 12 um/N for the BYU T3 arm "
+              "and 10 for the Ø40's (out/arm_fe.md, with the seat); 16.8 and 11.0 for the hopper on the Zaber's upright "
+              "with its carriage rigid (bed-recoater FE). The Zaber runs the stiffness check only." % T1B_STIFF_FLAG]
     else:
         L += ["No T1b data yet."]
     L += [""]

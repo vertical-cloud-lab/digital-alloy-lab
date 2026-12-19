@@ -39,13 +39,16 @@ the Zaber goes back only if the BYU stage passes T1, T1b, T2 and T3 by Tue Jan 1
     venting or the shop's 6061 as well.
   - Order the BYU parts the day T1 fails. If the stock lands by Jan 6, the shop dates hold; first coupons wait for
     the BYU stage.
-- **On paper the BYU stage is as precise as the Zaber, and no more.**
-  - Predicted blade-height scatter in FT-1: 0.7-2.4 µm (one sigma) for both the BYU stage and the X-LSM150A
-    ([`out/requirements.md`](out/requirements.md) §1, model). On the clean bench: 0.4-1.3 µm and 0.5-1.7 µm.
-  - Half of it is the arm and the powder's push on the blade. The BYU stage's kinematic seat adds about 2.9 µm/N to
-    the arm's 11-17 µm/N (Hertz, model), and its shorter riser may win that back; no FE covers the new arm, and T1b
-    measures it. The rest is the guide's running scatter, an estimate for both. Only T1 can say which stage is
-    better, so T1 runs on both.
+- **On paper the BYU stage is a little more precise than the Zaber, because its arm is stiffer.**
+  - Predicted blade-height scatter in FT-1: 0.7-1.8 µm (one sigma) for the BYU stage, against 0.7-2.4 µm for the
+    X-LSM150A ([`out/requirements.md`](out/requirements.md) §1, model). On the clean bench: 0.4-1.3 µm and
+    0.5-1.7 µm.
+  - Much of it is the arm and the powder's push on the blade. CalculiX, by the base FE's method, gives the BYU arm
+    and its seat 10.2-12.2 µm/N of lift at the blade (Ø40-T3), against 11.0-16.8 µm/N for the hopper on the
+    X-LSM's upright with its carriage taken rigid ([`out/arm_fe.md`](out/arm_fe.md), model). The seat's contacts
+    are about 3 µm/N of that (Hertz).
+  - The rest is the guide's running scatter, an estimate for both. Only T1 can say which stage is better, so T1
+    runs on both, and T1b measures each arm's stiffness.
 - **It does what the used Zaber can't:**
   - 40 mm/s spreading, where the used Zaber tops out at 26 mm/s;
   - a closed loop: the CL42T's encoder reads 2.5 µm a count, and the X-LSM150A has no encoder;
@@ -80,7 +83,7 @@ From [`tests/README.md`](tests/README.md), which has the steps as a checklist. E
 |---|---|
 | T0, indicator floor | sigma ≤ 0.5 µm; for an indicator with 1 µm counts, all 20 readings on two adjacent digits |
 | T1, blade-height repeatability: 20 strokes at each of L, C, R (x = -45, 0, +45) and both ends of the cord | at every point: sigma ≤ 1.5 µm; every stroke within ±5 µm of the point's mean (goal ±3 µm); the last five strokes' mean within 2 µm of the first five's. Straightness is recorded and flagged over 30 µm, not gated |
-| T1b, the arm and the breakaway (BYU; the stiffness on both) | release along ±x between 5 and 20 N at the blade; tipping forward takes ≥ 2 N pulled down at the blade; 30 s of the hopper's vibration moves the blade ≤ 5 µm; every re-seat (after a release, or set back by hand) within ±5 µm of their mean. The blade's stiffness is recorded and flagged over 25 µm/N (model about 20) |
+| T1b, the arm and the breakaway (BYU; the stiffness on both) | release along ±x between 5 and 20 N at the blade; tipping forward takes ≥ 2 N pulled down at the blade; 30 s of the hopper's vibration moves the blade ≤ 5 µm; every re-seat (after a release, or set back by hand) within ±5 µm of their mean. The blade's stiffness is recorded and flagged over 25 µm/N (model about 12 for the BYU T3 arm) |
 | T2, 3,000 strokes in AlSi10Mg (or the surrogate) | no CL42T alarm; every home edge within ±0.05 mm of the first homing; the spread current's median over the last 100 strokes ≤ 1.2 times the first 100's; then T1 passes again, with each point's height moved ≤ 5 µm |
 | T3, the box with the module (B) against FT-0's purge (A) | to 1000 ppm O₂: ≤ A + 1 min and ≤ 1.3 A; idle floor ≤ A + 50 ppm and < 500 ppm; O₂ rise in a 30 min hold ≤ 1.5 times A's; water at the end of the purge no higher than A's within the sensor's resolution |
 | Seal check (proposed) | the turning shaft's seal leaks ≤ 0.02 mbar·L/s more than a blank flange |
@@ -211,13 +214,18 @@ the no-brushes rule for FT-1 whichever stage carries it. It belongs to the hoppe
   - A hard hit at the return speed peaks at F = v·√(m·k). That is about 36 N with the BYU stage's 10 mm lead, 33-70 N
     for the X-LSM150A, and about 8 N once the breakaway lets go.
   - The crash limit is 20 N at the blade, set by the breakaway, not by motor current.
-- **A 50 N hit with the seat jammed (hand calc, this README):**
+- **A 50 N hit with the seat jammed (hand calc, this README, and CalculiX):**
   - Load: 50 N in x at the blade, 91 mm below the T3 arm's center line. That twists the arm by 4.6 N·m, and bends
     it by up to 5 N·m where the gusset ends (y 63), for a hit at the blade's far end.
   - On the arm's 16 x 8 mm bar that is about 18 MPa in torsion and up to 15 MPa in bending: about 35 MPa combined
     (von Mises, with both peaks taken at one point). The riser's 40 x 8 mm section sees up to 9 MPa in torsion and
     under 1 MPa in bending.
   - 6061-T6 yields at 276 MPa, a factor of about 8, so nothing yields.
+  - CalculiX on the arm and hopper, with the seat held rigid ([`out/arm_fe.md`](out/arm_fe.md)), agrees away from
+    the joints: the 99.9th percentile in the 6061 is 36-45 MPa. The peaks sit at the sharp corner where the arm
+    meets the hopper's end wall: 78-123 MPa in the 6061, and 143-168 MPa in the 304 sheet, which yields at about
+    205 MPa (annealed, minimum). Nothing yields. The hopper, the same on both stages, comes closest, and a fillet
+    or the real riveted joint would ease the corner.
   - The MGN12H blocks see about 5 N·m; HIWIN rates their static moments in the tens of N·m.
 - **Thermal ([`out/review_calcs.md`](out/review_calcs.md)):**
   - 416 plate sliding on the base plate: 0.0 µm/K in z, 1.6 µm/K sideways over 300 mm.
@@ -283,8 +291,10 @@ scenario, with the refund and tax arithmetic, is in [`out/cost.md`](out/cost.md)
 
 ## Not done, and open risks
 
-- **No FE.** The rail plate's curl and the arm's 50 N hit are hand calculations and beam models.
-- **The breakaway seat is a model.** Its six ball-on-pin contacts add about 2.9 µm/N at the blade (Hertz), and the
+- **FE covers only the arm and hopper.** CalculiX gives their stiffness and the 50 N hit, with bonded joints on a
+  rigid seat (lower bounds on the compliance, as in the base FE). The rail plate's curl, the carriage and the
+  blocks are hand calculations and beam models.
+- **The breakaway seat is a model.** Its six ball-on-pin contacts add about 3 µm/N at the blade (Hertz), and the
   magnets hold the arm against about 4 N pulled down at the blade, from an estimated 46 N of pull at the 0.5 mm gap
   (K&J rates each magnet 54 N on thick steel with no gap). T1b measures the release, the tip, the vibration hold, the
   re-seat and the stiffness; shims under the magnets tune the first two together.
@@ -324,6 +334,7 @@ scenario, with the refund and tax arithmetic, is in [`out/cost.md`](out/cost.md)
 | [`requirements.py`](requirements.py), [`requirements.csv`](requirements.csv), [`out/requirements.md`](out/requirements.md) | the requirements, from the recoater and powder studies, ftctl and the loop simulation |
 | [`cad/byu_recoater.py`](cad/byu_recoater.py) | the module (CadQuery 2.8): `python byu_recoater.py` writes `cad/step/` |
 | [`cad/fit_check.py`](cad/fit_check.py), [`out/fit_check*.md`](out/fit_check.md) | the fit check in FT-1's model (both beds; `sfu1204`; `BYU_SCREW_EXTRA`) |
+| [`fe/arm_fe.py`](fe/arm_fe.py), [`out/arm_fe.md`](out/arm_fe.md) | CalculiX on the BYU arm and hopper by the base FE's method: the lift at the blade per newton, and the 50 N hit with the seat jammed (gmsh and ccx; about 2 min a bed) |
 | [`cad/drawings.py`](cad/drawings.py), [`cad/drawings/`](cad/drawings/README.md) | the made parts: DXF profiles, STEP solids, an index |
 | [`cad/render.py`](cad/render.py), `out/render_*.png`, `out/drawings_*.png` | renders and drawing sheets |
 | [`argon-review.md`](argon-review.md), [`review_calcs.py`](review_calcs.py), [`purge_model.py`](purge_model.py) | the dry-argon and powder review and its arithmetic |

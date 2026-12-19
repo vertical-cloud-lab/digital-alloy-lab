@@ -151,8 +151,10 @@ blade's stiffness on each stage. Model ([`../out/requirements.md`](../out/requir
 - release along x at about 8-10 N at the blade (R10: at most 20 N);
 - the magnets hold the arm against tipping forward up to about 4 N pulled down at the blade (an estimated 46 N of
   pull at the 0.5 mm gap, 13.5 mm behind the front balls, against the hopper's weight 86 mm in front);
-- about 20 µm/N at the blade for the BYU T3 arm: 16.8 µm/N for the carrier (bed-recoater FE, carriage rigid) plus
-  about 2.9 µm/N for the seat (Hertz). The Zaber's carriage adds its own, unknown.
+- about 12 µm/N at the blade for the BYU T3 arm and 10 µm/N for the Ø40's: CalculiX on the arm held at the balls,
+  plus about 3 µm/N for the seat's contacts (Hertz; [`../out/arm_fe.md`](../out/arm_fe.md)). On the Zaber, 16.8 and
+  11.0 µm/N for the hopper on its upright with the carriage taken rigid (bed-recoater FE), plus the carriage's own,
+  unknown.
 
 **Equipment:** T1's indicator, stand and target. Two slotted masses, 100 g and 200 g, on a wire hook (a lab balance
 set). A push-pull force gauge or a digital luggage scale that reads 0.1 N, up to at least 30 N: borrow one (not in

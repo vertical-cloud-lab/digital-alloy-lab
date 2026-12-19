@@ -154,7 +154,7 @@ def main():
     # T1b: the arm and the breakaway. Its own generator, so the T0-T3 numbers above stay as they were
     r2 = np.random.default_rng(20261219)
     rows = []
-    for stage, run, k_um_n in (("zaber", "SYN-zaber-t1b", 22.0), ("byu", "SYN-byu-t1b", 19.5)):
+    for stage, run, k_um_n in (("zaber", "SYN-zaber-t1b", 18.5), ("byu", "SYN-byu-t1b", 12.5)):
         zero = r2.uniform(-40, 40)
         for trial, load in enumerate((0.0, 0.98, 1.96, 0.0), 1):
             for _ in range(3):
