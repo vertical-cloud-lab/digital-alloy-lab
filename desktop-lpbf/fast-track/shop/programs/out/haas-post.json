@@ -1,0 +1,4521 @@
+{
+ "summary": {
+  "made": "2026-12-17 04:01 UTC",
+  "n": 139,
+  "n_ok": 139,
+  "split_rapids": 0,
+  "low_links": 445,
+  "tool_changes": 290,
+  "max_s": 8100,
+  "max_f": 5000.0,
+  "feed_moves": 151439,
+  "tools": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   20,
+   21,
+   24,
+   25,
+   26,
+   27,
+   28,
+   29,
+   30,
+   31,
+   32,
+   33,
+   34,
+   35,
+   36,
+   37,
+   38,
+   39,
+   40
+  ],
+  "max_pocket": 13,
+  "min_src": 523.0,
+  "min_haas": 523.5
+ },
+ "programs": [
+  {
+   "setup": "MK-01_A",
+   "onum": "O10101",
+   "file": "haas/O10101_MK-01_A.nc",
+   "tools": [
+    [
+     1,
+     1
+    ],
+    [
+     3,
+     3
+    ],
+    [
+     27,
+     11
+    ],
+    [
+     4,
+     4
+    ]
+   ],
+   "ok": true,
+   "feed_moves": 443,
+   "check": "same 443 cutting moves",
+   "min_src": 7.696,
+   "min_haas": 7.707,
+   "rapid_problems": [],
+   "split_rapids": 0,
+   "low_links": 40,
+   "tool_changes": 4,
+   "max_s": 8100,
+   "max_f": 1219.2,
+   "lines_in": 738,
+   "fits": {
+    "DM-1": true,
+    "VF-4": true
+   },
+   "run_min": 7.69
+  },
+  {
+   "setup": "MK-01_B",
+   "onum": "O10102",
+   "file": "haas/O10102_MK-01_B.nc",
+   "tools": [
+    [
+     1,
+     1
+    ],
+    [
+     2,
+     2
+    ],
+    [
+     3,
+     3
+    ],
+    [
+     25,
+     11
+    ],
+    [
+     28,
+     12
+    ],
+    [
+     31,
+     13
+    ]
+   ],
+   "ok": true,
+   "feed_moves": 886,
+   "check": "same 886 cutting moves",
+   "min_src": 8.782,
+   "min_haas": 8.797,
+   "rapid_problems": [],
+   "split_rapids": 0,
+   "low_links": 22,
+   "tool_changes": 6,
+   "max_s": 8100,
+   "max_f": 5000.0,
+   "lines_in": 1128,
+   "fits": {
+    "DM-1": true,
+    "VF-4": true
+   },
+   "run_min": 8.76
+  },
+  {
+   "setup": "MK-01c_A",
+   "onum": "O10131",
+   "file": "haas/O10131_MK-01c_A.nc",
+   "tools": [
+    [
+     1,
+     1
+    ],
+    [
+     27,
+     11
+    ],
+    [
+     4,
+     4
+    ]
+   ],
+   "ok": true,
+   "feed_moves": 199,
+   "check": "same 199 cutting moves",
+   "min_src": 4.249,
+   "min_haas": 4.253,
+   "rapid_problems": [],
+   "split_rapids": 0,
+   "low_links": 16,
+   "tool_changes": 3,
+   "max_s": 8100,
+   "max_f": 1219.2,
+   "lines_in": 332,
+   "fits": {
+    "DM-1": true,
+    "VF-4": true
+   },
+   "run_min": 4.25
+  },
+  {
+   "setup": "MK-01c_B",
+   "onum": "O10132",
+   "file": "haas/O10132_MK-01c_B.nc",
+   "tools": [
+    [
+     1,
+     1
+    ],
+    [
+     2,
+     2
+    ],
+    [
+     3,
+     3
+    ],
+    [
+     25,
+     11
+    ],
+    [
+     28,
+     12
+    ],
+    [
+     33,
+     13
+    ]
+   ],
+   "ok": true,
+   "feed_moves": 727,
+   "check": "same 727 cutting moves",
+   "min_src": 6.658,
+   "min_haas": 6.663,
+   "rapid_problems": [],
+   "split_rapids": 0,
+   "low_links": 6,
+   "tool_changes": 6,
+   "max_s": 8100,
+   "max_f": 5000.0,
+   "lines_in": 881,
+   "fits": {
+    "DM-1": true,
+    "VF-4": true
+   },
+   "run_min": 6.63
+  },
+  {
+   "setup": "MK-02a_A",
+   "onum": "O10211",
+   "file": "haas/O10211_MK-02a_A.nc",
+   "tools": [
+    [
+     2,
+     2
+    ]
+   ],
+   "ok": true,
+   "feed_moves": 31,
+   "check": "same 31 cutting moves",
+   "min_src": 1.115,
+   "min_haas": 1.115,
+   "rapid_problems": [],
+   "split_rapids": 0,
+   "low_links": 0,
+   "tool_changes": 1,
+   "max_s": 7600,
+   "max_f": 1737.36,
+   "lines_in": 62,
+   "fits": {
+    "DM-1": true,
+    "VF-4": true
+   },
+   "run_min": 1.12
+  },
+  {
+   "setup": "MK-02a_B",
+   "onum": "O10212",
+   "file": "haas/O10212_MK-02a_B.nc",
+   "tools": [
+    [
+     2,
+     2
+    ],
+    [
+     3,
+     3
+    ],
+    [
+     27,
+     11
+    ]
+   ],
+   "ok": true,
+   "feed_moves": 2478,
+   "check": "same 2478 cutting moves",
+   "min_src": 16.402,
+   "min_haas": 16.46,
+   "rapid_problems": [],
+   "split_rapids": 0,
+   "low_links": 16,
+   "tool_changes": 4,
+   "max_s": 8100,
+   "max_f": 5000.0,
+   "lines_in": 3383,
+   "fits": {
+    "DM-1": true,
+    "VF-4": true
+   },
+   "run_min": 16.4
+  },
+  {
+   "setup": "MK-02b_A",
+   "onum": "O10221",
+   "file": "haas/O10221_MK-02b_A.nc",
+   "tools": [
+    [
+     2,
+     2
+    ],
+    [
+     3,
+     3
+    ]
+   ],
+   "ok": true,
+   "feed_moves": 99,
+   "check": "same 99 cutting moves",
+   "min_src": 4.124,
+   "min_haas": 4.124,
+   "rapid_problems": [],
+   "split_rapids": 0,
+   "low_links": 0,
+   "tool_changes": 2,
+   "max_s": 8100,
+   "max_f": 1737.36,
+   "lines_in": 200,
+   "fits": {
+    "DM-1": true,
+    "VF-4": true
+   },
+   "run_min": 4.13
+  },
+  {
+   "setup": "MK-02b_B",
+   "onum": "O10222",
+   "file": "haas/O10222_MK-02b_B.nc",
+   "tools": [
+    [
+     2,
+     2
+    ],
+    [
+     27,
+     11
+    ],
+    [
+     7,
+     7
+    ]
+   ],
+   "ok": true,
+   "feed_moves": 5417,
+   "check": "same 5417 cutting moves",
+   "min_src": 14.959,
+   "min_haas": 15.016,
+   "rapid_problems": [],
+   "split_rapids": 0,
+   "low_links": 16,
+   "tool_changes": 3,
+   "max_s": 8100,
+   "max_f": 5000.0,
+   "lines_in": 6692,
+   "fits": {
+    "DM-1": true,
+    "VF-4": true
+   },
+   "run_min": 14.96
+  },
+  {
+   "setup": "MK-02c_A",
+   "onum": "O10231",
+   "file": "haas/O10231_MK-02c_A.nc",
+   "tools": [
+    [
+     2,
+     2
+    ],
+    [
+     25,
+     11
+    ],
+    [
+     26,
+     12
+    ]
+   ],
+   "ok": true,
+   "feed_moves": 2338,
+   "check": "same 2338 cutting moves",
+   "min_src": 9.627,
+   "min_haas": 9.656,
+   "rapid_problems": [],
+   "split_rapids": 0,
+   "low_links": 8,
+   "tool_changes": 3,
+   "max_s": 8100,
+   "max_f": 5000.0,
+   "lines_in": 3132,
+   "fits": {
+    "DM-1": true,
+    "VF-4": true
+   },
+   "run_min": 9.62
+  },
+  {
+   "setup": "MK-02d_A",
+   "onum": "O10241",
+   "file": "haas/O10241_MK-02d_A.nc",
+   "tools": [
+    [
+     2,
+     2
+    ],
+    [
+     29,
+     11
+    ],
+    [
+     3,
+     3
+    ]
+   ],
+   "ok": true,
+   "feed_moves": 7736,
+   "check": "same 7736 cutting moves",
+   "min_src": 14.551,
+   "min_haas": 14.581,
+   "rapid_problems": [],
+   "split_rapids": 0,
+   "low_links": 8,
+   "tool_changes": 3,
+   "max_s": 8100,
+   "max_f": 5000.0,
+   "lines_in": 8851,
+   "fits": {
+    "DM-1": true,
+    "VF-4": true
+   },
+   "run_min": 14.55
+  },
+  {
+   "setup": "MK-02e_A",
+   "onum": "O10251",
+   "file": "haas/O10251_MK-02e_A.nc",
+   "tools": [
+    [
+     2,
+     2
+    ]
+   ],
+   "ok": true,
+   "feed_moves": 62,
+   "check": "same 62 cutting moves",
+   "min_src": 2.226,
+   "min_haas": 2.226,
+   "rapid_problems": [],
+   "split_rapids": 0,
+   "low_links": 0,
+   "tool_changes": 1,
+   "max_s": 7600,
+   "max_f": 1737.36,
+   "lines_in": 93,
+   "fits": {
+    "DM-1": true,
+    "VF-4": true
+   },
+   "run_min": 2.23
+  },
+  {
+   "setup": "MK-02e_B",
+   "onum": "O10252",
+   "file": "haas/O10252_MK-02e_B.nc",
+   "tools": [
+    [
+     2,
+     2
+    ],
+    [
+     29,
+     11
+    ]
+   ],
+   "ok": true,
+   "feed_moves": 6911,
+   "check": "same 6911 cutting moves",
+   "min_src": 29.538,
+   "min_haas": 29.597,
+   "rapid_problems": [],
+   "split_rapids": 0,
+   "low_links": 16,
+   "tool_changes": 2,
+   "max_s": 8100,
+   "max_f": 5000.0,
+   "lines_in": 9067,
+   "fits": {
+    "DM-1": true,
+    "VF-4": true
+   },
+   "run_min": 29.54
+  },
+  {
+   "setup": "MK-02f_A",
+   "onum": "O10261",
+   "file": "haas/O10261_MK-02f_A.nc",
+   "tools": [
+    [
+     26,
+     11
+    ]
+   ],
+   "ok": true,
+   "feed_moves": 9,
+   "check": "same 9 cutting moves",
+   "min_src": 0.047,
+   "min_haas": 0.047,
+   "rapid_problems": [],
+   "split_rapids": 0,
+   "low_links": 0,
+   "tool_changes": 1,
+   "max_s": 8100,
+   "max_f": 672.3,
+   "lines_in": 38,
+   "fits": {
+    "DM-1": true,
+    "VF-4": true
+   },
+   "run_min": 0.05
+  },
+  {
+   "setup": "MK-02f_B",
+   "onum": "O10262",
+   "file": "haas/O10262_MK-02f_B.nc",
+   "tools": [
+    [
+     29,
+     11
+    ]
+   ],
+   "ok": true,
+   "feed_moves": 80,
+   "check": "same 80 cutting moves",
+   "min_src": 0.718,
+   "min_haas": 0.718,
+   "rapid_problems": [],
+   "split_rapids": 0,
+   "low_links": 0,
+   "tool_changes": 1,
+   "max_s": 8100,
+   "max_f": 915.3,
+   "lines_in": 40,
+   "fits": {
+    "DM-1": true,
+    "VF-4": true
+   },
+   "run_min": 0.7
+  },
+  {
+   "setup": "MK-02g_A",
+   "onum": "O10271",
+   "file": "haas/O10271_MK-02g_A.nc",
+   "tools": [
+    [
+     2,
+     2
+    ],
+    [
+     5,
+     5
+    ]
+   ],
+   "ok": true,
+   "feed_moves": 1790,
+   "check": "same 1790 cutting moves",
+   "min_src": 10.911,
+   "min_haas": 10.911,
+   "rapid_problems": [],
+   "split_rapids": 0,
+   "low_links": 0,
+   "tool_changes": 2,
+   "max_s": 8100,
+   "max_f": 5000.0,
+   "lines_in": 2401,
+   "fits": {
+    "DM-1": true,
+    "VF-4": true
+   },
+   "run_min": 10.91
+  },
+  {
+   "setup": "MK-02g_B",
+   "onum": "O10272",
+   "file": "haas/O10272_MK-02g_B.nc",
+   "tools": [
+    [
+     2,
+     2
+    ],
+    [
+     3,
+     3
+    ],
+    [
+     5,
+     5
+    ],
+    [
+     31,
+     11
+    ]
+   ],
+   "ok": true,
+   "feed_moves": 2010,
+   "check": "same 2010 cutting moves",
+   "min_src": 12.163,
+   "min_haas": 12.172,
+   "rapid_problems": [],
+   "split_rapids": 0,
+   "low_links": 6,
+   "tool_changes": 5,
+   "max_s": 8100,
+   "max_f": 5000.0,
+   "lines_in": 2766,
+   "fits": {
+    "DM-1": true,
+    "VF-4": true
+   },
+   "run_min": 12.16
+  },
+  {
+   "setup": "MK-02h_A",
+   "onum": "O10281",
+   "file": "haas/O10281_MK-02h_A.nc",
+   "tools": [
+    [
+     2,
+     2
+    ],
+    [
+     3,
+     3
+    ]
+   ],
+   "ok": true,
+   "feed_moves": 63,
+   "check": "same 63 cutting moves",
+   "min_src": 1.609,
+   "min_haas": 1.609,
+   "rapid_problems": [],
+   "split_rapids": 0,
+   "low_links": 0,
+   "tool_changes": 2,
+   "max_s": 8100,
+   "max_f": 1737.36,
+   "lines_in": 140,
+   "fits": {
+    "DM-1": true,
+    "VF-4": true
+   },
+   "run_min": 1.61
+  },
+  {
+   "setup": "MK-02h_B",
+   "onum": "O10282",
+   "file": "haas/O10282_MK-02h_B.nc",
+   "tools": [
+    [
+     2,
+     2
+    ],
+    [
+     3,
+     3
+    ],
+    [
+     31,
+     11
+    ],
+    [
+     7,
+     7
+    ]
+   ],
+   "ok": true,
+   "feed_moves": 4909,
+   "check": "same 4909 cutting moves",
+   "min_src": 7.874,
+   "min_haas": 7.879,
+   "rapid_problems": [],
+   "split_rapids": 0,
+   "low_links": 3,
+   "tool_changes": 5,
+   "max_s": 8100,
+   "max_f": 5000.0,
+   "lines_in": 5794,
+   "fits": {
+    "DM-1": true,
+    "VF-4": true
+   },
+   "run_min": 7.87
+  },
+  {
+   "setup": "MK-02i_A",
+   "onum": "O10291",
+   "file": "haas/O10291_MK-02i_A.nc",
+   "tools": [
+    [
+     2,
+     2
+    ],
+    [
+     29,
+     11
+    ],
+    [
+     3,
+     3
+    ]
+   ],
+   "ok": true,
+   "feed_moves": 6517,
+   "check": "same 6517 cutting moves",
+   "min_src": 5.073,
+   "min_haas": 5.08,
+   "rapid_problems": [],
+   "split_rapids": 0,
+   "low_links": 4,
+   "tool_changes": 3,
+   "max_s": 8100,
+   "max_f": 5000.0,
+   "lines_in": 7101,
+   "fits": {
+    "DM-1": true,
+    "VF-4": true
+   },
+   "run_min": 5.07
+  },
+  {
+   "setup": "MK-02j_A",
+   "onum": "O10201",
+   "file": "haas/O10201_MK-02j_A.nc",
+   "tools": [
+    [
+     2,
+     2
+    ],
+    [
+     29,
+     11
+    ]
+   ],
+   "ok": true,
+   "feed_moves": 1294,
+   "check": "same 1294 cutting moves",
+   "min_src": 3.76,
+   "min_haas": 3.774,
+   "rapid_problems": [],
+   "split_rapids": 0,
+   "low_links": 8,
+   "tool_changes": 2,
+   "max_s": 8100,
+   "max_f": 5000.0,
+   "lines_in": 1712,
+   "fits": {
+    "DM-1": true,
+    "VF-4": true
+   },
+   "run_min": 3.76
+  },
+  {
+   "setup": "MK-03_A",
+   "onum": "O10301",
+   "file": "haas/O10301_MK-03_A.nc",
+   "tools": [
+    [
+     2,
+     2
+    ],
+    [
+     3,
+     3
+    ],
+    [
+     25,
+     11
+    ]
+   ],
+   "ok": true,
+   "feed_moves": 563,
+   "check": "same 563 cutting moves",
+   "min_src": 5.376,
+   "min_haas": 5.386,
+   "rapid_problems": [],
+   "split_rapids": 0,
+   "low_links": 6,
+   "tool_changes": 4,
+   "max_s": 8100,
+   "max_f": 5000.0,
+   "lines_in": 814,
+   "fits": {
+    "DM-1": true,
+    "VF-4": true
+   },
+   "run_min": 5.37
+  },
+  {
+   "setup": "MK-03_B",
+   "onum": "O10302",
+   "file": "haas/O10302_MK-03_B.nc",
+   "tools": [
+    [
+     2,
+     2
+    ],
+    [
+     3,
+     3
+    ],
+    [
+     25,
+     11
+    ]
+   ],
+   "ok": true,
+   "feed_moves": 578,
+   "check": "same 578 cutting moves",
+   "min_src": 5.466,
+   "min_haas": 5.475,
+   "rapid_problems": [],
+   "split_rapids": 0,
+   "low_links": 6,
+   "tool_changes": 4,
+   "max_s": 8100,
+   "max_f": 5000.0,
+   "lines_in": 820,
+   "fits": {
+    "DM-1": true,
+    "VF-4": true
+   },
+   "run_min": 5.45
+  },
+  {
+   "setup": "MK-03_C",
+   "onum": "O10303",
+   "file": "haas/O10303_MK-03_C.nc",
+   "tools": [
+    [
+     21,
+     11
+    ],
+    [
+     36,
+     12
+    ]
+   ],
+   "ok": true,
+   "feed_moves": 38,
+   "check": "same 38 cutting moves",
+   "min_src": 0.194,
+   "min_haas": 0.194,
+   "rapid_problems": [],
+   "split_rapids": 0,
+   "low_links": 0,
+   "tool_changes": 2,
+   "max_s": 8100,
+   "max_f": 1215.0,
+   "lines_in": 64,
+   "fits": {
+    "DM-1": true,
+    "VF-4": true
+   },
+   "run_min": 0.18
+  },
+  {
+   "setup": "MK-04_A",
+   "onum": "O10401",
+   "file": "haas/O10401_MK-04_A.nc",
+   "tools": [
+    [
+     21,
+     11
+    ],
+    [
+     36,
+     12
+    ],
+    [
+     3,
+     3
+    ]
+   ],
+   "ok": true,
+   "feed_moves": 58,
+   "check": "same 58 cutting moves",
+   "min_src": 0.328,
+   "min_haas": 0.328,
+   "rapid_problems": [],
+   "split_rapids": 0,
+   "low_links": 0,
+   "tool_changes": 3,
+   "max_s": 8100,
+   "max_f": 1215.0,
+   "lines_in": 149,
+   "fits": {
+    "DM-1": true,
+    "VF-4": true
+   },
+   "run_min": 0.31
+  },
+  {
+   "setup": "MK-04_B",
+   "onum": "O10402",
+   "file": "haas/O10402_MK-04_B.nc",
+   "tools": [
+    [
+     20,
+     11
+    ]
+   ],
+   "ok": true,
+   "feed_moves": 12,
+   "check": "same 12 cutting moves",
+   "min_src": 0.075,
+   "min_haas": 0.075,
+   "rapid_problems": [],
+   "split_rapids": 0,
+   "low_links": 0,
+   "tool_changes": 1,
+   "max_s": 8100,
+   "max_f": 324.0,
+   "lines_in": 38,
+   "fits": {
+    "DM-1": true,
+    "VF-4": true
+   },
+   "run_min": 0.07
+  },
+  {
+   "setup": "MK-04_C",
+   "onum": "O10403",
+   "file": "haas/O10403_MK-04_C.nc",
+   "tools": [
+    [
+     25,
+     11
+    ]
+   ],
+   "ok": true,
+   "feed_moves": 13,
+   "check": "same 13 cutting moves",
+   "min_src": 0.052,
+   "min_haas": 0.052,
+   "rapid_problems": [],
+   "split_rapids": 0,
+   "low_links": 0,
+   "tool_changes": 1,
+   "max_s": 8100,
+   "max_f": 502.2,
+   "lines_in": 34,
+   "fits": {
+    "DM-1": true,
+    "VF-4": true
+   },
+   "run_min": 0.05
+  },
+  {
+   "setup": "MK-05_A",
+   "onum": "O10501",
+   "file": "haas/O10501_MK-05_A.nc",
+   "tools": [
+    [
+     24,
+     11
+    ],
+    [
+     7,
+     7
+    ]
+   ],
+   "ok": true,
+   "feed_moves": 15,
+   "check": "same 15 cutting moves",
+   "min_src": 0.118,
+   "min_haas": 0.118,
+   "rapid_problems": [],
+   "split_rapids": 0,
+   "low_links": 0,
+   "tool_changes": 2,
+   "max_s": 8100,
+   "max_f": 486.0,
+   "lines_in": 66,
+   "fits": {
+    "DM-1": true,
+    "VF-4": true
+   },
+   "run_min": 0.11
+  },
+  {
+   "setup": "MK-06a_A",
+   "onum": "O10611",
+   "file": "haas/O10611_MK-06a_A.nc",
+   "tools": [
+    [
+     8,
+     8
+    ]
+   ],
+   "ok": true,
+   "feed_moves": 136,
+   "check": "same 136 cutting moves",
+   "min_src": 6.015,
+   "min_haas": 6.015,
+   "rapid_problems": [],
+   "split_rapids": 0,
+   "low_links": 0,
+   "tool_changes": 1,
+   "max_s": 5000,
+   "max_f": 76.2,
+   "lines_in": 167,
+   "fits": {
+    "DM-1": true,
+    "VF-4": true
+   },
+   "run_min": 6.02
+  },
+  {
+   "setup": "MK-06a_B",
+   "onum": "O10612",
+   "file": "haas/O10612_MK-06a_B.nc",
+   "tools": [
+    [
+     25,
+     11
+    ]
+   ],
+   "ok": true,
+   "feed_moves": 2,
+   "check": "same 2 cutting moves",
+   "min_src": 0.009,
+   "min_haas": 0.009,
+   "rapid_problems": [],
+   "split_rapids": 0,
+   "low_links": 0,
+   "tool_changes": 1,
+   "max_s": 8100,
+   "max_f": 502.2,
+   "lines_in": 34,
+   "fits": {
+    "DM-1": true,
+    "VF-4": true
+   },
+   "run_min": 0.01
+  },
+  {
+   "setup": "MK-06b_A",
+   "onum": "O10621",
+   "file": "haas/O10621_MK-06b_A.nc",
+   "tools": [
+    [
+     8,
+     8
+    ]
+   ],
+   "ok": true,
+   "feed_moves": 136,
+   "check": "same 136 cutting moves",
+   "min_src": 6.015,
+   "min_haas": 6.015,
+   "rapid_problems": [],
+   "split_rapids": 0,
+   "low_links": 0,
+   "tool_changes": 1,
+   "max_s": 5000,
+   "max_f": 76.2,
+   "lines_in": 167,
+   "fits": {
+    "DM-1": true,
+    "VF-4": true
+   },
+   "run_min": 6.02
+  },
+  {
+   "setup": "MK-06b_B",
+   "onum": "O10622",
+   "file": "haas/O10622_MK-06b_B.nc",
+   "tools": [
+    [
+     25,
+     11
+    ]
+   ],
+   "ok": true,
+   "feed_moves": 2,
+   "check": "same 2 cutting moves",
+   "min_src": 0.009,
+   "min_haas": 0.009,
+   "rapid_problems": [],
+   "split_rapids": 0,
+   "low_links": 0,
+   "tool_changes": 1,
+   "max_s": 8100,
+   "max_f": 502.2,
+   "lines_in": 34,
+   "fits": {
+    "DM-1": true,
+    "VF-4": true
+   },
+   "run_min": 0.01
+  },
+  {
+   "setup": "MK-06c_A",
+   "onum": "O10631",
+   "file": "haas/O10631_MK-06c_A.nc",
+   "tools": [
+    [
+     8,
+     8
+    ]
+   ],
+   "ok": true,
+   "feed_moves": 136,
+   "check": "same 136 cutting moves",
+   "min_src": 6.015,
+   "min_haas": 6.015,
+   "rapid_problems": [],
+   "split_rapids": 0,
+   "low_links": 0,
+   "tool_changes": 1,
+   "max_s": 5000,
+   "max_f": 76.2,
+   "lines_in": 167,
+   "fits": {
+    "DM-1": true,
+    "VF-4": true
+   },
+   "run_min": 6.02
+  },
+  {
+   "setup": "MK-06c_B",
+   "onum": "O10632",
+   "file": "haas/O10632_MK-06c_B.nc",
+   "tools": [
+    [
+     25,
+     11
+    ]
+   ],
+   "ok": true,
+   "feed_moves": 2,
+   "check": "same 2 cutting moves",
+   "min_src": 0.009,
+   "min_haas": 0.009,
+   "rapid_problems": [],
+   "split_rapids": 0,
+   "low_links": 0,
+   "tool_changes": 1,
+   "max_s": 8100,
+   "max_f": 502.2,
+   "lines_in": 34,
+   "fits": {
+    "DM-1": true,
+    "VF-4": true
+   },
+   "run_min": 0.01
+  },
+  {
+   "setup": "MK-06d_A",
+   "onum": "O10641",
+   "file": "haas/O10641_MK-06d_A.nc",
+   "tools": [
+    [
+     25,
+     11
+    ]
+   ],
+   "ok": true,
+   "feed_moves": 2,
+   "check": "same 2 cutting moves",
+   "min_src": 0.009,
+   "min_haas": 0.009,
+   "rapid_problems": [],
+   "split_rapids": 0,
+   "low_links": 0,
+   "tool_changes": 1,
+   "max_s": 8100,
+   "max_f": 502.2,
+   "lines_in": 34,
+   "fits": {
+    "DM-1": true,
+    "VF-4": true
+   },
+   "run_min": 0.01
+  },
+  {
+   "setup": "MK-07_A",
+   "onum": "O10701",
+   "file": "haas/O10701_MK-07_A.nc",
+   "tools": [
+    [
+     2,
+     2
+    ],
+    [
+     5,
+     5
+    ]
+   ],
+   "ok": true,
+   "feed_moves": 107,
+   "check": "same 107 cutting moves",
+   "min_src": 4.886,
+   "min_haas": 4.886,
+   "rapid_problems": [],
+   "split_rapids": 0,
+   "low_links": 0,
+   "tool_changes": 2,
+   "max_s": 8100,
+   "max_f": 5000.0,
+   "lines_in": 193,
+   "fits": {
+    "DM-1": true,
+    "VF-4": true
+   },
+   "run_min": 4.89
+  },
+  {
+   "setup": "MK-07_B",
+   "onum": "O10702",
+   "file": "haas/O10702_MK-07_B.nc",
+   "tools": [
+    [
+     2,
+     2
+    ],
+    [
+     25,
+     11
+    ],
+    [
+     31,
+     12
+    ],
+    [
+     4,
+     4
+    ]
+   ],
+   "ok": true,
+   "feed_moves": 445,
+   "check": "same 445 cutting moves",
+   "min_src": 8.263,
+   "min_haas": 8.268,
+   "rapid_problems": [],
+   "split_rapids": 0,
+   "low_links": 12,
+   "tool_changes": 4,
+   "max_s": 8100,
+   "max_f": 5000.0,
+   "lines_in": 640,
+   "fits": {
+    "DM-1": true,
+    "VF-4": true
+   },
+   "run_min": 8.26
+  },
+  {
+   "setup": "MK-08c_A",
+   "onum": "O10831",
+   "file": "haas/O10831_MK-08c_A.nc",
+   "tools": [
+    [
+     2,
+     2
+    ],
+    [
+     3,
+     3
+    ]
+   ],
+   "ok": true,
+   "feed_moves": 291,
+   "check": "same 291 cutting moves",
+   "min_src": 0.63,
+   "min_haas": 0.63,
+   "rapid_problems": [],
+   "split_rapids": 0,
+   "low_links": 0,
+   "tool_changes": 2,
+   "max_s": 8100,
+   "max_f": 5000.0,
+   "lines_in": 417,
+   "fits": {
+    "DM-1": true,
+    "VF-4": true
+   },
+   "run_min": 0.63
+  },
+  {
+   "setup": "MK-08c_B",
+   "onum": "O10832",
+   "file": "haas/O10832_MK-08c_B.nc",
+   "tools": [
+    [
+     2,
+     2
+    ],
+    [
+     5,
+     5
+    ]
+   ],
+   "ok": true,
+   "feed_moves": 60,
+   "check": "same 60 cutting moves",
+   "min_src": 3.058,
+   "min_haas": 3.058,
+   "rapid_problems": [],
+   "split_rapids": 0,
+   "low_links": 0,
+   "tool_changes": 2,
+   "max_s": 8100,
+   "max_f": 1737.36,
+   "lines_in": 128,
+   "fits": {
+    "DM-1": true,
+    "VF-4": true
+   },
+   "run_min": 3.06
+  },
+  {
+   "setup": "MK-08c_C",
+   "onum": "O10833",
+   "file": "haas/O10833_MK-08c_C.nc",
+   "tools": [
+    [
+     20,
+     11
+    ]
+   ],
+   "ok": true,
+   "feed_moves": 8,
+   "check": "same 8 cutting moves",
+   "min_src": 0.05,
+   "min_haas": 0.05,
+   "rapid_problems": [],
+   "split_rapids": 0,
+   "low_links": 0,
+   "tool_changes": 1,
+   "max_s": 8100,
+   "max_f": 324.0,
+   "lines_in": 36,
+   "fits": {
+    "DM-1": true,
+    "VF-4": true
+   },
+   "run_min": 0.05
+  },
+  {
+   "setup": "MK-08d_A",
+   "onum": "O10841",
+   "file": "haas/O10841_MK-08d_A.nc",
+   "tools": [
+    [
+     2,
+     2
+    ],
+    [
+     27,
+     11
+    ],
+    [
+     4,
+     4
+    ]
+   ],
+   "ok": true,
+   "feed_moves": 124,
+   "check": "same 124 cutting moves",
+   "min_src": 0.923,
+   "min_haas": 0.923,
+   "rapid_problems": [],
+   "split_rapids": 0,
+   "low_links": 2,
+   "tool_changes": 3,
+   "max_s": 8100,
+   "max_f": 5000.0,
+   "lines_in": 237,
+   "fits": {
+    "DM-1": true,
+    "VF-4": true
+   },
+   "run_min": 0.93
+  },
+  {
+   "setup": "MK-08d_B",
+   "onum": "O10842",
+   "file": "haas/O10842_MK-08d_B.nc",
+   "tools": [
+    [
+     2,
+     2
+    ]
+   ],
+   "ok": true,
+   "feed_moves": 19,
+   "check": "same 19 cutting moves",
+   "min_src": 0.131,
+   "min_haas": 0.131,
+   "rapid_problems": [],
+   "split_rapids": 0,
+   "low_links": 0,
+   "tool_changes": 1,
+   "max_s": 7600,
+   "max_f": 1737.36,
+   "lines_in": 50,
+   "fits": {
+    "DM-1": true,
+    "VF-4": true
+   },
+   "run_min": 0.13
+  },
+  {
+   "setup": "MK-08d_C",
+   "onum": "O10843",
+   "file": "haas/O10843_MK-08d_C.nc",
+   "tools": [
+    [
+     25,
+     11
+    ]
+   ],
+   "ok": true,
+   "feed_moves": 10,
+   "check": "same 10 cutting moves",
+   "min_src": 0.057,
+   "min_haas": 0.057,
+   "rapid_problems": [],
+   "split_rapids": 0,
+   "low_links": 0,
+   "tool_changes": 1,
+   "max_s": 8100,
+   "max_f": 502.2,
+   "lines_in": 36,
+   "fits": {
+    "DM-1": true,
+    "VF-4": true
+   },
+   "run_min": 0.05
+  },
+  {
+   "setup": "MK-08e_A",
+   "onum": "O10851",
+   "file": "haas/O10851_MK-08e_A.nc",
+   "tools": [
+    [
+     2,
+     2
+    ]
+   ],
+   "ok": true,
+   "feed_moves": 2913,
+   "check": "same 2913 cutting moves",
+   "min_src": 3.235,
+   "min_haas": 3.235,
+   "rapid_problems": [],
+   "split_rapids": 0,
+   "low_links": 0,
+   "tool_changes": 1,
+   "max_s": 7600,
+   "max_f": 5000.0,
+   "lines_in": 3619,
+   "fits": {
+    "DM-1": true,
+    "VF-4": true
+   },
+   "run_min": 3.24
+  },
+  {
+   "setup": "MK-08e_B",
+   "onum": "O10852",
+   "file": "haas/O10852_MK-08e_B.nc",
+   "tools": [
+    [
+     2,
+     2
+    ]
+   ],
+   "ok": true,
+   "feed_moves": 3303,
+   "check": "same 3303 cutting moves",
+   "min_src": 3.32,
+   "min_haas": 3.32,
+   "rapid_problems": [],
+   "split_rapids": 0,
+   "low_links": 0,
+   "tool_changes": 1,
+   "max_s": 7600,
+   "max_f": 5000.0,
+   "lines_in": 4089,
+   "fits": {
+    "DM-1": true,
+    "VF-4": true
+   },
+   "run_min": 3.32
+  },
+  {
+   "setup": "MK-08e_C",
+   "onum": "O10853",
+   "file": "haas/O10853_MK-08e_C.nc",
+   "tools": [
+    [
+     3,
+     3
+    ],
+    [
+     25,
+     11
+    ],
+    [
+     27,
+     12
+    ],
+    [
+     9,
+     9
+    ]
+   ],
+   "ok": true,
+   "feed_moves": 200,
+   "check": "same 200 cutting moves",
+   "min_src": 3.57,
+   "min_haas": 3.574,
+   "rapid_problems": [],
+   "split_rapids": 0,
+   "low_links": 16,
+   "tool_changes": 4,
+   "max_s": 8100,
+   "max_f": 925.83,
+   "lines_in": 357,
+   "fits": {
+    "DM-1": true,
+    "VF-4": true
+   },
+   "run_min": 3.57
+  },
+  {
+   "setup": "MK-08f_A",
+   "onum": "O10861",
+   "file": "haas/O10861_MK-08f_A.nc",
+   "tools": [
+    [
+     2,
+     2
+    ],
+    [
+     27,
+     11
+    ],
+    [
+     4,
+     4
+    ]
+   ],
+   "ok": true,
+   "feed_moves": 118,
+   "check": "same 118 cutting moves",
+   "min_src": 0.854,
+   "min_haas": 0.855,
+   "rapid_problems": [],
+   "split_rapids": 0,
+   "low_links": 2,
+   "tool_changes": 3,
+   "max_s": 8100,
+   "max_f": 5000.0,
+   "lines_in": 231,
+   "fits": {
+    "DM-1": true,
+    "VF-4": true
+   },
+   "run_min": 0.86
+  },
+  {
+   "setup": "MK-08f_B",
+   "onum": "O10862",
+   "file": "haas/O10862_MK-08f_B.nc",
+   "tools": [
+    [
+     2,
+     2
+    ]
+   ],
+   "ok": true,
+   "feed_moves": 13,
+   "check": "same 13 cutting moves",
+   "min_src": 0.091,
+   "min_haas": 0.091,
+   "rapid_problems": [],
+   "split_rapids": 0,
+   "low_links": 0,
+   "tool_changes": 1,
+   "max_s": 7600,
+   "max_f": 1737.36,
+   "lines_in": 44,
+   "fits": {
+    "DM-1": true,
+    "VF-4": true
+   },
+   "run_min": 0.09
+  },
+  {
+   "setup": "MK-08f_C",
+   "onum": "O10863",
+   "file": "haas/O10863_MK-08f_C.nc",
+   "tools": [
+    [
+     25,
+     11
+    ]
+   ],
+   "ok": true,
+   "feed_moves": 10,
+   "check": "same 10 cutting moves",
+   "min_src": 0.057,
+   "min_haas": 0.057,
+   "rapid_problems": [],
+   "split_rapids": 0,
+   "low_links": 0,
+   "tool_changes": 1,
+   "max_s": 8100,
+   "max_f": 502.2,
+   "lines_in": 36,
+   "fits": {
+    "DM-1": true,
+    "VF-4": true
+   },
+   "run_min": 0.05
+  },
+  {
+   "setup": "MK-09a_A",
+   "onum": "O10911",
+   "file": "haas/O10911_MK-09a_A.nc",
+   "tools": [
+    [
+     1,
+     1
+    ],
+    [
+     31,
+     11
+    ],
+    [
+     7,
+     7
+    ]
+   ],
+   "ok": true,
+   "feed_moves": 25,
+   "check": "same 25 cutting moves",
+   "min_src": 1.267,
+   "min_haas": 1.267,
+   "rapid_problems": [],
+   "split_rapids": 0,
+   "low_links": 0,
+   "tool_changes": 3,
+   "max_s": 8100,
+   "max_f": 1219.2,
+   "lines_in": 100,
+   "fits": {
+    "DM-1": true,
+    "VF-4": true
+   },
+   "run_min": 1.27
+  },
+  {
+   "setup": "MK-09a_B",
+   "onum": "O10912",
+   "file": "haas/O10912_MK-09a_B.nc",
+   "tools": [
+    [
+     1,
+     1
+    ],
+    [
+     2,
+     2
+    ],
+    [
+     28,
+     11
+    ],
+    [
+     33,
+     12
+    ],
+    [
+     4,
+     4
+    ]
+   ],
+   "ok": true,
+   "feed_moves": 8093,
+   "check": "same 8093 cutting moves",
+   "min_src": 24.847,
+   "min_haas": 24.863,
+   "rapid_problems": [],
+   "split_rapids": 0,
+   "low_links": 20,
+   "tool_changes": 5,
+   "max_s": 8100,
+   "max_f": 5000.0,
+   "lines_in": 8845,
+   "fits": {
+    "DM-1": true,
+    "VF-4": true
+   },
+   "run_min": 24.85
+  },
+  {
+   "setup": "MK-09a_C",
+   "onum": "O10913",
+   "file": "haas/O10913_MK-09a_C.nc",
+   "tools": [
+    [
+     28,
+     11
+    ]
+   ],
+   "ok": true,
+   "feed_moves": 16,
+   "check": "same 16 cutting moves",
+   "min_src": 0.1,
+   "min_haas": 0.1,
+   "rapid_problems": [],
+   "split_rapids": 0,
+   "low_links": 0,
+   "tool_changes": 1,
+   "max_s": 8100,
+   "max_f": 850.5,
+   "lines_in": 40,
+   "fits": {
+    "DM-1": true,
+    "VF-4": true
+   },
+   "run_min": 0.1
+  },
+  {
+   "setup": "MK-09c_A",
+   "onum": "O10931",
+   "file": "haas/O10931_MK-09c_A.nc",
+   "tools": [
+    [
+     31,
+     11
+    ]
+   ],
+   "ok": true,
+   "feed_moves": 4,
+   "check": "same 4 cutting moves",
+   "min_src": 0.025,
+   "min_haas": 0.025,
+   "rapid_problems": [],
+   "split_rapids": 0,
+   "low_links": 0,
+   "tool_changes": 1,
+   "max_s": 8100,
+   "max_f": 1117.8,
+   "lines_in": 36,
+   "fits": {
+    "DM-1": true,
+    "VF-4": true
+   },
+   "run_min": 0.03
+  },
+  {
+   "setup": "MK-09c_B",
+   "onum": "O10932",
+   "file": "haas/O10932_MK-09c_B.nc",
+   "tools": [
+    [
+     33,
+     11
+    ]
+   ],
+   "ok": true,
+   "feed_moves": 2,
+   "check": "same 2 cutting moves",
+   "min_src": 0.012,
+   "min_haas": 0.012,
+   "rapid_problems": [],
+   "split_rapids": 0,
+   "low_links": 0,
+   "tool_changes": 1,
+   "max_s": 8100,
+   "max_f": 1215.0,
+   "lines_in": 34,
+   "fits": {
+    "DM-1": true,
+    "VF-4": true
+   },
+   "run_min": 0.01
+  },
+  {
+   "setup": "MK-09d_A",
+   "onum": "O10941",
+   "file": "haas/O10941_MK-09d_A.nc",
+   "tools": [
+    [
+     1,
+     1
+    ]
+   ],
+   "ok": true,
+   "feed_moves": 21,
+   "check": "same 21 cutting moves",
+   "min_src": 1.085,
+   "min_haas": 1.085,
+   "rapid_problems": [],
+   "split_rapids": 0,
+   "low_links": 0,
+   "tool_changes": 1,
+   "max_s": 3000,
+   "max_f": 1219.2,
+   "lines_in": 52,
+   "fits": {
+    "DM-1": true,
+    "VF-4": true
+   },
+   "run_min": 1.09
+  },
+  {
+   "setup": "MK-09d_B",
+   "onum": "O10942",
+   "file": "haas/O10942_MK-09d_B.nc",
+   "tools": [
+    [
+     1,
+     1
+    ],
+    [
+     2,
+     2
+    ],
+    [
+     29,
+     11
+    ],
+    [
+     31,
+     12
+    ],
+    [
+     33,
+     13
+    ],
+    [
+     4,
+     4
+    ]
+   ],
+   "ok": true,
+   "feed_moves": 11001,
+   "check": "same 11001 cutting moves",
+   "min_src": 39.667,
+   "min_haas": 39.682,
+   "rapid_problems": [],
+   "split_rapids": 0,
+   "low_links": 38,
+   "tool_changes": 6,
+   "max_s": 8100,
+   "max_f": 5000.0,
+   "lines_in": 12421,
+   "fits": {
+    "DM-1": true,
+    "VF-4": true
+   },
+   "run_min": 39.67
+  },
+  {
+   "setup": "MK-09e_A",
+   "onum": "O10951",
+   "file": "haas/O10951_MK-09e_A.nc",
+   "tools": [
+    [
+     2,
+     2
+    ]
+   ],
+   "ok": true,
+   "feed_moves": 1521,
+   "check": "same 1521 cutting moves",
+   "min_src": 2.236,
+   "min_haas": 2.236,
+   "rapid_problems": [],
+   "split_rapids": 0,
+   "low_links": 0,
+   "tool_changes": 1,
+   "max_s": 7600,
+   "max_f": 5000.0,
+   "lines_in": 2025,
+   "fits": {
+    "DM-1": true,
+    "VF-4": true
+   },
+   "run_min": 2.24
+  },
+  {
+   "setup": "MK-09e_B",
+   "onum": "O10952",
+   "file": "haas/O10952_MK-09e_B.nc",
+   "tools": [
+    [
+     28,
+     11
+    ]
+   ],
+   "ok": true,
+   "feed_moves": 8,
+   "check": "same 8 cutting moves",
+   "min_src": 0.047,
+   "min_haas": 0.047,
+   "rapid_problems": [],
+   "split_rapids": 0,
+   "low_links": 0,
+   "tool_changes": 1,
+   "max_s": 8100,
+   "max_f": 850.5,
+   "lines_in": 36,
+   "fits": {
+    "DM-1": true,
+    "VF-4": true
+   },
+   "run_min": 0.05
+  },
+  {
+   "setup": "MK-09e_C",
+   "onum": "O10953",
+   "file": "haas/O10953_MK-09e_C.nc",
+   "tools": [
+    [
+     28,
+     11
+    ]
+   ],
+   "ok": true,
+   "feed_moves": 8,
+   "check": "same 8 cutting moves",
+   "min_src": 0.047,
+   "min_haas": 0.047,
+   "rapid_problems": [],
+   "split_rapids": 0,
+   "low_links": 0,
+   "tool_changes": 1,
+   "max_s": 8100,
+   "max_f": 850.5,
+   "lines_in": 36,
+   "fits": {
+    "DM-1": true,
+    "VF-4": true
+   },
+   "run_min": 0.05
+  },
+  {
+   "setup": "MK-09f_A",
+   "onum": "O10961",
+   "file": "haas/O10961_MK-09f_A.nc",
+   "tools": [
+    [
+     1,
+     1
+    ]
+   ],
+   "ok": true,
+   "feed_moves": 9,
+   "check": "same 9 cutting moves",
+   "min_src": 1.114,
+   "min_haas": 1.114,
+   "rapid_problems": [],
+   "split_rapids": 0,
+   "low_links": 0,
+   "tool_changes": 1,
+   "max_s": 3000,
+   "max_f": 1219.2,
+   "lines_in": 40,
+   "fits": {
+    "DM-1": true,
+    "VF-4": true
+   },
+   "run_min": 1.12
+  },
+  {
+   "setup": "MK-09f_B",
+   "onum": "O10962",
+   "file": "haas/O10962_MK-09f_B.nc",
+   "tools": [
+    [
+     1,
+     1
+    ],
+    [
+     2,
+     2
+    ],
+    [
+     28,
+     11
+    ],
+    [
+     31,
+     12
+    ],
+    [
+     4,
+     4
+    ]
+   ],
+   "ok": true,
+   "feed_moves": 794,
+   "check": "same 794 cutting moves",
+   "min_src": 11.001,
+   "min_haas": 11.01,
+   "rapid_problems": [],
+   "split_rapids": 0,
+   "low_links": 24,
+   "tool_changes": 5,
+   "max_s": 8100,
+   "max_f": 5000.0,
+   "lines_in": 995,
+   "fits": {
+    "DM-1": true,
+    "VF-4": true
+   },
+   "run_min": 11.0
+  },
+  {
+   "setup": "MK-09g_A",
+   "onum": "O10971",
+   "file": "haas/O10971_MK-09g_A.nc",
+   "tools": [
+    [
+     2,
+     2
+    ]
+   ],
+   "ok": true,
+   "feed_moves": 417,
+   "check": "same 417 cutting moves",
+   "min_src": 0.557,
+   "min_haas": 0.557,
+   "rapid_problems": [],
+   "split_rapids": 0,
+   "low_links": 0,
+   "tool_changes": 1,
+   "max_s": 7600,
+   "max_f": 5000.0,
+   "lines_in": 576,
+   "fits": {
+    "DM-1": true,
+    "VF-4": true
+   },
+   "run_min": 0.56
+  },
+  {
+   "setup": "MK-09g_B",
+   "onum": "O10972",
+   "file": "haas/O10972_MK-09g_B.nc",
+   "tools": [
+    [
+     28,
+     11
+    ]
+   ],
+   "ok": true,
+   "feed_moves": 4,
+   "check": "same 4 cutting moves",
+   "min_src": 0.023,
+   "min_haas": 0.023,
+   "rapid_problems": [],
+   "split_rapids": 0,
+   "low_links": 0,
+   "tool_changes": 1,
+   "max_s": 8100,
+   "max_f": 850.5,
+   "lines_in": 34,
+   "fits": {
+    "DM-1": true,
+    "VF-4": true
+   },
+   "run_min": 0.03
+  },
+  {
+   "setup": "MK-09g_C",
+   "onum": "O10973",
+   "file": "haas/O10973_MK-09g_C.nc",
+   "tools": [
+    [
+     26,
+     11
+    ]
+   ],
+   "ok": true,
+   "feed_moves": 10,
+   "check": "same 10 cutting moves",
+   "min_src": 0.059,
+   "min_haas": 0.059,
+   "rapid_problems": [],
+   "split_rapids": 0,
+   "low_links": 0,
+   "tool_changes": 1,
+   "max_s": 8100,
+   "max_f": 672.3,
+   "lines_in": 36,
+   "fits": {
+    "DM-1": true,
+    "VF-4": true
+   },
+   "run_min": 0.06
+  },
+  {
+   "setup": "MK-10a_A",
+   "onum": "O11011",
+   "file": "haas/O11011_MK-10a_A.nc",
+   "tools": [
+    [
+     25,
+     11
+    ]
+   ],
+   "ok": true,
+   "feed_moves": 12,
+   "check": "same 12 cutting moves",
+   "min_src": 0.074,
+   "min_haas": 0.074,
+   "rapid_problems": [],
+   "split_rapids": 0,
+   "low_links": 0,
+   "tool_changes": 1,
+   "max_s": 8100,
+   "max_f": 502.2,
+   "lines_in": 40,
+   "fits": {
+    "DM-1": true,
+    "VF-4": true
+   },
+   "run_min": 0.07
+  },
+  {
+   "setup": "MK-10a_B",
+   "onum": "O11012",
+   "file": "haas/O11012_MK-10a_B.nc",
+   "tools": [
+    [
+     25,
+     11
+    ]
+   ],
+   "ok": true,
+   "feed_moves": 12,
+   "check": "same 12 cutting moves",
+   "min_src": 0.074,
+   "min_haas": 0.074,
+   "rapid_problems": [],
+   "split_rapids": 0,
+   "low_links": 0,
+   "tool_changes": 1,
+   "max_s": 8100,
+   "max_f": 502.2,
+   "lines_in": 40,
+   "fits": {
+    "DM-1": true,
+    "VF-4": true
+   },
+   "run_min": 0.07
+  },
+  {
+   "setup": "MK-10b_A",
+   "onum": "O11021",
+   "file": "haas/O11021_MK-10b_A.nc",
+   "tools": [
+    [
+     25,
+     11
+    ]
+   ],
+   "ok": true,
+   "feed_moves": 12,
+   "check": "same 12 cutting moves",
+   "min_src": 0.073,
+   "min_haas": 0.073,
+   "rapid_problems": [],
+   "split_rapids": 0,
+   "low_links": 0,
+   "tool_changes": 1,
+   "max_s": 8100,
+   "max_f": 502.2,
+   "lines_in": 40,
+   "fits": {
+    "DM-1": true,
+    "VF-4": true
+   },
+   "run_min": 0.07
+  },
+  {
+   "setup": "MK-10b_B",
+   "onum": "O11022",
+   "file": "haas/O11022_MK-10b_B.nc",
+   "tools": [
+    [
+     25,
+     11
+    ]
+   ],
+   "ok": true,
+   "feed_moves": 12,
+   "check": "same 12 cutting moves",
+   "min_src": 0.073,
+   "min_haas": 0.073,
+   "rapid_problems": [],
+   "split_rapids": 0,
+   "low_links": 0,
+   "tool_changes": 1,
+   "max_s": 8100,
+   "max_f": 502.2,
+   "lines_in": 40,
+   "fits": {
+    "DM-1": true,
+    "VF-4": true
+   },
+   "run_min": 0.07
+  },
+  {
+   "setup": "MK-10c_A",
+   "onum": "O11031",
+   "file": "haas/O11031_MK-10c_A.nc",
+   "tools": [
+    [
+     2,
+     2
+    ],
+    [
+     6,
+     6
+    ]
+   ],
+   "ok": true,
+   "feed_moves": 12289,
+   "check": "same 12289 cutting moves",
+   "min_src": 12.052,
+   "min_haas": 12.052,
+   "rapid_problems": [],
+   "split_rapids": 0,
+   "low_links": 0,
+   "tool_changes": 2,
+   "max_s": 7600,
+   "max_f": 5000.0,
+   "lines_in": 14042,
+   "fits": {
+    "DM-1": true,
+    "VF-4": true
+   },
+   "run_min": 12.06
+  },
+  {
+   "setup": "MK-10c_B",
+   "onum": "O11032",
+   "file": "haas/O11032_MK-10c_B.nc",
+   "tools": [
+    [
+     2,
+     2
+    ]
+   ],
+   "ok": true,
+   "feed_moves": 9192,
+   "check": "same 9192 cutting moves",
+   "min_src": 17.487,
+   "min_haas": 17.51,
+   "rapid_problems": [],
+   "split_rapids": 0,
+   "low_links": 7,
+   "tool_changes": 1,
+   "max_s": 7600,
+   "max_f": 5000.0,
+   "lines_in": 11714,
+   "fits": {
+    "DM-1": true,
+    "VF-4": true
+   },
+   "run_min": 17.49
+  },
+  {
+   "setup": "MK-10c_C",
+   "onum": "O11033",
+   "file": "haas/O11033_MK-10c_C.nc",
+   "tools": [
+    [
+     25,
+     11
+    ],
+    [
+     26,
+     12
+    ]
+   ],
+   "ok": true,
+   "feed_moves": 16,
+   "check": "same 16 cutting moves",
+   "min_src": 0.09,
+   "min_haas": 0.09,
+   "rapid_problems": [],
+   "split_rapids": 0,
+   "low_links": 0,
+   "tool_changes": 2,
+   "max_s": 8100,
+   "max_f": 672.3,
+   "lines_in": 62,
+   "fits": {
+    "DM-1": true,
+    "VF-4": true
+   },
+   "run_min": 0.09
+  },
+  {
+   "setup": "MK-10d_A",
+   "onum": "O11041",
+   "file": "haas/O11041_MK-10d_A.nc",
+   "tools": [
+    [
+     2,
+     2
+    ],
+    [
+     6,
+     6
+    ]
+   ],
+   "ok": true,
+   "feed_moves": 12291,
+   "check": "same 12291 cutting moves",
+   "min_src": 12.052,
+   "min_haas": 12.052,
+   "rapid_problems": [],
+   "split_rapids": 0,
+   "low_links": 0,
+   "tool_changes": 2,
+   "max_s": 7600,
+   "max_f": 5000.0,
+   "lines_in": 14044,
+   "fits": {
+    "DM-1": true,
+    "VF-4": true
+   },
+   "run_min": 12.06
+  },
+  {
+   "setup": "MK-10d_B",
+   "onum": "O11042",
+   "file": "haas/O11042_MK-10d_B.nc",
+   "tools": [
+    [
+     2,
+     2
+    ]
+   ],
+   "ok": true,
+   "feed_moves": 10101,
+   "check": "same 10101 cutting moves",
+   "min_src": 14.465,
+   "min_haas": 14.473,
+   "rapid_problems": [],
+   "split_rapids": 0,
+   "low_links": 4,
+   "tool_changes": 1,
+   "max_s": 7600,
+   "max_f": 5000.0,
+   "lines_in": 12030,
+   "fits": {
+    "DM-1": true,
+    "VF-4": true
+   },
+   "run_min": 14.47
+  },
+  {
+   "setup": "MK-10d_C",
+   "onum": "O11043",
+   "file": "haas/O11043_MK-10d_C.nc",
+   "tools": [
+    [
+     25,
+     11
+    ],
+    [
+     26,
+     12
+    ]
+   ],
+   "ok": true,
+   "feed_moves": 16,
+   "check": "same 16 cutting moves",
+   "min_src": 0.09,
+   "min_haas": 0.09,
+   "rapid_problems": [],
+   "split_rapids": 0,
+   "low_links": 0,
+   "tool_changes": 2,
+   "max_s": 8100,
+   "max_f": 672.3,
+   "lines_in": 62,
+   "fits": {
+    "DM-1": true,
+    "VF-4": true
+   },
+   "run_min": 0.09
+  },
+  {
+   "setup": "MK-11a_A",
+   "onum": "O11111",
+   "file": "haas/O11111_MK-11a_A.nc",
+   "tools": [
+    [
+     2,
+     2
+    ],
+    [
+     4,
+     4
+    ]
+   ],
+   "ok": true,
+   "feed_moves": 298,
+   "check": "same 298 cutting moves",
+   "min_src": 8.411,
+   "min_haas": 8.411,
+   "rapid_problems": [],
+   "split_rapids": 0,
+   "low_links": 0,
+   "tool_changes": 2,
+   "max_s": 8100,
+   "max_f": 1737.36,
+   "lines_in": 444,
+   "fits": {
+    "DM-1": true,
+    "VF-4": true
+   },
+   "run_min": 8.41
+  },
+  {
+   "setup": "MK-11a_B",
+   "onum": "O11112",
+   "file": "haas/O11112_MK-11a_B.nc",
+   "tools": [
+    [
+     2,
+     2
+    ],
+    [
+     27,
+     11
+    ],
+    [
+     4,
+     4
+    ]
+   ],
+   "ok": true,
+   "feed_moves": 1210,
+   "check": "same 1210 cutting moves",
+   "min_src": 2.824,
+   "min_haas": 2.826,
+   "rapid_problems": [],
+   "split_rapids": 0,
+   "low_links": 8,
+   "tool_changes": 3,
+   "max_s": 8100,
+   "max_f": 5000.0,
+   "lines_in": 1616,
+   "fits": {
+    "DM-1": true,
+    "VF-4": true
+   },
+   "run_min": 2.82
+  },
+  {
+   "setup": "MK-11a_C",
+   "onum": "O11113",
+   "file": "haas/O11113_MK-11a_C.nc",
+   "tools": [
+    [
+     4,
+     4
+    ]
+   ],
+   "ok": true,
+   "feed_moves": 15,
+   "check": "same 15 cutting moves",
+   "min_src": 0.839,
+   "min_haas": 0.839,
+   "rapid_problems": [],
+   "split_rapids": 0,
+   "low_links": 0,
+   "tool_changes": 1,
+   "max_s": 8100,
+   "max_f": 329.184,
+   "lines_in": 47,
+   "fits": {
+    "DM-1": true,
+    "VF-4": true
+   },
+   "run_min": 0.84
+  },
+  {
+   "setup": "MK-11a_D",
+   "onum": "O11114",
+   "file": "haas/O11114_MK-11a_D.nc",
+   "tools": [
+    [
+     32,
+     11
+    ]
+   ],
+   "ok": true,
+   "feed_moves": 3,
+   "check": "same 3 cutting moves",
+   "min_src": 0.019,
+   "min_haas": 0.019,
+   "rapid_problems": [],
+   "split_rapids": 0,
+   "low_links": 0,
+   "tool_changes": 1,
+   "max_s": 8100,
+   "max_f": 1215.0,
+   "lines_in": 34,
+   "fits": {
+    "DM-1": true,
+    "VF-4": true
+   },
+   "run_min": 0.02
+  },
+  {
+   "setup": "MK-11b_A",
+   "onum": "O11121",
+   "file": "haas/O11121_MK-11b_A.nc",
+   "tools": [
+    [
+     2,
+     2
+    ],
+    [
+     4,
+     4
+    ]
+   ],
+   "ok": true,
+   "feed_moves": 278,
+   "check": "same 278 cutting moves",
+   "min_src": 7.717,
+   "min_haas": 7.717,
+   "rapid_problems": [],
+   "split_rapids": 0,
+   "low_links": 0,
+   "tool_changes": 2,
+   "max_s": 8100,
+   "max_f": 1737.36,
+   "lines_in": 418,
+   "fits": {
+    "DM-1": true,
+    "VF-4": true
+   },
+   "run_min": 7.72
+  },
+  {
+   "setup": "MK-11b_B",
+   "onum": "O11122",
+   "file": "haas/O11122_MK-11b_B.nc",
+   "tools": [
+    [
+     2,
+     2
+    ],
+    [
+     27,
+     11
+    ],
+    [
+     4,
+     4
+    ]
+   ],
+   "ok": true,
+   "feed_moves": 1830,
+   "check": "same 1830 cutting moves",
+   "min_src": 3.18,
+   "min_haas": 3.182,
+   "rapid_problems": [],
+   "split_rapids": 0,
+   "low_links": 8,
+   "tool_changes": 3,
+   "max_s": 8100,
+   "max_f": 5000.0,
+   "lines_in": 2430,
+   "fits": {
+    "DM-1": true,
+    "VF-4": true
+   },
+   "run_min": 3.18
+  },
+  {
+   "setup": "MK-11b_C",
+   "onum": "O11123",
+   "file": "haas/O11123_MK-11b_C.nc",
+   "tools": [
+    [
+     4,
+     4
+    ]
+   ],
+   "ok": true,
+   "feed_moves": 15,
+   "check": "same 15 cutting moves",
+   "min_src": 0.947,
+   "min_haas": 0.947,
+   "rapid_problems": [],
+   "split_rapids": 0,
+   "low_links": 0,
+   "tool_changes": 1,
+   "max_s": 8100,
+   "max_f": 329.184,
+   "lines_in": 47,
+   "fits": {
+    "DM-1": true,
+    "VF-4": true
+   },
+   "run_min": 0.95
+  },
+  {
+   "setup": "MK-11b_D",
+   "onum": "O11124",
+   "file": "haas/O11124_MK-11b_D.nc",
+   "tools": [
+    [
+     34,
+     11
+    ]
+   ],
+   "ok": true,
+   "feed_moves": 2,
+   "check": "same 2 cutting moves",
+   "min_src": 0.022,
+   "min_haas": 0.022,
+   "rapid_problems": [],
+   "split_rapids": 0,
+   "low_links": 0,
+   "tool_changes": 1,
+   "max_s": 6250,
+   "max_f": 937.5,
+   "lines_in": 34,
+   "fits": {
+    "DM-1": true,
+    "VF-4": true
+   },
+   "run_min": 0.02
+  },
+  {
+   "setup": "MK-13_A",
+   "onum": "O11301",
+   "file": "haas/O11301_MK-13_A.nc",
+   "tools": [
+    [
+     2,
+     2
+    ],
+    [
+     25,
+     11
+    ],
+    [
+     28,
+     12
+    ]
+   ],
+   "ok": true,
+   "feed_moves": 243,
+   "check": "same 243 cutting moves",
+   "min_src": 4.56,
+   "min_haas": 4.568,
+   "rapid_problems": [],
+   "split_rapids": 0,
+   "low_links": 4,
+   "tool_changes": 3,
+   "max_s": 8100,
+   "max_f": 1737.36,
+   "lines_in": 341,
+   "fits": {
+    "DM-1": true,
+    "VF-4": true
+   },
+   "run_min": 4.55
+  },
+  {
+   "setup": "MK-13_B",
+   "onum": "O11302",
+   "file": "haas/O11302_MK-13_B.nc",
+   "tools": [
+    [
+     26,
+     11
+    ]
+   ],
+   "ok": true,
+   "feed_moves": 16,
+   "check": "same 16 cutting moves",
+   "min_src": 0.096,
+   "min_haas": 0.096,
+   "rapid_problems": [],
+   "split_rapids": 0,
+   "low_links": 0,
+   "tool_changes": 1,
+   "max_s": 8100,
+   "max_f": 672.3,
+   "lines_in": 40,
+   "fits": {
+    "DM-1": true,
+    "VF-4": true
+   },
+   "run_min": 0.09
+  },
+  {
+   "setup": "MK-14_A",
+   "onum": "O11401",
+   "file": "haas/O11401_MK-14_A.nc",
+   "tools": [
+    [
+     3,
+     3
+    ],
+    [
+     31,
+     11
+    ]
+   ],
+   "ok": true,
+   "feed_moves": 57,
+   "check": "same 57 cutting moves",
+   "min_src": 0.987,
+   "min_haas": 0.987,
+   "rapid_problems": [],
+   "split_rapids": 0,
+   "low_links": 0,
+   "tool_changes": 2,
+   "max_s": 8100,
+   "max_f": 1117.8,
+   "lines_in": 130,
+   "fits": {
+    "DM-1": true,
+    "VF-4": true
+   },
+   "run_min": 0.99
+  },
+  {
+   "setup": "MK-14_B",
+   "onum": "O11402",
+   "file": "haas/O11402_MK-14_B.nc",
+   "tools": [
+    [
+     3,
+     3
+    ],
+    [
+     30,
+     11
+    ]
+   ],
+   "ok": true,
+   "feed_moves": 127,
+   "check": "same 127 cutting moves",
+   "min_src": 1.946,
+   "min_haas": 1.948,
+   "rapid_problems": [],
+   "split_rapids": 0,
+   "low_links": 3,
+   "tool_changes": 2,
+   "max_s": 8100,
+   "max_f": 1012.5,
+   "lines_in": 182,
+   "fits": {
+    "DM-1": true,
+    "VF-4": true
+   },
+   "run_min": 1.95
+  },
+  {
+   "setup": "MK-15a_A",
+   "onum": "O11511",
+   "file": "haas/O11511_MK-15a_A.nc",
+   "tools": [
+    [
+     1,
+     1
+    ],
+    [
+     31,
+     11
+    ],
+    [
+     4,
+     4
+    ]
+   ],
+   "ok": true,
+   "feed_moves": 377,
+   "check": "same 377 cutting moves",
+   "min_src": 9.166,
+   "min_haas": 9.175,
+   "rapid_problems": [],
+   "split_rapids": 0,
+   "low_links": 24,
+   "tool_changes": 3,
+   "max_s": 8100,
+   "max_f": 1219.2,
+   "lines_in": 526,
+   "fits": {
+    "DM-1": true,
+    "VF-4": true
+   },
+   "run_min": 9.17
+  },
+  {
+   "setup": "MK-15a_B",
+   "onum": "O11512",
+   "file": "haas/O11512_MK-15a_B.nc",
+   "tools": [
+    [
+     1,
+     1
+    ],
+    [
+     2,
+     2
+    ],
+    [
+     33,
+     11
+    ]
+   ],
+   "ok": true,
+   "feed_moves": 522,
+   "check": "same 522 cutting moves",
+   "min_src": 3.862,
+   "min_haas": 3.862,
+   "rapid_problems": [],
+   "split_rapids": 0,
+   "low_links": 0,
+   "tool_changes": 3,
+   "max_s": 8100,
+   "max_f": 5000.0,
+   "lines_in": 599,
+   "fits": {
+    "DM-1": true,
+    "VF-4": true
+   },
+   "run_min": 3.87
+  },
+  {
+   "setup": "MK-15b_A",
+   "onum": "O11521",
+   "file": "haas/O11521_MK-15b_A.nc",
+   "tools": [
+    [
+     2,
+     2
+    ],
+    [
+     30,
+     11
+    ]
+   ],
+   "ok": true,
+   "feed_moves": 292,
+   "check": "same 292 cutting moves",
+   "min_src": 1.553,
+   "min_haas": 1.553,
+   "rapid_problems": [],
+   "split_rapids": 0,
+   "low_links": 0,
+   "tool_changes": 2,
+   "max_s": 8100,
+   "max_f": 5000.0,
+   "lines_in": 414,
+   "fits": {
+    "DM-1": true,
+    "VF-4": true
+   },
+   "run_min": 1.55
+  },
+  {
+   "setup": "MK-15b_B",
+   "onum": "O11522",
+   "file": "haas/O11522_MK-15b_B.nc",
+   "tools": [
+    [
+     2,
+     2
+    ],
+    [
+     28,
+     11
+    ]
+   ],
+   "ok": true,
+   "feed_moves": 171,
+   "check": "same 171 cutting moves",
+   "min_src": 1.178,
+   "min_haas": 1.178,
+   "rapid_problems": [],
+   "split_rapids": 0,
+   "low_links": 0,
+   "tool_changes": 2,
+   "max_s": 8100,
+   "max_f": 5000.0,
+   "lines_in": 262,
+   "fits": {
+    "DM-1": true,
+    "VF-4": true
+   },
+   "run_min": 1.18
+  },
+  {
+   "setup": "MK-15c_A",
+   "onum": "O11531",
+   "file": "haas/O11531_MK-15c_A.nc",
+   "tools": [
+    [
+     2,
+     2
+    ],
+    [
+     3,
+     3
+    ],
+    [
+     33,
+     11
+    ],
+    [
+     4,
+     4
+    ]
+   ],
+   "ok": true,
+   "feed_moves": 998,
+   "check": "same 998 cutting moves",
+   "min_src": 16.82,
+   "min_haas": 16.836,
+   "rapid_problems": [],
+   "split_rapids": 0,
+   "low_links": 36,
+   "tool_changes": 4,
+   "max_s": 8100,
+   "max_f": 5000.0,
+   "lines_in": 1327,
+   "fits": {
+    "DM-1": true,
+    "VF-4": true
+   },
+   "run_min": 16.82
+  },
+  {
+   "setup": "MK-15c_B",
+   "onum": "O11532",
+   "file": "haas/O11532_MK-15c_B.nc",
+   "tools": [
+    [
+     2,
+     2
+    ]
+   ],
+   "ok": true,
+   "feed_moves": 110,
+   "check": "same 110 cutting moves",
+   "min_src": 0.543,
+   "min_haas": 0.543,
+   "rapid_problems": [],
+   "split_rapids": 0,
+   "low_links": 0,
+   "tool_changes": 1,
+   "max_s": 7600,
+   "max_f": 5000.0,
+   "lines_in": 199,
+   "fits": {
+    "DM-1": true,
+    "VF-4": true
+   },
+   "run_min": 0.54
+  },
+  {
+   "setup": "MK-15c_C",
+   "onum": "O11533",
+   "file": "haas/O11533_MK-15c_C.nc",
+   "tools": [
+    [
+     10,
+     10
+    ]
+   ],
+   "ok": true,
+   "feed_moves": 140,
+   "check": "same 140 cutting moves",
+   "min_src": 2.474,
+   "min_haas": 2.474,
+   "rapid_problems": [],
+   "split_rapids": 0,
+   "low_links": 0,
+   "tool_changes": 1,
+   "max_s": 8100,
+   "max_f": 740.664,
+   "lines_in": 253,
+   "fits": {
+    "DM-1": true,
+    "VF-4": true
+   },
+   "run_min": 2.48
+  },
+  {
+   "setup": "MK-15c_D",
+   "onum": "O11534",
+   "file": "haas/O11534_MK-15c_D.nc",
+   "tools": [
+    [
+     25,
+     11
+    ],
+    [
+     29,
+     12
+    ],
+    [
+     4,
+     4
+    ]
+   ],
+   "ok": true,
+   "feed_moves": 71,
+   "check": "same 71 cutting moves",
+   "min_src": 1.075,
+   "min_haas": 1.076,
+   "rapid_problems": [],
+   "split_rapids": 0,
+   "low_links": 4,
+   "tool_changes": 3,
+   "max_s": 8100,
+   "max_f": 915.3,
+   "lines_in": 136,
+   "fits": {
+    "DM-1": true,
+    "VF-4": true
+   },
+   "run_min": 1.07
+  },
+  {
+   "setup": "MK-16_A",
+   "onum": "O11601",
+   "file": "haas/O11601_MK-16_A.nc",
+   "tools": [
+    [
+     2,
+     2
+    ],
+    [
+     3,
+     3
+    ]
+   ],
+   "ok": true,
+   "feed_moves": 277,
+   "check": "same 277 cutting moves",
+   "min_src": 0.998,
+   "min_haas": 0.998,
+   "rapid_problems": [],
+   "split_rapids": 0,
+   "low_links": 0,
+   "tool_changes": 2,
+   "max_s": 8100,
+   "max_f": 5000.0,
+   "lines_in": 417,
+   "fits": {
+    "DM-1": true,
+    "VF-4": true
+   },
+   "run_min": 1.0
+  },
+  {
+   "setup": "MK-16_B",
+   "onum": "O11602",
+   "file": "haas/O11602_MK-16_B.nc",
+   "tools": [
+    [
+     2,
+     2
+    ]
+   ],
+   "ok": true,
+   "feed_moves": 15,
+   "check": "same 15 cutting moves",
+   "min_src": 0.08,
+   "min_haas": 0.08,
+   "rapid_problems": [],
+   "split_rapids": 0,
+   "low_links": 0,
+   "tool_changes": 1,
+   "max_s": 7600,
+   "max_f": 1737.36,
+   "lines_in": 46,
+   "fits": {
+    "DM-1": true,
+    "VF-4": true
+   },
+   "run_min": 0.08
+  },
+  {
+   "setup": "MK-18a_A",
+   "onum": "O11811",
+   "file": "haas/O11811_MK-18a_A.nc",
+   "tools": [
+    [
+     2,
+     2
+    ],
+    [
+     25,
+     11
+    ],
+    [
+     35,
+     12
+    ]
+   ],
+   "ok": true,
+   "feed_moves": 264,
+   "check": "same 264 cutting moves",
+   "min_src": 1.303,
+   "min_haas": 1.303,
+   "rapid_problems": [],
+   "split_rapids": 0,
+   "low_links": 0,
+   "tool_changes": 3,
+   "max_s": 8100,
+   "max_f": 5000.0,
+   "lines_in": 480,
+   "fits": {
+    "DM-1": true,
+    "VF-4": true
+   },
+   "run_min": 1.3
+  },
+  {
+   "setup": "MK-18a_B",
+   "onum": "O11812",
+   "file": "haas/O11812_MK-18a_B.nc",
+   "tools": [
+    [
+     2,
+     2
+    ],
+    [
+     31,
+     11
+    ]
+   ],
+   "ok": true,
+   "feed_moves": 240,
+   "check": "same 240 cutting moves",
+   "min_src": 1.035,
+   "min_haas": 1.035,
+   "rapid_problems": [],
+   "split_rapids": 0,
+   "low_links": 0,
+   "tool_changes": 2,
+   "max_s": 8100,
+   "max_f": 5000.0,
+   "lines_in": 450,
+   "fits": {
+    "DM-1": true,
+    "VF-4": true
+   },
+   "run_min": 1.03
+  },
+  {
+   "setup": "MK-22a_A",
+   "onum": "O12211",
+   "file": "haas/O12211_MK-22a_A.nc",
+   "tools": [
+    [
+     2,
+     2
+    ]
+   ],
+   "ok": true,
+   "feed_moves": 17,
+   "check": "same 17 cutting moves",
+   "min_src": 0.32,
+   "min_haas": 0.32,
+   "rapid_problems": [],
+   "split_rapids": 0,
+   "low_links": 0,
+   "tool_changes": 1,
+   "max_s": 7600,
+   "max_f": 1737.36,
+   "lines_in": 48,
+   "fits": {
+    "DM-1": true,
+    "VF-4": true
+   },
+   "run_min": 0.32
+  },
+  {
+   "setup": "MK-22a_B",
+   "onum": "O12212",
+   "file": "haas/O12212_MK-22a_B.nc",
+   "tools": [
+    [
+     2,
+     2
+    ],
+    [
+     3,
+     3
+    ],
+    [
+     29,
+     11
+    ],
+    [
+     36,
+     12
+    ],
+    [
+     4,
+     4
+    ]
+   ],
+   "ok": true,
+   "feed_moves": 396,
+   "check": "same 396 cutting moves",
+   "min_src": 6.247,
+   "min_haas": 6.254,
+   "rapid_problems": [],
+   "split_rapids": 0,
+   "low_links": 12,
+   "tool_changes": 5,
+   "max_s": 8100,
+   "max_f": 5000.0,
+   "lines_in": 613,
+   "fits": {
+    "DM-1": true,
+    "VF-4": true
+   },
+   "run_min": 6.25
+  },
+  {
+   "setup": "MK-22b_A",
+   "onum": "O12221",
+   "file": "haas/O12221_MK-22b_A.nc",
+   "tools": [
+    [
+     2,
+     2
+    ]
+   ],
+   "ok": true,
+   "feed_moves": 149,
+   "check": "same 149 cutting moves",
+   "min_src": 1.09,
+   "min_haas": 1.091,
+   "rapid_problems": [],
+   "split_rapids": 0,
+   "low_links": 2,
+   "tool_changes": 1,
+   "max_s": 7600,
+   "max_f": 5000.0,
+   "lines_in": 250,
+   "fits": {
+    "DM-1": true,
+    "VF-4": true
+   },
+   "run_min": 1.09
+  },
+  {
+   "setup": "MK-22b_B",
+   "onum": "O12222",
+   "file": "haas/O12222_MK-22b_B.nc",
+   "tools": [
+    [
+     2,
+     2
+    ],
+    [
+     6,
+     6
+    ],
+    [
+     29,
+     11
+    ]
+   ],
+   "ok": true,
+   "feed_moves": 7725,
+   "check": "same 7725 cutting moves",
+   "min_src": 8.658,
+   "min_haas": 8.659,
+   "rapid_problems": [],
+   "split_rapids": 0,
+   "low_links": 2,
+   "tool_changes": 3,
+   "max_s": 8100,
+   "max_f": 5000.0,
+   "lines_in": 8420,
+   "fits": {
+    "DM-1": true,
+    "VF-4": true
+   },
+   "run_min": 8.66
+  },
+  {
+   "setup": "MK-22b_C",
+   "onum": "O12223",
+   "file": "haas/O12223_MK-22b_C.nc",
+   "tools": [
+    [
+     26,
+     11
+    ],
+    [
+     29,
+     12
+    ]
+   ],
+   "ok": true,
+   "feed_moves": 7,
+   "check": "same 7 cutting moves",
+   "min_src": 0.046,
+   "min_haas": 0.046,
+   "rapid_problems": [],
+   "split_rapids": 0,
+   "low_links": 0,
+   "tool_changes": 2,
+   "max_s": 8100,
+   "max_f": 915.3,
+   "lines_in": 58,
+   "fits": {
+    "DM-1": true,
+    "VF-4": true
+   },
+   "run_min": 0.05
+  },
+  {
+   "setup": "MK-24_A",
+   "onum": "O12401",
+   "file": "haas/O12401_MK-24_A.nc",
+   "tools": [
+    [
+     1,
+     1
+    ],
+    [
+     2,
+     2
+    ],
+    [
+     20,
+     11
+    ],
+    [
+     27,
+     12
+    ],
+    [
+     30,
+     13
+    ]
+   ],
+   "ok": true,
+   "feed_moves": 492,
+   "check": "same 492 cutting moves",
+   "min_src": 3.091,
+   "min_haas": 3.091,
+   "rapid_problems": [],
+   "split_rapids": 0,
+   "low_links": 0,
+   "tool_changes": 5,
+   "max_s": 8100,
+   "max_f": 5000.0,
+   "lines_in": 762,
+   "fits": {
+    "DM-1": true,
+    "VF-4": true
+   },
+   "run_min": 3.08
+  },
+  {
+   "setup": "MK-24_B",
+   "onum": "O12402",
+   "file": "haas/O12402_MK-24_B.nc",
+   "tools": [
+    [
+     1,
+     1
+    ],
+    [
+     2,
+     2
+    ],
+    [
+     25,
+     11
+    ]
+   ],
+   "ok": true,
+   "feed_moves": 464,
+   "check": "same 464 cutting moves",
+   "min_src": 2.849,
+   "min_haas": 2.849,
+   "rapid_problems": [],
+   "split_rapids": 0,
+   "low_links": 0,
+   "tool_changes": 3,
+   "max_s": 8100,
+   "max_f": 5000.0,
+   "lines_in": 704,
+   "fits": {
+    "DM-1": true,
+    "VF-4": true
+   },
+   "run_min": 2.84
+  },
+  {
+   "setup": "MK-24_C",
+   "onum": "O12403",
+   "file": "haas/O12403_MK-24_C.nc",
+   "tools": [
+    [
+     21,
+     11
+    ],
+    [
+     36,
+     12
+    ]
+   ],
+   "ok": true,
+   "feed_moves": 21,
+   "check": "same 21 cutting moves",
+   "min_src": 0.104,
+   "min_haas": 0.104,
+   "rapid_problems": [],
+   "split_rapids": 0,
+   "low_links": 0,
+   "tool_changes": 2,
+   "max_s": 8100,
+   "max_f": 1215.0,
+   "lines_in": 60,
+   "fits": {
+    "DM-1": true,
+    "VF-4": true
+   },
+   "run_min": 0.1
+  },
+  {
+   "setup": "MK-24_D",
+   "onum": "O12404",
+   "file": "haas/O12404_MK-24_D.nc",
+   "tools": [
+    [
+     36,
+     11
+    ]
+   ],
+   "ok": true,
+   "feed_moves": 10,
+   "check": "same 10 cutting moves",
+   "min_src": 0.059,
+   "min_haas": 0.059,
+   "rapid_problems": [],
+   "split_rapids": 0,
+   "low_links": 0,
+   "tool_changes": 1,
+   "max_s": 8100,
+   "max_f": 1215.0,
+   "lines_in": 36,
+   "fits": {
+    "DM-1": true,
+    "VF-4": true
+   },
+   "run_min": 0.06
+  },
+  {
+   "setup": "MK-25_A",
+   "onum": "O12501",
+   "file": "haas/O12501_MK-25_A.nc",
+   "tools": [
+    [
+     2,
+     2
+    ],
+    [
+     3,
+     3
+    ],
+    [
+     21,
+     11
+    ],
+    [
+     27,
+     12
+    ],
+    [
+     36,
+     13
+    ],
+    [
+     4,
+     4
+    ]
+   ],
+   "ok": true,
+   "feed_moves": 365,
+   "check": "same 365 cutting moves",
+   "min_src": 5.543,
+   "min_haas": 5.546,
+   "rapid_problems": [],
+   "split_rapids": 0,
+   "low_links": 10,
+   "tool_changes": 7,
+   "max_s": 8100,
+   "max_f": 1737.36,
+   "lines_in": 650,
+   "fits": {
+    "DM-1": true,
+    "VF-4": true
+   },
+   "run_min": 5.52
+  },
+  {
+   "setup": "MK-25_B",
+   "onum": "O12502",
+   "file": "haas/O12502_MK-25_B.nc",
+   "tools": [
+    [
+     2,
+     2
+    ],
+    [
+     39,
+     11
+    ]
+   ],
+   "ok": true,
+   "feed_moves": 387,
+   "check": "same 387 cutting moves",
+   "min_src": 1.702,
+   "min_haas": 1.702,
+   "rapid_problems": [],
+   "split_rapids": 0,
+   "low_links": 0,
+   "tool_changes": 2,
+   "max_s": 8100,
+   "max_f": 5000.0,
+   "lines_in": 507,
+   "fits": {
+    "DM-1": true,
+    "VF-4": true
+   },
+   "run_min": 1.7
+  },
+  {
+   "setup": "MK-25_C",
+   "onum": "O12503",
+   "file": "haas/O12503_MK-25_C.nc",
+   "tools": [
+    [
+     25,
+     11
+    ]
+   ],
+   "ok": true,
+   "feed_moves": 12,
+   "check": "same 12 cutting moves",
+   "min_src": 0.047,
+   "min_haas": 0.047,
+   "rapid_problems": [],
+   "split_rapids": 0,
+   "low_links": 0,
+   "tool_changes": 1,
+   "max_s": 8100,
+   "max_f": 502.2,
+   "lines_in": 34,
+   "fits": {
+    "DM-1": true,
+    "VF-4": true
+   },
+   "run_min": 0.04
+  },
+  {
+   "setup": "MK-26_A",
+   "onum": "O12601",
+   "file": "haas/O12601_MK-26_A.nc",
+   "tools": [
+    [
+     2,
+     2
+    ],
+    [
+     25,
+     11
+    ],
+    [
+     28,
+     12
+    ]
+   ],
+   "ok": true,
+   "feed_moves": 35,
+   "check": "same 35 cutting moves",
+   "min_src": 0.607,
+   "min_haas": 0.607,
+   "rapid_problems": [],
+   "split_rapids": 0,
+   "low_links": 0,
+   "tool_changes": 3,
+   "max_s": 8100,
+   "max_f": 1737.36,
+   "lines_in": 102,
+   "fits": {
+    "DM-1": true,
+    "VF-4": true
+   },
+   "run_min": 0.6
+  },
+  {
+   "setup": "MK-26_B",
+   "onum": "O12602",
+   "file": "haas/O12602_MK-26_B.nc",
+   "tools": [
+    [
+     2,
+     2
+    ]
+   ],
+   "ok": true,
+   "feed_moves": 137,
+   "check": "same 137 cutting moves",
+   "min_src": 0.87,
+   "min_haas": 0.87,
+   "rapid_problems": [],
+   "split_rapids": 0,
+   "low_links": 0,
+   "tool_changes": 1,
+   "max_s": 7600,
+   "max_f": 5000.0,
+   "lines_in": 197,
+   "fits": {
+    "DM-1": true,
+    "VF-4": true
+   },
+   "run_min": 0.87
+  },
+  {
+   "setup": "MK-27a_A",
+   "onum": "O12711",
+   "file": "haas/O12711_MK-27a_A.nc",
+   "tools": [
+    [
+     2,
+     2
+    ],
+    [
+     24,
+     11
+    ],
+    [
+     39,
+     12
+    ],
+    [
+     4,
+     4
+    ]
+   ],
+   "ok": true,
+   "feed_moves": 1429,
+   "check": "same 1429 cutting moves",
+   "min_src": 2.817,
+   "min_haas": 2.818,
+   "rapid_problems": [],
+   "split_rapids": 0,
+   "low_links": 2,
+   "tool_changes": 4,
+   "max_s": 8100,
+   "max_f": 5000.0,
+   "lines_in": 1885,
+   "fits": {
+    "DM-1": true,
+    "VF-4": true
+   },
+   "run_min": 2.81
+  },
+  {
+   "setup": "MK-27a_B",
+   "onum": "O12712",
+   "file": "haas/O12712_MK-27a_B.nc",
+   "tools": [
+    [
+     2,
+     2
+    ],
+    [
+     3,
+     3
+    ],
+    [
+     8,
+     8
+    ],
+    [
+     20,
+     11
+    ]
+   ],
+   "ok": true,
+   "feed_moves": 150,
+   "check": "same 150 cutting moves",
+   "min_src": 13.019,
+   "min_haas": 13.057,
+   "rapid_problems": [],
+   "split_rapids": 0,
+   "low_links": 2,
+   "tool_changes": 4,
+   "max_s": 8100,
+   "max_f": 1737.36,
+   "lines_in": 324,
+   "fits": {
+    "DM-1": true,
+    "VF-4": true
+   },
+   "run_min": 13.02
+  },
+  {
+   "setup": "MK-27a_C",
+   "onum": "O12713",
+   "file": "haas/O12713_MK-27a_C.nc",
+   "tools": [
+    [
+     37,
+     11
+    ]
+   ],
+   "ok": true,
+   "feed_moves": 780,
+   "check": "same 780 cutting moves",
+   "min_src": 3.664,
+   "min_haas": 3.664,
+   "rapid_problems": [],
+   "split_rapids": 0,
+   "low_links": 0,
+   "tool_changes": 1,
+   "max_s": 8100,
+   "max_f": 307.8,
+   "lines_in": 92,
+   "fits": {
+    "DM-1": true,
+    "VF-4": true
+   },
+   "run_min": 3.07
+  },
+  {
+   "setup": "MK-27a_D",
+   "onum": "O12714",
+   "file": "haas/O12714_MK-27a_D.nc",
+   "tools": [
+    [
+     33,
+     11
+    ],
+    [
+     34,
+     12
+    ]
+   ],
+   "ok": true,
+   "feed_moves": 5,
+   "check": "same 5 cutting moves",
+   "min_src": 0.03,
+   "min_haas": 0.03,
+   "rapid_problems": [],
+   "split_rapids": 0,
+   "low_links": 0,
+   "tool_changes": 2,
+   "max_s": 8100,
+   "max_f": 1215.0,
+   "lines_in": 58,
+   "fits": {
+    "DM-1": true,
+    "VF-4": true
+   },
+   "run_min": 0.03
+  },
+  {
+   "setup": "MK-27b_A",
+   "onum": "O12721",
+   "file": "haas/O12721_MK-27b_A.nc",
+   "tools": [
+    [
+     2,
+     2
+    ],
+    [
+     8,
+     8
+    ],
+    [
+     24,
+     11
+    ]
+   ],
+   "ok": true,
+   "feed_moves": 503,
+   "check": "same 503 cutting moves",
+   "min_src": 7.708,
+   "min_haas": 7.708,
+   "rapid_problems": [],
+   "split_rapids": 0,
+   "low_links": 0,
+   "tool_changes": 3,
+   "max_s": 8100,
+   "max_f": 5000.0,
+   "lines_in": 670,
+   "fits": {
+    "DM-1": true,
+    "VF-4": true
+   },
+   "run_min": 7.71
+  },
+  {
+   "setup": "MK-27c_A",
+   "onum": "O12731",
+   "file": "haas/O12731_MK-27c_A.nc",
+   "tools": [
+    [
+     2,
+     2
+    ],
+    [
+     24,
+     11
+    ],
+    [
+     4,
+     4
+    ]
+   ],
+   "ok": true,
+   "feed_moves": 1139,
+   "check": "same 1139 cutting moves",
+   "min_src": 2.901,
+   "min_haas": 2.901,
+   "rapid_problems": [],
+   "split_rapids": 0,
+   "low_links": 4,
+   "tool_changes": 3,
+   "max_s": 8100,
+   "max_f": 5000.0,
+   "lines_in": 1477,
+   "fits": {
+    "DM-1": true,
+    "VF-4": true
+   },
+   "run_min": 2.9
+  },
+  {
+   "setup": "MK-27c_B",
+   "onum": "O12732",
+   "file": "haas/O12732_MK-27c_B.nc",
+   "tools": [
+    [
+     2,
+     2
+    ],
+    [
+     3,
+     3
+    ]
+   ],
+   "ok": true,
+   "feed_moves": 101,
+   "check": "same 101 cutting moves",
+   "min_src": 4.984,
+   "min_haas": 4.984,
+   "rapid_problems": [],
+   "split_rapids": 0,
+   "low_links": 0,
+   "tool_changes": 2,
+   "max_s": 8100,
+   "max_f": 1737.36,
+   "lines_in": 210,
+   "fits": {
+    "DM-1": true,
+    "VF-4": true
+   },
+   "run_min": 4.99
+  },
+  {
+   "setup": "MK-27c_C",
+   "onum": "O12733",
+   "file": "haas/O12733_MK-27c_C.nc",
+   "tools": [
+    [
+     38,
+     11
+    ]
+   ],
+   "ok": true,
+   "feed_moves": 125,
+   "check": "same 125 cutting moves",
+   "min_src": 0.683,
+   "min_haas": 0.683,
+   "rapid_problems": [],
+   "split_rapids": 0,
+   "low_links": 0,
+   "tool_changes": 1,
+   "max_s": 8100,
+   "max_f": 607.5,
+   "lines_in": 82,
+   "fits": {
+    "DM-1": true,
+    "VF-4": true
+   },
+   "run_min": 0.64
+  },
+  {
+   "setup": "MK-27c_D",
+   "onum": "O12734",
+   "file": "haas/O12734_MK-27c_D.nc",
+   "tools": [
+    [
+     34,
+     11
+    ]
+   ],
+   "ok": true,
+   "feed_moves": 2,
+   "check": "same 2 cutting moves",
+   "min_src": 0.017,
+   "min_haas": 0.017,
+   "rapid_problems": [],
+   "split_rapids": 0,
+   "low_links": 0,
+   "tool_changes": 1,
+   "max_s": 6250,
+   "max_f": 937.5,
+   "lines_in": 34,
+   "fits": {
+    "DM-1": true,
+    "VF-4": true
+   },
+   "run_min": 0.02
+  },
+  {
+   "setup": "MK-27c_E",
+   "onum": "O12735",
+   "file": "haas/O12735_MK-27c_E.nc",
+   "tools": [
+    [
+     34,
+     11
+    ]
+   ],
+   "ok": true,
+   "feed_moves": 2,
+   "check": "same 2 cutting moves",
+   "min_src": 0.017,
+   "min_haas": 0.017,
+   "rapid_problems": [],
+   "split_rapids": 0,
+   "low_links": 0,
+   "tool_changes": 1,
+   "max_s": 6250,
+   "max_f": 937.5,
+   "lines_in": 34,
+   "fits": {
+    "DM-1": true,
+    "VF-4": true
+   },
+   "run_min": 0.02
+  },
+  {
+   "setup": "MK-27d_A",
+   "onum": "O12741",
+   "file": "haas/O12741_MK-27d_A.nc",
+   "tools": [
+    [
+     2,
+     2
+    ],
+    [
+     24,
+     11
+    ]
+   ],
+   "ok": true,
+   "feed_moves": 456,
+   "check": "same 456 cutting moves",
+   "min_src": 1.202,
+   "min_haas": 1.202,
+   "rapid_problems": [],
+   "split_rapids": 0,
+   "low_links": 0,
+   "tool_changes": 2,
+   "max_s": 8100,
+   "max_f": 5000.0,
+   "lines_in": 604,
+   "fits": {
+    "DM-1": true,
+    "VF-4": true
+   },
+   "run_min": 1.2
+  },
+  {
+   "setup": "MK-28c_A",
+   "onum": "O12831",
+   "file": "haas/O12831_MK-28c_A.nc",
+   "tools": [
+    [
+     2,
+     2
+    ]
+   ],
+   "ok": true,
+   "feed_moves": 79,
+   "check": "same 79 cutting moves",
+   "min_src": 0.412,
+   "min_haas": 0.412,
+   "rapid_problems": [],
+   "split_rapids": 0,
+   "low_links": 0,
+   "tool_changes": 1,
+   "max_s": 7600,
+   "max_f": 5000.0,
+   "lines_in": 152,
+   "fits": {
+    "DM-1": true,
+    "VF-4": true
+   },
+   "run_min": 0.42
+  },
+  {
+   "setup": "MK-28c_B",
+   "onum": "O12832",
+   "file": "haas/O12832_MK-28c_B.nc",
+   "tools": [
+    [
+     2,
+     2
+    ],
+    [
+     20,
+     11
+    ]
+   ],
+   "ok": true,
+   "feed_moves": 21,
+   "check": "same 21 cutting moves",
+   "min_src": 0.277,
+   "min_haas": 0.277,
+   "rapid_problems": [],
+   "split_rapids": 0,
+   "low_links": 0,
+   "tool_changes": 2,
+   "max_s": 8100,
+   "max_f": 1737.36,
+   "lines_in": 70,
+   "fits": {
+    "DM-1": true,
+    "VF-4": true
+   },
+   "run_min": 0.28
+  },
+  {
+   "setup": "MK-28c_C",
+   "onum": "O12833",
+   "file": "haas/O12833_MK-28c_C.nc",
+   "tools": [
+    [
+     5,
+     5
+    ]
+   ],
+   "ok": true,
+   "feed_moves": 30,
+   "check": "same 30 cutting moves",
+   "min_src": 3.601,
+   "min_haas": 3.601,
+   "rapid_problems": [],
+   "split_rapids": 0,
+   "low_links": 0,
+   "tool_changes": 1,
+   "max_s": 8100,
+   "max_f": 205.74,
+   "lines_in": 77,
+   "fits": {
+    "DM-1": true,
+    "VF-4": true
+   },
+   "run_min": 3.6
+  },
+  {
+   "setup": "MK-28d_A",
+   "onum": "O12841",
+   "file": "haas/O12841_MK-28d_A.nc",
+   "tools": [
+    [
+     2,
+     2
+    ],
+    [
+     27,
+     11
+    ],
+    [
+     4,
+     4
+    ]
+   ],
+   "ok": true,
+   "feed_moves": 124,
+   "check": "same 124 cutting moves",
+   "min_src": 0.886,
+   "min_haas": 0.887,
+   "rapid_problems": [],
+   "split_rapids": 0,
+   "low_links": 2,
+   "tool_changes": 3,
+   "max_s": 8100,
+   "max_f": 5000.0,
+   "lines_in": 237,
+   "fits": {
+    "DM-1": true,
+    "VF-4": true
+   },
+   "run_min": 0.89
+  },
+  {
+   "setup": "MK-28d_B",
+   "onum": "O12842",
+   "file": "haas/O12842_MK-28d_B.nc",
+   "tools": [
+    [
+     2,
+     2
+    ]
+   ],
+   "ok": true,
+   "feed_moves": 17,
+   "check": "same 17 cutting moves",
+   "min_src": 0.111,
+   "min_haas": 0.111,
+   "rapid_problems": [],
+   "split_rapids": 0,
+   "low_links": 0,
+   "tool_changes": 1,
+   "max_s": 7600,
+   "max_f": 1737.36,
+   "lines_in": 48,
+   "fits": {
+    "DM-1": true,
+    "VF-4": true
+   },
+   "run_min": 0.11
+  },
+  {
+   "setup": "MK-28d_C",
+   "onum": "O12843",
+   "file": "haas/O12843_MK-28d_C.nc",
+   "tools": [
+    [
+     25,
+     11
+    ]
+   ],
+   "ok": true,
+   "feed_moves": 10,
+   "check": "same 10 cutting moves",
+   "min_src": 0.057,
+   "min_haas": 0.057,
+   "rapid_problems": [],
+   "split_rapids": 0,
+   "low_links": 0,
+   "tool_changes": 1,
+   "max_s": 8100,
+   "max_f": 502.2,
+   "lines_in": 36,
+   "fits": {
+    "DM-1": true,
+    "VF-4": true
+   },
+   "run_min": 0.05
+  },
+  {
+   "setup": "MK-28e_A",
+   "onum": "O12851",
+   "file": "haas/O12851_MK-28e_A.nc",
+   "tools": [
+    [
+     2,
+     2
+    ]
+   ],
+   "ok": true,
+   "feed_moves": 3831,
+   "check": "same 3831 cutting moves",
+   "min_src": 6.419,
+   "min_haas": 6.419,
+   "rapid_problems": [],
+   "split_rapids": 0,
+   "low_links": 0,
+   "tool_changes": 1,
+   "max_s": 7600,
+   "max_f": 5000.0,
+   "lines_in": 4863,
+   "fits": {
+    "DM-1": true,
+    "VF-4": true
+   },
+   "run_min": 6.43
+  },
+  {
+   "setup": "MK-28e_B",
+   "onum": "O12852",
+   "file": "haas/O12852_MK-28e_B.nc",
+   "tools": [
+    [
+     2,
+     2
+    ]
+   ],
+   "ok": true,
+   "feed_moves": 4207,
+   "check": "same 4207 cutting moves",
+   "min_src": 6.462,
+   "min_haas": 6.462,
+   "rapid_problems": [],
+   "split_rapids": 0,
+   "low_links": 0,
+   "tool_changes": 1,
+   "max_s": 7600,
+   "max_f": 5000.0,
+   "lines_in": 5119,
+   "fits": {
+    "DM-1": true,
+    "VF-4": true
+   },
+   "run_min": 6.47
+  },
+  {
+   "setup": "MK-28e_C",
+   "onum": "O12853",
+   "file": "haas/O12853_MK-28e_C.nc",
+   "tools": [
+    [
+     3,
+     3
+    ],
+    [
+     25,
+     11
+    ],
+    [
+     27,
+     12
+    ],
+    [
+     4,
+     4
+    ]
+   ],
+   "ok": true,
+   "feed_moves": 200,
+   "check": "same 200 cutting moves",
+   "min_src": 2.825,
+   "min_haas": 2.829,
+   "rapid_problems": [],
+   "split_rapids": 0,
+   "low_links": 16,
+   "tool_changes": 4,
+   "max_s": 8100,
+   "max_f": 925.83,
+   "lines_in": 357,
+   "fits": {
+    "DM-1": true,
+    "VF-4": true
+   },
+   "run_min": 2.83
+  },
+  {
+   "setup": "MK-29a_A",
+   "onum": "O12911",
+   "file": "haas/O12911_MK-29a_A.nc",
+   "tools": [
+    [
+     2,
+     2
+    ],
+    [
+     27,
+     11
+    ]
+   ],
+   "ok": true,
+   "feed_moves": 787,
+   "check": "same 787 cutting moves",
+   "min_src": 0.724,
+   "min_haas": 0.724,
+   "rapid_problems": [],
+   "split_rapids": 0,
+   "low_links": 0,
+   "tool_changes": 2,
+   "max_s": 8100,
+   "max_f": 5000.0,
+   "lines_in": 1102,
+   "fits": {
+    "DM-1": true,
+    "VF-4": true
+   },
+   "run_min": 0.72
+  },
+  {
+   "setup": "MK-29b_A",
+   "onum": "O12921",
+   "file": "haas/O12921_MK-29b_A.nc",
+   "tools": [
+    [
+     24,
+     11
+    ],
+    [
+     7,
+     7
+    ]
+   ],
+   "ok": true,
+   "feed_moves": 10,
+   "check": "same 10 cutting moves",
+   "min_src": 0.077,
+   "min_haas": 0.077,
+   "rapid_problems": [],
+   "split_rapids": 0,
+   "low_links": 0,
+   "tool_changes": 2,
+   "max_s": 8100,
+   "max_f": 486.0,
+   "lines_in": 62,
+   "fits": {
+    "DM-1": true,
+    "VF-4": true
+   },
+   "run_min": 0.07
+  },
+  {
+   "setup": "MK-29c_A",
+   "onum": "O12931",
+   "file": "haas/O12931_MK-29c_A.nc",
+   "tools": [
+    [
+     40,
+     11
+    ]
+   ],
+   "ok": true,
+   "feed_moves": 27,
+   "check": "same 27 cutting moves",
+   "min_src": 0.126,
+   "min_haas": 0.126,
+   "rapid_problems": [],
+   "split_rapids": 0,
+   "low_links": 0,
+   "tool_changes": 1,
+   "max_s": 8100,
+   "max_f": 348.3,
+   "lines_in": 34,
+   "fits": {
+    "DM-1": true,
+    "VF-4": true
+   },
+   "run_min": 0.11
+  },
+  {
+   "setup": "MK-29c_B",
+   "onum": "O12932",
+   "file": "haas/O12932_MK-29c_B.nc",
+   "tools": [
+    [
+     20,
+     11
+    ]
+   ],
+   "ok": true,
+   "feed_moves": 8,
+   "check": "same 8 cutting moves",
+   "min_src": 0.046,
+   "min_haas": 0.046,
+   "rapid_problems": [],
+   "split_rapids": 0,
+   "low_links": 0,
+   "tool_changes": 1,
+   "max_s": 8100,
+   "max_f": 324.0,
+   "lines_in": 36,
+   "fits": {
+    "DM-1": true,
+    "VF-4": true
+   },
+   "run_min": 0.04
+  },
+  {
+   "setup": "MK-29c_C",
+   "onum": "O12933",
+   "file": "haas/O12933_MK-29c_C.nc",
+   "tools": [
+    [
+     25,
+     11
+    ]
+   ],
+   "ok": true,
+   "feed_moves": 4,
+   "check": "same 4 cutting moves",
+   "min_src": 0.024,
+   "min_haas": 0.024,
+   "rapid_problems": [],
+   "split_rapids": 0,
+   "low_links": 0,
+   "tool_changes": 1,
+   "max_s": 8100,
+   "max_f": 502.2,
+   "lines_in": 34,
+   "fits": {
+    "DM-1": true,
+    "VF-4": true
+   },
+   "run_min": 0.02
+  },
+  {
+   "setup": "MK-29d_A",
+   "onum": "O12941",
+   "file": "haas/O12941_MK-29d_A.nc",
+   "tools": [
+    [
+     2,
+     2
+    ]
+   ],
+   "ok": true,
+   "feed_moves": 199,
+   "check": "same 199 cutting moves",
+   "min_src": 0.184,
+   "min_haas": 0.184,
+   "rapid_problems": [],
+   "split_rapids": 0,
+   "low_links": 0,
+   "tool_changes": 1,
+   "max_s": 7600,
+   "max_f": 5000.0,
+   "lines_in": 312,
+   "fits": {
+    "DM-1": true,
+    "VF-4": true
+   },
+   "run_min": 0.18
+  },
+  {
+   "setup": "MK-30_A",
+   "onum": "O13001",
+   "file": "haas/O13001_MK-30_A.nc",
+   "tools": [
+    [
+     2,
+     2
+    ],
+    [
+     3,
+     3
+    ]
+   ],
+   "ok": true,
+   "feed_moves": 189,
+   "check": "same 189 cutting moves",
+   "min_src": 1.202,
+   "min_haas": 1.202,
+   "rapid_problems": [],
+   "split_rapids": 0,
+   "low_links": 0,
+   "tool_changes": 2,
+   "max_s": 8100,
+   "max_f": 5000.0,
+   "lines_in": 279,
+   "fits": {
+    "DM-1": true,
+    "VF-4": true
+   },
+   "run_min": 1.21
+  },
+  {
+   "setup": "MK-30_B",
+   "onum": "O13002",
+   "file": "haas/O13002_MK-30_B.nc",
+   "tools": [
+    [
+     2,
+     2
+    ]
+   ],
+   "ok": true,
+   "feed_moves": 17,
+   "check": "same 17 cutting moves",
+   "min_src": 0.094,
+   "min_haas": 0.094,
+   "rapid_problems": [],
+   "split_rapids": 0,
+   "low_links": 0,
+   "tool_changes": 1,
+   "max_s": 7600,
+   "max_f": 1737.36,
+   "lines_in": 48,
+   "fits": {
+    "DM-1": true,
+    "VF-4": true
+   },
+   "run_min": 0.1
+  }
+ ]
+}

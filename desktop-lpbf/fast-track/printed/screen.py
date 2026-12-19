@@ -112,7 +112,7 @@ V = {
                "~0.2-0.3 kg); bonded with epoxy", "PC or PETG with an M6 heat-set insert (or a printed M6 boss "
                "and a bought insert); in-house"),
     "MK-20c": (PR, "Scheimpflug wedges (C-mount), outside", "outside the box, behind the lens; light load; needs to "
-               "be opaque and hold 1.7 / 3.4 / 2.3 deg to ~0.1 deg", "black PC or PETG on a 0.2 mm nozzle with the "
+               "be opaque and hold 1.42 / 2.87 / 2.48 deg to +-0.2 deg (fab MK-20c)", "black PC or PETG on a 0.2 mm nozzle with the "
                "C-mount threads printed and chased, or SLA black resin; saves the lathe and the outside anodizing"),
     "MK-22a": (KM, "coaxial branch plate on the head", "the dichroic leaks some 1070 nm into this branch; alignment "
                "of the photodiode on the head", "6061 (Thorlabs cage parts bought)"),

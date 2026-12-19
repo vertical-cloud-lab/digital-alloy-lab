@@ -1029,7 +1029,7 @@ PIECES = [
     dict(pid="MK-20a", disp="flat", f=f_mk20a, after=(0, 0), why="a disc with one tapped hole", hand=[],
          model="none (the foot is 4.76 thick, was 6.0; the post's clamp sets the camera height)"),
     dict(pid="MK-20c", disp="stays machined", f=None, after=(0, 2),
-         why="C-mount threads (1-32 UN, inside and outside) and the wedge faces at 1.67 / 3.39 / 2.34 deg: turned",
+         why="C-mount threads (1-32 UN, inside and outside) and the wedge faces at 1.42 / 2.87 / 2.48 deg: turned",
          simple="already the minimum: the two C-mount threads face opposite ways (two chuckings) and the angles need "
                 "the sine vise; one batch of three shares the lathe set-ups. A bought C-mount tilt adapter would "
                 "replace them (not sourced here)",
