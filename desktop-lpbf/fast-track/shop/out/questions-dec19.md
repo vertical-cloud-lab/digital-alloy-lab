@@ -7,12 +7,13 @@ matters and which section it comes from.
 ## BYU offices (Mon Dec 21, the first working day)
 
 1. **ME office:** does 350 EB take in parcels on Dec 21-23 and Dec 28-30? If not, where do UPS and FedEx leave 350
-   EB's parcels? *Why:* a missed parcel goes back to its seller after three attempts. About $7,000 of used one-offs
-   are due Dec 22-31 (section 9).
+   EB's parcels? *Why:* a missed parcel goes back to its seller after three attempts. About $6,100 of used one-offs
+   (about $7,000 with the new parts) are due Dec 22-30 (section 9).
 2. **BYU Mail Services:** will it hold carrier parcels for the ME department over the break? *Why:* the fallback
    if 350 EB is closed (section 9).
 3. **ME Orders office:** if the Jan 4 list is approved in the system before the break ends, will it be placed Mon
-   Jan 4? How big a queue is expected that morning? *Why:* each office day is a working day on every state. Placed
+   Jan 4? Is the last day to approve for that Wed Dec 23, or any day through Sun Jan 3 (a second request after the
+   laser's unboxing, Dec 28-30)? How big a queue is expected that morning? *Why:* each office day is a working day on every state. Placed
    Jan 4, first tracks are Jan 27; Jan 5, Jan 28; Jan 6, Jan 29 (model, section 1).
 4. **ME Finance Business Partner (to Card Management):**
    - On what day does the card's monthly cycle close?

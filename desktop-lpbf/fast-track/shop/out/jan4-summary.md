@@ -1,9 +1,9 @@
 # The Jan 4 ME Orders list: summary by vendor (Dec 19 review)
 
-`out/jan4.csv` has **412 lines**: every `now` line of the $35k cap plan (`budget-35k/out/plan-rows.csv` on this branch) not bought on Dec 18, plus port plate S, with the optics, power and cooling reviewers' change files merged (`shop/jan4-changes/`, 53 change lines). Prices are list prices before tax and shipping: vendor reads Dec 12-19, repo reads (Digi-Key and Mouser refused the rig Dec 19) and estimates, labeled on each line.
+`out/jan4.csv` has **413 lines**: every `now` line of the $35k cap plan (`budget-35k/out/plan-rows.csv` on this branch) not bought on Dec 18, plus port plate S, with the optics, power and cooling reviewers' change files merged (`shop/jan4-changes/`, 54 change lines). Prices are list prices before tax and shipping: vendor reads Dec 12-19, repo reads (Digi-Key and Mouser refused the rig Dec 19) and estimates, labeled on each line.
 
 - **Unconditional lines: $25,571.46** (about $25,500); before the merge, $24,315.29.
-- **Conditional lines: $1,277.17**: the pending four $848.43 (only if the Dec 18 order did not go through) and $428.74 of extras (tools only if none can be borrowed, the PTB2 plugs, the DB-25 bench cable, the inhibitor only if the manual asks). **Alternatives: $2,397.00**, not added anywhere: each replaces a listed line only if its condition holds.
+- **Conditional lines: $1,277.17**: the pending four $848.43 (only if the Dec 18 order did not go through) and $428.74 of extras (tools only if none can be borrowed, the PTB2 plugs, the DB-25 bench cable, the inhibitor only if the manual asks). **Alternatives: $3,097.00**, not added anywhere: each replaces a listed line only if its condition holds.
 - **Against the cap** (`budget-35k/out/summary.json`): the plan's left-to-buy hardware is $25,231.30 and its headroom $786.68. Unconditional lines plus the pending four come to $26,419.89: $1,188.59 more than the plan, so the plan goes $401.91 over the cap (estimate, before shipping and duties). The chiller change (CW-6000 at $1,395 and $250 freight against $747 and $100) is $798.00 of it.
 - **No vendor's order passes $3,500**: the largest is AutomationDirect at $2,919.60. An order over $3,500 becomes a purchase order (5-15 office days, `byu_orders.py`); don't split one vendor's order to stay under it.
 - **39 lines have no vendor yet** ((vendor to choose), $1,108.40): name one before approving.
@@ -86,7 +86,7 @@
 | 70 | Fisher Scientific | 1 | $0.00 | $120.00 |  | 2027-01-19 | C3 | estimate | B0302 (L10w) |
 | 71 | Waveshare | 1 | $0.00 | $12.99 |  | 2027-01-19 | C3 | vendor | C3 |
 | 72 | Solutions Direct (Saginaw) | 1 | $0.00 | $694.24 |  | 2027-01-22 | C3 | vendor | E1 |
-|  | (vendor to choose) | 39 | $1,108.40 | $18.00 |  | 2027-01-08 | 1 | vendor, estimate | M1d (tool), A30 (new), L6 (new), L7, L12, F1, A41, B0301 (L10w)... |
+|  | (vendor to choose) | 40 | $1,108.40 | $18.00 | $700.00 | 2027-01-08 | 1 | vendor, estimate | M1d (tool), E1 alt, A30 (new), L6 (new), L7, L12, F1, A41, B0301... |
 |  | 117 EB (make) or Xometry (fallback) | 1 | $0.00 |  |  | 2027-01-26 | 1 | no quote | F0a |
 
 **Rows two reviewers change** (each line keeps every note and starts with FLAG): C5 (decision-1 and power); S1 (decision-1 and optics).
@@ -131,6 +131,7 @@
 | power | 23 | ADD | L1 (new) | M12 field-wireable plug (coding and... | a new line |
 | power | 24 | CHANGE | C5 (B0395) | 709-SDR240-24 | C5 (B0395) |
 | power | 25 | KEEP | C5 (B0391) | DDR-30G-12 | C5 (B0391) |
+| power | 26 | ALT | E1 alt |  | a new line |
 | cooling | 2 | CHANGE | A06 | CW-6000 (SKU 400019) | A06 |
 | cooling | 3 | ALT | A06 alt | CW-5200 110V (SKU 400018) | a new line |
 | cooling | 4 | CHANGE | A21 |  | A21 |

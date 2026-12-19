@@ -139,7 +139,9 @@ extra_cond = cond - pend
 plan_left, head = t["left_to_buy_hardware"], t["headroom"]
 over = tot + pend - plan_left
 chiller = t["merge_change_by_vendor"].get("Boss Laser (S&A / TEYU dealer)", 0.0)
-unnamed = V.get(UNNAMED, dict(n=0, usd=0.0))
+unnamed = dict(V.get(UNNAMED, dict(n=0, usd=0.0)))
+# lines to order (now or conditional); an alternative with no vendor yet is counted with its condition, not here
+unnamed["n"] = sum(1 for r in rows if r["vendor"] == UNNAMED and kind(r) in ("now", "cond"))
 L = []
 L.append("# The Jan 4 ME Orders list: summary by vendor (Dec 19 review)\n")
 L.append(f"`out/jan4.csv` has **{len(rows)} lines**: every `now` line of the $35k cap plan "
@@ -212,30 +214,46 @@ G.append(f"`shop/jan4_list.py` builds the list from the $35k cap plan's unbought
          f"cooling reviewers' changes (`shop/jan4-changes/`). It has {len(rows)} lines: {r500(tot)} unconditional, "
          f"plus ${pend:,.0f} of conditional reorders and ${extra_cond:,.0f} of conditional extras, at list prices "
          f"before tax and shipping (vendor reads, repo reads and estimates, labeled per line).\n")
-G.append(f"- **Approve the whole list in ME Orders by Wed Dec 23**, so the office places it Mon Jan 4. That is 1 working "
-         f"day sooner on every state than Tue Jan 5 (model, section 1). Place the orders in the order of the table "
-         f"below. No vendor's order passes $3,500 (the largest is {ad['vendor']}, {r500(ad['usd'])}), so each is one "
-         f"card purchase by the office; don't split one.")
+G.append(f"- **Approve the list in ME Orders by Wed Dec 23**, so the office places it Mon Jan 4 (ask the ME Orders "
+         f"office whether an approval through Jan 3 still makes Jan 4: question 3 in `out/questions-dec19.md`). That "
+         f"is 1 working day sooner on every state than Tue Jan 5 (model, section 1). **Leave out the lines that wait on "
+         f"the laser's unboxing** (Dec 28-30, or Jan 4): the C13 cord's plug, the USB-RS232 set, the M12 mates, A30's "
+         f"laser lead, the BSPP water adapters and A35's lens. Send those as a second request the day after the "
+         f"unboxing. Place the orders in the order of the table below. No vendor's order passes $3,500 (the largest is "
+         f"{ad['vendor']}, {r500(ad['usd'])}), so each is one card purchase by the office; don't split one. **Strike "
+         f"from the request whatever goes on the card first**, so nothing is bought twice.")
 G.append("- **80/20 cut only.** The two end-tap lines are dropped (D): tap the 15 center bores in 117 EB (about 1 h, "
          "estimate). With the taps, 80/20 ships on its 7-10 day machining schedule and every state slips 5 working "
          "days (model).")
 G.append(f"- **Conditional lines (C) aren't in the total.** The pending four ({'$' + format(pend, ',.0f')}) are reorders "
          f"only if a Dec 18 order didn't go through: check Mon Dec 21, and reorder the X-USBDC on the card before "
          f"Dec 24. The tools are bought only if none can be borrowed, and the inhibitor only if the laser's manual "
-         f"asks. The alternatives (A06's CW-5200, A35's Ø9 lens, L8b's #29-605 and #17-561 windows) replace their "
-         f"line only if its condition holds.")
+         f"asks. The alternatives (A06's CW-5200, A35's Ø9 lens, L8b's #29-605 and #17-561 windows, E1's in-stock "
+         f"box) replace their line only if its condition holds.")
 G.append("- **Addresses.** Address every package to a full-time BYU employee. The bench (B1, Global Industrial) and "
          "the chiller (A06, if it ships LTL) go to the freight address (ELLB dock, 2350 N Freedom Blvd). Everything "
          "else goes to the parcel address.")
 early_lines = [r for r in rows if r["need_by"] and r["need_by"] < "2027-01-04" and kind(r) == "now"]
 G.append(f"- **Before approving:** name a vendor for the {unnamed['n']} lines marked 'vendor to choose' "
-         f"({r500(unnamed['usd'])}, mostly estimates), and get Boss Laser's word that SKU 400019 ships as a 110 V DH "
-         f"or DI (else the CW-5200). "
+         f"({r500(unnamed['usd'])}, mostly estimates), and decide A06: the CW-6000 only with Boss Laser's word that "
+         f"SKU 400019 ships as a 110 V DH or DI (ask by Dec 23, decide by Jan 4 at the latest) **and** Sterling's OK "
+         f"to go about $400 over the cap; otherwise the CW-5200 (A06 alt, section 5). "
          + (f"{'One line needs' if len(early_lines) == 1 else str(len(early_lines)) + ' lines need'} "
             f"to be in hand before Jan 4 ("
             + ", ".join(f"{short_item(r['item'])}, {r['vendor']}, ${ext(r):,.0f}" for r in early_lines)
             + f"): put {'it' if len(early_lines) == 1 else 'them'} on the card by Dec 23 if December's room allows, "
-            f"once Facilities names the laser's breaker and receptacle (sections 1 and 8)." if early_lines else ""))
+            f"once Facilities names the laser's breaker and receptacle, and strike "
+            f"{'it' if len(early_lines) == 1 else 'them'} from the request (sections 1 and 8)." if early_lines else ""))
+late = []
+for r in rows:
+    m = re.search(r"slack (-?\d+) working days middle, (-?\d+) high", r["note"])
+    if r["priority"] in ("1", "2") and r not in early_lines and m and int(m.group(1)) < 0 and int(m.group(2)) < 0:
+        late.append((r, int(m.group(1)), int(m.group(2))))
+if late:
+    G.append("- **Late in both cases at list leads** (priority 1 and 2; working days against the line's need-by): "
+             + "; ".join(f"{r['row']} {short_item(r['item'])} ({a}/{b})" for r, a, b in late)
+             + ". Buy these from local or distributor stock the week of Jan 4 (estimate), or check that their step can "
+               "start without them.")
 G.append(f"- **Against the cap:** the merged lines cost about ${round(over / 10) * 10:,.0f} more than the plan's lines "
          f"(${chiller:,.0f} of it the chiller change), against ${head:,.0f} of headroom, so the list goes over the $35k "
          f"cap by about ${round((over - head) / 50) * 50:,.0f} before shipping and duties (estimate). With the CW-5200 "
