@@ -92,10 +92,11 @@ indicator splitting evenly between two digits shows sigma of about 0.51 µm howe
 ## T1: blade-height repeatability (both stages, identical)
 
 **Purpose:** does the blade come back to the same height every stroke ([`../requirements.csv`](../requirements.csv)
-R1: ±5 µm)? Run clean, no
-powder. **Equipment:** as above, plus the stage and its controller: the BYU module with the Pico and CL42T running
-[`bench_stroke.py`](bench_stroke.py), or the Zaber with its 48 V supply, X-USBDC and a PC running
-[`zaber_bench.py`](zaber_bench.py).
+R1: ±5 µm)? Run clean, no powder. **Equipment:** as above, plus the stage and its controller: the BYU module with the
+Pico and CL42T running [`bench_stroke.py`](bench_stroke.py), or the Zaber with its 48 V supply, X-USBDC and a PC
+running [`zaber_bench.py`](zaber_bench.py). On the Zaber, run the base branch's `shop/zaber_accept.py` first, the
+same day (its settings, homing and drift check, with a 0.5 kg block on the carriage; the base branch's rubber-duck,
+section 7). Its rows go to its own `zaber_accept.csv`; T0 and T1 here follow it.
 
 **Setup:**
 - The hopper on its bracket on the carriage, with its vibration motor and cord, empty, with a 100 g steel weight
