@@ -250,12 +250,13 @@ actually sets S1, S2, FT-0 and FT-1 now."
       - the 80/20 order alone: 1 day;
       - the 80/20 order on the card and C5's SDR-240-24 from Mouser's stock on the Jan 4 list: 2 days (model,
         re-run Dec 19: first tracks Tue Jan 26);
-      - the whole "S1 wall" (the 80/20 order, the bench, the cabinet's electronics, AutomationDirect's cabinet lines,
-        the S1-FT-0 flat pieces and the gas panel, `jan4_v2.py`'s six card groups): about $7,000 in about 25 vendors'
-        orders, each under $3,500. Placed by Mon Dec 28, they give S1 Thu Jan 14, S2 Tue Jan 19, first tracks **Fri
-        Jan 22** (4 days) and FT-1 Wed Feb 3 (3 days); placed Dec 29, first tracks Mon Jan 25, and Dec 30, Tue Jan 26
-        (model). At BYU's "typically 5-10 transactions per day", 25 orders take 3-5 card days, and Dec 22, 23 and 28
-        are the only ones before Dec 29: place the 80/20 order and the bench first.
+      - the whole "S1 wall" (the 80/20 order, the bench, the cabinet's electronics, AutomationDirect's cabinet lines
+        and the S1-FT-0 flat pieces, five of `jan4_v2.py`'s card groups; the gas panel gains no day): about $7,000 in
+        about 21 vendors' orders, each under $3,500. Placed by Mon Dec 28, they give S1 Thu Jan 14, S2 Tue Jan 19, first
+        tracks **Fri Jan 22** (4 days) and FT-1 Wed Feb 3 (3 days); placed Dec 29, first tracks Mon Jan 25, and Dec 30,
+        Tue Jan 26 (model). At BYU's "typically 5-10 transactions per day", those orders, the booster's 4 and the
+        chiller's 1 take 3-6 card days, and Dec 22, 23 and 28 are the only ones before Dec 29: place the 80/20 order, the
+        bench and the flat pieces first.
     - The gain comes from the break days (Josh and Audrey 7 h on Dec 28-30 and Jan 4-5), which sit idle while nothing
       for S1 is in hand.
 - **What gates the dates that isn't a purchase.** Each gate's float is in working days (**model**), and shrinks to −1 to 5
@@ -321,15 +322,18 @@ actually sets S1, S2, FT-0 and FT-1 now."
    - When the card's monthly cycle closes.
    - For a temporary monthly limit for the S1 wall, or the department custodian's card (a higher monthly limit).
 
-   If either comes through by Dec 23, leave the S1 wall's lines (rows E4, B10, L12, C6b, B2, B9, B5, B3, B1, B7, B8, C2-C6, G7, G10 and G2 in `out/jan4.csv`, about $6,900 at list) and
+   If either comes through by Dec 23, leave the S1 wall's lines (rows E4, B10, L12, C6b, B2, B9, B5, B3, B1, B7, B8 and C2-C6 less the two D rows, and the
+   14 flat pieces whose need-by reason ends "(FLAT)", all in `out/jan4.csv`: about $6,800 at list) and
    the booster set (A36-A39) out of the Dec 23 approval, and buy them on the card from Dec 22, the 80/20 order and the bench first. Add the
    chiller (A06 or A06 alt, and A21) by Mon Dec 28 if Boss has answered and the cap is settled: first tracks Jan 22
    against Jan 28 (model, all placed by Mon Dec 28; Dec 29-30 cost 1-2 days; up to 2 working days later if the chiller is placed
-   Mon Jan 4, and a day more for each day after). If the raise is small, buy only 80/20's order (cut only) on the card. With the SDR-240-24 from Mouser's stock on the
+   Mon Jan 4, and a day more for each day after). If the raise is small, buy only 80/20's order (cut only) on the card, and keep the rest of the S1 wall's rows and
+   A36-A39 in the Dec 23 approval. With the SDR-240-24 from Mouser's stock on the
    Jan 4 list, that gives 2 days (model); the DDR-30G-12 isn't needed for S1. A vendor with S1 lines and later lines then gets two orders,
    one on the card and one from the office, each under $3,500: ask the Finance Business Partner whether that is fine
    (question 2 under Questions to send). **Leave out of the Dec 23 approval whatever goes on the card**, so nothing is
-   bought twice. Put any S1 line the card hasn't bought by Wed Dec 30 in a request approved that day, which the office
+   bought twice. Put any S1-wall or booster line, and the chiller if it was left out of the Dec 23
+   approval for the card, that the card hasn't bought by Wed Dec 30 in a request approved that day, which the office
    places Mon Jan 4 if approvals through Jan 3 make it (question 5 under Questions to send); don't hold it for the
    second request. If the raise comes after Dec 23, buy on the card only what ME Orders confirms it has taken off the
    approved request (question 5). The S1 wall's parcels then
@@ -1046,16 +1050,18 @@ What it gets right: a positive-displacement booster behind a relief is the one w
 1. **Mon Dec 21 to Wed Dec 23 (Sterling, 10 minutes): ask Boss Laser** about SKU 400019: which S&A model and suffix
    it ships to a 120 V 60 Hz customer, its rated current and pump, stock in Sanford, freight or parcel, and whether
    it arrives charged ([questions](out/questions-dec19.md), Boss Laser).
-2. **The chiller (A06 or A06 alt, and A21): in the Dec 23 approval if Boss has answered by then; otherwise in the
-   second request (section 1, What to do 2), placed by Wed Jan 6 at the latest:**
+2. **The chiller (A06 or A06 alt, and A21):** on the card by Mon Dec 28 if the limit is raised, Boss has answered and
+   the cap is settled (section 1, What to do 3; if it is already in the approved request, only once ME Orders confirms
+   it has taken it off). Otherwise in the Dec 23 approval if Boss has answered by then, or else in the second request
+   (section 1, What to do 2), placed by Wed Jan 6 at the latest:
    - **Pick:** Boss Laser's CW-6000 (SKU 400019, $1,395), if Boss confirms a 110 V 60 Hz DH or DI of 10.2 A or
      less, **and** Sterling accepts going about $400 over the $35,000 cap, or cuts that much elsewhere. With this
      review's other changes the Jan 4 list costs about $1,190 more than the plan, against $787 of headroom, and
      the CW-6000 with its freight is $798 of that (estimate; the Jan 4 list below).
    - **Fallback:** Boss Laser's CW-5200 110 V (SKU 400018, $747), if Boss says DN, 220 V, or hasn't answered when the second request goes in,
      or if the cap holds. It leaves about $400 of headroom, and step 6 tells whether the CW-6000 is needed.
-   - Either way, the booster set (A36–A39) and the R parts in [`out/jan4.csv`](out/jan4.csv) go in the Dec 23 approval (or on the card
-     with the S1 wall, section 1), except A41b, the laser's adapters (step 4). Drop series.md's bypass valve across the head
+   - Either way, the booster set (A36–A39) goes in the Dec 23 approval, or on the card with the S1 wall (section 1,
+     What to do 3). The R parts in [`out/jan4.csv`](out/jan4.csv) go in the Dec 23 approval, except A41b, the laser's adapters (step 4). Drop series.md's bypass valve across the head
      (A41 keeps the head branch's own needle valve and spinner). Keep L11's switch, moved to the dump's tap line at
      about 3 L/min (section 6, row 6). Placed by Thu Jan 7, the chiller holds the middle case; by Wed Jan 6, it also keeps the Dec 23 approval's day. Holding the Dec 17 plan
      instead takes a card order by Mon Dec 28.
@@ -1405,8 +1411,8 @@ Findings:
   firmware since `e9fc6208`, What to do 2), and nobody knows this unit's firmware.**
   - In `move abs <position> [<maxspeed> [<accel>]]`, the speed and acceleration arguments were "Introduced in 7.25"
     (vendor, ASCII protocol manual).
-  - PR 484's `zaber_bench.py` and ftctl's `ZaberAxis.move_abs` (base branch and PR 510) pass a speed and an
-    acceleration with every move. On older firmware the stage would reject every move.
+  - ftctl's `ZaberAxis.move_abs` (base branch and PR 510) passes a speed and an acceleration with every move, so on
+    older firmware the stage would reject every move. PR 484's `zaber_bench.py` did the same until `e9fc6208`.
   - X-LSM stages moved to firmware 7 in June 2019. Firmware 6 units have a **green** power receptacle and firmware 7
     units a **black** one, and going from 6 to 7 "would need to be returned to Zaber to have the controller replaced"
     (vendor). The Motion Library needs firmware 6.14 or later for ASCII (vendor).
@@ -1706,13 +1712,14 @@ Findings:
    photograph its rear panel. Confirm the C14 inlet, the
    RS-232 connector's gender, the DA-15, and the M12 receptacles' coding and pin count. These set three lines of the
    second request (the USB-RS232 set, the M12 mates and A30's laser lead), and confirm the C13 cord's inlet end.
-3. **Before Jan 4 (a run on PR 506, or Sterling):** fill L7's blanks. A 5-pair 24 AWG foil-and-braid cable (Belden
+3. **By Wed Dec 23, before the approval (a run on PR 506, or Sterling):** fill L7's blanks. A 5-pair 24 AWG foil-and-braid cable (Belden
    8105 class) about 3 m long, two DB-25 male solder cups with the two HARTING hoods already listed, and a 9- or
    12-core 20 AWG shielded cable for the head's power (AutomationDirect A3092012-1 is already in PR 506's rows). Drop
    L7's RTC4-era laser lines: the laser has a DA-15 and a BNC, not a DB-25.
 4. **The Jan 4 list** ([`out/jan4.csv`](out/jan4.csv)):
    - in the Dec 23 approval: A30's mating plugs, two of each (six); two Schottky diodes for the ±15 V pair; the
-     SDR-240-24 and DDR-30G-12;
+     SDR-240-24 and DDR-30G-12 (on the card instead, with rows C2-C6, if the limit is raised by Dec 23: section 1,
+     What to do 3);
    - in the second request (What to do 2): a USB-RS232 adapter with a straight extension and a null-modem adapter,
      the M12 mates once their coding is read, and the DA-15 and BNC lead;
    - the laser's C13 cord on the card, or in the second request if Facilities answers late (L6-15P or L6-20P, above).
@@ -1925,9 +1932,9 @@ it, and the CW-6000 fits only if Sterling accepts about $400 over the cap (secti
 
 `shop/jan4_list.py` builds the list from the $35k cap plan's unbought lines and merges the optics, power and cooling reviewers' changes (`shop/jan4-changes/`). It has 414 lines: about $25,500 unconditional, plus $848 of conditional reorders and $429 of conditional extras, at list prices before tax and shipping (vendor reads, repo reads and estimates, labeled per line).
 
-- **Approve the list in ME Orders by Wed Dec 23**, so the office places it Mon Jan 4 (ask the ME Orders office whether an approval through Jan 3 still makes Jan 4, and whether a line can be taken off an approved request: question 5 under Questions to send, question 3 in `out/questions-dec19.md`). That is 1 working day sooner on every state than Tue Jan 5 (model, section 1). **Leave out these rows, which wait on the laser's unboxing** (read the working day after it lands, Dec 29 to Jan 5): L1/C2 (new) USB-RS232 set; L1 (new) M12 mates (vendor to choose; not L-com's PPA00017-6FT cord); L7 (new) DA-15 and BNC lead (vendor to choose; not L-com's CSMN25MM-10); A35 (or A35 alt) lens; A41b, the laser's BSPP water adapters; and B0302 (L10w), the inhibitor, only if the laser's manual asks for it. **Leave out A06, A06 alt and A21 too if Boss hasn't answered by Dec 23.** Send those as one second request the day the laser's rear panel and labels are read, Tue Jan 5 at the latest, so the office places it by Wed Jan 6. Place the orders in the order of the table below. No vendor's order passes $3,500 (the largest is AutomationDirect, about $3,000), so each is one card purchase by the office; don't split one. **Leave out of the request whatever is bought on the card**, so nothing is bought twice.
+- **Approve the list in ME Orders by Wed Dec 23**, so the office places it Mon Jan 4 (ask the ME Orders office whether an approval through Jan 3 still makes Jan 4, and whether a line can be taken off an approved request: question 5 under Questions to send, question 3 in `out/questions-dec19.md`). That is 1 working day sooner on every state than Tue Jan 5 (model, section 1). **Leave out these rows, which wait on the laser's unboxing** (read the working day after it lands, Dec 29 to Jan 5): L1/C2 (new) USB-RS232 set; L1 (new) M12 mates (vendor to choose; not L-com's PPA00017-6FT cord); L7 (new) DA-15 and BNC lead (vendor to choose; not L-com's CSMN25MM-10); A35 (or A35 alt) lens; A41b, the laser's BSPP water adapters; and B0302 (L10w), the inhibitor, only if the laser's manual asks for it. **Leave out A06, A06 alt and A21 too if Boss hasn't answered by Dec 23.** Send those as one second request the day the laser's rear panel and labels are read, Tue Jan 5 at the latest, so the office places it by Wed Jan 6. Place the orders in the order of the table below. No vendor's order passes $3,500 (the largest is AutomationDirect, about $3,000), so each is one card purchase by the office; don't split one further. **Leave out of the request whatever will go on the card**: the cord, and with a raised limit the S1 wall's rows, A36-A39 and perhaps the chiller (section 1, What to do 3), whose vendors then get one card order and one office order (question 2 under Questions to send). Nothing is then bought twice.
 - **80/20 cut only.** The two end-tap lines are dropped (D): tap the 15 center bores in 117 EB (about 1 h, estimate). With the taps, 80/20 ships on its 7-10 day machining schedule and every state slips 5 working days (model).
-- **Conditional lines (C) aren't in the total.** The pending four ($848) are reorders only if a Dec 18 order didn't go through: check Mon Dec 21, and reorder the X-USBDC on the card before Dec 24. The tools are bought only if none can be borrowed, and the inhibitor goes in the second request only if the laser's manual asks. The alternatives (A06's CW-5200, A35's Ø9 lens, L8b's #29-605 and #17-561 windows) replace their line only if its condition holds. E1 alt replaces E1's reorder if the Dec 18 order didn't go through; if it did, E1 alt is a second box (about $700) unless that order can be canceled.
+- **Conditional lines (C) aren't in the total.** The pending four ($848) are reorders only if a Dec 18 order didn't go through: check Mon Dec 21, and reorder the X-USBDC on the card before Dec 24. The tools are bought only if none can be borrowed, and the inhibitor goes in the second request only if the laser's manual asks. The alternatives (A06's CW-5200, A35's Ø9 lens, L8b's #29-605 and #17-561 windows) replace their line only if its condition holds. E1 alt is bought only if Saginaw's ship date is after about Jan 15 (section 1, What to do 5): it then replaces E1's reorder if the Dec 18 order didn't go through, or is a second box (about $700) if it did, unless that order can be canceled.
 - **Addresses.** Address every package to a full-time BYU employee. The bench (B1, Global Industrial) and the chiller (A06, if it ships LTL) go to the freight address (ELLB dock, 2350 N Freedom Blvd). Everything else goes to the parcel address.
 - **Before approving:** name a vendor for the 36 lines marked 'vendor to choose' that go in the Dec 23 approval (the other 4, A41b (new) BSPP adapters, L1/C2 (new) USB-RS232 set, L1 (new) M12 mates, L7 (new) DA-15 and BNC lead, are named with the second request; about $1,000 for all 40, mostly estimates; 41 with E1 alt, whose vendor is picked only if it is needed). Decide A06 if Boss Laser has answered by Dec 23: the CW-6000 only with Boss's word that SKU 400019 ships as a 110 V DH or DI **and** Sterling's OK to go about $400 over the cap; otherwise the CW-5200 (A06 alt, whose freight on A21 is about $100 rather than $250, estimate; section 5). If Boss hasn't answered, leave A06, A06 alt and A21 out and send the chiller in the second request (the CW-5200 if Boss is still silent the day it goes in). Settle MK-02d and MK-02e's DXFs: redrawn for the head tilt by Dec 23, or bought as drawn (section 2). One line needs to be in hand before Jan 4 (Power cord to IEC C13, L-com, $32): buy it on the card the day Facilities names the laser's receptacle and breaker (through Wed Dec 30), and leave it out of the Dec 23 approval. If Facilities answers later, put it in the second request, or in a request of its own if that has gone (sections 1 and 8).
 - **Late in both cases at list leads** (priority 1 and 2; working days against the line's need-by): A30 (new) Pluggable terminal plug, 2-pin 5.08 mm (-1/-2); L6 (new) Schottky diode 15 A 45 V, axial (-1/-2); L12 (B0076) PVC pipe, 12 in. Schedule 40 (OD 12.75 in.) (-2/-2). Buy these from local or distributor stock the week of Jan 4 (estimate), or check that their step can start without them.
@@ -2157,7 +2164,8 @@ Sterling sends these; nobody has contacted anyone. The full list, with every que
 1. **ME office, and Mail Services as the fallback:** who takes in 350 EB's parcels on Dec 21-23 and Dec 28-30? A
    missed parcel goes back after three attempts (section 9).
 2. **ME Finance Business Partner (to Card Management):** on what day does the card's monthly cycle close? Can the
-   limit go up for Dec 21-31? Or can the department custodian's card place about $7,000 of S1 orders this week? A vendor with S1 lines and
+   limit go up for Dec 21-31? Or can the department custodian's card place about $7,000 of S1 orders Dec 22-28, and about $1,300-2,100 more
+   for the chiller and booster? A vendor with S1 lines and
    later lines would then get two orders, one on the card and one from the office, each under $3,500: is that fine?
    Bought Dec 22-28, they move first tracks from Jan 28 to Jan 22 (model, section 1).
 3. **Physical Facilities:** the date for the laser's 208 V circuit, and its receptacle. The laser takes a C13 cord,

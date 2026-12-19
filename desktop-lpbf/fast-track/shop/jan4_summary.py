@@ -224,8 +224,10 @@ G.append(f"- **Approve the list in ME Orders by Wed Dec 23**, so the office plac
          f"inhibitor, only if the laser's manual asks for it. **Leave out A06, A06 alt and A21 too if Boss hasn't "
          f"answered by Dec 23.** Send those as one second request the day the laser's rear panel and labels are read, "
          f"Tue Jan 5 at the latest, so the office places it by Wed Jan 6. Place the orders in the order of the table below. No vendor's order passes $3,500 (the largest "
-         f"is {ad['vendor']}, {r500(ad['usd'])}), so each is one card purchase by the office; don't split one. **Leave "
-         f"out of the request whatever is bought on the card**, so nothing is bought twice.")
+         f"is {ad['vendor']}, {r500(ad['usd'])}), so each is one card purchase by the office; don't split one "
+         f"further. **Leave out of the request whatever will go on the card**: the cord, and with a raised limit the S1 "
+         f"wall's rows, A36-A39 and perhaps the chiller (section 1, What to do 3), whose vendors then get one card order "
+         f"and one office order (question 2 under Questions to send). Nothing is then bought twice.")
 G.append("- **80/20 cut only.** The two end-tap lines are dropped (D): tap the 15 center bores in 117 EB (about 1 h, "
          "estimate). With the taps, 80/20 ships on its 7-10 day machining schedule and every state slips 5 working "
          "days (model).")
@@ -233,8 +235,9 @@ G.append(f"- **Conditional lines (C) aren't in the total.** The pending four ({'
          f"only if a Dec 18 order didn't go through: check Mon Dec 21, and reorder the X-USBDC on the card before "
          f"Dec 24. The tools are bought only if none can be borrowed, and the inhibitor goes in the second request "
          f"only if the laser's manual asks. The alternatives (A06's CW-5200, A35's Ø9 lens, L8b's #29-605 and #17-561 "
-         f"windows) replace their line only if its condition holds. E1 alt replaces E1's reorder if the Dec 18 order "
-         f"didn't go through; if it did, E1 alt is a second box (about $700) unless that order can be canceled.")
+         f"windows) replace their line only if its condition holds. E1 alt is bought only if Saginaw's ship date is "
+         f"after about Jan 15 (section 1, What to do 5): it then replaces E1's reorder if the Dec 18 order didn't go "
+         f"through, or is a second box (about $700) if it did, unless that order can be canceled.")
 G.append("- **Addresses.** Address every package to a full-time BYU employee. The bench (B1, Global Industrial) and "
          "the chiller (A06, if it ships LTL) go to the freight address (ELLB dock, 2350 N Freedom Blvd). Everything "
          "else goes to the parcel address.")

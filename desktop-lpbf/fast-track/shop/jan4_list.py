@@ -559,7 +559,9 @@ def schedule(x):
                   f"if placed Jan 5")
     if slack is not None and x["lead"] != (0, 0) and not (x["drop"] and x["new"]):
         dn.append(f"slack {slack} working days middle, {slack_hi} high")
-    if latest and latest > D(2027, 1, 5) and x["lead"] != (0, 0) and not (x["drop"] and x["new"]):
+    if x["row"].split(" (")[0] in ("A06", "A06 alt", "A21"):
+        dn.append("in the Dec 23 approval, on the card, or in the second request placed by Wed Jan 6 (review section 5)")
+    elif latest and latest > D(2027, 1, 5) and x["lead"] != (0, 0) and not (x["drop"] and x["new"]):
         dn.append(f"can wait: approve by {latest:%a %b %-d} and it is still in time (expected case, high lead)")
     if x["lead"] == (0, 0):
         slack, slack_hi = 0, 0

@@ -19,7 +19,8 @@ matters and which section it comes from.
 4. **ME Finance Business Partner (to Card Management):**
    - On what day does the card's monthly cycle close?
    - Can the monthly limit go up for Dec 21-31?
-   - Or can the department custodian's card (a higher monthly limit) place about $7,000 of FT-1 orders this week?
+   - Or can the department custodian's card (a higher monthly limit) place about $7,000 of S1 orders Dec 22-28, and
+     about $1,300-2,100 more for the chiller and booster?
    - A vendor with S1 lines and later lines would then get two orders, one on the card and one from the office, each
      under $3,500: is that fine?
 
