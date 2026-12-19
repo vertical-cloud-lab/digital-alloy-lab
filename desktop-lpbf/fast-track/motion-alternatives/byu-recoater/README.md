@@ -151,7 +151,7 @@ check: [`out/fit_check.md`](out/fit_check.md).
     behind the T3 well block.
   - 416's expansion is close to the rails', so the rails barely bow. The plate is held at its left end and slides in
     x-slots elsewhere, so what bow is left goes sideways, not up and down
-    ([`out/review_calcs.md`](out/review_calcs.md) F1/F2).
+    ([`out/review_calcs.md`](out/review_calcs.md) F1, F1d, F2).
 - **Carriage MK-43:** one 6061 piece. Its top carries a magnetic kinematic seat:
   - three 440C balls in the arm's foot sit in three pairs of hardened 52100 pins (416 pins would dent: 1.9 GPa of
     contact pressure at rest, [`out/seat_statics.md`](out/seat_statics.md));
@@ -263,7 +263,8 @@ the no-brushes rule for FT-1 whichever stage carries it. It belongs to the hoppe
   - The MGN12H blocks see about 5 N·m; HIWIN rates their static moments in the tens of N·m.
 - **Thermal ([`out/review_calcs.md`](out/review_calcs.md)):**
   - 416 plate sliding on the base plate: 0.0 µm/K in z, 1.6 µm/K sideways over 300 mm.
-  - Bolted along its foot, as first drawn, it would be 1.0 µm/K in z.
+  - Bolted along its foot, as first drawn, it would be 1.0 µm/K in z, and up to 2.7 µm/K counting the deck under
+    the base plate. The 0.0 assumes the Belleville washers let the plate slip in its slots; no test here checks it.
   - The motor outside: the seal's 2-6.5 W per return stroke goes into the housing and the wall.
 
 ## Cost and the $35,000 cap

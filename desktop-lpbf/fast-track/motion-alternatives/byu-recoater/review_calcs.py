@@ -101,6 +101,8 @@ def cases():
     f416 = rect(0.0, F_T, 0.0, F_H, E_ST, A_416)
     base = rect(0.0, F_BASE_Y1, -F_BASE_T, 0.0, E_AL, A_AL)
     f_rails = [rect(F_T, F_T + RAIL_H, zc - RAIL_W / 2, zc + RAIL_W / 2, E_ST, A_RAIL) for zc in F_RAILS]
+    # the deck MK-01 (6061, y -77.5..167.5) under MK-40, whose front edge (y 76.5) is this section's y = 0
+    f_deck = rect(-77.5 - 76.5, 167.5 - 76.5, -F_BASE_T - DECK_T, -F_BASE_T, E_AL, A_AL)
     return [
         ("V1", "concept: 6061 plate on edge, rails on its back face, symmetric about mid-height, plate alone",
          [plate] + rails_vertical(RAILS_Z)),
@@ -118,6 +120,8 @@ def cases():
         ("F1", "final CAD as first drawn: 416 plate 10 x 60.85 on edge, its foot screwed at five points to the 6061 "
                "base plate MK-40 (shear-tight)",
          [f416, base] + f_rails),
+        ("F1d", "as F1, with MK-40 screwed to the 6061 deck MK-01 along its length (shear-tight, an upper bound)",
+         [f416, base, f_deck] + f_rails),
         ("F2", "final CAD with the fix: as F1, but MK-40's holes are x-slots except the left one, so the plate slides "
                "(plate alone)",
          [f416] + f_rails),

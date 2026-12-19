@@ -59,8 +59,8 @@ CONTRIB = [
     # key, what, BYU (lo, hi), Zaber (lo, hi), basis
     ("guide", "guide running scatter (ball passage, clean raceways)", (0.4, 1.2), (0.4, 1.5),
      "estimate: recirculating-ball guides; the bench test (T1) measures it. Zaber publishes <3 µm along x, nothing in z"),
-    ("roll", "carriage roll under the hopper's weight, its scatter (+-15 % stiffness with ball phase)", (0.1, 0.3),
-     (0.2, 0.8), "model: 0.6 N·m on two blocks 35 mm apart (BYU) or one carriage (X-LSM); see roll_scatter()"),
+    ("roll", "carriage roll under the hopper's weight, its scatter (+-15 % stiffness with ball phase)", (0.1, 0.4),
+     (0.2, 0.6), "model: 0.6 N·m on two blocks 30 mm apart (BYU) or one carriage (X-LSM); see roll_scatter()"),
     ("arm", "arm and hopper compliance x the scatter of the powder's push on the blade (+-0.05-0.1 N)",
      (round(ARM_BYU[0] * DRAG_SCATTER[0], 2), round(ARM_BYU[1] * DRAG_SCATTER[1], 2)),
      (round(ARM_ZAB[0] * DRAG_SCATTER[0], 2), round(ARM_ZAB[1] * DRAG_SCATTER[1], 2)),
@@ -71,7 +71,7 @@ CONTRIB = [
     ("vib", "vibration during the strike-off (motor ripple; the hopper's vibrator is braked before the plate)", (0.1, 0.3),
      (0.1, 0.3), "estimate; config.py: the vibrator is off by the time the cord reaches the plate"),
     ("therm", "thermal drift between two strokes (box air steady to 0.1 K a minute)", (0.02, 0.05), (0.02, 0.05),
-     "model: 2.3 µm/K (BYU stack) and 1.6 µm/K (X-LSM stack) x 0.01-0.02 K between strokes; see thermal()"),
+     "model: the BYU and X-LSM stacks' µm/K (the Thermal note below; thermal()) x 0.01-0.02 K between strokes"),
 ]
 
 
@@ -98,9 +98,10 @@ def roll_scatter():
     m_kg, lever_mm = 0.52, 117.0          # hopper with 164 g of powder + arm (estimate); carriage to blade line (CAD)
     M = m_kg * 9.81 * lever_mm / 1000.0   # N·m about x
     out = {}
-    # BYU: two MGN12H 35 mm apart (one rail above the other): the moment is a couple of forces on the blocks
+    # BYU: two MGN12H 30 mm apart (one rail above the other, RAIL_Z -30 and 0 in the CAD): the moment is a couple of
+    # forces on the blocks
     k_block = 60.0e6                      # N/m, one MGN12H, light preload, in the load direction (estimate)
-    d = 0.035
+    d = 0.030
     F = M / d
     theta = 2 * (F / k_block) / d         # rad
     out["byu"] = dict(M=M, F=F, sag=theta * lever_mm * 1000, scatter=0.15 * theta * lever_mm * 1000)
@@ -113,13 +114,14 @@ def roll_scatter():
 
 def thermal():
     """Blade height against the deck, per K of box air (model, linear expansion of the vertical stack)."""
-    a_al, a_ss = 23.6e-6, 17.3e-6          # 6061, 304 (published handbook values)
-    # BYU: deck to the rails' mid-height (32 mm of the 6061 rail plate), carriage plate up to the foot (45 mm),
-    # upright to the arm (73 mm), then down the 304 hopper (95 mm, T3) to the blade
-    byu = (32 + 45 + 73) * a_al - 95 * a_ss
+    a_al, a_ss, a_416, a_rail = 23.6e-6, 17.3e-6, 9.9e-6, 11.8e-6   # 6061, 304, 416, rail steel (published)
+    # BYU: deck to the rails' mid-height (32 mm of the 416 rail plate MK-41), the carriage up to the foot (45 mm: the
+    # MGN12H block's 10 mm of steel or none of it, the rest 6061), the riser to the arm (73 mm), then down the 304
+    # hopper (95 mm, T3) to the blade; low and high
+    byu = tuple(32 * a_416 + blk * a_rail + (45 - blk + 73) * a_al - 95 * a_ss for blk in (10.0, 0.0))
     # X-LSM: its 21 mm body (aluminum, estimate), the MK-28 upright from z -25.7 to 95 (121 mm 6061), down the hopper
     zab = 21 * a_al + 121 * a_al - 95 * a_ss
-    return byu * 1e3, zab * 1e3            # µm/K
+    return tuple(v * 1e3 for v in byu), zab * 1e3   # µm/K: (BYU low, high), X-LSM
 
 
 # Stiffness along x at the blade's middle, FE with the seat or the upright's foot held rigid (lower bounds on the
@@ -252,15 +254,16 @@ def main():
     w("  The vibrator stops before the plate, so the seat has the move out to settle, but its re-seat scatter then joins")
     w("  every stroke's. No model gives it; T1b's dosing run (T1 at point C with a dose before each stroke) measures it.")
     b = rs["byu"]
-    w(f"- **Roll (model):** the hopper's {b['M']:.2f} N·m roll moment on two blocks 35 mm apart is a couple of "
+    w(f"- **Roll (model):** the hopper's {b['M']:.2f} N·m roll moment on two blocks 30 mm apart is a couple of "
       f"{b['F']:.0f} N, which")
     w(f"  seats both blocks the same way every stroke. The blade sags {b['sag']:.1f} µm (constant) and scatters about "
       f"{b['scatter']:.2f} µm.")
     w(f"  One X-LSM carriage, at 20-60 µrad per N·m (estimate), sags {rs['zaber_lo']['sag']:.0f}-{rs['zaber_hi']['sag']:.0f} µm "
       f"and scatters {rs['zaber_lo']['scatter']:.1f}-{rs['zaber_hi']['scatter']:.1f} µm.")
-    w(f"- **Thermal (model):** the blade moves {t_byu:.1f} µm/K (BYU stack) and {t_zab:.1f} µm/K (X-LSM stack) against the")
-    w("  deck as the box air warms. That is drift, not scatter: start the build once the box air has settled (ftctl's")
-    w("  preheat), as for any stage.")
+    w(f"- **Thermal (model):** the blade moves {t_byu[0]:.1f}-{t_byu[1]:.1f} µm/K (BYU stack, with its 416 rail plate) and "
+      f"{t_zab:.1f} µm/K")
+    w("  (X-LSM stack) against the deck as the box air warms. That is drift, not scatter: start the build once the box")
+    w("  air has settled (ftctl's preheat), as for any stage.")
     w("")
     w("## 2. Travel, speed and position")
     w("")
@@ -349,7 +352,8 @@ def main():
          "requirements.py; process/README.md; powder-spreading.md; out/loop_sim.md", "model + estimate"),
         ("R2", "Straightness of the blade's path", "<= 30 µm over the T3 plate (recorded, not gated)", "accuracy (loose)",
          "cancels after the first layer; keeps the first powder layer within one layer", "this PR's requirements.csv R4", "estimate"),
-        ("R3", "Thermal drift of the blade", "start after the box air settles; about 2.3 µm/K (BYU), 1.6 µm/K (X-LSM)", "drift",
+        ("R3", "Thermal drift of the blade", "start after the box air settles; about %.1f-%.1f µm/K (BYU), %.1f µm/K (X-LSM)"
+         % (t_byu[0], t_byu[1], t_zab), "drift",
          "linear expansion of the vertical stack", "requirements.py thermal()", "model"),
         ("R4", "Travel", "152.4 mm, carriage center -69.95 to +82.45 (the Zaber's)", "capability",
          "T3 parks -64.0 / +76.5; Ø40 -31.1 / +35.5; ftctl offset 69.95 kept", "config.py PARKS, recoater_offset_mm", "design"),

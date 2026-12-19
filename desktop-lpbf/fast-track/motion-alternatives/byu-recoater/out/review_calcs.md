@@ -43,6 +43,9 @@ Sagitta over the 300 mm rail and over the T3 plate's 112 mm, in µm, for a unifo
 | F1 | final CAD as first drawn: 416 plate 10 x 60.85 on edge, its foot screwed at five points to the 6061 base plate MK-40 (shear-tight) | 16 | 29.8 / 4.15 | 15.3 / 2.13 |
 | F1 | final CAD as first drawn: 416 plate 10 x 60.85 on edge, its foot screwed at five points to the 6061 base plate MK-40 (shear-tight) | 2 | 3.7 / 0.52 | 1.9 / 0.27 |
 | F1 | final CAD as first drawn: 416 plate 10 x 60.85 on edge, its foot screwed at five points to the 6061 base plate MK-40 (shear-tight) | 1 | 1.9 / 0.26 | 1.0 / 0.13 |
+| F1d | as F1, with MK-40 screwed to the 6061 deck MK-01 along its length (shear-tight, an upper bound) | 16 | 0.3 / 0.05 | 42.4 / 5.91 |
+| F1d | as F1, with MK-40 screwed to the 6061 deck MK-01 along its length (shear-tight, an upper bound) | 2 | 0.0 / 0.01 | 5.3 / 0.74 |
+| F1d | as F1, with MK-40 screwed to the 6061 deck MK-01 along its length (shear-tight, an upper bound) | 1 | 0.0 / 0.00 | 2.7 / 0.37 |
 | F2 | final CAD with the fix: as F1, but MK-40's holes are x-slots except the left one, so the plate slides (plate alone) | 16 | 25.1 / 3.49 | 0.1 / 0.01 |
 | F2 | final CAD with the fix: as F1, but MK-40's holes are x-slots except the left one, so the plate slides (plate alone) | 2 | 3.1 / 0.44 | 0.0 / 0.00 |
 | F2 | final CAD with the fix: as F1, but MK-40's holes are x-slots except the left one, so the plate slides (plate alone) | 1 | 1.6 / 0.22 | 0.0 / 0.00 |

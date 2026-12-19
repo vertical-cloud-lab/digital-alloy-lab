@@ -50,10 +50,10 @@ What that gives over a 20 mm build (667 layers), with the BYU piston's step erro
 | source | BYU module | used X-LSM150A | basis |
 |---|---:|---:|---|
 | guide running scatter (ball passage, clean raceways) | 0.40-1.20 | 0.40-1.50 | estimate: recirculating-ball guides; the bench test (T1) measures it. Zaber publishes <3 µm along x, nothing in z |
-| carriage roll under the hopper's weight, its scatter (+-15 % stiffness with ball phase) | 0.10-0.30 | 0.20-0.80 | model: 0.6 N·m on two blocks 35 mm apart (BYU) or one carriage (X-LSM); see roll_scatter() |
+| carriage roll under the hopper's weight, its scatter (+-15 % stiffness with ball phase) | 0.10-0.40 | 0.20-0.60 | model: 0.6 N·m on two blocks 30 mm apart (BYU) or one carriage (X-LSM); see roll_scatter() |
 | arm and hopper compliance x the scatter of the powder's push on the blade (+-0.05-0.1 N) | 0.51-1.22 | 0.55-1.68 | model: at the blade, 10.2-12.2 µm/N for the BYU arm and its seat (fe/arm_fe.py: CalculiX by the bed-recoater FE's method, plus the seat's contacts by Hertz; out/arm_fe.md) and 11.0-16.8 µm/N for the hopper on the X-LSM's upright with the carriage rigid (this PR's requirements.csv R6, bed-recoater FE), x the DEM force's scatter (estimate) |
 | vibration during the strike-off (motor ripple; the hopper's vibrator is braked before the plate) | 0.10-0.30 | 0.10-0.30 | estimate; config.py: the vibrator is off by the time the cord reaches the plate |
-| thermal drift between two strokes (box air steady to 0.1 K a minute) | 0.02-0.05 | 0.02-0.05 | model: 2.3 µm/K (BYU stack) and 1.6 µm/K (X-LSM stack) x 0.01-0.02 K between strokes; see thermal() |
+| thermal drift between two strokes (box air steady to 0.1 K a minute) | 0.02-0.05 | 0.02-0.05 | model: the BYU and X-LSM stacks' µm/K (the Thermal note below; thermal()) x 0.01-0.02 K between strokes |
 | **root sum of squares** | **0.7-1.8** | **0.7-2.4** | |
 
 - Both stages carry the same hopper, but not the same arm, and the arm's share (the scatter of the powder's push
@@ -67,12 +67,12 @@ What that gives over a 20 mm build (667 layers), with the BYU piston's step erro
   every dose (19-36 N turning at 133-183 Hz against 2.4-3.6 N held at the motor; `out/seat_statics.md`, model).
   The vibrator stops before the plate, so the seat has the move out to settle, but its re-seat scatter then joins
   every stroke's. No model gives it; T1b's dosing run (T1 at point C with a dose before each stroke) measures it.
-- **Roll (model):** the hopper's 0.60 N·m roll moment on two blocks 35 mm apart is a couple of 17 N, which
-  seats both blocks the same way every stroke. The blade sags 1.9 µm (constant) and scatters about 0.29 µm.
+- **Roll (model):** the hopper's 0.60 N·m roll moment on two blocks 30 mm apart is a couple of 20 N, which
+  seats both blocks the same way every stroke. The blade sags 2.6 µm (constant) and scatters about 0.39 µm.
   One X-LSM carriage, at 20-60 µrad per N·m (estimate), sags 1-4 µm and scatters 0.2-0.6 µm.
-- **Thermal (model):** the blade moves 1.9 µm/K (BYU stack) and 1.7 µm/K (X-LSM stack) against the
-  deck as the box air warms. That is drift, not scatter: start the build once the box air has settled (ftctl's
-  preheat), as for any stage.
+- **Thermal (model):** the blade moves 1.3-1.5 µm/K (BYU stack, with its 416 rail plate) and 1.7 µm/K
+  (X-LSM stack) against the deck as the box air warms. That is drift, not scatter: start the build once the box
+  air has settled (ftctl's preheat), as for any stage.
 
 ## 2. Travel, speed and position
 

@@ -17,7 +17,7 @@ fixes. Where the two differ, the CAD and this table are current; the sections be
 | Finding | What the final CAD does | Still open |
 |---|---|---|
 | 1. Sweep the pocket | Purge branch G9t: a 1/8 in. 316 tube from a new bulkhead in the left wall (y 175, z −40) into the left end cover. The covered pocket measures 0.92 L of gas in the CAD (1.30 L gross less 0.38 L of parts), close to the 1.0 L modeled in §8 | The tee and needle valve outside the box (BOM rows), and setting 1.5 L/min on the bench |
-| 2. Rail plate material and fixing | MK-41 is 416 stainless, 10 × 60.85 mm, its front face at y 76.5 (22.5 mm behind the T3 block, not 40). It is screwed to the 6061 base plate at its left end only; the other four foot screws run in x-slots in MK-40, and the right end plate's three screws in x-slots in MK-41 (Belleville washers on all seven). Bow in z: 1.0 µm/K over 300 mm as first drawn (case F1, 0.13 µm/K over the bed), about 0 with the slots (F2); sideways 1.6 µm/K ([`out/review_calcs.md`](out/review_calcs.md)) | An FE of the plate's curl (§7) was not run |
+| 2. Rail plate material and fixing | MK-41 is 416 stainless, 10 × 60.85 mm, its front face at y 76.5 (22.5 mm behind the T3 block, not 40). It is screwed to the 6061 base plate at its left end only; the other four foot screws run in x-slots in MK-40, and the right end plate's three screws in x-slots in MK-41 (Belleville washers on all seven). Bow in z: 1.0 µm/K over 300 mm as first drawn (case F1, 0.13 µm/K over the bed), 2.7 µm/K with the base plate screwed to the deck as well (F1d, an upper bound), about 0 with the slots (F2), if the Belleville washers let them slip; sideways 1.6 µm/K ([`out/review_calcs.md`](out/review_calcs.md)) | An FE of the plate's curl (§7) was not run |
 | 3. Hidden polymers | The January build uses the MGN12H blocks, the SFU1610 nut, the BK12 and the DW-AS-623 sensors as bought: flush the grease, take the nut's wipers off, check each for plastic on arrival | THK RSR12M1N blocks, a full-metal sensor and PTFE cordsets need quotes. They are the "later" rows of the BOM, for the box version if T3 or the moisture reading asks for them |
 | 4. Brushed vibration motor | Not changed: it belongs to the hopper, which the BYU design keeps as drawn. Flagged in the README; the bench tests dose AlSi10Mg by hand | A brushless vibrator for the hopper (a base-design change) |
 | 5. Lead | SFU1610, 10 mm lead, is the default; the SFU1204 (4 mm) is the drawn fallback | – |
@@ -273,8 +273,8 @@ slot while the sweep runs.
 ## 7. Thermal growth (rule: mount the rail so that growth moves the blade sideways)
 
 **Model:** [`review_calcs.py`](review_calcs.py), plane sections in both directions, rails bonded to the plate (an
-upper bound). Cases F1 and F2 in [`out/review_calcs.md`](out/review_calcs.md) are the final CAD's plate (416,
-10 × 60.85 mm, on the 6061 base plate); the table below is the concept's. 6061: E 68.9 GPa, CTE 23.2 µm/m·K [31]. Rails: CTE 11.8 µm/m·K (THK's rail steel [2]), E 200 GPa. 430
+upper bound). Cases F1, F1d and F2 in [`out/review_calcs.md`](out/review_calcs.md) are the final CAD's plate (416,
+10 × 60.85 mm, on the 6061 base plate, which F1d also screws to the deck); the table below is the concept's. 6061: E 68.9 GPa, CTE 23.2 µm/m·K [31]. Rails: CTE 11.8 µm/m·K (THK's rail steel [2]), E 200 GPa. 430
 stainless: CTE 10.4 µm/m·K [31]. Rail 12 × 8 mm; plate 300 × 60 × 12.7 mm; rails centered 15 and 45 mm above the
 plate's foot (estimates). "Over the bed" is the chord over the T3 plate's 112 mm (`ft_model.py`).
 
