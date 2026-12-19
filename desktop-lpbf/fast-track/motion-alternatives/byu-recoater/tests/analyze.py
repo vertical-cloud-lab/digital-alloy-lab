@@ -695,12 +695,23 @@ def main(argv):
 
     any_t1 = lambda stage: any(s_ == stage and not dose(r) and not runs.get(r, {}).get("baseline") for s_, r in t1)
     byu_t1 = clean_t1("byu", (40.0, 26.0)) if any_t1("byu") else []
-    byu_dose = [d["ok"] for (s, r), d in t1.items() if s == "byu" and dose(r)]
+    bench = lambda r: "bench" in r.lower()   # T1b's early seat check on the bench (byu-dose-bench, ...-3000)
+    byu_dose = [d["ok"] for (s, r), d in t1.items() if s == "byu" and dose(r) and not bench(r)]   # on the stage
     zab_t1 = clean_t1("zaber", (26.0,)) if any_t1("zaber") else []
     byu_t2 = [d for d in t2 if d["stage"] == "byu"]
     t2_ok = bool(byu_t2) and all(d["ok_done"] and d["ok_alarm"] and d["ok_edge"] and d["ok_rise"] for d in byu_t2)
-    rep_ok = bool(sh) and all(r["ok"] for r in sh) and all(t1[(s, r)]["ok"] for (s, r) in t1
-                                                            if runs.get(r, {}).get("baseline"))
+    def repeat_ok(pick):
+        """The BYU runs with a baseline that pick() selects: None if there are none; else True only if each is
+        complete within T1's marks and every point's height (master-referenced) moved <= T2_SHIFT."""
+        rr = [r for (s, r) in t1 if s == "byu" and runs.get(r, {}).get("baseline") and pick(r)]
+        if not rr:
+            return None
+        return all(t1[("byu", r)]["ok"] and [x for x in sh if x["run"] == r]
+                   and all(x["ok"] for x in sh if x["run"] == r) for r in rr)
+
+    post_ok = repeat_ok(lambda r: not bench(r))    # T1 after T2 (byu-40-postT2, baseline byu-40)
+    bench_ok = repeat_ok(bench)                    # the bench seat after 3,000 doses (baseline byu-dose-bench)
+    rep_ok = bool(post_ok) and bool(bench_ok)
     b3 = [m for run, stage, m in mk if stage == "byu"]
     t3_ok = bool(b3) and all(ok for m in b3 for _, ok in m.values())
     seal_ok = all(r["ok"] for r in seal if r["ok"] is not None) if seal else None
@@ -720,8 +731,9 @@ def main(argv):
           "| T1b dosing run: T1's marks at C with a dose before each stroke | %s | - |" % yn(
               all(byu_dose) if byu_dose else None),
           "| T2 endurance in powder | %s | not run (no powder on the Zaber) |" % yn(t2_ok if byu_t2 else None),
-          "| Heights moved <= %g um (T1 after T2; T1b's bench seat after 3,000 doses) | %s | - |" % (
-              T2_SHIFT, yn(rep_ok if sh else None)),
+          "| T1 after T2: every point within T1's marks, heights moved <= %g um | %s | - |" % (T2_SHIFT, yn(post_ok)),
+          "| T1b's bench seat: 20 doses within T1's marks before and after 3,000 more, moved <= %g um | %s | - |" % (
+              T2_SHIFT, yn(bench_ok)),
           "| T3 purge, idle floor, hold, water (B against A) | %s | %s |" % (
               yn(t3_ok if b3 else None), yn(all(ok for run, st, m in mk if st == "zaber" for _, ok in m.values())
                                             if any(st == "zaber" for _, st, _m in mk) else None)),

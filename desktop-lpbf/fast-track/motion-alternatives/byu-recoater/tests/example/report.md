@@ -176,7 +176,8 @@ Pass: sigma <= 0.5 um, or, for a 1 um indicator, every read on two adjacent digi
 | T1b arm and breakaway (release, tip, vibration, re-seat) | PASS | stiffness only |
 | T1b dosing run: T1's marks at C with a dose before each stroke | PASS | - |
 | T2 endurance in powder | PASS | not run (no powder on the Zaber) |
-| Heights moved <= 5 um (T1 after T2; T1b's bench seat after 3,000 doses) | PASS | - |
+| T1 after T2: every point within T1's marks, heights moved <= 5 um | PASS | - |
+| T1b's bench seat: 20 doses within T1's marks before and after 3,000 more, moved <= 5 um | PASS | - |
 | T3 purge, idle floor, hold, water (B against A) | **FAIL** | PASS |
 | Seal check on the pot (proposed mark) | PASS | - |
 

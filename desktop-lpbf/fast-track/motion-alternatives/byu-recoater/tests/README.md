@@ -92,7 +92,7 @@ indicator splitting evenly between two digits shows sigma of about 0.51 µm howe
 ## T1: blade-height repeatability (both stages, identical)
 
 **Purpose:** does the blade come back to the same height every stroke ([`../requirements.csv`](../requirements.csv)
-R5: 3-5 µm)? Run clean, no
+R1: ±5 µm)? Run clean, no
 powder. **Equipment:** as above, plus the stage and its controller: the BYU module with the Pico and CL42T running
 [`bench_stroke.py`](bench_stroke.py), or the Zaber with its 48 V supply, X-USBDC and a PC running
 [`zaber_bench.py`](zaber_bench.py).
@@ -131,7 +131,7 @@ powder. **Equipment:** as above, plus the stage and its controller: the BYU modu
 | Run | Spread / return (mm/s) | Why |
 |---|---|---|
 | `zaber-26` | 26 / 26 | the Zaber's top speed |
-| `byu-40` | 40 / 104 | FT-1's speeds (`config.py` Motion) |
+| `byu-40` | 40 / 104 | the spread at FT-1's 40 mm/s; the return at ftctl's 104, quicker than the BYU stage's 40 in a build (R6) but at the same acceleration, so the same load on the seat at each stop |
 | `byu-26` | 26 / 26 | like for like with the Zaber |
 | `byu-40-postT2` | 40 / 104 | after T2; `baseline` = `byu-40` in `runs.csv` |
 
@@ -266,8 +266,10 @@ ACS724 current sensor in the 48 V feed; the inductive home switch; S17's groundi
       10 Ω from each to ground (estimate for a sound metal bond).
 - [ ] No ignition sources: no flames, grinding or hot work in the room; the motor, driver and supply outside the box;
       inductive switches only. **The hopper's QFF-130 vibration motor is a 130-size DC motor, so most likely brushed
-      (check): its brushes spark.** With AlSi10Mg in air, don't run it in the box: set `DOSE_S = 0` and add about 3 g
-      on the tray's left end with the scoop every 5 strokes. With the surrogate it may run.
+      (check): its brushes spark.** With AlSi10Mg in air, don't run it in the box: start T2 with
+      `t2 byu-t2 3000 1 50 nodose` (the vibrator stays off, and it pauses every 50 strokes), and at each pause scoop
+      the pans' powder back onto the tray's left end, about 30 g (the T3 dose, 0.6 g a stroke, times 50). With the
+      surrogate it may run.
 - [ ] Only the 100 g out of the container; the lid on the box while it runs; someone in the room the whole time.
 - [ ] The room's Class D (Amerex B570) and S19's Met-L-X pail within reach. Never water or CO₂ on a metal fire.
 - [ ] Clean up with the lab's NFPA 484 vacuum only (no shop vacuum, compressed air or brushing into the air). Spent
@@ -282,11 +284,12 @@ ACS724 current sensor in the 48 V feed; the inductive home switch; S17's groundi
       is averaged over each move. Every 100 strokes it creeps onto the home switch and logs the edge in the first
       homing's frame. Every 300 it pauses.
 - [ ] At each pause, return the tray's and pans' powder to the hopper with the scoop, shut the box, press the button.
-      At the T3 dose (0.60 g a stroke, `config.py`) 100 g lasts about 165 strokes, so pause by hand (type `p`) about
-      every 150 if the hopper runs low.
+      At the T3 dose (0.60 g a stroke, `config.py`) 100 g lasts about 165 strokes, so with the vibrator running start
+      T2 as `t2 byu-t2 3000 1 150` for a pause every 150 strokes (type `p` for an extra one).
 - [ ] It stops on any CL42T alarm, over-travel or home edge out of tolerance: write down what you saw and heard,
       photograph it, fix it, press the button (it re-homes and goes on).
-- [ ] To stop for the day: `p` at a pause, then `quit`. To resume: `t2 byu-t2 3000 <next stroke>`.
+- [ ] To stop for the day: at any pause (or type `p` for one), type `q` and Enter. It logs the stop and prints the
+      command that resumes the run, `t2 byu-t2 3000 <next stroke> <pause>` (with `nodose` if it was off).
 - [ ] After stroke 3,000: photos of the rails, wipers, screw cover, seal housing and box, before any cleaning. Wipe
       the module's outside only (no new grease) and run T1 `byu-40-postT2` with the same target and master.
 - [ ] Then lift the arm off its seat and photograph the balls and pins under a 10x loupe: dents, fretting marks,

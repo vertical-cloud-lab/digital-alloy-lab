@@ -197,6 +197,7 @@ def main():
         input("\nPOINT %s (x = %+.1f): set the indicator under it, then press Enter" % (p, x))
         for k in range(a.masters):
             row(p, "master", 0, ask("  master %s before, read %d/%d (um)" % (p, k + 1, a.masters)), "")
+        input("  remove the master and retract the tip, then press Enter: the strokes start")
         for k in range(1, a.n + 1):
             fl = go(x, a.speed)
             time.sleep(a.settle)

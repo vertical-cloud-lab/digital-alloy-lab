@@ -442,10 +442,15 @@ def log(row):
         _logf.flush()
 
 
+_last_ch = ""   # the last character read, kept between prompts: a terminal may end a line with CR LF
+
+
 def wait_continue(prompt):
-    """Wait for the button (returns '') or a typed line (returns it, stripped). Kicks the watchdog meanwhile."""
+    """Wait for the button (returns '') or a typed line (returns it, stripped). Kicks the watchdog meanwhile.
+    CR, LF or CR LF ends a line; the LF of a CR LF pair is skipped even when it arrives at the next prompt."""
+    global _last_ch
     print(prompt)
-    buf, last = "", ""
+    buf = ""
     while True:
         kick()
         if btn_on():
@@ -457,15 +462,17 @@ def wait_continue(prompt):
                 return ""
         if _poll.poll(0):
             ch = sys.stdin.read(1)
-            if ch == "\r" or (ch == "\n" and last != "\r"):
+            prev, _last_ch = _last_ch, ch
+            if ch == "\n" and prev == "\r":
+                continue
+            if ch in "\r\n":
                 print()
                 return buf.strip()
             if ch in "\x08\x7f":
                 buf = buf[:-1]
-            elif ch != "\n":
+            else:
                 buf += ch
                 sys.stdout.write(ch)
-            last = ch
         time.sleep_ms(5)
 
 
@@ -553,6 +560,7 @@ def t1(run, points="L C R E1 E2", n=20, spread=SPREAD, ret=RETURN, warm=50, mast
         for k in range(masters):
             r = ask_reading("  master %s before, read %d/%d: type um (or Enter)" % (p, k + 1, masters))
             log("T1,%s,%s,%s,master,0,%s,,%s,%s," % (STAGE, run, p, r, stamp(), OPERATOR))
+        wait_continue("  remove the master and retract the tip, then press the button: the strokes start")
         for k in range(1, n + 1):
             stroke(spread, ret, stop_at=x, dose=dose)
             nap(SETTLE_S)
@@ -569,10 +577,21 @@ def t1(run, points="L C R E1 E2", n=20, spread=SPREAD, ret=RETURN, warm=50, mast
 
 
 def t2(run, strokes=3000, home_every=100, pause_every=300, spread=SPREAD, ret=RETURN, dose=True, start=1):
-    """T2: the endurance loop. start > 1 resumes a run (the file is appended)."""
+    """T2: the endurance loop. start > 1 resumes a run (the file is appended). Typing q at any pause stops it for the
+    day; it prints the command that resumes it."""
     log_open("t2_%s.csv" % run, T2_HEADER)
     t0 = time.ticks_ms()
     ts = lambda: "%.1f" % (time.ticks_diff(time.ticks_ms(), t0) / 1000)
+
+    def stop(answer, k):
+        if answer.lower() not in ("q", "quit"):
+            return False
+        log("T2,%s,%s,%d,pause,%s,%.3f,,,,,0,%s,%s,stopped for the day" % (STAGE, run, k, ts(), x_now(), stamp(),
+                                                                           OPERATOR))
+        print("T2 stopped after stroke %d. To resume: t2 %s %d %d %d%s" % (k, run, strokes, k + 1, pause_every,
+                                                                          "" if dose else " nodose"))
+        return True
+
     edge = home() if start == 1 else home_check()
     log("T2,%s,%s,%d,home,%s,%.3f,%.4f,,,,0,%s,%s,%s" % (STAGE, run, start - 1, ts(), x_now(), edge, stamp(),
                                                          OPERATOR, "first homing" if start == 1 else "resume"))
@@ -595,14 +614,20 @@ def t2(run, strokes=3000, home_every=100, pause_every=300, spread=SPREAD, ret=RE
                 bad = abs(e) > HOME_TOL_MM
                 log("T2,%s,%s,%d,home,%s,%.3f,%.4f,,,,0,%s,%s,%s" % (STAGE, run, k, ts(), x_now(), e, stamp(),
                                                                      OPERATOR, "OVER TOLERANCE" if bad else ""))
-                if bad:
-                    wait_continue("home edge %.4f mm off: inspect, then press the button to go on" % e)
+                if bad and stop(wait_continue("home edge %.4f mm off: inspect, then press the button to go on "
+                                              "(or type q to stop)" % e), k):
+                    return
             if k % pause_every == 0 and k < strokes:
-                log("T2,%s,%s,%d,pause,%s,%.3f,,,,,0,%s,%s,powder back to the hopper" % (STAGE, run, k, ts(),
-                                                                                       x_now(), stamp(), OPERATOR))
-                wait_continue("stroke %d: return the tray's powder to the hopper, close the box, press the button" % k)
+                log("T2,%s,%s,%d,pause,%s,%.3f,,,,,0,%s,%s,powder back" % (STAGE, run, k, ts(), x_now(), stamp(),
+                                                                         OPERATOR))
+                if stop(wait_continue("stroke %d: put the powder back (%s), close the box, press the button (or type "
+                                      "q to stop for the day)" % (k, "the hopper" if dose else "the tray's left end")),
+                        k):
+                    return
             if _poll.poll(0) and sys.stdin.read(1) in "pP":
-                wait_continue("paused at stroke %d: press the button to go on" % k)
+                if stop(wait_continue("paused at stroke %d: press the button to go on (or type q to stop for the "
+                                      "day)" % k), k):
+                    return
             k += 1
         except MoveError as e:
             vib_brake()
@@ -640,7 +665,8 @@ HELP = """commands:
   t1 RUN [S] [R]       T1, points L C R E1 E2, 20 strokes each (S/R default 40/104; 26 26 for the slow run)
   t1p RUN L,C [S] [R] [dose]  T1 at the points named, no warm-up (to redo a point); dose: the vibrator's
                        dose at the left park before each stroke (T1b: t1p byu-dose C 40 104 dose)
-  t2 RUN [N] [START]   T2, N strokes (3000); START > 1 resumes
+  t2 RUN [N] [START] [PAUSE] [nodose]  T2, N strokes (3000); START > 1 resumes; a pause every PAUSE strokes
+                       (300); nodose: the vibrator stays off (AlSi10Mg in air: dose by hand at each pause)
   every N P            N full strokes, one every P s (T3's hold: every 60 30)
   vib [S] [N] [P]      run the hopper's vibrator S s (default DOSE_S), then brake; N times, one every P s
                        (T1b's early seat check: vib for one dose, vib 0.15 3000 0.6 for 3,000)
@@ -704,7 +730,8 @@ def main():
                 t1(a[1], points=a[2].replace(",", " "), spread=f[0] if f else SPREAD,
                    ret=f[1] if len(f) > 1 else RETURN, warm=0, dose="dose" in a[3:])
             elif c == "t2":
-                t2(a[1], strokes=int(f[0]) if f else 3000, start=int(f[1]) if len(f) > 1 else 1)
+                t2(a[1], strokes=int(f[0]) if f else 3000, start=int(f[1]) if len(f) > 1 else 1,
+                   pause_every=int(f[2]) if len(f) > 2 else 300, dose="nodose" not in a[2:])
             elif c == "every":
                 every(int(f[0]) if f else 60, f[1] if len(f) > 1 else 30.0)
             elif c == "vib":
