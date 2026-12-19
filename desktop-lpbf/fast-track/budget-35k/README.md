@@ -171,8 +171,8 @@ no more shipping or tax to them. Order numbers and card details stay out of the 
 - **S2** (parts by Mon Jan 4; the box and interlocks Jan 11; full power into the dump about Wed Jan 13):
   - The Kentek ships about Dec 22 and lands about Dec 28-31.
   - Still to buy for it:
-    - the lens (A35), the 10 mm fittings (A33) and the barbs (A34), through ME Orders on Jan 4 at the latest
-      (in hand about Jan 6-8);
+    - the lens (A35) and the 10 mm fittings (A33) through ME Orders, and the barbs (A34) on the card. They are order-now
+      rows, so ME Orders' first day back, Jan 4, is the latest (in hand about Jan 6-8);
     - the chiller and its booster, through ME Orders on Jan 4, in hand about Jan 8-12. That leaves a day to build and
       leak-test the loop before Jan 13. On the card by Tue Dec 29 if it ships as freight
       ([`../cooling/series.md`](../cooling/series.md#when-its-needed-and-the-latest-order-date)).
