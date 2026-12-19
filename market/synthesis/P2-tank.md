@@ -125,7 +125,7 @@ Days from the day the money arrives, median seed in bold, then the 25th-75th per
 
 **What the speed-up is worth.** Reaching G4 sooner than the conventional lab, at thread 1's $148K a month: pKGFN 3.5 months, $527K; BOFN 5.8 months, $865K; standard GP 4.0 months, $600K. The fastest arm to G4 here is BOFN (vertical lab).
 
-**Caveat for this part.** FT-1 prints a wall-and-vane coupon as a stand-in for Ti-6Al-4V. P2, P4 and P5 share one Ti-6Al-4V truth and the same seeds, so P2's and P4's discovery milestones D1 and D2 are identical. The rerun did not touch P2, and its campaigns repeat the earlier run bit for bit. Since thread 5's P3 rerun the twin values a month sooner at thread 1's $148K instead of the earlier $163K, so only the dollar value of P2's speed-up moved (C11).
+**Caveat for this part.** FT-1 prints a wall-and-vane coupon as a stand-in for Ti-6Al-4V. P2, P4 and P5 share one Ti-6Al-4V truth and the same seeds, so P2's and P4's discovery milestones D1 and D2 are identical. Neither of thread 5's reruns touched P2's campaigns, which repeat the run at `4cd5c94` bit for bit. Since its P3 rerun the twin values a month sooner at thread 1's $148K instead of the earlier $163K, so only the dollar value of P2's speed-up moved (C11).
 
 Figures: the part's [function network](https://github.com/vertical-cloud-lab/byu-vcl/blob/27ca4d1aa7c2228a5e23807f2126937c450b6b03/vertical-lab/out/parts6/fig/dag_P2-tank.png) in FLAIME's style, and the [network beside the vertical lab's floor plan](https://github.com/vertical-cloud-lab/byu-vcl/blob/27ca4d1aa7c2228a5e23807f2126937c450b6b03/vertical-lab/out/parts6/fig/dag_floor_P2-tank.png), with each station marked by the nodes it serves.
 

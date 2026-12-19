@@ -24,7 +24,7 @@ NOTES = {
                "program. Reduced route: register a second supplier's process to an existing IN625 property suite "
                "(about 50 specimens instead of more than 200), if an owner shares one."),
         twin=("FT-1 prints the 36 mm face core as a stand-in; its powders are AlSi10Mg, then 316L, so the IN625 "
-              "process window and properties come from the twin's truth model. Since thread 5's rerun the twin checks "
+              "process window and properties come from the twin's truth model. Since thread 5's rerun with thread 3's checks, the twin checks "
               "hot yield at 538 C, as thread 3 does (it was 650 C). The medians did not move: 53 of the part's 96 "
               "campaigns are identical, and a few BOFN and pKGFN seeds move either way."),
         issues=[("c1", "resolved in thread 1 (`1fa0c42`): its qualification columns now match thread 3's final "
@@ -40,8 +40,9 @@ NOTES = {
                "allowables) and a tank campaign on SN1, SN2 and SN6. Added here: what SDL did not have to buy (machine "
                "qualification, a CT technique demonstration for the 0.008 in flaw, the range-safety package)."),
         twin=("FT-1 prints a wall-and-vane coupon as a stand-in for Ti-6Al-4V. P2, P4 and P5 share one Ti-6Al-4V "
-              "truth and the same seeds, so P2's and P4's discovery milestones D1 and D2 are identical. The rerun did "
-              "not touch P2, and its campaigns repeat the earlier run bit for bit. Since thread 5's P3 rerun the twin "
+              "truth and the same seeds, so P2's and P4's discovery milestones D1 and D2 are identical. Neither of "
+              "thread 5's reruns touched P2's campaigns, which repeat the run at `4cd5c94` bit for bit. Since its P3 "
+              "rerun the twin "
               "values a month sooner at thread 1's $148K instead of the earlier $163K, so only the dollar value of "
               "P2's speed-up moved (C11)."),
         issues=[("c1", "resolved in thread 1 (`1fa0c42`); small for P2."),
@@ -61,7 +62,7 @@ NOTES = {
                "the engine program, as for P1. Reduced route: a change to an existing type design, as for the "
                "GE90-94B T25 housing."),
         twin=("FT-1 prints the Delavan exit end as the geometry proxy; the alloy (CoCr) is not confirmed for the "
-              "LEAP tip. Since thread 5's rerun the twin checks yield at 870 and 650 C and fatigue at 650 C, as thread "
+              "LEAP tip. Since thread 5's rerun with thread 3's checks, the twin checks yield at 870 and 650 C and fatigue at 650 C, as thread "
               "3 does, and makes 10 powder lots. Its stand-in factors for the hot properties (0.36 and 0.90 of room "
               "temperature) shrink the feasible region from 6.5% to 1.7% of designs, which is why P3 is the slowest "
               "part. Its 96 campaigns were then rerun without the engine row (P3-T09), on another machine than the "
@@ -94,8 +95,8 @@ NOTES = {
                "static test articles), and damage tolerance (25.571) only if the bracket is a principal structural "
                "element."),
         twin=("FT-1 prints the bracket at 0.292x as a stand-in for Ti-6Al-4V. P2 and P4 share one Ti-6Al-4V truth "
-              "and the same seeds, so their discovery milestones D1 and D2 are identical. The rerun did not touch P4, "
-              "and its campaigns repeat the earlier run bit for bit. Arconic calls the part non-load-bearing; no "
+              "and the same seeds, so their discovery milestones D1 and D2 are identical. Neither of thread 5's "
+              "reruns touched P4's campaigns, which repeat the run at `4cd5c94` bit for bit. Arconic calls the part non-load-bearing; no "
               "tests of the real bracket are on record."),
         issues=[("c1", "resolved in thread 1 (`1fa0c42`); small for P4."),
                 ("c2", "same order before and after; the narration's \"no yield\" is thread 3's \"no detrimental "
@@ -109,7 +110,7 @@ NOTES = {
                "aluminum part's design values, crack growth for the durability analysis, three static tests, then a "
                "trial installation that flies until the aircraft's next depot visit (1 to 6 years, an estimate)."),
         twin=("Read P5 at G4: thread 3's G5 is the in-service evaluation, so 4 to 7 of 24 seeds per arm miss G5 "
-              "within five years. Since thread 5's rerun the twin checks the bracket against a 7075-T6 aluminum "
+              "within five years. Since thread 5's rerun with thread 3's checks, the twin checks the bracket against a 7075-T6 aluminum "
               "bracket, a labeled stand-in because the original's alloy is not public, as thread 3's equivalence "
               "tests do. Every arm qualifies it sooner: 43-90 days sooner in the vertical lab and 23 in the "
               "conventional lab."),
@@ -122,7 +123,7 @@ NOTES = {
                "process qualification, 2 witness coupons per build, no allowables and no NDE requirement; then the "
                "RF tests (return loss, gain and patterns at 118.75 GHz) and GEVS protoflight vibration and thermal "
                "vacuum."),
-        twin=("The only part FT-1 prints in its own alloy. Since thread 5's rerun the twin checks tensile only, as "
+        twin=("The only part FT-1 prints in its own alloy. Since thread 5's rerun with thread 3's checks, the twin checks tensile only, as "
               "thread 3's P6-M02 does. Nothing checks the horn's fatigue strength, which thread 3 leaves to the "
               "part-level vibration test (P6-T06). The conventional lab finds the print window late because it "
               "starts at 1.75 wt% copper, where no laser setting prints, and its rules cut copper only after an "
@@ -426,8 +427,8 @@ TAKEAWAY: dict = {
         "rows BYU runs, alone or with an outside lab, are 14% of that cost; most of the rest is hot fire, special "
         "NDE and the review (thread 3). On the twin it is still the vertical lab's clearest win. pKGFN reaches G5 "
         "on day 866 at the median seed, 677 days before the conventional lab (day 1,543, which only 14 of 24 seeds "
-        "reach), and at thread 1's $591K a month those 22 months are worth about $13M. Thread 5's rerun checks hot "
-        "yield at thread 3's 538 C, and the medians did not move (thread 5). Ursa Major in Berthoud, Colorado, leads "
+        "reach), and at thread 1's $591K a month those 22 months are worth about $13M. Thread 5's rerun with thread "
+        "3's checks tests hot yield at thread 3's 538 C, and the medians did not move (thread 5). Ursa Major in Berthoud, Colorado, leads "
         "the 15 letter targets. No Utah injector maker was found, and 6 of the 15 targets are regional (thread 4)."),
     "P2-tank": (
         "**Rank 5.** The tank has the best-documented qualification of the six and one of the smallest markets. SDL "
@@ -448,7 +449,7 @@ TAKEAWAY: dict = {
         "768 days with them. The two rig campaigns are about half the cost, and the rows BYU runs with an outside "
         "lab are 8% (thread 3). Threads 1, 2 and 5 now use the same scope. On the twin, thread 3's hot checks make "
         "P3 the slowest part, but without the engine row every vertical-lab arm qualifies it. pKGFN reaches G5 on "
-        "day 1,251 (20 of 24 seeds), the standard GP on day 1,279 and BOFN on day 1,287 (17 each), and the "
+        "day 1,251 (20 of 24 seeds), the standard GP on day 1,279 and BOFN on day 1,287 (17 of 24 seeds each), and the "
         "conventional lab qualifies it in no seed (thread 5). P3 ran on another machine than the other parts, "
         "which accounts for 39 of pKGFN's 97 days sooner at G4 "
         "([C10](CONSISTENCY.md#c10-thread-3s-p3-fix-landed-after-threads-1-2-and-5-read-it)). The regional letter "
@@ -461,8 +462,8 @@ TAKEAWAY: dict = {
         "machining does ($2,480 against $1,250, both estimates), so its case rests on weight and titanium lead "
         "times (thread 1). Qualification is moderate: $482K and 319 days at the mid case, with 35% of the cost in "
         "rows BYU runs (thread 3). On the twin the three vertical-lab arms reach G5 between day 541 and day 614, "
-        "against day 634 for the conventional lab, so the network gains one to three months here. The rerun did not "
-        "touch P4 (thread 5). The best regional letter targets are Hill's depot and Utah aerostructures shops. They "
+        "against day 634 for the conventional lab, so the network gains one to three months here. Neither of "
+        "thread 5's reruns touched P4. The best regional letter targets are Hill's depot and Utah aerostructures shops. They "
         "would sign for military or general titanium brackets, not for the A350 part, which only Airbus and its "
         "suppliers buy (thread 4; see "
         "[C8](CONSISTENCY.md#c8-p4s-top-letter-targets-sign-for-military-or-general-brackets-not-the-a350-part))."),
@@ -484,7 +485,7 @@ TAKEAWAY: dict = {
         "BYU can run 7 of its 17 rows alone and 4 more with an outside lab, together 32% of the cost (thread 3). "
         "Its market is mid-sized, about 2,440 satellite feed horns a year worth $9.76M at printed prices (thread 1). "
         "It has the most regional letter targets, 12 of 15, led by Weather Stream, Optisys and CU Boulder (thread "
-        "4). Thread 5's rerun checks the horn's tensile properties only, as thread 3 does. The vertical lab's three "
+        "4). Thread 5's rerun with thread 3's checks tests the horn's tensile properties only, as thread 3 does. The vertical lab's three "
         "arms now reach G5 within 17 days of each other (pKGFN day 510, BOFN 522, the standard GP 527), so pKGFN's "
         "lead on the horn is gone. The conventional lab gets it approved in 6 of 24 seeds instead of 10, so its "
         "median seed still misses the five-year horizon (thread 5). The full grid confirms the quick local check "

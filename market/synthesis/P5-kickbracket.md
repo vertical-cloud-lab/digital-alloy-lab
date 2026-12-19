@@ -111,7 +111,7 @@ Days from the day the money arrives, median seed in bold, then the 25th-75th per
 
 **What the speed-up is worth.** Reaching G4 sooner than the conventional lab, at thread 1's $547K a month: pKGFN 3.6 months, $1.95M; BOFN 3.6 months, $1.97M; standard GP 2.8 months, $1.51M. The fastest arm to G4 here is BOFN (vertical lab).
 
-**Caveat for this part.** Read P5 at G4: thread 3's G5 is the in-service evaluation, so 4 to 7 of 24 seeds per arm miss G5 within five years. Since thread 5's rerun the twin checks the bracket against a 7075-T6 aluminum bracket, a labeled stand-in because the original's alloy is not public, as thread 3's equivalence tests do. Every arm qualifies it sooner: 43-90 days sooner in the vertical lab and 23 in the conventional lab.
+**Caveat for this part.** Read P5 at G4: thread 3's G5 is the in-service evaluation, so 4 to 7 of 24 seeds per arm miss G5 within five years. Since thread 5's rerun with thread 3's checks, the twin checks the bracket against a 7075-T6 aluminum bracket, a labeled stand-in because the original's alloy is not public, as thread 3's equivalence tests do. Every arm qualifies it sooner: 43-90 days sooner in the vertical lab and 23 in the conventional lab.
 
 Figures: the part's [function network](https://github.com/vertical-cloud-lab/byu-vcl/blob/27ca4d1aa7c2228a5e23807f2126937c450b6b03/vertical-lab/out/parts6/fig/dag_P5-kickbracket.png) in FLAIME's style, and the [network beside the vertical lab's floor plan](https://github.com/vertical-cloud-lab/byu-vcl/blob/27ca4d1aa7c2228a5e23807f2126937c450b6b03/vertical-lab/out/parts6/fig/dag_floor_P5-kickbracket.png), with each station marked by the nodes it serves.
 
