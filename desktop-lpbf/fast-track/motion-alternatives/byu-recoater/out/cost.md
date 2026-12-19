@@ -28,26 +28,26 @@ If the Zaber goes back, eBay refunds the stage and its tax ($1,073). The seller 
 | The Zaber only, with the indicator for its own T0 and T1 (iGaging, on the shop's stand) | $34,342 | $658 | the used stage has no encoder, so T1 is its acceptance test before the window closes, whichever way FT-1 goes |
 | January, both held (BYU parts + the lean tools) | $35,930 | -$930 | the overlap: the BYU parts bought Dec 21, the Zaber returnable to about Jan 29 |
 | January, both held (BYU parts + the Mitutoyo indicator and stand) | $36,293 | -$1,293 | the same, with the more expensive indicator set |
-| January, both held, with every remedy below (lean tools) | $35,329 | -$329 | the remedies are estimates, so this is the margin they would buy, not a promise |
+| January, both held, with every remedy below (lean tools) | $35,419 | -$419 | the remedies are estimates, so this is the margin they would buy, not a promise |
 | BYU passes, the Zaber goes back (lean tools) | $35,056 | -$56 | the low refund ($873) |
 | BYU passes, the Zaber goes back (lean tools, full refund) | $34,757 | $243 | the high refund ($1,172) |
 | BYU fails, the Zaber stays (lean tools) | $35,930 | -$930 | the BYU parts are spent; the CL42T kit, sensors and bearings become the piston's spares |
 
-So the brief's "about $1,300 of headroom" after a return doesn't hold. The BYU parts cost $1,561 and a return brings back $873-1,172, so a pass and a return leave -$56 to $243 of headroom. Holding both through January is $930 over the cap with the lean tools, and stays over if the BYU stage fails. Every remedy below together takes off about $601, which leaves January $329 over: the rest would have to come out of the base plan's now list.
+So the brief's "about $1,300 of headroom" after a return doesn't hold. The BYU parts cost $1,561 and a return brings back $873-1,172, so a pass and a return leave -$56 to $243 of headroom. Holding both through January is $930 over the cap with the lean tools, and stays over if the BYU stage fails. Every remedy below together takes off about $511, which leaves January $419 over: the rest would have to come out of the base plan's now list.
 
 ### Remedies for January's overlap (Sterling's choice; none is in `bom.csv`)
 
 | remedy | saves | basis |
 |---|---:|---|
-| Vent the pocket instead of sweeping it: a 5 mm gap under the back cover, and no purge branch or Ø12 wall hole. The model gives 3.9 min to 1000 ppm, right at T3's 1.3 A mark, so buy the branch only if T3 asks | $220 | B20, all of it; `out/purge_model.md`, the vented case |
-| (Or, keeping the sweep) brass compression fittings and copper tube for the branch: metal, so allowed inside | $123 (not in the total) | B20 at about $90 with the same valve (estimate, not read) |
+| Brass compression fittings and copper tube for the purge branch: metal, so allowed inside; the sweep stays | $123 | B20 at about $90 with the same valve (estimate, not read) |
+| (Or) vent the pocket instead of sweeping it: a 5 mm gap under the back cover, no purge branch or Ø12 wall hole. The buoyant model gives 3.7-4.4 min to 1000 ppm against T3's 3.94 min mark, set by the top cover's lips, so it may fail T3 | $220 (not in the total) | B20, all of it; `out/purge_model.md`, the vent, buoyant |
 | Take the 6061 from the shop's own stock, if it has it (ask Ronnie) | $130 | S04, all of it |
 | A one-piece beam coupling, all metal, in place of the bellows | $109 | B06 at about $50 (estimate, not read) |
 | Screws, washers and nuts from the shop's stock | $43 | B21 (itself an estimate) |
 | SMT's all-440C S6000ZZ bearings | $35 | B07 at $18.34 each (search snippet, reads 9-alt) |
 | 3/8 in. 416 sheet (1323T202), with MK-41 redrawn at 9 mm | $24 | S01 at $192.06 (read) |
-| Order the other parts through ME Orders on Jan 4 (tax exempt; in hand about Jan 5-8, before the Jan 12 assembly); the stock still goes on the card on Dec 21 | $40 | the tax on the remaining B lines |
-| **All of them (venting, not the brass branch)** | **$601** | against $930 over |
+| Order the other parts through ME Orders on Jan 4 (tax exempt; in hand about Jan 5-8, before the Jan 12 assembly); the stock still goes on the card on Dec 21 | $47 | the tax on the remaining B lines |
+| **All of them (the brass branch, not venting)** | **$511** | against $930 over |
 
 ## The whole machine: now plus later
 
@@ -62,6 +62,6 @@ So the brief's "about $1,300 of headroom" after a return doesn't hold. The BYU p
 | D. The BYU stage in January fails; the Zaber stays, the X-LSM150B later | $35,930 | -$930 | $25,346 | $61,276 | +$1,588 |
 
 - **B** leaves January's cap as it is and still replaces the X-LSM150B, but it keeps the Zaber, so its $873-1,172 refund is forgone.
-- **C** saves the most, but January's overlap stays over the cap even with every remedy, so it needs about $329 from the base plan's now list as well as a pass.
+- **C** saves the most, but January's overlap stays over the cap even with every remedy, so it needs about $419 from the base plan's now list as well as a pass.
 - **D** is C's downside. The parts aren't wasted: a stage that fails a January test can still be fixed and become B's later upgrade.
 

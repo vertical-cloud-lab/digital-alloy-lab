@@ -52,8 +52,9 @@ home and over-travel are inductive; the carriage is strapped to the box; the rai
    - Swap the ball nut's plastic wipers and returns for a steel-tube-return nut, or use a lead screw with a PEEK nut.
    - Use stainless bearings with metal shields and steel cages, a full-metal sensor, PTFE-jacketed cordsets, and
      stainless glands with FKM seals.
-   - As bought, the module's polymers and PUR cables add 16 ppm H₂O at 20 L/min after 1 h (3.7 at 86 L/min). That is
-     more than the powder's 7 (1.6). Substituted, under 0.1 ppm (model on estimates).
+   - As bought, the module's polymers and PVC cordsets add about 10 ppm H₂O at 20 L/min after 1 h (2.4 at 86 L/min),
+     a little more than the powder's 7 (1.6) and about the used Zaber's 11. Substituted, under 0.1 ppm (model on
+     estimates).
 4. **The hopper's vibration motor is a PMDC motor inside the box** (snippet), and a 130-size PMDC motor is normally
    brushed (inference). That breaks the no-brushes rule, and graphite brushes wear fast in dry gas (published, GE
    patent). Flag it to the hopper's owner.
@@ -91,8 +92,8 @@ it holds about a third of that (PA66 2.6 % against 8.5 %) or less (POM 0.3 % [23
 | Bellows coupling, inside | aluminum hubs, stainless bellows | 20 | 0 | 0 | OK | – |
 | Jaw coupling, outside | aluminum, PU spider | – | – | – | outside: OK | – |
 | Inductive M8 sensors (2), DW-AS-623-M8-001 | 304 housing, M8 plug [11]; face not confirmed (the M18 sibling's face is PEEK, snippet) | 3 polymer (estimate) | 0.5 if PBT [25], 0.45 if PEEK [27] | 15 | check the face | Contrinex DW-AS-703-M8-001 "Full Inox": one-piece stainless, face AISI 303 (snippet [12]) |
-| M8 cordsets, 2 × 0.5 m inside | PUR jacket (estimate) | 11 | about 1.5 (estimate; no source found) | 165 | breaks, and its core carries room air (§3) | PTFE-jacketed M8 cordsets: Turck HT-SKP3-2/S2430 [14], Escha 8039972 [15] (snippets) |
-| IP68 glands (2) | nylon bodies, as the box's other glands in `parts.csv` E8; TPE or NBR insert (estimate) | 7 | 6.7-9, PA6 (snippet, BASF range) | 470-630 | breaks | stainless gland, PVDF insert, FKM seal: HUMMEL HSK-INOX-PVDF 1676120051, M12, 2-5 mm (snippet [16]); or a potted M8 bulkhead [17] |
+| M8 cordsets, 2 × 0.5 m inside | PVC jacket (AutomationDirect CD08-0A-020-A1, `bom.csv` B05) | 11 | about 1.5 (estimate; no source found) | 165 | breaks, and its core carries room air (§3) | PTFE-jacketed M8 cordsets: Turck HT-SKP3-2/S2430 [14], Escha 8039972 [15] (snippets) |
+| Cable gland: none new; the cordsets use the box's existing M20 gland, in the box with either stage | nylon body, as the box's other glands in `parts.csv` E8; TPE or NBR insert (estimate) | 7 | 6.7-9, PA6 (snippet, BASF range) | 470-630 | breaks, but not added by the module | stainless gland, PVDF insert, FKM seal: HUMMEL HSK-INOX-PVDF 1676120051, M12, 2-5 mm (snippet [16]); or a potted M8 bulkhead [17] |
 | Slot lip strips | PTFE or FKM | 10 | < 0.01, PTFE (24 h, snippet [26]) | ≤ 5 | OK | – |
 | Shaft and face O-rings | FKM | 2 | low; vacuum mass loss 0.07-0.09 % [30] | 2 | OK | – |
 | Breakaway magnets (2) | NdFeB, Ni-Cu-Ni plating | 10 | 0 | 0 | OK; heat grade | SH/UH grade or SmCo (N grades are rated to about 80 °C, estimate; the box is 71 °C without its fan) |
@@ -167,7 +168,7 @@ temperatures at asperity contacts and wear debris" [9]. Nye doesn't name aluminu
 ## 3. Electrical (rule: no brushes and no switch contacts inside; argon arcs more easily)
 
 **The concept:** the motor and driver outside. Inside: two inductive M8 sensors at 24 V, their cables out through
-the back wall's IP68 glands.
+the box's existing M20 gland.
 
 **Why argon arcs more easily (Paschen):** the lowest DC voltage that can break down a gap is 327 V in air, at
 pd = 7.5 × 10⁻⁶ m·atm, and 137 V in argon, at about 12 µm at 1 atm [18] (uncited on that page; Lieberman's table
@@ -194,8 +195,8 @@ heaters; the 48 V motor supply stays outside. None can break down any gap: all a
 - **Cables.** Use PTFE or FEP jackets: Turck HT-SKP3-2/S2430, an M8 female cordset with a "PTFE sheath" [14]; Escha
   8039972, M8 to M8, PTFE, −20 to +150 °C [15] (both snippets).
 - **Break the cable's core at the wall.** A gland on a continuous cable leaves the core open to room air, and water
-  then permeates the jacket into the box: about 5 ppm at 20 L/min for 1 m of PUR, 0.03 ppm for FEP (model). Use an
-  FKM-sealed stainless gland (HUMMEL HSK-INOX-PVDF 1676120051, snippet [16]) on a PTFE cable, or a potted M8
+  then permeates the jacket into the box: about 1.3 ppm at 20 L/min for 1 m of PVC (5 for PUR), 0.03 ppm for FEP
+  (model). Use an FKM-sealed stainless gland (HUMMEL HSK-INOX-PVDF 1676120051, snippet [16]) on a PTFE cable, or a potted M8
   bulkhead: Binder 09 3403 00 03 is "potted", IP67/IP69K, −40 to 85 °C, but its contact body is "PA black" [17], so
   mount it with the PA insert facing out.
 - **PVDF** (the HUMMEL gland's insert) is a fluoropolymer, but it isn't on Sterling's list. Ask him.
@@ -327,9 +328,11 @@ plate's foot (estimates). "Over the bed" is the chord over the T3 plate's 112 mm
 - **The box:** 23.6 L at 20 L/min with FT-1's purge mixing factor 0.48: 3.0 min to 1000 ppm (CFD 3.1); 4.4 min to
   100 ppm against the CFD's own tail of about 4.9. Each dead volume trades gas with its parent at V/τ.
 - **The pocket:** about 1.0 L of gas (330 × 65 × 62 mm less its parts, estimate).
-- **Its exchange** (estimates): tight lips and fitted covers 0.01 L/min (diffusion through 5-10 mm² of 5 mm long
-  gaps, D_O₂-Ar = 2 × 10⁻⁵ m²/s as `o2_budget.py`); loose covers 0.1 L/min; vented by a 5 mm gap under the back
-  cover, 1 L/min (buoyant); swept, 1.5 L/min off the purge line.
+- **Its exchange** (estimates): tight lips and fitted covers 0.01 L/min, a round middle (diffusion alone through
+  5-10 mm² of 5 mm long gaps gives 0.001-0.002 L/min, with D_O₂-Ar = 2 × 10⁻⁵ m²/s as `o2_budget.py`; a stack flow
+  through the same gaps, argon in low and air out high, 0.1-0.2); loose covers 0.1 L/min; vented by a 5 mm gap
+  under the back cover, 1 L/min (a guess; buoyant, 0.2-2.5 L/min, set by the top cover's lips once the argon
+  layers); swept, 1.5 L/min off the purge line.
 - **Crevices** (estimates): 40 blind tapped holes with screws, 1.2 cm³, τ 40 min (diffusion along the threads);
   voids in the blocks, nut and bearings, 4 cm³, τ 5 min.
 - **The Zaber's body:** 15-50 cm³, τ 5-60 min (`o2_budget.py`'s X-LSM100B estimate, scaled up).
@@ -342,11 +345,12 @@ plate's foot (estimates). "Over the bed" is the chord over the T3 plate's 112 mm
 | BYU, no covers (crevices only) | 3.0 | 4.3 | 1.5 / 0.17 / 0.07 |
 | BYU, covered, tight lips (concept) | 2.9 | **7.8** | **95 / 78 / 58** |
 | BYU, covered, loose covers | 3.7 | **25.0** | 408 / 57 / 3.0 |
-| BYU, covered, vented under the back cover | 3.9 | 6.5 | 4.2 / 0.20 / 0.08 |
+| BYU, covered, vented under the back cover (1 L/min; buoyant, 3.6-4.4 min to 1000 ppm) | 3.9 | 6.5 | 4.2 / 0.20 / 0.08 |
 | **BYU, covered, swept 1.5 L/min** | **3.2** | **4.7** | 1.8 / 0.18 / 0.07 |
 
 **The pocket's exchange is the largest unknown.** Across 0.005-1 L/min, 100 ppm takes 4.5-39.5 min; the worst is
-τ 20-50 min (the scan in `out/purge_model.md`). Only a sweep or a vent makes the answer independent of the covers.
+τ 20-50 min (the scan in `out/purge_model.md`). Only a sweep makes the answer independent of the covers: a vent's
+buoyant flow still runs through the top cover's lips, and fails T3's 1.3 A mark below about 1 L/min (the same file).
 
 **After the purge,** the flow drops and the same O₂ source divides into less gas: ×0.23 at the T3's 86 L/min, ×4 at
 the 5 L/min idle, ×10 at a 2 L/min loop bleed. A tight pocket would keep the loop's boost (on above 100 ppm) running
@@ -354,11 +358,13 @@ for hours.
 
 **Blind holes and the inter-seal space don't matter:** blind holes add under 0.2 ppm (use vented screws anyway,
 `low-profile.md`), and the space between the shaft O-rings sits on the air side of the inner ring. What matters is a
-semi-closed liter with τ between minutes and hours; a sweep or a vent makes it part of the box.
+semi-closed liter with τ between minutes and hours; a sweep makes it part of the box.
 
-**H₂O** (model on estimates): at 20 L/min after 1 h (86 L/min in brackets), the as-bought BYU module adds 16 ppm
-(3.7), still 6 a day later; the Zaber 11 (2.6); the powder 7 (1.6, `Gas.h2o_src_mL_min`); the substituted module
-0.08. The loop's dryer would mask all of this; once-through, the as-bought module nearly doubles the T3's 4-5 ppm.
+**H₂O** (model on estimates): at 20 L/min after 1 h (86 L/min in brackets), the as-bought BYU module adds 10 ppm
+(2.4), still 2 a day later; the Zaber 11 (2.6); the powder 7 (1.6, `Gas.h2o_src_mL_min`); the substituted module
+0.08. The cordsets are PVC (`bom.csv` B05), taken at PVC's upper end, and leave through the box's existing M20
+gland. The loop's dryer would mask all of this; once-through, the as-bought module adds about half again to the
+T3's 4-5 ppm.
 
 ## 9. What this review could not confirm
 

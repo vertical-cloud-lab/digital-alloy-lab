@@ -32,8 +32,24 @@ The pocket's exchange is the largest unknown. Across it (covered, no sweep):
 | 0.2 | 5 | 4.9 | 16.7 |
 | 0.5 | 2 | 4.6 | 9.5 |
 | 1 | 1 | 3.9 | 6.5 |
+| 1.5 | 1 | 3.6 | 5.5 |
+| 2 | 0 | 3.5 | 5.1 |
+| 4 | 0 | 3.3 | 4.7 |
 
 The worst is a pocket that empties in 20-50 min: about 35-40 min to 100 ppm. A tighter one stays just under 100 ppm at 20 L/min but holds tens of ppm for hours; a looser one empties sooner.
+
+### The vent, buoyant (model, estimates)
+
+T3 passes run B if it reaches 1000 ppm within 1.3 times run A's time: 3.94 min, with the box alone here as A. The vented case above meets that only because it assumes 1 L/min; a constant exchange needs at least 0.99 L/min. What drives a vent is buoyancy: argon is 38 % denser than air, so it flows in through the gap at the bottom, and the exchange slows with the air left in the pocket (q falls with the square root of the contrast):
+
+| how the pocket exchanges | at full contrast (L/min) | to 1000 ppm (min) | to 100 ppm (min) | the pocket adds at 30 min: 20 / 5 L/min (ppm) |
+|---|---:|---:|---:|---|
+| the gap alone, the pocket's gas mixed | 2.48 | 3.6 | 6.5 | 0.83 / 3.3 |
+| through the top cover's lips, 10 mm² of gaps (the argon layered under the air) | 0.22 | 4.4 | 18.3 | 31 / 124 |
+| through the top cover's lips, 50 mm² of gaps (the argon layered under the air) | 1.12 | 4.0 | 8.8 | 2.7 / 11 |
+| through the top cover's lips, 100 mm² of gaps (the argon layered under the air) | 2.24 | 3.7 | 6.7 | 0.94 / 3.8 |
+
+**So the vent isn't a remedy to count on.** If the pocket's gas stays mixed, the 5 × 330 mm gap alone exchanges about 2.5 L/min and passes. But once the argon inside rises past a gap at the pocket's bottom, the lighter air above can only leave through the top cover's lipped slot, and the lips' gaps, which aren't known within a factor of ten, set the time: 3.7-4.4 min across 10-100 mm², against the 3.94 min mark. The swept case (1.5 L/min of the purge argon into the pocket) is forced flow and doesn't depend on any of this.
 
 Inputs (estimates unless marked):
 
@@ -46,12 +62,12 @@ Inputs (estimates unless marked):
 
 | source | water held at 50 % RH (mg) | at 1 h: 20 / 86 / 5 / 2 L/min (ppm) | at 4 h | at 24 h | of which cables, any time, at 20 L/min (ppm) |
 |---|---:|---|---|---|---:|
-| BYU as bought | 287 | 16 / 3.7 / 64 / 1.6e+02 | 10 / 2.4 / 42 / 1e+02 | 6.4 / 1.5 / 26 / 64 | 5 |
+| BYU as bought | 183 | 10 / 2.4 / 42 / 105 | 5.7 / 1.3 / 23 / 57 | 2.2 / 0.52 / 9 / 22 | 1.3 |
 | BYU substituted | 2 | 0.083 / 0.019 / 0.33 / 0.83 | 0.054 / 0.013 / 0.22 / 0.54 | 0.037 / 0.0086 / 0.15 / 0.37 | 0.025 |
-| Zaber X-LSM150A | 147 | 11 / 2.6 / 44 / 1.1e+02 | 8 / 1.9 / 32 / 80 | 6.2 / 1.5 / 25 / 62 | 5 |
+| Zaber X-LSM150A | 147 | 11 / 2.6 / 44 / 111 | 8 / 1.9 / 32 / 80 | 6.2 / 1.5 / 25 / 62 | 5 |
 | powder and box in a build (Gas.h2o_src_mL_min 0.14 mL/min) | – | 7 / 1.6 / 28 / 70 | same | same | – |
 | argon 5.0 itself | – | 3 at any flow | | | – |
 
-- Each polymer part gives up water by diffusion (half thickness and D in the script); after the first day only the thick, slow parts still give. Cables that run out through a gland have room air in their core, so their jackets pass water at a steady rate (the last column): a third of 'as bought' at 1 h, half by 4 h, most after a day.
+- Each polymer part gives up water by diffusion (half thickness and D in the script); after the first day only the thick, slow parts still give. Cables that run out through a gland have room air in their core, so their jackets pass water at a steady rate (the last column). The BYU module's PVC cordsets are 12 % of 'as bought' at 1 h, 22 % at 4 h and 56 % at 24 h (PVC's upper end, 2,500 Barrer; at its lower end, 500, a fifth of that). They leave through the box's existing M20 gland, so no new gland is counted.
 - With the loop's dryer (option K/L), the dryer takes the whole flow and these sources hardly show; they matter once-through and at low flow.
 - Room air for the cable cores at 40 % RH and 22 °C (1056 Pa of water vapor, estimate).

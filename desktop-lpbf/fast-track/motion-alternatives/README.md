@@ -480,7 +480,8 @@ full answer is in [`byu-recoater/README.md`](byu-recoater/README.md).
   - The base plan has $787 of headroom today (base branch 0605bf17).
   - Holding both through January is $930 over the cap. A pass and a return leave between $56 over and $243
     under, not about $1,300 of headroom.
-  - The listed remedies find about $600, mostly estimates, which still leaves January $329 over.
+  - The listed remedies find about $510, mostly estimates, which still leaves January $419 over (venting the
+    recoater's pocket would save $220 more, but may fail T3).
   - Against the base plan over the whole machine: route B saves about $1,100, and route C $1,900-2,200 if it
     passes.
 

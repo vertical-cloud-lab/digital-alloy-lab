@@ -13,7 +13,7 @@ the tests turn the estimates into measurements.
 **Zaber now and custom later.** Keep the used Zaber for first coupons, and build the BYU stage after them as the
 upgrade in place of the base plan's $3,004 X-LSM150B (route B in [Cost](#cost-and-the-35000-cap)). The January
 bake-off below (route C) doesn't fit under the cap. It would need about $930 of room by Mon Dec 21; the remedies
-here find about $600, and the other $330 or so would have to come out of the base plan's now list. If Sterling finds
+here find about $510, and the other $420 or so would have to come out of the base plan's now list. If Sterling finds
 that room, the Zaber goes back only if the BYU stage passes T1, T1b, T2 and T3 by Tue Jan 19, and he decides on Wed
 Jan 20.
 
@@ -23,8 +23,10 @@ Jan 20.
   - The base plan itself has only $787 of headroom today (base branch 0605bf17, Dec 19).
   - So holding both through January is $930 over the cap, and stays over if the BYU stage fails. A pass and a
     return leave between $56 over and $243 under, not about $1,300 of headroom.
-  - The remedies (venting the pocket instead of the purge branch, the shop's 6061 and screws, a beam coupling, ME
-    Orders) find about $600, mostly estimates. That still leaves January $329 over.
+  - The remedies (brass fittings for the purge branch, the shop's 6061 and screws, a beam coupling, ME Orders) find
+    about $510, mostly estimates. That still leaves January $419 over. Venting the pocket instead of sweeping it
+    would save $220 more, but the buoyant model says the vent may fail T3
+    ([`out/purge_model.md`](out/purge_model.md)).
 - **Over the whole machine, both BYU routes beat the base plan,** because the stage replaces the later X-LSM150B:
   - route B saves about $1,100 and leaves January's cap alone;
   - route C saves $1,900-2,200, if it passes.
@@ -36,8 +38,8 @@ Jan 20.
     and the BYU stage 0.4-1.3 µm, against the 1.5 µm mark ([`out/requirements.md`](out/requirements.md) §1). So
     the Zaber could fail.
   - If it does, it goes back, and the BYU stage is built in January on route C's dates with the refund paying for
-    it. That lands at the cap ($56 over to $243 under before remedies), so take the venting or the shop's 6061 as
-    well.
+    it. That lands at the cap ($56 over to $243 under before remedies), so take the brass branch or the shop's 6061
+    as well.
   - Order the BYU parts the day T1 fails. If the stock lands by Jan 6, the shop dates hold; first coupons wait for
     the BYU stage.
 - **On paper the BYU stage is a little more precise than the Zaber, because its arm is stiffer.**
@@ -295,19 +297,21 @@ the 6061 bar ($121), the bearings ($88) and the 303 housing bar ($85 with shippi
 | Today, base branch: the Zaber bought | $34,213 | $787 |
 | The Zaber only, with the indicator for its T0 and T1 | $34,342 | $658 |
 | January, both held | $35,930 | **-$930** |
-| January, both held, with every remedy | $35,329 | **-$329** |
+| January, both held, with every remedy | $35,419 | **-$419** |
 | The BYU stage passes and the Zaber goes back | $34,757-35,056 | $243 to -$56 |
 | The BYU stage fails and the Zaber stays | $35,930 | **-$930** |
 
 **Remedies for the overlap** (Sterling's choice; none is in `bom.csv`):
-- vent the pocket instead of sweeping it, $220. The model gives 3.9 min to 1000 ppm, right at T3's limit;
+- brass compression fittings and copper tube for the purge branch, about $123; the sweep stays. Venting the pocket
+  instead would save $220, but the buoyant model gives 3.7-4.4 min to 1000 ppm against T3's 3.94 min mark, set by
+  the top cover's lips, so it may fail T3 ([`out/purge_model.md`](out/purge_model.md));
 - the shop's own 6061, $130, and its screws, $43;
 - a one-piece all-metal beam coupling instead of the bellows, about $109;
 - SMT's all-440C bearings, $35;
 - 3/8 in. 416 with the plate redrawn at 9 mm, $24;
-- the non-stock parts through ME Orders on Jan 4, $40 of tax.
+- the non-stock parts through ME Orders on Jan 4, $47 of tax.
 
-Together that is about $600, against the $930 needed.
+Together that is about $510, against the $930 needed.
 
 **The whole machine, now plus later, against the base plan (A):**
 
@@ -375,8 +379,9 @@ scenario, with the refund and tax arithmetic, is in [`out/cost.md`](out/cost.md)
   - part of the 6061 bar and some shipping;
   - the seal and the stainless braid, from search snippets.
   - The remedies' coupling and brass-fitting prices weren't read either.
-- **The vented option** (no purge branch) is a model result at T3's limit, not a design: the CAD still draws the
-  branch.
+- **The vented option** (no purge branch) isn't a design, and the buoyant model says it may fail T3: 3.6-4.4 min to
+  1000 ppm against the 3.94 min mark, set by the top cover's lips ([`out/purge_model.md`](out/purge_model.md)). The
+  CAD draws the branch, and the remedies count brass fittings for it instead.
 
 ## Files
 

@@ -372,8 +372,8 @@ two A runs agree to well under a minute.
   would empty the box's +10 mbar in a 30 min hold).
 
 **Time:** about 1.5 h a run, so half a day for A and B (A on Jan 13 with FT-0 if logged the same way); 1 h for the
-seal check. **If it fails:** a slower purge means dead volume (the covers, blind holes, the screw cover: add vent
-paths). A higher floor or hold rise means a leak: soap the flange and shaft from outside with the box at +10 mbar.
+seal check. **If it fails:** a slower purge means dead volume (the covers, blind holes, the screw cover): check that
+the sweep runs at 1.5 L/min and the screws are vented. A higher floor or hold rise means a leak: soap the flange and shaft from outside with the box at +10 mbar.
 More water means a wet part: only metal, PTFE, PEEK and FKM go inside. One fix and a rerun of B by Tue Jan 19.
 
 ## Decision sheet

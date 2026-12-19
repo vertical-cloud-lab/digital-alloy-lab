@@ -73,14 +73,15 @@ def base_budget(bdir: Path):
 
 def remedies(by_id, line_total):
     """Ways to bring January's overlap under the cap: (what, saves with tax, basis, counted in the total). Estimates
-    are marked. The brass purge branch is the alternative to venting, so it isn't counted."""
+    are marked. Venting is the alternative to the brass purge branch, and it may fail T3, so it isn't counted."""
     pre = lambda i: float(by_id[i]["ext_usd"]) - float(by_id[i]["shipping_usd"] or 0)
     out = [
-        ("Vent the pocket instead of sweeping it: a 5 mm gap under the back cover, and no purge branch or Ø12 wall "
-         "hole. The model gives 3.9 min to 1000 ppm, right at T3's 1.3 A mark, so buy the branch only if T3 asks",
-         line_total("B20"), "B20, all of it; `out/purge_model.md`, the vented case", True),
-        ("(Or, keeping the sweep) brass compression fittings and copper tube for the branch: metal, so allowed inside",
-         (pre("B20") - 90.0) * (1 + TAX), "B20 at about $90 with the same valve (estimate, not read)", False),
+        ("Brass compression fittings and copper tube for the purge branch: metal, so allowed inside; the sweep stays",
+         (pre("B20") - 90.0) * (1 + TAX), "B20 at about $90 with the same valve (estimate, not read)", True),
+        ("(Or) vent the pocket instead of sweeping it: a 5 mm gap under the back cover, no purge branch or Ø12 wall "
+         "hole. The buoyant model gives 3.7-4.4 min to 1000 ppm against T3's 3.94 min mark, set by the top cover's "
+         "lips, so it may fail T3",
+         line_total("B20"), "B20, all of it; `out/purge_model.md`, the vent, buoyant", False),
         ("Take the 6061 from the shop's own stock, if it has it (ask Ronnie)", line_total("S04"), "S04, all of it",
          True),
         ("A one-piece beam coupling, all metal, in place of the bellows", (pre("B06") - 50.0) * (1 + TAX),
@@ -92,7 +93,7 @@ def remedies(by_id, line_total):
          "S01 at $192.06 (read)", True),
     ]
     # the non-stock lines through ME Orders on Jan 4 (tax exempt): in hand about Jan 5-8, before the Jan 12 assembly
-    cut = {"B06": 50.0, "B07": 3 * 18.34, "B20": 0.0, "B21": 0.0}
+    cut = {"B06": 50.0, "B07": 3 * 18.34, "B20": 90.0, "B21": 0.0}   # the remedies above: brass branch, stock screws
     nonstock = sum(cut.get(i, pre(i)) for i, r in by_id.items() if r["phase"] == "now" and not i.startswith("S")
                    and r["ext_usd"])
     out.append(("Order the other parts through ME Orders on Jan 4 (tax exempt; in hand about Jan 5-8, before the "
@@ -192,7 +193,7 @@ def main():
           "| remedy | saves | basis |", "|---|---:|---|"]
     for name, save, basis, counted in rem:
         L.append(f"| {name} | {usd(save)}{'' if counted else ' (not in the total)'} | {basis} |")
-    L += [f"| **All of them (venting, not the brass branch)** | **{usd(rem_total)}** | against "
+    L += [f"| **All of them (the brass branch, not venting)** | **{usd(rem_total)}** | against "
           f"{usd(both - b['cap'])} over |", ""]
 
     # the whole machine: now (card, taxed) plus later (ME Orders, untaxed), against the base plan
