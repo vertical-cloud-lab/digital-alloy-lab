@@ -2033,8 +2033,8 @@ targets:
       LEAP fuel nozzle tip (CoCr, LPBF) and its repair or replacement in nozzle overhaul; printed industrial gas turbine
       nozzle tip
     letter_volume_hint: >-
-      19 nozzles per LEAP engine (https://fortune.com/2015/03/05/ge-engine-3d-printing/); GE Auburn shipped its 100,000th
-      printed tip in Aug 2021 (https://www.madeinalabama.com/2021/08/ge-aviations-auburn-plant-ships-100000th-3-d-printed-fuel-nozzle/)
+      18 or 19 nozzles per LEAP engine, depending on the model, and GE Auburn shipped its 100,000th printed tip in Aug
+      2021 (https://www.madeinalabama.com/2021/08/ge-aviations-auburn-plant-ships-100000th-3-d-printed-fuel-nozzle/)
     letter_qualification_route: >-
       GE/CFM engineering approval within the FAA/EASA-certified LEAP type design; GE-approved repair procedures for
       overhaul; customer approval for industrial nozzles
@@ -2070,8 +2070,9 @@ targets:
       calls LEAP 'being developed', so it is old). Mentor, Ohio: JobsOhio (Aug 2026) says the division invested $10M
       in nozzle repair capacity there. Parker's Ogden sites: a Jan 2018 state release says the Ogden operation is the
       Control Systems Division, 'flight control actuation equipment', with repair work moved there from California; so
-      no nozzle work is shown in Utah. 19 nozzles per LEAP (Fortune, Mar 2015) and the 100,000th printed tip at GE
-      Auburn (Aug 2021) are confirmed. New York State's Oct 2014 release on AA TECH's expansion (Manufacturing.net's
+      no nozzle work is shown in Utah. 18 or 19 nozzles per LEAP engine, depending on the model, and the 100,000th
+      printed tip at GE Auburn are confirmed (Made in Alabama, Aug 2021); Fortune (Mar 2015) said every LEAP has 19.
+      New York State's Oct 2014 release on AA TECH's expansion (Manufacturing.net's
       copy, read through the Internet Archive because the page refuses the runner) says the LEAP tip is printed at
       GE's Auburn plant and then sent to AA TECH, which assembles and tests the nozzle in Clyde, where it made GEnx,
       LEAP and GE9X nozzles with 350 staff; no newer source says otherwise. Value raised from 4 to 5 (18 Dec):
@@ -2231,7 +2232,8 @@ targets:
       production machines.
     letter_part: LEAP fuel nozzle tip (CoCr, LPBF)
     letter_volume_hint: >-
-      18-19 nozzles per LEAP engine; GE Auburn shipped its 100,000th printed tip in summer 2021 (https://www.madeinalabama.com/2021/08/ge-aviations-auburn-plant-ships-100000th-3-d-printed-fuel-nozzle/)
+      18 or 19 nozzles per LEAP engine, depending on the model, and GE Auburn shipped its 100,000th printed tip in summer
+      2021 (https://www.madeinalabama.com/2021/08/ge-aviations-auburn-plant-ships-100000th-3-d-printed-fuel-nozzle/)
     letter_qualification_route: >-
       Part of the FAA-certified LEAP engine (GE's 2018 report says the FAA certified the part); FAA AC 33.15-3 is the
       agency's guidance for powder bed fusion engine parts. GE's internal AM specifications and any EASA route were
