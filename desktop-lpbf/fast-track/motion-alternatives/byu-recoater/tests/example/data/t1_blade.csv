@@ -1,0 +1,521 @@
+test,stage,run,point,kind,stroke,reading_um,stop_mm,time,operator,notes
+T1,zaber,SYN-zaber-26,L,master,0,58,,09:00:00,XX,SYNTHETIC
+T1,zaber,SYN-zaber-26,L,master,0,58,,09:00:00,XX,SYNTHETIC
+T1,zaber,SYN-zaber-26,L,master,0,58,,09:00:00,XX,SYNTHETIC
+T1,zaber,SYN-zaber-26,L,target,1,45,24.9500,09:00:25,XX,SYNTHETIC; 26/26 mm/s
+T1,zaber,SYN-zaber-26,L,target,2,46,24.9500,09:00:50,XX,SYNTHETIC; 26/26 mm/s
+T1,zaber,SYN-zaber-26,L,target,3,46,24.9500,09:01:15,XX,SYNTHETIC; 26/26 mm/s
+T1,zaber,SYN-zaber-26,L,target,4,47,24.9500,09:01:40,XX,SYNTHETIC; 26/26 mm/s
+T1,zaber,SYN-zaber-26,L,target,5,44,24.9500,09:02:05,XX,SYNTHETIC; 26/26 mm/s
+T1,zaber,SYN-zaber-26,L,target,6,46,24.9500,09:02:30,XX,SYNTHETIC; 26/26 mm/s
+T1,zaber,SYN-zaber-26,L,target,7,45,24.9500,09:02:55,XX,SYNTHETIC; 26/26 mm/s
+T1,zaber,SYN-zaber-26,L,target,8,44,24.9500,09:03:20,XX,SYNTHETIC; 26/26 mm/s
+T1,zaber,SYN-zaber-26,L,target,9,45,24.9500,09:03:45,XX,SYNTHETIC; 26/26 mm/s
+T1,zaber,SYN-zaber-26,L,target,10,43,24.9500,09:04:10,XX,SYNTHETIC; 26/26 mm/s
+T1,zaber,SYN-zaber-26,L,target,11,46,24.9500,09:04:35,XX,SYNTHETIC; 26/26 mm/s
+T1,zaber,SYN-zaber-26,L,target,12,44,24.9500,09:05:00,XX,SYNTHETIC; 26/26 mm/s
+T1,zaber,SYN-zaber-26,L,target,13,46,24.9500,09:05:25,XX,SYNTHETIC; 26/26 mm/s
+T1,zaber,SYN-zaber-26,L,target,14,46,24.9500,09:05:50,XX,SYNTHETIC; 26/26 mm/s
+T1,zaber,SYN-zaber-26,L,target,15,44,24.9500,09:06:15,XX,SYNTHETIC; 26/26 mm/s
+T1,zaber,SYN-zaber-26,L,target,16,45,24.9500,09:06:40,XX,SYNTHETIC; 26/26 mm/s
+T1,zaber,SYN-zaber-26,L,target,17,45,24.9500,09:07:05,XX,SYNTHETIC; 26/26 mm/s
+T1,zaber,SYN-zaber-26,L,target,18,46,24.9500,09:07:30,XX,SYNTHETIC; 26/26 mm/s
+T1,zaber,SYN-zaber-26,L,target,19,46,24.9500,09:07:55,XX,SYNTHETIC; 26/26 mm/s
+T1,zaber,SYN-zaber-26,L,target,20,45,24.9500,09:08:20,XX,SYNTHETIC; 26/26 mm/s
+T1,zaber,SYN-zaber-26,L,master,20,58,,09:08:50,XX,SYNTHETIC
+T1,zaber,SYN-zaber-26,L,master,20,58,,09:08:50,XX,SYNTHETIC
+T1,zaber,SYN-zaber-26,L,master,20,59,,09:08:50,XX,SYNTHETIC
+T1,zaber,SYN-zaber-26,C,master,0,26,,09:13:20,XX,SYNTHETIC
+T1,zaber,SYN-zaber-26,C,master,0,27,,09:13:20,XX,SYNTHETIC
+T1,zaber,SYN-zaber-26,C,master,0,26,,09:13:20,XX,SYNTHETIC
+T1,zaber,SYN-zaber-26,C,target,1,43,69.9500,09:13:45,XX,SYNTHETIC; 26/26 mm/s
+T1,zaber,SYN-zaber-26,C,target,2,43,69.9500,09:14:10,XX,SYNTHETIC; 26/26 mm/s
+T1,zaber,SYN-zaber-26,C,target,3,42,69.9500,09:14:35,XX,SYNTHETIC; 26/26 mm/s
+T1,zaber,SYN-zaber-26,C,target,4,43,69.9500,09:15:00,XX,SYNTHETIC; 26/26 mm/s
+T1,zaber,SYN-zaber-26,C,target,5,42,69.9500,09:15:25,XX,SYNTHETIC; 26/26 mm/s
+T1,zaber,SYN-zaber-26,C,target,6,43,69.9500,09:15:50,XX,SYNTHETIC; 26/26 mm/s
+T1,zaber,SYN-zaber-26,C,target,7,43,69.9500,09:16:15,XX,SYNTHETIC; 26/26 mm/s
+T1,zaber,SYN-zaber-26,C,target,8,45,69.9500,09:16:40,XX,SYNTHETIC; 26/26 mm/s
+T1,zaber,SYN-zaber-26,C,target,9,44,69.9500,09:17:05,XX,SYNTHETIC; 26/26 mm/s
+T1,zaber,SYN-zaber-26,C,target,10,42,69.9500,09:17:30,XX,SYNTHETIC; 26/26 mm/s
+T1,zaber,SYN-zaber-26,C,target,11,44,69.9500,09:17:55,XX,SYNTHETIC; 26/26 mm/s
+T1,zaber,SYN-zaber-26,C,target,12,42,69.9500,09:18:20,XX,SYNTHETIC; 26/26 mm/s
+T1,zaber,SYN-zaber-26,C,target,13,43,69.9500,09:18:45,XX,SYNTHETIC; 26/26 mm/s
+T1,zaber,SYN-zaber-26,C,target,14,43,69.9500,09:19:10,XX,SYNTHETIC; 26/26 mm/s
+T1,zaber,SYN-zaber-26,C,target,15,44,69.9500,09:19:35,XX,SYNTHETIC; 26/26 mm/s
+T1,zaber,SYN-zaber-26,C,target,16,44,69.9500,09:20:00,XX,SYNTHETIC; 26/26 mm/s
+T1,zaber,SYN-zaber-26,C,target,17,43,69.9500,09:20:25,XX,SYNTHETIC; 26/26 mm/s
+T1,zaber,SYN-zaber-26,C,target,18,42,69.9500,09:20:50,XX,SYNTHETIC; 26/26 mm/s
+T1,zaber,SYN-zaber-26,C,target,19,44,69.9500,09:21:15,XX,SYNTHETIC; 26/26 mm/s
+T1,zaber,SYN-zaber-26,C,target,20,43,69.9500,09:21:40,XX,SYNTHETIC; 26/26 mm/s
+T1,zaber,SYN-zaber-26,C,master,20,27,,09:22:10,XX,SYNTHETIC
+T1,zaber,SYN-zaber-26,C,master,20,28,,09:22:10,XX,SYNTHETIC
+T1,zaber,SYN-zaber-26,C,master,20,27,,09:22:10,XX,SYNTHETIC
+T1,zaber,SYN-zaber-26,R,master,0,31,,09:26:40,XX,SYNTHETIC
+T1,zaber,SYN-zaber-26,R,master,0,31,,09:26:40,XX,SYNTHETIC
+T1,zaber,SYN-zaber-26,R,master,0,31,,09:26:40,XX,SYNTHETIC
+T1,zaber,SYN-zaber-26,R,target,1,23,114.9500,09:27:05,XX,SYNTHETIC; 26/26 mm/s
+T1,zaber,SYN-zaber-26,R,target,2,23,114.9500,09:27:30,XX,SYNTHETIC; 26/26 mm/s
+T1,zaber,SYN-zaber-26,R,target,3,23,114.9500,09:27:55,XX,SYNTHETIC; 26/26 mm/s
+T1,zaber,SYN-zaber-26,R,target,4,23,114.9500,09:28:20,XX,SYNTHETIC; 26/26 mm/s
+T1,zaber,SYN-zaber-26,R,target,5,22,114.9500,09:28:45,XX,SYNTHETIC; 26/26 mm/s
+T1,zaber,SYN-zaber-26,R,target,6,23,114.9500,09:29:10,XX,SYNTHETIC; 26/26 mm/s
+T1,zaber,SYN-zaber-26,R,target,7,22,114.9500,09:29:35,XX,SYNTHETIC; 26/26 mm/s
+T1,zaber,SYN-zaber-26,R,target,8,24,114.9500,09:30:00,XX,SYNTHETIC; 26/26 mm/s
+T1,zaber,SYN-zaber-26,R,target,9,23,114.9500,09:30:25,XX,SYNTHETIC; 26/26 mm/s
+T1,zaber,SYN-zaber-26,R,target,10,24,114.9500,09:30:50,XX,SYNTHETIC; 26/26 mm/s
+T1,zaber,SYN-zaber-26,R,target,11,23,114.9500,09:31:15,XX,SYNTHETIC; 26/26 mm/s
+T1,zaber,SYN-zaber-26,R,target,12,23,114.9500,09:31:40,XX,SYNTHETIC; 26/26 mm/s
+T1,zaber,SYN-zaber-26,R,target,13,23,114.9500,09:32:05,XX,SYNTHETIC; 26/26 mm/s
+T1,zaber,SYN-zaber-26,R,target,14,23,114.9500,09:32:30,XX,SYNTHETIC; 26/26 mm/s
+T1,zaber,SYN-zaber-26,R,target,15,24,114.9500,09:32:55,XX,SYNTHETIC; 26/26 mm/s
+T1,zaber,SYN-zaber-26,R,target,16,23,114.9500,09:33:20,XX,SYNTHETIC; 26/26 mm/s
+T1,zaber,SYN-zaber-26,R,target,17,23,114.9500,09:33:45,XX,SYNTHETIC; 26/26 mm/s
+T1,zaber,SYN-zaber-26,R,target,18,24,114.9500,09:34:10,XX,SYNTHETIC; 26/26 mm/s
+T1,zaber,SYN-zaber-26,R,target,19,23,114.9500,09:34:35,XX,SYNTHETIC; 26/26 mm/s
+T1,zaber,SYN-zaber-26,R,target,20,23,114.9500,09:35:00,XX,SYNTHETIC; 26/26 mm/s
+T1,zaber,SYN-zaber-26,R,master,20,32,,09:35:30,XX,SYNTHETIC
+T1,zaber,SYN-zaber-26,R,master,20,32,,09:35:30,XX,SYNTHETIC
+T1,zaber,SYN-zaber-26,R,master,20,32,,09:35:30,XX,SYNTHETIC
+T1,zaber,SYN-zaber-26,E1,master,0,-3,,09:40:00,XX,SYNTHETIC
+T1,zaber,SYN-zaber-26,E1,master,0,-3,,09:40:00,XX,SYNTHETIC
+T1,zaber,SYN-zaber-26,E1,master,0,-3,,09:40:00,XX,SYNTHETIC
+T1,zaber,SYN-zaber-26,E1,target,1,2,69.9500,09:40:25,XX,SYNTHETIC; 26/26 mm/s
+T1,zaber,SYN-zaber-26,E1,target,2,2,69.9500,09:40:50,XX,SYNTHETIC; 26/26 mm/s
+T1,zaber,SYN-zaber-26,E1,target,3,3,69.9500,09:41:15,XX,SYNTHETIC; 26/26 mm/s
+T1,zaber,SYN-zaber-26,E1,target,4,2,69.9500,09:41:40,XX,SYNTHETIC; 26/26 mm/s
+T1,zaber,SYN-zaber-26,E1,target,5,3,69.9500,09:42:05,XX,SYNTHETIC; 26/26 mm/s
+T1,zaber,SYN-zaber-26,E1,target,6,2,69.9500,09:42:30,XX,SYNTHETIC; 26/26 mm/s
+T1,zaber,SYN-zaber-26,E1,target,7,2,69.9500,09:42:55,XX,SYNTHETIC; 26/26 mm/s
+T1,zaber,SYN-zaber-26,E1,target,8,1,69.9500,09:43:20,XX,SYNTHETIC; 26/26 mm/s
+T1,zaber,SYN-zaber-26,E1,target,9,3,69.9500,09:43:45,XX,SYNTHETIC; 26/26 mm/s
+T1,zaber,SYN-zaber-26,E1,target,10,2,69.9500,09:44:10,XX,SYNTHETIC; 26/26 mm/s
+T1,zaber,SYN-zaber-26,E1,target,11,2,69.9500,09:44:35,XX,SYNTHETIC; 26/26 mm/s
+T1,zaber,SYN-zaber-26,E1,target,12,3,69.9500,09:45:00,XX,SYNTHETIC; 26/26 mm/s
+T1,zaber,SYN-zaber-26,E1,target,13,2,69.9500,09:45:25,XX,SYNTHETIC; 26/26 mm/s
+T1,zaber,SYN-zaber-26,E1,target,14,3,69.9500,09:45:50,XX,SYNTHETIC; 26/26 mm/s
+T1,zaber,SYN-zaber-26,E1,target,15,2,69.9500,09:46:15,XX,SYNTHETIC; 26/26 mm/s
+T1,zaber,SYN-zaber-26,E1,target,16,3,69.9500,09:46:40,XX,SYNTHETIC; 26/26 mm/s
+T1,zaber,SYN-zaber-26,E1,target,17,2,69.9500,09:47:05,XX,SYNTHETIC; 26/26 mm/s
+T1,zaber,SYN-zaber-26,E1,target,18,3,69.9500,09:47:30,XX,SYNTHETIC; 26/26 mm/s
+T1,zaber,SYN-zaber-26,E1,target,19,4,69.9500,09:47:55,XX,SYNTHETIC; 26/26 mm/s
+T1,zaber,SYN-zaber-26,E1,target,20,3,69.9500,09:48:20,XX,SYNTHETIC; 26/26 mm/s
+T1,zaber,SYN-zaber-26,E1,master,20,-2,,09:48:50,XX,SYNTHETIC
+T1,zaber,SYN-zaber-26,E1,master,20,-2,,09:48:50,XX,SYNTHETIC
+T1,zaber,SYN-zaber-26,E1,master,20,-3,,09:48:50,XX,SYNTHETIC
+T1,zaber,SYN-zaber-26,E2,master,0,-12,,09:53:20,XX,SYNTHETIC
+T1,zaber,SYN-zaber-26,E2,master,0,-12,,09:53:20,XX,SYNTHETIC
+T1,zaber,SYN-zaber-26,E2,master,0,-12,,09:53:20,XX,SYNTHETIC
+T1,zaber,SYN-zaber-26,E2,target,1,14,69.9500,09:53:45,XX,SYNTHETIC; 26/26 mm/s
+T1,zaber,SYN-zaber-26,E2,target,2,15,69.9500,09:54:10,XX,SYNTHETIC; 26/26 mm/s
+T1,zaber,SYN-zaber-26,E2,target,3,14,69.9500,09:54:35,XX,SYNTHETIC; 26/26 mm/s
+T1,zaber,SYN-zaber-26,E2,target,4,14,69.9500,09:55:00,XX,SYNTHETIC; 26/26 mm/s
+T1,zaber,SYN-zaber-26,E2,target,5,14,69.9500,09:55:25,XX,SYNTHETIC; 26/26 mm/s
+T1,zaber,SYN-zaber-26,E2,target,6,15,69.9500,09:55:50,XX,SYNTHETIC; 26/26 mm/s
+T1,zaber,SYN-zaber-26,E2,target,7,15,69.9500,09:56:15,XX,SYNTHETIC; 26/26 mm/s
+T1,zaber,SYN-zaber-26,E2,target,8,15,69.9500,09:56:40,XX,SYNTHETIC; 26/26 mm/s
+T1,zaber,SYN-zaber-26,E2,target,9,14,69.9500,09:57:05,XX,SYNTHETIC; 26/26 mm/s
+T1,zaber,SYN-zaber-26,E2,target,10,14,69.9500,09:57:30,XX,SYNTHETIC; 26/26 mm/s
+T1,zaber,SYN-zaber-26,E2,target,11,15,69.9500,09:57:55,XX,SYNTHETIC; 26/26 mm/s
+T1,zaber,SYN-zaber-26,E2,target,12,14,69.9500,09:58:20,XX,SYNTHETIC; 26/26 mm/s
+T1,zaber,SYN-zaber-26,E2,target,13,14,69.9500,09:58:45,XX,SYNTHETIC; 26/26 mm/s
+T1,zaber,SYN-zaber-26,E2,target,14,15,69.9500,09:59:10,XX,SYNTHETIC; 26/26 mm/s
+T1,zaber,SYN-zaber-26,E2,target,15,16,69.9500,09:59:35,XX,SYNTHETIC; 26/26 mm/s
+T1,zaber,SYN-zaber-26,E2,target,16,16,69.9500,10:00:00,XX,SYNTHETIC; 26/26 mm/s
+T1,zaber,SYN-zaber-26,E2,target,17,15,69.9500,10:00:25,XX,SYNTHETIC; 26/26 mm/s
+T1,zaber,SYN-zaber-26,E2,target,18,15,69.9500,10:00:50,XX,SYNTHETIC; 26/26 mm/s
+T1,zaber,SYN-zaber-26,E2,target,19,15,69.9500,10:01:15,XX,SYNTHETIC; 26/26 mm/s
+T1,zaber,SYN-zaber-26,E2,target,20,15,69.9500,10:01:40,XX,SYNTHETIC; 26/26 mm/s
+T1,zaber,SYN-zaber-26,E2,master,20,-12,,10:02:10,XX,SYNTHETIC
+T1,zaber,SYN-zaber-26,E2,master,20,-12,,10:02:10,XX,SYNTHETIC
+T1,zaber,SYN-zaber-26,E2,master,20,-12,,10:02:10,XX,SYNTHETIC
+T1,byu,SYN-byu-40,L,master,0,-8,,09:00:00,XX,SYNTHETIC
+T1,byu,SYN-byu-40,L,master,0,-8,,09:00:00,XX,SYNTHETIC
+T1,byu,SYN-byu-40,L,master,0,-8,,09:00:00,XX,SYNTHETIC
+T1,byu,SYN-byu-40,L,target,1,-28,24.9500,09:00:25,XX,SYNTHETIC; 40/104 mm/s
+T1,byu,SYN-byu-40,L,target,2,-28,24.9500,09:00:50,XX,SYNTHETIC; 40/104 mm/s
+T1,byu,SYN-byu-40,L,target,3,-29,24.9500,09:01:15,XX,SYNTHETIC; 40/104 mm/s
+T1,byu,SYN-byu-40,L,target,4,-28,24.9500,09:01:40,XX,SYNTHETIC; 40/104 mm/s
+T1,byu,SYN-byu-40,L,target,5,-27,24.9500,09:02:05,XX,SYNTHETIC; 40/104 mm/s
+T1,byu,SYN-byu-40,L,target,6,-29,24.9500,09:02:30,XX,SYNTHETIC; 40/104 mm/s
+T1,byu,SYN-byu-40,L,target,7,-28,24.9500,09:02:55,XX,SYNTHETIC; 40/104 mm/s
+T1,byu,SYN-byu-40,L,target,8,-28,24.9500,09:03:20,XX,SYNTHETIC; 40/104 mm/s
+T1,byu,SYN-byu-40,L,target,9,-26,24.9500,09:03:45,XX,SYNTHETIC; 40/104 mm/s
+T1,byu,SYN-byu-40,L,target,10,-28,24.9500,09:04:10,XX,SYNTHETIC; 40/104 mm/s
+T1,byu,SYN-byu-40,L,target,11,-28,24.9500,09:04:35,XX,SYNTHETIC; 40/104 mm/s
+T1,byu,SYN-byu-40,L,target,12,-28,24.9500,09:05:00,XX,SYNTHETIC; 40/104 mm/s
+T1,byu,SYN-byu-40,L,target,13,-26,24.9500,09:05:25,XX,SYNTHETIC; 40/104 mm/s
+T1,byu,SYN-byu-40,L,target,14,-26,24.9500,09:05:50,XX,SYNTHETIC; 40/104 mm/s
+T1,byu,SYN-byu-40,L,target,15,-27,24.9500,09:06:15,XX,SYNTHETIC; 40/104 mm/s
+T1,byu,SYN-byu-40,L,target,16,-26,24.9500,09:06:40,XX,SYNTHETIC; 40/104 mm/s
+T1,byu,SYN-byu-40,L,target,17,-26,24.9500,09:07:05,XX,SYNTHETIC; 40/104 mm/s
+T1,byu,SYN-byu-40,L,target,18,-26,24.9500,09:07:30,XX,SYNTHETIC; 40/104 mm/s
+T1,byu,SYN-byu-40,L,target,19,-27,24.9500,09:07:55,XX,SYNTHETIC; 40/104 mm/s
+T1,byu,SYN-byu-40,L,target,20,-29,24.9500,09:08:20,XX,SYNTHETIC; 40/104 mm/s
+T1,byu,SYN-byu-40,L,master,20,-8,,09:08:50,XX,SYNTHETIC
+T1,byu,SYN-byu-40,L,master,20,-8,,09:08:50,XX,SYNTHETIC
+T1,byu,SYN-byu-40,L,master,20,-8,,09:08:50,XX,SYNTHETIC
+T1,byu,SYN-byu-40,C,master,0,6,,09:13:20,XX,SYNTHETIC
+T1,byu,SYN-byu-40,C,master,0,6,,09:13:20,XX,SYNTHETIC
+T1,byu,SYN-byu-40,C,master,0,6,,09:13:20,XX,SYNTHETIC
+T1,byu,SYN-byu-40,C,target,1,-10,69.9500,09:13:45,XX,SYNTHETIC; 40/104 mm/s
+T1,byu,SYN-byu-40,C,target,2,-11,69.9500,09:14:10,XX,SYNTHETIC; 40/104 mm/s
+T1,byu,SYN-byu-40,C,target,3,-11,69.9500,09:14:35,XX,SYNTHETIC; 40/104 mm/s
+T1,byu,SYN-byu-40,C,target,4,-12,69.9500,09:15:00,XX,SYNTHETIC; 40/104 mm/s
+T1,byu,SYN-byu-40,C,target,5,-10,69.9500,09:15:25,XX,SYNTHETIC; 40/104 mm/s
+T1,byu,SYN-byu-40,C,target,6,-10,69.9500,09:15:50,XX,SYNTHETIC; 40/104 mm/s
+T1,byu,SYN-byu-40,C,target,7,-10,69.9500,09:16:15,XX,SYNTHETIC; 40/104 mm/s
+T1,byu,SYN-byu-40,C,target,8,-9,69.9500,09:16:40,XX,SYNTHETIC; 40/104 mm/s
+T1,byu,SYN-byu-40,C,target,9,-11,69.9500,09:17:05,XX,SYNTHETIC; 40/104 mm/s
+T1,byu,SYN-byu-40,C,target,10,-10,69.9500,09:17:30,XX,SYNTHETIC; 40/104 mm/s
+T1,byu,SYN-byu-40,C,target,11,-7,69.9500,09:17:55,XX,SYNTHETIC; 40/104 mm/s
+T1,byu,SYN-byu-40,C,target,12,-10,69.9500,09:18:20,XX,SYNTHETIC; 40/104 mm/s
+T1,byu,SYN-byu-40,C,target,13,-11,69.9500,09:18:45,XX,SYNTHETIC; 40/104 mm/s
+T1,byu,SYN-byu-40,C,target,14,-9,69.9500,09:19:10,XX,SYNTHETIC; 40/104 mm/s
+T1,byu,SYN-byu-40,C,target,15,-9,69.9500,09:19:35,XX,SYNTHETIC; 40/104 mm/s
+T1,byu,SYN-byu-40,C,target,16,-11,69.9500,09:20:00,XX,SYNTHETIC; 40/104 mm/s
+T1,byu,SYN-byu-40,C,target,17,-10,69.9500,09:20:25,XX,SYNTHETIC; 40/104 mm/s
+T1,byu,SYN-byu-40,C,target,18,-9,69.9500,09:20:50,XX,SYNTHETIC; 40/104 mm/s
+T1,byu,SYN-byu-40,C,target,19,-10,69.9500,09:21:15,XX,SYNTHETIC; 40/104 mm/s
+T1,byu,SYN-byu-40,C,target,20,-10,69.9500,09:21:40,XX,SYNTHETIC; 40/104 mm/s
+T1,byu,SYN-byu-40,C,master,20,6,,09:22:10,XX,SYNTHETIC
+T1,byu,SYN-byu-40,C,master,20,6,,09:22:10,XX,SYNTHETIC
+T1,byu,SYN-byu-40,C,master,20,6,,09:22:10,XX,SYNTHETIC
+T1,byu,SYN-byu-40,R,master,0,59,,09:26:40,XX,SYNTHETIC
+T1,byu,SYN-byu-40,R,master,0,59,,09:26:40,XX,SYNTHETIC
+T1,byu,SYN-byu-40,R,master,0,59,,09:26:40,XX,SYNTHETIC
+T1,byu,SYN-byu-40,R,target,1,37,114.9500,09:27:05,XX,SYNTHETIC; 40/104 mm/s
+T1,byu,SYN-byu-40,R,target,2,42,114.9500,09:27:30,XX,SYNTHETIC; 40/104 mm/s
+T1,byu,SYN-byu-40,R,target,3,40,114.9500,09:27:55,XX,SYNTHETIC; 40/104 mm/s
+T1,byu,SYN-byu-40,R,target,4,40,114.9500,09:28:20,XX,SYNTHETIC; 40/104 mm/s
+T1,byu,SYN-byu-40,R,target,5,40,114.9500,09:28:45,XX,SYNTHETIC; 40/104 mm/s
+T1,byu,SYN-byu-40,R,target,6,41,114.9500,09:29:10,XX,SYNTHETIC; 40/104 mm/s
+T1,byu,SYN-byu-40,R,target,7,39,114.9500,09:29:35,XX,SYNTHETIC; 40/104 mm/s
+T1,byu,SYN-byu-40,R,target,8,39,114.9500,09:30:00,XX,SYNTHETIC; 40/104 mm/s
+T1,byu,SYN-byu-40,R,target,9,42,114.9500,09:30:25,XX,SYNTHETIC; 40/104 mm/s
+T1,byu,SYN-byu-40,R,target,10,40,114.9500,09:30:50,XX,SYNTHETIC; 40/104 mm/s
+T1,byu,SYN-byu-40,R,target,11,41,114.9500,09:31:15,XX,SYNTHETIC; 40/104 mm/s
+T1,byu,SYN-byu-40,R,target,12,40,114.9500,09:31:40,XX,SYNTHETIC; 40/104 mm/s
+T1,byu,SYN-byu-40,R,target,13,41,114.9500,09:32:05,XX,SYNTHETIC; 40/104 mm/s
+T1,byu,SYN-byu-40,R,target,14,39,114.9500,09:32:30,XX,SYNTHETIC; 40/104 mm/s
+T1,byu,SYN-byu-40,R,target,15,42,114.9500,09:32:55,XX,SYNTHETIC; 40/104 mm/s
+T1,byu,SYN-byu-40,R,target,16,41,114.9500,09:33:20,XX,SYNTHETIC; 40/104 mm/s
+T1,byu,SYN-byu-40,R,target,17,40,114.9500,09:33:45,XX,SYNTHETIC; 40/104 mm/s
+T1,byu,SYN-byu-40,R,target,18,39,114.9500,09:34:10,XX,SYNTHETIC; 40/104 mm/s
+T1,byu,SYN-byu-40,R,target,19,41,114.9500,09:34:35,XX,SYNTHETIC; 40/104 mm/s
+T1,byu,SYN-byu-40,R,target,20,40,114.9500,09:35:00,XX,SYNTHETIC; 40/104 mm/s
+T1,byu,SYN-byu-40,R,master,20,60,,09:35:30,XX,SYNTHETIC
+T1,byu,SYN-byu-40,R,master,20,59,,09:35:30,XX,SYNTHETIC
+T1,byu,SYN-byu-40,R,master,20,59,,09:35:30,XX,SYNTHETIC
+T1,byu,SYN-byu-40,E1,master,0,49,,09:40:00,XX,SYNTHETIC
+T1,byu,SYN-byu-40,E1,master,0,49,,09:40:00,XX,SYNTHETIC
+T1,byu,SYN-byu-40,E1,master,0,49,,09:40:00,XX,SYNTHETIC
+T1,byu,SYN-byu-40,E1,target,1,28,69.9500,09:40:25,XX,SYNTHETIC; 40/104 mm/s
+T1,byu,SYN-byu-40,E1,target,2,28,69.9500,09:40:50,XX,SYNTHETIC; 40/104 mm/s
+T1,byu,SYN-byu-40,E1,target,3,28,69.9500,09:41:15,XX,SYNTHETIC; 40/104 mm/s
+T1,byu,SYN-byu-40,E1,target,4,30,69.9500,09:41:40,XX,SYNTHETIC; 40/104 mm/s
+T1,byu,SYN-byu-40,E1,target,5,29,69.9500,09:42:05,XX,SYNTHETIC; 40/104 mm/s
+T1,byu,SYN-byu-40,E1,target,6,27,69.9500,09:42:30,XX,SYNTHETIC; 40/104 mm/s
+T1,byu,SYN-byu-40,E1,target,7,29,69.9500,09:42:55,XX,SYNTHETIC; 40/104 mm/s
+T1,byu,SYN-byu-40,E1,target,8,29,69.9500,09:43:20,XX,SYNTHETIC; 40/104 mm/s
+T1,byu,SYN-byu-40,E1,target,9,28,69.9500,09:43:45,XX,SYNTHETIC; 40/104 mm/s
+T1,byu,SYN-byu-40,E1,target,10,28,69.9500,09:44:10,XX,SYNTHETIC; 40/104 mm/s
+T1,byu,SYN-byu-40,E1,target,11,28,69.9500,09:44:35,XX,SYNTHETIC; 40/104 mm/s
+T1,byu,SYN-byu-40,E1,target,12,28,69.9500,09:45:00,XX,SYNTHETIC; 40/104 mm/s
+T1,byu,SYN-byu-40,E1,target,13,28,69.9500,09:45:25,XX,SYNTHETIC; 40/104 mm/s
+T1,byu,SYN-byu-40,E1,target,14,30,69.9500,09:45:50,XX,SYNTHETIC; 40/104 mm/s
+T1,byu,SYN-byu-40,E1,target,15,29,69.9500,09:46:15,XX,SYNTHETIC; 40/104 mm/s
+T1,byu,SYN-byu-40,E1,target,16,28,69.9500,09:46:40,XX,SYNTHETIC; 40/104 mm/s
+T1,byu,SYN-byu-40,E1,target,17,29,69.9500,09:47:05,XX,SYNTHETIC; 40/104 mm/s
+T1,byu,SYN-byu-40,E1,target,18,30,69.9500,09:47:30,XX,SYNTHETIC; 40/104 mm/s
+T1,byu,SYN-byu-40,E1,target,19,27,69.9500,09:47:55,XX,SYNTHETIC; 40/104 mm/s
+T1,byu,SYN-byu-40,E1,target,20,30,69.9500,09:48:20,XX,SYNTHETIC; 40/104 mm/s
+T1,byu,SYN-byu-40,E1,master,20,49,,09:48:50,XX,SYNTHETIC
+T1,byu,SYN-byu-40,E1,master,20,50,,09:48:50,XX,SYNTHETIC
+T1,byu,SYN-byu-40,E1,master,20,50,,09:48:50,XX,SYNTHETIC
+T1,byu,SYN-byu-40,E2,master,0,3,,09:53:20,XX,SYNTHETIC
+T1,byu,SYN-byu-40,E2,master,0,2,,09:53:20,XX,SYNTHETIC
+T1,byu,SYN-byu-40,E2,master,0,3,,09:53:20,XX,SYNTHETIC
+T1,byu,SYN-byu-40,E2,target,1,-9,69.9500,09:53:45,XX,SYNTHETIC; 40/104 mm/s
+T1,byu,SYN-byu-40,E2,target,2,-8,69.9500,09:54:10,XX,SYNTHETIC; 40/104 mm/s
+T1,byu,SYN-byu-40,E2,target,3,-7,69.9500,09:54:35,XX,SYNTHETIC; 40/104 mm/s
+T1,byu,SYN-byu-40,E2,target,4,-7,69.9500,09:55:00,XX,SYNTHETIC; 40/104 mm/s
+T1,byu,SYN-byu-40,E2,target,5,-8,69.9500,09:55:25,XX,SYNTHETIC; 40/104 mm/s
+T1,byu,SYN-byu-40,E2,target,6,-6,69.9500,09:55:50,XX,SYNTHETIC; 40/104 mm/s
+T1,byu,SYN-byu-40,E2,target,7,-7,69.9500,09:56:15,XX,SYNTHETIC; 40/104 mm/s
+T1,byu,SYN-byu-40,E2,target,8,-7,69.9500,09:56:40,XX,SYNTHETIC; 40/104 mm/s
+T1,byu,SYN-byu-40,E2,target,9,-8,69.9500,09:57:05,XX,SYNTHETIC; 40/104 mm/s
+T1,byu,SYN-byu-40,E2,target,10,-7,69.9500,09:57:30,XX,SYNTHETIC; 40/104 mm/s
+T1,byu,SYN-byu-40,E2,target,11,-8,69.9500,09:57:55,XX,SYNTHETIC; 40/104 mm/s
+T1,byu,SYN-byu-40,E2,target,12,-6,69.9500,09:58:20,XX,SYNTHETIC; 40/104 mm/s
+T1,byu,SYN-byu-40,E2,target,13,-8,69.9500,09:58:45,XX,SYNTHETIC; 40/104 mm/s
+T1,byu,SYN-byu-40,E2,target,14,-7,69.9500,09:59:10,XX,SYNTHETIC; 40/104 mm/s
+T1,byu,SYN-byu-40,E2,target,15,-6,69.9500,09:59:35,XX,SYNTHETIC; 40/104 mm/s
+T1,byu,SYN-byu-40,E2,target,16,-7,69.9500,10:00:00,XX,SYNTHETIC; 40/104 mm/s
+T1,byu,SYN-byu-40,E2,target,17,-6,69.9500,10:00:25,XX,SYNTHETIC; 40/104 mm/s
+T1,byu,SYN-byu-40,E2,target,18,-7,69.9500,10:00:50,XX,SYNTHETIC; 40/104 mm/s
+T1,byu,SYN-byu-40,E2,target,19,-7,69.9500,10:01:15,XX,SYNTHETIC; 40/104 mm/s
+T1,byu,SYN-byu-40,E2,target,20,-8,69.9500,10:01:40,XX,SYNTHETIC; 40/104 mm/s
+T1,byu,SYN-byu-40,E2,master,20,3,,10:02:10,XX,SYNTHETIC
+T1,byu,SYN-byu-40,E2,master,20,3,,10:02:10,XX,SYNTHETIC
+T1,byu,SYN-byu-40,E2,master,20,3,,10:02:10,XX,SYNTHETIC
+T1,byu,SYN-byu-26,L,master,0,38,,09:00:00,XX,SYNTHETIC
+T1,byu,SYN-byu-26,L,master,0,38,,09:00:00,XX,SYNTHETIC
+T1,byu,SYN-byu-26,L,master,0,38,,09:00:00,XX,SYNTHETIC
+T1,byu,SYN-byu-26,L,target,1,17,24.9500,09:00:25,XX,SYNTHETIC; 26/26 mm/s
+T1,byu,SYN-byu-26,L,target,2,18,24.9500,09:00:50,XX,SYNTHETIC; 26/26 mm/s
+T1,byu,SYN-byu-26,L,target,3,18,24.9500,09:01:15,XX,SYNTHETIC; 26/26 mm/s
+T1,byu,SYN-byu-26,L,target,4,18,24.9500,09:01:40,XX,SYNTHETIC; 26/26 mm/s
+T1,byu,SYN-byu-26,L,target,5,17,24.9500,09:02:05,XX,SYNTHETIC; 26/26 mm/s
+T1,byu,SYN-byu-26,L,target,6,18,24.9500,09:02:30,XX,SYNTHETIC; 26/26 mm/s
+T1,byu,SYN-byu-26,L,target,7,19,24.9500,09:02:55,XX,SYNTHETIC; 26/26 mm/s
+T1,byu,SYN-byu-26,L,target,8,17,24.9500,09:03:20,XX,SYNTHETIC; 26/26 mm/s
+T1,byu,SYN-byu-26,L,target,9,18,24.9500,09:03:45,XX,SYNTHETIC; 26/26 mm/s
+T1,byu,SYN-byu-26,L,target,10,18,24.9500,09:04:10,XX,SYNTHETIC; 26/26 mm/s
+T1,byu,SYN-byu-26,L,target,11,18,24.9500,09:04:35,XX,SYNTHETIC; 26/26 mm/s
+T1,byu,SYN-byu-26,L,target,12,17,24.9500,09:05:00,XX,SYNTHETIC; 26/26 mm/s
+T1,byu,SYN-byu-26,L,target,13,19,24.9500,09:05:25,XX,SYNTHETIC; 26/26 mm/s
+T1,byu,SYN-byu-26,L,target,14,18,24.9500,09:05:50,XX,SYNTHETIC; 26/26 mm/s
+T1,byu,SYN-byu-26,L,target,15,19,24.9500,09:06:15,XX,SYNTHETIC; 26/26 mm/s
+T1,byu,SYN-byu-26,L,target,16,18,24.9500,09:06:40,XX,SYNTHETIC; 26/26 mm/s
+T1,byu,SYN-byu-26,L,target,17,19,24.9500,09:07:05,XX,SYNTHETIC; 26/26 mm/s
+T1,byu,SYN-byu-26,L,target,18,17,24.9500,09:07:30,XX,SYNTHETIC; 26/26 mm/s
+T1,byu,SYN-byu-26,L,target,19,18,24.9500,09:07:55,XX,SYNTHETIC; 26/26 mm/s
+T1,byu,SYN-byu-26,L,target,20,18,24.9500,09:08:20,XX,SYNTHETIC; 26/26 mm/s
+T1,byu,SYN-byu-26,L,master,20,38,,09:08:50,XX,SYNTHETIC
+T1,byu,SYN-byu-26,L,master,20,38,,09:08:50,XX,SYNTHETIC
+T1,byu,SYN-byu-26,L,master,20,38,,09:08:50,XX,SYNTHETIC
+T1,byu,SYN-byu-26,C,master,0,10,,09:13:20,XX,SYNTHETIC
+T1,byu,SYN-byu-26,C,master,0,10,,09:13:20,XX,SYNTHETIC
+T1,byu,SYN-byu-26,C,master,0,10,,09:13:20,XX,SYNTHETIC
+T1,byu,SYN-byu-26,C,target,1,-8,69.9500,09:13:45,XX,SYNTHETIC; 26/26 mm/s
+T1,byu,SYN-byu-26,C,target,2,-6,69.9500,09:14:10,XX,SYNTHETIC; 26/26 mm/s
+T1,byu,SYN-byu-26,C,target,3,-6,69.9500,09:14:35,XX,SYNTHETIC; 26/26 mm/s
+T1,byu,SYN-byu-26,C,target,4,-5,69.9500,09:15:00,XX,SYNTHETIC; 26/26 mm/s
+T1,byu,SYN-byu-26,C,target,5,-5,69.9500,09:15:25,XX,SYNTHETIC; 26/26 mm/s
+T1,byu,SYN-byu-26,C,target,6,-6,69.9500,09:15:50,XX,SYNTHETIC; 26/26 mm/s
+T1,byu,SYN-byu-26,C,target,7,-6,69.9500,09:16:15,XX,SYNTHETIC; 26/26 mm/s
+T1,byu,SYN-byu-26,C,target,8,-6,69.9500,09:16:40,XX,SYNTHETIC; 26/26 mm/s
+T1,byu,SYN-byu-26,C,target,9,-6,69.9500,09:17:05,XX,SYNTHETIC; 26/26 mm/s
+T1,byu,SYN-byu-26,C,target,10,-5,69.9500,09:17:30,XX,SYNTHETIC; 26/26 mm/s
+T1,byu,SYN-byu-26,C,target,11,-7,69.9500,09:17:55,XX,SYNTHETIC; 26/26 mm/s
+T1,byu,SYN-byu-26,C,target,12,-7,69.9500,09:18:20,XX,SYNTHETIC; 26/26 mm/s
+T1,byu,SYN-byu-26,C,target,13,-5,69.9500,09:18:45,XX,SYNTHETIC; 26/26 mm/s
+T1,byu,SYN-byu-26,C,target,14,-4,69.9500,09:19:10,XX,SYNTHETIC; 26/26 mm/s
+T1,byu,SYN-byu-26,C,target,15,-6,69.9500,09:19:35,XX,SYNTHETIC; 26/26 mm/s
+T1,byu,SYN-byu-26,C,target,16,-6,69.9500,09:20:00,XX,SYNTHETIC; 26/26 mm/s
+T1,byu,SYN-byu-26,C,target,17,-6,69.9500,09:20:25,XX,SYNTHETIC; 26/26 mm/s
+T1,byu,SYN-byu-26,C,target,18,-5,69.9500,09:20:50,XX,SYNTHETIC; 26/26 mm/s
+T1,byu,SYN-byu-26,C,target,19,-6,69.9500,09:21:15,XX,SYNTHETIC; 26/26 mm/s
+T1,byu,SYN-byu-26,C,target,20,-5,69.9500,09:21:40,XX,SYNTHETIC; 26/26 mm/s
+T1,byu,SYN-byu-26,C,master,20,10,,09:22:10,XX,SYNTHETIC
+T1,byu,SYN-byu-26,C,master,20,11,,09:22:10,XX,SYNTHETIC
+T1,byu,SYN-byu-26,C,master,20,11,,09:22:10,XX,SYNTHETIC
+T1,byu,SYN-byu-26,R,master,0,-12,,09:26:40,XX,SYNTHETIC
+T1,byu,SYN-byu-26,R,master,0,-12,,09:26:40,XX,SYNTHETIC
+T1,byu,SYN-byu-26,R,master,0,-12,,09:26:40,XX,SYNTHETIC
+T1,byu,SYN-byu-26,R,target,1,-31,114.9500,09:27:05,XX,SYNTHETIC; 26/26 mm/s
+T1,byu,SYN-byu-26,R,target,2,-31,114.9500,09:27:30,XX,SYNTHETIC; 26/26 mm/s
+T1,byu,SYN-byu-26,R,target,3,-30,114.9500,09:27:55,XX,SYNTHETIC; 26/26 mm/s
+T1,byu,SYN-byu-26,R,target,4,-31,114.9500,09:28:20,XX,SYNTHETIC; 26/26 mm/s
+T1,byu,SYN-byu-26,R,target,5,-31,114.9500,09:28:45,XX,SYNTHETIC; 26/26 mm/s
+T1,byu,SYN-byu-26,R,target,6,-30,114.9500,09:29:10,XX,SYNTHETIC; 26/26 mm/s
+T1,byu,SYN-byu-26,R,target,7,-31,114.9500,09:29:35,XX,SYNTHETIC; 26/26 mm/s
+T1,byu,SYN-byu-26,R,target,8,-32,114.9500,09:30:00,XX,SYNTHETIC; 26/26 mm/s
+T1,byu,SYN-byu-26,R,target,9,-30,114.9500,09:30:25,XX,SYNTHETIC; 26/26 mm/s
+T1,byu,SYN-byu-26,R,target,10,-30,114.9500,09:30:50,XX,SYNTHETIC; 26/26 mm/s
+T1,byu,SYN-byu-26,R,target,11,-31,114.9500,09:31:15,XX,SYNTHETIC; 26/26 mm/s
+T1,byu,SYN-byu-26,R,target,12,-31,114.9500,09:31:40,XX,SYNTHETIC; 26/26 mm/s
+T1,byu,SYN-byu-26,R,target,13,-31,114.9500,09:32:05,XX,SYNTHETIC; 26/26 mm/s
+T1,byu,SYN-byu-26,R,target,14,-31,114.9500,09:32:30,XX,SYNTHETIC; 26/26 mm/s
+T1,byu,SYN-byu-26,R,target,15,-32,114.9500,09:32:55,XX,SYNTHETIC; 26/26 mm/s
+T1,byu,SYN-byu-26,R,target,16,-30,114.9500,09:33:20,XX,SYNTHETIC; 26/26 mm/s
+T1,byu,SYN-byu-26,R,target,17,-32,114.9500,09:33:45,XX,SYNTHETIC; 26/26 mm/s
+T1,byu,SYN-byu-26,R,target,18,-30,114.9500,09:34:10,XX,SYNTHETIC; 26/26 mm/s
+T1,byu,SYN-byu-26,R,target,19,-31,114.9500,09:34:35,XX,SYNTHETIC; 26/26 mm/s
+T1,byu,SYN-byu-26,R,target,20,-29,114.9500,09:35:00,XX,SYNTHETIC; 26/26 mm/s
+T1,byu,SYN-byu-26,R,master,20,-11,,09:35:30,XX,SYNTHETIC
+T1,byu,SYN-byu-26,R,master,20,-12,,09:35:30,XX,SYNTHETIC
+T1,byu,SYN-byu-26,R,master,20,-12,,09:35:30,XX,SYNTHETIC
+T1,byu,SYN-byu-26,E1,master,0,60,,09:40:00,XX,SYNTHETIC
+T1,byu,SYN-byu-26,E1,master,0,60,,09:40:00,XX,SYNTHETIC
+T1,byu,SYN-byu-26,E1,master,0,60,,09:40:00,XX,SYNTHETIC
+T1,byu,SYN-byu-26,E1,target,1,38,69.9500,09:40:25,XX,SYNTHETIC; 26/26 mm/s
+T1,byu,SYN-byu-26,E1,target,2,39,69.9500,09:40:50,XX,SYNTHETIC; 26/26 mm/s
+T1,byu,SYN-byu-26,E1,target,3,37,69.9500,09:41:15,XX,SYNTHETIC; 26/26 mm/s
+T1,byu,SYN-byu-26,E1,target,4,38,69.9500,09:41:40,XX,SYNTHETIC; 26/26 mm/s
+T1,byu,SYN-byu-26,E1,target,5,38,69.9500,09:42:05,XX,SYNTHETIC; 26/26 mm/s
+T1,byu,SYN-byu-26,E1,target,6,39,69.9500,09:42:30,XX,SYNTHETIC; 26/26 mm/s
+T1,byu,SYN-byu-26,E1,target,7,40,69.9500,09:42:55,XX,SYNTHETIC; 26/26 mm/s
+T1,byu,SYN-byu-26,E1,target,8,37,69.9500,09:43:20,XX,SYNTHETIC; 26/26 mm/s
+T1,byu,SYN-byu-26,E1,target,9,37,69.9500,09:43:45,XX,SYNTHETIC; 26/26 mm/s
+T1,byu,SYN-byu-26,E1,target,10,39,69.9500,09:44:10,XX,SYNTHETIC; 26/26 mm/s
+T1,byu,SYN-byu-26,E1,target,11,40,69.9500,09:44:35,XX,SYNTHETIC; 26/26 mm/s
+T1,byu,SYN-byu-26,E1,target,12,39,69.9500,09:45:00,XX,SYNTHETIC; 26/26 mm/s
+T1,byu,SYN-byu-26,E1,target,13,39,69.9500,09:45:25,XX,SYNTHETIC; 26/26 mm/s
+T1,byu,SYN-byu-26,E1,target,14,38,69.9500,09:45:50,XX,SYNTHETIC; 26/26 mm/s
+T1,byu,SYN-byu-26,E1,target,15,39,69.9500,09:46:15,XX,SYNTHETIC; 26/26 mm/s
+T1,byu,SYN-byu-26,E1,target,16,39,69.9500,09:46:40,XX,SYNTHETIC; 26/26 mm/s
+T1,byu,SYN-byu-26,E1,target,17,39,69.9500,09:47:05,XX,SYNTHETIC; 26/26 mm/s
+T1,byu,SYN-byu-26,E1,target,18,38,69.9500,09:47:30,XX,SYNTHETIC; 26/26 mm/s
+T1,byu,SYN-byu-26,E1,target,19,38,69.9500,09:47:55,XX,SYNTHETIC; 26/26 mm/s
+T1,byu,SYN-byu-26,E1,target,20,39,69.9500,09:48:20,XX,SYNTHETIC; 26/26 mm/s
+T1,byu,SYN-byu-26,E1,master,20,59,,09:48:50,XX,SYNTHETIC
+T1,byu,SYN-byu-26,E1,master,20,60,,09:48:50,XX,SYNTHETIC
+T1,byu,SYN-byu-26,E1,master,20,60,,09:48:50,XX,SYNTHETIC
+T1,byu,SYN-byu-26,E2,master,0,27,,09:53:20,XX,SYNTHETIC
+T1,byu,SYN-byu-26,E2,master,0,28,,09:53:20,XX,SYNTHETIC
+T1,byu,SYN-byu-26,E2,master,0,27,,09:53:20,XX,SYNTHETIC
+T1,byu,SYN-byu-26,E2,target,1,19,69.9500,09:53:45,XX,SYNTHETIC; 26/26 mm/s
+T1,byu,SYN-byu-26,E2,target,2,18,69.9500,09:54:10,XX,SYNTHETIC; 26/26 mm/s
+T1,byu,SYN-byu-26,E2,target,3,17,69.9500,09:54:35,XX,SYNTHETIC; 26/26 mm/s
+T1,byu,SYN-byu-26,E2,target,4,18,69.9500,09:55:00,XX,SYNTHETIC; 26/26 mm/s
+T1,byu,SYN-byu-26,E2,target,5,18,69.9500,09:55:25,XX,SYNTHETIC; 26/26 mm/s
+T1,byu,SYN-byu-26,E2,target,6,19,69.9500,09:55:50,XX,SYNTHETIC; 26/26 mm/s
+T1,byu,SYN-byu-26,E2,target,7,18,69.9500,09:56:15,XX,SYNTHETIC; 26/26 mm/s
+T1,byu,SYN-byu-26,E2,target,8,17,69.9500,09:56:40,XX,SYNTHETIC; 26/26 mm/s
+T1,byu,SYN-byu-26,E2,target,9,18,69.9500,09:57:05,XX,SYNTHETIC; 26/26 mm/s
+T1,byu,SYN-byu-26,E2,target,10,18,69.9500,09:57:30,XX,SYNTHETIC; 26/26 mm/s
+T1,byu,SYN-byu-26,E2,target,11,19,69.9500,09:57:55,XX,SYNTHETIC; 26/26 mm/s
+T1,byu,SYN-byu-26,E2,target,12,17,69.9500,09:58:20,XX,SYNTHETIC; 26/26 mm/s
+T1,byu,SYN-byu-26,E2,target,13,19,69.9500,09:58:45,XX,SYNTHETIC; 26/26 mm/s
+T1,byu,SYN-byu-26,E2,target,14,17,69.9500,09:59:10,XX,SYNTHETIC; 26/26 mm/s
+T1,byu,SYN-byu-26,E2,target,15,20,69.9500,09:59:35,XX,SYNTHETIC; 26/26 mm/s
+T1,byu,SYN-byu-26,E2,target,16,18,69.9500,10:00:00,XX,SYNTHETIC; 26/26 mm/s
+T1,byu,SYN-byu-26,E2,target,17,17,69.9500,10:00:25,XX,SYNTHETIC; 26/26 mm/s
+T1,byu,SYN-byu-26,E2,target,18,19,69.9500,10:00:50,XX,SYNTHETIC; 26/26 mm/s
+T1,byu,SYN-byu-26,E2,target,19,18,69.9500,10:01:15,XX,SYNTHETIC; 26/26 mm/s
+T1,byu,SYN-byu-26,E2,target,20,18,69.9500,10:01:40,XX,SYNTHETIC; 26/26 mm/s
+T1,byu,SYN-byu-26,E2,master,20,28,,10:02:10,XX,SYNTHETIC
+T1,byu,SYN-byu-26,E2,master,20,28,,10:02:10,XX,SYNTHETIC
+T1,byu,SYN-byu-26,E2,master,20,28,,10:02:10,XX,SYNTHETIC
+T1,byu,SYN-byu-40-postT2,L,master,0,36,,09:00:00,XX,SYNTHETIC
+T1,byu,SYN-byu-40-postT2,L,master,0,36,,09:00:00,XX,SYNTHETIC
+T1,byu,SYN-byu-40-postT2,L,master,0,36,,09:00:00,XX,SYNTHETIC
+T1,byu,SYN-byu-40-postT2,L,target,1,19,24.9500,09:00:25,XX,SYNTHETIC; 40/104 mm/s
+T1,byu,SYN-byu-40-postT2,L,target,2,17,24.9500,09:00:50,XX,SYNTHETIC; 40/104 mm/s
+T1,byu,SYN-byu-40-postT2,L,target,3,16,24.9500,09:01:15,XX,SYNTHETIC; 40/104 mm/s
+T1,byu,SYN-byu-40-postT2,L,target,4,16,24.9500,09:01:40,XX,SYNTHETIC; 40/104 mm/s
+T1,byu,SYN-byu-40-postT2,L,target,5,17,24.9500,09:02:05,XX,SYNTHETIC; 40/104 mm/s
+T1,byu,SYN-byu-40-postT2,L,target,6,18,24.9500,09:02:30,XX,SYNTHETIC; 40/104 mm/s
+T1,byu,SYN-byu-40-postT2,L,target,7,16,24.9500,09:02:55,XX,SYNTHETIC; 40/104 mm/s
+T1,byu,SYN-byu-40-postT2,L,target,8,16,24.9500,09:03:20,XX,SYNTHETIC; 40/104 mm/s
+T1,byu,SYN-byu-40-postT2,L,target,9,18,24.9500,09:03:45,XX,SYNTHETIC; 40/104 mm/s
+T1,byu,SYN-byu-40-postT2,L,target,10,17,24.9500,09:04:10,XX,SYNTHETIC; 40/104 mm/s
+T1,byu,SYN-byu-40-postT2,L,target,11,19,24.9500,09:04:35,XX,SYNTHETIC; 40/104 mm/s
+T1,byu,SYN-byu-40-postT2,L,target,12,18,24.9500,09:05:00,XX,SYNTHETIC; 40/104 mm/s
+T1,byu,SYN-byu-40-postT2,L,target,13,19,24.9500,09:05:25,XX,SYNTHETIC; 40/104 mm/s
+T1,byu,SYN-byu-40-postT2,L,target,14,17,24.9500,09:05:50,XX,SYNTHETIC; 40/104 mm/s
+T1,byu,SYN-byu-40-postT2,L,target,15,18,24.9500,09:06:15,XX,SYNTHETIC; 40/104 mm/s
+T1,byu,SYN-byu-40-postT2,L,target,16,17,24.9500,09:06:40,XX,SYNTHETIC; 40/104 mm/s
+T1,byu,SYN-byu-40-postT2,L,target,17,18,24.9500,09:07:05,XX,SYNTHETIC; 40/104 mm/s
+T1,byu,SYN-byu-40-postT2,L,target,18,18,24.9500,09:07:30,XX,SYNTHETIC; 40/104 mm/s
+T1,byu,SYN-byu-40-postT2,L,target,19,18,24.9500,09:07:55,XX,SYNTHETIC; 40/104 mm/s
+T1,byu,SYN-byu-40-postT2,L,target,20,19,24.9500,09:08:20,XX,SYNTHETIC; 40/104 mm/s
+T1,byu,SYN-byu-40-postT2,L,master,20,36,,09:08:50,XX,SYNTHETIC
+T1,byu,SYN-byu-40-postT2,L,master,20,36,,09:08:50,XX,SYNTHETIC
+T1,byu,SYN-byu-40-postT2,L,master,20,36,,09:08:50,XX,SYNTHETIC
+T1,byu,SYN-byu-40-postT2,C,master,0,14,,09:13:20,XX,SYNTHETIC
+T1,byu,SYN-byu-40-postT2,C,master,0,14,,09:13:20,XX,SYNTHETIC
+T1,byu,SYN-byu-40-postT2,C,master,0,14,,09:13:20,XX,SYNTHETIC
+T1,byu,SYN-byu-40-postT2,C,target,1,0,69.9500,09:13:45,XX,SYNTHETIC; 40/104 mm/s
+T1,byu,SYN-byu-40-postT2,C,target,2,0,69.9500,09:14:10,XX,SYNTHETIC; 40/104 mm/s
+T1,byu,SYN-byu-40-postT2,C,target,3,0,69.9500,09:14:35,XX,SYNTHETIC; 40/104 mm/s
+T1,byu,SYN-byu-40-postT2,C,target,4,0,69.9500,09:15:00,XX,SYNTHETIC; 40/104 mm/s
+T1,byu,SYN-byu-40-postT2,C,target,5,1,69.9500,09:15:25,XX,SYNTHETIC; 40/104 mm/s
+T1,byu,SYN-byu-40-postT2,C,target,6,0,69.9500,09:15:50,XX,SYNTHETIC; 40/104 mm/s
+T1,byu,SYN-byu-40-postT2,C,target,7,1,69.9500,09:16:15,XX,SYNTHETIC; 40/104 mm/s
+T1,byu,SYN-byu-40-postT2,C,target,8,2,69.9500,09:16:40,XX,SYNTHETIC; 40/104 mm/s
+T1,byu,SYN-byu-40-postT2,C,target,9,-2,69.9500,09:17:05,XX,SYNTHETIC; 40/104 mm/s
+T1,byu,SYN-byu-40-postT2,C,target,10,0,69.9500,09:17:30,XX,SYNTHETIC; 40/104 mm/s
+T1,byu,SYN-byu-40-postT2,C,target,11,1,69.9500,09:17:55,XX,SYNTHETIC; 40/104 mm/s
+T1,byu,SYN-byu-40-postT2,C,target,12,0,69.9500,09:18:20,XX,SYNTHETIC; 40/104 mm/s
+T1,byu,SYN-byu-40-postT2,C,target,13,-2,69.9500,09:18:45,XX,SYNTHETIC; 40/104 mm/s
+T1,byu,SYN-byu-40-postT2,C,target,14,2,69.9500,09:19:10,XX,SYNTHETIC; 40/104 mm/s
+T1,byu,SYN-byu-40-postT2,C,target,15,1,69.9500,09:19:35,XX,SYNTHETIC; 40/104 mm/s
+T1,byu,SYN-byu-40-postT2,C,target,16,-1,69.9500,09:20:00,XX,SYNTHETIC; 40/104 mm/s
+T1,byu,SYN-byu-40-postT2,C,target,17,1,69.9500,09:20:25,XX,SYNTHETIC; 40/104 mm/s
+T1,byu,SYN-byu-40-postT2,C,target,18,2,69.9500,09:20:50,XX,SYNTHETIC; 40/104 mm/s
+T1,byu,SYN-byu-40-postT2,C,target,19,1,69.9500,09:21:15,XX,SYNTHETIC; 40/104 mm/s
+T1,byu,SYN-byu-40-postT2,C,target,20,0,69.9500,09:21:40,XX,SYNTHETIC; 40/104 mm/s
+T1,byu,SYN-byu-40-postT2,C,master,20,15,,09:22:10,XX,SYNTHETIC
+T1,byu,SYN-byu-40-postT2,C,master,20,14,,09:22:10,XX,SYNTHETIC
+T1,byu,SYN-byu-40-postT2,C,master,20,14,,09:22:10,XX,SYNTHETIC
+T1,byu,SYN-byu-40-postT2,R,master,0,8,,09:26:40,XX,SYNTHETIC
+T1,byu,SYN-byu-40-postT2,R,master,0,7,,09:26:40,XX,SYNTHETIC
+T1,byu,SYN-byu-40-postT2,R,master,0,8,,09:26:40,XX,SYNTHETIC
+T1,byu,SYN-byu-40-postT2,R,target,1,-9,114.9500,09:27:05,XX,SYNTHETIC; 40/104 mm/s
+T1,byu,SYN-byu-40-postT2,R,target,2,-11,114.9500,09:27:30,XX,SYNTHETIC; 40/104 mm/s
+T1,byu,SYN-byu-40-postT2,R,target,3,-12,114.9500,09:27:55,XX,SYNTHETIC; 40/104 mm/s
+T1,byu,SYN-byu-40-postT2,R,target,4,-11,114.9500,09:28:20,XX,SYNTHETIC; 40/104 mm/s
+T1,byu,SYN-byu-40-postT2,R,target,5,-10,114.9500,09:28:45,XX,SYNTHETIC; 40/104 mm/s
+T1,byu,SYN-byu-40-postT2,R,target,6,-10,114.9500,09:29:10,XX,SYNTHETIC; 40/104 mm/s
+T1,byu,SYN-byu-40-postT2,R,target,7,-11,114.9500,09:29:35,XX,SYNTHETIC; 40/104 mm/s
+T1,byu,SYN-byu-40-postT2,R,target,8,-10,114.9500,09:30:00,XX,SYNTHETIC; 40/104 mm/s
+T1,byu,SYN-byu-40-postT2,R,target,9,-10,114.9500,09:30:25,XX,SYNTHETIC; 40/104 mm/s
+T1,byu,SYN-byu-40-postT2,R,target,10,-8,114.9500,09:30:50,XX,SYNTHETIC; 40/104 mm/s
+T1,byu,SYN-byu-40-postT2,R,target,11,-10,114.9500,09:31:15,XX,SYNTHETIC; 40/104 mm/s
+T1,byu,SYN-byu-40-postT2,R,target,12,-9,114.9500,09:31:40,XX,SYNTHETIC; 40/104 mm/s
+T1,byu,SYN-byu-40-postT2,R,target,13,-10,114.9500,09:32:05,XX,SYNTHETIC; 40/104 mm/s
+T1,byu,SYN-byu-40-postT2,R,target,14,-10,114.9500,09:32:30,XX,SYNTHETIC; 40/104 mm/s
+T1,byu,SYN-byu-40-postT2,R,target,15,-12,114.9500,09:32:55,XX,SYNTHETIC; 40/104 mm/s
+T1,byu,SYN-byu-40-postT2,R,target,16,-9,114.9500,09:33:20,XX,SYNTHETIC; 40/104 mm/s
+T1,byu,SYN-byu-40-postT2,R,target,17,-10,114.9500,09:33:45,XX,SYNTHETIC; 40/104 mm/s
+T1,byu,SYN-byu-40-postT2,R,target,18,-11,114.9500,09:34:10,XX,SYNTHETIC; 40/104 mm/s
+T1,byu,SYN-byu-40-postT2,R,target,19,-10,114.9500,09:34:35,XX,SYNTHETIC; 40/104 mm/s
+T1,byu,SYN-byu-40-postT2,R,target,20,-8,114.9500,09:35:00,XX,SYNTHETIC; 40/104 mm/s
+T1,byu,SYN-byu-40-postT2,R,master,20,8,,09:35:30,XX,SYNTHETIC
+T1,byu,SYN-byu-40-postT2,R,master,20,8,,09:35:30,XX,SYNTHETIC
+T1,byu,SYN-byu-40-postT2,R,master,20,8,,09:35:30,XX,SYNTHETIC
+T1,byu,SYN-byu-40-postT2,E1,master,0,19,,09:40:00,XX,SYNTHETIC
+T1,byu,SYN-byu-40-postT2,E1,master,0,19,,09:40:00,XX,SYNTHETIC
+T1,byu,SYN-byu-40-postT2,E1,master,0,20,,09:40:00,XX,SYNTHETIC
+T1,byu,SYN-byu-40-postT2,E1,target,1,0,69.9500,09:40:25,XX,SYNTHETIC; 40/104 mm/s
+T1,byu,SYN-byu-40-postT2,E1,target,2,1,69.9500,09:40:50,XX,SYNTHETIC; 40/104 mm/s
+T1,byu,SYN-byu-40-postT2,E1,target,3,0,69.9500,09:41:15,XX,SYNTHETIC; 40/104 mm/s
+T1,byu,SYN-byu-40-postT2,E1,target,4,0,69.9500,09:41:40,XX,SYNTHETIC; 40/104 mm/s
+T1,byu,SYN-byu-40-postT2,E1,target,5,1,69.9500,09:42:05,XX,SYNTHETIC; 40/104 mm/s
+T1,byu,SYN-byu-40-postT2,E1,target,6,-2,69.9500,09:42:30,XX,SYNTHETIC; 40/104 mm/s
+T1,byu,SYN-byu-40-postT2,E1,target,7,-2,69.9500,09:42:55,XX,SYNTHETIC; 40/104 mm/s
+T1,byu,SYN-byu-40-postT2,E1,target,8,-1,69.9500,09:43:20,XX,SYNTHETIC; 40/104 mm/s
+T1,byu,SYN-byu-40-postT2,E1,target,9,1,69.9500,09:43:45,XX,SYNTHETIC; 40/104 mm/s
+T1,byu,SYN-byu-40-postT2,E1,target,10,-1,69.9500,09:44:10,XX,SYNTHETIC; 40/104 mm/s
+T1,byu,SYN-byu-40-postT2,E1,target,11,0,69.9500,09:44:35,XX,SYNTHETIC; 40/104 mm/s
+T1,byu,SYN-byu-40-postT2,E1,target,12,0,69.9500,09:45:00,XX,SYNTHETIC; 40/104 mm/s
+T1,byu,SYN-byu-40-postT2,E1,target,13,0,69.9500,09:45:25,XX,SYNTHETIC; 40/104 mm/s
+T1,byu,SYN-byu-40-postT2,E1,target,14,-1,69.9500,09:45:50,XX,SYNTHETIC; 40/104 mm/s
+T1,byu,SYN-byu-40-postT2,E1,target,15,0,69.9500,09:46:15,XX,SYNTHETIC; 40/104 mm/s
+T1,byu,SYN-byu-40-postT2,E1,target,16,2,69.9500,09:46:40,XX,SYNTHETIC; 40/104 mm/s
+T1,byu,SYN-byu-40-postT2,E1,target,17,0,69.9500,09:47:05,XX,SYNTHETIC; 40/104 mm/s
+T1,byu,SYN-byu-40-postT2,E1,target,18,1,69.9500,09:47:30,XX,SYNTHETIC; 40/104 mm/s
+T1,byu,SYN-byu-40-postT2,E1,target,19,1,69.9500,09:47:55,XX,SYNTHETIC; 40/104 mm/s
+T1,byu,SYN-byu-40-postT2,E1,target,20,0,69.9500,09:48:20,XX,SYNTHETIC; 40/104 mm/s
+T1,byu,SYN-byu-40-postT2,E1,master,20,20,,09:48:50,XX,SYNTHETIC
+T1,byu,SYN-byu-40-postT2,E1,master,20,20,,09:48:50,XX,SYNTHETIC
+T1,byu,SYN-byu-40-postT2,E1,master,20,20,,09:48:50,XX,SYNTHETIC
+T1,byu,SYN-byu-40-postT2,E2,master,0,1,,09:53:20,XX,SYNTHETIC
+T1,byu,SYN-byu-40-postT2,E2,master,0,0,,09:53:20,XX,SYNTHETIC
+T1,byu,SYN-byu-40-postT2,E2,master,0,1,,09:53:20,XX,SYNTHETIC
+T1,byu,SYN-byu-40-postT2,E2,target,1,-8,69.9500,09:53:45,XX,SYNTHETIC; 40/104 mm/s
+T1,byu,SYN-byu-40-postT2,E2,target,2,-6,69.9500,09:54:10,XX,SYNTHETIC; 40/104 mm/s
+T1,byu,SYN-byu-40-postT2,E2,target,3,-7,69.9500,09:54:35,XX,SYNTHETIC; 40/104 mm/s
+T1,byu,SYN-byu-40-postT2,E2,target,4,-7,69.9500,09:55:00,XX,SYNTHETIC; 40/104 mm/s
+T1,byu,SYN-byu-40-postT2,E2,target,5,-6,69.9500,09:55:25,XX,SYNTHETIC; 40/104 mm/s
+T1,byu,SYN-byu-40-postT2,E2,target,6,-7,69.9500,09:55:50,XX,SYNTHETIC; 40/104 mm/s
+T1,byu,SYN-byu-40-postT2,E2,target,7,-6,69.9500,09:56:15,XX,SYNTHETIC; 40/104 mm/s
+T1,byu,SYN-byu-40-postT2,E2,target,8,-7,69.9500,09:56:40,XX,SYNTHETIC; 40/104 mm/s
+T1,byu,SYN-byu-40-postT2,E2,target,9,-6,69.9500,09:57:05,XX,SYNTHETIC; 40/104 mm/s
+T1,byu,SYN-byu-40-postT2,E2,target,10,-7,69.9500,09:57:30,XX,SYNTHETIC; 40/104 mm/s
+T1,byu,SYN-byu-40-postT2,E2,target,11,-7,69.9500,09:57:55,XX,SYNTHETIC; 40/104 mm/s
+T1,byu,SYN-byu-40-postT2,E2,target,12,-6,69.9500,09:58:20,XX,SYNTHETIC; 40/104 mm/s
+T1,byu,SYN-byu-40-postT2,E2,target,13,-5,69.9500,09:58:45,XX,SYNTHETIC; 40/104 mm/s
+T1,byu,SYN-byu-40-postT2,E2,target,14,-6,69.9500,09:59:10,XX,SYNTHETIC; 40/104 mm/s
+T1,byu,SYN-byu-40-postT2,E2,target,15,-6,69.9500,09:59:35,XX,SYNTHETIC; 40/104 mm/s
+T1,byu,SYN-byu-40-postT2,E2,target,16,-7,69.9500,10:00:00,XX,SYNTHETIC; 40/104 mm/s
+T1,byu,SYN-byu-40-postT2,E2,target,17,-8,69.9500,10:00:25,XX,SYNTHETIC; 40/104 mm/s
+T1,byu,SYN-byu-40-postT2,E2,target,18,-7,69.9500,10:00:50,XX,SYNTHETIC; 40/104 mm/s
+T1,byu,SYN-byu-40-postT2,E2,target,19,-6,69.9500,10:01:15,XX,SYNTHETIC; 40/104 mm/s
+T1,byu,SYN-byu-40-postT2,E2,target,20,-5,69.9500,10:01:40,XX,SYNTHETIC; 40/104 mm/s
+T1,byu,SYN-byu-40-postT2,E2,master,20,1,,10:02:10,XX,SYNTHETIC
+T1,byu,SYN-byu-40-postT2,E2,master,20,2,,10:02:10,XX,SYNTHETIC
+T1,byu,SYN-byu-40-postT2,E2,master,20,2,,10:02:10,XX,SYNTHETIC

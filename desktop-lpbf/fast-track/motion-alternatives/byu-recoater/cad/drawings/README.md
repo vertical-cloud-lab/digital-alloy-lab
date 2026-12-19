@@ -4,8 +4,8 @@ Written by `drawings.py` (SFU1610 layout). Sizes are the part's bounding box in 
 
 | code | part | material | qty | view | size (mm) | holes in the profile |
 |---|---|---|---:|---|---|---:|
-| MK-40 | Base plate | 6061-T651, 1/4 in. | 1 | top | 269.3 x 89.8 x 6.35 | 15 |
-| MK-41 | Rail plate | 416 stainless, 10 mm | 1 | front | 234.5 x 60.9 x 10.00 | 23 |
+| MK-40 | Base plate | 6061-T651, 1/4 in. | 1 | top | 269.3 x 89.8 x 6.35 | 23 |
+| MK-41 | Rail plate | 416 stainless, 10 mm | 1 | front | 234.5 x 60.9 x 10.00 | 26 |
 | MK-42a | End plate, left | 6061-T651, 10 mm | 1 | side | 79.0 x 60.9 x 10.00 | 1 |
 | MK-42b | End plate, right | 6061-T651, 10 mm | 1 | side | 79.0 x 60.9 x 10.00 | 1 |
 | MK-43 | Carriage: plate and top flange | 6061-T651 block, 35 x 60 x 70 | 1 | front | 50.0 x 66.5 x 32.00 | 13 |

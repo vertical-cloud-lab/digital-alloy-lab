@@ -27,6 +27,7 @@ Run (CadQuery 2.8):  python byu_recoater.py  ->  step/*.step (the module at the 
 from __future__ import annotations
 
 import math
+import os
 from dataclasses import dataclass
 
 import cadquery as cq
@@ -47,7 +48,12 @@ HX_HARD = (-74.0, 86.5)     # the carriage meets the FKM bumpers here: 4.05 mm p
 HOME_TRIP, OT_TRIP = -71.0, 83.5   # where the home and over-travel sensors trip (hx)
 BP_T = 6.35                 # base plate, 1/4 in. 6061
 BASE_TOP = DECK + BP_T
-BP_X = (-145.8, 123.5)      # base plate, x (the deck ends at x 125)
+# The kits are sold 300 mm overall, the drawn screw is 280.5 mm (thread 224.5 between the end plates). Measure the
+# kit on arrival and set SCREW_EXTRA to its extra thread: the floating bearing then moves right by that much into a
+# bearing block (MK-42d) on a longer base plate, and the right end plate just clears the screw. The hard stops stay.
+# 26.5 mm is a 300 mm kit with the usual 39 mm BK12 and 10 mm BF12 ends. The space to x 160 is clear (fit check).
+SCREW_EXTRA = float(os.environ.get("BYU_SCREW_EXTRA", "0"))
+BP_X = (-145.8, 113.5 + SCREW_EXTRA + 10.0 + 2.0 if SCREW_EXTRA else 123.5)   # base plate, x (the deck ends at x 125)
 RP_T = 10.0                 # rail plate, 10 mm 416 stainless (the rails' expansion; argon review)
 RP_Y0 = 76.5                # its front face (the Ø40's exhaust tube reaches y 74.8, the T3's unions 65.4)
 RP_Y1 = RP_Y0 + RP_T
@@ -174,6 +180,25 @@ def holes_y(shape, pts, d, y0, depth):
     return shape
 
 
+def slots_z(shape, pts, d, z_top, depth, L=2.0):
+    """Vertical slots, d wide, with L of straight run along x (so the part can slide in x), at (x, y) points."""
+    for x, y in pts:
+        z0 = z_top - depth
+        for xe in (x - L / 2, x + L / 2):
+            shape = shape.cut(cyl(d / 2, (xe, y, z0), "z", depth + 0.01))
+        shape = shape.cut(box(x - L / 2, x + L / 2, y - d / 2, y + d / 2, z0, z_top + 0.01))
+    return shape
+
+
+def slots_y(shape, pts, d, y0, depth, L=2.0):
+    """Slots through y, d wide, with L of straight run along x, at (x, z) points."""
+    for x, z in pts:
+        for xe in (x - L / 2, x + L / 2):
+            shape = shape.cut(cyl(d / 2, (xe, y0, z), "y", depth))
+        shape = shape.cut(box(x - L / 2, x + L / 2, y0, y0 + depth, z - d / 2, z + d / 2))
+    return shape
+
+
 def holes_x(shape, pts, d, x0, depth):
     for y, z in pts:
         shape = shape.cut(cyl(d / 2, (x0, y, z), "x", depth))
@@ -193,8 +218,13 @@ def base_plate() -> cq.Shape:
     pts = [(x, y) for x in (-130.0, -60.0, 10.0, 70.0, 112.0) for y in (BP_Y[0] + 6.5 + RP_T, BP_Y[1] - 6.0)]
     s = holes_z(s, pts, 5.5, BASE_TOP, BP_T)
     s = holes_z(s, pts, 9.5, BASE_TOP, 3.2)
-    # M4 clearance up into the rail plate's bottom edge (its front strip)
-    s = holes_z(s, [(x, RP_Y0 + RP_T / 2) for x in (-100.0, -45.0, 10.0, 65.0, 115.0)], 4.5, BASE_TOP, BP_T)
+    # M4 clearance up into the rail plate's bottom edge (its front strip). The 416 plate grows 13.7 um/m/K less than
+    # this 6061 plate, so it is held at its left end only (a round hole, beside the BK12) and slides in four x-slots
+    # under Belleville washers: its rails then bow sideways, not up and down (argon-review.md section 7, case F2)
+    s = holes_z(s, [(-100.0, RP_Y0 + RP_T / 2)], 4.5, BASE_TOP, BP_T)
+    s = slots_z(s, [(x, RP_Y0 + RP_T / 2) for x in (-45.0, 10.0, 65.0, 115.0)], 4.5, BASE_TOP, BP_T)
+    if SCREW_EXTRA > 0:                       # M4 clearance up into the bearing block MK-42d
+        s = holes_z(s, [(EPR_X[0] + SCREW_EXTRA + EP_T / 2, SCREW_Y + dy) for dy in (-14.0, 14.0)], 4.5, BASE_TOP, BP_T)
     return s
 
 
@@ -204,7 +234,8 @@ def rail_plate() -> cq.Shape:
     for zc in RAIL_Z:
         s = s.cut(box(RAIL_X[0], RAIL_X[1], RP_Y1 - 1.0, RP_Y1, zc - RAIL_W / 2, zc + RAIL_W / 2 + 0.01))
     s = holes_y(s, [(x, zc) for x in rail_x_holes() for zc in RAIL_Z], 2.5, RP_Y0, RP_T)          # M3 taps
-    s = holes_y(s, [(x, zc) for x in (EPL_X[0] + 5.0, EPR_X[0] + 5.0) for zc in (-38.0, -15.0, 8.0)], 4.5, RP_Y0, RP_T)
+    s = holes_y(s, [(EPL_X[0] + 5.0, zc) for zc in (-38.0, -15.0, 8.0)], 4.5, RP_Y0, RP_T)
+    s = slots_y(s, [(EPR_X[0] + 5.0, zc) for zc in (-38.0, -15.0, 8.0)], 4.5, RP_Y0, RP_T)    # the right end slides
     s = holes_z(s, [(x, RP_Y0 + RP_T / 2) for x in (-100.0, -45.0, 10.0, 65.0, 115.0)], 3.3, BASE_TOP + 10.0, 10.0)
     return s
 
@@ -214,10 +245,20 @@ def end_plate(side: str) -> cq.Shape:
     s = box(x0, x1, RP_Y1, BACK_Y - COVER_T, BASE_TOP, COVER_Z)
     if side == "left":
         s = s.cut(cyl(SCREW_D / 2 + 2.0, (x0 - 1, SCREW_Y, SCREW_Z), "x", EP_T + 2))   # screw clearance
+    elif SCREW_EXTRA > 0:
+        s = s.cut(cyl(SCREW_D / 2 + 2.0, (x0 - 1, SCREW_Y, SCREW_Z), "x", EP_T + 2))   # the screw passes through
     else:
         s = s.cut(cyl(BRG["D"] / 2, (x0 - 1, SCREW_Y, SCREW_Z), "x", EP_T + 2))    # the floating bearing's bore
     s = holes_y(s, [((x0 + x1) / 2, zc) for zc in (-38.0, -15.0, 8.0)], 3.3, RP_Y1, 12.0)   # M4 taps from the rail plate
     return s
+
+
+def bearing_block() -> cq.Shape:
+    """MK-42d: the floating bearing's block when the screw is longer than drawn (SCREW_EXTRA > 0)."""
+    x0 = EPR_X[0] + SCREW_EXTRA
+    s = box(x0, x0 + EP_T, SCREW_Y - 20.0, SCREW_Y + 20.0, BASE_TOP, SCREW_Z + 18.0)
+    s = s.cut(cyl(BRG["D"] / 2, (x0 - 1, SCREW_Y, SCREW_Z), "x", EP_T + 2))
+    return holes_z(s, [(x0 + EP_T / 2, SCREW_Y + dy) for dy in (-14.0, 14.0)], 3.3, BASE_TOP + 10.0, 10.0)   # M4 from below
 
 
 def bumpers() -> list[cq.Shape]:
@@ -251,15 +292,15 @@ def bk_spacer() -> cq.Shape:
 
 def screw_x_range():
     """The screw's ends: the Ø8 drive journal's tip (left) and the floating journal's tip (right)."""
-    return EPL_X[0] - BK["L"] - 8.0 - 15.0, EPR_X[0] + 8.0
+    return EPL_X[0] - BK["L"] - 8.0 - 15.0, EPR_X[0] + SCREW_EXTRA + 8.0
 
 
 def screw() -> cq.Shape:
     xl, xr = screw_x_range()
-    thr = cyl(SCREW_D / 2, (EPL_X[0], SCREW_Y, SCREW_Z), "x", EPR_X[0] - EPL_X[0])
+    thr = cyl(SCREW_D / 2, (EPL_X[0], SCREW_Y, SCREW_Z), "x", EPR_X[0] + SCREW_EXTRA - EPL_X[0])
     jb = cyl(JB_D / 2, (EPL_X[0] - BK["L"] - 8.0, SCREW_Y, SCREW_Z), "x", BK["L"] + 8.0)   # bearing seat + locknut
     jd = cyl(J_D / 2, (xl, SCREW_Y, SCREW_Z), "x", 15.0)                                      # drive journal
-    jr = cyl(BRG["d"] / 2, (EPR_X[0], SCREW_Y, SCREW_Z), "x", xr - EPR_X[0])                  # floating journal
+    jr = cyl(BRG["d"] / 2, (EPR_X[0] + SCREW_EXTRA, SCREW_Y, SCREW_Z), "x", 8.0)               # floating journal
     return fuse([thr, jb, jd, jr])
 
 
@@ -269,7 +310,7 @@ def bk_locknut() -> cq.Shape:
 
 
 def bearing() -> cq.Shape:
-    x0 = EPR_X[0] + 0.5
+    x0 = EPR_X[0] + SCREW_EXTRA + 0.5
     r = cyl(BRG["D"] / 2, (x0, SCREW_Y, SCREW_Z), "x", BRG["B"])
     return r.cut(cyl(BRG["d"] / 2, (x0 - 1, SCREW_Y, SCREW_Z), "x", BRG["B"] + 2))
 
@@ -284,6 +325,11 @@ def covers() -> list[tuple[str, cq.Shape]]:
     left = left.cut(cyl(J_D / 2 + 2.0, (BP_X[0] - 1, SCREW_Y, SCREW_Z), "x", 3.0))
     front_l = box(BP_X[0], RP_X[0], RP_Y0, RP_Y0 + COVER_T, BASE_TOP, z1)                         # front, left of the rail plate
     right = box(RP_X[1], RP_X[1] + COVER_T, SCREW_Y - 16.0, SCREW_Y + 16.0, SCREW_Z - 16.0, SCREW_Z + 16.0)  # over the bearing
+    if SCREW_EXTRA > 0:                       # a 304 hood over the screw's extension and the bearing block
+        x1 = EPR_X[0] + SCREW_EXTRA + EP_T + COVER_T + 0.5
+        outer = box(RP_X[1], x1, SCREW_Y - 21.5, SCREW_Y + 21.5, BASE_TOP, SCREW_Z + 19.5)
+        inner = box(RP_X[1] - 1.0, x1 - COVER_T, SCREW_Y - 20.7, SCREW_Y + 20.7, BASE_TOP - 1.0, SCREW_Z + 18.7)
+        right = outer.cut(inner)
     return [("Top cover, front half (MK-49a)", front), ("Top cover, back half and back wall (MK-49b)", back.clean()),
             ("End cover, left, and front closer (MK-49c)", left.fuse(front_l).clean()),
             ("End cap over the floating bearing, right (MK-49d)", right)]
@@ -587,7 +633,7 @@ def vib_cable(hx, bed) -> Part:
 # ---------------------------------------------------------------- assembly -----------------------------------
 def fixed_parts() -> list[Part]:
     out = [Part("Base plate, 1/4 in. 6061 (MK-40)", base_plate(), "alu", "MK-40", "made", material="6061"),
-           Part("Rail plate, 1/2 in. 416 stainless (MK-41)", rail_plate(), "ss", "MK-41", "made", material="416"),
+           Part("Rail plate, 10 mm 416 stainless (MK-41)", rail_plate(), "ss", "MK-41", "made", material="416"),
            Part("End plate, left (MK-42a)", end_plate("left"), "alu", "MK-42", "made", material="6061"),
            Part("End plate, right, with the floating bearing's bore (MK-42b)", end_plate("right"), "alu", "MK-42", "made",
                 material="6061"),
@@ -597,6 +643,11 @@ def fixed_parts() -> list[Part]:
            Part(f"Ball screw {SCREW_OPTION.upper()}, C7, ends machined for {BK['name']}", screw(), "steel", "RB02", "bought")]
     if SPACER > 0:
         out.append(Part(f"{BK['name']} spacer, 6061 (MK-42c)", bk_spacer(), "alu", "MK-42", "made", material="6061"))
+    if SCREW_EXTRA > 0:
+        out[3] = Part("End plate, right, the screw passing through (MK-42b)", end_plate("right"), "alu", "MK-42", "made",
+                      material="6061")
+        out.append(Part("Floating bearing block, 6061 (MK-42d)", bearing_block(), "alu", "MK-42", "made",
+                        material="6061"))
     for i, r in enumerate(rails()):
         out.append(Part(f"MGN12 rail, 214.5 mm ({'lower' if i == 0 else 'upper'})", r, "steel", "RB01", "bought"))
     for b in bumpers():

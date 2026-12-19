@@ -14,6 +14,7 @@ What it does:
   5. The tightest clearances (BRepExtrema) of each module part at the parks.
 
 Run (CadQuery 2.8, after the caches exist):  python fit_check.py [sfu1204]  ->  ../out/fit_check[_sfu1204].md and .json
+A longer screw:  BYU_SCREW_EXTRA=26.5 python fit_check.py  ->  ../out/fit_check_extra26.5.md
 """
 from __future__ import annotations
 
@@ -185,11 +186,14 @@ def walls_and_frame(report: dict):
 def write(report: dict):
     OUT.mkdir(exist_ok=True)
     sfx = "" if B.SCREW_OPTION == "sfu1610" else f"_{B.SCREW_OPTION}"
+    if B.SCREW_EXTRA > 0:
+        sfx += f"_extra{B.SCREW_EXTRA:g}"
     (OUT / f"fit_check{sfx}.json").write_text(json.dumps(report, indent=1))
     L = ["# BYU-built recoater: fit check in FT-1", "",
          f"Written by [`../cad/fit_check.py`](../cad/fit_check.py) from the base branch's FT-1 model (pz +0.5, both beds), "
          f"with the Zaber, its shield and its bracket taken out, and the module of [`../cad/byu_recoater.py`]"
-         f"(../cad/byu_recoater.py) put in. Screw: {B.SCREW_OPTION.upper()}. A clash is a common volume over "
+         f"(../cad/byu_recoater.py) put in. Screw: {B.SCREW_OPTION.upper()}"
+         f"{f', {B.SCREW_EXTRA:g} mm longer than drawn (BYU_SCREW_EXTRA: the bearing block MK-42d)' if B.SCREW_EXTRA else ''}. A clash is a common volume over "
          f"{CLASH_MM3} mm3.", ""]
     for bed in ("t3", "d40"):
         r = report[bed]
