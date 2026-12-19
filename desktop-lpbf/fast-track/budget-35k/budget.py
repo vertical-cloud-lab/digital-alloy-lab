@@ -11,6 +11,9 @@ Inputs (all in the repo):
   digikey-2026-12-17.csv       order rows' prices
   reads-2026-12-17.csv         this run's second pass through the lab Pi rig; rows with a bom_id and use_price=yes
                                (in-stock distributors for parts Digi-Key quotes months out) are laid over last
+  bought.csv                   what has been bought (the seven orders of Dec 18): each purchase's paid price, which
+                               includes its shipping and tax, replaces the rows it covers, and those rows get no
+                               further shipping or tax
 
 Outputs:
   out/plan-rows.csv    every order row and added line: phase (now, later, dropped), source, cost now, cost later
@@ -46,6 +49,7 @@ ADDS = HERE / "adds.csv"
 MCMASTER = HERE / "mcmaster-2026-12-17.csv"
 DIGIKEY = HERE / "digikey-2026-12-17.csv"
 READS = HERE / "reads-2026-12-17.csv"
+BOUGHT = HERE / "bought.csv"  # Sterling's follow-up of Dec 19: the seven FT-1 orders placed on Dec 18
 BYU = HERE / "byu-built.csv"  # Sterling's follow-up of Dec 17 06:35 UTC: BYU-built options, like the screw piston
 
 # Vendors whose pages refused the runner and the Pi (bom-full/README.md, "Blocked"). Their prices stand as read
@@ -53,7 +57,8 @@ BYU = HERE / "byu-built.csv"  # Sterling's follow-up of Dec 17 06:35 UTC: BYU-bu
 BLOCKED = ("mcmaster", "digi-key", "digikey", "mouser", "galco", "newark", "phoenix contact", "wolf automation",
            "albany county")
 
-# Shipping that is known but not in a row's price (order list reads, parts.csv notes).
+# Shipping that is known but not in a row's price (order list reads, parts.csv notes). An entry drops out once its row
+# is bought (the paid price includes the shipping) or leaves the now list (L5b, Dec 19).
 SHIPPING = [
     ("L1", "LTL freight for the laser: the row carries $300 of OCO's $300-600; the other $300 at the high end",
      300.00, "parts.csv L1: $2,099.99 + LTL freight $300-600"),
@@ -131,12 +136,55 @@ def overlay_prices(rows):
     return notes
 
 
+def read_bought():
+    """{plan key: (purchase, role)} from bought.csv. A purchase covers one or more plan rows (bom ids or added lines'
+    ids): the first carries the paid price ('main'), the one named in due_row carries what is due on delivery ('due',
+    an estimate until it's paid), and the rest are inside the paid price ('in', $0)."""
+    idx = {}
+    for b in read(BOUGHT) if BOUGHT.exists() else []:
+        keys = b["covers"].split()
+        for k in keys:
+            idx[k] = (b, "main" if k == keys[0] else ("due" if k == b["due_row"] else "in"))
+    return idx
+
+
+def bought_cost(b, role):
+    return MONEY(b["paid_usd"]) if role == "main" else (MONEY(b["due_on_delivery_usd"]) if role == "due" else 0.0)
+
+
+def day(iso):
+    """'2026-12-18' -> 'Dec 18'."""
+    y, m, d = (int(x) for x in iso.split("-"))
+    return ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"][m - 1] + f" {d}"
+
+
 def load():
     rows = read(ORDER_ROWS)
     live = overlay_prices(rows)
     decisions = read(DECISIONS)
     adds = read(ADDS)
-    return rows, live, decisions, adds
+    bought = read_bought()
+    for a in adds:  # a bought added line carries what was paid (or is due on delivery), not its listing
+        if a["add_id"] in bought:
+            a["listed_usd"] = a["ext_usd"]
+            a["ext_usd"] = f"{bought_cost(*bought[a['add_id']]):.2f}"
+    return rows, live, decisions, adds, bought
+
+
+def mark_bought(row, bought):
+    """Lay a purchase over a plan row: what was paid replaces the row's cost, and it is no longer a later buy."""
+    hit = bought.get(row["bom_id"])
+    if not hit:
+        return
+    b, role = hit
+    when = day(b["bought"])
+    cost = bought_cost(b, role)
+    src = {"main": f"bought {when} ({b['row']}: {usd(cost)} paid, shipping and tax included)",
+           "in": f"bought {when}: inside {b['row']}'s paid price",
+           "due": f"bought {when}: about {usd(cost)} due on delivery (estimate)"}[role]
+    row.update(phase="now", source=src, cost_now=round(cost, 2), cost_later=0.0, cost_if_check_fails=0.0,
+               bought=b["bought"], paid_usd=round(cost, 2) if role == "main" else 0.0,
+               due_usd=round(cost, 2) if role == "due" else 0.0)
 
 
 def decide(rows, decisions):
@@ -157,7 +205,8 @@ def decide(rows, decisions):
                 r["decision"] = hits[0]
 
 
-def plan(rows, adds, live):
+def plan(rows, adds, live, bought=None):
+    bought = bought or {}
     out = []
     for r in rows:
         sec = r["section"][:1]
@@ -170,7 +219,7 @@ def plan(rows, adds, live):
             qty=r["qty_FT-1"], packs=r["packs"], cost_listed=round(MONEY(r["ext_usd"]), 2), cost_base=round(base, 2),
             phase="", source="", cost_now=0.0, cost_later=0.0, cost_if_check_fails=0.0,
             decision=d["key"] if d else "", category=d["category"] if d else "", when=d["when"] if d else "",
-            price_status="")
+            price_status="", bought="", paid_usd=0.0, due_usd=0.0)
         if r["bom_id"] in live:
             row["price_status"] = live[r["bom_id"]]
         elif is_blocked(r["vendor"]):
@@ -212,6 +261,7 @@ def plan(rows, adds, live):
                 row.update(phase="later", source="replaced now; bought later as the upgrade", cost_later=round(base, 2))
         else:
             raise SystemExit(f"unknown action {d['action']!r} for {d['key']}")
+        mark_bought(row, bought)
         out.append(row)
     for a in adds:
         out.append(OrderedDict(
@@ -220,7 +270,8 @@ def plan(rows, adds, live):
             part_number=a["part_number"], qty=a["qty"], packs="", cost_listed=0.0, cost_base=MONEY(a["ext_usd"]),
             phase="now", source=f"buy (in place of {a['replaces']})", cost_now=MONEY(a["ext_usd"]), cost_later=0.0,
             cost_if_check_fails=0.0, decision=a["replaces"], category="substitute", when="",
-            price_status=a["price_basis"], cost_services=0.0))
+            price_status=a["price_basis"], bought="", paid_usd=0.0, due_usd=0.0, cost_services=0.0))
+        mark_bought(out[-1], bought)
     return out
 
 
@@ -236,11 +287,17 @@ def totals(prow, adds):
     now_hw = sum(r["cost_now"] for r in prow)
     later_hw = sum(r["cost_later"] for r in prow)
     contingent = sum(r["cost_if_check_fails"] for r in prow)
-    ship = sum(s[2] for s in SHIPPING)
+    # known shipping counts only for rows still to buy: a bought row's paid price includes its shipping
+    open_ids = {r["order_list_id"] for r in prow
+                if r["kind"] == "order row" and r["phase"] == "now" and r["cost_now"] > 0 and not r["bought"]}
+    ship_rows = [s for s in SHIPPING if s[0] in open_ids]
+    ship = sum(s[2] for s in ship_rows)
+    spent = sum(r["paid_usd"] for r in prow)
+    due = sum(r["due_usd"] for r in prow)
     add_tax = {a["add_id"]: a["taxable"] == "yes" for a in adds}
     taxed = 0.0
     for r in prow:
-        if r["cost_now"] <= 0:
+        if r["cost_now"] <= 0 or r["bought"]:  # what was paid includes its tax; an import fee isn't taxed
             continue
         if r["kind"] == "added line":
             if add_tax.get(r["bom_id"]):
@@ -249,7 +306,7 @@ def totals(prow, adds):
             taxed += r["cost_now"]
     tax = round(TAX * taxed, 2)
     now_total = now_hw + ship + tax
-    tax_all = round(TAX * now_hw, 2)
+    tax_all = round(TAX * (now_hw - spent - due), 2)
     return OrderedDict(
         cap=CAP,
         before_hardware_order_rows=round(listed_before, 2),
@@ -261,6 +318,11 @@ def totals(prow, adds):
         now_sales_tax=tax,
         now_total=round(now_total, 2),
         headroom=round(CAP - now_total, 2),
+        bought_paid=round(spent, 2),
+        bought_due_on_delivery=round(due, 2),
+        left_to_buy_hardware=round(now_hw - spent - due, 2),
+        left_to_buy_total=round(now_total - spent - due, 2),
+        shipping_counted=[s[0] for s in ship_rows],
         now_total_if_tax_on_everything=round(now_hw + ship + tax_all, 2),
         later_hardware=round(later_hw, 2),
         later_if_owned_items_fail_checks=round(contingent, 2),
@@ -332,6 +394,7 @@ def order_now_status(prow, adds):
     adds_by = defaultdict(list)
     for a in adds:
         adds_by[a["order_list_id"]].append(a)
+    ap = {r["bom_id"]: r for r in prow if r["kind"] == "added line"}
     res = []
     for o in on:
         rs = by_id.get(o["id"], [])
@@ -368,12 +431,28 @@ def order_now_status(prow, adds):
             status = "buy now"
         if subs and status.startswith("buy now") and not status.startswith("buy now: added line"):
             status += " + " + "; ".join(sorted({a["item"].split(":")[0][:48] for a in subs}))
+        got = [r for r in rs if r["bought"]] + [ap[a["add_id"]] for a in subs if ap[a["add_id"]]["bought"]]
+        if got:  # bought (Dec 18): what was paid, and what of the row is left
+            paid = sum(r["paid_usd"] for r in got)
+            due = sum(r["due_usd"] for r in got)
+            named = sorted({r["description"].split(":")[0].split(",")[0][:60] for r in got
+                            if r["kind"] == "added line" and r["paid_usd"]})
+            status = (f"bought {day(got[0]['bought'])}" + (": " + "; ".join(named) if named else "")
+                      + f" ({usd(paid)} paid" + (f", about {usd(due)} due on delivery" if due else "") + ")")
+            orig = [r for r in rs if r["source"].startswith("replaced")]
+            if orig:
+                status += ("; the part it replaces waits for later" if any(r["phase"] == "later" for r in orig)
+                           else "; in place of the row's own part")
+            if any(r["phase"] == "now" and r["cost_now"] > 0 and not r["bought"] for r in rs) or any(
+                    not ap[a["add_id"]]["bought"] for a in subs):
+                status += "; the rest still to buy"
         d = next((r for r in rs if r["decision"]), None)
         grp = o["group"] if o["group"] != "dropped" else (subs[0]["group"] if subs else "dropped")
         grp = GROUP_CAP.get(o["id"], grp)
         res.append(OrderedDict(
             id=o["id"], item=o["item"], group_dec16=o["group"], group_cap=grp, via=o["via"], approve_by=o["approve_by"],
             price_dec16=o["price_today_usd"], cost_order_rows=round(base, 2), status=status,
+            bought=got[0]["bought"] if got else "", paid_usd=round(sum(r["paid_usd"] for r in got), 2),
             cost_now=round(now, 2), cost_later=round(later, 2),
             substitute="; ".join(f"{a['add_id']} {a['item'][:60]} ({usd(MONEY(a['ext_usd']), True)})" for a in subs),
             when=d["when"] if d else ""))
@@ -663,9 +742,9 @@ def replace_block(text, name, body):
 def compute():
     """Everything the plan needs, with nothing written: (plan rows, totals, cuts, grouped cuts, areas, order list, adds,
     decisions). bom-full/check.py calls this for its cap check."""
-    rows, live, decisions, adds = load()
+    rows, live, decisions, adds, bought = load()
     decide(rows, decisions)
-    prow = plan(rows, adds, live)
+    prow = plan(rows, adds, live, bought)
     t = totals(prow, adds)
     cs = cuts(prow, decisions, adds)
     gc = group_cuts(cs, decisions)
