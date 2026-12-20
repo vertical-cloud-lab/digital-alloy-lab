@@ -8,8 +8,10 @@
 > to 114 per seed, all 23 seeds), so a run is a deterministic function of its seed and resuming
 > one from its log gives the run that died. The 23 seeds are resumed again from ORC's home
 > (16576486, from 06:52 UTC on Dec 20), with `step3 --quota-safe`, which waits out a full quota
-> instead of dying ([The reruns](#the-reruns-2026-12-17-to-12-20)). Until they finish, the
-> budget of 24 covers the 25 seeds that finished, and the numbers below stand. The probe (32
+> instead of dying ([The reruns](#the-reruns-2026-12-17-to-12-20)). By 10:00 UTC they had
+> repeated 4,956 logged steps, every one as logged, and they should end between about 13:10 UTC
+> on Dec 20 and 11:00 on Dec 21. Until they finish, the budget of 24 covers the 25 seeds that
+> finished, and the numbers below stand. The probe (32
 > fantasies, or 1025 inner points, instead of 8 and 257) changed pKGFN's choices from about the
 > second step on, but not its regret over the 0.7 to 3.5 full evaluations it reached, and no arm
 > atomized a powder. A 48-seed array of it isn't worth its cost
@@ -1158,14 +1160,28 @@ through `QuotaSafeStream`, which keeps the bytes a write refuses (EDQUOT or ENOS
 ahead of the next write, and the result file is tried again every 10 minutes. Nothing the run
 computes changes: two tests check it, and a smoke run on the runner repeated seed 0's first 2
 logged steps exactly and searched a third that matches its log. All 23 tasks started at 06:52 UTC
-on Dec 20, and by 09:12 they had repeated 155 to 190 steps each, every one matching its log. In
-16494800's repeated steps, a repeated step's NUTS refit took as long as the logged one, and its
-knowledge gradient 34% as long for CALPHAD and 18% for single tracks (medians past step 60); the
-new runs are 1.0 to 1.6 times slower than those medians predict. At their pace, repeating a log
-takes 4 to 11 h, and the remaining 0 to 7.5 full evaluations, at each log's last 50 steps' pace,
-0 to 13 h more. So the seeds should end between about 13:00 UTC on Dec 20 and 02:30 on Dec 21
-(median about 18:00). To bring them in and redo the analysis, which puts each finished resumed
-run in place of its seed's log:
+on Dec 20. By 10:00 they had repeated 192 to 244 of their logs' 261 to 381 steps, every one
+matching its log: `summary.json`'s `reruns_match_died_logs` (`resumed_home_logs`) compares the
+4,956 steps in the logs fetched then, an interim fetch in
+[`results_pkgfn/resume/`](results_pkgfn/resume/) (73 files). Peak memory was 6.3 to 8.4 GiB of
+the 96 GB. A repeated step's NUTS refit takes 0.94 times as long as the logged one (median over
+each seed's last 40 steps), and its knowledge gradient 8 to 33% as long, depending on the groups
+a seed chose (last 30 steps); with the steps' bookkeeping, a repeated step takes 1.27 to 1.34
+times its acquisition and refit. So repeating a log takes 4 to 11 h. The remaining 0 to 7.5 full
+evaluations (1 to 131 steps) take 0.1 to 21 h more, at the pace of each log's last 30 steps or
+that pace's trend over its last 60, with the bookkeeping of the 25 finished seeds (their total
+time was 1.06 to 1.10 times the acquisitions and refits in their history's `wall`). So the seeds
+should end between about 13:10 UTC on Dec 20 (seed 38) and 07:00 to 11:00 on Dec 21 (seed 2),
+with the median at about 19:00. An estimate written at 09:12 (02:30 on Dec 21 at the latest)
+took each log's last 50 steps' pace with no trend and no bookkeeping.
+
+A resumed run's 48 h cap counts from the resume, while 16444610's counted from that run's start.
+Neither binds: the slowest seed should end at most about 28 h after the resume, and 41 h after
+16444610's start, counting the logged steps' time. Each result can be checked: for a repeated
+step, the history's `wall` adds up the logged times.
+
+To bring the runs in and redo the analysis, which puts each finished resumed run in place of its
+seed's log:
 
 ```bash
 RUN_REMOTE=dal_hpc/runs/468-50334269302 DEST=benchmarks/partial_kgfn/orc/results_pkgfn/resume \
@@ -1706,7 +1722,19 @@ being written, a code-only snapshot of `25092723` (`benchmarks/` without its dat
 files), and copies of committed files (the 23 died logs in `replay/`, their initial fits and
 `optimum.json`, the environment lock; all checked against the repo's sha256 on Dec 20). Its runs
 come in with `DEST=benchmarks/partial_kgfn/orc/results_pkgfn/resume` once they end
-([The reruns](#the-reruns-2026-12-17-to-12-20)).
+([The reruns](#the-reruns-2026-12-17-to-12-20)). An interim fetch at 10:01 UTC on Dec 20, while
+all 23 were running, is in [`results_pkgfn/resume/`](results_pkgfn/resume/): 73 files, every
+sha256 matched, none naming the ORC user, home or user ID. The logs are as they were then (ORC's
+keep growing until the runs end), and the Slurm outputs are empty until a task ends
+([`data_table.py`](data_table.py) `results_pkgfn/resume`):
+
+| folder on ORC (`~/dal_hpc/runs/468-50334269302/`) | files | size | sha256 digest (first 16 hex) | copies |
+|---|---|---|---|---|
+| `env` | 2 | 0.00 MB | `7e570a4d1be04375` | ORC; repo (this branch) |
+| `out` | 1 | 0.00 MB | `4644522f75bdb228` | ORC; repo (this branch) |
+| `out/pk_lpbf` | 47 | 0.94 MB | `50a20358610599f4` | ORC (23 logs still growing); repo (this branch; the 23 initial fits and `optimum.json` as the committed files they were copied from) |
+| `out/slurm` | 23 | 0.00 MB | `8af3689fe521d215` | ORC; repo (this branch; empty while running) |
+| **total** | 73 | 0.9 MB | `MANIFEST.csv` sha256 `2c473891bb978c46` (0.02 MB) | the runs' results, provenance records and the logs past 10:01 are only on ORC until they end |
 
 ### Zenodo
 
@@ -1717,7 +1745,7 @@ folder of this branch packed by `scripts/orc_bundle.sh`: `results/` (this run, 6
 `../results/mcmc_batch/` (419 files, with the hosted `sample_around_best` check since
 2026-12-15), `results_followup/` (the third session, 4898 files, added 2026-12-15) and
 `results_pkgfn/` (issue 464's session and its follow-ups, added 2026-12-16 as
-`issue464-orc-pkgfn-lpbf.tar` with 896 files, 1426 on 2026-12-20; the first four are unchanged,
+`issue464-orc-pkgfn-lpbf.tar` with 896 files, 1499 on 2026-12-20; the first four are unchanged,
 same bytes).
 `MANIFEST.csv` gives each tar's sha256 (built twice, from a clean worktree and from a working
 tree, with identical bytes); `REVIEW.json` is the check against byu-vcl
@@ -1744,8 +1772,9 @@ version; cite that one. The redaction gate passed in both runs that published it
   `sample_around_best` check. The first two bundles are unchanged (same bytes), and the record's
   `MANIFEST.csv` matches [`zenodo/MANIFEST.csv`](zenodo/MANIFEST.csv).
 - **Version 3** (prepared 2026-12-20, for `orc-data.yml` to publish): adds issue 464's bundle,
-  `issue464-orc-pkgfn-lpbf.tar` (`results_pkgfn/`, 1426 files): the session's 3 h 10 min arrays,
+  `issue464-orc-pkgfn-lpbf.tar` (`results_pkgfn/`, 1499 files): the session's 3 h 10 min arrays,
   the full-budget arrays ((d) on all 48 seeds, (a) on 25, the 23 others read from their logs),
-  and the follow-ups' reruns, replay and thread checks, probe and sacct records. The other four
-  bundles are unchanged (same bytes). The lab's redaction gate passed on these exact tars in a
-  local run. The 23 resumed (a) runs (16576486) are for a later version.
+  the follow-ups' reruns, replay and thread checks, probe and sacct records, and the logs of the
+  23 resumed (a) runs (16576486) as they were at 10:01 UTC on Dec 20, while those runs were still
+  going. The other four bundles are unchanged (same bytes). The lab's redaction gate passed on
+  these exact tars in a local run. The resumed runs' results are for a later version.

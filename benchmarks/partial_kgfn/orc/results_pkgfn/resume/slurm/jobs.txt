@@ -1,0 +1,1 @@
+2026-12-20T06:52:39Z 16576486 pKGFN (a) long, the 23 seeds of 16444610 that died at the home file quota, resumed from their logs at 25092723 (tag _long4, --quota-safe; 16494800 and 16494002 died at the /nobackup file quota), 96G, 48 h cap

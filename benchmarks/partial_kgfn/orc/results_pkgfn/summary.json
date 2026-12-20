@@ -47,6 +47,12 @@
    "identical": 23,
    "first_diff_min": null,
    "steps_compared": 2686
+  },
+  "resumed_home_logs": {
+   "n": 23,
+   "identical": 23,
+   "first_diff_min": null,
+   "steps_compared": 4956
   }
  },
  "step0_equals_eifn": {
