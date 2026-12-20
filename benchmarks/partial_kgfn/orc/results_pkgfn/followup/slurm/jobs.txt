@@ -4,3 +4,5 @@
 2026-12-17T22:41:17Z 16494112 KG fidelity probe, pKGFN (a), f32_i1025: --fantasies 32 --grid 512 --inner-local 512, chunk 8, seeds 0,3,6,7, 192G, 3 h cap
 2026-12-17T23:14:11Z 16494676 replay check: seed 0 of the long (a) array, its log cut to 5 steps, at f7dbcc5b (8 steps), 32G
 2026-12-17T23:20:53Z 16494800 pKGFN (a) long, the 23 seeds of 16444610 that died at the home file quota, resumed from their logs at f7dbcc5b (--replay-log replay/, tag _long3; the replay check 16494676 matched seed 0 field for field), 64 GB, 48 h cap
+2026-12-17T23:26:37Z 16495553 thread check: the f32 probe (32 fantasies, 257 inner points, chunk 8), seed 0, 6 steps, 8 threads, 96G
+2026-12-17T23:26:37Z 16495554 thread check: the f32 probe (32 fantasies, 257 inner points, chunk 8), seed 0, 6 steps, 16 threads, 96G

@@ -16,3 +16,32 @@
   lpbf pkgfn seed 18 step 16: energy (kg/cost 6.52e-06), cost 17624, regret rec 0.0155 refined 0.0211, acq 101.3 s, fit 16.7 s
   lpbf pkgfn seed 18 step 17: calphad (kg/cost 4.69e-05), cost 17625, regret rec 0.0155 refined 0.0406, acq 108.3 s, fit 15.9 s
   lpbf pkgfn seed 18 step 18: calphad (kg/cost 0.000122), cost 17626, regret rec 0.0155 refined 0.0339, acq 110.5 s, fit 16.0 s
+  lpbf pkgfn seed 18 step 19: calphad (kg/cost 1.64e-05), cost 17627, regret rec 0.0155 refined 0.0374, acq 108.8 s, fit 16.1 s
+  lpbf pkgfn seed 18 step 20: calphad (kg/cost 3.91e-05), cost 17628, regret rec 0.0155 refined 0.0350, acq 114.4 s, fit 17.8 s
+  lpbf pkgfn seed 18 step 21: calphad (kg/cost 1.27e-05), cost 17629, regret rec 0.0155 refined 0.0352, acq 116.0 s, fit 16.2 s
+  lpbf pkgfn seed 18 step 22: calphad (kg/cost 1.4e-05), cost 17630, regret rec 0.0155 refined 0.0349, acq 115.4 s, fit 16.3 s
+  lpbf pkgfn seed 18 step 23: calphad (kg/cost 4.07e-05), cost 17631, regret rec 0.0155 refined 0.0380, acq 117.2 s, fit 15.7 s
+  lpbf pkgfn seed 18 step 24: calphad (kg/cost 1.02e-05), cost 17632, regret rec 0.0155 refined 0.0335, acq 120.0 s, fit 17.0 s
+  lpbf pkgfn seed 18 step 25: energy (kg/cost 2.19e-06), cost 17732, regret rec 0.0156 refined 0.0140, acq 119.5 s, fit 16.9 s
+  lpbf pkgfn seed 18 step 26: energy (kg/cost 5.89e-06), cost 17832, regret rec 0.0155 refined 0.0146, acq 124.3 s, fit 16.4 s
+  lpbf pkgfn seed 18 step 27: energy (kg/cost 4.67e-06), cost 17932, regret rec 0.0237 refined 0.0248, acq 134.1 s, fit 18.2 s
+  lpbf pkgfn seed 18 step 28: energy (kg/cost 1.91e-05), cost 18032, regret rec 0.0156 refined 0.0103, acq 135.7 s, fit 16.6 s
+  lpbf pkgfn seed 18 step 29: calphad (kg/cost 6.78e-06), cost 18033, regret rec 0.0156 refined 0.0103, acq 139.0 s, fit 16.9 s
+  lpbf pkgfn seed 18 step 30: energy (kg/cost 1.07e-05), cost 18133, regret rec 0.0156 refined 0.0072, acq 140.5 s, fit 15.0 s
+  lpbf pkgfn seed 18 step 31: scan (kg/cost 5.83e-06), cost 18233, regret rec 0.0156 refined 0.0070, acq 139.9 s, fit 7.9 s
+  lpbf pkgfn seed 18 step 32: energy (kg/cost 4.37e-06), cost 18333, regret rec 0.0156 refined 0.0199, acq 142.1 s, fit 17.6 s
+  lpbf pkgfn seed 18 step 33: scan (kg/cost 1.47e-06), cost 18433, regret rec 0.0156 refined 0.0199, acq 144.4 s, fit 8.4 s
+  lpbf pkgfn seed 18 step 34: calphad (kg/cost 2.26e-05), cost 18434, regret rec 0.0156 refined 0.0224, acq 146.1 s, fit 18.4 s
+  lpbf pkgfn seed 18 step 35: energy (kg/cost 6.69e-06), cost 18534, regret rec 0.0156 refined 0.0090, acq 146.6 s, fit 17.5 s
+  lpbf pkgfn seed 18 step 36: energy (kg/cost 4.44e-06), cost 18634, regret rec 0.0156 refined 0.0088, acq 149.1 s, fit 18.2 s
+  lpbf pkgfn seed 18 step 37: energy (kg/cost 2.43e-06), cost 18734, regret rec 0.0156 refined 0.0034, acq 151.1 s, fit 18.6 s
+  lpbf pkgfn seed 18 step 38: energy (kg/cost 3.21e-06), cost 18834, regret rec 0.0156 refined 0.0030, acq 155.8 s, fit 21.1 s
+  lpbf pkgfn seed 18 step 39: scan (kg/cost 9.16e-07), cost 18934, regret rec 0.0156 refined 0.0025, acq 158.0 s, fit 7.7 s
+  lpbf pkgfn seed 18 step 40: energy (kg/cost 1.67e-06), cost 19034, regret rec 0.0156 refined 0.0059, acq 160.2 s, fit 15.5 s
+  lpbf pkgfn seed 18 step 41: calphad (kg/cost 2.84e-05), cost 19035, regret rec 0.0156 refined 0.0057, acq 160.8 s, fit 17.9 s
+  lpbf pkgfn seed 18 step 42: calphad (kg/cost 3.32e-06), cost 19036, regret rec 0.0156 refined 0.0055, acq 163.3 s, fit 18.1 s
+  lpbf pkgfn seed 18 step 43: calphad (kg/cost 3.82e-06), cost 19037, regret rec 0.0156 refined 0.0054, acq 163.0 s, fit 17.3 s
+  lpbf pkgfn seed 18 step 44: calphad (kg/cost 2.78e-05), cost 19038, regret rec 0.0156 refined 0.0053, acq 163.8 s, fit 17.8 s
+  lpbf pkgfn seed 18 step 45: energy (kg/cost 2.08e-06), cost 19138, regret rec 0.0156 refined 0.0025, acq 163.6 s, fit 18.0 s
+  lpbf pkgfn seed 18 step 46: calphad (kg/cost 4.82e-06), cost 19139, regret rec 0.0156 refined 0.0028, acq 168.9 s, fit 17.3 s
+  lpbf pkgfn seed 18 step 47: calphad (kg/cost 8.26e-07), cost 19140, regret rec 0.0156 refined 0.0025, acq 166.3 s, fit 17.1 s
