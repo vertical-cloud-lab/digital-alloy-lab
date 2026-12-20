@@ -951,9 +951,9 @@ Still open:
   died at about 00:43 UTC on 2026-12-18, when ORC's `/nobackup` reached its own file quota. The
   comparison at 24 covers the 25 that finished, which are the easier seeds for every arm.
   Settled by 16576486, which resumes the 23 seeds from their logs, from ORC's home and with
-  `step3 --quota-safe`. It started at 06:52 UTC on 2026-12-20; by 10:00 it had repeated 4,956
-  logged steps, every one as logged, and its seeds should end between about 13:10 that day and
-  11:00 UTC on 2026-12-21. `orc/fetch_pkgfn.sh` (with the `RUN_REMOTE`
+  `step3 --quota-safe`. It started at 06:52 UTC on 2026-12-20; by 11:45 it had repeated 6,497
+  logged steps, every one as logged (seeds 5 and 36 their whole logs), and its seeds should end
+  between about 13:15 that day and 10:00 UTC on 2026-12-21. `orc/fetch_pkgfn.sh` (with the `RUN_REMOTE`
   and `DEST` of
   [`orc/RESULTS.md`](orc/RESULTS.md#the-reruns-2026-12-17-to-12-20)) and `orc/pkgfn_analyze.py`
   bring them in.
