@@ -952,7 +952,7 @@ Still open:
   comparison at 24 covers the 25 that finished, which are the easier seeds for every arm.
   Settled by 16576486, which resumes the 23 seeds from their logs, from ORC's home and with
   `step3 --quota-safe`. It started at 06:52 UTC on 2026-12-20, and its seeds should end between
-  about 12:00 that day and 02:00 UTC on 2026-12-21. `orc/fetch_pkgfn.sh` (with the `RUN_REMOTE`
+  about 13:00 that day and 02:30 UTC on 2026-12-21. `orc/fetch_pkgfn.sh` (with the `RUN_REMOTE`
   and `DEST` of
   [`orc/RESULTS.md`](orc/RESULTS.md#the-reruns-2026-12-17-to-12-20)) and `orc/pkgfn_analyze.py`
   bring them in.

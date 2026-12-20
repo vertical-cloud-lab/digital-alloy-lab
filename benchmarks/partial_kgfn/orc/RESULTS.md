@@ -1158,12 +1158,14 @@ through `QuotaSafeStream`, which keeps the bytes a write refuses (EDQUOT or ENOS
 ahead of the next write, and the result file is tried again every 10 minutes. Nothing the run
 computes changes: two tests check it, and a smoke run on the runner repeated seed 0's first 2
 logged steps exactly and searched a third that matches its log. All 23 tasks started at 06:52 UTC
-on Dec 20. From 16494800's repeated steps, a repeated step's NUTS refit takes as long as the
-logged one, and its knowledge gradient 34% as long for CALPHAD and 18% for single tracks (medians
-past step 60). So repeating a log takes 4.8 to 6.8 h, and the remaining 0 to 7.5 full
-evaluations, at each log's last 50 steps' pace, 0 to 13 h more: 5 to 19 h in all (median 9),
-which puts the seeds' ends between about 12:00 UTC on Dec 20 and 02:00 on Dec 21. To bring them
-in and redo the analysis, which puts each finished resumed run in place of its seed's log:
+on Dec 20, and by 09:12 they had repeated 155 to 190 steps each, every one matching its log. In
+16494800's repeated steps, a repeated step's NUTS refit took as long as the logged one, and its
+knowledge gradient 34% as long for CALPHAD and 18% for single tracks (medians past step 60); the
+new runs are 1.0 to 1.6 times slower than those medians predict. At their pace, repeating a log
+takes 4 to 11 h, and the remaining 0 to 7.5 full evaluations, at each log's last 50 steps' pace,
+0 to 13 h more. So the seeds should end between about 13:00 UTC on Dec 20 and 02:30 on Dec 21
+(median about 18:00). To bring them in and redo the analysis, which puts each finished resumed
+run in place of its seed's log:
 
 ```bash
 RUN_REMOTE=dal_hpc/runs/468-50334269302 DEST=benchmarks/partial_kgfn/orc/results_pkgfn/resume \
