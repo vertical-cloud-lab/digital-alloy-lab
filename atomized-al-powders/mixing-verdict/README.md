@@ -25,7 +25,7 @@ The data show neither that the charge mixed nor that it failed to. Section 0's "
   - Either way, surface EDS on loose powder can't settle this.
 - **Failure to mix is plausible, but not shown.**
   - On Sep 30, AMAZEMET's trainer overheated the first mixed charge (AlSi10Mg powder in a 6063 cup) to homogenize it.
-    He still saw "some leftover" with "a visibly thicker layer of oxide", and poured to "see what will stay".
+    The trainer still saw "some leftover" with "a visibly thicker layer of oxide", and poured to "see what will stay".
   - On Oct 2 the operators saw what "looks like the powder might be clumped up again" before deciding "I think it's
     mixing".
   - In the literature, briquetted Al swarf melted by induction under argon, with ultrasonic treatment, recovers 90–95 %
