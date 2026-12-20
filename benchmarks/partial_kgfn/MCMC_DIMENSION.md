@@ -927,7 +927,7 @@ Answered by issue 464's ORC sessions (2026-12-16, 2026-12-17 and 2026-12-20;
   yes; its regret, no. A probe reran pKGFN (a) from the same state as the full-budget runs with
   32 fantasies (8 seeds), 1025 inner points (8 seeds) or both (4 seeds), instead of 8 and 257
   ([`orc/RESULTS.md`](orc/RESULTS.md#a-higher-fidelity-knowledge-gradient-the-probe-2026-12-17)).
-  Its tasks died after about 2 h at ORC's `/nobackup` file quota, so it covers 1 to 3.5 full
+  Its tasks died after about 2 h at ORC's `/nobackup` file quota, so it covers 0.7 to 3.5 full
   evaluations. More fidelity changed which near-tied candidate won from about the second step,
   but not the group: neither arm atomized a powder, and the mix of CALPHAD and single-track steps
   stayed the same. The refined regret's mean paired difference changed sign from one budget to
@@ -936,7 +936,7 @@ Answered by issue 464's ORC sessions (2026-12-16, 2026-12-17 and 2026-12-20;
   times as long (10.6 times with both). A 48-seed array would need 8 threads, chunk 2 and 128 GB
   per task for 20 to 50 h (8,000 to 19,000 core-hours). It would resolve only effects of about
   0.1 to 0.2 in log10 regret, and nothing here points to one, so it isn't worth running: the
-  question that matters, why pKGFN never pays for an atomization, is about the one-step rule,
+  question that matters, why pKGFN rarely pays for an atomization, is about the one-step rule,
   not Monte Carlo error.
 - **Is a pKGFN run resumed from its log the run that died?** Yes. A run is a deterministic
   function of its seed and settings on ORC's zen3 nodes. The 23 died (a) seeds, run again from

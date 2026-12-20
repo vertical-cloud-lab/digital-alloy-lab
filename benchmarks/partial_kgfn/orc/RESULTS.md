@@ -11,7 +11,7 @@
 > instead of dying ([The reruns](#the-reruns-2026-12-17-to-12-20)). Until they finish, the
 > budget of 24 covers the 25 seeds that finished, and the numbers below stand. The probe (32
 > fantasies, or 1025 inner points, instead of 8 and 257) changed pKGFN's choices from about the
-> second step on, but not its regret over the 1 to 3.5 full evaluations it reached, and no arm
+> second step on, but not its regret over the 0.7 to 3.5 full evaluations it reached, and no arm
 > atomized a powder. A 48-seed array of it isn't worth its cost
 > ([The probe](#a-higher-fidelity-knowledge-gradient-the-probe-2026-12-17)).
 
@@ -1208,8 +1208,9 @@ threads. Peak memory is sacct's, after 2 h.)
   next, the seeds split about evenly (f32 refined at 1: 4 better, 4 worse), and the per-seed
   differences spread widely (standard deviation 0.3 to 0.8 refined, 0.16 to 0.32 by C's rule).
 - **Groups.** The mix stays the same: f32 chose 159 CALPHAD and 177 single-track steps (the base
-  runs over the same cost: 110 and 167), i1025 134 and 187 (143 and 202). No arm chose the powder
-  group, so pKGFN's not atomizing is not a matter of the knowledge gradient's fidelity.
+  runs over the same cost: 110 and 167), i1025 134 and 187 (143 and 202). Neither the probe nor
+  the base runs chose the powder group over this budget, so pKGFN's not atomizing early is not a
+  matter of the knowledge gradient's fidelity.
 - **Threads.** On f32's seed 0 (16495553 and 16495554, 6 steps), 8 threads cut the acquisition
   from 89–97 s to 42–45 s a step (2.2 times), and 16 threads to 38–41 s (2.4 times). Peak memory
   was 4.4 GB after 6 steps with either.
@@ -1230,8 +1231,8 @@ with 2 seeds to 100 steps (sacct's MaxRSS and elapsed).
 choices but not the regret or the group mix. With the per-seed spread seen here, 48 seeds would
 resolve a mean difference of about 0.1 to 0.2 in log10 regret (two standard errors), so the
 array could only rule out an effect a little smaller than pKGFN's lead over EIFN at 16 (−0.22 to
-−0.28), and nothing here points to one. And the question that matters for the lab, why pKGFN never
-pays for an atomization, is not about Monte Carlo error: a one-step knowledge gradient per unit
+−0.28), and nothing here points to one. And the question that matters for the lab, why pKGFN
+rarely pays for an atomization, is not about Monte Carlo error: a one-step knowledge gradient per unit
 cost doesn't credit a $300 powder whose payoff comes only through later single tracks and
 tensile tests. A non-myopic or budget-aware acquisition tests that directly and is the better use
 of an array.
