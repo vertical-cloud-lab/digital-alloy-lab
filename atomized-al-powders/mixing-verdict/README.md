@@ -82,6 +82,25 @@ The transcripts and notes come from byu-vcl's `atomizer-training/` at
 - **No full-resolution frames of the Oct 2 melt.** I tried to fetch a full-resolution copy of the pour to look at the
   melt surface. YouTube asked the client to sign in to prove it isn't a bot, even through the CubXL Pi, and I didn't
   work around that check. byu-vcl's saved keyframes are 320×180, too small to show the melt.
+  - **A headed browser gets the same check (Dec 20).** A later run opened part 2 at 23:30 in headed Chrome on the
+    CLAUDE.md rig: a virtual display, with the browser's traffic leaving through the CubXL Pi (AS6510, Brigham Young
+    University). Before anything played, YouTube's own player showed "Sign in to confirm you're not a bot"
+    (`youtube_probe.py`; screenshot below). The run stopped there. Passing this check takes a Google sign-in, so
+    clicking or moving the mouse like a person would not get past it, and CLAUDE.md's rule on bot checks rules out
+    trying.
+  - **No copy is left where the runner can read it.** On the lab Pis this repo reaches, byu-vcl's download folder
+    (`~/atomizer-dl/`, room camera Pi) is empty, and the atomizer footage on the CubXL Pi is from Oct 8, 20 and 21 only.
+    No file on those Pis is named for the Oct 2 or Sep 30 videos. The Box copy of Ronnie's SEM folder (454 files) has
+    no video.
+  - **What would work:** the original recording of part 2 in a Box folder with a public share link, as with the SEM
+    copy. A channel owner can also download it from YouTube Studio (Content, then ⋮, then Download). The runner reads
+    Box directly and would cut full-resolution frames of 23:30–27:30 with ffmpeg. The original is also sharper than
+    anything YouTube serves.
+
+![YouTube's sign-in check in headed Chrome, Dec 20](../figures/youtube_signin_wall_2026-12-20.jpg)
+
+*Part 2 of the Oct 2 run in the rig's headed Chrome, Dec 20 at 02:43 UTC, cropped to the player (the sidebar of
+recommended videos is cut off). Nothing played: the video element never loaded (0×0 px, no qualities offered).*
 
 **The powder-doser pass** read all 2,994 issue, PR and review records:
 
