@@ -1216,9 +1216,9 @@ threads. Peak memory is sacct's, after 2 h.)
 the 25 seeds that finished, and the other 23 need about 25 to 32 h. Late steps are mostly
 acquisition: base seed 0's last 50 steps took a median 301 s of acquisition and 30 s of NUTS
 refits. With 8 threads, f32's or i1025's acquisition would be about 1.6 times the base run's
-(3.6 / 2.2), so the runs would take about 1.5 times as long, roughly 20 to 50 h. That is inside
+(3.6 / 2.2), so the runs would take about 1.6 times as long, roughly 20 to 50 h. That is inside
 m12's 3-day limit, with a 72 h cap. f32's peak grew by about 0.29 GiB a step at chunk 8 (seed 0:
-4.4 GB after 6 steps, 15.9 GiB after 46), which extrapolates to 75 to 110 GiB at the base runs'
+4.4 GB after 6 steps, 15.9 GiB after 46), which extrapolates to 80 to 115 GiB at the base runs'
 260 to 380 steps; chunk 2 cuts the knowledge-gradient step's peak 3.5 times with the same choices.
 So each task would need 8 CPUs, chunk 2 and 128 GB (or chunk 8 and 256 GB) and a 72 h cap: 384
 cores and 6 to 12 TB of memory for one to two days, 8,000 to 19,000 core-hours. Size it first
