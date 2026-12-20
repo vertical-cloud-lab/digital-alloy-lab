@@ -14,9 +14,9 @@ conditioned fantasy models at 48 seeds (2026-12-13); and the open questions thos
 nodes, more NUTS draws, and `sample_around_best` at 48 seeds
 ([below](#the-open-questions-on-orc-third-session-2026-12-15)). A fourth session (2026-12-16,
 [issue 464](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/464)) built pKGFN for
-the lab's LPBF network and ran it against EIFN at equal cost, and a follow-up (2026-12-17) brought
-in the runs over the full budget ([recommendation 9](#recommendation), [open
-questions](#open-questions)).
+the lab's LPBF network and ran it against EIFN at equal cost, a follow-up (2026-12-17) brought
+in the runs over the full budget, and a third (2026-12-20) tested a higher-fidelity knowledge
+gradient ([recommendation 9](#recommendation), [open questions](#open-questions)).
 [`orc/RESULTS.md`](orc/RESULTS.md)
 has the ORC runs in full: every table, the diagnostics, the Slurm jobs and the data. The BoTorch internals
 behind this note, with line citations at `v0.17.2`, are in
@@ -116,7 +116,9 @@ atomization cost; issue 464), and [`orc/`](orc/) (the ORC jobs and their analysi
    gain comes from single tracks and pads on the design powders. 99% of the compositions pKGFN
    screens stop at CALPHAD, because a $1 screen's one-step knowledge gradient per dollar never
    pays for a $300 atomization. Screening compositions in stages would need a multi-step or
-   budget-aware rule.
+   budget-aware rule. Keep the knowledge gradient's 8 fantasies and 257 inner points: 32
+   fantasies or 1025 inner points changed which near-tied candidate won but not the regret or the
+   groups chosen, at 3.5 times the acquisition time (a probe on 8 seeds).
 
 ## Using it
 
@@ -895,7 +897,7 @@ Answered by the third ORC session (2026-12-15; [above](#the-open-questions-on-or
 - **Can `sample_around_best` replace `greedy_batch_local_starts`?** Yes: at 48 seeds it is better
   at q = 1 and 2 and level at q = 4 to 24, at 1.2 to 1.5 times the compute.
 
-Answered by issue 464's ORC sessions (2026-12-16 and 2026-12-17;
+Answered by issue 464's ORC sessions (2026-12-16, 2026-12-17 and 2026-12-20;
 [`orc/RESULTS.md`](orc/RESULTS.md#issue-464-2026-12-16-pkgfn-on-the-labs-lpbf-network)):
 
 - **Do partial evaluations pay off on the lab's network?** Yes, at every budget, most at about
@@ -921,20 +923,42 @@ Answered by issue 464's ORC sessions (2026-12-16 and 2026-12-17;
 - **How far does a pKGFN step's peak memory grow?** With `--chunk 2` and the allocator settings,
   the full-budget (a) runs peaked at 9.7 to 16.0 GiB (8.9 to 20.4 GiB by Slurm's count), so 32
   GB was enough; (d) peaked at 4.0 to 10.6 GiB.
+- **Does a higher-fidelity knowledge gradient change pKGFN's choices or regret?** Its choices,
+  yes; its regret, no. A probe reran pKGFN (a) from the same state as the full-budget runs with
+  32 fantasies (8 seeds), 1025 inner points (8 seeds) or both (4 seeds), instead of 8 and 257
+  ([`orc/RESULTS.md`](orc/RESULTS.md#a-higher-fidelity-knowledge-gradient-the-probe-2026-12-17)).
+  Its tasks died after about 2 h at ORC's `/nobackup` file quota, so it covers 1 to 3.5 full
+  evaluations. More fidelity changed which near-tied candidate won from about the second step,
+  but not the group: neither arm atomized a powder, and the mix of CALPHAD and single-track steps
+  stayed the same. The refined regret's mean paired difference changed sign from one budget to
+  the next (32 fantasies: +0.08, +0.29 and -0.14 at 1, 1.5 and 2 full evaluations; 1025 inner
+  points: -0.19, +0.01 and -0.01), and the seeds split about evenly. The acquisition took 3.5
+  times as long (10.6 times with both). A 48-seed array would need 8 threads, chunk 2 and 128 GB
+  per task for 20 to 50 h (8,000 to 19,000 core-hours). It would resolve only effects of about
+  0.1 to 0.2 in log10 regret, and nothing here points to one, so it isn't worth running: the
+  question that matters, why pKGFN never pays for an atomization, is about the one-step rule,
+  not Monte Carlo error.
+- **Is a pKGFN run resumed from its log the run that died?** Yes. A run is a deterministic
+  function of its seed and settings on ORC's zen3 nodes. The 23 died (a) seeds, run again from
+  the start, repeated their died logs exactly for all 2,215 steps they made (83 to 114 each)
+  before they too died at the `/nobackup` quota, and a resumed run checks every repeated step
+  against its log.
 
 Still open:
 
 - **The last 8 full evaluations on all 48 (a) seeds.** 23 of the 48 long (a) runs died at about
-  20 h, after 16.5 to 24 full evaluations, when ORC's home reached its file quota. The comparison
-  at 24 covers the 25 that finished, which are the easier seeds for every arm. Settled by their
-  reruns (16494002, started 2026-12-17 22:36 UTC, about 25 to 32 h). `orc/fetch_pkgfn.sh` (with
-  the `RUN_REMOTE` and `DEST` of `orc/RESULTS.md`) and `orc/pkgfn_analyze.py` bring them in.
+  20 h, after 16.5 to 24 full evaluations, when ORC's home reached its file quota. Their reruns
+  died at about 00:43 UTC on 2026-12-18, when ORC's `/nobackup` reached its own file quota. The
+  comparison at 24 covers the 25 that finished, which are the easier seeds for every arm.
+  Settled by 16576486, which resumes the 23 seeds from their logs, from ORC's home and with
+  `step3 --quota-safe`. It started at 06:52 UTC on 2026-12-20, and its seeds should end between
+  about 12:00 that day and 02:00 UTC on 2026-12-21. `orc/fetch_pkgfn.sh` (with the `RUN_REMOTE`
+  and `DEST` of
+  [`orc/RESULTS.md`](orc/RESULTS.md#the-reruns-2026-12-17-to-12-20)) and `orc/pkgfn_analyze.py`
+  bring them in.
 - **Staged screening with a less myopic rule, and real CALPHAD data.** Whether a multi-step or
   budget-aware knowledge gradient atomizes screened compositions and does better, and whether
   real CALPHAD results are worth as little per dollar as the demo file's synthetic ones.
-- **A higher-fidelity knowledge gradient for pKGFN.** Whether more fantasies and inner points
-  than 8 and 257 change pKGFN's choices or regret (a probe on a few seeds, 16494110-16494112, is
-  in [`orc/RESULTS.md`](orc/RESULTS.md#issue-464-2026-12-16-pkgfn-on-the-labs-lpbf-network)).
 - **Why does (a) pull ahead of (d) on the LPBF network but not on Manu at `M = 8`?** Depth and
   noise both differ. Settled by step 2's fixed-model comparison on the LPBF network (how much
   narrower (d)'s final output is than (a)'s, against 11-13% on Manu), and by (a) against (d) at

@@ -62,7 +62,8 @@ RES = HERE / "results_pkgfn"
 PK = RES / "pk_lpbf"
 C_EIFN = HERE / "results_followup" / "c_lpbf" / "eifn" / "q1"
 DIED = RES / "died_16444610.json"  # the long (a) tasks that died at ORC's home file quota
-RERUN = RES / "followup" / "pk_lpbf"  # their reruns (16494002), when fetched (fetch_pkgfn.sh, DEST)
+RERUN = RES / "followup" / "pk_lpbf"  # their reruns (16494002, 16494800), when fetched (fetch_pkgfn.sh, DEST)
+RESUME = RES / "resume" / "pk_lpbf"  # resumed again from ORC's home (16576486, tag _long4), fetched with DEST
 FIG = HERE / "figures"
 FULL = {"file": 1051.0, "atom20": 871.0}
 N_INIT, EVALS = 16, 24
@@ -132,22 +133,35 @@ RERUN_CHECK: dict = {}
 
 
 def merge_reruns(long_: dict) -> dict:
-    """Each finished rerun of a seed that died at the quota replaces that seed's log-read run: the
-    run resumed from its log (``_long3``) if it has ended, else the one from the start (``_long2``).
-    ``RERUN_CHECK`` records whether each kind repeats the died logs step for step, and whether the
-    two kinds agree where both have ended."""
+    """Each finished rerun of a seed that died at the quota replaces that seed's log-read run: a
+    run resumed from its log (``_long4``, from ORC's home, or ``_long3``) if one has ended, else the
+    one from the start (``_long2``). ``RERUN_CHECK`` records whether each kind repeats the died logs
+    step for step, and whether the kinds agree where both have ended; the ``*_logs`` entries do the
+    same for every try's log, ended or not (16494002 and 16494800 died at /nobackup's file quota on
+    2026-12-18, after 83 to 130 steps, and 16576486's tasks may still be running)."""
     q1 = RERUN / "pkgfn" / "q1"
     rr = load(q1, "pending_long2") if q1.exists() else {}
     rs = load(q1, "pending_long3") if q1.exists() else {}
+    q4 = RESUME / "pkgfn" / "q1"
+    r4 = load(q4, "pending_long4") if q4.exists() else {}
     died = {s: r for s, r in long_.items() if r.get("died_at_quota")}
-    for key, runs in (("from_start", rr), ("resumed", rs)):
+    for key, runs in (("from_start", rr), ("resumed", rs), ("resumed_home", r4)):
         if runs:
             RERUN_CHECK[key] = overlap(died, runs)
-    if rr and rs:
-        RERUN_CHECK["resumed_vs_from_start"] = overlap(rr, rs)
+    if rr and (rs or r4):
+        RERUN_CHECK["resumed_vs_from_start"] = overlap(rr, {**rs, **r4})
+    for key, root, tag in (("from_start_logs", RERUN, "saas_long2"), ("resumed_logs", RERUN, "saas_long3"),
+                           ("resumed_home_logs", RESUME, "saas_long4")):
+        logs = {}
+        for f in sorted((root / "logs" / "pkgfn").glob(f"pending_q1_{tag}_seed*.log")):
+            seed = int(f.stem.rsplit("_seed", 1)[1])
+            if seed in died and (r := from_log(f, 200.0, True)) is not None:
+                logs[seed] = r
+        if logs:
+            RERUN_CHECK[key] = overlap(died, logs)
     for s in died:
-        if s in rs or s in rr:
-            long_[s] = (rs.get(s) or rr[s]) | {"rerun": "resumed" if s in rs else "from_start"}
+        if s in r4 or s in rs or s in rr:
+            long_[s] = (r4.get(s) or rs.get(s) or rr[s]) | {"rerun": "resumed" if s in r4 or s in rs else "from_start"}
     return long_
 
 
@@ -299,15 +313,17 @@ def overlap(a: dict, b: dict) -> dict:
                                   f"{e['regret_refined']:.4f}") for e in steps_of(r)]
 
     seeds = sorted(set(a) & set(b))
-    ident, first = 0, []
+    ident, first, compared = 0, [], 0
     for s in seeds:
         ha, hb = steps(a[s]), steps(b[s])
         n = min(len(ha), len(hb))
+        compared += n
         diff = next((i + 1 for i in range(n) if ha[i] != hb[i]), None)
         ident += diff is None
         if diff is not None:
             first.append(diff)
-    return {"n": len(seeds), "identical": ident, "first_diff_min": min(first) if first else None}
+    return {"n": len(seeds), "identical": ident, "first_diff_min": min(first) if first else None,
+            "steps_compared": compared}
 
 
 def kg_table(runs: dict) -> dict:

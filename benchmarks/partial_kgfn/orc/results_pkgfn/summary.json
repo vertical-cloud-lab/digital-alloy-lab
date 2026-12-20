@@ -35,6 +35,20 @@
   "eifn_sab": 0,
   "eifn_c": 0
  },
+ "reruns_match_died_logs": {
+  "from_start_logs": {
+   "n": 23,
+   "identical": 23,
+   "first_diff_min": null,
+   "steps_compared": 2215
+  },
+  "resumed_logs": {
+   "n": 23,
+   "identical": 23,
+   "first_diff_min": null,
+   "steps_compared": 2686
+  }
+ },
  "step0_equals_eifn": {
   "pkgfn": [
    16,
@@ -1694,12 +1708,14 @@
   "pkgfn_long": {
    "n": 48,
    "identical": 48,
-   "first_diff_min": null
+   "first_diff_min": null,
+   "steps_compared": 5533
   },
   "pkgfn_d_long": {
    "n": 48,
    "identical": 48,
-   "first_diff_min": null
+   "first_diff_min": null,
+   "steps_compared": 12573
   }
  }
 }

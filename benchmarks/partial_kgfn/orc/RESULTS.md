@@ -1,5 +1,20 @@
 # ORC results for issue 343: batches, scaling and the Wilson check at full scale
 
+> **Update (2026-12-20, issue 464's reruns and the knowledge-gradient probe).** The 23 (a) runs
+> that died at ORC's home file quota on Dec 17 died again at about 00:43 UTC on Dec 18, both
+> reruns at once (from the start, 16494002, and resumed from the died logs, 16494800), along with
+> the knowledge-gradient probe, when ORC's `/nobackup` folder reached its own 2,000,000-file
+> quota. Before that, the run from the start repeated the died logs exactly for 2,215 steps (83
+> to 114 per seed, all 23 seeds), so a run is a deterministic function of its seed and resuming
+> one from its log gives the run that died. The 23 seeds are resumed again from ORC's home
+> (16576486, from 06:52 UTC on Dec 20), with `step3 --quota-safe`, which waits out a full quota
+> instead of dying ([The reruns](#the-reruns-2026-12-17-to-12-20)). Until they finish, the
+> budget of 24 covers the 25 seeds that finished, and the numbers below stand. The probe (32
+> fantasies, or 1025 inner points, instead of 8 and 257) changed pKGFN's choices from about the
+> second step on, but not its regret over the 1 to 3.5 full evaluations it reached, and no arm
+> atomized a powder. A 48-seed array of it isn't worth its cost
+> ([The probe](#a-higher-fidelity-knowledge-gradient-the-probe-2026-12-17)).
+
 > **Update (2026-12-17, issue 464's full budget).** The long arrays took pKGFN to the full budget
 > of 24 full evaluations ([The full budget](#the-full-budget-2026-12-17)). pKGFN (a)'s lead over
 > EIFN holds and is largest at 16 full evaluations: 1.9 times lower regret, both for the refined
@@ -9,7 +24,7 @@
 > (p = 0.02). Over the whole run 99% of the compositions pKGFN screened still stopped at CALPHAD,
 > and the 1% it atomized came mostly after 16 full evaluations. 23 of the 48 (a) runs died at
 > about 20 h, after 16.5 to 24 full evaluations, when ORC's home reached its file quota. They
-> count up to their last step, and reruns (16494002) will finish them.
+> count up to their last step, and reruns will finish them (16576486 since Dec 20).
 
 > **Update (2026-12-16, issue 464).** A fourth ORC session built pKGFN for the lab's LPBF network
 > (evaluation groups, lineages, the shared atomization cost, the window inside the inner maximum)
@@ -874,7 +889,7 @@ input, knowledge gradient, cost and regret at every step, at `ea77685` (job 1643
 | pKGFN (a), atomization 20 instead of 200 | 16439779 | 871 | 3 h 10 min |
 | EIFN, `sample_around_best` (σ = 0.025), refined recommendation recorded | 16439780 | 1051 | none (24 evaluations) |
 | EIFN, C's runs (default local starts) | the third session's C ([`results_followup/c_lpbf/`](results_followup/c_lpbf/)) | 1051 | none |
-| pKGFN (a), the file's costs, continued | 16444610 (23 seeds rerun as 16494002) | 1051 | 48 h: 25 of 48 finished, 23 died at the file quota |
+| pKGFN (a), the file's costs, continued | 16444610 (23 seeds resumed as 16576486) | 1051 | 48 h: 25 of 48 finished, 23 died at the file quota |
 | pKGFN (d), continued | 16443546 | 1051 | 9 h: 47 of 48 finished, 1 stopped at 23.7 |
 
 A pKGFN step costs one group (1 for CALPHAD, 100 for single tracks); EIFN spends one full pass
@@ -1079,39 +1094,6 @@ sha256 and its last step and cost. It was written on the runner, since ORC refus
 For 11 of these seeds, `pk_lpbf/provenance/step3_pkgfn_a_long_seed{S}.json` is the record of an
 earlier try (16440246, killed for memory), whose log the later tries overwrote.
 
-**The reruns.** A run writes its records (the inputs it chose) only when it ends, so the died
-runs' choices went with them; their logs keep each step's group, knowledge gradient per unit
-cost, cost and regrets. The 23 seeds run again twice, in a folder under `/nobackup`, since home
-still refused writes:
-
-- **From the start**, 16494002: the same snapshot (`dca04b5`) and settings, 64 GB and a 58 h cap.
-  It started at 22:36 UTC on Dec 17 and should finish 25 to 32 h later.
-- **Resumed from the died logs**, 16494800 (tag `_long3`, at `f7dbcc5b`, 64 GB and the long
-  array's 48 h cap): started at 23:20 UTC. Each run repeats its died log's steps, then carries on
-  (`pkgfn_lpbf.py`'s `replay_log`, `step3 --replay-log`). Every step is a deterministic function
-  of the seed and the steps before it, and the replay is the only change since `dca04b5` to the
-  code the runs use. A repeated step computes the knowledge gradient of the logged group only
-  (the groups before it still draw their candidates, which keeps the generator in step). It must
-  give the logged group and cost, the logged knowledge gradient per unit cost to within 1% and
-  both regrets to within 1.5e-4, or the run stops. A check job (16494676) cut seed 0's log to 5
-  steps (and a sixth line cut short, as a dying process leaves one) and ran 8 steps. All 8, the 5
-  repeated and the 3 searched after them, matched seed 0's finished run in every field of the
-  history (group, parent, inputs, knowledge gradient, cost, both regrets, the refined
-  recommendation), and so did all 120 records. Repeated steps took 2 to 4 s of acquisition
-  against 32 to 43 s logged. So a died log's 280 to 380 steps should take about 5 h (their NUTS
-  refits, 2.4 h, are repeated in full), and the remaining 0 to 7.5 full evaluations up to 11 h
-  more, about 15 h sooner than the runs from the start.
-
-The analysis puts each finished resumed run, or failing that the run from the start, in place of
-its seed's log, and `summary.json`'s `reruns_match_died_logs` checks both against the died logs
-step for step, and against each other. To bring them in, fetch them and rerun the analysis:
-
-```bash
-RUN_REMOTE='/nobackup/autodelete/usr/$USER/dal_hpc/runs/468-50122072171' \
-  DEST=benchmarks/partial_kgfn/orc/results_pkgfn/followup bash benchmarks/partial_kgfn/orc/fetch_pkgfn.sh
-python -m benchmarks.partial_kgfn.orc.pkgfn_analyze
-```
-
 **Fetching without writing on ORC.** `fetch_pkgfn.sh` used to pack and unpack on ORC to check
 every file (`pack.tgz`, `.packx`, `sums.txt`), which a full home refuses. Now a Python filter on
 ORC hashes every member of the tar stream and passes the stream on gzipped, and the runner checks
@@ -1121,12 +1103,143 @@ still writing. `unscrub_logs.py` couldn't rewrite the 3 logs with a scrubbed num
 ran on the runner's copy, and `MANIFEST.csv` gives ORC's sha256 for those 6 files (3 logs, 3
 provenance records) next to the repo's.
 
+### The reruns (2026-12-17 to 12-20)
+
+**Two reruns, and both died at `/nobackup`'s quota.** A run writes its records (the inputs it
+chose) only when it ends, so the died runs' choices went with them; their logs keep each step's
+group, knowledge gradient per unit cost, cost and regrets. On Dec 17 the 23 seeds ran again
+twice, in a folder under `/nobackup`, since home still refused writes:
+
+- **From the start**, 16494002: the same snapshot (`dca04b5`) and settings, 64 GB and a 58 h cap,
+  from 22:36 UTC.
+- **Resumed from the died logs**, 16494800 (tag `_long3`, at `f7dbcc5b`, 64 GB and the long
+  array's 48 h cap), from 23:20 UTC. Each run repeats its died log's steps, then carries on
+  (`pkgfn_lpbf.py`'s `replay_log`, `step3 --replay-log`). Every step is a deterministic function
+  of the seed and the steps before it, and the replay is the only change since `dca04b5` to the
+  code the runs use. A repeated step computes the knowledge gradient of the logged group only
+  (the groups before it still draw their candidates, which keeps the generator in step). It must
+  give the logged group and cost, the logged knowledge gradient per unit cost to within 1% and
+  both regrets to within 1.5e-4, or the run stops. A check job (16494676) cut seed 0's log to 5
+  steps (and a sixth line cut short, as a dying process leaves one) and ran 8 steps. All 8, the 5
+  repeated and the 3 searched after them, matched seed 0's finished run in every field of the
+  history (group, parent, inputs, knowledge gradient, cost, both regrets, the refined
+  recommendation), and so did all 120 records.
+
+Both died, with the knowledge-gradient probe, between 00:44 and 01:04 UTC on Dec 18. `/nobackup`
+is a VAST folder with its own 2,000,000-file quota, separate from home's, and it reached it at
+about 00:43. Nearly all of its files are in two folders that are not this thread's: another
+thread's run folder and another repo's folder. As on Dec 17, every task died at its next log line
+with no error (the traceback could not be written either), its Slurm output stayed empty, and
+sacct gives `FAILED` with exit code 1. By then 16494002 had redone 83 to 114 steps per seed, and
+16494800 had repeated 104 to 130 of the 261 to 381 logged steps.
+[`results_pkgfn/followup/died_dec18.json`](results_pkgfn/followup/died_dec18.json) records all 66
+tasks from sacct (UTC start and end, state, exit code, peak memory), with each log's size,
+sha256, steps, repeated steps and last step and cost. On Dec 20 at 06:45 UTC `/nobackup` still
+had 2,000,000 of 2,000,000 files in use, and home had about 136,000 free.
+
+**Resuming gives the run that died.** All 2,215 steps that 16494002 made from the start match the
+died logs in every field a log line records (group, knowledge gradient per unit cost, cost, both
+regrets), on all 23 seeds, and so do all 2,686 steps 16494800 repeated (`summary.json`'s
+`reruns_match_died_logs`). With the long arrays, which repeat the 3 h 10 min runs over 5,533 steps
+of (a) and 12,573 of (d) (`long_matches_short`), and the replay check's 3 steps searched after a
+replay, this says a run is a deterministic function of its seed and settings on these nodes. A
+resumed run that finishes is the run that died, carried on. A run from the start to the end would
+check the same thing over the later steps as well, at 25 to 32 h a seed; nothing so far suggests
+the code is less deterministic there, so 16494002 is not run again.
+
+**Resumed again, from home: 16576486.** `pkgfn_lpbf.sh resume-a-long` at `25092723` (tag
+`_long4`, 96 GB, 48 h cap) resumes the 23 seeds from copies of the died logs (the same sha256 as
+`results_pkgfn/pk_lpbf/logs/pkgfn/`), in a folder in home. It uses the settings of 16444610 (2
+threads on zen3 nodes, chunk 2, the allocator settings) and adds `step3 --quota-safe`. A VAST
+folder at its quota refuses even an append to an open log. With the flag, the run's output goes
+through `QuotaSafeStream`, which keeps the bytes a write refuses (EDQUOT or ENOSPC) and sends them
+ahead of the next write, and the result file is tried again every 10 minutes. Nothing the run
+computes changes: two tests check it, and a smoke run on the runner repeated seed 0's first 2
+logged steps exactly and searched a third that matches its log. All 23 tasks started at 06:52 UTC
+on Dec 20. From 16494800's repeated steps, a repeated step's NUTS refit takes as long as the
+logged one, and its knowledge gradient 34% as long for CALPHAD and 18% for single tracks (medians
+past step 60). So repeating a log takes 4.8 to 6.8 h, and the remaining 0 to 7.5 full
+evaluations, at each log's last 50 steps' pace, 0 to 13 h more: 5 to 19 h in all (median 9),
+which puts the seeds' ends between about 12:00 UTC on Dec 20 and 02:00 on Dec 21. To bring them
+in and redo the analysis, which puts each finished resumed run in place of its seed's log:
+
+```bash
+RUN_REMOTE=dal_hpc/runs/468-50334269302 DEST=benchmarks/partial_kgfn/orc/results_pkgfn/resume \
+  bash benchmarks/partial_kgfn/orc/fetch_pkgfn.sh
+python -m benchmarks.partial_kgfn.orc.pkgfn_analyze
+```
+
+### A higher-fidelity knowledge gradient: the probe (2026-12-17)
+
+Issue 464's runs use 8 mixture fantasies and 257 points in the inner maximum (128 Sobol, 128
+local, the recommendation). The probe ([`pkgfn_probe.py`](pkgfn_probe.py), tables in
+[`results_pkgfn/followup/probe_tables.md`](results_pkgfn/followup/probe_tables.md)) reran pKGFN
+(a) on a few seeds from the same state as the full-budget runs, at `dca04b5`, with chunk 8 (the
+same choices as chunk 2, with more memory) and a 3 h cap:
+
+| arm | job | seeds | memory requested |
+|---|---|---|---|
+| f32: 32 fantasies, 257 inner points | 16494110 | 0, 3, 6, 7, 8, 9, 13, 18 | 96 GB |
+| i1025: 8 fantasies, 1025 inner points | 16494111 | the same | 96 GB |
+| f32_i1025: 32 fantasies, 1025 inner points | 16494112 | 0, 3, 6, 7 | 192 GB |
+
+Every task died after 2 h 6 min to 2 h 23 min at `/nobackup`'s file quota, so the probe is read
+from its logs: 36 to 54 steps for f32 and i1025 (1.5 to 3.5 full evaluations), 14 to 19 for
+f32_i1025 (0.7 to 1.05). A probe run and its base run agree until the first step where they
+choose differently, so at step 1 their knowledge gradients are computed on the same models and
+candidates, and past the first difference only their regrets compare.
+
+| arm | step 1: same choice (same group) | first differing step, median | refined regret, probe minus base, at 0.5 / 1 / 1.5 / 2 | C's rule, the same | acquisition time | peak memory |
+|---|---|---|---|---|---|---|
+| f32 | 5 of 8 (6) | 2 | −0.28 / +0.08 / +0.29 / −0.14 (4 seeds) | −0.18 / +0.03 / +0.01 / +0.14 (4) | 3.6 times | 11.7–19.4 GiB |
+| i1025 | 4 of 8 (7) | 2 | −0.13 / −0.19 / +0.01 / −0.01 | −0.02 / +0.09 / −0.00 / +0.09 | 3.5 times | 10.8–16.3 GiB |
+| f32_i1025 | 3 of 4 (4) | 2 | −0.04 at 0.5 (1 seed reached 1) | +0.02 at 0.5 | 10.6 times | 19.4–22.9 GiB |
+
+(Mean paired log10 regret differences, negative favoring the probe; full evaluations after the
+design. Acquisition time is the probe's over the base run's over the steps both made, at 2
+threads. Peak memory is sacct's, after 2 h.)
+
+- **Choices.** More fantasies or inner points change which of the top candidates wins from about
+  the second step, but seldom the group: at 8 fantasies and 257 inner points, the ranking among
+  the best few candidates of a group is within the knowledge gradient's Monte Carlo error.
+- **Regret.** Neither arm lowers it. The mean differences change sign from one budget to the
+  next, the seeds split about evenly (f32 refined at 1: 4 better, 4 worse), and the per-seed
+  differences spread widely (standard deviation 0.3 to 0.8 refined, 0.16 to 0.32 by C's rule).
+- **Groups.** The mix stays the same: f32 chose 159 CALPHAD and 177 single-track steps (the base
+  runs over the same cost: 110 and 167), i1025 134 and 187 (143 and 202). No arm chose the powder
+  group, so pKGFN's not atomizing is not a matter of the knowledge gradient's fidelity.
+- **Threads.** On f32's seed 0 (16495553 and 16495554, 6 steps), 8 threads cut the acquisition
+  from 89–97 s to 42–45 s a step (2.2 times), and 16 threads to 38–41 s (2.4 times). Peak memory
+  was 4.4 GB after 6 steps with either.
+
+**What a 48-seed array would need (not submitted).** The base (a) runs took 13.0 to 19.7 h for
+the 25 seeds that finished, and the other 23 need about 25 to 32 h. Late steps are mostly
+acquisition: base seed 0's last 50 steps took a median 301 s of acquisition and 30 s of NUTS
+refits. With 8 threads, f32's or i1025's acquisition would be about 1.6 times the base run's
+(3.6 / 2.2), so the runs would take about 1.5 times as long, roughly 20 to 50 h. That is inside
+m12's 3-day limit, with a 72 h cap. f32's peak grew by about 0.29 GiB a step at chunk 8 (seed 0:
+4.4 GB after 6 steps, 15.9 GiB after 46), which extrapolates to 75 to 110 GiB at the base runs'
+260 to 380 steps; chunk 2 cuts the knowledge-gradient step's peak 3.5 times with the same choices.
+So each task would need 8 CPUs, chunk 2 and 128 GB (or chunk 8 and 256 GB) and a 72 h cap: 384
+cores and 6 to 12 TB of memory for one to two days, 8,000 to 19,000 core-hours. Size it first
+with 2 seeds to 100 steps (sacct's MaxRSS and elapsed).
+
+**Recommendation: don't run it.** Over the budget the probe reached, more fidelity changed the
+choices but not the regret or the group mix. With the per-seed spread seen here, 48 seeds would
+resolve a mean difference of about 0.1 to 0.2 in log10 regret (two standard errors), so the
+array could only rule out an effect a little smaller than pKGFN's lead over EIFN at 16 (−0.22 to
+−0.28), and nothing here points to one. And the question that matters for the lab, why pKGFN never
+pays for an atomization, is not about Monte Carlo error: a one-step knowledge gradient per unit
+cost doesn't credit a $300 powder whose payoff comes only through later single tracks and
+tensile tests. A non-myopic or budget-aware acquisition tests that directly and is the better use
+of an array.
+
 ### Issue 464 caveats
 
 **Caveats.** (1) The budget of 24 covers 25 of the 48 (a) seeds, those that finished before the
 file quota (20 covers 43). They are the easier seeds for every arm (EIFN's refined regret at 24
 is 4.6 ×10⁻³ on them and 6.5 on the other 23), and each paired difference compares the same
-seeds. The reruns (16494002) will complete them. (2) (d) against EIFN with (a)
+seeds. The resumed runs (16576486) will complete them. (2) (d) against EIFN with (a)
 changes two things at once; in C, EIFN with (d) ended 1.6 times behind EIFN with (a), so the
 method's own effect is if anything larger. (3) The network's node functions are the demo file's
 synthetic ones, and its costs are the file's; whether real CALPHAD results are as uninformative
@@ -1327,18 +1440,19 @@ Issue 464 (2026-12-16):
 
 | file | what it does |
 |---|---|
-| [`../pkgfn_lpbf.py`](../pkgfn_lpbf.py), [`../test_pkgfn_lpbf.py`](../test_pkgfn_lpbf.py) | pKGFN for the LPBF network (evaluation groups, lineages, the shared atomization cost, the window inside the inner maximum) and its 18 tests |
-| [`pkgfn_lpbf.sh`](pkgfn_lpbf.sh) | the session's driver on the login node: stages C's initial fits, submits the Manu reproduction, the arrays, the resubmitted tasks and the long arrays |
+| [`../pkgfn_lpbf.py`](../pkgfn_lpbf.py), [`../test_pkgfn_lpbf.py`](../test_pkgfn_lpbf.py) | pKGFN for the LPBF network (evaluation groups, lineages, the shared atomization cost, the window inside the inner maximum, resuming from a log) and its 19 tests, which include `step3 --quota-safe`'s |
+| [`pkgfn_lpbf.sh`](pkgfn_lpbf.sh) | the session's driver on the login node: stages C's initial fits, submits the Manu reproduction, the arrays, the resubmitted tasks and the long arrays, and (`resume-a-long`, PR 468) the died (a) seeds resumed from their logs |
 | [`unscrub_logs.py`](unscrub_logs.py) | run on ORC by the fetch: puts back numbers that a job's log scrub took for the user id, from the run's JSON (or, for a run killed before its JSON, from the log's own sequence of costs), and updates the provenance records |
 | [`memprobe_pkgfn.py`](memprobe_pkgfn.py) | the peak memory of each pKGFN phase over a few steps (the knowledge-gradient step's grows; `--chunk` bounds it) |
 | [`fetch_pkgfn.sh`](fetch_pkgfn.sh) | brings `out/` and `env/` back into [`results_pkgfn/`](results_pkgfn/), checks every sha256, scrubs and gates, gzips pKGFN's results, writes `MANIFEST.csv` |
-| [`pkgfn_analyze.py`](pkgfn_analyze.py) | the tables ([`results_pkgfn/tables.md`](results_pkgfn/tables.md), `summary.json`) and the two figures |
+| [`pkgfn_analyze.py`](pkgfn_analyze.py) | the tables ([`results_pkgfn/tables.md`](results_pkgfn/tables.md), `summary.json`) and the two figures; checks every rerun's log against the died logs |
+| [`pkgfn_probe.py`](pkgfn_probe.py) | the knowledge-gradient probe against the base runs ([`results_pkgfn/followup/probe_tables.md`](results_pkgfn/followup/probe_tables.md), `probe_summary.json`) |
 
 It also changed `../mcmc_batch.py` (`group_kg_values`, which `kg_values` now calls),
 `../mcmc_network.py` (an objective and marginal means in `grid_value`, the fantasies' log
 density), [`lpbf.py`](lpbf.py) (`refine_recommendation_obj`, EIFN's refined recommendation,
-pKGFN installed for `--problem lpbf`), `step3.py` (the new options) and `step3.sbatch`
-(`THREADS`).
+pKGFN installed for `--problem lpbf`), `step3.py` (the new options; the follow-ups added
+`--replay-log` and `--quota-safe`) and `step3.sbatch` (`THREADS`).
 
 ```bash
 # on ORC, in the session folder, after orc.sh setup and orc.sh code for the snapshot
@@ -1353,6 +1467,16 @@ RUN=$PWD bash pkgfn_lpbf.sh submit-d-long $SHA                # 16443546
 RUN_REMOTE=dal_hpc/runs/464-49681651292 bash benchmarks/partial_kgfn/orc/fetch_pkgfn.sh
 python -m benchmarks.partial_kgfn.orc.pkgfn_analyze
 python -m pytest benchmarks/partial_kgfn/test_pkgfn_lpbf.py
+# the follow-ups (PR 468): on ORC, the died (a) seeds resumed from home (RUN/replay/ holds copies
+# of their died logs), 16576486
+SEEDS=1,2,4,5,11,12,14,15,16,17,21,25,28,33,35,36,37,38,39,40,42,44,45 RUN=$PWD \
+  bash pkgfn_lpbf.sh resume-a-long 25092723ff49f68680fdd0662d99d123b044db8b
+# from the repo root: the follow-up folders, and the probe's tables
+RUN_REMOTE='/nobackup/autodelete/usr/$USER/dal_hpc/runs/468-50122072171' \
+  DEST=benchmarks/partial_kgfn/orc/results_pkgfn/followup bash benchmarks/partial_kgfn/orc/fetch_pkgfn.sh
+RUN_REMOTE=dal_hpc/runs/468-50334269302 DEST=benchmarks/partial_kgfn/orc/results_pkgfn/resume \
+  bash benchmarks/partial_kgfn/orc/fetch_pkgfn.sh
+python -m benchmarks.partial_kgfn.orc.pkgfn_probe
 ```
 
 Slurm jobs of issue 464's session (2026-12-16), all on `m12` (`zen3`), no QOS, from a snapshot of
@@ -1371,8 +1495,19 @@ Slurm jobs of issue 464's session (2026-12-16), all on `m12` (`zen3`), no QOS, f
 | 16442796 | the same, with `MALLOC_MMAP_THRESHOLD_=65536 MALLOC_TRIM_THRESHOLD_=0` and 16 GB: cancelled at 07:55 UTC near step 40, its peaks on course for 16 GB near step 160 |
 | 16443545 | the same, with 64 GB and a 22 h cap: cancelled at 08:16 UTC for the next |
 | 16443986 | the same, with `--chunk 2`, 32 GB and a 24 h cap: cancelled at 08:55 UTC for the next (about half its seeds would have reached the cap short of the budget) |
-| 16444610 | the same, with `--chunk 2`, 32 GB and a 48 h cap (`submit-long`): running when the session ended (fetch: see the section above) |
-| 16443546 | pKGFN (d), the file's costs, seeds 0-47, with the allocator settings, 16 GB and a 9 h cap (`submit-d-long`): running when the session ended |
+| 16444610 | the same, with `--chunk 2`, 32 GB and a 48 h cap (`submit-long`): 25 seeds finished; 23 died at home's file quota on 2026-12-17 |
+| 16443546 | pKGFN (d), the file's costs, seeds 0-47, with the allocator settings, 16 GB and a 9 h cap (`submit-d-long`): all 48 finished |
+
+The follow-ups (PR 468), from a folder under `/nobackup` on 2026-12-17 and from home on 12-20:
+
+| job | what |
+|---|---|
+| 16494002 | the 23 died (a) seeds from the start, at `dca04b5`, 64 GB, 58 h cap: died at `/nobackup`'s file quota after 83 to 114 steps |
+| 16494110, 16494111, 16494112 | the knowledge-gradient probe (f32, i1025, f32_i1025), at `dca04b5`, 96, 96 and 192 GB, 3 h cap: died at the same quota after about 2 h |
+| 16494676 | the replay check: seed 0's log cut to 5 steps, 8 steps, at `f7dbcc5b`: every field and record matched seed 0's finished run |
+| 16494800 | the 23 seeds resumed from their logs, at `f7dbcc5b`, 64 GB, 48 h cap: died at the same quota after repeating 104 to 130 steps |
+| 16495553, 16495554 | the f32 probe's seed 0 for 6 steps at 8 and 16 threads |
+| 16576486 | the 23 seeds resumed from their logs again, from home with `--quota-safe` (`resume-a-long`), at `25092723`, 96 GB, 48 h cap: from 06:52 UTC on 2026-12-20 |
 
 The environment lock is in [`results_pkgfn/env/`](results_pkgfn/env/): the first run's pins and
 modules, except `tqdm` 4.70.2 instead of 4.70.1.
@@ -1531,6 +1666,42 @@ the long arrays), `pack.tgz` and `sums.txt` (the last transfer), and what the lo
 (16442796 until 07:55 UTC, 16443545 until 08:16, 16443986 until 08:55, then 16444610 and
 16443546) write after 07:31
 UTC.
+
+### Issue 464 follow-ups (2026-12-17 to 12-20)
+
+The follow-up folder under `/nobackup` (`/nobackup/autodelete/usr/<user>/dal_hpc/runs/468-50122072171/`)
+holds the reruns of Dec 17, the replay check, the probe and the thread check. Every job in it has
+ended (all died at the file quota but the checks), and every file under its `out/` and `env/` has
+a copy with a matching sha256 on this branch, under
+[`results_pkgfn/followup/`](results_pkgfn/followup/), or, for the initial fits and `optimum.json`
+the jobs read, the committed files they were copied from. `fetch_pkgfn.sh` streamed it on Dec 20
+without writing on ORC (the folder refuses writes): 242 files, every sha256 matched, no file names
+the ORC user, home or user ID, none dropped by `.gitignore`. Added on the runner:
+`died_dec18.json` (sacct's record of the 66 tasks that died), `probe_tables.md` and
+`probe_summary.json` (`pkgfn_probe.py`). Per folder ([`data_table.py`](data_table.py)
+`results_pkgfn/followup`):
+
+| folder on ORC (`/nobackup/.../468-50122072171/`) | files | size | sha256 digest (first 16 hex) | copies |
+|---|---|---|---|---|
+| `env` | 2 | 0.00 MB | `7e570a4d1be04375` | ORC; repo (this branch) |
+| `out` | 1 | 0.00 MB | `ff06286bec0a1377` | ORC; repo (this branch) |
+| `out/pk_lpbf` | 95 | 1.19 MB | `67fc1fc2cca225f6` | ORC; repo (this branch) |
+| `out/pk_probe` | 69 | 0.64 MB | `8b2353df34409524` | ORC; repo (this branch) |
+| `out/replay_test` | 2 | 0.05 MB | `39cdce490fcdc496` | ORC; repo (this branch) |
+| `out/slurm` | 69 | 0.00 MB | `7eac3c11ce54e5c7` | ORC; repo (this branch; all 69 are empty: the died tasks never reached their last line, and the three checks wrote only to their own logs) |
+| `out/thread_test` | 4 | 0.10 MB | `1a3d606d25ad878f` | ORC; repo (this branch) |
+| **total** | 242 | 2.0 MB | `MANIFEST.csv` sha256 `6fcf6e6712ebb27f` (0.07 MB) | 0 files only on ORC |
+
+Only on ORC there, and not needed to reuse the results: `venv` (a link to the first session's),
+the code snapshots `code/dca04b537bda/` and `code/f7dbcc5b9e9f/`, and `replay/` and
+`replay_test/` (copies of the committed died logs).
+
+This session's folder is in home, `~/dal_hpc/runs/468-50334269302/`: 16576486's runs, still
+being written, a code-only snapshot of `25092723` (`benchmarks/` without its data folders, 72
+files), and copies of committed files (the 23 died logs in `replay/`, their initial fits and
+`optimum.json`, the environment lock; all checked against the repo's sha256 on Dec 20). Its runs
+come in with `DEST=benchmarks/partial_kgfn/orc/results_pkgfn/resume` once they end
+([The reruns](#the-reruns-2026-12-17-to-12-20)).
 
 ### Zenodo
 
