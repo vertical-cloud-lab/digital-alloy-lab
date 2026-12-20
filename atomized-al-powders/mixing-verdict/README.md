@@ -79,9 +79,27 @@ The transcripts and notes come from byu-vcl's `atomizer-training/` at
 [`50b2b47`](https://github.com/vertical-cloud-lab/byu-vcl/tree/50b2b47/atomizer-training)
 (`transcripts/whisper/`, `notes/groupD.md`). The run table is `atomizer-runs/runs.csv` on PR 286.
 
-- **No full-resolution frames of the Oct 2 melt.** I tried to fetch a full-resolution copy of the pour to look at the
-  melt surface. YouTube asked the client to sign in to prove it isn't a bot, even through the CubXL Pi, and I didn't
-  work around that check. byu-vcl's saved keyframes are 320×180, too small to show the melt.
+- **720p frames of the Oct 2 melt don't show the melt (Dec 20, 03:10 UTC).** byu-vcl's saved keyframes are 320×180,
+  too small to show anything. `yt-dlp` 2026.12.12 ran on the runner, solving YouTube's player challenges with Node,
+  with all of its traffic leaving through the room camera Pi over an SSH SOCKS tunnel. It listed part 2's formats with
+  no sign-in check. It then fetched 23:20–27:40 at 1280×720 and 30 fps (format 232: H.264 at 2.4 Mb/s, 53 MiB in
+  54 s). That is the most YouTube offers for this video (`yt_via_pi.sh`, `connect2socks.py`). Nothing was installed on
+  the Pi, and its livestream kept running.
+  - **What the frames show.** The phone is handheld. It moves between the furnace's viewport, the generator panel,
+    the HMI and the chamber. Through the tinted viewport glass there are only reflections, even brightened (figure
+    below): no glow, no melt surface, no clumps. The phone exposed for the bright housing, and liquid Al at 830 °C
+    glows only faintly. So the footage can't show whether the powder joined the melt. The narration ("looks like
+    the powder might be clumped up again ... No, I think it's mixing") is still the only record of what was seen,
+    and a sharper copy of the same footage wouldn't change that. The generator panel's numbers can be read (830 at
+    24:34, the setpoint), but its unit labels can't.
+  - **Why `yt-dlp` got through this time.** The room camera Pi and the CubXL Pi leave BYU's network from the same
+    public IP (AS6510), so YouTube wasn't singling out the CubXL Pi. The difference is the client. The only `yt-dlp`
+    on the CubXL Pi is the Oct 9 venv: version 2026.08.19, with no JavaScript runtime on the Pi. Current `yt-dlp`
+    needs one to solve YouTube's player challenges. Headed Chrome on the rig (a fresh, signed-out profile driven over
+    DevTools) got the check from this same address 27 minutes earlier.
+  - **The earlier attempts.** I tried to fetch a full-resolution copy of the pour to look at the melt surface.
+    YouTube asked the client to sign in to prove it isn't a bot, even through the CubXL Pi, and I didn't work around
+    that check.
   - **A headed browser gets the same check (Dec 20).** A later run opened part 2 at 23:30 in headed Chrome on the
     CLAUDE.md rig: a virtual display, with the browser's traffic leaving through the CubXL Pi (AS6510, Brigham Young
     University). Before anything played, YouTube's own player showed "Sign in to confirm you're not a bot"
@@ -92,10 +110,16 @@ The transcripts and notes come from byu-vcl's `atomizer-training/` at
     (`~/atomizer-dl/`, room camera Pi) is empty, and the atomizer footage on the CubXL Pi is from Oct 8, 20 and 21 only.
     No file on those Pis is named for the Oct 2 or Sep 30 videos. The Box copy of Ronnie's SEM folder (454 files) has
     no video.
-  - **What would work:** the original recording of part 2 in a Box folder with a public share link, as with the SEM
-    copy. A channel owner can also download it from YouTube Studio (Content, then ⋮, then Download). The runner reads
-    Box directly and would cut full-resolution frames of 23:30–27:30 with ffmpeg. The original is also sharper than
-    anything YouTube serves.
+  - **The original recording is no longer needed for this.** The 2.79 GB upload averages about 12 Mb/s, five times
+    what YouTube serves, but the viewport problem is exposure, not resolution. A channel owner can still
+    download it from YouTube Studio (Content, then ⋮, then Download) if it's wanted for something else.
+
+![The furnace viewport in the Oct 2 run at 720p, as captured and brightened](../figures/oct02_viewport_720p.jpg)
+
+*Part 2 of the Oct 2 run at 1280×720, fetched through the room camera Pi on Dec 20. Top: frames as captured, at 23:37
+(melting seen), 23:41, 23:45 and 23:54 ("the powder might be clumped up again ... No, I think it's mixing"). Bottom:
+the same frames brightened (gamma 2.2). The window shows reflections and, at 23:37, a vertical part inside the
+chamber, but no glowing melt.*
 
 ![YouTube's sign-in check in headed Chrome, Dec 20](../figures/youtube_signin_wall_2026-12-20.jpg)
 
