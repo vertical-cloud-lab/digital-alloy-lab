@@ -8,6 +8,14 @@ attachments to the issue.
 
 ## In short
 
+- **Is the mixing result conclusive? No ([`mixing-verdict/`](mixing-verdict/README.md), Dec 20).** From the weighed
+  charge, u23y78 was 16.4–18.2 % powder, not the design's 18.6 %. Full mixing then moves its 5 kV Si/Al only
+  +0.0007–0.0008 above the 6063 lot. Lots that read as 6063 differ from each other by 0.0011. So the "3.8σ" and "~3σ"
+  below the line in sections 0 and 00 counted only the scatter within a stub. With the scatter between lots, the
+  implied powder fraction is −0.12 ± 0.35: it neither shows mixing nor shows a failure to mix. Sectioning the
+  un-atomized splats in the u23y78 and 8rthq2 bags, or ICP-OES of the powders, would settle it. That folder also has
+  the SEM image of every Dec 17 EDS area, the run timeline from the videos, a pass through powder-doser, and two
+  Edison tasks.
 - **Dec 20 update ([section 000](#000-dec-20-update-the-oct-26-session-and-a-refit-against-ronnies-measured-standards)):**
   - "Oct 26" is the SEM session filed on Box as `2026-10-27`. All 20 of its images record HV 5.00 kV, and its three
     spectra end at 5.05–5.10 keV, while TEAM wrote 20.0 kV and a 30.00 mm working distance. The beam was at 5 kV.
@@ -237,7 +245,8 @@ Color is the session; open circles are the Dec 17 broad areas. The dashed lines 
   spectra, Si/Al varies by 4–21 % (coefficient of variation). The largest difference, 40 %, is between 9fxeqt's two
   Dec 17 areas. The ranking of the lots holds.
 - **Rule of mixtures, with every session pooled** (`data/box-2026-12-19/mixing_pooled.csv`, standard errors of the
-  means):
+  means). *Superseded on Dec 20 ([`mixing-verdict/`](mixing-verdict/README.md)): these errors leave out the scatter
+  between lots, which is larger than the expected shift.*
   - From Si/Al the implied 4047 fraction is **−0.03 ± 0.07**, 2.9σ below the design's 0.19.
   - From Mg/Al it is −0.08 ± 0.17, which can't tell 0 from 0.19.
   - Section 0's "3.8σ" used only the spread between two areas in one session. With the spread between sessions
@@ -371,6 +380,8 @@ fraction.*
 
 The uncertainties use half the difference between a lot's two areas, at least 0.05 wt %, as in section 4.
 
+- *Superseded on Dec 20 ([`mixing-verdict/`](mixing-verdict/README.md)): the weighed charge was 16.4–18.2 % powder, and
+  with the scatter between lots included the test below is inconclusive.*
 - **Si: the mixture is not on the line.** It reads 0.32 wt % below it (3.8σ) and 0.17 wt % below the 6063 lot itself.
   The same holds on every route and with either 4047 lot as the end member: f from Si is −0.15 to −0.24
   (`data/mixing_5kv.csv`).
@@ -640,6 +651,10 @@ manual search.
   - `edx_analysis.py`: Duane-Hunt fits, peak fits, mixing and figures.
   - `dtsa2_matrix_check_5kv.py`, `edx_5kv.py`: the Dec 18 requant at 5 kV (section 0).
   - `u23y78_psd.py`: segmentation of u23y78.
+- `mixing-verdict/` (Dec 20): `README.md` (is the mixing result conclusive?), `mixing_power.py` (the test against the
+  scatter between lots, `figures/mixing_power.png`, and with `--box-dir` the montage `figures/eds_areas_dec17.jpg`),
+  `data/` (lot means, the test, the SEM's record for each EDS-area image), and `edison/` plus `run_edison.py` (two
+  tasks: a high-effort rubber duck and a precedent search, with full trajectories).
 - `edison/`: the two Edison literature tasks (charging, and EDS on loose powder and mixed melts). Each has its query,
   answer and full trajectory, redacted with `scripts/edison_redact.py`. `run_edison.py submit | wait | fetch`.
 
