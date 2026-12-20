@@ -4,12 +4,12 @@
 Uses the per-spectrum Si Ka/Al Ka and Mg Ka/Al Ka ratios already fitted in ../data/box-2026-12-19/edx_sessions.csv
 (three sessions: Oct 26, Oct 28, Dec 17) and the weighed charge:
 
-- the 6063 cup read 35.885 g on the balance in the Sep 30 doser video (https://youtu.be/QXSj0j1OqL8?t=1240;
-  powder-doser data/opt/production-al4047-atomizer-cups/README.md @ 5252021 calls it "probably the cup that took
-  the 09-30 dose")
-- 8.0010 g of lot 9fxeqt dosed straight into it (powder-doser PR 166, comment 5920106530)
-- the 6063 plug was never weighed; 4.995 g computed from its dimensions (byu-vcl PR 232)
-So 16.4 wt % powder if 35.885 g is the bare cup, and 18.2 % if it already included the plug.
+- the bare 6063 cup read 35.885 g, open end up, on the balance in the Sep 30 loading video just before the dose
+  (https://youtu.be/QXSj0j1OqL8?t=1050, 17:30-20:42; it also read 35.886 g at 4:16-4:28)
+- the plug read 2.8543 g in the same video (https://youtu.be/QXSj0j1OqL8?t=296, 4:54-5:06; see
+  sep30_balance_frames.py), not the 4.995 g computed from its drawing (byu-vcl PR 232)
+- 8.0010 g of lot 9fxeqt dosed straight into the cup (powder-doser PR 166, comment 5920106530)
+So 17.1 wt % powder. Before the plug's reading was found, this was 16.4 % (computed plug) to 18.2 % (no plug).
 
 It compares the shift the straight line predicts for u23y78 with two noise levels:
 1. the scatter between areas and sessions of the same stub (what the earlier sections used), and
@@ -36,9 +36,8 @@ SESSIONS = ROOT / "data" / "box-2026-12-19" / "edx_sessions.csv"
 OUT = HERE / "data"
 FIG = ROOT / "figures"
 
-CUP_G, POWDER_G, PLUG_G = 35.885, 8.0010, 4.995
-F_CHARGED = POWDER_G / (CUP_G + POWDER_G + PLUG_G)  # 0.164: 35.885 g is the bare cup
-F_RANGE = (F_CHARGED, POWDER_G / (CUP_G + POWDER_G))  # up to 0.182 if 35.885 g included the plug
+CUP_G, POWDER_G, PLUG_G = 35.885, 8.0010, 2.8543  # all three weighed on Sep 30 (sep30_balance_frames.py)
+F_CHARGED = POWDER_G / (CUP_G + POWDER_G + PLUG_G)  # 0.171
 
 PACKED, BASE, MIX = "9fxeqt", "4yghtr", "u23y78"
 SAME_ALLOY_LOTS = ["4yghtr", "lo7ty1", "by02uy"]  # read like 6063 (lo7ty1 and by02uy: alloy not recorded)
@@ -89,17 +88,14 @@ def mixing_test(g: pd.DataFrame) -> pd.DataFrame:
         se2 = np.sqrt((sm ** 2 + s6 ** 2 + 2 * s_lot ** 2) / span ** 2
                       + (f_hat * np.sqrt(s4 ** 2 + s6 ** 2 + 2 * s_lot ** 2) / span) ** 2)
         shift = F_CHARGED * span
-        shift_hi = F_RANGE[1] * span
         # lots per group to see that shift at 80 % power, two-sided alpha 0.05, with lot-to-lot scatter s_lot
         n_needed = 2 * (1.959964 + 0.841621) ** 2 * (s_lot / shift) ** 2
         rows.append(dict(ratio=f"{el.capitalize()} Ka/Al Ka", packed_9fxeqt=r4, base_4yghtr=r6, mixture_u23y78=rm,
-                         f_charged=F_CHARGED, f_charged_lo=F_RANGE[0], f_charged_hi=F_RANGE[1],
+                         cup_g=CUP_G, plug_g=PLUG_G, powder_g=POWDER_G, f_charged=F_CHARGED,
                          predicted_mixture=r6 + shift, expected_shift=shift, measured_shift=rm - r6,
                          sd_between_same_alloy_lots=s_lot, f_implied=f_hat,
                          f_se_within_stub=se1, sigma_below_charged_within_stub=(F_CHARGED - f_hat) / se1,
                          f_se_with_lot_scatter=se2, sigma_below_charged_with_lot_scatter=(F_CHARGED - f_hat) / se2,
-                         sigma_below_charged_hi_with_lot_scatter=(F_RANGE[1] - f_hat) / se2,
-                         expected_shift_if_plug_included=shift_hi,
                          shift_over_lot_sd=shift / s_lot, lots_per_group_for_80pct_power=n_needed))
     return pd.DataFrame(rows)
 
@@ -159,10 +155,9 @@ def figure(d: pd.DataFrame, g: pd.DataFrame, t: pd.DataFrame, out: Path) -> None
         b.errorbar(f, yv, xerr=1.96 * se, fmt="o", color=INK, ms=7, mec="white", mew=1.5, elinewidth=1.2, capsize=0)
         b.text(-0.95, yv + 0.22, lab, fontsize=7.5, color=INK, va="bottom")
     b.axvline(0, color=INK2, lw=1, ls=":")
-    b.axvspan(F_RANGE[0], F_RANGE[1], color="#bdbdbd", lw=0)
+    b.axvline(F_CHARGED, color="#bdbdbd", lw=3, zorder=0)
     b.text(0.0, len(rows) - 0.25, "no powder\nin product", fontsize=7.5, color=INK2, ha="right")
-    b.text(F_RANGE[1] + 0.02, len(rows) - 0.25, f"charged\n{F_RANGE[0]:.3f}–{F_RANGE[1]:.3f}", fontsize=7.5, color=INK,
-           ha="left")
+    b.text(F_CHARGED + 0.03, len(rows) - 0.25, f"charged\n{F_CHARGED:.3f}", fontsize=7.5, color=INK, ha="left")
     b.set_xlim(-1.0, 1.0)
     b.set_ylim(-0.6, len(rows) + 0.2)
     b.set_yticks([])

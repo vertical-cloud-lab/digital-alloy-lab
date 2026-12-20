@@ -9,8 +9,8 @@ attachments to the issue.
 ## In short
 
 - **Is the mixing result conclusive? No ([`mixing-verdict/`](mixing-verdict/README.md), Dec 20).** From the weighed
-  charge, u23y78 was 16.4–18.2 % powder, not the design's 18.6 %. Full mixing then moves its 5 kV Si/Al only
-  +0.0007–0.0008 above the 6063 lot. Lots that read as 6063 differ from each other by 0.0011. So the "3.8σ" and "~3σ"
+  charge, u23y78 was 17.1 % powder, not the design's 18.6 %: the cup, plug (2.8543 g) and powder were all weighed on
+  Sep 30, in the loading video. Full mixing then moves its 5 kV Si/Al only +0.0008 above the 6063 lot. Lots that read as 6063 differ from each other by 0.0011. So the "3.8σ" and "~3σ"
   below the line in sections 0 and 00 counted only the scatter within a stub. With the scatter between lots, the
   implied powder fraction is −0.12 ± 0.35: it neither shows mixing nor shows a failure to mix. Sectioning the
   un-atomized splats in the u23y78 and 8rthq2 bags, or ICP-OES of the powders, would settle it. That folder also has
@@ -58,7 +58,8 @@ attachments to the issue.
   - Mg reads 1.5–3.6 wt % in every lot, above both specifications. At 5 keV that is weighted toward the surface
     oxide, where Mg concentrates.
 - **Linear mixing cannot be tested with these data.**
-  - The cup, plug and powder masses for u23y78 were never recorded.
+  - The cup, plug and powder masses for u23y78 were never recorded. *(Superseded on Dec 20: all three were weighed
+    on Sep 30, in the loading video. The charge was 17.1 % powder; see [`mixing-verdict/`](mixing-verdict/README.md).)*
   - The mixture sits at the 6063 end. The 4047 fraction it implies is **−0.17 ± 0.11 from Si and +0.08 ± 0.14 from
     Mg**, consistent with zero.
   - Had the packed powder been real 4047, each 10 % of it in the charge would have added about 1.2 wt % Si, which
@@ -380,7 +381,7 @@ fraction.*
 
 The uncertainties use half the difference between a lot's two areas, at least 0.05 wt %, as in section 4.
 
-- *Superseded on Dec 20 ([`mixing-verdict/`](mixing-verdict/README.md)): the weighed charge was 16.4–18.2 % powder, and
+- *Superseded on Dec 20 ([`mixing-verdict/`](mixing-verdict/README.md)): the weighed charge was 17.1 % powder, and
   with the scatter between lots included the test below is inconclusive.*
 - **Si: the mixture is not on the line.** It reads 0.32 wt % below it (3.8σ) and 0.17 wt % below the 6063 lot itself.
   The same holds on every route and with either 4047 lot as the end member: f from Si is −0.15 to −0.24
@@ -521,7 +522,8 @@ gives its own estimate of f (`data/mixing.csv`; both "4047" lots as the 4047 end
 - **The mixture is indistinguishable from 6063.** f is consistent with zero, and Si and Mg do not agree on a positive
   fraction.
 - **The test is weak on these data, for three reasons:**
-  - The cup, plug and powder were not weighed, so there is no f to compare against.
+  - The cup, plug and powder were not weighed, so there is no f to compare against. *(Superseded on Dec 20: they
+    were, in the Sep 30 loading video, and f was 0.171.)*
   - The measured end members differ by only ~1 wt % Si and ~1.3 wt % Mg, close to the spread between two areas of one
     stub.
   - The powder packed into the cup was "freshly atomized 4047" from Sep 29–30. It is not 9fxeqt or c3k0n5, and its

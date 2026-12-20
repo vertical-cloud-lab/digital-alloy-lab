@@ -10,13 +10,14 @@ comment, and an Edison rubber duck.
 The data show neither that the charge mixed nor that it failed to. Section 0's "Si: the mixture is not on the line
 (3.8σ)" and section 00's "about 3σ" only measured scatter within one stub. They are not evidence about mixing.
 
-- **The expected signal is smaller than the noise between lots.** From the weighed charge, u23y78 was 16.4–18.2 %
-  powder. A fully mixed melt then puts its Si Kα/Al Kα only **+0.0007 to +0.0008** above the 6063 lot. The three lots
-  that read as 6063 differ from each other by **0.0011** (SD of the lot means).
+- **The expected signal is smaller than the noise between lots.** The cup, plug and powder were all weighed on Sep 30,
+  so u23y78 was **17.1 % powder** ([below](#the-plug-was-weighed-sep-30)). A fully mixed melt then puts its Si Kα/Al Kα
+  only **+0.0008** above the 6063 lot. The three lots that read as 6063 differ from each other by **0.0011** (SD of
+  the lot means).
 - **It is ~3σ only against scatter within a stub.** Using the scatter between areas and sessions of the same stubs,
-  the implied powder fraction is −0.12 ± 0.08, 3.5σ below 0.164. But every lot is a separate run with its own offset.
-  Adding the scatter between lots gives **−0.12 ± 0.35**, consistent with 0 and with 0.164–0.182 alike. Seeing a
-  0.0007 shift against that scatter at 80 % power would take about 34 lots per group.
+  the implied powder fraction is −0.12 ± 0.08, 3.6σ below 0.171. But every lot is a separate run with its own offset.
+  Adding the scatter between lots gives **−0.12 ± 0.35**, consistent with 0 and with 0.171 alike. Seeing a
+  0.0008 shift against that scatter at 80 % power would take about 31 lots per group.
 - **Mg/Al can't tell either:** +0.05 ± 0.15 (within a stub), ± 0.17 (between lots).
 - **The packed powder's bulk composition is unknown.** 9fxeqt reads a fifth of 4047's Si, and its two Dec 17 areas
   differ by 40 %.
@@ -38,18 +39,18 @@ The data show neither that the charge mixed nor that it failed to. Section 0's "
 ![Mixing test against the scatter between lots](../figures/mixing_power.png)
 
 *A: Si Kα/Al Kα of every 5 kV spectrum by lot (color and marker: session). The black bar is where a straight line from
-4yghtr (6063) to 9fxeqt (the powder packed into the cup) puts u23y78 at 16.4 % powder. The gray band is the 6063 lot ±
+4yghtr (6063) to 9fxeqt (the powder packed into the cup) puts u23y78 at 17.1 % powder. The gray band is the 6063 lot ±
 the SD between the means of the three lots that read as 6063. B: the 4047-powder fraction the mixture implies, with
 95 % intervals, from Si/Al and Mg/Al, against either the scatter within a stub or that plus the scatter between lots.
-The gray bar is the charged 0.164–0.182.* (`mixing_power.py`; numbers in `data/mixing_test.csv` and `data/lot_means.csv`.)
+The gray line is the charged 0.171.* (`mixing_power.py`; numbers in `data/mixing_test.csv` and `data/lot_means.csv`.)
 
 | | Si Kα/Al Kα | Mg Kα/Al Kα |
 |---|---|---|
 | 9fxeqt, the packed powder (mean of 3 areas) | 0.0106 (SD 0.0023) | 0.0389 (SD 0.0028) |
 | 4yghtr, 6063 (3 areas) | 0.0061 (SD 0.0005) | 0.0257 (SD 0.0014) |
 | u23y78, measured (3 areas) | 0.0055 (SD 0.0003) | 0.0263 (SD 0.0031) |
-| u23y78 if fully mixed at 16.4 % | 0.0068 | 0.0278 |
-| Shift expected over 6063 (16.4–18.2 %) | +0.0007 to +0.0008 | +0.0022 to +0.0024 |
+| u23y78 if fully mixed at 17.1 % | 0.0069 | 0.0279 |
+| Shift expected over 6063 | +0.0008 | +0.0023 |
 | Shift measured | −0.0005 | +0.0007 |
 | SD between the lots that read as 6063 (4yghtr, lo7ty1, by02uy) | 0.0011 | 0.0007 |
 | Implied powder fraction, scatter within a stub | −0.12 ± 0.08 | +0.05 ± 0.15 |
@@ -61,6 +62,38 @@ The gray bar is the charged 0.164–0.182.* (`mixing_power.py`; numbers in `data
 - **Area-to-area scatter is used, not the fit errors.** The per-spectrum fit errors are scaled by the fit's reduced
   χ² (8–14), so they overstate the random error about threefold.
 
+## The plug was weighed (Sep 30)
+
+Every part of the u23y78 charge went on the balance in the [Sep 30 loading video](https://youtu.be/QXSj0j1OqL8). I read
+the display in every frame at 2 fps wherever something was on the pan, and every 4 s elsewhere
+(`sep30_balance_frames.py`, `data/sep30_balance_readings.csv`).
+
+![The two cups and the plug on the balance, Sep 30](../figures/sep30_cup_and_plug.jpg)
+
+*Frames from the 1080p original of QXSj0j1OqL8. Top: the pan. Bottom: the display, turned upright. The plug is the
+short cylinder with a vent hole in its center.*
+
+| Time | On the pan | Reading |
+|---|---|---|
+| [4:16–4:28](https://youtu.be/QXSj0j1OqL8?t=256) | a 6063 cup ("cup A") | 35.8859 g |
+| [4:36–4:47](https://youtu.be/QXSj0j1OqL8?t=276) | a second cup ("cup B") | 36.7131 g |
+| [4:54–5:06](https://youtu.be/QXSj0j1OqL8?t=294) | **the plug** | **2.8543 g** |
+| [17:30–20:42](https://youtu.be/QXSj0j1OqL8?t=1050) | cup A, open end up | 35.8833–35.8850 g |
+| [21:04–21:26](https://youtu.be/QXSj0j1OqL8?t=1264) | cup A in a glass beaker. Then the balance was tared and the dose started (21:44). | 86.765 g |
+
+- **The 35.885 g cup was bare.** It reads the same with its bore open at 17:30 as at 4:16. With the plug in, it would
+  read 38.74 g.
+- **So the charge was 35.885 + 2.854 + 8.001 = 46.740 g, or 17.1 wt % powder.** The plug is 2.1 g lighter than the
+  4.995 g computed from its drawing, but cup and plug together (38.74 g) match the 38.7 ± 0.7 g that the charge design
+  assumed.
+- **Only one plug was weighed.** If u23y78's cup took a different plug, each 0.1 g of difference moves the fraction by
+  0.04 percentage points.
+- **The earlier pass missed it.** Powder-doser's earlier read of this video, at one frame per 10 s, lists readings only
+  up to 4:48.
+- **Powder-doser's 7.5 wt % cup (Oct 19) is probably 7.9 %.** Its cup was weighed without its plug (32.5074 g), and
+  the target added the computed 4.995 g. With a 2.854 g plug it holds 3.0432 / (32.5074 + 2.8543 + 3.0432) =
+  **7.92 wt %**. The 15 wt % cup (Oct 20) was weighed with its plug, so its 15.0 % stands.
+
 ## What was charged, and what the videos show
 
 | Date | Run, lot and source | What matters for mixing |
@@ -69,19 +102,20 @@ The gray bar is the charged 0.164–0.182.* (`mixing_power.py`; numbers in `data
 | Sep 29 | Training runs on the 4047 rods AMAZEMET's trainer brought ([naePD8o9_Gk](https://youtu.be/naePD8o9_Gk), [58wJ_Khwgyk](https://youtu.be/58wJ_Khwgyk), [txH397FGTAU](https://youtu.be/txH397FGTAU)) | 9fxeqt is "freshly atomized Al 4047" from the training days ([powder-doser PR 166](https://github.com/vertical-cloud-lab/powder-doser/pull/166#issuecomment-5919458255)): unsieved, "some larger chunks" |
 | Sep 29 | 7.9928 g of AlSi10Mg dosed into a cup for charge nzyjn0 ([PR 166](https://github.com/vertical-cloud-lab/powder-doser/pull/166#issuecomment-5900419828); [prj_xgeuQtM](https://youtu.be/prj_xgeuQtM)) | The first mixed charge |
 | Sep 30 | nzyjn0 run by the trainer ([TFpU4uqVF9c](https://youtu.be/TFpU4uqVF9c), also filmed as [training video 9](https://youtu.be/9kn-HhXCr1o)) | Overheated "to help homogenize the material" ([10:26](https://youtu.be/TFpU4uqVF9c?t=626)). "Mostly homogenized, but I still see something on one side, some leftover" ([14:51](https://youtu.be/TFpU4uqVF9c?t=891)), with a "visibly thicker layer of oxide" ([15:55](https://youtu.be/TFpU4uqVF9c?t=955)). "There is still something left ... try to pour it and see what will stay" ([16:35](https://youtu.be/TFpU4uqVF9c?t=995)–[17:17](https://youtu.be/TFpU4uqVF9c?t=1037)). Its product is probably bag 8rthq2 ("the last run we did when [AMAZEMET's trainer] was here, ... 1.5:1 booster", [issue 157](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/157)). |
-| Sep 30 | 8.0010 g of 9fxeqt dosed straight into a 6063 cup ([PR 166](https://github.com/vertical-cloud-lab/powder-doser/pull/166#issuecomment-5920106530); [dXRB7c6GeDw](https://youtu.be/dXRB7c6GeDw?t=3305)). The cup read 35.885 g on the balance ([QXSj0j1OqL8](https://youtu.be/QXSj0j1OqL8?t=1240)), "probably the cup that took the 09-30 dose" | The plug was never weighed (4.995 g computed). So **16.4 wt % powder** if 35.885 g was the bare cup, **18.2 %** if it included the plug. The 18.6 % in sections 0 and 00 came from the design's tapped density. |
+| Sep 30 | 8.0010 g of 9fxeqt dosed straight into a 6063 cup ([PR 166](https://github.com/vertical-cloud-lab/powder-doser/pull/166#issuecomment-5920106530); [dXRB7c6GeDw](https://youtu.be/dXRB7c6GeDw?t=3305)). The bare cup read 35.885 g just before the dose went into it ([QXSj0j1OqL8 at 17:30](https://youtu.be/QXSj0j1OqL8?t=1050)), and a plug 2.8543 g ([4:54](https://youtu.be/QXSj0j1OqL8?t=294)) | So **17.1 wt % powder** (8.0010 of 46.740 g; [below](#the-plug-was-weighed-sep-30)). Before the plug's reading was found on Dec 20, its mass was computed (4.995 g) and the fraction was given as 16.4–18.2 %. The 18.6 % in sections 0 and 00 came from the design's tapped density. |
 | Oct 2 | u23y78: that cup, Mo plate, 1.5:1 booster, amplitude ~90, 830 °C setpoint, 0.17 bar ([part 1](https://youtu.be/qYyT39D5Yzo), [part 2](https://youtu.be/of5-LhkX_VQ)) | Melting seen at [23:37](https://youtu.be/of5-LhkX_VQ?t=1417). "I see something that looks like the powder might be clumped up again ... No, I think it's mixing ... As the induction happens, it mixes it a little bit" ([23:54](https://youtu.be/of5-LhkX_VQ?t=1434)–[24:07](https://youtu.be/of5-LhkX_VQ?t=1447)). "We let that go for about two minutes" ([24:27](https://youtu.be/of5-LhkX_VQ?t=1467)). Pour at [26:26](https://youtu.be/of5-LhkX_VQ?t=1586): "It's totally working", then "Most of it did not get atomized" ([27:01](https://youtu.be/of5-LhkX_VQ?t=1621)–[27:11](https://youtu.be/of5-LhkX_VQ?t=1631)). The lot is the part that atomized. |
 | Oct 6 | 4yghtr: 180 g 6063 rods, CF plate, 1:1 booster, amplitude 50, 840 °C (this issue) | The 6063 end member comes from a different run, plate, booster and amplitude |
-| Oct 19–20 | 3.0432 g and 6.5676 g of 4047 powder dosed into two more cups, 7.5 and 15 wt % ([powder-doser issue 186](https://github.com/vertical-cloud-lab/powder-doser/issues/186#issuecomment-6281871091)) | Not atomized yet (no Al runs since Oct 22). "Nothing logs which tube held which powder." |
+| Oct 19–20 | 3.0432 g and 6.5676 g of 4047 powder dosed into two more cups, 7.5 and 15 wt % ([powder-doser issue 186](https://github.com/vertical-cloud-lab/powder-doser/issues/186#issuecomment-6281871091)) | Not atomized yet (no Al runs since Oct 22). "Nothing logs which tube held which powder." The 7.5 % cup's target used the computed 4.995 g plug; with a 2.854 g plug like Sep 30's it holds 7.92 wt % ([below](#the-plug-was-weighed-sep-30)). |
 | Oct 22 | c3k0n5: 169 g 4047 rods, small Mo plate, 1.5:1 booster, 810 °C (this issue) | Reads like 9fxeqt, also a fifth of 4047's Si |
 
 The transcripts and notes come from byu-vcl's `atomizer-training/` at
 [`50b2b47`](https://github.com/vertical-cloud-lab/byu-vcl/tree/50b2b47/atomizer-training)
 (`transcripts/whisper/`, `notes/groupD.md`). The run table is `atomizer-runs/runs.csv` on PR 286.
 
-- **No full-resolution frames of the Oct 2 melt.** I tried to fetch a full-resolution copy of the pour to look at the
-  melt surface. YouTube asked the client to sign in to prove it isn't a bot, even through the CubXL Pi, and I didn't
-  work around that check. byu-vcl's saved keyframes are 320×180, too small to show the melt.
+- **No full-resolution frames of the Oct 2 melt yet.** On Dec 19 YouTube asked yt-dlp to sign in through the CubXL
+  Pi. On Dec 20 it still did through the CubXL and room-camera Pis, but not through the atomizer HMI Pi, which is how
+  the Sep 30 frames above were fetched. The pour can be fetched the same way. byu-vcl's saved keyframes are 320×180,
+  too small to show the melt.
 
 **The powder-doser pass** read all 2,994 issue, PR and review records:
 
@@ -126,7 +160,7 @@ has the SEM's own record for each.*
   - At 5 kV the X-rays come from the top ~0.3 µm, so differences like these move Si/Al without any change in the bulk.
   - On rough particles, EDS scatters about 24 % (relative SD) against 8 % on polished samples
     ([Miler 2013](https://doi.org/10.5474/geologija.2013.001)).
-  - Here, AlSi10Mg powder read 20 % lower in Si/Al than a polished print (section 00). Both are larger than the 12 %
+  - Here, AlSi10Mg powder read 20 % lower in Si/Al than a polished print (section 00). Both are larger than the 13 %
     shift sought.
 - **Oct 28:** u23y78's two `sem_annotations` images are of the same stub, but the files don't say which field the
   `eds_analysis` spectrum came from.
@@ -197,7 +231,7 @@ it, and checks the product against the charge average. The closest cases:
      cup, a mixed melt would read about 0.019 against 6063's 0.006, more than ten times the spread between lots. Even
      5 kV EDS on 8rthq2 powder, if the bag has any, would show it.
 2. **ICP-OES** of u23y78, the rest of 9fxeqt, and an offcut of the 6063 bar the cups were turned from. If the charge
-   mixed, u23y78's Si is 0.164–0.182 × Si(9fxeqt) + the rest × Si(6063), to within a few percent relative. This also
+   mixed, u23y78's Si is 0.171 × Si(9fxeqt) + 0.829 × Si(6063), to within a few percent relative. This also
    shows whether 9fxeqt is 4047.
 3. **Polished cross-sections of u23y78 powder at 15 kV,** with point analyses on 30–50 particles:
    - all at the mixture value: it mixed;
