@@ -348,6 +348,15 @@ account and pick **BYU Vertical Cloud Lab**:
 python -c "import sys; sys.path.insert(0, 'youtube'); import generate_youtube_token as g; g.REPO = 'vertical-cloud-lab/digital-alloy-lab'; sys.argv = ['g', '--profile', 'full', '--to-github']; g.main()"
 ```
 
+**Downloading lab videos** (for frames): YouTube blocks `yt-dlp` on the runner, and current `yt-dlp` also
+needs a JavaScript runtime for YouTube's player challenges. Run `~/.venvs/ytframes/bin/yt-dlp` on the CubXL
+Pi. Since 2026-12-20 it is 2026.12.12, with Deno 2.9.8 in the same venv, so it needs no extra flags. It was
+installed in user space by `scripts/cubxl_pi_yt_dlp.sh`, which also says how to undo it (issue 159). The Pi has
+1 GB of RAM and runs a livestream, and `yt-dlp` peaks near 320 MB there. So fetch one clip at a time onto
+the SD card (its `/tmp` is a RAM disk) and `scp` it back. Stop at a sign-in check; don't retry around it.
+Don't print that Pi's process arguments (`ps aux`, `pgrep -a`): the livestream's ffmpeg carries its stream
+key in them. Use `ps -o pid,comm,etime` instead.
+
 ## Slack #lpbf-build (`SLACK_LPBF_BOT_TOKEN`)
 
 Slack #lpbf-build is a notification feed for the people who will build the desktop LPBF printer, not a
