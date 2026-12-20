@@ -17,6 +17,11 @@ run agree step for step until the first step where they choose differently. At s
 knowledge gradients are computed on the same models and candidates, so their values compare
 directly; past the first difference the runs part and only their regret compares.
 
+Every probe task died after 2 h 6 min to 2 h 23 min (00:47-01:04 UTC on 2026-12-18), when ORC's
+/nobackup folder reached its file quota, so the probe is read from its logs, over the steps they
+reached (0.7 to 3.5 full evaluations), with peak memory and hours from sacct
+(``results_pkgfn/followup/died_dec18.json``).
+
 Reads ``results_pkgfn/followup/pk_probe/`` (fetched by ``fetch_pkgfn.sh`` with ``DEST``) and
 writes ``results_pkgfn/followup/probe_tables.md`` and ``probe_summary.json``. Run from the repo
 root::
@@ -44,6 +49,8 @@ PROBE = HERE / "results_pkgfn" / "followup" / "pk_probe"
 OUT = HERE / "results_pkgfn" / "followup"
 VARIANTS = {"f32": "32 fantasies, 257 inner points", "i1025": "8 fantasies, 1025 inner points",
             "f32_i1025": "32 fantasies, 1025 inner points"}
+ARRAYS = {"f32": "16494110", "i1025": "16494111", "f32_i1025": "16494112"}
+DIED = OUT / "died_dec18.json"  # sacct's record of the probe tasks (they died at /nobackup's file quota)
 BUDGETS = (0.5, 1.0, 1.5, 2.0, 3.0, 4.0)
 
 
@@ -96,12 +103,21 @@ def main() -> None:
     summary, L = {}, ["# Issue 464 follow-up: a higher-fidelity knowledge gradient for pKGFN (a)", "",
                       "Written by `orc/pkgfn_probe.py`. Base: the full-budget (a) runs (8 fantasies, 257 inner points, "
                       "chunk 2). Probe: the same seeds from the same state with more fantasies or inner points, chunk 8, "
-                      "a 3 h cap. Budgets in full evaluations after the 16-point design (1051 each); d is the probe's "
+                      "a 3 h cap; every probe task died after 2 h 6 min to 2 h 23 min at /nobackup's file quota, so they "
+                      "are read from their logs, with peak memory and hours from sacct (died_dec18.json). Budgets in full evaluations after the 16-point design (1051 each); d is the probe's "
                       "log10 regret minus the base run's, per seed (negative: the probe did better).", ""]
+    died = json.loads(DIED.read_text())["tasks"] if DIED.exists() else []
     for tag, what in VARIANTS.items():
         runs = load_variant(tag)
         if not runs:
             continue
+        sacct = {t["seed"]: t for t in died if t["array"] == ARRAYS[tag]}
+
+        def hours(t: dict | None) -> float | None:
+            if not t:
+                return None
+            h, m, sec = (int(x) for x in t["elapsed"].split(":"))
+            return h + m / 60 + sec / 3600
         rows, s1, diffs, ratios, kg_rel = [], [], [], [], []
         for s, r in sorted(runs.items()):
             b = base.get(s)
@@ -130,8 +146,13 @@ def main() -> None:
                          "acq_median": float(np.median([e["acq_seconds"] for e in hp])) if hp else None,
                          "acq_last": hp[-1]["acq_seconds"] if hp else None,
                          "fit_median": float(np.median([e["fit_seconds"] for e in hp])) if hp else None,
-                         "peak_gib": r.get("peak_rss_mb", math.nan) / 1024 if not r.get("from_log") else None,
-                         "total_h": r.get("total_seconds", math.nan) / 3600 if not r.get("from_log") else None})
+                         "peak_gib": (r.get("peak_rss_mb", math.nan) / 1024 if not r.get("from_log")
+                                      else (sacct.get(s) or {}).get("max_rss_gib")),
+                         "total_h": (r.get("total_seconds", math.nan) / 3600 if not r.get("from_log")
+                                     else hours(sacct.get(s))),
+                         "groups": {g: sum(e["group"] == g for e in hp) for g in P.GROUPS},
+                         "groups_base_same_cost": {g: sum(e["group"] == g and e["cost"] <= hp[-1]["cost"] for e in hb)
+                                                   for g in P.GROUPS} if hp else {}})
         reg = {}
         for key in ("regret_refined", "regret_recommended"):
             reg[key] = {}
@@ -141,6 +162,7 @@ def main() -> None:
                 d = np.array([x for x in d if not np.isnan(x)])
                 if len(d):
                     reg[key][str(n_full)] = {"n": int(len(d)), "mean": float(d.mean()),
+                                             "sd": float(d.std(ddof=1)) if len(d) > 1 else None,
                                              "probe_better": int((d < 0).sum()), "base_better": int((d > 0).sum()),
                                              "same": int((d == 0).sum())}
         summary[tag] = {"what": what, "runs": rows, "step1": s1, "regret": reg,
@@ -157,6 +179,9 @@ def main() -> None:
                   f"seed {r_['seed']}: {r_['first_difference'] if r_['first_difference'] else 'none in ' + str(r_['steps']) + ' steps'}"
                   for r_ in rows) + (f" (median {np.median(nd):.0f})" if nd else "") + ".",
               f"- Acquisition time, probe over base over the steps both made: median {summary[tag]['acq_ratio_median']:.1f} times.",
+              "- Groups chosen (probe; base over the same cost): " + ", ".join(
+                  f"{g} {sum(r_['groups'][g] for r_ in rows)} ({sum(r_['groups_base_same_cost'].get(g, 0) for r_ in rows)})"
+                  for g in P.GROUPS if sum(r_['groups'][g] + r_['groups_base_same_cost'].get(g, 0) for r_ in rows)) + ".",
               "", "| seed | steps | full evaluations reached | median acquisition s | last step's acquisition s | "
               "median NUTS s | peak memory, GiB | hours |", "|---|---|---|---|---|---|---|---|"]
         for r_ in rows:
@@ -169,9 +194,10 @@ def main() -> None:
             cells = []
             for n_full in BUDGETS:
                 c = reg[key].get(str(n_full))
-                cells.append("n/a" if not c else f"{c['mean']:+.2f} ({c['probe_better']}/{c['base_better']}/{c['same']} of {c['n']})")
+                cells.append("n/a" if not c else f"{c['mean']:+.2f} ({c['probe_better']}/{c['base_better']}/{c['same']} of {c['n']}"
+                             + (f"; sd {c['sd']:.2f})" if c.get("sd") is not None else ")"))
             L.append(f"| {key.replace('regret_', '')} | " + " | ".join(cells) + " |")
-        L += ["", "(probe better / base better / same)", ""]
+        L += ["", "(probe better / base better / same of n seeds; sd: the per-seed differences' standard deviation)", ""]
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / "probe_tables.md").write_text("\n".join(L) + "\n")
     (OUT / "probe_summary.json").write_text(json.dumps(summary, indent=1))
