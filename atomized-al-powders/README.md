@@ -97,8 +97,9 @@ every file used. The three spectra were already committed as `data/box-2026-12-1
 - **The lots:** 4yghtr is the 6063 from the Oct 6 run, the first run in this issue. 9fxeqt is the lot logged as 4047.
   abc57t and c3k0n5 were imaged but got no spectrum.
 - **So TEAM's 20 kV, 30 mm and 52.7° did not come from the microscope that day.** The files don't say where they came
-  from; they could be an earlier setup or TEAM's defaults. On Oct 28, Nov 11 and Nov 13, TEAM's kV and working distance
-  did match the column (Nov 11 and 13 through all five kV), so the link works on some days and not on others.
+  from; they could be an earlier setup or TEAM's defaults. On Oct 28 TEAM's kV and working distance matched the SEM's
+  record, and on Nov 11 and 13 its kV followed the beam through all five settings. So the link works on some days and
+  not on others.
 
 ![Oct 26: what each record says](figures/oct26_session_kv.png)
 
@@ -115,8 +116,8 @@ the spectra.*
 
 The standards are in `data/standards-2026-11/`, renamed `<standard>_<kV>kV.msa` (`MANIFEST.csv` gives the original
 names, the zips and sha256 sums). MgO and Si were measured on Nov 11 and Al on Nov 13, each at 5, 10, 15, 20 and 25 kV,
-3.15–4.10 nA and about a million counts. They aren't from a Dec 16 session, as section 2 assumed; Dec 16 is the date of
-the DTSA-II session.
+3.15–4.10 nA and about a million counts. Section 2 had taken them for part of the DTSA-II session dated Dec 16; they
+are a month older.
 
 - **Each file was excited at the energy in its name.** The Duane-Hunt limits of the 5 kV files are 4.99 keV (Al),
   4.96 keV (Si) and 5.26 keV (MgO, an insulator with a weak continuum). The higher-kV files follow their headers
@@ -128,8 +129,9 @@ the DTSA-II session.
     0.00005. Normalized Si and Mg agree within 0.02 wt %;
   - at 15 keV against the 15 kV standards (his Dec 17 run: physically wrong, but a check of the pipeline), every
     k-ratio again agrees within 0.00005, at most 1 report SD;
-  - with 130.4 eV instead (the Dec 17 header's resolution, at 1.92 µs) the k-ratios move by up to 1.5 % relative.
-    So his DTSA-II detector used 127.9 eV, the resolution in the standards' headers.
+  - with 130.4 eV instead (the Dec 17 header's resolution, at 1.92 µs) the k-ratios move by up to 1.5 % relative at
+    5 keV and up to 4 % at 15 keV. So his DTSA-II detector was evidently set to 127.9 eV, the resolution in the
+    standards' headers.
 - **Nothing in sections 0, 3 and 4 changes.** Section 0's compositions and mixing test were built from his numbers,
   and the refit returns them.
 - **Controls against the same 5 kV standards.** These files carry no probe current, so 3.2 nA is assumed and only the
