@@ -352,6 +352,58 @@ def test_replay_stops_at_a_step_that_differs_from_its_log(monkeypatch, tmp_path,
         _short_run(monkeypatch, 2, replay_log=str(log))
 
 
+def test_quota_safe_output_keeps_what_a_full_quota_refuses(tmp_path):
+    import errno
+    import os
+
+    from benchmarks.partial_kgfn.orc import step3
+
+    refuse = {"n": 2}
+
+    def write(fd, data):
+        if refuse["n"]:
+            refuse["n"] -= 1
+            raise OSError(errno.EDQUOT, "Disk quota exceeded")
+        return os.write(fd, data[:7])  # short writes too
+
+    fd = os.open(tmp_path / "run.log", os.O_WRONLY | os.O_CREAT)
+    s = step3.QuotaSafeStream(fd, write=write)
+    for line in ("step 1\n", "step 2\n", "step 3\n"):
+        assert s.write(line) == len(line)  # never raises for the quota
+    s.flush()
+    os.close(fd)
+    assert (tmp_path / "run.log").read_text() == "step 1\nstep 2\nstep 3\n"
+    assert s.refused == 2 and s.pending == b""
+    bad = step3.QuotaSafeStream(fd)  # closed: any other error is raised as before
+    with pytest.raises(OSError):
+        bad.write("x")
+
+
+def test_result_file_waits_out_a_full_quota(monkeypatch, tmp_path):
+    import errno
+    from pathlib import Path
+
+    from benchmarks.partial_kgfn.orc import step3
+
+    real, refuse, slept = Path.write_text, {"n": 3}, []
+
+    def write_text(self, *a, **kw):
+        if refuse["n"]:
+            refuse["n"] -= 1
+            raise OSError(errno.EDQUOT, "Disk quota exceeded")
+        return real(self, *a, **kw)
+
+    monkeypatch.setattr(Path, "write_text", write_text)
+    path = tmp_path / "q1" / "pending_seed0.json"
+    assert step3.write_when_possible(path, '{"a": 1}', wait=5.0, sleep=slept.append) == 3
+    assert path.read_text() == '{"a": 1}' and slept == [5.0] * 3
+    assert not path.with_suffix(".tmp").exists()
+    refuse["n"] = 1
+    monkeypatch.setattr(Path, "write_text", lambda self, *a, **kw: (_ for _ in ()).throw(OSError(errno.EACCES, "no")))
+    with pytest.raises(OSError):
+        step3.write_when_possible(path, "{}", sleep=slept.append)
+
+
 # ---------------------------------------------------------------------------
 # The LPBF inner value: marginal means, the expected window, the weights
 # ---------------------------------------------------------------------------

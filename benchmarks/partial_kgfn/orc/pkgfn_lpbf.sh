@@ -11,6 +11,8 @@
 #   RUN=... SEEDS=20,42 bash pkgfn_lpbf.sh resubmit-a SHA                # (a) tasks slowed by a shared core
 #   RUN=... bash pkgfn_lpbf.sh submit-long SHA                           # (a) to the full budget, 48 h cap
 #   RUN=... bash pkgfn_lpbf.sh submit-d-long SHA                         # (d) to the full budget, 9 h cap
+#   RUN=... SEEDS=1,2,... bash pkgfn_lpbf.sh resume-a-long SHA           # (a) seeds that died, resumed from
+#                                                                        # their logs (RUN/replay/), from home
 #
 # On 2026-12-16 every action ran from the snapshot of dca04b5. submit-main ran at 04:19 UTC.
 # resubmit-a and submit-long were added to this file afterwards, and the same commands were run
@@ -40,7 +42,7 @@
 set -eo pipefail
 ulimit -c 0
 : "${RUN:?set RUN to the session folder}"
-ACTION="${1:?stage|submit-manu|submit-smoke|submit-main|resubmit-a|submit-long|submit-d-long}"
+ACTION="${1:?stage|submit-manu|submit-smoke|submit-main|resubmit-a|submit-long|submit-d-long|resume-a-long}"
 SHA="${2:?SHA}"
 d="$RUN/code/${SHA:0:12}"
 P="$d/benchmarks/partial_kgfn"
@@ -133,6 +135,21 @@ submit-d-long)
         RUNS="pending:1:point" RUNTAG=_long EXTRA="$PK0 --max-seconds 32400" \
         TAG=_d_long THREADS=1 TIME=10:00:00 CPUS=1 MEM=16G bash "$ORC" submit step3 "$SHA" pkgfn 0-47 < /dev/null)
     log_job "$j" "pKGFN (d), the file's costs, seeds 0-47, 9 h cap, 16 GB"
+    ;;
+resume-a-long)
+    # The 23 seeds of 16444610 that died at home's file quota (2026-12-17), resumed from their logs:
+    # each run repeats its log's steps, checking every one, then carries on (pkgfn_lpbf.py's
+    # replay_log). RUN/replay/ holds copies of the died logs (results_pkgfn/pk_lpbf/logs/pkgfn/,
+    # the same sha256). The first try, 16494800 (tag _long3), and the run from the start, 16494002,
+    # died together at 00:43 UTC on Dec 18, when /nobackup reached its own 2,000,000-file quota, so
+    # this one runs from home, with --quota-safe (step3.py): a full quota then holds back the log
+    # lines and the result file instead of killing the run. Same settings as 16444610 otherwise
+    # (2 threads on zen3, chunk 2, the allocator settings), so its steps match the died logs.
+    j=$(MALLOC_MMAP_THRESHOLD_=65536 MALLOC_TRIM_THRESHOLD_=0 OMP_WAIT_POLICY=PASSIVE OUTNAME=pk_lpbf \
+        RUNS="pending:1:saas" RUNTAG="${RESUMETAG:-_long4}" TAG="_a${RESUMETAG:-_long4}" \
+        EXTRA="$PK0 --chunk 2 --max-seconds 172800 --replay-log replay/pending_q1_saas_long_seed{seed}.log --quota-safe" \
+        THREADS=2 TIME=49:00:00 CPUS=2 MEM="${MEM:-96G}" bash "$ORC" submit step3 "$SHA" pkgfn "${SEEDS:?SEEDS=1,2,4,...}" < /dev/null)
+    log_job "$j" "pKGFN (a) long, the 23 seeds of 16444610 that died at the home file quota, resumed from their logs at ${SHA:0:8} (tag ${RESUMETAG:-_long4}, --quota-safe; 16494800 and 16494002 died at the /nobackup file quota), ${MEM:-96G}, 48 h cap"
     ;;
 *)
     echo "unknown action $ACTION" >&2; exit 1 ;;
