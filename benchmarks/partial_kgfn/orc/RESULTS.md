@@ -1745,7 +1745,7 @@ folder of this branch packed by `scripts/orc_bundle.sh`: `results/` (this run, 6
 `../results/mcmc_batch/` (419 files, with the hosted `sample_around_best` check since
 2026-12-15), `results_followup/` (the third session, 4898 files, added 2026-12-15) and
 `results_pkgfn/` (issue 464's session and its follow-ups, added 2026-12-16 as
-`issue464-orc-pkgfn-lpbf.tar` with 896 files, 1499 on 2026-12-20; the first four are unchanged,
+`issue464-orc-pkgfn-lpbf.tar` with 896 files, 1476 on 2026-12-20; the first four are unchanged,
 same bytes).
 `MANIFEST.csv` gives each tar's sha256 (built twice, from a clean worktree and from a working
 tree, with identical bytes); `REVIEW.json` is the check against byu-vcl
@@ -1772,7 +1772,7 @@ version; cite that one. The redaction gate passed in both runs that published it
   `sample_around_best` check. The first two bundles are unchanged (same bytes), and the record's
   `MANIFEST.csv` matches [`zenodo/MANIFEST.csv`](zenodo/MANIFEST.csv).
 - **Version 3** (prepared 2026-12-20, for `orc-data.yml` to publish): adds issue 464's bundle,
-  `issue464-orc-pkgfn-lpbf.tar` (`results_pkgfn/`, 1499 files): the session's 3 h 10 min arrays,
+  `issue464-orc-pkgfn-lpbf.tar` (`results_pkgfn/`, 1476 files): the session's 3 h 10 min arrays,
   the full-budget arrays ((d) on all 48 seeds, (a) on 25, the 23 others read from their logs),
   the follow-ups' reruns, replay and thread checks, probe and sacct records, and the logs of the
   23 resumed (a) runs (16576486) as they were at 10:01 UTC on Dec 20, while those runs were still
