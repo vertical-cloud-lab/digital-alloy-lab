@@ -92,6 +92,14 @@ The transcripts and notes come from byu-vcl's `atomizer-training/` at
     the powder might be clumped up again ... No, I think it's mixing") is still the only record of what was seen,
     and a sharper copy of the same footage wouldn't change that. The generator panel's numbers can be read (830 at
     24:34, the setpoint), but its unit labels can't.
+  - **Sep 30 (nzyjn0): the crucible shows, the melt surface doesn't.** The same route fetched 10:20–17:20 of
+    [`TFpU4uqVF9c`](https://youtu.be/TFpU4uqVF9c?t=620) at 1280×720 (62 MB in 70 s). Here the phone was held against
+    the viewport at 13:34, 14:16–14:36 and 15:56–16:04, so the crucible's glowing interior and the stopper rod show
+    (second figure below). The last of these comes right after "visibly thicker layer of oxide" (15:55). At 14:51
+    ("I still see something on one side, some leftover") the phone was pointed elsewhere. The melt surface at the
+    bottom of the crucible is small and saturated orange. At 720p it shows no leftover on one side and no oxide skin
+    that I can point to; at 14:30, with a lower exposure, there is only a lighter, mottled patch at the bottom. The
+    1.93 GB upload averages about 12 Mb/s, against 2.4 Mb/s served, and is the only sharper source.
   - **Why `yt-dlp` got through this time.** The room camera Pi and the CubXL Pi leave BYU's network from the same
     public IP (AS6510), so YouTube wasn't singling out the CubXL Pi. The difference is the client. The only `yt-dlp`
     on the CubXL Pi is the Oct 9 venv: version 2026.08.19, with no JavaScript runtime on the Pi. Current `yt-dlp`
@@ -120,6 +128,12 @@ The transcripts and notes come from byu-vcl's `atomizer-training/` at
 (melting seen), 23:41, 23:45 and 23:54 ("the powder might be clumped up again ... No, I think it's mixing"). Bottom:
 the same frames brightened (gamma 2.2). The window shows reflections and, at 23:37, a vertical part inside the
 chamber, but no glowing melt.*
+
+![The crucible in the Sep 30 run (nzyjn0) at 720p](../figures/sep30_crucible_720p.jpg)
+
+*The Sep 30 mixed charge (nzyjn0, AlSi10Mg powder in a 6063 cup) at 1280×720, fetched through the room camera Pi on
+Dec 20. Full-resolution crops through the viewport at 14:17, 14:24.5, 14:30 and 16:02: the crucible glows, with the
+stopper rod down its middle. At 14:30 the phone's exposure is lower.*
 
 ![YouTube's sign-in check in headed Chrome, Dec 20](../figures/youtube_signin_wall_2026-12-20.jpg)
 
