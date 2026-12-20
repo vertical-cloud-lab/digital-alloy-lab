@@ -51,6 +51,21 @@ p (two-sided sign flip) and the seeds each arm did better on are at the largest 
 | pKGFN (d), 9 h cap - EIFN, C's runs (default starts) | recommended | +0.28 [+0.17, +0.38] | +0.26 [+0.13, +0.39] | +0.26 [+0.11, +0.41] | +0.03 [-0.13, +0.19] | -0.16 [-0.33, +0.01] | -0.11 [-0.30, +0.09] (47 seeds) | 16 | 0.08 | 28 / 20 |
 | pKGFN (a), 48 h cap - pKGFN (d), 9 h cap | refined | -0.26 [-0.42, -0.08] | -0.04 [-0.19, +0.10] | +0.04 [-0.14, +0.23] | -0.02 [-0.16, +0.14] | -0.06 [-0.23, +0.10] | -0.02 [-0.31, +0.28] (25 seeds) | 16 | 0.50 | 23 / 25 |
 
+## The lead over the last 8 full evaluations, on the same seeds
+
+d at 16, 20 and 24 full evaluations, on every seed that reached the budget and on the seeds whose runs reached 24 (the same seeds at all three budgets).
+
+| first - second | metric | seeds | d at 16 | d at 20 | d at 24 |
+|---|---|---|---|---|---|
+| pKGFN (a), 48 h cap - EIFN, sample_around_best | refined | every seed | -0.28 [-0.44, -0.13], p < 0.001 (48) | -0.23 [-0.43, -0.05], p 0.02 (43) | -0.15 [-0.38, +0.06], p 0.21 (25) |
+| pKGFN (a), 48 h cap - EIFN, sample_around_best | refined | reached 24 | -0.38 [-0.61, -0.16], p 0.003 (25) | -0.18 [-0.39, +0.07], p 0.16 (25) | -0.15 [-0.38, +0.06], p 0.21 (25) |
+| pKGFN (a), 48 h cap - EIFN, sample_around_best | recommended | every seed | -0.28 [-0.44, -0.12], p 0.001 (48) | -0.17 [-0.34, +0.00], p 0.06 (43) | -0.17 [-0.36, +0.01], p 0.10 (25) |
+| pKGFN (a), 48 h cap - EIFN, sample_around_best | recommended | reached 24 | -0.24 [-0.44, -0.04], p 0.03 (25) | -0.10 [-0.31, +0.13], p 0.39 (25) | -0.17 [-0.36, +0.01], p 0.10 (25) |
+| pKGFN (d), 9 h cap - EIFN, sample_around_best | refined | every seed | -0.22 [-0.37, -0.07], p 0.008 (48) | -0.07 [-0.23, +0.07], p 0.35 (48) | -0.09 [-0.24, +0.06], p 0.23 (47) |
+| pKGFN (d), 9 h cap - EIFN, sample_around_best | refined | reached 24 | -0.22 [-0.38, -0.05], p 0.010 (47) | -0.07 [-0.23, +0.08], p 0.37 (47) | -0.09 [-0.24, +0.06], p 0.23 (47) |
+| pKGFN (d), 9 h cap - EIFN, sample_around_best | recommended | every seed | -0.24 [-0.44, -0.06], p 0.02 (48) | -0.08 [-0.25, +0.09], p 0.37 (48) | -0.20 [-0.35, -0.04], p 0.02 (47) |
+| pKGFN (d), 9 h cap - EIFN, sample_around_best | recommended | reached 24 | -0.28 [-0.46, -0.10], p 0.005 (47) | -0.11 [-0.27, +0.06], p 0.20 (47) | -0.20 [-0.35, -0.04], p 0.02 (47) |
+
 ## Where pKGFN spends its budget
 
 Share of each run's spend (mean over runs), evaluations per run (mean, median), runs that used the group, and of the records the runs made there, the share that no later step continued (for CALPHAD: compositions screened and never atomized).

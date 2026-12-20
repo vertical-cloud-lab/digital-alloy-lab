@@ -957,7 +957,9 @@ seeds each arm did better on:
    more: its refined regret falls from 8.9 to 5.4 ×10⁻³ while pKGFN (a)'s goes from 4.7 to 3.2. On
    the 25 seeds where (a) finished, the refined lead shrinks from 2.4 times at 16 (-0.38) to 1.4
    times at 24 (-0.15 [-0.38, +0.06], p = 0.21). By C's rule it goes from 1.7 to 1.5 times (-0.17
-   [-0.36, +0.01], p = 0.10).
+   [-0.36, +0.01], p = 0.10). At 20, which 43 of the 48 seeds reached, the refined lead is 1.7
+   times (-0.23 [-0.43, -0.05], p = 0.02). `tables.md`'s same-seed table gives these on every
+   seed and on the seeds that reached 24.
 2. **pKGFN (d) runs level with (a) after a slow start.** (d)'s median draw makes a worse initial
    recommendation (33 against 24 ×10⁻³), it trails (a) at 2 (-0.26 in (a)'s favor, p = 0.006), as
    (d) trailed (a) for EIFN in C, and it is level with (a) from 4 on (-0.06 to +0.04). Against EIFN

@@ -447,6 +447,30 @@ def tables(A_: dict, summary: dict) -> list[str]:
         L.append(f"| {LABELS[a]} - {LABELS[b]} | {ka.replace('regret_', '')} | "
                  + " | ".join(fmt_d(cs[n], n_all) for n in PAIRED) + f" | {tail} |")
     L.append("")
+    # The lead over the last 8 full evaluations on the same seeds: until every long run reaches 24
+    # (23 (a) runs died at ORC's home file quota), the comparison at 24 covers the easier seeds only,
+    # so the lead at 16 and 20 is also given on the seeds that reached 24
+    L += ["## The lead over the last 8 full evaluations, on the same seeds", "",
+          "d at 16, 20 and 24 full evaluations, on every seed that reached the budget and on the seeds whose "
+          "runs reached 24 (the same seeds at all three budgets).", "",
+          "| first - second | metric | seeds | d at 16 | d at 20 | d at 24 |", "|---|---|---|---|---|---|"]
+    summary["late_same_seeds"] = {}
+    late = [c for c in comps if c[0] in ("pkgfn_long", "pkgfn_d_long") and c[1] == "eifn_sab"]
+    for a, b, ka, kb in late:
+        if not A_[a] or not A_[b]:
+            continue
+        fin = {s for s, r in A_[a].items() if not np.isnan(value_at(r, 24, ka))}
+        rows = {"every seed": A_[a], "reached 24": {s: A_[a][s] for s in fin}}
+        name = f"{a} - {b} ({ka})"
+        summary["late_same_seeds"][name] = {}
+        for which, runs in rows.items():
+            cs = {n: paired(runs, A_[b], n, ka, kb) for n in (16, 20, 24)}
+            summary["late_same_seeds"][name][which] = {str(n): {k: v for k, v in c.items() if k not in ("d", "seeds")}
+                                                       for n, c in cs.items()}
+            cells = [("n/a" if not c.get("n") else f"{c['mean']:+.2f} [{c['lo']:+.2f}, {c['hi']:+.2f}], "
+                      f"p {fmt_p(c['p'])} ({c['n']})") for c in cs.values()]
+            L.append(f"| {LABELS[a]} - {LABELS[b]} | {ka.replace('regret_', '')} | {which} | " + " | ".join(cells) + " |")
+    L.append("")
     L += ["## Where pKGFN spends its budget", "",
           "Share of each run's spend (mean over runs), evaluations per run (mean, median), runs that used the "
           "group, and of the records the runs made there, the share that no later step continued (for CALPHAD: "
