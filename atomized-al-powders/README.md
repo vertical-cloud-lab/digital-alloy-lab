@@ -8,6 +8,14 @@ attachments to the issue.
 
 ## In short
 
+- **Dec 20 update, second ([section 0000](#0000-dec-20-update-2-which-4047-and-6063-compositions-and-can-particle-shape-make-mg-read-high)):**
+  - The comparisons use the Aluminum Association limits (4047: Si 11.0–13.0, Mg ≤ 0.10; 6063: Si 0.20–0.6, Mg
+    0.45–0.9), and simulated alloys at the middle of those ranges. Ronnie's DTSA-II quant uses no alloy composition,
+    only the MgO, Al and Si standards.
+  - Particle shape can't make Mg read high. Al absorbs Mg Kα only a little more than Al Kα, and a Monte Carlo of a
+    rastered 60 µm sphere reads 3 % less Mg than a flat surface, at 5 and at 15 kV.
+  - A MgO skin 1–4 nm thick (or 4–15 nm of spinel) does give the measured 1.4–3.2 wt % at 5 kV. At 15 kV the
+    same skin would read 0.35–0.8 wt %, so a 5/10/15 kV series on one field separates skin from bulk.
 - **Dec 20 update ([section 000](#000-dec-20-update-the-oct-26-session-and-a-refit-against-ronnies-measured-standards)):**
   - "Oct 26" is the SEM session filed on Box as `2026-10-27`. All 20 of its images record HV 5.00 kV, and its three
     spectra end at 5.05–5.10 keV, while TEAM wrote 20.0 kV and a 30.00 mm working distance. The beam was at 5 kV.
@@ -63,6 +71,110 @@ attachments to the issue.
   megohm contacts, so a particle charges negatively. It looks bright because its field pushes its secondary electrons
   out. It darkens its neighbors because the same field deflects theirs. Charge spreading and local breakdown in the
   oxide make the moving "lava" contrast (literature below).
+
+## 0000. Dec 20 update (2): which 4047 and 6063 compositions, and can particle shape make Mg read high?
+
+Ronnie asked which 4047 and 6063 compositions the EDX results are compared against. He also suggested that Mg reads
+high because the particles are spheres rather than a polished surface, through absorption. The scripts are
+`scripts/dtsa2_sphere_mc.py` (DTSA-II Monte Carlo) and `scripts/sphere_mc_summary.py` (tables and figure).
+
+### The reference compositions
+
+| | 4047 | 6063 |
+|---|---|---|
+| Aluminum Association limits, wt % (the "specification" rows and the shaded bands in the figures) | Si 11.0–13.0, Mg ≤ 0.10, Fe ≤ 0.8, Cu ≤ 0.30, Mn ≤ 0.15, Zn ≤ 0.20 | Si 0.20–0.6, Mg 0.45–0.9, Fe ≤ 0.35, Cu, Mn, Cr, Zn and Ti ≤ 0.10 each |
+| Simulated alloy, wt % (`dtsa2_requant.py`, `edx_analysis.py`) | Al 86.40, Si 12.00, Fe 0.80, Cu 0.30, Zn 0.25, Mn 0.15, Mg 0.10 | Al 98.74, Mg 0.68, Si 0.40, Fe 0.18 |
+
+- **Ronnie's DTSA-II quant, and the refits against his standards, use no alloy composition.** Only the MgO, Al and Si
+  standards enter. The alloy limits are only what the results are compared with.
+- **The simulated alloys** put Si and Mg at the middle of their ranges (12.0 and 0.68 wt %). They are the controls in
+  section 2 and set the scale of the peak-ratio route: Si Kα/Al Kα is converted to wt % with the simulated 4047, and
+  Mg Kα/Al Kα with the simulated 6063.
+- **The mixing tests use the measured lots as end members,** not either composition.
+- **These are the registered limits, not the rods' own analysis.** The supplier's certificate (mill test report)
+  would give each heat's actual composition; none is in this repo.
+- One slip: the simulated 4047 has Zn 0.25 wt %, above the 0.20 limit. It moves 0.05 wt % between Zn and Al and changes
+  nothing above.
+
+### Particle shape lowers Mg a little; it can't raise it
+
+![Mg from a simulated sphere and a skin](figures/sphere_mc_mg.png)
+
+*A: Mg that a 60 µm sphere would read, against the flat surface it was simulated from and the lots as measured.
+B: the same spheres under a MgO skin. Gray bands: the alloy limits (A) and the lots' 5 kV Mg (B).*
+
+- **Why it's small:** what counts is how strongly the Al around it absorbs each line. Mg Kα (1.25 keV) is below
+  Al's K edge (1.56 keV), so Al absorbs it only a little more than Al Kα: 593 against 372 cm²/g. Si Kα
+  (1.74 keV) is above the edge, and Al absorbs it about 9× more (3,300 cm²/g). Section 0's remark about particle shape
+  and absorption was about Si.
+- **Why it's downward:** on the half of a sphere facing the detector, X-rays leave along shorter paths than from a
+  flat surface at 35°; on the other half, along longer ones or through the particle. A line that Al absorbs more than
+  Al Kα gains a little on the near half and loses more on the far half.
+- **Monte Carlo** (`scripts/dtsa2_sphere_mc.py`): DTSA-II's NISTMonte, the beam rastered evenly over a 60 µm sphere
+  on carbon, 35° take-off, characteristic X-rays only, compared with a flat surface of the same alloy. The sphere is
+  far larger than the electron range (0.4 µm at 5 kV, 2.6 µm at 15 kV), so the result holds across these lots'
+  sizes. 6063 is the simulated alloy above; 4047 is Al-12Si-0.1Mg, without the minor elements, which triple the run
+  time and barely change how Mg, Al and Si Kα are absorbed.
+
+| Simulated | Mg/Al, sphere ÷ flat | Si/Al, sphere ÷ flat | Mg, wt %: flat → sphere | Si, wt %: flat → sphere |
+|---|---|---|---|---|
+| 6063, 5 kV | 0.970 | 0.919 | 0.68 → 0.66 | 0.40 → 0.37 |
+| 6063, 15 kV | 0.974 | 1.040 | 0.68 → 0.66 | 0.40 → 0.42 |
+| 4047, 5 kV | 0.967 | 0.919 | 0.10 → 0.10 | 12.0 → 11.1 |
+| 4047, 15 kV | 0.971 | 1.021 | 0.10 → 0.10 | 12.0 → 12.2 |
+
+- **Measured at 5 kV:** 4yghtr (6063) reads 1.41–1.51 wt % Mg, 2.1–2.2× 6063's mid-range of 0.68. 9fxeqt and c3k0n5
+  (logged as 4047) read 2.06–3.22 wt %, 20–30× 4047's 0.10 maximum. Shape alone moves Mg by 3 %, and downward.
+- **Neighbors push the same way.** The simulated sphere stands alone. In packed powder, neighboring particles also block
+  part of each X-ray path, which costs the more strongly absorbed lines most. That lowers Mg/Al and Si/Al further.
+  - The one powder-and-polished pair on this detector agrees. AlSi10Mg at 15 kV gives Mg Kα/Al Kα 0.0087 ± 0.0011 on
+    the Apr 17 powder and 0.0127 ± 0.0012 on the Apr 30 polished print; Si Kα/Al Kα is 0.050 against 0.061.
+  - They are different samples and the print's fit is poor (reduced χ² 113), so read this as a direction, not a size.
+- **The method doesn't inflate Mg on a flat surface.** Against the same 5 kV standards, AlSi10Mg (the polished Aug 19
+  sample, and Sep 16 and 23) reads 0.24–0.27 wt % Mg (limits 0.20–0.45), and the Al standard read as an unknown gives
+  0.00 (section 000).
+
+### What can make Mg read high: Mg at the surface
+
+- **A 5 kV beam takes its X-rays from the top ~0.3 µm,** so an oxide skin a few nm thick counts. Here shape does
+  matter: over most of a sphere the beam crosses the skin at a slant. The same skin therefore adds about twice as much
+  Mg on a sphere as on a flat surface (5 nm of MgO on 6063: +3.6 wt % against +1.9 wt % at 5 kV).
+- **On a 60 µm sphere, each nm of MgO adds about 0.73–0.75 wt % Mg at 5 kV, but only 0.10 wt % at 15 kV.**
+
+| Lot | Mg at 5 kV, wt % (Ronnie's quant) | MgO skin that gives it | What 15 kV would then read, wt % |
+|---|---|---|---|
+| 4yghtr (6063; bulk taken as 0.68) | 1.41–1.51 | 1.1–1.2 nm | 0.76–0.78 |
+| 9fxeqt (logged as 4047; bulk taken as 0.10) | 2.06–2.36 | 2.7–3.1 nm | 0.35–0.39 |
+| c3k0n5 (4047; bulk taken as 0.10) | 2.87–3.22 | 3.8–4.3 nm | 0.46–0.51 |
+
+- **A skin like that is likely.** It takes 1–4 nm of MgO, or 4–15 nm of spinel (MgAl₂O₄), which holds 3.5× less Mg
+  per nm.
+  - Al powder carries a 2–4 nm oxide once it meets air
+    ([Trunov 2005](https://doi.org/10.1016/j.combustflame.2004.10.010)).
+  - In Al-Si-Mg powder heated past about 400 °C, the dissolved Mg moves into that oxide until Mg/Al is about 0.5,
+    spinel's ratio (synchrotron XPS of the top 1.5 nm,
+    [Mater. Trans. 42 (2001) 1373](https://www.jstage.jst.go.jp/article/matertrans/42/7/42_7_1373/_article/-char/en)).
+  - These melts sat at 810–840 °C under 13–140 ppm O₂. Of Al, Si and Mg, Mg is the most volatile and the most
+    readily oxidized.
+- **The thicknesses for 9fxeqt and c3k0n5 assume 4047's 0.10 wt % bulk Mg.** By their Si these lots aren't 4047, so
+  their bulk Mg is unknown. If the rods hold more Mg, the skin is thinner.
+- **A skin doesn't explain the Si.** 4yghtr also reads about 1 wt % more Si than 6063 allows (1.65–1.69 against
+  0.2–0.6), and the "4047" lots far too little. A MgO skin lowers Si by a few % of its value; it can't add or remove
+  whole percent. That still needs a bulk check.
+
+### How to tell skin, bulk and shape apart in one session
+
+1. **Measure one field at 5, 10 and 15 kV,** each against standards measured at the same kV (Ronnie has MgO, Al and
+   Si at all three).
+   - Mg in a skin falls steeply with kV: about 1.45 → 0.77 wt % for 4yghtr, and 2.1–3.2 → 0.35–0.51 for the "4047"
+     lots.
+   - Mg in the bulk reads the same at every kV.
+   - Shape alone reads about 3 % low at every kV.
+2. **Polish a mounted cross-section of the powder** and measure at 5 kV. With the skin cut away, Mg should drop to the
+   bulk value.
+3. **Take a 5 kV spectrum of the commercial AlSi10Mg powder** (Mg 0.20–0.45 %). It shows whether commercial powder
+   carries the same skin or only ours does.
+4. **ICP-OES on the rods and lots** gives the bulk without any skin.
 
 ## 000. Dec 20 update: the Oct 26 session, and a refit against Ronnie's measured standards
 
@@ -605,6 +717,11 @@ manual search.
 6. **For any future mixed charge:** weigh every part, and keep samples of each input.
 
 ## Files
+
+- Section 0000 (Dec 20, second update): `scripts/dtsa2_sphere_mc.py` (DTSA-II Monte Carlo, run with `run_dtsa2.sh`;
+  about 15 min on four cores), `data/dtsa2/sphere_mc.csv` (emitted and generated Mg, Al, Si and O Kα per case),
+  `scripts/sphere_mc_summary.py` (reads it, writes `data/sphere_mc_summary.csv`, `data/sphere_mc_skin_fit.csv`,
+  `data/sphere_mc_skin_needed.csv` and `figures/sphere_mc_mg.png`).
 
 - `data/edx-2026-12-17/`: the eight `.msa` spectra as attached to the issue, renamed `<lot>_<area>.msa`.
   `MANIFEST.csv` gives the original names and sha256 sums.
