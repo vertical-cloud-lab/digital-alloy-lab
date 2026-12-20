@@ -5,8 +5,8 @@
 #   ssh -o BatchMode=yes -o LogLevel=ERROR "$CUBXL_PI_USERNAME@$CUBXL_PI_HOSTNAME" 'bash -s' < scripts/cubxl_pi_yt_dlp.sh
 #   ssh ... 'bash -s -- of5-LhkX_VQ' < scripts/cubxl_pi_yt_dlp.sh    # then list one video's formats as a check
 #
-# It updates the venv ~/.venvs/ytframes in place. byu-vcl PR 268 made that venv on 2026-10-09, and byu-vcl's
-# tooling calls ~/.venvs/ytframes/bin/yt-dlp. Current yt-dlp needs a JavaScript runtime to solve YouTube's
+# It updates the venv ~/.venvs/ytframes in place, so anything that calls ~/.venvs/ytframes/bin/yt-dlp gets the
+# new version. byu-vcl PR 268 made that venv on 2026-10-09. Current yt-dlp needs a JavaScript runtime to solve YouTube's
 # player challenges. The `pin-deno` extra installs Deno from PyPI into the venv's bin/, which is where yt-dlp
 # looks first, so it needs no PATH change or config file. `pin` and `pin-deno` hold every dependency at the
 # versions that yt-dlp release was built with.
