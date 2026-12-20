@@ -8,6 +8,11 @@ attachments to the issue.
 
 ## In short
 
+- **Dec 20 update ([section 000](#000-dec-20-update-the-oct-26-session-and-a-refit-against-ronnies-measured-standards)):**
+  - "Oct 26" is the SEM session filed on Box as `2026-10-27`. All 20 of its images record HV 5.00 kV, and its three
+    spectra end at 5.05–5.10 keV, while TEAM wrote 20.0 kV and a 30.00 mm working distance. The beam was at 5 kV.
+  - Fitting the raw spectra against Ronnie's measured MgO, Al and Si standards reproduces his k-ratios to the fourth
+    decimal, at 5 kV and at 15 kV. Against the same standards, AlSi10Mg reads 11.7–11.9 wt % Si.
 - **Dec 19 update ([section 00](#00-dec-19-update-what-the-box-copy-adds)), from the Box copy:**
   - The SEM's own record in every Dec 17 TIFF is 5.00 kV. TEAM's 15 kV was stale, and so were its working distance and
     take-off angle. The same happened on Oct 26, when TEAM wrote 20 kV.
@@ -59,6 +64,92 @@ attachments to the issue.
   out. It darkens its neighbors because the same field deflects theirs. Charge spreading and local breakdown in the
   oxide make the moving "lava" contrast (literature below).
 
+## 000. Dec 20 update: the Oct 26 session, and a refit against Ronnie's measured standards
+
+On Dec 20 Ronnie asked which run section 00's "Oct 26 (20 kV recorded, 5 kV beam)" refers to, and what voltage the
+beam was supposed to have. He also posted the MgO, Al and Si standard spectra he quantifies against
+([caliber issue 12](https://github.com/vertical-cloud-lab/caliber/issues/12#issuecomment-7877095979)). The scripts are
+`scripts/oct26_session.py` (the session table, both figures, the standards' Duane-Hunt limits and the comparison with
+his reports) and `scripts/dtsa2_fit_measured_standards.py` (DTSA-II).
+
+### "Oct 26" is an SEM session, filed on Box as `2026-10-27`
+
+It isn't an atomizer run. It is the SEM session Ronnie described in the issue that afternoon ("I went and looked at 4
+of the powders under the SEM today"). Its files are in a Box folder named `2026-10-27`, but every TIFF and every
+spectrum in it is dated Oct 26.
+
+| Time (Oct 26, PM) | What | Lot | What was recorded |
+|---|---|---|---|
+| 2:22–2:58 | 20 SEM images (137× fields and close-ups) | abc57t, c3k0n5, 4yghtr, 9fxeqt | SEM's own record (TIFF metadata and data bar): **HV 5.00 kV**, 0.10 nA, spot 8, WD 10.03–10.06 mm |
+| 3:12 | spectrum `EDS 9fxeqt`, 119 s live | 9fxeqt | TEAM: **20.0 kV** (`.msa` and `.spc`), WD **30.00 mm** (`.xml`), take-off 52.7°. Duane-Hunt limit **5.10 keV** |
+| 3:19 | spectrum `EDS sun spot`, 79 s live | 4yghtr | the same TEAM values. Duane-Hunt limit **5.08 keV** |
+| 3:22 | spectrum `EDS broader sarea`, 149 s live | 4yghtr | the same TEAM values. Duane-Hunt limit **5.05 keV** |
+
+(`data/box-2026-12-20/oct26_session.csv`. `data/box-2026-12-20/MANIFEST.csv` gives the Box path, size and sha256 of
+every file used. The three spectra were already committed as `data/box-2026-12-19/spectra/2026-10-26_*.msa`.)
+
+- **The beam was supposed to be at 5 kV, and it was.** The SEM recorded 5.00 kV in every image of the session, and the
+  continuum of all three spectra ends at 5.05–5.10 keV. A 20 kV beam on the same detector (the Nov 13 Al standard)
+  gives continuum out to 20 keV. These spectra have 18–26 of about a million counts above 5.5 keV.
+- **No image was saved while the spectra were taken.** The last image is from 2:58 PM, 14 minutes before the first
+  spectrum. In that gap the current was raised: the spectra collected 6,800–12,900 counts/s, about what 3.3 nA gave on
+  Dec 17 and some 30× what 0.10 nA would give. The kV didn't change; the Duane-Hunt limit pins it at 5 kV.
+- **The lots:** 4yghtr is the 6063 from the Oct 6 run, the first run in this issue. 9fxeqt is the lot logged as 4047.
+  abc57t and c3k0n5 were imaged but got no spectrum.
+- **So TEAM's 20 kV, 30 mm and 52.7° did not come from the microscope that day.** The files don't say where they came
+  from; they could be an earlier setup or TEAM's defaults. On Oct 28, Nov 11 and Nov 13, TEAM's kV and working distance
+  did match the column (Nov 11 and 13 through all five kV), so the link works on some days and not on others.
+
+![Oct 26: what each record says](figures/oct26_session_kv.png)
+
+*A: the SEM's own record for every image (blue circles), TEAM's header for each spectrum (orange crosses), and the
+Duane-Hunt limit of the same spectra (green diamonds). B: the three Oct 26 spectra against the Nov 13 Al standard
+measured at 5 kV (dashed) and at 20 kV on the same detector, each scaled to its Al Kα peak.*
+
+![Oct 26 data bars](figures/oct26_databars.png)
+
+*The data bars burned into three of the session's TIFFs: the first image, a 4yghtr field, and the last image before
+the spectra.*
+
+### Refit against the measured standards
+
+The standards are in `data/standards-2026-11/`, renamed `<standard>_<kV>kV.msa` (`MANIFEST.csv` gives the original
+names, the zips and sha256 sums). MgO and Si were measured on Nov 11 and Al on Nov 13, each at 5, 10, 15, 20 and 25 kV,
+3.15–4.10 nA and about a million counts. They aren't from a Dec 16 session, as section 2 assumed; Dec 16 is the date of
+the DTSA-II session.
+
+- **Each file was excited at the energy in its name.** The Duane-Hunt limits of the 5 kV files are 4.99 keV (Al),
+  4.96 keV (Si) and 5.26 keV (MgO, an insulator with a weak continuum). The higher-kV files follow their headers
+  (`data/standards-2026-11/duane_hunt.csv`).
+- **The fit reproduces both of Ronnie's reports from the raw spectra.** This is DTSA-II's filter fit against these
+  standards, with MgO entered as MgO, the probe currents from the headers, a 35° take-off angle and an SDD of 127.9 eV
+  at Mn Kα:
+  - at 5 keV against the 5 kV standards (his Dec 18 requant of the 5 kV copies), every k-ratio rounds to his, within
+    0.00005. Normalized Si and Mg agree within 0.02 wt %;
+  - at 15 keV against the 15 kV standards (his Dec 17 run: physically wrong, but a check of the pipeline), every
+    k-ratio again agrees within 0.00005, at most 1 report SD;
+  - with 130.4 eV instead (the Dec 17 header's resolution, at 1.92 µs) the k-ratios move by up to 1.5 % relative.
+    So his DTSA-II detector used 127.9 eV, the resolution in the standards' headers.
+- **Nothing in sections 0, 3 and 4 changes.** Section 0's compositions and mixing test were built from his numbers,
+  and the refit returns them.
+- **Controls against the same 5 kV standards.** These files carry no probe current, so 3.2 nA is assumed and only the
+  normalized values mean anything:
+
+| Spectrum | Si, wt % | Mg, wt % | Specification |
+|---|---|---|---|
+| AlSi10Mg, 5 spectra (Aug 19 polished, Sep 16, Sep 23) | 11.7–11.9 | 0.24–0.27 | Si 9–11, Mg 0.20–0.45 |
+| Al standard of Nov 13, as an unknown | 0.06 | 0.00 | pure Al |
+| "4047" lots, Dec 17 (9fxeqt, c3k0n5) | 2.1–2.7 | 2.1–3.2 | 4047: Si 11–13 |
+| 4yghtr (6063), Dec 17 | 1.65–1.70 | 1.41–1.51 | 6063: Si 0.2–0.6, Mg 0.45–0.9 |
+| Oct 26 spectra at 5 keV (9fxeqt; 4yghtr ×2) | 1.9; 1.2–1.3 | 2.3; 1.3–1.9 | |
+| Oct 28 areas (u23y78, lo7ty1, by02uy, 09pol5) | 1.4, 1.2, 1.5, 4.4 | 0.9–1.4 | |
+
+(`data/dtsa2/measured_standards_quant.csv`; the comparison with the reports is `measured_standards_vs_report.csv`.)
+
+- **Against measured standards, AlSi10Mg reads 11.7–11.9 wt % Si**, 0.7–0.9 wt % above the top of its range, with its
+  Mg inside its range. The method finds Si when it is there, so the "4047" lots' 2.1–2.7 wt % is real: about a fifth
+  of 4047's.
+
 ## 00. Dec 19 update: what the Box copy adds
 
 On Dec 19 Sterling shared a copy of Ronnie's SEM folder on Box, because the original can't be given a public link.
@@ -71,8 +162,8 @@ no Pi needed. It holds:
 - an Al standard measured at 5, 10, 15, 20 and 25 kV on Nov 13;
 - AlSi10Mg spectra from April to September.
 
-**It doesn't hold the Dec 16/18 MgO, Al and Si standard spectra or the DTSA-II session**, so a refit against the
-measured standards still isn't possible. The scripts are `scripts/box_followup.py` (EDX, metadata and figures) and
+**It doesn't hold the MgO, Al and Si standard spectra or the DTSA-II session.** Ronnie posted the standards on Dec 20,
+and section 000 refits against them. The scripts are `scripts/box_followup.py` (EDX, metadata and figures) and
 `scripts/box_psd.py` (size and shape). Their outputs are in `data/box-2026-12-19/`, whose `MANIFEST.csv` gives the Box
 path, size and sha256 of every file used. Renamed copies of the spectra used are in `spectra/`.
 
@@ -85,7 +176,7 @@ Box already say "5kV" (`data/box-2026-12-19/tiff_metadata.csv`).
 | Session | TEAM's kV | TEAM's take-off / working distance | Amp time | Duane-Hunt limit | SEM's own HV |
 |---|---|---|---|---|---|
 | Aug 19, Sep 16, Sep 23 (AlSi10Mg) | 5 | 35.0–36.0° / 9.97–10.82 mm | 7.68 µs | 4.99–5.04 keV | 5.00 kV (Aug 19 TIFF) |
-| **Oct 26** (9fxeqt, 4yghtr) | **20** | **52.7° / 30.00 mm** | 7.68 µs | **5.05–5.10 keV** | 5 kV (data bars of the day's images) |
+| **Oct 26** (9fxeqt, 4yghtr; Box folder `2026-10-27`) | **20** | **52.7° / 30.00 mm** | 7.68 µs | **5.05–5.10 keV** | 5.00 kV (all 20 TIFFs, 2:22–2:58 PM; WD 10.03–10.06 mm; section 000) |
 | Oct 28 (u23y78, lo7ty1, by02uy, 09pol5) | 5 | 35.1–35.4° / 10.04–10.30 mm | 7.68 µs | 5.04–5.07 keV | 5.00 kV (TIFFs; WD 10.0–10.2 mm) |
 | Nov 13 (Al standard, five kV) | 5, 10, 15, 20, 25 | 35.4° | 7.68 µs | 4.99, 9.82 keV, then past 12 keV | (no TIFF) |
 | **Dec 17** (four lots) | **15** | **38.7° / 13.26 mm** | **1.92 µs** | **5.04–5.09 keV** | **5.00 kV (12 TIFFs; WD 9.60–10.11 mm)** |
@@ -95,8 +186,8 @@ detector's efficiency falls off. There it only shows that the continuum reaches 
 
 - **When TEAM's kV is right, its working distance matches the SEM's (about 10 mm) and its take-off angle is 35°.**
   - On Oct 26 and Dec 17, TEAM held a working distance the stage wasn't at (30.00 and 13.26 mm) and a kV the column
-    wasn't at (20 and 15 kV). So in those sessions TEAM was not picking up the microscope's state; it kept values from
-    an earlier setup.
+    wasn't at (20 and 15 kV). So in those sessions TEAM was not picking up the microscope's state. Where its values came
+    from (an earlier setup, or TEAM's defaults) isn't in the files.
   - On Nov 13, TEAM's kV followed the column through all five settings.
   - The `.spc` files, TEAM's own format, carry the same 15.0 and 20.0 kV, so this is not an export problem.
   - On Dec 17 the amplifier time was also 1.92 µs instead of the usual 7.68 µs (resolution 130.4 eV against 127.9 eV).
@@ -362,7 +453,7 @@ so the spectra alone cannot tell the two apart.
     17–43 of ~1.1 million counts lie above 5.5 keV. A 15 kV beam would need the particles and the tape in all eight
     fields, on four stubs and across a vent, to sit at the same −10 kV.
   - The standards in the report do reach 15 keV, but they were measured apart from the powders (3.95–3.96 nA against
-    3.32 nA, in a DTSA-II session dated Dec 16; the powder spectra are from 9:28–10:20 on Dec 17). They show the
+    3.32 nA; MgO and Si on Nov 11 and Al on Nov 13, section 000. The powder spectra are from 9:28–10:20 on Dec 17). They show the
     column was at 15 kV for the standards, not for the powders.
 - **For charging:** Ronnie saw charging particles in this session.
 - **To decide:** check the HV in the Dec 17 image data bars, or take one spectrum on the bare tape or the stub at the
@@ -500,8 +591,8 @@ manual search.
 
 ## 7. Next steps, fastest first
 
-1. **Done (section 00):** the Dec 17 TIFFs record 5.00 kV. Still missing from the Box copy: the three 5 kV standard
-   spectra and the DTSA-II session, needed to refit against the measured standards.
+1. **Done (sections 00 and 000):** the Dec 17 and Oct 26 TIFFs record 5.00 kV, and the refit against Ronnie's measured
+   standards reproduces his reports.
 2. **Before each session, compare TEAM's kV and working distance with the SEM's data bar** (section 00). A mismatch
    means TEAM isn't reading the microscope. A spot spectrum on the flake in 4yghtr would say whether it is oxide.
 3. **EDS of the rod stock logged as 4047:** a polished slice at 15 kV, with the MgO, Al and Si standards measured at the
@@ -533,6 +624,12 @@ manual search.
   `tiff_metadata.csv` (the SEM's own record for every TIFF read), `edx_sessions.csv` (Si/Al and Mg/Al per 5 kV
   spectrum), `mixing_pooled.csv`, and `psd/` (sizes from the new fields, `psd_by_session.csv`).
 - `scripts/box_followup.py`, `scripts/box_psd.py`: section 00. Both need a local copy of the Box folder for the TIFFs.
+- Section 000: `data/box-2026-12-20/` (`oct26_session.csv`: the SEM's record of every Oct 26 image and TEAM's record
+  and the Duane-Hunt limit of every Oct 26 spectrum; `MANIFEST.csv`; `team/`, TEAM's `.xml` and `.spc` for the three
+  spectra), `data/standards-2026-11/` (Ronnie's MgO, Al and
+  Si standards at 5–25 kV, `MANIFEST.csv`, `duane_hunt.csv`), `data/dtsa2/measured_standards_*.csv`,
+  `figures/oct26_session_kv.png`, `figures/oct26_databars.png`, `scripts/oct26_session.py` (needs `--box-dir` with
+  the Oct 26 TIFFs and TEAM files for the table and the data bars) and `scripts/dtsa2_fit_measured_standards.py`.
 - `scripts/`:
   - `run_dtsa2.sh`: runs a Jython script against DTSA-II headless. Install DTSA-II Polaris with
     `java -jar dtsa2_Polaris_nojre.jar -options opts.properties`, and use a Java 26 runtime with `--enable-preview`,
@@ -550,6 +647,8 @@ To rebuild:
 DTSA2_HOME=... JAVA26=... scripts/run_dtsa2.sh scripts/dtsa2_matrix_check.py
 DTSA2_HOME=... JAVA26=... scripts/run_dtsa2.sh scripts/dtsa2_requant.py
 DTSA2_HOME=... JAVA26=... scripts/run_dtsa2.sh scripts/dtsa2_matrix_check_5kv.py
+DTSA2_HOME=... JAVA26=... scripts/run_dtsa2.sh scripts/dtsa2_fit_measured_standards.py
+python scripts/oct26_session.py [--box-dir <Oct 26 files from Box>]
 cd scripts && python edx_analysis.py && python edx_5kv.py && python u23y78_psd.py
 ```
 
