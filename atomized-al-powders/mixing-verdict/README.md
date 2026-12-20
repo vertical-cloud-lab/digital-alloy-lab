@@ -11,7 +11,8 @@ The data show neither that the charge mixed nor that it failed to. Section 0's "
 (3.8σ)" and section 00's "about 3σ" only measured scatter within one stub. They are not evidence about mixing.
 
 - **The expected signal is smaller than the noise between lots.** The cup, plug and powder were all weighed on Sep 30,
-  so u23y78 was **17.1 % powder** ([below](#the-plug-was-weighed-sep-30)). A fully mixed melt then puts its Si Kα/Al Kα
+  so u23y78 was **17.1 % powder**, or a little less if powder stayed on the dosing funnel
+  ([below](#the-plug-was-weighed-sep-30)). A fully mixed melt then puts its Si Kα/Al Kα
   only **+0.0008** above the 6063 lot. The three lots that read as 6063 differ from each other by **0.0011** (SD of
   the lot means).
 - **It is ~3σ only against scatter within a stub.** Using the scatter between areas and sessions of the same stubs,
@@ -86,6 +87,12 @@ short cylinder with a vent hole in its center.*
 - **So the charge was 35.885 + 2.854 + 8.001 = 46.740 g, or 17.1 wt % powder.** The plug is 2.1 g lighter than the
   4.995 g computed from its drawing, but cup and plug together (38.74 g) match the 38.7 ± 0.7 g that the charge design
   assumed.
+- **The 8.0010 g also counts any powder left on the funnel.** A paper funnel sat in the cup's mouth from before the
+  tare ([21:16](https://youtu.be/QXSj0j1OqL8?t=1276)) through the start of the dose, as on Sep 29. That day the funnel
+  came off holding part of the dose: 0.976 g with the paper (`data/sep29_balance_readings.csv`). Nothing records
+  whether the Sep 30 funnel was tapped clean. Each 0.1 g left on it lowers the fraction by 0.18 percentage points:
+  17.1 % if none stayed, 16.2 % if 0.5 g did. The expected Si/Al shift falls in proportion, so the verdict doesn't
+  change.
 - **Only one plug was weighed.** If u23y78's cup took a different plug, each 0.1 g of difference moves the fraction by
   0.04 percentage points.
 - **The earlier pass missed it.** Powder-doser's earlier read of this video, at one frame per 10 s, lists readings only

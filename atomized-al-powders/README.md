@@ -9,8 +9,8 @@ attachments to the issue.
 ## In short
 
 - **Is the mixing result conclusive? No ([`mixing-verdict/`](mixing-verdict/README.md), Dec 20).** From the weighed
-  charge, u23y78 was 17.1 % powder, not the design's 18.6 %: the cup, plug (2.8543 g) and powder were all weighed on
-  Sep 30, in the loading video. Full mixing then moves its 5 kV Si/Al only +0.0008 above the 6063 lot. Lots that read as 6063 differ from each other by 0.0011. So the "3.8σ" and "~3σ"
+  charge, u23y78 was at most 17.1 % powder, not the design's 18.6 %: the cup, plug (2.8543 g) and powder were all
+  weighed on Sep 30, in the loading video (less if powder stayed on the dosing funnel). Full mixing then moves its 5 kV Si/Al only +0.0008 above the 6063 lot. Lots that read as 6063 differ from each other by 0.0011. So the "3.8σ" and "~3σ"
   below the line in sections 0 and 00 counted only the scatter within a stub. With the scatter between lots, the
   implied powder fraction is −0.12 ± 0.35: it neither shows mixing nor shows a failure to mix. Sectioning the
   un-atomized splats in the u23y78 and 8rthq2 bags, or ICP-OES of the powders, would settle it. That folder also has
