@@ -1440,7 +1440,7 @@ Issue 464 (2026-12-16):
 
 | file | what it does |
 |---|---|
-| [`../pkgfn_lpbf.py`](../pkgfn_lpbf.py), [`../test_pkgfn_lpbf.py`](../test_pkgfn_lpbf.py) | pKGFN for the LPBF network (evaluation groups, lineages, the shared atomization cost, the window inside the inner maximum, resuming from a log) and its 19 tests, which include `step3 --quota-safe`'s |
+| [`../pkgfn_lpbf.py`](../pkgfn_lpbf.py), [`../test_pkgfn_lpbf.py`](../test_pkgfn_lpbf.py) | pKGFN for the LPBF network (evaluation groups, lineages, the shared atomization cost, the window inside the inner maximum, resuming from a log) and its 22 tests, which include `step3 --quota-safe`'s |
 | [`pkgfn_lpbf.sh`](pkgfn_lpbf.sh) | the session's driver on the login node: stages C's initial fits, submits the Manu reproduction, the arrays, the resubmitted tasks and the long arrays, and (`resume-a-long`, PR 468) the died (a) seeds resumed from their logs |
 | [`unscrub_logs.py`](unscrub_logs.py) | run on ORC by the fetch: puts back numbers that a job's log scrub took for the user id, from the run's JSON (or, for a run killed before its JSON, from the log's own sequence of costs), and updates the provenance records |
 | [`memprobe_pkgfn.py`](memprobe_pkgfn.py) | the peak memory of each pKGFN phase over a few steps (the knowledge-gradient step's grows; `--chunk` bounds it) |
@@ -1711,8 +1711,9 @@ folder of this branch packed by `scripts/orc_bundle.sh`: `results/` (this run, 6
 `results_fixed_fantasy/` (the second session, 518 files), the hosted runs'
 `../results/mcmc_batch/` (419 files, with the hosted `sample_around_best` check since
 2026-12-15), `results_followup/` (the third session, 4898 files, added 2026-12-15) and
-`results_pkgfn/` (issue 464's session, 896 files, added 2026-12-16 as
-`issue464-orc-pkgfn-lpbf.tar`; the first four are unchanged, same bytes).
+`results_pkgfn/` (issue 464's session and its follow-ups, added 2026-12-16 as
+`issue464-orc-pkgfn-lpbf.tar` with 896 files, 1426 on 2026-12-20; the first four are unchanged,
+same bytes).
 `MANIFEST.csv` gives each tar's sha256 (built twice, from a clean worktree and from a working
 tree, with identical bytes); `REVIEW.json` is the check against byu-vcl
 `transcripts-archive/REVIEW.md`, tied to that `MANIFEST.csv`; `.zenodo.json` gives the
@@ -1737,3 +1738,9 @@ version; cite that one. The redaction gate passed in both runs that published it
   (`results_followup/`), and replaces the hosted bundle with the one that includes the
   `sample_around_best` check. The first two bundles are unchanged (same bytes), and the record's
   `MANIFEST.csv` matches [`zenodo/MANIFEST.csv`](zenodo/MANIFEST.csv).
+- **Version 3** (prepared 2026-12-20, for `orc-data.yml` to publish): adds issue 464's bundle,
+  `issue464-orc-pkgfn-lpbf.tar` (`results_pkgfn/`, 1426 files): the session's 3 h 10 min arrays,
+  the full-budget arrays ((d) on all 48 seeds, (a) on 25, the 23 others read from their logs),
+  and the follow-ups' reruns, replay and thread checks, probe and sacct records. The other four
+  bundles are unchanged (same bytes). The lab's redaction gate passed on these exact tars in a
+  local run. The 23 resumed (a) runs (16576486) are for a later version.
