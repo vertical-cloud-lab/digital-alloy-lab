@@ -69,11 +69,13 @@ table.video { width: auto; margin: 2pt 0 8pt; font-size: 10pt; line-height: 1.35
 table.video td { border: none; padding: 5pt 8pt; vertical-align: middle; }
 table.video img { width: 1.15in; display: block; }
 p.example { font-size: 9.5pt; border-left: 3px solid #1d3f8f; padding: 2pt 0 2pt 8pt; }
+table.example { break-inside: avoid; margin-top: 2pt; }
+table.example th, table.example td { padding: 1pt 4pt; }
 """
 
 # Sections that start on a new page when printed
 NEWPAGE = ["2. The controls", "3. Start Up", "4. Load", "5. Configure", "6. Atomizer Trial", "7. Cool Down",
-           "8. Powder", "9. Copper", "11. Troubleshooting", "12. Maintenance"]
+           "8. Powder", "11. Troubleshooting", "12. Maintenance"]
 # Subsections (h3) that start on a new page when printed, so a short one isn't split from its steps
 NEWPAGE_SUB = []
 
@@ -106,6 +108,8 @@ def html_body(md_text):
     for title in NEWPAGE_SUB:
         body = body.replace('<section class="sub"><h3 id="%s">' % slug(title),
                             '<section class="sub" style="break-before: page"><h3 id="%s">' % slug(title))
+    # The run-log example table: tighter rows, kept on one page
+    body = re.sub(r'(<p class="example">.*?</p>\s*)<table>', r'\1<table class="example">', body, flags=re.S)
     # Keep a number on the same line as its unit
     body = re.sub(r"(\d) (°C|N·m|mbar|bar|ppm|kHz|Hz|psi|g|mm|kg|%)(?=[\s.,;:)<])", "\\1\u00a0\\2", body)
     # In print the badge already sets the panel apart, so drop the colon after it
