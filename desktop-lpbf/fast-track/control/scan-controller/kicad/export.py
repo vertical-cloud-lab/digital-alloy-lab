@@ -73,7 +73,13 @@ def gerbers():
 def jlc_bom_cpl():
     """JLCPCB's BOM (Comment, Designator, Footprint, LCSC Part #) and CPL (Designator, Mid X, Mid Y, Layer, Rotation).
     LCSC numbers come from design.py, or from out/jlc_parts.json (resolved live from JLC's parts API) where design.py
-    leaves them blank. Rotations get JLC's per-package corrections from out/jlc_rotations.json when it exists."""
+    leaves them blank.
+
+    Rotations: out/jlc_footprint_check.json (jlc_footprint_check.py) holds each part's JLC rotation, found by laying
+    JLC's own library footprint for its LCSC part over the KiCad pads. A part it verified gets that rotation. Any
+    other part keeps its KiCad orientation and is listed to check in JLC's placement preview. (Until 2026-12-21 this
+    looked up out/jlc_rotations.json, kicad-jlcpcb-tools' unverified pattern table, under the wrong key, so no
+    correction was ever applied: every CPL row carried the KiCad orientation.)"""
     resolved = {}
     jp = OUT / "jlc_parts.json"
     if jp.exists():
@@ -84,17 +90,12 @@ def jlc_bom_cpl():
                 resolved[ref] = v["lcsc"]
             elif isinstance(v, str):
                 resolved[ref] = v
-    rot = {}
-    jr = OUT / "jlc_rotations.json"
-    if jr.exists():
-        raw = json.loads(jr.read_text())
-        rot = raw.get("footprints", raw) if isinstance(raw, dict) else {}
-
-    def correction(fpname):
-        v = rot.get(fpname)
-        if isinstance(v, dict):
-            v = v.get("correction", v.get("degrees", 0))
-        return float(v or 0)
+    verified = {}
+    jf = OUT / "jlc_footprint_check.json"
+    if jf.exists():
+        for ref, v in json.loads(jf.read_text()).get("parts", {}).items():
+            if v.get("verified") and v.get("jlc_rotation") is not None:
+                verified[ref] = float(v["jlc_rotation"])
 
     board = pcbnew.LoadBoard(str(PCB))
     assembled = [p for p in D.PARTS if not p.dnp and not p.ref.startswith(("TP", "MH"))]
@@ -121,9 +122,12 @@ def jlc_bom_cpl():
             # KiCad's board frame has +y down; JLC's CPL wants +y up from the board's lower-left corner
             x = pcbnew.ToMM(pos.x)
             y = D.BOARD_H - pcbnew.ToMM(pos.y)
-            r = (fp.GetOrientationDegrees() + correction(p.footprint.split(":")[1])) % 360
+            r = verified.get(p.ref, fp.GetOrientationDegrees()) % 360
             w.writerow([p.ref, f"{x:.3f}mm", f"{y:.3f}mm", "Top", f"{r:.0f}"])
+    unverified = sorted((q.ref for q in assembled if q.ref not in verified), key=nat)
     print(f"JLC BOM: {len(lines)} lines, {len(assembled)} placements; no LCSC number yet: {missing}")
+    print(f"CPL: {len(assembled) - len(unverified)} rotations verified against JLC's footprints; "
+          f"check in JLC's preview: {unverified}")
     return missing
 
 
