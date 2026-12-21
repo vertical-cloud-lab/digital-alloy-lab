@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-21T19:24:32Z",
+ "generated_utc": "2026-12-21T19:26:43Z",
  "board": "scan-controller.kicad_pcb",
  "bom": "out/jlc/scan-controller-bom.csv",
  "cpl": "out/jlc/scan-controller-cpl.csv",
@@ -10,7 +10,8 @@
  "conventions": {
   "rotation": "JLC rotation, counterclockwise-positive seen from the top (same sense as KiCad orientation)",
   "offset_mm": "KiCad board frame (x right, y down): where JLC's footprint origin must sit relative to the KiCad footprint origin so its pads land on KiCad's pads",
-  "cpl_mid_corrected": "CPL Mid X / Mid Y (mm) that put JLC's origin there (Mid Y = 100.000 - KiCad y)",
+  "cpl_mid_corrected": "CPL Mid X / Mid Y (mm) that put JLC's origin there (Mid X = KiCad x + 0.000, Mid Y = 100.000 - KiCad y)",
+  "cpl_position": "where the CPL row puts the part: at KiCad origin, at JLC origin (already corrected), or elsewhere (flagged)",
   "thresholds": {
    "residual_mm": 0.1,
    "offset_mm": 0.2,
@@ -38,17 +39,22 @@
     -0.002
    ],
    "flags": [
-    "CPL position (138.888, 84.502) does not match the board (139.200, 84.500)",
     "pin numbers differ: KiCad-only ['D1', 'D2', 'D3'], JLC-only ['41', '42', '43']",
     "residual 0.385 mm > 0.10 mm",
     "JLC origin is 0.312 mm from the KiCad origin (offset -0.312, -0.002 mm in KiCad x/y)"
    ],
    "notes": [
-    "pin names differ in wording at 27 of 40 comparable pins (no renumbering evident): 1: KiCad GPIO0 / JLC GP0_SPI0RX_I2C0SDA_UART0TX; 2: KiCad GPIO1 / JLC GP1_SPI0CSn_I2C0SCL_UART0RX; 4: KiCad GPIO2 / JLC GP2_SPI0SCK_I2C1SDA; 5: KiCad GPIO3 / JLC GP3_SPI0TX_I2C1SCL; 6: KiCad GPIO4 / JLC GP4_SPI0RX_I2C0SDA_UART1TX; 7: KiCad GPIO5 / JLC GP5_SPI0CSn_I2C0SCL_UART1RX; ..."
+    "pin names differ in wording at 27 of 40 comparable pins (no renumbering evident): 1: KiCad GPIO0 / JLC GP0_SPI0RX_I2C0SDA_UART0TX; 2: KiCad GPIO1 / JLC GP1_SPI0CSn_I2C0SCL_UART0RX; 4: KiCad GPIO2 / JLC GP2_SPI0SCK_I2C1SDA; 5: KiCad GPIO3 / JLC GP3_SPI0TX_I2C1SCL; 6: KiCad GPIO4 / JLC GP4_SPI0RX_I2C0SDA_UART1TX; 7: KiCad GPIO5 / JLC GP5_SPI0CSn_I2C0SCL_UART1RX; ...",
+    "CPL position already at JLC's origin (KiCad origin + offset)"
    ],
    "body_source": "layer99",
    "kicad_footprint": "Module:RaspberryPi_Pico_SMD",
    "kicad_orientation": 270,
+   "kicad_origin_cpl": [
+    139.2,
+    84.5
+   ],
+   "cpl_position": "at JLC origin",
    "jlc_title": "PICO 2",
    "rotation_basis": "numbered",
    "pin_mapping": "by pin number",
@@ -366,8 +372,8 @@
    "body_in_kicad_courtyard": 1.0,
    "rotation_changes": false,
    "cpl_mid_corrected": [
-    138.576,
-    84.504
+    138.888,
+    84.502
    ],
    "rotation_confidence": "medium"
   },
@@ -394,6 +400,11 @@
    "body_source": "layer99",
    "kicad_footprint": "Capacitor_SMD:CP_Elec_10x10",
    "kicad_orientation": 180,
+   "kicad_origin_cpl": [
+    141.1,
+    63.635
+   ],
+   "cpl_position": "at KiCad origin",
    "jlc_title": "RVT2A330M1010",
    "rotation_basis": "numbered",
    "pin_mapping": "by pin number",
@@ -488,6 +499,11 @@
    "body_source": "layer99",
    "kicad_footprint": "Capacitor_SMD:C_1210_3225Metric",
    "kicad_orientation": 0,
+   "kicad_origin_cpl": [
+    152.71,
+    23.9
+   ],
+   "cpl_position": "at KiCad origin",
    "jlc_title": "CL32B225KCJSNNE",
    "rotation_basis": "numbered",
    "pin_mapping": "by pin number",
@@ -585,6 +601,11 @@
    "body_source": "layer99",
    "kicad_footprint": "Capacitor_SMD:C_1210_3225Metric",
    "kicad_orientation": 90,
+   "kicad_origin_cpl": [
+    149.6,
+    68.885
+   ],
+   "cpl_position": "at KiCad origin",
    "jlc_title": "CL32B225KCJSNNE",
    "rotation_basis": "numbered",
    "pin_mapping": "by pin number",
@@ -684,6 +705,11 @@
    "body_source": "layer99",
    "kicad_footprint": "Capacitor_SMD:C_1206_3216Metric",
    "kicad_orientation": 180,
+   "kicad_origin_cpl": [
+    22.6,
+    75.7
+   ],
+   "cpl_position": "at KiCad origin",
    "jlc_title": "CL31A226KAHNNNE",
    "rotation_basis": "numbered",
    "pin_mapping": "by pin number",
@@ -783,6 +809,11 @@
    "body_source": "layer99",
    "kicad_footprint": "Capacitor_SMD:C_1206_3216Metric",
    "kicad_orientation": 270,
+   "kicad_origin_cpl": [
+    26.85,
+    71.45
+   ],
+   "cpl_position": "at KiCad origin",
    "jlc_title": "CL31A226KAHNNNE",
    "rotation_basis": "numbered",
    "pin_mapping": "by pin number",
@@ -880,6 +911,11 @@
    "body_source": "layer99",
    "kicad_footprint": "Capacitor_SMD:C_0603_1608Metric",
    "kicad_orientation": 0,
+   "kicad_origin_cpl": [
+    155.4,
+    67.385
+   ],
+   "cpl_position": "at KiCad origin",
    "jlc_title": "0603B222K500NT",
    "rotation_basis": "numbered",
    "pin_mapping": "by pin number",
@@ -977,6 +1013,11 @@
    "body_source": "layer99",
    "kicad_footprint": "Capacitor_SMD:C_0603_1608Metric",
    "kicad_orientation": 270,
+   "kicad_origin_cpl": [
+    156.9,
+    70.48
+   ],
+   "cpl_position": "at KiCad origin",
    "jlc_title": "CL10B332KB8NNNC",
    "rotation_basis": "numbered",
    "pin_mapping": "by pin number",
@@ -1074,6 +1115,11 @@
    "body_source": "layer99",
    "kicad_footprint": "Capacitor_SMD:C_0603_1608Metric",
    "kicad_orientation": 270,
+   "kicad_origin_cpl": [
+    164.15,
+    70.505
+   ],
+   "cpl_position": "at KiCad origin",
    "jlc_title": "CC0603KRX7R9BB104",
    "rotation_basis": "numbered",
    "pin_mapping": "by pin number",
@@ -1171,6 +1217,11 @@
    "body_source": "layer99",
    "kicad_footprint": "Capacitor_SMD:C_0805_2012Metric",
    "kicad_orientation": 270,
+   "kicad_origin_cpl": [
+    163.54,
+    56.56
+   ],
+   "cpl_position": "at KiCad origin",
    "jlc_title": "CL21A106KAYNNNE",
    "rotation_basis": "numbered",
    "pin_mapping": "by pin number",
@@ -1268,6 +1319,11 @@
    "body_source": "layer99",
    "kicad_footprint": "Capacitor_SMD:C_0603_1608Metric",
    "kicad_orientation": 0,
+   "kicad_origin_cpl": [
+    69.15,
+    84.25
+   ],
+   "cpl_position": "at KiCad origin",
    "jlc_title": "CC0603JRNPO9BN102",
    "rotation_basis": "numbered",
    "pin_mapping": "by pin number",
@@ -1365,6 +1421,11 @@
    "body_source": "layer99",
    "kicad_footprint": "Capacitor_SMD:C_0603_1608Metric",
    "kicad_orientation": 0,
+   "kicad_origin_cpl": [
+    65.35,
+    84.25
+   ],
+   "cpl_position": "at KiCad origin",
    "jlc_title": "CC0603KRX7R9BB104",
    "rotation_basis": "numbered",
    "pin_mapping": "by pin number",
@@ -1462,6 +1523,11 @@
    "body_source": "layer99",
    "kicad_footprint": "Capacitor_SMD:C_0603_1608Metric",
    "kicad_orientation": 0,
+   "kicad_origin_cpl": [
+    68.15,
+    89.75
+   ],
+   "cpl_position": "at KiCad origin",
    "jlc_title": "CC0603KRX7R9BB104",
    "rotation_basis": "numbered",
    "pin_mapping": "by pin number",
@@ -1559,6 +1625,11 @@
    "body_source": "layer99",
    "kicad_footprint": "Capacitor_SMD:C_0603_1608Metric",
    "kicad_orientation": 0,
+   "kicad_origin_cpl": [
+    79.888,
+    85.2
+   ],
+   "cpl_position": "at KiCad origin",
    "jlc_title": "CC0603KRX7R9BB104",
    "rotation_basis": "numbered",
    "pin_mapping": "by pin number",
@@ -1656,6 +1727,11 @@
    "body_source": "layer99",
    "kicad_footprint": "Capacitor_SMD:C_0805_2012Metric",
    "kicad_orientation": 0,
+   "kicad_origin_cpl": [
+    70.3,
+    53.27
+   ],
+   "cpl_position": "at KiCad origin",
    "jlc_title": "CL21A106KAYNNNE",
    "rotation_basis": "numbered",
    "pin_mapping": "by pin number",
@@ -1753,6 +1829,11 @@
    "body_source": "layer99",
    "kicad_footprint": "Capacitor_SMD:C_0805_2012Metric",
    "kicad_orientation": 270,
+   "kicad_origin_cpl": [
+    69.55,
+    46.19
+   ],
+   "cpl_position": "at KiCad origin",
    "jlc_title": "CL21A106KAYNNNE",
    "rotation_basis": "numbered",
    "pin_mapping": "by pin number",
@@ -1852,6 +1933,11 @@
    "body_source": "layer99",
    "kicad_footprint": "Capacitor_SMD:C_1206_3216Metric",
    "kicad_orientation": 180,
+   "kicad_origin_cpl": [
+    55.6,
+    38.75
+   ],
+   "cpl_position": "at KiCad origin",
    "jlc_title": "CL31A226KAHNNNE",
    "rotation_basis": "numbered",
    "pin_mapping": "by pin number",
@@ -1949,6 +2035,11 @@
    "body_source": "layer99",
    "kicad_footprint": "Capacitor_SMD:C_0603_1608Metric",
    "kicad_orientation": 0,
+   "kicad_origin_cpl": [
+    41.445,
+    54.65
+   ],
+   "cpl_position": "at KiCad origin",
    "jlc_title": "CC0603KRX7R9BB104",
    "rotation_basis": "numbered",
    "pin_mapping": "by pin number",
@@ -2046,6 +2137,11 @@
    "body_source": "layer99",
    "kicad_footprint": "Capacitor_SMD:C_0603_1608Metric",
    "kicad_orientation": 0,
+   "kicad_origin_cpl": [
+    41.575,
+    45.35
+   ],
+   "cpl_position": "at KiCad origin",
    "jlc_title": "CC0603KRX7R9BB104",
    "rotation_basis": "numbered",
    "pin_mapping": "by pin number",
@@ -2143,6 +2239,11 @@
    "body_source": "layer99",
    "kicad_footprint": "Capacitor_SMD:C_0603_1608Metric",
    "kicad_orientation": 0,
+   "kicad_origin_cpl": [
+    55.155,
+    52.975
+   ],
+   "cpl_position": "at KiCad origin",
    "jlc_title": "CC0603KRX7R9BB104",
    "rotation_basis": "numbered",
    "pin_mapping": "by pin number",
@@ -2240,6 +2341,11 @@
    "body_source": "layer99",
    "kicad_footprint": "Capacitor_SMD:C_0603_1608Metric",
    "kicad_orientation": 0,
+   "kicad_origin_cpl": [
+    55.155,
+    47.025
+   ],
+   "cpl_position": "at KiCad origin",
    "jlc_title": "CC0603KRX7R9BB104",
    "rotation_basis": "numbered",
    "pin_mapping": "by pin number",
@@ -2337,6 +2443,11 @@
    "body_source": "layer99",
    "kicad_footprint": "Capacitor_SMD:C_0603_1608Metric",
    "kicad_orientation": 0,
+   "kicad_origin_cpl": [
+    67.115,
+    25.475
+   ],
+   "cpl_position": "at KiCad origin",
    "jlc_title": "CC0603KRX7R9BB104",
    "rotation_basis": "numbered",
    "pin_mapping": "by pin number",
@@ -2434,6 +2545,11 @@
    "body_source": "layer99",
    "kicad_footprint": "Capacitor_SMD:C_0603_1608Metric",
    "kicad_orientation": 180,
+   "kicad_origin_cpl": [
+    54.865,
+    33.225
+   ],
+   "cpl_position": "at KiCad origin",
    "jlc_title": "CC0603KRX7R9BB104",
    "rotation_basis": "numbered",
    "pin_mapping": "by pin number",
@@ -2531,6 +2647,11 @@
    "body_source": "layer99",
    "kicad_footprint": "Capacitor_SMD:C_0603_1608Metric",
    "kicad_orientation": 180,
+   "kicad_origin_cpl": [
+    47.865,
+    33.225
+   ],
+   "cpl_position": "at KiCad origin",
    "jlc_title": "CC0603KRX7R9BB104",
    "rotation_basis": "numbered",
    "pin_mapping": "by pin number",
@@ -2628,6 +2749,11 @@
    "body_source": "layer99",
    "kicad_footprint": "Capacitor_SMD:C_0603_1608Metric",
    "kicad_orientation": 180,
+   "kicad_origin_cpl": [
+    40.865,
+    33.225
+   ],
+   "cpl_position": "at KiCad origin",
    "jlc_title": "CC0603KRX7R9BB104",
    "rotation_basis": "numbered",
    "pin_mapping": "by pin number",
@@ -2725,6 +2851,11 @@
    "body_source": "layer99",
    "kicad_footprint": "Capacitor_SMD:C_0603_1608Metric",
    "kicad_orientation": 180,
+   "kicad_origin_cpl": [
+    33.865,
+    33.225
+   ],
+   "cpl_position": "at KiCad origin",
    "jlc_title": "CC0603KRX7R9BB104",
    "rotation_basis": "numbered",
    "pin_mapping": "by pin number",
@@ -2822,6 +2953,11 @@
    "body_source": "layer99",
    "kicad_footprint": "Capacitor_SMD:C_0603_1608Metric",
    "kicad_orientation": 0,
+   "kicad_origin_cpl": [
+    29.655,
+    22.775
+   ],
+   "cpl_position": "at KiCad origin",
    "jlc_title": "CC0603KRX7R9BB104",
    "rotation_basis": "numbered",
    "pin_mapping": "by pin number",
@@ -2921,6 +3057,11 @@
    "body_source": "layer99",
    "kicad_footprint": "Capacitor_SMD:C_1206_3216Metric",
    "kicad_orientation": 0,
+   "kicad_origin_cpl": [
+    6.95,
+    12.43
+   ],
+   "cpl_position": "at KiCad origin",
    "jlc_title": "1206B472K102NT",
    "rotation_basis": "numbered",
    "pin_mapping": "by pin number",
@@ -3018,6 +3159,11 @@
    "body_source": "layer99",
    "kicad_footprint": "Capacitor_SMD:C_0805_2012Metric",
    "kicad_orientation": 90,
+   "kicad_origin_cpl": [
+    115.7,
+    58.0
+   ],
+   "cpl_position": "at KiCad origin",
    "jlc_title": "CL21A106KAYNNNE",
    "rotation_basis": "numbered",
    "pin_mapping": "by pin number",
@@ -3115,6 +3261,11 @@
    "body_source": "layer99",
    "kicad_footprint": "Capacitor_SMD:C_0805_2012Metric",
    "kicad_orientation": 180,
+   "kicad_origin_cpl": [
+    109.7,
+    41.94
+   ],
+   "cpl_position": "at KiCad origin",
    "jlc_title": "CL21A106KAYNNNE",
    "rotation_basis": "numbered",
    "pin_mapping": "by pin number",
@@ -3212,6 +3363,11 @@
    "body_source": "layer99",
    "kicad_footprint": "Capacitor_SMD:C_0805_2012Metric",
    "kicad_orientation": 180,
+   "kicad_origin_cpl": [
+    102.8,
+    35.5
+   ],
+   "cpl_position": "at KiCad origin",
    "jlc_title": "CL21B105KBFNNNE",
    "rotation_basis": "numbered",
    "pin_mapping": "by pin number",
@@ -3309,6 +3465,11 @@
    "body_source": "layer99",
    "kicad_footprint": "Capacitor_SMD:C_0805_2012Metric",
    "kicad_orientation": 180,
+   "kicad_origin_cpl": [
+    102.8,
+    38.5
+   ],
+   "cpl_position": "at KiCad origin",
    "jlc_title": "CL21A106KAYNNNE",
    "rotation_basis": "numbered",
    "pin_mapping": "by pin number",
@@ -3406,6 +3567,11 @@
    "body_source": "layer99",
    "kicad_footprint": "Capacitor_SMD:C_0603_1608Metric",
    "kicad_orientation": 0,
+   "kicad_origin_cpl": [
+    88.575,
+    57.65
+   ],
+   "cpl_position": "at KiCad origin",
    "jlc_title": "CC0603KRX7R9BB104",
    "rotation_basis": "numbered",
    "pin_mapping": "by pin number",
@@ -3503,6 +3669,11 @@
    "body_source": "layer99",
    "kicad_footprint": "Capacitor_SMD:C_0603_1608Metric",
    "kicad_orientation": 180,
+   "kicad_origin_cpl": [
+    88.325,
+    42.35
+   ],
+   "cpl_position": "at KiCad origin",
    "jlc_title": "CC0603KRX7R9BB104",
    "rotation_basis": "numbered",
    "pin_mapping": "by pin number",
@@ -3600,6 +3771,11 @@
    "body_source": "layer99",
    "kicad_footprint": "Capacitor_SMD:C_0603_1608Metric",
    "kicad_orientation": 0,
+   "kicad_origin_cpl": [
+    90.638,
+    39.225
+   ],
+   "cpl_position": "at KiCad origin",
    "jlc_title": "CC0603KRX7R9BB104",
    "rotation_basis": "numbered",
    "pin_mapping": "by pin number",
@@ -3697,6 +3873,11 @@
    "body_source": "layer99",
    "kicad_footprint": "Capacitor_SMD:C_0805_2012Metric",
    "kicad_orientation": 180,
+   "kicad_origin_cpl": [
+    86.638,
+    39.475
+   ],
+   "cpl_position": "at KiCad origin",
    "jlc_title": "CL21B105KBFNNNE",
    "rotation_basis": "numbered",
    "pin_mapping": "by pin number",
@@ -3794,6 +3975,11 @@
    "body_source": "layer99",
    "kicad_footprint": "Capacitor_SMD:C_0805_2012Metric",
    "kicad_orientation": 270,
+   "kicad_origin_cpl": [
+    83.062,
+    31.8
+   ],
+   "cpl_position": "at KiCad origin",
    "jlc_title": "CL21B105KBFNNNE",
    "rotation_basis": "numbered",
    "pin_mapping": "by pin number",
@@ -3891,6 +4077,11 @@
    "body_source": "layer99",
    "kicad_footprint": "Capacitor_SMD:C_0603_1608Metric",
    "kicad_orientation": 180,
+   "kicad_origin_cpl": [
+    82.312,
+    39.2
+   ],
+   "cpl_position": "at KiCad origin",
    "jlc_title": "CC0603KRX7R9BB104",
    "rotation_basis": "numbered",
    "pin_mapping": "by pin number",
@@ -3988,6 +4179,11 @@
    "body_source": "layer99",
    "kicad_footprint": "Capacitor_SMD:C_0603_1608Metric",
    "kicad_orientation": 180,
+   "kicad_origin_cpl": [
+    93.713,
+    29.615
+   ],
+   "cpl_position": "at KiCad origin",
    "jlc_title": "CC0603JRNPO9BN102",
    "rotation_basis": "numbered",
    "pin_mapping": "by pin number",
@@ -4085,6 +4281,11 @@
    "body_source": "layer99",
    "kicad_footprint": "Capacitor_SMD:C_0603_1608Metric",
    "kicad_orientation": 0,
+   "kicad_origin_cpl": [
+    94.775,
+    31.885
+   ],
+   "cpl_position": "at KiCad origin",
    "jlc_title": "CL10C220JB8NNNC",
    "rotation_basis": "numbered",
    "pin_mapping": "by pin number",
@@ -4182,6 +4383,11 @@
    "body_source": "layer99",
    "kicad_footprint": "Capacitor_SMD:C_0603_1608Metric",
    "kicad_orientation": 0,
+   "kicad_origin_cpl": [
+    105.975,
+    27.635
+   ],
+   "cpl_position": "at KiCad origin",
    "jlc_title": "CC0603KRX7R9BB104",
    "rotation_basis": "numbered",
    "pin_mapping": "by pin number",
@@ -4279,6 +4485,11 @@
    "body_source": "layer99",
    "kicad_footprint": "Capacitor_SMD:C_0805_2012Metric",
    "kicad_orientation": 0,
+   "kicad_origin_cpl": [
+    106.225,
+    30.135
+   ],
+   "cpl_position": "at KiCad origin",
    "jlc_title": "CL21B105KBFNNNE",
    "rotation_basis": "numbered",
    "pin_mapping": "by pin number",
@@ -4376,6 +4587,11 @@
    "body_source": "layer99",
    "kicad_footprint": "Capacitor_SMD:C_0603_1608Metric",
    "kicad_orientation": 180,
+   "kicad_origin_cpl": [
+    97.17,
+    42.485
+   ],
+   "cpl_position": "at KiCad origin",
    "jlc_title": "CC0603KRX7R9BB104",
    "rotation_basis": "numbered",
    "pin_mapping": "by pin number",
@@ -4473,6 +4689,11 @@
    "body_source": "layer99",
    "kicad_footprint": "Capacitor_SMD:C_0603_1608Metric",
    "kicad_orientation": 180,
+   "kicad_origin_cpl": [
+    83.12,
+    42.485
+   ],
+   "cpl_position": "at KiCad origin",
    "jlc_title": "CC0603KRX7R9BB104",
    "rotation_basis": "numbered",
    "pin_mapping": "by pin number",
@@ -4570,6 +4791,11 @@
    "body_source": "layer99",
    "kicad_footprint": "Capacitor_SMD:C_0805_2012Metric",
    "kicad_orientation": 90,
+   "kicad_origin_cpl": [
+    85.862,
+    26.2
+   ],
+   "cpl_position": "at KiCad origin",
    "jlc_title": "CL21B105KBFNNNE",
    "rotation_basis": "numbered",
    "pin_mapping": "by pin number",
@@ -4667,6 +4893,11 @@
    "body_source": "layer99",
    "kicad_footprint": "Capacitor_SMD:C_0603_1608Metric",
    "kicad_orientation": 180,
+   "kicad_origin_cpl": [
+    82.612,
+    23.95
+   ],
+   "cpl_position": "at KiCad origin",
    "jlc_title": "CC0603KRX7R9BB104",
    "rotation_basis": "numbered",
    "pin_mapping": "by pin number",
@@ -4764,6 +4995,11 @@
    "body_source": "layer99",
    "kicad_footprint": "Capacitor_SMD:C_0603_1608Metric",
    "kicad_orientation": 0,
+   "kicad_origin_cpl": [
+    68.15,
+    74.25
+   ],
+   "cpl_position": "at KiCad origin",
    "jlc_title": "CC0603KRX7R9BB104",
    "rotation_basis": "numbered",
    "pin_mapping": "by pin number",
@@ -4861,6 +5097,11 @@
    "body_source": "layer99",
    "kicad_footprint": "Capacitor_SMD:C_0603_1608Metric",
    "kicad_orientation": 0,
+   "kicad_origin_cpl": [
+    68.15,
+    79.75
+   ],
+   "cpl_position": "at KiCad origin",
    "jlc_title": "CC0603KRX7R9BB104",
    "rotation_basis": "numbered",
    "pin_mapping": "by pin number",
@@ -4958,6 +5199,11 @@
    "body_source": "layer99",
    "kicad_footprint": "Capacitor_SMD:C_0603_1608Metric",
    "kicad_orientation": 0,
+   "kicad_origin_cpl": [
+    89.888,
+    85.2
+   ],
+   "cpl_position": "at KiCad origin",
    "jlc_title": "CC0603KRX7R9BB104",
    "rotation_basis": "numbered",
    "pin_mapping": "by pin number",
@@ -5057,6 +5303,11 @@
    "body_source": "layer99",
    "kicad_footprint": "Capacitor_SMD:C_1206_3216Metric",
    "kicad_orientation": 270,
+   "kicad_origin_cpl": [
+    74.15,
+    64.75
+   ],
+   "cpl_position": "at KiCad origin",
    "jlc_title": "CL31B105KBHNNNE",
    "rotation_basis": "numbered",
    "pin_mapping": "by pin number",
@@ -5156,6 +5407,11 @@
    "body_source": "layer99",
    "kicad_footprint": "Capacitor_SMD:C_1206_3216Metric",
    "kicad_orientation": 270,
+   "kicad_origin_cpl": [
+    84.15,
+    64.75
+   ],
+   "cpl_position": "at KiCad origin",
    "jlc_title": "CL31B105KBHNNNE",
    "rotation_basis": "numbered",
    "pin_mapping": "by pin number",
@@ -5255,6 +5511,11 @@
    "body_source": "layer99",
    "kicad_footprint": "Capacitor_SMD:C_1206_3216Metric",
    "kicad_orientation": 180,
+   "kicad_origin_cpl": [
+    94.9,
+    72.75
+   ],
+   "cpl_position": "at KiCad origin",
    "jlc_title": "C3216X7R1H335KT000E",
    "rotation_basis": "numbered",
    "pin_mapping": "by pin number",
@@ -5352,6 +5613,11 @@
    "body_source": "layer99",
    "kicad_footprint": "Capacitor_SMD:C_0603_1608Metric",
    "kicad_orientation": 0,
+   "kicad_origin_cpl": [
+    94.15,
+    66.25
+   ],
+   "cpl_position": "at KiCad origin",
    "jlc_title": "CC0603JRNPO9BN102",
    "rotation_basis": "numbered",
    "pin_mapping": "by pin number",
@@ -5449,6 +5715,11 @@
    "body_source": "layer99",
    "kicad_footprint": "Capacitor_SMD:C_0603_1608Metric",
    "kicad_orientation": 180,
+   "kicad_origin_cpl": [
+    61.75,
+    69.375
+   ],
+   "cpl_position": "at KiCad origin",
    "jlc_title": "CC0603KRX7R9BB104",
    "rotation_basis": "numbered",
    "pin_mapping": "by pin number",
@@ -5546,6 +5817,11 @@
    "body_source": "layer99",
    "kicad_footprint": "Capacitor_SMD:C_0603_1608Metric",
    "kicad_orientation": 0,
+   "kicad_origin_cpl": [
+    67.888,
+    72.2
+   ],
+   "cpl_position": "at KiCad origin",
    "jlc_title": "CC0603KRX7R9BB104",
    "rotation_basis": "numbered",
    "pin_mapping": "by pin number",
@@ -5643,6 +5919,11 @@
    "body_source": "layer99",
    "kicad_footprint": "Capacitor_SMD:C_0603_1608Metric",
    "kicad_orientation": 0,
+   "kicad_origin_cpl": [
+    76.15,
+    71.75
+   ],
+   "cpl_position": "at KiCad origin",
    "jlc_title": "CC0603KRX7R9BB104",
    "rotation_basis": "numbered",
    "pin_mapping": "by pin number",
@@ -5740,6 +6021,11 @@
    "body_source": "layer99",
    "kicad_footprint": "Capacitor_SMD:C_0603_1608Metric",
    "kicad_orientation": 0,
+   "kicad_origin_cpl": [
+    87.4,
+    65.75
+   ],
+   "cpl_position": "at KiCad origin",
    "jlc_title": "CC0603KRX7R9BB104",
    "rotation_basis": "numbered",
    "pin_mapping": "by pin number",
@@ -5837,6 +6123,11 @@
    "body_source": "layer99",
    "kicad_footprint": "Capacitor_SMD:C_0603_1608Metric",
    "kicad_orientation": 0,
+   "kicad_origin_cpl": [
+    96.65,
+    69.75
+   ],
+   "cpl_position": "at KiCad origin",
    "jlc_title": "CC0603KRX7R9BB104",
    "rotation_basis": "numbered",
    "pin_mapping": "by pin number",
@@ -5934,6 +6225,11 @@
    "body_source": "layer99",
    "kicad_footprint": "Capacitor_SMD:C_0603_1608Metric",
    "kicad_orientation": 90,
+   "kicad_origin_cpl": [
+    91.638,
+    63.2
+   ],
+   "cpl_position": "at KiCad origin",
    "jlc_title": "CC0603KRX7R9BB104",
    "rotation_basis": "numbered",
    "pin_mapping": "by pin number",
@@ -6031,6 +6327,11 @@
    "body_source": "layer99",
    "kicad_footprint": "Capacitor_SMD:C_0603_1608Metric",
    "kicad_orientation": 270,
+   "kicad_origin_cpl": [
+    73.638,
+    60.5
+   ],
+   "cpl_position": "at KiCad origin",
    "jlc_title": "CC0603KRX7R9BB104",
    "rotation_basis": "numbered",
    "pin_mapping": "by pin number",
@@ -6128,6 +6429,11 @@
    "body_source": "layer99",
    "kicad_footprint": "Capacitor_SMD:C_0603_1608Metric",
    "kicad_orientation": 0,
+   "kicad_origin_cpl": [
+    82.388,
+    61.25
+   ],
+   "cpl_position": "at KiCad origin",
    "jlc_title": "CC0603KRX7R9BB104",
    "rotation_basis": "numbered",
    "pin_mapping": "by pin number",
@@ -6225,6 +6531,11 @@
    "body_source": "layer99",
    "kicad_footprint": "Capacitor_SMD:C_0603_1608Metric",
    "kicad_orientation": 0,
+   "kicad_origin_cpl": [
+    100.388,
+    61.75
+   ],
+   "cpl_position": "at KiCad origin",
    "jlc_title": "CC0603KRX7R9BB104",
    "rotation_basis": "numbered",
    "pin_mapping": "by pin number",
@@ -6324,6 +6635,11 @@
    "body_source": "layer99",
    "kicad_footprint": "Diode_SMD:D_SMA",
    "kicad_orientation": 270,
+   "kicad_origin_cpl": [
+    147.96,
+    21.9
+   ],
+   "cpl_position": "at KiCad origin",
    "jlc_title": "SS210",
    "rotation_basis": "numbered",
    "pin_mapping": "by pin number",
@@ -6420,6 +6736,11 @@
    "body_source": "layer99",
    "kicad_footprint": "Diode_SMD:D_SMB",
    "kicad_orientation": 90,
+   "kicad_origin_cpl": [
+    147.96,
+    29.65
+   ],
+   "cpl_position": "at KiCad origin",
    "jlc_title": "SMBJ58A-13-F",
    "rotation_basis": "numbered",
    "pin_mapping": "by pin number",
@@ -6514,6 +6835,11 @@
    "body_source": "layer99",
    "kicad_footprint": "Diode_SMD:D_SOD-123",
    "kicad_orientation": 270,
+   "kicad_origin_cpl": [
+    160.79,
+    55.81
+   ],
+   "cpl_position": "at KiCad origin",
    "jlc_title": "B5819W_C8598",
    "rotation_basis": "numbered",
    "pin_mapping": "by pin number",
@@ -6608,6 +6934,11 @@
    "body_source": "layer99",
    "kicad_footprint": "LED_SMD:LED_0603_1608Metric",
    "kicad_orientation": 0,
+   "kicad_origin_cpl": [
+    21.775,
+    80.2
+   ],
+   "cpl_position": "at KiCad origin",
    "jlc_title": "0603 Green 509-620mcd",
    "rotation_basis": "numbered",
    "pin_mapping": "by pin number",
@@ -6702,6 +7033,11 @@
    "body_source": "layer99",
    "kicad_footprint": "LED_SMD:LED_0603_1608Metric",
    "kicad_orientation": 270,
+   "kicad_origin_cpl": [
+    100.713,
+    59.05
+   ],
+   "cpl_position": "at KiCad origin",
    "jlc_title": "KT-0603R",
    "rotation_basis": "numbered",
    "pin_mapping": "by pin function",
@@ -6796,6 +7132,11 @@
    "body_source": "layer99",
    "kicad_footprint": "LED_SMD:LED_0603_1608Metric",
    "kicad_orientation": 0,
+   "kicad_origin_cpl": [
+    86.112,
+    88.825
+   ],
+   "cpl_position": "at KiCad origin",
    "jlc_title": "0603YYellow light 90-110",
    "rotation_basis": "numbered",
    "pin_mapping": "by pin function",
@@ -6890,6 +7231,11 @@
    "body_source": "layer99",
    "kicad_footprint": "LED_SMD:LED_0603_1608Metric",
    "kicad_orientation": 270,
+   "kicad_origin_cpl": [
+    68.85,
+    42.425
+   ],
+   "cpl_position": "at KiCad origin",
    "jlc_title": "0603 Green 509-620mcd",
    "rotation_basis": "numbered",
    "pin_mapping": "by pin number",
@@ -6984,6 +7330,11 @@
    "body_source": "layer99",
    "kicad_footprint": "LED_SMD:LED_0603_1608Metric",
    "kicad_orientation": 0,
+   "kicad_origin_cpl": [
+    103.05,
+    42.575
+   ],
+   "cpl_position": "at KiCad origin",
    "jlc_title": "0603 Green 509-620mcd",
    "rotation_basis": "numbered",
    "pin_mapping": "by pin number",
@@ -7078,6 +7429,11 @@
    "body_source": "layer99",
    "kicad_footprint": "LED_SMD:LED_0603_1608Metric",
    "kicad_orientation": 0,
+   "kicad_origin_cpl": [
+    91.463,
+    20.95
+   ],
+   "cpl_position": "at KiCad origin",
    "jlc_title": "KT-0603R",
    "rotation_basis": "numbered",
    "pin_mapping": "by pin function",
@@ -7175,6 +7531,11 @@
    "body_source": "layer99",
    "kicad_footprint": "Diode_SMD:D_SMA",
    "kicad_orientation": 90,
+   "kicad_origin_cpl": [
+    100.905,
+    14.5
+   ],
+   "cpl_position": "at KiCad origin",
    "jlc_title": "SMAJ12A-C113957",
    "rotation_basis": "numbered",
    "pin_mapping": "by pin number",
@@ -7272,6 +7633,11 @@
    "body_source": "layer99",
    "kicad_footprint": "Diode_SMD:D_SMA",
    "kicad_orientation": 90,
+   "kicad_origin_cpl": [
+    93.285,
+    14.5
+   ],
+   "cpl_position": "at KiCad origin",
    "jlc_title": "SMAJ15A_C113958",
    "rotation_basis": "numbered",
    "pin_mapping": "by pin number",
@@ -7360,15 +7726,20 @@
     -0.0
    ],
    "flags": [
-    "CPL position (52.565, 17.100) does not match the board (52.620, 17.100)",
     "residual 0.154 mm > 0.10 mm"
    ],
    "notes": [
-    "pin names differ in wording at 2 of 3 comparable pins (no renumbering evident): 2: KiCad A2 / JLC A1; 3: KiCad common / JLC K"
+    "pin names differ in wording at 2 of 3 comparable pins (no renumbering evident): 2: KiCad A2 / JLC A1; 3: KiCad common / JLC K",
+    "CPL position already at JLC's origin (KiCad origin + offset)"
    ],
    "body_source": "layer99",
    "kicad_footprint": "Package_TO_SOT_SMD:SOT-23",
    "kicad_orientation": 180,
+   "kicad_origin_cpl": [
+    52.62,
+    17.1
+   ],
+   "cpl_position": "at JLC origin",
    "jlc_title": "PSM712-LF-T7",
    "rotation_basis": "numbered",
    "pin_mapping": "by pin number",
@@ -7441,7 +7812,7 @@
    "body_in_kicad_courtyard": 1.0,
    "rotation_changes": false,
    "cpl_mid_corrected": [
-    52.51,
+    52.565,
     17.1
    ],
    "rotation_confidence": "high"
@@ -7462,15 +7833,20 @@
     -0.055
    ],
    "flags": [
-    "CPL position (48.215, 17.315) does not match the board (48.215, 17.260)",
     "residual 0.154 mm > 0.10 mm"
    ],
    "notes": [
-    "pin names differ in wording at 2 of 3 comparable pins (no renumbering evident): 2: KiCad A2 / JLC A1; 3: KiCad common / JLC K"
+    "pin names differ in wording at 2 of 3 comparable pins (no renumbering evident): 2: KiCad A2 / JLC A1; 3: KiCad common / JLC K",
+    "CPL position already at JLC's origin (KiCad origin + offset)"
    ],
    "body_source": "layer99",
    "kicad_footprint": "Package_TO_SOT_SMD:SOT-23",
    "kicad_orientation": 90,
+   "kicad_origin_cpl": [
+    48.215,
+    17.26
+   ],
+   "cpl_position": "at JLC origin",
    "jlc_title": "PSM712-LF-T7",
    "rotation_basis": "numbered",
    "pin_mapping": "by pin number",
@@ -7544,7 +7920,7 @@
    "rotation_changes": false,
    "cpl_mid_corrected": [
     48.215,
-    17.37
+    17.315
    ],
    "rotation_confidence": "high"
   },
@@ -7564,15 +7940,20 @@
     -0.055
    ],
    "flags": [
-    "CPL position (44.195, 17.315) does not match the board (44.195, 17.260)",
     "residual 0.154 mm > 0.10 mm"
    ],
    "notes": [
-    "pin names differ in wording at 2 of 3 comparable pins (no renumbering evident): 2: KiCad A2 / JLC A1; 3: KiCad common / JLC K"
+    "pin names differ in wording at 2 of 3 comparable pins (no renumbering evident): 2: KiCad A2 / JLC A1; 3: KiCad common / JLC K",
+    "CPL position already at JLC's origin (KiCad origin + offset)"
    ],
    "body_source": "layer99",
    "kicad_footprint": "Package_TO_SOT_SMD:SOT-23",
    "kicad_orientation": 90,
+   "kicad_origin_cpl": [
+    44.195,
+    17.26
+   ],
+   "cpl_position": "at JLC origin",
    "jlc_title": "PSM712-LF-T7",
    "rotation_basis": "numbered",
    "pin_mapping": "by pin number",
@@ -7646,7 +8027,7 @@
    "rotation_changes": false,
    "cpl_mid_corrected": [
     44.195,
-    17.37
+    17.315
    ],
    "rotation_confidence": "high"
   },
@@ -7666,15 +8047,20 @@
     -0.055
    ],
    "flags": [
-    "CPL position (40.175, 17.315) does not match the board (40.175, 17.260)",
     "residual 0.154 mm > 0.10 mm"
    ],
    "notes": [
-    "pin names differ in wording at 2 of 3 comparable pins (no renumbering evident): 2: KiCad A2 / JLC A1; 3: KiCad common / JLC K"
+    "pin names differ in wording at 2 of 3 comparable pins (no renumbering evident): 2: KiCad A2 / JLC A1; 3: KiCad common / JLC K",
+    "CPL position already at JLC's origin (KiCad origin + offset)"
    ],
    "body_source": "layer99",
    "kicad_footprint": "Package_TO_SOT_SMD:SOT-23",
    "kicad_orientation": 90,
+   "kicad_origin_cpl": [
+    40.175,
+    17.26
+   ],
+   "cpl_position": "at JLC origin",
    "jlc_title": "PSM712-LF-T7",
    "rotation_basis": "numbered",
    "pin_mapping": "by pin number",
@@ -7748,7 +8134,7 @@
    "rotation_changes": false,
    "cpl_mid_corrected": [
     40.175,
-    17.37
+    17.315
    ],
    "rotation_confidence": "high"
   },
@@ -7768,15 +8154,20 @@
     -0.055
    ],
    "flags": [
-    "CPL position (32.135, 17.315) does not match the board (32.135, 17.260)",
     "residual 0.154 mm > 0.10 mm"
    ],
    "notes": [
-    "pin names differ in wording at 2 of 3 comparable pins (no renumbering evident): 2: KiCad A2 / JLC A1; 3: KiCad common / JLC K"
+    "pin names differ in wording at 2 of 3 comparable pins (no renumbering evident): 2: KiCad A2 / JLC A1; 3: KiCad common / JLC K",
+    "CPL position already at JLC's origin (KiCad origin + offset)"
    ],
    "body_source": "layer99",
    "kicad_footprint": "Package_TO_SOT_SMD:SOT-23",
    "kicad_orientation": 90,
+   "kicad_origin_cpl": [
+    32.135,
+    17.26
+   ],
+   "cpl_position": "at JLC origin",
    "jlc_title": "PSM712-LF-T7",
    "rotation_basis": "numbered",
    "pin_mapping": "by pin number",
@@ -7850,7 +8241,7 @@
    "rotation_changes": false,
    "cpl_mid_corrected": [
     32.135,
-    17.37
+    17.315
    ],
    "rotation_confidence": "high"
   },
@@ -7876,6 +8267,11 @@
    "body_source": "layer99",
    "kicad_footprint": "LED_SMD:LED_0603_1608Metric",
    "kicad_orientation": 0,
+   "kicad_origin_cpl": [
+    118.98,
+    44.1
+   ],
+   "cpl_position": "at KiCad origin",
    "jlc_title": "0603 Green 509-620mcd",
    "rotation_basis": "numbered",
    "pin_mapping": "by pin number",
@@ -7970,6 +8366,11 @@
    "body_source": "layer99",
    "kicad_footprint": "LED_SMD:LED_0603_1608Metric",
    "kicad_orientation": 0,
+   "kicad_origin_cpl": [
+    127.98,
+    44.1
+   ],
+   "cpl_position": "at KiCad origin",
    "jlc_title": "0603 Green 509-620mcd",
    "rotation_basis": "numbered",
    "pin_mapping": "by pin number",
@@ -8064,6 +8465,11 @@
    "body_source": "layer99",
    "kicad_footprint": "LED_SMD:LED_0603_1608Metric",
    "kicad_orientation": 180,
+   "kicad_origin_cpl": [
+    127.98,
+    41.85
+   ],
+   "cpl_position": "at KiCad origin",
    "jlc_title": "0603 Green 509-620mcd",
    "rotation_basis": "numbered",
    "pin_mapping": "by pin number",
@@ -8158,6 +8564,11 @@
    "body_source": "layer99",
    "kicad_footprint": "Diode_SMD:D_SOD-123",
    "kicad_orientation": 0,
+   "kicad_origin_cpl": [
+    123.517,
+    43.85
+   ],
+   "cpl_position": "at KiCad origin",
    "jlc_title": "1N4148W_C81598",
    "rotation_basis": "numbered",
    "pin_mapping": "by pin number",
@@ -8252,6 +8663,11 @@
    "body_source": "layer99",
    "kicad_footprint": "Diode_SMD:D_SOD-123",
    "kicad_orientation": 0,
+   "kicad_origin_cpl": [
+    132.518,
+    43.85
+   ],
+   "cpl_position": "at KiCad origin",
    "jlc_title": "1N4148W_C81598",
    "rotation_basis": "numbered",
    "pin_mapping": "by pin number",
@@ -8346,6 +8762,11 @@
    "body_source": "layer99",
    "kicad_footprint": "Diode_SMD:D_SOD-123",
    "kicad_orientation": 180,
+   "kicad_origin_cpl": [
+    123.692,
+    41.1
+   ],
+   "cpl_position": "at KiCad origin",
    "jlc_title": "1N4148W_C81598",
    "rotation_basis": "numbered",
    "pin_mapping": "by pin number",
@@ -8440,6 +8861,11 @@
    "body_source": "layer99",
    "kicad_footprint": "Diode_SMD:D_SOD-123",
    "kicad_orientation": 270,
+   "kicad_origin_cpl": [
+    136.73,
+    42.6
+   ],
+   "cpl_position": "at KiCad origin",
    "jlc_title": "1N4148W_C81598",
    "rotation_basis": "numbered",
    "pin_mapping": "by pin number",
@@ -8534,6 +8960,11 @@
    "body_source": "layer99",
    "kicad_footprint": "LED_SMD:LED_0603_1608Metric",
    "kicad_orientation": 270,
+   "kicad_origin_cpl": [
+    70.188,
+    67.45
+   ],
+   "cpl_position": "at KiCad origin",
    "jlc_title": "0603 Green 509-620mcd",
    "rotation_basis": "numbered",
    "pin_mapping": "by pin number",
@@ -8628,6 +9059,11 @@
    "body_source": "layer99",
    "kicad_footprint": "LED_SMD:LED_0603_1608Metric",
    "kicad_orientation": 180,
+   "kicad_origin_cpl": [
+    71.862,
+    56.725
+   ],
+   "cpl_position": "at KiCad origin",
    "jlc_title": "0603 Green 509-620mcd",
    "rotation_basis": "numbered",
    "pin_mapping": "by pin number",
@@ -8722,6 +9158,11 @@
    "body_source": "layer99",
    "kicad_footprint": "LED_SMD:LED_0603_1608Metric",
    "kicad_orientation": 180,
+   "kicad_origin_cpl": [
+    100.138,
+    66.275
+   ],
+   "cpl_position": "at KiCad origin",
    "jlc_title": "0603 Green 509-620mcd",
    "rotation_basis": "numbered",
    "pin_mapping": "by pin number",
@@ -8816,6 +9257,11 @@
    "body_source": "layer99",
    "kicad_footprint": "Fuse:Fuse_1206_3216Metric",
    "kicad_orientation": 90,
+   "kicad_origin_cpl": [
+    147.96,
+    15.5
+   ],
+   "cpl_position": "at KiCad origin",
    "jlc_title": "0466001.NRHF",
    "rotation_basis": "numbered",
    "pin_mapping": "by pin number",
@@ -8907,13 +9353,19 @@
     0.0
    ],
    "flags": [
-    "CPL position (150.500, 10.000) does not match the board (147.960, 10.000)",
     "JLC origin is 2.540 mm from the KiCad origin (offset 2.540, 0.000 mm in KiCad x/y)"
    ],
-   "notes": [],
+   "notes": [
+    "CPL position already at JLC's origin (KiCad origin + offset)"
+   ],
    "body_source": "layer99",
    "kicad_footprint": "Connector_Phoenix_MSTB:PhoenixContact_MSTBA_2,5_2-G-5,08_1x02_P5.08mm_Horizontal",
    "kicad_orientation": 0,
+   "kicad_origin_cpl": [
+    147.96,
+    10.0
+   ],
+   "cpl_position": "at JLC origin",
    "jlc_title": "KF2EDGR-5.08-2P",
    "rotation_basis": "numbered",
    "pin_mapping": "by pin number",
@@ -8981,7 +9433,7 @@
    "body_in_kicad_courtyard": 0.95,
    "rotation_changes": false,
    "cpl_mid_corrected": [
-    153.04,
+    150.5,
     10.0
    ],
    "rotation_confidence": "high"
@@ -9002,14 +9454,20 @@
     1.42
    ],
    "flags": [
-    "CPL position (37.000, 10.680) does not match the board (53.620, 12.100)",
     "pin numbers differ: KiCad-only ['0'], JLC-only ['26', '27']",
     "JLC origin is 16.680 mm from the KiCad origin (offset -16.620, 1.420 mm in KiCad x/y)"
    ],
-   "notes": [],
+   "notes": [
+    "CPL position already at JLC's origin (KiCad origin + offset)"
+   ],
    "body_source": "layer99",
    "kicad_footprint": "Connector_Dsub:DSUB-25_Socket_Horizontal_P2.77x2.84mm_EdgePinOffset9.90mm_Housed_MountingHolesOffset11.32mm",
    "kicad_orientation": 0,
+   "kicad_origin_cpl": [
+    53.62,
+    12.1
+   ],
+   "cpl_position": "at JLC origin",
    "jlc_title": "DS1037-25FNAKT74-0CC",
    "rotation_basis": "numbered",
    "pin_mapping": "by pin number",
@@ -9066,8 +9524,8 @@
    "body_in_kicad_courtyard": 1.0,
    "rotation_changes": false,
    "cpl_mid_corrected": [
-    20.38,
-    9.26
+    37.0,
+    10.68
    ],
    "rotation_confidence": "medium"
   },
@@ -9087,13 +9545,19 @@
     0.0
    ],
    "flags": [
-    "CPL position (99.000, 8.000) does not match the board (93.285, 8.000)",
     "JLC origin is 5.715 mm from the KiCad origin (offset 5.715, 0.000 mm in KiCad x/y)"
    ],
-   "notes": [],
+   "notes": [
+    "CPL position already at JLC's origin (KiCad origin + offset)"
+   ],
    "body_source": "layer99",
    "kicad_footprint": "Connector_Phoenix_MC:PhoenixContact_MC_1,5_4-G-3.81_1x04_P3.81mm_Horizontal",
    "kicad_orientation": 0,
+   "kicad_origin_cpl": [
+    93.285,
+    8.0
+   ],
+   "cpl_position": "at JLC origin",
    "jlc_title": "KF2EDGR-3.81-4P",
    "rotation_basis": "numbered",
    "pin_mapping": "by pin number",
@@ -9171,7 +9635,7 @@
    "body_in_kicad_courtyard": 1.0,
    "rotation_changes": false,
    "cpl_mid_corrected": [
-    104.715,
+    99.0,
     8.0
    ],
    "rotation_confidence": "high"
@@ -9192,13 +9656,19 @@
     0.0
    ],
    "flags": [
-    "CPL position (128.500, 8.000) does not match the board (120.880, 8.000)",
     "JLC origin is 7.620 mm from the KiCad origin (offset 7.620, 0.000 mm in KiCad x/y)"
    ],
-   "notes": [],
+   "notes": [
+    "CPL position already at JLC's origin (KiCad origin + offset)"
+   ],
    "body_source": "layer99",
    "kicad_footprint": "Connector_Phoenix_MC:PhoenixContact_MC_1,5_5-G-3.81_1x05_P3.81mm_Horizontal",
    "kicad_orientation": 0,
+   "kicad_origin_cpl": [
+    120.88,
+    8.0
+   ],
+   "cpl_position": "at JLC origin",
    "jlc_title": "KF2EDGR-3.81-5P",
    "rotation_basis": "numbered",
    "pin_mapping": "by pin number",
@@ -9281,7 +9751,7 @@
    "body_in_kicad_courtyard": 1.0,
    "rotation_changes": false,
    "cpl_mid_corrected": [
-    136.12,
+    128.5,
     8.0
    ],
    "rotation_confidence": "high"
@@ -9302,15 +9772,20 @@
     1.27
    ],
    "flags": [
-    "CPL position (53.750, 65.605) does not match the board (53.750, 66.875)",
     "JLC origin is 1.270 mm from the KiCad origin (offset 0.000, 1.270 mm in KiCad x/y)"
    ],
    "notes": [
-    "rotations [90, 270] fit equally (pin header, physically symmetric); kept the one closest to the CPL value"
+    "rotations [90, 270] fit equally (pin header, physically symmetric); kept the one closest to the CPL value",
+    "CPL position already at JLC's origin (KiCad origin + offset)"
    ],
    "body_source": "layer99",
    "kicad_footprint": "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical",
    "kicad_orientation": 0,
+   "kicad_origin_cpl": [
+    53.75,
+    66.875
+   ],
+   "cpl_position": "at JLC origin",
    "jlc_title": "PZ254V-11-02P",
    "rotation_basis": "numbered",
    "pin_mapping": "by pin number",
@@ -9382,7 +9857,7 @@
    "rotation_changes": false,
    "cpl_mid_corrected": [
     53.75,
-    64.335
+    65.605
    ],
    "rotation_confidence": "high"
   },
@@ -9402,15 +9877,20 @@
     1.27
    ],
    "flags": [
-    "CPL position (160.790, 69.230) does not match the board (160.790, 70.500)",
     "JLC origin is 1.270 mm from the KiCad origin (offset -0.000, 1.270 mm in KiCad x/y)"
    ],
    "notes": [
-    "rotations [90, 270] fit equally (pin header, physically symmetric); kept the one closest to the CPL value"
+    "rotations [90, 270] fit equally (pin header, physically symmetric); kept the one closest to the CPL value",
+    "CPL position already at JLC's origin (KiCad origin + offset)"
    ],
    "body_source": "layer99",
    "kicad_footprint": "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical",
    "kicad_orientation": 0,
+   "kicad_origin_cpl": [
+    160.79,
+    70.5
+   ],
+   "cpl_position": "at JLC origin",
    "jlc_title": "PZ254V-11-02P",
    "rotation_basis": "numbered",
    "pin_mapping": "by pin number",
@@ -9482,7 +9962,7 @@
    "rotation_changes": false,
    "cpl_mid_corrected": [
     160.79,
-    67.96
+    69.23
    ],
    "rotation_confidence": "high"
   },
@@ -9502,15 +9982,20 @@
     0.0
    ],
    "flags": [
-    "CPL position (88.880, 72.750) does not match the board (90.150, 72.750)",
     "JLC origin is 1.270 mm from the KiCad origin (offset -1.270, 0.000 mm in KiCad x/y)"
    ],
    "notes": [
-    "rotations [0, 180] fit equally (pin header, physically symmetric); kept the one closest to the CPL value"
+    "rotations [0, 180] fit equally (pin header, physically symmetric); kept the one closest to the CPL value",
+    "CPL position already at JLC's origin (KiCad origin + offset)"
    ],
    "body_source": "layer99",
    "kicad_footprint": "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical",
    "kicad_orientation": 270,
+   "kicad_origin_cpl": [
+    90.15,
+    72.75
+   ],
+   "cpl_position": "at JLC origin",
    "jlc_title": "PZ254V-11-02P",
    "rotation_basis": "numbered",
    "pin_mapping": "by pin number",
@@ -9581,7 +10066,7 @@
    "body_in_kicad_courtyard": 1.0,
    "rotation_changes": false,
    "cpl_mid_corrected": [
-    87.61,
+    88.88,
     72.75
    ],
    "rotation_confidence": "high"
@@ -9610,6 +10095,11 @@
    "body_source": "layer99",
    "kicad_footprint": "Inductor_SMD:L_Sunlord_SWPA6045S",
    "kicad_orientation": 0,
+   "kicad_origin_cpl": [
+    159.9,
+    62.155
+   ],
+   "cpl_position": "at KiCad origin",
    "jlc_title": "SWPA6045S330MT",
    "rotation_basis": "numbered",
    "pin_mapping": "by pin number",
@@ -9707,6 +10197,11 @@
    "body_source": "layer99",
    "kicad_footprint": "scan_controller:SIP-4_B05xxS-1WR3",
    "kicad_orientation": 0,
+   "kicad_origin_cpl": [
+    63.0,
+    50.0
+   ],
+   "cpl_position": "at KiCad origin",
    "jlc_title": "B0505S-1WR3_C512048",
    "rotation_basis": "numbered",
    "pin_mapping": "by pin number",
@@ -9811,6 +10306,11 @@
    "body_source": "layer99",
    "kicad_footprint": "scan_controller:SIP-4_B05xxS-1WR3",
    "kicad_orientation": 0,
+   "kicad_origin_cpl": [
+    110.7,
+    50.0
+   ],
+   "cpl_position": "at KiCad origin",
    "jlc_title": "B0512S-1WR3_C7465188",
    "rotation_basis": "numbered",
    "pin_mapping": "by pin number",
@@ -9908,16 +10408,20 @@
     0.021,
     -0.0
    ],
-   "flags": [
-    "CPL position (93.546, 26.365) does not match the board (93.525, 26.365)"
-   ],
+   "flags": [],
    "notes": [
     "pin names agree at 3 comparable pins",
-    "3D box ignored: it does not reach the pads"
+    "3D box ignored: it does not reach the pads",
+    "CPL position already at JLC's origin (KiCad origin + offset)"
    ],
    "body_source": "layer99",
    "kicad_footprint": "Package_TO_SOT_SMD:SOT-23",
    "kicad_orientation": 0,
+   "kicad_origin_cpl": [
+    93.525,
+    26.365
+   ],
+   "cpl_position": "at JLC origin",
    "jlc_title": "2N7002",
    "rotation_basis": "numbered",
    "pin_mapping": "by pin number",
@@ -9990,7 +10494,7 @@
    "body_in_kicad_courtyard": 1.0,
    "rotation_changes": false,
    "cpl_mid_corrected": [
-    93.567,
+    93.546,
     26.365
    ],
    "rotation_confidence": "high"
@@ -10010,16 +10514,20 @@
     0.021,
     -0.0
    ],
-   "flags": [
-    "CPL position (82.383, 21.050) does not match the board (82.362, 21.050)"
-   ],
+   "flags": [],
    "notes": [
     "pin names agree at 3 comparable pins",
-    "3D box ignored: it does not reach the pads"
+    "3D box ignored: it does not reach the pads",
+    "CPL position already at JLC's origin (KiCad origin + offset)"
    ],
    "body_source": "layer99",
    "kicad_footprint": "Package_TO_SOT_SMD:SOT-23",
    "kicad_orientation": 0,
+   "kicad_origin_cpl": [
+    82.362,
+    21.05
+   ],
+   "cpl_position": "at JLC origin",
    "jlc_title": "2N7002",
    "rotation_basis": "numbered",
    "pin_mapping": "by pin number",
@@ -10092,7 +10600,7 @@
    "body_in_kicad_courtyard": 1.0,
    "rotation_changes": false,
    "cpl_mid_corrected": [
-    82.404,
+    82.383,
     21.05
    ],
    "rotation_confidence": "high"
@@ -10119,6 +10627,11 @@
    "body_source": "layer99",
    "kicad_footprint": "Resistor_SMD:R_0603_1608Metric",
    "kicad_orientation": 90,
+   "kicad_origin_cpl": [
+    154.65,
+    57.845
+   ],
+   "cpl_position": "at KiCad origin",
    "jlc_title": "0603WAF3162T5E",
    "rotation_basis": "numbered",
    "pin_mapping": "by pin number",
@@ -10216,6 +10729,11 @@
    "body_source": "layer99",
    "kicad_footprint": "Resistor_SMD:R_0603_1608Metric",
    "kicad_orientation": 180,
+   "kicad_origin_cpl": [
+    151.65,
+    58.595
+   ],
+   "cpl_position": "at KiCad origin",
    "jlc_title": "0603WAF1002T5E",
    "rotation_basis": "numbered",
    "pin_mapping": "by pin number",
@@ -10313,6 +10831,11 @@
    "body_source": "layer99",
    "kicad_footprint": "Resistor_SMD:R_0603_1608Metric",
    "kicad_orientation": 90,
+   "kicad_origin_cpl": [
+    148.6,
+    56.095
+   ],
+   "cpl_position": "at KiCad origin",
    "jlc_title": "0603WAF3162T5E",
    "rotation_basis": "numbered",
    "pin_mapping": "by pin number",
@@ -10410,6 +10933,11 @@
    "body_source": "layer99",
    "kicad_footprint": "Resistor_SMD:R_0603_1608Metric",
    "kicad_orientation": 90,
+   "kicad_origin_cpl": [
+    150.85,
+    55.615
+   ],
+   "cpl_position": "at KiCad origin",
    "jlc_title": "0603WAF1003T5E",
    "rotation_basis": "numbered",
    "pin_mapping": "by pin number",
@@ -10507,6 +11035,11 @@
    "body_source": "layer99",
    "kicad_footprint": "Resistor_SMD:R_0603_1608Metric",
    "kicad_orientation": 180,
+   "kicad_origin_cpl": [
+    145.6,
+    56.865
+   ],
+   "cpl_position": "at KiCad origin",
    "jlc_title": "FRC0603F1372TS",
    "rotation_basis": "numbered",
    "pin_mapping": "by pin number",
@@ -10604,6 +11137,11 @@
    "body_source": "layer99",
    "kicad_footprint": "Resistor_SMD:R_0603_1608Metric",
    "kicad_orientation": 90,
+   "kicad_origin_cpl": [
+    154.65,
+    70.405
+   ],
+   "cpl_position": "at KiCad origin",
    "jlc_title": "0603WAF1003T5E",
    "rotation_basis": "numbered",
    "pin_mapping": "by pin number",
@@ -10701,6 +11239,11 @@
    "body_source": "layer99",
    "kicad_footprint": "Resistor_SMD:R_0603_1608Metric",
    "kicad_orientation": 180,
+   "kicad_origin_cpl": [
+    23.35,
+    78.2
+   ],
+   "cpl_position": "at KiCad origin",
    "jlc_title": "0603WAF2201T5E",
    "rotation_basis": "numbered",
    "pin_mapping": "by pin number",
@@ -10798,6 +11341,11 @@
    "body_source": "layer99",
    "kicad_footprint": "Resistor_SMD:R_0603_1608Metric",
    "kicad_orientation": 0,
+   "kicad_origin_cpl": [
+    138.68,
+    97.5
+   ],
+   "cpl_position": "at KiCad origin",
    "jlc_title": "0603WAF1003T5E",
    "rotation_basis": "numbered",
    "pin_mapping": "by pin number",
@@ -10895,6 +11443,11 @@
    "body_source": "layer99",
    "kicad_footprint": "Resistor_SMD:R_0603_1608Metric",
    "kicad_orientation": 180,
+   "kicad_origin_cpl": [
+    134.64,
+    97.5
+   ],
+   "cpl_position": "at KiCad origin",
    "jlc_title": "0603WAF1003T5E",
    "rotation_basis": "numbered",
    "pin_mapping": "by pin number",
@@ -10992,6 +11545,11 @@
    "body_source": "layer99",
    "kicad_footprint": "Resistor_SMD:R_0603_1608Metric",
    "kicad_orientation": 180,
+   "kicad_origin_cpl": [
+    70.65,
+    87.25
+   ],
+   "cpl_position": "at KiCad origin",
    "jlc_title": "RC0603FR-0730K1L",
    "rotation_basis": "numbered",
    "pin_mapping": "by pin number",
@@ -11089,6 +11647,11 @@
    "body_source": "layer99",
    "kicad_footprint": "Resistor_SMD:R_0603_1608Metric",
    "kicad_orientation": 0,
+   "kicad_origin_cpl": [
+    61.35,
+    86.75
+   ],
+   "cpl_position": "at KiCad origin",
    "jlc_title": "0603WAF1002T5E",
    "rotation_basis": "numbered",
    "pin_mapping": "by pin number",
@@ -11186,6 +11749,11 @@
    "body_source": "layer99",
    "kicad_footprint": "Resistor_SMD:R_0603_1608Metric",
    "kicad_orientation": 270,
+   "kicad_origin_cpl": [
+    103.17,
+    58.265
+   ],
+   "cpl_position": "at KiCad origin",
    "jlc_title": "0603WAF1500T5E",
    "rotation_basis": "numbered",
    "pin_mapping": "by pin number",
@@ -11283,6 +11851,11 @@
    "body_source": "layer99",
    "kicad_footprint": "Resistor_SMD:R_0603_1608Metric",
    "kicad_orientation": 270,
+   "kicad_origin_cpl": [
+    81.62,
+    58.265
+   ],
+   "cpl_position": "at KiCad origin",
    "jlc_title": "0603WAF1500T5E",
    "rotation_basis": "numbered",
    "pin_mapping": "by pin number",
@@ -11380,6 +11953,11 @@
    "body_source": "layer99",
    "kicad_footprint": "Resistor_SMD:R_0603_1608Metric",
    "kicad_orientation": 90,
+   "kicad_origin_cpl": [
+    86.862,
+    86.0
+   ],
+   "cpl_position": "at KiCad origin",
    "jlc_title": "0603WAF1001T5E",
    "rotation_basis": "numbered",
    "pin_mapping": "by pin number",
@@ -11477,6 +12055,11 @@
    "body_source": "layer99",
    "kicad_footprint": "Resistor_SMD:R_0603_1608Metric",
    "kicad_orientation": 0,
+   "kicad_origin_cpl": [
+    97.888,
+    58.3
+   ],
+   "cpl_position": "at KiCad origin",
    "jlc_title": "0603WAF1001T5E",
    "rotation_basis": "numbered",
    "pin_mapping": "by pin number",
@@ -11574,6 +12157,11 @@
    "body_source": "layer99",
    "kicad_footprint": "Resistor_SMD:R_0603_1608Metric",
    "kicad_orientation": 270,
+   "kicad_origin_cpl": [
+    83.362,
+    85.05
+   ],
+   "cpl_position": "at KiCad origin",
    "jlc_title": "0603WAF470JT5E",
    "rotation_basis": "numbered",
    "pin_mapping": "by pin number",
@@ -11671,6 +12259,11 @@
    "body_source": "layer99",
    "kicad_footprint": "Resistor_SMD:R_0603_1608Metric",
    "kicad_orientation": 0,
+   "kicad_origin_cpl": [
+    79.362,
+    78.51
+   ],
+   "cpl_position": "at KiCad origin",
    "jlc_title": "0603WAF470JT5E",
    "rotation_basis": "numbered",
    "pin_mapping": "by pin number",
@@ -11768,6 +12361,11 @@
    "body_source": "layer99",
    "kicad_footprint": "Resistor_SMD:R_0603_1608Metric",
    "kicad_orientation": 180,
+   "kicad_origin_cpl": [
+    56.35,
+    36.2
+   ],
+   "cpl_position": "at KiCad origin",
    "jlc_title": "0603WAF1001T5E",
    "rotation_basis": "numbered",
    "pin_mapping": "by pin number",
@@ -11865,6 +12463,11 @@
    "body_source": "layer99",
    "kicad_footprint": "Resistor_SMD:R_0603_1608Metric",
    "kicad_orientation": 90,
+   "kicad_origin_cpl": [
+    68.85,
+    39.25
+   ],
+   "cpl_position": "at KiCad origin",
    "jlc_title": "0603WAF1001T5E",
    "rotation_basis": "numbered",
    "pin_mapping": "by pin number",
@@ -11962,6 +12565,11 @@
    "body_source": "layer99",
    "kicad_footprint": "Resistor_SMD:R_0603_1608Metric",
    "kicad_orientation": 270,
+   "kicad_origin_cpl": [
+    26.365,
+    22.025
+   ],
+   "cpl_position": "at KiCad origin",
    "jlc_title": "0603WAF1200T5E",
    "rotation_basis": "numbered",
    "pin_mapping": "by pin number",
@@ -12059,6 +12667,11 @@
    "body_source": "layer99",
    "kicad_footprint": "Resistor_SMD:R_0603_1608Metric",
    "kicad_orientation": 0,
+   "kicad_origin_cpl": [
+    23.365,
+    22.775
+   ],
+   "cpl_position": "at KiCad origin",
    "jlc_title": "0603WAF6800T5E",
    "rotation_basis": "numbered",
    "pin_mapping": "by pin number",
@@ -12156,6 +12769,11 @@
    "body_source": "layer99",
    "kicad_footprint": "Resistor_SMD:R_0603_1608Metric",
    "kicad_orientation": 270,
+   "kicad_origin_cpl": [
+    28.635,
+    20.025
+   ],
+   "cpl_position": "at KiCad origin",
    "jlc_title": "0603WAF6800T5E",
    "rotation_basis": "numbered",
    "pin_mapping": "by pin number",
@@ -12253,6 +12871,11 @@
    "body_source": "layer99",
    "kicad_footprint": "Resistor_SMD:R_0805_2012Metric",
    "kicad_orientation": 180,
+   "kicad_origin_cpl": [
+    66.45,
+    10.68
+   ],
+   "cpl_position": "at KiCad origin",
    "jlc_title": "0805W8F1004T5E",
    "rotation_basis": "numbered",
    "pin_mapping": "by pin number",
@@ -12350,6 +12973,11 @@
    "body_source": "layer99",
    "kicad_footprint": "Resistor_SMD:R_0603_1608Metric",
    "kicad_orientation": 90,
+   "kicad_origin_cpl": [
+    105.8,
+    41.75
+   ],
+   "cpl_position": "at KiCad origin",
    "jlc_title": "0603WAF2201T5E",
    "rotation_basis": "numbered",
    "pin_mapping": "by pin number",
@@ -12447,6 +13075,11 @@
    "body_source": "layer99",
    "kicad_footprint": "Resistor_SMD:R_0603_1608Metric",
    "kicad_orientation": 90,
+   "kicad_origin_cpl": [
+    94.463,
+    22.365
+   ],
+   "cpl_position": "at KiCad origin",
    "jlc_title": "RT0603BRD071KL",
    "rotation_basis": "numbered",
    "pin_mapping": "by pin number",
@@ -12544,6 +13177,11 @@
    "body_source": "layer99",
    "kicad_footprint": "Resistor_SMD:R_0603_1608Metric",
    "kicad_orientation": 270,
+   "kicad_origin_cpl": [
+    97.525,
+    32.135
+   ],
+   "cpl_position": "at KiCad origin",
    "jlc_title": "RT0603BRD0730K1L",
    "rotation_basis": "numbered",
    "pin_mapping": "by pin number",
@@ -12641,6 +13279,11 @@
    "body_source": "layer99",
    "kicad_footprint": "Resistor_SMD:R_0603_1608Metric",
    "kicad_orientation": 0,
+   "kicad_origin_cpl": [
+    100.275,
+    31.385
+   ],
+   "cpl_position": "at KiCad origin",
    "jlc_title": "RT0603BRD0710KL",
    "rotation_basis": "numbered",
    "pin_mapping": "by pin number",
@@ -12738,6 +13381,11 @@
    "body_source": "layer99",
    "kicad_footprint": "Resistor_SMD:R_0603_1608Metric",
    "kicad_orientation": 0,
+   "kicad_origin_cpl": [
+    105.975,
+    25.365
+   ],
+   "cpl_position": "at KiCad origin",
    "jlc_title": "0603WAF499JT5E",
    "rotation_basis": "numbered",
    "pin_mapping": "by pin number",
@@ -12835,6 +13483,11 @@
    "body_source": "layer99",
    "kicad_footprint": "Resistor_SMD:R_0603_1608Metric",
    "kicad_orientation": 0,
+   "kicad_origin_cpl": [
+    104.905,
+    11.75
+   ],
+   "cpl_position": "at KiCad origin",
    "jlc_title": "0603WAF1003T5E",
    "rotation_basis": "numbered",
    "pin_mapping": "by pin number",
@@ -12932,6 +13585,11 @@
    "body_source": "layer99",
    "kicad_footprint": "Resistor_SMD:R_0603_1608Metric",
    "kicad_orientation": 90,
+   "kicad_origin_cpl": [
+    100.13,
+    41.735
+   ],
+   "cpl_position": "at KiCad origin",
    "jlc_title": "0603WAF1001T5E",
    "rotation_basis": "numbered",
    "pin_mapping": "by pin number",
@@ -13029,6 +13687,11 @@
    "body_source": "layer99",
    "kicad_footprint": "Resistor_SMD:R_0603_1608Metric",
    "kicad_orientation": 90,
+   "kicad_origin_cpl": [
+    78.83,
+    41.735
+   ],
+   "cpl_position": "at KiCad origin",
    "jlc_title": "0603WAF1001T5E",
    "rotation_basis": "numbered",
    "pin_mapping": "by pin number",
@@ -13126,6 +13789,11 @@
    "body_source": "layer99",
    "kicad_footprint": "Resistor_SMD:R_0603_1608Metric",
    "kicad_orientation": 90,
+   "kicad_origin_cpl": [
+    83.3,
+    17.3
+   ],
+   "cpl_position": "at KiCad origin",
    "jlc_title": "0603WAF1002T5E",
    "rotation_basis": "numbered",
    "pin_mapping": "by pin number",
@@ -13223,6 +13891,11 @@
    "body_source": "layer99",
    "kicad_footprint": "Resistor_SMD:R_0603_1608Metric",
    "kicad_orientation": 90,
+   "kicad_origin_cpl": [
+    88.388,
+    25.95
+   ],
+   "cpl_position": "at KiCad origin",
    "jlc_title": "0603WAF1000T5E",
    "rotation_basis": "numbered",
    "pin_mapping": "by pin number",
@@ -13320,6 +13993,11 @@
    "body_source": "layer99",
    "kicad_footprint": "Resistor_SMD:R_0603_1608Metric",
    "kicad_orientation": 180,
+   "kicad_origin_cpl": [
+    87.785,
+    8.0
+   ],
+   "cpl_position": "at KiCad origin",
    "jlc_title": "0603WAF1002T5E",
    "rotation_basis": "numbered",
    "pin_mapping": "by pin number",
@@ -13417,6 +14095,11 @@
    "body_source": "layer99",
    "kicad_footprint": "Resistor_SMD:R_0603_1608Metric",
    "kicad_orientation": 0,
+   "kicad_origin_cpl": [
+    91.388,
+    22.95
+   ],
+   "cpl_position": "at KiCad origin",
    "jlc_title": "0603WAF4701T5E",
    "rotation_basis": "numbered",
    "pin_mapping": "by pin number",
@@ -13514,6 +14197,11 @@
    "body_source": "layer99",
    "kicad_footprint": "Resistor_SMD:R_0805_2012Metric",
    "kicad_orientation": 270,
+   "kicad_origin_cpl": [
+    161.1,
+    12.9
+   ],
+   "cpl_position": "at KiCad origin",
    "jlc_title": "0805W8F0000T5E",
    "rotation_basis": "numbered",
    "pin_mapping": "by pin number",
@@ -13611,6 +14299,11 @@
    "body_source": "layer99",
    "kicad_footprint": "Resistor_SMD:R_0603_1608Metric",
    "kicad_orientation": 180,
+   "kicad_origin_cpl": [
+    70.65,
+    77.25
+   ],
+   "cpl_position": "at KiCad origin",
    "jlc_title": "0603WAF4992T5E",
    "rotation_basis": "numbered",
    "pin_mapping": "by pin number",
@@ -13708,6 +14401,11 @@
    "body_source": "layer99",
    "kicad_footprint": "Resistor_SMD:R_1206_3216Metric",
    "kicad_orientation": 90,
+   "kicad_origin_cpl": [
+    120.88,
+    13.25
+   ],
+   "cpl_position": "at KiCad origin",
    "jlc_title": "1206W4F4701T5E",
    "rotation_basis": "numbered",
    "pin_mapping": "by pin number",
@@ -13805,6 +14503,11 @@
    "body_source": "layer99",
    "kicad_footprint": "Resistor_SMD:R_1206_3216Metric",
    "kicad_orientation": 90,
+   "kicad_origin_cpl": [
+    124.69,
+    13.25
+   ],
+   "cpl_position": "at KiCad origin",
    "jlc_title": "1206W4F4701T5E",
    "rotation_basis": "numbered",
    "pin_mapping": "by pin number",
@@ -13902,6 +14605,11 @@
    "body_source": "layer99",
    "kicad_footprint": "Resistor_SMD:R_1206_3216Metric",
    "kicad_orientation": 90,
+   "kicad_origin_cpl": [
+    128.5,
+    13.25
+   ],
+   "cpl_position": "at KiCad origin",
    "jlc_title": "1206W4F4701T5E",
    "rotation_basis": "numbered",
    "pin_mapping": "by pin number",
@@ -13999,6 +14707,11 @@
    "body_source": "layer99",
    "kicad_footprint": "Resistor_SMD:R_1206_3216Metric",
    "kicad_orientation": 90,
+   "kicad_origin_cpl": [
+    132.31,
+    13.25
+   ],
+   "cpl_position": "at KiCad origin",
    "jlc_title": "RC1206FR-07470RL",
    "rotation_basis": "numbered",
    "pin_mapping": "by pin number",
@@ -14096,6 +14809,11 @@
    "body_source": "layer99",
    "kicad_footprint": "Resistor_SMD:R_0603_1608Metric",
    "kicad_orientation": 0,
+   "kicad_origin_cpl": [
+    134.64,
+    71.56
+   ],
+   "cpl_position": "at KiCad origin",
    "jlc_title": "0603WAF1002T5E",
    "rotation_basis": "numbered",
    "pin_mapping": "by pin number",
@@ -14193,6 +14911,11 @@
    "body_source": "layer99",
    "kicad_footprint": "Resistor_SMD:R_0603_1608Metric",
    "kicad_orientation": 0,
+   "kicad_origin_cpl": [
+    139.72,
+    71.56
+   ],
+   "cpl_position": "at KiCad origin",
    "jlc_title": "0603WAF1002T5E",
    "rotation_basis": "numbered",
    "pin_mapping": "by pin number",
@@ -14290,6 +15013,11 @@
    "body_source": "layer99",
    "kicad_footprint": "Resistor_SMD:R_0603_1608Metric",
    "kicad_orientation": 90,
+   "kicad_origin_cpl": [
+    152.51,
+    70.81
+   ],
+   "cpl_position": "at KiCad origin",
    "jlc_title": "0603WAF1002T5E",
    "rotation_basis": "numbered",
    "pin_mapping": "by pin number",
@@ -14387,6 +15115,11 @@
    "body_source": "layer99",
    "kicad_footprint": "Resistor_SMD:R_0603_1608Metric",
    "kicad_orientation": 0,
+   "kicad_origin_cpl": [
+    132.59,
+    69.56
+   ],
+   "cpl_position": "at KiCad origin",
    "jlc_title": "0603WAF1002T5E",
    "rotation_basis": "numbered",
    "pin_mapping": "by pin number",
@@ -14484,6 +15217,11 @@
    "body_source": "layer99",
    "kicad_footprint": "Resistor_SMD:R_0603_1608Metric",
    "kicad_orientation": 180,
+   "kicad_origin_cpl": [
+    78.65,
+    69.25
+   ],
+   "cpl_position": "at KiCad origin",
    "jlc_title": "FRC0603F2493TS",
    "rotation_basis": "numbered",
    "pin_mapping": "by pin number",
@@ -14581,6 +15319,11 @@
    "body_source": "layer99",
    "kicad_footprint": "Resistor_SMD:R_0603_1608Metric",
    "kicad_orientation": 90,
+   "kicad_origin_cpl": [
+    87.9,
+    68.5
+   ],
+   "cpl_position": "at KiCad origin",
    "jlc_title": "0603WAF1003T5E",
    "rotation_basis": "numbered",
    "pin_mapping": "by pin number",
@@ -14678,6 +15421,11 @@
    "body_source": "layer99",
    "kicad_footprint": "Resistor_SMD:R_0603_1608Metric",
    "kicad_orientation": 270,
+   "kicad_origin_cpl": [
+    91.638,
+    59.8
+   ],
+   "cpl_position": "at KiCad origin",
    "jlc_title": "0603WAF1001T5E",
    "rotation_basis": "numbered",
    "pin_mapping": "by pin number",
@@ -14775,6 +15523,11 @@
    "body_source": "layer99",
    "kicad_footprint": "Resistor_SMD:R_0603_1608Metric",
    "kicad_orientation": 270,
+   "kicad_origin_cpl": [
+    57.0,
+    70.125
+   ],
+   "cpl_position": "at KiCad origin",
    "jlc_title": "0603WAF1002T5E",
    "rotation_basis": "numbered",
    "pin_mapping": "by pin number",
@@ -14872,6 +15625,11 @@
    "body_source": "layer99",
    "kicad_footprint": "Resistor_SMD:R_0603_1608Metric",
    "kicad_orientation": 0,
+   "kicad_origin_cpl": [
+    162.58,
+    97.5
+   ],
+   "cpl_position": "at KiCad origin",
    "jlc_title": "0603WAF1001T5E",
    "rotation_basis": "numbered",
    "pin_mapping": "by pin number",
@@ -14969,6 +15727,11 @@
    "body_source": "layer99",
    "kicad_footprint": "Resistor_SMD:R_0603_1608Metric",
    "kicad_orientation": 90,
+   "kicad_origin_cpl": [
+    127.77,
+    70.81
+   ],
+   "cpl_position": "at KiCad origin",
    "jlc_title": "0603WAF1001T5E",
    "rotation_basis": "numbered",
    "pin_mapping": "by pin number",
@@ -15066,6 +15829,11 @@
    "body_source": "layer99",
    "kicad_footprint": "Resistor_SMD:R_0603_1608Metric",
    "kicad_orientation": 90,
+   "kicad_origin_cpl": [
+    164.54,
+    67.0
+   ],
+   "cpl_position": "at KiCad origin",
    "jlc_title": "0603WAF1002T5E",
    "rotation_basis": "numbered",
    "pin_mapping": "by pin number",
@@ -15163,6 +15931,11 @@
    "body_source": "layer99",
    "kicad_footprint": "Resistor_SMD:R_0603_1608Metric",
    "kicad_orientation": 0,
+   "kicad_origin_cpl": [
+    69.612,
+    64.7
+   ],
+   "cpl_position": "at KiCad origin",
    "jlc_title": "0603WAF1001T5E",
    "rotation_basis": "numbered",
    "pin_mapping": "by pin number",
@@ -15260,6 +16033,11 @@
    "body_source": "layer99",
    "kicad_footprint": "Resistor_SMD:R_0603_1608Metric",
    "kicad_orientation": 270,
+   "kicad_origin_cpl": [
+    68.862,
+    57.55
+   ],
+   "cpl_position": "at KiCad origin",
    "jlc_title": "0603WAF1001T5E",
    "rotation_basis": "numbered",
    "pin_mapping": "by pin number",
@@ -15357,6 +16135,11 @@
    "body_source": "layer99",
    "kicad_footprint": "Resistor_SMD:R_0603_1608Metric",
    "kicad_orientation": 90,
+   "kicad_origin_cpl": [
+    97.138,
+    65.45
+   ],
+   "cpl_position": "at KiCad origin",
    "jlc_title": "0603WAF1001T5E",
    "rotation_basis": "numbered",
    "pin_mapping": "by pin number",
@@ -15456,6 +16239,11 @@
    "body_source": "layer99",
    "kicad_footprint": "Button_Switch_SMD:SW_Push_1P1T_XKB_TS-1187A",
    "kicad_orientation": 0,
+   "kicad_origin_cpl": [
+    60.0,
+    65.0
+   ],
+   "cpl_position": "at KiCad origin",
    "jlc_title": "TS-1187A-B-A-B",
    "rotation_basis": "geometric",
    "pin_mapping": "none",
@@ -15565,6 +16353,11 @@
    "body_source": "layer99",
    "kicad_footprint": "Package_SO:HSOP-8-1EP_3.9x4.9mm_P1.27mm_EP2.41x3.1mm",
    "kicad_orientation": 0,
+   "kicad_origin_cpl": [
+    152.0,
+    63.0
+   ],
+   "cpl_position": "at KiCad origin",
    "jlc_title": "LM5164DDAR",
    "rotation_basis": "numbered",
    "pin_mapping": "by pin number",
@@ -15650,6 +16443,11 @@
    "body_source": "layer99",
    "kicad_footprint": "Package_SO:VSSOP-8_2.3x2mm_P0.5mm",
    "kicad_orientation": 0,
+   "kicad_origin_cpl": [
+    66.0,
+    87.0
+   ],
+   "cpl_position": "at KiCad origin",
    "jlc_title": "74LVC1G123DC,125",
    "rotation_basis": "numbered",
    "pin_mapping": "by pin number",
@@ -15768,15 +16566,20 @@
     -0.0
    ],
    "flags": [
-    "CPL position (78.033, 82.000) does not match the board (78.000, 82.000)",
     "residual 0.159 mm > 0.10 mm"
    ],
    "notes": [
-    "pin names agree at 2 comparable pins"
+    "pin names agree at 2 comparable pins",
+    "CPL position already at JLC's origin (KiCad origin + offset)"
    ],
    "body_source": "layer99",
    "kicad_footprint": "Package_TO_SOT_SMD:SOT-23-5",
    "kicad_orientation": 0,
+   "kicad_origin_cpl": [
+    78.0,
+    82.0
+   ],
+   "cpl_position": "at JLC origin",
    "jlc_title": "SN74LVC1G08DBVR",
    "rotation_basis": "numbered",
    "pin_mapping": "by pin number",
@@ -15859,7 +16662,7 @@
    "body_in_kicad_courtyard": 1.0,
    "rotation_changes": false,
    "cpl_mid_corrected": [
-    78.066,
+    78.033,
     82.0
    ],
    "rotation_confidence": "high"
@@ -15888,6 +16691,11 @@
    "body_source": "layer99",
    "kicad_footprint": "Package_SO:VSSOP-8_2.3x2mm_P0.5mm",
    "kicad_orientation": 0,
+   "kicad_origin_cpl": [
+    66.0,
+    77.0
+   ],
+   "cpl_position": "at KiCad origin",
    "jlc_title": "74LVC1G123DC,125",
    "rotation_basis": "numbered",
    "pin_mapping": "by pin number",
@@ -16006,15 +16814,20 @@
     -0.0
    ],
    "flags": [
-    "CPL position (88.033, 82.000) does not match the board (88.000, 82.000)",
     "residual 0.159 mm > 0.10 mm"
    ],
    "notes": [
-    "pin names agree at 2 comparable pins"
+    "pin names agree at 2 comparable pins",
+    "CPL position already at JLC's origin (KiCad origin + offset)"
    ],
    "body_source": "layer99",
    "kicad_footprint": "Package_TO_SOT_SMD:SOT-23-5",
    "kicad_orientation": 0,
+   "kicad_origin_cpl": [
+    88.0,
+    82.0
+   ],
+   "cpl_position": "at JLC origin",
    "jlc_title": "SN74LVC1G08DBVR",
    "rotation_basis": "numbered",
    "pin_mapping": "by pin number",
@@ -16097,7 +16910,7 @@
    "body_in_kicad_courtyard": 1.0,
    "rotation_changes": false,
    "cpl_mid_corrected": [
-    88.066,
+    88.033,
     82.0
    ],
    "rotation_confidence": "high"
@@ -16125,6 +16938,11 @@
    "body_source": "layer99",
    "kicad_footprint": "Package_DIP:SMDIP-8_W9.53mm",
    "kicad_orientation": 270,
+   "kicad_origin_cpl": [
+    101.9,
+    50.0
+   ],
+   "cpl_position": "at KiCad origin",
    "jlc_title": "6N137S(TA)",
    "rotation_basis": "numbered",
    "pin_mapping": "by pin number",
@@ -16250,6 +17068,11 @@
    "body_source": "layer99",
    "kicad_footprint": "Package_DIP:SMDIP-8_W9.53mm",
    "kicad_orientation": 270,
+   "kicad_origin_cpl": [
+    80.1,
+    50.0
+   ],
+   "cpl_position": "at KiCad origin",
    "jlc_title": "6N137S(TA)",
    "rotation_basis": "numbered",
    "pin_mapping": "by pin number",
@@ -16368,16 +17191,21 @@
     -0.0
    ],
    "flags": [
-    "CPL position (107.277, 37.000) does not match the board (108.000, 37.000)",
     "residual 0.183 mm > 0.10 mm",
     "JLC origin is 0.723 mm from the KiCad origin (offset -0.723, -0.000 mm in KiCad x/y)"
    ],
    "notes": [
-    "pin names agree at 3 comparable pins"
+    "pin names agree at 3 comparable pins",
+    "CPL position already at JLC's origin (KiCad origin + offset)"
    ],
    "body_source": "layer99",
    "kicad_footprint": "Package_TO_SOT_SMD:SOT-89-3",
    "kicad_orientation": 0,
+   "kicad_origin_cpl": [
+    108.0,
+    37.0
+   ],
+   "cpl_position": "at JLC origin",
    "jlc_title": "UMW78L05",
    "rotation_basis": "numbered",
    "pin_mapping": "by pin number",
@@ -16450,7 +17278,7 @@
    "body_in_kicad_courtyard": 1.0,
    "rotation_changes": false,
    "cpl_mid_corrected": [
-    106.554,
+    107.277,
     37.0
    ],
    "rotation_confidence": "high"
@@ -16480,6 +17308,11 @@
    "body_source": "layer99",
    "kicad_footprint": "Package_SO:SOIC-16W_7.5x10.3mm_P1.27mm",
    "kicad_orientation": 270,
+   "kicad_origin_cpl": [
+    91.0,
+    50.0
+   ],
+   "cpl_position": "at KiCad origin",
    "jlc_title": "CA-IS3741LW",
    "rotation_basis": "numbered",
    "pin_mapping": "by pin number",
@@ -16645,6 +17478,11 @@
    "body_source": "layer99",
    "kicad_footprint": "Package_SO:VSSOP-8_3x3mm_P0.65mm",
    "kicad_orientation": 0,
+   "kicad_origin_cpl": [
+    92.0,
+    36.0
+   ],
+   "cpl_position": "at KiCad origin",
    "jlc_title": "DAC8551IADGKR",
    "rotation_basis": "numbered",
    "pin_mapping": "by pin number",
@@ -16763,15 +17601,20 @@
     -0.0
    ],
    "flags": [
-    "CPL position (84.099, 36.000) does not match the board (84.000, 36.000)",
     "residual 0.280 mm > 0.10 mm"
    ],
    "notes": [
-    "pin names agree at 3 comparable pins"
+    "pin names agree at 3 comparable pins",
+    "CPL position already at JLC's origin (KiCad origin + offset)"
    ],
    "body_source": "layer99",
    "kicad_footprint": "Package_TO_SOT_SMD:SOT-23",
    "kicad_orientation": 0,
+   "kicad_origin_cpl": [
+    84.0,
+    36.0
+   ],
+   "cpl_position": "at JLC origin",
    "jlc_title": "REF3025AIDBZR",
    "rotation_basis": "numbered",
    "pin_mapping": "by pin number",
@@ -16844,7 +17687,7 @@
    "body_in_kicad_courtyard": 1.0,
    "rotation_changes": false,
    "cpl_mid_corrected": [
-    84.198,
+    84.099,
     36.0
    ],
    "rotation_confidence": "high"
@@ -16873,6 +17716,11 @@
    "body_source": "layer99",
    "kicad_footprint": "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm",
    "kicad_orientation": 0,
+   "kicad_origin_cpl": [
+    100.0,
+    27.0
+   ],
+   "cpl_position": "at KiCad origin",
    "jlc_title": "OPA197IDR",
    "rotation_basis": "numbered",
    "pin_mapping": "by pin number",
@@ -16991,15 +17839,20 @@
     -0.0
    ],
    "flags": [
-    "CPL position (87.033, 22.000) does not match the board (87.000, 22.000)",
     "residual 0.159 mm > 0.10 mm"
    ],
    "notes": [
-    "pin names agree at 5 comparable pins"
+    "pin names agree at 5 comparable pins",
+    "CPL position already at JLC's origin (KiCad origin + offset)"
    ],
    "body_source": "layer99",
    "kicad_footprint": "Package_TO_SOT_SMD:SOT-23-5",
    "kicad_orientation": 0,
+   "kicad_origin_cpl": [
+    87.0,
+    22.0
+   ],
+   "cpl_position": "at JLC origin",
    "jlc_title": "UCC27517DBVR",
    "rotation_basis": "numbered",
    "pin_mapping": "by pin number",
@@ -17082,7 +17935,7 @@
    "body_in_kicad_courtyard": 1.0,
    "rotation_changes": false,
    "cpl_mid_corrected": [
-    87.066,
+    87.033,
     22.0
    ],
    "rotation_confidence": "high"
@@ -17103,15 +17956,20 @@
     0.0
    ],
    "flags": [
-    "CPL position (62.820, 38.500) does not match the board (63.000, 38.500)",
     "pin numbers differ: KiCad-only [], JLC-only ['4']"
    ],
    "notes": [
-    "pin names agree at 3 comparable pins"
+    "pin names agree at 3 comparable pins",
+    "CPL position already at JLC's origin (KiCad origin + offset)"
    ],
    "body_source": "layer99",
    "kicad_footprint": "Package_TO_SOT_SMD:SOT-223-3_TabPin2",
    "kicad_orientation": 0,
+   "kicad_origin_cpl": [
+    63.0,
+    38.5
+   ],
+   "cpl_position": "at JLC origin",
    "jlc_title": "AMS1117-3.3",
    "rotation_basis": "numbered",
    "pin_mapping": "by pin number",
@@ -17189,7 +18047,7 @@
    "body_in_kicad_courtyard": 1.0,
    "rotation_changes": false,
    "cpl_mid_corrected": [
-    62.64,
+    62.82,
     38.5
    ],
    "rotation_confidence": "medium"
@@ -17219,6 +18077,11 @@
    "body_source": "layer99",
    "kicad_footprint": "Package_SO:SOIC-16W_7.5x10.3mm_P1.27mm",
    "kicad_orientation": 270,
+   "kicad_origin_cpl": [
+    34.0,
+    50.0
+   ],
+   "cpl_position": "at KiCad origin",
    "jlc_title": "CA-IS3740HW",
    "rotation_basis": "numbered",
    "pin_mapping": "by pin number",
@@ -17385,6 +18248,11 @@
    "body_source": "layer99",
    "kicad_footprint": "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm",
    "kicad_orientation": 270,
+   "kicad_origin_cpl": [
+    50.0,
+    50.0
+   ],
+   "cpl_position": "at KiCad origin",
    "jlc_title": "CA-IS3722HS",
    "rotation_basis": "numbered",
    "pin_mapping": "by pin number",
@@ -17511,6 +18379,11 @@
    "body_source": "layer99",
    "kicad_footprint": "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm",
    "kicad_orientation": 270,
+   "kicad_origin_cpl": [
+    62.0,
+    28.0
+   ],
+   "cpl_position": "at KiCad origin",
    "jlc_title": "SP3485EN-L/TR",
    "rotation_basis": "numbered",
    "pin_mapping": "by pin number",
@@ -17637,6 +18510,11 @@
    "body_source": "layer99",
    "kicad_footprint": "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm",
    "kicad_orientation": 270,
+   "kicad_origin_cpl": [
+    55.0,
+    28.0
+   ],
+   "cpl_position": "at KiCad origin",
    "jlc_title": "SP3485EN-L/TR",
    "rotation_basis": "numbered",
    "pin_mapping": "by pin number",
@@ -17763,6 +18641,11 @@
    "body_source": "layer99",
    "kicad_footprint": "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm",
    "kicad_orientation": 270,
+   "kicad_origin_cpl": [
+    48.0,
+    28.0
+   ],
+   "cpl_position": "at KiCad origin",
    "jlc_title": "SP3485EN-L/TR",
    "rotation_basis": "numbered",
    "pin_mapping": "by pin number",
@@ -17889,6 +18772,11 @@
    "body_source": "layer99",
    "kicad_footprint": "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm",
    "kicad_orientation": 270,
+   "kicad_origin_cpl": [
+    41.0,
+    28.0
+   ],
+   "cpl_position": "at KiCad origin",
    "jlc_title": "SP3485EN-L/TR",
    "rotation_basis": "numbered",
    "pin_mapping": "by pin number",
@@ -18015,6 +18903,11 @@
    "body_source": "layer99",
    "kicad_footprint": "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm",
    "kicad_orientation": 270,
+   "kicad_origin_cpl": [
+    27.0,
+    28.0
+   ],
+   "cpl_position": "at KiCad origin",
    "jlc_title": "SP3485EN-L/TR",
    "rotation_basis": "numbered",
    "pin_mapping": "by pin number",
@@ -18137,6 +19030,11 @@
    "body_source": "layer99",
    "kicad_footprint": "Package_SO:SO-4_4.4x3.6mm_P2.54mm",
    "kicad_orientation": 90,
+   "kicad_origin_cpl": [
+    119.5,
+    50.0
+   ],
+   "cpl_position": "at KiCad origin",
    "jlc_title": "EL357N(A)(TA)-VG",
    "rotation_basis": "numbered",
    "pin_mapping": "by pin number",
@@ -18239,6 +19137,11 @@
    "body_source": "layer99",
    "kicad_footprint": "Package_SO:SO-4_4.4x3.6mm_P2.54mm",
    "kicad_orientation": 90,
+   "kicad_origin_cpl": [
+    125.0,
+    50.0
+   ],
+   "cpl_position": "at KiCad origin",
    "jlc_title": "EL357N(A)(TA)-VG",
    "rotation_basis": "numbered",
    "pin_mapping": "by pin number",
@@ -18341,6 +19244,11 @@
    "body_source": "layer99",
    "kicad_footprint": "Package_SO:SO-4_4.4x3.6mm_P2.54mm",
    "kicad_orientation": 90,
+   "kicad_origin_cpl": [
+    130.5,
+    50.0
+   ],
+   "cpl_position": "at KiCad origin",
    "jlc_title": "EL357N(A)(TA)-VG",
    "rotation_basis": "numbered",
    "pin_mapping": "by pin number",
@@ -18443,6 +19351,11 @@
    "body_source": "layer99",
    "kicad_footprint": "Package_SO:SO-4_4.4x3.6mm_P2.54mm",
    "kicad_orientation": 90,
+   "kicad_origin_cpl": [
+    136.0,
+    50.0
+   ],
+   "cpl_position": "at KiCad origin",
    "jlc_title": "EL357N(A)(TA)-VG",
    "rotation_basis": "numbered",
    "pin_mapping": "by pin number",
@@ -18541,15 +19454,20 @@
     -0.0
    ],
    "flags": [
-    "CPL position (66.033, 69.000) does not match the board (66.000, 69.000)",
     "residual 0.159 mm > 0.10 mm"
    ],
    "notes": [
-    "pin names agree at 2 comparable pins"
+    "pin names agree at 2 comparable pins",
+    "CPL position already at JLC's origin (KiCad origin + offset)"
    ],
    "body_source": "layer99",
    "kicad_footprint": "Package_TO_SOT_SMD:SOT-23-5",
    "kicad_orientation": 0,
+   "kicad_origin_cpl": [
+    66.0,
+    69.0
+   ],
+   "cpl_position": "at JLC origin",
    "jlc_title": "SN74LVC1G02DBVR",
    "rotation_basis": "numbered",
    "pin_mapping": "by pin number",
@@ -18632,7 +19550,7 @@
    "body_in_kicad_courtyard": 1.0,
    "rotation_changes": false,
    "cpl_mid_corrected": [
-    66.066,
+    66.033,
     69.0
    ],
    "rotation_confidence": "high"
@@ -18661,6 +19579,11 @@
    "body_source": "layer99",
    "kicad_footprint": "Package_SO:VSSOP-8_2.3x2mm_P0.5mm",
    "kicad_orientation": 0,
+   "kicad_origin_cpl": [
+    74.0,
+    69.0
+   ],
+   "cpl_position": "at KiCad origin",
    "jlc_title": "74LVC1G123DC,125",
    "rotation_basis": "numbered",
    "pin_mapping": "by pin number",
@@ -18787,6 +19710,11 @@
    "body_source": "layer99",
    "kicad_footprint": "Package_SO:VSSOP-8_2.3x2mm_P0.5mm",
    "kicad_orientation": 0,
+   "kicad_origin_cpl": [
+    84.0,
+    69.0
+   ],
+   "cpl_position": "at KiCad origin",
    "jlc_title": "74LVC1G123DC,125",
    "rotation_basis": "numbered",
    "pin_mapping": "by pin number",
@@ -18911,6 +19839,11 @@
    "body_source": "layer99",
    "kicad_footprint": "Package_SO:VSSOP-8_2.3x2mm_P0.5mm",
    "kicad_orientation": 0,
+   "kicad_origin_cpl": [
+    92.0,
+    69.0
+   ],
+   "cpl_position": "at KiCad origin",
    "jlc_title": "SN74LVC3G14DCUR",
    "rotation_basis": "numbered",
    "pin_mapping": "by pin number",
@@ -19029,15 +19962,20 @@
     -0.0
    ],
    "flags": [
-    "CPL position (88.033, 61.500) does not match the board (88.000, 61.500)",
     "residual 0.159 mm > 0.10 mm"
    ],
    "notes": [
-    "pin names agree at 2 comparable pins"
+    "pin names agree at 2 comparable pins",
+    "CPL position already at JLC's origin (KiCad origin + offset)"
    ],
    "body_source": "layer99",
    "kicad_footprint": "Package_TO_SOT_SMD:SOT-23-5",
    "kicad_orientation": 0,
+   "kicad_origin_cpl": [
+    88.0,
+    61.5
+   ],
+   "cpl_position": "at JLC origin",
    "jlc_title": "SN74LVC1G08DBVR",
    "rotation_basis": "numbered",
    "pin_mapping": "by pin number",
@@ -19120,7 +20058,7 @@
    "body_in_kicad_courtyard": 1.0,
    "rotation_changes": false,
    "cpl_mid_corrected": [
-    88.066,
+    88.033,
     61.5
    ],
    "rotation_confidence": "high"
@@ -19149,6 +20087,11 @@
    "body_source": "layer99",
    "kicad_footprint": "Package_TO_SOT_SMD:SOT-23-6",
    "kicad_orientation": 0,
+   "kicad_origin_cpl": [
+    70.0,
+    61.5
+   ],
+   "cpl_position": "at KiCad origin",
    "jlc_title": "SN74LVC1G11DBVR",
    "rotation_basis": "numbered",
    "pin_mapping": "by pin number",
@@ -19265,6 +20208,11 @@
    "body_source": "layer99",
    "kicad_footprint": "Package_TO_SOT_SMD:SOT-23-6",
    "kicad_orientation": 0,
+   "kicad_origin_cpl": [
+    78.0,
+    61.5
+   ],
+   "cpl_position": "at KiCad origin",
    "jlc_title": "SN74LVC1G175DBVR",
    "rotation_basis": "numbered",
    "pin_mapping": "by pin number",
@@ -19381,6 +20329,11 @@
    "body_source": "layer99",
    "kicad_footprint": "Package_TO_SOT_SMD:SOT-23-6",
    "kicad_orientation": 0,
+   "kicad_origin_cpl": [
+    96.0,
+    61.5
+   ],
+   "cpl_position": "at KiCad origin",
    "jlc_title": "SN74LVC1G11DBVR",
    "rotation_basis": "numbered",
    "pin_mapping": "by pin number",

@@ -151,9 +151,10 @@ against FT-1 and the enclosure's BOM.
    its LCSC number) and [`kicad/out/jlc/scan-controller-cpl.csv`](kicad/out/jlc/scan-controller-cpl.csv) (190
    placements). Since Dec 21 the CPL places 189 of the 190 parts from JLC's own library footprint for each LCSC
    number: the rotation and origin that land JLC's pads on ours, with JLC's pin 1 on our pad 1
-   ([below](#jlcpcbs-collision-hold-fixed-on-this-board)). C1 keeps KiCad's 180°, which is also the best fit; its
-   + mark couldn't be tied to a pin name, so check it in JLC's placement preview. Look over the preview anyway, the
-   three surge diodes (D2, D10, D11) especially: the band goes on the rail side, at the footprint's marked end.
+   ([below](#jlcpcbs-collision-hold-fixed-on-this-board)). C1 keeps KiCad's 180°, which is also the best fit. JLC
+   names its pins only 1 and 2, but its + mark and pin-1 dot are on pin 1, which lands on our +24 V pad (checked by
+   hand). Look over the preview anyway, the three surge diodes (D2, D10, D11) especially: the band goes on the rail
+   side, at the footprint's marked end.
 4. The price breakdown and its sources are in [`kicad/out/jlc_assembled.json`](kicad/out/jlc_assembled.json).
    - Two assembled boards instead of five would save about $140 with the tariff (estimate).
    - Leaving the Pico 2 off JLC's BOM and soldering it at BYU allows Economic assembly at $315 before shipping and
@@ -203,7 +204,8 @@ of this size. C is the fix.
     ordered board.
   - [`kicad/jlc_footprint_check.py`](kicad/jlc_footprint_check.py) lays JLC's own footprint for every part's LCSC
     number over our pads and checks JLC's component bodies against each other, as JLC's review does. On the
-    ordered board it finds exactly JLC's three collisions: C33 × PS2, C18 × PS1 and C19 × PS1. On the fixed board it
+    ordered board it finds exactly JLC's three collisions: C33 × PS2, C18 × PS1 and C19 × PS1
+    ([`ordered-board/SUMMARY.md`](kicad/out/jlc_footprint_check/ordered-board/SUMMARY.md)). On the fixed board it
     finds none, and no two JLC bodies come within 0.25 mm of each other
     ([`kicad/out/jlc_footprint_check/SUMMARY.md`](kicad/out/jlc_footprint_check/SUMMARY.md)).
   - [`kicad/check_cpl_landing.py`](kicad/check_cpl_landing.py) places JLC's footprints at the new CPL's coordinates.

@@ -63,6 +63,7 @@ OVERLAP_MIN = 0.01           # mm^2, body overlap counted as a collision above t
 NEAR_MISS = 0.25             # mm, bodies closer than this are reported
 PAD_OVERLAP_MIN = 0.01       # mm^2, body over another part's pad counted above this
 LAND_MIN = 0.5               # fraction of a JLC pad that must sit on the KiCad pad
+POLAR_FP = r"(LED_SMD|LED_THT|Diode_SMD|Diode_THT):"   # KiCad libraries with pad 1 = cathode
 BODY_IN_CY_MIN = 0.5         # fraction of the JLC body that should lie inside the KiCad courtyard
 DEFAULT_CACHE = "/tmp/dl/easyeda"
 URL = "https://easyeda.com/api/products/{}/components?version=6.4.19.5"
@@ -808,12 +809,19 @@ def analyse_part(ref, kfp, jfp, cpl_rot, sch):
     pairs = [(n, n) for n in common]
     mapping = "by pin number"
     two_term = len(knums) == 2 and len(jnums) == 2
+    fpid = kfp["fpid"]
     kicad_conv = None
     if two_term:
         kcls = {n: polarity_class(kpin.get(n)) for n in knums}
-        if not all(kcls.values()) and re.match(r"Device:(C_Polarized|CP)", lib_id or ""):
-            kcls = {"1": "pos", "2": "neg"} if knums == {"1", "2"} else kcls
-            kicad_conv = "KiCad polarized-cap convention (pad 1 = +)"
+        if not all(kcls.values()) and knums == {"1", "2"}:
+            if re.match(r"Device:(C_Polarized|CP)", lib_id or "") or (not lib_id and re.search(r":CP_", fpid)):
+                kcls = {"1": "pos", "2": "neg"}
+                kicad_conv = "KiCad polarized-cap convention (pad 1 = +)"
+            elif not lib_id and re.match(POLAR_FP, fpid):
+                # no schematic pin names: KiCad's diode/LED libraries put the cathode on pad 1
+                kcls = {"1": "neg", "2": "pos"}
+                kicad_conv = "KiCad diode/LED footprint convention (pad 1 = K), no schematic pin names"
+                notes.append("no schematic pin names: assumed KiCad's pad 1 = cathode")
         jcls = {n: polarity_class(jpin.get(n)) for n in jnums}
         known = [n for n in jnums if jcls[n]]
         if not known and jfp.get("shared_polarity"):
@@ -844,7 +852,8 @@ def analyse_part(ref, kfp, jfp, cpl_rot, sch):
                 notes.append("polarity checked: pin names agree (%s)" % ", ".join(
                     "%s=%s/%s" % (kn, kpin.get(kn) or kcls[kn], jpin.get(jn)) for kn, jn in pairs))
                 mism = []
-        elif lib_id and re.match(r"(Device:(LED|D|C_Polarized|CP)|Diode:|LED:)", lib_id):
+        elif ((lib_id and re.match(r"(Device:(LED|D|C_Polarized|CP)|Diode:|LED:)", lib_id))
+              or (not lib_id and (re.match(POLAR_FP, fpid) or re.search(r":CP_", fpid)))):
             flags.append("polar part but polarity not verifiable from pin names (KiCad %s, JLC %s); fitted by pin number" % (
                 {n: kpin.get(n) for n in sorted(knums)}, {n: jpin.get(n) for n in sorted(jnums)}))
     if mapping == "by pin number" and not two_term:
@@ -1097,9 +1106,12 @@ def main():
             continue
         e["kicad_footprint"] = k["fpid"]
         e["kicad_orientation"] = norm_rot(k["orient"])
-        if abs(c["x"] - (k["x"] + cx)) > 0.01 or abs(c["y"] - (cy - k["y"])) > 0.01:
-            e["flags"].append("CPL position (%.3f, %.3f) does not match the board (%.3f, %.3f)" % (
-                c["x"], c["y"], k["x"] + cx, cy - k["y"]))
+        bx, by = k["x"] + cx, cy - k["y"]          # KiCad origin in CPL coordinates
+        e["kicad_origin_cpl"] = [r3(bx), r3(by)]
+        at_kicad = math.hypot(c["x"] - bx, c["y"] - by) <= 0.01
+        e["cpl_position"] = "at KiCad origin" if at_kicad else "elsewhere"
+        if not at_kicad:   # re-checked against JLC's origin once the offset is known
+            e["flags"].append("CPL position (%.3f, %.3f) is not the KiCad origin (%.3f, %.3f)" % (c["x"], c["y"], bx, by))
         if k["flipped"] or c["layer"].lower().startswith("b"):
             e["flags"].append("bottom-side part: not handled by this check")
             continue
@@ -1149,7 +1161,15 @@ def main():
         if j["o3d_note"]:
             e["notes"].append(j["o3d_note"])
         e["rotation_changes"] = (r != e["cpl_rotation"])
-        e["cpl_mid_corrected"] = [r3(c["x"] + off[0]), r3(c["y"] - off[1])]
+        e["cpl_mid_corrected"] = [r3(bx + off[0]), r3(by - off[1])]
+        if not at_kicad:
+            if math.hypot(c["x"] - (bx + off[0]), c["y"] - (by - off[1])) <= 0.02:
+                e["cpl_position"] = "at JLC origin"
+                e["flags"] = [f for f in e["flags"] if not f.startswith("CPL position")]
+                e["notes"].append("CPL position already at JLC's origin (KiCad origin + offset)")
+            else:
+                e["flags"] = [f if not f.startswith("CPL position") else
+                              f + " nor JLC's origin (%.3f, %.3f)" % (bx + off[0], by - off[1]) for f in e["flags"]]
         if j["bottom_pads"]:
             e["notes"].append("%d bottom-layer pad(s) in the JLC footprint ignored" % j["bottom_pads"])
 
@@ -1219,7 +1239,8 @@ def main():
         "conventions": {
             "rotation": "JLC rotation, counterclockwise-positive seen from the top (same sense as KiCad orientation)",
             "offset_mm": "KiCad board frame (x right, y down): where JLC's footprint origin must sit relative to the KiCad footprint origin so its pads land on KiCad's pads",
-            "cpl_mid_corrected": "CPL Mid X / Mid Y (mm) that put JLC's origin there (Mid Y = %.3f - KiCad y)" % cy,
+            "cpl_mid_corrected": "CPL Mid X / Mid Y (mm) that put JLC's origin there (Mid X = KiCad x + %.3f, Mid Y = %.3f - KiCad y)" % (cx, cy),
+            "cpl_position": "where the CPL row puts the part: at KiCad origin, at JLC origin (already corrected), or elsewhere (flagged)",
             "thresholds": {"residual_mm": RES_TOL, "offset_mm": OFFSET_TOL, "tie_mm": TIE_TOL,
                            "overlap_mm2": OVERLAP_MIN, "near_miss_mm": NEAR_MISS, "pad_overlap_mm2": PAD_OVERLAP_MIN},
         },
@@ -1293,6 +1314,10 @@ def write_summary(args, res, path):
     L.append("Parts in CPL: %d; fitted against a JLC footprint: %d; schematic symbols read for pin names: %d." % (
         len(parts), n_ok, res["schematic_symbols_read"]))
     L.append("")
+    if not res["schematic_symbols_read"]:
+        L.append("**No schematic pin names were read** (pass `--sch-dir`): diode/LED polarity falls back to KiCad's "
+                 "pad-1-is-cathode convention and other pin-name checks are skipped.")
+        L.append("")
     L.append("Confidence is for the rotation only: high = pin-numbered fit, unambiguous, pin numbering consistent; "
              "medium = rotation clear but pin 1/polarity rests on JLC's pin names or partly different pin numbers; "
              "low = polarity or pin mapping could not be verified, or the fit is ambiguous.")
@@ -1313,12 +1338,13 @@ def write_summary(args, res, path):
     L.append("")
     offs = [(r, e) for r, e in parts.items() if e.get("offset_abs_mm") is not None and e["offset_abs_mm"] > OFFSET_TOL]
     if offs:
-        L.append("| Part | Offset x, y mm (KiCad frame) | CPL Mid X, Mid Y now | Mid X, Mid Y at JLC's origin |")
-        L.append("|---|---|---|---|")
+        L.append("| Part | Offset x, y mm (KiCad frame) | CPL Mid X, Mid Y now | Mid X, Mid Y at JLC's origin | CPL |")
+        L.append("|---|---|---|---|---|")
         for r, e in offs:
-            L.append("| %s | %.3f, %.3f | %.3f, %.3f | %.3f, %.3f |" % (
+            L.append("| %s | %.3f, %.3f | %.3f, %.3f | %.3f, %.3f | %s |" % (
                 r, e["offset_mm"][0], e["offset_mm"][1], e["cpl_mid"][0], e["cpl_mid"][1],
-                e["cpl_mid_corrected"][0], e["cpl_mid_corrected"][1]))
+                e["cpl_mid_corrected"][0], e["cpl_mid_corrected"][1],
+                "already at JLC's origin" if e.get("cpl_position") == "at JLC origin" else "to change"))
     else:
         L.append("None.")
     L.append("")
