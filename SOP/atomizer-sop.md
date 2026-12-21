@@ -387,19 +387,19 @@ get into every crevice. Use the anti-static brushes.
 Once the furnace can be touched (Figure 7):
 
 13. Pull the safety pin, then lift out the sealing rod with its holder.
-14. Pull the thermocouple up by its base until it unclicks. With your other hand, hold the white
-    ceramic sleeve around its tip: it slides off and shatters if it drops. Set them down on top of
-    the atomizer.
-15. Lift off the top insulation plate, then the insulation cylinder around the crucible.
-16. Unscrew the crucible counterclockwise and take it out. Take out any slag.
-17. Nozzle, under the crucible: replace it with a new one if necessary.
-18. Make sure the crucible is clean (or use a new one) and screw it back in on top of the nozzle,
-    with the nozzle seated in its holder.
-19. Put back the insulation cylinder, then the top insulation plate, pushed slightly back toward
-    the blue cabinet. Then the thermocouple, then the sealing rod and its safety pin.
-20. Sealing rod: take it to the trash can and scrape off all slag and metal with pliers or a
+14. Sealing rod: take it to the trash can and scrape off all slag and metal with pliers or a
     scraper. Its tip must be a clean, smooth half circle with no slag, cracks or chips: the tip is
     what seals the bottom of the crucible. If it isn't, use a new rod.
+15. Pull the thermocouple up by its base until it unclicks. With your other hand, hold the white
+    ceramic sleeve around its tip: it slides off and shatters if it drops. Set them down on top of
+    the atomizer.
+16. Lift off the top insulation plate, then the insulation cylinder around the crucible.
+17. Unscrew the crucible counterclockwise and take it out. Take out any slag.
+18. Nozzle, under the crucible: replace it with a new one if necessary.
+19. Make sure the crucible is clean (or use a new one) and screw it back in on top of the nozzle,
+    with the nozzle seated in its holder.
+20. Put back the insulation cylinder, then the top insulation plate, pushed slightly back toward
+    the blue cabinet. Then the thermocouple, then the sealing rod and its safety pin.
 
 ### Finish
 

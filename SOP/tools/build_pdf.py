@@ -73,7 +73,7 @@ p.example { font-size: 9.5pt; border-left: 3px solid #1d3f8f; padding: 2pt 0 2pt
 
 # Sections that start on a new page when printed
 NEWPAGE = ["2. The controls", "3. Start Up", "4. Load", "5. Configure", "6. Atomizer Trial", "7. Cool Down",
-           "8. Powder", "9. Copper", "11. Troubleshooting"]
+           "8. Powder", "9. Copper", "11. Troubleshooting", "12. Maintenance"]
 # Subsections (h3) that start on a new page when printed, so a short one isn't split from its steps
 NEWPAGE_SUB = []
 
@@ -106,6 +106,8 @@ def html_body(md_text):
     for title in NEWPAGE_SUB:
         body = body.replace('<section class="sub"><h3 id="%s">' % slug(title),
                             '<section class="sub" style="break-before: page"><h3 id="%s">' % slug(title))
+    # Keep a number on the same line as its unit
+    body = re.sub(r"(\d) (°C|N·m|mbar|bar|ppm|kHz|Hz|psi|g|mm|kg|%)(?=[\s.,;:)<])", "\\1\u00a0\\2", body)
     # In print the badge already sets the panel apart, so drop the colon after it
     body = re.sub(r'(<span class="tag (?:kp|sc)">\w+</span>):', r"\1", body)
     return body
