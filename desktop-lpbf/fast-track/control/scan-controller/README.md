@@ -222,7 +222,8 @@ of this size. C is the fix.
 
   Nine parts' origins were more than 0.2 mm from JLC's, up to 16.6 mm for the DB-25. The VSSOP-8s fit their pads
   either way round, so a 180° error there is easy to miss. JLC raised only PS1 and PS2, so its engineers probably
-  lined up the rest by hand. The new CPL fixes all of them, and the first order is being replaced anyway.
+  lined up the rest by hand. Those hand fixes don't carry over to a new upload, and with the new CPL none are
+  needed.
 
 **What it doesn't redo:** the 3D renders (`kicad/renders/`), the STEP and the video still show the old capacitor
 positions and the centered module body. This runner had no KiCad 3D model library to rebuild them.
