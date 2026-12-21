@@ -1,4 +1,4 @@
-"""Draw the labelled arrows on the atomizer SOP photos.
+"""Draw the labeled arrows on the atomizer SOP photos.
 
 The nine photos were posted by Gage in issue #251. Usage:
 
@@ -29,7 +29,7 @@ PHOTOS = {
     "img5": "https://github.com/user-attachments/assets/2805ae5b-3c86-427c-a05f-c5d52718dd85",  # furnace cabinet
     "img6": "https://github.com/user-attachments/assets/db1a225b-8c77-4981-9f53-364a62dae7c9",  # furnace top
     "img7": "https://github.com/user-attachments/assets/37188189-f258-4ef2-956b-f5b04036502e",  # ultrasonics page
-    "img8": "https://github.com/user-attachments/assets/362b5217-232e-40af-86de-9dbe2a264030",  # collection cup
+    "img8": "https://github.com/user-attachments/assets/362b5217-232e-40af-86de-9dbe2a264030",  # ultrasonic tower door, outside
     "img9": "https://github.com/user-attachments/assets/04f3ff54-609c-4e71-9386-8b892159ab20",  # main touchscreen page
 }
 
@@ -80,7 +80,7 @@ def arrow(draw, start, tip, colour, width, head):
 
 
 def panel(src, crop=None, scale=1.0, margins=(700, 700, 0, 0), callouts=(), fsize=56, boxes=(), tags=()):
-    """Return the photo with white margins (left, right, top, bottom) and labelled arrows.
+    """Return the photo with white margins (left, right, top, bottom) and labeled arrows.
 
     callouts: dicts with side ('L', 'R', 'T', 'B'), pos (y for L/R, x for T/B), title, text,
     tips [(x, y)], optional boxes [(x0, y0, x1, y1)] to outline, optional grey=True.
@@ -200,7 +200,7 @@ def build_screens():
     """Figures 3 and 4 from the redrawn touchscreen."""
     main = SCREENS % "main"
     # Figure 3: the whole main page, then close-ups of its left part (A) and right part (B)
-    A = (45, 337, 545, 858)
+    A = (45, 318, 545, 858)
     Bc = (575, 50, 1600, 560)
     over = panel(main, margins=(0, 0, 0, 0), fsize=70, boxes=[(UB(*A), RED), (UB(*Bc), RED)],
                  tags=[U(A[0] + 6, A[1] + 6) + ("A",), U(Bc[0] + 6, Bc[1] + 6) + ("B",)])
@@ -253,7 +253,8 @@ def build_screens():
              boxes=[UB(330, 54, 521, 120)]),
         dict(side="L", pos=y(228), title="AMPLITUDE SET [%]", text="Check it reads 90", tips=[U(331, 204)],
              boxes=[UB(331, 159, 521, 208)]),
-        dict(side="L", pos=y(450), title="SCAN PLOT", text="One clear peak, 39,500 to 40,500 Hz", tips=[U(76, 440)],
+        dict(side="L", pos=y(450), title="SCAN PLOT", text="A correct scan shows one peak and one trough across the whole scan",
+             tips=[U(76, 440)],
              boxes=[UB(76, 246, 1039, 633)]),
         dict(side="T", pos=x(821), w=1300, title="STATUS LIGHTS", text="Ready, Working, Scan OK, Error",
              tips=[U(821, 60)], boxes=[UB(588, 60, 1054, 129)]),
@@ -269,8 +270,8 @@ def build(src):
         dict(side="L", pos=880, title="FURNACE KEYPAD", text="See Figure 2", tips=[(800, 900)]),
         dict(side="L", pos=1674, title="RED ROCKER SWITCH", text="If the green light is off, flip it down, then up",
              tips=[(262, 1674)]),
-        dict(side="R", pos=1294, title="GREEN LIGHT", text="On the Generator Stop key. Must be on before you start",
-             tips=[(1040, 1294)], boxes=[(950, 1250, 1035, 1338)]),
+        dict(side="R", pos=1294, title="GREEN LIGHT", text="Bottom-right key, no label. Must be on before you start",
+             tips=[(1425, 1300)], boxes=[(1326, 1262, 1420, 1352)]),
         dict(side="R", pos=2241, title="MAIN SWITCH", text="The big red switch. ON to start, OFF at shut-down",
              tips=[(1660, 2241)]),
     ]), "fig1-furnace-cabinet.jpg")
@@ -307,26 +308,31 @@ def build(src):
 
     # Figure 5: argon cylinder and regulator
     save(panel(p("img1"), margins=(760, 760, 0, 0), callouts=[
-        dict(side="L", pos=755, title="DELIVERY PRESSURE", text="Set to 8 bar (116 psi)", tips=[(180, 755)]),
-        dict(side="R", pos=420, title="CYLINDER PRESSURE", text="Write it down at the start and end of the run",
+        dict(side="L", pos=755, title="DELIVERY PRESSURE", text="Should read 8 bar (116 psi)", tips=[(180, 755)]),
+        dict(side="R", pos=420, title="CYLINDER PRESSURE", text="Write it down at the start and end of every run",
              tips=[(1445, 482)]),
         dict(side="R", pos=1000, title="CYLINDER VALVE", text="Open for the run. Close after every run",
              tips=[(1860, 830)]),
-        dict(side="R", pos=1560, title="ADJUSTING HANDLE", text="Clockwise raises the delivery pressure",
+        dict(side="R", pos=1560, title="ADJUSTING HANDLE", text="Set once, when a cylinder is installed. Don't turn it each run",
              tips=[(1420, 1400)]),
     ]), "fig5-argon-regulator.jpg")
 
     # Figure 6: heat exchanger
-    save(panel(p("img4"), margins=(0, 760, 0, 0), callouts=[
-        dict(side="R", pos=1043, title="RED SWITCH", text="ON before heating (Generator Start). OFF at about 100 °C",
+    save(panel(p("img4"), margins=(760, 760, 0, 0), callouts=[
+        dict(side="L", pos=880, title="PRESSURE GAUGE", text="Check it at start-up", tips=[(270, 880)],
+             boxes=[(272, 778, 482, 988)]),
+        dict(side="L", pos=1760, title="WATER FILTER", text="See Maintenance", tips=[(765, 1720)]),
+        dict(side="R", pos=1043, title="RED SWITCH",
+             text="ON only after the cold purge, to get ready to heat (trial step 11). OFF at about 100 °C",
              tips=[(1600, 1043)]),
     ]), "fig6-heat-exchanger.jpg")
 
     # Figure 8: atomizing chamber, door open
     save(panel(p("img2"), margins=(760, 760, 0, 0), callouts=[
-        dict(side="L", pos=900, title="DOOR (HATCH)", text="Carries the ultrasonic stack", tips=[(330, 1000)]),
+        dict(side="L", pos=900, title="ULTRASONIC TOWER DOOR", text="Carries the ultrasonic tower", tips=[(330, 1000)]),
+        dict(side="L", pos=1450, title="LOWER SONOTRODE", tips=[(800, 1120)]),
         dict(side="R", pos=640, title="UPPER SONOTRODE", tips=[(1300, 760)]),
-        dict(side="R", pos=1100, title="ULTRASONIC PLATE", text="Perpendicular to the door; stream lands high and centred",
+        dict(side="R", pos=1100, title="ULTRASONIC PLATE", text="Perpendicular to the door; stream lands high and centered",
              tips=[(1290, 1250)]),
         dict(side="R", pos=1500, title="CHAMBER SEAL", text="Wipe with IPA before closing", tips=[(1712, 1350)]),
         dict(side="R", pos=1900, title="CATCH BOWL", tips=[(1500, 1640)]),
@@ -342,13 +348,16 @@ def build(src):
         dict(side="R", pos=1850, title="FURNACE SEAL", text="Wipe it and its mating surface with IPA", tips=[(1800, 1850)]),
     ]), "fig7-furnace-top.jpg")
 
-    # Figure 9: collection cup
-    save(panel(p("img8"), margins=(0, 760, 0, 0), callouts=[
-        dict(side="R", pos=560, title="VIEW PORT", tips=[(1015, 657)]),
-        dict(side="R", pos=1150, title="CUP CLAMP", tips=[(1110, 1240)]),
-        dict(side="R", pos=1850, title="COLLECTION CUP", text="Powder collects here. Close its valve before taking it off",
+    # Figure 9: the ultrasonic tower door from outside
+    save(panel(p("img8"), margins=(760, 760, 0, 0), callouts=[
+        dict(side="R", pos=560, title="BACK VIEW PORT", tips=[(1015, 657)]),
+        dict(side="R", pos=1150, title="TOWER CLAMP", text="Holds the tower on the door. Hand-tight",
+             tips=[(1110, 1240)]),
+        dict(side="R", pos=1850, title="PROTECTIVE CUP", text="Covers the transducer. Never knock it",
              tips=[(1110, 1850)]),
-    ]), "fig9-collection-cup.jpg")
+        dict(side="L", pos=1300, title="HANDLES", text="Turn the tower to square or aim the plate",
+             tips=[(660, 1570), (1235, 1325)]),
+    ]), "fig9-tower-door.jpg")
 
 
 def download(dest):

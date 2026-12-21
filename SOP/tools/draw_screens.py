@@ -119,7 +119,7 @@ def status_and_slider(ready_lit=False):
     return "".join(out)
 
 
-# ---- Sidebar icons, each centred on (cx, cy) ----
+# ---- Sidebar icons, each centered on (cx, cy) ----
 
 def icon_furnace(cx, cy):
     dots = "".join('<circle cx="%.1f" cy="%.1f" r="1.3" fill="%s"/>' % (x, cy - 45 + 5.6 * i, WHITE)
@@ -236,7 +236,7 @@ def main_page():
           field(336, 704, 520, 748, "-8.5e+02", size=21, stroke="#cfd3d6"),
           text(428, 775, "PRESSURE [mbar]", anchor="middle"),
           button(330, 783, 526, 840, "CHAMBER\nPREPARE", size=18)]
-    # Centre: ultrasonics
+    # Center: ultrasonics
     b.append(rect(578, 52, 1062, 562, stroke=GROUP, sw=1.6, r=3))
     b.append(status_and_slider())
     b += [rect(588, 252, 787, 410, fill=CARD), field(598, 261, 778, 307, "0 [Hz]", size=21, stroke="none", fill="#2e3237"),

@@ -22,7 +22,7 @@ CSS = """
 @page {
   size: Letter;
   margin: 0.5in 0.55in 0.6in 0.55in;
-  @bottom-left { content: "Atomizer SOP · Rev. 2026-12-05"; font: 8pt Lato, sans-serif; color: #555; }
+  @bottom-left { content: "Atomizer SOP · Rev. 2026-12-21"; font: 8pt Lato, sans-serif; color: #555; }
   @bottom-right { content: "Page " counter(page) " of " counter(pages); font: 8pt Lato, sans-serif; color: #555; }
 }
 html { font: 10.5pt/1.35 Lato, "Liberation Sans", sans-serif; color: #111; }
@@ -61,13 +61,25 @@ tr { break-inside: avoid; }
 figure { margin: 6pt 0 10pt; text-align: center; break-inside: avoid; }
 figure img { max-width: 100%; max-height: 8.9in; }
 figure.tall img { max-height: 9.25in; }
+figure.half img { max-height: 4.3in; }
 figcaption { font-size: 9pt; color: #333; margin-top: 2pt; }
 a { color: inherit; text-decoration: none; }
+section.sub { break-inside: avoid; }
+table.video { width: auto; margin: 2pt 0 8pt; font-size: 10pt; line-height: 1.35; border: 2px solid #1d3f8f; }
+table.video td { border: none; padding: 5pt 8pt; vertical-align: middle; }
+table.video img { width: 1.15in; display: block; }
+p.example { font-size: 9.5pt; border-left: 3px solid #1d3f8f; padding: 2pt 0 2pt 8pt; }
 """
 
 # Sections that start on a new page when printed
 NEWPAGE = ["2. The controls", "3. Start Up", "4. Load", "5. Configure", "6. Atomizer Trial", "7. Cool Down",
            "8. Powder", "9. Copper", "11. Troubleshooting"]
+# Subsections (h3) that start on a new page when printed, so a short one isn't split from its steps
+NEWPAGE_SUB = []
+
+
+def slug(title):
+    return re.sub(r"[^a-z0-9]+", "-", title.lower()).strip("-")
 
 
 def html_body(md_text):
@@ -80,10 +92,20 @@ def html_body(md_text):
     body = re.sub(
         r'<p><img alt="[^"]*" src="([^"]+)" ?/?></p>\s*<p><em>(.*?)</em></p>',
         lambda m: '<figure%s><img src="%s"><figcaption>%s</figcaption></figure>' % (
-            ' class="tall"' if "fig3" in m.group(1) else "", os.path.join(HERE, m.group(1)), m.group(2)),
+            ' class="tall"' if "fig3" in m.group(1) else ' class="half"' if re.search(r"fig[89]-", m.group(1)) else "",
+            os.path.join(HERE, m.group(1)), m.group(2)),
         body, flags=re.S)
     for title in NEWPAGE:
         body = re.sub(r'<h2 id="([^"]+)">' + re.escape(title), r'<h2 class="newpage" id="\1">' + title, body)
+    # Images in raw HTML blocks (the video box) need absolute paths too
+    body = body.replace('src="img/', 'src="%s/' % os.path.join(HERE, "img"))
+    # Keep each subsection (an h3 and everything up to the next heading) on one page when it fits
+    body = re.sub(r'(<h3 id="[^"]+">.*?)(?=<h[23] |\Z)',
+                  lambda m: ('<section>%s</section>' if "<figure" in m.group(1) else '<section class="sub">%s</section>')
+                  % m.group(1), body, flags=re.S)
+    for title in NEWPAGE_SUB:
+        body = body.replace('<section class="sub"><h3 id="%s">' % slug(title),
+                            '<section class="sub" style="break-before: page"><h3 id="%s">' % slug(title))
     # In print the badge already sets the panel apart, so drop the colon after it
     body = re.sub(r'(<span class="tag (?:kp|sc)">\w+</span>):', r"\1", body)
     return body
