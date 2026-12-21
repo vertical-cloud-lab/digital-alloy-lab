@@ -296,8 +296,8 @@ below 0.15 bar (the chamber's 150 mbar), Graining Pressure 0.19 bar, Turbo 1.5 b
 Read steps 30–39 before you start: once the sealing rod lifts, things happen fast.
 
 30. `SCREEN`: turn on **Transducer Cooling**. Without it the scan stops with "no air pressure".
-31. `SCREEN`: press **Ultrasonic Scan**. Scanned Freq. should read 39,500–40,500 Hz (just above
-    40 kHz; about 39,600 Hz with the 1.5:1 booster).
+31. `SCREEN`: press **Ultrasonic Scan**. Scanned Freq. should read 39,500–40,500 Hz, close to
+    40 kHz (about 39,600 Hz with the 1.5:1 booster).
 32. `SCREEN`: set the amplitude slider to **90 %**. Check the number on the Advanced Ultrasonics
     page (Figure 4; the waveform key on the right edge opens it, Figure 3B) and write it down.
 33. `SCREEN`: turn on **Ultrasonic Start**. Frequency must read in the scan's range,
