@@ -366,6 +366,199 @@ def control_layers():
     im.save(OUT / "control-layers.png")
 
 
+# ------------------------------------------------------------------------------------------------ v2.1 (2026-12-22)
+# Three diagrams from the Dec 19 rubber-duck review (shop/rubber-duck-dec18.md) and its Jan 4 list (shop/out/jan4.csv)
+# on PR 294's branch at es.BASE21. Every number comes from build_storyboard.py's v2.1 block, which reads those files;
+# each label carries its tag's color: source green, model blue, estimate amber, gap red.
+TAGCOL = {"source": GREEN, "model": BLUE, "estimate": AMBER, "gap": RED}
+
+
+def _bs():
+    sys.path.insert(0, str(HERE))
+    import build_storyboard as bs  # noqa: E402  (module level only reads the sources; main() writes the storyboard)
+    return bs
+
+
+def tline(d, x, y, parts, size=24, anchor="lm"):
+    """One line of text in pieces [(text, tag or None), ...], each piece in its tag's color."""
+    f = font(size)
+    if anchor == "mm":
+        x -= sum(d.textlength(t, font=f) for t, _ in parts) / 2
+    for t, tag in parts:
+        d.text((x, y), t, font=f, fill=TAGCOL.get(tag, FG if tag is None else tag), anchor="lm")
+        x += d.textlength(t, font=f)
+
+
+def legend(d, y=862, w=1300):
+    tline(d, w / 2, y, [("tags: ", DIM), ("source", "source"), ("  ·  ", DIM), ("model", "model"), ("  ·  ", DIM),
+                        ("estimate", "estimate"), ("  ·  ", DIM), ("gap", "gap")], 20, "mm")
+
+
+def v21_head_cables():
+    bs = _bs()
+    pin = dict(zip(("m15", "gnd", "p15"), bs.POWER_IN))
+    im, d = canvas()
+    title(d, "The head's two cables, as the review fixed them (review §8)", y=34, size=32)
+    # --- the XY2-100 link
+    box(d, 20, 80, 290, 300, "", 26, BLUE)
+    text_c(d, (155, 135), "A30\nscan controller", 26, FG, True)
+    tline(d, 155, 205, [("J2: DB-25 female", "source")], 22, "mm")
+    tline(d, 155, 245, [("bought Dec 18", "source")], 22, "mm")
+    box(d, 1010, 80, 1280, 300, "", 26, EDGE)
+    text_c(d, (1145, 135), "hurrySCAN 25\nscan head", 26, FG, True)
+    tline(d, 1145, 215, [("DIGITAL IN:", None)], 22, "mm")
+    tline(d, 1145, 248, [("DB-25 female", "source")], 22, "mm")
+    d.line(((290, 160), (1010, 160)), fill=AMBER, width=10)
+    for x in (290, 1010):
+        d.rectangle((x - 16 if x > 500 else x, 140, x + 16 if x < 500 else x, 180), fill=FG)
+    tline(d, 650, 112, [("XY2-100 cable: DB-25 ", None), ("male to male", "source"), (", 10 ft", "source")], 24, "mm")
+    tline(d, 650, 200, [("5 pairs 24 AWG, foil + braid (Belden 8105 class), metal hoods", "source")], 22, "mm")
+    tline(d, 650, 240, [("pairs: " + bs.XY_PAIRS.replace(", ", "  "), "source")], 22, "mm")
+    tline(d, 650, 276, [("CLOCK, SYNC, X, Y, STATUS; no ground pin", "source")], 22, "mm")
+    # --- the head's power
+    d.line(((20, 335), (1280, 335)), fill=EDGE, width=2)
+    tline(d, 20, 362, [("±15 V: two HDR-150-15 in series on rail A, both from Q2 (one switch)", None)], 24)
+    for lab, y in (("G2 HDR-150-15  +15 V", 392), ("G3 HDR-150-15  −15 V", 492)):
+        box(d, 20, y, 330, y + 80, lab, 23, EDGE)
+        cy = y + 40                                   # the reversed Schottky across the output
+        d.line(((330, y + 15), (372, y + 15), (372, y + 65), (330, y + 65)), fill=AMBER, width=3)
+        d.polygon([(360, cy + 10), (384, cy + 10), (372, cy - 10)], fill=AMBER)
+        d.line(((358, cy - 10), (386, cy - 10)), fill=AMBER, width=3)
+    d.line(((372, 472), (372, 492)), fill=AMBER, width=3)
+    d.line(((400, 482), (1010, 482)), fill=AMBER, width=10)
+    tline(d, 705, 450, [("12 × 20 AWG shielded (A3092012-1), 3 cores a rail", "source")], 21, "mm")
+    tline(d, 705, 514, [(f"{bs.PWR_DROP[0]} V drop at {bs.PWR_DROP[1]} A, {bs.PWR_DROP[2]} m counting the return",
+                         "model")], 21, "mm")
+    tline(d, 705, 546, [("not 3 × 16 AWG: a 16 AWG core won't go into a D-sub cup", "estimate")], 20, "mm")
+    tline(d, 20, 604, [("each output: a 15 A Schottky, reversed (15SQ045), ", None), ("about $1", "estimate")], 22)
+    tline(d, 20, 636, [("pair: ", None), (f"{bs.HDR_115} A at 115 VAC", "source"), ("; 8.4 A at the 15.3 V set point",
+                                                                                 "model")], 22)
+    tline(d, 20, 668, [("the head's 6 A peak: ", None), (f"{bs.HDR_PEAK[0]} % of that, {bs.HDR_PEAK[1]} times margin",
+                                                          "model")], 22)
+    tline(d, 20, 700, [("midpoint X2:11 = the head's 0 V; its earth bond: ", None), ("not stated", "gap")], 22)
+    box(d, 1010, 392, 1280, 652, "", 26, EDGE)
+    text_c(d, (1145, 422), "POWER IN", 26, FG, True)
+    tline(d, 1145, 460, [("DE-9 male", "source")], 22, "mm")
+    tline(d, 1145, 502, [(f"−15 V: {pin['m15']}", "source")], 22, "mm")
+    tline(d, 1145, 538, [(f"GND: {pin['gnd']}", "source")], 22, "mm")
+    tline(d, 1145, 574, [(f"+15 V: {pin['p15']}", "source")], 22, "mm")
+    tline(d, 1145, 616, [("DE-9 female + hood", None)], 20, "mm")
+    # --- A30's plugs
+    d.line(((20, 720), (1280, 720)), fill=EDGE, width=2)
+    pl = {r["item"].split(": A30's ")[1].split(" ")[0]: r["item"].split(",")[1].strip().split(":")[0]
+          for r in bs.J_A30P}
+    tline(d, 20, 752, [("A30's mating plugs, on no list before the Jan 4 list:", None)], 24)
+    tline(d, 20, 792, [(f"J1 {pl['J1']} (24 V in)  ·  J3 {pl['J3']} (gate, 0-10 V)  ·  J4 {pl['J4']} (status)",
+                        "source")], 22)
+    tline(d, 20, 826, [("two of each, $2-2.50 each", "estimate")], 22)
+    legend(d)
+    im.save(OUT / "v21-head-cables.png")
+
+
+def v21_laser_panel():
+    bs = _bs()
+    a41b = next(r for r in bs.JAN4 if r["row"] == "A41b (new)")
+    im, d = canvas()
+    title(d, "The laser's rear panel: what plugs in (review §8)", y=34, size=32)
+    box(d, 20, 80, 400, 820, "", 26, EDGE)
+    text_c(d, (210, 112), "IPG YLR-400-SM-EOS", 24, FG, True)
+    text_c(d, (210, 142), "rear panel: confirm on arrival", 20, DIM)
+    rows = [("AC IN: IEC C14", 170),
+            ("RS-232: DE-9", 300),
+            ("ANALOG CONTROL: DA-15\nMODULATION: BNC", 430),
+            ("INTERLOCK, RESET:\n2 × M12-type", 560),
+            ("WATER IN, OUT", 690)]
+    right = [
+        [[("C13 cord, 15 A 250 V, 14 AWG SJT, 6 ft", "source")],
+         [("L-com PPA00017-6FT, ", None), (f"${bs.CORD_USD}", "source"), ("; L6-20P, or L6-15P", None)],
+         [("L6-15R on 15 A, or 20 A with a written OK: ", None), ("Facilities", "gap")]],
+        [[("USB-RS232 set: FTDI adapter, extension,", None)],
+         [("null modem, ", None), (f"${bs.RS232_RANGE}", "estimate"), (" · gender: ", None), ("unknown", "gap")],
+         [("to the Pi 5: ftctl's ipg.py, ABN = guide beam on", None)]],
+        [[("lead to A30's J3 (gate, 0-10 V)", None)],
+         [("DA-15 male + hood, BNC cable, ", None), (f"${bs.DA15_RANGE}", "estimate")],
+         [("not the RTC4-era DB-25 lines (dropped)", "source")]],
+        [[("2 field-wireable mates, ", None), (f"${bs.M12_RANGE} each", "estimate")],
+         [("coding and pin count: ", None), ("unknown", "gap")],
+         [("never jumper the loops", RED)]],
+        [[("A41b: 2 BSPP adapters to 3/8 in. hose", None)],
+         [("thread read on arrival, ", None), (f"${float(a41b['price_each_usd']):.0f} each", "estimate")],
+         [("loop R: chapter 5", DIM)]],
+    ]
+    for (lab, y), lines in zip(rows, right):
+        box(d, 40, y, 380, y + 110, lab, 24, BLUE)
+        arrow(d, (380, y + 55), (450, y + 55), DIM, 4, 12)
+        for k, parts in enumerate(lines):
+            tline(d, 465, y + 18 + k * 37, parts, 23)
+    tline(d, 650, 846, [("read it all the working day after the laser lands, ", None), ("Dec 29 - Jan 5", "source"),
+                        (": rear-panel photos", None)], 22, "mm")
+    im.save(OUT / "v21-laser-panel.png")
+
+
+def v21_cooling_string():
+    bs = _bs()
+    im, d = canvas()
+    title(d, "The cooling string, and the dump's flow switch (review §5)", y=34, size=32)
+    tline(d, 20, 86, [("WATER_OK: one 24 V loop on PR 506's ", None), ("water", AMBER),
+                      (" cable, X3:38 to X3:17 (same cable, same terminal)", None)], 23)
+    y0 = 120
+    box(d, 20, y0, 150, y0 + 150, "X3:38\n+24 V", 26, EDGE)
+    box(d, 185, y0, 545, y0 + 150, "", 26, BLUE)
+    text_c(d, (365, y0 + 30), "chiller's alarm contact", 24, FG, True)
+    tline(d, 365, y0 + 70, [("closed: running, no alarm", None)], 21, "mm")
+    tline(d, 365, y0 + 104, [(f"NO + NC, < {bs.TEYU_CONTACT[0]} A, < {bs.TEYU_CONTACT[1]} V", "source")], 21, "mm")
+    tline(d, 365, y0 + 134, [("opens with no power? ", None), ("ask Boss", "gap")], 21, "mm")
+    box(d, 610, y0, 1025, y0 + 150, "", 26, BLUE)
+    text_c(d, (817, y0 + 30), "Gems FS-380 168433, 0.5 gpm", 23, FG, True)
+    tline(d, 817, y0 + 70, [("laser's line, after the head's tee", None)], 21, "mm")
+    tline(d, 817, y0 + 104, [(f"closes {bs.FS_BAND[0]}-{bs.FS_BAND[1]}, opens {bs.FS_BAND[2]}-{bs.FS_BAND[3]} "
+                              f"L/min", "model")], 21, "mm")
+    tline(d, 817, y0 + 134, [(f"${bs.FS_USD}", "source"), (" (was: the head's return)", DIM)], 21, "mm")
+    box(d, 1060, y0, 1280, y0 + 150, "X3:17\nWATER_OK\nCOOLING_FAULT", 23, GREEN)
+    for xa, xb in ((150, 185), (545, 610), (1025, 1060)):
+        arrow(d, (xa, y0 + 75), (xb, y0 + 75), FG, 4, 12)
+    d.ellipse((569, y0 + 67, 585, y0 + 83), fill=FG)
+    d.line(((577, y0 + 83), (577, 345)), fill=FG, width=4)
+    box(d, 230, 345, 1070, 470, "", 26, AMBER)
+    tline(d, 650, 372, [("booster's power relay: Digital Loggers IoT relay v2, ", None), (f"${bs.DLR_USD}", "source")],
+          22, "mm")
+    tline(d, 650, 406, [("its normally-off outlet runs the Procon's motor, ", None), (f"{bs.MOTOR_A} A", "source")],
+          22, "mm")
+    tline(d, 650, 440, [("low tank or pump fault: the booster stops (", None), (f"about {bs.DRY_MIN} min dry",
+                                                                             "source"), (" allowed)", None)], 22, "mm")
+    tline(d, 20, 505, [("laser's line: a rotameter reads ", None), ("≥ 3.5 L/min", "source"),
+                       (" at the start checklist; the 0.5 gpm switch can't enforce it", None)], 22)
+    # --- the dump on tap water
+    d.line(((20, 540), (1280, 540)), fill=EDGE, width=2)
+    tline(d, 20, 570, [("The beam dump: tap water to the drain, apart from the chiller", None)], 24)
+    xs = [(20, 205, "faucet +\nvacuum\nbreaker"), (240, 425, "regulator\n20 psi"), (460, 700, ""),
+          (735, 1020, ""), (1055, 1280, "sink\ndrain")]
+    yb = 605
+    for x0, x1, lab in xs:
+        box(d, x0, yb, x1, yb + 130, lab, 22, EDGE if lab else BLUE)
+    text_c(d, (580, yb + 30), "L11 flow switch", 22, FG, True)
+    tline(d, 580, yb + 70, [(f"about {bs.L11_SET} L/min", "estimate")], 22, "mm")
+    tline(d, 580, yb + 104, [(f"about ${float(bs.J_L11['price_each_usd']):.0f}", "estimate")], 21, "mm")
+    text_c(d, (877, yb + 30), "Kentek ABD-2CNP", 22, FG, True)
+    tline(d, 877, yb + 70, [(f"≥ {bs.KENTEK_LPM[0]} L/min", "source")], 22, "mm")
+    tline(d, 877, yb + 104, [(f"above {bs.KENTEK_LPM[1]} W", "source")], 21, "mm")
+    for xa, xb in ((205, 240), (425, 460), (700, 735), (1020, 1055)):
+        arrow(d, (xa, yb + 65), (xb, yb + 65), FG, 4, 12)
+    tline(d, 20, 768, [("L11 wires to a spare input of C3's 16-input board, which ftctl's S2 mode requires: ", None),
+                       ("not written", "gap")], 22)
+    tline(d, 20, 802, [("until then: read the dump's flow at each power step (a spinner, or a timed bucket at the drain)",
+                        None)], 22)
+    legend(d)
+    im.save(OUT / "v21-cooling-string.png")
+
+
+def v21_assets():
+    with es.heavy_slot("ch4 v2.1 stills"):
+        v21_head_cables()
+        v21_laser_panel()
+        v21_cooling_string()
+
+
 # ------------------------------------------------------------------------------------------------ charts
 def _fig(w=13.0, h=8.8):
     import matplotlib
@@ -572,6 +765,9 @@ def chart_argon():
 
 def main():
     OUT.mkdir(exist_ok=True)
+    if sys.argv[1:] == ["v21"]:                     # only the v2.1 diagrams (fast; leaves v2's stills as they are)
+        v21_assets()
+        return
     for name in ("glands.png", "heater-ladder.png", "supply-ft0.jpg", "station.jpg", "box-ft1.jpg", "panel.jpg"):
         if (OUT / name).exists():                   # v1's stills that v2 no longer uses
             (OUT / name).unlink()
@@ -590,6 +786,7 @@ def main():
         chart_wires()
         chart_f1()
         chart_argon()
+    v21_assets()
     for p in sorted(OUT.iterdir()):
         print(p.name, Image.open(p).size, p.stat().st_size // 1024, "kB")
 

@@ -19,10 +19,10 @@
    "id": "4.0002",
    "section": "Chapter 4",
    "heading": "Where this stands",
-   "say": "Nothing here has been bought, wired or powered yet, and no electrician, laser safety officer or EHS reviewer has looked at it. But there is far more than in the first cut: a list of 191 wires, every terminal and core, drawings for every plate, and a scan controller board ready to order.",
+   "say": "Nothing here has been wired or powered yet, and no electrician, laser safety officer or EHS reviewer has looked at it. Some of it is bought: on December 18 the lab ordered the five scan controller boards, the heater supply and the limit controller. The two 15 volt supplies for the head were still pending. And there is far more than in the first cut: a list of 191 wires, every terminal and core, and drawings for every plate.",
    "visual": {
     "type": "list",
-    "title": "What exists today (2026-12-18)",
+    "title": "What exists today (2026-12-22)",
     "rows": [
      {
       "text": "Wire list: 191 wires, from, to, size, color, length",
@@ -60,9 +60,14 @@
       "tag": "model"
      },
      {
-      "text": "Wired, powered or reviewed",
-      "value": "nothing yet",
-      "tag": "gap"
+      "text": "Bought Dec 18: 5 scan controller boards, HRP-600-24, CN708",
+      "value": "bought.csv",
+      "tag": "source"
+     },
+     {
+      "text": "Pending since Dec 18: 2 × HDR-150-15, C3's input board",
+      "value": "bought.csv",
+      "tag": "source"
      }
     ]
    },
@@ -86,6 +91,11 @@
      "k": "EHS review",
      "v": "not yet",
      "tag": "gap"
+    },
+    {
+     "k": "Scan boards arrive",
+     "v": "Jan 4-7 (vendor estimate)",
+     "tag": "source"
     }
    ],
    "gap": "Not reviewed yet: electrician, laser safety officer, EHS",
@@ -93,24 +103,25 @@
     506,
     556
    ],
-   "min_s": 9
+   "min_s": 9,
+   "v21": "changed"
   },
   {
    "id": "4.0003",
    "section": "Chapter 4",
    "heading": "What changed since the first cut",
-   "say": "What changed since the first cut: a Pico 2 board now drives the galvo head, and the RTC4 waits as returnable insurance. A second board runs the screw piston and the hopper. The drawn opto board was wrong. And the gas panel was re-plumbed, with a flow cap, a relief and a gauge.",
+   "say": "What changed since the first cut: a Pico 2 board now drives the galvo head, and no RTC4 was bought: it is a fallback, bought only if the board fails its bench gate. A second board runs the screw piston and the hopper. The drawn opto board was wrong. The gas panel was re-plumbed, with a flow cap, a relief and a gauge. And the laser's inlet takes a C13 cord, rated 15 amps at most.",
    "visual": {
     "type": "table",
     "title": "Since v1",
     "cols": [
      "Was (v1)",
-     "Now (v2)"
+     "Now (v2.1)"
     ],
     "rows": [
      [
       "RTC4 card in a Windows PC drives the head",
-      "Pico 2 scan controller board; RTC4 as fallback"
+      "Pico 2 scan controller board; no RTC4 or PC bought"
      ],
      [
       "Teensy and a perfboard drive the piston",
@@ -142,7 +153,7 @@
      ],
      [
       "laser on 120 V or 208 V, open",
-      "208 V on a 20 A two-pole breaker (PR 500)"
+      "208 V, two-pole: 15 A, or 20 A if the electrician OKs a C13 cord"
      ]
     ],
     "tags": [
@@ -165,7 +176,8 @@
     506,
     517
    ],
-   "min_s": 12
+   "min_s": 12,
+   "v21": "changed"
   },
   {
    "id": "4.0004",
@@ -473,7 +485,7 @@
    "id": "4.0012",
    "section": "The cabinet",
    "heading": "The drawn opto board was wrong",
-   "say": "A finding from the wiring run: the drawn sixteen channel opto board was an RS-485 Modbus module, but the pin map gives each input its own Pi pin, and safety inputs shouldn't wait on a polled bus. So FT-1 gets a small BYU-built board: three quad optocouplers, and a resistor, diode and LED per channel.",
+   "say": "A finding from the wiring run: the drawn sixteen channel opto board was an RS-485 Modbus module, but the pin map gives each input its own Pi pin, and safety inputs shouldn't wait on a polled bus. So FT-1 gets a small BYU-built board: three quad optocouplers, and a resistor, diode and LED per channel. But the base still ordered that Modbus module on December 18, not yet confirmed, so the two disagree until one wins.",
    "visual": {
     "type": "list",
     "title": "U10, the BYU-built opto board (PR 506 §2.2)",
@@ -529,13 +541,19 @@
      "k": "Upgrade",
      "v": "Phoenix PLC-OSC, later (W34)",
      "tag": "source"
+    },
+    {
+     "k": "C3, Dec 18 order",
+     "v": "24DIA16 + USB-RS485, about $25: pending",
+     "tag": "source"
     }
    ],
-   "gap": "",
+   "gap": "Base and PR 506 disagree: C3's RS-485 input board was ordered Dec 18; PR 506 builds U10 instead",
    "prs": [
     506
    ],
-   "min_s": 8
+   "min_s": 8,
+   "v21": "changed"
   },
   {
    "id": "4.0013",
@@ -807,19 +825,20 @@
    "id": "4.0017",
    "section": "The cabinet",
    "heading": "Mains cord and the main breaker",
-   "say": "The cabinet's cord is now 12 gauge, cut from the laser's, with a 15 amp plug. Plug the cabinet into one receptacle, and the PC and stage supply, when they come, into another. The emergency stop doesn't cut mains: it opens the laser's loops and the heater contactor.",
+   "say": "The cabinet's cord is 12 gauge SJOOW with a 15 amp plug. The laser no longer shares that cable: its inlet takes a molded C13 cord, so the reel is the cabinet's alone. Plug the cabinet into one receptacle, and the stage supply into another. The emergency stop doesn't cut mains: it opens the laser's loops and the heater contactor.",
    "visual": {
     "type": "clip",
     "path": "desktop-lpbf/fast-track/video/v4/out/chapters/ch3-720p.mp4",
-    "t0": 408.1,
-    "t1": 433.7,
-    "speed": 2.0,
-    "crop": "v4"
+    "t0": 86.8,
+    "t1": 94.4,
+    "speed": 1.0,
+    "crop": "v4",
+    "caption": "v4's animation (v1 parts): the cord is 12/3 SJOOW now, not 14 AWG; no PC is bought"
    },
    "facts": [
     {
      "k": "Cord",
-     "v": "12/3 SJOOW (PR 500)",
+     "v": "12/3 SJOOW (PR 500), the cabinet's only",
      "tag": "source"
     },
     {
@@ -841,12 +860,18 @@
      "k": "Peak, held",
      "v": "14.0 A, 10.8 A on circuit B",
      "tag": "model"
+    },
+    {
+     "k": "The laser's cord",
+     "v": "a molded C13 (part five)",
+     "tag": "source"
     }
    ],
    "gap": "Open with Facilities: which CB 154 circuit carries B (chapter 5)",
    "prs": [
     500
-   ]
+   ],
+   "v21": "changed"
   },
   {
    "id": "4.0018",
@@ -926,7 +951,7 @@
    "id": "4.0019",
    "section": "Field cables",
    "heading": "The field cables, each with its gland",
-   "say": "Every field cable now has a route, a length and a gland: the oxygen instruments, four valve cords, the laser's status cable, the scan controller's two, the water flow switch and two more thermocouples. The scope's leads and the serial link stay outside the cabinet.",
+   "say": "Every field cable now has a route, a length and a gland: the oxygen instruments, four valve cords, the laser's status cable, the scan controller's two, the water flow switch and two more thermocouples. Since the review, that flow switch sits on the laser's water line, not the head's return. The scope's leads and the serial link stay outside the cabinet.",
    "visual": {
     "type": "image",
     "path": "desktop-lpbf/fast-track/img/electrical/cables.png",
@@ -952,12 +977,18 @@
      "k": "v1 gap",
      "v": "answered by PR 506",
      "tag": "source"
+    },
+    {
+     "k": "The water cable",
+     "v": "its switch moves to the laser's line, X3:17",
+     "tag": "source"
     }
    ],
    "gap": "",
    "prs": [
     506
-   ]
+   ],
+   "v21": "changed"
   },
   {
    "id": "4.0020",
@@ -1055,33 +1086,38 @@
   {
    "id": "4.0023",
    "section": "Scan controller",
-   "heading": "Five boards from JLCPCB",
-   "say": "It's ready to order. Five bare boards from JLCPCB are $40.70. Five assembled and delivered come to about $553, about $111 a board, in roughly 7-10 working days.",
+   "heading": "Five boards from JLCPCB, bought Dec 18",
+   "say": "Five were bought on December 18: rev A, assembled on the top side, with placement confirmation on. With shipping, duties and fees they came to about $580, and they're due January 4 to 7, in time for the board's bench gate on January 12. A custom build can't be returned.",
    "visual": {
     "type": "image",
     "path": "desktop-lpbf/fast-track/control/scan-controller/kicad/out/jlc_live_pcba_2026-12-17.png",
-    "caption": "JLC's live quote page, 2026-12-17 (source)"
+    "caption": "JLC's live quote page, 2026-12-17; ordered Dec 18"
    },
    "facts": [
     {
-     "k": "5 bare boards",
-     "v": "$40.70",
+     "k": "Bought",
+     "v": "Dec 18, 5 assembled, rev A",
      "tag": "source"
     },
     {
-     "k": "5 assembled, delivered",
-     "v": "$553",
-     "tag": "estimate"
+     "k": "Paid",
+     "v": "about $580: $390 boards, $190 DDP",
+     "tag": "source"
     },
     {
-     "k": "A board",
-     "v": "about $111",
-     "tag": "estimate"
+     "k": "Arrives",
+     "v": "Jan 4-7 (vendor estimate)",
+     "tag": "source"
     },
     {
-     "k": "Lead time",
-     "v": "7-10 working days",
-     "tag": "estimate"
+     "k": "Needed by",
+     "v": "Jan 12, the bench gate",
+     "tag": "source"
+    },
+    {
+     "k": "Returns",
+     "v": "none: a custom build",
+     "tag": "source"
     },
     {
      "k": "Stackup",
@@ -1089,13 +1125,14 @@
      "tag": "source"
     }
    ],
-   "gap": ""
+   "gap": "",
+   "v21": "changed"
   },
   {
    "id": "4.0024",
    "section": "Scan controller",
    "heading": "The head side: RS-422 to the hurrySCAN",
-   "say": "The head side is isolated from the logic. 5 RS-422 transceivers with surge diodes drive the clock, sync and three data channels down a 25 pin cable to the head. The pinout is the same as the RTC4's head connector, so one cable fits either controller.",
+   "say": "The head side is isolated from the logic. 5 RS-422 transceivers with surge diodes drive the clock, sync and three data channels down a 25 pin cable to the head. The board's socket and the head's are both female, so the cable is male at both ends. The pinout is the same as the RTC4's head connector.",
    "visual": {
     "type": "image",
     "path": "desktop-lpbf/fast-track/control/scan-controller/kicad/renders/block-head.png",
@@ -1113,20 +1150,26 @@
      "tag": "source"
     },
     {
-     "k": "Cable",
-     "v": "2.4 m to the head",
-     "tag": "model"
+     "k": "Head's DIGITAL IN",
+     "v": "DB-25 female",
+     "tag": "source"
     },
     {
-     "k": "Same cable",
-     "v": "fits the RTC4 too",
+     "k": "Cable",
+     "v": "DB-25 male to male, 2.4 m",
+     "tag": "source"
+    },
+    {
+     "k": "Pairs",
+     "v": "1/14, 2/15, 3/16, 4/17, 6/19",
      "tag": "source"
     }
    ],
    "gap": "",
    "prs": [
     556
-   ]
+   ],
+   "v21": "changed"
   },
   {
    "id": "4.0025",
@@ -1245,6 +1288,53 @@
   {
    "id": "4.0027",
    "section": "Scan controller",
+   "heading": "The head's two cables, as the review fixed them",
+   "say": "The review found both of the head's cables under-specified. The XY2-100 cable is five twisted pairs under foil and braid, male at both ends, with no ground pin. The power cable can't be three 16 gauge cores, which won't go into a D-sub cup: it's a twelve core 20 gauge shielded cable, three cores to a rail, about 0.3 volts of drop at 6 amps. The two 15 volt supplies get a reversed diode across each output, and both come up from one switch.",
+   "visual": {
+    "type": "image",
+    "path": "desktop-lpbf/fast-track/video/every-step/ch4/assets/v21-head-cables.png"
+   },
+   "facts": [
+    {
+     "k": "XY2-100 cable",
+     "v": "5 pairs 24 AWG, foil + braid, DB-25 M-M",
+     "tag": "source"
+    },
+    {
+     "k": "Power cable",
+     "v": "12 × 20 AWG shielded, 3 cores a rail",
+     "tag": "source"
+    },
+    {
+     "k": "Drop at 6 A, 2.4 m",
+     "v": "0.3 V",
+     "tag": "model"
+    },
+    {
+     "k": "At the head's 6 A peak",
+     "v": "72 % of the pair's 8.4 A at its 15.3 V set point",
+     "tag": "model"
+    },
+    {
+     "k": "Diodes",
+     "v": "2 × 15 A Schottky, about $1 each",
+     "tag": "estimate"
+    },
+    {
+     "k": "Midpoint's earth bond",
+     "v": "not stated",
+     "tag": "gap"
+    }
+   ],
+   "gap": "Not stated: the ±15 V midpoint's earth bond (decide in PR 506 before the head's cable is made)",
+   "prs": [
+    506
+   ],
+   "v21": "new"
+  },
+  {
+   "id": "4.0028",
+   "section": "Scan controller",
    "heading": "The laser side: gate and power",
    "say": "The laser side is isolated too. A four pin plug carries the gate, 12 volts through 100 ohms, and the power setting, 0 to 10 volts from a 16 bit DAC. On a reset, the simulation clamps the power input to 104 millivolts or less, with the gate off.",
    "visual": {
@@ -1285,7 +1375,7 @@
    ]
   },
   {
-   "id": "4.0028",
+   "id": "4.0029",
    "section": "Scan controller",
    "heading": "Four status inputs, never in the safety chain",
    "say": "The field side reads four status inputs through optocouplers: the oxygen analyzer's alarm, the sample valve, SAFETY_OK and the host's heartbeat. They let the board refuse to fire, but they are never part of the safety chain.",
@@ -1319,7 +1409,7 @@
    "gap": ""
   },
   {
-   "id": "4.0029",
+   "id": "4.0030",
    "section": "Scan controller",
    "heading": "X4:27 to 32: where the cabinet meets the board",
    "say": "In the cabinet, six terminals on X4 are the scan controller's. Four carry the status inputs and two its 24 volt supply, through two new glands in the cabinet's right side: a twelve core shielded cable for the status, and a five core for the power.",
@@ -1396,7 +1486,7 @@
    "min_s": 8
   },
   {
-   "id": "4.0030",
+   "id": "4.0031",
    "section": "Scan controller",
    "heading": "The gate permit",
    "say": "The gate permit is logic with no code. Three permits must all be true: oxygen under the trip with the sample valve open; the host's heartbeat, within about 250 milliseconds; and no single gate-on past 100 milliseconds, or 430 with a jumper. Once dropped, it latches until a person resets it. The Pico can read it, never drive it.",
@@ -1435,7 +1525,7 @@
    "gap": ""
   },
   {
-   "id": "4.0031",
+   "id": "4.0032",
    "section": "Scan controller",
    "heading": "Two watchdogs drop the gate",
    "say": "Two hardware watchdogs sit under the firmware. If the frames stop, the gate drops 27-38 microseconds later. If the firmware hangs, it drops in 3.3-6.1 milliseconds. The simulation runs both across every corner of the parts' tolerances, and neither trips early.",
@@ -1474,7 +1564,7 @@
    "gap": ""
   },
   {
-   "id": "4.0032",
+   "id": "4.0033",
    "section": "Scan controller",
    "heading": "The firmware: lists checked, never clamped",
    "say": "The firmware works like the RTC4. The host loads a layer as a list over USB, and the board checks it against a limits block in flash, refusing, never clamping, a list that breaks one. 250 milliseconds without the host stops it. It's tested on the host and in simulation, but it hasn't run on hardware yet.",
@@ -1564,7 +1654,7 @@
    "min_s": 9
   },
   {
-   "id": "4.0033",
+   "id": "4.0034",
    "section": "Scan controller",
    "heading": "Flexibility at the top, limits at the bottom",
    "say": "The board is one layer of a stack. The supervisor checks each program in Python, the firmware again in the card's units, and the gate permit checks oxygen, the host and the dwell in logic. Under it all, the safety relay cuts both laser loops in hardware. People's safety never runs through code.",
@@ -1597,7 +1687,7 @@
    "gap": ""
   },
   {
-   "id": "4.0034",
+   "id": "4.0035",
    "section": "Scan controller",
    "heading": "The Hammond 1590D enclosure",
    "say": "The board goes in a Hammond 1590D, a die-cast aluminum box, 187.75 by 119.5 by 56.0 millimeters, with a bent hood over the plugs that carries the glands. BYU cuts and bends it in about four hours. All its parts come to $97.93.",
@@ -1635,7 +1725,7 @@
    "gap": ""
   },
   {
-   "id": "4.0035",
+   "id": "4.0036",
    "section": "Scan controller",
    "heading": "Inside the box",
    "say": "Inside, the board sits on four M3 standoffs, its connector edge at the hood. The DB-25's braid is bonded all the way around at the box, and the three pluggable terminals face the glands.",
@@ -1669,7 +1759,7 @@
    "gap": ""
   },
   {
-   "id": "4.0036",
+   "id": "4.0037",
    "section": "Scan controller",
    "heading": "At P3, where the PC stood",
    "say": "The box sits on the bench where the PC tower stood, position P3. In the model it clashes with nothing FT-1 keeps, and it keeps the PC's cable routes: 2.4 meters to the head and 1.35 to the laser.",
@@ -1703,7 +1793,7 @@
    "gap": ""
   },
   {
-   "id": "4.0037",
+   "id": "4.0038",
    "section": "Scan controller",
    "heading": "Noise at P3",
    "say": "P3 is near the cabinet's switching supplies, so the field simulation checks every critical net there. In the box, with a braided cable, each keeps at least 32 decibels below its threshold. Without the box, two would not.",
@@ -1737,112 +1827,143 @@
    "gap": ""
   },
   {
-   "id": "4.0038",
+   "id": "4.0039",
    "section": "Scan controller",
-   "heading": "The RTC4: returnable insurance",
-   "say": "The RTC4 card stays on the now list as insurance, returnable in its 30 day window. If it's needed, it goes in a borrowed Windows PC, the same 25 pin cable moves to the card, and two later cables come back: K3 to the card's hardware stop, and the PC's link to the Pi.",
+   "heading": "The RTC4: a fallback, not bought",
+   "say": "No RTC4 card and no Windows PC were bought on December 18, so the scan controller board is the only thing that can drive the head. If the board misses its January 12 bench gate, a used RTC4 is found then, about a week to find and ship, and it goes in CAEDM's PC or a refurbished OptiPlex at about $415. The same 25 pin cable moves to the card, and two later cables come back: K3 to the card's hardware stop, and the PC's link to the Pi.",
    "visual": {
     "type": "image",
     "path": "desktop-lpbf/fast-track/img/electrical/pc.png",
-    "caption": "the PC and its RTC4 as drawn (the fallback)"
+    "caption": "the PC and its RTC4 as drawn: neither is bought (the fallback)"
    },
    "facts": [
     {
-     "k": "Card",
-     "v": "RTC4, PCIe, full height",
+     "k": "Bought Dec 18",
+     "v": "no RTC4, no PC",
+     "tag": "source"
+    },
+    {
+     "k": "If Jan 12 is missed",
+     "v": "a used RTC4, about a week to find and ship",
+     "tag": "source"
+    },
+    {
+     "k": "Dec 11's listing",
+     "v": "$400 + $8.80 shipping",
+     "tag": "source"
+    },
+    {
+     "k": "A PC",
+     "v": "CAEDM's at $0, or an OptiPlex $414.99",
+     "tag": "source"
+    },
+    {
+     "k": "PR 556, option b",
+     "v": "about $740 from Shenzhen + a PC: 2 weeks",
      "tag": "source"
     },
     {
      "k": "Head cable",
      "v": "the same DB-25",
      "tag": "source"
-    },
-    {
-     "k": "K3 to /STOP",
-     "v": "W36, later",
-     "tag": "estimate"
-    },
-    {
-     "k": "PC link",
-     "v": "W31, later",
-     "tag": "source"
-    },
-    {
-     "k": "A PC",
-     "v": "CAEDM's at $0, or about $415",
-     "tag": "estimate"
     }
    ],
-   "gap": "",
+   "gap": "Only the board can drive the head: no RTC4 or PC was bought (review §8; budget-35k row 15)",
    "prs": [
     506,
     556,
     561
-   ]
+   ],
+   "v21": "changed"
   },
   {
-   "id": "4.0039",
+   "id": "4.0040",
    "section": "Scan controller",
-   "heading": "The Jan 12 bench gate",
-   "say": "On January 12 the board must reproduce the RTC4's frames bit for bit, trace the calibration grid with the guide beam, and drop the gate on all three watchdog tests. If it passes, the RTC4 is the spare. If not, the RTC4 goes into a PC, which still keeps first coupons at about Jan 26 to 27.",
+   "heading": "The Jan 12 bench gate, with no RTC4 to compare",
+   "say": "Pull request 556 wrote the gate around the RTC4: reproduce its frames bit for bit. With no RTC4 there are no reference frames, so the frames, parity and sync are checked on the logic analyzer with sigrok's decoder, against the firmware's own Python reference. A jump to plus and minus 1000 must move the guide spot about 2.7 millimeters each way, the head's status bits are read, the calibration grid is traced, and the gate drops on each of the three watchdog tests. Then the head is driven from the board on a bench lash-up by Friday, January 15, inside its return window.",
    "visual": {
     "type": "list",
-    "title": "The gate, Jan 12 (open PR 556)",
+    "title": "The gate, Jan 12, without RTC4 frames",
     "rows": [
      {
-      "text": "1. Reproduce the RTC4's frames bit for bit",
+      "text": "PR 556's step 1: reproduce the RTC4's frames bit for bit",
+      "value": "no RTC4: can't be run",
+      "tag": "gap"
+     },
+     {
+      "text": "Frames, parity, SYNC: logic analyzer, sigrok's decoder",
+      "value": "PR 556 §7",
       "tag": "source"
      },
      {
-      "text": "2. Trace the calibration grid with the guide beam",
-      "tag": "source"
-     },
-     {
-      "text": "3. Drop the gate on each of the three watchdog tests",
-      "tag": "source"
-     },
-     {
-      "text": "Pass: the board runs S2 and the coupons",
-      "value": "RTC4 the spare",
-      "tag": "source"
-     },
-     {
-      "text": "Fail: the RTC4 into a Windows PC",
-      "tag": "source"
-     },
-     {
-      "text": "First coupons either way",
-      "value": "about Jan 26-27",
+      "text": "... compared with the firmware's Python reference",
+      "value": "in place of the RTC4",
       "tag": "estimate"
      },
      {
-      "text": "PR 561's audit: the gate itself",
-      "value": "unverified",
-      "tag": "gap"
+      "text": "GOTO (+1000, 0), then (−1000, 0): the spot moves ±2.7 mm",
+      "value": "PROTOCOL §6",
+      "tag": "source"
+     },
+     {
+      "text": "STATUS bits read: PowerOK, TempOK, the PosAcks",
+      "value": "PROTOCOL §6",
+      "tag": "source"
+     },
+     {
+      "text": "Trace the calibration grid with the guide beam",
+      "value": "PR 556 §7",
+      "tag": "source"
+     },
+     {
+      "text": "Watchdog: the gate drops on USB out, power out, a stall",
+      "value": "PR 556 §7",
+      "tag": "source"
+     },
+     {
+      "text": "Then drive the head from the board on a bench lash-up",
+      "value": "by Fri Jan 15",
+      "tag": "source"
+     },
+     {
+      "text": "The head's eBay return window closes",
+      "value": "Jan 21-25",
+      "tag": "model"
      }
     ]
    },
    "facts": [
+    {
+     "k": "Float to S1's checks",
+     "v": "6 working days (to Thu Jan 21)",
+     "tag": "model"
+    },
+    {
+     "k": "If it misses",
+     "v": "a used RTC4, about a week",
+     "tag": "source"
+    },
     {
      "k": "Rank in the audit",
      "v": "33 of 84",
      "tag": "source"
     },
     {
-     "k": "Budget headroom",
-     "v": "$49",
-     "tag": "source"
+     "k": "PR 561's audit (CTL-35)",
+     "v": "unverified",
+     "tag": "gap"
     }
    ],
-   "gap": "Unverified until Jan 12: the board's bench gate (PR 561, CTL-35)",
+   "gap": "Unverified until Jan 12: the board's bench gate, now with no RTC4 to compare (PR 561, CTL-35)",
    "prs": [
     556,
     561
    ],
-   "min_s": 9
+   "min_s": 12,
+   "v21": "changed"
   },
   {
-   "id": "4.0040",
+   "id": "4.0041",
    "section": "Piston and hopper board",
    "heading": "The piston and hopper board",
    "say": "Part three: the piston and hopper board, the screw drive's wiring, and how a build module names itself.",
@@ -1855,7 +1976,7 @@
    "gap": ""
   },
   {
-   "id": "4.0041",
+   "id": "4.0042",
    "section": "Piston and hopper board",
    "heading": "What the board does",
    "say": "The second board is also a Pico 2. It drives the screw piston's closed-loop driver with step and direction, pulses the hopper's vibrator, and measures currents with Hall sensors. It replaces a Teensy, a perfboard and the vibrator's relay.",
@@ -1893,7 +2014,7 @@
    "gap": ""
   },
   {
-   "id": "4.0042",
+   "id": "4.0043",
    "section": "Piston and hopper board",
    "heading": "Four domains, one barrier",
    "say": "Its logic runs on the Pi's ground. Across an isolation barrier are three field domains: 24 volts for the switches, 12 for the vibrator's H-bridge, and the stage's 48 volts, passing through with a Hall sensor, a 3 amp fuse and a surge diode on each feed.",
@@ -1931,7 +2052,7 @@
    "gap": ""
   },
   {
-   "id": "4.0043",
+   "id": "4.0044",
    "section": "Piston and hopper board",
    "heading": "The Pico 2 and the driver",
    "say": "A buffer drives the closed-loop driver's opto inputs, pulse, direction and enable, single ended at 5 volts. So the driver's S3 switch has to be set to 5 volt inputs before it's wired: 24 is its default. Its alarm and brake outputs come back to the Pico.",
@@ -1969,7 +2090,7 @@
    "gap": ""
   },
   {
-   "id": "4.0044",
+   "id": "4.0045",
    "section": "Piston and hopper board",
    "heading": "A watchdog, but not a safety function",
    "say": "A supervisor chip resets the Pico if its heartbeat stops for 0.9-2.5 seconds, and a Pi that goes quiet for 0.5 seconds stops the piston. None of this is a safety function. And the board has no layout yet: no KiCad project and no Gerbers.",
@@ -2030,7 +2151,7 @@
    "min_s": 8
   },
   {
-   "id": "4.0045",
+   "id": "4.0046",
    "section": "Piston and hopper board",
    "heading": "The screw drive's motor and switches",
    "say": "The screw drive comes as a kit: a closed-loop NEMA 17 motor with a 1000 line encoder, and its driver. Two inductive switches, home at the top of the travel and over-travel, plug in on 2 meter cables, and the motor takes flexible four core cable.",
@@ -2072,7 +2193,7 @@
    ]
   },
   {
-   "id": "4.0046",
+   "id": "4.0047",
    "section": "Piston and hopper board",
    "heading": "Module ID: a resistor in the plug",
    "say": "Each build module names itself. Its plug carries a 1 percent resistor, read on the Pi's analog board through a 10 kilohm pull-up from 3.3 volts. Within 5% of a module's value, that's the module. An open plug reads 3.3 volts: no module, and nothing moves or heats. The plug's six pole block keeps the ID pair away from the heater leads.",
@@ -2114,7 +2235,7 @@
    ]
   },
   {
-   "id": "4.0047",
+   "id": "4.0048",
    "section": "Safety chain",
    "heading": "The safety chain",
    "say": "Part four: the safety chain. The station, the lid, the beam tube, four temperature switches and the stack light, all through one safety relay.",
@@ -2127,7 +2248,7 @@
    "gap": ""
   },
   {
-   "id": "4.0048",
+   "id": "4.0049",
    "section": "Safety chain",
    "heading": "Two channels, one safety relay",
    "say": "The chain is two channels, each through one contact of every device in series: the emergency stop, the key, the lid, both beam-tube switches, and the 75 degree switches. The safety relay closes the laser's two loops only when both channels are closed and a person presses reset.",
@@ -2168,7 +2289,7 @@
    ]
   },
   {
-   "id": "4.0049",
+   "id": "4.0050",
    "section": "Safety chain",
    "heading": "The 24 volt ladder",
    "say": "Here is the whole chain as a ladder. Both channels from the relay's own test outputs, the reset, the two laser loops, the status output to K3 and the Pi, and the laser's remote start and remote key.",
@@ -2204,7 +2325,7 @@
    ]
   },
   {
-   "id": "4.0050",
+   "id": "4.0051",
    "section": "Safety chain",
    "heading": "The interlock station: 18 cores",
    "say": "The interlock station holds the emergency stop, the key, the blue reset and the lamp. Its cable is now 18 cores, cut from the same reel as the lid's and the gantry trunk's.",
@@ -2249,7 +2370,7 @@
    ]
   },
   {
-   "id": "4.0051",
+   "id": "4.0052",
    "section": "Safety chain",
    "heading": "Station cable, core by core",
    "say": "The core map gives each core's job: the terminal it lands on in the cabinet, and the contact at the far end. Inside the station, short links join the emergency stop to the key in each channel.",
@@ -2350,7 +2471,7 @@
    "min_s": 10
   },
   {
-   "id": "4.0052",
+   "id": "4.0053",
    "section": "Safety chain",
    "heading": "The stack light's plate",
    "say": "The stack light goes on the back right gantry post, on a small plate: 3 millimeter aluminum, 85 by 50, with three holes for the light's base and three for the post. The first cut of this video showed this mount as not designed.",
@@ -2391,7 +2512,7 @@
    ]
   },
   {
-   "id": "4.0053",
+   "id": "4.0054",
    "section": "Safety chain",
    "heading": "The lid switch",
    "say": "The lid switch is an Omron safety switch on the box's front wall, its key on a bracket on the door's top. Its two normally closed contacts go into the chain, and its normally open one to the Pi as LID_CLOSED.",
@@ -2432,7 +2553,7 @@
    ]
   },
   {
-   "id": "4.0054",
+   "id": "4.0055",
    "section": "Safety chain",
    "heading": "Two beam-tube switches",
    "say": "The beam tube gets two of the same switches, one for each half-shell, on a bracket hung from the lens collar. Each half-shell carries its own key arm, so taking off either half opens both channels. Both switches wire to J1, a junction box on the gantry.",
@@ -2473,7 +2594,7 @@
    ]
   },
   {
-   "id": "4.0055",
+   "id": "4.0056",
    "section": "Safety chain",
    "heading": "Four 75 °C switches",
    "say": "Four bimetal switches open at 75 degrees: two on the window ring, screwed into two M3 taps in its top face, and two on the beam tube, on saddles in its channels. They have no spare contact, so the thermocouple next to each pair names which one opened.",
@@ -2514,7 +2635,7 @@
    ]
   },
   {
-   "id": "4.0056",
+   "id": "4.0057",
    "section": "Safety chain",
    "heading": "Bench-test the switches first",
    "say": "Every switch is bench tested before it goes on, one line in the build log for each: the safety switches' contacts, resistance, forces and opening travel, and each temperature switch heated on a block until it opens.",
@@ -2580,7 +2701,7 @@
    "min_s": 9
   },
   {
-   "id": "4.0057",
+   "id": "4.0058",
    "section": "Safety chain",
    "heading": "One input per safety contact",
    "say": "The safety relay only says the chain is open. To name the device, open PR 510 reads each one's spare contact on its own input, and the wiring run reserves terminals for them. The catch is the key: its switch takes three contact blocks, and all three are used.",
@@ -2646,7 +2767,7 @@
    "min_s": 9
   },
   {
-   "id": "4.0058",
+   "id": "4.0059",
    "section": "Safety chain",
    "heading": "Which way LID_CLOSED reads",
    "say": "A finding for the reviewers. PR 506's bench note says the switch's open contact is closed with the key out, so LID_CLOSED reads on with the lid open. PR 510's code reads it the other way. The first bench test of a real switch settles it.",
@@ -2696,7 +2817,7 @@
    "min_s": 7
   },
   {
-   "id": "4.0059",
+   "id": "4.0060",
    "section": "Safety chain",
    "heading": "Performance level: PL c as drawn",
    "say": "PR 500 rated the chain by the standard's method. As drawn, the lid, beam tube and emergency stop reach performance level c, not the d they need, and the key b. A relay of its own for each tube switch lifts them to d, for $286, and the budget has $71 left. The laser stops within 515 milliseconds of the chain opening.",
@@ -2779,7 +2900,7 @@
    "min_s": 10
   },
   {
-   "id": "4.0060",
+   "id": "4.0061",
    "section": "Safety chain",
    "heading": "K4: room oxygen cuts the argon",
    "say": "The room oxygen monitor's alarm relay is in K4's coil circuit. If the room's oxygen falls to 19.5 percent, K4 drops and both argon valves close in hardware, whatever the Pi asks for. Every valve is normally closed: no power, no argon.",
@@ -2821,15 +2942,15 @@
    ]
   },
   {
-   "id": "4.0061",
+   "id": "4.0062",
    "section": "Safety chain",
    "heading": "Laser status, remote key and START",
-   "say": "One shielded twelve core cable carries the laser's status, ready, supply active and emission, to the inputs and lamps, plus the remote key and the remote start. Four cores are spare. The laser's end stays open until its manual arrives.",
+   "say": "One shielded twelve core cable carries the laser's status, ready, supply active and emission, to the inputs and lamps, plus the remote key and the remote start. Four cores are spare. The laser's end stays open until its manual arrives. Its serial port, which turns the guide beam on, needs a U S B to R S 232 set that no list had.",
    "visual": {
     "type": "table",
     "title": "laser_status, cores (PR 506)",
     "cols": [
-     "Core",
+     "#",
      "Cabinet end",
      "Signal"
     ],
@@ -2905,21 +3026,32 @@
     },
     {
      "k": "Serial",
-     "v": "FTDI US232R + DB9, 57,600 8N1",
+     "v": "57,600 8N1 (PR 506)",
      "tag": "estimate"
+    },
+    {
+     "k": "USB-RS232 set",
+     "v": "FTDI adapter, extension, null modem: $30-45",
+     "tag": "estimate"
+    },
+    {
+     "k": "PR 506's US232R-10",
+     "v": "0 in stock, 34 weeks",
+     "tag": "source"
     }
    ],
    "gap": "Open on arrival: the 2015 laser's connector, pins and interlock wiring",
    "prs": [
     506
    ],
-   "min_s": 9
+   "min_s": 9,
+   "v21": "changed"
   },
   {
-   "id": "4.0062",
+   "id": "4.0063",
    "section": "Safety chain",
    "heading": "The interlock cable to the laser",
-   "say": "The safety relay's two outputs reach the laser's interlock socket on a four core shielded cable: 13 to 14 is loop one, 23 to 24 is loop two. These loops run on the laser's own 24 volts, which is why they are orange, and live even with the cabinet off.",
+   "say": "The safety relay's two outputs reach the laser's interlock socket on a four core shielded cable: 13 to 14 is loop one, 23 to 24 is loop two. These loops run on the laser's own 24 volts, which is why they are orange, and live even with the cabinet off. The listing's photos show the interlock and reset sockets as M12 type receptacles, but not their coding or pin count, so the mating plugs are bought after the unboxing. Never jumper the loops.",
    "visual": {
     "type": "clip",
     "path": "desktop-lpbf/fast-track/video/v4/out/chapters/ch4-720p.mp4",
@@ -2948,15 +3080,68 @@
      "k": "Color",
      "v": "orange: the laser's own 24 V",
      "tag": "source"
+    },
+    {
+     "k": "INTERLOCK, RESET",
+     "v": "M12-type: coding and pins unknown",
+     "tag": "gap"
+    },
+    {
+     "k": "Two mates",
+     "v": "$15-30 each, after the photos",
+     "tag": "estimate"
     }
    ],
-   "gap": "",
+   "gap": "Open on arrival: the INTERLOCK and RESET M12 receptacles' coding and pin count (review §8)",
    "prs": [
     506
-   ]
+   ],
+   "v21": "changed"
   },
   {
-   "id": "4.0063",
+   "id": "4.0064",
+   "section": "Safety chain",
+   "heading": "The laser's rear panel: what plugs in",
+   "say": "Here is everything that plugs into the laser's rear panel, as the review lists it. Mains comes in on an I E C C14 inlet. The serial port takes the U S B set. The analog and modulation inputs take a lead from the scan controller's gate and power plug: the laser has a 15 pin D-sub and a B N C, not the 25 pin plug the RTC4 era assumed. The interlock and reset sockets wait on their coding. Read all of it the working day after the laser lands.",
+   "visual": {
+    "type": "image",
+    "path": "desktop-lpbf/fast-track/video/every-step/ch4/assets/v21-laser-panel.png"
+   },
+   "facts": [
+    {
+     "k": "Mains",
+     "v": "IEC C14: a C13 cord, 15 A max",
+     "tag": "source"
+    },
+    {
+     "k": "RS-232",
+     "v": "DE-9, gender unknown: USB set $30-45",
+     "tag": "estimate"
+    },
+    {
+     "k": "Gate and 0-10 V",
+     "v": "DA-15 + BNC lead, $15-25",
+     "tag": "estimate"
+    },
+    {
+     "k": "INTERLOCK, RESET",
+     "v": "M12-type, coding unknown",
+     "tag": "gap"
+    },
+    {
+     "k": "Read on arrival",
+     "v": "rear-panel photos, Dec 29 - Jan 5",
+     "tag": "source"
+    }
+   ],
+   "gap": "Open on arrival: the laser's RS-232 gender and the M12 receptacles' coding",
+   "prs": [
+    506
+   ],
+   "v21": "new"
+  },
+  {
+   "id": "4.0065",
    "section": "Safety chain",
    "heading": "Thermocouples on the window and tube",
    "say": "Type K thermocouples sit next to the temperature switches, on the window ring and the beam tube, and run to the Pi's thermocouple board. The wiring run adds two more: the box air, and the stage body.",
@@ -3001,7 +3186,7 @@
    ]
   },
   {
-   "id": "4.0064",
+   "id": "4.0066",
    "section": "Heaters and the laser circuit",
    "heading": "Heaters and the laser's 208 volt circuit",
    "say": "Part five: the heater circuit, its fuse, and the laser's 208 volt circuit on the machine side. The building side is chapter 5.",
@@ -3014,7 +3199,7 @@
    "gap": ""
   },
   {
-   "id": "4.0065",
+   "id": "4.0067",
    "section": "Heaters and the laser circuit",
    "heading": "The heater circuit",
    "say": "The heaters run from their own 24 volt supply through F1, a pole of K1 and a pole of K2, then a solid state relay for each zone. K1 drops with the emergency stop or when the Pi takes HEAT_EN away; K2 drops, and latches, when the limit controller trips.",
@@ -3055,7 +3240,7 @@
    ]
   },
   {
-   "id": "4.0066",
+   "id": "4.0068",
    "section": "Heaters and the laser circuit",
    "heading": "F1: 15 amps was too small",
    "say": "FT-0's 15 amp fuse is too small for FT-1. With every heater on, the bus carries 16.7 amps during warm-up. At the cabinet's 45 degrees a 20 amp breaker carries 19.6, so that's 85 percent. F1 becomes a 20 amp breaker on 10 gauge, with each zone on 12 gauge through its own pole.",
@@ -3096,7 +3281,7 @@
    ]
   },
   {
-   "id": "4.0067",
+   "id": "4.0069",
    "section": "Heaters and the laser circuit",
    "heading": "K1, K2 and the solid state relays",
    "say": "Each heater zone gets its own pole of K1 and of K2. Each pole then carries 8.3 amps of its 18 amp DC rating, 46 percent, instead of nearly all of it. Both zone leads fit F1's load terminal.",
@@ -3137,7 +3322,7 @@
    ]
   },
   {
-   "id": "4.0068",
+   "id": "4.0070",
    "section": "Heaters and the laser circuit",
    "heading": "Heater harness and the bed's plug",
    "say": "The heater and thermocouple harness runs from the cabinet's M25 gland to the module carriage, where the module plug from part three takes over.",
@@ -3173,133 +3358,146 @@
    ]
   },
   {
-   "id": "4.0069",
+   "id": "4.0071",
    "section": "Heaters and the laser circuit",
    "heading": "The laser's 208 volt circuit",
-   "say": "The laser gets its own circuit: 208 volts, single phase, on a 20 amp two pole breaker that Facilities is adding, with a lockable disconnect near the machine. 220 or 240 would need a transformer, so 208 is the design voltage. Facilities' estimate is about $1,000 and a day, outside the hardware cap.",
+   "say": "The laser gets its own circuit: 208 volts, single phase, on a two pole breaker that Facilities is adding, with a lockable disconnect near the machine. 220 or 240 would need a transformer, so 208 is the design voltage. Facilities' estimate is about $1,000 and a day, outside the hardware cap, but it has no date yet. This one-line still shows 20 amps; the laser's cord now asks for 15.",
    "visual": {
     "type": "image",
     "path": "desktop-lpbf/fast-track/video/every-step/ch4/assets/pr500-power.png",
     "full": true
    },
    "facts": [],
-   "gap": "",
+   "gap": "Open with Facilities: the 208 V circuit's date, and a 15 A or 20 A breaker (the C13 cord)",
    "prs": [
     500
-   ]
+   ],
+   "v21": "changed"
   },
   {
-   "id": "4.0070",
+   "id": "4.0072",
    "section": "Heaters and the laser circuit",
-   "heading": "The laser's cord and its plug",
-   "say": "On the machine side, the laser takes a 12 gauge cord with a locking L6-20 plug, so the 20 amp breaker protects it. It draws 7.1 amps typical. On 208 volts the second leg lands on the neutral terminal, so both are live: switch off at the two pole disconnect, never at the laser alone.",
+   "heading": "The laser's cord: a C13, rated 15 A",
+   "say": "The laser has an I E C C14 inlet, so its cord ends in a C13, and a C13 cord is rated 15 amps at most. Pull request 500's 12 gauge cord with a locking 20 amp plug can't be made up with a C13, so that plug may go unused. So ask Facilities for a 15 amp two pole breaker and a locking 15 amp receptacle, which the laser's 10 amp label and IPG's 20 amp limit both allow, or get the electrician's written OK for a listed 15 amp cord set on the planned 20 amp breaker. Buy the cord on the card the day Facilities names the receptacle. On 208 volts the second leg lands on the neutral terminal, so both are live: read IPG's manual before first power.",
    "visual": {
     "type": "list",
-    "title": "Circuit A, the machine side (PR 500)",
+    "title": "Circuit A, the machine side (review §8; PR 500)",
     "rows": [
+     {
+      "text": "The laser's inlet: IEC C14",
+      "value": "listing photos",
+      "tag": "source"
+     },
+     {
+      "text": "So a C13 cord: L-com PPA00017-6FT, 14 AWG",
+      "value": "15 A 250 V, $31.79",
+      "tag": "source"
+     },
+     {
+      "text": "PR 500's 12/3 SJOOW + L6-20P: no C13 takes 12 AWG",
+      "value": "$24 plug may go unused",
+      "tag": "source"
+     },
+     {
+      "text": "Ask Facilities: 15 A two-pole breaker + L6-15R",
+      "value": "label 10 A; IPG ≤ 20 A",
+      "tag": "source"
+     },
+     {
+      "text": "Or the electrician's written OK: 15 A cord set on 20 A",
+      "tag": "source"
+     },
+     {
+      "text": "Buy the cord on the card when Facilities names it",
+      "value": "an L6-15P or L6-20P end",
+      "tag": "source"
+     },
      {
       "text": "Laser's current at 208 V",
       "value": "7.1 A typical, 10.5 A max",
       "tag": "model"
      },
      {
-      "text": "Breaker: 20 A two-pole",
-      "value": "125 % of the 10 A label",
+      "text": "Second leg on N: both terminals live; label 1/N/PE",
       "tag": "source"
      },
      {
-      "text": "Cord: 12/3 SJOOW, about 3 m",
-      "value": "carries 25 A",
+      "text": "Read IPG's manual before first power",
+      "value": "both lines fused, switched?",
       "tag": "source"
-     },
-     {
-      "text": "Plug: L6-20P; receptacle L6-20R",
-      "value": "Facilities picks",
-      "tag": "source"
-     },
-     {
-      "text": "Second leg on N: both terminals live",
-      "tag": "source"
-     },
-     {
-      "text": "Off and lockout at the two-pole disconnect",
-      "value": "S26 padlocks",
-      "tag": "source"
-     },
-     {
-      "text": "Voltage at the laser",
-      "value": "204–207 V",
-      "tag": "model"
      }
     ]
    },
    "facts": [
     {
+     "k": "Receptacle and breaker",
+     "v": "Facilities' answer: not yet",
+     "tag": "gap"
+    },
+    {
+     "k": "Off and lockout",
+     "v": "at the two-pole disconnect, S26 padlocks",
+     "tag": "source"
+    },
+    {
+     "k": "Voltage at the laser",
+     "v": "204–207 V",
+     "tag": "model"
+    },
+    {
      "k": "Laser minimum",
      "v": "200 V; 208 V is 4 % over",
      "tag": "source"
-    },
-    {
-     "k": "Measure",
-     "v": "at commissioning, unloaded and full",
-     "tag": "source"
-    },
-    {
-     "k": "Base io-list",
-     "v": "15 A breaker (older)",
-     "tag": "source"
     }
    ],
-   "gap": "Base and PR 500 disagree: a 15 A or 20 A two-pole breaker (the newer PR 500 says 20 A)",
+   "gap": "Open with Facilities: a 15 A two-pole + L6-15R, or the electrician's OK for a 15 A cord on 20 A",
    "prs": [
     500,
     561
    ],
-   "min_s": 9
+   "min_s": 12,
+   "v21": "changed"
   },
   {
-   "id": "4.0071",
+   "id": "4.0073",
    "section": "Sensors",
    "heading": "Sensors",
-   "say": "Part six: the sensors. Oxygen in the box and in the room, the box's pressure, and the thermocouples.",
+   "say": "Part six: the sensors. Oxygen in the box and in the room, the box's pressure, the thermocouples, and the cooling water's flow switches.",
    "visual": {
     "type": "title",
     "text": "Sensors",
-    "sub": "Trace and room oxygen, box pressure, thermocouples; what's now and what's later"
+    "sub": "Trace and room oxygen, box pressure, thermocouples, the cooling string; what's now and what's later"
    },
    "facts": [],
-   "gap": ""
+   "gap": "",
+   "v21": "changed"
   },
   {
-   "id": "4.0072",
+   "id": "4.0074",
    "section": "Sensors",
    "heading": "Oxygen: three instruments, two now",
-   "say": "Two oxygen instruments are bought now. The trace analyzer reads the box in parts per million on a current loop, and its alarm contact goes to the scan controller as O2_OK. The room monitor reads percent, and its alarm relay drops K4. A third, a percent sensor on the exhaust, is later.",
+   "say": "Two oxygen instruments are in the now plan. The trace analyzer, bought used on December 18 and due December 23 to 30, reads the box in parts per million on a current loop, and its alarm contact goes to the scan controller as O 2 OK. The room monitor, on the January 4 list, reads percent, and its alarm relay drops K4. A third, a percent sensor on the exhaust, is later.",
    "visual": {
     "type": "table",
     "title": "Oxygen instruments (io-list; PR 506 §3.5)",
     "cols": [
-     "Tag",
-     "Instrument",
+     "Tag: instrument",
      "Signal",
      "Phase"
     ],
     "rows": [
      [
-      "G-05",
-      "Alpha Omega Series 3000, trace",
+      "G-05: Alpha Omega Series 3000, trace",
       "4-20 mA on MCC 128 CH0; alarm to X4:27",
       "now"
      ],
      [
-      "G-07",
-      "Macurco OX-6, the room",
+      "G-07: Macurco OX-6, the room",
       "4-20 mA on CH2; relay NC in K4's coil",
       "now"
      ],
      [
-      "G-06",
-      "Macurco OX-6, the exhaust",
+      "G-06: Macurco OX-6, the exhaust",
       "4-20 mA on CH1",
       "later"
      ]
@@ -3325,16 +3523,27 @@
      "k": "Cables",
      "v": "12-core shielded, M20",
      "tag": "model"
+    },
+    {
+     "k": "AO3000",
+     "v": "bought Dec 18, used, about $660; due Dec 23-30",
+     "tag": "source"
+    },
+    {
+     "k": "OX-6",
+     "v": "Jan 4 list, $553.50",
+     "tag": "source"
     }
    ],
    "gap": "Open on arrival: the AO3000's alarm setting",
    "prs": [
     506
    ],
-   "min_s": 8
+   "min_s": 8,
+   "v21": "changed"
   },
   {
-   "id": "4.0073",
+   "id": "4.0075",
    "section": "Sensors",
    "heading": "The trace analyzer's range",
    "say": "The audit flags the trace analyzer. It reads 0 to 10,000 parts per million to within 100, while a layer starts below 1000 and trips at 1500. Its span gas and a spare cell are on the later list.",
@@ -3404,7 +3613,7 @@
    "min_s": 8
   },
   {
-   "id": "4.0074",
+   "id": "4.0076",
    "section": "Sensors",
    "heading": "Box pressure: a gauge on the panel",
    "say": "The box's pressure shows on a Magnehelic gauge on the panel, right of the flowmeter, so the operator sees it while turning the needle valve. Its 0 to 10 inches of water, about 24.9 millibar, covers the relief and the door. A tap high on the back wall feeds it.",
@@ -3445,7 +3654,7 @@
    ]
   },
   {
-   "id": "4.0075",
+   "id": "4.0077",
    "section": "Sensors",
    "heading": "Pressure transmitters: later",
    "say": "PR 517 adds electronic pressure readings, all later: transducers on the cylinder, a box transmitter that tees into the gauge's line, and one across the HEPA, about $4,000 in all. Until then, the operator reads the regulator's gauge and the Magnehelic.",
@@ -3517,7 +3726,93 @@
    "min_s": 9
   },
   {
-   "id": "4.0076",
+   "id": "4.0078",
+   "section": "Sensors",
+   "heading": "The cooling string: WATER_OK, on the laser's line",
+   "say": "The review's loop changed the cooling string. The chiller's alarm contact, closed while it runs without an alarm, is in series with a half gallon a minute flow switch, which now sits in the laser's line after the head's tee, not in the head's return. It's the same cable to the same terminal, 17 on X3. The booster's power relay takes its control input from that loop, between the two, so a low tank or a pump fault stops the booster before it runs dry.",
+   "visual": {
+    "type": "image",
+    "path": "desktop-lpbf/fast-track/video/every-step/ch4/assets/v21-cooling-string.png"
+   },
+   "facts": [
+    {
+     "k": "Flow switch",
+     "v": "Gems FS-380 168433, 0.5 gpm, $201.78",
+     "tag": "source"
+    },
+    {
+     "k": "Closes; opens",
+     "v": "1.5-2.3 L/min rising; 1.2-1.8 falling",
+     "tag": "model"
+    },
+    {
+     "k": "Chiller's alarm",
+     "v": "NO and NC, < 5 A, < 300 V (TEYU)",
+     "tag": "source"
+    },
+    {
+     "k": "Booster relay",
+     "v": "Digital Loggers IoT relay, $46.75; motor 5.0 A",
+     "tag": "source"
+    },
+    {
+     "k": "Booster dry",
+     "v": "about 2 min allowed (Procon)",
+     "tag": "source"
+    },
+    {
+     "k": "Power lost",
+     "v": "does the alarm contact open? Ask Boss",
+     "tag": "gap"
+    }
+   ],
+   "gap": "Not bought: the chiller (Boss Laser's answer); does its alarm contact open when it loses power?",
+   "prs": [
+    506
+   ],
+   "v21": "new"
+  },
+  {
+   "id": "4.0079",
+   "section": "Sensors",
+   "heading": "The dump's flow switch: on the tap line",
+   "say": "The beam dump now runs on tap water to the drain, apart from the chiller, so the laser's switch says nothing about it. L11's flow switch moves to the dump's tap line, set at about 3 liters a minute, because the Kentek wants 2.84 or more above 200 watts. It lands on a spare input of the 16-input board, for S2's mode in ftctl. Until ftctl reads it, read the dump's flow at each power step, with a spinner or a timed bucket at the drain. And the start checklist reads the laser's own flow on its rotameter: 3.5 liters a minute or more.",
+   "visual": {
+    "type": "image",
+    "path": "desktop-lpbf/fast-track/video/every-step/ch4/assets/v21-cooling-string.png"
+   },
+   "facts": [
+    {
+     "k": "L11 switch",
+     "v": "about 3 L/min, about $60",
+     "tag": "estimate"
+    },
+    {
+     "k": "Kentek, above 200 W",
+     "v": "≥ 2.84 L/min",
+     "tag": "source"
+    },
+    {
+     "k": "Input",
+     "v": "a spare on C3's 16-input board",
+     "tag": "source"
+    },
+    {
+     "k": "ftctl's S2 mode",
+     "v": "doesn't read it yet",
+     "tag": "gap"
+    },
+    {
+     "k": "Laser's rotameter",
+     "v": "≥ 3.5 L/min at start (1.1-11.4 L/min meter)",
+     "tag": "source"
+    }
+   ],
+   "gap": "Not written: ftctl reading the dump's flow switch (until then, read the flow at each power step)",
+   "v21": "new"
+  },
+  {
+   "id": "4.0080",
    "section": "Gas",
    "heading": "Gas",
    "say": "Part seven, the last: the gas. Once-through argon from a cylinder, the re-plumbed panel, the cross-flow nozzle and collector, the exhaust, the relief, and the purge.",
@@ -3530,7 +3825,7 @@
    "gap": ""
   },
   {
-   "id": "4.0077",
+   "id": "4.0081",
    "section": "Gas",
    "heading": "Once-through, from the cylinder",
    "say": "FT-1 runs its argon once through, from the cylinder over the bed to the building's exhaust. A T3 build takes about 15 standard cubic meters, 1.6 size 300 cylinders. A recirculating loop would cut that to 1.1 to 1.7, but it needs a gas-tight blower, a dryer and a dust hazard review, so it waits.",
@@ -3568,7 +3863,7 @@
    "gap": ""
   },
   {
-   "id": "4.0078",
+   "id": "4.0082",
    "section": "Gas",
    "heading": "One cylinder now",
    "say": "Here the base and an open PR disagree. The base keeps a second cylinder on a header, waiting on EHS. PR 517, newer, moves the header to later, so FT-1 starts with one cylinder, and a T3 build, at 1.6 cylinders, needs a change partway through.",
@@ -3610,7 +3905,7 @@
    ]
   },
   {
-   "id": "4.0079",
+   "id": "4.0083",
    "section": "Gas",
    "heading": "The argon line, re-plumbed",
    "say": "This is the argon line as PR 506 re-plumbs it: regulator, line relief, hose, then a flow cap orifice, then two branches, the main valve with its needle and the low-flow needle with its valve, joining ahead of the flowmeter. After the meter, the vent tee, then the nozzle feed and the purge branch.",
@@ -3627,7 +3922,7 @@
    "min_s": 10
   },
   {
-   "id": "4.0080",
+   "id": "4.0084",
    "section": "Gas",
    "heading": "Regulator locked, and a line relief",
    "say": "The regulator is set to 30 psig and locked, with a tamper cap or its knob wired, because the flow cap only holds at that pressure. A 40 psig line relief follows it: the regulator turns to 145.",
@@ -3663,7 +3958,7 @@
    ]
   },
   {
-   "id": "4.0081",
+   "id": "4.0085",
    "section": "Gas",
    "heading": "The flow cap: an orifice after the regulator",
    "say": "The flow cap is a drilled orifice right after the regulator: O'Keefe's number 81, 2.06 millimeters. Choked at 30 psig it passes 96.7 standard liters a minute, 114.6 in the box, and nothing downstream can raise that. At the relief's 40 psig, 141.6.",
@@ -3704,7 +3999,7 @@
    ]
   },
   {
-   "id": "4.0082",
+   "id": "4.0086",
    "section": "Gas",
    "heading": "The gas panel plate",
    "say": "The panel is a quarter inch aluminum plate on the wall. The drawn panel had the main valve at the meter's outlet; this drawing re-lays it, with the flow cap and the main valve ahead of the meter, the gauge to its right, and the room monitor's box.",
@@ -3745,7 +4040,7 @@
    ]
   },
   {
-   "id": "4.0083",
+   "id": "4.0087",
    "section": "Gas",
    "heading": "Why the main valve moves ahead of the meter",
    "say": "Why move it? At 86 liters a minute the main valve drops 0.67 psi at 30 psig, which nothing downstream notices. After the meter it drops 163 millibar at the line's pressure, which adds to the meter tube's pressure, so the meter reads about 7 percent low.",
@@ -3781,7 +4076,7 @@
    ]
   },
   {
-   "id": "4.0084",
+   "id": "4.0088",
    "section": "Gas",
    "heading": "Needle valves and the meter's scale",
    "say": "A second needle valve sets the main flow. The meter reads air, so its numbers need correcting: at 86 liters a minute it reads 184 SCFH. Its scale starts at 17.7 liters a minute in the box, so the 2 liter dwell flow reads as nothing.",
@@ -3846,7 +4141,7 @@
    "min_s": 8
   },
   {
-   "id": "4.0085",
+   "id": "4.0089",
    "section": "Gas",
    "heading": "Valve cords and junction boxes",
    "say": "Four valve cords run from X3 to the valves. The main valve's cord goes straight to its DIN plug. The low-flow and vent valves come through a small junction box on the gas panel's back, and the trace cell's valve through one at the valve.",
@@ -3892,7 +4187,7 @@
    ]
   },
   {
-   "id": "4.0086",
+   "id": "4.0090",
    "section": "Gas",
    "heading": "Feed line through the left wall",
    "say": "The 3/8 inch feed runs from the panel's last tee to a bulkhead in the box's left wall, and on to the nozzle. It has no valve: the nozzle's path is always open.",
@@ -3927,7 +4222,7 @@
    ]
   },
   {
-   "id": "4.0087",
+   "id": "4.0091",
    "section": "Gas",
    "heading": "The cross-flow nozzle and collector",
    "say": "Inside the box, the T3 bed's gas runs across the plate: 86 liters a minute through a 120 millimeter slot nozzle with a screen pack, a few millimeters above the plate, into an even-draw collector on the far side with two ports.",
@@ -3966,7 +4261,7 @@
    "gap": ""
   },
   {
-   "id": "4.0088",
+   "id": "4.0092",
    "section": "Gas",
    "heading": "What the CFD says about the nozzle",
    "say": "The CFD sized it. With the screens in, 82–91 percent of the bars' blanks see 2.5 meters a second or more, 3 millimeters up, and the highest shear on the plate is 0.155 pascals, against the 0.118 at which 63 micron powder may start to lift.",
@@ -4000,7 +4295,7 @@
    "gap": ""
   },
   {
-   "id": "4.0089",
+   "id": "4.0093",
    "section": "Gas",
    "heading": "Fume into the collector",
    "say": "Tracers released half a millimeter to 3 millimeters over the bed show where the fume goes. On the 40 millimeter bed, 96–99 percent ends in the collector; on the T3, 90 percent.",
@@ -4029,7 +4324,7 @@
    "gap": ""
   },
   {
-   "id": "4.0090",
+   "id": "4.0094",
    "section": "Gas",
    "heading": "Exhaust out of the box",
    "say": "The gas leaves through the collector's ports to bulkheads in the right and back walls, a 3/4 inch tee, a check valve, and the HEPA filter, then to the building's exhaust.",
@@ -4062,7 +4357,7 @@
    "gap": ""
   },
   {
-   "id": "4.0091",
+   "id": "4.0095",
    "section": "Gas",
    "heading": "The HEPA's change point",
    "say": "As the HEPA loads, the box's pressure rises toward the relief. PR 517 sets the change point: on the T3 bed, change the element at a rise of 1.5 millibar on the Magnehelic. That's small on its scale, so read it with care.",
@@ -4099,7 +4394,7 @@
    ]
   },
   {
-   "id": "4.0092",
+   "id": "4.0096",
    "section": "Gas",
    "heading": "The box relief: a pallet on the door",
    "say": "If the exhaust blocks, the box rises fast, so it needs a passive relief on the box itself: a weighted pallet on the door's top, made at BYU. A 32 millimeter seat and a 161 gram pallet lift at 18.5 millibar. No spring to drift: the set point is as good as a balance.",
@@ -4145,7 +4440,7 @@
    ]
   },
   {
-   "id": "4.0093",
+   "id": "4.0097",
    "section": "Gas",
    "heading": "Why 18.5 millibar",
    "say": "The relief must stay shut while lasing with a loaded filter, and pass the whole flow cap under 20 millibar, because the door's corners lift at 22. With the exhaust as drawn there's no window; with the bigger bores the design asks for, it's 18.5 to 20.",
@@ -4181,7 +4476,7 @@
    ]
   },
   {
-   "id": "4.0094",
+   "id": "4.0098",
    "section": "Gas",
    "heading": "Setting the relief on the bench",
    "say": "Set the relief before it goes on. Trim the pallet's mass to the gram. Then on the box, cap the exhaust, close the vent and the purge valve, open the main needle wide so the orifice sets the flow, and read the gauge.",
@@ -4241,7 +4536,7 @@
    "min_s": 8
   },
   {
-   "id": "4.0095",
+   "id": "4.0099",
    "section": "Gas",
    "heading": "The door top: relief and vent",
    "say": "The door's top carries the relief and the purge vent, so no hose crosses the hinge. The vent is a bulkhead and a ball valve at the door's highest point, where the last air collects. It drops 1.22 millibar at the purge flow, and it's shut for every build.",
@@ -4282,7 +4577,7 @@
    ]
   },
   {
-   "id": "4.0096",
+   "id": "4.0100",
    "section": "Gas",
    "heading": "The purge path: a diffuser low on the left wall",
    "say": "For the purge, argon also enters through a sintered stainless muffler low on the left wall, fed from a tee and a ball valve. The nozzle's path has no valve, so with the purge valve open the 20 liters split: about 12.0 through the diffuser and 8.0 through the nozzle, by the model.",
@@ -4319,7 +4614,7 @@
    ]
   },
   {
-   "id": "4.0097",
+   "id": "4.0101",
    "section": "Gas",
    "heading": "The purge time, settled",
    "say": "The purge time is settled on the CFD: 3.1 minutes to 1000 parts per million in the box, and 3.4 at the exhaust where the trace cell samples. The first cut of this video carried an older guess of 13 to 31 minutes. Perfect mixing would take 6.4: the buoyant argon pushes the air out from below.",
@@ -4358,7 +4653,7 @@
    "gap": ""
   },
   {
-   "id": "4.0098",
+   "id": "4.0102",
    "section": "Gas",
    "heading": "Left open during a build",
    "say": "One trap. Left open during a build, the purge valve sends 49 of the 86 liters to the diffuser and leaves the nozzle 37, and the meter still reads the full 86. Nothing flags it. So the written procedure checks the valve is shut before arming.",
@@ -4415,7 +4710,7 @@
    "min_s": 7
   },
   {
-   "id": "4.0099",
+   "id": "4.0103",
    "section": "Gas",
    "heading": "The pressure-decay test",
    "say": "Before the first build, the box gets a leak test. Plug the exhaust, bring the box up on the low-flow valve, then time the gauge from 5 down to 3 inches of water. Pass: at least 83 seconds. Run it cold: one kelvin moves the box 2.87 millibar. If it fails, look at the door gasket, the bulkheads and the relief's seat.",
@@ -4458,10 +4753,10 @@
    ]
   },
   {
-   "id": "4.0100",
+   "id": "4.0104",
    "section": "Before power",
    "heading": "Each PR ran the budget on its own branch",
-   "say": "A finding for the reviewers: each open pull request re-ran the $35,000 budget on its own branch, so their headroom figures don't add up. The wiring run leaves $4 under the cap, the merged base $49, and the build-module PR $971. Merged, they need one more pass.",
+   "say": "A finding for the reviewers: each open pull request re-ran the $35,000 budget on its own branch, so their headroom figures don't add up. The wiring run leaves $4 under the cap, the merged base $49, and the build-module PR $971. Since then the base has recorded the December 18 buys, with $787 left before the review's additions. Merged, they need one more pass.",
    "visual": {
     "type": "table",
     "title": "The cap, by branch",
@@ -4471,6 +4766,11 @@
      "Under the cap"
     ],
     "rows": [
+     [
+      "base after the Dec 18 buys (Dec 19)",
+      "$34,213",
+      "$787"
+     ],
      [
       "base (PRs 554, 555 merged)",
       "$34,951",
@@ -4502,6 +4802,7 @@
      "source",
      "source",
      "source",
+     "source",
      "source"
     ]
    },
@@ -4522,30 +4823,36 @@
     506,
     562
    ],
-   "min_s": 9
+   "min_s": 10,
+   "v21": "changed"
   },
   {
-   "id": "4.0101",
+   "id": "4.0105",
    "section": "Before power",
    "heading": "What's still open",
-   "say": "Here is what's still open in this chapter. Most waits for a part to arrive: the laser's manual, the analyzer, the chiller. The rest are decisions for a reviewer.",
+   "say": "Here is what's still open in this chapter. Most waits for a part or an answer: the laser's rear panel, Facilities' breaker, the board's bench gate with no RTC4 to compare, and the chiller, which isn't bought. The rest are decisions for a reviewer.",
    "visual": {
     "type": "list",
     "title": "Open in wiring and gas",
     "rows": [
      {
-      "text": "The 2015 laser: connector, pins, interlock, serial",
-      "value": "on arrival",
+      "text": "The laser: C14, RS-232 gender, M12 coding, pins, interlock",
+      "value": "Dec 29 - Jan 5",
       "tag": "gap"
      },
      {
-      "text": "KEY_ON: no free contact block",
+      "text": "Facilities: 208 V date; 15 A + L6-15R, or an OK on 20 A",
+      "value": "the C13 cord",
+      "tag": "gap"
+     },
+     {
+      "text": "The board's bench gate, with no RTC4 to compare",
+      "value": "Jan 12",
+      "tag": "gap"
+     },
+     {
+      "text": "KEY_ON's contact block; LID_CLOSED's polarity",
       "value": "PR 506, 510",
-      "tag": "gap"
-     },
-     {
-      "text": "LID_CLOSED's polarity",
-      "value": "PR 506 vs 510",
       "tag": "gap"
      },
      {
@@ -4554,28 +4861,23 @@
       "tag": "gap"
      },
      {
-      "text": "The AO3000's alarm setting; the chiller's alarm contact",
-      "value": "on arrival",
-      "tag": "gap"
-     },
-     {
-      "text": "O'Keefe's part number; the 40 psig relief's make",
+      "text": "The ±15 V midpoint's earth bond; C3's board or U10",
       "value": "PR 506",
       "tag": "gap"
      },
      {
-      "text": "The purge split, measured",
-      "value": "commissioning",
+      "text": "The chiller's alarm on power loss; the AO3000's alarm setting",
+      "value": "on arrival",
+      "tag": "gap"
+     },
+     {
+      "text": "O'Keefe's part number, the 40 psig relief, the purge split",
+      "value": "PR 506",
       "tag": "gap"
      },
      {
       "text": "Piston and hopper board: layout, Gerbers",
       "value": "PR 554",
-      "tag": "gap"
-     },
-     {
-      "text": "The scan controller on hardware",
-      "value": "Jan 12",
       "tag": "gap"
      }
     ]
@@ -4590,6 +4892,11 @@
      "k": "Audit",
      "v": "PR 561's ranked list",
      "tag": "source"
+    },
+    {
+     "k": "Added by the review",
+     "v": "the cord, the cables, the cooling string",
+     "tag": "source"
     }
    ],
    "gap": "Open: nine items in wiring and gas, listed here",
@@ -4599,10 +4906,11 @@
     510,
     561
    ],
-   "min_s": 10
+   "min_s": 11,
+   "v21": "changed"
   },
   {
-   "id": "4.0102",
+   "id": "4.0106",
    "section": "Before power",
    "heading": "Before anything is powered",
    "say": "Before anything is powered, chapter 6 runs these checks: every cable rung out, every earth bond and the insulation measured, the safety chain opened device by device, the oxygen relay's power-off state, and the box's leak test.",
@@ -4671,7 +4979,7 @@
    "min_s": 9
   },
   {
-   "id": "4.0103",
+   "id": "4.0107",
    "section": "Before power",
    "heading": "Next: chapter 5",
    "say": "Next, chapter 5: installation in C B 154. The bench and its opening, anchoring, the building side of the 208 volt circuit, the chiller, and the cylinder.",

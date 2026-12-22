@@ -259,6 +259,136 @@ def cfgtag(name):
 
 IOL = {r["id"]: r for r in rows(FT / "control/io-list.csv") if r.get("id")}
 
+# ---- v2.1 (2026-12-22): PR 294's branch at es.BASE21, after the Dec 18 purchases (budget-35k/bought.csv) and the
+# Dec 19 rubber-duck review (shop/rubber-duck-dec18.md; its Jan 4 list, shop/out/jan4.csv). A beat that uses these
+# carries "v21". Each number is pulled out with a regex or a row lookup that fails if the file stops saying it.
+BOUGHT = {r["row"]: r for r in rows(es.base_file(f"{FTR}/budget-35k/bought.csv"))}
+assert not any("RTC4" in r["item"] or {"L5b", "C1"} & set(r["row"].replace("+", " ").split())
+               for r in BOUGHT.values()), "an RTC4 (L5b) or its PC (C1) was bought?"
+BA30, BG5, BH2B, BL6, BC3 = BOUGHT["A30"], BOUGHT["G5"], BOUGHT["H2b"], BOUGHT["L6"], BOUGHT["C3"]
+assert BA30["status"] == "bought" and BG5["status"] == "bought" and BH2B["status"] == "bought", "Dec 18 buys"
+assert BL6["status"] == "pending" and BC3["status"] == "pending", "Dec 18 pending orders"
+assert "HRP-600-24" in BH2B["item"] and "HDR-150-15" in BL6["item"] and "24DIA16" in BC3["item"]
+assert "CN708" in BOUGHT["H2b + M1e"]["item"] and BOUGHT["H2b + M1e"]["status"] == "bought"
+A30_SPLIT = rx(BA30["notes"], r"the boards and assembly about \$(\d+), and UPS DDP shipping, duties and fees about \$(\d+)",
+               None)
+
+
+
+def spoken_date(t):
+    """'Jan 4-7' -> 'January 4 to 7' for the narration (Kokoro reads 'Dec' as 'deck')."""
+    for a, b in (("Jan ", "January "), ("Dec ", "December "), ("Fri ", "Friday, ")):
+        t = t.replace(a, b)
+    return t.replace("-", " to ")
+
+def jday(s):
+    """2027-01-04 -> Jan 4."""
+    y, m, d = s.split("-")
+    return f"{['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][int(m) - 1]} {int(d)}"
+
+
+def jspan(lo, hi):
+    a, b = jday(lo), jday(hi)
+    return a if a == b else (f"{a}-{b.split()[1]}" if a.split()[0] == b.split()[0] else f"{a} - {b}")
+
+
+A30_IN = jspan(BA30["arrives_low"], BA30["arrives_high"])
+G5_IN = jspan(BG5["arrives_low"], BG5["arrives_high"])
+JAN4 = rows(es.base_file(f"{FTR}/shop/out/jan4.csv"))
+
+
+def j4(part=None, row=None, item=None):
+    """The one Jan 4 line with this part number (or row label, or item text)."""
+    hit = [r for r in JAN4 if (part is None or r["part_number"] == part) and (row is None or r["row"] == row)
+           and (item is None or item in r["item"])]
+    assert len(hit) == 1, (part, row, item, len(hit))
+    return hit[0]
+
+
+J_CORD = j4("PPA00017-6FT")                     # the laser's C13 cord
+J_PLUG = j4("0701327")                          # PR 500's loose L6-20P (dropped)
+J_XY = j4("Belden 8105 class")                  # the XY2-100 cable
+J_DB25 = j4("DB-25 male solder cup")
+J_PWR = j4("A3092012-1")                        # the head's power cable
+J_DIODE = j4("15SQ045")
+J_A30P = [r for r in JAN4 if r["row"] == "A30 (new)"]
+J_RS232 = j4(row="L1/C2 (new)")
+J_M12 = j4(row="L1 (new)", item="M12")
+J_DA15 = j4(row="L7 (new)", item="DA-15")
+J_FS = j4("Gems FS-380 168433")
+J_DLR = j4("Digital Loggers IoT Power Relay v2")
+J_MOTOR = j4("Marathon 4725")
+J_L11 = j4(row="L11 (B0332)")
+J_METER = j4("4350K47 (or equal)")
+J_OX6 = j4("OX-6")
+assert len(J_A30P) == 3, J_A30P
+assert "15 A 250 V, 14 AWG" in J_CORD["item"] and "L6-15P" in J_CORD["item"], J_CORD["item"]
+assert "5 pairs 24 AWG, foil + braid" in J_XY["item"] and "male-male" in J_DB25["note"]
+assert "12 x 20 AWG, overall shield" in J_PWR["item"] and "three cores a rail" in J_PWR["item"]
+assert "Schottky diode 15 A 45 V" in J_DIODE["item"] and J_DIODE["qty"] == "2"
+XY_PAIRS = rx(J_XY["note"], r"Pairs ([\d/, ]+?);")
+CORD_USD, PLUG_USD20 = float(J_CORD["price_each_usd"]), float(J_PLUG["price_each_usd"])
+RS232_RANGE = rx(J_RS232["price_label"], r"\(\$([\d-]+) for the set\)")
+M12_RANGE = rx(J_M12["price_label"], r"\(\$([\d-]+) each\)")
+DA15_RANGE = rx(J_DA15["price_label"], r"\(\$([\d-]+)\)")
+FS_USD, DLR_USD = float(J_FS["price_each_usd"]), float(J_DLR["price_each_usd"])
+MOTOR_A = rx(J_MOTOR["item"], r"([\d.]+) A$")
+L11_SET = rx(J_L11["item"], r"set point about (\d+) L/min")
+KENTEK_LPM = rx(J_L11["item"], r"the Kentek wants ([\d.]+) L/min or more above (\d+) W", None)
+assert "spare input of C3's 16-input board" in J_L11["note"], J_L11["note"]
+METER_RANGE = rx(J_METER["item"], r"(\d+\.\d+-\d+ gpm \([\d.]+-[\d.]+ L/min\))")
+
+REV = norm(es.base_file(f"{FTR}/shop/rubber-duck-dec18.md"))
+assert re.search(r"the laser has an \*\*IEC C14 inlet\*\*", REV)
+assert re.search(r"for a \*\*15 A two-pole breaker and an L6-15R\*\*: the laser's label reads 10 A, and IPG allows a "
+                 r"breaker up to 20 A", REV)
+assert re.search(r"If the circuit stays 20 A, buy PPA00017-6FT only once the electrician accepts a listed cord set on "
+                 r"it in writing", REV)
+assert re.search(r"PR 500's \$24 L6-20P may go unused", REV) and re.search(r"read IPG's manual before first power", REV)
+assert re.search(r"Only A30 can drive the head: no RTC4 or PC was bought", REV)
+HEAD_WIN = rx(REV, r"the head's eBay window closes \*\*(Jan [\d-]+)\*\*")
+LASHUP = rx(REV, r"Finish by (Fri Jan \d+)")
+GATE_FLOAT = rx(REV, r"\| scan controller board's bench gate \(issue 549\) \| Tue Jan 12 \| (\d+) \(Thu Jan 21\) \|")
+FS_BAND = rx(REV, r"It closes on rising flow between ([\d.]+) and ([\d.]+) L/min and opens on falling flow between "
+                  r"([\d.]+) and ([\d.]+) L/min", None)
+TEYU_CONTACT = rx(REV, r"TEYU gives both NO and NC contacts, under (\d+) A and (\d+) V", None)
+assert re.search(r"Ask Boss whether that contact opens when the chiller loses power", REV)
+assert re.search(r"on a spare input of C3's board; until ftctl reads it, read the dump's flow at each power step \(a "
+                 r"spinner, or a timed bucket at the drain\)", REV)
+assert re.search(r"the start checklist reads 3\.5 L/min or more there", REV)
+assert re.search(r"move PR 506's `water` cable's switch from the head's return to the laser's line \(same cable, same "
+                 r"X3:17\)", REV)
+DRY_MIN = rx(REV, r"Procon allows about (\d+) minutes dry")
+POWER_IN = rx(REV, r"POWER IN is a DE-9 \*\*male\*\*: −15 V on ([\d, ]+); GND on ([\d, ]+); \+15 V on ([\d, ]*\d)",
+              None)
+assert re.search(r"The ±15 V midpoint's earth bond isn't stated", REV)
+assert re.search(r"Both rails should come up together, and PR 506 already feeds both from Q2", REV)
+HDR_115 = rx(REV, r"\*\*(8\.55) A \(128\.3 W\) at 115 VAC\*\*")
+HDR_PEAK = rx(REV, r"\*\*(\d+) %, ([\d.]+) times\*\*", None)
+PWR_DROP = rx(REV, r"Use a 9- or 12-core 20 AWG shielded cable, three cores a rail: ([\d.]+) V drop at (\d+) A on a "
+                   r"([\d.]+) m cable", None)
+assert re.search(r"two M12-type receptacles \(photos\); coding and pin count unknown", REV)
+assert re.search(r"the laser has a DA-15 and a BNC, not a DB-25", REV)
+assert re.search(r"PR 506's US232R-10 showed 0 in stock, 34 weeks", REV)
+BUD21 = norm(es.base_file(f"{FTR}/budget-35k/README.md"))
+assert re.search(r"\| 15 \| RTC4 card and its Windows PC \(L5b, C1\): none now", BUD21)
+assert re.search(r"the head waits for a used card to be found and shipped \(about a week\)", BUD21)
+RTC4_LIST = rx(BUD21, r"Dec 11's eBay listing was \$(\d+) \+ \$([\d.]+) shipping", None)
+OPTIPLEX = rx(BUD21, r"OptiPlex 7060 \(Reebelo, \$([\d.]+)")
+NOW21 = rx(BUD21, r"With the pending orders at the plan's prices the now total is \$([\d,]+) \(headroom \$(\d+)\)", None)
+assert re.search(r"CAEDM's PC at \$0", BUD21)
+# PR 556 (pinned) on the bench gate, and the checks it lists that need no RTC4
+GATE556 = rx(XY, r"\*\*The gate, Jan 12\.\*\* The controller has to: 1\. (reproduce the RTC4's frames bit for bit); 2\. "
+                 r"(trace the calibration grid with the guide beam); 3\. (drop the gate on each of the three watchdog "
+                 r"tests)\.", None)
+SIGROK = rx(XY, r"(check frames, parity and SYNC on the logic analyzer with sigrok's decoder)")
+PYREF = rx(XY, r"(tested on the host against the Python reference)")
+WD_TESTS = rx(XY, r"watchdog tests \((pull USB, pull power, stall the firmware)\)")
+RTC4_B = rx(XY, r"A failed controller then needs an RTC4 bought at about \$(\d+) from Shenzhen, plus a PC: about (\d) weeks",
+            None)
+GOTO_MM = rx(PROT, r"a GOTO to \(\+1000, 0\) then \(−1000, 0\) must move the spot by about ±([\d.]+) mm")
+assert "PowerOK, TempOK and the two PosAcks" in PROT
+
 
 # ------------------------------------------------------------------------------------------------------ beats
 BEATS: list[dict] = []
@@ -273,13 +403,17 @@ def F(k, v, tag=None):
     return d
 
 
-def beat(heading, say, visual, facts=(), gap="", min_s=0, prs=(), src=""):
+def beat(heading, say, visual, facts=(), gap="", min_s=0, prs=(), src="", v21=""):
+    """v21: "changed" or "new" for a beat v2.1 changed or added (es.py shows a blue badge in its header)."""
+    assert v21 in ("", "changed", "new"), v21
     b = {"id": f"4.{len(BEATS) + 1:04d}", "section": SECTION[0], "heading": heading,
          "say": " ".join(say.split()), "visual": visual, "facts": list(facts), "gap": gap}
     if prs:
         b["prs"] = sorted(set(prs))
     if min_s:
         b["min_s"] = min_s
+    if v21:
+        b["v21"] = v21
     for f_ in b["facts"]:
         if re.search(r"\d", f_["v"]) and "tag" not in f_:
             print(f"UNTAGGED {b['id']}: {f_}", file=sys.stderr)
@@ -364,10 +498,11 @@ def build():
          title("4 · Wiring and gas", "The cabinet, the scan controller and piston boards, the interlocks, the sensors, "
                "the gas panel, the purge and the once-through argon"))
     beat("Where this stands",
-         f"Nothing here has been bought, wired or powered yet, and no electrician, laser safety officer or EHS reviewer has "
-         f"looked at it. But there is far more than in the first cut: a list of {N_WIRES} wires, every terminal and core, "
-         f"drawings for every plate, and a scan controller board ready to order.",
-         lst("What exists today (2026-12-18)", [
+         f"Nothing here has been wired or powered yet, and no electrician, laser safety officer or EHS reviewer has "
+         f"looked at it. Some of it is bought: on December 18 the lab ordered the five scan controller boards, the heater "
+         f"supply and the limit controller. The two 15 volt supplies for the head were still pending. And there is far "
+         f"more than in the first cut: a list of {N_WIRES} wires, every terminal and core, and drawings for every plate.",
+         lst("What exists today (2026-12-22)", [
              (f"Wire list: {N_WIRES} wires, from, to, size, color, length", "PR 506", "model"),
              ("Terminal strips X1-X5, every multicore's core map", "PR 506", "model"),
              ("Drawings: back panel, glands, gas panel, switch mounts", "PR 506", "model"),
@@ -375,18 +510,22 @@ def build():
              ("Pico 2 XY2-100 firmware, tested on the host", "PR 556", "model"),
              ("Piston and hopper board: schematic, no layout", "PR 554, merged", "model"),
              ("Gas details: flow cap, relief, gauge, decay test", "PR 506", "model"),
-             ("Wired, powered or reviewed", "nothing yet", "gap"),
+             ("Bought Dec 18: 5 scan controller boards, HRP-600-24, CN708", "bought.csv", "source"),
+             ("Pending since Dec 18: 2 × HDR-150-15, C3's input board", "bought.csv", "source"),
          ]),
          [F("Hardware wired", "none yet", "gap"), F("Electrician review", "not yet", "gap"),
-          F("LSO review", "not yet", "gap"), F("EHS review", "not yet", "gap")],
+          F("LSO review", "not yet", "gap"), F("EHS review", "not yet", "gap"),
+          F("Scan boards arrive", f"{A30_IN} (vendor estimate)", "source")],
          gap="Not reviewed yet: electrician, laser safety officer, EHS", min_s=9, prs=[506, 556],
-         src="wiring/README.md (PR 506); control/scan-controller/README.md; control/xy2-100/README.md (PR 556)")
+         src="wiring/README.md (PR 506); control/scan-controller/README.md; control/xy2-100/README.md (PR 556); "
+             "budget-35k/bought.csv (BASE21)", v21="changed")
     beat("What changed since the first cut",
-         "What changed since the first cut: a Pico 2 board now drives the galvo head, and the RTC4 waits as returnable "
-         "insurance. A second board runs the screw piston and the hopper. The drawn opto board was wrong. And the gas panel "
-         "was re-plumbed, with a flow cap, a relief and a gauge.",
-         tbl("Since v1", ["Was (v1)", "Now (v2)"], [
-             ["RTC4 card in a Windows PC drives the head", "Pico 2 scan controller board; RTC4 as fallback"],
+         "What changed since the first cut: a Pico 2 board now drives the galvo head, and no RTC4 was bought: it is a "
+         "fallback, bought only if the board fails its bench gate. A second board runs the screw piston and the hopper. "
+         "The drawn opto board was wrong. The gas panel was re-plumbed, with a flow cap, a relief and a gauge. And the "
+         "laser's inlet takes a C13 cord, rated 15 amps at most.",
+         tbl("Since v1", ["Was (v1)", "Now (v2.1)"], [
+             ["RTC4 card in a Windows PC drives the head", "Pico 2 scan controller board; no RTC4 or PC bought"],
              ["Teensy and a perfboard drive the piston", "piston and hopper board (Pico 2)"],
              ["RS-485 16-input opto board", f"BYU-built {OPTO[0]}-input opto board"],
              ["Q1 20 A, F1 15 A", f"Q1 15 A, F1 20 A (PR 500)"],
@@ -394,10 +533,11 @@ def build():
              ["box relief: a bought valve or bubbler", f"a BYU-built pallet at {g(PAL['R_mbar'])} mbar"],
              ["3-way purge valve", "a tee and a ball valve to a diffuser"],
              ["two cylinders on a header", "one cylinder now; the header waits on EHS"],
-             ["laser on 120 V or 208 V, open", "208 V on a 20 A two-pole breaker (PR 500)"],
+             ["laser on 120 V or 208 V, open", "208 V, two-pole: 15 A, or 20 A if the electrician OKs a C13 cord"],
          ], ["source", "model", "source", "source", "model", "model", "model", "source", "source"], full=True),
          min_s=12, prs=[500, 506, 517],
-         src="V2.md; wiring/README.md §2.2, GAS.md (PR 506); install/power.md (PR 500); gas-monitoring (PR 517)")
+         src="V2.md; wiring/README.md §2.2, GAS.md (PR 506); install/power.md (PR 500); gas-monitoring (PR 517); "
+             "rubber-duck-dec18.md §8, bought.csv (BASE21)", v21="changed")
     beat("Where everything sits",
          "This is FT-1 as modeled. The cabinet hangs at the bench's right end, the gas panel on the wall, the box in the "
          "middle and the scan head on the gantry. Where the PC tower stood, the scan controller's small box now sits.",
@@ -466,7 +606,8 @@ def build():
     beat("The drawn opto board was wrong",
          "A finding from the wiring run: the drawn sixteen channel opto board was an RS-485 Modbus module, but the pin map "
          "gives each input its own Pi pin, and safety inputs shouldn't wait on a polled bus. So FT-1 gets a small BYU-built "
-         "board: three quad optocouplers, and a resistor, diode and LED per channel.",
+         "board: three quad optocouplers, and a resistor, diode and LED per channel. But the base still ordered that "
+         "Modbus module on December 18, not yet confirmed, so the two disagree until one wins.",
          lst("U10, the BYU-built opto board (PR 506 §2.2)", [
              ("Parts: three Lite-On LTV-847, 4 channels each", "12 ch", "source"),
              ("Per channel: 4.7 kΩ 0.5 W, a 1N4148, an LED", "", "source"),
@@ -477,8 +618,11 @@ def build():
              ("Checked on the bench first", "BENCH-TESTS §3", "source"),
          ]),
          [F("Was", "RS-485 Modbus 16-input board", "source"), F("Why", "safety inputs off a polled bus"),
-          F("Cost", f"${OPTO[2]}", "estimate"), F("Upgrade", "Phoenix PLC-OSC, later (W34)", "source")],
-         min_s=8, prs=[506], src="wiring/README.md §2.2; BENCH-TESTS.md §3 (PR 506)")
+          F("Cost", f"${OPTO[2]}", "estimate"), F("Upgrade", "Phoenix PLC-OSC, later (W34)", "source"),
+          F("C3, Dec 18 order", f"24DIA16 + USB-RS485, about ${BC3['paid_usd']}: pending", "source")],
+         gap="Base and PR 506 disagree: C3's RS-485 input board was ordered Dec 18; PR 506 builds U10 instead",
+         min_s=8, prs=[506], src="wiring/README.md §2.2; BENCH-TESTS.md §3 (PR 506); bought.csv C3 (BASE21)",
+         v21="changed")
     beat("Rails C and D",
          f"Rail C switches the heaters: K1, K2, the two solid state relays, then F1, the heater fuse, in its new place before "
          f"the field terminals, which move {X3_MOVE} millimeters to make room. Rail D holds mains, earth, DC distribution "
@@ -535,14 +679,20 @@ def build():
          [F("Tool", "four-wire milliohm meter"), F("Pass if", "≤ 0.1 Ω each bond", "estimate"),
           F("Rule", "EN 60204-1 9.4.3", "source")], min_s=8, prs=[506], src="wiring/README.md §2.1, §3.4 (PR 506)")
     beat("Mains cord and the main breaker",
-         "The cabinet's cord is now 12 gauge, cut from the laser's, with a 15 amp plug. Plug the cabinet into one "
-         "receptacle, and the PC and stage supply, when they come, into another. The emergency stop doesn't cut mains: it "
-         "opens the laser's loops and the heater contactor.",
-         clip(3, 408.1, 433.7, 2.0),
-         [F("Cord", "12/3 SJOOW (PR 500)", "source"), F("Plug", "NEMA 5-15P", "source"), F("Gland", "M20", "source"),
-          F("Q1", "2-pole 15 A", "source"), F("Peak, held", "14.0 A, 10.8 A on circuit B", "model")],
+         "The cabinet's cord is 12 gauge SJOOW with a 15 amp plug. The laser no longer shares that cable: its inlet "
+         "takes a molded C13 cord, so the reel is the cabinet's alone. Plug the cabinet into one receptacle, and the "
+         "stage supply into another. The emergency stop doesn't cut mains: it opens the laser's loops and the heater "
+         "contactor.",
+         # v2's segment (408.1-433.7) showed the RTC4's plugs and a DB-25 laser cable; v2.1 shows v4's mains gland
+         # and cord instead (S1 steps "Cabinet gland M20, mains" and "Mains cord into the cabinet", v4 timeline.json)
+         clip(3, 86.8, 94.4, 1.0, caption="v4's animation (v1 parts): the cord is 12/3 SJOOW now, not 14 AWG; "
+                                          "no PC is bought"),
+         [F("Cord", "12/3 SJOOW (PR 500), the cabinet's only", "source"), F("Plug", "NEMA 5-15P", "source"),
+          F("Gland", "M20", "source"), F("Q1", "2-pole 15 A", "source"),
+          F("Peak, held", "14.0 A, 10.8 A on circuit B", "model"),
+          F("The laser's cord", "a molded C13 (part five)", "source")],
          gap="Open with Facilities: which CB 154 circuit carries B (chapter 5)", prs=[500],
-         src="install/power.md short answer (PR 500)")
+         src="install/power.md short answer (PR 500); jan4.csv L1 (PR 500 A494-7) note (BASE21)", v21="changed")
     # ---- field cables
     sec("Field cables")
     reel_rows = [[r[0], r[1][:34], r[2][:30], r[3], r[4], r[5]] for r in REELS]
@@ -555,12 +705,15 @@ def build():
          min_s=10, prs=[506], src="wiring/README.md §3.1 (PR 506)")
     beat("The field cables, each with its gland",
          "Every field cable now has a route, a length and a gland: the oxygen instruments, four valve cords, the laser's "
-         "status cable, the scan controller's two, the water flow switch and two more thermocouples. The scope's leads and "
-         "the serial link stay outside the cabinet.",
+         "status cable, the scan controller's two, the water flow switch and two more thermocouples. Since the review, "
+         "that flow switch sits on the laser's water line, not the head's return. The scope's leads and the serial link "
+         "stay outside the cabinet.",
          rimg(f"{FTR}/img/electrical/cables.png", "cable routes, cad/out/electrical.md (as drawn before PR 506)"),
          [F("Field cables", f"{len(FC)} rows", "model"), F("Rule", "(route + inside) × 1.05 + 300 mm", "source"),
-          F("Off-cabinet", "scope × 6, serial link", "model"), F("v1 gap", "answered by PR 506", "source")],
-         prs=[506], src="wiring/out/field-cables.csv, off-cabinet-cables.csv (PR 506)")
+          F("Off-cabinet", "scope × 6, serial link", "model"), F("v1 gap", "answered by PR 506", "source"),
+          F("The water cable", "its switch moves to the laser's line, X3:17", "source")],
+         prs=[506], src="wiring/out/field-cables.csv, off-cabinet-cables.csv (PR 506); rubber-duck-dec18.md §5 (BASE21)",
+         v21="changed")
     beat("Shields: one end only",
          "Every shield lands at the cabinet end only, on the shield bar, bonded to earth, through its gland. At the "
          "far end it's cut back and left unconnected. Signal cables run in their own duct, apart from mains and the "
@@ -586,22 +739,26 @@ def build():
           F("Head", "XY2-100 over RS-422", "source"), F("Laser", "gate + 0-10 V, isolated", "source"),
           F("Built or measured", "nothing yet", "gap"), F("Replaces", "the RTC4 and a Windows PC", "source")],
          src="control/scan-controller/README.md (PR 555)")
-    beat("Five boards from JLCPCB",
-         f"It's ready to order. Five bare boards from JLCPCB are ${SC_BARE}. Five assembled and delivered come to about "
-         f"${SC_DELIV[0]}, about ${SC_DELIV[1]} a board, in roughly {SC_LEAD} working days.",
-         rimg(f"{SCK}/kicad/out/jlc_live_pcba_2026-12-17.png", "JLC's live quote page, 2026-12-17 (source)"),
-         [F("5 bare boards", f"${SC_BARE}", "source"), F("5 assembled, delivered", f"${SC_DELIV[0]}", "estimate"),
-          F("A board", f"about ${SC_DELIV[1]}", "estimate"), F("Lead time", f"{SC_LEAD} working days", "estimate"),
-          F("Stackup", "JLC04161H-7628, 1.6 mm", "source")],
-         src="control/scan-controller/README.md (PR 555)")
+    beat("Five boards from JLCPCB, bought Dec 18",
+         f"Five were bought on December 18: rev A, assembled on the top side, with placement confirmation on. With "
+         f"shipping, duties and fees they came to about ${BA30['paid_usd']}, and they're due {spoken_date(A30_IN)}, "
+         f"in time for the board's bench gate on January 12. A custom build can't be returned.",
+         rimg(f"{SCK}/kicad/out/jlc_live_pcba_2026-12-17.png", "JLC's live quote page, 2026-12-17; ordered Dec 18"),
+         [F("Bought", f"{jday(BA30['bought'])}, 5 assembled, rev A", "source"),
+          F("Paid", f"about ${BA30['paid_usd']}: ${A30_SPLIT[0]} boards, ${A30_SPLIT[1]} DDP", "source"),
+          F("Arrives", f"{A30_IN} (vendor estimate)", "source"), F("Needed by", "Jan 12, the bench gate", "source"),
+          F("Returns", "none: a custom build", "source"), F("Stackup", "JLC04161H-7628, 1.6 mm", "source")],
+         src="control/scan-controller/README.md (PR 555); budget-35k/bought.csv A30 (BASE21)", v21="changed")
     beat("The head side: RS-422 to the hurrySCAN",
          f"The head side is isolated from the logic. {SC_XCVR} RS-422 transceivers with surge diodes drive the clock, "
-         f"sync and three data channels down a 25 pin cable to the head. The pinout is the same as the RTC4's head "
-         f"connector, so one cable fits either controller.",
+         f"sync and three data channels down a 25 pin cable to the head. The board's socket and the head's are both "
+         f"female, so the cable is male at both ends. The pinout is the same as the RTC4's head connector.",
          rimg(f"{SCK}/kicad/renders/block-head.png", "kicad/renders/block-head (model)"),
          [F("Transceivers", f"{SC_XCVR} × SP3485 + TVS", "source"), F("Connector J2", "DB-25 female, shell to chassis", "source"),
-          F("Cable", f"{CABLES[0]} m to the head", "model"), F("Same cable", "fits the RTC4 too", "source")],
-         prs=[556], src="scan-controller/README.md, design/spec.md; xy2-100/README.md (PR 556)")
+          F("Head's DIGITAL IN", "DB-25 female", "source"), F("Cable", f"DB-25 male to male, {CABLES[0]} m", "source"),
+          F("Pairs", XY_PAIRS, "source")],
+         prs=[556], src="scan-controller/README.md, design/spec.md; xy2-100/README.md (PR 556); jan4.csv L7 (BASE21)",
+         v21="changed")
     beat("The XY2-100 frame",
          f"The protocol is old and simple: a {XY_FRAME[0]} megahertz clock and {XY_FRAME[1]} bit frames at {XY_FRAME[2]} "
          f"kilohertz, three control bits, sixteen data bits and a parity bit. On the Pico 2, one PIO state machine makes the "
@@ -623,6 +780,21 @@ def build():
          [F("Eye at 5 m, worst", f"{EYE5[0]} V, {EYE5[1]} ns", "model"), F("Margin", f"{SC_EYE[0]}× threshold", "model"),
           F("Cable", f"{CABLES[0]} m", "model"), F("Measured", "not yet", "gap")],
          src="scan-controller/sim/spice/README.md (PR 555)")
+    beat("The head's two cables, as the review fixed them",
+         f"The review found both of the head's cables under-specified. The XY2-100 cable is five twisted pairs under foil "
+         f"and braid, male at both ends, with no ground pin. The power cable can't be "
+         f"three 16 gauge cores, which won't go into a D-sub cup: it's a twelve core 20 gauge shielded cable, three cores "
+         f"to a rail, about {PWR_DROP[0]} volts of drop at {PWR_DROP[1]} amps. The two 15 volt supplies get a reversed "
+         f"diode across each output, and both come up from one switch.",
+         img("v21-head-cables.png"),
+         [F("XY2-100 cable", "5 pairs 24 AWG, foil + braid, DB-25 M-M", "source"),
+          F("Power cable", "12 × 20 AWG shielded, 3 cores a rail", "source"),
+          F("Drop at 6 A, 2.4 m", f"{PWR_DROP[0]} V", "model"),
+          F("At the head's 6 A peak", f"{HDR_PEAK[0]} % of the pair's 8.4 A at its 15.3 V set point", "model"),
+          F("Diodes", "2 × 15 A Schottky, about $1 each", "estimate"),
+          F("Midpoint's earth bond", "not stated", "gap")],
+         gap="Not stated: the ±15 V midpoint's earth bond (decide in PR 506 before the head's cable is made)",
+         prs=[506], src="rubber-duck-dec18.md §8; jan4.csv L6, L7 (BASE21); wiring/README.md (PR 506)", v21="new")
     beat("The laser side: gate and power",
          f"The laser side is isolated too. A four pin plug carries the gate, 12 volts through 100 ohms, and the power "
          f"setting, 0 to 10 volts from a 16 bit DAC. On a reset, the simulation clamps the power input to {SC_CLAMP} "
@@ -723,31 +895,49 @@ def build():
          [F("Worst net, in the box", f"≥ {SC_NOISE} dB", "model"), F("Others", "≥ 55 dB", "model"),
           F("Cable", "braid bonded 360°", "source"), F("Measured", "not yet", "gap")],
          src="scan-controller/sim/fields/README.md (PR 555)")
-    beat("The RTC4: returnable insurance",
-         "The RTC4 card stays on the now list as insurance, returnable in its 30 day window. If it's needed, it goes in a "
-         "borrowed Windows PC, the same 25 pin cable moves to the card, and two later cables come back: K3 to the card's "
-         "hardware stop, and the PC's link to the Pi.",
-         rimg(f"{FTR}/img/electrical/pc.png", "the PC and its RTC4 as drawn (the fallback)"),
-         [F("Card", "RTC4, PCIe, full height", "source"), F("Head cable", "the same DB-25", "source"),
-          F("K3 to /STOP", "W36, later", "estimate"), F("PC link", "W31, later", "source"),
-          F("A PC", "CAEDM's at $0, or about $415", "estimate")],
-         prs=[506, 556, 561], src="wiring/README.md §3.8 (PR 506); xy2-100/README.md (PR 556); CTL-35 (PR 561)")
-    beat("The Jan 12 bench gate",
-         f"On January 12 the board must reproduce the RTC4's frames bit for bit, trace the calibration grid with the guide "
-         f"beam, and drop the gate on all three watchdog tests. If it passes, the RTC4 is the spare. If not, the RTC4 goes "
-         f"into a PC, which still keeps first coupons at about {XY_COUPONS.replace('-', ' to ')}.",
-         lst("The gate, Jan 12 (open PR 556)", [
-             ("1. Reproduce the RTC4's frames bit for bit", "", "source"),
-             ("2. Trace the calibration grid with the guide beam", "", "source"),
-             ("3. Drop the gate on each of the three watchdog tests", "", "source"),
-             ("Pass: the board runs S2 and the coupons", "RTC4 the spare", "source"),
-             ("Fail: the RTC4 into a Windows PC", "", "source"),
-             ("First coupons either way", f"about {XY_COUPONS}", "estimate"),
-             ("PR 561's audit: the gate itself", AUD["CTL-35"]["check_status"], "gap"),
+    beat("The RTC4: a fallback, not bought",
+         f"No RTC4 card and no Windows PC were bought on December 18, so the scan controller board is the only thing "
+         f"that can drive the head. If the board misses its January 12 bench gate, a used RTC4 is found then, about a "
+         f"week to find and ship, and it goes in CAEDM's PC or a refurbished OptiPlex at about ${float(OPTIPLEX):.0f}. "
+         f"The same 25 pin cable moves to the card, and two later cables come back: K3 to the card's hardware stop, and "
+         f"the PC's link to the Pi.",
+         rimg(f"{FTR}/img/electrical/pc.png", "the PC and its RTC4 as drawn: neither is bought (the fallback)"),
+         [F("Bought Dec 18", "no RTC4, no PC", "source"),
+          F("If Jan 12 is missed", "a used RTC4, about a week to find and ship", "source"),
+          F("Dec 11's listing", f"${RTC4_LIST[0]} + ${RTC4_LIST[1]} shipping", "source"),
+          F("A PC", f"CAEDM's at $0, or an OptiPlex ${OPTIPLEX}", "source"),
+          F("PR 556, option b", f"about ${RTC4_B[0]} from Shenzhen + a PC: {RTC4_B[1]} weeks", "source"),
+          F("Head cable", "the same DB-25", "source")],
+         gap="Only the board can drive the head: no RTC4 or PC was bought (review §8; budget-35k row 15)",
+         prs=[506, 556, 561], src="budget-35k/bought.csv, budget-35k/README.md row 15, rubber-duck-dec18.md §8 "
+                                  "(BASE21); wiring/README.md §3.8 (PR 506); xy2-100/README.md §7 (PR 556)",
+         v21="changed")
+    beat("The Jan 12 bench gate, with no RTC4 to compare",
+         f"Pull request 556 wrote the gate around the RTC4: reproduce its frames bit for bit. With no RTC4 there are no "
+         f"reference frames, so the frames, parity and sync are checked on the logic analyzer with sigrok's decoder, "
+         f"against the firmware's own Python reference. A jump to plus and minus 1000 must move the guide spot about "
+         f"{GOTO_MM} millimeters each way, the head's status bits are read, the calibration grid is traced, and the gate "
+         f"drops on each of the three watchdog tests. Then the head is driven from the board on a bench lash-up by "
+         f"{spoken_date(LASHUP)}, inside its return window.",
+         lst("The gate, Jan 12, without RTC4 frames", [
+             (f"PR 556's step 1: {GATE556[0]}", "no RTC4: can't be run", "gap"),
+             ("Frames, parity, SYNC: logic analyzer, sigrok's decoder", "PR 556 §7", "source"),
+             ("... compared with the firmware's Python reference", "in place of the RTC4", "estimate"),
+             (f"GOTO (+1000, 0), then (−1000, 0): the spot moves ±{GOTO_MM} mm", "PROTOCOL §6", "source"),
+             ("STATUS bits read: PowerOK, TempOK, the PosAcks", "PROTOCOL §6", "source"),
+             ("Trace the calibration grid with the guide beam", "PR 556 §7", "source"),
+             ("Watchdog: the gate drops on USB out, power out, a stall", "PR 556 §7", "source"),
+             ("Then drive the head from the board on a bench lash-up", f"by {LASHUP}", "source"),
+             ("The head's eBay return window closes", HEAD_WIN, "model"),
          ]),
-         [F("Rank in the audit", "33 of 84", "source"), F("Budget headroom", f"${SC_BUDGET[1]}", "source")],
-         gap="Unverified until Jan 12: the board's bench gate (PR 561, CTL-35)", min_s=9, prs=[556, 561],
-         src="xy2-100/README.md (PR 556); assumptions.csv CTL-35 (PR 561)")
+         [F("Float to S1's checks", f"{GATE_FLOAT} working days (to Thu Jan 21)", "model"),
+          F("If it misses", "a used RTC4, about a week", "source"),
+          F("Rank in the audit", "33 of 84", "source"),
+          F("PR 561's audit (CTL-35)", AUD["CTL-35"]["check_status"], "gap")],
+         gap="Unverified until Jan 12: the board's bench gate, now with no RTC4 to compare (PR 561, CTL-35)",
+         min_s=12, prs=[556, 561],
+         src="xy2-100/README.md §7, PROTOCOL.md §6 (PR 556); assumptions.csv CTL-35 (PR 561); "
+             "rubber-duck-dec18.md §1, §8 (BASE21)", v21="changed")
 
     # ============================================================================================ piston and hopper
     sec("Piston and hopper board")
@@ -957,21 +1147,44 @@ def build():
     beat("Laser status, remote key and START",
          "One shielded twelve core cable carries the laser's status, ready, supply active and emission, to the inputs and "
          "lamps, plus the remote key and the remote start. Four cores are spare. The laser's end stays open until its manual "
-         "arrives.",
-         tbl("laser_status, cores (PR 506)", ["Core", "Cabinet end", "Signal"],
+         "arrives. Its serial port, which turns the guide beam on, needs a U S B to R S 232 set that no list had.",
+         tbl("laser_status, cores (PR 506)", ["#", "Cabinet end", "Signal"],
              [[r["core"], r["cabinet_end"][:30], r["signal"][:34]] for r in ls], ["model"] * len(ls)),
          [F("Cable", "12 × 20 AWG, shielded, M20", "source"), F("Laser end", "the generic 24-pin YLR map, a guide", "estimate"),
-          F("Serial", "FTDI US232R + DB9, 57,600 8N1", "estimate")],
+          F("Serial", "57,600 8N1 (PR 506)", "estimate"),
+          F("USB-RS232 set", f"FTDI adapter, extension, null modem: ${RS232_RANGE}", "estimate"),
+          F("PR 506's US232R-10", "0 in stock, 34 weeks", "source")],
          gap="Open on arrival: the 2015 laser's connector, pins and interlock wiring", min_s=9, prs=[506],
-         src="wiring/out/core-maps.csv; README.md §3.3 (PR 506)")
+         src="wiring/out/core-maps.csv; README.md §3.3 (PR 506); rubber-duck-dec18.md §8, jan4.csv L1/C2 (BASE21)",
+         v21="changed")
     beat("The interlock cable to the laser",
          "The safety relay's two outputs reach the laser's interlock socket on a four core shielded cable: 13 to 14 "
          "is loop one, 23 to 24 is loop two. These loops run on the laser's own 24 volts, which is why they are "
-         "orange, and live even with the cabinet off.",
+         "orange, and live even with the cabinet off. The listing's photos show the interlock and reset sockets as M12 "
+         "type receptacles, but not their coding or pin count, so the mating plugs are bought after the unboxing. "
+         "Never jumper the loops.",
          clip(4, 272.9, 275.0, 1.0),
          [F("Cable", "4 × 0.5 mm² + shield, M16", "source"), F("Loop 1", "G9SE 13-14", "source"),
-          F("Loop 2", "G9SE 23-24", "source"), F("Color", "orange: the laser's own 24 V", "source")],
-         prs=[506], src="wiring/out/field-cables.csv; README.md §1 (PR 506)")
+          F("Loop 2", "G9SE 23-24", "source"), F("Color", "orange: the laser's own 24 V", "source"),
+          F("INTERLOCK, RESET", "M12-type: coding and pins unknown", "gap"),
+          F("Two mates", f"${M12_RANGE} each, after the photos", "estimate")],
+         gap="Open on arrival: the INTERLOCK and RESET M12 receptacles' coding and pin count (review §8)",
+         prs=[506], src="wiring/out/field-cables.csv; README.md §1 (PR 506); rubber-duck-dec18.md §8, jan4.csv L1 "
+                        "(BASE21)", v21="changed")
+    beat("The laser's rear panel: what plugs in",
+         f"Here is everything that plugs into the laser's rear panel, as the review lists it. Mains comes in on an I E C "
+         f"C14 inlet. The serial port takes the U S B set. The analog and modulation inputs take a lead from the scan "
+         f"controller's gate and power plug: the laser has a 15 pin D-sub and a B N C, not the 25 pin plug the RTC4 era "
+         f"assumed. The interlock and reset sockets wait on their coding. Read all of it the working day after the laser "
+         f"lands.",
+         img("v21-laser-panel.png"),
+         [F("Mains", "IEC C14: a C13 cord, 15 A max", "source"),
+          F("RS-232", f"DE-9, gender unknown: USB set ${RS232_RANGE}", "estimate"),
+          F("Gate and 0-10 V", f"DA-15 + BNC lead, ${DA15_RANGE}", "estimate"),
+          F("INTERLOCK, RESET", "M12-type, coding unknown", "gap"),
+          F("Read on arrival", "rear-panel photos, Dec 29 - Jan 5", "source")],
+         gap="Open on arrival: the laser's RS-232 gender and the M12 receptacles' coding",
+         prs=[506], src="rubber-duck-dec18.md §8 (What to do 2-4), jan4.csv L1, L1/C2, L7 (BASE21)", v21="new")
     beat("Thermocouples on the window and tube",
          "Type K thermocouples sit next to the temperature switches, on the window ring and the beam tube, and run "
          "to the Pi's thermocouple board. The wiring run adds two more: the box air, and the stage body.",
@@ -1019,49 +1232,66 @@ def build():
           F("Module end", "Powerpole + mini type K (PR 562)", "source")], prs=[506, 562],
          src="wiring/out/field-cables.csv (PR 506); build-modules README (PR 562)")
     beat("The laser's 208 volt circuit",
-         f"The laser gets its own circuit: 208 volts, single phase, on a 20 amp two pole breaker that Facilities is "
-         f"adding, with a lockable disconnect near the machine. 220 or 240 would need a transformer, so 208 is the "
-         f"design voltage. Facilities' estimate is about {say_usd(float(FAC_COST.replace(',', '')))} and a day, "
-         f"outside the hardware cap.",
+         f"The laser gets its own circuit: 208 volts, single phase, on a two pole breaker that Facilities is adding, "
+         f"with a lockable disconnect near the machine. 220 or 240 would need a transformer, so 208 is the design "
+         f"voltage. Facilities' estimate is about {say_usd(float(FAC_COST.replace(',', '')))} and a day, outside the "
+         f"hardware cap, but it has no date yet. This one-line still shows 20 amps; the laser's cord now asks for 15.",
          img("pr500-power.png", full=True),
-         [], prs=[500], src="install/power.md §2a; control/diagrams/power-single-line (PR 500)")
-    beat("The laser's cord and its plug",
-         f"On the machine side, the laser takes a 12 gauge cord with a locking L6-20 plug, so the 20 amp breaker protects "
-         f"it. It draws {LASER_A[0]} amps typical. On 208 volts the second leg lands on the neutral terminal, so both are "
-         f"live: switch off at the two pole disconnect, never at the laser alone.",
-         lst("Circuit A, the machine side (PR 500)", [
+         [], gap="Open with Facilities: the 208 V circuit's date, and a 15 A or 20 A breaker (the C13 cord)",
+         prs=[500], src="install/power.md §2a; control/diagrams/power-single-line (PR 500); rubber-duck-dec18.md §1, "
+                        "§8 (BASE21)", v21="changed")
+    beat("The laser's cord: a C13, rated 15 A",
+         f"The laser has an I E C C14 inlet, so its cord ends in a C13, and a C13 cord is rated 15 amps at most. Pull "
+         f"request 500's 12 gauge cord with a locking 20 amp plug can't be made up with a C13, so that plug may go "
+         f"unused. So ask Facilities for a 15 amp two pole breaker and a locking 15 amp receptacle, which the laser's 10 "
+         f"amp label and IPG's 20 amp limit both allow, or get the electrician's written OK for a listed 15 amp cord set "
+         f"on the planned 20 amp breaker. Buy the cord on the card the day Facilities names the receptacle. On 208 volts "
+         f"the second leg lands on the neutral terminal, so both are live: read IPG's manual before first power.",
+         lst("Circuit A, the machine side (review §8; PR 500)", [
+             ("The laser's inlet: IEC C14", "listing photos", "source"),
+             ("So a C13 cord: L-com PPA00017-6FT, 14 AWG", f"15 A 250 V, ${CORD_USD}", "source"),
+             ("PR 500's 12/3 SJOOW + L6-20P: no C13 takes 12 AWG", f"${PLUG_USD20:.0f} plug may go unused", "source"),
+             ("Ask Facilities: 15 A two-pole breaker + L6-15R", "label 10 A; IPG ≤ 20 A", "source"),
+             ("Or the electrician's written OK: 15 A cord set on 20 A", "", "source"),
+             ("Buy the cord on the card when Facilities names it", "an L6-15P or L6-20P end", "source"),
              ("Laser's current at 208 V", f"{LASER_A[0]} A typical, {LASER_A[1]} A max", "model"),
-             ("Breaker: 20 A two-pole", "125 % of the 10 A label", "source"),
-             ("Cord: 12/3 SJOOW, about 3 m", "carries 25 A", "source"),
-             ("Plug: L6-20P; receptacle L6-20R", "Facilities picks", "source"),
-             ("Second leg on N: both terminals live", "", "source"),
-             ("Off and lockout at the two-pole disconnect", "S26 padlocks", "source"),
-             ("Voltage at the laser", f"{LASER_V} V", "model"),
+             ("Second leg on N: both terminals live; label 1/N/PE", "", "source"),
+             ("Read IPG's manual before first power", "both lines fused, switched?", "source"),
          ]),
-         [F("Laser minimum", "200 V; 208 V is 4 % over", "source"), F("Measure", "at commissioning, unloaded and full", "source"),
-          F("Base io-list", "15 A breaker (older)", "source")],
-         gap="Base and PR 500 disagree: a 15 A or 20 A two-pole breaker (the newer PR 500 says 20 A)", min_s=9,
-         prs=[500, 561], src="install/power.md §2a (PR 500); THM-15 (PR 561); control/io-list.csv")
+         [F("Receptacle and breaker", "Facilities' answer: not yet", "gap"),
+          F("Off and lockout", "at the two-pole disconnect, S26 padlocks", "source"),
+          F("Voltage at the laser", f"{LASER_V} V", "model"),
+          F("Laser minimum", "200 V; 208 V is 4 % over", "source")],
+         gap="Open with Facilities: a 15 A two-pole + L6-15R, or the electrician's OK for a 15 A cord on 20 A",
+         min_s=12, prs=[500, 561],
+         src="rubber-duck-dec18.md §8; jan4.csv L1 (new), L1 (PR 500 A494-7) (BASE21); install/power.md §2a (PR 500); "
+             "THM-15 (PR 561)", v21="changed")
 
     # ============================================================================================ sensors
     sec("Sensors")
     beat("Sensors",
-         "Part six: the sensors. Oxygen in the box and in the room, the box's pressure, and the thermocouples.",
-         title("Sensors", "Trace and room oxygen, box pressure, thermocouples; what's now and what's later"))
+         "Part six: the sensors. Oxygen in the box and in the room, the box's pressure, the thermocouples, and the "
+         "cooling water's flow switches.",
+         title("Sensors", "Trace and room oxygen, box pressure, thermocouples, the cooling string; what's now and "
+               "what's later"), v21="changed")
     io5, io6, io7 = IOL["G-05"], IOL["G-06"], IOL["G-07"]
     beat("Oxygen: three instruments, two now",
-         "Two oxygen instruments are bought now. The trace analyzer reads the box in parts per million on a current "
-         "loop, and its alarm contact goes to the scan controller as O2_OK. The room monitor reads percent, and its "
-         "alarm relay drops K4. A third, a percent sensor on the exhaust, is later.",
-         tbl("Oxygen instruments (io-list; PR 506 §3.5)", ["Tag", "Instrument", "Signal", "Phase"], [
-             ["G-05", "Alpha Omega Series 3000, trace", "4-20 mA on MCC 128 CH0; alarm to X4:27", "now"],
-             ["G-07", "Macurco OX-6, the room", "4-20 mA on CH2; relay NC in K4's coil", "now"],
-             ["G-06", "Macurco OX-6, the exhaust", "4-20 mA on CH1", "later"],
+         f"Two oxygen instruments are in the now plan. The trace analyzer, bought used on December 18 and due "
+         f"{spoken_date(G5_IN)}, reads the box in parts per million on a current loop, and its alarm contact "
+         f"goes to the scan controller as O 2 OK. The room monitor, on the January 4 list, reads percent, and its alarm "
+         f"relay drops K4. A third, a percent sensor on the exhaust, is later.",
+         tbl("Oxygen instruments (io-list; PR 506 §3.5)", ["Tag: instrument", "Signal", "Phase"], [
+             ["G-05: Alpha Omega Series 3000, trace", "4-20 mA on MCC 128 CH0; alarm to X4:27", "now"],
+             ["G-07: Macurco OX-6, the room", "4-20 mA on CH2; relay NC in K4's coil", "now"],
+             ["G-06: Macurco OX-6, the exhaust", "4-20 mA on CH1", "later"],
          ], ["source", "source", "source"]),
          [F("Trace range", "0-10,000 ppm", "source"), F("Room alarm", "19.5 % O₂", "source"),
-          F("Cables", "12-core shielded, M20", "model")],
+          F("Cables", "12-core shielded, M20", "model"),
+          F("AO3000", f"bought Dec 18, used, about ${BG5['paid_usd']}; due {G5_IN}", "source"),
+          F("OX-6", f"Jan 4 list, ${float(J_OX6['price_each_usd']):.2f}", "source")],
          gap="Open on arrival: the AO3000's alarm setting", min_s=8, prs=[506],
-         src="control/io-list.csv G-05..G-07; wiring/README.md §3.5 (PR 506)")
+         src="control/io-list.csv G-05..G-07; wiring/README.md §3.5 (PR 506); bought.csv G5, jan4.csv S4 (BASE21)",
+         v21="changed")
     g24 = AUD["GAS-24"]
     beat("The trace analyzer's range",
          "The audit flags the trace analyzer. It reads 0 to 10,000 parts per million to within 100, while a layer starts "
@@ -1101,6 +1331,37 @@ def build():
          ], ["source", "estimate", "source", "source", "source"]),
          [F("All of it", f"about ${GMON_ALL}", "estimate"), F("Phase", "later, under the cap", "source")],
          min_s=9, prs=[517], src="gas-monitoring/README.md parts table (PR 517)")
+    beat("The cooling string: WATER_OK, on the laser's line",
+         f"The review's loop changed the cooling string. The chiller's alarm contact, closed while it runs without an "
+         f"alarm, is in series with a half gallon a minute flow switch, which now sits in the laser's line after the "
+         f"head's tee, not in the head's return. It's the same cable to the same terminal, 17 on X3. The booster's power "
+         f"relay takes its control input from that loop, between the two, so a low tank or a pump fault stops the "
+         f"booster before it runs dry.",
+         img("v21-cooling-string.png"),
+         [F("Flow switch", f"Gems FS-380 168433, 0.5 gpm, ${FS_USD}", "source"),
+          F("Closes; opens", f"{FS_BAND[0]}-{FS_BAND[1]} L/min rising; {FS_BAND[2]}-{FS_BAND[3]} falling", "model"),
+          F("Chiller's alarm", f"NO and NC, < {TEYU_CONTACT[0]} A, < {TEYU_CONTACT[1]} V (TEYU)", "source"),
+          F("Booster relay", f"Digital Loggers IoT relay, ${DLR_USD}; motor {MOTOR_A} A", "source"),
+          F("Booster dry", f"about {DRY_MIN} min allowed (Procon)", "source"),
+          F("Power lost", "does the alarm contact open? Ask Boss", "gap")],
+         gap="Not bought: the chiller (Boss Laser's answer); does its alarm contact open when it loses power?",
+         prs=[506], src="rubber-duck-dec18.md §5 (interlock and gauges; What to do 7); jan4.csv A40, Digital Loggers, "
+                        "A37 (BASE21); wiring/README.md §3.9, out/core-maps.csv water (PR 506)", v21="new")
+    beat("The dump's flow switch: on the tap line",
+         f"The beam dump now runs on tap water to the drain, apart from the chiller, so the laser's switch says nothing "
+         f"about it. L11's flow switch moves to the dump's tap line, set at about {L11_SET} liters a minute, because the "
+         f"Kentek wants {KENTEK_LPM[0]} or more above {KENTEK_LPM[1]} watts. It lands on a spare input of the "
+         f"16-input board, for S2's mode in ftctl. Until ftctl reads it, read the dump's flow at each power step, with a "
+         f"spinner or a timed bucket at the drain. And the start checklist reads the laser's own flow on its rotameter: "
+         f"3.5 liters a minute or more.",
+         img("v21-cooling-string.png"),
+         [F("L11 switch", f"about {L11_SET} L/min, about ${float(J_L11['price_each_usd']):.0f}", "estimate"),
+          F("Kentek, above 200 W", f"≥ {KENTEK_LPM[0]} L/min", "source"),
+          F("Input", "a spare on C3's 16-input board", "source"),
+          F("ftctl's S2 mode", "doesn't read it yet", "gap"),
+          F("Laser's rotameter", f"≥ 3.5 L/min at start ({METER_RANGE.split(' (')[1].rstrip(')')} meter)", "source")],
+         gap="Not written: ftctl reading the dump's flow switch (until then, read the flow at each power step)",
+         prs=[], src="rubber-duck-dec18.md §5, §6 rows 6 and 10; jan4.csv L11, the flowmeter (BASE21)", v21="new")
     # ============================================================================================ gas
     sec("Gas")
     beat("Gas",
@@ -1319,34 +1580,40 @@ def build():
     beat("Each PR ran the budget on its own branch",
          f"A finding for the reviewers: each open pull request re-ran the $35,000 budget on its own branch, so their headroom "
          f"figures don't add up. The wiring run leaves ${CAP506[1]} under the cap, the merged base ${SC_BUDGET[1]}, and the "
-         f"build-module PR $971. Merged, they need one more pass.",
+         f"build-module PR $971. Since then the base has recorded the December 18 buys, with ${NOW21[1]} left before "
+         f"the review's additions. Merged, they need one more pass.",
          tbl("The cap, by branch", ["Branch", "Now", "Under the cap"], [
+             ["base after the Dec 18 buys (Dec 19)", f"${NOW21[0]}", f"${NOW21[1]}"],
              ["base (PRs 554, 555 merged)", f"${SC_BUDGET[0]}", f"${SC_BUDGET[1]}"],
              ["PR 506, wiring and gas", f"${CAP506[0]}", f"${CAP506[1]}"],
              ["PR 562, build modules", "$34,029", "$971"],
              ["PR 554's own run (merged)", f"${PHB_BUDGET}", "$106"],
              ["PR 506's lines alone", f"${NOW506} now", f"${LATER506} later"],
-         ], ["source", "source", "source", "source", "source"]),
+         ], ["source", "source", "source", "source", "source", "source"]),
          [F("Cap", "$35,000", "source"), F("Fix", "one merged budget run", "estimate")],
-         gap="Open PRs disagree: each re-ran the budget on its own branch", min_s=9, prs=[506, 562],
-         src="budget-35k/README.md; wiring/README.md §5 (PR 506); V2.md (PR 562); custom-pcbs README (PR 554)")
+         gap="Open PRs disagree: each re-ran the budget on its own branch", min_s=10, prs=[506, 562],
+         src="budget-35k/README.md (BASE21 for the first row); wiring/README.md §5 (PR 506); V2.md (PR 562); "
+             "custom-pcbs README (PR 554)", v21="changed")
     beat("What's still open",
-         "Here is what's still open in this chapter. Most waits for a part to arrive: the laser's manual, the "
-         "analyzer, the chiller. The rest are decisions for a reviewer.",
+         "Here is what's still open in this chapter. Most waits for a part or an answer: the laser's rear panel, "
+         "Facilities' breaker, the board's bench gate with no RTC4 to compare, and the chiller, which isn't bought. The "
+         "rest are decisions for a reviewer.",
          lst("Open in wiring and gas", [
-             ("The 2015 laser: connector, pins, interlock, serial", "on arrival", "gap"),
-             ("KEY_ON: no free contact block", "PR 506, 510", "gap"),
-             ("LID_CLOSED's polarity", "PR 506 vs 510", "gap"),
+             ("The laser: C14, RS-232 gender, M12 coding, pins, interlock", "Dec 29 - Jan 5", "gap"),
+             ("Facilities: 208 V date; 15 A + L6-15R, or an OK on 20 A", "the C13 cord", "gap"),
+             ("The board's bench gate, with no RTC4 to compare", "Jan 12", "gap"),
+             ("KEY_ON's contact block; LID_CLOSED's polarity", "PR 506, 510", "gap"),
              ("PL c as drawn, PL d required", "PR 500", "gap"),
-             ("The AO3000's alarm setting; the chiller's alarm contact", "on arrival", "gap"),
-             ("O'Keefe's part number; the 40 psig relief's make", "PR 506", "gap"),
-             ("The purge split, measured", "commissioning", "gap"),
+             ("The ±15 V midpoint's earth bond; C3's board or U10", "PR 506", "gap"),
+             ("The chiller's alarm on power loss; the AO3000's alarm setting", "on arrival", "gap"),
+             ("O'Keefe's part number, the 40 psig relief, the purge split", "PR 506", "gap"),
              ("Piston and hopper board: layout, Gerbers", "PR 554", "gap"),
-             ("The scan controller on hardware", "Jan 12", "gap"),
          ]),
-         [F("Owned elsewhere", "the heartbeat adapter, issue 549", "source"), F("Audit", "PR 561's ranked list", "source")],
-         gap="Open: nine items in wiring and gas, listed here", min_s=10, prs=[506, 510, 500, 561],
-         src="wiring/README.md §6, GAS.md §8 (PR 506); PR 500; PR 561")
+         [F("Owned elsewhere", "the heartbeat adapter, issue 549", "source"), F("Audit", "PR 561's ranked list", "source"),
+          F("Added by the review", "the cord, the cables, the cooling string", "source")],
+         gap="Open: nine items in wiring and gas, listed here", min_s=11, prs=[506, 510, 500, 561],
+         src="wiring/README.md §6, GAS.md §8 (PR 506); PR 500; PR 561; rubber-duck-dec18.md §5, §8 (BASE21)",
+         v21="changed")
     beat("Before anything is powered",
          "Before anything is powered, chapter 6 runs these checks: every cable rung out, every earth bond and the insulation "
          "measured, the safety chain opened device by device, the oxygen relay's power-off state, and the box's leak test.",
