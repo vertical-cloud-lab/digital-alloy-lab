@@ -29,17 +29,20 @@ OUT_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 # (time in s, title, text, [(label, (x, y) label center, (x, y) arrow tip)])
 TAKE_APART = [
     (103.75, "Upper sonotrode off",
-     "Open the door slowly, turning it so the tower and plate knock nothing. Hold one flat with a "
-     "wrench, turn the other counterclockwise. Take the plate off.", []),
+     "Air tubes and cable unplugged first. Open the door slowly, turning it so the tower and plate "
+     "knock nothing. With #17 wrenches, unscrew the upper sonotrode counterclockwise. Take the plate off.",
+     []),
     (191.25, "Tower out of the door",
-     "Support the tower, open the tower clamp and lower the tower out. Never bump it.",
+     "The tower is heavy: be ready for its weight. Hold it by the protective cup, open the tower "
+     "clamp and lower it out the port. Don't bump it into anything.",
      [("TOWER CLAMP", (420, 560), (400, 780))]),
-    (275.25, "Protective cup off",
-     "Unplug the two air tubes and the cable. Take out the 4 screws and slide the cup off without "
-     "touching the sides.", []),
+    (275.25, "Out of the protective cup",
+     "At the table, take out the cup's 4 screws and pull the transducer out the top. Don't bump the "
+     "transducer.", []),
     (534.25, "Transducer off the booster",
-     "In the vise's soft jaws, two wrenches, counterclockwise. The transducer is the expensive part.", []),
-    (666.75, "Booster housing off", "Take out its 4 hex screws. Its sealing ring can fall out.", []),
+     "In the vise's soft jaws, #18 and #17 wrenches, counterclockwise. The transducer is the expensive "
+     "part.", []),
+    (666.75, "Booster housing off", "Take out its 4 hex screws and lift the housing off.", []),
     (713.50, "Booster housing and seal",
      "The seal must be clean and in place. To change the ratio, take the lower sonotrode off and turn "
      "the booster around.", [("SEAL", (330, 250), (700, 470))]),
@@ -58,8 +61,8 @@ REBUILD = [
      "Plate seated flat, upper sonotrode on, 50 N·m. Aim the plate a little off: tightening swings it.",
      []),
     (1731.50, "Plate height",
-     "Gauge plate flat on the back window's seal. Its front end must come between the Sharpie lines "
-     "on the upper sonotrode.",
+     "Gauge plate pressed flat in the back view port's window seal and against the back glass. Its "
+     "front end must come between the Sharpie lines on the upper sonotrode.",
      []),
     (1988.25, "Done",
      "IPA on the door seal and its face, door closed, air tubes and cable plugged back in.", []),

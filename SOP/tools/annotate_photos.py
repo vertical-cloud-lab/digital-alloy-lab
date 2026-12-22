@@ -169,6 +169,17 @@ def stack(images, width, gap=40):
     return out
 
 
+def lettered(im, letter, gutter=230):
+    """The close-up with a gutter on its left holding its letter, as in the overview."""
+    out = Image.new("RGB", (im.width + gutter, im.height), "white")
+    out.paste(im, (gutter, 0))
+    d = ImageDraw.Draw(out)
+    r, cx, cy = 92, gutter // 2, im.height // 2
+    d.ellipse([cx - r, cy - r, cx + r, cy + r], fill=RED, outline="white", width=6)
+    d.text((cx, cy), letter, font=font(BOLD, 136), fill="white", anchor="mm")
+    return out
+
+
 def save(im, name, width=1800):
     if im.width > width:
         im = im.resize((width, round(im.height * width / im.width)), Image.LANCZOS)
@@ -245,19 +256,21 @@ def build_screens():
         dict(side="B", pos=x(943), w=1150, title="ULTRASONIC START",
              text="Starts the vibration. Press again to stop", tips=[U(943, 408)], boxes=[UB(848, 345, 1039, 406)]),
     ])
-    save(stack([over, pa, pb], 2400, gap=70), "fig3-touchscreen-main.png", width=2400)
+    save(stack([over, lettered(pa, "A"), lettered(pb, "B")], 2400, gap=70), "fig3-touchscreen-main.png", width=2400)
 
     # Figure 4: Advanced Ultrasonics page
     save(panel(SCREENS % "ultrasonics", margins=(760, 0, 300, 0), fsize=60, callouts=[
         dict(side="T", pos=x(425), title="ULTRASONIC START", text="Same as on the main page", tips=[U(425, 54)],
              boxes=[UB(330, 54, 521, 120)]),
-        dict(side="L", pos=y(228), title="AMPLITUDE SET [%]", text="Check it reads 90", tips=[U(331, 204)],
-             boxes=[UB(331, 159, 521, 208)]),
+        dict(side="L", pos=y(228), title="AMPLITUDE SET [%]", text="Shows the value set with the slider",
+             tips=[U(331, 204)], boxes=[UB(331, 159, 521, 208)]),
         dict(side="L", pos=y(450), title="SCAN PLOT", text="A correct scan shows one peak and one trough across the whole scan",
              tips=[U(76, 440)],
              boxes=[UB(76, 246, 1039, 633)]),
-        dict(side="T", pos=x(821), w=1300, title="STATUS LIGHTS", text="Ready, Working, Scan OK, Error",
-             tips=[U(821, 60)], boxes=[UB(588, 60, 1054, 129)]),
+        dict(side="T", pos=x(790), w=1300, title="STATUS LIGHTS", text="Ready, Working, Scan OK, Error",
+             tips=[U(790, 60)], boxes=[UB(588, 60, 1054, 129)]),
+        dict(side="T", pos=x(1215), w=820, title="AMPLITUDE SLIDER", text="Under the status lights. Sets the amplitude",
+             tips=[U(1046, 178)], boxes=[UB(588, 138, 1054, 220)]),
     ]), "fig4-touchscreen-ultrasonics.png", width=2400)
 
 
@@ -313,7 +326,8 @@ def build(src):
              tips=[(1445, 482)]),
         dict(side="R", pos=1000, title="CYLINDER VALVE", text="Open for the run. Close after every run",
              tips=[(1860, 830)]),
-        dict(side="R", pos=1560, title="ADJUSTING HANDLE", text="Set once, when a cylinder is installed. Don't turn it each run",
+        dict(side="R", pos=1560, title="ADJUSTING HANDLE",
+             text="Set when the argon tank is installed. Turn it only if the delivery pressure doesn't read ~8 bar",
              tips=[(1420, 1400)]),
     ]), "fig5-argon-regulator.jpg")
 
@@ -329,13 +343,17 @@ def build(src):
 
     # Figure 8: atomizing chamber, door open
     save(panel(p("img2"), margins=(760, 760, 0, 0), callouts=[
+        dict(side="L", pos=430, title="WINDOW SEAL", text="Back view port, inside. The gauge plate sits in it",
+             tips=[(500, 800)]),
         dict(side="L", pos=900, title="ULTRASONIC TOWER DOOR", text="Carries the ultrasonic tower", tips=[(330, 1000)]),
-        dict(side="L", pos=1450, title="LOWER SONOTRODE", tips=[(800, 1120)]),
+        dict(side="L", pos=1400, title="LOWER SONOTRODE", tips=[(800, 1120)]),
+        dict(side="L", pos=1900, title="GUARD PLATE", text="Hangs on the inside of the door", tips=[(505, 1500)]),
         dict(side="R", pos=640, title="UPPER SONOTRODE", tips=[(1300, 760)]),
         dict(side="R", pos=1100, title="ULTRASONIC PLATE", text="Perpendicular to the door; stream lands high and centered",
              tips=[(1290, 1250)]),
         dict(side="R", pos=1500, title="CHAMBER SEAL", text="Wipe with IPA before closing", tips=[(1712, 1350)]),
-        dict(side="R", pos=1900, title="CATCH BOWL", tips=[(1500, 1640)]),
+        dict(side="R", pos=1850, title="CATCH BOWL", tips=[(1545, 1480)]),
+        dict(side="R", pos=2200, title="CATCH BOWL STAND", text="Under the catch bowl", tips=[(1470, 1730)]),
     ]), "fig8-atomizing-chamber.jpg")
 
     # Figure 7: furnace, lid open
