@@ -68,9 +68,9 @@
      ],
      [
       "first build",
-      "about Jan 14 (tracks)",
-      "about Jan 30 - Feb 5",
-      "about Feb\n  2-10"
+      "about Jan 28 (tracks; middle case)",
+      "after first coupons, Feb 8",
+      "after first coupons, Feb 8"
      ]
     ],
     "tags": [
@@ -80,7 +80,7 @@
      "source",
      "source",
      "source",
-     "estimate"
+     "model"
     ],
     "full": true
    },
@@ -89,7 +89,8 @@
    "prs": [
     562
    ],
-   "min_s": 10
+   "min_s": 10,
+   "v21": "changed"
   },
   {
    "id": "7.0003",
@@ -426,8 +427,8 @@
     },
     {
      "k": "Cooling",
-     "v": "TEYU CW-6000DN chiller",
-     "tag": "source"
+     "v": "a chiller: Boss CW-6000 or CW-5200, not bought",
+     "tag": "gap"
     },
     {
      "k": "Who",
@@ -435,7 +436,8 @@
     }
    ],
    "gap": "",
-   "min_s": 7
+   "min_s": 7,
+   "v21": "changed"
   },
   {
    "id": "7.0009",
@@ -454,8 +456,8 @@
      "tag": "source"
     },
     {
-     "k": "Insurance",
-     "v": "the RTC4, returnable",
+     "k": "Fallback",
+     "v": "an RTC4 and a PC, bought only if needed",
      "tag": "source"
     },
     {
@@ -473,7 +475,8 @@
      "tag": "estimate"
     }
    ],
-   "gap": ""
+   "gap": "",
+   "v21": "changed"
   },
   {
    "id": "7.0010",
@@ -2106,11 +2109,12 @@
     },
     {
      "k": "Scan path",
-     "v": "Pico 2 board, or the RTC4",
+     "v": "Pico 2 board (an RTC4 only as a fallback)",
      "tag": "source"
     }
    ],
-   "gap": ""
+   "gap": "",
+   "v21": "changed"
   },
   {
    "id": "7.0046",

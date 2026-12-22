@@ -2010,6 +2010,8 @@ def main():
         with es.heavy_slot("ch8 charts"):
             charts()
     build_beats()
+    import v21  # v2.1 (2026-12-22): the Dec 18 orders and the Dec 19 review, laid over v2's beats
+    BEATS[:] = v21.apply(BEATS)
     story = {"chapter": 8, "title": "Maintenance and failure recovery", "beats": BEATS}
     (HERE / "storyboard.json").write_text(json.dumps(story, indent=1, ensure_ascii=False) + "\n")
     print(f"{len(BEATS)} beats -> {HERE / 'storyboard.json'}")

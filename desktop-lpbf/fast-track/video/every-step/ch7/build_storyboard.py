@@ -2116,6 +2116,8 @@ def main():
     t = SIM2["runs"]["first"]["times_s"]
     day_h = ((PREP[0] + PREP[1]) / 2 + (AFTER[0] + AFTER[1]) / 2) / 60 + t["total_s"] / 3600
     build_beats(day_h, fp_clip)
+    import v21  # v2.1 (2026-12-22): the Dec 18 orders and the Dec 19 review, laid over v2's beats
+    BEATS[:] = v21.apply(BEATS)
     story = {"chapter": 7, "title": "Operation", "beats": BEATS}
     (HERE / "storyboard.json").write_text(json.dumps(story, indent=1, ensure_ascii=False) + "\n")
     print(f"{len(BEATS)} beats -> {HERE / 'storyboard.json'}")

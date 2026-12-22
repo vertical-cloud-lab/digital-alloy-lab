@@ -214,7 +214,7 @@
       "tag": "source"
      },
      {
-      "text": "No Windows PC: the RTC4 card is the fallback",
+      "text": "No Windows PC and no RTC4: bought only if the board misses Jan 12",
       "value": "C1",
       "tag": "source"
      },
@@ -237,19 +237,19 @@
    },
    "facts": [
     {
-     "k": "Bought now (PR 562)",
-     "v": "$34,029",
+     "k": "Bought Dec 18",
+     "v": "12 orders, $8,820",
      "tag": "source"
+    },
+    {
+     "k": "Now total, Dec 19",
+     "v": "$34,213",
+     "tag": "model"
     },
     {
      "k": "Under the cap by",
-     "v": "$971.18",
-     "tag": "source"
-    },
-    {
-     "k": "Merged base",
-     "v": "$34,951, $49.02 under",
-     "tag": "source"
+     "v": "$787",
+     "tag": "model"
     },
     {
      "k": "Later lines",
@@ -267,7 +267,8 @@
     510,
     562
    ],
-   "min_s": 9
+   "min_s": 9,
+   "v21": "changed"
   },
   {
    "id": "8.0006",
@@ -681,16 +682,58 @@
    "id": "8.0014",
    "section": "Every build: before",
    "heading": "Before each build: the chiller, under 3.5 bar",
-   "say": "Start the chiller and check it flows before the laser comes on. The used laser takes 1.5 to 3.5 bar; the pump can push past that, so pull request 500 adds a bypass, set to 2.5 bar. With no relief valve yet, dead-head the pump into a gauge before the laser is first connected.",
+   "say": "Start the chiller and check it flows before the laser comes on. The used laser takes 1.5 to 3.5 bar at its inlet. The review's loop R puts the laser alone on the chiller's line, behind a booster whose relief cracks at 35 P S I, so the inlet reads 2.0 to 2.3 bar, and still under 2.9 if the line blocks. Read the gauge at the laser's inlet before every build. Neither the chiller nor the booster is bought yet.",
    "visual": {
-    "type": "image",
-    "path": "desktop-lpbf/fast-track/video/every-step/ch8/assets/chiller-pressure.png"
+    "type": "list",
+    "title": "Loop R (review section 5)",
+    "rows": [
+     {
+      "text": "The laser alone on the chiller's line, behind the Procon booster",
+      "value": "",
+      "tag": "source"
+     },
+     {
+      "text": "Booster relief: cracks at 35 psi",
+      "value": "2.4 bar",
+      "tag": "source"
+     },
+     {
+      "text": "The laser's inlet then reads",
+      "value": "2.0-2.3 bar",
+      "tag": "model"
+     },
+     {
+      "text": "A blocked laser line: the inlet reads",
+      "value": "2.64-2.88 bar",
+      "tag": "model"
+     },
+     {
+      "text": "IPG's window at the laser's inlet",
+      "value": "1.5-3.5 bar",
+      "tag": "source"
+     },
+     {
+      "text": "The head: a needle-valved branch with a spinner",
+      "value": "about 1 L/min",
+      "tag": "model"
+     },
+     {
+      "text": "The dump: on tap water, apart from the chiller",
+      "value": "2.84 L/min or more",
+      "tag": "source"
+     },
+     {
+      "text": "FS-380 on the laser's line, in series with the chiller's alarm",
+      "value": "WATER_OK",
+      "tag": "source"
+     }
+    ]
    },
    "facts": [
     {
      "k": "Chiller",
-     "v": "TEYU CW-6000DN, bought now, $999",
-     "tag": "source"
+     "v": "CW-6000DN ruled out; pick not bought",
+     "tag": "gap"
     },
     {
      "k": "Set point",
@@ -698,32 +741,33 @@
      "tag": "estimate"
     },
     {
-     "k": "Laser's water",
-     "v": "1.5-3.5 bar",
+     "k": "Laser's inlet",
+     "v": "1.5-3.5 bar (IPG)",
      "tag": "source"
     },
     {
-     "k": "Pump near shut-off",
-     "v": "2.7 / 2.8-4 / 5.2 bar",
+     "k": "Relief",
+     "v": "35 psi (2.4 bar)",
      "tag": "source"
     },
     {
-     "k": "Bypass, on its gauge",
-     "v": "2.5 bar (2.0–3.0)",
+     "k": "Inlet, loop R",
+     "v": "2.0-2.3 bar",
      "tag": "model"
     },
     {
-     "k": "Dead-head test gauge",
-     "v": "$10-35",
-     "tag": "estimate"
+     "k": "Line blocked",
+     "v": "2.64-2.88 bar",
+     "tag": "model"
     }
    ],
-   "gap": "Not bought under the cap: a relief valve on the chiller's outlet (PR 561, THM-32)",
+   "gap": "Not bought yet: the chiller (Boss CW-6000 or CW-5200) and loop R's booster and relief (Jan 4 list)",
    "prs": [
     500,
     510,
     561
-   ]
+   ],
+   "v21": "changed"
   },
   {
    "id": "8.0015",
@@ -968,7 +1012,7 @@
       "tag": "source"
      },
      {
-      "text": "Cooling string: the head's flow switch, the chiller's alarm",
+      "text": "Cooling string: the laser line's flow switch and the chiller's alarm",
       "value": "WATER_OK",
       "tag": "source"
      },
@@ -1005,7 +1049,8 @@
    "prs": [
     500,
     510
-   ]
+   ],
+   "v21": "changed"
   },
   {
    "id": "8.0020",
@@ -1751,14 +1796,14 @@
    "id": "8.0034",
    "section": "Servicing the new parts",
    "heading": "The chiller: fill, set, and its alarm",
-   "say": "The chiller's own service is short: distilled water to the green band, constant temperature at 22 °C, never the mode that follows the room. Its alarm is in series with the head's flow switch, so any alarm stops the laser. After any plumbing change, time a bucket fill: at least 4.5 L a minute.",
+   "say": "The chiller's own service is short: distilled water to the green band, constant temperature at 22 degrees, never the mode that follows the room. Its alarm is in series with the flow switch on the laser's line, so any alarm stops the laser, and the booster runs only while the chiller's alarm contact is closed. It draws 10.2 amps or less on its own circuit.",
    "visual": {
     "type": "list",
-    "title": "The chiller (PR 500, install/chilled-water.md §0)",
+    "title": "The chiller, on loop R (review section 5)",
     "rows": [
      {
       "text": "Fill: distilled water to the level gauge's green band",
-      "value": "12 L tank",
+      "value": "",
       "tag": "source"
      },
      {
@@ -1767,23 +1812,23 @@
       "tag": "estimate"
      },
      {
-      "text": "Bypass: the chiller's gauge at",
-      "value": "2.5 bar",
-      "tag": "model"
-     },
-     {
-      "text": "Laser branch: 30 s bucket fill after any change",
-      "value": "≥ 4.5 L/min",
+      "text": "Booster relief, on its gauge",
+      "value": "35 psi",
       "tag": "source"
      },
      {
-      "text": "Alarm contact + head flow switch, in series",
+      "text": "Alarm contact + the laser line's FS-380, in series",
       "value": "WATER_OK",
       "tag": "source"
      },
      {
-      "text": "Its own 120 V circuit: draws up to",
-      "value": "17.4 A",
+      "text": "The booster's motor: only while the alarm contact is closed",
+      "value": "relay",
+      "tag": "source"
+     },
+     {
+      "text": "Circuit C: the chiller draws",
+      "value": "10.2 A or less",
       "tag": "source"
      },
      {
@@ -1796,8 +1841,8 @@
    "facts": [
     {
      "k": "Chiller",
-     "v": "TEYU CW-6000DN",
-     "tag": "source"
+     "v": "Boss CW-6000 or CW-5200, not bought",
+     "tag": "gap"
     },
     {
      "k": "Fault",
@@ -1805,13 +1850,13 @@
      "tag": "source"
     },
     {
-     "k": "Laser branch switch",
-     "v": "FS-150, later",
+     "k": "Laser line switch",
+     "v": "Gems FS-380, Jan 4 list",
      "tag": "source"
     },
     {
-     "k": "Heat into the room",
-     "v": "1.9-2.5 kW",
+     "k": "Current",
+     "v": "10.2 A or less",
      "tag": "source"
     }
    ],
@@ -1820,7 +1865,8 @@
     500,
     510
    ],
-   "min_s": 9
+   "min_s": 9,
+   "v21": "changed"
   },
   {
    "id": "8.0035",
@@ -1957,34 +2003,34 @@
    "id": "8.0038",
    "section": "Servicing the new parts",
    "heading": "Falling back to the RTC4",
-   "say": "If the board misses its January 12 bench gate, the used RTC4 card goes in a Windows PC, borrowed or a refurbished tower bought in 3 to 7 days. Test the card before its return window closes, and keep that PC off automatic updates.",
+   "say": "If the board misses its January 12 bench gate, buy a used R T C four card, about a week, and put it in a Windows P C: C A E D M's, or a refurbished tower bought in 3 to 7 days. Neither was bought on December 18. Test the card inside its return window, and keep that P C off automatic updates.",
    "visual": {
     "type": "clip",
     "path": "desktop-lpbf/fast-track/video/v4/out/chapters/ch3-720p.mp4",
     "t0": 16.9,
     "t1": 19.95,
     "crop": "v4",
-    "caption": "The used RTC4 card (v4)"
+    "caption": "An RTC4 card (v4; not bought: the fallback)"
    },
    "facts": [
     {
      "k": "RTC4 card",
-     "v": "bought now: $400 budgeted, $340 listed",
+     "v": "not bought: about $400, later",
      "tag": "source"
     },
     {
-     "k": "Return window closes",
-     "v": "about Jan 20-28",
+     "k": "Bought if",
+     "v": "the board misses Jan 12",
      "tag": "source"
+    },
+    {
+     "k": "Lead",
+     "v": "about a week, used",
+     "tag": "estimate"
     },
     {
      "k": "PC",
-     "v": "borrowed, or $414.99 in 3-7 days",
-     "tag": "source"
-    },
-    {
-     "k": "Windows",
-     "v": "10: SCANLAB's RTC4 package lists 10, 8, 7",
+     "v": "CAEDM's, or $414.99 in 3-7 days",
      "tag": "source"
     },
     {
@@ -1997,7 +2043,8 @@
    "prs": [
     556,
     561
-   ]
+   ],
+   "v21": "changed"
   },
   {
    "id": "8.0039",
@@ -2070,7 +2117,7 @@
    "id": "8.0041",
    "section": "Spares under the cap",
    "heading": "Spares bought now",
-   "say": "Under the cap, few spares are bought: 2 cover slides with the window, 4 spare scan boards, and the used RTC4 card as the fallback. The rest of the plan's spares wait.",
+   "say": "Under the cap, few spares are bought: 2 cover slides with the window, and 4 spare scan boards. The R T C four card isn't one of them now: it is bought only if the board fails its gate. The rest of the plan's spares wait.",
    "visual": {
     "type": "list",
     "title": "Spares in the now list",
@@ -2086,8 +2133,8 @@
       "tag": "source"
      },
      {
-      "text": "RTC4 card: the fallback scan path (L5b)",
-      "value": "$400",
+      "text": "RTC4 card: the fallback, bought only if the board misses Jan 12",
+      "value": "$400, later",
       "tag": "source"
      },
      {
@@ -2113,8 +2160,8 @@
     },
     {
      "k": "Left under the cap",
-     "v": "$971.18",
-     "tag": "source"
+     "v": "$787 (Dec 19)",
+     "tag": "model"
     },
     {
      "k": "Cheapest to bring forward",
@@ -2127,13 +2174,14 @@
     505,
     510,
     562
-   ]
+   ],
+   "v21": "changed"
   },
   {
    "id": "8.0042",
    "section": "Spares under the cap",
    "heading": "The plan's spares: what waits (1 of 2)",
-   "say": "The optics and the laser wait: a spare window, lens, scan head and a second used laser. The RTC4 card is the one exception, bought now as the fallback.",
+   "say": "The optics and the laser wait: a spare window, lens, scan head and a second used laser. The R T C four card waits too: it is bought only if the scan board misses its gate.",
    "visual": {
     "type": "table",
     "title": "Spares (1 of 2): the maintenance plan, under the cap",
@@ -2226,7 +2274,8 @@
     517,
     562
    ],
-   "min_s": 11
+   "min_s": 11,
+   "v21": "changed"
   },
   {
    "id": "8.0043",
@@ -2670,9 +2719,9 @@
       "risk 2"
      ],
      [
-      "Chiller pump near shut-off",
-      "2.7 / 2.8-4 / 5.2 bar",
-      "over IPG's 3.5 bar",
+      "Chiller line pressure",
+      "loop R: 2.0-2.3 bar, 2.64-2.88 blocked",
+      "under IPG's 3.5 bar",
       "risk 3"
      ],
      [
@@ -2690,7 +2739,7 @@
      [
       "The scan board on the bench",
       "not run yet",
-      "RTC4 and a PC instead",
+      "RTC4 and a PC, bought then",
       "CTL-10"
      ],
      [
@@ -2703,7 +2752,7 @@
     "tags": [
      "model",
      "source",
-     "source",
+     "model",
      "estimate",
      "estimate",
      "gap",
@@ -2717,7 +2766,8 @@
     561,
     562
    ],
-   "min_s": 12
+   "min_s": 12,
+   "v21": "changed"
   },
   {
    "id": "8.0052",
@@ -2879,8 +2929,8 @@
       "tag": "estimate"
      },
      {
-      "text": "The chiller's gauge; the laser's inlet sits lower",
-      "value": "≤ 3.5 bar",
+      "text": "The gauge at the laser's inlet (loop R)",
+      "value": "2.0-2.3 bar",
       "tag": "source"
      },
      {
@@ -2908,7 +2958,8 @@
    "prs": [
     500,
     561
-   ]
+   ],
+   "v21": "changed"
   },
   {
    "id": "8.0056",
@@ -3634,21 +3685,63 @@
    "id": "8.0072",
    "section": "10 · Cooling: the chiller",
    "heading": "10 · The chiller stops, or pushes too hard",
-   "say": "The laser and the scan head are cooled by a chiller beside the machine, not the building's water. If it stops, the laser stops: safe, but the build is lost or held. If its pump pushes past 3.5 bar, it can harm the used laser; hence the bypass.",
+   "say": "The laser is cooled by a chiller beside the machine, not the building's water. If it stops, the laser stops: safe, but the build is lost or held. If a line blocks, the booster's relief keeps the laser's inlet under 2.9 bar, against I P G's 3.5. Which chiller is still open: Boss Laser's C W six thousand, or the C W fifty-two hundred.",
    "visual": {
-    "type": "image",
-    "path": "desktop-lpbf/fast-track/video/every-step/ch8/assets/chiller-pressure.png"
+    "type": "list",
+    "title": "Loop R (review section 5)",
+    "rows": [
+     {
+      "text": "The laser alone on the chiller's line, behind the Procon booster",
+      "value": "",
+      "tag": "source"
+     },
+     {
+      "text": "Booster relief: cracks at 35 psi",
+      "value": "2.4 bar",
+      "tag": "source"
+     },
+     {
+      "text": "The laser's inlet then reads",
+      "value": "2.0-2.3 bar",
+      "tag": "model"
+     },
+     {
+      "text": "A blocked laser line: the inlet reads",
+      "value": "2.64-2.88 bar",
+      "tag": "model"
+     },
+     {
+      "text": "IPG's window at the laser's inlet",
+      "value": "1.5-3.5 bar",
+      "tag": "source"
+     },
+     {
+      "text": "The head: a needle-valved branch with a spinner",
+      "value": "about 1 L/min",
+      "tag": "model"
+     },
+     {
+      "text": "The dump: on tap water, apart from the chiller",
+      "value": "2.84 L/min or more",
+      "tag": "source"
+     },
+     {
+      "text": "FS-380 on the laser's line, in series with the chiller's alarm",
+      "value": "WATER_OK",
+      "tag": "source"
+     }
+    ]
    },
    "facts": [
     {
      "k": "Chiller",
-     "v": "TEYU CW-6000DN",
-     "tag": "source"
+     "v": "Boss CW-6000 or CW-5200, not bought",
+     "tag": "gap"
     },
     {
-     "k": "Heat into the room",
-     "v": "1.9-2.5 kW",
-     "tag": "source"
+     "k": "Load",
+     "v": "1.2-1.5 kW",
+     "tag": "estimate"
     },
     {
      "k": "Fault",
@@ -3671,7 +3764,8 @@
     500,
     510,
     561
-   ]
+   ],
+   "v21": "changed"
   },
   {
    "id": "8.0073",
@@ -3694,13 +3788,13 @@
      "tag": "estimate"
     },
     {
-     "k": "Laser's flow, bucket test",
-     "v": "≥ 4.5 L/min",
-     "tag": "source"
+     "k": "Laser's flow, loop R",
+     "v": "3.7-6.1 L/min",
+     "tag": "model"
     },
     {
-     "k": "Chiller bought now",
-     "v": "$999",
+     "k": "Chiller",
+     "v": "not bought: $747 or $1,395",
      "tag": "source"
     },
     {
@@ -3712,7 +3806,8 @@
    "gap": "Not studied yet: the chiller in place of building water; the study's cooling rates are for the loop",
    "prs": [
     500
-   ]
+   ],
+   "v21": "changed"
   },
   {
    "id": "8.0074",
@@ -4365,7 +4460,7 @@
       "tag": "gap"
      },
      {
-      "text": "A relief valve on the chiller; the nozzle's cleaning",
+      "text": "The chiller and loop R's booster: on the Jan 4 list; the nozzle's cleaning",
       "tag": "gap"
      },
      {
@@ -4393,7 +4488,8 @@
     561,
     562
    ],
-   "min_s": 10
+   "min_s": 10,
+   "v21": "changed"
   },
   {
    "id": "8.0088",
