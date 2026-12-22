@@ -72,7 +72,8 @@ def gerbers():
 
 def jlc_bom_cpl():
     """JLCPCB's BOM (Comment, Designator, Footprint, LCSC Part #) and CPL (Designator, Mid X, Mid Y, Layer, Rotation).
-    LCSC numbers come from design.py, or from out/jlc_parts.json (resolved live from JLC's parts API) where design.py
+    Mid X and Mid Y are in the Gerbers' frame (check_cpl_gerbers.py checks this from the Gerbers). LCSC numbers come
+    from design.py, or from out/jlc_parts.json (resolved live from JLC's parts API) where design.py
     leaves them blank.
 
     Placement: out/jlc_footprint_check/result.json (jlc_footprint_check.py) lays JLC's own library footprint for each
@@ -120,9 +121,11 @@ def jlc_bom_cpl():
             fp = board.FindFootprintByReference(p.ref)
             pos = fp.GetPosition()
             r, dx, dy = fits.get(p.ref, (fp.GetOrientationDegrees(), 0.0, 0.0))
-            # KiCad's board frame has +y down; JLC's CPL wants +y up from the board's lower-left corner
+            # The CPL must be in the Gerbers' frame. gerbers() plots from KiCad's own origin (no drill/place origin),
+            # which is the board's top-left corner here, with +y up: Gerber y = -KiCad y, so the outline spans y -100
+            # to 0. Until 2026-12-22 this wrote BOARD_H - y (from the lower-left corner), 100 mm above the pads.
             x = pcbnew.ToMM(pos.x) + dx
-            y = D.BOARD_H - (pcbnew.ToMM(pos.y) + dy)
+            y = -(pcbnew.ToMM(pos.y) + dy)
             w.writerow([p.ref, f"{x:.3f}mm", f"{y:.3f}mm", "Top", f"{r % 360:.0f}"])
     unfit = sorted((q.ref for q in assembled if q.ref not in fits), key=nat)
     print(f"JLC BOM: {len(lines)} lines, {len(assembled)} placements; no LCSC number yet: {missing}")

@@ -16,7 +16,6 @@ import pcbnew
 
 HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
-import design as D  # noqa: E402
 import jlc_footprint_check as J  # noqa: E402
 
 CACHE = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else "/tmp/dl/easyeda")
@@ -37,7 +36,7 @@ def main():
             ref = row["Designator"]
             mx, my = float(row["Mid X"].rstrip("m")), float(row["Mid Y"].rstrip("m"))
             r = int(row["Rotation"]) % 360
-            ox, oy = mx, D.BOARD_H - my  # JLC origin in KiCad's frame (+y down)
+            ox, oy = mx, -my  # JLC origin in KiCad's frame (+y down); the CPL is in the Gerbers' frame, y = -KiCad y
             jfp = J.parse_easyeda(CACHE / f"{lcsc[ref]}.json")
             kpads = [(p.GetNumber(), pcbnew.ToMM(p.GetPosition().x), pcbnew.ToMM(p.GetPosition().y))
                      for p in board.FindFootprintByReference(ref).Pads() if p.GetNumber()]

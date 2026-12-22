@@ -1,0 +1,3241 @@
+{
+ "generated_utc": "2026-12-22T21:32:46Z",
+ "how": "Shapes and positions from out/gerbers (Edge_Cuts, F_Cu pad apertures, F_Paste, PTH drill); pads tied to parts by the KiCad board's pad list; JLC footprints from the EasyEDA library (jlc_footprint_check.py's cache), placed at each CPL row's Mid X / Mid Y and Rotation. Tolerance 0.05 mm.",
+ "gerbers": {
+  "outline_bounds_mm": [
+   0.0,
+   -100.0,
+   166.0,
+   0.0
+  ],
+  "copper_pads": 733,
+  "paste_openings": 610,
+  "pth_hits": 445,
+  "kicad_pads_without_a_gerber_pad": []
+ },
+ "cpl": {
+  "file": "out/jlc/scan-controller-cpl.csv",
+  "rows": 190,
+  "inside_outline": 190,
+  "inside_own_pads": 190,
+  "mid_x_range": [
+   6.95,
+   164.54
+  ],
+  "mid_y_range": [
+   -92.0,
+   -2.5
+  ]
+ },
+ "jlc_overlay": {
+  "parts": 100,
+  "pads": 228,
+  "pads_on_own_gerber_pad": 228,
+  "misses": [],
+  "on_another_parts_pad": [],
+  "pin1_not_on_kicad_pad1": [],
+  "gerber_pads_claimed_by_two_parts": {},
+  "parts_without_cached_footprint": [
+   "A1",
+   "C1",
+   "C2",
+   "C3",
+   "C32",
+   "C35",
+   "C40",
+   "C41",
+   "C46",
+   "C49",
+   "C62",
+   "D3",
+   "D20",
+   "D21",
+   "D22",
+   "D23",
+   "D25",
+   "D51",
+   "D52",
+   "D53",
+   "D54",
+   "J1",
+   "J2",
+   "J3",
+   "J4",
+   "J9",
+   "JP1",
+   "JP2",
+   "L1",
+   "PS1",
+   "PS2",
+   "Q1",
+   "Q2",
+   "R1",
+   "R2",
+   "R3",
+   "R4",
+   "R5",
+   "R6",
+   "R7",
+   "R8",
+   "R9",
+   "R11",
+   "R16",
+   "R17",
+   "R21",
+   "R22",
+   "R24",
+   "R27",
+   "R28",
+   "R29",
+   "R30",
+   "R33",
+   "R35",
+   "R38",
+   "R51",
+   "R52",
+   "R53",
+   "R54",
+   "R60",
+   "R61",
+   "R63",
+   "R66",
+   "SW2",
+   "U1",
+   "U10",
+   "U11",
+   "U12",
+   "U13",
+   "U22",
+   "U23",
+   "U24",
+   "U26",
+   "U27",
+   "U30",
+   "U31",
+   "U32",
+   "U33",
+   "U34",
+   "U35",
+   "U36",
+   "U38",
+   "U41",
+   "U42",
+   "U43",
+   "U44",
+   "U51",
+   "U52",
+   "U53",
+   "U54"
+  ]
+ },
+ "paste_openings_with_no_part": [
+  {
+   "at": [
+    35.905,
+    -69.525
+   ],
+   "copper_owner": [
+    "U37"
+   ]
+  },
+  {
+   "at": [
+    34.635,
+    -69.525
+   ],
+   "copper_owner": [
+    "U37"
+   ]
+  },
+  {
+   "at": [
+    33.365,
+    -69.525
+   ],
+   "copper_owner": [
+    "U37"
+   ]
+  },
+  {
+   "at": [
+    32.095,
+    -69.525
+   ],
+   "copper_owner": [
+    "U37"
+   ]
+  },
+  {
+   "at": [
+    32.095,
+    -74.475
+   ],
+   "copper_owner": [
+    "U37"
+   ]
+  },
+  {
+   "at": [
+    33.365,
+    -74.475
+   ],
+   "copper_owner": [
+    "U37"
+   ]
+  },
+  {
+   "at": [
+    34.635,
+    -74.475
+   ],
+   "copper_owner": [
+    "U37"
+   ]
+  },
+  {
+   "at": [
+    35.905,
+    -74.475
+   ],
+   "copper_owner": [
+    "U37"
+   ]
+  },
+  {
+   "at": [
+    29.4,
+    -27.3
+   ],
+   "copper_owner": [
+    "C12"
+   ]
+  },
+  {
+   "at": [
+    31.3,
+    -27.3
+   ],
+   "copper_owner": [
+    "C12"
+   ]
+  },
+  {
+   "at": [
+    26.85,
+    -19.7
+   ],
+   "copper_owner": [
+    "U2"
+   ]
+  },
+  {
+   "at": [
+    26.85,
+    -22.0
+   ],
+   "copper_owner": [
+    "U2"
+   ]
+  },
+  {
+   "at": [
+    33.15,
+    -22.0
+   ],
+   "copper_owner": [
+    "U2"
+   ]
+  },
+  {
+   "at": [
+    26.85,
+    -24.3
+   ],
+   "copper_owner": [
+    "U2"
+   ]
+  },
+  {
+   "at": [
+    159.15,
+    -98.35
+   ],
+   "copper_owner": [
+    "C51"
+   ]
+  },
+  {
+   "at": [
+    161.05,
+    -98.35
+   ],
+   "copper_owner": [
+    "C51"
+   ]
+  },
+  {
+   "at": [
+    10.725,
+    -15.0
+   ],
+   "copper_owner": [
+    "C13"
+   ]
+  },
+  {
+   "at": [
+    7.775,
+    -15.0
+   ],
+   "copper_owner": [
+    "C13"
+   ]
+  },
+  {
+   "at": [
+    35.205,
+    -83.677
+   ],
+   "copper_owner": [
+    "D24"
+   ]
+  },
+  {
+   "at": [
+    37.105,
+    -83.677
+   ],
+   "copper_owner": [
+    "D24"
+   ]
+  },
+  {
+   "at": [
+    36.155,
+    -81.802
+   ],
+   "copper_owner": [
+    "D24"
+   ]
+  }
+ ],
+ "copper_pads_of_parts_not_in_cpl": {
+  "C12": 2,
+  "C13": 2,
+  "C51": 2,
+  "D24": 3,
+  "J6": 10,
+  "J7": 4,
+  "MH1": 9,
+  "MH2": 9,
+  "MH3": 9,
+  "MH4": 9,
+  "TP1": 1,
+  "TP10": 1,
+  "TP11": 1,
+  "TP12": 1,
+  "TP13": 1,
+  "TP14": 1,
+  "TP15": 1,
+  "TP16": 1,
+  "TP17": 1,
+  "TP18": 1,
+  "TP19": 1,
+  "TP2": 1,
+  "TP20": 1,
+  "TP21": 1,
+  "TP22": 1,
+  "TP3": 1,
+  "TP30": 1,
+  "TP31": 1,
+  "TP40": 1,
+  "TP41": 1,
+  "TP42": 1,
+  "TP43": 1,
+  "TP44": 1,
+  "TP45": 1,
+  "U2": 4,
+  "U37": 8
+ },
+ "before": {
+  "file": "f6f40ae:desktop-lpbf/fast-track/control/scan-controller/kicad/out/jlc/scan-controller-cpl.csv",
+  "rows": 190,
+  "inside_outline": 0,
+  "mid_y_range": [
+   8.0,
+   97.5
+  ]
+ },
+ "parts": {
+  "A1": {
+   "cpl": [
+    138.888,
+    -15.498,
+    180
+   ],
+   "layer": "Top",
+   "lcsc": "C41407547",
+   "gerber_pads": 53,
+   "inside_outline": true,
+   "inside_own_pads": true,
+   "from_pad_center_mm": 0.112
+  },
+  "C1": {
+   "cpl": [
+    141.1,
+    -36.365,
+    180
+   ],
+   "layer": "Top",
+   "lcsc": "C45162",
+   "gerber_pads": 2,
+   "inside_outline": true,
+   "inside_own_pads": true,
+   "from_pad_center_mm": 0.0
+  },
+  "C2": {
+   "cpl": [
+    152.71,
+    -76.1,
+    0
+   ],
+   "layer": "Top",
+   "lcsc": "C55151",
+   "gerber_pads": 2,
+   "inside_outline": true,
+   "inside_own_pads": true,
+   "from_pad_center_mm": 0.0
+  },
+  "C3": {
+   "cpl": [
+    149.6,
+    -31.115,
+    90
+   ],
+   "layer": "Top",
+   "lcsc": "C55151",
+   "gerber_pads": 2,
+   "inside_outline": true,
+   "inside_own_pads": true,
+   "from_pad_center_mm": 0.0
+  },
+  "C4": {
+   "cpl": [
+    22.6,
+    -24.3,
+    180
+   ],
+   "layer": "Top",
+   "lcsc": "C12891",
+   "gerber_pads": 2,
+   "inside_outline": true,
+   "inside_own_pads": true,
+   "from_pad_center_mm": 0.0,
+   "jlc_pads": 2,
+   "jlc_pads_on_own_gerber_pads": 2,
+   "jlc_pin1_on_kicad_pad": "1",
+   "pin_mapping": "by pin number"
+  },
+  "C5": {
+   "cpl": [
+    26.85,
+    -28.55,
+    270
+   ],
+   "layer": "Top",
+   "lcsc": "C12891",
+   "gerber_pads": 2,
+   "inside_outline": true,
+   "inside_own_pads": true,
+   "from_pad_center_mm": 0.0,
+   "jlc_pads": 2,
+   "jlc_pads_on_own_gerber_pads": 2,
+   "jlc_pin1_on_kicad_pad": "1",
+   "pin_mapping": "by pin number"
+  },
+  "C6": {
+   "cpl": [
+    155.4,
+    -32.615,
+    0
+   ],
+   "layer": "Top",
+   "lcsc": "C1604",
+   "gerber_pads": 2,
+   "inside_outline": true,
+   "inside_own_pads": true,
+   "from_pad_center_mm": 0.0,
+   "jlc_pads": 2,
+   "jlc_pads_on_own_gerber_pads": 2,
+   "jlc_pin1_on_kicad_pad": "1",
+   "pin_mapping": "by pin number"
+  },
+  "C7": {
+   "cpl": [
+    156.9,
+    -29.52,
+    270
+   ],
+   "layer": "Top",
+   "lcsc": "C1613",
+   "gerber_pads": 2,
+   "inside_outline": true,
+   "inside_own_pads": true,
+   "from_pad_center_mm": 0.0,
+   "jlc_pads": 2,
+   "jlc_pads_on_own_gerber_pads": 2,
+   "jlc_pin1_on_kicad_pad": "1",
+   "pin_mapping": "by pin number"
+  },
+  "C8": {
+   "cpl": [
+    164.15,
+    -29.495,
+    270
+   ],
+   "layer": "Top",
+   "lcsc": "C14663",
+   "gerber_pads": 2,
+   "inside_outline": true,
+   "inside_own_pads": true,
+   "from_pad_center_mm": 0.0,
+   "jlc_pads": 2,
+   "jlc_pads_on_own_gerber_pads": 2,
+   "jlc_pin1_on_kicad_pad": "1",
+   "pin_mapping": "by pin number"
+  },
+  "C10": {
+   "cpl": [
+    163.54,
+    -43.44,
+    270
+   ],
+   "layer": "Top",
+   "lcsc": "C15850",
+   "gerber_pads": 2,
+   "inside_outline": true,
+   "inside_own_pads": true,
+   "from_pad_center_mm": 0.0,
+   "jlc_pads": 2,
+   "jlc_pads_on_own_gerber_pads": 2,
+   "jlc_pin1_on_kicad_pad": "1",
+   "pin_mapping": "by pin number"
+  },
+  "C14": {
+   "cpl": [
+    69.15,
+    -15.75,
+    0
+   ],
+   "layer": "Top",
+   "lcsc": "C106246",
+   "gerber_pads": 2,
+   "inside_outline": true,
+   "inside_own_pads": true,
+   "from_pad_center_mm": 0.0,
+   "jlc_pads": 2,
+   "jlc_pads_on_own_gerber_pads": 2,
+   "jlc_pin1_on_kicad_pad": "1",
+   "pin_mapping": "by pin number"
+  },
+  "C15": {
+   "cpl": [
+    65.35,
+    -15.75,
+    0
+   ],
+   "layer": "Top",
+   "lcsc": "C14663",
+   "gerber_pads": 2,
+   "inside_outline": true,
+   "inside_own_pads": true,
+   "from_pad_center_mm": 0.0,
+   "jlc_pads": 2,
+   "jlc_pads_on_own_gerber_pads": 2,
+   "jlc_pin1_on_kicad_pad": "1",
+   "pin_mapping": "by pin number"
+  },
+  "C16": {
+   "cpl": [
+    68.15,
+    -10.25,
+    0
+   ],
+   "layer": "Top",
+   "lcsc": "C14663",
+   "gerber_pads": 2,
+   "inside_outline": true,
+   "inside_own_pads": true,
+   "from_pad_center_mm": 0.0,
+   "jlc_pads": 2,
+   "jlc_pads_on_own_gerber_pads": 2,
+   "jlc_pin1_on_kicad_pad": "1",
+   "pin_mapping": "by pin number"
+  },
+  "C17": {
+   "cpl": [
+    79.888,
+    -14.8,
+    0
+   ],
+   "layer": "Top",
+   "lcsc": "C14663",
+   "gerber_pads": 2,
+   "inside_outline": true,
+   "inside_own_pads": true,
+   "from_pad_center_mm": 0.001,
+   "jlc_pads": 2,
+   "jlc_pads_on_own_gerber_pads": 2,
+   "jlc_pin1_on_kicad_pad": "1",
+   "pin_mapping": "by pin number"
+  },
+  "C18": {
+   "cpl": [
+    70.3,
+    -46.73,
+    0
+   ],
+   "layer": "Top",
+   "lcsc": "C15850",
+   "gerber_pads": 2,
+   "inside_outline": true,
+   "inside_own_pads": true,
+   "from_pad_center_mm": 0.0,
+   "jlc_pads": 2,
+   "jlc_pads_on_own_gerber_pads": 2,
+   "jlc_pin1_on_kicad_pad": "1",
+   "pin_mapping": "by pin number"
+  },
+  "C19": {
+   "cpl": [
+    69.55,
+    -53.81,
+    270
+   ],
+   "layer": "Top",
+   "lcsc": "C15850",
+   "gerber_pads": 2,
+   "inside_outline": true,
+   "inside_own_pads": true,
+   "from_pad_center_mm": 0.0,
+   "jlc_pads": 2,
+   "jlc_pads_on_own_gerber_pads": 2,
+   "jlc_pin1_on_kicad_pad": "1",
+   "pin_mapping": "by pin number"
+  },
+  "C20": {
+   "cpl": [
+    55.6,
+    -61.25,
+    180
+   ],
+   "layer": "Top",
+   "lcsc": "C12891",
+   "gerber_pads": 2,
+   "inside_outline": true,
+   "inside_own_pads": true,
+   "from_pad_center_mm": 0.0,
+   "jlc_pads": 2,
+   "jlc_pads_on_own_gerber_pads": 2,
+   "jlc_pin1_on_kicad_pad": "1",
+   "pin_mapping": "by pin number"
+  },
+  "C22": {
+   "cpl": [
+    41.445,
+    -45.35,
+    0
+   ],
+   "layer": "Top",
+   "lcsc": "C14663",
+   "gerber_pads": 2,
+   "inside_outline": true,
+   "inside_own_pads": true,
+   "from_pad_center_mm": 0.0,
+   "jlc_pads": 2,
+   "jlc_pads_on_own_gerber_pads": 2,
+   "jlc_pin1_on_kicad_pad": "1",
+   "pin_mapping": "by pin number"
+  },
+  "C23": {
+   "cpl": [
+    41.575,
+    -54.65,
+    0
+   ],
+   "layer": "Top",
+   "lcsc": "C14663",
+   "gerber_pads": 2,
+   "inside_outline": true,
+   "inside_own_pads": true,
+   "from_pad_center_mm": 0.0,
+   "jlc_pads": 2,
+   "jlc_pads_on_own_gerber_pads": 2,
+   "jlc_pin1_on_kicad_pad": "1",
+   "pin_mapping": "by pin number"
+  },
+  "C24": {
+   "cpl": [
+    55.155,
+    -47.025,
+    0
+   ],
+   "layer": "Top",
+   "lcsc": "C14663",
+   "gerber_pads": 2,
+   "inside_outline": true,
+   "inside_own_pads": true,
+   "from_pad_center_mm": 0.0,
+   "jlc_pads": 2,
+   "jlc_pads_on_own_gerber_pads": 2,
+   "jlc_pin1_on_kicad_pad": "1",
+   "pin_mapping": "by pin number"
+  },
+  "C25": {
+   "cpl": [
+    55.155,
+    -52.975,
+    0
+   ],
+   "layer": "Top",
+   "lcsc": "C14663",
+   "gerber_pads": 2,
+   "inside_outline": true,
+   "inside_own_pads": true,
+   "from_pad_center_mm": 0.0,
+   "jlc_pads": 2,
+   "jlc_pads_on_own_gerber_pads": 2,
+   "jlc_pin1_on_kicad_pad": "1",
+   "pin_mapping": "by pin number"
+  },
+  "C26": {
+   "cpl": [
+    67.115,
+    -74.525,
+    0
+   ],
+   "layer": "Top",
+   "lcsc": "C14663",
+   "gerber_pads": 2,
+   "inside_outline": true,
+   "inside_own_pads": true,
+   "from_pad_center_mm": 0.0,
+   "jlc_pads": 2,
+   "jlc_pads_on_own_gerber_pads": 2,
+   "jlc_pin1_on_kicad_pad": "1",
+   "pin_mapping": "by pin number"
+  },
+  "C27": {
+   "cpl": [
+    54.865,
+    -66.775,
+    180
+   ],
+   "layer": "Top",
+   "lcsc": "C14663",
+   "gerber_pads": 2,
+   "inside_outline": true,
+   "inside_own_pads": true,
+   "from_pad_center_mm": 0.0,
+   "jlc_pads": 2,
+   "jlc_pads_on_own_gerber_pads": 2,
+   "jlc_pin1_on_kicad_pad": "1",
+   "pin_mapping": "by pin number"
+  },
+  "C28": {
+   "cpl": [
+    47.865,
+    -66.775,
+    180
+   ],
+   "layer": "Top",
+   "lcsc": "C14663",
+   "gerber_pads": 2,
+   "inside_outline": true,
+   "inside_own_pads": true,
+   "from_pad_center_mm": 0.0,
+   "jlc_pads": 2,
+   "jlc_pads_on_own_gerber_pads": 2,
+   "jlc_pin1_on_kicad_pad": "1",
+   "pin_mapping": "by pin number"
+  },
+  "C29": {
+   "cpl": [
+    40.865,
+    -66.775,
+    180
+   ],
+   "layer": "Top",
+   "lcsc": "C14663",
+   "gerber_pads": 2,
+   "inside_outline": true,
+   "inside_own_pads": true,
+   "from_pad_center_mm": 0.0,
+   "jlc_pads": 2,
+   "jlc_pads_on_own_gerber_pads": 2,
+   "jlc_pin1_on_kicad_pad": "1",
+   "pin_mapping": "by pin number"
+  },
+  "C30": {
+   "cpl": [
+    33.865,
+    -66.775,
+    180
+   ],
+   "layer": "Top",
+   "lcsc": "C14663",
+   "gerber_pads": 2,
+   "inside_outline": true,
+   "inside_own_pads": true,
+   "from_pad_center_mm": 0.0,
+   "jlc_pads": 2,
+   "jlc_pads_on_own_gerber_pads": 2,
+   "jlc_pin1_on_kicad_pad": "1",
+   "pin_mapping": "by pin number"
+  },
+  "C31": {
+   "cpl": [
+    29.655,
+    -77.225,
+    0
+   ],
+   "layer": "Top",
+   "lcsc": "C14663",
+   "gerber_pads": 2,
+   "inside_outline": true,
+   "inside_own_pads": true,
+   "from_pad_center_mm": 0.0,
+   "jlc_pads": 2,
+   "jlc_pads_on_own_gerber_pads": 2,
+   "jlc_pin1_on_kicad_pad": "1",
+   "pin_mapping": "by pin number"
+  },
+  "C32": {
+   "cpl": [
+    6.95,
+    -87.57,
+    0
+   ],
+   "layer": "Top",
+   "lcsc": "C9192",
+   "gerber_pads": 2,
+   "inside_outline": true,
+   "inside_own_pads": true,
+   "from_pad_center_mm": 0.0
+  },
+  "C33": {
+   "cpl": [
+    115.7,
+    -42.0,
+    90
+   ],
+   "layer": "Top",
+   "lcsc": "C15850",
+   "gerber_pads": 2,
+   "inside_outline": true,
+   "inside_own_pads": true,
+   "from_pad_center_mm": 0.0,
+   "jlc_pads": 2,
+   "jlc_pads_on_own_gerber_pads": 2,
+   "jlc_pin1_on_kicad_pad": "1",
+   "pin_mapping": "by pin number"
+  },
+  "C34": {
+   "cpl": [
+    109.7,
+    -58.06,
+    180
+   ],
+   "layer": "Top",
+   "lcsc": "C15850",
+   "gerber_pads": 2,
+   "inside_outline": true,
+   "inside_own_pads": true,
+   "from_pad_center_mm": 0.0,
+   "jlc_pads": 2,
+   "jlc_pads_on_own_gerber_pads": 2,
+   "jlc_pin1_on_kicad_pad": "1",
+   "pin_mapping": "by pin number"
+  },
+  "C35": {
+   "cpl": [
+    102.8,
+    -64.5,
+    180
+   ],
+   "layer": "Top",
+   "lcsc": "C28323",
+   "gerber_pads": 2,
+   "inside_outline": true,
+   "inside_own_pads": true,
+   "from_pad_center_mm": 0.0
+  },
+  "C36": {
+   "cpl": [
+    102.8,
+    -61.5,
+    180
+   ],
+   "layer": "Top",
+   "lcsc": "C15850",
+   "gerber_pads": 2,
+   "inside_outline": true,
+   "inside_own_pads": true,
+   "from_pad_center_mm": 0.0,
+   "jlc_pads": 2,
+   "jlc_pads_on_own_gerber_pads": 2,
+   "jlc_pin1_on_kicad_pad": "1",
+   "pin_mapping": "by pin number"
+  },
+  "C37": {
+   "cpl": [
+    88.575,
+    -42.35,
+    0
+   ],
+   "layer": "Top",
+   "lcsc": "C14663",
+   "gerber_pads": 2,
+   "inside_outline": true,
+   "inside_own_pads": true,
+   "from_pad_center_mm": 0.0,
+   "jlc_pads": 2,
+   "jlc_pads_on_own_gerber_pads": 2,
+   "jlc_pin1_on_kicad_pad": "1",
+   "pin_mapping": "by pin number"
+  },
+  "C38": {
+   "cpl": [
+    88.325,
+    -57.65,
+    180
+   ],
+   "layer": "Top",
+   "lcsc": "C14663",
+   "gerber_pads": 2,
+   "inside_outline": true,
+   "inside_own_pads": true,
+   "from_pad_center_mm": 0.0,
+   "jlc_pads": 2,
+   "jlc_pads_on_own_gerber_pads": 2,
+   "jlc_pin1_on_kicad_pad": "1",
+   "pin_mapping": "by pin number"
+  },
+  "C39": {
+   "cpl": [
+    90.638,
+    -60.775,
+    0
+   ],
+   "layer": "Top",
+   "lcsc": "C14663",
+   "gerber_pads": 2,
+   "inside_outline": true,
+   "inside_own_pads": true,
+   "from_pad_center_mm": 0.001,
+   "jlc_pads": 2,
+   "jlc_pads_on_own_gerber_pads": 2,
+   "jlc_pin1_on_kicad_pad": "1",
+   "pin_mapping": "by pin number"
+  },
+  "C40": {
+   "cpl": [
+    86.638,
+    -60.525,
+    180
+   ],
+   "layer": "Top",
+   "lcsc": "C28323",
+   "gerber_pads": 2,
+   "inside_outline": true,
+   "inside_own_pads": true,
+   "from_pad_center_mm": 0.001
+  },
+  "C41": {
+   "cpl": [
+    83.062,
+    -68.2,
+    270
+   ],
+   "layer": "Top",
+   "lcsc": "C28323",
+   "gerber_pads": 2,
+   "inside_outline": true,
+   "inside_own_pads": true,
+   "from_pad_center_mm": 0.001
+  },
+  "C42": {
+   "cpl": [
+    82.312,
+    -60.8,
+    180
+   ],
+   "layer": "Top",
+   "lcsc": "C14663",
+   "gerber_pads": 2,
+   "inside_outline": true,
+   "inside_own_pads": true,
+   "from_pad_center_mm": 0.001,
+   "jlc_pads": 2,
+   "jlc_pads_on_own_gerber_pads": 2,
+   "jlc_pin1_on_kicad_pad": "1",
+   "pin_mapping": "by pin number"
+  },
+  "C43": {
+   "cpl": [
+    93.713,
+    -70.385,
+    180
+   ],
+   "layer": "Top",
+   "lcsc": "C106246",
+   "gerber_pads": 2,
+   "inside_outline": true,
+   "inside_own_pads": true,
+   "from_pad_center_mm": 0.0,
+   "jlc_pads": 2,
+   "jlc_pads_on_own_gerber_pads": 2,
+   "jlc_pin1_on_kicad_pad": "1",
+   "pin_mapping": "by pin number"
+  },
+  "C44": {
+   "cpl": [
+    94.775,
+    -68.115,
+    0
+   ],
+   "layer": "Top",
+   "lcsc": "C1653",
+   "gerber_pads": 2,
+   "inside_outline": true,
+   "inside_own_pads": true,
+   "from_pad_center_mm": 0.0,
+   "jlc_pads": 2,
+   "jlc_pads_on_own_gerber_pads": 2,
+   "jlc_pin1_on_kicad_pad": "1",
+   "pin_mapping": "by pin number"
+  },
+  "C45": {
+   "cpl": [
+    105.975,
+    -72.365,
+    0
+   ],
+   "layer": "Top",
+   "lcsc": "C14663",
+   "gerber_pads": 2,
+   "inside_outline": true,
+   "inside_own_pads": true,
+   "from_pad_center_mm": 0.0,
+   "jlc_pads": 2,
+   "jlc_pads_on_own_gerber_pads": 2,
+   "jlc_pin1_on_kicad_pad": "1",
+   "pin_mapping": "by pin number"
+  },
+  "C46": {
+   "cpl": [
+    106.225,
+    -69.865,
+    0
+   ],
+   "layer": "Top",
+   "lcsc": "C28323",
+   "gerber_pads": 2,
+   "inside_outline": true,
+   "inside_own_pads": true,
+   "from_pad_center_mm": 0.0
+  },
+  "C47": {
+   "cpl": [
+    97.17,
+    -57.515,
+    180
+   ],
+   "layer": "Top",
+   "lcsc": "C14663",
+   "gerber_pads": 2,
+   "inside_outline": true,
+   "inside_own_pads": true,
+   "from_pad_center_mm": 0.0,
+   "jlc_pads": 2,
+   "jlc_pads_on_own_gerber_pads": 2,
+   "jlc_pin1_on_kicad_pad": "1",
+   "pin_mapping": "by pin number"
+  },
+  "C48": {
+   "cpl": [
+    83.12,
+    -57.515,
+    180
+   ],
+   "layer": "Top",
+   "lcsc": "C14663",
+   "gerber_pads": 2,
+   "inside_outline": true,
+   "inside_own_pads": true,
+   "from_pad_center_mm": 0.0,
+   "jlc_pads": 2,
+   "jlc_pads_on_own_gerber_pads": 2,
+   "jlc_pin1_on_kicad_pad": "1",
+   "pin_mapping": "by pin number"
+  },
+  "C49": {
+   "cpl": [
+    85.862,
+    -73.8,
+    90
+   ],
+   "layer": "Top",
+   "lcsc": "C28323",
+   "gerber_pads": 2,
+   "inside_outline": true,
+   "inside_own_pads": true,
+   "from_pad_center_mm": 0.001
+  },
+  "C50": {
+   "cpl": [
+    82.612,
+    -76.05,
+    180
+   ],
+   "layer": "Top",
+   "lcsc": "C14663",
+   "gerber_pads": 2,
+   "inside_outline": true,
+   "inside_own_pads": true,
+   "from_pad_center_mm": 0.001,
+   "jlc_pads": 2,
+   "jlc_pads_on_own_gerber_pads": 2,
+   "jlc_pin1_on_kicad_pad": "1",
+   "pin_mapping": "by pin number"
+  },
+  "C52": {
+   "cpl": [
+    68.15,
+    -25.75,
+    0
+   ],
+   "layer": "Top",
+   "lcsc": "C14663",
+   "gerber_pads": 2,
+   "inside_outline": true,
+   "inside_own_pads": true,
+   "from_pad_center_mm": 0.0,
+   "jlc_pads": 2,
+   "jlc_pads_on_own_gerber_pads": 2,
+   "jlc_pin1_on_kicad_pad": "1",
+   "pin_mapping": "by pin number"
+  },
+  "C53": {
+   "cpl": [
+    68.15,
+    -20.25,
+    0
+   ],
+   "layer": "Top",
+   "lcsc": "C14663",
+   "gerber_pads": 2,
+   "inside_outline": true,
+   "inside_own_pads": true,
+   "from_pad_center_mm": 0.0,
+   "jlc_pads": 2,
+   "jlc_pads_on_own_gerber_pads": 2,
+   "jlc_pin1_on_kicad_pad": "1",
+   "pin_mapping": "by pin number"
+  },
+  "C54": {
+   "cpl": [
+    89.888,
+    -14.8,
+    0
+   ],
+   "layer": "Top",
+   "lcsc": "C14663",
+   "gerber_pads": 2,
+   "inside_outline": true,
+   "inside_own_pads": true,
+   "from_pad_center_mm": 0.001,
+   "jlc_pads": 2,
+   "jlc_pads_on_own_gerber_pads": 2,
+   "jlc_pin1_on_kicad_pad": "1",
+   "pin_mapping": "by pin number"
+  },
+  "C60": {
+   "cpl": [
+    74.15,
+    -35.25,
+    270
+   ],
+   "layer": "Top",
+   "lcsc": "C1848",
+   "gerber_pads": 2,
+   "inside_outline": true,
+   "inside_own_pads": true,
+   "from_pad_center_mm": 0.0,
+   "jlc_pads": 2,
+   "jlc_pads_on_own_gerber_pads": 2,
+   "jlc_pin1_on_kicad_pad": "1",
+   "pin_mapping": "by pin number"
+  },
+  "C61": {
+   "cpl": [
+    84.15,
+    -35.25,
+    270
+   ],
+   "layer": "Top",
+   "lcsc": "C1848",
+   "gerber_pads": 2,
+   "inside_outline": true,
+   "inside_own_pads": true,
+   "from_pad_center_mm": 0.0,
+   "jlc_pads": 2,
+   "jlc_pads_on_own_gerber_pads": 2,
+   "jlc_pin1_on_kicad_pad": "1",
+   "pin_mapping": "by pin number"
+  },
+  "C62": {
+   "cpl": [
+    94.9,
+    -27.25,
+    180
+   ],
+   "layer": "Top",
+   "lcsc": "C342695",
+   "gerber_pads": 2,
+   "inside_outline": true,
+   "inside_own_pads": true,
+   "from_pad_center_mm": 0.0
+  },
+  "C63": {
+   "cpl": [
+    94.15,
+    -33.75,
+    0
+   ],
+   "layer": "Top",
+   "lcsc": "C106246",
+   "gerber_pads": 2,
+   "inside_outline": true,
+   "inside_own_pads": true,
+   "from_pad_center_mm": 0.0,
+   "jlc_pads": 2,
+   "jlc_pads_on_own_gerber_pads": 2,
+   "jlc_pin1_on_kicad_pad": "1",
+   "pin_mapping": "by pin number"
+  },
+  "C64": {
+   "cpl": [
+    61.75,
+    -30.625,
+    180
+   ],
+   "layer": "Top",
+   "lcsc": "C14663",
+   "gerber_pads": 2,
+   "inside_outline": true,
+   "inside_own_pads": true,
+   "from_pad_center_mm": 0.0,
+   "jlc_pads": 2,
+   "jlc_pads_on_own_gerber_pads": 2,
+   "jlc_pin1_on_kicad_pad": "1",
+   "pin_mapping": "by pin number"
+  },
+  "C65": {
+   "cpl": [
+    67.888,
+    -27.8,
+    0
+   ],
+   "layer": "Top",
+   "lcsc": "C14663",
+   "gerber_pads": 2,
+   "inside_outline": true,
+   "inside_own_pads": true,
+   "from_pad_center_mm": 0.001,
+   "jlc_pads": 2,
+   "jlc_pads_on_own_gerber_pads": 2,
+   "jlc_pin1_on_kicad_pad": "1",
+   "pin_mapping": "by pin number"
+  },
+  "C66": {
+   "cpl": [
+    76.15,
+    -28.25,
+    0
+   ],
+   "layer": "Top",
+   "lcsc": "C14663",
+   "gerber_pads": 2,
+   "inside_outline": true,
+   "inside_own_pads": true,
+   "from_pad_center_mm": 0.0,
+   "jlc_pads": 2,
+   "jlc_pads_on_own_gerber_pads": 2,
+   "jlc_pin1_on_kicad_pad": "1",
+   "pin_mapping": "by pin number"
+  },
+  "C67": {
+   "cpl": [
+    87.4,
+    -34.25,
+    0
+   ],
+   "layer": "Top",
+   "lcsc": "C14663",
+   "gerber_pads": 2,
+   "inside_outline": true,
+   "inside_own_pads": true,
+   "from_pad_center_mm": 0.0,
+   "jlc_pads": 2,
+   "jlc_pads_on_own_gerber_pads": 2,
+   "jlc_pin1_on_kicad_pad": "1",
+   "pin_mapping": "by pin number"
+  },
+  "C68": {
+   "cpl": [
+    96.65,
+    -30.25,
+    0
+   ],
+   "layer": "Top",
+   "lcsc": "C14663",
+   "gerber_pads": 2,
+   "inside_outline": true,
+   "inside_own_pads": true,
+   "from_pad_center_mm": 0.0,
+   "jlc_pads": 2,
+   "jlc_pads_on_own_gerber_pads": 2,
+   "jlc_pin1_on_kicad_pad": "1",
+   "pin_mapping": "by pin number"
+  },
+  "C69": {
+   "cpl": [
+    91.638,
+    -36.8,
+    90
+   ],
+   "layer": "Top",
+   "lcsc": "C14663",
+   "gerber_pads": 2,
+   "inside_outline": true,
+   "inside_own_pads": true,
+   "from_pad_center_mm": 0.001,
+   "jlc_pads": 2,
+   "jlc_pads_on_own_gerber_pads": 2,
+   "jlc_pin1_on_kicad_pad": "1",
+   "pin_mapping": "by pin number"
+  },
+  "C70": {
+   "cpl": [
+    73.638,
+    -39.5,
+    270
+   ],
+   "layer": "Top",
+   "lcsc": "C14663",
+   "gerber_pads": 2,
+   "inside_outline": true,
+   "inside_own_pads": true,
+   "from_pad_center_mm": 0.001,
+   "jlc_pads": 2,
+   "jlc_pads_on_own_gerber_pads": 2,
+   "jlc_pin1_on_kicad_pad": "1",
+   "pin_mapping": "by pin number"
+  },
+  "C71": {
+   "cpl": [
+    82.388,
+    -38.75,
+    0
+   ],
+   "layer": "Top",
+   "lcsc": "C14663",
+   "gerber_pads": 2,
+   "inside_outline": true,
+   "inside_own_pads": true,
+   "from_pad_center_mm": 0.001,
+   "jlc_pads": 2,
+   "jlc_pads_on_own_gerber_pads": 2,
+   "jlc_pin1_on_kicad_pad": "1",
+   "pin_mapping": "by pin number"
+  },
+  "C72": {
+   "cpl": [
+    100.388,
+    -38.25,
+    0
+   ],
+   "layer": "Top",
+   "lcsc": "C14663",
+   "gerber_pads": 2,
+   "inside_outline": true,
+   "inside_own_pads": true,
+   "from_pad_center_mm": 0.001,
+   "jlc_pads": 2,
+   "jlc_pads_on_own_gerber_pads": 2,
+   "jlc_pin1_on_kicad_pad": "1",
+   "pin_mapping": "by pin number"
+  },
+  "D1": {
+   "cpl": [
+    147.96,
+    -78.1,
+    270
+   ],
+   "layer": "Top",
+   "lcsc": "C14996",
+   "gerber_pads": 2,
+   "inside_outline": true,
+   "inside_own_pads": true,
+   "from_pad_center_mm": 0.0,
+   "jlc_pads": 2,
+   "jlc_pads_on_own_gerber_pads": 2,
+   "jlc_pin1_on_kicad_pad": "1",
+   "pin_mapping": "by pin number"
+  },
+  "D2": {
+   "cpl": [
+    147.96,
+    -70.35,
+    90
+   ],
+   "layer": "Top",
+   "lcsc": "C135085",
+   "gerber_pads": 2,
+   "inside_outline": true,
+   "inside_own_pads": true,
+   "from_pad_center_mm": 0.0,
+   "jlc_pads": 2,
+   "jlc_pads_on_own_gerber_pads": 2,
+   "jlc_pin1_on_kicad_pad": "1",
+   "pin_mapping": "by pin number"
+  },
+  "D3": {
+   "cpl": [
+    160.79,
+    -44.19,
+    270
+   ],
+   "layer": "Top",
+   "lcsc": "C8598",
+   "gerber_pads": 2,
+   "inside_outline": true,
+   "inside_own_pads": true,
+   "from_pad_center_mm": 0.0
+  },
+  "D4": {
+   "cpl": [
+    21.775,
+    -19.8,
+    0
+   ],
+   "layer": "Top",
+   "lcsc": "C12624",
+   "gerber_pads": 2,
+   "inside_outline": true,
+   "inside_own_pads": true,
+   "from_pad_center_mm": 0.0,
+   "jlc_pads": 2,
+   "jlc_pads_on_own_gerber_pads": 2,
+   "jlc_pin1_on_kicad_pad": "1",
+   "pin_mapping": "by pin number"
+  },
+  "D5": {
+   "cpl": [
+    100.713,
+    -40.95,
+    270
+   ],
+   "layer": "Top",
+   "lcsc": "C2286",
+   "gerber_pads": 2,
+   "inside_outline": true,
+   "inside_own_pads": true,
+   "from_pad_center_mm": 0.0,
+   "jlc_pads": 2,
+   "jlc_pads_on_own_gerber_pads": 2,
+   "jlc_pin1_on_kicad_pad": "2",
+   "pin_mapping": "by pin function"
+  },
+  "D6": {
+   "cpl": [
+    86.112,
+    -11.175,
+    0
+   ],
+   "layer": "Top",
+   "lcsc": "C2287",
+   "gerber_pads": 2,
+   "inside_outline": true,
+   "inside_own_pads": true,
+   "from_pad_center_mm": 0.001,
+   "jlc_pads": 2,
+   "jlc_pads_on_own_gerber_pads": 2,
+   "jlc_pin1_on_kicad_pad": "2",
+   "pin_mapping": "by pin function"
+  },
+  "D7": {
+   "cpl": [
+    68.85,
+    -57.575,
+    270
+   ],
+   "layer": "Top",
+   "lcsc": "C12624",
+   "gerber_pads": 2,
+   "inside_outline": true,
+   "inside_own_pads": true,
+   "from_pad_center_mm": 0.0,
+   "jlc_pads": 2,
+   "jlc_pads_on_own_gerber_pads": 2,
+   "jlc_pin1_on_kicad_pad": "1",
+   "pin_mapping": "by pin number"
+  },
+  "D8": {
+   "cpl": [
+    103.05,
+    -57.425,
+    0
+   ],
+   "layer": "Top",
+   "lcsc": "C12624",
+   "gerber_pads": 2,
+   "inside_outline": true,
+   "inside_own_pads": true,
+   "from_pad_center_mm": 0.0,
+   "jlc_pads": 2,
+   "jlc_pads_on_own_gerber_pads": 2,
+   "jlc_pin1_on_kicad_pad": "1",
+   "pin_mapping": "by pin number"
+  },
+  "D9": {
+   "cpl": [
+    91.463,
+    -79.05,
+    0
+   ],
+   "layer": "Top",
+   "lcsc": "C2286",
+   "gerber_pads": 2,
+   "inside_outline": true,
+   "inside_own_pads": true,
+   "from_pad_center_mm": 0.001,
+   "jlc_pads": 2,
+   "jlc_pads_on_own_gerber_pads": 2,
+   "jlc_pin1_on_kicad_pad": "2",
+   "pin_mapping": "by pin function"
+  },
+  "D10": {
+   "cpl": [
+    100.905,
+    -85.5,
+    90
+   ],
+   "layer": "Top",
+   "lcsc": "C113957",
+   "gerber_pads": 2,
+   "inside_outline": true,
+   "inside_own_pads": true,
+   "from_pad_center_mm": 0.0,
+   "jlc_pads": 2,
+   "jlc_pads_on_own_gerber_pads": 2,
+   "jlc_pin1_on_kicad_pad": "1",
+   "pin_mapping": "by pin number"
+  },
+  "D11": {
+   "cpl": [
+    93.285,
+    -85.5,
+    90
+   ],
+   "layer": "Top",
+   "lcsc": "C113958",
+   "gerber_pads": 2,
+   "inside_outline": true,
+   "inside_own_pads": true,
+   "from_pad_center_mm": 0.0,
+   "jlc_pads": 2,
+   "jlc_pads_on_own_gerber_pads": 2,
+   "jlc_pin1_on_kicad_pad": "1",
+   "pin_mapping": "by pin number"
+  },
+  "D20": {
+   "cpl": [
+    52.565,
+    -82.9,
+    0
+   ],
+   "layer": "Top",
+   "lcsc": "C32677",
+   "gerber_pads": 3,
+   "inside_outline": true,
+   "inside_own_pads": true,
+   "from_pad_center_mm": 0.055
+  },
+  "D21": {
+   "cpl": [
+    48.215,
+    -82.685,
+    270
+   ],
+   "layer": "Top",
+   "lcsc": "C32677",
+   "gerber_pads": 3,
+   "inside_outline": true,
+   "inside_own_pads": true,
+   "from_pad_center_mm": 0.055
+  },
+  "D22": {
+   "cpl": [
+    44.195,
+    -82.685,
+    270
+   ],
+   "layer": "Top",
+   "lcsc": "C32677",
+   "gerber_pads": 3,
+   "inside_outline": true,
+   "inside_own_pads": true,
+   "from_pad_center_mm": 0.055
+  },
+  "D23": {
+   "cpl": [
+    40.175,
+    -82.685,
+    270
+   ],
+   "layer": "Top",
+   "lcsc": "C32677",
+   "gerber_pads": 3,
+   "inside_outline": true,
+   "inside_own_pads": true,
+   "from_pad_center_mm": 0.055
+  },
+  "D25": {
+   "cpl": [
+    32.135,
+    -82.685,
+    270
+   ],
+   "layer": "Top",
+   "lcsc": "C32677",
+   "gerber_pads": 3,
+   "inside_outline": true,
+   "inside_own_pads": true,
+   "from_pad_center_mm": 0.055
+  },
+  "D41": {
+   "cpl": [
+    118.98,
+    -55.9,
+    0
+   ],
+   "layer": "Top",
+   "lcsc": "C12624",
+   "gerber_pads": 2,
+   "inside_outline": true,
+   "inside_own_pads": true,
+   "from_pad_center_mm": 0.0,
+   "jlc_pads": 2,
+   "jlc_pads_on_own_gerber_pads": 2,
+   "jlc_pin1_on_kicad_pad": "1",
+   "pin_mapping": "by pin number"
+  },
+  "D42": {
+   "cpl": [
+    127.98,
+    -55.9,
+    0
+   ],
+   "layer": "Top",
+   "lcsc": "C12624",
+   "gerber_pads": 2,
+   "inside_outline": true,
+   "inside_own_pads": true,
+   "from_pad_center_mm": 0.0,
+   "jlc_pads": 2,
+   "jlc_pads_on_own_gerber_pads": 2,
+   "jlc_pin1_on_kicad_pad": "1",
+   "pin_mapping": "by pin number"
+  },
+  "D43": {
+   "cpl": [
+    127.98,
+    -58.15,
+    180
+   ],
+   "layer": "Top",
+   "lcsc": "C12624",
+   "gerber_pads": 2,
+   "inside_outline": true,
+   "inside_own_pads": true,
+   "from_pad_center_mm": 0.0,
+   "jlc_pads": 2,
+   "jlc_pads_on_own_gerber_pads": 2,
+   "jlc_pin1_on_kicad_pad": "1",
+   "pin_mapping": "by pin number"
+  },
+  "D51": {
+   "cpl": [
+    123.517,
+    -56.15,
+    0
+   ],
+   "layer": "Top",
+   "lcsc": "C81598",
+   "gerber_pads": 2,
+   "inside_outline": true,
+   "inside_own_pads": true,
+   "from_pad_center_mm": 0.001
+  },
+  "D52": {
+   "cpl": [
+    132.518,
+    -56.15,
+    0
+   ],
+   "layer": "Top",
+   "lcsc": "C81598",
+   "gerber_pads": 2,
+   "inside_outline": true,
+   "inside_own_pads": true,
+   "from_pad_center_mm": 0.001
+  },
+  "D53": {
+   "cpl": [
+    123.692,
+    -58.9,
+    180
+   ],
+   "layer": "Top",
+   "lcsc": "C81598",
+   "gerber_pads": 2,
+   "inside_outline": true,
+   "inside_own_pads": true,
+   "from_pad_center_mm": 0.0
+  },
+  "D54": {
+   "cpl": [
+    136.73,
+    -57.4,
+    270
+   ],
+   "layer": "Top",
+   "lcsc": "C81598",
+   "gerber_pads": 2,
+   "inside_outline": true,
+   "inside_own_pads": true,
+   "from_pad_center_mm": 0.0
+  },
+  "D60": {
+   "cpl": [
+    70.188,
+    -32.55,
+    270
+   ],
+   "layer": "Top",
+   "lcsc": "C12624",
+   "gerber_pads": 2,
+   "inside_outline": true,
+   "inside_own_pads": true,
+   "from_pad_center_mm": 0.001,
+   "jlc_pads": 2,
+   "jlc_pads_on_own_gerber_pads": 2,
+   "jlc_pin1_on_kicad_pad": "1",
+   "pin_mapping": "by pin number"
+  },
+  "D61": {
+   "cpl": [
+    71.862,
+    -43.275,
+    180
+   ],
+   "layer": "Top",
+   "lcsc": "C12624",
+   "gerber_pads": 2,
+   "inside_outline": true,
+   "inside_own_pads": true,
+   "from_pad_center_mm": 0.001,
+   "jlc_pads": 2,
+   "jlc_pads_on_own_gerber_pads": 2,
+   "jlc_pin1_on_kicad_pad": "1",
+   "pin_mapping": "by pin number"
+  },
+  "D62": {
+   "cpl": [
+    100.138,
+    -33.725,
+    180
+   ],
+   "layer": "Top",
+   "lcsc": "C12624",
+   "gerber_pads": 2,
+   "inside_outline": true,
+   "inside_own_pads": true,
+   "from_pad_center_mm": 0.001,
+   "jlc_pads": 2,
+   "jlc_pads_on_own_gerber_pads": 2,
+   "jlc_pin1_on_kicad_pad": "1",
+   "pin_mapping": "by pin number"
+  },
+  "F1": {
+   "cpl": [
+    147.96,
+    -84.5,
+    90
+   ],
+   "layer": "Top",
+   "lcsc": "C151135",
+   "gerber_pads": 2,
+   "inside_outline": true,
+   "inside_own_pads": true,
+   "from_pad_center_mm": 0.0,
+   "jlc_pads": 2,
+   "jlc_pads_on_own_gerber_pads": 2,
+   "jlc_pin1_on_kicad_pad": "1",
+   "pin_mapping": "by pin number"
+  },
+  "J1": {
+   "cpl": [
+    150.5,
+    -90.0,
+    0
+   ],
+   "layer": "Top",
+   "lcsc": "C441204",
+   "gerber_pads": 2,
+   "inside_outline": true,
+   "inside_own_pads": true,
+   "from_pad_center_mm": 0.0
+  },
+  "J2": {
+   "cpl": [
+    37.0,
+    -89.32,
+    0
+   ],
+   "layer": "Top",
+   "lcsc": "C77838",
+   "gerber_pads": 27,
+   "inside_outline": true,
+   "inside_own_pads": true,
+   "from_pad_center_mm": 0.0
+  },
+  "J3": {
+   "cpl": [
+    99.0,
+    -92.0,
+    0
+   ],
+   "layer": "Top",
+   "lcsc": "C441184",
+   "gerber_pads": 4,
+   "inside_outline": true,
+   "inside_own_pads": true,
+   "from_pad_center_mm": 0.0
+  },
+  "J4": {
+   "cpl": [
+    128.5,
+    -92.0,
+    0
+   ],
+   "layer": "Top",
+   "lcsc": "C441185",
+   "gerber_pads": 5,
+   "inside_outline": true,
+   "inside_own_pads": true,
+   "from_pad_center_mm": 0.0
+  },
+  "J9": {
+   "cpl": [
+    53.75,
+    -34.395,
+    270
+   ],
+   "layer": "Top",
+   "lcsc": "C492401",
+   "gerber_pads": 2,
+   "inside_outline": true,
+   "inside_own_pads": true,
+   "from_pad_center_mm": 0.0
+  },
+  "JP1": {
+   "cpl": [
+    160.79,
+    -30.77,
+    270
+   ],
+   "layer": "Top",
+   "lcsc": "C492401",
+   "gerber_pads": 2,
+   "inside_outline": true,
+   "inside_own_pads": true,
+   "from_pad_center_mm": 0.0
+  },
+  "JP2": {
+   "cpl": [
+    88.88,
+    -27.25,
+    180
+   ],
+   "layer": "Top",
+   "lcsc": "C492401",
+   "gerber_pads": 2,
+   "inside_outline": true,
+   "inside_own_pads": true,
+   "from_pad_center_mm": 0.0
+  },
+  "L1": {
+   "cpl": [
+    159.9,
+    -37.845,
+    0
+   ],
+   "layer": "Top",
+   "lcsc": "C83451",
+   "gerber_pads": 2,
+   "inside_outline": true,
+   "inside_own_pads": true,
+   "from_pad_center_mm": 0.0
+  },
+  "PS1": {
+   "cpl": [
+    63.0,
+    -50.0,
+    270
+   ],
+   "layer": "Top",
+   "lcsc": "C512048",
+   "gerber_pads": 4,
+   "inside_outline": true,
+   "inside_own_pads": true,
+   "from_pad_center_mm": 0.0
+  },
+  "PS2": {
+   "cpl": [
+    110.7,
+    -50.0,
+    270
+   ],
+   "layer": "Top",
+   "lcsc": "C7465188",
+   "gerber_pads": 4,
+   "inside_outline": true,
+   "inside_own_pads": true,
+   "from_pad_center_mm": 0.0
+  },
+  "Q1": {
+   "cpl": [
+    93.546,
+    -73.635,
+    180
+   ],
+   "layer": "Top",
+   "lcsc": "C8545",
+   "gerber_pads": 3,
+   "inside_outline": true,
+   "inside_own_pads": true,
+   "from_pad_center_mm": 0.021
+  },
+  "Q2": {
+   "cpl": [
+    82.383,
+    -78.95,
+    180
+   ],
+   "layer": "Top",
+   "lcsc": "C8545",
+   "gerber_pads": 3,
+   "inside_outline": true,
+   "inside_own_pads": true,
+   "from_pad_center_mm": 0.02
+  },
+  "R1": {
+   "cpl": [
+    154.65,
+    -42.155,
+    90
+   ],
+   "layer": "Top",
+   "lcsc": "C25967",
+   "gerber_pads": 2,
+   "inside_outline": true,
+   "inside_own_pads": true,
+   "from_pad_center_mm": 0.0
+  },
+  "R2": {
+   "cpl": [
+    151.65,
+    -41.405,
+    180
+   ],
+   "layer": "Top",
+   "lcsc": "C25804",
+   "gerber_pads": 2,
+   "inside_outline": true,
+   "inside_own_pads": true,
+   "from_pad_center_mm": 0.0
+  },
+  "R3": {
+   "cpl": [
+    148.6,
+    -43.905,
+    90
+   ],
+   "layer": "Top",
+   "lcsc": "C25967",
+   "gerber_pads": 2,
+   "inside_outline": true,
+   "inside_own_pads": true,
+   "from_pad_center_mm": 0.0
+  },
+  "R4": {
+   "cpl": [
+    150.85,
+    -44.385,
+    90
+   ],
+   "layer": "Top",
+   "lcsc": "C25803",
+   "gerber_pads": 2,
+   "inside_outline": true,
+   "inside_own_pads": true,
+   "from_pad_center_mm": 0.0
+  },
+  "R5": {
+   "cpl": [
+    145.6,
+    -43.135,
+    180
+   ],
+   "layer": "Top",
+   "lcsc": "C2930064",
+   "gerber_pads": 2,
+   "inside_outline": true,
+   "inside_own_pads": true,
+   "from_pad_center_mm": 0.0
+  },
+  "R6": {
+   "cpl": [
+    154.65,
+    -29.595,
+    90
+   ],
+   "layer": "Top",
+   "lcsc": "C25803",
+   "gerber_pads": 2,
+   "inside_outline": true,
+   "inside_own_pads": true,
+   "from_pad_center_mm": 0.0
+  },
+  "R7": {
+   "cpl": [
+    23.35,
+    -21.8,
+    180
+   ],
+   "layer": "Top",
+   "lcsc": "C4190",
+   "gerber_pads": 2,
+   "inside_outline": true,
+   "inside_own_pads": true,
+   "from_pad_center_mm": 0.0
+  },
+  "R8": {
+   "cpl": [
+    138.68,
+    -2.5,
+    0
+   ],
+   "layer": "Top",
+   "lcsc": "C25803",
+   "gerber_pads": 2,
+   "inside_outline": true,
+   "inside_own_pads": true,
+   "from_pad_center_mm": 0.0
+  },
+  "R9": {
+   "cpl": [
+    134.64,
+    -2.5,
+    180
+   ],
+   "layer": "Top",
+   "lcsc": "C25803",
+   "gerber_pads": 2,
+   "inside_outline": true,
+   "inside_own_pads": true,
+   "from_pad_center_mm": 0.0
+  },
+  "R10": {
+   "cpl": [
+    70.65,
+    -12.75,
+    180
+   ],
+   "layer": "Top",
+   "lcsc": "C137745",
+   "gerber_pads": 2,
+   "inside_outline": true,
+   "inside_own_pads": true,
+   "from_pad_center_mm": 0.0,
+   "jlc_pads": 2,
+   "jlc_pads_on_own_gerber_pads": 2,
+   "jlc_pin1_on_kicad_pad": "1",
+   "pin_mapping": "by pin number"
+  },
+  "R11": {
+   "cpl": [
+    61.35,
+    -13.25,
+    0
+   ],
+   "layer": "Top",
+   "lcsc": "C25804",
+   "gerber_pads": 2,
+   "inside_outline": true,
+   "inside_own_pads": true,
+   "from_pad_center_mm": 0.0
+  },
+  "R12": {
+   "cpl": [
+    103.17,
+    -41.735,
+    270
+   ],
+   "layer": "Top",
+   "lcsc": "C22808",
+   "gerber_pads": 2,
+   "inside_outline": true,
+   "inside_own_pads": true,
+   "from_pad_center_mm": 0.0,
+   "jlc_pads": 2,
+   "jlc_pads_on_own_gerber_pads": 2,
+   "jlc_pin1_on_kicad_pad": "1",
+   "pin_mapping": "by pin number"
+  },
+  "R13": {
+   "cpl": [
+    81.62,
+    -41.735,
+    270
+   ],
+   "layer": "Top",
+   "lcsc": "C22808",
+   "gerber_pads": 2,
+   "inside_outline": true,
+   "inside_own_pads": true,
+   "from_pad_center_mm": 0.0,
+   "jlc_pads": 2,
+   "jlc_pads_on_own_gerber_pads": 2,
+   "jlc_pin1_on_kicad_pad": "1",
+   "pin_mapping": "by pin number"
+  },
+  "R14": {
+   "cpl": [
+    86.862,
+    -14.0,
+    90
+   ],
+   "layer": "Top",
+   "lcsc": "C21190",
+   "gerber_pads": 2,
+   "inside_outline": true,
+   "inside_own_pads": true,
+   "from_pad_center_mm": 0.001,
+   "jlc_pads": 2,
+   "jlc_pads_on_own_gerber_pads": 2,
+   "jlc_pin1_on_kicad_pad": "1",
+   "pin_mapping": "by pin number"
+  },
+  "R15": {
+   "cpl": [
+    97.888,
+    -41.7,
+    0
+   ],
+   "layer": "Top",
+   "lcsc": "C21190",
+   "gerber_pads": 2,
+   "inside_outline": true,
+   "inside_own_pads": true,
+   "from_pad_center_mm": 0.001,
+   "jlc_pads": 2,
+   "jlc_pads_on_own_gerber_pads": 2,
+   "jlc_pin1_on_kicad_pad": "1",
+   "pin_mapping": "by pin number"
+  },
+  "R16": {
+   "cpl": [
+    83.362,
+    -14.95,
+    270
+   ],
+   "layer": "Top",
+   "lcsc": "C23182",
+   "gerber_pads": 2,
+   "inside_outline": true,
+   "inside_own_pads": true,
+   "from_pad_center_mm": 0.001
+  },
+  "R17": {
+   "cpl": [
+    79.362,
+    -21.49,
+    0
+   ],
+   "layer": "Top",
+   "lcsc": "C23182",
+   "gerber_pads": 2,
+   "inside_outline": true,
+   "inside_own_pads": true,
+   "from_pad_center_mm": 0.001
+  },
+  "R18": {
+   "cpl": [
+    56.35,
+    -63.8,
+    180
+   ],
+   "layer": "Top",
+   "lcsc": "C21190",
+   "gerber_pads": 2,
+   "inside_outline": true,
+   "inside_own_pads": true,
+   "from_pad_center_mm": 0.0,
+   "jlc_pads": 2,
+   "jlc_pads_on_own_gerber_pads": 2,
+   "jlc_pin1_on_kicad_pad": "1",
+   "pin_mapping": "by pin number"
+  },
+  "R19": {
+   "cpl": [
+    68.85,
+    -60.75,
+    90
+   ],
+   "layer": "Top",
+   "lcsc": "C21190",
+   "gerber_pads": 2,
+   "inside_outline": true,
+   "inside_own_pads": true,
+   "from_pad_center_mm": 0.0,
+   "jlc_pads": 2,
+   "jlc_pads_on_own_gerber_pads": 2,
+   "jlc_pin1_on_kicad_pad": "1",
+   "pin_mapping": "by pin number"
+  },
+  "R20": {
+   "cpl": [
+    26.365,
+    -77.975,
+    270
+   ],
+   "layer": "Top",
+   "lcsc": "C22787",
+   "gerber_pads": 2,
+   "inside_outline": true,
+   "inside_own_pads": true,
+   "from_pad_center_mm": 0.0,
+   "jlc_pads": 2,
+   "jlc_pads_on_own_gerber_pads": 2,
+   "jlc_pin1_on_kicad_pad": "1",
+   "pin_mapping": "by pin number"
+  },
+  "R21": {
+   "cpl": [
+    23.365,
+    -77.225,
+    0
+   ],
+   "layer": "Top",
+   "lcsc": "C23228",
+   "gerber_pads": 2,
+   "inside_outline": true,
+   "inside_own_pads": true,
+   "from_pad_center_mm": 0.0
+  },
+  "R22": {
+   "cpl": [
+    28.635,
+    -79.975,
+    270
+   ],
+   "layer": "Top",
+   "lcsc": "C23228",
+   "gerber_pads": 2,
+   "inside_outline": true,
+   "inside_own_pads": true,
+   "from_pad_center_mm": 0.0
+  },
+  "R23": {
+   "cpl": [
+    66.45,
+    -89.32,
+    180
+   ],
+   "layer": "Top",
+   "lcsc": "C17514",
+   "gerber_pads": 2,
+   "inside_outline": true,
+   "inside_own_pads": true,
+   "from_pad_center_mm": 0.0,
+   "jlc_pads": 2,
+   "jlc_pads_on_own_gerber_pads": 2,
+   "jlc_pin1_on_kicad_pad": "1",
+   "pin_mapping": "by pin number"
+  },
+  "R24": {
+   "cpl": [
+    105.8,
+    -58.25,
+    90
+   ],
+   "layer": "Top",
+   "lcsc": "C4190",
+   "gerber_pads": 2,
+   "inside_outline": true,
+   "inside_own_pads": true,
+   "from_pad_center_mm": 0.0
+  },
+  "R26": {
+   "cpl": [
+    94.463,
+    -77.635,
+    90
+   ],
+   "layer": "Top",
+   "lcsc": "C110776",
+   "gerber_pads": 2,
+   "inside_outline": true,
+   "inside_own_pads": true,
+   "from_pad_center_mm": 0.0,
+   "jlc_pads": 2,
+   "jlc_pads_on_own_gerber_pads": 2,
+   "jlc_pin1_on_kicad_pad": "1",
+   "pin_mapping": "by pin number"
+  },
+  "R27": {
+   "cpl": [
+    97.525,
+    -67.865,
+    270
+   ],
+   "layer": "Top",
+   "lcsc": "C705764",
+   "gerber_pads": 2,
+   "inside_outline": true,
+   "inside_own_pads": true,
+   "from_pad_center_mm": 0.0
+  },
+  "R28": {
+   "cpl": [
+    100.275,
+    -68.615,
+    0
+   ],
+   "layer": "Top",
+   "lcsc": "C95204",
+   "gerber_pads": 2,
+   "inside_outline": true,
+   "inside_own_pads": true,
+   "from_pad_center_mm": 0.0
+  },
+  "R29": {
+   "cpl": [
+    105.975,
+    -74.635,
+    0
+   ],
+   "layer": "Top",
+   "lcsc": "C23185",
+   "gerber_pads": 2,
+   "inside_outline": true,
+   "inside_own_pads": true,
+   "from_pad_center_mm": 0.0
+  },
+  "R30": {
+   "cpl": [
+    104.905,
+    -88.25,
+    0
+   ],
+   "layer": "Top",
+   "lcsc": "C25803",
+   "gerber_pads": 2,
+   "inside_outline": true,
+   "inside_own_pads": true,
+   "from_pad_center_mm": 0.0
+  },
+  "R31": {
+   "cpl": [
+    100.13,
+    -58.265,
+    90
+   ],
+   "layer": "Top",
+   "lcsc": "C21190",
+   "gerber_pads": 2,
+   "inside_outline": true,
+   "inside_own_pads": true,
+   "from_pad_center_mm": 0.0,
+   "jlc_pads": 2,
+   "jlc_pads_on_own_gerber_pads": 2,
+   "jlc_pin1_on_kicad_pad": "1",
+   "pin_mapping": "by pin number"
+  },
+  "R32": {
+   "cpl": [
+    78.83,
+    -58.265,
+    90
+   ],
+   "layer": "Top",
+   "lcsc": "C21190",
+   "gerber_pads": 2,
+   "inside_outline": true,
+   "inside_own_pads": true,
+   "from_pad_center_mm": 0.0,
+   "jlc_pads": 2,
+   "jlc_pads_on_own_gerber_pads": 2,
+   "jlc_pin1_on_kicad_pad": "1",
+   "pin_mapping": "by pin number"
+  },
+  "R33": {
+   "cpl": [
+    83.3,
+    -82.7,
+    90
+   ],
+   "layer": "Top",
+   "lcsc": "C25804",
+   "gerber_pads": 2,
+   "inside_outline": true,
+   "inside_own_pads": true,
+   "from_pad_center_mm": 0.0
+  },
+  "R34": {
+   "cpl": [
+    88.388,
+    -74.05,
+    90
+   ],
+   "layer": "Top",
+   "lcsc": "C22775",
+   "gerber_pads": 2,
+   "inside_outline": true,
+   "inside_own_pads": true,
+   "from_pad_center_mm": 0.001,
+   "jlc_pads": 2,
+   "jlc_pads_on_own_gerber_pads": 2,
+   "jlc_pin1_on_kicad_pad": "1",
+   "pin_mapping": "by pin number"
+  },
+  "R35": {
+   "cpl": [
+    87.785,
+    -92.0,
+    180
+   ],
+   "layer": "Top",
+   "lcsc": "C25804",
+   "gerber_pads": 2,
+   "inside_outline": true,
+   "inside_own_pads": true,
+   "from_pad_center_mm": 0.0
+  },
+  "R36": {
+   "cpl": [
+    91.388,
+    -77.05,
+    0
+   ],
+   "layer": "Top",
+   "lcsc": "C23162",
+   "gerber_pads": 2,
+   "inside_outline": true,
+   "inside_own_pads": true,
+   "from_pad_center_mm": 0.001,
+   "jlc_pads": 2,
+   "jlc_pads_on_own_gerber_pads": 2,
+   "jlc_pin1_on_kicad_pad": "1",
+   "pin_mapping": "by pin number"
+  },
+  "R37": {
+   "cpl": [
+    161.1,
+    -87.1,
+    270
+   ],
+   "layer": "Top",
+   "lcsc": "C17477",
+   "gerber_pads": 2,
+   "inside_outline": true,
+   "inside_own_pads": true,
+   "from_pad_center_mm": 0.0,
+   "jlc_pads": 2,
+   "jlc_pads_on_own_gerber_pads": 2,
+   "jlc_pin1_on_kicad_pad": "1",
+   "pin_mapping": "by pin number"
+  },
+  "R38": {
+   "cpl": [
+    70.65,
+    -22.75,
+    180
+   ],
+   "layer": "Top",
+   "lcsc": "C23184",
+   "gerber_pads": 2,
+   "inside_outline": true,
+   "inside_own_pads": true,
+   "from_pad_center_mm": 0.0
+  },
+  "R41": {
+   "cpl": [
+    120.88,
+    -86.75,
+    90
+   ],
+   "layer": "Top",
+   "lcsc": "C17936",
+   "gerber_pads": 2,
+   "inside_outline": true,
+   "inside_own_pads": true,
+   "from_pad_center_mm": 0.0,
+   "jlc_pads": 2,
+   "jlc_pads_on_own_gerber_pads": 2,
+   "jlc_pin1_on_kicad_pad": "1",
+   "pin_mapping": "by pin number"
+  },
+  "R42": {
+   "cpl": [
+    124.69,
+    -86.75,
+    90
+   ],
+   "layer": "Top",
+   "lcsc": "C17936",
+   "gerber_pads": 2,
+   "inside_outline": true,
+   "inside_own_pads": true,
+   "from_pad_center_mm": 0.0,
+   "jlc_pads": 2,
+   "jlc_pads_on_own_gerber_pads": 2,
+   "jlc_pin1_on_kicad_pad": "1",
+   "pin_mapping": "by pin number"
+  },
+  "R43": {
+   "cpl": [
+    128.5,
+    -86.75,
+    90
+   ],
+   "layer": "Top",
+   "lcsc": "C17936",
+   "gerber_pads": 2,
+   "inside_outline": true,
+   "inside_own_pads": true,
+   "from_pad_center_mm": 0.0,
+   "jlc_pads": 2,
+   "jlc_pads_on_own_gerber_pads": 2,
+   "jlc_pin1_on_kicad_pad": "1",
+   "pin_mapping": "by pin number"
+  },
+  "R44": {
+   "cpl": [
+    132.31,
+    -86.75,
+    90
+   ],
+   "layer": "Top",
+   "lcsc": "C114945",
+   "gerber_pads": 2,
+   "inside_outline": true,
+   "inside_own_pads": true,
+   "from_pad_center_mm": 0.0,
+   "jlc_pads": 2,
+   "jlc_pads_on_own_gerber_pads": 2,
+   "jlc_pin1_on_kicad_pad": "1",
+   "pin_mapping": "by pin number"
+  },
+  "R51": {
+   "cpl": [
+    134.64,
+    -28.44,
+    0
+   ],
+   "layer": "Top",
+   "lcsc": "C25804",
+   "gerber_pads": 2,
+   "inside_outline": true,
+   "inside_own_pads": true,
+   "from_pad_center_mm": 0.0
+  },
+  "R52": {
+   "cpl": [
+    139.72,
+    -28.44,
+    0
+   ],
+   "layer": "Top",
+   "lcsc": "C25804",
+   "gerber_pads": 2,
+   "inside_outline": true,
+   "inside_own_pads": true,
+   "from_pad_center_mm": 0.0
+  },
+  "R53": {
+   "cpl": [
+    152.51,
+    -29.19,
+    90
+   ],
+   "layer": "Top",
+   "lcsc": "C25804",
+   "gerber_pads": 2,
+   "inside_outline": true,
+   "inside_own_pads": true,
+   "from_pad_center_mm": 0.0
+  },
+  "R54": {
+   "cpl": [
+    132.59,
+    -30.44,
+    0
+   ],
+   "layer": "Top",
+   "lcsc": "C25804",
+   "gerber_pads": 2,
+   "inside_outline": true,
+   "inside_own_pads": true,
+   "from_pad_center_mm": 0.0
+  },
+  "R60": {
+   "cpl": [
+    78.65,
+    -30.75,
+    180
+   ],
+   "layer": "Top",
+   "lcsc": "C2933177",
+   "gerber_pads": 2,
+   "inside_outline": true,
+   "inside_own_pads": true,
+   "from_pad_center_mm": 0.0
+  },
+  "R61": {
+   "cpl": [
+    87.9,
+    -31.5,
+    90
+   ],
+   "layer": "Top",
+   "lcsc": "C25803",
+   "gerber_pads": 2,
+   "inside_outline": true,
+   "inside_own_pads": true,
+   "from_pad_center_mm": 0.0
+  },
+  "R62": {
+   "cpl": [
+    91.638,
+    -40.2,
+    270
+   ],
+   "layer": "Top",
+   "lcsc": "C21190",
+   "gerber_pads": 2,
+   "inside_outline": true,
+   "inside_own_pads": true,
+   "from_pad_center_mm": 0.0,
+   "jlc_pads": 2,
+   "jlc_pads_on_own_gerber_pads": 2,
+   "jlc_pin1_on_kicad_pad": "1",
+   "pin_mapping": "by pin number"
+  },
+  "R63": {
+   "cpl": [
+    57.0,
+    -29.875,
+    270
+   ],
+   "layer": "Top",
+   "lcsc": "C25804",
+   "gerber_pads": 2,
+   "inside_outline": true,
+   "inside_own_pads": true,
+   "from_pad_center_mm": 0.0
+  },
+  "R64": {
+   "cpl": [
+    162.58,
+    -2.5,
+    0
+   ],
+   "layer": "Top",
+   "lcsc": "C21190",
+   "gerber_pads": 2,
+   "inside_outline": true,
+   "inside_own_pads": true,
+   "from_pad_center_mm": 0.0,
+   "jlc_pads": 2,
+   "jlc_pads_on_own_gerber_pads": 2,
+   "jlc_pin1_on_kicad_pad": "1",
+   "pin_mapping": "by pin number"
+  },
+  "R65": {
+   "cpl": [
+    127.77,
+    -29.19,
+    90
+   ],
+   "layer": "Top",
+   "lcsc": "C21190",
+   "gerber_pads": 2,
+   "inside_outline": true,
+   "inside_own_pads": true,
+   "from_pad_center_mm": 0.0,
+   "jlc_pads": 2,
+   "jlc_pads_on_own_gerber_pads": 2,
+   "jlc_pin1_on_kicad_pad": "1",
+   "pin_mapping": "by pin number"
+  },
+  "R66": {
+   "cpl": [
+    164.54,
+    -33.0,
+    90
+   ],
+   "layer": "Top",
+   "lcsc": "C25804",
+   "gerber_pads": 2,
+   "inside_outline": true,
+   "inside_own_pads": true,
+   "from_pad_center_mm": 0.0
+  },
+  "R67": {
+   "cpl": [
+    69.612,
+    -35.3,
+    0
+   ],
+   "layer": "Top",
+   "lcsc": "C21190",
+   "gerber_pads": 2,
+   "inside_outline": true,
+   "inside_own_pads": true,
+   "from_pad_center_mm": 0.001,
+   "jlc_pads": 2,
+   "jlc_pads_on_own_gerber_pads": 2,
+   "jlc_pin1_on_kicad_pad": "1",
+   "pin_mapping": "by pin number"
+  },
+  "R68": {
+   "cpl": [
+    68.862,
+    -42.45,
+    270
+   ],
+   "layer": "Top",
+   "lcsc": "C21190",
+   "gerber_pads": 2,
+   "inside_outline": true,
+   "inside_own_pads": true,
+   "from_pad_center_mm": 0.001,
+   "jlc_pads": 2,
+   "jlc_pads_on_own_gerber_pads": 2,
+   "jlc_pin1_on_kicad_pad": "1",
+   "pin_mapping": "by pin number"
+  },
+  "R69": {
+   "cpl": [
+    97.138,
+    -34.55,
+    90
+   ],
+   "layer": "Top",
+   "lcsc": "C21190",
+   "gerber_pads": 2,
+   "inside_outline": true,
+   "inside_own_pads": true,
+   "from_pad_center_mm": 0.001,
+   "jlc_pads": 2,
+   "jlc_pads_on_own_gerber_pads": 2,
+   "jlc_pin1_on_kicad_pad": "1",
+   "pin_mapping": "by pin number"
+  },
+  "SW2": {
+   "cpl": [
+    60.0,
+    -35.0,
+    0
+   ],
+   "layer": "Top",
+   "lcsc": "C318884",
+   "gerber_pads": 4,
+   "inside_outline": true,
+   "inside_own_pads": true,
+   "from_pad_center_mm": 0.0
+  },
+  "U1": {
+   "cpl": [
+    152.0,
+    -37.0,
+    270
+   ],
+   "layer": "Top",
+   "lcsc": "C477928",
+   "gerber_pads": 9,
+   "inside_outline": true,
+   "inside_own_pads": true,
+   "from_pad_center_mm": 0.0
+  },
+  "U10": {
+   "cpl": [
+    66.0,
+    -13.0,
+    180
+   ],
+   "layer": "Top",
+   "lcsc": "C77273",
+   "gerber_pads": 8,
+   "inside_outline": true,
+   "inside_own_pads": true,
+   "from_pad_center_mm": 0.0
+  },
+  "U11": {
+   "cpl": [
+    78.033,
+    -18.0,
+    180
+   ],
+   "layer": "Top",
+   "lcsc": "C7666",
+   "gerber_pads": 5,
+   "inside_outline": true,
+   "inside_own_pads": true,
+   "from_pad_center_mm": 0.033
+  },
+  "U12": {
+   "cpl": [
+    66.0,
+    -23.0,
+    180
+   ],
+   "layer": "Top",
+   "lcsc": "C77273",
+   "gerber_pads": 8,
+   "inside_outline": true,
+   "inside_own_pads": true,
+   "from_pad_center_mm": 0.0
+  },
+  "U13": {
+   "cpl": [
+    88.033,
+    -18.0,
+    180
+   ],
+   "layer": "Top",
+   "lcsc": "C7666",
+   "gerber_pads": 5,
+   "inside_outline": true,
+   "inside_own_pads": true,
+   "from_pad_center_mm": 0.033
+  },
+  "U20": {
+   "cpl": [
+    101.9,
+    -50.0,
+    180
+   ],
+   "layer": "Top",
+   "lcsc": "C16496",
+   "gerber_pads": 8,
+   "inside_outline": true,
+   "inside_own_pads": true,
+   "from_pad_center_mm": 0.0,
+   "jlc_pads": 8,
+   "jlc_pads_on_own_gerber_pads": 8,
+   "jlc_pin1_on_kicad_pad": "1",
+   "pin_mapping": "by pin number"
+  },
+  "U21": {
+   "cpl": [
+    80.1,
+    -50.0,
+    180
+   ],
+   "layer": "Top",
+   "lcsc": "C16496",
+   "gerber_pads": 8,
+   "inside_outline": true,
+   "inside_own_pads": true,
+   "from_pad_center_mm": 0.0,
+   "jlc_pads": 8,
+   "jlc_pads_on_own_gerber_pads": 8,
+   "jlc_pin1_on_kicad_pad": "1",
+   "pin_mapping": "by pin number"
+  },
+  "U22": {
+   "cpl": [
+    107.277,
+    -63.0,
+    180
+   ],
+   "layer": "Top",
+   "lcsc": "C347258",
+   "gerber_pads": 3,
+   "inside_outline": true,
+   "inside_own_pads": true,
+   "from_pad_center_mm": 1.183
+  },
+  "U23": {
+   "cpl": [
+    91.0,
+    -50.0,
+    180
+   ],
+   "layer": "Top",
+   "lcsc": "C428891",
+   "gerber_pads": 16,
+   "inside_outline": true,
+   "inside_own_pads": true,
+   "from_pad_center_mm": 0.0
+  },
+  "U24": {
+   "cpl": [
+    92.0,
+    -64.0,
+    270
+   ],
+   "layer": "Top",
+   "lcsc": "C524800",
+   "gerber_pads": 8,
+   "inside_outline": true,
+   "inside_own_pads": true,
+   "from_pad_center_mm": 0.0
+  },
+  "U25": {
+   "cpl": [
+    84.099,
+    -64.0,
+    180
+   ],
+   "layer": "Top",
+   "lcsc": "C11334",
+   "gerber_pads": 3,
+   "inside_outline": true,
+   "inside_own_pads": true,
+   "from_pad_center_mm": 0.099,
+   "jlc_pads": 3,
+   "jlc_pads_on_own_gerber_pads": 3,
+   "jlc_pin1_on_kicad_pad": "1",
+   "pin_mapping": "by pin number"
+  },
+  "U26": {
+   "cpl": [
+    100.0,
+    -73.0,
+    270
+   ],
+   "layer": "Top",
+   "lcsc": "C79274",
+   "gerber_pads": 8,
+   "inside_outline": true,
+   "inside_own_pads": true,
+   "from_pad_center_mm": 0.0
+  },
+  "U27": {
+   "cpl": [
+    87.033,
+    -78.0,
+    180
+   ],
+   "layer": "Top",
+   "lcsc": "C99395",
+   "gerber_pads": 5,
+   "inside_outline": true,
+   "inside_own_pads": true,
+   "from_pad_center_mm": 0.033
+  },
+  "U30": {
+   "cpl": [
+    62.82,
+    -61.5,
+    180
+   ],
+   "layer": "Top",
+   "lcsc": "C6186",
+   "gerber_pads": 4,
+   "inside_outline": true,
+   "inside_own_pads": true,
+   "from_pad_center_mm": 0.18
+  },
+  "U31": {
+   "cpl": [
+    34.0,
+    -50.0,
+    180
+   ],
+   "layer": "Top",
+   "lcsc": "C528653",
+   "gerber_pads": 16,
+   "inside_outline": true,
+   "inside_own_pads": true,
+   "from_pad_center_mm": 0.0
+  },
+  "U32": {
+   "cpl": [
+    50.0,
+    -50.0,
+    180
+   ],
+   "layer": "Top",
+   "lcsc": "C428879",
+   "gerber_pads": 8,
+   "inside_outline": true,
+   "inside_own_pads": true,
+   "from_pad_center_mm": 0.0
+  },
+  "U33": {
+   "cpl": [
+    62.0,
+    -72.0,
+    180
+   ],
+   "layer": "Top",
+   "lcsc": "C8963",
+   "gerber_pads": 8,
+   "inside_outline": true,
+   "inside_own_pads": true,
+   "from_pad_center_mm": 0.0
+  },
+  "U34": {
+   "cpl": [
+    55.0,
+    -72.0,
+    180
+   ],
+   "layer": "Top",
+   "lcsc": "C8963",
+   "gerber_pads": 8,
+   "inside_outline": true,
+   "inside_own_pads": true,
+   "from_pad_center_mm": 0.0
+  },
+  "U35": {
+   "cpl": [
+    48.0,
+    -72.0,
+    180
+   ],
+   "layer": "Top",
+   "lcsc": "C8963",
+   "gerber_pads": 8,
+   "inside_outline": true,
+   "inside_own_pads": true,
+   "from_pad_center_mm": 0.0
+  },
+  "U36": {
+   "cpl": [
+    41.0,
+    -72.0,
+    180
+   ],
+   "layer": "Top",
+   "lcsc": "C8963",
+   "gerber_pads": 8,
+   "inside_outline": true,
+   "inside_own_pads": true,
+   "from_pad_center_mm": 0.0
+  },
+  "U38": {
+   "cpl": [
+    27.0,
+    -72.0,
+    180
+   ],
+   "layer": "Top",
+   "lcsc": "C8963",
+   "gerber_pads": 8,
+   "inside_outline": true,
+   "inside_own_pads": true,
+   "from_pad_center_mm": 0.0
+  },
+  "U41": {
+   "cpl": [
+    119.5,
+    -50.0,
+    0
+   ],
+   "layer": "Top",
+   "lcsc": "C359074",
+   "gerber_pads": 4,
+   "inside_outline": true,
+   "inside_own_pads": true,
+   "from_pad_center_mm": 0.0
+  },
+  "U42": {
+   "cpl": [
+    125.0,
+    -50.0,
+    0
+   ],
+   "layer": "Top",
+   "lcsc": "C359074",
+   "gerber_pads": 4,
+   "inside_outline": true,
+   "inside_own_pads": true,
+   "from_pad_center_mm": 0.0
+  },
+  "U43": {
+   "cpl": [
+    130.5,
+    -50.0,
+    0
+   ],
+   "layer": "Top",
+   "lcsc": "C359074",
+   "gerber_pads": 4,
+   "inside_outline": true,
+   "inside_own_pads": true,
+   "from_pad_center_mm": 0.0
+  },
+  "U44": {
+   "cpl": [
+    136.0,
+    -50.0,
+    0
+   ],
+   "layer": "Top",
+   "lcsc": "C359074",
+   "gerber_pads": 4,
+   "inside_outline": true,
+   "inside_own_pads": true,
+   "from_pad_center_mm": 0.0
+  },
+  "U50": {
+   "cpl": [
+    66.033,
+    -31.0,
+    180
+   ],
+   "layer": "Top",
+   "lcsc": "C16360",
+   "gerber_pads": 5,
+   "inside_outline": true,
+   "inside_own_pads": true,
+   "from_pad_center_mm": 0.033,
+   "jlc_pads": 5,
+   "jlc_pads_on_own_gerber_pads": 5,
+   "jlc_pin1_on_kicad_pad": "1",
+   "pin_mapping": "by pin number"
+  },
+  "U51": {
+   "cpl": [
+    74.0,
+    -31.0,
+    180
+   ],
+   "layer": "Top",
+   "lcsc": "C77273",
+   "gerber_pads": 8,
+   "inside_outline": true,
+   "inside_own_pads": true,
+   "from_pad_center_mm": 0.0
+  },
+  "U52": {
+   "cpl": [
+    84.0,
+    -31.0,
+    180
+   ],
+   "layer": "Top",
+   "lcsc": "C77273",
+   "gerber_pads": 8,
+   "inside_outline": true,
+   "inside_own_pads": true,
+   "from_pad_center_mm": 0.0
+  },
+  "U53": {
+   "cpl": [
+    92.0,
+    -31.0,
+    180
+   ],
+   "layer": "Top",
+   "lcsc": "C98856",
+   "gerber_pads": 8,
+   "inside_outline": true,
+   "inside_own_pads": true,
+   "from_pad_center_mm": 0.0
+  },
+  "U54": {
+   "cpl": [
+    88.033,
+    -38.5,
+    180
+   ],
+   "layer": "Top",
+   "lcsc": "C7666",
+   "gerber_pads": 5,
+   "inside_outline": true,
+   "inside_own_pads": true,
+   "from_pad_center_mm": 0.033
+  },
+  "U55": {
+   "cpl": [
+    70.0,
+    -38.5,
+    180
+   ],
+   "layer": "Top",
+   "lcsc": "C22046",
+   "gerber_pads": 6,
+   "inside_outline": true,
+   "inside_own_pads": true,
+   "from_pad_center_mm": 0.0,
+   "jlc_pads": 6,
+   "jlc_pads_on_own_gerber_pads": 6,
+   "jlc_pin1_on_kicad_pad": "1",
+   "pin_mapping": "by pin number"
+  },
+  "U56": {
+   "cpl": [
+    78.0,
+    -38.5,
+    180
+   ],
+   "layer": "Top",
+   "lcsc": "C128412",
+   "gerber_pads": 6,
+   "inside_outline": true,
+   "inside_own_pads": true,
+   "from_pad_center_mm": 0.0,
+   "jlc_pads": 6,
+   "jlc_pads_on_own_gerber_pads": 6,
+   "jlc_pin1_on_kicad_pad": "1",
+   "pin_mapping": "by pin number"
+  },
+  "U57": {
+   "cpl": [
+    96.0,
+    -38.5,
+    180
+   ],
+   "layer": "Top",
+   "lcsc": "C22046",
+   "gerber_pads": 6,
+   "inside_outline": true,
+   "inside_own_pads": true,
+   "from_pad_center_mm": 0.0,
+   "jlc_pads": 6,
+   "jlc_pads_on_own_gerber_pads": 6,
+   "jlc_pin1_on_kicad_pad": "1",
+   "pin_mapping": "by pin number"
+  }
+ }
+}
