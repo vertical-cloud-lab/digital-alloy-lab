@@ -1,0 +1,693 @@
+{
+ "fx1_programs": [
+  {
+   "onum": "O41001",
+   "name": "FX-1_A",
+   "ops": [
+    "10 pockets D39.85 x 5.0, helical rough then a finish lap",
+    "30 relief holes D4.2 through [Z-14.96]",
+    "10 push-out holes D6.6 through [Z-15.68]"
+   ],
+   "tools": [
+    "T6 3/4 in. (19.05 mm) 3-flute carbide end mill",
+    "T11 4.20 mm drill, jobber (43 mm flutes)",
+    "T12 6.60 mm drill, jobber (69 mm flutes)"
+   ],
+   "run_min": 6.13
+  },
+  {
+   "onum": "O41002",
+   "name": "FX-1_B",
+   "ops": [
+    "spot 5 x D4.3 x 90 deg",
+    "drill 5 x D3.3 into the pockets [Z-17.57]",
+    "rigid tap 5 x M4 x 0.7 into the pockets [Z-15.57]"
+   ],
+   "tools": [
+    "T7 1/2 in. 90 deg carbide spot drill (spotting, countersinks, chamfers)",
+    "T11 3.30 mm drill, jobber (36 mm flutes)",
+    "T12 M4 x 0.7 spiral-point plug tap, HSS-E, for through holes (rigid tap)"
+   ],
+   "run_min": 0.8
+  },
+  {
+   "onum": "O41003",
+   "name": "FX-1_C",
+   "ops": [
+    "spot 5 x D4.3 x 90 deg",
+    "drill 5 x D3.3 into the pockets [Z-17.57]",
+    "rigid tap 5 x M4 x 0.7 into the pockets [Z-15.57]"
+   ],
+   "tools": [
+    "T7 1/2 in. 90 deg carbide spot drill (spotting, countersinks, chamfers)",
+    "T11 3.30 mm drill, jobber (36 mm flutes)",
+    "T12 M4 x 0.7 spiral-point plug tap, HSS-E, for through holes (rigid tap)"
+   ],
+   "run_min": 0.8
+  }
+ ],
+ "fx1_checks": [
+  {
+   "check": "whole plate",
+   "res_mm": 0.5,
+   "removed_pct": 100.0,
+   "gouge_deep_cm3": 0.0,
+   "gouge_max_mm": 0.0,
+   "left_cm3": 0.0,
+   "left_thick_cm3": 0.0,
+   "left_max_mm": 0.0,
+   "rapid_hits": [],
+   "holder_hits": [],
+   "setups": [
+    {
+     "res_mm": 0.5,
+     "box": [
+      -5.0,
+      -5.0,
+      -3.0,
+      265.0,
+      125.0,
+      15.7
+     ],
+     "removed_pct": 98.0,
+     "to_remove_cm3": 69.61,
+     "gouge_cm3": 0.0,
+     "gouge_deep_cm3": 0.0,
+     "gouge_max_mm": 0.0,
+     "left_cm3": 1.36,
+     "left_thick_cm3": 0.63,
+     "left_max_mm": 1.5,
+     "rapid_hits": [],
+     "holder_hits": [],
+     "saw_arbor_hits": [],
+     "fixture_cut_cm3": 0.0,
+     "run_min": 6.13,
+     "expect": "",
+     "gouge_at": [],
+     "left_at": [
+      {
+       "cm3": 0.063,
+       "bbox": [
+        229.25,
+        105.75,
+        9.25,
+        230.75,
+        119.25,
+        11.25
+       ],
+       "max_mm": 1.5
+      },
+      {
+       "cm3": 0.063,
+       "bbox": [
+        229.25,
+        0.75,
+        9.25,
+        230.75,
+        14.25,
+        11.25
+       ],
+       "max_mm": 1.5
+      },
+      {
+       "cm3": 0.063,
+       "bbox": [
+        179.25,
+        105.75,
+        9.25,
+        180.75,
+        119.25,
+        11.25
+       ],
+       "max_mm": 1.5
+      },
+      {
+       "cm3": 0.063,
+       "bbox": [
+        179.25,
+        0.75,
+        9.25,
+        180.75,
+        14.25,
+        11.25
+       ],
+       "max_mm": 1.5
+      },
+      {
+       "cm3": 0.063,
+       "bbox": [
+        129.25,
+        105.75,
+        9.25,
+        130.75,
+        119.25,
+        11.25
+       ],
+       "max_mm": 1.5
+      },
+      {
+       "cm3": 0.063,
+       "bbox": [
+        129.25,
+        0.75,
+        9.25,
+        130.75,
+        14.25,
+        11.25
+       ],
+       "max_mm": 1.5
+      }
+     ],
+     "setup": "A",
+     "onum": "O41001"
+    },
+    {
+     "res_mm": 0.5,
+     "box": [
+      -5.0,
+      -5.0,
+      -3.0,
+      265.0,
+      125.0,
+      15.7
+     ],
+     "removed_pct": 50.0,
+     "to_remove_cm3": 1.36,
+     "gouge_cm3": 0.0,
+     "gouge_deep_cm3": 0.0,
+     "gouge_max_mm": 0.0,
+     "left_cm3": 0.68,
+     "left_thick_cm3": 0.315,
+     "left_max_mm": 1.5,
+     "rapid_hits": [],
+     "holder_hits": [],
+     "saw_arbor_hits": [],
+     "fixture_cut_cm3": 0.0,
+     "run_min": 0.8,
+     "expect": "",
+     "gouge_at": [],
+     "left_at": [
+      {
+       "cm3": 0.063,
+       "bbox": [
+        229.25,
+        105.75,
+        9.25,
+        230.75,
+        119.25,
+        11.25
+       ],
+       "max_mm": 1.5
+      },
+      {
+       "cm3": 0.063,
+       "bbox": [
+        179.25,
+        105.75,
+        9.25,
+        180.75,
+        119.25,
+        11.25
+       ],
+       "max_mm": 1.5
+      },
+      {
+       "cm3": 0.063,
+       "bbox": [
+        129.25,
+        105.75,
+        9.25,
+        130.75,
+        119.25,
+        11.25
+       ],
+       "max_mm": 1.5
+      },
+      {
+       "cm3": 0.063,
+       "bbox": [
+        79.25,
+        105.75,
+        9.25,
+        80.75,
+        119.25,
+        11.25
+       ],
+       "max_mm": 1.5
+      },
+      {
+       "cm3": 0.063,
+       "bbox": [
+        29.25,
+        105.75,
+        9.25,
+        30.75,
+        119.25,
+        11.25
+       ],
+       "max_mm": 1.5
+      }
+     ],
+     "setup": "B",
+     "onum": "O41002"
+    },
+    {
+     "res_mm": 0.5,
+     "box": [
+      -5.0,
+      -5.0,
+      -3.0,
+      265.0,
+      125.0,
+      15.7
+     ],
+     "removed_pct": 100.0,
+     "to_remove_cm3": 0.68,
+     "gouge_cm3": 0.0,
+     "gouge_deep_cm3": 0.0,
+     "gouge_max_mm": 0.0,
+     "left_cm3": 0.0,
+     "left_thick_cm3": 0.0,
+     "left_max_mm": 0.0,
+     "rapid_hits": [],
+     "holder_hits": [],
+     "saw_arbor_hits": [],
+     "fixture_cut_cm3": 0.0,
+     "run_min": 0.8,
+     "expect": "",
+     "gouge_at": [],
+     "left_at": [],
+     "setup": "C",
+     "onum": "O41003"
+    }
+   ]
+  },
+  {
+   "check": "pocket P1 and its edge hole",
+   "res_mm": 0.2,
+   "removed_pct": 100.0,
+   "gouge_deep_cm3": 0.0,
+   "gouge_max_mm": 0.2,
+   "left_cm3": 0.0,
+   "left_thick_cm3": 0.0,
+   "left_max_mm": 0.0,
+   "rapid_hits": [],
+   "holder_hits": [],
+   "setups": [
+    {
+     "res_mm": 0.2,
+     "box": [
+      8.0,
+      -2.0,
+      -2.0,
+      52.0,
+      57.0,
+      14.7
+     ],
+     "removed_pct": 98.2,
+     "to_remove_cm3": 6.9344,
+     "gouge_cm3": 0.0003,
+     "gouge_deep_cm3": 0.0,
+     "gouge_max_mm": 0.2,
+     "left_cm3": 0.1267,
+     "left_thick_cm3": 0.0964,
+     "left_max_mm": 1.52,
+     "rapid_hits": [],
+     "holder_hits": [],
+     "saw_arbor_hits": [],
+     "fixture_cut_cm3": 0.0,
+     "run_min": 6.13,
+     "expect": "",
+     "gouge_at": [],
+     "left_at": [
+      {
+       "cm3": 0.0964,
+       "bbox": [
+        28.5,
+        0.3,
+        8.7,
+        31.5,
+        14.9,
+        11.7
+       ],
+       "max_mm": 1.52
+      }
+     ],
+     "setup": "A",
+     "onum": "O41001"
+    },
+    {
+     "res_mm": 0.2,
+     "box": [
+      8.0,
+      -2.0,
+      -2.0,
+      52.0,
+      57.0,
+      14.7
+     ],
+     "removed_pct": 100.0,
+     "to_remove_cm3": 0.1267,
+     "gouge_cm3": 0.0,
+     "gouge_deep_cm3": 0.0,
+     "gouge_max_mm": 0.0,
+     "left_cm3": 0.0,
+     "left_thick_cm3": 0.0,
+     "left_max_mm": 0.0,
+     "rapid_hits": [],
+     "holder_hits": [],
+     "saw_arbor_hits": [],
+     "fixture_cut_cm3": 0.0,
+     "run_min": 0.8,
+     "expect": "",
+     "gouge_at": [],
+     "left_at": [],
+     "setup": "B",
+     "onum": "O41002"
+    },
+    {
+     "res_mm": 0.2,
+     "box": [
+      8.0,
+      -2.0,
+      -2.0,
+      52.0,
+      57.0,
+      14.7
+     ],
+     "removed_pct": 0.0,
+     "to_remove_cm3": 0.0,
+     "gouge_cm3": 0.0,
+     "gouge_deep_cm3": 0.0,
+     "gouge_max_mm": 0.0,
+     "left_cm3": 0.0,
+     "left_thick_cm3": 0.0,
+     "left_max_mm": 0.0,
+     "rapid_hits": [],
+     "holder_hits": [],
+     "saw_arbor_hits": [],
+     "fixture_cut_cm3": 0.0,
+     "run_min": 0.8,
+     "expect": "",
+     "gouge_at": [],
+     "left_at": [],
+     "setup": "C",
+     "onum": "O41003"
+    }
+   ]
+  },
+  {
+   "check": "pocket P10 and its edge hole",
+   "res_mm": 0.2,
+   "removed_pct": 100.0,
+   "gouge_deep_cm3": 0.0,
+   "gouge_max_mm": 0.0,
+   "left_cm3": 0.0,
+   "left_thick_cm3": 0.0,
+   "left_max_mm": 0.0,
+   "rapid_hits": [],
+   "holder_hits": [],
+   "setups": [
+    {
+     "res_mm": 0.2,
+     "box": [
+      208.0,
+      63.0,
+      -2.0,
+      252.0,
+      122.0,
+      14.7
+     ],
+     "removed_pct": 98.2,
+     "to_remove_cm3": 6.9347,
+     "gouge_cm3": 0.0,
+     "gouge_deep_cm3": 0.0,
+     "gouge_max_mm": 0.0,
+     "left_cm3": 0.1267,
+     "left_thick_cm3": 0.0964,
+     "left_max_mm": 1.52,
+     "rapid_hits": [],
+     "holder_hits": [],
+     "saw_arbor_hits": [],
+     "fixture_cut_cm3": 0.0,
+     "run_min": 6.13,
+     "expect": "",
+     "gouge_at": [],
+     "left_at": [
+      {
+       "cm3": 0.0964,
+       "bbox": [
+        228.5,
+        105.1,
+        8.7,
+        231.5,
+        119.7,
+        11.7
+       ],
+       "max_mm": 1.52
+      }
+     ],
+     "setup": "A",
+     "onum": "O41001"
+    },
+    {
+     "res_mm": 0.2,
+     "box": [
+      208.0,
+      63.0,
+      -2.0,
+      252.0,
+      122.0,
+      14.7
+     ],
+     "removed_pct": 0.0,
+     "to_remove_cm3": 0.1267,
+     "gouge_cm3": 0.0,
+     "gouge_deep_cm3": 0.0,
+     "gouge_max_mm": 0.0,
+     "left_cm3": 0.1267,
+     "left_thick_cm3": 0.0964,
+     "left_max_mm": 1.52,
+     "rapid_hits": [],
+     "holder_hits": [],
+     "saw_arbor_hits": [],
+     "fixture_cut_cm3": 0.0,
+     "run_min": 0.8,
+     "expect": "",
+     "gouge_at": [],
+     "left_at": [
+      {
+       "cm3": 0.0964,
+       "bbox": [
+        228.5,
+        105.1,
+        8.7,
+        231.5,
+        119.7,
+        11.7
+       ],
+       "max_mm": 1.52
+      }
+     ],
+     "setup": "B",
+     "onum": "O41002"
+    },
+    {
+     "res_mm": 0.2,
+     "box": [
+      208.0,
+      63.0,
+      -2.0,
+      252.0,
+      122.0,
+      14.7
+     ],
+     "removed_pct": 100.0,
+     "to_remove_cm3": 0.1267,
+     "gouge_cm3": 0.0,
+     "gouge_deep_cm3": 0.0,
+     "gouge_max_mm": 0.0,
+     "left_cm3": 0.0,
+     "left_thick_cm3": 0.0,
+     "left_max_mm": 0.0,
+     "rapid_hits": [],
+     "holder_hits": [],
+     "saw_arbor_hits": [],
+     "fixture_cut_cm3": 0.0,
+     "run_min": 0.8,
+     "expect": "",
+     "gouge_at": [],
+     "left_at": [],
+     "setup": "C",
+     "onum": "O41003"
+    }
+   ]
+  }
+ ],
+ "ten_discs_same_as_single": [
+  {
+   "disc": 1,
+   "dx": 0.0,
+   "dy": 0.0,
+   "cutting_moves": 15,
+   "same_as_single": true
+  },
+  {
+   "disc": 2,
+   "dx": 50.0,
+   "dy": 0.0,
+   "cutting_moves": 15,
+   "same_as_single": true
+  },
+  {
+   "disc": 3,
+   "dx": 100.0,
+   "dy": 0.0,
+   "cutting_moves": 15,
+   "same_as_single": true
+  },
+  {
+   "disc": 4,
+   "dx": 150.0,
+   "dy": 0.0,
+   "cutting_moves": 15,
+   "same_as_single": true
+  },
+  {
+   "disc": 5,
+   "dx": 200.0,
+   "dy": 0.0,
+   "cutting_moves": 15,
+   "same_as_single": true
+  },
+  {
+   "disc": 6,
+   "dx": 0.0,
+   "dy": 50.0,
+   "cutting_moves": 15,
+   "same_as_single": true
+  },
+  {
+   "disc": 7,
+   "dx": 50.0,
+   "dy": 50.0,
+   "cutting_moves": 15,
+   "same_as_single": true
+  },
+  {
+   "disc": 8,
+   "dx": 100.0,
+   "dy": 50.0,
+   "cutting_moves": 15,
+   "same_as_single": true
+  },
+  {
+   "disc": 9,
+   "dx": 150.0,
+   "dy": 50.0,
+   "cutting_moves": 15,
+   "same_as_single": true
+  },
+  {
+   "disc": 10,
+   "dx": 200.0,
+   "dy": 50.0,
+   "cutting_moves": 15,
+   "same_as_single": true
+  }
+ ],
+ "ten_disc_checks": [
+  {
+   "res_mm": 0.5,
+   "box": [
+    -33.0,
+    -38.0,
+    -9.7,
+    233.0,
+    88.0,
+    8.0
+   ],
+   "removed_pct": 100.0,
+   "to_remove_cm3": 0.86,
+   "gouge_cm3": 0.0,
+   "gouge_deep_cm3": 0.0,
+   "gouge_max_mm": 0.0,
+   "left_cm3": 0.0,
+   "left_thick_cm3": 0.0,
+   "left_max_mm": 0.0,
+   "rapid_hits": [],
+   "holder_hits": [],
+   "saw_arbor_hits": [],
+   "fixture_cut_cm3": 0.0,
+   "run_min": 1.32,
+   "expect": "",
+   "gouge_at": [],
+   "left_at": [],
+   "check": "plate and ten discs"
+  },
+  {
+   "res_mm": 0.1,
+   "box": [
+    -24.0,
+    -24.0,
+    -3.5,
+    24.0,
+    24.0,
+    7.0
+   ],
+   "removed_pct": 98.0,
+   "to_remove_cm3": 0.0974,
+   "gouge_cm3": 0.0,
+   "gouge_deep_cm3": 0.0,
+   "gouge_max_mm": 0.1,
+   "left_cm3": 0.0019,
+   "left_thick_cm3": 0.0,
+   "left_max_mm": 0.1,
+   "rapid_hits": [],
+   "holder_hits": [],
+   "saw_arbor_hits": [],
+   "fixture_cut_cm3": 0.0,
+   "run_min": 1.32,
+   "expect": "",
+   "gouge_at": [],
+   "left_at": [],
+   "check": "disc 1 and its pocket"
+  },
+  {
+   "res_mm": 0.1,
+   "box": [
+    176.0,
+    26.0,
+    -3.5,
+    224.0,
+    74.0,
+    7.0
+   ],
+   "removed_pct": 98.0,
+   "to_remove_cm3": 0.0974,
+   "gouge_cm3": 0.0,
+   "gouge_deep_cm3": 0.0,
+   "gouge_max_mm": 0.1,
+   "left_cm3": 0.0019,
+   "left_thick_cm3": 0.0,
+   "left_max_mm": 0.1,
+   "rapid_hits": [],
+   "holder_hits": [],
+   "saw_arbor_hits": [],
+   "fixture_cut_cm3": 0.0,
+   "run_min": 1.32,
+   "expect": "",
+   "gouge_at": [],
+   "left_at": [],
+   "check": "disc 10 and its pocket"
+  }
+ ],
+ "ten_run_min": 1.32,
+ "fx2_parts": [
+  "FX-2a mandrel",
+  "FX-2b fixed flange for MK-10a",
+  "FX-2c clamp flange for MK-10a",
+  "FX-2d fixed flange for MK-10b",
+  "FX-2e clamp flange for MK-10b"
+ ]
+}

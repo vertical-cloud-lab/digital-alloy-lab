@@ -312,6 +312,30 @@ def raster_gcode(region, z_top, z_floor, tool, step=0.6, stepover=0.4):
     return lines
 
 
+def helix_cbore_gcode(pts, d, z_top, z_floor, tool, pitch=0.5, finish=0.1):
+    """issue 486: a counterbore of diameter d from z_top to z_floor at each (x, y), helix-milled with `tool` (feeds in
+    mm/min, as cam.py's Custom ops take them): a helix down at the roughing radius, a full circle on the floor, then a
+    finishing circle at full radius. Climb (G3, counterclockwise inside the hole) throughout."""
+    tl = T.TOOLS[tool]
+    f = T.feed_mm_min(tool)
+    r_f = d / 2 - tl["d"] / 2
+    r_r = r_f - finish
+    lines = []
+    for x, y in pts:
+        lines += ["G0 Z%.3f" % (z_top + 5.0), "G0 X%.3f Y%.3f" % (x + r_r, y), "G0 Z%.3f" % (z_top + 1.0),
+                  "G1 Z%.3f F%.1f" % (z_top + 0.1, f / 2)]
+        z = z_top + 0.1
+        while z > z_floor + 1e-9:
+            z = max(z - pitch, z_floor)
+            lines.append("G3 X%.3f Y%.3f Z%.3f I%.3f J0.000 F%.1f" % (x + r_r, y, z, -r_r, f / 2))
+        lines.append("G3 X%.3f Y%.3f I%.3f J0.000 F%.1f" % (x + r_r, y, -r_r, f))
+        lines.append("G1 X%.3f Y%.3f F%.1f" % (x + r_f, y, f))
+        lines.append("G3 X%.3f Y%.3f I%.3f J0.000 F%.1f" % (x + r_f, y, -r_f, f))
+        lines.append("G1 X%.3f Y%.3f F%.1f" % (x + r_f - 0.5, y, f))
+        lines.append("G0 Z%.3f" % (z_top + 5.0))
+    return lines
+
+
 def groove_gcode(p0, p1, w, z_top, z_floor, tool, step=0.5, end_in=False):
     """a straight slot of width w from p0 to p1 (setup XY), cut with a smaller end mill in offset passes per step-down
     (two up to 2 tool diameters; #363: more, at most 0.75 D apart, for the 7.0 mm lead grooves, where two left the
@@ -662,8 +686,11 @@ def mk02_holder():
     pcb.changes += ["the model's one-piece holder had a 1.2 mm undercut slot; split at the slide plane into a base "
                     "with an open 2.5D pocket and a plain cover, held by the same 3 x M4 screws",
                     "v2: opening 40 -> %.0f (ft_model cs_id); OD 70 and the pocket as v1" % P["cs_id"]]
-    zs = P["cs_z"]                                         # slide's lower face above the bed (box)
-    hc = round((L_BOX["roof_in"] - 6.0) - (zs + 1.1), 2)    # from the base's top to the clamp ring (ft_model cs_top)
+    zs = P["cs_z"]                                         # slide's lower face above the bed
+    # issue 486: the cube's cover reaches the drop tube MK-02f, whose bottom is ft_model's cs_top (zs + 10) less the
+    # 2.1 mm mk02_drop() shortens it by, so the cover is (zs + 12.1) - (the base's top, zs + 1.2) = 10.9 tall. It was
+    # taken from the box's roof (L_BOX), which #350 moved up, and read 26.7
+    hc = round((zs + 10.0 + 2.1) - (zs + 1.2), 2)
     pcc = Piece("MK-02j", "MK-02", "Cover-slide holder cover Ø70 (cube, %.1f tall)" % hc, material="6061-T651", qty=1,
                 route="CNC mill", state="FT-1V", stock="1/2 in. 6061 plate faced to %.1f, 76 x 76" % hc,
                 stock_pn="1/2 in. 6061 plate (PN not read)",
@@ -678,12 +705,8 @@ def mk02_holder():
                     "in the cube ft_model hangs the holder 2.1 mm lower under the drop tube (MK-02f): the drop tube is "
                     "made 2.1 mm shorter so round 3's 11.0 cover fits",
                     "FT-1T3: the cube's alone (FT-1V); the box's holder is the Ø120 one for the Ø101.6 slide (MK-02d/e)"]
-    if hc > 12.7 - 0.3:
-        pcc.notes += ["NOT RESOLVED (#363): this cover's height is taken from the box's roof (L_BOX), which ft_model now "
-                      "puts on the door's inner face (#350: Saginaw's STEP), so it is %.1f tall: more than the 1/2 in. "
-                      "plate here, and the M4 x 20 no longer reach MK-02f. Whether the cube's cover (under the drop "
-                      "tube) should change at all needs a decision; the program and the hours are still for the 11.0 mm "
-                      "cover" % hc]
+    pcc.changes += ["issue 486 (settled): %.1f tall, from the cube's drop tube MK-02f (its bottom at ft_model's cs_top "
+                    "less 2.1 mm), not the box's roof, which #350 moved up and made this cover read 26.7" % hc]
     return [pcb, pcc]
 
 
@@ -829,24 +852,38 @@ def mk02_box():
                     "P140040; parts.csv L8b), not the 1.1 drawn before (1.3 and 5.7)" % (pd, hb)]
     out.append(pcb)
     hc = round((L_BOX["roof_in"] - 6.0) - (P["cs_z"] + pd), 2)    # from the base's top
+    # issue 486 (settled): the cover is the model's height, 26.6, from 1-1/4 in. plate faced both sides. The holder
+    # hangs from the clamp ring MK-02c, which ft_model puts under the door's inner face since #350, and the slide
+    # stays at cs_z; a shorter cover would move the slide or need a spacer. Screws: M4 x 40 SHCS with a 2.5 mm spacer
+    # (or three M4 washers) under each head, up through the base (5.6) and the cover (26.6): 40 - 32.2 - 2.5 = 5.3 mm
+    # in MK-02c's 6.0 mm thread, 0.7 short of the door (ISO 4762's +-0.5 on the length leaves 0.2)
+    m4_len, m4_sp = 40.0, 2.5
+    m4_eng = m4_len - (hb + hc) - m4_sp
+    blank_t = mm(1.25)
     pcc = Piece("MK-02e", "MK-02", "Cover-slide holder cover Ø120 (box, %.1f tall)" % hc, material="6061-T651", qty=1,
-                route="CNC mill", state="S2", stock="1/2 in. 6061 plate faced to %.1f, 126 x 126" % hc,
-                stock_pn="McMaster 89155K135 (1/2 x 12 x 24 in.)", blank=blank_box(-63, 63, -63, 63, 0.0, 12.7),
+                route="CNC mill", state="S2", stock="1-1/4 in. 6061-T651 plate (31.75), 126 x 126, faced both sides to "
+                                                  "%.1f" % hc,
+                stock_pn="1-1/4 in. 6061-T651 plate, 6 x 6 in. or larger (PN not read)",
+                blank=blank_box(-63, 63, -63, 63, -(blank_t - hc) / 2, hc + (blank_t - hc) / 2),
                 pos="part z 0 = the base's top (stacks on the base)")
     pcc.solid = cyl(ho, 0, hc)
     pcc.bore("opening %.0f" % (2 * cs_ri), cs_ri, 0, 0, hc, 0, tool=2)
-    pcc.hole("A", "clear", "M4", [(x, y, hc) for x, y in hp], through=True, note="M4 x 25 into MK-02c")
-    pcc.setup("+Z", face=(2, hc), outline=(2, -0.3), label="top up: face, opening, holes, outline",
-              hold="screwed to a sacrificial plate through holes A")
+    pcc.hole("A", "clear", "M4", [(x, y, hc) for x, y in hp], through=True,
+             note="M4 x %.0f SHCS with a %.1f mm spacer under the head, up through the base and this cover into MK-02c: "
+                  "%.1f mm of thread in its 6.0" % (m4_len, m4_sp, m4_eng))
+    pcc.setup("-Z", face=(2, 0.0), label="bottom up: face the bottom (the base's seat)",
+              hold="vise on the blank's edges, on parallels")
+    pcc.setup("+Z", face=(2, hc), outline=(2, -0.3), label="top up: face to %.1f, opening, holes, outline" % hc,
+              hold="toe clamps on the blank's corners, then screwed to a sacrificial plate through holes A")
+    pcc.tol += ["height %.2f +-0.10; top and bottom parallel within 0.05 (the slide's height under the clamp ring)" % hc]
     pcc.changes += ["FT-1T3 (new): the holder hangs from the clamp ring (ft_model cs_top = the ring's underside), so the "
                     "cover is %.1f tall; Ø120 and Ø%.0f as the base" % (hc, 2 * cs_ri)]
-    pcc.changes += ["#348: 0.1 taller (%.1f), as the base's top drops 0.1 with the 1.0 mm slide's pocket" % hc]
-    if hc > 12.7 - 0.3:
-        pcc.notes += ["NOT RESOLVED (#363): ft_model now puts the box's roof on the door's inner face (L['roof_in'], "
-                      "#350: Saginaw's STEP), so the cover reaching the clamp ring is %.1f tall: more than the 1/2 in. "
-                      "plate here, and the M4 x 25 no longer reach MK-02c. Thicker stock (1-1/4 in.) and longer screws, "
-                      "or a shorter cover with a spacer, need a decision; the program and the hours are still for the "
-                      "10.9 mm cover" % hc]
+    pcc.changes += ["#348: 0.1 taller, as the base's top drops 0.1 with the 1.0 mm slide's pocket",
+                    "issue 486 (settled): %.1f tall, the model's height (ft_model puts the box's roof on the door's "
+                    "inner face since #350, so the clamp ring is 15.7 mm higher than when the cover was 10.9). From "
+                    "1-1/4 in. plate faced both sides (two setups; it is no longer a 1/2 in. flat plate). The 4 x M4 "
+                    "become M4 x %.0f SHCS with a %.1f mm spacer under each head (were M4 x 25, which reach only with "
+                    "the 10.9 cover): %.1f mm of thread in MK-02c's 6.0" % (hc, m4_len, m4_sp, m4_eng)]
     out.append(pcc)
     return out
 
@@ -1523,6 +1560,7 @@ def gusset_split():
 
 
 GZ_C, GUSSET_Y_TRAP, GUSSET_Y_FULL = gusset_split()
+GUSSET_TRAP_DY = -1.0       # issue 486: the trapezoids' top-edge screws (M4) sit 1.0 mm to -y of their mid-planes
 assert GZ_C <= GUSSET_Z_TRAP[0] - 5.0, "the trapezoid's screw needs 5 mm to its lower edge (z_c %.1f)" % GZ_C
 
 
@@ -1619,26 +1657,71 @@ def mk09_topflange():
                blank=blank_box(x0 - 4, x1 + 4, y0 - 4, y1 + 4, -0.35, 12.35),
                pos="part (x, y) = world (x, y); part z 0 = underside, on the cross-beams' tops (world z %.1f)" % f["zt"])
     pc.solid = rbox(x0, x1, y0, y1, 0, t, 3.0)
+    # issue 486: ft_model's two cuts (#348, #364), drawn here as the model cuts them. The slot over the head's POWER IN
+    # plug runs from a 9 mm bridge at the -x edge out through the +x edge; the notch at the -x edge clears MK-22b's
+    # 84 mm flange (the adapter as ft_model places lo_parts.collimator_adapter() on the input stack) by 1.5 mm. Both
+    # are open to an edge, so they are part of the outline: the vendor's DXF, and the outline's Adaptive here
+    yk = LAY + P["head_side"][1] + M.LO.HS25["conn_y"]
+    slot = (x0 + 9.0, x1, yk - 12.0, yk + 13.0)
+    st0 = M.LO.input_stack()
+    sx0 = V(LAX, LAY, f["hb"]) + V(-(f["fl_x1"] - f["fl_x0"]), 0, 0)
+    pp0, pd0 = st0["port"]
+    a22 = M.LO.place(M.LO.collimator_adapter(), (V(*pp0) + sx0).toTuple(), st0["axes"][0],
+                     V(*pd0).cross(st0["axes"][0])).BoundingBox()
+    notch = (x0, a22.xmax + 1.5, a22.ymin - 1.5, a22.ymax + 1.5)
+    # corner radii a 1/2 in. cutter leaves (R6.35 + 0.15) at the cuts' inside corners
+    rr = T.TOOLS[2]["d"] / 2 + 0.15
+    pc.cut(rbox(slot[0], slot[1] + rr + 1.0, slot[2], slot[3], -1.0, t + 1.0, rr))
+    pc.cut(rbox(notch[0] - rr - 1.0, notch[1], notch[2], notch[3], -1.0, t + 1.0, rr))
+    pc.notes += ["issue 486: POWER IN slot x %.1f to the +x edge, y %.2f to %.2f (25 wide, a 9 mm bridge at the -x edge); "
+                 "notch for MK-22b x to %.2f, y %.2f to %.2f (its 84 mm flange + 1.5 a side); inside corners R%.2f "
+                 "(1/2 in. cutter)" % (slot[0], slot[2], slot[3], notch[1], notch[2], notch[3], rr)]
     pc.hole("A", "cbore", "M6", [(x, y, t) for x in (x0 + 18.0, x0 + 42.0) for y in (f["y_f"], f["ry"][1])],
             through=True, note="M6 x 20 into drop-in T-nuts in both beams' top slots")
     yp0 = f["y_f"] + f["h"]
     pc.hole("B", "cbore", "M5", [((f["fl_x0"] + f["fl_x1"]) / 2, yp0 + x, t) for x in (40.0, 110.0, 190.0, 260.0)],
             through=True, note="M5 x 25 into the flange plate's top edge")
-    pc.hole("C", "cbore", "M5", [(x, gy, t) for x in (f["fl_x0"] - 15.0, f["fl_x0"] - 40.0) for gy in GUSSET_Y],
-            through=True, note="M5 x 20 into the gussets' top edges (MK-09e at y %s, MK-09g at y %s: the same two "
-                               "holes, 15 and 40 out from the flange plate)" % (
-                                   ", ".join("%.1f" % y for y in GUSSET_Y_FULL),
-                                   ", ".join("%.1f" % y for y in GUSSET_Y_TRAP)))
+    pc.hole("C", "cbore", "M5", [(x, gy, t) for x in (f["fl_x0"] - 15.0, f["fl_x0"] - 40.0) for gy in GUSSET_Y_FULL],
+            through=True, note="M5 x 20 into the full gusset's top edge (MK-09e at y %s), 15 and 40 out from the "
+                               "flange plate" % ", ".join("%.1f" % y for y in GUSSET_Y_FULL))
+    # issue 486: the slot's -y edge (y %.2f) passes 2.1 mm inside the gusset at y -15 (8 mm: y -19 to -11), so an M5
+    # can't sit there: its 5.5 hole needs y <= -16.1 and its thread in the gusset y >= -15.7. M4 at the gusset's
+    # mid-plane - 1.0 fits both (hole 0.9 mm from the slot; thread 1.0 mm from the gusset's face); the c'bore breaks
+    # 0.9 mm into the slot's wall, which the head clears. Both MK-09g take it, so the two stay one piece
+    xs_c = (f["fl_x0"] - 15.0, f["fl_x0"] - 40.0)
+    cd4, ch4 = T.CBORE["M4"]
+    trap_y = [gy + GUSSET_TRAP_DY for gy in GUSSET_Y_TRAP]
+    open_y = [y for y in trap_y if y + cd4 / 2 > slot[2] - 1e-6]      # c'bores the slot's wall cuts into
+    shut_y = [y for y in trap_y if y not in open_y]
+    if shut_y:
+        pc.hole("D", "cbore", "M4", [(x, y, t) for x in xs_c for y in shut_y], through=True,
+                note="M4 x 16 into the trapezoid gusset's top edge (MK-09g at y %s), 1.0 mm to -y of its mid-plane "
+                     "(issue 486)" % ", ".join("%.1f" % (y - GUSSET_TRAP_DY) for y in shut_y))
+    if open_y:
+        # FreeCAD's Helix finds no circle in a c'bore the slot's wall has cut (it posts nothing), so these two are a
+        # hand-written helix with the 1/8 in. end mill, after the through holes
+        pc.hole("E", "clear", "M4", [(x, y, t) for x in xs_c for y in open_y], through=True,
+                note="M4 x 16 into the trapezoid gusset's top edge (MK-09g at y %s), 1.0 mm to -y of its mid-plane; "
+                     "c'bore %.1f x %.1f, open %.1f mm into the POWER IN slot's wall (issue 486)" % (
+                         ", ".join("%.1f" % (y - GUSSET_TRAP_DY) for y in open_y), cd4, ch4,
+                         max(y + cd4 / 2 - slot[2] for y in open_y)))
+        for x in xs_c:
+            for y in open_y:
+                pc.cut(cylax(cd4 / 2, (x, y, t + 1.0), (0.0, 0.0, -1.0), ch4 + 1.0))
+        pc.features.append(dict(kind="custom_gcode", name="c'bores %.1f x %.1f at holes E, open to the POWER IN slot "
+                                "(helix)" % (cd4, ch4), axis="-z", tool=4, late=True,
+                                gcode=helix_cbore_gcode([(x, y) for x in xs_c for y in open_y], cd4, t, t - ch4, 4)))
     pc.setup("-Z", face=(1, 0.35), label="underside up: face", hold="vise on the blank's long edges")
     pc.setup("+Z", face=(1, t), outline=(2, -0.3), label="top up: face to 12.0, c'bores, outline",
              hold="toe clamps; then screwed down through holes A")
     pc.changes += ["new in v2 (g2/g3 frame, ft_model): a %.0f x %.0f x 12 flange on both beams' tops, bolted to the "
                    "flange plate's top edge and the three gussets" % (x1 - x0, y1 - y0),
-                   "not here (the model's #348 cuts, MK-09 being #350's): the slot over the head's POWER IN plug (y "
-                   "%.1f to %.1f since #364, 1 mm wider on +y) and the notch at the -x edge round MK-22b's flange. "
-                   "The slot would break into the counterbores of holes C at y -15 (their edge at y -10.3)" % (
-                       LAY + P["head_side"][1] + M.LO.HS25["conn_y"] - 12.0,
-                       LAY + P["head_side"][1] + M.LO.HS25["conn_y"] + 13.0),
+                   "issue 486: drawn here at last, as ft_model cuts them: the slot over the head's POWER IN plug (y "
+                   "%.1f to %.1f, 9 mm bridge at the -x edge, open at +x) and the notch at the -x edge round MK-22b's "
+                   "flange (x to %.1f, y %.1f to %.1f). The slot passes over the gusset at y -15, so the trapezoids' "
+                   "screws (holes D and E) are M4 1.0 mm off their mid-planes (were M5 on them, holes C, whose c'bores "
+                   "the slot cut through); the slot's wall still opens holes E's c'bores 0.9 mm, so they are a "
+                   "hand-written helix" % (slot[2], slot[3], notch[1], notch[2], notch[3]),
                    "#364 (resume): %.0f deep (was 60), so the POWER IN slot's 9 mm bridge sits 30.6 mm past the "
                    "+-15 V plug (it had 7.6). At 60, MK-22b's flange stopped 8.4 mm short of the -x edge; at %.0f it "
                    "reaches about %.1f mm in, so this piece needs the model's notch (MK-22b's footprint plus 1.5 mm) "
@@ -1681,16 +1764,26 @@ def mk09_gussets():
                     "and clear of holes B's points (z %.1f)" % (H - zc, zc, H, za[0] - zc,
                                                                  H - 12.0 - 2.1 / math.tan(math.radians(59.0)))
                     if trap else ""))
-        pc.hole("B", "tap", "M5", [(x, 0.0, H) for x in (-15.0, -40.0)], depth=12.0, thread="10",
-                note="from the top flange; 8 mm edge: tap straight")
+        if trap:
+            # issue 486: under MK-09d's POWER IN slot the top flange can't take an M5 on the mid-plane (MK-09d holes D)
+            pc.hole("B", "tap", "M4", [(x, GUSSET_TRAP_DY, H) for x in (-15.0, -40.0)], depth=12.0, thread="10",
+                    note="from the top flange (MK-09d holes D), 1.0 mm to -y of the mid-plane: wall 1.3 mm to the "
+                         "tap drill, 1.0 to the thread; tap straight")
+        else:
+            pc.hole("B", "tap", "M5", [(x, 0.0, H) for x in (-15.0, -40.0)], depth=12.0, thread="10",
+                    note="from the top flange; 8 mm edge: tap straight")
         pc.setup("+Y", face=(2, t / 2), outline=(2, -t / 2 - 0.3),
                  label="flat up: outline of the %s" % ("trapezoid" if trap else "triangle"),
                  hold="screwed to a sacrificial plate, or %s from one blank on tabs" % ("both" if trap else "all"))
         pc.setup("+X", label="plate edge up (vise): %d x M5" % len(za), hold="vise")
-        pc.setup("+Z", label="top edge up (vise): 2 x M5", hold="vise")
+        pc.setup("+Z", label="top edge up (vise): 2 x %s" % ("M4, 1.0 mm off the mid-plane" if trap else "M5"),
+                 hold="vise")
         pc.changes += ["new in v2 (g2/g3 frame): %.0f x %.0f triangles, 8 mm in ft_model, 5/16 in. (7.94) plate here; "
                        "bolted to the flange plate and the top flange (the model fuses them)" % (W, H)]
         if trap:
+            pc.changes += ["issue 486: the top edge's two screws are M4, 1.0 mm to -y of the mid-plane (MK-09d's holes "
+                           "D): MK-09d's POWER IN slot passes 2.1 mm inside the gusset at y -15, where an M5 on the "
+                           "mid-plane has no room"]
             pc.changes += ["#364 (new piece): ft_model's gussets at y -100.6 and -15 stop %.0f mm above the input "
                            "stack's input plate (they crossed its rail, input plate and turret), so the triangle's "
                            "lower %.1f mm is cut off: a trapezoid with a %.1f mm plate edge and a %.1f mm lower edge. "
@@ -2246,7 +2339,9 @@ def mk15_clamp():
                pos="part z 0 = underside on the X-VSR20A platform; the rod on the z axis")
     pc.solid = box(-32, 32, -20, 20, 0, bh)
     pc.bore("rod bore 12.95", THROAT / 2, 0, 0, bh, z_rod, tool=3)
-    pc.pocket("lead pocket 16 x 28 x 12, open to -y", box(-8, 8, -21, 8, 4, z_rod), (0, 8.0, 10.0), axis="+y", tool=3)
+    # issue 486: 28 mm deep from the -y face, so the 1/4 in. end mill with 1-1/4 in. flutes (T10); T3's 1 in. flutes
+    # left the last 2.6 mm to the shank (every-step video beat 2.0122)
+    pc.pocket("lead pocket 16 x 28 x 12, open to -y", box(-8, 8, -21, 8, 4, z_rod), (0, 8.0, 10.0), axis="+y", tool=10)
     pc.hole("A", "cbore", "M6", [(sx * 25.0, sy * 12.5, bh) for sx in (-1, 1) for sy in (-1, 1)], through=True,
             note="M6 x 35 into the X-VSR20A platform's M6 grid (Zaber STEP)")
     pc.hole("B", "cbore", "M4", [(32.0, 12.0, 30.0)], axis="-x", through=True,
@@ -2269,7 +2364,9 @@ def mk15_clamp():
                    "potted plug's pigtail, 4 x M6 into the stage's platform (read from Zaber's STEP), a flat AE face",
                    "kept from v1: rod bore 12.95 (model 12.8), the slit 1.5 wide sawn by hand",
                    "issue 353: an M3 tap in the AE face above the sensor for its hold-down (MK-15d), which no longer "
-                   "sits on the top face (the top comes within 3 mm of the gland plate at the top of the stroke)"]
+                   "sits on the top face (the top comes within 3 mm of the gland plate at the top of the stroke)",
+                   "issue 486: the lead pocket is cut with T10, a 1/4 in. end mill with 1-1/4 in. (31.75) flutes: it is "
+                   "28 mm deep from the -y face, past T3's 1 in. flutes"]
     return pc
 
 
@@ -2478,6 +2575,19 @@ def mk20_parts():
                    "FT-1T3: three wedges: %.2f deg (8 mm lens on the T3 plate, FT-1), %.2f deg (16 mm lens in the box: "
                    "FT-0 and the Ø40 and Ø25 swaps) and %.2f deg (cube, 25 mm). One batch in FT-0: the lathe work is "
                    "shared, so the T3 wedge is made with the others" % (ct, cb, cc)]
+    # issue 486 (settled): these three angles are the ones to make, printed or turned. printed/ and flat/ had kept
+    # 1.67, 3.39 and 2.34 from before the 7f43d8c9 merge (PR 364's integration) moved the cameras. The tolerance: an
+    # angle off by d tips the sensor's edge (3.1 mm off axis on a 1.55 um-pixel, IMX477-class sensor) 3.1 tan(d) out of
+    # the plane of focus: 11 um at 0.2 deg, inside the +-12 um depth of focus at f/4 with a one-pixel blur (estimate).
+    # The lens's real entrance pupil (camera_geometry's pupil_s, 33-38 mm, against the 25 mm the angle assumes) moves
+    # the angles 0.05-0.17 deg, also inside it
+    wd.tol += ["wedge angle +-0.2 deg (%.2f, %.2f and %.2f): 0.2 deg puts the sensor's edge 11 um out of focus, inside "
+               "the +-12 um depth of focus (estimate)" % (ct, cb, cc)]
+    wd.notes += ["the solid drawn is the box's wedge (%.2f deg); the T3 (%.2f) and cube (%.2f) wedges differ only in the "
+                 "face's angle: mark each wedge with its angle" % (cb, ct, cc)]
+    wd.changes += ["issue 486 (settled): make the three wedges at camera_geometry's %.2f, %.2f and %.2f deg, +-0.2; "
+                   "printed/README.md and flat/flat_a.py had kept 1.67, 3.39 and 2.34 from before the 7f43d8c9 merge "
+                   "and now quote these" % (ct, cb, cc)]
     wd.finish = "black anodise (outside service), or black-out paint"
     return [foot, wd]
 
