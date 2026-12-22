@@ -230,7 +230,7 @@
    "section": "Bought on Dec 18",
    "heading": "The used one-offs, and the dump",
    "v21": "new",
-   "say": "First, the used one-offs. The laser came to about $2,190 with its U P S shipping, against the $2,400 the plan carried. The scan head was about $1,435, the lens $555 and the analyzer $660. The Zaber stage was about $1,270, with an import fee still due on delivery. And the beam dump is a Kentek, about $420, because the E K S M A was out of stock.",
+   "say": "First, the used one-offs. The laser came to about $2,000 with its U P S shipping, a little under what the plan carried. The scan head was just under $1,500, the lens $555 and the analyzer $660. The Zaber stage was under $1,500, with an import fee still due on delivery. And the beam dump is a Kentek, about $420, because the E K S M A was out of stock.",
    "visual": {
     "type": "table",
     "title": "Bought Dec 18: the one-offs (bought.csv)",
@@ -506,7 +506,7 @@
    "section": "Bought on Dec 18",
    "heading": "The cap after the Dec 18 orders: $787 under",
    "v21": "new",
-   "say": "The review re-ran the cap check on December 19 with the twelve orders in. The plan comes to $34,213 against $35,000: $787 under. The orders came in $148 under their plan rows, mostly from Zometry's discount. About $25,000 is left to buy.",
+   "say": "The review re-ran the cap check on December 19 with the twelve orders in. The plan comes to about $34,000 against $35,000: $787 under. The orders came in $148 under their plan rows, mostly from Zometry's discount. About $25,000 is left to buy.",
    "visual": {
     "type": "table",
     "title": "bom-full/check.py --cap, Dec 19 (review section 10)",
@@ -1638,7 +1638,7 @@
    "id": "1.0029",
    "section": "The now list",
    "heading": "The laser: a used 400 W IPG, from OCO",
-   "say": "The laser is a used I P G Y L R-400, 400 watts, single mode, from OCO Industrial in El Paso. It was bought on December 18 for about $2,190: the listing was $2,100, not the $2,400 the plan carried, plus about $95 of U P S. The $300 to $600 of freight is gone. OCO's thirty-day guarantee runs from delivery, with an R M A.",
+   "say": "The laser is a used I P G Y L R-400, 400 watts, single mode, from OCO Industrial in El Paso. It was bought on December 18 for about $2,000 with its U P S shipping, a little under what the plan carried, and the $300 to $600 of freight is gone. OCO's thirty-day guarantee runs from delivery, with an R M A.",
    "visual": {
     "type": "image",
     "path": "desktop-lpbf/fast-track/video/every-step/ch1/assets/laser.png"
@@ -1687,7 +1687,7 @@
    "id": "1.0030",
    "section": "The now list",
    "heading": "The scan head: a used hurrySCAN 25",
-   "say": "The scan head is a used SCANLAB hurrySCAN 25, 25 millimeter aperture, bought on eBay from C D N Systems for about $1,435 with shipping and tax. It lands December 22 to 26. Returns are thirty days, and the buyer pays, so its window closes January 21 to 25.",
+   "say": "The scan head is a used SCANLAB hurrySCAN 25, 25 millimeter aperture, bought on eBay from C D N Systems for just under $1,500 with shipping and tax. It lands December 22 to 26. Returns are thirty days, and the buyer pays, so its window closes January 21 to 25.",
    "visual": {
     "type": "image",
     "path": "desktop-lpbf/fast-track/video/every-step/ch1/assets/head.png"
@@ -2033,7 +2033,7 @@
    "id": "1.0036",
    "section": "The now list",
    "heading": "The recoater: a used Zaber, from Israel",
-   "say": "The re-coater is a used Zaber X-L-S-M one fifty A, bought on eBay from a business seller in Israel for about $1,270 with shipping and tax. An import fee is due on delivery: the plan counts $120, but Zaber's own tariff page puts motorized stages at 15 percent, about $150. Pay it the day it comes, or the parcel goes back. Accept the stage by January 8, January 13 at the latest, and open any return by January 22.",
+   "say": "The re-coater is a used Zaber X-L-S-M one fifty A, bought on eBay from a business seller in Israel for under $1,500 with shipping and tax. An import fee is due on delivery: the plan counts $120, but Zaber's own tariff page puts motorized stages at 15 percent, about $150. Pay it the day it comes, or the parcel goes back. Accept the stage by January 8, January 13 at the latest, and open any return by January 22.",
    "visual": {
     "type": "image",
     "path": "desktop-lpbf/fast-track/video/every-step/ch1/assets/zaber.png",
@@ -2192,7 +2192,7 @@
    "id": "1.0040",
    "section": "The now list",
    "heading": "The chiller: the CW-6000DN is out",
-   "say": "The Cloudray C W six thousand D N was ruled out on December 18. The review's pick is Boss Laser's C W six thousand, $1,395, if Boss confirms a 110 volt model at 10.2 amps or less and Sterling accepts going about $400 over the cap. Otherwise Boss's C W fifty-two hundred, $747, rated 1.43 kilowatts against a load of 1.2 to 1.5. Neither is bought. Order by January 6.",
+   "say": "The Cloudray C W six thousand D N was ruled out on December 18. The review's pick is Boss Laser's C W six thousand, about $1,500, if Boss confirms a 110 volt model at 10.2 amps or less and Sterling accepts going about $400 over the cap. Otherwise Boss's C W fifty-two hundred, $747, rated 1.43 kilowatts against a load of 1.2 to 1.5. Neither is bought. Order by January 6.",
    "visual": {
     "type": "table",
     "title": "The chiller (review section 5)",

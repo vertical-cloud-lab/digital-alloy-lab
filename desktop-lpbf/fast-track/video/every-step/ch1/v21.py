@@ -228,10 +228,10 @@ def bought_section(c: dict) -> list[dict]:
                           "sub": "Twelve orders bought, four pending: budget-35k/bought.csv on PR 294's branch"},
                   facts=[]))
     B.append(dict(section=sec, heading="The used one-offs, and the dump", v21="new",
-                  say=f"First, the used one-offs. The laser came to about $2,190 with its U P S shipping, against the "
-                      f"$2,400 the plan carried. The scan head was about $1,435, the lens $555 and the analyzer $660. "
-                      f"The Zaber stage was about $1,270, with an import fee still due on delivery. And the beam dump "
-                      f"is a Kentek, about $420, because the E K S M A was out of stock.",
+                  say=f"First, the used one-offs. The laser came to about $2,000 with its U P S shipping, a little "
+                      f"under what the plan carried. The scan head was just under $1,500, the lens $555 and the "
+                      f"analyzer $660. The Zaber stage was under $1,500, with an import fee still due on delivery. And "
+                      f"the beam dump is a Kentek, about $420, because the E K S M A was out of stock.",
                   visual=table("Bought Dec 18: the one-offs (bought.csv)", ["Row", "What", "From", "Paid", "Lands (vendor)"],
                                [[r, w, f, paid(r), lands(r)] for r, w, f in one]
                                + [["", "The six together", "", f"${sum(float(by[r]['paid_usd']) for r, _, _ in one):,.0f}", ""]],
@@ -263,7 +263,7 @@ def bought_section(c: dict) -> list[dict]:
                          F("Reorders", "on the Jan 4 list, conditional", "source")]))
     B.append(dict(section=sec, heading="The cap after the Dec 18 orders: $787 under", v21="new",
                   say="The review re-ran the cap check on December 19 with the twelve orders in. The plan comes to "
-                      "$34,213 against $35,000: $787 under. The orders came in $148 under their plan rows, mostly "
+                      "about $34,000 against $35,000: $787 under. The orders came in $148 under their plan rows, mostly "
                       "from Zometry's discount. About $25,000 is left to buy.",
                   visual=table("bom-full/check.py --cap, Dec 19 (review section 10)",
                                ["When", "Now total", "Under the cap", "Left to buy"],
@@ -414,16 +414,15 @@ def edits(c: dict) -> dict:
     # ---- the now list's one-offs: what was bought
     E["1.0022"] = ("The laser: a used 400 W IPG, from OCO", dict(
         say="The laser is a used I P G Y L R-400, 400 watts, single mode, from OCO Industrial in El Paso. It was "
-            "bought on December 18 for about $2,190: the listing was $2,100, not the $2,400 the plan carried, plus "
-            "about $95 of U P S. The $300 to $600 of freight is gone. OCO's thirty-day guarantee runs from "
-            "delivery, with an R M A.",
+            "bought on December 18 for about $2,000 with its U P S shipping, a little under what the plan carried, "
+            "and the $300 to $600 of freight is gone. OCO's thirty-day guarantee runs from delivery, with an R M A.",
         facts=[F("Bought", "Dec 18, OCO Industrial", "source"), F("Paid", "$2,190 with UPS", "source"),
                F("Lands", span(by["L1"]["arrives_low"], by["L1"]["arrives_high"]), "estimate"),
                F("Returns", "OCO's 30 days, with an RMA", "source"), F("Window closes", "Jan 27-30", "estimate"),
                F("First needed", "S1", "source")]))
     E["1.0023"] = ("The scan head: a used hurrySCAN 25", dict(
         say="The scan head is a used SCANLAB hurrySCAN 25, 25 millimeter aperture, bought on eBay from C D N "
-            "Systems for about $1,435 with shipping and tax. It lands December 22 to 26. Returns are thirty days, "
+            "Systems for just under $1,500 with shipping and tax. It lands December 22 to 26. Returns are thirty days, "
             "and the buyer pays, so its window closes January 21 to 25.",
         facts=[F("Bought", "Dec 18, eBay", "source"), F("Paid", "$1,435", "source"),
                F("Lands", span(by["L3"]["arrives_low"], by["L3"]["arrives_high"]), "estimate"),
@@ -493,7 +492,7 @@ def edits(c: dict) -> dict:
                F("Route", "ME Orders, Jan 4 list", "source")]))
     E["1.0029"] = ("The recoater: a used Zaber, from Israel", dict(
         say="The re-coater is a used Zaber X-L-S-M one fifty A, bought on eBay from a business seller in Israel "
-            "for about $1,270 with shipping and tax. An import fee is due on delivery: the plan counts $120, but "
+            "for under $1,500 with shipping and tax. An import fee is due on delivery: the plan counts $120, but "
             "Zaber's own tariff page puts motorized stages at 15 percent, about $150. Pay it the day it comes, or "
             "the parcel goes back. Accept the stage by January 8, January 13 at the latest, and open any return by "
             "January 22.",
@@ -516,7 +515,7 @@ def edits(c: dict) -> dict:
         heading="The chiller: the CW-6000DN is out",
         gap="Not bought: the chiller (Boss's CW-6000 if Boss confirms 110 V at 10.2 A or less and the cap may go over; else the CW-5200)",
         say="The Cloudray C W six thousand D N was ruled out on December 18. The review's pick is Boss Laser's C W "
-            "six thousand, $1,395, if Boss confirms a 110 volt model at 10.2 amps or less and Sterling accepts "
+            "six thousand, about $1,500, if Boss confirms a 110 volt model at 10.2 amps or less and Sterling accepts "
             "going about $400 over the cap. Otherwise Boss's C W fifty-two hundred, $747, rated 1.43 kilowatts "
             "against a load of 1.2 to 1.5. Neither is bought. Order by January 6.",
         visual=table("The chiller (review section 5)", ["Unit", "Cost", "Bought if"],

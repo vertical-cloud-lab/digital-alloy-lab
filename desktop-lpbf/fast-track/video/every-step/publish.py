@@ -20,18 +20,23 @@ import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-OUTD = HERE / "out"
+VERSION = os.environ.get("ES_VERSION", "v2.1")   # each cut keeps its own folder: out/v1, out/v2.1
+OUTD = HERE / "out" / VERSION
 SCR = Path(os.environ.get("ES_SCRATCH", "/tmp/es")) / "out"
 REPO_TREE = "https://github.com/vertical-cloud-lab/digital-alloy-lab/tree/claude/every-step-v2-20261218/desktop-lpbf/fast-track/video/every-step"
 
-TITLE = "Desktop LPBF FT-1, every step, v2: ordering to running smoothly (review cut)"
+TITLE = "Desktop LPBF FT-1, every step, v2.1: ordering to running smoothly (review cut)"
 
-INTRO = """Every step a person takes with FT-1's parts, from the first order to running smoothly, as the design stands \
-on Dec 18, 2026: ordering, receiving and incoming tests, making the parts, assembly, wiring and gas, installation in \
-CB 154, testing and commissioning, the first build, normal runs, swapping build modules, and maintenance and failure \
-recovery. It is for in-depth reviews by the build team. Version 2: it replaces https://youtu.be/fHOmK-BAYaE (Dec 16) \
-with the $35,000 hardware cap, the scan controller board in place of the Windows PC, the BYU-built screw piston and \
-three build modules, the once-through gas plan, the 208 V circuit and the chiller, and the return windows.
+INTRO = """Every step a person takes with FT-1's parts, from the first order to running smoothly, as the design stood \
+on Dec 18, 2026, updated with the orders placed that day and the Dec 19 rubber-duck review: ordering, receiving and \
+incoming tests, making the parts, assembly, wiring and gas, installation in CB 154, testing and commissioning, the \
+first build, normal runs, swapping build modules, and maintenance and failure recovery. It is for in-depth reviews by \
+the build team. Version 2.1: it replaces v2, https://youtu.be/OJ2m_4qL7kQ (Dec 18), with the twelve orders bought on \
+Dec 18 and what the review changed: the Kentek beam dump and its lens, a planned 1.5 degree head tilt, no RTC4 (a \
+fallback, with the board's Jan 12 bench gate), port plate S in place of MK-07, the chiller loop and pick (not bought), \
+the laser's 15 A C13 cord, new gap banners (the window, the door latch, MK-05's countersinks, the used head and lens), \
+and the review's middle case: first tracks about Jan 28, first coupons about Feb 8. Steps that v2.1 changed or added \
+carry a blue marker.
 
 How to review: work through one chapter at a time, and when something is missing, wrong or out of order, leave a \
 YouTube comment with the time stamp.
@@ -39,8 +44,8 @@ YouTube comment with the time stamp.
 Every number on screen is labeled: source (read from a file, datasheet, quote or manual), model (computed in the \
 repository), estimate (a judgment, allowance or mock value) or gap (not known or not designed yet). Gaps are shown \
 on screen with a red banner rather than skipped. A step marked "rests on open PR" uses work not merged yet. \
-Narration: Kokoro-82M (voice af_heart), a synthetic voice. Nothing here has been bought or built yet; the arrivals \
-are mock.
+Narration: Kokoro-82M (voice af_heart), a synthetic voice. Nothing here has been built yet. Twelve orders were bought \
+on Dec 18 and land on the vendors' estimated dates; every other arrival is planned.
 
 Chapters:"""
 
@@ -186,8 +191,9 @@ def readme(name="every-step"):
             f"**Rendered, not uploaded yet** ({stamp(total, True)}).")
     block = [head, "", "| Starts at | Chapter (storyboard) | Beats | Length | Gap banners |", "|---|---|---|---|---|",
              *rows, f"| | **Total** | **{nb}** | **{total / 3600:.2f} h** | **{ng}** |", "",
-             "Captions: [`out/every-step.srt`](out/every-step.srt) (one caption per sentence, timed from the "
-             "narration). Chapter list: [`out/every-step-chapters.txt`](out/every-step-chapters.txt)."]
+             f"Captions: [`out/{VERSION}/every-step.srt`](out/{VERSION}/every-step.srt) (one caption per sentence, timed "
+             f"from the narration). Chapter list: [`out/{VERSION}/every-step-chapters.txt`]"
+             f"(out/{VERSION}/every-step-chapters.txt)."]
     rp = HERE / "README.md"
     txt = rp.read_text()
     txt = _re.sub(r"<!-- results -->.*?<!-- /results -->", "<!-- results -->\n" + "\n".join(block) +

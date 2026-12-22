@@ -67,7 +67,7 @@ def apply(beats: list[dict], es_dir: Path, chapters) -> list[dict]:
 
     b = get("The $35,000 hardware cap")
     b["say"] = ("Sterling has 35 thousand dollars for hardware now, labor excluded. Twelve orders were bought on "
-                "December 18, and with them the plan comes to about 34,200 dollars: 787 dollars under the cap. The "
+                "December 18, and with them the plan comes to about 34,000 dollars, 787 dollars under the cap. The "
                 "review's own changes use most of that, and its preferred chiller would put the plan about 400 "
                 "dollars over. About 26,000 dollars more waits for a later budget: the monitoring, the chilled-water "
                 "loop, new Zaber stages, a glovebox, and the safety items nobody has asked for yet.")
