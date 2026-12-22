@@ -91,7 +91,7 @@ itself after a power cut with automatic login off:
 - **It runs as a throwaway unprivileged user** (systemd's `DynamicUser`, with the `video` and `render` groups for
   the cameras and the display).
 - **A keyboard gets nowhere.** The service takes tty1 in place of its login prompt and brings it to the front, and
-  Qt switches tty1's keyboard off (`K_OFF`), so Ctrl+Alt+F1–F6 and Ctrl+Alt+Del do nothing. It conflicts with
+  Qt switches tty1's keyboard off (`K_OFF`), so Ctrl+Alt+F2–F6 and Ctrl+Alt+Del do nothing. It conflicts with
   `getty@tty1` and with the display manager (lightdm), so neither starts at boot. The serial console on the
   debug UART still asks for a password, as before.
 - **Automatic login is raspi-config's job**: `sudo raspi-config nonint do_boot_behaviour B3` turns it off for
@@ -143,7 +143,7 @@ back (below). A network that waits for a login is the most likely reason for tha
 ### On the front Pi, 22 December
 
 **Installed with automatic login still on, then rebooted: the Pi didn't come back.** After the reboot at
-23:07:45 UTC it was off the tailnet for the rest of the run (at least 30 minutes). Without SSH, it can't be
+23:07:45 UTC it was still off the tailnet 20 minutes later, when this was written. Without SSH, it can't be
 checked from here whether the service ran.
 
 Before that reboot, the service worked when started by hand:
@@ -178,8 +178,8 @@ file manager (16 MB). Without the desktop, Raspberry Pi Connect can still give a
 
 1. **Look at the panel first.** The HQ camera's live picture on the left half and a red "no camera 'imx708'
    found" on the right means the service is fine and only the network is missing. The Raspberry Pi boot splash
-   means the service was waiting for the splash to end, which never happens with lightdm still enabled; the
-   copy on the Pi has that bug, and `kiosk.sh` here now ends the splash itself. Console text or a black panel
+   probably means the service is waiting for the splash to end (see "At boot" above): the copy on the Pi has
+   that bug, and `kiosk.sh` here now ends the splash itself. Console text or a black panel
    means the boot stopped somewhere else.
 2. **Plug in Ethernet**, if there's a port nearby. If the problem is a Wi-Fi connection that waits for a login,
    a wired connection should come up without one, and the Pi rejoins the tailnet.
