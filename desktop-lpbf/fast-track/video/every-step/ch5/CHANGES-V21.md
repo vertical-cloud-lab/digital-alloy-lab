@@ -90,3 +90,8 @@ Dropped, because v2.1 shows them nowhere: `capacity.png`, `hookup.png`, `bypass.
 - The laser's return window: the review gives Jan 27–30, and `bought.csv` gives OCO's 30 days from delivery. These
   agree for delivery on Dec 28–31.
 - Whether the chiller's alarm contact opens when the chiller loses power isn't recorded. 5.0047 says to ask Boss.
+- `bought.csv` L1 (Dec 18) still gives the Dec 17 plan's dates: the laser on the bench Jan 8 and S2's full power
+  about Jan 13. The review's middle case (Dec 19), which 5.0003 follows, puts S1 at Jan 21 and S2 at Jan 25.
+- The DN's current: the review gives 7.5–17.4 A (TEYU) and 6–16.3 A (a dealer's listing), and
+  `budget-35k/README.md` gives up to 16.3 A (Cloudray). Every figure is over the 16 A that circuit C may carry
+  continuously. The beats use 17.4 A, the figure on the work order (review §5).
