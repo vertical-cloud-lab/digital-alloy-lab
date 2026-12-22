@@ -135,6 +135,68 @@
   {
    "id": "3.0004",
    "section": "Chapter 3",
+   "heading": "What changed in v2.1: the Dec 18 buys, the Dec 19 review",
+   "say": "Version 2.1 follows the purchases of December 18 and the review of December 19. The beam dump is now Kentek's, cooled from the tap through push-to-connect fittings, and a small lens may sit over it. The scan head gets a planned tilt of one and a half degrees. No RTC4 card was bought. The rod gland plate is skipped for port plate S. The window isn't ordered yet, the substrate discs may come plain, and the used head and lens get measured when they land.",
+   "visual": {
+    "type": "list",
+    "title": "Chapter 3, v2.1 against v2",
+    "rows": [
+     {
+      "text": "Dump: Kentek ABD-2CNP, bought Dec 18, not the EKSMA",
+      "value": "review §6",
+      "tag": "source"
+     },
+     {
+      "text": "Dump water from the tap, 20 psi, push-to-connects",
+      "value": "review §5",
+      "tag": "source"
+     },
+     {
+      "text": "A −12 mm lens over the dump, if S2 parks the beam",
+      "value": "open to Dec 30",
+      "tag": "gap"
+     },
+     {
+      "text": "Head tilted 1.5° about the bed: mount not drawn",
+      "value": "review §2",
+      "tag": "gap"
+     },
+     {
+      "text": "No RTC4 card: only if the board misses its Jan 12 gate",
+      "value": "review §8",
+      "tag": "source"
+     },
+     {
+      "text": "MK-07 skipped: port plate S replaces it, not drawn",
+      "value": "review §4",
+      "tag": "gap"
+     },
+     {
+      "text": "Window not ordered; a latch cutout under the gasket",
+      "value": "review §2",
+      "tag": "gap"
+     },
+     {
+      "text": "Discs may come as modeled: countersink, no blasting",
+      "value": "review §3",
+      "tag": "estimate"
+     },
+     {
+      "text": "Used head and lens: measure holes and threads",
+      "value": "review §8-9",
+      "tag": "gap"
+     }
+    ],
+    "full": true
+   },
+   "facts": [],
+   "gap": "",
+   "min_s": 18,
+   "v21": "new"
+  },
+  {
+   "id": "3.0005",
+   "section": "Chapter 3",
    "heading": "Where the order comes from",
    "say": "The order is version 4's, generated from the CAD model, with a render gate that fails if a part goes in before what it rests on. Open pull request 498 added a torque to every fastener step and 56 new steps, and moved steps that came before the part they go into. The gate still passes. The screw drive and the modules came later, so their steps are this chapter's own.",
    "visual": {
@@ -198,7 +260,7 @@
    "min_s": 12
   },
   {
-   "id": "3.0005",
+   "id": "3.0006",
    "section": "Chapter 3",
    "heading": "The torque kit: six tools",
    "say": "Every torque here is set with one of six tools: four adjustable torque screwdrivers, from a tenth of a newton meter up to six, and two click wrenches, up to 100. The kit costs about $1,000, an estimate.",
@@ -267,7 +329,7 @@
    "min_s": 12
   },
   {
-   "id": "3.0006",
+   "id": "3.0007",
    "section": "Chapter 3",
    "heading": "How each torque was set",
    "say": "Each joint has a torque class. Of the 74 classes, 35 come from a bolted-joint model, 15 from the maker, and 24 are judgments, said as such. Through the maple bench top, the wood's grain sets the torque, not the bolt.",
@@ -350,7 +412,7 @@
    "min_s": 12
   },
   {
-   "id": "3.0007",
+   "id": "3.0008",
    "section": "Chapter 3",
    "heading": "The hand-operations check still hasn't run on FT-1",
    "say": "One check is still missing. The hand-operations check, which tries every key and driver against the model, ran on the robot-built design's M50 module, but not on FT-1. FT-1 has only version 4's straight hex key test.",
@@ -388,10 +450,10 @@
    "min_s": 10
   },
   {
-   "id": "3.0008",
+   "id": "3.0009",
    "section": "Chapter 3",
    "heading": "How to read the pictures",
-   "say": "Where the design hasn't changed, the pictures are version 4's render, with whatever stands in front drawn see-through. Where it has, they are stills of the current model: orange going in now, yellow its screws, gray already fitted. The amber badge names the open pull request a step rests on.",
+   "say": "Where the design hasn't changed, the pictures are version 4's render, with whatever stands in front drawn see-through. Where it has, they are stills of the current model: orange going in now, yellow its screws, gray already fitted. The amber badge names the open pull request a step rests on, and a blue badge marks what changed in version 2.1.",
    "visual": {
     "type": "list",
     "title": "Reading the screen",
@@ -435,15 +497,21 @@
       "text": "Badge: 'rests on open PR …'",
       "value": "not merged yet",
       "tag": "estimate"
+     },
+     {
+      "text": "Blue badge: 'changed' or 'new in v2.1'",
+      "value": "since Dec 18",
+      "tag": "model"
      }
     ]
    },
    "facts": [],
    "gap": "",
-   "min_s": 12
+   "min_s": 12,
+   "v21": "changed"
   },
   {
-   "id": "3.0009",
+   "id": "3.0010",
    "section": "S1 · frame, laser, optics",
    "heading": "S1: frame, laser, optics",
    "say": "S1 builds the frame, sets the laser and the scan controller box on the bench, and hangs the scan head over the deck. Nothing is energized.",
@@ -456,7 +524,7 @@
    "gap": ""
   },
   {
-   "id": "3.0010",
+   "id": "3.0011",
    "section": "S1 · frame, laser, optics",
    "heading": "S1 at a glance",
    "say": "Leaving out what waits, S1 has 356 steps, 267 fasteners and 91 T-nuts, and 7 subassemblies built on the table first. The schedule allows 1 day.",
@@ -504,7 +572,7 @@
    "min_s": 9
   },
   {
-   "id": "3.0011",
+   "id": "3.0012",
    "section": "S1 · frame, laser, optics",
    "heading": "S1: every fastener, and its torque",
    "say": "Here is every fastener S1 drives, 358 in all, in 29 kinds. Most are M6 button heads into drop-in T-nuts, and every screw now has a torque. Lay them out by type.",
@@ -612,7 +680,7 @@
    ]
   },
   {
-   "id": "3.0012",
+   "id": "3.0013",
    "section": "S1 · frame, laser, optics",
    "heading": "S1: the tools to lay out first",
    "say": "A 4 and a 6 millimeter hex key do most of S1, with the torque screwdriver that reaches 6 newton meters. The bench fixings need a 13 millimeter socket, the click wrenches and a drill.",
@@ -675,7 +743,7 @@
    ]
   },
   {
-   "id": "3.0013",
+   "id": "3.0014",
    "section": "S1 · the frame",
    "heading": "Four rails on the bench",
    "say": "The frame starts as bare 30 millimeter extrusion. Four rails go down first: two for the base, and two support rails that will carry the box. Six T-nuts go into the base rails' bottom slots now, for the hold-downs.",
@@ -721,7 +789,7 @@
    ]
   },
   {
-   "id": "3.0014",
+   "id": "3.0015",
    "section": "S1 · the frame",
    "heading": "First corner joint, in full",
    "say": "Two drop-in T-nuts go into the slot and turn a quarter turn to lock. A corner bracket goes over them with two M6 button heads on a 4 millimeter key, set to 4.5 N·m once the base is square.",
@@ -772,7 +840,7 @@
    ]
   },
   {
-   "id": "3.0015",
+   "id": "3.0016",
    "section": "S1 · the frame",
    "heading": "Second base corner",
    "say": "The second corner is the same joint.",
@@ -823,7 +891,7 @@
    ]
   },
   {
-   "id": "3.0016",
+   "id": "3.0017",
    "section": "S1 · the frame",
    "heading": "Third and fourth base corners",
    "say": "Two more corners close the base.",
@@ -874,7 +942,7 @@
    ]
   },
   {
-   "id": "3.0017",
+   "id": "3.0018",
    "section": "S1 · the frame",
    "heading": "First front post on its foot plate",
    "say": "The front post stands on a five-eighths inch aluminum foot plate. An M12 flat head goes up through the plate into the post's end tap, at 48 N·m on the large click wrench. Version 4's render shows the old L foot, so this is the current model.",
@@ -921,7 +989,7 @@
    ]
   },
   {
-   "id": "3.0018",
+   "id": "3.0019",
    "section": "S1 · the frame",
    "heading": "Square the base",
    "say": "Measure both diagonals, tap the corners until they match within a millimeter, then set the bracket screws.",
@@ -959,7 +1027,7 @@
    "gap": ""
   },
   {
-   "id": "3.0019",
+   "id": "3.0020",
    "section": "S1 · the frame",
    "heading": "Second front post",
    "say": "The second front post goes on the same way.",
@@ -996,7 +1064,7 @@
    ]
   },
   {
-   "id": "3.0020",
+   "id": "3.0021",
    "section": "S1 · the frame",
    "heading": "A support rail and its two brackets",
    "say": "The upper frame goes up one member at a time: T-nuts first, then a corner bracket at each end.",
@@ -1042,7 +1110,7 @@
    ]
   },
   {
-   "id": "3.0021",
+   "id": "3.0022",
    "section": "S1 · the frame",
    "heading": "The next rail and its brackets",
    "say": "The next rail goes in the same way.",
@@ -1088,7 +1156,7 @@
    ]
   },
   {
-   "id": "3.0022",
+   "id": "3.0023",
    "section": "S1 · the frame",
    "heading": "A cross member and its brackets",
    "say": "A cross member joins the two sides.",
@@ -1134,7 +1202,7 @@
    ]
   },
   {
-   "id": "3.0023",
+   "id": "3.0024",
    "section": "S1 · the frame",
    "heading": "The fourth upper member",
    "say": "The fourth member closes the support frame. The box will sit across these rails, and the screw drive will hang from them.",
@@ -1180,7 +1248,7 @@
    ]
   },
   {
-   "id": "3.0024",
+   "id": "3.0025",
    "section": "S1 · the frame",
    "heading": "Three more brackets on the support rail",
    "say": "Three more brackets go on where the back posts will meet the rail.",
@@ -1226,7 +1294,7 @@
    ]
   },
   {
-   "id": "3.0025",
+   "id": "3.0026",
    "section": "S1 · the frame",
    "heading": "The last two members",
    "say": "The last two members go in.",
@@ -1272,7 +1340,7 @@
    ]
   },
   {
-   "id": "3.0026",
+   "id": "3.0027",
    "section": "S1 · the frame",
    "heading": "Eight base-frame knee braces (B10)",
    "say": "Issue 409 added eight knee braces, two at each support post, each on two M8 socket heads into slide-in T-nuts at an estimated 9 N·m. They stiffen the base where the frame was softest.",
@@ -1319,7 +1387,7 @@
    ]
   },
   {
-   "id": "3.0027",
+   "id": "3.0028",
    "section": "S1 · the frame",
    "heading": "The two back posts",
    "say": "The two back posts get their T-nuts before they stand up: none can be dropped in once the brackets are on.",
@@ -1365,7 +1433,7 @@
    ]
   },
   {
-   "id": "3.0028",
+   "id": "3.0029",
    "section": "S1 · the frame",
    "heading": "Brackets at the back posts",
    "say": "Two brackets tie each back post to the support rail.",
@@ -1411,7 +1479,7 @@
    ]
   },
   {
-   "id": "3.0029",
+   "id": "3.0030",
    "section": "S1 · the frame",
    "heading": "Brackets for the cross-beam",
    "say": "Two brackets go on the back posts at head height.",
@@ -1457,7 +1525,7 @@
    ]
   },
   {
-   "id": "3.0030",
+   "id": "3.0031",
    "section": "S1 · the frame",
    "heading": "Brackets for the front cross-beam",
    "say": "Two more go on the front posts.",
@@ -1503,7 +1571,7 @@
    ]
   },
   {
-   "id": "3.0031",
+   "id": "3.0032",
    "section": "S1 · the frame",
    "heading": "The cross-beam at head height",
    "say": "The cross-beam goes between the back posts, at the height the scan head's flange needs.",
@@ -1544,7 +1612,7 @@
    ]
   },
   {
-   "id": "3.0032",
+   "id": "3.0033",
    "section": "S1 · the frame",
    "heading": "The cross-beam's last brackets",
    "say": "Two brackets under it hold it there.",
@@ -1590,7 +1658,7 @@
    ]
   },
   {
-   "id": "3.0033",
+   "id": "3.0034",
    "section": "S1 · the frame",
    "heading": "The front cross-beam",
    "say": "Then the front cross-beam, with two T-nuts for the knee braces in the posts. The schedule settled which T-nuts go where: the 45 series kind in the posts, the 30 series in the beam.",
@@ -1636,7 +1704,7 @@
    ]
   },
   {
-   "id": "3.0034",
+   "id": "3.0035",
    "section": "S1 · the frame",
    "heading": "Brace 1, built on the assembly table",
    "say": "Each brace is built on the table first: a diagonal with a pivot at each end. The pivot's M8 goes into the brace's end tap at 13 N·m, and its M6 into a T-nut at 4.5 N·m.",
@@ -1687,7 +1755,7 @@
    ]
   },
   {
-   "id": "3.0035",
+   "id": "3.0036",
    "section": "S1 · the frame",
    "heading": "Brace 1 onto the machine",
    "say": "Then brace 1 goes onto the machine, against two T-nuts in the post.",
@@ -1728,7 +1796,7 @@
    ]
   },
   {
-   "id": "3.0036",
+   "id": "3.0037",
    "section": "S1 · the frame",
    "heading": "Brace 2",
    "say": "Brace 2 is the same.",
@@ -1774,7 +1842,7 @@
    ]
   },
   {
-   "id": "3.0037",
+   "id": "3.0038",
    "section": "S1 · the frame",
    "heading": "Front knee braces",
    "say": "Two knee braces stiffen the front, each on M8 socket heads into slide-in T-nuts, at an estimated 9 N·m.",
@@ -1825,7 +1893,7 @@
    ]
   },
   {
-   "id": "3.0038",
+   "id": "3.0039",
    "section": "S1 · the frame",
    "heading": "Brace 3, a back knee brace",
    "say": "Brace 3, a back knee brace, waits until both cross-beams are in.",
@@ -1871,7 +1939,7 @@
    ]
   },
   {
-   "id": "3.0039",
+   "id": "3.0040",
    "section": "S1 · the frame",
    "heading": "The front cross-beam's last brackets",
    "say": "Two more brackets finish the front cross-beam.",
@@ -1917,7 +1985,7 @@
    ]
   },
   {
-   "id": "3.0040",
+   "id": "3.0041",
    "section": "S1 · the frame",
    "heading": "Brace 4, the other back knee brace",
    "say": "Brace 4 completes the frame.",
@@ -1963,7 +2031,7 @@
    ]
   },
   {
-   "id": "3.0041",
+   "id": "3.0042",
    "section": "S1 · the frame",
    "heading": "Level the frame",
    "say": "A 24 inch level goes on both rails, and the feet are shimmed until the frame is level, so the powder layer will be even. Then the bracket screws are brought to torque.",
@@ -2001,7 +2069,7 @@
    "gap": ""
   },
   {
-   "id": "3.0042",
+   "id": "3.0043",
    "section": "S1 · the frame",
    "heading": "Foot plates bolted through the bench",
    "say": "Each foot plate is bolted through the bench top with four M8 by 80 bolts, nylon-insert nuts underneath. The maple sets their torque: 3.5 N·m above the nut's drag. Read the nut's drag first, and add it. The holes are drilled on site, through the plate.",
@@ -2048,7 +2116,7 @@
    ]
   },
   {
-   "id": "3.0043",
+   "id": "3.0044",
    "section": "S1 · the frame",
    "heading": "Base-frame hold-downs (B3)",
    "say": "Six M6 by 55 socket heads come up through the bench top, on fender washers, into the T-nuts in the base rails. A 60 would bottom in the rail. The maple sets the torque, 4 N·m.",
@@ -2095,7 +2163,7 @@
    ]
   },
   {
-   "id": "3.0044",
+   "id": "3.0045",
    "section": "S1 · laser and scan controller on the bench",
    "heading": "The laser chassis onto the bench",
    "say": "The laser, a rack chassis of about 50 kilograms, goes onto the bench left of the frame. It is a two-person lift.",
@@ -2143,7 +2211,7 @@
    "gap": ""
   },
   {
-   "id": "3.0045",
+   "id": "3.0046",
    "section": "S1 · laser and scan controller on the bench",
    "heading": "Laser chocks (B4)",
    "say": "Six aluminum angle chocks keep the laser from sliding in an earthquake. Twelve threaded inserts go flush into the maple first, then quarter-twenty button heads at 1.7 N·m and number ten screws at 1.3 N·m.",
@@ -2190,10 +2258,10 @@
    ]
   },
   {
-   "id": "3.0046",
+   "id": "3.0047",
    "section": "S1 · laser and scan controller on the bench",
    "heading": "The scan controller box, where the PC stood",
-   "say": "The Windows PC is gone. In its place stands the scan controller: one board that drives the scan head and gates the laser, in a die-cast aluminum box. It clashes with nothing in FT-1's model. The RTC4 card stays on hand only as a fallback; it isn't fitted.",
+   "say": "The Windows PC is gone. In its place stands the scan controller: one board that drives the scan head and gates the laser, in a die-cast aluminum box. It clashes with nothing in FT-1's model. No RTC4 card was bought. A used one, and a PC to hold it, come only if the board misses its bench gate on January 12, and finding one takes about a week.",
    "visual": {
     "type": "image",
     "path": "desktop-lpbf/fast-track/control/scan-controller/enclosure/img/placement-P3-close.png",
@@ -2206,13 +2274,13 @@
      "tag": "source"
     },
     {
-     "k": "Box price",
-     "v": "$27.07 (Newark)",
+     "k": "All its parts",
+     "v": "$97.93",
      "tag": "source"
     },
     {
-     "k": "All its parts",
-     "v": "$97.93",
+     "k": "RTC4 card and PC",
+     "v": "not bought: only if the Jan 12 gate fails",
      "tag": "source"
     },
     {
@@ -2232,10 +2300,11 @@
     }
    ],
    "gap": "",
-   "min_s": 10
+   "min_s": 10,
+   "v21": "changed"
   },
   {
-   "id": "3.0047",
+   "id": "3.0048",
    "section": "S1 · laser and scan controller on the bench",
    "heading": "Inside the box: board on four standoffs",
    "say": "BYU's shop machines the box's cutouts. Four brass standoffs go in from below on M3 flat heads. The board sits on them on four M3 pan heads with tooth lock washers, so its ground bonds through the brass.",
@@ -2280,7 +2349,7 @@
    "min_s": 10
   },
   {
-   "id": "3.0048",
+   "id": "3.0049",
    "section": "S1 · laser and scan controller on the bench",
    "heading": "Hood, glands, ground stud and lid",
    "say": "A bent aluminum hood covers the terminals, with EMC glands that end the cable shields all the way round. An M5 stud takes the ground wire to the cabinet's earth bar, and the lid closes on six screws. None of these screws has a torque yet.",
@@ -2325,7 +2394,7 @@
    "min_s": 10
   },
   {
-   "id": "3.0049",
+   "id": "3.0050",
    "section": "S1 · laser and scan controller on the bench",
    "heading": "The cabinet stand, first pieces",
    "say": "The control cabinet stands on its own T-slot frame. Its first six pieces go in.",
@@ -2358,7 +2427,7 @@
    "gap": ""
   },
   {
-   "id": "3.0050",
+   "id": "3.0051",
    "section": "S1 · laser and scan controller on the bench",
    "heading": "The cabinet stand, last pieces",
    "say": "Then its last six: the rails, and the cross-bar for the cabinet's bottom.",
@@ -2391,7 +2460,7 @@
    "gap": ""
   },
   {
-   "id": "3.0051",
+   "id": "3.0052",
    "section": "S1 · laser and scan controller on the bench",
    "heading": "Cabinet stand base plates (B9)",
    "say": "The stand sits on four half-inch base plates. Four M8 flat heads come up into the uprights at 14 N·m, M6 button heads join the brackets, and twelve M8 bolts go through the bench top. Fifteen M6 taps are still missing from the plates' drawings.",
@@ -2438,7 +2507,7 @@
    ]
   },
   {
-   "id": "3.0052",
+   "id": "3.0053",
    "section": "S1 · laser and scan controller on the bench",
    "heading": "The stand's tie bars and the cabinet table",
    "say": "Four more brackets tie the uprights, and eight make the cabinet table, all M6 button heads at 4.5 N·m.",
@@ -2484,7 +2553,7 @@
    ]
   },
   {
-   "id": "3.0053",
+   "id": "3.0054",
    "section": "S1 · laser and scan controller on the bench",
    "heading": "The fiber's bend restrictor",
    "say": "A gland on the laser's rear strip keeps the fiber from bending too tight where it leaves.",
@@ -2522,7 +2591,7 @@
    "gap": ""
   },
   {
-   "id": "3.0054",
+   "id": "3.0055",
    "section": "S1 · laser and scan controller on the bench",
    "heading": "The cabinet onto its stand",
    "say": "The steel cabinet goes onto its stand: two M6 screws through its floor into the cross-bar, and button heads in its four keyhole feet. What goes inside it is chapter 4.",
@@ -2568,7 +2637,7 @@
    ]
   },
   {
-   "id": "3.0055",
+   "id": "3.0056",
    "section": "S1 · optics",
    "heading": "The fiber mast and its first brackets",
    "say": "The process fiber gets its own mast, with its first two brackets. The mast's base plate is installation, in chapter 5.",
@@ -2619,7 +2688,7 @@
    ]
   },
   {
-   "id": "3.0056",
+   "id": "3.0057",
    "section": "S1 · optics",
    "heading": "The spare-fiber reel",
    "say": "A spare-fiber reel, a ring of 12 inch pipe on an aluminum disc, goes on the mast on four M6 button heads at 4.5 N·m.",
@@ -2670,7 +2739,7 @@
    ]
   },
   {
-   "id": "3.0057",
+   "id": "3.0058",
    "section": "S1 · optics",
    "heading": "The boom and the drop",
    "say": "Three more brackets carry the boom over the frame, and the drop down to the head.",
@@ -2721,10 +2790,10 @@
    ]
   },
   {
-   "id": "3.0058",
+   "id": "3.0059",
    "section": "S1 · optics",
    "heading": "The head's far-side support",
-   "say": "A support plate goes between the cross-beams on the head's far side, on four angle brackets. Its screws into the head wait for the head: that hole pattern is estimated.",
+   "say": "A support plate goes between the cross-beams on the head's far side, on four angle brackets. Its screws into the head wait for the head: that hole pattern is estimated, and gets measured on the used head the day it lands, December 22 to 26.",
    "visual": {
     "type": "clip",
     "path": "desktop-lpbf/fast-track/video/v4/out/chapters/ch3-720p.mp4",
@@ -2766,13 +2835,14 @@
      "tag": "model"
     }
    ],
-   "gap": "Still open: the hurrySCAN's far-face hole pattern (MK-09f's screws, estimated)",
+   "gap": "Measure on arrival (Dec 22-26): the used hurrySCAN's far-face hole pattern (MK-09f's screws, estimated)",
    "prs": [
     498
-   ]
+   ],
+   "v21": "changed"
   },
   {
-   "id": "3.0059",
+   "id": "3.0060",
    "section": "S1 · optics",
    "heading": "Not fitted now: the coaxial photodiode branch",
    "say": "Version 1 built the coaxial photodiode branch here. The budget moved it to after the first coupons. For now, leave the room behind the mirror block clear.",
@@ -2826,7 +2896,7 @@
    "min_s": 8
   },
   {
-   "id": "3.0060",
+   "id": "3.0061",
    "section": "S1 · optics",
    "heading": "Collimator adapter and collimator",
    "say": "The collimator adapter goes onto the head's input plate on four M4 socket heads at 1.6 N·m. The collimator goes in, and one more M4 across the slit is set to just 0.45 N·m.",
@@ -2877,10 +2947,10 @@
    ]
   },
   {
-   "id": "3.0061",
+   "id": "3.0062",
    "section": "S1 · optics",
    "heading": "Head-plate top flange",
-   "say": "A top flange goes across both cross-beams on four M6 socket heads. The head plate hangs from it.",
+   "say": "A top flange goes across both cross-beams on four M6 socket heads. The head plate hangs from it. The plan now tilts the head one and a half degrees; that mount isn't drawn yet, so this is the level one.",
    "visual": {
     "type": "clip",
     "path": "desktop-lpbf/fast-track/video/v4/out/chapters/ch3-720p.mp4",
@@ -2922,13 +2992,14 @@
      "tag": "model"
     }
    ],
-   "gap": "",
+   "gap": "Not drawn: the 1.5° head tilt's mount, planned by FT-0 in the box (about Jan 26); v4 hangs the head level",
    "prs": [
     498
-   ]
+   ],
+   "v21": "changed"
   },
   {
-   "id": "3.0062",
+   "id": "3.0063",
    "section": "S1 · optics",
    "heading": "Head plate on the table: plate and brackets",
    "say": "The head's flange plate is built on the table, with six angle brackets on M5 screws at 3 N·m.",
@@ -2973,13 +3044,14 @@
      "tag": "model"
     }
    ],
-   "gap": "",
+   "gap": "Not drawn: the 1.5° head tilt's mount, planned by FT-0 in the box (about Jan 26); v4 hangs the head level",
    "prs": [
     498
-   ]
+   ],
+   "v21": "changed"
   },
   {
-   "id": "3.0063",
+   "id": "3.0064",
    "section": "S1 · optics",
    "heading": "Head plate on the table: gussets",
    "say": "Three gussets stiffen it, on M5 flat heads.",
@@ -3024,13 +3096,14 @@
      "tag": "model"
     }
    ],
-   "gap": "",
+   "gap": "Not drawn: the 1.5° head tilt's mount, planned by FT-0 in the box (about Jan 26); v4 hangs the head level",
    "prs": [
     498
-   ]
+   ],
+   "v21": "changed"
   },
   {
-   "id": "3.0064",
+   "id": "3.0065",
    "section": "S1 · optics",
    "heading": "The input mirror block and its mount",
    "say": "The 45 degree input mirror block and its kinematic mount go on the plate.",
@@ -3063,10 +3136,10 @@
    "gap": ""
   },
   {
-   "id": "3.0065",
+   "id": "3.0066",
    "section": "S1 · optics",
    "heading": "The hurrySCAN, its turret and lens cell",
-   "say": "The scan head goes onto the plate on four M6 screws, at an estimated 3.5 N·m: the depth of its threads isn't known. Its turret and lens cell follow.",
+   "say": "The scan head goes onto the plate on four M6 screws, at an estimated 3.5 N·m: the depth of its threads isn't known until the used head lands, December 22 to 26. Its turret and lens cell follow; they are drawn from the listing's photos, so they get checked against the head then too.",
    "visual": {
     "type": "clip",
     "path": "desktop-lpbf/fast-track/video/v4/out/chapters/ch3-720p.mp4",
@@ -3079,7 +3152,7 @@
    "facts": [
     {
      "k": "Part",
-     "v": "SCANLAB hurrySCAN 25 (L3)",
+     "v": "SCANLAB hurrySCAN 25, used, bought Dec 18 (L3)",
      "tag": "source"
     },
     {
@@ -3108,16 +3181,17 @@
      "tag": "model"
     }
    ],
-   "gap": "Open (Edison fix 5): turret, mirror block and lens cell drawn from listing photos",
+   "gap": "Measure on arrival, Dec 22-26: thread depth (torque estimated), turret and lens cell",
    "prs": [
     498
-   ]
+   ],
+   "v21": "changed"
   },
   {
-   "id": "3.0066",
+   "id": "3.0067",
    "section": "S1 · optics",
    "heading": "Head labels, input plate, sockets, push-ins",
-   "say": "Its labels, input plate, sockets and push-ins finish the table build.",
+   "say": "Its labels, input plate, sockets and push-ins finish the table build. Whether its water push-ins take 6 or 8 millimeter tube gets read off the head when it lands.",
    "visual": {
     "type": "clip",
     "path": "desktop-lpbf/fast-track/video/v4/out/chapters/ch3-720p.mp4",
@@ -3128,6 +3202,11 @@
     "caption": "v4 render, steps S1-307 to S1-311"
    },
    "facts": [
+    {
+     "k": "Water push-ins",
+     "v": "6 or 8 mm: the CAD draws 6 (review §5)",
+     "tag": "gap"
+    },
     {
      "k": "Tool",
      "v": "hand",
@@ -3144,13 +3223,14 @@
      "tag": "model"
     }
    ],
-   "gap": ""
+   "gap": "Measure on arrival: the head's water push-ins, 6 or 8 mm (the CAD draws 6)",
+   "v21": "changed"
   },
   {
-   "id": "3.0067",
+   "id": "3.0068",
    "section": "S1 · optics",
    "heading": "Head plate onto the machine",
-   "say": "The finished head plate is carried over and hung from the top flange, one person lifting and one steadying. Ten M5 screws go down through the flange, and the brackets go to the beams.",
+   "say": "The finished head plate is carried over and hung from the top flange, one person lifting and one steadying. Ten M5 screws go down through the flange, and the brackets go to the beams. It hangs level here: the planned tilt's mount isn't drawn yet.",
    "visual": {
     "type": "clip",
     "path": "desktop-lpbf/fast-track/video/v4/out/chapters/ch3-720p.mp4",
@@ -3192,16 +3272,63 @@
      "tag": "model"
     }
    ],
-   "gap": "",
+   "gap": "Not drawn: the 1.5° head tilt's mount, planned by FT-0 in the box (about Jan 26); v4 hangs the head level",
    "prs": [
     498
-   ]
+   ],
+   "v21": "changed"
   },
   {
-   "id": "3.0068",
+   "id": "3.0069",
+   "section": "S1 · optics",
+   "heading": "The head's 1.5° tilt about the bed: a planned part",
+   "say": "The review plans to tilt the head one and a half degrees, turned about the bed, not about its own seat, to keep the laser's back reflection under one watt. A shim alone turns the head about its seat, puts the lens axis 6 millimeters nearer the plate, and returns 3 watts at one degree. So the mount slots 9 millimeters toward minus y, and the collar clears the nose's 7.8 millimeter move. The guide beam on two cards, 50 millimeters apart, checks the sign. Until the mount is fitted, single tracks and pads stay 30 millimeters or more from the lens axis.",
+   "visual": {
+    "type": "image",
+    "path": "desktop-lpbf/fast-track/video/every-step/ch3/assets/head-tilt.png",
+    "caption": "Drawn for v2.1 from review §2 and tilt_cells.json: the mount itself isn't drawn"
+   },
+   "facts": [
+    {
+     "k": "1.5° about the bed",
+     "v": "0.93 W Ø40 bed, 0.89 W T3 blanks (simulated)",
+     "tag": "model"
+    },
+    {
+     "k": "Level",
+     "v": "4.3 W Ø40 bed, 4.1 W T3 blanks (simulated)",
+     "tag": "model"
+    },
+    {
+     "k": "Shim alone, 1°",
+     "v": "3.0 W; lens axis 6 mm nearer the plate",
+     "tag": "model"
+    },
+    {
+     "k": "Mount",
+     "v": "slots 9 mm toward −y (6 mm at 1°)",
+     "tag": "model"
+    },
+    {
+     "k": "Sign check",
+     "v": "+0.87 mm per 50 mm at 1° (README §3.2)",
+     "tag": "source"
+    },
+    {
+     "k": "Until fitted",
+     "v": "tracks and pads ≥ 30 mm from the lens axis",
+     "tag": "model"
+    }
+   ],
+   "gap": "Not drawn: the head tilt's mount (review §2 What to do 6: a CAD run by about Jan 26)",
+   "min_s": 16,
+   "v21": "new"
+  },
+  {
+   "id": "3.0070",
    "section": "S1 · optics",
    "heading": "The f-theta lens",
-   "say": "The 254 millimeter f-theta lens threads onto the head's output.",
+   "say": "The 254 millimeter f-theta lens threads onto the head's output. It's the used LINOS lens bought on December 18: when it lands, check both faces and its thread, which the review lists as M85 by 1.",
    "visual": {
     "type": "clip",
     "path": "desktop-lpbf/fast-track/video/v4/out/chapters/ch3-720p.mp4",
@@ -3214,7 +3341,12 @@
    "facts": [
     {
      "k": "Part",
-     "v": "LINOS F-Theta-Ronar, f = 254 mm (L4)",
+     "v": "LINOS F-Theta-Ronar, f = 254 mm, used, bought Dec 18 (L4)",
+     "tag": "source"
+    },
+    {
+     "k": "Arrives",
+     "v": "Dec 22-28; return window Jan 21-27",
      "tag": "source"
     },
     {
@@ -3233,10 +3365,11 @@
      "tag": "model"
     }
    ],
-   "gap": ""
+   "gap": "Check on arrival (Dec 22-28): the lens's thread (M85 × 1 in review §9's table) and both faces",
+   "v21": "changed"
   },
   {
-   "id": "3.0069",
+   "id": "3.0071",
    "section": "S1 · optics",
    "heading": "Collimator strain relief",
    "say": "A boot on the collimator relieves strain on the fiber.",
@@ -3269,7 +3402,7 @@
    "gap": ""
   },
   {
-   "id": "3.0070",
+   "id": "3.0072",
    "section": "S1 · the deck",
    "heading": "The deck plate",
    "say": "The aluminum deck plate goes onto the support rails under the head. BYU's shop cuts a 57 millimeter port through it in January, for the build modules.",
@@ -3315,7 +3448,7 @@
    ]
   },
   {
-   "id": "3.0071",
+   "id": "3.0073",
    "section": "S1 · the deck",
    "heading": "Guide-laser target stand, on the table",
    "say": "On the table, an anodized target goes onto its stand on four M3 button heads.",
@@ -3366,7 +3499,7 @@
    ]
   },
   {
-   "id": "3.0072",
+   "id": "3.0074",
    "section": "S1 · the deck",
    "heading": "Target stand onto the deck",
    "say": "The stand goes on the deck under the lens, on four M5 screws at 3 N·m, for the guide laser.",
@@ -3412,7 +3545,7 @@
    ]
   },
   {
-   "id": "3.0073",
+   "id": "3.0075",
    "section": "S1 · the deck",
    "heading": "The process fiber",
    "say": "The process fiber is laid from the laser along the mast, the boom and the drop to the collimator, never bent tighter than its minimum radius.",
@@ -3445,7 +3578,7 @@
    "gap": ""
   },
   {
-   "id": "3.0074",
+   "id": "3.0076",
    "section": "S1 · the deck",
    "heading": "Five loop clamps on the fiber",
    "say": "Five cushioned loop clamps hold it, each on an M5 button head.",
@@ -3491,7 +3624,7 @@
    ]
   },
   {
-   "id": "3.0075",
+   "id": "3.0077",
    "section": "S1 · the deck",
    "heading": "S1: the joints the schedule added",
    "say": "The schedule added 29 joints at S1 that version 4 never drove: the bench fixings, the reel's disc, the head's plates, and the target stand.",
@@ -3571,7 +3704,7 @@
    "min_s": 11.700000000000001
   },
   {
-   "id": "3.0076",
+   "id": "3.0078",
    "section": "S1 · the deck",
    "heading": "S1: what the model check found",
    "say": "Version 4's model check, run again on the patched procedure, still finds a few parts at S1 that touch nothing. Most wait for later. The render gate still passes.",
@@ -3604,7 +3737,7 @@
    "min_s": 8
   },
   {
-   "id": "3.0077",
+   "id": "3.0079",
    "section": "S1 · the deck",
    "heading": "S1: how long it takes",
    "say": "This chapter's allowances add up to about 6.2 h for S1, for one person. The schedule allows 1 day.",
@@ -3675,7 +3808,7 @@
    "min_s": 9.6
   },
   {
-   "id": "3.0078",
+   "id": "3.0080",
    "section": "S1 · the deck",
    "heading": "S1: what chapter 4 picks up",
    "say": "Chapter 4 picks up 64 of S1's steps: the cabinet's insides, the cables, and the head's water and purge hoses.",
@@ -3734,7 +3867,7 @@
    "min_s": 9
   },
   {
-   "id": "3.0079",
+   "id": "3.0081",
    "section": "S1 · the deck",
    "heading": "S1 reached: the hold point",
    "say": "S1 ends at a hold point: the frame square, level and plumb, every joint at its torque, nothing energized. The guide-laser and scanner checks are chapter 6.",
@@ -3777,7 +3910,7 @@
    "gap": ""
   },
   {
-   "id": "3.0080",
+   "id": "3.0082",
    "section": "S2 · the box around the beam",
    "heading": "S2: the box around the beam",
    "say": "S2 closes a stainless box around the beam, with a window in the lid, a beam tube, and a water-cooled dump for the first full-power checks.",
@@ -3790,10 +3923,10 @@
    "gap": ""
   },
   {
-   "id": "3.0081",
+   "id": "3.0083",
    "section": "S2 · the box around the beam",
    "heading": "S2 at a glance",
-   "say": "S2 has 104 steps and 27 fasteners. The box is a bought stainless enclosure; cutting it is chapter 2.",
+   "say": "S2 has 104 steps and 27 fasteners in version 4's procedure, three of them the old EKSMA dump's, which the Kentek doesn't use. The box is an off-the-shelf stainless enclosure, its order still pending; cutting it is chapter 2.",
    "visual": {
     "type": "list",
     "title": "S2 in PR 498's procedure.yaml",
@@ -3824,7 +3957,7 @@
       "tag": "model"
      },
      {
-      "text": "Box",
+      "text": "Box (order pending in bought.csv)",
       "value": "Saginaw SCE-16EL1208SSLP, 304 (E1)",
       "tag": "source"
      },
@@ -3832,6 +3965,11 @@
       "text": "Allowance: 'box cut and fitted'",
       "value": "1-2 days (ft_progression.py)",
       "tag": "estimate"
+     },
+     {
+      "text": "Of the fasteners, the old EKSMA dump's (not used)",
+      "value": "3",
+      "tag": "model"
      }
     ]
    },
@@ -3840,16 +3978,17 @@
    "prs": [
     498
    ],
-   "min_s": 9
+   "min_s": 9,
+   "v21": "changed"
   },
   {
-   "id": "3.0082",
+   "id": "3.0084",
    "section": "S2 · the box around the beam",
    "heading": "S2: every fastener, and its torque",
-   "say": "S2 drives 27 fasteners in 8 kinds. The window's flat heads, the latches and the hinge screws now have their real types.",
+   "say": "S2 drives 24 fasteners in 6 kinds. The window's flat heads, the latches and the hinge screws now have their real types.",
    "visual": {
     "type": "table",
-    "title": "S2: the 8 kinds of fastener shown here, most first (PR 498's procedure)",
+    "title": "S2: the 6 kinds of fastener shown here, most first (PR 498's procedure)",
     "cols": [
      "Fastener",
      "Count",
@@ -3894,25 +4033,11 @@
       "S2-036"
      ],
      [
-      "M8 × 1.25 × 20 banjo bolt (Stafford) with its ",
-      "2",
-      "8 N·m",
-      "2",
-      "S2-044"
-     ],
-     [
       "3/8-16 hex nut",
       "2",
       "4.5 N·m",
       "2",
       "S2-078"
-     ],
-     [
-      "M6 × 30 flat head",
-      "1",
-      "1.5 N·m",
-      "1",
-      "S2-045a"
      ]
     ],
     "tags": [
@@ -3921,24 +4046,23 @@
      "model",
      "model",
      "estimate",
-     "estimate",
-     "estimate",
-     "model"
+     "estimate"
     ],
     "full": true
    },
    "facts": [],
    "gap": "",
-   "min_s": 11.2,
+   "min_s": 9,
    "prs": [
     498
-   ]
+   ],
+   "v21": "changed"
   },
   {
-   "id": "3.0083",
+   "id": "3.0085",
    "section": "S2 · the box around the beam",
    "heading": "S2: the tools to lay out first",
-   "say": "Lay out 4, 3 and 2 millimeter keys, a T25 bit, a 13 millimeter crowfoot, a 9/16 inch socket and the torque screwdrivers.",
+   "say": "Lay out 4, 3 and 2 millimeter keys, a T25 bit, a 9/16 inch socket and the torque screwdrivers. The old dump's 13 millimeter crowfoot is gone with its banjo bolts.",
    "visual": {
     "type": "list",
     "title": "Tools for S2, by the number of steps that use them",
@@ -3954,16 +4078,6 @@
       "tag": "model"
      },
      {
-      "text": "TD-3",
-      "value": "3 steps",
-      "tag": "model"
-     },
-     {
-      "text": "4 mm hex key",
-      "value": "3 steps",
-      "tag": "model"
-     },
-     {
       "text": "2 mm hex key",
       "value": "2 steps",
       "tag": "model"
@@ -3974,18 +4088,28 @@
       "tag": "model"
      },
      {
+      "text": "TD-3",
+      "value": "2 steps",
+      "tag": "model"
+     },
+     {
+      "text": "4 mm hex key",
+      "value": "2 steps",
+      "tag": "model"
+     },
+     {
       "text": "then 1/8 turn with an adjustable wrench",
       "value": "2 steps",
       "tag": "model"
      },
      {
-      "text": "13 mm wrench; a 13 mm crowfoot on TW-1 for the torque",
+      "text": "9/16 in. socket wrench",
       "value": "2 steps",
       "tag": "model"
      },
      {
-      "text": "TW-1",
-      "value": "2 steps",
+      "text": "3 mm hex key",
+      "value": "1 steps",
       "tag": "model"
      }
     ]
@@ -3995,10 +4119,11 @@
    "min_s": 9.9,
    "prs": [
     498
-   ]
+   ],
+   "v21": "changed"
   },
   {
-   "id": "3.0084",
+   "id": "3.0086",
    "section": "S2 · the box",
    "heading": "The target stand comes off",
    "say": "First the guide-laser target and its stand come off.",
@@ -4031,7 +4156,7 @@
    "gap": ""
   },
   {
-   "id": "3.0085",
+   "id": "3.0087",
    "section": "S2 · the box",
    "heading": "Panel studs and the water-line glands",
    "say": "Two collar studs go in for the deck clamps, and two water-line glands into the right wall.",
@@ -4074,7 +4199,7 @@
    "gap": ""
   },
   {
-   "id": "3.0086",
+   "id": "3.0088",
    "section": "S2 · the box",
    "heading": "Ground stud and latch cams",
    "say": "A ground stud goes on the hinge wall, and the latch cams under the flange.",
@@ -4107,7 +4232,7 @@
    "gap": ""
   },
   {
-   "id": "3.0087",
+   "id": "3.0089",
    "section": "S2 · the box",
    "heading": "Concealed hinges and their pins",
    "say": "The two concealed hinges go on, with their pins.",
@@ -4145,7 +4270,7 @@
    "gap": ""
   },
   {
-   "id": "3.0088",
+   "id": "3.0090",
    "section": "S2 · the box",
    "heading": "Door ground stud and gasket",
    "say": "The door gets its own ground stud and its poured-in gasket, the seal between lid and box.",
@@ -4183,7 +4308,7 @@
    "gap": ""
   },
   {
-   "id": "3.0089",
+   "id": "3.0091",
    "section": "S2 · the box",
    "heading": "Inner clamp ring and door label",
    "say": "The window's inner clamp ring goes on the lid.",
@@ -4216,10 +4341,10 @@
    "gap": ""
   },
   {
-   "id": "3.0090",
+   "id": "3.0092",
    "section": "S2 · the box",
    "heading": "The window stack: ring and window",
-   "say": "The window stack is built on the table: the ring, then the 100 millimeter fused silica window in its seat.",
+   "say": "The window stack is built on the table: the ring, then the 100 millimeter fused silica window in its seat. That window isn't ordered yet. Edmund's NIR II coated one goes on the January 4 list if its ship date puts it in hand by about January 22; if not, the other coated part, or the uncoated one for S2 and FT-0.",
    "visual": {
     "type": "clip",
     "path": "desktop-lpbf/fast-track/video/v4/out/chapters/ch4-720p.mp4",
@@ -4232,7 +4357,17 @@
    "facts": [
     {
      "k": "Window",
-     "v": "Ø100 × 5 fused silica, NIR II coat (L8b)",
+     "v": "Edmund #29-606, Ø100 × 5, NIR II, $905 (L8b)",
+     "tag": "source"
+    },
+    {
+     "k": "Ordered",
+     "v": "no: Jan 4, if in hand by about Jan 22 (review §2)",
+     "tag": "gap"
+    },
+    {
+     "k": "Else",
+     "v": "#29-605 ($905); #17-561 uncoated ($595)",
      "tag": "source"
     },
     {
@@ -4251,10 +4386,11 @@
      "tag": "model"
     }
    ],
-   "gap": ""
+   "gap": "Not ordered: the window (Edmund #29-606, $905); Jan 4 if Edmund's date puts it in hand by about Jan 22",
+   "v21": "changed"
   },
   {
-   "id": "3.0091",
+   "id": "3.0093",
    "section": "S2 · the box",
    "heading": "The window stack: flange and 8 screws",
    "say": "The retaining flange goes over it, and eight M3 by 20 flat heads go in, crisscross, at 0.6 N·m. The gaskets' squeeze sets that torque.",
@@ -4300,10 +4436,10 @@
    ]
   },
   {
-   "id": "3.0092",
+   "id": "3.0094",
    "section": "S2 · the box",
    "heading": "The window stack onto the lid",
-   "say": "The stack goes onto the lid's window bore.",
+   "say": "The stack goes onto the lid's window bore. Saginaw's own latch cutout stays in the door, under the gasket face, and the stack's screw hole at 225 degrees breaks into it by 0.87 millimeters. That is a leak path for the purge: seal it here, at assembly.",
    "visual": {
     "type": "clip",
     "path": "desktop-lpbf/fast-track/video/v4/out/chapters/ch4-720p.mp4",
@@ -4314,6 +4450,16 @@
     "caption": "v4 render, steps S2-029"
    },
    "facts": [
+    {
+     "k": "Latch cutout",
+     "v": "20.12 mm square, reaches r 58.2 under the gasket (r 47-60)",
+     "tag": "model"
+    },
+    {
+     "k": "Breaks in",
+     "v": "the M3 hole at 225°, by 0.87 mm (PR 504's box.md)",
+     "tag": "model"
+    },
     {
      "k": "Tool",
      "v": "hand",
@@ -4330,10 +4476,14 @@
      "tag": "model"
     }
    ],
-   "gap": ""
+   "gap": "Seal at assembly: the latch cutout under MK-02a's gasket face; the M3 hole at 225° breaks into it (PR 504)",
+   "prs": [
+    504
+   ],
+   "v21": "changed"
   },
   {
-   "id": "3.0093",
+   "id": "3.0095",
    "section": "S2 · the box",
    "heading": "The beam tube's center section",
    "say": "The beam tube's center section goes on between lens and window, so the beam is never in the open.",
@@ -4384,7 +4534,7 @@
    ]
   },
   {
-   "id": "3.0094",
+   "id": "3.0096",
    "section": "S2 · the box",
    "heading": "The cover-slide holder",
    "say": "The cover-slide holder hangs from the inner clamp ring on four M4 by 40 screws at 1.6 N·m. The schedule moved it here, after the window stack it hangs from.",
@@ -4429,13 +4579,14 @@
      "tag": "estimate"
     }
    ],
-   "gap": "",
+   "gap": "Open: a Ø94 bore at (0, −5) for the tilt now, or remake both holders later (about $80)",
    "prs": [
     498
-   ]
+   ],
+   "v21": "changed"
   },
   {
-   "id": "3.0095",
+   "id": "3.0097",
    "section": "S2 · the box",
    "heading": "The cover slide",
    "say": "A 1 millimeter cover slide goes in. It is cheap, and takes the spatter instead of the window.",
@@ -4473,7 +4624,7 @@
    "gap": ""
   },
   {
-   "id": "3.0096",
+   "id": "3.0098",
    "section": "S2 · the box",
    "heading": "The lens collar",
    "say": "The tube's collar clamps onto the lens.",
@@ -4511,7 +4662,7 @@
    "gap": ""
   },
   {
-   "id": "3.0097",
+   "id": "3.0099",
    "section": "S2 · the box",
    "heading": "The box onto the rails",
    "say": "The box goes onto the support rails, a two-person carry. Its floor already has the 57 millimeter port.",
@@ -4562,7 +4713,7 @@
    ]
   },
   {
-   "id": "3.0098",
+   "id": "3.0100",
    "section": "S2 · the box",
    "heading": "Box mounting screws, after the box",
    "say": "Now the box is screwed to the rails through its back: four M6 button heads on bonded sealing washers, at 4.5 N·m. Version 4 drove eight of them before the box was there; the schedule fixed both.",
@@ -4604,7 +4755,7 @@
    ]
   },
   {
-   "id": "3.0099",
+   "id": "3.0101",
    "section": "S2 · the box",
    "heading": "Hinge screws",
    "say": "The hinges are screwed to the door with four number ten Torx button heads into nut plates, at 2 N·m.",
@@ -4650,7 +4801,7 @@
    ]
   },
   {
-   "id": "3.0100",
+   "id": "3.0102",
    "section": "S2 · the box",
    "heading": "The lid onto its hinges",
    "say": "The lid goes onto its hinges.",
@@ -4683,7 +4834,7 @@
    "gap": ""
   },
   {
-   "id": "3.0101",
+   "id": "3.0103",
    "section": "S2 · the box",
    "heading": "The two quarter-turn latches",
    "say": "Two quarter-turn latches go at the lid's front corners, hand tight, then an eighth of a turn.",
@@ -4729,34 +4880,40 @@
    ]
   },
   {
-   "id": "3.0102",
+   "id": "3.0104",
    "section": "S2 · the dump",
-   "heading": "Thermocouple tees and the flowmeter",
-   "say": "The dump's water fittings come first: a thermocouple tee in each line, and a flowmeter.",
+   "heading": "The dump's water: from the tap, to the drain",
+   "say": "The dump's water comes first, and it now comes from the tap, not the chiller. From the sink: a vacuum breaker, a regulator set to 20 psi, a ball valve, then a thermocouple tee, the flowmeter, and a flow switch set near 3 liters a minute, since the Kentek wants 2.84 liters a minute above 200 watts. The hose goes in through one wall gland to the dump, back out through the other, past the second tee, to the drain.",
    "visual": {
-    "type": "clip",
-    "path": "desktop-lpbf/fast-track/video/v4/out/chapters/ch4-720p.mp4",
-    "t0": 148.76,
-    "t1": 154.65,
-    "speed": 1.0,
-    "crop": "v4",
-    "caption": "v4 render, steps S2-038 to S2-039"
+    "type": "image",
+    "path": "desktop-lpbf/fast-track/video/every-step/ch3/assets/dump-hookup.png",
+    "caption": "Drawn for v2.1 from review §5 and the Jan 4 list: v4 draws the dump on the chiller"
    },
    "facts": [
     {
+     "k": "Kentek",
+     "v": "≥ 2.84 L/min above 200 W; 50 psi at most",
+     "tag": "source"
+    },
+    {
+     "k": "Tap line",
+     "v": "20 psi regulator, vacuum breaker (review §5)",
+     "tag": "source"
+    },
+    {
+     "k": "Drop at 2.84 L/min",
+     "v": "0.55-0.83 bar",
+     "tag": "model"
+    },
+    {
+     "k": "Water warms",
+     "v": "about 2.0 K at 400 W",
+     "tag": "model"
+    },
+    {
      "k": "Parts",
-     "v": "Parker 2203P-4 tees, Gems FT-110",
+     "v": "tees, FT-110, flow switch, tap kit: the Jan 4 list",
      "tag": "source"
-    },
-    {
-     "k": "Tool",
-     "v": "hand",
-     "tag": "source"
-    },
-    {
-     "k": "Time",
-     "v": "2 min",
-     "tag": "estimate"
     },
     {
      "k": "Steps (v4)",
@@ -4764,10 +4921,12 @@
      "tag": "model"
     }
    ],
-   "gap": ""
+   "gap": "Not in v4: the tap line and its flow switch (v4 draws the dump in the chiller's loop)",
+   "min_s": 15,
+   "v21": "changed"
   },
   {
-   "id": "3.0103",
+   "id": "3.0105",
    "section": "S2 · the dump",
    "heading": "The step-response detector",
    "say": "The step-response detector goes on the deck, on its post.",
@@ -4805,10 +4964,10 @@
    "gap": ""
   },
   {
-   "id": "3.0104",
+   "id": "3.0106",
    "section": "S2 · the dump",
-   "heading": "The beam dump on the table, with its banjos",
-   "say": "On the table, the 1 kilowatt dump gets its banjo fittings, at an estimated 8 N·m, and a leak check.",
+   "heading": "The Kentek dump on the table: two push-to-connects",
+   "say": "On the table, the dump gets its fittings. It's the Kentek bought on December 18, not the EKSMA that version 4 draws: its two 10 millimeter tubes push into push-to-connect fittings, threaded into Push-Lok hose barbs. There are no banjo bolts, so no torque here; a leak check on the tap's 20 psi follows.",
    "visual": {
     "type": "clip",
     "path": "desktop-lpbf/fast-track/video/v4/out/chapters/ch4-720p.mp4",
@@ -4816,28 +4975,28 @@
     "t1": 180.81,
     "speed": 1.0,
     "crop": "v4",
-    "caption": "v4 render, steps S2-042 to S2-044"
+    "caption": "v4 render: the old EKSMA dump, with banjo bolts. The Kentek's 10 mm tubes push into push-to-connects"
    },
    "facts": [
     {
      "k": "Part",
-     "v": "1 kW water-cooled beam dump (L9)",
+     "v": "Kentek ABD-2CNP, 1 kW, bought Dec 18 (L9)",
      "tag": "source"
     },
     {
-     "k": "Fasteners",
-     "v": "1 × M8 × 1.25 × 20 banjo bolt (Stafford) with its sealing washers",
-     "tag": "model"
+     "k": "Fittings",
+     "v": "2 NITRA push-to-connects into Parker barbs",
+     "tag": "source"
     },
     {
-     "k": "Torque",
-     "v": "8 N·m (TW-1)",
-     "tag": "estimate"
+     "k": "Water",
+     "v": "50 psi at most; 2.84 L/min above 200 W",
+     "tag": "source"
     },
     {
      "k": "Tool",
-     "v": "13 mm wrench; a 13 mm crowfoot on TW-1 for the torque",
-     "tag": "source"
+     "v": "hand",
+     "tag": "estimate"
     },
     {
      "k": "Time",
@@ -4846,68 +5005,61 @@
     },
     {
      "k": "Steps (v4)",
-     "v": "S2-042 to S2-044",
+     "v": "S2-042 to S2-044 (v4: the EKSMA)",
      "tag": "model"
     }
    ],
    "gap": "",
-   "prs": [
-    498
-   ]
+   "v21": "changed"
   },
   {
-   "id": "3.0105",
+   "id": "3.0107",
    "section": "S2 · the dump",
-   "heading": "The dump onto its stand, and into the box",
-   "say": "The dump goes onto its stand on one M6 flat head at 1.5 N·m, and into the box under the window.",
+   "heading": "The dump and its lens, under the window",
+   "say": "Under the window the dump sits low, and a small minus 12 millimeter lens spreads the beam over its target. The lens sits about 120 millimeters above the focal plane, just under the cover-slide holder's lip, centered within half a millimeter on the guide beam and tilted 2 degrees. The target goes 137 millimeters or more below the lens. At 140, the spot is 26.6 millimeters and peaks at 144 watts per square centimeter at 400 watts, under the Kentek's 150. Neither the stand nor the lens holder is drawn yet, and the lens is needed only if S2 parks the beam, which is decided by December 30.",
    "visual": {
-    "type": "clip",
-    "path": "desktop-lpbf/fast-track/video/v4/out/chapters/ch4-720p.mp4",
-    "t0": 180.81,
-    "t1": 186.58,
-    "speed": 1.0,
-    "crop": "v4",
-    "caption": "v4 render, steps S2-045 to S2-046"
+    "type": "image",
+    "path": "desktop-lpbf/fast-track/video/every-step/ch3/assets/dump-stack.png",
+    "caption": "Drawn for v2.1 from shop/duck/out/dump_lens.txt: the stand and lens holder aren't drawn"
    },
    "facts": [
     {
-     "k": "Part",
-     "v": "dump stand (MK-31)",
+     "k": "Lens",
+     "v": "Edmund #21-027, −12 mm, $145 (Jan 4 list)",
      "tag": "source"
     },
     {
-     "k": "Fasteners",
-     "v": "1 × M6 × 30 flat head",
+     "k": "Lens height",
+     "v": "h ≈ 120 mm: the holder's lip is at z 125.5",
      "tag": "model"
     },
     {
-     "k": "Torque",
-     "v": "1.5 N·m (TD-3)",
+     "k": "Target",
+     "v": "137 mm or more below the lens; 140 drawn",
      "tag": "model"
     },
     {
-     "k": "Tool",
-     "v": "4 mm hex key",
-     "tag": "source"
+     "k": "Spot at 400 W",
+     "v": "26.6 mm, 144 W/cm² (Kentek: under 150)",
+     "tag": "model"
     },
     {
-     "k": "Time",
-     "v": "4 min",
-     "tag": "estimate"
+     "k": "Centering",
+     "v": "±0.5 mm on the guide beam: 0.09 W on the rim",
+     "tag": "model"
     },
     {
      "k": "Steps (v4)",
-     "v": "S2-045 to S2-046",
+     "v": "S2-045 to S2-046 (v4: the EKSMA on one M6)",
      "tag": "model"
     }
    ],
-   "gap": "",
-   "prs": [
-    498
-   ]
+   "gap": "Not drawn: the Kentek's stand (MK-31) and the lens holder; the lens only if S2 parks the beam (Dec 30)",
+   "min_s": 20,
+   "v21": "changed"
   },
   {
-   "id": "3.0106",
+   "id": "3.0108",
    "section": "S2 · the dump",
    "heading": "The lid's interlock switch and key",
    "say": "A safety switch goes on the box for the lid, with its key on the door. Chapter 4 wires it into the safety relay.",
@@ -4945,7 +5097,7 @@
    "gap": ""
   },
   {
-   "id": "3.0107",
+   "id": "3.0109",
    "section": "S2 · the dump",
    "heading": "The beam tube's interlock switch",
    "say": "A tongue switch on the beam tube's collar breaks the chain if the tube opens.",
@@ -4983,10 +5135,10 @@
    "gap": ""
   },
   {
-   "id": "3.0108",
+   "id": "3.0110",
    "section": "S2 · the dump",
-   "heading": "The dump's water lines and banjo bolts",
-   "say": "The dump's water lines go through the right-wall glands, and their banjo bolts are made up with a crowfoot on the torque wrench, since a straight key can't reach.",
+   "heading": "The dump's water lines through the wall glands",
+   "say": "The dump's water lines go through the two right-wall glands. Each gland grips 13 to 18 millimeters, so it takes the 3/8 inch Push-Lok hose, 15.9 millimeters across, not the Kentek's 10 millimeter tube: the push-to-connect joint sits inside the box. No banjo bolts and no crowfoot now; the tubes push in by hand.",
    "visual": {
     "type": "clip",
     "path": "desktop-lpbf/fast-track/video/v4/out/chapters/ch4-720p.mp4",
@@ -4994,28 +5146,28 @@
     "t1": 272.9,
     "speed": 1.0,
     "crop": "v4",
-    "caption": "v4 render, steps S2-070 to S2-071"
+    "caption": "v4 render: the old EKSMA dump, with banjo bolts. The Kentek's 10 mm tubes push into push-to-connects"
    },
    "facts": [
     {
-     "k": "Tool",
-     "v": "13 mm crowfoot on TW-1",
+     "k": "Glands",
+     "v": "2 × M25 × 1.5 IP68, grip 13-18 mm (E8)",
      "tag": "source"
     },
     {
-     "k": "Fasteners",
-     "v": "1 × M8 × 1.25 × 20 banjo bolt (Stafford) with its sealing washers",
+     "k": "Through them",
+     "v": "3/8 in. Push-Lok hose, Ø15.9 (parts.csv E8)",
+     "tag": "source"
+    },
+    {
+     "k": "Kentek's tube",
+     "v": "Ø10: its push-to-connect sits inside the box",
      "tag": "model"
     },
     {
-     "k": "Torque",
-     "v": "8 N·m (TW-1)",
-     "tag": "estimate"
-    },
-    {
      "k": "Tool",
-     "v": "13 mm wrench; a 13 mm crowfoot on TW-1 for the torque",
-     "tag": "source"
+     "v": "hand",
+     "tag": "estimate"
     },
     {
      "k": "Time",
@@ -5024,17 +5176,15 @@
     },
     {
      "k": "Steps (v4)",
-     "v": "S2-070 to S2-071",
+     "v": "S2-070 to S2-071 (v4: banjo bolts)",
      "tag": "model"
     }
    ],
    "gap": "",
-   "prs": [
-    498
-   ]
+   "v21": "changed"
   },
   {
-   "id": "3.0109",
+   "id": "3.0111",
    "section": "S2 · the dump",
    "heading": "The deck clamp cups",
    "say": "Two clamp cups go over the front studs, each on a 3/8 inch nut.",
@@ -5085,7 +5235,7 @@
    ]
   },
   {
-   "id": "3.0110",
+   "id": "3.0112",
    "section": "S2 · the dump",
    "heading": "The deck plate into the box",
    "say": "The deck plate moves from the rails into the box, its port over the floor's.",
@@ -5118,7 +5268,7 @@
    "gap": ""
   },
   {
-   "id": "3.0111",
+   "id": "3.0113",
    "section": "S2 · the dump",
    "heading": "S2: the seals and fittings",
    "say": "S2 makes the box a closed volume. Here are its seals in order. The leak check at FT-0's hold point, in chapter 6, finds any that is not seated.",
@@ -5142,39 +5292,46 @@
       "tag": "model"
      },
      {
+      "text": "Latch cutout under the gasket: seal the M3 at 225°",
+      "value": "S2-029",
+      "tag": "gap"
+     },
+     {
       "text": "Box mounting screws, M6, bonded washers, 4.5 N·m",
       "value": "S2-009",
       "tag": "model"
      },
      {
-      "text": "Thermocouple tees on the dump's water barbs",
+      "text": "Thermocouple tees on the dump's water lines",
       "value": "S2-038",
       "tag": "model"
      },
      {
-      "text": "Dump banjo bolts, M8, 8 N·m then a leak check",
+      "text": "Kentek's 10 mm tubes into 2 push-to-connects",
       "value": "S2-044",
-      "tag": "estimate"
+      "tag": "source"
      },
      {
-      "text": "Water-line banjo bolts, 2 more",
-      "value": "S2-071",
-      "tag": "model"
+      "text": "Push-Lok hose on the barbs; 20 psi from the tap",
+      "value": "S2-070",
+      "tag": "source"
      }
     ]
    },
    "facts": [],
    "gap": "",
    "prs": [
-    498
+    498,
+    504
    ],
-   "min_s": 8.4
+   "min_s": 9.6,
+   "v21": "changed"
   },
   {
-   "id": "3.0112",
+   "id": "3.0114",
    "section": "S2 · the dump",
    "heading": "S2: how long it takes",
-   "say": "S2 adds up to about 58 min of hands-on time; the schedule allows 1 to 2 days.",
+   "say": "S2 adds up to about 57 min of hands-on time; the schedule allows 1 to 2 days.",
    "visual": {
     "type": "table",
     "title": "S2 person-time: this chapter's allowance for each kind of step",
@@ -5201,13 +5358,13 @@
      ],
      [
       "Screws, nuts, rivets",
-      "13",
-      "14 min"
+      "10",
+      "12 min"
      ],
      [
       "All of it, one person",
-      "53",
-      "58 min"
+      "50",
+      "57 min"
      ],
      [
       "Schedule allowance (ft_progression.py)",
@@ -5227,10 +5384,11 @@
    },
    "facts": [],
    "gap": "",
-   "min_s": 8
+   "min_s": 8,
+   "v21": "changed"
   },
   {
-   "id": "3.0113",
+   "id": "3.0115",
    "section": "S2 · the dump",
    "heading": "S2: what chapter 4 picks up",
    "say": "Chapter 4 picks up 46 of S2's steps: the interlocks, the safety relay, the thermocouples and their cables.",
@@ -5303,7 +5461,7 @@
    "min_s": 9
   },
   {
-   "id": "3.0114",
+   "id": "3.0116",
    "section": "S2 · the dump",
    "heading": "S2 reached: the hold point",
    "say": "S2 ends at a hold point: earth, then the interlock chain with emission inhibited, then the full-power checks into the dump, in chapter 6.",
@@ -5346,7 +5504,7 @@
    "gap": ""
   },
   {
-   "id": "3.0115",
+   "id": "3.0117",
    "section": "FT-0 · the shallow Ø40 module",
    "heading": "FT-0: the shallow Ø40 module and the first-track hardware",
    "say": "FT-0 swaps the dump for the shallow 40 millimeter module: version 1's heated cassette, now the first of three modules on one port and one drive. Until FT-1, a collar holds its plate at the powder plane.",
@@ -5359,7 +5517,7 @@
    "gap": ""
   },
   {
-   "id": "3.0116",
+   "id": "3.0118",
    "section": "FT-0 · the shallow Ø40 module",
    "heading": "FT-0 at a glance",
    "say": "Most of FT-0's 271 steps are wiring and gas, which chapter 4 shows. Here are the mechanical ones.",
@@ -5407,7 +5565,7 @@
    "min_s": 9
   },
   {
-   "id": "3.0117",
+   "id": "3.0119",
    "section": "FT-0 · the shallow Ø40 module",
    "heading": "FT-0: every fastener, and its torque",
    "say": "FT-0 drives 18 small fasteners here, in 7 kinds, on the smallest torque screwdrivers.",
@@ -5491,10 +5649,10 @@
    ]
   },
   {
-   "id": "3.0118",
+   "id": "3.0120",
    "section": "FT-0 · the shallow Ø40 module",
    "heading": "FT-0: the tools to lay out first",
-   "say": "Its tools: the two smallest torque screwdrivers, small hex keys, and a 13 millimeter wrench for the dump's banjo bolts.",
+   "say": "Its tools: the two smallest torque screwdrivers and small hex keys. The Kentek's tubes come out by hand, so the old dump's 13 millimeter wrench isn't needed.",
    "visual": {
     "type": "list",
     "title": "Tools for FT-0, by the number of steps that use them",
@@ -5512,11 +5670,6 @@
      {
       "text": "2.5 mm hex key",
       "value": "4 steps",
-      "tag": "model"
-     },
-     {
-      "text": "13 mm wrench",
-      "value": "1 steps",
       "tag": "model"
      },
      {
@@ -5548,16 +5701,17 @@
    },
    "facts": [],
    "gap": "",
-   "min_s": 9.9,
+   "min_s": 8.8,
    "prs": [
     498
-   ]
+   ],
+   "v21": "changed"
   },
   {
-   "id": "3.0119",
+   "id": "3.0121",
    "section": "FT-0 · out with the dump",
-   "heading": "The dump's water lines, banjos and dump come out",
-   "say": "First the dump and its water lines come out.",
+   "heading": "The dump and its water lines come out",
+   "say": "First the dump and its water lines come out. The Kentek's tubes pull out of their push-to-connects by hand, where version 4 undoes banjo bolts with a wrench.",
    "visual": {
     "type": "clip",
     "path": "desktop-lpbf/fast-track/video/v4/out/chapters/ch5-720p.mp4",
@@ -5565,13 +5719,18 @@
     "t1": 121.4,
     "speed": 1.0,
     "crop": "v4",
-    "caption": "v4 render, steps FT-0-001 to FT-0-003"
+    "caption": "v4 render: the old EKSMA's banjo bolts. The Kentek's tubes pull out of push-to-connects"
    },
    "facts": [
     {
-     "k": "Tool",
-     "v": "hand",
+     "k": "Part",
+     "v": "Kentek ABD-2CNP, with its lens if S2 used one",
      "tag": "source"
+    },
+    {
+     "k": "Tool",
+     "v": "hand: press the collet, pull the tube",
+     "tag": "estimate"
     },
     {
      "k": "Time",
@@ -5580,17 +5739,18 @@
     },
     {
      "k": "Steps (v4)",
-     "v": "FT-0-001 to FT-0-003",
+     "v": "FT-0-001 to FT-0-003 (v4: the EKSMA)",
      "tag": "model"
     }
    ],
-   "gap": ""
+   "gap": "",
+   "v21": "changed"
   },
   {
-   "id": "3.0120",
+   "id": "3.0122",
    "section": "FT-0 · out with the dump",
    "heading": "The detector, glands, stand and fittings come out",
-   "say": "Then the detector, the glands, the stand and the fittings.",
+   "say": "Then the detector, the hoses from the glands, the stand and the fittings. The tap line's tees and flowmeter come off with them.",
    "visual": {
     "type": "clip",
     "path": "desktop-lpbf/fast-track/video/v4/out/chapters/ch5-720p.mp4",
@@ -5598,7 +5758,7 @@
     "t1": 128.6,
     "speed": 1.0,
     "crop": "v4",
-    "caption": "v4 render, steps FT-0-004 to FT-0-009"
+    "caption": "v4 render: the old EKSMA's stand; the Kentek's isn't drawn"
    },
    "facts": [
     {
@@ -5617,17 +5777,18 @@
      "tag": "model"
     }
    ],
-   "gap": ""
+   "gap": "",
+   "v21": "changed"
   },
   {
-   "id": "3.0121",
+   "id": "3.0123",
    "section": "FT-0 · the shallow Ø40 module",
    "heading": "The shallow Ø40 is the first of three modules",
-   "say": "The shallow module is unchanged: a well block with a 40 millimeter bore, and a heated plate stack on a hollow rod. What changed is under it: the rod passes the 57 millimeter port, and the gland plate becomes port plate S, which seals the port from below.",
+   "say": "The shallow module is unchanged: a well block with a 40 millimeter bore, and a heated plate stack on a hollow rod. What changed is under it: the rod passes the 57 millimeter port, and the rod gland plate, MK-07, is skipped. Port plate S replaces it and seals the port from below. It is drawn by December 28, and made in BYU's shop January 6 to 8.",
    "visual": {
     "type": "image",
     "path": "desktop-lpbf/fast-track/video/every-step/ch3/assets/shallow-d40.png",
-    "caption": "Current model: the shallow Ø40's parts as ft_model.py draws them"
+    "caption": "Current model: the shallow Ø40's parts as ft_model.py draws them; MK-07 is skipped"
    },
    "facts": [
     {
@@ -5647,22 +5808,28 @@
     },
     {
      "k": "Seal",
-     "v": "port plate S (MK-07 redrawn), face O-ring, 2 rod seals",
+     "v": "port plate S, face O-ring, 2 rod seals",
      "tag": "source"
     },
     {
-     "k": "Cost now",
-     "v": "$856",
+     "k": "Bought Dec 18",
+     "v": "MK-03, MK-04, 10 MK-05; not MK-07",
      "tag": "source"
+    },
+    {
+     "k": "Port plate S",
+     "v": "drawn by Dec 28; 117 EB Jan 6-8, about 6 h",
+     "tag": "model"
     }
    ],
-   "gap": "",
+   "gap": "Not drawn: port plate S, due Dec 28; made Jan 6-8 in 117 EB, else Xometry \"Fastest\" (about $320)",
    "prs": [
     562
-   ]
+   ],
+   "v21": "changed"
   },
   {
-   "id": "3.0122",
+   "id": "3.0124",
    "section": "FT-0 · the shallow Ø40 module",
    "heading": "Heater and thermocouple leads, ready",
    "say": "The heater and thermocouple leads are prepared first.",
@@ -5695,7 +5862,7 @@
    "gap": ""
   },
   {
-   "id": "3.0123",
+   "id": "3.0125",
    "section": "FT-0 · the shallow Ø40 module",
    "heading": "On the table: four Macor standoffs",
    "say": "On the table, four Macor standoffs hold the hot well block off the deck. All three modules sit on these, so the powder plane is the same for each.",
@@ -5736,7 +5903,7 @@
    ]
   },
   {
-   "id": "3.0124",
+   "id": "3.0126",
    "section": "FT-0 · the shallow Ø40 module",
    "heading": "The well block and its thermocouple",
    "say": "The well block goes on them, on four M3 by 35 screws at an estimated 0.35 N·m: the Macor sets it low. A thermocouple goes into it.",
@@ -5787,7 +5954,7 @@
    ]
   },
   {
-   "id": "3.0125",
+   "id": "3.0127",
    "section": "FT-0 · the shallow Ø40 module",
    "heading": "Heater plate, two heaters, thermocouple",
    "say": "The heater plate is the piston's head. It goes on the rod with a set screw, then two 50 watt heaters and a thermocouple go in.",
@@ -5812,6 +5979,11 @@
      "tag": "source"
     },
     {
+     "k": "When it lands",
+     "v": "MK-04 in MK-03: 0.20-0.25 mm play (§3)",
+     "tag": "model"
+    },
+    {
      "k": "Fasteners",
      "v": "1 × M3 × 10 dog-point set screw",
      "tag": "model"
@@ -5825,23 +5997,65 @@
      "k": "Tool",
      "v": "1.5 mm hex key",
      "tag": "source"
-    },
-    {
-     "k": "Time",
-     "v": "4 min",
-     "tag": "estimate"
     }
    ],
    "gap": "Flag (PR 498): MK-04's hole D must be tapped to the socket, or no set screw reaches the rod",
    "prs": [
     498
-   ]
+   ],
+   "v21": "changed"
   },
   {
-   "id": "3.0126",
+   "id": "3.0128",
+   "section": "FT-0 · the shallow Ø40 module",
+   "heading": "If the discs come plain: countersink 30 holes",
+   "say": "The ten substrate discs were bought on December 18, and Xometry makes a part from its model unless a note says otherwise. The model's disc is 39.60 across, with three plain 2.4 millimeter holes and no countersinks. Either diameter fits the bore. But plain holes leave the M2 flat heads about 1.2 millimeters proud, so countersink all 30 holes on the drill press first, about an hour.",
+   "visual": {
+    "type": "image",
+    "path": "desktop-lpbf/fast-track/video/every-step/ch3/assets/mk05-discs.png",
+    "caption": "Drawn for v2.1 from review §3: the drawing against the model Xometry makes from"
+   },
+   "facts": [
+    {
+     "k": "As drawn",
+     "v": "Ø39.80, countersunk Ø4.4, blasted top",
+     "tag": "source"
+    },
+    {
+     "k": "As modeled",
+     "v": "39.60 across; 3 plain Ø2.4 holes",
+     "tag": "model"
+    },
+    {
+     "k": "Play in MK-03",
+     "v": "0.200-0.250 mm drawn, 0.387-0.438 mm modeled",
+     "tag": "model"
+    },
+    {
+     "k": "Plain holes",
+     "v": "M2 flat heads about 1.2 mm proud",
+     "tag": "model"
+    },
+    {
+     "k": "Countersink",
+     "v": "30 holes, about 1 h on the drill press",
+     "tag": "estimate"
+    },
+    {
+     "k": "Blasting",
+     "v": "no blast cabinet on any list",
+     "tag": "gap"
+    }
+   ],
+   "gap": "If they come plain: countersink all 30 holes (about 1 h) before the substrate goes on",
+   "min_s": 14,
+   "v21": "new"
+  },
+  {
+   "id": "3.0129",
    "section": "FT-0 · the shallow Ø40 module",
    "heading": "The substrate disc",
-   "say": "The substrate disc goes on three M2 flat heads, set cold to just 0.15 N·m, and not re-torqued hot.",
+   "say": "The substrate disc goes on three M2 flat heads, set cold to just 0.15 N·m, and not re-torqued hot. Its top face is likely machined, not bead-blasted: no blast cabinet is on any list, and that matters for the first 50 watt shot.",
    "visual": {
     "type": "clip",
     "path": "desktop-lpbf/fast-track/video/v4/out/chapters/ch5-720p.mp4",
@@ -5883,16 +6097,17 @@
      "tag": "model"
     }
    ],
-   "gap": "",
+   "gap": "Not on any list: a blast cabinet. The discs likely come machined; the 50 W first shot wants a blasted top",
    "prs": [
     498
-   ]
+   ],
+   "v21": "changed"
   },
   {
-   "id": "3.0127",
+   "id": "3.0130",
    "section": "FT-0 · the shallow Ø40 module",
    "heading": "The rope wiper and the overflow cup",
-   "say": "A fiberglass rope wiper seals the plate's edge, and the overflow cup catches what the blade pushes past. Port plate S needs a boss up to the cup's floor, or the cup loses half its footing.",
+   "say": "A fiberglass rope wiper seals the plate's edge, and the overflow cup catches what the blade pushes past. Port plate S needs a boss up to the cup's floor, or the cup loses half its footing. Port plate S isn't drawn yet, so neither is its boss.",
    "visual": {
     "type": "clip",
     "path": "desktop-lpbf/fast-track/video/v4/out/chapters/ch5-720p.mp4",
@@ -5934,13 +6149,14 @@
      "tag": "model"
     }
    ],
-   "gap": "",
+   "gap": "Not drawn: port plate S and its boss (by Dec 28, PR 562)",
    "prs": [
     562
-   ]
+   ],
+   "v21": "changed"
   },
   {
-   "id": "3.0128",
+   "id": "3.0131",
    "section": "FT-0 · the shallow Ø40 module",
    "heading": "The module onto the deck",
    "say": "The module goes onto the deck, over the port.",
@@ -5973,7 +6189,7 @@
    "gap": ""
   },
   {
-   "id": "3.0129",
+   "id": "3.0132",
    "section": "FT-0 · the shallow Ø40 module",
    "heading": "The spreader bar, parked",
    "say": "For FT-0, powder is spread by hand, with a ground spreader bar.",
@@ -6011,7 +6227,7 @@
    "gap": ""
   },
   {
-   "id": "3.0130",
+   "id": "3.0133",
    "section": "FT-0 · the shallow Ø40 module",
    "heading": "The block's thermocouple lead",
    "say": "The block's thermocouple lead is bent into place.",
@@ -6044,7 +6260,7 @@
    "gap": ""
   },
   {
-   "id": "3.0131",
+   "id": "3.0134",
    "section": "FT-0 · the shallow Ø40 module",
    "heading": "The rod collar",
    "say": "The rod collar holds the plate at the powder plane until the drive arrives.",
@@ -6082,7 +6298,7 @@
    "gap": ""
   },
   {
-   "id": "3.0132",
+   "id": "3.0135",
    "section": "FT-0 · the shallow Ø40 module",
    "heading": "The piston rod and its potted plug",
    "say": "The rod goes up into the heater plate. Its potted plug brings the heater wires out, outside the gas boundary.",
@@ -6120,10 +6336,10 @@
    "gap": ""
   },
   {
-   "id": "3.0133",
+   "id": "3.0136",
    "section": "FT-0 · the shallow Ø40 module",
-   "heading": "The rod's seal under the port",
-   "say": "The rod's seal goes on under the box: two O-rings, and four M5 screws on bonded seals. Version 4 draws the old gland plate; the module plan redraws it as port plate S, which isn't drawn yet.",
+   "heading": "The rod's seal under the port: port plate S",
+   "say": "The rod's seal goes on under the box. Version 4 draws the old gland plate, MK-07, which was skipped: as drawn it can't seal the 57 millimeter port. Port plate S replaces it, a 100 millimeter flange with a face O-ring and two rod-seal grooves. It is drawn by December 28 and made in BYU's shop January 6 to 8, about 6 hours; if not, Xometry's US-made fastest tier, about $320.",
    "visual": {
     "type": "clip",
     "path": "desktop-lpbf/fast-track/video/v4/out/chapters/ch5-720p.mp4",
@@ -6131,48 +6347,48 @@
     "t1": 199.66,
     "speed": 1.0,
     "crop": "v4",
-    "caption": "v4 render, steps FT-0-044 to FT-0-048"
+    "caption": "v4 render: MK-07 as drawn (skipped; port plate S replaces it)"
    },
    "facts": [
     {
      "k": "Seals",
-     "v": "2 × AS568-112 rod O-rings, bonded seals",
+     "v": "2 × AS568-112 rod seals, a face O-ring",
      "tag": "source"
     },
     {
      "k": "Part",
-     "v": "port plate S: MK-07 redrawn Ø100",
+     "v": "Ø100 flange, boss, 2 dowels, 4 × M5 (§4)",
      "tag": "source"
     },
     {
-     "k": "Fasteners",
-     "v": "4 × M5 × 25 socket head",
+     "k": "Made",
+     "v": "117 EB, Jan 6-8, about 6 h (3-13)",
      "tag": "model"
     },
     {
-     "k": "Torque",
-     "v": "3 N·m (TD-3)",
-     "tag": "model"
-    },
-    {
-     "k": "Tool",
-     "v": "4 mm hex key",
-     "tag": "source"
+     "k": "Fallback",
+     "v": "Xometry US-made \"Fastest\", about $320",
+     "tag": "estimate"
     },
     {
      "k": "Time",
      "v": "9 min",
      "tag": "estimate"
+    },
+    {
+     "k": "Steps (v4)",
+     "v": "FT-0-044 to FT-0-048 (v4: MK-07)",
+     "tag": "model"
     }
    ],
-   "gap": "Not drawn yet: port plate S (MK-07 redrawn as a Ø100 flange with a boss, PR 562)",
+   "gap": "Not drawn: port plate S, due Dec 28; made Jan 6-8 in 117 EB, else Xometry \"Fastest\" (about $320)",
    "prs": [
-    498,
     562
-   ]
+   ],
+   "v21": "changed"
   },
   {
-   "id": "3.0134",
+   "id": "3.0137",
    "section": "FT-0 · the shallow Ø40 module",
    "heading": "Lead terminal bracket and block",
    "say": "The lead terminal bracket goes on after the gland plate, on two M3 screws, with its terminal block.",
@@ -6223,7 +6439,7 @@
    ]
   },
   {
-   "id": "3.0135",
+   "id": "3.0138",
    "section": "FT-0 · box fittings and the cross-flow",
    "heading": "Back to the bench: blanking plugs and a spare gland",
    "say": "Back at the bench, the right-wall glands get blanking plugs, and a spare gland goes in the back.",
@@ -6261,7 +6477,7 @@
    "gap": ""
   },
   {
-   "id": "3.0136",
+   "id": "3.0139",
    "section": "FT-0 · box fittings and the cross-flow",
    "heading": "The lid back, and the leads' gland",
    "say": "The lid goes back on, and a gland goes in for the well block's leads.",
@@ -6299,7 +6515,7 @@
    "gap": ""
   },
   {
-   "id": "3.0137",
+   "id": "3.0140",
    "section": "FT-0 · box fittings and the cross-flow",
    "heading": "The argon feed bulkhead",
    "say": "The argon feed bulkhead goes through the left wall.",
@@ -6337,7 +6553,7 @@
    "gap": ""
   },
   {
-   "id": "3.0138",
+   "id": "3.0141",
    "section": "FT-0 · box fittings and the cross-flow",
    "heading": "The slot nozzle, its feed tube and reducer",
    "say": "The slot nozzle sits at the plate's edge on two M3 screws at 0.45 N·m, with its feed tube to the bulkhead.",
@@ -6388,7 +6604,7 @@
    ]
   },
   {
-   "id": "3.0139",
+   "id": "3.0142",
    "section": "FT-0 · box fittings and the cross-flow",
    "heading": "The exhaust collector",
    "say": "The exhaust collector sits opposite, on two M3 screws, and takes the argon, fume and spatter to the filter.",
@@ -6439,7 +6655,7 @@
    ]
   },
   {
-   "id": "3.0140",
+   "id": "3.0143",
    "section": "FT-0 · box fittings and the cross-flow",
    "heading": "Nozzle and collector, as the CFD sized them",
    "say": "The CFD sized them: a 45 by 4 millimeter slot sends a jet across the build area at 2.6–2.7 m/s, carrying 96–99 % of the fume released just above the bed into the collector, while barely stirring the powder.",
@@ -6478,7 +6694,7 @@
    "gap": ""
   },
   {
-   "id": "3.0141",
+   "id": "3.0144",
    "section": "FT-0 · box fittings and the cross-flow",
    "heading": "The CFD behind the nozzle",
    "say": "This is that CFD: the speed across the plate, from the nozzle to the collector.",
@@ -6508,7 +6724,7 @@
    "min_s": 6
   },
   {
-   "id": "3.0142",
+   "id": "3.0145",
    "section": "FT-0 · box fittings and the cross-flow",
    "heading": "Not fitted now: the camera and light ports",
    "say": "Version 1 fitted the camera and light ports here. The budget moved them to after the first coupons; spreading is judged by eye through the door. Their places stay clear.",
@@ -6564,7 +6780,7 @@
    "min_s": 8
   },
   {
-   "id": "3.0143",
+   "id": "3.0146",
    "section": "FT-0 · box fittings and the cross-flow",
    "heading": "FT-0: the seals and fittings",
    "say": "FT-0 adds the seals around the powder bed: the potted plug, the rod seal, the wall glands and the feed bulkhead.",
@@ -6578,9 +6794,9 @@
       "tag": "model"
      },
      {
-      "text": "Rod seal: 2 O-rings, 4 × M5 on bonded seals",
-      "value": "FT-0-044",
-      "tag": "model"
+      "text": "Rod seals: 2 × AS568-112, in port plate S",
+      "value": "not drawn",
+      "tag": "gap"
      },
      {
       "text": "Port plate S's face O-ring on the Ø57 port",
@@ -6614,13 +6830,14 @@
    "prs": [
     562
    ],
-   "min_s": 8.4
+   "min_s": 8.4,
+   "v21": "changed"
   },
   {
-   "id": "3.0144",
+   "id": "3.0147",
    "section": "FT-0 · box fittings and the cross-flow",
    "heading": "FT-0: how long it takes",
-   "say": "FT-0's mechanical steps add up to about 61 min; the schedule's 1 to 2 days include chapter 4's wiring and gas.",
+   "say": "FT-0's mechanical steps add up to about 60 min; the schedule's 1 to 2 days include chapter 4's wiring and gas.",
    "visual": {
     "type": "table",
     "title": "FT-0 person-time: this chapter's allowance for each kind of step",
@@ -6642,8 +6859,8 @@
      ],
      [
       "Parts taken off",
-      "9",
-      "9 min"
+      "8",
+      "8 min"
      ],
      [
       "Screws, nuts, rivets",
@@ -6652,8 +6869,8 @@
      ],
      [
       "All of it, one person",
-      "53",
-      "61 min"
+      "52",
+      "60 min"
      ],
      [
       "Schedule allowance (ft_progression.py)",
@@ -6673,10 +6890,11 @@
    },
    "facts": [],
    "gap": "",
-   "min_s": 8
+   "min_s": 8,
+   "v21": "changed"
   },
   {
-   "id": "3.0145",
+   "id": "3.0148",
    "section": "FT-0 · box fittings and the cross-flow",
    "heading": "FT-0: what chapter 4 picks up",
    "say": "Chapter 4 picks up 207 of FT-0's steps, by far the most: the I/O, the gas panel, the exhaust and its filter, and the instruments.",
@@ -6770,7 +6988,7 @@
    "min_s": 9
   },
   {
-   "id": "3.0146",
+   "id": "3.0149",
    "section": "FT-0 · box fittings and the cross-flow",
    "heading": "FT-0 reached: the hold point",
    "say": "FT-0 ends at a hold point: a leak check, the oxygen monitors, the heater cutout and a powder-free heat-up. Then the first single tracks.",
@@ -6813,7 +7031,7 @@
    "gap": ""
   },
   {
-   "id": "3.0147",
+   "id": "3.0150",
    "section": "FT-1 · drive, recoater, hopper, modules",
    "heading": "FT-1: screw drive, recoater, hopper, modules",
    "say": "FT-1 makes layers. A BYU-built screw drive lowers the plate, a used Zaber stage moves a hopper and blade across it, and four more heaters hold the block's temperature. Then the tall module and the T3 join the shallow one.",
@@ -6826,7 +7044,7 @@
    "gap": ""
   },
   {
-   "id": "3.0148",
+   "id": "3.0151",
    "section": "FT-1 · drive, recoater, hopper, modules",
    "heading": "FT-1 now, against version 1",
    "say": "The Zaber piston is gone; the screw drive takes its place, hung from the support rails through the bench top. The recoater is a used stage with the same envelope. The acoustic sensor waits. Two more modules come in.",
@@ -6889,7 +7107,7 @@
    "min_s": 14
   },
   {
-   "id": "3.0149",
+   "id": "3.0152",
    "section": "FT-1 · drive, recoater, hopper, modules",
    "heading": "FT-1: every fastener, and its torque",
    "say": "FT-1 drives 32 fasteners from version 4's procedure, in 7 kinds, all small. The drive's and modules' own screws aren't scheduled yet.",
@@ -6973,7 +7191,7 @@
    ]
   },
   {
-   "id": "3.0150",
+   "id": "3.0153",
    "section": "FT-1 · drive, recoater, hopper, modules",
    "heading": "FT-1: the tools to lay out first",
    "say": "Lay out the small hex keys, a hand riveter, a rivet-nut tool, the two smallest torque screwdrivers, and a Powerpole crimper for the module plugs.",
@@ -7036,7 +7254,7 @@
    ]
   },
   {
-   "id": "3.0151",
+   "id": "3.0154",
    "section": "FT-1 · out with the hand-spreading parts",
    "heading": "Gas-side parts come off",
    "say": "The FT-0 parts the upgrade changes come off first, mostly gas-side; chapter 4 refits them.",
@@ -7069,7 +7287,7 @@
    "gap": ""
   },
   {
-   "id": "3.0152",
+   "id": "3.0155",
    "section": "FT-1 · out with the hand-spreading parts",
    "heading": "Spreader bar, rod collar, lead bracket come off",
    "say": "Then the spreader bar, the rod collar and the lead bracket come off: the drive holds the rod now.",
@@ -7102,7 +7320,7 @@
    "gap": ""
   },
   {
-   "id": "3.0153",
+   "id": "3.0156",
    "section": "FT-1 · the BYU screw drive",
    "heading": "First, the opening in the bench top",
    "say": "The drive goes deep: its motor hangs 157 millimeters below the bench top, so the top needs an opening at least 141 by 117 millimeters, offset toward the drive. It is cut when the bench is installed, in chapter 5, before the drive goes in.",
@@ -7150,7 +7368,7 @@
    "min_s": 10
   },
   {
-   "id": "3.0154",
+   "id": "3.0157",
    "section": "FT-1 · the BYU screw drive",
    "heading": "The hanger and tower plates",
    "say": "The drive hangs from the frame, not the bench: a half-inch hanger plate across both support rails, and a tower plate down through the opening. BYU cuts both. Their screws aren't drawn yet.",
@@ -7192,7 +7410,7 @@
    ]
   },
   {
-   "id": "3.0155",
+   "id": "3.0158",
    "section": "FT-1 · the BYU screw drive",
    "heading": "Rails, ball screw and its supports",
    "say": "Two MGN12 rails go on the tower plate, and the ball screw between its fixed and floating supports. The plan mounts the kit flipped, motor at the bottom; the model draws it the other way up, at the same depth. The carriage travels 149.3 millimeters between hard stops.",
@@ -7234,7 +7452,7 @@
    ]
   },
   {
-   "id": "3.0156",
+   "id": "3.0159",
    "section": "FT-1 · the BYU screw drive",
    "heading": "The carriage arm and the nut",
    "say": "The carriage arm is one piece of half-inch aluminum: a plate on the two carriages, a bracket for the ball nut, and an arm that reaches under the well to the rod.",
@@ -7271,7 +7489,7 @@
    ]
   },
   {
-   "id": "3.0157",
+   "id": "3.0160",
    "section": "FT-1 · the BYU screw drive",
    "heading": "Motor, coupler and bracket",
    "say": "Under the screw go the bracket, a jaw coupler, and a closed-loop NEMA 17 stepper. On the 4 millimeter lead it gives about 294 newtons, about 5 times the T3's worst load.",
@@ -7313,7 +7531,7 @@
    ]
   },
   {
-   "id": "3.0158",
+   "id": "3.0161",
    "section": "FT-1 · the BYU screw drive",
    "heading": "The rod clamp and the module plug",
    "say": "At the arm's end, a split collar clamps the rod; every module's rod is cut to meet it at the same height. The module plug carries the heaters, thermocouples and an ID resistor, so the software knows which module is in, and stops on a mismatch.",
@@ -7355,7 +7573,7 @@
    ]
   },
   {
-   "id": "3.0159",
+   "id": "3.0162",
    "section": "FT-1 · the BYU screw drive",
    "heading": "Home, limits and the linear scale",
    "say": "The drive also gets home and over-travel switches and a magnetic linear scale, not drawn yet. They wire to the piston and hopper board, on a printed carrier in the cabinet; chapter 4 wires it.",
@@ -7390,7 +7608,7 @@
    "min_s": 8
   },
   {
-   "id": "3.0160",
+   "id": "3.0163",
    "section": "FT-1 · recoater and hopper",
    "heading": "The recoater stage on the deck",
    "say": "The recoater stage goes onto the deck on eight M3 screws at 0.7 N·m. It is the used X-LSM150A now, with the same envelope as the stage version 4 drew, but no encoder, so it re-homes every few layers.",
@@ -7441,7 +7659,7 @@
    ]
   },
   {
-   "id": "3.0161",
+   "id": "3.0164",
    "section": "FT-1 · recoater and hopper",
    "heading": "The stage's carriage",
    "say": "Its carriage is the moving block the hopper bolts to.",
@@ -7474,7 +7692,7 @@
    "gap": ""
   },
   {
-   "id": "3.0162",
+   "id": "3.0165",
    "section": "FT-1 · recoater and hopper",
    "heading": "The hopper: two walls, four rivets",
    "say": "The hopper is two bent stainless walls, joined by four blind rivets.",
@@ -7525,7 +7743,7 @@
    ]
   },
   {
-   "id": "3.0163",
+   "id": "3.0166",
    "section": "FT-1 · recoater and hopper",
    "heading": "The silicone cord blade",
    "say": "A 3 millimeter silicone cord is the blade.",
@@ -7563,7 +7781,7 @@
    "gap": ""
   },
   {
-   "id": "3.0164",
+   "id": "3.0167",
    "section": "FT-1 · recoater and hopper",
    "heading": "The cord clamp",
    "say": "Its clamp takes two tiny M2 screws at 0.1 N·m.",
@@ -7609,7 +7827,7 @@
    ]
   },
   {
-   "id": "3.0165",
+   "id": "3.0168",
    "section": "FT-1 · recoater and hopper",
    "heading": "Vibration motor saddle and ties",
    "say": "A saddle and two ties go on the hopper for the motor.",
@@ -7642,7 +7860,7 @@
    "gap": ""
   },
   {
-   "id": "3.0166",
+   "id": "3.0169",
    "section": "FT-1 · recoater and hopper",
    "heading": "The vibration motor and its weight",
    "say": "The vibration motor shakes one dose out of the hopper's slit; the piston and hopper board drives it.",
@@ -7680,7 +7898,7 @@
    "gap": ""
   },
   {
-   "id": "3.0167",
+   "id": "3.0170",
    "section": "FT-1 · recoater and hopper",
    "heading": "The carriage bracket and arm",
    "say": "The carriage bracket and arm join the hopper on three M3 screws.",
@@ -7731,7 +7949,7 @@
    ]
   },
   {
-   "id": "3.0168",
+   "id": "3.0171",
    "section": "FT-1 · recoater and hopper",
    "heading": "The hopper onto the carriage",
    "say": "The hopper goes onto the carriage on four M3 socket heads.",
@@ -7777,7 +7995,7 @@
    ]
   },
   {
-   "id": "3.0169",
+   "id": "3.0172",
    "section": "FT-1 · recoater and hopper",
    "heading": "The stage shield",
    "say": "The shield goes over the stage, on three M3 screws at 0.7 N·m, after the hopper's screws it covers.",
@@ -7828,7 +8046,7 @@
    ]
   },
   {
-   "id": "3.0170",
+   "id": "3.0173",
    "section": "FT-1 · heater and fan",
    "heading": "Four more heaters in the well block",
    "say": "Four more 50 watt heaters go into the well block.",
@@ -7866,7 +8084,7 @@
    "gap": ""
   },
   {
-   "id": "3.0171",
+   "id": "3.0174",
    "section": "FT-1 · heater and fan",
    "heading": "The box fan, on the table",
    "say": "On the table, the 120 millimeter fan goes on its bracket with its guard, on four M4 screws and lock nuts.",
@@ -7917,7 +8135,7 @@
    ]
   },
   {
-   "id": "3.0172",
+   "id": "3.0175",
    "section": "FT-1 · heater and fan",
    "heading": "The box fan onto the machine",
    "say": "The fan blows on the box's back wall. Its bracket goes on four M4 screws into closed-end rivet nuts, which keep the box sealed. That joint is proposed: the model has no holes there.",
@@ -7963,7 +8181,7 @@
    ]
   },
   {
-   "id": "3.0173",
+   "id": "3.0176",
    "section": "FT-1 · heater and fan",
    "heading": "Not fitted now: acoustic emission, the Zaber piston",
    "say": "Two of version 1's parts wait: the acoustic emission sensor, which still needs a seat on the new arm, and the Zaber piston, now only an upgrade if the screw drive falls short.",
@@ -8012,7 +8230,7 @@
    "min_s": 8
   },
   {
-   "id": "3.0174",
+   "id": "3.0177",
    "section": "FT-1 · the three build modules",
    "heading": "Three modules on one interface",
    "say": "Each module is everything above the drive's clamp: the well, the plate stack, the rod and its seal at the box floor. The machine keeps the drive, the port, the heater supply and the recoater. The shallow module and the T3 use only the top of the drive's travel; the tall one uses most of it.",
@@ -8088,7 +8306,7 @@
    "min_s": 14
   },
   {
-   "id": "3.0175",
+   "id": "3.0178",
    "section": "FT-1 · the three build modules",
    "heading": "Tall Ø40: the well top and its tube",
    "say": "The tall module's well top and tube are one piece of 6061, bored 40 millimeters right through. The tube runs hot, so the well top takes four heaters, like the shallow block. It passes the port with 2.5 millimeters a side.",
@@ -8135,7 +8353,7 @@
    ]
   },
   {
-   "id": "3.0176",
+   "id": "3.0179",
    "section": "FT-1 · the three build modules",
    "heading": "Tall Ø40: plate stack and rod",
    "say": "Its plate stack is two tenths of a millimeter smaller, so it keeps its gap when moved hot into a cooler tube. The rod is potted at both ends, so no air is trapped for the purge to miss. Its free length is 137 millimeters, far from buckling.",
@@ -8177,7 +8395,7 @@
    ]
   },
   {
-   "id": "3.0177",
+   "id": "3.0180",
    "section": "FT-1 · the three build modules",
    "heading": "Tall Ø40: the gland cap and port plate T",
    "say": "Under the tube, a gland cap with two FKM seals closes it around the rod; its purge port is underneath, so the module lifts straight out. Port plate T seals the port from below on four M5 screws and two dowels, and comes off downward.",
@@ -8219,7 +8437,7 @@
    ]
   },
   {
-   "id": "3.0178",
+   "id": "3.0181",
    "section": "FT-1 · the three build modules",
    "heading": "Port plate T from below",
    "say": "From below: the ring sits under the box floor around the tube. A guard goes around the tube there, because it runs hot.",
@@ -8252,7 +8470,7 @@
    "min_s": 6
   },
   {
-   "id": "3.0179",
+   "id": "3.0182",
    "section": "FT-1 · the three build modules",
    "heading": "The T3 module",
    "say": "The T3 makes three flat bars a build. Xometry machines its block, and BYU drills the heater holes. It has eight heaters in two zones, its own long slot nozzle, collector and hopper, and it seals with port plate S.",
@@ -8294,7 +8512,7 @@
    ]
   },
   {
-   "id": "3.0180",
+   "id": "3.0183",
    "section": "FT-1 · the three build modules",
    "heading": "How the tall module seats, top and bottom of the stroke",
    "say": "Here is the tall module cut through its axis, at both ends of its stroke. Nothing clashes, except the shallow module's overflow cup, which is why the tall well top gets its own.",
@@ -8332,7 +8550,7 @@
    "min_s": 10
   },
   {
-   "id": "3.0181",
+   "id": "3.0184",
    "section": "FT-1 · the three build modules",
    "heading": "FT-1 from below, at the bottom of the stroke",
    "say": "And from below, at the bottom of the stroke: the drive, the arm and the gland cap, all clear of the frame and the bench.",
@@ -8365,7 +8583,7 @@
    "min_s": 8
   },
   {
-   "id": "3.0182",
+   "id": "3.0185",
    "section": "FT-1 · the three build modules",
    "heading": "Where the port is",
    "say": "All three modules come and go through the same 57 millimeter port, with four tapped holes and two dowel holes around it for the port plates.",
@@ -8403,7 +8621,7 @@
    "min_s": 6
   },
   {
-   "id": "3.0183",
+   "id": "3.0186",
    "section": "FT-1 · the three build modules",
    "heading": "Swapping modules, step by step",
    "say": "A swap is done cold and takes about 30 minutes, plus the purge. Release the module from its standoffs, clamp, plug and port plate. The shallow one comes out downward; the tall one lifts out upward. Fit the new one, let the software read its ID, home and purge. Chapter 7 runs one.",
@@ -8477,7 +8695,7 @@
    "min_s": 14
   },
   {
-   "id": "3.0184",
+   "id": "3.0187",
    "section": "FT-1 · the three build modules",
    "heading": "FT-1: what the model check found",
    "say": "Version 4's model check finds nothing blocked at FT-1, but its model still has the Zaber piston. The module plan's own fit check is clean, except for the overflow cup.",
@@ -8500,7 +8718,7 @@
    "min_s": 8
   },
   {
-   "id": "3.0185",
+   "id": "3.0188",
    "section": "FT-1 · the three build modules",
    "heading": "FT-1: how long it takes",
    "say": "FT-1 adds up to about 5.5 h, with this chapter's allowances for the drive and the new modules. The schedule allows 1 to 2 days.",
@@ -8571,7 +8789,7 @@
    "min_s": 9.6
   },
   {
-   "id": "3.0186",
+   "id": "3.0189",
    "section": "FT-1 · the three build modules",
    "heading": "FT-1: what chapter 4 picks up",
    "say": "Chapter 4 picks up 74 of FT-1's steps: the recoater's cables, the heater controller, the flowmeter, and the drive's wiring to the piston and hopper board.",
@@ -8665,7 +8883,7 @@
    "min_s": 9
   },
   {
-   "id": "3.0187",
+   "id": "3.0190",
    "section": "FT-1 · the three build modules",
    "heading": "FT-1 reached: the hold point",
    "say": "FT-1 ends at a hold point: a powder-free motion check of the drive and the recoater, a dry dose, and a module swap with its ID check, in chapter 6.",
@@ -8711,7 +8929,7 @@
    ]
   },
   {
-   "id": "3.0188",
+   "id": "3.0191",
    "section": "Chapter 3 · summary",
    "heading": "What the fastener schedule settled",
    "say": "To sum up the fastener schedule: all 183 holes in the model have a screw or a reason for none, every one of version 1's 51 red banners has an answer, and no step says snug any more.",
@@ -8764,13 +8982,13 @@
    "min_s": 12
   },
   {
-   "id": "3.0189",
+   "id": "3.0192",
    "section": "Chapter 3 · summary",
    "heading": "What waits: not fitted now",
-   "say": "Here is what waits, with its cost later: mostly the in-situ monitoring, after the first coupons. The Zaber stages return only as upgrades, and the PC only if the scan controller misses its bench gate.",
+   "say": "Here is what waits, with its cost later: mostly the in-situ monitoring, after the first coupons. Two piston upgrades wait too, and the RTC4 card and a PC come only if the scan controller board misses its bench gate on January 12.",
    "visual": {
     "type": "table",
-    "title": "budget-35k/out/later.csv (the rows chapter 3 touches)",
+    "title": "budget-35k/out/later.csv at v2.1's pin (the rows chapter 3 touches)",
     "cols": [
      "Row",
      "What it gives up",
@@ -8821,22 +9039,22 @@
       "upgrade (encoder, 104 mm/s)"
      ],
      [
+      "L5b",
+      "no RTC4 card on hand: if the board misses its bench ",
+      "$400",
+      "only if the scan controller board "
+     ],
+     [
       "C1",
-      "no Windows PC on hand to run the RTC4 card; borrow o",
+      "no Windows PC on hand: one is bought (or CAEDM's bor",
       "$1,010",
-      "only if the XY2-100 controller mis"
+      "with the RTC4 card, only if the sc"
      ],
      [
       "P1",
       "powder is loaded in an argon-flushed two-hand glove ",
       "$2,730",
       "next budget (if EHS or the first l"
-     ],
-     [
-      "L10w",
-      "a TEYU CW-6000DN chiller on a dedicated 20 A circuit",
-      "$3,472",
-      "if Facilities approves the tie-in "
      ]
     ],
     "tags": [
@@ -8855,10 +9073,11 @@
    },
    "facts": [],
    "gap": "",
-   "min_s": 14
+   "min_s": 14,
+   "v21": "changed"
   },
   {
-   "id": "3.0190",
+   "id": "3.0193",
    "section": "Chapter 3 · summary",
    "heading": "Gaps this chapter showed",
    "say": "Still open: the screw drive's, port plates' and scan box's screws have no torques yet. Port plate S, the tall module's own cup, the tube's guard and the drive's switches aren't drawn. A few drawing flags remain, and the hand-operations check hasn't run on FT-1.",
@@ -8898,7 +9117,7 @@
      },
      {
       "text": "hurrySCAN far-face holes (MK-09f)",
-      "value": "estimated",
+      "value": "measure Dec 22-26",
       "tag": "gap"
      },
      {
@@ -8919,10 +9138,76 @@
     498,
     562
    ],
-   "min_s": 14
+   "min_s": 14,
+   "v21": "changed"
   },
   {
-   "id": "3.0191",
+   "id": "3.0194",
+   "section": "Chapter 3 · summary",
+   "heading": "Gaps v2.1 added",
+   "say": "Version 2.1 adds these. The Kentek's stand and the dump lens's holder aren't drawn, and whether S2 parks the beam on a lens or circles it is decided by December 30. The head tilt's mount isn't drawn, nor is port plate S. The window isn't ordered. The latch cutout needs sealing at assembly. The discs may come plain, with no blast cabinet. And the used head and lens get measured when they land.",
+   "visual": {
+    "type": "list",
+    "title": "Open since the Dec 18 buys and the Dec 19 review",
+    "rows": [
+     {
+      "text": "Kentek's stand (MK-31) and the lens holder",
+      "value": "not drawn",
+      "tag": "gap"
+     },
+     {
+      "text": "S2: parked beam on a lens, or circling",
+      "value": "decide Dec 30",
+      "tag": "gap"
+     },
+     {
+      "text": "Head tilt's mount, 1.5° about the bed",
+      "value": "not drawn",
+      "tag": "gap"
+     },
+     {
+      "text": "Port plate S, the Ø100 flange",
+      "value": "by Dec 28",
+      "tag": "gap"
+     },
+     {
+      "text": "Window, Edmund #29-606",
+      "value": "not ordered",
+      "tag": "gap"
+     },
+     {
+      "text": "Latch cutout under the gasket (M3 at 225°)",
+      "value": "seal at assembly",
+      "tag": "gap"
+     },
+     {
+      "text": "MK-05: plain holes, machined top, no blasting",
+      "value": "check on arrival",
+      "tag": "gap"
+     },
+     {
+      "text": "Used head: far-face holes, thread, push-ins",
+      "value": "Dec 22-26",
+      "tag": "gap"
+     },
+     {
+      "text": "Used lens: thread and faces",
+      "value": "Dec 22-28",
+      "tag": "gap"
+     }
+    ]
+   },
+   "facts": [],
+   "gap": "",
+   "prs": [
+    504,
+    562
+   ],
+   "min_s": 16,
+   "v21": "new"
+  },
+  {
+   "id": "3.0195",
    "section": "Chapter 3 · summary",
    "heading": "Next: chapter 4, wiring and gas",
    "say": "Chapter 4 goes back through the four states for everything this chapter handed over: the cabinet, the two boards, the interlocks, the sensors and the gas.",

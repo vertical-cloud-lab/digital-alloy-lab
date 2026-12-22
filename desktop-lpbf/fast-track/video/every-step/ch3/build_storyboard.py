@@ -45,7 +45,11 @@ FT = Path("desktop-lpbf/fast-track")
 ASSET = REL / "assets"
 
 sys.path.insert(0, str(HERE.parent))
+sys.path.insert(0, str(HERE))
 import es  # noqa: E402
+import draw_v21  # noqa: E402
+
+draw_v21.main()                                     # v2.1's drawn cards (dump, hookup, head tilt, discs), ~3 s
 
 
 def prf(pr: int, rel: str) -> Path:
@@ -363,6 +367,13 @@ def beat(heading, say, ids=None, facts=None, gap="", visual=None, min_s=None, au
 def title(text, sub, say):
     BEATS.append({"section": SECTION[0], "heading": text, "say": " ".join(say.split()),
                   "visual": {"type": "title", "text": text, "sub": sub}, "facts": [], "gap": ""})
+    return BEATS[-1]
+
+
+def ch(b, v="changed"):
+    """v2.1 (issue 476): mark a beat "changed" or "new", a blue badge in its header (CHANGES-V21.md lists them)."""
+    b["v21"] = v
+    return b
 
 
 def card_list(heading, say, ttl, rows, facts=None, gap="", full=False, min_s=None, prs=()):
@@ -493,6 +504,27 @@ card_list("What changed since version 1 of this chapter",
           "Chapter 3, v2 against v1", [{"text": t, "value": v, "tag": g} for t, v, g in CHANGES],
           full=True, min_s=16, prs=[498, 562])
 
+# v2.1 (issue 476): what the Dec 18 purchases (budget-35k/bought.csv) and the Dec 19 review (shop/rubber-duck-dec18.md,
+# "the review" below, by section) changed in this chapter. CHANGES-V21.md lists every beat.
+CHANGES21 = [
+    ("Dump: Kentek ABD-2CNP, bought Dec 18, not the EKSMA", "review §6", "source"),
+    ("Dump water from the tap, 20 psi, push-to-connects", "review §5", "source"),
+    ("A −12 mm lens over the dump, if S2 parks the beam", "open to Dec 30", "gap"),
+    ("Head tilted 1.5° about the bed: mount not drawn", "review §2", "gap"),
+    ("No RTC4 card: only if the board misses its Jan 12 gate", "review §8", "source"),
+    ("MK-07 skipped: port plate S replaces it, not drawn", "review §4", "gap"),
+    ("Window not ordered; a latch cutout under the gasket", "review §2", "gap"),
+    ("Discs may come as modeled: countersink, no blasting", "review §3", "estimate"),
+    ("Used head and lens: measure holes and threads", "review §8-9", "gap")]
+ch(card_list("What changed in v2.1: the Dec 18 buys, the Dec 19 review",
+             "Version 2.1 follows the purchases of December 18 and the review of December 19. The beam dump is "
+             "now Kentek's, cooled from the tap through push-to-connect fittings, and a small lens may sit over "
+             "it. The scan head gets a planned tilt of one and a half degrees. No RTC4 card was bought. The rod "
+             "gland plate is skipped for port plate S. The window isn't ordered yet, the substrate discs may come "
+             "plain, and the used head and lens get measured when they land.",
+             "Chapter 3, v2.1 against v2", [{"text": t, "value": v, "tag": g} for t, v, g in CHANGES21],
+             full=True, min_s=18), "new")
+
 n1 = {st: stage_counts(st) for st in ("S1", "S2", "FT-0", "FT-1")}
 newc = collections.Counter(s["stage"] for s in STEPS if not s["id"][-1].isdigit())
 card_table("Where the order comes from",
@@ -555,7 +587,8 @@ image("The hand-operations check still hasn't run on FT-1",
 card_list("How to read the pictures",
           "Where the design hasn't changed, the pictures are version 4's render, with whatever stands in front "
           "drawn see-through. Where it has, they are stills of the current model: orange going in now, yellow its "
-          "screws, gray already fitted. The amber badge names the open pull request a step rests on.",
+          "screws, gray already fitted. The amber badge names the open pull request a step rests on, and a blue "
+          "badge marks what changed in version 2.1.",
           "Reading the screen",
           [{"text": "Clip: v4's render, cut at the step's time", "value": "unchanged design", "tag": "model"},
            {"text": "Still: the current CAD (PR 562's model)", "value": "what changed", "tag": "model"},
@@ -564,8 +597,10 @@ card_list("How to read the pictures",
            {"text": "model: computed from the CAD or a script", "value": "blue", "tag": "model"},
            {"text": "estimate: a judgment or allowance", "value": "amber", "tag": "estimate"},
            {"text": "gap: not known, or not designed yet", "value": "red", "tag": "gap"},
-           {"text": "Badge: 'rests on open PR …'", "value": "not merged yet", "tag": "estimate"}],
+           {"text": "Badge: 'rests on open PR …'", "value": "not merged yet", "tag": "estimate"},
+           {"text": "Blue badge: 'changed' or 'new in v2.1'", "value": "since Dec 18", "tag": "model"}],
           min_s=12)
+BEATS[-1]["v21"] = "changed"
 
 
 # ------------------------------------------------------------------------------------------- stage helpers
@@ -581,6 +616,9 @@ def glance(stage, say, extra):
             {"text": "T-nuts", "value": str(tn), "tag": "model"},
             {"text": "Built on the assembly table first", "value": str(mods), "tag": "model"},
             {"text": "Parts taken off from the stage before", "value": str(rem), "tag": "model"}] + extra
+    eks = sum(int(s["fasteners"]["count"]) for s in ss if s["id"] in EKSMA_ONLY and s.get("fasteners"))
+    if eks:                                         # v2.1: the old EKSMA dump's, left out of this stage's kit
+        rows.append({"text": "Of the fasteners, the old EKSMA dump's (not used)", "value": str(eks), "tag": "model"})
     card_list(f"{stage} at a glance", say.format(n=len(ss), fz=fz, tn=tn, mods=mods), f"{stage} in PR 498's "
               "procedure.yaml", rows, min_s=9, prs=[498])
 
@@ -619,8 +657,14 @@ def mark(stage):
     MARKSEC[stage] = SECTION[0]
 
 
+# v2.1: the EKSMA dump's own fasteners (two banjo bolts and the stand's M6, and the screw FT-0 takes out). The Kentek
+# bought on Dec 18 has 10 mm tubes on push-to-connects and its stand isn't drawn, so the kit and time tables leave them
+# out; their beats still show v4's clip, captioned as the old dump.
+EKSMA_ONLY = {"S2-044", "S2-045a", "S2-071", "FT-0-002"}
+
+
 def shown(stage):
-    return [s for s in STEPS if s["stage"] == stage and s["id"] in USED]
+    return [s for s in STEPS if s["stage"] == stage and s["id"] in USED and s["id"] not in EKSMA_ONLY]
 
 
 def _beat_at(stage, b):
@@ -980,19 +1024,21 @@ box_row = next(r for r in ENC_BOM if r["item"].startswith("Box:"))
 stand = next(r for r in ENC_BOM if r["item"].startswith("Standoffs:"))
 clashes = ENC_CLASH.get("clashes", ENC_CLASH.get("results", []))
 n_clash = len(clashes) if isinstance(clashes, list) else clashes
-image("The scan controller box, where the PC stood",
+ch(image("The scan controller box, where the PC stood",
       "The Windows PC is gone. In its place stands the scan controller: one board that drives the scan head and "
-      "gates the laser, in a die-cast aluminum box. It clashes with nothing in FT-1's model. The RTC4 card stays "
-      "on hand only as a fallback; it isn't fitted.",
+      "gates the laser, in a die-cast aluminum box. It clashes with nothing in FT-1's model. No RTC4 card was "
+      "bought. A used one, and a PC to hold it, come only if the board misses its bench gate on January 12, "
+      "and finding one takes about a week.",
       "desktop-lpbf/fast-track/control/scan-controller/enclosure/img/placement-P3-close.png",
       caption="The 1590D at P3 in FT-1's model (control/scan-controller/enclosure)",
       facts=[{"k": "Part", "v": "Hammond 1590D, 187.75 × 119.5 × 56 mm", "tag": "source"},
-             {"k": "Box price", "v": f"${float(box_row['ext_usd']):.2f} (Newark)", "tag": "source"},
              {"k": "All its parts", "v": f"${float(enc_total['ext_usd']):.2f}", "tag": "source"},
+             {"k": "RTC4 card and PC", "v": "not bought: only if the Jan 12 gate fails",
+              "tag": "source"},
              {"k": "Clashes at P3", "v": f"{n_clash} (solid test, clash.json)", "tag": "model"},
              {"k": "To the bench", "v": "4 × #8 × 3/4 in. wood screws", "tag": "source"},
              {"k": "Torque", "v": "not in PR 498's schedule", "tag": "gap"}],
-      min_s=10)
+      min_s=10))
 
 image("Inside the box: board on four standoffs",
       "BYU's shop machines the box's cutouts. Four brass standoffs go in from below on M3 flat heads. The board "
@@ -1076,12 +1122,14 @@ beat("The boom and the drop",
      [("S1-266", "S1-274")],
      facts=[{"k": "Brackets", "v": "3 × 80/20 30-4302 (L12)", "tag": "source"}])
 
-beat("The head's far-side support",
+TILT_GAP = "Not drawn: the 1.5° head tilt's mount, planned by FT-0 in the box (about Jan 26); v4 hangs the head level"
+ch(beat("The head's far-side support",
      "A support plate goes between the cross-beams on the head's far side, on four angle brackets. Its screws "
-     "into the head wait for the head: that hole pattern is estimated.",
+     "into the head wait for the head: that hole pattern is estimated, and gets measured on the used head the "
+     "day it lands, December 22 to 26.",
      [("S1-275", "S1-279b")],
      facts=[{"k": "Parts", "v": "support plate, 4 angle brackets (MK-09)", "tag": "source"}],
-     gap="Still open: the hurrySCAN's far-face hole pattern (MK-09f's screws, estimated)")
+     gap="Measure on arrival (Dec 22-26): the used hurrySCAN's far-face hole pattern (MK-09f's screws, estimated)"))
 
 later_beat("Not fitted now: the coaxial photodiode branch",
            "Version 1 built the coaxial photodiode branch here. The budget moved it to after the first coupons. "
@@ -1102,45 +1150,71 @@ beat("Collimator adapter and collimator",
      [("S1-287", "S1-288a")],
      facts=[{"k": "Parts", "v": "adapter MK-22b, the laser's collimator", "tag": "source"}])
 
-beat("Head-plate top flange",
-     "A top flange goes across both cross-beams on four M6 socket heads. The head plate hangs from it.",
+ch(beat("Head-plate top flange",
+     "A top flange goes across both cross-beams on four M6 socket heads. The head plate hangs from it. The plan "
+     "now tilts the head one and a half degrees; that mount isn't drawn yet, so this is the level one.",
      [("S1-289", "S1-289a")],
-     facts=[{"k": "Part", "v": "head-plate top flange (MK-09)", "tag": "source"}])
+     facts=[{"k": "Part", "v": "head-plate top flange (MK-09)", "tag": "source"}], gap=TILT_GAP))
 
-beat("Head plate on the table: plate and brackets",
+ch(beat("Head plate on the table: plate and brackets",
      f"The head's flange plate is built on the table, with six angle brackets on M5 screws at {tq_of('S1-297a')}.",
      [("S1-290", "S1-297a")],
-     facts=[{"k": "Parts", "v": "flange plate, 6 angle brackets (MK-09)", "tag": "source"}])
+     facts=[{"k": "Parts", "v": "flange plate, 6 angle brackets (MK-09)", "tag": "source"}], gap=TILT_GAP))
 
-beat("Head plate on the table: gussets",
+ch(beat("Head plate on the table: gussets",
      "Three gussets stiffen it, on M5 flat heads.",
      [("S1-298", "S1-300a")],
-     facts=[{"k": "Parts", "v": "3 gussets (MK-09)", "tag": "source"}])
+     facts=[{"k": "Parts", "v": "3 gussets (MK-09)", "tag": "source"}], gap=TILT_GAP))
 
 beat("The input mirror block and its mount",
      "The 45 degree input mirror block and its kinematic mount go on the plate.",
      [("S1-301", "S1-302")])
 
-beat("The hurrySCAN, its turret and lens cell",
+ch(beat("The hurrySCAN, its turret and lens cell",
      f"The scan head goes onto the plate on four M6 screws, at an estimated {tq_of('S1-303a')}: the depth of its "
-     "threads isn't known. Its turret and lens cell follow.",
+     "threads isn't known until the used head lands, December 22 to 26. Its turret and lens cell follow; they "
+     "are drawn from the listing's photos, so they get checked against the head then too.",
      [("S1-303", "S1-306")],
-     facts=[{"k": "Part", "v": "SCANLAB hurrySCAN 25 (L3)", "tag": "source"}],
-     gap="Open (Edison fix 5): turret, mirror block and lens cell drawn from listing photos")
+     facts=[{"k": "Part", "v": "SCANLAB hurrySCAN 25, used, bought Dec 18 (L3)", "tag": "source"}],
+     gap="Measure on arrival, Dec 22-26: thread depth (torque estimated), turret and lens cell"))
 
-beat("Head labels, input plate, sockets, push-ins",
-     "Its labels, input plate, sockets and push-ins finish the table build.",
-     [("S1-307", "S1-311")])
+ch(beat("Head labels, input plate, sockets, push-ins",
+     "Its labels, input plate, sockets and push-ins finish the table build. Whether its water push-ins take 6 "
+     "or 8 millimeter tube gets read off the head when it lands.",
+     [("S1-307", "S1-311")],
+     facts=[{"k": "Water push-ins", "v": "6 or 8 mm: the CAD draws 6 (review §5)", "tag": "gap"}],
+     gap="Measure on arrival: the head's water push-ins, 6 or 8 mm (the CAD draws 6)"))
 
-beat("Head plate onto the machine",
+ch(beat("Head plate onto the machine",
      "The finished head plate is carried over and hung from the top flange, one person lifting and one steadying. "
-     "Ten M5 screws go down through the flange, and the brackets go to the beams.",
-     [("S1-312", "S1-312c")], who="2 people")
+     "Ten M5 screws go down through the flange, and the brackets go to the beams. It hangs level here: the "
+     "planned tilt's mount isn't drawn yet.",
+     [("S1-312", "S1-312c")], who="2 people", gap=TILT_GAP))
 
-beat("The f-theta lens",
-     "The 254 millimeter f-theta lens threads onto the head's output.",
+ch(still("The head's 1.5° tilt about the bed: a planned part",
+         "The review plans to tilt the head one and a half degrees, turned about the bed, not about its own seat, "
+         "to keep the laser's back reflection under one watt. A shim alone turns the head about its seat, puts "
+         "the lens axis 6 millimeters nearer the plate, and returns 3 watts at one degree. So the mount slots 9 "
+         "millimeters toward minus y, and the collar clears the nose's 7.8 millimeter move. The guide beam on two "
+         "cards, 50 millimeters apart, checks the sign. Until the mount is fitted, single tracks and pads stay 30 "
+         "millimeters or more from the lens axis.",
+         "head-tilt.png", "Drawn for v2.1 from review §2 and tilt_cells.json: the mount itself isn't drawn",
+         [{"k": "1.5° about the bed", "v": "0.93 W Ø40 bed, 0.89 W T3 blanks (simulated)", "tag": "model"},
+          {"k": "Level", "v": "4.3 W Ø40 bed, 4.1 W T3 blanks (simulated)", "tag": "model"},
+          {"k": "Shim alone, 1°", "v": "3.0 W; lens axis 6 mm nearer the plate", "tag": "model"},
+          {"k": "Mount", "v": "slots 9 mm toward −y (6 mm at 1°)", "tag": "model"},
+          {"k": "Sign check", "v": "+0.87 mm per 50 mm at 1° (README §3.2)", "tag": "source"},
+          {"k": "Until fitted", "v": "tracks and pads ≥ 30 mm from the lens axis", "tag": "model"}],
+         gap="Not drawn: the head tilt's mount (review §2 What to do 6: a CAD run by about Jan 26)",
+         min_s=16), "new")
+
+ch(beat("The f-theta lens",
+     "The 254 millimeter f-theta lens threads onto the head's output. It's the used LINOS lens bought on "
+     "December 18: when it lands, check both faces and its thread, which the review lists as M85 by 1.",
      [("S1-313", "S1-314")],
-     facts=[{"k": "Part", "v": "LINOS F-Theta-Ronar, f = 254 mm (L4)", "tag": "source"}])
+     facts=[{"k": "Part", "v": "LINOS F-Theta-Ronar, f = 254 mm, used, bought Dec 18 (L4)", "tag": "source"},
+            {"k": "Arrives", "v": "Dec 22-28; return window Jan 21-27", "tag": "source"}],
+     gap="Check on arrival (Dec 22-28): the lens's thread (M85 × 1 in review §9's table) and both faces"))
 
 beat("Collimator strain relief",
      "A boot on the collimator relieves strain on the fiber.",
@@ -1209,10 +1283,12 @@ title("S2: the box around the beam",
       "A stainless box, a window, a beam tube and a water-cooled dump",
       "S2 closes a stainless box around the beam, with a window in the lid, a beam tube, and a water-cooled dump "
       "for the first full-power checks.")
-glance("S2", "S2 has {n} steps and {fz} fasteners. The box is a bought stainless enclosure; cutting it is chapter "
-             "2.",
-       [{"text": "Box", "value": "Saginaw SCE-16EL1208SSLP, 304 (E1)", "tag": "source"},
+glance("S2", "S2 has {n} steps and {fz} fasteners in version 4's procedure, three of them the old EKSMA dump's, "
+             "which the Kentek doesn't use. The box is an off-the-shelf stainless enclosure, its order still "
+             "pending; cutting it is chapter 2.",
+       [{"text": "Box (order pending in bought.csv)", "value": "Saginaw SCE-16EL1208SSLP, 304 (E1)", "tag": "source"},
         {"text": "Allowance: 'box cut and fitted'", "value": "1-2 days (ft_progression.py)", "tag": "estimate"}])
+BEATS[-1]["v21"] = "changed"
 mark("S2")
 sec("S2 · the box")
 beat("The target stand comes off",
@@ -1243,10 +1319,15 @@ beat("Inner clamp ring and door label",
      "The window's inner clamp ring goes on the lid.",
      [("S2-022", "S2-023")])
 
-beat("The window stack: ring and window",
-     "The window stack is built on the table: the ring, then the 100 millimeter fused silica window in its seat.",
+ch(beat("The window stack: ring and window",
+     "The window stack is built on the table: the ring, then the 100 millimeter fused silica window in its seat. "
+     "That window isn't ordered yet. Edmund's NIR II coated one goes on the January 4 list if its ship date puts "
+     "it in hand by about January 22; if not, the other coated part, or the uncoated one for S2 and FT-0.",
      [("S2-024", "S2-026")],
-     facts=[{"k": "Window", "v": "Ø100 × 5 fused silica, NIR II coat (L8b)", "tag": "source"}])
+     facts=[{"k": "Window", "v": "Edmund #29-606, Ø100 × 5, NIR II, $905 (L8b)", "tag": "source"},
+            {"k": "Ordered", "v": "no: Jan 4, if in hand by about Jan 22 (review §2)", "tag": "gap"},
+            {"k": "Else", "v": "#29-605 ($905); #17-561 uncoated ($595)", "tag": "source"}],
+     gap="Not ordered: the window (Edmund #29-606, $905); Jan 4 if Edmund's date puts it in hand by about Jan 22"))
 
 tq_win = tq_of("S2-028")
 beat("The window stack: flange and 8 screws",
@@ -1254,9 +1335,15 @@ beat("The window stack: flange and 8 screws",
      "gaskets' squeeze sets that torque.",
      [("S2-027", "S2-028")])
 
-beat("The window stack onto the lid",
-     "The stack goes onto the lid's window bore.",
-     ["S2-029"])
+ch(beat("The window stack onto the lid",
+     "The stack goes onto the lid's window bore. Saginaw's own latch cutout stays in the door, under the gasket "
+     "face, and the stack's screw hole at 225 degrees breaks into it by 0.87 millimeters. That is a leak path "
+     "for the purge: seal it here, at assembly.",
+     ["S2-029"],
+     facts=[{"k": "Latch cutout", "v": "20.12 mm square, reaches r 58.2 under the gasket (r 47-60)", "tag": "model"},
+            {"k": "Breaks in", "v": "the M3 hole at 225°, by 0.87 mm (PR 504's box.md)", "tag": "model"}],
+     gap="Seal at assembly: the latch cutout under MK-02a's gasket face; the M3 hole at 225° breaks into it (PR 504)",
+     prs=[504]))
 
 beat("The beam tube's center section",
      "The beam tube's center section goes on between lens and window, so the beam is never in the open.",
@@ -1269,7 +1356,9 @@ beat("The cover-slide holder",
      "moved it here, after the window stack it hangs from.",
      ["S2-008", "S2-008a"],
      facts=[{"k": "Part", "v": "cover-slide holder, Ø92 opening (MK-02)", "tag": "source"},
-            {"k": "Thread left", "v": "5.4 mm in MK-02c's 6 mm taps", "tag": "model"}])
+            {"k": "Thread left", "v": "5.4 mm in MK-02c's 6 mm taps", "tag": "model"}],
+     gap="Open: a Ø94 bore at (0, −5) for the tilt now, or remake both holders later (about $80)")
+BEATS[-1]["v21"] = "changed"
 
 beat("The cover slide",
      "A 1 millimeter cover slide goes in. It is cheap, and takes the spatter instead of the window.",
@@ -1314,26 +1403,58 @@ beat("The two quarter-turn latches",
      [("S2-036", "S2-037")])
 
 sec("S2 · the dump")
-beat("Thermocouple tees and the flowmeter",
-     "The dump's water fittings come first: a thermocouple tee in each line, and a flowmeter.",
-     [("S2-038", "S2-039")],
-     facts=[{"k": "Parts", "v": "Parker 2203P-4 tees, Gems FT-110", "tag": "source"}])
+ch(still("The dump's water: from the tap, to the drain",
+         "The dump's water comes first, and it now comes from the tap, not the chiller. From the sink: a vacuum "
+         "breaker, a regulator set to 20 psi, a ball valve, then a thermocouple tee, the flowmeter, and a flow "
+         "switch set near 3 liters a minute, since the Kentek wants 2.84 liters a minute above 200 watts. The "
+         "hose goes in through one wall gland to the dump, back out through the other, past the second tee, to "
+         "the drain.",
+         "dump-hookup.png", "Drawn for v2.1 from review §5 and the Jan 4 list: v4 draws the dump on the chiller",
+         [{"k": "Kentek", "v": "≥ 2.84 L/min above 200 W; 50 psi at most", "tag": "source"},
+          {"k": "Tap line", "v": "20 psi regulator, vacuum breaker (review §5)", "tag": "source"},
+          {"k": "Drop at 2.84 L/min", "v": "0.55-0.83 bar", "tag": "model"},
+          {"k": "Water warms", "v": "about 2.0 K at 400 W", "tag": "model"},
+          {"k": "Parts", "v": "tees, FT-110, flow switch, tap kit: the Jan 4 list", "tag": "source"},
+          {"k": "Steps (v4)", "v": "S2-038 to S2-039", "tag": "model"}],
+         gap="Not in v4: the tap line and its flow switch (v4 draws the dump in the chiller's loop)",
+         ids=[("S2-038", "S2-039")], min_s=15))
 
 beat("The step-response detector",
      "The step-response detector goes on the deck, on its post.",
      [("S2-040", "S2-041")],
      facts=[{"k": "Parts", "v": "Thorlabs TR75/M post, DET10A2 (L9b)", "tag": "source"}])
 
-beat("The beam dump on the table, with its banjos",
-     f"On the table, the 1 kilowatt dump gets its banjo fittings, at an estimated {tq_of('S2-044')}, and a leak "
-     "check.",
-     [("S2-042", "S2-044")],
-     facts=[{"k": "Part", "v": "1 kW water-cooled beam dump (L9)", "tag": "source"}])
+EKS_CAP = "v4 render: the old EKSMA dump, with banjo bolts. The Kentek's 10 mm tubes push into push-to-connects"
+b = ch(beat("The Kentek dump on the table: two push-to-connects",
+     "On the table, the dump gets its fittings. It's the Kentek bought on December 18, not the EKSMA that "
+     "version 4 draws: its two 10 millimeter tubes push into push-to-connect fittings, threaded into Push-Lok "
+     "hose barbs. There are no banjo bolts, so no torque here; a leak check on the tap's 20 psi follows.",
+     [("S2-042", "S2-044")], auto=False,
+     facts=[{"k": "Part", "v": "Kentek ABD-2CNP, 1 kW, bought Dec 18 (L9)", "tag": "source"},
+            {"k": "Fittings", "v": "2 NITRA push-to-connects into Parker barbs", "tag": "source"},
+            {"k": "Water", "v": "50 psi at most; 2.84 L/min above 200 W", "tag": "source"},
+            {"k": "Tool", "v": "hand", "tag": "estimate"}],
+     visual=clip(rng("S2-042", "S2-044"), cap=EKS_CAP)))
+b["facts"][-1]["v"] = "S2-042 to S2-044 (v4: the EKSMA)"
+b.pop("prs", None)                                  # the Kentek isn't in PR 498's procedure
 
-beat("The dump onto its stand, and into the box",
-     f"The dump goes onto its stand on one M6 flat head at {tq_of('S2-045a')}, and into the box under the window.",
-     [("S2-045", "S2-046")],
-     facts=[{"k": "Part", "v": "dump stand (MK-31)", "tag": "source"}])
+b = ch(still("The dump and its lens, under the window",
+         "Under the window the dump sits low, and a small minus 12 millimeter lens spreads the beam over its "
+         "target. The lens sits about 120 millimeters above the focal plane, just under the cover-slide holder's "
+         "lip, centered within half a millimeter on the guide beam and tilted 2 degrees. The target goes 137 "
+         "millimeters or more below the lens. At 140, the spot is 26.6 millimeters and peaks at 144 watts per "
+         "square centimeter at 400 watts, under the Kentek's 150. Neither the stand nor the lens holder is drawn "
+         "yet, and the lens is needed only if S2 parks the beam, which is decided by December 30.",
+         "dump-stack.png", "Drawn for v2.1 from shop/duck/out/dump_lens.txt: the stand and lens holder aren't drawn",
+         [{"k": "Lens", "v": "Edmund #21-027, −12 mm, $145 (Jan 4 list)", "tag": "source"},
+          {"k": "Lens height", "v": "h ≈ 120 mm: the holder's lip is at z 125.5", "tag": "model"},
+          {"k": "Target", "v": "137 mm or more below the lens; 140 drawn", "tag": "model"},
+          {"k": "Spot at 400 W", "v": "26.6 mm, 144 W/cm² (Kentek: under 150)", "tag": "model"},
+          {"k": "Centering", "v": "±0.5 mm on the guide beam: 0.09 W on the rim", "tag": "model"},
+          {"k": "Steps (v4)", "v": "S2-045 to S2-046 (v4: the EKSMA on one M6)", "tag": "model"}],
+         gap="Not drawn: the Kentek's stand (MK-31) and the lens holder; the lens only if S2 parks the beam (Dec 30)",
+         ids=[("S2-045", "S2-046")], min_s=20))
+b.pop("prs", None)
 
 beat("The lid's interlock switch and key",
      "A safety switch goes on the box for the lid, with its key on the door. Chapter 4 wires it into the safety "
@@ -1346,11 +1467,18 @@ beat("The beam tube's interlock switch",
      ["S2-049"],
      facts=[{"k": "Part", "v": "Omron D4NS-2CF tongue switch (S5)", "tag": "source"}])
 
-beat("The dump's water lines and banjo bolts",
-     "The dump's water lines go through the right-wall glands, and their banjo bolts are made up with a crowfoot "
-     "on the torque wrench, since a straight key can't reach.",
-     [("S2-070", "S2-071")],
-     facts=[{"k": "Tool", "v": "13 mm crowfoot on TW-1", "tag": "source"}])
+b = ch(beat("The dump's water lines through the wall glands",
+     "The dump's water lines go through the two right-wall glands. Each gland grips 13 to 18 millimeters, so it "
+     "takes the 3/8 inch Push-Lok hose, 15.9 millimeters across, not the Kentek's 10 millimeter tube: the "
+     "push-to-connect joint sits inside the box. No banjo bolts and no crowfoot now; the tubes push in by hand.",
+     [("S2-070", "S2-071")], auto=False,
+     facts=[{"k": "Glands", "v": "2 × M25 × 1.5 IP68, grip 13-18 mm (E8)", "tag": "source"},
+            {"k": "Through them", "v": "3/8 in. Push-Lok hose, Ø15.9 (parts.csv E8)", "tag": "source"},
+            {"k": "Kentek's tube", "v": "Ø10: its push-to-connect sits inside the box", "tag": "model"},
+            {"k": "Tool", "v": "hand", "tag": "estimate"}],
+     visual=clip(rng("S2-070", "S2-071"), cap=EKS_CAP)))
+b["facts"][-1]["v"] = "S2-070 to S2-071 (v4: banjo bolts)"
+b.pop("prs", None)
 
 beat("The deck clamp cups",
      "Two clamp cups go over the front studs, each on a 3/8 inch nut.",
@@ -1365,22 +1493,28 @@ beat("The deck plate into the box",
 kit("S2",
     "S2 drives {n} fasteners in {kinds} kinds. The window's flat heads, the latches and the hinge screws now have "
     "their real types.",
-    "Lay out 4, 3 and 2 millimeter keys, a T25 bit, a 13 millimeter crowfoot, a 9/16 inch socket and the torque "
-    "screwdrivers.")
+    "Lay out 4, 3 and 2 millimeter keys, a T25 bit, a 9/16 inch socket and the torque screwdrivers. The old "
+    "dump's 13 millimeter crowfoot is gone with its banjo bolts.")
+for b in BEATS:
+    if b["heading"] in ("S2: every fastener, and its torque", "S2: the tools to lay out first"):
+        b["v21"] = "changed"
 seals("S2",
       "S2 makes the box a closed volume. Here are its seals in order. The leak check at FT-0's hold point, in "
       "chapter 6, finds any that is not seated.",
       [{"text": "Dump water-line glands, 2 × M25 IP68, right wall", "value": "S2-015", "tag": "model"},
        {"text": "Poured-in-place door gasket (comes with the box)", "value": "S2-021", "tag": "model"},
        {"text": f"Window stack: Ø100 window, 8 × M3 × 20 at {tq_win}", "value": "S2-024", "tag": "model"},
+       {"text": "Latch cutout under the gasket: seal the M3 at 225°", "value": "S2-029", "tag": "gap"},
        {"text": f"Box mounting screws, M6, bonded washers, {tq_box}", "value": "S2-009", "tag": "model"},
-       {"text": "Thermocouple tees on the dump's water barbs", "value": "S2-038", "tag": "model"},
-       {"text": f"Dump banjo bolts, M8, {tq_of('S2-044')} then a leak check", "value": "S2-044", "tag": "estimate"},
-       {"text": "Water-line banjo bolts, 2 more", "value": "S2-071", "tag": "model"}],
-      prs=[498])
+       {"text": "Thermocouple tees on the dump's water lines", "value": "S2-038", "tag": "model"},
+       {"text": "Kentek's 10 mm tubes into 2 push-to-connects", "value": "S2-044", "tag": "source"},
+       {"text": "Push-Lok hose on the barbs; 20 psi from the tap", "value": "S2-070", "tag": "source"}],
+      prs=[498, 504])
+BEATS[-1]["v21"] = "changed"
 time_table("S2",
            "S2 adds up to about {t} of hands-on time; the schedule allows 1 to 2 days.",
            "1-2 days")
+BEATS[-1]["v21"] = "changed"
 
 handoff("S2", "Chapter 4 picks up {n} of S2's steps: the interlocks, the safety relay, the thermocouples and "
               "their cables.")
@@ -1404,26 +1538,37 @@ glance("FT-0", "Most of FT-0's {n} steps are wiring and gas, which chapter 4 sho
        [{"text": "Allowance: 'FT-0 assembled in the box'", "value": "1-2 days (ft_progression.py)", "tag": "estimate"}])
 mark("FT-0")
 sec("FT-0 · out with the dump")
-beat("The dump's water lines, banjos and dump come out",
-     "First the dump and its water lines come out.",
-     [("FT-0-001", "FT-0-003")])
+b = ch(beat("The dump and its water lines come out",
+     "First the dump and its water lines come out. The Kentek's tubes pull out of their push-to-connects by "
+     "hand, where version 4 undoes banjo bolts with a wrench.",
+     [("FT-0-001", "FT-0-003")], auto=False,
+     facts=[{"k": "Part", "v": "Kentek ABD-2CNP, with its lens if S2 used one", "tag": "source"},
+            {"k": "Tool", "v": "hand: press the collet, pull the tube", "tag": "estimate"}],
+     visual=clip(rng("FT-0-001", "FT-0-003"),
+                 cap="v4 render: the old EKSMA's banjo bolts. The Kentek's tubes pull out of push-to-connects")))
+b["facts"][-1]["v"] = "FT-0-001 to FT-0-003 (v4: the EKSMA)"
 
-beat("The detector, glands, stand and fittings come out",
-     "Then the detector, the glands, the stand and the fittings.",
-     [("FT-0-004", "FT-0-009")])
+ch(beat("The detector, glands, stand and fittings come out",
+     "Then the detector, the hoses from the glands, the stand and the fittings. The tap line's tees and "
+     "flowmeter come off with them.",
+     [("FT-0-004", "FT-0-009")],
+     visual=clip(rng("FT-0-004", "FT-0-009"), cap="v4 render: the old EKSMA's stand; the Kentek's isn't drawn")))
 
 sec("FT-0 · the shallow Ø40 module")
-still("The shallow Ø40 is the first of three modules",
+PS_GAP = "Not drawn: port plate S, due Dec 28; made Jan 6-8 in 117 EB, else Xometry \"Fastest\" (about $320)"
+ch(still("The shallow Ø40 is the first of three modules",
       "The shallow module is unchanged: a well block with a 40 millimeter bore, and a heated plate stack on a "
       f"hollow rod. What changed is under it: the rod passes the {PORT['port_d']:.0f} millimeter port, and the "
-      "gland plate becomes port plate S, which seals the port from below.",
-      "shallow-d40.png", "Current model: the shallow Ø40's parts as ft_model.py draws them",
+      "rod gland plate, MK-07, is skipped. Port plate S replaces it and seals the port from below. It is drawn "
+      "by December 28, and made in BYU's shop January 6 to 8.",
+      "shallow-d40.png", "Current model: the shallow Ø40's parts as ft_model.py draws them; MK-07 is skipped",
       [{"k": "Bore", "v": SWAP["bore"][0], "tag": "source"},
        {"k": "Stroke", "v": SWAP["stroke"][0], "tag": "source"},
        {"k": "Builds", "v": SWAP["what it builds"][0], "tag": "source"},
-       {"k": "Seal", "v": SWAP["seal at the box floor"][0][:60], "tag": "source"},
-       {"k": "Cost now", "v": PIECE["Ø40 shallow (in PR 557)"][1], "tag": "source"}],
-      prs=[562])
+       {"k": "Seal", "v": SWAP["seal at the box floor"][0].replace(" (MK-07 redrawn)", "")[:60], "tag": "source"},
+       {"k": "Bought Dec 18", "v": "MK-03, MK-04, 10 MK-05; not MK-07", "tag": "source"},
+       {"k": "Port plate S", "v": "drawn by Dec 28; 117 EB Jan 6-8, about 6 h", "tag": "model"}],
+      gap=PS_GAP, prs=[562]))
 
 beat("Heater and thermocouple leads, ready",
      "The heater and thermocouple leads are prepared first.",
@@ -1447,24 +1592,46 @@ beat("Heater plate, two heaters, thermocouple",
      "thermocouple go in.",
      [("FT-0-030", "FT-0-032")],
      facts=[{"k": "Heaters", "v": "2 × Ø6 × 20 mm, 24 V, 50 W (H1)", "tag": "source"},
-            {"k": "Part", "v": "heater plate Ø39.8 × 24 (MK-04)", "tag": "source"}],
+            {"k": "Part", "v": "heater plate Ø39.8 × 24 (MK-04)", "tag": "source"},
+            {"k": "When it lands", "v": "MK-04 in MK-03: 0.20-0.25 mm play (§3)", "tag": "model"}],
      gap="Flag (PR 498): MK-04's hole D must be tapped to the socket, or no set screw reaches the rod")
+BEATS[-1]["v21"] = "changed"
+
+ch(still("If the discs come plain: countersink 30 holes",
+         "The ten substrate discs were bought on December 18, and Xometry makes a part from its model unless a "
+         "note says otherwise. The model's disc is 39.60 across, with three plain 2.4 millimeter holes and no "
+         "countersinks. Either diameter fits the bore. But plain holes leave the M2 flat heads about 1.2 "
+         "millimeters proud, so countersink all 30 holes on the drill press first, about an hour.",
+         "mk05-discs.png", "Drawn for v2.1 from review §3: the drawing against the model Xometry makes from",
+         [{"k": "As drawn", "v": "Ø39.80, countersunk Ø4.4, blasted top", "tag": "source"},
+          {"k": "As modeled", "v": "39.60 across; 3 plain Ø2.4 holes", "tag": "model"},
+          {"k": "Play in MK-03", "v": "0.200-0.250 mm drawn, 0.387-0.438 mm modeled", "tag": "model"},
+          {"k": "Plain holes", "v": "M2 flat heads about 1.2 mm proud", "tag": "model"},
+          {"k": "Countersink", "v": "30 holes, about 1 h on the drill press", "tag": "estimate"},
+          {"k": "Blasting", "v": "no blast cabinet on any list", "tag": "gap"}],
+         gap="If they come plain: countersink all 30 holes (about 1 h) before the substrate goes on",
+         min_s=14), "new")
 
 tq_sub = tq_of("FT-0-033a")
-beat("The substrate disc",
-     f"The substrate disc goes on three M2 flat heads, set cold to just {tq_sub}, and not re-torqued hot.",
+ch(beat("The substrate disc",
+     f"The substrate disc goes on three M2 flat heads, set cold to just {tq_sub}, and not re-torqued hot. Its "
+     "top face is likely machined, not bead-blasted: no blast cabinet is on any list, and that matters for the "
+     "first 50 watt shot.",
      [("FT-0-033", "FT-0-033a")],
-     facts=[{"k": "Part", "v": "substrate disc Ø39.8 × 6 (MK-05)", "tag": "source"}])
+     facts=[{"k": "Part", "v": "substrate disc Ø39.8 × 6 (MK-05)", "tag": "source"}],
+     gap="Not on any list: a blast cabinet. The discs likely come machined; the 50 W first shot wants a blasted top"))
 
 beat("The rope wiper and the overflow cup",
      "A fiberglass rope wiper seals the plate's edge, and the overflow cup catches what the blade pushes past. "
-     "Port plate S needs a boss up to the cup's floor, or the cup loses half its footing.",
+     "Port plate S needs a boss up to the cup's floor, or the cup loses half its footing. Port plate S isn't "
+     "drawn yet, so neither is its boss.",
      [("FT-0-034", "FT-0-035")],
      facts=[{"k": "Seal", "v": "fiberglass rope, 3 mm (H4)", "tag": "source"},
             {"k": "Part", "v": "overflow cup (MK-16)", "tag": "source"},
             {"k": "Cup floor left", "v": f"{PORT['overflow_cup_floor_left_mm2']:.0f} of "
                                          f"{PORT['overflow_cup_footprint_mm2']:.0f} mm² without the boss",
-             "tag": "model"}], prs=[562])
+             "tag": "model"}], gap="Not drawn: port plate S and its boss (by Dec 28, PR 562)", prs=[562])
+BEATS[-1]["v21"] = "changed"
 
 beat("The module onto the deck",
      "The module goes onto the deck, over the port.",
@@ -1490,13 +1657,20 @@ beat("The piston rod and its potted plug",
      [("FT-0-042", "FT-0-043")],
      facts=[{"k": "Part", "v": "piston rod (MK-06)", "tag": "source"}])
 
-beat("The rod's seal under the port",
-     "The rod's seal goes on under the box: two O-rings, and four M5 screws on bonded seals. Version 4 draws the "
-     "old gland plate; the module plan redraws it as port plate S, which isn't drawn yet.",
-     [("FT-0-044", "FT-0-048")],
-     facts=[{"k": "Seals", "v": "2 × AS568-112 rod O-rings, bonded seals", "tag": "source"},
-            {"k": "Part", "v": "port plate S: MK-07 redrawn Ø100", "tag": "source"}],
-     gap="Not drawn yet: port plate S (MK-07 redrawn as a Ø100 flange with a boss, PR 562)", prs=[562])
+b = ch(beat("The rod's seal under the port: port plate S",
+     "The rod's seal goes on under the box. Version 4 draws the old gland plate, MK-07, which was skipped: as "
+     "drawn it can't seal the 57 millimeter port. Port plate S replaces it, a 100 millimeter flange with a face "
+     "O-ring and two rod-seal grooves. It is drawn by December 28 and made in BYU's shop January 6 to 8, about "
+     "6 hours; if not, Xometry's US-made fastest tier, about $320.",
+     [("FT-0-044", "FT-0-048")], auto=False,
+     facts=[{"k": "Seals", "v": "2 × AS568-112 rod seals, a face O-ring", "tag": "source"},
+            {"k": "Part", "v": "Ø100 flange, boss, 2 dowels, 4 × M5 (§4)", "tag": "source"},
+            {"k": "Made", "v": "117 EB, Jan 6-8, about 6 h (3-13)", "tag": "model"},
+            {"k": "Fallback", "v": "Xometry US-made \"Fastest\", about $320", "tag": "estimate"}],
+     visual=clip(rng("FT-0-044", "FT-0-048"), cap="v4 render: MK-07 as drawn (skipped; port plate S replaces it)"),
+     gap=PS_GAP, prs=[562]))
+b["facts"][-1]["v"] = "FT-0-044 to FT-0-048 (v4: MK-07)"
+b["prs"] = [562]
 
 beat("Lead terminal bracket and block",
      "The lead terminal bracket goes on after the gland plate, on two M3 screws, with its terminal block.",
@@ -1566,23 +1740,28 @@ BEATS[-1]["gap"] = "Not settled: whether the lid's camera port and the light por
 # --- FT-0 summed up
 kit("FT-0",
     "FT-0 drives {n} small fasteners here, in {kinds} kinds, on the smallest torque screwdrivers.",
-    "Its tools: the two smallest torque screwdrivers, small hex keys, and a 13 millimeter wrench for the dump's "
-    "banjo bolts.")
+    "Its tools: the two smallest torque screwdrivers and small hex keys. The Kentek's tubes come out by hand, so "
+    "the old dump's 13 millimeter wrench isn't needed.")
+for b in BEATS:
+    if b["heading"] in ("FT-0: the tools to lay out first",):
+        b["v21"] = "changed"
 seals("FT-0",
       "FT-0 adds the seals around the powder bed: the potted plug, the rod seal, the wall glands and the feed "
       "bulkhead.",
       [{"text": "Potted lead plug, vacuum epoxy", "value": "FT-0-043", "tag": "model"},
-       {"text": "Rod seal: 2 O-rings, 4 × M5 on bonded seals", "value": "FT-0-044", "tag": "model"},
+       {"text": "Rod seals: 2 × AS568-112, in port plate S", "value": "not drawn", "tag": "gap"},
        {"text": "Port plate S's face O-ring on the Ø57 port", "value": "not drawn", "tag": "gap"},
        {"text": "Blanking plugs in the dump's water-line glands", "value": "FT-0-050", "tag": "model"},
        {"text": "IP68 cable glands: M16 spare, M20 for the leads", "value": "FT-0-051", "tag": "model"},
        {"text": "Argon feed bulkhead union, 3/8 in., left wall", "value": "FT-0-054", "tag": "model"},
        {"text": "Exhaust bulkheads, diffuser, door vent, probe", "value": "ch. 4", "tag": "model"}],
       prs=[562])
+BEATS[-1]["v21"] = "changed"
 time_table("FT-0",
            "FT-0's mechanical steps add up to about {t}; the schedule's 1 to 2 days include chapter 4's wiring "
            "and gas.",
            "1-2 days")
+BEATS[-1]["v21"] = "changed"
 
 handoff("FT-0", "Chapter 4 picks up {n} of FT-0's steps, by far the most: the I/O, the gas panel, the exhaust and "
                 "its filter, and the instruments.")
@@ -1958,16 +2137,23 @@ card_list("What the fastener schedule settled",
            {"text": "Render gate", "value": GATE["gate"], "tag": "model"}],
           min_s=12, prs=[498])
 
+# v2.1: later.csv as it stands at BASE21 (after the Dec 18 buys): the RTC4 card (L5b) joins; the chiller row (L10w)
+# is chapter 5's and was rewritten for loop R, so it leaves this table
+LATER21 = {r["key"]: r for r in csv.DictReader(open(es.base_file(str(FT / "budget-35k/out/later.csv")),
+                                                    encoding="utf-8"))}
 later_rows = []
-for k in ("MON4", "MON1", "MON2", "MK-19", "MON5", "B0176", "B0227", "C1", "P1", "L10w"):
-    r = LATER.get(k)
+for k in ("MON4", "MON1", "MON2", "MK-19", "MON5", "B0176", "B0227", "L5b", "C1", "P1"):
+    r = LATER21.get(k)
     if r:
         later_rows.append([k, r["gives_up"][:52], money(float(r["cost_before"])), r["when"][:34]])
 card_table("What waits: not fitted now",
-           "Here is what waits, with its cost later: mostly the in-situ monitoring, after the first coupons. The "
-           "Zaber stages return only as upgrades, and the PC only if the scan controller misses its bench gate.",
-           "budget-35k/out/later.csv (the rows chapter 3 touches)", ["Row", "What it gives up", "Later", "When"],
+           "Here is what waits, with its cost later: mostly the in-situ monitoring, after the first coupons. Two "
+           "piston upgrades wait too, and the RTC4 card and a PC come only if the scan controller board misses its "
+           "bench gate on January 12.",
+           "budget-35k/out/later.csv at v2.1's pin (the rows chapter 3 touches)",
+           ["Row", "What it gives up", "Later", "When"],
            later_rows, tags=["source"] * len(later_rows), min_s=14)
+BEATS[-1]["v21"] = "changed"
 
 card_list("Gaps this chapter showed",
           "Still open: the screw drive's, port plates' and scan box's screws have no torques yet. Port plate S, "
@@ -1980,10 +2166,28 @@ card_list("Gaps this chapter showed",
            {"text": "Drive kit flipped; switches, scale, tube guard", "value": "not drawn", "tag": "gap"},
            {"text": "Camera and light port holes: cut now, blanked?", "value": "open", "tag": "gap"},
            {"text": "B9's 15 M6 taps; MK-04 D tapped to the socket", "value": "drawing flags", "tag": "gap"},
-           {"text": "hurrySCAN far-face holes (MK-09f)", "value": "estimated", "tag": "gap"},
+           {"text": "hurrySCAN far-face holes (MK-09f)", "value": "measure Dec 22-26", "tag": "gap"},
            {"text": "Fan bracket's rivet nuts", "value": "proposed", "tag": "gap"},
            {"text": "Hand-ops check on FT-1", "value": "not run", "tag": "gap"}],
           min_s=14, prs=[498, 562])
+BEATS[-1]["v21"] = "changed"
+
+ch(card_list("Gaps v2.1 added",
+             "Version 2.1 adds these. The Kentek's stand and the dump lens's holder aren't drawn, and whether S2 "
+             "parks the beam on a lens or circles it is decided by December 30. The head tilt's mount isn't drawn, "
+             "nor is port plate S. The window isn't ordered. The latch cutout needs sealing at assembly. The discs "
+             "may come plain, with no blast cabinet. And the used head and lens get measured when they land.",
+             "Open since the Dec 18 buys and the Dec 19 review",
+             [{"text": "Kentek's stand (MK-31) and the lens holder", "value": "not drawn", "tag": "gap"},
+              {"text": "S2: parked beam on a lens, or circling", "value": "decide Dec 30", "tag": "gap"},
+              {"text": "Head tilt's mount, 1.5° about the bed", "value": "not drawn", "tag": "gap"},
+              {"text": "Port plate S, the Ø100 flange", "value": "by Dec 28", "tag": "gap"},
+              {"text": "Window, Edmund #29-606", "value": "not ordered", "tag": "gap"},
+              {"text": "Latch cutout under the gasket (M3 at 225°)", "value": "seal at assembly", "tag": "gap"},
+              {"text": "MK-05: plain holes, machined top, no blasting", "value": "check on arrival", "tag": "gap"},
+              {"text": "Used head: far-face holes, thread, push-ins", "value": "Dec 22-26", "tag": "gap"},
+              {"text": "Used lens: thread and faces", "value": "Dec 22-28", "tag": "gap"}],
+             min_s=16, prs=[504, 562]), "new")
 
 title("Next: chapter 4, wiring and gas",
       "The cabinet, the scan controller and the piston board, the interlocks, the sensors, the gas panel",

@@ -396,7 +396,7 @@ STILLS.update({
         cache="tall", stamp="ft_model.py FT-1, Ø40 bed (the 'old' parts in PR 562's model) (model)",
         roi=((-200, -150, -200), (200, 250, 60)),
         title="Shallow Ø40 module: the FT-0 cassette, on the drive",
-        sub="MK-03 well, Ø39.8 plate stack, rod, MK-07 under the port (port plate S redraws it Ø100)",
+        sub="MK-03 well, Ø39.8 plate stack, rod; MK-07 skipped: port plate S (not drawn) replaces it",
         roles=[("hide", LIDSTUFF),
                ("active", AND(OLD, has("Well block, Ø40.00", "Heater plate Ø39.8", "Substrate disc Ø39.8"))),
                ("fix", AND(OLD, has("Well-block heaters", "Plate heaters, 2", "Fibreglass rope wiper",
@@ -410,7 +410,7 @@ STILLS.update({
         calls=[("well block, Ø40.00 bore (MK-03)", has("Well block, Ø40.00"), (1000, 260)),
                ("heater plate + substrate, Ø39.8", has("Heater plate Ø39.8"), (290, 240)),
                ("rod (MK-06)", has("Piston rod"), (300, 680)),
-               ("rod gland (MK-07)", has("Rod gland plate"), (1000, 680))]),
+               ("MK-07 as v4 draws it (skipped)", has("Rod gland plate"), (1000, 680))]),
     "t3-module.png": dict(
         cache="t3", stamp=T3S, roi=((-260, -150, -200), (220, 250, 60)),
         title="T3 module: Xometry's block and the platen",
