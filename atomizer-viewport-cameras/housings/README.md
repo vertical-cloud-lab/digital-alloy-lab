@@ -147,8 +147,9 @@ center 1056.4 high, was 1060). The lid window's height off the floor is still th
   off more than that), and the lid window's height. The 2.8 in display's outline is assumed (62 × 86 × 8), and the
   Elecrow's depth (15).
 - **Not modeled:** cables, screws, inserts, the ball plunger and the T-nuts; the Pi 5's connectors are simplified.
-- **The magnets' hold** depends on the nut: stainless steel often holds a magnet only weakly. Gage says one holds on
-  the nut and on the door; if the nut's hold is weak, the back wall can carry the magnets out at the door instead.
+- **The magnets' hold** depends on the nut: stainless steel often holds a magnet only weakly. Gage says the magnets
+  can go on the nut or on the door the window looks through. They are on the nut here; if it holds weakly, the back
+  wall can carry them out to the door instead.
 - **Onshape:** this repo has no Onshape API key, so the October Onshape document (byu-vcl #198) is unchanged. The STEP
   files import into it.
 
