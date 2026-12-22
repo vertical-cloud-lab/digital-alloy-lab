@@ -119,6 +119,11 @@ ssh "$P" "sudo -S -k -p '' bash /tmp/vpv/kiosk.sh install --mode 800x480 --camer
 
 `journalctl -u viewport-viewer` shows the viewer's log (screen size, cameras, frame rate once a minute).
 
+**At boot, the service ends the boot splash itself** (`plymouth quit`), as display managers do, rather than
+waiting for it to end. With lightdm still enabled, lightdm's own `Conflicts=plymouth-quit.service` can keep the
+usual end-of-boot `plymouth-quit` from running, so a service that waits would wait forever. The copy installed on
+the front Pi on 22 December still waits; this was found after its reboot, and is untested on a Pi.
+
 **Before installing, `kiosk.sh` checks the network.** With nobody logged in, a network connection that is set to
 one user only, or keeps its Wi-Fi password in a user's keyring, never comes up. `kiosk.sh` refuses to install
 then, and says how to make the connection system-wide. The check was added after the front Pi failed to come
@@ -172,8 +177,10 @@ file manager (16 MB). Without the desktop, Raspberry Pi Connect can still give a
 **To get the Pi back** (someone at the Pi):
 
 1. **Look at the panel first.** The HQ camera's live picture on the left half and a red "no camera 'imx708'
-   found" on the right means the service is fine and only the network is missing. A boot screen, console text
-   or a black panel means the boot stopped somewhere.
+   found" on the right means the service is fine and only the network is missing. The Raspberry Pi boot splash
+   means the service was waiting for the splash to end, which never happens with lightdm still enabled; the
+   copy on the Pi has that bug, and `kiosk.sh` here now ends the splash itself. Console text or a black panel
+   means the boot stopped somewhere else.
 2. **Plug in Ethernet**, if there's a port nearby. If the problem is a Wi-Fi connection that waits for a login,
    a wired connection should come up without one, and the Pi rejoins the tailnet.
 3. **Or switch the service off from the SD card.** Power the Pi off, put the card in any computer, and on its

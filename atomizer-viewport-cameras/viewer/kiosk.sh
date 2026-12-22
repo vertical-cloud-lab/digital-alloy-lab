@@ -122,7 +122,10 @@ Documentation=https://github.com/vertical-cloud-lab/digital-alloy-lab/tree/main/
 # Takes over tty1 and the display at boot instead of tty1's login prompt and the desktop. Undo with
 # "sudo viewport-kiosk desktop" (desktop at every boot) or "sudo viewport-kiosk uninstall".
 Conflicts=getty@tty1.service display-manager.service
-After=getty@tty1.service display-manager.service systemd-user-sessions.service plymouth-quit-wait.service plymouth-quit.service
+# Not After=plymouth-quit-wait: at boot, lightdm's Conflicts=plymouth-quit.service can drop plymouth-quit from
+# the boot even though lightdm itself is dropped, and then the splash never ends. So end it here, as display
+# managers do.
+After=getty@tty1.service display-manager.service systemd-user-sessions.service plymouth-start.service
 StartLimitIntervalSec=0
 
 [Service]
@@ -133,7 +136,8 @@ RuntimeDirectoryMode=0700
 Environment=QT_QPA_PLATFORM=eglfs QT_QPA_EGLFS_INTEGRATION=eglfs_kms QT_QPA_EGLFS_KMS_CONFIG=$ETC/kms.json
 Environment=QT_QPA_EGLFS_DISABLE_INPUT=1 HOME=%t/$NAME XDG_RUNTIME_DIR=%t/$NAME XDG_CACHE_HOME=%t/$NAME
 # tty1 as stdin, brought to the front: Qt mutes its keyboard, so Ctrl+Alt+F2-F6 and Ctrl+Alt+Del do nothing while
-# the viewer runs. ("+": chvt needs root; the viewer itself doesn't get it.)
+# the viewer runs. ("+": plymouth and chvt need root; the viewer itself doesn't get it.)
+ExecStartPre=-+/usr/bin/plymouth quit
 ExecStartPre=+/usr/bin/chvt 1
 ExecStart=/usr/bin/python3 -u $LIB/viewer.py$EXEC
 TTYPath=/dev/tty1
