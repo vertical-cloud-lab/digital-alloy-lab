@@ -500,8 +500,7 @@ def plot(path, outline, pads, pastes, cpl, placed, own, old, summary):
 
     base(a2)
     for ref, g in placed:
-        if ref in zoom_refs:
-            poly(a2, g, color=BLUE, alpha=0.75, lw=0)
+        poly(a2, g, color=BLUE, alpha=0.75, lw=0)
     zk = [k for ref in zoom_refs for k in own.get(ref, [])]
     zx0, zy0, zx1, zy1 = unary_union([pads[k]["geom"] for k in zk]).bounds
     for r in cpl:
