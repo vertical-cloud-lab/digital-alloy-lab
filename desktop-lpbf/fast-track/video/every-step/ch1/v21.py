@@ -747,11 +747,12 @@ def edits(c: dict) -> dict:
     E["1.0107"] = ("The PC fallback and the card's price", dict(
         heading="The fallback: an RTC4 and a PC, if needed",
         say="The R T C four card and the Windows P C both wait on the scan controller board's January 12 bench "
-            "gate. The gate's pass mark: the board moves the spot about 2.7 millimeters each way on command, reads "
-            "the head's status bits, and its frames decode cleanly on a logic analyzer against the firmware's "
-            "reference, with its watchdog tests passed. If the board misses, buy a used card, about $340 to $400, "
-            "and use C A E D M's P C or a $415 OptiPlex.",
-        facts=[F("Bench gate", "Tue Jan 12", "source"), F("Pass mark", "PR 556 PROTOCOL.md section 6", "source"),
+            "gate. With no card to copy, its pass mark is this: the board's frames decode cleanly with sigrok's X Y "
+            "two one hundred decoder on a logic analyzer, a command of plus or minus 1,000 moves the spot about 2.7 "
+            "millimeters, it reads the head's status bits, it traces the calibration grid with the guide beam, and "
+            "it drops the gate on all three watchdog tests. If it misses, buy a used card, about $340 to $400, and "
+            "use C A E D M's P C or a $415 OptiPlex.",
+        facts=[F("Bench gate", "Tue Jan 12", "source"), F("Pass mark", "PR 556's checks, less the RTC4 copy", "source"),
                F("Card", "$340-400, used", "source"), F("OptiPlex", "$414.99", "source"), F("CAEDM's PC", "$0", "source")]))
     E["1.0108"] = ("Open items against the headroom", dict(
         say="Several open items each cost more than what is left. After the December 18 orders the headroom is "
