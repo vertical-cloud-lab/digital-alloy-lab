@@ -1,22 +1,229 @@
 {
-  "source": "Gage Erickson's photos on issue #147, 2026-12-21 (https://github.com/user-attachments/files/36682523/rePowder_Viewport_Photos_PDF.zip)",
-  "units": "mm",
-  "note": "typed = value Gage typed in the issue comment; caliper = read off the caliper display in the photo. october_model = PR #189's estimate from video frames; code = PR #189 measuring-guide code.",
-  "readings": [
-    {"photo": "IMG_0809", "what": "LED ring, across (tape)", "value": 170, "how": "typed", "october_model": 162, "code": "F1"},
-    {"photo": "IMG_0810", "what": "LED ring, side length of the 12-gon", "value": 45, "how": "typed", "derived": {"across_flats": 167.9, "across_corners": 173.9}, "code": "F1"},
-    {"photo": "IMG_0811", "what": "switch pod footprint, along the ring edge x out from it", "value": [85, 30], "how": "typed", "october_model": [90, 45, 55], "code": "F2"},
-    {"photo": "IMG_0812", "what": "hole through the LED ring", "value": 65, "how": "typed", "october_model": 75, "code": "F8"},
-    {"photo": "IMG_0821", "what": "switch pod position seen from the front", "value": "3 o'clock, cable gland at its bottom", "october_model": "6 o'clock", "code": "F3"},
-    {"photo": "IMG_0813", "what": "front port nut outside diameter", "value": 148.10, "how": "caliper", "october_model": 95, "code": "F12", "standard": "DIN 11851 DN100 slotted round nut, Rd 130 x 1/4"},
-    {"photo": "IMG_0814", "what": "front port clear glass diameter", "value": 99, "how": "caliper", "october_model": 63, "code": "F10"},
-    {"photo": "IMG_0815", "what": "front port nut, second diameter (front face?)", "value": 138, "how": "caliper", "uncertain": "what was measured"},
-    {"photo": "IMG_0818", "what": "door window nut outside diameter", "value": 78, "how": "caliper", "october_model": 65, "code": "L1", "standard": "DIN 11851 DN40 slotted round nut, Rd 65 x 1/6"},
-    {"photo": "IMG_0816", "what": "door window clear opening, inside the PTFE ring", "value": 36.93, "how": "caliper", "october_model": 45, "code": "L4"},
-    {"photo": "IMG_0819", "what": "door window nut, wrench slot width", "value": 9.39, "how": "caliper", "uncertain": "read as the slot width from the jaw position"},
-    {"photo": "IMG_0817", "what": "door window nut, another reading", "value": null, "how": "caliper", "uncertain": "display unreadable in the glare"},
-    {"photo": "IMG_0820", "what": "door window fitting type", "value": "DIN 11851 sight glass: slotted round nut, white PTFE ring, blue seal; the ultrasonic stack's flange sits right below", "code": "L3"}
-  ],
-  "still_needed_first": ["A ring depth (F11)", "C pod depth and setback (F2, F3)", "D room above the ring (F6)", "M magnet test beside the door window", "H arm base location, magnet test, height (M3, M4)"],
-  "helpful": ["B ring face to glass (F9)", "E port tilt (F14)", "F door nut protrusion (L2)", "G nut to stack flange, door-open gap to cabinet (L7, L8)", "J, K lid window size, slope, center height (T1, T2, T7, T8)"]
+ "source": "Gage Erickson's photos on issue #147, 2026-12-21 (https://github.com/user-attachments/files/36682523/rePowder_Viewport_Photos_PDF.zip)",
+ "units": "mm",
+ "note": "typed = value Gage typed in the issue comment; caliper = read off the caliper display in the photo. october_model = PR #189's estimate from video frames; code = PR #189 measuring-guide code.",
+ "readings": [
+  {
+   "photo": "IMG_0809",
+   "what": "LED ring, across (tape)",
+   "value": 170,
+   "how": "typed",
+   "october_model": 162,
+   "code": "F1"
+  },
+  {
+   "photo": "IMG_0810",
+   "what": "LED ring, side length of the 12-gon",
+   "value": 45,
+   "how": "typed",
+   "derived": {
+    "across_flats": 167.9,
+    "across_corners": 173.9
+   },
+   "code": "F1"
+  },
+  {
+   "photo": "IMG_0811",
+   "what": "switch pod footprint, along the ring edge x out from it",
+   "value": [
+    85,
+    30
+   ],
+   "how": "typed",
+   "october_model": [
+    90,
+    45,
+    55
+   ],
+   "code": "F2"
+  },
+  {
+   "photo": "IMG_0812",
+   "what": "hole through the LED ring",
+   "value": 65,
+   "how": "typed",
+   "october_model": 75,
+   "code": "F8"
+  },
+  {
+   "photo": "IMG_0821",
+   "what": "switch pod position seen from the front",
+   "value": "3 o'clock, cable gland at its bottom",
+   "october_model": "6 o'clock",
+   "code": "F3"
+  },
+  {
+   "photo": "IMG_0813",
+   "what": "front port nut outside diameter",
+   "value": 148.1,
+   "how": "caliper",
+   "october_model": 95,
+   "code": "F12",
+   "standard": "DIN 11851 DN100 slotted round nut, Rd 130 x 1/4"
+  },
+  {
+   "photo": "IMG_0814",
+   "what": "front port clear glass diameter",
+   "value": 99,
+   "how": "caliper",
+   "october_model": 63,
+   "code": "F10"
+  },
+  {
+   "photo": "IMG_0815",
+   "what": "front port nut, second diameter (front face?)",
+   "value": 138,
+   "how": "caliper",
+   "uncertain": "what was measured"
+  },
+  {
+   "photo": "IMG_0818",
+   "what": "door window nut outside diameter",
+   "value": 78,
+   "how": "caliper",
+   "october_model": 65,
+   "code": "L1",
+   "standard": "DIN 11851 DN40 slotted round nut, Rd 65 x 1/6"
+  },
+  {
+   "photo": "IMG_0816",
+   "what": "door window clear opening, inside the PTFE ring",
+   "value": 36.93,
+   "how": "caliper",
+   "october_model": 45,
+   "code": "L4"
+  },
+  {
+   "photo": "IMG_0819",
+   "what": "door window nut, wrench slot width",
+   "value": 9.39,
+   "how": "caliper",
+   "uncertain": "read as the slot width from the jaw position"
+  },
+  {
+   "photo": "IMG_0817",
+   "what": "door window nut, another reading",
+   "value": null,
+   "how": "caliper",
+   "uncertain": "display unreadable in the glare"
+  },
+  {
+   "photo": "IMG_0820",
+   "what": "door window fitting type",
+   "value": "DIN 11851 sight glass: slotted round nut, white PTFE ring, blue seal; the ultrasonic stack's flange sits right below",
+   "code": "L3"
+  },
+  {
+   "photo": "IMG_0826",
+   "what": "LED ring depth, front face to back edge (A)",
+   "value": 49,
+   "how": "typed; caliper shows 48.x",
+   "code": "F11"
+  },
+  {
+   "photo": "IMG_0827",
+   "what": "switch pod depth, read as the pod (the ring's depth being A)",
+   "value": 45.9,
+   "how": "caliper",
+   "uncertain": "could be the ring's depth at a facet",
+   "code": "F2"
+  },
+  {
+   "photo": "IMG_0828",
+   "what": "LED ring's front face across (dished in toward the hole)",
+   "value": 140.04,
+   "how": "caliper",
+   "code": "F1"
+  },
+  {
+   "photo": null,
+   "what": "LED ring's front edge down to the glass (Gage's 'C'; the old guide's B)",
+   "value": 35,
+   "how": "typed",
+   "code": "F9"
+  },
+  {
+   "photo": null,
+   "what": "room above the LED ring up to the furnace foot (D)",
+   "value": 0,
+   "how": "typed: the foot touches the ring's back edge",
+   "code": "F6"
+  },
+  {
+   "photo": null,
+   "what": "front port slope (E)",
+   "value": 41,
+   "unit": "deg",
+   "how": "typed",
+   "code": "F14",
+   "uncertain": "read as the axis rising 41 deg from level; if the phone lay flat on the ring's face it is 49"
+  },
+  {
+   "photo": "IMG_0829",
+   "what": "door window nut's top up to the furnace above",
+   "value": 34.57,
+   "how": "caliper",
+   "code": "L7"
+  },
+  {
+   "photo": null,
+   "what": "door window nut's bottom down to the stack's flange",
+   "value": 8,
+   "how": "typed, 'about'",
+   "code": "L7"
+  },
+  {
+   "photo": null,
+   "what": "magnet test beside the door window (M)",
+   "value": "a magnet can go on the nut or on the door",
+   "how": "typed"
+  },
+  {
+   "photo": null,
+   "what": "arm's magnetic base (H)",
+   "value": "top of the blue cabinet, where the figure pointed",
+   "how": "typed",
+   "code": "M3"
+  },
+  {
+   "photo": null,
+   "what": "blue cabinet's top above the floor (H)",
+   "value": 1603.4,
+   "how": "typed: 63 1/8 in",
+   "code": "M4"
+  },
+  {
+   "photo": null,
+   "what": "lid window opening (J x K)",
+   "value": [
+    68,
+    58
+   ],
+   "how": "typed",
+   "code": "T1, T2"
+  },
+  {
+   "photo": null,
+   "what": "lid window slope",
+   "value": 45,
+   "unit": "deg",
+   "how": "typed",
+   "code": "T7"
+  }
+ ],
+ "still_needed_first": [],
+ "helpful": [
+  "B ring face to glass (F9)",
+  "E port tilt (F14)",
+  "F door nut protrusion (L2)",
+  "G nut to stack flange, door-open gap to cabinet (L7, L8)",
+  "J, K lid window size, slope, center height (T1, T2, T7, T8)"
+ ],
+ "source_2": "Gage Erickson's second set and comment on issue #147, 2026-12-21 local / 2026-12-22 UTC (https://github.com/user-attachments/files/36685298/rePowder_Viewport_Photos_PDF_2.zip)",
+ "still_open": [
+  "door window nut's stand-off from the door (F, L2)",
+  "lid window center's height off the floor (T8)",
+  "the LED ring's bore halfway down to the glass (for the front Module 3 Wide's view)",
+  "one camera or two at the front port (question, not a measurement)"
+ ]
 }

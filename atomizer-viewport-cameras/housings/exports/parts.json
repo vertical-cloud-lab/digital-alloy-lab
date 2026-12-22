@@ -15,7 +15,7 @@
     138.0,
     53.0
    ],
-   "volume_cm3": 115.9,
+   "volume_cm3": 115.6,
    "grams_petg": 147.0,
    "stl": "exports/stl/front_box.stl",
    "valid": true
@@ -223,7 +223,7 @@
   },
   "ring_face": {
    "value": 140.0,
-   "source": "LED ring's front face across: 140.04 on the caliper (IMG_0828); dished towards the hole"
+   "source": "LED ring's front face across: 140.04 on the caliper (IMG_0828); dished toward the hole"
   },
   "ring_hole": {
    "value": 65.0,

@@ -1,7 +1,7 @@
 """CadQuery model of BYU's AMAZEMET rePowder induction atomizer, for the 3-D step animations.
 
-Every part is a named CadQuery solid with a colour, placed where it sits in the assembled
-machine (millimetres, z up from the floor, the operator stands at -y). ``parts()`` returns them;
+Every part is a named CadQuery solid with a color, placed where it sits in the assembled
+machine (millimeters, z up from the floor, the operator stands at -y). ``parts()`` returns them;
 ``meshes()`` tessellates them into PyVista meshes (whole, and halved at y = 0 for cutaways),
 cached in ``.cache/`` because the CadQuery build takes about a minute.
 
@@ -28,7 +28,7 @@ import numpy as np
 HERE = Path(__file__).resolve().parent
 CACHE = HERE / ".cache"
 
-# ------------------------------------------------------------------------------------------ colours
+# ------------------------------------------------------------------------------------------ colors
 STEEL = (0.78, 0.79, 0.81)
 STEEL_DK = (0.58, 0.60, 0.63)
 BLUE = (0.08, 0.24, 0.62)
@@ -46,7 +46,7 @@ YELLOW = (0.98, 0.80, 0.10)
 RED = (0.80, 0.10, 0.08)
 ORING = (0.15, 0.40, 0.85)
 BRASS = (0.80, 0.65, 0.32)
-ALU = (0.70, 0.72, 0.75)          # cold aluminium charge
+ALU = (0.70, 0.72, 0.75)          # cold aluminum charge
 CERAMIC = (0.93, 0.92, 0.88)
 ARGON_BOTTLE = (0.30, 0.42, 0.36)
 PUMP = (0.30, 0.36, 0.44)
@@ -54,7 +54,7 @@ HX = (0.90, 0.91, 0.92)
 FLOOR = (0.955, 0.955, 0.96)
 FRAME = (0.25, 0.26, 0.28)
 GREEN = (0.10, 0.55, 0.25)
-CARBON = (0.13, 0.13, 0.15)       # carbon-fibre plate
+CARBON = (0.13, 0.13, 0.15)       # carbon-fiber plate
 W_ALLOY = (0.47, 0.48, 0.51)      # tungsten-alloy (W-Ni-Fe) upper sonotrode
 WATER_IN, WATER_OUT = (0.15, 0.35, 0.85), (0.85, 0.20, 0.15)
 ARGON_LINE = (0.10, 0.62, 0.35)
@@ -103,7 +103,7 @@ TC_PLUG_ANGLE, TC_PLUG_R = 52.0, 106.0              # its plug on the deck, behi
 # the top half, then the underside slopes down to the right at 45 deg to a narrow round bottom under the rounded end
 # The left face is 115 mm from the furnace axis and the chamber 240 deep: with the plate 186 mm in from a face 170 mm
 # out (draft 3), the door could not swing open with the stack in it, as it does in T5 25:00 and T7 45:00 (see README).
-CH_X, CH_Y = (-115.0, 230.0), (-120.0, 120.0)      # flat part; the half-round end (radius CH_Y[1]) is centred on x = CH_X[1]
+CH_X, CH_Y = (-115.0, 230.0), (-120.0, 120.0)      # flat part; the half-round end (radius CH_Y[1]) is centered on x = CH_X[1]
 CH_TOP, CH_BOTTOM = Z_PLATFORM[0], 420.0
 CH_Z = (CH_BOTTOM, CH_TOP)
 SLOPE_C = 650.0                      # underside plane: z = SLOPE_C - x (45 deg), so the left wall is vertical down to 765
@@ -136,7 +136,7 @@ VIEWPORT_N = _vn / np.linalg.norm(_vn)   # looks in and down at the plate; still
 STACK_ANGLE = 45.0                    # the stack comes in through the door (left wall), rising at 45 deg (#261)
 PLATE_L, PLATE_W, PLATE_T = 4.71 * 25.4, 0.82 * 25.4, 2.5   # 119.6 x 20.8 (#261), CF and Mo; 2.5 thick for CF
 SONO_R, SONO_FLATS = 0.785 * 25.4 / 2, 17.0   # Ti sonotrode: as wide as the upper one (the plate lines up with both)
-HOLE_D, HOLE_E = 8.0, SONO_R          # the plate's hole, and its centre's distance from the plate's back end: flush
+HOLE_D, HOLE_E = 8.0, SONO_R          # the plate's hole, and its center's distance from the plate's back end: flush
 UPPER_R, UPPER_L = 0.785 * 25.4 / 2, 2.23 * 25.4   # W-Ni-Fe upper sonotrode: 19.9 across, 56.6 long (#261)
 CONN_R, CONN_HALF, CONN_RING = 4.0, 12.0, 3.0   # M8 connector: each threaded half, and the 8 mm ring between them
 AXIS_BEHIND = 40.0      # the axis passes this far behind (+y) the stream: inferred from the training clocking, not measured
@@ -147,7 +147,7 @@ IMPACT_Z = 981.5        # height of the plate's face where the stream lands in t
 class StackSetup:
     """How the stack is set: two things set by hand when it goes in, and where its axis is.
 
-    clock: the plate's angle about the axis, in degrees: 0 = level, its free end towards the front of the chamber;
+    clock: the plate's angle about the axis, in degrees: 0 = level, its free end toward the front of the chamber;
     90 = its free end straight down the slope. slide: mm further into the housing than in the training set-up (negative:
     pulled back). behind: how far the axis passes behind the stream (+y); the machine's, not set by hand."""
     clock: float = 0.0
@@ -182,12 +182,12 @@ def _setup_from_env() -> StackSetup:
 
 SETUP = _setup_from_env()
 STACK_DIR = np.array([math.cos(math.radians(STACK_ANGLE)), 0.0, math.sin(math.radians(STACK_ANGLE))])
-PLATE_UP = np.array([-STACK_DIR[2], 0.0, STACK_DIR[0]])   # in the plate's plane: up its slope, towards the door
-PLATE_FRONT = np.array([0.0, -1.0, 0.0])                    # in the plate's plane: level, towards the chamber's front
+PLATE_UP = np.array([-STACK_DIR[2], 0.0, STACK_DIR[0]])   # in the plate's plane: up its slope, toward the door
+PLATE_FRONT = np.array([0.0, -1.0, 0.0])                    # in the plate's plane: level, toward the chamber's front
 
 
 def plate_dirs(clock: float) -> tuple[np.ndarray, np.ndarray]:
-    """(along, across): unit vectors in the plate's plane, from its hole towards its free end, and across it."""
+    """(along, across): unit vectors in the plate's plane, from its hole toward its free end, and across it."""
     c = math.radians(clock)
     al = math.cos(c) * PLATE_FRONT - math.sin(c) * PLATE_UP
     return al, np.cross(STACK_DIR, al)
@@ -255,7 +255,7 @@ DOOR_Z = (775.0, 1115.0)                        # U-shaped door: flat top, round
 DOOR_W = 236.0
 DOOR_T = 16.0
 DOOR_OPEN_W = DOOR_W - 24.0                     # the opening it closes
-# vertical hinge axis outside the door's front edge: the door opens towards the operator, and the stack's outer end with it
+# vertical hinge axis outside the door's front edge: the door opens toward the operator, and the stack's outer end with it
 DOOR_HINGE = np.array([CH_X[0] - DOOR_T - 4.0, -(DOOR_W / 2 + 10.0)])
 # swing bolts with star knobs: two at the door's back edge, one under it; each swings clear before the door opens
 CLAMP_PTS = [np.array([CH_X[0] + 8.0, DOOR_W / 2 + 6.0, z]) for z in (1060.0, 945.0, 830.0)]   # pivots, behind
@@ -285,7 +285,7 @@ def rod_ball_z() -> float:
     return -FLOOR_CONE_H + r / math.sin(half_angle) + 0.05
 
 
-Z_ARM = RIM + ARM_ABOVE_RIM + ARM_D / 2               # the lever's centre line
+Z_ARM = RIM + ARM_ABOVE_RIM + ARM_D / 2               # the lever's center line
 PIVOT = np.array([POST_R * ARM_DIR[0], POST_R * ARM_DIR[1], Z_ARM])
 LEVER_AXIS = np.array([-ARM_DIR[1], ARM_DIR[0], 0.0])  # horizontal, across the lever: raising turns it up about this
 
@@ -445,7 +445,7 @@ def furnace_parts() -> list[Part]:
     # the piston and clevis ride up with the lever when the rod lifts; the cylinder body stays on the deck
     cheek_w = 5.0
 
-    def lbox(lx, ly, lz, c):          # a box in the lever's frame (x along the lever), centred at c
+    def lbox(lx, ly, lz, c):          # a box in the lever's frame (x along the lever), centered at c
         return cq.Workplane("XY").box(lx, ly, lz).val().rotate(V(0, 0, 0), V(0, 0, 1), ARM_ANGLE).translate(V(*c))
     cheeks = [lbox(16, cheek_w, 20, PIVOT + side * s_ * (ARM_W / 2 + 1 + cheek_w / 2) + [0, 0, -3]) for s_ in (-1, 1)]
     base = lbox(16, ARM_W + 2 + 2 * cheek_w, 4, PIVOT + [0, 0, -15])
@@ -496,13 +496,13 @@ def hood_parts() -> list[Part]:
     zc = HOOD_Z0 + HOOD_H1 + HOOD_H2 / 2
     tilt = math.atan2(a0 - a1, HOOD_H2)
     n = np.array([0, -math.cos(tilt), math.sin(tilt)])
-    centre = np.array([0, -(a0 + a1) / 2, zc])
-    plane = cq.Plane(origin=V(*(centre - n * 1.0)), xDir=V(1, 0, 0), normal=V(*n))
+    center = np.array([0, -(a0 + a1) / 2, zc])
+    plane = cq.Plane(origin=V(*(center - n * 1.0)), xDir=V(1, 0, 0), normal=V(*n))
     hood = outer.cut(inner).cut(cq.Workplane(plane).rect(LID_WIN_W, LID_WIN_H).extrude(8).val())
     P.append(Part("hood", hood.clean(), STEEL, "hood", tol=0.4))
     window = cq.Workplane(plane).rect(LID_WIN_W + 2, LID_WIN_H + 2).extrude(3).val()
     P.append(Part("hood_window", window, (0.12, 0.13, 0.15), "hood", tol=0.2))
-    plane2 = cq.Plane(origin=V(*(centre - n * 0.5 + np.array([0, 0, -40]) * 1.0
+    plane2 = cq.Plane(origin=V(*(center - n * 0.5 + np.array([0, 0, -40]) * 1.0
                                  + np.array([0, -1, 0]) * 40 * math.tan(tilt))), xDir=V(1, 0, 0), normal=V(*n))
     hot = cq.Workplane(plane2).polygon(3, 22).extrude(2).val()
     P.append(Part("hood_hot_label", hot, YELLOW, "hood", tol=0.1))
@@ -555,7 +555,7 @@ def chamber_parts() -> list[Part]:
         if zt - zb > 40:
             slots.append(box(x - 4, x + 4, y0 - 1.5, y0 + 0.5, zb, zt))
     P.append(Part("chamber_slots", compound(*slots), STEEL_DK, "chamber", tol=0.3))
-    # view port: dark-grey 12-sided cover with the light-blue glass, tilted down at the plate
+    # view port: dark-gray 12-sided cover with the light-blue glass, tilted down at the plate
     vp = cq.Workplane("XY").polygon(12, 180).extrude(46).val().cut(cyl(44, 60, (0, 0, -5)))
     P.append(Part("viewport_flange", along(vp, VIEWPORT - VIEWPORT_N * 6, VIEWPORT_N), FLANGE, "chamber", tol=0.3))
     P.append(Part("viewport_glass", along(cyl(45, 6), VIEWPORT + VIEWPORT_N * 4, VIEWPORT_N), GLASS, "chamber",
@@ -646,7 +646,7 @@ def frame(shape: cq.Shape, origin, ex, ey, ez) -> cq.Shape:
 def stack_parts(setup: StackSetup = SETUP) -> list[Part]:
     """The ultrasonic stack along STACK_DIR, built back from the Ti sonotrode's tip face (tip_of(setup)), and out from it:
     the connector, the plate hung from its hole and clocked by setup.clock, and the upper sonotrode. Each part is built
-    in the stack's own frame (x along the plate towards its free end, z along the axis, out of the door into the chamber,
+    in the stack's own frame (x along the plate toward its free end, z along the axis, out of the door into the chamber,
     z = 0 at the tip face) and placed with frame()."""
     P = []
     tip = tip_of(setup)
@@ -796,7 +796,7 @@ def utility_parts() -> list[Part]:
 
 
 def pipe_routes() -> dict[str, dict]:
-    """Utility lines as centre-line polylines (rendered as tubes by PyVista, not CadQuery)."""
+    """Utility lines as center-line polylines (rendered as tubes by PyVista, not CadQuery)."""
     cover_end = on_axis(401)
     fx0, fx1 = FR_X
     return {

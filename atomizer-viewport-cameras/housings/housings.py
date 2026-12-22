@@ -5,9 +5,9 @@ Every number measured on the machine is in MEAS below, with the photo or comment
 drawn to its maker's published size (the functions under "bought parts"). Each unit is built in its own frame, so a
 measurement that changes only moves what touches it:
 
-* front: origin at the centre of the LED ring's front face, +z out along the port's axis (towards the operator),
-  +y towards 12 o'clock (the furnace), +x towards 3 o'clock (the switch pod);
-* door: origin at the centre of the door window's nut face, +z out of the door, +y up, +x towards the door's front
+* front: origin at the center of the LED ring's front face, +z out along the port's axis (toward the operator),
+  +y toward 12 o'clock (the furnace), +x toward 3 o'clock (the switch pod);
+* door: origin at the center of the door window's nut face, +z out of the door, +y up, +x toward the door's front
   edge (the star knob);
 * top: world axes, origin on the post's axis on top of the blue cabinet.
 
@@ -35,7 +35,7 @@ OUT = HERE / "exports"
 MEAS = dict(
     ring_af=(168.0, "LED ring across flats: 12 sides of 45 mm (IMG_0810); 170 across by tape (IMG_0809)"),
     ring_depth=(49.0, "LED ring depth, front face to back edge: A = 49 (comment); 48.x on the caliper (IMG_0826)"),
-    ring_face=(140.0, "LED ring's front face across: 140.04 on the caliper (IMG_0828); dished towards the hole"),
+    ring_face=(140.0, "LED ring's front face across: 140.04 on the caliper (IMG_0828); dished toward the hole"),
     ring_hole=(65.0, "hole through the LED ring (IMG_0812)"),
     ring_glass=(35.0, "LED ring's front edge down to the glass (comment)"),
     pod=((85.0, 30.0), "switch pod footprint, along the ring's edge x out from it (IMG_0811); at 3 o'clock (IMG_0821)"),
@@ -75,7 +75,7 @@ def box(x0, x1, y0, y1, z0, z1) -> cq.Workplane:
 
 
 def rbox(cx, cy, w, h, z0, z1, r) -> cq.Workplane:
-    """A box w x h centred on (cx, cy), from z0 to z1, its vertical edges rounded to r."""
+    """A box w x h centered on (cx, cy), from z0 to z1, its vertical edges rounded to r."""
     b = cq.Workplane("XY").box(w, h, z1 - z0, centered=(True, True, False)).translate((cx, cy, z0))
     return b.edges("|Z").fillet(r) if r > 0 else b
 
@@ -121,7 +121,7 @@ def _gp_trsf(m: np.ndarray):
 
 
 # ----------------------------------------------------------------------------------------------------- bought parts
-# Each in its own frame. Cameras look down -z with the board's front face at z = 0; boards and displays are centred.
+# Each in its own frame. Cameras look down -z with the board's front face at z = 0; boards and displays are centered.
 
 def pi5() -> cq.Workplane:
     """Raspberry Pi 5 with the Active Cooler, from Raspberry Pi's mechanical drawing: board 85 x 56, four M2.5 holes
@@ -174,7 +174,7 @@ CM3_HOLES = [(sx * 10.5, y) for sx in (-1, 1) for y in (7.46, -5.04)]
 
 
 def display(w, h, t, aw, ah) -> cq.Workplane:
-    """A display module: outline w x h, t deep, front face at z = 0 facing +z, active area aw x ah (centred)."""
+    """A display module: outline w x h, t deep, front face at z = 0 facing +z, active area aw x ah (centered)."""
     d = box(-w / 2, w / 2, -h / 2, h / 2, -t, -0.6)
     return d.union(box(-aw / 2, aw / 2, -ah / 2, ah / 2, -0.6, 0.0))
 
@@ -233,7 +233,9 @@ def display_bezel(d: dict, border: float, face: float, screw_pts, unit_name: str
 # round spigot in the ring's 65 mm hole. The furnace foot touches the ring's back edge (D = 0), so nothing goes over
 # the ring's top or behind its face: the whole unit stays inside the ring's face (140) seen along the axis.
 F_XQ, F_XW = -16.0, 18.0            # HQ (M12) and Camera Module 3 Wide lens axes, either side of the port's axis
-F_ZCAM = 10.0                       # both camera boards' front faces, above the ring face
+F_ZCAM = 10.0                       # both camera boards' front faces (at their centers), above the ring face
+F_HQ_TILT = 6.0                     # the HQ is tipped this far toward 6 o'clock, so it sees where the stream lands in
+                                    # the measured set-up (8.6 deg below the port's axis; its picture is +-8.4 deg tall)
 F_ZPI = 22.0                        # Pi 5 board's underside
 F_PLATE = 4.0                       # base plate on the ring face
 F_SPIGOT = (M["ring_hole"] - 2 * FIT, 8.0)     # round spigot (fits the 12-gon hole's flats), depth into the hole
@@ -254,8 +256,13 @@ def front_unit() -> list[Piece]:
     sp_d, sp_h = F_SPIGOT
     shell = shell.union(cyl(sp_d, -sp_h, 0)).cut(cyl(sp_d - 2 * WALL, -sp_h - 1, 0.5))
     # camera bosses (from the plate to the boards' front faces) and lens openings through the plate
+    hq_bosses = None
     for x, y in HQ_HOLES:
-        shell = shell.union(cyl(6.0, F_PLATE - 0.5, F_ZCAM, F_XQ + x, y))
+        b = cyl(6.0, F_PLATE - 0.5, F_ZCAM + 4, F_XQ + x, y)
+        hq_bosses = b if hq_bosses is None else hq_bosses.union(b)
+    behind = box(F_XQ - 40, F_XQ + 40, -40, 40, 0, 30).translate((0, 0, F_ZCAM)).rotate(
+        (F_XQ, 0, F_ZCAM), (F_XQ + 1, 0, F_ZCAM), -F_HQ_TILT)          # everything behind the tipped board's face
+    shell = shell.union(hq_bosses.cut(behind))
     for x, y in CM3_HOLES:
         shell = shell.union(cyl(4.6, F_PLATE - 0.5, F_ZCAM, F_XW + x, y))
     # Pi 5 bosses: on the plate, between the cameras
@@ -265,9 +272,9 @@ def front_unit() -> list[Piece]:
     for x, y in bez_pts:
         shell = shell.union(cyl(7.5, F_BOXZ - 12, F_BOXZ, x, y)).union(
             box(x - 3.75, x + 3.75, y, math.copysign(oh / 2 - 0.5, y), F_BOXZ - 12, F_BOXZ))
-    shell = shell.cut(rbox(F_XQ, 0, 21.0, 21.0, -1, F_PLATE + 0.6, 1.0))          # M12 holder through the plate
+    shell = shell.cut(rbox(F_XQ, 0, 23.0, 23.0, -1, F_PLATE + 0.6, 1.0))          # M12 holder through the plate
     shell = shell.cut(box(F_XW - 5.2, F_XW + 5.2, -5.2, 5.2, -1, F_PLATE + 0.6))  # Module 3's lens housing
-    shell = holes(shell, [(F_XQ + x, y) for x, y in HQ_HOLES], 2.2, 0.5, F_ZCAM + 1)
+    shell = holes(shell, [(F_XQ + x, y) for x, y in HQ_HOLES], 2.2, 0.5, F_ZCAM + 5)
     shell = holes(shell, [(F_XW + x, y) for x, y in CM3_HOLES], PILOT_M2, 0.5, F_ZCAM + 1)
     shell = holes(shell, PI5_HOLES, INSERT_M25, F_ZPI - 5, F_ZPI + 1)
     shell = holes(shell, bez_pts, INSERT_M3, F_BOXZ - 7, F_BOXZ + 1)
@@ -287,8 +294,9 @@ def front_unit() -> list[Piece]:
               "base plate, spigot, walls, camera and Pi bosses; print on its base plate", "box", "PETG, black"),
         Piece("front_bezel", "front", bezel.val(), "print", PRINT_COL["front"],
               "holds the 5 in display; print face down", "bezel", "PETG, black"),
-        Piece("hq_camera_m12", "front", place_local(hq_camera(True), (F_XQ, 0, F_ZCAM)), "bought", PCB,
-              "HQ Camera M12 + 16 mm M12 lens", "cameras"),
+        Piece("hq_camera_m12", "front", place_local(hq_camera(True), (F_XQ, 0, F_ZCAM),
+                                                    rot=((1, 0, 0), -F_HQ_TILT)), "bought", PCB,
+              "HQ Camera M12 + 16 mm M12 lens, tipped 6 deg", "cameras"),
         Piece("cm3_wide", "front", place_local(cm3_wide(), (F_XW, 0, F_ZCAM)), "bought", PCB,
               "Camera Module 3 Wide", "cameras"),
         Piece("pi5", "front", place_local(pi5(), (0, 0, F_ZPI)), "bought", PCB, "Pi 5 + Active Cooler", "pi"),
@@ -336,10 +344,10 @@ def front_context() -> list[Piece]:
 
 
 # ========================================================================================================= door unit
-# Held by four magnets on the window's nut (Gage: a magnet holds on the nut or on the door) and centred by a skirt
-# over the nut. The display box is offset up and towards the star knob, so that seen along the axis it stays clear of
+# Held by four magnets on the window's nut (Gage: a magnet holds on the nut or on the door) and centered by a skirt
+# over the nut. The display box is offset up and toward the star knob, so that seen along the axis it stays clear of
 # the hinge plate (27 mm from the nut), the furnace (34.6 above) and the stack's flange (8 below).
-D_OFF = (12.0, 7.0)                 # display box centre from the window axis: towards the front edge, and up
+D_OFF = (12.0, 7.0)                 # display box center from the window axis: toward the front edge, and up
 D_ZCAM = 10.4                       # Camera Module 3's board front face; its lens tip is then 1 mm inside the nut
 D_BOXZ = 34.0                       # top of the box = the display's back, where the Pi sits on its stand-offs
 D_BORDER = 5.0
@@ -368,7 +376,7 @@ def door_unit() -> list[Piece]:
     shell = holes(shell, mags, MAGNET[0] + 0.2, -1, MAGNET[1] + 0.2)
     shell = holes(shell, CM3_HOLES, PILOT_M2, 0.5, D_ZCAM + 1)
     shell = holes(shell, bez_pts, INSERT_M3, D_BOXZ - 7, D_BOXZ + 1)
-    # cable exit (bottom wall, towards the hinge side where the Pi's USB-C is) and vents in the top wall
+    # cable exit (bottom wall, toward the hinge side where the Pi's USB-C is) and vents in the top wall
     shell = shell.cut(box(ox - 40, ox - 16, oy - oh / 2 - 1, oy - oh / 2 + WALL + 1, 14, 26))
     for k in range(8):
         x = ox - 24 + 7 * k
@@ -379,7 +387,7 @@ def door_unit() -> list[Piece]:
     for x, y in mags:
         m = cyl(MAGNET[0], 0.0, MAGNET[1], x, y)
         magnets = m if magnets is None else magnets.union(m)
-    # the Pi rides on the display's back, components towards the camera (Raspberry Pi's way of mounting it)
+    # the Pi rides on the display's back, components toward the camera (Raspberry Pi's way of mounting it)
     pi = pi5().val().rotate(cq.Vector(0, 0, 0), cq.Vector(1, 0, 0), 180).translate(cq.Vector(ox, oy, D_BOXZ))
     return [
         Piece("door_box", "door", shell.val(), "print", PRINT_COL["door"],
@@ -429,9 +437,9 @@ def door_context() -> list[Piece]:
 # box hangs at the tip, facing the operator. Positions on the machine come from viz3d/model.py (top_geometry()).
 T_POST = (-90.0, 195.0)             # post axis (x, y) on the cabinet top: its front-left corner, as in PR #189
 T_BASE = (50.0, 60.0, 55.0)         # switchable magnetic base, x y z (a 60 kg base; M8 thread on top)
-T_ARM_Z = 190.0                     # the extrusion's centre line above the cabinet top
+T_ARM_Z = 190.0                     # the extrusion's center line above the cabinet top
 T_EXT = (12.0, 512.0)               # the extrusion from / to, along the arm, from the post's axis (a 500 mm length, uncut)
-T_CAM_DIST = 200.0                  # lid window's centre to the lens front, along the line to the melt
+T_CAM_DIST = 200.0                  # lid window's center to the lens front, along the line to the melt
 T_AIM_ABOVE = 20.0                  # aim at the furnace axis, this far above the crucible datum (the melt's surface)
 T_DISP_R = 488.0                    # display box's hanger along the arm: past the camera pod
 T_DISP_TILT = 25.0                  # the display faces the operator, tipped down this much
@@ -439,7 +447,7 @@ T_PARK = 90.0                       # the parked dimple: the arm swings back ove
 
 
 def top_geometry(model=None) -> dict:
-    """Where the top unit sits: the lid window's centre and normal (from the model), the line to the melt, the lens
+    """Where the top unit sits: the lid window's center and normal (from the model), the line to the melt, the lens
     front, the arm's heading. World coordinates (mm)."""
     if model is None:
         model = _model()
@@ -543,7 +551,7 @@ def top_pod(g: dict, head: float) -> list[Piece]:
     arm_pt = _arm_frame(g, head, g["r_cam"], T_ARM_Z)
     top_z = T_ARM_Z - 10.0
     hx = np.array([math.cos(math.radians(head)), math.sin(math.radians(head)), 0.0])
-    # yoke frame: x = tilt axis (ex, level), z up; centred over the pivot
+    # yoke frame: x = tilt axis (ex, level), z up; centered over the pivot
     yz = np.array([0.0, 0.0, 1.0])
     yx = unit(ex - yz * (ex @ yz))
     yy = np.cross(yz, yx)
@@ -576,7 +584,7 @@ def top_pod(g: dict, head: float) -> list[Piece]:
 
 def top_display(g: dict, head: float) -> list[Piece]:
     """The display box at the arm's tip: the Pi 5 behind a 2.8 in DSI display, hanging under the extrusion on a
-    saddle, its face towards the operator and tipped down."""
+    saddle, its face toward the operator and tipped down."""
     d = WS28
     bw, bh, bd = 96.0, 98.0, 40.0                  # outside: Pi 5 (85 x 56) behind the display (62 x 86)
     face = 2.5
@@ -606,13 +614,13 @@ def top_display(g: dict, head: float) -> list[Piece]:
     t = math.radians(T_DISP_TILT)
     h = math.radians(head)
     hx = np.array([math.cos(h), math.sin(h), 0.0])
-    ez = hx * math.cos(t) - np.array([0, 0, 1.0]) * math.sin(t)      # out of the screen, towards the operator
+    ez = hx * math.cos(t) - np.array([0, 0, 1.0]) * math.sin(t)      # out of the screen, toward the operator
     ex = np.array([math.sin(h), -math.cos(h), 0.0])                   # level, across the arm (the screen's right)
     ex = -ex if np.cross(ez, ex) @ np.array([0, 0, 1.0]) < 0 else ex
     ey = np.cross(ez, ex)                                              # up the screen
     tip = _arm_frame(g, head, T_DISP_R, T_ARM_Z - 10.0)            # on the extrusion's underside
-    centre = tip - np.array([0, 0, 22.0]) - ey * (bh / 2) - ez * (bd / 2)
-    m = frame_matrix(centre, ex, ey, ez)
+    center = tip - np.array([0, 0, 22.0]) - ey * (bh / 2) - ez * (bd / 2)
+    m = frame_matrix(center, ex, ey, ez)
     # hanger: level on top (flat under the extrusion), one M5 into a T-nut; built in the arm's frame, fused on
     hanger = box(-11, 11, -11, 11, -26, 0).cut(cyl(5.3, -30, 1)).rotate((0, 0, 0), (0, 0, 1), head)
     hanger = hanger.translate(tuple(tip))

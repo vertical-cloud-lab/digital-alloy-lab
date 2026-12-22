@@ -39,7 +39,36 @@ photos. The rest are read off the caliper displays.
 So the front port's glass is much larger than the October model had it (99 mm, not 63), and the LED ring's 65 mm
 hole, not the glass, is what limits the front cameras' view.
 
-## Still needed before the housings are drawn
+## Second set (IMG_0826 to IMG_0829) and Gage's answers
+
+Posted with the second zip ([PDFs](https://github.com/user-attachments/files/36685298/rePowder_Viewport_Photos_PDF_2.zip)),
+read off on 22 December (UTC). The copies in [`photos/`](photos/) are the PDF pages at 1400 px, which carry no
+metadata. Codes are from the figure below and the old guide.
+
+| Photo | What | Reading | October model | Code |
+|---|---|---|---|---|
+| IMG_0826 | LED ring depth, front face to back edge (A) | 49 mm (typed; the caliper shows 48.x) | | F11 |
+| IMG_0827 | Switch pod depth | 45.9 mm (caliper), read as the pod since A is the ring | 55 | F2 |
+| IMG_0828 | LED ring's front face across; it dishes in toward the hole | 140.04 mm | | F1 |
+| IMG_0829 | Door window nut's top up to the furnace above | 34.57 mm | | L7 |
+| | Door window nut's bottom down to the stack's flange | about 8 mm | | L7 |
+| | Glass up to the LED ring's front edge (Gage's C; the old guide's B) | 35 mm | | F9 |
+| | Room above the ring (D) | none: the furnace foot touches the ring's back edge | ≈20 | F6 |
+| | Front port slope (E) | 41° | 20° | F14 |
+| | Lid window opening (J × K) | 68 × 58 mm | 60 × 64 | T1, T2 |
+| | Lid window slope | 45° | 50° | T7 |
+| | Top of the blue cabinet off the floor (H) | 63⅛ in = 1603.4 mm | 1600 | M4 |
+| | Magnets (M, H) | the door unit's can go on the nut or the door; the arm's base on the cabinet's top | | |
+
+- **The front port's 41°** is read as its axis rising 41° from level (its face leaning back 41° from upright). If the
+  phone lay flat on the ring's face, the axis rises 49° instead. It is one number in
+  [`../../housings/housings.py`](../../housings/housings.py) and `viz3d/model.py` there.
+- **IMG_0827's 45.9 mm** is read as the switch pod's depth. If it is the ring's depth at a facet, the pod's depth is
+  still unmeasured; no housing touches the pod.
+
+The housings drawn from these are in [`../../housings/`](../../housings/README.md).
+
+## Asked for on 21 December, before the housings were drawn
 
 ![Still needed](fig_still_needed.png)
 

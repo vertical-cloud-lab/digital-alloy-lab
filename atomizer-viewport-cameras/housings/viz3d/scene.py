@@ -139,7 +139,7 @@ def _vtk_matrix(m: np.ndarray) -> vtk.vtkMatrix4x4:
 
 
 def temp_color(t: float, cold=(0.70, 0.72, 0.75)) -> tuple:
-    """Grey below ~450 C, then dull red, orange, yellow-orange: an incandescence ramp for the charge."""
+    """Gray below ~450 C, then dull red, orange, yellow-orange: an incandescence ramp for the charge."""
     stops = [(20, cold), (450, cold), (560, (0.45, 0.16, 0.12)), (680, (0.78, 0.18, 0.06)),
              (800, (1.00, 0.42, 0.08)), (1000, (1.00, 0.68, 0.25))]
     for (t0, c0), (t1, c1) in zip(stops, stops[1:]):
@@ -473,7 +473,7 @@ def encoder(path: Path, size, crf, preset="medium") -> subprocess.Popen:
 
 
 def write_gif(frames, path: Path, colors=128, lossy=60, limit_mb=4.9):
-    # palette from a 3 x 3 mosaic at half size, so small saturated parts (the yellow switch, the coil) get colours
+    # palette from a 3 x 3 mosaic at half size, so small saturated parts (the yellow switch, the coil) get colors
     picks = frames[:: max(1, len(frames) // 8)][:9]
     tw, th = frames[0].width // 2, frames[0].height // 2
     mosaic = Image.new("RGB", (tw * 3, th * 3), "white")

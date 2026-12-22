@@ -1,0 +1,71 @@
+{
+ "name": "top_unit_assembly",
+ "fps": 15,
+ "n_frames": 429,
+ "size": [
+  1280,
+  720
+ ],
+ "substeps": [
+  {
+   "label": "T.0",
+   "caption": "The lid window, as measured: 68 x 58 mm on a 45 deg facet. The arm stands on the blue cabinet, whose top is 1603 mm (63 1/8 in) off the floor.",
+   "start_frame": 0,
+   "end_frame": 57
+  },
+  {
+   "label": "T.1",
+   "caption": "Switchable magnetic base on the cabinet's top, and a 5/8 in aluminum post screwed into it.",
+   "start_frame": 58,
+   "end_frame": 93
+  },
+  {
+   "label": "T.2",
+   "caption": "Printed detent collar (clamped, M4) and hub (turns on the post; M6 ball plunger into the collar's dimples), with a shaft collar on top.",
+   "start_frame": 94,
+   "end_frame": 129
+  },
+  {
+   "label": "T.3",
+   "caption": "A 500 mm 2020 extrusion slides into the hub; an M5 into a T-nut locks it.",
+   "start_frame": 130,
+   "end_frame": 165
+  },
+  {
+   "label": "T.4",
+   "caption": "Camera pod (ASA or PA6-CF): HQ Camera, 16 mm C lens, hot mirror and ND, on a yoke that tilts and pans on two M5 bolts. Lens 200 mm from the window.",
+   "start_frame": 166,
+   "end_frame": 204
+  },
+  {
+   "label": "T.5",
+   "caption": "Display box at the tip: the Pi 5 behind a 2.8 in DSI screen, facing the operator, on one M5.",
+   "start_frame": 205,
+   "end_frame": 240
+  },
+  {
+   "label": "T.6",
+   "caption": "The camera looks through the window to the melt, 68 deg below level and 23 deg off the window's normal.",
+   "start_frame": 241,
+   "end_frame": 280
+  },
+  {
+   "label": "T.7",
+   "caption": "For loading the crucible, swing the arm back over the cabinet: it clicks into the parked dimple, 90 deg round.",
+   "start_frame": 281,
+   "end_frame": 322
+  },
+  {
+   "label": "T.8",
+   "caption": "The lid opens and closes under the parked arm.",
+   "start_frame": 323,
+   "end_frame": 373
+  },
+  {
+   "label": "T.9",
+   "caption": "Swing it back: it clicks into the working dimple, and the camera is aimed as before.",
+   "start_frame": 374,
+   "end_frame": 428
+  }
+ ]
+}
