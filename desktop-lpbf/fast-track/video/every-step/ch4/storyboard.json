@@ -19,7 +19,7 @@
    "id": "4.0002",
    "section": "Chapter 4",
    "heading": "Where this stands",
-   "say": "Nothing here has been wired or powered yet, and no electrician, laser safety officer or EHS reviewer has looked at it. Some of it is bought: on December 18 the lab ordered the five scan controller boards, the heater supply and the limit controller. The two 15 volt supplies for the head were still pending. And there is far more than in the first cut: a list of 191 wires, every terminal and core, and drawings for every plate.",
+   "say": "Nothing here has been wired or powered yet, and no electrician, laser safety officer or EHS reviewer has looked at it. Some of it is bought: on December 18 the lab ordered the five scan controller boards, the heater supply, the limit controller and a used trace oxygen analyzer. The two 15 volt supplies for the head were still pending. And there is far more than in the first cut: a list of 191 wires, every terminal and core, and drawings for every plate.",
    "visual": {
     "type": "list",
     "title": "What exists today (2026-12-22)",
@@ -60,7 +60,7 @@
       "tag": "model"
      },
      {
-      "text": "Bought Dec 18: 5 scan controller boards, HRP-600-24, CN708",
+      "text": "Bought Dec 18: 5 scan boards, HRP-600-24, CN708, AO3000",
       "value": "bought.csv",
       "tag": "source"
      },
@@ -3102,7 +3102,7 @@
    "id": "4.0064",
    "section": "Safety chain",
    "heading": "The laser's rear panel: what plugs in",
-   "say": "Here is everything that plugs into the laser's rear panel, as the review lists it. Mains comes in on an I E C C14 inlet. The serial port takes the U S B set. The analog and modulation inputs take a lead from the scan controller's gate and power plug: the laser has a 15 pin D-sub and a B N C, not the 25 pin plug the RTC4 era assumed. The interlock and reset sockets wait on their coding. Read all of it the working day after the laser lands.",
+   "say": "Here is everything that plugs into the laser's rear panel, as the review lists it. Mains comes in on an I E C C14 inlet. The serial port takes the U S B set. The analog and modulation inputs take a lead from the scan controller's gate and 0 to 10 volt plug: the laser has a 15 pin D-sub and a B N C, not the 25 pin plug the RTC4 era assumed. The interlock and reset sockets wait on their coding. Read all of it the working day after the laser lands.",
    "visual": {
     "type": "image",
     "path": "desktop-lpbf/fast-track/video/every-step/ch4/assets/v21-laser-panel.png"

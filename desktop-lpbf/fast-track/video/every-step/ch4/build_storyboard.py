@@ -274,7 +274,6 @@ A30_SPLIT = rx(BA30["notes"], r"the boards and assembly about \$(\d+), and UPS D
                None)
 
 
-
 def spoken_date(t):
     """'Jan 4-7' -> 'January 4 to 7' for the narration (Kokoro reads 'Dec' as 'deck')."""
     for a, b in (("Jan ", "January "), ("Dec ", "December "), ("Fri ", "Friday, ")):
@@ -500,7 +499,7 @@ def build():
     beat("Where this stands",
          f"Nothing here has been wired or powered yet, and no electrician, laser safety officer or EHS reviewer has "
          f"looked at it. Some of it is bought: on December 18 the lab ordered the five scan controller boards, the heater "
-         f"supply and the limit controller. The two 15 volt supplies for the head were still pending. And there is far "
+         f"supply, the limit controller and a used trace oxygen analyzer. The two 15 volt supplies for the head were still pending. And there is far "
          f"more than in the first cut: a list of {N_WIRES} wires, every terminal and core, and drawings for every plate.",
          lst("What exists today (2026-12-22)", [
              (f"Wire list: {N_WIRES} wires, from, to, size, color, length", "PR 506", "model"),
@@ -510,7 +509,7 @@ def build():
              ("Pico 2 XY2-100 firmware, tested on the host", "PR 556", "model"),
              ("Piston and hopper board: schematic, no layout", "PR 554, merged", "model"),
              ("Gas details: flow cap, relief, gauge, decay test", "PR 506", "model"),
-             ("Bought Dec 18: 5 scan controller boards, HRP-600-24, CN708", "bought.csv", "source"),
+             ("Bought Dec 18: 5 scan boards, HRP-600-24, CN708, AO3000", "bought.csv", "source"),
              ("Pending since Dec 18: 2 × HDR-150-15, C3's input board", "bought.csv", "source"),
          ]),
          [F("Hardware wired", "none yet", "gap"), F("Electrician review", "not yet", "gap"),
@@ -1174,7 +1173,7 @@ def build():
     beat("The laser's rear panel: what plugs in",
          f"Here is everything that plugs into the laser's rear panel, as the review lists it. Mains comes in on an I E C "
          f"C14 inlet. The serial port takes the U S B set. The analog and modulation inputs take a lead from the scan "
-         f"controller's gate and power plug: the laser has a 15 pin D-sub and a B N C, not the 25 pin plug the RTC4 era "
+         f"controller's gate and 0 to 10 volt plug: the laser has a 15 pin D-sub and a B N C, not the 25 pin plug the RTC4 era "
          f"assumed. The interlock and reset sockets wait on their coding. Read all of it the working day after the laser "
          f"lands.",
          img("v21-laser-panel.png"),

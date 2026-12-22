@@ -18,7 +18,7 @@ build fails if a file stops saying it.
 
 | v2 | v2.1 | | What changed, and why |
 |---|---|---|---|
-| 4.0002 | 4.0002 | changed | "Where this stands" is dated 2026-12-22. It has a bought row (Dec 18: five scan controller boards, the HRP-600-24, the CN708) and a pending row (two HDR-150-15, C3's input board), both from `bought.csv`, plus a fact saying the boards arrive Jan 4-7. Item 13. |
+| 4.0002 | 4.0002 | changed | "Where this stands" is dated 2026-12-22. It has a bought row (Dec 18: five scan controller boards, the HRP-600-24, the CN708, the AO3000) and a pending row (two HDR-150-15, C3's input board), both from `bought.csv`, plus a fact saying the boards arrive Jan 4-7. Item 13. |
 | 4.0003 | 4.0003 | changed | The "Now (v2.1)" column says no RTC4 or PC was bought, and the laser's row says 15 A, or 20 A only if the electrician approves a C13 cord. Items 7, 8. |
 | 4.0012 | 4.0012 | changed | Adds C3, the 24DIA16 RS-485 board and its USB-RS485 adapter (about $25, ordered Dec 18, pending in `bought.csv`), and a gap banner, because PR 506 builds U10 instead. Item 13. |
 | 4.0017 | 4.0017 | changed | The 12/3 SJOOW now feeds only the cabinet: the laser takes a molded C13 cord (Jan 4 list). "The PC" is gone from the narration. The clip changes from v4 ch3 408.1-433.7 s to 86.8-94.4 s (the mains gland and cord, captioned as v1 parts). The old segment showed the RTC4's plugs and a DB-25 laser cable, not the cord. Items 7, 8. |
