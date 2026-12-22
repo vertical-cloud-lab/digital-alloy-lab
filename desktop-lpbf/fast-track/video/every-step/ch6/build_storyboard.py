@@ -1292,8 +1292,9 @@ def build(d: dict) -> dict:
     B(sec, "S2's power steps: parked or circling", f"""How S2 spreads the beam isn't settled. The review parks it on
       the lens, with the window and cover slide out for the power steps, the lens centered within half a millimeter
       on the guide beam, the collimator confirmed as 5 millimeters, and a parked-beam mode in ftctl. Pull requests 505
-      and 508 circle it instead, with no lens and the window and slide in, but nobody has checked the 150 watt limit
-      for that circle, and PR 508 runs it in one gate of about a second, against the 50 milliseconds 06d allows. It is
+      and 508 circle it instead, with no lens and the window and slide in, but nobody has checked Kentek's limit of 150 watts per
+      square centimeter for that circle, and PR 508 runs it in one gate of about a second, against the 50
+      milliseconds that rule zero-six-D allows. It is
       settled by Wednesday {md(D['s2_decide'][0])}; this chapter doesn't pick.""",
       img("s2-setup.png"),
       [("Parked", "lens, window and slide out; reads 0.5-4 % low", "model"),
@@ -1306,7 +1307,7 @@ def build(d: dict) -> dict:
     B(sec, "First emission, at the 40 watt floor", f"""The first emission is low power, straight into the dump, box closed:
       ftctl's floor, {fmt(floor_W, 0)} watts. Before 50 watts, a 5 to 10 watt burn of under a second on thermal paper
       shows where the beam lands. Then 10, 25 and 50 percent, watching the STA word and the dump's water. Full power
-      comes about {md(D['s2'][0])} in the middle case, inside the laser's window, and only after the LSO signs.""",
+      comes, in the middle case, about {md(D['s2'][0])}, inside the laser's window, and only after the LSO signs.""",
       img(f"{IMG}/cad-s2.png", "S2", repo=True),
       [("Power", f"{fmt(floor_W, 0)} W, the {fmt(las.min_setpoint_pct, 0)} % floor", "source"),
        ("Burn check", "5-10 W, under 1 s, thermal paper", "source"),
@@ -1953,6 +1954,10 @@ def main():
             draw_assets(d, root / REL / "assets")
             pr_assets(root, root / REL / "assets")
     story = build(d)
+    months = {"Jan": "January", "Feb": "February", "Mar": "March", "Nov": "November", "Dec": "December"}
+    for b in story["beats"]:
+        if b.get("v21"):   # v2.1: Kokoro reads "Jan 12" as a name; v2's own beats keep their narration
+            b["say"] = re.sub(r"\b(Jan|Feb|Mar|Nov|Dec)\b(?= \d)", lambda m: months[m.group(1)], b["say"])
     (root / REL / "storyboard.json").write_text(json.dumps(story, indent=1, ensure_ascii=False) + "\n")
     words = sum(len(b["say"].split()) for b in story["beats"])
     print(f"ch6: {len(story['beats'])} beats, {words} words")

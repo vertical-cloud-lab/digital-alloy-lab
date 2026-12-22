@@ -747,8 +747,8 @@ def before(S: Story, c: dict):
     S.add(sec, "Bench work: planned Dec 23 and 30, now January",
           "The break plan had two bench days to finish what the vendors send: December 23 for the SendCutSend "
           "brackets and gussets and the first laser-cut plates, and December 30 for the rest. Those pieces weren't "
-          "bought before the break. All but one are on the January 4 list, and they land about January 8 to 13 in "
-          "the review's middle case, so the bench work moves into January, beside the Haas sessions. It isn't "
+          "bought before the break. All but one are on the January 4 list, and the review's middle case has them "
+          "landing about January 8 to 13, so the bench work moves into January, beside the Haas sessions. It isn't "
           "re-planned yet.",
           lst("PR 545's bench sessions, and when the pieces land now",
               [(f"{dmd(r['date'])}, {r['person']}, {r['hours_expected']} h: {r['pieces_or_task']}",
@@ -803,7 +803,7 @@ def bought(S: Story, c: dict):
     S.add(sec, "MK-09c: four angle brackets (SendCutSend)",
           f"SendCutSend machines the four angle brackets that join the plates to the cross-beams, from its own 6061 "
           f"at plus or minus five thousandths of an inch. They weren't bought before the break: they are on the "
-          f"January 4 list, {say_money(num(r['usd']))}, and land about January 13 in the review's middle case. At "
+          f"January 4 list, {say_money(num(r['usd']))}, and land about January 13, the review's middle case. At "
           "the bench they are deburred and checked; the shop would have needed about four hours for them.",
           img("drw-MK-09c.png"),
           [F("Price", f"{money(num(r['usd']))} for {r['qty']}, Jan 4 list", "source"),

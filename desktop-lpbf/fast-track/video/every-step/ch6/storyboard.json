@@ -183,7 +183,7 @@
    "id": "6.0005",
    "section": "Overview",
    "heading": "Commissioning inside the return windows",
-   "say": "Here is the calendar, all estimates, in the review's middle case. Several used parts can go back within 30 days, so their tests come first. The scan head is powered the day it lands, and driven from the board on the bench by Jan 15, after the board's gate on Jan 12. S1's checks come Jan 21, full power into the dump Jan 25, inside the laser's window, first tracks Jan 28, and the first coupons Feb 8.",
+   "say": "Here is the calendar, all estimates, in the review's middle case. Several used parts can go back within 30 days, so their tests come first. The scan head is powered the day it lands, and driven from the board on the bench by January 15, after the board's gate on January 12. S1's checks come January 21, full power into the dump January 25, inside the laser's window, first tracks January 28, and the first coupons February 8.",
    "visual": {
     "type": "image",
     "path": "desktop-lpbf/fast-track/video/every-step/ch6/assets/calendar.png",
@@ -749,7 +749,7 @@
    "id": "6.0019",
    "section": "The scan controller and the bench gate",
    "heading": "The used head, tested in its window",
-   "say": "No RTC4 card was bought, so the board is the only thing that can drive the used head, and its eBay window closes Jan 21–25. Test it in two steps. The day it lands, Dec 22–26, check its power pins by continuity and, if the lab has a bench supply, power it at plus and minus 15 volts with a half amp limit and see the servos hold. The day the board passes its gate, drive the head from it on a bench lash-up, finished by Friday Jan 15.",
+   "say": "No RTC4 card was bought, so the board is the only thing that can drive the used head, and its eBay window closes January 21–25. Test it in two steps. The day it lands, December 22–26, check its power pins by continuity and, if the lab has a bench supply, power it at plus and minus 15 volts with a half amp limit and see the servos hold. The day the board passes its gate, drive the head from it on a bench lash-up, finished by Friday January 15.",
    "visual": {
     "type": "image",
     "path": "desktop-lpbf/fast-track/img/lo-head.png",
@@ -929,7 +929,7 @@
    "id": "6.0022",
    "section": "S1 · arrival, no emission",
    "heading": "The laser arrives: the no-emission check",
-   "say": "The laser's incoming test is chapter 1's. It lands Dec 28–30, or on January 4, as a 100 pound parcel, and its window closes Jan 27–30, about Feb 3 if it lands in January. Commissioning carries straight on: read its status, alarms, hours and fault log over the serial port, and confirm the red guide laser shows through the collimator. No emission until the LSO registers it.",
+   "say": "The laser's incoming test is chapter 1's. It lands December 28–30, or on January 4, as a 100 pound parcel, and its window closes January 27–30, about February 3 if it lands in January. Commissioning carries straight on: read its status, alarms, hours and fault log over the serial port, and confirm the red guide laser shows through the collimator. No emission until the LSO registers it.",
    "visual": {
     "type": "image",
     "path": "desktop-lpbf/fast-track/img/lo-laser.png",
@@ -1069,7 +1069,7 @@
    "id": "6.0025",
    "section": "S1 · arrival, no emission",
    "heading": "The 2003 scan head on the bench",
-   "say": "The scan head came with no manual, and it lands Dec 22–26. Check its power pins by continuity against the maker's sheet, then power it from a bench supply limited to half an amp. Before any beam, the controller must read the head's power and temperature bits as good.",
+   "say": "The scan head came with no manual, and it lands December 22–26. Check its power pins by continuity against the maker's sheet, then power it from a bench supply limited to half an amp. Before any beam, the controller must read the head's power and temperature bits as good.",
    "visual": {
     "type": "image",
     "path": "desktop-lpbf/fast-track/img/lo-head.png",
@@ -1695,7 +1695,7 @@
    "id": "6.0039",
    "section": "S2 · first emission and power",
    "heading": "S2's power steps: parked or circling",
-   "say": "How S2 spreads the beam isn't settled. The review parks it on the lens, with the window and cover slide out for the power steps, the lens centered within half a millimeter on the guide beam, the collimator confirmed as 5 millimeters, and a parked-beam mode in ftctl. Pull requests 505 and 508 circle it instead, with no lens and the window and slide in, but nobody has checked the 150 watt limit for that circle, and PR 508 runs it in one gate of about a second, against the 50 milliseconds 06d allows. It is settled by Wednesday Dec 30; this chapter doesn't pick.",
+   "say": "How S2 spreads the beam isn't settled. The review parks it on the lens, with the window and cover slide out for the power steps, the lens centered within half a millimeter on the guide beam, the collimator confirmed as 5 millimeters, and a parked-beam mode in ftctl. Pull requests 505 and 508 circle it instead, with no lens and the window and slide in, but nobody has checked Kentek's limit of 150 watts per square centimeter for that circle, and PR 508 runs it in one gate of about a second, against the 50 milliseconds that rule zero-six-D allows. It is settled by Wednesday December 30; this chapter doesn't pick.",
    "visual": {
     "type": "image",
     "path": "desktop-lpbf/fast-track/video/every-step/ch6/assets/s2-setup.png"
@@ -1738,7 +1738,7 @@
    "id": "6.0040",
    "section": "S2 · first emission and power",
    "heading": "First emission, at the 40 watt floor",
-   "say": "The first emission is low power, straight into the dump, box closed: ftctl's floor, 40 watts. Before 50 watts, a 5 to 10 watt burn of under a second on thermal paper shows where the beam lands. Then 10, 25 and 50 percent, watching the STA word and the dump's water. Full power comes about Jan 25 in the middle case, inside the laser's window, and only after the LSO signs.",
+   "say": "The first emission is low power, straight into the dump, box closed: ftctl's floor, 40 watts. Before 50 watts, a 5 to 10 watt burn of under a second on thermal paper shows where the beam lands. Then 10, 25 and 50 percent, watching the STA word and the dump's water. Full power comes, in the middle case, about January 25, inside the laser's window, and only after the LSO signs.",
    "visual": {
     "type": "image",
     "path": "desktop-lpbf/fast-track/img/cad-s2.png",
@@ -1944,7 +1944,7 @@
    "id": "6.0044",
    "section": "S2 · first emission and power",
    "heading": "Cooling: loop R, commissioned before S2",
-   "say": "Cooling is loop R now: a chiller and a booster pump for the laser and the head, and tap water for the dump. The chiller isn't bought; Cloudray's CW-6000DN was ruled out on December 18. Commission the loop before S2's interlocks, about Jan 13–15: fill it with distilled water, run the booster and chiller with the laser's line on gauges, and check that the interlock drops each way. If a CW-5200 is bought, log the water for 30 minutes at 400 watts at S2; past 24 degrees, order a CW-6000.",
+   "say": "Cooling is loop R now: a chiller and a booster pump for the laser and the head, and tap water for the dump. The chiller isn't bought; Cloudray's CW-6000DN was ruled out on December 18. Commission the loop before S2's interlocks, about January 13–15: fill it with distilled water, run the booster and chiller with the laser's line on gauges, and check that the interlock drops each way. If a CW-5200 is bought, log the water for 30 minutes at 400 watts at S2; past 24 degrees, order a CW-6000.",
    "visual": {
     "type": "list",
     "title": "Commissioning loop R (the review §5, What to do 5)",

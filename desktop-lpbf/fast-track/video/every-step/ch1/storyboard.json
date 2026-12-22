@@ -82,12 +82,17 @@
     },
     {
      "k": "Now total",
-     "v": "$34,029",
+     "v": "$34,213 (Dec 19)",
      "tag": "model"
     },
     {
      "k": "Cap",
      "v": "$35,000",
+     "tag": "source"
+    },
+    {
+     "k": "v2.1 reads",
+     "v": "PR 294 @ ef2f433",
      "tag": "source"
     }
    ],
@@ -736,7 +741,7 @@
    "id": "1.0012",
    "section": "The $35,000 cap",
    "heading": "Before, now and later",
-   "say": "Before the cap, FT-1's order rows came to about $62,000 of hardware. The plan on open pull request 562 buys about $33,000 now. With the shipping that is known and the sales tax on card and eBay buys, that is about $34,000 against the cap, $971 under. About $26,000 more waits for a later budget.",
+   "say": "Before the cap, FT-1's order rows came to about $62,000 of hardware. On December 17, the plan on open pull request 562 bought about $33,000 now. With the shipping that is known and the sales tax on card and eBay buys, that came to about $34,000 against the cap, $971 under. After the December 18 orders, the December 19 check puts it $787 under. About $26,000 more waits for a later budget.",
    "visual": {
     "type": "image",
     "path": "desktop-lpbf/fast-track/video/every-step/ch1/assets/cap.png"
@@ -764,7 +769,7 @@
     },
     {
      "k": "Headroom",
-     "v": "$971",
+     "v": "$971 Dec 17; $787 Dec 19",
      "tag": "model"
     },
     {
@@ -777,7 +782,8 @@
    "prs": [
     562
    ],
-   "min_s": 10
+   "min_s": 10,
+   "v21": "changed"
   },
   {
    "id": "1.0013",
@@ -5949,7 +5955,7 @@
    "id": "1.0118",
    "section": "Wrap-up",
    "heading": "Where the sources disagree",
-   "say": "For reviewers, here is where the sources disagree. The totals differ by branch and by date. The two open pull requests differ on the analyzer's air test. First coupons were February 4 in the break plan, late January in pull request 562, and February 8 in the review's middle case. And the receiving draft still sends the laser to the freight dock, where it can't go now.",
+   "say": "For reviewers, here is where the sources disagree. The totals differ by branch and by date. The two open pull requests differ on the analyzer's air test. First coupons were February 4 under the break plan, late January under pull request 562, and February 8 under the review's middle case. And the receiving draft still sends the laser to the freight dock, where it can't go now.",
    "visual": {
     "type": "table",
     "title": "Disagreements",

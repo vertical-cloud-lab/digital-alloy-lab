@@ -382,7 +382,15 @@ def edits(c: dict) -> dict:
             "changed.",
         rows={1: {"text": "Scan controller board in place of the Windows PC; the RTC4 a fallback, not bought"},
               4: {"text": "A chiller in place of the chilled-water loop (which one: open)"}},
-        add_row=("v2.1: the Dec 18 orders and the Dec 19 review (PR 294)", "ef2f433", "source")))
+        add_row=("v2.1: the Dec 18 orders and the Dec 19 review (PR 294)", "ef2f433", "source"),
+        facts_set={"Now total": F("Now total", "$34,213 (Dec 19)", "model")},
+        facts_add=[F("v2.1 reads", "PR 294 @ ef2f433", "source")]))
+    E["1.0005"] = ("Before, now and later", dict(
+        say="Before the cap, FT-1's order rows came to about $62,000 of hardware. On December 17, the plan on open "
+            "pull request 562 bought about $33,000 now. With the shipping that is known and the sales tax on card "
+            "and eBay buys, that came to about $34,000 against the cap, $971 under. After the December 18 orders, "
+            "the December 19 check puts it $787 under. About $26,000 more waits for a later budget.",
+        facts_set={"Headroom": F("Headroom", "$971 Dec 17; $787 Dec 19", "model")}))
     E["1.0003"] = ("What this chapter rests on", dict(
         say="The base is the fast-track branch as it stood on December 18. Most of this chapter also rests on open "
             "pull requests, each pinned to the commit read here. A beat that uses one says so in its header. The "
@@ -785,8 +793,8 @@ def edits(c: dict) -> dict:
         facts=[F("Headroom", "$787", "model"), F("Review's changes", "$390 or $1,190", "estimate")]))
     E["1.0110"] = ("Where the sources disagree", dict(
         say="For reviewers, here is where the sources disagree. The totals differ by branch and by date. The two "
-            "open pull requests differ on the analyzer's air test. First coupons were February 4 in the break "
-            "plan, late January in pull request 562, and February 8 in the review's middle case. And the receiving "
+            "open pull requests differ on the analyzer's air test. First coupons were February 4 under the break "
+            "plan, late January under pull request 562, and February 8 under the review's middle case. And the receiving "
             "draft still sends the laser to the freight dock, where it can't go now.",
         visual=table("Disagreements", ["What", "One source", "The other"],
                      [["Now total", "PR 562, Dec 17: $34,029", "check.py, Dec 19: $34,213"],

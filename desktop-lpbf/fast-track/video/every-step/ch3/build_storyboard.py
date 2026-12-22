@@ -99,6 +99,8 @@ FIT = json.loads(prf(562, B562 + "cad/out/fit.json").read_text())
 MODJ = json.loads(prf(562, B562 + "out/modules.json").read_text())
 BMR = prf(562, B562 + "README.md").read_text()
 SUM562 = json.loads(prf(562, "desktop-lpbf/fast-track/budget-35k/out/summary.json").read_text())
+# v2.1: the cap after the Dec 18 orders (check.py, Dec 19), as PR 294 records it
+SUM21 = json.loads(es.base_file(str(FT / "budget-35k/out/summary.json")).read_text())
 SUMB = json.loads((ROOT / FT / "budget-35k/out/summary.json").read_text())
 BUD = (ROOT / FT / "budget-35k/README.md").read_text()
 _thr = r"(\d+) N usable against the T3 bed's (\d+(?:\.\d+)?)"
@@ -1812,9 +1814,10 @@ card_list("FT-1 now, against version 1",
            {"text": f"Tall Ø40 module ({PIECE['tall Ø40 (new)'][1]})", "value": "new", "tag": "source"},
            {"text": f"T3 module ({PIECE['T3 (in PR 557)'][1]})", "value": "now", "tag": "source"},
            {"text": f"Shared interface ({PIECE['shared interface'][1]})", "value": "new", "tag": "source"},
-           {"text": f"Now, all three modules: {money(SUM562['now_total'])}", "value": f"{money(SUM562['headroom'])} "
-                                                                                       "under", "tag": "model"}],
+           {"text": f"Now, after the Dec 18 orders: {money(SUM21['now_total'])}", "value": f"{money(SUM21['headroom'])} "
+                                                                                     "under", "tag": "model"}],
           min_s=14, prs=[562])
+BEATS[-1]["v21"] = "changed"   # v2.1: PR 562's $34,029 (Dec 17) becomes check.py's total after the Dec 18 orders
 
 mark("FT-1")
 sec("FT-1 · out with the hand-spreading parts")

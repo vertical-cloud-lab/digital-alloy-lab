@@ -7088,8 +7088,8 @@
       "tag": "source"
      },
      {
-      "text": "Now, all three modules: $34,029",
-      "value": "$971 under",
+      "text": "Now, after the Dec 18 orders: $34,213",
+      "value": "$787 under",
       "tag": "model"
      }
     ]
@@ -7099,7 +7099,8 @@
    "prs": [
     562
    ],
-   "min_s": 14
+   "min_s": 14,
+   "v21": "changed"
   },
   {
    "id": "3.0152",
