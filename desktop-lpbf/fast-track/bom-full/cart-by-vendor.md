@@ -11,7 +11,7 @@ Packs to order for one FT-1 (with its three beds), spares included. The shop rou
 | AutomationDirect | 51 | $3,785 |
 | Pico Technology | 1 | $2,999 |
 | Cleatech | 1 | $2,730 |
-| eBay: OCO Industrial (El Paso TX) | 1 | $2,400 |
+| eBay: OCO Industrial (El Paso TX) | 1 | $2,100 |
 | Uline | 15 | $1,994 |
 | Digi-Key | 18 | $1,742 |
 | 80/20 Inc. | 17 | $1,596 |
@@ -243,11 +243,11 @@ Packs to order for one FT-1 (with its three beds), spares included. The shop rou
 |---|---|---|---|---|---|---|---|
 | 2100-2-E | Inert glovebox for powder loading, Cleatech 2100-2-E | 1 x 1 each | $2,730 | $2,730 |  | B0508 |  |
 
-## eBay: OCO Industrial (El Paso TX): $2,400
+## eBay: OCO Industrial (El Paso TX): $2,100
 
 | part number | item | packs | per pack | total | route | BOM row | page |
 |---|---|---|---|---|---|---|---|
-| IPG YLR-400-SM-EOS (M6860) | 400 W single-mode CW fiber laser, 1070 nm, IPG YLR-400-SM-EOS, 6U water-cooled 19 in. chassis, used, with its process fiber and IPG collimator | 1 x 1 each | $2,400 | $2,400 |  | B0073 | [link](https://ocoindustrial.com/ipg-laser-ylr-400-sm-eos-single-mode-fiber-laser-400w-m6860) |
+| IPG YLR-400-SM-EOS (M6860) | 400 W single-mode CW fiber laser, 1070 nm, IPG YLR-400-SM-EOS, 6U water-cooled 19 in. chassis, used, with its process fiber and IPG collimator | 1 x 1 each | $2,100 | $2,100 |  | B0073 | [link](https://ocoindustrial.com/ipg-laser-ylr-400-sm-eos-single-mode-fiber-laser-400w-m6860) |
 
 ## Uline: $1,994
 
