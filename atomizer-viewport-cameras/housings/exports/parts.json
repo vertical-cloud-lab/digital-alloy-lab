@@ -1,0 +1,311 @@
+{
+ "units": {
+  "front": "exports/front_unit.step",
+  "door": "exports/door_unit.step",
+  "top": "exports/top_unit.step"
+ },
+ "parts": [
+  {
+   "name": "front_box",
+   "unit": "front",
+   "material": "PETG, black",
+   "note": "base plate, spigot, walls, camera and Pi bosses; print on its base plate",
+   "bbox_mm": [
+    138.0,
+    138.0,
+    53.0
+   ],
+   "volume_cm3": 115.9,
+   "grams_petg": 147.0,
+   "stl": "exports/stl/front_box.stl",
+   "valid": true
+  },
+  {
+   "name": "front_bezel",
+   "unit": "front",
+   "material": "PETG, black",
+   "note": "holds the 5 in display; print face down",
+   "bbox_mm": [
+    134.9,
+    109.0,
+    17.5
+   ],
+   "volume_cm3": 62.8,
+   "grams_petg": 80.0,
+   "stl": "exports/stl/front_bezel.stl",
+   "valid": true
+  },
+  {
+   "name": "door_box",
+   "unit": "door",
+   "material": "PETG, black",
+   "note": "skirt over the window nut, magnet pockets, camera bosses; print on its back",
+   "bbox_mm": [
+    154.3,
+    104.0,
+    46.0
+   ],
+   "volume_cm3": 90.4,
+   "grams_petg": 115.0,
+   "stl": "exports/stl/door_box.stl",
+   "valid": true
+  },
+  {
+   "name": "door_bezel",
+   "unit": "door",
+   "material": "PETG, black",
+   "note": "holds the Touch Display 2; print face down",
+   "bbox_mm": [
+    154.3,
+    102.3,
+    18.5
+   ],
+   "volume_cm3": 59.8,
+   "grams_petg": 76.0,
+   "stl": "exports/stl/door_bezel.stl",
+   "valid": true
+  },
+  {
+   "name": "top_detent_collar",
+   "unit": "top",
+   "material": "ASA",
+   "note": "clamped to the post (M4); dimples for working and parked",
+   "bbox_mm": [
+    44.0,
+    52.0,
+    14.0
+   ],
+   "volume_cm3": 19.3,
+   "grams_petg": 25.0,
+   "stl": "exports/stl/top_detent_collar.stl",
+   "valid": true
+  },
+  {
+   "name": "top_hub",
+   "unit": "top",
+   "material": "ASA",
+   "note": "turns on the post; extrusion socket; M6 ball plunger",
+   "bbox_mm": [
+    48.7,
+    70.5,
+    31.5
+   ],
+   "volume_cm3": 53.3,
+   "grams_petg": 68.0,
+   "stl": "exports/stl/top_hub.stl",
+   "valid": true
+  },
+  {
+   "name": "top_camera_pod",
+   "unit": "top",
+   "material": "ASA or PA6-CF",
+   "note": "round the HQ Camera's board; print on its front face",
+   "bbox_mm": [
+    56.0,
+    46.0,
+    24.0
+   ],
+   "volume_cm3": 12.7,
+   "grams_petg": 16.0,
+   "stl": "exports/stl/top_camera_pod.stl",
+   "valid": true
+  },
+  {
+   "name": "top_pod_lid",
+   "unit": "top",
+   "material": "ASA or PA6-CF",
+   "note": "closes the pod",
+   "bbox_mm": [
+    46.0,
+    46.0,
+    6.0
+   ],
+   "volume_cm3": 6.7,
+   "grams_petg": 8.0,
+   "stl": "exports/stl/top_pod_lid.stl",
+   "valid": true
+  },
+  {
+   "name": "top_pod_yoke",
+   "unit": "top",
+   "material": "ASA or PA6-CF",
+   "note": "tilt (M5 through the pod) and pan (M5 into the extrusion)",
+   "bbox_mm": [
+    65.0,
+    22.0,
+    59.4
+   ],
+   "volume_cm3": 16.0,
+   "grams_petg": 20.0,
+   "stl": "exports/stl/top_pod_yoke.stl",
+   "valid": true
+  },
+  {
+   "name": "top_display_box",
+   "unit": "top",
+   "material": "ASA",
+   "note": "holds the Pi 5; hangs under the extrusion's tip on one M5; print on its back",
+   "bbox_mm": [
+    96.0,
+    122.6,
+    37.5
+   ],
+   "volume_cm3": 70.3,
+   "grams_petg": 89.0,
+   "stl": "exports/stl/top_display_box.stl",
+   "valid": true
+  },
+  {
+   "name": "top_display_bezel",
+   "unit": "top",
+   "material": "ASA",
+   "note": "holds the 2.8 in display; print face down",
+   "bbox_mm": [
+    96.0,
+    98.0,
+    10.5
+   ],
+   "volume_cm3": 20.8,
+   "grams_petg": 26.0,
+   "stl": "exports/stl/top_display_bezel.stl",
+   "valid": true
+  }
+ ],
+ "top_geometry": {
+  "window": [
+   0.0,
+   -91.6,
+   1470.0
+  ],
+  "normal": [
+   0.0,
+   -0.7,
+   0.7
+  ],
+  "aim": [
+   0.0,
+   0.0,
+   1239.2
+  ],
+  "look": [
+   0.0,
+   0.4,
+   -0.9
+  ],
+  "lens": [
+   0.0,
+   -165.4,
+   1655.9
+  ],
+  "post": [
+   -90.0,
+   195.0,
+   1603.4
+  ],
+  "heading": [
+   0.2,
+   -1.0,
+   0.0
+  ],
+  "r_cam": 371.51,
+  "off_normal": 23.35,
+  "below_level": 68.35,
+  "facet": 45.0
+ },
+ "measurements": {
+  "ring_af": {
+   "value": 168.0,
+   "source": "LED ring across flats: 12 sides of 45 mm (IMG_0810); 170 across by tape (IMG_0809)"
+  },
+  "ring_depth": {
+   "value": 49.0,
+   "source": "LED ring depth, front face to back edge: A = 49 (comment); 48.x on the caliper (IMG_0826)"
+  },
+  "ring_face": {
+   "value": 140.0,
+   "source": "LED ring's front face across: 140.04 on the caliper (IMG_0828); dished towards the hole"
+  },
+  "ring_hole": {
+   "value": 65.0,
+   "source": "hole through the LED ring (IMG_0812)"
+  },
+  "ring_glass": {
+   "value": 35.0,
+   "source": "LED ring's front edge down to the glass (comment)"
+  },
+  "pod": {
+   "value": [
+    85.0,
+    30.0
+   ],
+   "source": "switch pod footprint, along the ring's edge x out from it (IMG_0811); at 3 o'clock (IMG_0821)"
+  },
+  "pod_depth": {
+   "value": 46.0,
+   "source": "switch pod depth: 45.9 on the caliper (IMG_0827); read as the pod, the ring being A"
+  },
+  "port_nut": {
+   "value": 148.1,
+   "source": "front port nut, DIN 11851 DN100 (IMG_0813)"
+  },
+  "port_glass": {
+   "value": 99.0,
+   "source": "front port clear glass (IMG_0814)"
+  },
+  "port_tilt": {
+   "value": 41.0,
+   "source": "front port's slope (comment), read as its axis rising 41 deg from level"
+  },
+  "furnace_gap": {
+   "value": 0.0,
+   "source": "D: the furnace foot touches the LED ring's back edge at the top (comment)"
+  },
+  "door_nut": {
+   "value": 78.0,
+   "source": "door window nut, DIN 11851 DN40 (IMG_0818)"
+  },
+  "door_open": {
+   "value": 36.9,
+   "source": "door window clear opening inside the PTFE ring (IMG_0816)"
+  },
+  "door_above": {
+   "value": 34.6,
+   "source": "door window nut's top up to the furnace above: 34.57 on the caliper (IMG_0829)"
+  },
+  "door_below": {
+   "value": 8.0,
+   "source": "door window nut's bottom down to the stack's flange: about 8 (comment)"
+  },
+  "door_hinge_side": {
+   "value": 27.0,
+   "source": "door window nut's edge to the hinge plate, scaled off IMG_0829 (est.)"
+  },
+  "door_knob_side": {
+   "value": 70.0,
+   "source": "door window nut's edge to the star knob, scaled off IMG_0829 (est.)"
+  },
+  "door_nut_proud": {
+   "value": 25.0,
+   "source": "how far the door window's nut stands off the door (est., not measured)"
+  },
+  "lid_window": {
+   "value": [
+    68.0,
+    58.0
+   ],
+   "source": "lid window opening, J x K (comment)"
+  },
+  "lid_slope": {
+   "value": 45.0,
+   "source": "lid window's slope (comment)"
+  },
+  "cabinet_top": {
+   "value": 1603.4,
+   "source": "top of the blue cabinet above the floor: 63 1/8 in (comment)"
+  }
+ },
+ "checks": {
+  "overlaps": [],
+  "pairs_checked": 78
+ }
+}
