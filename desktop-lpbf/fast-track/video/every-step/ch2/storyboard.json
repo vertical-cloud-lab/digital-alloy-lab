@@ -24,30 +24,35 @@
    "id": "2.0002",
    "section": "Making parts",
    "heading": "Where FT-1's made parts come from",
-   "say": "Since December 16 the shops are closed over the break, so the plan changed. 6 precision pieces are bought now from Xometry and 2 from SendCutSend's CNC service. 8 pieces wait for the shop in 117 E B, which opens on January 6. 16 flat pieces come laser cut from two vendors, 4 parts print on the lab's H2D, and the two circuit boards come assembled from JLC P C B.",
+   "say": "Since December 16 the shops are closed over the break, so the plan changed. On December 18, 5 precision pieces were bought from Xometry, and the T3 block on its own order. SendCutSend's 2 C N C pieces and the 16 flat pieces from two laser cutters wait for the January 4 list. 8 pieces, and port plate S, wait for the shop in 117 E B, which opens on January 6. 4 parts print on the lab's H2D, and the scan controller boards were bought assembled from JLC P C B.",
    "visual": {
     "type": "image",
     "path": "desktop-lpbf/fast-track/video/every-step/ch2/assets/ch2-where.png"
    },
    "facts": [
     {
-     "k": "CNC bought now",
-     "v": "Xometry 6, SendCutSend 2",
+     "k": "Xometry, bought Dec 18",
+     "v": "5 pieces + MK-24-S (T3 block)",
+     "tag": "source"
+    },
+    {
+     "k": "SendCutSend CNC",
+     "v": "2 pieces, on the Jan 4 list",
      "tag": "source"
     },
     {
      "k": "117 EB from Jan 6",
-     "v": "8 pieces + the box's holes",
+     "v": "8 pieces + port plate S + the box's holes",
      "tag": "source"
     },
     {
-     "k": "Flat, ordered Dec 17",
+     "k": "Flat, on the Jan 4 list",
      "v": "16 pieces",
      "tag": "source"
     },
     {
      "k": "Source",
-     "v": "shop/out/cnc-compare.csv; order-now.md §5 (PR 562)",
+     "v": "bought.csv, shop/out/jan4.csv (PR 294 at ef2f433)",
      "tag": "source"
     },
     {
@@ -57,6 +62,7 @@
     }
    ],
    "gap": "",
+   "v21": "changed",
    "prs": [
     562
    ],
@@ -66,14 +72,14 @@
    "id": "2.0003",
    "section": "Making parts",
    "heading": "What changed since v1",
-   "say": "A lot has changed since the first version of this video. The precision pieces v1 machined over the break are now bought, because the shops are closed. The Zaber piston is gone: a B Y U built screw drive moves three swappable build modules, and it needs new parts of its own. Pull request 504 wrote the Haas programs v1 showed as missing. And the scan controller and the piston board are custom boards now.",
+   "say": "A lot has changed since the first version of this video. Five of the precision pieces v1 machined over the break were bought from Xometry on December 18, because the shops are closed. The Zaber piston is gone: a B Y U built screw drive moves three swappable build modules, and it needs new parts of its own. Pull request 504 wrote the Haas programs v1 showed as missing. And the scan controller and the piston board are custom boards now.",
    "visual": {
     "type": "list",
     "title": "v2 against v1 (4582bad)",
     "rows": [
      {
-      "text": "CNC pieces on the break: bought now, or 117 EB from Jan 6",
-      "value": "shops closed Dec 18 - Jan 5",
+      "text": "CNC: Xometry's 5 bought Dec 18; SendCutSend on the Jan 4 list",
+      "value": "MK-07 left out",
       "tag": "source"
      },
      {
@@ -121,10 +127,12 @@
     },
     {
      "k": "Details",
-     "v": "CHANGES.md in this chapter's folder"
+     "v": "CHANGES.md, CHANGES-V21.md in this folder",
+     "tag": "source"
     }
    ],
    "gap": "",
+   "v21": "changed",
    "prs": [
     562,
     504,
@@ -177,7 +185,7 @@
    "id": "2.0005",
    "section": "Making parts",
    "heading": "Who makes what, and when",
-   "say": "The break plan names the people. Chris and Jacob write the January programs on December 17 and 18. Josh and Audrey do the bench work on the bought pieces as they arrive. From January 6, Chris, Audrey, Josh and Ronnie run the three Haas machines, and Brandon reviews each day's programs and videos remotely.",
+   "say": "The break plan names the people. Chris and Jacob write the January programs on December 17 and 18. Josh and Audrey do the bench work on the bought pieces as they land, which is now from about January 6. From January 6, Chris, Audrey, Josh and Ronnie run the three Haas machines, and Brandon reviews each day's programs and videos remotely.",
    "visual": {
     "type": "list",
     "title": "People in the break plan (PR 545, shop/break-plan.md)",
@@ -191,8 +199,8 @@
       "tag": "source"
      },
      {
-      "text": "Josh: bench work on the bought pieces, Dec 23 and 30",
-      "tag": "source"
+      "text": "Josh: bench work as the pieces land, Jan 6-13 (was Dec 23, 30)",
+      "tag": "model"
      },
      {
       "text": "Audrey: receiving, bench work, 117 EB from Jan 6",
@@ -235,6 +243,7 @@
     }
    ],
    "gap": "",
+   "v21": "changed",
    "prs": [
     545
    ],
@@ -785,37 +794,41 @@
   {
    "id": "2.0017",
    "section": "Dec 17 - Jan 5",
-   "heading": "Bench work on the bought pieces",
-   "say": "Two bench days finish what the vendors send. On December 23 Josh deburrs and checks the SendCutSend brackets and gussets and the first laser-cut plates, and taps the gussets by hand. On December 30 Josh and Audrey do the rest of the flat parts as they land.",
+   "heading": "Bench work: planned Dec 23 and 30, now January",
+   "say": "The break plan had two bench days to finish what the vendors send: December 23 for the SendCutSend brackets and gussets and the first laser-cut plates, and December 30 for the rest. Those pieces weren't bought before the break. They are on the January 4 list and land about January 8 to 13 in the review's middle case, so the bench work moves into January, beside the Haas sessions. It isn't re-planned yet.",
    "visual": {
     "type": "table",
-    "title": "Bench sessions (PR 545, out/break-plan.csv)",
+    "title": "Bench sessions in PR 545's plan, and when the pieces land now",
     "cols": [
-     "Day, who",
+     "Day, who (PR 545)",
      "Pieces",
-     "Hours"
+     "Hours",
+     "Land now"
     ],
     "rows": [
      [
       "Wed Dec 23, Josh",
       "MK-01 MK-09a MK-09c MK-09d MK-09f MK-09g MK-02c MK-02e MK-12 MK-15a",
-      "6.9"
+      "6.9",
+      "Jan 8-13"
      ],
      [
       "Wed Dec 30, Audrey",
       "MK-16 MK-15b",
-      "2.5"
+      "2.5",
+      "Jan 13"
      ],
      [
       "Wed Dec 30, Josh",
       "MK-09e MK-18b MK-22a MK-02d MK-11a MK-11b MK-16",
-      "7.0"
+      "7.0",
+      "Jan 13"
      ]
     ],
     "tags": [
-     "estimate",
-     "estimate",
-     "estimate"
+     "model",
+     "model",
+     "model"
     ]
    },
    "facts": [
@@ -830,12 +843,23 @@
      "tag": "source"
     },
     {
+     "k": "Pieces land",
+     "v": "Jan 8-13, Jan 4 list's middle case",
+     "tag": "model"
+    },
+    {
+     "k": "Bench days",
+     "v": "not re-planned",
+     "tag": "gap"
+    },
+    {
      "k": "MK-15a/b",
-     "v": "on this list, but PR 562 has them wait",
+     "v": "on the Jan 4 list, but PR 562 has them wait",
      "tag": "source"
     }
    ],
-   "gap": "",
+   "gap": "Not re-planned: the bench days, now that the pieces land Jan 8-13",
+   "v21": "changed",
    "prs": [
     562,
     545
@@ -845,15 +869,16 @@
   {
    "id": "2.0018",
    "section": "Bought CNC pieces",
-   "heading": "CNC pieces bought now",
-   "say": "The C N C pieces bought now, because the shop can't make them before January 6.",
+   "heading": "CNC pieces from outside",
+   "say": "The C N C pieces from outside vendors, because the shop can't make them before January 6: Xometry's five, bought on December 18, the T3 block, and SendCutSend's brackets, which wait for the January 4 list.",
    "visual": {
     "type": "title",
-    "text": "CNC pieces bought now",
-    "sub": "SendCutSend's brackets and gussets; Xometry's six precision pieces; the T3 block"
+    "text": "CNC pieces from outside",
+    "sub": "Xometry's five, bought Dec 18; the T3 block on its own order; SendCutSend's brackets and gussets on the Jan 4 list"
    },
    "facts": [],
    "gap": "",
+   "v21": "changed",
    "prs": [
     562
    ]
@@ -861,16 +886,17 @@
   {
    "id": "2.0019",
    "section": "Bought CNC pieces",
-   "heading": "Buy now, or make in January",
-   "say": "Each piece on the path to F T 1 was weighed three ways: SendCutSend now, Xometry now, or 117 E B from January 6. Eight are bought. The SendCutSend pieces cost about $630 and land December 23; Xometry's six cost about $1,500 on its economy tier and land about January 5, when the shop would only just be starting them.",
+   "heading": "Bought, on the Jan 4 list, or made in January",
+   "say": "Each piece on the path to F T 1 was weighed three ways: SendCutSend, Xometry, or 117 E B from January 6. On December 18 Xometry's five were bought for about $820 with shipping and tax, after a holiday discount of about $400, and they land about January 6. The rod gland plate was left out. SendCutSend's two pieces, about $630, wait for the January 4 list and land about January 13.",
    "visual": {
     "type": "table",
-    "title": "Bought now (shop/out/cnc-compare.csv)",
+    "title": "Outside CNC pieces (cnc-compare.csv; bought.csv, jan4.csv at ef2f433)",
     "cols": [
      "Piece",
      "From",
      "Qty",
-     "Price",
+     "Plan price",
+     "Status",
      "In hand",
      "BYU instead"
     ],
@@ -880,80 +906,99 @@
       "SendCutSend",
       "4",
       "$531.28",
-      "Wed Dec 23",
-      "3.7 h, Jan 6"
+      "Jan 4 list",
+      "about Jan 13 (Jan 14)",
+      "3.7 h"
      ],
      [
       "MK-09g",
       "SendCutSend",
       "2",
       "$96.08",
-      "Wed Dec 23",
-      "4.9 h, Jan 6"
+      "Jan 4 list",
+      "about Jan 13 (Jan 14)",
+      "4.9 h"
      ],
      [
       "MK-02a",
       "Xometry",
       "1",
       "$195.81",
-      "Tue Jan 5",
-      "4.6 h, Jan 7"
+      "bought Dec 18",
+      "about Wed Jan 6",
+      "4.6 h"
      ],
      [
       "MK-02b",
       "Xometry",
       "1",
       "$194.57",
-      "Tue Jan 5",
-      "3.9 h, Jan 7"
+      "bought Dec 18",
+      "about Wed Jan 6",
+      "3.9 h"
      ],
      [
       "MK-04",
       "Xometry",
       "1",
       "$222.23",
-      "Tue Jan 5",
-      "7.0 h, Jan 8"
+      "bought Dec 18",
+      "about Wed Jan 6",
+      "7.0 h"
      ],
      [
       "MK-05",
       "Xometry",
       "10",
       "$268.17",
-      "Tue Jan 5",
-      "5.1 h, Jan 8"
-     ],
-     [
-      "MK-07",
-      "Xometry",
-      "1",
-      "$203.46",
-      "Tue Jan 5",
-      "6.1 h, Jan 8"
+      "bought Dec 18",
+      "about Wed Jan 6",
+      "5.1 h"
      ],
      [
       "MK-03",
       "Xometry",
       "1",
       "$250.57",
-      "Tue Jan 5",
-      "5.4 h, Jan 8"
+      "bought Dec 18",
+      "about Wed Jan 6",
+      "5.4 h"
+     ],
+     [
+      "MK-07",
+      "Xometry",
+      "1",
+      "$203.46",
+      "left out Dec 18",
+      "port plate S, BYU",
+      "6.1 h"
+     ],
+     [
+      "MK-24-S",
+      "Xometry",
+      "1",
+      "$271",
+      "bought Dec 18",
+      "about Jan 5-8",
+      "—"
      ]
     ],
     "tags": [
+     "model",
+     "model",
      "source",
      "source",
      "source",
      "source",
      "source",
      "source",
-     "source",
-     "source"
+     "estimate"
     ],
     "full": true
    },
    "facts": [],
    "gap": "",
+   "v21": "changed",
    "prs": [
     562
    ],
@@ -963,7 +1008,7 @@
    "id": "2.0020",
    "section": "Bought CNC pieces",
    "heading": "MK-09c: four angle brackets (SendCutSend)",
-   "say": "SendCutSend machines the four angle brackets that join the plates to the cross-beams, from its own 6061 at plus or minus five thousandths of an inch. They cost about $530 and arrive December 23. At the bench they are deburred and checked; the shop would have needed about four hours for them.",
+   "say": "SendCutSend machines the four angle brackets that join the plates to the cross-beams, from its own 6061 at plus or minus five thousandths of an inch. They weren't bought before the break: they are on the January 4 list, about $530, and land about January 13 in the review's middle case. At the bench they are deburred and checked; the shop would have needed about four hours for them.",
    "visual": {
     "type": "image",
     "path": "desktop-lpbf/fast-track/video/every-step/ch2/assets/drw-MK-09c.png"
@@ -971,13 +1016,13 @@
    "facts": [
     {
      "k": "Price",
-     "v": "$531.28 for 4",
+     "v": "$531.28 for 4, Jan 4 list",
      "tag": "source"
     },
     {
      "k": "In hand",
-     "v": "Wed Dec 23 (card: Tue Dec 22)",
-     "tag": "source"
+     "v": "about Jan 13 (Jan 14 high)",
+     "tag": "model"
     },
     {
      "k": "Tolerance",
@@ -991,11 +1036,12 @@
     },
     {
      "k": "Shop instead",
-     "v": "3.7 h, done Wed Jan 6",
+     "v": "3.7 h",
      "tag": "model"
     }
    ],
    "gap": "",
+   "v21": "changed",
    "prs": [
     562
    ]
@@ -1035,7 +1081,7 @@
    "id": "2.0022",
    "section": "Bought CNC pieces",
    "heading": "MK-09g: two gussets (SendCutSend)",
-   "say": "The two head-plate gussets come from SendCutSend too, for $96. SendCutSend doesn't tap, so their three holes are tapped by hand on December 23. Pull request 504 changes two of them from M5 to M4, because the head plate's power-in slot came too close for an M5: check the order against that before it is placed.",
+   "say": "The two head-plate gussets come from SendCutSend too, $96 on the January 4 list. SendCutSend doesn't tap, so their three holes are tapped by hand when they land, about January 13. Pull request 504 changes two of them from M5 to M4, because the head plate's power-in slot came too close for an M5: fix the order before it goes in on January 4.",
    "visual": {
     "type": "image",
     "path": "desktop-lpbf/fast-track/video/every-step/ch2/assets/drw-MK-09g.png"
@@ -1043,13 +1089,13 @@
    "facts": [
     {
      "k": "Price",
-     "v": "$96.08 for 2",
+     "v": "$96.08 for 2, Jan 4 list",
      "tag": "source"
     },
     {
      "k": "In hand",
-     "v": "Wed Dec 23",
-     "tag": "source"
+     "v": "about Jan 13 (Jan 14 high)",
+     "tag": "model"
     },
     {
      "k": "Bench after",
@@ -1067,7 +1113,8 @@
      "tag": "gap"
     }
    ],
-   "gap": "Check: SendCutSend's gussets are drawn with the M5 holes PR 504 changes",
+   "gap": "Fix before Jan 4: SendCutSend's gussets are drawn with the M5 holes PR 504 changes",
+   "v21": "changed",
    "prs": [
     562,
     504
@@ -1076,15 +1123,15 @@
   {
    "id": "2.0023",
    "section": "Bought CNC pieces",
-   "heading": "Xometry's six precision pieces",
-   "say": "Xometry makes the six pieces with the tightest callouts: the window ring and its flange, the heater plate, ten substrate discs, the rod gland plate and the well block. All six went on one quote with each drawing and callout, about $1,500 on the economy tier, made outside the U S, in hand about January 5. On January 5 Chris checks each against its drawing.",
+   "heading": "Xometry's five precision pieces, bought Dec 18",
+   "say": "Xometry makes the five pieces with the tightest callouts: the window ring and its flange, the heater plate, ten substrate discs and the well block. They were bought on December 18 on one order, about $820 with shipping and tax after a holiday discount of about $400. They are made outside the U S on the economy tier and land about January 6, when each is checked against its drawing. The rod gland plate was left out, and the T3 block went on its own order.",
    "visual": {
     "type": "table",
-    "title": "Xometry, economy (shop/out/cnc-compare.csv)",
+    "title": "Xometry, economy (cnc-compare.csv; bought.csv at ef2f433)",
     "cols": [
      "Piece",
      "What",
-     "Price",
+     "Plan row",
      "Tightest"
     ],
     "rows": [
@@ -1113,15 +1160,15 @@
       "±.0005″"
      ],
      [
-      "MK-07",
-      "Rod gland plate, 2 x AS568-112 rod sea",
-      "$203.46",
-      "±.0005″"
-     ],
-     [
       "MK-03",
       "Well block, 40.00 H7 bore",
       "$250.57",
+      "±.0005″"
+     ],
+     [
+      "MK-07",
+      "Rod gland plate: left out",
+      "$203.46",
       "±.0005″"
      ]
     ],
@@ -1136,27 +1183,38 @@
    },
    "facts": [
     {
-     "k": "Total",
-     "v": "$1,335",
+     "k": "Paid",
+     "v": "about $820 with shipping and tax",
+     "tag": "source"
+    },
+    {
+     "k": "Five plan rows",
+     "v": "$1,131.35; discount about $400",
      "tag": "source"
     },
     {
      "k": "In hand",
-     "v": "Tue Jan 5 (office); a day sooner on the card",
+     "v": "about Wed Jan 6 (vendor estimate)",
      "tag": "source"
     },
     {
-     "k": "Check",
-     "v": "Tue Jan 5, Chris, 1.5 h (1.1-2.2)",
-     "tag": "estimate"
+     "k": "On arrival",
+     "v": "each against its drawing (review §3)",
+     "tag": "source"
     },
     {
-     "k": "Quantity",
-     "v": "set MK-05 to 10 before checkout",
+     "k": "MK-07",
+     "v": "left out ($203.46): port plate S",
+     "tag": "source"
+    },
+    {
+     "k": "MK-24-S",
+     "v": "its own order, about $290",
      "tag": "source"
     }
    ],
    "gap": "",
+   "v21": "changed",
    "prs": [
     562
    ],
@@ -1166,15 +1224,20 @@
    "id": "2.0024",
    "section": "Bought CNC pieces",
    "heading": "MK-02a: the window ring",
-   "say": "The window ring's seat holds the laser window against its face seal, so its floor has to be flat to two hundredths of a millimeter with a circular lay. Its gate was written for the shop: the seat's flatness swept with an indicator on the machine, and its finish against the comparator plate. Xometry turns it, and Chris checks it against its drawing on January 5.",
+   "say": "The window ring's seat holds the laser window against its face seal, so its floor has to be flat to two hundredths of a millimeter with a circular lay. Its gate was written for the shop: the seat's flatness swept with an indicator on the machine, and its finish against the comparator plate. Xometry turns it. It was bought on December 18, and when it lands, about January 6, it is checked against its drawing, with the window in its seat.",
    "visual": {
     "type": "image",
     "path": "desktop-lpbf/fast-track/video/every-step/ch2/assets/drw-MK-02a.png"
    },
    "facts": [
     {
-     "k": "Price",
+     "k": "Plan row",
      "v": "$195.81",
+     "tag": "source"
+    },
+    {
+     "k": "Bought",
+     "v": "Dec 18; in hand about Wed Jan 6",
      "tag": "source"
     },
     {
@@ -1194,6 +1257,7 @@
     }
    ],
    "gap": "",
+   "v21": "changed",
    "prs": [
     562
    ]
@@ -1250,8 +1314,13 @@
    },
    "facts": [
     {
-     "k": "Price",
+     "k": "Plan row",
      "v": "$194.57",
+     "tag": "source"
+    },
+    {
+     "k": "Bought",
+     "v": "Dec 18; in hand about Wed Jan 6",
      "tag": "source"
     },
     {
@@ -1271,6 +1340,7 @@
     }
    ],
    "gap": "",
+   "v21": "changed",
    "prs": [
     562
    ]
@@ -1286,8 +1356,13 @@
    },
    "facts": [
     {
-     "k": "Price",
+     "k": "Plan row",
      "v": "$222.23",
+     "tag": "source"
+    },
+    {
+     "k": "Bought",
+     "v": "Dec 18; in hand about Wed Jan 6",
      "tag": "source"
     },
     {
@@ -1307,6 +1382,7 @@
     }
    ],
    "gap": "",
+   "v21": "changed",
    "prs": [
     562
    ]
@@ -1355,35 +1431,47 @@
   {
    "id": "2.0029",
    "section": "Bought CNC pieces",
-   "heading": "MK-05: ten substrate discs",
-   "say": "The substrate discs are what the first tracks and coupons are printed on, ten of them. The order has to be set to ten before checkout, because Xometry's quote ended at one.",
+   "heading": "MK-05: ten discs, maybe to the model",
+   "say": "The substrate discs are what the first tracks and coupons are printed on, ten of them. The review found that the uploaded model isn't the drawing: the model is 39.60 across with three plain holes, the drawing 39.80 with countersinks. Xometry builds to the model unless the order's note wins, so they may come at 39.60 with plain holes. Either fits the bore, but plain holes mean countersinking 30 holes, about an hour, before F T 0. And the top face comes machined, not bead blasted, with no blast cabinet on any list.",
    "visual": {
     "type": "image",
-    "path": "desktop-lpbf/fast-track/video/every-step/ch2/assets/drw-MK-05.png"
+    "path": "desktop-lpbf/fast-track/video/every-step/ch2/assets/drw-MK-05.png",
+    "caption": "MK-05 as drawn: Ø39.80, countersunk; the uploaded STEP is 39.60, plain holes"
    },
    "facts": [
     {
-     "k": "Price",
-     "v": "$268.17 for 10",
+     "k": "Uploaded STEP",
+     "v": "39.60 across, 3 × Ø2.40 plain holes",
      "tag": "source"
     },
     {
-     "k": "Material",
-     "v": "6061-T6511",
+     "k": "Drawing",
+     "v": "Ø39.80 0/−0.025, 3 holes countersunk",
      "tag": "source"
     },
     {
-     "k": "Gate",
-     "v": "OD 39.80 0/-0.025; thickness 6.00 ±0.03; top face flatness 0.02",
+     "k": "If to the model",
+     "v": "countersink 30 holes, about 1 h, before FT-0",
+     "tag": "estimate"
+    },
+    {
+     "k": "Top face, as ordered",
+     "v": "machined, Ra 1.6; not bead-blasted",
      "tag": "source"
     },
     {
-     "k": "Quantity",
-     "v": "10 (the quote ended at 1)",
+     "k": "Blast cabinet",
+     "v": "none on the list; $150-300 if none is borrowed",
+     "tag": "estimate"
+    },
+    {
+     "k": "Fix drafted",
+     "v": "corrected STEP and note, for Sterling to send",
      "tag": "source"
     }
    ],
-   "gap": "",
+   "gap": "Gap: no blast cabinet for the discs' bead-blasted top (the 50 W first shot)",
+   "v21": "changed",
    "prs": [
     562
    ]
@@ -1391,40 +1479,37 @@
   {
    "id": "2.0030",
    "section": "Bought CNC pieces",
-   "heading": "MK-07: the rod gland plate, as drawn before PR 562",
-   "say": "The rod gland plate seals the piston rod where it passes the box floor, with two rod seals in a throat and a face O-ring. Pull request 562 redraws it as port plate S: a 100 millimeter flange with a boss that fills the new 57 millimeter floor port. Xometry's quote is for the old drawing.",
+   "heading": "MK-07, the rod gland plate: left out",
+   "say": "The rod gland plate was left off the December 18 order. Pull request 562 cuts a 57 millimeter port through the deck and the box floor, and MK-07 as drawn can't seal it: its face O-ring, 44.2 millimeters inside, would sit inside the hole. Port plate S replaces it: drawn on pull request 562 by December 28, then made in 117 E B.",
    "visual": {
     "type": "image",
-    "path": "desktop-lpbf/fast-track/video/every-step/ch2/assets/drw-MK-07.png"
+    "path": "desktop-lpbf/fast-track/video/every-step/ch2/assets/drw-MK-07.png",
+    "caption": "MK-07 as drawn: left out of the Dec 18 order"
    },
    "facts": [
     {
-     "k": "Price",
-     "v": "$203.46",
+     "k": "Left out",
+     "v": "$203.46 row: pays port plate S's stock",
      "tag": "source"
     },
     {
-     "k": "Material",
-     "v": "6061-T651",
+     "k": "Why",
+     "v": "AS568-031 face O-ring, ID 44.2, inside the Ø57 port",
+     "tag": "model"
+    },
+    {
+     "k": "Port plate S",
+     "v": "drawn by Dec 28 (PR 562), made Jan 6-8",
      "tag": "source"
     },
     {
-     "k": "Gate",
-     "v": "grooves by telescoping gauge and micrometer; Ra 0.4/0.8",
-     "tag": "source"
-    },
-    {
-     "k": "PR 562",
-     "v": "port plate S: Ø100 flange, face O-ring, boss",
-     "tag": "source"
-    },
-    {
-     "k": "Port plate S drawing",
-     "v": "not drawn",
+     "k": "Drawing",
+     "v": "not drawn yet",
      "tag": "gap"
     }
    ],
-   "gap": "Conflict: Xometry's MK-07 is the old gland; PR 562's port plate S isn't drawn",
+   "gap": "Not drawn yet: port plate S, which replaces MK-07 (due Dec 28 on PR 562)",
+   "v21": "changed",
    "prs": [
     562
    ]
@@ -1440,8 +1525,13 @@
    },
    "facts": [
     {
-     "k": "Price",
+     "k": "Plan row",
      "v": "$250.57",
+     "tag": "source"
+    },
+    {
+     "k": "Bought",
+     "v": "Dec 18; in hand about Wed Jan 6",
      "tag": "source"
     },
     {
@@ -1461,6 +1551,7 @@
     }
    ],
    "gap": "",
+   "v21": "changed",
    "prs": [
     562
    ]
@@ -1556,8 +1647,8 @@
   {
    "id": "2.0034",
    "section": "Bought CNC pieces",
-   "heading": "MK-24-S: the T3 block, with its bore",
-   "say": "The T3 module's well block is a Xometry part too: a 6061 block with the 112.2 by 51.2 millimeter bore and its overflow slot cut by wire E D M, about $260 on its December 12 quote. It replaces the outside wire E D M the old plan sent the shop's block to. It has to be re-quoted before ordering.",
+   "heading": "MK-24-S: the T3 block, bought on its own order",
+   "say": "The T3 module's well block is a Xometry part too: a 6061 block with the 112.2 by 51.2 millimeter bore and its overflow slot cut by wire E D M. It was bought on December 18 on its own order, re-priced at $271, about $290 with tax, and lands about January 5 to 8. It replaces the outside wire E D M the old plan sent the shop's block to.",
    "visual": {
     "type": "image",
     "path": "desktop-lpbf/fast-track/video/every-step/ch2/assets/drw-MK-24.png",
@@ -1565,9 +1656,14 @@
    },
    "facts": [
     {
-     "k": "Price",
-     "v": "$256.99, economy (Dec 12)",
+     "k": "Paid",
+     "v": "about $290 with tax (re-priced $271)",
      "tag": "source"
+    },
+    {
+     "k": "In hand",
+     "v": "about Jan 5-8 (estimate from the quote's 18 days)",
+     "tag": "estimate"
     },
     {
      "k": "Bore",
@@ -1581,16 +1677,12 @@
     },
     {
      "k": "Budget line",
-     "v": "A22 (replaces F1e's wire EDM)",
+     "v": "A22 (F1e in bought.csv); plan $256.99",
      "tag": "source"
-    },
-    {
-     "k": "Re-quote",
-     "v": "before ordering",
-     "tag": "gap"
     }
    ],
    "gap": "",
+   "v21": "changed",
    "prs": [
     562
    ]
@@ -1616,10 +1708,11 @@
    "id": "2.0036",
    "section": "117 EB, Jan 6-8",
    "heading": "Three days on three Haas machines",
-   "say": "The shop keeps 8 pieces for January, plus the box's holes. In the break plan they fill three days, January 6 to 8, on all three Haas machines, with the bench work beside them.",
+   "say": "The shop keeps 8 pieces for January, plus the box's holes. In the break plan they fill three days, January 6 to 8, on all three Haas machines, with the bench work beside them. Port plate S joins them, about 6 hours on the S T 25 Y and the D M 1, once it is drawn.",
    "visual": {
     "type": "image",
-    "path": "desktop-lpbf/fast-track/video/every-step/ch2/assets/ch2-jan.png"
+    "path": "desktop-lpbf/fast-track/video/every-step/ch2/assets/ch2-jan.png",
+    "caption": "PR 545's sessions; port plate S isn't on them yet"
    },
    "facts": [
     {
@@ -1630,6 +1723,11 @@
     {
      "k": "Expected",
      "v": "39.5 h of shop work",
+     "tag": "model"
+    },
+    {
+     "k": "Port plate S",
+     "v": "about 6 h (3-13), Jan 6-8",
      "tag": "model"
     },
     {
@@ -1648,7 +1746,8 @@
      "tag": "gap"
     }
    ],
-   "gap": "",
+   "gap": "Not drawn yet: port plate S, about 6 h on the ST-25Y and DM-1, Jan 6-8 (due Dec 28)",
+   "v21": "changed",
    "prs": [
     562,
     545
@@ -2174,7 +2273,7 @@
    "id": "2.0050",
    "section": "117 EB, Jan 6-8",
    "heading": "E1: the box's holes on the VF-4",
-   "say": "The sealed box is bought, but its holes are B Y U's: 41 holes in 14 gauge 304 stainless, six programs on the V F 4, one for each face. Holes under seven millimeters are spotted and drilled; the rest are helix-milled with a quarter inch end mill for stainless. The door's program is cut in M D F first.",
+   "say": "The sealed box's holes are B Y U's: 41 holes in 14 gauge 304 stainless, six programs on the V F 4, one for each face. Holes under seven millimeters are spotted and drilled; the rest are helix-milled with a quarter inch end mill for stainless. The door's program is cut in M D F first. The box itself was ordered on December 18, but the order isn't confirmed and has no ship date.",
    "visual": {
     "type": "image",
     "path": "desktop-lpbf/fast-track/video/every-step/ch2/assets/pr504-box-holes.png"
@@ -2199,9 +2298,15 @@
      "k": "Sessions",
      "v": "VF-4 Jan 6, Audrey; VF-4 Jan 6, Josh",
      "tag": "estimate"
+    },
+    {
+     "k": "The box (E1)",
+     "v": "pending, about $690; no ship date",
+     "tag": "gap"
     }
    ],
-   "gap": "",
+   "gap": "Not confirmed: the Saginaw box's order and ship date (E1, pending since Dec 18)",
+   "v21": "changed",
    "prs": [
     504,
     545
@@ -2211,7 +2316,7 @@
    "id": "2.0051",
    "section": "117 EB, Jan 6-8",
    "heading": "The door: window bore and camera port",
-   "say": "The door's program cuts the 94 millimeter window bore with eight holes on a 55 millimeter radius, the camera port and two latch cutouts. The voxel check found one conflict: the maker's own latch cutout stays in the door and reaches under the window ring's gasket face.",
+   "say": "The door's program cuts the 94 millimeter window bore with eight holes on a 55 millimeter radius, the camera port and two latch cutouts. The voxel check found one conflict: the maker's own latch cutout stays in the door and reaches under the window ring's gasket face, and the stack's M3 hole at 225 degrees breaks into it by 0.87 millimeters. That is a purge leak path, to seal at assembly.",
    "visual": {
     "type": "image",
     "path": "desktop-lpbf/fast-track/video/every-step/ch2/assets/pr504-box-door.png"
@@ -2234,11 +2339,17 @@
     },
     {
      "k": "Screw hole breaks in",
-     "v": "0.87 mm",
+     "v": "0.87 mm (M3 at 225°)",
      "tag": "model"
+    },
+    {
+     "k": "At assembly",
+     "v": "seal the cutout under the gasket (review §2)",
+     "tag": "source"
     }
    ],
-   "gap": "Open: Saginaw's latch cutout under the window gasket",
+   "gap": "Open: Saginaw's latch cutout under the window gasket, a purge leak path to seal at assembly",
+   "v21": "changed",
    "prs": [
     504
    ]
@@ -2320,6 +2431,53 @@
   },
   {
    "id": "2.0054",
+   "section": "117 EB, Jan 6-8",
+   "heading": "Port plate S: MK-07 redrawn for the Ø57 port",
+   "say": "Port plate S seals the floor port from below for the shallow module and the T3. It is MK-07 redrawn: a 100 millimeter flange with a face O-ring outside the 57 millimeter port, MK-07's two rod-seal grooves and throat, a boss that fills the port, two dowel holes and four M5 holes. The shop needs about 6 hours on the S T 25 Y and the D M 1, January 6 to 8. If it slips, Xometry's U S made fastest tier is the fallback, about $320. Without it, the floor has an open hole and the box can't purge.",
+   "visual": {
+    "type": "image",
+    "path": "desktop-lpbf/fast-track/video/every-step/ch2/assets/pps-port.png"
+   },
+   "facts": [
+    {
+     "k": "Drawn by",
+     "v": "Dec 28, a run on PR 562",
+     "tag": "source"
+    },
+    {
+     "k": "Made",
+     "v": "117 EB, Jan 6-8, ST-25Y + DM-1",
+     "tag": "source"
+    },
+    {
+     "k": "Shop time",
+     "v": "about 6 h (3-13), MK-07's hours",
+     "tag": "model"
+    },
+    {
+     "k": "Fallback",
+     "v": "Xometry, US-made Fastest, about $320",
+     "tag": "estimate"
+    },
+    {
+     "k": "Needed by",
+     "v": "FT-0 in the box, about Tue Jan 26",
+     "tag": "model"
+    },
+    {
+     "k": "Drawing",
+     "v": "not drawn yet",
+     "tag": "gap"
+    }
+   ],
+   "gap": "Not drawn yet: port plate S (owner and drawing by Dec 28, PR 562)",
+   "v21": "new",
+   "prs": [
+    562
+   ]
+  },
+  {
+   "id": "2.0055",
    "section": "Screw drive and modules",
    "heading": "The screw drive and three build modules",
    "say": "The B Y U built screw drive and the three build modules.",
@@ -2335,7 +2493,7 @@
    ]
   },
   {
-   "id": "2.0055",
+   "id": "2.0056",
    "section": "Screw drive and modules",
    "heading": "One drive under the box, three modules above",
    "say": "In place of the Zaber piston, a B Y U built screw drive hangs under the box beside the well. A module is everything above the drive's clamp: the well, its plate stack, its rod and the seal where it passes the box floor. There are three: the shallow 40 millimeter for tracks and coupons, a tall 40 millimeter for vertical tensile bars, and the T3 for flat bars.",
@@ -2377,7 +2535,7 @@
    "min_s": 11
   },
   {
-   "id": "2.0056",
+   "id": "2.0057",
    "section": "Screw drive and modules",
    "heading": "The section: tube, port, drive",
    "say": "In section the tall module's 52 millimeter tube passes the 57 millimeter port with 2.5 millimeters a side. The screw sits 72 millimeters beside the tube on a tower plate, and one carriage arm reaches under the tube to the rod's clamp.",
@@ -2413,7 +2571,7 @@
    ]
   },
   {
-   "id": "2.0057",
+   "id": "2.0058",
    "section": "Screw drive and modules",
    "heading": "The drive's own parts, made at BYU",
    "say": "The drive's bought parts are the screw kit, the rails, the motor kit and the sensors. B Y U makes the rest from 6061 bar: the tower plate, the hanger plate that hangs it from both support rails, the rail bases, the motor bracket, and the one-piece carriage arm with its split collar. The CAD fits them; none has a shop drawing yet.",
@@ -2495,14 +2653,14 @@
    "min_s": 10
   },
   {
-   "id": "2.0058",
+   "id": "2.0059",
    "section": "Screw drive and modules",
    "heading": "The floor port: Ø57 through deck and box",
-   "say": "Every module passes the same port: a 57 millimeter hole through the deck plate and the box floor, with four tapped holes and two dowel holes around it. The deck is ordered as drawn, and B Y U's shop cuts the port in January, in the deck and in the box floor.",
+   "say": "Every module passes the same port: a 57 millimeter hole through the deck plate and the box floor, with four tapped holes and two dowel holes around it. The review adds the port, and pull request 484's ten M5 holes, to the deck's cutting file before it is ordered on January 4, so O S H Cut cuts them and the shop only taps. The box floor's port is still B Y U's, in January.",
    "visual": {
     "type": "image",
     "path": "desktop-lpbf/fast-track/video/every-step/ch2/assets/flat-MK-01.png",
-    "caption": "MK-01 as ordered from OSH Cut; the Ø57 port is cut at BYU in January"
+    "caption": "MK-01's flat pattern as drawn; the review adds the Ø57 port before the Jan 4 order"
    },
    "facts": [
     {
@@ -2512,7 +2670,12 @@
     },
     {
      "k": "Deck MK-01",
-     "v": "OSH Cut, as drawn",
+     "v": "OSH Cut, Jan 4 list: add the port to its DXF",
+     "tag": "source"
+    },
+    {
+     "k": "PR 484",
+     "v": "10 × M5 in the deck for its recoater",
      "tag": "source"
     },
     {
@@ -2527,15 +2690,16 @@
     }
    ],
    "gap": "",
+   "v21": "changed",
    "prs": [
     562
    ]
   },
   {
-   "id": "2.0059",
+   "id": "2.0060",
    "section": "Screw drive and modules",
    "heading": "Port plates S and T",
-   "say": "Each module type seals the port from below. Port plate S is the old gland plate redrawn as a 100 millimeter flange with a face O-ring, and a boss that fills the port so the shallow module's overflow cup keeps its floor. Port plate T is a 6061 ring, 100 by 20, with two radial O-rings on the tall tube, its bore relieved to 54 between them to keep the ring cool.",
+   "say": "Each module type seals the port from below. Port plate S is the old gland plate redrawn as a 100 millimeter flange with a face O-ring, and a boss that fills the port so the shallow module's overflow cup keeps its floor. Port plate T is a 6061 ring, 100 by 20, with two radial O-rings on the tall tube, its bore relieved to 54 between them to keep the ring cool. Port plate S has an owner now: a run on pull request 562 draws it by December 28, and 117 E B makes it January 6 to 8.",
    "visual": {
     "type": "table",
     "title": "Port plates (PR 562, build-modules/README.md)",
@@ -2577,7 +2741,7 @@
      ],
      [
       "Drawn",
-      "no",
+      "no: by Dec 28 (PR 562)",
       "CAD only"
      ]
     ],
@@ -2603,19 +2767,25 @@
      "tag": "model"
     },
     {
+     "k": "Port plate S",
+     "v": "made Jan 6-8, about 6 h",
+     "tag": "model"
+    },
+    {
      "k": "Drawings",
-     "v": "neither plate drawn for the shop",
+     "v": "neither plate drawn for the shop yet",
      "tag": "gap"
     }
    ],
-   "gap": "Not drawn: port plate S's boss; port plate T's relieved bore",
+   "gap": "Not drawn yet: port plate S (due Dec 28); port plate T's relieved bore",
+   "v21": "changed",
    "prs": [
     562
    ],
    "min_s": 10
   },
   {
-   "id": "2.0060",
+   "id": "2.0061",
    "section": "Screw drive and modules",
    "heading": "The bench opening, 141 × 117 mm",
    "say": "The drive goes much deeper than the first plan checked. The motor hangs 157 millimeters under the bench top, so the bench needs a rectangular opening at least 141 by 117 millimeters, not a 75 millimeter hole. Through it the motor stays 244 millimeters clear of the bench frame.",
@@ -2690,10 +2860,10 @@
    "min_s": 9
   },
   {
-   "id": "2.0061",
+   "id": "2.0062",
    "section": "Screw drive and modules",
    "heading": "The shallow Ø40: Xometry's pieces",
-   "say": "The shallow module is the one in the fast-track plan already: Xometry's well block, heater plate and discs, plus the laser-cut nozzle, collector and cup. Its 25 millimeter sleeve set is B Y U's work, about 21 hours.",
+   "say": "The shallow module is the one in the fast-track plan already: Xometry's well block, heater plate and discs, bought on December 18, plus the laser-cut nozzle, collector and cup. Its 25 millimeter sleeve set is B Y U's work, about 21 hours.",
    "visual": {
     "type": "image",
     "path": "desktop-lpbf/fast-track/video/every-step/ch2/assets/drw-MK-03.png",
@@ -2701,13 +2871,13 @@
    },
    "facts": [
     {
-     "k": "Bought now",
-     "v": "$856",
+     "k": "Bought Dec 18",
+     "v": "MK-03, MK-04, MK-05; in hand about Wed Jan 6",
      "tag": "source"
     },
     {
-     "k": "Xometry",
-     "v": "MK-03, MK-04, MK-05",
+     "k": "Nozzle, collector, cup",
+     "v": "laser cut, Jan 4 list",
      "tag": "source"
     },
     {
@@ -2722,12 +2892,13 @@
     }
    ],
    "gap": "",
+   "v21": "changed",
    "prs": [
     562
    ]
   },
   {
-   "id": "2.0062",
+   "id": "2.0063",
    "section": "Screw drive and modules",
    "heading": "The tall Ø40: one piece, bored 150 deep",
    "say": "The tall module's well top and its 52 millimeter tube are one piece of 6061, from seven inches of three and a half inch square bar, bored 40.00 through, 150 millimeters under the powder plane: a 40 millimeter bore almost four diameters deep.",
@@ -2807,7 +2978,7 @@
    "min_s": 10
   },
   {
-   "id": "2.0063",
+   "id": "2.0064",
    "section": "Screw drive and modules",
    "heading": "The tall tube runs hot",
    "say": "The tube is one piece with the 200 degree well top, so it runs at 168 to 195 degrees along its length. So the tall module takes four well-top heaters like the shallow block, a thermocouple per zone, the relieved bore in port plate T, and a guard around the tube under the box.",
@@ -2865,10 +3036,10 @@
    ]
   },
   {
-   "id": "2.0064",
+   "id": "2.0065",
    "section": "Screw drive and modules",
    "heading": "The T3: Xometry's block and BYU's platen",
-   "say": "The T3 module takes Xometry's block with its bore, and B Y U makes its platen, substrates, nozzle and collector: 37 to 83 shop hours. Its first flat bars are about February 2 to 10.",
+   "say": "The T3 module takes Xometry's block with its bore, bought on December 18, and B Y U makes its platen, substrates, nozzle and collector: 37 to 83 shop hours. Pull request 562 put its first flat bars about February 2 to 10, before the review moved first tracks to January 28; that date isn't re-planned.",
    "visual": {
     "type": "image",
     "path": "desktop-lpbf/fast-track/video/every-step/ch2/assets/drw-MK-24.png",
@@ -2876,9 +3047,9 @@
    },
    "facts": [
     {
-     "k": "Bought now",
-     "v": "$823 now + $680 later",
-     "tag": "source"
+     "k": "Bought Dec 18",
+     "v": "MK-24-S; in hand about Jan 5-8",
+     "tag": "estimate"
     },
     {
      "k": "BYU",
@@ -2887,17 +3058,18 @@
     },
     {
      "k": "First flat bars",
-     "v": "about Feb 2-10",
-     "tag": "estimate"
+     "v": "about Feb 2-10 in PR 562; not re-planned",
+     "tag": "gap"
     }
    ],
    "gap": "",
+   "v21": "changed",
    "prs": [
     562
    ]
   },
   {
-   "id": "2.0065",
+   "id": "2.0066",
    "section": "Screw drive and modules",
    "heading": "BYU's hours on the modules",
    "say": "Added up, the modules are B Y U's biggest job after F T 1's own pieces. The tall 40 millimeter module is about 40 hours, the T3's pieces 37 to 83, and the shallow module's 25 millimeter sleeve set about 21. None of them is on the break plan's calendar yet.",
@@ -2939,53 +3111,68 @@
    ]
   },
   {
-   "id": "2.0066",
+   "id": "2.0067",
    "section": "Screw drive and modules",
-   "heading": "When each module is ready",
-   "say": "The order follows the builds: the shallow module for first tracks about January 14 and coupons about January 26. The tall module is made between January 5 and 23 for the first vertical bars about January 30 to February 5, and the T3 follows.",
+   "heading": "When each module is ready: the review's middle case",
+   "say": "The review re-ran the schedule after the December 18 buys. In its middle case, with the January 4 list placed on January 5, S1's checks finish on January 21, full power is January 25, first tracks on the shallow module January 28, and F T 1's first coupons February 8. The B Y U built piston is ready January 25. The tall and T3 modules' dates are pull request 562's, made before that, and aren't re-planned.",
    "visual": {
     "type": "table",
-    "title": "Dates (PR 562, build-modules/README.md)",
+    "title": "Dates (review §1, jan4_v2.py's middle case; PR 562)",
     "cols": [
      "Milestone",
      "Date"
     ],
     "rows": [
      [
-      "New lines ordered (A41-A53, A07, A08)",
-      "by Fri Dec 18, or the card by Jan 4"
+      "S1 checks done (guide laser, scanner)",
+      "Thu Jan 21"
      ],
      [
-      "First tracks, shallow Ø40",
-      "about Jan 14"
+      "S2 full power into the dump",
+      "Mon Jan 25"
      ],
      [
-      "First coupons, shallow Ø40",
-      "about Jan 26-27"
+      "BYU-built piston ready (A07-A16)",
+      "Mon Jan 25"
+     ],
+     [
+      "First tracks, shallow Ø40 (FT-0)",
+      "Thu Jan 28 (PR 562 said about Jan 14)"
+     ],
+     [
+      "First coupons, shallow Ø40 (FT-1)",
+      "Mon Feb 8 (PR 562 said about Jan 26-27)"
      ],
      [
       "Tall Ø40 made at BYU",
-      "Jan 5-23"
+      "Jan 5-23 in PR 562; not re-planned"
      ],
      [
       "First vertical bars, tall Ø40",
-      "about Jan 30 - Feb 5"
+      "about Jan 30 - Feb 5 in PR 562"
      ],
      [
       "First flat bars, T3",
-      "about Feb 2-10"
+      "about Feb 2-10 in PR 562"
      ]
     ],
     "tags": [
-     "source",
-     "estimate",
-     "estimate",
-     "estimate",
-     "estimate",
-     "estimate"
+     "model",
+     "model",
+     "model",
+     "model",
+     "model",
+     "gap",
+     "gap",
+     "gap"
     ]
    },
    "facts": [
+    {
+     "k": "Schedule",
+     "v": "jan4_v2.py, middle case (review §1)",
+     "tag": "model"
+    },
     {
      "k": "Swap",
      "v": "cold, about 30 min + purge",
@@ -3002,17 +3189,18 @@
      "tag": "source"
     }
    ],
-   "gap": "",
+   "gap": "Not re-planned: the tall Ø40 and T3 dates (PR 562's predate the review)",
+   "v21": "changed",
    "prs": [
     562
    ],
-   "min_s": 9
+   "min_s": 10
   },
   {
-   "id": "2.0067",
+   "id": "2.0068",
    "section": "Screw drive and modules",
    "heading": "Not drawn yet in PR 562",
-   "say": "Pull request 562's CAD checks fit; it isn't a set of shop drawings. Before the shop can cut the new parts, these need drawings, and the drive's stock list needs re-cutting from them.",
+   "say": "Pull request 562's CAD checks fit; it isn't a set of shop drawings. Before the shop can cut the new parts, these need drawings, and the drive's stock list needs re-cutting from them. Port plate S has an owner and a date now, and the review found that pull request 484 uses the same piece numbers as the tall module.",
    "visual": {
     "type": "list",
     "title": "Drawings still to make (PR 562, 'Not done yet')",
@@ -3022,7 +3210,8 @@
       "tag": "gap"
      },
      {
-      "text": "Port plate S's boss",
+      "text": "Port plate S: a run on PR 562",
+      "value": "by Dec 28",
       "tag": "gap"
      },
      {
@@ -3044,6 +3233,10 @@
      {
       "text": "The tube's guard (A53); the MK-41 hopper",
       "tag": "gap"
+     },
+     {
+      "text": "MK-40, MK-41: PR 484 uses the same numbers; renumber",
+      "tag": "gap"
      }
     ]
    },
@@ -3055,18 +3248,19 @@
     },
     {
      "k": "Who",
-     "v": "not assigned",
+     "v": "port plate S: a run on PR 562; the rest not assigned",
      "tag": "gap"
     }
    ],
    "gap": "Seven drawings before the modules' shop work can start",
+   "v21": "changed",
    "prs": [
     562
    ],
    "min_s": 9
   },
   {
-   "id": "2.0068",
+   "id": "2.0069",
    "section": "Flat parts",
    "heading": "Flat parts from the laser cutters",
    "say": "The flat parts, laser cut by two vendors.",
@@ -3082,45 +3276,52 @@
    ]
   },
   {
-   "id": "2.0069",
+   "id": "2.0070",
    "section": "Flat parts",
    "heading": "What the vendors cut",
-   "say": "16 flat pieces were approved on December 17 for about about $800. O S H Cut, in Spanish Fork, cuts, taps and countersinks the plates, and its will-call pickup skips the shipping days. SendCutSend cuts the rest. B Y U does what neither will: a few counterbores, and the bench checks.",
+   "say": "16 flat pieces were picked on December 17 for about $800, but they weren't bought before the break: 15 are on the January 4 list. O S H Cut, in Spanish Fork, cuts, taps and countersinks the plates and lands about January 8; SendCutSend cuts the rest and lands about January 13, in the review's middle case. B Y U does what neither will: a few counterbores, and the bench checks. The cover-slide holder's two pieces wait on one decision: whether they are redrawn for the head tilt first.",
    "visual": {
     "type": "table",
-    "title": "Outside-cut pieces approved Dec 17 (order-now.md §5, PR 562)",
+    "title": "Outside-cut pieces (order-now.md §5, PR 562; the Jan 4 list at ef2f433)",
     "cols": [
      "Vendor",
      "Pieces",
-     "In hand by"
+     "In hand (Jan 4 list)"
     ],
     "rows": [
      [
       "OSH Cut",
       "MK-01, MK-09a, MK-09d, MK-09f, MK-02c, MK-02e, MK-12, MK-15a",
-      "Mon Dec 28"
+      "about Jan 8 (Jan 11 high)"
      ],
      [
       "SendCutSend",
-      "MK-09e, MK-18b, MK-22a, MK-02d, MK-11a, MK-11b, MK-16, MK-15b",
-      "Mon Jan 4"
+      "MK-09e, MK-18b, MK-02d, MK-11a, MK-11b, MK-16, MK-15b",
+      "about Jan 13 (Jan 14 high)"
+     ],
+     [
+      "Not on the Jan 4 list",
+      "MK-22a",
+      "—"
      ]
     ],
     "tags": [
-     "source",
-     "source"
+     "model",
+     "model",
+     "gap"
     ],
     "full": true
    },
    "facts": [],
    "gap": "",
+   "v21": "changed",
    "prs": [
     562
    ],
    "min_s": 10
   },
   {
-   "id": "2.0070",
+   "id": "2.0071",
    "section": "Flat parts",
    "heading": "Two lists disagree on vendors",
    "say": "One finding for the reviewers: the full bill of materials and the order list name different vendors for several flat pieces. This chapter follows the order list, which is what was approved.",
@@ -3185,10 +3386,10 @@
    ]
   },
   {
-   "id": "2.0071",
+   "id": "2.0072",
    "section": "Flat parts",
    "heading": "MK-01: the deck plate",
-   "say": "The deck plate carries the recoater and the well, on the panel studs. O S H Cut cuts it from 3/8 inch 6061 with its taps and countersinks; at the bench, four counterbores for the panel studs. In January it also gets the 57 millimeter port for the build modules.",
+   "say": "The deck plate carries the recoater and the well, on the panel studs. O S H Cut cuts it from 3/8 inch 6061 with its taps and countersinks; at the bench, four counterbores for the panel studs. Before it is ordered on January 4, the review adds the 57 millimeter port and pull request 484's ten M5 holes to its cutting file.",
    "visual": {
     "type": "image",
     "path": "desktop-lpbf/fast-track/video/every-step/ch2/assets/flat-MK-01.png"
@@ -3205,9 +3406,9 @@
      "tag": "source"
     },
     {
-     "k": "In hand by",
-     "v": "Mon Dec 28",
-     "tag": "source"
+     "k": "In hand",
+     "v": "about Jan 8 (Jan 11 high)",
+     "tag": "model"
     },
     {
      "k": "Flat version",
@@ -3215,18 +3416,19 @@
      "tag": "source"
     },
     {
-     "k": "At BYU",
-     "v": "4 counterbores; the Ø57 port in January",
+     "k": "Before Jan 4",
+     "v": "add the Ø57 port and PR 484's 10 × M5 to the DXF",
      "tag": "source"
     }
    ],
    "gap": "",
+   "v21": "changed",
    "prs": [
     562
    ]
   },
   {
-   "id": "2.0072",
+   "id": "2.0073",
    "section": "Flat parts",
    "heading": "MK-09a: the scan-head flange plate",
    "say": "The scan-head flange plate bolts to the head's entrance face. O S H Cut cuts it from half-inch 6061, with T-nut slots that take captive square nuts in place of edge taps.",
@@ -3246,9 +3448,9 @@
      "tag": "source"
     },
     {
-     "k": "In hand by",
-     "v": "Mon Dec 28",
-     "tag": "source"
+     "k": "In hand",
+     "v": "about Jan 8 (Jan 11 high)",
+     "tag": "model"
     },
     {
      "k": "Flat version",
@@ -3257,12 +3459,13 @@
     }
    ],
    "gap": "",
+   "v21": "changed",
    "prs": [
     562
    ]
   },
   {
-   "id": "2.0073",
+   "id": "2.0074",
    "section": "Flat parts",
    "heading": "MK-09d: the head plate's top flange",
    "say": "The top flange spans both cross-beams, and the vendor's countersinks replace the machined version's counterbores. Pull request 504 adds two cuts this plate doesn't have: the slot for the scan head's power connector, and a notch round the collimator adapter. The plate ordered from O S H Cut is drawn without them, so either the order changes or B Y U mills them.",
@@ -3282,9 +3485,9 @@
      "tag": "source"
     },
     {
-     "k": "In hand by",
-     "v": "Mon Dec 28",
-     "tag": "source"
+     "k": "In hand",
+     "v": "about Jan 8 (Jan 11 high)",
+     "tag": "model"
     },
     {
      "k": "Flat version",
@@ -3303,13 +3506,14 @@
     }
    ],
    "gap": "Conflict: OSH Cut's MK-09d predates PR 504's power-in slot and notch",
+   "v21": "changed",
    "prs": [
     562,
     504
    ]
   },
   {
-   "id": "2.0074",
+   "id": "2.0075",
    "section": "Flat parts",
    "heading": "MK-09f: the far-side support plate",
    "say": "The far-side support plate sits between both cross-beams under the head. It is cut, tapped and countersunk by O S H Cut, so the bench only deburrs it.",
@@ -3329,9 +3533,9 @@
      "tag": "source"
     },
     {
-     "k": "In hand by",
-     "v": "Mon Dec 28",
-     "tag": "source"
+     "k": "In hand",
+     "v": "about Jan 8 (Jan 11 high)",
+     "tag": "model"
     },
     {
      "k": "Flat version",
@@ -3340,12 +3544,13 @@
     }
    ],
    "gap": "",
+   "v21": "changed",
    "prs": [
     562
    ]
   },
   {
-   "id": "2.0075",
+   "id": "2.0076",
    "section": "Flat parts",
    "heading": "MK-02c: the inner clamp ring",
    "say": "The inner clamp ring holds the window stack together: a quarter-inch ring with eight M3 and four M4 taps, cut and tapped by the vendor.",
@@ -3365,9 +3570,9 @@
      "tag": "source"
     },
     {
-     "k": "In hand by",
-     "v": "Mon Dec 28",
-     "tag": "source"
+     "k": "In hand",
+     "v": "about Jan 8 (Jan 11 high)",
+     "tag": "model"
     },
     {
      "k": "Flat version",
@@ -3376,15 +3581,16 @@
     }
    ],
    "gap": "",
+   "v21": "changed",
    "prs": [
     562
    ]
   },
   {
-   "id": "2.0076",
+   "id": "2.0077",
    "section": "Flat parts",
    "heading": "MK-02d: the cover-slide holder base, two layers",
-   "say": "The cover-slide holder's base is two layers: the slide's pocket becomes a through-cut in a thin spacer on a 3/16 inch base, so no pocket has to be milled.",
+   "say": "The cover-slide holder's base is two layers: the slide's pocket becomes a through-cut in a thin spacer on a 3/16 inch base, so no pocket has to be milled. It is on the January 4 list as drawn, a 92 millimeter opening 3 off center. The 1.5 degree head tilt wants 94 at 5 off center. Sterling decides by December 22: redraw it now, free at the cutters, or buy it as drawn and remake it and the cover with the tilt, about $80. The outcome isn't recorded here.",
    "visual": {
     "type": "image",
     "path": "desktop-lpbf/fast-track/video/every-step/ch2/assets/flat-MK-02d.png"
@@ -3401,26 +3607,37 @@
      "tag": "source"
     },
     {
-     "k": "In hand by",
-     "v": "Mon Jan 4",
-     "tag": "source"
+     "k": "In hand",
+     "v": "about Jan 13 (Jan 14 high)",
+     "tag": "model"
     },
     {
      "k": "Flat version",
      "v": "6061-T6 3/16 in. + 6061-T6 0.063 in.; laser cut",
      "tag": "source"
+    },
+    {
+     "k": "Bore as drawn",
+     "v": "Ø92 at (0, −3)",
+     "tag": "source"
+    },
+    {
+     "k": "For the head tilt",
+     "v": "Ø94 at (0, −5)",
+     "tag": "model"
     }
    ],
-   "gap": "",
+   "gap": "Not recorded: MK-02d/e redrawn for the head tilt, or remade later (about $80)",
+   "v21": "changed",
    "prs": [
     562
    ]
   },
   {
-   "id": "2.0077",
+   "id": "2.0078",
    "section": "Flat parts",
    "heading": "MK-02e: the cover, settled at 26.6 mm by PR 504",
-   "say": "The cover-slide holder's cover was one of v1's open items: the box's roof made it 26.6 millimeters tall, more than its plate. Pull request 504 settles it at that height: it is milled from inch and a quarter plate, faced on both sides, and its four M4 screws become 40 millimeter screws with a spacer under each head. The order list still approves O S H Cut's 3/8 inch ring, which pull request 504 says no longer applies.",
+   "say": "The cover-slide holder's cover was one of v1's open items: the box's roof made it 26.6 millimeters tall, more than its plate. Pull request 504 settles it at that height: it is milled from inch and a quarter plate, faced on both sides, and its four M4 screws become 40 millimeter screws with a spacer under each head. The order list still approves O S H Cut's 3/8 inch ring, which pull request 504 says no longer applies. Like the base, its bore waits on the head-tilt decision.",
    "visual": {
     "type": "image",
     "path": "desktop-lpbf/fast-track/video/every-step/ch2/assets/pr504-drw-MK-02e.png"
@@ -3447,8 +3664,8 @@
      "tag": "model"
     },
     {
-     "k": "Order list",
-     "v": "OSH Cut $43.21, Dec 17",
+     "k": "Jan 4 list",
+     "v": "OSH Cut $43.21; bore Ø92 or Ø94?",
      "tag": "source"
     },
     {
@@ -3457,14 +3674,15 @@
      "tag": "gap"
     }
    ],
-   "gap": "Conflict: the order list buys OSH Cut's flat ring; PR 504 mills MK-02e 26.6 tall",
+   "gap": "Conflict: the Jan 4 list buys OSH Cut's flat ring; PR 504 mills MK-02e 26.6 tall",
+   "v21": "changed",
    "prs": [
     562,
     504
    ]
   },
   {
-   "id": "2.0078",
+   "id": "2.0079",
    "section": "Flat parts",
    "heading": "MK-11a: the slot nozzle, four layers",
    "say": "The shallow module's slot nozzle is four laser-cut aluminum layers screwed down by the same two M3 into the well block. The second layer's thickness sets the 4 millimeter slot.",
@@ -3484,9 +3702,9 @@
      "tag": "source"
     },
     {
-     "k": "In hand by",
-     "v": "Mon Jan 4",
-     "tag": "source"
+     "k": "In hand",
+     "v": "about Jan 13 (Jan 14 high)",
+     "tag": "model"
     },
     {
      "k": "Flat version",
@@ -3495,12 +3713,13 @@
     }
    ],
    "gap": "",
+   "v21": "changed",
    "prs": [
     562
    ]
   },
   {
-   "id": "2.0079",
+   "id": "2.0080",
    "section": "Flat parts",
    "heading": "MK-11b: the exhaust collector, four layers",
    "say": "The exhaust collector is the same idea on the far side of the plate: four layers, the second one the inlet window.",
@@ -3520,9 +3739,9 @@
      "tag": "source"
     },
     {
-     "k": "In hand by",
-     "v": "Mon Jan 4",
-     "tag": "source"
+     "k": "In hand",
+     "v": "about Jan 13 (Jan 14 high)",
+     "tag": "model"
     },
     {
      "k": "Flat version",
@@ -3531,12 +3750,13 @@
     }
    ],
    "gap": "",
+   "v21": "changed",
    "prs": [
     562
    ]
   },
   {
-   "id": "2.0080",
+   "id": "2.0081",
    "section": "Flat parts",
    "heading": "MK-16: the overflow cup",
    "say": "The overflow cup is a thin bottom and four bonded frames in place of a pocket milled about 21 millimeters deep. Pull request 562's port takes 47 percent of the floor under it, which is why port plate S gets a boss.",
@@ -3556,9 +3776,9 @@
      "tag": "source"
     },
     {
-     "k": "In hand by",
-     "v": "Mon Jan 4",
-     "tag": "source"
+     "k": "In hand",
+     "v": "about Jan 13 (Jan 14 high)",
+     "tag": "model"
     },
     {
      "k": "Flat version",
@@ -3572,12 +3792,13 @@
     }
    ],
    "gap": "",
+   "v21": "changed",
    "prs": [
     562
    ]
   },
   {
-   "id": "2.0081",
+   "id": "2.0082",
    "section": "Flat parts",
    "heading": "MK-18b: the target plates",
    "say": "Two eighth-inch target plates go on the guide-laser stand, black anodized, with four countersunk holes.",
@@ -3597,9 +3818,9 @@
      "tag": "source"
     },
     {
-     "k": "In hand by",
-     "v": "Mon Jan 4",
-     "tag": "source"
+     "k": "In hand",
+     "v": "about Jan 13 (Jan 14 high)",
+     "tag": "model"
     },
     {
      "k": "Flat version",
@@ -3608,12 +3829,13 @@
     }
    ],
    "gap": "",
+   "v21": "changed",
    "prs": [
     562
    ]
   },
   {
-   "id": "2.0082",
+   "id": "2.0083",
    "section": "Flat parts",
    "heading": "MK-22a: the coaxial branch plate",
    "say": "The coaxial branch plate carries an S M 1 bore and a 30 millimeter cage on the mirror block's back face. The order list approves it now; the full bill of materials marks it later.",
@@ -3633,9 +3855,9 @@
      "tag": "source"
     },
     {
-     "k": "In hand by",
-     "v": "Mon Jan 4",
-     "tag": "source"
+     "k": "In hand",
+     "v": "not on the Jan 4 list",
+     "tag": "gap"
     },
     {
      "k": "Flat version",
@@ -3644,12 +3866,13 @@
     }
    ],
    "gap": "Conflict: approved Dec 17 in order-now.md, 'later' in bom-full",
+   "v21": "changed",
    "prs": [
     562
    ]
   },
   {
-   "id": "2.0083",
+   "id": "2.0084",
    "section": "Flat parts",
    "heading": "MK-12: the stage shield",
    "say": "The stage shield keeps powder off the recoater stage: bent stainless, 217 millimeters long. It stays, since the used recoater has the same body.",
@@ -3669,9 +3892,9 @@
      "tag": "source"
     },
     {
-     "k": "In hand by",
-     "v": "Mon Dec 28",
-     "tag": "source"
+     "k": "In hand",
+     "v": "about Jan 8 (Jan 11 high)",
+     "tag": "model"
     },
     {
      "k": "Flat version",
@@ -3680,15 +3903,16 @@
     }
    ],
    "gap": "",
+   "v21": "changed",
    "prs": [
     562
    ]
   },
   {
-   "id": "2.0084",
+   "id": "2.0085",
    "section": "Flat parts",
    "heading": "MK-15a and MK-15b: approved, but they wait",
-   "say": "The piston-stage bracket plate and its riser were drawn for the Zaber piston. Pull request 562's budget moves them, and the acoustic sensor's hold-down, to later. The order list's outside-cut table still approves both on December 17.",
+   "say": "The piston-stage bracket plate and its riser were drawn for the Zaber piston. Pull request 562's budget moves them, and the acoustic sensor's hold-down, to later. The January 4 list still buys both, as F T 1 parts.",
    "visual": {
     "type": "image",
     "path": "desktop-lpbf/fast-track/video/every-step/ch2/assets/flat-MK-15a.png",
@@ -3711,18 +3935,19 @@
      "tag": "source"
     },
     {
-     "k": "Order list",
-     "v": "both approved Dec 17",
+     "k": "Jan 4 list",
+     "v": "both, need-by Jan 28 (FT-1's parts)",
      "tag": "source"
     }
    ],
-   "gap": "Conflict: order-now.md §5 approves MK-15a/b; PR 562's budget has them wait",
+   "gap": "Conflict: the Jan 4 list buys MK-15a/b; PR 562's budget has them wait",
+   "v21": "changed",
    "prs": [
     562
    ]
   },
   {
-   "id": "2.0085",
+   "id": "2.0086",
    "section": "Printed parts",
    "heading": "Four parts print in PC on the H2D",
    "say": "Only four parts on the machine are printed: the guide-laser target stand, the camera post's foot, the three Scheimpflug wedges and FT-0's lead bracket, about 8 hours and 103 grams of polycarbonate in all. The H2D is the only printer with a heated chamber for polycarbonate.",
@@ -3794,7 +4019,7 @@
    "min_s": 9
   },
   {
-   "id": "2.0086",
+   "id": "2.0087",
    "section": "Printed parts",
    "heading": "MK-20a: the camera post foot",
    "say": "The camera post's foot and the three wedges belong to the layer camera, which waits with the monitoring. They are small prints, so they print now, in the same session as FT-0's bracket.",
@@ -3817,7 +4042,7 @@
    "gap": ""
   },
   {
-   "id": "2.0087",
+   "id": "2.0088",
    "section": "Printed parts",
    "heading": "MK-17b: FT-0's lead terminal bracket",
    "say": "The lead terminal bracket holds the heater and thermocouple leads under the gland on F T 0. Chris finishes it at the bench on December 18.",
@@ -3848,7 +4073,7 @@
    ]
   },
   {
-   "id": "2.0088",
+   "id": "2.0089",
    "section": "Printed parts",
    "heading": "Rejected for printing",
    "say": "Some parts were tried as prints and rejected: the hopper arms and carriage brackets failed their F E A checks in carbon-fiber nylon, and the piston riser too. The T3 nozzle and collector print only as cold-flow prototypes.",
@@ -3910,7 +4135,7 @@
    "min_s": 8
   },
   {
-   "id": "2.0089",
+   "id": "2.0090",
    "section": "Boards and enclosure",
    "heading": "The two boards and their enclosure",
    "say": "The two circuit boards and the scan controller's enclosure.",
@@ -3923,7 +4148,7 @@
    "gap": ""
   },
   {
-   "id": "2.0090",
+   "id": "2.0091",
    "section": "Boards and enclosure",
    "heading": "The scan controller board",
    "say": "The scan controller replaces the R T C 4 card and its Windows P C. It is a Pico 2 on a four-layer board, 166 by 100 millimeters, that drives the scan head over isolated R S 422, gates the laser through an optocoupler behind two watchdogs, and sets the laser's power with an isolated zero to ten volt output.",
@@ -3956,7 +4181,7 @@
    "gap": ""
   },
   {
-   "id": "2.0091",
+   "id": "2.0092",
    "section": "Boards and enclosure",
    "heading": "Top and bottom, as routed",
    "say": "The routed board, top and bottom. J L C places every part on the top side from the placement file and the parts list, and each line of the parts list carries an L C S C number.",
@@ -3984,10 +4209,10 @@
    "gap": ""
   },
   {
-   "id": "2.0092",
+   "id": "2.0093",
    "section": "Boards and enclosure",
-   "heading": "JLCPCB builds and assembles it",
-   "say": "J L C P C B makes and assembles it: five boards, standard assembly on the top side. The Pico 2 module needs standard assembly and an X-ray check. Five assembled boards come to about about $550 delivered with the tariff, about about $110 a board, in about seven to ten working days.",
+   "heading": "JLCPCB builds and assembles it: bought Dec 18",
+   "say": "J L C P C B makes and assembles it: five boards, standard assembly on the top side. The Pico 2 module needs standard assembly and an X-ray check. They were bought on December 18 for about $580: about $390 for the boards and assembly, and about $190 for U P S shipping with duties paid. They land about January 4 to 7, and as a custom build they can't be returned.",
    "visual": {
     "type": "image",
     "path": "desktop-lpbf/fast-track/control/scan-controller/kicad/out/jlc_live_pcba_2026-12-17.png",
@@ -3995,24 +4220,29 @@
    },
    "facts": [
     {
-     "k": "5 bare boards",
-     "v": "$40.70",
+     "k": "5 assembled, Dec 18",
+     "v": "about $580 in all",
      "tag": "source"
     },
     {
-     "k": "5 assembled, delivered",
-     "v": "$552.69",
-     "tag": "estimate"
+     "k": "Boards and assembly",
+     "v": "about $390",
+     "tag": "source"
     },
     {
-     "k": "A board",
-     "v": "$110.54",
-     "tag": "estimate"
+     "k": "Shipping, duties, fees",
+     "v": "about $190 (UPS, duties paid)",
+     "tag": "source"
     },
     {
-     "k": "Lead",
-     "v": "7-10 working days from a paid order",
-     "tag": "estimate"
+     "k": "In hand",
+     "v": "about Jan 4-7 (vendor estimate)",
+     "tag": "source"
+    },
+    {
+     "k": "Returns",
+     "v": "none: a custom build",
+     "tag": "source"
     },
     {
      "k": "Budget line",
@@ -4021,18 +4251,19 @@
     }
    ],
    "gap": "",
+   "v21": "changed",
    "prs": [
     562
    ]
   },
   {
-   "id": "2.0093",
+   "id": "2.0094",
    "section": "Boards and enclosure",
-   "heading": "Before ordering: check every placement",
-   "say": "Before the order goes in, every part is checked in J L C's placement preview, because the rotations are a tool's default corrections, not verified ones. The three surge diodes come first: their band goes on the rail side. Two boards instead of five would save about $140.",
+   "heading": "Ordered with Confirm Parts Placement on",
+   "say": "It was ordered with J L C's confirm parts placement option on, so J L C sends its placement for approval before assembly. Every part's rotation is checked then, because the rotations are a tool's default corrections, not verified ones. The three surge diodes come first: their band goes on the rail side.",
    "visual": {
     "type": "list",
-    "title": "Ordering at JLCPCB (scan-controller/README.md)",
+    "title": "Ordering at JLCPCB (scan-controller/README.md; bought.csv)",
     "rows": [
      {
       "text": "4 layers, 1.6 mm, JLC04161H-7628 stackup",
@@ -4043,32 +4274,32 @@
       "tag": "source"
      },
      {
-      "text": "Upload the BOM (84 lines) and the CPL (190 placements)",
+      "text": "BOM (84 lines) and CPL (190 placements) uploaded",
       "tag": "source"
      },
      {
-      "text": "Check every part's rotation in the preview"
+      "text": "Confirm Parts Placement: on",
+      "value": "Dec 18",
+      "tag": "source"
+     },
+     {
+      "text": "Check every part's rotation when JLC asks"
      },
      {
       "text": "... the surge diodes D2, D10, D11 first",
       "tag": "source"
      },
      {
-      "text": "Order through ME Orders",
+      "text": "Bought Dec 18",
       "value": "A30",
       "tag": "source"
-     },
-     {
-      "text": "Option: Pico 2 soldered at BYU, Economic assembly",
-      "value": "$315",
-      "tag": "estimate"
      }
     ]
    },
    "facts": [
     {
-     "k": "ME Orders",
-     "v": "through Fri Dec 18, then from Jan 4",
+     "k": "Ordered",
+     "v": "Dec 18, Confirm Parts Placement on",
      "tag": "source"
     },
     {
@@ -4078,13 +4309,14 @@
     }
    ],
    "gap": "",
+   "v21": "changed",
    "min_s": 9
   },
   {
-   "id": "2.0094",
+   "id": "2.0095",
    "section": "Boards and enclosure",
-   "heading": "Bring-up on the bench",
-   "say": "When the boards arrive, there is no written bring-up plan yet, only scattered checks: ringing on the isolated 3.3 volt rail under a load step, the zero to ten volt full scale calibrated in firmware, and a bench test with the guide beam only and a scope on every test point.",
+   "heading": "Bring-up on the bench, and the Jan 12 gate",
+   "say": "The boards land about January 4 to 7, and there is no written bring-up plan yet, only scattered checks: ringing on the isolated 3.3 volt rail under a load step, the zero to ten volt full scale calibrated in firmware, and a bench test with the guide beam only and a scope on every test point. On January 12 the board meets its bench gate, with no R T C 4 to copy: its frames decode cleanly with sigrok's decoder on a logic analyzer, a command of plus or minus 1,000 moves the spot about 2.7 millimeters, it reads the head's status bits, it traces the calibration grid, and it drops the gate on all three watchdog tests.",
    "visual": {
     "type": "image",
     "path": "desktop-lpbf/fast-track/control/scan-controller/kicad/renders/block-laser.png",
@@ -4107,15 +4339,21 @@
      "tag": "source"
     },
     {
+     "k": "Jan 12 gate",
+     "v": "PR 556's checks, less the RTC4 copy",
+     "tag": "source"
+    },
+    {
      "k": "Bring-up plan",
      "v": "not written",
      "tag": "gap"
     }
    ],
-   "gap": "No written bring-up plan for the scan controller board"
+   "gap": "No written bring-up plan for the scan controller board",
+   "v21": "changed"
   },
   {
-   "id": "2.0095",
+   "id": "2.0096",
    "section": "Boards and enclosure",
    "heading": "The Hammond 1590D enclosure",
    "say": "The board goes in a Hammond 1590D die-cast aluminum box, with a bent aluminum hood over its three pluggable terminals that carries the cable glands. It sits on the bench where the P C tower stood, and gives 52 to 53 decibels of shielding at the scan clock's 2 megahertz.",
@@ -4148,7 +4386,7 @@
    "gap": ""
   },
   {
-   "id": "2.0096",
+   "id": "2.0097",
    "section": "Boards and enclosure",
    "heading": "BYU machines the box and bends the hood",
    "say": "B Y U's part is the box's openings and the hood. The box gets a D-sub cutout and spot-face, three rectangular cutouts, a U S B slot, eight holes and three M3 taps, and engraved labels. The hood is 1.5 millimeter 5052, bent four times. A real 1590D is measured before any cut.",
@@ -4186,7 +4424,7 @@
    "gap": "Not drawn for the shop: the box's cutouts and the hood's flat pattern"
   },
   {
-   "id": "2.0097",
+   "id": "2.0098",
    "section": "Boards and enclosure",
    "heading": "The piston and hopper board",
    "say": "The second board rides in the same J L C P C B order. Its Pico 2 runs the screw drive's closed-loop driver, reads the linear scale and the home and over-travel switches, measures the piston's and the recoater's 48 volt currents on every stroke, and drives the hopper's vibration motor.",
@@ -4214,7 +4452,7 @@
    "gap": ""
   },
   {
-   "id": "2.0098",
+   "id": "2.0099",
    "section": "Boards and enclosure",
    "heading": "Its schematic, and no layout yet",
    "say": "The piston and hopper board is a schematic and a parts list, not a layout yet: there is no KiCad board and no Gerbers. J L C places the surface-mount parts on two of five boards, and the through-hole parts are soldered at B Y U.",
@@ -4253,7 +4491,7 @@
    "gap": "Not laid out: the piston and hopper board (schematic only)"
   },
   {
-   "id": "2.0099",
+   "id": "2.0100",
    "section": "Boards and enclosure",
    "heading": "Bench checks when its parts land",
    "say": "Its open checks are bench checks for when the parts arrive: the closed-loop driver's enable behavior, a current sensor carrier on the piston kit about January 7, and the vibration motor's start current against the H-bridge's trip.",
@@ -4298,7 +4536,7 @@
    "gap": ""
   },
   {
-   "id": "2.0100",
+   "id": "2.0101",
    "section": "What is still open",
    "heading": "What waits",
    "say": "Some made parts wait with what they serve: the port blocks and their fixture with the layer camera and lights, the Zaber piston's brackets with the Zaber piston, the hopper set with the feed decision, and the T3's hopper, cup and carriage bracket with the T3 bed.",
@@ -4353,10 +4591,10 @@
    "min_s": 9
   },
   {
-   "id": "2.0101",
+   "id": "2.0102",
    "section": "What is still open",
    "heading": "Gaps still open in this chapter",
-   "say": "These are the gaps this chapter leaves open, for the reviewers.",
+   "say": "These are the gaps this chapter leaves open, for the reviewers. Version 2.1 adds port plate S, the discs' model and blast, the unconfirmed box, the bench days and the head tilt's bore.",
    "visual": {
     "type": "list",
     "title": "Open (the red banners in this chapter)",
@@ -4366,23 +4604,23 @@
       "tag": "gap"
      },
      {
-      "text": "MK-07 on Xometry's quote vs PR 562's port plate S",
+      "text": "Port plate S: not drawn (due Dec 28), about 6 h Jan 6-8",
       "tag": "gap"
      },
      {
-      "text": "Box floor program: Ø20 hole, not the Ø57 port",
+      "text": "MK-05: may come at 39.60 with plain holes; no blast cabinet",
       "tag": "gap"
      },
      {
-      "text": "Drive parts, port plates, MK-40: CAD only",
+      "text": "The box (E1): order not confirmed; floor program not re-posted",
       "tag": "gap"
      },
      {
-      "text": "Modules' shop hours, 98-144 h expected: not scheduled",
+      "text": "Drive parts, port plate T, MK-40: CAD only; 98-144 h not scheduled",
       "tag": "gap"
      },
      {
-      "text": "Macor standoffs: how to hold them",
+      "text": "Macor standoffs: how to hold them; bench days not re-planned",
       "tag": "gap"
      },
      {
@@ -4390,11 +4628,11 @@
       "tag": "gap"
      },
      {
-      "text": "Order list predates PR 504: MK-02e, MK-09d, MK-09g",
+      "text": "MK-02d/e: the head tilt's Ø94 bore, decision not recorded",
       "tag": "gap"
      },
      {
-      "text": "Vendor and phase disagree between bom-full and order list",
+      "text": "Order list vs PR 504 (MK-02e, MK-09d, MK-09g) and bom-full",
       "tag": "gap"
      }
     ]
@@ -4404,9 +4642,15 @@
      "k": "Answered since v1",
      "v": "Haas posts, ST-25Y programs, MK-02e's height (PR 504)",
      "tag": "source"
+    },
+    {
+     "k": "Settled in v2.1",
+     "v": "MK-07 left out; port plate S has an owner",
+     "tag": "source"
     }
    ],
    "gap": "",
+   "v21": "changed",
    "prs": [
     562,
     504
@@ -4414,7 +4658,7 @@
    "min_s": 11
   },
   {
-   "id": "2.0102",
+   "id": "2.0103",
    "section": "Next",
    "heading": "Next: chapter 3, assembly",
    "say": "That is every made part. Next, chapter three: putting them together.",
