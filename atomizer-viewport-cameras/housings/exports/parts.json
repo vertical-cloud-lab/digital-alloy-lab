@@ -2,7 +2,7 @@
  "units": {
   "front": {
    "step": "exports/front_unit.step",
-   "holds": "front_box + front_sleeve + front_bezel"
+   "holds": "front_box + front_sleeve + front_hq_cradle + front_bezel"
   },
   "door": {
    "step": "exports/door_unit.step",
@@ -27,11 +27,11 @@
    "bbox_mm": [
     138.0,
     138.0,
-    63.0
+    71.5
    ],
    "on_bed": [
     0.0,
-    63.0
+    71.5
    ],
    "valid": true,
    "bodies_overlap_mm3": 0.0,
@@ -53,6 +53,25 @@
    "on_bed": [
     0.0,
     17.5
+   ],
+   "valid": true
+  },
+  {
+   "file": "exports/print/front_hq_cradle.step",
+   "bodies": [
+    "front_hq_cradle_PETG"
+   ],
+   "materials": [
+    "PETG, black"
+   ],
+   "bbox_mm": [
+    74.7,
+    44.6,
+    33.5
+   ],
+   "on_bed": [
+    0.0,
+    33.5
    ],
    "valid": true
   },
@@ -95,9 +114,32 @@
    "valid": true
   },
   {
-   "file": "exports/print/front_bottom_cm3.step",
+   "file": "exports/one-camera/front_bottom_1cam_hq.step",
    "bodies": [
-    "front_box_cm3_PETG",
+    "front_box_1cam_hq_PETG",
+    "front_sleeve_TPU"
+   ],
+   "materials": [
+    "PETG, black",
+    "TPU 95A"
+   ],
+   "bbox_mm": [
+    138.0,
+    138.0,
+    63.0
+   ],
+   "on_bed": [
+    0.0,
+    63.0
+   ],
+   "valid": true,
+   "bodies_overlap_mm3": 0.0,
+   "bodies_gap_mm": 0.0
+  },
+  {
+   "file": "exports/one-camera/front_bottom_1cam_cm3.step",
+   "bodies": [
+    "front_box_1cam_cm3_PETG",
     "front_sleeve_TPU"
    ],
    "materials": [
@@ -123,14 +165,14 @@
    "name": "front_box",
    "unit": "front",
    "material": "PETG, black",
-   "note": "the casing's bottom: base plate, spigot, walls, camera and Pi bosses; print standing on the spigot (18 mm under the plate), supports under the plate and inside the spigot",
+   "note": "the casing's bottom: plate, spigot, walls, the Camera Module 3 Wide's holder, the cradle's bearing, the arc slot and scale; print standing on the spigot (18 mm under the plate), supports under the plate and inside the spigot",
    "bbox_mm": [
     138.0,
     138.0,
-    63.0
+    71.5
    ],
-   "volume_cm3": 118.4,
-   "grams_petg": 150.0,
+   "volume_cm3": 122.3,
+   "grams_petg": 155.0,
    "stl": "exports/stl/front_box.stl",
    "valid": true
   },
@@ -147,6 +189,21 @@
    "volume_cm3": 2.8,
    "grams_petg": 4.0,
    "stl": "exports/stl/front_sleeve.stl",
+   "valid": true
+  },
+  {
+   "name": "front_hq_cradle",
+   "unit": "front",
+   "material": "PETG, black",
+   "note": "the HQ Camera's tilting cradle: print as drawn, the ring and the tube's underside on the bed, the sector plate standing up; no supports",
+   "bbox_mm": [
+    74.7,
+    44.7,
+    33.5
+   ],
+   "volume_cm3": 8.2,
+   "grams_petg": 10.0,
+   "stl": "exports/stl/front_hq_cradle.stl",
    "valid": true
   },
   {
@@ -270,8 +327,23 @@
    "valid": true
   },
   {
-   "name": "front_box_cm3",
-   "unit": "front",
+   "name": "front_box_1cam_hq",
+   "unit": "front1",
+   "material": "PETG, black",
+   "note": "the casing's bottom: base plate, spigot, walls, camera and Pi bosses; print standing on the spigot (18 mm under the plate), supports under the plate and inside the spigot",
+   "bbox_mm": [
+    138.0,
+    138.0,
+    63.0
+   ],
+   "volume_cm3": 118.4,
+   "grams_petg": 150.0,
+   "stl": "exports/one-camera/front_box_1cam_hq.stl",
+   "valid": true
+  },
+  {
+   "name": "front_box_1cam_cm3",
+   "unit": "front1",
    "material": "PETG, black",
    "note": "the casing's bottom: base plate, spigot, walls, camera and Pi bosses; print standing on the spigot (18 mm under the plate), supports under the plate and inside the spigot",
    "bbox_mm": [
@@ -281,7 +353,7 @@
    ],
    "volume_cm3": 121.9,
    "grams_petg": 155.0,
-   "stl": "exports/stl/front_box_cm3.stl",
+   "stl": "exports/one-camera/front_box_1cam_cm3.stl",
    "valid": true
   }
  ],
@@ -481,7 +553,111 @@
     "by_design": "the TPU sleeve is 0.2 mm a side bigger than the ring's hole, so it grips"
    }
   ],
-  "pairs_checked": 78,
+  "pairs_checked": 90,
+  "front_tilt_sweep": {
+   "-15.0": {
+    "gap_mm": 2.09,
+    "moving": "front_hq_cradle",
+    "to": "front_box",
+    "overlaps": []
+   },
+   "-12.5": {
+    "gap_mm": 2.18,
+    "moving": "front_hq_cradle",
+    "to": "front_box",
+    "overlaps": []
+   },
+   "-10.0": {
+    "gap_mm": 2.29,
+    "moving": "front_hq_cradle",
+    "to": "front_box",
+    "overlaps": []
+   },
+   "-7.5": {
+    "gap_mm": 2.28,
+    "moving": "hq_camera_m12",
+    "to": "front_box",
+    "overlaps": []
+   },
+   "-5.0": {
+    "gap_mm": 2.25,
+    "moving": "hq_camera_m12",
+    "to": "front_box",
+    "overlaps": []
+   },
+   "-2.5": {
+    "gap_mm": 2.26,
+    "moving": "hq_camera_m12",
+    "to": "front_box",
+    "overlaps": []
+   },
+   "+0.0": {
+    "gap_mm": 2.3,
+    "moving": "hq_camera_m12",
+    "to": "front_box",
+    "overlaps": []
+   },
+   "+2.5": {
+    "gap_mm": 2.26,
+    "moving": "hq_camera_m12",
+    "to": "front_box",
+    "overlaps": []
+   },
+   "+5.0": {
+    "gap_mm": 2.25,
+    "moving": "hq_camera_m12",
+    "to": "front_box",
+    "overlaps": []
+   },
+   "+7.5": {
+    "gap_mm": 2.28,
+    "moving": "hq_camera_m12",
+    "to": "front_box",
+    "overlaps": []
+   },
+   "+10.0": {
+    "gap_mm": 2.29,
+    "moving": "front_hq_cradle",
+    "to": "front_box",
+    "overlaps": []
+   },
+   "+12.5": {
+    "gap_mm": 2.18,
+    "moving": "front_hq_cradle",
+    "to": "front_box",
+    "overlaps": []
+   },
+   "+15.0": {
+    "gap_mm": 2.09,
+    "moving": "front_hq_cradle",
+    "to": "front_box",
+    "overlaps": []
+   },
+   "+17.5": {
+    "gap_mm": 2.04,
+    "moving": "front_hq_cradle",
+    "to": "front_box",
+    "overlaps": []
+   },
+   "+20.0": {
+    "gap_mm": 2.02,
+    "moving": "front_hq_cradle",
+    "to": "front_box",
+    "overlaps": []
+   },
+   "+22.5": {
+    "gap_mm": 1.69,
+    "moving": "hq_camera_m12",
+    "to": "front_box",
+    "overlaps": []
+   },
+   "+25.0": {
+    "gap_mm": 1.35,
+    "moving": "hq_camera_m12",
+    "to": "front_box",
+    "overlaps": []
+   }
+  },
   "lid_swing_top_unit": {
    "0": {
     "gap_mm": 146.2,
@@ -532,5 +708,16 @@
     "arm_nearest": "base_arms"
    }
   }
+ },
+ "front_tilt": {
+  "range_deg": [
+   -15.0,
+   25.0
+  ],
+  "drawn_at_deg": -7.5,
+  "pivot_z": 15.5,
+  "hq_x": -13.0,
+  "wide_x": 11.0,
+  "wide_lens_z": -17.0
  }
 }

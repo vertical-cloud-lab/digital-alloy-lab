@@ -1,0 +1,329 @@
+{
+ "measured": {
+  "setup": "measured",
+  "tilt": -7.5,
+  "aim": -7.6,
+  "lands_on": "plate",
+  "landing_dist_hq": 231.0,
+  "wide": {
+   "blocked_pct": 2.0,
+   "cut_from_left_pct": 0.0,
+   "cut_from_right_pct": 1.4,
+   "corners_blocked": [
+    false,
+    true,
+    false,
+    true
+   ],
+   "landing": {
+    "deg": [
+     -8.9,
+     -8.7
+    ],
+    "in_picture": true,
+    "blocked": false
+   },
+   "upper_end": {
+    "deg": [
+     -16.6,
+     12.3
+    ],
+    "in_picture": true,
+    "blocked": false
+   },
+   "plate_c": {
+    "deg": [
+     -14.1,
+     -6.1
+    ],
+    "in_picture": true,
+    "blocked": false
+   },
+   "plate_end0": {
+    "deg": [
+     -28.2,
+     1.8
+    ],
+    "in_picture": true,
+    "blocked": false
+   },
+   "plate_end1": {
+    "deg": [
+     -2.5,
+     -11.8
+    ],
+    "in_picture": true,
+    "blocked": false
+   }
+  },
+  "hq": {
+   "blocked_pct": 0.0,
+   "cut_from_left_pct": 0.0,
+   "cut_from_right_pct": 0.0,
+   "corners_blocked": [
+    false,
+    false,
+    false,
+    false
+   ],
+   "landing": {
+    "deg": [
+     -2.7,
+     -0.1
+    ],
+    "in_picture": true,
+    "blocked": false
+   },
+   "upper_end": {
+    "deg": [
+     -8.5,
+     20.5
+    ],
+    "in_picture": false,
+    "blocked": null
+   },
+   "plate_c": {
+    "deg": [
+     -7.5,
+     2.5
+    ],
+    "in_picture": true,
+    "blocked": false
+   },
+   "plate_end0": {
+    "deg": [
+     -21.4,
+     10.3
+    ],
+    "in_picture": false,
+    "blocked": null
+   },
+   "plate_end1": {
+    "deg": [
+     3.0,
+     -3.2
+    ],
+    "in_picture": true,
+    "blocked": false
+   }
+  }
+ },
+ "training": {
+  "setup": "training",
+  "tilt": 14.0,
+  "aim": 13.9,
+  "lands_on": "plate",
+  "landing_dist_hq": 165.0,
+  "wide": {
+   "blocked_pct": 2.0,
+   "cut_from_left_pct": 0.0,
+   "cut_from_right_pct": 1.4,
+   "corners_blocked": [
+    false,
+    true,
+    false,
+    true
+   ],
+   "landing": {
+    "deg": [
+     -12.9,
+     16.7
+    ],
+    "in_picture": true,
+    "blocked": false
+   },
+   "upper_end": {
+    "deg": [
+     -0.4,
+     33.4
+    ],
+    "in_picture": true,
+    "blocked": false
+   },
+   "plate_c": {
+    "deg": [
+     -13.0,
+     15.2
+    ],
+    "in_picture": true,
+    "blocked": false
+   },
+   "plate_end0": {
+    "deg": [
+     -12.6,
+     22.4
+    ],
+    "in_picture": true,
+    "blocked": false
+   },
+   "plate_end1": {
+    "deg": [
+     -13.7,
+     0.4
+    ],
+    "in_picture": true,
+    "blocked": false
+   }
+  },
+  "hq": {
+   "blocked_pct": 0.0,
+   "cut_from_left_pct": 0.0,
+   "cut_from_right_pct": 0.0,
+   "corners_blocked": [
+    false,
+    false,
+    false,
+    false
+   ],
+   "landing": {
+    "deg": [
+     -3.8,
+     -0.1
+    ],
+    "in_picture": true,
+    "blocked": false
+   },
+   "upper_end": {
+    "deg": [
+     6.9,
+     16.7
+    ],
+    "in_picture": false,
+    "blocked": null
+   },
+   "plate_c": {
+    "deg": [
+     -3.5,
+     -1.7
+    ],
+    "in_picture": true,
+    "blocked": false
+   },
+   "plate_end0": {
+    "deg": [
+     -5.0,
+     6.1
+    ],
+    "in_picture": true,
+    "blocked": false
+   },
+   "plate_end1": {
+    "deg": [
+     -0.3,
+     -17.0
+    ],
+    "in_picture": false,
+    "blocked": null
+   }
+  }
+ },
+ "oct6": {
+  "setup": "oct6",
+  "tilt": 18.5,
+  "aim": 18.4,
+  "lands_on": "upper",
+  "landing_dist_hq": 158.0,
+  "wide": {
+   "blocked_pct": 2.0,
+   "cut_from_left_pct": 0.0,
+   "cut_from_right_pct": 1.4,
+   "corners_blocked": [
+    false,
+    true,
+    false,
+    true
+   ],
+   "landing": {
+    "deg": [
+     -13.8,
+     22.2
+    ],
+    "in_picture": true,
+    "blocked": false
+   },
+   "upper_end": {
+    "deg": [
+     -6.8,
+     23.3
+    ],
+    "in_picture": true,
+    "blocked": false
+   },
+   "plate_c": {
+    "deg": [
+     -6.5,
+     1.2
+    ],
+    "in_picture": true,
+    "blocked": false
+   },
+   "plate_end0": {
+    "deg": [
+     -21.8,
+     11.3
+    ],
+    "in_picture": true,
+    "blocked": false
+   },
+   "plate_end1": {
+    "deg": [
+     5.1,
+     -6.0
+    ],
+    "in_picture": true,
+    "blocked": false
+   }
+  },
+  "hq": {
+   "blocked_pct": 0.0,
+   "cut_from_left_pct": 0.0,
+   "cut_from_right_pct": 0.0,
+   "corners_blocked": [
+    false,
+    false,
+    false,
+    false
+   ],
+   "landing": {
+    "deg": [
+     -4.0,
+     -0.1
+    ],
+    "in_picture": true,
+    "blocked": false
+   },
+   "upper_end": {
+    "deg": [
+     2.5,
+     0.9
+    ],
+    "in_picture": true,
+    "blocked": false
+   },
+   "plate_c": {
+    "deg": [
+     0.7,
+     -19.8
+    ],
+    "in_picture": false,
+    "blocked": null
+   },
+   "plate_end0": {
+    "deg": [
+     -13.5,
+     -10.5
+    ],
+    "in_picture": false,
+    "blocked": null
+   },
+   "plate_end1": {
+    "deg": [
+     11.9,
+     -26.4
+    ],
+    "in_picture": false,
+    "blocked": null
+   }
+  }
+ }
+}

@@ -370,6 +370,237 @@ def front_context() -> list[Piece]:
     ]
 
 
+# ============================================================================================ front unit, two cameras
+# Two cameras after all (Sterling, 22 Dec): the front unit's job is to show where the melt stream lands, and square to
+# the glass the HQ's 16 mm lens only just catches that spot in one stack set-up and misses it in the other two. So:
+#
+# * a Camera Module 3 Wide, square to the glass, toward 3 o'clock, its lens 1 mm inside the spigot's end, for the
+#   plate, the landing spot and the upper sonotrode in every set-up (102 x 67 deg);
+# * the HQ Camera M12 and its 16 mm lens, toward 9 o'clock on a printed cradle that tilts about a level axis (parallel
+#   to x, through the board's front face), so it can be aimed at the landing spot for the close-up. The cradle's tube
+#   runs out to a sector plate on the casing's 9 o'clock wall: an M3 screw through the wall is its pivot, and an M3
+#   thumbscrew through an arc slot in the wall, into an insert in the sector, sets the tilt (slide it along the slot)
+#   and locks it (tighten it). Raised ticks beside the slot read the tilt every 5 deg. The HQ is turned so its tripod
+#   tab points to 12 o'clock (its picture is then upside down: rotate it 180 deg in software, which costs nothing).
+#
+# Everything else is as the one-camera casing: the 12-sided spigot in its TPU sleeve, the plate on the ring's face,
+# nothing screwed into the ring and nothing down its sides; the box is 8.5 mm deeper, for the Pi over the tilting HQ.
+F2_HQ_X = -13.0                     # the HQ's axis, toward 9 o'clock
+F2_PIV_Z = 15.5                     # tilt axis height (y = 0): the HQ board's front face. Its mount then stays above
+#                                     the plate at 0 deg, and its lens front is 11.1 mm under the ring's face
+F2_TILT_RANGE = (-15.0, 25.0)       # positive: the HQ looks toward 12 o'clock (the furnace)
+F2_TILT = -7.5                      # as drawn: aimed at the landing spot in the 8 Oct set-up (how the lab runs it now)
+F2_W_X = 11.0                       # the Camera Module 3 Wide's lens axis, toward 3 o'clock
+F2_W_LENS = -17.0                   # its lens front: 1 mm inside the spigot's end, so it can't touch a table
+CM3W_LENS = 11.4                    # Camera Module 3 Wide: lens front ahead of the board's front face
+F2_ZPI = 31.5                       # Pi 5 board's underside: above the HQ board and its cable at full tilt
+F2_BOXZ = 53.5                      # top of the box = back of the display
+F2_SLOT_R = 22.0                    # the lock thumbscrew's radius from the tilt axis
+F2_TUBE_R = 7.0                     # the cradle's tube, along the tilt axis
+F2_SECTOR_T = 3.0                   # the sector plate's thickness, against the wall's inside
+
+
+def f2_wall_x() -> float:
+    """x of the inside face of the casing's 9 o'clock wall."""
+    return -(ELECROW5["w"] + 2 * FIT + 2 * F_BORDER) / 2 + WALL
+
+
+def f2_tilt(shape: cq.Shape, deg: float) -> cq.Shape:
+    """A shape of the tilting group (the HQ and its cradle, drawn at 0 deg) turned to `deg` about the tilt axis."""
+    return shape.rotate(cq.Vector(0, 0, F2_PIV_Z), cq.Vector(1, 0, F2_PIV_Z), deg)
+
+
+def f2_tilt_matrix(deg: float) -> np.ndarray:
+    """The same turn as f2_tilt, as a 4 x 4 matrix (for the animation and the camera views)."""
+    c, s = math.cos(math.radians(deg)), math.sin(math.radians(deg))
+    r = np.array([[1, 0, 0, 0], [0, c, -s, 0], [0, s, c, 0], [0, 0, 0, 1.0]])
+    t, ti = np.eye(4), np.eye(4)
+    t[2, 3], ti[2, 3] = F2_PIV_Z, -F2_PIV_Z
+    return t @ r @ ti
+
+
+def f2_hq_lens(deg: float = F2_TILT):
+    """The HQ's lens front (ring frame) and its viewing direction, at a tilt."""
+    m = f2_tilt_matrix(deg)
+    p = (m @ np.array([F2_HQ_X, 0.0, F2_PIV_Z - HQ_M12_LENS, 1.0]))[:3]
+    d = m[:3, :3] @ np.array([0.0, 0.0, -1.0])
+    return p, d
+
+
+def f2_aim(target) -> float:
+    """The tilt that puts a point (ring frame) on the HQ's optical axis, seen along the tilt axis."""
+    t = np.asarray(target, float)
+    return math.degrees(math.atan2(t[1], F2_PIV_Z - t[2]))
+
+
+def f2_cradle() -> cq.Workplane:
+    """The HQ's tilting cradle at 0 deg (PETG): a ring round the mount with the four M2.5 bosses the board screws onto
+    from behind, a slot for the tripod tab (12 o'clock), the tube along the tilt axis out to the 9 o'clock wall, and
+    the sector plate there, with heat-set inserts for the pivot screw (on the axis) and the lock thumbscrew."""
+    zp, xh = F2_PIV_Z, F2_HQ_X
+    xw = f2_wall_x()
+    xs0, xs1 = xw + 0.4, xw + 0.4 + F2_SECTOR_T                          # sector plate, just off the wall
+    zr = zp - F2_TUBE_R                                                  # the cradle's underside (prints on it)
+    ring = cyl(46.0, zr, zp - 2.5, xh, 0).cut(cyl(HQ_M12_MOUNT[0] + 2 * 0.8, zr - 1, zp, xh, 0))
+    for x, y in HQ_HOLES:
+        ring = ring.union(cyl(6.0, zr, zp, xh + x, y))
+    ring = ring.cut(box(xh - HQ_TAB[0] / 2 - 0.8, xh + HQ_TAB[0] / 2 + 0.8, 14.0, 40.0, zr - 1, zp + 1))  # tab
+    ring = holes(ring, [(xh + x, y) for x, y in HQ_HOLES], 2.2, zr - 1, zp + 1)                         # M2.5
+    tube = cq.Workplane("YZ").circle(F2_TUBE_R).extrude(xh - 21.0 - xs1).translate((xs1, 0, zp))
+    web = box(xh - 23.5, xh - 19.5, -F2_TUBE_R, F2_TUBE_R, zr, zp + 2.0)         # tube into the ring
+    sector = (cq.Workplane("YZ").circle(F2_TUBE_R).extrude(F2_SECTOR_T).translate((xs0, 0, zp))
+              .union(box(xs0, xs1, -6.0, 6.0, zp, zp + F2_SLOT_R + 4.5).edges("|X").fillet(2.5))
+              .union(cq.Workplane("YZ").circle(4.5).extrude(6.0).translate((xs0, 0, zp + F2_SLOT_R))))
+    c = ring.union(tube).union(web).union(sector)
+    hub = cq.Workplane("YZ").circle(INSERT_M3 / 2).extrude(7.0).translate((xs0 - 0.5, 0, zp))          # pivot insert
+    lock = cq.Workplane("YZ").circle(INSERT_M3 / 2).extrude(6.5).translate((xs0 - 0.5, 0, zp + F2_SLOT_R))
+    return c.cut(hub).cut(lock)
+
+
+def f2_hq_camera() -> cq.Shape:
+    """The HQ Camera M12 at 0 deg: board front face on the tilt axis, tab (and connector) toward 12 o'clock."""
+    s = hq_camera(True).val().rotate(cq.Vector(0, 0, 0), cq.Vector(0, 0, 1), 180.0)
+    return s.translate(cq.Vector(F2_HQ_X, 0, F2_PIV_Z))
+
+
+def f2_box() -> cq.Workplane:
+    """The two-camera casing's bottom (PETG): plate, spigot, walls, the Camera Module 3 Wide's holder, the cradle's
+    bearing, the pivot hole, arc slot and scale on the 9 o'clock wall, and the Pi and bezel bosses."""
+    d = ELECROW5
+    ow, oh = d["w"] + 2 * FIT + 2 * F_BORDER, d["h"] + 2 * FIT + 2 * F_BORDER
+    bez_pts = [(sx * 40.0, sy * (oh / 2 - F_BORDER / 2 - 0.6)) for sx in (-1, 1) for sy in (-1, 1)]
+    zp, xw = F2_PIV_Z, f2_wall_x()
+    hole = M["ring_hole"]
+    sp_af = hole + 0.4 - 2 * F_SLEEVE                                   # 63.0: the sleeve's bore
+    bore = sp_af - 2 * WALL                                             # 58.2
+    shell = ngon(12, M["ring_face"] - 2.0, 0, F_PLATE)
+    shell = shell.union(rbox(0, 0, ow, oh, 0, F2_BOXZ, 4.0))
+    shell = shell.cut(rbox(0, 0, ow - 2 * WALL, oh - 2 * WALL, F_PLATE, F2_BOXZ + 1, 2.0))
+    shell = shell.union(ngon(12, sp_af, -F_SPIGOT, 0.0)).cut(ngon(12, bore, -F_SPIGOT - 1, F_PLATE + 1))
+    # room for the HQ's tripod tab when it tilts toward 6 o'clock: a notch in the plate and the spigot's top, at
+    # 12 o'clock, above the sleeve (the ring's face dishes 6 mm, so the spigot's top 6 mm don't grip the hole)
+    shell = shell.cut(box(F2_HQ_X - 9.5, F2_HQ_X + 9.5, 20.0, 34.0, -5.5, F_PLATE + 1))
+    # room for the HQ's mount and its cradle when they tilt: the plate, and the spigot's top down to 3.5 mm under the
+    # ring's face (above the sleeve), opened round the HQ's axis
+    shell = shell.cut(cyl(2 * 25.5, -3.5, F_PLATE + 1, F2_HQ_X, 0))
+    # Camera Module 3 Wide: four bosses on a bridge from the spigot's 3 o'clock wall; M2 screws go in from the lens side
+    zb = F2_W_LENS + CM3W_LENS + 1.0                                    # the board's back
+    bridge = box(F2_W_X - 12.5, bore / 2 + 1.5, -9.5, 11.5, zb + 1.5, zb + 3.5)
+    for x, y in CM3_HOLES:
+        bridge = bridge.union(cyl(4.6, zb, zb + 3.5, F2_W_X + x, y))
+    bridge = holes(bridge, [(F2_W_X + x, y) for x, y in CM3_HOLES], PILOT_M2, zb - 1, zb + 3.5)
+    shell = shell.union(bridge)
+    # the cradle's bearing: an open-topped U under its tube, so the cradle drops in from above
+    u = box(xw + 21.0, xw + 25.0, -10.5, 10.5, F_PLATE - 0.5, zp + 1.0)
+    u = u.cut(cq.Workplane("YZ").circle(F2_TUBE_R + 0.35).extrude(10).translate((xw + 18.0, 0, zp)))
+    u = u.cut(box(xw + 20, xw + 26, -(F2_TUBE_R + 0.35), F2_TUBE_R + 0.35, zp, zp + 5))
+    shell = shell.union(u)
+    # 9 o'clock wall: the pivot screw's hole, the lock thumbscrew's arc slot, and raised ticks every 5 deg
+    x0, x1 = xw - WALL - 1.0, xw + 1.0
+    shell = shell.cut(cq.Workplane("YZ").circle(1.7).extrude(x1 - x0).translate((x0, 0, zp)))
+    a0, a1 = F2_TILT_RANGE[0] - 1.0, F2_TILT_RANGE[1] + 1.0
+    for k in range(25):
+        a = math.radians(a0 + (a1 - a0) * k / 24)
+        y, z = -F2_SLOT_R * math.sin(a), zp + F2_SLOT_R * math.cos(a)
+        shell = shell.cut(cq.Workplane("YZ").circle(1.7).extrude(x1 - x0).translate((x0, y, z)))
+    xo = xw - WALL                                                      # the wall's outside face
+    for deg in range(int(F2_TILT_RANGE[0]), int(F2_TILT_RANGE[1]) + 1, 5):
+        r0, r1 = F2_SLOT_R + 3.0, F2_SLOT_R + (7.5 if deg % 10 == 0 else 5.5)
+        t = box(xo - 0.6, xo + 0.2, -0.45, 0.45, zp + r0, zp + r1)
+        shell = shell.union(t.rotate((0, 0, zp), (1, 0, zp), deg))
+    # Pi 5 bosses, higher than in the one-camera casing
+    for x, y in PI5_HOLES:
+        shell = shell.union(cyl(6.4, F_PLATE - 0.5, F2_ZPI, x, y))
+    shell = holes(shell, PI5_HOLES, INSERT_M25, F2_ZPI - 5, F2_ZPI + 1)
+    for x, y in bez_pts:
+        shell = shell.union(cyl(7.5, F2_BOXZ - 12, F2_BOXZ, x, y)).union(
+            box(x - 3.75, x + 3.75, y, math.copysign(oh / 2 - 0.5, y), F2_BOXZ - 12, F2_BOXZ))
+    shell = holes(shell, bez_pts, INSERT_M3, F2_BOXZ - 7, F2_BOXZ + 1)
+    shell = shell.cut(box(-42, -20, -oh / 2 - 1, -oh / 2 + WALL + 1, F2_ZPI - 2, F2_ZPI + 9))   # USB-C out
+    for k in range(7):
+        x = 8 + 6.5 * k
+        for y in (oh / 2, -oh / 2):
+            shell = shell.cut(box(x - 1.5, x + 1.5, y - WALL - 1, y + 1, F2_ZPI + 3, F2_ZPI + 16))
+    return shell
+
+
+def front_unit_dual(tilt: float = F2_TILT) -> list[Piece]:
+    d = ELECROW5
+    ow, oh = d["w"] + 2 * FIT + 2 * F_BORDER, d["h"] + 2 * FIT + 2 * F_BORDER
+    bez_pts = [(sx * 40.0, sy * (oh / 2 - F_BORDER / 2 - 0.6)) for sx in (-1, 1) for sy in (-1, 1)]
+    hole = M["ring_hole"]
+    sp_af = hole + 0.4 - 2 * F_SLEEVE
+    sleeve = ngon(12, hole + 0.4, -F_SPIGOT, -6.5).cut(ngon(12, sp_af, -F_SPIGOT - 1, 0))
+    bezel, _ = display_bezel(d, F_BORDER, 2.5, bez_pts, "front")
+    bezel = bezel.translate((0, 0, F2_BOXZ))
+    cradle = f2_cradle().val()
+    cr_print = moved(cradle, bed_matrix([cradle]))      # prints as drawn: ring and tube flat on the bed, no supports
+    return [
+        Piece("front_box", "front", f2_box().val(), "print", PRINT_COL["front"],
+              "the casing's bottom: plate, spigot, walls, the Camera Module 3 Wide's holder, the cradle's bearing, "
+              "the arc slot and scale; print standing on the spigot (18 mm under the plate), supports under the plate "
+              "and inside the spigot", "box", "PETG, black"),
+        Piece("front_sleeve", "front", sleeve.val(), "print", TPU_COL,
+              "TPU sleeve on the spigot: grips the ring's hole (0.2 mm a side); its own body in the bottom's print "
+              "file, or print it alone, upright", "box", "TPU 95A"),
+        Piece("front_hq_cradle", "front", f2_tilt(cradle, tilt), "print", (0.30, 0.31, 0.36),
+              "the HQ Camera's tilting cradle: print as drawn, the ring and the tube's underside on the bed, the "
+              "sector plate standing up; no supports", "tilt", "PETG, black",
+              print_shape=cr_print),
+        Piece("front_bezel", "front", bezel.val(), "print", PRINT_COL["front"],
+              "the casing's top: holds the 5 in display; print face down", "bezel", "PETG, black", print_flip=True),
+        Piece("hq_camera_m12", "front", f2_tilt(f2_hq_camera(), tilt), "bought", PCB,
+              "HQ Camera M12 + 16 mm M12 lens, on the tilting cradle", "tilt"),
+        Piece("cm3_wide", "front", place_local(cm3(True), (F2_W_X, 0, F2_W_LENS + CM3W_LENS)), "bought", PCB,
+              "Camera Module 3 Wide, square to the glass", "cameras"),
+        Piece("pi5", "front", place_local(pi5(), (0, 0, F2_ZPI)), "bought", PCB, "Pi 5 + Active Cooler", "pi"),
+        Piece("display_5in_hdmi", "front", place_local(display(**d), (0, 0, F2_BOXZ + d["t"])), "bought", BLACK,
+              "Elecrow 5 in HDMI", "bezel"),
+    ]
+
+
+def _rot_y(deg: float) -> np.ndarray:
+    c, s = math.cos(math.radians(deg)), math.sin(math.radians(deg))
+    return np.array([[c, 0, s, 0], [0, 1, 0, 0], [-s, 0, c, 0], [0, 0, 0, 1.0]])
+
+
+def front_one_camera(cam: str) -> list[Piece]:
+    """The one-camera casing (22 Dec), kept as a fallback: its box, renamed front_box_1cam_<cam>."""
+    p = [q for q in front_unit(cam) if q.name.startswith("front_box")][0]
+    p.name = f"front_box_1cam_{cam}"
+    p.unit = "front1"
+    return [p]
+
+
+def tilt_sweep(angles=None) -> dict:
+    """The HQ and its cradle turned through the whole tilt range in 2.5 deg steps, against every other piece of the
+    front unit and the measured port: the smallest gap at each angle (mm, 0 = touching or overlapping), and what it
+    is to."""
+    angles = angles if angles is not None else np.arange(F2_TILT_RANGE[0], F2_TILT_RANGE[1] + 0.01, 2.5)
+    fixed = [p for p in front_unit_dual() + front_context() if p.step != "tilt" and p.name != "display_5in_hdmi"]
+    moving0 = [("front_hq_cradle", f2_cradle().val()), ("hq_camera_m12", f2_hq_camera())]
+    # the cradle runs in its bearing (0.35 mm a side) and its sector plate on the wall (0.4 mm) by design: those two
+    # places are left out of the gap (not of the overlap check)
+    xw = f2_wall_x()
+    away = box(xw - 10, xw + 3.6, -60, 60, -30, 80).union(box(xw + 20.5, xw + 25.5, -12, 12, 0, 30)).val()
+    out = {}
+    for a in angles:
+        worst = (1e9, "", "")
+        overl = []
+        for mn, ms in moving0:
+            s = f2_tilt(ms, float(a))
+            for p in fixed:
+                v = s.intersect(p.shape).Volume()
+                if v > 0.05:
+                    overl.append(dict(a=mn, b=p.name, overlap_mm3=round(v, 2)))
+                other = p.shape.cut(away) if (mn, p.name) == ("front_hq_cradle", "front_box") else p.shape
+                g = s.distance(other)
+                if g < worst[0]:
+                    worst = (g, mn, p.name)
+        out[f"{a:+.1f}"] = dict(gap_mm=round(worst[0], 2), moving=worst[1], to=worst[2], overlaps=overl)
+    return out
+
+
 # ========================================================================================================= door unit
 # Held by four magnets on the window's nut (Gage: a magnet holds on the nut or on the door) and centered by a skirt
 # over the nut. The display box is offset up and toward the star knob, so that seen along the axis it stays clear of
@@ -707,15 +938,10 @@ def placements(model=None) -> dict:
 # ============================================================================================================ export
 def all_pieces(with_context=True) -> list[Piece]:
     g = top_geometry()
-    P = front_unit() + door_unit() + top_unit(g)
+    P = front_unit_dual() + door_unit() + top_unit(g)
     if with_context:
         P += front_context() + door_context()
     return P
-
-
-def front_cm3_box() -> Piece:
-    """The front box for a Camera Module 3 instead of the HQ Camera (same outside, other bosses)."""
-    return [p for p in front_unit("cm3") if p.name == "front_box_cm3"][0]
 
 
 # Print files (Gage, 22 Dec): one STEP for each printed part of the front and door casings, its bottom (the box) and
@@ -725,9 +951,15 @@ def front_cm3_box() -> Piece:
 PRINT_FILES = {
     "front_bottom": ("front_box", "front_sleeve"),
     "front_top": ("front_bezel",),
+    "front_hq_cradle": ("front_hq_cradle",),
     "door_bottom": ("door_box",),
     "door_top": ("door_bezel",),
-    "front_bottom_cm3": ("front_box_cm3", "front_sleeve"),      # if the front camera becomes a Camera Module 3
+}
+# The one-camera front casing of 22 Dec, kept as a fallback in exports/one-camera/: its bottom for the HQ Camera M12 or
+# for a Camera Module 3, with the same TPU sleeve. Its top is front_top.step, the same bezel.
+FALLBACK_FILES = {
+    "front_bottom_1cam_hq": ("front_box_1cam_hq", "front_sleeve"),
+    "front_bottom_1cam_cm3": ("front_box_1cam_cm3", "front_sleeve"),
 }
 CASING_ONLY = ("front", "door")     # <unit>_unit.step holds only the printed casing; the top's keeps its bought parts
 MATERIAL_TAG = {"PETG, black": "PETG", "TPU 95A": "TPU", "PETG": "PETG", "ASA": "ASA"}
@@ -754,7 +986,9 @@ def print_shape(p: Piece) -> cq.Shape:
 def print_file_bodies(P: list[Piece], stem: str) -> list[tuple[Piece, cq.Shape]]:
     """The bodies of one print file, laid on the bed together (they keep their places relative to each other)."""
     by_name = {p.name: p for p in P}
-    ps = [by_name[n] for n in PRINT_FILES[stem]]
+    ps = [by_name[n] for n in {**PRINT_FILES, **FALLBACK_FILES}[stem]]
+    if len(ps) == 1 and ps[0].print_shape is not None:
+        return [(ps[0], ps[0].print_shape)]
     m = bed_matrix([p.shape for p in ps], ps[0].print_flip)
     return [(p, moved(p.shape, m)) for p in ps]
 
@@ -763,7 +997,8 @@ def export(P: list[Piece], units=("front", "door", "top")) -> dict:
     """Writes the files of `units` (STEP, print STEPs, STLs) and returns parts.json's content for all of them."""
     (OUT / "stl").mkdir(parents=True, exist_ok=True)
     (OUT / "print").mkdir(parents=True, exist_ok=True)
-    P = P + [front_cm3_box()]
+    (OUT / "one-camera").mkdir(parents=True, exist_ok=True)
+    P = P + front_one_camera("hq") + front_one_camera("cm3")
     info = {"units": {}, "print_files": [], "parts": []}
     for u in ("front", "door", "top"):
         keep = ("print",) if u in CASING_ONLY else ("print", "bought")
@@ -776,10 +1011,10 @@ def export(P: list[Piece], units=("front", "door", "top")) -> dict:
             assy.export(str(path))
         info["units"][u] = dict(step=str(path.relative_to(HERE)), holds=" + ".join(assy.children[i].name
                                 for i in range(len(assy.children))))
-    for stem in PRINT_FILES:
+    for stem in list(PRINT_FILES) + list(FALLBACK_FILES):
         bodies = print_file_bodies(P, stem)
-        u = bodies[0][0].unit
-        path = OUT / "print" / f"{stem}.step"
+        u = "front" if stem in FALLBACK_FILES else bodies[0][0].unit
+        path = OUT / ("one-camera" if stem in FALLBACK_FILES else "print") / f"{stem}.step"
         assy = cq.Assembly(name=stem)
         for p, s in bodies:
             assy.add(s, name=f"{p.name}_{MATERIAL_TAG[p.material]}", color=cq.Color(*p.color))
@@ -798,9 +1033,9 @@ def export(P: list[Piece], units=("front", "door", "top")) -> dict:
     for p in P:
         if p.kind != "print":
             continue
-        path = OUT / "stl" / f"{p.name}.stl"
+        path = OUT / ("one-camera" if p.unit == "front1" else "stl") / f"{p.name}.stl"
         ps = print_shape(p)
-        if p.unit in units:
+        if p.unit in units or (p.unit == "front1" and "front" in units):
             cq.exporters.export(cq.Workplane().add(ps), str(path), tolerance=0.05, angularTolerance=0.15)
         bb = ps.BoundingBox()
         vol = ps.Volume() / 1000.0
@@ -871,13 +1106,18 @@ if __name__ == "__main__":
                             for k, v in top_geometry().items()}
     info["measurements"] = {k: dict(value=v[0], source=v[1]) for k, v in MEAS.items()}
     info["checks"] = clearances(P)
+    info["checks"]["front_tilt_sweep"] = tilt_sweep()
     info["checks"]["lid_swing_top_unit"] = lid_swing(P)
+    info["front_tilt"] = dict(range_deg=list(F2_TILT_RANGE), drawn_at_deg=F2_TILT, pivot_z=F2_PIV_Z, hq_x=F2_HQ_X,
+                              wide_x=F2_W_X, wide_lens_z=F2_W_LENS)
     (OUT / "parts.json").write_text(json.dumps(info, indent=1) + "\n")
     for p in info["parts"]:
         print(f"{p['name']:22s} {p['bbox_mm']} {p['volume_cm3']:6.1f} cm3 valid={p['valid']}")
     for f in info["print_files"]:
         print(f)
     print("overlaps:", info["checks"]["overlaps"])
+    for a, v in info["checks"]["front_tilt_sweep"].items():
+        print("tilt", a, v)
     print("by design:", info["checks"]["by_design"])
     print("lid swing:", info["checks"]["lid_swing_top_unit"])
     print({k: info["top_geometry"][k] for k in ("lens", "reach", "knee_bend", "below_level", "off_normal",
