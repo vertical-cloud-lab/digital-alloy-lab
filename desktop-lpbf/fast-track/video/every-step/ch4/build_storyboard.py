@@ -381,12 +381,18 @@ GATE556 = rx(XY, r"\*\*The gate, Jan 12\.\*\* The controller has to: 1\. (reprod
                  r"(trace the calibration grid with the guide beam); 3\. (drop the gate on each of the three watchdog "
                  r"tests)\.", None)
 SIGROK = rx(XY, r"(check frames, parity and SYNC on the logic analyzer with sigrok's decoder)")
-PYREF = rx(XY, r"(tested on the host against the Python reference)")
 WD_TESTS = rx(XY, r"watchdog tests \((pull USB, pull power, stall the firmware)\)")
 RTC4_B = rx(XY, r"A failed controller then needs an RTC4 bought at about \$(\d+) from Shenzhen, plus a PC: about (\d) weeks",
             None)
 GOTO_MM = rx(PROT, r"a GOTO to \(\+1000, 0\) then \(−1000, 0\) must move the spot by about ±([\d.]+) mm")
 assert "PowerOK, TempOK and the two PosAcks" in PROT
+assert "sigrok's XY2-100 decoder" in XY
+# the pass mark without RTC4 frames is PR 556's own gate less the RTC4 copy (the review gives no numeric mark); a
+# used card if it misses: PR 556's Dec 17 listing and the budget README's Dec 11 one
+RTC4_340 = rx(XY, r"the RTC4 card stays `?now`?, at \$(\d+) with free FedEx Ground\. That is the (Dec \d+) ", None)
+# loop R, as chapters 1, 5 and 8 tell it: the chiller is not bought (order by Wed Jan 6) and draws 10.2 A or less
+assert re.search(r"the chiller now draws at most about 10\.2 A, not the CW-6000DN's 17\.4 A", REV)
+assert "Order by Wed Jan 6" in REV
 
 
 # ------------------------------------------------------------------------------------------------------ beats
@@ -896,14 +902,16 @@ def build():
          src="scan-controller/sim/fields/README.md (PR 555)")
     beat("The RTC4: a fallback, not bought",
          f"No RTC4 card and no Windows PC were bought on December 18, so the scan controller board is the only thing "
-         f"that can drive the head. If the board misses its January 12 bench gate, a used RTC4 is found then, about a "
-         f"week to find and ship, and it goes in CAEDM's PC or a refurbished OptiPlex at about ${float(OPTIPLEX):.0f}. "
+         f"that can drive the head. If the board misses its January 12 bench gate, a used RTC4 is bought then, about "
+         f"${RTC4_340[0]} to ${RTC4_LIST[0]} and about a week to find and ship, and it goes in CAEDM's PC or a refurbished "
+         f"OptiPlex at about ${float(OPTIPLEX):.0f}. "
          f"The same 25 pin cable moves to the card, and two later cables come back: K3 to the card's hardware stop, and "
          f"the PC's link to the Pi.",
          rimg(f"{FTR}/img/electrical/pc.png", "the PC and its RTC4 as drawn: neither is bought (the fallback)"),
          [F("Bought Dec 18", "no RTC4, no PC", "source"),
           F("If Jan 12 is missed", "a used RTC4, about a week to find and ship", "source"),
-          F("Dec 11's listing", f"${RTC4_LIST[0]} + ${RTC4_LIST[1]} shipping", "source"),
+          F("December's listings", f"${RTC4_340[0]} ({RTC4_340[1]}), ${RTC4_LIST[0]} + ${RTC4_LIST[1]} (Dec 11)",
+            "source"),
           F("A PC", f"CAEDM's at $0, or an OptiPlex ${OPTIPLEX}", "source"),
           F("PR 556, option b", f"about ${RTC4_B[0]} from Shenzhen + a PC: {RTC4_B[1]} weeks", "source"),
           F("Head cable", "the same DB-25", "source")],
@@ -912,25 +920,25 @@ def build():
                                   "(BASE21); wiring/README.md §3.8 (PR 506); xy2-100/README.md §7 (PR 556)",
          v21="changed")
     beat("The Jan 12 bench gate, with no RTC4 to compare",
-         f"Pull request 556 wrote the gate around the RTC4: reproduce its frames bit for bit. With no RTC4 there are no "
-         f"reference frames, so the frames, parity and sync are checked on the logic analyzer with sigrok's decoder, "
-         f"against the firmware's own Python reference. A jump to plus and minus 1000 must move the guide spot about "
-         f"{GOTO_MM} millimeters each way, the head's status bits are read, the calibration grid is traced, and the gate "
-         f"drops on each of the three watchdog tests. Then the head is driven from the board on a bench lash-up by "
+         f"Pull request 556 wrote the gate around the RTC4: reproduce its frames bit for bit. With no card to copy, the "
+         f"board passes if its frames decode cleanly with sigrok's XY2-100 decoder on a logic analyzer, a command of "
+         f"plus or minus 1,000 moves the spot about {GOTO_MM} millimeters, it reads the head's status bits, Power OK, "
+         f"Temp OK and Pos Ack, it traces the calibration grid with the guide beam, and it drops the gate on all three "
+         f"watchdog tests: {WD_TESTS}. Then the head is driven from the board on a bench lash-up by "
          f"{spoken_date(LASHUP)}, inside its return window.",
          lst("The gate, Jan 12, without RTC4 frames", [
-             (f"PR 556's step 1: {GATE556[0]}", "no RTC4: can't be run", "gap"),
-             ("Frames, parity, SYNC: logic analyzer, sigrok's decoder", "PR 556 §7", "source"),
-             ("... compared with the firmware's Python reference", "in place of the RTC4", "estimate"),
-             (f"GOTO (+1000, 0), then (−1000, 0): the spot moves ±{GOTO_MM} mm", "PROTOCOL §6", "source"),
-             ("STATUS bits read: PowerOK, TempOK, the PosAcks", "PROTOCOL §6", "source"),
-             ("Trace the calibration grid with the guide beam", "PR 556 §7", "source"),
-             ("Watchdog: the gate drops on USB out, power out, a stall", "PR 556 §7", "source"),
+             (f"PR 556's step 1: {GATE556[0]}", "no card: dropped", "gap"),
+             ("Frames decode cleanly: sigrok's XY2-100 decoder", "logic analyzer", "source"),
+             (f"A command of ±1000 moves the spot about ±{GOTO_MM} mm", "PROTOCOL §6", "source"),
+             ("Reads the head's status bits: PowerOK, TempOK, PosAck", "PROTOCOL §6", "source"),
+             ("Traces the calibration grid with the guide beam", "PR 556 §7", "source"),
+             (f"Gate drops on: {WD_TESTS}", "PR 556 §7", "source"),
              ("Then drive the head from the board on a bench lash-up", f"by {LASHUP}", "source"),
              ("The head's eBay return window closes", HEAD_WIN, "model"),
          ]),
-         [F("Float to S1's checks", f"{GATE_FLOAT} working days (to Thu Jan 21)", "model"),
-          F("If it misses", "a used RTC4, about a week", "source"),
+         [F("Pass mark", "PR 556's checks, less the RTC4 copy", "source"),
+          F("Float to S1's checks", f"{GATE_FLOAT} working days (to Thu Jan 21)", "model"),
+          F("If it misses", f"a used RTC4, ${RTC4_340[0]}-{RTC4_LIST[0]}, about a week", "source"),
           F("Rank in the audit", "33 of 84", "source"),
           F("PR 561's audit (CTL-35)", AUD["CTL-35"]["check_status"], "gap")],
          gap="Unverified until Jan 12: the board's bench gate, now with no RTC4 to compare (PR 561, CTL-35)",
@@ -1235,7 +1243,8 @@ def build():
          f"with a lockable disconnect near the machine. 220 or 240 would need a transformer, so 208 is the design "
          f"voltage. Facilities' estimate is about {say_usd(float(FAC_COST.replace(',', '')))} and a day, outside the "
          f"hardware cap, but it has no date yet. This one-line still shows 20 amps; the laser's cord now asks for 15.",
-         img("pr500-power.png", full=True),
+         img("pr500-power.png", "Drawn before the Dec 19 review: the chiller now draws 10.2 A or less, not 17.4 A, "
+                                "and the laser's cord asks for 15 A", full=True),
          [], gap="Open with Facilities: the 208 V circuit's date, and a 15 A or 20 A breaker (the C13 cord)",
          prs=[500], src="install/power.md §2a; control/diagrams/power-single-line (PR 500); rubber-duck-dec18.md §1, "
                         "§8 (BASE21)", v21="changed")
@@ -1343,7 +1352,7 @@ def build():
           F("Booster relay", f"Digital Loggers IoT relay, ${DLR_USD}; motor {MOTOR_A} A", "source"),
           F("Booster dry", f"about {DRY_MIN} min allowed (Procon)", "source"),
           F("Power lost", "does the alarm contact open? Ask Boss", "gap")],
-         gap="Not bought: the chiller (Boss Laser's answer); does its alarm contact open when it loses power?",
+         gap="Not bought: the chiller (order by Wed Jan 6; chapter 5): does its alarm contact open on power loss?",
          prs=[506], src="rubber-duck-dec18.md §5 (interlock and gauges; What to do 7); jan4.csv A40, Digital Loggers, "
                         "A37 (BASE21); wiring/README.md §3.9, out/core-maps.csv water (PR 506)", v21="new")
     beat("The dump's flow switch: on the tap line",

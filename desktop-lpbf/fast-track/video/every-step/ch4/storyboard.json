@@ -1830,7 +1830,7 @@
    "id": "4.0039",
    "section": "Scan controller",
    "heading": "The RTC4: a fallback, not bought",
-   "say": "No RTC4 card and no Windows PC were bought on December 18, so the scan controller board is the only thing that can drive the head. If the board misses its January 12 bench gate, a used RTC4 is found then, about a week to find and ship, and it goes in CAEDM's PC or a refurbished OptiPlex at about $415. The same 25 pin cable moves to the card, and two later cables come back: K3 to the card's hardware stop, and the PC's link to the Pi.",
+   "say": "No RTC4 card and no Windows PC were bought on December 18, so the scan controller board is the only thing that can drive the head. If the board misses its January 12 bench gate, a used RTC4 is bought then, about $340 to $400 and about a week to find and ship, and it goes in CAEDM's PC or a refurbished OptiPlex at about $415. The same 25 pin cable moves to the card, and two later cables come back: K3 to the card's hardware stop, and the PC's link to the Pi.",
    "visual": {
     "type": "image",
     "path": "desktop-lpbf/fast-track/img/electrical/pc.png",
@@ -1848,8 +1848,8 @@
      "tag": "source"
     },
     {
-     "k": "Dec 11's listing",
-     "v": "$400 + $8.80 shipping",
+     "k": "December's listings",
+     "v": "$340 (Dec 17), $400 + $8.80 (Dec 11)",
      "tag": "source"
     },
     {
@@ -1880,43 +1880,38 @@
    "id": "4.0040",
    "section": "Scan controller",
    "heading": "The Jan 12 bench gate, with no RTC4 to compare",
-   "say": "Pull request 556 wrote the gate around the RTC4: reproduce its frames bit for bit. With no RTC4 there are no reference frames, so the frames, parity and sync are checked on the logic analyzer with sigrok's decoder, against the firmware's own Python reference. A jump to plus and minus 1000 must move the guide spot about 2.7 millimeters each way, the head's status bits are read, the calibration grid is traced, and the gate drops on each of the three watchdog tests. Then the head is driven from the board on a bench lash-up by Friday, January 15, inside its return window.",
+   "say": "Pull request 556 wrote the gate around the RTC4: reproduce its frames bit for bit. With no card to copy, the board passes if its frames decode cleanly with sigrok's XY2-100 decoder on a logic analyzer, a command of plus or minus 1,000 moves the spot about 2.7 millimeters, it reads the head's status bits, Power OK, Temp OK and Pos Ack, it traces the calibration grid with the guide beam, and it drops the gate on all three watchdog tests: pull USB, pull power, stall the firmware. Then the head is driven from the board on a bench lash-up by Friday, January 15, inside its return window.",
    "visual": {
     "type": "list",
     "title": "The gate, Jan 12, without RTC4 frames",
     "rows": [
      {
       "text": "PR 556's step 1: reproduce the RTC4's frames bit for bit",
-      "value": "no RTC4: can't be run",
+      "value": "no card: dropped",
       "tag": "gap"
      },
      {
-      "text": "Frames, parity, SYNC: logic analyzer, sigrok's decoder",
-      "value": "PR 556 §7",
+      "text": "Frames decode cleanly: sigrok's XY2-100 decoder",
+      "value": "logic analyzer",
       "tag": "source"
      },
      {
-      "text": "... compared with the firmware's Python reference",
-      "value": "in place of the RTC4",
-      "tag": "estimate"
-     },
-     {
-      "text": "GOTO (+1000, 0), then (−1000, 0): the spot moves ±2.7 mm",
+      "text": "A command of ±1000 moves the spot about ±2.7 mm",
       "value": "PROTOCOL §6",
       "tag": "source"
      },
      {
-      "text": "STATUS bits read: PowerOK, TempOK, the PosAcks",
+      "text": "Reads the head's status bits: PowerOK, TempOK, PosAck",
       "value": "PROTOCOL §6",
       "tag": "source"
      },
      {
-      "text": "Trace the calibration grid with the guide beam",
+      "text": "Traces the calibration grid with the guide beam",
       "value": "PR 556 §7",
       "tag": "source"
      },
      {
-      "text": "Watchdog: the gate drops on USB out, power out, a stall",
+      "text": "Gate drops on: pull USB, pull power, stall the firmware",
       "value": "PR 556 §7",
       "tag": "source"
      },
@@ -1934,13 +1929,18 @@
    },
    "facts": [
     {
+     "k": "Pass mark",
+     "v": "PR 556's checks, less the RTC4 copy",
+     "tag": "source"
+    },
+    {
      "k": "Float to S1's checks",
      "v": "6 working days (to Thu Jan 21)",
      "tag": "model"
     },
     {
      "k": "If it misses",
-     "v": "a used RTC4, about a week",
+     "v": "a used RTC4, $340-400, about a week",
      "tag": "source"
     },
     {
@@ -3365,6 +3365,7 @@
    "visual": {
     "type": "image",
     "path": "desktop-lpbf/fast-track/video/every-step/ch4/assets/pr500-power.png",
+    "caption": "Drawn before the Dec 19 review: the chiller now draws 10.2 A or less, not 17.4 A, and the laser's cord asks for 15 A",
     "full": true
    },
    "facts": [],
@@ -3766,7 +3767,7 @@
      "tag": "gap"
     }
    ],
-   "gap": "Not bought: the chiller (Boss Laser's answer); does its alarm contact open when it loses power?",
+   "gap": "Not bought: the chiller (order by Wed Jan 6; chapter 5): does its alarm contact open on power loss?",
    "prs": [
     506
    ],
