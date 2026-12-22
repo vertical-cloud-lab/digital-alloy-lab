@@ -122,7 +122,7 @@ python $V/v21_changes.py                       # CHANGES-V21.md (v2 -> v2.1, bea
 Some clips need scratch files that the chapter scripts regenerate (chapter 2's G-code animations:
 `ch2/gcode_anim.py`; chapter 7's ftctl runs: `ch7/sim_v2.py`). The open PRs are read from `/tmp/pr/<N>` worktrees at
 their pinned heads, or with `git show` when those aren't there. The MP4s are not committed: v1 and v2 are on YouTube,
-and v2.1's is attached to a [draft release](https://github.com/vertical-cloud-lab/digital-alloy-lab/releases/tag/untagged-6699e21010245d73f770) of this repo (`every-step-v2.1.mp4`, 514 MB, with its captions, chapter list and `SHA256SUMS`; members only while it is a draft) until Sterling uploads it.
+and v2.1's is attached to the draft release "Every-step video v2.1 (issue 476)" on this repo's [releases page](https://github.com/vertical-cloud-lab/digital-alloy-lab/releases) (`every-step-v2.1.mp4`, 514 MB, with its captions, chapter list and `SHA256SUMS`; visible to members while it is a draft, and its link changes each time it is edited) until Sterling uploads it.
 
 ## Folders
 
