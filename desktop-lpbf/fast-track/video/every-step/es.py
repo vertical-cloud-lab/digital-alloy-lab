@@ -72,6 +72,35 @@ OPEN_PRS = {
 }
 
 
+# v2.1 (2026-12-22): PR 294's branch after the Dec 18 purchases and the Dec 19 rubber-duck review
+# (shop/rubber-duck-dec18.md, budget-35k/bought.csv, shop/out/jan4.csv, cooling/layouts.py, shop/duck/). v2's builders
+# still read this checkout (at BASE plus v2's commits); a v2.1 beat that uses the newer design reads it with
+# base_file(rel), pinned here, and is marked "v21": "changed" or "new" (a blue badge in its header).
+BASE21 = "ef2f43399d483d3cd64bb3f3659ee6dcf85f4593"   # claude/desktop-lpbf-fast-track when v2.1 was made
+
+
+def at_commit(sha: str, rel: str) -> Path:
+    """A file as it is at commit `sha`, as a local path (git show into the scratch folder, fetching if needed)."""
+    out = SCR / "prsrc" / sha[:12] / rel
+    if not out.exists():
+        root = HERE.parents[3]
+        r = subprocess.run(["git", "-C", str(root), "show", f"{sha}:{rel}"], capture_output=True)
+        if r.returncode != 0:
+            subprocess.run(["git", "-C", str(root), "fetch", "-q", "origin", sha], capture_output=True)
+            r = subprocess.run(["git", "-C", str(root), "show", f"{sha}:{rel}"], capture_output=True)
+        if r.returncode != 0:
+            raise FileNotFoundError(f"{sha[:8]} has no {rel}")
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_bytes(r.stdout)
+    return out
+
+
+def base_file(rel: str) -> Path:
+    """A file as it is on claude/desktop-lpbf-fast-track at BASE21 (v2.1's pin), e.g.
+    base_file("desktop-lpbf/fast-track/budget-35k/bought.csv")."""
+    return at_commit(BASE21, rel)
+
+
 def pr_file(pr: int, rel: str) -> Path:
     """A file as it is on open PR `pr` (at its pinned head), as a local path: /tmp/pr/<pr>/<rel> if that worktree is
     at the pinned commit, otherwise `git show <sha>:<rel>` into the scratch folder (fetching the commit if needed)."""
@@ -435,7 +464,15 @@ def draw_header(d, story: dict, b: dict):
     if badge:
         d.rounded_rectangle((1880 - bw - 24, 10, 1880, 46), radius=8, outline=TAGC["estimate"], width=2)
         d.text((1880 - bw - 12, 14), badge, font=fb, fill=TAGC["estimate"])
-    fl, ll = fit(d, label, 1840 - (bw + 60 if badge else 0), 26, 20, 1)
+    # v2.1: a beat changed or added since v2 (OJ2m_4qL7kQ) says so, left of the open-PR badge
+    v21 = {"changed": "changed in v2.1", "new": "new in v2.1"}.get(str(b.get("v21") or ""), "")
+    if v21:
+        x1 = 1880 - (bw + 36 if badge else 0)
+        vw = text_w(d, v21, fb)
+        d.rounded_rectangle((x1 - vw - 24, 10, x1, 46), radius=8, outline=ACCENT, width=2)
+        d.text((x1 - vw - 12, 14), v21, font=fb, fill=ACCENT)
+        bw += vw + 36 if badge else vw
+    fl, ll = fit(d, label, 1840 - (bw + 60 if (badge or v21) else 0), 26, 20, 1)
     d.text((40, 16), ll[0], font=fl, fill=DIM)
     f, ls = fit(d, b.get("heading", ""), 1840, 46, 30, 1, bold=True)
     d.text((40, 52), ls[0], font=f, fill=FG)
@@ -731,6 +768,8 @@ def check(root: Path, n: int, quiet=False) -> dict:
             warns.append(f"{bid}: no heading")
         if len(b.get("heading", "")) > 60:
             warns.append(f"{bid}: heading over 60 characters")
+        if b.get("v21") and b["v21"] not in {"changed", "new"}:
+            probs.append(f"{bid}: v21 is {b['v21']!r} (changed or new)")
         for pr in b.get("prs") or []:
             if int(pr) not in OPEN_PRS:
                 probs.append(f"{bid}: prs lists {pr}, which isn't in es.OPEN_PRS")
@@ -823,7 +862,8 @@ def seg_hash(root: Path, story: dict, b: dict, frames: int) -> str:
         st = p.stat()
         extra = f"{st.st_size}-{int(st.st_mtime)}"
     blob = json.dumps({"v": v, "h": b.get("heading"), "s": b.get("section"), "f": b.get("facts"), "g": b.get("gap"),
-                       "p": b.get("prs"), "t": story.get("title"), "c": story.get("chapter"), "n": frames, "x": extra, "r": 4},
+                       "p": b.get("prs"), "t": story.get("title"), "c": story.get("chapter"), "n": frames, "x": extra, "r": 4,
+                       **({"u": b["v21"]} if b.get("v21") else {})},
                       sort_keys=True, ensure_ascii=False)
     return hashlib.sha1(blob.encode()).hexdigest()[:12]
 
