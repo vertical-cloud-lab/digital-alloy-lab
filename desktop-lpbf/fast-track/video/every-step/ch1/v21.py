@@ -531,8 +531,8 @@ def edits(c: dict) -> dict:
         heading="The chamber window: not ordered yet",
         gap="Not ordered yet: Edmund #29-606 (\"contact us\" on Dec 19); needed by about Jan 22",
         say="The chamber window is Edmund's 100 millimeter fused silica, 5 millimeters thick, with the near "
-            "infrared coating, number 29-606, $905. It isn't ordered: on December 19 Edmund's page said contact "
-            "us. It is needed by about January 22. If Edmund can't make that, order its twin, 29-605, the last one "
+            "infrared coating, number 29-606, $905. It hasn't been ordered yet: on December 19, Edmund's page said "
+            "to contact them. It is needed by about January 22. If Edmund can't make that, order its twin, 29-605, the last one "
             "in stock, and failing that the uncoated 17-561 for S two and F T zero.",
         facts=[F("Window", "Edmund #29-606, $905", "source"), F("Ordered", "no: \"contact us\"", "gap"),
                F("Needed by", "about Jan 22", "model"), F("Then", "#29-605, 1 in stock, $905", "source"),

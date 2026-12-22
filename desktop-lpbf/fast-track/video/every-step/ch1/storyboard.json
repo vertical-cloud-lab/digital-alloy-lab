@@ -2270,7 +2270,7 @@
    "id": "1.0041",
    "section": "The now list",
    "heading": "The chamber window: not ordered yet",
-   "say": "The chamber window is Edmund's 100 millimeter fused silica, 5 millimeters thick, with the near infrared coating, number 29-606, $905. It isn't ordered: on December 19 Edmund's page said contact us. It is needed by about January 22. If Edmund can't make that, order its twin, 29-605, the last one in stock, and failing that the uncoated 17-561 for S two and F T zero.",
+   "say": "The chamber window is Edmund's 100 millimeter fused silica, 5 millimeters thick, with the near infrared coating, number 29-606, $905. It hasn't been ordered yet: on December 19, Edmund's page said to contact them. It is needed by about January 22. If Edmund can't make that, order its twin, 29-605, the last one in stock, and failing that the uncoated 17-561 for S two and F T zero.",
    "visual": {
     "type": "image",
     "path": "desktop-lpbf/fast-track/video/every-step/ch1/assets/box.png",

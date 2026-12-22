@@ -1,0 +1,2310 @@
+{
+ "sentences": 329,
+ "median_ratio": 0.939,
+ "lowest_ratio": 0.533,
+ "rows": [
+  {
+   "chapter": 8,
+   "ratio": 0.533,
+   "meant": "Which chiller is still open: Boss Laser's C W six thousand, or the C W fifty-two hundred.",
+   "spoken_as": "Which chiller is still open: Boss Laser's C W six thousand, or the C W fifty-two hundred.",
+   "heard": "which chiller is still open, boss lasers CW6000 or the CW5200,"
+  },
+  {
+   "chapter": 1,
+   "ratio": 0.545,
+   "meant": "Swagelok: 7 lines, about $570.",
+   "spoken_as": "Swagelok: 7 lines, about 570 dollars.",
+   "heard": "Swagilok, seven lines, about $570."
+  },
+  {
+   "chapter": 7,
+   "ratio": 0.545,
+   "meant": "Read the argon cylinder's gauge.",
+   "spoken_as": "Read the argon cylinder's gauge.",
+   "heard": "Read the Argonne Cylinders gauge."
+  },
+  {
+   "chapter": 1,
+   "ratio": 0.6,
+   "meant": "Cloudray's unit is out, and Boss Laser's answer on a 110 volt model decides between its C W six thousand and the C W fifty-two hundred.",
+   "spoken_as": "Cloudray's unit is out, and Boss Laser's answer on a 110 volt model decides between its C W six thousand and the C W fifty-two hundred.",
+   "heard": "CloudRays unit is out, and BossLazers answer on a 110 volt model decides between its CW  6000 and the CW 5200."
+  },
+  {
+   "chapter": 1,
+   "ratio": 0.615,
+   "meant": "It isn't ordered: on December 19 Edmund's page said contact us.",
+   "spoken_as": "It isn't ordered: on December 19 Edmund's page said contact us.",
+   "heard": "It is an order on December 19th Edmond's page said contact us."
+  },
+  {
+   "chapter": 1,
+   "ratio": 0.615,
+   "meant": "OCO's thirty-day guarantee runs from delivery, with an R M A.",
+   "spoken_as": "O C O's thirty-day guarantee runs from delivery, with an R M A.",
+   "heard": "OCO's 30-day guarantee runs from delivery with an RMA."
+  },
+  {
+   "chapter": 1,
+   "ratio": 0.636,
+   "meant": "With the smaller C W fifty-two hundred, about $400 is left.",
+   "spoken_as": "With the smaller C W fifty-two hundred, about 400 dollars is left.",
+   "heard": "with the smaller CW 5200.  About $400 is left."
+  },
+  {
+   "chapter": 1,
+   "ratio": 0.64,
+   "meant": "The Cloudray C W six thousand D N was ruled out on December 18.",
+   "spoken_as": "The Cloudray C W six thousand D N was ruled out on December 18.",
+   "heard": "The Cloud Race C W6000DN was ruled out on December 18."
+  },
+  {
+   "chapter": 1,
+   "ratio": 0.667,
+   "meant": "And the beam dump is a Kentek, about $420, because the E K S M A was out of stock.",
+   "spoken_as": "And the beam dump is a Kentek, about 420 dollars, because the E K S M A was out of stock.",
+   "heard": "and the beam dump is a Kentec, about $420,  because the EKSM was our stock."
+  },
+  {
+   "chapter": 1,
+   "ratio": 0.667,
+   "meant": "Thorlabs: 3 lines, about $770.",
+   "spoken_as": "Thorlabs: 3 lines, about 770 dollars.",
+   "heard": "Thor Labs 3 Lines, about $770."
+  },
+  {
+   "chapter": 1,
+   "ratio": 0.667,
+   "meant": "The R T C four card was not bought, and neither was a P C.",
+   "spoken_as": "The R T C four card was not bought, and neither was a P C.",
+   "heard": "The RTC 4 card was not bought, and neither was a PC."
+  },
+  {
+   "chapter": 1,
+   "ratio": 0.667,
+   "meant": "OSH Cut: 10 lines, about $580.",
+   "spoken_as": "Osh Cut: 10 lines, about 580 dollars.",
+   "heard": "Oshcutt 10 lines about $580."
+  },
+  {
+   "chapter": 1,
+   "ratio": 0.69,
+   "meant": "The re-coater is a used Zaber X-L-S-M one fifty A, bought on eBay from a business seller in Israel for under $1,500 with shipping and tax.",
+   "spoken_as": "The re-coater is a used Zaber X-L-S-M one fifty A, bought on e-Bay from a business seller in Israel for under 1,500 dollars with shipping and tax.",
+   "heard": "The Recoder is a used Zabir XLSM-150A, bought on eBay from a business seller in Israel for  under $1,500 with shipping and tax."
+  },
+  {
+   "chapter": 7,
+   "ratio": 0.69,
+   "meant": "FT-1 now has three build modules on one drive that BYU builds.",
+   "spoken_as": "F T one now has three build modules on one drive that B Y U builds.",
+   "heard": "FT-1 now has three build modules on one drive that BYU builds."
+  },
+  {
+   "chapter": 1,
+   "ratio": 0.696,
+   "meant": "J L C P C B takes a complaint with photos within three months.",
+   "spoken_as": "J L C P C B takes a complaint with photos within three months.",
+   "heard": "JLCPCB takes a complaint with photos within three months."
+  },
+  {
+   "chapter": 1,
+   "ratio": 0.7,
+   "meant": "The laser is a used I P G Y L R-400, 400 watts, single mode, from OCO Industrial in El Paso.",
+   "spoken_as": "The laser is a used I P G Y L R-400, 400 watts, single mode, from O C O Industrial in El Paso.",
+   "heard": "The laser is a used IPGYLR400, 400 watts, single mode, from OCO industrial in El Paso."
+  },
+  {
+   "chapter": 1,
+   "ratio": 0.706,
+   "meant": "And now the bench in C B 154 too.",
+   "spoken_as": "And now the bench in C B 154 too.",
+   "heard": "And now the bench in CB 154.2."
+  },
+  {
+   "chapter": 1,
+   "ratio": 0.706,
+   "meant": "M K 24 S, the T three well block, is its own order, about $290, January 5 to 8.",
+   "spoken_as": "M K 24 S, the T three well block, is its own order, about 290 dollars, January 5 to 8.",
+   "heard": "MK24S, the T3 Well Block, is its own order, about $290, January 5-8."
+  },
+  {
+   "chapter": 1,
+   "ratio": 0.714,
+   "meant": "The R T C four card and the Windows P C both wait on the scan controller board's January 12 bench gate.",
+   "spoken_as": "The R T C four card and the Windows P C both wait on the scan controller board's January 12 bench gate.",
+   "heard": "The RTC 4-card and the Windows PC both wait on the scan controller boards January 12 bench  gate."
+  },
+  {
+   "chapter": 1,
+   "ratio": 0.714,
+   "meant": "AutomationDirect: 50 lines, about $3,000.",
+   "spoken_as": "AutomationDirect: 50 lines, about 3,000 dollars.",
+   "heard": "Automation Direct 50 Lines About $3,000"
+  },
+  {
+   "chapter": 1,
+   "ratio": 0.72,
+   "meant": "If it misses, buy a used card, about $340 to $400, and use C A E D M's P C or a $415 OptiPlex.",
+   "spoken_as": "If it misses, buy a used card, about 340 dollars to 400 dollars, and use C A E D M's P C or a 415 dollars OptiPlex.",
+   "heard": "If it misses, buy a used card, about $340 to $400,  and you see a EDM's PC or a $415 OptiPlex."
+  },
+  {
+   "chapter": 1,
+   "ratio": 0.722,
+   "meant": "The E K S M A dump was out of stock, so the dump bought on December 18 is a Kentek A B D 2 C N P, a two-inch target rated to one kilowatt, for about $420.",
+   "spoken_as": "The E K S M A dump was out of stock, so the dump bought on December 18 is a Kentek A B D 2 C N P, a two-inch target rated to one kilowatt, for about 420 dollars.",
+   "heard": "The EKSM a dump was out of stock, so the dump bought on December 18 is a Kentec, a BD2C  Np, a 2-inch target rated to 1 kilowatt for about $420."
+  },
+  {
+   "chapter": 1,
+   "ratio": 0.727,
+   "meant": "Anything shipped by freight goes to B Y U's freight dock at the E L L B, not to the mail room, and that adds about two working days.",
+   "spoken_as": "Anything shipped by freight goes to B Y U's freight dock at the E L L B, not to the mail room, and that adds about two working days.",
+   "heard": "Anything shipped by freight goes to be why use freight dock at the ELLB, not to the mailroom,  and that adds about two working days."
+  },
+  {
+   "chapter": 1,
+   "ratio": 0.727,
+   "meant": "Uline: 12 lines, about $740.",
+   "spoken_as": "Uline: 12 lines, about 740 dollars.",
+   "heard": "Ulin 12 lines, about $740."
+  },
+  {
+   "chapter": 1,
+   "ratio": 0.727,
+   "meant": "The laser comes by U P S as a hundred-pound parcel.",
+   "spoken_as": "The laser comes by U P S as a hundred-pound parcel.",
+   "heard": "The laser comes by UPS as a 100-pound parcel."
+  },
+  {
+   "chapter": 8,
+   "ratio": 0.732,
+   "meant": "If the board misses its January 12 bench gate, buy a used R T C four card, about a week, and put it in a Windows P C: C A E D M's, or a refurbished tower bought in 3 to 7 days.",
+   "spoken_as": "If the board misses its January 12 bench gate, buy a used R T C four card, about a week, and put it in a Windows P C: C A E D M's, or a refurbished tower bought in 3 to 7 days.",
+   "heard": "If the board misses its January 12 bench gate by a used RTC 4 card, about a week, and put  it in a Windows PC, see a EDMs, or a refurbished tower bought in three to seven days."
+  },
+  {
+   "chapter": 1,
+   "ratio": 0.744,
+   "meant": "Otherwise Boss's C W fifty-two hundred, $747, rated 1.43 kilowatts against a load of 1.2 to 1.5 kilowatts.",
+   "spoken_as": "Otherwise Boss's C W fifty-two hundred, 747 dollars, rated 1.43 kilowatts against a load of 1.2 to 1.5 kilowatts.",
+   "heard": "Otherwise, bosses see W5200.  $747 rated 1.43 kilowatts against a load of 1.2 to 1.5 kilowatts."
+  },
+  {
+   "chapter": 1,
+   "ratio": 0.75,
+   "meant": "B Y U cuts its holes from January 6.",
+   "spoken_as": "B Y U cuts its holes from January 6.",
+   "heard": "BYU cuts its holes from January 6."
+  },
+  {
+   "chapter": 1,
+   "ratio": 0.75,
+   "meant": "Bought on December 18.",
+   "spoken_as": "Bought on December 18.",
+   "heard": "Bought on December 18th."
+  },
+  {
+   "chapter": 1,
+   "ratio": 0.75,
+   "meant": "The biggest orders are AutomationDirect's cabinet, Digi-Key's safety relay and small parts, and 80/20's extrusion.",
+   "spoken_as": "The biggest orders are AutomationDirect's cabinet, Digi Key's safety relay and small parts, and 80 slash 20's extrusion.",
+   "heard": "The biggest orders are automation, directs cabinet, diggy keys safety relay and small parts,  and 80 slash 20 extrusion."
+  },
+  {
+   "chapter": 1,
+   "ratio": 0.75,
+   "meant": "Lockout, gloves, the cylinder wall brackets and the spill kit's pails.",
+   "spoken_as": "Lockout, gloves, the cylinder wall brackets and the spill kit's pails.",
+   "heard": "Lock out gloves, the cylinder wall brackets, and the spill kits pails."
+  },
+  {
+   "chapter": 0,
+   "ratio": 0.754,
+   "meant": "The scan head is now driven by the lab's own board: a Pico 2 that speaks the head's XY2-100 protocol, assembled by J L C P C B, in a die-cast box.",
+   "spoken_as": "The scan head is now driven by the lab's own board: a Pico two that speaks the head's X Y two one hundred protocol, assembled by J L C P C B, in a die-cast box.",
+   "heard": "The scan head is now driven by the lab's own board,  a Pico2 that speaks the head's XY2 100 protocol,  assembled by JLCPCB in a die cast box."
+  },
+  {
+   "chapter": 1,
+   "ratio": 0.757,
+   "meant": "No R T C four or P C was bought, so the head is no longer tested against the card.",
+   "spoken_as": "No R T C four or P C was bought, so the head is no longer tested against the card.",
+   "heard": "No RTC 4 or PC was bought, so the head is no longer tested against the card."
+  },
+  {
+   "chapter": 1,
+   "ratio": 0.757,
+   "meant": "The other six: five scan controller boards from J L C P C B, about $580, due January 4 to 7.",
+   "spoken_as": "The other six: five scan controller boards from J L C P C B, about 580 dollars, due January 4 to 7.",
+   "heard": "The other six, five scan controller boards from JLCPCB, about $580 due January 4-7."
+  },
+  {
+   "chapter": 1,
+   "ratio": 0.762,
+   "meant": "M K zero seven was left out: port plate S replaces it.",
+   "spoken_as": "M K zero seven was left out: port plate S replaces it.",
+   "heard": "MK07 was left out. Port Plate S replaces it."
+  },
+  {
+   "chapter": 1,
+   "ratio": 0.766,
+   "meant": "A used Zaber re-coater and a B Y U-built screw piston replace two new stages, and the piston drives three swappable build modules.",
+   "spoken_as": "A used Zaber re-coater and a B Y U-built screw piston replace two new stages, and the piston drives three swappable build modules.",
+   "heard": "A used Zabur Recoder and a BYU-built screw piston replaced two new stages, and the piston  drives three swappable build modules."
+  },
+  {
+   "chapter": 1,
+   "ratio": 0.769,
+   "meant": "Freight adds the dock's two days.",
+   "spoken_as": "Freight adds the dock's two days.",
+   "heard": "Freight adds the docks two days."
+  },
+  {
+   "chapter": 1,
+   "ratio": 0.769,
+   "meant": "The laser's test has four steps.",
+   "spoken_as": "The laser's test has four steps.",
+   "heard": "The lasers test has four steps."
+  },
+  {
+   "chapter": 1,
+   "ratio": 0.769,
+   "meant": "TRC Electronics: 5 lines, about $420.",
+   "spoken_as": "TRC Electronics: 5 lines, about 420 dollars.",
+   "heard": "TRC Electronics, five lines, about $420."
+  },
+  {
+   "chapter": 1,
+   "ratio": 0.769,
+   "meant": "The scan controller board: five boards assembled by J L C P C B in Shenzhen, bought on December 18 for about $580 with U P S duties prepaid.",
+   "spoken_as": "The scan controller board: five boards assembled by J L C P C B in Shenzhen, bought on December 18 for about 580 dollars with U P S duties prepaid.",
+   "heard": "the SCAN controller board.  Five boards assembled by JLCPCB in Shenzhen,  bought on December 18 for about $580  with UPS duties prepaid."
+  },
+  {
+   "chapter": 1,
+   "ratio": 0.769,
+   "meant": "McMaster-Carr: 20 lines, about $780.",
+   "spoken_as": "McMaster Carr: 20 lines, about 780 dollars.",
+   "heard": "McMaster car 20 lines about $780."
+  },
+  {
+   "chapter": 1,
+   "ratio": 0.773,
+   "meant": "The chamber window is Edmund's 100 millimeter fused silica, 5 millimeters thick, with the near infrared coating, number 29-606, $905.",
+   "spoken_as": "The chamber window is Edmund's 100 millimeter fused silica, 5 millimeters thick, with the near infrared coating, number 29 to 606, 905 dollars.",
+   "heard": "The chamber window is Edmond's 100mm fused silica, 5mm thick, with the near-infrared coating  29-606, 905 dollars."
+  },
+  {
+   "chapter": 1,
+   "ratio": 0.778,
+   "meant": "The used Zaber is tested the day its U S B cable lands, with Zaber's 48 volt supply.",
+   "spoken_as": "The used Zaber is tested the day its U S B cable lands, with Zaber's 48 volt supply.",
+   "heard": "The used Zabir is tested the day, its USB cable lands, with Zabir's 48-volt supply."
+  },
+  {
+   "chapter": 8,
+   "ratio": 0.778,
+   "meant": "The R T C four card waits too: it is bought only if the scan board misses its gate.",
+   "spoken_as": "The R T C four card waits too: it is bought only if the scan board misses its gate.",
+   "heard": "The RTC 4-card weights too.  It is bought only if the scan board misses its gate."
+  },
+  {
+   "chapter": 1,
+   "ratio": 0.78,
+   "meant": "If Edmund can't make that, order its twin, 29-605, the last one in stock, and failing that the uncoated 17-561 for S two and F T zero.",
+   "spoken_as": "If Edmund can't make that, order its twin, 29 to 605, the last one in stock, and failing that the uncoated 17 to 561 for S two and F T zero.",
+   "heard": "If Edmond can't make that, order its twin 29-605, the last one in stock, and failing that the  uncoded 17-561 for S2 and FT0."
+  },
+  {
+   "chapter": 1,
+   "ratio": 0.786,
+   "meant": "The orders came in $148 under their plan rows, mostly from Zometry's discount.",
+   "spoken_as": "The orders came in 148 dollars under their plan rows, mostly from Zometry's discount.",
+   "heard": "The orders came in $148 under their plan rose, mostly from Zometries discount."
+  },
+  {
+   "chapter": 1,
+   "ratio": 0.792,
+   "meant": "The chiller it prefers, Boss Laser's C W six thousand, plus about $390 of other parts, puts the plan about $400 over the cap.",
+   "spoken_as": "The chiller it prefers, Boss Laser's C W six thousand, plus about 390 dollars of other parts, puts the plan about 400 dollars over the cap.",
+   "heard": "The chiller it prefers, boss lasers CW6000 plus about $390 of other parts, puts the plan  about $400 over the cap."
+  },
+  {
+   "chapter": 1,
+   "ratio": 0.8,
+   "meant": "There is no R T C four to decide on: it wasn't bought.",
+   "spoken_as": "There is no R T C four to decide on: it wasn't bought.",
+   "heard": "There is no RTC4 to decide on.  It wasn't bought."
+  },
+  {
+   "chapter": 1,
+   "ratio": 0.8,
+   "meant": "Ask Boss Laser whether its C W six thousand ships as a 110 volt model at 10.2 amps or less.",
+   "spoken_as": "Ask Boss Laser whether its C W six thousand ships as a 110 volt model at 10.2 amps or less.",
+   "heard": "Ask Boss Laser whether it's CW6000 ships as a 110 volt model at 10.2 amps or less."
+  },
+  {
+   "chapter": 1,
+   "ratio": 0.8,
+   "meant": "Digi-Key: 13 lines, about $1,500.",
+   "spoken_as": "Digi Key: 13 lines, about 1,500 dollars.",
+   "heard": "Diggy Key 13 lines about $1,500."
+  },
+  {
+   "chapter": 1,
+   "ratio": 0.8,
+   "meant": "The limit controller and the recoater's M8 plug were bought on December 18, about $280.",
+   "spoken_as": "The limit controller and the re-coater's M 8 plug were bought on December 18, about 280 dollars.",
+   "heard": "The limit controller and the Recoder's M8 plug were bought on December 18, about $280."
+  },
+  {
+   "chapter": 1,
+   "ratio": 0.8,
+   "meant": "Brennan Industries: 7 lines, about $1,000.",
+   "spoken_as": "Brennan Industries: 7 lines, about 1,000 dollars.",
+   "heard": "Brennan Industries, seven lines about $1,000."
+  },
+  {
+   "chapter": 8,
+   "ratio": 0.8,
+   "meant": "The rest of the plan's spares wait.",
+   "spoken_as": "The rest of the plan's spares wait.",
+   "heard": "The rest of the plan spares weight."
+  },
+  {
+   "chapter": 1,
+   "ratio": 0.811,
+   "meant": "The dock is for the January 4 list's bench, and the chiller if it ships by L T L.",
+   "spoken_as": "The dock is for the January 4 list's bench, and the chiller if it ships by L T L.",
+   "heard": "The dock is for the January 4 lists bench and the chiller if it ships by LTL."
+  },
+  {
+   "chapter": 1,
+   "ratio": 0.812,
+   "meant": "The dump's other lines are now on the January 4 list: 8 lines, about $476.",
+   "spoken_as": "The dump's other lines are now on the January 4 list: 8 lines, about 476 dollars.",
+   "heard": "The Dumps Other Lines are now on the January 4 list.  Eight lines, about $476."
+  },
+  {
+   "chapter": 1,
+   "ratio": 0.814,
+   "meant": "Four orders were placed but not confirmed: the stainless box, the scan head's two 15 volt supplies, Zaber's U S B cable and the input board, about $875 together.",
+   "spoken_as": "Four orders were placed but not confirmed: the stainless box, the scan head's two 15 volt supplies, Zaber's U S B cable and the input board, about 875 dollars together.",
+   "heard": "Four orders were placed but not confirmed.  The stainless box, the scan heads two 15 volt supplies,  Zabers USB cable, and the input board,  about $875 together."
+  },
+  {
+   "chapter": 1,
+   "ratio": 0.816,
+   "meant": "Chapter two makes the parts: B Y U's shop, the screw piston and the modules, Zometry's pieces, the printed parts and the two boards.",
+   "spoken_as": "Chapter two makes the parts: B Y U's shop, the screw piston and the modules, Zometry's pieces, the printed parts and the two boards.",
+   "heard": "Chapter 2 makes the parts.  BYU's shop, the screw piston and the modules,  xometries pieces, the printed parts and the two boards."
+  },
+  {
+   "chapter": 1,
+   "ratio": 0.817,
+   "meant": "The review's pick is Boss Laser's C W six thousand, about $1,500, if Boss confirms a 110 volt model at 10.2 amps or less and Sterling accepts going about $400 over the cap.",
+   "spoken_as": "The review's pick is Boss Laser's C W six thousand, about 1,500 dollars, if Boss confirms a 110 volt model at 10.2 amps or less and Sterling accepts going about 400 dollars over the cap.",
+   "heard": "The reviews pick is Boss Lazors CW6000, about $1,500.  If Boss confirms a 110 volt model at 10.2 amps or less,  and Sterling accepts going about $400 over the cap."
+  },
+  {
+   "chapter": 0,
+   "ratio": 0.821,
+   "meant": "This is FT-1, the fast track's desktop laser powder bed fusion machine, shown one step at a time.",
+   "spoken_as": "This is F T one, the fast track's desktop laser powder bed fusion machine, shown one step at a time.",
+   "heard": "This is FT1, the FastTrack's desktop laser powder bed fusion machine, shown one step at  a time."
+  },
+  {
+   "chapter": 1,
+   "ratio": 0.824,
+   "meant": "Mean Well supplies: the heaters' 24 volt supply, the scan head's plus and minus 15 volts.",
+   "spoken_as": "Mean Well supplies: the heaters' 24 volt supply, the scan head's plus and minus 15 volts.",
+   "heard": "Mean well supplies. The heater's 24 volt supply, the scan heads plus and minus 15 volts."
+  },
+  {
+   "chapter": 7,
+   "ratio": 0.824,
+   "meant": "A tall 40 millimeter module makes three vertical bars a build, and the T3 makes flat bars.",
+   "spoken_as": "A tall 40 millimeter module makes three vertical bars a build, and the T three makes flat bars.",
+   "heard": "A tall 40mm module makes three vertical bars a build, and the T3 makes flat bars."
+  },
+  {
+   "chapter": 1,
+   "ratio": 0.828,
+   "meant": "The laser was bought from OCO with its thirty-day guarantee and an R M A, and it ships as a parcel, so a return no longer means freight.",
+   "spoken_as": "The laser was bought from O C O with its thirty-day guarantee and an R M A, and it ships as a parcel, so a return no longer means freight.",
+   "heard": "The laser was bought from OCO with its 30-day guarantee and an RMA, and it ships as a parcel,  so a return no longer means freight."
+  },
+  {
+   "chapter": 1,
+   "ratio": 0.836,
+   "meant": "A scan controller board replaces the Windows P C, and the R T C four card is now only a fallback, bought if the board fails its bench gate.",
+   "spoken_as": "A scan controller board replaces the Windows P C, and the R T C four card is now only a fallback, bought if the board fails its bench gate.",
+   "heard": "A scan controller board replaces the Windows PC, and the RTC 4 card is now only a fallback,  bought if the board fails its bench gate."
+  },
+  {
+   "chapter": 8,
+   "ratio": 0.837,
+   "meant": "Some wait on people: EHS's review of the procedures, Facilities' circuit, and the laser maker's answer on back reflection.",
+   "spoken_as": "Some wait on people: E H S's review of the procedures, Facilities' circuit, and the laser maker's answer on back reflection.",
+   "heard": "Some wait on people. EHS' review of the procedures, facility circuit, and the laser maker's answer  on back reflection."
+  },
+  {
+   "chapter": 1,
+   "ratio": 0.841,
+   "meant": "The order list's $747 unit is Boss's C W fifty-two hundred, rated 1.43 kilowatts, not the 2.4 it was taken for, against a load of 1.2 to 1.5 kilowatts.",
+   "spoken_as": "The order list's 747 dollars unit is Boss's C W fifty-two hundred, rated 1.43 kilowatts, not the 2.4 it was taken for, against a load of 1.2 to 1.5 kilowatts.",
+   "heard": "The order lists $747 unit is Boss's CW 5200, rated 1.43 kilowatts, not the 2.4 it was taken for,  against a load of 1.2 to 1.5 kilowatts."
+  },
+  {
+   "chapter": 0,
+   "ratio": 0.842,
+   "meant": "Sterling has 35 thousand dollars for hardware now, labor excluded.",
+   "spoken_as": "Sterling has 35 thousand dollars for hardware now, labor excluded.",
+   "heard": "Sterling has $35,000 for hardware now.  Labor excluded."
+  },
+  {
+   "chapter": 1,
+   "ratio": 0.842,
+   "meant": "Pull request 545 adds Jacob in person until December 22.",
+   "spoken_as": "Pull request 545 adds Jacob in person until December 22.",
+   "heard": "Pull Request 545 adds Jacobin Person until December 22."
+  },
+  {
+   "chapter": 1,
+   "ratio": 0.842,
+   "meant": "Its stand and lens holder aren't drawn yet.",
+   "spoken_as": "Its stand and lens holder aren't drawn yet.",
+   "heard": "It's stand and lens holder aren't drawn yet."
+  },
+  {
+   "chapter": 1,
+   "ratio": 0.842,
+   "meant": "80/20 Inc.: 17 lines, about $1,500.",
+   "spoken_as": "80 slash 20 Inc.: 17 lines, about 1,500 dollars.",
+   "heard": "80 slash 20 ink 17 lines about $1,500"
+  },
+  {
+   "chapter": 7,
+   "ratio": 0.842,
+   "meant": "Read the filter's pressure drop and yesterday's log.",
+   "spoken_as": "Read the filter's pressure drop and yesterday's log.",
+   "heard": "Read the filters pressure drop and yesterday's log."
+  },
+  {
+   "chapter": 1,
+   "ratio": 0.844,
+   "meant": "And the order now counts B Y U's own ordering lag, the return terms of every critical part, and a receiving procedure.",
+   "spoken_as": "And the order now counts B Y U's own ordering lag, the return terms of every critical part, and a receiving procedure.",
+   "heard": "And the order now counts be why use own ordering lag, the return terms of every critical part,  and a receiving procedure."
+  },
+  {
+   "chapter": 8,
+   "ratio": 0.844,
+   "meant": "If a line blocks, the booster's relief keeps the laser's inlet under 2.9 bar, against I P G's 3.5.",
+   "spoken_as": "If a line blocks, the booster's relief keeps the laser's inlet under 2.9 bar, against I P G's 3.5.",
+   "heard": "If a line blocks, the booster's relief  keeps the lasers inlet under 2.9 bar against IPG's 3.5."
+  },
+  {
+   "chapter": 1,
+   "ratio": 0.846,
+   "meant": "And two Zometry orders: M K 24 S on its own, about $290, and five pieces for about $820 after a holiday discount of about $400.",
+   "spoken_as": "And two Zometry orders: M K 24 S on its own, about 290 dollars, and five pieces for about 820 dollars after a holiday discount of about 400 dollars.",
+   "heard": "and two Zometry Orders, MK24S on its own, about $290 and five pieces for about $820 after  a holiday discount of about $400."
+  },
+  {
+   "chapter": 1,
+   "ratio": 0.846,
+   "meant": "E H S hasn't said where the powder and the third cylinder go.",
+   "spoken_as": "E H S hasn't said where the powder and the third cylinder go.",
+   "heard": "EHS hasn't said where the powder and the third cylinder go."
+  },
+  {
+   "chapter": 1,
+   "ratio": 0.852,
+   "meant": "The piston is built at B Y U: a 12 millimeter ball screw, two rails, a closed-loop NEMA 17 motor, inductive home and over-travel switches, and a magnetic linear scale.",
+   "spoken_as": "The piston is built at B Y U: a 12 millimeter ball screw, two rails, a closed-loop NEMA 17 motor, inductive home and over-travel switches, and a magnetic linear scale.",
+   "heard": "The piston is built at BYU, a 12mm ball screw, two rails, a closed-loop NEMMA 17 motor, inductive  home and over travel switches, and a magnetic linear scale."
+  },
+  {
+   "chapter": 1,
+   "ratio": 0.857,
+   "meant": "Laser-cut plates, picked up at will-call in Spanish Fork.",
+   "spoken_as": "Laser-cut plates, picked up at will-call in Spanish Fork.",
+   "heard": "Laser cut plates, picked up at Wilkall in Spanish Fork."
+  },
+  {
+   "chapter": 1,
+   "ratio": 0.857,
+   "meant": "Forty lines still need a vendor named.",
+   "spoken_as": "Forty lines still need a vendor named.",
+   "heard": "40 lines still need a vendor named."
+  },
+  {
+   "chapter": 1,
+   "ratio": 0.857,
+   "meant": "A few lines wait for the laser's unboxing and Boss's answer, and go in a second request by January 5.",
+   "spoken_as": "A few lines wait for the laser's unboxing and Boss's answer, and go in a second request by January 5.",
+   "heard": "A few lines wait for the lasers unboxing and bosses answer, and go in a second request by  January 5."
+  },
+  {
+   "chapter": 1,
+   "ratio": 0.857,
+   "meant": "The review's questions are written out for Sterling to send.",
+   "spoken_as": "The review's questions are written out for Sterling to send.",
+   "heard": "The reviews questions are written out for Sterling to send."
+  },
+  {
+   "chapter": 1,
+   "ratio": 0.857,
+   "meant": "Most land between December 22 and 31, across two B Y U holidays, in gray, and the boards and Zometry's pieces January 4 to 8.",
+   "spoken_as": "Most land between December 22 and 31, across two B Y U holidays, in gray, and the boards and Zometry's pieces January 4 to 8.",
+   "heard": "Most land between December 22 and 31 across two BYU holidays in gray and the boards and  exometries pieces January 4 to 8."
+  },
+  {
+   "chapter": 1,
+   "ratio": 0.857,
+   "meant": "The Zaber is accepted by January 8.",
+   "spoken_as": "The Zaber is accepted by January 8.",
+   "heard": "The Zabur is accepted by January 8."
+  },
+  {
+   "chapter": 1,
+   "ratio": 0.857,
+   "meant": "The used one-offs are in amber.",
+   "spoken_as": "The used one-offs are in amber.",
+   "heard": "The used one-offs are an amber."
+  },
+  {
+   "chapter": 7,
+   "ratio": 0.857,
+   "meant": "The shallow 40 millimeter module makes the first tracks and coupons.",
+   "spoken_as": "The shallow 40 millimeter module makes the first tracks and coupons.",
+   "heard": "The shallow 40mm module makes the first tracks and coupons."
+  },
+  {
+   "chapter": 8,
+   "ratio": 0.857,
+   "meant": "The R T C four card isn't one of them now: it is bought only if the board fails its gate.",
+   "spoken_as": "The R T C four card isn't one of them now: it is bought only if the board fails its gate.",
+   "heard": "The RTC 4-card isn't one of them now.  It is bought only if the board fails its gate."
+  },
+  {
+   "chapter": 8,
+   "ratio": 0.857,
+   "meant": "Read the gauge at the laser's inlet before every build.",
+   "spoken_as": "Read the gauge at the laser's inlet before every build.",
+   "heard": "Read the gauge at the lasers inlet before every build."
+  },
+  {
+   "chapter": 1,
+   "ratio": 0.861,
+   "meant": "In the review's middle case, SendCutSend's S one pieces land January 13, the bench and the 24 volt supply January 14, and 80/20's lengths January 15, if they are cut only.",
+   "spoken_as": "In the review's middle case, Send Cut Send's S one pieces land January 13, the bench and the 24 volt supply January 14, and 80 slash 20's lengths January 15, if they are cut only.",
+   "heard": "In the reviews middle case, send cut sends S1 pieces land January 13, the bench and the  24 volt supply January 14, and 80 slash 20 lengths January 15 if they are cut only."
+  },
+  {
+   "chapter": 1,
+   "ratio": 0.862,
+   "meant": "Four things are taken as already in the lab, each after a check: the Nilfisk vacuum, the room's Class D extinguisher, the respirators, and the atomizer's powder storage.",
+   "spoken_as": "Four things are taken as already in the lab, each after a check: the Nilfisk vacuum, the room's Class D extinguisher, the respirators, and the atomizer's powder storage.",
+   "heard": "Four things are taken as already in the lab, each after a check.  The Nilfisk vacuum, the rooms class de-extinguisher, the respirators, and the atomizers powder  storage."
+  },
+  {
+   "chapter": 1,
+   "ratio": 0.863,
+   "meant": "A change of mind is the buyer's: about $90 to $300 to send the Zaber back to Israel, and the import fee is lost.",
+   "spoken_as": "A change of mind is the buyer's: about 90 dollars to 300 dollars to send the Zaber back to Israel, and the import fee is lost.",
+   "heard": "A change of mind is the buyers.  About $90 to $300 to send the Zebra back to Israel, and the import fee is lost."
+  },
+  {
+   "chapter": 1,
+   "ratio": 0.863,
+   "meant": "So: carrier alerts on every order, a full-time B Y U employee's name on every label, and a same-day redirect for each missed delivery.",
+   "spoken_as": "So: carrier alerts on every order, a full-time B Y U employee's name on every label, and a same-day redirect for each missed delivery.",
+   "heard": "So, carrier alerts on every order, a full-time BYU employees name on every label, and a same  day redirect for each missed delivery."
+  },
+  {
+   "chapter": 1,
+   "ratio": 0.864,
+   "meant": "U P S and FedEx try three times, then send it back, and a held parcel waits five to ten days at most.",
+   "spoken_as": "U P S and FedEx try three times, then send it back, and a held parcel waits five to ten days at most.",
+   "heard": "UPS and FedEx try three times, then send it back.  And a held parcel waits five to 10 days at most."
+  },
+  {
+   "chapter": 1,
+   "ratio": 0.867,
+   "meant": "B Y U closes December 24 and 25, December 31 and January 1, and January 18.",
+   "spoken_as": "B Y U closes December 24 and 25, December 31 and January 1, and January 18.",
+   "heard": "BYU closes December 24 and 25, December 31 and January 1 and January 18."
+  },
+  {
+   "chapter": 0,
+   "ratio": 0.87,
+   "meant": "No R T C four card was bought: it is the fallback, bought only if the board misses its bench gate on January 12.",
+   "spoken_as": "No R T C four card was bought: it is the fallback, bought only if the board misses its bench gate on January 12.",
+   "heard": "No RTC 4 card was bought.  It is the fallback, bought only if the board misses its bench gate on January 12."
+  },
+  {
+   "chapter": 1,
+   "ratio": 0.87,
+   "meant": "M K zero seven was skipped: port plate S replaces it, drawn by December 28 and made in 117 E B January 6 to 8.",
+   "spoken_as": "M K zero seven was skipped: port plate S replaces it, drawn by December 28 and made in 117 E B January 6 to 8.",
+   "heard": "MK07 was skipped.  Port Plate S replaces it, drawn by December 28, and made in 117 E.B. January 6-8."
+  },
+  {
+   "chapter": 1,
+   "ratio": 0.87,
+   "meant": "Zaber's 48 volt supply, the limit controller and the heater supply.",
+   "spoken_as": "Zaber's 48 volt supply, the limit controller and the heater supply.",
+   "heard": "Zabers 48 volt supply, the limit controller and the heater supply."
+  },
+  {
+   "chapter": 1,
+   "ratio": 0.871,
+   "meant": "The scan head is a used SCANLAB hurrySCAN 25, 25 millimeter aperture, bought on eBay from C D N Systems for just under $1,500 with shipping and tax.",
+   "spoken_as": "The scan head is a used Scan lab hurry scan 25, 25 millimeter aperture, bought on e-Bay from C D N Systems for just under 1,500 dollars with shipping and tax.",
+   "heard": "The scan head is a used scan lab hurry scan 25, 25 millimeter aperture, bought on eBay from  CDN systems for just under $1,500 with shipping and tax."
+  },
+  {
+   "chapter": 1,
+   "ratio": 0.872,
+   "meant": "Measure its hole pattern, thread depth and turret, and the lens's thread, since they were drawn from datasheets.",
+   "spoken_as": "Measure its hole pattern, thread depth and turret, and the lens's thread, since they were drawn from datasheets.",
+   "heard": "Measure its whole pattern, thread depth and turret, and the lens's thread since they were  drawn from data sheets."
+  },
+  {
+   "chapter": 1,
+   "ratio": 0.872,
+   "meant": "The laser came to about $2,000 with its U P S shipping, a little under what the plan carried.",
+   "spoken_as": "The laser came to about 2,000 dollars with its U P S shipping, a little under what the plan carried.",
+   "heard": "The laser came to about $2,000 with its UPS shipping, a little under what the plan carried."
+  },
+  {
+   "chapter": 1,
+   "ratio": 0.873,
+   "meant": "Ask OCO whether the laser's thirty days can run from first power or to mid-February, and whether its water was drained before it shipped.",
+   "spoken_as": "Ask O C O whether the laser's thirty days can run from first power or to mid-February, and whether its water was drained before it shipped.",
+   "heard": "Ask OC, oh whether the laser's 30 days can run from first power or to mid-February, and  whether its water was drained before it shipped."
+  },
+  {
+   "chapter": 1,
+   "ratio": 0.875,
+   "meant": "A chiller replaces the building's chilled water.",
+   "spoken_as": "A chiller replaces the building's chilled water.",
+   "heard": "A chilli replaces the building's chilled water."
+  },
+  {
+   "chapter": 1,
+   "ratio": 0.875,
+   "meant": "It takes a 10 millimeter water tube on push-to-connect fittings, not E K S M A's banjos, and it runs on tap water.",
+   "spoken_as": "It takes a 10 millimeter water tube on push-to-connect fittings, not E K S M A's banjos, and it runs on tap water.",
+   "heard": "It takes a 10 millimeter water tube on push to connect fittings, not EKSMA's banjos, and  it runs on tap water."
+  },
+  {
+   "chapter": 7,
+   "ratio": 0.875,
+   "meant": "Switch on the control cabinet and the Pi.",
+   "spoken_as": "Switch on the control cabinet and the Pi.",
+   "heard": "Switch on the control cabinet and the pie."
+  },
+  {
+   "chapter": 1,
+   "ratio": 0.879,
+   "meant": "Eight build consumables were in the now total but had no row in the order list: anti-seize, wipes, threadlocker, Kapton tape, isopropyl alcohol, lens tissue, cutting fluid and a spool of filament.",
+   "spoken_as": "Eight build consumables were in the now total but had no row in the order list: anti-seize, wipes, threadlocker, Kapton tape, isopropyl alcohol, lens tissue, cutting fluid and a spool of filament.",
+   "heard": "Eight build consumables were in the now total, but had no row in the order list.  Antices, wipes, thread locker, captain tape, isopropyl alcohol, lens tissue, cutting fluid  and a spool of filament."
+  },
+  {
+   "chapter": 1,
+   "ratio": 0.88,
+   "meant": "An import fee is due on delivery: the plan counts $120, but Zaber's own tariff page puts motorized stages at 15 percent, about $150.",
+   "spoken_as": "An import fee is due on delivery: the plan counts 120 dollars, but Zaber's own tariff page puts motorized stages at 15 percent, about 150 dollars.",
+   "heard": "An import fee is due on delivery.  The plan counts $120, but Zabers own tariff page  puts motorized stages at 15% about $150."
+  },
+  {
+   "chapter": 1,
+   "ratio": 0.88,
+   "meant": "The heater supply was bought at Mouser instead on December 18, about $200, and the two 15 volt supplies were ordered there too, still pending.",
+   "spoken_as": "The heater supply was bought at Mouser instead on December 18, about 200 dollars, and the two 15 volt supplies were ordered there too, still pending.",
+   "heard": "The heater supply was bought at Mauser instead on December 18, about $200, and the  215 volt supplies were ordered there too, still pending."
+  },
+  {
+   "chapter": 1,
+   "ratio": 0.882,
+   "meant": "Then, outside only: the label, the fiber jacket, the Q B H cap, and water at the ports.",
+   "spoken_as": "Then, outside only: the label, the fiber jacket, the Q B H cap, and water at the ports.",
+   "heard": "Then outside only. The label, the fiber jacket, the QBH cap, and water at the ports."
+  },
+  {
+   "chapter": 8,
+   "ratio": 0.882,
+   "meant": "Under the cap, FT-1 is bought without much the study leaned on: no layer camera, no window thermocouples, no percent oxygen sensor, no input per interlock contact, no UPS, and few spares.",
+   "spoken_as": "Under the cap, F T one is bought without much the study leaned on: no layer camera, no window thermocouples, no percent oxygen sensor, no input per interlock contact, no U P S, and few spares.",
+   "heard": "Under the cap, FT1 is bought without much the study leaned on.  No layer camera, no window thermocouples, no percent oxygen sensor, no input per interlock  contact, no UPS and few spares."
+  },
+  {
+   "chapter": 1,
+   "ratio": 0.885,
+   "meant": "It now comes by U P S instead, as a hundred-pound parcel to the parcel address, since regular packages must not go to the freight address.",
+   "spoken_as": "It now comes by U P S instead, as a hundred-pound parcel to the parcel address, since regular packages must not go to the freight address.",
+   "heard": "It now comes by UPS instead as a 100 pound parcel to the parcel address, since regular  packages must not go to the freight address."
+  },
+  {
+   "chapter": 1,
+   "ratio": 0.889,
+   "meant": "The plan comes to about $34,000 against $35,000: $787 under.",
+   "spoken_as": "The plan comes to about 34,000 dollars against 35,000 dollars: 787 dollars under.",
+   "heard": "The plan comes to about $34,000 against $35,000.  $787 under."
+  },
+  {
+   "chapter": 1,
+   "ratio": 0.889,
+   "meant": "Then S one's frame and the cabinet wiring are done Tuesday, January 19.",
+   "spoken_as": "Then S one's frame and the cabinet wiring are done Tuesday, January 19.",
+   "heard": "Then S1's frame and the cabinet wiring are done Tuesday, January 19."
+  },
+  {
+   "chapter": 1,
+   "ratio": 0.889,
+   "meant": "Woodcraft: 3 lines, $70.",
+   "spoken_as": "Woodcraft: 3 lines, 70 dollars.",
+   "heard": "Woodcraft 3 lines $70."
+  },
+  {
+   "chapter": 7,
+   "ratio": 0.889,
+   "meant": "Just before loading, the layer's list is checked against the field once more.",
+   "spoken_as": "Just before loading, the layer's list is checked against the field once more.",
+   "heard": "Just before loading, the layers list is checked against the field once more."
+  },
+  {
+   "chapter": 8,
+   "ratio": 0.889,
+   "meant": "Under the cap, few spares are bought: 2 cover slides with the window, and 4 spare scan boards.",
+   "spoken_as": "Under the cap, few spares are bought: 2 cover slides with the window, and 4 spare scan boards.",
+   "heard": "Under the cap, few spares are bought.  Two cover slides with the window and four spare scan boards."
+  },
+  {
+   "chapter": 8,
+   "ratio": 0.889,
+   "meant": "Each waits on the later list, about 26,000 dollars of hardware in all.",
+   "spoken_as": "Each waits on the later list, about 26,000 dollars of hardware in all.",
+   "heard": "Each weights on the later list, about $26,000 of hardware in all."
+  },
+  {
+   "chapter": 1,
+   "ratio": 0.892,
+   "meant": "In its middle case, with the order placed Tuesday, January 5, S one's checks finish Thursday, January 21, full power into the dump comes Monday, January 25, first tracks Thursday, January 28, and F T one's first coupons Monday, February 8.",
+   "spoken_as": "In its middle case, with the order placed Tuesday, January 5, S one's checks finish Thursday, January 21, full power into the dump comes Monday, January 25, first tracks Thursday, January 28, and F T one's first coupons Monday, February 8.",
+   "heard": "In its middle case with the order placed Tuesday, January 5, S1's checks finished Thursday,  January 21, full power into the dump comes Monday, January 25, first tracks Thursday,  January 28, and FT1's first coupons Monday, February 8."
+  },
+  {
+   "chapter": 1,
+   "ratio": 0.892,
+   "meant": "It was bought on December 18 for about $2,000 with its U P S shipping, a little under what the plan carried, and the $300 to $600 of freight is gone.",
+   "spoken_as": "It was bought on December 18 for about 2,000 dollars with its U P S shipping, a little under what the plan carried, and the 300 dollars to 600 dollars of freight is gone.",
+   "heard": "It was bought on December 18 for about $2,000 with its UPS shipping, a little under what the  plan carried, and the $300 to $600 of freight is gone."
+  },
+  {
+   "chapter": 7,
+   "ratio": 0.892,
+   "meant": "There is no Windows PC now: a scan controller board with a Raspberry Pi Pico 2 drives the scan head and gates the laser, in a die-cast box on the bench where the PC stood.",
+   "spoken_as": "There is no Windows P C now: a scan controller board with a Raspberry Pi Pico two drives the scan head and gates the laser, in a die-cast box on the bench where the P C stood.",
+   "heard": "There is no Windows PC now.  A scan controller board with a Raspberry Pi Pico 2  drives the scan head and gates the laser.  In a die cast box on the bench where the PC stood."
+  },
+  {
+   "chapter": 1,
+   "ratio": 0.894,
+   "meant": "Against the $787 left after the December 18 orders, that is about $2,500 over the cap, before the review's own changes.",
+   "spoken_as": "Against the 787 dollars left after the December 18 orders, that is about 2,500 dollars over the cap, before the review's own changes.",
+   "heard": "against the $787 left after the December 18 orders.  That is about $2,500 over the cap before the reviews own changes."
+  },
+  {
+   "chapter": 1,
+   "ratio": 0.894,
+   "meant": "With the smaller one, also log its water for thirty minutes at 400 watts at S two; over 24 degrees, order the bigger one.",
+   "spoken_as": "With the smaller one, also log its water for thirty minutes at 400 watts at S two; over 24 degrees, order the bigger one.",
+   "heard": "With the smaller one, also log its water for 30 minutes at 400 watts at S2.  Over 24 degrees, order the bigger one."
+  },
+  {
+   "chapter": 1,
+   "ratio": 0.895,
+   "meant": "Aluminum bar and plate, cut to length, for the pieces B Y U's shop makes, and the module stock.",
+   "spoken_as": "Aluminum bar and plate, cut to length, for the pieces B Y U's shop makes, and the module stock.",
+   "heard": "aluminum bar and plate, cut to length, for the pieces BYU's shop makes and the module  stock."
+  },
+  {
+   "chapter": 1,
+   "ratio": 0.895,
+   "meant": "Version two said a parcel that 350 E B didn't take in would simply wait for January 4.",
+   "spoken_as": "Version two said a parcel that 350 E B didn't take in would simply wait for January 4.",
+   "heard": "Version 2 set a parcel that 350 E.B. didn't take in, would simply wait for January 4."
+  },
+  {
+   "chapter": 1,
+   "ratio": 0.897,
+   "meant": "On eBay, a part that fails is not as described, and the seller pays.",
+   "spoken_as": "On e-Bay, a part that fails is not as described, and the seller pays.",
+   "heard": "On eBay, a part that fails is not as described, and the seller pays."
+  },
+  {
+   "chapter": 1,
+   "ratio": 0.897,
+   "meant": "Power it on with emission disabled once Facilities' 208 volt circuit exists, through a C thirteen cord: the cord is rated 15 amps, so it needs a 15 amp breaker and an L six fifteen R, or the electrician's OK on 20 amps.",
+   "spoken_as": "Power it on with emission disabled once Facilities' 208 volt circuit exists, through a C thirteen cord: the cord is rated 15 amps, so it needs a 15 amp breaker and an L six fifteen R, or the electrician's OK on 20 amps.",
+   "heard": "Power it on with a mission disabled once facilities 208 volt circuit exists through a C-13 cord.  The cord is rated 15 amps, so it needs a 15 amp breaker and an L-615R, or the electrician's  OK on 20 amps."
+  },
+  {
+   "chapter": 1,
+   "ratio": 0.897,
+   "meant": "Fittings, hose barbs, stock and the build consumables: anti-seize, wipes, threadlocker and tape.",
+   "spoken_as": "Fittings, hose barbs, stock and the build consumables: anti-seize, wipes, threadlocker and tape.",
+   "heard": "fittings, hose barbs, stock and the build consumables, anti-seize, wipes, thread locker  and tape."
+  },
+  {
+   "chapter": 8,
+   "ratio": 0.897,
+   "meant": "Test the card inside its return window, and keep that P C off automatic updates.",
+   "spoken_as": "Test the card inside its return window, and keep that P C off automatic updates.",
+   "heard": "Test the card inside its return window and keep that PC off automatic updates."
+  },
+  {
+   "chapter": 1,
+   "ratio": 0.898,
+   "meant": "Not counted yet: Zaber's duties, any conditional tools, a second box if Saginaw ships late, and a blast cabinet if none can be borrowed.",
+   "spoken_as": "Not counted yet: Zaber's duties, any conditional tools, a second box if Saginaw ships late, and a blast cabinet if none can be borrowed.",
+   "heard": "not counted yet. Zabers duties, any conditional tools, a second box if Sadjana ships late,  and a blast cabinet if none can be borrowed."
+  },
+  {
+   "chapter": 0,
+   "ratio": 0.9,
+   "meant": "About 26,000 dollars more waits for a later budget: the monitoring, the chilled-water loop, new Zaber stages, a glovebox, and the safety items nobody has asked for yet.",
+   "spoken_as": "About 26,000 dollars more waits for a later budget: the monitoring, the chilled-water loop, new Zaber stages, a glovebox, and the safety items nobody has asked for yet.",
+   "heard": "about $26,000 more waits for a later budget.  The monitoring, the chilled water loop,  new Zabur stages, a glove box,  and the safety items nobody has asked for yet."
+  },
+  {
+   "chapter": 1,
+   "ratio": 0.902,
+   "meant": "Detect it in Zaber Launcher, home it, move it end to end, then check it repeats to two hundredths of a millimeter on a dial indicator.",
+   "spoken_as": "Detect it in Zaber Launcher, home it, move it end to end, then check it repeats to two hundredths of a millimeter on a dial indicator.",
+   "heard": "detected in Zabir launcher, home it, move it end to end, then check it repeats to two  hundredths of a millimeter on a dial indicator."
+  },
+  {
+   "chapter": 1,
+   "ratio": 0.903,
+   "meant": "The head's window closes first, January 21 to 25, and it first moves at S one's checks on January 21, unless the bench lash-up drives it by January 15.",
+   "spoken_as": "The head's window closes first, January 21 to 25, and it first moves at S one's checks on January 21, unless the bench lash-up drives it by January 15.",
+   "heard": "The heads window closes first, January 21 to 25, and it first moves at S1's checks on January  21, unless the bench lash-up drives it by January 15."
+  },
+  {
+   "chapter": 1,
+   "ratio": 0.903,
+   "meant": "The Zaber stage was under $1,500, with an import fee still due on delivery.",
+   "spoken_as": "The Zaber stage was under 1,500 dollars, with an import fee still due on delivery.",
+   "heard": "The Zabur stage was under $1,500, with an import fee still due on delivery."
+  },
+  {
+   "chapter": 0,
+   "ratio": 0.905,
+   "meant": "Facilities walked the room on December 17 and is adding a 208 volt, 20 amp two-pole circuit for the laser.",
+   "spoken_as": "Facilities walked the room on December 17 and is adding a 208 volt, 20 amp two-pole circuit for the laser.",
+   "heard": "Facilities walk the room on December 17 and is adding a 208 volt, 20 amp 2-pole circuit for the laser."
+  },
+  {
+   "chapter": 1,
+   "ratio": 0.906,
+   "meant": "A turbine flowmeter, two thermocouples in tees, push-on hose and barbs, a flow switch on the tap-water line, and the tap-water kit itself.",
+   "spoken_as": "A turbine flowmeter, two thermocouples in tees, push-on hose and barbs, a flow switch on the tap-water line, and the tap-water kit itself.",
+   "heard": "A turbine flow meter, two thermocouples in teas, push on hose and barbs, a flow switch  on the tap water line and the tap water kit itself."
+  },
+  {
+   "chapter": 1,
+   "ratio": 0.909,
+   "meant": "In the review's middle case it is ready January 25, and doesn't set the date.",
+   "spoken_as": "In the review's middle case it is ready January 25, and doesn't set the date.",
+   "heard": "In the reviews middle case, it is ready January 25 and doesn't set the date."
+  },
+  {
+   "chapter": 1,
+   "ratio": 0.909,
+   "meant": "So the bigger chiller needs Sterling's OK to go over.",
+   "spoken_as": "So the bigger chiller needs Sterling's OK to go over.",
+   "heard": "So the bigger chiller needs Sterling's okay to go over."
+  },
+  {
+   "chapter": 1,
+   "ratio": 0.909,
+   "meant": "They land January 4 to 7.",
+   "spoken_as": "They land January 4 to 7.",
+   "heard": "They land January 4-7."
+  },
+  {
+   "chapter": 1,
+   "ratio": 0.909,
+   "meant": "The scan head was just under $1,500, the lens $555 and the analyzer $660.",
+   "spoken_as": "The scan head was just under 1,500 dollars, the lens 555 dollars and the analyzer 660 dollars.",
+   "heard": "The scan head was just under $1,500, the lens $555,  and the analyzer $660."
+  },
+  {
+   "chapter": 1,
+   "ratio": 0.909,
+   "meant": "Fastenal: 14 lines, about $350.",
+   "spoken_as": "Fastenal: 14 lines, about 350 dollars.",
+   "heard": "Fastenal 14 lines about $350."
+  },
+  {
+   "chapter": 1,
+   "ratio": 0.909,
+   "meant": "IDEC: 4 lines, about $370.",
+   "spoken_as": "IDEC: 4 lines, about 370 dollars.",
+   "heard": "IDEC 4 Lines, about $370."
+  },
+  {
+   "chapter": 1,
+   "ratio": 0.913,
+   "meant": "A series loop ran the laser at the top of I P G's 1.5 to 3.5 bar window, past it if a line blocks: loop R puts the laser alone on the chiller, with a booster whose relief is set to 35 P S I.",
+   "spoken_as": "A series loop ran the laser at the top of I P G's 1.5 to 3.5 bar window, past it if a line blocks: loop R puts the laser alone on the chiller, with a booster whose relief is set to 35 P S I.",
+   "heard": "A series loop ran the laser at the top of IPG's 1.5 to 3.5 bar window, past it if a line blocks.  Loop R puts the laser alone on the chiller, with a booster whose relief is set to 35 PSI."
+  },
+  {
+   "chapter": 1,
+   "ratio": 0.914,
+   "meant": "In the review's middle case, first tracks come about January 28 and first coupons about February 8.",
+   "spoken_as": "In the review's middle case, first tracks come about January 28 and first coupons about February 8.",
+   "heard": "In the reviews middle case, first tracks come about January 28 and first coupons about February 8."
+  },
+  {
+   "chapter": 7,
+   "ratio": 0.917,
+   "meant": "Layer one is 803 commands and 3.3 seconds, about 746 joules.",
+   "spoken_as": "Layer one is 803 commands and 3.3 seconds, about 746 joules.",
+   "heard": "Layer 1 is 803 commands and 3.3 seconds, about 746 joules."
+  },
+  {
+   "chapter": 8,
+   "ratio": 0.918,
+   "meant": "While it builds, the supervisor stops on high oxygen, a stage fault, lost cooling, or a stroke that drags, and every 5 layers it checks the recoater for lost steps.",
+   "spoken_as": "While it builds, the supervisor stops on high oxygen, a stage fault, lost cooling, or a stroke that drags, and every 5 layers it checks the re-coater for lost steps.",
+   "heard": "While it builds, the supervisor stops on high oxygen,  a stage fault, lost cooling, or a stroke that drags,  and every five layers it checks the recoder  for lost steps."
+  },
+  {
+   "chapter": 8,
+   "ratio": 0.918,
+   "meant": "The review's loop R puts the laser alone on the chiller's line, behind a booster whose relief cracks at 35 P S I, so the inlet reads 2.0 to 2.3 bar, and still under 2.9 if the line blocks.",
+   "spoken_as": "The review's loop R puts the laser alone on the chiller's line, behind a booster whose relief cracks at 35 P S I, so the inlet reads 2.0 to 2.3 bar, and still under 2.9 if the line blocks.",
+   "heard": "The reviews loop R puts the laser alone on the chiller's line.  Behind a booster, whose relief cracks at 35 psi.  So the inlet reads 2.0 to 2.3 bar  and still under 2.9 if the line blocks."
+  },
+  {
+   "chapter": 1,
+   "ratio": 0.919,
+   "meant": "The safety relay, the limit controller, relays and small parts, and the piston's Teensy board and linear scale.",
+   "spoken_as": "The safety relay, the limit controller, relays and small parts, and the piston's Teensy board and linear scale.",
+   "heard": "The safety relay, the limit controller, relays and small parts, and the pistons teensy board  and linear scale."
+  },
+  {
+   "chapter": 0,
+   "ratio": 0.923,
+   "meant": "Twelve orders were bought on December 18, and their dates are the vendors' estimates; every other arrival is planned.",
+   "spoken_as": "Twelve orders were bought on December 18, and their dates are the vendors' estimates; every other arrival is planned.",
+   "heard": "Twelve orders were bought on December 18, and their dates are the vendor's estimates.  Every other arrival is planned."
+  },
+  {
+   "chapter": 1,
+   "ratio": 0.923,
+   "meant": "Version two of this video was made that morning, before anything was bought.",
+   "spoken_as": "Version two of this video was made that morning, before anything was bought.",
+   "heard": "Version 2 of this video was made that morning before anything was bought."
+  },
+  {
+   "chapter": 1,
+   "ratio": 0.923,
+   "meant": "Kentek's limit is 150 watts per square centimeter on the target, so a negative lens spreads the beam first.",
+   "spoken_as": "Kentek's limit is 150 watts per square centimeter on the target, so a negative lens spreads the beam first.",
+   "heard": "Kentex Limit is 150 watts per square centimeter on the target, so a negative lens spreads the  beam first."
+  },
+  {
+   "chapter": 1,
+   "ratio": 0.923,
+   "meant": "Bolt Depot: 54 lines, about $140.",
+   "spoken_as": "Bolt Depot: 54 lines, about 140 dollars.",
+   "heard": "Bolt Depot, 54 lines, about $140."
+  },
+  {
+   "chapter": 1,
+   "ratio": 0.923,
+   "meant": "Global Industrial: 3 lines, about $380.",
+   "spoken_as": "Global Industrial: 3 lines, about 380 dollars.",
+   "heard": "Global Industrial 3 Lines About $380"
+  },
+  {
+   "chapter": 1,
+   "ratio": 0.923,
+   "meant": "Speedy Metals: 29 lines, about $880.",
+   "spoken_as": "Speedy Metals: 29 lines, about 880 dollars.",
+   "heard": "Speedy metals, 29 lines about $880."
+  },
+  {
+   "chapter": 1,
+   "ratio": 0.926,
+   "meant": "And ask for a higher card limit to buy the S one parts, about $7,000, by December 28: first tracks then move to about January 22.",
+   "spoken_as": "And ask for a higher card limit to buy the S one parts, about 7,000 dollars, by December 28: first tracks then move to about January 22.",
+   "heard": "and ask for a higher card limit to buy the S1 parts, about $7,000 by December 28.  First tracks then move to about January 22."
+  },
+  {
+   "chapter": 1,
+   "ratio": 0.927,
+   "meant": "The beats marked as changed in version 2.1 read pull request 294's branch as it stood on December 22.",
+   "spoken_as": "The beats marked as changed in version 2.1 read pull request 294's branch as it stood on December 22.",
+   "heard": "The beets marked as changed in version 2.1, read pull request, 294 branch, as it stood  on December 22."
+  },
+  {
+   "chapter": 1,
+   "ratio": 0.929,
+   "meant": "Open every box the day it lands, and let the optics warm up first.",
+   "spoken_as": "Open every box the day it lands, and let the optics warm up first.",
+   "heard": "Open every box the day at lands and let the optics warm up first."
+  },
+  {
+   "chapter": 1,
+   "ratio": 0.929,
+   "meant": "That day twelve orders went through and four more were placed but not confirmed.",
+   "spoken_as": "That day twelve orders went through and four more were placed but not confirmed.",
+   "heard": "That day 12 orders went through, and four more were placed but not confirmed."
+  },
+  {
+   "chapter": 1,
+   "ratio": 0.932,
+   "meant": "If the board misses its January 12 bench gate, the fallback is a used card, about $400, and a P C: C A E D M's at no cost, or a refurbished OptiPlex at $415.",
+   "spoken_as": "If the board misses its January 12 bench gate, the fallback is a used card, about 400 dollars, and a P C: C A E D M's at no cost, or a refurbished OptiPlex at 415 dollars.",
+   "heard": "If the board misses its January 12 bench gate,  the fallback is a used card, about $400 and a PC,  C-A-E-D-M's at no cost,  or a refurbished OptiPlex at $415."
+  },
+  {
+   "chapter": 0,
+   "ratio": 0.933,
+   "meant": "The laser takes a C thirteen cord rated 15 amps, so the breaker is 15 amps, or the electrician says 20 is fine.",
+   "spoken_as": "The laser takes a C thirteen cord rated 15 amps, so the breaker is 15 amps, or the electrician says 20 is fine.",
+   "heard": "The laser takes a C13 cord rated 15 amps.  So the breaker is 15 amps, or the electrician says 20 is fine."
+  },
+  {
+   "chapter": 1,
+   "ratio": 0.933,
+   "meant": "The laser needs two people and a hand truck: it is a hundred-pound parcel.",
+   "spoken_as": "The laser needs two people and a hand truck: it is a hundred-pound parcel.",
+   "heard": "The laser needs two people and a hand truck.  It is a 100 pound parcel."
+  },
+  {
+   "chapter": 1,
+   "ratio": 0.933,
+   "meant": "The review re-ran the cap check on December 19 with the twelve orders in.",
+   "spoken_as": "The review re-ran the cap check on December 19 with the twelve orders in.",
+   "heard": "The review re-ran the cap check on December 19 with the 12 orders in."
+  },
+  {
+   "chapter": 1,
+   "ratio": 0.933,
+   "meant": "MSC Industrial Supply: 10 lines, about $570.",
+   "spoken_as": "MSC Industrial Supply: 10 lines, about 570 dollars.",
+   "heard": "MSC Industrial Supply, 10 lines, about $570."
+  },
+  {
+   "chapter": 1,
+   "ratio": 0.933,
+   "meant": "About $350 of parts for a stage that would cost about $3,000 new.",
+   "spoken_as": "About 350 dollars of parts for a stage that would cost about 3,000 dollars new.",
+   "heard": "about $350 of parts for a stage that would cost about $3,000 new."
+  },
+  {
+   "chapter": 1,
+   "ratio": 0.933,
+   "meant": "About $25,000 is left to buy.",
+   "spoken_as": "About 25,000 dollars is left to buy.",
+   "heard": "About $25,000 is left to buy."
+  },
+  {
+   "chapter": 1,
+   "ratio": 0.933,
+   "meant": "That's the order: twelve orders bought on December 18, $787 under the cap, and the January 4 list for the rest.",
+   "spoken_as": "That's the order: twelve orders bought on December 18, 787 dollars under the cap, and the January 4 list for the rest.",
+   "heard": "That's the order.  12 orders bought on December 18, $787 under the cap,  and the January 4 list for the rest."
+  },
+  {
+   "chapter": 1,
+   "ratio": 0.934,
+   "meant": "With no card to copy, its pass mark is this: the board's frames decode cleanly with sigrok's X Y two one hundred decoder on a logic analyzer, a command of plus or minus 1,000 moves the spot about 2.7 millimeters, it reads the head's status bits, it traces the calibration grid with the guide beam, and it drops the gate on all three watchdog tests.",
+   "spoken_as": "With no card to copy, its pass mark is this: the board's frames decode cleanly with sigrok's X Y two one hundred decoder on a logic analyzer, a command of plus or minus 1,000 moves the spot about 2.7 millimeters, it reads the head's status bits, it traces the calibration grid with the guide beam, and it drops the gate on all three watchdog tests.",
+   "heard": "With no card to copy, its pass mark is this.  The board's frames decode cleanly  with Sigrock's X-Y 2100 decoder on a logic analyzer.  A command of plus or minus 1000 moves the spot  about 2.7 millimeters.  It reads the head's status bits.  It traces the calibration grid with the guide beam,  and it drops the gate on all three watchdog tests."
+  },
+  {
+   "chapter": 1,
+   "ratio": 0.938,
+   "meant": "Five pieces, the window ring and flange, the well block, the bed piece and ten discs, came to about $820 after a holiday discount of about $400, due about January 6.",
+   "spoken_as": "Five pieces, the window ring and flange, the well block, the bed piece and ten discs, came to about 820 dollars after a holiday discount of about 400 dollars, due about January 6.",
+   "heard": "Five pieces, the window ring and flange, the well block, the bed piece, and ten discs,  came to about $820 after a holiday discount of about $400, do about January 6."
+  },
+  {
+   "chapter": 1,
+   "ratio": 0.938,
+   "meant": "Returns are thirty days, and the buyer pays, so its window closes January 21 to 25.",
+   "spoken_as": "Returns are thirty days, and the buyer pays, so its window closes January 21 to 25.",
+   "heard": "Returns are 30 days, and the buyer pays, so its window closes January 21 to 25."
+  },
+  {
+   "chapter": 1,
+   "ratio": 0.939,
+   "meant": "The cable has to be reordered on the card before December 24 if it didn't go through, since the stage's test needs it.",
+   "spoken_as": "The cable has to be reordered on the card before December 24 if it didn't go through, since the stage's test needs it.",
+   "heard": "The cable has to be reordered on the card before December 24 if it didn't go through,  since the stages test needs it."
+  },
+  {
+   "chapter": 1,
+   "ratio": 0.941,
+   "meant": "Ask Edmund for the window's ship date, and Facilities for the laser's receptacle and breaker.",
+   "spoken_as": "Ask Edmund for the window's ship date, and Facilities for the laser's receptacle and breaker.",
+   "heard": "Ask Edmond for the window's ship date and facilities for the laser's receptacle and breaker.  //"
+  },
+  {
+   "chapter": 1,
+   "ratio": 0.941,
+   "meant": "SendCutSend: 23 lines, about $1,000.",
+   "spoken_as": "Send Cut Send: 23 lines, about 1,000 dollars.",
+   "heard": "Send Cut Send, 23 lines about $1,000."
+  },
+  {
+   "chapter": 8,
+   "ratio": 0.941,
+   "meant": "The optics and the laser wait: a spare window, lens, scan head and a second used laser.",
+   "spoken_as": "The optics and the laser wait: a spare window, lens, scan head and a second used laser.",
+   "heard": "The optics and the laser weight.  A spare window, lens, scan head and a second used laser."
+  },
+  {
+   "chapter": 1,
+   "ratio": 0.944,
+   "meant": "Only twelve orders went through, on December 18, so everything else now reaches its vendor about January 5.",
+   "spoken_as": "Only twelve orders went through, on December 18, so everything else now reaches its vendor about January 5.",
+   "heard": "Only 12 orders went through.  On December 18, so everything else now reaches its vendor about January 5."
+  },
+  {
+   "chapter": 8,
+   "ratio": 0.945,
+   "meant": "The supervisor sees one input for the whole cooling string, so check each part by hand: the chiller's alarm, its water and filter, the head's flow.",
+   "spoken_as": "The supervisor sees one input for the whole cooling string, so check each part by hand: the chiller's alarm, its water and filter, the head's flow.",
+   "heard": "The supervisor sees one input for the whole cooling string, so check each part by hand.  The chiller's alarm, its water and filter, the heads flow."
+  },
+  {
+   "chapter": 1,
+   "ratio": 0.95,
+   "meant": "The box that becomes the build chamber: a Saginaw 304 stainless NEMA 4X enclosure, 16 by 12 by 8 inches.",
+   "spoken_as": "The box that becomes the build chamber: a Saginaw 304 stainless NEMA 4X enclosure, 16 by 12 by 8 inches.",
+   "heard": "The box that becomes the build chamber.  A Saginaw 304 stainless NEMMA 4X enclosure.  16 by 12 by 8 inches."
+  },
+  {
+   "chapter": 0,
+   "ratio": 0.955,
+   "meant": "Twelve orders were bought on December 18, and with them the plan comes to about 34,000 dollars, 787 dollars under the cap.",
+   "spoken_as": "Twelve orders were bought on December 18, and with them the plan comes to about 34,000 dollars, 787 dollars under the cap.",
+   "heard": "Twelve orders were bought on December 18, and with them, the plan comes to about $34,000,  $787 under the cap."
+  },
+  {
+   "chapter": 1,
+   "ratio": 0.957,
+   "meant": "If one fails, it is bought: up to about $5,500.",
+   "spoken_as": "If one fails, it is bought: up to about 5,500 dollars.",
+   "heard": "If one fails, it is bought, up to about $5,500."
+  },
+  {
+   "chapter": 1,
+   "ratio": 0.958,
+   "meant": "First coupons were February 4 in the break plan, late January in pull request 562, and February 8 in the review's middle case.",
+   "spoken_as": "First coupons were February 4 inches the break plan, late January in pull request 562, and February 8 inches the review's middle case.",
+   "heard": "First coupons were February 4 inches the brake plan, late January in pull request 562, and  February 8 inches the review's middle case."
+  },
+  {
+   "chapter": 1,
+   "ratio": 0.958,
+   "meant": "Each bar is one of the twelve orders bought on December 18, from the early to the late end of the vendor's estimate.",
+   "spoken_as": "Each bar is one of the twelve orders bought on December 18, from the early to the late end of the vendor's estimate.",
+   "heard": "Each bar is one of the 12 orders bought on December 18, from the early to the late end  of the vendor's estimate."
+  },
+  {
+   "chapter": 8,
+   "ratio": 0.959,
+   "meant": "Seven of its risks would reach the operator as faults: argon running out, interlocks the laser safety officer may not accept, the chiller's pressure, the rails, soot, the scan board and the recoater's speed.",
+   "spoken_as": "Seven of its risks would reach the operator as faults: argon running out, interlocks the laser safety officer may not accept, the chiller's pressure, the rails, soot, the scan board and the re-coater's speed.",
+   "heard": "Seven of its risks would reach the operator as faults.  Argon running out, interlocks the laser safety officer  may not accept.  The chiller's pressure, the rails, soot,  the scan board, and the recoder's speed."
+  },
+  {
+   "chapter": 1,
+   "ratio": 0.96,
+   "meant": "Everything else is on the January 4 list: 414 lines, about $25,500 at list prices, in 65 vendor orders, none over $3,500.",
+   "spoken_as": "Everything else is on the January 4 list: 414 lines, about 25,500 dollars at list prices, in 65 vendor orders, none over 3,500 dollars.",
+   "heard": "Everything else is on the January 4 list.  414 lines, about $25,500 at list prices, in 65 vendor orders, none over $3,500."
+  },
+  {
+   "chapter": 0,
+   "ratio": 0.963,
+   "meant": "Version 2.1 adds what happened after the morning of December 18: twelve orders bought that day, and the review of December 19 on pull request 294.",
+   "spoken_as": "Version 2.1 adds what happened after the morning of December 18: twelve orders bought that day, and the review of December 19 on pull request 294.",
+   "heard": "Version 2.1 adds what happened after the morning of December 18.  Twelve orders bought that day and the review of December 19 on Poll Request 294."
+  },
+  {
+   "chapter": 1,
+   "ratio": 0.966,
+   "meant": "Its order on December 18 is still pending, about $690 if it went through.",
+   "spoken_as": "Its order on December 18 is still pending, about 690 dollars if it went through.",
+   "heard": "Its order on December 18 is still pending, about $690 if it went through."
+  },
+  {
+   "chapter": 1,
+   "ratio": 0.966,
+   "meant": "Inspect under a loupe, power one from a bench supply limited to a quarter amp, check the five and three point three volt rails, and flash a test build.",
+   "spoken_as": "Inspect under a loupe, power one from a bench supply limited to a quarter amp, check the five and three point three volt rails, and flash a test build.",
+   "heard": "Inspect under a loop, power one from a bench supply limited to a quarter amp, check the  five and three-point three-volt rails, and flash a test build."
+  },
+  {
+   "chapter": 1,
+   "ratio": 0.97,
+   "meant": "Through ME Orders, the now list was 365 lines from 63 vendors, about $25,000.",
+   "spoken_as": "Through M E Orders, the now list was 365 lines from 63 vendors, about 25,000 dollars.",
+   "heard": "Through M E orders, the now list was 365 lines from 63 vendors, about $25,000."
+  },
+  {
+   "chapter": 1,
+   "ratio": 0.97,
+   "meant": "The trace analyzer reads room air the day it lands, then argon from the lab's cylinder.",
+   "spoken_as": "The trace analyzer reads room air the day it lands, then argon from the lab's cylinder.",
+   "heard": "The trace analyzer reads room air the day it lands, then argon from the lab cylinder."
+  },
+  {
+   "chapter": 1,
+   "ratio": 0.971,
+   "meant": "Its test the day it lands is the same: fill it with distilled water, loop the outlet to the return, set 22 degrees, and watch it hold within half a degree for thirty minutes.",
+   "spoken_as": "Its test the day it lands is the same: fill it with distilled water, loop the outlet to the return, set 22 degrees, and watch it hold within half a degree for thirty minutes.",
+   "heard": "Its test the day it lands is the same.  Fill it with distilled water, loop the outlet to the return,  set 22 degrees, and watch it hold within half a degree  for 30 minutes."
+  },
+  {
+   "chapter": 1,
+   "ratio": 0.971,
+   "meant": "If the lab's Nilfisk vacuum fails its check, buying a listed one costs about $3,000.",
+   "spoken_as": "If the lab's Nilfisk vacuum fails its check, buying a listed one costs about 3,000 dollars.",
+   "heard": "If the lab's Nilfisk vacuum fails its check, buying a listed one costs about $3,000."
+  },
+  {
+   "chapter": 1,
+   "ratio": 0.974,
+   "meant": "Without them, about $7,000 of the December 18 orders could be on their way back by January 5.",
+   "spoken_as": "Without them, about 7,000 dollars of the December 18 orders could be on their way back by January 5.",
+   "heard": "Without them, about $7,000 of the December 18 orders could be on their way back by January  5."
+  },
+  {
+   "chapter": 1,
+   "ratio": 0.974,
+   "meant": "The trace oxygen analyzer is a used Alpha Omega Series 3000, bought for about $660 with shipping and tax.",
+   "spoken_as": "The trace oxygen analyzer is a used Alpha Omega Series 3000, bought for about 660 dollars with shipping and tax.",
+   "heard": "The Trace Oxygen Analyzer is a used Alpha Omega series 3000, bought for about $660 with  shipping and tax."
+  },
+  {
+   "chapter": 1,
+   "ratio": 0.974,
+   "meant": "After the December 18 orders the headroom is $787, and the review's own changes use most of it.",
+   "spoken_as": "After the December 18 orders the headroom is 787 dollars, and the review's own changes use most of it.",
+   "heard": "After the December 18 orders, the headroom is $787,  and the review's own changes use most of it."
+  },
+  {
+   "chapter": 7,
+   "ratio": 0.974,
+   "meant": "Once a day, before anything else: the room oxygen monitor reads about 20.9 percent and passes its self-test.",
+   "spoken_as": "Once a day, before anything else: the room oxygen monitor reads about 20.9 percent and passes its self-test.",
+   "heard": "once a day before anything else.  The room oxygen monitor reads about 20.9%  and passes its self-test."
+  },
+  {
+   "chapter": 0,
+   "ratio": 0.976,
+   "meant": "The review's own changes use most of that, and its preferred chiller would put the plan about 400 dollars over.",
+   "spoken_as": "The review's own changes use most of that, and its preferred chiller would put the plan about 400 dollars over.",
+   "heard": "The review's own changes, use most of that.  And its preferred chiller would put the plan about $400 over."
+  },
+  {
+   "chapter": 1,
+   "ratio": 0.979,
+   "meant": "If Saginaw's ship date is after about January 15, a second box, about $700, is on the list as a conditional line.",
+   "spoken_as": "If Saginaw's ship date is after about January 15, a second box, about 700 dollars, is on the list as a conditional line.",
+   "heard": "If Saginaw's ship date is after about January 15, a second box, about $700, is on the list  as a conditional line."
+  },
+  {
+   "chapter": 1,
+   "ratio": 0.979,
+   "meant": "The f-theta lens is a used LINOS, 254 millimeter focal length for 1064 nanometers, bought for about $555 with shipping and tax.",
+   "spoken_as": "The f-theta lens is a used LINOS, 254 millimeter focal length for 1064 nanometers, bought for about 555 dollars with shipping and tax.",
+   "heard": "The F Theta lens is a used Linos 254 millimeter focal length for 1064 nanometers, bought for  about $555 with shipping and tax."
+  },
+  {
+   "chapter": 1,
+   "ratio": 0.984,
+   "meant": "Order the 80/20 lengths cut only: end taps put the whole order on a slower schedule, five working days on every state, for $46 and an hour of tapping.",
+   "spoken_as": "Order the 80 slash 20 lengths cut only: end taps put the whole order on a slower schedule, five working days on every state, for 46 dollars and an hour of tapping.",
+   "heard": "Order the 80 slash 20 lengths cut only.  End taps put the whole order on a slower schedule,  five working days on every state,  for $46 and an hour of tapping."
+  },
+  {
+   "chapter": 0,
+   "ratio": 1.0,
+   "meant": "Steps that version 2.1 changed or added carry a blue marker at the top right, next to any amber one.",
+   "spoken_as": "Steps that version 2.1 changed or added carry a blue marker at the top right, next to any amber one.",
+   "heard": "Steps that version 2.1, changed or added, carry a blue marker at the top right, next to any  amber one."
+  },
+  {
+   "chapter": 0,
+   "ratio": 1.0,
+   "meant": "Two studies changed what happens when parts arrive and what reviewers should doubt.",
+   "spoken_as": "Two studies changed what happens when parts arrive and what reviewers should doubt.",
+   "heard": "Two studies changed what happens when parts arrive and what reviewers should doubt."
+  },
+  {
+   "chapter": 0,
+   "ratio": 1.0,
+   "meant": "The Raspberry Pi drives it.",
+   "spoken_as": "The Raspberry Pi drives it.",
+   "heard": "The Raspberry Pi drives it."
+  },
+  {
+   "chapter": 0,
+   "ratio": 1.0,
+   "meant": "One reads every critical seller's return terms and schedules a test of each part inside its return window.",
+   "spoken_as": "One reads every critical seller's return terms and schedules a test of each part inside its return window.",
+   "heard": "One reads every critical seller's return terms and schedules, a test of each part, inside  its return window."
+  },
+  {
+   "chapter": 0,
+   "ratio": 1.0,
+   "meant": "To review only what changed, skip to those.",
+   "spoken_as": "To review only what changed, skip to those.",
+   "heard": "To review only what changed, skip to those."
+  },
+  {
+   "chapter": 0,
+   "ratio": 1.0,
+   "meant": "Made parts are shown from their programs, drawings and models, and the motion comes from the assembly model.",
+   "spoken_as": "Made parts are shown from their programs, drawings and models, and the motion comes from the assembly model.",
+   "heard": "Made parts are shown from their programs, drawings and models, and the motion comes from the assembly  model."
+  },
+  {
+   "chapter": 0,
+   "ratio": 1.0,
+   "meant": "This is version 2.1: the design as it stood on December 18, brought up to date with the orders placed that day and the review of December 19.",
+   "spoken_as": "This is version 2.1: the design as it stood on December 18, brought up to date with the orders placed that day and the review of December 19.",
+   "heard": "This is version 2.1.  The design as it stood on December 18 brought up to date with the orders placed that day  and the review of December 19."
+  },
+  {
+   "chapter": 0,
+   "ratio": 1.0,
+   "meant": "The other audits every load-bearing number in the design and ranks the risks.",
+   "spoken_as": "The other audits every load-bearing number in the design and ranks the risks.",
+   "heard": "The other audits every load bearing number in the design and ranks the risks."
+  },
+  {
+   "chapter": 0,
+   "ratio": 1.0,
+   "meant": "Every order, every made part, every screw, cable, check and service task appears in the order a person would do it.",
+   "spoken_as": "Every order, every made part, every screw, cable, check and service task appears in the order a person would do it.",
+   "heard": "Every order, every made part, every screw, cable, check and service task appears in the order a person would do it."
+  },
+  {
+   "chapter": 0,
+   "ratio": 1.0,
+   "meant": "Five boards were bought on December 18.",
+   "spoken_as": "Five boards were bought on December 18.",
+   "heard": "Five boards were bought on December 18."
+  },
+  {
+   "chapter": 0,
+   "ratio": 1.0,
+   "meant": "Nothing in this video has been built yet.",
+   "spoken_as": "Nothing in this video has been built yet.",
+   "heard": "Nothing in this video has been built yet."
+  },
+  {
+   "chapter": 0,
+   "ratio": 1.0,
+   "meant": "The narration is a synthetic voice.",
+   "spoken_as": "The narration is a synthetic voice.",
+   "heard": "The narration is a synthetic voice."
+  },
+  {
+   "chapter": 0,
+   "ratio": 1.0,
+   "meant": "The assembly order holds up.",
+   "spoken_as": "The assembly order holds up.",
+   "heard": "The assembly order holds up."
+  },
+  {
+   "chapter": 0,
+   "ratio": 1.0,
+   "meant": "It is cooled by a stand-alone chiller on its own 120 volt circuit, in place of a loop on the building's chilled water.",
+   "spoken_as": "It is cooled by a stand-alone chiller on its own 120 volt circuit, in place of a loop on the building's chilled water.",
+   "heard": "It is cooled by a stand-alone chiller on its own 120 volt circuit, in place of a loop  on the building's chilled water."
+  },
+  {
+   "chapter": 0,
+   "ratio": 1.0,
+   "meant": "These nine things changed, and every beat they touch carries a blue marker.",
+   "spoken_as": "These nine things changed, and every beat they touch carries a blue marker.",
+   "heard": "These nine things changed, and every beat they touch carries a blue marker."
+  },
+  {
+   "chapter": 0,
+   "ratio": 1.0,
+   "meant": "Which chiller is still open.",
+   "spoken_as": "Which chiller is still open.",
+   "heard": "Which chiller is still open?"
+  },
+  {
+   "chapter": 1,
+   "ratio": 1.0,
+   "meant": "Custom boards can't go back; a fault is a complaint with photos within three months.",
+   "spoken_as": "Custom boards can't go back; a fault is a complaint with photos within three months.",
+   "heard": "Custom boards can't go back.  A fault is a complaint with photos within three months."
+  },
+  {
+   "chapter": 1,
+   "ratio": 1.0,
+   "meant": "The laser reaches full power January 25, two to five days before its window closes.",
+   "spoken_as": "The laser reaches full power January 25, two to five days before its window closes.",
+   "heard": "The laser reaches full power January 25, two to five days before its window closes."
+  },
+  {
+   "chapter": 1,
+   "ratio": 1.0,
+   "meant": "Then, once the board passes its January 12 gate, a bench lash-up drives the head, done by Friday, January 15.",
+   "spoken_as": "Then, once the board passes its January 12 gate, a bench lash-up drives the head, done by Friday, January 15.",
+   "heard": "Then once the board passes its January 12 gate, a bench lash-up drives the head, done by Friday,  January 15."
+  },
+  {
+   "chapter": 1,
+   "ratio": 1.0,
+   "meant": "Three changes cost nothing and set the date.",
+   "spoken_as": "Three changes cost nothing and set the date.",
+   "heard": "Three changes cost nothing and set the date."
+  },
+  {
+   "chapter": 1,
+   "ratio": 1.0,
+   "meant": "The white tick is the day each is first needed.",
+   "spoken_as": "The white tick is the day each is first needed.",
+   "heard": "The white tick is the day each is first needed."
+  },
+  {
+   "chapter": 1,
+   "ratio": 1.0,
+   "meant": "First, the used one-offs.",
+   "spoken_as": "First, the used one-offs.",
+   "heard": "First, the used one-offs."
+  },
+  {
+   "chapter": 1,
+   "ratio": 1.0,
+   "meant": "Send these, so the answers are in writing.",
+   "spoken_as": "Send these, so the answers are in writing.",
+   "heard": "Send these so the answers are in writing."
+  },
+  {
+   "chapter": 1,
+   "ratio": 1.0,
+   "meant": "The three pairs of laser safety glasses and the bed's optic mounts.",
+   "spoken_as": "The three pairs of laser safety glasses and the bed's optic mounts.",
+   "heard": "the three pairs of laser safety glasses and the bed's optic mounts."
+  },
+  {
+   "chapter": 1,
+   "ratio": 1.0,
+   "meant": "The order is now cut to fit the cap.",
+   "spoken_as": "The order is now cut to fit the cap.",
+   "heard": "The order is now cut to fit the cap."
+  },
+  {
+   "chapter": 1,
+   "ratio": 1.0,
+   "meant": "Accept it by January 8, January 13 at the latest, and open any return by January 22.",
+   "spoken_as": "Accept it by January 8, January 13 at the latest, and open any return by January 22.",
+   "heard": "Accept it by January 8, January 13 at the latest, and open any return by January 22."
+  },
+  {
+   "chapter": 1,
+   "ratio": 1.0,
+   "meant": "The review found it doesn't.",
+   "spoken_as": "The review found it doesn't.",
+   "heard": "The review found it doesn't."
+  },
+  {
+   "chapter": 1,
+   "ratio": 1.0,
+   "meant": "Josh takes January 5.",
+   "spoken_as": "Josh takes January 5.",
+   "heard": "Josh takes January 5."
+  },
+  {
+   "chapter": 1,
+   "ratio": 1.0,
+   "meant": "A used card then takes about a week.",
+   "spoken_as": "A used card then takes about a week.",
+   "heard": "A used card then takes about a week."
+  },
+  {
+   "chapter": 1,
+   "ratio": 1.0,
+   "meant": "The carrier collects the import fee before or at delivery, so whoever receives needs a way to pay.",
+   "spoken_as": "The carrier collects the import fee before or at delivery, so whoever receives needs a way to pay.",
+   "heard": "The carrier collects the import fee before or at delivery, so whoever receives needs a  way to pay."
+  },
+  {
+   "chapter": 1,
+   "ratio": 1.0,
+   "meant": "None of it was bought on December 18: its parts are on the January 4 list.",
+   "spoken_as": "None of it was bought on December 18: its parts are on the January 4 list.",
+   "heard": "None of it was bought on December 18.  Its parts are on the January 4 list."
+  },
+  {
+   "chapter": 1,
+   "ratio": 1.0,
+   "meant": "Order by January 6.",
+   "spoken_as": "Order by January 6.",
+   "heard": "Order by January 6."
+  },
+  {
+   "chapter": 1,
+   "ratio": 1.0,
+   "meant": "A purchase order isn't placed until mid-January.",
+   "spoken_as": "A purchase order isn't placed until mid-January.",
+   "heard": "A purchase order isn't placed until mid-January."
+  },
+  {
+   "chapter": 1,
+   "ratio": 1.0,
+   "meant": "Several open items each cost more than what is left.",
+   "spoken_as": "Several open items each cost more than what is left.",
+   "heard": "Several open items each cost more than what is left."
+  },
+  {
+   "chapter": 1,
+   "ratio": 1.0,
+   "meant": "The best case is about a week sooner and the high case about a week later.",
+   "spoken_as": "The best case is about a week sooner and the high case about a week later.",
+   "heard": "The best case is about a week sooner and the high case about a week later."
+  },
+  {
+   "chapter": 1,
+   "ratio": 1.0,
+   "meant": "Get the January 4 list approved by December 23: one day.",
+   "spoken_as": "Get the January 4 list approved by December 23: one day.",
+   "heard": "Get the January 4 list approved by December 23.  One day."
+  },
+  {
+   "chapter": 1,
+   "ratio": 1.0,
+   "meant": "The aluminum extrusion for the bench frame, the scan-head frame and the fiber mast, cut to length, with brackets and T-nuts.",
+   "spoken_as": "The aluminum extrusion for the bench frame, the scan-head frame and the fiber mast, cut to length, with brackets and T-nuts.",
+   "heard": "The aluminum extrusion for the bench frame, the scan head frame and the fiber mast cut  to length with brackets and t-nuts."
+  },
+  {
+   "chapter": 1,
+   "ratio": 1.0,
+   "meant": "The laser's check-in is outside only.",
+   "spoken_as": "The laser's check-in is outside only.",
+   "heard": "The laser's check-in is outside only."
+  },
+  {
+   "chapter": 1,
+   "ratio": 1.0,
+   "meant": "A lot changed since the first version of this video.",
+   "spoken_as": "A lot changed since the first version of this video.",
+   "heard": "A lot changed since the first version of this video."
+  },
+  {
+   "chapter": 1,
+   "ratio": 1.0,
+   "meant": "On the card, the same part comes a day sooner.",
+   "spoken_as": "On the card, the same part comes a day sooner.",
+   "heard": "On the card, the same part comes a day sooner."
+  },
+  {
+   "chapter": 1,
+   "ratio": 1.0,
+   "meant": "The head gets its power check the day it lands and its bench lash-up by January 15.",
+   "spoken_as": "The head gets its power check the day it lands and its bench lash-up by January 15.",
+   "heard": "The head gets its power, check the day it lands, and its bench lash-up by January 15."
+  },
+  {
+   "chapter": 1,
+   "ratio": 1.0,
+   "meant": "For reviewers, here is where the sources disagree.",
+   "spoken_as": "For reviewers, here is where the sources disagree.",
+   "heard": "For reviewers, here is where the sources disagree."
+  },
+  {
+   "chapter": 1,
+   "ratio": 1.0,
+   "meant": "It lands December 23 to 30, and the review reads it on room air the day it lands.",
+   "spoken_as": "It lands December 23 to 30, and the review reads it on room air the day it lands.",
+   "heard": "It lands December 23 to 30, and the review reads it on room air the day it lands."
+  },
+  {
+   "chapter": 1,
+   "ratio": 1.0,
+   "meant": "Most of the control cabinet: the enclosure, DIN rail, terminal blocks, breakers, supplies and the temperature controllers.",
+   "spoken_as": "Most of the control cabinet: the enclosure, din rail, terminal blocks, breakers, supplies and the temperature controllers.",
+   "heard": "Most of the control cabinet, the enclosure, din rail, terminal blocks, breakers, supplies  and the temperature controllers."
+  },
+  {
+   "chapter": 1,
+   "ratio": 1.0,
+   "meant": "The rest is on the January 4 list.",
+   "spoken_as": "The rest is on the January 4 list.",
+   "heard": "The rest is on the January 4 list."
+  },
+  {
+   "chapter": 1,
+   "ratio": 1.0,
+   "meant": "The review's own changes use most of that.",
+   "spoken_as": "The review's own changes use most of that.",
+   "heard": "The review's own changes, use most of that."
+  },
+  {
+   "chapter": 1,
+   "ratio": 1.0,
+   "meant": "The chiller and the window aren't ordered, and Facilities' 208 volt circuit has no date.",
+   "spoken_as": "The chiller and the window aren't ordered, and Facilities' 208 volt circuit has no date.",
+   "heard": "The chiller and the window aren't ordered, and Facilities 208 volt circuit has no date."
+  },
+  {
+   "chapter": 1,
+   "ratio": 1.0,
+   "meant": "Check them on Monday, December 21.",
+   "spoken_as": "Check them on Monday, December 21.",
+   "heard": "Check them on Monday, December 21."
+  },
+  {
+   "chapter": 1,
+   "ratio": 1.0,
+   "meant": "Neither is bought.",
+   "spoken_as": "Neither is bought.",
+   "heard": "Neither is bought."
+  },
+  {
+   "chapter": 1,
+   "ratio": 1.0,
+   "meant": "Through ME Orders, a part with a two to four day lead is in hand December 22 to 28.",
+   "spoken_as": "Through M E Orders, a part with a two to four day lead is in hand December 22 to 28.",
+   "heard": "Through M E orders, a part with a two to four day lead is in hand December 22 to 28."
+  },
+  {
+   "chapter": 1,
+   "ratio": 1.0,
+   "meant": "And nobody has added up the budget with every open pull request merged.",
+   "spoken_as": "And nobody has added up the budget with every open pull request merged.",
+   "heard": "and nobody has added up the budget with every open pull request merged."
+  },
+  {
+   "chapter": 1,
+   "ratio": 1.0,
+   "meant": "The chiller isn't bought.",
+   "spoken_as": "The chiller isn't bought.",
+   "heard": "The chiller isn't bought."
+  },
+  {
+   "chapter": 1,
+   "ratio": 1.0,
+   "meant": "It says the box is inert before the laser fires.",
+   "spoken_as": "It says the box is inert before the laser fires.",
+   "heard": "It says the box is inert before the laser fires."
+  },
+  {
+   "chapter": 1,
+   "ratio": 1.0,
+   "meant": "The lens is checked the day it lands, after it warms up: the label, the thread, and both faces under a grazing flashlight.",
+   "spoken_as": "The lens is checked the day it lands, after it warms up: the label, the thread, and both faces under a grazing flashlight.",
+   "heard": "The lens is checked the day it lands after it warms up.  The label, the thread, and both faces under a grazing flashlight."
+  },
+  {
+   "chapter": 1,
+   "ratio": 1.0,
+   "meant": "A beat that uses one says so in its header.",
+   "spoken_as": "A beat that uses one says so in its header.",
+   "heard": "A beat that uses one says so in its header."
+  },
+  {
+   "chapter": 1,
+   "ratio": 1.0,
+   "meant": "The base is the fast-track branch as it stood on December 18.",
+   "spoken_as": "The base is the fast-track branch as it stood on December 18.",
+   "heard": "The base is the Fast Track branch as it stood on December 18."
+  },
+  {
+   "chapter": 1,
+   "ratio": 1.0,
+   "meant": "The review found three chiller risks.",
+   "spoken_as": "The review found three chiller risks.",
+   "heard": "The review found three chiller risks."
+  },
+  {
+   "chapter": 1,
+   "ratio": 1.0,
+   "meant": "Here is the schedule now.",
+   "spoken_as": "Here is the schedule now.",
+   "heard": "Here is the schedule now."
+  },
+  {
+   "chapter": 1,
+   "ratio": 1.0,
+   "meant": "Only the scan controller board can drive the head now.",
+   "spoken_as": "Only the scan controller board can drive the head now.",
+   "heard": "Only the scan controller board can drive the head now."
+  },
+  {
+   "chapter": 1,
+   "ratio": 1.0,
+   "meant": "Whether 350 E B takes in parcels on December 21 to 23 and 28 to 30 is still a question for the office: Audrey asks on Monday, December 21.",
+   "spoken_as": "Whether 350 E B takes in parcels on December 21 to 23 and 28 to 30 is still a question for the office: Audrey asks on Monday, December 21.",
+   "heard": "Whether 350 E.B. takes in parcels on December 21 to 23 and 28 to 30 is still a question for  the office.  Audrey asks on Monday, December 21."
+  },
+  {
+   "chapter": 1,
+   "ratio": 1.0,
+   "meant": "The review re-ran the critical path from the January 4 list.",
+   "spoken_as": "The review re-ran the critical path from the January 4 list.",
+   "heard": "The review re-ran the critical path from the January 4 list."
+  },
+  {
+   "chapter": 1,
+   "ratio": 1.0,
+   "meant": "Then, only after the laser safety officer's sign-off, fire it into the dump.",
+   "spoken_as": "Then, only after the laser safety officer's sign-off, fire it into the dump.",
+   "heard": "Then, only after the Laser Safety Officer's sign off, fire it into the dump."
+  },
+  {
+   "chapter": 1,
+   "ratio": 1.0,
+   "meant": "The totals differ by branch and by date.",
+   "spoken_as": "The totals differ by branch and by date.",
+   "heard": "The totals differ by branch and by date."
+  },
+  {
+   "chapter": 1,
+   "ratio": 1.0,
+   "meant": "So photograph the box before opening it, then both sides of each board.",
+   "spoken_as": "So photograph the box before opening it, then both sides of each board.",
+   "heard": "So photograph the box before opening it, then both sides of each board."
+  },
+  {
+   "chapter": 1,
+   "ratio": 1.0,
+   "meant": "Pay it the day it comes, or the parcel goes back.",
+   "spoken_as": "Pay it the day it comes, or the parcel goes back.",
+   "heard": "Pay it the day it comes, or the parcel goes back."
+  },
+  {
+   "chapter": 1,
+   "ratio": 1.0,
+   "meant": "It is needed by about January 22.",
+   "spoken_as": "It is needed by about January 22.",
+   "heard": "It is needed by about January 22."
+  },
+  {
+   "chapter": 1,
+   "ratio": 1.0,
+   "meant": "That approval didn't happen as planned: twelve orders were bought on December 18, and the rest wait for the January 4 list.",
+   "spoken_as": "That approval didn't happen as planned: twelve orders were bought on December 18, and the rest wait for the January 4 list.",
+   "heard": "That approval didn't happen as planned.  Twelve orders were bought on December 18, and the rest wait for the January 4 list."
+  },
+  {
+   "chapter": 1,
+   "ratio": 1.0,
+   "meant": "Stock, gas fittings, valves, the HEPA housing and small hardware, read live on December 17.",
+   "spoken_as": "Stock, gas fittings, valves, the hepa housing and small hardware, read live on December 17.",
+   "heard": "Stock, gas fittings, valves, the HEPA housing and small hardware.  Read live on December 17."
+  },
+  {
+   "chapter": 1,
+   "ratio": 1.0,
+   "meant": "The window isn't ordered yet; when it comes it stays in its box until its seat is ready, so it can still go back.",
+   "spoken_as": "The window isn't ordered yet; when it comes it stays in its box until its seat is ready, so it can still go back.",
+   "heard": "The window isn't ordered yet.  When it comes, it stays in its box until its seat is ready, so it can still go back."
+  },
+  {
+   "chapter": 1,
+   "ratio": 1.0,
+   "meant": "Over the break, the ME office places orders on December 17 and 18, then not again until January 4.",
+   "spoken_as": "Over the break, the ME office places orders on December 17 and 18, then not again until January 4.",
+   "heard": "Over the break, the Me office places orders on December 17 and 18, then not again until  January 4."
+  },
+  {
+   "chapter": 1,
+   "ratio": 1.0,
+   "meant": "And the chiller must draw 10.2 amps or less on circuit C.",
+   "spoken_as": "And the chiller must draw 10.2 amps or less on circuit C.",
+   "heard": "and the chiller must draw 10.2 amps or less on circuit C."
+  },
+  {
+   "chapter": 1,
+   "ratio": 1.0,
+   "meant": "Two people and a hand truck.",
+   "spoken_as": "Two people and a hand truck.",
+   "heard": "Two people and a hand truck."
+  },
+  {
+   "chapter": 1,
+   "ratio": 1.0,
+   "meant": "Approve it in ME Orders by Wednesday, December 23, so the office places it January 4.",
+   "spoken_as": "Approve it in M E Orders by Wednesday, December 23, so the office places it January 4.",
+   "heard": "Approve it in M E orders by Wednesday, December 23.  So the office places it January 4."
+  },
+  {
+   "chapter": 1,
+   "ratio": 1.0,
+   "meant": "No water and no power until the laser safety officer registers it.",
+   "spoken_as": "No water and no power until the laser safety officer registers it.",
+   "heard": "No water and no power until the Laser Safety Officer registers it."
+  },
+  {
+   "chapter": 1,
+   "ratio": 1.0,
+   "meant": "Here is the lag worked out for six typical rows, all approved on Thursday, December 17.",
+   "spoken_as": "Here is the lag worked out for six typical rows, all approved on Thursday, December 17.",
+   "heard": "Here is the lag worked out for six typical rows.  All approved on Thursday, December 17."
+  },
+  {
+   "chapter": 1,
+   "ratio": 1.0,
+   "meant": "Let it warm up overnight before opening it, so water doesn't condense on the fiber's end, and ask OCO whether its water circuit was drained before it shipped.",
+   "spoken_as": "Let it warm up overnight before opening it, so water doesn't condense on the fiber's end, and ask O C O whether its water circuit was drained before it shipped.",
+   "heard": "Let it warm up overnight before opening it so water doesn't condense on the fiber's end  and ask O.C.O. whether its water circuit was drained before it shipped."
+  },
+  {
+   "chapter": 1,
+   "ratio": 1.0,
+   "meant": "The review found the bracketed dates too kind: a carrier doesn't hold a missed parcel until January 4.",
+   "spoken_as": "The review found the bracketed dates too kind: a carrier doesn't hold a missed parcel until January 4.",
+   "heard": "The review found the bracketed dates too kind.  A carrier doesn't hold a missed parcel until January 4."
+  },
+  {
+   "chapter": 1,
+   "ratio": 1.0,
+   "meant": "The January 4 list now gives them a route: ME Orders.",
+   "spoken_as": "The January 4 list now gives them a route: M E Orders.",
+   "heard": "The January 4 list now gives them a route.  M.E. orders."
+  },
+  {
+   "chapter": 1,
+   "ratio": 1.0,
+   "meant": "Those lines now go on the January 4 list, placed about January 5.",
+   "spoken_as": "Those lines now go on the January 4 list, placed about January 5.",
+   "heard": "Those lines now go on the January 4 list, placed about January 5."
+  },
+  {
+   "chapter": 1,
+   "ratio": 1.0,
+   "meant": "This section shows what was bought, when it lands, and what the cap looks like now.",
+   "spoken_as": "This section shows what was bought, when it lands, and what the cap looks like now.",
+   "heard": "This section shows what was bought when it lands and what the cap looks like now."
+  },
+  {
+   "chapter": 1,
+   "ratio": 1.0,
+   "meant": "Stainless tube fittings for the gas line and the exhaust.",
+   "spoken_as": "Stainless tube fittings for the gas line and the exhaust.",
+   "heard": "Stainless tube fittings for the gas line and the exhaust."
+  },
+  {
+   "chapter": 1,
+   "ratio": 1.0,
+   "meant": "It lands December 22 to 28, and its window closes January 21 to 27.",
+   "spoken_as": "It lands December 22 to 28, and its window closes January 21 to 27.",
+   "heard": "It lands December 22 to 28, and its window closes January 21 to 27."
+  },
+  {
+   "chapter": 1,
+   "ratio": 1.0,
+   "meant": "Four December 18 orders aren't confirmed.",
+   "spoken_as": "Four December 18 orders aren't confirmed.",
+   "heard": "Four December 18 orders aren't confirmed."
+  },
+  {
+   "chapter": 1,
+   "ratio": 1.0,
+   "meant": "A failed vacuum check alone would put the plan far over.",
+   "spoken_as": "A failed vacuum check alone would put the plan far over.",
+   "heard": "A failed vacuum check-alone would put the plan far over."
+  },
+  {
+   "chapter": 1,
+   "ratio": 1.0,
+   "meant": "Accept the stage by January 8, January 13 at the latest, and open any return by January 22.",
+   "spoken_as": "Accept the stage by January 8, January 13 at the latest, and open any return by January 22.",
+   "heard": "Accept the stage by January 8, January 13 at the latest, and open any return by January 22."
+  },
+  {
+   "chapter": 1,
+   "ratio": 1.0,
+   "meant": "Two good boards pass.",
+   "spoken_as": "Two good boards pass.",
+   "heard": "Two good boards pass."
+  },
+  {
+   "chapter": 1,
+   "ratio": 1.0,
+   "meant": "The banjos and the crowfoot are gone.",
+   "spoken_as": "The banjos and the crowfoot are gone.",
+   "heard": "The banjos and the crowfoot are gone."
+  },
+  {
+   "chapter": 1,
+   "ratio": 1.0,
+   "meant": "Each row is a used part: when it lands, when its window closes, and its first powered test in the review's middle case.",
+   "spoken_as": "Each row is a used part: when it lands, when its window closes, and its first powered test in the review's middle case.",
+   "heard": "Each row is a used part.  When it lands, when its window closes, and its first powered test in the review's middle  case."
+  },
+  {
+   "chapter": 1,
+   "ratio": 1.0,
+   "meant": "Unbox it with no power, and check the pins with a meter.",
+   "spoken_as": "Unbox it with no power, and check the pins with a meter.",
+   "heard": "Unbox it with no power and check the pins with a meter."
+  },
+  {
+   "chapter": 1,
+   "ratio": 1.0,
+   "meant": "The stage is accepted by January 8.",
+   "spoken_as": "The stage is accepted by January 8.",
+   "heard": "The stage is accepted by January 8."
+  },
+  {
+   "chapter": 1,
+   "ratio": 1.0,
+   "meant": "The scan controller boards can't go back.",
+   "spoken_as": "The scan controller boards can't go back.",
+   "heard": "The scan controller boards can't go back."
+  },
+  {
+   "chapter": 1,
+   "ratio": 1.0,
+   "meant": "Final sale to end users.",
+   "spoken_as": "Final sale to end users.",
+   "heard": "Final sale to end users."
+  },
+  {
+   "chapter": 1,
+   "ratio": 1.0,
+   "meant": "The day it lands: photos, the mirrors by flashlight, the connector pins, and its plus and minus 15 volts from a bench supply limited to half an amp.",
+   "spoken_as": "The day it lands: photos, the mirrors by flashlight, the connector pins, and its plus and minus 15 volts from a bench supply limited to half an amp.",
+   "heard": "The day it lands.  Photos, the mirrors by flashlight, the connector pins,  and its plus and minus 15 volts from a bench supply  limited to half an amp."
+  },
+  {
+   "chapter": 1,
+   "ratio": 1.0,
+   "meant": "The rest of the order wasn't placed on December 17 as the plan had it.",
+   "spoken_as": "The rest of the order wasn't placed on December 17 as the plan had it.",
+   "heard": "The rest of the order wasn't placed on December 17 as the plan had it."
+  },
+  {
+   "chapter": 1,
+   "ratio": 1.0,
+   "meant": "So read the Nilfisk's nameplate, and get Nilfisk's written approval for the alloy, before ordering.",
+   "spoken_as": "So read the Nilfisk's nameplate, and get Nilfisk's written approval for the alloy, before ordering.",
+   "heard": "So read the Nilfisk's nameplate and get Nilfisk's written approval for the alloy before ordering."
+  },
+  {
+   "chapter": 1,
+   "ratio": 1.0,
+   "meant": "Most of this chapter also rests on open pull requests, each pinned to the commit read here.",
+   "spoken_as": "Most of this chapter also rests on open pull requests, each pinned to the commit read here.",
+   "heard": "Most of this chapter also rests on open pull requests, each pinned to the commit read here."
+  },
+  {
+   "chapter": 1,
+   "ratio": 1.0,
+   "meant": "Zometry: two orders went in on December 18.",
+   "spoken_as": "Zometry: two orders went in on December 18.",
+   "heard": "Zometry, two orders went in on December 18."
+  },
+  {
+   "chapter": 1,
+   "ratio": 1.0,
+   "meant": "Flame-resistant lab coats and grounding wires.",
+   "spoken_as": "Flame-resistant lab coats and grounding wires.",
+   "heard": "flame-resistant lab coats and grounding wires."
+  },
+  {
+   "chapter": 1,
+   "ratio": 1.0,
+   "meant": "The office hasn't said whether it takes in parcels over the break.",
+   "spoken_as": "The office hasn't said whether it takes in parcels over the break.",
+   "heard": "The office hasn't said whether it takes in parcels over the break."
+  },
+  {
+   "chapter": 1,
+   "ratio": 1.0,
+   "meant": "The approvals still sit outside the team's control.",
+   "spoken_as": "The approvals still sit outside the team's control.",
+   "heard": "The approvals still sit outside the team's control."
+  },
+  {
+   "chapter": 1,
+   "ratio": 1.0,
+   "meant": "Some things no file says yet.",
+   "spoken_as": "Some things no file says yet.",
+   "heard": "Some things no file says yet."
+  },
+  {
+   "chapter": 1,
+   "ratio": 1.0,
+   "meant": "The laser was going to be the one freight order.",
+   "spoken_as": "The laser was going to be the one freight order.",
+   "heard": "The laser was going to be the one freight order."
+  },
+  {
+   "chapter": 1,
+   "ratio": 1.0,
+   "meant": "The interlock station's operators: the E-stop, the key switch, RESET and the emission lamp.",
+   "spoken_as": "The interlock station's operators: the E stop, the key switch, RESET and the emission lamp.",
+   "heard": "The interlock station's operators.  The E-Stop, the key switch, reset, and the emission lamp."
+  },
+  {
+   "chapter": 1,
+   "ratio": 1.0,
+   "meant": "Laser-cut and bent sheet pieces, the two machined frame pieces, and the hoppers.",
+   "spoken_as": "Laser-cut and bent sheet pieces, the two machined frame pieces, and the hoppers.",
+   "heard": "Laser cut and bent sheet pieces, the two machined frame pieces, and the hoppers."
+  },
+  {
+   "chapter": 1,
+   "ratio": 1.0,
+   "meant": "The break plan gives receiving to Audrey: a receiving checklist from home on December 19 and 20, the room set up on the 21st, then receiving on December 21 to 23, 28 to 30 and January 4.",
+   "spoken_as": "The break plan gives receiving to Audrey: a receiving checklist from home on December 19 and 20, the room set up on the 21st, then receiving on December 21 to 23, 28 to 30 and January 4.",
+   "heard": "The break plan gives receiving to Audrey.  A receiving checklist from home on December 19 and 20,  the room set up on the 21st,  then receiving on December 21 to 23, 28 to 30,  and January 4."
+  },
+  {
+   "chapter": 1,
+   "ratio": 1.0,
+   "meant": "In the middle case that is January 25, and its window closes January 27 to 30.",
+   "spoken_as": "In the middle case that is January 25, and its window closes January 27 to 30.",
+   "heard": "In the middle case, that is January 25, and its window closes January 27 to 30."
+  },
+  {
+   "chapter": 1,
+   "ratio": 1.0,
+   "meant": "The vacuum alone breaks the cap.",
+   "spoken_as": "The vacuum alone breaks the cap.",
+   "heard": "The vacuum alone breaks the cap."
+  },
+  {
+   "chapter": 1,
+   "ratio": 1.0,
+   "meant": "The two open pull requests differ on the analyzer's air test.",
+   "spoken_as": "The two open pull requests differ on the analyzer's air test.",
+   "heard": "The two open pull requests differ on the analyzer's air test."
+  },
+  {
+   "chapter": 1,
+   "ratio": 1.0,
+   "meant": "It lands December 22 to 26.",
+   "spoken_as": "It lands December 22 to 26.",
+   "heard": "It lands December 22 to 26."
+  },
+  {
+   "chapter": 1,
+   "ratio": 1.0,
+   "meant": "Compression fittings for the gas panel.",
+   "spoken_as": "Compression fittings for the gas panel.",
+   "heard": "Compression fittings for the gas panel."
+  },
+  {
+   "chapter": 1,
+   "ratio": 1.0,
+   "meant": "Version 2.1 adds what was bought on December 18 and what the December 19 review changed.",
+   "spoken_as": "Version 2.1 adds what was bought on December 18 and what the December 19 review changed.",
+   "heard": "Version 2.1 adds what was bought on December 18 and what the December 19 review changed."
+  },
+  {
+   "chapter": 1,
+   "ratio": 1.0,
+   "meant": "Fasteners the other vendors don't stock.",
+   "spoken_as": "Fasteners the other vendors don't stock.",
+   "heard": "Fasteners the other vendors don't stock."
+  },
+  {
+   "chapter": 1,
+   "ratio": 1.0,
+   "meant": "And the receiving draft still sends the laser to the freight dock, where it can't go now.",
+   "spoken_as": "And the receiving draft still sends the laser to the freight dock, where it can't go now.",
+   "heard": "and the receiving draft still sends the laser to the freight dock, where it can't go now."
+  },
+  {
+   "chapter": 1,
+   "ratio": 1.0,
+   "meant": "The assumptions audit ranks the thin headroom among its top risks.",
+   "spoken_as": "The assumptions audit ranks the thin headroom among its top risks.",
+   "heard": "The assumptions audit ranks the thin headroom among its top risks."
+  },
+  {
+   "chapter": 1,
+   "ratio": 1.0,
+   "meant": "The loose screws, nuts and washers, counted from the model with spares.",
+   "spoken_as": "The loose screws, nuts and washers, counted from the model with spares.",
+   "heard": "The loose screws, nuts and washers counted from the model with spares."
+  },
+  {
+   "chapter": 7,
+   "ratio": 1.0,
+   "meant": "Then the scan controller runs it: the hatch at 255 watts and 1.25 meters a second, a contour at 150 watts.",
+   "spoken_as": "Then the scan controller runs it: the hatch at 255 watts and 1.25 meters a second, a contour at 150 watts.",
+   "heard": "Then the scan controller runs it.  The hatch at 255 watts and 1.25 meters a second.  A contour at 150 watts."
+  },
+  {
+   "chapter": 7,
+   "ratio": 1.0,
+   "meant": "The key stays off for now.",
+   "spoken_as": "The key stays off for now.",
+   "heard": "The key stays off for now."
+  },
+  {
+   "chapter": 7,
+   "ratio": 1.0,
+   "meant": "The chiller runs before the laser is switched on.",
+   "spoken_as": "The chiller runs before the laser is switched on.",
+   "heard": "The chiller runs before the laser is switched on."
+  },
+  {
+   "chapter": 7,
+   "ratio": 1.0,
+   "meant": "A person swaps them by hand, and each one names itself to the machine.",
+   "spoken_as": "A person swaps them by hand, and each one names itself to the machine.",
+   "heard": "A person swaps them by hand, and each one names itself to the machine."
+  },
+  {
+   "chapter": 8,
+   "ratio": 1.0,
+   "meant": "Under 200 V at the supply, ask the maker before running at full power.",
+   "spoken_as": "Under 200 volts at the supply, ask the maker before running at full power.",
+   "heard": "Under 200 volts at the supply, ask the maker before running at full power."
+  },
+  {
+   "chapter": 8,
+   "ratio": 1.0,
+   "meant": "A failed chiller has no spare.",
+   "spoken_as": "A failed chiller has no spare.",
+   "heard": "A failed chiller has no spare."
+  },
+  {
+   "chapter": 8,
+   "ratio": 1.0,
+   "meant": "Several pieces still don't exist.",
+   "spoken_as": "Several pieces still don't exist.",
+   "heard": "Several pieces still don't exist."
+  },
+  {
+   "chapter": 8,
+   "ratio": 1.0,
+   "meant": "Read its hours over the serial port, and measure the power into the dump at three settings: low power with clean optics means the source.",
+   "spoken_as": "Read its hours over the serial port, and measure the power into the dump at three settings: low power with clean optics means the source.",
+   "heard": "Read its hours over the serial port and measure the power into the dump at three settings.  Low power with clean optics means the source."
+  },
+  {
+   "chapter": 8,
+   "ratio": 1.0,
+   "meant": "The used laser takes 1.5 to 3.5 bar at its inlet.",
+   "spoken_as": "The used laser takes 1.5 to 3.5 bar at its inlet.",
+   "heard": "The used laser takes 1.5 to 3.5 bar at its inlet."
+  },
+  {
+   "chapter": 8,
+   "ratio": 1.0,
+   "meant": "Its alarm is in series with the flow switch on the laser's line, so any alarm stops the laser, and the booster runs only while the chiller's alarm contact is closed.",
+   "spoken_as": "Its alarm is in series with the flow switch on the laser's line, so any alarm stops the laser, and the booster runs only while the chiller's alarm contact is closed.",
+   "heard": "Its alarm is in series with the flow switch on the laser's line, so any alarm stops the  laser, and the booster runs only while the chiller's alarm contact is closed."
+  },
+  {
+   "chapter": 8,
+   "ratio": 1.0,
+   "meant": "Neither was bought on December 18.",
+   "spoken_as": "Neither was bought on December 18.",
+   "heard": "Neither was bought on December 18."
+  },
+  {
+   "chapter": 8,
+   "ratio": 1.0,
+   "meant": "Some are written but not bought under the cap: the camera, the contact inputs, the gauges, the spares.",
+   "spoken_as": "Some are written but not bought under the cap: the camera, the contact inputs, the gauges, the spares.",
+   "heard": "Some are written but not bought under the cap.  The camera, the contact inputs, the gauges, the spares."
+  },
+  {
+   "chapter": 8,
+   "ratio": 1.0,
+   "meant": "It draws 10.2 amps or less on its own circuit.",
+   "spoken_as": "It draws 10.2 amps or less on its own circuit.",
+   "heard": "It draws 10.2 amps or less on its own circuit."
+  },
+  {
+   "chapter": 8,
+   "ratio": 1.0,
+   "meant": "Start the chiller and check it flows before the laser comes on.",
+   "spoken_as": "Start the chiller and check it flows before the laser comes on.",
+   "heard": "Start the chiller and check it flows before the laser comes on."
+  },
+  {
+   "chapter": 8,
+   "ratio": 1.0,
+   "meant": "Neither the chiller nor the booster is bought yet.",
+   "spoken_as": "Neither the chiller nor the booster is bought yet.",
+   "heard": "Neither the chiller, nor the booster is bought yet."
+  },
+  {
+   "chapter": 8,
+   "ratio": 1.0,
+   "meant": "If it stops, the laser stops: safe, but the build is lost or held.",
+   "spoken_as": "If it stops, the laser stops: safe, but the build is lost or held.",
+   "heard": "If it stops, the laser stops.  Safe, but the build is lost or held."
+  },
+  {
+   "chapter": 8,
+   "ratio": 1.0,
+   "meant": "Before restarting, read a hygrometer: the dew-point sensor waits.",
+   "spoken_as": "Before restarting, read a hygrometer: the dew-point sensor waits.",
+   "heard": "Before restarting, read a hygrometer.  The dew point sensor waits."
+  },
+  {
+   "chapter": 8,
+   "ratio": 1.0,
+   "meant": "With no layer camera, only the operator's eye checks the spread.",
+   "spoken_as": "With no layer camera, only the operator's eye checks the spread.",
+   "heard": "With no layer camera, only the operator's eye checks the spread."
+  },
+  {
+   "chapter": 8,
+   "ratio": 1.0,
+   "meant": "The chiller's own service is short: distilled water to the green band, constant temperature at 22 degrees, never the mode that follows the room.",
+   "spoken_as": "The chiller's own service is short: distilled water to the green band, constant temperature at 22 degrees, never the mode that follows the room.",
+   "heard": "The chiller's own service is short. Distilled water to the green band, constant temperature  at 22 degrees, never the mode that follows the room."
+  },
+  {
+   "chapter": 8,
+   "ratio": 1.0,
+   "meant": "The assumptions audit ranks every load-bearing number by what a wrong one would cost.",
+   "spoken_as": "The assumptions audit ranks every load-bearing number by what a wrong one would cost.",
+   "heard": "The assumptions audit ranks every load bearing number by what a wrong one would cost."
+  },
+  {
+   "chapter": 8,
+   "ratio": 1.0,
+   "meant": "The laser is cooled by a chiller beside the machine, not the building's water.",
+   "spoken_as": "The laser is cooled by a chiller beside the machine, not the building's water.",
+   "heard": "The laser is cooled by a chiller beside the machine, not the building's water."
+  },
+  {
+   "chapter": 8,
+   "ratio": 1.0,
+   "meant": "The supervisor logs the laser's status and error code.",
+   "spoken_as": "The supervisor logs the laser's status and error code.",
+   "heard": "the supervisor logs the laser's status and error code."
+  }
+ ]
+}
