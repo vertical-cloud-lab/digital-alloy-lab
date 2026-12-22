@@ -1264,7 +1264,7 @@
    "id": "5.0024",
    "section": "The laser onto the bench",
    "heading": "The laser comes as a parcel, not freight",
-   "say": "The laser is a 19 inch rack chassis, six units tall, of about 50 kilograms. It was bought on December 18 and ships by U P S as a parcel of about 100 pounds, not by freight, so it comes to the parcel address, not the freight dock. Whoever receives it needs a second person and a hand truck. Only the bench, and the chiller if it ships by freight, go to the dock.",
+   "say": "The laser is a 19 inch rack chassis, six units tall, of about 50 kilograms. It was bought on December 18 and ships by U P S as a parcel of about 100 pounds, not by freight, so it comes to the parcel address, not the freight dock. Whoever receives it needs a second person and a hand truck, and U P S tries only three times before it sends the laser back. Only the bench, and the chiller if it ships by freight, go to the dock.",
    "visual": {
     "type": "image",
     "path": "desktop-lpbf/fast-track/img/lo-laser.png",
@@ -1273,12 +1273,12 @@
    "facts": [
     {
      "k": "Chassis",
-     "v": "448 × 497 × 266 mm, water-cooled",
+     "v": "448 × 497 × 266 mm, about 50 kg",
      "tag": "source"
     },
     {
-     "k": "Mass",
-     "v": "about 50 kg (6U class)",
+     "k": "A missed delivery",
+     "v": "3 tries, then back to the seller",
      "tag": "source"
     },
     {
@@ -1391,7 +1391,7 @@
    "id": "5.0027",
    "section": "The laser onto the bench",
    "heading": "From the parcel to the cart",
-   "say": "The laser lands weeks before the bench is ready. Photograph the box and its labels before signing, bring it in on a hand truck, and keep it closed until the check-in, with no water and no power. When the bench is anchored and the outline taped, open it, secure the fiber, then slide the laser out onto the cart's table.",
+   "say": "The laser lands weeks before the bench is ready. Photograph the box and any tip labels before signing, bring it in on a hand truck, and keep it closed until the check-in, with no water and no power. When the bench is anchored and the outline taped, open it, secure the fiber, then slide the laser out onto the cart's table.",
    "visual": {
     "type": "list",
     "title": "On arrival (review §8, §9), then PR 500's lift, steps 0–4",
@@ -1402,7 +1402,7 @@
       "tag": "source"
      },
      {
-      "text": "   Photograph the box and labels; sign; 2 people, a hand truck"
+      "text": "   Photograph it and its tip labels; sign; a hand truck"
      },
      {
       "text": "   Check-in: rear-panel photos; no water, no power yet"

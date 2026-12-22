@@ -281,6 +281,9 @@ assert "UPS, not LTL freight" in L1B["arrives_note"], L1B["arrives_note"]
 LASER_LB = rr(r"IPG YLR-400-SM-EOS laser, used, about \*\*(\d+) lb\*\* \| OCO Industrial, El Paso; \*\*UPS parcel\*\*, "
               r"not freight")[0]
 LASER_WIN = rr(r"\| (Jan \d+-\d+) \(OCO's 30 days, with an RMA\)")[0]
+MISS_N = {"three": 3}[rr(r"After (three) attempts it goes back to the seller")[0]]
+INHIB = rr(r"holds the inhibitor \(about \$(\d+)\) until the laser's manual says")[0]
+assert "35 psi, not 45" in A39["note"], A39["note"][:120]          # 5.0044: "was 45 psi"
 assert "The dock is for the Jan 4 list's freight: the bench (B1), and the chiller if it ships LTL" in REV
 
 
@@ -704,11 +707,11 @@ CRATE_IN = rx(L1["notes"], r"lb crate, ([\d x]+) in\.").replace(" x ", " × ")
 beat(S4, "The laser comes as a parcel, not freight",
      f"The laser is a 19 inch rack chassis, six units tall, of about {L1_KG} kilograms. It was bought on December 18 "
      f"and ships by U P S as a parcel of about {LASER_LB} pounds, not by freight, so it comes to the parcel address, "
-     f"not the freight dock. Whoever receives it needs a second person and a hand truck. Only the bench, and the "
-     f"chiller if it ships by freight, go to the dock.",
+     f"not the freight dock. Whoever receives it needs a second person and a hand truck, and U P S tries only three "
+     f"times before it sends the laser back. Only the bench, and the chiller if it ships by freight, go to the dock.",
      img(f"{REL}/img/lo-laser.png", "The IPG YLR-400-SM-EOS (L1) as the CAD draws it"),
-     [F("Chassis", f"{CH_DIM} mm, water-cooled", "source"),
-      F("Mass", f"about {L1_KG} kg (6U class)", "source"),
+     [F("Chassis", f"{CH_DIM} mm, about {L1_KG} kg", "source"),
+      F("A missed delivery", f"{MISS_N} tries, then back to the seller", "source"),
       F("Ships", f"UPS parcel, about {LASER_LB} lb (bought Dec 18)", "source"),
       F("Lands", f"{L1_IN}, at the parcel address", "source"),
       F("Receive it", "two people, a hand truck; no water, no power", "source"),
@@ -737,12 +740,12 @@ beat(S4, "The lift plan, in elevation",
      "Not arranged: borrowing a lift cart that reaches 36 in. from a BYU shop", prs=[500], v21="changed")
 
 beat(S4, "From the parcel to the cart",
-     f"The laser lands weeks before the bench is ready. Photograph the box and its labels before signing, bring it in "
+     f"The laser lands weeks before the bench is ready. Photograph the box and any tip labels before signing, bring it in "
      f"on a hand truck, and keep it closed until the check-in, with no water and no power. When the bench is anchored "
      f"and the outline taped, open it, secure the fiber, then slide the laser out onto the cart's table.",
      lst("On arrival (review §8, §9), then PR 500's lift, steps 0–4",
          [L(f"On arrival, {L1_IN}: a UPS parcel", f"about {LASER_LB} lb", "source"),
-          L("   Photograph the box and labels; sign; 2 people, a hand truck"),
+          L("   Photograph it and its tip labels; sign; a hand truck"),
           L("   Check-in: rear-panel photos; no water, no power yet"),
           L("0. Before the lift: bench anchored; B8 inserts in; outline taped"),
           L("2. Lid and top foam off; open a side panel if screwed"),
@@ -956,7 +959,8 @@ beat(S7, "The chiller: a pick and a fallback, not bought",
           ["CW-6000DN (v2)", f"ruled out Dec 18: {DN_LO}–{DN_HI} A", "and not in stock"]],
          ["source", "source", "source", "estimate", "source", "source", "source", "estimate", "source"]),
      [F("Order by", f"{CHILL_BY} (middle case)", "model"),
-      F("Freight", f"${float(A21N['price_each_usd']):.0f} (CW-6000); $100 (CW-5200)", "estimate"),
+      F("Freight", f"${float(A21N['price_each_usd']):.0f} (CW-6000); ${rx(A21N['note'], r'keep [$](\d+) for the CW-5200')} "
+                   "(CW-5200)", "estimate"),
       F("Boss's 110 V answer", "not recorded", "gap"),
       F("Bought", "no", "gap")],
      "Not bought: the chiller (Boss Laser's 110 V answer; Sterling's call on the cap)", min_s=11, v21="changed")
@@ -1045,7 +1049,7 @@ beat(S7, "Fill, then find the alarm contact",
      f"circulating warm water.",
      lst("Commissioning loop R, steps 1–2 (review §5; PR 500, chilled-water.md §0.3)",
          [L("1. Distilled water in, slowly", "to the green band", "source"),
-          L("   Inhibitor only if IPG's manual asks", "about $120, held", "estimate"),
+          L("   Inhibitor only if IPG's manual asks", f"about ${INHIB}, held", "estimate"),
           L("2. Start the chiller alone, lines capped"),
           L("   Its alarm contacts: NO and NC", f"< {ALARM_A} A, < {ALARM_V} V", "source"),
           L("   Wire the one closed while running, no alarm"),
