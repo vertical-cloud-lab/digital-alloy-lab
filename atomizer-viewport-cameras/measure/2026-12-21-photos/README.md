@@ -60,9 +60,10 @@ metadata. Codes are from the figure below and the old guide.
 | | Top of the blue cabinet off the floor (H) | 63⅛ in = 1603.4 mm | 1600 | M4 |
 | | Magnets (M, H) | the door unit's can go on the nut or the door; the arm's base on the cabinet's top | | |
 
-- **The front port's 41°** is read as its axis rising 41° from level (its face leaning back 41° from upright). If the
-  phone lay flat on the ring's face, the axis rises 49° instead. It is one number in
-  [`../../housings/housings.py`](../../housings/housings.py) and `viz3d/model.py` there.
+- **The front port's 41°** is read as its axis rising 41° from level (its face leaning back 41° from upright). If it
+  was read with the level lying flat on the ring's face, the axis rises 49° instead. Since 22 December the front
+  camera is square to the glass, so this changes no printed part, only where the plate sits in the camera's picture.
+  It is `PORT_TILT` in [`../../housings/viz3d/model.py`](../../housings/viz3d/model.py).
 - **IMG_0827's 45.9 mm** is read as the switch pod's depth. If it is the ring's depth at a facet, the pod's depth is
   still unmeasured; no housing touches the pod.
 

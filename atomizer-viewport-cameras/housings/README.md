@@ -1,14 +1,16 @@
 # Housings for the three viewport cameras
 
 Printed housings for the rePowder's three camera units (#147), drawn in CadQuery from Gage Erickson's measurements of
-21 December ([readings](../measure/2026-12-21-photos/README.md)). Each housing is built around its parts' published
-drawings: Raspberry Pi 5, HQ Camera, Camera Module 3 Wide, Touch Display 2 (5 in), and the Elecrow 5 in HDMI display.
+21 December ([readings](../measure/2026-12-21-photos/README.md)) and changed on 22 December after his review: one
+camera at the front, square to the window, with nothing screwed into the LED ring; and a Camera Module 3 on a
+magnetic arm over the lid window. Each housing is built around its parts' published drawings: Raspberry Pi 5, HQ
+Camera, Camera Module 3, Touch Display 2 (5 in), and the Elecrow 5 in HDMI display.
 
-| Unit | Window | Holds on by | Cameras | Display |
+| Unit | Window | Holds on by | Camera | Display |
 |---|---|---|---|---|
-| **Front** | the front port (DN100), through AMAZEMET's LED ring | a spigot in the ring's 65 mm hole and 4 M4 screws into the ring's face | HQ Camera M12 + 16 mm lens, tipped 6°; Camera Module 3 Wide | Elecrow 5 in HDMI |
+| **Front** | the front port (DN100), through AMAZEMET's LED ring | a 12-sided spigot in a TPU sleeve in the ring's hole, and a lip under the ring's bottom edge; no screws | HQ Camera M12 + 16 mm lens, on the port's axis ([`front_box_cm3`](exports/stl/front_box_cm3.stl) takes a Camera Module 3) | Elecrow 5 in HDMI |
 | **Door** | the door window (DN40) above the stack ("back viewport") | a skirt over the window's nut and 4 magnets on its face | Camera Module 3 Wide | Touch Display 2, 5 in |
-| **Top** | the lid window | a swing arm: magnetic base on the blue cabinet, 5/8 in post, 2020 extrusion | HQ Camera + 16 mm C lens, hot mirror, ND | Waveshare 2.8 in DSI |
+| **Top** | the lid window | a Neoteck 176 lb on/off magnetic base in a printed dock on the blue cabinet, its two arms, and a 3/8 in rod in its clamp | Camera Module 3 (standard lens) | Waveshare 2.8 in DSI, in a box on the cabinet top |
 
 | Front | Door | Top |
 |---|---|---|
@@ -16,7 +18,7 @@ drawings: Raspberry Pi 5, HQ Camera, Camera Module 3 Wide, Touch Display 2 (5 in
 
 ![All three on the machine model](renders/overall.png)
 
-| Front, cut through the HQ Camera | Door, cut through the window's axis |
+| Front, cut through the camera's axis | Door, cut through the window's axis |
 |---|---|
 | ![](renders/front_section.png) | ![](renders/door_section.png) |
 
@@ -26,40 +28,46 @@ drawings: Raspberry Pi 5, HQ Camera, Camera Module 3 Wide, Touch Display 2 (5 in
 |---|---|
 | [`exports/front_unit.step`](exports/front_unit.step), [`door_unit.step`](exports/door_unit.step), [`top_unit.step`](exports/top_unit.step) | each unit: printed and bought parts, named and colored (imports into Onshape or any CAD) |
 | [`exports/front_unit_with_port.step`](exports/front_unit_with_port.step), [`door_unit_with_port.step`](exports/door_unit_with_port.step) | the same with the measured LED ring, nuts and glass |
-| [`exports/stl/`](exports/stl/) | one STL per printed part, in print orientation (GitHub shows them in 3D) |
-| [`exports/parts.json`](exports/parts.json) | sizes, volumes, the measurements used and the overlap check |
+| [`exports/stl/`](exports/stl/) | one STL per printed part (GitHub shows them in 3D) |
+| [`exports/parts.json`](exports/parts.json) | sizes, volumes, the measurements used, the overlap check and the lid's swing past the top unit |
 | [`housings.py`](housings.py) | the model: every measured number in `MEAS` with its source; design choices as named constants |
 | [`animate.py`](animate.py) | the GIFs, stills and sections, on the machine model in [`viz3d/`](viz3d/) |
+| [`camera_views.py`](camera_views.py) | what the front and top cameras see from where the housings hold them |
 
 ## Printed parts
 
 | Part | Size (mm) | Material | Print | ≈ g |
 |---|---|---|---|---|
-| [front_box](exports/stl/front_box.stl) | 138 × 138 × 53 | PETG, black | on its base plate, supports under the plate (the spigot stands 8 mm) | 147 |
+| [front_box](exports/stl/front_box.stl) | 138 × 152 × 64 | PETG, black | standing on the spigot and the lip (both end 18 mm under the plate), supports under the plate | 162 |
+| [front_sleeve](exports/stl/front_sleeve.stl) | 65.4 across flats × 11.5 | TPU 95A | upright | 4 |
 | [front_bezel](exports/stl/front_bezel.stl) | 135 × 109 × 18 | PETG, black | face down | 80 |
 | [door_box](exports/stl/door_box.stl) | 154 × 104 × 46 | PETG, black | on its back, supports under the skirt | 115 |
 | [door_bezel](exports/stl/door_bezel.stl) | 154 × 102 × 19 | PETG, black | face down | 76 |
-| [top_hub](exports/stl/top_hub.stl) | 49 × 71 × 32 | ASA | as shown | 68 |
-| [top_detent_collar](exports/stl/top_detent_collar.stl) | 44 × 52 × 14 | ASA | as shown, dimples up | 25 |
-| [top_camera_pod](exports/stl/top_camera_pod.stl), [lid](exports/stl/top_pod_lid.stl), [yoke](exports/stl/top_pod_yoke.stl) | 56 × 46 × 24, 46 × 46 × 6, 65 × 22 × 59 | ASA or PA6-CF | front face down; lid flat; yoke crossbar down | 44 |
-| [top_display_box](exports/stl/top_display_box.stl), [bezel](exports/stl/top_display_bezel.stl) | 96 × 123 × 38, 96 × 98 × 11 | ASA | on its back; bezel face down | 115 |
+| [top_dock](exports/stl/top_dock.stl) | 91 × 67 × 14 | PETG | flat | 28 |
+| [top_camera_pod](exports/stl/top_camera_pod.stl), [lid](exports/stl/top_pod_lid.stl) | 32 × 53 × 18, 32 × 32 × 5 | ASA | front face down, supports under the rod socket; lid flat | 17 |
+| [top_display_box](exports/stl/top_display_box.stl), [bezel](exports/stl/top_display_bezel.stl) | 96 × 102 × 44, 96 × 98 × 11 | PETG | on its back; bezel face down | 118 |
 
-About 530 cm³ in all, about 670 g. The largest part is the door box (154 × 104 mm), so everything fits an A1
-mini's 180 mm bed as well as the H2D's.
+About 470 cm³ in all, about 600 g. The largest part is the door box (154 × 104 mm), so everything fits an A1 mini's
+180 mm bed as well as the H2D's. [`front_box_cm3`](exports/stl/front_box_cm3.stl) replaces `front_box` if the front
+camera is a Camera Module 3.
 
 ## How each one goes together
 
-**Front.** The base plate is a 12-sided plate inside the LED ring's 140 mm face, so the unit never reaches over the
-ring's top, where the furnace foot touches it (D = 0), or onto the switch pod at 3 o'clock. A round spigot (64.2 mm)
-drops into the ring's 65 mm hole and centers it. Four M4 thread-forming screws for plastic go through the plate's
-flange, above and below the box, into the ring's face; drill Ø3.2 pilots through the plate's holes, using it as the
-jig. Gage says the ring may be modified. Inside:
+**Front.** One camera, on the port's axis and square to the glass (Gage, 22 December). Nothing screws into the LED
+ring:
 
-- the HQ Camera M12 (16 mm lens) and the Camera Module 3 Wide side by side, 16 mm left and 18 mm right of the port's
-  axis. Their lenses go down through the plate into the ring's hole, about 35 mm above the glass;
-- the Pi 5 with its Active Cooler on four M2.5 inserts, over the cameras, USB-C out through the bottom wall;
-- the 5 in HDMI screen in the bezel. The bezel closes the box with four M3 screws into inserts in the top and bottom
-  walls.
+- A **12-sided spigot** reaches 18 mm into the ring's 12-sided 65 mm hole, which keys it so it can't turn. The ring's
+  face dishes 6 mm toward the hole, so 12 mm of the spigot grip the hole. A **TPU sleeve** slides onto the spigot; it
+  is printed 0.2 mm a side bigger than the hole, so it grips without marking the soft plastic.
+- A **lip** on the plate's lower edge cups the ring's tapered rim on its bottom three facets (5 to 7 o'clock), clear of
+  the switch pod at 3 o'clock and of the furnace foot, which touches the ring's back edge at 12 (D = 0).
+- **The port slopes, so the unit's weight holds it on**: about two thirds of it presses the unit into the ring, and the
+  rest pulls it down into the lip. It would only tip off with its center of mass more than 60 mm out from the ring's
+  face; it is about 35 mm out. To take it off, pull it straight out.
+
+Inside: the HQ Camera M12 (16 mm lens) on four M2.5 bosses, its lens down in the spigot about 20 mm above the glass;
+the Pi 5 with its Active Cooler on four M2.5 inserts over it, USB-C out through the bottom wall; and the 5 in HDMI
+screen in the bezel, which closes the box with four M3 screws into inserts.
 
 **Door.** A skirt (78.8 mm bore) slips 12 mm over the window's DN40 nut and centers the unit. Four 8 × 3 mm N52
 magnets in the back wall sit on the nut's face, outside the PTFE ring. A shallow recess clears the PTFE ring. The
@@ -68,41 +76,49 @@ Display 2's back, as Raspberry Pi intends, and the bezel closes the box. The box
 edge and 7 mm up, so that, seen along the axis, it clears the hinge plate (27 mm from the nut), the furnace (34.6 mm
 above it) and the stack's flange (8 mm below it). Take it off before opening the door.
 
-**Top.** Not an ordered part. Nothing for the arm has been ordered or delivered, as far as the threads show. It is
-built from:
+**Top.** The arm is Gage's pick, a **Neoteck 176 lb magnetic base for dial indicators**
+([Amazon B08ZC5PCN4](https://www.amazon.com/dp/B08ZC5PCN4), $31.99 on 22 December): an on/off magnet, a 5 in lower arm
+and a 4.5 in upper arm, and a clamp for 3/8 in (9.52 mm) indicator stems. Its 176 lb needs steel at least 30 mm thick;
+on the cabinet's sheet steel it holds far less, which is still plenty for a 60 g camera. Its arms reach about 280 mm,
+and the camera has to be 370 mm (level) from the base, so the clamp holds a **3/8 in steel rod, 10 in long**, with the
+camera pod on its end. To put it together:
 
-- **bought, about $90 in October's [list](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/c4827e9/atomizer-viewport-cameras/shopping/shopping_2026-10-07.md):**
-  a switchable magnetic base, a 5/8 in aluminum bar for the post, a 500 mm 2020 extrusion (no cutting now), M5 T-nuts
-  and screws, and 5/8 in shaft collars. That list also has an off-the-shelf alternative, a SmallRig magic arm.
-- **printed:** the detent collar, the hub, the camera pod, its lid and yoke, and the display box and bezel.
+1. Set the printed dock on the cabinet top at its front-left corner, where Gage pointed (1603 mm off the floor). Four
+   magnets in its underside hold it. It is a U of three walls with no floor, so the base's magnet sits on the steel.
+2. Slide the base into the dock from the front and switch the magnet on.
+3. Put the rod through the clamp and the pod on the rod's end; an M3 set screw (into a heat-set insert) holds the pod.
+4. Aim the camera at the window and lock the arm's knob. The pod's lens should be about 200 mm from the window, on
+   the line through it to the melt: 68° below level, 23° off the window's normal.
+5. Stand the Pi and screen box beside the dock, facing the operator (four magnets in its foot), and run a 1 m camera
+   cable from it along the arm to the pod. Raspberry Pi's own Pi 5 camera cables stop at 500 mm, so this is a
+   third-party one; try the picture with it on the bench first.
 
-To put it together:
-
-1. Stand the magnetic base on the cabinet's top at its front-left corner, where Gage pointed (1603 mm off the floor).
-2. Screw the post into the base (tap the bar M8).
-3. Clamp the detent collar to the post (M4). Its two dimples, 90° apart, are "working" and "parked".
-4. Fit the hub, which turns on the post, and its M6 ball plunger, then a shaft collar on top.
-5. Slide the extrusion into the hub and lock it with an M5 into a T-nut.
-
-The camera pod hangs under the extrusion 372 mm out, on a yoke that pans (one M5 into the bottom slot) and tilts (an
-M5 through the pod). The pod holds the HQ Camera's lens front 200 mm from the window, on the line through the window
-to the melt: 68° below level, 23° off the window's normal. The display box hangs at the tip, facing the operator and
-tipped down 25°. Swing the arm 90° back over the cabinet to keep it out of the way while loading the crucible. The
-lid clears the unit in either position: it swings sideways about a front-to-back hinge, and in the model the unit's
-nearest part (the lens) is 15 mm in front of the lid's front face.
+The furnace lid swings sideways about a front-to-back hinge. In the model it opens past the arm with at least 79 mm
+to spare, the rod being nearest at 45° open, so the arm can stay put while the crucible is loaded. Check that on the
+machine before the first run. If it does need to come off, switch the magnet off and lift the base out of the dock: it
+goes back in the same spot, aimed as before, as long as the knob stays locked.
 
 ## What the cameras see
 
-- **Front HQ:** the 41° port now points at the plate. In the 8 October set-up (the stack slid back 75 mm), the stream
-  lands on the plate 8.6° below the port's axis, just outside the HQ's picture, which is ±8.4° tall. So the HQ sits
-  on a 6° wedge (its four bosses are cut to the tipped board). The landing point is then 2.6° below the picture's
-  center, 227 mm away, where the picture covers 89 × 67 mm. The training and 6 October set-ups land higher, out of
-  the HQ's view; the Wide camera covers those. Checked with the machine model's `landing()`.
-- **Front Wide:** its lens is 1.4 mm below the ring's face. If the ring's bore stays 65 mm wide all the way down to the
-  glass, the bore's wall fills the outer edge of its picture on the 3 o'clock side. A photo looking straight into the
-  hole, or the bore's width halfway down, would settle whether to drop the camera deeper on a snout.
-- **Top HQ:** with the 16 mm lens it covers about 175 × 130 mm at the melt (450 mm away). The window, 200 mm in
-  front, is about as big as the picture, so its frame may darken the corners.
+![What the front and top cameras see](renders/camera_views.png)
+
+Rendered from where the housings hold each camera ([`camera_views.py`](camera_views.py)), on the machine model.
+
+- **Front, HQ Camera + 16 mm, square to the glass:** its picture is 22° × 17°. In the 8 October set-up (how the lab
+  runs it now) the stream lands on the plate 8.1° below and 5.7° left of the picture's center, at the very bottom
+  edge of the picture (which is ±8.4° tall). The training and 6 October set-ups land 15° and 20° above the axis, out of
+  its picture. Square to the glass, the 16 mm lens is too narrow to be sure of seeing the landing point. A shorter M12
+  lens fixes that without tilting anything: about 6 mm gives roughly 55° × 43°. So does a Camera Module 3 (66° × 41°),
+  in [`front_box_cm3`](exports/stl/front_box_cm3.stl).
+- **Top, Camera Module 3:** the crucible's 57 mm bore is about 430 px across at full resolution, against about 1300 px
+  for the HQ Camera and 16 mm lens it replaces. That is enough to see the charge, whether it has melted, and the melt's
+  surface. The window takes up only the middle quarter or so of the picture's width, so crop the picture to it
+  (`ScalerCrop` in picamera2): the stream and the screen then show just the window, with the crucible at the same
+  430 px. Fix the exposure and focus: on auto, the dark lid
+  around the window would overexpose the melt, and autofocus could settle on the glass.
+- **Heat:** the pod sits 200 mm above the hot lid, as the HQ Camera did. Raspberry Pi rates the Camera Module 3 for 0 to 50 °C
+  ([docs](https://www.raspberrypi.com/documentation/accessories/camera-module-3.html)), so check the pod's temperature on
+  the first hot run.
 
 ## Measurements used
 
@@ -114,7 +130,7 @@ From `MEAS` in [`housings.py`](housings.py). "Est." values are not measured yet.
 | Ring face to the glass | 35 | Gage's "C" |
 | Switch pod | 85 × 30 footprint, 46 deep, at 3 o'clock | IMG_0811, IMG_0827, IMG_0821 |
 | Front port's nut, glass | 148.1, 99 | IMG_0813, IMG_0814 |
-| Front port's slope | 41°, read as the axis rising from level | comment |
+| Front port's slope | 41°, read as the axis rising from level; it no longer changes any printed part | comment |
 | Room above the ring | none: the furnace foot touches its back edge | D |
 | Door window's nut, opening | 78, 36.9 | IMG_0818, IMG_0816 |
 | Door window: nut to the furnace / to the flange | 34.6 / 8 | IMG_0829, comment |
@@ -131,22 +147,27 @@ center 1056.4 high, was 1060). The lid window's height off the floor is still th
 ## Checks
 
 - **No overlaps.** 78 pairs were checked with exact solids: every printed and bought part of each unit against the
-  measured port parts, and against the unit's other parts (`checks` in `parts.json`).
+  measured port parts, and against the unit's other parts (`checks` in `parts.json`). The one overlap is meant: the
+  TPU sleeve is 0.2 mm a side bigger than the ring's hole.
+- **The lid's swing:** the lid turned about its hinge in 15° steps up to 105° (as in the GIF), against every part of
+  the top unit. The nearest the arm, rod or pod comes is 79 mm (`lid_swing_top_unit` in `parts.json`).
 - **On the machine:** the units sit where the stills show. The model away from the measured parts is an estimate from
-  training videos, so clearances to it (other than those measured) are not checks.
+  training videos, so clearances to it (other than those measured) are not checks. That includes the lid's swing.
 
 ## Not done, or to check
 
-- **Nothing is printed.** Print the front box's base plate and spigot alone first (about 4 mm tall) and try it in the
-  ring's hole; likewise a ring of the door skirt on the nut.
-- **The 41° reading.** If the phone lay flat on the ring's face, the axis rises 49°, and the HQ's wedge changes. It is
-  `PORT_TILT` in `viz3d/model.py` and `F_HQ_TILT` in `housings.py`.
-- **One camera or two at the front port** is still open (Sterling, 4 November). Without the Wide camera, its bosses can
-  stay empty or come out of the box.
+- **Nothing is printed.** Print the front box's spigot and lip alone first (the bottom 20 mm of the part) with the TPU
+  sleeve, and try them on the ring; likewise a ring of the door skirt on the nut.
+- **The 41° reading** no longer changes a printed part, now that the camera is square to the glass. It moves where the
+  plate sits in the front camera's picture, by up to 8°. It is `PORT_TILT` in `viz3d/model.py`.
+- **The front camera's lens:** see "What the cameras see". The 16 mm lens only just catches the landing point.
+- **The Neoteck base's size** is not on its listing; the dock assumes 50 × 60 mm (`T_BASE`). Measure the base before
+  printing the dock. The arm's lengths are the listing's, read as joint to joint.
 - **Unmeasured:** how far the door window's nut stands off the door (the skirt is 12 mm deep, so the nut must stand
   off more than that), and the lid window's height. The 2.8 in display's outline is assumed (62 × 86 × 8), and the
   Elecrow's depth (15).
-- **Not modeled:** cables, screws, inserts, the ball plunger and the T-nuts; the Pi 5's connectors are simplified.
+- **Not modeled:** cables, screws, inserts and the pod's optional 25 mm cover glass; the Pi 5's connectors and the
+  Neoteck's joints are simplified.
 - **The magnets' hold** depends on the nut: stainless steel often holds a magnet only weakly. Gage says the magnets
   can go on the nut or on the door the window looks through. They are on the nut here; if it holds weakly, the back
   wall can carry them out to the door instead.
@@ -157,6 +178,7 @@ center 1056.4 high, was 1060). The lid window's height off the floor is still th
 
 ```bash
 pip install cadquery pyvista                  # plus xvfb and gifsicle for the renders
-python housings.py                            # STEP, STL, parts.json (about 10 s)
+python housings.py                            # STEP, STL, parts.json and the checks (about 1 min)
 xvfb-run -a -s "-screen 0 1920x1080x24" python animate.py          # stills, sections and the three GIFs (about 3 min)
+xvfb-run -a -s "-screen 0 1920x1080x24" python camera_views.py     # renders/camera_views.png
 ```

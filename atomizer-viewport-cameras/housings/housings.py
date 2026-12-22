@@ -232,7 +232,7 @@ def display_bezel(d: dict, border: float, face: float, screw_pts, unit_name: str
 # One camera, on the port's axis and square to the glass (Gage, 22 Dec). Nothing screws into AMAZEMET's LED ring:
 # a 12-sided spigot in a TPU sleeve grips the ring's 12-sided hole, and a lip on the plate's lower edge cups the
 # ring's bottom three facets. The port slopes, so the unit's weight presses it onto the ring's face and down into
-# the lip (it would only tip off with its center of mass more than 60 mm out from the face; it is about 25 mm out).
+# the lip (it would only tip off with its center of mass more than 60 mm out from the face; it is about 35 mm out).
 # The furnace foot touches the ring's back edge (D = 0), so nothing reaches over the ring's top.
 F_CAM = "hq"                        # "hq": HQ Camera M12 + 16 mm, in the front Pi now; "cm3": Camera Module 3
 F_ZCAM = 10.0                       # camera board's front face, above the ring face
