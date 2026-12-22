@@ -379,7 +379,7 @@ beat(S0, "Installation in CB 154",
 beat(S0, "What changed since v1",
      "Since the first version, almost every installation step changed. The bench is the room's own, if it passes, with an "
      "opening cut for the build drive. A chiller on its own loop replaces the building water loop, and it isn't bought "
-     "yet. The laser came as a parcel, gets a 208 volt circuit that Facilities is adding, and FT-1 has one argon "
+     "yet. The laser comes as a parcel, gets a 208 volt circuit that Facilities is adding, and FT-1 has one argon "
      "cylinder.",
      tbl("Installation, v1 against v2.1", ["", "v1 (Dec 13)", "v2.1 (now)"],
          [["Bench", "buy Global's 72 × 36 in. bench", "CB 154's own, if it passes 8 checks"],
