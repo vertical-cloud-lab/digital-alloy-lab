@@ -2,7 +2,7 @@
 
 The 5 in HDMI display from Amazon (the front unit's, in
 [PR 189](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/189)'s design) arrived and was plugged into
-the atomizer HMI Pi (`tag:rpi-5-6ktj`) with the micro-HDMI adapter. No camera was connected. Everything here was run
+the atomizer HMI Pi (`tag:rpi-5-6ktj`, renamed the front viewport Pi, `FRONT_CAM_*`, on 22 December) with the micro-HDMI adapter. No camera was connected. Everything here was run
 over SSH from a CI runner, so it tests what the Pi sends to the panel, not what the panel shows. Nobody was looking
 at the panel during the test, and no camera faces it.
 
@@ -174,13 +174,13 @@ The Pi has to be powered off to plug the camera's ribbon in.
 
 ## Rerunning
 
-From a runner on the tailnet, with the HMI Pi's variables from CLAUDE.md:
+From a runner on the tailnet, with the front viewport Pi's variables from CLAUDE.md:
 
 ```bash
-ssh "$HMI_CAM_USERNAME@$HMI_CAM_HOSTNAME" 'bash -s' < probe.sh
+ssh "$FRONT_CAM_USERNAME@$FRONT_CAM_HOSTNAME" 'bash -s' < probe.sh
 python3 testcard.py testcard_800x480.png
-ssh "$HMI_CAM_USERNAME@$HMI_CAM_HOSTNAME" 'mkdir -p /tmp/vpd && cat > /tmp/vpd/bench.sh' < bench.sh
-ssh "$HMI_CAM_USERNAME@$HMI_CAM_HOSTNAME" \
+ssh "$FRONT_CAM_USERNAME@$FRONT_CAM_HOSTNAME" 'mkdir -p /tmp/vpd && cat > /tmp/vpd/bench.sh' < bench.sh
+ssh "$FRONT_CAM_USERNAME@$FRONT_CAM_HOSTNAME" \
   'export WAYLAND_DISPLAY=wayland-0 XDG_RUNTIME_DIR=/run/user/$(id -u); cd /tmp/vpd && bash bench.sh 20'
 ```
 

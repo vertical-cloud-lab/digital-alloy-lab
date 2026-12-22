@@ -29,7 +29,7 @@ on a CI runner, not on the Pi):
 
 | Unit | Pi | Cameras | Display | Viewer settings |
 |---|---|---|---|---|
-| **Front** (round port, looks down at the plate) | The HMI Pi, the one the 5 in HDMI panel is on. It already has the panel's 800 × 480 settings. | HQ Camera M12 and Camera Module 3 Wide, one in each CAM/DISP port | 5 in HDMI panel, on **HDMI1**: the micro-HDMI port further from the USB-C socket. It takes 5 V from one of the Pi's USB ports. | `--cameras imx477 imx708` (HQ on the left) |
+| **Front** (round port, looks down at the plate) | `FRONT_CAM_*` (`tag:rpi-5-6ktj`, called the HMI Pi until 22 December), the one the 5 in HDMI panel is on. It already has the panel's 800 × 480 settings. | HQ Camera M12 and Camera Module 3 Wide, one in each CAM/DISP port | 5 in HDMI panel, on **HDMI1**: the micro-HDMI port further from the USB-C socket. It takes 5 V from one of the Pi's USB ports. | `--cameras imx477 imx708` (HQ on the left) |
 | **Left** (door sight glass, side view of nozzle and plate) | not chosen yet | Camera Module 3 Wide in **CAM/DISP 0** | Touch Display 2 (5 in) in **CAM/DISP 1**, with its red 5 V lead on GPIO pin 2 and black on pin 6 | `--rotate 90` or `270` (the panel is 720 × 1280, portrait) |
 | **Top** (furnace lid window) | not chosen yet | HQ Camera (C/CS) with the 16 mm lens in **CAM/DISP 0** | Waveshare 2.8 in DSI in **CAM/DISP 1** | `--rotate 90` or `270` (480 × 640, portrait) |
 
@@ -43,17 +43,17 @@ on a CI runner, not on the Pi):
   set-up run adds.
 - **Power.** Use a 27 W (5 V, 5 A) USB-C supply for each Pi. This matters most for the front unit, which runs two
   cameras and powers the panel from a USB port. On a 3 A supply, the Pi limits all its USB ports together to 600 mA.
-- **Network.** Each Pi has to be on the network. It rejoins the tailnet by itself once it boots. If you move the HMI
+- **Network.** Each Pi has to be on the network. It rejoins the tailnet by itself once it boots. If you move the front
   Pi's SD card into the 4 GB Pi, the panel settings and the tailnet identity go with it.
 - **Label each Pi** with its unit, and say in the PR which is which.
 
 ## Setting it up
 
 Once the Pi is on the tailnet with its cameras in, a `@claude` run does this from CI, using the Pi's variables in
-CLAUDE.md (here, the HMI Pi's for the front unit):
+CLAUDE.md (here, `FRONT_CAM_*` for the front unit):
 
 ```bash
-P="$HMI_CAM_USERNAME@$HMI_CAM_HOSTNAME"
+P="$FRONT_CAM_USERNAME@$FRONT_CAM_HOSTNAME"
 ssh "$P" 'bash -s' < ../bench/2026-11-13-display/probe.sh          # cameras, display, read-only
 ssh "$P" 'mkdir -p /tmp/vpv && cat > /tmp/vpv/viewer.py' < viewer.py
 ssh "$P" 'cat > /tmp/vpv/install.sh' < install.sh
