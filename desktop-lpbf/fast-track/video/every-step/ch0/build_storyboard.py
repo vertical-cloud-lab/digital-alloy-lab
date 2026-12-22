@@ -299,6 +299,8 @@ def build():
                   {"text": "Checks and limits: from the design files and manuals", "tag": "source"},
                   {"text": "Narration: Kokoro-82M, voice af_heart"}], "full": True},
         "How to review", min_s=8)
+    import v21  # v2.1 (2026-12-22): the Dec 18 orders and the Dec 19 review; run after the other chapters
+    beats = v21.apply(beats, ES, CHAPTERS)
     story = {"chapter": 0, "title": "How to review this video", "beats": beats}
     (HERE / "storyboard.json").write_text(json.dumps(story, indent=1, ensure_ascii=False) + "\n")
     print(f"{len(beats)} beats" + (" with chapter times" if st else ""))
