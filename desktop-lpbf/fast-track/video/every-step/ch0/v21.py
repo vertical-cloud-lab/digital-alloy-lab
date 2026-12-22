@@ -22,14 +22,14 @@ def F(k, v, tag=None):
 
 CHANGES = [  # (what changed, chapters)
     ("Twelve orders bought Dec 18, four pending; the cap at $787 under", "1"),
-    ("Timeline from the review's middle case: first tracks Jan 28, coupons Feb 8", "1, 6"),
-    ("Beam dump: the Kentek ABD-2CNP, with a −12 mm lens before it", "3, 6"),
-    ("A 1.5° head tilt planned: its mount isn't drawn yet", "3"),
-    ("No RTC4 bought: a fallback; the board's Jan 12 gate and its pass mark", "1, 3, 4, 6, 7, 8"),
-    ("Port plate S in place of MK-07; five Xometry pieces for $820", "2, 3"),
-    ("Chiller: the CW-6000DN ruled out; loop R and the review's pick", "1, 5, 6, 8"),
-    ("The laser's C13 cord: 15 A at most", "4, 5"),
-    ("New gaps: the window, the door's latch, MK-05's countersinks, the used head and lens", "3"),
+    ("Timeline from the review's middle case: first tracks Jan 28, coupons Feb 8", "1, 2, 5, 6, 7"),
+    ("Beam dump: the Kentek ABD-2CNP, with a −12 mm lens before it", "1, 3, 4, 5, 6"),
+    ("A 1.5° head tilt planned: its mount isn't drawn yet", "1, 2, 3, 6"),
+    ("No RTC4 bought: a fallback; the board's Jan 12 gate and its pass mark", "1, 2, 3, 4, 6, 7, 8"),
+    ("Port plate S in place of MK-07; five Xometry pieces for $820", "1, 2, 3"),
+    ("Chiller: the CW-6000DN ruled out; loop R and the review's pick", "1, 4, 5, 6, 7, 8"),
+    ("The laser's C13 cord: 15 A at most", "1, 4, 5"),
+    ("New gaps: the window, the door's latch, MK-05's countersinks, the used head and lens", "1, 2, 3"),
 ]
 
 

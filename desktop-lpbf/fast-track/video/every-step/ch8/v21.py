@@ -109,6 +109,8 @@ def edits() -> dict:
                    "Laser's flow, bucket test": F("Laser's flow, loop R", "3.7-6.1 L/min", "model")}))
     E["8.0087"] = ("What this chapter still lacks", dict(
         rows={6: {"text": "The chiller and loop R's booster: on the Jan 4 list; the nozzle's cleaning"}}))
+    E["8.0088"] = ("Where the files disagree", dict(
+        rows={1: {"value": "$787 under (Dec 19); $971 (PR 562)", "tag": "model"}}))
     return E
 
 

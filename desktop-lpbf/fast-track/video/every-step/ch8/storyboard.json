@@ -4507,8 +4507,8 @@
      },
      {
       "text": "The budget: three PRs each re-ran it",
-      "value": "$971.18 under (PR 562)",
-      "tag": "source"
+      "value": "$787 under (Dec 19); $971 (PR 562)",
+      "tag": "model"
      },
      {
       "text": "Argon for a three-bar T3: PR 562 vs the audit",
@@ -4547,7 +4547,8 @@
     561,
     562
    ],
-   "min_s": 10
+   "min_s": 10,
+   "v21": "changed"
   },
   {
    "id": "8.0089",

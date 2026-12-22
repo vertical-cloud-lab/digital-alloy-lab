@@ -149,35 +149,35 @@
      ],
      [
       "Timeline from the review's middle case: first tracks Jan 28, coupons Feb 8",
-      "1, 6"
+      "1, 2, 5, 6, 7"
      ],
      [
       "Beam dump: the Kentek ABD-2CNP, with a −12 mm lens before it",
-      "3, 6"
+      "1, 3, 4, 5, 6"
      ],
      [
       "A 1.5° head tilt planned: its mount isn't drawn yet",
-      "3"
+      "1, 2, 3, 6"
      ],
      [
       "No RTC4 bought: a fallback; the board's Jan 12 gate and its pass mark",
-      "1, 3, 4, 6, 7, 8"
+      "1, 2, 3, 4, 6, 7, 8"
      ],
      [
       "Port plate S in place of MK-07; five Xometry pieces for $820",
-      "2, 3"
+      "1, 2, 3"
      ],
      [
       "Chiller: the CW-6000DN ruled out; loop R and the review's pick",
-      "1, 5, 6, 8"
+      "1, 4, 5, 6, 7, 8"
      ],
      [
       "The laser's C13 cord: 15 A at most",
-      "4, 5"
+      "1, 4, 5"
      ],
      [
       "New gaps: the window, the door's latch, MK-05's countersinks, the used head and lens",
-      "3"
+      "1, 2, 3"
      ]
     ],
     "tags": [
@@ -447,28 +447,28 @@
      ],
      [
       "2  Making parts",
-      "562 (57), 504 (31), 545 (23)",
-      "87 of 102"
+      "562 (58), 504 (31), 545 (23), 556 (1)",
+      "89 of 103"
      ],
      [
       "3  Assembly, step by step",
-      "498 (94), 562 (28)",
-      "119 of 191"
+      "498 (90), 562 (29), 504 (3)",
+      "118 of 195"
      ],
      [
       "4  Wiring and gas",
-      "506 (53), 500 (12), 561 (9), 556 (7), 517 (6), 562 (4), 510 (4)",
-      "70 of 103"
+      "506 (56), 500 (12), 561 (9), 556 (7), 517 (6), 562 (4), 510 (4)",
+      "73 of 107"
      ],
      [
       "5  Installation in CB 154",
-      "500 (38), 562 (18), 561 (14), 517 (4), 505 (3), 506 (1)",
-      "51 of 61"
+      "500 (32), 562 (18), 561 (12), 517 (4), 505 (3), 506 (2)",
+      "46 of 62"
      ],
      [
       "6  Testing and commissioning",
-      "508 (24), 562 (18), 510 (15), 556 (14), 505 (10), 563 (8), 561 (8), 500 (7), 506 (2), 517 (1)",
-      "70 of 94"
+      "508 (26), 562 (17), 510 (15), 556 (14), 505 (12), 561 (8), 500 (6), 563 (5), 506 (2), 517 (1)",
+      "71 of 96"
      ],
      [
       "7  Operation",
@@ -513,39 +513,39 @@
     "rows": [
      [
       "1  Ordering, receiving and incoming tests",
-      "63",
+      "68",
       "8",
-      "71 of 120"
+      "76 of 120"
      ],
      [
       "2  Making parts",
-      "0",
-      "0",
-      "0 of 102"
+      "44",
+      "1",
+      "45 of 103"
      ],
      [
       "3  Assembly, step by step",
-      "0",
-      "0",
-      "0 of 191"
+      "35",
+      "4",
+      "39 of 195"
      ],
      [
       "4  Wiring and gas",
-      "0",
-      "0",
-      "0 of 103"
+      "17",
+      "4",
+      "21 of 107"
      ],
      [
       "5  Installation in CB 154",
-      "0",
-      "0",
-      "0 of 61"
+      "24",
+      "1",
+      "25 of 62"
      ],
      [
       "6  Testing and commissioning",
-      "0",
-      "0",
-      "0 of 94"
+      "27",
+      "2",
+      "29 of 96"
      ],
      [
       "7  Operation",
@@ -555,9 +555,9 @@
      ],
      [
       "8  Maintenance and failure recovery",
-      "12",
+      "13",
       "0",
-      "12 of 89"
+      "13 of 89"
      ]
     ],
     "tags": [
@@ -585,39 +585,39 @@
    "say": "Work through the video one chapter at a time. When a step is missing, wrong, or out of order, pause and leave a YouTube comment with the time stamp. That feedback is what this video is for.",
    "visual": {
     "type": "list",
-    "title": "Eight chapters",
+    "title": "Eight chapters (start times)",
     "rows": [
      {
       "text": "1  Ordering, receiving and incoming tests",
-      "value": ""
+      "value": "0:05:13"
      },
      {
       "text": "2  Making parts",
-      "value": ""
+      "value": "0:46:36"
      },
      {
       "text": "3  Assembly, step by step",
-      "value": ""
+      "value": "1:20:05"
      },
      {
       "text": "4  Wiring and gas",
-      "value": ""
+      "value": "2:01:17"
      },
      {
       "text": "5  Installation in CB 154",
-      "value": ""
+      "value": "2:34:52"
      },
      {
       "text": "6  Testing and commissioning",
-      "value": ""
+      "value": "2:54:00"
      },
      {
       "text": "7  Operation",
-      "value": ""
+      "value": "3:26:09"
      },
      {
       "text": "8  Maintenance and failure recovery",
-      "value": ""
+      "value": "3:56:15"
      }
     ]
    },
