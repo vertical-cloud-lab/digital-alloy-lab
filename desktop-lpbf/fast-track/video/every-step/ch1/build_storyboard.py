@@ -2241,6 +2241,9 @@ def main():
         draw_chiller(c)
         draw_cuts(c)
         draw_composites()
+        import v21  # v2.1 (2026-12-22): the Dec 18 orders and the Dec 19 review, laid over v2's beats
+        v21.draw(v21.load(es), globals())
+    S.beats = v21.apply(S.beats, es, globals())
     for b in S.beats:
         b["say"] = us(b["say"])
         b["heading"] = us(b["heading"])
