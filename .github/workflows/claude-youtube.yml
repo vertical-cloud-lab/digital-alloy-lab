@@ -70,9 +70,9 @@ jobs:
           FRONT_CAM_PASSWORD: ${{ secrets.FRONT_CAM_PASSWORD }}
           FRONT_CAM_USERNAME: ${{ vars.FRONT_CAM_USERNAME }}
           FRONT_CAM_HOSTNAME: ${{ vars.FRONT_CAM_HOSTNAME }}
-          HMI_CAM_PASSWORD: ${{ secrets.HMI_CAM_PASSWORD }}
-          HMI_CAM_USERNAME: ${{ vars.HMI_CAM_USERNAME }}
-          HMI_CAM_HOSTNAME: ${{ vars.HMI_CAM_HOSTNAME }}
+          MELT_CAM_PASSWORD: ${{ secrets.MELT_CAM_PASSWORD }}
+          MELT_CAM_USERNAME: ${{ vars.MELT_CAM_USERNAME }}
+          MELT_CAM_HOSTNAME: ${{ vars.MELT_CAM_HOSTNAME }}
           ROOM_CAM_PASSWORD: ${{ secrets.ROOM_CAM_PASSWORD }}
           ROOM_CAM_USERNAME: ${{ vars.ROOM_CAM_USERNAME }}
           ROOM_CAM_HOSTNAME: ${{ vars.ROOM_CAM_HOSTNAME }}
