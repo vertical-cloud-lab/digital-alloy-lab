@@ -44,7 +44,7 @@ jobs:
           fetch-depth: 1
 
       # Same ephemeral tailnet join as claude.yml (the federated identity only
-      # mints keys for all four tags together). Useful because YouTube blocks
+      # mints keys for all five tags together). Useful because YouTube blocks
       # yt-dlp downloads from datacenter IPs, so pulling channel video has to go
       # through a Pi's residential IP. Not needed for API calls.
       - name: Connect to Tailscale
@@ -53,7 +53,7 @@ jobs:
         with:
           oauth-client-id: ${{ secrets.TS_OAUTH_CLIENT_ID }}
           audience: ${{ secrets.TS_AUDIENCE }}
-          tags: tag:rpi-5-3ray,tag:rpi-5-6ktj,tag:rpi-zero2w-ex3f,tag:rpi-5-des4
+          tags: tag:rpi-5-3ray,tag:rpi-5-6ktj,tag:rpi-zero2w-ex3f,tag:rpi-5-des4,tag:rpi-5-c3po
 
       - name: Run Claude Code
         uses: anthropics/claude-code-action@v1

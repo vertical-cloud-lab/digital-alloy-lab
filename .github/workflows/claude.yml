@@ -183,8 +183,8 @@ jobs:
       # subjects matching
       # repo:vertical-cloud-lab@228975003/digital-alloy-lab@1421253647:* and mints
       # keys for exactly tag:rpi-5-3ray + tag:rpi-5-6ktj + tag:rpi-zero2w-ex3f +
-      # tag:rpi-5-des4 (the CubXL Pi, for the EZstat PC), so `tags:` must list
-      # all four; requesting a subset fails. It is separate from robot-arms' identity,
+      # tag:rpi-5-des4 (the CubXL Pi, for the EZstat PC) + tag:rpi-5-c3po, so `tags:`
+      # must list all five; requesting a subset fails. It is separate from robot-arms' identity,
       # so neither repo reaches the other's Pis. What a runner may do on the Pis
       # is bounded by the tailnet policy in vertical-cloud-lab/tailscale-policy
       # (SSH within each tag, tcp:22 only).
@@ -213,7 +213,7 @@ jobs:
         with:
           oauth-client-id: ${{ secrets.TS_OAUTH_CLIENT_ID }}
           audience: ${{ secrets.TS_AUDIENCE }}
-          tags: tag:rpi-5-3ray,tag:rpi-5-6ktj,tag:rpi-zero2w-ex3f,tag:rpi-5-des4
+          tags: tag:rpi-5-3ray,tag:rpi-5-6ktj,tag:rpi-zero2w-ex3f,tag:rpi-5-des4,tag:rpi-5-c3po
 
       # Copilot-style model selector: @claude+<model>[:<effort>]
       # Examples: @claude, @claude+opus-5, @claude+opus-4.8:max, @claude:high
