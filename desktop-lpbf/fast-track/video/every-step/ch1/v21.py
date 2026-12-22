@@ -344,8 +344,8 @@ def timeline_beats() -> dict:
                 facts=[F("End taps", "$46, about 1 h", "estimate"), F("S1 parts", "about $7,000", "estimate"),
                        F("Card by Dec 28", "first tracks about Jan 22", "model")])
     rest = dict(heading="The rest lands mid-January", v21="changed",
-                say="The bars before were the December 17 plan, approved that Thursday. Only twelve orders went "
-                    "through, on December 18, so everything else now reaches its vendor about January 5. In the "
+                say="The rest of the order wasn't placed on December 17 as the plan had it. Only twelve orders "
+                    "went through, on December 18, so everything else now reaches its vendor about January 5. In the "
                     "review's middle case, SendCutSend's S one pieces land January 13, the bench and the 24 volt "
                     "supply January 14, and 80/20's lengths January 15, if they are cut only. Then S one's frame "
                     "and the cabinet wiring are done Tuesday, January 19.",
@@ -517,7 +517,7 @@ def edits(c: dict) -> dict:
         say="The Cloudray C W six thousand D N was ruled out on December 18. The review's pick is Boss Laser's C W "
             "six thousand, about $1,500, if Boss confirms a 110 volt model at 10.2 amps or less and Sterling accepts "
             "going about $400 over the cap. Otherwise Boss's C W fifty-two hundred, $747, rated 1.43 kilowatts "
-            "against a load of 1.2 to 1.5. Neither is bought. Order by January 6.",
+            "against a load of 1.2 to 1.5 kilowatts. Neither is bought. Order by January 6.",
         visual=table("The chiller (review section 5)", ["Unit", "Cost", "Bought if"],
                      [["Cloudray CW-6000DN", "$999", "ruled out Dec 18"],
                       ["Boss CW-6000 (SKU 400019)", "$1,395, 3 kW", "Boss confirms 110 V at 10.2 A or less, and the cap may go about $400 over"],
@@ -730,7 +730,7 @@ def edits(c: dict) -> dict:
         heading="The chiller: capacity, pressure and current",
         gap="Not answered yet: Boss Laser on a 110 V CW-6000 at 10.2 A or less",
         say="The review found three chiller risks. The order list's $747 unit is Boss's C W fifty-two hundred, "
-            "rated 1.43 kilowatts, not the 2.4 it was taken for, against a load of 1.2 to 1.5. A series loop ran "
+            "rated 1.43 kilowatts, not the 2.4 it was taken for, against a load of 1.2 to 1.5 kilowatts. A series loop ran "
             "the laser at the top of I P G's 1.5 to 3.5 bar window, past it if a line blocks: loop R puts the "
             "laser alone on the chiller, with a booster whose relief is set to 35 P S I. And the chiller must draw "
             "10.2 amps or less on circuit C.",
