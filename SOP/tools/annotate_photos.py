@@ -373,7 +373,7 @@ def build(src):
              tips=[(1110, 1240)]),
         dict(side="R", pos=1850, title="PROTECTIVE CUP", text="Covers the transducer. Never knock it",
              tips=[(1110, 1850)]),
-        dict(side="L", pos=1300, title="HANDLES", text="Turn the tower to square or aim the plate",
+        dict(side="L", pos=1300, title="HANDLES", text="Turn the tower, or slide it up or down, to square and aim the plate",
              tips=[(660, 1570), (1235, 1325)]),
     ]), "fig9-tower-door.jpg")
 

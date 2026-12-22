@@ -383,7 +383,7 @@ get into every crevice. Use the anti-static brushes.
    falls out.
 2. The graphite through-hole pieces under the nozzle, in the roof of the chamber. Powder collects
    there: take care to clean them.
-3. The view port.
+3. The main view port.
 4. The ceiling, then the walls.
 5. The ultrasonic tower door: its back view port, the tower, the plate, and every flat or sloping
    surface of the tower. Powder builds up behind the guard plate on the door: clean there too.

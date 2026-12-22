@@ -3,7 +3,9 @@
     pip install markdown
     python SOP/tools/build_pdf.py
 
-Needs Google Chrome or Chromium for the PDF step. US Letter, one major section per page.
+Needs Google Chrome or Chromium for the PDF step, and PyMuPDF (pip install pymupdf) to put page
+numbers in the contents: the page is built once, the page of each heading read back, then built again.
+US Letter.
 """
 
 import os
@@ -13,6 +15,7 @@ import subprocess
 import tempfile
 
 import markdown
+import pymupdf
 
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(HERE, "atomizer-sop.md")
@@ -22,7 +25,7 @@ CSS = """
 @page {
   size: Letter;
   margin: 0.5in 0.55in 0.6in 0.55in;
-  @bottom-left { content: "Atomizer SOP · Rev. 2026-12-21"; font: 8pt Lato, sans-serif; color: #555; }
+  @bottom-left { content: "Atomizer SOP · Rev. REVISION"; font: 8pt Lato, sans-serif; color: #555; }
   @bottom-right { content: "Page " counter(page) " of " counter(pages); font: 8pt Lato, sans-serif; color: #555; }
 }
 html { font: 10.5pt/1.35 Lato, "Liberation Sans", sans-serif; color: #111; }
@@ -71,17 +74,48 @@ table.video img { width: 1.15in; display: block; }
 p.example { font-size: 9.5pt; border-left: 3px solid #1d3f8f; padding: 2pt 0 2pt 8pt; }
 table.example { break-inside: avoid; margin-top: 2pt; }
 table.example th, table.example td { padding: 1pt 4pt; }
+h2#contents { margin-top: 8pt; }
+.toc { columns: 2; column-gap: 0.4in; font-size: 10pt; line-height: 1.3; margin: 4pt 0 8pt; }
+.toc .te { break-inside: avoid; margin: 0 0 3.5pt; }
+.toc a.l2 { display: flex; align-items: baseline; font-weight: 700; }
+.toc .dots { flex: 1; border-bottom: 1.3px dotted #888; margin: 0 4pt; min-width: 0.3in; }
+.toc .subs { font-size: 8.6pt; color: #333; padding-left: 1.1em; line-height: 1.3; }
+.toc .subs .pg { font-weight: 700; }
+.mk { position: absolute; font-size: 2px; color: white; }
+ol > li.test { background: #fff3c4; border: 1.6px solid #d99a00; border-radius: 4px; padding: 3pt 5pt 3pt 1.75em; margin: 5pt 0; }
+ol > li.test::before { left: 0.4em; top: 0.48em; }
 """
 
-# Sections that start on a new page when printed
-NEWPAGE = ["2. The controls", "3. Start Up", "4. Load", "5. Configure", "6. Atomizer Trial", "7. Cool Down",
-           "8. Powder", "11. Troubleshooting", "12. Maintenance"]
+# Sections that start on a new page when printed. The rest follow on, so short ones don't leave pages blank
+NEWPAGE = ["1. Safety", "3. Start Up", "4. Load", "5. Configure", "6. Atomizer Trial"]
 # Subsections (h3) that start on a new page when printed, so a short one isn't split from its steps
 NEWPAGE_SUB = []
 
 
 def slug(title):
     return re.sub(r"[^a-z0-9]+", "-", title.lower()).strip("-")
+
+
+def contents(body, pages=None):
+    """The contents box: each section with its page, and its subsections in smaller type under it."""
+    heads = re.findall(r'<h([23])(?: class="[^"]*")? id="([^"]+)">(.*?)</h[23]>', body)
+    out, cur = [], None
+    for level, hid, title in heads:
+        if hid == "contents":
+            continue
+        title = re.sub(r"<[^>]+>", "", title)
+        pg = str(pages.get(hid, "00")) if pages else "00"
+        if level == "2":
+            cur = {"main": '<a class="l2" href="#%s"><span>%s</span><span class="dots"></span><span>%s</span></a>'
+                   % (hid, title, pg), "subs": []}
+            out.append(cur)
+        elif cur is not None:
+            cur["subs"].append('<a href="#%s">%s&nbsp;<span class="pg">%s</span></a>' % (hid, title, pg))
+    html = []
+    for e in out:
+        subs = '<div class="subs">%s</div>' % " · ".join(e["subs"]) if e["subs"] else ""
+        html.append('<div class="te">%s%s</div>' % (e["main"], subs))
+    return '<div class="toc">%s</div>' % "".join(html)
 
 
 def html_body(md_text):
@@ -110,6 +144,9 @@ def html_body(md_text):
                             '<section class="sub" style="break-before: page"><h3 id="%s">' % slug(title))
     # The run-log example table: tighter rows, kept on one page
     body = re.sub(r'(<p class="example">.*?</p>\s*)<table>', r'\1<table class="example">', body, flags=re.S)
+    # The emphasized test steps get a box
+    body = re.sub(r"<li>(\s*<p>)?<strong>TEST THE", lambda m: '<li class="test">%s<strong>TEST THE' % (m.group(1) or ""),
+                  body)
     # Keep a number on the same line as its unit
     body = re.sub(r"(\d) (°C|N·m|mbar|bar|ppm|kHz|Hz|psi|g|mm|kg|%)(?=[\s.,;:)<])", "\\1\u00a0\\2", body)
     # In print the badge already sets the panel apart, so drop the colon after it
@@ -117,19 +154,51 @@ def html_body(md_text):
     return body
 
 
+def render(body, css, out, tmp):
+    page = ('<!doctype html><html><head><meta charset="utf-8"><title>Atomizer SOP</title><style>%s</style></head>'
+            '<body>%s</body></html>' % (css, body))
+    chrome = next(c for c in ("google-chrome", "chromium", "chromium-browser") if shutil.which(c))
+    path = os.path.join(tmp, "sop.html")
+    with open(path, "w", encoding="utf-8") as f:
+        f.write(page)
+    subprocess.run([chrome, "--headless=new", "--no-sandbox", "--disable-gpu", "--no-pdf-header-footer",
+                    "--user-data-dir=" + os.path.join(tmp, "profile"),
+                    "--print-to-pdf=" + out, "file://" + path], check=True, capture_output=True)
+
+
+def with_toc(body, pages=None, markers=False):
+    """Swap the Markdown contents list for the contents box; optionally tag each heading with its id."""
+    body = re.sub(r'(<h2 id="contents">.*?</h2>)\s*<ul>.*?</ul>', lambda m: m.group(1) + contents(body, pages),
+                  body, count=1, flags=re.S)
+    if markers:
+        body = re.sub(r'(<h[23] (?:class="newpage" )?id="([^"]+)">)', r'\1<span class="mk">@@\2@@</span>', body)
+    return body
+
+
 def main():
     with open(SRC, encoding="utf-8") as f:
-        body = html_body(f.read())
-    page = '<!doctype html><html><head><meta charset="utf-8"><title>Atomizer SOP</title><style>%s</style></head><body>%s</body></html>' % (CSS, body)
-    chrome = next(c for c in ("google-chrome", "chromium", "chromium-browser") if shutil.which(c))
+        md_text = f.read()
+    rev = re.search(r"Revision (\d{4}-\d{2}-\d{2})", md_text).group(1)
+    css = CSS.replace("REVISION", rev)
+    body = html_body(md_text)
     with tempfile.TemporaryDirectory() as tmp:
-        path = os.path.join(tmp, "sop.html")
-        with open(path, "w", encoding="utf-8") as f:
-            f.write(page)
-        subprocess.run([chrome, "--headless=new", "--no-sandbox", "--disable-gpu", "--no-pdf-header-footer",
-                        "--user-data-dir=" + os.path.join(tmp, "profile"),
-                        "--print-to-pdf=" + OUT, "file://" + path], check=True, capture_output=True)
-    print("wrote", OUT, os.path.getsize(OUT) // 1024, "KB")
+        # Pass 1: placeholder page numbers, and a marker in each heading to find its page
+        probe = os.path.join(tmp, "probe.pdf")
+        render(with_toc(body, markers=True), css, probe, tmp)
+        pages = {}
+        for i, pg in enumerate(pymupdf.open(probe)):
+            for hid in re.findall(r"@@([^@\s]+)@@", pg.get_text()):
+                pages.setdefault(hid, i + 1)
+        # Pass 2: the real page numbers (same width as the placeholders, so nothing moves)
+        render(with_toc(body, pages), css, OUT, tmp)
+        # Check: the final PDF has the same page count, and each heading on the page the contents give
+        final = pymupdf.open(OUT)
+        assert final.page_count == pymupdf.open(probe).page_count, "page count changed between passes"
+        heads = dict((hid, re.sub(r"<[^>]+>", "", t)) for hid, t in re.findall(r'<h[23](?: class="[^"]*")? id="([^"]+)">(.*?)</h[23]>', body))
+        for hid, n in pages.items():
+            if heads.get(hid) and heads[hid].split()[0] not in final[n - 1].get_text():
+                print("check page of", hid)
+        print("wrote", OUT, os.path.getsize(OUT) // 1024, "KB,", final.page_count, "pages")
 
 
 if __name__ == "__main__":
