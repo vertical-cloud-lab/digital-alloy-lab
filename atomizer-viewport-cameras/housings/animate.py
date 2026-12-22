@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Assembly animations and stills of the three housings on the rePowder model (viz3d/).
 
-Each unit is put together off the machine, then pushed onto its window; the top unit is built up on the cabinet and
-swung to its parked dimple and back while the lid opens. The housings are housings.py's parts, placed with
+Each unit is put together off the machine, then pushed onto its window; the top unit is built up on the cabinet, the
+lid opens past it, and it is lifted out of its dock and put back. The housings are housings.py's parts, placed with
 housings.placements(); the machine is viz3d/model.py (with Gage's 21 Dec numbers) drawn with viz3d/scene.py.
 
     xvfb-run -a -s "-screen 0 1920x1080x24" python animate.py            # -> renders/*.gif, *_still.png, overall.png
@@ -40,6 +40,7 @@ def tess(shape, tol=0.15) -> pv.PolyData:
 PL = H.placements(MD)
 G = H.top_geometry(MD)
 PIECES = H.all_pieces()
+ARM_GAP = min(v["arm_gap_mm"] for v in H.lid_swing(PIECES, MD).values())
 
 
 def world(unit, local):
@@ -92,7 +93,7 @@ def new_scene(name, title) -> S.Scene:
 
 # ================================================================================================= front
 def front():
-    sc = new_scene("front_unit_assembly", "Front port: two cameras and a 5 in screen on AMAZEMET's LED ring")
+    sc = new_scene("front_unit_assembly", "Front port: one camera and a 5 in screen on AMAZEMET's LED ring, no screws")
     N = add_unit(sc, "front", {"display_5in_hdmi": "bezel"})
     for st in ("box", "cameras", "pi", "bezel"):
         sc.show(N[st], 0.0)
@@ -108,31 +109,27 @@ def front():
     sc.step("F.0", "The front port, as measured on 21 Dec: AMAZEMET's LED ring sits on the DN100 window nut; its axis "
             "rises 41 deg. The furnace's foot touches the ring's back edge, so the unit stays inside the ring's face.",
             1.5, hold=1.5, labels=lab_ring)
-    sc.step("F.1", "Printed box (black PETG). Its base plate sits on the ring's 140 mm face; a round spigot drops into "
-            "the ring's 65 mm hole.", 2.0, fly(sc, "front:box", N["box"], (0, 0, 1), 80.0), hold=0.8,
-            cam_to=cam_unit)
-
+    sc.step("F.1", "Printed box (black PETG): a 12-sided spigot in a TPU sleeve fits the ring's 12-sided hole, and a lip "
+            "cups the ring's bottom three facets. Nothing screws into the ring.", 2.2,
+            fly(sc, "front:box", N["box"], (0, 0, 1), 80.0), hold=0.8, cam_to=cam_unit)
     def cams(u):
         fly(sc, "front:cameras", N["cameras"], (0, 0, 1), 90.0)(u)
         sc.show(N["box"], 1.0 - 0.7 * min(1.0, u * 3))
-    sc.step("F.2", "HQ Camera (M12, 16 mm lens) and Camera Module 3 Wide on their bosses, lenses down through the "
-            "plate into the ring's hole; 35 mm above the glass.", 2.0, cams, hold=1.0,
-            labels=[("HQ M12", world("front", (H.F_XQ, -12, 0)), (0.15, 0.35)),
-                    ("Module 3 Wide", world("front", (H.F_XW, -12, 0)), (0.85, 0.40))])
-    sc.step("F.3", "Pi 5 with its Active Cooler on four M2.5 inserts, over the cameras. Its USB-C power comes out of the "
+    sc.step("F.2", "One camera, the HQ Camera (M12, 16 mm lens), on the port's axis and square to the glass; its lens "
+            "goes down into the spigot.", 2.0, cams, hold=1.0,
+            labels=[("HQ Camera M12", world("front", (0, -14, 0)), (0.15, 0.35))])
+    sc.step("F.3", "Pi 5 with its Active Cooler on four M2.5 inserts, over the camera. Its USB-C power comes out of the "
             "bottom wall.", 1.8, fly(sc, "front:pi", N["pi"], (0, 0, 1), 90.0), hold=0.8)
-
     def bez(u):
         fly(sc, "front:bezel", N["bezel"], (0, 0, 1), 90.0)(u)
         sc.show(N["box"], 0.3 + 0.7 * u)
     sc.step("F.4", "The 5 in HDMI screen sits in the bezel, which closes the box with four M3 screws into inserts.",
             1.8, bez, hold=0.8)
-
     def on(u):
         sc.gmat["front:unit"] = S.T((0, 0, off * (1 - u)))
-    sc.step("F.5", "Onto the ring: the spigot centers it; four M4 screws for plastic go into the ring's face (drill "
-            "through the plate's holes). The pod and its switch stay clear.", 2.5, on, hold=1.6, cam_to=cam_far,
-            still=True)
+    sc.step("F.5", "Onto the ring: the spigot pushes into the hole and the lip hooks under the ring's bottom edge. The "
+            "port slopes, so the unit's own weight holds it on. Pull it straight off.", 2.5, on, hold=1.6,
+            cam_to=cam_far, still=True)
     mid = world("front", (0, 0, 30))
     side = [tuple(mid + np.array([-820.0, -260.0, 160.0])), tuple(mid + np.array([0, -10.0, -30.0])), (0, 0, 1)]
     sc.step("F.6", "From the side: the unit stands 62 mm off the ring along the port's axis, and the screen faces the "
@@ -185,64 +182,55 @@ def door():
 
 # =================================================================================================== top
 def top():
-    sc = new_scene("top_unit_assembly", "Lid window: HQ Camera on a swing arm from the cabinet's top")
+    sc = new_scene("top_unit_assembly", "Lid window: Camera Module 3 on a magnetic arm from the cabinet's top")
     N = add_unit(sc, "top", {})
     for st in N:
         sc.show(N[st], 0.0)
-    for st in ("hub", "arm", "pod", "box"):
-        sc.parent[f"top:{st}"] = "top:swing"
-    sc.parent["top:swing"] = "top:unit"
-    sc.gmat["top:swing"] = np.eye(4)
+    for st in ("base", "arm", "pod"):
+        sc.parent[f"top:{st}"] = "top:lift"
+    sc.parent["top:lift"] = "top:unit"
+    sc.gmat["top:lift"] = np.eye(4)
     # the line of sight, from the lens through the window to the melt (world, its own group)
     line = pv.Line(G["lens"], G["aim"]).tube(radius=2.0, n_sides=12)
     sc.add("sight", line, (0.85, 0.10, 0.08), "sightline", opacity=0.9, shown=False)
-    post = G["post"]
-    focal = (post + G["lens"]) / 2 + np.array([0, 0, 60.0])
+    base = G["base"]
+    focal = (base + G["lens"]) / 2 + np.array([0, 0, 60.0])
     cam_a = [tuple(focal + np.array([-950.0, -1150.0, 560.0])), tuple(focal), (0, 0, 1)]
-    cam_b = [tuple(focal + np.array([-760.0, -760.0, 260.0])), tuple(focal + np.array([0, -60.0, -40.0])), (0, 0, 1)]
-    cam_park = [tuple(focal + np.array([-1250.0, -1000.0, 900.0])), tuple(focal + np.array([0, 60.0, -60.0])),
-                (0, 0, 1)]
+    cam_b = [tuple(focal + np.array([-700.0, -700.0, 300.0])), tuple(focal + np.array([0, -40.0, -30.0])), (0, 0, 1)]
+    cam_lid = [tuple(focal + np.array([-1250.0, -1000.0, 900.0])), tuple(focal + np.array([0, 60.0, -60.0])),
+               (0, 0, 1)]
     sc.cam = cam_a
     sc.step("T.0", "The lid window, as measured: 68 x 58 mm on a 45 deg facet. The arm stands on the blue cabinet, "
             "whose top is 1603 mm (63 1/8 in) off the floor.", 1.5, hold=1.2,
             labels=[("lid window", G["window"], (0.20, 0.40)),
-                    ("cabinet top", post + np.array([60.0, 40.0, 0.0]), (0.85, 0.35))])
-    sc.step("T.1", "Switchable magnetic base on the cabinet's top, and a 5/8 in aluminum post screwed into it.", 1.8,
-            fly(sc, "top:base", N["base"], (0, 0, 1), 160.0), hold=0.6)
-    sc.step("T.2", "Printed detent collar (clamped, M4) and hub (turns on the post; M6 ball plunger into the collar's "
-            "dimples), with a shaft collar on top.", 1.8, fly(sc, "top:hub", N["hub"], (0, 0, 1), 120.0), hold=0.6,
-            cam_to=cam_b)
-    h = G["heading"]
-    sc.step("T.3", "A 500 mm 2020 extrusion slides into the hub; an M5 into a T-nut locks it.", 1.8,
-            fly(sc, "top:arm", N["arm"], -h, 300.0), hold=0.6)
-    sc.step("T.4", "Camera pod (ASA or PA6-CF): HQ Camera, 16 mm C lens, hot mirror and ND, on a yoke that tilts and "
-            "pans on two M5 bolts. Lens 200 mm from the window.", 2.0,
-            fly(sc, "top:pod", N["pod"], (0, 0, -1), 120.0), hold=0.6)
-    sc.step("T.5", "Display box at the tip: the Pi 5 behind a 2.8 in DSI screen, facing the operator, on one M5.", 1.8,
-            fly(sc, "top:box", N["box"], (0, 0, -1), 120.0), hold=0.6)
-
+                    ("cabinet top", base + np.array([60.0, 40.0, 0.0]), (0.85, 0.35))])
+    sc.step("T.1", "A printed dock with four magnets sits on the cabinet top where Gage pointed. The Neoteck magnetic "
+            "base slides into it, and its switch turns the magnet on.", 2.0,
+            fly(sc, "top:base", N["base"], (0, 0, 1), 160.0), hold=0.6, cam_to=cam_b)
+    sc.step("T.2", "The base's two arms (5 in and 4.5 in) lock with one knob. Its clamp holds a 3/8 in steel rod, "
+            "10 in long.", 2.0, fly(sc, "top:arm", N["arm"], (0, 0, 1), 140.0), hold=0.6)
+    sc.step("T.3", "Camera pod (ASA) on the rod's end: a Camera Module 3, its lens 200 mm from the window on the line "
+            "to the melt. An M3 set screw holds it on the rod.", 2.0,
+            fly(sc, "top:pod", N["pod"], -G["ey"], 120.0), hold=0.6)
+    sc.step("T.4", "The Pi 5 and the 2.8 in screen go in a box beside the dock, facing the operator; a 1 m camera "
+            "cable runs along the arm.", 1.8, fly(sc, "top:box", N["box"], (0, 0, 1), 120.0), hold=0.6)
     def sight(u):
         sc.show(["sight"], u)
-    sc.step("T.6", f"The camera looks through the window to the melt, {G['below_level']:.0f} deg below level and "
-            f"{G['off_normal']:.0f} deg off the window's normal.", 1.5, sight, hold=1.2, cam_to=cam_a,
-            labels=[("line of sight", (G["lens"] + G["window"]) / 2, (0.18, 0.55))], still=True)
-
-    def park(u):
-        sc.gmat["top:swing"] = S.R((0, 0, 1), H.T_PARK * u)
-        sc.show(["sight"], 1.0 - u)
-    sc.step("T.7", "For loading the crucible, swing the arm back over the cabinet: it clicks into the parked dimple, "
-            "90 deg round.", 2.2, park, hold=0.6, cam_to=cam_park)
+    sc.step("T.5", f"The camera looks through the window to the melt, {G['below_level']:.0f} deg below level and "
+            f"{G['off_normal']:.0f} deg off the window's normal, {G['melt_dist']:.0f} mm away.", 1.5, sight,
+            hold=1.2, cam_to=cam_a, labels=[("line of sight", (G["lens"] + G["window"]) / 2, (0.18, 0.55))],
+            still=True)
     hinge = np.asarray(MD.HINGE, float)
-
     def lid(u):
         sc.gmat["hood"] = S.R((0, -1, 0), 105.0 * math.sin(math.pi * u), hinge)
-    sc.step("T.8", "The lid opens and closes under the parked arm.", 3.0, lid, hold=0.4)
-
-    def back(u):
-        sc.gmat["top:swing"] = S.R((0, 0, 1), H.T_PARK * (1 - u))
-        sc.show(["sight"], u)
-    sc.step("T.9", "Swing it back: it clicks into the working dimple, and the camera is aimed as before.", 2.2, back,
-            hold=1.5, cam_to=cam_a)
+        sc.show(["sight"], 1.0 - min(1.0, 4 * u) if u < 0.5 else min(1.0, 4 * (u - 0.75)) if u > 0.75 else 0.0)
+    sc.step("T.6", f"The lid opens and closes past the arm: in the model the nearest gap is {ARM_GAP:.0f} mm. Check "
+            "it on the machine before the first run.", 3.2, lid, hold=0.4, cam_to=cam_lid)
+    def lift(u):
+        k = math.sin(math.pi * u)
+        sc.gmat["top:lift"] = S.T((0, 0, 90.0 * k))
+    sc.step("T.7", "To take it off, switch the magnet off and lift the base out of the dock. It goes back in the same "
+            "spot, aimed as before, as long as the knob stays locked.", 2.6, lift, hold=1.2, cam_to=cam_a)
     return sc.save()
 
 
@@ -281,7 +269,7 @@ def sections():
     """Each wall-mounted unit cut through its camera's axis, in its own frame, with the measured port."""
     from PIL import Image, ImageDraw
     out = HERE / "renders"
-    cuts = {"front": (H.F_XQ, 5.0, "Front unit on the LED ring, cut through the HQ Camera (up: 12 o'clock)"),
+    cuts = {"front": (0.0, 5.0, "Front unit on the LED ring, cut through the camera's axis (up: 12 o'clock)"),
             "door": (0.0, 10.0, "Door unit on the window nut, cut through its axis (up: up)")}
     import cadquery as cq
     for u, (x0, zc, title) in cuts.items():

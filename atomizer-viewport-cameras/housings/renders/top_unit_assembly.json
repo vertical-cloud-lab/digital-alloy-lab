@@ -1,7 +1,7 @@
 {
  "name": "top_unit_assembly",
  "fps": 15,
- "n_frames": 429,
+ "n_frames": 362,
  "size": [
   1280,
   720
@@ -15,57 +15,45 @@
   },
   {
    "label": "T.1",
-   "caption": "Switchable magnetic base on the cabinet's top, and a 5/8 in aluminum post screwed into it.",
+   "caption": "A printed dock with four magnets sits on the cabinet top where Gage pointed. The Neoteck magnetic base slides into it, and its switch turns the magnet on.",
    "start_frame": 58,
-   "end_frame": 93
+   "end_frame": 96
   },
   {
    "label": "T.2",
-   "caption": "Printed detent collar (clamped, M4) and hub (turns on the post; M6 ball plunger into the collar's dimples), with a shaft collar on top.",
-   "start_frame": 94,
-   "end_frame": 129
+   "caption": "The base's two arms (5 in and 4.5 in) lock with one knob. Its clamp holds a 3/8 in steel rod, 10 in long.",
+   "start_frame": 97,
+   "end_frame": 135
   },
   {
    "label": "T.3",
-   "caption": "A 500 mm 2020 extrusion slides into the hub; an M5 into a T-nut locks it.",
-   "start_frame": 130,
-   "end_frame": 165
+   "caption": "Camera pod (ASA) on the rod's end: a Camera Module 3, its lens 200 mm from the window on the line to the melt. An M3 set screw holds it on the rod.",
+   "start_frame": 136,
+   "end_frame": 174
   },
   {
    "label": "T.4",
-   "caption": "Camera pod (ASA or PA6-CF): HQ Camera, 16 mm C lens, hot mirror and ND, on a yoke that tilts and pans on two M5 bolts. Lens 200 mm from the window.",
-   "start_frame": 166,
-   "end_frame": 204
+   "caption": "The Pi 5 and the 2.8 in screen go in a box beside the dock, facing the operator; a 1 m camera cable runs along the arm.",
+   "start_frame": 175,
+   "end_frame": 210
   },
   {
    "label": "T.5",
-   "caption": "Display box at the tip: the Pi 5 behind a 2.8 in DSI screen, facing the operator, on one M5.",
-   "start_frame": 205,
-   "end_frame": 240
+   "caption": "The camera looks through the window to the melt, 68 deg below level and 23 deg off the window's normal, 448 mm away.",
+   "start_frame": 211,
+   "end_frame": 250
   },
   {
    "label": "T.6",
-   "caption": "The camera looks through the window to the melt, 68 deg below level and 23 deg off the window's normal.",
-   "start_frame": 241,
-   "end_frame": 280
+   "caption": "The lid opens and closes past the arm: in the model the nearest gap is 79 mm. Check it on the machine before the first run.",
+   "start_frame": 251,
+   "end_frame": 304
   },
   {
    "label": "T.7",
-   "caption": "For loading the crucible, swing the arm back over the cabinet: it clicks into the parked dimple, 90 deg round.",
-   "start_frame": 281,
-   "end_frame": 322
-  },
-  {
-   "label": "T.8",
-   "caption": "The lid opens and closes under the parked arm.",
-   "start_frame": 323,
-   "end_frame": 373
-  },
-  {
-   "label": "T.9",
-   "caption": "Swing it back: it clicks into the working dimple, and the camera is aimed as before.",
-   "start_frame": 374,
-   "end_frame": 428
+   "caption": "To take it off, switch the magnet off and lift the base out of the dock. It goes back in the same spot, aimed as before, as long as the knob stays locked.",
+   "start_frame": 305,
+   "end_frame": 361
   }
  ]
 }

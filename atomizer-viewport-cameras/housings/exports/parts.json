@@ -9,15 +9,30 @@
    "name": "front_box",
    "unit": "front",
    "material": "PETG, black",
-   "note": "base plate, spigot, walls, camera and Pi bosses; print on its base plate",
+   "note": "base plate, spigot, lip, walls, camera and Pi bosses; print standing on the spigot and lip (both end 18 mm under the plate), supports under the plate",
    "bbox_mm": [
     138.0,
-    138.0,
-    53.0
+    152.4,
+    64.3
    ],
-   "volume_cm3": 115.6,
-   "grams_petg": 147.0,
+   "volume_cm3": 127.8,
+   "grams_petg": 162.0,
    "stl": "exports/stl/front_box.stl",
+   "valid": true
+  },
+  {
+   "name": "front_sleeve",
+   "unit": "front",
+   "material": "TPU 95A",
+   "note": "TPU sleeve on the spigot: grips the ring's hole (0.2 mm a side); print upright",
+   "bbox_mm": [
+    65.4,
+    65.4,
+    11.5
+   ],
+   "volume_cm3": 2.8,
+   "grams_petg": 4.0,
+   "stl": "exports/stl/front_sleeve.stl",
    "valid": true
   },
   {
@@ -66,99 +81,69 @@
    "valid": true
   },
   {
-   "name": "top_detent_collar",
+   "name": "top_dock",
    "unit": "top",
-   "material": "ASA",
-   "note": "clamped to the post (M4); dimples for working and parked",
+   "material": "PETG",
+   "note": "U-shaped stop on the cabinet top that the base slides into; 4 magnets underneath",
    "bbox_mm": [
-    44.0,
-    52.0,
+    90.8,
+    66.8,
     14.0
    ],
-   "volume_cm3": 19.3,
-   "grams_petg": 25.0,
-   "stl": "exports/stl/top_detent_collar.stl",
-   "valid": true
-  },
-  {
-   "name": "top_hub",
-   "unit": "top",
-   "material": "ASA",
-   "note": "turns on the post; extrusion socket; M6 ball plunger",
-   "bbox_mm": [
-    48.7,
-    70.5,
-    31.5
-   ],
-   "volume_cm3": 53.3,
-   "grams_petg": 68.0,
-   "stl": "exports/stl/top_hub.stl",
+   "volume_cm3": 22.3,
+   "grams_petg": 28.0,
+   "stl": "exports/stl/top_dock.stl",
    "valid": true
   },
   {
    "name": "top_camera_pod",
    "unit": "top",
-   "material": "ASA or PA6-CF",
-   "note": "round the HQ Camera's board; print on its front face",
+   "material": "ASA",
+   "note": "round the Camera Module 3; rod socket on top; print on its front face",
    "bbox_mm": [
-    56.0,
-    46.0,
-    24.0
+    31.6,
+    53.1,
+    18.0
    ],
-   "volume_cm3": 12.7,
-   "grams_petg": 16.0,
+   "volume_cm3": 10.9,
+   "grams_petg": 14.0,
    "stl": "exports/stl/top_camera_pod.stl",
    "valid": true
   },
   {
    "name": "top_pod_lid",
    "unit": "top",
-   "material": "ASA or PA6-CF",
-   "note": "closes the pod",
+   "material": "ASA",
+   "note": "closes the pod; slot for the ribbon",
    "bbox_mm": [
-    46.0,
-    46.0,
-    6.0
+    31.6,
+    31.6,
+    4.5
    ],
-   "volume_cm3": 6.7,
-   "grams_petg": 8.0,
+   "volume_cm3": 2.6,
+   "grams_petg": 3.0,
    "stl": "exports/stl/top_pod_lid.stl",
-   "valid": true
-  },
-  {
-   "name": "top_pod_yoke",
-   "unit": "top",
-   "material": "ASA or PA6-CF",
-   "note": "tilt (M5 through the pod) and pan (M5 into the extrusion)",
-   "bbox_mm": [
-    65.0,
-    22.0,
-    59.4
-   ],
-   "volume_cm3": 16.0,
-   "grams_petg": 20.0,
-   "stl": "exports/stl/top_pod_yoke.stl",
    "valid": true
   },
   {
    "name": "top_display_box",
    "unit": "top",
-   "material": "ASA",
-   "note": "holds the Pi 5; hangs under the extrusion's tip on one M5; print on its back",
+   "material": "PETG",
+   "note": "holds the Pi 5; stands on the cabinet top on a foot with 4 magnets; print on its back",
    "bbox_mm": [
     96.0,
-    122.6,
-    37.5
+    102.0,
+    43.5
    ],
-   "volume_cm3": 70.3,
-   "grams_petg": 89.0,
+   "volume_cm3": 72.2,
+   "grams_petg": 92.0,
    "stl": "exports/stl/top_display_box.stl",
    "valid": true
   },
   {
    "name": "top_display_bezel",
    "unit": "top",
-   "material": "ASA",
+   "material": "PETG",
    "note": "holds the 2.8 in display; print face down",
    "bbox_mm": [
     96.0,
@@ -168,6 +153,21 @@
    "volume_cm3": 20.8,
    "grams_petg": 26.0,
    "stl": "exports/stl/top_display_bezel.stl",
+   "valid": true
+  },
+  {
+   "name": "front_box_cm3",
+   "unit": "front",
+   "material": "PETG, black",
+   "note": "base plate, spigot, lip, walls, camera and Pi bosses; print standing on the spigot and lip (both end 18 mm under the plate), supports under the plate",
+   "bbox_mm": [
+    138.0,
+    152.4,
+    64.3
+   ],
+   "volume_cm3": 129.1,
+   "grams_petg": 164.0,
+   "stl": "exports/stl/front_box_cm3.stl",
    "valid": true
   }
  ],
@@ -197,20 +197,72 @@
    -165.4,
    1655.9
   ],
+  "ex": [
+   1.0,
+   -0.0,
+   0.0
+  ],
+  "ey": [
+   0.0,
+   0.9,
+   0.4
+  ],
+  "ez": [
+   -0.0,
+   -0.4,
+   0.9
+  ],
+  "board": [
+   0.0,
+   -169.3,
+   1665.6
+  ],
+  "rod0": [
+   0.0,
+   -151.2,
+   1667.5
+  ],
+  "rod1": [
+   0.0,
+   84.9,
+   1761.2
+  ],
+  "grip": [
+   0.0,
+   61.6,
+   1752.0
+  ],
+  "j0": [
+   -90.0,
+   195.0,
+   1670.4
+  ],
+  "knee": [
+   -61.0,
+   149.3,
+   1785.3
+  ],
+  "j2": [
+   0.0,
+   53.5,
+   1772.4
+  ],
+  "base": [
+   -90.0,
+   195.0,
+   1603.4
+  ],
   "post": [
    -90.0,
    195.0,
    1603.4
   ],
-  "heading": [
-   0.2,
-   -1.0,
-   0.0
-  ],
-  "r_cam": 371.51,
+  "reach": 196.27,
+  "knee_bend": 71.26,
   "off_normal": 23.35,
   "below_level": 68.35,
-  "facet": 45.0
+  "facet": 45.0,
+  "melt_dist": 448.33
  },
  "measurements": {
   "ring_af": {
@@ -306,6 +358,65 @@
  },
  "checks": {
   "overlaps": [],
-  "pairs_checked": 78
+  "by_design": [
+   {
+    "unit": "front",
+    "a": "front_sleeve",
+    "b": "led_ring",
+    "overlap_mm3": 482.18,
+    "by_design": "the TPU sleeve is 0.2 mm a side bigger than the ring's hole, so it grips"
+   }
+  ],
+  "pairs_checked": 78,
+  "lid_swing_top_unit": {
+   "0": {
+    "gap_mm": 146.2,
+    "nearest": "top_dock",
+    "arm_gap_mm": 174.9,
+    "arm_nearest": "top_camera_pod"
+   },
+   "15": {
+    "gap_mm": 117.8,
+    "nearest": "top_dock",
+    "arm_gap_mm": 138.3,
+    "arm_nearest": "top_camera_pod"
+   },
+   "30": {
+    "gap_mm": 79.3,
+    "nearest": "top_dock",
+    "arm_gap_mm": 82.1,
+    "arm_nearest": "rod"
+   },
+   "45": {
+    "gap_mm": 44.0,
+    "nearest": "top_dock",
+    "arm_gap_mm": 78.8,
+    "arm_nearest": "rod"
+   },
+   "60": {
+    "gap_mm": 34.2,
+    "nearest": "top_dock",
+    "arm_gap_mm": 88.8,
+    "arm_nearest": "rod"
+   },
+   "75": {
+    "gap_mm": 38.0,
+    "nearest": "top_dock",
+    "arm_gap_mm": 106.8,
+    "arm_nearest": "rod"
+   },
+   "90": {
+    "gap_mm": 49.4,
+    "nearest": "top_dock",
+    "arm_gap_mm": 126.3,
+    "arm_nearest": "base_arms"
+   },
+   "105": {
+    "gap_mm": 102.6,
+    "nearest": "top_dock",
+    "arm_gap_mm": 173.9,
+    "arm_nearest": "base_arms"
+   }
+  }
  }
 }

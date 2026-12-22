@@ -1,7 +1,7 @@
 {
  "name": "front_unit_assembly",
  "fps": 15,
- "n_frames": 349,
+ "n_frames": 352,
  "size": [
   1280,
   720
@@ -15,39 +15,39 @@
   },
   {
    "label": "F.1",
-   "caption": "Printed box (black PETG). Its base plate sits on the ring's 140 mm face; a round spigot drops into the ring's 65 mm hole.",
+   "caption": "Printed box (black PETG): a 12-sided spigot in a TPU sleeve fits the ring's 12-sided hole, and a lip cups the ring's bottom three facets. Nothing screws into the ring.",
    "start_frame": 62,
-   "end_frame": 103
+   "end_frame": 106
   },
   {
    "label": "F.2",
-   "caption": "HQ Camera (M12, 16 mm lens) and Camera Module 3 Wide on their bosses, lenses down through the plate into the ring's hole; 35 mm above the glass.",
-   "start_frame": 104,
-   "end_frame": 148
+   "caption": "One camera, the HQ Camera (M12, 16 mm lens), on the port's axis and square to the glass; its lens goes down into the spigot.",
+   "start_frame": 107,
+   "end_frame": 151
   },
   {
    "label": "F.3",
-   "caption": "Pi 5 with its Active Cooler on four M2.5 inserts, over the cameras. Its USB-C power comes out of the bottom wall.",
-   "start_frame": 149,
-   "end_frame": 187
+   "caption": "Pi 5 with its Active Cooler on four M2.5 inserts, over the camera. Its USB-C power comes out of the bottom wall.",
+   "start_frame": 152,
+   "end_frame": 190
   },
   {
    "label": "F.4",
    "caption": "The 5 in HDMI screen sits in the bezel, which closes the box with four M3 screws into inserts.",
-   "start_frame": 188,
-   "end_frame": 226
+   "start_frame": 191,
+   "end_frame": 229
   },
   {
    "label": "F.5",
-   "caption": "Onto the ring: the spigot centers it; four M4 screws for plastic go into the ring's face (drill through the plate's holes). The pod and its switch stay clear.",
-   "start_frame": 227,
-   "end_frame": 288
+   "caption": "Onto the ring: the spigot pushes into the hole and the lip hooks under the ring's bottom edge. The port slopes, so the unit's own weight holds it on. Pull it straight off.",
+   "start_frame": 230,
+   "end_frame": 291
   },
   {
    "label": "F.6",
    "caption": "From the side: the unit stands 62 mm off the ring along the port's axis, and the screen faces the operator, tipped back 41 deg.",
-   "start_frame": 289,
-   "end_frame": 348
+   "start_frame": 292,
+   "end_frame": 351
   }
  ]
 }

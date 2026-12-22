@@ -9,7 +9,7 @@ measurement that changes only moves what touches it:
   +y toward 12 o'clock (the furnace), +x toward 3 o'clock (the switch pod);
 * door: origin at the center of the door window's nut face, +z out of the door, +y up, +x toward the door's front
   edge (the star knob);
-* top: world axes, origin on the post's axis on top of the blue cabinet.
+* top: world axes, origin on the cabinet top under the magnetic base's center.
 
     python housings.py          # -> exports/<unit>_unit.step, exports/stl/*.stl, exports/parts.json
 
@@ -229,81 +229,104 @@ def display_bezel(d: dict, border: float, face: float, screw_pts, unit_name: str
 
 
 # ======================================================================================================== front unit
-# Screwed to the front face of AMAZEMET's LED ring (soft plastic: Gage, 21 Dec, says it may be modified), located by a
-# round spigot in the ring's 65 mm hole. The furnace foot touches the ring's back edge (D = 0), so nothing goes over
-# the ring's top or behind its face: the whole unit stays inside the ring's face (140) seen along the axis.
-F_XQ, F_XW = -16.0, 18.0            # HQ (M12) and Camera Module 3 Wide lens axes, either side of the port's axis
-F_ZCAM = 10.0                       # both camera boards' front faces (at their centers), above the ring face
-F_HQ_TILT = 6.0                     # the HQ is tipped this far toward 6 o'clock, so it sees where the stream lands in
-                                    # the measured set-up (8.6 deg below the port's axis; its picture is +-8.4 deg tall)
+# One camera, on the port's axis and square to the glass (Gage, 22 Dec). Nothing screws into AMAZEMET's LED ring:
+# a 12-sided spigot in a TPU sleeve grips the ring's 12-sided hole, and a lip on the plate's lower edge cups the
+# ring's bottom three facets. The port slopes, so the unit's weight presses it onto the ring's face and down into
+# the lip (it would only tip off with its center of mass more than 60 mm out from the face; it is about 25 mm out).
+# The furnace foot touches the ring's back edge (D = 0), so nothing reaches over the ring's top.
+F_CAM = "hq"                        # "hq": HQ Camera M12 + 16 mm, in the front Pi now; "cm3": Camera Module 3
+F_ZCAM = 10.0                       # camera board's front face, above the ring face
 F_ZPI = 22.0                        # Pi 5 board's underside
 F_PLATE = 4.0                       # base plate on the ring face
-F_SPIGOT = (M["ring_hole"] - 2 * FIT, 8.0)     # round spigot (fits the 12-gon hole's flats), depth into the hole
+F_SPIGOT = 18.0                     # spigot depth below the ring face; the dish is 6 deep, so 12 mm grip the hole
+F_SLEEVE = 1.2                      # TPU sleeve's wall; printed 0.2 mm a side bigger than the hole, so it grips
+F_LIP = 18.0                        # how far the lip reaches back over the ring's tapered rim (the taper is 27 mm)
 F_BORDER = 6.5                      # bezel border round the display pocket
 F_BOXZ = 45.0                       # top of the box = back of the display
-F_RING_SCREWS = [(sx * 16.0, sy * 61.5) for sx in (-1, 1) for sy in (-1, 1)]   # into the ring face, r 63.5
+RING_TAPER = M["ring_depth"] - 22.0     # the ring's rim tapers from 168 across flats to the 140 face over this
 
 
-def front_unit() -> list[Piece]:
+def ring_af(z: float) -> float:
+    """Across flats of the LED ring's outside at depth z (z <= 0) below its face."""
+    t = min(max(-z / RING_TAPER, 0.0), 1.0)
+    return M["ring_face"] + (M["ring_af"] - M["ring_face"]) * t
+
+
+def ngon_loft(n, af0, z0, af1, z1) -> cq.Workplane:
+    """A regular n-gon frustum, af0 across flats at z0 to af1 at z1, a flat at the top (+y), as ngon()."""
+    k = 1.0 / math.cos(math.pi / n)
+    return (cq.Workplane("XY").workplane(offset=z0).polygon(n, af0 * k)
+            .workplane(offset=z1 - z0).polygon(n, af1 * k).loft()
+            .rotate((0, 0, 0), (0, 0, 1), 180.0 / n))
+
+
+def front_unit(cam: str = F_CAM) -> list[Piece]:
     d = ELECROW5
     ow, oh = d["w"] + 2 * FIT + 2 * F_BORDER, d["h"] + 2 * FIT + 2 * F_BORDER
     bez_pts = [(sx * 40.0, sy * (oh / 2 - F_BORDER / 2 - 0.6)) for sx in (-1, 1) for sy in (-1, 1)]
-    # --- box: base plate (12 sides, inside the ring face), spigot, walls, bosses, holes
-    plate_af = M["ring_face"] - 2.0
-    shell = ngon(12, plate_af, 0, F_PLATE)
+    # --- box: base plate (12 sides, inside the ring face), walls, spigot, lip
+    shell = ngon(12, M["ring_face"] - 2.0, 0, F_PLATE)
     shell = shell.union(rbox(0, 0, ow, oh, 0, F_BOXZ, 4.0))
     shell = shell.cut(rbox(0, 0, ow - 2 * WALL, oh - 2 * WALL, F_PLATE, F_BOXZ + 1, 2.0))
-    sp_d, sp_h = F_SPIGOT
-    shell = shell.union(cyl(sp_d, -sp_h, 0)).cut(cyl(sp_d - 2 * WALL, -sp_h - 1, 0.5))
-    # camera bosses (from the plate to the boards' front faces) and lens openings through the plate
-    hq_bosses = None
-    for x, y in HQ_HOLES:
-        b = cyl(6.0, F_PLATE - 0.5, F_ZCAM + 4, F_XQ + x, y)
-        hq_bosses = b if hq_bosses is None else hq_bosses.union(b)
-    behind = box(F_XQ - 40, F_XQ + 40, -40, 40, 0, 30).translate((0, 0, F_ZCAM)).rotate(
-        (F_XQ, 0, F_ZCAM), (F_XQ + 1, 0, F_ZCAM), -F_HQ_TILT)          # everything behind the tipped board's face
-    shell = shell.union(hq_bosses.cut(behind))
-    for x, y in CM3_HOLES:
-        shell = shell.union(cyl(4.6, F_PLATE - 0.5, F_ZCAM, F_XW + x, y))
-    # Pi 5 bosses: on the plate, between the cameras
+    hole = M["ring_hole"]
+    sp_af = hole + 0.4 - 2 * F_SLEEVE                                   # 63.0: the sleeve's bore
+    shell = shell.union(ngon(12, sp_af, -F_SPIGOT, 0.0)).cut(ngon(12, sp_af - 2 * WALL, -F_SPIGOT - 1, 0.5))
+    # lip: cups the ring's tapered rim on its bottom three facets (5, 6 and 7 o'clock), FIT clear of it
+    z_lip = -F_LIP
+    outer = ngon_loft(12, ring_af(z_lip) + 2 * (FIT + WALL), z_lip, ring_af(0) + 2 * (FIT + WALL), 0.0)
+    outer = outer.union(ngon(12, ring_af(0) + 2 * (FIT + WALL), 0.0, F_PLATE))
+    inner = ngon_loft(12, ring_af(z_lip - 1) + 2 * FIT, z_lip - 1, ring_af(0) + 2 * FIT, 0.0)
+    wedge = (cq.Workplane("XY").polyline([(0, 0), (-300, -300), (300, -300)]).close()
+             .extrude(F_PLATE + F_LIP + 4).translate((0, 0, -F_LIP - 2)))
+    shell = shell.union(outer.intersect(wedge).cut(inner))
+    # camera bosses (from the plate to the board's front face) and the lens opening through the plate
+    if cam == "hq":
+        for x, y in HQ_HOLES:
+            shell = shell.union(cyl(6.0, F_PLATE - 0.5, F_ZCAM, x, y))
+        shell = shell.cut(rbox(0, 0, 23.0, 23.0, -1, F_PLATE + 0.6, 1.0))              # M12 holder
+        shell = holes(shell, HQ_HOLES, 2.2, 0.5, F_ZCAM + 1)                            # M2.5 self-tapping
+        camera = Piece("hq_camera_m12", "front", place_local(hq_camera(True), (0, 0, F_ZCAM)), "bought", PCB,
+                       "HQ Camera M12 + 16 mm M12 lens, on the port's axis", "cameras")
+    else:
+        for x, y in CM3_HOLES:
+            shell = shell.union(cyl(4.6, F_PLATE - 0.5, F_ZCAM, x, y))
+        shell = shell.cut(box(-5.2, 5.2, -5.2, 5.2, -1, F_PLATE + 0.6))                # lens housing
+        shell = holes(shell, CM3_HOLES, PILOT_M2, 0.5, F_ZCAM + 1)
+        camera = Piece("cm3", "front", place_local(cm3(False), (0, 0, F_ZCAM)), "bought", PCB,
+                       "Camera Module 3, on the port's axis", "cameras")
+    # Pi 5 bosses, on the plate either side of the camera
     for x, y in PI5_HOLES:
         shell = shell.union(cyl(6.4, F_PLATE - 0.5, F_ZPI, x, y))
+    shell = holes(shell, PI5_HOLES, INSERT_M25, F_ZPI - 5, F_ZPI + 1)
     # bezel screw bosses on the top and bottom walls
     for x, y in bez_pts:
         shell = shell.union(cyl(7.5, F_BOXZ - 12, F_BOXZ, x, y)).union(
             box(x - 3.75, x + 3.75, y, math.copysign(oh / 2 - 0.5, y), F_BOXZ - 12, F_BOXZ))
-    shell = shell.cut(rbox(F_XQ, 0, 23.0, 23.0, -1, F_PLATE + 0.6, 1.0))          # M12 holder through the plate
-    shell = shell.cut(box(F_XW - 5.2, F_XW + 5.2, -5.2, 5.2, -1, F_PLATE + 0.6))  # Module 3's lens housing
-    shell = holes(shell, [(F_XQ + x, y) for x, y in HQ_HOLES], 2.2, 0.5, F_ZCAM + 5)
-    shell = holes(shell, [(F_XW + x, y) for x, y in CM3_HOLES], PILOT_M2, 0.5, F_ZCAM + 1)
-    shell = holes(shell, PI5_HOLES, INSERT_M25, F_ZPI - 5, F_ZPI + 1)
     shell = holes(shell, bez_pts, INSERT_M3, F_BOXZ - 7, F_BOXZ + 1)
-    # ring screws (4 x M4 thread-forming, through the plate outside the box) and their heads' seats
-    shell = holes(shell, F_RING_SCREWS, 4.5, -1, F_PLATE + 1)
     # cable exit (USB-C, bottom wall, under the Pi's power socket) and vents (top and bottom walls, at the Pi)
     shell = shell.cut(box(-42, -20, -oh / 2 - 1, -oh / 2 + WALL + 1, F_ZPI - 2, F_ZPI + 9))
     for k in range(7):
         x = 8 + 6.5 * k
         for y in (oh / 2, -oh / 2):
             shell = shell.cut(box(x - 1.5, x + 1.5, y - WALL - 1, y + 1, F_ZPI + 3, F_ZPI + 16))
+    sleeve = ngon(12, hole + 0.4, -F_SPIGOT, -6.5).cut(ngon(12, sp_af, -F_SPIGOT - 1, 0))
     bezel, _ = display_bezel(d, F_BORDER, 2.5, bez_pts, "front")
     bezel = bezel.translate((0, 0, F_BOXZ))
-    zd = F_BOXZ + d["t"] + 2.5 - 2.5          # display's front face, under the bezel face
-    P = [
-        Piece("front_box", "front", shell.val(), "print", PRINT_COL["front"],
-              "base plate, spigot, walls, camera and Pi bosses; print on its base plate", "box", "PETG, black"),
+    sfx = "" if cam == "hq" else "_cm3"
+    return [
+        Piece("front_box" + sfx, "front", shell.val(), "print", PRINT_COL["front"],
+              "base plate, spigot, lip, walls, camera and Pi bosses; print standing on the spigot and lip (both end "
+              "18 mm under the plate), supports under the plate", "box", "PETG, black"),
+        Piece("front_sleeve", "front", sleeve.val(), "print", (0.05, 0.05, 0.06),
+              "TPU sleeve on the spigot: grips the ring's hole (0.2 mm a side); print upright", "box", "TPU 95A",
+              sleeve.val().translate(cq.Vector(0, 0, F_SPIGOT))),
         Piece("front_bezel", "front", bezel.val(), "print", PRINT_COL["front"],
               "holds the 5 in display; print face down", "bezel", "PETG, black"),
-        Piece("hq_camera_m12", "front", place_local(hq_camera(True), (F_XQ, 0, F_ZCAM),
-                                                    rot=((1, 0, 0), -F_HQ_TILT)), "bought", PCB,
-              "HQ Camera M12 + 16 mm M12 lens, tipped 6 deg", "cameras"),
-        Piece("cm3_wide", "front", place_local(cm3_wide(), (F_XW, 0, F_ZCAM)), "bought", PCB,
-              "Camera Module 3 Wide", "cameras"),
+        camera,
         Piece("pi5", "front", place_local(pi5(), (0, 0, F_ZPI)), "bought", PCB, "Pi 5 + Active Cooler", "pi"),
         Piece("display_5in_hdmi", "front", place_local(display(**d), (0, 0, F_BOXZ + d["t"])), "bought", BLACK,
               "Elecrow 5 in HDMI", "bezel"),
     ]
-    return P
 
 
 def place_local(wp: cq.Workplane, xyz, rot=None) -> cq.Shape:
@@ -431,24 +454,39 @@ def door_context() -> list[Piece]:
 
 
 # ========================================================================================================== top unit
-# A switchable magnetic base on the blue cabinet's top (Gage: where the figure pointed), a 5/8 in post, a printed hub
-# that turns on it and clicks into two dimples of a clamped collar (working and parked, 90 deg apart), and a 2020
-# extrusion out over the furnace. The camera pod hangs under the extrusion on a pan bolt and a tilt bolt; the display
-# box hangs at the tip, facing the operator. Positions on the machine come from viz3d/model.py (top_geometry()).
-T_POST = (-90.0, 195.0)             # post axis (x, y) on the cabinet top: its front-left corner, as in PR #189
-T_BASE = (50.0, 60.0, 55.0)         # switchable magnetic base, x y z (a 60 kg base; M8 thread on top)
-T_ARM_Z = 190.0                     # the extrusion's center line above the cabinet top
-T_EXT = (12.0, 512.0)               # the extrusion from / to, along the arm, from the post's axis (a 500 mm length, uncut)
+# Gage's pick (22 Dec): a Neoteck 176 lb on/off magnetic base for dial indicators (Amazon B08ZC5PCN4, $31.99): lower
+# arm 5 in, upper arm 4.5 in, one locking knob, a 3/8 in (9.52 mm) stem clamp. It stands in a printed dock on the blue
+# cabinet's top (where Gage pointed), so it goes back to the same spot if it is lifted off. Its clamp holds a 3/8 in
+# steel rod, and the camera pod is on the rod's end: a Camera Module 3 (standard lens, not Wide), 200 mm from the lid
+# window on the line through it to the melt. The Pi 5 and the 2.8 in screen are in a box on the cabinet top beside the
+# dock, facing the operator; a 1 m camera cable runs along the arm.
+T_BASE_XY = (-90.0, 195.0)          # base's center on the cabinet top: its front-left corner, where Gage pointed
+T_BASE = (50.0, 60.0, 55.0)         # Neoteck base, x y z (est.: the listing gives no size; a 60 mm, 80 kg base)
+T_ARMS = (127.0, 114.3)             # lower and upper arm, joint to joint: 5 in and 4.5 in (listing)
+T_ROD = (3 * 25.4 / 8, 254.0)       # 3/8 in steel rod, 10 in long
+T_ROD_IN = 18.0                     # how far the rod goes into the pod's socket
+T_GRIP = 25.0                       # the clamp's center from the rod's far end
 T_CAM_DIST = 200.0                  # lid window's center to the lens front, along the line to the melt
 T_AIM_ABOVE = 20.0                  # aim at the furnace axis, this far above the crucible datum (the melt's surface)
-T_DISP_R = 488.0                    # display box's hanger along the arm: past the camera pod
-T_DISP_TILT = 25.0                  # the display faces the operator, tipped down this much
-T_PARK = 90.0                       # the parked dimple: the arm swings back over the cabinet
+T_BOX_XY = (45.0, 230.0)            # the Pi + screen box's back on the cabinet top, beside the dock
+CM3_LENS = 10.5                     # Camera Module 3 (standard): lens front ahead of the board's front face
+T_SOCK_Z = -5.0                     # the rod socket's axis, in the pod's frame (board front face at z = 0)
+
+
+def cm3(wide: bool = True) -> cq.Workplane:
+    """Camera Module 3, from Raspberry Pi's drawing: board 25 x 24, four M2 holes 21 x 12.5 apart; 11.5 deep overall
+    (Wide 12.4). Origin on the lens axis; the lens sits 9.46 mm below the board's top edge, the holes 2 mm in."""
+    b = box(-12.5, 12.5, -14.54, 9.46, 0, 1.0)
+    b = holes(b, CM3_HOLES, 2.2, -1, 2)
+    b = b.union(box(-4.5, 4.5, -4.5, 4.5, -6.0, 0))                 # sensor and lens housing
+    b = b.union(cyl(8.5, -11.4, -6.0) if wide else cyl(7.6, -CM3_LENS, -6.0))
+    b = b.union(box(-8.0, 8.0, -14.54, -10.0, 1.0, 3.5))            # FPC connector, back side
+    return b
 
 
 def top_geometry(model=None) -> dict:
-    """Where the top unit sits: the lid window's center and normal (from the model), the line to the melt, the lens
-    front, the arm's heading. World coordinates (mm)."""
+    """Where the top unit sits, in world coordinates (mm): the lid window's center and normal (from the model), the
+    line to the melt, the lens front, the camera's frame, the rod, the clamp and the arm's joints."""
     if model is None:
         model = _model()
     a0 = model.HOOD_R0 * math.cos(math.pi / 6)
@@ -460,135 +498,140 @@ def top_geometry(model=None) -> dict:
     aim = np.array([0.0, 0.0, model.Z_CR + T_AIM_ABOVE])
     d = unit(aim - win)
     lens = win - d * T_CAM_DIST
-    post = np.array([T_POST[0], T_POST[1], M["cabinet_top"]])
-    hxy = unit((lens - post)[:2])
-    return dict(window=win, normal=n, aim=aim, look=d, lens=lens, post=post, heading=np.array([hxy[0], hxy[1], 0.0]),
-                r_cam=float(np.linalg.norm((lens - post)[:2])), off_normal=math.degrees(math.acos(-d @ n)),
-                below_level=math.degrees(math.asin(-d[2])), facet=90 - math.degrees(tilt))
+    ez = -d                                                     # the camera frame: it looks down -z
+    ex = unit(np.cross([0.0, 0.0, 1.0], ez))
+    ey = np.cross(ez, ex)                                       # up and back, toward the cabinet: the rod's way
+    board = lens + ez * CM3_LENS                                # the board's front face
+    rod_at = lambda s: board + ez * T_SOCK_Z + ey * s                # noqa: E731 - a point on the rod's axis
+    s0 = 35.5 - T_ROD_IN                                        # rod's end inside the socket (its top at y = 35.5)
+    rod0, rod1 = rod_at(s0), rod_at(s0 + T_ROD[1])
+    grip = rod_at(s0 + T_ROD[1] - T_GRIP)
+    j2 = grip + ez * 22.0                                       # the clamp's joint, above the rod
+    base = np.array([T_BASE_XY[0], T_BASE_XY[1], M["cabinet_top"]])
+    j0 = base + np.array([0, 0, T_BASE[2] + 12.0])             # the swivel on the base's top
+    L1, L2 = T_ARMS
+    v = j2 - j0
+    dist = float(np.linalg.norm(v))
+    a = (L1 ** 2 - L2 ** 2 + dist ** 2) / (2 * dist)
+    h = math.sqrt(max(L1 ** 2 - a ** 2, 0.0))
+    u = v / dist
+    side = unit(np.cross(u, [0.0, 0.0, 1.0]))
+    up = np.cross(side, u)                                      # in the vertical plane through j0 and j2, upward
+    knee = j0 + u * a + up * h
+    return dict(window=win, normal=n, aim=aim, look=d, lens=lens, ex=ex, ey=ey, ez=ez, board=board,
+                rod0=rod0, rod1=rod1, grip=grip, j0=j0, knee=knee, j2=j2, base=base, post=base,
+                reach=dist, knee_bend=math.degrees(math.pi - math.acos(max(-1.0, min(1.0,
+                    (L1 ** 2 + L2 ** 2 - dist ** 2) / (2 * L1 * L2))))),
+                off_normal=math.degrees(math.acos(-d @ n)), below_level=math.degrees(math.asin(-d[2])),
+                facet=90 - math.degrees(tilt), melt_dist=float(np.linalg.norm(aim - lens)))
+
+
+def _seg(p0, p1, dia) -> cq.Workplane:
+    """A round bar of diameter dia from p0 to p1."""
+    p0, p1 = np.asarray(p0, float), np.asarray(p1, float)
+    L = float(np.linalg.norm(p1 - p0))
+    pl = cq.Plane(origin=tuple(p0), xDir=tuple(_perp(p1 - p0)), normal=tuple(unit(p1 - p0)))
+    return cq.Workplane(pl).circle(dia / 2).extrude(L)
+
+
+def _perp(v):
+    v = unit(v)
+    a = np.array([1.0, 0, 0]) if abs(v[0]) < 0.9 else np.array([0, 1.0, 0])
+    return unit(np.cross(v, a))
+
+
+def _ball(c, dia) -> cq.Workplane:
+    return cq.Workplane("XY").sphere(dia / 2).translate(tuple(np.asarray(c, float)))
 
 
 def top_unit(g: dict | None = None) -> list[Piece]:
-    """Built in world axes about the post: origin on the post's axis at the cabinet's top. The arm, pod and display
-    box are built along +x and turned to the arm's heading."""
+    """Built in the unit's frame: world axes, origin on the cabinet top under the base's center."""
     g = g or top_geometry()
-    head = math.degrees(math.atan2(g["heading"][1], g["heading"][0]))
+    o = g["base"]
+    L = {k: (g[k] - o) for k in ("j0", "knee", "j2", "grip", "rod0", "rod1", "board")}
     bx, by, bz = T_BASE
-    base = box(-bx / 2, bx / 2, -by / 2, by / 2, 0, bz).union(
-        cyl(22, 0, 12).rotate((0, 0, 0), (0, 1, 0), 90).translate((bx / 2, 0, bz / 2)))
-    post_top = T_ARM_Z + 40.0
-    post = cyl(15.875, bz, post_top)
-    # detent collar: split, clamped to the post under the hub; two dimples on top, working (0) and parked (T_PARK)
-    cz0, cz1 = T_ARM_Z - 30.0, T_ARM_Z - 16.0
-    collar = cyl(44.0, cz0, cz1).cut(cyl(15.875 + 0.3, cz0 - 1, cz1 + 1))
-    collar = collar.cut(box(-0.75, 0.75, -23, -7, cz0 - 1, cz1 + 1))                    # clamp slit (at -y)
-    collar = collar.union(box(-7, 7, -30, -20, cz0, cz1)).cut(box(-0.75, 0.75, -31, -7, cz0 - 1, cz1 + 1))
-    collar = collar.cut(cyl(4.5, -13, 13).rotate((0, 0, 0), (0, 1, 0), 90).translate((0, -25, (cz0 + cz1) / 2)))
-    plunger_r = 17.0
-    for a in (0.0, T_PARK):
-        a_r = math.radians(head + a)
-        collar = collar.cut(cq.Workplane("XY").sphere(2.2).translate(
-            (plunger_r * math.cos(a_r), plunger_r * math.sin(a_r), cz1)))
-    # hub: turns on the post; a 20.4 socket for the extrusion along +x; M6 ball plunger down onto the collar
-    hz0, hz1 = cz1 + 0.5, T_ARM_Z + 16.0
-    hub = cyl(44.0, hz0, hz1).union(box(0, 46, -16, 16, hz0, hz1))
-    hub = hub.cut(cyl(15.875 + 0.4, hz0 - 1, hz1 + 1))
-    hub = hub.cut(box(12.0, 47, -10.2, 10.2, T_ARM_Z - 10.2, T_ARM_Z + 10.2))
-    hub = hub.cut(cyl(5.3, T_ARM_Z, hz1 + 1, 34.0, 0))                                   # M5 into a T-nut
-    hub = hub.cut(cyl(5.0, hz0 - 1, hz0 + 14, plunger_r, 0))                               # M6 plunger, tapped
-    hub = hub.rotate((0, 0, 0), (0, 0, 1), head)
-    shaft_collar = cyl(32.0, hz1 + 0.5, hz1 + 11.5).cut(cyl(15.9, hz1, hz1 + 12))
-    ext = box(T_EXT[0], T_EXT[1], -10, 10, T_ARM_Z - 10, T_ARM_Z + 10)
-    for s in (-1, 1):                                                                       # its T-slots, roughly
-        ext = ext.cut(box(T_EXT[0] - 1, T_EXT[1] + 1, -3, 3, T_ARM_Z + s * 10 - 2, T_ARM_Z + s * 10 + 2))
-        ext = ext.cut(box(T_EXT[0] - 1, T_EXT[1] + 1, s * 10 - 2, s * 10 + 2, T_ARM_Z - 3, T_ARM_Z + 3))
-    ext = ext.rotate((0, 0, 0), (0, 0, 1), head)
-    pod_parts = top_pod(g, head)
-    disp_parts = top_display(g, head)
+    base = box(-bx / 2, bx / 2, -by / 2, by / 2, 0, bz)
+    base = base.union(cyl(22, 0, 14).rotate((0, 0, 0), (0, 1, 0), -90).translate((-bx / 2, 0, bz / 2)))   # on/off
+    base = base.union(cyl(24, bz, bz + 10)).union(_ball(L["j0"], 22))                                   # swivel
+    arms = _seg(L["j0"], L["knee"], 14).union(_seg(L["knee"], L["j2"], 12)).union(_ball(L["knee"], 26))
+    arms = arms.union(_seg(L["knee"], L["knee"] + unit(np.cross(L["j2"] - L["j0"], [0, 0, 1.0])) * 30, 10))
+    arms = arms.union(_seg(L["knee"] + unit(np.cross(L["j2"] - L["j0"], [0, 0, 1.0])) * 30,
+                           L["knee"] + unit(np.cross(L["j2"] - L["j0"], [0, 0, 1.0])) * 40, 30))      # the knob
+    rod_dir = unit(g["ey"])
+    clamp = _seg(L["grip"] - rod_dir * 11, L["grip"] + rod_dir * 11, 20).union(_seg(L["grip"], L["j2"], 14))
+    clamp = clamp.union(_ball(L["j2"], 18)).cut(_seg(L["rod0"], L["rod1"], T_ROD[0] + 0.2))
+    rod = _seg(L["rod0"], L["rod1"], T_ROD[0])
+    # dock: a U of three walls round the base, open toward the furnace (the base slides in from the front); four
+    # magnets in its underside hold it on the cabinet. No floor, so the base's magnet sits on the steel.
+    dw, dh = 6.0, 14.0
+    ix, iy = bx / 2 + FIT, by / 2 + FIT
+    dock = box(-ix - dw, ix + dw, -iy, iy + dw, 0, dh).cut(box(-ix, ix, -iy - 1, iy, -1, dh + 1))
+    dock = dock.union(box(-ix - dw - 14, -ix, -iy, iy + dw, 0, 4)).union(box(ix, ix + dw + 14, -iy, iy + dw, 0, 4))
+    mags = [(sx * (ix + dw + 6), y) for sx in (-1, 1) for y in (-iy + 10, iy - 4)]
+    dock = holes(dock, mags, MAGNET[0] + 0.2, -1, MAGNET[1] + 0.2)
+    magnets = None
+    for x, y in mags:
+        m = cyl(MAGNET[0], 0.0, MAGNET[1], x, y)
+        magnets = m if magnets is None else magnets.union(m)
     P = [
-        Piece("magnetic_base", "top", base.val(), "bought", (0.20, 0.22, 0.25), "switchable magnetic base", "base"),
-        Piece("post", "top", post.val(), "bought", ALU, "5/8 in aluminum bar, tapped M8 into the base", "base"),
-        Piece("top_detent_collar", "top", collar.val(), "print", PRINT_COL["top"],
-              "clamped to the post (M4); dimples for working and parked", "hub", "ASA"),
-        Piece("top_hub", "top", hub.val(), "print", PRINT_COL["top"],
-              "turns on the post; extrusion socket; M6 ball plunger", "hub", "ASA"),
-        Piece("shaft_collar", "top", shaft_collar.val(), "bought", ALU, "5/8 in shaft collar over the hub", "hub"),
-        Piece("extrusion_2020", "top", ext.val(), "bought", ALU, "2020 extrusion, 500 mm", "arm"),
-    ] + pod_parts + disp_parts
+        Piece("top_dock", "top", dock.val(), "print", PRINT_COL["top"],
+              "U-shaped stop on the cabinet top that the base slides into; 4 magnets underneath", "base", "PETG",
+              None),
+        Piece("dock_magnets", "top", magnets.val(), "bought", MAGNET_COL, "4 x N52 discs 8 x 3, glued in", "base"),
+        Piece("magnetic_base", "top", base.val(), "bought", (0.20, 0.22, 0.25),
+              "Neoteck 176 lb on/off magnetic base (B08ZC5PCN4)", "base"),
+        Piece("base_arms", "top", arms.val(), "bought", ALU, "its two arms and locking knob", "arm"),
+        Piece("base_clamp", "top", clamp.val(), "bought", ALU, "its 3/8 in stem clamp", "arm"),
+        Piece("rod", "top", rod.val(), "bought", STEEL, "3/8 in steel rod, 10 in", "arm"),
+    ] + top_pod(g) + top_display(g)
     return P
 
 
-def _arm_frame(g: dict, head: float, r: float, zc: float) -> np.ndarray:
-    """A point on the arm, at distance r from the post along the heading, at height zc (cabinet-top frame)."""
-    h = math.radians(head)
-    return np.array([r * math.cos(h), r * math.sin(h), zc])
-
-
-def top_pod(g: dict, head: float) -> list[Piece]:
-    """The camera pod: a box round the HQ Camera's board, its C-mount lens and filters out through the front, on a
-    yoke that tilts about a level axis (M5) and pans on one M5 into the extrusion's bottom slot."""
-    post = g["post"]
-    lens_w = g["lens"] - post                      # in the cabinet-top frame (origin on the post's axis)
-    d = g["look"]
-    ez = -d                                         # the pod's +z: out of the back of the camera (up and forwards)
-    ex = unit(np.cross([0.0, 0.0, 1.0], ez)) if abs(ez[2]) < 0.999 else np.array([1.0, 0, 0])
-    ey = np.cross(ez, ex)
-    origin = lens_w - d * 77.0                      # board front face: the filter front is 77 mm ahead of it
-    # in the pod's own frame (camera looks down -z):
-    body = rbox(0, 0, 46, 46, -6, 18, 4.0).cut(rbox(0, 0, 46 - 2 * WALL, 46 - 2 * WALL, -3, 19, 2.0))
-    body = body.cut(cyl(37.0, -7, -2))
-    for x, y in HQ_HOLES:
-        body = body.union(cyl(6.0, -3.5, -0.0, x, y))
-    body = holes(body, HQ_HOLES, INSERT_M25, -4, 0.5)
-    body = body.cut(box(-8, 8, -24, -18, 4, 14))                  # ribbon out of the bottom side
-    for sx in (-1, 1):                                             # tilt bosses, out of each side
-        body = body.union(cyl(14.0, 0, 5).rotate((0, 0, 0), (0, 1, 0), 90 * sx).translate((sx * 23, 0, 6)))
-    body = body.cut(cyl(5.3, -40, 40).rotate((0, 0, 0), (0, 1, 0), 90).translate((0, 0, 6)))
-    lid = rbox(0, 0, 46, 46, 18, 21, 4.0).union(rbox(0, 0, 46 - 2 * WALL - 0.4, 46 - 2 * WALL - 0.4, 15, 18, 2.0)) \
-        .cut(rbox(0, 0, 46 - 4 * WALL, 46 - 4 * WALL, 14, 18.5, 1.0))
-    m_pod = frame_matrix(origin, ex, ey, ez)
-    pivot_w = (m_pod @ np.array([0, 0, 6.0, 1.0]))[:3]
-    # yoke: two cheeks on the tilt axis (ex), joined over the pod, up to the extrusion's underside
-    arm_pt = _arm_frame(g, head, g["r_cam"], T_ARM_Z)
-    top_z = T_ARM_Z - 10.0
-    hx = np.array([math.cos(math.radians(head)), math.sin(math.radians(head)), 0.0])
-    # yoke frame: x = tilt axis (ex, level), z up; centered over the pivot
-    yz = np.array([0.0, 0.0, 1.0])
-    yx = unit(ex - yz * (ex @ yz))
-    yy = np.cross(yz, yx)
-    ystart = pivot_w[2]
-    h_y = top_z - ystart
-    cheek_x = 23 + 5 + 0.5
-    yoke = None
-    for sx in (-1, 1):
-        c = box(min(sx * cheek_x, sx * (cheek_x + 4)), max(sx * cheek_x, sx * (cheek_x + 4)), -9, 9, -9, h_y)
-        c = c.cut(cyl(5.3, -40, 40).rotate((0, 0, 0), (0, 1, 0), 90))
-        yoke = c if yoke is None else yoke.union(c)
-    yoke = yoke.union(box(-cheek_x - 4, cheek_x + 4, -11, 11, h_y - 6, h_y))
-    yoke = yoke.cut(cyl(5.3, h_y - 7, h_y + 1))                    # pan bolt, M5 into a T-nut
-    m_yoke = frame_matrix(pivot_w, yx, yy, yz)
-    pod_x = (m_yoke @ np.array([0, 0, h_y, 1.0]))[:3]
+def top_pod(g: dict) -> list[Piece]:
+    """The camera pod: a small box round the Camera Module 3 board, a window recess in front of the lens, and a socket
+    on its top for the 3/8 in rod (an M3 set screw into a heat-set insert)."""
+    o = g["base"]
+    m_pod = frame_matrix(g["board"] - o, g["ex"], g["ey"], g["ez"])
+    cy = -2.5                                                       # the box is centered on the board, not the lens
+    ow = 25.0 + 2 * FIT + 2 * WALL + 1.0
+    body = rbox(0, cy, ow, ow, -CM3_LENS - 3.5, 4.0, 4.0)
+    body = body.cut(rbox(0, cy, ow - 2 * WALL, ow - 2 * WALL, -CM3_LENS - 0.5, 5.0, 2.0))
+    body = body.cut(cyl(12.0, -CM3_LENS - 5, -CM3_LENS))                                  # the lens looks out here
+    body = body.cut(cyl(25.6, -CM3_LENS - 4.5, -CM3_LENS - 2.3))                          # recess: 25 mm window
+    for x, y in CM3_HOLES:
+        body = body.union(cyl(4.6, -CM3_LENS - 0.6, 0.0, x, y))
+    body = holes(body, CM3_HOLES, PILOT_M2, -CM3_LENS + 1, 0.5)
+    top_y = cy + ow / 2
+    sock = cq.Workplane("XZ").circle(9.0).extrude(-22.0).translate((0, top_y - 0.5, T_SOCK_Z))
+    body = body.union(sock)
+    body = body.cut(cq.Workplane("XZ").circle(T_ROD[0] / 2 + 0.15).extrude(-30.0).translate(
+        (0, top_y + 21.6 - T_ROD_IN, T_SOCK_Z)))
+    body = body.cut(cyl(INSERT_M3, -1, 12).rotate((0, 0, 0), (0, 1, 0), 90).translate((0, top_y + 12.0, T_SOCK_Z)))
+    lid = rbox(0, cy, ow, ow, 4.0, 6.5, 4.0).union(
+        rbox(0, cy, ow - 2 * WALL - 0.4, ow - 2 * WALL - 0.4, 2.0, 4.0, 2.0))
+    lid = lid.cut(rbox(0, cy, ow - 4 * WALL, ow - 4 * WALL, 1.5, 4.2, 1.0))
+    lid = lid.cut(box(-9.0, 9.0, cy - ow / 2 + WALL + 0.5, cy - ow / 2 + WALL + 2.5, 1.0, 7.0))   # ribbon slot
     return [
         Piece("top_camera_pod", "top", moved(body.val(), m_pod), "print", PRINT_COL["top"],
-              "round the HQ Camera's board; print on its front face", "pod", "ASA or PA6-CF",
-              body.val().translate(cq.Vector(0, 0, 6))),
-        Piece("top_pod_lid", "top", moved(lid.val(), m_pod), "print", PRINT_COL["top"], "closes the pod", "pod",
-              "ASA or PA6-CF", lid.val().rotate(cq.Vector(0, 0, 0), cq.Vector(1, 0, 0), 180).translate(
-                  cq.Vector(0, 0, 21))),
-        Piece("top_pod_yoke", "top", moved(yoke.val(), m_yoke), "print", PRINT_COL["top"],
-              "tilt (M5 through the pod) and pan (M5 into the extrusion)", "pod", "ASA or PA6-CF",
-              yoke.val().rotate(cq.Vector(0, 0, 0), cq.Vector(1, 0, 0), 180).translate(cq.Vector(0, 0, h_y))),
-        Piece("hq_camera_c", "top", moved(hq_camera(False).val(), m_pod), "bought", PCB,
-              "HQ Camera + 16 mm C lens + hot mirror + ND", "pod"),
+              "round the Camera Module 3; rod socket on top; print on its front face", "pod", "ASA",
+              body.val().translate(cq.Vector(0, 0, CM3_LENS + 3.5))),
+        Piece("top_pod_lid", "top", moved(lid.val(), m_pod), "print", PRINT_COL["top"],
+              "closes the pod; slot for the ribbon", "pod", "ASA",
+              lid.val().rotate(cq.Vector(0, 0, 0), cq.Vector(1, 0, 0), 180).translate(cq.Vector(0, 0, 6.5))),
+        Piece("cm3_top", "top", moved(cm3(False).val(), m_pod), "bought", PCB, "Camera Module 3 (standard lens)",
+              "pod"),
     ]
 
 
-def top_display(g: dict, head: float) -> list[Piece]:
-    """The display box at the arm's tip: the Pi 5 behind a 2.8 in DSI display, hanging under the extrusion on a
-    saddle, its face toward the operator and tipped down."""
+def top_display(g: dict) -> list[Piece]:
+    """The Pi 5 behind the 2.8 in DSI display, in a box standing on the cabinet top beside the dock, its face toward
+    the operator; a foot with four magnets keeps it in place."""
+    o = g["base"]
     d = WS28
     bw, bh, bd = 96.0, 98.0, 40.0                  # outside: Pi 5 (85 x 56) behind the display (62 x 86)
     face = 2.5
-    # box frame: z = face normal (out of the screen), y = up the screen; built with the screen's face at z = bd
+    foot = 4.0
+    # box frame: z = face normal (out of the screen), y = up the screen; the screen's face at z = bd
     shell = rbox(0, 0, bw, bh, 0, bd - face, 5.0).cut(rbox(0, 0, bw - 2 * WALL, bh - 2 * WALL, WALL, bd, 3.0))
     for x, y in PI5_HOLES:
         shell = shell.union(cyl(6.4, WALL - 0.5, WALL + 5, x, y + 8))
@@ -597,42 +640,35 @@ def top_display(g: dict, head: float) -> list[Piece]:
     for x, y in corners:
         shell = shell.union(cyl(8.0, WALL, bd - face, x, y))
     shell = holes(shell, corners, INSERT_M3, bd - face - 7, bd)
-    shell = shell.cut(box(-30, -10, -bh / 2 - 1, -bh / 2 + WALL + 1, WALL + 6, WALL + 16))   # cable exit (bottom)
-    shell = shell.cut(box(-8, 8, bh / 2 - WALL - 1, bh / 2 + 1, bd - 20, bd - 8))          # DSI ribbon past the top
+    shell = shell.cut(box(-bw / 2 - 1, -bw / 2 + WALL + 1, -30, -14, WALL + 6, WALL + 16))   # power, left side
+    shell = shell.cut(box(bw / 2 - WALL - 1, bw / 2 + 1, -6, 12, WALL + 3, WALL + 6))       # camera ribbon, right
+    shell = shell.cut(box(-8, 8, bh / 2 - WALL - 1, bh / 2 + 1, bd - 20, bd - 8))           # DSI ribbon past the top
     for k in range(6):
         y = -20 + 8 * k
-        shell = shell.cut(box(-bw / 2 - 1, -bw / 2 + WALL + 1, y - 1.5, y + 1.5, WALL + 4, WALL + 22))
-    # saddle on the back, angled so the face tips down T_DISP_TILT: built as a wedge from the back wall
+        shell = shell.cut(box(-bw / 2 - 1, -bw / 2 + WALL + 1, y - 1.5, y + 1.5, WALL + 18, WALL + 30))
+    # the foot: under the box's bottom wall, reaching forward under the face; 4 magnets in its underside
+    shell = shell.union(box(-bw / 2, bw / 2, -bh / 2 - foot, -bh / 2, -6, bd - face - d["t"]))
+    fm = [(sx * (bw / 2 - 10), z) for sx in (-1, 1) for z in (0.0, bd - face - d["t"] - 6.0)]
+    for x, z in fm:
+        shell = shell.cut(cq.Workplane("XZ").circle(MAGNET[0] / 2 + 0.1).extrude(-(MAGNET[1] + 0.2))
+                          .translate((x, -bh / 2 - foot - 0.01, z)))
     bezel = rbox(0, 0, bw, bh, bd - face, bd, 5.0).cut(rbox(0, 1.0, d["aw"] + 1, d["ah"] + 1, bd - face - 1, bd + 1, 1))
     bezel = bezel.union(box(-d["w"] / 2 - FIT - 1.6, d["w"] / 2 + FIT + 1.6, -d["h"] / 2 - FIT - 1.6 + 1,
                             d["h"] / 2 + FIT + 1.6 + 1, bd - face - d["t"], bd - face)
                         .cut(box(-d["w"] / 2 - FIT, d["w"] / 2 + FIT, -d["h"] / 2 - FIT + 1, d["h"] / 2 + FIT + 1,
                                  bd - face - d["t"] - 1, bd - face)))
     bezel = holes(bezel, corners, 3.4, bd - face - 1, bd + 1)
-    # hanger: a block on the box's top edge, up to the extrusion's underside, with the saddle's M5
-    # place: the box's face normal = arm heading tipped down; its top edge under the extrusion
-    t = math.radians(T_DISP_TILT)
-    h = math.radians(head)
-    hx = np.array([math.cos(h), math.sin(h), 0.0])
-    ez = hx * math.cos(t) - np.array([0, 0, 1.0]) * math.sin(t)      # out of the screen, toward the operator
-    ex = np.array([math.sin(h), -math.cos(h), 0.0])                   # level, across the arm (the screen's right)
-    ex = -ex if np.cross(ez, ex) @ np.array([0, 0, 1.0]) < 0 else ex
-    ey = np.cross(ez, ex)                                              # up the screen
-    tip = _arm_frame(g, head, T_DISP_R, T_ARM_Z - 10.0)            # on the extrusion's underside
-    center = tip - np.array([0, 0, 22.0]) - ey * (bh / 2) - ez * (bd / 2)
-    m = frame_matrix(center, ex, ey, ez)
-    # hanger: level on top (flat under the extrusion), one M5 into a T-nut; built in the arm's frame, fused on
-    hanger = box(-11, 11, -11, 11, -26, 0).cut(cyl(5.3, -30, 1)).rotate((0, 0, 0), (0, 0, 1), head)
-    hanger = hanger.translate(tuple(tip))
-    shell_w = moved(shell.val(), m).fuse(hanger.val()).clean()
+    # place: upright, face toward the operator (-y), its foot on the cabinet top, its back at T_BOX_XY
+    bxw = np.array([T_BOX_XY[0], T_BOX_XY[1], M["cabinet_top"] + foot + bh / 2]) - o
+    m = frame_matrix(bxw, np.array([1.0, 0, 0]), np.array([0, 0, 1.0]), np.array([0, -1.0, 0]))
     pi = pi5().val().translate(cq.Vector(0, 8, WALL + 5))
     disp = display(**d).val().translate(cq.Vector(0, 1.0, bd - face))
     return [
-        Piece("top_display_box", "top", shell_w, "print", PRINT_COL["top"],
-              "holds the Pi 5; hangs under the extrusion's tip on one M5; print on its back", "box", "ASA",
-              moved(shell_w, np.linalg.inv(m))),
+        Piece("top_display_box", "top", moved(shell.val(), m), "print", PRINT_COL["top"],
+              "holds the Pi 5; stands on the cabinet top on a foot with 4 magnets; print on its back", "box", "PETG",
+              shell.val()),
         Piece("top_display_bezel", "top", moved(bezel.val(), m), "print", PRINT_COL["top"],
-              "holds the 2.8 in display; print face down", "box", "ASA",
+              "holds the 2.8 in display; print face down", "box", "PETG",
               bezel.val().rotate(cq.Vector(0, 0, 0), cq.Vector(1, 0, 0), 180).translate(cq.Vector(0, 0, bd))),
         Piece("pi5_top", "top", moved(pi, m), "bought", PCB, "Pi 5 + Active Cooler", "box"),
         Piece("display_2in8_dsi", "top", moved(disp, m), "bought", BLACK, "Waveshare 2.8 in DSI", "box"),
@@ -657,7 +693,7 @@ def placements(model=None) -> dict:
     x0 = model.CH_X[0] - model.DOOR_T
     nut_face = np.array([x0 - M["door_nut_proud"], -45.0, model.SIGHT_Z])
     door = frame_matrix(nut_face, np.array([0, -1.0, 0]), np.array([0, 0, 1.0]), np.array([-1.0, 0, 0]))
-    top = frame_matrix(np.array([T_POST[0], T_POST[1], M["cabinet_top"]]), np.array([1.0, 0, 0]),
+    top = frame_matrix(np.array([T_BASE_XY[0], T_BASE_XY[1], M["cabinet_top"]]), np.array([1.0, 0, 0]),
                        np.array([0, 1.0, 0]), np.array([0, 0, 1.0]))
     return dict(front=front, door=door, top=top)
 
@@ -669,6 +705,11 @@ def all_pieces(with_context=True) -> list[Piece]:
     if with_context:
         P += front_context() + door_context()
     return P
+
+
+def front_cm3_box() -> Piece:
+    """The front box for a Camera Module 3 instead of the HQ Camera (same outside, other bosses)."""
+    return [p for p in front_unit("cm3") if p.name == "front_box_cm3"][0]
 
 
 def export(P: list[Piece]) -> dict:
@@ -688,7 +729,7 @@ def export(P: list[Piece]) -> dict:
         if u != "top":
             ctx.export(str(OUT / f"{u}_unit_with_port.step"))
         info["units"][u] = str(path.relative_to(HERE))
-    for p in P:
+    for p in P + [front_cm3_box()]:
         if p.kind != "print":
             continue
         path = OUT / "stl" / f"{p.name}.stl"
@@ -703,6 +744,9 @@ def export(P: list[Piece]) -> dict:
     return info
 
 
+ONE_PART = {"magnetic_base", "base_arms", "base_clamp"}
+
+
 def clearances(P: list[Piece]) -> dict:
     """Each printed or bought piece of a unit against its port's measured parts, and against the unit's other parts."""
     out = []
@@ -713,15 +757,43 @@ def clearances(P: list[Piece]) -> dict:
             for b in ctx:
                 common = a.shape.intersect(b.shape)
                 v = common.Volume() if common is not None else 0.0
-                out.append(dict(unit=u, a=a.name, b=b.name, overlap_mm3=round(v, 2)))
+                rec = dict(unit=u, a=a.name, b=b.name, overlap_mm3=round(v, 2))
+                if a.name == "front_sleeve" and b.name == "led_ring":
+                    rec["by_design"] = "the TPU sleeve is 0.2 mm a side bigger than the ring's hole, so it grips"
+                out.append(rec)
     for u in ("front", "door", "top"):
         mine = [p for p in P if p.unit == u and p.kind != "machine"]
         for i, a in enumerate(mine):
             for b in mine[i + 1:]:
+                if {a.name, b.name} <= ONE_PART:
+                    continue                    # pieces of one bought part (the Neoteck base, its arms and clamp)
                 v = a.shape.intersect(b.shape).Volume()
                 if v > 0.5:
                     out.append(dict(unit=u, a=a.name, b=b.name, overlap_mm3=round(v, 2)))
-    return {"overlaps": [o for o in out if o["overlap_mm3"] > 0.5], "pairs_checked": len(out)}
+    return {"overlaps": [o for o in out if o["overlap_mm3"] > 0.5 and "by_design" not in o],
+            "by_design": [o for o in out if "by_design" in o], "pairs_checked": len(out)}
+
+
+def lid_swing(P: list[Piece], model=None, angles=range(0, 106, 15)) -> dict:
+    """The furnace lid turned about its hinge (as animate.py opens it) against each piece of the top unit: the
+    smallest gap at each angle, in mm (0 = touching or overlapping)."""
+    model = model or _model()
+    pl = placements(model)["top"]
+    mine = [(p.name, moved(p.shape, pl)) for p in P if p.unit == "top"]
+    hood = [p.shape for p in model.hood_parts() if p.name in ("hood", "hood_window", "hood_knob")]
+    hinge = np.asarray(model.HINGE, float)
+    out = {}
+    for a in angles:
+        lid = [h.rotate(cq.Vector(*hinge), cq.Vector(*(hinge + np.array([0, -1.0, 0]))), float(a)) for h in hood]
+        gaps = {n: min(s.distance(h) for h in lid) for n, s in mine}
+        n = min(gaps, key=gaps.get)
+        arm = {k: v for k, v in gaps.items() if k in ARM_PIECES}
+        na = min(arm, key=arm.get)
+        out[int(a)] = dict(gap_mm=round(gaps[n], 1), nearest=n, arm_gap_mm=round(arm[na], 1), arm_nearest=na)
+    return out
+
+
+ARM_PIECES = {"base_arms", "base_clamp", "rod", "top_camera_pod", "top_pod_lid", "cm3_top"}
 
 
 if __name__ == "__main__":
@@ -731,8 +803,12 @@ if __name__ == "__main__":
                             for k, v in top_geometry().items()}
     info["measurements"] = {k: dict(value=v[0], source=v[1]) for k, v in MEAS.items()}
     info["checks"] = clearances(P)
+    info["checks"]["lid_swing_top_unit"] = lid_swing(P)
     (OUT / "parts.json").write_text(json.dumps(info, indent=1) + "\n")
     for p in info["parts"]:
         print(f"{p['name']:22s} {p['bbox_mm']} {p['volume_cm3']:6.1f} cm3 valid={p['valid']}")
     print("overlaps:", info["checks"]["overlaps"])
-    print({k: info["top_geometry"][k] for k in ("lens", "r_cam", "below_level", "off_normal", "facet")})
+    print("by design:", info["checks"]["by_design"])
+    print("lid swing:", info["checks"]["lid_swing_top_unit"])
+    print({k: info["top_geometry"][k] for k in ("lens", "reach", "knee_bend", "below_level", "off_normal",
+                                                 "melt_dist")})
