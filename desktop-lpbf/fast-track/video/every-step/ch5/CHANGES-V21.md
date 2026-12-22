@@ -117,3 +117,7 @@ Wed Jan 6. Chapter 5 already said all of this. Five places now say more:
 - The DN's current: the review gives 7.5–17.4 A (TEYU) and 6–16.3 A (a dealer's listing), and
   `budget-35k/README.md` gives up to 16.3 A (Cloudray). Every figure is over the 16 A that circuit C may carry
   continuously. The beats use 17.4 A, the figure on the work order (review §5).
+
+## After the merge (cross-chapter QA)
+
+- 5.0002: "the laser comes as a parcel" (it hasn't arrived yet), not "came".

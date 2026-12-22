@@ -118,8 +118,9 @@ def main():
             body = notes.read_text().strip().split("\n")
             if body and body[0].startswith("#"):
                 body = body[1:]
+            body = ["#" + ln if ln.startswith("#") else ln for ln in body]   # its headings sit under the chapter's
             blk += ["\n".join(body).strip(), ""]
-        blocks.append("\n".join(blk).rstrip())
+        blocks.append("\n".join(blk).rstrip() + "\n")     # a blank line before the next chapter's heading
     table = ["| Chapter | Beats | Minutes | Gap banners | Changed | New | Removed |", "|---|---|---|---|---|---|---|",
              *rows, f"| **Total** | **{tot['b2']} → {tot['b21']}** | **{tot['s2'] / 60:.1f} → {tot['s21'] / 60:.1f}** | "
                     f"| **{tot['ch']}** | **{tot['new']}** | **{tot['rm']}** |"]

@@ -19,7 +19,22 @@ windows with their incoming tests. Its brief, with the base commit and the open 
 https://youtu.be/fHOmK-BAYaE, rendered from `4582bad`) stays up; its records are in [`out/v1/`](out/v1/).
 
 <!-- results -->
-**v2 is being rendered** (issue 476). v1's chapter table is in [`out/v1/results.md`](out/v1/results.md).
+**Rendered, not uploaded yet** (4:19:08).
+
+| Starts at | Chapter (storyboard) | Beats | Length | Gap banners |
+|---|---|---|---|---|
+| 0:00:00 | [How to review this video](ch0/STORYBOARD.md) | 17 | 5.2 min | 1 |
+| 0:05:13 | [1. Ordering, receiving and incoming tests](ch1/STORYBOARD.md) | 120 | 41.4 min | 20 |
+| 0:46:36 | [2. Making parts](ch2/STORYBOARD.md) | 103 | 33.5 min | 29 |
+| 1:20:05 | [3. Assembly, step by step](ch3/STORYBOARD.md) | 195 | 41.2 min | 31 |
+| 2:01:17 | [4. Wiring and gas](ch4/STORYBOARD.md) | 107 | 33.6 min | 37 |
+| 2:34:52 | [5. Installation in CB 154](ch5/STORYBOARD.md) | 62 | 19.1 min | 33 |
+| 2:54:00 | [6. Testing and commissioning](ch6/STORYBOARD.md) | 96 | 32.2 min | 30 |
+| 3:26:09 | [7. Operation](ch7/STORYBOARD.md) | 105 | 30.1 min | 30 |
+| 3:56:15 | [8. Maintenance and failure recovery](ch8/STORYBOARD.md) | 89 | 22.9 min | 26 |
+| | **Total** | **894** | **4.32 h** | **237** |
+
+Captions: [`out/v2.1/every-step.srt`](out/v2.1/every-step.srt) (one caption per sentence, timed from the narration). Chapter list: [`out/v2.1/every-step-chapters.txt`](out/v2.1/every-step-chapters.txt).
 <!-- /results -->
 
 <!-- v2 -->
@@ -107,7 +122,7 @@ python $V/v21_changes.py                       # CHANGES-V21.md (v2 -> v2.1, bea
 Some clips need scratch files that the chapter scripts regenerate (chapter 2's G-code animations:
 `ch2/gcode_anim.py`; chapter 7's ftctl runs: `ch7/sim_v2.py`). The open PRs are read from `/tmp/pr/<N>` worktrees at
 their pinned heads, or with `git show` when those aren't there. The MP4s are not committed: v1 and v2 are on YouTube,
-and v2.1's is attached to a draft release of this repo until Sterling uploads it.
+and v2.1's is attached to a [draft release](https://github.com/vertical-cloud-lab/digital-alloy-lab/releases/tag/untagged-6699e21010245d73f770) of this repo (`every-step-v2.1.mp4`, 514 MB, with its captions, chapter list and `SHA256SUMS`; members only while it is a draft) until Sterling uploads it.
 
 ## Folders
 

@@ -89,6 +89,8 @@ def describe(max_sections=60):
         step = len(secs) / max_sections
         pick = {id(secs[int(i * step)]) for i in range(max_sections)}
         keep = [r for r in keep if r[2] or id(r) in pick]
+    # a section that repeats the line before it (the one between them was thinned out) adds nothing
+    keep = [r for i, r in enumerate(keep) if i == 0 or r[1] != keep[i - 1][1]]
     lines = [f"{stamp(tt, long)} {txt}" for tt, txt, _ in keep]
     desc = INTRO + "\n" + "\n".join(lines) + "\n" + OUTRO
     for a, b in (("<", "under "), (">", "over ")):

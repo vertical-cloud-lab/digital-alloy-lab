@@ -76,3 +76,7 @@ Removed: none.
 - The joint inside the box is inferred: the Ø10 tube is below the M25 gland's 13-18 mm grip, so the Ø15.9 Push-Lok
   goes through it.
 - The wrong-sign return at 1° is 10.3 W in review §2 and 12 W in README §3.2; the card shows "10-12 W".
+
+## After the merge (cross-chapter QA)
+
+- 3.0151: the card's last row reads PR 294's `budget-35k/out/summary.json` (after the Dec 18 orders): $34,213, $787 under, in place of PR 562's Dec 17 figure ($34,029, $971 under). Marked changed.

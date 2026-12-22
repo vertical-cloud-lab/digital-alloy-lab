@@ -101,3 +101,7 @@ Removed: none.
 - MK-02d/e's bore (Ø92 as drawn, Ø94 for the head tilt) was Sterling's call by Tue Dec 22; the outcome isn't in the
   sources (2.0077, 2.0078).
 - MK-15a/b: the Jan 4 list buys them; PR 562's budget has them wait (2.0085).
+
+## After the merge (cross-chapter QA)
+
+- 2.0017 and 2.0020: reworded so the narration doesn't say "13 inches the review's middle case" (es.py reads "13 in" as inches).

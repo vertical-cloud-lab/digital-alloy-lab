@@ -85,3 +85,9 @@ Removed: none.
   "10-12 W".
 - **The ruled-out chiller.** The CW-6000DN is TEYU's model. The budget README at BASE21 calls it "Cloudray's", after
   the dealer, and the narration follows that.
+
+## After the merge (cross-chapter QA)
+
+- The narration of the beats v2.1 changed spells months out (Kokoro read "Jan 12" as a name); v2's own beats keep theirs.
+- 6.0039: Kentek's limit is said as 150 watts per square centimeter, and "06d" as "rule zero-six-D" (es.py read it as "06 day").
+- 6.0040: "comes, in the middle case, about January 25", so "25 in" isn't read as inches.
