@@ -268,15 +268,14 @@ center 1056.4 high, was 1060). The lid window's height off the floor is still th
 
 ## Not done, or to check
 
-- **Nothing is printed.** Print the front box's spigot alone first (the bottom 20 mm of `front_bottom.step`, sleeve
-  and all), and try it in the ring's hole; likewise a ring of the door skirt on the nut.
+- **Nothing is printed.** Print the bottom 25 mm of `front_bottom.step` first (the spigot with its sleeve, the Wide's
+  bridge and the plate): try it in the ring's hole and screw the Camera Module 3 Wide onto it. Likewise print a ring
+  of the door skirt and try it on the nut. Print the cradle too, and check that the HQ's mount clears the cradle's
+  ring; once the whole box is printed, check that the tube turns freely in the U bearing.
 - **Without the lip,** only the spigot keeps the front unit from sliding down the ring's face. If it slides or rocks
   on the machine, the next things to try are a tighter sleeve or a longer spigot (`F_SLEEVE`, `F_SPIGOT`).
 - **Under the ring's lip:** how the ring's 65 mm hole meets the glass, 35 mm down. The renders assume the worst (the
   hole runs straight down to the glass). If it opens out under the lip, the Wide loses less than 2%.
-- **The front casing's fits:** the bottom 25 mm of `front_bottom.step` (spigot, sleeve, the Wide's bridge) is a test
-  print: try it in the ring's hole and screw the Camera Module 3 Wide onto it. Print the cradle and check that the
-  HQ's mount clears its ring and that the tube turns freely in the U bearing.
 - **Bought parts the front now needs, on top of the one-camera list:** a Camera Module 3 Wide, a second Pi 5
   Standard–Mini camera cable, an M3 thumbscrew (about 10 mm), an M3 × 10 screw for the pivot, two M3 heat-set inserts
   for the cradle, and four M2 × 6 self-tapping screws for the Wide.
