@@ -67,6 +67,9 @@ jobs:
           PANEL_CAM_PASSWORD: ${{ secrets.PANEL_CAM_PASSWORD }}
           PANEL_CAM_USERNAME: ${{ vars.PANEL_CAM_USERNAME }}
           PANEL_CAM_HOSTNAME: ${{ vars.PANEL_CAM_HOSTNAME }}
+          FRONT_CAM_PASSWORD: ${{ secrets.FRONT_CAM_PASSWORD }}
+          FRONT_CAM_USERNAME: ${{ vars.FRONT_CAM_USERNAME }}
+          FRONT_CAM_HOSTNAME: ${{ vars.FRONT_CAM_HOSTNAME }}
           HMI_CAM_PASSWORD: ${{ secrets.HMI_CAM_PASSWORD }}
           HMI_CAM_USERNAME: ${{ vars.HMI_CAM_USERNAME }}
           HMI_CAM_HOSTNAME: ${{ vars.HMI_CAM_HOSTNAME }}

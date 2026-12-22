@@ -357,15 +357,15 @@ request and your reply. Post only through `scripts/lpbf_slack.py notify` and fol
 skill (`.claude/skills/lpbf-slack/`). Post nothing else to Slack. YouTube comments on the LPBF videos
 are logged in issue 487 (`scripts/yt_feedback.py`, same skill). Never print the token.
 
-## The atomizer camera Pis (`rpi-5-3ray`, `rpi-5-6ktj`, `rpi-zero2w-ex3f`) over Tailscale
+## The atomizer camera Pis (`rpi-5-3ray`, `rpi-5-6ktj`, `rpi-5-c3po`, `rpi-zero2w-ex3f`) over Tailscale
 
-Three Raspberry Pis are on the lab tailnet, and their variables are named for what each one
-watches:
+These Raspberry Pis' variables are named for what each one watches:
 
 | Role | Hostname / login / sudo password | Tag |
 |---|---|---|
 | Atomizer control panel | `PANEL_CAM_HOSTNAME` / `PANEL_CAM_USERNAME` / `PANEL_CAM_PASSWORD` | `tag:rpi-5-3ray` |
-| Atomizer HMI | `HMI_CAM_HOSTNAME` / `HMI_CAM_USERNAME` / `HMI_CAM_PASSWORD` | `tag:rpi-5-6ktj` |
+| Front viewport unit (the HMI Pi until 2026-12-22) | `FRONT_CAM_HOSTNAME` / `FRONT_CAM_USERNAME` / `FRONT_CAM_PASSWORD` | `tag:rpi-5-6ktj` |
+| Atomizer HMI (new Pi, not on the tailnet yet as of 2026-12-22) | `HMI_CAM_HOSTNAME` / `HMI_CAM_USERNAME` / `HMI_CAM_PASSWORD` | `tag:rpi-5-c3po` |
 | Full-room livestream (formerly the OT-2 stream cam) | `ROOM_CAM_HOSTNAME` / `ROOM_CAM_USERNAME` / `ROOM_CAM_PASSWORD` | `tag:rpi-zero2w-ex3f` |
 
 Hostnames and usernames are repo variables, passwords are secrets. If a Pi is repurposed, rename
@@ -407,6 +407,7 @@ to its tag's grant, so bind new services to `127.0.0.1` and reach them over SSH.
 
 ```bash
 ssh -o BatchMode=yes -o StrictHostKeyChecking=accept-new "$PANEL_CAM_USERNAME@$PANEL_CAM_HOSTNAME" 'hostname >/dev/null && uptime -p && id -un'
+ssh -o BatchMode=yes -o StrictHostKeyChecking=accept-new "$FRONT_CAM_USERNAME@$FRONT_CAM_HOSTNAME" 'hostname >/dev/null && uptime -p && id -un'
 ssh -o BatchMode=yes -o StrictHostKeyChecking=accept-new "$HMI_CAM_USERNAME@$HMI_CAM_HOSTNAME" 'hostname >/dev/null && uptime -p && id -un'
 ssh -o BatchMode=yes -o StrictHostKeyChecking=accept-new "$ROOM_CAM_USERNAME@$ROOM_CAM_HOSTNAME" 'hostname >/dev/null && uptime -p && id -un'
 ```
