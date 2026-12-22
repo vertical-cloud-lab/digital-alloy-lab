@@ -300,7 +300,7 @@
    "visual": {
     "type": "image",
     "path": "desktop-lpbf/fast-track/video/every-step/ch5/assets/pr500-one-line.png",
-    "caption": "PR 500's power one-line (control/diagrams): circuits A, B, C, D and F (later)",
+    "caption": "PR 500's power one-line as requested Dec 17: the chiller and the cord have changed since (review §5, §8)",
     "full": true
    },
    "facts": [],
@@ -1382,6 +1382,7 @@
     }
    ],
    "gap": "Not arranged: borrowing a lift cart that reaches 36 in. from a BYU shop",
+   "v21": "changed",
    "prs": [
     500
    ]
@@ -1448,7 +1449,7 @@
     },
     {
      "k": "Return window",
-     "v": "OCO's 30 days: closes Jan 27-30",
+     "v": "OCO's 30 days: closes Jan 27–30",
      "tag": "model"
     },
     {
@@ -1667,7 +1668,7 @@
     },
     {
      "k": "C with the booster",
-     "v": "15.2 A of 16 (or the booster on F)",
+     "v": "15.2 A of 16, or the booster elsewhere (5 A spare)",
      "tag": "source"
     },
     {
@@ -2237,10 +2238,7 @@
     }
    ],
    "gap": "",
-   "v21": "changed",
-   "prs": [
-    561
-   ]
+   "v21": "changed"
   },
   {
    "id": "5.0042",
@@ -2418,7 +2416,7 @@
     },
     {
      "k": "400 W, 10 min",
-     "v": "+2.02 K; about 28 L",
+     "v": "+2.0 K; about 28 L",
      "tag": "model"
     },
     {
@@ -2445,17 +2443,17 @@
     "title": "Commissioning loop R, steps 1–2 (review §5; PR 500, chilled-water.md §0.3)",
     "rows": [
      {
-      "text": "1. Distilled water into the fill port, slowly",
+      "text": "1. Distilled water in, slowly",
       "value": "to the green band",
       "tag": "source"
      },
      {
-      "text": "   Inhibitor only if the laser's manual asks",
+      "text": "   Inhibitor only if IPG's manual asks",
       "value": "about $120, held",
       "tag": "estimate"
      },
      {
-      "text": "2. The chiller alone: lines capped, start it"
+      "text": "2. Start the chiller alone, lines capped"
      },
      {
       "text": "   Its alarm contacts: NO and NC",
@@ -2463,15 +2461,15 @@
       "tag": "source"
      },
      {
-      "text": "   Wire the one closed while it runs with no alarm"
+      "text": "   Wire the one closed while running, no alarm"
      },
      {
-      "text": "   Does it open when the chiller loses power?",
+      "text": "   Does it open on a power loss?",
       "value": "ask Boss",
       "tag": "gap"
      },
      {
-      "text": "   That contact feeds WATER_OK and the booster's relay"
+      "text": "   It feeds WATER_OK and the booster's relay"
      },
      {
       "text": "The booster never runs dry",

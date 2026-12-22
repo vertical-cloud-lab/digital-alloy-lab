@@ -16,16 +16,17 @@ beats: 39 of 62 (63 %), against v2's 38 of 61 (62 %).
 | 5.0002 → 5.0002 | The table is now v1 against v2.1. Laser circuit: "208 V two-pole; a C13 cord, 15 A at most". Cooling: "loop R: a 110 V TEYU + booster (not bought)". The laser comes "a UPS parcel, about 100 lb, then a lift cart" | review §5, §8, §9; `bought.csv` L1 |
 | 5.0003 → 5.0003 | The order table follows the review's middle case (model): S1 checks Thu Jan 21, S2 full power Mon Jan 25, FT-0 first tracks Thu Jan 28, FT-1 first coupons Mon Feb 8. Circuit A has no date and is needed by Jan 21 for S1. The laser lands Dec 28–31, the chiller and booster are ordered by Wed Jan 6, loop R is commissioned by Wed Jan 20, and the O₂ monitor goes in before FT-0's purge on Wed Jan 27 | review §1 and §8 ("requested, no date"); `bought.csv` L1; Jan 4 list A06 |
 | 5.0005 → 5.0005 | "Install date: none given" (gap). The receptacle row now says "L6-20R suggested; the review asks 15 A + L6-15R (15 A cord)" | review §8 |
-| 5.0006 → 5.0006 | The narration says the work order named the CW-6000DN, which is ruled out, and that Facilities needs two updates: the chiller draws about 10 A at most, not 17.4, and the C13 cord wants a 15 A breaker or the electrician's written OK on 20 A | review §5, §8; `budget-35k/README.md` |
+| 5.0006 → 5.0006 | The narration says the work order named the CW-6000DN, which is ruled out, and that Facilities needs two updates: the chiller draws about 10 A at most, not 17.4, and the C13 cord wants a 15 A breaker or the electrician's written OK on 20 A. The caption says that PR 500's one-line shows the Dec 17 request, since changed | review §5, §8; `budget-35k/README.md` |
 | 5.0024 → 5.0024 | Was "The laser and its crate". Now "The laser comes as a parcel, not freight": it ships by UPS as a parcel of about 100 lb to the parcel address, not by LTL freight to the ELLB dock. Only the bench, and an LTL chiller, go to the dock | review §9; `bought.csv` L1 |
-| 5.0025 → 5.0025 | "Carried straight from its box", no longer "from the crate" | review §9 |
+| 5.0025 → 5.0025 | "Carried straight from its box", no longer "from the crate". `niosh.png` was redrawn with "box to bench" | review §9 |
+| 5.0026 → 5.0026 | `lift.png` was redrawn with a note: PR 500 drew a crate on a pallet, and the laser now ships as a UPS parcel. The narration is unchanged | review §9; `bought.csv` L1 |
 | 5.0027 → 5.0027 | Was "Steps 0 to 4: crate to cart". Now "From the parcel to the cart": on arrival Dec 28–31, photos, and a check-in with no water and no power, then PR 500's steps 0 and 2–4. Adds the return window (OCO's 30 days, closing Jan 27–30) | review §9; `bought.csv` L1 |
 | 5.0032 → 5.0032 | New still, `circuits-v21.png`. Circuit C is a CW-6000 DH or DI at 10.2 A at most (a CW-5200 at 6.7 A at most), not 7.5–17.4 A. The booster's 5.0 A goes on C (15.2 A) or on another receptacle with 5 A to spare. Circuit A is drawn against its cord's 15 A. "Facilities told: not yet" | review §5, §8 |
 | 5.0033 → 5.0033 | Was "Circuit A: 208 V on a 20 A two-pole breaker". Now "Circuit A: 208 V and a C13 cord rated 15 A": the C14 inlet, the L-com cord ($31.79), and the ask (a 15 A two-pole breaker and an L6-15R, or the electrician's written OK for a listed 15 A cord set on 20 A). PR 500's 12/3 SJOOW with an L6-20P can't go into a C13. The 208 V facts stay | review §8; Jan 4 list L1 rows |
 | 5.0035 → 5.0035 | New still, `cord-v21.png` (a 15 A breaker asked, an L6-15R asked, the C13 cord, the C14 inlet). The gap says "the laser's twist-lock plug" in place of "the L6-20 plug" | review §8 |
 | 5.0038 → 5.0038 | Commissioning: the chiller's nameplate must read a 110 V DH or DI of 10.2 A or less, and circuit C with the booster is clamp-metered at 15.2 A or less. A DN doesn't go on circuit C | review §5, §8 |
 | 5.0040 → 5.0040 | Was "A chiller now, the building loop later" (the CW-6000DN from Cloudray). Now "The chiller: a pick and a fallback, not bought": a table of Boss Laser's CW-6000 (SKU 400019, $1,395, 3 kW) against the CW-5200 (SKU 400018, $747, 1.43 kW). The CW-6000 only if Boss confirms a 110 V DH or DI of 10.2 A or less and Sterling accepts about $400 over the cap. The DN was ruled out Dec 18. The narration rounds $1,395 to about $1,500 | review §5; Jan 4 list A06, A06 alt; `budget-35k/README.md` |
-| 5.0041 → 5.0041 | Was "The datasheet against FT-1's heat" (`capacity.png`). Now "Both candidates against FT-1's heat" (`chiller-pick.png`): 1.2–1.5 kW typical and 1.9 kW at the upper bound, against 3.14 kW and 1.43 kW. With the CW-5200, log the water at S2: 30 min at 400 W, and order the CW-6000 if it passes 24 °C | review §5; Jan 4 list A06 alt |
+| 5.0041 → 5.0041 | Was "The datasheet against FT-1's heat" (`capacity.png`). Now "Both candidates against FT-1's heat" (`chiller-pick.png`): 1.2–1.5 kW typical and 1.9 kW at the upper bound, against 3.14 kW and 1.43 kW. With the CW-5200, log the water at S2: 30 min at 400 W, and order the CW-6000 if it passes 24 °C. Its numbers now come from the review, so it no longer rests on PR 561 | review §5; Jan 4 list A06 alt |
 | 5.0042 → 5.0042 | "Placing the chiller" stays: CB 154, by the laser's circuit, with the booster beside it, and its exact spot still open. Hose length from A41 | review §5 |
 | 5.0043 → 5.0043 | Was "The hookup" (`hookup.png`, the DN's bypass valve). Now "Loop R: the laser alone on the chiller line", a new full-width drawing (`loop-r.png`): the parts in water order with each number in its tag's color. The dump runs apart, on tap water | review §5; `cooling/out/layouts.md` |
 | 5.0044 → 5.0044 | Was "Why the chiller needs its bypass" (`bypass.png`, the 3.91 bar shutoff). Now "Why a booster, and its relief at 35 psi" (`relief.png`). Laser inlet 2.0–2.3 bar, and 3.7–4.6 L/min for laser drops of 1.2–2.0 bar. A blocked line puts 2.64–2.88 bar at the laser with the relief at 2.4 bar, and 3.41–3.72 bar at 3.1 bar | review §5; `cooling/out/layouts.md`; Jan 4 list A39 |
@@ -40,7 +41,7 @@ beats: 39 of 62 (63 %), against v2's 38 of 61 (62 %).
 | 5.0060 → 5.0061 | "Ready for chapter 6": loop R with the relief at 35 psi, the inlet at 1.5–3.5 bar, the head at 1 L/min and the laser at ≥ 3.5 L/min; WATER_OK drops at each contact; the dump's tap line at ≥ 2.84 L/min; circuit C with the booster at ≤ 15.2 A. Gone: "gauge at 2.5 bar, laser ≥ 4.5 L/min" | review §5, §6 |
 | 5.0061 → 5.0062 | unchanged, renumbered | |
 
-All other beats keep their v2 ids and content: 5.0001, 5.0004, 5.0007–5.0023, 5.0026, 5.0028–5.0031, 5.0034,
+All other beats keep their v2 ids and content: 5.0001, 5.0004, 5.0007–5.0023, 5.0028–5.0031, 5.0034,
 5.0036, 5.0037 and 5.0039. No beat was removed. v2's DN bypass valve, its 3.91 bar shutoff, its "laser branch has no
 flow switch" and its bucket-only flow check now appear in no beat.
 
@@ -74,6 +75,8 @@ New in `assets/`, drawn by `make_assets.py --v21` from the builder's sourced num
 - `loop-r.png`: 1840 × 880, full width.
 - `circuits-v21.png`, `cord-v21.png`, `chiller-pick.png`, `relief.png`, `headflow.png`, `dump-tap.png`,
   `flow-marks.png` and `string-v21.png`.
+
+Redrawn: `niosh.png` and `lift.png` (5.0025, 5.0026), for the parcel.
 
 Dropped, because v2.1 shows them nowhere: `capacity.png`, `hookup.png`, `bypass.png`, `headtube.png`, `bucket.png`,
 `string.png`, `circuits.png` and `cord.png`. Their functions stay in `make_assets.py`, out of the default list.

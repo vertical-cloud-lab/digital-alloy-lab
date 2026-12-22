@@ -36,10 +36,8 @@ sys.path.insert(0, str(HERE.parent))
 
 try:
     import ef_fixture as EF  # noqa: E402
-except ModuleNotFoundError:            # no cadquery here: only the v2.1 stills (make_assets.py --v21) can be drawn
-    if "--v21" not in sys.argv:
-        raise
-    EF = None
+except ModuleNotFoundError:            # no cadquery: the stills drawn from the bench's CAD (plan_v2 and v1's) can't be
+    EF = None                          # drawn; name the others (make_assets.py niosh lift_plan, or --v21)
 
 BG, PANEL, FG, DIM, ACC = "#0d1117", "#161b22", "#e6edf3", "#8b949e", "#338ced"
 EST, GAP, SRC = "#d29922", "#f85149", "#3fb950"
@@ -665,7 +663,7 @@ def niosh():
     li = num(LIFT, r"\*\*Lifting index\*\*, 25 kg each \| \| \*\*([\d.]+)\*\*")
     li1 = num(LIFT, r"Lifting index, one person \(50 kg\) \| \| ([\d.]+)")
     lc = num(LIFT, r"Load constant \| (\d+) kg")
-    fig = cfig("Why not a two-person carry", "The revised NIOSH equation per person, crate to bench (PR 500, "
+    fig = cfig("Why not a two-person carry", "The revised NIOSH equation per person, box to bench (PR 500, "
                "laser-lift.md §2; calc)")
     ax = cax(fig, (0.25, 0.14, 0.3, 0.66))
     ks = list(mult)
@@ -706,7 +704,8 @@ def lift_plan():
     rect(ax, 20, 740, 140, 140 + 16 * IN, "none", WOOD_E, 2, ls="--")
     rect(ax, 120, 120 + 497, v, v + h, "#1d3b5c", ACC, 2.5, z=4)
     ax.text(370, v + h / 2, "laser", ha="center", va="center")
-    ax.text(380, 140 + 16 * IN + 40, "crate on a pallet", ha="center", va="bottom", color=WOOD_E)
+    ax.text(-400, 140 + 16 * IN + 150, "PR 500 drew a crate on a pallet;\nthe laser now ships as a UPS parcel",
+            ha="left", va="bottom", color=WOOD_E, fontsize=FS - 2)
     ax.annotate("", xy=(-60, v), xytext=(-60, 0), arrowprops=dict(arrowstyle="<->", color=EST, lw=2))
     ax.text(-80, v / 2, f"{v / 10:.0f} cm", color=EST, ha="right", va="center")
     # the cart, raised, at the bench's front edge
@@ -732,7 +731,7 @@ def lift_plan():
     ax.text((bx0 + cx0) / 2 + 400, top + h + 110, f"slide it back: about {push:.0f} N, two people", color=SRC,
             ha="center", va="bottom")
     ax.annotate("", xy=(bx1 + 80, top), xytext=(bx1 + 80, 0), arrowprops=dict(arrowstyle="<->", color=EST, lw=2))
-    ax.text(bx1 + 100, top / 2, f"{top:.0f} mm\n(36 in.)", color=EST, va="center")
+    ax.text(bx1 + 95, top / 2, f"{top:.0f} mm\n(36 in.)", color=EST, va="center", fontsize=FS - 2)
     ax.annotate("", xy=(cx0 + 60, v + h / 2), xytext=(760, v + h / 2),
                 arrowprops=dict(arrowstyle="-|>", color=FG, lw=2.5, mutation_scale=24))
     ax.text(950, v + h / 2 + 50, "slide out\n(or a short lift)", ha="center", va="bottom", color=FG)
@@ -1343,7 +1342,8 @@ def circuits_v21():
         if add:
             ax.barh(y, add, left=hi, height=0.5, color=BG, edgecolor=EST, hatch="//", lw=2)
             top = hi + add
-        ax.text(top + 0.25, y, f"{top:g}", ha="left", va="center", color=c, fontsize=FS, fontweight="bold")
+        ax.text(top + 0.25, y, f"{top:g}", ha="left", va="center", color=c, fontsize=FS, fontweight="bold", zorder=6,
+                bbox=dict(facecolor=BG, edgecolor="none", pad=1))
         ax.plot([0.8 * lim] * 2, [y - 0.4, y + 0.4], color=GAP, lw=3)
         ax.plot([lim] * 2, [y - 0.4, y + 0.4], color=FG, lw=3)
         if limtxt:
