@@ -309,6 +309,16 @@ and the password is then read by whatever runs next, for example as a shell comm
   `~/.config/kanshi/config` for the desktop. A reboot confirmed both. Saving a layout in Raspberry
   Pi's Screen Configuration tool overwrites the kanshi file. Undo steps are in
   `atomizer-viewport-cameras/bench/2026-11-13-display/README.md`.
+- Front viewport Pi, 2026-12-22 ([PR 258](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/258)):
+  the camera viewer runs without the desktop, as `viewport-viewer.service` (Qt's eglfs on DRM/KMS
+  at 800 × 480, as a systemd DynamicUser on tty1). It conflicts with `getty@tty1` and lightdm, so
+  neither starts at boot. Files: `/etc/systemd/system/viewport-viewer.service` (enabled),
+  `/etc/viewport-viewer/kms.json`, `/usr/local/lib/viewport-viewer/` and
+  `/usr/local/sbin/viewport-kiosk`. Automatic login (desktop and tty1) is still on. Back to the
+  desktop: `sudo viewport-kiosk desktop`; remove it all: `sudo viewport-kiosk uninstall`. Without
+  SSH, add ` systemd.mask=viewport-viewer.service` to the end of `cmdline.txt` on the SD card's boot
+  partition. The Pi did not rejoin the tailnet after the first reboot with the service (23:08 UTC);
+  see `atomizer-viewport-cameras/viewer/README.md`.
 
 ## Onshape: signing in through the browser (`ONSHAPE_USERNAME` / `ONSHAPE_PASSWORD`)
 

@@ -176,7 +176,7 @@ class CameraSource(Source):
 
 
 class FakeSource(Source):
-    """Moving colour bars at a camera's aspect ratio, from a thread, like a real camera's callback."""
+    """Moving color bars at a camera's aspect ratio, from a thread, like a real camera's callback."""
 
     def __init__(self, n, box, fps, label):
         super().__init__(label or f"fake {('4:3', '16:9')[n % 2]}")

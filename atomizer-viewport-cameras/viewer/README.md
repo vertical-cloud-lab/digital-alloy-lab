@@ -6,8 +6,10 @@ It records nothing and streams nothing. Streaming to YouTube is a later step.
 
 - [`viewer.py`](viewer.py) shows one or two cameras with picamera2 and PyQt5 (or PyQt6). With two cameras it puts
   them side by side on a landscape panel, or one above the other on a portrait panel.
-- [`install.sh`](install.sh) makes it a systemd user service for the desktop user, so it starts at every boot. It
-  needs no root, installs no package, and writes only to `~/.config` and `~/.local/share`.
+- [`kiosk.sh`](kiosk.sh) makes it a system service that owns the display from boot, with no desktop and nobody
+  logged in, so automatic login can be off. See [Without the desktop](#without-the-desktop-kiosksh).
+- [`install.sh`](install.sh), the older way, makes it a systemd user service inside the desktop, so it needs
+  automatic login. It needs no root, installs no package, and writes only to `~/.config` and `~/.local/share`.
 
 This is what the front unit's 5 in panel should look like, with test patterns standing in for the cameras (rendered
 on a CI runner, not on the Pi):
@@ -78,7 +80,110 @@ the cameras (for `rpicam-still`, say) until the next boot or `start`.
 
 Frames from these cameras stay off the issue tracker unless someone asks for them, since this repo is public.
 
-## What has been tested
+## Without the desktop: `kiosk.sh`
+
+`kiosk.sh` (22 December) runs the viewer as a system service, `viewport-viewer.service`, so the panel comes back by
+itself after a power cut with automatic login off:
+
+- **Qt draws straight to the display through DRM/KMS** (its `eglfs` platform), so no desktop or compositor runs.
+  Qt sets the panel's mode itself (`--mode 800x480` writes it to `/etc/viewport-viewer/kms.json`), so kanshi isn't
+  needed. Everything it uses was already on the Pi: no new packages.
+- **It runs as a throwaway unprivileged user** (systemd's `DynamicUser`, with the `video` and `render` groups for
+  the cameras and the display).
+- **A keyboard gets nowhere.** The service takes tty1 in place of its login prompt and brings it to the front, and
+  Qt switches tty1's keyboard off (`K_OFF`), so Ctrl+Alt+F1–F6 and Ctrl+Alt+Del do nothing. It conflicts with
+  `getty@tty1` and with the display manager (lightdm), so neither starts at boot. The serial console on the
+  debug UART still asks for a password, as before.
+- **Automatic login is raspi-config's job**: `sudo raspi-config nonint do_boot_behaviour B3` turns it off for
+  the desktop and tty1, `B4` turns it back on. With the service on, it makes no difference to what the panel
+  shows. It does matter to the network: see the check below.
+
+```bash
+P="$FRONT_CAM_USERNAME@$FRONT_CAM_HOSTNAME"
+ssh "$P" 'mkdir -p /tmp/vpv'
+for f in viewer.py kiosk.sh ../bench/2026-11-13-display/testcard.py; do ssh "$P" "cat > /tmp/vpv/${f##*/}" < "$f"; done
+ssh "$P" "sudo -S -k -p '' bash /tmp/vpv/kiosk.sh install --mode 800x480 --cameras imx477 imx708" <<< "$FRONT_CAM_PASSWORD"
+```
+
+`install` also copies the script to `/usr/local/sbin/viewport-kiosk`, which then switches over SSH:
+
+| Command (with `sudo`) | What it does |
+|---|---|
+| `viewport-kiosk desktop` | **The way back to the desktop**: stops the viewer, keeps it from starting at boot, and starts lightdm and tty1's login prompt. Automatic login stays as raspi-config set it. |
+| `viewport-kiosk kiosk` | The live view again, now and at every boot (stops the desktop) |
+| `viewport-kiosk test-card [WxH]` | A test card (800 × 480 by default) instead of the cameras, until `live` or the next boot |
+| `viewport-kiosk live` | Back to the cameras |
+| `viewport-kiosk capture out.png` | Saves the picture the Pi is sending to the panel (FFmpeg's `kmsgrab`) |
+| `viewport-kiosk status` | The service, lightdm, tty1, automatic login, the display mode, and the viewer's log |
+| `viewport-kiosk uninstall` | Removes all of it and starts the desktop and tty1's login prompt again |
+
+`journalctl -u viewport-viewer` shows the viewer's log (screen size, cameras, frame rate once a minute).
+
+**Before installing, `kiosk.sh` checks the network.** With nobody logged in, a network connection that is set to
+one user only, or keeps its Wi-Fi password in a user's keyring, never comes up. `kiosk.sh` refuses to install
+then, and says how to make the connection system-wide. The check was added after the front Pi failed to come
+back (below). A network that waits for a login is the most likely reason for that, but it hasn't been confirmed.
+
+### Why Qt's eglfs, and not cage or linuxfb
+
+- **cage** would need two more packages and a logind session for the user. It also uses the panel's preferred
+  mode, which is 1024 × 768 here (the panel has no EDID), and has no setting to change that.
+- **Qt's `linuxfb` on DRM** (`QT_QPA_FB_DRM=1`) is fixed to `/dev/dri/card0` in Qt 5.15. On a Pi 5 that is the
+  V3D GPU, which has no display outputs (the display is `card1`), so it fails.
+- **Qt's `linuxfb` on `/dev/fb0`** works, but in 16-bit color (the console's RGB565) with no vsync.
+- **Qt's `eglfs`** works in 24-bit color with vsync, and takes the mode from `kms.json`. It costs more memory,
+  since it loads Mesa's GL driver: on the front Pi, with the HQ camera at 30 fps, the viewer took 146 MB (PSS)
+  and 17 % of one core, against 89 MB and 11 % with `linuxfb` on `/dev/fb0`.
+
+### On the front Pi, 22 December
+
+**Installed with automatic login still on, then rebooted: the Pi didn't come back.** After the reboot at
+23:07:45 UTC it was off the tailnet for the rest of the run (at least 30 minutes). Without SSH, it can't be
+checked from here whether the service ran.
+
+Before that reboot, the service worked when started by hand:
+
+- **Display:** Qt set 800 × 480 at 60 Hz on HDMI-A-2 (pixel clock 29.73 MHz, the kernel's `video=` timing),
+  XRGB8888.
+- **Test card:** the picture the Pi sent to the panel ([`images/kiosk_testcard_capture_800x480.png`](images/kiosk_testcard_capture_800x480.png),
+  captured with `viewport-kiosk capture`) matched `testcard.py`'s card pixel for pixel.
+- **Camera:** the HQ (`imx477`) ran at 30 fps in its full-field 2028 × 1520 mode. The tile for the Module 3
+  Wide (`imx708`) said it wasn't found, since it isn't plugged in.
+- **Keyboard and sessions:** tty1 was in front with its keyboard off (`K_OFF`). There were no sessions on the
+  Pi's seat, and the viewer ran as a dynamic user with the `video` and `render` groups.
+
+**Memory on the 1 GB Pi:**
+
+| State | Available (of 990 MB) | All processes (PSS) | Viewer (PSS) |
+|---|---|---|---|
+| Desktop with automatic login, no viewer | 484 MB | 415 MB | – |
+| Desktop plus the viewer in it (Wayland), the old way | 460 MB | 491 MB | 117 MB |
+| Desktop stopped, viewer on eglfs (tty1's autologin session still open) | 591 MB | not measured | 146 MB |
+| Service only, after a reboot, nobody logged in | not measured: the Pi didn't come back | | |
+
+The desktop's largest parts were labwc (63 MB), the taskbar (36 MB), xdg-desktop-portal-wlr (32 MB), Raspberry
+Pi Connect's screen sharing (wayvnc, 30 MB, plus 16 MB for `rpi-connectd`), PipeWire (38 MB) and the desktop
+file manager (16 MB). Without the desktop, Raspberry Pi Connect can still give a shell, but not the screen.
+
+**What's on the Pi now** (all on the SD card): `/etc/systemd/system/viewport-viewer.service` (enabled),
+`/etc/viewport-viewer/kms.json`, `/usr/local/lib/viewport-viewer/` (`viewer.py`, `testcard.py`) and
+`/usr/local/sbin/viewport-kiosk`. Automatic login is still on for the desktop and tty1. Nothing else changed.
+
+**To get the Pi back** (someone at the Pi):
+
+1. **Look at the panel first.** The HQ camera's live picture on the left half and a red "no camera 'imx708'
+   found" on the right means the service is fine and only the network is missing. A boot screen, console text
+   or a black panel means the boot stopped somewhere.
+2. **Plug in Ethernet**, if there's a port nearby. If the problem is a Wi-Fi connection that waits for a login,
+   a wired connection should come up without one, and the Pi rejoins the tailnet.
+3. **Or switch the service off from the SD card.** Power the Pi off, put the card in any computer, and on its
+   small boot partition (`bootfs`) add ` systemd.mask=viewport-viewer.service` to the end of the one line in
+   `cmdline.txt`. The Pi then boots to the desktop with automatic login, as it did before 22 December.
+
+Then comment `@claude` in PR 258, so a run can find what kept it off the network, fix it, and take the mask out of
+`cmdline.txt`.
+
+## What has been tested (`install.sh`, 28 November)
 
 Only on a CI runner, so far: no Pi, no camera and no labwc.
 

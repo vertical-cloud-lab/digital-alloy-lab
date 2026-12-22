@@ -35,6 +35,24 @@ shift || true
 
 device() { python3 -c 'import json, sys; print(json.load(open(sys.argv[1]))["device"])' "$ETC/kms.json"; }
 
+network_check() {  # nobody logs in at boot any more, so the network must not wait for a login
+  command -v nmcli >/dev/null || return 0
+  local bad=0 uuid type dev perms flags
+  while IFS=: read -r uuid type dev; do
+    case $type in loopback|tun|wireguard|bridge) continue ;; esac
+    perms=$(nmcli -g connection.permissions connection show "$uuid" 2>/dev/null || true)
+    flags=$(nmcli -g 802-11-wireless-security.psk-flags connection show "$uuid" 2>/dev/null || true)
+    if [ -n "$perms" ] || { [ -n "$flags" ] && [ "${flags%% *}" != 0 ]; }; then
+      echo "the $type connection on $dev (uuid $uuid) is for one user only, or keeps its Wi-Fi password in a" \
+           "user's keyring, so it only comes up once that user logs in: with this service the Pi would boot off" \
+           "the network. Make it system-wide first, e.g. sudo nmcli connection modify $uuid" \
+           "connection.permissions '' 802-11-wireless-security.psk-flags 0 802-11-wireless-security.psk <password>" >&2
+      bad=1
+    fi
+  done < <(nmcli -t -f UUID,TYPE,DEVICE connection show --active)
+  return $bad
+}
+
 desktop_back() {  # what boot would start without the kiosk
   systemctl start getty@tty1.service
   if systemctl is-enabled -q display-manager.service 2>/dev/null && [ "$(systemctl get-default)" = graphical.target ]; then
@@ -45,13 +63,16 @@ desktop_back() {  # what boot would start without the kiosk
 case $cmd in
 install)
   MODE=""
+  FORCE=0
   ARGS=()
   while [ $# -gt 0 ]; do
     case $1 in
       --mode) MODE=$2; shift 2 ;;
+      --force) FORCE=1; shift ;;   # install even if network_check fails
       *) ARGS+=("$1"); shift ;;
     esac
   done
+  network_check || [ $FORCE = 1 ] || { echo "not installed (--force overrides)" >&2; exit 1; }
   [ -f "$HERE/viewer.py" ] || { echo "viewer.py isn't next to kiosk.sh" >&2; exit 1; }
   python3 -c "import picamera2, numpy" || { echo "needs python3-picamera2" >&2; exit 1; }
   python3 -c "import PyQt5.QtWidgets" 2>/dev/null || python3 -c "import PyQt6.QtWidgets" ||
@@ -143,6 +164,7 @@ desktop)
   echo "the live view is off and won't start at boot; 'sudo viewport-kiosk kiosk' turns it back on"
   ;;
 kiosk)
+  network_check || [ "${1:-}" = --force ] || { echo "kiosk not turned on (--force overrides)" >&2; exit 1; }
   systemctl enable --now $NAME.service   # stops the desktop and tty1's login prompt
   ;;
 test-card)
