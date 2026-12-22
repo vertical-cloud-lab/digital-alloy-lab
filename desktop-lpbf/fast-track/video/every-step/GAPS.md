@@ -109,35 +109,35 @@ Each row is a red GAP banner in the video: a step that is not designed yet, a va
 | Time | Beat | Step | Gap |
 |---|---|---|---|
 | 2:01:35 | 4.0002 | Where this stands | Not reviewed yet: electrician, laser safety officer, EHS |
-| 2:02:50 | 4.0006 | The cabinet's stand | Not drawn: the stand's joining hardware (brackets are an estimate) |
+| 2:02:51 | 4.0006 | The cabinet's stand | Not drawn: the stand's joining hardware (brackets are an estimate) |
 | 2:03:07 | 4.0007 | Gland holes: the bottom and the right side | Backordered at AutomationDirect: the M20 6-12 mm glands (B0382) |
 | 2:04:28 | 4.0012 | The drawn opto board was wrong | Base and PR 506 disagree: C3's RS-485 input board was ordered Dec 18; PR 506 builds U10 instead |
 | 2:05:17 | 4.0014 | The wire list: 191 wires | Check on arrival: X1's 14 AWG pairs in twin ferrules (PR 506 §1.2) |
 | 2:06:18 | 4.0017 | Mains cord and the main breaker | Open with Facilities: which CB 154 circuit carries B (chapter 5) |
-| 2:09:26 | 4.0027 | The head's two cables, as the review fixed them | Not stated: the ±15 V midpoint's earth bond (decide in PR 506 before the head's cable is made) |
+| 2:09:27 | 4.0027 | The head's two cables, as the review fixed them | Not stated: the ±15 V midpoint's earth bond (decide in PR 506 before the head's cable is made) |
 | 2:09:58 | 4.0028 | The laser side: gate and power | Open on arrival: the 2015 laser's modulation and analog pins |
-| 2:10:30 | 4.0030 | X4:27 to 32: where the cabinet meets the board | Open: the USB GPIO adapter that makes the host heartbeat (issue 549) |
+| 2:10:31 | 4.0030 | X4:27 to 32: where the cabinet meets the board | Open: the USB GPIO adapter that makes the host heartbeat (issue 549) |
 | 2:11:28 | 4.0033 | The firmware: lists checked, never clamped | Not run on hardware yet: the firmware (open PR 556) |
-| 2:13:11 | 4.0039 | The RTC4: a fallback, not bought | Only the board can drive the head: no RTC4 or PC was bought (review §8; budget-35k row 15) |
-| 2:13:48 | 4.0040 | The Jan 12 bench gate, with no RTC4 to compare | Unverified until Jan 12: the board's bench gate, now with no RTC4 to compare (PR 561, CTL-35) |
+| 2:13:12 | 4.0039 | The RTC4: a fallback, not bought | Only the board can drive the head: no RTC4 or PC was bought (review §8; budget-35k row 15) |
+| 2:13:49 | 4.0040 | The Jan 12 bench gate, with no RTC4 to compare | Unverified until Jan 12: the board's bench gate, now with no RTC4 to compare (PR 561, CTL-35) |
 | 2:15:27 | 4.0045 | A watchdog, but not a safety function | Not designed yet: the piston and hopper board's layout and Gerbers |
 | 2:15:45 | 4.0046 | The screw drive's motor and switches | Not drawn: the motor and encoder plug's pinout (PR 562 has none) |
 | 2:16:02 | 4.0047 | Module ID: a resistor in the plug | Open PRs disagree: PR 517 also puts its box-pressure transmitter on MCC 128 ch 6 |
 | 2:18:45 | 4.0058 | One input per safety contact | Open: KEY_ON has no free contact block on the key switch (PR 506 §2.4) |
 | 2:19:03 | 4.0059 | Which way LID_CLOSED reads | Open PRs disagree: LID_CLOSED's polarity (PR 506 vs PR 510) |
-| 2:19:20 | 4.0060 | Performance level: PL c as drawn | Open: PL c as drawn against PL d required (PR 500; PR 561 CTL-12) |
-| 2:19:44 | 4.0061 | K4: room oxygen cuts the argon | Mismatch: the room monitor's height for argon (PR 561, GAS-29: mismatch) |
+| 2:19:21 | 4.0060 | Performance level: PL c as drawn | Open: PL c as drawn against PL d required (PR 500; PR 561 CTL-12) |
+| 2:19:45 | 4.0061 | K4: room oxygen cuts the argon | Mismatch: the room monitor's height for argon (PR 561, GAS-29: mismatch) |
 | 2:20:02 | 4.0062 | Laser status, remote key and START | Open on arrival: the 2015 laser's connector, pins and interlock wiring |
 | 2:20:25 | 4.0063 | The interlock cable to the laser | Open on arrival: the INTERLOCK and RESET M12 receptacles' coding and pin count (review §8) |
-| 2:20:55 | 4.0064 | The laser's rear panel: what plugs in | Open on arrival: the laser's RS-232 gender and the M12 receptacles' coding |
+| 2:20:56 | 4.0064 | The laser's rear panel: what plugs in | Open on arrival: the laser's RS-232 gender and the M12 receptacles' coding |
 | 2:22:29 | 4.0069 | K1, K2 and the solid state relays | Open: bom-full's 16 AWG heater legs need 12 AWG or a 10 A breaker a zone (PR 500) |
 | 2:22:59 | 4.0071 | The laser's 208 volt circuit | Open with Facilities: the 208 V circuit's date, and a 15 A or 20 A breaker (the C13 cord) |
 | 2:23:27 | 4.0072 | The laser's cord: a C13, rated 15 A | Open with Facilities: a 15 A two-pole + L6-15R, or the electrician's OK for a 15 A cord on 20 A |
-| 2:24:24 | 4.0074 | Oxygen: three instruments, two now | Open on arrival: the AO3000's alarm setting |
+| 2:24:25 | 4.0074 | Oxygen: three instruments, two now | Open on arrival: the AO3000's alarm setting |
 | 2:24:50 | 4.0075 | The trace analyzer's range | Mismatch: the analyzer's ±100 ppm against a 1000 ppm start (PR 561, GAS-24) |
 | 2:25:40 | 4.0078 | The cooling string: WATER_OK, on the laser's line | Not bought: the chiller (order by Wed Jan 6; chapter 5): does its alarm contact open on power loss? |
 | 2:26:08 | 4.0079 | The dump's flow switch: on the tap line | Not written: ftctl reading the dump's flow switch (until then, read the flow at each power step) |
-| 2:27:16 | 4.0082 | One cylinder now | Open with EHS: a second cylinder on a manifold for the T3 bed (PR 561, EHS-19) |
+| 2:27:17 | 4.0082 | One cylinder now | Open with EHS: a second cylinder on a manifold for the T3 bed (PR 561, EHS-19) |
 | 2:27:55 | 4.0084 | Regulator locked, and a line relief | Not chosen yet: the 40 psig line relief's make (PR 506) |
 | 2:28:11 | 4.0085 | The flow cap: an orifice after the regulator | Check with O'Keefe: the part number E-81-SS is inferred from their scheme |
 | 2:32:22 | 4.0100 | The purge path: a diffuser low on the left wall | To measure: the purge split, with the AO3000 (PR 506) |
@@ -152,14 +152,14 @@ Each row is a red GAP banner in the video: a step that is not designed yet, a va
 |---|---|---|---|
 | 2:35:31 | 5.0003 | When these steps happen | No date yet: Facilities' 208 V circuit (the laser's boot, S1 by Thu Jan 21, S2 by Mon Jan 25) |
 | 2:35:55 | 5.0004 | CB 154 as the design assumes it | Not measured: the wall behind the bench, and where the chiller and the cylinder stand |
-| 2:36:31 | 5.0006 | One work order, three things | Tell Facilities: the chiller is now ≤ 10.2 A (not 17.4); a 15 A breaker for the C13 cord |
+| 2:36:32 | 5.0006 | One work order, three things | Tell Facilities: the chiller is now ≤ 10.2 A (not 17.4); a 15 A breaker for the C13 cord |
 | 2:37:01 | 5.0007 | The industrial hygienist's cylinder rule | Open with EHS: a third argon cylinder in the booth |
 | 2:37:18 | 5.0008 | What the LSO has asked for | Open with the LSO: Class 1 in operation, and PL c with a daily proof test |
 | 2:37:34 | 5.0009 | Measure the room before anything is cut | Not measured: the slab, the wall, the chiller's spot, the booth's third spot |
 | 2:37:46 | 5.0010 | Which bench: CB 154's own, if it passes | Not done yet: the eight checks on CB 154's bench |
 | 2:38:04 | 5.0011 | The floor sets the frame's target | Not measured: the floor's vibration where the bench stands |
 | 2:39:06 | 5.0015 | Cutting the opening | Not written: how the opening is laid out and cut, and who may cut CB 154's bench |
-| 2:40:18 | 5.0020 | B7: four clips, anchored into the slab | Open with EHS and Facilities: the slab, what's buried in it, and who drills |
+| 2:40:19 | 5.0020 | B7: four clips, anchored into the slab | Open with EHS and Facilities: the slab, what's buried in it, and who drills |
 | 2:40:32 | 5.0021 | Anchored, the bench passes | Not checked: whether CB 154 is at grade, and the slab's thickness |
 | 2:41:53 | 5.0026 | The lift plan, in elevation | Not arranged: borrowing a lift cart that reaches 36 in. from a BYU shop |
 | 2:42:06 | 5.0027 | From the parcel to the cart | Not known until it lands: the laser's packing (PR 500's lift plan assumed an LTL crate) |
@@ -169,7 +169,7 @@ Each row is a red GAP banner in the video: a step that is not designed yet, a va
 | 2:43:48 | 5.0033 | Circuit A: 208 V and a C13 cord rated 15 A | Open with Facilities: a 15 A breaker and an L6-15R, or the electrician's written OK on 20 A |
 | 2:44:20 | 5.0034 | 208 V leaves only 4 % of margin | Not measured: circuit A's voltage under load (at commissioning) |
 | 2:44:38 | 5.0035 | The cord, the disconnect and the lockout | Not bought: a plug lockout for the laser's twist-lock plug, if Facilities fits no disconnect |
-| 2:44:54 | 5.0036 | GFCI, leakage and fault current | Open with Facilities: the panel's fault current, and whether circuit A needs GFCI |
+| 2:44:55 | 5.0036 | GFCI, leakage and fault current | Open with Facilities: the panel's fault current, and whether circuit A needs GFCI |
 | 2:45:11 | 5.0037 | Circuit B: the cabinet on a 15 A plug | Not settled: which CB 154 circuit carries B |
 | 2:45:45 | 5.0039 | Bonding to ground | Not identified: the building ground point for the grounding wires |
 | 2:45:56 | 5.0040 | The chiller: a pick and a fallback, not bought | Not bought: the chiller (Boss Laser's 110 V answer; Sterling's call on the cap) |
@@ -190,7 +190,7 @@ Each row is a red GAP banner in the video: a step that is not designed yet, a va
 |---|---|---|---|
 | 2:55:52 | 6.0007 | The laser safety officer | Not done yet: the laser's registration and the LSO's answers |
 | 2:56:11 | 6.0008 | EHS: argon, then powder | Open with EHS: confirming the lab's aluminum approval covers FT-1 |
-| 2:56:45 | 6.0010 | Written procedures, in draft | Drafts only: no firing above the guide laser on their strength |
+| 2:56:46 | 6.0010 | Written procedures, in draft | Drafts only: no firing above the guide laser on their strength |
 | 2:58:00 | 6.0014 | What the simulations already checked | The requirement and the board disagree: 30 µs asked, 27–38 µs simulated |
 | 2:59:08 | 6.0018 | Three watchdog tests | Not set: a numeric pass mark for the watchdog tests at the bench gate |
 | 2:59:22 | 6.0019 | The used head, tested in its window | Not recorded: whether the lab has a ±15 V bench supply that limits at 0.5 A (review §8) |
@@ -204,18 +204,18 @@ Each row is a red GAP banner in the video: a step that is not designed yet, a va
 | 3:06:10 | 6.0039 | S2's power steps: parked or circling | Not settled until Wed Dec 30: parked beam on the lens, or PR 505's and PR 508's circling beam |
 | 3:06:51 | 6.0040 | First emission, at the 40 watt floor | Not sent yet: the back-reflection questions to IPG, with the serial (review §6, item 13) |
 | 3:07:18 | 6.0041 | The calorimetric power check | PR 508's calorimetry assumes 2 L/min; the Kentek wants 2.84 L/min or more above 200 W |
-| 3:08:28 | 6.0044 | Cooling: loop R, commissioned before S2 | Not bought: the chiller (a Boss CW-6000 if its 110 V draw fits, else a CW-5200; review §5) |
+| 3:08:29 | 6.0044 | Cooling: loop R, commissioned before S2 | Not bought: the chiller (a Boss CW-6000 if its 110 V draw fits, else a CW-5200; review §5) |
 | 3:09:05 | 6.0045 | The Class 1 check with the LSO | Open with the LSO: the meter, the positions and the limit for the Class 1 check |
 | 3:09:22 | 6.0046 | Why back reflection has its own checks | No blast cabinet on any list: the MK-05 discs likely come machined, not bead-blasted (review §3) |
 | 3:10:48 | 6.0050 | The galvos' drift over a build | Not designed: a witness insert for the per-build cross (the layer camera is a later line) |
 | 3:11:05 | 6.0051 | The head tilt's sign, before it is used | Not drawn: the 1.5° tilt's mount (the review §2, What to do 6: a CAD run by about Jan 26) |
 | 3:11:37 | 6.0052 | The back-reflection test, then the ramp | Not set: the ramp's steps; and the blasted plate may not exist (MK-05 likely machined, review §3) |
-| 3:12:28 | 6.0055 | The box's leak and pressure-decay test | Open: PR 506's and PR 510's leak marks are 7× apart (audit GAS-09) |
+| 3:12:29 | 6.0055 | The box's leak and pressure-decay test | Open: PR 506's and PR 510's leak marks are 7× apart (audit GAS-09) |
 | 3:13:46 | 6.0059 | The cross-flow nozzle and collector | Not priced: the micromanometer or anemometer for the cross-flow check |
-| 3:14:05 | 6.0060 | Once-through argon from the cylinder | Open with EHS: a second cylinder on a manifold for the T3 |
+| 3:14:06 | 6.0060 | Once-through argon from the cylinder | Open with EHS: a second cylinder on a manifold for the T3 |
 | 3:16:23 | 6.0067 | Rung 1: laser, scanner, interlocks together | Not re-laid yet: rungs 1-3 sit within r 14 mm of the center; until the tilt, lines above 50 W go on y ≥ 0 |
 | 3:17:29 | 6.0070 | Gate: powder enters the lab | Open with the fire code official: whether a field evaluation is needed before powder |
-| 3:17:45 | 6.0071 | Rung 2: one hand-spread layer | Not re-laid yet: the rung programs cross the plate's front half; until the tilt, keep lines on y ≥ 0 |
+| 3:17:46 | 6.0071 | Rung 2: one hand-spread layer | Not re-laid yet: the rung programs cross the plate's front half; until the tilt, keep lines on y ≥ 0 |
 | 3:19:02 | 6.0075 | FT-1 hold point: motion without powder | Disagree: PR 562 homes the drive up, PR 510 down; whichever merges second reconciles them |
 | 3:24:40 | 6.0092 | Then the T3: flat bars | Open with the industrial hygienist: a fourth cylinder on a header for three T3 bars a build |
 
@@ -228,7 +228,7 @@ Each row is a red GAP banner in the video: a step that is not designed yet, a va
 | 3:28:06 | 7.0007 | Enough argon: FT-1 has one cylinder | Open with the industrial hygienist: FT-1's cylinder is a third in the booth, where the rule allows two |
 | 3:28:58 | 7.0010 | PPE for powder | Open with EHS: respirator required or voluntary, and the operators' fit tests |
 | 3:29:15 | 7.0011 | Does one fill last 500 layers? | Not settled: MK-08's taller rim (PR 511) or a refill pause (PR 562); PR 505 allows no refill |
-| 3:30:04 | 7.0013 | Weigh it out in the glove bag | Not designed: an O₂ reading in the glove bag, or an argon hose to it |
+| 3:30:05 | 7.0013 | Weigh it out in the glove bag | Not designed: an O₂ reading in the glove bag, or an argon hose to it |
 | 3:31:27 | 7.0018 | A new lot: calibrate the dose | Not in ftctl: running the calibration from IDLE (PR 505 asks for it) |
 | 3:33:05 | 7.0024 | Bead-blasted, never shiny | Not in parts.csv: a bead blaster (the shop's is assumed) |
 | 3:33:18 | 7.0025 | Screw the disc down: 0.15 N·m | Torque from open PR 498's schedule; the 1.27 mm bit is 0.03 mm under the socket |
@@ -239,20 +239,20 @@ Each row is a red GAP banner in the video: a step that is not designed yet, a va
 | 3:37:02 | 7.0037 | Arm: a person at the machine | Not designed: a PERMIT RESET button on the interlock station |
 | 3:38:35 | 7.0043 | The spread, at 26 mm/s | Not checked: the dose and the layer at 26 mm/s |
 | 3:38:50 | 7.0044 | No layer camera yet: judged by eye | Later, after first coupons: all in-situ monitoring; no layer is imaged |
-| 3:41:27 | 7.0053 | Who stays with a running build | Not designed: an alarm that reaches anyone outside the room |
+| 3:41:28 | 7.0053 | Who stays with a running build | Not designed: an alarm that reaches anyone outside the room |
 | 3:44:32 | 7.0065 | Depowder in the glove bag | Open with EHS: depowdering in the bag, and how long it may take |
 | 3:44:45 | 7.0066 | Sieve at 63 µm, or don't reuse | Later: the sieve; until then recovered powder is not reused |
 | 3:45:16 | 7.0068 | The coupons off the disc | Not asked yet: the student shop for the saw and its training, or PF for wire EDM |
 | 3:46:28 | 7.0072 | Waste: fines under oil | Open with EHS: the passivation method and who takes the waste |
-| 3:48:05 | 7.0078 | The tall build's powder: one fill | Not drawn yet: the tall module's MK-41 hopper (an estimate of about 275 cm³) |
+| 3:48:06 | 7.0078 | The tall build's powder: one fill | Not drawn yet: the tall module's MK-41 hopper (an estimate of about 275 cm³) |
 | 3:48:25 | 7.0079 | 10.6 hours: past a working day | Conflict: PR 562 pauses the tall build overnight; PR 505 allows no overnight build or hold |
-| 3:48:45 | 7.0080 | The tall build on one cylinder | Not shown yet: that the gas sheet recovers between scans, so the low flow can be turned on |
+| 3:48:46 | 7.0080 | The tall build on one cylinder | Not shown yet: that the gas sheet recovers between scans, so the low flow can be turned on |
 | 3:49:58 | 7.0083 | Flat bars on the T3: one at a time | Open with the industrial hygienist: a header for two cylinders, for three bars a build |
 | 3:50:19 | 7.0084 | The T3 hopper is short | Not settled: the T3's hopper against its build; one bar a build needs a third as much |
 | 3:51:01 | 7.0086 | Bars off the plate | Not asked yet: PF's wire EDM for the bars |
 | 3:51:42 | 7.0089 | 1 · Cool down, then clear the bed | Open: whether the lab's Nilfisk is listed for aluminum dust |
 | 3:51:59 | 7.0090 | 2 · Release it, from above and below | Not cut yet: the bench's opening; 162 mm risers are the fallback |
-| 3:54:59 | 7.0101 | Could an arm reach FT-1's hopper? | Not in FT-1's design: any robot step |
+| 3:55:00 | 7.0101 | Could an arm reach FT-1's hopper? | Not in FT-1's design: any robot step |
 
 ## 8. Maintenance and failure recovery
 
@@ -261,19 +261,19 @@ Each row is a red GAP banner in the video: a step that is not designed yet, a va
 | 3:57:26 | 8.0005 | What the cap changes for service | Not bought under the cap: most of the study's spares and all of its gauges (budget-35k, PR 562) |
 | 3:57:54 | 8.0007 | Daily: room O₂, the chiller, argon, the log | Not in the budget's total: the box gauge the HEPA's drop is read on (PR 506; PR 517 §3.3) |
 | 3:58:25 | 8.0009 | Before each build: a fresh cover slide | Not bought under the cap: the plan's stock of 20 cover slides |
-| 3:59:16 | 8.0013 | Before each build: the one argon cylinder | Not bought under the cap: a transducer on the cylinder; the gauge is read by eye |
-| 3:59:32 | 8.0014 | Before each build: the chiller, under 3.5 bar | Not bought yet: the chiller (Boss CW-6000 or CW-5200) and loop R's booster and relief (Jan 4 list) |
+| 3:59:17 | 8.0013 | Before each build: the one argon cylinder | Not bought under the cap: a transducer on the cylinder; the gauge is read by eye |
+| 3:59:33 | 8.0014 | Before each build: the chiller, under 3.5 bar | Not bought yet: the chiller (Boss CW-6000 or CW-5200) and loop R's booster and relief (Jan 4 list) |
 | 4:00:27 | 8.0017 | Arming: what the supervisor checks | Later under the cap: the input module (io-list P-10), so ftctl can't yet name the open contact |
 | 4:00:44 | 8.0018 | The purge: a pressure-decay check, then O₂ | Not in the budget's total: a box gauge to read the decay (PR 506's Magnehelic; G6b later, PR 517) |
 | 4:01:00 | 8.0019 | During the build: what stops it | Later under the cap: the layer camera (MON1) and the window-ring thermocouple (MON6) |
 | 4:02:23 | 8.0025 | Monthly: O₂, leaks, heater leads, module plugs | Later under the cap: the room O₂ monitor's bump-test kit (S23); until then, EHS's test gas |
-| 4:03:12 | 8.0028 | The filter change: the procedure | A draft: no HEPA change after an aluminum build until EHS answers its questions (PR 505) |
+| 4:03:13 | 8.0028 | The filter change: the procedure | A draft: no HEPA change after an aluminum build until EHS answers its questions (PR 505) |
 | 4:03:32 | 8.0029 | The screw drive: keep the plate level | Not settled: whether the rails keep the plate's tilt within the pass mark (PR 561, risk 9) |
 | 4:04:44 | 8.0033 | The cross-flow nozzle and collector | Not written yet: when and how to clean the nozzle's screens and the collector's baffle |
 | 4:05:22 | 8.0035 | The laser's 208 V circuit and its breaker | Open with Facilities: the circuit is requested, not yet installed (work order of Dec 17) |
 | 4:06:30 | 8.0039 | The piston's controller: the files disagree | Files disagree: custom-pcbs' board (5 PCBs, 2 assembled), or the Teensy 4.1 (A11) budget-35k and PR 510 keep |
 | 4:10:56 | 8.0057 | Back reflection into the fiber | Open with IPG: the back-reflection trip level of this unit (PR 561, LAS-18 and LAS-19) |
-| 4:11:42 | 8.0060 | The scan board's own faults | Not run on hardware yet: the Pico 2 XY2-100 controller (PR 556); the Jan 12 bench gate decides |
+| 4:11:43 | 8.0060 | The scan board's own faults | Not run on hardware yet: the Pico 2 XY2-100 controller (PR 556); the Jan 12 bench gate decides |
 | 4:12:44 | 8.0064 | Argon runs out mid-build | Not bought under the cap: a cylinder transducer or a changeover; a second cylinder needs EHS's OK |
 | 4:13:17 | 8.0066 | Software stops: diagnose and fix | Later under the cap: the spare SD card and the spare Pi (recovery.md, PR 510) |
 | 4:13:31 | 8.0067 | 7 · The filter clogs | Not bought under the cap: a pressure-drop gauge across the HEPA (G4b, PR 517) |

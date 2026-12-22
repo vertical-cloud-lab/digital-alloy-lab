@@ -1,8 +1,8 @@
 {
  "chapter": 3,
  "title": "Assembly, step by step",
- "frames": 74150,
- "seconds": 2471.667,
+ "frames": 74157,
+ "seconds": 2471.9,
  "beats": [
   {
    "id": "3.0001",
@@ -1939,8 +1939,8 @@
    "heading": "Gaps v2.1 added",
    "section": "Chapter 3 · summary",
    "start": 2437.267,
-   "dur": 24.933,
-   "frames": 748,
+   "dur": 25.167,
+   "frames": 755,
    "visual": "list",
    "gap": ""
   },
@@ -1948,7 +1948,7 @@
    "id": "3.0195",
    "heading": "Next: chapter 4, wiring and gas",
    "section": "Chapter 3 · summary",
-   "start": 2462.2,
+   "start": 2462.433,
    "dur": 9.467,
    "frames": 284,
    "visual": "title",

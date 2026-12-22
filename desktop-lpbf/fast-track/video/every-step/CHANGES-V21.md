@@ -467,6 +467,7 @@ Removed: none.
 ### After the merge (cross-chapter QA)
 
 - 3.0151: the card's last row reads PR 294's `budget-35k/out/summary.json` (after the Dec 18 orders): $34,213, $787 under, in place of PR 562's Dec 17 figure ($34,029, $971 under). Marked changed.
+- 3.0194: "The window hasn't been ordered": the hear-back check (`qa_hear.py --v21`) heard "isn't ordered" as "is an ordered".
 
 ## 4. Wiring and gas
 

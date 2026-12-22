@@ -130,7 +130,7 @@ Files and folders the chapter's scripts name:
 | 3:28:06 | 7.0007 | Enough argon: FT-1 has one cylinder | Open with the industrial hygienist: FT-1's cylinder is a third in the booth, where the rule allows two |
 | 3:28:58 | 7.0010 | PPE for powder | Open with EHS: respirator required or voluntary, and the operators' fit tests |
 | 3:29:15 | 7.0011 | Does one fill last 500 layers? | Not settled: MK-08's taller rim (PR 511) or a refill pause (PR 562); PR 505 allows no refill |
-| 3:30:04 | 7.0013 | Weigh it out in the glove bag | Not designed: an O₂ reading in the glove bag, or an argon hose to it |
+| 3:30:05 | 7.0013 | Weigh it out in the glove bag | Not designed: an O₂ reading in the glove bag, or an argon hose to it |
 | 3:31:27 | 7.0018 | A new lot: calibrate the dose | Not in ftctl: running the calibration from IDLE (PR 505 asks for it) |
 | 3:33:05 | 7.0024 | Bead-blasted, never shiny | Not in parts.csv: a bead blaster (the shop's is assumed) |
 | 3:33:18 | 7.0025 | Screw the disc down: 0.15 N·m | Torque from open PR 498's schedule; the 1.27 mm bit is 0.03 mm under the socket |
@@ -141,20 +141,20 @@ Files and folders the chapter's scripts name:
 | 3:37:02 | 7.0037 | Arm: a person at the machine | Not designed: a PERMIT RESET button on the interlock station |
 | 3:38:35 | 7.0043 | The spread, at 26 mm/s | Not checked: the dose and the layer at 26 mm/s |
 | 3:38:50 | 7.0044 | No layer camera yet: judged by eye | Later, after first coupons: all in-situ monitoring; no layer is imaged |
-| 3:41:27 | 7.0053 | Who stays with a running build | Not designed: an alarm that reaches anyone outside the room |
+| 3:41:28 | 7.0053 | Who stays with a running build | Not designed: an alarm that reaches anyone outside the room |
 | 3:44:32 | 7.0065 | Depowder in the glove bag | Open with EHS: depowdering in the bag, and how long it may take |
 | 3:44:45 | 7.0066 | Sieve at 63 µm, or don't reuse | Later: the sieve; until then recovered powder is not reused |
 | 3:45:16 | 7.0068 | The coupons off the disc | Not asked yet: the student shop for the saw and its training, or PF for wire EDM |
 | 3:46:28 | 7.0072 | Waste: fines under oil | Open with EHS: the passivation method and who takes the waste |
-| 3:48:05 | 7.0078 | The tall build's powder: one fill | Not drawn yet: the tall module's MK-41 hopper (an estimate of about 275 cm³) |
+| 3:48:06 | 7.0078 | The tall build's powder: one fill | Not drawn yet: the tall module's MK-41 hopper (an estimate of about 275 cm³) |
 | 3:48:25 | 7.0079 | 10.6 hours: past a working day | Conflict: PR 562 pauses the tall build overnight; PR 505 allows no overnight build or hold |
-| 3:48:45 | 7.0080 | The tall build on one cylinder | Not shown yet: that the gas sheet recovers between scans, so the low flow can be turned on |
+| 3:48:46 | 7.0080 | The tall build on one cylinder | Not shown yet: that the gas sheet recovers between scans, so the low flow can be turned on |
 | 3:49:58 | 7.0083 | Flat bars on the T3: one at a time | Open with the industrial hygienist: a header for two cylinders, for three bars a build |
 | 3:50:19 | 7.0084 | The T3 hopper is short | Not settled: the T3's hopper against its build; one bar a build needs a third as much |
 | 3:51:01 | 7.0086 | Bars off the plate | Not asked yet: PF's wire EDM for the bars |
 | 3:51:42 | 7.0089 | 1 · Cool down, then clear the bed | Open: whether the lab's Nilfisk is listed for aluminum dust |
 | 3:51:59 | 7.0090 | 2 · Release it, from above and below | Not cut yet: the bench's opening; 162 mm risers are the fallback |
-| 3:54:59 | 7.0101 | Could an arm reach FT-1's hopper? | Not in FT-1's design: any robot step |
+| 3:55:00 | 7.0101 | Could an arm reach FT-1's hopper? | Not in FT-1's design: any robot step |
 
 ## Panel values tagged estimate or gap (53)
 
@@ -167,9 +167,9 @@ Judgments, allowances and mock values (estimate), and values not known yet (gap)
 | 3:28:06 | 7.0007 | Time | 1 min | estimate |
 | 3:28:26 | 7.0008 | Time | 13 min | estimate |
 | 3:28:26 | 7.0008 | Cooling | a chiller: Boss CW-6000 or CW-5200, not bought | gap |
-| 3:28:41 | 7.0009 | Time | 5 min | estimate |
+| 3:28:42 | 7.0009 | Time | 5 min | estimate |
 | 3:28:58 | 7.0010 | Time | 3–5 min | estimate |
-| 3:30:04 | 7.0013 | Time | 15–25 min | estimate |
+| 3:30:05 | 7.0013 | Time | 15–25 min | estimate |
 | 3:30:21 | 7.0014 | Plate | under 60 °C | estimate |
 | 3:30:21 | 7.0014 | Time | 2–4 min | estimate |
 | 3:30:33 | 7.0015 | Pour from | ≤ 2 cm above | estimate |
@@ -187,19 +187,19 @@ Judgments, allowances and mock values (estimate), and values not known yet (gap)
 | 3:33:57 | 7.0027 | Cover slide | 5 min | estimate |
 | 3:33:57 | 7.0027 | Cord | 3 mm silicone, 2 min | estimate |
 | 3:34:11 | 7.0028 | Time | 3–5 min | estimate |
-| 3:34:27 | 7.0029 | Time | 2–5 min | estimate |
+| 3:34:28 | 7.0029 | Time | 2–5 min | estimate |
 | 3:34:52 | 7.0030 | Routine choice | not decided | gap |
 | 3:35:13 | 7.0031 | Time | 2 min | estimate |
-| 3:36:08 | 7.0034 | Timeout | 45 min | estimate |
+| 3:36:09 | 7.0034 | Timeout | 45 min | estimate |
 | 3:36:42 | 7.0036 | Backend | the screw piston's: not written | gap |
 | 3:37:02 | 7.0037 | PERMIT RESET button | on no station | gap |
 | 3:37:46 | 7.0040 | Drift check | every 5 layers | estimate |
-| 3:40:01 | 7.0048 | Argon in a dwell | 5 L/min | estimate |
+| 3:40:02 | 7.0048 | Argon in a dwell | 5 L/min | estimate |
 | 3:41:49 | 7.0054 | In dwells | 5 L/min | estimate |
-| 3:42:51 | 7.0058 | Argon | 5 L/min | estimate |
-| 3:42:51 | 7.0058 | Until the plate is | < 60 °C | estimate |
+| 3:42:52 | 7.0058 | Argon | 5 L/min | estimate |
+| 3:42:52 | 7.0058 | Until the plate is | < 60 °C | estimate |
 | 3:43:38 | 7.0061 | Time | 2–3 min | estimate |
-| 3:43:50 | 7.0062 | Time | 2–5 min | estimate |
+| 3:43:51 | 7.0062 | Time | 2–5 min | estimate |
 | 3:44:05 | 7.0063 | Recovery and sieving | 20-40 min | estimate |
 | 3:44:23 | 7.0064 | Time | 5–10 min | estimate |
 | 3:44:45 | 7.0066 | Time | 20-40 min | estimate |
@@ -207,9 +207,9 @@ Judgments, allowances and mock values (estimate), and values not known yet (gap)
 | 3:45:16 | 7.0068 | Cut | ~1 mm above the disc | estimate |
 | 3:45:16 | 7.0068 | Time | 30-60 min at the saw | estimate |
 | 3:45:16 | 7.0068 | Asked yet | no | gap |
-| 3:47:03 | 7.0074 | Time | 5–7 min | estimate |
+| 3:47:04 | 7.0074 | Time | 5–7 min | estimate |
 | 3:47:28 | 7.0076 | First vertical bars | about Jan 30 - Feb 5 | estimate |
-| 3:48:05 | 7.0078 | Its hopper | MK-41, ~275 cm³, not drawn | gap |
+| 3:48:06 | 7.0078 | Its hopper | MK-41, ~275 cm³, not drawn | gap |
 | 3:49:05 | 7.0081 | Under the box | a guard, a label | estimate |
 | 3:49:58 | 7.0083 | First flat bars | about Feb   2-10 | estimate |
 | 3:51:01 | 7.0086 | Asked yet | no | gap |

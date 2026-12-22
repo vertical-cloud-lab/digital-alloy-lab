@@ -121,7 +121,7 @@ Files and folders the chapter's scripts name:
 |---|---|---|---|
 | 2:55:52 | 6.0007 | The laser safety officer | Not done yet: the laser's registration and the LSO's answers |
 | 2:56:11 | 6.0008 | EHS: argon, then powder | Open with EHS: confirming the lab's aluminum approval covers FT-1 |
-| 2:56:45 | 6.0010 | Written procedures, in draft | Drafts only: no firing above the guide laser on their strength |
+| 2:56:46 | 6.0010 | Written procedures, in draft | Drafts only: no firing above the guide laser on their strength |
 | 2:58:00 | 6.0014 | What the simulations already checked | The requirement and the board disagree: 30 µs asked, 27–38 µs simulated |
 | 2:59:08 | 6.0018 | Three watchdog tests | Not set: a numeric pass mark for the watchdog tests at the bench gate |
 | 2:59:22 | 6.0019 | The used head, tested in its window | Not recorded: whether the lab has a ±15 V bench supply that limits at 0.5 A (review §8) |
@@ -135,18 +135,18 @@ Files and folders the chapter's scripts name:
 | 3:06:10 | 6.0039 | S2's power steps: parked or circling | Not settled until Wed Dec 30: parked beam on the lens, or PR 505's and PR 508's circling beam |
 | 3:06:51 | 6.0040 | First emission, at the 40 watt floor | Not sent yet: the back-reflection questions to IPG, with the serial (review §6, item 13) |
 | 3:07:18 | 6.0041 | The calorimetric power check | PR 508's calorimetry assumes 2 L/min; the Kentek wants 2.84 L/min or more above 200 W |
-| 3:08:28 | 6.0044 | Cooling: loop R, commissioned before S2 | Not bought: the chiller (a Boss CW-6000 if its 110 V draw fits, else a CW-5200; review §5) |
+| 3:08:29 | 6.0044 | Cooling: loop R, commissioned before S2 | Not bought: the chiller (a Boss CW-6000 if its 110 V draw fits, else a CW-5200; review §5) |
 | 3:09:05 | 6.0045 | The Class 1 check with the LSO | Open with the LSO: the meter, the positions and the limit for the Class 1 check |
 | 3:09:22 | 6.0046 | Why back reflection has its own checks | No blast cabinet on any list: the MK-05 discs likely come machined, not bead-blasted (review §3) |
 | 3:10:48 | 6.0050 | The galvos' drift over a build | Not designed: a witness insert for the per-build cross (the layer camera is a later line) |
 | 3:11:05 | 6.0051 | The head tilt's sign, before it is used | Not drawn: the 1.5° tilt's mount (the review §2, What to do 6: a CAD run by about Jan 26) |
 | 3:11:37 | 6.0052 | The back-reflection test, then the ramp | Not set: the ramp's steps; and the blasted plate may not exist (MK-05 likely machined, review §3) |
-| 3:12:28 | 6.0055 | The box's leak and pressure-decay test | Open: PR 506's and PR 510's leak marks are 7× apart (audit GAS-09) |
+| 3:12:29 | 6.0055 | The box's leak and pressure-decay test | Open: PR 506's and PR 510's leak marks are 7× apart (audit GAS-09) |
 | 3:13:46 | 6.0059 | The cross-flow nozzle and collector | Not priced: the micromanometer or anemometer for the cross-flow check |
-| 3:14:05 | 6.0060 | Once-through argon from the cylinder | Open with EHS: a second cylinder on a manifold for the T3 |
+| 3:14:06 | 6.0060 | Once-through argon from the cylinder | Open with EHS: a second cylinder on a manifold for the T3 |
 | 3:16:23 | 6.0067 | Rung 1: laser, scanner, interlocks together | Not re-laid yet: rungs 1-3 sit within r 14 mm of the center; until the tilt, lines above 50 W go on y ≥ 0 |
 | 3:17:29 | 6.0070 | Gate: powder enters the lab | Open with the fire code official: whether a field evaluation is needed before powder |
-| 3:17:45 | 6.0071 | Rung 2: one hand-spread layer | Not re-laid yet: the rung programs cross the plate's front half; until the tilt, keep lines on y ≥ 0 |
+| 3:17:46 | 6.0071 | Rung 2: one hand-spread layer | Not re-laid yet: the rung programs cross the plate's front half; until the tilt, keep lines on y ≥ 0 |
 | 3:19:02 | 6.0075 | FT-1 hold point: motion without powder | Disagree: PR 562 homes the drive up, PR 510 down; whichever merges second reconciles them |
 | 3:24:40 | 6.0092 | Then the T3: flat bars | Open with the industrial hygienist: a fourth cylinder on a header for three T3 bars a build |
 
@@ -158,8 +158,8 @@ Judgments, allowances and mock values (estimate), and values not known yet (gap)
 |---|---|---|---|---|
 | 2:55:52 | 6.0007 | Registered | not yet | gap |
 | 2:56:27 | 6.0009 | Laser draws | 7.1 A typical | estimate |
-| 2:56:45 | 6.0010 | Signed | none yet | gap |
-| 2:58:34 | 6.0016 | First marks | 20-40 h | estimate |
+| 2:56:46 | 6.0010 | Signed | none yet | gap |
+| 2:58:35 | 6.0016 | First marks | 20-40 h | estimate |
 | 2:59:08 | 6.0018 | Numeric limit at the gate | none set | gap |
 | 3:01:33 | 6.0024 | Laser inrush, leakage | not published | gap |
 | 3:02:08 | 6.0026 | Scale | ±2 % | estimate |
@@ -176,7 +176,7 @@ Judgments, allowances and mock values (estimate), and values not known yet (gap)
 | 3:07:18 | 6.0041 | 100 % setpoint | ≥ 360 W | estimate |
 | 3:07:18 | 6.0041 | Repeats | ±2 % or ±3 W | estimate |
 | 3:07:50 | 6.0042 | Replaces | 40–400 W, assumed | estimate |
-| 3:08:28 | 6.0044 | Commissioned | Jan 13–15 | estimate |
+| 3:08:29 | 6.0044 | Commissioned | Jan 13–15 | estimate |
 | 3:09:05 | 6.0045 | Meter, positions, limit | the LSO's to set | gap |
 | 3:09:22 | 6.0046 | Measured | none | gap |
 | 3:09:50 | 6.0047 | Pass if | 5 lines, no back-reflection bit | estimate |
@@ -184,34 +184,34 @@ Judgments, allowances and mock values (estimate), and values not known yet (gap)
 | 3:10:48 | 6.0050 | Needs | a witness insert, or the layer camera | gap |
 | 3:11:37 | 6.0052 | Ramp steps | not set | gap |
 | 3:11:37 | 6.0052 | Blasted plate | may not exist: no blast cabinet | gap |
-| 3:12:28 | 6.0055 | PR 510 | +10 mbar, ≤ 5 mbar in 10 min | estimate |
-| 3:12:28 | 6.0055 | Monthly | ≤ 1.5 × the first month's | estimate |
-| 3:12:28 | 6.0055 | PR 506 | ≥ 83 s from +5 to +3 in. w.c. | estimate |
-| 3:13:26 | 6.0058 | Leak floor, at the purge flow | 150 ppm | estimate |
+| 3:12:29 | 6.0055 | PR 510 | +10 mbar, ≤ 5 mbar in 10 min | estimate |
+| 3:12:29 | 6.0055 | Monthly | ≤ 1.5 × the first month's | estimate |
+| 3:12:29 | 6.0055 | PR 506 | ≥ 83 s from +5 to +3 in. w.c. | estimate |
+| 3:13:27 | 6.0058 | Leak floor, at the purge flow | 150 ppm | estimate |
 | 3:13:46 | 6.0059 | Mean at 3 mm | 1.75–3.25 m/s | estimate |
 | 3:13:46 | 6.0059 | No point under | 60 % of the mean | estimate |
 | 3:13:46 | 6.0059 | Blow test | 10 min, no powder moved | estimate |
 | 3:13:46 | 6.0059 | Instrument | pitot tube and micromanometer: unpriced | gap |
 | 3:14:25 | 6.0061 | Plate before venting | < 60 °C | estimate |
 | 3:14:25 | 6.0061 | Vent flow | 10 L/min | estimate |
-| 3:14:42 | 6.0062 | Warm tip | its own channel, +2 K | estimate |
-| 3:14:42 | 6.0062 | At 200 °C | plate, block, limit within ±5 K | estimate |
+| 3:14:43 | 6.0062 | Warm tip | its own channel, +2 K | estimate |
+| 3:14:43 | 6.0062 | At 200 °C | plate, block, limit within ±5 K | estimate |
 | 3:15:22 | 6.0064 | Steps | 100, 150, 200 °C | estimate |
 | 3:15:22 | 6.0064 | Holds | 10, 10, 30 min | estimate |
 | 3:15:22 | 6.0064 | Window ring | < 55 °C | estimate |
-| 3:18:40 | 6.0074 | Covered | ≥ 95 % | estimate |
+| 3:18:41 | 6.0074 | Covered | ≥ 95 % | estimate |
 | 3:19:38 | 6.0077 | Warn | 4 µm behind, about 80 N | estimate |
 | 3:19:38 | 6.0077 | Stop | 10 µm behind, about 200 N | estimate |
 | 3:19:38 | 6.0077 | Start-up stroke | at 50 % current: no stall | estimate |
 | 3:19:38 | 6.0077 | Seal drag, assumed | 7–45 N | estimate |
 | 3:20:37 | 6.0080 | Swap | about 30 min, cold | estimate |
-| 3:20:59 | 6.0081 | Check | every 5 layers | estimate |
-| 3:20:59 | 6.0081 | Warn, stop | 6.1, 50 µm | estimate |
-| 3:20:59 | 6.0081 | Run current | 60 % until set | estimate |
-| 3:20:59 | 6.0081 | Set by | 50 strokes, nothing lost | estimate |
+| 3:21:00 | 6.0081 | Check | every 5 layers | estimate |
+| 3:21:00 | 6.0081 | Warn, stop | 6.1, 50 µm | estimate |
+| 3:21:00 | 6.0081 | Run current | 60 % until set | estimate |
+| 3:21:00 | 6.0081 | Set by | 50 strokes, nothing lost | estimate |
 | 3:21:19 | 6.0082 | Check weight | 100 mg reads 0.100 ± 0.003 g | estimate |
 | 3:21:55 | 6.0084 | Photos | by hand, raking light | estimate |
-| 3:22:18 | 6.0085 | Longest hold | 10 h | estimate |
+| 3:22:19 | 6.0085 | Longest hold | 10 h | estimate |
 | 3:24:22 | 6.0091 | Date | after Feb 8's coupons: not re-dated | gap |
 | 3:24:40 | 6.0092 | Date | after the vertical bars: not re-dated | gap |
 | 3:24:40 | 6.0092 | Three a build | the hygienist's OK | gap |

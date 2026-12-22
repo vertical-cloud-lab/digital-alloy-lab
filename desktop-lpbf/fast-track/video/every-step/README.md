@@ -31,7 +31,7 @@ https://youtu.be/fHOmK-BAYaE, rendered from `4582bad`) stays up; its records are
 | 2:34:52 | [5. Installation in CB 154](ch5/STORYBOARD.md) | 62 | 19.1 min | 33 |
 | 2:54:00 | [6. Testing and commissioning](ch6/STORYBOARD.md) | 96 | 32.2 min | 30 |
 | 3:26:09 | [7. Operation](ch7/STORYBOARD.md) | 105 | 30.1 min | 30 |
-| 3:56:15 | [8. Maintenance and failure recovery](ch8/STORYBOARD.md) | 89 | 22.9 min | 26 |
+| 3:56:16 | [8. Maintenance and failure recovery](ch8/STORYBOARD.md) | 89 | 22.9 min | 26 |
 | | **Total** | **894** | **4.32 h** | **237** |
 
 Captions: [`out/v2.1/every-step.srt`](out/v2.1/every-step.srt) (one caption per sentence, timed from the narration). Chapter list: [`out/v2.1/every-step-chapters.txt`](out/v2.1/every-step-chapters.txt).

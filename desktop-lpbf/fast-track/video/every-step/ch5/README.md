@@ -107,14 +107,14 @@ Files and folders the chapter's scripts name:
 |---|---|---|---|
 | 2:35:31 | 5.0003 | When these steps happen | No date yet: Facilities' 208 V circuit (the laser's boot, S1 by Thu Jan 21, S2 by Mon Jan 25) |
 | 2:35:55 | 5.0004 | CB 154 as the design assumes it | Not measured: the wall behind the bench, and where the chiller and the cylinder stand |
-| 2:36:31 | 5.0006 | One work order, three things | Tell Facilities: the chiller is now ≤ 10.2 A (not 17.4); a 15 A breaker for the C13 cord |
+| 2:36:32 | 5.0006 | One work order, three things | Tell Facilities: the chiller is now ≤ 10.2 A (not 17.4); a 15 A breaker for the C13 cord |
 | 2:37:01 | 5.0007 | The industrial hygienist's cylinder rule | Open with EHS: a third argon cylinder in the booth |
 | 2:37:18 | 5.0008 | What the LSO has asked for | Open with the LSO: Class 1 in operation, and PL c with a daily proof test |
 | 2:37:34 | 5.0009 | Measure the room before anything is cut | Not measured: the slab, the wall, the chiller's spot, the booth's third spot |
 | 2:37:46 | 5.0010 | Which bench: CB 154's own, if it passes | Not done yet: the eight checks on CB 154's bench |
 | 2:38:04 | 5.0011 | The floor sets the frame's target | Not measured: the floor's vibration where the bench stands |
 | 2:39:06 | 5.0015 | Cutting the opening | Not written: how the opening is laid out and cut, and who may cut CB 154's bench |
-| 2:40:18 | 5.0020 | B7: four clips, anchored into the slab | Open with EHS and Facilities: the slab, what's buried in it, and who drills |
+| 2:40:19 | 5.0020 | B7: four clips, anchored into the slab | Open with EHS and Facilities: the slab, what's buried in it, and who drills |
 | 2:40:32 | 5.0021 | Anchored, the bench passes | Not checked: whether CB 154 is at grade, and the slab's thickness |
 | 2:41:53 | 5.0026 | The lift plan, in elevation | Not arranged: borrowing a lift cart that reaches 36 in. from a BYU shop |
 | 2:42:06 | 5.0027 | From the parcel to the cart | Not known until it lands: the laser's packing (PR 500's lift plan assumed an LTL crate) |
@@ -124,7 +124,7 @@ Files and folders the chapter's scripts name:
 | 2:43:48 | 5.0033 | Circuit A: 208 V and a C13 cord rated 15 A | Open with Facilities: a 15 A breaker and an L6-15R, or the electrician's written OK on 20 A |
 | 2:44:20 | 5.0034 | 208 V leaves only 4 % of margin | Not measured: circuit A's voltage under load (at commissioning) |
 | 2:44:38 | 5.0035 | The cord, the disconnect and the lockout | Not bought: a plug lockout for the laser's twist-lock plug, if Facilities fits no disconnect |
-| 2:44:54 | 5.0036 | GFCI, leakage and fault current | Open with Facilities: the panel's fault current, and whether circuit A needs GFCI |
+| 2:44:55 | 5.0036 | GFCI, leakage and fault current | Open with Facilities: the panel's fault current, and whether circuit A needs GFCI |
 | 2:45:11 | 5.0037 | Circuit B: the cabinet on a 15 A plug | Not settled: which CB 154 circuit carries B |
 | 2:45:45 | 5.0039 | Bonding to ground | Not identified: the building ground point for the grounding wires |
 | 2:45:56 | 5.0040 | The chiller: a pick and a fallback, not bought | Not bought: the chiller (Boss Laser's 110 V answer; Sterling's call on the cap) |
@@ -154,21 +154,21 @@ Judgments, allowances and mock values (estimate), and values not known yet (gap)
 | 2:38:04 | 5.0011 | The floor | not measured | gap |
 | 2:39:06 | 5.0015 | Tools, method | not written | gap |
 | 2:39:06 | 5.0015 | Who decides | the bench's owner (CB 154's) | estimate |
-| 2:39:20 | 5.0016 | Re-torque the maple bolts | after 1 week and 1 month | estimate |
-| 2:39:20 | 5.0016 | Time | about 1.5 h, 2 people, plus drilling | estimate |
+| 2:39:21 | 5.0016 | Re-torque the maple bolts | after 1 week and 1 month | estimate |
+| 2:39:21 | 5.0016 | Time | about 1.5 h, 2 people, plus drilling | estimate |
 | 2:39:38 | 5.0017 | Why so low | the 14 ga tube dents first | estimate |
 | 2:39:38 | 5.0017 | Then | re-torque after a week and a month | estimate |
 | 2:39:51 | 5.0018 | Level | within 1 mm/m | estimate |
 | 2:39:51 | 5.0018 | Twist (corners) | within 1.5 mm | estimate |
 | 2:39:51 | 5.0018 | Flat under the machine | within 0.5 mm | estimate |
 | 2:39:51 | 5.0018 | Then | the frame to 0.5 mm/m on shims (ch. 3) | estimate |
-| 2:40:18 | 5.0020 | Cost | $90–140 | estimate |
+| 2:40:19 | 5.0020 | Cost | $90–140 | estimate |
 | 2:40:32 | 5.0021 | At grade? | assumed, not checked | gap |
 | 2:40:32 | 5.0021 | Post-tensioned? | not known | gap |
 | 2:40:32 | 5.0021 | Slab thickness | ≥ 4 in. needed; not measured | gap |
 | 2:40:59 | 5.0023 | Through-bolts | 12 × M8 × 80, class 8.8, 6 N·m | estimate |
 | 2:40:59 | 5.0023 | Cost | $200–340 | estimate |
-| 2:41:09 | 5.0024 | Real mass | weigh it on arrival | gap |
+| 2:41:10 | 5.0024 | Real mass | weigh it on arrival | gap |
 | 2:41:53 | 5.0026 | Time | about 30 min | estimate |
 | 2:42:06 | 5.0027 | Hold it by | the bottom edges, not the rack handles | estimate |
 | 2:42:06 | 5.0027 | Its packing | seen when it lands | gap |
@@ -186,8 +186,8 @@ Judgments, allowances and mock values (estimate), and values not known yet (gap)
 | 2:44:20 | 5.0034 | Service band | ±5 % (as usually quoted) | estimate |
 | 2:44:38 | 5.0035 | If no disconnect | a twist-lock plug lockout | gap |
 | 2:44:38 | 5.0035 | Discharge time | IPG's manual, on arrival | gap |
-| 2:44:54 | 5.0036 | Ask Facilities | the panel's fault current | gap |
-| 2:44:54 | 5.0036 | Ask IPG | the laser's leakage and inrush | gap |
+| 2:44:55 | 5.0036 | Ask Facilities | the panel's fault current | gap |
+| 2:44:55 | 5.0036 | Ask IPG | the laser's leakage and inrush | gap |
 | 2:45:29 | 5.0038 | Tools | multimeter, clamp meter | estimate |
 | 2:45:29 | 5.0038 | Electrician's review | not arranged | gap |
 | 2:45:45 | 5.0039 | Tool | a low-resistance ohmmeter | estimate |
@@ -204,7 +204,7 @@ Judgments, allowances and mock values (estimate), and values not known yet (gap)
 | 2:48:14 | 5.0045 | Push-ins | 6 or 8 mm: measure when it lands, Dec 22–26 | gap |
 | 2:48:38 | 5.0046 | L11's switch | about 3 L/min, a spare input of C3's board | estimate |
 | 2:48:38 | 5.0046 | Kit | $60: breaker, regulator, valve, hose | estimate |
-| 2:49:03 | 5.0047 | Time | about an hour, laser off | estimate |
+| 2:49:04 | 5.0047 | Time | about an hour, laser off | estimate |
 | 2:50:39 | 5.0051 | Room sensor | none in the now set | gap |
 | 2:51:12 | 5.0053 | Tags | FULL, IN USE, EMPTY | estimate |
 | 2:51:12 | 5.0053 | Rental and fill | $100–300 | estimate |

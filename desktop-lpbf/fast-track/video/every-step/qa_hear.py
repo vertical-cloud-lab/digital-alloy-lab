@@ -36,7 +36,7 @@ def main():
     from faster_whisper import WhisperModel
     import soundfile as sf
     from scipy.signal import resample_poly
-    model = WhisperModel("base.en", device="cpu", compute_type="int8", cpu_threads=2)
+    model = WhisperModel("base.en", device="cpu", compute_type="int8", cpu_threads=int(__import__("os").environ.get("QA_THREADS", "2")))
     random.seed(476)
     rows = []
     for n in [int(x) for x in a.chapters.split(",")]:

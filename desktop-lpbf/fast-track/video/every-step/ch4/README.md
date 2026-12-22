@@ -140,35 +140,35 @@ Files and folders the chapter's scripts name:
 | Time | Beat | Step | Gap |
 |---|---|---|---|
 | 2:01:35 | 4.0002 | Where this stands | Not reviewed yet: electrician, laser safety officer, EHS |
-| 2:02:50 | 4.0006 | The cabinet's stand | Not drawn: the stand's joining hardware (brackets are an estimate) |
+| 2:02:51 | 4.0006 | The cabinet's stand | Not drawn: the stand's joining hardware (brackets are an estimate) |
 | 2:03:07 | 4.0007 | Gland holes: the bottom and the right side | Backordered at AutomationDirect: the M20 6-12 mm glands (B0382) |
 | 2:04:28 | 4.0012 | The drawn opto board was wrong | Base and PR 506 disagree: C3's RS-485 input board was ordered Dec 18; PR 506 builds U10 instead |
 | 2:05:17 | 4.0014 | The wire list: 191 wires | Check on arrival: X1's 14 AWG pairs in twin ferrules (PR 506 §1.2) |
 | 2:06:18 | 4.0017 | Mains cord and the main breaker | Open with Facilities: which CB 154 circuit carries B (chapter 5) |
-| 2:09:26 | 4.0027 | The head's two cables, as the review fixed them | Not stated: the ±15 V midpoint's earth bond (decide in PR 506 before the head's cable is made) |
+| 2:09:27 | 4.0027 | The head's two cables, as the review fixed them | Not stated: the ±15 V midpoint's earth bond (decide in PR 506 before the head's cable is made) |
 | 2:09:58 | 4.0028 | The laser side: gate and power | Open on arrival: the 2015 laser's modulation and analog pins |
-| 2:10:30 | 4.0030 | X4:27 to 32: where the cabinet meets the board | Open: the USB GPIO adapter that makes the host heartbeat (issue 549) |
+| 2:10:31 | 4.0030 | X4:27 to 32: where the cabinet meets the board | Open: the USB GPIO adapter that makes the host heartbeat (issue 549) |
 | 2:11:28 | 4.0033 | The firmware: lists checked, never clamped | Not run on hardware yet: the firmware (open PR 556) |
-| 2:13:11 | 4.0039 | The RTC4: a fallback, not bought | Only the board can drive the head: no RTC4 or PC was bought (review §8; budget-35k row 15) |
-| 2:13:48 | 4.0040 | The Jan 12 bench gate, with no RTC4 to compare | Unverified until Jan 12: the board's bench gate, now with no RTC4 to compare (PR 561, CTL-35) |
+| 2:13:12 | 4.0039 | The RTC4: a fallback, not bought | Only the board can drive the head: no RTC4 or PC was bought (review §8; budget-35k row 15) |
+| 2:13:49 | 4.0040 | The Jan 12 bench gate, with no RTC4 to compare | Unverified until Jan 12: the board's bench gate, now with no RTC4 to compare (PR 561, CTL-35) |
 | 2:15:27 | 4.0045 | A watchdog, but not a safety function | Not designed yet: the piston and hopper board's layout and Gerbers |
 | 2:15:45 | 4.0046 | The screw drive's motor and switches | Not drawn: the motor and encoder plug's pinout (PR 562 has none) |
 | 2:16:02 | 4.0047 | Module ID: a resistor in the plug | Open PRs disagree: PR 517 also puts its box-pressure transmitter on MCC 128 ch 6 |
 | 2:18:45 | 4.0058 | One input per safety contact | Open: KEY_ON has no free contact block on the key switch (PR 506 §2.4) |
 | 2:19:03 | 4.0059 | Which way LID_CLOSED reads | Open PRs disagree: LID_CLOSED's polarity (PR 506 vs PR 510) |
-| 2:19:20 | 4.0060 | Performance level: PL c as drawn | Open: PL c as drawn against PL d required (PR 500; PR 561 CTL-12) |
-| 2:19:44 | 4.0061 | K4: room oxygen cuts the argon | Mismatch: the room monitor's height for argon (PR 561, GAS-29: mismatch) |
+| 2:19:21 | 4.0060 | Performance level: PL c as drawn | Open: PL c as drawn against PL d required (PR 500; PR 561 CTL-12) |
+| 2:19:45 | 4.0061 | K4: room oxygen cuts the argon | Mismatch: the room monitor's height for argon (PR 561, GAS-29: mismatch) |
 | 2:20:02 | 4.0062 | Laser status, remote key and START | Open on arrival: the 2015 laser's connector, pins and interlock wiring |
 | 2:20:25 | 4.0063 | The interlock cable to the laser | Open on arrival: the INTERLOCK and RESET M12 receptacles' coding and pin count (review §8) |
-| 2:20:55 | 4.0064 | The laser's rear panel: what plugs in | Open on arrival: the laser's RS-232 gender and the M12 receptacles' coding |
+| 2:20:56 | 4.0064 | The laser's rear panel: what plugs in | Open on arrival: the laser's RS-232 gender and the M12 receptacles' coding |
 | 2:22:29 | 4.0069 | K1, K2 and the solid state relays | Open: bom-full's 16 AWG heater legs need 12 AWG or a 10 A breaker a zone (PR 500) |
 | 2:22:59 | 4.0071 | The laser's 208 volt circuit | Open with Facilities: the 208 V circuit's date, and a 15 A or 20 A breaker (the C13 cord) |
 | 2:23:27 | 4.0072 | The laser's cord: a C13, rated 15 A | Open with Facilities: a 15 A two-pole + L6-15R, or the electrician's OK for a 15 A cord on 20 A |
-| 2:24:24 | 4.0074 | Oxygen: three instruments, two now | Open on arrival: the AO3000's alarm setting |
+| 2:24:25 | 4.0074 | Oxygen: three instruments, two now | Open on arrival: the AO3000's alarm setting |
 | 2:24:50 | 4.0075 | The trace analyzer's range | Mismatch: the analyzer's ±100 ppm against a 1000 ppm start (PR 561, GAS-24) |
 | 2:25:40 | 4.0078 | The cooling string: WATER_OK, on the laser's line | Not bought: the chiller (order by Wed Jan 6; chapter 5): does its alarm contact open on power loss? |
 | 2:26:08 | 4.0079 | The dump's flow switch: on the tap line | Not written: ftctl reading the dump's flow switch (until then, read the flow at each power step) |
-| 2:27:16 | 4.0082 | One cylinder now | Open with EHS: a second cylinder on a manifold for the T3 bed (PR 561, EHS-19) |
+| 2:27:17 | 4.0082 | One cylinder now | Open with EHS: a second cylinder on a manifold for the T3 bed (PR 561, EHS-19) |
 | 2:27:55 | 4.0084 | Regulator locked, and a line relief | Not chosen yet: the 40 psig line relief's make (PR 506) |
 | 2:28:11 | 4.0085 | The flow cap: an orifice after the regulator | Check with O'Keefe: the part number E-81-SS is inferred from their scheme |
 | 2:32:22 | 4.0100 | The purge path: a diffuser low on the left wall | To measure: the purge split, with the AO3000 (PR 506) |
@@ -187,20 +187,20 @@ Judgments, allowances and mock values (estimate), and values not known yet (gap)
 | 2:01:35 | 4.0002 | Electrician review | not yet | gap |
 | 2:01:35 | 4.0002 | LSO review | not yet | gap |
 | 2:01:35 | 4.0002 | EHS review | not yet | gap |
-| 2:02:50 | 4.0006 | Tool | 4 mm hex key | estimate |
+| 2:02:51 | 4.0006 | Tool | 4 mm hex key | estimate |
 | 2:04:28 | 4.0012 | Cost | $35 | estimate |
 | 2:05:17 | 4.0014 | With routing | 151 m (+20 %) | estimate |
 | 2:05:59 | 4.0016 | Pass if | ≤ 0.1 Ω each bond | estimate |
 | 2:07:46 | 4.0022 | Built or measured | nothing yet | gap |
 | 2:09:07 | 4.0026 | Measured | not yet | gap |
-| 2:09:26 | 4.0027 | Diodes | 2 × 15 A Schottky, about $1 each | estimate |
-| 2:09:26 | 4.0027 | Midpoint's earth bond | not stated | gap |
-| 2:10:30 | 4.0030 | Heartbeat adapter | issue 549's choice | gap |
+| 2:09:27 | 4.0027 | Diodes | 2 × 15 A Schottky, about $1 each | estimate |
+| 2:09:27 | 4.0027 | Midpoint's earth bond | not stated | gap |
+| 2:10:31 | 4.0030 | Heartbeat adapter | issue 549's choice | gap |
 | 2:11:10 | 4.0032 | Measured | not yet | gap |
 | 2:11:28 | 4.0033 | On hardware | not yet | gap |
 | 2:12:07 | 4.0035 | Shop | about 4 h by hand | estimate |
 | 2:12:57 | 4.0038 | Measured | not yet | gap |
-| 2:13:48 | 4.0040 | PR 561's audit (CTL-35) | unverified | gap |
+| 2:13:49 | 4.0040 | PR 561's audit (CTL-35) | unverified | gap |
 | 2:14:36 | 4.0042 | Size | about 100 × 72 mm, 4 layers | estimate |
 | 2:14:36 | 4.0042 | Mount | printed DIN carrier in the cabinet | estimate |
 | 2:15:27 | 4.0045 | Heat | about 1 W, in the cabinet | estimate |
@@ -212,21 +212,21 @@ Judgments, allowances and mock values (estimate), and values not known yet (gap)
 | 2:20:02 | 4.0062 | USB-RS232 set | FTDI adapter, extension, null modem: $30-45 | estimate |
 | 2:20:25 | 4.0063 | INTERLOCK, RESET | M12-type: coding and pins unknown | gap |
 | 2:20:25 | 4.0063 | Two mates | $15-30 each, after the photos | estimate |
-| 2:20:55 | 4.0064 | RS-232 | DE-9, gender unknown: USB set $30-45 | estimate |
-| 2:20:55 | 4.0064 | Gate and 0-10 V | DA-15 + BNC lead, $15-25 | estimate |
-| 2:20:55 | 4.0064 | INTERLOCK, RESET | M12-type, coding unknown | gap |
+| 2:20:56 | 4.0064 | RS-232 | DE-9, gender unknown: USB set $30-45 | estimate |
+| 2:20:56 | 4.0064 | Gate and 0-10 V | DA-15 + BNC lead, $15-25 | estimate |
+| 2:20:56 | 4.0064 | INTERLOCK, RESET | M12-type, coding unknown | gap |
 | 2:23:27 | 4.0072 | Receptacle and breaker | Facilities' answer: not yet | gap |
 | 2:25:05 | 4.0076 | Tap | 1/8 NPT bulkhead, back wall | estimate |
-| 2:25:21 | 4.0077 | All of it | about $4,000 | estimate |
+| 2:25:22 | 4.0077 | All of it | about $4,000 | estimate |
 | 2:25:40 | 4.0078 | Power lost | does the alarm contact open? Ask Boss | gap |
 | 2:26:08 | 4.0079 | L11 switch | about 3 L/min, about $60 | estimate |
 | 2:26:08 | 4.0079 | ftctl's S2 mode | doesn't read it yet | gap |
-| 2:26:54 | 4.0081 | Loop pays back | in 11-38 builds | estimate |
+| 2:26:55 | 4.0081 | Loop pays back | in 11-38 builds | estimate |
 | 2:27:55 | 4.0084 | Line relief | 40 psig, brass 1/4 NPT | estimate |
 | 2:27:55 | 4.0084 | Relief price | $40, make not chosen | estimate |
 | 2:28:11 | 4.0085 | Price | $30 | estimate |
-| 2:30:15 | 4.0092 | Measured | not yet | gap |
-| 2:31:16 | 4.0096 | Cost | $30, from stock | estimate |
+| 2:30:16 | 4.0092 | Measured | not yet | gap |
+| 2:31:17 | 4.0096 | Cost | $30, from stock | estimate |
 | 2:32:06 | 4.0099 | Position | 50 mm from the back edge | estimate |
 | 2:32:22 | 4.0100 | Valve | 3/8 in. brass ball, W15 | estimate |
 | 2:33:19 | 4.0103 | Leak | ≤ 0.1 L/min at +10 mbar | estimate |

@@ -2200,7 +2200,7 @@ BEATS[-1]["v21"] = "changed"
 ch(card_list("Gaps v2.1 added",
              "Version 2.1 adds these. The Kentek's stand and the dump lens's holder aren't drawn, and whether S2 "
              "parks the beam on a lens or circles it is decided by December 30. The head tilt's mount isn't drawn, "
-             "nor is port plate S. The window isn't ordered. The latch cutout needs sealing at assembly. The discs "
+             "nor is port plate S. The window hasn't been ordered. The latch cutout needs sealing at assembly. The discs "
              "may come plain, with no blast cabinet. And the used head and lens get measured when they land.",
              "Open since the Dec 18 buys and the Dec 19 review",
              [{"text": "Kentek's stand (MK-31) and the lens holder", "value": "not drawn", "tag": "gap"},
