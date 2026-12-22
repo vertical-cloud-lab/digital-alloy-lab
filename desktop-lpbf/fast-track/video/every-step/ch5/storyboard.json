@@ -2173,7 +2173,7 @@
    "facts": [
     {
      "k": "Order by",
-     "v": "Wed Jan 6 (middle case)",
+     "v": "Wed Jan 6 at the latest",
      "tag": "model"
     },
     {
@@ -2200,7 +2200,7 @@
    "id": "5.0041",
    "section": "The chiller",
    "heading": "Both candidates against FT-1's heat",
-   "say": "FT-1 puts about 1.2 to 1.5 kilowatts into the water in a typical build, and 1.9 at the upper bound: the laser, the head and the booster's pump work. The CW-6000's 3 kilowatts leave margin. The CW-5200's 1.43 runs at its limit, so with it, log the water for 30 minutes at S2's first full-power run, and order the CW-6000 if it passes 24 degrees.",
+   "say": "FT-1 puts about 1.2 to 1.5 kilowatts into the water in a typical build, and 1.9 at the upper bound: the laser, the head and the booster's pump work. The CW-6000's 3 kilowatts leave margin. The CW-5200's 1.43 runs at its limit, so with it, log the water for 30 minutes at S2's first full-power run, and order the CW-6000 if it passes 24 degrees. Neither is bought yet: one goes on order by January 6.",
    "visual": {
     "type": "image",
     "path": "desktop-lpbf/fast-track/video/every-step/ch5/assets/chiller-pick.png"
@@ -2232,9 +2232,9 @@
      "tag": "source"
     },
     {
-     "k": "Laser inlet water",
-     "v": "21–25 °C, ≥ 3.5 L/min",
-     "tag": "source"
+     "k": "Order by",
+     "v": "Wed Jan 6; neither is bought yet",
+     "tag": "model"
     }
    ],
    "gap": "",
@@ -2566,7 +2566,7 @@
    "id": "5.0050",
    "section": "The chiller",
    "heading": "The cooling string",
-   "say": "The chiller's alarm contact and the laser line's flow switch go in series on the Pi's water OK input, so a chiller fault, a stop or a blockage stops the laser. The booster's power relay is fed from the same loop, between the two, so a low tank or a pump fault stops the booster before it runs dry. The dump's switch goes to its own input.",
+   "say": "The chiller's alarm contact and the laser line's flow switch go in series on the Pi's water OK input, so a chiller fault, a stop or a blockage stops the laser. The booster's motor is on a power relay fed from the same loop, between the two, so it runs only while the chiller's alarm contact is closed: a low tank or a pump fault stops it before it runs dry. The dump's switch goes to its own input.",
    "visual": {
     "type": "image",
     "path": "desktop-lpbf/fast-track/video/every-step/ch5/assets/string-v21.png"
@@ -3069,7 +3069,7 @@
      ],
      [
       "Sterling",
-      "the chiller: the CW-6000 (about $400 over the cap) or the CW-5200"
+      "the chiller by Wed Jan 6: the CW-6000 (about $400 over the cap) or the CW-5200"
      ],
      [
       "The design",

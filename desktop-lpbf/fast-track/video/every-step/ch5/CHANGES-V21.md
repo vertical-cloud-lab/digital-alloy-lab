@@ -81,6 +81,28 @@ Redrawn: `niosh.png` and `lift.png` (5.0025, 5.0026), for the parcel.
 Dropped, because v2.1 shows them nowhere: `capacity.png`, `hookup.png`, `bypass.png`, `headtube.png`, `bucket.png`,
 `string.png`, `circuits.png` and `cord.png`. Their functions stay in `make_assets.py`, out of the default list.
 
+## Checked against chapters 1 and 8 (loop R)
+
+Loop R as chapters 1 and 8 tell it: the laser alone on the chiller's line, behind the Procon booster, with the relief
+at 35 psi (2.4 bar). The laser's inlet reads 2.0–2.3 bar, or 2.64–2.88 bar if the line blocks (both from the model).
+The head sits on a needle-valved branch with a spinner, at about 1 L/min. The dump runs on tap water through a
+vacuum breaker and a regulator at 20 psi, and needs 2.84 L/min or more above 200 W. The FS-380 is in series with
+the chiller's alarm contact on WATER_OK, and the booster's relay runs only while that contact is closed. The chiller
+draws 10.2 A or less on circuit C. The pick is the CW-6000 if Boss confirms a 110 V DH or DI at 10.2 A or less and
+Sterling accepts about $400 over the cap. Otherwise it is the CW-5200. Neither is bought, and the order goes in by
+Wed Jan 6. Chapter 5 already said all of this. Five places now say more:
+- 5.0040's "Order by" fact was "Wed Jan 6 (middle case)". It now reads "Wed Jan 6 at the latest", because that date
+  holds for every case (Jan 4 list A06).
+- 5.0041 swaps its "Laser inlet water" fact for "Order by: Wed Jan 6; neither is bought yet", and its narration says
+  so. `chiller-pick.png` shows "neither is bought" and "order by Wed Jan 6".
+- `loop-r.png` (5.0043, 5.0048) adds "order by Jan 6" to the chiller box. Under the Kentek dump it now reads "above
+  200 W; ≤ 50 psi".
+- 5.0050's narration says that the booster runs only while the chiller's alarm contact is closed (review §5, now
+  asserted).
+- 5.0060's row for Sterling reads "the chiller by Wed Jan 6: …".
+
+`qa_v2.py 5` finds 0 problems and no PRICE lines. Chapter 5 never mentions the Jan 12 bench gate.
+
 ## Where the sources disagree, or leave it open
 
 - PR 500's lift plan (steps 0–4) assumes an LTL crate, but the laser ships as a UPS parcel. 5.0027 keeps PR 500's

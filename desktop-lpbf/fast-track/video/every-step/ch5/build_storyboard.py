@@ -269,6 +269,8 @@ TAPKIT = next(r for r in JAN4 if r["row"] == "new (cooling)" and r["item"].start
 L11 = j4("L11 (B0332)")
 A06, A06ALT, A21N = j4("A06"), j4("A06 alt"), j4("A21")
 CHILL_BY = rx(A06["note"], r"Latest order (\w+ \w+ \d+)")
+assert CHILL_BY.split()[1] == "Jan", CHILL_BY
+CHILL_SAY = "January " + CHILL_BY.split()[-1]                       # "Wed Jan 6" -> "January 6" in narration
 S1_FRAME = rr(r"S1's frame \(12 h\) and the cabinet wiring \(9 h\) can both start (Jan \d+)")[0]
 CORD = j4("L1 (new)", "PPA00017")
 PLUG20 = j4("L1 (PR 500 A494-7)")
@@ -958,7 +960,7 @@ beat(S7, "The chiller: a pick and a fallback, not bought",
           ["The cap", f"about ${CAP_OVER} over: Sterling's call", f"about ${CAP_LEFT} left"],
           ["CW-6000DN (v2)", f"ruled out Dec 18: {DN_LO}–{DN_HI} A", "and not in stock"]],
          ["source", "source", "source", "estimate", "source", "source", "source", "estimate", "source"]),
-     [F("Order by", f"{CHILL_BY} (middle case)", "model"),
+     [F("Order by", f"{CHILL_BY} at the latest", "model"),
       F("Freight", f"${float(A21N['price_each_usd']):.0f} (CW-6000); ${rx(A21N['note'], r'keep [$](\d+) for the CW-5200')} "
                    "(CW-5200)", "estimate"),
       F("Boss's 110 V answer", "not recorded", "gap"),
@@ -969,14 +971,15 @@ beat(S7, "Both candidates against FT-1's heat",
      f"FT-1 puts about {LOAD_TYP.replace('–', ' to ')} kilowatts into the water in a typical build, and "
      f"{LOAD_HI} at the upper bound: the laser, the head and the booster's pump work. The CW-6000's 3 kilowatts "
      f"leave margin. The CW-5200's {CW5[1]} runs at its limit, so with it, log the water for {LOG_MIN} minutes at "
-     f"S2's first full-power run, and order the CW-6000 if it passes {LOG_C} degrees.",
+     f"S2's first full-power run, and order the CW-6000 if it passes {LOG_C} degrees. Neither is bought yet: one goes "
+     f"on order by {CHILL_SAY}.",
      a("chiller-pick.png"),
      [F("Load, typical", f"{LOAD_TYP} kW", "estimate"),
       F("Load, upper bound", f"{LOAD_HI} kW", "estimate"),
       F("CW-6000", f"{float(CW6_W.replace(',', '')) / 1000:g} kW (Boss); {CW6_KW} kW (TEYU)", "source"),
       F("CW-5200", f"{CW5[1]} kW (TEYU)", "source"),
       F("CW-5200 only", f"log {LOG_MIN} min at {LOG_W} W; over {LOG_C} °C: buy the CW-6000", "source"),
-      F("Laser inlet water", "21–25 °C, ≥ 3.5 L/min", "source")], v21="changed")
+      F("Order by", f"{CHILL_BY}; neither is bought yet", "model")], v21="changed")
 
 beat(S7, "Placing the chiller",
      "The chiller stands on the floor in CB 154, by the laser's new circuit, off the bench, with the booster beside "
@@ -1081,11 +1084,13 @@ beat(S7, "The flowmeter: 3.5 L/min or more at every start",
       F("Flowmeter", f"{ROTA_RANGE.replace('-', '–')} L/min, acrylic", "source"),
       F("If ≥ 4.6 L/min measured", "swap in the 1.0 gpm switch", "source")], v21="changed")
 
+assert "the motor runs only while the chiller's alarm contact is closed" in REV
+assert "Feed its input from the WATER_OK loop between the chiller's contact and the FS-380" in REV
 beat(S7, "The cooling string",
      "The chiller's alarm contact and the laser line's flow switch go in series on the Pi's water OK input, so a "
-     "chiller fault, a stop or a blockage stops the laser. The booster's power relay is fed from the same loop, "
-     "between the two, so a low tank or a pump fault stops the booster before it runs dry. The dump's switch goes "
-     "to its own input.",
+     "chiller fault, a stop or a blockage stops the laser. The booster's motor is on a power relay fed from the same "
+     "loop, between the two, so it runs only while the chiller's alarm contact is closed: a low tank or a pump fault "
+     "stops it before it runs dry. The dump's switch goes to its own input.",
      a("string-v21.png"),
      [F("In series", "the chiller's alarm, the FS-380", "source"),
       F("Where", "the laser's line, after the head's tee", "source"),
@@ -1234,7 +1239,7 @@ beat(S10, "Still open with Facilities, EHS and the LSO",
           ["LSO", "Class 1 in operation; PL c with a daily proof test"],
           ["On site", "the 8 bench checks; the floor; the wall; the chiller's spot"],
           ["Vendors", "Boss: a 110 V DH or DI? IPG's handling and leakage data"],
-          ["Sterling", f"the chiller: the CW-6000 (about ${CAP_OVER} over the cap) or the CW-5200"],
+          ["Sterling", f"the chiller by {CHILL_BY}: the CW-6000 (about ${CAP_OVER} over the cap) or the CW-5200"],
           ["The design", "how the opening is cut; the reel on the wall; a lift cart"]],
          ["gap"] * 10), min_s=12, prs=[500, 561, 562], v21="changed")
 

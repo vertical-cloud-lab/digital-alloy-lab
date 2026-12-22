@@ -1244,8 +1244,9 @@ def loop_r():
     p_in = [p for _, p in S.R24]
     # the chiller
     box(ax, 20, 250, 320, 670, ec=GAP, ls="--")
-    stack(ax, 135, 650, [("Chiller", FG, True), ("CW-6000", FG), ("or CW-5200", FG), ("not bought", GAP),
-                         ("22 °C", SRC), ("distilled water", SRC)], anchor="top", gap=50)
+    stack(ax, 135, 652, [("Chiller", FG, True), ("CW-6000", FG), ("or CW-5200", FG), ("not bought", GAP),
+                         (f"order by {' '.join(S.CHILL_BY.split()[1:])}", MDL), ("22 °C", SRC), ("distilled water", SRC)],
+          anchor="top", gap=45)
     pipe(ax, [(250, ys), (1370, ys)], arrows=[(272, ys, "r"), (775, ys, "r"), (1348, ys, "r")])
     pipe(ax, [(1370, yr), (250, yr)], arrows=[(1348, yr, "l"), (900, yr, "l"), (272, yr, "l")])
     # strainer
@@ -1306,7 +1307,8 @@ def loop_r():
     for (x0, x1, nm, sub) in ((160, 380, "vacuum breaker", None),
                               (420, 580, "regulator", [(f"{S.TAP_REG_PSI} psi ({S.TAP_REG_BAR} bar)", SRC)]),
                               (680, 840, "L11 switch", [("about 3 L/min", EST)]),
-                              (910, 1100, "Kentek dump", [(f"≥ {S.KENTEK_LPM} L/min", SRC), (f"≤ {S.KENTEK_PSI} psi", SRC)])):
+                              (910, 1100, "Kentek dump", [(f"≥ {S.KENTEK_LPM} L/min", SRC),
+                                                                  (f"above 200 W; ≤ {S.KENTEK_PSI} psi", SRC)])):
         box(ax, x0, x1, yd - 25, yd + 25, ec=TAP, txt=nm, size=FS - 3, bold=False)
         if sub:
             stack(ax, (x0 + x1) / 2, yd - 36, sub, anchor="top", gap=29)
@@ -1403,6 +1405,8 @@ def chiller_pick():
     ax.axvline(up, color=EST, lw=3, ls="--")
     ax.text(lo - 0.06, 1.62, f"typical build\n{S.LOAD_TYP} kW", color=EST, ha="right", va="bottom", fontsize=FS)
     ax.text(up + 0.06, 1.62, f"upper bound\n{up:g} kW", color=EST, ha="left", va="bottom", fontsize=FS)
+    ax.text(5.8, 2.15, "neither is bought", color=GAP, ha="right", va="top", fontsize=FS)
+    ax.text(5.8, 1.93, f"order by {S.CHILL_BY}", color=MDL, ha="right", va="top", fontsize=FS)
     ax.set_yticks(range(len(rows)))
     ax.set_yticklabels([r[0] for r in rows][::-1], fontsize=FS)
     ax.set_ylim(-0.5, 2.25)
