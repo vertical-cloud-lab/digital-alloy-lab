@@ -77,7 +77,7 @@ def iso(center, dist, elev=0.55, az=(-0.75, -1.0)):
 
 
 def main():
-    P = H.front_unit() + H.door_unit()
+    P = H.front_unit_dual() + H.door_unit()
     rows = []
     for u, label in (("front", "Front casing"), ("door", "Door casing")):
         mine = [p for p in P if p.unit == u]
@@ -87,35 +87,41 @@ def main():
         view = panel(unit_view(mine), iso(mid, 520, elev=-0.35, az=(-0.8, -1.0)), bed=False)
         names = " + ".join(p.name for p in mine if p.kind == "print")
         cols = [caption(view, f"{u}_unit.step", [f"{label}, assembled: {names}",
-                                                 f"top lifted {LIFT:.0f} mm; no Pi, camera, screen or magnets"])]
-        for stem, part in ((f"{u}_bottom", "bottom: the box"), (f"{u}_top", "top: the bezel")):
+                                                 f"top lifted {LIFT:.0f} mm; no Pi, cameras, screen or magnets"])]
+        stems = [(f"{u}_bottom", "bottom: the box"), (f"{u}_top", "top: the bezel")]
+        if u == "front":
+            stems.append(("front_hq_cradle", "inside: the HQ's tilting cradle"))
+        for stem, part in stems:
             bodies = H.print_file_bodies(P, stem)
             meshes = [(tess(s), p.color) for p, s in bodies]
             bbp = H.cq.Compound.makeCompound([s for _, s in bodies]).BoundingBox()
             if stem.endswith("_bottom"):      # low, so the spigot (or skirt) it stands on shows under the plate
                 img = panel(meshes, iso((0, 0, 22.0), 440, elev=0.16))
+            elif stem == "front_hq_cradle":
+                img = panel(meshes, iso((0, 0, bbp.zmax * 0.4), 260, elev=0.55, az=(0.75, -1.0)))
             else:
                 img = panel(meshes, iso((0, 0, bbp.zmax * 0.35), 430, elev=0.62))
             body_txt = ", ".join(f"{p.name}_{H.MATERIAL_TAG[p.material]}" for p, _ in bodies)
             how = {"front_bottom": "stands on its spigot; supports under the plate",
                    "front_top": "face down; no supports",
                    "door_bottom": "stands on its skirt; supports under the back",
-                   "door_top": "face down; no supports"}[stem]
+                   "door_top": "face down; no supports",
+                   "front_hq_cradle": "as drawn, on its ring and tube; no supports"}[stem]
             lines = [f"{label}, {part}: {len(bodies)} bod{'y' if len(bodies) == 1 else 'ies'} ({body_txt})",
                      f"{bbp.xlen:.0f} x {bbp.ylen:.0f} x {bbp.zlen:.0f} mm, {how}"]
             cols.append(caption(img, f"print/{stem}.step", lines))
         rows.append(cols)
     W, Hh = PANEL
-    sheet = Image.new("RGB", (3 * W, 2 * Hh + 70), "white")
+    sheet = Image.new("RGB", (4 * W, 2 * Hh + 70), "white")
     d = ImageDraw.Draw(sheet)
     d.text((22, 18), "Front and door casings: the unit files hold only the printed parts; print from the bottom and top "
                      "files (teal = TPU, its own body)", font=S.font(30, bold=True), fill=(20, 20, 24))
     for r, cols in enumerate(rows):
         for c, img in enumerate(cols):
             sheet.paste(img, (c * W, 70 + r * Hh))
-    for c in (1, 2):
-        d.line([(c * W, 80), (c * W, 70 + 2 * Hh - 10)], fill=(215, 216, 220), width=2)
-    d.line([(10, 70 + Hh), (3 * W - 10, 70 + Hh)], fill=(215, 216, 220), width=2)
+    for c in (1, 2, 3):
+        d.line([(c * W, 80), (c * W, 70 + (2 if c < 3 else 1) * Hh - 10)], fill=(215, 216, 220), width=2)
+    d.line([(10, 70 + Hh), (4 * W - 10, 70 + Hh)], fill=(215, 216, 220), width=2)
     out = HERE / "renders" / "print_files.png"
     sheet.save(out, optimize=True)
     print(out)

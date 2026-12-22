@@ -93,9 +93,9 @@ def new_scene(name, title) -> S.Scene:
 
 # ================================================================================================= front
 def front():
-    sc = new_scene("front_unit_assembly", "Front port: one camera and a 5 in screen on AMAZEMET's LED ring, no screws")
+    sc = new_scene("front_unit_assembly", "Front port: two cameras and a 5 in screen on AMAZEMET's LED ring, no screws")
     N = add_unit(sc, "front", {"display_5in_hdmi": "bezel"})
-    for st in ("box", "cameras", "pi", "bezel"):
+    for st in ("box", "cameras", "tilt", "pi", "bezel"):
         sc.show(N[st], 0.0)
     off = 230.0
     sc.gmat["front:unit"] = S.T((0, 0, off))
@@ -116,29 +116,45 @@ def front():
     def cams(u):
         fly(sc, "front:cameras", N["cameras"], (0, 0, 1), 90.0)(u)
         sc.show(N["box"], 1.0 - 0.7 * min(1.0, u * 3))
-    sc.step("F.2", "One camera, the HQ Camera (M12, 16 mm lens), on the port's axis and square to the glass; its lens "
-            "goes down into the spigot.", 2.0, cams, hold=1.0,
-            labels=[("HQ Camera M12", world("front", (0, -25, 0)), (0.15, 0.35))])
-    sc.step("F.3", "Pi 5 with its Active Cooler on four M2.5 inserts, over the camera. Its USB-C power comes out of the "
+    sc.step("F.2", "Camera Module 3 Wide, square to the glass toward 3 o'clock, on four bosses on a bridge in the spigot; "
+            "its lens stops 1 mm inside the spigot's end.", 2.0, cams, hold=0.8,
+            labels=[("Camera Module 3 Wide", world("front", (H.F2_W_X, -20, off - 5)), (0.80, 0.30))])
+    sc.step("F.3", "HQ Camera M12 (16 mm lens) on its tilting cradle, toward 9 o'clock. The cradle's tube runs in a U "
+            "bearing out to the 9 o'clock wall, where a thumbscrew in an arc slot sets and locks the tilt.", 2.2,
+            fly(sc, "front:tilt", N["tilt"], (0, 0, 1), 90.0), hold=0.8,
+            labels=[("HQ Camera M12", world("front", (H.F2_HQ_X, -25, off + 20)), (0.15, 0.35))])
+    sc.step("F.4", "Pi 5 with its Active Cooler on four M2.5 inserts, over the cameras. Its USB-C power comes out of the "
             "bottom wall.", 1.8, fly(sc, "front:pi", N["pi"], (0, 0, 1), 90.0), hold=0.8)
     def bez(u):
         fly(sc, "front:bezel", N["bezel"], (0, 0, 1), 90.0)(u)
         sc.show(N["box"], 0.3 + 0.7 * u)
-    sc.step("F.4", "The 5 in HDMI screen sits in the casing's top, the bezel, which closes the box with four M3 screws "
+    sc.step("F.5", "The 5 in HDMI screen sits in the casing's top, the bezel, which closes the box with four M3 screws "
             "into inserts.", 1.8, bez, hold=0.8)
     def on(u):
         sc.gmat["front:unit"] = S.T((0, 0, off * (1 - u)))
-    sc.step("F.5", "Onto the ring: the spigot pushes into the hole and the plate sits on the ring's face. The port "
-            "slopes, so the unit's own weight holds it on. Pull it straight off.", 2.5, on, hold=1.6,
+    sc.step("F.6", "Onto the ring: the spigot pushes into the hole and the plate sits on the ring's face. The port "
+            "slopes, so the unit's own weight holds it on. Pull it straight off.", 2.5, on, hold=1.2,
             cam_to=cam_far, still=True)
-    mid = world("front", (0, 0, 30))
-    side = [tuple(mid + np.array([-820.0, -260.0, 160.0])), tuple(mid + np.array([0, -10.0, -30.0])), (0, 0, 1)]
-    sc.step("F.6", "From the side: the unit stands 62 mm off the ring along the port's axis, and the screen faces the "
-            "operator, tipped back 41 deg.", 2.5, cam_to=side, hold=1.5)
+    # the HQ swings through its range: seen from the 9 o'clock side, with the box and bezel see-through
+    wall = world("front", (H.f2_wall_x() - 2.4, 0, 30))
+    side = [tuple(wall + (PL["front"][:3, :3] @ np.array([-420.0, -60.0, 140.0]))), tuple(world("front", (-20, 0, 5))),
+            tuple(PL["front"][:3, :3] @ np.array([0, 1.0, 0]))]
+    lo, hi = H.F2_TILT_RANGE
+
+    def swing(u):
+        sc.show(N["box"] + N["bezel"] + N["pi"], 1.0 - 0.75 * min(1.0, u * 4))
+        a = H.F2_TILT + (hi - H.F2_TILT) * math.sin(math.pi * 2 * u) if u < 0.5 else \
+            H.F2_TILT + (lo - H.F2_TILT) * math.sin(math.pi * 2 * (u - 0.5))
+        sc.gmat["front:tilt"] = H.f2_tilt_matrix(a - H.F2_TILT)
+    sc.step("F.7", f"The HQ tilts {lo:+.0f} to {hi:+.0f} deg toward 12 o'clock and back: loosen the thumbscrew, slide it "
+            "along the slot while watching the screen, and tighten it.", 4.0, swing, hold=0.6, cam_to=side)
+    def back(u):
+        sc.show(N["box"] + N["bezel"] + N["pi"], 0.25 + 0.75 * u)
+    sc.step("F.8", "Drawn at -7.5 deg: aimed at the landing spot in the 8 Oct set-up, how the lab runs the stack now.",
+            1.5, back, hold=1.2)
     return sc.save()
 
 
-# ================================================================================================== door
 def door():
     sc = new_scene("door_unit_assembly", "Door window: one camera and the 5 in Touch Display 2, held by magnets")
     N = add_unit(sc, "door", {})
@@ -270,7 +286,7 @@ def sections():
     """Each wall-mounted unit cut through its camera's axis, in its own frame, with the measured port."""
     from PIL import Image, ImageDraw
     out = HERE / "renders"
-    cuts = {"front": (0.0, 5.0, "Front unit on the LED ring, cut through the camera's axis (up: 12 o'clock)"),
+    cuts = {"front": (H.F2_HQ_X, 15.0, "Front unit, cut through the HQ Camera's axis (up: 12 o'clock)"),
             "door": (0.0, 10.0, "Door unit on the window nut, cut through its axis (up: up)")}
     import cadquery as cq
     for u, (x0, zc, title) in cuts.items():

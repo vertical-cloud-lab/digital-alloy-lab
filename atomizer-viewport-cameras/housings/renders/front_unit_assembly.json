@@ -1,7 +1,7 @@
 {
  "name": "front_unit_assembly",
  "fps": 15,
- "n_frames": 352,
+ "n_frames": 437,
  "size": [
   1280,
   720
@@ -21,33 +21,45 @@
   },
   {
    "label": "F.2",
-   "caption": "One camera, the HQ Camera (M12, 16 mm lens), on the port's axis and square to the glass; its lens goes down into the spigot.",
+   "caption": "Camera Module 3 Wide, square to the glass toward 3 o'clock, on four bosses on a bridge in the spigot; its lens stops 1 mm inside the spigot's end.",
    "start_frame": 107,
-   "end_frame": 151
+   "end_frame": 148
   },
   {
    "label": "F.3",
-   "caption": "Pi 5 with its Active Cooler on four M2.5 inserts, over the camera. Its USB-C power comes out of the bottom wall.",
-   "start_frame": 152,
-   "end_frame": 190
+   "caption": "HQ Camera M12 (16 mm lens) on its tilting cradle, toward 9 o'clock. The cradle's tube runs in a U bearing out to the 9 o'clock wall, where a thumbscrew in an arc slot sets and locks the tilt.",
+   "start_frame": 149,
+   "end_frame": 193
   },
   {
    "label": "F.4",
-   "caption": "The 5 in HDMI screen sits in the casing's top, the bezel, which closes the box with four M3 screws into inserts.",
-   "start_frame": 191,
-   "end_frame": 229
+   "caption": "Pi 5 with its Active Cooler on four M2.5 inserts, over the cameras. Its USB-C power comes out of the bottom wall.",
+   "start_frame": 194,
+   "end_frame": 232
   },
   {
    "label": "F.5",
-   "caption": "Onto the ring: the spigot pushes into the hole and the plate sits on the ring's face. The port slopes, so the unit's own weight holds it on. Pull it straight off.",
-   "start_frame": 230,
-   "end_frame": 291
+   "caption": "The 5 in HDMI screen sits in the casing's top, the bezel, which closes the box with four M3 screws into inserts.",
+   "start_frame": 233,
+   "end_frame": 271
   },
   {
    "label": "F.6",
-   "caption": "From the side: the unit stands 62 mm off the ring along the port's axis, and the screen faces the operator, tipped back 41 deg.",
-   "start_frame": 292,
-   "end_frame": 351
+   "caption": "Onto the ring: the spigot pushes into the hole and the plate sits on the ring's face. The port slopes, so the unit's own weight holds it on. Pull it straight off.",
+   "start_frame": 272,
+   "end_frame": 327
+  },
+  {
+   "label": "F.7",
+   "caption": "The HQ tilts -15 to +25 deg toward 12 o'clock and back: loosen the thumbscrew, slide it along the slot while watching the screen, and tighten it.",
+   "start_frame": 328,
+   "end_frame": 396
+  },
+  {
+   "label": "F.8",
+   "caption": "Drawn at -7.5 deg: aimed at the landing spot in the 8 Oct set-up, how the lab runs the stack now.",
+   "start_frame": 397,
+   "end_frame": 436
   }
  ]
 }
