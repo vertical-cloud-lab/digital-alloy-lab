@@ -20,14 +20,14 @@
    "id": "5.0002",
    "section": "Opening",
    "heading": "What changed since v1",
-   "say": "Since the first version, almost every installation step changed. The bench is the room's own, if it passes, with an opening cut for the build drive. A chiller replaces the building water loop. The laser gets a 208 volt circuit that Facilities is adding, and FT-1 has one argon cylinder.",
+   "say": "Since the first version, almost every installation step changed. The bench is the room's own, if it passes, with an opening cut for the build drive. A chiller on its own loop replaces the building water loop, and it isn't bought yet. The laser came as a parcel, gets a 208 volt circuit that Facilities is adding, and FT-1 has one argon cylinder.",
    "visual": {
     "type": "table",
-    "title": "Installation, v1 against v2",
+    "title": "Installation, v1 against v2.1",
     "cols": [
      "",
      "v1 (Dec 13)",
-     "v2 (now)"
+     "v2.1 (now)"
     ],
     "rows": [
      [
@@ -48,12 +48,12 @@
      [
       "Laser circuit",
       "208/240 V, 15 A, requested",
-      "208 V, 20 A two-pole, Facilities adding it"
+      "208 V two-pole; a C13 cord, 15 A at most"
      ],
      [
       "Cooling",
       "building chilled-water loop",
-      "TEYU CW-6000DN chiller; the loop later"
+      "loop R: a 110 V TEYU + booster (not bought)"
      ],
      [
       "Argon",
@@ -61,9 +61,9 @@
       "one cylinder, the booth's third spot"
      ],
      [
-      "Laser lift",
+      "The laser comes",
       "not planned",
-      "a lift cart and three people"
+      "a UPS parcel, about 100 lb, then a lift cart"
      ],
      [
       "Anchors, torques, level",
@@ -84,6 +84,7 @@
    },
    "facts": [],
    "gap": "",
+   "v21": "changed",
    "prs": [
     500,
     517,
@@ -95,10 +96,10 @@
    "id": "5.0003",
    "section": "Opening",
    "heading": "When these steps happen",
-   "say": "The order matters more than the dates. The bench and floor checks come first, because they decide the bench. Facilities expects the laser's circuit before the end of the year. The chiller and the room's oxygen monitor must be in before the laser first emits and the first cylinder arrives.",
+   "say": "The order matters more than the dates. The bench and floor checks come first, because they decide the bench. The laser's 208 volt circuit has no date yet, and the laser needs it to boot, to show its guide beam for S1's checks, and for full power at S2. In the review's middle case S2 reaches full power on January 25, and first tracks follow on January 28.",
    "visual": {
     "type": "table",
-    "title": "The installation's order (dates: PR 562's schedule and estimates)",
+    "title": "The installation's order (review §1, middle case: model)",
     "cols": [
      "Step",
      "When"
@@ -113,50 +114,55 @@
       "Dec 17 (done)"
      ],
      [
-      "Circuits A (208 V) and C (the chiller)",
-      "before the year's end (Facilities)"
+      "Circuit A (208 V): the laser's boot needs it",
+      "no date; by Thu Jan 21 for S1"
      ],
      [
-      "BYU's shops closed",
-      "Dec 18 – Jan 5"
+      "The laser lands (UPS parcel)",
+      "Dec 28–31 (vendor)"
      ],
      [
-      "Bench placed, opening cut, leveled, anchored",
-      "before S1's first bolt"
+      "Chiller and booster ordered",
+      "by Wed Jan 6"
      ],
      [
-      "Laser onto the bench, chocked",
-      "S1"
+      "Bench placed, cut, leveled, anchored",
+      "before S1's frame (Jan 15)"
      ],
      [
-      "Chiller hooked up and commissioned",
-      "before the laser emits (S2)"
+      "Loop R filled and commissioned",
+      "by Wed Jan 20"
      ],
      [
-      "Room O₂ monitor mounted; then the cylinder",
-      "before the first argon"
+      "S1 checks; S2 full power",
+      "Thu Jan 21; Mon Jan 25"
      ],
      [
-      "First tracks, shallow Ø40",
-      "about Jan 14"
+      "Room O₂ monitor; then the cylinder",
+      "before FT-0's purge, Wed Jan 27"
+     ],
+     [
+      "FT-0 first tracks; FT-1 first coupons",
+      "Thu Jan 28; Mon Feb 8"
      ]
     ],
     "tags": [
      "source",
      "source",
-     "estimate",
+     "gap",
      "source",
-     "estimate",
-     "estimate",
-     "estimate",
-     "source",
-     "estimate"
+     "model",
+     "model",
+     "model",
+     "model",
+     "model",
+     "model"
     ]
    },
    "facts": [],
-   "gap": "",
+   "gap": "No date yet: Facilities' 208 V circuit (the laser's boot, S1 by Thu Jan 21, S2 by Mon Jan 25)",
+   "v21": "changed",
    "prs": [
-    500,
     562
    ],
    "min_s": 10
@@ -211,10 +217,10 @@
    "id": "5.0005",
    "section": "Before it comes in",
    "heading": "Facilities walked CB 154 on Dec 17",
-   "say": "Facilities walked the room with the lab on December 17. A new 208 volt single-phase circuit is feasible before the end of the year, through an existing conduit, for about $1,000 and a day of work. 240 volts would need a transformer, so 208 is the design voltage.",
+   "say": "Facilities walked the room with the lab on December 17. A new 208 volt single-phase circuit is feasible before the end of the year, through an existing conduit, for about $1,000 and a day of work. 240 volts would need a transformer, so 208 is the design voltage. The work order went in with no date, and the receptacle is still Facilities' pick.",
    "visual": {
     "type": "list",
-    "title": "Facilities' walkthrough (PR 500, power.md §2a)",
+    "title": "Facilities' walkthrough (PR 500, power.md §2a; review §8)",
     "rows": [
      {
       "text": "A new 208 V single-phase circuit: feasible",
@@ -238,8 +244,13 @@
       "text": "220 or 240 V would need a transformer: 208 V it is"
      },
      {
-      "text": "Facilities picks the receptacle",
-      "value": "L6-20R suggested",
+      "text": "Install date",
+      "value": "none given",
+      "tag": "gap"
+     },
+     {
+      "text": "Receptacle: L6-20R suggested; the review asks",
+      "value": "15 A + L6-15R (15 A cord)",
       "tag": "source"
      },
      {
@@ -267,9 +278,15 @@
      "k": "Design voltage",
      "v": "208 V",
      "tag": "source"
+    },
+    {
+     "k": "Date for the circuit",
+     "v": "not given yet",
+     "tag": "gap"
     }
    ],
    "gap": "",
+   "v21": "changed",
    "prs": [
     500
    ],
@@ -279,7 +296,7 @@
    "id": "5.0006",
    "section": "Before it comes in",
    "heading": "One work order, three things",
-   "say": "The request went on one work order: the laser's circuit on a 20 amp two-pole breaker, a lockable disconnect near the machine, and a dedicated 120 volt, 20 amp circuit for the chiller. This one-line shows every circuit and what it feeds.",
+   "say": "The request went on one work order: the laser's circuit on a 20 amp two-pole breaker, a lockable disconnect near the machine, and a dedicated 120 volt, 20 amp circuit for the chiller. It named the CW-6000DN, which is now ruled out, so Facilities needs two updates: the chiller draws about 10 amps at most, not 17.4, and the laser's C13 cord wants a 15 amp breaker, or the electrician's written OK on 20.",
    "visual": {
     "type": "image",
     "path": "desktop-lpbf/fast-track/video/every-step/ch5/assets/pr500-one-line.png",
@@ -287,7 +304,8 @@
     "full": true
    },
    "facts": [],
-   "gap": "",
+   "gap": "Tell Facilities: the chiller is now ≤ 10.2 A (not 17.4); a 15 A breaker for the C13 cord",
+   "v21": "changed",
    "prs": [
     500
    ]
@@ -1245,8 +1263,8 @@
   {
    "id": "5.0024",
    "section": "The laser onto the bench",
-   "heading": "The laser and its crate",
-   "say": "The laser is a 19 inch rack chassis, six units tall, of about 50 kilograms. The seller's listing gives its crate as 100 pounds, too light for a 50 kilogram laser, so the plan takes the larger figure. Weigh the crate when it comes.",
+   "heading": "The laser comes as a parcel, not freight",
+   "say": "The laser is a 19 inch rack chassis, six units tall, of about 50 kilograms. It was bought on December 18 and ships by U P S as a parcel of about 100 pounds, not by freight, so it comes to the parcel address, not the freight dock. Whoever receives it needs a second person and a hand truck. Only the bench, and the chiller if it ships by freight, go to the dock.",
    "visual": {
     "type": "image",
     "path": "desktop-lpbf/fast-track/img/lo-laser.png",
@@ -1264,14 +1282,19 @@
      "tag": "source"
     },
     {
-     "k": "Crate (seller)",
-     "v": "100 lb, 26 × 30 × 16 in.",
+     "k": "Ships",
+     "v": "UPS parcel, about 100 lb (bought Dec 18)",
      "tag": "source"
     },
     {
-     "k": "Its place",
-     "v": "the bench's left end, back to the wall",
-     "tag": "model"
+     "k": "Lands",
+     "v": "Dec 28–31, at the parcel address",
+     "tag": "source"
+    },
+    {
+     "k": "Receive it",
+     "v": "two people, a hand truck; no water, no power",
+     "tag": "source"
     },
     {
      "k": "Real mass",
@@ -1280,6 +1303,7 @@
     }
    ],
    "gap": "",
+   "v21": "changed",
    "prs": [
     500
    ]
@@ -1288,7 +1312,7 @@
    "id": "5.0025",
    "section": "The laser onto the bench",
    "heading": "Why not a two-person carry",
-   "say": "Carried straight from the crate, each of two people takes about 25 kilograms. The NIOSH equation allows 13.7 for this lift, a lifting index of 1.8. So nobody lifts it more than a few inches: a lift cart does the climb.",
+   "say": "Carried straight from its box, each of two people takes about 25 kilograms. The NIOSH equation allows 13.7 for this lift, a lifting index of 1.8. So nobody lifts it more than a few inches: a lift cart does the climb.",
    "visual": {
     "type": "image",
     "path": "desktop-lpbf/fast-track/video/every-step/ch5/assets/niosh.png"
@@ -1316,6 +1340,7 @@
     }
    ],
    "gap": "",
+   "v21": "changed",
    "prs": [
     500
    ]
@@ -1364,22 +1389,25 @@
   {
    "id": "5.0027",
    "section": "The laser onto the bench",
-   "heading": "Steps 0 to 4: crate to cart",
-   "say": "Before delivery, the bench is anchored, the inserts are in and the laser's outline is taped. Photograph the crate before signing. Open it, secure the fiber, then slide the laser out onto the cart's table.",
+   "heading": "From the parcel to the cart",
+   "say": "The laser lands weeks before the bench is ready. Photograph the box and its labels before signing, bring it in on a hand truck, and keep it closed until the check-in, with no water and no power. When the bench is anchored and the outline taped, open it, secure the fiber, then slide the laser out onto the cart's table.",
    "visual": {
     "type": "list",
-    "title": "The lift, steps 0–4 (PR 500, laser-lift.md §1)",
+    "title": "On arrival (review §8, §9), then PR 500's lift, steps 0–4",
     "rows": [
      {
-      "text": "0. Bench anchored; B8 inserts in; outline taped; cart in"
-     },
-     {
-      "text": "1. Photograph the crate and its tip labels; sign",
-      "value": "LTL",
+      "text": "On arrival, Dec 28–31: a UPS parcel",
+      "value": "about 100 lb",
       "tag": "source"
      },
      {
-      "text": "   Bring it in on a pallet jack, to the bench's front"
+      "text": "   Photograph the box and labels; sign; 2 people, a hand truck"
+     },
+     {
+      "text": "   Check-in: rear-panel photos; no water, no power yet"
+     },
+     {
+      "text": "0. Before the lift: bench anchored; B8 inserts in; outline taped"
      },
      {
       "text": "2. Lid and top foam off; open a side panel if screwed"
@@ -1393,7 +1421,7 @@
       "text": "   Cap the water ports"
      },
      {
-      "text": "4. Cart's table to the crate floor; casters locked"
+      "text": "4. Cart's table to the box's floor; casters locked"
      },
      {
       "text": "   Slide it out, or a short lift",
@@ -1412,9 +1440,25 @@
      "k": "Fiber radius",
      "v": "≥ 200 mm under tension (IPG)",
      "tag": "source"
+    },
+    {
+     "k": "Until the check-in",
+     "v": "kept closed (review §9)",
+     "tag": "source"
+    },
+    {
+     "k": "Return window",
+     "v": "OCO's 30 days: closes Jan 27-30",
+     "tag": "model"
+    },
+    {
+     "k": "Its packing",
+     "v": "seen when it lands",
+     "tag": "gap"
     }
    ],
-   "gap": "",
+   "gap": "Not known until it lands: the laser's packing (PR 500's lift plan assumed an LTL crate)",
+   "v21": "changed",
    "prs": [
     500
    ],
@@ -1600,10 +1644,10 @@
    "id": "5.0032",
    "section": "Power",
    "heading": "Each circuit's draw against its limit",
-   "say": "Circuit A is the laser's own, at 208 volts. B is the rest of FT-1, at 120. C is only the chiller. The chiller can draw up to 17.4 amps, over 80 percent of 20, so its nameplate decides whether 20 amps is enough.",
+   "say": "Circuit A is the laser's own, at 208 volts, and its cord is rated 15 amps. B is the rest of FT-1, at 120. C is the chiller: a CW-6000 draws about 10 amps at most and a CW-5200 under 7, not the 17.4 of the DN on the work order. The booster's 5 amps can share C, at 15.2, or go on any receptacle with 5 amps to spare. Facilities needs to hear it.",
    "visual": {
     "type": "image",
-    "path": "desktop-lpbf/fast-track/video/every-step/ch5/assets/circuits.png"
+    "path": "desktop-lpbf/fast-track/video/every-step/ch5/assets/circuits-v21.png"
    },
    "facts": [
     {
@@ -1618,26 +1662,27 @@
     },
     {
      "k": "C: the chiller",
-     "v": "7.5–17.4 A (TEYU)",
+     "v": "CW-6000 ≤ 10.2 A; CW-5200 ≤ 6.7 A",
      "tag": "source"
     },
     {
-     "k": "D: a door sign",
-     "v": "not for FT-1 now",
+     "k": "C with the booster",
+     "v": "15.2 A of 16 (or the booster on F)",
      "tag": "source"
     },
     {
-     "k": "F: the loop's pump",
-     "v": "later, with the loop",
-     "tag": "source"
+     "k": "Facilities told",
+     "v": "not yet: the order says 17.4 A",
+     "tag": "gap"
     },
     {
      "k": "Chiller nameplate",
-     "v": "MCA and MOP: read on arrival",
+     "v": "read on arrival",
      "tag": "gap"
     }
    ],
-   "gap": "Open with Facilities: which CB 154 circuits carry B and C",
+   "gap": "Open with Facilities: which circuits carry B and C; C is now ≤ 10.2 A, not 17.4",
+   "v21": "changed",
    "prs": [
     500,
     561
@@ -1646,11 +1691,11 @@
   {
    "id": "5.0033",
    "section": "Power",
-   "heading": "Circuit A: 208 V on a 20 A two-pole breaker",
-   "say": "Circuit A: a 20 amp two-pole breaker, which IPG allows, on 12 gauge wire. Facilities picks the receptacle; a 20 amp locking one was suggested. The laser's cord is 12 gauge with a matching plug, both booked.",
+   "heading": "Circuit A: 208 V and a C13 cord rated 15 A",
+   "say": "The laser has an I E C C14 inlet, so its cord ends in a C13, and a C13 cord is rated 15 amps at most. So ask Facilities for a 15 amp two-pole breaker and a 15 amp twist-lock receptacle: the label reads 10 amps and IPG allows up to 20. Or the electrician accepts, in writing, a listed 15 amp cord set on the planned 20 amp breaker. The 12 gauge cord booked before can't go into a C13. Buy the cord the day Facilities names the receptacle.",
    "visual": {
     "type": "list",
-    "title": "Circuit A (PR 500, power.md §2a; power.json)",
+    "title": "Circuit A (review §8; PR 500, power.md §2a)",
     "rows": [
      {
       "text": "The laser's current at 208 V",
@@ -1663,32 +1708,33 @@
       "tag": "source"
      },
      {
-      "text": "Breaker: 20 A two-pole (IPG: ≤ 20 A)",
-      "value": "125 % of 10 A = 12.5 A",
+      "text": "Its inlet: IEC C14, so a C13 cord",
+      "value": "15 A at most",
       "tag": "source"
      },
      {
-      "text": "Branch",
-      "value": "12 AWG or larger",
+      "text": "Cord: PPA00017-6FT, 14 AWG, 6 ft",
+      "value": "$31.79",
       "tag": "source"
      },
      {
-      "text": "Receptacle: Facilities' pick",
-      "value": "L6-20R suggested",
+      "text": "Ask: a 15 A two-pole breaker and an L6-15R",
+      "value": "IPG: ≤ 20 A",
       "tag": "source"
      },
      {
-      "text": "Not an L6-15R on a 20 A circuit (NEC 210.21(B)(1))"
+      "text": "Or 20 A, with the electrician's written OK on the cord"
      },
      {
-      "text": "Cord: 12/3 SJOOW, about 3 m, L6-20P",
-      "value": "25 A cord",
+      "text": "PR 500's 12/3 SJOOW + L6-20P: no C13 takes 12 AWG",
+      "value": "$24 plug unused",
       "tag": "source"
      },
      {
-      "text": "Cord and plug: booked (A494-7, A494-8)",
-      "value": "$24 + part of $41",
-      "tag": "source"
+      "text": "Buy the cord on the card the day the receptacle is named"
+     },
+     {
+      "text": "Second leg on N: both terminals live; read IPG's manual first"
      }
     ]
    },
@@ -1704,16 +1750,27 @@
      "tag": "source"
     },
     {
-     "k": "Receptacle",
-     "v": "Facilities' choice",
+     "k": "Breaker and receptacle",
+     "v": "Facilities' answer: not yet",
      "tag": "gap"
+    },
+    {
+     "k": "Install date",
+     "v": "none given",
+     "tag": "gap"
+    },
+    {
+     "k": "Label",
+     "v": "1/N/PE: read IPG's manual before first power",
+     "tag": "source"
     }
    ],
-   "gap": "",
+   "gap": "Open with Facilities: a 15 A breaker and an L6-15R, or the electrician's written OK on 20 A",
+   "v21": "changed",
    "prs": [
     500
    ],
-   "min_s": 9
+   "min_s": 10
   },
   {
    "id": "5.0034",
@@ -1763,7 +1820,7 @@
    "say": "On 208 volts, both of the laser's supply terminals are live, each at 120 volts to ground, and its own switch may open only one. So switch it off at the two-pole disconnect, never at its own switch. The disconnect is also its lockout point.",
    "visual": {
     "type": "image",
-    "path": "desktop-lpbf/fast-track/video/every-step/ch5/assets/cord.png"
+    "path": "desktop-lpbf/fast-track/video/every-step/ch5/assets/cord-v21.png"
    },
    "facts": [
     {
@@ -1787,7 +1844,8 @@
      "tag": "gap"
     }
    ],
-   "gap": "Not bought: a plug lockout for the L6-20 plug, if Facilities fits no disconnect",
+   "gap": "Not bought: a plug lockout for the laser's twist-lock plug, if Facilities fits no disconnect",
+   "v21": "changed",
    "prs": [
     500,
     505
@@ -1920,10 +1978,10 @@
    "id": "5.0038",
    "section": "Power",
    "heading": "Commissioning the circuits",
-   "say": "At first power: read circuit A unloaded and again with the laser at full power, close one breaker at a time, measure the leakage, and clamp-meter circuit B at warm-up. Read the chiller's nameplate before it's plugged in.",
+   "say": "At first power: read circuit A unloaded and again with the laser at full power, close one breaker at a time, measure the leakage, and clamp-meter circuits B and C at warm-up. Read the chiller's nameplate before it's plugged in: a DN doesn't go on circuit C.",
    "visual": {
     "type": "list",
-    "title": "At first power (PR 500 §2a–4; PR 561's day-0 list)",
+    "title": "At first power (PR 500 §2a–4; PR 561's day 0; review §5)",
     "rows": [
      {
       "text": "Circuit A at the receptacle, unloaded",
@@ -1952,8 +2010,13 @@
       "tag": "source"
      },
      {
-      "text": "The chiller's nameplate full-load amps",
-      "value": "≤ 16 A",
+      "text": "The chiller's nameplate: a 110 V DH or DI",
+      "value": "≤ 10.2 A",
+      "tag": "source"
+     },
+     {
+      "text": "Circuit C with the booster, clamp meter",
+      "value": "≤ 15.2 A",
       "tag": "source"
      },
      {
@@ -1974,11 +2037,12 @@
     }
    ],
    "gap": "",
+   "v21": "changed",
    "prs": [
     500,
     561
    ],
-   "min_s": 8
+   "min_s": 9
   },
   {
    "id": "5.0039",
@@ -2036,125 +2100,144 @@
   {
    "id": "5.0040",
    "section": "The chiller",
-   "heading": "A chiller now, the building loop later",
-   "say": "The budget picked a TEYU chiller over the building water loop: about $1,000 with freight, against $3,500 of loop parts plus a tie-in. It needs its own circuit and puts about two kilowatts into the room, but nothing waits on chilled-water questions.",
+   "heading": "The chiller: a pick and a fallback, not bought",
+   "say": "The CW-6000DN was ruled out on December 18: it draws up to 17.4 amps on a 20 amp circuit, and it wasn't in stock. The review picks Boss Laser's CW-6000, about $1,500, if Boss confirms a 110 volt DH or DI model and Sterling accepts going about $400 over the cap. Otherwise the CW-5200, $747. Neither is bought yet.",
    "visual": {
     "type": "table",
-    "title": "Chiller or loop (cooling/README.md §3.1; budget-35k)",
+    "title": "The chiller (review §5; Jan 4 list A06, A06 alt)",
     "cols": [
      "",
-     "CW-6000DN (now)",
-     "Building loop (later)"
+     "CW-6000: the pick",
+     "CW-5200: the fallback"
     ],
     "rows": [
      [
-      "Cost",
-      "$999 + $200 freight",
-      "$3,472 parts + tie-in"
+      "Boss Laser SKU",
+      "400019",
+      "400018"
      ],
      [
-      "Circuit",
-      "C: 120 V, 20 A, dedicated",
-      "none new"
+      "Price",
+      "$1,395",
+      "$747"
      ],
      [
-      "Heat into the room",
-      "1.9–2.5 kW",
-      "0.3 kW"
+      "Cooling",
+      "3 kW (Boss), 3.14 kW (TEYU)",
+      "1.43 kW (TEYU)"
      ],
      [
-      "If the building water stops",
-      "no effect",
-      "safe stop in 1.6–2.9 min"
+      "Against the load",
+      "1.2–1.5 kW typical: margin",
+      "1.2–1.5 kW: at its limit"
      ],
      [
-      "Facilities' work",
-      "an electrical work order",
-      "a plumbing tie-in"
+      "Amps at 110–120 V",
+      "DH 0.5–10.2, DI 0.4–10.1",
+      "DH 0.5–5.4, DI 0.6–6.7"
      ],
      [
-      "Water through the laser",
-      "a closed loop",
-      "a closed loop"
+      "Pump",
+      "DH or DI: needs the booster",
+      "DH: needs the booster"
      ],
      [
-      "Once-through building water",
-      "—",
-      "not recommended: 5.5–10 °C"
+      "Only if",
+      "Boss confirms 110 V DH or DI ≤ 10.2 A",
+      "Boss says DN or 220 V, or no answer"
+     ],
+     [
+      "The cap",
+      "about $400 over: Sterling's call",
+      "about $400 left"
+     ],
+     [
+      "CW-6000DN (v2)",
+      "ruled out Dec 18: 7.5–17.4 A",
+      "and not in stock"
      ]
     ],
     "tags": [
      "source",
      "source",
-     "model",
-     "model",
+     "source",
+     "estimate",
      "source",
      "source",
+     "source",
+     "estimate",
      "source"
     ]
    },
    "facts": [
     {
-     "k": "Cloudray's listing",
-     "v": "not in stock: ask first",
-     "tag": "source"
+     "k": "Order by",
+     "v": "Wed Jan 6 (middle case)",
+     "tag": "model"
     },
     {
      "k": "Freight",
-     "v": "$200 assumed",
+     "v": "$250 (CW-6000); $100 (CW-5200)",
      "tag": "estimate"
     },
     {
-     "k": "Ship date",
-     "v": "not confirmed",
+     "k": "Boss's 110 V answer",
+     "v": "not recorded",
+     "tag": "gap"
+    },
+    {
+     "k": "Bought",
+     "v": "no",
      "tag": "gap"
     }
    ],
-   "gap": "Not confirmed: the chiller's stock, freight and ship date (Cloudray)",
-   "min_s": 9
+   "gap": "Not bought: the chiller (Boss Laser's 110 V answer; Sterling's call on the cap)",
+   "v21": "changed",
+   "min_s": 11
   },
   {
    "id": "5.0041",
    "section": "The chiller",
-   "heading": "The datasheet against FT-1's heat",
-   "say": "TEYU rates the CW-6000DN at 3.14 kilowatts. A typical build puts about one kilowatt into the water, a hard one about two, and a power check into the beam dump about 2.3. So it has margin, if the laser's own heat estimate holds.",
+   "heading": "Both candidates against FT-1's heat",
+   "say": "FT-1 puts about 1.2 to 1.5 kilowatts into the water in a typical build, and 1.9 at the upper bound: the laser, the head and the booster's pump work. The CW-6000's 3 kilowatts leave margin. The CW-5200's 1.43 runs at its limit, so with it, log the water for 30 minutes at S2's first full-power run, and order the CW-6000 if it passes 24 degrees.",
    "visual": {
     "type": "image",
-    "path": "desktop-lpbf/fast-track/video/every-step/ch5/assets/capacity.png"
+    "path": "desktop-lpbf/fast-track/video/every-step/ch5/assets/chiller-pick.png"
    },
    "facts": [
     {
-     "k": "Rated cooling",
-     "v": "3.14 kW",
-     "tag": "source"
-    },
-    {
-     "k": "Laser to water",
-     "v": "1,060 / 1,790 W",
+     "k": "Load, typical",
+     "v": "1.2–1.5 kW",
      "tag": "estimate"
     },
     {
-     "k": "Its draw",
-     "v": "7.5–17.4 A at 110 V",
+     "k": "Load, upper bound",
+     "v": "1.9 kW",
+     "tag": "estimate"
+    },
+    {
+     "k": "CW-6000",
+     "v": "3 kW (Boss); 3.14 kW (TEYU)",
      "tag": "source"
     },
     {
-     "k": "Laser inlet",
+     "k": "CW-5200",
+     "v": "1.43 kW (TEYU)",
+     "tag": "source"
+    },
+    {
+     "k": "CW-5200 only",
+     "v": "log 30 min at 400 W; over 24 °C: buy the CW-6000",
+     "tag": "source"
+    },
+    {
+     "k": "Laser inlet water",
      "v": "21–25 °C, ≥ 3.5 L/min",
      "tag": "source"
-    },
-    {
-     "k": "Laser pressure",
-     "v": "1.5–3.5 bar",
-     "tag": "source"
-    },
-    {
-     "k": "Room heat",
-     "v": "1.9–2.5 kW",
-     "tag": "model"
     }
    ],
    "gap": "",
+   "v21": "changed",
    "prs": [
     561
    ]
@@ -2163,7 +2246,7 @@
    "id": "5.0042",
    "section": "The chiller",
    "heading": "Placing the chiller",
-   "say": "The chiller stands on the floor, off the bench, within its two meter hoses of the machine. Its compressor hums at 57.5 hertz, which reaches the frame through the floor at about a tenth of a micron. Where exactly it goes isn't settled.",
+   "say": "The chiller stands on the floor in CB 154, by the laser's new circuit, off the bench, with the booster beside it. Its compressor reaches the frame through the floor at about a tenth of a micron. Where exactly it goes isn't settled.",
    "visual": {
     "type": "image",
     "path": "desktop-lpbf/fast-track/video/every-step/ch5/assets/plan-v2.png",
@@ -2171,9 +2254,14 @@
    },
    "facts": [
     {
-     "k": "Hoses",
-     "v": "3/8 in. Push-Lok, 2 m each way",
+     "k": "Where",
+     "v": "CB 154, by the laser's circuit (review §5)",
      "tag": "source"
+    },
+    {
+     "k": "Hose",
+     "v": "3/8 in. Push-Lok, about 20 ft (A41)",
+     "tag": "estimate"
     },
     {
      "k": "Its vibration at the spot",
@@ -2181,13 +2269,8 @@
      "tag": "model"
     },
     {
-     "k": "Heat into the room",
-     "v": "1.9–2.5 kW",
-     "tag": "model"
-    },
-    {
      "k": "Airflow clearance",
-     "v": "TEYU's manual: not read",
+     "v": "the chiller's manual: not read",
      "tag": "gap"
     },
     {
@@ -2197,136 +2280,113 @@
     }
    ],
    "gap": "Not settled: where the chiller stands, and its airflow clearance",
+   "v21": "changed",
    "prs": [
-    500,
     562
    ]
   },
   {
    "id": "5.0043",
    "section": "The chiller",
-   "heading": "The hookup",
-   "say": "At the chiller: adapters from its British threads to NPT, a tee on each port, and a ball valve across them as a bypass. Two meters of 3/8 inch hose each way to the machine, then three branches: the laser, the scan head, and the beam dump.",
+   "heading": "Loop R: the laser alone on the chiller line",
+   "say": "The review's loop R puts the laser alone on the chiller's line. The water meets a strainer, then the booster, whose relief is teed back to the return and set to 35 psi. A tee feeds the head's branch through a needle valve, about a liter a minute. Then the flow switch, the flowmeter and a gauge at the laser's input, the laser, a gauge at its output, and the return. The dump runs apart, on tap water.",
    "visual": {
     "type": "image",
-    "path": "desktop-lpbf/fast-track/video/every-step/ch5/assets/hookup.png"
+    "path": "desktop-lpbf/fast-track/video/every-step/ch5/assets/loop-r.png",
+    "full": true
    },
-   "facts": [
-    {
-     "k": "Ports",
-     "v": "Rp1/2 (BSPP): adapters, not NPT",
-     "tag": "source"
-    },
-    {
-     "k": "Bypass",
-     "v": "3/4 in. ball valve (B0345), one of ten",
-     "tag": "source"
-    },
-    {
-     "k": "Branches",
-     "v": "laser 4.5, head 5, dump 2 L/min",
-     "tag": "model"
-    },
-    {
-     "k": "Hose loss, 11.5 L/min",
-     "v": "0.384 bar",
-     "tag": "model"
-    },
-    {
-     "k": "Fittings, booked",
-     "v": "$65 (A494-5)",
-     "tag": "estimate"
-    },
-    {
-     "k": "First fill",
-     "v": "5 gal distilled, $10 (A494-6)",
-     "tag": "estimate"
-    }
-   ],
+   "facts": [],
    "gap": "",
-   "prs": [
-    500
-   ]
+   "v21": "changed",
+   "min_s": 16
   },
   {
    "id": "5.0044",
    "section": "The chiller",
-   "heading": "Why the chiller needs its bypass",
-   "say": "TEYU doesn't say which pump the DN has. If it is the 0.6 kilowatt one, our branches alone leave it near shutoff, about 3.91 bar, over IPG's 3.5. The bypass passes about 36 liters a minute back and holds the gauge at 2.5 bar.",
+   "heading": "Why a booster, and its relief at 35 psi",
+   "say": "No 110 volt TEYU pump under 16 amps holds IPG's window on its own on a published curve, so a stainless booster does the work, behind a relief. Set at 2.4 bar, it puts the laser's inlet at 2.0 to 2.3 bar, and 3.7 to 4.6 liters a minute through the laser for laser drops of 1.2 to 2 bar. If the line blocks, the inlet reads 2.64 to 2.88 bar, inside IPG's 3.5; at 3.1 bar it would read 3.41 to 3.72.",
    "visual": {
     "type": "image",
-    "path": "desktop-lpbf/fast-track/video/every-step/ch5/assets/bypass.png"
+    "path": "desktop-lpbf/fast-track/video/every-step/ch5/assets/relief.png"
    },
    "facts": [
     {
-     "k": "0.6 kW pump, no bypass",
-     "v": "3.91 bar",
-     "tag": "model"
-    },
-    {
-     "k": "0.37 kW pump, no bypass",
-     "v": "2.64 bar",
-     "tag": "model"
-    },
-    {
-     "k": "IPG's limit",
-     "v": "3.5 bar",
+     "k": "Relief",
+     "v": "35 psi (2.4 bar), A39 (was 45 psi)",
      "tag": "source"
     },
     {
-     "k": "Gauge set to",
-     "v": "2.5 bar (2.0–3.0 fine)",
+     "k": "Laser inlet",
+     "v": "2.0–2.3 bar",
      "tag": "model"
     },
     {
-     "k": "PR 561's recompute",
-     "v": "2.7 to 5.2 bar at shutoff",
+     "k": "Laser flow, drop 1.2–2.0 bar",
+     "v": "3.7–4.6 L/min",
      "tag": "model"
     },
     {
-     "k": "Day 0",
-     "v": "read it dead-headed: < 3.2 bar?",
-     "tag": "source"
+     "k": "Blocked, 2.4 bar relief",
+     "v": "2.64–2.88 bar at the laser",
+     "tag": "model"
+    },
+    {
+     "k": "Blocked, 3.1 bar relief",
+     "v": "3.41–3.72 bar: at or over 3.5",
+     "tag": "model"
+    },
+    {
+     "k": "The laser's own drop",
+     "v": "not published: a gauge reads it",
+     "tag": "gap"
     }
    ],
-   "gap": "Not measured: the chiller's dead-head pressure (no relief valve is in the now set)",
-   "prs": [
-    500,
-    561
-   ]
+   "gap": "Not measured: the laser's own pressure drop (the outlet gauge reads it at commissioning)",
+   "v21": "changed"
   },
   {
    "id": "5.0045",
    "section": "The chiller",
-   "heading": "Keep the scan head's tube short",
-   "say": "The scan head's 6 millimeter tube has a 4 millimeter bore and loses about 1.4 bar a meter at 5 liters a minute. With 2 meters of it the head gets about 4.5 liters a minute; with 4 meters, only 3. Run the larger hose to within a meter.",
+   "heading": "The head's branch: about 1 L/min",
+   "say": "The scan head needs about a liter a minute, not five. Its 60 to 190 watts warm the water 0.9 to 2.7 degrees at that flow. It stays on water, because its cooled entrance aperture takes any clipped beam, on a needle valve with a spinner to show the flow. On loop R its push-in size doesn't matter, but measure it when the head lands: 6 or 8 millimeters.",
    "visual": {
     "type": "image",
-    "path": "desktop-lpbf/fast-track/video/every-step/ch5/assets/headtube.png"
+    "path": "desktop-lpbf/fast-track/video/every-step/ch5/assets/headflow.png"
    },
    "facts": [
     {
-     "k": "6 mm tube, 5 L/min",
-     "v": "1.4 bar a meter",
+     "k": "Head's heat",
+     "v": "60–190 W",
+     "tag": "estimate"
+    },
+    {
+     "k": "At 1 L/min",
+     "v": "+0.9–2.7 K",
      "tag": "model"
     },
     {
-     "k": "2 m of tube",
-     "v": "4.5 L/min",
-     "tag": "model"
-    },
-    {
-     "k": "4 m of tube",
-     "v": "3 L/min",
-     "tag": "model"
-    },
-    {
-     "k": "SCANLAB",
-     "v": "5 L/min typical",
+     "k": "SCANLAB's sheet",
+     "v": "< 0.1 bar at 5 L/min",
      "tag": "source"
+    },
+    {
+     "k": "Set",
+     "v": "needle valve + spinner, by a timed fill",
+     "tag": "source"
+    },
+    {
+     "k": "6 vs 8 mm tube, 4 L/min",
+     "v": "1.1 vs 0.19 bar (series only)",
+     "tag": "model"
+    },
+    {
+     "k": "Push-ins",
+     "v": "6 or 8 mm: measure when it lands, Dec 22–26",
+     "tag": "gap"
     }
    ],
-   "gap": "",
+   "gap": "To measure when the head lands (Dec 22–26): its water push-ins, 6 or 8 mm",
+   "v21": "changed",
    "prs": [
     500
    ]
@@ -2334,11 +2394,55 @@
   {
    "id": "5.0046",
    "section": "The chiller",
+   "heading": "The dump on tap water, to the sink's drain",
+   "say": "The beam dump comes off the chiller. For the short power checks it runs on tap water to the sink's drain, through a vacuum breaker at the faucet and a regulator set to 20 psi, under the dump's 50. It needs 2.84 liters a minute above 200 watts. At 400 watts the water warms about 2 degrees, and a ten minute check uses about 28 liters. A flow switch on this line proves the flow.",
+   "visual": {
+    "type": "image",
+    "path": "desktop-lpbf/fast-track/video/every-step/ch5/assets/dump-tap.png"
+   },
+   "facts": [
+    {
+     "k": "Regulator",
+     "v": "20 psi (1.4 bar)",
+     "tag": "source"
+    },
+    {
+     "k": "Kentek",
+     "v": "2.84 L/min above 200 W; ≤ 50 psi",
+     "tag": "source"
+    },
+    {
+     "k": "Line drop",
+     "v": "0.55–0.83 bar",
+     "tag": "model"
+    },
+    {
+     "k": "400 W, 10 min",
+     "v": "+2.02 K; about 28 L",
+     "tag": "model"
+    },
+    {
+     "k": "L11's switch",
+     "v": "about 3 L/min, a spare input of C3's board",
+     "tag": "estimate"
+    },
+    {
+     "k": "Kit",
+     "v": "$60: breaker, regulator, valve, hose",
+     "tag": "estimate"
+    }
+   ],
+   "gap": "Not read by ftctl yet: the dump's flow switch (read the flow at each power step)",
+   "v21": "new"
+  },
+  {
+   "id": "5.0047",
+   "section": "The chiller",
    "heading": "Fill, then find the alarm contact",
-   "say": "Fill the tank with distilled water to the green band. Before the machine's hoses go on, cap the tee outlets, start the chiller, and close the bypass for a few seconds: the contact that opens on its flow alarm is the one for the cooling string.",
+   "say": "Fill the tank with distilled water to the green band. Before the machine's lines go on, start the chiller and find its alarm contact: TEYU gives both kinds, so use the one that is closed while it runs without an alarm. Ask Boss whether it opens when the chiller loses power; if not, a switched-off chiller would leave the booster circulating warm water.",
    "visual": {
     "type": "list",
-    "title": "Commissioning, steps 1–2 (PR 500, chilled-water.md §0.3)",
+    "title": "Commissioning loop R, steps 1–2 (review §5; PR 500, chilled-water.md §0.3)",
     "rows": [
      {
       "text": "1. Distilled water into the fill port, slowly",
@@ -2346,31 +2450,33 @@
       "tag": "source"
      },
      {
-      "text": "   Tank and lines",
-      "value": "12 L tank, about 14 L in all",
+      "text": "   Inhibitor only if the laser's manual asks",
+      "value": "about $120, held",
       "tag": "estimate"
      },
      {
-      "text": "2. Adapters, tees and bypass on; tee outlets capped"
+      "text": "2. The chiller alone: lines capped, start it"
      },
      {
-      "text": "   Bypass open; start the chiller"
+      "text": "   Its alarm contacts: NO and NC",
+      "value": "< 5 A, < 300 V",
+      "tag": "source"
      },
      {
-      "text": "   Close the bypass: the flow alarm sounds"
+      "text": "   Wire the one closed while it runs with no alarm"
      },
      {
-      "text": "   The contact that opens goes in the string"
+      "text": "   Does it open when the chiller loses power?",
+      "value": "ask Boss",
+      "tag": "gap"
      },
      {
-      "text": "   Open the bypass at once",
-      "value": "seconds, not minutes",
-      "tag": "estimate"
+      "text": "   That contact feeds WATER_OK and the booster's relay"
      },
      {
-      "text": "Capped outlets keep shutoff pressure off the laser",
-      "value": "3.9 bar",
-      "tag": "model"
+      "text": "The booster never runs dry",
+      "value": "Procon: about 2 min at most",
+      "tag": "source"
      }
     ]
    },
@@ -2381,8 +2487,8 @@
      "tag": "source"
     },
     {
-     "k": "Contacts",
-     "v": "< 5 A, < 300 V (TEYU)",
+     "k": "Alarm contact",
+     "v": "closed while running, no alarm",
      "tag": "source"
     },
     {
@@ -2392,121 +2498,105 @@
     }
    ],
    "gap": "",
+   "v21": "changed",
    "prs": [
     500
    ],
    "min_s": 9
   },
   {
-   "id": "5.0047",
-   "section": "The chiller",
-   "heading": "Connect, bleed the air, set 2.5 bar",
-   "say": "Connect the machine's hoses with the bypass fully open, start, and check every joint at once. The first run carries the air back to the tank, so top it up. Then close the bypass slowly until the front gauge reads 2.5 bar. Never close it fully.",
-   "visual": {
-    "type": "image",
-    "path": "desktop-lpbf/fast-track/video/every-step/ch5/assets/hookup.png"
-   },
-   "facts": [
-    {
-     "k": "Run",
-     "v": "10 min; top up as the level drops",
-     "tag": "source"
-    },
-    {
-     "k": "Air",
-     "v": "back to the tank at ≥ 1 m/s",
-     "tag": "model"
-    },
-    {
-     "k": "Gauge",
-     "v": "2.5 bar (2.0–3.0)",
-     "tag": "model"
-    },
-    {
-     "k": "Laser inlet",
-     "v": "0.2–0.4 bar below the gauge",
-     "tag": "model"
-    },
-    {
-     "k": "Bypass fully shut",
-     "v": "about 3.9 bar: never",
-     "tag": "model"
-    }
-   ],
-   "gap": "",
-   "prs": [
-    500
-   ]
-  },
-  {
    "id": "5.0048",
    "section": "The chiller",
-   "heading": "Measure the laser's flow with a bucket",
-   "say": "The laser branch has no flow switch for now, so measure its flow by hand. Stop the chiller, put the laser's return hose in a graduated bucket, and run 30 seconds: 2.25 liters is 4.5 liters a minute, the pass mark.",
+   "heading": "Run it, set the relief to 35 psi, read both gauges",
+   "say": "Connect the lines, run the booster and the chiller with the laser's line on its gauges, and check every joint. Top up the tank as the air comes out. Set the relief to 35 psi. Record the laser's inlet and outlet pressures and the flowmeter: the inlet must sit between 1.5 and 3.5 bar, and the difference is the laser's own drop, which no datasheet gives. Then set the head's valve to a liter a minute by a timed fill.",
    "visual": {
     "type": "image",
-    "path": "desktop-lpbf/fast-track/video/every-step/ch5/assets/bucket.png"
+    "path": "desktop-lpbf/fast-track/video/every-step/ch5/assets/loop-r.png",
+    "caption": "Both gauges sit on tees at the laser's INPUT and OUTPUT",
+    "full": true
    },
-   "facts": [
-    {
-     "k": "Pass",
-     "v": "≥ 4.5 L/min",
-     "tag": "source"
-    },
-    {
-     "k": "IPG's minimum",
-     "v": "3.5 L/min",
-     "tag": "source"
-    },
-    {
-     "k": "If under",
-     "v": "close the bypass toward 3.0 bar",
-     "tag": "source"
-    },
-    {
-     "k": "Repeat",
-     "v": "after any hose or bypass change",
-     "tag": "source"
-    },
-    {
-     "k": "Flow switch (FS-150)",
-     "v": "later, $137",
-     "tag": "source"
-    }
-   ],
+   "facts": [],
    "gap": "",
-   "prs": [
-    500
-   ]
+   "v21": "changed",
+   "min_s": 13
   },
   {
    "id": "5.0049",
    "section": "The chiller",
-   "heading": "The cooling string",
-   "say": "The scan head's flow switch and the chiller's alarm contact go in series on the Pi's water OK input, so any fault stops the laser. The laser branch's own flow switch waits; until then, the laser's overheat status is the backstop.",
+   "heading": "The flowmeter: 3.5 L/min or more at every start",
+   "say": "The flow switch in the laser's line only catches a stop or a blockage: it opens between 1.2 and 1.8 liters a minute. So the start checklist reads the flowmeter: 3.5 liters a minute or more through the laser, every time. A one gallon switch could fail to close at the laser's normal flow. The laser's bucket check is gone.",
    "visual": {
     "type": "image",
-    "path": "desktop-lpbf/fast-track/video/every-step/ch5/assets/string.png"
+    "path": "desktop-lpbf/fast-track/video/every-step/ch5/assets/flow-marks.png"
+   },
+   "facts": [
+    {
+     "k": "Pass",
+     "v": "≥ 3.5 L/min on the flowmeter",
+     "tag": "source"
+    },
+    {
+     "k": "Expected, drop 1.2–2.0 bar",
+     "v": "3.7–4.6 L/min",
+     "tag": "model"
+    },
+    {
+     "k": "FS-380, 0.5 gpm",
+     "v": "opens 1.2–1.8, closes 1.5–2.3 L/min",
+     "tag": "model"
+    },
+    {
+     "k": "A 1.0 gpm switch",
+     "v": "closes at 3.0–4.5 L/min: no",
+     "tag": "model"
+    },
+    {
+     "k": "Flowmeter",
+     "v": "1.1–11.4 L/min, acrylic",
+     "tag": "source"
+    },
+    {
+     "k": "If ≥ 4.6 L/min measured",
+     "v": "swap in the 1.0 gpm switch",
+     "tag": "source"
+    }
+   ],
+   "gap": "",
+   "v21": "changed"
+  },
+  {
+   "id": "5.0050",
+   "section": "The chiller",
+   "heading": "The cooling string",
+   "say": "The chiller's alarm contact and the laser line's flow switch go in series on the Pi's water OK input, so a chiller fault, a stop or a blockage stops the laser. The booster's power relay is fed from the same loop, between the two, so a low tank or a pump fault stops the booster before it runs dry. The dump's switch goes to its own input.",
+   "visual": {
+    "type": "image",
+    "path": "desktop-lpbf/fast-track/video/every-step/ch5/assets/string-v21.png"
    },
    "facts": [
     {
      "k": "In series",
-     "v": "the head's switch, the chiller's alarm",
+     "v": "the chiller's alarm, the FS-380",
      "tag": "source"
     },
     {
-     "k": "Fault",
-     "v": "COOLING_FAULT, as now",
+     "k": "Where",
+     "v": "the laser's line, after the head's tee",
      "tag": "source"
     },
     {
-     "k": "Later",
-     "v": "the laser branch's flow switch",
+     "k": "Cable",
+     "v": "PR 506's water cable, same X3:17",
      "tag": "source"
     },
     {
-     "k": "Backstop",
-     "v": "the laser's own overheat status",
+     "k": "Booster relay",
+     "v": "Digital Loggers, 12 A; motor 5.0 A",
+     "tag": "source"
+    },
+    {
+     "k": "Dump's switch",
+     "v": "a spare input of C3's board",
      "tag": "source"
     },
     {
@@ -2516,12 +2606,14 @@
     }
    ],
    "gap": "",
+   "v21": "changed",
    "prs": [
-    500
+    500,
+    506
    ]
   },
   {
-   "id": "5.0050",
+   "id": "5.0051",
    "section": "The chiller",
    "heading": "22 °C, constant mode, above the dew point",
    "say": "Set the chiller to constant temperature at 22 degrees, inside IPG's window. Its intelligent mode tracks the room, which can take the water out of that window. At 26 degrees and 70 percent humidity the dew point is 20.1, too close.",
@@ -2563,7 +2655,7 @@
    ]
   },
   {
-   "id": "5.0051",
+   "id": "5.0052",
    "section": "Argon",
    "heading": "Argon a build, against one cylinder",
    "say": "Once-through, a build's argon goes out the exhaust. On one cylinder, the coupons and a single flat bar fit. The tall module's three vertical bars fit only with the low flow between scans, about 0.62 of a cylinder, against 1.56 without it.",
@@ -2605,7 +2697,7 @@
    ]
   },
   {
-   "id": "5.0052",
+   "id": "5.0053",
    "section": "Argon",
    "heading": "The cylinder in the booth's third spot",
    "say": "FT-1's one size 300 cylinder stands in the booth's third spot, strapped to the wall twice, at a third and two thirds of its height. The cap stays on whenever the regulator is off, and it moves only on a cylinder cart.",
@@ -2652,7 +2744,7 @@
    ]
   },
   {
-   "id": "5.0053",
+   "id": "5.0054",
    "section": "Argon",
    "heading": "The regulator and the line to the gas panel",
    "say": "The regulator is set to 30 psig and locked, with a 40 psig line relief after it. A hose runs to the gas panel, where a fixed orifice caps the flow at about 115 liters a minute in the box. Read the inlet gauge before every build.",
@@ -2700,7 +2792,7 @@
    ]
   },
   {
-   "id": "5.0054",
+   "id": "5.0055",
    "section": "Argon",
    "heading": "If the cylinder empties into the booth",
    "say": "PR 561's audit checks the worst case. One size 300 cylinder emptied into the booth takes it to about 16.2 percent oxygen, and a broken line gets it under 19.5 percent in 10-23 seconds. In the open room it would barely move.",
@@ -2736,7 +2828,7 @@
    ]
   },
   {
-   "id": "5.0055",
+   "id": "5.0056",
    "section": "Argon",
    "heading": "The room O₂ monitor: height and power",
    "say": "The room oxygen monitor goes where the argon is, at a height EHS sets. Its relay closes the argon. It runs off the cabinet's 24 volts, so locking out the cabinet turns it off. PR 505 asks EHS for a supply no lockout touches.",
@@ -2811,7 +2903,7 @@
    "min_s": 9
   },
   {
-   "id": "5.0056",
+   "id": "5.0057",
    "section": "Argon",
    "heading": "The exhaust to the building exhaust",
    "say": "Once-through, the box's exhaust passes the HEPA filter and a check valve to the building exhaust. CB 154 has exhaust close by, but it still has to be run to the machine, and where it connects isn't settled.",
@@ -2850,7 +2942,7 @@
    "gap": "Open with Facilities: where FT-1's exhaust joins the building exhaust"
   },
   {
-   "id": "5.0057",
+   "id": "5.0058",
    "section": "Signs and safety kit",
    "heading": "Outside the strip doors",
    "say": "Outside the strip doors go the notice sign and a holder for the posted procedures and the list of trained users. The lit danger sign is now the LSO's option, not in FT-1's order, and the eyewash waits until EHS asks.",
@@ -2889,7 +2981,7 @@
    "gap": "Open with the LSO: the sign's wording; a sign on CB 154's own door too?"
   },
   {
-   "id": "5.0058",
+   "id": "5.0059",
    "section": "Signs and safety kit",
    "heading": "Inside, by the doors",
    "say": "Inside: three pairs of eyewear, a Class D extinguisher unless EHS has one within 75 feet, the lockout kit, heat gloves and hot-surface labels, and the steel powder cabinet. The first-aid kit waits until EHS asks, and the bump-test kit until the oxygen monitor's first test.",
@@ -2933,13 +3025,13 @@
    "gap": "Open with EHS: a Class D extinguisher within 75 ft? Where the powder is stored"
   },
   {
-   "id": "5.0059",
+   "id": "5.0060",
    "section": "Hand-over",
    "heading": "Still open with Facilities, EHS and the LSO",
-   "say": "Still open: the receptacle, the panel's data and the chiller's circuit with Facilities; the third cylinder, the slab and the oxygen monitor with EHS; Class 1 with the LSO; and the room itself, which nobody has measured yet.",
+   "say": "Still open with Facilities: a date for the laser's circuit, its breaker and receptacle, and the chiller's new, smaller draw. With EHS: the third cylinder, the slab and the oxygen monitor. Class 1 with the LSO. Boss Laser's answer and Sterling's call on the chiller, which isn't bought. And the room itself, which nobody has measured yet.",
    "visual": {
     "type": "table",
-    "title": "The chapter's open items",
+    "title": "The chapter's open items (review §1, §5, §8)",
     "cols": [
      "Who",
      "Open"
@@ -2947,11 +3039,11 @@
     "rows": [
      [
       "Facilities",
-      "circuit A's receptacle, length, voltage under load"
+      "circuit A's date; 15 A + L6-15R, or 20 A with a written OK"
      ],
      [
       "Facilities",
-      "which circuits carry B and C; the panel's fault current"
+      "C is ≤ 10.2 A now, not 17.4; B and C's circuits; fault current"
      ],
      [
       "Facilities",
@@ -2975,15 +3067,15 @@
      ],
      [
       "Vendors",
-      "the chiller's ship date; IPG's handling and leakage data"
+      "Boss: a 110 V DH or DI? IPG's handling and leakage data"
+     ],
+     [
+      "Sterling",
+      "the chiller: the CW-6000 (about $400 over the cap) or the CW-5200"
      ],
      [
       "The design",
-      "how the opening is cut; the reel on the wall"
-     ],
-     [
-      "The budget",
-      "a lift cart (borrow); a relief on the chiller path"
+      "how the opening is cut; the reel on the wall; a lift cart"
      ]
     ],
     "tags": [
@@ -3001,18 +3093,19 @@
    },
    "facts": [],
    "gap": "",
+   "v21": "changed",
    "prs": [
     500,
     561,
     562
    ],
-   "min_s": 11
+   "min_s": 12
   },
   {
-   "id": "5.0060",
+   "id": "5.0061",
    "section": "Hand-over",
    "heading": "Ready for chapter 6: the checklist",
-   "say": "Before chapter six powers up: the bench checked, cut, leveled and anchored; the machine, laser and mast held; the circuits live and lockable; the chiller filled and set; the oxygen monitor mounted; then the cylinder.",
+   "say": "Before chapter six powers up: the bench checked, cut, leveled and anchored; the machine, laser and mast held; the circuits live and lockable; loop R filled, its relief set and the laser's flow read; the cooling string tripping on each contact; the dump's tap line ready; the oxygen monitor mounted; then the cylinder.",
    "visual": {
     "type": "list",
     "title": "Installed (this chapter)",
@@ -3021,10 +3114,7 @@
       "text": "Bench checked, opening cut, level, anchored"
      },
      {
-      "text": "Frame on B2, B3, B10; cabinet on B9; laser chocked (B4)"
-     },
-     {
-      "text": "Mast on its plate; boom tied to the wall (B5)"
+      "text": "Frame, cabinet, laser and mast held (B2–B5, B9, B10)"
      },
      {
       "text": "Circuit A: 208 V, disconnect lockable",
@@ -3032,15 +3122,22 @@
       "tag": "source"
      },
      {
-      "text": "Circuit B on its receptacles; circuit C for the chiller"
+      "text": "Circuits B and C live; C with the booster",
+      "value": "≤ 15.2 A",
+      "tag": "source"
      },
      {
-      "text": "Chiller filled, gauge at 2.5 bar, laser ≥ 4.5 L/min",
-      "value": "2.5 bar",
-      "tag": "model"
+      "text": "Loop R: relief 35 psi; inlet 1.5–3.5 bar; head 1 L/min",
+      "value": "≥ 3.5 L/min",
+      "tag": "source"
      },
      {
-      "text": "Cooling string trips on each contact"
+      "text": "Cooling string: WATER_OK drops at each contact"
+     },
+     {
+      "text": "The dump's tap line, its flow read at each step",
+      "value": "≥ 2.84 L/min",
+      "tag": "source"
      },
      {
       "text": "Box, stages and frame bonded",
@@ -3054,14 +3151,15 @@
    },
    "facts": [],
    "gap": "",
+   "v21": "changed",
    "prs": [
     500,
     562
    ],
-   "min_s": 10
+   "min_s": 11
   },
   {
-   "id": "5.0061",
+   "id": "5.0062",
    "section": "Hand-over",
    "heading": "Chapter 6 picks up from here",
    "say": "Chapter six picks up from here: first power-on, the interlock proof, the tap test on the bench, the laser's first light into the dump, and the LSO's Class 1 check.",

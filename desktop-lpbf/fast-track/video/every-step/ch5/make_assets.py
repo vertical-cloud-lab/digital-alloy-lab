@@ -7,6 +7,13 @@ position), analysis/out/fea/stability.json (each item's center of mass and mass,
 cad/ft_model.py (where the laser stands), cad/vendor/laser-optics/lo_parts.py (the laser's chassis) and
 cad/ft_cooling.py (the skid's tray). The loop schematics follow cooling/README.md section 2 and cooling/parts-loop.csv;
 the trip string follows cooling/README.md section 2.5. Writes assets/*.png.
+
+v2.1 (V21.md, the Dec 19 review): loop R, the two chillers, circuits A and C, the C13 cord, the dump on tap water,
+the flowmeter and the cooling string (V21 below). Their numbers come from build_storyboard.py, which reads them from
+the files pinned at es.BASE21, each behind a regular expression or an assert.
+
+    /tmp/venv312/bin/python make_assets.py --v21          # only the v2.1 stills
+    /tmp/venv312/bin/python make_assets.py loop_r relief  # by name
 """
 from __future__ import annotations
 
@@ -27,7 +34,12 @@ OUT = HERE / "assets"
 sys.path.insert(0, str(FT / "cad" / "vendor" / "enclosure-frame"))
 sys.path.insert(0, str(HERE.parent))
 
-import ef_fixture as EF  # noqa: E402
+try:
+    import ef_fixture as EF  # noqa: E402
+except ModuleNotFoundError:            # no cadquery here: only the v2.1 stills (make_assets.py --v21) can be drawn
+    if "--v21" not in sys.argv:
+        raise
+    EF = None
 
 BG, PANEL, FG, DIM, ACC = "#0d1117", "#161b22", "#e6edf3", "#8b949e", "#338ced"
 EST, GAP, SRC = "#d29922", "#f85149", "#3fb950"
@@ -38,11 +50,12 @@ plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": FS, "text.color"
 
 IN = 25.4
 STAB = json.loads((FT / "analysis/out/fea/stability.json").read_text())["extra"]
-LEGS = EF.bench_legs_xy()
-B = EF.BENCH
-X0, Y0 = B["x0"], B["y0"]
-X1, Y1 = X0 + B["L"], Y0 + B["D"]
-WALL = EF.WALL_Y
+if EF is not None:
+    LEGS = EF.bench_legs_xy()
+    B = EF.BENCH
+    X0, Y0 = B["x0"], B["y0"]
+    X1, Y1 = X0 + B["L"], Y0 + B["D"]
+    WALL = EF.WALL_Y
 _m = re.search(r"laser_at=\(([-\d.]+), ([-\d.]+)\)", (FT / "cad/ft_model.py").read_text())
 LX, LY = float(_m.group(1)), float(_m.group(2))
 _y = (FT / "cad/vendor/laser-optics/lo_parts.py").read_text()
@@ -1143,9 +1156,434 @@ def copies():
         OUT / "pr500-one-line.png")
 
 
-V2 = [plan_v2, floor_chart, frame_modes, drive_depth, level_checks, niosh, lift_plan, mast_modes, circuits, circuit_b,
-      volts, cord,
-      capacity, hookup, bypass, headtube, bucket, string, dew, argon, cylinder, o2dump, copies]
+# ============================================================================================ v2.1 (the Dec 19 review)
+MDL = "#58a6ff"                                        # the model tag's color (es.py)
+TAGC = {"source": SRC, "model": MDL, "estimate": EST, "gap": GAP}
+TAP = "#39c5cf"                                        # tap water, apart from the chiller's loop
+_SB = None
+
+
+def sb():
+    """The v2.1 numbers, read once by the builder from the files pinned at es.BASE21 (each behind a regex or assert)."""
+    global _SB
+    if _SB is None:
+        sys.path.insert(0, str(HERE))
+        import build_storyboard as m
+        _SB = m
+    return _SB
+
+
+def stack(ax, x, y, lines, ha="center", anchor="bottom", size=FS, gap=30):
+    """Lines of (text, color[, bold]) in reading order; anchor "bottom" puts the last line's foot at y."""
+    n = len(lines)
+    for i, ln in enumerate(lines):
+        yy = y + (n - 1 - i) * gap if anchor == "bottom" else y - i * gap
+        ax.text(x, yy, ln[0], color=ln[1], fontsize=size, ha=ha, va="bottom" if anchor == "bottom" else "top",
+                fontweight="bold" if len(ln) > 2 and ln[2] else "normal", zorder=8)
+
+
+def legend_tags(fig, x=0.015, y=0.975, size=FS):
+    xx, wpx = x, fig.get_figwidth() * 100
+    for k in ("source", "model", "estimate", "gap"):
+        t = fig.text(xx, y, f"■ {k}", color=TAGC[k], fontsize=size, va="top")
+        xx += (len(k) + 3) * 0.62 * size * 1.39 / wpx
+    return t
+
+
+def pipe(ax, pts, color=LOOP, lw=5, arrows=()):
+    xs, ys = zip(*pts)
+    ax.plot(xs, ys, color=color, lw=lw, solid_capstyle="round", zorder=3)
+    for (x, y, d) in arrows:                           # a small head pointing d: "r", "l", "u", "d"
+        s_ = 13
+        tri = {"r": [[x - s_, y - s_], [x - s_, y + s_], [x + s_, y]], "l": [[x + s_, y - s_], [x + s_, y + s_], [x - s_, y]],
+               "u": [[x - s_, y - s_], [x + s_, y - s_], [x, y + s_]], "d": [[x - s_, y + s_], [x + s_, y + s_], [x, y - s_]]}[d]
+        ax.add_patch(Polygon(tri, color=color, zorder=4))
+
+
+def box(ax, x0, x1, y0, y1, ec=FG, fc=PANEL, lw=2.5, ls="-", txt="", tc=FG, size=FS, bold=True):
+    rect(ax, x0, x1, y0, y1, fc, ec, lw=lw, ls=ls, z=5)
+    if txt:
+        ax.text((x0 + x1) / 2, (y0 + y1) / 2, txt, ha="center", va="center", color=tc, fontsize=size,
+                fontweight="bold" if bold else "normal", zorder=6)
+
+
+def valve(ax, x, y, c=FG, s_=20, vertical=False):
+    """A bow-tie valve symbol centered at (x, y)."""
+    if vertical:
+        a = [[x - s_, y + s_], [x + s_, y + s_], [x, y]]
+        b = [[x - s_, y - s_], [x + s_, y - s_], [x, y]]
+    else:
+        a = [[x - s_, y - s_], [x - s_, y + s_], [x, y]]
+        b = [[x + s_, y - s_], [x + s_, y + s_], [x, y]]
+    for t in (a, b):
+        ax.add_patch(Polygon(t, facecolor=BG, edgecolor=c, lw=2.5, zorder=6))
+
+
+def gauge(ax, x, y, ly, c=FG):
+    """A dial at (x, y) on a stem from the line at height ly."""
+    from matplotlib.patches import Circle
+    ax.plot([x, x], [ly, y], color=c, lw=2.5, zorder=4)
+    ax.add_patch(Circle((x, y), 22, facecolor=BG, edgecolor=c, lw=2.5, zorder=6))
+    ax.plot([x, x + 12], [y, y + 12], color=c, lw=2.5, zorder=7)
+
+
+def loop_r():
+    """Loop R in water order (review §5; cooling/layouts.py), full width: 1840 x 880 px."""
+    from matplotlib.patches import Circle
+    S = sb()
+    fig = plt.figure(figsize=(18.4, 8.8), dpi=100, facecolor=BG)
+    ax = fig.add_axes([0, 0, 1, 1])
+    ax.set_facecolor(BG)
+    ax.axis("off")
+    ax.set_xlim(0, 1840)
+    ax.set_ylim(0, 880)
+    legend_tags(fig, x=0.011, y=0.985)
+    fig.text(0.989, 0.985, "Water order, left to right (review §5; cooling/layouts.py)", color=DIM, fontsize=FS,
+             ha="right", va="top")
+    ys, yr = 590, 370                                  # supply and return
+    q24 = {d: qp for d, qp in zip((0.6, 0.9, 1.2, 1.5, 2.0), S.R24)}
+    p_in = [p for _, p in S.R24]
+    # the chiller
+    box(ax, 20, 250, 320, 670, ec=GAP, ls="--")
+    stack(ax, 135, 650, [("Chiller", FG, True), ("CW-6000", FG), ("or CW-5200", FG), ("not bought", GAP),
+                         ("22 °C", SRC), ("distilled water", SRC)], anchor="top", gap=50)
+    pipe(ax, [(250, ys), (1370, ys)], arrows=[(272, ys, "r"), (775, ys, "r"), (1348, ys, "r")])
+    pipe(ax, [(1370, yr), (250, yr)], arrows=[(1348, yr, "l"), (900, yr, "l"), (272, yr, "l")])
+    # strainer
+    box(ax, 300, 370, ys - 24, ys + 24, ec=FG)
+    ax.plot([306, 364], [ys - 18, ys + 18], color=FG, lw=2, zorder=7)
+    stack(ax, 335, 630, [("Y-strainer", FG), ("100 µm", SRC)])
+    # booster
+    ax.add_patch(Circle((450, ys), 42, facecolor=PANEL, edgecolor=FG, lw=2.5, zorder=6))
+    ax.add_patch(Polygon([[432, ys - 24], [432, ys + 24], [478, ys]], color=FG, zorder=7))
+    rated = S.rx(S.A36["item"], r"\((\d[\d.]* L/min at [\d.]+ bar)\)")
+    stack(ax, 450, 720, [("Procon booster", FG, True), (f"{rated}, rated", SRC)])
+    ax.plot([450, 450], [ys + 42, 714], color=DIM, lw=1.5, zorder=2)
+    # relief, teed back to the return
+    xr = 560
+    pipe(ax, [(xr, ys), (xr, yr)], lw=4)
+    valve(ax, xr, 480, c=FG, vertical=True)
+    stack(ax, xr - 30, 520, [("relief", FG, True), ("35 psi", SRC), ("(2.4 bar)", SRC)], ha="right", anchor="top")
+    # the head's branch
+    xh = 690
+    pipe(ax, [(xh, ys), (xh, yr)], lw=4, arrows=[(xh, ys - 30, "d")])
+    valve(ax, xh, 520, c=EST, vertical=True)
+    ax.add_patch(Circle((xh, 462), 16, facecolor=BG, edgecolor=EST, lw=2.5, zorder=6))
+    box(ax, xh - 50, xh + 50, yr + 14, yr + 58, ec=SRC, txt="head", size=FS - 2)
+    stack(ax, xh + 30, 548, [("needle valve", FG), ("+ spinner:", FG), ("about 1 L/min", EST)], ha="left",
+          anchor="top")
+    ax.text(xh + 60, yr + 36, f"{S.HEAD_W[0]}–{S.HEAD_W[1]} W", color=EST, fontsize=FS, va="center", zorder=8)
+    # FS-380, flowmeter
+    box(ax, 845, 955, ys - 24, ys + 24, ec=FG, txt="FS-380", size=FS - 2)
+    stack(ax, 900, 630, [("flow switch", FG), ("0.5 gpm: opens", SRC), (f"{S.FS380[2]}–{S.FS380[3]} L/min", MDL)])
+    box(ax, 1045, 1095, ys - 42, ys + 42, ec=FG)
+    ax.add_patch(Polygon([[1058, ys - 8], [1082, ys - 8], [1070, ys + 10]], color=FG, zorder=7))
+    stack(ax, 1070, 735, [("flowmeter", FG), (S.ROTA_RANGE.replace("-", "–") + " L/min", SRC),
+                          ("start: ≥ 3.5 L/min", SRC)])
+    ax.plot([1070, 1070], [ys + 42, 729], color=DIM, lw=1.5, zorder=2)
+    # inlet gauge, below the supply line; outlet gauge, below the return
+    gauge(ax, 1260, 525, ys, c=FG)
+    stack(ax, 1226, 545, [("inlet gauge", FG), ("0–60 psi", SRC), (f"{min(p_in):.1f}–{max(p_in):.1f} bar", MDL)],
+          ha="right", anchor="top")
+    gauge(ax, 1260, yr - 62, yr, c=FG)
+    stack(ax, 1226, yr - 45, [("outlet gauge", FG), ("the drop: read it", GAP)], ha="right", anchor="top")
+    # the laser
+    box(ax, 1370, 1580, 320, 670, ec=ACC)
+    stack(ax, 1475, 650, [("IPG laser", FG, True), ("alone on", FG), ("the line", FG),
+                          (f"{q24[2.0][0]}–{q24[1.2][0]} L/min", MDL), ("for its drop", MDL),
+                          ("of 1.2–2.0 bar", MDL)], anchor="top", gap=50)
+    stack(ax, 1598, 650, [("IPG's window", FG, True), (f"{S.IPG_LO}–{S.IPG_HI} bar", SRC), ("≥ 3.5 L/min", SRC),
+                          ("21–25 °C", SRC), ("", FG), ("Line blocked:", FG, True),
+                          (f"{S.DEAD[0]}–{S.DEAD[1]} bar", MDL), ("3.1 bar relief:", DIM),
+                          (f"{S.DEAD[2]}–{S.DEAD[3]}", DIM)], ha="left", anchor="top", gap=36)
+    ax.text(400, yr - 28, "return", color=DIM, fontsize=FS, ha="center", va="top")
+    # the dump, apart, on tap water
+    yd = 105
+    ax.text(20, 205, "Apart, on tap water: the beam dump, for the power checks", color=FG, fontsize=FS + 2,
+            fontweight="bold", va="center")
+    pipe(ax, [(130, yd), (1120, yd)], color=TAP, arrows=[(140, yd, "r"), (630, yd, "r"), (875, yd, "r")])
+    ax.text(118, yd, "sink\ntap", color=FG, fontsize=FS, ha="right", va="center")
+    ax.text(1132, yd, "sink's\ndrain", color=FG, fontsize=FS, ha="left", va="center")
+    for (x0, x1, nm, sub) in ((160, 380, "vacuum breaker", None),
+                              (420, 580, "regulator", [(f"{S.TAP_REG_PSI} psi ({S.TAP_REG_BAR} bar)", SRC)]),
+                              (680, 840, "L11 switch", [("about 3 L/min", EST)]),
+                              (910, 1100, "Kentek dump", [(f"≥ {S.KENTEK_LPM} L/min", SRC), (f"≤ {S.KENTEK_PSI} psi", SRC)])):
+        box(ax, x0, x1, yd - 25, yd + 25, ec=TAP, txt=nm, size=FS - 3, bold=False)
+        if sub:
+            stack(ax, (x0 + x1) / 2, yd - 36, sub, anchor="top", gap=29)
+    stack(ax, 1290, 170, [(f"line drop {S.TAP_BAR}–{S.TAP_BAR15} bar", MDL), (f"400 W: +{float(S.TAP_K):.1f} K", MDL),
+                          (f"about {S.TAP_L} L per 10 min check", MDL), ("ftctl doesn't read L11 yet", GAP)],
+          ha="left", anchor="top", gap=36)
+    save(fig, "loop-r.png")
+
+
+def circuits_v21():
+    S = sb()
+    ca, mains = PJ["circuit_a"]["current_a"], PJ["mains"]
+    lo6, hi6, both6 = float(S.CW6_A[0]), float(S.CW6_A[1]), float(S.CW6_A[4])
+    lo5, hi5, both5 = float(S.CW5[2]), float(S.CW5[3]), float(S.CW5[6])
+    mot = float(S.MOTOR_A)
+    assert abs(hi6 + mot - both6) < 0.05 and abs(hi5 + mot - both5) < 0.05, (hi6, hi5, mot, both6, both5)
+    rows = [("A: the laser, 208 V", ca["typical"], ca["max_estimate"], 15.0, "the cord: 15 A", MDL, 0),
+            ("B: FT-1, 20 A circuit", mains["held"], mains["peak"], 20.0, "", MDL, 0),
+            ("B: the cabinet's plug", mains["q1_held"], mains["q1_peak"], 15.0, "", MDL, 0),
+            ("C: CW-6000 DH, + booster", lo6, hi6, 20.0, "", SRC, mot),
+            ("C: CW-5200 DH, + booster", lo5, hi5, 20.0, "", SRC, mot)]
+    fig = cfig("Each circuit's draw against its limit", "bar: typical (or held) to most · hatched: the booster's "
+               f"{mot:g} A · red: 80 % · white: the limit")
+    ax = cax(fig, (0.33, 0.13, 0.63, 0.7))
+    for i, (nm, lo, hi, lim, limtxt, c, add) in enumerate(rows):
+        y = len(rows) - 1 - i
+        ax.barh(y, hi - lo, left=lo, height=0.5, color=c)
+        if lo >= 2:
+            ax.text(lo - 0.25, y, f"{lo:g}", ha="right", va="center", color=c, fontsize=FS)
+        else:
+            ax.text(lo + 0.2, y, f"{lo:g}", ha="left", va="center", color=BG, fontsize=FS, fontweight="bold")
+        top = hi
+        if add:
+            ax.barh(y, add, left=hi, height=0.5, color=BG, edgecolor=EST, hatch="//", lw=2)
+            top = hi + add
+        ax.text(top + 0.25, y, f"{top:g}", ha="left", va="center", color=c, fontsize=FS, fontweight="bold")
+        ax.plot([0.8 * lim] * 2, [y - 0.4, y + 0.4], color=GAP, lw=3)
+        ax.plot([lim] * 2, [y - 0.4, y + 0.4], color=FG, lw=3)
+        if limtxt:
+            ax.text(lim, y + 0.45, limtxt, color=FG, fontsize=FS - 2, ha="center", va="bottom")
+    dn_hi = float(S.DN_HI)
+    ax.plot([dn_hi] * 2, [-0.45, 1.45], color=GAP, lw=3, ls=":")
+    ax.text(dn_hi, -0.55, f"the DN's {dn_hi:g} A (ruled out)", color=GAP, fontsize=FS - 2, ha="center", va="top")
+    ax.set_yticks(range(len(rows)))
+    ax.set_yticklabels([r[0] for r in rows][::-1], fontsize=FS - 1)
+    ax.set_xlim(0, 21.5)
+    ax.set_ylim(-1.2, len(rows) - 0.3)
+    ax.set_xlabel("amps", fontsize=FS, color=FG)
+    foot(fig, "A, B: PR 500 power.json (model). C: TEYU's 110 V ranges (source); review §5 and §8.")
+    save(fig, "circuits-v21.png")
+
+
+def cord_v21():
+    S = sb()
+    fig, ax = canvas()
+    ax.set_xlim(0, 1300)
+    ax.set_ylim(0, 880)
+    cells = [("Panel 1PA, 208Y/120 V", "two legs: 208 V; each 120 V to ground", FG),
+             (f"Two-pole breaker: {S.CORD_A} A asked (or 20 A)", f"the label reads 10 A; IPG allows up to 20 A", EST),
+             ("Lockable two-pole disconnect, near the machine", "the laser's lockout point: S26 padlock and hasp", SRC),
+             ("Receptacle: L6-15R asked", "or an L6-20R, with the electrician's written OK", EST),
+             (f"C13 cord: {S.CORD_A} A, 250 V, {S.CORD_AWG} AWG, 6 ft (${S.CORD['price_each_usd']})",
+              "a C13 is rated 15 A at most; buy it when the receptacle is named", SRC),
+             ("The laser's C14 inlet: L, N, PE", "on 208 V, L and N are both live", GAP)]
+    y = 790
+    for i, (a_, b_, c) in enumerate(cells):
+        ax.add_patch(Rectangle((60, y - 95), 1180, 100, facecolor=PANEL, edgecolor=c, lw=2.5))
+        ax.text(90, y - 25, a_, color=c, fontsize=FS + 2, va="center", fontweight="bold")
+        ax.text(90, y - 70, b_, color=DIM, fontsize=FS, va="center")
+        if i < len(cells) - 1:
+            ax.annotate("", xy=(650, y - 120), xytext=(650, y - 95), arrowprops=dict(arrowstyle="-|>", color=FG, lw=2))
+        y -= 125
+    ax.text(60, 25, "Off at the disconnect, never at the laser's own switch alone (PR 500; review §8)",
+            color=GAP, fontsize=FS, va="bottom")
+    save(fig, "cord-v21.png")
+
+
+def chiller_pick():
+    S = sb()
+    lo, hi = (float(v) for v in S.LOAD_TYP.split("–"))
+    up = float(S.LOAD_HI)
+    c6, c6b, c5 = float(S.CW6_KW), float(S.CW6_W.replace(",", "")) / 1000, float(S.CW5[1])
+    fig = cfig("Both candidates against FT-1's heat", "Rated cooling (TEYU; Boss) against the heat into the water "
+               "(review §5)")
+    ax = cax(fig, (0.22, 0.16, 0.72, 0.62))
+    rows = [("CW-6000", c6, f"{c6:g} kW (TEYU); {c6b:g} kW (Boss)"), ("CW-5200", c5, f"{c5:g} kW (TEYU)")]
+    for i, (nm, v, t) in enumerate(rows):
+        y = len(rows) - 1 - i
+        ax.barh(y, v, height=0.45, color=SRC)
+        ax.text(v + 0.06, y, t, va="center", color=SRC, fontsize=FS,
+                bbox=dict(facecolor=BG, edgecolor="none", pad=2))
+    ax.axvspan(lo, hi, color=EST, alpha=0.18)
+    ax.axvline(up, color=EST, lw=3, ls="--")
+    ax.text(lo - 0.06, 1.62, f"typical build\n{S.LOAD_TYP} kW", color=EST, ha="right", va="bottom", fontsize=FS)
+    ax.text(up + 0.06, 1.62, f"upper bound\n{up:g} kW", color=EST, ha="left", va="bottom", fontsize=FS)
+    ax.set_yticks(range(len(rows)))
+    ax.set_yticklabels([r[0] for r in rows][::-1], fontsize=FS)
+    ax.set_ylim(-0.5, 2.25)
+    ax.set_xlim(0, 5.9)
+    ax.set_xlabel("kW", fontsize=FS, color=FG)
+    foot(fig, f"CW-5200: log S2's first {S.LOG_MIN} min at {S.LOG_W} W; over {S.LOG_C} °C, order the CW-6000.",
+         color=SRC)
+    save(fig, "chiller-pick.png")
+
+
+def relief():
+    S = sb()
+    drops = [0.6, 0.9, 1.2, 1.5, 2.0]
+    fig = cfig("Why the relief is set to 35 psi", "Loop R (cooling/layouts.py; model): the laser's own drop isn't "
+               "published")
+    for k, (r_, lab, unit) in enumerate(((0, "flow through the laser (L/min)", "L/min"),
+                                         (1, "pressure at its inlet (bar)", "bar"))):
+        ax = cax(fig, (0.08 + 0.48 * k, 0.14, 0.38, 0.66))
+        ax.plot(drops, [q[r_] for q in S.R24], "o-", color=MDL, lw=3.5, ms=10, label="relief 2.4 bar (35 psi)")
+        ax.plot(drops, [q[r_] for q in S.R31], "o--", color=DIM, lw=3, ms=8, label="relief 3.1 bar (v2's 45 psi)")
+        ax.axvspan(1.2, 2.0, color=FG, alpha=0.06)
+        ax.text(1.6, 2.6 if r_ == 0 else 1.25, "drops 1.2–2.0", color=DIM, fontsize=FS - 4, ha="center", va="bottom")
+        if r_ == 0:
+            ax.axhline(3.5, color=SRC, lw=2.5)
+            ax.text(0.55, 3.38, "IPG: ≥ 3.5 L/min", color=SRC, fontsize=FS, va="top")
+            for d, (q, p) in zip(drops, S.R24):
+                if d in (1.2, 2.0):
+                    ax.text(d, q + 0.25, f"{q:g}", color=MDL, fontsize=FS, ha="center", fontweight="bold")
+            ax.set_ylim(2.5, 7.6)
+            ax.legend(loc="upper right", fontsize=FS - 4, facecolor=PANEL, edgecolor=GRID, labelcolor=FG)
+        else:
+            ax.axhspan(float(S.IPG_LO), float(S.IPG_HI), color=SRC, alpha=0.12)
+            ax.axhline(float(S.IPG_HI), color=SRC, lw=2.5)
+            ax.text(0.55, float(S.IPG_HI) + 0.05, f"IPG: {S.IPG_LO}–{S.IPG_HI} bar", color=SRC, fontsize=FS,
+                    va="bottom")
+            ax.axvline(2.18, color=DIM, lw=1.5)
+            ax.text(2.48, 1.3, "line\nblocked", color=FG, fontsize=FS - 4, ha="center", va="bottom")
+            for x_, (a_, b_), c in ((2.35, S.DEAD[:2], MDL), (2.6, S.DEAD[2:], GAP)):
+                ax.plot([x_, x_], [float(a_), float(b_)], color=c, lw=9, solid_capstyle="butt")
+            ax.text(2.35, float(S.DEAD[0]) - 0.08, f"blocked:\n{S.DEAD[0]}–\n{S.DEAD[1]}", color=MDL, fontsize=FS - 4,
+                    ha="center", va="top")
+            ax.text(2.6, float(S.DEAD[3]) + 0.06, f"{S.DEAD[2]}–{S.DEAD[3]}", color=GAP, fontsize=FS - 4,
+                    ha="center", va="bottom")
+            ax.set_ylim(1.2, 4.3)
+            ax.set_xlim(0.45, 2.8)
+        ax.set_xlabel("the laser's own drop (bar)", fontsize=FS - 2, color=FG)
+        ax.set_title(lab, color=FG, fontsize=FS, loc="left")
+    save(fig, "relief.png")
+
+
+def headflow():
+    S = sb()
+    w_lo, w_hi = float(S.HEAD_W[0]), float(S.HEAD_W[1])
+    q = np.linspace(0.3, 6.0, 200)
+    rise = (lambda w, qq: w / (1000.0 * 4186.0 * qq / 60000.0))
+    assert f"{rise(w_lo, 1.0):.1f}" == S.HEAD_W[2] and f"{rise(w_hi, 1.0):.1f}" == S.HEAD_W[3]
+    fig = cfig("The head's branch: about 1 L/min is enough", "The water's rise through the scan head, "
+               "ΔT = P / (ρ c Q) (model)")
+    ax = cax(fig, (0.1, 0.13, 0.85, 0.68))
+    for w, ls in ((w_hi, "-"), (w_lo, "--")):
+        ax.plot(q, rise(w, q), ls, color=MDL, lw=3.5)
+        ax.text(2.6, rise(w, 2.6) + 0.12, f"{w:g} W (estimate)", color=EST, fontsize=FS, ha="left", va="bottom")
+    ax.axvline(1.0, color=EST, lw=2.5)
+    for w in (w_lo, w_hi):
+        ax.plot(1.0, rise(w, 1.0), "o", color=MDL, ms=13)
+        ax.text(1.1, rise(w, 1.0), f"+{rise(w, 1.0):.1f} K", color=MDL, fontsize=FS, va="center", fontweight="bold")
+    ax.text(1.05, 6.4, "needle valve:\nabout 1 L/min", color=EST, fontsize=FS, va="top")
+    ax.axvline(float(S.SL_Q), color=SRC, lw=2.5, ls=":")
+    ax.text(float(S.SL_Q) - 0.08, 6.4, f"SCANLAB's sheet:\n< {S.SL_DP} bar at {S.SL_Q} L/min", color=SRC, fontsize=FS,
+            va="top", ha="right")
+    ax.set_xlim(0, 6.2)
+    ax.set_ylim(0, 6.6)
+    ax.set_xlabel("flow through the head (L/min)", fontsize=FS, color=FG)
+    ax.set_ylabel("water's rise (K)", fontsize=FS, color=FG)
+    foot(fig, f"Its push-ins (6 or 8 mm): measure when the head lands, {S.HEAD_IN}.", color=GAP)
+    save(fig, "headflow.png")
+
+
+def dump_tap():
+    S = sb()
+    low = S.rr(r"\(([\d.]+) L/min up to 200 W\)")[0]
+    fig, ax = canvas()
+    ax.set_xlim(0, 1300)
+    ax.set_ylim(0, 880)
+    cells = [("CB 154's sink tap: a hose-bibb vacuum breaker", [("keeps the dump's water out of the supply", DIM)], TAP),
+             (f"Regulator with a gauge: {S.TAP_REG_PSI} psi ({S.TAP_REG_BAR} bar)",
+              [(f"under the dump's {S.KENTEK_PSI} psi ({S.KENTEK_BAR} bar) maximum", SRC)], SRC),
+             ("A ball valve; 2 × 3 m of 3/8 in. vinyl hose",
+              [(f"the line drops {S.TAP_BAR}–{S.TAP_BAR15} bar at {S.KENTEK_LPM} L/min", MDL)], TAP),
+             ("L11's flow switch, set to about 3 L/min",
+              [("a spare input of C3's board; ftctl doesn't read it yet", GAP)], EST),
+             (f"Kentek beam dump: ≥ {S.KENTEK_LPM} L/min above 200 W", [(f"{low} L/min up to 200 W", SRC)], SRC),
+             ("To the sink's drain",
+              [(f"400 W warms it {float(S.TAP_K):.1f} K; about {S.TAP_L} L per 10 min check", MDL)], TAP)]
+    y = 815
+    for i, (a_, sub, c) in enumerate(cells):
+        ax.add_patch(Rectangle((60, y - 95), 1180, 100, facecolor=PANEL, edgecolor=c, lw=2.5))
+        ax.text(90, y - 25, a_, color=FG, fontsize=FS + 2, va="center", fontweight="bold")
+        ax.text(90, y - 70, sub[0][0], color=sub[0][1], fontsize=FS, va="center")
+        if i < len(cells) - 1:
+            ax.annotate("", xy=(650, y - 120), xytext=(650, y - 95), arrowprops=dict(arrowstyle="-|>", color=TAP, lw=2))
+        y -= 125
+    ax.text(60, 22, f"A blocked drain puts at most {S.TAP_REG_PSI} psi on the dump (review §5; layouts.md)", color=DIM,
+            fontsize=FS, va="bottom")
+    save(fig, "dump-tap.png")
+
+
+def flow_marks():
+    S = sb()
+    fo, fc_ = (float(S.FS380[2]), float(S.FS380[3])), (float(S.FS380[0]), float(S.FS380[1]))
+    g1 = (float(S.GPM1[0]), float(S.GPM1[1]))
+    qs = [q for q, _ in S.R24]
+    rlo, rhi = (float(v) for v in S.ROTA_RANGE.split("-"))
+    fig = cfig("What each flow device can see", "Flow through the laser's line (review §5; Jan 4 list A40, flowmeter)")
+    ax = cax(fig, (0.36, 0.13, 0.6, 0.7))
+    q12, q20 = S.R24[2][0], S.R24[4][0]
+    rows = [("FS-380 0.5 gpm: opens", fo, f"{S.FS380[2]}–{S.FS380[3]}", MDL),
+            ("FS-380 0.5 gpm: closes", fc_, f"{S.FS380[0]}–{S.FS380[1]}", MDL),
+            ("a 1.0 gpm switch: closes", g1, f"{S.GPM1[0]}–{S.GPM1[1]}", MDL),
+            ("the laser on loop R", (q20, q12), f"{q20}–{q12} (drops 1.2–2.0)", MDL),
+            ("the flowmeter reads", (rlo, rhi), S.ROTA_RANGE.replace("-", "–"), SRC)]
+    for i, (nm, (a_, b_), t, c) in enumerate(rows):
+        y = len(rows) - 1 - i
+        ax.barh(y, b_ - a_, left=a_, height=0.5, color=c, alpha=0.9)
+        ax.text(b_ + 0.15 if i != 3 else max(qs) + 0.15, y, t, color=c, fontsize=FS, va="center", fontweight="bold")
+    ax.barh(1, max(qs) - q12, left=q12, height=0.5, color=MDL, alpha=0.3)
+    ax.text(max(qs) + 0.15, 0.6, f"up to {max(qs)} at a 0.6 bar drop", color=MDL, fontsize=FS - 4, ha="left",
+            va="center")
+    ax.axvline(3.5, color=SRC, lw=3)
+    ax.text(3.45, len(rows) - 0.35, "start checklist and IPG: ≥ 3.5", color=SRC, fontsize=FS - 2, ha="right",
+            va="bottom")
+    ax.set_yticks(range(len(rows)))
+    ax.set_yticklabels([r[0] for r in rows][::-1], fontsize=FS - 1)
+    ax.set_xlim(0, 15.5)
+    ax.set_ylim(-0.6, len(rows) - 0.1)
+    ax.set_xlabel("L/min", fontsize=FS, color=FG)
+    foot(fig, "The switch catches a stop or a blockage; only the flowmeter shows 1.8 to 3.5 L/min.")
+    save(fig, "flow-marks.png")
+
+
+def string_v21():
+    S = sb()
+    fig, ax = canvas()
+    ax.set_xlim(0, 1300)
+    ax.set_ylim(0, 880)
+    ax.text(40, 840, "The cooling string, in series (review §5; Jan 4 list A40 and the booster's relay)", color=DIM,
+            fontsize=FS, va="top")
+    yl = 640
+    ax.plot([40, 1260], [yl, yl], color=FG, lw=3, zorder=2)
+    ax.text(40, yl + 50, "24 V", color=FG, fontsize=FS)
+    items = [(110, "chiller alarm", "closed when it runs,\nno alarm", SRC), (680, "FS-380, 0.5 gpm", "the laser's line,\n"
+             "after the head's tee", SRC)]
+    for x, nm, sub, c in items:
+        ax.add_patch(Rectangle((x, yl - 55), 330, 110, facecolor=PANEL, edgecolor=c, lw=3, zorder=4))
+        ax.text(x + 165, yl + 12, nm, ha="center", va="center", fontsize=FS + 2, fontweight="bold", color=c, zorder=5)
+        ax.text(x + 165, yl - 70, sub, ha="center", va="top", fontsize=FS - 2, color=DIM)
+    ax.text(1260, yl + 50, "Pi WATER_OK\n(X3:17, PR 506)", color=FG, fontsize=FS, ha="right")
+    xn = 580
+    ax.plot([xn], [yl], "o", color=FG, ms=12, zorder=6)
+    ax.plot([xn, xn], [yl, 380], color=FG, lw=3, zorder=2)
+    ax.add_patch(Rectangle((xn - 230, 270), 460, 110, facecolor=PANEL, edgecolor=EST, lw=3, zorder=4))
+    ax.text(xn, 345, "Digital Loggers relay", ha="center", va="center", fontsize=FS + 2, fontweight="bold", color=FG,
+            zorder=5)
+    ax.text(xn, 300, f"{S.RELAY_A} A; the booster's motor, {S.MOTOR_A} A", ha="center", va="center", fontsize=FS - 2,
+            color=SRC, zorder=5)
+    ax.text(40, 210, "Any open contact: COOLING_FAULT, and the laser stops.", color=FG, fontsize=FS)
+    ax.text(40, 160, "A low tank or a pump fault also stops the booster before it runs dry.", color=FG, fontsize=FS)
+    ax.text(40, 110, "Check: stop the chiller, or unplug the booster: WATER_OK drops.", color=SRC, fontsize=FS)
+    ax.text(40, 50, "Apart: L11 on the dump's tap line, a spare input of C3's board (ftctl: not yet).", color=GAP,
+            fontsize=FS)
+    save(fig, "string-v21.png")
+
+
+V21 = [loop_r, circuits_v21, cord_v21, chiller_pick, relief, headflow, dump_tap, flow_marks, string_v21]
+
+
+V2 = [plan_v2, floor_chart, frame_modes, drive_depth, level_checks, niosh, lift_plan, mast_modes, circuit_b, volts,
+      dew, argon, cylinder, o2dump, copies]
+# v2's circuits, cord, capacity, hookup, bypass, headtube, bucket and string stills were replaced in v2.1 (V21 above:
+# circuits_v21, cord_v21, chiller_pick, loop_r, relief, headflow, flow_marks, string_v21); their functions stay for the
+# record, and their PNGs are no longer committed.
 
 
 def main():
@@ -1157,9 +1595,10 @@ def main():
         plan_laser()
         clip_b7()
         return                         # v1's loop drawings (loop, trip, plan_overview) are no longer shown or committed
-    for f in V2:
-        if not only or f.__name__ in only:
-            f()
+    with es.heavy_slot("ch5 stills"):
+        for f in (V21 if "--v21" in only else V2 + V21):
+            if not only or f.__name__ in only or "--v21" in only:
+                f()
 
 
 if __name__ == "__main__":
