@@ -4,7 +4,8 @@
 Shows one or two Raspberry Pi cameras on the unit's own display: side by side on a landscape panel, stacked on a
 portrait one, each with its camera's whole field of view. Nothing is recorded, saved or sent anywhere.
 
-On the Pi, from the desktop or over SSH (install.sh's systemd user service runs it at every boot):
+On the Pi, from the desktop or over SSH (kiosk.sh's system service runs it at every boot without the desktop;
+install.sh's older user service runs it inside the desktop):
     python3 viewer.py                           # every camera found (up to two), in camera-number order
     python3 viewer.py --cameras imx477 imx708   # pick by sensor model, in left-to-right order
     python3 viewer.py --rotate 90               # a panel mounted in portrait (Touch Display 2, Waveshare 2.8 in)
@@ -40,6 +41,8 @@ def parse_args(argv=None):
     p.add_argument("--no-labels", action="store_true", help="no captions")
     p.add_argument("--size", help="window size WxH instead of full screen (for testing)")
     p.add_argument("--fake", type=int, metavar="N", help="N synthetic cameras instead of real ones (testing)")
+    p.add_argument("--image", metavar="PNG",
+                   help="show this picture instead of the cameras, 1:1 if it is the screen's size (a test card)")
     p.add_argument("--screenshot", metavar="PNG", help="save the window after --run-s seconds and quit (testing)")
     p.add_argument("--run-s", type=float, default=2.0, help="seconds before --screenshot")
     p.add_argument("--wait-display-s", type=float, default=120.0,
@@ -247,8 +250,14 @@ def main(argv=None):
         sw, sh = geo.width(), geo.height()
     lw, lh = (sh, sw) if args.rotate in (90, 270) else (sw, sh)  # the canvas before rotating onto the screen
 
-    sources, labels = [], args.labels or []
-    if args.fake:
+    print(f"screen {sw}x{sh} through Qt's {app.platformName()} platform", flush=True)
+    sources, labels, still = [], args.labels or [], None
+    if args.image:
+        still = QtGui.QImage(args.image)
+        if still.isNull():
+            print(f"can't read {args.image}", flush=True)
+            return 1
+    elif args.fake:
         boxes = tiles(lw, lh, args.fake)
         for n in range(args.fake):
             sources.append(FakeSource(n, boxes[n][2:], args.fps, labels[n] if n < len(labels) else None))
@@ -280,6 +289,14 @@ def main(argv=None):
         def paintEvent(self, event):
             p = QtGui.QPainter(self)
             p.fillRect(self.rect(), Qt.GlobalColor.black)
+            if still is not None:  # the whole widget, not rotated: a test card checks the panel itself
+                if still.width() == self.width() and still.height() == self.height():
+                    p.drawImage(0, 0, still)
+                else:
+                    dw, dh = fit(still.width() / still.height(), self.width(), self.height())
+                    p.drawImage(QtCore.QRectF((self.width() - dw) / 2, (self.height() - dh) / 2, dw, dh), still)
+                p.end()
+                return
             p.setRenderHint(QtGui.QPainter.RenderHint.SmoothPixmapTransform)
             cw, ch = (self.height(), self.width()) if args.rotate in (90, 270) else (self.width(), self.height())
             if args.rotate:  # turn the canvas (lw x lh) clockwise onto the widget
