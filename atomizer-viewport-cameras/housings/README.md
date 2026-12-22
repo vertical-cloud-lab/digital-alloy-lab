@@ -131,8 +131,10 @@ Inside, side by side in the spigot:
     software (picamera2's `Transform(hflip=1, vflip=1)`, which costs nothing).
 - **The tilt it needs** (`renders/front_views.json`), aiming at where the stream lands in the model: **−7.5°** in the
   8 October set-up (how the lab runs the stack now; the casing is drawn at this angle), **+14°** in the training
-  set-up and **+18.5°** in the 6 October one. The range, −15° to +25°, leaves room either way, including for the 41°
-  port slope reading: had it been 49°, every angle would move about 8° down.
+  set-up and **+18.5°** in the 6 October one. The range, −15° to +25°, leaves room either way. If the port's 41° was
+  read off the ring's face and its axis really rises 49°, the camera looks further down into the chamber and each
+  angle is about 6° higher (−1.5°, +19.5° and +24°), still inside the range. On 5 November, on the October model
+  (port at 21.6°), the estimate was 24° down to 5° up; Gage's 41° is what moved it.
 - **Focusing the HQ:** its lens sits 7 mm inside the spigot's open end. Lift the unit off the ring, turn the lens with a
   fingertip through the spigot, put the unit back and look at the screen; or focus it on the bench first, at the
   distance it will work at (lens to landing spot: 231 mm in the 8 October set-up, 158 to 165 mm in the others). Each
@@ -281,8 +283,8 @@ center 1056.4 high, was 1060). The lid window's height off the floor is still th
   for the cradle, and four M2 × 6 self-tapping screws for the Wide.
 - **The HQ's version:** this casing is for the M12 HQ Camera (smooth round mount). If yours is the C/CS one (knurled
   ring), it doesn't fit; see [The HQ Camera in the front casing](#the-hq-camera-in-the-front-casing).
-- **The 41° reading** no longer changes a printed part. It changes the tilt each set-up needs, by up to 8°, and the
-  range covers that.
+- **The 41° reading** no longer changes a printed part. It changes the tilt each set-up needs: at 49° each is about
+  6° higher, and the range covers that, with 1° to spare in the 6 October set-up.
 - **The Neoteck base's size** is not on its listing; the dock assumes 50 × 60 mm (`T_BASE`). Measure the base before
   printing the dock. The arm's lengths are the listing's, read as joint to joint.
 - **Unmeasured:** how far the door window's nut stands off the door (the skirt is 12 mm deep, so the nut must stand

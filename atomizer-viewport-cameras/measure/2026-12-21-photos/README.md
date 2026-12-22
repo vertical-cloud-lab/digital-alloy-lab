@@ -62,7 +62,8 @@ metadata. Codes are from the figure below and the old guide.
 
 - **The front port's 41°** is read as its axis rising 41° from level (its face leaning back 41° from upright). If it
   was read with the level lying flat on the ring's face, the axis rises 49° instead. Since 22 December the front
-  camera is square to the glass, so this changes no printed part, only where the plate sits in the camera's picture.
+  unit's Camera Module 3 Wide is square to the glass and its HQ Camera tilts, so this changes no printed part, only
+  where the plate sits in the pictures and the tilt the HQ needs (about 6° higher at 49°).
   It is `PORT_TILT` in [`../../housings/viz3d/model.py`](../../housings/viz3d/model.py).
 - **IMG_0827's 45.9 mm** is read as the switch pod's depth. If it is the ring's depth at a facet, the pod's depth is
   still unmeasured; no housing touches the pod.
