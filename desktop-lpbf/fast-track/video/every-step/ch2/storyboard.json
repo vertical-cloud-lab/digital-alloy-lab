@@ -52,7 +52,7 @@
     },
     {
      "k": "Source",
-     "v": "bought.csv, shop/out/jan4.csv (PR 294 at ef2f433)",
+     "v": "bought.csv, jan4.csv (PR 294)",
      "tag": "source"
     },
     {
@@ -127,7 +127,7 @@
     },
     {
      "k": "Details",
-     "v": "CHANGES.md, CHANGES-V21.md in this folder",
+     "v": "CHANGES-V21.md in this folder (v2 to v2.1)",
      "tag": "source"
     }
    ],
@@ -795,40 +795,30 @@
    "id": "2.0017",
    "section": "Dec 17 - Jan 5",
    "heading": "Bench work: planned Dec 23 and 30, now January",
-   "say": "The break plan had two bench days to finish what the vendors send: December 23 for the SendCutSend brackets and gussets and the first laser-cut plates, and December 30 for the rest. Those pieces weren't bought before the break. They are on the January 4 list and land about January 8 to 13 in the review's middle case, so the bench work moves into January, beside the Haas sessions. It isn't re-planned yet.",
+   "say": "The break plan had two bench days to finish what the vendors send: December 23 for the SendCutSend brackets and gussets and the first laser-cut plates, and December 30 for the rest. Those pieces weren't bought before the break. All but one are on the January 4 list, and they land about January 8 to 13 in the review's middle case, so the bench work moves into January, beside the Haas sessions. It isn't re-planned yet.",
    "visual": {
-    "type": "table",
-    "title": "Bench sessions in PR 545's plan, and when the pieces land now",
-    "cols": [
-     "Day, who (PR 545)",
-     "Pieces",
-     "Hours",
-     "Land now"
-    ],
+    "type": "list",
+    "title": "PR 545's bench sessions, and when the pieces land now",
     "rows": [
-     [
-      "Wed Dec 23, Josh",
-      "MK-01 MK-09a MK-09c MK-09d MK-09f MK-09g MK-02c MK-02e MK-12 MK-15a",
-      "6.9",
-      "Jan 8-13"
-     ],
-     [
-      "Wed Dec 30, Audrey",
-      "MK-16 MK-15b",
-      "2.5",
-      "Jan 13"
-     ],
-     [
-      "Wed Dec 30, Josh",
-      "MK-09e MK-18b MK-22a MK-02d MK-11a MK-11b MK-16",
-      "7.0",
-      "Jan 13"
-     ]
-    ],
-    "tags": [
-     "model",
-     "model",
-     "model"
+     {
+      "text": "Wed Dec 23, Josh, 6.9 h: MK-01 MK-09a MK-09c MK-09d MK-09f MK-09g MK-02c MK-02e MK-12 MK-15a",
+      "value": "land Jan 8-13",
+      "tag": "model"
+     },
+     {
+      "text": "Wed Dec 30, Audrey, 2.5 h: MK-16 MK-15b",
+      "value": "land Jan 13",
+      "tag": "model"
+     },
+     {
+      "text": "Wed Dec 30, Josh, 7.0 h: MK-09e MK-18b MK-22a MK-02d MK-11a MK-11b MK-16",
+      "value": "land Jan 13",
+      "tag": "model"
+     },
+     {
+      "text": "MK-22a, in the Dec 30 session: not on the Jan 4 list",
+      "tag": "gap"
+     }
     ]
    },
    "facts": [
@@ -1137,13 +1127,13 @@
     "rows": [
      [
       "MK-02a",
-      "Window ring Ø120, Ø100.5 seat (box)",
+      "Window ring Ø120, Ø100.5 seat",
       "$195.81",
       "±.0005″"
      ],
      [
       "MK-02b",
-      "Window retaining flange Ø120 (box; Ø88",
+      "Window retaining flange Ø120",
       "$194.57",
       "±.001″"
      ],
@@ -1155,7 +1145,7 @@
      ],
      [
       "MK-05",
-      "Substrate discs (10)",
+      "Substrate discs",
       "$268.17",
       "±.0005″"
      ],
@@ -1470,7 +1460,7 @@
      "tag": "source"
     }
    ],
-   "gap": "Gap: no blast cabinet for the discs' bead-blasted top (the 50 W first shot)",
+   "gap": "Missing: a blast cabinet for the discs' bead-blasted top (the 50 W first shot)",
    "v21": "changed",
    "prs": [
     562
@@ -1480,7 +1470,7 @@
    "id": "2.0030",
    "section": "Bought CNC pieces",
    "heading": "MK-07, the rod gland plate: left out",
-   "say": "The rod gland plate was left off the December 18 order. Pull request 562 cuts a 57 millimeter port through the deck and the box floor, and MK-07 as drawn can't seal it: its face O-ring, 44.2 millimeters inside, would sit inside the hole. Port plate S replaces it: drawn on pull request 562 by December 28, then made in 117 E B.",
+   "say": "The rod gland plate was left off the December 18 order. Pull request 562 cuts a 57 millimeter port through the deck and the box floor, and MK-07 as drawn can't seal it: its face O-ring, 44.2 millimeters inside, would sit inside the hole. Port plate S replaces it. The review wants it drawn on pull request 562 by December 28, then made in 117 E B.",
    "visual": {
     "type": "image",
     "path": "desktop-lpbf/fast-track/video/every-step/ch2/assets/drw-MK-07.png",
@@ -2441,7 +2431,7 @@
    "facts": [
     {
      "k": "Drawn by",
-     "v": "Dec 28, a run on PR 562",
+     "v": "Dec 28, a run on PR 562 (review §4)",
      "tag": "source"
     },
     {
@@ -2699,7 +2689,7 @@
    "id": "2.0060",
    "section": "Screw drive and modules",
    "heading": "Port plates S and T",
-   "say": "Each module type seals the port from below. Port plate S is the old gland plate redrawn as a 100 millimeter flange with a face O-ring, and a boss that fills the port so the shallow module's overflow cup keeps its floor. Port plate T is a 6061 ring, 100 by 20, with two radial O-rings on the tall tube, its bore relieved to 54 between them to keep the ring cool. Port plate S has an owner now: a run on pull request 562 draws it by December 28, and 117 E B makes it January 6 to 8.",
+   "say": "Each module type seals the port from below. Port plate S is the old gland plate redrawn as a 100 millimeter flange with a face O-ring, and a boss that fills the port so the shallow module's overflow cup keeps its floor. Port plate T is a 6061 ring, 100 by 20, with two radial O-rings on the tall tube, its bore relieved to 54 between them to keep the ring cool. Port plate S still needs an owner: the review proposes a run on pull request 562 to draw it by December 28, and 117 E B to make it January 6 to 8.",
    "visual": {
     "type": "table",
     "title": "Port plates (PR 562, build-modules/README.md)",
@@ -3200,7 +3190,7 @@
    "id": "2.0068",
    "section": "Screw drive and modules",
    "heading": "Not drawn yet in PR 562",
-   "say": "Pull request 562's CAD checks fit; it isn't a set of shop drawings. Before the shop can cut the new parts, these need drawings, and the drive's stock list needs re-cutting from them. Port plate S has an owner and a date now, and the review found that pull request 484 uses the same piece numbers as the tall module.",
+   "say": "Pull request 562's CAD checks fit; it isn't a set of shop drawings. Before the shop can cut the new parts, these need drawings, and the drive's stock list needs re-cutting from them. Port plate S has a date, December 28, but no owner yet, and the review found that pull request 484 uses the same piece numbers as the tall module.",
    "visual": {
     "type": "list",
     "title": "Drawings still to make (PR 562, 'Not done yet')",
@@ -3210,7 +3200,7 @@
       "tag": "gap"
      },
      {
-      "text": "Port plate S: a run on PR 562",
+      "text": "Port plate S: a run on PR 562, as the review proposes",
       "value": "by Dec 28",
       "tag": "gap"
      },
@@ -3248,7 +3238,7 @@
     },
     {
      "k": "Who",
-     "v": "port plate S: a run on PR 562; the rest not assigned",
+     "v": "none named; the review proposes a run on PR 562 for port plate S",
      "tag": "gap"
     }
    ],
@@ -3838,7 +3828,7 @@
    "id": "2.0083",
    "section": "Flat parts",
    "heading": "MK-22a: the coaxial branch plate",
-   "say": "The coaxial branch plate carries an S M 1 bore and a 30 millimeter cage on the mirror block's back face. The order list approves it now; the full bill of materials marks it later.",
+   "say": "The coaxial branch plate carries an S M 1 bore and a 30 millimeter cage on the mirror block's back face. The order list approved it on December 17, and the full bill of materials marks it later. It isn't on the January 4 list.",
    "visual": {
     "type": "image",
     "path": "desktop-lpbf/fast-track/video/every-step/ch2/assets/flat-MK-22a.png"
@@ -3865,7 +3855,7 @@
      "tag": "source"
     }
    ],
-   "gap": "Conflict: approved Dec 17 in order-now.md, 'later' in bom-full",
+   "gap": "Not on the Jan 4 list: MK-22a, approved Dec 17 in order-now.md, 'later' in bom-full",
    "v21": "changed",
    "prs": [
     562
@@ -4316,7 +4306,7 @@
    "id": "2.0095",
    "section": "Boards and enclosure",
    "heading": "Bring-up on the bench, and the Jan 12 gate",
-   "say": "The boards land about January 4 to 7, and there is no written bring-up plan yet, only scattered checks: ringing on the isolated 3.3 volt rail under a load step, the zero to ten volt full scale calibrated in firmware, and a bench test with the guide beam only and a scope on every test point. On January 12 the board meets its bench gate, with no R T C 4 to copy: its frames decode cleanly with sigrok's decoder on a logic analyzer, a command of plus or minus 1,000 moves the spot about 2.7 millimeters, it reads the head's status bits, it traces the calibration grid, and it drops the gate on all three watchdog tests.",
+   "say": "The boards land about January 4 to 7, and there is no written bring-up plan yet, only scattered checks: ringing on the isolated 3.3 volt rail under a load step, the zero to ten volt full scale calibrated in firmware, and a bench test with the guide beam only and a scope on every test point. On January 12 the board meets its bench gate, with no R T C 4 to copy: its frames decode cleanly with sigrok's decoder on a logic analyzer, a command of plus or minus 1,000 moves the spot about 2.7 millimeters, it reads the head's status bits, it traces the calibration grid, and it drops the gate on all three watchdog tests. If it misses, a used R T C 4 card is the fallback, about $340 to $400 and about a week to find and ship.",
    "visual": {
     "type": "image",
     "path": "desktop-lpbf/fast-track/control/scan-controller/kicad/renders/block-laser.png",
@@ -4344,13 +4334,21 @@
      "tag": "source"
     },
     {
+     "k": "If it misses",
+     "v": "a used RTC4, $340-400, about a week",
+     "tag": "source"
+    },
+    {
      "k": "Bring-up plan",
      "v": "not written",
      "tag": "gap"
     }
    ],
    "gap": "No written bring-up plan for the scan controller board",
-   "v21": "changed"
+   "v21": "changed",
+   "prs": [
+    556
+   ]
   },
   {
    "id": "2.0096",
@@ -4604,7 +4602,7 @@
       "tag": "gap"
      },
      {
-      "text": "Port plate S: not drawn (due Dec 28), about 6 h Jan 6-8",
+      "text": "Port plate S: no owner or drawing yet (due Dec 28); 6 h Jan 6-8",
       "tag": "gap"
      },
      {
@@ -4632,7 +4630,7 @@
       "tag": "gap"
      },
      {
-      "text": "Order list vs PR 504 (MK-02e, MK-09d, MK-09g) and bom-full",
+      "text": "MK-22a off the Jan 4 list; order list vs PR 504 and bom-full",
       "tag": "gap"
      }
     ]
@@ -4645,7 +4643,7 @@
     },
     {
      "k": "Settled in v2.1",
-     "v": "MK-07 left out; port plate S has an owner",
+     "v": "MK-07 left out of the Dec 18 order; MK-24-S bought on its own",
      "tag": "source"
     }
    ],
