@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
 """Every-step video (issue 476), chapter 6, v2: testing and commissioning.
 
-FT-1 as it stands on 2026-12-18 (V2.md): the scan controller board and its Jan 12 bench gate, the RTC4 card tested
-once as returnable insurance, the 208 V circuit and the chiller, the cross-flow nozzle and the once-through argon, the
-BYU-built screw piston with three build modules, and PR 508's pass marks. Writes storyboard.json and the chapter's
+FT-1 as it stands on 2026-12-18 (V2.md): the scan controller board and its Jan 12 bench gate, the 208 V circuit and
+the chiller, the cross-flow nozzle and the once-through argon, the BYU-built screw piston with three build modules,
+and PR 508's pass marks. v2.1 (V21.md) follows the Dec 18 buys and the Dec 19 review (shop/rubber-duck-dec18.md at
+es.BASE21): no RTC4 card, the Kentek dump on tap water (loop R), S2's two setups left open to Dec 30, the planned 1.5°
+head tilt, and the review's middle-case dates and return windows. Beats it changed carry "v21". Writes storyboard.json and the chapter's
 drawn stills (assets/*.png) from the repo's own files, so the numbers on screen trace to them:
 
 - the base (es.BASE): ftctl's limits and commissioning defaults (control/ftctl/config.py, commission.py), the purge
@@ -125,8 +127,14 @@ def load_inputs(root: Path) -> dict:
     d["n_tp"] = len(re.findall(r'property "Reference" "TP\d+"', (sc / "kicad/scan-controller.kicad_pcb").read_text()))
     d["phb"] = (ft / "control/custom-pcbs/README.md").read_text()
 
-    # budget-35k: what is bought now (the instruments commissioning can use) and what waits
-    d["cap"] = {r["id"]: r for r in csv.DictReader(open(ft / "budget-35k/out/order-now-cap.csv"))}
+    # budget-35k: what was bought Dec 18 (the instruments commissioning can use), what is on the Jan 4 list, and what
+    # waits; read at BASE21, after the Dec 18 buys (v2 read the worktree's pre-Dec 18 "buy now" plan)
+    d["cap"] = {r["id"]: r for r in csv.DictReader(open(es.base_file("desktop-lpbf/fast-track/budget-35k/out/order-now-cap.csv")))}
+    d["jan4"], d["jan4_note"] = {}, {}
+    for r in csv.DictReader(open(es.base_file("desktop-lpbf/fast-track/shop/out/jan4.csv"))):
+        k = r["row"].split(" (")[0]
+        d["jan4"][k] = d["jan4"].get(k, 0.0) + float(r["price_each_usd"] or 0) * float(r["qty"] or 0)
+        d["jan4_note"].setdefault(k, r["note"])
 
     # open PRs at their pinned heads
     d["marks"] = json.load(open(es.pr_file(508, "desktop-lpbf/fast-track/commissioning/out/marks.json")))
@@ -143,6 +151,8 @@ def load_inputs(root: Path) -> dict:
     d["c508"] = es.pr_file(508, "desktop-lpbf/fast-track/commissioning/README.md").read_text()
     d["sop"] = es.pr_file(505, "desktop-lpbf/fast-track/procedures/README.md").read_text()
     d["v2md"] = (HERE.parent / "V2.md").read_text()
+    # v2.1 (issue 476): the Dec 19 review on PR 294's branch at BASE21 ("the review"; its middle case and windows)
+    d["rev"] = es.base_file("desktop-lpbf/fast-track/shop/rubber-duck-dec18.md").read_text()
     sim = json.load(open(HERE / "sim-v2.json"))
     d["sim"], d["mk"], d["f510"] = sim, sim["facts508"]["marks"], sim["facts510"]
     return d
@@ -156,6 +166,17 @@ def fmt(x, nd=1):
 
 def usd(x):
     return f"${float(x):,.0f}" if float(x) >= 100 else f"${float(x):,.2f}"
+
+
+def buy(d, k, used=False):
+    """Where budget row k stands after the Dec 18 buys: bought (and when), on the Jan 4 list, or later."""
+    r = d["cap"][k]
+    if r["bought"]:
+        when = dt.date.fromisoformat(r["bought"])
+        return f"bought {when:%b} {when.day}{', used' if used else ''}, {usd(float(r['paid_usd']))}"
+    if k in d["jan4"]:
+        return f"on the Jan 4 list, {usd(d['jan4'][k])}"
+    return f"later, {usd(float(r['cost_order_rows']))}"
 
 
 def rung2_class(P, v, hot=False):
@@ -189,6 +210,33 @@ def dates(d):
     for k in ("L1", "L3", "L5b", "G5"):
         out["win_" + k] = span(rx(r[k]["window"], r"closes (\w{3} \d+\s*-\s*(?:\w{3} )?\d+)"))
     out["closure"] = span(rx(d["v2md"], r"the (Dec \d+ - Jan \d+) closure"))
+    # v2.1: the review (section 1's middle case, model; sections 7-9's windows). No RTC4 was bought, and the first
+    # coupons and every state move to the middle case; PR 562's bar dates predate it and aren't re-dated anywhere.
+    rv = d["rev"]
+    mid = re.search(r"\| \*\*middle: placed Tue Jan 5, middle leads\*\* \| \*\*\w{3} (\w{3} \d+)\*\* \| \*\*\w{3} "
+                    r"(\w{3} \d+)\*\* \| \*\*\w{3} (\w{3} \d+)\*\* \| \*\*\w{3} (\w{3} \d+)\*\*", rv)
+    out["s1"], out["s2"], out["tracks"], out["coupons"] = (span(mid.group(i)) for i in range(1, 5))
+    hw = re.search(r"the head's eBay window closes \*\*(Jan \d+-\d+)\*\* \(in hand (Dec \d+-\d+)\)", rv)
+    out["win_L3"], out["head_lands"] = span(hw.group(1)), span(hw.group(2))
+    out["win_L1"] = span(rx(rv, r"the laser's OCO guarantee runs out \*\*(Jan \d+-\d+)\*\*"))
+    out["win_L1_late"] = rx(rv, r"OCO's 30 days close Jan \d+-\d+, or (about Feb \d+) if it lands Mon Jan 4")
+    out["gate"] = span(rx(rv, r"A30's bench gate is (Jan \d+)"))
+    out["lashup"] = span(rx(rv, r"Finish by Fri (Jan \d+)\."))
+    g5 = re.search(r"\| (Dec \d+-\d+) \| G5 \|[^\n]*?\| (Jan \d+-\d+) \|", rv)
+    out["g5_lands"], out["win_G5"] = span(g5.group(1)), span(g5.group(2))
+    l1 = re.search(r"\| (Dec \d+-\d+), or Mon (Jan \d+)[^|]*\| L1 \|", rv)
+    out["laser_lands"], out["laser_lands_late"] = span(l1.group(1)), span(l1.group(2))
+    zb = re.search(r"\| (Dec \d+-\d+) \| M1d \|[^\n]*?\| about (Jan \d+-\d+);", rv)
+    out["zaber_lands"], out["win_M1d"] = span(zb.group(1)), span(zb.group(2))
+    out["zaber_accept"] = span(rx(rv, r"Accept it by Fri (Jan \d+)"))
+    out["zaber_latest"] = span(rx(rv, r"Wed (Jan \d+) at the latest"))
+    out["zaber_return"] = span(rx(rv, r"open any return by Fri (Jan \d+)"))
+    out["cool"] = span(rx(rv, r"\| chiller and booster commissioned \(section 5\) \| (Jan \d+-\d+) \|"))
+    out["s2_decide"] = span(rx(rv, r"\*\*By Wed (Dec \d+) \(Sterling and the commissioning lead\):\*\* first settle "
+                               r"which S2 setup stands"))
+    # no argon can flow before G1b (the regulator and rotameter, on the Jan 4 list) lands; PR 563's "argon Jan 7"
+    # predates the review
+    out["argon"] = span(rx(rv, r"the gas panel waits until (Jan \d+)"))
     return out
 
 
@@ -281,15 +329,15 @@ def draw_assets(d: dict, out: Path):
     # 2. the calendar: checks against the return windows (full width) ---------------------------------------
     t0 = dt.date(2026, 12, 21)
     X = lambda dd: (dd - t0).days
-    rows = [("scan head, in a borrowed PC", D["head_test"], D["win_L3"], C1),
-            ("RTC4 card, tested once", D["rtc4_test"], D["win_L5b"], C1),
+    rows = [("scan head lands: ±15 V check", D["head_lands"], D["win_L3"], C1),
             ("scan board: bench, then gate", D["bench"], None, C3),
-            ("trace O₂ analyzer: argon", D["argon"], D["win_G5"], C1),
-            ("laser: unboxed → emission", (D["laser_unbox"][0], D["laser_emit"][0]), D["win_L1"], C1),
-            ("first tracks, shallow Ø40", D["tracks"], None, C2),
-            ("first coupons, shallow Ø40", D["coupons"], None, C2),
-            ("first vertical bars, tall Ø40", D["vbars"], None, C2),
-            ("first flat bars, T3", D["fbars"], None, C2)]
+            ("head driven from the board", (D["gate"][0], D["lashup"][0]), D["win_L3"], C1),
+            ("O₂ analyzer: room air, argon", (D["g5_lands"][0], D["argon"][0]), D["win_G5"], C1),
+            ("used Zaber: accept by Jan 8", (D["zaber_lands"][0], D["zaber_accept"][0]), D["win_M1d"], C1),
+            ("laser lands → S2 full power", (D["laser_lands"][0], D["s2"][0]), D["win_L1"], C1),
+            ("S1 checks, guide laser", D["s1"], None, C2),
+            ("FT-0 first tracks, shallow Ø40", D["tracks"], None, C2),
+            ("FT-1 first coupons", D["coupons"], None, C2)]
     f = fig(1840, 880)
     ax = f.add_axes([0.29, 0.14, 0.69, 0.76])
     c0, c1 = D["closure"]
@@ -318,8 +366,8 @@ def draw_assets(d: dict, out: Path):
     ax.set_ylim(len(rows) - 0.4, -1.2)
     style(ax)
     ax.grid(False, axis="y")
-    f.text(0.25, 0.03, "dates: open PRs 563 (returns.csv), 556 (xy2-100) and 562 (build modules); all estimates",
-           fontsize=19, color=DIM)
+    f.text(0.02, 0.03, "dates: the Dec 19 review (§1 middle case and G1b's argon, model; §7-9 windows), PR 556 "
+           "(bench); all estimates", fontsize=19, color=DIM)
     save(f, "calendar.png")
 
     # 3. the interlock chain, with PR 510's per-contact inputs ------------------------------------------------
@@ -449,12 +497,49 @@ def draw_assets(d: dict, out: Path):
         ax.plot([xe], [760], "o", ms=14, color=col)
     ax.text(960, 300, "offset between the two spots:", fontsize=21)
     ax.text(960, 350, "level: d", fontsize=21, color=FG)
-    ax.text(960, 400, "right way: d + 0.87 mm", fontsize=21, color=FG)
+    ax.text(960, 400, "right way: d + 1.31 mm at 1.5°", fontsize=21, color=FG)
     ax.text(960, 450, "wrong sign: shrinks", fontsize=21, color=FG)
     for i, (col, ls, k, lab) in enumerate(rays):
         ax.plot([930, 950], [350 + 50 * i, 350 + 50 * i], color=col, lw=4, ls=ls)
     ax.text(60, 50, "guide beam only · one galvo command, never re-aimed · not to scale", fontsize=20, color=DIM)
     save(f, "tilt-sign.png")
+
+    # 7b. v2.1: S2's power steps, two setups on the table until Dec 30 (the review, section 6) -------------------
+    f = fig()
+    ax = canvas(f)
+    ax.text(40, 50, "S2's power steps: two setups, settled by Wed Dec 30", fontsize=27, weight="bold")
+    ax.text(40, 92, "the review §6 (What to do 5); this chapter doesn't pick", fontsize=20, color=DIM)
+    TG = {"source": GOOD, "model": C1, "estimate": WARN, "gap": CRIT}
+    cols = [("Parked on a lens (the review)", [
+                ("−12 mm lens at h ≈ 120 mm", "model"),
+                ("target 137 mm or more below the lens", "model"),
+                ("window and slide out for the power steps", "source"),
+                ("lens centered ±0.5 mm on the guide beam", "model"),
+                ("the collimator to confirm: 5 mm", "gap"),
+                ("ftctl needs a parked-beam mode", "gap"),
+                ("dump reads 0.5-4 % low", "model")]),
+            ("Circling, no lens (PR 505, PR 508)", [
+                ("Ø10 circle, 5 mm off the dump's center", "source"),
+                ("window and cover slide in", "source"),
+                ("dump reads 9-12 % low", "model"),
+                ("150 W/cm² check: not done", "gap"),
+                ("PR 508: about 32 loops in one 1 s gate", "source"),
+                ("06d's rule: gates of 50 ms or less", "source")])]
+    for k, (ttl, rows_) in enumerate(cols):
+        x0 = 40 + k * 620
+        ax.add_patch(patches.FancyBboxPatch((x0, 130), 590, 470, boxstyle="round,pad=0,rounding_size=12",
+                                            fc=PANEL, ec=DIM, lw=2))
+        ax.text(x0 + 24, 172, ttl, fontsize=20, weight="bold")
+        for i, (txt, tg) in enumerate(rows_):
+            ax.text(x0 + 24, 228 + i * 52, "• " + txt, fontsize=17.5, color=TG[tg])
+    both = [("Both: tap water, 2.84 L/min or more above 200 W, a 20 psi regulator", "source"),
+            ("Both: a flow switch at about 3 L/min; water warms about 2.0 K at 400 W", "model"),
+            ("Both: a 5-10 W burn on thermal paper, under 1 s, before 50 W", "source"),
+            ("Both: ftctl's S2 field, Ø62.1, comes from the old EKSMA's Ø66.3 mouth", "gap")]
+    for i, (txt, tg) in enumerate(both):
+        ax.text(40, 652 + i * 46, txt, fontsize=18.5, color=TG[tg])
+    ax.text(1260, 858, "source  model  estimate  gap: green, blue, amber, red", fontsize=17, color=DIM, ha="right")
+    save(f, "s2-setup.png")
 
     # 8. the first purge ---------------------------------------------------------------------------------------
     g = cfg.gas
@@ -739,7 +824,7 @@ def build(d: dict) -> dict:
     CFD = "desktop-lpbf/fast-track/analysis/out/cfd"
     V4 = "desktop-lpbf/fast-track/video/v4/out/chapters"
 
-    def B(section, heading, say, visual, facts=(), gap="", min_s=None, prs=()):
+    def B(section, heading, say, visual, facts=(), gap="", min_s=None, prs=(), v21=None):
         b = {"id": f"6.{len(beats) + 1:04d}", "section": section, "heading": heading, "say": " ".join(say.split()),
              "visual": visual, "facts": [dict(zip(("k", "v", "tag"), f)) if len(f) == 3 else {"k": f[0], "v": f[1]}
                                          for f in facts], "gap": gap}
@@ -747,6 +832,8 @@ def build(d: dict) -> dict:
             b["prs"] = sorted(set(prs))
         if min_s:
             b["min_s"] = min_s
+        if v21:                                     # v2.1 (issue 476): "changed" or "new", a blue badge
+            b["v21"] = v21
         for fct in b["facts"]:
             if re.search(r"\d", str(fct["v"])) and "tag" not in fct:
                 print(f"UNTAGGED {b['id']}: {fct}", file=sys.stderr)
@@ -815,11 +902,8 @@ def build(d: dict) -> dict:
     n_t = (int(rx(xy, r"\((\d+) tests\)")), int(rx(xy, r"\((\d+) tests, simulated\)")),
            int(rx(xy, r"`tests/test_xy2.py` \((\d+) tests\)")))
     pmax = int(rx(d["xyl"], r"power_max (\d+)"))
-    rtc4_usd = num(xy, r"\$(\d+) card \+")
     pc_usd = num(xy, r"\$([\d.]+) OptiPlex\)")
     h_marks = rx(xy, r"\*\*First guide-beam marks\*\* \| \*\*(\d+-\d+)\*\*")
-    h_match = rx(xy, r"\*\*Matching the RTC4\*\* \| \*\*(\d+-\d+)\*\*")
-    coup_fallback = rx(xy, r"That keeps first coupons at about (Jan \d+-\d+)")
     tap = (rx(bm, r"at least (\d+) Hz on a floor under (\d+) µm/s", 1), rx(bm, r"at least (\d+) Hz on a floor under (\d+) µm/s", 2))
     tap_more = re.findall(r"(\d+) Hz under (\d+) µm/s", bm)
     flush_res = rx(bm, r"A stroke leaves ([\d.]+) % of the old gas")
@@ -852,16 +936,17 @@ def build(d: dict) -> dict:
     B(sec, "What changed since the first version", """Much has changed since the first version. A scan controller board
       replaces the scan card's Windows PC, and a BYU-built screw piston carries three build modules. Open pull requests
       now set most pass marks, add holds and draft the procedures; each beat that rests on one says so.""",
-      lst("Since v1, for commissioning", [("Scan path", "Pico 2 board; the RTC4 is insurance", "source"),
+      lst("Since v1, for commissioning", [("Scan path", "Pico 2 board; no RTC4 bought (fallback)", "source"),
                                           ("Piston", "BYU screw drive, three modules", "source"),
                                           ("Laser circuit", f"{fmt(ca['circuit']['v'], 0)} V, "
                                                             f"{fmt(ca['circuit']['breaker_a'], 0)} A two-pole", "source"),
-                                          ("Cooling", "a chiller, not building water", "source"),
+                                          ("Cooling", "loop R: laser chiller; dump on tap water", "source"),
                                           ("Gas", "cross-flow nozzle; once-through argon", "source"),
                                           ("Pass marks", "17 checks set by open PR 508", "source"),
                                           ("ftctl", "holds, stroke and drift checks (PR 510)", "source"),
                                           ("Procedures", "drafts: SOP, alignment, training (PR 505)", "source")]),
-      [("Open PRs read", "508, 556, 562, 510, 500, 563, 505, 561", "source")], prs=[508, 556, 562, 510, 500, 505])
+      [("Open PRs read", "508, 556, 562, 510, 500, 563, 505, 561", "source"),
+       ("v2.1", "the Dec 18 buys and the Dec 19 review", "source")], prs=[508, 556, 562, 510, 500, 505], v21="changed")
     B(sec, "Nothing here is measured yet", """Nothing in this chapter has been measured yet, and nothing has been
       reviewed by the LSO or EHS. Each pass mark comes from a file, from a model such as ftctl's simulation, or from
       judgment, and its tag says which. Red means nobody has set it.""",
@@ -871,11 +956,12 @@ def build(d: dict) -> dict:
                                         ("not set, not written, or not designed yet", "gap", "gap")]),
       [("Runs on real hardware", "0", "source"), ("LSO, EHS reviews", "none yet", "source"),
        ("Pass marks", "open PR 508, in commission.Marks", "source")], prs=[508])
-    B(sec, "Commissioning inside the return windows", f"""Here is the calendar, all estimates. Several parts can go back
-      within 30 days, so their tests come first: the scan head and the RTC4 card {md(D['rtc4_test'][0])}, in a
-      borrowed PC, the board's gate {md(D['gate'][0])}, and the laser's first emission about
-      {md(D['laser_emit'][0])}. First coupons follow, {mspan(D['coupons'])}.""",
-      img("calendar.png", full=True), min_s=10, prs=[563, 556, 562])
+    B(sec, "Commissioning inside the return windows", f"""Here is the calendar, all estimates, in the review's middle
+      case. Several used parts can go back within 30 days, so their tests come first. The scan head is powered the day
+      it lands, and driven from the board on the bench by {md(D['lashup'][0])}, after the board's gate on
+      {md(D['gate'][0])}. S1's checks come {md(D['s1'][0])}, full power into the dump {md(D['s2'][0])}, inside the
+      laser's window, first tracks {md(D['tracks'][0])}, and the first coupons {md(D['coupons'][0])}.""",
+      img("calendar.png", full=True), min_s=12, prs=[556, 563], v21="changed")
     B(sec, "One rule: power only in the closed box", """One rule covers every step. Anything that fires the laser above
       the guide laser runs in the closed, interlocked box. With the box open, only the red guide laser may shine, and
       ftctl has no mode that emits with a guard open.""", img(f"{IMG}/cad-s2.png", "S2: the box closed round the beam", repo=True),
@@ -895,10 +981,11 @@ def build(d: dict) -> dict:
       covers this machine: the dust hazard analysis, the argon and the room O2 monitor. No argon flows until EHS clears
       the alarm and the cylinder.""",
       img(f"{IMG}/video-room-safety.png", "the room with the safety kit", repo=True),
-      [("First argon", mspan(D["argon"]), "estimate"), ("Hazard analysis", "drafted, PR 505's 08b", "source"),
-       ("Room O₂ monitor", f"bought now, {usd(cap['S4']['cost_now'])}", "source"),
+      [("First argon", f"{mspan(D['argon'])}, when G1b lands", "model"),
+       ("Hazard analysis", "drafted, PR 505's 08b", "source"),
+       ("Room O₂ monitor", buy(d, "S4"), "source"),
        ("Code", "NFPA 660 (2025), ch. 7 and 22", "source")],
-      "Open with EHS: confirming the lab's aluminum approval covers FT-1", prs=[505, 563])
+      "Open with EHS: confirming the lab's aluminum approval covers FT-1", prs=[505, 563], v21="changed")
     B(sec, "The laser's 208 volt circuit", f"""The laser gets its own circuit. Facilities walked the room on December
       17: a new {fmt(ca['circuit']['v'], 0)} volt circuit on a {fmt(ca['circuit']['breaker_a'], 0)} amp two-pole
       breaker, with a lockable disconnect. Measure the receptacle unloaded and at full power: {fmt(ca['circuit']['v'],
@@ -917,28 +1004,29 @@ def build(d: dict) -> dict:
       [("Drafted", "SOP, service, training, alignment", "source"), ("Powder", "07a–07i, nine steps", "source"),
        ("Forms", "training, alignment, receiving logs", "source"), ("Signed", "none yet", "gap")],
       "Drafts only: no firing above the guide laser on their strength", prs=[505])
-    B(sec, "The people gates, and when each closes", """Here is every people gate. Purchasing first, which is done.
-      Then the LSO and the laser's circuit, before the first emission. EHS's argon rules before the first purge, and
-      the powder sign-off before rung 2.""",
+    B(sec, "The people gates, and when each closes", """Here is every people gate. Purchasing first: the December 18
+      buys are done, and the January 4 list places the rest. Then the LSO and the laser's circuit, before full power.
+      EHS's argon rules before the first purge, and the powder sign-off before rung 2.""",
       table("Gates", ["Gate", "Releases", "Close by"],
-            [["Purchasing: the now list under the cap", "the parts", "Dec 17–18"],
+            [["Purchasing: Dec 18 buys done; the Jan 4 list", "the rest of the parts", "Jan 4–5"],
              ["Facilities: the 208 V circuit", "the laser's power-on", "before the laser"],
-             ["LSO: registration, answers, training", "S2's first emission", md(D["laser_emit"][0])],
+             ["LSO: registration, answers, training", "S2's full power", md(D["s2"][0])],
              ["EHS: O₂ alarm, argon, the cylinder", "the first argon", md(D["argon"][0])],
              ["EHS: hazard analysis, powder SOPs", "the first powder (rung 2)", md(D["tracks"][0])],
              ["the industrial hygienist: a 4th cylinder", "three T3 bars a build", "later"]],
-            ["source", "source", "estimate", "estimate", "estimate", "source"], full=True), min_s=8,
-      prs=[500, 505, 562, 563])
+            ["source", "source", "model", "model", "model", "source"], full=True), min_s=8,
+      prs=[500, 505, 562, 563], v21="changed")
 
     # ---------------------------------------------------------------------------------------------- bench gate
     sec = "The scan controller and the bench gate"
     B(sec, "The scan path: Pi, board, head", """The scan path has changed. ftctl runs on the Raspberry Pi, and a board
-      built around a Pico 2 speaks the head's XY2-100 protocol and gates the laser. The used RTC4 card is bought as
-      returnable insurance. The board must pass a bench gate first.""",
+      built around a Pico 2 speaks the head's XY2-100 protocol and gates the laser. No RTC4 card was bought, so only
+      the board can drive the head. It must pass a bench gate first; if it misses, a used RTC4 and a PC come
+      then.""",
       img(f"{SC}/kicad/renders/hero-iso.png", "the scan controller board, as routed (KiCad)", repo=True),
       [("Board", "Pico 2 on the scan controller PCB", "source"), ("Link", "XY2-100: 20-bit frames, 100 kHz", "source"),
-       ("RTC4", f"${fmt(rtc4_usd, 0)}, returnable 30 days", "source"), ("Windows PC", "only if the gate fails", "source")],
-      prs=[556])
+       ("RTC4", "not bought (review §8)", "source"), ("RTC4 and PC", "only if the gate fails", "source")],
+      prs=[556], v21="changed")
     B(sec, "The board in its box", """The board lives in a cast aluminum box that BYU cuts and bends, on the bench
       next to the head. Before any test, check the box: the board on its standoffs, the cable glands tight, and the
       head's cable within its five meters.""",
@@ -966,8 +1054,8 @@ def build(d: dict) -> dict:
       img(f"{SC}/kicad/renders/schematic/03_mcu_06_logic-test-points.png", "the logic test points (schematic)",
           repo=True),
       [("Test points", f"{d['n_tp']} on the routed board", "source"), ("First marks", f"{h_marks} h", "estimate"),
-       ("Matching the RTC4", f"{h_match} h", "estimate"), ("Move check", "±1000 counts ≈ ±2.7 mm", "source"),
-       ("Light", "guide beam only", "source")], prs=[556])
+       ("Status bits", "PowerOK, TempOK, PosAck", "source"), ("Move check", "±1000 counts ≈ ±2.7 mm", "source"),
+       ("Light", "guide beam only", "source")], prs=[556], v21="changed")
     B(sec, "The firmware's tests, so far in software", f"""The firmware already has {sum(n_t)} tests, none on hardware:
       {n_t[0]} hold its C core to the Python reference frame by frame, {n_t[2]} test the driver, and {n_t[1]} run the
       frame generator in an emulator. It also refuses any list above a power ceiling or below a speed floor.""",
@@ -988,29 +1076,41 @@ def build(d: dict) -> dict:
                                                             "model"),
        ("Numeric limit at the gate", "none set", "gap")],
       "Not set: a numeric pass mark for the watchdog tests at the bench gate", prs=[556])
-    B(sec, "The RTC4, tested once in a borrowed PC", f"""The RTC4 card is tested once anyway, inside its return window, in
-      a borrowed Windows PC: it must load its driver, and the head must trace a square with good status. Its frames for
-      one jump are captured as the reference the board must match. Keep or return it by {md(D['rtc4_keep'][0])}.""",
-      img(f"{IMG}/lo-head.png", "the 2003 hurrySCAN 25 head, the RTC4's partner", repo=True),
-      [("Test", f"{md(D['rtc4_test'][0])}, a borrowed PC", "estimate"),
-       ("Window closes", mspan(D["win_L5b"]), "estimate"), ("Keep or return", md(D["rtc4_keep"][0]), "estimate"),
-       ("Captured", "its frames for a jump to (+1000, 0)", "source"), ("Hours", "a one-day check", "estimate")],
-      prs=[556, 563])
-    B(sec, f"The {md(D['gate'][0])} bench gate", f"""On {md(D['gate'][0])}, the board must reproduce the RTC4's frames
-      bit for bit, trace the calibration grid with the guide beam, and drop the gate on all three watchdog tests.
-      Then it runs S2 and the coupons, and the card is the spare. If not, the card goes into a Windows PC, and the
-      coupons keep their date.""",
-      table(f"The gate, {md(D['gate'][0])} (open PR 556)", ["Test", "Pass", "On a fail"],
-            [["frames vs the RTC4's capture", "bit for bit", "the RTC4 in a PC"],
-             ["the calibration grid, guide beam", "traced on the target", "the RTC4 in a PC"],
-             ["pull USB", "the gate drops", "the RTC4 in a PC"],
-             ["pull power", "the gate drops", "the RTC4 in a PC"],
-             ["stall the firmware", "the gate drops", "the RTC4 in a PC"],
-             ["the PC, if needed", f"CAEDM's, or ${pc_usd:,.2f}", "3–7 days"],
-             ["first coupons either way", coup_fallback, "—"]],
-            ["source"] * 5 + ["source", "estimate"]),
-      [("On a pass", "the board runs S2; RTC4 spare", "source"), ("Fallback PC", f"${pc_usd:,.2f}", "source"),
-       ("Coupons", coup_fallback, "estimate")], min_s=8, prs=[556])
+    B(sec, "The used head, tested in its window", f"""No RTC4 card was bought, so the board is the only thing that
+      can drive the used head, and its eBay window closes {mspan(D['win_L3'])}. Test it in two steps. The day it lands,
+      {mspan(D['head_lands'])}, check its power pins by continuity and, if the lab has a bench supply, power it at
+      plus and minus 15 volts with a half amp limit and see the servos hold. The day the board passes its gate, drive
+      the head from it on a bench lash-up, finished by Friday {md(D['lashup'][0])}.""",
+      img(f"{IMG}/lo-head.png", "the 2003 hurrySCAN 25 head, used, bought Dec 18", repo=True),
+      [("Lands", f"{mspan(D['head_lands'])}: continuity, ±15 V at 0.5 A", "source"),
+       ("Lash-up", "DIN rail, 2 × HDR-150-15, Q2, a 5-15P cord", "source"),
+       ("Driven by", f"Fri {md(D['lashup'][0])}", "source"),
+       ("Window closes", mspan(D["win_L3"]), "model"),
+       ("RTC4, PC", "none bought: only the board drives it", "source")],
+      "Not recorded: whether the lab has a ±15 V bench supply that limits at 0.5 A (review §8)", v21="changed")
+    B(sec, f"The {md(D['gate'][0])} bench gate", f"""The review names no number for the gate, so it is PR 556's own,
+      less the RTC4 copy. With no card to copy, the board passes if its frames decode cleanly with sigrok's XY2-100
+      decoder on a logic analyzer, a command of plus or minus 1,000 moves the spot about 2.7 millimeters, it reads the
+      head's status bits, it traces the calibration grid with the guide beam, and it drops the gate on all three
+      watchdog tests. If it misses, buy a used RTC4, about a week away, and use CAEDM's PC or a refurbished one.""",
+      table(f"The gate, {md(D['gate'][0])}: PR 556's checks, less the RTC4 copy", ["Test", "Pass", "Read with"],
+            [["frames, parity, SYNC", "decode cleanly", "sigrok's XY2-100 decoder"],
+             ["GOTO (+1000, 0), then (−1000, 0)", "spot moves about ±2.7 mm", "the guide beam"],
+             ["the head's STATUS bits", "PowerOK, TempOK, PosAck read", "head_status"],
+             ["the calibration grid", "traced on the target", "the guide beam"],
+             ["pull USB", "the gate drops", "a scope on the gate"],
+             ["pull power", "the gate drops", "a scope on the gate"],
+             ["stall the firmware", "the gate drops", "a scope on the gate"],
+             ["on a miss: a used RTC4", "about $340-400, about a week", "review §8"],
+             ["and a PC", f"CAEDM's, or ${pc_usd:,.2f}", "budget-35k"]],
+            ["source"] * 9),
+      [("The mark", "PR 556's checks, less the RTC4 copy", "source"),
+       ("The review's own", "\"passes its bench gate\": no number", "source"),
+       ("On a miss", "used RTC4, about $340-400, a week", "source"),
+       ("PC", f"CAEDM's, or ${pc_usd:,.2f} OptiPlex", "source"),
+       ("Then", f"the head from the board by Fri {md(D['lashup'][0])}", "source")],
+      "No RTC4 capture to compare: the encoding comes from the ±1000 move, the parity from the decoder",
+      min_s=12, prs=[556], v21="changed")
     B(sec, "The piston and hopper board's bench checks", f"""The second board drives the screw piston and the hopper's
       vibrator. On the bench, its stroke current is read with a Hall sensor, and its watchdog is tested: if the Pi goes
       quiet for {phb_quiet} seconds during a move, the firmware stops the piston.""",
@@ -1022,13 +1122,16 @@ def build(d: dict) -> dict:
 
     # ---------------------------------------------------------------------------------------------- S1
     sec = "S1 · arrival, no emission"
-    B(sec, "The laser arrives: the no-emission check", f"""The laser's incoming test is chapter 1's, and its window closes
-      {mspan(D['win_L1'])}. Commissioning carries straight on: read its status, alarms, hours and fault log over the
-      serial port, and confirm the red guide laser shows through the collimator. No emission until the LSO registers
-      it.""", img(f"{IMG}/lo-laser.png", "the used 400 W laser", repo=True),
+    B(sec, "The laser arrives: the no-emission check", f"""The laser's incoming test is chapter 1's. It lands
+      {mspan(D['laser_lands'])}, or on January {D['laser_lands_late'][0].day}, as a 100 pound parcel, and its window
+      closes {mspan(D['win_L1'])}, {D['win_L1_late']} if it lands in January. Commissioning carries straight on: read
+      its status, alarms, hours and fault log over the serial port, and confirm the red guide laser shows through the
+      collimator. No emission until the LSO registers it.""", img(f"{IMG}/lo-laser.png", "the used 400 W laser",
+                                                                    repo=True),
       [("Instrument", f"Pi on RS-232, {las.baud:,} baud", "source"), ("Reads", "firmware, serial, hours, STA"),
-       ("Unboxed", md(D["laser_unbox"][0]), "estimate"), ("Window closes", mspan(D["win_L1"]), "estimate"),
-       ("Fail", "return it inside the window")], prs=[563, 505])
+       ("Lands", f"{mspan(D['laser_lands'])}, or {md(D['laser_lands_late'][0])}", "source"),
+       ("Window closes", f"{mspan(D['win_L1'])} ({D['win_L1_late']} if Jan 4)", "model"),
+       ("Fail", "return it inside the window")], prs=[505], v21="changed")
     B(sec, "The laser's interface, measured", """This 2015 unit was built for EOS, with its own connector strip, so its
       pins are measured, not assumed. Unpowered first: which interlock pins pair up, and that the two loops share no
       conductor. Then powered, key off: the voltages on the interlock and the status outputs.""",
@@ -1051,12 +1154,13 @@ def build(d: dict) -> dict:
        ("Instrument", "peak-hold clamp, leakage clamp"), ("Laser inrush, leakage", "not published", "gap"),
        ("Over 3.5 mA", "ask the electrician", "source")],
       "Not published: the laser's inrush and leakage; measured at its first power-up", prs=[500])
-    B(sec, "The 2003 scan head on the bench", """The scan head came with no manual. Check its power pins by continuity
-      against the maker's sheet, then power it from a bench supply limited to half an amp. Before any beam, the
-      controller must read the head's power and temperature bits as good.""", img(f"{IMG}/lo-head.png", "the hurrySCAN 25 head", repo=True),
+    B(sec, "The 2003 scan head on the bench", f"""The scan head came with no manual, and it lands
+      {mspan(D['head_lands'])}. Check its power pins by continuity against the maker's sheet, then power it from a
+      bench supply limited to half an amp. Before any beam, the controller must read the head's power and temperature
+      bits as good.""", img(f"{IMG}/lo-head.png", "the hurrySCAN 25 head", repo=True),
       [("Pins", "−15 V: 1, 2, 6 · 0 V: 3, 7, 8 · +15 V: 4, 5, 9", "source"),
        ("Supply", "±15 V, limit 0.5 A first", "source"), ("Pass if", "PowerOK and TempOK"),
-       ("Input lens", "set to infinity"), ("Instrument", "multimeter, bench supply")], prs=[556])
+       ("Input lens", "set to infinity"), ("Instrument", "multimeter, bench supply")], prs=[556], v21="changed")
     B(sec, "S1: the guide laser over the field", f"""S1 uses the red guide laser only. The controller steers the spot over
       a printed grid at the powder plane. It passes when a 40 millimeter square is within
       {fmt(mk['s1_scale_tol'] * 100, 0)} percent in scale, each point within {fmt(mk['s1_residual_mm'])} millimeters of
@@ -1092,9 +1196,8 @@ def build(d: dict) -> dict:
       four-wire ohmmeter measures from the earth bar to the frame, the box, its door and every metal assembly: each
       bond {fmt(mk['bond_ohm'])} ohms or less. Anodized joints and hinges don't count.""", hold("S2-102", "v4's hold point S2-102"),
       [("Instrument", "4-wire ohmmeter, at least 0.2 A", "source"), ("Points", "frame, box, door, cabinet"),
-       ("Pass if", f"≤ {fmt(mk['bond_ohm'])} Ω each", "source"), ("Bonding kit", f"bought now, {usd(cap['S17']['cost_now'])}",
-                                                               "source"),
-       ("Electrician's review", "before first power", "source")], prs=[508, 500])
+       ("Pass if", f"≤ {fmt(mk['bond_ohm'])} Ω each", "source"), ("Bonding kit", buy(d, "S17"), "source"),
+       ("Electrician's review", "before first power", "source")], prs=[508, 500], v21="changed")
     B(sec, "The chain being proven", """Here is what gets proven next. The E-stop, the lid, the beam tube, the key and
       two thermostats sit in series on two channels into a safety relay, whose outputs are the laser's two interlock
       loops and the controller's gate. On one open branch, each contact also has its own input.""", img("chain.png"),
@@ -1139,8 +1242,11 @@ def build(d: dict) -> dict:
                                                ("E-stop", "drops the heater contactor"),
                                                ("Limit controller", f"{fmt(th.limit_C, 0)} °C: heaters off", "estimate"),
                                                ("Bump-test kit", f"later, {usd(cap['S23']['cost_order_rows'])}", "source")]),
-      [("Monitor", f"bought now, {usd(cap['S4']['cost_now'])}", "source"), ("Its return", "90 days, unopened", "source")],
-      "Open: the bump-test kit is a later line; who bump-tests the monitor until then", prs=[510, 563])
+      [("Monitor", buy(d, "S4"), "source"),
+       ("In hand", "{} (middle), {} (high)".format(*re.search(r"in hand (Jan \d+) middle, (Jan \d+) high",
+                                                              d["jan4_note"]["S4"]).groups()), "model"),
+       ("Its return", "90 days, unopened", "source")],
+      "Open: the bump-test kit is a later line; who bump-tests the monitor until then", prs=[510, 563], v21="changed")
     B(sec, "The scan signals, key off", """With the key still off, connect the controller's gate and analog lines to the
       laser and run a test list. On the scope, check the levels and the delays. At a reset of the Pico, the analog
       output must clamp to near zero.""",
@@ -1169,32 +1275,59 @@ def build(d: dict) -> dict:
     # ---------------------------------------------------------------------------------------------- S2 power
     sec = "S2 · first emission and power"
     s2 = d["config"].FIELDS[("S2", None)]
-    B(sec, "S2: into the water-cooled dump", f"""S2 is the box closed around the beam, with a water-cooled dump under
-      the window at the focus. The scan field is limited to the dump's mouth, {fmt(s2.d_mm, 0)} millimeters across.
-      At every power-up, ftctl reads the laser's STA word and logs it, and won't arm if the back-reflection bit is
-      set.""",
-      img(f"{IMG}/lo-dump.png", "the 1 kW water-cooled dump", repo=True),
-      [("Dump and flowmeter", f"bought now, {usd(cap['L9']['cost_now'])}", "source"),
-       ("S2 field", f"Ø{fmt(s2.d_mm)} mm", "source"), ("Dump water", "2 L/min", "source"),
+    B(sec, "S2: into the Kentek dump", f"""S2 is the box closed around the beam, with Kentek's water-cooled dump
+      under the window. A beam parked on it at the focus would break its 150 watts per square centimeter, so the
+      beam has to be spread: on a minus 12 millimeter lens about 120 millimeters above the focal plane, with the
+      target 137 millimeters or more below the lens for a 26 millimeter spot, or by circling it. ftctl's S2 field,
+      {fmt(s2.d_mm, 0)} millimeters across, still comes from the old EKSMA's mouth. At every power-up, ftctl reads
+      the laser's STA word, and won't arm if the back-reflection bit is set.""",
+      img("desktop-lpbf/fast-track/video/every-step/ch3/assets/dump-stack.png", "if S2 parks the beam: the Kentek under its lens (chapter 3's card)", repo=True),
+      [("Dump", "Kentek ABD-2CNP, bought Dec 18 (L9)", "source"),
+       ("Its limit", "under 150 W/cm² on a 2 in. target", "source"),
+       ("Lens, if parked", "h ≈ 120; target ≥ 137 mm below", "model"),
+       ("Spot at 400 W", "26.6 mm at 140 mm: 144 W/cm²", "model"),
+       ("S2 field", f"Ø{fmt(s2.d_mm)} mm: the EKSMA's Ø66.3 mouth", "source"),
        ("Won't arm if", "STA bit 3 is set", "source")],
-      "Ask IPG with the serial number: is back-reflection protection fitted, and when does it trip?")
+      "To redo for the Kentek: ftctl's S2 field, still set by the EKSMA's Ø66.3 mouth", v21="changed")
+    B(sec, "S2's power steps: parked or circling", f"""How S2 spreads the beam isn't settled. The review parks it on
+      the lens, with the window and cover slide out for the power steps, the lens centered within half a millimeter
+      on the guide beam, the collimator confirmed as 5 millimeters, and a parked-beam mode in ftctl. Pull requests 505
+      and 508 circle it instead, with no lens and the window and slide in, but nobody has checked the 150 watt limit
+      for that circle, and PR 508 runs it in one gate of about a second, against the 50 milliseconds 06d allows. It is
+      settled by Wednesday {md(D['s2_decide'][0])}; this chapter doesn't pick.""",
+      img("s2-setup.png"),
+      [("Parked", "lens, window and slide out; reads 0.5-4 % low", "model"),
+       ("Circling", "no lens, window in; reads 9-12 % low", "model"),
+       ("Circling's 150 W/cm²", "not checked", "gap"),
+       ("Gate length", "PR 508 about 1 s; 06d: 50 ms", "source"),
+       ("Settled by", f"Wed {md(D['s2_decide'][0])} (review §6)", "source")],
+      f"Not settled until Wed {md(D['s2_decide'][0])}: parked beam on the lens, or PR 505's and PR 508's circling "
+      "beam", prs=[505, 508], v21="new")
     B(sec, "First emission, at the 40 watt floor", f"""The first emission is low power, straight into the dump, box closed:
-      ftctl's floor, {fmt(floor_W, 0)} watts. Then 10, 25 and 50 percent, watching the STA word and the dump's water.
-      It comes about {md(D['laser_emit'][0])}, inside the laser's return window, and only after the LSO signs.""",
+      ftctl's floor, {fmt(floor_W, 0)} watts. Before 50 watts, a 5 to 10 watt burn of under a second on thermal paper
+      shows where the beam lands. Then 10, 25 and 50 percent, watching the STA word and the dump's water. Full power
+      comes about {md(D['s2'][0])} in the middle case, inside the laser's window, and only after the LSO signs.""",
       img(f"{IMG}/cad-s2.png", "S2", repo=True),
       [("Power", f"{fmt(floor_W, 0)} W, the {fmt(las.min_setpoint_pct, 0)} % floor", "source"),
+       ("Burn check", "5-10 W, under 1 s, thermal paper", "source"),
        ("Then", "10, 25, 50 %", "source"), ("Pass if", "emission, no fault bits"),
-       ("Expected", md(D["laser_emit"][0]), "estimate"), ("Window closes", mspan(D["win_L1"]), "estimate")],
-      prs=[563, 505])
-    B(sec, "The calorimetric power check", f"""Now measure what the laser delivers. Water runs through the dump at 2 liters
-      a minute, timed into a bucket, and two type T probes in series opposition read its rise: only
-      {cal400['dT_K']:.2f} kelvin at full power, and {cal40['dT_K']:.2f} at 40 watts. So the zero must hold to
-      {fmt(mk['zero_band_K'], 2)} kelvin.""", img("calorimetry.png"),
+       ("S2 full power", f"{md(D['s2'][0])} (middle case)", "model"),
+       ("Window closes", mspan(D["win_L1"]), "model")],
+      "Not sent yet: the back-reflection questions to IPG, with the serial (review §6, item 13)", prs=[505],
+      v21="changed")
+    B(sec, "The calorimetric power check", f"""Now measure what the laser delivers. Tap water runs through the dump,
+      at 2.84 liters a minute or more above 200 watts, timed into a bucket, and two type T probes in series opposition
+      read its rise: about 2.0 kelvin at 400 watts, the review's figure. Pull request 508's marks assume 2 liters a
+      minute, where it is {cal400['dT_K']:.2f}. Either way the zero must hold to {fmt(mk['zero_band_K'], 2)} kelvin,
+      and the reading runs 9 to 12 percent low with the cover slide in.""", img("calorimetry.png"),
       [("Zero drift", f"≤ ±{fmt(mk['zero_band_K'], 2)} K in 5 min", "model"),
        ("Probe offset, raw", f"≤ ±{fmt(mk['probe_offset_K'])} K", "estimate"),
        ("100 % setpoint", f"≥ {fmt(mk['full_power_min_W'], 0)} W", "estimate"),
        ("Repeats", f"±{fmt(mk['repeat_rel'] * 100, 0)} % or ±{fmt(mk['repeat_abs_W'], 0)} W", "estimate"),
-       ("Flow", "timed catch: bucket, stopwatch", "source")], prs=[508])
+       ("Flow", "≥ 2.84 L/min above 200 W, timed catch", "source"),
+       ("Reads low", "9-12 % slide in; 0.5-4 % out", "model")],
+      "PR 508's calorimetry assumes 2 L/min; the Kentek wants 2.84 L/min or more above 200 W", prs=[508],
+      v21="changed")
     B(sec, "The power ladder sets ftctl's table", f"""Step the setpoint up in 10 percent steps, then back down through 75,
       50 and 25, holding each at least {fmt(mk['hold_min_s'], 0)} seconds. The result replaces ftctl's straight-line
       table. For the monthly check, the two open branches disagree: 300 watts within 5 percent, or three powers within
@@ -1219,15 +1352,28 @@ def build(d: dict) -> dict:
            ("Instrument", "fast photodiode kit, $496 option", "source"),
            ("Scope", "borrowed; the digitizer waits", "source")]),
       [("Basis", "IPG's interface guide", "source")], prs=[508])
-    B(sec, "Cooling: the chiller", f"""The laser, the head and the dump are cooled by a chiller now, not building water.
-      Set its bypass, then time a bucket fill from the laser's return: {fmt(cw_pass)} liters a minute or more passes.
-      Then open each contact in the cooling string and check that both laser loops drop.""",
-      img(f"{IMG}/cad-cooling-skid.png", "the cooling string (the chiller replaces the building loop)", repo=True),
-      [("Chiller", f"TEYU CW-6000DN, {usd(cap['L10']['cost_now'])}", "source"),
-       ("Set point", f"{fmt(f510['cooling']['chiller_C'], 0)} °C", "estimate"),
-       ("Bucket test", f"≥ {fmt(cw_pass)} L/min (IPG: {fmt(cw_ipg)})", "source"), ("Bypass", f"{cw_bar} bar", "source"),
+    B(sec, "Cooling: loop R, commissioned before S2", f"""Cooling is loop R now: a chiller and a booster pump for the
+      laser and the head, and tap water for the dump. The chiller isn't bought; Cloudray's CW-6000DN was ruled out on
+      December 18. Commission the loop before S2's interlocks, about {mspan(D['cool'])}: fill it with distilled
+      water, run the booster and chiller with the laser's line on gauges, and check that the interlock drops each
+      way. If a CW-5200 is bought, log the water for 30 minutes at 400 watts at S2; past 24 degrees, order a
+      CW-6000.""",
+      lst("Commissioning loop R (the review §5, What to do 5)", [
+          ("Fill", "distilled water", "source"),
+          ("Run", "booster and chiller, the laser's line on gauges", "source"),
+          ("Relief valve", "35 psi (2.4 bar)", "source"),
+          ("Laser inlet and outlet", "IPG: 1.5-3.5 bar", "source"),
+          ("Rotameter, laser line", "IPG: ≥ 3.5 L/min", "source"),
+          ("Booster unplugged, chiller off", "WATER_OK drops", "source"),
+          ("Chiller's alarm lead out", "the booster stops", "source"),
+          ("Head's branch", "about 1 L/min, timed fill", "source"),
+          ("If a CW-5200", "log 30 min at 400 W; > 24 °C: CW-6000", "source")]),
+      [("Chiller", "not bought; CW-6000DN ruled out Dec 18", "source"),
+       ("Commissioned", mspan(D["cool"]), "estimate"),
+       ("Dump", "on tap water, not this loop", "source"),
        ("Dew point margin", f"{fmt(f510['cooling']['dew_margin_K'], 0)} K; sensor later", "source")],
-      "Later line: the dew point sensor; until then ftctl warns DEW_POINT_UNCHECKED", prs=[500, 510])
+      "Not bought: the chiller (a Boss CW-6000 if its 110 V draw fits, else a CW-5200; review §5)", prs=[510],
+      v21="changed")
     B(sec, "The Class 1 check with the LSO", """Last at S2, the LSO measures every seam and window of the closed box
       with the laser at full power. This check makes the machine Class 1 in operation, and ends the eyewear rule.
       Which meter, which positions and what limit are the LSO's to set; nobody has set them yet.""",
@@ -1240,12 +1386,16 @@ def build(d: dict) -> dict:
     sec = "S2 · focus, field, back reflection"
     B(sec, "Why back reflection has its own checks", """Aluminum is shiny at 1070 nanometers. A polished plate at
       focus, square to the beam, would send most of the beam back toward the fiber. So the lens axis sits 30
-      millimeters off the plate, every plate is bead-blasted, and ftctl refuses risky marks. Commissioning checks those
+      millimeters off the plate, plates are meant to be bead-blasted, and ftctl refuses risky marks. Until the head is
+      tilted, single tracks and pads also stay 30 millimeters or more from the lens axis. Commissioning checks those
       protections before trusting them.""",
       img("desktop-lpbf/analysis/optics/back-reflection/img/design_steps.png",
           "the worst return, as each change is added (model)", repo=True),
       [("Polished, square, at focus", "309–357 W of 400 W", "model"), ("Lens axis offset", "30 mm", "source"),
-       ("Worst left, 400 W", "4.65 W core, 18 W cladding", "model"), ("Measured", "none", "gap")])
+       ("Worst left, 400 W", "4.65 W core, 18 W cladding", "model"),
+       ("Until tilted", "lines ≥ 30 mm from the axis: ≤ 0.9 W", "model"), ("Measured", "none", "gap")],
+      "No blast cabinet on any list: the MK-05 discs likely come machined, not bead-blasted (review §3)",
+      v21="changed")
     B(sec, "First light: the focus ladder", f"""The ladders need a plate at the powder plane: the anodized target on
       metal standoffs, never the printed stand. First light is a focus ladder: five lines at {fmt(fl['P_W'], 0)} watts
       and {fmt(fl['v_mm_s'], 0)} millimeters a second, each at a height from 1 millimeter low to 1 high. The narrowest
@@ -1291,13 +1441,18 @@ def build(d: dict) -> dict:
                                            ("Tracking error, datasheet", "0.50 ms", "source")]),
       [("Needs", "a witness insert, or the layer camera", "gap")],
       "Not designed: a witness insert for the per-build cross (the layer camera is a later line)", prs=[508])
-    B(sec, "Only if fitted: the head tilt's sign", """If the proposed 1 degree head tilt is ever fitted, check its sign
-      with the guide beam first: mark the spot on a card on the plate and on one 50 millimeters higher. Tilted the
-      right way, the offset grows by 0.87 millimeters. The wrong sign returns 12 watts into the core.""", img("tilt-sign.png"),
-      [("Card raised", "50 mm", "source"), ("Right way", "+0.87 mm at 1°, +2.6 mm at 3°", "model"),
-       ("Wrong sign", "12 W core at 1°; 188–313 W at 3°", "model"),
-       ("Pivot", "about the bed: 0.24 mm toward −y", "model"), ("Procedure", "PR 505's alignment step A6", "source")],
-      "Proposed, not built: the 1° head tilt", prs=[505])
+    B(sec, "The head tilt's sign, before it is used", """The head tilt is a planned part now: 1.5 degrees, turned
+      about the bed, fitted by FT-0 in the box, about January 26. Before it is used, check its sign with the guide
+      beam: mark the spot on a card on the plate and on one 50 millimeters higher. Tilted the right way, the offset
+      grows by 1.31 millimeters at 1.5 degrees. A spot about 6 millimeters toward plus y means it turned about its
+      seat. The wrong sign returns 10 to 12 watts into the core at one degree.""", img("tilt-sign.png"),
+      [("Card raised", "50 mm", "source"), ("Right way", "+1.31 mm at 1.5° (50 × tan 1.5°)", "model"),
+       ("About its seat", "spot about 6 mm toward +y", "source"),
+       ("Wrong sign", "10-12 W core at 1°", "model"),
+       ("Pivot", "about the bed: 0.24 mm toward −y at 1°", "model"),
+       ("Fitted", "by FT-0 in the box, about Jan 26", "source")],
+      "Not drawn: the 1.5° tilt's mount (the review §2, What to do 6: a CAD run by about Jan 26)", prs=[505],
+      v21="changed")
     B(sec, "The back-reflection test, then the ramp", """Now the test Edison ranked first: lines at 50 watts on a
       bead-blasted plate, off the field's center, while ftctl watches the back-reflection bit. If it stays clear, ramp
       the power up. If it ever trips, stop and work out the geometry before resetting.""",
@@ -1307,8 +1462,10 @@ def build(d: dict) -> dict:
                                                          ("Bit clear", "ramp the power, step by step"),
                                                          ("Bit set", "stop; return_model.py before reset", "source"),
                                                          ("Cap, bare_max_W", "off; 50 W proposed", "estimate")]),
-      [("Pass if", "STA bit 3 never set", "source"), ("Ramp steps", "not set", "gap")],
-      "Not set: the back-reflection ramp's steps (the back-reflection thread's)")
+      [("Pass if", "STA bit 3 never set", "source"), ("Ramp steps", "not set", "gap"),
+       ("Blasted plate", "may not exist: no blast cabinet", "gap")],
+      "Not set: the ramp's steps; and the blasted plate may not exist (MK-05 likely machined, review §3)",
+      v21="changed")
     B(sec, "ftctl's back-reflection limits", """These are the limits ftctl enforces on every recipe and every layer:
       nothing within 15 millimeters of the lens axis, no mark slower than 100 millimeters a second, and every hatch
       line turned toward the axis. The controller's firmware adds its own speed floor and power ceiling.""",
@@ -1352,10 +1509,10 @@ def build(d: dict) -> dict:
            ("Over", f"{fmt(mk['t90_fix_s'], 0)} s: fix before FT-0", "estimate"),
            ("Sample flow", f"{fmt(mk['sample_Lpm'][0])}–{fmt(mk['sample_Lpm'][1])} L/min", "source"),
            ("Span gas", "500 ppm O₂ in N₂", "source"),
-           ("Analyzer", f"bought now, {usd(cap['G5']['cost_now'])}", "source"),
+           ("Analyzer", buy(d, "G5", used=True), "source"),
            ("Sample pump", f"later, {usd(cap['G8']['cost_order_rows'])}, if needed", "source"),
            ("Percent transmitter", f"later, {usd(cap['G6']['cost_order_rows'])}", "source")]),
-      [("Instrument", "span gas, 0–5 SCFH rotameter", "source")], prs=[508, 517])
+      [("Instrument", "span gas, 0–5 SCFH rotameter", "source")], prs=[508, 517], v21="changed")
     pr = d["purge"]
     B(sec, "The first purge", f"""The first purge is a measurement. Argon at {fmt(g.purge_flow_Lpm, 0)} liters a minute
       enters low through a diffuser and leaves by a vent at the top. The CFD reaches 1000 ppm in about
@@ -1392,10 +1549,10 @@ def build(d: dict) -> dict:
       img(f"{CFD}/ft1t3_speed_3mm.png", "CFD: the T3's gas speed 3 mm over the bed", repo=True),
       [("Purge, build, idle", f"{fmt(g.purge_flow_Lpm, 0)}, {fmt(g.build_flow_Lpm, 0)}, {fmt(g.idle_flow_Lpm, 0)} L/min",
         "source"),
-       ("Regulator and rotameter", f"bought now, {usd(cap['G1b']['cost_now'])}", "source"),
+       ("Regulator and rotameter", buy(d, "G1b"), "source"),
        ("Ø40", "2–4 builds a cylinder", "model"), ("T3", "86 L/min, about 2 cylinders a build", "model"),
        ("Audit rank", f"{rank['GAS-12']['rank']}: the T3's flow", "source")],
-      "Open with EHS: a second cylinder on a manifold for the T3", prs=[561, 562])
+      "Open with EHS: a second cylinder on a manifold for the T3", prs=[561, 562], v21="changed")
     B(sec, "The vent, and safe to open", f"""Commission the end of a build too, on the empty box. With the plate under
       {fmt(th.open_plate_C, 0)} °C, the argon stops and air comes in slowly through the inlet filter. Without the
       percent sensor, ftctl times the vent, and a person checks the room's O2 monitor before opening.""",
@@ -1467,7 +1624,10 @@ def build(d: dict) -> dict:
       speeds. There's no powder yet.""", img("rung1.png"),
       [("Plate", "bead-blasted 6061 disc", "source"), ("Temperature", "25 °C", "source"),
        ("Lines", f"{n1} × 10 mm, 1.5 mm apart", "source"), ("Matrix", "4 powers × 4 speeds", "source"),
-       ("Gate", "argon approved; powder not needed")])
+       ("Until tilted", "above 50 W: the back half, y ≥ 0", "source"),
+       ("Gate", "argon approved; powder not needed")],
+      "Not re-laid yet: rungs 1-3 sit within r 14 mm of the center; until the tilt, lines above 50 W go on y ≥ 0",
+      v21="changed")
     B(sec, "Rung 1: pass and fail", f"""The rung passes when the lines sit where the program put them, within
       {fmt(mk['rung1_center_tol_mm'])} millimeters, the back-reflection bit stayed clear, the widths rise with power,
       and one absorptivity fits every melted line: an RMS log error of {fmt(mk['rung1_rms_log'], 2)} or less, with the
@@ -1507,7 +1667,10 @@ def build(d: dict) -> dict:
       program lays {n2} tracks, each 9 millimeters long, at five powers and five speeds.""",
       clip(5, v4c5, v4c5 + 18.4, "v4's FT-0 close-up: rung 2 (CAD animation)"),
       [("Layer", "50 µm, by hand", "source"), ("Tracks", f"{n2} × 9 mm, 1.1 mm apart", "source"),
-       ("Powers", "155–355 W", "source"), ("Speeds", "0.62–2.5 m/s", "source"), ("List time", "0.32 s", "model")])
+       ("Powers", "155–355 W", "source"), ("Speeds", "0.62–2.5 m/s", "source"),
+       ("Until tilted", "≥ 30 mm from the lens axis (y ≥ 0)", "source"), ("List time", "0.32 s", "model")],
+      "Not re-laid yet: the rung programs cross the plate's front half; until the tilt, keep lines on y ≥ 0",
+      v21="changed")
     B(sec, "Rungs 2 and 3: what the model expects", """The melt-pool model expects most of the grid to give
       continuous tracks. The low-power, fast corner should be too shallow to bond, and the high-power, slow corner
       should go into keyhole mode. Rung 3 repeats the grid at 200 °C, where pools grow about a quarter. Its widths and
@@ -1650,7 +1813,7 @@ def build(d: dict) -> dict:
         "model"), ("Contour", f"{fmt(nom['P_contour'], 0)} W, {fmt(nom['v_contour'] / 1000, 1)} m/s", "model"),
        ("Layers", f"{fmt(nom['layer'] * 1000, 0)} µm", "source"), ("Energy", f"{fmt(cube['Ev_J_mm3'], 0)} J/mm³",
                                                                    "model"),
-       ("Date", mspan(D["coupons"]), "estimate")], prs=[562])
+       ("Date", f"{md(D['coupons'][0])} (middle case)", "model")], prs=[562], v21="changed")
     B(sec, "Checks before the first layer", """Before anything moves, ftctl reads the module's ID, checks the whole
       recipe against the module, the scan field and the back-reflection rules, and turns the hatch toward the lens
       axis. Then it purges, heats, homes the axes hot, and waits for the operator to reset the chain and start the
@@ -1686,22 +1849,25 @@ def build(d: dict) -> dict:
        ("Section, cube A", f"≤ {fmt(mk['section_porosity_max'] * 100, 1)} % porosity, no cracks", "source"),
        ("Balance", "0.1 mg analytical, borrowed", "source"),
        ("Weighing error, 10 mm cube", f"{d['marks']['archimedes']['rows'][1]['u_rel_0.1mg'] * 100:.2f} %", "model"),
-       ("Date", mspan(D["coupons"]), "estimate")], prs=[508, 562])
+       ("Date", f"{md(D['coupons'][0])} (middle case)", "model")], prs=[508, 562], v21="changed")
     B(sec, "Then the tall module: vertical bars", f"""With the coupons' parameters, the tall module goes in by hand,
       cold. Its own checks come first: the plug names it, the seal limit holds the well to
       {fmt(mods['v40']['max_setpoint_C'], 0)} °C, and the first swap's O2 check tests the flush. Then three vertical
-      tensile bars, {mspan(D['vbars'])}.""",
+      tensile bars, after the first coupons.""",
       img("pr562-section.png"),
       [("Module", "tall Ø40", "source"), ("Build height", f"up to {fmt(mods['v40']['build_mm'], 0)} mm", "source"),
-       ("Bars", "three vertical sub-size E8", "source"), ("Date", mspan(D["vbars"]), "estimate"),
-       ("Swap, then", "the O₂ check", "source")], prs=[562])
-    B(sec, "Then the T3: flat bars", f"""Then the T3 module, for flat bars, {mspan(D['fbars'])}. It needs its own
+       ("Bars", "three vertical sub-size E8", "source"),
+       ("Date", "after Feb 8's coupons: not re-dated", "gap"),
+       ("Swap, then", "the O₂ check", "source")], prs=[562], v21="changed")
+    B(sec, "Then the T3: flat bars", f"""Then the T3 module, for flat bars, after the vertical ones. It needs its own
       nozzle, collector and hopper, and its 86 liter a minute gas line, commissioned with the same cross-flow and O2
       checks as the 40. On one cylinder it builds one bar at a time; three a build wait for the industrial hygienist.""",
       img(f"{CFD}/ft1t3_speed_3mm.png", "CFD: the T3's cross-flow, 3 mm over the bed", repo=True),
-      [("Module", "T3, flat bars", "source"), ("Gas", "86 L/min", "source"), ("Date", mspan(D["fbars"]), "estimate"),
+      [("Module", "T3, flat bars", "source"), ("Gas", "86 L/min", "source"),
+       ("Date", "after the vertical bars: not re-dated", "gap"),
        ("Bars a build", "one, on one cylinder", "source"), ("Three a build", "the hygienist's OK", "gap")],
-      "Open with the industrial hygienist: a fourth cylinder on a header for three T3 bars a build", prs=[562, 561])
+      "Open with the industrial hygienist: a fourth cylinder on a header for three T3 bars a build", prs=[562, 561],
+      v21="changed")
 
     # ---------------------------------------------------------------------------------------------- wrap-up
     sec = "Wrap-up"
@@ -1736,6 +1902,21 @@ def build(d: dict) -> dict:
                                       ("Back-reflection ramp's steps", "not set", "gap"),
                                       ("A witness insert for the drift cross", "not designed", "gap")], full=True),
       min_s=10, prs=[508, 556, 510, 506, 562])
+    B(sec, "Gaps v2.1 added", f"""Version 2.1 adds these. How S2 spreads the beam is settled by December
+      {D['s2_decide'][0].day}, and ftctl's S2 field is still the old dump's. The chiller isn't bought. The head tilt's
+      mount isn't drawn, the rung programs aren't re-laid for it, and the blasted plate may not exist. With no RTC4,
+      the head's encoding comes from the move test, and the bar dates wait for a new plan.""",
+      lst("Open since the Dec 18 buys and the Dec 19 review", [
+          ("S2: parked beam on a lens, or circling", f"by {md(D['s2_decide'][0])}", "gap"),
+          ("ftctl's S2 field, Ø62.1: from the EKSMA's mouth", "redo", "gap"),
+          ("Chiller and booster for loop R", "not bought", "gap"),
+          ("Head tilt's mount, 1.5° about the bed", "not drawn", "gap"),
+          ("Rungs 1-3 re-laid for y ≥ 0", "not yet", "gap"),
+          ("A blasted MK-05 plate: no blast cabinet", "may not exist", "gap"),
+          ("A ±15 V bench supply for the head", "not recorded", "gap"),
+          ("Encoding and parity, no RTC4 capture", "move test", "gap"),
+          ("Vertical and flat bars", "not re-dated", "gap")], full=True),
+      min_s=12, prs=[505, 508, 556], v21="new")
     B(sec, "", """That's commissioning, from the scan controller's bench gate to the first coupons and bars. Chapter 7
       runs the first full build on the shallow module, from loading the powder to taking the coupons off the disc.""",
       {"type": "title", "text": "Next: 7 · Operation", "sub": "The first build, bars in both orientations, and module "
