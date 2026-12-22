@@ -268,7 +268,7 @@ def mk05_discs():
         x0 = 40 + k * 630
         ax.add_patch(FancyBboxPatch((x0, 130), 590, 440, boxstyle="round,pad=0,rounding_size=10", fc=PANEL, ec=DIM))
         ax.text(x0 + 295, 162, ttl, fontsize=17, weight="bold", color=FG, ha="center", va="center")
-        cx, cy, r = x0 + 200, 360, 150
+        cx, cy, r = x0 + 185, 360, 140
         ax.add_patch(plt.Circle((cx, cy), r, fc="#6e7681" if k else "#8b949e", ec=FG, lw=2))
         import math
         for a in (90, 210, 330):
@@ -277,9 +277,9 @@ def mk05_discs():
             if k == 0:
                 ax.add_patch(plt.Circle((hx, hy), 17, fc="#30363d", ec=FG, lw=1))
             ax.add_patch(plt.Circle((hx, hy), 9, fc=BG, ec=FG, lw=1))
-        lab(ax, x0 + 370, 300, dia, tg, 14)
-        lab(ax, x0 + 370, 340, csk, tg, 13)
-        lab(ax, x0 + 370, 380, top, tg, 13)
+        lab(ax, x0 + 340, 300, dia, tg, 14)
+        lab(ax, x0 + 340, 340, csk, tg, 13)
+        lab(ax, x0 + 340, 380, top, tg, 13)
     lab(ax, 40, 610, "In MK-03's Ø40.000-40.025 bore: 0.200-0.250 mm play as drawn, 0.387-0.438 mm from the model",
         "model", 14.5)
     lab(ax, 40, 650, "Plain holes leave the M2 flat heads about 1.2 mm proud: countersink all 30 holes first, about 1 h",

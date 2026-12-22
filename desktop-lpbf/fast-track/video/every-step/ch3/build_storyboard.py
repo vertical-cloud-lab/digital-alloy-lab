@@ -376,6 +376,22 @@ def ch(b, v="changed"):
     return b
 
 
+def tight_fz(b):
+    """v2.1: name a single fastener kind once ("10 × M5 × 16, 4 × M5 × 12 socket head"), and fold "Who" into the
+    time, so a Fasteners fact with three sizes has room in the panel (six facts allow two lines each)."""
+    for f in b["facts"]:
+        if f["k"] == "Fasteners":
+            m = [re.match(r"(\d+ × M\d+ × \d+) (.+)$", p.strip()) for p in f["v"].split(",")]
+            if len(m) > 1 and all(m) and len({x.group(2) for x in m}) == 1:
+                f["v"] = ", ".join(x.group(1) for x in m) + " " + m[0].group(2)
+    who = [f for f in b["facts"] if f["k"] == "Who"]
+    for f in b["facts"]:
+        if who and f["k"] == "Time":
+            f["v"] = f"{f['v']}, {who[0]['v']}"
+    b["facts"] = [f for f in b["facts"] if f["k"] != "Who"]
+    return b
+
+
 def card_list(heading, say, ttl, rows, facts=None, gap="", full=False, min_s=None, prs=()):
     v = {"type": "list", "title": ttl, "rows": rows}
     if full:
@@ -1185,11 +1201,11 @@ ch(beat("Head labels, input plate, sockets, push-ins",
      facts=[{"k": "Water push-ins", "v": "6 or 8 mm: the CAD draws 6 (review §5)", "tag": "gap"}],
      gap="Measure on arrival: the head's water push-ins, 6 or 8 mm (the CAD draws 6)"))
 
-ch(beat("Head plate onto the machine",
+ch(tight_fz(beat("Head plate onto the machine",
      "The finished head plate is carried over and hung from the top flange, one person lifting and one steadying. "
      "Ten M5 screws go down through the flange, and the brackets go to the beams. It hangs level here: the "
      "planned tilt's mount isn't drawn yet.",
-     [("S1-312", "S1-312c")], who="2 people", gap=TILT_GAP))
+     [("S1-312", "S1-312c")], who="2 people", gap=TILT_GAP)))
 
 ch(still("The head's 1.5° tilt about the bed: a planned part",
          "The review plans to tilt the head one and a half degrees, turned about the bed, not about its own seat, "
@@ -2138,14 +2154,20 @@ card_list("What the fastener schedule settled",
           min_s=12, prs=[498])
 
 # v2.1: later.csv as it stands at BASE21 (after the Dec 18 buys): the RTC4 card (L5b) joins; the chiller row (L10w)
-# is chapter 5's and was rewritten for loop R, so it leaves this table
+# is chapter 5's, and its CW-5300DH text predates the review's section 5 pick, so it leaves this table. The columns
+# are named and the cells cut so that es.py's widths (from text length) give each column room.
+def cut(t, n):
+    """Cut t to n characters at a word, with an ellipsis."""
+    return t if len(t) <= n else t[:n - 1].rsplit(" ", 1)[0].rstrip(" ,;:(") + "…"
+
+
 LATER21 = {r["key"]: r for r in csv.DictReader(open(es.base_file(str(FT / "budget-35k/out/later.csv")),
                                                     encoding="utf-8"))}
 later_rows = []
 for k in ("MON4", "MON1", "MON2", "MK-19", "MON5", "B0176", "B0227", "L5b", "C1", "P1"):
     r = LATER21.get(k)
     if r:
-        later_rows.append([k, r["gives_up"][:52], money(float(r["cost_before"])), r["when"][:34]])
+        later_rows.append([k, cut(r["gives_up"], 42), money(float(r["cost_before"])), cut(r["when"], 28)])
 card_table("What waits: not fitted now",
            "Here is what waits, with its cost later: mostly the in-situ monitoring, after the first coupons. Two "
            "piston upgrades wait too, and the RTC4 card and a PC come only if the scan controller board misses its "

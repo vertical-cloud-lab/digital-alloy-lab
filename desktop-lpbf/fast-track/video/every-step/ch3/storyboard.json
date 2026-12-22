@@ -3243,7 +3243,7 @@
    "facts": [
     {
      "k": "Fasteners",
-     "v": "10 × M5 × 16 socket head, 2 × M6 × 12 socket head, 4 × M5 × 12 socket head",
+     "v": "10 × M5 × 16, 2 × M6 × 12, 4 × M5 × 12 socket head",
      "tag": "model"
     },
     {
@@ -3257,13 +3257,8 @@
      "tag": "source"
     },
     {
-     "k": "Who",
-     "v": "2 people",
-     "tag": "estimate"
-    },
-    {
      "k": "Time",
-     "v": "11 min",
+     "v": "11 min, 2 people",
      "tag": "estimate"
     },
     {
@@ -8998,13 +8993,13 @@
     "rows": [
      [
       "MON4",
-      "no coaxial melt-pool photodiode; leave room behind t",
+      "no coaxial melt-pool photodiode; leave…",
       "$1,872",
       "after first coupons"
      ],
      [
       "MON1",
-      "no layer camera: spreading is judged by eye through ",
+      "no layer camera: spreading is judged by…",
       "$819",
       "after first coupons"
      ],
@@ -9016,45 +9011,45 @@
      ],
      [
       "MK-19",
-      "the camera and light port windows and seals (the por",
+      "the camera and light port windows and…",
       "$575",
       "after first coupons"
      ],
      [
       "MON5",
-      "no acoustic emission; MK-15c keeps its AE face",
+      "no acoustic emission; MK-15c keeps its…",
       "$1,015",
       "after first coupons"
      ],
      [
       "B0176",
-      "a BYU-built SFU1204 ball-screw piston with a closed-",
+      "a BYU-built SFU1204 ball-screw piston…",
       "$3,025",
-      "upgrade only: the screw piston car"
+      "upgrade only: the screw…"
      ],
      [
       "B0227",
-      "a used Zaber X-LSM150A from eBay (issue 483's option",
+      "a used Zaber X-LSM150A from eBay (issue…",
       "$3,004",
       "upgrade (encoder, 104 mm/s)"
      ],
      [
       "L5b",
-      "no RTC4 card on hand: if the board misses its bench ",
+      "no RTC4 card on hand: if the board…",
       "$400",
-      "only if the scan controller board "
+      "only if the scan…"
      ],
      [
       "C1",
-      "no Windows PC on hand: one is bought (or CAEDM's bor",
+      "no Windows PC on hand: one is bought (or…",
       "$1,010",
-      "with the RTC4 card, only if the sc"
+      "with the RTC4 card, only…"
      ],
      [
       "P1",
-      "powder is loaded in an argon-flushed two-hand glove ",
+      "powder is loaded in an argon-flushed…",
       "$2,730",
-      "next budget (if EHS or the first l"
+      "next budget (if EHS or the…"
      ]
     ],
     "tags": [

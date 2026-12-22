@@ -19,7 +19,7 @@ new and 34 are changed; each carries `"v21"`.
 | 3.0061-3.0063 | 3.0062-3.0064 | Head plate's top flange, plate and brackets, gussets: banner says the 1.5° tilt's mount isn't drawn and v4 hangs the head level | review §2 (plan a 1.5° head tilt, What to do 6) |
 | 3.0065 | 3.0066 | hurrySCAN: the used head, with thread depth, turret and lens cell measured on arrival | review §9; `bought.csv` |
 | 3.0066 | 3.0067 | Labels and push-ins: the head's water push-ins may be 6 or 8 mm (the CAD draws 6); measure on arrival | review §5 ("The head's push-ins may be 6 or 8 mm") |
-| 3.0067 | 3.0068 | Head plate onto the machine: tilt banner; narration says the level hang is v4's | review §2 |
+| 3.0067 | 3.0068 | Head plate onto the machine: tilt banner; narration says the level hang is v4's. The fasteners fact names the screw type once and "2 people" joins the time, so v2's three-line fact no longer runs into the next one | review §2 |
 | | 3.0069 (new) | Still `assets/head-tilt.png`: level, a 1° shim and the planned 1.5° about the bed, with back-reflection powers, the mount's slot shift and the sign check | review §2; README §3.2 |
 | 3.0068 | 3.0070 | f-theta lens: the used LINOS, in hand Dec 22-28, return window Jan 21-27; check its thread (M85 × 1) on arrival | review §9's receiving table |
 | 3.0081 | 3.0083 | S2 at a glance: the old EKSMA dump's three fasteners are counted as not used | review §5-§6 (Kentek replaces the EKSMA); `bought.csv` L9 |
@@ -45,7 +45,7 @@ new and 34 are changed; each carries `"v21"`.
 | 3.0133 | 3.0136 | Was "The rod's seal under the port"; now "...: port plate S", made Jan 6-8 in 117 EB, else Xometry "Fastest" (about $320) | review §4 |
 | 3.0143 | 3.0146 | FT-0 seals: the rod seals' row now sits in port plate S, not drawn | review §4 |
 | 3.0144 | 3.0147 | FT-0 time table: 61 min becomes 60 without the EKSMA's screw (FT-0-002) | review §5 |
-| 3.0189 | 3.0192 | "What waits": read at BASE21 (`budget-35k/out/later.csv`); the stale CW-5300DH row (L10w) dropped. The narration says "two piston upgrades" in place of "the Zaber stages", since a used Zaber recoater (M1d) was bought Dec 18 | `later.csv` and `bought.csv` at BASE21; review §5, §7 |
+| 3.0189 | 3.0192 | "What waits": read at BASE21 (`budget-35k/out/later.csv`); the stale CW-5300DH row (L10w) dropped. The narration says "two piston upgrades" in place of "the Zaber stages", since a used Zaber recoater (M1d) was bought Dec 18. Cells are cut at a word, so the narrow columns get room | `later.csv` and `bought.csv` at BASE21; review §5, §7 |
 | 3.0190 | 3.0193 | Gaps list: MK-09f's row now "measure Dec 22-26" | review §9 |
 | | 3.0194 (new) | "Gaps v2.1 added": 9 rows | brief |
 
