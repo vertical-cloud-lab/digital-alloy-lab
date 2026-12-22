@@ -65,7 +65,7 @@ REBUILD = [
      "front end must come between the Sharpie lines on the upper sonotrode.",
      []),
     (1988.25, "Done",
-     "IPA on the door seal and its face, door closed, air tubes and cable plugged back in.", []),
+     "IPA on the door seal and its face, door closed, air tubes and cable still plugged in.", []),
 ]
 
 

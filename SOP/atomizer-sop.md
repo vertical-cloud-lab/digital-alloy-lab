@@ -157,7 +157,7 @@ Pick the booster to suit the plate:
 ### Take the tower apart
 
 **Turn off the ultrasonic system before configuring the tower.** Clean the chamber first
-([Section 8](#8-powder-collection-and-cleaning)), or wear the respirator. Figure 10 shows each
+([Section 8](#8-powder-collection-and-cleaning)), and wear the respirator. Figure 10 shows each
 step.
 
 1. Unplug the two blue air tubes and the cable from the transducer, and hang them on their holder.
@@ -185,7 +185,7 @@ Figure 11 shows the steps.
 
 1. Check that every seal is clean and in its groove: the booster housing's sealing ring and the
    tower seal. Clean anything dirty with IPA. A missing seal leaks.
-2. Booster housing: seal in, housing over the booster so its wide flange matches the seal and then
+2. Booster housing: sealing ring in, housing over the booster so its wide flange matches the seal and then
    the connection point on the atomizer, holes lined up. Tighten its 4 hex screws until snug, no
    extra force.
 3. With the double-threaded connectors, hand-twist the transducer onto the outer end of the
@@ -204,7 +204,8 @@ Figure 11 shows the steps.
 
 ### Put the tower in the door
 
-8. Hang the guard plate (protective plate) on the inside of the door (Figure 8).
+8. Hang the guard plate (protective plate) on the inside of the door (Figure 8), if it isn't
+   already there.
 9. Put the tower seal over the lower sonotrode and onto the housing flange. Bring the tower up into
    the door gently and hold it while you fit the tower clamp: until the clamp is tight it doesn't
    hold the tower. Tighten the clamp as tight as you can by hand.
@@ -213,7 +214,7 @@ Figure 11 shows the steps.
     isn't seated can crack when the sonotrodes are tightened, and won't atomize well.
 12. Hand-twist on the upper sonotrode. Leave the plate turned a little past square: tightening
     swings it over.
-13. Torque the upper sonotrode to the lower one at **50 N·m** (17 mm wrench on the lower
+13. Torque the upper sonotrode to the lower one at **50 N·m** (#17 wrench on the lower
     sonotrode's flats).
 14. Turn the plate perpendicular to the door with the handles on the protective cup (Figure 9).
 15. Set the height of the tower with the gauge plate (the short Mo strip). Using your finger, press
@@ -222,7 +223,7 @@ Figure 11 shows the steps.
     doesn't, slide the tower up or down with the protective cup handles and measure again. Doing
     this roughly positions the plate in the right place for atomizing.
 16. Check that the plate is still perpendicular to the door.
-17. **TEST THE PLATE.** Scan again. Turn on `SCREEN` **Ultrasonic Start**. Wet-test by squirting
+17. **TEST THE PLATE.** Scan again (`SCREEN` **Ultrasonic Scan**). Turn on `SCREEN` **Ultrasonic Start**. Wet-test by squirting
     some IPA on the plate. **The whole plate should atomize evenly.** If there is a crack in the
     plate it should be visible in the atomizing lines. **Replace the plate if it is cracked.** If
     the plate doesn't atomize at all, adjust the ultrasonic settings or rebuild the tower. Turn off
@@ -340,28 +341,30 @@ Read steps 29–37 before you start: once the sealing rod lifts, things happen f
     4. To clear the nozzle if it clogs, especially near the end.
 35. If the plate isn't in the stream, or sits too high or too low, move it with the handles on the
     protective cup (Figure 9).
-36. Raise the amplitude only if it isn't atomizing. Write down any change.
+36. Raise the amplitude (`SCREEN` slider) only if it isn't atomizing. Write down any change.
 37. **Watch the `KEYPAD` display the whole time.** If the generator trips, the heating will stop,
     causing the nozzle to freeze.
 
 ### End of run
 
-38. When the crucible is empty, give one last **Turbo Press.** to clear the nozzle. Then quickly:
+38. When the crucible is empty, give one last `KEYPAD` **Turbo Press.** to clear the nozzle. Then quickly:
     `KEYPAD` press **Sealing Rod** (lowers the rod), turn on **Melting Pressure** (back from
     graining to melting pressure), press **Generator Stop**; `SCREEN` turn off
     **Ultrasonic Start**.
 39. `SCREEN`: once the vibration has stopped, turn off **Transducer Cooling**.
 40. `KEYPAD`: set the setpoint to **250 °C**, ready for the next run. Heating is already off.
-41. Write the [run log](#10-run-log) now. The machine keeps none.
+41. Start the [run log](#10-run-log) now: the machine keeps none. Add the weights, the powder's code
+    and the video links as you get them.
 
 ## 7. Cool Down and Shut Down
 
 1. Wait until the furnace is at about **400 °C**. Above 500 °C graphite degrades fast in air.
 2. `KEYPAD`: turn off **Melting Pressure**.
 3. Put on the respirator.
-4. `SCREEN`: turn off **Pressure Control**, then press **Vent Valve**. Open the chamber, holding the
-   laminated paper under the ultrasonic tower door ([Section 8](#8-powder-collection-and-cleaning),
-   step 1), and open the furnace lid for faster cooling. Remember the furnace is still about
+4. `SCREEN`: turn off **Pressure Control**, then press **Vent Valve**. Open the ultrasonic tower door
+   slowly, turning it so the tower and plate don't knock the chamber, with the laminated paper held
+   under it ([Section 8](#8-powder-collection-and-cleaning), step 1). Open the furnace lid for faster
+   cooling. Remember the furnace is still about
    400 °C.
 5. Write down the argon cylinder pressure and close the cylinder valve (Figure 5). A cylinder left
    open leaks empty.
@@ -403,18 +406,19 @@ get into every crevice. Use the anti-static brushes.
 ### Label and weigh
 
 12. Label the jar with a new 6-character code and add a row to the Excel sheet.
-13. Collect, bag and label the splashes from the splash plate. Weigh the powder, splashes,
-    catch-bowl metal and crucible leftovers separately. Keep and label everything.
+13. Collect, bag and label the splashes from the splash plate. Weigh the powder, splashes and
+    catch-bowl metal separately. Keep and label everything.
 
 ### Get the tower ready for the next run
 
-14. Take the plate off if it is cracked or the metal won't lift off ([Section 5](#take-the-tower-apart)).
+14. Take the plate off if it is cracked or the metal won't lift off ([Section 5](#take-the-tower-apart),
+    step 3).
     Log its condition. A plate usually lasts one run, sometimes two.
 15. If the next trial is a different alloy, wipe down the whole interior with IPA.
 
 ### Take apart and rebuild the furnace
 
-Once the furnace can be touched (Figure 7):
+Once the furnace can be touched, open its lid (Figure 7):
 
 16. Pull the safety pin, then lift out the sealing rod with its holder.
 17. Sealing rod: take it to the trash can and scrape off all slag and metal with pliers or a
@@ -424,7 +428,8 @@ Once the furnace can be touched (Figure 7):
     ceramic sleeve around its tip: it slides off and shatters if it drops. Set them down on top of
     the atomizer.
 19. Lift off the top insulation plate, then the insulation cylinder around the crucible.
-20. Unscrew the crucible counterclockwise and take it out. Take out any slag.
+20. Unscrew the crucible counterclockwise and take it out. Take out any slag and leftover metal;
+    weigh the leftovers and keep them, labeled.
 21. Nozzle, under the crucible: replace it with a new one if necessary.
 22. Make sure the crucible is clean (or use a new one) and screw it back in on top of the nozzle,
     with the nozzle seated in its holder.
