@@ -118,7 +118,7 @@ def front():
         sc.show(N["box"], 1.0 - 0.7 * min(1.0, u * 3))
     sc.step("F.2", "One camera, the HQ Camera (M12, 16 mm lens), on the port's axis and square to the glass; its lens "
             "goes down into the spigot.", 2.0, cams, hold=1.0,
-            labels=[("HQ Camera M12", world("front", (0, -14, 0)), (0.15, 0.35))])
+            labels=[("HQ Camera M12", world("front", (0, -25, 0)), (0.15, 0.35))])
     sc.step("F.3", "Pi 5 with its Active Cooler on four M2.5 inserts, over the camera. Its USB-C power comes out of the "
             "bottom wall.", 1.8, fly(sc, "front:pi", N["pi"], (0, 0, 1), 90.0), hold=0.8)
     def bez(u):

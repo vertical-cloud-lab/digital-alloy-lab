@@ -145,22 +145,37 @@ PI5_HOLES = [(sx * 29.0, sy * 24.5) for sx in (-1, 1) for sy in (-1, 1)]
 
 
 def hq_camera(m12: bool) -> cq.Workplane:
-    """HQ Camera (IMX477), from Raspberry Pi's drawing: board 38 x 38, four M2.5 holes 30 x 30 apart. The C/CS
-    version has the 36 mm mount ring (with the C adapter, 15 mm); the M12 version a lens holder with an M12 lens."""
-    b = rbox(0, 0, 38, 38, 0, 1.6, 1.0)
-    b = holes(b, HQ_HOLES, 2.7, -1, 3)
-    b = b.union(box(-7, 7, -17.5, -12.5, 1.6, 4.5))                # FPC connector, bottom edge, back side
+    """HQ Camera (IMX477), from the "Physical specification" page of Raspberry Pi's HQ Camera product brief
+    (February 2025, https://datasheets.raspberrypi.com/hq-camera/hq-camera-product-brief.pdf): board 38 x 38 x 1.4,
+    four M2.5 holes (2.75) 4 mm in from the edges, so 30 x 30 apart. Both versions carry a milled aluminum lens mount
+    on the board's front, with a 1/4-20 tripod tab (13.97 wide) that hangs 12.2 below the board's bottom edge, and the
+    camera connector on the back at the bottom edge (5.71 tall, 2.75 deep). The M12 version's mount is a 34.8 disc,
+    10.64 deep (12.04 to the board's back); the C/CS version's is the 36 mm focus ring, 14.43 deep, here with the
+    C-CS adapter and a 16 mm C-mount lens."""
+    b = rbox(0, 0, 38, 38, 0, HQ_PCB, 1.0)
+    b = holes(b, HQ_HOLES, 2.75, -1, 3)
+    b = b.union(box(-10, 10, -19, -19 + 5.71, HQ_PCB, HQ_PCB + 2.75))        # camera connector, bottom edge, back
     if m12:
-        b = b.union(rbox(0, 0, 20, 20, -9, 0, 1.0))               # M12 holder (its base on the board)
-        b = b.union(cyl(14.0, -25, -9))                             # 16 mm M12 lens, about 14 across
+        d, depth = HQ_M12_MOUNT
+        b = b.union(cyl(d, -depth, 0))                                       # aluminum mount, M12 x 0.5 thread
+        b = b.union(box(-HQ_TAB[0] / 2, HQ_TAB[0] / 2, -19 - HQ_TAB[1], -15, -depth, 0))     # tripod tab
+        b = b.union(cyl(15.95, -depth - 2.5, -depth))                        # lens lock ring
+        b = b.union(cyl(14.0, -HQ_M12_LENS, -depth - 2.5))                   # Commonlands CIL160 16 mm (est. size)
     else:
-        b = b.union(cyl(36.0, -15, 0))                              # CS mount ring + C-CS adapter
-        b = b.union(cyl(39.0, -65, -15))                            # 16 mm C-mount lens (39 x 50)
-        b = b.union(cyl(40.5, -77, -65))                            # hot mirror + variable ND, front-thread filters
+        depth = 14.43                                                        # 18.58 - 2.75 - 1.4
+        b = b.union(cyl(36.0, -depth, 0))                                    # CS mount and focus ring
+        b = b.union(box(-HQ_TAB[0] / 2, HQ_TAB[0] / 2, -19 - HQ_TAB[1], -15, -12.04 + HQ_PCB, 0))   # tripod tab
+        b = b.union(cyl(30.0, -depth - 5, -depth))                           # C-CS adapter, 5 mm
+        b = b.union(cyl(39.0, -depth - 55, -depth - 5))                      # 16 mm C-mount lens (39 x 50)
     return b
 
 
 HQ_HOLES = [(sx * 15.0, sy * 15.0) for sx in (-1, 1) for sy in (-1, 1)]
+HQ_PCB = 1.4                        # HQ Camera board thickness (Raspberry Pi's drawing)
+HQ_M12_MOUNT = (34.8, 10.64)        # M12 version's aluminum mount: diameter, depth in front of the board
+HQ_TAB = (13.97, 12.2)              # tripod tab: width, and how far it hangs below the board's bottom edge
+HQ_M12_LENS = 26.6                  # lens front ahead of the board's front face: the mount (10.64), lock ring (2.5) and
+#                                     about 13.5 of the CIL160's barrel (est.: Commonlands gives no length in text)
 
 
 def cm3_wide() -> cq.Workplane:
@@ -241,8 +256,10 @@ def display_bezel(d: dict, border: float, face: float, screw_pts, unit_name: str
 # weight presses it onto the face (about two thirds of it) and down onto the spigot (the rest); it would only tip off
 # with its center of mass more than 60 mm out from the face, and it is about 35 mm out. The furnace foot touches the
 # ring's back edge (D = 0), so nothing reaches over the ring's top either.
-F_CAM = "hq"                        # "hq": HQ Camera M12 + 16 mm, in the front Pi now; "cm3": Camera Module 3
-F_ZCAM = 10.0                       # camera board's front face, above the ring face
+F_CAM = "hq"                        # "hq": HQ Camera M12 + 16 mm (ME Order 13653); "cm3": Camera Module 3
+F_ZCAM = 10.0                       # Camera Module 3's board front face, above the ring face
+F_ZCAM_HQ = 11.5                    # HQ Camera's board front face: its mount's face is then 0.86 above the ring face,
+#                                     so the mount and tripod tab drop through the plate but stay clear of the spigot
 F_ZPI = 22.0                        # Pi 5 board's underside
 F_PLATE = 4.0                       # base plate on the ring face
 F_SPIGOT = 18.0                     # spigot depth below the ring face; the dish is 6 deep, so 12 mm grip the hole
@@ -265,10 +282,14 @@ def front_unit(cam: str = F_CAM) -> list[Piece]:
     # camera bosses (from the plate to the board's front face) and the lens opening through the plate
     if cam == "hq":
         for x, y in HQ_HOLES:
-            shell = shell.union(cyl(6.0, F_PLATE - 0.5, F_ZCAM, x, y))
-        shell = shell.cut(rbox(0, 0, 23.0, 23.0, -1, F_PLATE + 0.6, 1.0))              # M12 holder
-        shell = holes(shell, HQ_HOLES, 2.2, 0.5, F_ZCAM + 1)                            # M2.5 self-tapping
-        camera = Piece("hq_camera_m12", "front", place_local(hq_camera(True), (0, 0, F_ZCAM)), "bought", PCB,
+            shell = shell.union(cyl(6.0, F_PLATE - 0.5, F_ZCAM_HQ, x, y))
+        # the HQ's round aluminum mount and its tripod tab (toward 6 o'clock) drop through the plate; the hole is a
+        # 0.4 mm a side fit round the mount, so it centers the camera on the port's axis
+        shell = shell.cut(cyl(HQ_M12_MOUNT[0] + 2 * FIT, -1, F_PLATE + 0.6))
+        shell = shell.cut(box(-HQ_TAB[0] / 2 - FIT, HQ_TAB[0] / 2 + FIT, -19 - HQ_TAB[1] - 0.3, -15, 0.0,
+                              F_PLATE + 0.6))
+        shell = holes(shell, HQ_HOLES, 2.2, 0.5, F_ZCAM_HQ + 1)                         # M2.5 self-tapping
+        camera = Piece("hq_camera_m12", "front", place_local(hq_camera(True), (0, 0, F_ZCAM_HQ)), "bought", PCB,
                        "HQ Camera M12 + 16 mm M12 lens, on the port's axis", "cameras")
     else:
         for x, y in CM3_HOLES:

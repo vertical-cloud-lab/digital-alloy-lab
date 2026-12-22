@@ -79,7 +79,7 @@ def main():
     pl = H.placements(MD)["front"]
     n_in = -pl[:3, 2]                                   # into the chamber, along the port's axis
     up_f = pl[:3, 1]                                    # the ring's 12 o'clock
-    lens_hq = (pl @ np.array([0, 0, H.F_ZCAM - 25.0, 1.0]))[:3]
+    lens_hq = (pl @ np.array([0, 0, H.F_ZCAM_HQ - H.HQ_M12_LENS, 1.0]))[:3]
     lens_c3 = (pl @ np.array([0, 0, H.F_ZCAM - H.CM3_LENS, 1.0]))[:3]
     g = H.top_geometry(MD)
     cm3_px = 57.1 * 4.74 / g["melt_dist"] / 1.4e-3      # crucible bore across, in full-resolution pixels

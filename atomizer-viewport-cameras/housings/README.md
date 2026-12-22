@@ -6,6 +6,8 @@ First: one camera at the front, square to the window, with nothing screwed into 
 on a magnetic arm over the lid window. Then, for printing the front and door casings: the lip that reached down the
 side of the LED ring is gone, their STEP files hold only the printed parts, and each casing's bottom and top have a
 print file of their own, the front's TPU sleeve a body of its own ([Printing](#printing-the-front-and-door-casings)).
+Later that day the front's HQ Camera was redrawn to Raspberry Pi's drawing, and the plate given a hole and a slot for
+its mount ([The HQ Camera in the front casing](#the-hq-camera-in-the-front-casing)).
 Each housing is built around its parts' published drawings: Raspberry Pi 5, HQ Camera, Camera Module 3, Touch
 Display 2 (5 in), and the Elecrow 5 in HDMI display.
 
@@ -38,12 +40,13 @@ Display 2 (5 in), and the Elecrow 5 in HDMI display.
 | [`animate.py`](animate.py) | the GIFs, stills and sections, on the machine model in [`viz3d/`](viz3d/) |
 | [`camera_views.py`](camera_views.py) | what the front and top cameras see from where the housings hold them |
 | [`print_views.py`](print_views.py) | `renders/print_files.png`: what is in each of the front and door casings' STEP files |
+| [`hq_fit.py`](hq_fit.py) | `renders/hq_fit.png`: how the HQ Camera M12 sits in the front casing's bottom |
 
 ## Printed parts
 
 | Part | Size (mm) | Material | Print | ≈ g |
 |---|---|---|---|---|
-| [front_box](exports/stl/front_box.stl) | 138 × 138 × 63 | PETG, black | standing on the spigot (18 mm under the plate), supports under the plate and inside the spigot | 153 |
+| [front_box](exports/stl/front_box.stl) | 138 × 138 × 63 | PETG, black | standing on the spigot (18 mm under the plate), supports under the plate and inside the spigot | 150 |
 | [front_sleeve](exports/stl/front_sleeve.stl) | 65.4 across flats × 11.5 | TPU 95A | with the box (a body of `front_bottom.step`), or alone, upright | 4 |
 | [front_bezel](exports/stl/front_bezel.stl) | 135 × 109 × 18 | PETG, black | face down | 80 |
 | [door_box](exports/stl/door_box.stl) | 154 × 104 × 46 | PETG, black | standing on the skirt (12 mm under the back), supports under the back | 115 |
@@ -52,7 +55,7 @@ Display 2 (5 in), and the Elecrow 5 in HDMI display.
 | [top_camera_pod](exports/stl/top_camera_pod.stl), [lid](exports/stl/top_pod_lid.stl) | 32 × 53 × 18, 32 × 32 × 5 | ASA | front face down, supports under the rod socket; lid flat | 17 |
 | [top_display_box](exports/stl/top_display_box.stl), [bezel](exports/stl/top_display_bezel.stl) | 96 × 102 × 44, 96 × 98 × 11 | PETG | on its back; bezel face down | 118 |
 
-About 465 cm³ in all, about 590 g solid (the front and door casings 337 cm³, about 430 g). The largest part is the
+About 463 cm³ in all, about 590 g solid (the front and door casings 334 cm³, about 425 g). The largest part is the
 door box (154 × 104 mm), so everything fits an A1 mini's 180 mm bed as well as the H2D's.
 [`front_box_cm3`](exports/stl/front_box_cm3.stl) replaces `front_box` if the front camera is a Camera Module 3.
 
@@ -100,9 +103,30 @@ ring, and nothing reaches down its sides (the lip that cupped its bottom facets 
   face, and the spigot takes the rest, which pulls it down the slope. It would only tip off with its center of mass more
   than 60 mm out from the ring's face; it is about 35 mm out. To take it off, pull it straight out.
 
-Inside: the HQ Camera M12 (16 mm lens) on four M2.5 bosses, its lens down in the spigot about 20 mm above the glass;
-the Pi 5 with its Active Cooler on four M2.5 inserts over it, USB-C out through the bottom wall; and the 5 in HDMI
-screen in the bezel, which closes the box with four M3 screws into inserts.
+Inside: the HQ Camera M12 (16 mm lens) on four M2.5 bosses, its round mount and tripod tab down through the plate
+([below](#the-hq-camera-in-the-front-casing)) and its lens about 20 mm above the glass; the Pi 5 with its Active
+Cooler on four M2.5 inserts over it, USB-C out through the bottom wall; and the 5 in HDMI screen in the bezel, which
+closes the box with four M3 screws into inserts.
+
+### The HQ Camera in the front casing
+
+![The HQ Camera M12 in the front casing's bottom](renders/hq_fit.png)
+
+The front casing is drawn for the **HQ Camera, M12 version** (PiShop, on ME Order 13653 with the Commonlands CIL160
+16 mm lens), to the "Physical specification" page of Raspberry Pi's
+[product brief](https://datasheets.raspberrypi.com/hq-camera/hq-camera-product-brief.pdf) (February 2025): a 38 × 38
+board with four M2.5 holes 30 mm apart, and on its front a **34.8 mm round aluminum mount**, 10.64 mm deep, with a
+**1/4-20 tripod tab** 13.97 mm wide that hangs 12.2 mm below the board. Until 22 December the model had a generic
+20 mm square lens holder instead, and the plate a 23 mm square hole, so the real camera would not have seated (left).
+Now the plate has a 35.6 mm hole (0.4 mm a side, so it centers the camera on the port's axis) and a slot for the tab
+toward 6 o'clock, and the bosses are 1.5 mm taller (`F_ZCAM_HQ`), so the mount's face sits 0.86 mm above the ring's
+face, clear of the spigot. The four screws go in from behind the board. The tab's 0.3 mm end gap and the lens's
+length (about 13.5 mm past the lock ring, estimated: Commonlands gives no length in text) are the numbers to check.
+
+The original **C/CS-mount HQ Camera** has the same board and holes but does not fit this casing: its 36 mm focus
+ring (14.4 mm deep) is wider than the plate's hole, and its lenses are long enough to reach the glass (the 16 mm
+C-mount lens is 39 × 50 mm, on a 5 mm adapter). `hq_camera(False)` draws it; with that lens the camera would have to
+sit about 30 mm further from the ring, in a taller casing.
 
 **Door.** A skirt (78.8 mm bore) slips 12 mm over the window's DN40 nut and centers the unit. Four 8 × 3 mm N52
 magnets in the back wall sit on the nut's face, outside the PTFE ring. A shallow recess clears the PTFE ring. The
@@ -201,6 +225,9 @@ center 1056.4 high, was 1060). The lid window's height off the floor is still th
 - **The 41° reading** no longer changes a printed part, now that the camera is square to the glass. It moves where the
   plate sits in the front camera's picture, by up to 8°. It is `PORT_TILT` in `viz3d/model.py`.
 - **The front camera's lens:** see "What the cameras see". The 16 mm lens only just catches the landing point.
+- **The front HQ Camera's fit:** the bottom 30 mm of `front_bottom.step` (spigot, sleeve, plate and the camera's
+  bosses) is a test print for both fits: try it in the ring's hole, and screw the camera onto it. If yours is the C/CS-mount HQ Camera, it doesn't fit this
+  casing; see [The HQ Camera in the front casing](#the-hq-camera-in-the-front-casing).
 - **The Neoteck base's size** is not on its listing; the dock assumes 50 × 60 mm (`T_BASE`). Measure the base before
   printing the dock. The arm's lengths are the listing's, read as joint to joint.
 - **Unmeasured:** how far the door window's nut stands off the door (the skirt is 12 mm deep, so the nut must stand
