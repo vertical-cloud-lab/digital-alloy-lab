@@ -546,6 +546,19 @@ def edits(c: dict) -> dict:
         facts=[F("Status", "pending", "gap"), F("Cost", "$690 if it went through", "source"),
                F("Needed by", "Mon Jan 4", "source"), F("Cutouts", "VF-4, from Wed Jan 6", "source"),
                F("Fallback", "a second box, about $700", "estimate")]))
+    E["1.0036"] = ("The room oxygen monitor: a Macurco OX-6", dict(
+        facts_set={"In hand": F("In hand", "Jan 11-12 (Jan 4 list)", "model")}))
+    E["1.0038"] = ("The board's enclosure: a Hammond 1590D", dict(
+        facts_set={"In hand": F("In hand", "Jan 8-11 (Jan 4 list)", "model")}))
+    E["1.0098"] = ("Two open PRs disagree on the analyzer", dict(
+        facts_set={"Window": F("Window", "closes Jan 22-29", "estimate"),
+                   "Argon test": F("Argon test", "once G1b is in, about Jan 19", "model")}))
+    E["1.0100"] = ("The room oxygen monitor stays sealed", dict(
+        say="The room oxygen monitor goes back only unopened, so it stays sealed until its test. It is on the "
+            "January 4 list and lands about January 11. Then power it from 24 volts, read room air, and let a "
+            "little argon into a bag over its sensor. It passes if it reads 20.9 percent in air, falls in argon, "
+            "and trips its alarm relay at 19.5.",
+        facts_set={"Test": F("Test", "after it lands, about Jan 11-12", "model")}))
     E["1.0037"] = ("The scan controller board: 5 from JLCPCB", dict(
         say="The scan controller board: five boards assembled by J L C P C B in Shenzhen, bought on December 18 "
             "for about $580 with U P S duties prepaid. They land January 4 to 7. Custom boards can't go back; a "
