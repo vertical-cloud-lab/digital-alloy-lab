@@ -1,0 +1,59 @@
+{
+ "name": "top_unit_assembly",
+ "fps": 15,
+ "n_frames": 362,
+ "size": [
+  1280,
+  720
+ ],
+ "substeps": [
+  {
+   "label": "T.0",
+   "caption": "The lid window, as measured: 68 x 58 mm on a 45 deg facet. The arm stands on the blue cabinet, whose top is 1603 mm (63 1/8 in) off the floor.",
+   "start_frame": 0,
+   "end_frame": 57
+  },
+  {
+   "label": "T.1",
+   "caption": "A printed dock with four magnets sits on the cabinet top where Gage pointed. The Neoteck magnetic base slides into it, and its switch turns the magnet on.",
+   "start_frame": 58,
+   "end_frame": 96
+  },
+  {
+   "label": "T.2",
+   "caption": "The base's two arms (5 in and 4.5 in) lock with one knob. Its clamp holds a 3/8 in steel rod, 10 in long.",
+   "start_frame": 97,
+   "end_frame": 135
+  },
+  {
+   "label": "T.3",
+   "caption": "Camera pod (ASA) on the rod's end: a Camera Module 3, its lens 200 mm from the window on the line to the melt. An M3 set screw holds it on the rod.",
+   "start_frame": 136,
+   "end_frame": 174
+  },
+  {
+   "label": "T.4",
+   "caption": "The Pi 5 and the 2.8 in screen go in a box beside the dock, facing the operator; a 1 m camera cable runs along the arm.",
+   "start_frame": 175,
+   "end_frame": 210
+  },
+  {
+   "label": "T.5",
+   "caption": "The camera looks through the window to the melt, 68 deg below level and 23 deg off the window's normal, 448 mm away.",
+   "start_frame": 211,
+   "end_frame": 250
+  },
+  {
+   "label": "T.6",
+   "caption": "The lid opens and closes past the arm: in the model the nearest gap is 79 mm. Check it on the machine before the first run.",
+   "start_frame": 251,
+   "end_frame": 304
+  },
+  {
+   "label": "T.7",
+   "caption": "To take it off, switch the magnet off and lift the base out of the dock. It goes back in the same spot, aimed as before, as long as the knob stays locked.",
+   "start_frame": 305,
+   "end_frame": 361
+  }
+ ]
+}

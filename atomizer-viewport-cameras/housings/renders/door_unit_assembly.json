@@ -1,0 +1,41 @@
+{
+ "name": "door_unit_assembly",
+ "fps": 15,
+ "n_frames": 246,
+ "size": [
+  1280,
+  720
+ ],
+ "substeps": [
+  {
+   "label": "D.0",
+   "caption": "The door window, as measured: a DN40 nut (78 mm), 34.6 mm under the furnace and 8 mm above the stack's flange. A magnet holds on the nut and on the door.",
+   "start_frame": 0,
+   "end_frame": 61
+  },
+  {
+   "label": "D.1",
+   "caption": "Printed box (black PETG): a skirt slips over the nut and four 8 x 3 mm magnets sit on its face. The box is offset up and toward the front, clear of the hinge plate and the flange.",
+   "start_frame": 62,
+   "end_frame": 106
+  },
+  {
+   "label": "D.2",
+   "caption": "Camera Module 3 Wide on the window's axis, its lens 1 mm into the nut's opening.",
+   "start_frame": 107,
+   "end_frame": 145
+  },
+  {
+   "label": "D.3",
+   "caption": "The Pi 5 screws onto the Touch Display 2's back, as Raspberry Pi intends; the bezel holds the display and closes the box with four M3 screws.",
+   "start_frame": 146,
+   "end_frame": 187
+  },
+  {
+   "label": "D.4",
+   "caption": "Onto the window: the skirt centers it on the nut, the magnets hold it. Pull it off before opening the door.",
+   "start_frame": 188,
+   "end_frame": 245
+  }
+ ]
+}

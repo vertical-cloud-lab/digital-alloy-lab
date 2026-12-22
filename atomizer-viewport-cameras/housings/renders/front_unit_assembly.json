@@ -1,0 +1,53 @@
+{
+ "name": "front_unit_assembly",
+ "fps": 15,
+ "n_frames": 352,
+ "size": [
+  1280,
+  720
+ ],
+ "substeps": [
+  {
+   "label": "F.0",
+   "caption": "The front port, as measured on 21 Dec: AMAZEMET's LED ring sits on the DN100 window nut; its axis rises 41 deg. The furnace's foot touches the ring's back edge, so the unit stays inside the ring's face.",
+   "start_frame": 0,
+   "end_frame": 61
+  },
+  {
+   "label": "F.1",
+   "caption": "The casing's bottom (black PETG): a 12-sided spigot in a TPU sleeve (teal) fits the ring's 12-sided hole. Nothing screws into the ring or reaches down its sides.",
+   "start_frame": 62,
+   "end_frame": 106
+  },
+  {
+   "label": "F.2",
+   "caption": "One camera, the HQ Camera (M12, 16 mm lens), on the port's axis and square to the glass; its lens goes down into the spigot.",
+   "start_frame": 107,
+   "end_frame": 151
+  },
+  {
+   "label": "F.3",
+   "caption": "Pi 5 with its Active Cooler on four M2.5 inserts, over the camera. Its USB-C power comes out of the bottom wall.",
+   "start_frame": 152,
+   "end_frame": 190
+  },
+  {
+   "label": "F.4",
+   "caption": "The 5 in HDMI screen sits in the casing's top, the bezel, which closes the box with four M3 screws into inserts.",
+   "start_frame": 191,
+   "end_frame": 229
+  },
+  {
+   "label": "F.5",
+   "caption": "Onto the ring: the spigot pushes into the hole and the plate sits on the ring's face. The port slopes, so the unit's own weight holds it on. Pull it straight off.",
+   "start_frame": 230,
+   "end_frame": 291
+  },
+  {
+   "label": "F.6",
+   "caption": "From the side: the unit stands 62 mm off the ring along the port's axis, and the screen faces the operator, tipped back 41 deg.",
+   "start_frame": 292,
+   "end_frame": 351
+  }
+ ]
+}
