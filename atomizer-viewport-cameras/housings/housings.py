@@ -11,7 +11,11 @@ measurement that changes only moves what touches it:
   edge (the star knob);
 * top: world axes, origin on the cabinet top under the magnetic base's center.
 
-    python housings.py          # -> exports/<unit>_unit.step, exports/stl/*.stl, exports/parts.json
+    python housings.py              # -> exports/<unit>_unit.step, exports/print/*.step, exports/stl/*.stl, parts.json
+    python housings.py front door   # only those units' files (parts.json still covers all three)
+
+The front and door units' STEP files hold only their printed casings; exports/print/ has one STEP per printed part of
+those casings (bottom = box, top = bezel), laid on the bed, the front's TPU sleeve a body of its own (PRINT_FILES).
 
 place() puts each unit on the machine model in viz3d/ (also used by animate.py).
 """
@@ -30,8 +34,8 @@ HERE = Path(__file__).resolve().parent
 OUT = HERE / "exports"
 
 # ---------------------------------------------------------------------------------------------- measured on the machine
-# Gage Erickson's photos and comments on #147: 21 Dec 2026, first set (IMG_0809-0821, read in ../measure/2026-12-21-photos)
-# and second set (IMG_0826-0829, read in ../measure/2026-12-22-photos). "est." = not measured, an estimate to check.
+# Gage Erickson's photos and comments on #147, 21 Dec 2026: first set (IMG_0809-0821) and second set (IMG_0826-0829),
+# both read in ../measure/2026-12-21-photos. "est." = not measured, an estimate to check.
 MEAS = dict(
     ring_af=(168.0, "LED ring across flats: 12 sides of 45 mm (IMG_0810); 170 across by tape (IMG_0809)"),
     ring_depth=(49.0, "LED ring depth, front face to back edge: A = 49 (comment); 48.x on the caliper (IMG_0826)"),
@@ -202,9 +206,11 @@ class Piece:
     step: str = ""       # animation step it arrives in
     material: str = ""
     print_shape: cq.Shape | None = None   # the STL's orientation, when it differs from the mounted one
+    print_flip: bool = False              # printed turned over (face down), when print_shape is not given
 
 
 PRINT_COL = {"front": (0.16, 0.17, 0.19), "door": (0.16, 0.17, 0.19), "top": (0.80, 0.42, 0.12)}
+TPU_COL = (0.05, 0.62, 0.66)              # teal, so the TPU body stands out; print it in any color of TPU
 PCB = (0.10, 0.45, 0.22)
 ALU = (0.72, 0.74, 0.77)
 BLACK = (0.08, 0.08, 0.09)
@@ -229,56 +235,33 @@ def display_bezel(d: dict, border: float, face: float, screw_pts, unit_name: str
 
 
 # ======================================================================================================== front unit
-# One camera, on the port's axis and square to the glass (Gage, 22 Dec). Nothing screws into AMAZEMET's LED ring:
-# a 12-sided spigot in a TPU sleeve grips the ring's 12-sided hole, and a lip on the plate's lower edge cups the
-# ring's bottom three facets. The port slopes, so the unit's weight presses it onto the ring's face and down into
-# the lip (it would only tip off with its center of mass more than 60 mm out from the face; it is about 35 mm out).
-# The furnace foot touches the ring's back edge (D = 0), so nothing reaches over the ring's top.
+# One camera, on the port's axis and square to the glass (Gage, 22 Dec). Nothing screws into AMAZEMET's LED ring, and
+# nothing reaches down its sides (Gage, 22 Dec: the lip that cupped its bottom facets is gone): a 12-sided spigot in a
+# TPU sleeve grips the ring's 12-sided hole, and the plate sits on the ring's face. The port slopes, so the unit's
+# weight presses it onto the face (about two thirds of it) and down onto the spigot (the rest); it would only tip off
+# with its center of mass more than 60 mm out from the face, and it is about 35 mm out. The furnace foot touches the
+# ring's back edge (D = 0), so nothing reaches over the ring's top either.
 F_CAM = "hq"                        # "hq": HQ Camera M12 + 16 mm, in the front Pi now; "cm3": Camera Module 3
 F_ZCAM = 10.0                       # camera board's front face, above the ring face
 F_ZPI = 22.0                        # Pi 5 board's underside
 F_PLATE = 4.0                       # base plate on the ring face
 F_SPIGOT = 18.0                     # spigot depth below the ring face; the dish is 6 deep, so 12 mm grip the hole
 F_SLEEVE = 1.2                      # TPU sleeve's wall; printed 0.2 mm a side bigger than the hole, so it grips
-F_LIP = 18.0                        # how far the lip reaches back over the ring's tapered rim (the taper is 27 mm)
 F_BORDER = 6.5                      # bezel border round the display pocket
 F_BOXZ = 45.0                       # top of the box = back of the display
-RING_TAPER = M["ring_depth"] - 22.0     # the ring's rim tapers from 168 across flats to the 140 face over this
-
-
-def ring_af(z: float) -> float:
-    """Across flats of the LED ring's outside at depth z (z <= 0) below its face."""
-    t = min(max(-z / RING_TAPER, 0.0), 1.0)
-    return M["ring_face"] + (M["ring_af"] - M["ring_face"]) * t
-
-
-def ngon_loft(n, af0, z0, af1, z1) -> cq.Workplane:
-    """A regular n-gon frustum, af0 across flats at z0 to af1 at z1, a flat at the top (+y), as ngon()."""
-    k = 1.0 / math.cos(math.pi / n)
-    return (cq.Workplane("XY").workplane(offset=z0).polygon(n, af0 * k)
-            .workplane(offset=z1 - z0).polygon(n, af1 * k).loft()
-            .rotate((0, 0, 0), (0, 0, 1), 180.0 / n))
 
 
 def front_unit(cam: str = F_CAM) -> list[Piece]:
     d = ELECROW5
     ow, oh = d["w"] + 2 * FIT + 2 * F_BORDER, d["h"] + 2 * FIT + 2 * F_BORDER
     bez_pts = [(sx * 40.0, sy * (oh / 2 - F_BORDER / 2 - 0.6)) for sx in (-1, 1) for sy in (-1, 1)]
-    # --- box: base plate (12 sides, inside the ring face), walls, spigot, lip
+    # --- box: base plate (12 sides, inside the ring face), walls, spigot
     shell = ngon(12, M["ring_face"] - 2.0, 0, F_PLATE)
     shell = shell.union(rbox(0, 0, ow, oh, 0, F_BOXZ, 4.0))
     shell = shell.cut(rbox(0, 0, ow - 2 * WALL, oh - 2 * WALL, F_PLATE, F_BOXZ + 1, 2.0))
     hole = M["ring_hole"]
     sp_af = hole + 0.4 - 2 * F_SLEEVE                                   # 63.0: the sleeve's bore
     shell = shell.union(ngon(12, sp_af, -F_SPIGOT, 0.0)).cut(ngon(12, sp_af - 2 * WALL, -F_SPIGOT - 1, 0.5))
-    # lip: cups the ring's tapered rim on its bottom three facets (5, 6 and 7 o'clock), FIT clear of it
-    z_lip = -F_LIP
-    outer = ngon_loft(12, ring_af(z_lip) + 2 * (FIT + WALL), z_lip, ring_af(0) + 2 * (FIT + WALL), 0.0)
-    outer = outer.union(ngon(12, ring_af(0) + 2 * (FIT + WALL), 0.0, F_PLATE))
-    inner = ngon_loft(12, ring_af(z_lip - 1) + 2 * FIT, z_lip - 1, ring_af(0) + 2 * FIT, 0.0)
-    wedge = (cq.Workplane("XY").polyline([(0, 0), (-300, -300), (300, -300)]).close()
-             .extrude(F_PLATE + F_LIP + 4).translate((0, 0, -F_LIP - 2)))
-    shell = shell.union(outer.intersect(wedge).cut(inner))
     # camera bosses (from the plate to the board's front face) and the lens opening through the plate
     if cam == "hq":
         for x, y in HQ_HOLES:
@@ -315,13 +298,13 @@ def front_unit(cam: str = F_CAM) -> list[Piece]:
     sfx = "" if cam == "hq" else "_cm3"
     return [
         Piece("front_box" + sfx, "front", shell.val(), "print", PRINT_COL["front"],
-              "base plate, spigot, lip, walls, camera and Pi bosses; print standing on the spigot and lip (both end "
-              "18 mm under the plate), supports under the plate", "box", "PETG, black"),
-        Piece("front_sleeve", "front", sleeve.val(), "print", (0.05, 0.05, 0.06),
-              "TPU sleeve on the spigot: grips the ring's hole (0.2 mm a side); print upright", "box", "TPU 95A",
-              sleeve.val().translate(cq.Vector(0, 0, F_SPIGOT))),
+              "the casing's bottom: base plate, spigot, walls, camera and Pi bosses; print standing on the spigot "
+              "(18 mm under the plate), supports under the plate and inside the spigot", "box", "PETG, black"),
+        Piece("front_sleeve", "front", sleeve.val(), "print", TPU_COL,
+              "TPU sleeve on the spigot: grips the ring's hole (0.2 mm a side); its own body in the bottom's print "
+              "file, or print it alone, upright", "box", "TPU 95A"),
         Piece("front_bezel", "front", bezel.val(), "print", PRINT_COL["front"],
-              "holds the 5 in display; print face down", "bezel", "PETG, black"),
+              "the casing's top: holds the 5 in display; print face down", "bezel", "PETG, black", print_flip=True),
         camera,
         Piece("pi5", "front", place_local(pi5(), (0, 0, F_ZPI)), "bought", PCB, "Pi 5 + Active Cooler", "pi"),
         Piece("display_5in_hdmi", "front", place_local(display(**d), (0, 0, F_BOXZ + d["t"])), "bought", BLACK,
@@ -414,9 +397,11 @@ def door_unit() -> list[Piece]:
     pi = pi5().val().rotate(cq.Vector(0, 0, 0), cq.Vector(1, 0, 0), 180).translate(cq.Vector(ox, oy, D_BOXZ))
     return [
         Piece("door_box", "door", shell.val(), "print", PRINT_COL["door"],
-              "skirt over the window nut, magnet pockets, camera bosses; print on its back", "box", "PETG, black"),
+              "the casing's bottom: skirt over the window nut, magnet pockets, camera bosses; print standing on the "
+              "skirt (12 mm under the back), supports under the back", "box", "PETG, black"),
         Piece("door_bezel", "door", bezel.val(), "print", PRINT_COL["door"],
-              "holds the Touch Display 2; print face down", "bezel", "PETG, black"),
+              "the casing's top: holds the Touch Display 2; print face down", "bezel", "PETG, black",
+              print_flip=True),
         Piece("magnets", "door", magnets.val(), "bought", MAGNET_COL, "4 x N52 discs 8 x 3, glued in", "box"),
         Piece("cm3_wide", "door", place_local(cm3_wide(), (0, 0, D_ZCAM)), "bought", PCB, "Camera Module 3 Wide",
               "cameras"),
@@ -712,29 +697,90 @@ def front_cm3_box() -> Piece:
     return [p for p in front_unit("cm3") if p.name == "front_box_cm3"][0]
 
 
-def export(P: list[Piece]) -> dict:
+# Print files (Gage, 22 Dec): one STEP for each printed part of the front and door casings, its bottom (the box) and
+# its top (the bezel), each laid on the bed the way it prints. The front bottom carries the TPU sleeve as a body of its
+# own, on the spigot where it goes: slicers load each body of a STEP as a part of one object, so the sleeve can be given
+# TPU and printed with the box on a two-nozzle printer (the H2D), or the two printed apart from their STLs.
+PRINT_FILES = {
+    "front_bottom": ("front_box", "front_sleeve"),
+    "front_top": ("front_bezel",),
+    "door_bottom": ("door_box",),
+    "door_top": ("door_bezel",),
+    "front_bottom_cm3": ("front_box_cm3", "front_sleeve"),      # if the front camera becomes a Camera Module 3
+}
+CASING_ONLY = ("front", "door")     # <unit>_unit.step holds only the printed casing; the top's keeps its bought parts
+MATERIAL_TAG = {"PETG, black": "PETG", "TPU 95A": "TPU", "PETG": "PETG", "ASA": "ASA"}
+
+
+def bed_matrix(shapes, flip: bool = False) -> np.ndarray:
+    """The rigid move that lays these shapes on a print bed together: turned over about x if flip (face down), then
+    centered on x = y = 0 with the lowest point at z = 0."""
+    r = np.diag([1.0, -1.0, -1.0, 1.0]) if flip else np.eye(4)
+    bbs = [moved(s, r).BoundingBox() for s in shapes]
+    t = np.eye(4)
+    t[:3, 3] = (-(min(b.xmin for b in bbs) + max(b.xmax for b in bbs)) / 2,
+                -(min(b.ymin for b in bbs) + max(b.ymax for b in bbs)) / 2, -min(b.zmin for b in bbs))
+    return t @ r
+
+
+def print_shape(p: Piece) -> cq.Shape:
+    """The piece alone, laid on the bed the way it prints (as its STL)."""
+    if p.print_shape is not None:
+        return p.print_shape
+    return moved(p.shape, bed_matrix([p.shape], p.print_flip))
+
+
+def print_file_bodies(P: list[Piece], stem: str) -> list[tuple[Piece, cq.Shape]]:
+    """The bodies of one print file, laid on the bed together (they keep their places relative to each other)."""
+    by_name = {p.name: p for p in P}
+    ps = [by_name[n] for n in PRINT_FILES[stem]]
+    m = bed_matrix([p.shape for p in ps], ps[0].print_flip)
+    return [(p, moved(p.shape, m)) for p in ps]
+
+
+def export(P: list[Piece], units=("front", "door", "top")) -> dict:
+    """Writes the files of `units` (STEP, print STEPs, STLs) and returns parts.json's content for all of them."""
     (OUT / "stl").mkdir(parents=True, exist_ok=True)
-    info = {"units": {}, "parts": []}
+    (OUT / "print").mkdir(parents=True, exist_ok=True)
+    P = P + [front_cm3_box()]
+    info = {"units": {}, "print_files": [], "parts": []}
     for u in ("front", "door", "top"):
+        keep = ("print",) if u in CASING_ONLY else ("print", "bought")
         assy = cq.Assembly(name=f"{u}_unit")
         for p in P:
-            if p.unit == u and p.kind != "machine":
+            if p.unit == u and p.kind in keep and not p.name.endswith("_cm3"):
                 assy.add(p.shape, name=p.name, color=cq.Color(*p.color))
         path = OUT / f"{u}_unit.step"
-        assy.export(str(path))
-        ctx = cq.Assembly(name=f"{u}_unit_on_port")
-        for p in P:
-            if p.unit == u:
-                ctx.add(p.shape, name=p.name, color=cq.Color(*p.color))
-        if u != "top":
-            ctx.export(str(OUT / f"{u}_unit_with_port.step"))
-        info["units"][u] = str(path.relative_to(HERE))
-    for p in P + [front_cm3_box()]:
+        if u in units:
+            assy.export(str(path))
+        info["units"][u] = dict(step=str(path.relative_to(HERE)), holds=" + ".join(assy.children[i].name
+                                for i in range(len(assy.children))))
+    for stem in PRINT_FILES:
+        bodies = print_file_bodies(P, stem)
+        u = bodies[0][0].unit
+        path = OUT / "print" / f"{stem}.step"
+        assy = cq.Assembly(name=stem)
+        for p, s in bodies:
+            assy.add(s, name=f"{p.name}_{MATERIAL_TAG[p.material]}", color=cq.Color(*p.color))
+        if u in units:
+            assy.export(str(path))
+        bb = cq.Compound.makeCompound([s for _, s in bodies]).BoundingBox()
+        rec = dict(file=str(path.relative_to(HERE)), bodies=[f"{p.name}_{MATERIAL_TAG[p.material]}" for p, _ in bodies],
+                   materials=[p.material for p, _ in bodies],
+                   bbox_mm=[round(bb.xlen, 1), round(bb.ylen, 1), round(bb.zlen, 1)],
+                   on_bed=[round(bb.zmin, 3), round(bb.zmax, 1)], valid=all(s.isValid() for _, s in bodies))
+        if len(bodies) > 1:
+            a, b = bodies[0][1], bodies[1][1]
+            rec["bodies_overlap_mm3"] = round(a.intersect(b).Volume(), 3)
+            rec["bodies_gap_mm"] = round(a.distance(b), 3)
+        info["print_files"].append(rec)
+    for p in P:
         if p.kind != "print":
             continue
         path = OUT / "stl" / f"{p.name}.stl"
-        ps = p.print_shape if p.print_shape is not None else p.shape
-        cq.exporters.export(cq.Workplane().add(ps), str(path), tolerance=0.05, angularTolerance=0.15)
+        ps = print_shape(p)
+        if p.unit in units:
+            cq.exporters.export(cq.Workplane().add(ps), str(path), tolerance=0.05, angularTolerance=0.15)
         bb = ps.BoundingBox()
         vol = ps.Volume() / 1000.0
         info["parts"].append(dict(name=p.name, unit=p.unit, material=p.material, note=p.note,
@@ -797,8 +843,9 @@ ARM_PIECES = {"base_arms", "base_clamp", "rod", "top_camera_pod", "top_pod_lid",
 
 
 if __name__ == "__main__":
+    UNITS = tuple(sys.argv[1:]) or ("front", "door", "top")      # which units' files to write; parts.json covers all
     P = all_pieces()
-    info = export(P)
+    info = export(P, UNITS)
     info["top_geometry"] = {k: (np.round(v, 1).tolist() if isinstance(v, np.ndarray) else round(v, 2))
                             for k, v in top_geometry().items()}
     info["measurements"] = {k: dict(value=v[0], source=v[1]) for k, v in MEAS.items()}
@@ -807,6 +854,8 @@ if __name__ == "__main__":
     (OUT / "parts.json").write_text(json.dumps(info, indent=1) + "\n")
     for p in info["parts"]:
         print(f"{p['name']:22s} {p['bbox_mm']} {p['volume_cm3']:6.1f} cm3 valid={p['valid']}")
+    for f in info["print_files"]:
+        print(f)
     print("overlaps:", info["checks"]["overlaps"])
     print("by design:", info["checks"]["by_design"])
     print("lid swing:", info["checks"]["lid_swing_top_unit"])

@@ -1,14 +1,17 @@
 # Housings for the three viewport cameras
 
 Printed housings for the rePowder's three camera units (#147), drawn in CadQuery from Gage Erickson's measurements of
-21 December ([readings](../measure/2026-12-21-photos/README.md)) and changed on 22 December after his review: one
-camera at the front, square to the window, with nothing screwed into the LED ring; and a Camera Module 3 on a
-magnetic arm over the lid window. Each housing is built around its parts' published drawings: Raspberry Pi 5, HQ
-Camera, Camera Module 3, Touch Display 2 (5 in), and the Elecrow 5 in HDMI display.
+21 December ([readings](../measure/2026-12-21-photos/README.md)) and changed twice on 22 December after his reviews.
+First: one camera at the front, square to the window, with nothing screwed into the LED ring; and a Camera Module 3
+on a magnetic arm over the lid window. Then, for printing the front and door casings: the lip that reached down the
+side of the LED ring is gone, their STEP files hold only the printed parts, and each casing's bottom and top have a
+print file of their own, the front's TPU sleeve a body of its own ([Printing](#printing-the-front-and-door-casings)).
+Each housing is built around its parts' published drawings: Raspberry Pi 5, HQ Camera, Camera Module 3, Touch
+Display 2 (5 in), and the Elecrow 5 in HDMI display.
 
 | Unit | Window | Holds on by | Camera | Display |
 |---|---|---|---|---|
-| **Front** | the front port (DN100), through AMAZEMET's LED ring | a 12-sided spigot in a TPU sleeve in the ring's hole, and a lip under the ring's bottom edge; no screws | HQ Camera M12 + 16 mm lens, on the port's axis ([`front_box_cm3`](exports/stl/front_box_cm3.stl) takes a Camera Module 3) | Elecrow 5 in HDMI |
+| **Front** | the front port (DN100), through AMAZEMET's LED ring | a 12-sided spigot in a TPU sleeve in the ring's hole, and the plate on the ring's face; no screws, and nothing down the ring's sides | HQ Camera M12 + 16 mm lens, on the port's axis ([`front_box_cm3`](exports/stl/front_box_cm3.stl) takes a Camera Module 3) | Elecrow 5 in HDMI |
 | **Door** | the door window (DN40) above the stack ("back viewport") | a skirt over the window's nut and 4 magnets on its face | Camera Module 3 Wide | Touch Display 2, 5 in |
 | **Top** | the lid window | a Neoteck 176 lb on/off magnetic base in a printed dock on the blue cabinet, its two arms, and a 3/8 in rod in its clamp | Camera Module 3 (standard lens) | Waveshare 2.8 in DSI, in a box on the cabinet top |
 
@@ -26,44 +29,76 @@ Camera, Camera Module 3, Touch Display 2 (5 in), and the Elecrow 5 in HDMI displ
 
 | | |
 |---|---|
-| [`exports/front_unit.step`](exports/front_unit.step), [`door_unit.step`](exports/door_unit.step), [`top_unit.step`](exports/top_unit.step) | each unit: printed and bought parts, named and colored (imports into Onshape or any CAD) |
-| [`exports/front_unit_with_port.step`](exports/front_unit_with_port.step), [`door_unit_with_port.step`](exports/door_unit_with_port.step) | the same with the measured LED ring, nuts and glass |
-| [`exports/stl/`](exports/stl/) | one STL per printed part (GitHub shows them in 3D) |
+| [`exports/print/`](exports/print/) | **the front and door casings' print files**: one STEP for each casing's bottom (the box) and top (the bezel), laid on the bed the way it prints; see [Printing](#printing-the-front-and-door-casings) |
+| [`exports/front_unit.step`](exports/front_unit.step), [`door_unit.step`](exports/door_unit.step) | each casing assembled, printed parts only (box, TPU sleeve and bezel; box and bezel), named and colored. Imports into Onshape or any CAD |
+| [`exports/top_unit.step`](exports/top_unit.step) | the top unit with its bought parts too (Neoteck base, rod, camera, Pi and screen), unchanged |
+| [`exports/stl/`](exports/stl/) | one STL per printed part, in print orientation (GitHub shows them in 3D) |
 | [`exports/parts.json`](exports/parts.json) | sizes, volumes, the measurements used, the overlap check and the lid's swing past the top unit |
 | [`housings.py`](housings.py) | the model: every measured number in `MEAS` with its source; design choices as named constants |
 | [`animate.py`](animate.py) | the GIFs, stills and sections, on the machine model in [`viz3d/`](viz3d/) |
 | [`camera_views.py`](camera_views.py) | what the front and top cameras see from where the housings hold them |
+| [`print_views.py`](print_views.py) | `renders/print_files.png`: what is in each of the front and door casings' STEP files |
 
 ## Printed parts
 
 | Part | Size (mm) | Material | Print | ≈ g |
 |---|---|---|---|---|
-| [front_box](exports/stl/front_box.stl) | 138 × 152 × 64 | PETG, black | standing on the spigot and the lip (both end 18 mm under the plate), supports under the plate | 162 |
-| [front_sleeve](exports/stl/front_sleeve.stl) | 65.4 across flats × 11.5 | TPU 95A | upright | 4 |
+| [front_box](exports/stl/front_box.stl) | 138 × 138 × 63 | PETG, black | standing on the spigot (18 mm under the plate), supports under the plate and inside the spigot | 153 |
+| [front_sleeve](exports/stl/front_sleeve.stl) | 65.4 across flats × 11.5 | TPU 95A | with the box (a body of `front_bottom.step`), or alone, upright | 4 |
 | [front_bezel](exports/stl/front_bezel.stl) | 135 × 109 × 18 | PETG, black | face down | 80 |
-| [door_box](exports/stl/door_box.stl) | 154 × 104 × 46 | PETG, black | on its back, supports under the skirt | 115 |
+| [door_box](exports/stl/door_box.stl) | 154 × 104 × 46 | PETG, black | standing on the skirt (12 mm under the back), supports under the back | 115 |
 | [door_bezel](exports/stl/door_bezel.stl) | 154 × 102 × 19 | PETG, black | face down | 76 |
 | [top_dock](exports/stl/top_dock.stl) | 91 × 67 × 14 | PETG | flat | 28 |
 | [top_camera_pod](exports/stl/top_camera_pod.stl), [lid](exports/stl/top_pod_lid.stl) | 32 × 53 × 18, 32 × 32 × 5 | ASA | front face down, supports under the rod socket; lid flat | 17 |
 | [top_display_box](exports/stl/top_display_box.stl), [bezel](exports/stl/top_display_bezel.stl) | 96 × 102 × 44, 96 × 98 × 11 | PETG | on its back; bezel face down | 118 |
 
-About 470 cm³ in all, about 600 g. The largest part is the door box (154 × 104 mm), so everything fits an A1 mini's
-180 mm bed as well as the H2D's. [`front_box_cm3`](exports/stl/front_box_cm3.stl) replaces `front_box` if the front
-camera is a Camera Module 3.
+About 465 cm³ in all, about 590 g solid (the front and door casings 337 cm³, about 430 g). The largest part is the
+door box (154 × 104 mm), so everything fits an A1 mini's 180 mm bed as well as the H2D's.
+[`front_box_cm3`](exports/stl/front_box_cm3.stl) replaces `front_box` if the front camera is a Camera Module 3.
+
+## Printing the front and door casings
+
+![What is in each STEP file of the front and door casings](renders/print_files.png)
+
+Print from [`exports/print/`](exports/print/). Each file is one print, already the right way up, centered and on the
+bed:
+
+| File | What it is | Bodies | Lies on the bed | Supports |
+|---|---|---|---|---|
+| [`front_bottom.step`](exports/print/front_bottom.step) | front casing's bottom: the box | `front_box_PETG` and `front_sleeve_TPU`, the sleeve on the spigot where it goes | standing on the spigot, the sleeve's end on the bed too | under the plate, and inside the spigot |
+| [`front_top.step`](exports/print/front_top.step) | front casing's top: the bezel that holds the 5 in screen | `front_bezel_PETG` | face down | none |
+| [`door_bottom.step`](exports/print/door_bottom.step) | door casing's bottom: the box | `door_box_PETG` | standing on the skirt | under the back |
+| [`door_top.step`](exports/print/door_top.step) | door casing's top: the bezel that holds the Touch Display 2 | `door_bezel_PETG` | face down | none |
+| [`front_bottom_cm3.step`](exports/print/front_bottom_cm3.step) | `front_bottom` for a Camera Module 3 instead of the HQ Camera | as `front_bottom` | as `front_bottom` | as `front_bottom` |
+
+**The TPU sleeve is a body of its own.** A slicer loads each body of a STEP file as a part of one object, named as in
+the table, so in Bambu Studio right-click `front_sleeve_TPU` in the object list and set its filament to TPU. On the
+H2D (two nozzles) the box and the sleeve then print together, PETG on one nozzle and TPU on the other, and the sleeve
+comes off the bed already on the spigot. On a one-nozzle printer, print the sleeve alone from
+[`front_sleeve.stl`](exports/stl/front_sleeve.stl) and slide it onto the spigot; its bore is the spigot's size, so it
+is a snug fit.
+
+The two bodies touch along the spigot and don't overlap (`print_files` in `parts.json`). Read back with
+OpenCASCADE's STEP reader, the one Bambu Studio, OrcaSlicer and PrusaSlicer use to import STEP, `front_bottom.step` has
+two solids named `front_box_PETG` and `front_sleeve_TPU`. Bambu Studio's own command line doesn't take STEP files, so
+the import was not tried in Studio itself.
+
+Bambu Studio and OrcaSlicer import STEP directly. Other slicers can take the STLs, which are in the same print
+orientation.
 
 ## How each one goes together
 
 **Front.** One camera, on the port's axis and square to the glass (Gage, 22 December). Nothing screws into the LED
-ring:
+ring, and nothing reaches down its sides (the lip that cupped its bottom facets came off on 22 December):
 
 - A **12-sided spigot** reaches 18 mm into the ring's 12-sided 65 mm hole, which keys it so it can't turn. The ring's
-  face dishes 6 mm toward the hole, so 12 mm of the spigot grip the hole. A **TPU sleeve** slides onto the spigot; it
-  is printed 0.2 mm a side bigger than the hole, so it grips without marking the soft plastic.
-- A **lip** on the plate's lower edge cups the ring's tapered rim on its bottom three facets (5 to 7 o'clock), clear of
-  the switch pod at 3 o'clock and of the furnace foot, which touches the ring's back edge at 12 (D = 0).
-- **The port slopes, so the unit's weight holds it on**: about two thirds of it presses the unit into the ring, and the
-  rest pulls it down into the lip. It would only tip off with its center of mass more than 60 mm out from the ring's
-  face; it is about 35 mm out. To take it off, pull it straight out.
+  face dishes 6 mm toward the hole, so 12 mm of the spigot grip the hole. A **TPU sleeve** covers the spigot; it is
+  0.2 mm a side bigger than the hole, so it grips without marking the soft plastic.
+- The 12-sided **plate** (138 mm across flats) sits on the ring's 140 mm face, clear of the switch pod at 3 o'clock and
+  of the furnace foot, which touches the ring's back edge at 12 (D = 0).
+- **The port slopes, so the unit's weight holds it on**: about two thirds of it presses the plate onto the ring's
+  face, and the spigot takes the rest, which pulls it down the slope. It would only tip off with its center of mass more
+  than 60 mm out from the ring's face; it is about 35 mm out. To take it off, pull it straight out.
 
 Inside: the HQ Camera M12 (16 mm lens) on four M2.5 bosses, its lens down in the spigot about 20 mm above the glass;
 the Pi 5 with its Active Cooler on four M2.5 inserts over it, USB-C out through the bottom wall; and the 5 in HDMI
@@ -148,7 +183,10 @@ center 1056.4 high, was 1060). The lid window's height off the floor is still th
 
 - **No overlaps.** 78 pairs were checked with exact solids: every printed and bought part of each unit against the
   measured port parts, and against the unit's other parts (`checks` in `parts.json`). The one overlap is meant: the
-  TPU sleeve is 0.2 mm a side bigger than the ring's hole.
+  TPU sleeve is 0.2 mm a side bigger than the ring's hole. The bought parts (Pi, cameras, screens, magnets) are still
+  in the model for this check and for the renders; they are just left out of the front and door STEP files.
+- **The print files:** each is valid, lies on the bed (lowest point at z = 0) and fits an A1 mini's 180 mm bed; in
+  `front_bottom.step` the box and sleeve touch and don't overlap (`print_files` in `parts.json`).
 - **The lid's swing:** the lid turned about its hinge in 15° steps up to 105° (as in the GIF), against every part of
   the top unit. The nearest the arm, rod or pod comes is 79 mm (`lid_swing_top_unit` in `parts.json`).
 - **On the machine:** the units sit where the stills show. The model away from the measured parts is an estimate from
@@ -156,8 +194,10 @@ center 1056.4 high, was 1060). The lid window's height off the floor is still th
 
 ## Not done, or to check
 
-- **Nothing is printed.** Print the front box's spigot and lip alone first (the bottom 20 mm of the part) with the TPU
-  sleeve, and try them on the ring; likewise a ring of the door skirt on the nut.
+- **Nothing is printed.** Print the front box's spigot alone first (the bottom 20 mm of `front_bottom.step`, sleeve
+  and all), and try it in the ring's hole; likewise a ring of the door skirt on the nut.
+- **Without the lip,** only the spigot keeps the front unit from sliding down the ring's face. If it slides or rocks
+  on the machine, the next things to try are a tighter sleeve or a longer spigot (`F_SLEEVE`, `F_SPIGOT`).
 - **The 41° reading** no longer changes a printed part, now that the camera is square to the glass. It moves where the
   plate sits in the front camera's picture, by up to 8°. It is `PORT_TILT` in `viz3d/model.py`.
 - **The front camera's lens:** see "What the cameras see". The 16 mm lens only just catches the landing point.
@@ -178,7 +218,9 @@ center 1056.4 high, was 1060). The lid window's height off the floor is still th
 
 ```bash
 pip install cadquery pyvista                  # plus xvfb and gifsicle for the renders
-python housings.py                            # STEP, STL, parts.json and the checks (about 1 min)
+python housings.py                            # STEP, print STEPs, STL, parts.json and the checks (about 1 min)
+python housings.py front door                 # only the front and door units' files
 xvfb-run -a -s "-screen 0 1920x1080x24" python animate.py          # stills, sections and the three GIFs (about 3 min)
 xvfb-run -a -s "-screen 0 1920x1080x24" python camera_views.py     # renders/camera_views.png
+xvfb-run -a -s "-screen 0 1920x1080x24" python print_views.py      # renders/print_files.png
 ```

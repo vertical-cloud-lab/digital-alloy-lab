@@ -109,9 +109,10 @@ def front():
     sc.step("F.0", "The front port, as measured on 21 Dec: AMAZEMET's LED ring sits on the DN100 window nut; its axis "
             "rises 41 deg. The furnace's foot touches the ring's back edge, so the unit stays inside the ring's face.",
             1.5, hold=1.5, labels=lab_ring)
-    sc.step("F.1", "Printed box (black PETG): a 12-sided spigot in a TPU sleeve fits the ring's 12-sided hole, and a lip "
-            "cups the ring's bottom three facets. Nothing screws into the ring.", 2.2,
-            fly(sc, "front:box", N["box"], (0, 0, 1), 80.0), hold=0.8, cam_to=cam_unit)
+    sc.step("F.1", "The casing's bottom (black PETG): a 12-sided spigot in a TPU sleeve (teal) fits the ring's 12-sided "
+            "hole. Nothing screws into the ring or reaches down its sides.", 2.2,
+            fly(sc, "front:box", N["box"], (0, 0, 1), 80.0), hold=0.8, cam_to=cam_unit,
+            labels=[("TPU sleeve", world("front", (0, -33, off - 12)), (0.14, 0.72))])
     def cams(u):
         fly(sc, "front:cameras", N["cameras"], (0, 0, 1), 90.0)(u)
         sc.show(N["box"], 1.0 - 0.7 * min(1.0, u * 3))
@@ -123,12 +124,12 @@ def front():
     def bez(u):
         fly(sc, "front:bezel", N["bezel"], (0, 0, 1), 90.0)(u)
         sc.show(N["box"], 0.3 + 0.7 * u)
-    sc.step("F.4", "The 5 in HDMI screen sits in the bezel, which closes the box with four M3 screws into inserts.",
-            1.8, bez, hold=0.8)
+    sc.step("F.4", "The 5 in HDMI screen sits in the casing's top, the bezel, which closes the box with four M3 screws "
+            "into inserts.", 1.8, bez, hold=0.8)
     def on(u):
         sc.gmat["front:unit"] = S.T((0, 0, off * (1 - u)))
-    sc.step("F.5", "Onto the ring: the spigot pushes into the hole and the lip hooks under the ring's bottom edge. The "
-            "port slopes, so the unit's own weight holds it on. Pull it straight off.", 2.5, on, hold=1.6,
+    sc.step("F.5", "Onto the ring: the spigot pushes into the hole and the plate sits on the ring's face. The port "
+            "slopes, so the unit's own weight holds it on. Pull it straight off.", 2.5, on, hold=1.6,
             cam_to=cam_far, still=True)
     mid = world("front", (0, 0, 30))
     side = [tuple(mid + np.array([-820.0, -260.0, 160.0])), tuple(mid + np.array([0, -10.0, -30.0])), (0, 0, 1)]

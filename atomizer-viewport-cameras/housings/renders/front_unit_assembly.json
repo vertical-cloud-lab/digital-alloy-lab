@@ -15,7 +15,7 @@
   },
   {
    "label": "F.1",
-   "caption": "Printed box (black PETG): a 12-sided spigot in a TPU sleeve fits the ring's 12-sided hole, and a lip cups the ring's bottom three facets. Nothing screws into the ring.",
+   "caption": "The casing's bottom (black PETG): a 12-sided spigot in a TPU sleeve (teal) fits the ring's 12-sided hole. Nothing screws into the ring or reaches down its sides.",
    "start_frame": 62,
    "end_frame": 106
   },
@@ -33,13 +33,13 @@
   },
   {
    "label": "F.4",
-   "caption": "The 5 in HDMI screen sits in the bezel, which closes the box with four M3 screws into inserts.",
+   "caption": "The 5 in HDMI screen sits in the casing's top, the bezel, which closes the box with four M3 screws into inserts.",
    "start_frame": 191,
    "end_frame": 229
   },
   {
    "label": "F.5",
-   "caption": "Onto the ring: the spigot pushes into the hole and the lip hooks under the ring's bottom edge. The port slopes, so the unit's own weight holds it on. Pull it straight off.",
+   "caption": "Onto the ring: the spigot pushes into the hole and the plate sits on the ring's face. The port slopes, so the unit's own weight holds it on. Pull it straight off.",
    "start_frame": 230,
    "end_frame": 291
   },

@@ -1,22 +1,136 @@
 {
  "units": {
-  "front": "exports/front_unit.step",
-  "door": "exports/door_unit.step",
-  "top": "exports/top_unit.step"
+  "front": {
+   "step": "exports/front_unit.step",
+   "holds": "front_box + front_sleeve + front_bezel"
+  },
+  "door": {
+   "step": "exports/door_unit.step",
+   "holds": "door_box + door_bezel"
+  },
+  "top": {
+   "step": "exports/top_unit.step",
+   "holds": "top_dock + dock_magnets + magnetic_base + base_arms + base_clamp + rod + top_camera_pod + top_pod_lid + cm3_top + top_display_box + top_display_bezel + pi5_top + display_2in8_dsi"
+  }
  },
+ "print_files": [
+  {
+   "file": "exports/print/front_bottom.step",
+   "bodies": [
+    "front_box_PETG",
+    "front_sleeve_TPU"
+   ],
+   "materials": [
+    "PETG, black",
+    "TPU 95A"
+   ],
+   "bbox_mm": [
+    138.0,
+    138.0,
+    63.0
+   ],
+   "on_bed": [
+    0.0,
+    63.0
+   ],
+   "valid": true,
+   "bodies_overlap_mm3": 0.0,
+   "bodies_gap_mm": 0.0
+  },
+  {
+   "file": "exports/print/front_top.step",
+   "bodies": [
+    "front_bezel_PETG"
+   ],
+   "materials": [
+    "PETG, black"
+   ],
+   "bbox_mm": [
+    134.9,
+    109.0,
+    17.5
+   ],
+   "on_bed": [
+    0.0,
+    17.5
+   ],
+   "valid": true
+  },
+  {
+   "file": "exports/print/door_bottom.step",
+   "bodies": [
+    "door_box_PETG"
+   ],
+   "materials": [
+    "PETG, black"
+   ],
+   "bbox_mm": [
+    154.3,
+    104.0,
+    46.0
+   ],
+   "on_bed": [
+    0.0,
+    46.0
+   ],
+   "valid": true
+  },
+  {
+   "file": "exports/print/door_top.step",
+   "bodies": [
+    "door_bezel_PETG"
+   ],
+   "materials": [
+    "PETG, black"
+   ],
+   "bbox_mm": [
+    154.3,
+    102.3,
+    18.5
+   ],
+   "on_bed": [
+    0.0,
+    18.5
+   ],
+   "valid": true
+  },
+  {
+   "file": "exports/print/front_bottom_cm3.step",
+   "bodies": [
+    "front_box_cm3_PETG",
+    "front_sleeve_TPU"
+   ],
+   "materials": [
+    "PETG, black",
+    "TPU 95A"
+   ],
+   "bbox_mm": [
+    138.0,
+    138.0,
+    63.0
+   ],
+   "on_bed": [
+    0.0,
+    63.0
+   ],
+   "valid": true,
+   "bodies_overlap_mm3": 0.0,
+   "bodies_gap_mm": 0.0
+  }
+ ],
  "parts": [
   {
    "name": "front_box",
    "unit": "front",
    "material": "PETG, black",
-   "note": "base plate, spigot, lip, walls, camera and Pi bosses; print standing on the spigot and lip (both end 18 mm under the plate), supports under the plate",
+   "note": "the casing's bottom: base plate, spigot, walls, camera and Pi bosses; print standing on the spigot (18 mm under the plate), supports under the plate and inside the spigot",
    "bbox_mm": [
     138.0,
-    152.4,
-    64.3
+    138.0,
+    63.0
    ],
-   "volume_cm3": 127.8,
-   "grams_petg": 162.0,
+   "volume_cm3": 120.7,
+   "grams_petg": 153.0,
    "stl": "exports/stl/front_box.stl",
    "valid": true
   },
@@ -24,7 +138,7 @@
    "name": "front_sleeve",
    "unit": "front",
    "material": "TPU 95A",
-   "note": "TPU sleeve on the spigot: grips the ring's hole (0.2 mm a side); print upright",
+   "note": "TPU sleeve on the spigot: grips the ring's hole (0.2 mm a side); its own body in the bottom's print file, or print it alone, upright",
    "bbox_mm": [
     65.4,
     65.4,
@@ -39,7 +153,7 @@
    "name": "front_bezel",
    "unit": "front",
    "material": "PETG, black",
-   "note": "holds the 5 in display; print face down",
+   "note": "the casing's top: holds the 5 in display; print face down",
    "bbox_mm": [
     134.9,
     109.0,
@@ -54,7 +168,7 @@
    "name": "door_box",
    "unit": "door",
    "material": "PETG, black",
-   "note": "skirt over the window nut, magnet pockets, camera bosses; print on its back",
+   "note": "the casing's bottom: skirt over the window nut, magnet pockets, camera bosses; print standing on the skirt (12 mm under the back), supports under the back",
    "bbox_mm": [
     154.3,
     104.0,
@@ -69,7 +183,7 @@
    "name": "door_bezel",
    "unit": "door",
    "material": "PETG, black",
-   "note": "holds the Touch Display 2; print face down",
+   "note": "the casing's top: holds the Touch Display 2; print face down",
    "bbox_mm": [
     154.3,
     102.3,
@@ -159,14 +273,14 @@
    "name": "front_box_cm3",
    "unit": "front",
    "material": "PETG, black",
-   "note": "base plate, spigot, lip, walls, camera and Pi bosses; print standing on the spigot and lip (both end 18 mm under the plate), supports under the plate",
+   "note": "the casing's bottom: base plate, spigot, walls, camera and Pi bosses; print standing on the spigot (18 mm under the plate), supports under the plate and inside the spigot",
    "bbox_mm": [
     138.0,
-    152.4,
-    64.3
+    138.0,
+    63.0
    ],
-   "volume_cm3": 129.1,
-   "grams_petg": 164.0,
+   "volume_cm3": 121.9,
+   "grams_petg": 155.0,
    "stl": "exports/stl/front_box_cm3.stl",
    "valid": true
   }
