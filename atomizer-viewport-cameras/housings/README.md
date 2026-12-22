@@ -111,7 +111,7 @@ two. Nothing screws into the LED ring, and nothing reaches down its sides:
   of the furnace foot, which touches the ring's back edge at 12 (D = 0).
 - **The port slopes, so the unit's weight holds it on**: about two thirds of it presses the plate onto the ring's
   face, and the spigot takes the rest. It would only tip off with its center of mass more than 60 mm out from the
-  ring's face; it is about 40 mm out. To take it off, pull it straight out.
+  ring's face; with both cameras it is about 36 mm out (about 460 g in all, with the Pi and screen). To take it off, pull it straight out.
 
 Inside, side by side in the spigot:
 
