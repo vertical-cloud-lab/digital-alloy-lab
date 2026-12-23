@@ -1,0 +1,60 @@
+{
+ "weight_of_loaded_pot_N": 47.0,
+ "vacuum_force_up_on_pot_N": {
+  "radial d80": 498.0,
+  "face d84": 549.0
+ },
+ "1_actuated_triclamp": {
+  "separating_N": {
+   "run": 97.0,
+   "relief": 519.0,
+   "design": 779.0
+  },
+  "hand_clamp_axial_N": {
+   "1 N m on the wing nut": 3033.0,
+   "2 N m": 6067.0
+  },
+  "band_tension_for_2Nm_N": 1050.0,
+  "note": "A PTFE tri-clamp gasket seals by being crushed; an actuator has to give the band about 0.5-1 kN of tension, like a hand on the wing nut. A spring-closed, air-opened clamp holds when air is lost, but the cell has no compressed air (byu-vcl notes/atomizer_automation.md)."
+ },
+ "2_twist_collar_radial_oring": {
+  "separating_N": {
+   "run": 75.0,
+   "relief": 402.0,
+   "design": 603.0
+  },
+  "hold_N": 650.0,
+  "pin_shear_MPa": 4.3,
+  "insertion_N": [
+   75.0,
+   176.0
+  ],
+  "helix_deg": 10.4,
+  "twist_torque_Nm": [
+   1.84,
+   4.3
+  ],
+  "note": "The helix draws the spigot through the O-ring while the collar turns 30 deg, so the arm pushes only the pot's weight and turns 2-6 N m, inside the UR10e flange sensor's 10 N m range. The pins hold pressure and weight; at the end they drop 1 mm into a pocket, so the collar can't be turned back while the chamber is above about +0.1 bar."
+ },
+ "3_lift_yoke_face_oring": {
+  "separating_N": {
+   "run": 83.0,
+   "relief": 443.0,
+   "design": 665.0
+  },
+  "oring_squeeze_N": 475.0,
+  "needed_N": 1187.0,
+  "spring_set_N": 1781.0,
+  "note": "Springs (disc-spring stacks on two guide rods) hold the yoke up; a cam lever or an electric actuator pulls it down against them to release. The springs keep it shut when power is lost."
+ },
+ "4_latches_face_oring": {
+  "separating_N": {
+   "run": 83.0,
+   "relief": 443.0,
+   "design": 665.0
+  },
+  "needed_N": 1187.0,
+  "per_latch_N": 396.0,
+  "note": "Each latch's preload is set by its hook; over-centre latches stay shut without power. One arm can't hold the pot up and flip the first latch, so the robot version needs a second arm or a pre-catch."
+ }
+}
