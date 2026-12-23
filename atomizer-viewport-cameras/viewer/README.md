@@ -269,6 +269,86 @@ Nothing else changed. Raspberry Pi Connect is still on: its shell works, but its
 a user service of the Pi's login user) restarts every few seconds, since there's no desktop left to share.
 `systemctl --user disable --now rpi-connect-wayvnc` as that user would stop it.
 
+### On the melt chamber Pi, 23 December
+
+The melt chamber Pi (`MELT_CAM_*`, `tag:rpi-5-c3po`) is a 4 GB Pi 5 with a Camera Module 3 (`imx708`, the standard
+lens) and the 5 in Touch Display 2 (720 × 1280, portrait). It runs Raspberry Pi OS trixie, with libcamera 0.8.0 and
+picamera2 0.3.39. Sterling had installed `kiosk.sh` with `viewer.py` (`--labels "Melt chamber"`) and turned
+automatic login off.
+
+**libcamera 0.8.0 dropped the `PixelArraySize` property**, so `viewer.py` failed to start the camera there.
+`viewer.py` and camhub now read the active area's size from `PixelArrayActiveAreas` when `PixelArraySize` is
+missing (`pixel_array_size()`). Read on this Pi's IMX708:
+
+| Property | libcamera 0.8.0 |
+|---|---|
+| `PixelArraySize` | gone |
+| `PixelArrayActiveAreas` | `[(16, 24, 4608, 2592)]` |
+| `PixelArrayArea` | `(0, 0, 4640, 2658)`: border pixels included, so not a stand-in (`pick_mode` would pick the 14 fps mode) |
+| `ScalerCropMaximum` | `(0, 0, 0, 0)` until the camera is configured, then `(16, 24, 4608, 2592)` |
+| Sensor modes' `crop_limits` | offset by the active area: `(16, 24, 4608, 2592)` for 2304 × 1296, where older versions give `(0, 0, …)` |
+
+Neither program depends on `ScalerCropMaximum` or sets a crop. picamera2 0.3.39 reads each mode's `crop_limits`
+from the `ScalerCrop` control after configuring that mode, and `pick_mode` compares only widths and heights. Both
+pick 2304 × 1296 (56 fps max) on 0.8.0, as before. The panel Pi runs libcamera 0.7.2.
+
+**camhub runs this Pi now, with its stream off.** It was installed with `--settings ../camhub/melt.toml`. The live
+view runs at 30 fps (704 × 396, across the middle of the portrait panel), and the camera's full-size frames are
+shared as `melt` (`frameshare.Reader("melt")`). The stream is `rePowder melt chamber cam`, unlisted, 720p at 1 fps.
+A face-blurred frame taken through it showed no people, screens or whiteboard (the camera was facing the ceiling,
+later something dark on the bench).
+
+**The stream is off because YouTube refused it.** When the stream asked the streaming Lambda for a broadcast,
+YouTube answered `403: User has too many live or scheduled broadcasts` (02:15 UTC, twice). That limit belongs to the
+Lambda's channel (BYU VCL Hardware Streams, per streamingLambda's CLAUDE.md), which every lab stream shares. The
+Lambda's `end` ends only live broadcasts, so broadcasts that were created but never received video stay scheduled
+(powder-doser issue 226 found one camera that had made 55). Each refused attempt also leaves an unused stream key on the
+channel and uses some of its shared API quota, and the stream retries every 5 minutes, so it stays off until the
+channel has room. The Lambda's URL is kept on the Pi as `/etc/viewport-viewer/lambda-url.off` (mode 600). To turn
+the stream on:
+
+```bash
+sudo mv /etc/viewport-viewer/lambda-url.off /etc/viewport-viewer/lambda-url
+sudo systemctl restart viewport-viewer
+```
+
+**This Pi needs an Active Cooler.** It has no fan, and sits at 68–70 °C with only the live view. Since YouTube
+refused the stream, the stream's whole pipeline was run into `/dev/null` instead, with the stream worker's settings,
+cores (2–3) and priority (`ytstream.py`'s shared frames, two face detectors, timestamp and libx264). Nothing left the
+Pi, and no frame was saved:
+
+| On the bench, 23 December | CPU (4 cores) | Temp. | Throttled | Live view | Stream |
+|---|---|---|---|---|---|
+| `viewer.py`, live view only | 7 % | 68–70 °C | no | 30 fps | – |
+| camhub, live view only | 7–8 % | 69–71 °C | no | 30.0 fps | – |
+| camhub + the stream at 1 fps, 8 min | 21 % | 80–83 °C | not quite: 80 °C is where it starts | 29.5–29.7 fps | 1.0 fps |
+| camhub + the stream at 5 fps, 4 min | 63 % | 84–87 °C | yes, within a minute: 1.5 GHz | 29.6 fps | 3.1 fps |
+
+Memory isn't a concern: 3.6 GB of 4 GB stays available with camhub alone (camhub 176–179 MB PSS), and the stream
+worker takes about 230 MB more. A frame takes about 0.26 s through the two face detectors at full clock, so even
+with a cooler the stream tops out at about 3 fps. `melt.toml` streams at 1 fps until the cooler is fitted, and the
+melt chamber will be warmer than the bench.
+
+**ffmpeg now ends when its video does** (`-shortest` in `ytstream.py`). During the first run of this test, an ffmpeg
+whose worker had already exited kept encoding the stream's silent audio track at full speed, taking about a core and
+holding the Pi at 84–86 °C. Its video input had closed, but the silent audio never ends. The stream worker leaves
+its ffmpeg that way whenever it exits with `os._exit`, and on a live stream that ffmpeg also keeps the stream key
+busy. With `-shortest`, ffmpeg exits 0.2 s after its input closes.
+
+**What changed on this Pi on 23 December, and how to undo it.** The camhub files match this branch.
+
+| Change | Undo |
+|---|---|
+| camhub in place of `viewer.py`: `/usr/local/lib/viewport-viewer/` (camhub's files, `venv/` with OpenCV and deface, the YuNet model), `/etc/viewport-viewer/camhub.toml` (`melt.toml`), an empty `/etc/viewport-viewer/lambda-url`, `/etc/viewport-viewer/lambda-url.off` (the Lambda's URL, mode 600), and `viewport-viewer.service` running camhub | The plain live view again: `sudo bash kiosk.sh install --labels "Melt chamber"`. `sudo viewport-kiosk uninstall` removes all of it |
+| `/etc/systemd/journald.conf.d/60-persistent.conf` (`Storage=persistent`, `SystemMaxUse=200M`), as on the front Pi | `sudo rm` it and `sudo systemctl restart systemd-journald` |
+| ` watchdog.stop_on_reboot=0` at the end of `/boot/firmware/cmdline.txt`, from the next boot | Copy `cmdline.txt.bak-2026-12-23` back |
+| `dtoverlay=ramoops-pi5,total-size=0x40000,record-size=0x8000,console-size=0x20000` at the end of `/boot/firmware/config.txt`, from the next boot | Copy `config.txt.bak-2026-12-23` back |
+| `/usr/lib/systemd/system-shutdown/viewport-reboot-guard`, the front Pi's shutdown hook ([`reboot-guard.sh`](reboot-guard.sh)) | `sudo rm` it |
+
+To put the same protections on another Pi: copy `reboot-guard.sh` to
+`/usr/lib/systemd/system-shutdown/viewport-reboot-guard` (mode 755), and make the other three changes above.
+`~/picam-stream` (robot-arms' stream, without settings) is as it was.
+
 ## What has been tested (`install.sh`, 28 November)
 
 Only on a CI runner, so far: no Pi, no camera and no labwc.

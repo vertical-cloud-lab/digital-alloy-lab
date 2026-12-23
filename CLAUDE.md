@@ -336,6 +336,14 @@ and the password is then read by whatever runs next, for example as a shell comm
   and `viewport-viewer.service` has the `input` group, so camhub can read taps from the USB touch panel (it
   never opens a keyboard). Side by side again: `layout = "tiles"` there, then
   `sudo systemctl restart viewport-viewer`.
+- Melt chamber Pi (`tag:rpi-5-c3po`), 2026-12-23 ([PR 258](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/258)):
+  `viewport-viewer.service` runs camhub with `atomizer-viewport-cameras/camhub/melt.toml` (live view, frames
+  shared as `melt`, stream `rePowder melt chamber cam`). The stream is off: YouTube refused its broadcast
+  (too many live or scheduled broadcasts on the Lambda's channel), so the Lambda's URL waits in
+  `/etc/viewport-viewer/lambda-url.off` (mode 600). The front Pi's restart protections are in place too: the
+  persistent journal, ` watchdog.stop_on_reboot=0` in `cmdline.txt` and the `ramoops-pi5` line in `config.txt`
+  (both kept as `*.bak-2026-12-23`), and `viewport-reboot-guard`. Undo steps are in
+  `atomizer-viewport-cameras/viewer/README.md`.
 
 ## Onshape: signing in through the browser (`ONSHAPE_USERNAME` / `ONSHAPE_PASSWORD`)
 

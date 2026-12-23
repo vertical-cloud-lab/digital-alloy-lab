@@ -6,6 +6,7 @@
 [screen]
 rotate = 0      # the panel stands upright (portrait), as viewer.py ran it; 90 or 270 if it's mounted on its side
 labels = true
+cpus = [0, 1]   # the camera and the screen; the stream's face detectors get the other two cores
 
 [[camera]]
 name = "melt"        # vision code reads it with frameshare.Reader("melt")
@@ -18,7 +19,13 @@ mode = "2304:1296"   # the whole field of view, 2x2 binned
 # The Lambda URL: /etc/viewport-viewer/lambda-url on the Pi (mode 600), not here
 privacy = "unlisted"
 resolution = "720p"
-fps = 5
+# 1 fps until the Pi has an Active Cooler. On the bench without one (23 December), with the live view at 30 fps:
+# 1 fps kept the Pi at 80-83 C, at the edge of throttling; 5 fps took it to 84-87 C within a minute, throttled
+# to 1.5 GHz, and sent only 3.1 fps. A frame takes about 0.26 s through the two face detectors at full clock, so
+# with a cooler, up to 3. Lower the stream's frame rate or size before the screen's.
+fps = 1
+cv_threads = 2
+cpus = [2, 3]          # apart from the screen's (screen.cpus)
 bitrate = "1500k"
 
 # The Lambda titles a broadcast "<title> stream <cam_name>, <time>", and its "end" ends every live broadcast whose
