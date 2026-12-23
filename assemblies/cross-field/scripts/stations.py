@@ -792,8 +792,9 @@ def st_reactor(s):
     lift = 2.2
     mast = lib.empty("rx_mast", (sx, sy, z_plate + 2 * hz))
     s.add(mast)
-    _assembly_body("rx_lua", M("zirc"), 0.0, 3.99, W - 0.004, parent=mast)
-    lib.box("rx_top_nozzle", (W, W, 0.09), M("ss316"), loc=(0, 0, 4.03), parent=mast)
+    # ghosted: the assembly sits on the nozzle and hid its top plate, the filter itself (the station read 0.20 visible)
+    ghost([_assembly_body("rx_lua", M("zirc"), 0.0, 3.99, W - 0.004, parent=mast),
+           lib.box("rx_top_nozzle", (W, W, 0.09), M("ss316"), loc=(0, 0, 4.03), parent=mast)])
     lib.box("rx_mast_tube", (0.35, 0.35, 5.0), M("paint_white"), loc=(0, 0, 4.1 + 2.5), parent=mast)
     pool = lib.emissive("rx_pool_glow", (0.2, 0.55, 1.0), 0.6)
     s.add(lib.cyl("rx_glow", 1.6, 0.02, pool, loc=(0, 0, z_plate + 0.02)))
@@ -833,8 +834,9 @@ def st_pool(s):
         s.add(lib.box(f"pl_stand{k}", (0.06, 0.06, z_n + 4.2), M("ss316"), loc=(x, 0.3, (z_n + 4.2) / 2)))
     s.add(lib.box("pl_stand_back", (0.66, 0.04, 0.5), M("ss316"), loc=(0, 0.3, z_n - 0.2)))
     s.add(lib.box("pl_stand_base", (0.7, 0.7, 0.08), M("ss316"), loc=(0, 0.1, z_n - 0.5)))
-    s.add(_assembly_body("pl_fa", M("zirc"), z_n + 2 * hz, 3.99, W - 0.004))
-    s.add(lib.box("pl_top_nozzle", (W, W, 0.09), M("ss316"), loc=(0, 0, z_n + 2 * hz + 4.03)))
+    # ghosted, as at the reactor: the assembly above the nozzle hid its top plate
+    ghost([s.add(_assembly_body("pl_fa", M("zirc"), z_n + 2 * hz, 3.99, W - 0.004)),
+           s.add(lib.box("pl_top_nozzle", (W, W, 0.09), M("ss316"), loc=(0, 0, z_n + 2 * hz + 4.03)))])
     s.center_at = Vector((0, 0, z_n + hz))
     pole = lib.empty("pl_pole_pivot", (0, 0, z_n + hz))
     s.add(pole)
