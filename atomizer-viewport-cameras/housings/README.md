@@ -339,8 +339,9 @@ center 1056.4 high, was 1060). The lid window's height off the floor is still th
 ## Checks
 
 - **No overlaps.** 95 pairs were checked with exact solids: every printed and bought part of each unit against the
-  measured port parts, and against the unit's other parts (`checks` in `parts.json`). The one overlap is meant: the
-  TPU sleeve is 0.2 mm a side bigger than the ring's hole. The bought parts (Pi, cameras, screens, magnets) are still
+  measured port parts, and against the unit's other parts (`checks` in `parts.json`). The overlaps left are meant: the
+  TPU sleeve is 0.2 mm a side bigger than the ring's hole, and the top camera's cable touches what it plugs into or
+  lies on (below). The bought parts (Pi, cameras, screens, magnets) are still
   in the model for this check and for the renders; they are just left out of the front and door STEP files.
 - **The HQ's tilt:** the HQ and its cradle were turned through −15° to +25° in 2.5° steps against every other piece of
   the front unit and the measured port (`front_tilt_sweep` in `parts.json`). Nothing overlaps at any angle. Apart from
