@@ -45,6 +45,12 @@ T3, would move N1 out. This run found none, so the six anchors stand and no alte
 - **Stryker's Facial iD (patient-specific CMF plates).** In the medical catalog; Stryker's spine business moved to
   VB Spine, and one Stryker row was enough for this round.
 - **Onkos Surgical and Paragon 28's other printed implants.** In the catalog; not patient-specific titanium plates.
+- **Other regional I3 makers: none found in FDA's records.** A search of FDA's 510(k) data (openFDA, 2026-12-23)
+  for devices with "patient-specific", "personalized" or "custom" in the name, and for bone and cranial plates
+  (product codes JEY and GWO), from applicants in Utah and the Intermountain West, found only Paragon 28's MAVEN
+  patient-specific instruments (K202019, K223227) and 3D Systems' VSP PEEK cranial implant (K231834). Both
+  companies already have I3 rows. The other plate clearances in the region date from 2014 or earlier (one is
+  Innovasis's cranial system, K141644).
 
 ## Nuclear (N1, N2)
 
