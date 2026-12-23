@@ -1464,7 +1464,7 @@ targets:
       own approvals and a funded program behind it.
     value: 5
     value_reason: Owns the reactor and the experiment safety basis the part must pass.
-    confidence: partly verified
+    confidence: verified
     sources:
       - https://www.energy.gov/ne/articles/7-fast-facts-about-idaho-national-laboratorys-advanced-test-reactor
       - https://www.osti.gov/biblio/3413706
@@ -1555,8 +1555,8 @@ targets:
       irradiates the alloy: INL's 2022 slides describe its ISHA-1 drop-in capsule for ATR irradiating welded 316H
       with AWS 16-8-2 weld metal at 550 and 650 C, to three dose levels up to 10-15 dpa, in a partnership with
       Kairos Power under its ARDP award. ORNL printed a salt-pump impeller for Kairos (2020). Its
-      Albuquerque campus builds reactor components and pressure vessels for the Hermes reactors and is setting up
-      Flibe salt production.
+      Albuquerque campus makes cost-significant reactor components in-house for the Hermes reactors in Oak Ridge
+      and hosts salt production (a Flibe plant), fuel development and large-scale non-nuclear testing.
     role_to_approach: Head of materials (irradiation testing and qualification), with the Albuquerque manufacturing lead
     email_hook: >-
       Your 316H irradiations in ATR use drop-in capsules, and a printed capsule in the alloy under test is both
@@ -1573,7 +1573,7 @@ targets:
       own suppliers.
     value: 4
     value_reason: A repeat user of irradiation capsules in the anchor's alloy.
-    confidence: partly verified
+    confidence: verified
     sources:
       - https://inldigitallibrary.inl.gov/sites/sti/sti/Sort_62823.pdf
       - https://id.energy.gov/Home/DownloadDocument/3622
