@@ -287,3 +287,76 @@
   lpbf pkgfn seed 38 step 287: energy (kg/cost 2.01e-07), cost 36870, regret rec 0.0023 refined 0.0025, acq 66.5 s, fit 35.2 s (replayed)
   lpbf pkgfn seed 38 step 288: energy (kg/cost 5.41e-08), cost 36970, regret rec 0.0034 refined 0.0053, acq 69.9 s, fit 34.0 s (replayed)
   lpbf pkgfn seed 38 step 289: energy (kg/cost 2.97e-07), cost 37070, regret rec 0.0034 refined 0.0024, acq 69.9 s, fit 35.4 s (replayed)
+  lpbf pkgfn seed 38 step 290: calphad (kg/cost 3.94e-08), cost 37071, regret rec 0.0034 refined 0.0023, acq 99.7 s, fit 23.2 s (replayed)
+  lpbf pkgfn seed 38 step 291: scan (kg/cost 5e-08), cost 37171, regret rec 0.0034 refined 0.0023, acq 8.9 s, fit 10.9 s (replayed)
+  lpbf pkgfn seed 38 step 292: energy (kg/cost 1.84e-07), cost 37271, regret rec 0.0034 refined 0.0026, acq 67.3 s, fit 33.4 s (replayed)
+  lpbf pkgfn seed 38 step 293: scan (kg/cost 1.32e-07), cost 37371, regret rec 0.0034 refined 0.0026, acq 9.6 s, fit 11.0 s (replayed)
+  lpbf pkgfn seed 38 step 294: energy (kg/cost 7.04e-08), cost 37471, regret rec 0.0034 refined 0.0025, acq 67.2 s, fit 36.4 s (replayed)
+  lpbf pkgfn seed 38 step 295: thermal (kg/cost 6.44e-08), cost 37521, regret rec 0.0034 refined 0.0025, acq 5.3 s, fit 6.1 s (replayed)
+  lpbf pkgfn seed 38 step 296: energy (kg/cost 1.22e-07), cost 37621, regret rec 0.0034 refined 0.0022, acq 75.3 s, fit 35.7 s (replayed)
+  lpbf pkgfn seed 38 step 297: energy (kg/cost 1.99e-07), cost 37721, regret rec 0.0034 refined 0.0054, acq 70.8 s, fit 35.7 s (replayed)
+  lpbf pkgfn seed 38 step 298: energy (kg/cost 8.07e-07), cost 37821, regret rec 0.0034 refined 0.0023, acq 67.1 s, fit 32.1 s (replayed)
+  lpbf pkgfn seed 38 step 299: energy (kg/cost 1.04e-07), cost 37921, regret rec 0.0034 refined 0.0022, acq 75.5 s, fit 37.5 s (replayed)
+  lpbf pkgfn seed 38 step 300: density (kg/cost 6.1e-08), cost 38121, regret rec 0.0034 refined 0.0022, acq 2.5 s, fit 5.9 s (replayed)
+  lpbf pkgfn seed 38 step 301: energy (kg/cost 1.14e-07), cost 38221, regret rec 0.0034 refined 0.0024, acq 70.7 s, fit 34.8 s (replayed)
+  lpbf pkgfn seed 38 step 302: energy (kg/cost 7.69e-08), cost 38321, regret rec 0.0034 refined 0.0024, acq 77.7 s, fit 37.9 s (replayed)
+  lpbf pkgfn seed 38 step 303: thermal (kg/cost 1.21e-07), cost 38371, regret rec 0.0034 refined 0.0024, acq 5.3 s, fit 6.5 s (replayed)
+  lpbf pkgfn seed 38 step 304: energy (kg/cost 5.72e-07), cost 38471, regret rec 0.0034 refined 0.0023, acq 69.2 s, fit 35.0 s (replayed)
+  lpbf pkgfn seed 38 step 305: density (kg/cost 8.89e-08), cost 38671, regret rec 0.0034 refined 0.0023, acq 2.4 s, fit 6.3 s (replayed)
+  lpbf pkgfn seed 38 step 306: energy (kg/cost 5.01e-08), cost 38771, regret rec 0.0034 refined 0.0023, acq 80.0 s, fit 46.7 s (replayed)
+  lpbf pkgfn seed 38 step 307: mech (kg/cost 2.93e-07), cost 39071, regret rec 0.0024 refined 0.0023, acq 2.2 s, fit 5.8 s (replayed)
+  lpbf pkgfn seed 38 step 308: calphad (kg/cost 1.33e-07), cost 39072, regret rec 0.0024 refined 0.0023, acq 113.8 s, fit 24.3 s (replayed)
+  lpbf pkgfn seed 38 step 309: energy (kg/cost 1.51e-07), cost 39172, regret rec 0.0024 refined 0.0023, acq 81.2 s, fit 35.7 s (replayed)
+  lpbf pkgfn seed 38 step 310: energy (kg/cost 1.03e-07), cost 39272, regret rec 0.0024 refined 0.0023, acq 82.1 s, fit 55.3 s (replayed)
+  lpbf pkgfn seed 38 step 311: mech (kg/cost 1.4e-07), cost 39572, regret rec 0.0024 refined 0.0023, acq 2.2 s, fit 4.6 s (replayed)
+  lpbf pkgfn seed 38 step 312: energy (kg/cost 9.32e-08), cost 39672, regret rec 0.0024 refined 0.0023, acq 84.5 s, fit 58.8 s (replayed)
+  lpbf pkgfn seed 38 step 313: energy (kg/cost 4.02e-08), cost 39772, regret rec 0.0024 refined 0.0024, acq 82.2 s, fit 34.5 s (replayed)
+  lpbf pkgfn seed 38 step 314: thermal (kg/cost 3.89e-08), cost 39822, regret rec 0.0024 refined 0.0024, acq 4.6 s, fit 6.6 s (replayed)
+  lpbf pkgfn seed 38 step 315: calphad (kg/cost 9.2e-08), cost 39823, regret rec 0.0024 refined 0.0024, acq 115.1 s, fit 26.0 s (replayed)
+  lpbf pkgfn seed 38 step 316: density (kg/cost 6.75e-08), cost 40023, regret rec 0.0024 refined 0.0024, acq 2.6 s, fit 5.9 s (replayed)
+  lpbf pkgfn seed 38 step 317: mech (kg/cost 7.56e-08), cost 40323, regret rec 0.0024 refined 0.0039, acq 2.4 s, fit 5.6 s (replayed)
+  lpbf pkgfn seed 38 step 318: thermal (kg/cost 2.64e-08), cost 40373, regret rec 0.0024 refined 0.0038, acq 5.2 s, fit 6.2 s (replayed)
+  lpbf pkgfn seed 38 step 319: energy (kg/cost 2.01e-07), cost 40473, regret rec 0.0024 refined 0.0032, acq 82.8 s, fit 75.1 s (replayed)
+  lpbf pkgfn seed 38 step 320: calphad (kg/cost 7.3e-08), cost 40474, regret rec 0.0024 refined 0.0032, acq 115.6 s, fit 25.3 s (replayed)
+  lpbf pkgfn seed 38 step 321: energy (kg/cost 6.14e-08), cost 40574, regret rec 0.0024 refined 0.0023, acq 89.7 s, fit 50.3 s (replayed)
+  lpbf pkgfn seed 38 step 322: energy (kg/cost 3.72e-07), cost 40674, regret rec 0.0024 refined 0.0027, acq 86.3 s, fit 68.7 s (replayed)
+  lpbf pkgfn seed 38 step 323: calphad (kg/cost 4.69e-07), cost 40675, regret rec 0.0024 refined 0.0027, acq 120.4 s, fit 25.4 s (replayed)
+  lpbf pkgfn seed 38 step 324: energy (kg/cost 7.34e-08), cost 40775, regret rec 0.0024 refined 0.0025, acq 78.6 s, fit 81.6 s (replayed)
+  lpbf pkgfn seed 38 step 325: calphad (kg/cost 2.44e-07), cost 40776, regret rec 0.0024 refined 0.0023, acq 118.7 s, fit 33.5 s (replayed)
+  lpbf pkgfn seed 38 step 326: calphad (kg/cost 2.5e-07), cost 40777, regret rec 0.0024 refined 0.0023, acq 121.4 s, fit 33.2 s (replayed)
+  lpbf pkgfn seed 38 step 327: density (kg/cost 8.9e-08), cost 40977, regret rec 0.0024 refined 0.0023, acq 2.3 s, fit 6.4 s (replayed)
+  lpbf pkgfn seed 38 step 328: energy (kg/cost 9.35e-08), cost 41077, regret rec 0.0024 refined 0.0023, acq 91.0 s, fit 82.6 s (replayed)
+  lpbf pkgfn seed 38 step 329: mech (kg/cost 4.25e-07), cost 41377, regret rec 0.0026 refined 0.0023, acq 2.6 s, fit 5.6 s (replayed)
+  lpbf pkgfn seed 38 step 330: calphad (kg/cost 6.16e-08), cost 41378, regret rec 0.0026 refined 0.0023, acq 119.7 s, fit 49.5 s (replayed)
+  lpbf pkgfn seed 38 step 331: thermal (kg/cost 8.13e-08), cost 41428, regret rec 0.0026 refined 0.0023, acq 6.0 s, fit 5.8 s (replayed)
+  lpbf pkgfn seed 38 step 332: density (kg/cost 1.68e-07), cost 41628, regret rec 0.0026 refined 0.0023, acq 2.5 s, fit 6.3 s (replayed)
+  lpbf pkgfn seed 38 step 333: energy (kg/cost 5.67e-08), cost 41728, regret rec 0.0026 refined 0.0027, acq 83.3 s, fit 83.3 s (replayed)
+  lpbf pkgfn seed 38 step 334: energy (kg/cost 4.2e-08), cost 41828, regret rec 0.0024 refined 0.0029, acq 95.0 s, fit 80.7 s (replayed)
+  lpbf pkgfn seed 38 step 335: energy (kg/cost 1.27e-07), cost 41928, regret rec 0.0024 refined 0.0027, acq 92.7 s, fit 82.8 s (replayed)
+  replayed 335 logged steps (335 exactly as logged); carrying on
+  lpbf pkgfn seed 38 step 336: energy (kg/cost 4.71e-07), cost 42028, regret rec 0.0026 refined 0.0028, acq 296.3 s, fit 76.3 s
+  lpbf pkgfn seed 38 step 337: energy (kg/cost 4.63e-07), cost 42128, regret rec 0.0026 refined 0.0022, acq 301.7 s, fit 38.4 s
+wrote pkgfn/q1/pending_long4_seed38.json in 22941 s (peak RSS 15025 MB)
+	Command being timed: "python -m benchmarks.partial_kgfn.orc.step3 run --out out/pk_lpbf --family pkgfn --method pending --q 1 --nodes saas --seed 38 --tag _long4 --problem lpbf --n-init 16 --no-wilson --grid 128 --inner-local 128 --sab-sigma 0.025 --n-cand 16 --window-draws 16 --chunk 2 --max-seconds 172800 --replay-log replay/pending_q1_saas_long_seed{seed}.log --quota-safe"
+	User time (seconds): 15729.72
+	System time (seconds): 18273.89
+	Percent of CPU this job got: 148%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 6:22:41
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 15385444
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 994
+	Minor (reclaiming a frame) page faults: 8328378968
+	Voluntary context switches: 100294727
+	Involuntary context switches: 1331687
+	Swaps: 0
+	File system inputs: 157448
+	File system outputs: 3448
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

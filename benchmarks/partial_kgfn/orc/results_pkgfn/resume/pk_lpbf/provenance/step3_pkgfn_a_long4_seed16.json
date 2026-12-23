@@ -1,0 +1,65 @@
+{
+ "slurm": {
+  "SLURM_JOB_ID": "16576495",
+  "SLURM_ARRAY_JOB_ID": "16576486",
+  "SLURM_ARRAY_TASK_ID": "16",
+  "SLURM_JOB_PARTITION": "m12",
+  "SLURM_CPUS_PER_TASK": "2",
+  "SLURM_MEM_PER_NODE": "98304",
+  "SLURM_JOB_QOS": "normal",
+  "SLURM_JOB_NAME": "dal343-pkgfn"
+ },
+ "node_type": {
+  "partition": "m12",
+  "cpu_model": "AMD EPYC 7763 64-Core Processor",
+  "cpus_on_node": 128
+ },
+ "utc_start": "2026-12-20T06:52:46Z",
+ "utc_end": "2026-12-20T16:05:33Z",
+ "commit": "25092723ff49f68680fdd0662d99d123b044db8b",
+ "code_snapshot": "code/25092723ff49",
+ "repository": "https://github.com/vertical-cloud-lab/digital-alloy-lab",
+ "commands": [
+  "python -m benchmarks.partial_kgfn.orc.step3 run --out out/pk_lpbf --family pkgfn --method pending --q 1 --nodes saas --seed 16 --tag _long4 --problem lpbf --n-init 16 --no-wilson --grid 128 --inner-local 128 --sab-sigma 0.025 --n-cand 16 --window-draws 16 --chunk 2 --max-seconds 172800 --replay-log replay/pending_q1_saas_long_seed{seed}.log --quota-safe"
+ ],
+ "exit_codes": [
+  0
+ ],
+ "environment_lock": {
+  "module_list.txt": {
+   "sha256": "fbebd3789388b65a9695043d4a2acb2ec8bc665b06fafd63ce5ce1e51e2549dd",
+   "bytes": 91
+  },
+  "pip_freeze.txt": {
+   "sha256": "cd9eabe7b40751a9da2c324ab86be75b81b246b55e51b7f1b484dcc6c9008fee",
+   "bytes": 501
+  }
+ },
+ "python": "3.12.2",
+ "inputs": [
+  {
+   "path": "out/pk_lpbf/init/seed16.json",
+   "bytes": 11305,
+   "sha256": "dd64f070c9d0f9a7b6b91b9e0f36446090fb52bfea8a6d5c884ece20e8e7bce7"
+  },
+  {
+   "path": "out/pk_lpbf/optimum.json",
+   "bytes": 945,
+   "sha256": "352391c1c030d7975795c625b37f8689826d89ab0fb226eabcb4cfa2b56bb08a"
+  }
+ ],
+ "outputs": [
+  {
+   "path": "out/pk_lpbf/pkgfn/q1/pending_long4_seed16.json",
+   "bytes": 473703,
+   "sha256": "d6149caaf2cb375e4805b555d63723f802ee88a0c61939dc6b306dc3f2e67779"
+  }
+ ],
+ "logs": [
+  {
+   "path": "out/pk_lpbf/logs/pkgfn/pending_q1_saas_long4_seed16.log",
+   "bytes": 49493,
+   "sha256": "1442e84e7319f22c17282fdf6dcd8496de6139c928da3d02cce7d9cf02b2bcc2"
+  }
+ ]
+}
