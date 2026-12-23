@@ -224,13 +224,14 @@ check("s4", "both", "the 25 seeds that finished first had suggested 60%", "25 se
       and on_screen("The first 25 seeds to finish had suggested 60%: did not hold"), True)
 Pd = PKS["paired"]["pkgfn_long - pkgfn_d_long (regret_refined)"]
 lvl = {b: Pd[b] for b in ("4", "8", "12", "16")}
-check("s4", "both", "(d) level with (a) from 4 to 16 passes, then a little behind",
+check("s4", "both", "(d) level with (a) from 4 to 16 passes; later trails a little, not significant by 24",
       "; ".join(f"{b}: {iv(c)}" for b, c in lvl.items()) + f"; 20: {iv(Pd['20'])}, p = {Pd['20']['p']:.2f}; "
       f"24: {iv(Pd['24'])} (n = {Pd['24']['n']})",
       "results_pkgfn/summary.json `paired[pkgfn_long - pkgfn_d_long]`; " + cite("RESULTS.md", "it is level with (a) from 4 to 16"),
-      spoken("s4_d", "keeps pace from 4 to 16 passes") and spoken("s4_d", "then falls a little behind")
+      spoken("s4_d", "keeps pace from 4 to 16 passes") and spoken("s4_d", "Later it trails a little, though by 24 the gap "
+                                                                 "is not significant")
       and on_screen("(d): level with (a) from 4 to 16 passes"),
-      all(c["lo"] < 0 < c["hi"] for c in lvl.values()) and Pd["20"]["hi"] < 0)
+      all(c["lo"] < 0 < c["hi"] for c in lvl.values()) and Pd["20"]["hi"] < 0 and Pd["24"]["lo"] < 0 < Pd["24"]["hi"])
 tab = (PKG / "orc/results_pkgfn/tables.md").read_text().split("## Compute", 1)[1]  # the compute table only
 sa = float(re.search(r"\| pKGFN \(a\), 48 h cap \| 48 \| \d+ \| ([\d.]+) \|", tab).group(1))
 sd = float(re.search(r"\| pKGFN \(d\), 9 h cap \| 48 \| \d+ \| ([\d.]+) \|", tab).group(1))

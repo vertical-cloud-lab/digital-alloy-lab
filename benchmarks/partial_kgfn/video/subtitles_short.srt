@@ -1,0 +1,109 @@
+1
+00:00:00,500 --> 00:00:03,842
+The question: which experiment
+should the lab run next,
+
+2
+00:00:03,842 --> 00:00:06,577
+when the steps cost
+anywhere from $1 to $300?
+
+3
+00:00:06,827 --> 00:00:10,084
+One thing first. Every result
+here comes from synthetic
+
+4
+00:00:10,084 --> 00:00:13,223
+functions shaped like our
+network, not from lab data.
+
+5
+00:00:13,963 --> 00:00:18,916
+A new alloy composition is first screened
+with CALPHAD, a $1 phase calculation.
+
+6
+00:00:19,166 --> 00:00:24,050
+Then it is atomized into powder for
+$300, printed as single tracks and pads,
+
+7
+00:00:24,050 --> 00:00:28,228
+monitored for heat, and made into
+density cubes and tensile bars.
+
+8
+00:00:28,478 --> 00:00:32,678
+One full pass through
+every step costs $1,051.
+
+9
+00:00:33,218 --> 00:00:37,991
+EIFN always buys whole passes. pKGFN,
+the partial knowledge gradient,
+
+10
+00:00:37,991 --> 00:00:41,311
+prices each box separately
+and buys the one step
+
+11
+00:00:41,311 --> 00:00:45,115
+expected to improve its
+recommendation most per dollar.
+
+12
+00:00:45,365 --> 00:00:49,654
+Both start from the same 16 complete
+passes and get the same budget:
+
+13
+00:00:49,654 --> 00:00:51,042
+24 more passes' worth.
+
+14
+00:00:51,292 --> 00:00:53,811
+Watch the 48 seeds as the money is spent.
+
+15
+00:00:57,561 --> 00:00:59,627
+pKGFN pulls ahead early.
+
+16
+00:00:59,627 --> 00:01:04,535
+Its lead is largest at 16
+passes: 1.9 times lower regret.
+
+17
+00:01:04,785 --> 00:01:10,574
+At the full budget it is still 1.5 times
+lower, and better on 31 of 48 seeds.
+
+18
+00:01:10,824 --> 00:01:13,446
+EIFN closes about a third
+of the gap by the end,
+
+19
+00:01:13,446 --> 00:01:16,669
+though the interval runs from
+none of it to three quarters.
+
+20
+00:01:16,919 --> 00:01:20,723
+The 25 seeds that finished
+first had suggested 60 percent.
+
+21
+00:01:20,723 --> 00:01:22,625
+On all 48, that did not hold.
+
+22
+00:01:23,125 --> 00:01:24,774
+The data are on Zenodo,
+
+23
+00:01:24,774 --> 00:01:29,077
+and the code and write-ups are
+in pull requests 381 and 468.

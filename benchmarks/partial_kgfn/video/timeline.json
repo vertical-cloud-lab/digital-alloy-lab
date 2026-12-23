@@ -220,7 +220,7 @@
    "id": "s4",
    "chapter": "4. pKGFN against EIFN",
    "start": 163.57,
-   "end": 225.3,
+   "end": 228.136,
    "lines": [
     {
      "id": "s4_question",
@@ -281,64 +281,64 @@
     {
      "id": "s4_d",
      "start": 217.98,
-     "end": 224.7,
-     "sub": "The median-model version keeps pace from 4 to 16 passes at a quarter of the compute, then falls a little behind.",
-     "say": "The median-model version keeps pace from 4 to 16 passes at a quarter of the compute, then falls a little behind."
+     "end": 227.536,
+     "sub": "The median-model version keeps pace from 4 to 16 passes, at a quarter of the compute. Later it trails a little, though by 24 the gap is not significant.",
+     "say": "The median-model version keeps pace from four to sixteen passes, at a quarter of the compute. Later it trails a little, though by twenty-four the gap is not significant."
     }
    ]
   },
   {
    "id": "s5",
    "chapter": "5. Where the money goes",
-   "start": 225.3,
-   "end": 282.855,
+   "start": 228.136,
+   "end": 285.691,
    "lines": [
     {
      "id": "s5_seed",
-     "start": 225.8,
-     "end": 235.177,
+     "start": 228.636,
+     "end": 238.012,
      "sub": "Here is one saved campaign, step by step: seed 21, picked because its spending by experiment type is closest to the average of all 48 runs.",
      "say": "Here is one saved campaign, step by step: seed twenty-one, picked because its spending by experiment type is closest to the average of all forty-eight runs."
     },
     {
      "id": "s5_flash",
-     "start": 235.427,
-     "end": 241.938,
+     "start": 238.262,
+     "end": 244.774,
      "sub": "Each flash is one experiment. Most of the money goes to single tracks and pads, on the 16 starting powders.",
      "say": "Each flash is one experiment. Most of the money goes to single tracks and pads, on the 16 starting powders."
     },
     {
      "id": "s5_screen",
-     "start": 244.188,
-     "end": 249.718,
+     "start": 247.024,
+     "end": 252.554,
      "sub": "About every third step, pKGFN screens a new composition for $1, then moves on.",
      "say": "About every third step, P-K-G-F-N screens a new composition for one dollar, then moves on."
     },
     {
      "id": "s5_count",
-     "start": 250.968,
-     "end": 257.198,
+     "start": 253.804,
+     "end": 260.033,
      "sub": "This run screened 134 compositions and atomized one, which got as far as single tracks.",
      "say": "This run screened a hundred and thirty-four compositions and atomized one, which got as far as single tracks."
     },
     {
      "id": "s5_all",
-     "start": 258.248,
-     "end": 267.041,
+     "start": 261.083,
+     "end": 269.877,
      "sub": "Across all 48 runs, 6,044 of 6,100 screened compositions stopped at CALPHAD: 99 percent.",
      "say": "Across all forty-eight runs, six thousand and forty-four of six thousand one hundred screened compositions stopped at Cal-fad: ninety-nine percent."
     },
     {
      "id": "s5_why",
-     "start": 267.291,
-     "end": 276.401,
+     "start": 270.127,
+     "end": 279.237,
      "sub": "The rule looks one step ahead. Per dollar, the next $1 screen beats the $300 atomization that would follow one up, so the follow-up rarely wins.",
      "say": "The rule looks one step ahead. Per dollar, the next one-dollar screen beats the three-hundred-dollar atomization that would follow one up, so the follow-up rarely wins."
     },
     {
      "id": "s5_seedresult",
-     "start": 276.651,
-     "end": 282.255,
+     "start": 279.487,
+     "end": 285.091,
      "sub": "On this seed, EIFN ends lower. pKGFN was better on 31 of the 48.",
      "say": "On this seed, E-I-F-N ends lower. P-K-G-F-N was better on thirty-one of the forty-eight."
     }
@@ -347,41 +347,41 @@
   {
    "id": "s6",
    "chapter": "6. What to use now",
-   "start": 282.855,
-   "end": 317.332,
+   "start": 285.691,
+   "end": 320.168,
    "lines": [
     {
      "id": "s6_now",
-     "start": 283.355,
-     "end": 284.534,
+     "start": 286.191,
+     "end": 287.37,
      "sub": "So, what to use now.",
      "say": "So, what to use now."
     },
     {
      "id": "s6_draws",
-     "start": 284.784,
-     "end": 287.514,
+     "start": 287.62,
+     "end": 290.35,
      "sub": "Carry the SAAS draws aligned, and keep the SAAS prior.",
      "say": "Carry the sass draws aligned, and keep the sass prior."
     },
     {
      "id": "s6_batches",
-     "start": 287.764,
-     "end": 296.833,
+     "start": 290.6,
+     "end": 299.669,
      "sub": "For batches, MC pending points, with the optimizer started near the best points so far, are the simple default. Fantasy models pay off at 12 or more.",
      "say": "For batches, M-C pending points, with the optimizer started near the best points so far, are the simple default. Fantasy models pay off at twelve or more."
     },
     {
      "id": "s6_partial",
-     "start": 297.083,
-     "end": 305.802,
+     "start": 299.919,
+     "end": 308.638,
      "sub": "On this network, partial evaluations came out ahead. The median model is the cheaper choice through 16 passes; aligned draws are safer to the end.",
      "say": "On this network, partial evaluations came out ahead. The median model is the cheaper choice through 16 passes; aligned draws are safer to the end."
     },
     {
      "id": "s6_open",
-     "start": 306.352,
-     "end": 316.732,
+     "start": 309.188,
+     "end": 319.568,
      "sub": "Still open: screening compositions in stages needs a rule that looks more than one step ahead, and real CALPHAD data may be worth more, or less, than these synthetic screens.",
      "say": "Still open: screening compositions in stages needs a rule that looks more than one step ahead, and real Cal-fad data may be worth more, or less, than these synthetic screens."
     }
@@ -390,18 +390,18 @@
   {
    "id": "s7",
    "chapter": "Data and code",
-   "start": 317.332,
-   "end": 326.384,
+   "start": 320.168,
+   "end": 329.22,
    "lines": [
     {
      "id": "s7_end",
-     "start": 317.832,
-     "end": 323.784,
+     "start": 320.668,
+     "end": 326.62,
      "sub": "The data are on Zenodo, and the code and write-ups are in pull requests 381 and 468.",
      "say": "The data are on Zenodo, and the code and write-ups are in pull requests three eighty-one and four sixty-eight."
     }
    ]
   }
  ],
- "duration": 326.384
+ "duration": 329.22
 }

@@ -62,29 +62,29 @@ def wrap2(text: str) -> str:
 
 
 def chunks(text: str) -> list[str]:
-    """Split a line's subtitle text into cues that fit two lines of MAX_CHARS."""
+    """Split a line's subtitle text into cues that fit two lines of MAX_CHARS: the fewest cues,
+    then breaks after punctuation, then cues of even length (no one-word cue left on its own)."""
     limit = 2 * MAX_CHARS - 4
     if len(text) <= limit:
         return [text]
-    parts = re.split(r"(?<=[.!?:;])\s+|(?<=,)\s+", text)
-    out, cur = [], ""
-    for p in parts:
-        if cur and len(cur) + 1 + len(p) > limit:
-            out.append(cur)
-            cur = p
-        else:
-            cur = f"{cur} {p}".strip()
-    if cur:
-        out.append(cur)
-    final = []
-    for c in out:  # a single clause still too long: split it at the middle word
-        while len(c) > limit:
-            words = c.split()
-            k = len(words) // 2
-            final.append(" ".join(words[:k]))
-            c = " ".join(words[k:])
-        final.append(c)
-    return final
+    words = text.split()
+    n = len(words)
+    best = [(0.0, -1)] + [(float("inf"), -1)] * n  # best[j]: cost of words[:j], and where its last cue starts
+    for j in range(1, n + 1):
+        for i in range(j - 1, -1, -1):
+            cue = " ".join(words[i:j])
+            if len(cue) > limit:
+                break
+            brk = 0.0 if j == n or re.search(r"[.!?:;,]$", words[j - 1]) else 0.6
+            cost = best[i][0] + 1.0 + brk + ((limit - len(cue)) / limit) ** 2
+            if cost < best[j][0]:
+                best[j] = (cost, i)
+    out, j = [], n
+    while j > 0:
+        i = best[j][1]
+        out.append(" ".join(words[i:j]))
+        j = i
+    return out[::-1]
 
 
 def fmt_srt(t: float) -> str:
@@ -120,7 +120,10 @@ def main() -> None:
         silence(LEAD + sc.get("pre", 0.0))
         lines = []
         for li, ln in enumerate(sc["lines"]):
-            s = synth(kokoro, ln.get("say", ln["sub"]), spec["voice"], spec["speed"], cache)
+            s = synth(kokoro, ln.get("say", ln["sub"]), spec["voice"], spec["speed"], cache).copy()
+            fi, fo = int(0.005 * SR), int(0.02 * SR)  # short fades, so no line starts or ends on a click
+            s[:fi] *= np.linspace(0.0, 1.0, fi, dtype=np.float32)
+            s[-fo:] *= np.linspace(1.0, 0.0, fo, dtype=np.float32)
             l0 = t
             audio.append(s)
             t += len(s) / SR

@@ -81,7 +81,8 @@
         {"id": "s4_closes", "sub": "EIFN closes about a third of the gap by the end, though the interval runs from none of it to three quarters.",
          "say": "E-I-F-N closes about a third of the gap by the end, though the interval runs from none of it to three quarters."},
         {"id": "s4_60", "pause_after": 0.4, "sub": "The 25 seeds that finished first had suggested 60 percent. On all 48, that did not hold."},
-        {"id": "s4_d", "sub": "The median-model version keeps pace from 4 to 16 passes at a quarter of the compute, then falls a little behind."}
+        {"id": "s4_d", "sub": "The median-model version keeps pace from 4 to 16 passes, at a quarter of the compute. Later it trails a little, though by 24 the gap is not significant.",
+         "say": "The median-model version keeps pace from four to sixteen passes, at a quarter of the compute. Later it trails a little, though by twenty-four the gap is not significant."}
       ]
     },
     {
