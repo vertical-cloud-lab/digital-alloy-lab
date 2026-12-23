@@ -1,0 +1,4 @@
+deme/post/: LAMMPS text dumps (~58 GB) that hopper_deme.py post writes from deme/hopper/'s npz dumps (bundled), plus links; dropped for size, rebuilt by `python hopper_deme.py post --case <case>`.
+cache/: DEME's and CUDA's JIT kernel caches (~3.3 GB); rebuilt on the next run.
+repo/: the code; commit 1877f4f9 plus the files copied from the runner, listed with times in repo_overlay.txt (bundled in records); the same code is committed on PR 539's branch.
+s3d/ cases still running when the bundles were made (no wall.json yet): left for the next tag's bundle.

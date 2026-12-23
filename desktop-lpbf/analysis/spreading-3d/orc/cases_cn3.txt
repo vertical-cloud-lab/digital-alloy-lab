@@ -1,0 +1,2 @@
+cn3_cord_chamber --bed sec --Lp 2e-3 --W 5e-4 --refine 5e-4 --layers 3 --v 0.1 --frame-layers 2 --frame-dt 0.01 --tool cord --feed chamber --dt-fac 0.1
+cn3_roller_sheet --bed sec --Lp 2e-3 --W 5e-4 --refine 5e-4 --layers 3 --v 0.1 --frame-layers 2 --frame-dt 0.01 --tool roller --feed sheet --dt-fac 0.1

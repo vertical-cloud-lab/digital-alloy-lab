@@ -1,0 +1,56 @@
+{
+ "case": "ft_roller_chamber",
+ "issue": 502,
+ "engine": "Chrono DEM-Engine 3.2.0",
+ "job": null,
+ "command_lines": [],
+ "commit": "1877f4f9",
+ "code_note": "the ORC worktree at the commit plus the files copied from the runner, as listed with times in repo_overlay.txt (its sha256 below); the matching commits are on PR 539's branch",
+ "repo_overlay_sha256": "b7d3905508be6c8646886304fea3fdf630ec896265f88a3ef1d80f4fb7139556",
+ "env_lock": "env/dal-deme.explicit.txt",
+ "env_lock_sha256": "a5c81dfa43d5ada50ce9cea6529e673f62038642f4b27ba74bd2f8dcbfcf0b3a",
+ "state": "stopped",
+ "written_utc": "2026-12-18T00:14:22Z",
+ "files": [
+  {
+   "path": "s3d/ft_roller_chamber/floor.obj",
+   "size": 1145,
+   "sha256": "948c1902046908a4f47548d289c091ce50265c228be7f3e142fafe8bd56de44e"
+  },
+  {
+   "path": "s3d/ft_roller_chamber/force.tsv",
+   "size": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "path": "s3d/ft_roller_chamber/land.obj",
+   "size": 120992,
+   "sha256": "da3ef8f8cb00af46c79914d59b73119e9b2460978533beac2e29f8bab50e7613"
+  },
+  {
+   "path": "s3d/ft_roller_chamber/layers.tsv",
+   "size": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "path": "s3d/ft_roller_chamber/meta.json",
+   "size": 2814,
+   "sha256": "5b6e35fbed419ed5dd37c3568b8a5761850b8806a37dd386388cfd6ae4089f3b"
+  },
+  {
+   "path": "s3d/ft_roller_chamber/plate.obj",
+   "size": 20505,
+   "sha256": "a5657bd610e509f635f54b5e44197c4c32881d71a1ceac8f823bbc7272bceb4f"
+  },
+  {
+   "path": "s3d/ft_roller_chamber/progress.tsv",
+   "size": 74,
+   "sha256": "94bcc961853f8122481f0a606d0ef9faadc49f2104a67cc93b14cdb5bc1a1e20"
+  },
+  {
+   "path": "s3d/ft_roller_chamber/run.log",
+   "size": 27411,
+   "sha256": "72a5cb087ff40fb1e2d36fc72b4cfb41b691326cb88d63445838bc058429c94a"
+  }
+ ]
+}

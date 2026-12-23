@@ -1,0 +1,7 @@
+{
+ "publish": true,
+ "manifest_sha256": "0f717c109c6e4d28405fb11ce0b2a7974580457593a6af46d1bd023d65b1ac5e",
+ "summary": "Issue 502 (FT-1 powder spreading, real-size DEM on BYU ORC), batch b1: 78 stopped case folders (per-layer particle snapshots, frames, per-layer tables, forces, run logs, PROVENANCE.json), the job records (Slurm logs, case lists, conda/pip lock, module list) and the hopper sweep's npz dumps. Checked on the runner before encryption: redaction_gate.py with byu-vcl's transcripts.py patterns and gitleaks 8.30.1 over every text member of all 8 files (1.05 GB of text in 1,072 files): no hits. All 8,528 npz files hold numeric arrays only (no string or object members). At bundling, text was scrubbed of the ORC username, home paths, uid forms and full hostnames (92 job logs changed), and the tar headers carry no owner names or ids. Content is simulation output and logs only: no credentials, personal information, private-source text, e-mail addresses or IP addresses. Cluster node short names (for example m9g-1-19) and GPU model and driver strings remain.",
+ "reviewed_utc": "2026-12-18T01:00:00Z",
+ "reviewer": "Claude Code session, run 50179127637 (issue 502)"
+}

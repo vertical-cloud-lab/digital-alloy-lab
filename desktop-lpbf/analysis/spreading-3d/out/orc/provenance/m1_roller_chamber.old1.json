@@ -1,0 +1,79 @@
+{
+ "case": "m1_roller_chamber.old1",
+ "issue": 502,
+ "engine": "Chrono DEM-Engine 3.2.0",
+ "job": null,
+ "command_lines": [
+  {
+   "file": "jobs/cases_m1.txt",
+   "line": "m1_roller_chamber --bed sec --W 1e-3 --refine 5e-4 --layers 10 --frame-layers 0,9 --frame-dt 0.01 --tool roller --feed chamber"
+  },
+  {
+   "file": "jobs/cases_m1_rerun2.txt",
+   "line": "m1_roller_chamber --bed sec --W 1e-3 --refine 5e-4 --layers 10 --frame-layers 0,9 --frame-dt 0.01 --tool roller --feed chamber"
+  },
+  {
+   "file": "jobs/cases_r3.txt",
+   "line": "m1_roller_chamber --bed sec --W 1e-3 --refine 5e-4 --layers 10 --frame-layers 0,9 --frame-dt 0.01 --tool roller --feed chamber --dt-fac 0.1"
+  }
+ ],
+ "commit": "1877f4f9",
+ "code_note": "the ORC worktree at the commit plus the files copied from the runner, as listed with times in repo_overlay.txt (its sha256 below); the matching commits are on PR 539's branch",
+ "repo_overlay_sha256": "b7d3905508be6c8646886304fea3fdf630ec896265f88a3ef1d80f4fb7139556",
+ "env_lock": "env/dal-deme.explicit.txt",
+ "env_lock_sha256": "a5c81dfa43d5ada50ce9cea6529e673f62038642f4b27ba74bd2f8dcbfcf0b3a",
+ "state": "superseded",
+ "written_utc": "2026-12-18T00:14:23Z",
+ "files": [
+  {
+   "path": "s3d/m1_roller_chamber.old1/floor.obj",
+   "size": 1145,
+   "sha256": "e710ef0607a4b5d4834805614ab49915f955add80140481f1db3f58ab1062576"
+  },
+  {
+   "path": "s3d/m1_roller_chamber.old1/force.tsv",
+   "size": 181,
+   "sha256": "db5398a3b297ad9e7ae64b81474a2af058d9cbd798161865fb9361fcffd01999"
+  },
+  {
+   "path": "s3d/m1_roller_chamber.old1/land.obj",
+   "size": 176429,
+   "sha256": "dded9db4724b4c0bc79e6e5f29b18a53335f508619584af471bbfc22b3e26837"
+  },
+  {
+   "path": "s3d/m1_roller_chamber.old1/layers.tsv",
+   "size": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "path": "s3d/m1_roller_chamber.old1/meta.json",
+   "size": 2858,
+   "sha256": "5f10d76fb57aefc0ccbaf1984fce5dbaa8302cb5ec1c70f9b2492b41ddf938ba"
+  },
+  {
+   "path": "s3d/m1_roller_chamber.old1/plate.obj",
+   "size": 77990,
+   "sha256": "95af635f1ea0390724d51e00935a5b71115d7c846457d8656f75ce9682b38d3a"
+  },
+  {
+   "path": "s3d/m1_roller_chamber.old1/progress.tsv",
+   "size": 75,
+   "sha256": "1aa6d6e90de9e6531165c0fffdeb9b0f1dd1fdf5fb3dcb78cb441ebafbf5c030"
+  },
+  {
+   "path": "s3d/m1_roller_chamber.old1/run.log",
+   "size": 27427,
+   "sha256": "b9dbf752c9ac988a5939c328424d18826d162d88bd1ab8bb1f0cf6629867e0c2"
+  },
+  {
+   "path": "s3d/m1_roller_chamber.old1/frames/f_00_0000.npz",
+   "size": 2817963,
+   "sha256": "27f36aaa4c93e3dec6bb5eadb5ae63c2e2f978d40899d39ce987fb579fdfb794"
+  },
+  {
+   "path": "s3d/m1_roller_chamber.old1/frames/f_00_0001.npz",
+   "size": 2819851,
+   "sha256": "512d8a4a405d265e500203e7d246dd1673a896543aa8707339ca840dac4ac77b"
+  }
+ ]
+}

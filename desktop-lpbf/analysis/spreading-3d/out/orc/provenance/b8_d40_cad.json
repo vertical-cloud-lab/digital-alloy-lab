@@ -1,0 +1,51 @@
+{
+ "case": "b8_d40_cad",
+ "issue": 502,
+ "engine": "Chrono DEM-Engine 3.2.0",
+ "job": {
+  "log": "logs/s3d-bench_16478128_7.out",
+  "job": "16478128",
+  "array_task": 7,
+  "node": "m9g-1-15",
+  "gpu": "Tesla P100-PCIE-16GB, 16384 MiB, 580.196.11",
+  "start_utc": "2026-12-17T09:02:05Z",
+  "end_utc": "2026-12-17T09:03:36Z",
+  "exit": 134,
+  "wall_s": 76.47
+ },
+ "command_lines": [],
+ "commit": "1877f4f9",
+ "code_note": "the ORC worktree at the commit plus the files copied from the runner, as listed with times in repo_overlay.txt (its sha256 below); the matching commits are on PR 539's branch",
+ "repo_overlay_sha256": "b7d3905508be6c8646886304fea3fdf630ec896265f88a3ef1d80f4fb7139556",
+ "env_lock": "env/dal-deme.explicit.txt",
+ "env_lock_sha256": "a5c81dfa43d5ada50ce9cea6529e673f62038642f4b27ba74bd2f8dcbfcf0b3a",
+ "state": "stopped",
+ "written_utc": "2026-12-18T00:14:21Z",
+ "files": [
+  {
+   "path": "s3d/b8_d40_cad/force.tsv",
+   "size": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "path": "s3d/b8_d40_cad/layers.tsv",
+   "size": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "path": "s3d/b8_d40_cad/meta.json",
+   "size": 2751,
+   "sha256": "b9c5c205f511d79a540450cacee8ad8b7d760f61b4f0b2deece8f2c62708df26"
+  },
+  {
+   "path": "s3d/b8_d40_cad/progress.tsv",
+   "size": 74,
+   "sha256": "4172e44902a171cac9841871c6d194519a64f7c1897bfd30bb4ebdc549c4f7a1"
+  },
+  {
+   "path": "s3d/b8_d40_cad/run.log",
+   "size": 28536,
+   "sha256": "be9c85d62f1779ace24e1412f0592aed024dd9a2e1769cf224e1fba4713a0e10"
+  }
+ ]
+}

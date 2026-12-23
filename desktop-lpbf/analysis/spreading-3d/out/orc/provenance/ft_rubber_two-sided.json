@@ -1,0 +1,56 @@
+{
+ "case": "ft_rubber_two-sided",
+ "issue": 502,
+ "engine": "Chrono DEM-Engine 3.2.0",
+ "job": null,
+ "command_lines": [],
+ "commit": "1877f4f9",
+ "code_note": "the ORC worktree at the commit plus the files copied from the runner, as listed with times in repo_overlay.txt (its sha256 below); the matching commits are on PR 539's branch",
+ "repo_overlay_sha256": "b7d3905508be6c8646886304fea3fdf630ec896265f88a3ef1d80f4fb7139556",
+ "env_lock": "env/dal-deme.explicit.txt",
+ "env_lock_sha256": "a5c81dfa43d5ada50ce9cea6529e673f62038642f4b27ba74bd2f8dcbfcf0b3a",
+ "state": "stopped",
+ "written_utc": "2026-12-18T00:14:22Z",
+ "files": [
+  {
+   "path": "s3d/ft_rubber_two-sided/force.tsv",
+   "size": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "path": "s3d/ft_rubber_two-sided/land.obj",
+   "size": 106077,
+   "sha256": "a23d45ee225079e1487d9d628ea7266d763c749b990eb3115120e9c81bac6caf"
+  },
+  {
+   "path": "s3d/ft_rubber_two-sided/layers.tsv",
+   "size": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "path": "s3d/ft_rubber_two-sided/meta.json",
+   "size": 3065,
+   "sha256": "b2a40fd45c0c29c0672d9dc1d8749c6fc52176eb3af506c818cb578289ffdb16"
+  },
+  {
+   "path": "s3d/ft_rubber_two-sided/plate.obj",
+   "size": 20505,
+   "sha256": "a5657bd610e509f635f54b5e44197c4c32881d71a1ceac8f823bbc7272bceb4f"
+  },
+  {
+   "path": "s3d/ft_rubber_two-sided/progress.tsv",
+   "size": 73,
+   "sha256": "3a347158605433db7d16d29f889d0f11ad59af52bb837ff33d9b9640b66fdafc"
+  },
+  {
+   "path": "s3d/ft_rubber_two-sided/run.log",
+   "size": 27422,
+   "sha256": "db78fce01bbf9ec2c6c2bbec4e41757838e0e74f1f27a59131a0f732bfbb02dc"
+  },
+  {
+   "path": "s3d/ft_rubber_two-sided/tool.obj",
+   "size": 1133,
+   "sha256": "3fcb64d3e63fc44be69620ce53d6af044d58d26f6ce6390acfede69a06b1d109"
+  }
+ ]
+}

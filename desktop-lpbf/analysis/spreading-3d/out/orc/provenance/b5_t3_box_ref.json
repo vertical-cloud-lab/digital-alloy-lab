@@ -1,0 +1,66 @@
+{
+ "case": "b5_t3_box_ref",
+ "issue": 502,
+ "engine": "Chrono DEM-Engine 3.2.0",
+ "job": {
+  "log": "logs/s3d-bench_16478128_4.out",
+  "job": "16478133",
+  "array_task": 4,
+  "node": "m9g-1-12",
+  "gpu": "Tesla P100-PCIE-16GB, 16384 MiB, 580.196.11",
+  "start_utc": "2026-12-17T09:02:06Z",
+  "end_utc": "2026-12-17T09:03:08Z",
+  "exit": 134,
+  "wall_s": 61.35
+ },
+ "command_lines": [],
+ "commit": "1877f4f9",
+ "code_note": "the ORC worktree at the commit plus the files copied from the runner, as listed with times in repo_overlay.txt (its sha256 below); the matching commits are on PR 539's branch",
+ "repo_overlay_sha256": "b7d3905508be6c8646886304fea3fdf630ec896265f88a3ef1d80f4fb7139556",
+ "env_lock": "env/dal-deme.explicit.txt",
+ "env_lock_sha256": "a5c81dfa43d5ada50ce9cea6529e673f62038642f4b27ba74bd2f8dcbfcf0b3a",
+ "state": "stopped",
+ "written_utc": "2026-12-18T00:14:21Z",
+ "files": [
+  {
+   "path": "s3d/b5_t3_box_ref/force.tsv",
+   "size": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "path": "s3d/b5_t3_box_ref/holder.obj",
+   "size": 1133,
+   "sha256": "f738bdaa17ad49ca92b848461037c0159e1caf46d17695a13d145b6b4ce4e369"
+  },
+  {
+   "path": "s3d/b5_t3_box_ref/land.obj",
+   "size": 129061,
+   "sha256": "e1771b3642e0b9b687ac54afda966db1034ead226815ef883e9a5a10b4a97518"
+  },
+  {
+   "path": "s3d/b5_t3_box_ref/layers.tsv",
+   "size": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "path": "s3d/b5_t3_box_ref/meta.json",
+   "size": 2729,
+   "sha256": "b8522b4f3b6ba9c232f175b8d095a580b0bb7d28325bdcc98984d0dd24c27b49"
+  },
+  {
+   "path": "s3d/b5_t3_box_ref/plate.obj",
+   "size": 537534,
+   "sha256": "ee3178d5ccac219016838098c5e70b14a3ef8a7c98b029a9c35847f7c3fff48a"
+  },
+  {
+   "path": "s3d/b5_t3_box_ref/progress.tsv",
+   "size": 75,
+   "sha256": "f3562e56b9442b3628f928365a7d4d0743c4fc1111bea1d9ea26dd9a7d9f5104"
+  },
+  {
+   "path": "s3d/b5_t3_box_ref/run.log",
+   "size": 28546,
+   "sha256": "5af48647fc168012533be8b6384da8100fd4040ebddacb24b6978f8af466d755"
+  }
+ ]
+}

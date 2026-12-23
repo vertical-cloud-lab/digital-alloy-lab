@@ -1,0 +1,176 @@
+{
+ "case": "cn_roller_pile",
+ "issue": 502,
+ "engine": "Chrono DEM-Engine 3.2.0",
+ "job": {
+  "log": "logs/s3d-cn_16478495_3.out",
+  "job": "16478501",
+  "array_task": 3,
+  "node": "m9g-1-17",
+  "gpu": "Tesla P100-PCIE-16GB, 16384 MiB, 580.196.11",
+  "start_utc": "2026-12-17T09:15:22Z",
+  "end_utc": "2026-12-17T09:28:37Z",
+  "exit": 0,
+  "wall_s": 795.02
+ },
+ "command_lines": [
+  {
+   "file": "jobs/cases_cn.txt",
+   "line": "cn_roller_pile --bed sec --Lp 2e-3 --W 5e-4 --refine 5e-4 --layers 3 --v 0.1 --frame-layers 2 --frame-dt 0.01 --tool roller --feed pile"
+  }
+ ],
+ "commit": "1877f4f9",
+ "code_note": "the ORC worktree at the commit plus the files copied from the runner, as listed with times in repo_overlay.txt (its sha256 below); the matching commits are on PR 539's branch",
+ "repo_overlay_sha256": "b7d3905508be6c8646886304fea3fdf630ec896265f88a3ef1d80f4fb7139556",
+ "env_lock": "env/dal-deme.explicit.txt",
+ "env_lock_sha256": "a5c81dfa43d5ada50ce9cea6529e673f62038642f4b27ba74bd2f8dcbfcf0b3a",
+ "state": "finished",
+ "written_utc": "2026-12-18T00:14:22Z",
+ "files": [
+  {
+   "path": "s3d/cn_roller_pile/force.tsv",
+   "size": 3380,
+   "sha256": "d5ff86124845dfe6b9af975381e0a2828d29d177bd19cbcb432d863e36c36ec5"
+  },
+  {
+   "path": "s3d/cn_roller_pile/land.obj",
+   "size": 109841,
+   "sha256": "5e6eefd6189570cb94887200ad94db77ad710fed00ddf786bca2d93bf7d6c416"
+  },
+  {
+   "path": "s3d/cn_roller_pile/layer_00.npz",
+   "size": 43008,
+   "sha256": "be0e817eb242bc8402bd20fa8ce93ea51b23903d75d480fc6e2f0bd5f730a18d"
+  },
+  {
+   "path": "s3d/cn_roller_pile/layer_01.npz",
+   "size": 73911,
+   "sha256": "ab2759193321d55ff58dbe2b6b53dc09a3dfbeb10538919a6685aa55381ad970"
+  },
+  {
+   "path": "s3d/cn_roller_pile/layer_02.npz",
+   "size": 98539,
+   "sha256": "d815821e4da0b0ccb331201188444ac031e627dc03b338166b91bb6f4a543bab"
+  },
+  {
+   "path": "s3d/cn_roller_pile/layers.tsv",
+   "size": 185,
+   "sha256": "441153064a303f472674f0a09b773d054f26fdedc6c9fa88fadadb9e0367f230"
+  },
+  {
+   "path": "s3d/cn_roller_pile/meta.json",
+   "size": 2819,
+   "sha256": "f3ceb6f4c37e795012bf4177c721cd4e2c19bf8c291c2696e42a70b790950379"
+  },
+  {
+   "path": "s3d/cn_roller_pile/plate.obj",
+   "size": 11563,
+   "sha256": "cdcbb328e7c24c125dbbf7a10674afdc4a862c877d13b55a97e0e901cd35b137"
+  },
+  {
+   "path": "s3d/cn_roller_pile/post.err",
+   "size": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "path": "s3d/cn_roller_pile/post.json",
+   "size": 4826,
+   "sha256": "5bcc2eb2eeb242f2d252736faebeeb1ebbdb694996f56450d54ccfbaf8fbcd96"
+  },
+  {
+   "path": "s3d/cn_roller_pile/progress.tsv",
+   "size": 330,
+   "sha256": "1a959917a84c7f075b1c4d8e9e36d058966effdfb4a80a43f9456523ffc821ec"
+  },
+  {
+   "path": "s3d/cn_roller_pile/run.log",
+   "size": 29106,
+   "sha256": "de375ddf349feff007c430bb33cb28b135ef6ad5b688a5803b9047a82a547259"
+  },
+  {
+   "path": "s3d/cn_roller_pile/wall.json",
+   "size": 134,
+   "sha256": "79bb46df437d4755fd51cd24775901f6b4e32d28efccf6994742ad47c7141583"
+  },
+  {
+   "path": "s3d/cn_roller_pile/frames/f_02_0000.npz",
+   "size": 52505,
+   "sha256": "00ab764a281614a94c93fef45a9402d9d1256b2517a167fa18f293426c6c26f5"
+  },
+  {
+   "path": "s3d/cn_roller_pile/frames/f_02_0001.npz",
+   "size": 52483,
+   "sha256": "484174eb3d8dd3646b1029cef4a02a548a8c23e547869a6a40029675f519d8c8"
+  },
+  {
+   "path": "s3d/cn_roller_pile/frames/f_02_0002.npz",
+   "size": 52468,
+   "sha256": "75bc970a6c8cdc649b125217f0bcee78215e993e77ddb42700dba1d0b786d7dc"
+  },
+  {
+   "path": "s3d/cn_roller_pile/frames/f_02_0003.npz",
+   "size": 52457,
+   "sha256": "fb295ae7bb254f74397648493a0bd2a8c21dacb7947973efbdb231b322caa592"
+  },
+  {
+   "path": "s3d/cn_roller_pile/frames/f_02_0004.npz",
+   "size": 52600,
+   "sha256": "91145552980108a21ae1a2974a73827c6d7044092199efb0d69f5dc37408b785"
+  },
+  {
+   "path": "s3d/cn_roller_pile/frames/f_02_0005.npz",
+   "size": 52954,
+   "sha256": "dc1e23661f250557ae427f52878c9e7dee1dfe2eb15b0a770ab0b71e1b14c940"
+  },
+  {
+   "path": "s3d/cn_roller_pile/frames/f_02_0006.npz",
+   "size": 52515,
+   "sha256": "07cf435651a7433909f419673d8e0ac0e57e21b54ca5ce34e0d22cec3f5f2ed5"
+  },
+  {
+   "path": "s3d/cn_roller_pile/frames/f_02_0007.npz",
+   "size": 52571,
+   "sha256": "84e509725e8f384b43223647fc023b153afab824f3fd63a8043141fa186693bd"
+  },
+  {
+   "path": "s3d/cn_roller_pile/frames/f_02_0008.npz",
+   "size": 52576,
+   "sha256": "086e6f6d3f1d6a3efabb7ea0f18eb307a79c126ea016eb72d0af4f809405f931"
+  },
+  {
+   "path": "s3d/cn_roller_pile/frames/f_02_0009.npz",
+   "size": 52620,
+   "sha256": "773182aa50b4b30f433149e4b2e16d8fa5ea62de863540587c1cfa89e8b0b3a0"
+  },
+  {
+   "path": "s3d/cn_roller_pile/frames/f_02_0010.npz",
+   "size": 52680,
+   "sha256": "f44840a089a3ae89b506290899c72f02f1411d62bf79fbe851e8ae67ffbc40f9"
+  },
+  {
+   "path": "s3d/cn_roller_pile/frames/f_02_0011.npz",
+   "size": 52680,
+   "sha256": "b8e129cf44c4eed064975c44f44cd1a9ef33202c4aff6169895b2aa786144a2a"
+  },
+  {
+   "path": "s3d/cn_roller_pile/frames/f_02_0012.npz",
+   "size": 52564,
+   "sha256": "7f09790fe66c6df4d63da7b17e6467a4d3b886324c4b80427475b19b70822487"
+  },
+  {
+   "path": "s3d/cn_roller_pile/frames/f_02_0013.npz",
+   "size": 52518,
+   "sha256": "d2ee8b89df82d0bc08fcc5737c95b071937b00bd761830fd850f6802941cd255"
+  },
+  {
+   "path": "s3d/cn_roller_pile/frames/f_02_0014.npz",
+   "size": 52463,
+   "sha256": "70e5db68c36bf718ba522f2099a5a94c073a4b02e36d2c35f710038caf69d302"
+  },
+  {
+   "path": "s3d/cn_roller_pile/frames/f_02_0015.npz",
+   "size": 52387,
+   "sha256": "1e46c04d8ab14916fb3fee3a058c18aed2894650e677affad5f9a6aa7361ecae"
+  }
+ ]
+}
