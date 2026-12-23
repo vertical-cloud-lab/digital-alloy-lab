@@ -96,6 +96,7 @@ pot rises that 1 mm onto the floor, and the floor takes the 504 N.
 | [`handcalcs_r.py`](handcalcs_r.py) | pressure loads, pins, gland, torques, payload and the leak budget, in [`out/handcalcs_r.md`](out/handcalcs_r.md) |
 | [`ur_reach_r.py`](ur_reach_r.py) | the UR10e's inverse kinematics, link clearances and joint torques along the cycle, in [`out/ur_reach.md`](out/ur_reach.md) and `out/ur_path.json` |
 | [`thermal_r.py`](thermal_r.py) | the folder's thermal FEA (`../analysis/thermal.py`) with the new joint, in [`out/thermal/summary.md`](out/thermal/summary.md) |
+| [`structural_r.py`](structural_r.py) | the folder's structural FEA (`../analysis/structural.py`) of the pot, with those temperatures, in [`out/structural_r.md`](out/structural_r.md) |
 | [`render_r.py`](render_r.py) | the pictures and the animation, in `out/img/` |
 | [`concepts.py`](concepts.py) | the forces for the four concepts, in `out/concepts.json` |
 | [`bom_r.py`](bom_r.py) | the bill of materials, in [`BOM.md`](BOM.md) |
@@ -108,6 +109,7 @@ python robot/handcalcs_r.py
 python robot/concepts.py
 python robot/ur_reach_r.py
 python robot/thermal_r.py      # the 8 cases, about 20 min on 4 cores
+python robot/structural_r.py   # uses R_816's temperature field
 xvfb-run -a -s "-screen 0 1920x1080x24" python robot/render_r.py
 python robot/bom_r.py
 ```
@@ -154,6 +156,13 @@ Peak temperatures in °C, with B′'s value in brackets:
   - The O-ring is outside the spigot's wall.
 - **The temperature fields:** [`out/img/thermal_field_R_816.png`](out/img/thermal_field_R_816.png) and
   [`out/img/thermal_field_R_hangup_100.png`](out/img/thermal_field_R_hangup_100.png).
+- **Strength when hot** ([`out/structural_r.md`](out/structural_r.md), the folder's structural FEA with the 816 g
+  field):
+  - The pot's worst elastic stress is 74 MPa, five minutes after the shot lands. That is 0.56 of 316L's yield at
+    the 154 °C there.
+  - It sits at the foot of the spigot ring, where the thick ring meets the thin tube at weld W2b.
+  - B′'s worst is 0.52 of yield, in the end cap. This pot has the same end cap, which reaches 0.54.
+  - Pressure alone gives 4–5 MPa.
 
 ### 2. Seal: what it is designed to, and why
 
@@ -442,8 +451,9 @@ and the robot add. "Now" is what the CAD assumes.
 
 - **Shop files:** there is no CAM and no drawing for the new parts. The collar's helical slots need a 4th-axis
   program.
-- **Structural FEA of the new parts:** the hand calcs put every stress under 10 % of yield, but the spigot
-  ring's thermal stress wasn't modeled.
+- **Fatigue at weld W2b:** the FEA's 74 MPa peak there is elastic, at a sharp corner in the model. Give the weld
+  a smooth toe, and look at it after the first runs that make shot. The adapter, collar and lid were checked by
+  hand calcs only (every stress under 10 % of yield).
 - **The argon layer in the open pot:** how much air reaches the powder during the 15 s carry. Measuring it needs
   an O₂ sensor in a pot on the bench.
 - **The lid station at the machine,** for alloys that can take no air, isn't designed. It needs measurement 23.

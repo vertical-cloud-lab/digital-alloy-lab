@@ -18,3 +18,4 @@ analysis/out/thermal/*/field.png
 robot/out/thermal/*/*.inp
 robot/out/thermal/*/*.log
 robot/out/thermal/*/field.png
+robot/out/structural/
