@@ -4,7 +4,8 @@
 # The viewer draws straight to the display through DRM/KMS (Qt's eglfs platform), so no compositor runs. It runs as
 # a throwaway unprivileged user (systemd's DynamicUser) on tty1, in place of tty1's login prompt. It brings tty1 to the
 # front and Qt switches tty1's keyboard off, so a keyboard plugged into the Pi can't switch to another console or
-# reach a shell or the desktop.
+# reach a shell or the desktop. Qt reads no input at all (QT_QPA_EGLFS_DISABLE_INPUT=1); camhub reads taps from
+# touchscreens itself (camhub/touch.py, with the input group), and never opens a keyboard.
 # The service stops the desktop (lightdm) and tty1's login prompt when it starts, and keeps them from starting at
 # boot. Automatic login is raspi-config's business, not this script's. Run on the Pi with sudo, viewer.py next to it:
 #
@@ -137,8 +138,11 @@ EOF
     EXEC+=" \"$a\""
   done
   PROGRAM="$LIB/viewer.py$EXEC"
+  GROUPS_="video render"
   if [ -n "$SETTINGS" ]; then
-    for f in camhub.py frameshare.py ytstream.py vision_example.py requirements.txt requirements-deface.txt; do
+    GROUPS_="video render input"   # input: camhub reads taps from the touchscreen (touch.py), never a keyboard
+    for f in camhub.py frameshare.py locate.py touch.py ytstream.py vision_example.py requirements.txt \
+             requirements-deface.txt; do
       install -m 644 "$CAMHUB/$f" "$LIB/$f"
     done
     install -m 644 "$SETTINGS" "$ETC/camhub.toml"
@@ -174,7 +178,7 @@ StartLimitIntervalSec=0
 
 [Service]
 DynamicUser=yes
-SupplementaryGroups=video render
+SupplementaryGroups=$GROUPS_
 # /run/camhub: camhub's shared frames, which every program on the Pi may read (frameshare.py), and Qt's own folder
 RuntimeDirectory=camhub
 RuntimeDirectoryMode=0755

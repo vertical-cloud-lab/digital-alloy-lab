@@ -4,7 +4,8 @@
 them interrupting the others:
 
 - **the unit's screen:** the full-screen live view, drawn straight to the display through DRM/KMS with no desktop
-  (`../viewer/kiosk.sh` runs it as `viewport-viewer.service`);
+  (`../viewer/kiosk.sh` runs it as `viewport-viewer.service`). On the front unit it's picture-in-picture: the wide
+  camera fills the screen and the HQ close-up is an inset, enlarged by a tap ([The screen](#the-screen-picture-in-picture));
 - **YouTube:** one unlisted stream per camera, with every frame face-blurred on the Pi before it's encoded
   (`ytstream.py`);
 - **local vision code:** any program on the Pi, as any user, reads the newest full-size frame or saves a still
@@ -20,16 +21,19 @@ ffmpeg settings and the broadcast handling come from `livestream/device.py` on
 |---|---|
 | `camhub.py` | The program: cameras, screen, shared frames, and it starts and restarts the stream worker |
 | `frameshare.py` | Shares a camera's newest frame through shared memory. Generic: nothing in it is about rePowder |
+| `locate.py` | Finds where a narrow camera's picture sits inside a wide one's, for the rectangle on the screen. Generic |
+| `touch.py` | Reads taps from touchscreens, and nothing else. Generic |
 | `ytstream.py` | The stream worker: shared frames to face blur, timestamp, ffmpeg and RTMP, a thread per stream |
 | `vision_example.py` | A short example of reading frames and stills |
 | `front.toml` | Settings for the front viewport unit (HQ + Module 3 Wide, 5 in 800 × 480 HDMI panel) |
 | `melt.toml` | Settings for the melt chamber unit (one Module 3, 720 × 1280 Touch Display 2) |
 | `requirements*.txt` | The stream worker's venv: OpenCV and deface, the same versions as the panel Pi's stream |
+| `images/` | The screen's layout, rendered on a CI runner with test patterns and the housings' CAD renders |
 
 ## How it works
 
 ```
-                      ┌ lores (tile size, XRGB) ──> the screen, 30 fps
+                      ┌ lores (screen size, XRGB) ──> the screen, 30 fps
 camera ─> picamera2 ──┤
   (ISP)               └ main (full field, full size, YUV420) ─> /run/camhub/<name>.frames ─┬─> ytstream.py ─> YouTube
                                                     copied only while someone reads it     └─> your vision code
@@ -47,6 +51,117 @@ camera ─> picamera2 ──┤
 - **The screen comes first.** On the front Pi, `camhub.py` runs on cores 0 and 1 (`screen.cpus`) and the streams
   on cores 2 and 3 (`youtube.cpus`), at nice 10 and with a higher OOM score, so the kernel's out-of-memory killer
   takes a stream before the screen.
+
+## The screen: picture-in-picture
+
+With `layout = "pip"` in `[screen]` (`front.toml`), the wide camera fills the 800 × 480 panel and the HQ close-up is
+an inset. Rendered on a CI runner with the housings' CAD model of the 8 October set-up standing in for both cameras
+(no camera pictures here, since the repo is public):
+
+![The wide camera's view fills the screen; the HQ close-up is an inset at the bottom left, and a cyan rectangle on the wide picture marks what the close-up shows, around the landing spot](images/pip_layout_cad.png)
+
+- **The wide picture fills the width, whole and undistorted:** 800 × 450 (16:9). It sits at the top, and the 30
+  spare rows go under it, on the inset's side, so the inset covers as little picture as it can.
+- **The HQ inset** is 240 × 180 in the bottom-left corner, 6 px from the edges (`corner`, `size` and `margin` in
+  `[pip]`). Its border is a 2 px cyan line with a dark pixel on each side, which shows on a white or orange melt as
+  well as in the dark ([check](images/outline_check.png)).
+- **The rectangle** on the wide picture marks what the close-up shows, in the same color and style. Where it goes
+  is found by matching the two pictures ([below](#placing-the-rectangle)).
+- **Tap the inset** and the close-up fills the screen (640 × 480: its whole picture, 1:1), for focusing its lens by
+  hand. A focus bar at the bottom shows how sharp the middle half is, against the sharpest since the tap: turn the
+  lens for the longest bar. Tap anywhere to go back. After 3 minutes (`enlarge_s`) it goes back by itself.
+- **If one camera fails** or stops sending frames, the other fills the screen with a short red note
+  ([both cases](images/pip_one_camera_failed.png)). As before, a camera that stays failed for 30 s makes camhub exit,
+  and systemd restarts it.
+- **Unchanged:** each YouTube stream still sends its own camera's full picture, with no inset or rectangle. With
+  one camera (`melt.toml`), or `layout = "tiles"`, the screen is as before: one camera fills it, two share it.
+
+With test patterns, the inset's border against moving color bars; there is nothing to match, so no rectangle:
+
+![Color bars fill the screen, and smaller color bars fill the inset at the bottom left](images/pip_layout_bars.png)
+
+| The close-up enlarged by a tap | One camera failed |
+|---|---|
+| [![](images/pip_enlarged.png)](images/pip_enlarged.png) | [![](images/pip_one_camera_failed.png)](images/pip_one_camera_failed.png) |
+
+### Bottom-left or bottom-right
+
+![The three stack set-ups' wide views with the inset bottom-left (left column) and bottom-right (right column)](images/pip_corners.png)
+
+This is each stack set-up in the [housings README](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/claude/issue-147-20261222-2314/atomizer-viewport-cameras/housings/README.md#what-the-cameras-see),
+with the inset in either corner. The positions of the landing spot, the plate's center and ends and the upper
+sonotrode's end come from that model's `front_views.json`.
+
+- **Neither corner covers the landing spot.** It is 99, 183 and 216 px from the bottom-left inset (8 Oct, training,
+  6 Oct set-ups), and 204, 284 and 311 px from the bottom-right one. Neither covers the plate or the upper
+  sonotrode's end.
+- **Bottom-left covers the lower end of the stack** (the titanium booster and its flange) in all three set-ups.
+- **Bottom-right covers only the chamber's floor and its ribs,** and the corner that the LED ring already cuts off
+  (the housings README: "nothing there matters").
+
+So bottom-right hides less. `corner = "bottom-right"` in `front.toml` moves it there; it stays bottom-left until
+someone has compared the real picture.
+
+### Placing the rectangle
+
+`locate.py` finds where the HQ's picture sits inside the wide one. It shrinks the HQ picture and slides it over the
+wide picture (at 400 × 225), at 9 sizes from 0.8 to 1.25 times `scale` (0.167: the HQ with its 16 mm lens shows a
+sixth of the wide camera's width), and scores each place by zero-mean normalized cross-correlation, so the two
+cameras' different exposure and white balance don't matter. numpy's FFT does the sliding.
+
+- **When:** 3 s after start (once both cameras' exposure has settled), every minute (`match_every_s`), and 1.5 s
+  after the HQ's picture changes and then holds still, as when its tilt is moved. A match took 0.09 s of one core
+  on the runner, in a background thread at nice 10, so the screen and the cameras go first.
+- **Only a confident match shows:** a score of at least 0.6 (`min_score`), at least 0.08 better than anywhere half
+  a rectangle or more away (a blank or repeating scene scores the same in many places), and enough detail in the
+  HQ's picture (a contrast of at least 4 of 255: a dark chamber has less). A best match at the smallest or largest
+  size tried is rejected too, since then `scale` is wrong or the match is. A new place must be found twice, a second
+  apart, before the rectangle moves there.
+- **Otherwise the rectangle is hidden,** or the box set by hand is shown: `box = [x, y, w, h]` in `[pip]`, as
+  fractions of the wide picture. With `marker = "auto"` the box shows whenever matching isn't confident; with
+  `"manual"` it always shows, and nothing is matched. `/run/camhub/marker.json` holds the last match, its box
+  included, so a good match can be copied into the settings before a run makes matching hard (a glowing melt).
+- **Tested on the CAD renders** of the three set-ups: confident in all three (scores 0.92, 0.76 and 0.83).
+  Through the rectangle, the landing spot falls 5, 11 and 3 px from where it really is on the 800 px picture. Also
+  rejected, as they should be: a dark or blank HQ picture, noise, the HQ picture upside down, and the color bars
+  above. Pairing the HQ picture of one set-up with the wide picture of another, 5 of 6 pairs were rejected; the
+  sixth matched a plate that looks alike. A real pair always shows the same scene.
+
+### How far off the rectangle can be
+
+The two cameras sit side by side, 24 mm apart (the HQ's lens 13 mm toward 9 o'clock, the Wide's 11 mm toward
+3 o'clock), so each sees things at a different distance shifted by a different amount. The rectangle is right for
+the distance of what the match locked onto, normally the plate and the stream around the landing spot, which fill
+the close-up. Anything nearer or farther sits sideways from where the rectangle puts it by f × b × |1/Z − 1/Z_match|,
+with f ≈ 341 px per radian (the Wide's 2.75 mm lens on the 800 px picture) and b = 24 mm:
+
+| Set-up (HQ to landing spot) | 25 mm nearer | 25 mm farther | 50 mm nearer | 50 mm farther | far away |
+|---|---|---|---|---|---|
+| 8 Oct (231 mm) | 4 px | 3.5 px | 10 px | 6 px | 35 px |
+| Training (165 mm) | 9 px | 6.5 px | 22 px | 11.5 px | 50 px |
+| 6 Oct (158 mm) | 10 px | 7 px | 24 px | 12.5 px | 52 px |
+
+- The rectangle is 126 to 158 px wide, so within 25 mm of the landing spot it is off by less than 10 px, under a
+  tenth of its width.
+- **It is off most if the match locks onto something far behind the landing spot** (the chamber's back wall, if
+  the plate is dark): up to 35 to 52 px, about a third of its width.
+- Tilting the HQ also moves its lens up or down by a few millimeters, which adds up to about a third of these
+  numbers vertically at the steepest tilts.
+- A box set by hand is right only at the distance it was set for, in the same way.
+
+### Touch
+
+- **camhub reads taps itself** (`touch.py`), straight from `/dev/input`; the service has the `input` group for
+  it. It opens only touchscreens (absolute X and Y, a touch button, and not a touchpad), never a keyboard or a
+  mouse. Qt's own input stays off (`QT_QPA_EGLFS_DISABLE_INPUT=1`) and tty1's keyboard stays muted, so a keyboard
+  still reaches nothing.
+- **A tap is a touch shorter than 0.8 s that moves less than 5 % of the screen.** Resting a finger or a palm on the
+  screen, or wiping it, does nothing, and taps within 0.4 s of a change are ignored. Only the two taps above do
+  anything: on the inset (with a finger's width to spare), and anywhere on the enlarged close-up.
+- **The front Pi's touch panel** is a `QDtech MPI5001` on USB. If taps land in the wrong place, `touch_swap_xy`,
+  `touch_invert_x` and `touch_invert_y` in `[screen]` turn its axes.
+- **Tested on the runner** with a virtual touchscreen and keyboard (uinput): a tap came through at the right
+  place; a long press, a swipe and key presses did nothing; unplugging the touchscreen was noticed.
 
 ## Reading frames from your own code
 
@@ -138,7 +253,10 @@ smaller faces the larger they are).
 
 See `front.toml`. Per camera: `name` (the feed's name), `sensor` (model or number), `label`, `fps`, `mode`
 (sensor mode, `"2028:1520"`), `rot180`, `controls` (libcamera controls). Screen: `rotate` (for a panel on its side),
-`labels`, `cpus`. YouTube: `privacy`, `resolution`, `fps`, `bitrate`, `cv_threads`, `cpus`, the face detectors'
+`labels`, `cpus`, `layout` (`"tiles"` or `"pip"`), `touch` and the touch panel's axes (`touch_swap_xy`,
+`touch_invert_x`, `touch_invert_y`). Picture-in-picture, `[pip]`: `main` and `inset` (camera names), `corner`, `size`,
+`margin`, `color`, `marker` (`"auto"`, `"manual"` or `"off"`), `box`, `scale`, `match_every_s`, `min_score` and
+`enlarge_s`. YouTube: `privacy`, `resolution`, `fps`, `bitrate`, `cv_threads`, `cpus`, the face detectors'
 sizes and thresholds, `mask_rects` and `strict_rects` (as in robot-arms' `my_secrets_example.py`), and one
 `[[youtube.stream]]` per camera with `camera`, `title` and `cam_name` (and `rotation` for a camera on its side).
 
@@ -163,3 +281,7 @@ Testing without a camera, on any machine with PyQt5 or PyQt6:
 ```bash
 QT_QPA_PLATFORM=offscreen FRAMESHARE_DIR=/tmp/fs python3 camhub.py --settings front.toml --fake --size 800x480 --screenshot shot.png
 ```
+
+`--fake-image wide=wide.png --fake-image hq=hq.png` shows still pictures instead of color bars (the rectangle needs
+pictures that match), and `--tap 2:0.15,0.8` acts as if the screen were tapped 2 s in, 15 % across and 80 % down
+(the inset). `images/make_images.py` makes the pictures in `images/` this way, from the housings' CAD renders.
