@@ -541,7 +541,9 @@ def i1_rows():
           unit_counted="metal interbody cages implanted a year in the US",
           price_am=(2000, 3000, 5000), price_conv=(2000, 3000, 5000),
           evidence="as the total row", status="estimate", sources="hcup_2018;dykhouse2025",
-          method="the whole family: every cage is bought by a hospital or ASC, consigned through the device maker's sales force"),
+          method="the whole family: every cage is bought by a hospital or ASC, consigned through the device maker's sales force. "
+                 "Units est. as in the total row. Price est.: $2,000-5,000 a cage, printed or conventional (allograft's $2,004 in "
+                 "2022 is the floor; see the total row)"),
         r("I1-interbody-cage", "spine device makers", "maker and seller (in-house or through contract manufacturers; not added)", 0,
           "market family", I1_PRINTED,
           example_buyers="Stryker (Tritanium), Globus Medical and NuVasive (Modulus), Medtronic (TiONIC), J&J DePuy Synthes (CONDUIT), "
