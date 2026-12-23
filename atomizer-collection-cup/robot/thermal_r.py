@@ -225,7 +225,63 @@ def summary():
     print("\n".join(L))
 
 
+def plot_seals():
+    """Seal temperatures against time, the twist-collar cup against B', for the full charge and the 100 g hang-up.
+    Colors: the reference categorical order (validated: robot/README.md); every line is labeled at its peak."""
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    ink, ink2, grid, axis = "#191919", "#666666", "#e7e7e7", "#c2c2c2"
+    blue, orange, aqua = "#257de0", "#f47230", "#00b894"
+    cases = [("R_816", "B_816_adapter", "816 g of shot lands in the pot"),
+             ("R_hangup_100", "B_hangup_100_adapter", "100 g hangs up at the KF joint")]
+    fig, axs = plt.subplots(1, 2, figsize=(11, 4.2), sharey=True)
+    for ax, (rn, bn, title) in zip(axs, cases):
+        r = json.loads((OUT / rn / "result.json").read_text())["series"]
+        b = json.loads((ROOT / "analysis" / "out" / "thermal" / bn / "result.json").read_text())["series"]
+        lines = [(r["N_ORING_R"], blue, "twist collar: radial O-ring"),
+                 (b["N_GASKET"], orange, "B′: tri-clamp gasket"),
+                 (r["N_ORING"], aqua, "KF O-ring (both designs)")]
+        for s_, c, lab in lines:
+            t, v = np.array(s_["t"]) / 60.0, np.array(s_["T"])
+            ax.plot(t, v, color=c, lw=2.0, label=lab, solid_capstyle="round")
+            k = int(np.argmax(v))
+            ax.plot(t[k], v[k], "o", ms=6, color=c, mec="white", mew=1.5, zorder=5)
+            ax.annotate(f"{v[k]:.0f} °C", (t[k], v[k]), (6, 4), textcoords="offset points", fontsize=8.5,
+                        color=ink)
+        ax.axhline(200, color=ink2, lw=1.0, ls=(0, (4, 3)))
+        ax.text(59, 204, "FKM, continuous limit 200 °C", ha="right", va="bottom", fontsize=8, color=ink2)
+        ax.set_title(title, fontsize=10, color=ink, loc="left")
+        ax.set_xlim(0, 60)
+        ax.set_ylim(0, 400)
+        ax.set_xlabel("minutes after the pour", fontsize=9, color=ink2)
+        ax.grid(True, color=grid, lw=0.6)
+        ax.set_axisbelow(True)
+        for sp in ("top", "right"):
+            ax.spines[sp].set_visible(False)
+        for sp in ("left", "bottom"):
+            ax.spines[sp].set_color(axis)
+        ax.tick_params(colors=ink2, labelsize=8)
+    axs[0].set_ylabel("hottest point of the seal (°C)", fontsize=9, color=ink2)
+    axs[0].legend(loc="upper right", fontsize=8, frameon=False, labelcolor=ink)
+    fig.suptitle("Seal temperatures, folder's FEA (analysis/thermal.py), twist-collar cup against B′", fontsize=10,
+                 color=ink, x=0.01, ha="left")
+    fig.tight_layout()
+    img = HERE / "out" / "img"
+    img.mkdir(parents=True, exist_ok=True)
+    fig.savefig(img / "thermal_seals.png", dpi=120)
+    plt.close(fig)
+    import shutil
+    for n in ("R_816", "R_hangup_100"):
+        if (OUT / n / "field.png").exists():
+            shutil.copy(OUT / n / "field.png", img / f"thermal_field_{n}.png")
+
+
 def main(argv):
+    if argv[:1] == ["summary"]:
+        summary()
+        plot_seals()
+        return
     names = [a for a in argv if a in CASES] or list(CASES)
     OUT.mkdir(parents=True, exist_ok=True)
     from multiprocessing import Pool
@@ -237,6 +293,7 @@ def main(argv):
             else:
                 print(time.strftime("%H:%M:%S"), "FAILED", name, res, flush=True)
     summary()
+    plot_seals()
 
 
 if __name__ == "__main__":
