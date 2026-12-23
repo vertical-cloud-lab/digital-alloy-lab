@@ -1,0 +1,3787 @@
+{
+ "note": "The starting moment on a cold plate: how long the bare plate's return lasts before a pool forms, and what a power\nramp and the start pad change (issue 514).",
+ "P": 1000.0,
+ "w_m": 0.00075,
+ "rows": [
+  {
+   "surface": "Cu polished",
+   "alloy": "Cu",
+   "A": 0.03,
+   "T0_K": 293.0,
+   "melts": false,
+   "t_melt_s": null,
+   "t_melt_ramp_s": {
+    "0.05": null,
+    "0.2": null,
+    "1.0": null
+   },
+   "steady_rise_K": 43.8,
+   "rise_needed_K": 1059.8,
+   "alpha_m2s": 9.313469136719901e-05,
+   "returns_1kW": {
+    "+19/0": {
+     "core": 3.746,
+     "cladding": 157.213,
+     "fiber_end": 915.63,
+     "head_walls": 17.745,
+     "window": 2.846,
+     "nozzle": 0.0,
+     "chamber": 0.0
+    },
+    "+19/3": {
+     "core": 0.028,
+     "cladding": 1.423,
+     "fiber_end": 122.183,
+     "head_walls": 788.203,
+     "window": 2.743,
+     "nozzle": 29.415,
+     "chamber": 4.882
+    },
+    "+19/6": {
+     "core": 0.0,
+     "cladding": 0.0,
+     "fiber_end": 649.834,
+     "head_walls": 4.309,
+     "window": 1.992,
+     "nozzle": 95.008,
+     "chamber": 184.852
+    },
+    "+19/10": {
+     "core": 0.0,
+     "cladding": 0.0,
+     "fiber_end": 0.0,
+     "head_walls": 13.083,
+     "window": 0.033,
+     "nozzle": 94.787,
+     "chamber": 822.096
+    },
+    "+19/15": {
+     "core": 0.0,
+     "cladding": 0.0,
+     "fiber_end": 0.0,
+     "head_walls": 2.171,
+     "window": 0.0,
+     "nozzle": 17.469,
+     "chamber": 928.85
+    },
+    "-19/0": {
+     "core": 1.246,
+     "cladding": 61.99,
+     "fiber_end": 930.857,
+     "head_walls": 2.301,
+     "window": 2.846,
+     "nozzle": 0.0,
+     "chamber": 0.0
+    },
+    "-19/3": {
+     "core": 2.878,
+     "cladding": 21.198,
+     "fiber_end": 191.462,
+     "head_walls": 735.965,
+     "window": 2.798,
+     "nozzle": 16.221,
+     "chamber": 0.0
+    },
+    "-19/6": {
+     "core": 0.0,
+     "cladding": 0.0,
+     "fiber_end": 836.812,
+     "head_walls": 3.543,
+     "window": 2.562,
+     "nozzle": 95.064,
+     "chamber": 0.0
+    },
+    "-19/10": {
+     "core": 0.0,
+     "cladding": 0.0,
+     "fiber_end": 0.0,
+     "head_walls": 2.335,
+     "window": 0.0,
+     "nozzle": 95.06,
+     "chamber": 832.289
+    },
+    "-19/15": {
+     "core": 0.0,
+     "cladding": 0.0,
+     "fiber_end": 0.0,
+     "head_walls": 2.365,
+     "window": 0.0,
+     "nozzle": 0.006,
+     "chamber": 950.548
+    }
+   }
+  },
+  {
+   "surface": "Cu polished",
+   "alloy": "Cu",
+   "A": 0.03,
+   "T0_K": 673.0,
+   "melts": false,
+   "t_melt_s": null,
+   "t_melt_ramp_s": {
+    "0.05": null,
+    "0.2": null,
+    "1.0": null
+   },
+   "steady_rise_K": 45.4,
+   "rise_needed_K": 679.8,
+   "alpha_m2s": 8.638774592154277e-05,
+   "returns_1kW": {
+    "+19/0": {
+     "core": 3.746,
+     "cladding": 157.213,
+     "fiber_end": 915.63,
+     "head_walls": 17.745,
+     "window": 2.846,
+     "nozzle": 0.0,
+     "chamber": 0.0
+    },
+    "+19/3": {
+     "core": 0.028,
+     "cladding": 1.423,
+     "fiber_end": 122.183,
+     "head_walls": 788.203,
+     "window": 2.743,
+     "nozzle": 29.415,
+     "chamber": 4.882
+    },
+    "+19/6": {
+     "core": 0.0,
+     "cladding": 0.0,
+     "fiber_end": 649.834,
+     "head_walls": 4.309,
+     "window": 1.992,
+     "nozzle": 95.008,
+     "chamber": 184.852
+    },
+    "+19/10": {
+     "core": 0.0,
+     "cladding": 0.0,
+     "fiber_end": 0.0,
+     "head_walls": 13.083,
+     "window": 0.033,
+     "nozzle": 94.787,
+     "chamber": 822.096
+    },
+    "+19/15": {
+     "core": 0.0,
+     "cladding": 0.0,
+     "fiber_end": 0.0,
+     "head_walls": 2.171,
+     "window": 0.0,
+     "nozzle": 17.469,
+     "chamber": 928.85
+    },
+    "-19/0": {
+     "core": 1.246,
+     "cladding": 61.99,
+     "fiber_end": 930.857,
+     "head_walls": 2.301,
+     "window": 2.846,
+     "nozzle": 0.0,
+     "chamber": 0.0
+    },
+    "-19/3": {
+     "core": 2.878,
+     "cladding": 21.198,
+     "fiber_end": 191.462,
+     "head_walls": 735.965,
+     "window": 2.798,
+     "nozzle": 16.221,
+     "chamber": 0.0
+    },
+    "-19/6": {
+     "core": 0.0,
+     "cladding": 0.0,
+     "fiber_end": 836.812,
+     "head_walls": 3.543,
+     "window": 2.562,
+     "nozzle": 95.064,
+     "chamber": 0.0
+    },
+    "-19/10": {
+     "core": 0.0,
+     "cladding": 0.0,
+     "fiber_end": 0.0,
+     "head_walls": 2.335,
+     "window": 0.0,
+     "nozzle": 95.06,
+     "chamber": 832.289
+    },
+    "-19/15": {
+     "core": 0.0,
+     "cladding": 0.0,
+     "fiber_end": 0.0,
+     "head_walls": 2.365,
+     "window": 0.0,
+     "nozzle": 0.006,
+     "chamber": 950.548
+    }
+   }
+  },
+  {
+   "surface": "Cu oxidized, smooth",
+   "alloy": "Cu",
+   "A": 0.1,
+   "T0_K": 293.0,
+   "melts": false,
+   "t_melt_s": null,
+   "t_melt_ramp_s": {
+    "0.05": null,
+    "0.2": null,
+    "1.0": null
+   },
+   "steady_rise_K": 146.0,
+   "rise_needed_K": 1059.8,
+   "alpha_m2s": 9.313469136719901e-05,
+   "returns_1kW": {
+    "+19/0": {
+     "core": 3.719,
+     "cladding": 145.915,
+     "fiber_end": 846.902,
+     "head_walls": 16.542,
+     "window": 2.632,
+     "nozzle": 0.0,
+     "chamber": 0.0
+    },
+    "+19/3": {
+     "core": 0.026,
+     "cladding": 1.26,
+     "fiber_end": 113.502,
+     "head_walls": 728.404,
+     "window": 2.536,
+     "nozzle": 27.244,
+     "chamber": 4.404
+    },
+    "+19/6": {
+     "core": 0.0,
+     "cladding": 0.0,
+     "fiber_end": 599.34,
+     "head_walls": 3.912,
+     "window": 1.838,
+     "nozzle": 87.899,
+     "chamber": 159.845
+    },
+    "+19/10": {
+     "core": 0.0,
+     "cladding": 0.0,
+     "fiber_end": 0.0,
+     "head_walls": 11.927,
+     "window": 0.029,
+     "nozzle": 87.642,
+     "chamber": 703.335
+    },
+    "+19/15": {
+     "core": 0.0,
+     "cladding": 0.0,
+     "fiber_end": 0.0,
+     "head_walls": 2.395,
+     "window": 0.0,
+     "nozzle": 16.234,
+     "chamber": 847.688
+    },
+    "-19/0": {
+     "core": 1.053,
+     "cladding": 57.878,
+     "fiber_end": 861.054,
+     "head_walls": 2.177,
+     "window": 2.633,
+     "nozzle": 0.0,
+     "chamber": 0.0
+    },
+    "-19/3": {
+     "core": 2.736,
+     "cladding": 19.813,
+     "fiber_end": 178.568,
+     "head_walls": 679.173,
+     "window": 2.587,
+     "nozzle": 15.206,
+     "chamber": 0.0
+    },
+    "-19/6": {
+     "core": 0.0,
+     "cladding": 0.0,
+     "fiber_end": 773.926,
+     "head_walls": 3.482,
+     "window": 2.369,
+     "nozzle": 87.927,
+     "chamber": 0.0
+    },
+    "-19/10": {
+     "core": 0.0,
+     "cladding": 0.0,
+     "fiber_end": 0.0,
+     "head_walls": 2.365,
+     "window": 0.0,
+     "nozzle": 87.917,
+     "chamber": 711.474
+    },
+    "-19/15": {
+     "core": 0.0,
+     "cladding": 0.0,
+     "fiber_end": 0.0,
+     "head_walls": 2.345,
+     "window": 0.0,
+     "nozzle": 0.003,
+     "chamber": 879.143
+    }
+   }
+  },
+  {
+   "surface": "Cu oxidized, smooth",
+   "alloy": "Cu",
+   "A": 0.1,
+   "T0_K": 673.0,
+   "melts": false,
+   "t_melt_s": null,
+   "t_melt_ramp_s": {
+    "0.05": null,
+    "0.2": null,
+    "1.0": null
+   },
+   "steady_rise_K": 151.3,
+   "rise_needed_K": 679.8,
+   "alpha_m2s": 8.638774592154277e-05,
+   "returns_1kW": {
+    "+19/0": {
+     "core": 3.719,
+     "cladding": 145.915,
+     "fiber_end": 846.902,
+     "head_walls": 16.542,
+     "window": 2.632,
+     "nozzle": 0.0,
+     "chamber": 0.0
+    },
+    "+19/3": {
+     "core": 0.026,
+     "cladding": 1.26,
+     "fiber_end": 113.502,
+     "head_walls": 728.404,
+     "window": 2.536,
+     "nozzle": 27.244,
+     "chamber": 4.404
+    },
+    "+19/6": {
+     "core": 0.0,
+     "cladding": 0.0,
+     "fiber_end": 599.34,
+     "head_walls": 3.912,
+     "window": 1.838,
+     "nozzle": 87.899,
+     "chamber": 159.845
+    },
+    "+19/10": {
+     "core": 0.0,
+     "cladding": 0.0,
+     "fiber_end": 0.0,
+     "head_walls": 11.927,
+     "window": 0.029,
+     "nozzle": 87.642,
+     "chamber": 703.335
+    },
+    "+19/15": {
+     "core": 0.0,
+     "cladding": 0.0,
+     "fiber_end": 0.0,
+     "head_walls": 2.395,
+     "window": 0.0,
+     "nozzle": 16.234,
+     "chamber": 847.688
+    },
+    "-19/0": {
+     "core": 1.053,
+     "cladding": 57.878,
+     "fiber_end": 861.054,
+     "head_walls": 2.177,
+     "window": 2.633,
+     "nozzle": 0.0,
+     "chamber": 0.0
+    },
+    "-19/3": {
+     "core": 2.736,
+     "cladding": 19.813,
+     "fiber_end": 178.568,
+     "head_walls": 679.173,
+     "window": 2.587,
+     "nozzle": 15.206,
+     "chamber": 0.0
+    },
+    "-19/6": {
+     "core": 0.0,
+     "cladding": 0.0,
+     "fiber_end": 773.926,
+     "head_walls": 3.482,
+     "window": 2.369,
+     "nozzle": 87.927,
+     "chamber": 0.0
+    },
+    "-19/10": {
+     "core": 0.0,
+     "cladding": 0.0,
+     "fiber_end": 0.0,
+     "head_walls": 2.365,
+     "window": 0.0,
+     "nozzle": 87.917,
+     "chamber": 711.474
+    },
+    "-19/15": {
+     "core": 0.0,
+     "cladding": 0.0,
+     "fiber_end": 0.0,
+     "head_walls": 2.345,
+     "window": 0.0,
+     "nozzle": 0.003,
+     "chamber": 879.143
+    }
+   }
+  },
+  {
+   "surface": "Cu grit-blasted",
+   "alloy": "Cu",
+   "A": 0.1,
+   "T0_K": 293.0,
+   "melts": false,
+   "t_melt_s": null,
+   "t_melt_ramp_s": {
+    "0.05": null,
+    "0.2": null,
+    "1.0": null
+   },
+   "steady_rise_K": 146.0,
+   "rise_needed_K": 1059.8,
+   "alpha_m2s": 9.313469136719901e-05,
+   "returns_1kW": {
+    "+19/0": {
+     "core": 0.026,
+     "cladding": 0.449,
+     "fiber_end": 52.059,
+     "head_walls": 24.102,
+     "window": 0.225,
+     "nozzle": 29.423,
+     "chamber": 754.08
+    },
+    "+19/3": {
+     "core": 0.0,
+     "cladding": 0.475,
+     "fiber_end": 50.946,
+     "head_walls": 25.02,
+     "window": 0.224,
+     "nozzle": 28.74,
+     "chamber": 755.421
+    },
+    "+19/6": {
+     "core": 0.009,
+     "cladding": 0.483,
+     "fiber_end": 48.569,
+     "head_walls": 23.29,
+     "window": 0.212,
+     "nozzle": 27.611,
+     "chamber": 761.109
+    },
+    "+19/10": {
+     "core": 0.009,
+     "cladding": 0.466,
+     "fiber_end": 46.056,
+     "head_walls": 21.893,
+     "window": 0.2,
+     "nozzle": 25.79,
+     "chamber": 767.891
+    },
+    "+19/15": {
+     "core": 0.017,
+     "cladding": 0.345,
+     "fiber_end": 38.955,
+     "head_walls": 18.723,
+     "window": 0.169,
+     "nozzle": 21.995,
+     "chamber": 783.822
+    },
+    "-19/0": {
+     "core": 0.017,
+     "cladding": 0.613,
+     "fiber_end": 57.861,
+     "head_walls": 17.432,
+     "window": 0.223,
+     "nozzle": 29.2,
+     "chamber": 755.203
+    },
+    "-19/3": {
+     "core": 0.017,
+     "cladding": 0.526,
+     "fiber_end": 58.215,
+     "head_walls": 17.298,
+     "window": 0.223,
+     "nozzle": 29.006,
+     "chamber": 755.297
+    },
+    "-19/6": {
+     "core": 0.017,
+     "cladding": 0.664,
+     "fiber_end": 55.136,
+     "head_walls": 17.719,
+     "window": 0.214,
+     "nozzle": 27.849,
+     "chamber": 759.744
+    },
+    "-19/10": {
+     "core": 0.009,
+     "cladding": 0.664,
+     "fiber_end": 52.018,
+     "head_walls": 16.503,
+     "window": 0.201,
+     "nozzle": 25.98,
+     "chamber": 766.972
+    },
+    "-19/15": {
+     "core": 0.035,
+     "cladding": 0.613,
+     "fiber_end": 44.705,
+     "head_walls": 14.525,
+     "window": 0.174,
+     "nozzle": 22.081,
+     "chamber": 782.067
+    }
+   }
+  },
+  {
+   "surface": "Cu grit-blasted",
+   "alloy": "Cu",
+   "A": 0.1,
+   "T0_K": 673.0,
+   "melts": false,
+   "t_melt_s": null,
+   "t_melt_ramp_s": {
+    "0.05": null,
+    "0.2": null,
+    "1.0": null
+   },
+   "steady_rise_K": 151.3,
+   "rise_needed_K": 679.8,
+   "alpha_m2s": 8.638774592154277e-05,
+   "returns_1kW": {
+    "+19/0": {
+     "core": 0.026,
+     "cladding": 0.449,
+     "fiber_end": 52.059,
+     "head_walls": 24.102,
+     "window": 0.225,
+     "nozzle": 29.423,
+     "chamber": 754.08
+    },
+    "+19/3": {
+     "core": 0.0,
+     "cladding": 0.475,
+     "fiber_end": 50.946,
+     "head_walls": 25.02,
+     "window": 0.224,
+     "nozzle": 28.74,
+     "chamber": 755.421
+    },
+    "+19/6": {
+     "core": 0.009,
+     "cladding": 0.483,
+     "fiber_end": 48.569,
+     "head_walls": 23.29,
+     "window": 0.212,
+     "nozzle": 27.611,
+     "chamber": 761.109
+    },
+    "+19/10": {
+     "core": 0.009,
+     "cladding": 0.466,
+     "fiber_end": 46.056,
+     "head_walls": 21.893,
+     "window": 0.2,
+     "nozzle": 25.79,
+     "chamber": 767.891
+    },
+    "+19/15": {
+     "core": 0.017,
+     "cladding": 0.345,
+     "fiber_end": 38.955,
+     "head_walls": 18.723,
+     "window": 0.169,
+     "nozzle": 21.995,
+     "chamber": 783.822
+    },
+    "-19/0": {
+     "core": 0.017,
+     "cladding": 0.613,
+     "fiber_end": 57.861,
+     "head_walls": 17.432,
+     "window": 0.223,
+     "nozzle": 29.2,
+     "chamber": 755.203
+    },
+    "-19/3": {
+     "core": 0.017,
+     "cladding": 0.526,
+     "fiber_end": 58.215,
+     "head_walls": 17.298,
+     "window": 0.223,
+     "nozzle": 29.006,
+     "chamber": 755.297
+    },
+    "-19/6": {
+     "core": 0.017,
+     "cladding": 0.664,
+     "fiber_end": 55.136,
+     "head_walls": 17.719,
+     "window": 0.214,
+     "nozzle": 27.849,
+     "chamber": 759.744
+    },
+    "-19/10": {
+     "core": 0.009,
+     "cladding": 0.664,
+     "fiber_end": 52.018,
+     "head_walls": 16.503,
+     "window": 0.201,
+     "nozzle": 25.98,
+     "chamber": 766.972
+    },
+    "-19/15": {
+     "core": 0.035,
+     "cladding": 0.613,
+     "fiber_end": 44.705,
+     "head_walls": 14.525,
+     "window": 0.174,
+     "nozzle": 22.081,
+     "chamber": 782.067
+    }
+   }
+  },
+  {
+   "surface": "NAB polished",
+   "alloy": "NAB",
+   "A": 0.05,
+   "T0_K": 293.0,
+   "melts": false,
+   "t_melt_s": null,
+   "t_melt_ramp_s": {
+    "0.05": null,
+    "0.2": null,
+    "1.0": null
+   },
+   "steady_rise_K": 300.1,
+   "rise_needed_K": 1023.0,
+   "alpha_m2s": 2.343413641263017e-05,
+   "returns_1kW": {
+    "+19/0": {
+     "core": 3.484,
+     "cladding": 153.707,
+     "fiber_end": 893.556,
+     "head_walls": 17.743,
+     "window": 2.778,
+     "nozzle": 0.0,
+     "chamber": 0.0
+    },
+    "+19/3": {
+     "core": 0.045,
+     "cladding": 1.33,
+     "fiber_end": 119.756,
+     "head_walls": 768.687,
+     "window": 2.676,
+     "nozzle": 28.968,
+     "chamber": 4.8
+    },
+    "+19/6": {
+     "core": 0.0,
+     "cladding": 0.0,
+     "fiber_end": 633.788,
+     "head_walls": 4.048,
+     "window": 1.943,
+     "nozzle": 92.765,
+     "chamber": 176.987
+    },
+    "+19/10": {
+     "core": 0.0,
+     "cladding": 0.0,
+     "fiber_end": 0.0,
+     "head_walls": 13.349,
+     "window": 0.033,
+     "nozzle": 92.506,
+     "chamber": 783.005
+    },
+    "+19/15": {
+     "core": 0.0,
+     "cladding": 0.0,
+     "fiber_end": 0.0,
+     "head_walls": 2.42,
+     "window": 0.0,
+     "nozzle": 17.185,
+     "chamber": 902.694
+    },
+    "-19/0": {
+     "core": 1.234,
+     "cladding": 61.849,
+     "fiber_end": 908.572,
+     "head_walls": 2.524,
+     "window": 2.778,
+     "nozzle": 0.0,
+     "chamber": 0.0
+    },
+    "-19/3": {
+     "core": 2.869,
+     "cladding": 21.292,
+     "fiber_end": 187.732,
+     "head_walls": 717.702,
+     "window": 2.731,
+     "nozzle": 15.876,
+     "chamber": 0.0
+    },
+    "-19/6": {
+     "core": 0.0,
+     "cladding": 0.0,
+     "fiber_end": 817.249,
+     "head_walls": 3.22,
+     "window": 2.501,
+     "nozzle": 92.811,
+     "chamber": 0.0
+    },
+    "-19/10": {
+     "core": 0.0,
+     "cladding": 0.0,
+     "fiber_end": 0.0,
+     "head_walls": 2.301,
+     "window": 0.0,
+     "nozzle": 92.808,
+     "chamber": 793.127
+    },
+    "-19/15": {
+     "core": 0.0,
+     "cladding": 0.0,
+     "fiber_end": 0.0,
+     "head_walls": 2.231,
+     "window": 0.0,
+     "nozzle": 0.006,
+     "chamber": 928.112
+    }
+   }
+  },
+  {
+   "surface": "NAB polished",
+   "alloy": "NAB",
+   "A": 0.05,
+   "T0_K": 673.0,
+   "melts": false,
+   "t_melt_s": null,
+   "t_melt_ramp_s": {
+    "0.05": null,
+    "0.2": null,
+    "1.0": null
+   },
+   "steady_rise_K": 262.2,
+   "rise_needed_K": 643.0,
+   "alpha_m2s": 2.5709868263378002e-05,
+   "returns_1kW": {
+    "+19/0": {
+     "core": 3.484,
+     "cladding": 153.707,
+     "fiber_end": 893.556,
+     "head_walls": 17.743,
+     "window": 2.778,
+     "nozzle": 0.0,
+     "chamber": 0.0
+    },
+    "+19/3": {
+     "core": 0.045,
+     "cladding": 1.33,
+     "fiber_end": 119.756,
+     "head_walls": 768.687,
+     "window": 2.676,
+     "nozzle": 28.968,
+     "chamber": 4.8
+    },
+    "+19/6": {
+     "core": 0.0,
+     "cladding": 0.0,
+     "fiber_end": 633.788,
+     "head_walls": 4.048,
+     "window": 1.943,
+     "nozzle": 92.765,
+     "chamber": 176.987
+    },
+    "+19/10": {
+     "core": 0.0,
+     "cladding": 0.0,
+     "fiber_end": 0.0,
+     "head_walls": 13.349,
+     "window": 0.033,
+     "nozzle": 92.506,
+     "chamber": 783.005
+    },
+    "+19/15": {
+     "core": 0.0,
+     "cladding": 0.0,
+     "fiber_end": 0.0,
+     "head_walls": 2.42,
+     "window": 0.0,
+     "nozzle": 17.185,
+     "chamber": 902.694
+    },
+    "-19/0": {
+     "core": 1.234,
+     "cladding": 61.849,
+     "fiber_end": 908.572,
+     "head_walls": 2.524,
+     "window": 2.778,
+     "nozzle": 0.0,
+     "chamber": 0.0
+    },
+    "-19/3": {
+     "core": 2.869,
+     "cladding": 21.292,
+     "fiber_end": 187.732,
+     "head_walls": 717.702,
+     "window": 2.731,
+     "nozzle": 15.876,
+     "chamber": 0.0
+    },
+    "-19/6": {
+     "core": 0.0,
+     "cladding": 0.0,
+     "fiber_end": 817.249,
+     "head_walls": 3.22,
+     "window": 2.501,
+     "nozzle": 92.811,
+     "chamber": 0.0
+    },
+    "-19/10": {
+     "core": 0.0,
+     "cladding": 0.0,
+     "fiber_end": 0.0,
+     "head_walls": 2.301,
+     "window": 0.0,
+     "nozzle": 92.808,
+     "chamber": 793.127
+    },
+    "-19/15": {
+     "core": 0.0,
+     "cladding": 0.0,
+     "fiber_end": 0.0,
+     "head_walls": 2.231,
+     "window": 0.0,
+     "nozzle": 0.006,
+     "chamber": 928.112
+    }
+   }
+  },
+  {
+   "surface": "NAB oxidized, smooth",
+   "alloy": "NAB",
+   "A": 0.15,
+   "T0_K": 293.0,
+   "melts": false,
+   "t_melt_s": null,
+   "t_melt_ramp_s": {
+    "0.05": null,
+    "0.2": null,
+    "1.0": null
+   },
+   "steady_rise_K": 900.4,
+   "rise_needed_K": 1023.0,
+   "alpha_m2s": 2.343413641263017e-05,
+   "returns_1kW": {
+    "+19/0": {
+     "core": 3.472,
+     "cladding": 135.022,
+     "fiber_end": 799.469,
+     "head_walls": 16.154,
+     "window": 2.486,
+     "nozzle": 0.0,
+     "chamber": 0.0
+    },
+    "+19/3": {
+     "core": 0.041,
+     "cladding": 1.231,
+     "fiber_end": 108.067,
+     "head_walls": 687.123,
+     "window": 2.395,
+     "nozzle": 25.911,
+     "chamber": 3.808
+    },
+    "+19/6": {
+     "core": 0.0,
+     "cladding": 0.0,
+     "fiber_end": 567.862,
+     "head_walls": 3.798,
+     "window": 1.741,
+     "nozzle": 83.011,
+     "chamber": 141.02
+    },
+    "+19/10": {
+     "core": 0.0,
+     "cladding": 0.0,
+     "fiber_end": 0.0,
+     "head_walls": 12.06,
+     "window": 0.029,
+     "nozzle": 82.755,
+     "chamber": 626.726
+    },
+    "+19/15": {
+     "core": 0.0,
+     "cladding": 0.0,
+     "fiber_end": 0.0,
+     "head_walls": 2.226,
+     "window": 0.0,
+     "nozzle": 15.335,
+     "chamber": 793.619
+    },
+    "-19/0": {
+     "core": 1.157,
+     "cladding": 54.996,
+     "fiber_end": 812.786,
+     "head_walls": 2.703,
+     "window": 2.485,
+     "nozzle": 0.0,
+     "chamber": 0.0
+    },
+    "-19/3": {
+     "core": 2.249,
+     "cladding": 19.299,
+     "fiber_end": 166.623,
+     "head_walls": 643.877,
+     "window": 2.444,
+     "nozzle": 14.075,
+     "chamber": 0.0
+    },
+    "-19/6": {
+     "core": 0.0,
+     "cladding": 0.0,
+     "fiber_end": 730.89,
+     "head_walls": 3.487,
+     "window": 2.237,
+     "nozzle": 83.03,
+     "chamber": 0.0
+    },
+    "-19/10": {
+     "core": 0.0,
+     "cladding": 0.0,
+     "fiber_end": 0.0,
+     "head_walls": 2.594,
+     "window": 0.0,
+     "nozzle": 83.013,
+     "chamber": 634.213
+    },
+    "-19/15": {
+     "core": 0.0,
+     "cladding": 0.0,
+     "fiber_end": 0.0,
+     "head_walls": 2.683,
+     "window": 0.0,
+     "nozzle": 0.01,
+     "chamber": 829.98
+    }
+   }
+  },
+  {
+   "surface": "NAB oxidized, smooth",
+   "alloy": "NAB",
+   "A": 0.15,
+   "T0_K": 673.0,
+   "melts": true,
+   "t_melt_s": 0.0315,
+   "t_melt_ramp_s": {
+    "0.05": 0.0612,
+    "0.2": 0.19,
+    "1.0": 0.8879
+   },
+   "steady_rise_K": 786.6,
+   "rise_needed_K": 643.0,
+   "alpha_m2s": 2.5709868263378002e-05,
+   "returns_1kW": {
+    "+19/0": {
+     "core": 3.472,
+     "cladding": 135.022,
+     "fiber_end": 799.469,
+     "head_walls": 16.154,
+     "window": 2.486,
+     "nozzle": 0.0,
+     "chamber": 0.0
+    },
+    "+19/3": {
+     "core": 0.041,
+     "cladding": 1.231,
+     "fiber_end": 108.067,
+     "head_walls": 687.123,
+     "window": 2.395,
+     "nozzle": 25.911,
+     "chamber": 3.808
+    },
+    "+19/6": {
+     "core": 0.0,
+     "cladding": 0.0,
+     "fiber_end": 567.862,
+     "head_walls": 3.798,
+     "window": 1.741,
+     "nozzle": 83.011,
+     "chamber": 141.02
+    },
+    "+19/10": {
+     "core": 0.0,
+     "cladding": 0.0,
+     "fiber_end": 0.0,
+     "head_walls": 12.06,
+     "window": 0.029,
+     "nozzle": 82.755,
+     "chamber": 626.726
+    },
+    "+19/15": {
+     "core": 0.0,
+     "cladding": 0.0,
+     "fiber_end": 0.0,
+     "head_walls": 2.226,
+     "window": 0.0,
+     "nozzle": 15.335,
+     "chamber": 793.619
+    },
+    "-19/0": {
+     "core": 1.157,
+     "cladding": 54.996,
+     "fiber_end": 812.786,
+     "head_walls": 2.703,
+     "window": 2.485,
+     "nozzle": 0.0,
+     "chamber": 0.0
+    },
+    "-19/3": {
+     "core": 2.249,
+     "cladding": 19.299,
+     "fiber_end": 166.623,
+     "head_walls": 643.877,
+     "window": 2.444,
+     "nozzle": 14.075,
+     "chamber": 0.0
+    },
+    "-19/6": {
+     "core": 0.0,
+     "cladding": 0.0,
+     "fiber_end": 730.89,
+     "head_walls": 3.487,
+     "window": 2.237,
+     "nozzle": 83.03,
+     "chamber": 0.0
+    },
+    "-19/10": {
+     "core": 0.0,
+     "cladding": 0.0,
+     "fiber_end": 0.0,
+     "head_walls": 2.594,
+     "window": 0.0,
+     "nozzle": 83.013,
+     "chamber": 634.213
+    },
+    "-19/15": {
+     "core": 0.0,
+     "cladding": 0.0,
+     "fiber_end": 0.0,
+     "head_walls": 2.683,
+     "window": 0.0,
+     "nozzle": 0.01,
+     "chamber": 829.98
+    }
+   }
+  },
+  {
+   "surface": "NAB grit-blasted",
+   "alloy": "NAB",
+   "A": 0.15,
+   "T0_K": 293.0,
+   "melts": false,
+   "t_melt_s": null,
+   "t_melt_ramp_s": {
+    "0.05": null,
+    "0.2": null,
+    "1.0": null
+   },
+   "steady_rise_K": 900.4,
+   "rise_needed_K": 1023.0,
+   "alpha_m2s": 2.343413641263017e-05,
+   "returns_1kW": {
+    "+19/0": {
+     "core": 0.0,
+     "cladding": 0.399,
+     "fiber_end": 47.522,
+     "head_walls": 23.383,
+     "window": 0.208,
+     "nozzle": 27.189,
+     "chamber": 704.763
+    },
+    "+19/3": {
+     "core": 0.0,
+     "cladding": 0.456,
+     "fiber_end": 48.36,
+     "head_walls": 22.973,
+     "window": 0.209,
+     "nozzle": 27.305,
+     "chamber": 704.064
+    },
+    "+19/6": {
+     "core": 0.016,
+     "cladding": 0.619,
+     "fiber_end": 47.896,
+     "head_walls": 21.455,
+     "window": 0.205,
+     "nozzle": 26.322,
+     "chamber": 707.913
+    },
+    "+19/10": {
+     "core": 0.0,
+     "cladding": 0.35,
+     "fiber_end": 42.847,
+     "head_walls": 20.786,
+     "window": 0.186,
+     "nozzle": 24.357,
+     "chamber": 717.003
+    },
+    "+19/15": {
+     "core": 0.008,
+     "cladding": 0.407,
+     "fiber_end": 37.29,
+     "head_walls": 17.895,
+     "window": 0.161,
+     "nozzle": 20.871,
+     "chamber": 731.643
+    },
+    "-19/0": {
+     "core": 0.008,
+     "cladding": 0.734,
+     "fiber_end": 54.762,
+     "head_walls": 17.191,
+     "window": 0.211,
+     "nozzle": 27.445,
+     "chamber": 703.337
+    },
+    "-19/3": {
+     "core": 0.016,
+     "cladding": 0.571,
+     "fiber_end": 54.337,
+     "head_walls": 16.707,
+     "window": 0.21,
+     "nozzle": 27.034,
+     "chamber": 704.883
+    },
+    "-19/6": {
+     "core": 0.025,
+     "cladding": 0.538,
+     "fiber_end": 53.416,
+     "head_walls": 17.071,
+     "window": 0.207,
+     "nozzle": 26.325,
+     "chamber": 706.745
+    },
+    "-19/10": {
+     "core": 0.049,
+     "cladding": 0.497,
+     "fiber_end": 48.862,
+     "head_walls": 14.572,
+     "window": 0.186,
+     "nozzle": 24.332,
+     "chamber": 717.115
+    },
+    "-19/15": {
+     "core": 0.008,
+     "cladding": 0.489,
+     "fiber_end": 41.734,
+     "head_walls": 13.483,
+     "window": 0.162,
+     "nozzle": 20.79,
+     "chamber": 731.767
+    }
+   }
+  },
+  {
+   "surface": "NAB grit-blasted",
+   "alloy": "NAB",
+   "A": 0.15,
+   "T0_K": 673.0,
+   "melts": true,
+   "t_melt_s": 0.0315,
+   "t_melt_ramp_s": {
+    "0.05": 0.0612,
+    "0.2": 0.19,
+    "1.0": 0.8879
+   },
+   "steady_rise_K": 786.6,
+   "rise_needed_K": 643.0,
+   "alpha_m2s": 2.5709868263378002e-05,
+   "returns_1kW": {
+    "+19/0": {
+     "core": 0.0,
+     "cladding": 0.399,
+     "fiber_end": 47.522,
+     "head_walls": 23.383,
+     "window": 0.208,
+     "nozzle": 27.189,
+     "chamber": 704.763
+    },
+    "+19/3": {
+     "core": 0.0,
+     "cladding": 0.456,
+     "fiber_end": 48.36,
+     "head_walls": 22.973,
+     "window": 0.209,
+     "nozzle": 27.305,
+     "chamber": 704.064
+    },
+    "+19/6": {
+     "core": 0.016,
+     "cladding": 0.619,
+     "fiber_end": 47.896,
+     "head_walls": 21.455,
+     "window": 0.205,
+     "nozzle": 26.322,
+     "chamber": 707.913
+    },
+    "+19/10": {
+     "core": 0.0,
+     "cladding": 0.35,
+     "fiber_end": 42.847,
+     "head_walls": 20.786,
+     "window": 0.186,
+     "nozzle": 24.357,
+     "chamber": 717.003
+    },
+    "+19/15": {
+     "core": 0.008,
+     "cladding": 0.407,
+     "fiber_end": 37.29,
+     "head_walls": 17.895,
+     "window": 0.161,
+     "nozzle": 20.871,
+     "chamber": 731.643
+    },
+    "-19/0": {
+     "core": 0.008,
+     "cladding": 0.734,
+     "fiber_end": 54.762,
+     "head_walls": 17.191,
+     "window": 0.211,
+     "nozzle": 27.445,
+     "chamber": 703.337
+    },
+    "-19/3": {
+     "core": 0.016,
+     "cladding": 0.571,
+     "fiber_end": 54.337,
+     "head_walls": 16.707,
+     "window": 0.21,
+     "nozzle": 27.034,
+     "chamber": 704.883
+    },
+    "-19/6": {
+     "core": 0.025,
+     "cladding": 0.538,
+     "fiber_end": 53.416,
+     "head_walls": 17.071,
+     "window": 0.207,
+     "nozzle": 26.325,
+     "chamber": 706.745
+    },
+    "-19/10": {
+     "core": 0.049,
+     "cladding": 0.497,
+     "fiber_end": 48.862,
+     "head_walls": 14.572,
+     "window": 0.186,
+     "nozzle": 24.332,
+     "chamber": 717.115
+    },
+    "-19/15": {
+     "core": 0.008,
+     "cladding": 0.489,
+     "fiber_end": 41.734,
+     "head_walls": 13.483,
+     "window": 0.162,
+     "nozzle": 20.79,
+     "chamber": 731.767
+    }
+   }
+  },
+  {
+   "surface": "CuNi 90/10 polished",
+   "alloy": "CuNi90",
+   "A": 0.06,
+   "T0_K": 293.0,
+   "melts": false,
+   "t_melt_s": null,
+   "t_melt_ramp_s": {
+    "0.05": null,
+    "0.2": null,
+    "1.0": null
+   },
+   "steady_rise_K": 400.1,
+   "rise_needed_K": 1080.0,
+   "alpha_m2s": 2.0013951337488678e-05,
+   "returns_1kW": {
+    "+19/0": {
+     "core": 3.479,
+     "cladding": 151.098,
+     "fiber_end": 884.51,
+     "head_walls": 17.229,
+     "window": 2.749,
+     "nozzle": 0.0,
+     "chamber": 0.0
+    },
+    "+19/3": {
+     "core": 0.032,
+     "cladding": 1.343,
+     "fiber_end": 118.493,
+     "head_walls": 760.649,
+     "window": 2.648,
+     "nozzle": 28.63,
+     "chamber": 4.696
+    },
+    "+19/6": {
+     "core": 0.0,
+     "cladding": 0.0,
+     "fiber_end": 627.965,
+     "head_walls": 4.082,
+     "window": 1.925,
+     "nozzle": 91.798,
+     "chamber": 172.398
+    },
+    "+19/10": {
+     "core": 0.0,
+     "cladding": 0.0,
+     "fiber_end": 0.0,
+     "head_walls": 13.207,
+     "window": 0.033,
+     "nozzle": 91.544,
+     "chamber": 766.571
+    },
+    "+19/15": {
+     "core": 0.0,
+     "cladding": 0.0,
+     "fiber_end": 0.0,
+     "head_walls": 2.346,
+     "window": 0.0,
+     "nozzle": 17.162,
+     "chamber": 891.42
+    },
+    "-19/0": {
+     "core": 1.208,
+     "cladding": 60.901,
+     "fiber_end": 899.251,
+     "head_walls": 2.256,
+     "window": 2.75,
+     "nozzle": 0.0,
+     "chamber": 0.0
+    },
+    "-19/3": {
+     "core": 2.889,
+     "cladding": 20.996,
+     "fiber_end": 185.492,
+     "head_walls": 710.48,
+     "window": 2.702,
+     "nozzle": 15.687,
+     "chamber": 0.0
+    },
+    "-19/6": {
+     "core": 0.0,
+     "cladding": 0.0,
+     "fiber_end": 808.439,
+     "head_walls": 3.415,
+     "window": 2.475,
+     "nozzle": 91.836,
+     "chamber": 0.0
+    },
+    "-19/10": {
+     "core": 0.0,
+     "cladding": 0.0,
+     "fiber_end": 0.0,
+     "head_walls": 2.39,
+     "window": 0.0,
+     "nozzle": 91.823,
+     "chamber": 776.376
+    },
+    "-19/15": {
+     "core": 0.0,
+     "cladding": 0.0,
+     "fiber_end": 0.0,
+     "head_walls": 2.271,
+     "window": 0.0,
+     "nozzle": 0.003,
+     "chamber": 918.306
+    }
+   }
+  },
+  {
+   "surface": "CuNi 90/10 polished",
+   "alloy": "CuNi90",
+   "A": 0.06,
+   "T0_K": 673.0,
+   "melts": false,
+   "t_melt_s": null,
+   "t_melt_ramp_s": {
+    "0.05": null,
+    "0.2": null,
+    "1.0": null
+   },
+   "steady_rise_K": 358.0,
+   "rise_needed_K": 700.0,
+   "alpha_m2s": 2.1274212178681366e-05,
+   "returns_1kW": {
+    "+19/0": {
+     "core": 3.479,
+     "cladding": 151.098,
+     "fiber_end": 884.51,
+     "head_walls": 17.229,
+     "window": 2.749,
+     "nozzle": 0.0,
+     "chamber": 0.0
+    },
+    "+19/3": {
+     "core": 0.032,
+     "cladding": 1.343,
+     "fiber_end": 118.493,
+     "head_walls": 760.649,
+     "window": 2.648,
+     "nozzle": 28.63,
+     "chamber": 4.696
+    },
+    "+19/6": {
+     "core": 0.0,
+     "cladding": 0.0,
+     "fiber_end": 627.965,
+     "head_walls": 4.082,
+     "window": 1.925,
+     "nozzle": 91.798,
+     "chamber": 172.398
+    },
+    "+19/10": {
+     "core": 0.0,
+     "cladding": 0.0,
+     "fiber_end": 0.0,
+     "head_walls": 13.207,
+     "window": 0.033,
+     "nozzle": 91.544,
+     "chamber": 766.571
+    },
+    "+19/15": {
+     "core": 0.0,
+     "cladding": 0.0,
+     "fiber_end": 0.0,
+     "head_walls": 2.346,
+     "window": 0.0,
+     "nozzle": 17.162,
+     "chamber": 891.42
+    },
+    "-19/0": {
+     "core": 1.208,
+     "cladding": 60.901,
+     "fiber_end": 899.251,
+     "head_walls": 2.256,
+     "window": 2.75,
+     "nozzle": 0.0,
+     "chamber": 0.0
+    },
+    "-19/3": {
+     "core": 2.889,
+     "cladding": 20.996,
+     "fiber_end": 185.492,
+     "head_walls": 710.48,
+     "window": 2.702,
+     "nozzle": 15.687,
+     "chamber": 0.0
+    },
+    "-19/6": {
+     "core": 0.0,
+     "cladding": 0.0,
+     "fiber_end": 808.439,
+     "head_walls": 3.415,
+     "window": 2.475,
+     "nozzle": 91.836,
+     "chamber": 0.0
+    },
+    "-19/10": {
+     "core": 0.0,
+     "cladding": 0.0,
+     "fiber_end": 0.0,
+     "head_walls": 2.39,
+     "window": 0.0,
+     "nozzle": 91.823,
+     "chamber": 776.376
+    },
+    "-19/15": {
+     "core": 0.0,
+     "cladding": 0.0,
+     "fiber_end": 0.0,
+     "head_walls": 2.271,
+     "window": 0.0,
+     "nozzle": 0.003,
+     "chamber": 918.306
+    }
+   }
+  },
+  {
+   "surface": "CuNi 90/10 oxidized, smooth",
+   "alloy": "CuNi90",
+   "A": 0.15,
+   "T0_K": 293.0,
+   "melts": false,
+   "t_melt_s": null,
+   "t_melt_ramp_s": {
+    "0.05": null,
+    "0.2": null,
+    "1.0": null
+   },
+   "steady_rise_K": 1000.3,
+   "rise_needed_K": 1080.0,
+   "alpha_m2s": 2.0013951337488678e-05,
+   "returns_1kW": {
+    "+19/0": {
+     "core": 3.325,
+     "cladding": 136.855,
+     "fiber_end": 799.68,
+     "head_walls": 15.914,
+     "window": 2.486,
+     "nozzle": 0.0,
+     "chamber": 0.0
+    },
+    "+19/3": {
+     "core": 0.025,
+     "cladding": 0.945,
+     "fiber_end": 107.777,
+     "head_walls": 687.192,
+     "window": 2.394,
+     "nozzle": 26.058,
+     "chamber": 3.877
+    },
+    "+19/6": {
+     "core": 0.0,
+     "cladding": 0.0,
+     "fiber_end": 567.275,
+     "head_walls": 4.241,
+     "window": 1.739,
+     "nozzle": 82.983,
+     "chamber": 141.231
+    },
+    "+19/10": {
+     "core": 0.0,
+     "cladding": 0.0,
+     "fiber_end": 0.0,
+     "head_walls": 11.452,
+     "window": 0.028,
+     "nozzle": 82.795,
+     "chamber": 627.149
+    },
+    "+19/15": {
+     "core": 0.0,
+     "cladding": 0.0,
+     "fiber_end": 0.0,
+     "head_walls": 2.336,
+     "window": 0.0,
+     "nozzle": 15.406,
+     "chamber": 793.358
+    },
+    "-19/0": {
+     "core": 1.043,
+     "cladding": 55.925,
+     "fiber_end": 813.21,
+     "head_walls": 2.187,
+     "window": 2.486,
+     "nozzle": 0.0,
+     "chamber": 0.0
+    },
+    "-19/3": {
+     "core": 2.543,
+     "cladding": 18.794,
+     "fiber_end": 169.044,
+     "head_walls": 641.157,
+     "window": 2.443,
+     "nozzle": 14.352,
+     "chamber": 0.0
+    },
+    "-19/6": {
+     "core": 0.0,
+     "cladding": 0.0,
+     "fiber_end": 730.898,
+     "head_walls": 3.472,
+     "window": 2.237,
+     "nozzle": 83.033,
+     "chamber": 0.0
+    },
+    "-19/10": {
+     "core": 0.0,
+     "cladding": 0.0,
+     "fiber_end": 0.0,
+     "head_walls": 2.345,
+     "window": 0.0,
+     "nozzle": 83.034,
+     "chamber": 634.373
+    },
+    "-19/15": {
+     "core": 0.0,
+     "cladding": 0.0,
+     "fiber_end": 0.0,
+     "head_walls": 2.236,
+     "window": 0.0,
+     "nozzle": 0.004,
+     "chamber": 830.368
+    }
+   }
+  },
+  {
+   "surface": "CuNi 90/10 oxidized, smooth",
+   "alloy": "CuNi90",
+   "A": 0.15,
+   "T0_K": 673.0,
+   "melts": true,
+   "t_melt_s": 0.0261,
+   "t_melt_ramp_s": {
+    "0.05": 0.0566,
+    "0.2": 0.1849,
+    "1.0": 0.858
+   },
+   "steady_rise_K": 894.9,
+   "rise_needed_K": 700.0,
+   "alpha_m2s": 2.1274212178681366e-05,
+   "returns_1kW": {
+    "+19/0": {
+     "core": 3.325,
+     "cladding": 136.855,
+     "fiber_end": 799.68,
+     "head_walls": 15.914,
+     "window": 2.486,
+     "nozzle": 0.0,
+     "chamber": 0.0
+    },
+    "+19/3": {
+     "core": 0.025,
+     "cladding": 0.945,
+     "fiber_end": 107.777,
+     "head_walls": 687.192,
+     "window": 2.394,
+     "nozzle": 26.058,
+     "chamber": 3.877
+    },
+    "+19/6": {
+     "core": 0.0,
+     "cladding": 0.0,
+     "fiber_end": 567.275,
+     "head_walls": 4.241,
+     "window": 1.739,
+     "nozzle": 82.983,
+     "chamber": 141.231
+    },
+    "+19/10": {
+     "core": 0.0,
+     "cladding": 0.0,
+     "fiber_end": 0.0,
+     "head_walls": 11.452,
+     "window": 0.028,
+     "nozzle": 82.795,
+     "chamber": 627.149
+    },
+    "+19/15": {
+     "core": 0.0,
+     "cladding": 0.0,
+     "fiber_end": 0.0,
+     "head_walls": 2.336,
+     "window": 0.0,
+     "nozzle": 15.406,
+     "chamber": 793.358
+    },
+    "-19/0": {
+     "core": 1.043,
+     "cladding": 55.925,
+     "fiber_end": 813.21,
+     "head_walls": 2.187,
+     "window": 2.486,
+     "nozzle": 0.0,
+     "chamber": 0.0
+    },
+    "-19/3": {
+     "core": 2.543,
+     "cladding": 18.794,
+     "fiber_end": 169.044,
+     "head_walls": 641.157,
+     "window": 2.443,
+     "nozzle": 14.352,
+     "chamber": 0.0
+    },
+    "-19/6": {
+     "core": 0.0,
+     "cladding": 0.0,
+     "fiber_end": 730.898,
+     "head_walls": 3.472,
+     "window": 2.237,
+     "nozzle": 83.033,
+     "chamber": 0.0
+    },
+    "-19/10": {
+     "core": 0.0,
+     "cladding": 0.0,
+     "fiber_end": 0.0,
+     "head_walls": 2.345,
+     "window": 0.0,
+     "nozzle": 83.034,
+     "chamber": 634.373
+    },
+    "-19/15": {
+     "core": 0.0,
+     "cladding": 0.0,
+     "fiber_end": 0.0,
+     "head_walls": 2.236,
+     "window": 0.0,
+     "nozzle": 0.004,
+     "chamber": 830.368
+    }
+   }
+  },
+  {
+   "surface": "CuNi 90/10 grit-blasted",
+   "alloy": "CuNi90",
+   "A": 0.15,
+   "T0_K": 293.0,
+   "melts": false,
+   "t_melt_s": null,
+   "t_melt_ramp_s": {
+    "0.05": null,
+    "0.2": null,
+    "1.0": null
+   },
+   "steady_rise_K": 1000.3,
+   "rise_needed_K": 1080.0,
+   "alpha_m2s": 2.0013951337488678e-05,
+   "returns_1kW": {
+    "+19/0": {
+     "core": 0.025,
+     "cladding": 0.497,
+     "fiber_end": 49.506,
+     "head_walls": 23.25,
+     "window": 0.214,
+     "nozzle": 27.564,
+     "chamber": 702.303
+    },
+    "+19/3": {
+     "core": 0.0,
+     "cladding": 0.513,
+     "fiber_end": 48.169,
+     "head_walls": 23.207,
+     "window": 0.211,
+     "nozzle": 27.265,
+     "chamber": 704.219
+    },
+    "+19/6": {
+     "core": 0.008,
+     "cladding": 0.432,
+     "fiber_end": 47.647,
+     "head_walls": 21.951,
+     "window": 0.204,
+     "nozzle": 26.323,
+     "chamber": 707.672
+    },
+    "+19/10": {
+     "core": 0.0,
+     "cladding": 0.522,
+     "fiber_end": 43.553,
+     "head_walls": 21.131,
+     "window": 0.189,
+     "nozzle": 24.261,
+     "chamber": 716.309
+    },
+    "+19/15": {
+     "core": 0.0,
+     "cladding": 0.293,
+     "fiber_end": 37.187,
+     "head_walls": 18.056,
+     "window": 0.161,
+     "nozzle": 20.707,
+     "chamber": 731.869
+    },
+    "-19/0": {
+     "core": 0.041,
+     "cladding": 0.676,
+     "fiber_end": 55.94,
+     "head_walls": 17.087,
+     "window": 0.215,
+     "nozzle": 27.786,
+     "chamber": 701.529
+    },
+    "-19/3": {
+     "core": 0.008,
+     "cladding": 0.554,
+     "fiber_end": 54.828,
+     "head_walls": 17.114,
+     "window": 0.211,
+     "nozzle": 27.284,
+     "chamber": 703.459
+    },
+    "-19/6": {
+     "core": 0.0,
+     "cladding": 0.522,
+     "fiber_end": 53.147,
+     "head_walls": 16.054,
+     "window": 0.204,
+     "nozzle": 26.344,
+     "chamber": 707.914
+    },
+    "-19/10": {
+     "core": 0.016,
+     "cladding": 0.538,
+     "fiber_end": 50.218,
+     "head_walls": 15.755,
+     "window": 0.194,
+     "nozzle": 24.508,
+     "chamber": 714.484
+    },
+    "-19/15": {
+     "core": 0.016,
+     "cladding": 0.538,
+     "fiber_end": 41.721,
+     "head_walls": 13.183,
+     "window": 0.16,
+     "nozzle": 20.846,
+     "chamber": 731.833
+    }
+   }
+  },
+  {
+   "surface": "CuNi 90/10 grit-blasted",
+   "alloy": "CuNi90",
+   "A": 0.15,
+   "T0_K": 673.0,
+   "melts": true,
+   "t_melt_s": 0.0261,
+   "t_melt_ramp_s": {
+    "0.05": 0.0566,
+    "0.2": 0.1849,
+    "1.0": 0.858
+   },
+   "steady_rise_K": 894.9,
+   "rise_needed_K": 700.0,
+   "alpha_m2s": 2.1274212178681366e-05,
+   "returns_1kW": {
+    "+19/0": {
+     "core": 0.025,
+     "cladding": 0.497,
+     "fiber_end": 49.506,
+     "head_walls": 23.25,
+     "window": 0.214,
+     "nozzle": 27.564,
+     "chamber": 702.303
+    },
+    "+19/3": {
+     "core": 0.0,
+     "cladding": 0.513,
+     "fiber_end": 48.169,
+     "head_walls": 23.207,
+     "window": 0.211,
+     "nozzle": 27.265,
+     "chamber": 704.219
+    },
+    "+19/6": {
+     "core": 0.008,
+     "cladding": 0.432,
+     "fiber_end": 47.647,
+     "head_walls": 21.951,
+     "window": 0.204,
+     "nozzle": 26.323,
+     "chamber": 707.672
+    },
+    "+19/10": {
+     "core": 0.0,
+     "cladding": 0.522,
+     "fiber_end": 43.553,
+     "head_walls": 21.131,
+     "window": 0.189,
+     "nozzle": 24.261,
+     "chamber": 716.309
+    },
+    "+19/15": {
+     "core": 0.0,
+     "cladding": 0.293,
+     "fiber_end": 37.187,
+     "head_walls": 18.056,
+     "window": 0.161,
+     "nozzle": 20.707,
+     "chamber": 731.869
+    },
+    "-19/0": {
+     "core": 0.041,
+     "cladding": 0.676,
+     "fiber_end": 55.94,
+     "head_walls": 17.087,
+     "window": 0.215,
+     "nozzle": 27.786,
+     "chamber": 701.529
+    },
+    "-19/3": {
+     "core": 0.008,
+     "cladding": 0.554,
+     "fiber_end": 54.828,
+     "head_walls": 17.114,
+     "window": 0.211,
+     "nozzle": 27.284,
+     "chamber": 703.459
+    },
+    "-19/6": {
+     "core": 0.0,
+     "cladding": 0.522,
+     "fiber_end": 53.147,
+     "head_walls": 16.054,
+     "window": 0.204,
+     "nozzle": 26.344,
+     "chamber": 707.914
+    },
+    "-19/10": {
+     "core": 0.016,
+     "cladding": 0.538,
+     "fiber_end": 50.218,
+     "head_walls": 15.755,
+     "window": 0.194,
+     "nozzle": 24.508,
+     "chamber": 714.484
+    },
+    "-19/15": {
+     "core": 0.016,
+     "cladding": 0.538,
+     "fiber_end": 41.721,
+     "head_walls": 13.183,
+     "window": 0.16,
+     "nozzle": 20.846,
+     "chamber": 731.833
+    }
+   }
+  },
+  {
+   "surface": "CuNi 70/30 polished",
+   "alloy": "CuNi70",
+   "A": 0.085,
+   "T0_K": 293.0,
+   "melts": false,
+   "t_melt_s": null,
+   "t_melt_ramp_s": {
+    "0.05": null,
+    "0.2": null,
+    "1.0": null
+   },
+   "steady_rise_K": 738.6,
+   "rise_needed_K": 1150.0,
+   "alpha_m2s": 1.5021526124318004e-05,
+   "returns_1kW": {
+    "+19/0": {
+     "core": 3.623,
+     "cladding": 147.742,
+     "fiber_end": 861.591,
+     "head_walls": 16.196,
+     "window": 2.676,
+     "nozzle": 0.0,
+     "chamber": 0.0
+    },
+    "+19/3": {
+     "core": 0.018,
+     "cladding": 1.259,
+     "fiber_end": 114.699,
+     "head_walls": 741.402,
+     "window": 2.579,
+     "nozzle": 27.693,
+     "chamber": 4.346
+    },
+    "+19/6": {
+     "core": 0.0,
+     "cladding": 0.0,
+     "fiber_end": 609.645,
+     "head_walls": 3.998,
+     "window": 1.869,
+     "nozzle": 89.352,
+     "chamber": 164.896
+    },
+    "+19/10": {
+     "core": 0.0,
+     "cladding": 0.0,
+     "fiber_end": 0.0,
+     "head_walls": 12.367,
+     "window": 0.031,
+     "nozzle": 89.137,
+     "chamber": 726.704
+    },
+    "+19/15": {
+     "core": 0.0,
+     "cladding": 0.0,
+     "fiber_end": 0.0,
+     "head_walls": 2.529,
+     "window": 0.0,
+     "nozzle": 16.479,
+     "chamber": 864.049
+    },
+    "-19/0": {
+     "core": 1.123,
+     "cladding": 58.053,
+     "fiber_end": 875.225,
+     "head_walls": 2.38,
+     "window": 2.676,
+     "nozzle": 0.0,
+     "chamber": 0.0
+    },
+    "-19/3": {
+     "core": 2.715,
+     "cladding": 20.709,
+     "fiber_end": 181.231,
+     "head_walls": 690.925,
+     "window": 2.63,
+     "nozzle": 15.309,
+     "chamber": 0.0
+    },
+    "-19/6": {
+     "core": 0.0,
+     "cladding": 0.0,
+     "fiber_end": 786.84,
+     "head_walls": 3.498,
+     "window": 2.409,
+     "nozzle": 89.387,
+     "chamber": 0.0
+    },
+    "-19/10": {
+     "core": 0.0,
+     "cladding": 0.0,
+     "fiber_end": 0.0,
+     "head_walls": 2.45,
+     "window": 0.0,
+     "nozzle": 89.375,
+     "chamber": 735.42
+    },
+    "-19/15": {
+     "core": 0.0,
+     "cladding": 0.0,
+     "fiber_end": 0.0,
+     "head_walls": 2.465,
+     "window": 0.0,
+     "nozzle": 0.004,
+     "chamber": 893.694
+    }
+   }
+  },
+  {
+   "surface": "CuNi 70/30 polished",
+   "alloy": "CuNi70",
+   "A": 0.085,
+   "T0_K": 673.0,
+   "melts": false,
+   "t_melt_s": null,
+   "t_melt_ramp_s": {
+    "0.05": null,
+    "0.2": null,
+    "1.0": null
+   },
+   "steady_rise_K": 632.8,
+   "rise_needed_K": 770.0,
+   "alpha_m2s": 1.664406633599451e-05,
+   "returns_1kW": {
+    "+19/0": {
+     "core": 3.623,
+     "cladding": 147.742,
+     "fiber_end": 861.591,
+     "head_walls": 16.196,
+     "window": 2.676,
+     "nozzle": 0.0,
+     "chamber": 0.0
+    },
+    "+19/3": {
+     "core": 0.018,
+     "cladding": 1.259,
+     "fiber_end": 114.699,
+     "head_walls": 741.402,
+     "window": 2.579,
+     "nozzle": 27.693,
+     "chamber": 4.346
+    },
+    "+19/6": {
+     "core": 0.0,
+     "cladding": 0.0,
+     "fiber_end": 609.645,
+     "head_walls": 3.998,
+     "window": 1.869,
+     "nozzle": 89.352,
+     "chamber": 164.896
+    },
+    "+19/10": {
+     "core": 0.0,
+     "cladding": 0.0,
+     "fiber_end": 0.0,
+     "head_walls": 12.367,
+     "window": 0.031,
+     "nozzle": 89.137,
+     "chamber": 726.704
+    },
+    "+19/15": {
+     "core": 0.0,
+     "cladding": 0.0,
+     "fiber_end": 0.0,
+     "head_walls": 2.529,
+     "window": 0.0,
+     "nozzle": 16.479,
+     "chamber": 864.049
+    },
+    "-19/0": {
+     "core": 1.123,
+     "cladding": 58.053,
+     "fiber_end": 875.225,
+     "head_walls": 2.38,
+     "window": 2.676,
+     "nozzle": 0.0,
+     "chamber": 0.0
+    },
+    "-19/3": {
+     "core": 2.715,
+     "cladding": 20.709,
+     "fiber_end": 181.231,
+     "head_walls": 690.925,
+     "window": 2.63,
+     "nozzle": 15.309,
+     "chamber": 0.0
+    },
+    "-19/6": {
+     "core": 0.0,
+     "cladding": 0.0,
+     "fiber_end": 786.84,
+     "head_walls": 3.498,
+     "window": 2.409,
+     "nozzle": 89.387,
+     "chamber": 0.0
+    },
+    "-19/10": {
+     "core": 0.0,
+     "cladding": 0.0,
+     "fiber_end": 0.0,
+     "head_walls": 2.45,
+     "window": 0.0,
+     "nozzle": 89.375,
+     "chamber": 735.42
+    },
+    "-19/15": {
+     "core": 0.0,
+     "cladding": 0.0,
+     "fiber_end": 0.0,
+     "head_walls": 2.465,
+     "window": 0.0,
+     "nozzle": 0.004,
+     "chamber": 893.694
+    }
+   }
+  },
+  {
+   "surface": "CuNi 70/30 oxidized, smooth",
+   "alloy": "CuNi70",
+   "A": 0.2,
+   "T0_K": 293.0,
+   "melts": true,
+   "t_melt_s": 0.0136,
+   "t_melt_ramp_s": {
+    "0.05": 0.0482,
+    "0.2": 0.1632,
+    "1.0": 0.7383
+   },
+   "steady_rise_K": 1738.0,
+   "rise_needed_K": 1150.0,
+   "alpha_m2s": 1.5021526124318004e-05,
+   "returns_1kW": {
+    "+19/0": {
+     "core": 2.853,
+     "cladding": 128.452,
+     "fiber_end": 752.702,
+     "head_walls": 15.101,
+     "window": 2.34,
+     "nozzle": 0.0,
+     "chamber": 0.0
+    },
+    "+19/3": {
+     "core": 0.046,
+     "cladding": 1.058,
+     "fiber_end": 101.145,
+     "head_walls": 647.629,
+     "window": 2.255,
+     "nozzle": 24.434,
+     "chamber": 3.181
+    },
+    "+19/6": {
+     "core": 0.0,
+     "cladding": 0.0,
+     "fiber_end": 532.981,
+     "head_walls": 3.966,
+     "window": 1.635,
+     "nozzle": 78.123,
+     "chamber": 125.919
+    },
+    "+19/10": {
+     "core": 0.0,
+     "cladding": 0.0,
+     "fiber_end": 0.0,
+     "head_walls": 11.256,
+     "window": 0.027,
+     "nozzle": 77.909,
+     "chamber": 555.242
+    },
+    "+19/15": {
+     "core": 0.0,
+     "cladding": 0.0,
+     "fiber_end": 0.0,
+     "head_walls": 2.624,
+     "window": 0.0,
+     "nozzle": 14.457,
+     "chamber": 739.909
+    },
+    "-19/0": {
+     "core": 1.036,
+     "cladding": 50.779,
+     "fiber_end": 765.067,
+     "head_walls": 2.584,
+     "window": 2.339,
+     "nozzle": 0.0,
+     "chamber": 0.0
+    },
+    "-19/3": {
+     "core": 2.393,
+     "cladding": 18.417,
+     "fiber_end": 155.932,
+     "head_walls": 607.22,
+     "window": 2.3,
+     "nozzle": 13.132,
+     "chamber": 0.0
+    },
+    "-19/6": {
+     "core": 0.0,
+     "cladding": 0.0,
+     "fiber_end": 687.981,
+     "head_walls": 3.328,
+     "window": 2.106,
+     "nozzle": 78.149,
+     "chamber": 0.0
+    },
+    "-19/10": {
+     "core": 0.0,
+     "cladding": 0.0,
+     "fiber_end": 0.0,
+     "head_walls": 2.544,
+     "window": 0.0,
+     "nozzle": 78.134,
+     "chamber": 561.622
+    },
+    "-19/15": {
+     "core": 0.0,
+     "cladding": 0.0,
+     "fiber_end": 0.0,
+     "head_walls": 2.614,
+     "window": 0.0,
+     "nozzle": 0.002,
+     "chamber": 781.211
+    }
+   }
+  },
+  {
+   "surface": "CuNi 70/30 oxidized, smooth",
+   "alloy": "CuNi70",
+   "A": 0.2,
+   "T0_K": 673.0,
+   "melts": true,
+   "t_melt_s": 0.0047,
+   "t_melt_ramp_s": {
+    "0.05": 0.0385,
+    "0.2": 0.1293,
+    "1.0": 0.5888
+   },
+   "steady_rise_K": 1488.9,
+   "rise_needed_K": 770.0,
+   "alpha_m2s": 1.664406633599451e-05,
+   "returns_1kW": {
+    "+19/0": {
+     "core": 2.853,
+     "cladding": 128.452,
+     "fiber_end": 752.702,
+     "head_walls": 15.101,
+     "window": 2.34,
+     "nozzle": 0.0,
+     "chamber": 0.0
+    },
+    "+19/3": {
+     "core": 0.046,
+     "cladding": 1.058,
+     "fiber_end": 101.145,
+     "head_walls": 647.629,
+     "window": 2.255,
+     "nozzle": 24.434,
+     "chamber": 3.181
+    },
+    "+19/6": {
+     "core": 0.0,
+     "cladding": 0.0,
+     "fiber_end": 532.981,
+     "head_walls": 3.966,
+     "window": 1.635,
+     "nozzle": 78.123,
+     "chamber": 125.919
+    },
+    "+19/10": {
+     "core": 0.0,
+     "cladding": 0.0,
+     "fiber_end": 0.0,
+     "head_walls": 11.256,
+     "window": 0.027,
+     "nozzle": 77.909,
+     "chamber": 555.242
+    },
+    "+19/15": {
+     "core": 0.0,
+     "cladding": 0.0,
+     "fiber_end": 0.0,
+     "head_walls": 2.624,
+     "window": 0.0,
+     "nozzle": 14.457,
+     "chamber": 739.909
+    },
+    "-19/0": {
+     "core": 1.036,
+     "cladding": 50.779,
+     "fiber_end": 765.067,
+     "head_walls": 2.584,
+     "window": 2.339,
+     "nozzle": 0.0,
+     "chamber": 0.0
+    },
+    "-19/3": {
+     "core": 2.393,
+     "cladding": 18.417,
+     "fiber_end": 155.932,
+     "head_walls": 607.22,
+     "window": 2.3,
+     "nozzle": 13.132,
+     "chamber": 0.0
+    },
+    "-19/6": {
+     "core": 0.0,
+     "cladding": 0.0,
+     "fiber_end": 687.981,
+     "head_walls": 3.328,
+     "window": 2.106,
+     "nozzle": 78.149,
+     "chamber": 0.0
+    },
+    "-19/10": {
+     "core": 0.0,
+     "cladding": 0.0,
+     "fiber_end": 0.0,
+     "head_walls": 2.544,
+     "window": 0.0,
+     "nozzle": 78.134,
+     "chamber": 561.622
+    },
+    "-19/15": {
+     "core": 0.0,
+     "cladding": 0.0,
+     "fiber_end": 0.0,
+     "head_walls": 2.614,
+     "window": 0.0,
+     "nozzle": 0.002,
+     "chamber": 781.211
+    }
+   }
+  },
+  {
+   "surface": "CuNi 70/30 grit-blasted",
+   "alloy": "CuNi70",
+   "A": 0.2,
+   "T0_K": 293.0,
+   "melts": true,
+   "t_melt_s": 0.0136,
+   "t_melt_ramp_s": {
+    "0.05": 0.0482,
+    "0.2": 0.1632,
+    "1.0": 0.7383
+   },
+   "steady_rise_K": 1738.0,
+   "rise_needed_K": 1150.0,
+   "alpha_m2s": 1.5021526124318004e-05,
+   "returns_1kW": {
+    "+19/0": {
+     "core": 0.008,
+     "cladding": 0.422,
+     "fiber_end": 45.994,
+     "head_walls": 22.002,
+     "window": 0.2,
+     "nozzle": 25.59,
+     "chamber": 653.356
+    },
+    "+19/3": {
+     "core": 0.008,
+     "cladding": 0.345,
+     "fiber_end": 45.369,
+     "head_walls": 22.041,
+     "window": 0.198,
+     "nozzle": 25.491,
+     "chamber": 654.176
+    },
+    "+19/6": {
+     "core": 0.0,
+     "cladding": 0.353,
+     "fiber_end": 44.096,
+     "head_walls": 20.888,
+     "window": 0.19,
+     "nozzle": 24.611,
+     "chamber": 658.444
+    },
+    "+19/10": {
+     "core": 0.008,
+     "cladding": 0.43,
+     "fiber_end": 41.477,
+     "head_walls": 20.018,
+     "window": 0.179,
+     "nozzle": 22.586,
+     "chamber": 666.129
+    },
+    "+19/15": {
+     "core": 0.0,
+     "cladding": 0.253,
+     "fiber_end": 35.265,
+     "head_walls": 17.463,
+     "window": 0.153,
+     "nozzle": 19.545,
+     "chamber": 680.811
+    },
+    "-19/0": {
+     "core": 0.015,
+     "cladding": 0.767,
+     "fiber_end": 52.167,
+     "head_walls": 15.614,
+     "window": 0.2,
+     "nozzle": 25.858,
+     "chamber": 652.834
+    },
+    "-19/3": {
+     "core": 0.023,
+     "cladding": 0.522,
+     "fiber_end": 52.221,
+     "head_walls": 16.355,
+     "window": 0.202,
+     "nozzle": 25.548,
+     "chamber": 652.828
+    },
+    "-19/6": {
+     "core": 0.0,
+     "cladding": 0.591,
+     "fiber_end": 50.006,
+     "head_walls": 15.564,
+     "window": 0.193,
+     "nozzle": 24.571,
+     "chamber": 657.669
+    },
+    "-19/10": {
+     "core": 0.015,
+     "cladding": 0.568,
+     "fiber_end": 45.956,
+     "head_walls": 13.979,
+     "window": 0.176,
+     "nozzle": 22.835,
+     "chamber": 666.731
+    },
+    "-19/15": {
+     "core": 0.008,
+     "cladding": 0.43,
+     "fiber_end": 40.065,
+     "head_walls": 12.997,
+     "window": 0.154,
+     "nozzle": 19.593,
+     "chamber": 680.437
+    }
+   }
+  },
+  {
+   "surface": "CuNi 70/30 grit-blasted",
+   "alloy": "CuNi70",
+   "A": 0.2,
+   "T0_K": 673.0,
+   "melts": true,
+   "t_melt_s": 0.0047,
+   "t_melt_ramp_s": {
+    "0.05": 0.0385,
+    "0.2": 0.1293,
+    "1.0": 0.5888
+   },
+   "steady_rise_K": 1488.9,
+   "rise_needed_K": 770.0,
+   "alpha_m2s": 1.664406633599451e-05,
+   "returns_1kW": {
+    "+19/0": {
+     "core": 0.008,
+     "cladding": 0.422,
+     "fiber_end": 45.994,
+     "head_walls": 22.002,
+     "window": 0.2,
+     "nozzle": 25.59,
+     "chamber": 653.356
+    },
+    "+19/3": {
+     "core": 0.008,
+     "cladding": 0.345,
+     "fiber_end": 45.369,
+     "head_walls": 22.041,
+     "window": 0.198,
+     "nozzle": 25.491,
+     "chamber": 654.176
+    },
+    "+19/6": {
+     "core": 0.0,
+     "cladding": 0.353,
+     "fiber_end": 44.096,
+     "head_walls": 20.888,
+     "window": 0.19,
+     "nozzle": 24.611,
+     "chamber": 658.444
+    },
+    "+19/10": {
+     "core": 0.008,
+     "cladding": 0.43,
+     "fiber_end": 41.477,
+     "head_walls": 20.018,
+     "window": 0.179,
+     "nozzle": 22.586,
+     "chamber": 666.129
+    },
+    "+19/15": {
+     "core": 0.0,
+     "cladding": 0.253,
+     "fiber_end": 35.265,
+     "head_walls": 17.463,
+     "window": 0.153,
+     "nozzle": 19.545,
+     "chamber": 680.811
+    },
+    "-19/0": {
+     "core": 0.015,
+     "cladding": 0.767,
+     "fiber_end": 52.167,
+     "head_walls": 15.614,
+     "window": 0.2,
+     "nozzle": 25.858,
+     "chamber": 652.834
+    },
+    "-19/3": {
+     "core": 0.023,
+     "cladding": 0.522,
+     "fiber_end": 52.221,
+     "head_walls": 16.355,
+     "window": 0.202,
+     "nozzle": 25.548,
+     "chamber": 652.828
+    },
+    "-19/6": {
+     "core": 0.0,
+     "cladding": 0.591,
+     "fiber_end": 50.006,
+     "head_walls": 15.564,
+     "window": 0.193,
+     "nozzle": 24.571,
+     "chamber": 657.669
+    },
+    "-19/10": {
+     "core": 0.015,
+     "cladding": 0.568,
+     "fiber_end": 45.956,
+     "head_walls": 13.979,
+     "window": 0.176,
+     "nozzle": 22.835,
+     "chamber": 666.731
+    },
+    "-19/15": {
+     "core": 0.008,
+     "cladding": 0.43,
+     "fiber_end": 40.065,
+     "head_walls": 12.997,
+     "window": 0.154,
+     "nozzle": 19.593,
+     "chamber": 680.437
+    }
+   }
+  },
+  {
+   "surface": "316 stainless polished",
+   "alloy": "steel",
+   "A": 0.37,
+   "T0_K": 293.0,
+   "melts": true,
+   "t_melt_s": 0.001,
+   "t_melt_ramp_s": {
+    "0.05": 0.0196,
+    "0.2": 0.057,
+    "1.0": 0.2299
+   },
+   "steady_rise_K": 8385.8,
+   "rise_needed_K": 1355.0,
+   "alpha_m2s": 5.108490017872035e-06,
+   "returns_1kW": {
+    "+19/0": {
+     "core": 2.365,
+     "cladding": 101.567,
+     "fiber_end": 592.596,
+     "head_walls": 12.538,
+     "window": 1.843,
+     "nozzle": 0.0,
+     "chamber": 0.0
+    },
+    "+19/3": {
+     "core": 0.018,
+     "cladding": 0.918,
+     "fiber_end": 78.936,
+     "head_walls": 511.206,
+     "window": 1.775,
+     "nozzle": 19.104,
+     "chamber": 2.119
+    },
+    "+19/6": {
+     "core": 0.0,
+     "cladding": 0.0,
+     "fiber_end": 420.059,
+     "head_walls": 3.575,
+     "window": 1.288,
+     "nozzle": 61.518,
+     "chamber": 77.923
+    },
+    "+19/10": {
+     "core": 0.0,
+     "cladding": 0.0,
+     "fiber_end": 0.0,
+     "head_walls": 9.029,
+     "window": 0.02,
+     "nozzle": 61.36,
+     "chamber": 344.719
+    },
+    "+19/15": {
+     "core": 0.0,
+     "cladding": 0.0,
+     "fiber_end": 0.0,
+     "head_walls": 2.201,
+     "window": 0.0,
+     "nozzle": 11.496,
+     "chamber": 564.989
+    },
+    "-19/0": {
+     "core": 0.861,
+     "cladding": 40.668,
+     "fiber_end": 602.569,
+     "head_walls": 2.455,
+     "window": 1.842,
+     "nozzle": 0.0,
+     "chamber": 0.0
+    },
+    "-19/3": {
+     "core": 1.867,
+     "cladding": 14.108,
+     "fiber_end": 124.654,
+     "head_walls": 476.504,
+     "window": 1.811,
+     "nozzle": 10.588,
+     "chamber": 0.0
+    },
+    "-19/6": {
+     "core": 0.0,
+     "cladding": 0.0,
+     "fiber_end": 541.749,
+     "head_walls": 3.152,
+     "window": 1.658,
+     "nozzle": 61.543,
+     "chamber": 0.0
+    },
+    "-19/10": {
+     "core": 0.0,
+     "cladding": 0.0,
+     "fiber_end": 0.0,
+     "head_walls": 2.196,
+     "window": 0.0,
+     "nozzle": 61.551,
+     "chamber": 348.215
+    },
+    "-19/15": {
+     "core": 0.0,
+     "cladding": 0.0,
+     "fiber_end": 0.0,
+     "head_walls": 2.505,
+     "window": 0.0,
+     "nozzle": 0.003,
+     "chamber": 615.241
+    }
+   }
+  },
+  {
+   "surface": "316 stainless polished",
+   "alloy": "steel",
+   "A": 0.37,
+   "T0_K": 673.0,
+   "melts": true,
+   "t_melt_s": 0.0006,
+   "t_melt_ramp_s": {
+    "0.05": 0.016,
+    "0.2": 0.0461,
+    "1.0": 0.1754
+   },
+   "steady_rise_K": 7698.6,
+   "rise_needed_K": 975.0,
+   "alpha_m2s": 5.5644552094893075e-06,
+   "returns_1kW": {
+    "+19/0": {
+     "core": 2.365,
+     "cladding": 101.567,
+     "fiber_end": 592.596,
+     "head_walls": 12.538,
+     "window": 1.843,
+     "nozzle": 0.0,
+     "chamber": 0.0
+    },
+    "+19/3": {
+     "core": 0.018,
+     "cladding": 0.918,
+     "fiber_end": 78.936,
+     "head_walls": 511.206,
+     "window": 1.775,
+     "nozzle": 19.104,
+     "chamber": 2.119
+    },
+    "+19/6": {
+     "core": 0.0,
+     "cladding": 0.0,
+     "fiber_end": 420.059,
+     "head_walls": 3.575,
+     "window": 1.288,
+     "nozzle": 61.518,
+     "chamber": 77.923
+    },
+    "+19/10": {
+     "core": 0.0,
+     "cladding": 0.0,
+     "fiber_end": 0.0,
+     "head_walls": 9.029,
+     "window": 0.02,
+     "nozzle": 61.36,
+     "chamber": 344.719
+    },
+    "+19/15": {
+     "core": 0.0,
+     "cladding": 0.0,
+     "fiber_end": 0.0,
+     "head_walls": 2.201,
+     "window": 0.0,
+     "nozzle": 11.496,
+     "chamber": 564.989
+    },
+    "-19/0": {
+     "core": 0.861,
+     "cladding": 40.668,
+     "fiber_end": 602.569,
+     "head_walls": 2.455,
+     "window": 1.842,
+     "nozzle": 0.0,
+     "chamber": 0.0
+    },
+    "-19/3": {
+     "core": 1.867,
+     "cladding": 14.108,
+     "fiber_end": 124.654,
+     "head_walls": 476.504,
+     "window": 1.811,
+     "nozzle": 10.588,
+     "chamber": 0.0
+    },
+    "-19/6": {
+     "core": 0.0,
+     "cladding": 0.0,
+     "fiber_end": 541.749,
+     "head_walls": 3.152,
+     "window": 1.658,
+     "nozzle": 61.543,
+     "chamber": 0.0
+    },
+    "-19/10": {
+     "core": 0.0,
+     "cladding": 0.0,
+     "fiber_end": 0.0,
+     "head_walls": 2.196,
+     "window": 0.0,
+     "nozzle": 61.551,
+     "chamber": 348.215
+    },
+    "-19/15": {
+     "core": 0.0,
+     "cladding": 0.0,
+     "fiber_end": 0.0,
+     "head_walls": 2.505,
+     "window": 0.0,
+     "nozzle": 0.003,
+     "chamber": 615.241
+    }
+   }
+  },
+  {
+   "surface": "316 stainless grit-blasted",
+   "alloy": "steel",
+   "A": 0.65,
+   "T0_K": 293.0,
+   "melts": true,
+   "t_melt_s": 0.0003,
+   "t_melt_ramp_s": {
+    "0.05": 0.013,
+    "0.2": 0.0366,
+    "1.0": 0.1349
+   },
+   "steady_rise_K": 14731.8,
+   "rise_needed_K": 1355.0,
+   "alpha_m2s": 5.108490017872035e-06,
+   "returns_1kW": {
+    "+19/0": {
+     "core": 0.0,
+     "cladding": 0.211,
+     "fiber_end": 19.835,
+     "head_walls": 10.815,
+     "window": 0.086,
+     "nozzle": 10.659,
+     "chamber": 254.717
+    },
+    "+19/3": {
+     "core": 0.003,
+     "cladding": 0.158,
+     "fiber_end": 19.713,
+     "head_walls": 10.621,
+     "window": 0.086,
+     "nozzle": 10.584,
+     "chamber": 255.204
+    },
+    "+19/6": {
+     "core": 0.003,
+     "cladding": 0.181,
+     "fiber_end": 19.551,
+     "head_walls": 10.498,
+     "window": 0.083,
+     "nozzle": 10.211,
+     "chamber": 257.911
+    },
+    "+19/10": {
+     "core": 0.01,
+     "cladding": 0.162,
+     "fiber_end": 17.688,
+     "head_walls": 9.556,
+     "window": 0.076,
+     "nozzle": 9.483,
+     "chamber": 263.935
+    },
+    "+19/15": {
+     "core": 0.0,
+     "cladding": 0.124,
+     "fiber_end": 15.358,
+     "head_walls": 8.468,
+     "window": 0.066,
+     "nozzle": 8.135,
+     "chamber": 274.44
+    },
+    "-19/0": {
+     "core": 0.007,
+     "cladding": 0.282,
+     "fiber_end": 22.874,
+     "head_walls": 7.908,
+     "window": 0.087,
+     "nozzle": 10.723,
+     "chamber": 254.283
+    },
+    "-19/3": {
+     "core": 0.003,
+     "cladding": 0.329,
+     "fiber_end": 22.528,
+     "head_walls": 7.804,
+     "window": 0.086,
+     "nozzle": 10.534,
+     "chamber": 255.529
+    },
+    "-19/6": {
+     "core": 0.02,
+     "cladding": 0.309,
+     "fiber_end": 21.925,
+     "head_walls": 7.796,
+     "window": 0.083,
+     "nozzle": 10.295,
+     "chamber": 257.641
+    },
+    "-19/10": {
+     "core": 0.003,
+     "cladding": 0.309,
+     "fiber_end": 19.972,
+     "head_walls": 7.233,
+     "window": 0.075,
+     "nozzle": 9.536,
+     "chamber": 263.753
+    },
+    "-19/15": {
+     "core": 0.0,
+     "cladding": 0.208,
+     "fiber_end": 17.68,
+     "head_walls": 6.658,
+     "window": 0.067,
+     "nozzle": 8.307,
+     "chamber": 272.868
+    }
+   }
+  },
+  {
+   "surface": "316 stainless grit-blasted",
+   "alloy": "steel",
+   "A": 0.65,
+   "T0_K": 673.0,
+   "melts": true,
+   "t_melt_s": 0.0002,
+   "t_melt_ramp_s": {
+    "0.05": 0.0106,
+    "0.2": 0.0297,
+    "1.0": 0.1084
+   },
+   "steady_rise_K": 13524.6,
+   "rise_needed_K": 975.0,
+   "alpha_m2s": 5.5644552094893075e-06,
+   "returns_1kW": {
+    "+19/0": {
+     "core": 0.0,
+     "cladding": 0.211,
+     "fiber_end": 19.835,
+     "head_walls": 10.815,
+     "window": 0.086,
+     "nozzle": 10.659,
+     "chamber": 254.717
+    },
+    "+19/3": {
+     "core": 0.003,
+     "cladding": 0.158,
+     "fiber_end": 19.713,
+     "head_walls": 10.621,
+     "window": 0.086,
+     "nozzle": 10.584,
+     "chamber": 255.204
+    },
+    "+19/6": {
+     "core": 0.003,
+     "cladding": 0.181,
+     "fiber_end": 19.551,
+     "head_walls": 10.498,
+     "window": 0.083,
+     "nozzle": 10.211,
+     "chamber": 257.911
+    },
+    "+19/10": {
+     "core": 0.01,
+     "cladding": 0.162,
+     "fiber_end": 17.688,
+     "head_walls": 9.556,
+     "window": 0.076,
+     "nozzle": 9.483,
+     "chamber": 263.935
+    },
+    "+19/15": {
+     "core": 0.0,
+     "cladding": 0.124,
+     "fiber_end": 15.358,
+     "head_walls": 8.468,
+     "window": 0.066,
+     "nozzle": 8.135,
+     "chamber": 274.44
+    },
+    "-19/0": {
+     "core": 0.007,
+     "cladding": 0.282,
+     "fiber_end": 22.874,
+     "head_walls": 7.908,
+     "window": 0.087,
+     "nozzle": 10.723,
+     "chamber": 254.283
+    },
+    "-19/3": {
+     "core": 0.003,
+     "cladding": 0.329,
+     "fiber_end": 22.528,
+     "head_walls": 7.804,
+     "window": 0.086,
+     "nozzle": 10.534,
+     "chamber": 255.529
+    },
+    "-19/6": {
+     "core": 0.02,
+     "cladding": 0.309,
+     "fiber_end": 21.925,
+     "head_walls": 7.796,
+     "window": 0.083,
+     "nozzle": 10.295,
+     "chamber": 257.641
+    },
+    "-19/10": {
+     "core": 0.003,
+     "cladding": 0.309,
+     "fiber_end": 19.972,
+     "head_walls": 7.233,
+     "window": 0.075,
+     "nozzle": 9.536,
+     "chamber": 263.753
+    },
+    "-19/15": {
+     "core": 0.0,
+     "cladding": 0.208,
+     "fiber_end": 17.68,
+     "head_walls": 6.658,
+     "window": 0.067,
+     "nozzle": 8.307,
+     "chamber": 272.868
+    }
+   }
+  },
+  {
+   "surface": "Cu powder first (monolayer 0.6) on polished plate",
+   "alloy": "Cu",
+   "A": 0.117,
+   "T0_K": 293.0,
+   "melts": false,
+   "t_melt_s": null,
+   "t_melt_ramp_s": {
+    "0.05": null,
+    "0.2": null,
+    "1.0": null
+   },
+   "steady_rise_K": 170.8,
+   "rise_needed_K": 1059.8,
+   "alpha_m2s": 9.313469136719901e-05,
+   "returns_1kW": {
+    "+19/0": {
+     "core": 2.286,
+     "cladding": 67.477,
+     "fiber_end": 362.912,
+     "head_walls": 17.426,
+     "window": 1.154,
+     "nozzle": 12.498,
+     "chamber": 497.917
+    },
+    "+19/3": {
+     "core": 0.0,
+     "cladding": 0.9,
+     "fiber_end": 62.899,
+     "head_walls": 291.198,
+     "window": 1.062,
+     "nozzle": 22.766,
+     "chamber": 516.834
+    },
+    "+19/6": {
+     "core": 0.0,
+     "cladding": 0.191,
+     "fiber_end": 228.908,
+     "head_walls": 13.814,
+     "window": 0.734,
+     "nozzle": 43.846,
+     "chamber": 595.231
+    },
+    "+19/10": {
+     "core": 0.014,
+     "cladding": 0.221,
+     "fiber_end": 22.969,
+     "head_walls": 19.67,
+     "window": 0.122,
+     "nozzle": 42.722,
+     "chamber": 774.641
+    },
+    "+19/15": {
+     "core": 0.0,
+     "cladding": 0.218,
+     "fiber_end": 24.113,
+     "head_walls": 13.77,
+     "window": 0.109,
+     "nozzle": 19.665,
+     "chamber": 814.623
+    }
+   }
+  },
+  {
+   "surface": "Cu powder first (monolayer 0.6) on polished plate",
+   "alloy": "Cu",
+   "A": 0.117,
+   "T0_K": 673.0,
+   "melts": false,
+   "t_melt_s": null,
+   "t_melt_ramp_s": {
+    "0.05": null,
+    "0.2": null,
+    "1.0": null
+   },
+   "steady_rise_K": 177.0,
+   "rise_needed_K": 679.8,
+   "alpha_m2s": 8.638774592154277e-05,
+   "returns_1kW": {
+    "+19/0": {
+     "core": 2.286,
+     "cladding": 67.477,
+     "fiber_end": 362.912,
+     "head_walls": 17.426,
+     "window": 1.154,
+     "nozzle": 12.498,
+     "chamber": 497.917
+    },
+    "+19/3": {
+     "core": 0.0,
+     "cladding": 0.9,
+     "fiber_end": 62.899,
+     "head_walls": 291.198,
+     "window": 1.062,
+     "nozzle": 22.766,
+     "chamber": 516.834
+    },
+    "+19/6": {
+     "core": 0.0,
+     "cladding": 0.191,
+     "fiber_end": 228.908,
+     "head_walls": 13.814,
+     "window": 0.734,
+     "nozzle": 43.846,
+     "chamber": 595.231
+    },
+    "+19/10": {
+     "core": 0.014,
+     "cladding": 0.221,
+     "fiber_end": 22.969,
+     "head_walls": 19.67,
+     "window": 0.122,
+     "nozzle": 42.722,
+     "chamber": 774.641
+    },
+    "+19/15": {
+     "core": 0.0,
+     "cladding": 0.218,
+     "fiber_end": 24.113,
+     "head_walls": 13.77,
+     "window": 0.109,
+     "nozzle": 19.665,
+     "chamber": 814.623
+    }
+   }
+  },
+  {
+   "surface": "Cu powder first (2 layers) on polished plate",
+   "alloy": "Cu",
+   "A": 0.192,
+   "T0_K": 293.0,
+   "melts": false,
+   "t_melt_s": null,
+   "t_melt_ramp_s": {
+    "0.05": null,
+    "0.2": null,
+    "1.0": null
+   },
+   "steady_rise_K": 280.3,
+   "rise_needed_K": 1059.8,
+   "alpha_m2s": 9.313469136719901e-05,
+   "returns_1kW": {
+    "+19/0": {
+     "core": 1.228,
+     "cladding": 19.283,
+     "fiber_end": 131.652,
+     "head_walls": 17.681,
+     "window": 0.448,
+     "nozzle": 17.842,
+     "chamber": 643.72
+    },
+    "+19/3": {
+     "core": 0.0,
+     "cladding": 0.386,
+     "fiber_end": 41.247,
+     "head_walls": 85.55,
+     "window": 0.376,
+     "nozzle": 20.69,
+     "chamber": 659.563
+    },
+    "+19/6": {
+     "core": 0.014,
+     "cladding": 0.351,
+     "fiber_end": 66.161,
+     "head_walls": 17.87,
+     "window": 0.249,
+     "nozzle": 23.988,
+     "chamber": 690.021
+    },
+    "+19/10": {
+     "core": 0.014,
+     "cladding": 0.178,
+     "fiber_end": 30.725,
+     "head_walls": 18.314,
+     "window": 0.142,
+     "nozzle": 22.255,
+     "chamber": 714.218
+    },
+    "+19/15": {
+     "core": 0.0,
+     "cladding": 0.234,
+     "fiber_end": 29.925,
+     "head_walls": 16.752,
+     "window": 0.136,
+     "nozzle": 19.217,
+     "chamber": 722.418
+    }
+   }
+  },
+  {
+   "surface": "Cu powder first (2 layers) on polished plate",
+   "alloy": "Cu",
+   "A": 0.192,
+   "T0_K": 673.0,
+   "melts": false,
+   "t_melt_s": null,
+   "t_melt_ramp_s": {
+    "0.05": null,
+    "0.2": null,
+    "1.0": null
+   },
+   "steady_rise_K": 290.4,
+   "rise_needed_K": 679.8,
+   "alpha_m2s": 8.638774592154277e-05,
+   "returns_1kW": {
+    "+19/0": {
+     "core": 1.228,
+     "cladding": 19.283,
+     "fiber_end": 131.652,
+     "head_walls": 17.681,
+     "window": 0.448,
+     "nozzle": 17.842,
+     "chamber": 643.72
+    },
+    "+19/3": {
+     "core": 0.0,
+     "cladding": 0.386,
+     "fiber_end": 41.247,
+     "head_walls": 85.55,
+     "window": 0.376,
+     "nozzle": 20.69,
+     "chamber": 659.563
+    },
+    "+19/6": {
+     "core": 0.014,
+     "cladding": 0.351,
+     "fiber_end": 66.161,
+     "head_walls": 17.87,
+     "window": 0.249,
+     "nozzle": 23.988,
+     "chamber": 690.021
+    },
+    "+19/10": {
+     "core": 0.014,
+     "cladding": 0.178,
+     "fiber_end": 30.725,
+     "head_walls": 18.314,
+     "window": 0.142,
+     "nozzle": 22.255,
+     "chamber": 714.218
+    },
+    "+19/15": {
+     "core": 0.0,
+     "cladding": 0.234,
+     "fiber_end": 29.925,
+     "head_walls": 16.752,
+     "window": 0.136,
+     "nozzle": 19.217,
+     "chamber": 722.418
+    }
+   }
+  },
+  {
+   "surface": "NAB powder first (monolayer 0.6) on polished plate",
+   "alloy": "NAB",
+   "A": 0.193,
+   "T0_K": 293.0,
+   "melts": true,
+   "t_melt_s": 0.0869,
+   "t_melt_ramp_s": {
+    "0.05": 0.1137,
+    "0.2": 0.2299,
+    "1.0": 0.9626
+   },
+   "steady_rise_K": 1158.5,
+   "rise_needed_K": 1023.0,
+   "alpha_m2s": 2.343413641263017e-05,
+   "returns_1kW": {
+    "+19/0": {
+     "core": 2.232,
+     "cladding": 65.86,
+     "fiber_end": 353.239,
+     "head_walls": 16.501,
+     "window": 1.122,
+     "nozzle": 11.353,
+     "chamber": 453.545
+    },
+    "+19/3": {
+     "core": 0.0,
+     "cladding": 0.869,
+     "fiber_end": 60.313,
+     "head_walls": 283.698,
+     "window": 1.032,
+     "nozzle": 21.349,
+     "chamber": 471.064
+    },
+    "+19/6": {
+     "core": 0.0,
+     "cladding": 0.178,
+     "fiber_end": 222.258,
+     "head_walls": 12.797,
+     "window": 0.711,
+     "nozzle": 41.801,
+     "chamber": 541.103
+    },
+    "+19/10": {
+     "core": 0.013,
+     "cladding": 0.206,
+     "fiber_end": 21.085,
+     "head_walls": 18.197,
+     "window": 0.112,
+     "nozzle": 40.345,
+     "chamber": 699.898
+    },
+    "+19/15": {
+     "core": 0.0,
+     "cladding": 0.193,
+     "fiber_end": 21.979,
+     "head_walls": 12.524,
+     "window": 0.099,
+     "nozzle": 18.002,
+     "chamber": 747.469
+    }
+   }
+  },
+  {
+   "surface": "NAB powder first (monolayer 0.6) on polished plate",
+   "alloy": "NAB",
+   "A": 0.193,
+   "T0_K": 673.0,
+   "melts": true,
+   "t_melt_s": 0.0066,
+   "t_melt_ramp_s": {
+    "0.05": 0.0432,
+    "0.2": 0.1504,
+    "1.0": 0.6935
+   },
+   "steady_rise_K": 1012.2,
+   "rise_needed_K": 643.0,
+   "alpha_m2s": 2.5709868263378002e-05,
+   "returns_1kW": {
+    "+19/0": {
+     "core": 2.232,
+     "cladding": 65.86,
+     "fiber_end": 353.239,
+     "head_walls": 16.501,
+     "window": 1.122,
+     "nozzle": 11.353,
+     "chamber": 453.545
+    },
+    "+19/3": {
+     "core": 0.0,
+     "cladding": 0.869,
+     "fiber_end": 60.313,
+     "head_walls": 283.698,
+     "window": 1.032,
+     "nozzle": 21.349,
+     "chamber": 471.064
+    },
+    "+19/6": {
+     "core": 0.0,
+     "cladding": 0.178,
+     "fiber_end": 222.258,
+     "head_walls": 12.797,
+     "window": 0.711,
+     "nozzle": 41.801,
+     "chamber": 541.103
+    },
+    "+19/10": {
+     "core": 0.013,
+     "cladding": 0.206,
+     "fiber_end": 21.085,
+     "head_walls": 18.197,
+     "window": 0.112,
+     "nozzle": 40.345,
+     "chamber": 699.898
+    },
+    "+19/15": {
+     "core": 0.0,
+     "cladding": 0.193,
+     "fiber_end": 21.979,
+     "head_walls": 12.524,
+     "window": 0.099,
+     "nozzle": 18.002,
+     "chamber": 747.469
+    }
+   }
+  },
+  {
+   "surface": "NAB powder first (2 layers) on polished plate",
+   "alloy": "NAB",
+   "A": 0.292,
+   "T0_K": 293.0,
+   "melts": true,
+   "t_melt_s": 0.0051,
+   "t_melt_ramp_s": {
+    "0.05": 0.0406,
+    "0.2": 0.1401,
+    "1.0": 0.6486
+   },
+   "steady_rise_K": 1752.8,
+   "rise_needed_K": 1023.0,
+   "alpha_m2s": 2.343413641263017e-05,
+   "returns_1kW": {
+    "+19/0": {
+     "core": 1.199,
+     "cladding": 18.799,
+     "fiber_end": 125.837,
+     "head_walls": 15.796,
+     "window": 0.424,
+     "nozzle": 15.431,
+     "chamber": 563.474
+    },
+    "+19/3": {
+     "core": 0.0,
+     "cladding": 0.364,
+     "fiber_end": 37.298,
+     "head_walls": 81.916,
+     "window": 0.353,
+     "nozzle": 18.096,
+     "chamber": 576.734
+    },
+    "+19/6": {
+     "core": 0.012,
+     "cladding": 0.314,
+     "fiber_end": 61.638,
+     "head_walls": 15.683,
+     "window": 0.228,
+     "nozzle": 21.23,
+     "chamber": 601.948
+    },
+    "+19/10": {
+     "core": 0.013,
+     "cladding": 0.163,
+     "fiber_end": 26.931,
+     "head_walls": 15.935,
+     "window": 0.123,
+     "nozzle": 19.408,
+     "chamber": 620.011
+    },
+    "+19/15": {
+     "core": 0.0,
+     "cladding": 0.213,
+     "fiber_end": 26.023,
+     "head_walls": 14.468,
+     "window": 0.117,
+     "nozzle": 16.477,
+     "chamber": 629.177
+    }
+   }
+  },
+  {
+   "surface": "NAB powder first (2 layers) on polished plate",
+   "alloy": "NAB",
+   "A": 0.292,
+   "T0_K": 673.0,
+   "melts": true,
+   "t_melt_s": 0.0017,
+   "t_melt_ramp_s": {
+    "0.05": 0.0302,
+    "0.2": 0.1028,
+    "1.0": 0.4692
+   },
+   "steady_rise_K": 1531.3,
+   "rise_needed_K": 643.0,
+   "alpha_m2s": 2.5709868263378002e-05,
+   "returns_1kW": {
+    "+19/0": {
+     "core": 1.199,
+     "cladding": 18.799,
+     "fiber_end": 125.837,
+     "head_walls": 15.796,
+     "window": 0.424,
+     "nozzle": 15.431,
+     "chamber": 563.474
+    },
+    "+19/3": {
+     "core": 0.0,
+     "cladding": 0.364,
+     "fiber_end": 37.298,
+     "head_walls": 81.916,
+     "window": 0.353,
+     "nozzle": 18.096,
+     "chamber": 576.734
+    },
+    "+19/6": {
+     "core": 0.012,
+     "cladding": 0.314,
+     "fiber_end": 61.638,
+     "head_walls": 15.683,
+     "window": 0.228,
+     "nozzle": 21.23,
+     "chamber": 601.948
+    },
+    "+19/10": {
+     "core": 0.013,
+     "cladding": 0.163,
+     "fiber_end": 26.931,
+     "head_walls": 15.935,
+     "window": 0.123,
+     "nozzle": 19.408,
+     "chamber": 620.011
+    },
+    "+19/15": {
+     "core": 0.0,
+     "cladding": 0.213,
+     "fiber_end": 26.023,
+     "head_walls": 14.468,
+     "window": 0.117,
+     "nozzle": 16.477,
+     "chamber": 629.177
+    }
+   }
+  },
+  {
+   "surface": "CuNi 90/10 powder first (monolayer 0.6) on polished plate",
+   "alloy": "CuNi90",
+   "A": 0.221,
+   "T0_K": 293.0,
+   "melts": true,
+   "t_melt_s": 0.0177,
+   "t_melt_ramp_s": {
+    "0.05": 0.0506,
+    "0.2": 0.1749,
+    "1.0": 0.7981
+   },
+   "steady_rise_K": 1473.8,
+   "rise_needed_K": 1080.0,
+   "alpha_m2s": 2.0013951337488678e-05,
+   "returns_1kW": {
+    "+19/0": {
+     "core": 2.208,
+     "cladding": 65.16,
+     "fiber_end": 349.118,
+     "head_walls": 16.14,
+     "window": 1.108,
+     "nozzle": 10.918,
+     "chamber": 436.774
+    },
+    "+19/3": {
+     "core": 0.0,
+     "cladding": 0.856,
+     "fiber_end": 59.263,
+     "head_walls": 280.498,
+     "window": 1.019,
+     "nozzle": 20.798,
+     "chamber": 453.728
+    },
+    "+19/6": {
+     "core": 0.0,
+     "cladding": 0.173,
+     "fiber_end": 219.454,
+     "head_walls": 12.41,
+     "window": 0.701,
+     "nozzle": 40.986,
+     "chamber": 520.596
+    },
+    "+19/10": {
+     "core": 0.012,
+     "cladding": 0.199,
+     "fiber_end": 20.355,
+     "head_walls": 17.633,
+     "window": 0.108,
+     "nozzle": 39.411,
+     "chamber": 671.619
+    },
+    "+19/15": {
+     "core": 0.0,
+     "cladding": 0.183,
+     "fiber_end": 21.159,
+     "head_walls": 12.06,
+     "window": 0.095,
+     "nozzle": 17.368,
+     "chamber": 721.981
+    }
+   }
+  },
+  {
+   "surface": "CuNi 90/10 powder first (monolayer 0.6) on polished plate",
+   "alloy": "CuNi90",
+   "A": 0.221,
+   "T0_K": 673.0,
+   "melts": true,
+   "t_melt_s": 0.0041,
+   "t_melt_ramp_s": {
+    "0.05": 0.0379,
+    "0.2": 0.1295,
+    "1.0": 0.5888
+   },
+   "steady_rise_K": 1318.5,
+   "rise_needed_K": 700.0,
+   "alpha_m2s": 2.1274212178681366e-05,
+   "returns_1kW": {
+    "+19/0": {
+     "core": 2.208,
+     "cladding": 65.16,
+     "fiber_end": 349.118,
+     "head_walls": 16.14,
+     "window": 1.108,
+     "nozzle": 10.918,
+     "chamber": 436.774
+    },
+    "+19/3": {
+     "core": 0.0,
+     "cladding": 0.856,
+     "fiber_end": 59.263,
+     "head_walls": 280.498,
+     "window": 1.019,
+     "nozzle": 20.798,
+     "chamber": 453.728
+    },
+    "+19/6": {
+     "core": 0.0,
+     "cladding": 0.173,
+     "fiber_end": 219.454,
+     "head_walls": 12.41,
+     "window": 0.701,
+     "nozzle": 40.986,
+     "chamber": 520.596
+    },
+    "+19/10": {
+     "core": 0.012,
+     "cladding": 0.199,
+     "fiber_end": 20.355,
+     "head_walls": 17.633,
+     "window": 0.108,
+     "nozzle": 39.411,
+     "chamber": 671.619
+    },
+    "+19/15": {
+     "core": 0.0,
+     "cladding": 0.183,
+     "fiber_end": 21.159,
+     "head_walls": 12.06,
+     "window": 0.095,
+     "nozzle": 17.368,
+     "chamber": 721.981
+    }
+   }
+  },
+  {
+   "surface": "CuNi 90/10 powder first (2 layers) on polished plate",
+   "alloy": "CuNi90",
+   "A": 0.326,
+   "T0_K": 293.0,
+   "melts": true,
+   "t_melt_s": 0.0035,
+   "t_melt_ramp_s": {
+    "0.05": 0.0362,
+    "0.2": 0.1226,
+    "1.0": 0.5589
+   },
+   "steady_rise_K": 2174.0,
+   "rise_needed_K": 1080.0,
+   "alpha_m2s": 2.0013951337488678e-05,
+   "returns_1kW": {
+    "+19/0": {
+     "core": 1.187,
+     "cladding": 18.592,
+     "fiber_end": 123.59,
+     "head_walls": 15.161,
+     "window": 0.416,
+     "nozzle": 14.61,
+     "chamber": 535.999
+    },
+    "+19/3": {
+     "core": 0.0,
+     "cladding": 0.356,
+     "fiber_end": 35.891,
+     "head_walls": 80.533,
+     "window": 0.345,
+     "nozzle": 17.209,
+     "chamber": 548.369
+    },
+    "+19/6": {
+     "core": 0.011,
+     "cladding": 0.3,
+     "fiber_end": 59.985,
+     "head_walls": 14.949,
+     "window": 0.221,
+     "nozzle": 20.28,
+     "chamber": 571.805
+    },
+    "+19/10": {
+     "core": 0.012,
+     "cladding": 0.157,
+     "fiber_end": 25.605,
+     "head_walls": 15.139,
+     "window": 0.117,
+     "nozzle": 18.439,
+     "chamber": 587.972
+    },
+    "+19/15": {
+     "core": 0.0,
+     "cladding": 0.205,
+     "fiber_end": 24.674,
+     "head_walls": 13.71,
+     "window": 0.11,
+     "nozzle": 15.55,
+     "chamber": 597.393
+    }
+   }
+  },
+  {
+   "surface": "CuNi 90/10 powder first (2 layers) on polished plate",
+   "alloy": "CuNi90",
+   "A": 0.326,
+   "T0_K": 673.0,
+   "melts": true,
+   "t_melt_s": 0.0014,
+   "t_melt_ramp_s": {
+    "0.05": 0.0273,
+    "0.2": 0.0911,
+    "1.0": 0.4094
+   },
+   "steady_rise_K": 1945.0,
+   "rise_needed_K": 700.0,
+   "alpha_m2s": 2.1274212178681366e-05,
+   "returns_1kW": {
+    "+19/0": {
+     "core": 1.187,
+     "cladding": 18.592,
+     "fiber_end": 123.59,
+     "head_walls": 15.161,
+     "window": 0.416,
+     "nozzle": 14.61,
+     "chamber": 535.999
+    },
+    "+19/3": {
+     "core": 0.0,
+     "cladding": 0.356,
+     "fiber_end": 35.891,
+     "head_walls": 80.533,
+     "window": 0.345,
+     "nozzle": 17.209,
+     "chamber": 548.369
+    },
+    "+19/6": {
+     "core": 0.011,
+     "cladding": 0.3,
+     "fiber_end": 59.985,
+     "head_walls": 14.949,
+     "window": 0.221,
+     "nozzle": 20.28,
+     "chamber": 571.805
+    },
+    "+19/10": {
+     "core": 0.012,
+     "cladding": 0.157,
+     "fiber_end": 25.605,
+     "head_walls": 15.139,
+     "window": 0.117,
+     "nozzle": 18.439,
+     "chamber": 587.972
+    },
+    "+19/15": {
+     "core": 0.0,
+     "cladding": 0.205,
+     "fiber_end": 24.674,
+     "head_walls": 13.71,
+     "window": 0.11,
+     "nozzle": 15.55,
+     "chamber": 597.393
+    }
+   }
+  }
+ ]
+}

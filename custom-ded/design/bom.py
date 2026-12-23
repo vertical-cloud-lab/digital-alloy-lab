@@ -138,6 +138,51 @@ R = [
      "", "gloves $199.95-259.90 a pair; two port rings $150 each (estimate)", 0.00, 800.00),
     ("Safety", "Chamber overpressure relief (10-20 mbar) and exhaust check valve", "", "", 1, 130.00, "estimate", "",
      "", "days", "the chamber is not a pressure vessel", 80.00, 250.00),
+    # ---------------- Return monitor (issue 514: analysis/back-reflection/README.md, "The return monitor") ----------
+    ("Return monitor", "Return photodiode: InGaAs PIN, 1 mm, TO-18, about 0.6 A/W "
+     "at 1,080 nm, in the head's camera port behind the filters (the coaxial-head CAD child's boss holds it). Now",
+     "Hamamatsu", "G12180-010A", 1, 93.22, "listing", "https://www.findchips.com/search/G12180-010A",
+     "2026-12-17T10:50Z", "weeks",
+     "Newark $80.40-93.22, none in stock there (findchips.com's listing; Digi-Key's API was out of its day's quota). "
+     "Low: Newark's low end; high: an amplified Si detector, PDA100A2 (Thorlabs, $439.90 read 09:21Z through the lab "
+     "Pi's tunnel, https://www.thorlabs.com/item/PDA100A2)", 80.40, 439.90),
+    ("Return monitor", "Longpass filter, 1,000 nm cut-on, 25 mm: passes 1,080 nm, blocks the process light. Now",
+     "Thorlabs", "FELH1000", 1, 169.26, "list", "https://www.thorlabs.com/item/FELH1000", "2026-12-17T09:21Z",
+     "available", "read through the lab Pi's tunnel", 169.26, 169.26),
+    ("Return monitor", "Absorptive ND filter OD 2.0, 25 mm, NIR-coated: fitted only if the head's splitter leaks "
+     "more than about 1 % at 1,080 nm. Now", "Thorlabs", "NE20B", 1, 43.55, "list", "https://www.thorlabs.com/item/NE20B",
+     "2026-12-17T09:21Z", "available", "read through the lab Pi's tunnel; the OD is set from the head's real "
+     "splitter leak at commissioning", 0.00, 87.10),
+    ("Return monitor", "Ground-glass diffuser, 25 mm, 600 grit (makes the reading independent of where the return "
+     "lands). Now", "Thorlabs", "DG10-600", 1, 18.95, "list", "https://www.thorlabs.com/item/DG10-600",
+     "2026-12-17T09:22Z", "available", "read through the lab Pi's tunnel", 18.95, 18.95),
+    ("Return monitor", "C-mount to SM1 adapter and an SM1 lens tube for the filter stack. Now", "Thorlabs",
+     "SM1A9 + SM1L10", 1, 39.37, "list", "https://www.thorlabs.com/item/SM1A9", "2026-12-17T09:22Z", "available",
+     "SM1A9 $22.88 + SM1L10 $16.49 (https://www.thorlabs.com/item/SM1L10, 09:21Z), read through the lab Pi's "
+     "tunnel", 39.37, 60.00),
+    ("Return monitor", "Trip board: photodiode amplifier, two comparator levels against set fractions of the "
+     "laser's own 0-8 V output-power signal (50 % through a 10 ms filter for the core, 10 % through a 500 ms filter for the "
+     "fiber end, the power signal filtered the same way; a probe check), latch, outputs to the laser's MOD and EN inputs, a relay contact in safety relay 1's chain. Now", "BYU-built (parts from Mouser)", "see analysis/back-reflection/trip_board.csv", 1, 164.37,
+     "listing", "https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/main/custom-ded/analysis/"
+     "back-reflection/trip_board.csv", "2026-12-18T06:09Z", "days",
+     "21 lines in analysis/back-reflection/trip_board.csv: $110.37 of parts read from Mouser's API (OPA2376 TIA, "
+     "LM339 comparators, 74HC4066 hold and preset switch, an OPA4376 buffer and gain, LM393 probe comparator, 74HC74 latch, 74HCT08 MOD gate, AQY212EH on EN, G6K-2F relay, trimmers, 24-to-5 V "
+     "regulator, terminals, DB25, BNC and a 3 m RG58 cable, reset button, Bud DMB-4772 DIN-rail box) and $54 "
+     "estimated (bare PCB, passives). Digi-Key's API rejected its client ID on 2026-12-18. Low: a 1.5 m cable and a "
+     "plain button (estimate); high: a respin or a bought limit-alarm module (estimate)", 120.00, 400.00),
+    ("Return monitor", "Bimetal thermostats, normally closed (open on rise), about 60 C, TO-220, one M3 screw each, "
+     "on the QBH receiver and the nozzle holder, in the laser-enable chain. Now", "Sensata (Airpax)", "67L060", 2,
+     8.68, "listing", "https://www.mouser.com/en/ProductDetail/AIRPAX/67L060", "2026-12-18T01:44Z", "days",
+     "Mouser $8.68 each, 197 in stock (Mouser's API); Newark $8.29-9.68, 1,112 in stock (findchips.com's listing, "
+     "2026-12-17). They catch slow heating the photodiode cannot "
+     "see: on the CL100-class head a pool dish can put 850 W into the nozzle holder's bore at 10 deg, 700 W at 15 deg "
+     "(analysis/back-reflection). Set point at commissioning, 20-30 K above each part's running temperature (the "
+     "67L series comes in other set points; estimate). High: screw-on disc types with leads (estimate)", 16.58,
+     80.00),
+    ("Return monitor", "Monitor cube for a head without a camera port: 45 deg uncoated fused-silica plate between the "
+     "collimator and focus modules, with a port for the same detector. Later", "", "", 1, 0.00, "estimate", "", "",
+     "weeks", "only if the head bought has no camera port; 0 in the expected total (estimate $300-800)", 0.00,
+     800.00),
     # ---------------- Enclosure and chamber (made parts: material and outside work) ----------------
     ("Enclosure (made)", "Frame: 40 x 40 x 3 mm steel square tube, about 30 m, cut and welded at BYU", "steel supplier",
      "", 1, 500.00, "estimate", "", "", "days", "about $5 per ft (estimate)", 350.00, 900.00),
@@ -267,7 +312,7 @@ R = [
 FIELDS = ["line", "subsystem", "item", "vendor", "part_number", "qty", "unit_price_usd", "ext_price_usd",
           "price_type", "url", "read_utc", "lead_time", "notes", "ext_low_usd", "ext_high_usd"]
 PREFIX = OrderedDict([("Laser", "L"), ("Head and powder", "H"), ("Motion", "M"), ("Controls", "C"), ("Safety", "S"),
-                      ("Enclosure (made)", "E"), ("Heater", "T"), ("Gas", "G"), ("Cooling", "W"),
+                      ("Return monitor", "R"), ("Enclosure (made)", "E"), ("Heater", "T"), ("Gas", "G"), ("Cooling", "W"),
                       ("First month", "P"), ("Facility (apart)", "F")])
 
 
@@ -302,11 +347,11 @@ def run():
     cont = [0.10 * m for m in mach]
     # an estimate line with a partial read (one component priced live) counts as an estimate only
     priced = [r for r in rows if r["price_type"] != "estimate"]
-    live = sum(1 for r in priced if r["read_utc"].startswith("2026-12-16"))
-    reused = sum(1 for r in priced if r["read_utc"] and not r["read_utc"].startswith("2026-12-16"))
+    live = sum(1 for r in priced if r["read_utc"].startswith(("2026-12-16", "2026-12-17")))
+    reused = sum(1 for r in priced if r["read_utc"] and not r["read_utc"].startswith(("2026-12-16", "2026-12-17")))
     est = sum(1 for r in rows if r["price_type"] == "estimate")
     L = ["# CuDED-1 BOM totals (generated by `bom.py` from `bom.csv`; do not edit by hand)\n",
-         f"{len(rows)} lines: {live} read live on 2026-12-16, {reused} reused from the desktop LPBF's reads "
+         f"{len(rows)} lines: {live} read live on 2026-12-16 or 17, {reused} reused from the desktop LPBF's reads "
          f"(2026-11-17 to 2026-12-12), {est} estimates. Low and high take each line's cheapest and dearest credible "
          "version independently, so they bound the total rather than describe one machine.\n",
          "| Subsystem | Lines | Low, $ | Expected, $ | High, $ |", "|---|---|---|---|---|"]
