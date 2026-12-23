@@ -50,8 +50,9 @@ Inputs:
 - **J1, J3, J4:** drill 1.6 and 1.4 mm.
 - **A1's vias in pads:** 32 of the Pico's 40 pads have an open 0.3 mm via in them, tented underneath, so solder
   can wick or void [meas]. This is board-wide; see `../netlist/REPORT.md`.
-- **U22's heat:** it dissipates 0.2-0.37 W [est] against a 0.4 W SOT-89 rating [ds] (UMW ds p. 2). Its thermal
-  shutdown fails safe: `+5V_L` drops and the gate and analog outputs go to 0.
+- **U22's heat:** this check's own estimate is 0.2-0.37 W [est] against a 0.4 W SOT-89 rating [ds] (UMW ds p. 2).
+  The repo's thermal model, which the summary README uses, gives 0.31-0.41 W [est] (`../bom/REPORT.md`). Either
+  way it is at its rating. Its thermal shutdown fails safe: `+5V_L` drops and the gate and analog outputs go to 0.
 - **Firmware:** `XY_STATUS` reads high both when the head side is unpowered and when the cable is unplugged
   (CA-IS3722**H**, ds p. 18). Don't treat high as "head OK". The hardware laser gate doesn't use this signal.
 
