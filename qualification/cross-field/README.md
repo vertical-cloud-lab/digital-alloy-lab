@@ -219,7 +219,12 @@ Two of them have two parts, so they are answered here as seven.
 - **The release is time-limited.** The rating covers a life no longer than the data support and is extended as the
   long tests and the lead engine set's inspections (E2-T07) come in.
 - **The extrapolation limit.** ASME typically asks for 20,000 h tests to justify a 100,000 h design life, a factor of 5
-  ([ANL-AMMT-028](https://www.osti.gov/biblio/3729583)).
+  ([ANL-AMMT-028](https://www.osti.gov/biblio/3729583)). ISO 6303 is stricter, about 3: it calls a value beyond about
+  three times the longest tests an "extended time extrapolation", so a 100,000 h value needs tests past 30,000 h on five
+  casts ([ISO 6303:1981](https://www.iso.org/standard/12589.html), clause 4.5.4 and Table 2, read in the publisher's
+  public preview). By these two rules, E2-M06's 10,000-30,000 h tests support a rated life of 50,000-150,000 h (ASME)
+  or 30,000-100,000 h (ISO 6303) (this plan's arithmetic). Both come from pressure-equipment practice; the vane's OEM
+  sets its own rule.
 - **Precedent.** PSM's printed row-1 vanes passed 25,000 h in two units, close to their 32,000 h planned run
   ([GT2023-102648](https://doi.org/10.1115/gt2023-102648)), while creep programs on printed alloys went on: ABD-900AM,
   the candidate for later parts, has more than 67,000 h of creep data
@@ -703,7 +708,8 @@ case. The process and biocompatibility work carry over (judgment).
 
 Westinghouse's public route for printed fuel hardware comes from its thimble plugging device
 ([ML20344A013](https://www.nrc.gov/docs/ML2034/ML20344A013.pdf)):
-- about 50 tensile specimens each of printed 316 and 718, irradiated in MITR and tested at room temperature and 572 F;
+- about 50 tensile specimens each of printed 316 and 718, tested unirradiated and after irradiation in MITR, at room
+  temperature and 572 F (the deck does not say how many of the 50 were irradiated);
 - autoclave tests from 2016 to 2018;
 - three confirmatory builds;
 - axial pull, lateral bending and weld tests;
@@ -748,7 +754,7 @@ N1-M05, the largest single cost.
 | N1-M02 | Room-temperature tensile of printed 718 (unirradiated baseline), XY and Z | fuel vendor qualification | 20 specimens | 200 | 60 | 10 | BYU + outside |
 | N1-M03 | Tensile at 300 C (572 F), the reactor-inlet range, XY and Z | fuel vendor qualification | 20 specimens | 20 | 20 | 10 | outside |
 | N1-M04 | Autoclave corrosion in simulated PWR primary water: weight change and metallography | fuel vendor qualification | 12 coupons | n/a | n/a | n/a | outside |
-| N1-M05 | Irradiated tensile of printed 718: about 50 specimens irradiated in a research reactor, tested at RT and 300 C | fuel vendor qualification (Westinghouse precedent) | 50 specimens | n/a | n/a | n/a | outside |
+| N1-M05 | Irradiated tensile of printed 718: about 50 specimens, irradiated in a research reactor and unirradiated controls, tested at RT and 300 C | fuel vendor qualification (Westinghouse precedent) | 50 specimens | n/a | n/a | n/a | outside |
 | N1-M06 | Strut and mesh mechanics: strut tensile, mesh crush and lateral impact (a debris-impact surrogate) | strut-scale data set | 20 specimens | n/a | n/a | n/a | BYU + outside |
 | N1-M07 | High-cycle fatigue of mesh struts (flow-induced vibration) | strut-scale data set | 12 specimens | 24 | 12 | 6 | BYU + outside |
 | N1-M08 | Chemistry of printed material, including Co against the 0.05 wt % planning limit (1 per build) | spec acceptance | 3 samples | n/a | n/a | n/a | BYU + outside |
@@ -804,10 +810,10 @@ They appear in the matrix's `standard` column.
 | **K163579** (patient-specific plates) | F382 bending and bending fatigue of printed plates against machined predicates; no clinical data | `I3` device tests (6 printed + 6 predicate per test, judgment) | [K163579](https://www.accessdata.fda.gov/cdrh_docs/pdf16/K163579.pdf) |
 | **Draft ASME III-5 code case, LPBF 316H** | Process qualification: at least 15 tension tests per test temperature (at least 5 parallel and 5 perpendicular), at room temperature, design, maximum service and an intermediate temperature; at least 2 creep-fatigue; 1 chemistry. Component qualification: 15 at each of 2 temperatures, 5 metallographic samples. Every production build: 5 witness samples | Comparison for `N2` (A and B columns of N2-M02) | [ANL-AMMT-028](https://www.osti.gov/biblio/3729583) |
 | **HFIR experiment safety basis** (as ORNL used it) | Burst tests of sample capsules, a pressure test and leak test of every insertion capsule, dimensional inspection of safety-critical features | `N2` part sequence | [ORNL/TM-2025/4179](https://www.osti.gov/biblio/3002136), [ORNL/TM-2026/4484](https://doi.org/10.2172/3362854) |
-| **Westinghouse's printed fuel hardware** | About 50 irradiated tensile specimens per alloy; three confirmatory builds; mechanical, autoclave and PIE work; 4 to 8 lead assemblies | `N1` material and process rows | [ML20344A013](https://www.nrc.gov/docs/ML2034/ML20344A013.pdf) |
+| **Westinghouse's printed fuel hardware** | About 50 tensile specimens per alloy, unirradiated and irradiated; three confirmatory builds; mechanical, autoclave and PIE work; 4 to 8 lead assemblies | `N1` material and process rows | [ML20344A013](https://www.nrc.gov/docs/ML2034/ML20344A013.pdf) |
 | **MMPDS** (Volume I ch. 9 and Volume II for AM) | A/C-basis 100 samples from 10 heats, 20 lots, 5 machines, 20 builds; B/D-basis 100 from 10/10/5/10; S-basis 30 from 3/3/3/3 | The A, B and reduced columns of the energy parts' tensile rows, and their 3 lots and 6 builds | [MMPDS-01](https://everyspec.com/FAA/FAA-General/DOT-FAA-AR-MMPDS-01-JAN2003_24102/), [MMPDS Volume II](https://www.nrc.gov/docs/ML2332/ML23324A253.pdf) |
 | **ASTM E739** (fatigue) | 6-12 specimens per S-N curve for exploratory work, 12-24 for design allowables and reliability | Fatigue rows' A, B and reduced columns (24, 12 and 6 per curve) | ASTM E739 |
-| **Creep for a 100,000 h life** | ASME typically asks for 20,000 h tests to justify a 100,000 h design life | `E2` creep tiers | [ANL-AMMT-028](https://www.osti.gov/biblio/3729583) |
+| **Creep for a 100,000 h life** | ASME typically asks for 20,000 h tests to justify a 100,000 h design life; ISO 6303 asks for tests past 30,000 h on five casts | `E2` creep tiers | [ANL-AMMT-028](https://www.osti.gov/biblio/3729583), [ISO 6303:1981](https://www.iso.org/standard/12589.html) |
 
 **How the matrix applies them.** The material rows' A, B and reduced columns follow PR 590:
 - **A:** 100 per orientation.
@@ -936,7 +942,8 @@ The hand-off allowed two swaps if the data argued for them. Neither is made, and
   source went into the matrix. The second round (`nuclear-2`, `medical-2`) led to the HERMES loops, the Browns Ferry
   channel fasteners, the 175-reuse powder study and the 18 quality-control gates, each checked before use. Not used:
   - the minimum tensile properties of ASTM F3055, quoted from a secondary paper and not checked;
-  - an "ECCC and ISO 6303" rule on test length, not checked (the matrix uses ASME's 20,000 h for 100,000 h instead);
+  - an "ECCC and ISO 6303" rule on test length: ISO 6303's part was then checked in the standard's public preview and
+    is in gap 6; ECCC's own wording was not read;
   - industry durations given without sources;
   - a cobalt limit of 0.05 wt % for in-core stainless steel, which the answer itself calls proprietary and unconfirmed
     (the 0.05 % used in gap 3 is ORNL's figure for nickel alloys, found separately);
@@ -977,6 +984,8 @@ The hand-off allowed two swaps if the data argued for them. Neither is made, and
     vane program and the AM-EPRI 2024 creep paper;
   - E3S Web Conf. 663 papers 01011 and 01012, and Siemens' 2018 release on the Philippsthal burner;
   - the HYFLEXPOWER releases;
-  - the Siemens framework paper on material data cost.
+  - the Siemens framework paper on material data cost;
+  - for creep extrapolation, ANL-AMMT-028's statement of ASME practice and ISO 6303:1981 (clause 4.5.4 and Table 2, in
+    the publisher's public preview).
 - **This wave's field files:** energy (PR 618), medical implants (PR 600), nuclear fission (PR 589), pinned to the
   commits `ANCHORS_NEXT.md` links, and DAL's equipment list in the Genesis proposal.

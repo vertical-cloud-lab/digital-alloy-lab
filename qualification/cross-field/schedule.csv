@@ -125,7 +125,7 @@ N1-debris-filter,N1-P04,process,G2,"Heat treatment of each build (solution and a
 N1-debris-filter,N1-M02,material,G3,"Room-temperature tensile of printed 718 (unirradiated baseline), XY and Z",105,125,210,242,315,360,False,False,False
 N1-debris-filter,N1-M03,material,G3,"Tensile at 300 C (572 F), the reactor-inlet range, XY and Z",105,130,210,248,315,365,False,False,False
 N1-debris-filter,N1-M04,material,G3,Autoclave corrosion in simulated PWR primary water: weight change and metallography,105,165,210,330,315,495,False,False,False
-N1-debris-filter,N1-M05,material,G3,"Irradiated tensile of printed 718: about 50 specimens irradiated in a research reactor, tested at RT and 300 C",105,470,210,842,315,1215,True,True,True
+N1-debris-filter,N1-M05,material,G3,"Irradiated tensile of printed 718: about 50 specimens, irradiated in a research reactor and unirradiated controls, tested at RT and 300 C",105,470,210,842,315,1215,True,True,True
 N1-debris-filter,N1-M06,material,G3,"Strut and mesh mechanics: strut tensile, mesh crush and lateral impact (a debris-impact surrogate)",105,125,210,242,315,360,False,False,False
 N1-debris-filter,N1-M07,material,G3,High-cycle fatigue of mesh struts (flow-induced vibration),105,135,210,270,315,405,False,False,False
 N1-debris-filter,N1-M08,material,G3,"Chemistry of printed material, including Co against the 0.05 wt % planning limit (1 per build)",105,115,210,228,315,340,False,False,False
