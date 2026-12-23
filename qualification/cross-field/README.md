@@ -936,6 +936,9 @@ The hand-off allowed two swaps if the data argued for them. Neither is made, and
     comes from a search engine's extract of the post, not from the page itself. No archived copy exists.
   - NSUF's own site is another; its terms here come from its 2026 slides on INL's data repository instead.
   - The KEPCO NF debris paper was read on KoreaScience, because ScienceDirect refused the runner.
+  - iso.org is another. ISO 6303's clause 4.5.4 and Table 2 (gap 6) were read in the public preview on
+    [iTeh Standards](https://standards.iteh.ai/catalog/standards/iso/e6ce6586-b23c-4795-887d-c21596b170b2/iso-6303-1981),
+    and the links point to ISO's page for the standard.
 - **Standards versions.** FDA guidances as posted on fda.gov in December 2026 and the eCFR of December 2026. The ASTM
   versions active on ASTM's store in December 2026: F2077-24, F2267-24, F1877-24, F382-24, F3001-14(2021),
   F3055-14a(2021) and F3456-22. Not read: the full texts of ASTM F2077, F3001, F3055 and F382 (paywalled). Their
