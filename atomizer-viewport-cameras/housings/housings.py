@@ -249,6 +249,7 @@ GLASS = (0.18, 0.30, 0.45)
 MAGNET_COL = (0.55, 0.56, 0.60)
 MACH = (0.33, 0.34, 0.37)
 STEEL = (0.78, 0.79, 0.81)
+RIBBON_COL = (0.93, 0.78, 0.38)       # a camera ribbon: amber, so it stands out from the boards
 
 
 def display_bezel(d: dict, border: float, face: float, screw_pts, unit_name: str):
@@ -280,8 +281,25 @@ F_ZPI = 22.0                        # Pi 5 board's underside
 F_PLATE = 4.0                       # base plate on the ring face
 F_SPIGOT = 18.0                     # spigot depth below the ring face; the dish is 6 deep, so 12 mm grip the hole
 F_SLEEVE = 1.2                      # TPU sleeve's wall; printed 0.2 mm a side bigger than the hole, so it grips
+F_SLEEVE_H = 14.0                   # the sleeve's length, centered on the spigot's 18 (Gage, 23 Dec): 2 mm of bare spigot
+#                                     at each end. Before, it ran from the spigot's end to 6.5 mm short of the plate.
+F_SLEEVE_CH = 0.8                   # 45 deg chamfer round both outer ends: a lead-in for the ring's hole, and the
+#                                     bottom one lets it print 2 mm above the bed with only a 0.4 mm ledge to overhang
 F_BORDER = 6.5                      # bezel border round the display pocket
 F_BOXZ = 45.0                       # top of the box = back of the display
+
+
+def front_sleeve() -> cq.Workplane:
+    """The TPU sleeve: a 12-sided tube 1.2 mm thick round the spigot, F_SLEEVE_H long and centered on its length, its
+    outer ends chamfered. Its outside is 0.2 mm a side bigger than the ring's hole, so it grips; its bore is the
+    spigot's size, and the two are on one axis (the same 12-gon, turned the same way)."""
+    hole = M["ring_hole"]
+    sp_af = hole + 0.4 - 2 * F_SLEEVE                                   # 63.0: the spigot's outside
+    zc = -F_SPIGOT / 2
+    z0, z1 = zc - F_SLEEVE_H / 2, zc + F_SLEEVE_H / 2
+    s = ngon(12, hole + 0.4, z0, z1)
+    s = s.faces("<Z").edges().chamfer(F_SLEEVE_CH).faces(">Z").edges().chamfer(F_SLEEVE_CH)
+    return s.cut(ngon(12, sp_af, z0 - 1, z1 + 1))
 
 
 def front_unit(cam: str = F_CAM) -> list[Piece]:
@@ -327,9 +345,10 @@ def front_unit(cam: str = F_CAM) -> list[Piece]:
     shell = shell.cut(box(-42, -20, -oh / 2 - 1, -oh / 2 + WALL + 1, F_ZPI - 2, F_ZPI + 9))
     for k in range(7):
         x = 8 + 6.5 * k
-        for y in (oh / 2, -oh / 2):
-            shell = shell.cut(box(x - 1.5, x + 1.5, y - WALL - 1, y + 1, F_ZPI + 3, F_ZPI + 16))
-    sleeve = ngon(12, hole + 0.4, -F_SPIGOT, -6.5).cut(ngon(12, sp_af, -F_SPIGOT - 1, 0))
+        for y in (oh / 2, -oh / 2):                                     # through each wall, inside to out
+            shell = shell.cut(box(x - 1.5, x + 1.5, y - math.copysign(WALL + 1, y), y + math.copysign(1, y),
+                                  F_ZPI + 3, F_ZPI + 16))
+    sleeve = front_sleeve()
     bezel, _ = display_bezel(d, F_BORDER, 2.5, bez_pts, "front")
     bezel = bezel.translate((0, 0, F_BOXZ))
     sfx = "" if cam == "hq" else "_cm3"
@@ -401,12 +420,22 @@ def front_context() -> list[Piece]:
 # mount), not through the board's face, and the HQ sits 6 mm higher. Turned through its whole range, nothing of the
 # HQ or its cradle then comes within 1 mm of the plate, so the plate's opening is just the spigot's 12-sided bore
 # (before, a 51 mm circle and a notch were cut into the plate and the spigot's top for the swinging mount and tab).
-# The cradle is one flat piece: a ring the board screws onto, an arm out to the 9 o'clock wall, and a 6 mm lever plate
-# against the wall's inside that holds two M3 inserts. An M3 screw through the wall into the lower one is the pivot;
-# an M3 thumbscrew through one arc slot in the wall into the upper one sets the tilt (slide it along the slot) and
-# locks it (tighten it). Raised ticks beside the slot read the tilt every 5 deg. No bearing: the cradle hangs from the
-# wall on those two screws (the U bearing and the slot drilled as 25 round holes are gone). The HQ is turned so its
-# tripod tab points to 12 o'clock (its picture is then upside down: rotate it 180 deg in software, which costs nothing).
+# An M3 screw through the 9 o'clock wall into the cradle's lever plate is the pivot; an M3 thumbscrew through one arc
+# slot in the wall into the lever sets the tilt (slide it along the slot) and locks it (tighten it). Raised ticks beside
+# the slot read the tilt every 5 deg. The HQ is turned so its tripod tab points to 12 o'clock (its picture is then
+# upside down: rotate it 180 deg in software, which costs nothing).
+#
+# The round cradle and its half-circle holder are back (Gage, 23 Dec, second review): the cradle is a ring the board
+# screws onto, a round tube (12 mm) on the tilt axis out to the 9 o'clock wall, and the 6 mm lever plate there; the tube
+# lies in an open-topped half-circle holder on the plate, so the cradle drops in from above and turns in it. The ring
+# is 2 mm thicker (9 mm) so the tube's underside is level with the ring's, and the cradle still prints flat with no
+# supports. The tilt axis, the lever, the arc slot and the range are as before.
+#
+# The Camera Module 3 Wide's ribbon (Gage, 23 Dec): its connector is on the back of the board, at the edge farther
+# from the lens, which faces 6 o'clock here. The ribbon leaves that edge flat, toward 6 o'clock, folds up along the
+# spigot's 6 o'clock wall, through the plate's opening and up into the box, and goes out past the Pi's 6 o'clock edge to
+# CAM/DISP 0 (f2_wide_ribbon(); drawn up to the Pi's edge, the part the HQ could reach). It is on the far side of the
+# spigot from the HQ, behind both lenses, and the tilt sweep checks it against the HQ and its cradle at every angle.
 #
 # Everything else is as the one-camera casing: the 12-sided spigot in its TPU sleeve, the plate on the ring's face,
 # nothing screwed into the ring and nothing down its sides. The Pi's four holes are centered on the casing, so all
@@ -423,8 +452,18 @@ CM3W_LENS = 11.4                    # Camera Module 3 Wide: lens front ahead of 
 F2_ZPI = 37.0                       # Pi 5 board's underside: above the HQ's tab and connector at full tilt
 F2_BOXZ = 59.0                      # top of the box = back of the display
 F2_SLOT_R = 22.0                    # the lock thumbscrew's radius from the tilt axis
-F2_RING = (7.0, 2.0)                # the cradle's ring (and arm): thickness, and its gap to the HQ board
+F2_RING = (9.0, 2.0)                # the cradle's ring: thickness, and its gap to the HQ board
+F2_TUBE_R = F2_PIV_Z - (F2_BOARD_Z - F2_RING[1] - F2_RING[0])    # 6: the round tube on the tilt axis; its underside
+#                                     is level with the ring's, so the cradle prints flat on both
+F2_TUBE_END = F2_HQ_X - 21.0        # the tube runs from the lever plate into the ring's 9 o'clock side, to x = -34
+F2_HOLDER = (-50.0, 5.0, 0.35, 3.0)  # the half-circle holder under the tube: x of its 9 o'clock face, its thickness
+#                                     along the tube, the clearance round the tube, and its arms' thickness
 F2_LEVER_T = 6.0                    # the lever plate's thickness, against the wall's inside (holds the inserts)
+FFC_T = 0.3                         # a camera ribbon's thickness (Raspberry Pi's Standard-Mini cable)
+F2_RIBBON = (16.0, 2.0, 2.0, 6.0, -50.0, 46.0)   # the Wide's ribbon: width (15-way, 1 mm pitch), its first fold's
+#                                     radius (up, against the spigot's 6 o'clock wall), the other folds', the height of
+#                                     its run across the plate (2 mm over it), the run up the box's 6 o'clock wall (2 mm
+#                                     off it), and how high it is drawn (past the Pi's board)
 F2_KNOB = (10.0, 4.0)               # the lock thumbscrew's knurled head: diameter, height
 F2_PI_DX = 0.0                      # the Pi's holes' center, x: on the casing's axis
 
@@ -478,11 +517,11 @@ def f2_arc_slot(r: float, a0: float, a1: float, w: float, x0: float, x1: float) 
 
 
 def f2_cradle() -> cq.Workplane:
-    """The HQ's tilting cradle at 0 deg (PETG), one flat piece: a ring round the lens mount with the four bosses the
-    board screws onto from behind (M2.5 self-tapping), a gap for the tripod tab (12 o'clock), an arm out to the
-    9 o'clock wall, and the lever plate there, with heat-set inserts for the pivot screw (on the axis) and the lock
-    thumbscrew (F2_SLOT_R above it). Ring, arm and lever all stand on one plane, F2_RING[0] - 3 mm under the axis: it
-    prints on that, with no supports."""
+    """The HQ's tilting cradle at 0 deg (PETG): a ring round the lens mount with the four bosses the board screws onto
+    from behind (M2.5 self-tapping), a gap for the tripod tab (12 o'clock), a round tube on the tilt axis out to the
+    9 o'clock wall (it turns in the box's half-circle holder), and the lever plate there, with heat-set inserts for the
+    pivot screw (on the axis) and the lock thumbscrew (F2_SLOT_R above it). The ring's underside, the tube's and the
+    lever's foot are on one plane, F2_TUBE_R under the axis: it prints on that, with no supports."""
     zp, xh, zb = F2_PIV_Z, F2_HQ_X, F2_BOARD_Z
     t, gap = F2_RING
     z1 = zb - gap                                                        # the ring's top, under the board
@@ -492,8 +531,16 @@ def f2_cradle() -> cq.Workplane:
     ring = cyl(44.0, z0, z1, xh, 0)
     for x, y in HQ_HOLES:
         ring = ring.union(cyl(6.0, z0, zb, xh + x, y))
-    arm = box(xl1 - 0.5, xh - 17.0, -6.0, 6.0, z0, z1)
-    ring = ring.union(arm)
+    tube = (cq.Workplane("YZ", origin=(xl1 - 0.5, 0, 0)).moveTo(0, zp).circle(F2_TUBE_R)
+            .extrude(F2_TUBE_END - (xl1 - 0.5)))
+    # a 45 deg chamfer round the ring's and the bosses' outer bottom edge (20 mm out at the bed, 1:1): it keeps them
+    # clear of the plate's edge at full tilt, 2 mm lower than a 7 mm ring, and prints with no supports. The tube and
+    # its joint into the ring are left round.
+    cone = cq.Solid.makeCone(19.0, 26.0, 7.0, cq.Vector(xh, 0, z0 - 1.0), cq.Vector(0, 0, 1))
+    cutter = cyl(80.0, z0 - 1.0, z0 + 6.0, xh, 0).val().cut(cone)
+    cutter = cutter.cut(box(-120, xh - 15.0, -F2_TUBE_R - 1.0, F2_TUBE_R + 1.0, z0 - 2, z0 + 8).val())
+    ring = ring.cut(cutter)
+    ring = ring.union(tube)
     ring = ring.cut(cyl(HQ_M12_MOUNT[0] + 2 * 0.8, z0 - 1, zb + 1, xh, 0))                    # 0.8 round the mount
     ring = ring.cut(box(xh - HQ_TAB[0] / 2 - 0.8, xh + HQ_TAB[0] / 2 + 0.8, 14.0, 40.0, z0 - 1, zb + 1))   # tab
     ring = holes(ring, [(xh + x, y) for x, y in HQ_HOLES], 2.2, z0 - 1, zb + 1)                    # M2.5 pilots
@@ -507,6 +554,54 @@ def f2_cradle() -> cq.Workplane:
     for z in (zp, zp + F2_SLOT_R):                                                  # M3 x 5.7 inserts, from the wall
         c = c.cut(cq.Workplane("YZ", origin=(xl0 - 0.5, 0, 0)).moveTo(0, z).circle(INSERT_M3 / 2).extrude(6.5))
     return c
+
+
+def f2_holder() -> cq.Workplane:
+    """The half-circle holder on the plate (part of the box): an open-topped U under the cradle's tube, F2_HOLDER[2]
+    clear of it, its arms rising 1 mm past the axis so the tube can't slip out sideways. The cradle drops in from
+    above, and the tube turns in it as the HQ tilts."""
+    x0, w, c, arm = F2_HOLDER
+    zp, r = F2_PIV_Z, F2_TUBE_R + F2_HOLDER[2]
+    u = box(x0, x0 + w, -(r + arm), r + arm, F_PLATE - 0.5, zp + 1.0)
+    u = u.edges("|X and >Z").fillet(1.2)
+    u = u.cut(cq.Workplane("YZ", origin=(x0 - 1, 0, 0)).moveTo(0, zp).circle(r).extrude(w + 2))
+    return u.cut(box(x0 - 1, x0 + w + 1, -r, r, zp, zp + 5))
+
+
+def f2_wide_ribbon() -> cq.Workplane:
+    """The Camera Module 3 Wide's ribbon (Raspberry Pi's Standard-Mini cable), as it lies: out of the connector on the
+    board's back at its 6 o'clock edge, flat toward 6 o'clock; folded up just short of the spigot's 6 o'clock wall
+    (as close as its 5 o'clock flat lets the ribbon's 3 o'clock edge come); up that wall to the plate; folded out over
+    the plate's edge and across the plate to the box's 6 o'clock wall; and up that wall to the Pi's height. From there
+    it goes over the Pi's 6 o'clock edge and into CAM/DISP 0 from above (a 45 deg fold turns it to the socket), which
+    is not drawn: the HQ never reaches that high, and it is the Pi's own business. Straight up the middle of the box
+    instead, it would pass within 1.7 mm of the HQ's board at +17.5 deg."""
+    w, r1, r2, ze, yw, zt = F2_RIBBON
+    t = FFC_T
+    x0, x1 = F2_W_X - w / 2, F2_W_X + w / 2
+    zc = F2_W_LENS + CM3W_LENS + 1.0 + 1.25                 # the connector's middle, on the board's back (2.5 tall)
+    y_conn = -14.54 - 0.06                                  # the board's 6 o'clock edge, where the ribbon leaves it
+    # the fold's line: the vertical run's outer face 0.55 mm inside the 5 o'clock flat at the ribbon's 3 o'clock edge
+    hole_af = M["ring_hole"] + 0.4 - 2 * F_SLEEVE - 2 * WALL             # the spigot's bore, 58.2 across flats
+    y_wall = -(hole_af / 2 - 0.5 * x1) / math.cos(math.radians(30))     # the 5 o'clock flat, at x = x1
+    yv = y_wall + 0.55 + t / 2                                           # the run up the spigot's wall
+    yb = yv + r1                                                         # where the first fold starts
+
+    def arc(cy, cz, r, a0, a1):
+        """A bend of the strip about an x-axis line at (cy, cz), radius r (center line), from angle a0 to a1 (deg, in
+        the y-z plane, 0 = +y)."""
+        ro, ri, am = r + t / 2, r - t / 2, math.radians((a0 + a1) / 2)
+        a0, a1 = math.radians(a0), math.radians(a1)
+        p = lambda rr, a: (cy + rr * math.cos(a), cz + rr * math.sin(a))      # noqa: E731
+        return (cq.Workplane("YZ", origin=(x0, 0, 0)).moveTo(*p(ro, a0)).threePointArc(p(ro, am), p(ro, a1))
+                .lineTo(*p(ri, a1)).threePointArc(p(ri, am), p(ri, a0)).close().extrude(x1 - x0))
+    s = box(x0, x1, yb, y_conn, zc - t / 2, zc + t / 2)                            # out of the connector
+    s = s.union(arc(yb, zc + r1, r1, -90.0, -180.0))                              # folded up
+    s = s.union(box(x0, x1, yv - t / 2, yv + t / 2, zc + r1, ze - r2))            # up the spigot's 6 o'clock wall
+    s = s.union(arc(yv - r2, ze - r2, r2, 0.0, 90.0))                             # out over the plate's edge
+    s = s.union(box(x0, x1, yw + r2, yv - r2, ze - t / 2, ze + t / 2))            # across the plate
+    s = s.union(arc(yw + r2, ze + r2, r2, -90.0, -180.0))                         # up the box's 6 o'clock wall
+    return s.union(box(x0, x1, yw - t / 2, yw + t / 2, ze + r2, zt))
 
 
 def f2_hq_camera() -> cq.Shape:
@@ -526,8 +621,9 @@ def f2_screws() -> tuple[cq.Shape, cq.Shape]:
 
 
 def f2_box() -> cq.Workplane:
-    """The two-camera casing's bottom (PETG): plate, spigot, walls, the Camera Module 3 Wide's holder, the pivot hole,
-    arc slot and scale on the 9 o'clock wall, and the Pi and bezel bosses. The plate's opening is the spigot's bore."""
+    """The two-camera casing's bottom (PETG): plate, spigot, walls, the Camera Module 3 Wide's holder, the half-circle
+    holder for the HQ cradle's tube, the pivot hole, arc slot and scale on the 9 o'clock wall, and the Pi and bezel
+    bosses. The plate's opening is the spigot's bore."""
     d = ELECROW5
     ow, oh = d["w"] + 2 * FIT + 2 * F_BORDER, d["h"] + 2 * FIT + 2 * F_BORDER
     bez_pts = [(sx * 40.0, sy * (oh / 2 - F_BORDER / 2 - 0.6)) for sx in (-1, 1) for sy in (-1, 1)]
@@ -545,7 +641,11 @@ def f2_box() -> cq.Workplane:
     for x, y in CM3_HOLES:
         bridge = bridge.union(cyl(4.6, zw, zw + 3.5, F2_W_X + x, y))
     bridge = holes(bridge, [(F2_W_X + x, y) for x, y in CM3_HOLES], PILOT_M2, zw - 1, zw + 3.5)
+    # trimmed to the spigot's outside: its 2 o'clock corner used to poke 0.75 mm out through the wall's corner there
+    # (into the TPU sleeve, now that the sleeve is centered and reaches up to 2 mm under the ring's face)
+    bridge = bridge.intersect(ngon(12, sp_af, zw - 2, zw + 6))
     shell = shell.union(bridge)
+    shell = shell.union(f2_holder())                                    # the half-circle holder under the cradle's tube
     # 9 o'clock wall: the pivot screw's hole, the lock thumbscrew's arc slot (1 deg past each end of the range), and
     # raised ticks every 5 deg (long every 10), outside the thumbscrew's head, which is the pointer
     x0, x1 = xw - WALL - 1.0, xw + 1.0
@@ -572,8 +672,9 @@ def f2_box() -> cq.Workplane:
     # vents in the 12 and 6 o'clock walls, beside the Active Cooler, clear of the USB-C opening and the bezel bosses
     for k in range(7):
         x = -6 + 6.5 * k
-        for y in (oh / 2, -oh / 2):
-            shell = shell.cut(box(x - 1.5, x + 1.5, y - WALL - 1, y + 1, F2_ZPI + 3, F2_ZPI + 16))
+        for y in (oh / 2, -oh / 2):                                     # through each wall, inside to out
+            shell = shell.cut(box(x - 1.5, x + 1.5, y - math.copysign(WALL + 1, y), y + math.copysign(1, y),
+                                  F2_ZPI + 3, F2_ZPI + 16))
     return shell
 
 
@@ -581,13 +682,11 @@ def front_unit_dual(tilt: float = F2_TILT) -> list[Piece]:
     d = ELECROW5
     ow, oh = d["w"] + 2 * FIT + 2 * F_BORDER, d["h"] + 2 * FIT + 2 * F_BORDER
     bez_pts = [(sx * 40.0, sy * (oh / 2 - F_BORDER / 2 - 0.6)) for sx in (-1, 1) for sy in (-1, 1)]
-    hole = M["ring_hole"]
-    sp_af = hole + 0.4 - 2 * F_SLEEVE
-    sleeve = ngon(12, hole + 0.4, -F_SPIGOT, -6.5).cut(ngon(12, sp_af, -F_SPIGOT - 1, 0))
+    sleeve = front_sleeve()
     bezel, _ = display_bezel(d, F_BORDER, 2.5, bez_pts, "front")
     bezel = bezel.translate((0, 0, F2_BOXZ))
     cradle = f2_cradle().val()
-    cr_print = moved(cradle, bed_matrix([cradle]))      # prints as drawn: ring, arm and lever on one plane, no supports
+    cr_print = moved(cradle, bed_matrix([cradle]))      # prints as drawn: ring, tube and lever on one plane, no supports
     pivot, knob = f2_screws()
     return [
         Piece("front_box", "front", f2_box().val(), "print", PRINT_COL["front"],
@@ -598,8 +697,8 @@ def front_unit_dual(tilt: float = F2_TILT) -> list[Piece]:
               "TPU sleeve on the spigot: grips the ring's hole (0.2 mm a side); its own body in the bottom's print "
               "file, or print it alone, upright", "box", "TPU 95A"),
         Piece("front_hq_cradle", "front", f2_tilt(cradle, tilt), "print", (0.30, 0.31, 0.36),
-              "the HQ Camera's tilting cradle: print as drawn, the ring, arm and lever's foot on the bed, the lever "
-              "standing up; no supports", "tilt", "PETG, black",
+              "the HQ Camera's tilting cradle: print as drawn, the ring, the tube's underside and the lever's foot "
+              "on the bed, the lever standing up; no supports", "tilt", "PETG, black",
               print_shape=cr_print),
         Piece("front_bezel", "front", bezel.val(), "print", PRINT_COL["front"],
               "the casing's top: holds the 5 in display; print face down", "bezel", "PETG, black", print_flip=True),
@@ -613,6 +712,9 @@ def front_unit_dual(tilt: float = F2_TILT) -> list[Piece]:
               "tighten", "tilt"),
         Piece("cm3_wide", "front", place_local(cm3(True), (F2_W_X, 0, F2_W_LENS + CM3W_LENS)), "bought", PCB,
               "Camera Module 3 Wide, square to the glass", "cameras"),
+        Piece("cm3_wide_ribbon", "front", f2_wide_ribbon().val(), "bought", RIBBON_COL,
+              "the Wide's ribbon (Standard-Mini cable, 200 mm): out of the board's 6 o'clock edge, up the spigot's "
+              "6 o'clock wall, across the plate and up the box's 6 o'clock wall; drawn to the Pi's height", "cameras"),
         Piece("pi5", "front", pi5_front(F2_ZPI, F2_PI_DX), "bought", PCB,
               "Pi 5 + Active Cooler, to Raspberry Pi's drawings", "pi"),
         Piece("display_5in_hdmi", "front", place_local(display(**d), (0, 0, F2_BOXZ + d["t"])), "bought", BLACK,
@@ -639,19 +741,24 @@ F2_MOVING = ("front_hq_cradle", "hq_camera_m12", "front_thumbscrew")
 def tilt_sweep(angles=None) -> dict:
     """The HQ, its cradle and the thumbscrew turned through the whole tilt range in 2.5 deg steps, against every other
     piece of the front unit and the measured port: at each angle any overlap, the smallest gap (mm) and what it is
-    to, and the gap to the box's plate and spigot alone (the floor). The lever plate runs 0.4 mm off the 9 o'clock
-    wall, and the screws sit in their hole and slot, by design: the wall is left out of the gap (not of the overlap
-    check), and the screws out of the gap."""
+    to, the gap to the box's plate and spigot alone (the floor), to the Wide's ribbon, and the cradle's tube to its
+    half-circle holder. The lever plate runs 0.4 mm off the 9 o'clock wall, the tube in its holder, and the screws sit
+    in their hole and slot, by design: the wall and the holder are left out of the gap (not of the overlap check), and
+    the screws out of the gap."""
     angles = angles if angles is not None else np.arange(F2_TILT_RANGE[0], F2_TILT_RANGE[1] + 0.01, 2.5)
     P = front_unit_dual(0.0)
     fixed = [p for p in P + front_context() if p.name not in F2_MOVING and p.name != "display_5in_hdmi"]
     moving0 = [(p.name, p.shape) for p in P if p.name in F2_MOVING]
     xw = f2_wall_x()
-    wall = box(xw - 10, xw + 0.01, -60, 60, -30, 80).val()
+    x0, w = F2_HOLDER[0], F2_HOLDER[1]
+    holder = box(x0 - 0.01, x0 + w + 0.01, -20, 20, F_PLATE - 1, F2_PIV_Z + 2).val()
+    away = box(xw - 10, xw + 0.01, -60, 60, -30, 80).val().fuse(holder)
     floor = box(-80, 80, -80, 80, -30, F_PLATE + 0.01).val()
+    ribbon = [p.shape for p in P if p.name == "cm3_wide_ribbon"][0]
+    box_shape = [p.shape for p in P if p.name == "front_box"][0]
     out = {}
     for a in angles:
-        worst, fl = (1e9, "", ""), 1e9
+        worst, fl, rb = (1e9, "", ""), 1e9, (1e9, "")
         overl = []
         for mn, ms in moving0:
             s = f2_tilt(ms, float(a))
@@ -661,13 +768,20 @@ def tilt_sweep(angles=None) -> dict:
                     overl.append(dict(a=mn, b=p.name, overlap_mm3=round(v, 2)))
                 if mn == "front_thumbscrew" or p.name == "front_pivot_screw":
                     continue
-                other = p.shape.cut(wall) if p.name == "front_box" else p.shape
+                other = p.shape.cut(away) if p.name == "front_box" else p.shape
                 g = s.distance(other)
                 if g < worst[0]:
                     worst = (g, mn, p.name)
                 if p.name == "front_box":
                     fl = min(fl, s.distance(p.shape.intersect(floor)))
+            if mn != "front_thumbscrew":
+                g = s.distance(ribbon)
+                if g < rb[0]:
+                    rb = (g, mn)
+        tube = f2_tilt([p.shape for p in P if p.name == "front_hq_cradle"][0], float(a))
         out[f"{a:+.1f}"] = dict(gap_mm=round(worst[0], 2), moving=worst[1], to=worst[2], floor_gap_mm=round(fl, 2),
+                                ribbon_gap_mm=round(rb[0], 2), ribbon_nearest=rb[1],
+                                holder_gap_mm=round(tube.distance(box_shape.intersect(holder)), 2),
                                 overlaps=overl)
     return out
 
