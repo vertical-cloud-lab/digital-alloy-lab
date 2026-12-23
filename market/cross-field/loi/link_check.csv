@@ -54,7 +54,7 @@ https://github.com/vertical-cloud-lab/digital-alloy-lab/tree/d9554d51e434476717d
 https://github.com/vertical-cloud-lab/digital-alloy-lab/tree/d9554d51e434476717db1ccb7ba882fe309c0552/reference-parts/medical-implants/spinepoint-flex-z-cervical/,loi_targets.yaml,ok,runner,206,2026-12-23
 https://github.com/vertical-cloud-lab/digital-alloy-lab/tree/d9554d51e434476717db1ccb7ba882fe309c0552/reference-parts/medical-implants/vy-spine-osteovy-titanium-ibf/,loi_targets.yaml,ok,runner,206,2026-12-23
 https://glc.ans.org/nureth-16/data/papers/Keynotelecturesmithrev.pdf,loi_targets.yaml,ok,runner,206,2026-12-23
-https://hdl.handle.net/11124/180229,loi_targets.yaml,ok,runner,200,2026-12-23
+https://hdl.handle.net/11124/180229,loi_targets.yaml,ok,"runner (200 when first checked); the final re-check at 05:00 UTC got 403 from the runner, the lab network and the fetch tool",200,2026-12-23
 https://hig.com/?p=17838,loi_targets.yaml,ok,runner,200,2026-12-23
 https://highridgemedical.com/spine-products/trelloss-c-sa-porous-ti-interbody-system/,loi_targets.yaml,ok,runner,200,2026-12-23
 https://hydrogen-central.com/hydrogenpro-220-mw-project-nearing-completion-will-secure-renewable-power-supply-to-california/,loi_targets.yaml,ok,runner,206,2026-12-23

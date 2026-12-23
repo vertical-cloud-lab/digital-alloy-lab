@@ -270,6 +270,8 @@ and coverage notes. [`link_check.csv`](link_check.csv) has the result for each.
 - **How each link was read:** most loaded from the runner. Pages that refused the runner were retried through the
   lab's network (BYU, through the CubXL Pi), then in a browser, then with a fetch tool. DOIs were checked against
   their DOI metadata.
+- **Final re-check (05:00 UTC):** every link answered as recorded, except the Mines thesis record, which loaded
+  earlier the same day and now refuses automated requests.
 - **Still unchecked:** 2 pages refused every automated request: NSUF's MITR page and a DOE Idaho environmental review.
   Each sits beside a readable source for the same claim, and a person can open them in a browser. APS's 2019 letter
   in NRC's ADAMS was read from the fetch tool's download. Nexus Spine's October 2022 release, which also refused,
