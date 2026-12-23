@@ -19,8 +19,8 @@ Dear [Dr./Mr./Ms. last name],
 
 [Organization] [designs / buys / irradiates / tests] [the part family] for [reactor, fleet or program]. We have read
 the summary of "[proposal title]", in which your team will print and qualify [the part] on a desktop laser
-powder-bed fusion machine (FT-1), with new alloys from small powder lots, in-situ monitoring and a digital twin of
-each build.
+powder-bed fusion machine (FT-1) and on partners' machines, with new alloys from small powder lots, in-situ
+monitoring and a digital twin of each build.
 
 <!-- PART:N2-irradiation-capsule -->
 *For `N2-irradiation-capsule`, irradiation-test capsules:*
@@ -41,8 +41,9 @@ with low-risk specimens. An irradiation in ATR or HFIR would be proposed through
 *For `N1-debris-filter`, debris-filtering bottom nozzles:*
 
 **The part.** Our interest is printed debris-filter strips and bottom-nozzle plates for light-water-reactor fuel
-(316L, Alloy 718 or low-cobalt 718), like Westinghouse's public AMBN. As a first article we would review a full-size
-8 x 3-cell filter strip and strut coupons from 0.3 to 1.0 mm, printed on FT-1.
+(316L, Alloy 718 or low-cobalt 718), like Westinghouse's public AMBN. As first articles we would review a full-size
+8 x 3-cell filter strip and strut coupons from 0.3 to 1.0 mm, printed in 316L on FT-1, then 718 strut coupons from a
+partner's open-parameter machine.
 
 **Why it matters to us.** [In the signer's words: debris-related fuel failures, cobalt limits, or a finer filter at
 the same pressure drop.]
@@ -102,4 +103,8 @@ Sincerely,
   intent to collaborate ([PAPPG](https://www.nsf.gov/policies/pappg/24-1/ch-2-proposal-preparation)); for a DOE call
   that takes only two-sentence letters of collaboration (as the lab's Genesis Mission application did, Appendix 7 of
   `genesis-mission-proposal/flaime-genesis-proposal.tex`), cut the letter to its "What we would provide" sentence.
+- **FT-1 prints AlSi10Mg and 316L today.** Capsule parts in 316L, and in 316H from the lab's atomizer, print on it;
+  FT-1 is 11-15 mm tall, so the 64 mm capsule prints whole only lying down. The 718 filter coupons come from a
+  partner's open-parameter machine (the University of Utah's Aconity MIDI). Keep the signer's edits from moving
+  them onto FT-1.
 - **Keep it true, and keep private material out of this public repo** (see CLAUDE.md).

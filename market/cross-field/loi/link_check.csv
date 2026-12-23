@@ -50,6 +50,7 @@ https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/630,README.md,ok,ru
 https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/641,README.md,ok,runner,206,2026-12-23
 https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/642,README.md,ok,runner,206,2026-12-23
 https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/643,README.md,ok,runner,206,2026-12-23
+https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/645,README.md,ok,runner,206,2026-12-23
 https://github.com/vertical-cloud-lab/digital-alloy-lab/tree/74b8cb1f3d0e4de1631658f0802a3a323307c8c7/reference-parts/energy/psm-gtop7-abd900-am-row1-vane,loi_targets.yaml,ok,runner,206,2026-12-23
 https://github.com/vertical-cloud-lab/digital-alloy-lab/tree/74b8cb1f3d0e4de1631658f0802a3a323307c8c7/reference-parts/energy/siemens-sgt-800-am-vane-1,loi_targets.yaml,ok,runner,206,2026-12-23
 https://github.com/vertical-cloud-lab/digital-alloy-lab/tree/d9554d51e434476717db1ccb7ba882fe309c0552/reference-parts/medical-implants/4web-anterior-spine-truss-system-asts/,loi_targets.yaml,ok,runner,206,2026-12-23
@@ -83,7 +84,7 @@ https://nrds.inl.gov/dataset/ae5f9832-9b89-4809-892c-39e0ba2f30a5/resource/1cbda
 https://nrds.inl.gov/dataset/d8790f41-cbdd-438a-89f1-5c2158bdfd45/resource/846661fa-0806-4917-8366-c27b809b78e2/download/nsuf-user-access-opportunities-foundations-of-irradiations-2026.pdf,README.md loi_targets.yaml template_nuclear.md,ok,runner,206,2026-12-23
 https://nrl.mit.edu/facilities/in-core,loi_targets.yaml,ok,runner,200,2026-12-23
 https://nsuf.inl.gov/Home/FacilityLayer/668,loi_targets.yaml,refused automated requests,"runner, lab network and browser all refused (403); open by hand",403,2026-12-23
-https://open.fda.gov/apis/device/registrationlisting/,coverage.md,ok,runner,206,2026-12-23
+https://open.fda.gov/apis/device/registrationlisting/,README.md coverage.md,ok,runner,206,2026-12-23
 https://ornl.gov/organization-news/ornl-3d-prints-key-component-kairos-powers-new-molten-salt-reactor,loi_targets.yaml,ok,fetch tool (title and date read),403,2026-12-23
 https://patents.google.com/patent/US12106864B2/en,loi_targets.yaml,ok,"lab network (BYU, through the CubXL Pi); the runner got 503. Read the assignee (Global Nuclear Fuel Americas), the grant date and the sentence on additive manufacturing",503,2026-12-23
 https://patents.google.com/patent/US12279967B2/en,loi_targets.yaml,ok,runner,200,2026-12-23

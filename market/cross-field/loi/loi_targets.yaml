@@ -5,16 +5,20 @@
 # Public repo: no e-mail addresses, phone numbers or street addresses; names only for people who spoke in
 # public on the part or its family (with the link), never at national labs or the lab's partner companies.
 
+# FT-1 prints AlSi10Mg and 316L only (the issue 569 synthesis, check C6, PR 645). For every part but N2, ft1_piece
+# and the letter's first articles follow thread 3 (PR 642): FT-1 prints the geometry in 316L, a partner's machine the
+# alloy. The builder fails on letter text for those parts that names FT-1 without saying 316L.
 parts:
   E1-h2-burner:
     name: Stuttgart micro-injector porous pilot burner (IN718), standing in for hydrogen-ready premix burner tips
     catalog_folder: reference-parts/energy/stuttgart-am-micro-injector-porous-pilot (PR 618)
-    ft1_piece: whole part at full size
+    ft1_piece: whole part at full size in 316L, as a geometry check; the IN718 tips on a partner's machine
     letter_part: >-
       Printed nickel-alloy burner tips and premixer inserts for gas-turbine combustors that burn hydrogen blends,
       with the University of Stuttgart's printed IN718 micro-injector pilot burner (0.8 mm tubes with 0.4 mm bores
-      and 250 um holes, 342 holes in all) as the public reference; first article the whole micro-injector, printed
-      at full size on FT-1.
+      and 250 um holes, 342 holes in all) as the public reference; first articles a 316L geometry check of the
+      whole micro-injector on FT-1, and IN718 tips from a partner's open-parameter machine (the University of
+      Utah's Aconity MIDI).
     qualification_route: >-
       The turbine maker's material and process specifications under its own design authority (no FAA or NRC rule
       applies); ASTM F3055 for printed IN718, or the maker's own specification for Hastelloy X or IN625;
@@ -28,11 +32,13 @@ parts:
   I1-interbody-cage:
     name: Stryker Tritanium PL posterior lumbar cage (Ti-6Al-4V), standing in for porous titanium interbody cages
     catalog_folder: reference-parts/medical-implants/stryker-tritanium-pl-cage (PR 600)
-    ft1_piece: whole cage at full size, plus its lattice coupon
+    # The cage struts (0.16-0.37 mm) are below FT-1's estimated 0.4 mm limit (thread 3, I1-M06).
+    ft1_piece: 316L geometry checks only; the titanium lattice coupons and cages on a finer-spot partner machine
     letter_part: >-
       Printed porous Ti-6Al-4V ELI interbody fusion cages (lumbar and cervical), with Stryker's Tritanium PL cage
-      (28 x 9 x 9.9 mm) as the public reference; first articles the whole cage and its lattice coupon printed on
-      FT-1, with strut size and porosity measured against the design.
+      (28 x 9 x 9.9 mm) as the public reference; first articles lattice coupons and cages from a finer-spot
+      partner machine, with strut size and porosity measured against the design, and FT-1 for 316L geometry
+      checks.
     qualification_route: >-
       FDA 510(k) as an intervertebral body fusion device (21 CFR 888.3080) under FDA's 2017 guidance on additively
       manufactured devices, argued from a worst-case device and build orientation; ASTM F3001 (Ti-6Al-4V ELI by
@@ -45,13 +51,16 @@ parts:
   E2-cooled-vane:
     name: Siemens Energy SGT-800 vane 1 (printed nickel superalloy), standing in for cooled first-stage vanes
     catalog_folder: reference-parts/energy/siemens-sgt-800-am-vane-1 (PR 618; geometry grade D)
-    ft1_piece: full-size slice of the in-wall cooling; crack-susceptibility coupons
+    # Thread 2's rebuilt 501F-class row-1 vane (247 mm chord, 166 mm span) is too big for FT-1 even as a full-size
+    # slice; its print suggestion is a trailing-edge coupon, the aft 100 mm of the section and 11 mm of span
+    # (synthesis checks C2 and C6, PR 645).
+    ft1_piece: full-size trailing-edge coupon with the in-wall cooling channels, in 316L as a geometry check
     letter_part: >-
       Crack-free, printable gamma-prime nickel superalloys for cooled first-stage vanes and nozzle sectors, with
       Siemens Energy's printed SGT-800 vane 1 (more than 20 % less cooling air, 56 C cooler) and PSM's printed
-      501F row-1 vane (in service at Xcel's and Vistra's plants) as public references; first articles
-      crack-susceptibility coupons, creep specimens and a full-size slice of the in-wall cooling (0.6-1 mm
-      channels) printed on FT-1.
+      501F row-1 vane (in service at Xcel's and Vistra's plants) as public references; first articles a
+      trailing-edge coupon with the in-wall cooling channels, in 316L on FT-1 as a geometry check, and superalloy
+      crack coupons and creep specimens on a partner machine.
     qualification_route: >-
       The turbine maker's or upgrader's material specification and design authority; crack-free coupons (CT and
       metallography), HIP and heat treatment, tensile, low-cycle fatigue and creep-rupture tests (ASTM E139) that
@@ -59,7 +68,7 @@ parts:
       25,000 h in service) (full test list: thread 3's test_matrix.csv, DAL issue 638).
     they_provide: >-
       Alloy targets (gamma-prime fraction, creep life at temperature), creep-rupture testing or funding for it, a
-      releasable vane-slice geometry, and cost share.
+      releasable vane or trailing-edge geometry, and cost share.
   N2-irradiation-capsule:
     name: ORNL LPBF 316H HFIR rabbit capsule, standing in for irradiation-test capsules
     catalog_folder: reference-parts/nuclear-fission/ornl-lpbf-316h-hfir-rabbit-irradiation-capsule (PR 589)
@@ -81,12 +90,13 @@ parts:
   I3-patient-specific:
     name: KLS Martin IPS mandible reconstruction plate (titanium), standing in for patient-specific implants
     catalog_folder: reference-parts/medical-implants/kls-martin-ips-implants-mandibular-reconstruction (PR 600)
-    ft1_piece: whole plate at full size (T3 plate)
+    ft1_piece: whole plate at full size (T3 plate) in 316L as a geometry check; Ti-6Al-4V on a partner's machine
     letter_part: >-
       Patient-specific printed titanium implants (CMF plates and meshes first, then talus and other bone
       replacements), with KLS Martin's IPS mandible reconstruction plate (89.6 x 29.9 x 2.5 mm, cleared under
-      K163579) as the public reference; first articles whole plates and meshes printed on FT-1, each checked
-      against a stated design envelope.
+      K163579) as the public reference; first articles whole Ti-6Al-4V plates and meshes from partners' machines
+      (the University of Utah's Aconity MIDI, then a contract manufacturer's ISO 13485 line), each checked against a
+      stated design envelope, and FT-1 for 316L geometry checks.
     qualification_route: >-
       FDA 510(k) for patient-matched devices within a cleared design envelope (for example K163579, K173039 and
       K253116), or a humanitarian device exemption for small populations (H200001, H230003); FDA's 2017 guidance on
@@ -99,12 +109,13 @@ parts:
   N1-debris-filter:
     name: Westinghouse additively manufactured bottom nozzle (AMBN, Alloy 718), standing in for debris filters
     catalog_folder: reference-parts/nuclear-fission/westinghouse-am-bottom-nozzle-ambn-farley (PR 589; grade C)
-    ft1_piece: full-size 8 x 3-cell filter strip
+    ft1_piece: full-size 8 x 3-cell filter strip and strut coupons in 316L; the 718 coupons on a partner's machine
     letter_part: >-
       Printed debris-filter strips and bottom-nozzle plates for light-water-reactor fuel (316L, Alloy 718 and
       low-cobalt 718), with Westinghouse's AMBN (Alloy 718; debris resistance up from 65 % to 96 % in its
       small-debris tests, at the same pressure drop) as the public reference; first articles a full-size 8 x 3-cell
-      filter strip and strut coupons from 0.3 to 1.0 mm, printed on FT-1.
+      filter strip and strut coupons from 0.3 to 1.0 mm in 316L on FT-1, then 718 strut and mesh coupons from a
+      partner's open-parameter machine (the University of Utah's Aconity MIDI).
     qualification_route: >-
       The fuel vendor's design and material specifications under 10 CFR 50 Appendix B; a 10 CFR 50.59 evaluation
       with lead use assemblies for several cycles and post-irradiation examination (the AMBN's first lead use
@@ -695,8 +706,8 @@ targets:
       entry, so the design and printing may be done abroad.
     role_to_approach: Head of R&D or product development for spine hardware
     email_hook: >-
-      Your Fortilink TiPlus cages are laser-melted titanium mesh, the lattice scale our printer and monitoring are
-      built to study.
+      Your Fortilink TiPlus cages are laser-melted titanium mesh, the lattice scale our lattice-coupon studies
+      measure.
     gain: >-
       A US source of lattice process data, and possibly a second, regional printing route, for its laser-melted
       cages.
@@ -1042,11 +1053,12 @@ targets:
       - https://api.fda.gov/device/registrationlisting.json?search=registration.name:%22ADDIVATION%22&limit=10
       - https://www.accessdata.fda.gov/cdrh_docs/pdf18/K183011.pdf
     notes: >-
-      Thread 1's state lookup missed it because the 2019 clearance gives the applicant's city as Monmouth Beach, New
-      Jersey; FDA's registration data now place it in Reno. Its device records in FDA's GUDID database date from 2020.
-      Check that the line is still sold before writing. The 2019 clearance came from the same New Jersey town as
-      Additive Orthopaedics' 2019 plate clearance (K183011) and cites Additive Orthopaedics' bone wedge (K153207) as a
-      reference predicate; Paragon 28 now lists Additive Orthopaedics' devices, so its contact may know the company.
+      Thread 1's state lookup counts clearance addresses, so it files the company under New Jersey: the 2019
+      clearance gives the applicant's city as Monmouth Beach. FDA's registration data now place it in Reno. Its
+      device records in FDA's GUDID database date from 2020. Check that the line is still sold before writing. The
+      2019 clearance came from the same New Jersey town as Additive Orthopaedics' 2019 plate clearance (K183011) and
+      cites Additive Orthopaedics' bone wedge (K153207) as a reference predicate; Paragon 28 now lists Additive
+      Orthopaedics' devices, so its contact may know the company.
 
   - part_id: I1-interbody-cage
     target: Foundation Surgical Group
@@ -1082,11 +1094,12 @@ targets:
       - https://github.com/vertical-cloud-lab/digital-alloy-lab/tree/d9554d51e434476717db1ccb7ba882fe309c0552/reference-parts/medical-implants/foundation-surgical-interwedge-vertiwedge/
       - https://api.fda.gov/device/registrationlisting.json?search=proprietary_name:(%22Interwedge%22+%22Vertiwedge%22)&limit=10
     notes: >-
-      Its cages are larger than the anchor; a full-size piece would need a section on FT-1. FDA's database gives the
-      applicant's city as Scottsdale; the 2024 letter went to Empirical Technologies as its consultant, which makes
-      Empirical (now ATS Colorado Springs) a natural introduction. FDA's registration data list its Scottsdale site as
-      a specification developer that does not manufacture there, and Packaging Compliance Medical (Kentwood, Michigan)
-      as contract manufacturer of Interwedge and Vertiwedge; whether that firm prints them is not stated.
+      Its cages are larger than the anchor; a full-size 316L geometry check on FT-1 would need a section. FDA's
+      database gives the applicant's city as Scottsdale; the 2024 letter went to Empirical Technologies as its
+      consultant, which makes Empirical (now ATS Colorado Springs) a natural introduction. FDA's registration data
+      list its Scottsdale site as a specification developer that does not manufacture there, and Packaging Compliance
+      Medical (Kentwood, Michigan) as contract manufacturer of Interwedge and Vertiwedge; whether that firm prints
+      them is not stated.
 
   - part_id: I1-interbody-cage
     target: Spinepoint
@@ -1144,8 +1157,8 @@ targets:
       Independent alloy and lattice data on its own cage geometry, and a second-source view as the business moves
       to its new owner.
     letter_they_provide: >-
-      A letter of support: the cage requirements it can release and review of FT-1 cage prints against Tritanium's
-      lattice; no drawings expected.
+      A letter of support: the cage requirements it can release and review of the project's titanium cages and
+      lattice coupons (from a partner machine) against Tritanium's lattice; no drawings expected.
     likelihood: 2
     likelihood_reason: >-
       A large business in transition from its old owner; where it prints Tritanium now is not confirmed; no regional
@@ -1213,7 +1226,8 @@ targets:
     gain: >-
       Strut and roughness data in more alloys, and a research partner for lattice-fatigue questions.
     letter_they_provide: >-
-      A letter of support naming the strut sizes and test requirements, and review of FT-1 prints.
+      A letter of support naming the strut sizes and test requirements, and review of the project's titanium
+      lattice coupons from a partner machine.
     likelihood: 3
     likelihood_reason: A mid-size private maker built on printing; would need an introduction.
     value: 5
@@ -1249,7 +1263,7 @@ targets:
       machines and powder lots.
     letter_they_provide: >-
       A letter of support naming the lattice and strut sizes of interest and its ASTM F2077 requirements, and
-      review of FT-1 lattice coupons.
+      review of the titanium lattice coupons from a finer-spot partner machine.
     likelihood: 3
     likelihood_reason: A mid-size private maker that already makes cages for another company; needs an introduction.
     value: 5
@@ -2118,7 +2132,8 @@ targets:
       - https://3dprint.com/329638/walter-reed-to-make-point-of-care-medical-devices/
     notes: >-
       The issue lists it among the regional starting points, but it is in Maryland. Its printer is electron-beam
-      powder-bed fusion, not laser, so FT-1 data would be a comparison, not a drop-in process.
+      powder-bed fusion, not laser, so the project's laser powder-bed data would be a comparison, not a drop-in
+      process.
 
   - part_id: I3-patient-specific
     target: KLS Martin L.P.
@@ -2141,7 +2156,8 @@ targets:
     gain: >-
       Per-part design-envelope checks from in-process data and titanium process data from small lots.
     letter_they_provide: >-
-      A letter of support: the design-envelope limits it can release and review of FT-1 plate prints; no drawings.
+      A letter of support: the design-envelope limits it can release and review of the project's Ti-6Al-4V plates
+      from a partner's machine; no drawings.
     likelihood: 2
     likelihood_reason: A large maker; corporate approval needed; no regional link.
     value: 5

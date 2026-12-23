@@ -19,15 +19,16 @@ Dear [Dr./Mr./Ms. last name],
 
 [Organization] [designs and sells / makes / plans and prints / tests] [the device family] for [product line or
 service]. We have read the summary of "[proposal title]", in which your team will print and qualify [the device] on a
-desktop laser powder-bed fusion machine (FT-1), with new alloys from small powder lots, in-situ monitoring and a
-digital twin of each build.
+desktop laser powder-bed fusion machine (FT-1) and on partners' machines, with new alloys from small powder lots,
+in-situ monitoring and a digital twin of each build.
 
 <!-- PART:I1-interbody-cage -->
 *For `I1-interbody-cage`, porous titanium interbody cages:*
 
-**The part.** Our interest is printed porous Ti-6Al-4V ELI interbody fusion cages, lumbar and cervical. As a first
-article we would review a whole cage the size of Stryker's public Tritanium PL reference (28 x 9 x 9.9 mm) and its
-lattice coupon, printed on FT-1, with strut size and porosity measured against the design.
+**The part.** Our interest is printed porous Ti-6Al-4V ELI interbody fusion cages, lumbar and cervical. As first
+articles we would review lattice coupons and whole cages the size of Stryker's public Tritanium PL reference (28 x 9 x
+9.9 mm), printed on a finer-spot partner machine, with strut size and porosity measured against the design, and
+316L geometry checks printed on FT-1.
 
 **Why it matters to us.** [In the signer's words: lattice consistency from lot to lot, supplier capacity, cost per
 cage, cleaning of the lattice, or a new size that needs new tests.]
@@ -41,8 +42,9 @@ material, F2077 static and dynamic tests, F2267 subsidence, F1854 porosity, clea
 *For `I3-patient-specific`, patient-specific implants:*
 
 **The part.** Our interest is patient-specific titanium plates and implants designed from each patient's CT, such as
-KLS Martin's public IPS mandible plate. As a first article we would review a plate printed on FT-1 from a
-de-identified geometry, with the per-part checks the proposal describes.
+KLS Martin's public IPS mandible plate. As first articles we would review Ti-6Al-4V plates printed on a partner's
+machine from a de-identified geometry, with the per-part checks the proposal describes, and 316L geometry checks
+printed on FT-1.
 
 **Why it matters to us.** [In the signer's words: turnaround per case, inspection cost per part, or how far a new
 geometry may move inside the cleared design envelope.]
@@ -83,9 +85,12 @@ Sincerely,
   ([PAPPG](https://www.nsf.gov/policies/pappg/24-1/ch-2-proposal-preparation)). For a DOE call like the lab's Genesis
   Mission application, which took only two-sentence letters of collaboration (Appendix 7 of
   `genesis-mission-proposal/flaime-genesis-proposal.tex`), cut the letter to its "What we would provide" sentence.
-- **The letter is about research, not a cleared device.** It must not suggest that FDA has cleared anything made on
-  FT-1. A maker states that it would evaluate cages or plates from the process through its own design controls and
-  510(k); it does not promise to buy them.
+- **The letter is about research, not a cleared device.** It must not suggest that FDA has cleared anything made by
+  the process. A maker states that it would evaluate cages or plates from the process through its own design
+  controls and 510(k); it does not promise to buy them.
+- **FT-1 prints AlSi10Mg and 316L today.** Its prints are 316L geometry checks. Titanium cages, lattice coupons and
+  plates come from a partner's machine: a finer-spot machine for the cage lattices, whose struts (0.16-0.37 mm) are
+  below FT-1's estimated 0.4 mm limit. Keep the signer's edits from moving them onto FT-1.
 - **Contract manufacturers** (Zigg Design, and 3D Systems for I1) don't hold the 510(k). Write the qualification
   paragraph as what their customers' 510(k)s would need, and what the contract maker would check on printed
   blanks or cages it receives.

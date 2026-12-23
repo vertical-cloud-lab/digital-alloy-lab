@@ -32,7 +32,8 @@ Hi [name],
 
 I'm [name] at BYU's Vertical Cloud Lab in Provo, Utah. We're building a small laser powder-bed printer to find where
 printed burner tips stop working as hydrogen blends rise. Our test piece is the University of Stuttgart's public
-micro-injector pilot burner: 342 holes of 250 µm in IN718, printed whole.
+micro-injector pilot burner (342 holes of 250 µm): whole in 316L on our printer as a geometry check, and in IN718 on
+a partner's machine.
 
 <!-- hook -->[Organization] [designs / makes] [burners or combustors], so you know which of these features limit a hydrogen burner.<!-- /hook -->
 We're applying to [program] and would like a short, non-binding letter naming the part, about how many you'd need a
@@ -75,8 +76,9 @@ Thanks,
 Hi [name],
 
 I'm [name] at BYU's Vertical Cloud Lab in Provo, Utah. We're building a small laser powder-bed printer to screen
-nickel superalloys for printed hot-section parts from small powder lots. Our test pieces are crack-free coupons and a
-cooled vane section like the printed SGT-800 row-1 vane, with creep-rupture tests.
+nickel superalloys for printed hot-section parts from small powder lots. Our test pieces are crack-screening coupons
+from a partner's machine, with creep-rupture tests, and a trailing-edge coupon of a cooled row-1 vane, in 316L on our
+printer.
 
 <!-- hook -->[Organization] [makes / upgrades] [vanes or alloys].<!-- /hook -->
 We're applying to [program] and would like a short, non-binding letter naming the part, about how many you'd need a
@@ -97,8 +99,8 @@ Thanks,
 Hi [name],
 
 I'm [name] at BYU's Vertical Cloud Lab in Provo, Utah. We're building a small laser powder-bed printer for alloy and
-lattice studies. Our first medical test piece is a porous Ti-6Al-4V cage the size of Stryker's public Tritanium PL,
-with its lattice coupon, measured for strut size and porosity against the design.
+lattice studies. Our first medical test pieces are porous Ti-6Al-4V cages the size of Stryker's public Tritanium PL
+and their lattice coupons, from a finer-spot partner machine, measured for strut size and porosity against the design.
 
 <!-- hook -->[Company] sells [printed cage], cleared under [510(k) number].<!-- /hook -->
 We're applying to [program] and would like a short, non-binding letter naming the cage family, roughly how many
@@ -120,7 +122,8 @@ Hi [name],
 
 I'm [name] at BYU's Vertical Cloud Lab in Provo, Utah. We're building a small laser powder-bed printer that records
 each build, to check every patient-specific part against its design envelope from in-process data. Our test piece is
-a titanium plate like KLS Martin's public IPS mandible plate, printed from a de-identified geometry.
+a Ti-6Al-4V plate like KLS Martin's public IPS mandible plate, printed from a de-identified geometry on a partner's
+machine, with 316L geometry checks on ours.
 
 <!-- hook -->[Organization] designs and prints [patient-specific devices].<!-- /hook -->
 We're applying to [program] and would like a short, non-binding letter naming the device class, roughly how many
@@ -141,8 +144,8 @@ Thanks,
 Hi [name],
 
 I'm [name] at BYU's Vertical Cloud Lab in Provo, Utah. We're building a small laser powder-bed printer to map how
-fine a printed debris filter can be in 316L, Alloy 718 and low-cobalt 718. Our test piece is a full-size 8 x 3-cell
-filter strip like Westinghouse's public AMBN, with struts from 0.3 to 1.0 mm.
+fine a printed debris filter can be in 316L, then Alloy 718 and low-cobalt 718 on a partner's machine. Our test piece
+is a full-size 8 x 3-cell filter strip like Westinghouse's public AMBN, with struts from 0.3 to 1.0 mm.
 
 <!-- hook -->[Organization] [designs / loads] [fuel], so you know what a filter has to stop.<!-- /hook -->
 We're applying to [program] and would like a short, non-binding letter naming the part, about how many you'd need a
@@ -185,8 +188,8 @@ Thanks,
 Hi [name],
 
 I'm [name] at BYU's Vertical Cloud Lab in Provo, Utah. We're building a small laser powder-bed printer that makes new
-alloys from small powder lots and records each build. We print the parts; we need partners who can test or model
-them.
+alloys from small powder lots and records each build. We print the parts, on our printer or a partner's; we need
+partners who can test or model them.
 
 <!-- hook -->[Lab] runs [test or model] that our printed parts need.<!-- /hook -->
 We're applying to [program] and would like a short letter of collaboration naming the tests you could run on our
@@ -266,5 +269,7 @@ Ask these on the call, not in the e-mail; the answers fill the letter's brackets
   Record who was contacted, and when, in the proposal's private folder.
 - Name no national-laboratory staff and no staff of the lab's existing partner companies in this repo; use their
   role.
+- FT-1 prints AlSi10Mg and 316L today. Offer IN718, titanium and superalloy pieces from a partner's machine, and
+  FT-1's prints as 316L geometry checks; never an alloy part printed on FT-1.
 - Contract manufacturers (Zigg Design, and 3D Systems for I1) get e-mail 4 but hold no 510(k) of their own. Ask how
   their customers would qualify a new source instead of "through your 510(k)".

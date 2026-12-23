@@ -152,10 +152,18 @@ Each row gives its reasons in `likelihood_reason` and `value_reason`.
   - Additive Implants and Foundation Surgical Group in Arizona
   - Spinepoint in Nevada
 
-  Highridge Medical (Colorado) and Xtant Medical (Montana) bring the regional count to nine, which matches thread
-  1's 510(k) lookup (`data/i1_cage_by_state.csv` on its branch). FDA's registration data add a tenth, Addivation
-  Medical in Reno, whose electron-beam-melted titanium cage (K190291) the lookup missed because its 2019 clearance
-  gives a New Jersey address.
+  Highridge Medical (Colorado) and Xtant Medical (Montana) bring the regional count to nine, and FDA's registration
+  data add a tenth, Addivation Medical in Reno, whose electron-beam-melted titanium cage is K190291.
+  - **These ten count companies, each once, at their current sites.** Eight sites come from FDA's registration and
+    listing data ([openFDA](https://open.fda.gov/apis/device/registrationlisting/), queried 2026-12-23), among them
+    Addivation in Reno, Xtant in Belgrade and Innovasis (registered as INNO Holdings). Reliance Medical Systems and
+    Spinepoint are not registered under their own names, so their sites come from their clearances (2022 and 2026).
+    Xtant counts for the Fortilink TiPlus cages, which it sells.
+  - **Thread 1's nine count 510(k) holders at the address on each clearance**
+    (`data/i1_cage_by_state.csv` on its branch). That counts Innovasis twice (Innovasis, Inc. and INNO Holdings DBA
+    Innovasis), files the TiPlus cages under Paradigm Spine in Germany and Addivation under New Jersey, and leaves
+    Xtant out. The two nines match only in total, not company by company (the issue 569 synthesis, check C3,
+    [PR 645](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/645)).
   - **Nexus Spine ranks first overall.** Its devices grew out of BYU's compliant-mechanisms research, and a member
     of that BYU team works there
     ([Deseret News, 2021](https://www.deseret.com/2021/11/11/22291329/how-utah-born-research-went-from-almost-disrupting-cellphone-business-to-advancing-spinal-repairs)).
@@ -234,6 +242,27 @@ Each row gives its reasons in `likelihood_reason` and `value_reason`.
   slot. E2 also stays over its named alternate, E3: its top targets are a utility and labs rather than the turbine
   makers E1 shares, and Xcel Energy (20) is the highest-scoring target outside I1 (see [`coverage.md`](coverage.md)).
 
+## First articles: what FT-1 prints
+
+FT-1 prints AlSi10Mg and 316L today; IN718, Ti-6Al-4V, CP titanium and gamma-prime superalloys aren't on it. Each
+letter therefore offers FT-1's prints as 316L geometry checks and the alloy pieces from a partner's machine, as
+thread 3 plans ([PR 642](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/642) at `2a570c9`; the issue
+569 synthesis, checks C2 and C6, [PR 645](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/645)). The
+build fails if a letter for E1, I1, E2, I3 or N1 names FT-1 without saying 316L.
+
+| Part | On FT-1 | On a partner's machine |
+|---|---|---|
+| `E1-h2-burner` | the whole micro-injector in 316L, as a geometry check | IN718 tips (the University of Utah's open-parameter Aconity MIDI) |
+| `I1-interbody-cage` | 316L geometry checks | Ti-6Al-4V ELI lattice coupons and cages on a finer-spot machine: the cage struts (0.16-0.37 mm) are below FT-1's estimated 0.4 mm limit |
+| `E2-cooled-vane` | a full-size trailing-edge coupon with the in-wall cooling channels, in 316L as a geometry check | superalloy crack coupons and creep specimens |
+| `N2-irradiation-capsule` | end caps, and whole housings lying down (FT-1 is 11-15 mm tall), in 316L and in a 316H lot from the lab's atomizer | the qualification sets' housings (the Aconity MIDI or a qualified printer) |
+| `I3-patient-specific` | 316L geometry checks | Ti-6Al-4V plates and meshes (the Aconity MIDI, then a contract manufacturer's ISO 13485 line) |
+| `N1-debris-filter` | the full-size 8 x 3-cell filter strip and 0.3-1.0 mm strut coupons, in 316L | 718 strut and mesh coupons (the Aconity MIDI) |
+
+E2's coupon follows thread 2 ([PR 641](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/641)), which
+rebuilt PSM's 501F-class row-1 vane to grade C: a 247 mm chord and a 166 mm span, too big for FT-1 even as a
+full-size slice. The coupon is the aft 100 mm of its section, 11 mm of span.
+
 ## Volumes
 
 Each row's `letter_volume` comes from thread 1's `part_volumes.csv` at commit `9eb8c200` (DAL issue 636, a draft dated
@@ -258,7 +287,8 @@ against these, and never a number the signer has not agreed to.
 - **No business details.** No quotes, prices for a named partner, or company plans and finances.
 - **The build checks all of this.** It fails on e-mail addresses, phone numbers, street addresses, a list of
   banned financing terms and a named person at a national laboratory. It also fails on an e-mail at or over 170
-  words with any target's hook in place, or a letter over 400 words.
+  words with any target's hook in place, a letter over 400 words, or a letter for E1, I1, E2, I3 or N1 that names
+  FT-1 without saying 316L.
 
 ## Links
 

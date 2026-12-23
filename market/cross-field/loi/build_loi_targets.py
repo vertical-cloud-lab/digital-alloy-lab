@@ -11,7 +11,7 @@ BEGIN/END markers, fills the drafter's volume notes in the three sector template
 everything this thread writes for things a public repo must not hold: e-mail addresses, phone numbers,
 street addresses, a person named at a national lab, and investor talk. It also keeps each outreach
 e-mail under 170 words (with every target's own opening sentence in place) and each part's letter to
-one page.
+one page, and checks that no letter offers a part printed on FT-1 in an alloy FT-1 doesn't print.
 
 Usage:
     python market/cross-field/loi/build_loi_targets.py            # write the CSV, README table and templates
@@ -317,6 +317,18 @@ def rank(rows):
 
 HOOK_MAX_WORDS = 32
 
+# FT-1 prints AlSi10Mg and 316L only (the issue 569 synthesis, check C6, PR 645). For every part but N2 (316L, and
+# 316H from the lab's atomizer), the alloy part comes from a partner's machine, so letter text that names FT-1 must
+# say 316L: FT-1 prints those parts only as 316L geometry checks.
+FT1_ALLOY_PARTS = {"N2-irradiation-capsule"}
+
+
+def ft1_error(pid, text):
+    """An error if `text`, for part `pid`, names FT-1 without saying 316L, else None."""
+    if pid not in FT1_ALLOY_PARTS and "FT-1" in text and "316L" not in text:
+        return "names FT-1 without saying 316L (FT-1 prints AlSi10Mg and 316L only)"
+    return None
+
 
 MIN_TARGETS = 5
 
@@ -360,6 +372,9 @@ def validate(rows, parts, draft=False):
         for k in ("relation_to_part", "role_to_approach", "gain", "letter_part", "letter_they_provide"):
             if not str(r[k]).strip():
                 errors.append(f"{tag}: {k} empty")
+        for k in ("letter_part", "letter_they_provide"):
+            if ft1_error(r["part_id"], r[k]):
+                errors.append(f"{tag}: {k} {ft1_error(r['part_id'], r[k])}")
         if not r["sources"].strip():
             errors.append(f"{tag}: no sources")
         hook = r["email_hook"].strip()
@@ -464,7 +479,11 @@ def check_templates(limit=LETTER_MAX_WORDS):
             continue
         text = path.read_text(encoding="utf-8")
         pids = [p for p in PART_IDS if SECTOR_OF_PART[p] == sector]
-        found = {m for m, _ in PART_BLOCK_RE.findall(text)}
+        blocks = dict(PART_BLOCK_RE.findall(text))
+        found = set(blocks)
+        for pid, block in blocks.items():
+            if ft1_error(pid, block):
+                errors.append(f"{path.name}: the {pid} paragraphs {ft1_error(pid, block)}")
         for pid in pids:
             if pid not in found:
                 errors.append(f"{path.name}: no <!-- PART:{pid} --> block")

@@ -19,14 +19,16 @@ Dear [Dr./Mr./Ms. last name],
 
 [Organization] [owns / designs / services / tests] [the part family] for [plant, fleet or product]. We have read the
 summary of "[proposal title]", in which your team will print and qualify [the part] on a desktop laser powder-bed
-fusion machine (FT-1), with new alloys from small powder lots, in-situ monitoring and a digital twin of each build.
+fusion machine (FT-1) and on partners' machines, with new alloys from small powder lots, in-situ monitoring and a
+digital twin of each build.
 
 <!-- PART:E1-h2-burner -->
 *For `E1-h2-burner`, hydrogen-ready burner tips:*
 
 **The part.** Our interest is printed nickel-alloy burner tips and premixer inserts for gas-turbine combustors that
-burn hydrogen blends. As a first article we would review the University of Stuttgart's public micro-injector pilot
-burner (342 holes of 250 µm), printed whole on FT-1 and checked by CT and flow test.
+burn hydrogen blends. As first articles we would review the University of Stuttgart's public micro-injector pilot
+burner (342 holes of 250 µm), printed whole in 316L on FT-1 as a geometry check, and IN718 tips from a partner's
+open-parameter machine, each checked by CT and flow test.
 
 **Why it matters to us.** [In the signer's words: each step toward 100 % hydrogen raises flame speed and flashback
 risk at the burner tip; tip life, oxidation or too few qualified suppliers limits us.]
@@ -41,8 +43,9 @@ metal temperature at each hydrogen blend, then an engine test.
 *For `E2-cooled-vane`, cooled first-stage vanes:*
 
 **The part.** Our interest is printed nickel-superalloy first-stage vanes and nozzle segments with internal cooling,
-like the printed row-1 vanes now running in SGT-800 and 501F units. As a first article we would review crack-free
-coupons and a vane section with its cooling passages, printed on FT-1.
+like the printed row-1 vanes now running in SGT-800 and 501F units. As first articles we would review a
+trailing-edge coupon with its in-wall cooling channels, printed in 316L on FT-1 as a geometry check, and superalloy
+crack coupons from a partner machine.
 
 **Why it matters to us.** [In the signer's words: casting lead times, cooling air, inspection intervals (for
 example from 24,000 to 32,000 hours), or alloys that crack when printed.]
@@ -97,6 +100,9 @@ Sincerely,
   endorse any product, service or enterprise
   ([5 CFR 2635.702(c)](https://www.ecfr.gov/current/title-5/chapter-XVI/subchapter-B/part-2635/subpart-G/section-2635.702)).
   National-laboratory letters go through the laboratory's partnerships office.
+- **FT-1 prints AlSi10Mg and 316L today.** Its prints are 316L geometry checks; IN718 tips and superalloy coupons
+  come from a partner's machine (the University of Utah's open-parameter Aconity MIDI, or a production machine).
+  Keep the signer's edits from moving them onto FT-1.
 - **Keep it true.** No volume, test or money the signer hasn't agreed to; leave a bracket empty before guessing.
 - **Nothing private goes in this public repo.** Signed letters, contact details, quotes and partner terms stay in the
   proposal's private folder (see CLAUDE.md).
