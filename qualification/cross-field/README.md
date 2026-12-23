@@ -126,8 +126,8 @@ Two of them have two parts, so they are answered here as seven.
 
 **2. A flow loop for `N1`'s pressure drop and debris capture** (N1-T05 to N1-T08).
 - **The full-size tests belong to the fuel vendor.** It owns the loops that run whole assemblies at PWR flow, and the
-  AMBN's published results (debris resistance up from 65 % to 96 %, particles 13 times smaller trapped at the same
-  pressure drop) are Westinghouse's own
+  AMBN's published results (debris resistance up from 65 % to 96 %, a mesh that filters particles up to 13 times
+  smaller, and a pressure drop equal to existing bottom nozzles) are Westinghouse's own
   ([flysheet](https://westinghousenuclear.com/media/va3jxssb/ambn-flysheet_v4.pdf)).
 - **Fuel vendors own these loops.** KAERI wrote in 2006 that "most leading nuclear fuel companies in the world have
   already constructed an out-of-pile test facility"
@@ -691,8 +691,9 @@ case. The process and biocompatibility work carry over (judgment).
 
 **The real part.** Westinghouse's additively manufactured bottom nozzle
 ([flysheet](https://westinghousenuclear.com/media/va3jxssb/ambn-flysheet_v4.pdf)):
-- **Material and performance:** Alloy 718; debris resistance up from 65 % to 96 %; particles 13 times smaller trapped
-  at the same pressure drop.
+- **Material and performance:** Alloy 718 in place of 304 stainless; debris resistance up from 65 % to 96 % in
+  small-debris tests; a mesh that filters particles up to 13 times smaller; pressure drop equal to existing bottom
+  nozzles.
 - **Service so far:** 8 lead use assemblies at two US utilities. Four were examined in fall 2025 and reinserted, under
   10 CFR 50.59.
 - **Next:** region-reload readiness targeted for 2028.
