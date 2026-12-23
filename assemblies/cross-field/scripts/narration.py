@@ -1,151 +1,200 @@
-"""Narration and caption text for the six parts (caption text; ``SAY`` rewrites it for the TTS voice).
+"""Narration and caption text for the six cross-field parts (caption text; ``SAY`` rewrites it for the TTS voice).
 
-Every number here is from the catalog entry's sources or thread 3's test matrix; see ../README.md for links. The test
-lines for P1, P2 and P3 follow thread 3's final matrix (PR 590). P3's follow its head, ``0270678`` (the matrix last
-changed at ``155a475``), which leaves P3's engine tests to the engine program; P1's and P2's were written from
-``a92010e``, whose rows for them are the same. P4, P5 and P6 were cut from its draft (``0799ca6e``), whose order for
-them is the same.
+Every number here is from the part's catalog record (the field threads' ``part.yaml`` files), this thread's vane
+rebuild (``../vane/``), or the notes in thread 3's test matrix (``qualification/cross-field/test_matrix.csv`` on
+issue 638's branch; ``../test_order.csv`` names the commit). The test lines follow that matrix's order and are keyed
+by its row ids. See ``../README.md`` for links.
 """
+import re
 
-INTRO = ("Six metal printed parts: where each one sits in its rocket, spacecraft, engine or aircraft, and the tests "
-         "each one goes through. The parts come from the lab's reference-parts catalog. Everything around them is "
-         "rebuilt from public dimensions and graded A to D. These are draft renders.")
-OUTRO = ("Test order: thread 3's final test matrix for issue 568. Every image is credited in the repository, and "
-         "the assemblies are reconstructions, not the makers' CAD.")
+INTRO = ("Six metal printed parts from outside aerospace: a hydrogen burner injector and a cooled turbine vane from "
+         "gas turbines, a spinal fusion cage and a jaw reconstruction plate from surgery, and a fuel-assembly debris "
+         "filter and an irradiation capsule from nuclear reactors. For each one: where it sits, and the tests it "
+         "goes through, in thread 3's order. Everything around the parts is rebuilt from public sources and graded "
+         "A to D. The anatomy is a reference body, not a patient. These are draft renders.")
+OUTRO = ("Test order: thread 3's test matrix for issue 569. Every image is credited in the repository. The "
+         "assemblies are reconstructions, not the makers' CAD, and the anatomy is the BodyParts3D reference body, "
+         "not a patient.")
 
 PARTS = {
-    "p1_injector": dict(
-        assembly=("Part one is NASA Marshall's printed injector: one piece of Inconel 625 with 32 shear-coaxial "
-                  "elements, feeding liquid oxygen and gaseous hydrogen into a 2.25-inch chamber at 720 psia, "
-                  "about 1,200 pounds of thrust. It sits at the head of the thrust chamber."),
-        exploded=("Around it are the cooled chamber and nozzle, the coolant manifolds, the torch igniter, the oxygen "
-                  "and hydrogen feeds and the thrust stand. The injector is grade C, scaled from NASA photos. The "
-                  "rest is grade D, sized from the stated chamber diameter, pressure and thrust."),
+    "e1_burner": dict(
+        assembly=("Part one is the University of Stuttgart's micro-tube injector for hydrogen: one printed piece of "
+                  "IN718, 87 millimeters long, with 19 micro-tubes and 342 holes of 250 micrometers. Here it is the "
+                  "center injector of a hydrogen burner face, in one can of a 501F-class combustor, upstream of the "
+                  "first turbine vanes."),
+        exploded=("Around it: the head-end cover and fuel inlets, the fuel plenum and lances, a burner face of 61 "
+                  "nozzles with a porous pilot ring, the liner, the flow sleeve, the igniter, and the transition "
+                  "duct to the turbine. The injector is grade B, from the Stuttgart paper. The burner layout and the "
+                  "can are grade D: plausible, not any one engine. The two vanes the duct feeds are part two's "
+                  "grade C rebuild."),
         tests={
-            "P1-T03": "First, CT and first-article inspection of the internal passages.",
-            "P1-T05": "Then proof at 1.2 times operating pressure and a helium leak test, circuit by circuit, on each "
-                      "unit.",
-            "P1-T06": "Water cold flow sets each circuit's flow coefficient.",
-            "P1-T07": ("Then hot fire: two units, to at least twice their service life in starts and seconds. NASA's "
-                       "printed copy of this injector ran more than 7,000 seconds."),
-            "P1-T08": "After firing, CT again, a flow re-check, and one fired unit is sectioned.",
-            "P1-T04": "The pre-production article is cut up for metallography of the posts, manifolds and face.",
-            "P1-T11": ("Last, a third unit is pressurized to one and a half times operating pressure, then taken to "
-                       "failure, to show the margin above proof."),
+            "E1-T02": ("First, CT and dimensional inspection of every injector: all 342 holes and 19 bores open and "
+                       "to size, and no trapped powder."),
+            "E1-T03": "Proof and a helium leak test of the fuel circuit.",
+            "E1-T04": "Flow calibration of each circuit: its effective area and the hole-to-hole uniformity.",
+            "E1-T09": "One injector is cut up for metallography of the holes, the tube walls and the joints.",
+            "E1-T05": ("Then an atmospheric combustion rig: flashback margin from natural gas to pure hydrogen, lean "
+                       "blowout, emissions, dynamics and tip temperature. Stuttgart ran this injector on 80 percent "
+                       "hydrogen and 20 percent methane, at an equivalence ratio of 0.55."),
+            "E1-T06": "A high-pressure single-burner rig, at engine pressure and preheat, on hydrogen blends to 100 percent.",
+            "E1-T07": "After the rigs: CT, dimensions and metallography of the hot tip, for oxidation, cracks and hole erosion.",
+            "E1-T08": ("Then an engine test: printed burners in the maker's test engine or a site engine, on hydrogen "
+                       "blends. The run is the engine maker's; this plan covers only the part's instruments and data."),
+            "E1-T10": ("And field validation: a lead set in a customer engine, borescoped at intervals and inspected "
+                       "on removal after about 8,000 equivalent hours. Siemens Energy's printed SGT-700 burner ran "
+                       "more than 8,000 hours at Philippsthal from 2017."),
         },
-        evidence=("The evidence: NASA's photos of the injector as printed and polished, its CT section, a printed "
-                  "injector being readied for hot fire at Marshall, and a Marshall hot fire of printed hardware."),
+        evidence=("The Stuttgart paper is openly licensed, but its publisher's site refused our download, so it is "
+                  "linked, not shown. Shown instead: NASA's 1998 multipoint injector array and laminated injector, "
+                  "the same many-small-jets idea before printing, and the catalog reconstruction."),
     ),
-    "p2_tank": dict(
-        assembly=("Part two is a titanium propellant tank, printed by Velo3D for the Space Dynamics Laboratory. Its "
-                  "10.5-inch square body holds 699 cubic inches, with propellant vanes printed inside. It sits on "
-                  "the propulsion deck of an ESPA-class microsatellite, bolted by its eight-bolt flange."),
-        exploded=("The ESPA ring is grade B, from its stated 62-inch diameter, 24-inch height and 15-inch ports. The "
-                  "bus, deck, feed system and thrusters are grade D: a plausible layout, not a specific spacecraft."),
+    "e2_vane": dict(
+        assembly=("Part two is the first-stage turbine vane of a 501F-class gas turbine, the part PSM's GTOP7 "
+                  "upgrade prints in ABD-900AM, a nickel superalloy. Thirty-two of them turn the hot gas leaving the "
+                  "combustor onto the first row of blades. This thread rebuilt it to grade C."),
+        exploded=("The rebuild takes the flow path and the count from EPRI's public report on the 501FC's first "
+                  "stage: a 166 millimeter span, and a 247 millimeter chord digitized from its mean section. Around "
+                  "the vane: the other 31, the exits of the 16 transition ducts, the inner casing and vane carrier, "
+                  "the first blades and disc, the ring segments and the turbine casing, all grade D."),
         tests={
-            "P2-T03": "SDL's campaign, in order. CT first: the wall thickness, the vanes, any voids, the internal volume.",
-            "P2-T04": "Proof at one and a half times the 400 psi operating pressure: 600 psi.",
-            "P2-T08": "Then a hold at twice operating pressure, 800 psi, with no deformation and no leak.",
-            "P2-T07": "Eighty pressure cycles from 50 to 400 psi: four times the mission's safe life.",
-            "P2-T06": ("Random vibration at the GEVS qualification level, 14.1 g RMS, pressurized and 70 percent full "
-                       "of water."),
-            "P2-T11": "Twelve thermal cycles from -20 to 80 \u00b0C at operating pressure, read by 13 thermocouples.",
-            "P2-T05": "Leak tests at operating pressure: a helium sniffer, helium vacuum, and nitrogen pressure decay.",
-            "P2-T09": "CT again: no deformation or damage against the first scan. All of that was one tank, SN1.",
-            "P2-T12": "A second tank, SN2, is cycled until it fails: more than 1,000 cycles, against the 80 required.",
-            "P2-T13": ("And a third, SN6, is burst. It failed at 1,875 psi, 4.7 times operating pressure, with a crack "
-                       "through the 0.125-inch wall: leak before burst. Then fractography."),
+            "E2-T02": "CT and dimensional inspection: cooling channels open, wall thickness, no trapped powder.",
+            "E2-T03": ("A water flow test of the cooling circuit, and hot-air thermography of the channels, as "
+                       "Siemens Energy did for its printed vane."),
+            "E2-T04": "One vane is cut up: the channel walls, the grain structure, any defects.",
+            "E2-T05": "The test vanes are coated, bond coat and thermal barrier, and the coating inspected.",
+            "E2-T06": ("Then the maker's full-load engine test, read by thermocouples and thermo-crystals on the "
+                       "printed vanes."),
+            "E2-T07": ("And field validation: a lead row-1 set in a customer engine, borescoped at intervals. PSM's "
+                       "printed vanes passed 25,000 hours on two SGT6-5000F units, against a planned life of about "
+                       "32,000."),
         },
-        evidence=("SDL's paper has the full record, but its photos are copyrighted, so they are linked, not shown. "
-                  "Shown instead: satellites mated to an ESPA-class ring, and a spacecraft on a Goddard shaker."),
+        evidence=("EPRI's report is a free download but copyrighted, so it is linked. Shown: an internally cooled "
+                  "nozzle guide vane from a V2500 aero engine, then the grade C rebuild beside the earlier grade D "
+                  "envelope, which had less than half its chord."),
     ),
-    "p3_fuelnozzle": dict(
-        assembly=("Part three is the GE LEAP fuel nozzle tip, printed in cobalt-chrome as one piece in place of about "
-                  "20 brazed and welded parts. Each LEAP combustor is ringed by 18 or 19 of these nozzles; the tip "
-                  "sits in its swirler cup at the dome."),
-        exploded=("GE has not published the tip's geometry, so it is only grade D here, and a public Delavan patent "
-                  "tip stands in as the printable proxy. The combustor around it is grade D too, scaled to a "
-                  "LEAP-class core."),
+    "i1_cage": dict(
+        assembly=("Part three is Stryker's Tritanium PL cage: printed Ti-6Al-4V, 9 by 28 millimeters and 10 tall, "
+                  "with 6 degrees of lordosis and a porous lattice for bone to grow into. Two of them go in from "
+                  "behind, between the L4 and L5 vertebrae, in a lumbar fusion."),
+        exploded=("The anatomy is BodyParts3D, a reference adult body shared under CC BY, not a patient: L3 to L5, "
+                  "their discs and the sacrum. The L4-L5 disc is taken out, and four pedicle screws and two rods "
+                  "hold the level, grade D. The cage is grade B, from FDA records."),
         tests={
-            "P3-T03": "CT and first-article inspection.",
-            "P3-T04": "Proof pressure, held for a minute, and a leak test of each nozzle.",
-            "P3-T05": "Flow number and spray pattern, nozzle by nozzle.",
-            "P3-T11": ("Three tips are burst-tested: they must hold the greatest of 1.15 times the maximum possible "
-                       "pressure, 1.5 times the maximum working pressure, or the maximum possible plus 5 psi."),
-            "P3-T06": "Vibration endurance on a shaker.",
-            "P3-T07": "A combustor sector rig: ignition, lean blowout, emissions and exit temperature pattern.",
-            "P3-T08": ("And last, fuel coking and thermal-cycling durability. The engine tests that follow belong to "
-                       "the engine program, as the injector's do."),
+            "I1-T02": "CT and dimensional inspection of the test cages: residual powder, strut size, lattice defects.",
+            "I1-T03": ("Then ASTM F2077, on the worst-case construct: static axial compression first. The FDA asks "
+                       "for at least six per static test."),
+            "I1-T04": "Static compression-shear, on a 45 degree fixture.",
+            "I1-T05": "Static torsion.",
+            "I1-T06": ("Then the same three loads in fatigue, to five million cycles: axial compression first, with "
+                       "at least two constructs at the runout load."),
+            "I1-T07": "Dynamic compression-shear.",
+            "I1-T08": "Dynamic torsion. The fluid from all three fatigue series is kept for the wear debris check.",
+            "I1-T09": "Subsidence: how far the cage sinks into polyurethane foam blocks, ASTM F2267.",
+            "I1-T10": "Expulsion: the force that pushes the cage back out from between the blocks.",
+            "I1-T11": "Impaction: the cage driven in with its inserter, then checked for lattice damage and loose particles.",
+            "I1-T12": "And the wear debris from the three fatigue series: particle count, size and shape.",
         },
-        evidence=("GE's photos are copyrighted and linked. Shown: the Delavan patent's section drawing, and a "
-                  "combustor rig at NASA's Lewis center, now Glenn."),
+        evidence=("Stryker's photos are copyrighted, so they are linked, with the FDA's 510(k) summary that gives "
+                  "the cage's sizes and its testing. Shown: the catalog reconstruction and its lattice."),
     ),
-    "p4_pylonbracket": dict(
-        assembly=("Part four is the first printed titanium part on a series-production Airbus: a bracket in the A350 "
-                  "XWB engine pylon, printed by Arconic since 2017. It is not load-bearing. Here it sits on a pylon "
-                  "rib, holding a harness clamp."),
-        exploded=("Around it are the wing, the pylon's spars, ribs and side panels, the engine mounts and fairings, "
-                  "and the Trent XWB nacelle. Its exact spot is not public, so this placement is plausible, not known. "
-                  "The pylon is grade D; the bracket is grade C, scaled from Airbus photos."),
+    "i3_plate": dict(
+        assembly=("Part four is a KLS Martin patient-specific jaw plate: commercially pure titanium, about 100 "
+                  "millimeters long, 8 wide and 2.5 thick, made for one patient by laser powder bed fusion or by "
+                  "machining. It bridges a gap cut out of the mandible's angle, which two segments of the patient's "
+                  "fibula fill."),
+        exploded=("The anatomy is BodyParts3D, a reference body, not a patient. A real plate is designed on the "
+                  "patient's CT and follows the bone exactly; here the catalog's plate, grade B from the FDA "
+                  "summary, is fitted to the reference jaw. The fibula segments and the 2 millimeter screws are "
+                  "grade D."),
         tests={
-            "P4-T03": "CT and first-article inspection.",
-            "P4-T04": "A static test to limit load, with no yield, and on to one and a half times limit.",
-            "P4-T05": "A part fatigue test to two or three design lives.",
-            "P4-T06": "And an installation fit check on the pylon.",
+            "I3-T02": "An optical 3D scan of the test plates against their CAD.",
+            "I3-T03": ("Static four-point bending of the worst-case plate, ASTM F382, beside the machined predicate: "
+                       "six of each."),
+            "I3-T04": ("Bending fatigue, the same way. In the FDA summary, the printed plates were equivalent to or "
+                       "better than the machined predicate."),
+            "I3-T08": ("Then, for every patient, a lot of one: the design checked against the validated envelope, "
+                       "the surgeon's sign-off, a build with witness coupons, a 3D scan against the plan, cleaning, "
+                       "marking and release."),
         },
-        evidence=("Airbus's photos of the bracket are copyrighted, so they are linked, not shown. Shown: an A350's "
-                  "Trent XWB pylon at the Berlin air show, under an open license, and the catalog's reconstruction."),
+        evidence=("KLS Martin's photos are copyrighted and linked, with the FDA's 510(k) summary. No patient images "
+                  "are used. Shown: the catalog reconstruction."),
     ),
-    "p5_kickbracket": dict(
-        assembly=("Part five is a titanium bracket in the F-22's cockpit kick panel. The aluminum original corroded "
-                  "and was replaced at most depot visits. In December 2018, Hill Air Force Base installed a printed "
-                  "one, the first metal printed part on an operational F-22."),
-        exploded=("The canopy is grade B, from its published size, 140 by 45 by 27 inches. The rest of the cockpit is "
-                  "a grade D envelope from public photos: fuselage, floor, consoles, panel, seat, pedals and kick "
-                  "panels. The bracket is grade C, scaled from the Air Force photo."),
+    "n1_nozzle": dict(
+        assembly=("Part five is Westinghouse's printed debris-filtering bottom nozzle, the AMBN: Alloy 718, 214 "
+                  "millimeters square, with fine printed filter layers that catch debris before it reaches the fuel "
+                  "rods. It sits at the foot of a 17 by 17 PWR fuel assembly, on the lower core plate."),
+        exploded=("Around it: the core plate with its flow holes and pins, 24 guide thimbles and their screws, 264 "
+                  "fuel rods, the bottom and first mixing grids, and the neighboring assemblies, ghosted. The lattice "
+                  "is grade B, from public benchmark sizes. The nozzle is grade C, scaled from public figures."),
         tests={
-            "P5-T01": "First-article inspection, CT and a fit check against the kick panel.",
-            "P5-T02": "A static test to limit and ultimate load.",
-            "P5-T03": "A durability test, if the part's category calls for it.",
-            "P5-T05": "Then a trial installation on one aircraft, and monitoring in service before fleet release.",
+            "N1-T02": "CT and dimensional inspection of each nozzle: strut diameters within about 10 percent, and the mesh openings.",
+            "N1-T03": "Dye penetrant and visual inspection, and the microstructure of a witness section at 50 times.",
+            "N1-T04": "Mechanical tests: axial load for handling and holddown, lateral bending, and the thimble-screw joint.",
+            "N1-T05": ("Pressure drop in a hydraulic flow loop, at PWR Reynolds numbers. The AMBN traps particles up "
+                       "to 13 times smaller at the same pressure drop as the standard nozzle."),
+            "N1-T06": ("Debris capture with standard debris sets. In Westinghouse's tests, debris resistance rose "
+                       "from 65 to 96 percent."),
+            "N1-T07": ("Full-assembly flow endurance: vibration and fretting wear of the rods at the nozzle. Debris "
+                       "fretting caused about a third of identified PWR fuel failures from 2011 to 2015."),
+            "N1-T08": ("The GSI-191 in-vessel test: head loss from fibrous and particulate debris at the core inlet, "
+                       "coordinated with the NRC."),
+            "N1-T10": "Then lead use assemblies go into a reactor: eight AMBNs at two US utilities from spring 2024.",
+            "N1-T11": "And poolside inspection at refueling outages: four were examined in fall 2025 and reinserted.",
         },
-        evidence="Shown: the Air Force photo of the installed bracket, and an F-22 cockpit, both public domain.",
+        evidence=("Westinghouse's photos of the AMBN are copyrighted and linked. Shown: two drawings from its public "
+                  "patent on printed debris filters, the assembly on the core plate and the filter's fine struts, "
+                  "and the catalog reconstruction."),
     ),
-    "p6_horn": dict(
-        assembly=("Part six is the aluminum part: PolarCube's 118.75 gigahertz corrugated feed horn, printed in "
-                  "AlSi10Mg, the first powder FT-1 will run. It feeds a spinning offset reflector in a 3U CubeSat "
-                  "temperature-sounding radiometer."),
-        exploded=("The horn is grade B, from a dimensioned drawing. The CubeSat frame is grade B, from the CubeSat "
-                  "standard. The radiometer layout around the horn is grade D."),
+    "n2_capsule": dict(
+        assembly=("Part six is Oak Ridge's printed 316H rabbit capsule: 64 millimeters long and 11 across, with a "
+                  "0.55 millimeter wall and two printed end caps. It carries test specimens through the hydraulic "
+                  "tube into the flux trap at the center of the High Flux Isotope Reactor."),
+        exploded=("Around it: the specimen holder and bend bars inside, eight more rabbits in the stack, the "
+                  "hydraulic tube, the target basket, the inner and outer fuel elements, the control cylinder and "
+                  "the beryllium reflector, cut away toward the camera. The capsule is grade B, from ORNL's public "
+                  "report. The reactor is grade D, its sizes approximate."),
         tests={
-            "P6-T02": "CT and a dimensional check of the corrugations and aperture.",
-            "P6-T03": "Surface roughness of the bore.",
-            "P6-T04": "Return loss across the WR-08 band.",
-            "P6-T05": "Gain and patterns at 118.75 gigahertz. NIST measured a gain of 20.3 dB, plus or minus half a dB.",
-            "P6-T06": "Random vibration at protoflight level.",
-            "P6-T07": "Thermal vacuum cycling.",
-            "P6-T08": "And an RF re-check after the environments.",
+            "N2-T02": "Dimensions of every component: the bore 9.520 millimeters, counterbores 10.00, cap diameter 9.95.",
+            "N2-T03": ("CT of housings and caps: wall thickness, and porosity in the rupture wall. ORNL's scans found "
+                       "pores in some burst walls."),
+            "N2-T04": ("Out-of-pile burst tests of sample capsules, with water. ORNL's capsules burst at 5,270 psi "
+                       "with monolithic caps and 4,764 psi with welded ones, below the capsule's yield pressure of about "
+                       "6,250 to 6,500 psi."),
+            "N2-T05": "A hydrostatic test of each welded capsule for insertion. ORNL took its 316H capsules to 6,000 psi.",
+            "N2-T06": ("A helium leak test of each sealed capsule. In ORNL's 2026 round robin, 3 of 8 welded capsules "
+                       "failed it at first and were rebuilt, so the plan builds spares."),
+            "N2-T09": ("Then a first irradiation: two capsules for one HFIR cycle, about 1 dpa. ORNL's two printed "
+                       "capsules came out intact after about 1 and 2 dpa."),
+            "N2-T10": ("And post-irradiation examination in a hot cell: visual, swelling, a leak check, then cut open "
+                       "to retrieve the specimens."),
         },
-        evidence=("The paper's figures are copyrighted and linked. Shown: NASA's TEMPEST-D CubeSat radiometer, from "
-                  "the same market family, and a thermal-vacuum test at Goddard."),
+        evidence=("Shown: ORNL's printed 316H capsule housing with an end cap, from the Department of Energy, and "
+                  "the catalog reconstruction. ORNL's qualification report, with the burst, CT and irradiation "
+                  "results, is linked."),
     ),
 }
 
-# spoken forms for the TTS voice (captions keep the written form)
+# spoken forms for the TTS voice (captions keep the written form); whole tokens only, longest first
 SAY = [
-    ("psia", "P S I A"), ("psi", "P S I"), ("g RMS", "G R M S"), ("GEVS", "GEVS"), ("AlSi10Mg", "A L S I 10 M G"),
-    ("CT ", "C T "), ("CT,", "C T,"), ("CT.", "C T."), ("3U", "three-U"), ("XWB", "X W B"), ("F-22", "F 22"),
-    ("SDL's", "S D L's"), ("SDL", "S D L"), ("ESPA", "ESPA"), ("WR-08", "W R zero eight"), ("RF", "R F"),
-    ("NIST", "nist"), ("dB", "D B"), ("LEAP", "leap"), ("A350", "A 350"), ("FT-1", "F T 1"), ("TEMPEST-D", "tempest D"),
-    ("1,200", "twelve hundred"), ("1,005", "one thousand and five"), ("1,875", "eighteen seventy-five"),
-    ("1,000", "one thousand"), ("SN1", "S N 1"), ("SN2", "S N 2"), ("SN6", "S N 6"),
-    ("-20 to 80 \u00b0C", "minus twenty to eighty degrees Celsius"), ("0.125-inch", "eighth-inch"), ("1.15", "one point one five"),
-    ("7,000", "seven thousand"), ("699", "six hundred ninety-nine"), ("118.75", "one eighteen point seven five"),
-    ("2.25-inch", "two and a quarter inch"), ("10.5-inch", "ten and a half inch"), ("20.3", "twenty point three"),
+    ("Ti-6Al-4V", "titanium six four"), ("IN718", "I N seven eighteen"), ("Alloy 718", "alloy seven eighteen"),
+    ("316H", "three sixteen H"), ("ABD-900AM", "A B D nine hundred A M"), ("GTOP7", "G top seven"),
+    ("SGT6-5000F", "S G T six five thousand F"), ("SGT-700", "S G T seven hundred"),
+    ("501F-class", "five oh one F class"), ("501FC's", "five oh one F C's"), ("V2500", "V twenty-five hundred"),
+    ("ASTM F2077", "A S T M F twenty seventy-seven"), ("ASTM F2267", "A S T M F twenty-two sixty-seven"),
+    ("ASTM F382", "A S T M F three eighty-two"), ("GSI-191", "G S I one ninety-one"), ("510(k)", "five ten K"),
+    ("L4-L5", "L four L five"), ("L3", "L three"), ("L4", "L four"), ("L5", "L five"), ("BodyParts3D", "Body Parts 3 D"),
+    ("CC BY", "C C BY"), ("KLS", "K L S"), ("AMBNs", "A M B Ns"), ("AMBN", "A M B N"), ("PWR", "P W R"),
+    ("NRC", "N R C"), ("HFIR", "H F I R"), ("ORNL's", "O R N L's"), ("ORNL", "O R N L"), ("PSM's", "P S M's"),
+    ("EPRI's", "E P R I's"), ("CT", "C T"), ("CAD", "cad"), ("FDA's", "F D A's"), ("FDA", "F D A"), ("psi", "P S I"),
+    ("dpa", "D P A"), ("3D", "3 D"), ("9.520", "nine point five two zero"), ("10.00", "ten point zero zero"),
+    ("9.95", "nine point nine five"), ("0.55", "zero point five five"), ("5,270", "fifty-two seventy"),
+    ("4,764", "forty-seven sixty-four"), ("6,250", "sixty-two fifty"), ("6,500", "sixty-five hundred"),
+    ("6,000", "six thousand"), ("8,000", "eight thousand"), ("25,000", "twenty-five thousand"),
+    ("32,000", "thirty-two thousand"), ("row-1", "row one"),
 ]
+_SAY_RE = re.compile("|".join(r"(?<![\w-])" + re.escape(a) + r"(?![\w-])" for a, _ in sorted(SAY, key=lambda x: -len(x[0]))))
+_SAY_MAP = dict(SAY)
 
 
 def spoken(text):
-    for a, b in SAY:
-        text = text.replace(a, b)
-    return text
+    return _SAY_RE.sub(lambda m: _SAY_MAP[m.group(0)], text)

@@ -1,12 +1,13 @@
 """Compose the narrated cuts from the Blender renders (plain Python: Pillow, NumPy, Piper TTS, ffmpeg).
 
     python compose.py stills            # labeled exploded stills -> OUT/stills/
-    python compose.py part p1_injector  # one part's narrated cut -> OUT/video/
+    python compose.py evidence          # evidence panels -> OUT/stills/
+    python compose.py part e1_burner    # one part's narrated cut -> OUT/video/
     python compose.py full              # intro + all six parts + outro
-    python compose.py segment tests:p2_tank   # one re-cut segment for splice.py (also: segment credits)
 
-Inputs (not in git): renders under $DAL571_OUT/<part>/{exploded,assembly,tests}/, evidence images under
-$DAL571_EVIDENCE, the Piper voice at $PIPER_VOICE. Captions are written as .srt and burned in.
+Inputs (not in git): renders under $DAL637_OUT/<part>/{exploded,inplace,assembly,tests}/, evidence images under
+$DAL637_EVIDENCE, footage under $DAL637_FOOTAGE, the Piper voice at $PIPER_VOICE (``piper`` on PATH). Captions are
+written as .srt and burned in. Adapted from PR 598's aerospace cut (assemblies/scripts/compose.py there).
 """
 import csv
 import hashlib
@@ -25,8 +26,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import narration as N  # noqa: E402
 
-OUT = os.environ.get("DAL571_OUT", "/tmp/dal571/out")
-EVD = os.environ.get("DAL571_EVIDENCE", "/tmp/dal571/evidence_dl")
+OUT = os.environ.get("DAL637_OUT", "/tmp/dal637/out")
+EVD = os.environ.get("DAL637_EVIDENCE", "/tmp/dal637/evidence")
 VOICE = os.environ.get("PIPER_VOICE", "/tmp/piper_voices/en_US-ljspeech-high.onnx")
 WORK = os.path.join(OUT, "compose")
 W, H = 1280, 720
@@ -37,57 +38,46 @@ FONT = "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"
 FONTB = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
 
 META = {
-    "p1_injector": dict(id="P1-injector", name="NASA 1.2K lbf LOX/GH2 shear-coax injector (PC020)",
-                        mat="Inconel 625, laser powder bed fusion", grade="C",
-                        system="1.2K lbf LOX/GH2 thrust chamber on a test stand", sys_grade="D"),
-    "p2_tank": dict(id="P2-tank", name="SDL / Velo3D half-ESPA propellant tank", mat="Ti-6Al-4V, LPBF", grade="C",
-                    system="ESPA ring, ESPA-class microsatellite, propulsion module", sys_grade="B (ring), D (bus)"),
-    "p3_fuelnozzle": dict(id="P3-fuelnozzle", name="GE LEAP fuel nozzle tip", mat="CoCr, LPBF", grade="D",
-                          system="LEAP-class annular combustor, 19 nozzles", sys_grade="D"),
-    "p4_pylonbracket": dict(id="P4-pylonbracket", name="Arconic A350 XWB pylon bracket", mat="Ti-6Al-4V, LPBF",
-                            grade="C", system="A350 XWB wing, engine pylon, Trent XWB nacelle", sys_grade="D"),
-    "p5_kickbracket": dict(id="P5-kickbracket", name="F-22 cockpit kick-panel bracket", mat="Ti-6Al-4V, LPBF",
-                           grade="C", system="F-22 forward fuselage and cockpit", sys_grade="B (canopy), D"),
-    "p6_horn": dict(id="P6-horn", name="PolarCube 118.75 GHz corrugated feed horn", mat="AlSi10Mg, LPBF",
-                    grade="B", system="3U CubeSat with a spinning-reflector radiometer", sys_grade="B (frame), D"),
+    "e1_burner": dict(id="E1-h2-burner", name="Stuttgart micro-tube hydrogen injector", mat="IN718, LPBF",
+                      grade="B", system="hydrogen burner in one can of a 501F-class can-annular combustor",
+                      sys_grade="D"),
+    "e2_vane": dict(id="E2-cooled-vane", name="501F-class row-1 turbine vane (PSM GTOP7)",
+                    mat="ABD-900AM, powder bed fusion", grade="C, rebuilt here",
+                    system="first turbine stage of a 501F-class gas turbine", sys_grade="B (count, flow path), D"),
+    "i1_cage": dict(id="I1-interbody-cage", name="Stryker Tritanium PL interbody cage", mat="Ti-6Al-4V, LPBF",
+                    grade="B", system="lumbar spine, L4-L5 posterior interbody fusion (BodyParts3D anatomy)",
+                    sys_grade="B (anatomy), D (screws, rods)"),
+    "i3_plate": dict(id="I3-patient-specific", name="KLS Martin IPS mandible reconstruction plate",
+                     mat="CP titanium, laser sintered or machined", grade="B",
+                     system="mandible with a fibula free flap (BodyParts3D anatomy)",
+                     sys_grade="B (anatomy), D (flap, screws)"),
+    "n1_nozzle": dict(id="N1-debris-filter", name="Westinghouse AM debris-filtering bottom nozzle (AMBN)",
+                      mat="Alloy 718, LPBF", grade="C",
+                      system="lower end of a 17x17 PWR fuel assembly on the lower core plate",
+                      sys_grade="B (lattice), D"),
+    "n2_capsule": dict(id="N2-irradiation-capsule", name="ORNL LPBF 316H HFIR rabbit capsule",
+                       mat="316H stainless steel, LPBF", grade="B",
+                       system="HFIR flux trap: hydraulic tube, target basket, fuel elements, reflector",
+                       sys_grade="D"),
 }
 ORDER = list(META)
 
 EVIDENCE = {   # files in EVD, in panel order (credits in ../evidence_credits.csv)
-    "p1_injector": ["P1_nasa_2013_printed_injector.jpg", "P1_nasa_2013_injector_ct.jpg", "P1_nasa_1400313.jpg",
-                    "P1_nasa_rdre_hotfire.jpg"],
-    "p2_tank": ["P2_nasa_punch_espa.jpg", "P2_nasa_gpm_vibe.jpg", "P2_catalog_render.png"],
-    "p3_fuelnozzle": ["P3_us20140367494_fig3.png", "P3_nasa_grc_combustor_rig.jpg", "P3_catalog_render.png"],
-    "p4_pylonbracket": ["P4_commons_a350_pylon_side.jpg", "P4_commons_a350_pylon_aft.jpg", "P4_catalog_render.png"],
-    "p5_kickbracket": ["P5_usaf_190116-F-OD616-0001.jpg", "P5_usaf_f22_cockpit_museum.jpg"],
-    "p6_horn": ["P6_nasa_tempestd.jpg", "P6_nasa_gpm_tvac.jpg", "P6_catalog_render.png"],
+    "e1_burner": ["E1_nasa_C-98-1740_ldi_array.jpg", "E1_nasa_C-98-1739_laminated_injector.jpg", "E1_catalog_render.png"],
+    "e2_vane": ["E2_commons_v2500_hpt_ngv.jpg", "E2_gradeC_render.png", "E2_field_gradeD_render.png"],
+    "i1_cage": ["I1_catalog_render.png", "I1_catalog_lattice.png"],
+    "i3_plate": ["I3_catalog_render.png"],
+    "n1_nozzle": ["N1_us11120918_fig1.png", "N1_us11120918_fig4.png", "N1_catalog_render.png"],
+    "n2_capsule": ["N2_doe_ornl_printed_rabbit_capsule.jpg", "N2_catalog_render.png"],
 }
-FOOTAGE_DIR = os.environ.get("DAL571_FOOTAGE", "/tmp/dal571/footage")
-# Public-domain NASA test footage (NASA Image and Video Library), shown as representative tests, never as the part.
-# file: the "~medium.mp4" rendition of the nasa_id, saved under FOOTAGE_DIR; credits in ../evidence_credits.csv.
-FOOTAGE = {
-    "p1_injector": dict(file="v1.mp4", start=4.5, dur=9.0,
-                        what="NASA's 3D-printed rotating detonation rocket engine firing at Marshall, 2023",
-                        credit="NASA/MSFC, public domain (images.nasa.gov, PN068 HF-12)",
-                        say="Real footage: NASA's printed rotating detonation engine firing at Marshall in 2023. "
-                            "It is a representative hot fire, not this injector."),
-    "p2_tank": dict(file="v2.mp4", start=15.0, dur=8.0,
-                    what="The James Webb Space Telescope on Goddard's shaker table",
-                    credit="NASA/GSFC, public domain (images.nasa.gov)",
-                    say="Real footage: the Webb telescope on Goddard's shaker table, a representative "
-                        "vibration test, many times larger than this tank's."),
-    "p6_horn": dict(file="v3.mp4", start=44.0, dur=8.0,
-                    what="ICESat-2's ATLAS instrument going into a thermal vacuum chamber at Goddard",
-                    credit="NASA/GSFC, public domain (images.nasa.gov)",
-                    say="Real footage: ICESat-2's laser instrument going into a thermal vacuum chamber at Goddard, "
-                        "a representative thermal vacuum test."),
-}
-INTRO_FOOTAGE = dict(file="v4.mp4", start=15.0, dur=8.0,
+FOOTAGE_DIR = os.environ.get("DAL637_FOOTAGE", "/tmp/dal637/footage")
+# Public-domain footage (NASA Image and Video Library), shown as representative, never as the part; credits in
+# ../evidence_credits.csv. No per-part test footage is used in this cut.
+FOOTAGE = {}
+INTRO_FOOTAGE = dict(file="grx810_timelapse_medium.mp4", start=15.0, dur=8.0,
                      what="NASA Glenn printing its GRX-810 alloy by laser powder bed fusion, 2023",
                      credit="NASA/GRC, public domain (images.nasa.gov)",
-                     say="All six are made by laser powder bed fusion: a laser melts metal powder one thin layer at "
-                         "a time.")
-CATALOG_RENDER_CREDIT = "Catalog reconstruction (vertical-cloud-lab/aerospace-am-reference-parts, MIT)"
+                     say="All six are made by powder bed fusion: a laser melts metal powder one thin layer at a time.")
 
 
 def font(sz, bold=False):
@@ -177,91 +167,96 @@ def fit_image(path, w, h, bg=(10, 11, 14)):
 # ---------------------------------------------------------------------------------------------- charts
 
 def chart_points(kind, pid, p):
-    """Return (xs, ys in 0..1, x label, y label, notes, log) for a station chart; p is progress 0..1."""
+    """Return (xs, ys in 0..1, x label, y label, notes, log) for a station chart; p is progress 0..1. The curve
+    shapes are illustrative; the notes carry the numbers, all from thread 3's matrix notes or the part records."""
     t = np.linspace(0, 1, 200)
-    notes, log = [], False
-    if kind == "proof":
-        y = np.clip(np.minimum(t / 0.25, 1.0), 0, 1) * (t < 0.85) + (t >= 0.85) * np.clip(1 - (t - 0.85) / 0.1, 0, 1)
-        notes = {"P2-tank": ["proof: 600 psi (1.5 x MEOP)"],
-                 "P1-injector": ["proof at 1.2 x MEOP, each circuit,", "then helium leak check"],
-                 "P3-fuelnozzle": ["proof (14 CFR 33.64), 1-min hold,", "then leak check"]}.get(
-                     pid, ["proof pressure, then helium leak check"])
-        return t, y, "time", "pressure", notes, log
+
+    def ramp_hold(a, b):
+        return np.clip(t / a, 0, 1) * (t < b) + (t >= b) * np.clip(1 - (t - b) / 0.08, 0, 1)
+
+    def yield_curve(knee, top=0.8, drop=None):
+        y = np.where(t < knee, t / knee * top, top + (1 - top) * (1 - np.exp(-(t - knee) * 8)))
+        if drop is not None:
+            y = np.where(t > drop, y * np.clip(1 - (t - drop) * 6, 0.1, 1), y)
+        return y
+
+    def cycles():
+        return 0.5 + 0.4 * np.sin(2 * np.pi * 14 * t)
+
     if kind == "leak":
-        y = 0.9 * np.exp(-6 * t) + 0.05
-        notes = (["at MEOP: helium sniffer, helium vacuum,", "nitrogen pressure decay"] if pid == "P2-tank"
-                 else ["below the allowable rate"])
-        return t, y, "time", "leak rate (illustrative)", notes, log
-    if kind == "hold":
-        y = np.clip(t / 0.3, 0, 1) * (t < 0.88) + (t >= 0.88) * np.clip(1 - (t - 0.88) / 0.08, 0, 1)
-        return t, y, "time", "pressure", ["800 psi hold (2 x MEOP), SN1:", "no deformation, no leak"], log
-    if kind == "cycle":
-        y = 0.12 + 0.88 * (np.sin(2 * np.pi * 9 * t) > 0)
-        return t, y, "time", "pressure", ["50 to 400 psi, SN1", f"cycle {min(int(p * 80), 80)} of 80 (4 x mission safe life)"], \
-            log
-    if kind == "cycle_fail":
-        y = np.where(t < 0.9, 0.12 + 0.88 * (np.sin(2 * np.pi * 11 * t) > 0), 0.0)
-        n = min(int(p / 0.9 * 1005), 1005)
-        tag = "failed after 1,005 (SDL)" if p >= 0.9 else f"cycle {n:,}"
-        return t, y, "time", "pressure", ["SN2, cycled to failure", f"{tag}; 80 required"], log
-    if kind == "thermal":
-        y = 0.5 + 0.38 * np.sign(np.sin(2 * np.pi * 12 * t + 0.3))
-        return t, y, "time", "temperature", ["12 cycles, -20 to 80 \u00b0C, at MEOP (N2)", "13 thermocouples (SDL)"], log
-    if kind == "burst" and pid == "P3-fuelnozzle":
-        y = np.clip(t / 0.35, 0, 1) * (t < 0.88) + (t >= 0.88) * np.clip(1 - (t - 0.88) / 0.08, 0, 1)
-        return t, y, "time", "pressure", ["burst pressure (14 CFR 33.64), held:", "three tips, no burst"], log
-    if kind == "burst" and pid == "P1-injector":
-        y = np.where(t < 0.3, t / 0.3 * 0.55, np.where(t < 0.55, 0.55, np.where(t < 0.9, 0.55 + (t - 0.55) / 0.35 * 0.45,
-                                                                                   0.0)))
-        return t, y, "time", "pressure", ["third unit: 1.5 x MEOP, held,", "then taken to failure"], log
-    if kind == "burst":
-        y = np.where(t < 0.9, t / 0.9, 0.0)
-        return t, y, "time", "pressure", ["SN6: burst at 1,875 psi (4.7 x MEOP, SDL)",
-                                          "crack through the 0.125 in wall:", "leak before burst"], log
-    if kind == "vibe" and pid == "P3-fuelnozzle":
-        # engine hardware: sine sweep plus dwell at engine-order frequencies, not a spacecraft random spectrum
-        x = np.linspace(0, 1, 200)
-        y = 0.25 + 0.5 * np.exp(-((x - 0.55) / 0.06) ** 2) + 0.12 * np.sin(2 * np.pi * 9 * x) ** 2
-        return x, y, "frequency (sweep)", "response", ["sine sweep, then endurance at engine-order",
-                                                        "frequencies (OEM levels; illustrative)"], log
-    if kind == "vibe":
-        # GEVS component qualification random spectrum, resampled so the trace can be drawn progressively
-        lf = np.linspace(np.log10(20), np.log10(2000), 200)
-        la = np.interp(lf, np.log10([20, 50, 800, 2000]), np.log10([0.026, 0.16, 0.16, 0.026]))
-        note = ("GEVS qualification, 14.1 g RMS, 3 axes" if pid == "P2-tank"
-                else "protoflight random, GEVS levels, 14.1 g RMS")
-        return (lf - lf[0]) / (lf[-1] - lf[0]), (la - np.log10(0.01)) / (np.log10(0.3) - np.log10(0.01)), \
-            "frequency, 20 to 2,000 Hz", "PSD, g^2/Hz (log)", [note], True
-    if kind == "tvac":
-        y = 0.5 + 0.4 * np.sign(np.sin(2 * np.pi * 4 * t + 0.3))
-        return t, y, "time", "temperature", ["hot and cold plateaus (illustrative)"], log
-    if kind == "static":
-        x = np.linspace(0, 1, 200)
-        y = np.where(x < 0.45, x / 0.45 * 0.667, 0.667 + (1 - np.exp(-(x - 0.45) * 4)) / (1 - np.exp(-0.55 * 4)) * 0.333)
-        return x, y, "displacement", "load", ["limit load: no yield", "ultimate = 1.5 x limit"], log
-    if kind == "fatigue":
-        y = 0.5 + 0.4 * np.sin(2 * np.pi * 14 * t)
-        note = "to 2-3 design lives" if pid == "P4-pylonbracket" else "durability (if the category requires it)"
-        return t, y, "cycles", "load", [note], log
-    if kind == "hotfire":
-        y = np.clip(t / 0.08, 0, 1) * (t < 0.88) + (t >= 0.88) * np.clip(1 - (t - 0.88) / 0.05, 0, 1)
-        return t, y, "time", "chamber pressure", ["Pc 720 psia (PC020)", "two units, to 2 x the service life",
-                                                   "over 7,000 s on this design (NASA)"], log
+        notes = {"E1-h2-burner": ["proof, then helium leak test", "of the fuel circuit (illustrative trace)"],
+                 "N2-irradiation-capsule": ["each sealed capsule; ORNL's 2026 round robin:",
+                                            "3 of 8 failed at first and were rebuilt"]}.get(pid, ["below the allowable rate"])
+        return t, 0.9 * np.exp(-6 * t) + 0.05, "time", "leak rate (illustrative)", notes, False
     if kind == "flow":
-        return t, np.sqrt(t), "pressure drop", "flow", ["flow coefficient per circuit"], log
-    if kind in ("s11", "s11_post"):
-        y = 0.25 + 0.12 * np.sin(2 * np.pi * 5 * t) * np.exp(-((t - 0.5) ** 2) / 0.2)
-        return t, y, "110 to 127 GHz", "return loss (illustrative)", ["WR-08 band"], log
-    if kind == "pattern":
-        th = np.linspace(-40, 40, 200)
-        g = np.exp(-(th / 13.0) ** 2 * 1.39)
-        y = np.clip(1 + 10 * np.log10(np.maximum(g, 1e-4)) / 40, 0, 1)
-        return (th + 40) / 80, y, "angle, -40 to 40 deg", "gain (computed, illustrative)", \
-            ["measured gain 20.3 dB +-0.5 dB (NIST)"], log
-    if kind == "rough":
-        rng = np.random.default_rng(3)
-        y = 0.5 + 0.25 * np.convolve(rng.normal(size=220), np.ones(8) / 8, "same")[:200] * (1 - 0.55 * (t > 0.5))
-        return t, y, "trace length", "profile", ["Ra 7.6 \u00b5m built, 3.2 \u00b5m bead blasted (NIST/CU)"], log
+        return t, np.sqrt(t), "pressure drop", "flow", ["effective area of each circuit,", "hole-to-hole uniformity"], False
+    if kind == "rig":
+        return t, np.clip((t - 0.1) / 0.7, 0, 1), "time", "hydrogen in the fuel, 0 to 100 %", \
+            ["natural gas to 100 % H2: flashback margin,", "lean blowout, NOx and CO, dynamics",
+             "Stuttgart: 80 % H2 / 20 % CH4 at phi 0.55"], False
+    if kind == "hprig":
+        return t, np.clip(t / 0.3, 0, 1) * 0.6 + np.clip((t - 0.4) / 0.4, 0, 1) * 0.4, "time", \
+            "pressure, then hydrogen fraction", ["engine pressure and preheat,", "hydrogen blends to 100 %"], False
+    if kind == "gtengine":
+        notes = {"E1-h2-burner": ["the engine run is the maker's program:", "the part's instruments and data only"],
+                 "E2-cooled-vane": ["full load: thermocouples and", "thermo-crystals on the vanes (Siemens Energy)"]}[pid]
+        return t, ramp_hold(0.25, 0.9), "time", "engine load", notes, False
+    if kind == "field":
+        notes = {"E1-h2-burner": ["borescope at intervals; removal after ~8,000 h",
+                                  "Siemens Energy's SGT-700 burner: > 8,000 h", "at Philippsthal from 2017"],
+                 "E2-cooled-vane": ["borescope at intervals; removal at the", "first hot-gas-path interval",
+                                    "PSM: 25,000 h on two SGT6-5000F (plan ~32,000 h)"]}[pid]
+        return t, t, "time in service", "equivalent operating hours", notes, False
+    if kind in ("spine_static", "spine_shear"):
+        notes = ["ASTM F2077, worst-case construct", ">= 6 per static test (FDA)"]
+        return t, yield_curve(0.6, drop=0.92), "displacement", "load", \
+            notes + (["45 degree fixture"] if kind == "spine_shear" else []), False
+    if kind == "spine_torsion":
+        return t, yield_curve(0.5, top=0.75, drop=0.9), "rotation", "torque", \
+            ["ASTM F2077, worst-case construct", ">= 6 per static test (FDA)"], False
+    if kind in ("spine_fatigue", "spine_shear_fatigue", "spine_torsion_fatigue"):
+        n = min(int(p * 5e6), 5_000_000)
+        return t, cycles(), "cycles", "torque" if "torsion" in kind else "load", \
+            [f"cycle {n:,} of 5,000,000 (runout)", "load-cycles curve; >= 2 at runout (FDA)"], False
+    if kind == "subsidence":
+        return t, yield_curve(0.35, top=0.7), "displacement", "load", \
+            ["ASTM F2267: cage into foam blocks", "stiffness from the linear part"], False
+    if kind == "pushout":
+        return t, np.where(t < 0.55, t / 0.55, np.maximum(1 - (t - 0.55) * 3, 0.15)), "displacement", \
+            "push-out force", ["expulsion from foam blocks", "(draft ASTM method, as in K152304)"], False
+    if kind == "fourpoint":
+        return t, yield_curve(0.5, top=0.75), "deflection", "bending moment", \
+            ["ASTM F382: stiffness and strength,", "6 printed vs 6 predicate (plan)"], False
+    if kind == "fourpoint_fatigue":
+        return t, cycles(), "cycles", "bending moment", \
+            ["printed equivalent or better than", "the machined predicate (K163579)"], False
+    if kind == "static":
+        return t, yield_curve(0.6), "displacement", "load", \
+            ["axial (handling, holddown),", "lateral bending, thimble-screw joint"], False
+    if kind == "flowloop":
+        return t, t ** 2, "flow rate", "pressure drop", \
+            ["loss coefficient at PWR Reynolds numbers", "AMBN: traps particles up to 13x smaller",
+             "at the same pressure drop (Westinghouse)"], False
+    if kind == "debrisloop":
+        return t, np.where(t < 0.5, 0.65, 0.96), "standard nozzle, then AMBN", "debris resistance, 0 to 100 %", \
+            ["small-debris tests (Westinghouse):", "65 % to 96 %"], False
+    if kind == "fullloop":
+        return t, 0.5 + 0.3 * np.sin(2 * np.pi * 23 * t) * np.exp(-((t - 0.5) ** 2) / 0.3), "time", \
+            "rod vibration (illustrative)", ["fretting wear of the rods at the nozzle",
+                                             "debris fretting: 33.7 % of PWR fuel", "failures, 2011-2015 (IAEA)"], False
+    if kind == "gsi191":
+        return t, 0.1 + 0.8 * (1 - np.exp(-4 * t)), "debris added", "head loss at the core inlet", \
+            ["fibrous and particulate debris,", "with the new nozzle (with the NRC)"], False
+    if kind == "burst":
+        return t, np.where(t < 0.9, t / 0.9 * 0.82, 0.0), "time", "pressure", \
+            ["ORNL, water at 20 C: 5,270 +-120 psi", "(monolithic), 4,764 +-36 psi (welded caps);",
+             "capsule yield ~6,250-6,500 psi"], False
+    if kind == "proof":
+        return t, ramp_hold(0.3, 0.88), "time", "pressure", \
+            ["hydrostatic test of each welded capsule", "ORNL: 316H capsules to 6,000 psi"], False
+    if kind == "hfir":
+        return t, t, "irradiation time", "dose, dpa", ["one HFIR cycle: about 1 dpa",
+                                                      "ORNL's two: intact after ~1 and 2 dpa"], False
     return None
 
 
@@ -294,7 +289,7 @@ def draw_chart(img, kind, pid, p):
 
 def in_place(key):
     """The anchor in place: the assembly shot's last frame, from the high-quality hero render when there is one."""
-    hero = os.path.join(OUT, key, "hero", "f0120.png")
+    hero = os.path.join(OUT, key, "inplace", "f0120.png")
     return hero if os.path.exists(hero) else os.path.join(OUT, key, "assembly", "f0120.png")
 
 
@@ -426,8 +421,9 @@ def evidence_panel(key):
     linked = [r for r in rows if r["part_id"] == m["id"] and r["file"] == "(not shown)"]
     yy = H - 112
     for r in linked[:1]:
-        d.text((20, yy), f"Linked, not shown: {r['shows']} ({r['credit']}; {r['license']}).", font=font(13),
-               fill=(255, 190, 120))
+        for k, ln in enumerate(wrap_px(d, f"Linked, not shown: {r['shows']} ({r['credit']}; {r['license']}).",
+                                       font(13), W - 40)[:2]):
+            d.text((20, yy + 17 * k), ln, font=font(13), fill=(255, 190, 120))
     return img
 
 
@@ -609,6 +605,7 @@ def add_tests(cut, key):
     m = META[key]
     nar = N.PARTS[key]
     tl = json.load(open(os.path.join(OUT, key, "tests", "timeline.json")))
+    rows = {r["row_id"]: r for r in csv.DictReader(open(os.path.join(HERE, "..", "test_order.csv")))}
     vis_t = vis_rows(key, "tests")
     n_st = len(tl["stations"])
     for i, s in enumerate(tl["stations"]):
@@ -616,7 +613,8 @@ def add_tests(cut, key):
         b = s["f_end"] + (6 if i == n_st - 1 else 0)
         line = nar["tests"].get(s["row_id"], f"Test {s['seq']}: {s['test']}.")
         d_nar = cut.say(line, f"{key}-t{i}")
-        src = s["source"]
+        row = rows.get(s["row_id"], s)
+        src = row["source"]
         last = None
         # when the line outlasts the clip, hold on the station's action (the flame, the spray, the rupture) rather
         # than on its last frame, when most stations have already stopped
@@ -628,8 +626,8 @@ def add_tests(cut, key):
                 continue
             img = render_frame(pth)
             p = (fr - s["f_start"]) / max(s["f_end"] - s["f_start"], 1)
-            img = text_block(img, [(f"Test {s['seq']} of {n_st}: {s['test']}", "title"),
-                                   (s["standard"], ""), (f"Order: {src}", "accent")], width=600, title_size=19,
+            img = text_block(img, [(f"Test {s['seq']} of {n_st}: {row['test']}", "title"),
+                                   (row["standard"], ""), (f"Order: {src}", "accent")], width=600, title_size=19,
                              size=14)
             img = draw_chart(img, s["station"], m["id"], p)
             r = vis_t.get(fr)
@@ -645,16 +643,18 @@ def add_tests(cut, key):
             cut.hold(extra)
 
 
+TRUE_SCALE = {"gtengine", "field", "reactor", "pool", "hfir"}   # wide shot pushing in on the part
+
+
 def action_frame(s):
-    """The frame a station holds on while its narration finishes (timelines written since the final-matrix re-cut
-    carry ``fail``; older ones hold on their last frame, as the released P4, P5 and P6 cuts do)."""
+    """The frame a station holds on while its narration finishes."""
     f0, f1 = s["f_start"], s["f_end"]
     if s["fail"]:
-        return f1 - 1                    # crack and spray showing
+        return f1 - 1                    # rupture showing
     if s["station"] == "cutup":
         return f0 + 18                   # blade back up, section showing
-    if s["station"] == "engine":
-        return f1 - 4                    # pushed in on the tip
+    if s["station"] in TRUE_SCALE:
+        return f1 - 4                    # pushed in on the part
     return f0 + 13
 
 
@@ -683,13 +683,18 @@ def cmd_part(key):
     print("video", out, f"{dur:.1f} s")
 
 
+def matrix_commit():
+    src = next(csv.DictReader(open(os.path.join(HERE, "..", "test_order.csv"))))["source"]
+    return src.rsplit("@", 1)[-1].strip()
+
+
 def credits_card():
-    return title_card(["Sources and credits", "assemblies/README.md and evidence_credits.csv"],
-                      "Test order: thread 3's final matrix (155a475, PR 590); parts 1 and 2 were cut from a92010e and "
-                      "parts 4 to 6 from its draft (0799ca6e), whose order for them is the same. Narration: Piper TTS, "
-                      "LJSpeech voice (public domain). Images and test footage: NASA, U.S. Air Force, U.S. Space Force "
-                      "(public domain); A350 pylon photos: Julian Herzog (CC BY 4.0, resized); NASA/JPL-Caltech "
-                      "(credited); the catalog's own reconstructions (MIT).")
+    return title_card(["Sources and credits", "assemblies/cross-field/README.md and evidence_credits.csv"],
+                      f"Test order: thread 3's test matrix (issue 638, {matrix_commit()}). Anatomy: BodyParts3D 4.0, "
+                      "Database Center for Life Science (CC BY 4.0), a reference body, not a patient. Narration: Piper "
+                      "TTS, LJSpeech voice (public domain). Images and footage: NASA and US patent drawings (public "
+                      "domain); ORNL / U.S. Department of Energy (credited); Olivier Cleynen, Wikimedia Commons (CC "
+                      "BY-SA 3.0, resized); the catalog's own reconstructions (MIT).")
 
 
 def add_credits(cut):
@@ -698,28 +703,11 @@ def add_credits(cut):
     cut.hold(max(4.0, d_nar))
 
 
-def cmd_segment(what):
-    """One re-cut segment, for splice.py: ``tests:<key>`` (a part's test sequence) or ``credits``. Encoded near
-    lossless, since splice.py encodes it again with the parts of the old cuts it keeps."""
-    cut = Cut("segment-" + what.replace(":", "-"))
-    if what == "credits":
-        add_credits(cut)
-        name = "credits"
-    else:
-        key = what.split(":", 1)[1]
-        add_tests(cut, key)
-        name = f"{META[key]['id']}-tests"
-    d = os.path.join(OUT, "segments")
-    os.makedirs(d, exist_ok=True)
-    out, dur = cut.encode(os.path.join(d, f"{name}.mp4"), crf=10)
-    print("segment", out, f"{dur:.3f} s")
-
-
 def cmd_full():
     cut = Cut("full")
     cut.frame(title_card(["Where the parts sit and how they're tested",
-                          "Six metal AM parts, their systems and their test sequences"],
-                         "DAL issue 568, thread 2 (issue 571). Draft renders: Blender Cycles on a 4-core runner."))
+                          "Six metal AM parts from turbines, spines, jaws and reactors"],
+                         "DAL issue 569, thread 2 (issue 637). Draft renders: Blender Cycles on a 4-core runner."))
     d_nar = cut.say(N.INTRO, "intro")
     cut.hold(max(4.0, d_nar))
     add_footage(cut, INTRO_FOOTAGE, "intro-footage", label="How the parts are made (real footage)")
@@ -728,8 +716,8 @@ def cmd_full():
             add_part(cut, key)
     add_credits(cut)
     os.makedirs(os.path.join(OUT, "video"), exist_ok=True)
-    out, dur = cut.encode(os.path.join(OUT, "video", "six-parts-full-cut.mp4"))
-    with open(os.path.join(OUT, "video", "six-parts-full-cut.chapters.txt"), "w") as fh:
+    out, dur = cut.encode(os.path.join(OUT, "video", "cross-field-six-parts-full-cut.mp4"))
+    with open(os.path.join(OUT, "video", "cross-field-six-parts-full-cut.chapters.txt"), "w") as fh:
         fh.write("0:00 Introduction\n")
         for s, title in cut.markers:
             fh.write(f"{int(s) // 60}:{int(s) % 60:02d} {title}\n")
@@ -744,8 +732,6 @@ if __name__ == "__main__":
         cmd_part(sys.argv[2])
     elif c == "full":
         cmd_full()
-    elif c == "segment":
-        cmd_segment(sys.argv[2])
     elif c == "evidence":
         os.makedirs(os.path.join(OUT, "stills"), exist_ok=True)
         for key in ORDER:
