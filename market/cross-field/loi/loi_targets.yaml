@@ -430,14 +430,20 @@ targets:
     region: national
     target_type: gas-turbine-oem
     relation_to_part: >-
-      sponsors university work on printed hydrogen injectors: it is the industry partner on Penn State's DOE
-      project on hybrid-additive fuel injectors for hydrogen (OSTI 2483903) and on San Diego State's DOE UTSR
-      project on design practices for printed micromix hydrogen combustors, and UC Irvine's DOE multipoint-array
-      hydrogen injector project plans its demonstration at Solar Turbines.
+      sponsors university work on printed hydrogen injectors: it is the industry partner on Penn State's DOE project
+      on hybrid-additive fuel injectors for hydrogen (OSTI 2483903) and on San Diego State's DOE UTSR project on
+      design practices for printed micromix hydrogen combustors, and UC Irvine's DOE multipoint-array hydrogen
+      injector project plans its demonstration at Solar Turbines. Its own engineers published the design and
+      verification of a fully interchangeable production injector printed by laser powder-bed fusion to match the
+      legacy DLE injector (GT2024-122064).
     role_to_approach: Combustion engineering manager who sponsors the university hydrogen-injector projects
+    public_speaker: >-
+      Ryan Ehlig, Solar Turbines (first author of 'Design and Verification of a Fully Interchangeable Additively
+      Manufactured Production Injector', ASME Turbo Expo 2024, GT2024-122064)
+    public_speaker_source: https://doi.org/10.1115/GT2024-122064
     email_hook: >-
-      You already sponsor university work on printed hydrogen injectors, and as-printed roughness is one of its
-      open questions.
+      Your engineers have printed a fully interchangeable production injector, and as-printed roughness in hydrogen
+      service is one of the open questions your university projects study.
     gain: >-
       Another university source of printed injector coupons with measured roughness and alloy data.
     letter_they_provide: >-
