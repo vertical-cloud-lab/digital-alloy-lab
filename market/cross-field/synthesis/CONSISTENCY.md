@@ -22,7 +22,7 @@ to the threads yet. The requests that follow from these checks are in [`REQUESTS
 | [C3](#c3-i1s-regional-makers-thread-1s-fda-lookup-against-thread-4) I1's regional makers | **Thread 4**: Addivation is in Reno by FDA's registration data, and Xtant sells TiPlus cages that thread 1 files under Germany; thread 1's Utah row also counts Innovasis twice | Thread 1's state table: Utah 4 holders, Nevada 2. The ranking already uses thread 4's targets; no market number moves | Thread 1 (and a note for thread 4) |
 | [C4](#c4-values-of-time-the-twin-against-thread-1s-head) Values of time | **They match** for all six parts, N1 included | None. The campaign records name thread 1's earlier commit; the values were read again at report time | None |
 | [C5](#c5-calendar-time-thread-3s-mid-case-against-the-twins-days) Calendar time | **Both**, for different things: thread 3 counts one pass of qualification at mid durations; the twin counts from funding, with discovery, failures and retries | Pages quote both, labeled. E2 and N1 fall outside five years for different reasons | Thread 3 (a sentence) |
-| [C6](#c6-printability-what-ft-1-can-print-today) Printability | **Threads 3 and 5**: FT-1 prints AlSi10Mg and 316L today, not IN718, Ti-6Al-4V or a superalloy | Thread 1's six "on FT-1" labels and thread 4's letters for five parts (58 of 65 targets) need the alloy caveat | Threads 1, 2, 4 |
+| [C6](#c6-printability-what-ft-1-can-print-today) Printability | **Threads 3 and 5**: FT-1 prints AlSi10Mg and 316L today, not IN718, Ti-6Al-4V or a superalloy | Five of thread 1's six "on FT-1" labels (N2's holds in 316L) and thread 4's letters for five parts (58 of 65 targets) need the alloy caveat | Threads 1, 2, 4 |
 | [C7](#c7-the-twin-ran-on-thread-3-at-2b3bc42-not-its-head) The twin's copy of thread 3 | **Thread 3's head**; the twin read `2b3bc42` | Two rows' costs and one specimen count; no gate day moves; spend moves by at most a few thousand dollars | Thread 5 (with the rerun) |
 | [C8](#c8-small-differences-with-no-downstream-effect) Small differences | The test order and the letters' volumes match; I3's printed plate is Ti-6Al-4V (thread 3), not CP Ti (thread 2) | Thread 2's I3 narration, caption and title card | Thread 2 |
 
@@ -30,8 +30,8 @@ to the threads yet. The requests that follow from these checks are in [`REQUESTS
 
 - **Two checks change words, not numbers.** Thread 2 says PSM prints the E2 vane in ABD-900AM; the paper it cites
   (GT2023-102648) never says what the vanes in service are made of, and calls ABD-900AM "a potential candidate
-  material" (C1). And six labels in thread 1, and the first-article lines of 58 of thread 4's 65 letters, say a part
-  prints on FT-1 without saying FT-1 can't print that part's alloy today (C6).
+  material" (C1). And five of thread 1's six FT-1 labels, and the first-article lines of 58 of thread 4's 65 letters, say a
+  part prints on FT-1 without saying FT-1 can't print that part's alloy today (C6).
 - **E2's size moves no number either.** Thread 1 prices any row-1 segment from heavy-duty set prices, and the twin
   has no size input for E2. But "full-size slice on FT-1" no longer fits the rebuilt vane, which thread 2 says is too
   big for FT-1 even sliced; the first article becomes a trailing-edge coupon (C2).

@@ -19,8 +19,8 @@ burner tip $182 ($368M a year of premix burners) with 5. The debris filter (N1),
 (N2) follow at $45, $40 and $7.5. The top three hold in all 36 one-at-a-time moves, and the cage stays first in 34.
 **Across both waves, the cage and the vane score 22 and 7 times the aerospace leader**, the feed horn P6, and the
 burner tip is level with it (911 against 978). The injector (P1) and the kick-panel bracket (P5) come fifth and
-sixth. That is mostly market size: the cage and vane markets are 100 and 180 times the horn's 2,440 feed horns a
-year. And none of these six prints on FT-1 in its own alloy today, as the horn did. FT-1 runs AlSi10Mg and 316L;
+sixth. That is mostly market size: the cage and vane markets are 100 and 180 times the horn's ($9.76M a year for
+2,440 feed horns). And none of these six prints on FT-1 in its own alloy today, as the horn did. FT-1 runs AlSi10Mg and 316L;
 these parts are titanium, IN718, Alloy 718, a nickel superalloy or 316H.
 
 **On the twin (simulated), only the capsule and the jaw plate get approved within five years in every arm, and the
@@ -33,8 +33,8 @@ and never with the others. The limit there is the material, then time: rupture d
 vertical lab's 24-28 programs, and 104 of 187 first articles fail. For the cage outside BOFN it is the powder's
 oxygen after ten reuses and pKGFN's search, not the specimen count ([What it would take](#what-it-would-take-e2-and-i1-outside-bofn)).
 Adding the twin to the rule leaves the top three as they are. The consistency check finds words to fix, not numbers.
-Thread 2 says PSM prints the vane in ABD-900AM, which its own source calls only a candidate. Six of thread 1's labels
-and 58 of thread 4's 65 letters offer parts "on FT-1" in alloys FT-1 can't print. And the rebuilt vane is too big for
+Thread 2 says PSM prints the vane in ABD-900AM, which its own source calls only a candidate. Five of thread 1's six FT-1
+labels and 58 of thread 4's 65 letters offer parts "on FT-1" in alloys FT-1 can't print. And the rebuilt vane is too big for
 the "full-size slice" they promise. No input to the ranking moves ([CONSISTENCY.md](CONSISTENCY.md)). The fixes are
 drafted, not posted, in [REQUESTS.md](REQUESTS.md).
 
@@ -174,7 +174,8 @@ sets. Those design values are stress-rupture lives at 900 C and 200 MPa, measure
 lot-to-lot offset, and judged as the mean less one standard deviation against 500 h. More specimens make that
 estimate steadier but don't lower the bar, and the scatter is mostly between lots, so the specimen count isn't the
 limit. The material is: in thread 5's stand-in truth only 0.64% of random designs meet every requirement, after the
-rupture base was raised once to get there, and the first articles fail the fine-feature check. Time is the second
+rupture base was raised once to get there, and first articles, judged on the fine features and the property margin
+together, fail often. Time is the second
 limit. Each failed set starts a new program with its own 1,000-10,000 h rupture tests. Thread 3's G5 rows then add
 455-1,370 days of long-term rupture and field service after G4, so even a seed with no failure after G1 would finish
 around day 1,820-1,870 (est.), at the edge of the 1,826-day horizon. What would change it, without loosening the
