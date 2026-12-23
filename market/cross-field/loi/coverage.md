@@ -67,13 +67,18 @@ T3, would move N1 out. This run found none, so the six anchors stand and no alte
   - SINTX Technologies (Salt Lake City): contract manufacturer of silicon nitride cages, not titanium.
 - **Stryker's Facial iD (patient-specific CMF plates).** In the medical catalog; Stryker's spine business moved to
   VB Spine, and one Stryker row was enough for this round.
-- **Onkos Surgical and Paragon 28's other printed implants.** In the catalog; not patient-specific titanium plates.
+- **Onkos Surgical and Paragon 28's other printed implants.** In the catalog. Paragon 28's patient-specific printed
+  titanium lattice plates (K183011, first cleared by Additive Orthopaedics) are in its I3 row.
 - **Other regional I3 makers: none found in FDA's records.** A search of FDA's 510(k) data (openFDA, 2026-12-23)
   for devices with "patient-specific", "personalized" or "custom" in the name, and for bone and cranial plates
   (product codes JEY and GWO), from applicants in Utah and the Intermountain West, found only Paragon 28's MAVEN
   patient-specific instruments (K202019, K223227) and 3D Systems' VSP PEEK cranial implant (K231834). Both
   companies already have I3 rows. The other plate clearances in the region date from 2014 or earlier (one is
-  Innovasis's cranial system, K141644).
+  Innovasis's cranial system, K141644). FDA's registration data, which show where a device is listed now whoever
+  cleared it, add Paragon 28's listing of Additive Orthopaedics' patient-specific printed lattice plates (K183011),
+  now in its row. They also list regional makers of standard bone-fixation plates (product code HRS), such as The
+  Orthopaedic Implant Company (Reno), OsteoCentric Technologies (Logan) and McGinley Orthopaedic Innovations
+  (Casper), none of them patient-specific.
 
 ## Nuclear (N1, N2)
 

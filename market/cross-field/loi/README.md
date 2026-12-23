@@ -192,8 +192,9 @@ Each row gives its reasons in `likelihood_reason` and `value_reason`.
   Systems (Littleton, Colorado) says it provided expertise in process controls, design optimization, AM workflows
   and regulatory strategy for it; DHA's own article names no company.
   - No Utah hospital was found making printed titanium implants at the point of care.
-  - The regional I3 targets are Paragon 28 (now Zimmer Biomet) and 3D Systems. FDA's 510(k) data show no other
-    maker of patient-specific devices or recent bone plates in the region (see [`coverage.md`](coverage.md)).
+  - The regional I3 targets are Paragon 28 (now Zimmer Biomet) and 3D Systems. FDA's 510(k) and registration data
+    show no other regional maker of patient-specific devices; the region's other plate makers sell standard
+    plates (see [`coverage.md`](coverage.md)).
   - FDA's records show Paragon 28's titanium talus spacer is made at FIT Production in Germany and DOT America in
     Indiana. In 2024 FDA approved moving its inspection, labeling and packaging to Englewood, Colorado
     ([HDE supplements](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfhde/hde.cfm?id=H200001S006)). A
