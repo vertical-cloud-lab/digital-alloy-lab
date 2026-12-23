@@ -708,6 +708,13 @@ T_AIM_ABOVE = 20.0                  # aim at the furnace axis, this far above th
 T_BOX_XY = (45.0, 230.0)            # the Pi + screen box's back on the cabinet top, beside the dock
 CM3_LENS = 10.5                     # Camera Module 3 (standard): lens front ahead of the board's front face
 T_SOCK_Z = -5.0                     # the rod socket's axis, in the pod's frame (board front face at z = 0)
+# The Camera Module 3 is turned over in its pod (23 Dec), so its connector, on the board's bottom edge, faces the rod:
+# its ribbon then leaves the pod's lid on the rod's side instead of doubling back over the lid, which saves about 30 mm
+# of cable (cable.py). Turn the picture 180 deg in software (picamera2's Transform(hflip=1, vflip=1)).
+T_CAM_FLIP = True
+POD_OW = 25.0 + 2 * FIT + 2 * WALL + 1.0                       # the pod's outside, square: 31.6
+POD_CY = 2.5 if T_CAM_FLIP else -2.5                            # the pod is centered on the board, not on the lens
+POD_SOCK_TOP = POD_CY + POD_OW / 2 + 21.5                       # the rod socket's top end, along +y
 
 
 def cm3(wide: bool = True) -> cq.Workplane:
@@ -740,7 +747,7 @@ def top_geometry(model=None) -> dict:
     ey = np.cross(ez, ex)                                       # up and back, toward the cabinet: the rod's way
     board = lens + ez * CM3_LENS                                # the board's front face
     rod_at = lambda s: board + ez * T_SOCK_Z + ey * s                # noqa: E731 - a point on the rod's axis
-    s0 = 35.5 - T_ROD_IN                                        # rod's end inside the socket (its top at y = 35.5)
+    s0 = POD_SOCK_TOP + 0.7 - T_ROD_IN                         # rod's end inside the socket
     rod0, rod1 = rod_at(s0), rod_at(s0 + T_ROD[1])
     grip = rod_at(s0 + T_ROD[1] - T_GRIP)
     j2 = grip + ez * 22.0                                       # the clamp's joint, above the rod
@@ -829,15 +836,15 @@ def top_pod(g: dict) -> list[Piece]:
     on its top for the 3/8 in rod (an M3 set screw into a heat-set insert)."""
     o = g["base"]
     m_pod = frame_matrix(g["board"] - o, g["ex"], g["ey"], g["ez"])
-    cy = -2.5                                                       # the box is centered on the board, not the lens
-    ow = 25.0 + 2 * FIT + 2 * WALL + 1.0
+    cy, ow = POD_CY, POD_OW                                         # the box is centered on the board, not the lens
+    cam_holes = [(x, -y) for x, y in CM3_HOLES] if T_CAM_FLIP else CM3_HOLES     # turned over: connector toward +y
     body = rbox(0, cy, ow, ow, -CM3_LENS - 3.5, 4.0, 4.0)
     body = body.cut(rbox(0, cy, ow - 2 * WALL, ow - 2 * WALL, -CM3_LENS - 0.5, 5.0, 2.0))
     body = body.cut(cyl(12.0, -CM3_LENS - 5, -CM3_LENS))                                  # the lens looks out here
     body = body.cut(cyl(25.6, -CM3_LENS - 4.5, -CM3_LENS - 2.3))                          # recess: 25 mm window
-    for x, y in CM3_HOLES:
+    for x, y in cam_holes:
         body = body.union(cyl(4.6, -CM3_LENS - 0.6, 0.0, x, y))
-    body = holes(body, CM3_HOLES, PILOT_M2, -CM3_LENS + 1, 0.5)
+    body = holes(body, cam_holes, PILOT_M2, -CM3_LENS + 1, 0.5)
     top_y = cy + ow / 2
     sock = cq.Workplane("XZ").circle(9.0).extrude(-22.0).translate((0, top_y - 0.5, T_SOCK_Z))
     body = body.union(sock)
@@ -847,16 +854,17 @@ def top_pod(g: dict) -> list[Piece]:
     lid = rbox(0, cy, ow, ow, 4.0, 6.5, 4.0).union(
         rbox(0, cy, ow - 2 * WALL - 0.4, ow - 2 * WALL - 0.4, 2.0, 4.0, 2.0))
     lid = lid.cut(rbox(0, cy, ow - 4 * WALL, ow - 4 * WALL, 1.5, 4.2, 1.0))
-    lid = lid.cut(box(-9.0, 9.0, cy - ow / 2 + WALL + 0.5, cy - ow / 2 + WALL + 2.5, 1.0, 7.0))   # ribbon slot
+    sy = (cy + ow / 2 - WALL - 2.5) if T_CAM_FLIP else (cy - ow / 2 + WALL + 0.5)   # ribbon slot, at the connector's end
+    lid = lid.cut(box(-9.0, 9.0, sy, sy + 2.0, 1.0, 7.0))
     return [
         Piece("top_camera_pod", "top", moved(body.val(), m_pod), "print", PRINT_COL["top"],
               "round the Camera Module 3; rod socket on top; print on its front face", "pod", "ASA",
               body.val().translate(cq.Vector(0, 0, CM3_LENS + 3.5))),
         Piece("top_pod_lid", "top", moved(lid.val(), m_pod), "print", PRINT_COL["top"],
-              "closes the pod; slot for the ribbon", "pod", "ASA",
+              "closes the pod; slot for the ribbon at the rod's end", "pod", "ASA",
               lid.val().rotate(cq.Vector(0, 0, 0), cq.Vector(1, 0, 0), 180).translate(cq.Vector(0, 0, 6.5))),
-        Piece("cm3_top", "top", moved(cm3(False).val(), m_pod), "bought", PCB, "Camera Module 3 (standard lens)",
-              "pod"),
+        Piece("cm3_top", "top", moved(cm3(False).rotate((0, 0, 0), (0, 0, 1), 180 if T_CAM_FLIP else 0).val(),
+                                      m_pod), "bought", PCB, "Camera Module 3 (standard lens)", "pod"),
     ]
 
 
@@ -939,6 +947,8 @@ def placements(model=None) -> dict:
 def all_pieces(with_context=True) -> list[Piece]:
     g = top_geometry()
     P = front_unit_dual() + door_unit() + top_unit(g)
+    import cable                                # the top unit's camera cable, along its route (cable.py)
+    P.append(cable.cable_piece(g))
     if with_context:
         P += front_context() + door_context()
     return P
@@ -1047,6 +1057,7 @@ def export(P: list[Piece], units=("front", "door", "top")) -> dict:
 
 
 ONE_PART = {"magnetic_base", "base_arms", "base_clamp"}
+CABLE_TOUCHES = {"cm3_top", "top_camera_pod", "top_pod_lid", "rod"}   # where the camera cable touches by design
 
 
 def clearances(P: list[Piece]) -> dict:
@@ -1071,7 +1082,11 @@ def clearances(P: list[Piece]) -> dict:
                     continue                    # pieces of one bought part (the Neoteck base, its arms and clamp)
                 v = a.shape.intersect(b.shape).Volume()
                 if v > 0.5:
-                    out.append(dict(unit=u, a=a.name, b=b.name, overlap_mm3=round(v, 2)))
+                    rec = dict(unit=u, a=a.name, b=b.name, overlap_mm3=round(v, 2))
+                    if "camera_cable" in (a.name, b.name) and {a.name, b.name} & CABLE_TOUCHES:
+                        rec["by_design"] = ("the cable is drawn as a 3 mm bar along its center line: it plugs into the "
+                                            "camera, goes out through the pod lid's 2 mm slot and lies on the rod")
+                    out.append(rec)
     return {"overlaps": [o for o in out if o["overlap_mm3"] > 0.5 and "by_design" not in o],
             "by_design": [o for o in out if "by_design" in o], "pairs_checked": len(out)}
 
@@ -1095,7 +1110,7 @@ def lid_swing(P: list[Piece], model=None, angles=range(0, 106, 15)) -> dict:
     return out
 
 
-ARM_PIECES = {"base_arms", "base_clamp", "rod", "top_camera_pod", "top_pod_lid", "cm3_top"}
+ARM_PIECES = {"base_arms", "base_clamp", "rod", "top_camera_pod", "top_pod_lid", "cm3_top", "camera_cable"}
 
 
 if __name__ == "__main__":
