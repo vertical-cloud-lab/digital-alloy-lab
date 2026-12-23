@@ -1,6 +1,7 @@
 url,files,result,how,runner_http,checked
 https://3dprint.com/329638/walter-reed-to-make-point-of-care-medical-devices/,loi_targets.yaml,ok,runner,200,2026-12-23
 https://3dprintingindustry.com/news/how-siemens-energy-is-using-additive-manufacturing-to-take-hydrogen-operation-of-gas-turbines-to-100-by-2030-229762/,loi_targets.yaml,ok,runner,200,2026-12-23
+https://3dprintingindustry.com/news/vericors-gas-turbine-to-use-parker-aerospace-3d-printed-parts-157390/,coverage.md,ok,runner; read the June 2019 report of Parker's printed TF50F fuel nozzles for Vericor,200,2026-12-23
 https://accessgudid.nlm.nih.gov/devices/00840067208458,loi_targets.yaml,ok,runner,200,2026-12-23
 https://accessgudid.nlm.nih.gov/devices/08720246785968,loi_targets.yaml,ok,runner,200,2026-12-23
 "https://acnnewswire.com/press-release/english/63026/mitsubishi-power-concludes-licensing-agreement-with-aubert-&-duval,-leading-manufacturer-of-additive-manufacturing-metal-powders",loi_targets.yaml,ok,runner,200,2026-12-23

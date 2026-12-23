@@ -45,6 +45,12 @@ buyers (oil-and-gas valve makers and operators) were not searched this round.
   cites the paper through an Edison answer, and the paper was not found here. Baker Hughes' own ASME papers were:
   it redesigned the Frame 5/1 stage 1 nozzle (GT2024) and a PGT5A nozzle (GT2025) for printing, so it has a row on
   those.
+- **Parker Aerospace's gas turbine fuel nozzle business (national).** 3D Printing Industry reported in June 2019
+  that its PowerGen Division would print the fuel atomization nozzles for Vericor's TF50F oil-field gas turbine,
+  Parker Aerospace's first contract for printed fuel nozzles
+  ([3D Printing Industry](https://3dprintingindustry.com/news/vericors-gas-turbine-to-use-parker-aerospace-3d-printed-parts-157390/)).
+  Parker's own pages and the release's reprints refused every automated request (runner, lab network, browser), so
+  it is a lead for an E1 row in a later round rather than a row now.
 - **Commercial creep laboratories outside the region.** Not added: INL, Utah State and Colorado School of Mines
   cover creep testing in the region.
 
