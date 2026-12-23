@@ -313,4 +313,4 @@ and coverage notes. [`link_check.csv`](link_check.csv) has the result for each.
   (Turbomachinery Magazine). In February 2026 HydrogenPro said all 40 of its electrolyzers there had run at 100 %
   load during commissioning, but no source read says whether blending at the turbines began.
 - Which FY2027 CINR deadlines apply to an NSUF-2 proposal for a printed capsule? The FY2026 cycle took letters of
-  intent in January and full applications in June, but the FY2027 call was not found.
+  intent in January and full applications in June, but the FY2027 call was not found (searched 2026-12-23).
