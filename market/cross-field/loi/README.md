@@ -65,7 +65,7 @@ out of date or breaks a rule.
 ## The ranked list
 
 <!-- BEGIN:top -->
-60 targets at 52 organizations, 42 of the rows at companies; 32 in Utah or the Intermountain West (13 in Utah); 11 with a named public speaker; 5 with a volume figure of their own; volumes from thread 1's `part_volumes.csv` at commit 9eb8c200 (estimates). Score in brackets is likelihood x value; the CSV has every row, with roles and reasons.
+60 targets at 52 organizations, 42 of the rows at companies; 32 in Utah or the Intermountain West (13 in Utah); 12 with a named public speaker; 5 with a volume figure of their own; volumes from thread 1's `part_volumes.csv` at commit 9eb8c200 (estimates). Score in brackets is likelihood x value; the CSV has every row, with roles and reasons.
 
 | Part | 1 | 2 | 3 | 4 | 5 |
 |---|---|---|---|---|---|
@@ -189,12 +189,15 @@ Each row gives its reasons in `likelihood_reason` and `value_reason`.
 - **E1: the region's hydrogen plant is real, but its burners come from the turbine maker.** IPP Renewed's two
   M501JAC units were delivered in 2023 and began commercial operation in 2025, built for a start on a 30 % hydrogen
   blend. The project's spokesperson said Mitsubishi says they could burn 100 % hydrogen once their fuel nozzles are
-  replaced
-  ([Industrial Info, January 2026](https://www.industrialinfo.com/news/article/new-energyai-ecosystem-takes-shape-in-utah--352263)),
-  which is the burner-tip change this part stands for. Sources disagree on the 100 % date: 2045 according to
-  Mitsubishi Power and POWER Engineering, 2035 according to a January 2026 trade article. Regional research
-  partners exist: the University of Utah's flashback modeling and the Colorado School of Mines. NIST in Boulder
-  runs hydrogen fatigue tests (role only).
+  replaced ([Industrial Info, January
+  2026](https://www.industrialinfo.com/news/article/new-energyai-ecosystem-takes-shape-in-utah--352263)), which is
+  the burner-tip change this part stands for. Mitsubishi's own 2025 Technical Review paper says it applied metal
+  additive manufacturing to a modified nozzle that lowers backfire risk in the prototype 100 % hydrogen combustor
+  for its large JAC turbines ([MHI Technical Review
+  62(3)](https://www.mhi.com/technology/review/sites/g/files/jwhtju2326/files/2025-09/e623020_1.pdf)). Sources
+  disagree on the 100 % date: 2045 according to Mitsubishi Power and POWER Engineering, 2035 according to a January
+  2026 trade article. Regional research partners exist: the University of Utah's flashback modeling and the Colorado
+  School of Mines. NIST in Boulder runs hydrogen fatigue tests (role only).
 - **N1: Palo Verde loads about 204 bottom nozzles a year (190 to 220, thread 1).** Westinghouse supplies its fuel,
   and APS asked in 2018 to load Framatome fuel as well (the NRC exempted its cladding in 2020). No source tied Palo
   Verde to debris failures. Utah State's Experimental Fluid Dynamics Laboratory is the closest regional flow-test
@@ -232,7 +235,7 @@ against these, and never a number the signer has not agreed to.
 
 ## Links
 
-All 158 source links in `loi_targets.yaml` were checked on 2026-12-23, along with the links in the templates, e-mails
+All 160 source links in `loi_targets.yaml` were checked on 2026-12-23, along with the links in the templates, e-mails
 and coverage notes. [`link_check.csv`](link_check.csv) has the result for each.
 
 - **Fixed:** three dead links (a patent gazette page, a removed brochure and a mistyped conference URL) were replaced.

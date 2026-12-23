@@ -67,6 +67,7 @@ https://ornl.gov/organization-news/ornl-3d-prints-key-component-kairos-powers-ne
 https://patents.google.com/patent/US12279967B2/en,loi_targets.yaml,ok,runner,200,2026-12-23
 https://patents.google.com/patent/US12412673B2/en,loi_targets.yaml,ok,runner,200,2026-12-23
 https://power.mhi.com/case/america_utah,loi_targets.yaml,ok,runner,200,2026-12-23
+https://power.mhi.com/media/367291/download,loi_targets.yaml,ok,runner,206,2026-12-23
 https://power.mhi.com/regions/amer/references/IPP-Renewed,loi_targets.yaml,ok,runner,200,2026-12-23
 https://press.siemens.com/global/en/pressrelease/siemens-signs-cooperation-agreement-sweden-test-renewable-fuels,loi_targets.yaml,ok,runner,200,2026-12-23
 https://pscdocs.utah.gov/electric/04docs/0403530/0403530ro.pdf,loi_targets.yaml,ok,"runner; read the 2004 order (534 MW, Siemens Westinghouse EPC and twelve-year maintenance agreement)",206,2026-12-23
@@ -75,7 +76,6 @@ https://stryker.com/us/en/about/news/2025/stryker-completes-sale-of-us-spinal-im
 https://studio.m-anage.com/asm/epri24/webprogram/Paper60550.html,loi_targets.yaml,ok,runner,206,2026-12-23
 https://studio.m-anage.com/asm/epri24/webprogram/Paper63134.html,README.md loi_targets.yaml,ok,runner,206,2026-12-23
 https://thespinemarketgroup.com/trelloss-c-sa-porous-ti-interbody-system,loi_targets.yaml,ok,runner,200,2026-12-23
-https://turbomachinerymag.com/view/mitsubishi-power-inches-closer-to-am-business-launch,loi_targets.yaml,ok,runner,200,2026-12-23
 https://westinghousenuclear.com/media/va3jxssb/ambn-flysheet_v4.pdf,loi_targets.yaml,ok,runner,206,2026-12-23
 https://world-nuclear-news.org/articles/3d-printed-components-in-service-at-tva-reactor,loi_targets.yaml,ok,runner,200,2026-12-23
 https://world-nuclear-news.org/articles/fuel-assemblies-with-3d-printed-bottom-nozzles-tes,loi_targets.yaml,ok,runner,200,2026-12-23
@@ -141,6 +141,8 @@ https://www.industrialinfo.com/news/article/new-energyai-ecosystem-takes-shape-i
 https://www.industrialinfo.com/news/article/pacificorp-performs-start-up-testing-of-330-million-lake-side-power-plant-in-utah--113095,loi_targets.yaml,ok,"runner, plain GET (the range request timed out); read the two 501F turbines",200,2026-12-23
 https://www.mddionline.com/testing/testing-services-provider-has-roots-in-product-design,loi_targets.yaml,ok,"lab network (BYU, through the CubXL Pi)",403,2026-12-23
 https://www.mech.utah.edu/?p=1213399,loi_targets.yaml,ok,runner,206,2026-12-23
+https://www.mhi.com/technology/review/sites/g/files/jwhtju2326/files/2025-09/e623020_1.pdf,README.md loi_targets.yaml,ok,runner,206,2026-12-23
+https://www.mhi.com/technology/review/sites/g/files/jwhtju2326/files/tr/pdf/e591/e591110.pdf,loi_targets.yaml,ok,runner,206,2026-12-23
 https://www.nelsonlabs.com/find-a-test/medical-devices/,loi_targets.yaml,ok,runner,200,2026-12-23
 https://www.nelsonlabs.com/testing-3d-printed-medical-devices-for-biocompatibility,loi_targets.yaml,ok,runner,200,2026-12-23
 https://www.nist.gov/document/2024-12-23-nist-additive-manufacturing-fatigue-and-fracture-project-facilities,loi_targets.yaml,ok,runner,206,2026-12-23

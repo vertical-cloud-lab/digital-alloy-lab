@@ -335,21 +335,29 @@ targets:
     target: Mitsubishi Power Americas
     short_name: Mitsubishi Power (IPP Renewed's turbine maker)
     unit_or_program: >-
-      Combustion and service engineering for the M501JAC units at IPP Renewed; the Mitsubishi Power additive
-      manufacturing business (AM-Zone at Hitachi Works, Japan)
+      Combustion and service engineering for the M501JAC units at IPP Renewed; MHI's hydrogen combustor development
+      (Takasago) and its AM shop (AM-Zone at Hitachi Works, Japan)
     location: Lake Mary, FL (Americas headquarters); Japan
     region: national
     target_type: gas-turbine-oem
     relation_to_part: >-
       designs the burners IPP Renewed runs: Mitsubishi Power supplied the two M501JAC units at Delta and their path
-      from 30 % to 100 % hydrogen. It set up an AM zone at Hitachi Works with powder production licensed from
-      Aubert & Duval, has shown a printed prototype combustor part for a small gas turbine, and says it will use
-      additive manufacturing for combustors and vanes of hydrogen gas turbines.
+      from 30 % to 100 % hydrogen. MHI's 2025 Technical Review paper on hydrogen combustors says that, to lower
+      backfire risk in the 100 % hydrogen combustor it is developing for its large JAC turbines, it applied metal
+      additive manufacturing to make a modified nozzle, now in single-combustor tests at Takasago; its smaller H-25
+      ran on 100 % hydrogen in 2024. Its 2022 paper describes printing combustor swirler-block parts for rapid
+      prototyping, and its Hitachi Works has an AM shop with gas atomization and powder-bed printers, with powder
+      production licensed from Aubert & Duval.
     role_to_approach: >-
       Americas combustion engineering or service lead for the M501JAC fleet, through an introduction from IPA
+    public_speaker: >-
+      Taku Egawa, Gas Turbine Engineering Department, Mitsubishi Heavy Industries (first author of MHI Technical
+      Review 62(3), 2025, on hydrogen and ammonia gas turbine combustors, including the printed nozzle for the large
+      JAC hydrogen combustor)
+    public_speaker_source: https://www.mhi.com/technology/review/sites/g/files/jwhtju2326/files/2025-09/e623020_1.pdf
     email_hook: >-
-      Your M501JAC units at Delta are the region's test of 30 % to 100 % hydrogen, and burner hardware is where
-      printed alloys could help first.
+      Your prototype 100 % hydrogen combustor for the JAC uses a printed nozzle against backfire, and IPP Renewed's
+      JACs need new nozzles for 100 %; we can screen nozzle alloys.
     gain: >-
       Regional alloy and process data on burner-tip materials for its US hydrogen fleet, next to its largest US
       hydrogen site.
@@ -357,18 +365,24 @@ targets:
       A letter of support stating the burner-tip operating envelope it can release for hydrogen blends, and review
       of coupon results; no geometry expected.
     likelihood: 2
-    likelihood_reason: A large OEM with its own AM plant in Japan; an introduction through IPA would help.
+    likelihood_reason: >-
+      A large OEM that develops and prints its burner parts in Japan; an introduction through IPA would help.
     value: 5
     value_reason: Owns the burner design of the region's hydrogen-blend turbines.
-    confidence: partly verified
+    confidence: verified
     sources:
       - https://power.mhi.com/regions/amer/references/IPP-Renewed
-      - https://turbomachinerymag.com/view/mitsubishi-power-inches-closer-to-am-business-launch
+      - https://www.mhi.com/technology/review/sites/g/files/jwhtju2326/files/2025-09/e623020_1.pdf
       - https://acnnewswire.com/press-release/english/63026/mitsubishi-power-concludes-licensing-agreement-with-aubert-&-duval,-leading-manufacturer-of-additive-manufacturing-metal-powders
+      - https://www.mhi.com/technology/review/sites/g/files/jwhtju2326/files/tr/pdf/e591/e591110.pdf
+      - https://power.mhi.com/media/367291/download
+      - https://www.industrialinfo.com/news/article/new-energyai-ecosystem-takes-shape-in-utah--352263
     notes: >-
-      No source shows a printed burner tip in an M501JAC; the AM plans are stated for hydrogen turbines in
-      general, and the prototype part and those plans are known from Turbomachinery Magazine's report.
-      The same company makes the units' row-1 vanes (E2).
+      MHI's 2025 paper puts a printed nozzle in the prototype 100 % hydrogen combustor for its large JAC turbines, in
+      single-combustor tests at Takasago; no source shows a printed nozzle in a fielded M501JAC. The named author
+      works for MHI in Japan, so the Americas team is the first contact. That IPP Renewed's units need new nozzles for
+      100 % hydrogen is the project spokesperson's account of what Mitsubishi says (Industrial Info). The same company
+      makes the units' row-1 vanes (E2).
 
   - part_id: E1-h2-burner
     target: GE Vernova
