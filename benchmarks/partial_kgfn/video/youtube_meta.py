@@ -1,0 +1,130 @@
+"""Titles and descriptions for the YouTube uploads, with chapters from the timeline.
+
+    python -m benchmarks.partial_kgfn.video.youtube_meta            # writes youtube.md
+    python -m benchmarks.partial_kgfn.video.youtube_meta main       # prints the main video's description
+    python -m benchmarks.partial_kgfn.video.youtube_meta short URL  # the short's, linking the main video
+
+Chapter times are the scenes' starts in ``timeline.json`` (and, for the short, the pieces' starts
+from ``short_cut.pieces``), rounded down to the second. YouTube wants the first at 0:00, at least
+three, each at least 10 s long, and no angle brackets anywhere in a description.
+"""
+
+from __future__ import annotations
+
+import json
+import sys
+from pathlib import Path
+
+from . import short_cut
+
+HERE = Path(__file__).resolve().parent
+REPO = "https://github.com/vertical-cloud-lab/digital-alloy-lab"
+DOI = "https://doi.org/10.5281/zenodo.25142878"
+
+TITLE_MAIN = "Which experiment next? Bayesian optimization benchmarks on the lab's LPBF network (issues 343, 464)"
+TITLE_SHORT = "Which experiment next? pKGFN against EIFN on the lab's LPBF network (90-second version)"
+
+# scene -> chapter title; scene 7 (9 s, under YouTube's 10 s minimum) joins scene 6's chapter
+CHAPTERS = {"s0": "Which experiment next?", "s1": "1. The problem", "s2": "2. Carrying the uncertainty",
+            "s3": "3. Batches", "s4": "4. pKGFN against EIFN", "s5": "5. Where the money goes",
+            "s6": "6. What to use now, and the data"}
+SHORT_CHAPTERS = ["The question", "The steps and their costs", "pKGFN against EIFN, and the data"]
+
+
+def mmss(t: float) -> str:
+    t = int(t)
+    return f"{t // 60}:{t % 60:02d}"
+
+
+def chapters_main() -> list[tuple[float, str]]:
+    tl = json.loads((HERE / "timeline.json").read_text())
+    return [(0.0 if sc["id"] == "s0" else sc["start"], CHAPTERS[sc["id"]]) for sc in tl["scenes"] if sc["id"] in CHAPTERS]
+
+
+def chapters_short() -> list[tuple[float, str]]:
+    _, starts, _, _, _ = short_cut.pieces()
+    # pieces: the question, the steps, pKGFN against EIFN, the data (7 s, joins the one before)
+    return list(zip(starts[:3], SHORT_CHAPTERS))
+
+
+def check(desc: str, ch: list[tuple[float, str]], total: float) -> None:
+    assert "<" not in desc and ">" not in desc, "YouTube rejects angle brackets in a description"
+    assert len(desc.encode()) < 4800, "YouTube's limit is 5000 bytes, and the helper appends a link"
+    assert ch[0][0] == 0 and len(ch) >= 3, "chapters start at 0:00, at least three"
+    ends = [t for t, _ in ch[1:]] + [total]
+    assert all(e - t >= 10 for (t, _), e in zip(ch, ends)), "each chapter at least 10 s"
+
+
+def main_description() -> str:
+    tl = json.loads((HERE / "timeline.json").read_text())
+    ch = chapters_main()
+    desc = "\n".join([
+        "Which experiment should the lab run next, when the steps cost anywhere from $1 to $300? A narrated "
+        "tour of two Bayesian optimization benchmark campaigns on the lab's laser powder bed fusion (LPBF) "
+        "network: an alloy composition screened with CALPHAD, then powder, single tracks, pads, thermal "
+        "monitoring, density and tensile tests.",
+        "",
+        "Every result in this video comes from synthetic functions shaped like the lab's network, not from lab data.",
+        "",
+        "Issue 343: carrying SAAS Gaussian-process uncertainty through the network (aligned MCMC draws against "
+        "the median model), and choosing batches while experiments run (MC pending points against fantasy models).",
+        "Issue 464: partial evaluations (pKGFN, the partial knowledge gradient) against whole passes (EIFN) over "
+        "the full budget, on 48 seeds.",
+        "",
+        "Chapters",
+        *[f"{mmss(t)} {name}" for t, name in ch],
+        "",
+        f"Data (Zenodo, concept DOI): {DOI}",
+        f"Issue 343, pull request 381: {REPO}/pull/381",
+        f"Issue 464, pull request 468: {REPO}/pull/468",
+        "Scripts, storyboard, narration, subtitles (.srt) and checks: benchmarks/partial_kgfn/video/ in pull request 468",
+        "",
+        "Every curve and count was drawn from the saved runs, and every number was checked against the committed "
+        "tables. Narration: Kokoro TTS.",
+    ])
+    check(desc, ch, tl["duration"])
+    return desc
+
+
+def short_description(main_url: str) -> str:
+    _, _, _, length, _ = short_cut.pieces()
+    ch = chapters_short()
+    desc = "\n".join([
+        "A 90-second cut of \"Which experiment next?\": the question, the lab's LPBF network and what each step "
+        "costs, and how pKGFN (partial evaluations, one step at a time) compared with EIFN (whole passes) over "
+        "the full budget on 48 seeds, including the result that did not hold up. Every frame and word is taken "
+        "from the full video; nothing was re-drawn or re-voiced.",
+        "",
+        "Every result comes from synthetic functions shaped like the lab's network, not from lab data.",
+        "",
+        "Chapters",
+        *[f"{mmss(t)} {name}" for t, name in ch],
+        "",
+        f"Full video: {main_url}",
+        f"Data (Zenodo, concept DOI): {DOI}",
+        f"Pull requests: {REPO}/pull/381 and {REPO}/pull/468",
+    ])
+    check(desc, ch, length)
+    return desc
+
+
+def main() -> None:
+    assert len(TITLE_MAIN) <= 100 and len(TITLE_SHORT) <= 100, "YouTube titles are at most 100 characters"
+    if sys.argv[1:2] == ["main"]:
+        print(main_description())
+    elif sys.argv[1:2] == ["short"]:
+        print(short_description(sys.argv[2]))
+    else:
+        out = ["# YouTube uploads", "",
+               "Written by [`youtube_meta.py`](youtube_meta.py) from the timeline; both go up **unlisted**",
+               "(Sterling's request for this video) with `youtube/yt_service.py`, which appends the link to",
+               "the comment that asked for them.", "",
+               "## Main video", "", f"Title: {TITLE_MAIN}", "", "```", main_description(), "```", "",
+               "## Short version", "", f"Title: {TITLE_SHORT}", "", "```", short_description("(the main video's link)"),
+               "```", ""]
+        (HERE / "youtube.md").write_text("\n".join(out))
+        print("youtube.md written;", len(TITLE_MAIN), len(TITLE_SHORT), "characters in the titles")
+
+
+if __name__ == "__main__":
+    main()

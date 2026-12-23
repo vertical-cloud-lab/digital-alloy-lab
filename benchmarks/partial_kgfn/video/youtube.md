@@ -1,0 +1,53 @@
+# YouTube uploads
+
+Written by [`youtube_meta.py`](youtube_meta.py) from the timeline; both go up **unlisted**
+(Sterling's request for this video) with `youtube/yt_service.py`, which appends the link to
+the comment that asked for them.
+
+## Main video
+
+Title: Which experiment next? Bayesian optimization benchmarks on the lab's LPBF network (issues 343, 464)
+
+```
+Which experiment should the lab run next, when the steps cost anywhere from $1 to $300? A narrated tour of two Bayesian optimization benchmark campaigns on the lab's laser powder bed fusion (LPBF) network: an alloy composition screened with CALPHAD, then powder, single tracks, pads, thermal monitoring, density and tensile tests.
+
+Every result in this video comes from synthetic functions shaped like the lab's network, not from lab data.
+
+Issue 343: carrying SAAS Gaussian-process uncertainty through the network (aligned MCMC draws against the median model), and choosing batches while experiments run (MC pending points against fantasy models).
+Issue 464: partial evaluations (pKGFN, the partial knowledge gradient) against whole passes (EIFN) over the full budget, on 48 seeds.
+
+Chapters
+0:00 Which experiment next?
+0:18 1. The problem
+1:03 2. Carrying the uncertainty
+1:56 3. Batches
+2:43 4. pKGFN against EIFN
+3:48 5. Where the money goes
+4:45 6. What to use now, and the data
+
+Data (Zenodo, concept DOI): https://doi.org/10.5281/zenodo.25142878
+Issue 343, pull request 381: https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/381
+Issue 464, pull request 468: https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/468
+Scripts, storyboard, narration, subtitles (.srt) and checks: benchmarks/partial_kgfn/video/ in pull request 468
+
+Every curve and count was drawn from the saved runs, and every number was checked against the committed tables. Narration: Kokoro TTS.
+```
+
+## Short version
+
+Title: Which experiment next? pKGFN against EIFN on the lab's LPBF network (90-second version)
+
+```
+A 90-second cut of "Which experiment next?": the question, the lab's LPBF network and what each step costs, and how pKGFN (partial evaluations, one step at a time) compared with EIFN (whole passes) over the full budget on 48 seeds, including the result that did not hold up. Every frame and word is taken from the full video; nothing was re-drawn or re-voiced.
+
+Every result comes from synthetic functions shaped like the lab's network, not from lab data.
+
+Chapters
+0:00 The question
+0:13 The steps and their costs
+0:32 pKGFN against EIFN, and the data
+
+Full video: (the main video's link)
+Data (Zenodo, concept DOI): https://doi.org/10.5281/zenodo.25142878
+Pull requests: https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/381 and https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/468
+```
