@@ -7,6 +7,13 @@ and for collaborators who know Bayesian optimization but not this work. Every re
 from synthetic functions shaped like the network, not from lab data. Scene 0 says so, and a label
 stays in the lower right corner from then on.
 
+The finished videos are on the lab's YouTube channel, unlisted: the
+[main video](https://www.youtube.com/watch?v=Jq9rzjOhwKQ) and the
+[short version](https://www.youtube.com/watch?v=Nnsntk9Onf4). The uploaded files are
+[`pkgfn_campaigns.mp4`](pkgfn_campaigns.mp4) (18.7 MB) and
+[`pkgfn_campaigns_short.mp4`](pkgfn_campaigns_short.mp4) (4.9 MB), and their titles and
+descriptions are in [`youtube.md`](youtube.md).
+
 The narration is [`narration.json`](narration.json): the subtitle text, plus the spelling the
 voice reads where it differs. Its times are in [`timeline.json`](timeline.json), and the
 subtitles are [`subtitles.srt`](subtitles.srt): cues of at most two lines of 42 characters, broken
