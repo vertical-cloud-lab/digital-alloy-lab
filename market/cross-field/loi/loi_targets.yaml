@@ -656,9 +656,10 @@ targets:
     relation_to_part: >-
       sells the part class: Fortilink cages with TiPlus are made by selective laser melting from implant-grade
       Ti-6Al-4V, with an open mesh structure for bone ingrowth (Xtant product pages). FDA cleared Fortilink with
-      TiPlus in 2020 and 2022 (K201453, K213493) for Paradigm Spine GmbH of Wurmlingen, Germany, and FDA's device
-      database lists a Dutch company, Baat Medical Products, as the labeler of at least one Fortilink-TC entry, so
-      the design and printing may be done abroad.
+      TiPlus in 2020 and 2022 (K201453, K213493) for Paradigm Spine GmbH of Wurmlingen, Germany, which K201453 names
+      as manufacturer of Ti-6Al-4V ELI (ASTM F3001) cages built by selective laser melting into a diamond mesh, and
+      FDA's device database lists a Dutch company, Baat Medical Products, as the labeler of at least one Fortilink-TC
+      entry, so the design and printing may be done abroad.
     role_to_approach: Head of R&D or product development for spine hardware
     email_hook: >-
       Your Fortilink TiPlus cages are laser-melted titanium mesh, the lattice scale our printer and monitoring are
@@ -673,16 +674,17 @@ targets:
     likelihood_reason: Intermountain West and public; but its cages may be designed and printed by a partner abroad.
     value: 5
     value_reason: Sells printed titanium interbody cages, the exact part class.
-    confidence: partly verified
+    confidence: verified
     sources:
       - https://xtantmedical.com/product/fortilink-tc-ibf-with-tiplus-technology/
       - https://xtantmedical.com/product/fortilink-c-ibf-with-tiplus-technology/
       - https://accessgudid.nlm.nih.gov/devices/08720246785968
       - https://www.accessdata.fda.gov/cdrh_docs/pdf21/K213493.pdf
+      - https://www.accessdata.fda.gov/cdrh_docs/pdf20/K201453.pdf
     notes: >-
-      The synthesis named Xtant as I1's regional buyer. Who prints TiPlus (the German unit that holds the
-      clearances, Baat Medical or a contract printer) is the first question for the call; if it is done abroad,
-      Xtant can still state the need and volume, and a regional second source is the offer.
+      The synthesis named Xtant as I1's regional buyer. K201453 (2020) names the German unit as manufacturer; who
+      prints TiPlus now (that unit, Baat Medical or a contract printer) is the first question for the call. If it is
+      done abroad, Xtant can still state the need and volume, and a regional second source is the offer.
 
   - part_id: I1-interbody-cage
     target: Highridge Medical
@@ -691,17 +693,17 @@ targets:
     region: intermountain-west
     target_type: spine-device-maker
     relation_to_part: >-
-      sells and buys the part class: it markets TrellOss-C SA, a printed titanium cervical cage with a 70 % porous
-      scaffold (300, 500 and 700 um pores) and a 7 um surface texture. FDA's device database lists TrellOss devices
-      under Nexxt Spine (Indiana) and its clearance for printed Ti-6Al-4V ELI spacers (K171140), so Nexxt makes
-      them. Highridge's own Zyston Strut Open Titanium Spacer (K171495, 2018, cleared to Zimmer Biomet Spine in
-      Westminster) is made to ASTM F2924, the specification for printed Ti-6Al-4V. Highridge is the spine
-      business formerly part of ZimVie, now privately owned, and added expandable cages bought from Accelus in
-      2025.
+      sells and buys the part class: its own product page presents TrellOss-C SA as a 3D printed titanium cervical
+      cage with a 70 % porous scaffold and a 7 micron roughened surface, and names Nexxt Spine (Noblesville, Indiana)
+      as its legal manufacturer. Nexxt's FDA summaries for the family describe additively manufactured spacers whose
+      lattices have 300-700 um pores inside a frame with a roughened (about 7 um) surface (K171140, 2017; K192687,
+      2020). Highridge's own Zyston Strut Open Titanium Spacer (K171495, 2018, cleared to Zimmer Biomet Spine in
+      Westminster) is made to ASTM F2924, the specification for printed Ti-6Al-4V. Highridge is the spine business
+      formerly part of ZimVie, now privately owned, and added expandable cages bought from Accelus in 2025.
     role_to_approach: Head of R&D or product development for interbody devices
     email_hook: >-
-      TrellOss-C SA mixes 300, 500 and 700 um pores in one printed cage, which is where build settings move pore
-      size the most.
+      TrellOss-C SA's printed scaffold is 70 % porous with 300-700 um pores, and holding those pores on size across a
+      build is what our process data track.
     gain: >-
       Process data on mixed-pore titanium lattices and on keeping pore sizes on target across a build, from a lab in
       the region, and a possible regional second source for cages it now buys from Indiana.
@@ -712,16 +714,17 @@ targets:
     likelihood_reason: Colorado; a mid-size private company with in-house engineering; no BYU link documented.
     value: 5
     value_reason: Sells printed titanium interbody cages, the exact part class.
-    confidence: partly verified
+    confidence: verified
     sources:
-      - https://thespinemarketgroup.com/trelloss-c-sa-porous-ti-interbody-system
+      - https://highridgemedical.com/spine-products/trelloss-c-sa-porous-ti-interbody-system/
       - https://accessgudid.nlm.nih.gov/devices/00840067208458
       - https://www.accessdata.fda.gov/cdrh_docs/pdf17/K171140.pdf
       - https://www.accessdata.fda.gov/cdrh_docs/pdf17/K171495.pdf
       - https://hig.com/?p=17838
+      - https://www.accessdata.fda.gov/cdrh_docs/pdf19/K192687.pdf
     notes: >-
-      The product page is a third-party catalog (The Spine Market Group). That Highridge still buys TrellOss from
-      Nexxt Spine was not confirmed, and who prints Zyston Strut is not public. Nexxt Spine has its own row.
+      Highridge's product page (brochure dated January 2026) names Nexxt Spine as the legal manufacturer; who prints
+      Zyston Strut is not public. Nexxt Spine has its own row.
 
   - part_id: I1-interbody-cage
     target: ATS Colorado Springs (formerly Empirical Technologies)

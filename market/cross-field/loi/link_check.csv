@@ -46,6 +46,7 @@ https://github.com/vertical-cloud-lab/digital-alloy-lab/tree/d9554d51e434476717d
 https://glc.ans.org/nureth-16/data/papers/Keynotelecturesmithrev.pdf,loi_targets.yaml,ok,runner,206,2026-12-23
 https://hdl.handle.net/11124/180229,loi_targets.yaml,ok,runner,200,2026-12-23
 https://hig.com/?p=17838,loi_targets.yaml,ok,runner,200,2026-12-23
+https://highridgemedical.com/spine-products/trelloss-c-sa-porous-ti-interbody-system/,loi_targets.yaml,ok,runner,200,2026-12-23
 https://id.energy.gov/Home/DownloadDocument/3622,loi_targets.yaml,refused automated requests,"runner, lab network and browser all refused (403); open by hand",403,2026-12-23
 https://info.westinghousenuclear.com/news/westinghouses-additive-manufacturing-innovation-improves-safety-and-efficiency-in-operating-nuclear-reactors,loi_targets.yaml,ok,runner,200,2026-12-23
 https://inldigitallibrary.inl.gov/sites/sti/sti/Sort_62823.pdf,loi_targets.yaml,ok,runner,206,2026-12-23
@@ -75,7 +76,6 @@ https://store.astm.org/stp153520120016.html,loi_targets.yaml,ok,runner,200,2026-
 https://stryker.com/us/en/about/news/2025/stryker-completes-sale-of-us-spinal-implants-business.html,loi_targets.yaml,ok,runner,206,2026-12-23
 https://studio.m-anage.com/asm/epri24/webprogram/Paper60550.html,loi_targets.yaml,ok,runner,206,2026-12-23
 https://studio.m-anage.com/asm/epri24/webprogram/Paper63134.html,README.md loi_targets.yaml,ok,runner,206,2026-12-23
-https://thespinemarketgroup.com/trelloss-c-sa-porous-ti-interbody-system,loi_targets.yaml,ok,runner,200,2026-12-23
 https://westinghousenuclear.com/media/va3jxssb/ambn-flysheet_v4.pdf,loi_targets.yaml,ok,runner,206,2026-12-23
 https://world-nuclear-news.org/articles/3d-printed-components-in-service-at-tva-reactor,loi_targets.yaml,ok,runner,200,2026-12-23
 https://world-nuclear-news.org/articles/fuel-assemblies-with-3d-printed-bottom-nozzles-tes,loi_targets.yaml,ok,runner,200,2026-12-23
@@ -96,6 +96,8 @@ https://www.accessdata.fda.gov/cdrh_docs/pdf18/K183064.pdf,loi_targets.yaml,ok,r
 https://www.accessdata.fda.gov/cdrh_docs/pdf19/K191243.pdf,loi_targets.yaml,ok,runner,206,2026-12-23
 https://www.accessdata.fda.gov/cdrh_docs/pdf19/K192115.pdf,loi_targets.yaml,ok,runner,206,2026-12-23
 https://www.accessdata.fda.gov/cdrh_docs/pdf19/K192192.pdf,loi_targets.yaml,ok,runner,206,2026-12-23
+https://www.accessdata.fda.gov/cdrh_docs/pdf19/K192687.pdf,loi_targets.yaml,ok,runner,206,2026-12-23
+https://www.accessdata.fda.gov/cdrh_docs/pdf20/K201453.pdf,loi_targets.yaml,ok,runner,206,2026-12-23
 https://www.accessdata.fda.gov/cdrh_docs/pdf20/K202034.pdf,loi_targets.yaml,ok,runner,206,2026-12-23
 https://www.accessdata.fda.gov/cdrh_docs/pdf20/K202266.pdf,loi_targets.yaml,ok,runner,206,2026-12-23
 https://www.accessdata.fda.gov/cdrh_docs/pdf21/K213493.pdf,loi_targets.yaml,ok,runner,206,2026-12-23
