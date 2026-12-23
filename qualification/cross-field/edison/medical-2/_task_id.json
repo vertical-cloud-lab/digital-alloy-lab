@@ -1,0 +1,8 @@
+{
+  "task_id": "7cbe38a8-8eb3-43bf-9215-5fcf53c6abca",
+  "job_name": "job-futurehouse-paperqa3-high",
+  "query": "For additively manufactured patient-specific titanium implants (craniomaxillofacial plates such as KLS Martin IPS, and patient-specific acetabular, talus or cranial implants) and porous Ti-6Al-4V interbody cages made by laser powder bed fusion, what do FDA 510(k) or HDE summaries, FDA's 2017 guidance 'Technical Considerations for Additive Manufactured Medical Devices', ISO/ASTM 52904 and peer-reviewed papers give for the following? Please answer in parts and give every number with its source. (1) Per-device inspection and release of a lot of one: dimensional verification against the planned geometry (3D scanning, CMM or CT, and tolerances), witness coupons per build and their tests (tensile, chemistry, density), visual and cleanliness checks, and the device history record; time and cost per device where reported. (2) How the design envelope (minimum and maximum dimensions) of a patient-specific device is verified by worst-case testing (for example ASTM F382 bending and bending fatigue for plates), with specimen counts and runout cycles. (3) How oxygen, nitrogen and hydrogen in Ti-6Al-4V powder rise with reuse in LPBF (wt % per cycle), and which reuse limits, sieving and refresh ratios are used to stay under ASTM F3001's 0.13 wt % oxygen. (4) Published lead times and costs of ASTM F2077 and F2267 cage testing and ASTM F382 plate testing at contract labs.",
+  "submitted_utc": "2026-12-23T03:04:09Z",
+  "issue": 638,
+  "field": "medical-2"
+}

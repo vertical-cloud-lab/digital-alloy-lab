@@ -4,9 +4,11 @@
     python scripts/edison_qualification_638.py wait     # block (foreground) until all finish, max ~50 min
     python scripts/edison_qualification_638.py fetch    # save each answer and its full trajectory, redacted
 
-One query per field: medical implants (I1-interbody-cage, I3-patient-specific), nuclear fission
-(N1-debris-filter, N2-irradiation-capsule) and energy (E1-h2-burner, E2-cooled-vane). Outputs go to
-qualification/cross-field/edison/<field>/. E-mail addresses and phone numbers are scrubbed with
+Round 1 has one query per field: medical implants (I1-interbody-cage, I3-patient-specific), nuclear
+fission (N1-debris-filter, N2-irradiation-capsule) and energy (E1-h2-burner, E2-cooled-vane). Round 2
+(keys nuclear-2 and medical-2) follows up the two gaps the first answers left thinnest: N1's flow loops
+and cobalt limit, and I3's per-device release. `submit` skips keys already submitted. Outputs go to
+qualification/cross-field/edison/<key>/. E-mail addresses and phone numbers are scrubbed with
 scripts/edison_redact.py before anything is written (CLAUDE.md, "This repository is public").
 Modeled on scripts/edison_qualification_572.py (issue 572, PR 590).
 """
@@ -109,6 +111,48 @@ QUERIES = {
         "(4) Costs and times: published cost and duration of creep-rupture testing, combustion rig "
         "campaigns, and the overall time from first print to commercial release for the printed SGT-800 "
         "burner tips or vanes, and the cost of developing and qualifying a new superalloy."
+    ),
+    # Round 2 (2026-12-23): follow-ups on the gaps the round-1 answers left thinnest.
+    "nuclear-2": (
+        "For PWR fuel assembly debris-filtering bottom nozzles (including Westinghouse's additively "
+        "manufactured AMBN in Inconel 718, Framatome's TRAPPER and GRIP bottom nozzles, and KEPCO Nuclear "
+        "Fuel's designs), what do public sources (NRC documents, EPRI reports, IAEA reports, journal and "
+        "conference papers) give for the following? Please answer in parts and give every number with its "
+        "source. "
+        "(1) Hydraulic flow loops where bottom nozzles were tested for pressure drop (loss coefficient), "
+        "debris-capture efficiency, lift force, flow-induced vibration and flow endurance or fretting wear: "
+        "facility names and operators (for example KAERI's PLUTO or FIVPET loops, Westinghouse or Framatome "
+        "hydraulic loops such as HERMES, and university loops), flow rates, temperatures, test durations, the "
+        "debris types and number of trials, and whether a single filter strip or a full-size assembly was "
+        "tested. "
+        "(2) Cobalt content limits applied to Inconel 718 and stainless steel used in-core in light-water "
+        "reactor fuel assembly hardware (nozzles, grids, springs), in wt %, from EPRI cobalt reduction "
+        "guidelines, utility or vendor specifications, and the cobalt content of commercial Inconel 718 "
+        "powder sold for laser powder bed fusion. "
+        "(3) How lead use or lead test assemblies with new fuel hardware are inserted under 10 CFR 50.59 and "
+        "plant technical specifications: how many assemblies, for how many cycles, and what pool-side "
+        "inspections follow. "
+        "(4) Published costs or durations of such loop tests and lead assembly programs."
+    ),
+    "medical-2": (
+        "For additively manufactured patient-specific titanium implants (craniomaxillofacial plates such as "
+        "KLS Martin IPS, and patient-specific acetabular, talus or cranial implants) and porous Ti-6Al-4V "
+        "interbody cages made by laser powder bed fusion, what do FDA 510(k) or HDE summaries, FDA's 2017 "
+        "guidance 'Technical Considerations for Additive Manufactured Medical Devices', ISO/ASTM 52904 and "
+        "peer-reviewed papers give for the following? Please answer in parts and give every number with its "
+        "source. "
+        "(1) Per-device inspection and release of a lot of one: dimensional verification against the "
+        "planned geometry (3D scanning, CMM or CT, and tolerances), witness coupons per build and their tests "
+        "(tensile, chemistry, density), visual and cleanliness checks, and the device history record; time "
+        "and cost per device where reported. "
+        "(2) How the design envelope (minimum and maximum dimensions) of a patient-specific device is "
+        "verified by worst-case testing (for example ASTM F382 bending and bending fatigue for plates), with "
+        "specimen counts and runout cycles. "
+        "(3) How oxygen, nitrogen and hydrogen in Ti-6Al-4V powder rise with reuse in LPBF (wt % per cycle), "
+        "and which reuse limits, sieving and refresh ratios are used to stay under ASTM F3001's 0.13 wt % "
+        "oxygen. "
+        "(4) Published lead times and costs of ASTM F2077 and F2267 cage testing and ASTM F382 plate testing "
+        "at contract labs."
     ),
 }
 
