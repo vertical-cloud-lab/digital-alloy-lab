@@ -14,8 +14,8 @@ the first word after a silence early.
 | join | dip in the short (s) | sound in the dip, RMS / peak (dBFS) | line before ends | next line starts | Whisper: last word before, first word after |
 |---|---|---|---|---|---|
 | 1 | 13.70–14.10 | -240 / -240 | 13.19 | 14.28 | “data.” ends 13.00; “A” starts 13.90 |
-| 2 | 33.33–33.73 | -240 / -240 | 33.00 | 33.93 | “,051.” ends 32.50; “EIFN” starts 33.53 |
-| 3 | 81.27–81.67 | -240 / -240 | 80.94 | 81.85 | “quarters.” ends 80.61; “The” starts 81.47 |
+| 2 | 33.33–33.73 | -240 / -240 | 33.00 | 33.91 | “,051.” ends 32.50; “EIFN” starts 33.53 |
+| 3 | 81.23–81.63 | -240 / -240 | 80.91 | 81.83 | “quarters.” ends 80.61; “The” starts 81.43 |
 
 Sound and picture against the main video at the same moment, 1 s into each piece's
 voice and 1 s before its end:
@@ -26,10 +26,10 @@ voice and 1 s before its end:
 | 1 | 12.40 | 15.67 | +0 | same frame | 0.1 |
 | 2 | 15.10 | 24.13 | +0 | same frame | 0.1 |
 | 2 | 32.23 | 41.27 | +0 | same frame | 0.1 |
-| 3 | 34.73 | 174.73 | +0 | same frame | 0.2 |
-| 3 | 80.17 | 220.17 | +0 | same frame | 0.2 |
-| 4 | 82.67 | 344.77 | +0 | same frame | 0.0 |
-| 4 | 87.70 | 349.80 | +0 | same frame | 0.1 |
+| 3 | 34.73 | 176.50 | +0 | same frame | 0.2 |
+| 3 | 80.13 | 221.90 | +0 | same frame | 0.2 |
+| 4 | 82.63 | 346.50 | +0 | same frame | 0.0 |
+| 4 | 87.67 | 351.53 | +0 | same frame | 0.1 |
 
 **0 of 8 checks out of step** (more than 25 ms of sound, or more than one
 frame of picture: a cut lands on the frame nearest its time, so one frame either way is expected).

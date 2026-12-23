@@ -47,23 +47,69 @@ def synth(kokoro, text: str, voice: str, speed: float, cache: Path) -> np.ndarra
     return s
 
 
-def wrap2(text: str) -> str:
-    """Wrap a cue into at most two balanced lines."""
+# Where a subtitle may break. A break after punctuation is good. A break after a short function
+# word, between a number and what it counts, inside a list of numbers or inside one of the
+# script's terms is bad: it leaves "1.6 / times" or "MC pending / points" on two lines.
+FUNCTION_WORDS = {"a", "an", "the", "of", "to", "in", "on", "by", "with", "for", "from", "at", "as", "its",
+                  "their", "and", "or", "than", "into", "is", "are", "per", "how", "each", "every"}
+TERMS = ["MC pending points", "fantasy models", "single tracks", "median model", "aligned draws",
+         "function network", "function networks", "knowledge gradient", "Gaussian process", "geometric mean",
+         "process window", "yield strength", "tensile bars", "density cubes", "test problem", "pull requests",
+         "SAAS prior", "SAAS draws", "laser powder bed fusion", "best point", "best points",
+         "partial evaluations", "random start", "starting powders", "screened compositions",
+         "new composition", "phase calculation", "full pass", "whole pass", "whole passes", "complete passes",
+         "full budget", "log regret", "95 percent", "60 percent", "99 percent", "four-node test problem",
+         "four-node problem", "best possible", "best guess", "standard fit", "half the compute"]
+NUMBER = re.compile(r"^\(?\$?\d[\d,.]*[:;,.)]?$|^(one|two|three|four|five|six|seven|eight|nine|ten|twelve)[,.]?$",
+                    re.I)
+
+
+def break_kind(words: list[str], i: int) -> str:
+    """'good', 'ok' or 'bad', for a break between words[i - 1] and words[i]."""
+    prev, nxt = words[i - 1], words[i]
+    if NUMBER.match(prev) and NUMBER.match(nxt):
+        return "bad"  # inside a list of numbers ("2, / 4 and 8")
+    if re.search(r"[.!?:;,]$", prev):
+        return "good"
+    if prev.lower() in FUNCTION_WORDS or NUMBER.match(prev):
+        return "bad"
+    for term in TERMS:
+        tw = term.split()
+        for k in range(1, len(tw)):  # the break would fall after the term's k-th word
+            if i - k >= 0 and i - k + len(tw) <= len(words) and \
+                    [w.strip(".,;:!?").lower() for w in words[i - k:i - k + len(tw)]] == [x.lower() for x in tw]:
+                return "bad"
+    return "ok"
+
+
+def wrap(text: str) -> tuple[str, str]:
+    """Wrap a cue into at most two lines of MAX_CHARS: balanced, preferring a break after
+    punctuation and avoiding the bad breaks above. Returns the text and its break's kind."""
     if len(text) <= MAX_CHARS:
-        return text
+        return text, "none"
     words = text.split()
     best, best_cost = None, 1e9
     for i in range(1, len(words)):
         a, b = " ".join(words[:i]), " ".join(words[i:])
-        cost = max(len(a), len(b))
+        if max(len(a), len(b)) > MAX_CHARS:
+            continue
+        kind = break_kind(words, i)
+        cost = max(len(a), len(b)) + {"good": -12, "ok": 0, "bad": 12}[kind]
         if cost < best_cost:
-            best, best_cost = f"{a}\n{b}", cost
-    return best
+            best, best_cost = (f"{a}\n{b}", kind), cost
+    return best or (None, "none")  # None: the words don't fit two lines
+
+
+def wrap2(text: str) -> str:
+    out = wrap(text)[0]
+    assert out is not None, text
+    return out
 
 
 def chunks(text: str) -> list[str]:
     """Split a line's subtitle text into cues that fit two lines of MAX_CHARS: the fewest cues,
-    then breaks after punctuation, then cues of even length (no one-word cue left on its own)."""
+    then breaks after punctuation (and no bad breaks, between cues or inside one), then cues of
+    even length (no one-word cue left on its own)."""
     limit = 2 * MAX_CHARS - 4
     if len(text) <= limit:
         return [text]
@@ -75,7 +121,11 @@ def chunks(text: str) -> list[str]:
             cue = " ".join(words[i:j])
             if len(cue) > limit:
                 break
-            brk = 0.0 if j == n or re.search(r"[.!?:;,]$", words[j - 1]) else 0.6
+            wrapped, kind = wrap(cue)
+            if wrapped is None:
+                continue
+            brk = 0.0 if j == n else {"good": 0.0, "ok": 0.6, "bad": 1.2}[break_kind(words, j)]
+            brk += 0.8 if kind == "bad" else 0.0  # and a cue whose two lines break badly
             cost = best[i][0] + 1.0 + brk + ((limit - len(cue)) / limit) ** 2
             if cost < best[j][0]:
                 best[j] = (cost, i)

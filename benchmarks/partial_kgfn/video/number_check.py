@@ -115,6 +115,12 @@ C1 = FUS["C"]["q1"]
 ad, am = C1["(a) - (d) regret_best_observed"], C1["(a) - MAP regret_best_observed"]
 check("s2", "spoken", "eight plausible versions", "M = 8", cite("RESULTS.md", "the same `M = 8`"),
       spoken("s2_versions", "eight plausible versions"), True)
+check("s2", "spoken", "compared five ways to carry those versions down the chain. Here are two of them.",
+      "options (a) to (e); the video shows (a) and (d)",
+      cite("MCMC_DIMENSION.md", "the five options against the outer product, on fixed models") + "; "
+      + cite("MCMC_DIMENSION.md", "(e), the outer product"),
+      spoken("s2_question", "compared five ways to carry those versions down the chain. Here are two of them."),
+      on_screen("(a) aligned draws") and on_screen("(d) median model"))
 check("s2", "both", "48 seeds", f"n = {ad['n']} paired; {len(VD['s2']['curves']['pending']['seeds'])} runs per arm drawn",
       "results_followup/summary.json `C.q1`", spoken("s2_seeds", "48 seeds")
       and on_screen("regret of the best point tried, 48 seeds"),

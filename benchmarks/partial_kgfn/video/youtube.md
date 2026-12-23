@@ -20,10 +20,10 @@ Chapters
 0:00 Which experiment next?
 0:18 1. The problem
 1:03 2. Carrying the uncertainty
-1:59 3. Batches
-2:49 4. pKGFN against EIFN
-4:09 5. Where the money goes
-5:07 6. What to use now, and the data
+2:01 3. Batches
+2:51 4. pKGFN against EIFN
+4:11 5. Where the money goes
+5:09 6. What to use now, and the data
 
 Data (Zenodo, concept DOI): https://doi.org/10.5281/zenodo.25142878
 Issue 343, pull request 381: https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/381

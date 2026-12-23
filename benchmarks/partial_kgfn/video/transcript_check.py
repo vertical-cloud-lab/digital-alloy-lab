@@ -44,6 +44,10 @@ KNOWN = {
     "pending": "Whisper wrote “MC pending points” as “MC PendingPoints”, one word",
     "points": "“best points so far”: the plural s runs into the s of “so”",
 }
+# the same for a word Whisper heard that the subtitle text leaves out (an insertion)
+KNOWN_HEARD = {
+    "dollar": "the voice says “one dollar” for $1, as the script's spoken text has it, and Whisper wrote the word out",
+}
 
 
 def words(s: str) -> list[str]:
@@ -94,6 +98,8 @@ def compare() -> int:
                 a, b = " ".join(s_w[i1:i2]) or "∅", " ".join(h_w[j1:j2]) or "∅"
                 diffs.append(f"{a} → {b}")
                 note = next((v for k, v in KNOWN.items() if k in s_w[i1:i2]), None)
+                if note is None and i1 == i2:
+                    note = next((v for k, v in KNOWN_HEARD.items() if k in h_w[j1:j2]), None)
                 if note is None:
                     unexplained += 1
                     note = "**to check**"

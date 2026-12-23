@@ -92,7 +92,7 @@
    "id": "s2",
    "chapter": "2. Carrying the uncertainty",
    "start": 63.078,
-   "end": 119.352,
+   "end": 121.098,
    "lines": [
     {
      "id": "s2_saas",
@@ -111,49 +111,49 @@
     {
      "id": "s2_question",
      "start": 73.508,
-     "end": 77.213,
-     "sub": "Issue 343 asked how to carry those versions down the chain.",
-     "say": "Issue three-forty-three asked how to carry those versions down the chain."
+     "end": 78.958,
+     "sub": "Issue 343 compared five ways to carry those versions down the chain. Here are two of them.",
+     "say": "Issue three-forty-three compared five ways to carry those versions down the chain. Here are two of them."
     },
     {
      "id": "s2_aligned",
-     "start": 77.463,
-     "end": 85.395,
+     "start": 79.208,
+     "end": 87.141,
      "sub": "Option (a), aligned draws, pairs version one of each box with version one of the next, so the eight versions flow through without multiplying.",
      "say": "Option A, aligned draws, pairs version one of each box with version one of the next, so the eight versions flow through without multiplying."
     },
     {
      "id": "s2_median",
-     "start": 85.645,
-     "end": 87.82,
+     "start": 87.391,
+     "end": 89.566,
      "sub": "Option (d) keeps only the median model.",
      "say": "Option D keeps only the median model."
     },
     {
      "id": "s2_eifn",
-     "start": 88.87,
-     "end": 95.505,
+     "start": 90.616,
+     "end": 97.25,
      "sub": "Here the method is EIFN, expected improvement for function networks, which pays for a whole pass each time.",
      "say": "Here the method is E-I-F-N, expected improvement for function networks, which pays for a whole pass each time."
     },
     {
      "id": "s2_seeds",
-     "start": 95.755,
-     "end": 104.881,
+     "start": 97.5,
+     "end": 106.627,
      "sub": "Each thin line is one of 48 seeds, a repeat from a different random start, scored by the best point it tried. The thick line is their geometric mean.",
      "say": "Each thin line is one of 48 seeds, a repeat from a different random start, scored by the best point it tried. The thick line is their geometric mean."
     },
     {
      "id": "s2_result",
-     "start": 105.131,
-     "end": 114.164,
+     "start": 106.877,
+     "end": 115.909,
      "sub": "With aligned draws, regret ended 1.6 times lower than with the median model, and 4.9 times lower than with a standard fit without the SAAS prior.",
      "say": "With aligned draws, regret ended one point six times lower than with the median model, and four point nine times lower than with a standard fit without the sass prior."
     },
     {
      "id": "s2_manu",
-     "start": 114.414,
-     "end": 118.752,
+     "start": 116.159,
+     "end": 120.498,
      "sub": "On a smaller, four-node test problem, the two options showed no clear difference.",
      "say": "On a smaller, four-node test problem, the two options showed no clear difference."
     }
@@ -162,55 +162,55 @@
   {
    "id": "s3",
    "chapter": "3. Batches",
-   "start": 119.352,
-   "end": 169.576,
+   "start": 121.098,
+   "end": 171.322,
    "lines": [
     {
      "id": "s3_parallel",
-     "start": 119.852,
-     "end": 125.609,
+     "start": 121.598,
+     "end": 127.354,
      "sub": "In the lab, several experiments run at once, so the method must pick the next one while others are still running.",
      "say": "In the lab, several experiments run at once, so the method must pick the next one while others are still running."
     },
     {
      "id": "s3_methods",
-     "start": 125.859,
-     "end": 134.413,
+     "start": 127.604,
+     "end": 136.159,
      "sub": "It can treat the pending results as random draws, called MC pending points, or condition the model on imagined results, called fantasy models.",
      "say": "It can treat the pending results as random draws, called M-C pending points, or condition the model on imagined results, called fantasy models."
     },
     {
      "id": "s3_dots",
-     "start": 134.663,
-     "end": 140.54,
+     "start": 136.409,
+     "end": 142.286,
      "sub": "Each dot is one seed's difference in log regret. The bar is a 95 percent interval for the mean.",
      "say": "Each dot is one seed's difference in log regret. The bar is a 95 percent interval for the mean."
     },
     {
      "id": "s3_q8",
-     "start": 141.19,
-     "end": 146.278,
+     "start": 142.936,
+     "end": 148.023,
      "sub": "On the four-node test problem, fantasy models first looked about twice as good in batches of eight.",
      "say": "On the four-node test problem, fantasy models first looked about twice as good in batches of eight."
     },
     {
      "id": "s3_q8new",
-     "start": 146.528,
-     "end": 152.809,
+     "start": 148.273,
+     "end": 154.555,
      "sub": "That lead was not confirmed. On 48 new seeds, with the test fixed in advance, the interval spans zero.",
      "say": "That lead was not confirmed. On 48 new seeds, with the test fixed in advance, the interval spans zero."
     },
     {
      "id": "s3_large",
-     "start": 153.059,
-     "end": 160.771,
+     "start": 154.805,
+     "end": 162.517,
      "sub": "In batches of 12 and 24, with the test also fixed in advance, the lead is clear: 2 and 2.5 times lower regret.",
      "say": "In batches of twelve and twenty-four, with the test also fixed in advance, the lead is clear: two and two and a half times lower regret."
     },
     {
      "id": "s3_lpbf",
-     "start": 161.021,
-     "end": 168.976,
+     "start": 162.767,
+     "end": 170.722,
      "sub": "On the LPBF network, MC pending points matched fantasy models in batches of 2, 4 and 8, at no more than half the compute.",
      "say": "On the L-P-B-F network, M-C pending points matched fantasy models in batches of two, four and eight, at no more than half the compute."
     }
@@ -219,76 +219,76 @@
   {
    "id": "s4",
    "chapter": "4. pKGFN against EIFN",
-   "start": 169.576,
-   "end": 249.603,
+   "start": 171.322,
+   "end": 251.349,
    "lines": [
     {
      "id": "s4_question",
-     "start": 170.076,
-     "end": 173.679,
+     "start": 171.822,
+     "end": 175.425,
      "sub": "Issue 464 asked whether partial evaluations pay off.",
      "say": "Issue four-sixty-four asked whether partial evaluations pay off."
     },
     {
      "id": "s4_methods",
-     "start": 173.929,
-     "end": 185.826,
+     "start": 175.675,
+     "end": 187.572,
      "sub": "EIFN always buys whole passes. pKGFN, the partial knowledge gradient, prices each box separately and buys the one step expected to improve its recommendation most per dollar.",
      "say": "E-I-F-N always buys whole passes. P-K-G-F-N, the partial knowledge gradient, prices each box separately and buys the one step expected to improve its recommendation most per dollar."
     },
     {
      "id": "s4_budget",
-     "start": 186.076,
-     "end": 191.754,
+     "start": 187.822,
+     "end": 193.499,
      "sub": "Both start from the same 16 complete passes and get the same budget: 24 more passes' worth.",
      "say": "Both start from the same 16 complete passes and get the same budget: 24 more passes' worth."
     },
     {
      "id": "s4_watch",
-     "start": 192.004,
-     "end": 196.617,
+     "start": 193.749,
+     "end": 198.363,
      "sub": "Watch the 48 seeds as the money is spent, each scored by its current best guess.",
      "say": "Watch the 48 seeds as the money is spent, each scored by its current best guess."
     },
     {
      "id": "s4_lead16",
-     "start": 200.367,
-     "end": 207.94,
+     "start": 202.113,
+     "end": 209.686,
      "sub": "pKGFN pulls ahead early. Its lead is largest 16 passes into the budget: 1.9 times lower regret.",
      "say": "P-K-G-F-N pulls ahead early. Its lead is largest sixteen passes into the budget: one point nine times lower regret."
     },
     {
      "id": "s4_lead24",
-     "start": 208.19,
-     "end": 213.979,
+     "start": 209.936,
+     "end": 215.725,
      "sub": "At the full budget it is still 1.5 times lower, and better on 31 of 48 seeds.",
      "say": "At the full budget it is still one point five times lower, and better on thirty-one of forty-eight seeds."
     },
     {
      "id": "s4_closes",
-     "start": 214.229,
-     "end": 220.935,
+     "start": 215.975,
+     "end": 222.681,
      "sub": "Whether EIFN closes the gap by the end is unclear: a third on average, anywhere from none of it to three quarters.",
      "say": "Whether E-I-F-N closes the gap by the end is unclear: a third on average, anywhere from none of it to three quarters."
     },
     {
      "id": "s4_60",
-     "start": 221.185,
-     "end": 228.54,
+     "start": 222.931,
+     "end": 230.286,
      "sub": "An early look, at the first 25 seeds to finish, had suggested 60 percent; those were the easier seeds, and overstated it.",
      "say": "An early look, at the first 25 seeds to finish, had suggested 60 percent; those were the easier seeds, and overstated it."
     },
     {
      "id": "s4_c",
-     "start": 228.79,
-     "end": 237.836,
+     "start": 230.536,
+     "end": 239.581,
      "sub": "Issue 343's own EIFN runs, set up a little differently, give a smaller lead at 24: 1.3 times, and not significant.",
      "say": "Issue three-forty-three's own E-I-F-N runs, set up a little differently, give a smaller lead at twenty-four: one point three times, and not significant."
     },
     {
      "id": "s4_d",
-     "start": 238.486,
-     "end": 249.003,
+     "start": 240.231,
+     "end": 250.749,
      "sub": "The median-model version keeps pace with aligned draws from 4 to 16 passes, at a quarter of the compute. Later it trails a little, though by 24 the gap is not significant.",
      "say": "The median-model version keeps pace with aligned draws from four to sixteen passes, at a quarter of the compute. Later it trails a little, though by twenty-four the gap is not significant."
     }
@@ -297,55 +297,55 @@
   {
    "id": "s5",
    "chapter": "5. Where the money goes",
-   "start": 249.603,
-   "end": 307.329,
+   "start": 251.349,
+   "end": 309.074,
    "lines": [
     {
      "id": "s5_seed",
-     "start": 250.103,
-     "end": 259.479,
+     "start": 251.849,
+     "end": 261.225,
      "sub": "Here is one saved campaign, step by step: seed 21, picked because its spending by experiment type is closest to the average of all 48 runs.",
      "say": "Here is one saved campaign, step by step: seed twenty-one, picked because its spending by experiment type is closest to the average of all forty-eight runs."
     },
     {
      "id": "s5_flash",
-     "start": 259.729,
-     "end": 266.241,
+     "start": 261.475,
+     "end": 267.986,
      "sub": "Each flash is one experiment. Most of the money goes to single tracks and pads, on the 16 starting powders.",
      "say": "Each flash is one experiment. Most of the money goes to single tracks and pads, on the 16 starting powders."
     },
     {
      "id": "s5_screen",
-     "start": 268.491,
-     "end": 274.021,
+     "start": 270.236,
+     "end": 275.767,
      "sub": "About every third step, pKGFN screens a new composition for $1, then moves on.",
      "say": "About every third step, P-K-G-F-N screens a new composition for one dollar, then moves on."
     },
     {
      "id": "s5_count",
-     "start": 275.271,
-     "end": 281.5,
+     "start": 277.017,
+     "end": 283.246,
      "sub": "This run screened 134 compositions and atomized one, which got as far as single tracks.",
      "say": "This run screened a hundred and thirty-four compositions and atomized one, which got as far as single tracks."
     },
     {
      "id": "s5_all",
-     "start": 282.55,
-     "end": 291.344,
+     "start": 284.296,
+     "end": 293.09,
      "sub": "Across all 48 runs, 6,044 of 6,100 screened compositions stopped at CALPHAD: 99 percent.",
      "say": "Across all forty-eight runs, six thousand and forty-four of six thousand one hundred screened compositions stopped at Cal-fad: ninety-nine percent."
     },
     {
      "id": "s5_why",
-     "start": 291.594,
-     "end": 300.875,
+     "start": 293.34,
+     "end": 302.621,
      "sub": "The rule looks one step ahead. Per dollar, screening a new composition for $1 beats atomizing a screened one for $300, so it rarely follows up.",
      "say": "The rule looks one step ahead. Per dollar, screening a new composition for one dollar beats atomizing a screened one for three hundred dollars, so it rarely follows up."
     },
     {
      "id": "s5_seedresult",
-     "start": 301.125,
-     "end": 306.729,
+     "start": 302.871,
+     "end": 308.474,
      "sub": "On this seed, EIFN ends lower. pKGFN was better on 31 of the 48.",
      "say": "On this seed, E-I-F-N ends lower. P-K-G-F-N was better on thirty-one of the forty-eight."
     }
@@ -354,41 +354,41 @@
   {
    "id": "s6",
    "chapter": "6. What to use now",
-   "start": 307.329,
-   "end": 343.452,
+   "start": 309.074,
+   "end": 345.198,
    "lines": [
     {
      "id": "s6_now",
-     "start": 307.829,
-     "end": 309.008,
+     "start": 309.574,
+     "end": 310.754,
      "sub": "So, what to use now.",
      "say": "So, what to use now."
     },
     {
      "id": "s6_draws",
-     "start": 309.258,
-     "end": 311.989,
+     "start": 311.004,
+     "end": 313.734,
      "sub": "Carry the SAAS draws aligned, and keep the SAAS prior.",
      "say": "Carry the sass draws aligned, and keep the sass prior."
     },
     {
      "id": "s6_batches",
-     "start": 312.239,
-     "end": 322.739,
+     "start": 313.984,
+     "end": 324.484,
      "sub": "For batches, MC pending points, with the optimizer started near the best points so far, are the simple default. On the four-node problem, fantasy models paid off at 12 or more.",
      "say": "For batches, M-C pending points, with the optimizer started near the best points so far, are the simple default. On the four-node problem, fantasy models paid off at twelve or more."
     },
     {
      "id": "s6_partial",
-     "start": 322.989,
-     "end": 334.738,
+     "start": 324.734,
+     "end": 336.484,
      "sub": "On this network, partial evaluations came out ahead, at 5 to 21 times the compute of EIFN. The median model is cheaper through 16 passes; aligned draws are safer to the end.",
      "say": "On this network, partial evaluations came out ahead, at five to twenty-one times the compute of E-I-F-N. The median model is cheaper through sixteen passes; aligned draws are safer to the end."
     },
     {
      "id": "s6_open",
-     "start": 335.288,
-     "end": 342.852,
+     "start": 337.034,
+     "end": 344.598,
      "sub": "Still open: whether a rule that looks further ahead would screen better, and what real CALPHAD data are worth next to these synthetic screens.",
      "say": "Still open: whether a rule that looks further ahead would screen better, and what real Cal-fad data are worth next to these synthetic screens."
     }
@@ -397,18 +397,18 @@
   {
    "id": "s7",
    "chapter": "Data and code",
-   "start": 343.452,
-   "end": 352.504,
+   "start": 345.198,
+   "end": 354.25,
    "lines": [
     {
      "id": "s7_end",
-     "start": 343.952,
-     "end": 349.904,
+     "start": 345.698,
+     "end": 351.65,
      "sub": "The data are on Zenodo, and the code and write-ups are in pull requests 381 and 468.",
      "say": "The data are on Zenodo, and the code and write-ups are in pull requests three eighty-one and four sixty-eight."
     }
    ]
   }
  ],
- "duration": 352.504
+ "duration": 354.25
 }
