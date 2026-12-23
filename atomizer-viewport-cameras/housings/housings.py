@@ -143,6 +143,20 @@ def pi5() -> cq.Workplane:
 
 
 PI5_HOLES = [(sx * 29.0, sy * 24.5) for sx in (-1, 1) for sy in (-1, 1)]
+# The Pi 5's four holes are not centered on its board: Raspberry Pi's drawing puts them 3.5 mm in from the end away from
+# the USB and Ethernet ports, so their center is 10 mm toward the USB-C end of the board's center (pi5_rpi()). pi5()
+# above draws them centered. The front casing keeps its Pi's board where it was drawn and checked (centered on the
+# casing's axis, under its USB-C opening and vents), so its bosses sit on the drawing's holes, 10 mm toward -x
+# (23 Dec: before, a real Pi screwed on would have sat 10 mm toward the Ethernet end and half blocked its USB-C plug).
+PI5_HOLES_DX = -10.0
+F_PI_HOLES = [(x + PI5_HOLES_DX, y) for x, y in PI5_HOLES]
+
+
+def pi5_front(z: float) -> cq.Shape:
+    """The front casing's Pi 5 with its Active Cooler, both to Raspberry Pi's drawings (pi5_rpi(), active_cooler()),
+    board's underside at z, its board centered on the casing's axis and its holes on F_PI_HOLES."""
+    sink, fan = active_cooler()
+    return place_local(pi5_rpi().union(sink).union(fan), (PI5_HOLES_DX, 0, z))
 
 
 def hq_camera(m12: bool) -> cq.Workplane:
@@ -300,9 +314,9 @@ def front_unit(cam: str = F_CAM) -> list[Piece]:
         camera = Piece("cm3", "front", place_local(cm3(False), (0, 0, F_ZCAM)), "bought", PCB,
                        "Camera Module 3, on the port's axis", "cameras")
     # Pi 5 bosses, on the plate either side of the camera
-    for x, y in PI5_HOLES:
+    for x, y in F_PI_HOLES:                                            # on the drawing's holes
         shell = shell.union(cyl(6.4, F_PLATE - 0.5, F_ZPI, x, y))
-    shell = holes(shell, PI5_HOLES, INSERT_M25, F_ZPI - 5, F_ZPI + 1)
+    shell = holes(shell, F_PI_HOLES, INSERT_M25, F_ZPI - 5, F_ZPI + 1)
     # bezel screw bosses on the top and bottom walls
     for x, y in bez_pts:
         shell = shell.union(cyl(7.5, F_BOXZ - 12, F_BOXZ, x, y)).union(
@@ -328,7 +342,8 @@ def front_unit(cam: str = F_CAM) -> list[Piece]:
         Piece("front_bezel", "front", bezel.val(), "print", PRINT_COL["front"],
               "the casing's top: holds the 5 in display; print face down", "bezel", "PETG, black", print_flip=True),
         camera,
-        Piece("pi5", "front", place_local(pi5(), (0, 0, F_ZPI)), "bought", PCB, "Pi 5 + Active Cooler", "pi"),
+        Piece("pi5", "front", pi5_front(F_ZPI), "bought", PCB,
+              "Pi 5 + Active Cooler, to Raspberry Pi's drawings", "pi"),
         Piece("display_5in_hdmi", "front", place_local(display(**d), (0, 0, F_BOXZ + d["t"])), "bought", BLACK,
               "Elecrow 5 in HDMI", "bezel"),
     ]
@@ -510,9 +525,9 @@ def f2_box() -> cq.Workplane:
         t = box(xo - 0.6, xo + 0.2, -0.45, 0.45, zp + r0, zp + r1)
         shell = shell.union(t.rotate((0, 0, zp), (1, 0, zp), deg))
     # Pi 5 bosses, higher than in the one-camera casing
-    for x, y in PI5_HOLES:
+    for x, y in F_PI_HOLES:                                            # on the drawing's holes
         shell = shell.union(cyl(6.4, F_PLATE - 0.5, F2_ZPI, x, y))
-    shell = holes(shell, PI5_HOLES, INSERT_M25, F2_ZPI - 5, F2_ZPI + 1)
+    shell = holes(shell, F_PI_HOLES, INSERT_M25, F2_ZPI - 5, F2_ZPI + 1)
     for x, y in bez_pts:
         shell = shell.union(cyl(7.5, F2_BOXZ - 12, F2_BOXZ, x, y)).union(
             box(x - 3.75, x + 3.75, y, math.copysign(oh / 2 - 0.5, y), F2_BOXZ - 12, F2_BOXZ))
@@ -554,7 +569,8 @@ def front_unit_dual(tilt: float = F2_TILT) -> list[Piece]:
               "HQ Camera M12 + 16 mm M12 lens, on the tilting cradle", "tilt"),
         Piece("cm3_wide", "front", place_local(cm3(True), (F2_W_X, 0, F2_W_LENS + CM3W_LENS)), "bought", PCB,
               "Camera Module 3 Wide, square to the glass", "cameras"),
-        Piece("pi5", "front", place_local(pi5(), (0, 0, F2_ZPI)), "bought", PCB, "Pi 5 + Active Cooler", "pi"),
+        Piece("pi5", "front", pi5_front(F2_ZPI), "bought", PCB,
+              "Pi 5 + Active Cooler, to Raspberry Pi's drawings", "pi"),
         Piece("display_5in_hdmi", "front", place_local(display(**d), (0, 0, F2_BOXZ + d["t"])), "bought", BLACK,
               "Elecrow 5 in HDMI", "bezel"),
     ]

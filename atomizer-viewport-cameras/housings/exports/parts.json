@@ -240,7 +240,7 @@
    "note": "the HQ Camera's tilting cradle: print as drawn, the ring and the tube's underside on the bed, the sector plate standing up; no supports",
    "bbox_mm": [
     74.7,
-    44.6,
+    44.7,
     33.5
    ],
    "volume_cm3": 8.2,
@@ -663,92 +663,92 @@
   "pairs_checked": 95,
   "front_tilt_sweep": {
    "-15.0": {
-    "gap_mm": 2.09,
-    "moving": "front_hq_cradle",
+    "gap_mm": 2.51,
+    "moving": "hq_camera_m12",
     "to": "front_box",
     "overlaps": []
    },
    "-12.5": {
-    "gap_mm": 2.18,
-    "moving": "front_hq_cradle",
+    "gap_mm": 2.51,
+    "moving": "hq_camera_m12",
     "to": "front_box",
     "overlaps": []
    },
    "-10.0": {
-    "gap_mm": 2.29,
-    "moving": "front_hq_cradle",
+    "gap_mm": 2.51,
+    "moving": "hq_camera_m12",
     "to": "front_box",
     "overlaps": []
    },
    "-7.5": {
-    "gap_mm": 2.28,
+    "gap_mm": 2.51,
     "moving": "hq_camera_m12",
     "to": "front_box",
     "overlaps": []
    },
    "-5.0": {
-    "gap_mm": 2.25,
+    "gap_mm": 2.51,
     "moving": "hq_camera_m12",
     "to": "front_box",
     "overlaps": []
    },
    "-2.5": {
-    "gap_mm": 2.26,
+    "gap_mm": 2.51,
     "moving": "hq_camera_m12",
     "to": "front_box",
     "overlaps": []
    },
    "+0.0": {
-    "gap_mm": 2.3,
+    "gap_mm": 2.66,
     "moving": "hq_camera_m12",
     "to": "front_box",
     "overlaps": []
    },
    "+2.5": {
-    "gap_mm": 2.26,
+    "gap_mm": 3.14,
     "moving": "hq_camera_m12",
     "to": "front_box",
     "overlaps": []
    },
    "+5.0": {
-    "gap_mm": 2.25,
-    "moving": "hq_camera_m12",
+    "gap_mm": 3.5,
+    "moving": "front_hq_cradle",
     "to": "front_box",
     "overlaps": []
    },
    "+7.5": {
-    "gap_mm": 2.28,
-    "moving": "hq_camera_m12",
+    "gap_mm": 3.08,
+    "moving": "front_hq_cradle",
     "to": "front_box",
     "overlaps": []
    },
    "+10.0": {
-    "gap_mm": 2.29,
+    "gap_mm": 2.82,
     "moving": "front_hq_cradle",
     "to": "front_box",
     "overlaps": []
    },
    "+12.5": {
-    "gap_mm": 2.18,
+    "gap_mm": 2.78,
     "moving": "front_hq_cradle",
     "to": "front_box",
     "overlaps": []
    },
    "+15.0": {
-    "gap_mm": 2.09,
+    "gap_mm": 2.92,
     "moving": "front_hq_cradle",
     "to": "front_box",
     "overlaps": []
    },
    "+17.5": {
-    "gap_mm": 2.04,
-    "moving": "front_hq_cradle",
+    "gap_mm": 2.45,
+    "moving": "hq_camera_m12",
     "to": "front_box",
     "overlaps": []
    },
    "+20.0": {
-    "gap_mm": 2.02,
-    "moving": "front_hq_cradle",
+    "gap_mm": 2.05,
+    "moving": "hq_camera_m12",
     "to": "front_box",
     "overlaps": []
    },
@@ -864,9 +864,9 @@
     ],
     "bbox_mm": [
      [
-      154.31,
-      102.31,
-      18.51
+      154.3,
+      102.3,
+      18.5
      ],
      [
       154.3,

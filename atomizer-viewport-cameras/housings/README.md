@@ -152,7 +152,10 @@ Inside, side by side in the spigot:
   set-up needs its own focus, so refocus when the tilt changes.
 - The **Pi 5** and its Active Cooler sit on four M2.5 inserts above both cameras, USB-C out through the bottom wall,
   and the **5 in HDMI screen** in the bezel closes the box with four M3 screws into inserts. The box is 8.5 mm deeper
-  than the one-camera casing's, so the Pi clears the HQ and its cable at full tilt.
+  than the one-camera casing's, so the Pi clears the HQ and its cable at full tilt. The inserts are on the holes of
+  Raspberry Pi's drawing, which are 10 mm off the board's center toward its USB-C end (23 December; until then they
+  were centered, and a real Pi would have sat 10 mm toward its Ethernet end, half blocking its USB-C plug). The Pi and
+  its cooler are drawn to Raspberry Pi's drawings (`pi5_front()`): the cooler's top is 6.7 mm from the screen's back.
 
 **To put it together:** screw the HQ onto the cradle, lower the cradle in from the top (the tube drops into the U
 bearing, the sector against the wall), then from outside put in the pivot screw and the thumbscrew. Screw the Camera
@@ -528,14 +531,14 @@ center 1056.4 high, was 1060). The lid window's height off the floor is still th
   - Check where the Pi's FAN socket is: it is scaled off a photo.
   - Measure the Pi's temperature while it streams (`vcgencmd measure_temp`, `vcgencmd get_throttled`).
 
-  The air paths are reasoned from the cooler's layout, not simulated. The front and door casings still draw the old
-  10 mm cooler block on `pi5()`, while the real cooler stands up to 13.7 mm, so check the room over it there too.
-- **The Pi 5 in the front and door casings:** `pi5()` puts the Pi's four holes on the board's center, but Raspberry
-  Pi's drawing has them 10 mm toward the USB-C end (the board's center is 10 mm toward the Ethernet end). The top
-  screen's box uses the drawing (`pi5_rpi()`); the front and door casings, left as they are, don't. In the front box
-  the real USB-C port sits about 10 mm from where the box's USB-C opening expects it, which would half block the plug;
-  check it, and widen the opening, before printing the whole box. The door box also draws the Pi centered on the display, while the Touch Display 2's
-  stand-offs are 8.8 mm off its center, so its Pi sits up to about 19 mm from where it's drawn.
+  The air paths are reasoned from the cooler's layout, not simulated. The door casing still draws the old 10 mm
+  cooler block on `pi5()`, while the real cooler stands up to 13.7 mm, so check the room over it there too.
+- **The Pi 5 in the door casing:** `pi5()` puts the Pi's four holes on the board's center, but Raspberry Pi's drawing
+  has them 10 mm toward the USB-C end (the board's center is 10 mm toward the Ethernet end). The top screen's box and,
+  since 23 December, the front box use the drawing (`pi5_rpi()`, `pi5_front()`): the front box's four Pi inserts moved
+  10 mm toward the USB-C end, so the board sits where it was drawn and its USB-C socket is inside the bottom wall's
+  opening, 6 to 7 mm from either end. The door box, on hold, still draws the Pi centered on the display, while the Touch
+  Display 2's stand-offs are 8.8 mm off its center, so its Pi sits up to about 19 mm from where it's drawn.
 - **The dock in the model** overhangs the cabinet's left edge by about 20 mm, with two of its four magnets off the
   cabinet. The cabinet's sides are the model's estimate, so check the dock's spot on the machine.
 - **Not modeled:** cables other than the top camera's, screws, inserts and the pod's optional 25 mm cover glass; the
