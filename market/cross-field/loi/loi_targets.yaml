@@ -48,9 +48,10 @@ parts:
     ft1_piece: full-size slice of the in-wall cooling; crack-susceptibility coupons
     letter_part: >-
       Crack-free, printable gamma-prime nickel superalloys for cooled first-stage vanes and nozzle sectors, with
-      Siemens Energy's printed SGT-800 vane 1 (more than 20 % less cooling air, 56 C cooler) as the public
-      reference; first articles crack-susceptibility coupons, creep specimens and a full-size slice of the in-wall
-      cooling (0.6-1 mm channels) printed on FT-1.
+      Siemens Energy's printed SGT-800 vane 1 (more than 20 % less cooling air, 56 C cooler) and PSM's printed
+      501F row-1 vane (in service at Xcel's and Vistra's plants) as public references; first articles
+      crack-susceptibility coupons, creep specimens and a full-size slice of the in-wall cooling (0.6-1 mm
+      channels) printed on FT-1.
     qualification_route: >-
       The turbine maker's or upgrader's material specification and design authority; crack-free coupons (CT and
       metallography), HIP and heat treatment, tensile, low-cycle fatigue and creep-rupture tests (ASTM E139) that
