@@ -1,0 +1,25 @@
+step=1 label=start top_mm=0.0 plate_corner_um=0.0 plate_end_mid_um=0.0 plate_center_um=0.0
+step=2 label=lump 1 hot top_mm=1.0 curl_center_bar_um=-2.4 curl_outer_bar_um=-2.4 end_rise_center_um=2.8 end_rise_outer_um=2.9 plate_corner_um=-0.5 plate_end_mid_um=0.0 plate_center_um=0.0
+step=3 label=lump 1 cooled top_mm=1.0 curl_center_bar_um=-0.0 curl_outer_bar_um=-0.0 end_rise_center_um=0.2 end_rise_outer_um=0.2 plate_corner_um=0.3 plate_end_mid_um=0.0 plate_center_um=0.0
+step=4 label=lump 2 hot top_mm=2.0 curl_center_bar_um=-2.7 curl_outer_bar_um=-2.7 end_rise_center_um=1.8 end_rise_outer_um=1.9 plate_corner_um=0.0 plate_end_mid_um=0.0 plate_center_um=0.0
+step=5 label=lump 2 cooled top_mm=2.0 curl_center_bar_um=1.0 curl_outer_bar_um=1.0 end_rise_center_um=0.3 end_rise_outer_um=0.3 plate_corner_um=0.4 plate_end_mid_um=0.0 plate_center_um=0.0
+step=6 label=lump 3 hot top_mm=3.0 curl_center_bar_um=-3.3 curl_outer_bar_um=-3.3 end_rise_center_um=1.2 end_rise_outer_um=1.2 plate_corner_um=0.2 plate_end_mid_um=0.0 plate_center_um=0.0
+step=7 label=lump 3 cooled top_mm=3.0 curl_center_bar_um=1.4 curl_outer_bar_um=1.4 end_rise_center_um=0.6 end_rise_outer_um=0.6 plate_corner_um=0.4 plate_end_mid_um=0.0 plate_center_um=0.0
+step=8 label=lump 4 hot top_mm=4.0 curl_center_bar_um=-3.6 curl_outer_bar_um=-3.6 end_rise_center_um=0.8 end_rise_outer_um=0.8 plate_corner_um=0.3 plate_end_mid_um=0.0 plate_center_um=0.0
+step=9 label=lump 4 cooled top_mm=4.0 curl_center_bar_um=1.6 curl_outer_bar_um=1.6 end_rise_center_um=0.8 end_rise_outer_um=0.8 plate_corner_um=0.4 plate_end_mid_um=0.0 plate_center_um=0.0
+step=10 label=lump 5 hot top_mm=5.0 curl_center_bar_um=-3.9 curl_outer_bar_um=-3.9 end_rise_center_um=0.6 end_rise_outer_um=0.6 plate_corner_um=0.4 plate_end_mid_um=0.0 plate_center_um=0.0
+step=11 label=lump 5 cooled top_mm=5.0 curl_center_bar_um=1.8 curl_outer_bar_um=1.8 end_rise_center_um=1.0 end_rise_outer_um=1.0 plate_corner_um=0.4 plate_end_mid_um=0.0 plate_center_um=0.0
+step=12 label=lump 6 hot top_mm=6.0 curl_center_bar_um=-4.0 curl_outer_bar_um=-4.0 end_rise_center_um=0.4 end_rise_outer_um=0.4 plate_corner_um=0.4 plate_end_mid_um=0.0 plate_center_um=0.0
+step=13 label=lump 6 cooled top_mm=6.0 curl_center_bar_um=1.9 curl_outer_bar_um=1.9 end_rise_center_um=1.1 end_rise_outer_um=1.2 plate_corner_um=0.4 plate_end_mid_um=0.0 plate_center_um=0.0
+step=14 label=lump 7 hot top_mm=7.0 curl_center_bar_um=-4.2 curl_outer_bar_um=-4.2 end_rise_center_um=0.3 end_rise_outer_um=0.2 plate_corner_um=0.3 plate_end_mid_um=0.0 plate_center_um=0.0
+step=15 label=lump 7 cooled top_mm=7.0 curl_center_bar_um=2.0 curl_outer_bar_um=2.0 end_rise_center_um=1.3 end_rise_outer_um=1.3 plate_corner_um=0.3 plate_end_mid_um=0.0 plate_center_um=0.0
+step=16 label=lump 8 hot top_mm=8.0 curl_center_bar_um=-4.3 curl_outer_bar_um=-4.3 end_rise_center_um=0.1 end_rise_outer_um=0.1 plate_corner_um=0.3 plate_end_mid_um=0.0 plate_center_um=0.0
+step=17 label=lump 8 cooled top_mm=8.0 curl_center_bar_um=2.2 curl_outer_bar_um=2.2 end_rise_center_um=1.4 end_rise_outer_um=1.4 plate_corner_um=0.3 plate_end_mid_um=0.0 plate_center_um=0.0
+step=18 label=lump 9 hot top_mm=9.0 curl_center_bar_um=-4.4 curl_outer_bar_um=-4.4 end_rise_center_um=-0.0 end_rise_outer_um=-0.1 plate_corner_um=0.3 plate_end_mid_um=0.0 plate_center_um=0.0
+step=19 label=lump 9 cooled top_mm=9.0 curl_center_bar_um=2.3 curl_outer_bar_um=2.3 end_rise_center_um=1.5 end_rise_outer_um=1.5 plate_corner_um=0.3 plate_end_mid_um=0.0 plate_center_um=0.0
+step=20 label=lump 10 hot top_mm=10.0 curl_center_bar_um=-4.5 curl_outer_bar_um=-4.6 end_rise_center_um=-0.2 end_rise_outer_um=-0.2 plate_corner_um=0.3 plate_end_mid_um=0.0 plate_center_um=0.0
+step=21 label=lump 10 cooled top_mm=10.0 curl_center_bar_um=2.4 curl_outer_bar_um=2.4 end_rise_center_um=1.6 end_rise_outer_um=1.6 plate_corner_um=0.3 plate_end_mid_um=0.0 plate_center_um=0.0
+step=22 label=lump 11 hot top_mm=11.0 curl_center_bar_um=-4.6 curl_outer_bar_um=-4.7 end_rise_center_um=-0.3 end_rise_outer_um=-0.3 plate_corner_um=0.3 plate_end_mid_um=0.0 plate_center_um=0.0
+step=23 label=lump 11 cooled top_mm=11.0 curl_center_bar_um=2.4 curl_outer_bar_um=2.5 end_rise_center_um=1.7 end_rise_outer_um=1.7 plate_corner_um=0.3 plate_end_mid_um=0.0 plate_center_um=0.0
+step=24 label=cooled to 25 C top_mm=11.0 curl_center_bar_um=-0.5 curl_outer_bar_um=-0.7 end_rise_center_um=-201.4 end_rise_outer_um=-201.4 plate_corner_um=-75.1 plate_end_mid_um=0.0 plate_center_um=0.0
+step=25 label=released top_mm=11.0 curl_center_bar_um=-10.0 curl_outer_bar_um=-10.5 end_rise_center_um=-210.5 end_rise_outer_um=-210.9 plate_corner_um=-87.0 plate_end_mid_um=-10.5 plate_center_um=0.0

@@ -1,0 +1,26 @@
+# Validation against Bosio et al. 2019 (Mater. Des. 181:107949, doi:10.1016/j.matdes.2019.107949, Table A1): AlSi10Mg
+# single tracks on an EOSINT M270, 100 um spot, platform 100 C, one 50 um layer. Measured width / depth (um) in the
+# comment after each line. Two absorption settings: the Drude model as in the matrix (s1) and with the electrical
+# conductivity halved (s05, about 1.4x the absorbed share). Slow tracks (0.3 m/s) scan 0.6 mm instead of 0.9 mm.
+# name alloy P_W v_m_s spot_um dx_um np mem time extra
+v-bosio-P160-v0.8-s1  AlSi10Mg 160 0.8 100 5 64 128G 1-00:00:00 --T0 373.15 --blade 50e-6                   # 120 / 30
+v-bosio-P160-v1.5-s1  AlSi10Mg 160 1.5 100 5 64 128G 1-00:00:00 --T0 373.15 --blade 50e-6                   # 91 / 28
+v-bosio-P180-v0.8-s1  AlSi10Mg 180 0.8 100 5 64 128G 1-00:00:00 --T0 373.15 --blade 50e-6                   # 155 / 39
+v-bosio-P180-v1.2-s1  AlSi10Mg 180 1.2 100 5 64 128G 1-00:00:00 --T0 373.15 --blade 50e-6                   # 111 / 32
+v-bosio-P180-v1.5-s1  AlSi10Mg 180 1.5 100 5 64 128G 1-00:00:00 --T0 373.15 --blade 50e-6                   # 108 / 22
+v-bosio-P195-v0.6-s1  AlSi10Mg 195 0.6 100 5 64 128G 1-00:00:00 --T0 373.15 --blade 50e-6                   # 148 / 53
+v-bosio-P195-v0.8-s1  AlSi10Mg 195 0.8 100 5 64 128G 1-00:00:00 --T0 373.15 --blade 50e-6                   # 156 / 47
+v-bosio-P195-v1.5-s1  AlSi10Mg 195 1.5 100 5 64 128G 1-00:00:00 --T0 373.15 --blade 50e-6                   # 109 / 31
+v-bosio-P160-v0.8-s05 AlSi10Mg 160 0.8 100 5 64 128G 1-00:00:00 --T0 373.15 --blade 50e-6 --sigma-scale 0.5 # 120 / 30
+v-bosio-P160-v1.5-s05 AlSi10Mg 160 1.5 100 5 64 128G 1-00:00:00 --T0 373.15 --blade 50e-6 --sigma-scale 0.5 # 91 / 28
+v-bosio-P180-v0.8-s05 AlSi10Mg 180 0.8 100 5 64 128G 1-00:00:00 --T0 373.15 --blade 50e-6 --sigma-scale 0.5 # 155 / 39
+v-bosio-P180-v1.2-s05 AlSi10Mg 180 1.2 100 5 64 128G 1-00:00:00 --T0 373.15 --blade 50e-6 --sigma-scale 0.5 # 111 / 32
+v-bosio-P180-v1.5-s05 AlSi10Mg 180 1.5 100 5 64 128G 1-00:00:00 --T0 373.15 --blade 50e-6 --sigma-scale 0.5 # 108 / 22
+v-bosio-P195-v0.6-s05 AlSi10Mg 195 0.6 100 5 64 128G 1-00:00:00 --T0 373.15 --blade 50e-6 --sigma-scale 0.5 # 148 / 53
+v-bosio-P195-v0.8-s05 AlSi10Mg 195 0.8 100 5 64 128G 1-00:00:00 --T0 373.15 --blade 50e-6 --sigma-scale 0.5 # 156 / 47
+v-bosio-P195-v1.5-s05 AlSi10Mg 195 1.5 100 5 64 128G 1-00:00:00 --T0 373.15 --blade 50e-6 --sigma-scale 0.5 # 109 / 31
+v-bosio-P160-v0.3-s1  AlSi10Mg 160 0.3 100 5 64 128G 2-00:00:00 --T0 373.15 --blade 50e-6 --x1 0.75e-3      # 169 / 41
+v-bosio-P180-v0.3-s1  AlSi10Mg 180 0.3 100 5 64 128G 2-00:00:00 --T0 373.15 --blade 50e-6 --x1 0.75e-3      # 168 / 48
+v-bosio-P195-v0.3-s1  AlSi10Mg 195 0.3 100 5 64 128G 2-00:00:00 --T0 373.15 --blade 50e-6 --x1 0.75e-3      # 187 / 90
+# the fast track's point with the raised absorption (the matrix's reference case is the s1 version)
+ref-AlSi10Mg-255W-1.25-s110-dx5-s05 AlSi10Mg 255 1.25 110 5 64 128G 1-00:00:00 --sigma-scale 0.5

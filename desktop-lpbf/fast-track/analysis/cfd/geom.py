@@ -283,7 +283,15 @@ def t3_solids(state="FT-1", hx=None):
     # the feed tube, the exhaust branches, the tee and the main as drawn
     S.append(("pipes", pick("Argon feed tube to the nozzle")))
     for key in ("Exhaust branches", "Exhaust tee", "Exhaust main"):
-        S.append(("pipes", pick(key)))
+        # the current CAD (2026-12-16) runs the exhaust lines out through two bulkheads in the back wall, with the tee
+        # outside the box, and has no part named "Exhaust branches" or "Exhaust main": keep only what is drawn inside
+        try:
+            sh = pick(key)
+        except StopIteration:
+            continue
+        bb = sh.BoundingBox()
+        if bb.xmax > enc[0] and bb.xmin < enc[1] and bb.ymax > enc[2] and bb.ymin < enc[3] and bb.zmax > enc[4] and bb.zmin < enc[5]:
+            S.append(("pipes", sh))
     # recoater: the X-LSM150B at RC150 with its carriage and shield as one block (the shield's outer envelope), the
     # motor end as the vendor's boxes; the carriage bracket and arm, the vibration motor as drawn; hopper (solid) with
     # its V, the cord and its clamp as one block on the bed

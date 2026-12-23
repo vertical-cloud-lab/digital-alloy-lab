@@ -1,0 +1,34 @@
+{
+ "case": "",
+ "T_plate_C": 500.0,
+ "lumps": 11,
+ "lump_mm": 1.0,
+ "h_mm": 1.0,
+ "max_curl_during_build_um": 2.4640709999999997,
+ "max_end_rise_during_build_um": 1.6951019999999999,
+ "final": {
+  "step": 25,
+  "label": "released",
+  "top_mm": 11.0,
+  "curl_center_bar_um": -9.950500000000005,
+  "curl_outer_bar_um": -10.495100000000008,
+  "end_rise_center_um": -210.5232,
+  "end_rise_outer_um": -210.9368,
+  "plate_corner_um": -87.02867,
+  "plate_end_mid_um": -10.516259999999999,
+  "plate_center_um": 0.0
+ },
+ "after_cooling": {
+  "step": 24,
+  "label": "cooled to 25 C",
+  "top_mm": 11.0,
+  "curl_center_bar_um": -0.5456000000000074,
+  "curl_outer_bar_um": -0.6910000000000025,
+  "end_rise_center_um": -201.4271,
+  "end_rise_outer_um": -201.4387,
+  "plate_corner_um": -75.06340999999999,
+  "plate_end_mid_um": 0.0,
+  "plate_center_um": 0.0
+ },
+ "kind": "model (thermo-elasto-plastic FE, layer-lumped)"
+}
