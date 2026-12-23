@@ -14,6 +14,15 @@ T3, would move N1 out. This run found none, so the six anchors stand and no alte
 | `T2-steel-instrument` | none | JawsTec (an Idaho service bureau that markets 17-4PH) and Precision Additive (Englewood, Colorado) print metal but are not tied to surgical instruments |
 | `T3-vet-tta-cage` | Colorado State University's veterinary teaching hospital (publishes TTA work; purchasing not confirmed) | no second regional buyer found |
 
+## E3 for E2
+
+ANCHORS_NEXT names `E3-sour-valve-trim` as the alternate for `E2-cooled-vane` if leaning on the same gas-turbine
+makers as E1 matters more than the score. The E2 letters here don't lean on them: of its ten targets, only Siemens
+Energy (10) is a turbine maker. The top ones are a utility, labs and an upgrader: Xcel Energy (20), already running
+PSM's printed vanes, then Colorado School of Mines and EPRI (16), and Utah State and PSM (15). Xcel is also the
+highest-scoring target outside I1. So E2 stays. E3's buyers (oil-and-gas valve makers and operators) were not
+searched this round.
+
 ## Energy (E1, E2)
 
 - **Woodward (Fort Collins, Colorado).** No source tied it to industrial gas-turbine burners, as the synthesis

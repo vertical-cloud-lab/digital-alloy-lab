@@ -221,8 +221,9 @@ Each row gives its reasons in `likelihood_reason` and `value_reason`.
   partner. NovaTech has tested printed nozzle designs for debris capture and pressure drop, and NSUF has irradiated
   printed 718 and 316L in ATR to about 1 dpa at 280-300 C with General Electric; those 2024 results set the
   baseline for a printed filter's in-reactor data.
-- **No alternate anchor.** No regional buyer was found for D1 or T2, and no second one for T3, so the six anchors
-  stand (see [`coverage.md`](coverage.md)).
+- **No alternate anchor.** No regional buyer was found for D1 or T2, and no second one for T3, so N1 keeps its
+  slot. E2 also stays over its named alternate, E3: its top targets are a utility and labs rather than the turbine
+  makers E1 shares, and Xcel Energy (20) is the highest-scoring target outside I1 (see [`coverage.md`](coverage.md)).
 
 ## Volumes
 
