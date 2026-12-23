@@ -1032,10 +1032,13 @@ targets:
     sources:
       - https://www.accessdata.fda.gov/cdrh_docs/pdf19/K190291.pdf
       - https://api.fda.gov/device/registrationlisting.json?search=registration.name:%22ADDIVATION%22&limit=10
+      - https://www.accessdata.fda.gov/cdrh_docs/pdf18/K183011.pdf
     notes: >-
       Thread 1's state lookup missed it because the 2019 clearance gives the applicant's city as Monmouth Beach, New
-      Jersey; FDA's registration data now place it in Reno. Its device records in FDA's GUDID database date from
-      2020. Check that the line is still sold before writing.
+      Jersey; FDA's registration data now place it in Reno. Its device records in FDA's GUDID database date from 2020.
+      Check that the line is still sold before writing. The 2019 clearance came from the same New Jersey town as
+      Additive Orthopaedics' 2019 plate clearance (K183011) and cites Additive Orthopaedics' bone wedge (K153207) as a
+      reference predicate; Paragon 28 now lists Additive Orthopaedics' devices, so its contact may know the company.
 
   - part_id: I1-interbody-cage
     target: Foundation Surgical Group
