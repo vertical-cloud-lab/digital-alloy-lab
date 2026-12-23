@@ -1,0 +1,27 @@
+{
+ "slug": "baker-hughes-fluid-analysis-tool-filter-screen",
+ "piece": "whole-screen",
+ "scale": 1.0,
+ "tests": "the whole 16 mm screen at full size: 0.30 mm openings between 0.10 mm walls, below FT-1's estimated resolution, so it shows where the walls merge or the openings close",
+ "extent_mm": [
+  16.0,
+  16.0,
+  2.0
+ ],
+ "volume_mm3": 230.7,
+ "watertight": true,
+ "ft1_verdict": "fits full size on T3 (112 x 51 mm, 11 mm tall), D40 (39.8 mm, 15 mm tall), D25 (24.8 mm, 15 mm tall)",
+ "ft1_best_bed": "T3 (112 x 51 mm, 11 mm tall)",
+ "fits_full_size_on": [
+  "T3 (112 x 51 mm, 11 mm tall)",
+  "D40 (39.8 mm, 15 mm tall)",
+  "D25 (24.8 mm, 15 mm tall)"
+ ],
+ "fine_features": [
+  "smallest wall 0.1 mm full size: BELOW FT-1's resolution (< 0.2 mm, est.)",
+  "smallest channel/hole 0.3 mm full size: BELOW FT-1's resolution (< 0.4 mm, est.)"
+ ],
+ "cut": {
+  "kind": "whole"
+ }
+}

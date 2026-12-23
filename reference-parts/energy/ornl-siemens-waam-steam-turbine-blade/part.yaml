@@ -1,0 +1,182 @@
+slug: ornl-siemens-waam-steam-turbine-blade
+part: ORNL/Siemens wire-arc AM L-1R low-pressure steam turbine blade (17-4PH), finished shape
+catalog_id: ornl-siemens-waam-steam-turbine-blade
+generated_utc: '2026-12-18T11:59:11Z'
+fidelity:
+  grade: C
+  reason: Siemens' DOE report (S2) states the blade's length, the root height and the root's 34.1 deg arc, and its
+    Fig. 37 (scale bars of 75 and 15 mm) gives the finished blade's spanwise section, the three-serration fir-tree
+    root and one airfoil section, measured here. The twist, the camber change along the span and the root's length
+    are estimates, and the 425 mm is read as the airfoil length (the figure's scale bar gives about 500 mm overall).
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: WAAM (wire arc AM) at ORNL, then machining
+material: 17-4PH
+sources:
+  S1:
+    title: Metal steam turbine blade shows cutting-edge potential for critical, large 3D-printed parts
+    org: ORNL news release
+    date: '2023-12-12'
+    url: https://www.ornl.gov/news/metal-steam-turbine-blade-shows-cutting-edge-potential-critical-large-3d-printed-parts
+    license: copyrighted, cited only
+    used_for: a large rotating steam turbine blade printed with Siemens Technology by wire-arc AM in a steel alloy,
+      then machined; 12 h print, about two weeks to finish; more than 25 lb; photos
+  S2:
+    title: Ensemble Manufacturing Techniques for Steam Turbine Components Across Length Scales (final technical
+      report, DOE FECM)
+    org: Siemens Corporation with ORNL and EPRI (OSTI 2328579, doi 10.2172/2328579)
+    date: '2024-03-31'
+    url: https://www.osti.gov/biblio/2328579
+    license: contractor report; copyrighted, cited only
+    used_for: 'p. 30-31: two full L-1R turbine blades built in WAAM cells at ORNL from CAD modified for machining,
+      printed -1 to +3 mm against it and at least 5 mm oversize against the final blade (Figs. 36-38); p. 45: about
+      425 mm long, root about 82.5 mm high along the blade axis, root curvature subtending 34.1 deg; 17-4PH for
+      large-area AM of last-stage blades (p. 7, Figs. 21-27); Fig. 37: final-blade section along the span with the
+      fir-tree root (75 mm scale bar) and an airfoil section (15 mm scale bar), measured by us'
+  S3:
+    title: 'Edison literature search: geothermal, hydro and plant spares'
+    org: this repository, edison/geothermal-hydro-plant-spares/answer.md
+    date: '2026-12-17'
+    url: ''
+    license: search summary (ours)
+    used_for: summary
+dimensions:
+  span:
+    value: 425.0
+    unit: mm
+    source: 'S2 p. 45 (stated: about 425 mm long), read as the airfoil above the root: S2 Fig. 37 gives about 420
+      mm with its scale bar'
+    uncertainty: +-10
+  root_h:
+    value: 82.5
+    unit: mm
+    source: 'S2 p. 45 (stated: about 82.5 mm along the blade axis); 80 mm in S2 Fig. 37'
+    uncertainty: +-3
+  root_arc:
+    value: 34.1
+    unit: deg
+    source: 'S2 p. 45 (stated: the root''s curvature subtends 34.1 deg)'
+    uncertainty: '0'
+  root_len:
+    value: 175.0
+    unit: mm
+    source: est. from ORNL photos (root block 150-160 mm when scaled to 425 mm overall, so about 175-190 mm at the
+      500 mm the scale bar gives)
+    uncertainty: +-20
+  root_top_w:
+    value: 68.0
+    unit: mm
+    source: 'S2 Fig. 37, measured: widest shoulder at the top of the root'
+    uncertainty: +-4
+  lobe_w:
+    value: 56.0
+    unit: mm
+    source: 'S2 Fig. 37, measured: first serration; then 39 and 26 mm'
+    uncertainty: +-4
+  neck_w:
+    value: 38.0
+    unit: mm
+    source: 'S2 Fig. 37, measured: blade width just above the root in the spanwise section'
+    uncertainty: +-3
+  chord:
+    value: 138.0
+    unit: mm
+    source: S2 Fig. 37, measured against the 15 mm bar (one airfoil section; ORNL photos show little taper)
+    uncertainty: +-8
+  t_root:
+    value: 40.0
+    unit: mm
+    source: 'S2 Fig. 37, measured: spanwise section 39-41 mm thick just above the root'
+    uncertainty: +-4
+  t_mid:
+    value: 27.0
+    unit: mm
+    source: S2 Fig. 37, measured at mid-span (25-30 mm)
+    uncertainty: +-4
+  t_tip:
+    value: 13.0
+    unit: mm
+    source: 'S2 Fig. 37, measured: 12.6-13.7 mm near the tip'
+    uncertainty: +-2
+  camber_root:
+    value: 100.0
+    unit: deg
+    source: S2 Fig. 37 airfoil section, measured roughly (turning of a strongly curved section)
+    uncertainty: +-20
+  camber_tip:
+    value: 35.0
+    unit: deg
+    source: est.
+    uncertainty: +-15
+  twist:
+    value: 40.0
+    unit: deg
+    source: 'est.: stagger change root to tip (not measurable from the photos)'
+    uncertainty: +-15
+  stock:
+    value: 5.0
+    unit: mm
+    source: 'S2 p. 31 (stated: at least 5 mm of excess material on the print, machined off)'
+    uncertainty: '0'
+plausible_features:
+- 40 deg twist and camber easing from 100 to 35 deg, root to tip
+- the airfoil lofted through three sections of constant 138 mm chord
+- a 175 mm root, curved to the stated 34.1 deg arc
+- no platform beyond the root's 68 mm shoulder (none shows in S2 Fig. 37)
+pins_down:
+- two full L-1R blades built in ORNL's WAAM cells, printed at least 5 mm oversize and machined (S2)
+- about 425 mm long; root about 82.5 mm high, its curve subtending 34.1 deg (S2)
+- fir-tree root with three serrations, 68 mm at the shoulder narrowing to 26 mm; airfoil 40 mm thick above the root
+  and 13 mm near the tip; one section 138 mm in chord (S2 Fig. 37, measured)
+- 12 h print, about two weeks to finish; more than 25 lb (S1)
+still_guessed:
+- twist and section shapes along the span
+- root length and slot position
+- whether the 425 mm includes the root
+- the exact alloy of these two blades (S2 names 17-4PH for large-area AM blades)
+model:
+  bbox_mm:
+  - 119.872
+  - 192.367
+  - 507.5
+  volume_mm3: 1760551.7
+  valid_solid: true
+  mass_g_in_original_material: 13732.3
+  mass_g_in_AlSi10Mg: 4700.7
+  stl_triangles: 1096
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.0918
+      up_axis: x
+      turn_deg: 0.0
+      footprint_mm:
+      - 192.37
+      - 507.5
+      height_mm: 119.87
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.0702
+      up_axis: y
+      footprint_dia_mm: 509.63
+      height_mm: 192.37
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.0408
+      up_axis: y
+      footprint_dia_mm: 509.63
+      height_mm: 192.37
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: T3 (112 x 51 mm, 11 mm tall)
+  best_scale: 0.0918
+  fine_features:
+  - none flagged
+  verdict: does not fit full size; best is 0.0918x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section)
+files:
+  step: ornl-siemens-waam-steam-turbine-blade.step
+  stl: ornl-siemens-waam-steam-turbine-blade.stl
+  render: render.png
+section_suggestion: print/midspan-slab-0p75x, an 11 mm slab of the airfoil at mid-span (about 139 x 32 mm in full,
+  longer than T3's 108 mm), at 0.75x on T3

@@ -1,0 +1,30 @@
+{
+ "slug": "baker-hughes-novalt12-am-s1n-nozzle-sector",
+ "piece": "midspan-slice-11mm",
+ "scale": 1.0,
+ "tests": "an 11 mm mid-span slice of the nozzle sector: the hollow airfoil walls, internal cooling cavity and film holes, cut open so the powder can be cleared",
+ "extent_mm": [
+  46.0,
+  54.6,
+  11.0
+ ],
+ "volume_mm3": 6896.6,
+ "watertight": true,
+ "ft1_verdict": "fits full size on T3 (112 x 51 mm, 11 mm tall)",
+ "ft1_best_bed": "T3 (112 x 51 mm, 11 mm tall)",
+ "fits_full_size_on": [
+  "T3 (112 x 51 mm, 11 mm tall)"
+ ],
+ "fine_features": [
+  "smallest channel/hole 0.6 mm full size: near FT-1's resolution (< 0.8 mm, est.)"
+ ],
+ "cut": {
+  "kind": "box",
+  "x0": -23,
+  "x1": 29,
+  "y0": -32,
+  "y1": 28,
+  "z0": -5.5,
+  "z1": 5.5
+ }
+}

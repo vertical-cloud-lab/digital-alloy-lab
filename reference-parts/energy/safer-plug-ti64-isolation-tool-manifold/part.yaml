@@ -1,0 +1,130 @@
+slug: safer-plug-ti64-isolation-tool-manifold
+part: Safer Plug Ti-6Al-4V gateway manifold for a 6-inch pipeline isolation tool (LPBF, 1 mm internal channels)
+catalog_id: safer-plug-ti64-isolation-tool-manifold
+generated_utc: '2026-12-18T09:13:38Z'
+fidelity:
+  grade: D
+  reason: S1 states the material, the process, that the manifold fits a tool for 6 in pipe and that internal channels
+    go down to 1 mm; no dimension or drawing was read. The body size, ports, galleries and fine channels are plausible,
+    sized to sit inside a 152 mm pipe.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: LPBF
+material: Ti-6Al-4V
+sources:
+  S1:
+    title: A review on additive manufacturing and its way into the oil and gas industry
+    org: RSC Advances
+    date: '2018'
+    url: https://doi.org/10.1039/C8RA03194K
+    license: open access; CC BY per Europe PMC and OpenAlex (publisher page not checked); cited only
+    used_for: 'Safer Plug titanium gateway manifold for a pipeline isolation tool: LPBF Ti-6Al-4V, internal hydraulic
+      channels down to 1 mm, section views of the CAD; the tool fits 6 in pipe; read through the Edison literature
+      answer'
+  S2:
+    title: 'Edison literature search: oil and gas'
+    org: this repository, edison/oil-gas/answer.md
+    date: '2026-12-17'
+    url: edison/oil-gas/answer.md
+    license: search summary (ours)
+    used_for: summary
+dimensions:
+  body_dia:
+    value: 100.0
+    unit: mm
+    source: 'est.: must sit inside a tool for 6 in (152 mm) pipe'
+    uncertainty: +-30 %
+  body_h:
+    value: 60.0
+    unit: mm
+    source: est.
+    uncertainty: +-30 %
+  center_bore:
+    value: 26.0
+    unit: mm
+    source: 'est.: through bore for the tool''s actuator rod'
+    uncertainty: +-8
+  ports:
+    value: 6
+    unit: count
+    source: plausible
+    uncertainty: +-2
+  port_pcd:
+    value: 72.0
+    unit: mm
+    source: plausible
+    uncertainty: +-8
+  port_dia:
+    value: 4.0
+    unit: mm
+    source: 'plausible: control-fluid port'
+    uncertainty: +-1
+  gallery_dia:
+    value: 3.0
+    unit: mm
+    source: 'plausible: main gallery'
+    uncertainty: +-1
+  fine_dia:
+    value: 1.0
+    unit: mm
+    source: 'S1 (stated: channels down to 1 mm)'
+    uncertainty: +-0.2
+plausible_features:
+- 100 mm x 60 mm body with a 26 mm through bore
+- six 4 mm ports on a 72 mm circle, alternating onto two 3 mm gallery levels
+- 1 mm crossover and radial outlet channels
+- O-ring grooves on both faces
+pins_down:
+- titanium gateway manifold with internal hydraulic channels down to 1 mm (S1)
+- LPBF Ti-6Al-4V; fits a pipeline isolation tool for 6 in pipe (S1)
+still_guessed:
+- body size and bore
+- port count and positions
+- gallery routing
+- how many 1 mm channels and where they go
+model:
+  bbox_mm:
+  - 100.0
+  - 99.969
+  - 60.0
+  volume_mm3: 432883.6
+  valid_solid: true
+  mass_g_in_original_material: 1917.7
+  mass_g_in_AlSi10Mg: 1155.8
+  stl_triangles: 9212
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.1833
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 100.0
+      - 99.97
+      height_mm: 60.0
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.25
+      up_axis: z
+      footprint_dia_mm: 100.0
+      height_mm: 60.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.208
+      up_axis: z
+      footprint_dia_mm: 100.0
+      height_mm: 60.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.25
+  fine_features:
+  - 'smallest channel/hole 0.25 mm at 0.25 scale: BELOW FT-1''s resolution (< 0.4 mm, est.)'
+  verdict: does not fit full size; best is 0.25x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: safer-plug-ti64-isolation-tool-manifold.step
+  stl: safer-plug-ti64-isolation-tool-manifold.stl
+  render: render.png
+section_suggestion: a 35.8 mm circle, 15 mm tall, cut at a port and gallery with its 1 mm crossover, full size on
+  D40

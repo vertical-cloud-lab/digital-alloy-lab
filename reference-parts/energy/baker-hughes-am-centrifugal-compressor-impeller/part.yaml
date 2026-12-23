@@ -1,0 +1,179 @@
+slug: baker-hughes-am-centrifugal-compressor-impeller
+part: Baker Hughes topology-optimized closed 3D centrifugal-compressor impeller (IN718, LPBF, EOS M400)
+catalog_id: baker-hughes-am-centrifugal-compressor-impeller
+generated_utc: '2026-12-18T11:50:32Z'
+fidelity:
+  grade: C
+  reason: S1 (Meli et al., CC BY 4.0, read in full) states the 390 mm diameter, 15 vanes, 15,120 rpm and the 0.16
+    flow coefficient, and its baseline-model figure, scaled from the 390 mm, gives the eye, eye seal, hub nose and
+    bore. The axial profile, exit width and blade shape are plausible for that flow coefficient, and back-face blind
+    holes stand in for the optimized hub, so the model is a C, not a B.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: LPBF (DMLS, EOS M400)
+material: IN718
+sources:
+  S1:
+    title: A general framework for designing 3D impellers using topology optimization and additive manufacturing
+      (Meli, Furferi, Rindi, Ridolfi, Volpe, Buonamici)
+    org: IEEE Access 8:60259-60269
+    date: '2020'
+    url: https://doi.org/10.1109/ACCESS.2020.2982841
+    license: CC BY 4.0
+    used_for: 'read in full (the University of Florence repository copy, flore.unifi.it): Table 2, the case-study
+      impeller: flow coefficient 0.16, Mach 1.00, external diameter 390 mm, 15 vanes; 15,120 rpm at full capacity;
+      Fig. 6, a 3D impeller in a multistage barrel compressor; Fig. 7, the baseline model (measured); static and
+      modal topology optimization cut the peak stress from 905 to 680 MPa and the displacement from 0.17 to 0.14
+      mm and moved modes 9-14 away from the 3,780 Hz vane-passing frequency, with mass down almost 30%; printed
+      in IN718 on an EOS M400 (400 x 400 x 400 mm), disk at about 45 deg to the horizontal; Fig. 11, the printed
+      prototype'
+  S2:
+    title: 'Edison literature search: oil and gas'
+    org: this repository, edison/oil-gas/answer.md
+    date: '2026-12-17'
+    url: edison/oil-gas/answer.md
+    license: search summary (ours)
+    used_for: summary
+dimensions:
+  od:
+    value: 390.0
+    unit: mm
+    source: 'S1 Table 2: external diameter 390 mm (stated)'
+    uncertainty: +-0.5
+  blades:
+    value: 15
+    unit: count
+    source: 'S1 Table 2 and text: 15 vanes (stated)'
+    uncertainty: exact
+  speed:
+    value: 15120
+    unit: rpm
+    source: 'S1: 15,120 rpm at full capacity (stated)'
+    uncertainty: exact
+  flow_coefficient:
+    value: 0.16
+    unit: '-'
+    source: S1 Table 2 (stated)
+    uncertainty: exact
+  eye_dia:
+    value: 304.0
+    unit: mm
+    source: 'S1 Fig. 7: the shroud eye is 342 px across against the 439 px outside diameter'
+    uncertainty: +-8
+  eye_seal_dia:
+    value: 317.0
+    unit: mm
+    source: 'S1 Fig. 7: the grooved eye seal, 357 px'
+    uncertainty: +-8
+  nose_dia:
+    value: 152.0
+    unit: mm
+    source: 'S1 Fig. 7: the hub nose, 171 px'
+    uncertainty: +-6
+  bore:
+    value: 140.0
+    unit: mm
+    source: 'S1 Fig. 7: the bore at the nose, 157 px'
+    uncertainty: +-6
+  b2:
+    value: 31.0
+    unit: mm
+    source: 'plausible: exit width about 0.08 of the diameter for a 0.16 flow coefficient'
+    uncertainty: +-6
+  height:
+    value: 126.0
+    unit: mm
+    source: 'plausible: about a third of the diameter for a high-flow 3D impeller'
+    uncertainty: +-15
+  blade_t:
+    value: 4.0
+    unit: mm
+    source: plausible
+    uncertainty: +-1
+  shroud_t:
+    value: 5.0
+    unit: mm
+    source: plausible
+    uncertainty: +-1.5
+  hub_pockets:
+    value: 15
+    unit: count
+    source: 'plausible: blind holes per ring (two rings, 34 mm and 26 mm), standing in for the topology-optimized
+      hub (S1 Fig. 10b)'
+    uncertainty: +-5
+  pocket_skin:
+    value: 8.0
+    unit: mm
+    source: 'plausible: hub skin left under the gas path'
+    uncertainty: +-3
+  mass_saving:
+    value: 30.0
+    unit: '%'
+    source: 'S1: overall mass reduced by almost 30% (stated)'
+    uncertainty: +-5
+plausible_features:
+- 'the meridional profile: 126 mm tall, 31 mm exit width, 22 mm hub disc at the tip, 5 mm shroud'
+- fifteen constant-thickness (4 mm) backward-swept vanes with a 62 deg wrap, trimmed to the gas path (the real vanes
+  are 3D-twisted into the eye)
+- two rings of fifteen blind holes (34 mm at 224 mm and 26 mm at 316 mm pitch diameter) in the hub back face, with
+  an 8 mm skin, standing in for the organic topology-optimized hub of S1 Fig. 10b
+- four 1.5 mm labyrinth grooves on the eye seal
+pins_down:
+- closed 3D impeller of a multistage barrel compressor, re-designed by static and modal topology optimization and
+  printed in IN718 on an EOS M400 (S1)
+- 390 mm diameter, 15 vanes, flow coefficient 0.16, Mach 1.00, 15,120 rpm (S1 Table 2 and text)
+- eye about 304 mm, eye seal 317 mm, hub nose 152 mm, bore 140 mm (scaled from S1 Fig. 7)
+- mass down almost 30%; peak stress 905 to 680 MPa; displacement 0.17 to 0.14 mm; modes 9-14 moved off the 3,780
+  Hz vane-passing frequency (S1)
+- printed with the disk at about 45 deg to the horizontal (S1)
+still_guessed:
+- the axial profile and exit width
+- the vanes' 3D shape and thickness
+- the optimized hub's shape
+- heat-treatment and finishing route (S1 names HIP and annealing as typical)
+model:
+  bbox_mm:
+  - 389.969
+  - 389.931
+  - 126.0
+  volume_mm3: 4582039.1
+  valid_solid: true
+  mass_g_in_original_material: 37526.9
+  mass_g_in_AlSi10Mg: 12234.0
+  stl_triangles: 16960
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.0873
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 389.97
+      - 389.93
+      height_mm: 126.0
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.0918
+      up_axis: z
+      footprint_dia_mm: 390.0
+      height_mm: 126.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.0533
+      up_axis: z
+      footprint_dia_mm: 390.0
+      height_mm: 126.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.0918
+  fine_features:
+  - 'smallest wall 0.367 mm at 0.0918 scale: near FT-1''s resolution (< 0.4 mm, est.)'
+  verdict: does not fit full size; best is 0.0918x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: baker-hughes-am-centrifugal-compressor-impeller.step
+  stl: baker-hughes-am-centrifugal-compressor-impeller.stl
+  render: render.png
+section_suggestion: 'print/rim-window-11mm, an 11 x 108 x 47 mm slab just inside the rim at full size on T3: hub
+  disc, two vanes and the shroud over the 31 mm exit'

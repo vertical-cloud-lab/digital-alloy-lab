@@ -1,0 +1,142 @@
+slug: sandia-fractal-csp-receiver-prototypes
+part: Sandia fractal-like CSP receiver prototype, 45 degree offset tubes (IN718, LPBF, 5 cm tall)
+catalog_id: sandia-fractal-csp-receiver-prototypes
+generated_utc: '2026-12-18T08:12:24Z'
+fidelity:
+  grade: C
+  reason: S1 states the 5 cm height and the 1 mm walls; the tube count, the open ends, the missing base plate and
+    the tangent layout are read from S1's photo of the six parts, and the tube diameter is scaled from that photo
+    against the stated height, agreeing with the 11.764 mm tube S2 states for the same study's models. No drawing
+    of the printed parts is public.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: LPBF (GPI Prototype & Manufacturing Services)
+material: IN718
+sources:
+  S1:
+    title: Fractal-like materials design with optimized radiative properties for high-efficiency solar energy conversion
+      (SAND2016-9526)
+    org: Sandia National Laboratories
+    date: 2016-09
+    url: https://doi.org/10.2172/1431480
+    license: Sandia report approved for public release (OSTI 1431480); cited only
+    used_for: first-generation meso-scale parts (flat plate; 0, 30 and 45 degree offset tubes; diamond tubes; offset
+      rectangles) are all 5 cm tall, IN718 by powder bed fusion (pp. 28-29, Fig. 16 photo); the modeled pieces are
+      hollow with 1 mm walls (p. 14); second-generation parts with manifolds, about 5 x 5 cm frontal area, 1 mm
+      walls (pp. 31-33)
+  S2:
+    title: Coupled optical-thermal-fluid and structural analyses of novel light-trapping tubular panels for concentrating
+      solar power receivers
+    org: Sandia National Laboratories, Proc. SPIE 9559 (OSTI 1263966)
+    date: '2015'
+    url: https://www.osti.gov/biblio/1263966
+    license: cited only
+    used_for: 'light-trapping tube models: 1 mm wall, 11.764 mm OD, offsets of 0, 15, 30 and 45 degrees (Fig. 3)'
+  S3:
+    title: Testing and optical modeling of novel concentrating solar receiver geometries to increase light trapping
+      and effective solar absorptance
+    org: Sandia National Laboratories, Proc. SPIE 9559
+    date: '2015'
+    url: https://doi.org/10.1117/12.2186647
+    license: copyrighted, cited only
+    used_for: IN718 receiver shapes made by LPBF (GPI Prototype & Manufacturing Services), each 5 cm tall; on-sun
+      at about 30 W/cm2 for up to 2 min; modeled absorptance 86 % to 92 %; its slides (OSTI 1296518) carry the same
+      photo as S1 Fig. 16
+  S4:
+    title: 'Edison literature search: hydrogen, fuel cells, electrolyzers, CSP and compact heat exchangers'
+    org: this repository, edison/hydrogen-fuelcells-csp-hx/answer.md
+    date: '2026-12-17'
+    url: edison/hydrogen-fuelcells-csp-hx/answer.md
+    license: search summary (ours)
+    used_for: summary
+dimensions:
+  height:
+    value: 50.0
+    unit: mm
+    source: 'S1 (stated: the parts are all 5 cm tall)'
+    uncertainty: +-1
+  tube_od:
+    value: 11.76
+    unit: mm
+    source: 'S2 (stated for the modeled light-trapping tubes: 11.764 mm); S1 Fig. 16 gives about 11.5 mm (+-10 %),
+      scaled from five tubes 173 px across against the 50 mm height with a 42 degree view correction'
+    uncertainty: +-1
+  tube_wall:
+    value: 1.0
+    unit: mm
+    source: 'S1 (stated: hollow with a wall thickness of 1 mm) and S2 (1 mm)'
+    uncertainty: +-0.2
+  offset:
+    value: 45.0
+    unit: deg
+    source: 'S1 (the 45 degree offset-tubes part; S1 Fig. 16 widths match tangent tubes at 0, 30 and 45 degrees:
+      0.88 and 0.785 of the 0 degree part against 0.89 and 0.77 predicted)'
+    uncertainty: '0'
+  count:
+    value: 5
+    unit: count
+    source: S1 Fig. 16 (five tubes per part, three in front and two behind)
+    uncertainty: '0'
+  overlap:
+    value: 0.3
+    unit: mm
+    source: 'est.: adjacent tubes are tangent in S1; the model overlaps them 0.3 mm so they fuse along a strip instead
+      of a line'
+    uncertainty: +-0.3
+plausible_features:
+- tubes open at both ends (the photo shows open tops; the bottoms are not visible)
+- neighbors overlapped 0.3 mm so the solid fuses along a strip
+pins_down:
+- the six first-generation shapes, all 5 cm tall, IN718 by powder bed fusion (S1)
+- 1 mm walls (S1, S2) and 11.764 mm tubes in the companion models (S2)
+- five tubes per offset-tubes part, three in front and two behind, tangent at the offset angle, no base plate (S1
+  Fig. 16)
+- on-sun at about 30 W/cm2 for up to 2 min; modeled absorptance 86 % to 92 % (S3)
+still_guessed:
+- the bottom ends
+- how much the tangent tubes fuse in the print
+model:
+  bbox_mm:
+  - 44.162
+  - 19.85
+  - 50.0
+  volume_mm3: 8345.0
+  valid_solid: true
+  mass_g_in_original_material: 68.3
+  mass_g_in_AlSi10Mg: 22.3
+  stl_triangles: 2408
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.5541
+      up_axis: y
+      turn_deg: 0.0
+      footprint_mm:
+      - 44.16
+      - 50.0
+      height_mm: 19.85
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.5366
+      up_axis: y
+      footprint_dia_mm: 66.71
+      height_mm: 19.85
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.3397
+      up_axis: x
+      footprint_dia_mm: 53.8
+      height_mm: 44.16
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: T3 (112 x 51 mm, 11 mm tall)
+  best_scale: 0.5541
+  fine_features:
+  - none flagged
+  verdict: does not fit full size; best is 0.554x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section)
+files:
+  step: sandia-fractal-csp-receiver-prototypes.step
+  stl: sandia-fractal-csp-receiver-prototypes.stl
+  render: render.png
+section_suggestion: an 11 mm tall slice of all five tubes at full size on T3 (about 44 x 20 mm)

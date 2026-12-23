@@ -1,0 +1,29 @@
+{
+ "slug": "vallourec-totalenergies-waam-waterbushing",
+ "piece": "wall-disc-d40",
+ "scale": 1.0,
+ "tests": "a 35.8 mm disc cut radially from the body wall at full size, 15 mm tall: the curved bore surface and the inner 15 mm of the 37 mm wall (bore estimated), for D40",
+ "extent_mm": [
+  35.8,
+  35.8,
+  15.0
+ ],
+ "volume_mm3": 14032.4,
+ "watertight": true,
+ "ft1_verdict": "fits full size on D40 (39.8 mm, 15 mm tall)",
+ "ft1_best_bed": "D40 (39.8 mm, 15 mm tall)",
+ "fits_full_size_on": [
+  "D40 (39.8 mm, 15 mm tall)"
+ ],
+ "fine_features": [
+  "none flagged"
+ ],
+ "cut": {
+  "kind": "cyl",
+  "cx": 420,
+  "cy": 0,
+  "r": 17.9,
+  "z0": 116.5,
+  "z1": 131.6
+ }
+}

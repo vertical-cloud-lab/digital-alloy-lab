@@ -1,0 +1,236 @@
+slug: ucdavis-cmu-molten-salt-sco2-primary-hx
+part: UC Davis / CMU molten-salt to sCO2 primary heat exchanger (Gen 2), one printed unit of five plate pairs, Haynes
+  282 (LPBF)
+catalog_id: ucdavis-cmu-molten-salt-sco2-primary-hx
+generated_utc: '2026-12-18T09:33:16Z'
+fidelity:
+  grade: B
+  reason: S1 and S2 state the plate length, taper and height, both channel widths, the wall, and the sCO2 pin diameter
+    and pitches, and S1 that each printed unit has five hot-cold plate pairs. The header length is labeled in S1's
+    CAD figure and its height is scaled from it; the salt-side lattice spacing, the plate-end height, the header
+    wall and the ports are plausible, and pin fillets and flow ribs are not modeled.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: LPBF (EOS M290 at Carnegie Mellon)
+material: Haynes 282
+sources:
+  S1:
+    title: Additively Manufactured Molten Salt to Supercritical Carbon Dioxide Heat Exchanger (final technical report,
+      DOE SETO award DE-EE0008536)
+    org: University of California, Davis with Carnegie Mellon University (OSTI 2448103, doi 10.2172/2448103)
+    date: '2024'
+    url: https://www.osti.gov/biblio/2448103
+    license: US government-funded report; cited, no figure copied
+    used_for: 'Table 22 (sCO2 pins: ST 2.46, D 1.2, SL 2.13 mm, wall 0.5 mm, pin height 1.8 mm, fillets 0.8-0.4
+      mm); Table 26 (LHE 18 cm, H 5 cm, salt and sCO2 channel widths 1.80 mm, salt-side pin 1.00 mm, wall 0.50 mm);
+      Fig. 47 (Gen 2 CAD: 24 cm long with headers, 5 cm plates, header 4.3 cm, 26 plates, 17 cm header length);
+      Sec. VII and Fig. 84: four PHE units of five hot-cold plate pairs printed in Haynes 282 on an EOS M290 at
+      CMU, pressure tested to 200 bar at 720 C, then stacked and welded with side headers for the hot-air test'
+  S2:
+    title: A Scalable Compact Additively Manufactured Molten Salt to Supercritical Carbon Dioxide Heat Exchanger
+      for Solar Thermal Application (ASME J. Sol. Energy Eng.)
+    org: UC Davis and CMU (accepted manuscript on OSTI, id 2441277); doi 10.1115/1.4063081
+    date: '2023'
+    url: https://www.osti.gov/biblio/2441277
+    license: copyrighted, cited only
+    used_for: 'Sec. 2: stack 24 cm long including the headers; pin-array plates 18 cm long with 2.3 cm diverging
+      and converging sections and a 13.4 cm rectangular section 5 cm tall; 26 plates for 20.7 kW; salt channel 1.8
+      mm with a lattice of slanted pin fins tilted 45 deg in both the flow and the transverse direction; elongated
+      ribs near the pin-array entrance; aerodynamically shaped sCO2 headers inside the salt flow path'
+  S3:
+    title: 'Edison literature search: hydrogen, fuel cells, electrolyzers, CSP and compact heat exchangers'
+    org: this repository, edison/hydrogen-fuelcells-csp-hx/answer.md
+    date: '2026-12-17'
+    url: edison/hydrogen-fuelcells-csp-hx/answer.md
+    license: search summary (ours)
+    used_for: summary
+dimensions:
+  pairs:
+    value: 5
+    unit: count
+    source: 'S1 Sec. VII (stated: each printed PHE unit has five hot-cold pairs of plates)'
+    uncertainty: '0'
+  plate_len:
+    value: 180.0
+    unit: mm
+    source: 'S1 Table 26 and S2 Sec. 2 (stated: 18 cm)'
+    uncertainty: '0'
+  rect_len:
+    value: 134.0
+    unit: mm
+    source: 'S2 Sec. 2 (stated: 13.4 cm rectangular section)'
+    uncertainty: '0'
+  taper_len:
+    value: 23.0
+    unit: mm
+    source: 'S2 Sec. 2 (stated: 2.3 cm diverging and converging sections)'
+    uncertainty: '0'
+  plate_h:
+    value: 50.0
+    unit: mm
+    source: 'S1 Table 26 and S2 Sec. 2 (stated: 5 cm)'
+    uncertainty: '0'
+  co2_gap:
+    value: 1.8
+    unit: mm
+    source: S1 Table 22 (pin height 1.8 mm) and Table 26 (WC 1.80 mm)
+    uncertainty: '0'
+  salt_gap:
+    value: 1.8
+    unit: mm
+    source: 'S1 Table 26 and S2 Sec. 2 (stated: 1.8 mm)'
+    uncertainty: '0'
+  wall:
+    value: 0.5
+    unit: mm
+    source: S1 Tables 22 and 26 (stated)
+    uncertainty: '0'
+  pair_pitch:
+    value: 4.6
+    unit: mm
+    source: 'derived: 1.8 + 1.8 + 2 x 0.5 mm'
+    uncertainty: '0'
+  pin_d:
+    value: 1.2
+    unit: mm
+    source: S1 Table 22 (stated)
+    uncertainty: '0'
+  pin_st:
+    value: 2.46
+    unit: mm
+    source: 'S1 Table 22 (stated: transverse pitch, ST/D 2.05)'
+    uncertainty: '0'
+  pin_sl:
+    value: 2.13
+    unit: mm
+    source: 'S1 Table 22 (stated: longitudinal pitch, SL/D 1.775)'
+    uncertainty: '0'
+  salt_pin_d:
+    value: 1.0
+    unit: mm
+    source: 'S1 Table 26 (stated: salt-side pin 1.00 mm)'
+    uncertainty: '0'
+  salt_tilt:
+    value: 45.0
+    unit: deg
+    source: 'S2 Sec. 2 (stated: tilted 45 deg in the flow and in the transverse direction)'
+    uncertainty: '0'
+  salt_pitch:
+    value: 4.0
+    unit: mm
+    source: 'plausible: salt-side lattice spacing (not stated)'
+    uncertainty: +-1.5
+  overall_len:
+    value: 240.0
+    unit: mm
+    source: 'S1 Fig. 47a and S2 Sec. 2 (stated: 24 cm including the headers)'
+    uncertainty: '0'
+  header_len:
+    value: 43.0
+    unit: mm
+    source: S1 Fig. 47a (labeled 4.3 cm along the flow direction)
+    uncertainty: +-1
+  header_h:
+    value: 31.0
+    unit: mm
+    source: 'S1 Fig. 47c, measured: the header is 0.62 of the labeled 5 cm plate height'
+    uncertainty: +-3
+  plate_end_h:
+    value: 28.0
+    unit: mm
+    source: 'plausible: plate height where the tapers enter the headers'
+    uncertainty: +-4
+  header_wall:
+    value: 2.0
+    unit: mm
+    source: plausible (S1 Fig. 47b shows internal pillars and arches, not modeled)
+    uncertainty: +-1
+  port_od:
+    value: 12.0
+    unit: mm
+    source: 'plausible: sCO2 port on each header'
+    uncertainty: +-4
+  port_id:
+    value: 8.0
+    unit: mm
+    source: plausible
+    uncertainty: +-3
+  model_pins:
+    value: 6140
+    unit: count
+    source: count in this model (5 plates of 1,228)
+    uncertainty: '0'
+  model_struts:
+    value: 1408
+    unit: count
+    source: count in this model (4 salt gaps)
+    uncertainty: '0'
+plausible_features:
+- salt-side struts on a 4 mm grid, each leaning 45 deg one way (S2 states the 45 deg tilt in both directions, not
+  the spacing or pattern)
+- plates tapering to 28 mm where they enter the headers
+- elliptical headers 43 x 31 mm with 2 mm walls, no internal pillars or arches
+- a 12 mm port on top of each header
+- no pins or flow ribs in the tapers, no pin fillets
+- the fifth salt channel (against the next unit or the shroud) not drawn
+pins_down:
+- four printed PHE units of five hot-cold plate pairs, Haynes 282 on an EOS M290 at CMU, each pressure tested to
+  200 bar at 720 C, then welded into a stack with hot-air side headers (S1)
+- plates 180 mm long with 23 mm tapers and a 134 x 50 mm rectangular section; 1.8 mm sCO2 and salt channels; 0.5
+  mm walls (S1, S2)
+- sCO2 pins 1.2 mm on ST 2.46 and SL 2.13 mm, 1.8 mm tall (S1)
+- salt-side lattice of 1.0 mm pins tilted 45 deg (S1, S2)
+- 24 cm overall with the headers; headers 4.3 cm along the flow (S1 Fig. 47)
+- 'the full design: 26 plate pairs, 20.7 kW (S2)'
+still_guessed:
+- salt-side lattice spacing and pattern
+- header cross-section and its internal supports
+- port size and position
+- the integrated flange of the two end units
+model:
+  bbox_mm:
+  - 239.997
+  - 50.0
+  - 36.2
+  volume_mm3: 78589.3
+  valid_solid: true
+  mass_g_in_original_material: 651.5
+  mass_g_in_AlSi10Mg: 209.8
+  stl_triangles: 1586864
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.3039
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 240.0
+      - 50.0
+      height_mm: 36.2
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.1492
+      up_axis: z
+      footprint_dia_mm: 240.0
+      height_mm: 36.2
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.0867
+      up_axis: z
+      footprint_dia_mm: 240.0
+      height_mm: 36.2
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: T3 (112 x 51 mm, 11 mm tall)
+  best_scale: 0.3039
+  fine_features:
+  - 'smallest wall 0.152 mm at 0.304 scale: BELOW FT-1''s resolution (< 0.2 mm, est.)'
+  - 'smallest channel/hole 0.383 mm at 0.304 scale: BELOW FT-1''s resolution (< 0.4 mm, est.)'
+  verdict: does not fit full size; best is 0.304x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section)
+files:
+  step: ucdavis-cmu-molten-salt-sco2-primary-hx.step
+  stl: ucdavis-cmu-molten-salt-sco2-primary-hx.stl
+  render: render.png
+section_suggestion: two plates and the salt channel between them over a 50 x 46 mm area (7.4 mm thick), full size
+  on the T3 plate

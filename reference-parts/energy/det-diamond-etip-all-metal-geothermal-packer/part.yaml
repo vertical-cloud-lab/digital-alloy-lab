@@ -1,0 +1,156 @@
+slug: det-diamond-etip-all-metal-geothermal-packer
+part: 'DET Diamond ETIP all-metal geothermal packer: printed Inconel 718 sleeve (482.6 mm tall, OD 119.4 mm)'
+catalog_id: det-diamond-etip-all-metal-geothermal-packer
+generated_utc: '2026-12-18T03:25:36Z'
+fidelity:
+  grade: D
+  reason: S1 states the sleeve height (482.6 mm), its OD (over 119.4 mm), the alloy and machine, and that the expansion
+    rings are accordion-like with internal features; it gives no bore, wall, thread, slot or port size and no drawing.
+    The bore, thread-end reduction, ring seats, internal galleries and ports are plausible shapes, so only the envelope
+    is pinned. The expansion rings are not modeled.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: DMLS (GE Additive X Line 2000R)
+material: IN718
+sources:
+  S1:
+    title: Metal 3D printing provides design freedom, durability in geothermal energy application
+    org: Protolabs
+    date: c. 2023
+    url: https://www.protolabs.com/resources/success-stories/downhole-emerging-technologies/
+    license: copyrighted, cited only
+    used_for: 'packer sleeve: Inconel 718, GE Additive X Line 2000R, 19 in (482.6 mm) tall, OD more than 4.7 in
+      (119.4 mm), an early DMLS iteration, stress relieved and machined to thread each end; expansion rings: 316L
+      or 17-4 (H900) on an M2, single or stacked, solution annealed and EDM cut from the plate, accordion-like with
+      internal features under the outer walls; 5 iterations, 20 prototypes; slots, ports, wall and ring count not
+      stated'
+dimensions:
+  height:
+    value: 482.6
+    unit: mm
+    source: 'S1 (stated: 19 in)'
+    uncertainty: +-0.5
+  od:
+    value: 119.4
+    unit: mm
+    source: 'S1 (stated: more than 4.7 in = 119.4 mm; taken as the lands'' OD)'
+    uncertainty: +0, - unknown
+  bore:
+    value: 80.0
+    unit: mm
+    source: 'est.: leaves a ~20 mm wall for the setting gallery; no bore is stated'
+    uncertainty: +-15
+  end_od:
+    value: 112.0
+    unit: mm
+    source: 'est.: reduced OD at the machined thread ends'
+    uncertainty: +-6
+  end_len:
+    value: 60.0
+    unit: mm
+    source: 'est.: thread length at each end'
+    uncertainty: +-15
+  seat_len:
+    value: 300.0
+    unit: mm
+    source: 'est.: ring-seat zone between the thread ends (482.6 - 2 x 60 less shoulders)'
+    uncertainty: +-40
+  seat_count:
+    value: 6
+    unit: count
+    source: 'plausible: stacked accordion rings (S1: single or stacked)'
+    uncertainty: +-3
+  seat_depth:
+    value: 6.0
+    unit: mm
+    source: plausible
+    uncertainty: +-3
+  seat_w:
+    value: 40.0
+    unit: mm
+    source: plausible
+    uncertainty: +-10
+  gallery_r:
+    value: 4.0
+    unit: mm
+    source: 'plausible: radial height of each internal setting gallery'
+    uncertainty: +-2
+  gallery_h:
+    value: 24.0
+    unit: mm
+    source: plausible
+    uncertainty: +-6
+  port_dia:
+    value: 3.0
+    unit: mm
+    source: 'plausible: bore-to-gallery ports'
+    uncertainty: +-1
+  port_count:
+    value: 8
+    unit: count
+    source: plausible per gallery
+    uncertainty: +-4
+plausible_features:
+- 80 mm bore (20 mm wall)
+- six 40 mm ring seats, 6 mm deep, between the thread ends
+- an internal gallery behind each seat joined to the bore by 8 ports of 3 mm
+- 112 mm thread ends 60 mm long with internal thread reliefs
+- no printed supports, no machining stock
+pins_down:
+- sleeve 482.6 mm (19 in) tall, OD more than 119.4 mm (4.7 in), Inconel 718 on an X Line 2000R, the tallest DMLS
+  part Protolabs had made (S1)
+- stress relief then machined threads at each end (S1)
+- expansion rings printed separately in 316L or 17-4 on an M2, accordion-like with internal features (S1)
+- five design iterations and 20 prototypes; rock about 700 F (S1)
+still_guessed:
+- bore and wall
+- thread type and length
+- ring seat count and shape
+- whether any setting gallery or port exists in the sleeve
+- the expansion rings' geometry (not modeled)
+model:
+  bbox_mm:
+  - 119.326
+  - 119.363
+  - 482.6
+  volume_mm3: 2052916.7
+  valid_solid: true
+  mass_g_in_original_material: 16813.4
+  mass_g_in_AlSi10Mg: 5481.3
+  stl_triangles: 25116
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.0922
+      up_axis: x
+      turn_deg: 0.0
+      footprint_mm:
+      - 119.36
+      - 482.6
+      height_mm: 119.33
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.0725
+      up_axis: y
+      footprint_dia_mm: 494.09
+      height_mm: 119.36
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.0421
+      up_axis: y
+      footprint_dia_mm: 494.09
+      height_mm: 119.36
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: T3 (112 x 51 mm, 11 mm tall)
+  best_scale: 0.0922
+  fine_features:
+  - 'smallest channel/hole 0.277 mm at 0.0922 scale: BELOW FT-1''s resolution (< 0.4 mm, est.)'
+  verdict: does not fit full size; best is 0.0922x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section)
+files:
+  step: det-diamond-etip-all-metal-geothermal-packer.step
+  stl: det-diamond-etip-all-metal-geothermal-packer.stl
+  render: render.png
+section_suggestion: an axial-plane slab 11 mm thick, 108 mm long and 47 mm across the wall (seat, gallery and ports)
+  on the T3 plate, full size

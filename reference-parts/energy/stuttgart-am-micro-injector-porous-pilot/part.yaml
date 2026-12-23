@@ -1,0 +1,201 @@
+slug: stuttgart-am-micro-injector-porous-pilot
+part: University of Stuttgart AM micro-tube fuel injector (19 tubes of 0.8 / 0.4 mm, 342 holes of 250 um), IN718
+  LPBF
+catalog_id: stuttgart-am-micro-injector-porous-pilot
+generated_utc: '2026-12-18T09:12:55Z'
+fidelity:
+  grade: B
+  reason: S1 (CC BY) states the 19 micro-tubes and their 0.8 / 0.4 mm size, the 342 holes of 250 um over the last
+    2.0 mm, the tip diameter, the 2 mm feed bore and three winglets. The bundle and taper lengths, stem, winglet
+    size and position, hex and overall length are scaled from S1's photos against its labeled 85 mm (+-5 %), and
+    the tube layout and hole pattern are plausible.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: LPBF (TruPrint 1000, 75 W, 20 um layers, 30 um spot)
+material: IN718
+sources:
+  S1:
+    title: AM enabled injection systems for enhanced fuel flexibility
+    org: E3S Web of Conferences 663:01012 (IGTC 2025, University of Stuttgart)
+    date: '2025'
+    url: https://doi.org/10.1051/e3sconf/202566301012
+    license: CC BY 4.0
+    used_for: 'sec. 3.4 and Table 4: injector I_mt,d of 19 micro-tubes, OD 800 um / ID 400 um, tip OD 6.0 mm or
+      just below, 342 jet-in-crossflow holes of 250 um over 2.0 mm of each tube, fed by a 2 mm bore; I_mt,s the
+      same with porous caps (porosity 0.32); crown injector I_cr of 6 curved 1.2 / 0.8 mm tubes, 85 mm overall (Fig.
+      3d label); three centering winglets, compression-fitting mount (sec. 3.1); 6 mm combustor nozzle with a separate
+      AM IN718 porous pilot plate (no dimensions); LPBF on a TruPrint 1000, 75 W, 1,000 mm/s, 20 um layers, 30 um
+      spot (Tables 2-3)'
+  S2:
+    title: 'Edison literature search: hydrogen, fuel cells, electrolyzers, CSP and compact heat exchangers'
+    org: this repository, edison/hydrogen-fuelcells-csp-hx/answer.md
+    date: '2026-12-17'
+    url: edison/hydrogen-fuelcells-csp-hx/answer.md
+    license: search summary (ours)
+    used_for: summary
+dimensions:
+  tubes:
+    value: 19
+    unit: count
+    source: S1 sec. 3.4 (stated)
+    uncertainty: '0'
+  tube_od:
+    value: 0.8
+    unit: mm
+    source: S1 sec. 3.4 (stated)
+    uncertainty: +-0.05
+  tube_id:
+    value: 0.4
+    unit: mm
+    source: S1 sec. 3.4 (stated)
+    uncertainty: +-0.05
+  holes:
+    value: 342
+    unit: count
+    source: S1 Table 4 (stated; 18 per tube, derived)
+    uncertainty: '0'
+  hole_d:
+    value: 0.25
+    unit: mm
+    source: S1 sec. 3.4 (stated)
+    uncertainty: +-0.03
+  inj_len:
+    value: 2.0
+    unit: mm
+    source: 'S1 sec. 3.4 (stated: the injection extends over 2.0 mm of each tube)'
+    uncertainty: +-0.2
+  feed_bore:
+    value: 2.0
+    unit: mm
+    source: 'S1 sec. 3.4 (stated: a 2 mm inner diameter feed tube)'
+    uncertainty: +-0.1
+  bundle_od:
+    value: 5.6
+    unit: mm
+    source: S1 sec. 3.4 ('of, or just below, 6.0 mm at the tip'); Fig. 3c measures 5.65 mm against the 85 mm label;
+      a 1 + 6 + 12 hexagonal bundle at 1.2 mm pitch gives 5.6 mm
+    uncertainty: +-0.3
+  tube_pitch:
+    value: 1.2
+    unit: mm
+    source: 'plausible: hexagonal 1 + 6 + 12 layout (not stated)'
+    uncertainty: +-0.1
+  bundle_len:
+    value: 11.6
+    unit: mm
+    source: S1 Fig. 3c (measured, scaled from Fig. 3d's 85 mm label at 7.44 px/mm, +-5 %)
+    uncertainty: +-0.6
+  taper_len:
+    value: 4.0
+    unit: mm
+    source: 'S1 Fig. 3c (measured: where the tubes merge into the stem)'
+    uncertainty: +-0.5
+  stem_od:
+    value: 3.2
+    unit: mm
+    source: S1 Fig. 3c-d (measured, +-0.3; the reference pipe is 2.0 / 3.0 mm)
+    uncertainty: +-0.3
+  length:
+    value: 87.0
+    unit: mm
+    source: S1 Fig. 3c (measured tip to hex bottom; the crown injector's labeled length is 85 mm)
+    uncertainty: +-4
+  wing_len:
+    value: 12.0
+    unit: mm
+    source: S1 Fig. 3c (measured; three winglets, stated, sec. 3.1)
+    uncertainty: +-1
+  wing_from_tip:
+    value: 36.5
+    unit: mm
+    source: 'S1 Fig. 3c (measured: winglets start 36.5 mm below the tip)'
+    uncertainty: +-2
+  wing_r:
+    value: 3.0
+    unit: mm
+    source: 'S1 Fig. 3c (silhouette 5.4 mm for three winglets: a tip circle of about 6 mm, the nozzle bore)'
+    uncertainty: +-0.3
+  wing_t:
+    value: 0.5
+    unit: mm
+    source: 'est.: winglet thickness'
+    uncertainty: +-0.2
+  hex_af:
+    value: 9.5
+    unit: mm
+    source: S1 Fig. 3c-d (measured 10.8 mm as seen, across corners or flats not known)
+    uncertainty: +-1
+  hex_h:
+    value: 11.0
+    unit: mm
+    source: S1 Fig. 3c-d (measured 10-11.6 mm)
+    uncertainty: +-1
+  collar_od:
+    value: 7.8
+    unit: mm
+    source: S1 Fig. 3d (measured cone between the stem and the hex)
+    uncertainty: +-0.5
+plausible_features:
+- a hexagonal 1 + 6 + 12 tube bundle at 1.2 mm pitch
+- each tube's 18 holes as three rings of six, capped tips
+- a plenum and 0.4 mm passages where the 2 mm bore splits into the tubes
+- 0.5 mm winglets; the hex printed with the injector (S1 mounts it with a compression fitting)
+pins_down:
+- 19 micro-tubes, 0.8 mm OD and 0.4 mm ID; 342 jet-in-crossflow holes of 250 um over 2.0 mm (S1)
+- tip 6.0 mm or just below, fed by a 2 mm bore; three centering winglets (S1)
+- 'IN718 on a TruPrint 1000: 75 W, 1,000 mm/s, 20 um layers, 30 um spot (S1)'
+- the 400 um channels and 200 um pores in the record are the tube bores and the porous caps of the sibling I_mt,s
+  (porosity 0.32); the porous pilot is a separate plate around the 6 mm nozzle with no stated size (S1)
+still_guessed:
+- tube layout and hole pattern
+- the internal split from the bore into the tubes
+- winglet thickness
+- whether the hex is part of the print
+model:
+  bbox_mm:
+  - 10.97
+  - 9.5
+  - 87.0
+  volume_mm3: 1313.3
+  valid_solid: true
+  mass_g_in_original_material: 10.8
+  mass_g_in_AlSi10Mg: 3.5
+  stl_triangles: 107464
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 1.1579
+      up_axis: y
+      turn_deg: 68.0
+      footprint_mm:
+      - 83.77
+      - 40.27
+      height_mm: 9.5
+      fits_full_size: true
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.4099
+      up_axis: x
+      footprint_dia_mm: 87.33
+      height_mm: 10.97
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.2382
+      up_axis: x
+      footprint_dia_mm: 87.33
+      height_mm: 10.97
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on:
+  - T3 (112 x 51 mm, 11 mm tall)
+  best_bed: T3 (112 x 51 mm, 11 mm tall)
+  best_scale: 1.0
+  fine_features:
+  - 'smallest wall 0.2 mm full size: near FT-1''s resolution (< 0.4 mm, est.)'
+  - 'smallest channel/hole 0.25 mm full size: BELOW FT-1''s resolution (< 0.4 mm, est.)'
+  verdict: fits full size on T3 (112 x 51 mm, 11 mm tall)
+files:
+  step: stuttgart-am-micro-injector-porous-pilot.step
+  stl: stuttgart-am-micro-injector-porous-pilot.stl
+  render: render.png
+section_suggestion: the top 15 mm of the injector (the 19-tube bundle with its 342 holes and the taper) standing
+  upright at full size on D40

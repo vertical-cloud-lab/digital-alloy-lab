@@ -1,0 +1,30 @@
+{
+ "slug": "ge-research-binder-jet-sco2-recuperator",
+ "piece": "cross-slice-11mm",
+ "scale": 1.0,
+ "tests": "an 11 mm slice across the hexagonal core at full size: 173 channels of 1.8 mm with 0.8 mm walls, open at both cut faces",
+ "extent_mm": [
+  11.0,
+  45.3,
+  39.2
+ ],
+ "volume_mm3": 9788.4,
+ "watertight": true,
+ "ft1_verdict": "fits full size on T3 (112 x 51 mm, 11 mm tall)",
+ "ft1_best_bed": "T3 (112 x 51 mm, 11 mm tall)",
+ "fits_full_size_on": [
+  "T3 (112 x 51 mm, 11 mm tall)"
+ ],
+ "fine_features": [
+  "none flagged"
+ ],
+ "cut": {
+  "kind": "box",
+  "x0": -5.5,
+  "x1": 5.5,
+  "y0": -23,
+  "y1": 23,
+  "z0": -20,
+  "z1": 20
+ }
+}

@@ -1,0 +1,152 @@
+slug: vallourec-waam-refinery-leak-sealing-clamp
+part: Vallourec WAAM on-stream leak-sealing clamp for a pipe elbow (refineries, petrochemical plants), 700 x 400
+  mm
+catalog_id: vallourec-waam-refinery-leak-sealing-clamp
+generated_utc: '2026-12-18T10:10:36Z'
+fidelity:
+  grade: D
+  reason: 'S1 states the use, the 700 x 400 mm size, the 40 kg mass and the carbon steel, and its photo shows the
+    layout: a block around a pipe elbow, split into two halves, studs along both edges and sealant-injection valves
+    on top. Its view is too oblique to scale, so the stated size is taken as the plan envelope and everything inside
+    it is plausible. A solid block of that envelope weighs far more than the stated 40 kg, which is not used.'
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: WAAM (wire-arc DED), machined
+material: Steel (grade not stated)
+sources:
+  S1:
+    title: 'Additive manufacturing solutions (WAAM part examples: repair clamp)'
+    org: Vallourec
+    date: c. 2024
+    url: https://solutions.vallourec.com/oil-gas/octg/products/additive-manufacturing-solutions
+    license: copyrighted, cited only
+    used_for: '''On-stream leak sealing clamp for refineries and petrochemical plants'', dimensions 700 x 400 mm,
+      weight 40 kg, carbon steel (grade B), made by WAAM; one shop photo (2560 x 1920 px): the clamp boxed around
+      a pipe elbow, painted, split into an upper and a lower half, two heavy studs and nuts along the inner edge
+      and several along the outer edge, about eight sealant-injection valves and some small holes on top, and a
+      seal weld where the pipe enters'
+dimensions:
+  env_x:
+    value: 700.0
+    unit: mm
+    source: 'S1 (stated: 700 x 400 mm), taken as the plan envelope across the bend'
+    uncertainty: +-20
+  env_y:
+    value: 400.0
+    unit: mm
+    source: S1 (stated), taken as the plan envelope from the inner edge to the outer arc
+    uncertainty: +-20
+  pipe_od:
+    value: 168.3
+    unit: mm
+    source: 'plausible: NPS 6 (the pipe looks about half the block''s height in the photo)'
+    uncertainty: +-40
+  block_h:
+    value: 250.0
+    unit: mm
+    source: 'plausible: the photo shows the block about 1.5 pipe diameters tall'
+    uncertainty: +-50
+  gap:
+    value: 6.0
+    unit: mm
+    source: 'plausible: sealant cavity around the pipe'
+    uncertainty: +-3
+  end_seal_w:
+    value: 25.0
+    unit: mm
+    source: 'plausible: close-fitting lands at each end'
+    uncertainty: +-10
+  stud_d:
+    value: 30.0
+    unit: mm
+    source: 'plausible: M30 studs (heavy nuts in the photo)'
+    uncertainty: +-6
+  inner_studs:
+    value: 2
+    unit: count
+    source: 'S1 photo: two studs along the inner edge'
+    uncertainty: +-0
+  outer_studs:
+    value: 5
+    unit: count
+    source: 'S1 photo: several along the outer edge (count partly hidden)'
+    uncertainty: +-2
+  valves:
+    value: 8
+    unit: count
+    source: 'S1 photo: about eight injection valves on top'
+    uncertainty: +-2
+  valve_bore:
+    value: 10.0
+    unit: mm
+    source: 'plausible: injection port'
+    uncertainty: +-4
+  mass_kg:
+    value: 40.0
+    unit: kg
+    source: S1 (stated); this model weighs about 240 kg, and any solid block filling the stated envelope weighs
+      several times 40 kg, so the stated mass is not used
+    uncertainty: unknown
+plausible_features:
+- NPS 6 pipe on a 90 deg bend at the block's mean radius
+- a 250 mm tall block of quarter-annulus plan (radii 134 and 495 mm), sized to the 700 x 400 mm envelope
+- a 6 mm sealant cavity between 25 mm end lands
+- M30 stud holes (2 inner, 5 outer) and eight 10 mm injection ports
+- no studs, nuts, valves or seal welds modeled
+pins_down:
+- an on-stream leak-sealing clamp for refineries and petrochemical plants, 700 x 400 mm, 40 kg, carbon steel (grade
+  B), made by WAAM (S1)
+- 'the layout: a block around a pipe elbow, upper and lower halves, studs along both edges, injection valves on
+  top (S1 photo)'
+still_guessed:
+- the pipe size and bend radius
+- every section size
+- the cavity and the end seals
+- the stud and valve counts and positions
+- how the stated 40 kg fits this envelope
+model:
+  bbox_mm:
+  - 400.0
+  - 700.0
+  - 250.0
+  volume_mm3: 30453392.1
+  valid_solid: true
+  mass_g_in_original_material: 239059.1
+  mass_g_in_AlSi10Mg: 81310.6
+  stl_triangles: 9730
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.044
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 400.0
+      - 700.0
+      height_mm: 250.0
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.0511
+      up_axis: z
+      footprint_dia_mm: 700.0
+      height_mm: 250.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.0297
+      up_axis: z
+      footprint_dia_mm: 700.0
+      height_mm: 250.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.0511
+  fine_features:
+  - 'smallest channel/hole 0.511 mm at 0.0511 scale: near FT-1''s resolution (< 0.8 mm, est.)'
+  verdict: does not fit full size; best is 0.0511x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: vallourec-waam-refinery-leak-sealing-clamp.step
+  stl: vallourec-waam-refinery-leak-sealing-clamp.stl
+  render: render.png
+section_suggestion: an 11 mm slab across the block at the bend (two halves, the sealant cavity and a stud hole),
+  at 0.25x on T3

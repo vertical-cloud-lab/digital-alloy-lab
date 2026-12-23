@@ -1,0 +1,114 @@
+slug: baker-hughes-fluid-analysis-tool-filter-screen
+part: Baker Hughes LPBF filter screen for a downhole fluid analysis tool (100 um walls)
+catalog_id: baker-hughes-fluid-analysis-tool-filter-screen
+generated_utc: '2026-12-18T07:09:23Z'
+fidelity:
+  grade: D
+  reason: S1 states one dimension, the 100 um wall, and the benefit (a finer mesh in the same footprint). The screen's
+    size, shape, opening size and depth are plausible.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: LPBF (laser-melted metal powder)
+material: Steel (grade not stated)
+sources:
+  S1:
+    title: 3D Printing in the Oil Field Kicks Into Production Mode
+    org: Journal of Petroleum Technology (SPE)
+    date: '2016-07-31'
+    url: https://jpt.spe.org/3d-printing-oil-field-kicks-production-mode
+    license: copyrighted, cited only
+    used_for: 'Baker Hughes fluid analysis tool filter screen: printed walls 100 micrometers thick; a finer mesh
+      in the same footprint raised the filtering surface, cut the price and shortened delivery; laser-melted metal
+      powder'
+dimensions:
+  wall:
+    value: 0.1
+    unit: mm
+    source: 'S1 (stated: walls 100 micrometers thick)'
+    uncertainty: +-0.02
+  opening:
+    value: 0.3
+    unit: mm
+    source: 'est.: square opening (S1 gives only the wall)'
+    uncertainty: +-0.15
+  mesh_t:
+    value: 1.0
+    unit: mm
+    source: 'est.: mesh depth'
+    uncertainty: +-0.5
+  od:
+    value: 16.0
+    unit: mm
+    source: 'est.: screen diameter'
+    uncertainty: +-8
+  active_d:
+    value: 12.0
+    unit: mm
+    source: 'est.: meshed area diameter'
+    uncertainty: +-6
+  rim_t:
+    value: 2.0
+    unit: mm
+    source: 'est.: rim height'
+    uncertainty: +-1
+plausible_features:
+- round screen, 16 mm across, with a 2 mm rim
+- 12 mm meshed area, 1 mm deep, with 0.30 mm square openings at 0.40 mm pitch
+pins_down:
+- printed walls 100 um thick; a finer mesh than the machined screen in the same footprint, with more filtering area,
+  a lower price and a shorter delivery (S1)
+- laser-melted metal powder (S1)
+still_guessed:
+- the screen's size and shape
+- the opening size and cell shape
+- the depth
+- the alloy
+model:
+  bbox_mm:
+  - 16.0
+  - 15.995
+  - 2.0
+  volume_mm3: 230.7
+  valid_solid: true
+  mass_g_in_original_material: 1.8
+  mass_g_in_AlSi10Mg: 0.6
+  stl_triangles: 14468
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 2.9384
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 16.0
+      - 16.0
+      height_mm: 2.0
+      fits_full_size: true
+    D40 (39.8 mm, 15 mm tall):
+      scale: 2.2375
+      up_axis: z
+      footprint_dia_mm: 16.0
+      height_mm: 2.0
+      fits_full_size: true
+    D25 (24.8 mm, 15 mm tall):
+      scale: 1.3
+      up_axis: z
+      footprint_dia_mm: 16.0
+      height_mm: 2.0
+      fits_full_size: true
+  margin_mm: 2.0
+  fits_full_size_on:
+  - T3 (112 x 51 mm, 11 mm tall)
+  - D40 (39.8 mm, 15 mm tall)
+  - D25 (24.8 mm, 15 mm tall)
+  best_bed: T3 (112 x 51 mm, 11 mm tall)
+  best_scale: 1.0
+  fine_features:
+  - 'smallest wall 0.1 mm full size: BELOW FT-1''s resolution (< 0.2 mm, est.)'
+  - 'smallest channel/hole 0.3 mm full size: BELOW FT-1''s resolution (< 0.4 mm, est.)'
+  verdict: fits full size on T3 (112 x 51 mm, 11 mm tall), D40 (39.8 mm, 15 mm tall), D25 (24.8 mm, 15 mm tall)
+files:
+  step: baker-hughes-fluid-analysis-tool-filter-screen.step
+  stl: baker-hughes-fluid-analysis-tool-filter-screen.stl
+  render: render.png
+section_suggestion: the whole screen fits D25 and D40 at full size (16 mm across, 2 mm tall)

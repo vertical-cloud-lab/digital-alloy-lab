@@ -1,0 +1,199 @@
+slug: ge-research-binder-jet-sco2-recuperator
+part: GE Research binder-jet 316L heat-exchanger core (hexagonal, 39.19 mm across flats, about 140 mm long)
+catalog_id: ge-research-binder-jet-sco2-recuperator
+generated_utc: '2026-12-18T09:36:32Z'
+fidelity:
+  grade: C
+  reason: The width (target 39.19 mm, five cores measured) and the 0.75 mm wall are stated in GE's slides (S2);
+    the length is measured from a photo of a core on an inch ruler, and the channel rows from S1's cross-section
+    (scaled to the stated width). The trifurcating splits and merges along the core, the end bosses, ports and plenums
+    are not published and are drawn plausibly or not at all.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: Binder jetting (cured, depowdered, sintered)
+material: 316L
+sources:
+  S1:
+    title: Binder Jet Additive Manufacturing Process and Material Characterization for High Temperature Heat Exchangers
+      Used in Concentrated Solar Power Applications (Metals 13(3):617)
+    org: GE Research
+    date: '2023'
+    url: https://doi.org/10.3390/met13030617
+    license: CC BY 4.0, except Fig. 2, which is marked as GE copyright (cited and measured only, not copied)
+    used_for: '316L binder-jet cores, 98-98.7% dense after sintering; trifurcating cells with 1-2 mm channels splitting
+      and merging every 1-3 channel diameters; about 590 C cyclic service above 90 bar; Fig. 1b photo of a hexagonal
+      core with end bosses and the 19-core concept; Fig. 2 cross-section of a printed core (measured for the channel
+      rows: in-row period about 2.6 mm, a third-period shift per row, about 15 rows across)'
+  S2:
+    title: 'Novel Binderjet Additive HXs: A Pathway to 5 cents/kWh CSP (Gen3 CSP Summit slides)'
+    org: GE Research (OSTI 1900036)
+    date: '2021-08-23'
+    url: https://www.osti.gov/biblio/1900036
+    license: copyrighted, cited only
+    used_for: 'slide 6: width of five printed cores 43a-HX2-1 to -5, measured across three face pairs, target 39.19
+      mm, averages 38.58-39.49 mm; wall 0.75 mm within target (histogram mean 0.751 mm); holes within +-0.25 mm;
+      overall dimensions within +-5 mm; core sections held 10,000 psi; photo of core 43-HX2-1 on an inch ruler (about
+      5.5 in long, measured by us)'
+  S3:
+    title: Binderjet Additive Manufacturing for Complex Heat Exchanger Geometries (SolarPACES 2020 extended abstract)
+    org: GE Research (OSTI 1900034)
+    date: '2020'
+    url: https://www.osti.gov/biblio/1900034
+    license: copyrighted, cited only
+    used_for: design point 260 bar and 588 C; flow passages on the order of 1 mm; 0.355 mm thin-wall variant; eight
+      identical cores printed, 1.44% of the powder left after de-powdering
+  S4:
+    title: 'Edison literature search: hydrogen, fuel cells, electrolyzers, CSP and compact heat exchangers'
+    org: this repository, edison/hydrogen-fuelcells-csp-hx/answer.md
+    date: '2026-12-17'
+    url: edison/hydrogen-fuelcells-csp-hx/answer.md
+    license: search summary (ours)
+    used_for: summary
+dimensions:
+  core_af:
+    value: 39.19
+    unit: mm
+    source: S2 slide 6 (stated target width; five cores measured 38.58-39.49 mm)
+    uncertainty: +-1.1
+  overall_len:
+    value: 140.0
+    unit: mm
+    source: 'S2 slide 6 photo, measured: core 43-HX2-1 spans 5.5 in on the ruler'
+    uncertainty: +-7
+  wall:
+    value: 0.75
+    unit: mm
+    source: 'S2 slide 6 (stated: 0.75 mm, measured mean 0.751 mm)'
+    uncertainty: +-0.05
+  chan_dia:
+    value: 1.8
+    unit: mm
+    source: S1 (stated 1-2 mm channels); 1.6-2.0 mm measured in S1 Fig. 2
+    uncertainty: +-0.2
+  row_period:
+    value: 2.6
+    unit: mm
+    source: 'S1 Fig. 2, measured: in-row period 2.4-2.9 mm'
+    uncertainty: +-0.25
+  row_pitch:
+    value: 2.45
+    unit: mm
+    source: 'S1 Fig. 2, measured: row pitch 2.1-2.6 mm, about 15 rows across the core'
+    uncertainty: +-0.25
+  row_shift:
+    value: 0.333
+    unit: period
+    source: 'S1 Fig. 2, measured: each row shifted about a third of the period (a three-row repeat)'
+    uncertainty: +-0.05
+  boss_dia:
+    value: 24.0
+    unit: mm
+    source: 'S1 Fig. 1b and S2 photos, rough: about 0.6 of the hexagon''s width'
+    uncertainty: +-6
+  boss_len:
+    value: 10.0
+    unit: mm
+    source: plausible
+    uncertainty: +-5
+  port_dia:
+    value: 12.0
+    unit: mm
+    source: 'plausible: bore of the end boss'
+    uncertainty: +-4
+  plenum_depth:
+    value: 3.0
+    unit: mm
+    source: 'plausible: end plenum of the boss-fed stream'
+    uncertainty: +-1.5
+  edge_wall:
+    value: 1.2
+    unit: mm
+    source: 'plausible: outer skin'
+    uncertainty: +-0.4
+  density:
+    value: 98.35
+    unit: '%'
+    source: S1 (stated 98-98.7% of full density)
+    uncertainty: +-0.4
+  design_p:
+    value: 260.0
+    unit: bar
+    source: S3 (stated design point)
+    uncertainty: '0'
+  design_t:
+    value: 588.0
+    unit: C
+    source: S3 (stated design point)
+    uncertainty: '0'
+  chan_a:
+    value: 83
+    unit: count
+    source: count in this model (boss-fed stream, even rows)
+    uncertainty: '0'
+  chan_b:
+    value: 90
+    unit: count
+    source: count in this model (second stream, odd rows, ends closed)
+    uncertainty: '0'
+plausible_features:
+- straight 1.8 mm channels in rows (the trifurcating splits and merges every 1-3 diameters are not drawn)
+- even rows fed from 3 mm end plenums behind 24 mm bosses with 12 mm ports; odd rows drawn closed at both ends,
+  since the second stream's manifold is not published
+- a 1.2 mm skin and plain flat faces (the printed cores show rows of bumps over the cells)
+pins_down:
+- hexagonal cores, target 39.19 mm wide, five measured at 38.58-39.49 mm (S2)
+- 0.75 mm walls (S2); 1-2 mm trifurcating channels that split and merge every 1-3 diameters (S1)
+- core 43-HX2-1 about 140 mm long with an end boss at each end (S2 photo, measured)
+- 316L, 98-98.7% dense after sintering (S1); design point 260 bar and 588 C (S3); core sections held 10,000 psi
+  (S2)
+still_guessed:
+- the cell shape along the core
+- how the two streams enter and leave
+- boss and port sizes
+- sinter-shrinkage compensation
+model:
+  bbox_mm:
+  - 140.0
+  - 45.253
+  - 39.19
+  volume_mm3: 111302.2
+  valid_solid: true
+  mass_g_in_original_material: 884.9
+  mass_g_in_AlSi10Mg: 297.2
+  stl_triangles: 44724
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.2807
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 140.0
+      - 45.25
+      height_mm: 39.19
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.252
+      up_axis: z
+      footprint_dia_mm: 142.04
+      height_mm: 39.19
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.1464
+      up_axis: z
+      footprint_dia_mm: 142.04
+      height_mm: 39.19
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: T3 (112 x 51 mm, 11 mm tall)
+  best_scale: 0.2807
+  fine_features:
+  - 'smallest wall 0.211 mm at 0.281 scale: near FT-1''s resolution (< 0.4 mm, est.)'
+  - 'smallest channel/hole 0.505 mm at 0.281 scale: near FT-1''s resolution (< 0.8 mm, est.)'
+  verdict: does not fit full size; best is 0.281x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section)
+files:
+  step: ge-research-binder-jet-sco2-recuperator.step
+  stl: ge-research-binder-jet-sco2-recuperator.stl
+  render: render.png
+section_suggestion: an 11 mm slice across the core (45.3 x 39.2 mm), full size on the T3 plate

@@ -1,0 +1,144 @@
+slug: alstom-ansaldo-gt26-am-reheat-burner-front-panel
+part: Alstom/Ansaldo GT26 reheat (SEV) burner front panel printed in one piece
+catalog_id: alstom-ansaldo-gt26-am-reheat-burner-front-panel
+generated_utc: '2026-12-18T07:41:12Z'
+fidelity:
+  grade: D
+  reason: 'Only the abstract of GT2016-57458 was readable: three brazed layers become one AM part. Size, layer thicknesses,
+    hole sizes and shape are typical values for an effusion-impingement panel.'
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: metal AM (LPBF est.)
+material: Ni-based (alloy not stated)
+sources:
+  S1:
+    title: 'Reheat burner front panel produced by additive manufacturing: challenges, strategies and engine validation
+      (GT2016-57458)'
+    org: Alstom Power, ASME Turbo Expo 2016
+    date: '2016'
+    url: https://doi.org/10.1115/GT2016-57458
+    license: copyrighted, cited only
+    used_for: 'abstract only (full paper not read): the conventional front panel is three metal layers brazed together;
+      the AM panel is one piece; qualification adapted for AM; heavy-duty engine test program'
+dimensions:
+  width:
+    value: 260.0
+    unit: mm
+    source: 'est.: front panel of one SEV burner of the annular GT26 reheat combustor (24 burners)'
+    uncertainty: +-35 %
+  height:
+    value: 190.0
+    unit: mm
+    source: est.
+    uncertainty: +-35 %
+  opening_dia:
+    value: 90.0
+    unit: mm
+    source: 'est.: burner exit opening'
+    uncertainty: +-30 %
+  hot_plate:
+    value: 3.0
+    unit: mm
+    source: plausible
+    uncertainty: +-1
+  gap1:
+    value: 4.0
+    unit: mm
+    source: 'plausible: effusion plenum'
+    uncertainty: +-2
+  imp_plate:
+    value: 2.5
+    unit: mm
+    source: 'plausible: impingement layer'
+    uncertainty: +-1
+  gap2:
+    value: 6.0
+    unit: mm
+    source: 'plausible: feed plenum'
+    uncertainty: +-3
+  cold_plate:
+    value: 3.0
+    unit: mm
+    source: plausible
+    uncertainty: +-1
+  rib:
+    value: 1.8
+    unit: mm
+    source: plausible
+    uncertainty: +-0.6
+  eff_hole:
+    value: 0.8
+    unit: mm
+    source: 'plausible: effusion holes in the hot plate'
+    uncertainty: unknown
+  imp_hole:
+    value: 1.5
+    unit: mm
+    source: 'plausible: impingement holes'
+    uncertainty: unknown
+  pitch:
+    value: 10.0
+    unit: mm
+    source: plausible
+    uncertainty: unknown
+plausible_features:
+- 260 x 190 mm flat panel (the real one is curved or sector-shaped)
+- 'three layers: 3 mm hot plate with 0.8 mm effusion holes, 2.5 mm impingement plate with 1.5 mm holes, 3 mm cold
+  plate with feed slots, 4 and 6 mm gaps with two ribs'
+- 90 mm burner opening with a collar
+- alloy and process
+pins_down:
+- the conventional front panel is three metal layers brazed together; the AM panel is one piece (S1)
+- avoids heavy machining and assembly steps (S1)
+- AM qualification process and lifetime assessment; heavy-duty engine test program, 2016 (S1)
+still_guessed:
+- every dimension
+- the cooling layout between the layers
+- the alloy
+- the outline
+model:
+  bbox_mm:
+  - 260.0
+  - 190.0
+  - 24.5
+  volume_mm3: 460969.1
+  valid_solid: true
+  mass_g_in_original_material: 3779.9
+  mass_g_in_AlSi10Mg: 1230.8
+  stl_triangles: 75624
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.2474
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 260.0
+      - 190.0
+      height_mm: 24.5
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.1112
+      up_axis: z
+      footprint_dia_mm: 322.02
+      height_mm: 24.5
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.0789
+      up_axis: y
+      footprint_dia_mm: 260.66
+      height_mm: 190.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: T3 (112 x 51 mm, 11 mm tall)
+  best_scale: 0.2474
+  fine_features:
+  - 'smallest channel/hole 0.198 mm at 0.247 scale: BELOW FT-1''s resolution (< 0.4 mm, est.)'
+  verdict: does not fit full size; best is 0.247x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section)
+files:
+  step: alstom-ansaldo-gt26-am-reheat-burner-front-panel.step
+  stl: alstom-ansaldo-gt26-am-reheat-burner-front-panel.stl
+  render: render.png
+section_suggestion: a 108 x 47 mm piece cut across the full thickness (18.5 mm) is too tall for T3 (11 mm); print
+  the hot plate and impingement plate as a 11 mm-tall slab, or the whole panel at about 0.25x on T3
