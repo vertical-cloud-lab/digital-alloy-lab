@@ -59,7 +59,8 @@ MANUAL = [
     ("R15", "Spare KF-50 centering ring, stainless + FKM", "MDC Precision", "710003",
      "https://www.mdcprecision.com/parts/centering-ring-standard-nw50-dn50kf-fkm-elastomer-stainless-steel-1-per-pack-includes-one-elastomer-gasket-seal",
      1, 18.48, B5, "B′'s B8"),
-    ("R16", "KF-50 blank and clamp (close the adapter's top to soap-test the assembled cup)", "Duniway Stockroom",
+    ("R16", "KF-50 blank and clamp (close the cone's KF-50 while the cup is off; B′ used it to soap-test its "
+            "assembled cup, which this cup does through the lid's port instead)", "Duniway Stockroom",
      "KF50-FB + KF50-CP", "https://www.duniway.com/part/kf50-fb", 1, 30.00, B5, "B′'s B9 + B10"),
     ("R17", "Type K washer thermocouples, 900 C, 6 ft (adapter neck; pot bottom)", "Auber Instruments", "TC-K-WS",
      "https://www.auberins.com/index.php?main_page=product_info&cPath=20_3&products_id=307", 2, 15.85, B5,

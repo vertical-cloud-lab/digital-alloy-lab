@@ -105,6 +105,7 @@ pot rises that 1 mm onto the floor, and the floor takes the 504 N.
 | [`drawings_r.py`](drawings_r.py) | dimensioned shop drawings of the adapter, pot, collar and lid, in [`drawings/twist_collar_drawings.pdf`](drawings/twist_collar_drawings.pdf) (and one PNG per sheet) |
 | [`concepts.py`](concepts.py) | the forces for the four concepts, in `out/concepts.json` |
 | [`bom_r.py`](bom_r.py) | the bill of materials, in [`BOM.md`](BOM.md) |
+| [`vendor_research.md`](vendor_research.md) | the catalog search behind the concept table: clamps, couplings, latches, actuators, grippers and sensors, with links and how each price was read |
 
 To rebuild, run these from `atomizer-collection-cup/`:
 
@@ -221,8 +222,9 @@ plus a full pot). That is 245 N on each pin, and 8.7 MPa in shear, under 10 % of
 moves or needs air or power.
 
 The issue asked how each option compares on part numbers, prices, clamp force against the separating force, loss
-of air or power, misalignment and powder on the seal. Prices were checked on 2026-12-23. "Listing" marks a price
-read from a search result, because the vendor's page blocks automated reads.
+of air or power, misalignment and powder on the seal. Prices were checked on 2026-12-23, and every part's source is
+in [`vendor_research.md`](vendor_research.md). "Listing" marks a price read from a search result, because the
+vendor's page blocks automated reads.
 
 | | 1. An actuated clamp on the existing tri-clamp or KF flange | **2. Twist collar (recommended)** | 3. Lift table or spring yoke on a face seal | 4. Toggle or draw latches on a face seal |
 |---|---|---|---|---|
