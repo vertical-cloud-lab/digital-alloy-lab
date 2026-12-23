@@ -1,0 +1,30 @@
+{
+ "slug": "uptd-dresden-laser-sintered-aluminum-proton-ridge-filter",
+ "piece": "two-ridge-strip",
+ "scale": 1.0,
+ "tests": "a 60 mm length of two ridges with their 3 mm base at full size, printed lying on its side so the 50-step profile is in the build plane: steps 0.27 mm tall, widths from 4.2 mm down to the 0.1 mm crest",
+ "extent_mm": [
+  10.0,
+  60.0,
+  16.4
+ ],
+ "volume_mm3": 4109.4,
+ "watertight": true,
+ "ft1_verdict": "fits full size on T3 (112 x 51 mm, 11 mm tall)",
+ "ft1_best_bed": "T3 (112 x 51 mm, 11 mm tall)",
+ "fits_full_size_on": [
+  "T3 (112 x 51 mm, 11 mm tall)"
+ ],
+ "fine_features": [
+  "smallest wall 0.1 mm full size: BELOW FT-1's resolution (< 0.2 mm, est.)"
+ ],
+ "cut": {
+  "kind": "box",
+  "x0": -5.0,
+  "x1": 5.0,
+  "y0": -30.0,
+  "y1": 30.0,
+  "z0": 0.0,
+  "z1": 16.4
+ }
+}

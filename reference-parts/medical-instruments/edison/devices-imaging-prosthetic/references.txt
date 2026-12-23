@@ -1,0 +1,21 @@
+1. (cobos20223d‐printedlarge‐areafocused pages 4-4): Santiago Fabian Cobos, Christopher James Norley, Hristo Nikolaev Nikolov, and David Wayne Holdsworth. 3d‐printed large‐area focused grid for scatter reduction in cone‐beam ct. Medical Physics, 50:240-258, Oct 2022. URL: https://doi.org/10.1002/mp.16005, doi:10.1002/mp.16005. This article has 8 citations and is from a peer-reviewed journal.
+
+2. (cobos20223d‐printedlarge‐areafocused pages 1-2): Santiago Fabian Cobos, Christopher James Norley, Hristo Nikolaev Nikolov, and David Wayne Holdsworth. 3d‐printed large‐area focused grid for scatter reduction in cone‐beam ct. Medical Physics, 50:240-258, Oct 2022. URL: https://doi.org/10.1002/mp.16005, doi:10.1002/mp.16005. This article has 8 citations and is from a peer-reviewed journal.
+
+3. (cobos20223d‐printedlarge‐areafocused pages 4-5): Santiago Fabian Cobos, Christopher James Norley, Hristo Nikolaev Nikolov, and David Wayne Holdsworth. 3d‐printed large‐area focused grid for scatter reduction in cone‐beam ct. Medical Physics, 50:240-258, Oct 2022. URL: https://doi.org/10.1002/mp.16005, doi:10.1002/mp.16005. This article has 8 citations and is from a peer-reviewed journal.
+
+4. (gear2019characterisationofthe pages 1-3): Jonathan I. Gear, Jan Taprogge, Owen White, and Glenn D. Flux. Characterisation of the attenuation properties of 3d-printed tungsten for use in gamma camera collimation. EJNMMI Physics, Jan 2019. URL: https://doi.org/10.1186/s40658-018-0238-3, doi:10.1186/s40658-018-0238-3. This article has 35 citations and is from a peer-reviewed journal.
+
+5. (gear2019characterisationofthe pages 3-6): Jonathan I. Gear, Jan Taprogge, Owen White, and Glenn D. Flux. Characterisation of the attenuation properties of 3d-printed tungsten for use in gamma camera collimation. EJNMMI Physics, Jan 2019. URL: https://doi.org/10.1186/s40658-018-0238-3, doi:10.1186/s40658-018-0238-3. This article has 35 citations and is from a peer-reviewed journal.
+
+6. (gear2019characterisationofthe pages 13-15): Jonathan I. Gear, Jan Taprogge, Owen White, and Glenn D. Flux. Characterisation of the attenuation properties of 3d-printed tungsten for use in gamma camera collimation. EJNMMI Physics, Jan 2019. URL: https://doi.org/10.1186/s40658-018-0238-3, doi:10.1186/s40658-018-0238-3. This article has 35 citations and is from a peer-reviewed journal.
+
+7. (US20250195020A1 pages 89-91): Cem Altunbas. Scanner utilizing beam computed tomography and antiscatter grid. Patent (US), 2025.
+
+8. (mcgrath2024characterizationofnovel pages 1-2): K. Maiti McGrath, Krista Chytyk‐Praznik, and Amanda Cherpak. Characterization of novel 3d‐printed metal shielding for brachytherapy applicators. Journal of Applied Clinical Medical Physics, Oct 2024. URL: https://doi.org/10.1002/acm2.14541, doi:10.1002/acm2.14541. This article has 2 citations and is from a peer-reviewed journal.
+
+9. (mcgrath2024characterizationofnovel pages 11-11): K. Maiti McGrath, Krista Chytyk‐Praznik, and Amanda Cherpak. Characterization of novel 3d‐printed metal shielding for brachytherapy applicators. Journal of Applied Clinical Medical Physics, Oct 2024. URL: https://doi.org/10.1002/acm2.14541, doi:10.1002/acm2.14541. This article has 2 citations and is from a peer-reviewed journal.
+
+10. (sohn2022intensitymodulatedhigh pages 1-2): James J. Sohn, Mitchell Polizzi, Sang-Won Kang, Woo-Hyeong Ko, Yong-Hyun Cho, Keun-Yong Eom, and Jin-Beom Chung. Intensity modulated high dose rate (hdr) brachytherapy using patient specific 3d metal printed applicators: proof of concept. Frontiers in Oncology, Feb 2022. URL: https://doi.org/10.3389/fonc.2022.829529, doi:10.3389/fonc.2022.829529. This article has 17 citations.
+
+11. (ciliveri2023designingtitaniumalloys pages 65-69): Sushant Ciliveri. Designing titanium alloys with enhanced biological functionalities using additive manufacturing. Text, Jan 2023. URL: https://doi.org/10.7273/000006302, doi:10.7273/000006302. This article has 2 citations and is from a peer-reviewed journal.

@@ -1,0 +1,173 @@
+slug: ets-csu-canine-distal-radius-ti64-endoprosthesis
+part: Patient-specific distal radial limb-sparing endoprosthesis (ETS / Universite de Montreal / CSU, LPBF Ti-6Al-4V;
+  mean-dog drawing)
+catalog_id: ets-csu-canine-distal-radius-ti64-endoprosthesis
+generated_utc: '2026-12-17T22:51:48Z'
+fidelity:
+  grade: D
+  reason: 'stated: Ti-6Al-4V on an EOSINT M280, 6 proximal 3.5 mm and 12 distal 2.7 mm screws, 6 holes proximally
+    and two arms of 6 holes (S1, S2), stem 70 % of the canal, a 16 mm wide commercial comparator plate. The custom
+    implant''s overall length, thickness, spacer and stem sizes are not stated and are estimated, and the real implant
+    is contoured to each dog''s CT.'
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: LPBF (EOS M280)
+material: Ti-6Al-4V
+sources:
+  S1:
+    title: 'Endoprotheses canines metalliques et guides de coupe plastiques personnalises: conception, fabrication
+      et validation (doctoral thesis)'
+    org: Timercan A, Ecole de technologie superieure
+    date: '2020'
+    url: https://espace.etsmtl.ca/id/eprint/2182/1/TIMERCAN_Anatolie.pdf
+    license: CC BY-NC-ND (thesis notice), cited only
+    used_for: 6 x 3.5 mm cortical proximal screws in conical self-locking holes, 12 x 2.7 mm distal screws into
+      metacarpals III and IV; stem diameter 70 % of the canal; 5 cm resection margin; commercial comparator 290
+      x 16 mm plate and 122 mm endoprosthesis; EOSINT M280, Ti-6Al-4V; density 4.41 g/cm3
+  S2:
+    title: Limb sparing in mammals using patient-specific endoprostheses and cutting guides (US 10,792,154 B2)
+    org: Socovar LP, Universite de Montreal, Colorado State University Research Foundation
+    date: '2020'
+    url: https://patents.google.com/patent/US10792154B2/en
+    license: US patent (public domain drawings)
+    used_for: plate with a proximal portion of 6 mounting apertures and two distal arms of 6 apertures each
+  S3:
+    title: 'Personalized 3D-printed endoprostheses for limb sparing in dogs: modeling and in vitro testing'
+    org: Timercan A, Brailovski V, Petit Y, Lussier B, Seguin B, Med Eng Phys
+    date: '2019'
+    url: https://doi.org/10.1016/j.medengphy.2019.07.005
+    license: copyrighted, cited only
+    used_for: design and test of the personalized implant
+dimensions:
+  plate_w:
+    value: 16.0
+    unit: mm
+    source: S1 sec. 3.1 comparator plate width (stated for the commercial plate); custom width not stated
+    uncertainty: +-30 %
+  plate_t:
+    value: 3.5
+    unit: mm
+    source: 'est.: thickness for 3.5 mm conical self-locking screw heads in Ti-6Al-4V'
+    uncertainty: +-1 mm
+  prox_holes:
+    value: 6
+    unit: count
+    source: 'S1/S2 (stated): 6 proximal holes'
+    uncertainty: exact
+  prox_pitch:
+    value: 11.0
+    unit: mm
+    source: 'est.: pitch for 3.5 mm screws (about 3 screw diameters, staggered in the real part)'
+    uncertainty: +-2 mm
+  arm_holes:
+    value: 6
+    unit: count
+    source: 'S2 (stated): 6 apertures in each distal arm'
+    uncertainty: exact
+  arm_pitch:
+    value: 7.0
+    unit: mm
+    source: 'est.: pitch for 2.7 mm screws'
+    uncertainty: +-1.5 mm
+  arm_w:
+    value: 7.5
+    unit: mm
+    source: 'est.: arm width for a 2.7 mm screw on a metacarpal'
+    uncertainty: +-1.5 mm
+  arm_gap:
+    value: 4.0
+    unit: mm
+    source: 'est.: gap between the two arms (metacarpals III and IV side by side)'
+    uncertainty: +-2 mm
+  spacer_len:
+    value: 90.0
+    unit: mm
+    source: 'est.: replaces a distal radial resection; S1''s comparator spacer is 122 mm, a shorter case is drawn'
+    uncertainty: +-40 %
+  spacer_a:
+    value: 11.0
+    unit: mm
+    source: 'est.: half-width (medio-lateral) of the mirrored distal radius'
+    uncertainty: +-3 mm
+  spacer_b:
+    value: 8.0
+    unit: mm
+    source: 'est.: half-depth (cranio-caudal) of the mirrored distal radius'
+    uncertainty: +-2 mm
+  stem_d:
+    value: 6.0
+    unit: mm
+    source: 'S1: 70 % of an assumed 8.5 mm canal (the 70 % rule is stated, the canal is not)'
+    uncertainty: +-30 %
+  stem_len:
+    value: 50.0
+    unit: mm
+    source: 'est.: intramedullary stem length'
+    uncertainty: +-20 mm
+  screw_head_hole:
+    value: 3.6
+    unit: mm
+    source: S1 (stated 3.5 mm screws); hole drawn 3.6 mm with a 90 degree countersink
+    uncertainty: +-0.2 mm
+  arm_hole:
+    value: 2.8
+    unit: mm
+    source: S1 (stated 2.7 mm screws); hole 2.8 mm
+    uncertainty: +-0.1 mm
+plausible_features:
+- a straight plate on an elliptic spacer; the real plate is contoured to the dog's radius and carpus
+- a plain elliptic spacer for the mirrored radius replica
+- hole stagger and pitch; conical self-locking threads drawn as a plain seat (no thread)
+pins_down:
+- 6 + (2 x 6) screw holes, 3.5 mm proximal and 2.7 mm distal screws, plate width 16 mm (comparator), stem as 70
+  % of the canal, one LPBF Ti-6Al-4V piece (S1, S2)
+still_guessed:
+- spacer length and section
+- plate thickness and length
+- stem length
+- carpal curvature
+model:
+  bbox_mm:
+  - 210.0
+  - 22.0
+  - 18.5
+  volume_mm3: 36641.4
+  valid_solid: true
+  mass_g_in_original_material: 162.3
+  mass_g_in_AlSi10Mg: 97.8
+  stl_triangles: 15100
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.5353
+      up_axis: z
+      turn_deg: 20.0
+      footprint_mm:
+      - 201.77
+      - 86.72
+      height_mm: 18.5
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.1705
+      up_axis: y
+      footprint_dia_mm: 210.03
+      height_mm: 22.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.099
+      up_axis: y
+      footprint_dia_mm: 210.03
+      height_mm: 22.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: T3 (112 x 51 mm, 11 mm tall)
+  best_scale: 0.5353
+  fine_features:
+  - none flagged
+  verdict: does not fit full size; best is 0.535x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section)
+files:
+  step: ets-csu-canine-distal-radius-ti64-endoprosthesis.step
+  stl: ets-csu-canine-distal-radius-ti64-endoprosthesis.stl
+  render: render.png
+section_suggestion: the proximal plate with its six holes and the stem, at full size on the T3 plate

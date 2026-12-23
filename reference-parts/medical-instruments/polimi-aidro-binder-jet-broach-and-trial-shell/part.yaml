@@ -1,0 +1,158 @@
+slug: polimi-aidro-binder-jet-broach-and-trial-shell
+part: 'Binder-jet 17-4PH hip-instrument test articles: lightened acetabular trial shell and a femoral broach section'
+catalog_id: polimi-aidro-binder-jet-broach-and-trial-shell
+generated_utc: '2026-12-17T22:33:51Z'
+fidelity:
+  grade: C
+  reason: 'The trial shell''s outer diameter (47.57), height (23.2), wall (3 mm), M6 hole and count of radial holes
+    are stated on S1''s Fig. 1 drawing and in S3''s text; the broach section''s 36 mm length, 3 mm tooth pitch and
+    60 deg flank are stated. Estimated: the oval hole size and height, the broach''s cross-section (width, core
+    thickness), the tooth depth and the M6 boss. The papers show the shapes only as drawings, so this is a drawn
+    reconstruction of two sample types, not a measured instrument.'
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: binder jet
+material: 17-4PH
+sources:
+  S1:
+    title: Design challenges in leveraging binder jetting technology to innovate the medical instrument field (Proc.
+      Design Society, DESIGN 2024)
+    org: Cocchi L, Mariani M, Graziosi S, Vigano R, Lecis N (Politecnico di Milano)
+    date: '2024'
+    url: https://doi.org/10.1017/pds.2024.176
+    license: copyrighted, cited only
+    used_for: 'Fig. 1 dimensioned drawings: trial shell OD 47.57 mm, section height 23.2 mm, 5 radial holes and
+      a central hole; femoral broach 185.3 mm long, extracted sample 36 mm, tooth pitch 3 mm, 60 deg flank'
+  S3:
+    title: 'Manufacturing of surgical instruments by Binder Jetting 3D printing: a feasibility study (Prog Addit
+      Manuf)'
+    org: Candidori S, Cocchi L, Mariani M, Bestetti M, Vigano R, Graziosi S, Lecis N
+    date: '2025'
+    url: https://doi.org/10.1007/s40964-025-01259-2
+    license: copyrighted, cited only
+    used_for: 'trial cup: hollow hemisphere about 47.6 mm OD, 3 mm wall, flattened about 23 mm above the base, M6
+      hole for the positioning instrument, 5 lateral inspection holes in the lightened design (Fig. 4)'
+dimensions:
+  shell_od:
+    value: 47.57
+    unit: mm
+    source: S1 Fig. 1C (stated)
+    uncertainty: +-0.1 mm
+  shell_h:
+    value: 23.2
+    unit: mm
+    source: S1 Fig. 1C section A-A (stated); S3 says about 23 mm
+    uncertainty: +-0.2 mm
+  shell_wall:
+    value: 3.0
+    unit: mm
+    source: 'S3 text (stated): 3 mm thick'
+    uncertainty: +-0.1 mm
+  m6_hole:
+    value: 6.0
+    unit: mm
+    source: 'S3 text (stated): M6 threaded hole at the flat top, drawn as a 6 mm bore'
+    uncertainty: +-0.2 mm
+  radial_n:
+    value: 5
+    unit: count
+    source: 'S1 Fig. 1C and S3 (stated): 5 lateral holes'
+    uncertainty: ''
+  radial_w:
+    value: 8.0
+    unit: mm
+    source: 'est.: oval hole width read from the S3 Fig. 4b sketch against the 47.6 mm OD'
+    uncertainty: +-2 mm
+  radial_l:
+    value: 13.0
+    unit: mm
+    source: 'est.: oval hole length (along the meridian), same sketch'
+    uncertainty: +-3 mm
+  radial_z:
+    value: 11.0
+    unit: mm
+    source: 'est.: hole centers midway up the cup wall'
+    uncertainty: +-3 mm
+  broach_len:
+    value: 36.0
+    unit: mm
+    source: 'S1 Fig. 1D (stated): extracted sample 36 mm'
+    uncertainty: +-0.2 mm
+  tooth_pitch:
+    value: 3.0
+    unit: mm
+    source: 'S1 Fig. 1D (stated): tooth pitch 3 mm'
+    uncertainty: +-0.1 mm
+  tooth_flank:
+    value: 60.0
+    unit: deg
+    source: 'S1 Fig. 1D (stated): 60 deg flank angle (included)'
+    uncertainty: +-2 deg
+  broach_w:
+    value: 16.0
+    unit: mm
+    source: 'est.: mid-size femoral broach width (not on the cited sheet; the whole instrument is 185.3 mm long)'
+    uncertainty: +-3 mm
+  broach_t:
+    value: 7.5
+    unit: mm
+    source: 'est.: core thickness between the two toothed faces'
+    uncertainty: +-2 mm
+plausible_features:
+- oval radial hole size and height
+- the thickened ring around the M6 hole
+- the broach cross-section (16 x 7.5 mm core) and a tooth depth of 1.5 mm, with teeth on the two broad faces only
+pins_down:
+- 'shell: 47.57 mm OD, 23.2 mm high, 3 mm wall, M6 center hole, 5 radial holes (S1, S3)'
+- 'broach section: 36 mm long, teeth at 3 mm pitch, 60 deg flanks (S1)'
+still_guessed:
+- oval hole outline
+- the broach's real cross-section and tooth form
+- sintering supports (printed separately in the study)
+- 'as-sintered distortion: the real shell sintered +0.35 / -0.41 mm off CAD'
+model:
+  bbox_mm:
+  - 91.57
+  - 47.555
+  - 23.2
+  volume_mm3: 12847.2
+  valid_solid: true
+  mass_g_in_original_material: 100.2
+  mass_g_in_AlSi10Mg: 34.3
+  stl_triangles: 10780
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.4741
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 91.57
+      - 47.56
+      height_mm: 23.2
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.388
+      up_axis: z
+      footprint_dia_mm: 92.27
+      height_mm: 23.2
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.2261
+      up_axis: y
+      footprint_dia_mm: 92.01
+      height_mm: 47.56
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: T3 (112 x 51 mm, 11 mm tall)
+  best_scale: 0.4741
+  fine_features:
+  - none flagged
+  verdict: does not fit full size; best is 0.474x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section)
+files:
+  step: polimi-aidro-binder-jet-broach-and-trial-shell.step
+  stl: polimi-aidro-binder-jet-broach-and-trial-shell.stl
+  render: render.png
+section_suggestion: the broach section at full size (36 x 16 x 10.5 mm) on the T3 plate; the 47.6 x 23 mm shell
+  needs a scaled copy (0.6x, fits D40 at 15 mm tall)

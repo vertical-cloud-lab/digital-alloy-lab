@@ -1,0 +1,194 @@
+slug: one-click-metal-curved-bone-chisel-and-triple-drill-sleeve
+part: LPBF curved bone chisel and triple drill sleeve (One Click Metal, 2026 showcase)
+catalog_id: one-click-metal-curved-bone-chisel-and-triple-drill-sleeve
+generated_utc: '2026-12-18T11:35:10Z'
+fidelity:
+  grade: D
+  reason: S1's text says what the two instruments are and its photos show their shapes, but no dimension, scale
+    or alloy is given. The shapes follow the photos; every size comes from an assumed scale (a 10 mm sleeve tube
+    and a 10 mm chisel handle) and is an estimate. The alloy is assumed (316L).
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: LPBF
+material: 316L
+sources:
+  S1:
+    title: One Click Metal showcases surgical tools made with Additive Manufacturing
+    org: Metal AM magazine
+    date: '2026-01-06'
+    url: https://www.metal-am.com/one-click-metal-showcases-surgical-tools-made-with-additive-manufacturing/
+    license: copyrighted, cited only
+    used_for: 'text and photos read on 2026-12-18 in the Wayback copy of 2026-01-09: hospitals such as Lerdsin Hospital
+      in Bangkok use metal AM to prototype surgical instruments, among them a curved chisel that cuts, shapes or
+      removes bone and a triple drill sleeve that keeps drilling aligned when placing screws; photos of both (no
+      scale). Names 316L and Ti6Al4V as the usual alloys for reusable instruments, not which one these are'
+  S2:
+    title: One Click Metal enables patient-specific implants at Lerdsin Hospital
+    org: Metal AM magazine
+    date: '2026-01-29'
+    url: https://www.metal-am.com/one-click-metal-enables-patient-specific-implants-at-lerdsin-hospital/
+    license: copyrighted, cited only
+    used_for: 'read on 2026-12-18 in the Wayback copy of 2026-01-30: the hospital''s on-site PBF-LB machine from
+      One Click Metal, with 200 W fiber lasers'
+dimensions:
+  tube_od:
+    value: 10.0
+    unit: mm
+    source: 'est.: outer sleeve diameter (assumed; it sets the sleeve photo''s scale at 4 px/mm)'
+    uncertainty: +-3 mm
+  tube_id:
+    value: 7.2
+    unit: mm
+    source: 'est.: outer sleeve bore, open at the tip in S1''s photo'
+    uncertainty: +-2 mm
+  tube_len:
+    value: 72.0
+    unit: mm
+    source: 'S1 photo, est. scale: outer tube 288 px at 4 px/mm'
+    uncertainty: +-20 mm
+  collar_a_d:
+    value: 13.8
+    unit: mm
+    source: 'S1 photo, est. scale: 55 px'
+    uncertainty: +-4 mm
+  collar_b_d:
+    value: 12.0
+    unit: mm
+    source: 'S1 photo, est. scale: 48 px'
+    uncertainty: +-4 mm
+  rod_d:
+    value: 5.5
+    unit: mm
+    source: 'S1 photo, est. scale: inner rod 22 px'
+    uncertainty: +-2 mm
+  knob_d:
+    value: 7.5
+    unit: mm
+    source: 'S1 photo, est. scale: knob 30 px'
+    uncertainty: +-2 mm
+  handle_d:
+    value: 4.5
+    unit: mm
+    source: 'S1 photo, est. scale: handle 18 px'
+    uncertainty: +-1.5 mm
+  handle_len:
+    value: 47.0
+    unit: mm
+    source: 'S1 photo, est. scale: long arm about 190 px after a 12 mm stub'
+    uncertainty: +-15 mm
+  handle_deg:
+    value: 60.0
+    unit: deg
+    source: 'S1 photo: long arm at roughly 60 deg to the sleeve axis, toward the knob end'
+    uncertainty: +-15 deg
+  ch_handle_w:
+    value: 10.0
+    unit: mm
+    source: 'est.: chisel handle width (assumed; it sets the chisel photo''s scale at 2.5 px/mm)'
+    uncertainty: +-3 mm
+  ch_handle_t:
+    value: 8.0
+    unit: mm
+    source: 'est.: chisel handle thickness (the photo shows one face)'
+    uncertainty: +-3 mm
+  ch_handle_len:
+    value: 56.0
+    unit: mm
+    source: 'S1 photo, est. scale: handle 140 px'
+    uncertainty: +-15 mm
+  slot_w:
+    value: 2.0
+    unit: mm
+    source: 'S1 photo, est.: two long slots side by side along the handle'
+    uncertainty: +-0.7 mm
+  blade_w:
+    value: 7.2
+    unit: mm
+    source: 'S1 photo, est. scale: blade 18 px'
+    uncertainty: +-2.5 mm
+  blade_t:
+    value: 2.5
+    unit: mm
+    source: 'est.: blade thickness (not visible in the photo)'
+    uncertainty: +-1 mm
+  blade_straight:
+    value: 50.0
+    unit: mm
+    source: 'S1 photo, est. scale: straight blade 125 px'
+    uncertainty: +-15 mm
+  blade_arc_r:
+    value: 105.0
+    unit: mm
+    source: 'S1 photo, est. scale: blade curves through about 50 deg over 230 px'
+    uncertainty: +-35 mm
+  blade_arc_deg:
+    value: 50.0
+    unit: deg
+    source: 'S1 photo: the blade turns through about 50 deg'
+    uncertainty: +-12 deg
+plausible_features:
+- every dimension, from the assumed scales
+- 316L as the alloy
+- the sleeve read as three nested parts (outer tube, a collared middle sleeve and a knobbed inner rod), fused into
+  one body here
+- the chisel blade curving in its thickness plane
+- the two instruments are drawn 35 mm apart in one file; they are separate parts
+pins_down:
+- a curved bone chisel and a triple drill sleeve, LPBF instruments that hospitals such as Lerdsin Hospital prototype
+  with One Click Metal machines (S1)
+- 'their shapes (S1 photos): a knobbed chisel handle with two long slots and a blade that curves along its length;
+  a long open tube with two collars, a knobbed inner rod and a bent side handle'
+- Lerdsin's on-site PBF-LB machine has 200 W fiber lasers (S2)
+still_guessed:
+- all dimensions
+- alloy
+- the blade's cutting bevel (not drawn)
+- how the sleeve's parts nest inside the outer tube
+- the chisel handle's cross-section
+model:
+  bbox_mm:
+  - 206.392
+  - 101.952
+  - 45.209
+  volume_mm3: 12409.4
+  valid_solid: true
+  mass_g_in_original_material: 98.7
+  mass_g_in_AlSi10Mg: 33.1
+  stl_triangles: 10216
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.2433
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 206.39
+      - 101.95
+      height_mm: 45.21
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.1733
+      up_axis: z
+      footprint_dia_mm: 206.63
+      height_mm: 45.21
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.1007
+      up_axis: z
+      footprint_dia_mm: 206.63
+      height_mm: 45.21
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: T3 (112 x 51 mm, 11 mm tall)
+  best_scale: 0.2433
+  fine_features:
+  - 'smallest wall 0.341 mm at 0.243 scale: near FT-1''s resolution (< 0.4 mm, est.)'
+  - 'smallest channel/hole 0.487 mm at 0.243 scale: near FT-1''s resolution (< 0.8 mm, est.)'
+  verdict: does not fit full size; best is 0.243x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section)
+files:
+  step: one-click-metal-curved-bone-chisel-and-triple-drill-sleeve.step
+  stl: one-click-metal-curved-bone-chisel-and-triple-drill-sleeve.stl
+  render: render.png
+section_suggestion: the chisel's slotted handle (56 x 10 x 8 mm) or the sleeve's first 40 mm of tube, each lying
+  flat on the T3 plate

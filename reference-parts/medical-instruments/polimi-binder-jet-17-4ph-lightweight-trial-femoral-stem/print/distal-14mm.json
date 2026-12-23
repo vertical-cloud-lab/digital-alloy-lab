@@ -1,0 +1,31 @@
+{
+ "slug": "polimi-binder-jet-17-4ph-lightweight-trial-femoral-stem",
+ "piece": "distal-14mm",
+ "scale": 1.0,
+ "tests": "the distal 14 mm of the 18 mm hollow trial stem standing on its cut face: the ogive tip, its three 11.5 x 4 mm powder openings, the 2 mm wall and the start of the three ribs; the study's 17-4PH stem showed a staircase on this curved surface and needed sintering supports",
+ "extent_mm": [
+  14.0,
+  18.0,
+  18.0
+ ],
+ "volume_mm3": 1054.8,
+ "watertight": true,
+ "ft1_verdict": "fits full size on D40 (39.8 mm, 15 mm tall), D25 (24.8 mm, 15 mm tall)",
+ "ft1_best_bed": "D40 (39.8 mm, 15 mm tall)",
+ "fits_full_size_on": [
+  "D40 (39.8 mm, 15 mm tall)",
+  "D25 (24.8 mm, 15 mm tall)"
+ ],
+ "fine_features": [
+  "none flagged"
+ ],
+ "cut": {
+  "kind": "box",
+  "x0": 0.0,
+  "x1": 14.0,
+  "y0": -10.0,
+  "y1": 10.0,
+  "z0": -1.0,
+  "z1": 19.0
+ }
+}

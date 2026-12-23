@@ -1,0 +1,183 @@
+slug: glasgow-dmls-ti64-ultrasonic-bone-needle-helical-front-mass
+part: DMLS Ti-6Al-4V helical-slot front mass and integral needle of an ultrasonic bone needle (Cleary et al. 2021)
+catalog_id: glasgow-dmls-ti64-ultrasonic-bone-needle-helical-front-mass
+generated_utc: '2026-12-18T03:30:26Z'
+fidelity:
+  grade: C
+  reason: 'S1 states the front mass''s length (91 mm, needle included), the 20 mm rings it bolts to, the M5 bolt
+    and that the taper carries helical slots and the needle has a four-point Franseen-style tip; its Fig. 3 photo
+    shows the shape. The flange, taper and needle sizes and the slots'' angle are scaled from that photo using the
+    20 mm rings; the slots'' count and section and the tip''s details are estimates: C.'
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: DMLS (LPBF), EOS M280
+material: Ti-6Al-4V
+sources:
+  S1:
+    title: Incorporating direct metal laser sintered complex shaped Ti-6Al-4V components in ultrasonic surgical
+      devices
+    org: J Acoust Soc Am 150(3):2163-2173 (Cleary R, Li X, Lucas M), DOI 10.1121/10.0006379
+    date: 2021-09
+    url: https://eprints.gla.ac.uk/245439/2/245439.pdf
+    license: CC BY 4.0
+    used_for: 'Fig. 3 photo of MA and DMLS needles; text gives mass lengths, piezo ring sizes, bolt, layer thickness;
+      Tables II-III frequencies, gain, Q. Text: two 20 mm, 4 mm thick PZT-26 rings; front and back masses 91 and
+      12 mm long; a conical taper with helical slots; the tapered front mass and the needle are one part; a symmetrical
+      four-point tip inspired by a Franseen needle; tuned to the L-T2 mode at a nominal 45 kHz; DMLS on an EOS M280
+      (Protolabs, UK), axial build direction, 60 um layers; M5 pre-stress bolt hole machined in the front mass'
+dimensions:
+  front_len:
+    value: 91.0
+    unit: mm
+    source: 'S1 (stated): front mass 91 mm long, needle included'
+    uncertainty: +-0.5 mm
+  ring_od:
+    value: 20.0
+    unit: mm
+    source: 'S1 (stated): two 20 mm diameter PZT-26 rings; the flange matches them'
+    uncertainty: exact
+  flange_len:
+    value: 8.0
+    unit: mm
+    source: 'S1 fig. 3 (scaled from the 20 mm rings): round flange before the taper'
+    uncertainty: +-2 mm
+  taper_len:
+    value: 22.0
+    unit: mm
+    source: 'S1 fig. 3 (scaled): conical taper with the helical slots'
+    uncertainty: +-4 mm
+  taper_end:
+    value: 5.0
+    unit: mm
+    source: 'S1 fig. 3 (scaled): diameter at the taper''s small end'
+    uncertainty: +-1.5 mm
+  neck_len:
+    value: 2.0
+    unit: mm
+    source: 'est.: short cone from the taper''s end down to the needle'
+    uncertainty: +-1 mm
+  needle_dia:
+    value: 3.0
+    unit: mm
+    source: 'S1 fig. 3 (scaled): needle diameter (the photo is small and the two needles look different widths)'
+    uncertainty: +-1 mm
+  n_slots:
+    value: 4
+    unit: '-'
+    source: 'est.: four helical slots (S1 fig. 3 shows two or three on the near side)'
+    uncertainty: +-1
+  slot_r:
+    value: 0.9
+    unit: mm
+    source: 'est.: round-bottomed helical slot, 0.9 mm radius, centered 0.4 mm below the surface (about 1.6 mm wide
+      and 1.3 mm deep)'
+    uncertainty: +-0.4 mm
+  slot_sink:
+    value: 0.4
+    unit: mm
+    source: 'est.: depth of the slot''s centerline below the taper''s surface'
+    uncertainty: +-0.3 mm
+  slot_pitch:
+    value: 40.0
+    unit: mm
+    source: 'S1 fig. 3 (scaled): the slots run at about 45 degrees to the axis on the taper'
+    uncertainty: +-10 mm
+  slot_z0:
+    value: 9.0
+    unit: mm
+    source: 'est.: slots start 1 mm along the taper'
+    uncertainty: +-1 mm
+  slot_len:
+    value: 15.0
+    unit: mm
+    source: 'est.: slots run over the wide two-thirds of the taper'
+    uncertainty: +-4 mm
+  bolt_hole:
+    value: 4.2
+    unit: mm
+    source: 'S1 (stated): an M5 pre-stress bolt, drawn as the M5 tap drill (4.2 mm)'
+    uncertainty: exact
+  bolt_depth:
+    value: 10.0
+    unit: mm
+    source: 'est.: depth of the M5 tapped hole'
+    uncertainty: +-3 mm
+  tip_bore:
+    value: 1.4
+    unit: mm
+    source: 'est.: bore inside the four-point crown at the needle''s end'
+    uncertainty: +-0.4 mm
+  tip_bore_len:
+    value: 5.0
+    unit: mm
+    source: 'est.: depth of that bore'
+    uncertainty: +-2 mm
+  notch_depth:
+    value: 1.5
+    unit: mm
+    source: 'est.: depth of the four V-notches that leave the four points'
+    uncertainty: +-0.5 mm
+  notch_w:
+    value: 1.6
+    unit: mm
+    source: 'est.: width of each V-notch at the tip'
+    uncertainty: +-0.5 mm
+plausible_features:
+- four round-bottomed helical slots about 1.6 mm wide and 1.3 mm deep at about 45 degrees
+- a solid needle with a short bore at the end so the four points form a crown
+- an 8 mm flange and a 22 mm taper from 20 to 5 mm
+pins_down:
+- the 91 mm front mass with the needle printed in one piece (S1)
+- the 20 mm flange set by the rings and the M5 bolt (S1)
+- a conical taper with helical slots and a four-point tip (S1)
+still_guessed:
+- the needle's diameter (the photo is small)
+- the slots' number, width, depth and pitch
+- whether the needle is hollow along its length
+- the tip's exact form
+model:
+  bbox_mm:
+  - 91.0
+  - 20.0
+  - 20.0
+  volume_mm3: 5662.0
+  valid_solid: true
+  mass_g_in_original_material: 25.1
+  mass_g_in_AlSi10Mg: 15.1
+  stl_triangles: 23434
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.55
+      up_axis: y
+      turn_deg: 0.0
+      footprint_mm:
+      - 91.0
+      - 20.0
+      height_mm: 20.0
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.3886
+      up_axis: y
+      footprint_dia_mm: 92.12
+      height_mm: 20.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.2258
+      up_axis: y
+      footprint_dia_mm: 92.12
+      height_mm: 20.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: T3 (112 x 51 mm, 11 mm tall)
+  best_scale: 0.55
+  fine_features:
+  - 'smallest channel/hole 0.77 mm at 0.55 scale: near FT-1''s resolution (< 0.8 mm, est.)'
+  verdict: does not fit full size; best is 0.55x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section)
+files:
+  step: glasgow-dmls-ti64-ultrasonic-bone-needle-helical-front-mass.step
+  stl: glasgow-dmls-ti64-ultrasonic-bone-needle-helical-front-mass.stl
+  render: render.png
+section_suggestion: the flange and the helical-slot taper (the first 30 mm, 20 mm across) at full size on the D40
+  plate, standing as S1 built it (axially); or the whole part at about 0.5 scale on T3

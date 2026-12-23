@@ -1,0 +1,163 @@
+slug: scheftner-cocr-hbd100d-slm-two-implant-bar-nassar-2023
+part: SLM CoCr custom bar over two parallel implants 14 mm apart (Scheftner Co-Cr powder, Hanbang HBD 100D; in-vitro
+  fit study)
+catalog_id: scheftner-cocr-hbd100d-slm-two-implant-bar-nassar-2023
+generated_utc: '2026-12-18T08:33:00Z'
+fidelity:
+  grade: C
+  reason: 'S1 states the layout: two parallel 4 mm implants 14 mm apart. Its Fig. 1, a CAD drawing of the bar on
+    the implants, scaled against the 4 mm implants, gives a round 3.6 mm bar between two 3.8 mm cylinders 6.7 mm
+    tall, the bar''s top just under theirs. The conical post, the screw channel and its seat are estimated. Fig.
+    1 draws the implants about 10 mm apart; the model keeps the stated 14 mm.'
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: SLM (LPBF)
+material: CoCr
+sources:
+  S1:
+    title: 'Accuracy of fit for cobalt-chromium bar over two implants fabricated with different manufacturing techniques:
+      an in-vitro study (BMC Oral Health 23:946)'
+    org: Nassar HI, Fateen A
+    date: '2023-11-29'
+    url: https://doi.org/10.1186/s12903-023-03700-w
+    license: CC BY 4.0 (cited only; no figure reproduced)
+    used_for: 'Methods: two Neobiotic IS-II active bone-level implants (internal Morse taper over a hex), 4 mm x
+      10 mm, parallel, 14 mm apart, 3 mm left exposed above an 8 x 18 x 8 mm resin block; bar designed in 3Shape
+      on scan bodies, screw-retained into the implants'' internal connection (abutment screws tightened to 30 N(cm));
+      SLM on an HBD 100D, 200 W, 1200 mm/s, 0.03 mm hatch, 30 um layers; argon heat treatment to 1000 C. Fig. 1:
+      CAD drawing of the bar on the implants (a round rod between two cylinders); Fig. 2: section of one cylinder
+      on its implant with the abutment screw; Fig. 3: SEM sections. The bar''s dimensions are not stated; the figures
+      were read from the publisher''s image server'
+dimensions:
+  implant_spacing:
+    value: 14.0
+    unit: mm
+    source: 'S1 Methods (stated): two parallel implants 14 mm apart (taken center to center)'
+    uncertainty: +-0.2 mm
+  implant_dia:
+    value: 4.0
+    unit: mm
+    source: 'S1 Methods (stated): implants 4 mm in diameter; the scale for S1''s Fig. 1 and 2 (212 and 312 px across
+      their collars)'
+    uncertainty: exact
+  sleeve_od:
+    value: 3.8
+    unit: mm
+    source: 'S1 Fig. 1 and Fig. 2, scaled from the 4 mm implant: each cylinder is a little narrower than the implant''s
+      collar (195 px against 212 px; 290 px against 312 px)'
+    uncertainty: +-0.2 mm
+  sleeve_h:
+    value: 6.7
+    unit: mm
+    source: 'S1 Fig. 1, scaled from the 4 mm implant: cylinders 340 px tall above the collar'
+    uncertainty: +-0.4 mm
+  bar_dia:
+    value: 3.6
+    unit: mm
+    source: 'S1 Fig. 1, scaled from the 4 mm implant: the bar is a round rod 185 px across'
+    uncertainty: +-0.2 mm
+  bar_top_gap:
+    value: 0.15
+    unit: mm
+    source: 'S1 Fig. 1: the bar''s top sits just below the cylinders'' tops (about 5 px)'
+    uncertainty: +-0.1 mm
+  post_top_dia:
+    value: 3.0
+    unit: mm
+    source: 'est.: top of the conical post that engages the implant''s internal Morse taper (typical for a 4 mm
+      conical-connection implant)'
+    uncertainty: +-0.3 mm
+  post_len:
+    value: 1.8
+    unit: mm
+    source: 'est.: depth of the post in the implant''s internal cone'
+    uncertainty: +-0.5 mm
+  post_half_angle:
+    value: 5.5
+    unit: deg
+    source: 'est.: an 11 deg Morse taper (5.5 deg a side), common for internal conical connections; S1 says only
+      ''internal morse connection'''
+    uncertainty: +-2 deg
+  access_dia:
+    value: 2.5
+    unit: mm
+    source: 'est.: screw-access channel for a 2.3-2.4 mm abutment-screw head'
+    uncertainty: +-0.3 mm
+  shank_dia:
+    value: 1.8
+    unit: mm
+    source: 'est.: clearance for an M1.6-M2 abutment screw through the post'
+    uncertainty: +-0.2 mm
+  seat_z:
+    value: 1.2
+    unit: mm
+    source: 'est.: height of the screw-head seat above the implant platform'
+    uncertainty: +-0.5 mm
+  top_chamfer:
+    value: 0.1
+    unit: mm
+    source: 'est.: broken top edge of each cylinder (S1 Fig. 1 shows a sharp edge)'
+    uncertainty: +-0.1 mm
+plausible_features:
+- the conical post (11 deg taper, 1.8 mm long) under each cylinder; the implant's hex below the cone is not drawn
+- 'the screw channel: 2.5 mm access, a seat 1.2 mm above the platform, 1.8 mm shank hole'
+- a sharp-edged cylinder top (0.1 mm chamfer)
+pins_down:
+- two screw-retained cylinders on parallel axes 14 mm apart, each on a 4 mm implant, joined by one straight bar
+  (S1)
+- a round 3.6 mm bar between 3.8 mm cylinders 6.7 mm tall, its top flush with theirs (S1 Fig. 1, scaled)
+- screw retention directly into the implants' internal (Morse taper) connection, no separate abutments (S1, Fig.
+  2)
+- 'the build: HBD 100D, 200 W, 1200 mm/s, 30 um layers, then argon heat treatment at 1000 C (S1)'
+still_guessed:
+- 'the implant spacing as drawn: Fig. 1 shows about 10 mm, the text states 14 mm (used)'
+- the screw size, seat height and the post's exact taper and length
+- the build orientation and supports (not stated)
+model:
+  bbox_mm:
+  - 17.8
+  - 3.799
+  - 8.5
+  volume_mm3: 214.1
+  valid_solid: true
+  mass_g_in_original_material: 1.8
+  mass_g_in_AlSi10Mg: 0.6
+  stl_triangles: 6636
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 2.8956
+      up_axis: y
+      turn_deg: 0.0
+      footprint_mm:
+      - 17.8
+      - 8.5
+      height_mm: 3.8
+      fits_full_size: true
+    D40 (39.8 mm, 15 mm tall):
+      scale: 1.8634
+      up_axis: y
+      footprint_dia_mm: 19.21
+      height_mm: 3.8
+      fits_full_size: true
+    D25 (24.8 mm, 15 mm tall):
+      scale: 1.1684
+      up_axis: z
+      footprint_dia_mm: 17.8
+      height_mm: 8.5
+      fits_full_size: true
+  margin_mm: 2.0
+  fits_full_size_on:
+  - T3 (112 x 51 mm, 11 mm tall)
+  - D40 (39.8 mm, 15 mm tall)
+  - D25 (24.8 mm, 15 mm tall)
+  best_bed: T3 (112 x 51 mm, 11 mm tall)
+  best_scale: 1.0
+  fine_features:
+  - none flagged
+  verdict: fits full size on T3 (112 x 51 mm, 11 mm tall), D40 (39.8 mm, 15 mm tall), D25 (24.8 mm, 15 mm tall)
+files:
+  step: scheftner-cocr-hbd100d-slm-two-implant-bar-nassar-2023.step
+  stl: scheftner-cocr-hbd100d-slm-two-implant-bar-nassar-2023.stl
+  render: render.png
+section_suggestion: 'the whole bar at full size: about 17.8 x 3.8 x 8.5 mm, on any FT-1 bed'

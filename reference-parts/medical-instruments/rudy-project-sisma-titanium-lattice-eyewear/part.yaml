@@ -1,0 +1,139 @@
+slug: rudy-project-sisma-titanium-lattice-eyewear
+part: Titanium lattice sport eyewear frame (Rudy Project Performance 40, LPBF; typical sport-frame size)
+catalog_id: rudy-project-sisma-titanium-lattice-eyewear
+generated_utc: '2026-12-18T03:02:50Z'
+fidelity:
+  grade: D
+  reason: 'stated: LPBF titanium with a weight-saving lattice (S1). No dimension, lattice cell or machine model
+    was given; the size is that of a typical sport frame and the lattice is a coarse stand-in.'
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: LPBF (Sisma system)
+material: titanium (grade not stated; drawn as Ti-6Al-4V)
+sources:
+  S1:
+    title: Anniversary eyewear blends heritage with advanced manufacturing
+    org: 3D Printing Industry
+    date: '2026-02-06'
+    url: https://3dprintingindustry.com/news/anniversary-eyewear-blends-heritage-with-advanced-manufacturing-248762/
+    license: copyrighted, cited only
+    used_for: Performance 40 titanium lattice frame, LPBF, Sisma; 100 units; the lattice cuts weight while keeping
+      rigidity; product photos not scaled
+dimensions:
+  width:
+    value: 136.0
+    unit: mm
+    source: 'est.: overall front width of a sport frame (typical 130-145 mm)'
+    uncertainty: +-6 %
+  lens_w:
+    value: 56.0
+    unit: mm
+    source: 'est.: lens opening width'
+    uncertainty: +-5 mm
+  lens_h:
+    value: 38.0
+    unit: mm
+    source: 'est.: lens opening height'
+    uncertainty: +-4 mm
+  bridge:
+    value: 14.0
+    unit: mm
+    source: 'est.: nose bridge gap'
+    uncertainty: +-3 mm
+  plate_t:
+    value: 3.5
+    unit: mm
+    source: 'est.: front plate thickness'
+    uncertainty: +-1 mm
+  brow_h:
+    value: 7.0
+    unit: mm
+    source: 'est.: height of the thick brow bar that carries the lattice'
+    uncertainty: +-2 mm
+  brow_t:
+    value: 6.0
+    unit: mm
+    source: 'est.: brow bar thickness (front to back)'
+    uncertainty: +-1.5 mm
+  temple_len:
+    value: 125.0
+    unit: mm
+    source: 'est.: temple length (straight arm printed in one piece)'
+    uncertainty: +-10 mm
+  temple_h:
+    value: 8.0
+    unit: mm
+    source: 'est.: temple height'
+    uncertainty: +-1.5 mm
+  temple_t:
+    value: 3.6
+    unit: mm
+    source: 'est.: temple thickness'
+    uncertainty: +-0.6 mm
+  pore:
+    value: 2.0
+    unit: mm
+    source: 'est.: lattice pore width (real unit cell not published)'
+    uncertainty: +-0.7 mm
+  pitch:
+    value: 4.2
+    unit: mm
+    source: 'est.: lattice pitch'
+    uncertainty: +-1 mm
+plausible_features:
+- a flat front with a thick brow bar and two rounded-rectangle lens openings
+- a brow-bar lattice of one internal channel crossed by 2.0 mm through channels at 4.2 mm pitch
+- straight 125 mm temples with a window row and an internal channel
+- all sizes
+pins_down:
+- LPBF titanium, lattice used to cut weight while keeping rigidity, a 100-unit run (S1)
+still_guessed:
+- all sizes
+- the lattice unit cell
+- the hinge or joint
+- the lens shape
+model:
+  bbox_mm:
+  - 136.0
+  - 50.0
+  - 126.75
+  volume_mm3: 16403.1
+  valid_solid: true
+  mass_g_in_original_material: null
+  mass_g_in_AlSi10Mg: 43.8
+  stl_triangles: 3508
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.22
+      up_axis: y
+      turn_deg: 0.0
+      footprint_mm:
+      - 136.0
+      - 126.75
+      height_mm: 50.0
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.1933
+      up_axis: y
+      footprint_dia_mm: 185.18
+      height_mm: 50.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.1183
+      up_axis: z
+      footprint_dia_mm: 141.45
+      height_mm: 126.75
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: T3 (112 x 51 mm, 11 mm tall)
+  best_scale: 0.22
+  fine_features:
+  - 'smallest channel/hole 0.44 mm at 0.22 scale: near FT-1''s resolution (< 0.8 mm, est.)'
+  verdict: does not fit full size; best is 0.22x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section)
+files:
+  step: rudy-project-sisma-titanium-lattice-eyewear.step
+  stl: rudy-project-sisma-titanium-lattice-eyewear.stl
+  render: render.png
+section_suggestion: a 40 mm length of the brow bar, at full size

@@ -1,0 +1,181 @@
+slug: smile-graf-remanium-star-cocr-active-lingual-arch
+part: Laser-melted Remanium Star CoCr active lingual arch with two 8 mm distalization screws (Graf 2017)
+catalog_id: smile-graf-remanium-star-cocr-active-lingual-arch
+generated_utc: '2026-12-18T02:59:26Z'
+fidelity:
+  grade: D
+  reason: 'S1 states the layout (bands on teeth 36 and 46, a lingual connector, two laser-welded Slim-Line 8 mm
+    screws at 0.2 mm per turn) and the alloy and process, and shows the design in fig. 20, but gives no sizes and
+    no scale. Wire and band sizes are the same group''s 2018 values (S2); the arch, band height, connector height
+    and the screw body are estimated: D.'
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: LPBF (laser melting)
+material: CoCr
+sources:
+  S1:
+    title: Direct printed metal devices - the next level of computer-aided design and computer-aided manufacturing
+      applications in the orthodontic care (APOS Trends Orthod 7(6):253-259)
+    org: Graf S
+    date: '2017'
+    url: https://doi.org/10.4103/apos.apos_115_17
+    license: CC BY-NC-SA 3.0 (cited only; no figure reproduced)
+    used_for: 'Clinical application, lingual arch, figs. 17-25: bands designed (fully or partially) around the molars
+      and a connector along the lingual surfaces joining teeth 36 and 46, its height up to the orthodontist; for
+      the active arch, expansion screws added and activated once every two weeks (Forestadent, Slim-Line 8 mm, 0.2
+      mm/turn), fig. 20 ''design of the active lingual arch with distalisation screws''; active elements added by
+      laser welding; Remanium Star CL CoCr on a Concept Laser machine, polished'
+  S2:
+    title: CAD-CAM design and 3-dimensional printing of mini-implant retained orthodontic appliances (Am J Orthod
+      Dentofacial Orthop 154(6):877-882)
+    org: Graf S, Vasudavan S, Wilmes B
+    date: '2018'
+    url: https://doi.org/10.1016/j.ajodo.2018.07.013
+    license: copyrighted, cited only
+    used_for: 'same group and process: 1.2 mm connecting wires, 0.7 mm molar ring, 0.05 mm bonding space; used as
+      the analog for the sizes S1 does not state'
+  S3:
+    title: Wheeler's Dental Anatomy, Physiology and Occlusion, 10th ed. (tooth-measurement tables)
+    org: Nelson SJ
+    date: '2015'
+    url: https://doi.org/10.1016/C2012-0-01325-2
+    license: copyrighted, cited only
+    used_for: 'mean mandibular crown sizes (MAND_TEETH in _lib/dental.py): first molar 11.0 x 10.5 mm, 7.5 mm tall'
+dimensions:
+  wire_dia:
+    value: 1.2
+    unit: mm
+    source: 'S2 Methods (stated for the same group''s printed appliance): connecting wires 1.2 mm'
+    uncertainty: +-0.3 mm
+  band_t:
+    value: 0.7
+    unit: mm
+    source: 'S2 Methods (stated for the same group''s printed appliance): ring 0.7 mm thick'
+    uncertainty: +-0.2 mm
+  bond_gap:
+    value: 0.05
+    unit: mm
+    source: 'S2 (stated for the same group''s appliance): 0.05 mm bonding space'
+    uncertainty: +-0.02 mm
+  band_h:
+    value: 4.0
+    unit: mm
+    source: 'est.: band height, occlusal to gingival'
+    uncertainty: +-1.0 mm
+  band_z0:
+    value: 1.5
+    unit: mm
+    source: 'est.: band''s occlusal edge 1.5 mm from the occlusal plane'
+    uncertainty: +-0.7 mm
+  screw_range:
+    value: 8.0
+    unit: mm
+    source: 'S1 (stated): Forestadent Slim-Line screw, 8 mm'
+    uncertainty: exact
+  screw_pitch:
+    value: 0.2
+    unit: mm
+    source: 'S1 (stated): 0.2 mm per turn, activated every two weeks'
+    uncertainty: exact
+  screw_l:
+    value: 9.0
+    unit: mm
+    source: 'est.: closed screw body length along the arch (a bought part, drawn as a block)'
+    uncertainty: +-25 %
+  screw_w:
+    value: 3.4
+    unit: mm
+    source: 'est.: screw body width (lingual-labial)'
+    uncertainty: +-25 %
+  screw_h:
+    value: 3.0
+    unit: mm
+    source: 'est.: screw body height'
+    uncertainty: +-25 %
+  wire_z:
+    value: 5.5
+    unit: mm
+    source: 'est.: connector height about 5.5 mm from the occlusal plane, in the cervical third and resting on the
+      incisors'' cingula (S1: height up to the orthodontist)'
+    uncertainty: +-1.5 mm
+  wire_off:
+    value: 0.4
+    unit: mm
+    source: 'est.: connector stands 0.4 mm off the lingual surfaces'
+    uncertainty: +-0.3 mm
+  arch_w:
+    value: 56.0
+    unit: mm
+    source: 'est.: mean mandibular arch (S3 sizes), as in the lingual-bar RPD reconstruction'
+    uncertainty: +-4 mm
+  arch_d:
+    value: 38.0
+    unit: mm
+    source: 'est.: mean mandibular arch depth'
+    uncertainty: +-4 mm
+  arch_p:
+    value: 2.6
+    unit: '-'
+    source: 'est.: arch-form exponent'
+    uncertainty: +-0.3
+plausible_features:
+- the screw bodies as plain 9 x 3.4 x 3 mm blocks lingual to the second premolars (bought parts, laser-welded in)
+- the short arm from each screw to its molar band
+- the connector's course along the lingual surfaces at 5.5 mm
+- the mean mandibular arch
+- full bands (S1 allows full or partial)
+pins_down:
+- 'a printed lower lingual arch: bands on both first molars, a connector along the lingual surfaces and an 8 mm,
+  0.2 mm-per-turn screw on each side to push the molars back (S1)'
+- Remanium Star CL CoCr, laser melted, screws laser-welded in (S1)
+still_guessed:
+- the patient's arch (a child in the mixed dentition in S1's figs. 22-25) and crown sizes
+- the wire and band sections
+- where along the arch the screws sit
+model:
+  bbox_mm:
+  - 59.591
+  - 27.708
+  - 5.5
+  volume_mm3: 432.8
+  valid_solid: true
+  mass_g_in_original_material: 3.6
+  mass_g_in_AlSi10Mg: 1.2
+  stl_triangles: 16604
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 1.6962
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 59.59
+      - 27.71
+      height_mm: 5.5
+      fits_full_size: true
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.6008
+      up_axis: z
+      footprint_dia_mm: 59.59
+      height_mm: 5.5
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.349
+      up_axis: z
+      footprint_dia_mm: 59.59
+      height_mm: 5.5
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on:
+  - T3 (112 x 51 mm, 11 mm tall)
+  best_bed: T3 (112 x 51 mm, 11 mm tall)
+  best_scale: 1.0
+  fine_features:
+  - none flagged
+  verdict: fits full size on T3 (112 x 51 mm, 11 mm tall)
+files:
+  step: smile-graf-remanium-star-cocr-active-lingual-arch.step
+  stl: smile-graf-remanium-star-cocr-active-lingual-arch.stl
+  render: render.png
+section_suggestion: one side (band, screw and arm, and the connector to the canine) at full size, about 25 x 20
+  x 8 mm, on T3

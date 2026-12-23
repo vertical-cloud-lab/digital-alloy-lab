@@ -1,0 +1,142 @@
+slug: chosun-slm-cocr-band-and-loop-space-maintainer
+part: SLM CoCr band-and-loop space maintainer on a maxillary first permanent molar (Song et al. 2026)
+catalog_id: chosun-slm-cocr-band-and-loop-space-maintainer
+generated_utc: '2026-12-18T03:20:12Z'
+fidelity:
+  grade: B
+  reason: 'the band thickness (0.5 mm), cement space (0.06 mm), loop length (7 mm) and loop thickness (1.0 mm) are
+    stated in S1''s Methods, as is the abutment (maxillary first permanent molar). Estimated: the molar''s size
+    (mean crown, S2), the band height, the loop width and its cross-section shape. Single-molar model on a standard
+    crown, not the typodont scan.'
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: SLM (LPBF)
+material: CoCr
+sources:
+  S1:
+    title: Comparison of Mechanical Performance Between Conventional Stainless Steel and 3D-Printed Cobalt-Chromium
+      Band and Loop Space Maintainers (J Korean Acad Pediatr Dent 53(2):217-232)
+    org: Song J, Jih M, Park S, Lee N
+    date: '2026'
+    url: https://doi.org/10.5933/jkapd.2026.53.2.217
+    license: CC BY-NC 4.0 (cited only; no figure reproduced)
+    used_for: 'Methods: designed on an intraoral scan of a pediatric typodont with a missing maxillary second primary
+      molar, band on the first permanent molar, band thickness 0.5 mm, loop length 7 mm (fracture test) or 10 mm
+      (bond test), cement space 0.06 mm, loop thickness 1.0 mm (F2) or 1.5 mm (F3); auxiliary wire-like structures
+      on the buccal and lingual band surfaces; SLM Co-Cr (Co 61.5, Cr 28.1, Mo 5.3, W 5.0, Si 1.0 wt%) on a Shining
+      3D EP-M150. Band height and loop width not stated'
+  S2:
+    title: Wheeler's Dental Anatomy, Physiology and Occlusion, 10th ed. (tooth-measurement tables)
+    org: Nelson SJ
+    date: '2015'
+    url: https://doi.org/10.1016/C2012-0-01325-2
+    license: copyrighted, cited only
+    used_for: mean maxillary first molar crown (10.0 x 11.0 mm) used for the band outline
+dimensions:
+  band_t:
+    value: 0.5
+    unit: mm
+    source: 'S1 Methods (stated): band thickness 0.5 mm'
+    uncertainty: +-0.02 mm
+  bond_gap:
+    value: 0.06
+    unit: mm
+    source: 'S1 Methods (stated): cement space 0.06 mm'
+    uncertainty: exact
+  loop_len:
+    value: 7.0
+    unit: mm
+    source: 'S1 Methods (stated): loop length 7 mm (fracture-test design; 10 mm in the bond test)'
+    uncertainty: +-0.5 mm
+    note: taken as the length from the band's mesial surface to the loop's end
+  loop_d:
+    value: 1.0
+    unit: mm
+    source: 'S1 Methods (stated): loop thickness 1.0 mm (F2; the F3 group is 1.5 mm), drawn as a round wire since
+      the cross-section shape is not stated'
+    uncertainty: +-0.05 mm
+  loop_r:
+    value: 1.0
+    unit: mm
+    source: 'est.: corner radius of the loop''s centerline (not stated; drawn rounded so the loop is one smooth
+      wire)'
+    uncertainty: +-0.5 mm
+  loop_w:
+    value: 7.0
+    unit: mm
+    source: 'est.: loop spans most of the adjacent tooth''s buccolingual width (not stated)'
+    uncertainty: +-1.5 mm
+  band_h:
+    value: 4.0
+    unit: mm
+    source: 'est.: usual molar band height (not stated)'
+    uncertainty: +-1.0 mm
+  md:
+    value: 10.0
+    unit: mm
+    source: S2 (mean maxillary first molar mesiodistal width)
+    uncertainty: +-1 mm
+  bl:
+    value: 11.0
+    unit: mm
+    source: S2 (mean maxillary first molar buccolingual width)
+    uncertainty: +-1 mm
+plausible_features:
+- the loop as a rectangular closed U of round 1.0 mm wire 7 mm wide
+- an elliptical band 4 mm tall (the real band follows the scanned crown)
+- wires attached at the band's mesial buccal and lingual corners
+pins_down:
+- a 0.5 mm CoCr band with 0.06 mm cement space and a 1.0 mm loop projecting 7 mm from the band (S1)
+- the 1.5 mm and 10 mm loop variants are the other stated designs (not drawn)
+still_guessed:
+- band height and the buccal/lingual outline
+- loop width and shape
+- how the wires blend into the band (S1 mentions auxiliary wire-like structures on the band surfaces)
+model:
+  bbox_mm:
+  - 17.599
+  - 12.12
+  - 4.0
+  volume_mm3: 85.7
+  valid_solid: true
+  mass_g_in_original_material: 0.7
+  mass_g_in_AlSi10Mg: 0.2
+  stl_triangles: 18938
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 2.75
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 17.6
+      - 12.12
+      height_mm: 4.0
+      fits_full_size: true
+    D40 (39.8 mm, 15 mm tall):
+      scale: 1.9859
+      up_axis: z
+      footprint_dia_mm: 18.03
+      height_mm: 4.0
+      fits_full_size: true
+    D25 (24.8 mm, 15 mm tall):
+      scale: 1.1668
+      up_axis: y
+      footprint_dia_mm: 17.83
+      height_mm: 12.12
+      fits_full_size: true
+  margin_mm: 2.0
+  fits_full_size_on:
+  - T3 (112 x 51 mm, 11 mm tall)
+  - D40 (39.8 mm, 15 mm tall)
+  - D25 (24.8 mm, 15 mm tall)
+  best_bed: T3 (112 x 51 mm, 11 mm tall)
+  best_scale: 1.0
+  fine_features:
+  - none flagged
+  verdict: fits full size on T3 (112 x 51 mm, 11 mm tall), D40 (39.8 mm, 15 mm tall), D25 (24.8 mm, 15 mm tall)
+files:
+  step: chosun-slm-cocr-band-and-loop-space-maintainer.step
+  stl: chosun-slm-cocr-band-and-loop-space-maintainer.stl
+  render: render.png
+section_suggestion: the whole appliance at full size

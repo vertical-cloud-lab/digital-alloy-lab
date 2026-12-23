@@ -1,0 +1,26 @@
+{
+ "slug": "tudelft-bite-steerable-bipolar-grasper-ti6al4v-tip-jaws",
+ "piece": "whole-jaws",
+ "scale": 1.0,
+ "tests": "the jaw pair at full size (12 x 5 x 4.6 mm): 1 mm 90 deg teeth, the cable slot and the axle bore; a batch fits the D25 sleeve",
+ "extent_mm": [
+  12.0,
+  5.0,
+  4.6
+ ],
+ "volume_mm3": 90.9,
+ "watertight": true,
+ "ft1_verdict": "fits full size on T3 (112 x 51 mm, 11 mm tall), D40 (39.8 mm, 15 mm tall), D25 (24.8 mm, 15 mm tall)",
+ "ft1_best_bed": "D40 (39.8 mm, 15 mm tall)",
+ "fits_full_size_on": [
+  "T3 (112 x 51 mm, 11 mm tall)",
+  "D40 (39.8 mm, 15 mm tall)",
+  "D25 (24.8 mm, 15 mm tall)"
+ ],
+ "fine_features": [
+  "none flagged"
+ ],
+ "cut": {
+  "kind": "whole"
+ }
+}

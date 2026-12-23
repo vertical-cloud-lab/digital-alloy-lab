@@ -1,0 +1,26 @@
+{
+ "slug": "chosun-slm-cocr-band-and-loop-space-maintainer",
+ "piece": "whole-appliance",
+ "scale": 1.0,
+ "tests": "the whole band-and-loop at full size: a 0.5 mm molar band with a 0.06 mm cement space and a 1.0 mm loop spanning 7 mm, built band-up",
+ "extent_mm": [
+  17.6,
+  12.1,
+  4.0
+ ],
+ "volume_mm3": 85.7,
+ "watertight": true,
+ "ft1_verdict": "fits full size on T3 (112 x 51 mm, 11 mm tall), D40 (39.8 mm, 15 mm tall), D25 (24.8 mm, 15 mm tall)",
+ "ft1_best_bed": "T3 (112 x 51 mm, 11 mm tall)",
+ "fits_full_size_on": [
+  "T3 (112 x 51 mm, 11 mm tall)",
+  "D40 (39.8 mm, 15 mm tall)",
+  "D25 (24.8 mm, 15 mm tall)"
+ ],
+ "fine_features": [
+  "none flagged"
+ ],
+ "cut": {
+  "kind": "whole"
+ }
+}

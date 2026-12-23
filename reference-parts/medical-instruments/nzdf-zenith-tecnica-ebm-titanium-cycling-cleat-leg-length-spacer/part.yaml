@@ -1,0 +1,140 @@
+slug: nzdf-zenith-tecnica-ebm-titanium-cycling-cleat-leg-length-spacer
+part: EBM titanium cycling cleat leg-length spacer (NZDF engineers / Zenith Tecnica)
+catalog_id: nzdf-zenith-tecnica-ebm-titanium-cycling-cleat-leg-length-spacer
+generated_utc: '2026-12-18T03:32:06Z'
+fidelity:
+  grade: D
+  reason: 'S1 states: a slim EBM titanium spacer on the pedal, against the shoe''s cleat, made to close a leg-length
+    difference of nearly an inch, weighing about 0.1 lb (45 g), with no drawing or dimensions. The 25.4 mm height
+    comes from that difference; the footprint (70 x 50 mm), walls, bolt pattern and windows are estimates for a
+    typical three-bolt road cleat, thinned until the model weighs about what S1 states: D. The alloy grade is not
+    stated (Ti-6Al-4V is an estimate).'
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: EBM
+material: Ti-6Al-4V
+sources:
+  S1:
+    title: 'Small step, big impact: 3D-printed part helps military vet compete'
+    org: GE Reports
+    date: '2020-11-10'
+    url: https://www.ge.com/news/reports/small-step-big-impact-3d-printed-part-helps-military-vet-compete
+    license: copyrighted
+    used_for: part description, process, maker, mass, outcome; photos; the leg-length difference of about an inch
+      sets the 25.4 mm height; the 45 g mass is a check
+dimensions:
+  height:
+    value: 25.4
+    unit: mm
+    source: 'S1 (stated): compensates a leg-length difference of nearly an inch; the height is taken as that difference'
+    uncertainty: +-6 mm
+  len:
+    value: 70.0
+    unit: mm
+    source: 'est.: typical road-cleat footprint length'
+    uncertainty: +-10 mm
+  wid:
+    value: 50.0
+    unit: mm
+    source: 'est.: typical road-cleat footprint width'
+    uncertainty: +-10 mm
+  plate_t:
+    value: 1.5
+    unit: mm
+    source: 'est.: top plate under the cleat, thin so the part comes near the stated 45 g'
+    uncertainty: +-0.5 mm
+  rim_w:
+    value: 5.0
+    unit: mm
+    source: 'est.: width of the bottom rim on the pedal (the bottom is otherwise open)'
+    uncertainty: +-2 mm
+  wall_t:
+    value: 1.2
+    unit: mm
+    source: 'est.: side wall thickness, thin for the same reason'
+    uncertainty: +-0.4 mm
+  bolt_d:
+    value: 5.3
+    unit: mm
+    source: 'est.: M5 clearance for the cleat bolts'
+    uncertainty: +-0.3 mm
+  boss_d:
+    value: 8.0
+    unit: mm
+    source: 'est.: tube around each bolt hole, from the top plate down to the pedal'
+    uncertainty: +-2 mm
+  pitch_x:
+    value: 28.0
+    unit: mm
+    source: 'est.: the three bolt holes form a triangle: two rear holes 28 mm apart across the width; Look-style
+      road pattern, spacing from memory, not a drawing'
+    uncertainty: +-6 mm
+  pitch_y:
+    value: 24.0
+    unit: mm
+    source: 'est.: the front hole sits 24 mm ahead of the rear pair on the centerline'
+    uncertainty: +-6 mm
+  mass:
+    value: 45.0
+    unit: g
+    source: 'S1 (stated): the spacer weighs about one-tenth of a pound (the earlier body-filler one about half a
+      pound); used as a check on the estimated walls'
+    uncertainty: +-10 g
+plausible_features:
+- 'a 70 x 50 x 25.4 mm shell: a 1.5 mm top plate, 1.2 mm side walls and a 5 mm bottom rim, open underneath'
+- a three-hole bolt triangle (an estimate, Look-style) with tubes from the top plate to the pedal
+- rectangular lightening windows in the sides
+pins_down:
+- a slim EBM titanium spacer on the pedal, against the cleat (S1)
+- a height of about one inch from the stated leg-length difference (S1)
+- a mass of about 45 g (S1)
+still_guessed:
+- the footprint, wall and plate thicknesses
+- the real bolt pattern and any pedal-side recess
+- the alloy grade and the lightening topology
+model:
+  bbox_mm:
+  - 70.0
+  - 50.0
+  - 25.4
+  volume_mm3: 11996.3
+  valid_solid: true
+  mass_g_in_original_material: 53.1
+  mass_g_in_AlSi10Mg: 32.0
+  stl_triangles: 2152
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.4331
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 70.0
+      - 50.0
+      height_mm: 25.4
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.4162
+      up_axis: z
+      footprint_dia_mm: 86.02
+      height_mm: 25.4
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.2793
+      up_axis: y
+      footprint_dia_mm: 74.47
+      height_mm: 50.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: T3 (112 x 51 mm, 11 mm tall)
+  best_scale: 0.4331
+  fine_features:
+  - none flagged
+  verdict: does not fit full size; best is 0.433x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section)
+files:
+  step: nzdf-zenith-tecnica-ebm-titanium-cycling-cleat-leg-length-spacer.step
+  stl: nzdf-zenith-tecnica-ebm-titanium-cycling-cleat-leg-length-spacer.stl
+  render: render.png
+section_suggestion: a 1:2 scale copy (35 x 25 x 12.7 mm) on the T3 plate, or a 10 mm-tall slice of the body at full
+  size

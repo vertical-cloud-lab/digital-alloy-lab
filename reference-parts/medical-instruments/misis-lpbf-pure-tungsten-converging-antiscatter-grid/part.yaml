@@ -1,0 +1,114 @@
+slug: misis-lpbf-pure-tungsten-converging-antiscatter-grid
+part: MISIS LPBF pure-tungsten converging anti-scatter grid prototype (6 x 6 cells, 5 mm step, 50 mm high, 0.1 mm
+  walls)
+catalog_id: misis-lpbf-pure-tungsten-converging-antiscatter-grid
+generated_utc: '2026-12-17T22:33:24Z'
+fidelity:
+  grade: B
+  reason: S1 states the height (50 mm), step (5 mm), designed wall (0.1 mm), cell count (6 x 6) and that the walls
+    converge on a point source. The focal distance (2 m) is assumed from the stated 2 m source-detector distance,
+    and the grid has no drawn frame (none is described). The whole grid is drawn.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: LPBF
+material: W
+sources:
+  S1:
+    title: Anti-scatter grid prototype manufactured via laser powder bed fusion of pure tungsten (D. Strekalina),
+      arXiv:2509.03255
+    org: NUST MISIS
+    date: '2025-09-03'
+    url: https://arxiv.org/abs/2509.03255
+    license: CC BY 4.0
+    used_for: 'sec. 2: height 50 mm, step 5 mm, designed wall 100 um, 6 x 6 cells; Addsol D50, 350 W, 1200 mm/s,
+      20 um layers, single track per layer, cut from the steel plate by EDM, 50 mm base plate; sec. 3: effective
+      wall below 200 um; walls aligned with rays from a point source (fig. 1); source at 2 m'
+  S2:
+    title: 21 CFR 892.1910 Radiographic grid
+    org: eCFR / US FDA
+    date: '2025'
+    url: https://www.ecfr.gov/current/title-21/section-892.1910
+    license: US-gov public domain
+    used_for: classification
+dimensions:
+  height:
+    value: 50.0
+    unit: mm
+    source: S1 sec. 2 (stated)
+    uncertainty: stated
+  pitch:
+    value: 5.0
+    unit: mm
+    source: 'S1 sec. 2 (stated): step of the periodic structure 5 mm'
+    uncertainty: stated
+  septum:
+    value: 0.1
+    unit: mm
+    source: 'S1 sec. 2 (stated): designed wall 100 um (effective below 200 um from shadow width)'
+    uncertainty: +0.1 mm (S1 sec. 3)
+  ncells:
+    value: 6
+    unit: cells
+    source: 'S1 sec. 2 (stated): 6 x 6 cells'
+    uncertainty: exact
+  focal:
+    value: 2000.0
+    unit: mm
+    source: 'est.: S1 puts the source 2 m from the detector; the grid''s design focus is assumed equal'
+    uncertainty: +-10 %
+plausible_features:
+- focal distance equal to the 2 m source distance
+- focusing in both directions (S1 fig. 1 sketch is read as a point-source converging grid)
+- no frame, rim or base (the part was cut off its plate by EDM)
+pins_down:
+- 6 x 6 cells, 5 mm step, 50 mm height, 0.1 mm designed wall, pure tungsten, LPBF on a 50 mm base plate (S1)
+still_guessed:
+- focal distance
+- any frame or base
+- the grid's true outer margin
+model:
+  bbox_mm:
+  - 30.1
+  - 30.1
+  - 50.0
+  volume_mm3: 2082.5
+  valid_solid: true
+  mass_g_in_original_material: 40.2
+  mass_g_in_AlSi10Mg: 5.6
+  stl_triangles: 1036
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.3654
+      up_axis: x
+      turn_deg: 0.0
+      footprint_mm:
+      - 30.1
+      - 50.0
+      height_mm: 30.1
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.4983
+      up_axis: x
+      footprint_dia_mm: 58.36
+      height_mm: 30.1
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.3564
+      up_axis: x
+      footprint_dia_mm: 58.36
+      height_mm: 30.1
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.4983
+  fine_features:
+  - 'smallest wall 0.1 mm full size: BELOW FT-1''s resolution (< 0.2 mm, est.)'
+  - 'smallest wall 0.0498 mm at 0.498 scale: BELOW FT-1''s resolution (< 0.2 mm, est.)'
+  verdict: does not fit full size; best is 0.498x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: misis-lpbf-pure-tungsten-converging-antiscatter-grid.step
+  stl: misis-lpbf-pure-tungsten-converging-antiscatter-grid.stl
+  render: render.png
+section_suggestion: the lower 10 mm of the whole grid (30 x 30 mm) on the T3 or D40 plate

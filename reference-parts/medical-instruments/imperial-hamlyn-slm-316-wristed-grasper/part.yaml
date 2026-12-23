@@ -1,0 +1,148 @@
+slug: imperial-hamlyn-slm-316-wristed-grasper
+part: SLM 316 tip of a 3 mm wristed robotic grasper (Imperial College Hamlyn Centre), straight pose
+catalog_id: imperial-hamlyn-slm-316-wristed-grasper
+generated_utc: '2026-12-17T22:47:18Z'
+fidelity:
+  grade: D
+  reason: 'Stated in S1 (via the catalog row): the 3 mm shaft OD, 0.35 mm tendons and the joint offsets. The link
+    and jaw lengths, tongue and clevis details, jaw teeth and channel diameters are estimates, because the figures
+    were not available to scale; most of the geometry is therefore estimated.'
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: SLM (LPBF)
+material: 316L
+sources:
+  S1:
+    title: Design of a Smart 3D-printed Wristed Robotic Surgical Instrument with Embedded Force Sensing and Modularity
+    org: Imperial College London (Hamlyn Centre), IEEE/RSJ IROS 2016
+    date: '2016'
+    url: https://doi.org/10.1109/IROS.2016.7759542
+    license: copyrighted (accepted manuscript on Imperial Spiral), cited only
+    used_for: 'sec. III-IV and figs. 7-8 as extracted in the catalog row: shaft OD 3 mm / ID 2.5 mm, tendons 0.35
+      mm, wrist tendons about 0.5 mm from the joint axis, jaw tendon about 8 mm from the jaw pivot, actuation cantilever
+      about 0.8 mm; grasper links, tendon separator and couplings SLM stainless steel 316; ABS base by FDM'
+dimensions:
+  od:
+    value: 3.0
+    unit: mm
+    source: 'S1 sec. III (stated): shaft OD 3 mm; the SLM tip links are sized to the shaft'
+    uncertainty: stated
+  tendon_d:
+    value: 0.35
+    unit: mm
+    source: 'S1 sec. III (stated): 0.35 mm 7x7 stainless strand'
+    uncertainty: stated
+  channel_d:
+    value: 0.6
+    unit: mm
+    source: 'est.: tendon channel = 0.35 mm strand plus 0.25 mm clearance for powder removal'
+    uncertainty: +-0.1 mm
+  channel_r:
+    value: 1.0
+    unit: mm
+    source: 'est.: channel circle radius from the axis (1.5 mm wall minus 0.5 mm)'
+    uncertainty: +-0.2 mm
+  wrist_axis_off:
+    value: 0.5
+    unit: mm
+    source: 'S1 sec. IV (stated): wrist tendons about 0.5 mm from the joint rotation axis'
+    uncertainty: +-0.1 mm
+  base_len:
+    value: 6.0
+    unit: mm
+    source: 'est.: scaled from S1 fig. 8 against the 3 mm shaft'
+    uncertainty: +-1.5 mm
+  link_len:
+    value: 5.0
+    unit: mm
+    source: 'est.: scaled from S1 fig. 8 against the 3 mm shaft'
+    uncertainty: +-1.5 mm
+  jawlink_len:
+    value: 5.0
+    unit: mm
+    source: 'est.: body of the fixed grasper link'
+    uncertainty: +-1.5 mm
+  jaw_len:
+    value: 8.0
+    unit: mm
+    source: 'est.: jaw beyond the pivot; S1 puts the jaw tendon about 8 mm from the pivot'
+    uncertainty: +-2 mm
+  pin_d:
+    value: 0.8
+    unit: mm
+    source: 'est.: pivot pin'
+    uncertainty: +-0.2 mm
+  clevis_slot:
+    value: 1.2
+    unit: mm
+    source: 'est.: slot for the next link''s 0.9 mm tongue plus clearance'
+    uncertainty: +-0.2 mm
+  tongue_t:
+    value: 0.9
+    unit: mm
+    source: 'est.: tongue thickness'
+    uncertainty: +-0.2 mm
+  gap:
+    value: 0.15
+    unit: mm
+    source: 'est.: print-in-place clearance, as the Delft non-assembly grasper (0.15 mm)'
+    uncertainty: +-0.05 mm
+plausible_features:
+- link lengths
+- clevis-and-tongue joints at 90 deg to each other (S1's joints are tendon-driven rolling or pin joints)
+- 0.6 mm tendon channels in four places
+- fixed and moving jaws as 2.4 x 1.4 mm bars with 1 mm teeth
+- 316L for the 316 SLM stainless steel
+pins_down:
+- 3 mm outer diameter links on a 3 mm / 2.5 mm shaft, 0.35 mm tendons (S1)
+- SLM 316 stainless links (S1)
+still_guessed:
+- every length, the actual joint form (S1 gives radii 10.3 and 8 mm for the rolling surfaces)
+- jaw profile
+model:
+  bbox_mm:
+  - 3.0
+  - 3.05
+  - 24.3
+  volume_mm3: 137.1
+  valid_solid: true
+  mass_g_in_original_material: 1.1
+  mass_g_in_AlSi10Mg: 0.4
+  stl_triangles: 16484
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 3.6667
+      up_axis: x
+      turn_deg: 66.0
+      footprint_mm:
+      - 23.38
+      - 12.67
+      height_mm: 3.0
+      fits_full_size: true
+    D40 (39.8 mm, 15 mm tall):
+      scale: 1.4641
+      up_axis: y
+      footprint_dia_mm: 24.45
+      height_mm: 3.05
+      fits_full_size: true
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.8507
+      up_axis: y
+      footprint_dia_mm: 24.45
+      height_mm: 3.05
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on:
+  - T3 (112 x 51 mm, 11 mm tall)
+  - D40 (39.8 mm, 15 mm tall)
+  best_bed: T3 (112 x 51 mm, 11 mm tall)
+  best_scale: 1.0
+  fine_features:
+  - 'smallest channel/hole 0.6 mm full size: near FT-1''s resolution (< 0.8 mm, est.)'
+  verdict: fits full size on T3 (112 x 51 mm, 11 mm tall), D40 (39.8 mm, 15 mm tall)
+files:
+  step: imperial-hamlyn-slm-316-wristed-grasper.step
+  stl: imperial-hamlyn-slm-316-wristed-grasper.stl
+  render: render.png
+section_suggestion: the whole tip (about 24 mm long, 3 mm across) at full size on the D40 plate or T3
