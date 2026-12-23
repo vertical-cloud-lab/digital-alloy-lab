@@ -310,6 +310,9 @@ SOURCES = {
     "WEC-AMBN": ("Westinghouse, Additively Manufactured Bottom Nozzle (AMBN) flysheet v4 (2025): Alloy 718, debris resistance 65 % to 96 %, particles 13 times smaller at the same pressure drop, 8 LUAs at two US utilities, PIE fall 2025, 10 CFR 50.59, region-reload readiness 2028", "https://westinghousenuclear.com/media/va3jxssb/ambn-flysheet_v4.pdf"),
     "VTT-2020": ("VTT-R-00184-20, literature review of impurities in nuclear fuel and structural materials (VTT, 2020): cobalt 4,694-10,000 ppm in the Inconel 718 its sources describe", "https://sarjaweb.vtt.fi/julkaisut/muut/2020/VTT-R-00184-20.pdf"),
     "EPRI-NP-2681": ("EPRI NP-2681, Evaluation of cobalt sources in Westinghouse-designed three- and four-loop plants (1982), Table B-5: fuel-assembly Inconel 718 spring sets and top and bottom grids specified at 0.10 wt % cobalt (actual 0.04 %); the 304 stainless top and bottom nozzles at 0.12 % (actual 0.09 %)", "https://www.osti.gov/biblio/6736593"),
+    "NRC-LTA-2019": ("NRC, interpretation of Standard Technical Specification 4.2.1 on lead test assemblies (Federal Register 2019-14132, 3 Jul 2019): a limited number of lead test assemblies that have not completed representative testing may be irradiated in nonlimiting core regions", "https://www.govinfo.gov/content/pkg/FR-2019-07-03/html/2019-14132.htm"),
+    "KAERI-1992": ("KAERI/TR-248/92, Debris filtering effectiveness and pressure drop tests of debris resistance-bottom end piece (Korea Atomic Energy Research Institute, 1992): a public example of the two loop tests a debris-filtering bottom nozzle gets", "https://www.osti.gov/etdeweb/biblio/10112997"),
+    "NIST-CENSORING": ("NIST/SEMATECH e-Handbook of Statistical Methods, 8.1.3.1, Censoring: units still running at the end of a time-censored test are right-censored", "https://www.itl.nist.gov/div898/handbook/apr/section1/apr131.htm"),
     "IAEA-NF-T-2.5": ("IAEA Nuclear Energy Series NF-T-2.5, Review of Fuel Failures in Water Cooled Reactors (2006-2015) (2019): debris fretting shares of PWR and BWR failures", "https://www-pub.iaea.org/MTCD/Publications/PDF/PUB1864_web.pdf"),
     "ORNL-TM-2025-4179": ("ORNL/TM-2025/4179, Additively Manufactured Pressure Limiting Irradiation Capsule for the High Flux Isotope Reactor (Sep 2025): burst tests at 20 C with water and a manual 10,000 psi pump; 48 full-length capsules; burst 5,270 +- 120 psi monolithic and 4,764 +- 36 psi welded; capsule yield about 6,250-6,500 psi; XCT on a ZEISS METROTOM 800; EB-welded caps; revised Experiment Authorization Bases Document under NQA-1; 20 capsule sets printed in 17 h", "https://www.osti.gov/biblio/3002136"),
     "ORNL-TM-2025-3953": ("ORNL/TM-2025/3953, Qualification of an Additively Manufactured Irradiation Capsule for the High Flux Isotope Reactor (Jul 2025)", "https://www.osti.gov/biblio/2588255"),
@@ -398,7 +401,7 @@ UOU_AM = "U of U Aconity MIDI (open-parameter LPBF, collaborator)"
 FT1 = "BYU FT-1 desktop LPBF (AlSi10Mg first, 316L second; 11-15 mm build height)"
 CREEP_LABS = "creep and stress-rupture lab (for example Westmoreland Mechanical Testing & Research, Element or Metcut Research; ORNL and NETL as research partners)"
 MED_LAB = "medical device test lab (for example Nelson Labs, Salt Lake City; NAMSA; WuXi AppTec; Eurofins)"
-SPINE_LAB = "ISO/IEC 17025 spine and orthopedic test lab (for example Empirical Testing Corp., Colorado Springs; Element; EndoLab)"
+SPINE_LAB = "ISO/IEC 17025 spine and orthopedic test lab (for example Empirical Technologies, Colorado Springs; Element; Applied Technical Services)"
 CM = "contract manufacturer with an ISO 13485 quality system (production LPBF line)"
 
 # =============================================================================================
@@ -678,7 +681,7 @@ add(P, "E2-M04", "material", "test", "G3", "", "Creep rupture, short term (to ab
     source="ASTM-METHODS; UTAH-CREEP; PSM-ABD900")
 add(P, "E2-M05", "material", "test", "G3", "", "Creep rupture, intermediate (3,000-10,000 h): provisional Larson-Miller curve with running tests treated as right-censored",
     "ASTM E139; Larson-Miller parameter fit with censored data", 12, "specimen", route="provisional design curve", rate="R-CREEP-MID",
-    days=(150, 450), where="outside", lab=CREEP_LABS, deps="E2-P04", source="ASTM-METHODS; PSM-ABD900; EPRI-ABD900-2024; ANL-AMMT-028",
+    days=(150, 450), where="outside", lab=CREEP_LABS, deps="E2-P04", source="ASTM-METHODS; PSM-ABD900; EPRI-ABD900-2024; ANL-AMMT-028; NIST-CENSORING",
     notes="Release can rest on this provisional curve while the long tests (E2-M06) run; README, 'E2's rupture tests while they run'.")
 add(P, "E2-M06", "material", "test", "G5", "", "Creep rupture, long term (10,000-30,000 h): 3 lots x 3 stresses, running past release; each failure or runout updates the design curve",
     "ASTM E139", 9, "specimen", route="confirmation of the design curve", rate="R-CREEP-LONG", days=(420, 1250), where="outside",
@@ -867,7 +870,7 @@ add(P, "I3-T01", "part", "build", "G4", "", "Build worst-case plates of the enve
     "FDA AM guidance (worst case of the envelope)", 1, "build", route="510(k) test devices", rate="R-BUILD", fixed=(2000, 8000),
     days=(15, 40), where="outside", lab=CM, deps="I3-P02; I3-P04; I3-M02", source="FDA-AM; FDA-K163579",
     method="the fixed part is finishing and cleaning of 24 test plates")
-add(P, "I3-T02", "part", "inspection", "G4", 1, "Optical 3D scan of the test plates against their CAD", "FDA AM guidance (dimensional verification)",
+add(P, "I3-T02", "part", "inspection", "G4", 1, "Optical 3D scan of the test plates against their CAD", "FDA AM guidance (dimensional measurements of worst-case devices)",
     16, "part", route="test devices", rate="R-METROLOGY", days=(3, 10), where="BYU", lab="BYU Keyence VHX-7000 or an optical scanner",
     deps="I3-T01", source="FDA-AM; BYU-EQUIP")
 add(P, "I3-T03", "part", "test", "G4", 2, "Static four-point bending of the worst-case plate against the predicate (ASTM F382): bending stiffness and strength",
@@ -965,10 +968,10 @@ add(P, "N1-T04", "part", "test", "G4", 3, "Mechanical tests of the nozzle: axial
 add(P, "N1-T05", "part", "test", "G4", 4, "Pressure drop (loss coefficient) of the nozzle in a hydraulic flow loop at PWR Reynolds numbers",
     "fuel vendor hydraulic test procedure", 1, "campaign", route="fuel vendor qualification", rate="R-FLOWLOOP", days=(60, 180),
     where="outside", lab="the fuel vendor's hydraulic loop, or a university or national-lab loop (README, 'A flow loop for N1')",
-    deps="N1-T04", source="WEC-AMBN", notes="The AMBN traps particles up to 13 times smaller at the same pressure drop as the standard nozzle.")
+    deps="N1-T04", source="WEC-AMBN; KAERI-1992", notes="The AMBN traps particles up to 13 times smaller at the same pressure drop as the standard nozzle.")
 add(P, "N1-T06", "part", "test", "G4", 5, "Debris capture efficiency with standard debris sets", "fuel vendor debris test procedure", 1, "campaign",
     route="fuel vendor qualification", rate="R-DEBRIS", days=(30, 90), where="outside", lab="the fuel vendor's debris loop or a hydraulics lab",
-    deps="N1-T05", source="WEC-AMBN; NUC-AMBN", notes="Westinghouse's small-debris tests: debris resistance from 65 % to 96 %.")
+    deps="N1-T05", source="WEC-AMBN; NUC-AMBN; KAERI-1992", notes="Westinghouse's small-debris tests: debris resistance from 65 % to 96 %.")
 add(P, "N1-T07", "part", "test", "G4", 6, "Full-assembly flow endurance: flow-induced vibration and fretting wear of the rods at the nozzle",
     "fuel vendor test procedure", 1, "campaign", route="fuel vendor qualification", rate="R-FIV", days=(60, 180), where="outside",
     lab="the fuel vendor's full-scale loop", deps="N1-T06", source="IAEA-NF-T-2.5",
@@ -980,10 +983,10 @@ add(P, "N1-T08", "part", "test", "G4", 7, "GSI-191 in-vessel test: fibrous and p
 add(P, "N1-T09", "part", "review", "G5", "", "10 CFR 50.59 evaluation and lead-use package (fuel vendor and utility), coordinated with the NRC",
     "10 CFR 50.59; plant Technical Specifications (lead assemblies); NRC AMT guidance", 1, "package", route="10 CFR 50.59 with lead use assemblies",
     rate="R-REVIEW", days=(60, 180), where="outside", lab="fuel vendor licensing and the utility", deps="N1-T07; N1-T08; N1-M03; N1-M05; N1-M06; N1-M07; N1-M08; N1-M09",
-    source="10CFR50.59; NRC-AMT; NUC-QUAL; WEC-AMBN")
+    source="10CFR50.59; NRC-AMT; NRC-LTA-2019; NUC-QUAL; WEC-AMBN")
 add(P, "N1-T10", "part", "build", "G5", 8, "Fabricate and insert lead use assemblies (the AMBN: 8 at two US utilities from spring 2024)",
     "fuel vendor fabrication and QA (10 CFR 50 Appendix B)", 8, "nozzle", route="lead use assemblies", rate="R-LUAFAB", days=(90, 365),
-    where="outside", lab="the fuel vendor and the utility, at a refueling outage", deps="N1-T09", source="WEC-AMBN; NUC-QUAL",
+    where="outside", lab="the fuel vendor and the utility, at a refueling outage", deps="N1-T09", source="WEC-AMBN; NUC-QUAL; NRC-LTA-2019",
     notes="Days: waiting for the plant's next refueling outage (estimate).")
 add(P, "N1-T11", "part", "inspection", "G5", 9, "Lead use: operation with poolside inspection at refueling outages (AMBN: four examined in fall 2025 and reinserted)",
     "fuel vendor LUA inspection plan", 2, "campaign", route="lead use assemblies", rate="R-POOLSIDE", days=(540, 1460), where="outside",
