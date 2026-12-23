@@ -170,7 +170,7 @@ total. Rows marked "no (subset)" count makers, funders or a regional subset of b
 - **Material:** cast IN738LC, IN939, Rene 80, MAR-M247, FSX-414 (Co); printable: IN939, ABD-900AM, NP110 (modified CM247LC class)
 - **Lead time:** printed 8-16 wk, conventional 40-90 wk.
 - **Qualification (difficulty 5 of 5):** OEM hot-section material specification with multi-year creep-rupture, LCF and TMF data, coating and cooling-flow qualification, rig tests, then field validation across a hot-gas-path interval (24,000-32,000 h, about 3-4 years). Cost $460K-$2.43M, 21.2-63.7 months (thread 3).
-- **What a new alloy or process is worth:** $28.8M a year. est.: a crack-free printable alloy near 50 % gamma prime lets printed in-wall-cooled vanes go to row 1: 40 engines a year (about 6 % of the 700 replacement sets) each gain about 3 MW (Siemens' printed vane 1 saved more than 20 % of its cooling air; PSM's printed-vane upgrade added about 10 MW of gas-turbine output) for 6,000 h at $40/MWh = $28.8M for each year's adopters
+- **What a new alloy or process is worth:** $28.8M a year. est.: a crack-free printable alloy near 50 % gamma prime lets printed in-wall-cooled vanes go to row 1: 40 engines a year (about 6 % of the 700 replacement sets) each gain about 3 MW (Siemens' printed vane 1 saved more than 20 % of its cooling air; PSM's printed-vane upgrade added about 10 MW of gas-turbine output) for 6,000 h at $40/MWh (EIA's demand-weighted forecast for its 11 wholesale hubs in 2025, eia_wholesale_2025) = $28.8M for each year's adopters
 - **What 40 % faster qualification is worth:** $41M. est.: 40% of the qualification time (40% x 42.44 months, thread 3's mid, 1,292 days) = 16.98 months sooner x $2,400,000/month (benefit / 12) + 20% of the qualification cost (20% x $1,446,350, thread 3's mid) = $41,035,656; time and cost from thread 3 qualification/cross-field/summary.csv @6c8c28e (issue 638); cuts from peralta2016
 - **Evidence:** fleet and orders from OEM statements; sets per year, segments per set, prices and lead times are estimates.
 
@@ -437,10 +437,10 @@ because the high estimates are further from mid than the low ones.*
 
 ## Sources
 
-**Link check (2026-12-23, 03:00 UTC, plus each link added through 03:30):** 111 links from this README and `sources.csv`. 80
-answered 200 to a script. 31 refused a script: DOI publishers, NRC, EIA, FDA, ORNL, Power Engineering, trade sites, and
-GitHub's rate limit. Of those 31, the FDA, NRC and Nuclear Engineering International pages used here were opened with a
-browser-like fetch and are correct, and the rate-limited GitHub files were confirmed through the API. The rest are pages
+**Link check (2026-12-23, 03:00 UTC, plus each link added through 03:30):** 112 links from this README and `sources.csv`. 80
+answered 200 to a script. 32 refused a script: DOI publishers, NRC, EIA, FDA, ORNL, Power Engineering, trade sites, and
+GitHub's rate limit. Of those 32, the FDA, NRC and Nuclear Engineering International pages and EIA's wholesale-price page
+used here were opened with a browser-like fetch and are correct, and the rate-limited GitHub files were confirmed through the API. The rest are pages
 that block scripted clients.
 
 <!-- sources:start -->
@@ -473,6 +473,7 @@ that block scripted clients.
 - `eia_h2_2024`: [U.S. electric power sector explores hydrogen cofiring at natural gas-fired plants (Today in Energy)](https://www.eia.gov/todayinenergy/detail.php?id=63084). US Energy Information Administration, 2024-09-12. *Used for:* the ten US plants with hydrogen cofiring plans, construction or tests, with blend fractions
 - `eia_snf_tab2`: [Spent nuclear fuel, Table 2: Nuclear power plant data as of December 31, 2017](https://www.eia.gov/nuclear/spent_fuel/ussnftab2.php). US EIA, 2018. *Used for:* core size (assemblies) per reactor: data/eia_reactors_2017.csv; 63 PWRs with 11,534 and 31 BWRs with 21,516 core assemblies at end-2017
 - `eia_snf_tab3`: [Spent nuclear fuel, Table 3: Annual commercial spent fuel discharges and burnup](https://www.eia.gov/nuclear/spent_fuel/ussnftab3.php). US EIA, 2018. *Used for:* 7,561 assemblies discharged a year in 2010-2017 (3,256 PWR, 4,305 BWR; via fission_anchors)
+- `eia_wholesale_2025`: [Forecast wholesale power prices and retail electricity prices rise modestly in 2025](https://www.eia.gov/todayinenergy/detail.php?id=64384). US Energy Information Administration (Today in Energy), 2025-01-27. *Used for:* 'the 11 wholesale prices we track in STEO will average $40 per megawatthour (MWh) in 2025' (demand-weighted): the price of E2's extra output
 - `energy_anchors`: [Three candidate anchor parts (energy), ANCHORS.md](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/74b8cb1/reference-parts/energy/ANCHORS.md). DAL issue 578, PR 618, 2026-12-18. *Used for:* E1 and E2: SGT-800 burner counts, customer types, per-segment vane prices (est.), printed-vane field hours
 - `epri_mta_nf004`: [Increase fuel reliability, performance, and safety combined with lower fuel costs by using accident tolerant fuel with higher enrichment and burnup (MTA-NF-004)](https://nuclearplantmod.epri.com/MTA-NF-004). EPRI (Nuclear Plant Modernization), 2020-12-15. *Used for:* 'If a fuel failure is prevented, there may be an additional $1-5M in cost avoidance' (N1's $2M a failure)
 - `epri_psm_2025`: [From powder to power: advancing gas turbines with 3D printing (EPRI/ASM conference abstract)](https://asm.confex.com/asm/epri24/webprogram/Paper63134.html). PSM (Hanwha) at EPRI/ASM, 2025-02. *Used for:* PSM's printed GTOP7 row-1 vanes: multiple installations, fleet leader past 25,000 h

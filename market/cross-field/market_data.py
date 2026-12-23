@@ -278,6 +278,11 @@ SOURCES = {
                      date="2025-12", url="https://doi.org/10.3390/ma18245590",
                      used_for="'A full set of Stage 1 rotor blades for the CF6-80C2 powerplant has an OEM price approaching USD 500,000 (as of "
                               "2023)'; a land-based gas-turbine blade 'can cost tens of thousands of dollars' (via edison_e2_r2)"),
+    "eia_wholesale_2025": dict(title="Forecast wholesale power prices and retail electricity prices rise modestly in 2025",
+                               org="US Energy Information Administration (Today in Energy)", date="2025-01-27",
+                               url="https://www.eia.gov/todayinenergy/detail.php?id=64384",
+                               used_for="'the 11 wholesale prices we track in STEO will average $40 per megawatthour (MWh) in 2025' "
+                                        "(demand-weighted): the price of E2's extra output"),
     "edison_qual": dict(title="Edison literature answer: qualification cost, time and value (qual_value)", org="Edison Scientific, PaperQA3 high",
                         date="2026-12-23", url=f"{GH}/{EDISON_SHA}/market/cross-field/edison/qual_value.md",
                         used_for="510(k) clearance 5.5 months on average; test package $50-250K (est.); replacement energy $95-104/MWh"),
@@ -600,7 +605,7 @@ def e2_rows():
                      "qualification, rig tests, then field validation across a hot-gas-path interval (24,000-32,000 h, about 3-4 years)",
           evidence="fleet and orders from OEM statements; sets per year, segments per set, prices and lead times are estimates",
           status="estimate",
-          sources="anchors_next;anchor_inputs;energy_anchors;gev_ar2025;gev_7f;turbomag_2024;spglobal_2025;epri_psm_2025;navrotsky2025;ornl_gt_2026;power_eng_nozzles;gt2023_abd900;edison_e2;barlock2026;lindback2023;tripoli2023;edison_e2_r2;chen2025",
+          sources="anchors_next;anchor_inputs;energy_anchors;gev_ar2025;gev_7f;turbomag_2024;spglobal_2025;epri_psm_2025;navrotsky2025;ornl_gt_2026;power_eng_nozzles;gt2023_abd900;edison_e2;barlock2026;lindback2023;tripoli2023;edison_e2_r2;chen2025;eia_wholesale_2025",
           method="units est.: (new engines 450 / 600 / 800 + replacement sets 450 / 700 / 1,250) x 22 / 26 / 32 segments per set = "
                  "19,800 / 33,800 / 65,600. Segments per set: 22 on the NovaLT12, 24 on GE 7F, 7HA and 9F and on Siemens and Mitsubishi "
                  "F frames, about 32 on the SGT-800 (edison_e2, from OEM manuals and Tripoli 2023). Price est.: $1-3M a set at OEM prices "
@@ -953,7 +958,8 @@ BENEFIT = {
                        "est.: a crack-free printable alloy near 50 % gamma prime lets printed in-wall-cooled vanes go to row 1: 40 "
                        "engines a year (about 6 % of the 700 replacement sets) each gain about 3 MW (Siemens' printed vane 1 saved more than "
                        "20 % of its cooling air; PSM's printed-vane upgrade added about 10 MW of gas-turbine output) for 6,000 h at "
-                       "$40/MWh = $28.8M for each year's adopters"),
+                       "$40/MWh (EIA's demand-weighted forecast for its 11 wholesale hubs in 2025, eia_wholesale_2025) = $28.8M for "
+                       "each year's adopters"),
     "N2-irradiation-capsule": (round(20 * 1200000 * 0.10),
                                "est.: capsules printed in the candidate alloy are also specimens, and print in weeks: 10 % more data or "
                                "time from 20 irradiation experiments a year at about $1.2M each = $2.4M/yr"),
