@@ -695,8 +695,9 @@ def door_context() -> list[Piece]:
 # arm 5 in, upper arm 4.5 in, one locking knob, a 3/8 in (9.52 mm) stem clamp. It stands in a printed dock on the blue
 # cabinet's top (where Gage pointed), so it goes back to the same spot if it is lifted off. Its clamp holds a 3/8 in
 # steel rod, and the camera pod is on the rod's end: a Camera Module 3 (standard lens, not Wide), 200 mm from the lid
-# window on the line through it to the melt. The Pi 5 and the 2.8 in screen are in a box on the cabinet top beside the
-# dock, facing the operator; a 1 m camera cable runs along the arm.
+# window on the line through it to the melt. The Pi 5 and the 5 in Touch Display 2 (23 Dec; the 2.8 in screen of 22 Dec
+# is the fallback) are in a box on the cabinet top beside the dock, facing the operator; the camera cable runs along the
+# arm (about 0.9 m with slack, t5_cable_route).
 T_BASE_XY = (-90.0, 195.0)          # base's center on the cabinet top: its front-left corner, where Gage pointed
 T_BASE = (50.0, 60.0, 55.0)         # Neoteck base, x y z (est.: the listing gives no size; a 60 mm, 80 kg base)
 T_ARMS = (127.0, 114.3)             # lower and upper arm, joint to joint: 5 in and 4.5 in (listing)

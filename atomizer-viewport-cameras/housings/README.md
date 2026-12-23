@@ -215,8 +215,8 @@ on the stand-offs' screw heads, so the screws hold the Pi and the box holds the 
 
 - **Sideways (landscape), not upright.** The Camera Module 3's picture is 16:9. Sideways it fills the 1280 × 720 screen;
   upright it is a 720 × 405 band across a third of the screen. Cropped to the lid window (about 1.35 : 1), it fills
-  76% of the screen sideways and 42% upright (below, from [`camera_views.py`](camera_views.py)). Sideways the box is also 102 mm tall rather than 154, on a cabinet top that
-  is already 1603 mm off the floor. The display's portrait top is at the operator's left, so the desktop has to be
+  76% of the screen sideways and 42% upright (below, from [`camera_views.py`](camera_views.py)). Sideways the box also stands 107 mm tall rather than 159, on a
+  cabinet top that is already 1603 mm off the floor. The display's portrait top is at the operator's left, so the desktop has to be
   turned: Control Centre → Screens → right-click DSI-1 → Orientation, **Left or Right**, whichever stands it upright
   (Raspberry Pi's [docs](https://github.com/raspberrypi/documentation/blob/develop/documentation/asciidoc/accessories/touch-display-2/about.adoc)).
   For a console with no desktop, add `video=DSI-1:720x1280@60,rotate=90` (or `270`) to `cmdline.txt`. Neither applies
