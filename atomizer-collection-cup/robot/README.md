@@ -100,7 +100,7 @@ pot rises that 1 mm onto the floor, and the floor takes the 504 N.
 | [`handcalcs_r.py`](handcalcs_r.py) | pressure loads, pins, gland, torques, payload and the leak budget, in [`out/handcalcs_r.md`](out/handcalcs_r.md) |
 | [`ur_reach_r.py`](ur_reach_r.py) | the UR10e's inverse kinematics, link clearances and joint torques along the cycle, in [`out/ur_reach.md`](out/ur_reach.md) and `out/ur_path.json` |
 | [`thermal_r.py`](thermal_r.py) | the folder's thermal FEA (`../analysis/thermal.py`) with the new joint, in [`out/thermal/summary.md`](out/thermal/summary.md) |
-| [`structural_r.py`](structural_r.py) | the folder's structural FEA (`../analysis/structural.py`) of the pot, with those temperatures, in [`out/structural_r.md`](out/structural_r.md) |
+| [`structural_r.py`](structural_r.py) | the folder's structural FEA (`../analysis/structural.py`) of the pot and of the adapter, with those temperatures, in [`out/structural_r.md`](out/structural_r.md) |
 | [`render_r.py`](render_r.py) | the pictures and the animation, in `out/img/` |
 | [`drawings_r.py`](drawings_r.py) | dimensioned shop drawings of the adapter, pot, collar and lid, in [`drawings/twist_collar_drawings.pdf`](drawings/twist_collar_drawings.pdf) (and one PNG per sheet) |
 | [`concepts.py`](concepts.py) | the forces for the four concepts, in `out/concepts.json` |
@@ -115,7 +115,7 @@ python robot/handcalcs_r.py
 python robot/concepts.py
 python robot/ur_reach_r.py
 python robot/thermal_r.py      # the 8 cases, about 20 min on 4 cores
-python robot/structural_r.py   # uses R_816's temperature field
+python robot/structural_r.py   # uses the R_816 and hang-up temperature fields
 xvfb-run -a -s "-screen 0 1920x1080x24" python robot/render_r.py
 python robot/drawings_r.py
 python robot/bom_r.py
@@ -171,6 +171,11 @@ Peak temperatures in °C, with B′'s value in brackets:
   - It sits at the foot of the spigot ring, where the thick ring meets the thin tube at weld W2b.
   - B′'s worst is 0.52 of yield, in the end cap. This pot has the same end cap, which reaches 0.54.
   - Pressure alone gives 4–5 MPa.
+  - **The adapter,** in the same model as B′'s adapter check: shot fused just under the KF joint takes its bore
+    past yield there 10 s in, at 2.0 × yield for 25 g and 5.0 × for 100 g. B′'s adapter has 2.0 × and 4.95 ×,
+    because the KF end is B′'s. As B′'s README says, that is a self-limiting thermal stress: it leaves a small
+    permanent set, not a crack. The new socket and pin band stay under yield: at most 92 MPa, 0.57 ×, at the
+    gland's corner in the 100 g hang-up. With 816 g of shot in the pot the adapter sees under 0.1 × yield.
 
 ### 2. Seal: what it is designed to, and why
 
@@ -485,9 +490,9 @@ and the robot add. "Now" is what the CAD assumes.
   ([`drawings/`](drawings/)) haven't been checked by a machinist.
 - **Fatigue at weld W2b:** the FEA's 74 MPa peak there is elastic, at a sharp corner in the model. Give the weld
   a smooth toe, and look at it after the first runs that make shot.
-- **The adapter's and lid's bodies have no FEA.** The hand calcs cover the pins, the collar's slots and lip, and
-  the ring's groove. A quick estimate puts the bodies' pressure stresses at about 1–2 MPa at +1.2 bar (the socket
-  wall in hoop, the lid's 14 mm top as a plate), and their temperatures are in the thermal FEA.
+- **Pressure stress in the adapter's and lid's bodies has no FEA.** The adapter's thermal stress has (above). The
+  hand calcs cover the pins, the collar's slots and lip, and the ring's groove. A quick estimate puts the bodies'
+  pressure stresses at about 1–2 MPa at +1.2 bar (the socket wall in hoop, the lid's 14 mm top as a plate).
 - **The argon layer in the open pot:** how much air reaches the powder during the 15–20 s carry. Measuring it needs
   an O₂ sensor in a pot on the bench.
 - **The lid station at the machine,** for alloys that can take no air, isn't designed. It needs measurement 23.

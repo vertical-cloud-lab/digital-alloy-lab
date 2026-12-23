@@ -14,3 +14,18 @@ Written by `robot/structural_r.py` with `analysis/structural.py` (CalculiX, axis
 | R_hot_3600s | 26.0 | [36.3, -199.8] | 146 | 134 | 0.19 | 0.2138 | 26.4, 0.2 |
 
 The worst hot case is R_hot_300s: `out/img/structural_R_hot_300s.png`. Elastic stresses against the minimum yield of 316L at the temperature where the peak sits (ASME II-D style values, as B′'s).
+
+## The adapter
+
+The adapter alone, as B′'s adapter in `analysis/structural.py`: held axially on one ring at the middle of the KF flange's back taper, where the clamp bears, and loaded only by the temperature field. The worst time of each case, over the whole adapter and in the new part below the shoulder (the pin band, socket and gland), with B′'s adapter in the same hang-up (`analysis/out/structural_summary.md`). Face dish is how far the KF face bows across the O-ring land while hot.
+
+| Case | Where | t (s) | max von Mises (MPa) | at (r, z mm) | T there (°C) | yield there (MPa) | ratio | face dish (µm) | B′'s adapter: MPa, ratio, dish (µm) |
+|---|---|---:|---:|---|---:|---:|---:|---:|---|
+| R_hangup_25 | whole adapter | 10 | 239.8 | [25.1, -6.1] | 211 | 120 | 2.01 | 26.2 | 240.3, 2.01, 26.1 |
+| R_hangup_25 | below the shoulder | 60 | 22.8 | [43.0, -47.5] | 29 | 169 | 0.13 | 11.7 |  |
+| R_hangup_100 | whole adapter | 10 | 487.4 | [25.1, -13.1] | 430 | 97 | 5.01 | 45.5 | 481.6, 4.95, 46.2 |
+| R_hangup_100 | below the shoulder | 60 | 91.8 | [43.0, -47.5] | 48 | 162 | 0.57 | 7.9 |  |
+| R_816 | whole adapter | 60 | 13.3 | [29.6, -25.3] | 34 | 167 | 0.08 | 1.3 | not run |
+| R_816 | below the shoulder | 900 | 7.4 | [40.1, -52.2] | 77 | 153 | 0.05 | 2.0 |  |
+
+A ratio over 1 means the elastic estimate passes yield, so the metal there yields locally in such an event. As B′'s README says of its adapter, that is a self-limiting thermal stress: it leaves a small permanent set, not a crack. The KF end is B′'s, unchanged, so it matches B′'s there; the new part below the shoulder stays under yield.
