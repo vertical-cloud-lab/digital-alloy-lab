@@ -54,56 +54,47 @@ expected to improve its
 recommendation most per dollar.
 
 12
-00:00:45,365 --> 00:00:49,654
+00:00:45,365 --> 00:00:49,655
 Both start from the same 16 complete
 passes and get the same budget:
 
 13
-00:00:49,654 --> 00:00:51,042
+00:00:49,655 --> 00:00:51,043
 24 more passes' worth.
 
 14
-00:00:51,292 --> 00:00:53,811
+00:00:51,293 --> 00:00:53,811
 Watch the 48 seeds as the money is spent.
 
 15
-00:00:57,561 --> 00:00:59,627
+00:00:57,561 --> 00:00:59,628
 pKGFN pulls ahead early.
 
 16
-00:00:59,627 --> 00:01:04,535
+00:00:59,628 --> 00:01:04,536
 Its lead is largest at 16
 passes: 1.9 times lower regret.
 
 17
-00:01:04,785 --> 00:01:10,574
+00:01:04,786 --> 00:01:10,574
 At the full budget it is still 1.5 times
 lower, and better on 31 of 48 seeds.
 
 18
-00:01:10,824 --> 00:01:13,446
-EIFN closes about a third
-of the gap by the end,
+00:01:10,824 --> 00:01:13,792
+Whether EIFN closes the
+gap by the end is unclear:
 
 19
-00:01:13,446 --> 00:01:16,669
-though the interval runs from
+00:01:13,792 --> 00:01:17,531
+a third on average, anywhere from
 none of it to three quarters.
 
 20
-00:01:16,919 --> 00:01:20,723
-The 25 seeds that finished
-first had suggested 60 percent.
-
-21
-00:01:20,723 --> 00:01:22,625
-On all 48, that did not hold.
-
-22
-00:01:23,125 --> 00:01:24,774
+00:01:18,071 --> 00:01:19,720
 The data are on Zenodo,
 
-23
-00:01:24,774 --> 00:01:29,077
+21
+00:01:19,720 --> 00:01:24,023
 and the code and write-ups are
 in pull requests 381 and 468.
