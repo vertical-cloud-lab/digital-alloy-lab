@@ -288,7 +288,10 @@ read from a search result, because the vendor's page blocks automated reads.
   - That happens about 15 s after the pot leaves the adapter: a drop, a 260 mm slide out, about 0.8 m up and
     0.7 m across, then into the fork.
   - The chamber is vented with argon first. Argon is 1.4 times as dense as air, so an upright pot carried
-    smoothly keeps a layer of it over the powder. How long that layer lasts hasn't been measured (see "not done").
+    smoothly keeps a layer of it over the powder.
+  - In still gas, oxygen diffuses about 2.5 cm into argon in 15 s (D ≈ 0.2 cm²/s, depth ≈ √(2Dt)). The top of an
+    816 g pile sits 84 mm under the pot's rim. So the risk is in how much the carry's motion stirs the gas, and
+    that hasn't been measured (see "not done").
   - B′ has the same gap: its procedure fits a tri-clamp cap after sliding the pot out (`../procedure.md` §8).
   - Powders that can take no air at all (fine Al, Mg, Ti or Zr) need a lid station at the machine's front, where
     the lid goes on within seconds with argon flowing down from the cone. Measurement 23 below says where one
