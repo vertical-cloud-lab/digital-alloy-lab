@@ -53,9 +53,9 @@ uses their midpoint. Costs add up over all rows. None of the three cases is a pr
 What sets each part's calendar:
 - **`N1-debris-filter` is the longest and the most expensive.** It needs irradiated tensile data, four full-size loop
   campaigns (pressure drop, debris capture, flow endurance, GSI-191) and one or two fuel cycles of lead use before
-  region reload. That matches the real part: Westinghouse ran
-  autoclave tests from 2016 to 2018, put 8 lead use assemblies in two US plants in 2024 and targets region-reload
-  readiness for 2028 ([AMBN flysheet](https://westinghousenuclear.com/media/va3jxssb/ambn-flysheet_v4.pdf),
+  region reload. That matches the real part: Westinghouse ran autoclave tests from 2016 to 2018, began putting lead
+  use assemblies into US plants in spring 2024 (8 at two utilities) and targets region-reload readiness for 2028
+  ([AMBN flysheet](https://westinghousenuclear.com/media/va3jxssb/ambn-flysheet_v4.pdf),
   [ML20344A013](https://www.nrc.gov/docs/ML2034/ML20344A013.pdf)).
 - **`E1-h2-burner` and `E2-cooled-vane`** wait on field validation in a customer engine (8,000 h or more), and `E2` also
   on creep rupture tests that run for years.

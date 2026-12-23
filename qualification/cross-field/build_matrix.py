@@ -255,7 +255,7 @@ SOURCES = {
     # ---- this wave's plan and field files ----
     "ANCHORS-NEXT": ("reference-parts/cross-field/ANCHORS_NEXT.md (PR 630): the six anchor parts and the gaps the next wave must close", "https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/91b692d0dceb76131b19117168876cff6c68d691/reference-parts/cross-field/ANCHORS_NEXT.md"),
     "ENE-ANCHORS": ("Energy field file, ANCHORS.md (PR 618): burner tips and cooled vanes, customers, qualification and fit with the lab", F_ENE + "ANCHORS.md"),
-    "ENE-CATALOG": ("Energy field catalog.csv (PR 618): rows for the Siemens SGT-600/700/800 printed burner, SGT-800 vane 1, PSM ABD-900AM vane, HYFLEXPOWER burner and the Stuttgart micro-injector", F_ENE + "catalog.csv"),
+    "ENE-CATALOG": ("Energy field catalog.csv (PR 618): rows for the Siemens SGT-600/700/800 printed burner, SGT-800 vane 1, PSM GTOP7 row-1 vane (its alloy is not public), HYFLEXPOWER burner and the Stuttgart micro-injector", F_ENE + "catalog.csv"),
     "IMP-ANCHORS": ("Medical implants field file, ANCHORS.md (PR 600): interbody cages and patient-specific implants", F_IMP + "ANCHORS.md"),
     "NUC-ANCHORS": ("Nuclear fission field file, ANCHORS.md (PR 589): debris-filtering bottom nozzles and irradiation capsules", F_NUC + "ANCHORS.md"),
     "NUC-QUAL": ("Nuclear fission field file, qualification.md (PR 589): routes printed parts took into reactors, NRC AMT guidance, ASME code cases, irradiation data", F_NUC + "qualification.md"),
