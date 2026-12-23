@@ -145,7 +145,10 @@ Two of them have two parts, so they are answered here as seven.
     end piece ([KAERI/TR-248/92](https://www.osti.gov/etdeweb/biblio/10112997)).
 - **No US university loop** with a public record of a PWR bottom-nozzle qualification test turned up.
 - **GSI-191 in-vessel tests** (N1-T08) are run for the fuel vendor or the owners' group, and Westinghouse planned them
-  for the AMBN ([ML20344A013](https://www.nrc.gov/docs/ML2034/ML20344A013.pdf)).
+  for the AMBN ([ML20344A013](https://www.nrc.gov/docs/ML2034/ML20344A013.pdf)). For the PWR Owners Group, Westinghouse
+  ran them in its own loop in Churchill, PA, and AREVA ran others. The Westinghouse loop held a full-area,
+  partial-height assembly with various bottom nozzles, and 46 tests set the fiber limit for Westinghouse fuel
+  ([WCAP-17057-NP](https://www.nrc.gov/docs/ML1129/ML11293A103.pdf)).
 - **What DAL can do first** (estimate): a water bench at a matched Reynolds number that measures the loss coefficient
   and debris capture of FT-1-printed filter strips. A university hydraulics lab can build that, and it ranks strip
   designs before any vendor loop time. It is not in the totals. The debris test suits a bench because it is a relative
@@ -308,8 +311,9 @@ the desktop LPBF FT-1.
   Laboratories, Georgia Tech, UC Irvine and NETL. The OEM's own rigs (Siemens Energy ran HYFLEXPOWER's high-pressure
   rig at Ludwigsfelde) cover the record tests.
 - **Nuclear:**
-  - Hydraulic loops and GSI-191 tests: the fuel vendor's loops. The full-size loops with a public record are Korean:
-    KAERI's PLUTO and KEPCO Nuclear Fuel's debris loop ([gap 2](#gaps-from-anchors_nextmd-answered)).
+  - Hydraulic loops and GSI-191 tests: the fuel vendor's loops (Westinghouse's GSI-191 loop in Churchill, PA, for
+    example). The full-size hydraulic loops with a public record are Korean: KAERI's PLUTO and KEPCO Nuclear Fuel's
+    debris loop ([gap 2](#gaps-from-anchors_nextmd-answered)).
   - Autoclaves: Argonne National Laboratory, Kinectrics or the vendor.
   - Irradiation and PIE: HFIR, ATR and MITR through the Nuclear Science User Facilities
     ([NSUF, 2026](https://nrds.inl.gov/dataset/d8790f41-cbdd-438a-89f1-5c2158bdfd45/resource/846661fa-0806-4917-8366-c27b809b78e2/download/nsuf-user-access-opportunities-foundations-of-irradiations-2026.pdf)), which give reactor and hot-cell access at no cost to the researcher.
