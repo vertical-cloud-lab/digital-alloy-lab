@@ -1450,9 +1450,12 @@ targets:
       - https://studio.m-anage.com/asm/epri24/webprogram/Paper60550.html
       - https://github.com/vertical-cloud-lab/digital-alloy-lab/tree/74b8cb1f3d0e4de1631658f0802a3a323307c8c7/reference-parts/energy/psm-gtop7-abd900-am-row1-vane
       - https://doi.org/10.1115/GT2020-14808
+      - https://www.ccj-online.com/2024-psm-asset-managers-conference-additive-manufacturing-delivers-exciting-results/
     notes: >-
-      Its FlameSheet combustor also runs hydrogen blends (up to 60 % at baseload in one unit), which could make it
-      an E1 target as well.
+      Its FlameSheet combustor also runs hydrogen blends (up to 60 % at baseload in one unit), which could make it an
+      E1 target as well. CCJ's report of PSM's 2024 conference talk on the printed vanes calls the R1 vane an Inconel
+      939 component that PSM had long reconditioned, and says the printed vane is built in 40-micron layers; it does
+      not name the printed vanes' alloy.
 
   - part_id: E2-cooled-vane
     target: Electric Power Research Institute (EPRI)

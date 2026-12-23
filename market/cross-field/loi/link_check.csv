@@ -130,6 +130,7 @@ https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K211111,loi_
 https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K261810,loi_targets.yaml,ok,runner (second try; FDA answers 400 at times),200,2026-12-23
 https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfstandards/asca-accredited-testing-laboratories.cfm?stds_id=99,loi_targets.yaml,ok,runner,200,2026-12-23
 https://www.biospace.com/press-releases/vb-spine-completes-acquisition-of-cestas-manufacturing-facility-from-stryker,loi_targets.yaml,ok,runner,200,2026-12-23
+https://www.ccj-online.com/2024-psm-asset-managers-conference-additive-manufacturing-delivers-exciting-results/,README.md loi_targets.yaml,ok,runner,200,2026-12-23
 https://www.ccj-online.com/2024-psm-asset-managers-conference-users-share-experience-with-501f-and-7ea-projects/,README.md coverage.md loi_targets.yaml,ok,runner,200,2026-12-23
 https://www.deseret.com/2021/11/11/22291329/how-utah-born-research-went-from-almost-disrupting-cellphone-business-to-advancing-spinal-repairs,README.md loi_targets.yaml,ok,runner,200,2026-12-23
 https://www.ecfr.gov/current/title-5/chapter-XVI/subchapter-B/part-2635/subpart-G/section-2635.702,template_energy.md template_medical.md template_nuclear.md,ok,runner,206,2026-12-23

@@ -136,8 +136,11 @@ Each row gives its reasons in `likelihood_reason` and `value_reason`.
   - The alloy of PSM's printed vanes is not public. EPRI and PSM's 2020 paper tested a printed IN939-derivative
     alloy for guide vanes, with printed and cast vanes in engine trials past 4,000 hours
     ([GT2020-14808](https://doi.org/10.1115/GT2020-14808)). Their 2023 paper presents ABD-900AM as a candidate for
-    later parts ([GT2023-102648](https://www.osti.gov/biblio/1999065)). Thread 2's README still calls the vanes
-    ABD-900AM; thread 3's `E2-T07` now says only "a proprietary nickel superalloy powder".
+    later parts ([GT2023-102648](https://www.osti.gov/biblio/1999065)). CCJ's report of PSM's 2024 talk calls the
+    R1 vane an Inconel 939 component that PSM had long reconditioned, without naming the printed vanes' alloy
+    ([CCJ, 2024](https://www.ccj-online.com/2024-psm-asset-managers-conference-additive-manufacturing-delivers-exciting-results/)).
+    Thread 2's README still calls the vanes ABD-900AM; thread 3's `E2-T07` now says only "a proprietary nickel
+    superalloy powder".
   - The synthesis's only regional tie for E2 was IPA's ownership of the IPP Renewed units.
   - The creep-testing partners in the region are Utah State's series creep rigs, the Colorado School of Mines, and
     INL's high-temperature testing (role only).
@@ -236,7 +239,7 @@ against these, and never a number the signer has not agreed to.
 
 ## Links
 
-All 164 source links in `loi_targets.yaml` were checked on 2026-12-23, along with the links in the templates, e-mails
+All 165 source links in `loi_targets.yaml` were checked on 2026-12-23, along with the links in the templates, e-mails
 and coverage notes. [`link_check.csv`](link_check.csv) has the result for each.
 
 - **Fixed:** three dead links (a patent gazette page, a removed brochure and a mistyped conference URL) were replaced.
