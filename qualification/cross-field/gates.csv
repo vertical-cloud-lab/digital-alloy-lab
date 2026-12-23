@@ -6,9 +6,9 @@ E1-h2-burner,G4,part qualified (qualification-article tests passed),E1-T01;E1-T0
 E1-h2-burner,G5,approved for service (FDA clearance; experiment authorization and first irradiation; lead use; OEM release),E1-T08;E1-T10;E1-T11,664,1622,666440,3376200,1143,2021320
 I1-interbody-cage,G1,feedstock accepted,I1-M01,10,30,900,8400,20,4650
 I1-interbody-cage,G2,"process locked (machine or line, parameters, heat treatment, cleaning)",I1-P01;I1-P02;I1-P03;I1-P04;I1-P05,105,285,37770,177450,195,107610
-I1-interbody-cage,G3,design values in hand,I1-M02;I1-M03;I1-M04;I1-M05;I1-M06;I1-M07;I1-M08;I1-M09,120,330,50860,309550,225,180205
-I1-interbody-cage,G4,part qualified (qualification-article tests passed),I1-T01;I1-T02;I1-T03;I1-T04;I1-T05;I1-T06;I1-T07;I1-T08;I1-T09;I1-T10;I1-T11;I1-T12;I1-T13;I1-T14;I1-T15,215,605,168660,877950,410,523305
-I1-interbody-cage,G5,approved for service (FDA clearance; experiment authorization and first irradiation; lead use; OEM release),I1-T16,327,875,198660,1057950,601,628305
+I1-interbody-cage,G3,design values in hand,I1-M02;I1-M03;I1-M04;I1-M05;I1-M06;I1-M07;I1-M08;I1-M09,120,330,51160,312250,225,181705
+I1-interbody-cage,G4,part qualified (qualification-article tests passed),I1-T01;I1-T02;I1-T03;I1-T04;I1-T05;I1-T06;I1-T07;I1-T08;I1-T09;I1-T10;I1-T11;I1-T12;I1-T13;I1-T14;I1-T15,215,605,168960,880650,410,524805
+I1-interbody-cage,G5,approved for service (FDA clearance; experiment authorization and first irradiation; lead use; OEM release),I1-T16,327,875,198960,1060650,601,629805
 E2-cooled-vane,G1,feedstock accepted,E2-M01,10,30,900,8400,20,4650
 E2-cooled-vane,G2,"process locked (machine or line, parameters, heat treatment, cleaning)",E2-P01;E2-P02;E2-P03;E2-P04,100,300,45300,184400,200,114850
 E2-cooled-vane,G3,design values in hand,E2-M02;E2-M03;E2-M04;E2-M05;E2-M07;E2-M08;E2-M09;E2-M10;E2-M11;E2-M12,250,750,188820,877000,500,532910

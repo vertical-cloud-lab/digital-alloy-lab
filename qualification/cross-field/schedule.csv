@@ -34,7 +34,7 @@ I1-interbody-cage,I1-P05,process,G2,"Powder removal and cleaning validation of t
 I1-interbody-cage,I1-M02,material,G3,"Room-temperature tensile of printed Ti-6Al-4V ELI, XY, Z and 45 deg, against ASTM F3001 minimums",75,95,142,175,210,255,False,False,False
 I1-interbody-cage,I1-M03,material,G3,"Axial high-cycle fatigue of the solid alloy, machined and as-built, worst orientation (2 curves)",75,120,142,225,210,330,False,False,False
 I1-interbody-cage,I1-M04,material,G3,"Porous structure characterization: porosity, pore size, strut thickness, mean intercept (stereology and CT)",75,90,142,170,210,250,False,False,False
-I1-interbody-cage,I1-M05,material,G3,"Porous structure mechanics: static shear (F1044) and tension (F1147) of the porous structure, shear fatigue (F1160)",75,105,142,195,210,285,False,False,False
+I1-interbody-cage,I1-M05,material,G3,"Porous structure mechanics: static shear (F1044) and tension (F1147) of the porous structure, shear fatigue (F1160), abrasion",75,105,142,195,210,285,False,False,False
 I1-interbody-cage,I1-M06,material,G3,Lattice coupons: static compression and compression fatigue against strut size (the twin's strut-size node),75,105,142,202,210,300,False,False,False
 I1-interbody-cage,I1-M07,material,G3,"Corrosion: cyclic potentiodynamic polarization of printed lattice and solid, with wrought controls",75,90,142,170,210,250,False,False,False
 I1-interbody-cage,I1-M08,material,G3,"Chemistry of printed parts (O, N, H, C, Fe), 1 per build",75,85,142,160,210,235,False,False,False

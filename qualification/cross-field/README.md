@@ -39,7 +39,7 @@ from the rules and from what the real programs published; where a count is a jud
 | Part | Rows (BYU / BYU + outside / outside) | Calendar time, days: low / mid / high | Cost: low / mid / high | Mid-case cost run by BYU or BYU + outside | Critical path (mid case) |
 |---|---|---|---|---|---|
 | `E1-h2-burner` | 26 (2 / 9 / 15) | 664 / 1,143 / 1,622 | $666k / $2.0M / $3.4M | 6% | E1-M01 > E1-P02 > E1-P03 > E1-P04 > E1-M02 > E1-T01 > E1-T02 > E1-T03 > E1-T04 > E1-T05 > E1-T06 > E1-T07 > E1-T08 > E1-T10 > E1-T11 |
-| `I1-interbody-cage` | 30 (2 / 18 / 10) | 327 / 601 / 875 | $199k / $628k / $1.1M | 30% | I1-M01 > I1-P01 > I1-P02 > I1-P04 > I1-P05 > I1-T01 > I1-T13 > I1-T16 |
+| `I1-interbody-cage` | 30 (2 / 18 / 10) | 327 / 601 / 875 | $199k / $630k / $1.1M | 30% | I1-M01 > I1-P01 > I1-P02 > I1-P04 > I1-P05 > I1-T01 > I1-T13 > I1-T16 |
 | `E2-cooled-vane` | 24 (3 / 4 / 17) | 645 / 1,292 / 1,940 | $460k / $1.4M / $2.4M | 3% | E2-M01 > E2-P01 > E2-P02 > E2-P03 > E2-P04 > E2-M05 > E2-T07 > E2-T08 |
 | `N2-irradiation-capsule` | 20 (2 / 9 / 9) | 221 / 518 / 815 | $132k / $489k / $846k | 18% | N2-M01 > N2-P02 > N2-P03 > N2-P04 > N2-T01 > N2-T02 > N2-T03 > N2-T04 > N2-T05 > N2-T06 > N2-T08 > N2-T09 > N2-T10 > N2-T11 |
 | `I3-patient-specific` | 18 (2 / 9 / 7) | 302 / 546 / 790 | $149k / $470k / $790k | 24% | I3-M01 > I3-P01 > I3-P03 > I3-P04 > I3-M02 > I3-T01 > I3-T05 > I3-T07 > I3-T08 |
@@ -62,7 +62,7 @@ What sets each part's calendar:
 - **`I1-interbody-cage` and `I3-patient-specific`** are about a year and a half: the dynamic cage tests, ISO 10993 and
   FDA's review set the pace.
 - **`N2-irradiation-capsule`** is the shortest and cheapest. Its tests are bench tests, and NSUF provides the
-  reactor time at no cost to the user.
+  reactor time at no cost to the researcher (it doesn't pay the user's own staff or shipping).
 
 ![Overview: time and cost per part](figures/overview.png)
 
@@ -265,7 +265,7 @@ the desktop LPBF FT-1.
   - Hydraulic loops and GSI-191 tests: the fuel vendor's loops.
   - Autoclaves: Argonne National Laboratory, Kinectrics or the vendor.
   - Irradiation and PIE: HFIR, ATR and MITR through the Nuclear Science User Facilities
-    ([NSUF](https://nsuf.inl.gov/)), which give reactor and hot-cell access at no cost to the user.
+    ([NSUF, 2026](https://nrds.inl.gov/dataset/d8790f41-cbdd-438a-89f1-5c2158bdfd45/resource/846661fa-0806-4917-8366-c27b809b78e2/download/nsuf-user-access-opportunities-foundations-of-irradiations-2026.pdf)), which give reactor and hot-cell access at no cost to the user.
 
 ## Part by part
 
@@ -388,7 +388,7 @@ worst case by documenting why the existing F2077 data cover them, and skip a new
 | I1-M02 | Room-temperature tensile of printed Ti-6Al-4V ELI, XY, Z and 45 deg, against ASTM F3001 minimums | point design (K152304 ran E8) | 30 specimens | 300 | 90 | 15 | BYU + outside |
 | I1-M03 | Axial high-cycle fatigue of the solid alloy, machined and as-built, worst orientation (2 curves) | design curves (E739 design level) | 24 specimens | 48 | 24 | 12 | BYU + outside |
 | I1-M04 | Porous structure characterization: porosity, pore size, strut thickness, mean intercept (stereology and CT) | porous characterization | 6 samples | n/a | n/a | n/a | BYU |
-| I1-M05 | Porous structure mechanics: static shear (F1044) and tension (F1147) of the porous structure, shear fatigue (F1160) | porous characterization | 16 specimens | n/a | n/a | n/a | BYU + outside |
+| I1-M05 | Porous structure mechanics: static shear (F1044) and tension (F1147) of the porous structure, shear fatigue (F1160), abrasion | porous characterization | 19 specimens | n/a | n/a | n/a | BYU + outside |
 | I1-M06 | Lattice coupons: static compression and compression fatigue against strut size (the twin's strut-size node) | screening | 17 specimens | n/a | n/a | n/a | BYU + outside |
 | I1-M07 | Corrosion: cyclic potentiodynamic polarization of printed lattice and solid, with wrought controls | as K152304 | 6 specimens | n/a | n/a | n/a | outside |
 | I1-M08 | Chemistry of printed parts (O, N, H, C, Fe), 1 per build | spec acceptance | 3 samples | n/a | n/a | n/a | BYU + outside |
@@ -396,7 +396,7 @@ worst case by documenting why the existing F2077 data cover them, and skip a new
 <!-- END generated: specimens I1-interbody-cage -->
 
 <!-- BEGIN generated: drivers I1-interbody-cage -->
-**Mid case: 601 days and $628k** (low 327 days and $199k; high 875 days and $1.1M). Gates in the mid case: G1 day 20, G2 day 195, G3 day 225, G4 day 410, G5 day 601. Largest costs: I1-T13 biological evaluation for a permanent... ($120k, 19%); I1-T16 510(k) submission and FDA review ($105k, 17%); I1-T14 sterilization validation ($52k, 8%).
+**Mid case: 601 days and $630k** (low 327 days and $199k; high 875 days and $1.1M). Gates in the mid case: G1 day 20, G2 day 195, G3 day 225, G4 day 410, G5 day 601. Largest costs: I1-T13 biological evaluation for a permanent... ($120k, 19%); I1-T16 510(k) submission and FDA review ($105k, 17%); I1-T14 sterilization validation ($52k, 8%).
 
 ![Gantt chart of I1-interbody-cage](figures/gantt_I1-interbody-cage.png)
 <!-- END generated: drivers I1-interbody-cage -->
@@ -595,9 +595,9 @@ Westinghouse's public route for printed fuel hardware comes from its thimble plu
 
 **Rules and standards.**
 - **Quality and licensing:**
-  - [10 CFR 50 Appendix B](https://www.nrc.gov/reading-rm/doc-collections/cfr/part050/part050-appb.html) for the
+  - [10 CFR 50 Appendix B](https://www.ecfr.gov/current/title-10/chapter-I/part-50/appendix-Appendix%20B%20to%20Part%2050) for the
     vendor's quality program;
-  - [10 CFR 50.59](https://www.nrc.gov/reading-rm/doc-collections/cfr/part050/part050-0059.html) for the utility's
+  - [10 CFR 50.59](https://www.ecfr.gov/current/title-10/section-50.59) for the utility's
     change evaluation;
   - the plant's Technical Specifications on lead assemblies. Standard Technical Specification 4.2.1 lets a limited
     number of lead test assemblies that have not completed representative testing go into nonlimiting core regions
