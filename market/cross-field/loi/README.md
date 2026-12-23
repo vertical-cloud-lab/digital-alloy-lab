@@ -51,8 +51,8 @@ To rebuild, first read thread 1's volumes from its branch:
 
 ```bash
 git show origin/claude/issue-636-20261223-0210:market/cross-field/part_volumes.csv > /tmp/part_volumes.csv
-python market/cross-field/loi/build_loi_targets.py --volumes /tmp/part_volumes.csv --volumes-ref bc1bfeb1
-python market/cross-field/loi/build_loi_targets.py --volumes /tmp/part_volumes.csv --volumes-ref bc1bfeb1 --check
+python market/cross-field/loi/build_loi_targets.py --volumes /tmp/part_volumes.csv --volumes-ref 3d6f148c
+python market/cross-field/loi/build_loi_targets.py --volumes /tmp/part_volumes.csv --volumes-ref 3d6f148c --check
 ```
 
 Once thread 1's PR is merged, `--volumes` can be dropped: it defaults to `market/cross-field/part_volumes.csv`.
@@ -62,7 +62,7 @@ out of date or breaks a rule.
 ## The ranked list
 
 <!-- BEGIN:top -->
-60 targets at 52 organizations, 42 of the rows at companies; 32 in Utah or the Intermountain West (13 in Utah); 11 with a named public speaker; 5 with a volume figure of their own; volumes from thread 1's `part_volumes.csv` at commit bc1bfeb1 (estimates). Score in brackets is likelihood x value; the CSV has every row, with roles and reasons.
+60 targets at 52 organizations, 42 of the rows at companies; 32 in Utah or the Intermountain West (13 in Utah); 11 with a named public speaker; 5 with a volume figure of their own; volumes from thread 1's `part_volumes.csv` at commit 3d6f148c (estimates). Score in brackets is likelihood x value; the CSV has every row, with roles and reasons.
 
 | Part | 1 | 2 | 3 | 4 | 5 |
 |---|---|---|---|---|---|
@@ -176,7 +176,7 @@ Each row gives its reasons in `likelihood_reason` and `value_reason`.
 
 ## Volumes
 
-Each row's `letter_volume` comes from thread 1's `part_volumes.csv` at commit `bc1bfeb1` (DAL issue 636, a draft dated
+Each row's `letter_volume` comes from thread 1's `part_volumes.csv` at commit `3d6f148c` (DAL issue 636, a draft dated
 2026-12-23). It gives three figures:
 
 - the yearly total for the part family
