@@ -42,6 +42,12 @@ T3, would move N1 out. This run found none, so the six anchors stand and no alte
   was found; Intermountain's Transformation Center prints anatomic models for surgical planning
   ([Intermountain](https://intermountainhealthcare.org/blogs/article/3d-printed-model-helps-intermountain-doctors-remove-a-complicated-brain-tumor)).
   Either could become an I3 row if it starts point-of-care manufacturing like Walter Reed's.
+- **Contract printers of titanium cages.** Thread 1 lists Lincotek, Tecomet, Orchid Orthopedic Solutions, Marle,
+  Croom Medical, 3D Systems, Oerlikon, PrinterPrezz and Amnovis as printers for spine makers. A web search
+  (2026-12-23) for printers of titanium spinal implants in Utah and the Intermountain West turned up others outside
+  the region, such as Tangible Solutions (Ohio) and Armadillo Additive (Texas), but none in it. 3D Systems
+  (Littleton, Colorado) is the one regional printer, and it has rows. Who prints for the regional makers is the
+  first question on each call.
 - **Stryker's Facial iD (patient-specific CMF plates).** In the medical catalog; Stryker's spine business moved to
   VB Spine, and one Stryker row was enough for this round.
 - **Onkos Surgical and Paragon 28's other printed implants.** In the catalog; not patient-specific titanium plates.
