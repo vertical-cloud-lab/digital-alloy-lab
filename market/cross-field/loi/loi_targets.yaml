@@ -677,8 +677,8 @@ targets:
       - https://api.fda.gov/device/registrationlisting.json?search=proprietary_name:%22Innovasis%22&limit=20
     notes: >-
       FDA's registration data list its Utah site (registered as INNO Holdings, Millcreek) as manufacturer of its cage
-      lines, including the printed HAtetracell-C; whether the printing itself is done in-house is not stated, so ask
-      on the call.
+      lines, including the printed TxTiHA and the HAtetracell-C from its printed Tetracell line; whether the printing
+      itself is done in-house is not stated, so ask on the call.
 
   - part_id: I1-interbody-cage
     target: Xtant Medical
