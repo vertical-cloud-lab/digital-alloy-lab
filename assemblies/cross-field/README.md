@@ -1,16 +1,237 @@
 # Where the parts sit and how they're tested, outside aerospace (issue 637, thread 2 of issue 569)
 
-Work in progress. Rendered assemblies, exploded views, assembly animations and test-sequence animations for the six
-anchor parts of [issue 569](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/569) (cross-field
-synthesis on [PR 630](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/630)), following the aerospace
-wave's assemblies thread ([issue 571](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/571),
+Rendered assemblies and test-sequence animations for the six anchor parts of
+[issue 569](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/569), whose cross-field synthesis is on
+[PR 630](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/630). For each part this folder has:
+
+- where it sits in its turbine, spine, jaw or reactor core: a labeled exploded still, and an assembly animation that
+  ends on the part, highlighted;
+- one animation of its tests, in thread 3's test order;
+- real public photos, drawings and footage beside the renders, credited;
+- narration with burned-in captions;
+- the part's visible fraction, measured on every frame.
+
+It follows the aerospace wave's assemblies thread, which built the framework
+([issue 571](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/571),
 [PR 598](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/598)).
 
-| ID | Anchor part (stand-in) | Assembly around it |
+**Videos, meshes and data** are on the draft release **`anchors-cross-field-assemblies`** on this repo's
+[releases page](https://github.com/vertical-cloud-lab/digital-alloy-lab/releases). Repo members can see a draft;
+once someone publishes it, it moves to
+[`releases/tag/anchors-cross-field-assemblies`](https://github.com/vertical-cloud-lab/digital-alloy-lab/releases/tag/anchors-cross-field-assemblies).
+It holds:
+
+<!-- RELEASE_LIST -->
+
+The anchor meshes are the field threads' reconstructions, read only:
+
+- energy: [PR 618](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/618);
+- medical implants: [PR 600](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/600);
+- nuclear fission: [PR 589](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/589).
+
+The exception is the E2 vane, which this thread rebuilt to grade C (see [The E2 vane](#the-e2-vane-rebuilt-to-grade-c)).
+Everything around the parts is built in [`scripts/`](scripts/) from public dimensions. Each component carries a
+fidelity grade on the catalog's scale:
+
+- **A**: the maker's CAD;
+- **B**: a dimensioned drawing or stated dimensions;
+- **C**: photos or figures scaled from a known dimension;
+- **D**: an envelope or a plausible shape.
+
+These are reconstructions, not the makers' CAD. No partner, export-controlled or naval-propulsion data was used.
+The anatomy is a reference body, not a patient, and no patient images are used.
+
+## The six shots
+
+| ID | Anchor part (grade) | System built around it | Script |
+|---|---|---|---|
+| `E1-h2-burner` | University of Stuttgart micro-tube hydrogen injector, IN718 (B): 87 mm long, 19 micro-tubes, 342 holes of 250 um | One can of a 501F-class can-annular combustor. The injector is the center nozzle of a hydrogen burner face: 61 nozzles of 6 mm and a porous pilot ring, fed by a fuel plenum and 60 lances behind the head-end cover. Around it are the liner (basket), flow sleeve, igniter and crossfire tubes, the transition duct, and the two row-1 vanes this can feeds (E2's rebuild). The casing is ghosted. All D except the vanes | [`e1_burner.py`](scripts/e1_burner.py) |
+| `E2-cooled-vane` | 501F-class row-1 turbine vane, the part PSM's GTOP7 prints in ABD-900AM (C, rebuilt here): 166 mm span, 247 mm chord | First turbine stage of a 501F-class gas turbine. The other 31 vanes are B (count and flow path from EPRI 1011622). The 16 transition-duct exits, the inner casing, the outer vane carrier, the row-1 blades and disc, the ring segments and the turbine casing are D. A camera-side sector is left open | [`e2_vane.py`](scripts/e2_vane.py) |
+| `I1-interbody-cage` | Stryker Tritanium PL cage, Ti-6Al-4V (B): 9 x 28 mm, 10 mm tall, 6 degrees | Lumbar L4-L5 posterior interbody fusion. L3, L4, L5, the L3-L4 and L5-S1 discs and the sacrum come from BodyParts3D (B as anatomy). The L4-L5 disc is removed. A second PL cage, four pedicle screws and two rods are D | [`i1_cage.py`](scripts/i1_cage.py) |
+| `I3-patient-specific` | KLS Martin IPS mandible reconstruction plate, CP Ti (B): 100 x 8 x 2.5 mm, 120 degree arc | Mandible with a segmental defect at the angle, bridged by the plate and a two-segment fibula free flap. The mandible, lower and upper teeth and maxilla come from BodyParts3D. The resection, flap and eight 2.0 mm screws are D. The catalog's flat arc is fitted to the reference jaw's outline; a real IPS plate is designed on the patient's CT | [`i3_plate.py`](scripts/i3_plate.py) |
+| `N1-debris-filter` | Westinghouse AM debris-filtering bottom nozzle (AMBN), Alloy 718 (C): 214 mm square | Lower end of a 17x17 PWR fuel assembly on the lower core plate. Grade B, sized from BEAVRS and the AP1000 DCD: 264 fuel rods with bottom end plugs, 24 guide thimbles and the instrument tube. Grade D: the thimble screws, the bottom and first mixing grids, the core plate with flow holes and alignment pins, and the neighboring nozzles (ghosted) | [`n1_nozzle.py`](scripts/n1_nozzle.py) |
+| `N2-irradiation-capsule` | ORNL LPBF 316H HFIR rabbit capsule (B): 64 mm long, 11 mm OD, 0.55 mm wall | The HFIR flux trap: the capsule's specimen holder (9.15 mm OD, stated) with four bend bars, a stack of eight more rabbits in the hydraulic tube, the target basket, the inner and outer fuel elements (171 and 369 involute plates, drawn as thin plates), the control cylinder and the beryllium reflector, with a sector cut toward the camera. All D except the holder's diameter | [`n2_capsule.py`](scripts/n2_capsule.py) |
+
+No anchor was swapped for its alternate (T3 for N1, E3 for E2). All six primary meshes were in the field releases
+and built cleanly, and the E2 vane could be lifted from grade D to C from a public report. That was the one weak
+anchor the request named.
+
+| | |
+|---|---|
+| ![E1](stills/E1-h2-burner-exploded.jpg) | ![E2](stills/E2-cooled-vane-exploded.jpg) |
+| ![I1](stills/I1-interbody-cage-exploded.jpg) | ![I3](stills/I3-patient-specific-exploded.jpg) |
+| ![N1](stills/N1-debris-filter-exploded.jpg) | ![N2](stills/N2-irradiation-capsule-exploded.jpg) |
+
+Each labeled still has two insets. Bottom left is the printed part alone: the parts are 3 to 25 cm across, so in
+scenes up to 2 m wide some are only a few pixels. Bottom right is the last frame of the assembly shot. Those last
+frames are where each animation ends, with the part highlighted and its occluders ghosted. Here they are at still
+quality (1600 x 900, 32 samples):
+
+| | | |
 |---|---|---|
-| `E1-h2-burner` | Stuttgart micro-injector pilot burner, IN718 | Gas-turbine can combustor head and liner |
-| `I1-interbody-cage` | Stryker Tritanium PL cage, Ti-6Al-4V | Lumbar spine segment (L4-L5) |
-| `E2-cooled-vane` | Row-1 cooled vane (rebuilt here to grade C) | Combustor exit and first turbine stage |
-| `N2-irradiation-capsule` | ORNL LPBF 316H HFIR rabbit capsule | HFIR hydraulic tube in the core |
-| `I3-patient-specific` | KLS Martin IPS mandible reconstruction plate, Ti | Mandible |
-| `N1-debris-filter` | Westinghouse AM bottom nozzle (AMBN), IN718 | Lower end of a 17x17 PWR fuel assembly |
+| ![E1 in place](stills/E1-h2-burner-inplace.jpg) | ![E2 in place](stills/E2-cooled-vane-inplace.jpg) | ![I1 in place](stills/I1-interbody-cage-inplace.jpg) |
+| E1: the injector at the center of the burner face, in its can | E2: the vane in its stage, between the duct exits and the blades | I1: the cage in the L4-L5 disc space, between the screws and rods |
+| ![I3 in place](stills/I3-patient-specific-inplace.jpg) | ![N1 in place](stills/N1-debris-filter-inplace.jpg) | ![N2 in place](stills/N2-irradiation-capsule-inplace.jpg) |
+| I3: the plate across the resected angle and the fibula flap | N1: the nozzle under the rods and thimbles, on the core plate | N2: the capsule in the hydraulic tube, in the stack of rabbits |
+
+The printed part alone, enlarged, is in `stills/<ID>-anchor.jpg`.
+
+## The E2 vane, rebuilt to grade C
+
+The field thread's E2 model was grade D: an envelope of 16 vanes at 520 mm, a 140 mm span and a 115 mm chord. This
+thread rebuilt the 501F-class row-1 vane, the part PSM's GTOP7 upgrade prints in ABD-900AM, in
+[`vane/psm-gtop7-abd900-am-row1-vane/`](vane/psm-gtop7-abd900-am-row1-vane/). Its sources are in
+[`RECONSTRUCTION.md`](vane/psm-gtop7-abd900-am-row1-vane/RECONSTRUCTION.md):
+
+- the flow path and the count are stated in EPRI's free public report
+  [1011622](https://restservice.epri.com/publicdownload/000000000001011622/0/Product) (W501FC first-stage nozzle,
+  2005): hub and tip diameters 66.61 and 79.70 in, so a 166 mm span, and 32 single-vane segments;
+- the mean section is digitized from its Fig. 2-5 and scaled two independent ways, by the pitch and by Fig. 2-7's
+  surface lengths, which agree within 2.7%. That gives a 247 mm chord, a 142 mm axial chord and a 57 degree stagger;
+- the shrouds, rails and cavities are scaled from the report's photos by the stated span. The 48 in-wall channels
+  stand in for PSM's unpublished AM cooling, which stays plausible (D).
+
+The rebuilt vane is twice the field model's chord, too big for FT-1 even as a full-size slice. Its print suggestion
+is now a trailing-edge coupon.
+
+## Anatomy
+
+BodyParts3D 4.0, &copy; The Database Center for Life Science, licensed under
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+([dbarchive.biosciencedbc.jp](https://dbarchive.biosciencedbc.jp/en/bodyparts3d/download.html)). It is a reference
+adult body, not a patient. The I1 scene uses L3, L4, L5, the L3-L4 and L5-S1 discs and the sacrum, plus the L4-L5
+disc to size the disc space before it is removed. The I3 scene uses the mandible, the lower and upper teeth and the
+maxilla. The meshes are decimated, cut and placed by [`i1_cage.py`](scripts/i1_cage.py) and [`i3_plate.py`](scripts/i3_plate.py). The resections, the fibula flap
+and the hardware are drawn by this thread, grade D.
+
+## Fidelity
+
+These are the component grades per scene, from each shot's `scene.json`; the mesh bundle's GLB nodes carry the same
+grade per component. The anchors keep their field thread's grade, except E2's vane, which is rebuilt. The
+surroundings are mostly D, with B where a dimension or a count is published: the PWR lattice, E2's vane ring and the
+BodyParts3D anatomy.
+
+<!-- FIDELITY_TABLE -->
+
+## Test order
+
+The order comes from thread 3's matrix, `qualification/cross-field/test_matrix.csv` on
+[`claude/issue-638-20261223-0210`](https://github.com/vertical-cloud-lab/digital-alloy-lab/tree/claude/issue-638-20261223-0210/qualification/cross-field)
+([PR 642](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/642), issue 638), at the commit named in
+[`test_order.csv`](test_order.csv). [`scripts/test_order.py`](scripts/test_order.py) reads the matrix's part-level
+rows that have a sequence number and writes `test_order.csv`, mapping each row to a station. If the matrix is
+missing, it falls back to this thread's own order and labels every row "provisional"; no row here is provisional.
+Every frame of a test animation names its source commit.
+
+This thread polled the matrix every 30 minutes. The renders started at `374a6203`. At `bdcf240a` the order and the
+rows stayed the same: only notes and one standard's wording changed (I3-T02's "dimensional measurements of
+worst-case devices"). The captions read `test_order.csv` when the cut is composed, so they name the latest commit.
+
+| Part | Stations in order: matrix row, test, what the station shows |
+|---|---|
+| `E1-h2-burner` | 1. T02 CT and dimensional inspection of every article (CT scanner); 2. T03 proof and helium leak test of the fuel circuit (proof and helium leak stand); 3. T04 flow calibration of each circuit (flow bench, tip down into a basin); 4. T09 cut-up of one article (saw, then a polished section); 5. T05 atmospheric combustion rig (atmospheric combustion rig, flame); 6. T06 high-pressure single-burner rig at engine pressure and preheat, hydrogen blends to 100 % (high-pressure rig: steel vessel cut open, quartz liner, flame); 7. T07 post-rig inspection (CT scanner again); 8. T08 engine validation (true-scale 501F-class engine, casing cut, push-in); 9. T10 field validation (site engine with generator, stack and borescope cart; push-in) |
+| `E2-cooled-vane` | 1. T02 CT and dimensional inspection (CT scanner); 2. T03 water flow test of the cooling circuit and hot-air thermography of the channels (water flow and hot-air thermography, IR monitor); 3. T04 metallurgical cut-up of one vane (saw, then a polished section); 4. T05 coat the test vanes (plasma spray gun over a turntable); 5. T06 engine validation (true-scale 501F-class engine, casing cut, push-in); 6. T07 field validation (site engine with generator, stack and borescope cart; push-in) |
+| `I1-interbody-cage` | 1. T02 CT and dimensional inspection of the test cages (CT scanner); 2. T03 static axial compression of the worst-case construct (ASTM F2077 blocks in a load frame, axial); 3. T04 static compression-shear of the worst-case construct (the same on a 45 degree fixture); 4. T05 static torsion of the worst-case construct (the same with the ram turning); 5. T06 dynamic axial compression to 5,000,000 cycles (axial cycling); 6. T07 dynamic compression-shear to 5,000,000 cycles (compression-shear cycling); 7. T08 dynamic torsion to 5,000,000 cycles (torsion cycling); 8. T09 subsidence into polyurethane foam blocks (cage pressed into foam blocks); 9. T10 expulsion (cage pushed out between foam blocks); 10. T11 impaction (inserter driving the cage in); 11. T12 wear debris assessment of the three dynamic series (beaker, filter and microscope) |
+| `I3-patient-specific` | 1. T02 optical 3D scan of the test plates against their CAD (structured-light scanner over a turntable); 2. T03 static four-point bending of the worst-case plate against the predicate (ASTM F382 four-point rollers); 3. T04 bending fatigue of the worst-case plate against the predicate (the same, cycling); 4. T08 per-patient release, each patient a lot of one (the plate on a printed model of the patient's jaw, with witness coupons) |
+| `N1-debris-filter` | 1. T02 CT and dimensional inspection of each nozzle (CT scanner); 2. T03 dye penetrant and visual inspection; 50x microstructure of a witness section (dye penetrant under a UV lamp); 3. T04 mechanical tests of the nozzle (load frame); 4. T05 pressure drop (hydraulic flow loop); 5. T06 debris capture efficiency with standard debris sets (flow loop with debris injection); 6. T07 full-assembly flow endurance (full-assembly loop with 264 rods); 7. T08 GSI-191 in-vessel test (loop with a fiber bed on the nozzle); 8. T10 fabricate and insert lead use assemblies (true-scale PWR core; the mast lowers the assembly; push-in); 9. T11 lead use (spent-fuel pool, underwater camera circling) |
+| `N2-irradiation-capsule` | 1. T02 dimensional and visual inspection of every component (micrometer and surface plate); 2. T03 CT of housings and caps (CT scanner); 3. T04 out-of-pile burst tests of sample capsules (burst stand: the capsule ruptures); 4. T05 hydrostatic pressure test of the welded capsules for insertion (hydrostatic proof stand); 5. T06 helium leak test of each sealed capsule (proof and helium leak stand); 6. T09 first irradiation (true-scale HFIR core cut open, the capsule lowered into the flux trap; push-in); 7. T10 post-irradiation examination (hot cell: window, tongs, saw; the capsule cut open) |
+
+One mesh plays every article in a sequence. The matrix tests several articles per row (six or more constructs per
+ASTM F2077 test, sample capsules for N2's burst), and the narration says so where it matters.
+
+The engine and reactor tests (E1-T08 and T10, E2-T06 and T07, N1-T10 and T11, N2-T09) are drawn at true scale:
+
+- a 501F-class engine with a cut casing, and a site engine with a generator, stack and borescope cart;
+- a PWR core of about 157 assemblies with the refueling mast;
+- the spent-fuel pool with an underwater camera;
+- HFIR's core.
+
+The camera starts wide and pushes in on the part. The matrix leaves these runs to the engine maker, the utility or
+the reactor, so the narration says whose run it is.
+
+## Visibility
+
+`measure_visibility` in [`scripts/lib.py`](scripts/lib.py) samples points on the anchor's surface, area weighted:
+900 for the assembly shots, 700 for the test sequences. For each frame it keeps the samples that face the camera
+and are not hidden by the anchor itself. It then counts how many are inside the frame and not hidden by any opaque
+object. Ghosted objects (`ghost` >= 0.5), cutters and objects flagged `no_occlude` do not count. The visible
+fraction is that count over the camera-facing samples.
+
+These are the ways each shot keeps the part visible:
+
+- occluders are ghosted as they arrive or once the part is in place;
+- sections are cut with live booleans: the HFIR sector, E2's open sector, the cut-up and hot-cell stations;
+- the camera is planned per shot: it is fit to the exploded stack, then pushed in on the part. For a small part in
+  a big fixture, the station frames the fixture's working zone (`fit_pts`).
+
+The minimum per shot, and per test station, is in [`visibility_summary.csv`](visibility_summary.csv). The per-frame
+CSVs are in the release.
+
+<!-- VIS_TABLE -->
+
+## Evidence beside the renders
+
+Each part's cut ends with an evidence panel: this thread's render of the part in place, beside public images of the
+real part, its system or its tests. Every image is credited in [`evidence_credits.csv`](evidence_credits.csv) and on
+the panel itself. The panels are in [`stills/`](stills/) as `<ID>-evidence.jpg`.
+
+- **E1:** NASA Lewis's 1998 multipoint lean direct injection array (C-98-1740) and laminated injector (C-98-1739),
+  public domain. They are the same many-small-jets idea before printing, not the Stuttgart part. The catalog render
+  is beside them. The Stuttgart paper (E3S Web Conf. 663, 01012, CC BY 4.0) has photos of the part and its flames,
+  but its site serves a bot check (DataDome) to the runner and through the lab's tunnel. This thread stopped there,
+  so the paper is linked, not shown.
+- **E2:** an internally cooled HPT nozzle guide vane from a V2500 (Olivier Cleynen, Wikimedia Commons, CC BY-SA
+  3.0). Beside it are this thread's grade C rebuild and the field thread's earlier grade D envelope. EPRI's report is
+  copyrighted (a free download), so it is linked.
+- **I1, I3:** only the catalog reconstructions. Stryker's and KLS Martin's photos are copyrighted, so they are
+  linked through the FDA 510(k) summaries (K152304, K163579). No openly licensed photo of either device turned up, and
+  no patient images are used.
+- **N1:** Westinghouse's patent US 11,120,918 B2, Figs. 1 and 4 (public domain), and the catalog render. Its AMBN
+  flysheet photos are copyrighted and linked.
+- **N2:** DOE's photo of ORNL's printed 316H capsule housing (energy.gov, credited), plus ORNL's HFIR core plan and
+  fuel-element photo (Wikimedia Commons, public domain). Representative footage of HFIR's pool and core comes from a
+  DOE video (public domain).
+- **Intro:** NASA Glenn's GRX-810 time-lapse (public domain) shows how the parts are made.
+
+No publisher PDF is committed; papers are linked by DOI.
+
+## Narration
+
+[`scripts/narration.py`](scripts/narration.py) holds the caption text per part: the assembly, the exploded view,
+each test by thread 3's row id, and the evidence. Every number in it is from the part records, the vane rebuild or
+the notes in thread 3's matrix. Its `SAY` table rewrites tokens for the voice: "CT" as letters, "ASTM F2077" as
+"F twenty seventy-seven", "Ti-6Al-4V" as "titanium six four", and so on. The voice is
+[Piper](https://github.com/rhasspy/piper) TTS with the LJSpeech voice (public domain), synthesized per line. The
+captions are timed to it as `.srt` files and burned in. Charts on the test stations are illustrative curves; their
+notes carry the sourced numbers.
+
+## Candidates for an Unreal pass on BYU's supercomputer
+
+These are draft renders: Cycles on a 4-core runner at 960 x 540 and 6 samples with denoising, so glass, ghosting
+and big scenes show noise and flat light. The shots that would gain most from an Unreal pass, with real-time path
+tracing, Lumen, Nanite-scale geometry and volumetrics, are:
+
+<!-- UNREAL_LIST -->
+
+## Rebuilding
+
+The scripts run in Blender 4.5 LTS (bundled Python), plus plain Python with Pillow, NumPy, ffmpeg and Piper for the
+cuts. They read the field threads' meshes from `$FIELD_MESHES` (default `/tmp/fieldmeshes/x`, the three releases
+unzipped) and BodyParts3D's OBJs from `$BP3D_OBJ` (default `/tmp/bp3d/obj`).
+
+```bash
+cd assemblies/cross-field/scripts
+B=blender   # 4.5 LTS
+$B -b -P shot.py -- --part e1_burner --shot exploded --out OUT/e1_burner/exploded --quality still
+$B -b -P shot.py -- --part e1_burner --shot assembly --out OUT/e1_burner/assembly --measure
+$B -b -P shot.py -- --part e1_burner --shot assembly --frames 120 --quality still --out OUT/e1_burner/inplace
+$B -b -P tests.py -- --part e1_burner --out OUT/e1_burner/tests --measure
+python test_order.py          # re-read thread 3's matrix (fetch its branch first)
+python compose.py stills && python compose.py evidence && python compose.py part e1_burner && python compose.py full
+python summary.py && python summary.py fidelity && python bundle.py
+```
+
+The parts are `e1_burner`, `e2_vane`, `i1_cage`, `i3_plate`, `n1_nozzle` and `n2_capsule`.
+[`stations.py`](scripts/stations.py) holds this thread's new test stations: the engine, rig, spine, foam, plate,
+loop, reactor, pool, HFIR and hot-cell stations. [`tests.py`](scripts/tests.py) holds PR 598's stations (CT,
+pressure, flow, cut-up) and lays out any sequence.
