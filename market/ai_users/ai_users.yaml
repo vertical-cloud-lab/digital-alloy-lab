@@ -1,0 +1,878 @@
+# AI organizations that could use the lab's cloud facilities (DAL issue 573, follow-up to
+# https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/573#issuecomment-7874799506).
+#
+# One entry per organization and ask. build_ai_users.py ranks them by likelihood x value and writes
+# ai_users.csv. Rules: public sources only; a person is named only where a linked public source shows
+# them speaking on the program in question, never staff at the lab's partners (Meta is one, through the
+# BoTorch letter) or at national labs; no e-mail addresses, phone numbers or street addresses.
+#
+# Scores (1-5), as README.md explains:
+#   likelihood: a pilot run, a credit or grant award, or a signed letter of collaboration within about six
+#     months of a good ask. 5: an open application, waitlist or grant the lab can enter now, which fits what
+#     the lab does; 4: has run its AI on an outside or cloud lab, or invites outside experimental partners,
+#     and the lab has a link (an application in, a shared partner, an expressed interest); 3: needs outside
+#     experiments, but there is no open call or link; 2: experiments in-house only, or a field the lab
+#     doesn't serve, or so large that a small lab is unlikely to be heard; 1: a competitor, or no public
+#     interest in experiments.
+#   value: 5: could fund sustained use (repeat campaigns, six-figure awards or more) and bring national
+#     visibility; 4: credits, tools or a platform listing from a major organization, or a strong letter;
+#     3: a credible pilot user or collaborator; 2: indirect (a network or data exchange); 1: minimal.
+
+targets:
+  - id: anthropic-mhs
+    org: Anthropic
+    program: Model Hardware Standard (MHS) research preview
+    category: frontier-ai-lab
+    hq: San Francisco, CA
+    region: us
+    advertised: >-
+      Previewed MHS on 27 Aug 2026, "a shared specification for AI agents to safely operate physical devices",
+      opened to "a first group of scientific research labs and advanced manufacturers". Its examples run from
+      drug-discovery assays to laser calibration on a quantum computer. Arm became a co-developer on 16 Dec 2026.
+    outside_lab_use: >-
+      Partners ran experiments through MHS: Carnegie Mellon ran dose-response experiments about three times
+      faster, Genentech automated a protein assay, and QuEra stabilized lasers in its quantum computers.
+      Universal Robots, Raspberry Pi, AWS, Automata, Tecan and others are adding MHS support.
+    could_run: >-
+      MHS drivers for the VCL's instruments that already have interfaces (Universal Robots, MiR, OT-2 and CubXL,
+      per byu-vcl #380), the Raspberry Pi cameras that read the atomizer's closed controls (Universal Robots and
+      Raspberry Pi are both adding MHS support), and later the desktop LPBF printer's laser and stages. Agents
+      would run powder and print campaigns under per-device safety limits.
+    gain: >-
+      A metals and additive-manufacturing site for its safety evaluations, with hazards that biology labs
+      don't have (fine metal powder, inert gas, a melt, a laser), and fault data from real runs. No named
+      partner works in metals or materials.
+    ask: >-
+      A place in the research preview, then a letter of collaboration naming the lab as an MHS pilot site for
+      metal powder and printing.
+    role: MHS research preview team (Anthropic's Beneficial Deployments team)
+    named_speaker:
+      name: Alek Kemeny
+      title: Beneficial Deployments, Anthropic; started MHS with HHMI Janelia
+      link: https://www.anthropic.com/news/model-hardware-standard-research-preview
+    channel: >-
+      The interest form linked from the MHS post (anyone can apply to the waitlist).
+    github_hint: >-
+      byu-vcl #380's recommendations already say to publish one MCP driver per instrument and make them
+      MHS-compatible once the standard opens.
+    likelihood: 5
+    likelihood_reason: Open waitlist for research labs and advanced manufacturers, and the lab runs two of the vendors' hardware.
+    value: 4
+    value_reason: Early access to a standard backed by Anthropic and Arm, and a visible pilot.
+    email_draft: 5
+    email_hook: >-
+      Your MHS preview names laser calibration and advanced manufacturers, but none of its partners works with
+      metal powder or printing.
+    sources:
+      - https://www.anthropic.com/news/model-hardware-standard-research-preview
+      - https://www.anthropic.com/news/model-hardware-standard-arm
+      - https://github.com/vertical-cloud-lab/byu-vcl/blob/db24bf3/outputs/issue-380-open-science-ai/RECOMMENDATIONS.md
+    notes: >-
+      The preview post lists Genentech, the Baker and Pinglay labs at the University of Washington, Carnegie
+      Mellon, HHMI Janelia, QuEra and Tetsuwan Scientific as partners, and Hugging Face and Raspberry Pi as early
+      adopters. Proposal (the lab's own): start with the camera and robot-arm drivers, which need no change to
+      the atomizer.
+
+  - id: anthropic-science
+    org: Anthropic
+    program: AI for Science program, Claude Conjectures and guest investigators
+    category: frontier-ai-lab
+    hq: San Francisco, CA
+    region: us
+    advertised: >-
+      Claude Science, an AI workbench for scientists (30 Jun 2026, built for the life sciences), and 10,000 free
+      and discounted Claude seats for academic scientists. $150 million over three years for the Genesis Mission
+      (8 Oct 2026). Since 28 Oct 2026, NSF, Sloan, Simons, Schmidt Sciences and others hand out its credits. Claude
+      Conjectures (17 Dec 2026): several hundred biology conjectures found by thousands of Claude agents, with up
+      to $100 million in grants for labs that test them.
+    outside_lab_use: >-
+      Conjectures grants pay outside labs to run the experiments: $120,000 in cash (up to $20,000 of it for
+      indirect costs) plus $100,000 in Claude credits per accepted project, for academic or nonprofit labs.
+      Anthropic also tests conjectures in its own lab.
+    could_run: >-
+      A materials counterpart to Conjectures: conjectures about alloys (printability, crack-free compositions with
+      fewer critical minerals), checked on the lab's powder-to-tensile line, with every result published,
+      including null results, as Conjectures asks.
+    gain: >-
+      A verifier lab outside biology, and evidence that its agents' conjectures hold up in metals.
+    ask: >-
+      Credits through the AI for Science program (applied 6 Nov 2026), a guest-investigator stint for a lab
+      member, and a call about extending Conjectures to materials with the lab as a test site.
+    role: AI for Science program; the science team that runs Claude Conjectures
+    channel: >-
+      The AI for Science application (already filed); the guest investigators program, reopened 17 Dec 2026.
+    github_hint: >-
+      byu-vcl #325 (the AI for Science application) and #326 (Claude Science); the digital-wetlab funding notes
+      list Anthropic's credits (up to $50K, reviewed monthly).
+    likelihood: 4
+    likelihood_reason: The credit application is in and the programs are open, but they focus on biology.
+    value: 4
+    value_reason: Credits now, and Conjectures-sized grants if a materials edition comes.
+    email_draft: 1
+    email_hook: >-
+      Claude Conjectures pays labs to test agents' biology conjectures, and metals have nothing like it yet.
+    sources:
+      - https://www.anthropic.com/conjectures
+      - https://www.anthropic.com/news/claude-science-ai-workbench
+      - https://www.anthropic.com/news/genesis-mission-commitment
+      - https://www.anthropic.com/news/ai-for-science-expands-foundations-research-institutions
+      - https://support.claude.com/en/articles/11199177-anthropic-s-ai-for-science-program
+      - https://github.com/vertical-cloud-lab/byu-vcl/issues/325
+    notes: >-
+      Conjectures grants need an academic or nonprofit affiliation, the institution's approval, and Claude
+      Enterprise or Team access (the Team plan for scientists counts). Reviews start in the first week of January
+      2027. All current conjectures are biology; the VCL's wet lab could apply for one that fits its liquid
+      handling. The AI for Science help page says the program focuses on biology and the life sciences, and none
+      of the 20 partners named on 28 Oct 2026 works on materials. NSF and Schmidt Sciences now distribute its
+      credits, a second route. Proposal (the lab's own): a materials edition of Conjectures.
+
+  - id: microsoft-discovery
+    org: Microsoft
+    program: Microsoft Discovery (agentic R&D platform)
+    category: science-platform
+    hq: Redmond, WA
+    region: us
+    advertised: >-
+      Microsoft Discovery became generally available at Build on 2 Jun 2026, for agentic R&D in materials,
+      energy, life sciences, semiconductors and advanced manufacturing. A desktop app for academic labs is in
+      preview on GitHub.
+    outside_lab_use: >-
+      PNNL plugs Discovery into its laboratory automation, and Ginkgo Bioworks says researchers will soon plan
+      experiments in Discovery and run them on Ginkgo Cloud Lab "no in-house automation required". Yale
+      ran the experiments for a flow-battery molecule campaign, and Cambridge Consultants shows a closed loop with
+      physical lab systems.
+    could_run: >-
+      A lab back end for metals: Discovery agents propose alloy compositions and the lab atomizes, prints and
+      tests them, the way Ginkgo's cloud lab serves biology.
+    gain: >-
+      A metals and additive-manufacturing lab its materials and manufacturing customers can send work to. Its
+      named lab back ends are in biology and chemistry.
+    ask: >-
+      A pilot connector and a listing among Discovery's lab partners, Azure credits for the agents, and a letter
+      of collaboration.
+    role: Microsoft Discovery & Quantum, product innovation and partner ecosystem
+    named_speaker:
+      name: Aseem Datar
+      title: Corporate Vice President of Product Innovation, Microsoft Discovery & Quantum; wrote the GA post
+      link: https://azure.microsoft.com/en-us/blog/announcing-microsoft-discovery-general-availability-and-microsoft-discovery-app-preview/
+    channel: >-
+      The Discovery app (GitHub) to build a working connector first; then the partner program.
+    github_hint: >-
+      The workshop's sponsor list names Microsoft for its AI-for-science programs (structural-alloy-sdl-workshop
+      PR 2).
+    likelihood: 4
+    likelihood_reason: Already connects outside automated labs (Ginkgo, PNNL), and its app is aimed at academic labs.
+    value: 4
+    value_reason: A platform listing and credits from a major organization.
+    email_draft: 2
+    email_hook: >-
+      Discovery can already send biology experiments to Ginkgo's cloud lab, and it has no metals lab to send
+      materials work to.
+    sources:
+      - https://azure.microsoft.com/en-us/blog/announcing-microsoft-discovery-general-availability-and-microsoft-discovery-app-preview/
+      - https://redmondmag.com/articles/2026/06/02/microsoft-discovery-hits-ga.aspx
+    notes: >-
+      Proposal (the lab's own): build the connector on the lab's MCP drivers, so the same drivers serve MHS and
+      Discovery.
+
+  - id: lila-sciences
+    org: Lila Sciences
+    program: AI Science Factories (autonomous labs)
+    category: ai-lab-startup
+    hq: Cambridge, MA
+    region: us
+    advertised: >-
+      Its AI-run lab proposed, made and screened 2,942 green-hydrogen catalysts in three months (25 Sep 2026).
+      Amazon chose Lila's autonomous labs for Amazon Discovery Labs, up to $100 million (1 Dec 2026). It
+      screened magnet candidates with NVIDIA's ALCHEMI and makes sputtered thin-film samples (Jun 2026).
+    outside_lab_use: >-
+      Runs its own labs, for biology, chemistry and materials; it sells that capacity to Amazon. No bulk
+      metal powder or printing line is described.
+    could_run: >-
+      The bulk and printed step for metals it discovers as thin films or simulations: atomize a few hundred grams
+      of a lead composition, print it, and measure density and tensile properties.
+    gain: >-
+      A route from thin films to printed parts, which Amazon's "works in the real world" test asks for.
+    ask: >-
+      A pilot: two or three of its alloy leads made into powder and printed, with a letter of collaboration.
+    role: Materials science lead for its autonomous labs, or its partnerships team
+    named_speaker:
+      name: Geoffrey von Maltzahn
+      title: Co-founder and CEO; quoted on Amazon Discovery Labs
+      link: https://press.aboutamazon.com/2026/12/amazon-launches-discovery-labs-to-find-new-materials-faster
+    channel: >-
+      A warm introduction through its co-founder at MIT, whose MRS keynote byu-vcl #496 prepared a question for.
+    github_hint: >-
+      Your note on the workshop's sponsor list: "Lila (interest, no lab yet)"; byu-vcl #496.
+    likelihood: 4
+    likelihood_reason: It has expressed interest in self-driving-lab efforts (your note), and it lacks a structural-alloy line.
+    value: 4
+    value_reason: A well-funded user with Amazon problems to solve, and a strong letter.
+    email_draft: 3
+    email_hook: >-
+      Your labs found 2,942 catalysts in three months, and Amazon now asks that discoveries work outside the lab.
+    sources:
+      - https://www.lila.ai/news/amazon-taps-lilas-autonomous-labs-for-nine-of-its-hardest-problems
+      - https://www.lila.ai/news/how-an-ai-run-lab-cracked-open-green-hydrogens-catalyst-problem
+      - https://press.aboutamazon.com/2026/12/amazon-launches-discovery-labs-to-find-new-materials-faster
+      - https://blogs.nvidia.com/blog/ai-for-science-software-cuda/
+      - https://github.com/vertical-cloud-lab/structural-alloy-sdl-workshop/pull/2#issuecomment-4894418097
+      - https://github.com/vertical-cloud-lab/byu-vcl/issues/496#issuecomment-7354112176
+    notes: >-
+      Open: whether Lila's materials work includes structural alloys at all; the workshop note says it had no
+      structural-alloy lab as of Jul 2026.
+
+  - id: openai
+    org: OpenAI
+    program: OpenAI for Science
+    category: frontier-ai-lab
+    hq: San Francisco, CA
+    region: us
+    advertised: >-
+      Started a science blog (15 Nov 2026) that lists its results in mathematics and physics, among them a proof
+      addressing the Navier-Stokes problem. On 26 Oct 2026 it released results in mathematics, computer science
+      and physics and asked outside experts to form groups to check and explain them, alongside a $5 million
+      Simons Foundation initiative. GPT-Rosalind for the life sciences. For Genesis Mission researchers at
+      national laboratories and universities: $4 million in Codex access, $3 million in API support for two large
+      scientific campaigns, and up to $10 million in API use for $2.5 million spent.
+    outside_lab_use: >-
+      Twice ran its models on outside automated labs: GPT-5 on Ginkgo Bioworks' cloud lab (5 Feb 2026; 36,000
+      reaction compositions on 580 plates, protein cost down 40%), and GPT-5.4 with Molecule.one's Maria lab
+      (17 Jun 2026; 10,080 reactions, a new additive for Chan-Lam coupling).
+    could_run: >-
+      A metals lab-in-the-loop campaign of the same kind: the model proposes aluminum compositions with fewer
+      critical minerals, the lab atomizes, prints and tests them, and the data goes back each round.
+    gain: >-
+      Its first result in metals, after biology and chemistry, and a physical check on materials claims.
+    ask: >-
+      API credits and a co-designed campaign, written up for its science blog; a letter of collaboration.
+    role: OpenAI for Science, research partnerships
+    channel: >-
+      OpenAI for Science's academic collaborations; its Genesis Mission commitments.
+    github_hint: >-
+      byu-vcl #380's quotes (OpenAI for Science, the Genesis commitments, GPT-Rosalind).
+    likelihood: 3
+    likelihood_reason: Pairs with outside labs, but those were large high-throughput labs; no open call found.
+    value: 5
+    value_reason: A co-authored result with OpenAI would bring credits and national visibility.
+    email_draft: 1
+    email_hook: >-
+      GPT-5 ran 36,000 reactions on Ginkgo's cloud lab and GPT-5.4 ran 10,080 on Molecule.one's; metals are the
+      obvious next test.
+    sources:
+      - https://openai.com/index/gpt-5-lowers-protein-synthesis-cost/
+      - https://openai.com/index/ai-chemist-improves-reaction/
+      - https://openai.com/index/our-new-blog-for-science/
+      - https://openai.com/index/advancing-the-next-era-of-national-science/
+      - https://openai.com/science/
+      - https://openai.com/index/building-scientific-understanding-with-academic-communities/
+    notes: >-
+      The Ginkgo post's "what's next" stays in biology. The lab plans up to three compositions a day (the
+      proposal's target, not yet reached), far fewer than a plate-based lab, so the pitch is fidelity (printed
+      parts and tensile data), not volume.
+
+  - id: amazon-discovery-labs
+    org: Amazon
+    program: Amazon Discovery Labs (with AWS)
+    category: science-platform
+    hq: Seattle, WA
+    region: us
+    advertised: >-
+      Amazon Discovery Labs (1 Dec 2026): up to $100 million for materials research across Amazon, run on Lila
+      Sciences' AI and robotic labs, starting with data-center cooling, lower-carbon fuels, packaging coatings
+      and flaws in quantum-computing materials. "A material only counts as a discovery when it works in the real
+      world." AWS plans to offer the same setup to other companies in the second half of 2027.
+    outside_lab_use: >-
+      Buys autonomous-lab capacity from Lila rather than building its own. AWS is also adding MHS support to its
+      agent toolkit (Strands).
+    could_run: >-
+      Metal problems in Amazon's businesses that Lila's labs don't cover, such as printed aluminum alloys for
+      heat exchangers and cold plates (a lab proposal, not one of Amazon's announced programs).
+    gain: >-
+      A metals and printing step, tested as printed parts, for the "works in the real world" rule.
+    ask: >-
+      A call about a metals program, and AWS research credits for the lab's agents and data.
+    role: Amazon Discovery Labs program lead (Amazon Sustainability science)
+    named_speaker:
+      name: Kommy Weldemariam
+      title: Chief scientist, Amazon Sustainability; quoted on Discovery Labs
+      link: https://press.aboutamazon.com/2026/12/amazon-launches-discovery-labs-to-find-new-materials-faster
+    channel: >-
+      Through Lila, if the Lila pilot starts; otherwise AWS's research and startup programs.
+    github_hint: >-
+      The workshop's sponsor list names AWS for cloud credits and HPC support.
+    likelihood: 3
+    likelihood_reason: Buys outside lab capacity, but through one partner; a metals program would be new.
+    value: 5
+    value_reason: A program of up to $100 million that wants materials proven in real use.
+    email_draft: 2
+    email_hook: >-
+      Discovery Labs counts a material only when it works in the real world, and for metals that means a printed,
+      tested part.
+    sources:
+      - https://press.aboutamazon.com/2026/12/amazon-launches-discovery-labs-to-find-new-materials-faster
+      - https://www.lila.ai/news/amazon-taps-lilas-autonomous-labs-for-nine-of-its-hardest-problems
+      - https://www.anthropic.com/news/model-hardware-standard-arm
+    notes: >-
+      Proposal (the lab's own): printed aluminum heat exchangers fit the cooling program's aim, but Amazon's
+      announced cooling work is on coolants.
+
+  - id: google-deepmind
+    org: Google DeepMind
+    program: Science unit and its UK automated materials lab
+    category: frontier-ai-lab
+    hq: London, UK, and Mountain View, CA
+    region: international
+    advertised: >-
+      Announced its first automated lab, in the UK in 2026, for materials science: Gemini directing robots to make
+      and measure hundreds of materials a day (superconductors, semiconductors, solar cells). Earlier, GNoME
+      predicted 2.2 million crystals (2023).
+    outside_lab_use: >-
+      GNoME's predictions were checked by Berkeley Lab's autonomous lab (2023); the new lab is its own.
+    could_run: >-
+      Metals outside its lab's scope: bulk alloys and printed parts, to check predicted metallic phases and
+      their processing.
+    gain: >-
+      Structural-metal data with printing and tensile results, which its planned lab doesn't make.
+    ask: >-
+      A data collaboration on alloys and a letter; Google Cloud research credits.
+    role: Science unit (materials), or the UK lab's research lead
+    named_speaker:
+      name: Pushmeet Kohli
+      title: Co-author of the post announcing the automated lab
+      link: https://deepmind.google/blog/strengthening-our-partnership-with-the-uk-government-to-support-prosperity-and-security-in-the-ai-era/
+    channel: >-
+      A warm introduction; your note lists Google DeepMind among possible workshop sponsors.
+    github_hint: >-
+      Your workshop note ("Could also consider Google Deepmind"); genesis-mission-gotchas.md lists A-Lab with
+      DeepMind as a peer.
+    likelihood: 3
+    likelihood_reason: Has used an outside lab before, but is building its own; no open call.
+    value: 4
+    value_reason: A data partnership and credits from a major organization.
+    email_draft: 1
+    email_hook: >-
+      Your UK lab will make hundreds of functional materials a day, and structural alloys need powder, a printer
+      and a tensile frame instead.
+    sources:
+      - https://deepmind.google/blog/strengthening-our-partnership-with-the-uk-government-to-support-prosperity-and-security-in-the-ai-era/
+      - https://deepmind.google/blog/millions-of-new-materials-discovered-with-deep-learning/
+      - https://github.com/vertical-cloud-lab/structural-alloy-sdl-workshop/pull/2#issuecomment-4894418097
+    notes: >-
+      Open: no 2026 report found that the UK lab has opened.
+
+  - id: sandboxaq
+    org: SandboxAQ
+    program: Large Quantitative Models (AQChemSim, ReAQT)
+    category: computational-materials-ai
+    hq: Palo Alto, CA
+    region: us
+    advertised: >-
+      A $500 million CHIPS R&D award (17 Jun 2026) to screen millions of candidate materials and "select the most
+      promising to validate with lab partners", in four areas including rare-earth-free magnets. Its models plug
+      into Claude through MCP (18 May 2026).
+    outside_lab_use: >-
+      Says it validates with lab partners; none named in the award release.
+    could_run: >-
+      Small-batch atomized powders of its lead alloy compositions, printed and tested: magnet alloys free of rare
+      earths, or aluminum alloys with fewer critical minerals.
+    gain: >-
+      A US lab partner for metal validation, already reachable from the same agent tools (MCP).
+    ask: >-
+      A paid validation pilot under its CHIPS program, or a letter of collaboration.
+    role: Materials programs lead for the CHIPS award (lab partnerships)
+    channel: >-
+      Cold e-mail through its materials team; the MCP integration gives a technical first step.
+    github_hint: >-
+      None found in the lab's GitHub.
+    likelihood: 3
+    likelihood_reason: Says it needs lab partners for validation, but the lab has no link to it.
+    value: 4
+    value_reason: A funded program that needs paid validation work.
+    email_draft: 4
+    email_hook: >-
+      Your CHIPS award screens millions of materials and then validates the best with lab partners, including
+      magnets free of rare earths.
+    sources:
+      - https://www.sandboxaq.com/press/sandboxaq-us-department-of-commerce-500-million-chips-award
+      - https://www.sandboxaq.com/press/sandboxaq-integrates-its-quantitative-ai-models-with-anthropics-claude-via-mcp
+    notes: >-
+      Open: whether the lab's atomizer can make the magnet alloys SandboxAQ would pick; its runs so far are
+      aluminum and bronze.
+
+  - id: edison-scientific
+    org: Edison Scientific
+    program: Kosmos (AI scientist)
+    category: ai-scientist
+    hq: San Francisco, CA
+    region: us
+    advertised: >-
+      Kosmos, its AI scientist, is in use at several biopharma companies, including Incyte (19 May 2026).
+    outside_lab_use: >-
+      Says it worked with groups from Stanford, MIT, UCSF and other institutions to check that Kosmos proposes
+      and validates hypotheses at an expert level, and that a Nature paper showed a full lab-in-the-loop campaign
+      from disease to a new therapeutic (18 May 2026). Nothing in materials found.
+    could_run: >-
+      Kosmos hypotheses about aluminum alloys, tested on the lab's line; the lab already runs Edison jobs from
+      GitHub.
+    gain: >-
+      A materials case study with experiments behind it, outside biopharma.
+    ask: >-
+      A joint case study (Kosmos proposes, the lab tests), credits for the lab, and a letter.
+    role: Kosmos product or partnerships lead
+    named_speaker:
+      name: Andrew White
+      title: Co-founder; co-wrote "How We Built Kosmos"
+      link: https://labs.edisonscientific.com/research/how-we-built-kosmos/
+    channel: >-
+      The lab's existing account; this repo runs Edison jobs through its API.
+    github_hint: >-
+      This repo's edison-trajectories/ folder and the Edison rules in CLAUDE.md.
+    likelihood: 4
+    likelihood_reason: The lab is already a customer; a materials case study would be new for Edison.
+    value: 3
+    value_reason: A credible collaborator and case study.
+    email_draft: 4
+    email_hook: >-
+      Our lab already runs Edison jobs from GitHub, and we can test what Kosmos proposes about alloys in powder
+      and printed parts.
+    sources:
+      - https://edisonscientific.com/news/building-ai-native-biopharma-announcing-our-partnership-with-incyte-corporation-and-kosmos-for-r-d-teams
+      - https://labs.edisonscientific.com/research/how-we-built-kosmos/
+    notes: >-
+      Open: whether Edison wants a materials case study; its 2026 deals are all in biopharma.
+
+  - id: nvidia
+    org: NVIDIA
+    program: ALCHEMI (chemistry and materials), AI for science
+    category: science-platform
+    hq: Santa Clara, CA
+    region: us
+    advertised: >-
+      New ALCHEMI microservices for batched relaxation and molecular dynamics (Mar and Jun 2026); Lila Sciences
+      screened magnet candidates 50 times faster with them. NVIDIA is a founding member of CuspAI's AI Materials
+      Foundry (Jul 2026) and signed a Genesis Mission agreement (Dec 2025).
+    outside_lab_use: >-
+      Works through partners' labs (Lila) rather than its own.
+    could_run: >-
+      Checks of ALCHEMI-screened alloy candidates in printed metal: the lab supplies measured outcomes that
+      simulations are trained and judged against.
+    gain: >-
+      An experimental showcase for its materials stack in metals and additive manufacturing.
+    ask: >-
+      An academic hardware grant or credits, and a joint case study.
+    role: ALCHEMI product team, or higher-education and research developer relations
+    channel: >-
+      NVIDIA's academic grant program; the workshop's sponsor list names NVIDIA.
+    github_hint: >-
+      The workshop's sponsor list (NVIDIA: hardware grants and academic programs aligned with AI for materials).
+    likelihood: 3
+    likelihood_reason: Showcases partners' labs and runs academic programs, but has no link to the lab.
+    value: 4
+    value_reason: Hardware or credits and visibility from a major organization.
+    email_draft: 2
+    email_hook: >-
+      ALCHEMI made Lila's magnet screening 50 times faster, and a printed, tested alloy is the check a screen
+      most needs.
+    sources:
+      - https://blogs.nvidia.com/blog/ai-for-science-software-cuda/
+      - https://www.energy.gov/articles/energy-department-announces-collaboration-agreements-24-organizations-advance-genesis
+    notes: >-
+      A sponsor more than a user; listed because its tools would drive the experiments.
+
+  - id: meta
+    org: Meta
+    program: FAIR chemistry and the BoTorch/Ax team (an existing partner)
+    category: frontier-ai-lab
+    hq: Menlo Park, CA
+    region: us
+    advertised: >-
+      A founding member of CuspAI's AI Materials Foundry (Jul 2026). Its BoTorch team wrote a letter of
+      collaboration for the lab's Genesis proposal.
+    outside_lab_use: >-
+      Works with outside groups on materials data; its own labs are not described.
+    could_run: >-
+      BoTorch-driven alloy campaigns on the lab's line (already planned), with measured data shared back.
+    gain: >-
+      Real-world benchmark data for Bayesian optimization and materials models.
+    ask: >-
+      Extend the existing letter to a data collaboration.
+    role: The BoTorch team (existing contact); staff are not named here because Meta is a partner
+    channel: >-
+      The existing collaboration.
+    github_hint: >-
+      The proposal's Meta letter of collaboration (genesis-mission-proposal/flaime-genesis-proposal.tex).
+    likelihood: 4
+    likelihood_reason: An existing partner with a signed letter.
+    value: 3
+    value_reason: Adds a data collaboration to a partnership that already exists.
+    email_draft: 4
+    email_hook: >-
+      Your team's letter for our Genesis proposal covered BoTorch; the next step is sharing the measured campaign
+      data.
+    sources:
+      - https://www.intelligentcio.com/north-america/2026/07/20/cuspai-launches-global-ai-materials-foundry-with-nvidia-meta-and-45-founding-partners/
+    notes: >-
+      Kept in the list so it is not approached twice; no staff names, per CLAUDE.md.
+
+  - id: cuspai
+    org: CuspAI
+    program: AI Materials Foundry
+    category: computational-materials-ai
+    hq: Cambridge, UK
+    region: international
+    advertised: >-
+      Launched the AI Materials Foundry on 20 Jul 2026 with more than 45 founding members (NVIDIA, Meta, Samsung,
+      Hyundai, Applied Materials and others), built on its MIRA platform for "full discovery cycles from design
+      through experimental validation". The UK's Henry Royce Institute joined as a founding member.
+    outside_lab_use: >-
+      Relies on members' labs for experimental validation.
+    could_run: >-
+      Metal powder and printing experiments as a US research member of the Foundry.
+    gain: >-
+      A US metals and additive-manufacturing lab among its members.
+    ask: >-
+      Research membership in the Foundry, or a pilot with one of its members.
+    role: AI Materials Foundry partnerships lead
+    channel: >-
+      The Foundry's membership process; it is hiring ecosystem and program staff (byu-vcl #155).
+    github_hint: >-
+      byu-vcl #155's startup landscape (CuspAI is computational and hires partnership roles).
+    likelihood: 3
+    likelihood_reason: Wants experimental members, but its founders are large firms and institutes; no link.
+    value: 3
+    value_reason: Network membership with possible campaigns.
+    email_draft: 4
+    email_hook: >-
+      Your Foundry runs design through experimental validation, and none of its research members prints metal in
+      the US.
+    sources:
+      - https://www.intelligentcio.com/north-america/2026/07/20/cuspai-launches-global-ai-materials-foundry-with-nvidia-meta-and-45-founding-partners/
+      - https://www.royce.ac.uk/news/royce-joins-cuspai-ai-materials-foundry/
+      - https://github.com/vertical-cloud-lab/byu-vcl/blob/claude/issue-155-20261009-0342/docs/startup-landscape/README.md
+    notes: >-
+      Open: the full member list and whether metals are in scope.
+
+  - id: questek
+    org: QuesTek Innovations
+    program: Computational alloy design (ICMD)
+    category: computational-materials-ai
+    hq: Evanston, IL
+    region: us
+    advertised: >-
+      Designed a printable, burn-resistant nickel superalloy with Stoke Space for its Zenith engine, "fully
+      qualified" (2 Apr 2025).
+    outside_lab_use: >-
+      Designs alloys and relies on partners to make and print them.
+    could_run: >-
+      Small powder lots and printed coupons of its aluminum alloy designs, to screen printability before a
+      supplier's larger run.
+    gain: >-
+      Fast, cheap screening of new compositions in powder and print.
+    ask: >-
+      A screening pilot and a letter of collaboration.
+    role: Additive-manufacturing alloy programs lead
+    channel: >-
+      Cold e-mail; company-landscape.md already lists it for a letter of collaboration.
+    github_hint: >-
+      company-landscape.md lists QuesTek as a computational alloy design partner.
+    likelihood: 3
+    likelihood_reason: Needs printing and testing for its designs, but no link to the lab.
+    value: 3
+    value_reason: A credible pilot user in alloys.
+    email_draft: 4
+    email_hook: >-
+      You took a designed alloy to a qualified rocket part with Stoke, and screening the next ones takes powder
+      and prints.
+    sources:
+      - https://www.prnewswire.com/news-releases/questek-innovations-delivers-breakthrough-burn-resistant-alloy-for-stoke-spaces-reusable-rocket-engines-302418536.html
+    notes: >-
+      Not a pure-AI company; listed because it designs alloys computationally and would use the lab the same way.
+
+  - id: project-prometheus
+    org: Project Prometheus
+    program: AI for physical engineering ("artificial general engineer")
+    category: computational-materials-ai
+    hq: San Francisco, CA
+    region: us
+    advertised: >-
+      CNBC reports it is building AI tools to help engineers design and manufacture physical products (Jun 2026);
+      its co-CEO said the work is compute intensive because "we need to, you know, create that data". It signed a
+      Genesis Mission agreement (Dec 2025).
+    outside_lab_use: >-
+      None public.
+    could_run: >-
+      Process-property data for printed metal parts, made to order, to train and check engineering models.
+    gain: >-
+      Real manufacturing data from a printer it can query, for a small fraction of a factory's cost.
+    ask: >-
+      A data pilot.
+    role: Head of data or manufacturing partnerships
+    named_speaker:
+      name: Jeff Bezos
+      title: Co-CEO; described the company to CNBC in Jun 2026
+      link: https://www.cnbc.com/2026/06/11/project-prometheus-bezos-bajaj-live-updates.html
+    channel: >-
+      A warm introduction; it shares little in public.
+    github_hint: >-
+      None found in the lab's GitHub.
+    likelihood: 2
+    likelihood_reason: Large and private, with no public interest in outside labs.
+    value: 5
+    value_reason: Says it needs to create physical-engineering data, and has the money to pay for it.
+    email_draft: 4
+    email_hook: >-
+      You said Prometheus has to create its own engineering data, and printed metal is data a small lab can make
+      to order.
+    sources:
+      - https://www.cnbc.com/2026/06/11/project-prometheus-bezos-bajaj-live-updates.html
+      - https://www.energy.gov/articles/energy-department-announces-collaboration-agreements-24-organizations-advance-genesis
+    notes: >-
+      Open: what data it creates and whether it buys any from outside.
+
+  - id: periodic-labs
+    org: Periodic Labs
+    program: Autonomous materials lab and the Neon model
+    category: ai-lab-startup
+    hq: Menlo Park, CA
+    region: us
+    advertised: >-
+      Periodic Neon (15 Sep 2026), a trillion-parameter model trained on its own lab data to read X-ray
+      diffraction, from high-throughput labs in Menlo Park that run around the clock to find superconductors and
+      magnets. Its site says it is also helping a semiconductor maker with heat dissipation on its chips. Signed a
+      Genesis Mission agreement (Dec 2025).
+    outside_lab_use: >-
+      Runs its own labs; its thesis is that its own lab data trains its AI. No outside lab use found.
+    could_run: >-
+      Bulk and powder processing of metallic candidates it finds (magnets), if any reach that stage.
+    gain: >-
+      Processing data beyond its synthesis line.
+    ask: >-
+      An introductory call; a letter if a fit appears.
+    role: Materials science lead
+    channel: >-
+      Your workshop note lists it as a possible sponsor.
+    github_hint: >-
+      Your workshop note ("Periodic Labs"); byu-vcl #155 tracks its hiring.
+    likelihood: 2
+    likelihood_reason: Builds its own lab and works on superconductors and magnets, not structural alloys.
+    value: 4
+    value_reason: A strong letter from a leading AI-for-materials lab.
+    email_draft: 3
+    email_hook: >-
+      Neon reads your diffraction data, and printed bulk samples are the step after a phase looks promising.
+    sources:
+      - https://periodic.com/news/building-labs-that-learn
+      - https://periodic.com/
+      - https://www.energy.gov/articles/energy-department-announces-collaboration-agreements-24-organizations-advance-genesis
+      - https://github.com/vertical-cloud-lab/structural-alloy-sdl-workshop/pull/2#issuecomment-4894418097
+    notes: >-
+      Open: whether its chip heat-dissipation work involves metal parts, where printed aluminum could help.
+
+  - id: radical-ai
+    org: Radical AI
+    program: Self-driving lab for alloys
+    category: ai-lab-startup
+    hq: New York, NY
+    region: us
+    advertised: >-
+      Is building New York's first fully autonomous materials lab, for about 100 AI-driven experiments a day, at
+      the Brooklyn Navy Yard (27 Jan 2026). Purdue's torch test of one of its alloys
+      showed 125 times the environmental survivability of the aerospace alloy C103. A TIME Best Invention of 2026,
+      and a Sandia partnership on hydrogen-separation materials (Sep 2026).
+    outside_lab_use: >-
+      Its own lab, with automated sample preparation (Makino, Aug 2026); Purdue tests its alloys.
+    could_run: >-
+      Powder and printed parts of its best alloys, to show whether they can be printed.
+    gain: >-
+      Printability data for its alloys.
+    ask: >-
+      A pilot on one alloy.
+    role: Alloy programs lead
+    channel: >-
+      A warm introduction; both labs work on AI-designed alloys.
+    github_hint: >-
+      edison-trajectories/radical-ai-assessment.md (a possible automation collaborator).
+    likelihood: 2
+    likelihood_reason: The closest peer in AI alloy discovery; it builds its own capabilities.
+    value: 3
+    value_reason: A credible pilot user with defense work.
+    email_draft: 3
+    email_hook: >-
+      Your lab makes alloys faster than anyone, and printing them is the step it doesn't cover.
+    sources:
+      - https://www.radical-ai.com/news
+      - https://www.governor.ny.gov/news/governor-hochul-celebrates-radical-ai-establishing-new-yorks-first-fully-autonomous-materials
+    notes: >-
+      Open: how Radical makes its samples, and whether it already has a powder or printing route.
+
+  - id: physical-superintelligence
+    org: Physical Superintelligence (PSI)
+    program: AI-native physics lab
+    category: ai-scientist
+    hq: Cambridge, MA
+    region: us
+    advertised: >-
+      Came out of stealth on 1 Sep 2026 as an AI-native physics lab. A staff member used early access to
+      Anthropic's Fable 5.2 to prove the 18-year-old Aaronson-Ambainis conjecture in quantum computing (Nov 2026).
+      Its revenue so far comes from simulating heat, power and water in data centers.
+    outside_lab_use: >-
+      None found. Its CEO said the company is working out "how to take computational results and validate them
+      with experiments in the most efficient way possible" (Nov 2026).
+    could_run: >-
+      Experimental checks of its physics predictions that involve metals, for example how heat moves through
+      printed aluminum parts of different grain structure.
+    gain: >-
+      A cheap, fast experimental loop for its computational results.
+    ask: >-
+      An introductory call and a small pilot if a prediction fits the lab's line.
+    role: Head of experimental validation, or the CEO
+    named_speaker:
+      name: Matt Pines
+      title: CEO; spoke to TechCrunch on validating computational results with experiments
+      link: https://techcrunch.com/2026/11/10/psi-is-trying-to-make-a-business-out-of-ai-driven-scientific-discovery/
+    channel: >-
+      Cold e-mail; it is in Cambridge, MA, near the Boston autonomous-lab community.
+    github_hint: >-
+      None found in the lab's GitHub.
+    likelihood: 3
+    likelihood_reason: Says it needs efficient experimental validation, but has no link to the lab.
+    value: 3
+    value_reason: A credible pilot user with funding and data-center work.
+    email_draft: 4
+    email_hook: >-
+      Your CEO said PSI is working out how to check computational results against experiments, and metals are an
+      inexpensive place to start.
+    sources:
+      - https://techcrunch.com/2026/11/10/psi-is-trying-to-make-a-business-out-of-ai-driven-scientific-discovery/
+      - https://theaiinsider.tech/2026/09/07/physical-superintelligence-raises-58m-to-develop-ai-physics-platform/
+    notes: >-
+      Proposal (the lab's own): heat flow in printed aluminum. The lab measures density and tensile properties
+      today, not thermal ones, so that would need a partner instrument.
+
+  - id: citrine-informatics
+    org: Citrine Informatics
+    program: AI platform for materials R&D (Catalyst, Apex)
+    category: computational-materials-ai
+    hq: Redwood City, CA
+    region: us
+    advertised: >-
+      Launched Catalyst and Apex (7 Jul 2026). Citrine says Apex has cut the experiments needed on complex
+      problems by up to 50%, and that its platform generates 70,000 experiment suggestions a month. Its
+      Capgemini partnership runs "from PFAS-free coatings to cost-resilient alloys".
+    outside_lab_use: >-
+      Its customers run the suggested experiments in their own labs.
+    could_run: >-
+      Experiments for customers or academic users who have no metals lab: Citrine suggests alloy compositions,
+      and the lab makes and tests them.
+    gain: >-
+      A place to send alloy experiments that its customers can't run themselves.
+    ask: >-
+      A referral pilot, platform access for the lab, and a letter of collaboration.
+    role: Academic and startup programs lead
+    named_speaker:
+      name: Greg Mulholland
+      title: CEO; quoted on Catalyst and Apex
+      link: https://chemanager-online.com/en/news/citrine-launches-catalyst-and-apex-to-make-ai-easier-for-materials-scientists-to-use-and-trust
+    channel: >-
+      Its academic and startup pilot programs; company-landscape.md already lists it as a possible partner.
+    github_hint: >-
+      company-landscape.md (Citrine as a possible partner with an academic program).
+    likelihood: 3
+    likelihood_reason: Runs academic and startup programs, but its customers own their labs; no link.
+    value: 3
+    value_reason: A credible collaborator that could send outside users.
+    email_draft: 4
+    email_hook: >-
+      Apex cuts the experiments a customer needs by up to half, and some of your customers have no metals lab to
+      run them.
+    sources:
+      - https://chemanager-online.com/en/news/citrine-launches-catalyst-and-apex-to-make-ai-easier-for-materials-scientists-to-use-and-trust
+      - https://www.capgemini.com/capgemini-and-citrine/
+    notes: >-
+      Open: whether Citrine refers customers to outside labs at all.
+
+  - id: discovered-materials
+    org: Discovered Materials
+    program: AI materials discovery for chips; $1M grand challenges
+    category: computational-materials-ai
+    hq: San Francisco, CA
+    region: us
+    advertised: >-
+      A Y Combinator startup (spring 2026) using AI models to find materials for advanced chips. On 5 Nov 2026 it
+      put $1 million behind five open problems for AI, one of them "a numerical method to map grain structure to
+      thermal properties".
+    outside_lab_use: >-
+      None found.
+    could_run: >-
+      Measured grain structures and properties of printed metal, as test data for its grain-structure problem.
+    gain: >-
+      Ground truth for a problem it has put money behind.
+    ask: >-
+      A call about supplying measured data for the challenge.
+    role: Co-founders
+    named_speaker:
+      name: Advaith Sridhar
+      title: Co-founder; spoke to TechCrunch on the challenges
+      link: https://techcrunch.com/2026/11/05/a-yc-startup-is-putting-1m-behind-five-unsolved-materials-science-problems-for-ai/
+    channel: >-
+      Cold e-mail; it is months old and small.
+    github_hint: >-
+      None found in the lab's GitHub.
+    likelihood: 2
+    likelihood_reason: A young computational startup; its challenges ask for methods, not experiments.
+    value: 2
+    value_reason: Indirect, as test data for a challenge rather than paid use.
+    email_draft: 4
+    email_hook: >-
+      One of your grand challenges maps grain structure to thermal properties, and printed metal can supply
+      measured grain structures.
+    sources:
+      - https://techcrunch.com/2026/11/05/a-yc-startup-is-putting-1m-behind-five-unsolved-materials-science-problems-for-ai/
+    notes: >-
+      The lab doesn't measure thermal properties today; grain structure would come from its microscopy.
+
+  - id: orbital-industries
+    org: Orbital Industries (formerly Orbital Materials)
+    program: AI-designed data-center cooling hardware (Orbital IT)
+    category: computational-materials-ai
+    hq: London, UK (direct-to-chip cooling team in San Francisco)
+    region: international
+    advertised: >-
+      Raised $50 million (28 May 2026) for an "AI industrial" model that joins materials discovery, engineering and
+      manufacturing. It starts with cooling and deployment systems for dense AI data centers: a PFAS-free dielectric
+      cooling fluid found with its discovery platform, and a refrigeration system.
+    outside_lab_use: >-
+      None found; it has its own wet lab and tests its own hardware.
+    could_run: >-
+      Printed aluminum cold-plate or heat-exchanger test pieces in alloys made for heat transfer (a lab proposal; the
+      lab doesn't measure thermal properties).
+    gain: >-
+      Small lots of printed metal parts, and alloy options, for direct-to-chip cooling prototypes.
+    ask: >-
+      An introductory call about printed metal parts for its direct-to-chip prototypes.
+    role: Direct-to-chip cooling team lead (San Francisco)
+    named_speaker:
+      name: Jonathan Godwin
+      title: Co-founder and CEO (tech.eu, 28 May 2026)
+      link: https://tech.eu/2026/05/28/orbital-industries-secures-50m-to-scale-data-centre-infrastructure-systems/
+    channel: >-
+      Cold e-mail. byu-vcl #155's profile lists a direct-to-chip team in San Francisco hiring a test engineer and a
+      prototype researcher (9 Oct 2026).
+    github_hint: >-
+      byu-vcl #155's profile of Orbital: rebranded in 2026 and moved from materials discovery to data-center
+      hardware (cooling fluids and a modular compute platform).
+    likelihood: 2
+    likelihood_reason: Builds and tests its own cooling hardware; no outside-lab use or link found.
+    value: 3
+    value_reason: A credible pilot user if its cold plates or heat exchangers use printed metal.
+    email_draft: 4
+    email_hook: >-
+      Orbital IT is building direct-to-chip cooling for dense AI data centers, and printed aluminum cold plates
+      would gain from alloys made for heat transfer.
+    sources:
+      - https://tech.eu/2026/05/28/orbital-industries-secures-50m-to-scale-data-centre-infrastructure-systems/
+      - https://github.com/vertical-cloud-lab/byu-vcl/blob/claude/issue-155-20261009-0342/docs/startup-landscape/companies/orbital-materials.md
+    notes: >-
+      Open: whether its direct-to-chip hardware uses metal cold plates made outside. A fit only if the lab can test
+      what heat-transfer parts need; it measures density and tensile strength, not thermal properties.
