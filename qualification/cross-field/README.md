@@ -432,6 +432,10 @@ The closest service record is PSM's printed ABD-900AM row-1 vanes:
 - **Heat treatment:** a super-solvus treatment tripled the creep-rupture life of the printed alloy
   ([GT2023-102648](https://doi.org/10.1115/gt2023-102648)).
 
+Thread 2 ([#637](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/637)) modeled `E2` as PSM's row-1 vane
+at grade C, because no public source gives the SGT-800 vane's dimensions. The route below draws on both records: the
+SGT-800 vane's checks and engine test, and the PSM vane's alloy data and service hours. It is the same either way.
+
 **Rules and standards.**
 - **No public specification covers a printed gamma-prime alloy.** The OEM's alloy and process specifications govern,
   with ASTM F3055 as the template. Its design system rests on creep-rupture, LCF and TMF curves, its coating

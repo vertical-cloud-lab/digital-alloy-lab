@@ -611,7 +611,7 @@ for rid, seq, name, dep in [("I1-T06", 5, "Dynamic axial compression", "I1-T03")
         "ASTM F2077; FDA 2007 cage guidance", 8, "specimen", route="510(k) (FDA: at least 6, 2 at the lowest load)", rate="R-F2077-D",
         days=(45, 120), where="BYU+outside", lab=f"{BYU_FRAMES} for development; {SPINE_LAB} for the submission", deps=dep,
         source="FDA-IBFD; ASTM-F2077; FDA-K152304; BYU-EQUIP",
-        notes="The static result sets the load levels. Fluid from the test feeds the wear debris assessment (I1-T12).")
+        notes="The static result sets the load levels. Fluid from the test feeds the wear debris assessment (I1-T12). FDA asks for at least six worst-case constructs for the semi-log load-cycles plot and at least two at the lowest load; 8 adds a spare construct at each end (judgment).")
 add(P, "I1-T09", "part", "test", "G4", 8, "Subsidence into polyurethane foam blocks (ASTM F2267)", "ASTM F2267; ASTM F1839",
     6, "specimen", route="510(k)", rate="R-SUBS", days=(10, 30), where="BYU+outside", lab=f"{BYU_FRAMES}; {SPINE_LAB}",
     deps="I1-T02", source="FDA-IBFD; FDA-K152304; MED-METHODS")
@@ -713,7 +713,7 @@ add(P, "E2-T01", "part", "build", "G4", "", "Build vane segments: 3 for tests an
     "OEM process spec", 2, "build", route="qualification articles", rate="R-BUILD", fixed=(5000, 20000), days=(30, 75), where="outside",
     lab="production LPBF machine; HIP, heat treatment and machining vendors", deps="E2-P04; E2-M02", source="ANCHORS-NEXT",
     method="the fixed part is HIP, heat treatment and machining of 4 segments",
-    notes="Every energy-catalog vane is grade D; ANCHORS_NEXT.md asks for a row-1 vane rebuilt to grade C or better from public papers and patents.")
+    notes="Every energy-catalog vane is grade D; ANCHORS_NEXT.md asks for a row-1 vane rebuilt to grade C or better from public papers and patents, and thread 2 (issue 637) rebuilt PSM's row-1 vane at grade C.")
 add(P, "E2-T02", "part", "inspection", "G4", 1, "CT and dimensional inspection: cooling channels open, wall thickness, trapped powder",
     "ASTM E1570; ASTM E1695; OEM drawing", 4, "part", route="every article", rate="R-CT-P", days=(7, 21), where="outside",
     lab="industrial CT lab", deps="E2-T01", source="ASTM-METHODS")
