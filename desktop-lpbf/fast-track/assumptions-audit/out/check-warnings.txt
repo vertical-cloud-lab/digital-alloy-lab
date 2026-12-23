@@ -1,0 +1,22 @@
+LAS-10: none of ['0.915', '0.975', '3.37'] within 3 lines of desktop-lpbf/fast-track/budget-35k/out/plan-rows.csv:35
+LAS-13: none of ['0.199', '0.20'] within 3 lines of desktop-lpbf/fast-track/process/README.md:561
+LAS-21: none of ['1,550', '1550', '750'] within 3 lines of desktop-lpbf/fast-track/shop/order-now.md:418
+LAS-21: none of ['1,550', '1550', '750'] within 3 lines of desktop-lpbf/fast-track/parts.csv:22
+PW-12: none of ['0.8', '3.0'] within 3 lines of desktop-lpbf/fast-track/process/README.md:296
+PW-15: none of ['11.0', '5.5'] within 3 lines of desktop-lpbf/fast-track/process/README.md:355
+THM-11: none of ['1,000', '1,600', '1000', '1600'] within 3 lines of desktop-lpbf/fast-track/cooling/README.md:60
+THM-11: none of ['1,000', '1,600', '1000', '1600'] within 3 lines of desktop-lpbf/fast-track/control/power-budget.csv:2
+THM-16: none of ['15.2'] within 3 lines of desktop-lpbf/fast-track/day0/README.md:149
+THM-16: none of ['15.2'] within 3 lines of desktop-lpbf/fast-track/control/diagrams/draw.py:171
+STR-02: none of ['10', '11', '8'] within 3 lines of desktop-lpbf/fast-track/analysis/out/fea/fixturing.md:355
+STR-13: none of ['11,000', '11000', '183'] within 3 lines of desktop-lpbf/fast-track/analysis/out/fea/fixturing.md:346
+STR-14: none of ['0.04', '100', '2', '50'] within 3 lines of desktop-lpbf/fast-track/analysis/out/fea/fixturing.md:355
+STR-15: none of ['55.4', '89.7'] within 3 lines of desktop-lpbf/pareto/front/evaluate.py:353
+STR-20: none of ['20'] within 3 lines of desktop-lpbf/fast-track/printed/README.md:137
+CST-08: none of ['2,399.99', '2399.99'] within 3 lines of desktop-lpbf/fast-track/budget-35k/budget.py:60
+CST-12: none of ['3,025', '3025'] within 3 lines of desktop-lpbf/fast-track/shop/break-plan.md:80
+CST-13: none of ['3,201', '3201'] within 3 lines of desktop-lpbf/fast-track/shop/byu_orders.py:77
+CST-19: none of ['0'] within 3 lines of desktop-lpbf/fast-track/shop/break-plan.md:28
+CST-20: none of ['11', '13'] within 3 lines of desktop-lpbf/fast-track/shop/break-plan.md:357
+CST-22: none of ['11', '14', '17'] within 3 lines of desktop-lpbf/fast-track/budget-35k/budget.py:41
+CTL-14: none of ['1,500', '1500'] within 3 lines of desktop-lpbf/fast-track/control/ftctl/supervisor.py:192
