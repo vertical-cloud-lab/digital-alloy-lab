@@ -516,8 +516,8 @@ targets:
     target_type: gov-lab
     relation_to_part: >-
       owns the hydrogen test the burner needs: NIST measures fatigue in hydrogen gas at up to 140 MPa, works with
-      ASME B31.12 and ISO code bodies, DOE and the Colorado School of Mines, and its additive manufacturing fatigue
-      and fracture project lists testing in pressurized hydrogen. Thread 3's test matrix needs a hydrogen
+      the ASME B31.12 and ISO 11114-4 code bodies, DOT, DOE and the Colorado School of Mines, and its additive
+      manufacturing fatigue and fracture project lists testing in pressurized hydrogen and at up to 1000 C. Thread 3's test matrix needs a hydrogen
       compatibility test of printed IN718 on the fuel side.
     role_to_approach: Leader of the hydrogen materials testing project (role only; federal laboratory)
     email_hook: >-
@@ -533,7 +533,7 @@ targets:
     likelihood_reason: Regional and works with outside partners, but a federal lab needs a formal agreement.
     value: 4
     value_reason: Owns a qualifying test (hydrogen compatibility) for the burner alloy.
-    confidence: partly verified
+    confidence: verified
     sources:
       - https://www.nist.gov/programs-projects/materials-testing-hydrogen-gas
       - https://www.nist.gov/document/2024-12-23-nist-additive-manufacturing-fatigue-and-fracture-project-facilities
@@ -1182,7 +1182,7 @@ targets:
     likelihood_reason: Utah, public hydrogen goal; agency sign-off needed; parts come through the turbine maker.
     value: 3
     value_reason: A credible end user; the regional tie to vanes is weak (ANCHORS_NEXT says so).
-    confidence: partly verified
+    confidence: verified
     sources:
       - https://power.mhi.com/regions/amer/references/IPP-Renewed
       - https://www.turbomachinerymag.com/view/utah-hydrogen-project-links-storage-gas-turbines-and-transmission
@@ -1302,7 +1302,7 @@ targets:
     likelihood_reason: Regional; national-lab letters go through its partnerships office and need a funded scope.
     value: 4
     value_reason: Owns the qualifying test (long-term creep) for the vane alloy.
-    confidence: partly verified
+    confidence: verified
     sources:
       - https://www.osti.gov/biblio/1245056
       - https://www.osti.gov/biblio/1168621
