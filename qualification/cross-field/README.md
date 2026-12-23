@@ -733,8 +733,9 @@ Westinghouse's public route for printed fuel hardware comes from its thimble plu
   ([gap 2](#gaps-from-anchors_nextmd-answered)): pressure drop, debris capture, flow endurance, and GSI-191.
 - **Approval for service:** the 50.59 package, 8 lead use nozzles, one or two cycles with poolside inspections, and the
   region-reload review. For comparison, four printed channel fasteners (fuel-assembly hardware) went into Browns Ferry
-  in April 2021 for three full cycles and come out in April 2027 for examination at ORNL
-  ([ORNL/TM-2021/2210](https://doi.org/10.2172/1824955)).
+  in April 2021 for three full cycles and come out in April 2027 for examination at ORNL. ORNL calls them "the
+  first-ever additively manufactured safety-related parts/components to go into a nuclear reactor"
+  ([ORNL/TM-2021/2210](https://doi.org/10.2172/1824955), section 2.5.2).
 
 **Reduced route.** A second printed nozzle design from the same vendor, machine and powder reuses the material data
 (irradiated tensile, autoclave) and repeats only the nozzle and loop tests and lead use (judgment). That saves
