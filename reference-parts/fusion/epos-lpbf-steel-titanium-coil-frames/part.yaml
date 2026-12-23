@@ -1,0 +1,172 @@
+slug: epos-lpbf-steel-titanium-coil-frames
+part: 'EPOS non-planar coil frames: SLM 1.4404 steel and Ti-6Al-4V twins, scanned for manufacturing tolerances'
+catalog_id: epos-lpbf-steel-titanium-coil-frames
+generated_utc: '2026-12-18T10:17:11Z'
+fidelity:
+  grade: C
+  reason: the loop's outline, the cold-head plate and its holes and the blocks are traced from S1's photo of the
+    printed steel frame above a 10 cm scale bar; the trench (3.2 x 5 mm) is the AlSi10Mg frame's of the same design
+    (S2); the out-of-plane lift, the band's twist and its walls are estimated.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: LPBF
+material: 316L
+sources:
+  S1:
+    title: Manufacturing tolerances of non-planar coils for an optimized tabletop stellarator (arXiv:2507.22516)
+    org: Max Planck Institute for Plasma Physics and partners
+    date: '2025-07-30'
+    url: https://arxiv.org/abs/2507.22516
+    license: CC BY 4.0, cited only
+    used_for: 'two identical frames SLM-printed in 1.4404 steel and Ti-6Al-4V by 3D Activation, one 7075 frame milled;
+      deviations up to 1 mm (printed) vs 0.5 mm (milled); trench-wall discrepancies 0.2 mm (steel), 0.3 mm (Ti),
+      < 0.05 mm (milled); fig. 2 (left): the wound steel frame above a 10 cm scale bar (outline, plate, holes and
+      blocks traced here); fig. 3: scans of the steel and titanium frames; EPOS coils 20-50 cm across'
+  S2:
+    title: A non-planar ReBCO test coil with 3D-printed aluminum support structure for the EPOS stellarator (arXiv:2505.08488)
+    org: Max Planck Institute for Plasma Physics and partners
+    date: '2025'
+    url: https://arxiv.org/abs/2505.08488
+    license: arXiv non-exclusive license, cited only
+    used_for: 'the same frame design printed in AlSi10Mg: trench 3.2 mm wide, 5 mm high; 21 turns of 3 mm tape;
+      12 mm current leads on radial blocks; flat plate to the cold head'
+dimensions:
+  scale:
+    value: 6.5
+    unit: px/mm
+    source: 'S1 fig. 2: the 10 cm bar spans 650 px between its end ticks'
+    uncertainty: +-0.1
+  outline:
+    value: 101.0
+    unit: mm
+    source: 'S1 fig. 2: band centerline traced at 5 degree steps and fitted with 8 harmonics (about 101 x 117 mm;
+      54 points, rms 0.9 mm)'
+    uncertainty: +-5
+  trench_w:
+    value: 3.2
+    unit: mm
+    source: 'S2: trench 3.2 mm wide on the AlSi10Mg frame of the same design'
+    uncertainty: +-0.2
+  trench_d:
+    value: 5.0
+    unit: mm
+    source: 'S2: trench 5 mm high on the AlSi10Mg frame of the same design'
+    uncertainty: +-0.5
+  wall:
+    value: 2.0
+    unit: mm
+    source: 'est.: trench side walls (the band shows about 6-7 mm across in S1''s photo)'
+    uncertainty: +-0.5
+  floor:
+    value: 1.5
+    unit: mm
+    source: 'est.: band below the trench floor (band about 6 mm thick in S1''s photo, end-on)'
+    uncertainty: +-0.5
+  lift:
+    value: 10.0
+    unit: mm
+    source: 'est.: out-of-plane lift of the loop where the band twists (S2''s test-stand photo shows a clearly non-planar
+      loop; no side view to scale)'
+    uncertainty: +-6
+  twist:
+    value: 80.0
+    unit: deg
+    source: 'est.: peak twist of the band, degrees, on the upper flank where S1''s fig. 2 and S2''s fig. 1 show
+      the trench turned to face the camera'
+    uncertainty: +-20
+  plate_w:
+    value: 41.0
+    unit: mm
+    source: 'S1 fig. 2: cold-head plate 268 px wide'
+    uncertainty: +-3
+  plate_h:
+    value: 28.0
+    unit: mm
+    source: 'S1 fig. 2: plate about 180 px tall above the band (its lower edge sits on the band)'
+    uncertainty: +-3
+  plate_t:
+    value: 5.0
+    unit: mm
+    source: 'est.: plate thickness'
+    uncertainty: +-2
+  hole_pitch_x:
+    value: 23.4
+    unit: mm
+    source: 'S1 fig. 2: four holes 152 px apart across'
+    uncertainty: +-1.5
+  hole_pitch_y:
+    value: 11.2
+    unit: mm
+    source: 'S1 fig. 2: and 73 px apart down'
+    uncertainty: +-1.5
+  hole_d:
+    value: 4.6
+    unit: mm
+    source: 'S1 fig. 2: holes about 30 px across'
+    uncertainty: +-0.8
+  lead_w:
+    value: 12.0
+    unit: mm
+    source: 'S2: 12 mm wide current leads (blocks sized to carry them)'
+    uncertainty: +-0
+plausible_features:
+- the out-of-plane lift (10 mm) and the band's twist (up to 80 degrees) on the upper flank
+- the band's walls and floor outside the trench
+- block depths and the plate's thickness
+pins_down:
+- two identical frames, SLM 1.4404 steel and Ti-6Al-4V, by 3D Activation (S1)
+- a teardrop loop about 101 x 117 mm on its band centerline, about 107 x 124 mm over the band (128 mm with the lower
+  lead block), traced from S1's photo against its 10 cm bar
+- a 41 x 28 mm cold-head plate with four holes on a 23.4 x 11.2 mm pitch, a tab with a hole and three lead blocks
+  (S1 fig. 2)
+- 'printed frames deviate up to 1 mm from CAD (milled 7075: up to 0.5 mm); trench walls 0.2 mm (steel) and 0.3 mm
+  (Ti) (S1)'
+still_guessed:
+- the 3D path out of the photo's plane (no side view to scale)
+- the band's twist and wall sizes
+- the blocks' depth
+model:
+  bbox_mm:
+  - 107.319
+  - 128.037
+  - 18.596
+  volume_mm3: 20676.4
+  valid_solid: true
+  mass_g_in_original_material: 164.4
+  mass_g_in_AlSi10Mg: 55.2
+  stl_triangles: 3688
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.4441
+      up_axis: z
+      turn_deg: 73.0
+      footprint_mm:
+      - 129.0
+      - 105.83
+      height_mm: 18.6
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.2682
+      up_axis: z
+      footprint_dia_mm: 133.46
+      height_mm: 18.6
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.1559
+      up_axis: z
+      footprint_dia_mm: 133.46
+      height_mm: 18.6
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: T3 (112 x 51 mm, 11 mm tall)
+  best_scale: 0.4441
+  fine_features:
+  - none flagged
+  verdict: does not fit full size; best is 0.444x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section)
+files:
+  step: epos-lpbf-steel-titanium-coil-frames.step
+  stl: epos-lpbf-steel-titanium-coil-frames.stl
+  render: render.png
+section_suggestion: the twisting arc of the upper flank at full size

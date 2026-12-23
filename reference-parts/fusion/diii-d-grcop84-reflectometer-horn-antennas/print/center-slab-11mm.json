@@ -1,0 +1,30 @@
+{
+ "slug": "diii-d-grcop84-reflectometer-horn-antennas",
+ "piece": "center-slab-11mm",
+ "scale": 1.0,
+ "tests": "an 11 mm slab through the horn's center, laid on its cut face: both exponential ridges, the 1.74 mm slot and the flare at full size; GRCop-84 in the original",
+ "extent_mm": [
+  11.0,
+  23.6,
+  41.5
+ ],
+ "volume_mm3": 3217.6,
+ "watertight": true,
+ "ft1_verdict": "fits full size on T3 (112 x 51 mm, 11 mm tall)",
+ "ft1_best_bed": "T3 (112 x 51 mm, 11 mm tall)",
+ "fits_full_size_on": [
+  "T3 (112 x 51 mm, 11 mm tall)"
+ ],
+ "fine_features": [
+  "none flagged"
+ ],
+ "cut": {
+  "kind": "box",
+  "x0": -5.5,
+  "x1": 5.5,
+  "y0": -12,
+  "y1": 12,
+  "z0": -0.5,
+  "z1": 42
+ }
+}

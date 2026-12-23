@@ -1,0 +1,30 @@
+{
+ "slug": "dtt-ecrh-lpbf-cucrzr-spiral-cooled-mirror",
+ "piece": "center-slab",
+ "scale": 1.0,
+ "tests": "a 100 x 45 mm slab of the 7.5 mm mirror plate across the center, full size: the spiral's half-circular 7 mm channel crossings 1.5 mm under the face and the central inlet; print it face down",
+ "extent_mm": [
+  100.0,
+  45.0,
+  8.0
+ ],
+ "volume_mm3": 26307.1,
+ "watertight": true,
+ "ft1_verdict": "fits full size on T3 (112 x 51 mm, 11 mm tall)",
+ "ft1_best_bed": "T3 (112 x 51 mm, 11 mm tall)",
+ "fits_full_size_on": [
+  "T3 (112 x 51 mm, 11 mm tall)"
+ ],
+ "fine_features": [
+  "none flagged"
+ ],
+ "cut": {
+  "kind": "box",
+  "x0": -50,
+  "x1": 50,
+  "y0": -22.5,
+  "y1": 22.5,
+  "z0": -0.5,
+  "z1": 7.5
+ }
+}

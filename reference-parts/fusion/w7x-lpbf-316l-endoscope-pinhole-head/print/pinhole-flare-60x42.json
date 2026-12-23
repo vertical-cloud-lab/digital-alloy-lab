@@ -1,0 +1,30 @@
+{
+ "slug": "w7x-lpbf-316l-endoscope-pinhole-head",
+ "piece": "pinhole-flare-60x42",
+ "scale": 1.0,
+ "tests": "a 60 x 42 x 8 mm piece of the front plate around the 10 x 28 mm elliptical pinhole (S1), with its outward 120 degree flare: a test of the thin edge and the 30 degree overhang when printed flat",
+ "extent_mm": [
+  60.0,
+  42.0,
+  8.0
+ ],
+ "volume_mm3": 13483.8,
+ "watertight": true,
+ "ft1_verdict": "fits full size on T3 (112 x 51 mm, 11 mm tall)",
+ "ft1_best_bed": "T3 (112 x 51 mm, 11 mm tall)",
+ "fits_full_size_on": [
+  "T3 (112 x 51 mm, 11 mm tall)"
+ ],
+ "fine_features": [
+  "none flagged"
+ ],
+ "cut": {
+  "kind": "box",
+  "x0": -30,
+  "x1": 30,
+  "y0": -21,
+  "y1": 21,
+  "z0": 0,
+  "z1": 8
+ }
+}

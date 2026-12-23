@@ -1,0 +1,30 @@
+{
+ "slug": "sandia-mykonos-lpbf-316l-powerflow-cathode",
+ "piece": "hollow-tube-flare-rod",
+ "scale": 1.0,
+ "tests": "the cone's apex, the hollow 2.9 mm tube with its 0.45 mm wall, the flare and the 8.4 mm rod with its screw hole, full size, lying along the bed (49 x 9 x 9 mm, T3); prints with supports under the round rod, in 316L like the original",
+ "extent_mm": [
+  48.7,
+  9.0,
+  9.0
+ ],
+ "volume_mm3": 1552.2,
+ "watertight": true,
+ "ft1_verdict": "fits full size on T3 (112 x 51 mm, 11 mm tall)",
+ "ft1_best_bed": "T3 (112 x 51 mm, 11 mm tall)",
+ "fits_full_size_on": [
+  "T3 (112 x 51 mm, 11 mm tall)"
+ ],
+ "fine_features": [
+  "none flagged"
+ ],
+ "cut": {
+  "kind": "box",
+  "x0": 62.0,
+  "x1": 111.0,
+  "y0": -4.5,
+  "y1": 4.5,
+  "z0": -4.5,
+  "z1": 4.5
+ }
+}

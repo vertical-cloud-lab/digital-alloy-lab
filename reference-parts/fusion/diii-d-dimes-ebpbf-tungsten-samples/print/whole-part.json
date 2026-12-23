@@ -1,0 +1,26 @@
+{
+ "slug": "diii-d-dimes-ebpbf-tungsten-samples",
+ "piece": "whole-part",
+ "scale": 1.0,
+ "tests": "both 6 mm sample buttons (flush and 10-degree angled) at full size: small-feature accuracy only",
+ "extent_mm": [
+  20.0,
+  8.0,
+  3.0
+ ],
+ "volume_mm3": 198.7,
+ "watertight": true,
+ "ft1_verdict": "fits full size on T3 (112 x 51 mm, 11 mm tall), D40 (39.8 mm, 15 mm tall), D25 (24.8 mm, 15 mm tall)",
+ "ft1_best_bed": "T3 (112 x 51 mm, 11 mm tall)",
+ "fits_full_size_on": [
+  "T3 (112 x 51 mm, 11 mm tall)",
+  "D40 (39.8 mm, 15 mm tall)",
+  "D25 (24.8 mm, 15 mm tall)"
+ ],
+ "fine_features": [
+  "none flagged"
+ ],
+ "cut": {
+  "kind": "whole"
+ }
+}

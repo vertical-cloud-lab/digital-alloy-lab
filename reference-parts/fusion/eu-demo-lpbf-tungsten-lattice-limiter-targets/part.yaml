@@ -1,0 +1,112 @@
+slug: eu-demo-lpbf-tungsten-lattice-limiter-targets
+part: 'EU-DEMO limiter concept: LPBF W-6Ta / W lattice armor target (L6 lattice), Kh-50 plasma-pulse tested'
+catalog_id: eu-demo-lpbf-tungsten-lattice-limiter-targets
+generated_utc: '2026-12-18T03:14:03Z'
+fidelity:
+  grade: C
+  reason: the lattice's ligament length and radius are stated in S1; the target's size is scaled from S1 fig. 3b's
+    10 mm scale bar, and the cell topology is drawn as a simple cubic stand-in.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: LPBF
+material: W
+sources:
+  S1:
+    title: Development and testing of an additively manufactured lattice for DEMO limiters (Nucl. Fusion 62, 036022)
+    org: UKAEA with IPP Garching; tests at NSC KIPT Kharkiv
+    date: '2022'
+    url: https://doi.org/10.1088/1741-4326/ac486a
+    license: CC BY 4.0
+    used_for: 'sec. 2.1 lattice parameters (L6: ligament 0.556 mm, radius 0.25 mm, aspect ratio 0.5); fig. 2 lattice
+      faces; fig. 3b four targets in the holder with a 10 mm scale bar; sec. 2.3 Kh-50 tests and the rear calorimeter
+      hole'
+dimensions:
+  face:
+    value: 11.0
+    unit: mm
+    source: 'est.: S1 fig. 3b, face diagonal about 15 mm against the 10 mm scale bar'
+    uncertainty: +-1.5
+  height:
+    value: 10.0
+    unit: mm
+    source: 'est.: S1 calls them lattice cubes; height not stated'
+    uncertainty: +-3
+  strut:
+    value: 0.5
+    unit: mm
+    source: 'S1 sec. 2.1: L6 ligament radius 0.25 mm, drawn as 0.5 mm square struts'
+    uncertainty: +-0.05
+  pitch:
+    value: 0.9
+    unit: mm
+    source: 'est.: about 12 cells across the face in S1 fig. 3b (L6 ligament length 0.556 mm)'
+    uncertainty: +-0.2
+  base:
+    value: 2.0
+    unit: mm
+    source: 'est.: solid base that carries the calorimeter hole (S1 sec. 2.3)'
+    uncertainty: +-1
+  hole_d:
+    value: 3.0
+    unit: mm
+    source: 'est.: rear calorimeter hole; size not stated'
+    uncertainty: +-1
+plausible_features:
+- simple cubic lattice of 0.5 mm square struts at 0.9 mm pitch (the real L6 cell differs)
+- 2 mm solid base with a 3 mm calorimeter hole
+- 10 mm height
+pins_down:
+- 'LPBF W-6 wt% Ta and pure W lattice targets, L6 lattice: 0.556 mm ligaments of 0.25 mm radius (S1)'
+- 'Kh-50: five 0.25 ms pulses at each of 1.8, 2.3 and up to 3 MJ/m2, 500 C base temperature (S1)'
+still_guessed:
+- the cell topology
+- the target's outer size (+-15 %)
+- the base and hole
+model:
+  bbox_mm:
+  - 11.3
+  - 11.3
+  - 10.0
+  volume_mm3: 872.1
+  valid_solid: true
+  mass_g_in_original_material: 16.8
+  mass_g_in_AlSi10Mg: 2.3
+  stl_triangles: 34070
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 1.1
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 11.3
+      - 11.3
+      height_mm: 10.0
+      fits_full_size: true
+    D40 (39.8 mm, 15 mm tall):
+      scale: 1.5
+      up_axis: z
+      footprint_dia_mm: 15.98
+      height_mm: 10.0
+      fits_full_size: true
+    D25 (24.8 mm, 15 mm tall):
+      scale: 1.3274
+      up_axis: x
+      footprint_dia_mm: 15.09
+      height_mm: 11.3
+      fits_full_size: true
+  margin_mm: 2.0
+  fits_full_size_on:
+  - T3 (112 x 51 mm, 11 mm tall)
+  - D40 (39.8 mm, 15 mm tall)
+  - D25 (24.8 mm, 15 mm tall)
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 1.0
+  fine_features:
+  - 'smallest channel/hole 0.4 mm full size: near FT-1''s resolution (< 0.8 mm, est.)'
+  verdict: fits full size on T3 (112 x 51 mm, 11 mm tall), D40 (39.8 mm, 15 mm tall), D25 (24.8 mm, 15 mm tall)
+files:
+  step: eu-demo-lpbf-tungsten-lattice-limiter-targets.step
+  stl: eu-demo-lpbf-tungsten-lattice-limiter-targets.stl
+  render: render.png
+section_suggestion: the whole target

@@ -1,0 +1,31 @@
+{
+ "slug": "kit-hcpb-first-wall-cold-spray-slm-ribs",
+ "piece": "rib-and-pin-cell",
+ "scale": 1.0,
+ "tests": "one channel's rib-and-pin cell at full size: the V rib on its 2 mm pin with a 0.1 mm clearance to the heated wall, far below FT-1's resolution, so it shows where the gap fuses",
+ "extent_mm": [
+  25.0,
+  20.0,
+  8.0
+ ],
+ "volume_mm3": 2184.7,
+ "watertight": true,
+ "ft1_verdict": "fits full size on T3 (112 x 51 mm, 11 mm tall), D40 (39.8 mm, 15 mm tall)",
+ "ft1_best_bed": "T3 (112 x 51 mm, 11 mm tall)",
+ "fits_full_size_on": [
+  "T3 (112 x 51 mm, 11 mm tall)",
+  "D40 (39.8 mm, 15 mm tall)"
+ ],
+ "fine_features": [
+  "smallest channel/hole 0.1 mm full size: BELOW FT-1's resolution (< 0.4 mm, est.)"
+ ],
+ "cut": {
+  "kind": "box",
+  "x0": -25,
+  "x1": 0,
+  "y0": -10,
+  "y1": 10,
+  "z0": -0.5,
+  "z1": 8.0
+ }
+}

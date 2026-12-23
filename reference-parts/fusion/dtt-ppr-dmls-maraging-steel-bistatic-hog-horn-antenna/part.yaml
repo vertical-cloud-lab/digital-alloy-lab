@@ -1,0 +1,165 @@
+slug: dtt-ppr-dmls-maraging-steel-bistatic-hog-horn-antenna
+part: 'DTT high-field-side plasma position reflectometry: bistatic hog-horn antenna block (DMLS maraging steel prototype)'
+catalog_id: dtt-ppr-dmls-maraging-steel-bistatic-hog-horn-antenna
+generated_utc: '2026-12-18T03:45:28Z'
+fidelity:
+  grade: B
+  reason: S1 fig. 1 is a dimensioned drawing of both horns (WR42 feed, 47.18 mm flare at 12.21 and 11.6 degrees
+    full angle, 23.25 mm mirror section, 18.61 mm mouths, 0.5 mm septum, 19.11 mm pitch) and gives the 40.23 mm
+    block width; the block's height is scaled from that drawing, and its depth, the front face position and the
+    printed adapter are estimates.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: LPBF
+material: Maraging 300
+sources:
+  S1:
+    title: Design and performance analysis of a High Field Side antenna for Plasma Position Reflectometry control
+      on DTT (Fusion Engineering and Design 201 (2024) 114275)
+    org: IPFN-IST Lisbon with Consorzio RFX, ENEA, proMetheus (IPVC), Universite de Lorraine and IPP
+    date: '2024'
+    url: https://doi.org/10.1016/j.fusengdes.2024.114275
+    license: CC BY-NC-ND 4.0; open copy read at the CNR institutional repository (iris.cnr.it)
+    used_for: 'fig. 1: dimensioned drawing of the monostatic and bistatic hog-horn antennas and the 40.23 mm antenna
+      block; text: 41.5 x 51 mm space between the HFS tiles and the vessel, block in place of a segment of the central
+      first-wall cooling pipe; fig. 6: CAD and photo of the DMLS maraging-steel prototype (TruPrint 1000, layers
+      under 20 um, Ra about 7.2 um) and the 18-110 GHz bench test'
+dimensions:
+  wg_a:
+    value: 10.7
+    unit: mm
+    source: 'S1 fig. 1: WR42 feed, broad wall 10.7 mm (side view)'
+    uncertainty: +-0 (drawing)
+  wg_b:
+    value: 4.3
+    unit: mm
+    source: 'S1 fig. 1: WR42 feed, narrow wall 4.3 mm (front view)'
+    uncertainty: +-0 (drawing)
+  flare_len:
+    value: 47.18
+    unit: mm
+    source: 'S1 fig. 1: flare length 47.18 mm'
+    uncertainty: +-0 (drawing)
+  mirror_len:
+    value: 23.25
+    unit: mm
+    source: 'S1 fig. 1: mirror section 23.25 mm tall, mirror at 45 degrees'
+    uncertainty: +-0 (drawing)
+  ang_side:
+    value: 12.21
+    unit: deg
+    source: 'S1 fig. 1: 12.21 degree full flare angle in the side view (broad-wall plane)'
+    uncertainty: +-0 (drawing)
+  ang_front:
+    value: 11.6
+    unit: deg
+    source: 'S1 fig. 1: 11.6 degree full flare angle in the front view (narrow-wall plane)'
+    uncertainty: +-0 (drawing)
+  pitch:
+    value: 19.11
+    unit: mm
+    source: 'S1 fig. 1: 19.11 mm between the two horn axes (14.81 mm between the feeds'' inner walls)'
+    uncertainty: +-0 (drawing)
+  block_w:
+    value: 40.23
+    unit: mm
+    source: 'S1 fig. 1: antenna block 40.23 mm wide (two 18.61 mm mouths and a 0.5 mm septum)'
+    uncertainty: +-0 (drawing)
+  top_above_flare:
+    value: 23.8
+    unit: mm
+    source: 'scaled from S1 fig. 1 (front view): the block outline''s top edge above the flare start, against the
+      47.18 and 23.25 mm dimensions (about 3.2 px/mm)'
+    uncertainty: +-2
+  below_mirror:
+    value: 5.5
+    unit: mm
+    source: 'scaled from S1 fig. 1 (front view): the block outline''s bottom edge below the horns'' lowest point'
+    uncertainty: +-2
+  back_wall:
+    value: 4.0
+    unit: mm
+    source: 'est.: wall behind the horns; the block must fit the 51 mm deep space (S1)'
+    uncertainty: +-2
+  boss_w:
+    value: 16.0
+    unit: mm
+    source: 'est.: printed waveguide adapter neck on one feed, from S1 fig. 6''s photo'
+    uncertainty: +-4
+  boss_h:
+    value: 14.0
+    unit: mm
+    source: 'est.: adapter neck height, from S1 fig. 6''s photo'
+    uncertainty: +-4
+  flange:
+    value: 20.0
+    unit: mm
+    source: 'est.: square flange, within the block''s width as in S1 fig. 6''s photo (a standard WR42 UG-595/U flange
+      is 22.2 mm)'
+    uncertainty: +-3
+  flange_t:
+    value: 4.0
+    unit: mm
+    source: 'est.: flange thickness'
+    uncertainty: +-1
+plausible_features:
+- the block's depth (a 4 mm wall behind the horns)
+- the front face in the plane of the horns' front walls at the mirror start, so each mouth opens over the mirror
+  section (20.8 mm tall)
+- the adapter neck and flange (sizes from the photo, WR42 standard flange)
+pins_down:
+- two pyramidal horns fed by WR42 (10.7 x 4.3 mm), 19.11 mm apart (S1 fig. 1)
+- a 47.18 mm flare at 12.21 degrees (broad-wall plane) and 11.6 degrees (narrow-wall plane) full angle, then a 23.25
+  mm section ending in a flat 45-degree mirror (S1 fig. 1)
+- 18.61 mm mouths with a 0.5 mm septum, in a 40.23 mm wide block (S1 fig. 1)
+- a 41.5 x 51 mm space between the inboard tiles and the vessel (S1)
+still_guessed:
+- the block's depth and the exact front-face plane
+- the block's height (scaled from the drawing's outline, about 100 mm)
+- the adapter's size and the flange holes (not modeled)
+- how the block is fixed in the first-wall module (not shown)
+model:
+  bbox_mm:
+  - 24.793
+  - 40.23
+  - 117.73
+  volume_mm3: 80755.0
+  valid_solid: true
+  mass_g_in_original_material: 646.0
+  mass_g_in_AlSi10Mg: 215.6
+  stl_triangles: 124
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.4437
+      up_axis: x
+      turn_deg: 51.0
+      footprint_mm:
+      - 104.43
+      - 104.92
+      height_mm: 24.79
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.2978
+      up_axis: y
+      footprint_dia_mm: 120.23
+      height_mm: 40.23
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.173
+      up_axis: y
+      footprint_dia_mm: 120.23
+      height_mm: 40.23
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: T3 (112 x 51 mm, 11 mm tall)
+  best_scale: 0.4437
+  fine_features:
+  - 'smallest wall 0.222 mm at 0.444 scale: near FT-1''s resolution (< 0.4 mm, est.)'
+  verdict: does not fit full size; best is 0.444x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section)
+files:
+  step: dtt-ppr-dmls-maraging-steel-bistatic-hog-horn-antenna.step
+  stl: dtt-ppr-dmls-maraging-steel-bistatic-hog-horn-antenna.stl
+  render: render.png
+section_suggestion: 'the front 11 mm slab (100 x 40 x 11 mm) laid face-down: both mouths and the 0.5 mm septum'
