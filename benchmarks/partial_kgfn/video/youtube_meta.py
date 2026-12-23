@@ -22,7 +22,7 @@ REPO = "https://github.com/vertical-cloud-lab/digital-alloy-lab"
 DOI = "https://doi.org/10.5281/zenodo.25142878"
 
 TITLE_MAIN = "Which experiment next? Bayesian optimization benchmarks on the lab's LPBF network (issues 343, 464)"
-TITLE_SHORT = "Which experiment next? pKGFN against EIFN on the lab's LPBF network (90-second version)"
+TITLE_SHORT = "Which experiment next? pKGFN against EIFN on the lab's LPBF network (short version)"
 
 # scene -> chapter title; scene 7 (9 s, under YouTube's 10 s minimum) joins scene 6's chapter
 CHAPTERS = {"s0": "Which experiment next?", "s1": "1. The problem", "s2": "2. Carrying the uncertainty",
@@ -90,10 +90,11 @@ def short_description(main_url: str) -> str:
     _, _, _, length, _ = short_cut.pieces()
     ch = chapters_short()
     desc = "\n".join([
-        "A 90-second cut of \"Which experiment next?\": the question, the lab's LPBF network and what each step "
+        "A short cut of \"Which experiment next?\": the question, the lab's LPBF network and what each step "
         "costs, and how pKGFN (partial evaluations, one step at a time) compared with EIFN (whole passes) over "
-        "the full budget on 48 seeds, including the result that did not hold up. Every frame and word is taken "
-        "from the full video; nothing was re-drawn or re-voiced.",
+        "the full budget on 48 seeds, and how sure that result is. Every frame and word is taken from the full "
+        "video; nothing was re-drawn or re-voiced. The full video also covers carrying the model's uncertainty "
+        "through the network, batches, where the money goes, and the comparisons that did not hold up.",
         "",
         "Every result comes from synthetic functions shaped like the lab's network, not from lab data.",
         "",

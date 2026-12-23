@@ -1,4 +1,4 @@
-"""Cut the short version (about 90 s) from the finished video, at narration-line boundaries.
+"""Cut the short version (about 85 s) from the finished video, at narration-line boundaries.
 
     python -m benchmarks.partial_kgfn.video.short_cut          # cut it
     python -m benchmarks.partial_kgfn.video.short_cut check    # transcribe it and compare with the script
@@ -26,7 +26,7 @@ XF = 0.4      # the dip through white between pieces (s)
 # piece's first and last frames are held, so each voice starts after the dip and pauses at a cut.
 PIECES = [("s0_question", "s0_synthetic", 0.2, 0.24, 0.3, 0.5),   # the question; the functions are synthetic
           ("s1_calphad", "s1_full", 0.2, 0.24, 0.2, 0.3),         # the steps and their costs; a full pass
-          ("s4_methods", "s4_60", 0.2, 0.5, 0.2, 0.0),            # pKGFN against EIFN on 48 seeds, and what did not hold
+          ("s4_methods", "s4_closes", 0.2, 0.24, 0.2, 0.3),       # pKGFN against EIFN on 48 seeds, and how sure that is
           ("s7_end", "s7_end", 0.2, 0.9, 0.2, 0.0)]               # where the data and code are
 
 
@@ -134,14 +134,53 @@ def check() -> int:
         after = min((h for h in heard if h[1] > (d0 + d1) / 2), key=lambda h: h[0])
         rows.append(f"| {k} | {d0:.2f}–{d1:.2f} | {level(d0, d1)} | {end_prev:.2f} | {start_next:.2f} | "
                     f"“{before[2].strip()}” ends {before[1]:.2f}; “{after[2].strip()}” starts {after[0]:.2f} |")
-    rows += ["", "| script → heard | note |", "|---|---|"]
+    # Sync: each piece's sound and picture against the main video at the same moment. The sound
+    # offset is found by cross-correlating 1 s of audio; the picture, by comparing the frame with
+    # the main video's frames up to 3 frames either side.
+    main = BUILD / "pkgfn_campaigns.mp4"
+    rawm = subprocess.run(["ffmpeg", "-loglevel", "error", "-i", str(main), "-vn", "-ac", "1", "-ar", str(sr),
+                           "-f", "f32le", "-"], check=True, capture_output=True).stdout
+    am = np.frombuffer(rawm, dtype=np.float32).astype(np.float64)
+
+    def lag_ms(ts: float, tm: float, w: float = 1.0, search: float = 0.3) -> float:
+        x = audio[int(ts * sr):int((ts + w) * sr)].astype(np.float64)
+
+        def corr(d: int) -> float:
+            y = am[int(tm * sr) + d:int(tm * sr) + d + len(x)]
+            return float(np.dot(x, y) / (np.linalg.norm(x) * np.linalg.norm(y) + 1e-12))
+        return 1000 * max(range(-int(search * sr), int(search * sr) + 1, sr // 1000), key=corr) / sr
+
+    def frame(path: Path, t: float) -> np.ndarray:
+        raw = subprocess.run(["ffmpeg", "-loglevel", "error", "-ss", f"{t:.4f}", "-i", str(path), "-frames:v", "1",
+                              "-vf", "scale=480:270", "-f", "rawvideo", "-pix_fmt", "gray", "-"],
+                             check=True, capture_output=True).stdout
+        return np.frombuffer(raw, np.uint8).astype(np.float64)
+
+    rows += ["", "Sound and picture against the main video at the same moment, 1 s into each piece's",
+             "voice and 1 s before its end:", "",
+             "| piece | short (s) | main (s) | sound offset (ms) | picture: best-matching main frame | mean difference there (of 255) |",
+             "|---|---|---|---|---|---|"]
+    n_off = 0
+    for k, ((a, b, lead, hold), off) in enumerate(zip(segs, offs)):
+        for ts in (off + 1.0, off + (b - a) - 1.0):
+            tm = a + ts - off
+            lag = lag_ms(ts, tm)
+            fs = frame(out, ts)
+            dif = {j: float(np.mean(np.abs(fs - frame(main, tm + j / 30)))) for j in range(-3, 4)}
+            j = min(dif, key=lambda q: (round(dif[q], 1), abs(q)))
+            n_off += abs(lag) > 25 or abs(j) > 1
+            rows.append(f"| {k + 1} | {ts:.2f} | {tm:.2f} | {lag:+.0f} | {'same frame' if j == 0 else f'{j:+d} frames'} | "
+                        f"{dif[j]:.1f} |")
+    rows += ["", f"**{n_off} of {2 * len(segs)} checks out of step** (more than 25 ms of sound, or more than one",
+             "frame of picture: a cut lands on the frame nearest its time, so one frame either way is expected).",
+             "", "| script → heard | note |", "|---|---|"]
     rows += [f"| {a} → {b} | {note} |" for a, b, note in diffs] or ["| none | |"]
     rows += ["", "Heard:", "", "> " + text]
     (HERE / "transcript_check_short.md").write_text("\n".join(rows) + "\n")
     print(f"{len(s_w) - n_err} of {len(s_w)} words; {unexplained} unexplained")
     for a, b, note in diffs:
         print(f"  {a} -> {b}  [{note}]")
-    print("\n".join(r for r in rows if r.startswith("| 1 ") or r.startswith("| 2 ") or r.startswith("| 3 ")))
+    print("\n".join(r for r in rows if r[:4] in ("| 1 ", "| 2 ", "| 3 ", "| 4 ") or "out of step" in r))
     return 0
 
 
@@ -159,9 +198,11 @@ def main() -> None:
         f.append(f"[0:v]trim=start={a:.3f}:end={b:.3f},setpts=PTS-STARTPTS"
                  + (",tpad=" + ":".join(pad) if pad else "") + f"[v{k}]")
         keep = n - XF if k < len(segs) - 1 else n
+        # asetpts=N/SR/TB after adelay: adelay leaves time stamps that atrim's end misreads, which
+        # cut each delayed piece 0.157 s short and pulled the next voice into the dip
         f.append(f"[0:a]atrim=start={a:.3f}:end={b:.3f},asetpts=PTS-STARTPTS,"
                  + (f"adelay=delays={round(lead * 1000)}:all=1," if lead > 0 else "")
-                 + f"apad=whole_dur={keep:.3f},atrim=end={keep:.3f}[a{k}]")
+                 + f"asetpts=N/SR/TB,apad=whole_dur={keep:.3f},atrim=end={keep:.3f}[a{k}]")
     vprev = "v0"
     for k in range(1, len(segs)):
         f.append(f"[{vprev}][v{k}]xfade=transition=fadewhite:duration={XF}:offset={starts[k]:.3f}[vx{k}]")

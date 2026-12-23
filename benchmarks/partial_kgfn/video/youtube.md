@@ -20,10 +20,10 @@ Chapters
 0:00 Which experiment next?
 0:18 1. The problem
 1:03 2. Carrying the uncertainty
-1:56 3. Batches
-2:43 4. pKGFN against EIFN
-3:48 5. Where the money goes
-4:45 6. What to use now, and the data
+1:59 3. Batches
+2:49 4. pKGFN against EIFN
+4:03 5. Where the money goes
+5:01 6. What to use now, and the data
 
 Data (Zenodo, concept DOI): https://doi.org/10.5281/zenodo.25142878
 Issue 343, pull request 381: https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/381
@@ -35,10 +35,10 @@ Every curve and count was drawn from the saved runs, and every number was checke
 
 ## Short version
 
-Title: Which experiment next? pKGFN against EIFN on the lab's LPBF network (90-second version)
+Title: Which experiment next? pKGFN against EIFN on the lab's LPBF network (short version)
 
 ```
-A 90-second cut of "Which experiment next?": the question, the lab's LPBF network and what each step costs, and how pKGFN (partial evaluations, one step at a time) compared with EIFN (whole passes) over the full budget on 48 seeds, including the result that did not hold up. Every frame and word is taken from the full video; nothing was re-drawn or re-voiced.
+A short cut of "Which experiment next?": the question, the lab's LPBF network and what each step costs, and how pKGFN (partial evaluations, one step at a time) compared with EIFN (whole passes) over the full budget on 48 seeds, and how sure that result is. Every frame and word is taken from the full video; nothing was re-drawn or re-voiced. The full video also covers carrying the model's uncertainty through the network, batches, where the money goes, and the comparisons that did not hold up.
 
 Every result comes from synthetic functions shaped like the lab's network, not from lab data.
 

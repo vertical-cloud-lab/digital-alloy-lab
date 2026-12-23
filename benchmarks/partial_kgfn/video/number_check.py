@@ -17,6 +17,7 @@ Writes ``benchmarks/partial_kgfn/video/number_check.md`` and exits 1 if any row 
 from __future__ import annotations
 
 import json
+import math
 import re
 import sys
 from pathlib import Path
@@ -134,12 +135,12 @@ check("s2", "both", "4.9 times lower / 4.9\u00d7 lower", f"10^{abs(am['mean']):.
       "the write-up's 4.9; unrounded 4.95, and 10^0.69 (the shown mean) is 4.90")
 check("s2", "on screen", f"{iv(p['a-map'])}, p < 0.001", f"{iv(am)}, {pval(am['p'])}", "as above",
       on_screen("p < 0.001"), iv(p["a-map"]) == iv(am) and am["p"] < 1e-3)
-check("s2", "both", "four-node test problem: (a) and (d) level, \u22120.00 [\u22120.34, +0.31]",
+check("s2", "both", "four-node test problem: no clear difference, \u22120.00 [\u22120.34, +0.31]",
       "Manu, EIFN q = 1, M = 8, 48 seeds: -0.00 [-0.34, +0.31], p = 0.98",
       cite("RESULTS.md", "| Manu | 8 (first session) | 48 | -0.00 [-0.34, +0.31] | 0.98 |") + "; "
       + cite("RESULTS.md", "one four-node problem"),
-      spoken("s2_manu", "four-node test problem, the two options had tied")
-      and on_screen("Four-node test problem: (a) and (d) level, \u22120.00 [\u22120.34, +0.31]"), True)
+      spoken("s2_manu", "four-node test problem, the two options showed no clear difference")
+      and on_screen("Four-node problem: (a) vs (d), \u22120.00 [\u22120.34, +0.31], no clear difference"), True)
 
 # S3: batches on Manu (EIFN, MC pending points minus exact fantasy models, cost 2240)
 S3 = VD["s3"]
@@ -155,27 +156,31 @@ check("s3", "both", "48 new seeds, interval spans zero / \u201c1.4\u00d7 \u00b7 
       f"{iv(new)}, {times(new['mean'])}, n = {new['n']}, {pval(new['p'])}",
       "results_followup/summary.json `A`; " + cite("MCMC_DIMENSION.md", "on seeds 48-95") + "; "
       + cite("MCMC_DIMENSION.md", "fixed in the issue before any result came in"),
-      spoken("s3_q8new", "On 48 new seeds, with the test fixed in advance, the interval spans zero")
+      spoken("s3_q8new", "That lead was not confirmed. On 48 new seeds, with the test fixed in advance, the interval spans zero")
       and on_screen("1.4\u00d7 \u00b7 not confirmed") and on_screen("q = 8, seeds 48\u201395"),
       new["lo"] < 0 < new["hi"] and new["n"] == 48 and times(new["mean"]) == "1.4\u00d7" and iv(S3["q8_new"]) == iv(new))
 check("s3", "both", "12 and 24: 2 and 2.5 times lower / \u201c2.0\u00d7 \u00b7 p = 0.009\u201d, \u201c2.5\u00d7 \u00b7 p < 0.001\u201d",
       f"q = 12: {iv(b12)}, {times(b12['mean'])}, {pval(b12['p'])}; q = 24: {iv(b24)}, {times(b24['mean'])}, "
       f"{pval(b24['p'])} (Holm {FUS['B']['holm'][0]:.3f}, {FUS['B']['holm'][1]:.1e})",
-      "results_followup/summary.json `B`; " + cite("MCMC_DIMENSION.md", "2.0 and 2.5 times lower final regret"),
-      spoken("s3_large", "2 and 2.5 times lower") and on_screen("2.0\u00d7 \u00b7 p = 0.009")
+      "results_followup/summary.json `B`; " + cite("MCMC_DIMENSION.md", "2.0 and 2.5 times lower final regret") + "; "
+      + cite("MCMC_DIMENSION.md", "each against the criterion its question stated") + "; "
+      + cite("MCMC_DIMENSION.md", "significant after Holm's adjustment over the two"),
+      spoken("s3_large", "with the test also fixed in advance, the lead is clear: 2 and 2.5 times lower")
+      and on_screen("2.0\u00d7 \u00b7 p = 0.009")
       and on_screen("2.5\u00d7 \u00b7 p < 0.001") and on_screen("q = 12, seeds 0\u201347") and on_screen("q = 24, seeds 0\u201347"),
       times(b12["mean"]) == "2.0\u00d7" and times(b24["mean"]) == "2.5\u00d7" and pval(b12["p"]) == "p = 0.009"
       and b24["p"] < 1e-3 and iv(S3["q12"]) == iv(b12) and iv(S3["q24"]) == iv(b24))
 CB = FUS["C"]["batch"]
 cb = {q: CB[f"q{q} regret_best_observed"] for q in (2, 4, 8)}
 ratio = {q: cb[q]["time"][0] / cb[q]["time"][1] for q in cb}
-check("s3", "both", "LPBF, batches of 2, 4 and 8: matched (level), at no more than half the compute (\u2264 0.5\u00d7)",
-      "; ".join(f"q = {q}: {iv(cb[q])}, compute {ratio[q]:.2f}\u00d7" for q in cb),
+check("s3", "both", "LPBF, batches of 2, 4 and 8, 48 seeds: matched (level), at no more than half the compute (\u2264 0.5\u00d7)",
+      "; ".join(f"q = {q}: {iv(cb[q])}, compute {ratio[q]:.2f}\u00d7, n = {cb[q]['n']}" for q in cb),
       "results_followup/summary.json `C.batch`; " + cite("MCMC_DIMENSION.md", "though not\nafter Holm's".split("\n")[0])
       + "; " + cite("MCMC_DIMENSION.md", "at 0.35 to 0.5 times their compute"),
       spoken("s3_lpbf", "matched fantasy models in batches of 2, 4 and 8, at no more than half the compute")
-      and on_screen("LPBF network, batches of 2, 4 and 8: level, at \u2264 0.5\u00d7 the compute"),
-      max(ratio.values()) <= 0.5 and cb[2]["lo"] < 0 < cb[2]["hi"] and cb[8]["lo"] < 0 < cb[8]["hi"],
+      and on_screen("LPBF network, q = 2, 4, 8 (48 seeds): level, at \u2264 0.5\u00d7 the compute"),
+      max(ratio.values()) <= 0.5 and cb[2]["lo"] < 0 < cb[2]["hi"] and cb[8]["lo"] < 0 < cb[8]["hi"]
+      and all(cb[q]["n"] == 48 for q in cb) and FUS["C"]["batch_holm"]["regret_best_observed"]["4"] > 0.05,
       "q = 4's interval favors MC pending points before Holm's adjustment (p = 0.028), not after (0.084)")
 
 # S4: pKGFN against EIFN on 48 seeds
@@ -211,24 +216,40 @@ check("s4", "both", "still 1.5 times lower, better on 31 of 48 / \u201c1.5\u00d7
       spoken("s4_lead24", "still 1.5 times lower, and better on 31 of 48 seeds") and on_screen("At 24 passes: 1.5\u00d7 lower"),
       f"{L['ratio_24']:.1f}" == "1.5" and L["24"]["a_better"] == 31 and L["24"]["n"] == 48)
 ch, lead16 = L["change"], -L["16"]["mean"]
-check("s4", "both", "closes about a third, none to three quarters / \u201c32% \u2026 (anywhere from none to about \u00be)\u201d",
+check("s4", "both", "whether EIFN closes the gap is unclear: a third on average, none to three quarters / "
+      "\u201c32% of the lead on average (interval: none to \u00be)\u201d",
       f"{L['lead_gone']:.1%} of the lead at 16; change {iv(ch)} = {ch['lo'] / lead16:+.0%} to {ch['hi'] / lead16:.0%} of it, "
       f"p = {ch['p']:.2f}", "results_pkgfn/summary.json `lead_16_to_24.change`, `lead_gone`; "
-      + cite("MCMC_DIMENSION.md", "with an interval from none of it to three quarters"),
-      spoken("s4_closes", "closes about a third of the gap") and spoken("s4_closes", "from none of it to three quarters")
-      and on_screen("By 24, EIFN closes 32% of the lead (anywhere from none to about \u00be)"),
-      f"{L['lead_gone']:.0%}" == "32%" and ch["lo"] < 0 and 0.7 <= ch["hi"] / lead16 <= 0.8)
-check("s4", "both", "the 25 seeds that finished first had suggested 60%", "25 seeds, 60%",
-      cite("RESULTS.md", "not the 60% that the 25 seeds finished before suggested"),
-      spoken("s4_60", "The 25 seeds that finished first had suggested 60 percent")
-      and on_screen("The first 25 seeds to finish had suggested 60%: did not hold"), True)
+      + cite("MCMC_DIMENSION.md", "with an interval from none of it to three quarters") + "; "
+      + cite("RESULTS.md", "the 48 seeds don't show that EIFN closes the gap at all"),
+      spoken("s4_closes", "Whether EIFN closes the gap by the end is unclear: a third on average")
+      and spoken("s4_closes", "from none of it to three quarters")
+      and on_screen("By 24, EIFN closes 32% of the lead on average (interval: none to \u00be)"),
+      f"{L['lead_gone']:.0%}" == "32%" and ch["lo"] < 0 and 0.7 <= ch["hi"] / lead16 <= 0.8 and ch["p"] > 0.05)
+check("s4", "both", "the 25 seeds that finished first had suggested 60%; the easier seeds, it overstated",
+      "25 seeds: 2.4\u00d7 at 16 to 1.4\u00d7 at 24, so 1 - log 1.4 / log 2.4 = "
+      f"{1 - math.log10(1.4) / math.log10(2.4):.0%} closed",
+      cite("RESULTS.md", "not the 60% that the 25 seeds finished before suggested") + "; "
+      + cite("RESULTS.md", "overstated the closing: they were the easier seeds"),
+      spoken("s4_60", "The 25 seeds that finished first had suggested 60 percent; they were the easier seeds, and overstated it")
+      and on_screen("The first 25 seeds to finish (the easier ones) overstated it: 60%"),
+      round(1 - math.log10(1.4) / math.log10(2.4), 1) == 0.6)
+Pc = PKS["paired"]["pkgfn_long - eifn_c (regret_recommended)"]["24"]
+check("s4", "both", "against issue 343's own EIFN runs, the lead at 24 is 1.3 times, not significant / "
+      "\u201c1.3\u00d7 at 24, interval spans 0\u201d",
+      f"{iv(Pc)}, {times(Pc['mean'])}, {pval(Pc['p'])}, n = {Pc['n']} (C's rule, the only score C's runs have)",
+      "results_pkgfn/summary.json `paired[pkgfn_long - eifn_c (regret_recommended)]`; "
+      + cite("RESULTS.md", "1.3 times at 24 (interval reaching 0)"),
+      spoken("s4_c", "Against issue 343's own EIFN runs, the lead at 24 is 1.3 times, and not significant")
+      and on_screen("Issue 343's EIFN runs, on its score: 1.3\u00d7 at 24, interval spans 0"),
+      times(Pc["mean"]) == "1.3\u00d7" and Pc["lo"] < 0 < Pc["hi"] and Pc["p"] > 0.05 and Pc["n"] == 48)
 Pd = PKS["paired"]["pkgfn_long - pkgfn_d_long (regret_refined)"]
 lvl = {b: Pd[b] for b in ("4", "8", "12", "16")}
 check("s4", "both", "(d) level with (a) from 4 to 16 passes; later trails a little, not significant by 24",
       "; ".join(f"{b}: {iv(c)}" for b, c in lvl.items()) + f"; 20: {iv(Pd['20'])}, p = {Pd['20']['p']:.2f}; "
       f"24: {iv(Pd['24'])} (n = {Pd['24']['n']})",
       "results_pkgfn/summary.json `paired[pkgfn_long - pkgfn_d_long]`; " + cite("RESULTS.md", "it is level with (a) from 4 to 16"),
-      spoken("s4_d", "keeps pace from 4 to 16 passes") and spoken("s4_d", "Later it trails a little, though by 24 the gap "
+      spoken("s4_d", "keeps pace with aligned draws from 4 to 16 passes") and spoken("s4_d", "Later it trails a little, though by 24 the gap "
                                                                  "is not significant")
       and on_screen("(d): level with (a) from 4 to 16 passes"),
       all(c["lo"] < 0 < c["hi"] for c in lvl.values()) and Pd["20"]["hi"] < 0 and Pd["24"]["lo"] < 0 < Pd["24"]["hi"])
@@ -307,18 +328,32 @@ check("s5", "on screen", "rank of seed 21 (stated in the reply, not the video)",
       f"{10 ** rule['median_final_log10']:.1e})", "run files via data_prep.campaign_rule", True, True)
 
 # S6 and S7
-check("s6", "both", "fantasy models pay off at 12 or more", f"q = 12: {iv(b12)}; q = 24: {iv(b24)}",
-      "results_followup/summary.json `B`", spoken("s6_batches", "Fantasy models pay off at 12 or more")
-      and on_screen("fantasy models for batches of 12 or more"), b12["lo"] > 0 and b24["lo"] > 0)
+check("s6", "both", "on the four-node problem, fantasy models paid off at 12 or more", f"q = 12: {iv(b12)}; q = 24: {iv(b24)}",
+      "results_followup/summary.json `B`; " + cite("MCMC_DIMENSION.md", "items A, B, D and E are on Manu only"),
+      spoken("s6_batches", "On the four-node problem, fantasy models paid off at 12 or more")
+      and on_screen("fantasy models at 12 or more (on the four-node problem)"), b12["lo"] > 0 and b24["lo"] > 0)
+na = int(re.search(r"\| pKGFN \(a\), 48 h cap \| 48 \| (\d+) \|", tab).group(1))
+nd = int(re.search(r"\| pKGFN \(d\), 9 h cap \| 48 \| (\d+) \|", tab).group(1))
+se = float(re.search(r"\| EIFN, sample_around_best \| 48 \| 24 \| ([\d.]+) \|", tab).group(1))
+pa, pd_ = sa * na / 24, sd * nd / 24
+check("s6", "both", "at 5 to 21 times the compute of EIFN / \u201cat 5\u201321\u00d7 its compute\u201d",
+      f"s per full pass of budget: (a) {sa} \u00d7 {na} / 24 = {pa:.0f}, (d) {sd} \u00d7 {nd} / 24 = {pd_:.0f}, "
+      f"EIFN {se}; {pd_ / se:.1f}\u00d7 and {pa / se:.1f}\u00d7",
+      "results_pkgfn/tables.md, Compute (median steps and s per step); "
+      + cite("RESULTS.md", "2700 s of compute per full evaluation's worth of budget, 21 times") + "; "
+      + cite("RESULTS.md", "630 s per full evaluation, 5 times EIFN's"),
+      spoken("s6_partial", "at 5 to 21 times the compute of EIFN") and on_screen("at 5\u201321\u00d7 its compute"),
+      round(pd_ / se) == 5 and round(pa / se) == 21)
 check("s6", "both", "partial evaluations ahead at 16 and 24 passes; (d) cheaper through 16, (a) safer to 24",
       f"16: {iv(L['16'])}; 24: {iv(L['24'])}", "results_pkgfn/summary.json `lead_16_to_24`; "
       + cite("MCMC_DIMENSION.md", "(d) is\n".split("\n")[0]) + "; " + cite("MCMC_DIMENSION.md", "(a) is the safer one"),
-      spoken("s6_partial", "partial evaluations came out ahead") and on_screen("led EIFN at 16 and 24 passes"),
+      spoken("s6_partial", "partial evaluations came out ahead") and on_screen("led EIFN at 16 and 24 passes,"),
       L["16"]["hi"] < 0 and L["24"]["hi"] < 0,
       "at 8 passes the lead's interval reaches 0 (-0.12 [-0.29, +0.05]), so the video does not say 'at every budget'")
-check("s6", "both", "screening in stages needs a rule that looks more than one step ahead; real CALPHAD data",
+check("s6", "both", "open: whether a rule that looks further ahead would screen better; what real CALPHAD data are worth",
       "open question", cite("MCMC_DIMENSION.md", "Staged screening with a less myopic rule, and real CALPHAD data"),
-      spoken("s6_open", "needs a rule that looks more than one step ahead") and on_screen("Real CALPHAD data"), True)
+      spoken("s6_open", "whether a rule that looks further ahead would screen better")
+      and on_screen("Would a rule that looks further ahead screen better?") and on_screen("Real CALPHAD data"), True)
 check("s7", "both", "pull requests 381 and 468; doi.org/10.5281/zenodo.25142878", "PR 381 (issue 343), PR 468 (issue 464); concept DOI",
       cite("MCMC_DIMENSION.md", "[10.5281/zenodo.25142878](https://doi.org/10.5281/zenodo.25142878), the concept DOI"),
       spoken("s7_end", "pull requests 381 and 468") and on_screen("doi.org/10.5281/zenodo.25142878"), True)

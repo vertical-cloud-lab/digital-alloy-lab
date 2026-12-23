@@ -93,296 +93,325 @@ Issue 343 asked how to carry
 those versions down the chain.
 
 20
-00:01:17,463 --> 00:01:21,388
+00:01:17,463 --> 00:01:21,345
 Option (a), aligned draws, pairs
 version one of each box with version
 
 21
-00:01:21,388 --> 00:01:25,370
-one of the next, so the uncertainty
-flows through without multiplying.
+00:01:21,345 --> 00:01:25,395
+one of the next, so the eight versions
+flow through without multiplying.
 
 22
-00:01:25,620 --> 00:01:27,795
+00:01:25,645 --> 00:01:27,820
 Option (d) keeps only the median model.
 
 23
-00:01:28,845 --> 00:01:33,101
+00:01:28,870 --> 00:01:33,126
 Here the method is EIFN, expected
 improvement for function networks,
 
 24
-00:01:33,101 --> 00:01:35,479
+00:01:33,126 --> 00:01:35,505
 which pays for a whole pass each time.
 
 25
-00:01:35,729 --> 00:01:40,312
+00:01:35,755 --> 00:01:40,318
 Each thin line is one of 48 seeds, a
-repeat from a different random start.
+repeat from a different random start,
 
 26
-00:01:40,312 --> 00:01:42,727
-The thick line is their geometric mean.
+00:01:40,318 --> 00:01:44,881
+scored by the best point it tried. The
+thick line is their geometric mean.
 
 27
-00:01:42,977 --> 00:01:47,744
+00:01:45,131 --> 00:01:49,898
 With aligned draws, regret ended 1.6
 times lower than with the median model,
 
 28
-00:01:47,744 --> 00:01:52,010
+00:01:49,898 --> 00:01:54,164
 and 4.9 times lower than with a
 standard fit without the SAAS prior.
 
 29
-00:01:52,260 --> 00:01:55,785
-On a smaller, four-node test
-problem, the two options had tied.
+00:01:54,414 --> 00:01:56,420
+On a smaller, four-node test problem,
 
 30
-00:01:56,885 --> 00:01:59,147
+00:01:56,420 --> 00:01:58,752
+the two options showed
+no clear difference.
+
+31
+00:01:59,852 --> 00:02:02,114
 In the lab, several
 experiments run at once,
 
-31
-00:01:59,147 --> 00:02:02,642
+32
+00:02:02,114 --> 00:02:05,609
 so the method must pick the next
 one while others are still running.
 
-32
-00:02:02,892 --> 00:02:07,442
+33
+00:02:05,859 --> 00:02:10,409
 It can treat the pending results as
 random draws, called MC pending points,
 
-33
-00:02:07,442 --> 00:02:11,446
+34
+00:02:10,409 --> 00:02:14,413
 or condition the model on imagined
 results, called fantasy models.
 
-34
-00:02:11,696 --> 00:02:14,398
-Each dot is one seed's
-difference in regret.
-
 35
-00:02:14,398 --> 00:02:17,223
+00:02:14,663 --> 00:02:17,664
+Each dot is one seed's
+difference in log regret.
+
+36
+00:02:17,664 --> 00:02:20,540
 The bar is a 95 percent
 interval for the mean.
 
-36
-00:02:17,873 --> 00:02:19,431
+37
+00:02:21,190 --> 00:02:22,748
 On the four-node test problem,
 
-37
-00:02:19,431 --> 00:02:22,961
+38
+00:02:22,748 --> 00:02:26,278
 fantasy models first looked about
 twice as good in batches of eight.
 
-38
-00:02:23,211 --> 00:02:25,810
-That lead did not hold
-up. On 48 new seeds,
-
 39
-00:02:25,810 --> 00:02:29,195
+00:02:26,528 --> 00:02:29,326
+That lead was not
+confirmed. On 48 new seeds,
+
+40
+00:02:29,326 --> 00:02:32,809
 with the test fixed in advance,
 the interval spans zero.
 
-40
-00:02:29,445 --> 00:02:34,765
-In batches of 12 and 24 the lead is
-real: 2 and 2.5 times lower regret.
-
 41
-00:02:35,015 --> 00:02:40,186
+00:02:33,059 --> 00:02:37,375
+In batches of 12 and 24, with
+the test also fixed in advance,
+
+42
+00:02:37,375 --> 00:02:40,771
+the lead is clear: 2 and
+2.5 times lower regret.
+
+43
+00:02:41,021 --> 00:02:46,192
 On the LPBF network, MC pending points
 matched fantasy models in batches of 2,
 
-42
-00:02:40,186 --> 00:02:42,970
+44
+00:02:46,192 --> 00:02:48,976
 4 and 8, at no more than half the compute.
 
-43
-00:02:44,070 --> 00:02:47,673
+45
+00:02:50,076 --> 00:02:53,679
 Issue 464 asked whether
 partial evaluations pay off.
 
-44
-00:02:47,923 --> 00:02:52,696
+46
+00:02:53,929 --> 00:02:58,702
 EIFN always buys whole passes. pKGFN,
 the partial knowledge gradient,
 
-45
-00:02:52,696 --> 00:02:56,016
+47
+00:02:58,702 --> 00:03:02,022
 prices each box separately
 and buys the one step
 
-46
-00:02:56,016 --> 00:02:59,820
+48
+00:03:02,022 --> 00:03:05,826
 expected to improve its
 recommendation most per dollar.
 
-47
-00:03:00,070 --> 00:03:04,359
+49
+00:03:06,076 --> 00:03:10,366
 Both start from the same 16 complete
 passes and get the same budget:
 
-48
-00:03:04,359 --> 00:03:05,747
+50
+00:03:10,366 --> 00:03:11,754
 24 more passes' worth.
 
-49
-00:03:05,997 --> 00:03:08,516
+51
+00:03:12,004 --> 00:03:14,522
 Watch the 48 seeds as the money is spent.
 
-50
-00:03:12,266 --> 00:03:14,332
+52
+00:03:18,272 --> 00:03:20,339
 pKGFN pulls ahead early.
 
-51
-00:03:14,332 --> 00:03:19,240
+53
+00:03:20,339 --> 00:03:25,247
 Its lead is largest at 16
 passes: 1.9 times lower regret.
 
-52
-00:03:19,490 --> 00:03:25,279
+54
+00:03:25,497 --> 00:03:31,285
 At the full budget it is still 1.5 times
 lower, and better on 31 of 48 seeds.
 
-53
-00:03:25,529 --> 00:03:28,151
-EIFN closes about a third
-of the gap by the end,
-
-54
-00:03:28,151 --> 00:03:31,374
-though the interval runs from
-none of it to three quarters.
-
 55
-00:03:31,624 --> 00:03:35,428
-The 25 seeds that finished
-first had suggested 60 percent.
+00:03:31,535 --> 00:03:34,503
+Whether EIFN closes the
+gap by the end is unclear:
 
 56
-00:03:35,428 --> 00:03:37,330
-On all 48, that did not hold.
+00:03:34,503 --> 00:03:38,242
+a third on average, anywhere from
+none of it to three quarters.
 
 57
-00:03:37,980 --> 00:03:42,790
-The median-model version keeps pace
-from 4 to 16 passes, at a quarter of the
+00:03:38,492 --> 00:03:41,827
+The 25 seeds that finished
+first had suggested 60 percent;
 
 58
-00:03:42,790 --> 00:03:47,536
-compute. Later it trails a little,
-though by 24 the gap is not significant.
+00:03:41,827 --> 00:03:44,472
+they were the easier
+seeds, and overstated it.
 
 59
-00:03:48,636 --> 00:03:53,324
+00:03:44,722 --> 00:03:47,660
+Against issue 343's own EIFN runs,
+
+60
+00:03:47,660 --> 00:03:51,894
+the lead at 24 is 1.3
+times, and not significant.
+
+61
+00:03:52,544 --> 00:03:57,211
+The median-model version keeps pace
+with aligned draws from 4 to 16 passes,
+
+62
+00:03:57,211 --> 00:04:00,572
+at a quarter of the compute.
+Later it trails a little,
+
+63
+00:04:00,572 --> 00:04:03,061
+though by 24 the gap is not significant.
+
+64
+00:04:04,161 --> 00:04:08,850
 Here is one saved campaign, step by
 step: seed 21, picked because its
 
-60
-00:03:53,324 --> 00:03:58,012
+65
+00:04:08,850 --> 00:04:13,538
 spending by experiment type is
 closest to the average of all 48 runs.
 
-61
-00:03:58,262 --> 00:04:00,044
+66
+00:04:13,788 --> 00:04:15,569
 Each flash is one experiment.
 
-62
-00:04:00,044 --> 00:04:04,774
+67
+00:04:15,569 --> 00:04:20,299
 Most of the money goes to single tracks
 and pads, on the 16 starting powders.
 
-63
-00:04:07,024 --> 00:04:12,554
+68
+00:04:22,549 --> 00:04:28,079
 About every third step, pKGFN screens a
 new composition for $1, then moves on.
 
-64
-00:04:13,804 --> 00:04:17,570
+69
+00:04:29,329 --> 00:04:33,096
 This run screened 134
 compositions and atomized one,
 
-65
-00:04:17,570 --> 00:04:20,033
+70
+00:04:33,096 --> 00:04:35,559
 which got as far as single tracks.
 
-66
-00:04:21,083 --> 00:04:23,004
+71
+00:04:36,609 --> 00:04:38,529
 Across all 48 runs,
 
-67
-00:04:23,004 --> 00:04:29,877
+72
+00:04:38,529 --> 00:04:45,402
 6,044 of 6,100 screened compositions
 stopped at CALPHAD: 99 percent.
 
-68
-00:04:30,127 --> 00:04:34,650
+73
+00:04:45,652 --> 00:04:50,175
 The rule looks one step ahead. Per
 dollar, the next $1 screen beats the
 
-69
-00:04:34,650 --> 00:04:39,237
+74
+00:04:50,175 --> 00:04:54,762
 $300 atomization that would follow
 one up, so the follow-up rarely wins.
 
-70
-00:04:39,487 --> 00:04:45,091
+75
+00:04:55,012 --> 00:05:00,616
 On this seed, EIFN ends lower.
 pKGFN was better on 31 of the 48.
 
-71
-00:04:46,191 --> 00:04:47,370
+76
+00:05:01,716 --> 00:05:02,895
 So, what to use now.
 
-72
-00:04:47,620 --> 00:04:50,350
+77
+00:05:03,145 --> 00:05:05,875
 Carry the SAAS draws aligned,
 and keep the SAAS prior.
 
-73
-00:04:50,600 --> 00:04:55,012
-For batches, MC pending points, with
-the optimizer started near the best
-
-74
-00:04:55,012 --> 00:04:59,669
-points so far, are the simple default.
-Fantasy models pay off at 12 or more.
-
-75
-00:04:59,919 --> 00:05:04,248
-On this network, partial evaluations
-came out ahead. The median model is
-
-76
-00:05:04,248 --> 00:05:08,638
-the cheaper choice through 16 passes;
-aligned draws are safer to the end.
-
-77
-00:05:09,188 --> 00:05:13,292
-Still open: screening compositions
-in stages needs a rule that looks
-
 78
-00:05:13,292 --> 00:05:17,275
-more than one step ahead, and real
-CALPHAD data may be worth more,
+00:05:06,125 --> 00:05:07,996
+For batches, MC pending points,
 
 79
-00:05:17,275 --> 00:05:19,568
-or less, than these synthetic screens.
+00:05:07,996 --> 00:05:12,764
+with the optimizer started near the best
+points so far, are the simple default.
 
 80
-00:05:20,668 --> 00:05:22,317
-The data are on Zenodo,
+00:05:12,764 --> 00:05:16,626
+On the four-node problem, fantasy
+models paid off at 12 or more.
 
 81
-00:05:22,317 --> 00:05:26,620
+00:05:16,876 --> 00:05:20,449
+On this network, partial
+evaluations came out ahead,
+
+82
+00:05:20,449 --> 00:05:24,365
+at 5 to 21 times the compute
+of EIFN. The median model is
+
+83
+00:05:24,365 --> 00:05:28,625
+cheaper through 16 passes; aligned
+draws are safer to the end.
+
+84
+00:05:29,175 --> 00:05:33,037
+Still open: whether a rule that looks
+further ahead would screen better,
+
+85
+00:05:33,037 --> 00:05:36,739
+and what real CALPHAD data are worth
+next to these synthetic screens.
+
+86
+00:05:37,839 --> 00:05:39,488
+The data are on Zenodo,
+
+87
+00:05:39,488 --> 00:05:43,791
 and the code and write-ups are
 in pull requests 381 and 468.

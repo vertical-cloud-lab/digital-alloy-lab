@@ -143,6 +143,16 @@ def set_alpha(objs, a):
             o.set_alpha(a)
 
 
+def fade_axes(ax, a):
+    """Fade an axes' frame, ticks, tick labels and grid together (set_visible alone pops them in)."""
+    ax.set_visible(a > 0)
+    arts = list(ax.spines.values()) + ax.get_xticklabels() + ax.get_yticklabels()
+    arts += ax.get_xgridlines() + ax.get_ygridlines()
+    for minor in (False, True):
+        arts += ax.xaxis.get_ticklines(minor=minor) + ax.yaxis.get_ticklines(minor=minor)
+    set_alpha(arts, a)
+
+
 def box(cv: Canvas, cx, cy, w, h, fc=FILL, ec=EDGE, lw=2.5, z=5, r=16):
     p = FancyBboxPatch((cx - w / 2, cy - h / 2), w, h, boxstyle=f"round,pad=0,rounding_size={r}",
                        fc=fc, ec=ec, lw=lw, zorder=z)
@@ -431,13 +441,13 @@ class S2(Scene):
                           f"[{sgn(p['a-d']['lo'])}, {sgn(p['a-d']['hi'])}], p = 0.002", alpha=0)
         self.r2 = cv.text(110, 866, f"(a) vs MAP GP: 4.9× lower · {sgn(p['a-map']['mean'])} "
                           f"[{sgn(p['a-map']['lo'])}, {sgn(p['a-map']['hi'])}], p < 0.001", alpha=0)
-        self.r3 = cv.text(110, 932, f"Four-node test problem: (a) and (d) level, {MINUS}0.00 [{MINUS}0.34, +0.31]",
+        self.r3 = cv.text(110, 932, f"Four-node problem: (a) vs (d), {MINUS}0.00 [{MINUS}0.34, +0.31], no clear difference",
                           color=TEXT2, alpha=0)
 
     def update(self, t):
         q = self.q
         t_chart = q.s("s2_eifn") - 0.2
-        out = 1 - ease(t, t_chart, 0.5)
+        out = 1 - ease(t, t_chart, 0.4)  # the schematic goes, then the chart comes: a dip, not a double exposure
         a_sch = ease(t, 0.3, 0.5) * out
         set_alpha(self.sch, a_sch)
         v = ease(t, q.s("s2_versions"), 0.6)
@@ -473,14 +483,8 @@ class S2(Scene):
         set_alpha([self.cap_a, self.sw_a], ease(t, t_al, 0.5) * out)
         set_alpha([self.cap_d, self.sw_d], med * out)
         # chart
-        c = ease(t, t_chart + 0.3, 0.5)
-        self.ax.set_visible(c > 0)
-        for el in self.ax.get_xticklabels() + self.ax.get_yticklabels():
-            el.set_alpha(c)
-        for s in self.ax.spines.values():
-            s.set_alpha(c)
-        for gl in self.ax.get_xgridlines() + self.ax.get_ygridlines():
-            gl.set_alpha(c)
+        c = ease(t, t_chart + 0.4, 0.4)
+        fade_axes(self.ax, c)
         set_alpha([self.chart_title, self.xlabel], c)
         # the seeds draw in while the method is introduced, so the axes are never empty for long
         thin = ease(t, q.s("s2_eifn") + 1.5, 1.2)
@@ -541,7 +545,7 @@ class S3(Scene):
         ax.set_yticks([])
         ax.set_xticks([-2, -1, 0, 1, 2], [f"{MINUS}2", f"{MINUS}1", "0", "+1", "+2"])
         ax.spines["left"].set_visible(False)
-        ax.axvline(0, color=TEXT2, lw=2.5, zorder=2)
+        self.zero = ax.axvline(0, color=TEXT2, lw=2.5, zorder=2)
         ax.grid(True, axis="x", color=GRID, lw=1.2)
         ax.grid(False, axis="y")
         self.hdr_l = cv.text(850, 200, "← pending better", ha="right", color=TEXT2)
@@ -557,13 +561,13 @@ class S3(Scene):
             self.rows.append((arts, lab, ci, vd))
         self.foot = cv.text(80, 900, f"Four-node test problem \u00b7 EIFN \u00b7 log10 regret, pending {MINUS} fantasy",
                             color=TEXT2, alpha=0)
-        self.lpbf = cv.text(80, 972, "LPBF network, batches of 2, 4 and 8: level, at ≤ 0.5× the compute",
+        self.lpbf = cv.text(80, 972, "LPBF network, q = 2, 4, 8 (48 seeds): level, at ≤ 0.5× the compute",
                             weight="semibold", alpha=0)
 
     def update(self, t):
         q = self.q
         t_strip = q.s("s3_dots") - 0.3
-        out = 1 - ease(t, t_strip, 0.5)
+        out = 1 - ease(t, t_strip, 0.4)  # the schematic goes, then the dots come
         a = ease(t, 0.3, 0.5) * out
         set_alpha(self.sch, a)
         for p, x0, x1, run in self.bars:
@@ -577,14 +581,12 @@ class S3(Scene):
         for k, card in enumerate(self.cards):
             tk = q.s("s3_methods") if k == 0 else q.kw("s3_methods", "or condition")
             set_alpha(card, ease(t, tk, 0.5) * out)
-        c = ease(t, t_strip + 0.3, 0.5)
-        self.ax.set_visible(c > 0)
-        for el in self.ax.get_xticklabels():
-            el.set_alpha(c)
-        self.ax.spines["bottom"].set_alpha(c)
+        c = ease(t, t_strip + 0.4, 0.4)
+        fade_axes(self.ax, c)
+        self.zero.set_alpha(c)
         set_alpha([self.hdr_l, self.hdr_r, self.foot], c)
         starts = [q.s("s3_dots"), q.s("s3_q8new"), q.s("s3_large"), q.kw("s3_large", "twenty-four")]
-        vstarts = [q.s("s3_q8"), q.kw("s3_q8new", "On"), q.kw("s3_large", "real"), q.kw("s3_large", "two and")]
+        vstarts = [q.s("s3_q8"), q.kw("s3_q8new", "On"), q.kw("s3_large", "clear"), q.kw("s3_large", "two and")]
         for r, (arts, lab, ci, vd) in enumerate(self.rows):
             a = ease(t, starts[r], 0.6)
             arts[0].set_alpha(0.85 * a)
@@ -614,13 +616,13 @@ class S4(Scene):
         s4 = D["s4"]
         g = np.array(s4["grid"])
         self.g = g
-        ax = self.ax = cv.axes(200, 215, 1150, 640)
+        ax = self.ax = cv.axes(200, 215, 1150, 580)
         ax.set_xlim(0, 24.3)
-        ax.set_ylim(-5.75, -0.6)
+        ax.set_ylim(-6.0, -0.6)  # low enough that no seed's curve runs under the legend
         ax.set_xticks([0, 8, 16, 24])
         log_ticks(ax, -5, -1)
         self.ctitle = cv.text(200, 165, "Regret of the recommendation, 48 seeds", alpha=0)
-        self.xlab = cv.text(675, 765, "Budget spent, in full passes", ha="center", color=TEXT2, alpha=0)
+        self.xlab = cv.text(675, 695, "Budget spent, in full passes", ha="center", color=TEXT2, alpha=0)
         self.thin, self.thick = {}, {}
         for arm, col in (("eifn_sab", "ei_a"), ("pkgfn_long", "pk_a"), ("pkgfn_d_long", "pk_d")):
             c = s4["curves"][arm]
@@ -637,7 +639,7 @@ class S4(Scene):
               Line2D([], [], color=C["pk_d"], lw=6, ls=(0, (6, 3)))]
         self.legend = ax.legend(hs, ["EIFN", "pKGFN (a)", "pKGFN (d)"], loc="lower center", ncol=3, fontsize=BODY, frameon=True,
                                 framealpha=0.92, edgecolor="#dddddd", handlelength=1.4, borderpad=0.25, columnspacing=1.0,
-                                handletextpad=0.4, bbox_to_anchor=(0.5, -0.01))
+                                handletextpad=0.4, borderaxespad=0.2, bbox_to_anchor=(0.5, -0.01))
         self.legend.set_zorder(30)
         # markers at 16 and 24
         p = s4["paired_a_eifn"]
@@ -646,17 +648,17 @@ class S4(Scene):
             i = int(np.argmin(np.abs(g - n)))
             ya, ye = self.thick["pkgfn_long"][0][i], self.thick["eifn_sab"][0][i]
             br, = ax.plot([n, n], [ya, ye], color=TEXT, lw=4, alpha=0, zorder=8, marker="_", ms=22, mew=4)
-            tx = ax.text(n - 0.4, ya - 0.55, ratio, fontsize=BODY, fontweight="semibold", color=TEXT, ha="right",
+            tx = ax.text(n - 0.4, ya - 0.65, ratio, fontsize=BODY, fontweight="semibold", color=TEXT, ha="right",
                          va="center", alpha=0, zorder=9)
             self.marks[n] = (br, tx)
         # right-hand cards with the per-seed differences
         self.cards = {}
         for k, (n, head) in enumerate(((16, "At 16 passes: 1.9× lower"), (24, "At 24 passes: 1.5× lower"))):
-            y0 = 200 + 275 * k
+            y0 = 200 + 262 * k
             c = p[str(n)]
-            bx = box(cv, 1535, y0 + 125, 700, 255, fc="white", ec="#d0d0d0", lw=2, z=2)
+            bx = box(cv, 1535, y0 + 120, 700, 245, fc="white", ec="#d0d0d0", lw=2, z=2)
             hd = cv.text(1200, y0 + 30, head, weight="semibold")
-            sax = cv.axes(1210, y0 + 62, 1860, y0 + 132)
+            sax = cv.axes(1210, y0 + 60, 1860, y0 + 125)
             sax.set_xlim(-2.4, 1.0)
             sax.set_ylim(-0.7, 0.7)
             sax.set_yticks([])
@@ -667,17 +669,18 @@ class S4(Scene):
             sax.axvline(0, color=TEXT2, lw=2)
             arts = mean_ci_strip(sax, c["d"], c["mean"], c["lo"], c["hi"], 0, (C["pk_a"], C["ei_a"]), jitter=0.45, size=75)
             pv = "p < 0.001" if c["p"] < 1e-3 else f"p = {c['p']:.3f}"
-            l1 = cv.text(1200, y0 + 165, f"{sgn(c['mean'])} [{sgn(c['lo'])}, {sgn(c['hi'])}] log10", alpha=0)
-            l2 = cv.text(1200, y0 + 225, f"{pv} · better on {c['a_better']} of {c['n']}", color=TEXT2, alpha=0)
+            l1 = cv.text(1200, y0 + 160, f"{sgn(c['mean'])} [{sgn(c['lo'])}, {sgn(c['hi'])}] log10", alpha=0)
+            l2 = cv.text(1200, y0 + 215, f"{pv} · better on {c['a_better']} of {c['n']}", color=TEXT2, alpha=0)
             self.cards[n] = (bx, hd, sax, arts, l1, l2)
-        self.b1 = cv.text(110, 845, "By 24, EIFN closes 32% of the lead (anywhere from none to about ¾)", alpha=0)
-        self.b2 = cv.text(110, 910, "The first 25 seeds to finish had suggested 60%: did not hold", color=TEXT2, alpha=0)
-        self.b3 = cv.text(110, 975, "(d): level with (a) from 4 to 16 passes, at ¼ of the compute", alpha=0)
+        self.b1 = cv.text(110, 770, "By 24, EIFN closes 32% of the lead on average (interval: none to ¾)", alpha=0)
+        self.b2 = cv.text(110, 830, "The first 25 seeds to finish (the easier ones) overstated it: 60%", color=TEXT2, alpha=0)
+        self.bc = cv.text(110, 890, "Issue 343's EIFN runs, on its score: 1.3× at 24, interval spans 0", alpha=0)
+        self.b3 = cv.text(110, 950, "(d): level with (a) from 4 to 16 passes, at ¼ of the compute", alpha=0)
 
     def update(self, t):
         q, ch = self.q, self.chain
         t_chart = q.s("s4_watch") - 0.4
-        out = 1 - ease(t, t_chart, 0.5)
+        out = 1 - ease(t, t_chart, 0.4)  # the chain goes, then the chart comes
         for i in range(7):
             ch.show(i, ease(t, 0.3, 0.5) * out)
         # EIFN: whole passes; pKGFN: one step at a time (seed 21's first choices)
@@ -699,8 +702,8 @@ class S4(Scene):
         set_alpha([self.p_lab, self.p_sw], ease(t, tp0, 0.4) * out)
         self.budget.set_alpha(ease(t, q.s("s4_budget"), 0.5) * out)
         # chart
-        c = ease(t, t_chart + 0.3, 0.5)
-        self.ax.set_visible(c > 0)
+        c = ease(t, t_chart + 0.4, 0.4)
+        fade_axes(self.ax, c)
         set_alpha([self.ctitle, self.xlab], c)
         ts, te = q.s("s4_watch") + 0.3, q.e("s4_watch") + 3.5
         X = 24.0 * ease(t, ts, te - ts) if t < te else 24.0
@@ -741,6 +744,7 @@ class S4(Scene):
                 ln.set_alpha(a)
         self.b1.set_alpha(ease(t, q.s("s4_closes"), 0.5))
         self.b2.set_alpha(ease(t, q.s("s4_60"), 0.5))
+        self.bc.set_alpha(ease(t, q.s("s4_c"), 0.5))
         self.b3.set_alpha(ease(t, q.s("s4_d"), 0.5))
 
 
@@ -886,9 +890,9 @@ class S6(Scene):
         self.h1 = cv.text(80, y, "Use now", weight="semibold", size=40)
         rows = [("s6_draws", ["Carry the SAAS draws aligned (a); keep the SAAS prior"]),
                 ("s6_batches", ["Batches: MC pending points with sample_around_best;",
-                                "fantasy models for batches of 12 or more"]),
-                ("s6_partial", ["LPBF network: pKGFN led EIFN at 16 and 24 passes;",
-                                "(d) cheaper through 16 passes, (a) safer to 24"])]
+                                "fantasy models at 12 or more (on the four-node problem)"]),
+                ("s6_partial", ["LPBF network: pKGFN led EIFN at 16 and 24 passes,",
+                                "at 5–21× its compute; (d) cheaper through 16, (a) safer to 24"])]
         y += 80
         for lid, lines in rows:
             objs = [cv.text(95, y, "•", weight="semibold")]
@@ -899,7 +903,7 @@ class S6(Scene):
         y += 40
         self.h2 = cv.text(80, y, "Still open", weight="semibold", size=40)
         y += 80
-        for lid, lines in [("s6_open", ["Staged screening needs a multi-step or budget-aware rule"]),
+        for lid, lines in [("s6_open", ["Would a rule that looks further ahead screen better?"]),
                            ("s6_open2", ["Real CALPHAD data, not synthetic screens"])]:
             objs = [cv.text(95, y, "•", weight="semibold")]
             for j, s in enumerate(lines):
@@ -912,7 +916,7 @@ class S6(Scene):
         self.h1.set_alpha(ease(t, 0.3, 0.5))
         self.h2.set_alpha(ease(t, q.s("s6_open"), 0.5))
         for lid, objs in self.items:
-            t0 = q.kw("s6_open", "and real") if lid == "s6_open2" else q.s(lid)
+            t0 = q.kw("s6_open", "and what real") if lid == "s6_open2" else q.s(lid)
             set_alpha(objs, ease(t, t0, 0.5))
 
 
@@ -928,13 +932,14 @@ class S7(Scene):
         for k, (a, b) in enumerate(rows):
             y = 250 + 95 * k
             self.objs.append((cv.text(80, y, a, color=TEXT2), cv.text(480, y, b, weight="semibold")))
-        self.note = cv.text(80, 720, "Every curve and count was drawn from the saved runs.", color=TEXT2)
-        self.note2 = cv.text(80, 790, "Narration: Kokoro TTS. Scripts: benchmarks/partial_kgfn/video/", color=TEXT2)
+        self.note = cv.text(80, 720, "Every curve and count was drawn from the saved runs;", color=TEXT2)
+        self.note1 = cv.text(80, 790, "the drawings marked “Schematic” are not data.", color=TEXT2)
+        self.note2 = cv.text(80, 860, "Narration: Kokoro TTS. Scripts: benchmarks/partial_kgfn/video/", color=TEXT2)
 
     def update(self, t):
         for k, (a, b) in enumerate(self.objs):
             set_alpha([a, b], ease(t, 0.3 + 0.35 * k, 0.5))
-        set_alpha([self.note, self.note2], ease(t, 2.0, 0.6))
+        set_alpha([self.note, self.note1, self.note2], ease(t, 2.0, 0.6))
 
 
 SCENES = {"s0": S0, "s1": S1, "s2": S2, "s3": S3, "s4": S4, "s5": S5, "s6": S6, "s7": S7}
