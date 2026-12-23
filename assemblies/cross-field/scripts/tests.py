@@ -745,6 +745,7 @@ def main():
         local.keyframe_insert("rotation_euler", frame=f1)
         local.location = (0, 0, 0)
         local.keyframe_insert("location", frame=f0)
+        local.keyframe_insert("location", frame=f1)
         # camera
         bpy.context.view_layer.update()
         travel.location = loc
@@ -801,9 +802,9 @@ def main():
         for k, (p, th) in enumerate(getattr(s, "ring_copies", [])):
             lib.instance(mesh, f"station{i}_ring{k}", loc=p, rot=(th, 0, 0), parent=s.root)
     for i, (s, t) in enumerate(zip(stations, timeline)):
-        keys = []
+        keys = [(1, i > 0)]
         if i > 0:
-            keys += [(1, True), (t["f_start"] - TRAVEL - 1, False)]
+            keys += [(t["f_start"] - TRAVEL - 1, False)]
         if i < len(stations) - 1:
             keys += [(t["f_end"] + TRAVEL + 1, True)]
         if keys:

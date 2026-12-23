@@ -165,13 +165,14 @@ def st_gtengine(s, pid, field=False):
         liner.rotation_euler = Vector((0, 0, 1)).rotation_difference(d.normalized()).to_euler()
         s.add(liner)
         cans.append(liner)
+    # the cans on the camera's side of the top (where both anchors sit) are ghosted
+    ghost([c for k, c in enumerate(cans) if (360 * k / gt.N_CANS) % 360 <= 70])
     if pid == "E1-h2-burner":
-        ghost([cans[0]])
         s.add(lib.tube("eng_vane_ring", gt.R_TIP, gt.R_HUB, 0.15, M("abd900"), loc=(0, 0, H), rot=X, seg=96))
         hz = (s.mx.z - s.mn.z) / 2
         s.pose = Euler((0, math.radians(90), 0))
         s.center_at = Vector((gt.X_HEAD - hz + 0.01, 0, H + gt.R_CAN))
-        s.ctx = 0.30
+        s.ctx = 0.13
     else:
         # the vane ring: 31 linked copies of the anchor's own mesh, the anchor itself at the top (phi = 0)
         A = Vector((0, 0, H))
@@ -179,6 +180,8 @@ def st_gtengine(s, pid, field=False):
         s.ring_copies = []
         for k in range(1, gt.N_VANES):
             th = 2 * math.pi * k / gt.N_VANES
+            if 0 < math.degrees(th) <= 60:
+                continue          # the camera-side neighbors are left out, as in the cut sector of the E2 scene
             s.ring_copies.append((Vector(A + Matrix.Rotation(th, 3, "X") @ off), th))
         s.center_at = A + off
         s.ctx = 0.55
@@ -190,16 +193,16 @@ def st_gtengine(s, pid, field=False):
         s.add(lib.cyl("plant_coupling", 0.35, 1.6, M("steel"), loc=(-9.8, 0, H), rot=X))
         s.add(lib.box("plant_wall", (22.0, 0.3, 9.0), M("concrete"), loc=(-4.0, 4.5, 4.5)))
         s.add(lib.box("plant_stack", (3.0, 3.0, 8.0), M("paint_gray"), loc=(6.6, 0, 4.0)))
-        # borescope: a cart beside the engine, the probe in through a port to the part
-        tip = (s.center_at + Vector((0.25, -0.22, 0.05)))
+        # borescope: a cart beside the engine; the probe goes up over the case and down through a port behind and
+        # above the part, out of the camera's line of sight
+        tip = s.center_at + (Vector((0.06, 0.07, 0.09)) if pid == "E1-h2-burner" else Vector((0.12, 0.18, 0.22)))
         s.add(lib.box("bs_cart", (0.8, 0.6, 1.0), M("paint_dark"), loc=(-0.6, -3.0, 0.5)))
         s.add(lib.box("bs_screen", (0.6, 0.04, 0.4), lib.emissive("bs_screen", (0.85, 0.65, 0.40), 1.2),
                       loc=(-0.6, -3.32, 1.3)))
-        probe = s.add(lib.pipe("bs_probe", [(-0.6, -2.8, 1.0), (-0.2, -2.4, 2.8), (tip.x + 0.4, -1.9, tip.z + 0.4),
-                                            (tip.x + 0.3, tip.y - 0.25, tip.z + 0.1), tuple(tip)], 0.006,
-                                   M("paint_dark")))
+        probe = s.add(lib.pipe("bs_probe", [(-0.6, -2.8, 1.0), (-0.6, -2.4, H + 2.4), (tip.x, tip.y, tip.z + 1.2),
+                                            (tip.x, tip.y, tip.z + 0.3), tuple(tip)], 0.006, M("paint_dark")))
         noocc([probe])
-        lamp = s.add(lib.cyl("bs_light", 0.012, 0.02, lib.emissive("bs_light", (1.0, 0.95, 0.85), 8.0), loc=tuple(tip)))
+        lamp = s.add(lib.cyl("bs_light", 0.008, 0.012, lib.emissive("bs_light", (1.0, 0.95, 0.85), 4.0), loc=tuple(tip)))
         noocc([lamp])
     xs = [-9.2 if not field else -14.5, 5.2 if not field else 8.2]
     s.wide_pts = [Vector((x, y, z)) for x in xs for y in (-2.2, 2.2) for z in (0.0, H + 2.0)]
@@ -303,7 +306,9 @@ def st_spine(s, mode):
         lib.box("sp_arm", (1.6 * u, 0.15 * u, 0.15 * u), M("paint_blue"), loc=(0.6 * u, 0, 1.6 * u), parent=ram)
     s.pose = Euler((0, tilt, 0))
     s.center_at = C
-    s.cam = dict(az=-58, el=14, fill=0.85, tz=1.0 * u)
+    s.cam = dict(az=-58, el=14, fill=0.85)
+    s.fit_pts = [Vector((x, y, z)) for x in (-1.7 * u, 1.7 * u) for y in (-0.8 * u, 0.8 * u)
+                 for z in (C.z - hz - 1.1 * u, C.z + hz + 1.4 * u)]
     home = ram.location.copy()
 
     def anim(f0, f1, part_local, st):
@@ -351,7 +356,11 @@ def st_foam(s, mode):
         lib.cyl("fo_pushrod", 0.12 * u, 1.6 * u, M("steel"), loc=(0, 0, 0), rot=(0, math.radians(-90), 0), parent=push)
         lib.box("fo_pushact", (0.9 * u, 0.5 * u, 0.5 * u), M("paint_blue"), loc=(0.45 * u, 0, 0), parent=push)
     s.center_at = C
-    s.cam = dict(az=-60, el=16, fill=0.85, tz=0.8 * u)
+    s.cam = dict(az=-60, el=16, fill=0.85)
+    x1 = 3.6 * u if mode == "pushout" else 1.7 * u
+    x0 = -2.2 * u if mode == "pushout" else -1.7 * u
+    s.fit_pts = [Vector((x, y, z)) for x in (x0, x1) for y in (-0.9 * u, 0.9 * u)
+                 for z in (C.z - hz - 1.1 * u, C.z + hz + 1.4 * u)]
 
     def anim(f0, f1, part_local, st):
         ram.location = home + Vector((0, 0, 1.2 * u))
@@ -398,13 +407,15 @@ def st_impaction(s):
     start = Vector((hx + 0.9 * u, 0, z0))
     ins = lib.empty("im_inserter", tuple(start + Vector((hx, 0, 0))))
     s.add(ins)
-    lib.cyl("im_shaft", 0.09 * u, 3.2 * u, M("steel"), loc=(0, 0, 0), rot=(0, math.radians(90), 0), parent=ins)
+    lib.cyl("im_shaft", 0.09 * u, 2.3 * u, M("steel"), loc=(0, 0, 0), rot=(0, math.radians(90), 0), parent=ins)
     lib.box("im_grip", (0.25 * u, 0.6 * u, 0.5 * u), M("steel"), loc=(0.1 * u, 0, 0), parent=ins)
-    lib.cyl("im_stop", 0.25 * u, 0.15 * u, M("steel"), loc=(3.0 * u, 0, 0), rot=(0, math.radians(90), 0), parent=ins)
-    hammer = lib.cyl("im_hammer", 0.3 * u, 0.6 * u, M("paint_dark"), loc=(1.8 * u, 0, 0), rot=(0, math.radians(90), 0),
+    lib.cyl("im_stop", 0.25 * u, 0.15 * u, M("steel"), loc=(2.15 * u, 0, 0), rot=(0, math.radians(90), 0), parent=ins)
+    hammer = lib.cyl("im_hammer", 0.3 * u, 0.5 * u, M("paint_dark"), loc=(1.1 * u, 0, 0), rot=(0, math.radians(90), 0),
                      parent=ins)
     s.center_at = start
-    s.cam = dict(az=-62, el=22, fill=0.85, tx=0.8 * u)
+    s.cam = dict(az=-62, el=22, fill=0.85)
+    s.fit_pts = [Vector((x, y, z)) for x in (-1.9 * u, start.x + hx + 2.4 * u) for y in (-1.0 * u, 1.0 * u)
+                 for z in (0.0, z0 + hz + 1.0 * u)]
     i0 = ins.location.copy()
 
     def anim(f0, f1, part_local, st):
@@ -412,7 +423,7 @@ def st_impaction(s):
         step = (start.x - (-0.6 * u)) / 3
         f = f0 + 2
         for k in range(3):
-            for fr, hx_ in ((f, 1.8 * u), (f + 3, 2.4 * u), (f + 5, 2.95 * u)):
+            for fr, hx_ in ((f, 1.1 * u), (f + 3, 1.5 * u), (f + 5, 1.82 * u)):
                 hammer.location = (hx_, 0, 0)
                 hammer.keyframe_insert("location", frame=fr)
             part_local.location = base + Vector((-step * k, 0, 0))
@@ -498,8 +509,8 @@ def st_scan(s):
     for k, x in enumerate((-0.8 * u, 0.0, 0.8 * u)):
         lib.cyl(f"sn_lens{k}", 0.1 * u, 0.12 * u, M("steel") if k != 1 else M("paint_blue"), loc=(x, -0.2 * u, 0),
                 rot=(math.radians(90), 0, 0), parent=head)
-    beam = s.add(lib.cyl("sn_fringes", 0.05 * u, 2.6 * u, lib.emissive("fringes", (0.35, 0.55, 1.0), 1.2, alpha_edge=True),
-                         r2=1.0 * u, loc=(0, 1.75 * u, 2.05 * u), seg=32))
+    beam = s.add(lib.cyl("sn_fringes", 0.04 * u, 2.2 * u, lib.emissive("fringes", (0.35, 0.55, 1.0), 0.5, alpha_edge=True),
+                         r2=0.75 * u, loc=(0, 1.75 * u, 2.05 * u), seg=32))
     beam.rotation_euler = Vector((0, 0, 1)).rotation_difference(Vector((0, -1.75, -2.05)).normalized()).to_euler()
     noocc([beam])
     s.add(lib.box("sn_monitor", (1.2 * u, 0.06 * u, 0.8 * u), M("paint_dark"), loc=(2.0 * u, 0.9 * u, 1.0 * u)))
@@ -507,6 +518,7 @@ def st_scan(s):
                   loc=(2.0 * u, 0.86 * u, 1.0 * u)))
     s.mount = Vector((0, 0, 0.12 * u))
     s.cam = dict(az=-70, el=30, fill=0.8)
+    s.fit_pts = [Vector((x, y, z)) for x in (-1.4 * u, 2.6 * u) for y in (-1.0 * u, 2.2 * u) for z in (0.0, 2.4 * u)]
 
     def anim(f0, f1, part_local, st):
         e = part_local.rotation_euler.copy()
@@ -544,7 +556,8 @@ def st_fourpoint(s, mode):
         lib.box(f"fp_lpost{sx}", (0.12 * u, 1.0 * u, 0.16 * u), M("steel"), loc=(sx * inner, 0, 0.2 * u), parent=ram)
     lib.cyl("fp_rod", 0.12 * u, 2.0 * u, M("steel"), loc=(0, 0, 0.38 * u), parent=ram)
     s.mount = Vector((0, 0, z_top))
-    s.cam = dict(az=-62, el=14, fill=0.85, tz=0.6 * u)
+    s.cam = dict(az=-62, el=18, fill=0.85)
+    s.fit_pts = [Vector((x, y, z)) for x in (-1.3 * u, 1.3 * u) for y in (-0.7 * u, 0.7 * u) for z in (0.3 * u, 1.9 * u)]
 
     def anim(f0, f1, part_local, st):
         top = st.part_top
@@ -855,18 +868,25 @@ def st_hfir(s):
     import n2_capsule as n2
     zc = 1.6
     toward = (0.3, -1, 0)
-    s.add(gap_tube("hf_vessel", 1.22, 1.18, zc - 1.4, zc + 1.6, M("ss316"), 110, "z", toward))
+    s.add(gap_tube("hf_vessel", 1.22, 1.18, zc - 1.4, zc + 1.6, M("paint_gray"), 110, "z", toward))
     s.add(gap_tube("hf_reflector", 0.42, 0.24, zc - n2.H_CORE / 2, zc + n2.H_CORE / 2, M("beryllium"), 110, "z", toward))
     s.add(gap_tube("hf_control", 0.232, 0.222, zc - n2.H_CORE / 2, zc + n2.H_CORE / 2, M("in718"), 110, "z", toward))
     s.add(gap_tube("hf_ofe", 0.2172, 0.1503, zc - n2.H_FUEL / 2, zc + n2.H_FUEL / 2, M("fuel_plate"), 110, "z", toward))
     s.add(gap_tube("hf_ife", 0.1346, 0.0714, zc - n2.H_FUEL / 2, zc + n2.H_FUEL / 2, M("fuel_plate"), 110, "z", toward))
     s.add(gap_tube("hf_basket", 0.0635, 0.060, zc - n2.H_CORE / 2, zc + n2.H_CORE / 2, M("alu"), 110, "z", toward))
     glow_mat = lib.emissive("hf_cherenkov", (0.25, 0.5, 1.0), 0.0, alpha_edge=True)
-    glow = s.add(lib.tube("hf_glow", 0.215, 0.07, n2.H_FUEL, glow_mat, loc=(0, 0, zc - n2.H_FUEL / 2)))
+    glow = s.add(gap_tube("hf_glow", 0.215, 0.07, zc - n2.H_FUEL / 2, zc + n2.H_FUEL / 2, glow_mat, 110, "z", toward))
     noocc([glow])
     ht = s.add(lib.tube("hf_hydraulic_tube", 0.0075, 0.0065, 3.0, M("alu"), loc=(0, 0, zc - 0.4), seg=24))
     ghost([ht])
     s.add(lib.box("hf_floor", (4.0, 4.0, 0.1), M("concrete"), loc=(0, 0.6, -0.05)))
+    ld = bpy.data.lights.new("hf_lamp", "AREA")
+    ld.size, ld.energy, ld.color = 0.3, 12.0, (0.85, 0.92, 1.0)
+    lo = bpy.data.objects.new("hf_lamp", ld)
+    bpy.context.scene.collection.objects.link(lo)
+    lo.parent = s.root
+    lo.location = (0.25, -0.6, zc + 0.35)
+    lib.look_at(lo, Vector((0, 0, zc)))
     s.pose = Euler((0, math.radians(-90), 0))
     s.center_at = Vector((0, 0, zc))
     s.wide_pts = [Vector((x, y, z)) for x in (-1.3, 1.3) for y in (-1.3, 1.3) for z in (zc - 1.5, zc + 1.7)]
@@ -884,9 +904,9 @@ def st_hfir(s):
         part_local.keyframe_insert("location", frame=f0 + 20)
         part_local.keyframe_insert("location", frame=f1)
         key_socket(em.inputs["Strength"], 0.0, f0 + 20)
-        key_socket(em.inputs["Strength"], 3.0, f0 + 30)
-        key_socket(em.inputs["Strength"], 3.0, f1 - 4)
-        key_socket(em.inputs["Strength"], 0.0, f1)
+        key_socket(em.inputs["Strength"], 1.2, f0 + 30)
+        key_socket(em.inputs["Strength"], 1.2, f1 + 1)
+        key_socket(em.inputs["Strength"], 0.0, f1 + 4)
     s.anim = anim
 
 
