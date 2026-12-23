@@ -240,7 +240,7 @@ Gage found it hard to see how both cameras fit, and some geometry looked unneces
 
 **Which way it attaches.** The Camera Module 3's ribbon connector is on the back of the board, at the edge farther
 from the lens (Raspberry Pi's drawing). In the front casing that edge faces 6 o'clock, so the ribbon leaves the board
-flat, heading toward 6 o'clock, about 3 mm behind the board, inside the spigot.
+flat, heading toward 6 o'clock, about 1 mm behind the board, inside the spigot.
 
 **Would it get in the way of the HQ?** Run straight up the bore toward the Pi, yes: at +17.5° to +20° the HQ's board
 would come within 1.7 mm of it, too close for a ribbon that never lies exactly where it is drawn. So it goes the other
