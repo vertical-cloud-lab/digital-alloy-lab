@@ -1,0 +1,24 @@
+{
+ "pack:phi_poured": {
+  "value": 0.506,
+  "sd": 0.014,
+  "disc": 0.02,
+  "label": "literature (vendor ASTM B212 apparent density 1.30-1.45 g/cm3, solid 2.67 g/cm3 -> 0.487-0.543)",
+  "disc_basis": "estimate: the DEM fill (rain from a loose random pack ~3 mm up) is gentler than a Hall funnel 25 mm above a 25 cm3 cup"
+ },
+ "pack:phi_tapped": {
+  "value": 0.599,
+  "sd": 0.012,
+  "disc": 0.02,
+  "label": "literature (tapped density 1.53-1.65 g/cm3 -> 0.573-0.618)",
+  "disc_basis": "estimate: 20 sinusoidal taps at Gamma 3 against a standard tap test (ASTM B527), which taps until the volume stops changing"
+ },
+ "heap:heap_angle_hr_deg": {
+  "value": 32.0,
+  "sd": 3.5,
+  "disc": 5.0,
+  "label": "literature (angle of repose 25-39 deg, AlSi7Mg analog)",
+  "disc_basis": "estimate: the DEM column is 1.3 mm tall (32 D50) against funnel heaps tens of mm tall; cohesion steepens small heaps (see the heap-scale check)",
+  "response": "heap_angle_hr_deg: atan(heap height / radius holding 99 % of the mass), the DEM analog of tan(angle) = 2h/D in ISO 4324; defined also when the column stands (63 deg), unlike the flank fit"
+ }
+}

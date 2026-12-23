@@ -1,0 +1,5237 @@
+{
+ "version": "v1",
+ "kind": "PARTIAL CALIBRATION (rev 2): alsi10mg_ref at E_sim = 1 MPa against apparent and tapped packing and the heap angle; every other powder keeps the v0 prior",
+ "issue": "https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/501",
+ "created_utc": "2026-12-18T01:14:38Z",
+ "made_by": "desktop-lpbf/analysis/dem-calibration/sim/make_posterior.py (from sim/calibrate.py fits)",
+ "contact_model": {
+  "name": "Hertz-Mindlin + JKR adhesion (work of adhesion w) + constant-directional-torque rolling resistance",
+  "engine": "Chrono DEM-Engine 3.2 custom force model, sim/dem_run.py FORCE_MODEL",
+  "normal": "JKR on Hertz elasticity: F = 4 E* a^3/(3 R*) - sqrt(8 pi w E* a^3); pull-off 1.5 pi w R*; contact forms at zero overlap and breaks at delta_c = -3 a_c^2/R*",
+  "damping": "viscous, from restitution e (Tsuji form on the contact radius)",
+  "tangential": "Mindlin spring 8 G* a with history, capped by mu (F_JKR + 2 F_pulloff)",
+  "rolling": "torque mu_r R* (F_JKR + 2 F_pulloff) opposing relative rolling (type A, constant directional torque)",
+  "mapping_to_other_codes": {
+   "work_of_adhesion": "w = 2*gamma (gamma = surface energy, LAMMPS granular jkr and EDEM JKR use gamma)",
+   "LIGGGHTS_sjkr": "cohesionEnergyDensity k [J/m^3] gives F = k*A_contact; there is no exact match: set k so the pull-off at the typical contact equals 1.5 pi w R*",
+   "LIGGGHTS_rolling_epsd2": "coefficientRollingFriction = mu_r"
+  },
+  "w_reduces_to": "w = 0 gives Hertz-Mindlin with rolling resistance"
+ },
+ "stiffness": {
+  "E_real_Pa": 70000000000.0,
+  "E_sim_Pa_v0": 50000000.0,
+  "w_scaling_v0": "none (w kept at its real value, so the static JKR pull-off force is right)",
+  "alternative": "Haervig et al. 2017 (Powder Technol. 319) keep the sticking velocity instead: w_sim = w_real*(E_sim/E_real)^(2/5); at 50 MPa that is 0.055*w_real",
+  "dt_rule": "dt = 0.2 * Rayleigh time of the smallest particle (6.1e-8 s at 50 MPa and d_min 15 um; 1.6e-9 s at 70 GPa)",
+  "status": "the stiffness and time-step study (50 MPa to 70 GPa) runs on ORC; posterior_v1.json gives the verdict",
+  "label": "model"
+ },
+ "units": "SI: Pa, J/m^2, kg/m^3; mu, mu_r, e dimensionless",
+ "how_to_use": "Use params.<name>.point for a single run; sample (lo, hi, dist) for uncertainty. alsi10mg_ref is the commercial reference powder; the lots are named by their atomizer lot id, _m63 = the -63 um sieve fraction.",
+ "powders": {
+  "09pol5": {
+   "psd_file": "psd/09pol5.json",
+   "alloy": "not recorded",
+   "lot": "09pol5",
+   "vol_D50_um": 141.0,
+   "count_frac_below_20um": 0.285,
+   "d_min_um": 10.5,
+   "d_max_um": 299.0,
+   "psd_label": "measured (SEM, 1-2 fields)",
+   "shape_sem": {
+    "circularity": {
+     "median": 0.924,
+     "p10": 0.508,
+     "n": 721
+    },
+    "aspect_ratio": {
+     "median": 0.822,
+     "p10": 0.336,
+     "n": 721
+    },
+    "solidity": {
+     "median": 0.952,
+     "p10": 0.518,
+     "n": 721
+    }
+   },
+   "shape_label": "measured (SEM)",
+   "rho_kg_m3": {
+    "point": 2670.0,
+    "lo": 2650.0,
+    "hi": 2700.0,
+    "dist": "uniform",
+    "label": "literature",
+    "basis": "Al alloys 2660-2700 kg/m^3"
+   },
+   "group": "lab-atomized Al, irregular (SEM aspect-ratio median < 0.85)",
+   "params": {
+    "w_pp_J_m2": {
+     "point": 0.001,
+     "lo": 0.0001,
+     "hi": 0.01,
+     "dist": "loguniform",
+     "label": "estimate",
+     "basis": "no flow, density or repose measurement exists for our lots; powder-doser measured our lot 9fxeqt (Al 4047, as atomized) at 0.011 g/s against 0.236 g/s for AlSi10Mg at the same setting, with chunks clogging the tube and nothing fed at 10-15 deg tilt, so the prior is centered 5x above AlSi10Mg's and spans two decades"
+    },
+    "w_pw_J_m2": {
+     "point": 0.001,
+     "lo": 0.0001,
+     "hi": 0.01,
+     "dist": "loguniform",
+     "label": "estimate",
+     "basis": "same as particle-particle unless calibrated (6061 plate, native oxide)"
+    },
+    "mu_pp": {
+     "point": 0.5,
+     "lo": 0.3,
+     "hi": 0.7,
+     "dist": "uniform",
+     "label": "estimate",
+     "basis": "fresh lab powder, oxide state unknown"
+    },
+    "mu_pw": {
+     "point": 0.4,
+     "lo": 0.2,
+     "hi": 0.6,
+     "dist": "uniform",
+     "label": "literature",
+     "basis": "Al powder on 6061/steel"
+    },
+    "mur_pp": {
+     "point": 0.2,
+     "lo": 0.05,
+     "hi": 0.5,
+     "dist": "loguniform",
+     "label": "estimate",
+     "basis": "irregular particles and ligaments in SEM (aspect ratio p10 0.31-0.58)"
+    },
+    "mur_pw": {
+     "point": 0.2,
+     "lo": 0.05,
+     "hi": 0.5,
+     "dist": "loguniform",
+     "label": "estimate",
+     "basis": "same as particle-particle"
+    },
+    "e_pp": {
+     "point": 0.5,
+     "lo": 0.3,
+     "hi": 0.7,
+     "dist": "uniform",
+     "label": "literature",
+     "basis": "metal powders at < 0.1 m/s impact; weakly influential in slow flows"
+    },
+    "e_pw": {
+     "point": 0.5,
+     "lo": 0.3,
+     "hi": 0.7,
+     "dist": "uniform",
+     "label": "literature",
+     "basis": "as e_pp"
+    },
+    "E_real_Pa": {
+     "point": 70000000000.0,
+     "lo": 68000000000.0,
+     "hi": 75000000000.0,
+     "dist": "uniform",
+     "label": "literature",
+     "basis": "Al 6063 68.9 GPa, AlSi10Mg 70-75 GPa"
+    },
+    "nu": {
+     "point": 0.33,
+     "lo": 0.32,
+     "hi": 0.34,
+     "dist": "uniform",
+     "label": "literature",
+     "basis": "Al alloys"
+    }
+   },
+   "bond_number_at_point_w": {
+    "d_um": 141.0,
+    "Bo_pulloff_over_weight": 4.32,
+    "label": "model (JKR pull-off 1.5*pi*w*R*, R* = d/4, over the weight of one particle)"
+   },
+   "calibration_status": "not calibrated in v1: prior from v0 (no measured target yet)"
+  },
+  "09pol5_m63": {
+   "psd_file": "psd/09pol5_m63.json",
+   "alloy": "not recorded",
+   "lot": "09pol5",
+   "vol_D50_um": 57.8,
+   "count_frac_below_20um": 0.519,
+   "d_min_um": 10.3,
+   "d_max_um": 61.6,
+   "psd_label": "measured (SEM, 1-2 fields)",
+   "shape_sem": {
+    "circularity": {
+     "median": 0.924,
+     "p10": 0.508,
+     "n": 721
+    },
+    "aspect_ratio": {
+     "median": 0.822,
+     "p10": 0.336,
+     "n": 721
+    },
+    "solidity": {
+     "median": 0.952,
+     "p10": 0.518,
+     "n": 721
+    }
+   },
+   "shape_label": "measured (SEM)",
+   "rho_kg_m3": {
+    "point": 2670.0,
+    "lo": 2650.0,
+    "hi": 2700.0,
+    "dist": "uniform",
+    "label": "literature",
+    "basis": "Al alloys 2660-2700 kg/m^3"
+   },
+   "group": "lab-atomized Al, irregular (SEM aspect-ratio median < 0.85)",
+   "params": {
+    "w_pp_J_m2": {
+     "point": 0.001,
+     "lo": 0.0001,
+     "hi": 0.01,
+     "dist": "loguniform",
+     "label": "estimate",
+     "basis": "no flow, density or repose measurement exists for our lots; powder-doser measured our lot 9fxeqt (Al 4047, as atomized) at 0.011 g/s against 0.236 g/s for AlSi10Mg at the same setting, with chunks clogging the tube and nothing fed at 10-15 deg tilt, so the prior is centered 5x above AlSi10Mg's and spans two decades"
+    },
+    "w_pw_J_m2": {
+     "point": 0.001,
+     "lo": 0.0001,
+     "hi": 0.01,
+     "dist": "loguniform",
+     "label": "estimate",
+     "basis": "same as particle-particle unless calibrated (6061 plate, native oxide)"
+    },
+    "mu_pp": {
+     "point": 0.5,
+     "lo": 0.3,
+     "hi": 0.7,
+     "dist": "uniform",
+     "label": "estimate",
+     "basis": "fresh lab powder, oxide state unknown"
+    },
+    "mu_pw": {
+     "point": 0.4,
+     "lo": 0.2,
+     "hi": 0.6,
+     "dist": "uniform",
+     "label": "literature",
+     "basis": "Al powder on 6061/steel"
+    },
+    "mur_pp": {
+     "point": 0.2,
+     "lo": 0.05,
+     "hi": 0.5,
+     "dist": "loguniform",
+     "label": "estimate",
+     "basis": "irregular particles and ligaments in SEM (aspect ratio p10 0.31-0.58)"
+    },
+    "mur_pw": {
+     "point": 0.2,
+     "lo": 0.05,
+     "hi": 0.5,
+     "dist": "loguniform",
+     "label": "estimate",
+     "basis": "same as particle-particle"
+    },
+    "e_pp": {
+     "point": 0.5,
+     "lo": 0.3,
+     "hi": 0.7,
+     "dist": "uniform",
+     "label": "literature",
+     "basis": "metal powders at < 0.1 m/s impact; weakly influential in slow flows"
+    },
+    "e_pw": {
+     "point": 0.5,
+     "lo": 0.3,
+     "hi": 0.7,
+     "dist": "uniform",
+     "label": "literature",
+     "basis": "as e_pp"
+    },
+    "E_real_Pa": {
+     "point": 70000000000.0,
+     "lo": 68000000000.0,
+     "hi": 75000000000.0,
+     "dist": "uniform",
+     "label": "literature",
+     "basis": "Al 6063 68.9 GPa, AlSi10Mg 70-75 GPa"
+    },
+    "nu": {
+     "point": 0.33,
+     "lo": 0.32,
+     "hi": 0.34,
+     "dist": "uniform",
+     "label": "literature",
+     "basis": "Al alloys"
+    }
+   },
+   "bond_number_at_point_w": {
+    "d_um": 57.8,
+    "Bo_pulloff_over_weight": 25.7,
+    "label": "model (JKR pull-off 1.5*pi*w*R*, R* = d/4, over the weight of one particle)"
+   },
+   "calibration_status": "not calibrated in v1: prior from v0 (no measured target yet)"
+  },
+  "4yghtr": {
+   "psd_file": "psd/4yghtr.json",
+   "alloy": "6063",
+   "lot": "4yghtr",
+   "vol_D50_um": 97.4,
+   "count_frac_below_20um": 0.0434,
+   "d_min_um": 10.4,
+   "d_max_um": 197.0,
+   "psd_label": "measured (SEM, 1-2 fields)",
+   "shape_sem": {
+    "circularity": {
+     "median": 0.989,
+     "p10": 0.909,
+     "n": 1055
+    },
+    "aspect_ratio": {
+     "median": 0.933,
+     "p10": 0.756,
+     "n": 1055
+    },
+    "solidity": {
+     "median": 0.977,
+     "p10": 0.942,
+     "n": 1055
+    }
+   },
+   "shape_label": "measured (SEM)",
+   "rho_kg_m3": {
+    "point": 2670.0,
+    "lo": 2650.0,
+    "hi": 2700.0,
+    "dist": "uniform",
+    "label": "literature",
+    "basis": "Al alloys 2660-2700 kg/m^3"
+   },
+   "group": "lab-atomized Al, near-spherical",
+   "params": {
+    "w_pp_J_m2": {
+     "point": 0.001,
+     "lo": 0.0001,
+     "hi": 0.01,
+     "dist": "loguniform",
+     "label": "estimate",
+     "basis": "no flow, density or repose measurement exists for our lots; powder-doser measured our lot 9fxeqt (Al 4047, as atomized) at 0.011 g/s against 0.236 g/s for AlSi10Mg at the same setting, with chunks clogging the tube and nothing fed at 10-15 deg tilt, so the prior is centered 5x above AlSi10Mg's and spans two decades"
+    },
+    "w_pw_J_m2": {
+     "point": 0.001,
+     "lo": 0.0001,
+     "hi": 0.01,
+     "dist": "loguniform",
+     "label": "estimate",
+     "basis": "same as particle-particle unless calibrated (6061 plate, native oxide)"
+    },
+    "mu_pp": {
+     "point": 0.5,
+     "lo": 0.3,
+     "hi": 0.7,
+     "dist": "uniform",
+     "label": "estimate",
+     "basis": "fresh lab powder, oxide state unknown"
+    },
+    "mu_pw": {
+     "point": 0.4,
+     "lo": 0.2,
+     "hi": 0.6,
+     "dist": "uniform",
+     "label": "literature",
+     "basis": "Al powder on 6061/steel"
+    },
+    "mur_pp": {
+     "point": 0.05,
+     "lo": 0.01,
+     "hi": 0.2,
+     "dist": "loguniform",
+     "label": "estimate",
+     "basis": "near-spherical in SEM (aspect ratio median 0.86-0.94)"
+    },
+    "mur_pw": {
+     "point": 0.05,
+     "lo": 0.01,
+     "hi": 0.2,
+     "dist": "loguniform",
+     "label": "estimate",
+     "basis": "same as particle-particle"
+    },
+    "e_pp": {
+     "point": 0.5,
+     "lo": 0.3,
+     "hi": 0.7,
+     "dist": "uniform",
+     "label": "literature",
+     "basis": "metal powders at < 0.1 m/s impact; weakly influential in slow flows"
+    },
+    "e_pw": {
+     "point": 0.5,
+     "lo": 0.3,
+     "hi": 0.7,
+     "dist": "uniform",
+     "label": "literature",
+     "basis": "as e_pp"
+    },
+    "E_real_Pa": {
+     "point": 70000000000.0,
+     "lo": 68000000000.0,
+     "hi": 75000000000.0,
+     "dist": "uniform",
+     "label": "literature",
+     "basis": "Al 6063 68.9 GPa, AlSi10Mg 70-75 GPa"
+    },
+    "nu": {
+     "point": 0.33,
+     "lo": 0.32,
+     "hi": 0.34,
+     "dist": "uniform",
+     "label": "literature",
+     "basis": "Al alloys"
+    }
+   },
+   "bond_number_at_point_w": {
+    "d_um": 97.4,
+    "Bo_pulloff_over_weight": 9.06,
+    "label": "model (JKR pull-off 1.5*pi*w*R*, R* = d/4, over the weight of one particle)"
+   },
+   "calibration_status": "not calibrated in v1: prior from v0 (no measured target yet)"
+  },
+  "4yghtr_m63": {
+   "psd_file": "psd/4yghtr_m63.json",
+   "alloy": "6063",
+   "lot": "4yghtr",
+   "vol_D50_um": 53.5,
+   "count_frac_below_20um": 0.0804,
+   "d_min_um": 10.2,
+   "d_max_um": 61.6,
+   "psd_label": "measured (SEM, 1-2 fields)",
+   "shape_sem": {
+    "circularity": {
+     "median": 0.989,
+     "p10": 0.909,
+     "n": 1055
+    },
+    "aspect_ratio": {
+     "median": 0.933,
+     "p10": 0.756,
+     "n": 1055
+    },
+    "solidity": {
+     "median": 0.977,
+     "p10": 0.942,
+     "n": 1055
+    }
+   },
+   "shape_label": "measured (SEM)",
+   "rho_kg_m3": {
+    "point": 2670.0,
+    "lo": 2650.0,
+    "hi": 2700.0,
+    "dist": "uniform",
+    "label": "literature",
+    "basis": "Al alloys 2660-2700 kg/m^3"
+   },
+   "group": "lab-atomized Al, near-spherical",
+   "params": {
+    "w_pp_J_m2": {
+     "point": 0.001,
+     "lo": 0.0001,
+     "hi": 0.01,
+     "dist": "loguniform",
+     "label": "estimate",
+     "basis": "no flow, density or repose measurement exists for our lots; powder-doser measured our lot 9fxeqt (Al 4047, as atomized) at 0.011 g/s against 0.236 g/s for AlSi10Mg at the same setting, with chunks clogging the tube and nothing fed at 10-15 deg tilt, so the prior is centered 5x above AlSi10Mg's and spans two decades"
+    },
+    "w_pw_J_m2": {
+     "point": 0.001,
+     "lo": 0.0001,
+     "hi": 0.01,
+     "dist": "loguniform",
+     "label": "estimate",
+     "basis": "same as particle-particle unless calibrated (6061 plate, native oxide)"
+    },
+    "mu_pp": {
+     "point": 0.5,
+     "lo": 0.3,
+     "hi": 0.7,
+     "dist": "uniform",
+     "label": "estimate",
+     "basis": "fresh lab powder, oxide state unknown"
+    },
+    "mu_pw": {
+     "point": 0.4,
+     "lo": 0.2,
+     "hi": 0.6,
+     "dist": "uniform",
+     "label": "literature",
+     "basis": "Al powder on 6061/steel"
+    },
+    "mur_pp": {
+     "point": 0.05,
+     "lo": 0.01,
+     "hi": 0.2,
+     "dist": "loguniform",
+     "label": "estimate",
+     "basis": "near-spherical in SEM (aspect ratio median 0.86-0.94)"
+    },
+    "mur_pw": {
+     "point": 0.05,
+     "lo": 0.01,
+     "hi": 0.2,
+     "dist": "loguniform",
+     "label": "estimate",
+     "basis": "same as particle-particle"
+    },
+    "e_pp": {
+     "point": 0.5,
+     "lo": 0.3,
+     "hi": 0.7,
+     "dist": "uniform",
+     "label": "literature",
+     "basis": "metal powders at < 0.1 m/s impact; weakly influential in slow flows"
+    },
+    "e_pw": {
+     "point": 0.5,
+     "lo": 0.3,
+     "hi": 0.7,
+     "dist": "uniform",
+     "label": "literature",
+     "basis": "as e_pp"
+    },
+    "E_real_Pa": {
+     "point": 70000000000.0,
+     "lo": 68000000000.0,
+     "hi": 75000000000.0,
+     "dist": "uniform",
+     "label": "literature",
+     "basis": "Al 6063 68.9 GPa, AlSi10Mg 70-75 GPa"
+    },
+    "nu": {
+     "point": 0.33,
+     "lo": 0.32,
+     "hi": 0.34,
+     "dist": "uniform",
+     "label": "literature",
+     "basis": "Al alloys"
+    }
+   },
+   "bond_number_at_point_w": {
+    "d_um": 53.5,
+    "Bo_pulloff_over_weight": 30.0,
+    "label": "model (JKR pull-off 1.5*pi*w*R*, R* = d/4, over the weight of one particle)"
+   },
+   "calibration_status": "not calibrated in v1: prior from v0 (no measured target yet)"
+  },
+  "9fxeqt": {
+   "psd_file": "psd/9fxeqt.json",
+   "alloy": "not recorded",
+   "lot": "9fxeqt",
+   "vol_D50_um": 161.0,
+   "count_frac_below_20um": 0.0638,
+   "d_min_um": 10.3,
+   "d_max_um": 297.0,
+   "psd_label": "measured (SEM, 1-2 fields)",
+   "shape_sem": {
+    "circularity": {
+     "median": 0.977,
+     "p10": 0.865,
+     "n": 397
+    },
+    "aspect_ratio": {
+     "median": 0.899,
+     "p10": 0.682,
+     "n": 397
+    },
+    "solidity": {
+     "median": 0.973,
+     "p10": 0.931,
+     "n": 397
+    }
+   },
+   "shape_label": "measured (SEM)",
+   "rho_kg_m3": {
+    "point": 2670.0,
+    "lo": 2650.0,
+    "hi": 2700.0,
+    "dist": "uniform",
+    "label": "literature",
+    "basis": "Al alloys 2660-2700 kg/m^3"
+   },
+   "group": "lab-atomized Al, near-spherical",
+   "params": {
+    "w_pp_J_m2": {
+     "point": 0.001,
+     "lo": 0.0001,
+     "hi": 0.01,
+     "dist": "loguniform",
+     "label": "estimate",
+     "basis": "no flow, density or repose measurement exists for our lots; powder-doser measured our lot 9fxeqt (Al 4047, as atomized) at 0.011 g/s against 0.236 g/s for AlSi10Mg at the same setting, with chunks clogging the tube and nothing fed at 10-15 deg tilt, so the prior is centered 5x above AlSi10Mg's and spans two decades"
+    },
+    "w_pw_J_m2": {
+     "point": 0.001,
+     "lo": 0.0001,
+     "hi": 0.01,
+     "dist": "loguniform",
+     "label": "estimate",
+     "basis": "same as particle-particle unless calibrated (6061 plate, native oxide)"
+    },
+    "mu_pp": {
+     "point": 0.5,
+     "lo": 0.3,
+     "hi": 0.7,
+     "dist": "uniform",
+     "label": "estimate",
+     "basis": "fresh lab powder, oxide state unknown"
+    },
+    "mu_pw": {
+     "point": 0.4,
+     "lo": 0.2,
+     "hi": 0.6,
+     "dist": "uniform",
+     "label": "literature",
+     "basis": "Al powder on 6061/steel"
+    },
+    "mur_pp": {
+     "point": 0.05,
+     "lo": 0.01,
+     "hi": 0.2,
+     "dist": "loguniform",
+     "label": "estimate",
+     "basis": "near-spherical in SEM (aspect ratio median 0.86-0.94)"
+    },
+    "mur_pw": {
+     "point": 0.05,
+     "lo": 0.01,
+     "hi": 0.2,
+     "dist": "loguniform",
+     "label": "estimate",
+     "basis": "same as particle-particle"
+    },
+    "e_pp": {
+     "point": 0.5,
+     "lo": 0.3,
+     "hi": 0.7,
+     "dist": "uniform",
+     "label": "literature",
+     "basis": "metal powders at < 0.1 m/s impact; weakly influential in slow flows"
+    },
+    "e_pw": {
+     "point": 0.5,
+     "lo": 0.3,
+     "hi": 0.7,
+     "dist": "uniform",
+     "label": "literature",
+     "basis": "as e_pp"
+    },
+    "E_real_Pa": {
+     "point": 70000000000.0,
+     "lo": 68000000000.0,
+     "hi": 75000000000.0,
+     "dist": "uniform",
+     "label": "literature",
+     "basis": "Al 6063 68.9 GPa, AlSi10Mg 70-75 GPa"
+    },
+    "nu": {
+     "point": 0.33,
+     "lo": 0.32,
+     "hi": 0.34,
+     "dist": "uniform",
+     "label": "literature",
+     "basis": "Al alloys"
+    }
+   },
+   "bond_number_at_point_w": {
+    "d_um": 161.0,
+    "Bo_pulloff_over_weight": 3.3,
+    "label": "model (JKR pull-off 1.5*pi*w*R*, R* = d/4, over the weight of one particle)"
+   },
+   "calibration_status": "not calibrated in v1: prior from v0 (no measured target yet)"
+  },
+  "9fxeqt_m63": {
+   "psd_file": "psd/9fxeqt_m63.json",
+   "alloy": "not recorded",
+   "lot": "9fxeqt",
+   "vol_D50_um": 52.1,
+   "count_frac_below_20um": 0.154,
+   "d_min_um": 10.3,
+   "d_max_um": 61.7,
+   "psd_label": "measured (SEM, 1-2 fields)",
+   "shape_sem": {
+    "circularity": {
+     "median": 0.977,
+     "p10": 0.865,
+     "n": 397
+    },
+    "aspect_ratio": {
+     "median": 0.899,
+     "p10": 0.682,
+     "n": 397
+    },
+    "solidity": {
+     "median": 0.973,
+     "p10": 0.931,
+     "n": 397
+    }
+   },
+   "shape_label": "measured (SEM)",
+   "rho_kg_m3": {
+    "point": 2670.0,
+    "lo": 2650.0,
+    "hi": 2700.0,
+    "dist": "uniform",
+    "label": "literature",
+    "basis": "Al alloys 2660-2700 kg/m^3"
+   },
+   "group": "lab-atomized Al, near-spherical",
+   "params": {
+    "w_pp_J_m2": {
+     "point": 0.001,
+     "lo": 0.0001,
+     "hi": 0.01,
+     "dist": "loguniform",
+     "label": "estimate",
+     "basis": "no flow, density or repose measurement exists for our lots; powder-doser measured our lot 9fxeqt (Al 4047, as atomized) at 0.011 g/s against 0.236 g/s for AlSi10Mg at the same setting, with chunks clogging the tube and nothing fed at 10-15 deg tilt, so the prior is centered 5x above AlSi10Mg's and spans two decades"
+    },
+    "w_pw_J_m2": {
+     "point": 0.001,
+     "lo": 0.0001,
+     "hi": 0.01,
+     "dist": "loguniform",
+     "label": "estimate",
+     "basis": "same as particle-particle unless calibrated (6061 plate, native oxide)"
+    },
+    "mu_pp": {
+     "point": 0.5,
+     "lo": 0.3,
+     "hi": 0.7,
+     "dist": "uniform",
+     "label": "estimate",
+     "basis": "fresh lab powder, oxide state unknown"
+    },
+    "mu_pw": {
+     "point": 0.4,
+     "lo": 0.2,
+     "hi": 0.6,
+     "dist": "uniform",
+     "label": "literature",
+     "basis": "Al powder on 6061/steel"
+    },
+    "mur_pp": {
+     "point": 0.05,
+     "lo": 0.01,
+     "hi": 0.2,
+     "dist": "loguniform",
+     "label": "estimate",
+     "basis": "near-spherical in SEM (aspect ratio median 0.86-0.94)"
+    },
+    "mur_pw": {
+     "point": 0.05,
+     "lo": 0.01,
+     "hi": 0.2,
+     "dist": "loguniform",
+     "label": "estimate",
+     "basis": "same as particle-particle"
+    },
+    "e_pp": {
+     "point": 0.5,
+     "lo": 0.3,
+     "hi": 0.7,
+     "dist": "uniform",
+     "label": "literature",
+     "basis": "metal powders at < 0.1 m/s impact; weakly influential in slow flows"
+    },
+    "e_pw": {
+     "point": 0.5,
+     "lo": 0.3,
+     "hi": 0.7,
+     "dist": "uniform",
+     "label": "literature",
+     "basis": "as e_pp"
+    },
+    "E_real_Pa": {
+     "point": 70000000000.0,
+     "lo": 68000000000.0,
+     "hi": 75000000000.0,
+     "dist": "uniform",
+     "label": "literature",
+     "basis": "Al 6063 68.9 GPa, AlSi10Mg 70-75 GPa"
+    },
+    "nu": {
+     "point": 0.33,
+     "lo": 0.32,
+     "hi": 0.34,
+     "dist": "uniform",
+     "label": "literature",
+     "basis": "Al alloys"
+    }
+   },
+   "bond_number_at_point_w": {
+    "d_um": 52.1,
+    "Bo_pulloff_over_weight": 31.7,
+    "label": "model (JKR pull-off 1.5*pi*w*R*, R* = d/4, over the weight of one particle)"
+   },
+   "calibration_status": "not calibrated in v1: prior from v0 (no measured target yet)"
+  },
+  "abc57t": {
+   "psd_file": "psd/abc57t.json",
+   "alloy": "not recorded",
+   "lot": "abc57t",
+   "vol_D50_um": 84.1,
+   "count_frac_below_20um": 0.00775,
+   "d_min_um": 11.1,
+   "d_max_um": 167.0,
+   "psd_label": "measured (SEM, 1-2 fields)",
+   "shape_sem": {
+    "circularity": {
+     "median": 0.988,
+     "p10": 0.925,
+     "n": 968
+    },
+    "aspect_ratio": {
+     "median": 0.936,
+     "p10": 0.733,
+     "n": 968
+    },
+    "solidity": {
+     "median": 0.98,
+     "p10": 0.949,
+     "n": 968
+    }
+   },
+   "shape_label": "measured (SEM)",
+   "rho_kg_m3": {
+    "point": 2670.0,
+    "lo": 2650.0,
+    "hi": 2700.0,
+    "dist": "uniform",
+    "label": "literature",
+    "basis": "Al alloys 2660-2700 kg/m^3"
+   },
+   "group": "lab-atomized Al, near-spherical",
+   "params": {
+    "w_pp_J_m2": {
+     "point": 0.001,
+     "lo": 0.0001,
+     "hi": 0.01,
+     "dist": "loguniform",
+     "label": "estimate",
+     "basis": "no flow, density or repose measurement exists for our lots; powder-doser measured our lot 9fxeqt (Al 4047, as atomized) at 0.011 g/s against 0.236 g/s for AlSi10Mg at the same setting, with chunks clogging the tube and nothing fed at 10-15 deg tilt, so the prior is centered 5x above AlSi10Mg's and spans two decades"
+    },
+    "w_pw_J_m2": {
+     "point": 0.001,
+     "lo": 0.0001,
+     "hi": 0.01,
+     "dist": "loguniform",
+     "label": "estimate",
+     "basis": "same as particle-particle unless calibrated (6061 plate, native oxide)"
+    },
+    "mu_pp": {
+     "point": 0.5,
+     "lo": 0.3,
+     "hi": 0.7,
+     "dist": "uniform",
+     "label": "estimate",
+     "basis": "fresh lab powder, oxide state unknown"
+    },
+    "mu_pw": {
+     "point": 0.4,
+     "lo": 0.2,
+     "hi": 0.6,
+     "dist": "uniform",
+     "label": "literature",
+     "basis": "Al powder on 6061/steel"
+    },
+    "mur_pp": {
+     "point": 0.05,
+     "lo": 0.01,
+     "hi": 0.2,
+     "dist": "loguniform",
+     "label": "estimate",
+     "basis": "near-spherical in SEM (aspect ratio median 0.86-0.94)"
+    },
+    "mur_pw": {
+     "point": 0.05,
+     "lo": 0.01,
+     "hi": 0.2,
+     "dist": "loguniform",
+     "label": "estimate",
+     "basis": "same as particle-particle"
+    },
+    "e_pp": {
+     "point": 0.5,
+     "lo": 0.3,
+     "hi": 0.7,
+     "dist": "uniform",
+     "label": "literature",
+     "basis": "metal powders at < 0.1 m/s impact; weakly influential in slow flows"
+    },
+    "e_pw": {
+     "point": 0.5,
+     "lo": 0.3,
+     "hi": 0.7,
+     "dist": "uniform",
+     "label": "literature",
+     "basis": "as e_pp"
+    },
+    "E_real_Pa": {
+     "point": 70000000000.0,
+     "lo": 68000000000.0,
+     "hi": 75000000000.0,
+     "dist": "uniform",
+     "label": "literature",
+     "basis": "Al 6063 68.9 GPa, AlSi10Mg 70-75 GPa"
+    },
+    "nu": {
+     "point": 0.33,
+     "lo": 0.32,
+     "hi": 0.34,
+     "dist": "uniform",
+     "label": "literature",
+     "basis": "Al alloys"
+    }
+   },
+   "bond_number_at_point_w": {
+    "d_um": 84.1,
+    "Bo_pulloff_over_weight": 12.2,
+    "label": "model (JKR pull-off 1.5*pi*w*R*, R* = d/4, over the weight of one particle)"
+   },
+   "calibration_status": "not calibrated in v1: prior from v0 (no measured target yet)"
+  },
+  "abc57t_m63": {
+   "psd_file": "psd/abc57t_m63.json",
+   "alloy": "not recorded",
+   "lot": "abc57t",
+   "vol_D50_um": 57.7,
+   "count_frac_below_20um": 0.023,
+   "d_min_um": 10.8,
+   "d_max_um": 61.7,
+   "psd_label": "measured (SEM, 1-2 fields)",
+   "shape_sem": {
+    "circularity": {
+     "median": 0.988,
+     "p10": 0.925,
+     "n": 968
+    },
+    "aspect_ratio": {
+     "median": 0.936,
+     "p10": 0.733,
+     "n": 968
+    },
+    "solidity": {
+     "median": 0.98,
+     "p10": 0.949,
+     "n": 968
+    }
+   },
+   "shape_label": "measured (SEM)",
+   "rho_kg_m3": {
+    "point": 2670.0,
+    "lo": 2650.0,
+    "hi": 2700.0,
+    "dist": "uniform",
+    "label": "literature",
+    "basis": "Al alloys 2660-2700 kg/m^3"
+   },
+   "group": "lab-atomized Al, near-spherical",
+   "params": {
+    "w_pp_J_m2": {
+     "point": 0.001,
+     "lo": 0.0001,
+     "hi": 0.01,
+     "dist": "loguniform",
+     "label": "estimate",
+     "basis": "no flow, density or repose measurement exists for our lots; powder-doser measured our lot 9fxeqt (Al 4047, as atomized) at 0.011 g/s against 0.236 g/s for AlSi10Mg at the same setting, with chunks clogging the tube and nothing fed at 10-15 deg tilt, so the prior is centered 5x above AlSi10Mg's and spans two decades"
+    },
+    "w_pw_J_m2": {
+     "point": 0.001,
+     "lo": 0.0001,
+     "hi": 0.01,
+     "dist": "loguniform",
+     "label": "estimate",
+     "basis": "same as particle-particle unless calibrated (6061 plate, native oxide)"
+    },
+    "mu_pp": {
+     "point": 0.5,
+     "lo": 0.3,
+     "hi": 0.7,
+     "dist": "uniform",
+     "label": "estimate",
+     "basis": "fresh lab powder, oxide state unknown"
+    },
+    "mu_pw": {
+     "point": 0.4,
+     "lo": 0.2,
+     "hi": 0.6,
+     "dist": "uniform",
+     "label": "literature",
+     "basis": "Al powder on 6061/steel"
+    },
+    "mur_pp": {
+     "point": 0.05,
+     "lo": 0.01,
+     "hi": 0.2,
+     "dist": "loguniform",
+     "label": "estimate",
+     "basis": "near-spherical in SEM (aspect ratio median 0.86-0.94)"
+    },
+    "mur_pw": {
+     "point": 0.05,
+     "lo": 0.01,
+     "hi": 0.2,
+     "dist": "loguniform",
+     "label": "estimate",
+     "basis": "same as particle-particle"
+    },
+    "e_pp": {
+     "point": 0.5,
+     "lo": 0.3,
+     "hi": 0.7,
+     "dist": "uniform",
+     "label": "literature",
+     "basis": "metal powders at < 0.1 m/s impact; weakly influential in slow flows"
+    },
+    "e_pw": {
+     "point": 0.5,
+     "lo": 0.3,
+     "hi": 0.7,
+     "dist": "uniform",
+     "label": "literature",
+     "basis": "as e_pp"
+    },
+    "E_real_Pa": {
+     "point": 70000000000.0,
+     "lo": 68000000000.0,
+     "hi": 75000000000.0,
+     "dist": "uniform",
+     "label": "literature",
+     "basis": "Al 6063 68.9 GPa, AlSi10Mg 70-75 GPa"
+    },
+    "nu": {
+     "point": 0.33,
+     "lo": 0.32,
+     "hi": 0.34,
+     "dist": "uniform",
+     "label": "literature",
+     "basis": "Al alloys"
+    }
+   },
+   "bond_number_at_point_w": {
+    "d_um": 57.7,
+    "Bo_pulloff_over_weight": 25.8,
+    "label": "model (JKR pull-off 1.5*pi*w*R*, R* = d/4, over the weight of one particle)"
+   },
+   "calibration_status": "not calibrated in v1: prior from v0 (no measured target yet)"
+  },
+  "alsi10mg_ref": {
+   "psd_file": "psd/alsi10mg_ref.json",
+   "alloy": "AlSi10Mg",
+   "lot": null,
+   "vol_D50_um": 41.6,
+   "count_frac_below_20um": 0.0526,
+   "d_min_um": 15.3,
+   "d_max_um": 73.5,
+   "psd_label": "model (vendor spec -> log-normal)",
+   "shape_sem": null,
+   "shape_label": null,
+   "rho_kg_m3": {
+    "point": 2670.0,
+    "lo": 2650.0,
+    "hi": 2700.0,
+    "dist": "uniform",
+    "label": "literature",
+    "basis": "Al alloys 2660-2700 kg/m^3"
+   },
+   "group": "commercial gas-atomized, spherical",
+   "params": {
+    "w_pp_J_m2": {
+     "point": 0.0003995350007796471,
+     "lo": 0.00019286693086019628,
+     "hi": 0.0006593641500198503,
+     "dist": "posterior",
+     "q25": 0.0003119722453755571,
+     "q75": 0.000492469123110457,
+     "map": 0.00032304742949633837,
+     "label": "calibrated (simulated, real-size DEM at E_sim = 1 MPa)",
+     "basis": "median and 5-95 % credible interval of the posterior: GP emulators of real-size 3D DEM over a 64-point Sobol design, MCMC against pack:phi_poured, pack:phi_tapped, heap:heap_angle_hr_deg; prior = v0 range",
+     "prior_v0": {
+      "point": 0.0002,
+      "lo": 2e-05,
+      "hi": 0.002,
+      "dist": "loguniform"
+     }
+    },
+    "w_pw_J_m2": {
+     "point": 0.0003995350007796471,
+     "lo": 0.00019286693086019628,
+     "hi": 0.0006593641500198503,
+     "dist": "posterior",
+     "q25": 0.0003119722453755571,
+     "q75": 0.000492469123110457,
+     "map": 0.00032304742949633837,
+     "label": "calibrated (simulated, real-size DEM at E_sim = 1 MPa)",
+     "basis": "median and 5-95 % credible interval of the posterior: GP emulators of real-size 3D DEM over a 64-point Sobol design, MCMC against pack:phi_poured, pack:phi_tapped, heap:heap_angle_hr_deg; prior = v0 range",
+     "prior_v0": {
+      "point": 0.0002,
+      "lo": 2e-05,
+      "hi": 0.002,
+      "dist": "loguniform"
+     }
+    },
+    "mu_pp": {
+     "point": 0.4598742324415206,
+     "lo": 0.28540663903611563,
+     "hi": 0.5864322531351004,
+     "dist": "posterior",
+     "q25": 0.38353581995932406,
+     "q75": 0.5307756620372314,
+     "map": 0.3954820588546699,
+     "label": "calibrated (simulated, real-size DEM at E_sim = 1 MPa)",
+     "basis": "median and 5-95 % credible interval of the posterior: GP emulators of real-size 3D DEM over a 64-point Sobol design, MCMC against pack:phi_poured, pack:phi_tapped, heap:heap_angle_hr_deg; prior = v0 range",
+     "prior_v0": {
+      "point": 0.4,
+      "lo": 0.2,
+      "hi": 0.6,
+      "dist": "uniform"
+     }
+    },
+    "mu_pw": {
+     "point": 0.40516366934861164,
+     "lo": 0.22201018601547085,
+     "hi": 0.5798933957689739,
+     "dist": "posterior",
+     "q25": 0.3049508961054717,
+     "q75": 0.5008756477202692,
+     "map": 0.2497290641590585,
+     "label": "calibrated (simulated, real-size DEM at E_sim = 1 MPa)",
+     "basis": "median and 5-95 % credible interval of the posterior: GP emulators of real-size 3D DEM over a 64-point Sobol design, MCMC against pack:phi_poured, pack:phi_tapped, heap:heap_angle_hr_deg; prior = v0 range",
+     "prior_v0": {
+      "point": 0.4,
+      "lo": 0.2,
+      "hi": 0.6,
+      "dist": "uniform"
+     }
+    },
+    "mur_pp": {
+     "point": 0.10617441808746637,
+     "lo": 0.019405201605411752,
+     "hi": 0.18979695645067604,
+     "dist": "posterior",
+     "q25": 0.05812377321524576,
+     "q75": 0.15191599781735593,
+     "map": 0.1872990916534729,
+     "label": "calibrated (simulated, real-size DEM at E_sim = 1 MPa)",
+     "basis": "median and 5-95 % credible interval of the posterior: GP emulators of real-size 3D DEM over a 64-point Sobol design, MCMC against pack:phi_poured, pack:phi_tapped, heap:heap_angle_hr_deg; prior = v0 range",
+     "prior_v0": {
+      "point": 0.05,
+      "lo": 0.01,
+      "hi": 0.2,
+      "dist": "loguniform"
+     }
+    },
+    "mur_pw": {
+     "point": 0.10617441808746637,
+     "lo": 0.019405201605411752,
+     "hi": 0.18979695645067604,
+     "dist": "posterior",
+     "q25": 0.05812377321524576,
+     "q75": 0.15191599781735593,
+     "map": 0.1872990916534729,
+     "label": "calibrated (simulated, real-size DEM at E_sim = 1 MPa)",
+     "basis": "median and 5-95 % credible interval of the posterior: GP emulators of real-size 3D DEM over a 64-point Sobol design, MCMC against pack:phi_poured, pack:phi_tapped, heap:heap_angle_hr_deg; prior = v0 range",
+     "prior_v0": {
+      "point": 0.05,
+      "lo": 0.01,
+      "hi": 0.2,
+      "dist": "loguniform"
+     }
+    },
+    "e_pp": {
+     "point": 0.4493241782396402,
+     "lo": 0.3124714366926372,
+     "hi": 0.6599839558537931,
+     "dist": "posterior",
+     "q25": 0.3695267346188026,
+     "q75": 0.5480070519713731,
+     "map": 0.34313741761786576,
+     "label": "calibrated (simulated, real-size DEM at E_sim = 1 MPa)",
+     "basis": "median and 5-95 % credible interval of the posterior: GP emulators of real-size 3D DEM over a 64-point Sobol design, MCMC against pack:phi_poured, pack:phi_tapped, heap:heap_angle_hr_deg; prior = v0 range",
+     "prior_v0": {
+      "point": 0.5,
+      "lo": 0.3,
+      "hi": 0.7,
+      "dist": "uniform"
+     }
+    },
+    "e_pw": {
+     "point": 0.4493241782396402,
+     "lo": 0.3124714366926372,
+     "hi": 0.6599839558537931,
+     "dist": "posterior",
+     "q25": 0.3695267346188026,
+     "q75": 0.5480070519713731,
+     "map": 0.34313741761786576,
+     "label": "calibrated (simulated, real-size DEM at E_sim = 1 MPa)",
+     "basis": "median and 5-95 % credible interval of the posterior: GP emulators of real-size 3D DEM over a 64-point Sobol design, MCMC against pack:phi_poured, pack:phi_tapped, heap:heap_angle_hr_deg; prior = v0 range",
+     "prior_v0": {
+      "point": 0.5,
+      "lo": 0.3,
+      "hi": 0.7,
+      "dist": "uniform"
+     }
+    },
+    "E_real_Pa": {
+     "point": 70000000000.0,
+     "lo": 68000000000.0,
+     "hi": 75000000000.0,
+     "dist": "uniform",
+     "label": "literature",
+     "basis": "Al 6063 68.9 GPa, AlSi10Mg 70-75 GPa"
+    },
+    "nu": {
+     "point": 0.33,
+     "lo": 0.32,
+     "hi": 0.34,
+     "dist": "uniform",
+     "label": "literature",
+     "basis": "Al alloys"
+    }
+   },
+   "bond_number_at_point_w": {
+    "d_um": 41.6,
+    "Bo_pulloff_over_weight": 9.93,
+    "label": "model (JKR pull-off 1.5*pi*w*R*, R* = d/4, over the weight of one particle)"
+   },
+   "calibration": {
+    "E_1MPa": {
+     "E_sim_Pa": 1000000.0,
+     "targets": {
+      "pack:phi_poured": {
+       "value": 0.506,
+       "sd": 0.014,
+       "disc": 0.02,
+       "label": "literature (vendor ASTM B212 apparent density 1.30-1.45 g/cm3, solid 2.67 g/cm3 -> 0.487-0.543)",
+       "disc_basis": "estimate: the DEM fill (rain from a loose random pack ~3 mm up) is gentler than a Hall funnel 25 mm above a 25 cm3 cup",
+       "noise": 0.00177138128777141
+      },
+      "pack:phi_tapped": {
+       "value": 0.599,
+       "sd": 0.012,
+       "disc": 0.02,
+       "label": "literature (tapped density 1.53-1.65 g/cm3 -> 0.573-0.618)",
+       "disc_basis": "estimate: 20 sinusoidal taps at Gamma 3 against a standard tap test (ASTM B527), which taps until the volume stops changing",
+       "noise": 0.0030282396564120587
+      },
+      "heap:heap_angle_hr_deg": {
+       "value": 32.0,
+       "sd": 3.5,
+       "disc": 5.0,
+       "label": "literature (angle of repose 25-39 deg, AlSi7Mg analog)",
+       "disc_basis": "estimate: the DEM column is 1.3 mm tall (32 D50) against funnel heaps tens of mm tall; cohesion steepens small heaps (see the heap-scale check)",
+       "response": "heap_angle_hr_deg: atan(heap height / radius holding 99 % of the mass), the DEM analog of tan(angle) = 2h/D in ISO 4324; defined also when the column stands (63 deg), unlike the flank fit",
+       "noise": 0.0
+      }
+     },
+     "emulators": {
+      "pack:phi_poured": {
+       "ym": 0.555516875,
+       "ys": 0.05575228236990056,
+       "loo_rmse": 0.004793052959158021,
+       "loo_r2": 0.9926090689118116,
+       "kernel": "1.28**2 * Matern(length_scale=[0.616, 1.42, 20, 1.54, 3.52], nu=2.5) + WhiteKernel(noise_level=7.68e-05)",
+       "n": 64,
+       "noise_sd": 0.00177138128777141,
+       "noise_dof": 8,
+       "y_range": [
+        0.43533,
+        0.633245
+       ]
+      },
+      "pack:phi_tapped": {
+       "ym": 0.57865140625,
+       "ys": 0.05437988295940615,
+       "loo_rmse": 0.008949556870603746,
+       "loo_r2": 0.972915144232466,
+       "kernel": "1.23**2 * Matern(length_scale=[0.383, 1.32, 20, 1.61, 4.34], nu=2.5) + WhiteKernel(noise_level=0.0108)",
+       "n": 64,
+       "noise_sd": 0.0030282396564120587,
+       "noise_dof": 8,
+       "y_range": [
+        0.450455,
+        0.652085
+       ]
+      },
+      "heap:heap_angle_hr_deg": {
+       "ym": 31.08308352971367,
+       "ys": 23.061874286265322,
+       "loo_rmse": 3.323454475515971,
+       "loo_r2": 0.979232210766364,
+       "kernel": "0.885**2 * Matern(length_scale=[0.229, 1.23, 20, 1.53, 3.22], nu=2.5) + WhiteKernel(noise_level=1e-06)",
+       "n": 52,
+       "noise_sd": NaN,
+       "noise_dof": 0,
+       "y_range": [
+        3.5557138260273375,
+        68.63308392907118
+       ]
+      }
+     },
+     "mcmc": {
+      "walkers": 40,
+      "steps": 6000,
+      "burn": 2000,
+      "acceptance": 0.3838041666666666,
+      "autocorr_steps": [
+       122.1872874386938,
+       101.54374406101786,
+       115.22335522947449,
+       129.79199443424693,
+       108.26793003372063
+      ],
+      "n_samples": 160000
+     },
+     "map": {
+      "w": 0.00032304742949633837,
+      "mu_pp": 0.3954820588546699,
+      "mu_pw": 0.2497290641590585,
+      "mur": 0.1872990916534729,
+      "e": 0.34313741761786576
+     },
+     "median": {
+      "w": 0.0003995350007796471,
+      "mu_pp": 0.4598742324415206,
+      "mu_pw": 0.40516366934861164,
+      "mur": 0.10617441808746637,
+      "e": 0.4493241782396402
+     },
+     "quantiles_5_25_50_75_95": {
+      "w": [
+       0.00019286693086019628,
+       0.0003119722453755571,
+       0.0003995350007796471,
+       0.000492469123110457,
+       0.0006593641500198503
+      ],
+      "mu_pp": [
+       0.28540663903611563,
+       0.38353581995932406,
+       0.4598742324415206,
+       0.5307756620372314,
+       0.5864322531351004
+      ],
+      "mu_pw": [
+       0.22201018601547085,
+       0.3049508961054717,
+       0.40516366934861164,
+       0.5008756477202692,
+       0.5798933957689739
+      ],
+      "mur": [
+       0.019405201605411752,
+       0.05812377321524576,
+       0.10617441808746637,
+       0.15191599781735593,
+       0.18979695645067604
+      ],
+      "e": [
+       0.3124714366926372,
+       0.3695267346188026,
+       0.4493241782396402,
+       0.5480070519713731,
+       0.6599839558537931
+      ]
+     },
+     "contraction": {
+      "w": 0.9222919591023105,
+      "mu_pp": 0.3398983335809348,
+      "mu_pw": 0.019972645664007915,
+      "mur": 0.33278447756734275,
+      "e": 0.10217375243409188
+     },
+     "corr_order": [
+      "w",
+      "mu_pp",
+      "mu_pw",
+      "mur",
+      "e"
+     ],
+     "corr": [
+      [
+       1.0,
+       0.199,
+       0.002,
+       -0.506,
+       0.19
+      ],
+      [
+       0.199,
+       1.0,
+       -0.022,
+       -0.064,
+       0.053
+      ],
+      [
+       0.002,
+       -0.022,
+       1.0,
+       0.019,
+       0.031
+      ],
+      [
+       -0.506,
+       -0.064,
+       0.019,
+       1.0,
+       0.056
+      ],
+      [
+       0.19,
+       0.053,
+       0.031,
+       0.056,
+       1.0
+      ]
+     ],
+     "posterior_predictive_5_50_95": {
+      "pack:phi_poured": [
+       0.5104762131473011,
+       0.5357319360819179,
+       0.5629117610748589
+      ],
+      "pack:phi_tapped": [
+       0.5664818888310251,
+       0.5860140701151824,
+       0.6124382748668269
+      ],
+      "heap:heap_angle_hr_deg": [
+       24.73035451221321,
+       32.73794268775372,
+       42.975382780156565
+      ]
+     },
+     "samples": [
+      {
+       "w": 0.00045152563751514775,
+       "mu_pp": 0.5937255796382157,
+       "mu_pw": 0.4759973448524051,
+       "mur": 0.08258921856673851,
+       "e": 0.4809424039066349
+      },
+      {
+       "w": 0.0003504565432516841,
+       "mu_pp": 0.49766083062054445,
+       "mu_pw": 0.5042216760237977,
+       "mur": 0.08332724069301646,
+       "e": 0.32675110989192224
+      },
+      {
+       "w": 0.0002531767502310461,
+       "mu_pp": 0.2932601002288317,
+       "mu_pw": 0.21341698111417473,
+       "mur": 0.11004411771118228,
+       "e": 0.5877248405099863
+      },
+      {
+       "w": 0.0005691103202482115,
+       "mu_pp": 0.3682294235941471,
+       "mu_pw": 0.36221709951849146,
+       "mur": 0.029902059358055375,
+       "e": 0.4675435682954746
+      },
+      {
+       "w": 0.00022252135911505485,
+       "mu_pp": 0.47298472597134844,
+       "mu_pw": 0.22851778455981897,
+       "mur": 0.15312920808728586,
+       "e": 0.4249642945727845
+      },
+      {
+       "w": 0.0003179789673880917,
+       "mu_pp": 0.40589909204840546,
+       "mu_pw": 0.5721010126045744,
+       "mur": 0.14671309555882384,
+       "e": 0.3533151170258316
+      },
+      {
+       "w": 0.00037621115222017125,
+       "mu_pp": 0.4513860030012773,
+       "mu_pw": 0.41130232256315225,
+       "mur": 0.17611827965166632,
+       "e": 0.5124352001513248
+      },
+      {
+       "w": 0.00024169912174940437,
+       "mu_pp": 0.38144870746450255,
+       "mu_pw": 0.36453428959616263,
+       "mur": 0.13637298455022126,
+       "e": 0.44516531851167496
+      },
+      {
+       "w": 0.00044058827464586004,
+       "mu_pp": 0.5517234580017636,
+       "mu_pw": 0.3371422532746476,
+       "mur": 0.06922477138246885,
+       "e": 0.30705746611358326
+      },
+      {
+       "w": 0.00030340853669860523,
+       "mu_pp": 0.24369918147948402,
+       "mu_pw": 0.36911040190085054,
+       "mur": 0.11751778967341478,
+       "e": 0.39087720077623156
+      },
+      {
+       "w": 0.0005693107051578866,
+       "mu_pp": 0.5915420181317873,
+       "mu_pw": 0.5250341602867757,
+       "mur": 0.03193387141440314,
+       "e": 0.4616396918112537
+      },
+      {
+       "w": 0.000483029140237582,
+       "mu_pp": 0.4552018492600133,
+       "mu_pw": 0.3093848479808775,
+       "mur": 0.0431557532775585,
+       "e": 0.5387721553793869
+      },
+      {
+       "w": 0.00024976416791615855,
+       "mu_pp": 0.39080409087452206,
+       "mu_pw": 0.5424475346239749,
+       "mur": 0.11898624056992674,
+       "e": 0.3888699403944191
+      },
+      {
+       "w": 0.0002519035769681648,
+       "mu_pp": 0.4441690739200983,
+       "mu_pw": 0.3754137904363797,
+       "mur": 0.19879721860009905,
+       "e": 0.3226494745460197
+      },
+      {
+       "w": 0.0003341722559796428,
+       "mu_pp": 0.33262399655642183,
+       "mu_pw": 0.20213049574003525,
+       "mur": 0.0850621320915462,
+       "e": 0.3685580697807527
+      },
+      {
+       "w": 0.0004338700346139104,
+       "mu_pp": 0.3584893350797863,
+       "mu_pw": 0.3098510718109335,
+       "mur": 0.03374318057285579,
+       "e": 0.5773470087422088
+      },
+      {
+       "w": 0.0005591661216681602,
+       "mu_pp": 0.47518332539698116,
+       "mu_pw": 0.40943086784007166,
+       "mur": 0.013768233034612354,
+       "e": 0.5422813831122456
+      },
+      {
+       "w": 0.00046779221204673425,
+       "mu_pp": 0.5047770515386366,
+       "mu_pw": 0.32761556259208585,
+       "mur": 0.12144788337760774,
+       "e": 0.37326732674252605
+      },
+      {
+       "w": 0.00015623143632389615,
+       "mu_pp": 0.49118884441355937,
+       "mu_pw": 0.38403999748967743,
+       "mur": 0.03854159948829896,
+       "e": 0.47749681605319333
+      },
+      {
+       "w": 0.0005351531223514197,
+       "mu_pp": 0.45806817784591025,
+       "mu_pw": 0.29737708510950317,
+       "mur": 0.016686557851053333,
+       "e": 0.4708138705390534
+      },
+      {
+       "w": 0.0003000266072675234,
+       "mu_pp": 0.21421285581975705,
+       "mu_pw": 0.21325830035670046,
+       "mur": 0.1754721653502081,
+       "e": 0.4252547665586576
+      },
+      {
+       "w": 0.00022238185267147193,
+       "mu_pp": 0.5490417796666376,
+       "mu_pw": 0.5781883924416009,
+       "mur": 0.10451419089010971,
+       "e": 0.5388108839654563
+      },
+      {
+       "w": 0.0003598890911320722,
+       "mu_pp": 0.3929104776683561,
+       "mu_pw": 0.35279924372657046,
+       "mur": 0.04552296737287682,
+       "e": 0.3147740418370089
+      },
+      {
+       "w": 0.000501753047605314,
+       "mu_pp": 0.5473179138427361,
+       "mu_pw": 0.5864094819662664,
+       "mur": 0.134196305188771,
+       "e": 0.5021337554653846
+      },
+      {
+       "w": 0.0003789630881356041,
+       "mu_pp": 0.5543148081090054,
+       "mu_pw": 0.3776030132990549,
+       "mur": 0.15486029784919914,
+       "e": 0.4284142216311004
+      },
+      {
+       "w": 0.0003828547961905107,
+       "mu_pp": 0.45624400475395244,
+       "mu_pw": 0.5467939703600402,
+       "mur": 0.08653906554965671,
+       "e": 0.42947337492800386
+      },
+      {
+       "w": 0.0003698553570272269,
+       "mu_pp": 0.38441521275975854,
+       "mu_pw": 0.5143373023554044,
+       "mur": 0.05700469416222223,
+       "e": 0.33453325950557344
+      },
+      {
+       "w": 0.0003316120506395453,
+       "mu_pp": 0.36997853627199695,
+       "mu_pw": 0.3626678526105722,
+       "mur": 0.15942629994700705,
+       "e": 0.4988781963537506
+      },
+      {
+       "w": 0.000693447296842283,
+       "mu_pp": 0.44170353357961556,
+       "mu_pw": 0.5415557824769187,
+       "mur": 0.028781104100361797,
+       "e": 0.3831781565210304
+      },
+      {
+       "w": 0.0005437367667625956,
+       "mu_pp": 0.38139418687755855,
+       "mu_pw": 0.5913217037562819,
+       "mur": 0.13477714797050386,
+       "e": 0.5705630290844339
+      },
+      {
+       "w": 0.0005069788078166183,
+       "mu_pp": 0.5451640984423305,
+       "mu_pw": 0.4817281457977912,
+       "mur": 0.07617983975387033,
+       "e": 0.3212537215947385
+      },
+      {
+       "w": 0.0005299118003728629,
+       "mu_pp": 0.38955345276159226,
+       "mu_pw": 0.5666218135303989,
+       "mur": 0.16811060648111312,
+       "e": 0.31206340463104615
+      },
+      {
+       "w": 0.00013461851598332034,
+       "mu_pp": 0.36161095254657527,
+       "mu_pw": 0.5307534970837974,
+       "mur": 0.17712411827993574,
+       "e": 0.5298558521382166
+      },
+      {
+       "w": 0.00045464189099122366,
+       "mu_pp": 0.4638848121431849,
+       "mu_pw": 0.2575801191240536,
+       "mur": 0.02543891073451388,
+       "e": 0.5376726646308558
+      },
+      {
+       "w": 0.0003582539698889438,
+       "mu_pp": 0.49576304495184975,
+       "mu_pw": 0.4799763353177825,
+       "mur": 0.04543587889363915,
+       "e": 0.3502416196173749
+      },
+      {
+       "w": 0.0005956891274823425,
+       "mu_pp": 0.5639455832659068,
+       "mu_pw": 0.4600210927641937,
+       "mur": 0.039739538999000186,
+       "e": 0.40058051854071886
+      },
+      {
+       "w": 0.0005496156761071431,
+       "mu_pp": 0.5754891083230641,
+       "mu_pw": 0.5823019038674486,
+       "mur": 0.035711068819981845,
+       "e": 0.44476053863901616
+      },
+      {
+       "w": 0.00019684948486644598,
+       "mu_pp": 0.5076890407945408,
+       "mu_pw": 0.2628716257281947,
+       "mur": 0.1832254631583878,
+       "e": 0.3932689686033978
+      },
+      {
+       "w": 0.0003753933115788106,
+       "mu_pp": 0.3372119317974115,
+       "mu_pw": 0.20023749658977796,
+       "mur": 0.05597249071030025,
+       "e": 0.4239386748128676
+      },
+      {
+       "w": 0.00020563937233026208,
+       "mu_pp": 0.42326471826257117,
+       "mu_pw": 0.2828740368188063,
+       "mur": 0.18118593051558868,
+       "e": 0.45220119298170325
+      },
+      {
+       "w": 0.00041126716249205653,
+       "mu_pp": 0.5509137982950997,
+       "mu_pw": 0.5328124161791027,
+       "mur": 0.07805647308065651,
+       "e": 0.41069374654255
+      },
+      {
+       "w": 0.0002218643264104789,
+       "mu_pp": 0.3646151305007498,
+       "mu_pw": 0.5712501060626078,
+       "mur": 0.12646955635249074,
+       "e": 0.3014940718926455
+      },
+      {
+       "w": 0.0002143667239573006,
+       "mu_pp": 0.43490058222548655,
+       "mu_pw": 0.2177945771117679,
+       "mur": 0.15145249600748895,
+       "e": 0.3749521969053389
+      },
+      {
+       "w": 0.00044490480823957497,
+       "mu_pp": 0.5558327747630719,
+       "mu_pw": 0.3884874217223746,
+       "mur": 0.10266386563982352,
+       "e": 0.46747067896466604
+      },
+      {
+       "w": 0.0006585769735923803,
+       "mu_pp": 0.535009711882138,
+       "mu_pw": 0.5418467616544235,
+       "mur": 0.08870724388880911,
+       "e": 0.3953601433219339
+      },
+      {
+       "w": 0.0003974316133033447,
+       "mu_pp": 0.44077178084953406,
+       "mu_pw": 0.37546665415426683,
+       "mur": 0.13016534162082677,
+       "e": 0.4730153114238435
+      },
+      {
+       "w": 0.0005257715723883709,
+       "mu_pp": 0.48341765167543604,
+       "mu_pw": 0.38712904280077154,
+       "mur": 0.040844608915635634,
+       "e": 0.32278427914031016
+      },
+      {
+       "w": 0.00036583290775859785,
+       "mu_pp": 0.45721015167985846,
+       "mu_pw": 0.35621080537886773,
+       "mur": 0.03534832569223908,
+       "e": 0.4043506950070986
+      },
+      {
+       "w": 0.00028763635904075976,
+       "mu_pp": 0.32716400794853884,
+       "mu_pw": 0.2521470357274952,
+       "mur": 0.09650063271631937,
+       "e": 0.36697718421089376
+      },
+      {
+       "w": 0.0007447071223561636,
+       "mu_pp": 0.4385607514779687,
+       "mu_pw": 0.49717125208489243,
+       "mur": 0.02320171243281423,
+       "e": 0.45106516047268913
+      },
+      {
+       "w": 0.00043563949459778133,
+       "mu_pp": 0.32634528072271335,
+       "mu_pw": 0.3058639944867976,
+       "mur": 0.1882784908000873,
+       "e": 0.5398426603567708
+      },
+      {
+       "w": 0.0002302011731592361,
+       "mu_pp": 0.45133899520117193,
+       "mu_pw": 0.20767765381682485,
+       "mur": 0.19308182411166566,
+       "e": 0.5365954038026213
+      },
+      {
+       "w": 0.0005536803009274843,
+       "mu_pp": 0.5217783768535464,
+       "mu_pw": 0.5671118467726732,
+       "mur": 0.1718016943309813,
+       "e": 0.6074832583372984
+      },
+      {
+       "w": 0.00035237127739658664,
+       "mu_pp": 0.46692701440039197,
+       "mu_pw": 0.23509187481738353,
+       "mur": 0.16900814323779279,
+       "e": 0.6562579789282679
+      },
+      {
+       "w": 0.0003432056418021359,
+       "mu_pp": 0.40234053895101285,
+       "mu_pw": 0.2939701215692926,
+       "mur": 0.04787239425052586,
+       "e": 0.35818641672429846
+      },
+      {
+       "w": 0.0003736163155068851,
+       "mu_pp": 0.542852620357384,
+       "mu_pw": 0.24301459490390426,
+       "mur": 0.14528830740779858,
+       "e": 0.405831824708248
+      },
+      {
+       "w": 0.00037365235905868045,
+       "mu_pp": 0.3529006049975987,
+       "mu_pw": 0.4847323042243976,
+       "mur": 0.06917624646596622,
+       "e": 0.3394069081844321
+      },
+      {
+       "w": 0.0003127752679385498,
+       "mu_pp": 0.2539474778281738,
+       "mu_pw": 0.5999673521893937,
+       "mur": 0.14139637872973443,
+       "e": 0.6384155806703063
+      },
+      {
+       "w": 0.00026459153094991137,
+       "mu_pp": 0.5353863195446045,
+       "mu_pw": 0.49729707706681014,
+       "mur": 0.17303293028454964,
+       "e": 0.4784366821310322
+      },
+      {
+       "w": 0.00026676108740610434,
+       "mu_pp": 0.4555692325294446,
+       "mu_pw": 0.39950330036617554,
+       "mur": 0.02656188512482404,
+       "e": 0.350882599371697
+      },
+      {
+       "w": 0.0003997907164905418,
+       "mu_pp": 0.36253005239941394,
+       "mu_pw": 0.49264811509723383,
+       "mur": 0.06893259883858338,
+       "e": 0.6533295608266123
+      },
+      {
+       "w": 0.0004383203455361596,
+       "mu_pp": 0.5578034833491408,
+       "mu_pw": 0.3859257595704628,
+       "mur": 0.06174679010838077,
+       "e": 0.31066136736112737
+      },
+      {
+       "w": 0.0003342053143808302,
+       "mu_pp": 0.44080329412261443,
+       "mu_pw": 0.3745154201572415,
+       "mur": 0.1858135293318161,
+       "e": 0.5375541300426164
+      },
+      {
+       "w": 0.0004081132194858483,
+       "mu_pp": 0.4993920724412827,
+       "mu_pw": 0.5791252556398868,
+       "mur": 0.09446976458878253,
+       "e": 0.583658231238912
+      },
+      {
+       "w": 0.00042453338488139314,
+       "mu_pp": 0.48037998740516774,
+       "mu_pw": 0.5394638488442505,
+       "mur": 0.0910196947306822,
+       "e": 0.4421257444146894
+      },
+      {
+       "w": 0.00040473125406545983,
+       "mu_pp": 0.37503231096404466,
+       "mu_pw": 0.3041922406382419,
+       "mur": 0.015975742237512486,
+       "e": 0.3009876261256713
+      },
+      {
+       "w": 0.0004483056019639896,
+       "mu_pp": 0.5748965006517645,
+       "mu_pw": 0.2556047909325131,
+       "mur": 0.0912938598269198,
+       "e": 0.690583872791975
+      },
+      {
+       "w": 0.00030727582560376144,
+       "mu_pp": 0.5504336769398165,
+       "mu_pw": 0.36621813702281325,
+       "mur": 0.15000722657684623,
+       "e": 0.370412347320432
+      },
+      {
+       "w": 0.00036352447818386284,
+       "mu_pp": 0.5542893994525335,
+       "mu_pw": 0.419555610097728,
+       "mur": 0.12957155900735687,
+       "e": 0.6721698822739564
+      },
+      {
+       "w": 0.0003943674349133576,
+       "mu_pp": 0.3646973874714372,
+       "mu_pw": 0.28589635132267655,
+       "mur": 0.1204522410084472,
+       "e": 0.5048807855343986
+      },
+      {
+       "w": 0.00033711048756245336,
+       "mu_pp": 0.36794928454288756,
+       "mu_pw": 0.45450946606081744,
+       "mur": 0.11619630744810917,
+       "e": 0.5274239733617136
+      },
+      {
+       "w": 0.0003721841006438099,
+       "mu_pp": 0.4324450225133899,
+       "mu_pw": 0.20237725954885408,
+       "mur": 0.030123053238577474,
+       "e": 0.3088621635393447
+      },
+      {
+       "w": 0.0008020050500526824,
+       "mu_pp": 0.4794454458063053,
+       "mu_pw": 0.3552478322197763,
+       "mur": 0.010002413533251932,
+       "e": 0.5638393249411362
+      },
+      {
+       "w": 0.0003108954336811889,
+       "mu_pp": 0.480995775740405,
+       "mu_pw": 0.5288806298554811,
+       "mur": 0.17938224223945248,
+       "e": 0.3668312318194165
+      },
+      {
+       "w": 0.0003770978577679516,
+       "mu_pp": 0.4704144096243408,
+       "mu_pw": 0.24111032155617929,
+       "mur": 0.07010021437126165,
+       "e": 0.40842431814332425
+      },
+      {
+       "w": 0.0004342440869931034,
+       "mu_pp": 0.3700118761513965,
+       "mu_pw": 0.4987310765036277,
+       "mur": 0.15391061850820997,
+       "e": 0.4475496620022472
+      },
+      {
+       "w": 7.403746615849667e-05,
+       "mu_pp": 0.45701937876099785,
+       "mu_pw": 0.3079168275288142,
+       "mur": 0.10500972830764749,
+       "e": 0.3683337854463671
+      },
+      {
+       "w": 0.00020123992223965677,
+       "mu_pp": 0.4563247097946387,
+       "mu_pw": 0.37322256394760955,
+       "mur": 0.11323810764681527,
+       "e": 0.4222397402462177
+      },
+      {
+       "w": 0.0003576342514145771,
+       "mu_pp": 0.5432081303246671,
+       "mu_pw": 0.5627176276034649,
+       "mur": 0.1728234665914921,
+       "e": 0.5779572784106193
+      },
+      {
+       "w": 0.0004983138722789448,
+       "mu_pp": 0.5040762427928582,
+       "mu_pw": 0.2460486357043218,
+       "mur": 0.18046789925339443,
+       "e": 0.6425944300604843
+      },
+      {
+       "w": 0.000156644701425041,
+       "mu_pp": 0.4556001232884125,
+       "mu_pw": 0.33359215852744917,
+       "mur": 0.11662311167836052,
+       "e": 0.40034992648894396
+      },
+      {
+       "w": 0.000516860090899029,
+       "mu_pp": 0.3240306575252632,
+       "mu_pw": 0.3687393134837397,
+       "mur": 0.029592408308471513,
+       "e": 0.4444158065318981
+      },
+      {
+       "w": 0.0004372726367243355,
+       "mu_pp": 0.5938406496355398,
+       "mu_pw": 0.48244924857671867,
+       "mur": 0.1221382057930071,
+       "e": 0.6975828724196325
+      },
+      {
+       "w": 0.0003905301962928704,
+       "mu_pp": 0.460833774155486,
+       "mu_pw": 0.34613965906490185,
+       "mur": 0.18369662612951318,
+       "e": 0.346808013440529
+      },
+      {
+       "w": 0.0002858588074436737,
+       "mu_pp": 0.44558540158879845,
+       "mu_pw": 0.2950882356504088,
+       "mur": 0.1467922399279676,
+       "e": 0.42303207707179397
+      },
+      {
+       "w": 0.0002566193251845327,
+       "mu_pp": 0.35393762353911085,
+       "mu_pw": 0.4190422698804722,
+       "mur": 0.10330485250483079,
+       "e": 0.37137066283692943
+      },
+      {
+       "w": 0.0002984168188405147,
+       "mu_pp": 0.340158907068955,
+       "mu_pw": 0.535984313654669,
+       "mur": 0.14472579410110448,
+       "e": 0.330672366599033
+      },
+      {
+       "w": 0.00048428388161607475,
+       "mu_pp": 0.4291834986059432,
+       "mu_pw": 0.23944423285896804,
+       "mur": 0.0631913523025207,
+       "e": 0.4204849859837547
+      },
+      {
+       "w": 0.0006090209153050258,
+       "mu_pp": 0.47184793857028373,
+       "mu_pw": 0.31861470639159595,
+       "mur": 0.020742504670596847,
+       "e": 0.3951124606531127
+      },
+      {
+       "w": 0.00034519476892351736,
+       "mu_pp": 0.3523685613249724,
+       "mu_pw": 0.45412093551499044,
+       "mur": 0.19621097420704295,
+       "e": 0.3781751902734819
+      },
+      {
+       "w": 0.0002467941482831177,
+       "mu_pp": 0.2413096720979872,
+       "mu_pw": 0.45771305559259146,
+       "mur": 0.1760010845074014,
+       "e": 0.36695999237596144
+      },
+      {
+       "w": 0.0003602800389532203,
+       "mu_pp": 0.4039392627791698,
+       "mu_pw": 0.38507044729205286,
+       "mur": 0.1061414027056191,
+       "e": 0.40568609032050806
+      },
+      {
+       "w": 0.0004605056917243074,
+       "mu_pp": 0.5707145033563095,
+       "mu_pw": 0.5511387283633932,
+       "mur": 0.1933331945693497,
+       "e": 0.6000132372978887
+      },
+      {
+       "w": 0.00078340958027195,
+       "mu_pp": 0.5835992416081149,
+       "mu_pw": 0.5853478419055472,
+       "mur": 0.018966831459345256,
+       "e": 0.4416726801986494
+      },
+      {
+       "w": 0.00039959650368305647,
+       "mu_pp": 0.4179458272259249,
+       "mu_pw": 0.5872313700276819,
+       "mur": 0.031143530642124762,
+       "e": 0.3526894745582377
+      },
+      {
+       "w": 0.00035912063418876795,
+       "mu_pp": 0.3753985034569507,
+       "mu_pw": 0.31020475531296166,
+       "mur": 0.18652170486431524,
+       "e": 0.39304181466567206
+      },
+      {
+       "w": 0.0003273458045879268,
+       "mu_pp": 0.5656588453485195,
+       "mu_pw": 0.21264326705940184,
+       "mur": 0.13818943889463595,
+       "e": 0.36805758921673637
+      },
+      {
+       "w": 0.0005553728386167909,
+       "mu_pp": 0.4942330039149926,
+       "mu_pw": 0.372689156149279,
+       "mur": 0.0205300515177104,
+       "e": 0.5107781760744936
+      },
+      {
+       "w": 0.0005600880796831325,
+       "mu_pp": 0.5418157836364023,
+       "mu_pw": 0.31125875559297517,
+       "mur": 0.10180219140475595,
+       "e": 0.33061684518075024
+      },
+      {
+       "w": 0.0003924062186386819,
+       "mu_pp": 0.37115251898025303,
+       "mu_pw": 0.20798614085991995,
+       "mur": 0.13844588500744728,
+       "e": 0.5039125533189361
+      },
+      {
+       "w": 0.0004903791562750006,
+       "mu_pp": 0.5368880403404174,
+       "mu_pw": 0.39674761889504806,
+       "mur": 0.11272822236587175,
+       "e": 0.506921303556247
+      },
+      {
+       "w": 0.0004132488557109435,
+       "mu_pp": 0.3462952632560355,
+       "mu_pw": 0.4040761958947421,
+       "mur": 0.07680507119156793,
+       "e": 0.6254254289207988
+      },
+      {
+       "w": 0.0001883467768232314,
+       "mu_pp": 0.4184470722590098,
+       "mu_pw": 0.5893089496290024,
+       "mur": 0.15065438325038571,
+       "e": 0.49634379464819856
+      },
+      {
+       "w": 0.00036056469763737496,
+       "mu_pp": 0.46538922822958084,
+       "mu_pw": 0.38336867702060196,
+       "mur": 0.1815544731507641,
+       "e": 0.45312490244356235
+      },
+      {
+       "w": 0.0004728009750145957,
+       "mu_pp": 0.5278509324215968,
+       "mu_pw": 0.35488153662730904,
+       "mur": 0.08805348849712019,
+       "e": 0.4559566061541669
+      },
+      {
+       "w": 0.00040512103185876106,
+       "mu_pp": 0.362590030909797,
+       "mu_pw": 0.2656537458696765,
+       "mur": 0.08436344464382688,
+       "e": 0.41763265554379303
+      },
+      {
+       "w": 0.00041758687315923606,
+       "mu_pp": 0.36687982426013876,
+       "mu_pw": 0.4662271279553166,
+       "mur": 0.14038371309477835,
+       "e": 0.4867418105811888
+      },
+      {
+       "w": 0.0004331812031382096,
+       "mu_pp": 0.45701130402875056,
+       "mu_pw": 0.3618137949267418,
+       "mur": 0.07667460006362409,
+       "e": 0.3044029671442131
+      },
+      {
+       "w": 0.0004383203455361596,
+       "mu_pp": 0.5578034833491408,
+       "mu_pw": 0.3859257595704628,
+       "mur": 0.06174679010838077,
+       "e": 0.31066136736112737
+      },
+      {
+       "w": 0.000190132460147587,
+       "mu_pp": 0.40496049828062586,
+       "mu_pw": 0.47387385560740447,
+       "mur": 0.06157796602015141,
+       "e": 0.4881273536554985
+      },
+      {
+       "w": 0.0002615271122684542,
+       "mu_pp": 0.5113899033310245,
+       "mu_pw": 0.5983635765969219,
+       "mur": 0.1686656957805459,
+       "e": 0.4717151348394989
+      },
+      {
+       "w": 0.000443176955125029,
+       "mu_pp": 0.4131572096844146,
+       "mu_pw": 0.45553392420487915,
+       "mur": 0.07878583709035099,
+       "e": 0.5287180710265034
+      },
+      {
+       "w": 0.0002903890868539198,
+       "mu_pp": 0.4354558685257355,
+       "mu_pw": 0.2928149650117984,
+       "mur": 0.11593321972205468,
+       "e": 0.3042249812338542
+      },
+      {
+       "w": 0.00014750203029535326,
+       "mu_pp": 0.5708568105477809,
+       "mu_pw": 0.5401314717287995,
+       "mur": 0.19141214214785632,
+       "e": 0.31414303741277694
+      },
+      {
+       "w": 0.00048017740765677003,
+       "mu_pp": 0.4965454850353055,
+       "mu_pw": 0.5339458463273995,
+       "mur": 0.10977770362014388,
+       "e": 0.6838680730518625
+      },
+      {
+       "w": 0.0004937766009936279,
+       "mu_pp": 0.5933654599637685,
+       "mu_pw": 0.5327151076946022,
+       "mur": 0.03724497214909035,
+       "e": 0.4065918773052355
+      },
+      {
+       "w": 0.00043991813406724214,
+       "mu_pp": 0.5442297137649507,
+       "mu_pw": 0.5572018382739269,
+       "mur": 0.05555880808993914,
+       "e": 0.4562922655197334
+      },
+      {
+       "w": 0.00039053973848820887,
+       "mu_pp": 0.41057261706783477,
+       "mu_pw": 0.25226260701901915,
+       "mur": 0.10794708850893658,
+       "e": 0.4484472028950379
+      },
+      {
+       "w": 0.0005079324875487182,
+       "mu_pp": 0.2600282124806681,
+       "mu_pw": 0.211976756586146,
+       "mur": 0.18974663821307394,
+       "e": 0.4356739689294146
+      },
+      {
+       "w": 0.0005733346257939064,
+       "mu_pp": 0.4819112987276255,
+       "mu_pw": 0.340531718069938,
+       "mur": 0.013164966193267352,
+       "e": 0.37575764291277197
+      },
+      {
+       "w": 0.00038182637728684254,
+       "mu_pp": 0.2877534038863777,
+       "mu_pw": 0.21604065329003194,
+       "mur": 0.07208470283219273,
+       "e": 0.5507147570774948
+      },
+      {
+       "w": 0.00026074704603749573,
+       "mu_pp": 0.41664759713904365,
+       "mu_pw": 0.2566585531075076,
+       "mur": 0.0629072361645131,
+       "e": 0.6578275667307191
+      },
+      {
+       "w": 0.00039942118490661303,
+       "mu_pp": 0.5701581591325605,
+       "mu_pw": 0.28344072578075763,
+       "mur": 0.1078946062198876,
+       "e": 0.3424992903267514
+      },
+      {
+       "w": 0.00040242635435567956,
+       "mu_pp": 0.44113009635748923,
+       "mu_pw": 0.22860399373261434,
+       "mur": 0.1733671968445235,
+       "e": 0.6807644567778608
+      },
+      {
+       "w": 0.0002952355814810512,
+       "mu_pp": 0.5653969496957812,
+       "mu_pw": 0.39213365558605884,
+       "mur": 0.13363060646616695,
+       "e": 0.41131798706088035
+      },
+      {
+       "w": 0.00025100175460420355,
+       "mu_pp": 0.2656314293043166,
+       "mu_pw": 0.5404759751760716,
+       "mur": 0.12345173325491071,
+       "e": 0.5335898442034063
+      },
+      {
+       "w": 0.0003989580890558665,
+       "mu_pp": 0.5713415662845422,
+       "mu_pw": 0.5349162703287147,
+       "mur": 0.18449891244053468,
+       "e": 0.5617220689465856
+      },
+      {
+       "w": 0.0004299087318127453,
+       "mu_pp": 0.4824391182679355,
+       "mu_pw": 0.5130858769111695,
+       "mur": 0.13140387210843218,
+       "e": 0.351382754833394
+      },
+      {
+       "w": 0.0006777220618335328,
+       "mu_pp": 0.5293617400036271,
+       "mu_pw": 0.34329886902517925,
+       "mur": 0.04139144376689644,
+       "e": 0.5051154135201971
+      },
+      {
+       "w": 0.0003584025289004293,
+       "mu_pp": 0.5639142906850786,
+       "mu_pw": 0.4074878344237771,
+       "mur": 0.07279661942728198,
+       "e": 0.5025946527581742
+      },
+      {
+       "w": 0.000603391637605027,
+       "mu_pp": 0.5330872073213382,
+       "mu_pw": 0.3224919840430125,
+       "mur": 0.020220311968221695,
+       "e": 0.4990727868292239
+      },
+      {
+       "w": 0.0004091416169989872,
+       "mu_pp": 0.5134099003853436,
+       "mu_pw": 0.32537482702078935,
+       "mur": 0.10601311752162347,
+       "e": 0.5195545681954614
+      },
+      {
+       "w": 0.0004748592604990325,
+       "mu_pp": 0.3764856374607414,
+       "mu_pw": 0.2334917408278285,
+       "mur": 0.09301786645725528,
+       "e": 0.4037961031791398
+      },
+      {
+       "w": 0.0005053789738433408,
+       "mu_pp": 0.5094778658661853,
+       "mu_pw": 0.4693195959652201,
+       "mur": 0.18087849276233522,
+       "e": 0.6324758607200744
+      },
+      {
+       "w": 0.0002461821196869961,
+       "mu_pp": 0.28983898882990533,
+       "mu_pw": 0.4204545330654067,
+       "mur": 0.13841404010068512,
+       "e": 0.31611209090803793
+      },
+      {
+       "w": 0.0005506814746117639,
+       "mu_pp": 0.4480506166433177,
+       "mu_pw": 0.2697177298830352,
+       "mur": 0.07061801986074245,
+       "e": 0.34924060505627313
+      },
+      {
+       "w": 0.0004162469348490971,
+       "mu_pp": 0.5674526282170903,
+       "mu_pw": 0.3092262675274135,
+       "mur": 0.1943804517487979,
+       "e": 0.5239510342866402
+      },
+      {
+       "w": 0.00030243224104131543,
+       "mu_pp": 0.3591011613612757,
+       "mu_pw": 0.5649400884685337,
+       "mur": 0.16579713633491466,
+       "e": 0.45845333255788767
+      },
+      {
+       "w": 0.00038745318891971755,
+       "mu_pp": 0.36544873552862167,
+       "mu_pw": 0.27990366956074997,
+       "mur": 0.02963676326169676,
+       "e": 0.3784250617655058
+      },
+      {
+       "w": 0.00046294344503649475,
+       "mu_pp": 0.4156986906673331,
+       "mu_pw": 0.35244394650826616,
+       "mur": 0.11083293569176426,
+       "e": 0.574668546439125
+      },
+      {
+       "w": 0.0006333477443909969,
+       "mu_pp": 0.44602157565092726,
+       "mu_pw": 0.4044045622794856,
+       "mur": 0.05031646230428545,
+       "e": 0.39572698559644537
+      },
+      {
+       "w": 0.0008845879682965858,
+       "mu_pp": 0.46267894916759,
+       "mu_pw": 0.23467364291787157,
+       "mur": 0.012609210528511114,
+       "e": 0.423144633238345
+      },
+      {
+       "w": 0.0007150078722597228,
+       "mu_pp": 0.5959709469786221,
+       "mu_pw": 0.4300860139777377,
+       "mur": 0.028091326183962873,
+       "e": 0.5990451017244351
+      },
+      {
+       "w": 0.0003440917538600352,
+       "mu_pp": 0.3228976990687925,
+       "mu_pw": 0.21668502437060258,
+       "mur": 0.12290970006537758,
+       "e": 0.32343099156181443
+      },
+      {
+       "w": 0.0003600409428049561,
+       "mu_pp": 0.359357455855809,
+       "mu_pw": 0.5314588333671019,
+       "mur": 0.1766060379475743,
+       "e": 0.43248109243818966
+      },
+      {
+       "w": 0.0003349122962496215,
+       "mu_pp": 0.47767161975410677,
+       "mu_pw": 0.5654248644747253,
+       "mur": 0.11414439041378974,
+       "e": 0.5848877865642215
+      },
+      {
+       "w": 0.00020921293722291854,
+       "mu_pp": 0.45718569334808123,
+       "mu_pw": 0.4095039600022595,
+       "mur": 0.1661010179240893,
+       "e": 0.313977351173761
+      },
+      {
+       "w": 0.00039017244752052085,
+       "mu_pp": 0.4910336365410892,
+       "mu_pw": 0.3423190080354174,
+       "mur": 0.13123402960145109,
+       "e": 0.5656162671049696
+      },
+      {
+       "w": 0.0003903925627294539,
+       "mu_pp": 0.3183718920686056,
+       "mu_pw": 0.21473172183208933,
+       "mur": 0.08362941923790133,
+       "e": 0.5681532221387653
+      },
+      {
+       "w": 0.0005285774703402065,
+       "mu_pp": 0.5391420891526272,
+       "mu_pw": 0.2093952262226486,
+       "mur": 0.09601942076288116,
+       "e": 0.6031040410614283
+      },
+      {
+       "w": 0.00038663276397021026,
+       "mu_pp": 0.46544248013227174,
+       "mu_pw": 0.5594145319040954,
+       "mur": 0.09102626006172768,
+       "e": 0.4411831789734605
+      },
+      {
+       "w": 0.00023449841306363796,
+       "mu_pp": 0.3133186786129627,
+       "mu_pw": 0.4899231246520075,
+       "mur": 0.06935094340103712,
+       "e": 0.3374137025556907
+      },
+      {
+       "w": 0.0004005798226885742,
+       "mu_pp": 0.2991703902627712,
+       "mu_pw": 0.4519392945760684,
+       "mur": 0.05690124329761778,
+       "e": 0.41405431598315157
+      },
+      {
+       "w": 0.0005087126820087916,
+       "mu_pp": 0.4134659379254111,
+       "mu_pw": 0.55816072712386,
+       "mur": 0.10873578867993024,
+       "e": 0.5875556154744281
+      },
+      {
+       "w": 0.00031888027091133645,
+       "mu_pp": 0.40860445988915783,
+       "mu_pw": 0.20984421565871203,
+       "mur": 0.1436360474111014,
+       "e": 0.4284344658321959
+      },
+      {
+       "w": 0.00043807071337604247,
+       "mu_pp": 0.3235654317460254,
+       "mu_pw": 0.36783001394470405,
+       "mur": 0.01934177934423153,
+       "e": 0.37561211276746076
+      },
+      {
+       "w": 0.00021023567798740815,
+       "mu_pp": 0.2678361225165157,
+       "mu_pw": 0.23093945366119153,
+       "mur": 0.03753341052286672,
+       "e": 0.43083348212809336
+      },
+      {
+       "w": 0.0004795429268230514,
+       "mu_pp": 0.4410140813454779,
+       "mu_pw": 0.36528604934297526,
+       "mur": 0.07226586122548583,
+       "e": 0.3431368776428416
+      },
+      {
+       "w": 0.00010385500485690748,
+       "mu_pp": 0.51115293826746,
+       "mu_pw": 0.3831849703163851,
+       "mur": 0.18322034841063853,
+       "e": 0.45910635988759113
+      },
+      {
+       "w": 0.00021820303151790727,
+       "mu_pp": 0.5273500306835964,
+       "mu_pw": 0.31992427067369567,
+       "mur": 0.16243970411002628,
+       "e": 0.3823785943155942
+      },
+      {
+       "w": 0.0001607287106719495,
+       "mu_pp": 0.37750572895692336,
+       "mu_pw": 0.40864869124810876,
+       "mur": 0.1659838081331879,
+       "e": 0.4070954149732601
+      },
+      {
+       "w": 0.0002944257226767659,
+       "mu_pp": 0.4059683425529005,
+       "mu_pw": 0.529624646307118,
+       "mur": 0.07215506185562647,
+       "e": 0.411657313719651
+      },
+      {
+       "w": 0.0006378719849649493,
+       "mu_pp": 0.5124977745763702,
+       "mu_pw": 0.3223731784384715,
+       "mur": 0.043437661614098656,
+       "e": 0.5815332986470261
+      },
+      {
+       "w": 0.00039753726871709214,
+       "mu_pp": 0.3688136276000923,
+       "mu_pw": 0.5561345505171897,
+       "mur": 0.11869632193846404,
+       "e": 0.5723023531566722
+      },
+      {
+       "w": 0.0003923432686391647,
+       "mu_pp": 0.380482715122999,
+       "mu_pw": 0.34488297554470637,
+       "mur": 0.14277538287675082,
+       "e": 0.370577924265422
+      },
+      {
+       "w": 0.0007178402143141221,
+       "mu_pp": 0.38099677665987897,
+       "mu_pw": 0.5807000030514422,
+       "mur": 0.019149296214038193,
+       "e": 0.3499181425908796
+      },
+      {
+       "w": 0.00019518358791083647,
+       "mu_pp": 0.44353093191972115,
+       "mu_pw": 0.5357910374136534,
+       "mur": 0.16640146097715666,
+       "e": 0.5130454031568521
+      },
+      {
+       "w": 0.0005114321227475238,
+       "mu_pp": 0.3481797680435079,
+       "mu_pw": 0.5692482084916317,
+       "mur": 0.13262385861122644,
+       "e": 0.5006418589144757
+      },
+      {
+       "w": 0.00017185255766432122,
+       "mu_pp": 0.5735380070557962,
+       "mu_pw": 0.45353639767700027,
+       "mur": 0.15680362308405696,
+       "e": 0.3785554698690441
+      },
+      {
+       "w": 0.00036944561346818157,
+       "mu_pp": 0.43956552489879563,
+       "mu_pw": 0.4451051077733844,
+       "mur": 0.0797422071970063,
+       "e": 0.3344179743762356
+      },
+      {
+       "w": 0.0004499581900795866,
+       "mu_pp": 0.5129835310935537,
+       "mu_pw": 0.5260094573610762,
+       "mur": 0.13810544663627355,
+       "e": 0.535332190535512
+      },
+      {
+       "w": 0.0006854666713787104,
+       "mu_pp": 0.5909528629671166,
+       "mu_pw": 0.2403516611769057,
+       "mur": 0.05686411240267488,
+       "e": 0.6514204313876018
+      },
+      {
+       "w": 0.00017843324959643616,
+       "mu_pp": 0.28729447029494415,
+       "mu_pw": 0.3273956606133053,
+       "mur": 0.09965479917837772,
+       "e": 0.562112641782865
+      },
+      {
+       "w": 0.0002759923242390456,
+       "mu_pp": 0.44078053957971197,
+       "mu_pw": 0.553334431947811,
+       "mur": 0.09031900620294035,
+       "e": 0.6153462092243558
+      },
+      {
+       "w": 0.00040914324493984656,
+       "mu_pp": 0.2915770094441136,
+       "mu_pw": 0.492084482940523,
+       "mur": 0.15389834320481327,
+       "e": 0.4089747873931006
+      },
+      {
+       "w": 0.00041260918225589146,
+       "mu_pp": 0.3366976546930575,
+       "mu_pw": 0.5290853788209432,
+       "mur": 0.058392171482975846,
+       "e": 0.4509801085710368
+      },
+      {
+       "w": 0.00026638861972175796,
+       "mu_pp": 0.5831869303203868,
+       "mu_pw": 0.2037369472326379,
+       "mur": 0.05454436030834077,
+       "e": 0.37155298632897393
+      },
+      {
+       "w": 0.000453313818326224,
+       "mu_pp": 0.40105847124546135,
+       "mu_pw": 0.42411019248975024,
+       "mur": 0.1709950429365561,
+       "e": 0.6658784753441216
+      },
+      {
+       "w": 0.00045655300242679006,
+       "mu_pp": 0.4150846175302607,
+       "mu_pw": 0.4601965782306685,
+       "mur": 0.04861384083832106,
+       "e": 0.5446235777873831
+      },
+      {
+       "w": 0.00032756264259866356,
+       "mu_pp": 0.23217508584745147,
+       "mu_pw": 0.42789416909607747,
+       "mur": 0.17454398151273537,
+       "e": 0.4222078797363727
+      },
+      {
+       "w": 0.00025144218101130967,
+       "mu_pp": 0.5214000380085297,
+       "mu_pw": 0.4314377198078698,
+       "mur": 0.17450562913108056,
+       "e": 0.6149034787170563
+      },
+      {
+       "w": 0.0005197780053275836,
+       "mu_pp": 0.4610053334132421,
+       "mu_pw": 0.3449732004414508,
+       "mur": 0.08718399225295219,
+       "e": 0.39828280908653113
+      },
+      {
+       "w": 0.00035545385341634523,
+       "mu_pp": 0.3419020928385663,
+       "mu_pw": 0.42417274326959686,
+       "mur": 0.057596063953642744,
+       "e": 0.6313689428331495
+      },
+      {
+       "w": 0.00016575156028213924,
+       "mu_pp": 0.29863514771325717,
+       "mu_pw": 0.4655130837374023,
+       "mur": 0.15954359762260503,
+       "e": 0.30701064431224734
+      },
+      {
+       "w": 0.0003588916916019605,
+       "mu_pp": 0.4745916415305017,
+       "mu_pw": 0.47513665443382735,
+       "mur": 0.10781073823182125,
+       "e": 0.5346717401444522
+      },
+      {
+       "w": 0.000518713734142427,
+       "mu_pp": 0.5481828854133772,
+       "mu_pw": 0.30807250256200924,
+       "mur": 0.05427345853335436,
+       "e": 0.5645729769306129
+      },
+      {
+       "w": 0.0004007168505649329,
+       "mu_pp": 0.5224977904544894,
+       "mu_pw": 0.24268646498168503,
+       "mur": 0.11001048280619236,
+       "e": 0.3845003098695684
+      },
+      {
+       "w": 0.0004872201936457463,
+       "mu_pp": 0.44663655809245884,
+       "mu_pw": 0.5738953787231421,
+       "mur": 0.04761727765772122,
+       "e": 0.35330344030902844
+      },
+      {
+       "w": 0.00048387039068250535,
+       "mu_pp": 0.5836055813829857,
+       "mu_pw": 0.4954178859715984,
+       "mur": 0.023240723579893374,
+       "e": 0.4701260180719463
+      },
+      {
+       "w": 0.0002582081268332975,
+       "mu_pp": 0.43499681731086337,
+       "mu_pw": 0.2585915164406297,
+       "mur": 0.19372004600042472,
+       "e": 0.6597963362289905
+      },
+      {
+       "w": 0.00017918033045200718,
+       "mu_pp": 0.37668300599367444,
+       "mu_pw": 0.4026199783743327,
+       "mur": 0.1729131953802207,
+       "e": 0.4759133993609513
+      },
+      {
+       "w": 0.0005912576970326985,
+       "mu_pp": 0.557842610690221,
+       "mu_pw": 0.5290673185404036,
+       "mur": 0.025733127165629664,
+       "e": 0.4674489575223548
+      },
+      {
+       "w": 0.00026960778937697144,
+       "mu_pp": 0.422982276501945,
+       "mu_pw": 0.29614575765374185,
+       "mur": 0.1214888274570586,
+       "e": 0.4217886286581031
+      },
+      {
+       "w": 0.00030638301249114275,
+       "mu_pp": 0.5337659076540394,
+       "mu_pw": 0.5994320327531282,
+       "mur": 0.13373741809327264,
+       "e": 0.5992224907075661
+      },
+      {
+       "w": 0.0004042798238154352,
+       "mu_pp": 0.3184908018486381,
+       "mu_pw": 0.20372594878258368,
+       "mur": 0.1882700517607726,
+       "e": 0.3942931524762806
+      },
+      {
+       "w": 0.00034110426515873,
+       "mu_pp": 0.47770209331664915,
+       "mu_pw": 0.39820095283365364,
+       "mur": 0.12403796061247845,
+       "e": 0.34695944070592416
+      },
+      {
+       "w": 0.00044277741859408376,
+       "mu_pp": 0.38770886844101404,
+       "mu_pw": 0.5073491523392443,
+       "mur": 0.03131136352937453,
+       "e": 0.3332927101248052
+      },
+      {
+       "w": 0.0003900361599131842,
+       "mu_pp": 0.3969456076831297,
+       "mu_pw": 0.3007893591624339,
+       "mur": 0.06249127048550862,
+       "e": 0.3819401535644821
+      },
+      {
+       "w": 0.00045445758789985815,
+       "mu_pp": 0.5847406614284594,
+       "mu_pw": 0.3031940159330619,
+       "mur": 0.12333522343022006,
+       "e": 0.5875009750631229
+      },
+      {
+       "w": 0.0006638257632402798,
+       "mu_pp": 0.4328451447148396,
+       "mu_pw": 0.3721965986080529,
+       "mur": 0.0166548091304268,
+       "e": 0.5179141464937462
+      },
+      {
+       "w": 0.00043561311919361353,
+       "mu_pp": 0.41522324087514284,
+       "mu_pw": 0.5855550943074714,
+       "mur": 0.13367291770497533,
+       "e": 0.3055316652351714
+      },
+      {
+       "w": 0.0006833752771798074,
+       "mu_pp": 0.5932259631040313,
+       "mu_pw": 0.5090621661051185,
+       "mur": 0.025536615786317024,
+       "e": 0.4784114779806639
+      },
+      {
+       "w": 0.00019197854280462363,
+       "mu_pp": 0.43701494652751505,
+       "mu_pw": 0.45944711065561583,
+       "mur": 0.1649741395558065,
+       "e": 0.4095798736335553
+      },
+      {
+       "w": 0.000665266878733354,
+       "mu_pp": 0.5404797691979704,
+       "mu_pw": 0.21045042077922327,
+       "mur": 0.12707435897466568,
+       "e": 0.4084425344741175
+      },
+      {
+       "w": 0.0006504781821939528,
+       "mu_pp": 0.5678857934610122,
+       "mu_pw": 0.5314825158412422,
+       "mur": 0.039771617132082535,
+       "e": 0.5405042733602436
+      },
+      {
+       "w": 0.0002993841092726124,
+       "mu_pp": 0.5925731473808078,
+       "mu_pw": 0.3703550775150305,
+       "mur": 0.0725808863552336,
+       "e": 0.4040355129099926
+      },
+      {
+       "w": 0.0005703464643691832,
+       "mu_pp": 0.5255816480733733,
+       "mu_pw": 0.4039108429971041,
+       "mur": 0.04624075944423083,
+       "e": 0.5512476148385137
+      },
+      {
+       "w": 0.0003891545737818789,
+       "mu_pp": 0.47142253567015135,
+       "mu_pw": 0.4116311403186591,
+       "mur": 0.0634709349601797,
+       "e": 0.5753479633067919
+      },
+      {
+       "w": 0.00019668434554416455,
+       "mu_pp": 0.34219299410833937,
+       "mu_pw": 0.236611493954685,
+       "mur": 0.1533313103792242,
+       "e": 0.5348474007148589
+      },
+      {
+       "w": 0.00019532188961458605,
+       "mu_pp": 0.37048583805303603,
+       "mu_pw": 0.3476100977865282,
+       "mur": 0.19458835645798853,
+       "e": 0.40141987335147267
+      },
+      {
+       "w": 0.0002740103100077381,
+       "mu_pp": 0.5971441744663754,
+       "mu_pw": 0.2597314635692599,
+       "mur": 0.1476935027958883,
+       "e": 0.3542515748142525
+      },
+      {
+       "w": 0.0005498193935804818,
+       "mu_pp": 0.5169108653427046,
+       "mu_pw": 0.3080076853229079,
+       "mur": 0.1851220264969531,
+       "e": 0.6492149569479584
+      },
+      {
+       "w": 0.00025115744007992547,
+       "mu_pp": 0.4948351224507648,
+       "mu_pw": 0.2760221109922101,
+       "mur": 0.11994517205729795,
+       "e": 0.6772794640754339
+      },
+      {
+       "w": 0.00044365621758227014,
+       "mu_pp": 0.38163101567269697,
+       "mu_pw": 0.2348013556459254,
+       "mur": 0.05408696279565858,
+       "e": 0.39813268333574825
+      },
+      {
+       "w": 0.0005023608043236485,
+       "mu_pp": 0.38280448230356234,
+       "mu_pw": 0.2258144071785289,
+       "mur": 0.1071214516881813,
+       "e": 0.5608319528507768
+      },
+      {
+       "w": 0.000682962545714597,
+       "mu_pp": 0.3864887058468066,
+       "mu_pw": 0.4699873267995768,
+       "mur": 0.024515578737808148,
+       "e": 0.6663874242184534
+      },
+      {
+       "w": 0.0007749021075642845,
+       "mu_pp": 0.45183685801972495,
+       "mu_pw": 0.5702969769034649,
+       "mur": 0.038655087057829,
+       "e": 0.4416478760201282
+      },
+      {
+       "w": 0.0005407773705032212,
+       "mu_pp": 0.5264648341486996,
+       "mu_pw": 0.5342617151197072,
+       "mur": 0.016978714305079006,
+       "e": 0.3809373334838483
+      },
+      {
+       "w": 0.00041237716631952305,
+       "mu_pp": 0.48909634199229735,
+       "mu_pw": 0.5002291729214131,
+       "mur": 0.04496704314155423,
+       "e": 0.37974584171502235
+      },
+      {
+       "w": 0.0005436807092709529,
+       "mu_pp": 0.5986609343223936,
+       "mu_pw": 0.536146324464706,
+       "mur": 0.11397552557680113,
+       "e": 0.37565268576544253
+      },
+      {
+       "w": 0.0003183702418061785,
+       "mu_pp": 0.3747015836150239,
+       "mu_pw": 0.5406179014545671,
+       "mur": 0.19638834733092198,
+       "e": 0.36066518635973677
+      },
+      {
+       "w": 0.00039349842989551084,
+       "mu_pp": 0.46425313357007114,
+       "mu_pw": 0.34959045182421056,
+       "mur": 0.060153295562371874,
+       "e": 0.47626459590934594
+      },
+      {
+       "w": 0.00043851123352548046,
+       "mu_pp": 0.4599477071972359,
+       "mu_pw": 0.5699029802139504,
+       "mur": 0.023112518593419194,
+       "e": 0.40569348401921335
+      },
+      {
+       "w": 0.0002809669635151223,
+       "mu_pp": 0.38465449506444416,
+       "mu_pw": 0.26730886408489707,
+       "mur": 0.15050352731658698,
+       "e": 0.3239203924507189
+      },
+      {
+       "w": 0.00041789420464793974,
+       "mu_pp": 0.3421722415898455,
+       "mu_pw": 0.5182295666543622,
+       "mur": 0.17531477853335528,
+       "e": 0.4164946888308864
+      },
+      {
+       "w": 0.0004348595413911186,
+       "mu_pp": 0.42243932738602896,
+       "mu_pw": 0.4701341835478826,
+       "mur": 0.08371530202409094,
+       "e": 0.6669712287134035
+      },
+      {
+       "w": 0.00032574910212351663,
+       "mu_pp": 0.5392860698840649,
+       "mu_pw": 0.30383078856279877,
+       "mur": 0.1268324992167216,
+       "e": 0.44994719448719955
+      },
+      {
+       "w": 0.0007964369567982405,
+       "mu_pp": 0.5936069875784031,
+       "mu_pw": 0.5089740793588313,
+       "mur": 0.02592876144877462,
+       "e": 0.5836847596951936
+      },
+      {
+       "w": 0.0002539627484447651,
+       "mu_pp": 0.5143233124763119,
+       "mu_pw": 0.40616481369711666,
+       "mur": 0.1988228740671481,
+       "e": 0.48960542583510497
+      },
+      {
+       "w": 0.0003218312962430073,
+       "mu_pp": 0.5442238791388742,
+       "mu_pw": 0.36291195957982636,
+       "mur": 0.1473796116017589,
+       "e": 0.5684579645776413
+      },
+      {
+       "w": 0.0007073160028462286,
+       "mu_pp": 0.556384784120459,
+       "mu_pw": 0.21973583301333147,
+       "mur": 0.16545237591051898,
+       "e": 0.3220569046924154
+      },
+      {
+       "w": 0.0004635732048308272,
+       "mu_pp": 0.49992083954658784,
+       "mu_pw": 0.2849565618962202,
+       "mur": 0.06760781285367762,
+       "e": 0.5457664386607859
+      },
+      {
+       "w": 0.00048007085667979094,
+       "mu_pp": 0.33928059235944336,
+       "mu_pw": 0.4662084235373559,
+       "mur": 0.03724047114138752,
+       "e": 0.578573951698536
+      },
+      {
+       "w": 0.0003598353150455622,
+       "mu_pp": 0.20614491238288996,
+       "mu_pw": 0.3577403584236871,
+       "mur": 0.05573432056900041,
+       "e": 0.4847518149699623
+      },
+      {
+       "w": 0.00038504836659298685,
+       "mu_pp": 0.4914805304474965,
+       "mu_pw": 0.5169991097598714,
+       "mur": 0.07584872246893908,
+       "e": 0.3390034177797582
+      },
+      {
+       "w": 0.0006170250336659725,
+       "mu_pp": 0.596542151324373,
+       "mu_pw": 0.36518059084395826,
+       "mur": 0.03519384014587021,
+       "e": 0.47099439805312227
+      },
+      {
+       "w": 0.00024278801128558636,
+       "mu_pp": 0.49095892896105786,
+       "mu_pw": 0.29746629883665987,
+       "mur": 0.1395160184919533,
+       "e": 0.5793583897151187
+      },
+      {
+       "w": 0.000335056217818726,
+       "mu_pp": 0.4180786868586418,
+       "mu_pw": 0.5233723589081319,
+       "mur": 0.02449037850220873,
+       "e": 0.6103915667681699
+      },
+      {
+       "w": 0.0005408656289305069,
+       "mu_pp": 0.5933982922827554,
+       "mu_pw": 0.40490098043443923,
+       "mur": 0.18435723962124073,
+       "e": 0.39560934116749363
+      },
+      {
+       "w": 0.0007557198427467696,
+       "mu_pp": 0.5304298686572685,
+       "mu_pw": 0.5931942017013586,
+       "mur": 0.010941480933581849,
+       "e": 0.5143609297133989
+      },
+      {
+       "w": 0.00038088116795116666,
+       "mu_pp": 0.430843504668328,
+       "mu_pw": 0.5807811609369118,
+       "mur": 0.0779805056187115,
+       "e": 0.5392267146644192
+      },
+      {
+       "w": 0.0002777638705469215,
+       "mu_pp": 0.4596686490272224,
+       "mu_pw": 0.30395384848935697,
+       "mur": 0.149591815988967,
+       "e": 0.3214094830000246
+      },
+      {
+       "w": 0.0005975051121298868,
+       "mu_pp": 0.49744572512077423,
+       "mu_pw": 0.3330846985737108,
+       "mur": 0.02311453137265572,
+       "e": 0.32327115221589975
+      },
+      {
+       "w": 0.0003257473313510326,
+       "mu_pp": 0.43665734475599394,
+       "mu_pw": 0.52944196186653,
+       "mur": 0.0738180186434971,
+       "e": 0.6039583075667307
+      },
+      {
+       "w": 0.00030854212981372756,
+       "mu_pp": 0.4522474226576947,
+       "mu_pw": 0.24525001083364975,
+       "mur": 0.18770238393050234,
+       "e": 0.6539340910969081
+      },
+      {
+       "w": 0.0005366665483520584,
+       "mu_pp": 0.38254840097919207,
+       "mu_pw": 0.4146088275818335,
+       "mur": 0.062327887802850895,
+       "e": 0.5360252696475888
+      },
+      {
+       "w": 0.000324523164590077,
+       "mu_pp": 0.31806753465155146,
+       "mu_pw": 0.4534781179628212,
+       "mur": 0.09291519030566456,
+       "e": 0.36097357350563564
+      },
+      {
+       "w": 0.000442327582655507,
+       "mu_pp": 0.5772240717459647,
+       "mu_pw": 0.44636031976701374,
+       "mur": 0.15525577097219923,
+       "e": 0.48003664462484474
+      },
+      {
+       "w": 0.00033844844164664345,
+       "mu_pp": 0.4880557029899941,
+       "mu_pw": 0.2819275689339012,
+       "mur": 0.1009334553427229,
+       "e": 0.6685940299653326
+      },
+      {
+       "w": 0.00019318453694589356,
+       "mu_pp": 0.5199768773407196,
+       "mu_pw": 0.4109978458800738,
+       "mur": 0.11671614774081165,
+       "e": 0.6211320534923694
+      },
+      {
+       "w": 0.0004025863742090535,
+       "mu_pp": 0.350559290827953,
+       "mu_pw": 0.2945513763392873,
+       "mur": 0.03858654364115264,
+       "e": 0.3809314636861413
+      },
+      {
+       "w": 0.0004804528660264783,
+       "mu_pp": 0.582588138806054,
+       "mu_pw": 0.23661518316946786,
+       "mur": 0.036807942176749785,
+       "e": 0.5904854529002359
+      },
+      {
+       "w": 0.0003099984011923506,
+       "mu_pp": 0.49813738073088254,
+       "mu_pw": 0.2945906240934665,
+       "mur": 0.18764994015307196,
+       "e": 0.511894275202015
+      },
+      {
+       "w": 0.0004029858400208835,
+       "mu_pp": 0.493725301771602,
+       "mu_pw": 0.26745133274693195,
+       "mur": 0.17541467365795968,
+       "e": 0.3039589976220227
+      },
+      {
+       "w": 0.00039386213882394537,
+       "mu_pp": 0.4567009402533021,
+       "mu_pw": 0.4068064799812403,
+       "mur": 0.06850941661943663,
+       "e": 0.34712973695719107
+      },
+      {
+       "w": 0.0004372726367243355,
+       "mu_pp": 0.5938406496355398,
+       "mu_pw": 0.48244924857671867,
+       "mur": 0.1221382057930071,
+       "e": 0.6975828724196325
+      },
+      {
+       "w": 0.0006003830947241528,
+       "mu_pp": 0.20356145872014417,
+       "mu_pw": 0.24027892731779568,
+       "mur": 0.1819562728861171,
+       "e": 0.5676550444397326
+      },
+      {
+       "w": 0.0005455454188543731,
+       "mu_pp": 0.5349765042194753,
+       "mu_pw": 0.5224142316429491,
+       "mur": 0.02697004477437043,
+       "e": 0.41042492958231297
+      },
+      {
+       "w": 0.0005798475972778247,
+       "mu_pp": 0.4718643660790348,
+       "mu_pw": 0.42959210514106183,
+       "mur": 0.03588587178344366,
+       "e": 0.41763619396680146
+      },
+      {
+       "w": 0.0006170133028335595,
+       "mu_pp": 0.5241456983960532,
+       "mu_pw": 0.27380643711088315,
+       "mur": 0.038875621514393895,
+       "e": 0.33624395822005404
+      },
+      {
+       "w": 0.0005963438080459328,
+       "mu_pp": 0.5957228402497255,
+       "mu_pw": 0.41032861233178763,
+       "mur": 0.03560641520077663,
+       "e": 0.5723610697979343
+      },
+      {
+       "w": 0.0003090693265226205,
+       "mu_pp": 0.30652193011928575,
+       "mu_pw": 0.3308748432810912,
+       "mur": 0.049432898883897874,
+       "e": 0.3131071202961853
+      },
+      {
+       "w": 0.00047736514505610975,
+       "mu_pp": 0.5587875173391551,
+       "mu_pw": 0.4831028920616347,
+       "mur": 0.026165720752834246,
+       "e": 0.4514023650020846
+      },
+      {
+       "w": 0.00043988381643005417,
+       "mu_pp": 0.5302815927926554,
+       "mu_pw": 0.4075562348944648,
+       "mur": 0.09695377811593668,
+       "e": 0.3258983703878956
+      },
+      {
+       "w": 0.00010294646930082279,
+       "mu_pp": 0.3835889288436921,
+       "mu_pw": 0.5957897758298893,
+       "mur": 0.10986264701691185,
+       "e": 0.31800741248875813
+      },
+      {
+       "w": 0.0005236470580900785,
+       "mu_pp": 0.5416687920630521,
+       "mu_pw": 0.5876924883486305,
+       "mur": 0.09651326847246214,
+       "e": 0.495096571408983
+      },
+      {
+       "w": 0.00025526953175165993,
+       "mu_pp": 0.37373529594704036,
+       "mu_pw": 0.5146352721938918,
+       "mur": 0.09826344610696695,
+       "e": 0.4306822276630354
+      },
+      {
+       "w": 0.00028888181201960336,
+       "mu_pp": 0.4010534300266524,
+       "mu_pw": 0.34120955742735104,
+       "mur": 0.11062228698048583,
+       "e": 0.44477783306402896
+      },
+      {
+       "w": 0.0004220448959733827,
+       "mu_pp": 0.3969833675986659,
+       "mu_pw": 0.4733553958872869,
+       "mur": 0.15474216823286668,
+       "e": 0.6458753540476154
+      },
+      {
+       "w": 0.0005528839867098447,
+       "mu_pp": 0.30322063261795407,
+       "mu_pw": 0.4007571023573525,
+       "mur": 0.029696558953380383,
+       "e": 0.3100200149879619
+      },
+      {
+       "w": 0.00047145588117826986,
+       "mu_pp": 0.5536579151810844,
+       "mu_pw": 0.2547978004157083,
+       "mur": 0.06400353519139305,
+       "e": 0.6300643118510918
+      },
+      {
+       "w": 0.00023631844242784938,
+       "mu_pp": 0.4794500795313592,
+       "mu_pw": 0.2163063296146103,
+       "mur": 0.18406225613752444,
+       "e": 0.4226106289403115
+      },
+      {
+       "w": 0.00025750460012272455,
+       "mu_pp": 0.3956225341336451,
+       "mu_pw": 0.5548674726766948,
+       "mur": 0.16449603758006695,
+       "e": 0.4091334871925074
+      },
+      {
+       "w": 0.0001592366603573102,
+       "mu_pp": 0.45930333994618955,
+       "mu_pw": 0.316382239432595,
+       "mur": 0.1025348151270047,
+       "e": 0.42216595749722036
+      },
+      {
+       "w": 0.0004643430372126547,
+       "mu_pp": 0.5890505596800105,
+       "mu_pw": 0.5325549438742931,
+       "mur": 0.03600987223645745,
+       "e": 0.4883330801440494
+      },
+      {
+       "w": 0.0001942988093226157,
+       "mu_pp": 0.5920130012349847,
+       "mu_pw": 0.45034386002407,
+       "mur": 0.19473581773850407,
+       "e": 0.3873552530182929
+      },
+      {
+       "w": 0.0004244849069379405,
+       "mu_pp": 0.47290490783595196,
+       "mu_pw": 0.5058680744678246,
+       "mur": 0.020653199091258845,
+       "e": 0.3971615796695983
+      },
+      {
+       "w": 0.00035563092804136306,
+       "mu_pp": 0.3598135878340025,
+       "mu_pw": 0.33615366410891245,
+       "mur": 0.10672726726985463,
+       "e": 0.5033440750659689
+      },
+      {
+       "w": 0.0005282167287519198,
+       "mu_pp": 0.5083751254936161,
+       "mu_pw": 0.5601100847444119,
+       "mur": 0.04449218664223127,
+       "e": 0.37937525085572366
+      },
+      {
+       "w": 0.00037960136592916585,
+       "mu_pp": 0.46880667820431476,
+       "mu_pw": 0.5314170191538501,
+       "mur": 0.07959558737554683,
+       "e": 0.5180524821774062
+      },
+      {
+       "w": 0.0003986879228564513,
+       "mu_pp": 0.5109005310893235,
+       "mu_pw": 0.4750881535570012,
+       "mur": 0.17978884793589514,
+       "e": 0.48978795045227
+      },
+      {
+       "w": 0.00042505831733380785,
+       "mu_pp": 0.5469828497355659,
+       "mu_pw": 0.2492013907167795,
+       "mur": 0.12994254703126862,
+       "e": 0.4593603928185643
+      },
+      {
+       "w": 0.0005954471240722615,
+       "mu_pp": 0.3328655986365729,
+       "mu_pw": 0.4824628998061098,
+       "mur": 0.07751964533704025,
+       "e": 0.4992238041992913
+      },
+      {
+       "w": 0.00034268907756795615,
+       "mu_pp": 0.39571361506179603,
+       "mu_pw": 0.5945340911615374,
+       "mur": 0.14074125097883136,
+       "e": 0.6530947152858189
+      },
+      {
+       "w": 0.0002874711140506559,
+       "mu_pp": 0.4417124935155017,
+       "mu_pw": 0.21808088970883635,
+       "mur": 0.1305458205965183,
+       "e": 0.3755939751418851
+      },
+      {
+       "w": 0.0002940784001103435,
+       "mu_pp": 0.47979108696694384,
+       "mu_pw": 0.32998749757406654,
+       "mur": 0.10874326592758252,
+       "e": 0.33438646731251753
+      },
+      {
+       "w": 0.00040701385802665945,
+       "mu_pp": 0.49484866855734555,
+       "mu_pw": 0.3513763498017991,
+       "mur": 0.11172646693981288,
+       "e": 0.49879804749077167
+      },
+      {
+       "w": 0.00022875422912614773,
+       "mu_pp": 0.3798230535549433,
+       "mu_pw": 0.4104453549081233,
+       "mur": 0.19767694761757088,
+       "e": 0.43171865658639325
+      },
+      {
+       "w": 0.0003876053848207736,
+       "mu_pp": 0.3736454745469836,
+       "mu_pw": 0.31798801000304244,
+       "mur": 0.18591394738039546,
+       "e": 0.5960659204031495
+      },
+      {
+       "w": 0.00013541065328574677,
+       "mu_pp": 0.31452998070050375,
+       "mu_pw": 0.33275892138104785,
+       "mur": 0.05512531765189996,
+       "e": 0.423540486576782
+      },
+      {
+       "w": 0.0005391277075444177,
+       "mu_pp": 0.47461584708806737,
+       "mu_pw": 0.5681722597689812,
+       "mur": 0.08271796403499762,
+       "e": 0.35218914399310314
+      },
+      {
+       "w": 0.00020846047986103239,
+       "mu_pp": 0.5138278694143922,
+       "mu_pw": 0.22344232427169852,
+       "mur": 0.10571269330780109,
+       "e": 0.30062142198147096
+      },
+      {
+       "w": 0.0005053516296269589,
+       "mu_pp": 0.4440853582455102,
+       "mu_pw": 0.541659143443991,
+       "mur": 0.07547424417472365,
+       "e": 0.5630994884525036
+      },
+      {
+       "w": 0.0005887875308548282,
+       "mu_pp": 0.49307590829613646,
+       "mu_pw": 0.5393650879429301,
+       "mur": 0.10698708441396447,
+       "e": 0.5950930258289195
+      },
+      {
+       "w": 0.00038540718604363486,
+       "mu_pp": 0.5004275556253284,
+       "mu_pw": 0.5098100739468797,
+       "mur": 0.039086161155481414,
+       "e": 0.63966644650975
+      },
+      {
+       "w": 0.00030533019798745285,
+       "mu_pp": 0.48222667697634214,
+       "mu_pw": 0.3859535335957256,
+       "mur": 0.06889020837575661,
+       "e": 0.35243389536387737
+      },
+      {
+       "w": 0.00037915481338387185,
+       "mu_pp": 0.4384796812211017,
+       "mu_pw": 0.3307456692539289,
+       "mur": 0.14726774334363504,
+       "e": 0.42767811284372725
+      },
+      {
+       "w": 0.0005150369344911176,
+       "mu_pp": 0.5297943764329854,
+       "mu_pw": 0.4932148635889234,
+       "mur": 0.0396111285705617,
+       "e": 0.6495713272775843
+      },
+      {
+       "w": 0.00038223844013422396,
+       "mu_pp": 0.430232339392279,
+       "mu_pw": 0.43487772496835997,
+       "mur": 0.05476890418913314,
+       "e": 0.3385626165275473
+      },
+      {
+       "w": 0.00018300426954025406,
+       "mu_pp": 0.5192213615723893,
+       "mu_pw": 0.47116634849145367,
+       "mur": 0.11115163485241368,
+       "e": 0.36639238827079784
+      },
+      {
+       "w": 0.00019301613811045432,
+       "mu_pp": 0.5269792551687953,
+       "mu_pw": 0.4150644879026093,
+       "mur": 0.15906427339642473,
+       "e": 0.38419389970934914
+      },
+      {
+       "w": 0.0003392393437900159,
+       "mu_pp": 0.5395128275250419,
+       "mu_pw": 0.41926704622550515,
+       "mur": 0.11900803469912172,
+       "e": 0.4558232316775076
+      },
+      {
+       "w": 0.00045052605684361307,
+       "mu_pp": 0.39026850720308726,
+       "mu_pw": 0.5844752364183274,
+       "mur": 0.1139844497141093,
+       "e": 0.3893272655863257
+      },
+      {
+       "w": 0.0004810178593854898,
+       "mu_pp": 0.4405274138391785,
+       "mu_pw": 0.31168621028345617,
+       "mur": 0.05252913749718546,
+       "e": 0.3640753116652979
+      },
+      {
+       "w": 0.00024077544988807662,
+       "mu_pp": 0.3548578532637914,
+       "mu_pw": 0.3243574613944441,
+       "mur": 0.1333431605955477,
+       "e": 0.37642007050977727
+      },
+      {
+       "w": 0.0006197806482973264,
+       "mu_pp": 0.4253360348284331,
+       "mu_pw": 0.3815006036733448,
+       "mur": 0.02786091095167145,
+       "e": 0.44839042344966207
+      },
+      {
+       "w": 0.0003372993978789447,
+       "mu_pp": 0.30978765174402423,
+       "mu_pw": 0.4759766297840776,
+       "mur": 0.07589044364353177,
+       "e": 0.5745032469455154
+      },
+      {
+       "w": 0.0004222451550739444,
+       "mu_pp": 0.42490283717660715,
+       "mu_pw": 0.4343269069526614,
+       "mur": 0.14098012151597267,
+       "e": 0.5730863840723233
+      },
+      {
+       "w": 0.00018722607530677877,
+       "mu_pp": 0.42137630300509277,
+       "mu_pw": 0.3034974195933639,
+       "mur": 0.16452485971494984,
+       "e": 0.3538654816034634
+      },
+      {
+       "w": 0.0004255494875495741,
+       "mu_pp": 0.47725358922556493,
+       "mu_pw": 0.3243356277307604,
+       "mur": 0.03753159336384524,
+       "e": 0.3182203547455833
+      },
+      {
+       "w": 0.0005213785667639222,
+       "mu_pp": 0.5183356553013643,
+       "mu_pw": 0.3590306792147452,
+       "mur": 0.10096204470484904,
+       "e": 0.6097132405683232
+      },
+      {
+       "w": 0.0005426137761271806,
+       "mu_pp": 0.4285716158762676,
+       "mu_pw": 0.2955616663157635,
+       "mur": 0.025962560126351335,
+       "e": 0.43698622173312734
+      },
+      {
+       "w": 0.0007197209258789743,
+       "mu_pp": 0.5858416353225481,
+       "mu_pw": 0.5687788910390182,
+       "mur": 0.02143810875328619,
+       "e": 0.4352760982014868
+      },
+      {
+       "w": 0.00020472388009088992,
+       "mu_pp": 0.5241475488452146,
+       "mu_pw": 0.5625707517499324,
+       "mur": 0.17127049530467628,
+       "e": 0.39177504165754695
+      },
+      {
+       "w": 0.0002984870502548029,
+       "mu_pp": 0.5807434607425321,
+       "mu_pw": 0.5318229888516598,
+       "mur": 0.156033460364887,
+       "e": 0.38838246528715803
+      },
+      {
+       "w": 0.00023797301175216082,
+       "mu_pp": 0.32249916137666,
+       "mu_pw": 0.2817817723973732,
+       "mur": 0.08400232630898442,
+       "e": 0.45965915441399796
+      },
+      {
+       "w": 0.0004978203331409528,
+       "mu_pp": 0.35409353702681223,
+       "mu_pw": 0.4536377648708002,
+       "mur": 0.020237536451916203,
+       "e": 0.5533690887246951
+      },
+      {
+       "w": 0.00021289747434796467,
+       "mu_pp": 0.29410869635205417,
+       "mu_pw": 0.5012954251931867,
+       "mur": 0.1304517601303327,
+       "e": 0.4189304362527312
+      },
+      {
+       "w": 0.000431253095477556,
+       "mu_pp": 0.4477710869796081,
+       "mu_pw": 0.394130571265506,
+       "mur": 0.11383499182487357,
+       "e": 0.3498858665213551
+      },
+      {
+       "w": 0.00010475970116825186,
+       "mu_pp": 0.5144870423655342,
+       "mu_pw": 0.5398323138341201,
+       "mur": 0.184642447864033,
+       "e": 0.3243299876322547
+      },
+      {
+       "w": 0.00037215190277372316,
+       "mu_pp": 0.3079636987943285,
+       "mu_pw": 0.2519338614665947,
+       "mur": 0.043474279974636175,
+       "e": 0.6555013017231595
+      },
+      {
+       "w": 0.00042954229820875374,
+       "mu_pp": 0.3639884470053518,
+       "mu_pw": 0.36394595920977857,
+       "mur": 0.1950179471731683,
+       "e": 0.6256738406639779
+      },
+      {
+       "w": 0.000576008483099431,
+       "mu_pp": 0.5539648345316084,
+       "mu_pw": 0.3080156437277386,
+       "mur": 0.058500515340606574,
+       "e": 0.6668436692874493
+      },
+      {
+       "w": 0.000440132113194331,
+       "mu_pp": 0.5155450745688381,
+       "mu_pw": 0.4388130671715086,
+       "mur": 0.11483694845832501,
+       "e": 0.4775692235196126
+      },
+      {
+       "w": 0.00043871329989246695,
+       "mu_pp": 0.47903108320322807,
+       "mu_pw": 0.2569332674693632,
+       "mur": 0.14785853352536646,
+       "e": 0.5754708259751548
+      },
+      {
+       "w": 0.0003179590554803488,
+       "mu_pp": 0.3509061382845995,
+       "mu_pw": 0.42069576615210913,
+       "mur": 0.08551552082574737,
+       "e": 0.40944691076512374
+      },
+      {
+       "w": 0.00020260771425579266,
+       "mu_pp": 0.3335907757836783,
+       "mu_pw": 0.46579454010500654,
+       "mur": 0.08368695645214869,
+       "e": 0.5227464925945937
+      },
+      {
+       "w": 0.000476564786681251,
+       "mu_pp": 0.5769110595889643,
+       "mu_pw": 0.34436434485672124,
+       "mur": 0.08570519777695795,
+       "e": 0.3260916978771854
+      },
+      {
+       "w": 0.00015492468860282734,
+       "mu_pp": 0.29144854577952917,
+       "mu_pw": 0.5234156806174153,
+       "mur": 0.08541985711817893,
+       "e": 0.32733287760519214
+      },
+      {
+       "w": 0.0005794952693034618,
+       "mu_pp": 0.5993250922315608,
+       "mu_pw": 0.2614177171703297,
+       "mur": 0.04815001712715033,
+       "e": 0.64452977522607
+      },
+      {
+       "w": 0.0005230852905234017,
+       "mu_pp": 0.5080234161489147,
+       "mu_pw": 0.4180287348503172,
+       "mur": 0.0753941958972358,
+       "e": 0.3033886597851579
+      },
+      {
+       "w": 0.00042418691029226584,
+       "mu_pp": 0.370796631855956,
+       "mu_pw": 0.46806085554259536,
+       "mur": 0.19824103788953057,
+       "e": 0.43284757711213623
+      },
+      {
+       "w": 0.00031856823341133017,
+       "mu_pp": 0.2576775606825287,
+       "mu_pw": 0.4024959587861193,
+       "mur": 0.12936537956311456,
+       "e": 0.45162693816444377
+      },
+      {
+       "w": 0.00021427793726912602,
+       "mu_pp": 0.30634281586705286,
+       "mu_pw": 0.34526164971425,
+       "mur": 0.05955865416123471,
+       "e": 0.4378827859058441
+      },
+      {
+       "w": 0.0004158083277876526,
+       "mu_pp": 0.2612395381971098,
+       "mu_pw": 0.5645841177975565,
+       "mur": 0.16167317541186538,
+       "e": 0.4721875475229842
+      },
+      {
+       "w": 0.000538313623482345,
+       "mu_pp": 0.535736502447408,
+       "mu_pw": 0.22763816580233667,
+       "mur": 0.053067705731250685,
+       "e": 0.3696782583483658
+      },
+      {
+       "w": 0.0003698742696037243,
+       "mu_pp": 0.3414762992924524,
+       "mu_pw": 0.2443818589859976,
+       "mur": 0.13286797001948847,
+       "e": 0.6785090454134796
+      },
+      {
+       "w": 0.00051757081822575,
+       "mu_pp": 0.506921422434274,
+       "mu_pw": 0.5067404568332727,
+       "mur": 0.023640070976613598,
+       "e": 0.4078546313143656
+      },
+      {
+       "w": 0.00038531111362871223,
+       "mu_pp": 0.5009044083202038,
+       "mu_pw": 0.3513525658070128,
+       "mur": 0.08109579824365308,
+       "e": 0.38919113623782775
+      },
+      {
+       "w": 0.00015345256171464484,
+       "mu_pp": 0.5746204992160521,
+       "mu_pw": 0.4087353836290998,
+       "mur": 0.178284094656296,
+       "e": 0.3249388522203214
+      },
+      {
+       "w": 0.0006430757377618734,
+       "mu_pp": 0.5685330231621637,
+       "mu_pw": 0.46991790108693554,
+       "mur": 0.015498786796402183,
+       "e": 0.5046589804157644
+      },
+      {
+       "w": 0.0003296166207227534,
+       "mu_pp": 0.45992351187987546,
+       "mu_pw": 0.4913320310991588,
+       "mur": 0.09771739993392421,
+       "e": 0.6032103014853655
+      },
+      {
+       "w": 0.0005239293534336428,
+       "mu_pp": 0.455698815505061,
+       "mu_pw": 0.20966502213826,
+       "mur": 0.018802588355399687,
+       "e": 0.3196428656127106
+      },
+      {
+       "w": 0.0005243650090618556,
+       "mu_pp": 0.5773603797015874,
+       "mu_pw": 0.5147628169034365,
+       "mur": 0.053033377476514695,
+       "e": 0.6935800430413892
+      },
+      {
+       "w": 0.00041603564184689506,
+       "mu_pp": 0.38008829996323523,
+       "mu_pw": 0.37868897411170055,
+       "mur": 0.07842856941153044,
+       "e": 0.5506216978027867
+      },
+      {
+       "w": 0.0004249612094093993,
+       "mu_pp": 0.5595979331844425,
+       "mu_pw": 0.25491585343536316,
+       "mur": 0.1942881264998899,
+       "e": 0.4538163274383163
+      },
+      {
+       "w": 0.00037956650561353923,
+       "mu_pp": 0.4497319721154196,
+       "mu_pw": 0.3317151055432381,
+       "mur": 0.11036235299636586,
+       "e": 0.43576052114492
+      },
+      {
+       "w": 0.000327571347570363,
+       "mu_pp": 0.5434428392604569,
+       "mu_pw": 0.5825120525924521,
+       "mur": 0.16234800420426906,
+       "e": 0.4343568957561027
+      },
+      {
+       "w": 0.00035658155639607306,
+       "mu_pp": 0.598817427560521,
+       "mu_pw": 0.3831671941924184,
+       "mur": 0.1452440475803896,
+       "e": 0.6394944994721563
+      },
+      {
+       "w": 0.0003907788257246445,
+       "mu_pp": 0.5613575692885091,
+       "mu_pw": 0.5059614312752695,
+       "mur": 0.11829118248495063,
+       "e": 0.30241233176765014
+      },
+      {
+       "w": 0.0004565597044936842,
+       "mu_pp": 0.41458660769250666,
+       "mu_pw": 0.5107135748492615,
+       "mur": 0.0663663191873005,
+       "e": 0.3278963275618405
+      },
+      {
+       "w": 0.00029698094949285,
+       "mu_pp": 0.44200351934487514,
+       "mu_pw": 0.22325311303509038,
+       "mur": 0.0868871750134785,
+       "e": 0.5353126363502998
+      },
+      {
+       "w": 0.0005482881136437552,
+       "mu_pp": 0.5231467603896974,
+       "mu_pw": 0.44028767565130456,
+       "mur": 0.06761477504980894,
+       "e": 0.5250973058716635
+      },
+      {
+       "w": 0.00022414094828223028,
+       "mu_pp": 0.5452150071871715,
+       "mu_pw": 0.49474661303804934,
+       "mur": 0.16718173236760367,
+       "e": 0.5512047496194751
+      },
+      {
+       "w": 0.0006592356322357566,
+       "mu_pp": 0.506315349303426,
+       "mu_pw": 0.2541775064765442,
+       "mur": 0.04670387609304211,
+       "e": 0.3998043769198303
+      },
+      {
+       "w": 0.00039520641947046417,
+       "mu_pp": 0.23601003980475205,
+       "mu_pw": 0.271837621396132,
+       "mur": 0.16243817747897507,
+       "e": 0.420359523095666
+      },
+      {
+       "w": 0.0003419619330404504,
+       "mu_pp": 0.5250659422345377,
+       "mu_pw": 0.4500134351724353,
+       "mur": 0.1666333832681733,
+       "e": 0.36739587411921726
+      },
+      {
+       "w": 0.00038455126533904074,
+       "mu_pp": 0.48220998030677686,
+       "mu_pw": 0.5153445148103257,
+       "mur": 0.170081106567064,
+       "e": 0.6189158424693812
+      },
+      {
+       "w": 0.00031209133211086633,
+       "mu_pp": 0.3757183556217569,
+       "mu_pw": 0.5145235993991949,
+       "mur": 0.03256843251759205,
+       "e": 0.48436443260461626
+      },
+      {
+       "w": 0.0006778102741085974,
+       "mu_pp": 0.4343756726494993,
+       "mu_pw": 0.47802129917007863,
+       "mur": 0.045639377232028745,
+       "e": 0.3784767611581557
+      },
+      {
+       "w": 0.0003112893143642789,
+       "mu_pp": 0.5731841614100126,
+       "mu_pw": 0.28774382723356673,
+       "mur": 0.16236248831869332,
+       "e": 0.5582505300337255
+      },
+      {
+       "w": 0.00047276895117294145,
+       "mu_pp": 0.5002813994679022,
+       "mu_pw": 0.33935455515856167,
+       "mur": 0.10971061705848105,
+       "e": 0.5548555538757673
+      },
+      {
+       "w": 0.00041795880604108664,
+       "mu_pp": 0.43474628916720415,
+       "mu_pw": 0.514881208975127,
+       "mur": 0.09313936129364421,
+       "e": 0.6974740605717105
+      },
+      {
+       "w": 0.00032929548035816087,
+       "mu_pp": 0.3386919692691595,
+       "mu_pw": 0.2193584628920618,
+       "mur": 0.12757014191215899,
+       "e": 0.33146902410371165
+      },
+      {
+       "w": 0.00047484353820995,
+       "mu_pp": 0.4269588822614535,
+       "mu_pw": 0.21928946784455006,
+       "mur": 0.15848058501516898,
+       "e": 0.42973869181859586
+      },
+      {
+       "w": 0.00035690454460193626,
+       "mu_pp": 0.5565827492858731,
+       "mu_pw": 0.22439809833776908,
+       "mur": 0.1747511961374225,
+       "e": 0.30195009802794776
+      },
+      {
+       "w": 0.0004679528764924493,
+       "mu_pp": 0.41939589738824323,
+       "mu_pw": 0.5057383345821109,
+       "mur": 0.14244176539241232,
+       "e": 0.5783536029777523
+      },
+      {
+       "w": 0.0004648284300045244,
+       "mu_pp": 0.486459524428112,
+       "mu_pw": 0.5518630454390233,
+       "mur": 0.10743930957918557,
+       "e": 0.6626282315581316
+      },
+      {
+       "w": 0.0007732971522174582,
+       "mu_pp": 0.5156910438979572,
+       "mu_pw": 0.390821724218391,
+       "mur": 0.06421290638281435,
+       "e": 0.5050076734084525
+      },
+      {
+       "w": 0.00031221195618545537,
+       "mu_pp": 0.4863988215724091,
+       "mu_pw": 0.21531871963180477,
+       "mur": 0.0903510014986922,
+       "e": 0.5381244754608547
+      },
+      {
+       "w": 0.00043655952750853354,
+       "mu_pp": 0.47813308015395384,
+       "mu_pw": 0.39094908252135896,
+       "mur": 0.06896222346307863,
+       "e": 0.3228303202846539
+      },
+      {
+       "w": 0.0002836959084302856,
+       "mu_pp": 0.5455394864299782,
+       "mu_pw": 0.21384004889473682,
+       "mur": 0.13560593139860203,
+       "e": 0.41815582462675066
+      },
+      {
+       "w": 0.0002844714549367573,
+       "mu_pp": 0.4421974137472705,
+       "mu_pw": 0.3751991834547729,
+       "mur": 0.11223544599916586,
+       "e": 0.5977548194772819
+      },
+      {
+       "w": 0.0001181486579936514,
+       "mu_pp": 0.4570859810321415,
+       "mu_pw": 0.21509127374489231,
+       "mur": 0.1921035439350397,
+       "e": 0.3151656546317076
+      },
+      {
+       "w": 0.0006296363103682473,
+       "mu_pp": 0.5438935308601034,
+       "mu_pw": 0.31677708222998313,
+       "mur": 0.017084743692816873,
+       "e": 0.5106441872702692
+      },
+      {
+       "w": 0.0003715118924516129,
+       "mu_pp": 0.5224206577537724,
+       "mu_pw": 0.38919520781414085,
+       "mur": 0.1385014368687318,
+       "e": 0.33491356750566215
+      },
+      {
+       "w": 0.00035736916544956877,
+       "mu_pp": 0.48470509526520944,
+       "mu_pw": 0.4612800757725637,
+       "mur": 0.10967624736713029,
+       "e": 0.4079491208736941
+      },
+      {
+       "w": 0.0003935163257247304,
+       "mu_pp": 0.5083454760193326,
+       "mu_pw": 0.5379620950382605,
+       "mur": 0.196510623788408,
+       "e": 0.5557797836581051
+      },
+      {
+       "w": 0.00017197249298845635,
+       "mu_pp": 0.5659578550069155,
+       "mu_pw": 0.4668842959071664,
+       "mur": 0.1811931267359269,
+       "e": 0.32125853563567563
+      },
+      {
+       "w": 0.0004877296210546857,
+       "mu_pp": 0.4745216331212728,
+       "mu_pw": 0.4785622624262802,
+       "mur": 0.11993363383149835,
+       "e": 0.5681329365381693
+      },
+      {
+       "w": 0.00024073318627902473,
+       "mu_pp": 0.3811796404000879,
+       "mu_pw": 0.5093675753144148,
+       "mur": 0.1366390197542682,
+       "e": 0.3441124526144234
+      },
+      {
+       "w": 0.000551760508459605,
+       "mu_pp": 0.46974591100387664,
+       "mu_pw": 0.4408625492555631,
+       "mur": 0.08766930054841715,
+       "e": 0.5765794474649426
+      },
+      {
+       "w": 0.000553105816520448,
+       "mu_pp": 0.53104742880097,
+       "mu_pw": 0.3694775476156138,
+       "mur": 0.025065983358649634,
+       "e": 0.6450751743728124
+      },
+      {
+       "w": 0.0004531036696691003,
+       "mu_pp": 0.40479153223031494,
+       "mu_pw": 0.4410702790689215,
+       "mur": 0.08370899523807575,
+       "e": 0.4745779460766762
+      },
+      {
+       "w": 0.00021564340969084717,
+       "mu_pp": 0.5524160482409928,
+       "mu_pw": 0.21988093306130824,
+       "mur": 0.08493001220503187,
+       "e": 0.30741248515219394
+      },
+      {
+       "w": 0.0005128169697229567,
+       "mu_pp": 0.28700795406643465,
+       "mu_pw": 0.29828387473072354,
+       "mur": 0.01699846369128052,
+       "e": 0.4463103410743662
+      },
+      {
+       "w": 0.00029682980065272053,
+       "mu_pp": 0.4397340578511859,
+       "mu_pw": 0.2579721221528088,
+       "mur": 0.14292587194993586,
+       "e": 0.3295756345963105
+      },
+      {
+       "w": 0.0005765636532926371,
+       "mu_pp": 0.47376896913110544,
+       "mu_pw": 0.31080975423077384,
+       "mur": 0.012752374659538868,
+       "e": 0.5790287212989924
+      },
+      {
+       "w": 0.00023061085850621112,
+       "mu_pp": 0.531100770164527,
+       "mu_pw": 0.3074549036520645,
+       "mur": 0.19019336367318823,
+       "e": 0.5550244357121068
+      },
+      {
+       "w": 0.00035439525929827916,
+       "mu_pp": 0.3489880605879757,
+       "mu_pw": 0.24790004124477616,
+       "mur": 0.12189851779178529,
+       "e": 0.35039541057454243
+      },
+      {
+       "w": 0.0004163592845811901,
+       "mu_pp": 0.58965514460337,
+       "mu_pw": 0.4897661485356868,
+       "mur": 0.06817963735217494,
+       "e": 0.4426211324379435
+      },
+      {
+       "w": 0.0004424858544099844,
+       "mu_pp": 0.4372182850887443,
+       "mu_pw": 0.4847488856544916,
+       "mur": 0.02110307069261834,
+       "e": 0.49679709346952255
+      },
+      {
+       "w": 0.00035868780901135986,
+       "mu_pp": 0.4000051142322526,
+       "mu_pw": 0.5206704121356971,
+       "mur": 0.19205877041207703,
+       "e": 0.43136133885453143
+      },
+      {
+       "w": 0.0005475440856477703,
+       "mu_pp": 0.37318287455812504,
+       "mu_pw": 0.2924993045546218,
+       "mur": 0.1399958806753833,
+       "e": 0.47215086555664887
+      },
+      {
+       "w": 0.0003662950385953062,
+       "mu_pp": 0.3595334037887239,
+       "mu_pw": 0.4381378072495211,
+       "mur": 0.15609957618188852,
+       "e": 0.4244355878527194
+      },
+      {
+       "w": 0.0003215469127709505,
+       "mu_pp": 0.5639081601443539,
+       "mu_pw": 0.5353456073502046,
+       "mur": 0.12042711586285736,
+       "e": 0.34340244336730197
+      },
+      {
+       "w": 0.0007830036116212961,
+       "mu_pp": 0.42674532193412273,
+       "mu_pw": 0.49979608498133865,
+       "mur": 0.017202189967046044,
+       "e": 0.4425640077702513
+      },
+      {
+       "w": 0.00042478871139718676,
+       "mu_pp": 0.37244890687061216,
+       "mu_pw": 0.36704344858118887,
+       "mur": 0.17045380399030807,
+       "e": 0.3975805834961474
+      },
+      {
+       "w": 0.00046448964955495844,
+       "mu_pp": 0.5637415834396806,
+       "mu_pw": 0.32788106705570536,
+       "mur": 0.1485054562727054,
+       "e": 0.451762971739908
+      },
+      {
+       "w": 0.0004219095309128053,
+       "mu_pp": 0.5823926674813906,
+       "mu_pw": 0.4520513475216862,
+       "mur": 0.029179555376052112,
+       "e": 0.36815202169279937
+      }
+     ],
+     "samples_note": "joint posterior samples; w_pw = w_pp, mur_pw = mur_pp, e_pw = e_pp in this design"
+    }
+   },
+   "params_E_sim_Pa": 1000000.0,
+   "calibration_status": "calibrated at E_sim = 1 MPa"
+  },
+  "by02uy": {
+   "psd_file": "psd/by02uy.json",
+   "alloy": "not recorded",
+   "lot": "by02uy",
+   "vol_D50_um": 127.0,
+   "count_frac_below_20um": 0.0992,
+   "d_min_um": 10.4,
+   "d_max_um": 227.0,
+   "psd_label": "measured (SEM, 1-2 fields)",
+   "shape_sem": {
+    "circularity": {
+     "median": 0.951,
+     "p10": 0.735,
+     "n": 454
+    },
+    "aspect_ratio": {
+     "median": 0.858,
+     "p10": 0.578,
+     "n": 454
+    },
+    "solidity": {
+     "median": 0.966,
+     "p10": 0.832,
+     "n": 454
+    }
+   },
+   "shape_label": "measured (SEM)",
+   "rho_kg_m3": {
+    "point": 2670.0,
+    "lo": 2650.0,
+    "hi": 2700.0,
+    "dist": "uniform",
+    "label": "literature",
+    "basis": "Al alloys 2660-2700 kg/m^3"
+   },
+   "group": "lab-atomized Al, near-spherical",
+   "params": {
+    "w_pp_J_m2": {
+     "point": 0.001,
+     "lo": 0.0001,
+     "hi": 0.01,
+     "dist": "loguniform",
+     "label": "estimate",
+     "basis": "no flow, density or repose measurement exists for our lots; powder-doser measured our lot 9fxeqt (Al 4047, as atomized) at 0.011 g/s against 0.236 g/s for AlSi10Mg at the same setting, with chunks clogging the tube and nothing fed at 10-15 deg tilt, so the prior is centered 5x above AlSi10Mg's and spans two decades"
+    },
+    "w_pw_J_m2": {
+     "point": 0.001,
+     "lo": 0.0001,
+     "hi": 0.01,
+     "dist": "loguniform",
+     "label": "estimate",
+     "basis": "same as particle-particle unless calibrated (6061 plate, native oxide)"
+    },
+    "mu_pp": {
+     "point": 0.5,
+     "lo": 0.3,
+     "hi": 0.7,
+     "dist": "uniform",
+     "label": "estimate",
+     "basis": "fresh lab powder, oxide state unknown"
+    },
+    "mu_pw": {
+     "point": 0.4,
+     "lo": 0.2,
+     "hi": 0.6,
+     "dist": "uniform",
+     "label": "literature",
+     "basis": "Al powder on 6061/steel"
+    },
+    "mur_pp": {
+     "point": 0.05,
+     "lo": 0.01,
+     "hi": 0.2,
+     "dist": "loguniform",
+     "label": "estimate",
+     "basis": "near-spherical in SEM (aspect ratio median 0.86-0.94)"
+    },
+    "mur_pw": {
+     "point": 0.05,
+     "lo": 0.01,
+     "hi": 0.2,
+     "dist": "loguniform",
+     "label": "estimate",
+     "basis": "same as particle-particle"
+    },
+    "e_pp": {
+     "point": 0.5,
+     "lo": 0.3,
+     "hi": 0.7,
+     "dist": "uniform",
+     "label": "literature",
+     "basis": "metal powders at < 0.1 m/s impact; weakly influential in slow flows"
+    },
+    "e_pw": {
+     "point": 0.5,
+     "lo": 0.3,
+     "hi": 0.7,
+     "dist": "uniform",
+     "label": "literature",
+     "basis": "as e_pp"
+    },
+    "E_real_Pa": {
+     "point": 70000000000.0,
+     "lo": 68000000000.0,
+     "hi": 75000000000.0,
+     "dist": "uniform",
+     "label": "literature",
+     "basis": "Al 6063 68.9 GPa, AlSi10Mg 70-75 GPa"
+    },
+    "nu": {
+     "point": 0.33,
+     "lo": 0.32,
+     "hi": 0.34,
+     "dist": "uniform",
+     "label": "literature",
+     "basis": "Al alloys"
+    }
+   },
+   "bond_number_at_point_w": {
+    "d_um": 127.0,
+    "Bo_pulloff_over_weight": 5.34,
+    "label": "model (JKR pull-off 1.5*pi*w*R*, R* = d/4, over the weight of one particle)"
+   },
+   "calibration_status": "not calibrated in v1: prior from v0 (no measured target yet)"
+  },
+  "by02uy_m63": {
+   "psd_file": "psd/by02uy_m63.json",
+   "alloy": "not recorded",
+   "lot": "by02uy",
+   "vol_D50_um": 55.7,
+   "count_frac_below_20um": 0.353,
+   "d_min_um": 10.3,
+   "d_max_um": 61.5,
+   "psd_label": "measured (SEM, 1-2 fields)",
+   "shape_sem": {
+    "circularity": {
+     "median": 0.951,
+     "p10": 0.735,
+     "n": 454
+    },
+    "aspect_ratio": {
+     "median": 0.858,
+     "p10": 0.578,
+     "n": 454
+    },
+    "solidity": {
+     "median": 0.966,
+     "p10": 0.832,
+     "n": 454
+    }
+   },
+   "shape_label": "measured (SEM)",
+   "rho_kg_m3": {
+    "point": 2670.0,
+    "lo": 2650.0,
+    "hi": 2700.0,
+    "dist": "uniform",
+    "label": "literature",
+    "basis": "Al alloys 2660-2700 kg/m^3"
+   },
+   "group": "lab-atomized Al, near-spherical",
+   "params": {
+    "w_pp_J_m2": {
+     "point": 0.001,
+     "lo": 0.0001,
+     "hi": 0.01,
+     "dist": "loguniform",
+     "label": "estimate",
+     "basis": "no flow, density or repose measurement exists for our lots; powder-doser measured our lot 9fxeqt (Al 4047, as atomized) at 0.011 g/s against 0.236 g/s for AlSi10Mg at the same setting, with chunks clogging the tube and nothing fed at 10-15 deg tilt, so the prior is centered 5x above AlSi10Mg's and spans two decades"
+    },
+    "w_pw_J_m2": {
+     "point": 0.001,
+     "lo": 0.0001,
+     "hi": 0.01,
+     "dist": "loguniform",
+     "label": "estimate",
+     "basis": "same as particle-particle unless calibrated (6061 plate, native oxide)"
+    },
+    "mu_pp": {
+     "point": 0.5,
+     "lo": 0.3,
+     "hi": 0.7,
+     "dist": "uniform",
+     "label": "estimate",
+     "basis": "fresh lab powder, oxide state unknown"
+    },
+    "mu_pw": {
+     "point": 0.4,
+     "lo": 0.2,
+     "hi": 0.6,
+     "dist": "uniform",
+     "label": "literature",
+     "basis": "Al powder on 6061/steel"
+    },
+    "mur_pp": {
+     "point": 0.05,
+     "lo": 0.01,
+     "hi": 0.2,
+     "dist": "loguniform",
+     "label": "estimate",
+     "basis": "near-spherical in SEM (aspect ratio median 0.86-0.94)"
+    },
+    "mur_pw": {
+     "point": 0.05,
+     "lo": 0.01,
+     "hi": 0.2,
+     "dist": "loguniform",
+     "label": "estimate",
+     "basis": "same as particle-particle"
+    },
+    "e_pp": {
+     "point": 0.5,
+     "lo": 0.3,
+     "hi": 0.7,
+     "dist": "uniform",
+     "label": "literature",
+     "basis": "metal powders at < 0.1 m/s impact; weakly influential in slow flows"
+    },
+    "e_pw": {
+     "point": 0.5,
+     "lo": 0.3,
+     "hi": 0.7,
+     "dist": "uniform",
+     "label": "literature",
+     "basis": "as e_pp"
+    },
+    "E_real_Pa": {
+     "point": 70000000000.0,
+     "lo": 68000000000.0,
+     "hi": 75000000000.0,
+     "dist": "uniform",
+     "label": "literature",
+     "basis": "Al 6063 68.9 GPa, AlSi10Mg 70-75 GPa"
+    },
+    "nu": {
+     "point": 0.33,
+     "lo": 0.32,
+     "hi": 0.34,
+     "dist": "uniform",
+     "label": "literature",
+     "basis": "Al alloys"
+    }
+   },
+   "bond_number_at_point_w": {
+    "d_um": 55.7,
+    "Bo_pulloff_over_weight": 27.6,
+    "label": "model (JKR pull-off 1.5*pi*w*R*, R* = d/4, over the weight of one particle)"
+   },
+   "calibration_status": "not calibrated in v1: prior from v0 (no measured target yet)"
+  },
+  "c3k0n5": {
+   "psd_file": "psd/c3k0n5.json",
+   "alloy": "4047",
+   "lot": "c3k0n5",
+   "vol_D50_um": 106.0,
+   "count_frac_below_20um": 0.0116,
+   "d_min_um": 10.1,
+   "d_max_um": 281.0,
+   "psd_label": "measured (SEM, 1-2 fields)",
+   "shape_sem": {
+    "circularity": {
+     "median": 0.992,
+     "p10": 0.927,
+     "n": 716
+    },
+    "aspect_ratio": {
+     "median": 0.944,
+     "p10": 0.743,
+     "n": 716
+    },
+    "solidity": {
+     "median": 0.983,
+     "p10": 0.95,
+     "n": 716
+    }
+   },
+   "shape_label": "measured (SEM)",
+   "rho_kg_m3": {
+    "point": 2670.0,
+    "lo": 2650.0,
+    "hi": 2700.0,
+    "dist": "uniform",
+    "label": "literature",
+    "basis": "Al alloys 2660-2700 kg/m^3"
+   },
+   "group": "lab-atomized Al, near-spherical",
+   "params": {
+    "w_pp_J_m2": {
+     "point": 0.001,
+     "lo": 0.0001,
+     "hi": 0.01,
+     "dist": "loguniform",
+     "label": "estimate",
+     "basis": "no flow, density or repose measurement exists for our lots; powder-doser measured our lot 9fxeqt (Al 4047, as atomized) at 0.011 g/s against 0.236 g/s for AlSi10Mg at the same setting, with chunks clogging the tube and nothing fed at 10-15 deg tilt, so the prior is centered 5x above AlSi10Mg's and spans two decades"
+    },
+    "w_pw_J_m2": {
+     "point": 0.001,
+     "lo": 0.0001,
+     "hi": 0.01,
+     "dist": "loguniform",
+     "label": "estimate",
+     "basis": "same as particle-particle unless calibrated (6061 plate, native oxide)"
+    },
+    "mu_pp": {
+     "point": 0.5,
+     "lo": 0.3,
+     "hi": 0.7,
+     "dist": "uniform",
+     "label": "estimate",
+     "basis": "fresh lab powder, oxide state unknown"
+    },
+    "mu_pw": {
+     "point": 0.4,
+     "lo": 0.2,
+     "hi": 0.6,
+     "dist": "uniform",
+     "label": "literature",
+     "basis": "Al powder on 6061/steel"
+    },
+    "mur_pp": {
+     "point": 0.05,
+     "lo": 0.01,
+     "hi": 0.2,
+     "dist": "loguniform",
+     "label": "estimate",
+     "basis": "near-spherical in SEM (aspect ratio median 0.86-0.94)"
+    },
+    "mur_pw": {
+     "point": 0.05,
+     "lo": 0.01,
+     "hi": 0.2,
+     "dist": "loguniform",
+     "label": "estimate",
+     "basis": "same as particle-particle"
+    },
+    "e_pp": {
+     "point": 0.5,
+     "lo": 0.3,
+     "hi": 0.7,
+     "dist": "uniform",
+     "label": "literature",
+     "basis": "metal powders at < 0.1 m/s impact; weakly influential in slow flows"
+    },
+    "e_pw": {
+     "point": 0.5,
+     "lo": 0.3,
+     "hi": 0.7,
+     "dist": "uniform",
+     "label": "literature",
+     "basis": "as e_pp"
+    },
+    "E_real_Pa": {
+     "point": 70000000000.0,
+     "lo": 68000000000.0,
+     "hi": 75000000000.0,
+     "dist": "uniform",
+     "label": "literature",
+     "basis": "Al 6063 68.9 GPa, AlSi10Mg 70-75 GPa"
+    },
+    "nu": {
+     "point": 0.33,
+     "lo": 0.32,
+     "hi": 0.34,
+     "dist": "uniform",
+     "label": "literature",
+     "basis": "Al alloys"
+    }
+   },
+   "bond_number_at_point_w": {
+    "d_um": 106.0,
+    "Bo_pulloff_over_weight": 7.68,
+    "label": "model (JKR pull-off 1.5*pi*w*R*, R* = d/4, over the weight of one particle)"
+   },
+   "calibration_status": "not calibrated in v1: prior from v0 (no measured target yet)"
+  },
+  "c3k0n5_m63": {
+   "psd_file": "psd/c3k0n5_m63.json",
+   "alloy": "4047",
+   "lot": "c3k0n5",
+   "vol_D50_um": 58.3,
+   "count_frac_below_20um": 0.0556,
+   "d_min_um": 10.1,
+   "d_max_um": 61.8,
+   "psd_label": "measured (SEM, 1-2 fields)",
+   "shape_sem": {
+    "circularity": {
+     "median": 0.992,
+     "p10": 0.927,
+     "n": 716
+    },
+    "aspect_ratio": {
+     "median": 0.944,
+     "p10": 0.743,
+     "n": 716
+    },
+    "solidity": {
+     "median": 0.983,
+     "p10": 0.95,
+     "n": 716
+    }
+   },
+   "shape_label": "measured (SEM)",
+   "rho_kg_m3": {
+    "point": 2670.0,
+    "lo": 2650.0,
+    "hi": 2700.0,
+    "dist": "uniform",
+    "label": "literature",
+    "basis": "Al alloys 2660-2700 kg/m^3"
+   },
+   "group": "lab-atomized Al, near-spherical",
+   "params": {
+    "w_pp_J_m2": {
+     "point": 0.001,
+     "lo": 0.0001,
+     "hi": 0.01,
+     "dist": "loguniform",
+     "label": "estimate",
+     "basis": "no flow, density or repose measurement exists for our lots; powder-doser measured our lot 9fxeqt (Al 4047, as atomized) at 0.011 g/s against 0.236 g/s for AlSi10Mg at the same setting, with chunks clogging the tube and nothing fed at 10-15 deg tilt, so the prior is centered 5x above AlSi10Mg's and spans two decades"
+    },
+    "w_pw_J_m2": {
+     "point": 0.001,
+     "lo": 0.0001,
+     "hi": 0.01,
+     "dist": "loguniform",
+     "label": "estimate",
+     "basis": "same as particle-particle unless calibrated (6061 plate, native oxide)"
+    },
+    "mu_pp": {
+     "point": 0.5,
+     "lo": 0.3,
+     "hi": 0.7,
+     "dist": "uniform",
+     "label": "estimate",
+     "basis": "fresh lab powder, oxide state unknown"
+    },
+    "mu_pw": {
+     "point": 0.4,
+     "lo": 0.2,
+     "hi": 0.6,
+     "dist": "uniform",
+     "label": "literature",
+     "basis": "Al powder on 6061/steel"
+    },
+    "mur_pp": {
+     "point": 0.05,
+     "lo": 0.01,
+     "hi": 0.2,
+     "dist": "loguniform",
+     "label": "estimate",
+     "basis": "near-spherical in SEM (aspect ratio median 0.86-0.94)"
+    },
+    "mur_pw": {
+     "point": 0.05,
+     "lo": 0.01,
+     "hi": 0.2,
+     "dist": "loguniform",
+     "label": "estimate",
+     "basis": "same as particle-particle"
+    },
+    "e_pp": {
+     "point": 0.5,
+     "lo": 0.3,
+     "hi": 0.7,
+     "dist": "uniform",
+     "label": "literature",
+     "basis": "metal powders at < 0.1 m/s impact; weakly influential in slow flows"
+    },
+    "e_pw": {
+     "point": 0.5,
+     "lo": 0.3,
+     "hi": 0.7,
+     "dist": "uniform",
+     "label": "literature",
+     "basis": "as e_pp"
+    },
+    "E_real_Pa": {
+     "point": 70000000000.0,
+     "lo": 68000000000.0,
+     "hi": 75000000000.0,
+     "dist": "uniform",
+     "label": "literature",
+     "basis": "Al 6063 68.9 GPa, AlSi10Mg 70-75 GPa"
+    },
+    "nu": {
+     "point": 0.33,
+     "lo": 0.32,
+     "hi": 0.34,
+     "dist": "uniform",
+     "label": "literature",
+     "basis": "Al alloys"
+    }
+   },
+   "bond_number_at_point_w": {
+    "d_um": 58.3,
+    "Bo_pulloff_over_weight": 25.3,
+    "label": "model (JKR pull-off 1.5*pi*w*R*, R* = d/4, over the weight of one particle)"
+   },
+   "calibration_status": "not calibrated in v1: prior from v0 (no measured target yet)"
+  },
+  "lo7ty1": {
+   "psd_file": "psd/lo7ty1.json",
+   "alloy": "not recorded",
+   "lot": "lo7ty1",
+   "vol_D50_um": 159.0,
+   "count_frac_below_20um": 0.404,
+   "d_min_um": 10.5,
+   "d_max_um": 251.0,
+   "psd_label": "measured (SEM, 1-2 fields)",
+   "shape_sem": {
+    "circularity": {
+     "median": 0.885,
+     "p10": 0.486,
+     "n": 305
+    },
+    "aspect_ratio": {
+     "median": 0.752,
+     "p10": 0.311,
+     "n": 305
+    },
+    "solidity": {
+     "median": 0.936,
+     "p10": 0.504,
+     "n": 305
+    }
+   },
+   "shape_label": "measured (SEM)",
+   "rho_kg_m3": {
+    "point": 2670.0,
+    "lo": 2650.0,
+    "hi": 2700.0,
+    "dist": "uniform",
+    "label": "literature",
+    "basis": "Al alloys 2660-2700 kg/m^3"
+   },
+   "group": "lab-atomized Al, irregular (SEM aspect-ratio median < 0.85)",
+   "params": {
+    "w_pp_J_m2": {
+     "point": 0.001,
+     "lo": 0.0001,
+     "hi": 0.01,
+     "dist": "loguniform",
+     "label": "estimate",
+     "basis": "no flow, density or repose measurement exists for our lots; powder-doser measured our lot 9fxeqt (Al 4047, as atomized) at 0.011 g/s against 0.236 g/s for AlSi10Mg at the same setting, with chunks clogging the tube and nothing fed at 10-15 deg tilt, so the prior is centered 5x above AlSi10Mg's and spans two decades"
+    },
+    "w_pw_J_m2": {
+     "point": 0.001,
+     "lo": 0.0001,
+     "hi": 0.01,
+     "dist": "loguniform",
+     "label": "estimate",
+     "basis": "same as particle-particle unless calibrated (6061 plate, native oxide)"
+    },
+    "mu_pp": {
+     "point": 0.5,
+     "lo": 0.3,
+     "hi": 0.7,
+     "dist": "uniform",
+     "label": "estimate",
+     "basis": "fresh lab powder, oxide state unknown"
+    },
+    "mu_pw": {
+     "point": 0.4,
+     "lo": 0.2,
+     "hi": 0.6,
+     "dist": "uniform",
+     "label": "literature",
+     "basis": "Al powder on 6061/steel"
+    },
+    "mur_pp": {
+     "point": 0.2,
+     "lo": 0.05,
+     "hi": 0.5,
+     "dist": "loguniform",
+     "label": "estimate",
+     "basis": "irregular particles and ligaments in SEM (aspect ratio p10 0.31-0.58)"
+    },
+    "mur_pw": {
+     "point": 0.2,
+     "lo": 0.05,
+     "hi": 0.5,
+     "dist": "loguniform",
+     "label": "estimate",
+     "basis": "same as particle-particle"
+    },
+    "e_pp": {
+     "point": 0.5,
+     "lo": 0.3,
+     "hi": 0.7,
+     "dist": "uniform",
+     "label": "literature",
+     "basis": "metal powders at < 0.1 m/s impact; weakly influential in slow flows"
+    },
+    "e_pw": {
+     "point": 0.5,
+     "lo": 0.3,
+     "hi": 0.7,
+     "dist": "uniform",
+     "label": "literature",
+     "basis": "as e_pp"
+    },
+    "E_real_Pa": {
+     "point": 70000000000.0,
+     "lo": 68000000000.0,
+     "hi": 75000000000.0,
+     "dist": "uniform",
+     "label": "literature",
+     "basis": "Al 6063 68.9 GPa, AlSi10Mg 70-75 GPa"
+    },
+    "nu": {
+     "point": 0.33,
+     "lo": 0.32,
+     "hi": 0.34,
+     "dist": "uniform",
+     "label": "literature",
+     "basis": "Al alloys"
+    }
+   },
+   "bond_number_at_point_w": {
+    "d_um": 159.0,
+    "Bo_pulloff_over_weight": 3.39,
+    "label": "model (JKR pull-off 1.5*pi*w*R*, R* = d/4, over the weight of one particle)"
+   },
+   "calibration_status": "not calibrated in v1: prior from v0 (no measured target yet)"
+  },
+  "lo7ty1_m63": {
+   "psd_file": "psd/lo7ty1_m63.json",
+   "alloy": "not recorded",
+   "lot": "lo7ty1",
+   "vol_D50_um": 44.3,
+   "count_frac_below_20um": 0.624,
+   "d_min_um": 10.3,
+   "d_max_um": 61.2,
+   "psd_label": "measured (SEM, 1-2 fields)",
+   "shape_sem": {
+    "circularity": {
+     "median": 0.885,
+     "p10": 0.486,
+     "n": 305
+    },
+    "aspect_ratio": {
+     "median": 0.752,
+     "p10": 0.311,
+     "n": 305
+    },
+    "solidity": {
+     "median": 0.936,
+     "p10": 0.504,
+     "n": 305
+    }
+   },
+   "shape_label": "measured (SEM)",
+   "rho_kg_m3": {
+    "point": 2670.0,
+    "lo": 2650.0,
+    "hi": 2700.0,
+    "dist": "uniform",
+    "label": "literature",
+    "basis": "Al alloys 2660-2700 kg/m^3"
+   },
+   "group": "lab-atomized Al, irregular (SEM aspect-ratio median < 0.85)",
+   "params": {
+    "w_pp_J_m2": {
+     "point": 0.001,
+     "lo": 0.0001,
+     "hi": 0.01,
+     "dist": "loguniform",
+     "label": "estimate",
+     "basis": "no flow, density or repose measurement exists for our lots; powder-doser measured our lot 9fxeqt (Al 4047, as atomized) at 0.011 g/s against 0.236 g/s for AlSi10Mg at the same setting, with chunks clogging the tube and nothing fed at 10-15 deg tilt, so the prior is centered 5x above AlSi10Mg's and spans two decades"
+    },
+    "w_pw_J_m2": {
+     "point": 0.001,
+     "lo": 0.0001,
+     "hi": 0.01,
+     "dist": "loguniform",
+     "label": "estimate",
+     "basis": "same as particle-particle unless calibrated (6061 plate, native oxide)"
+    },
+    "mu_pp": {
+     "point": 0.5,
+     "lo": 0.3,
+     "hi": 0.7,
+     "dist": "uniform",
+     "label": "estimate",
+     "basis": "fresh lab powder, oxide state unknown"
+    },
+    "mu_pw": {
+     "point": 0.4,
+     "lo": 0.2,
+     "hi": 0.6,
+     "dist": "uniform",
+     "label": "literature",
+     "basis": "Al powder on 6061/steel"
+    },
+    "mur_pp": {
+     "point": 0.2,
+     "lo": 0.05,
+     "hi": 0.5,
+     "dist": "loguniform",
+     "label": "estimate",
+     "basis": "irregular particles and ligaments in SEM (aspect ratio p10 0.31-0.58)"
+    },
+    "mur_pw": {
+     "point": 0.2,
+     "lo": 0.05,
+     "hi": 0.5,
+     "dist": "loguniform",
+     "label": "estimate",
+     "basis": "same as particle-particle"
+    },
+    "e_pp": {
+     "point": 0.5,
+     "lo": 0.3,
+     "hi": 0.7,
+     "dist": "uniform",
+     "label": "literature",
+     "basis": "metal powders at < 0.1 m/s impact; weakly influential in slow flows"
+    },
+    "e_pw": {
+     "point": 0.5,
+     "lo": 0.3,
+     "hi": 0.7,
+     "dist": "uniform",
+     "label": "literature",
+     "basis": "as e_pp"
+    },
+    "E_real_Pa": {
+     "point": 70000000000.0,
+     "lo": 68000000000.0,
+     "hi": 75000000000.0,
+     "dist": "uniform",
+     "label": "literature",
+     "basis": "Al 6063 68.9 GPa, AlSi10Mg 70-75 GPa"
+    },
+    "nu": {
+     "point": 0.33,
+     "lo": 0.32,
+     "hi": 0.34,
+     "dist": "uniform",
+     "label": "literature",
+     "basis": "Al alloys"
+    }
+   },
+   "bond_number_at_point_w": {
+    "d_um": 44.3,
+    "Bo_pulloff_over_weight": 43.7,
+    "label": "model (JKR pull-off 1.5*pi*w*R*, R* = d/4, over the weight of one particle)"
+   },
+   "calibration_status": "not calibrated in v1: prior from v0 (no measured target yet)"
+  }
+ },
+ "calibration_targets": {
+  "alsi10mg_ref": {
+   "apparent_density_g_cm3": {
+    "value": 1.35,
+    "range": [
+     1.3,
+     1.45
+    ],
+    "label": "literature (vendor ASTM B212)",
+    "phi": 0.506
+   },
+   "tapped_density_g_cm3": {
+    "value": 1.6,
+    "range": [
+     1.53,
+     1.65
+    ],
+    "label": "literature",
+    "phi": 0.599
+   },
+   "hausner": {
+    "range": [
+     1.09,
+     1.24
+    ],
+    "label": "literature"
+   },
+   "angle_of_repose_deg": {
+    "value": 30,
+    "range": [
+     25,
+     39
+    ],
+    "label": "literature (AlSi7Mg analog)"
+   },
+   "doser_mg_per_rev_30rpm": {
+    "tilt_0": 48.9,
+    "tilt_22p5": 231.0,
+    "tilt_45": 339.0,
+    "label": "measured (powder-doser battery 116)"
+   },
+   "doser_bulk_flow_g_s_40deg_100rpm": {
+    "value": 0.236,
+    "label": "measured (powder-doser issue 163)"
+   },
+   "moisture_wt_pct": {
+    "value": 0.03,
+    "label": "literature"
+   }
+  },
+  "9fxeqt (as atomized)": {
+   "doser_bulk_flow_g_s_40deg_100rpm": {
+    "value": 0.011,
+    "label": "measured (powder-doser, 2026-09-30)",
+    "note": "fell about 10x within the first minute; chunks clogged the tube; nothing fed at 10 and 15 deg tilt"
+   }
+  },
+  "all_other_lots": "no flow, density, repose or moisture measurement (feedstock-mechanisms/data/evidence_map.csv)"
+ },
+ "cohesion_estimates": {
+  "label": "estimate (first-principles, per particle pair of equal diameter d, R* = d/4)",
+  "inputs": {
+   "A_hamaker_J": 1.5e-19,
+   "H0_m": 4e-10,
+   "gamma_water_N_m": 0.072,
+   "theta_water_deg": 40,
+   "rho": 2670,
+   "air_breakdown_V_m": 3000000.0
+  },
+  "by_diameter": {
+   "d15um": {
+    "d_um": 15.0,
+    "weight_N": 4.63e-11,
+    "vdw_smooth_N": 5.86e-07,
+    "vdw_rough_r10nm_N": 2.43e-09,
+    "w_equiv_r10nm_mJ_m2": 0.137,
+    "vdw_rough_r50nm_N": 7.75e-09,
+    "w_equiv_r50nm_mJ_m2": 0.438,
+    "vdw_rough_r200nm_N": 2.97e-08,
+    "w_equiv_r200nm_mJ_m2": 1.68,
+    "cap_smooth_N": 2.6e-06,
+    "cap_asperity_r50nm_N": 3.47e-08,
+    "image_qm1e-07_N": 8.89e-18,
+    "image_qm1e-06_N": 8.89e-16,
+    "image_qm1e-05_N": 8.89e-14,
+    "image_qm1e-04_N": 8.89e-12,
+    "qm_gauss_limit_C_kg": 0.00398,
+    "qm_image_equals_weight_C_kg": 0.000228,
+    "Bo_per_mJ_m2": 382.0
+   },
+   "d20um": {
+    "d_um": 20.0,
+    "weight_N": 1.1e-10,
+    "vdw_smooth_N": 7.81e-07,
+    "vdw_rough_r10nm_N": 2.72e-09,
+    "w_equiv_r10nm_mJ_m2": 0.115,
+    "vdw_rough_r50nm_N": 7.78e-09,
+    "w_equiv_r50nm_mJ_m2": 0.33,
+    "vdw_rough_r200nm_N": 3.01e-08,
+    "w_equiv_r200nm_mJ_m2": 1.28,
+    "cap_smooth_N": 3.47e-06,
+    "cap_asperity_r50nm_N": 3.47e-08,
+    "image_qm1e-07_N": 2.81e-17,
+    "image_qm1e-06_N": 2.81e-15,
+    "image_qm1e-05_N": 2.81e-13,
+    "image_qm1e-04_N": 2.81e-11,
+    "qm_gauss_limit_C_kg": 0.00298,
+    "qm_image_equals_weight_C_kg": 0.000198,
+    "Bo_per_mJ_m2": 215.0
+   },
+   "d30um": {
+    "d_um": 30.0,
+    "weight_N": 3.7e-10,
+    "vdw_smooth_N": 1.17e-06,
+    "vdw_rough_r10nm_N": 3.29e-09,
+    "w_equiv_r10nm_mJ_m2": 0.0932,
+    "vdw_rough_r50nm_N": 7.83e-09,
+    "w_equiv_r50nm_mJ_m2": 0.222,
+    "vdw_rough_r200nm_N": 3.04e-08,
+    "w_equiv_r200nm_mJ_m2": 0.861,
+    "cap_smooth_N": 5.2e-06,
+    "cap_asperity_r50nm_N": 3.47e-08,
+    "image_qm1e-07_N": 1.42e-16,
+    "image_qm1e-06_N": 1.42e-14,
+    "image_qm1e-05_N": 1.42e-12,
+    "image_qm1e-04_N": 1.42e-10,
+    "qm_gauss_limit_C_kg": 0.00199,
+    "qm_image_equals_weight_C_kg": 0.000161,
+    "Bo_per_mJ_m2": 95.4
+   },
+   "d42um": {
+    "d_um": 42.0,
+    "weight_N": 1.02e-09,
+    "vdw_smooth_N": 1.64e-06,
+    "vdw_rough_r10nm_N": 3.99e-09,
+    "w_equiv_r10nm_mJ_m2": 0.0806,
+    "vdw_rough_r50nm_N": 7.88e-09,
+    "w_equiv_r50nm_mJ_m2": 0.159,
+    "vdw_rough_r200nm_N": 3.07e-08,
+    "w_equiv_r200nm_mJ_m2": 0.62,
+    "cap_smooth_N": 7.28e-06,
+    "cap_asperity_r50nm_N": 3.47e-08,
+    "image_qm1e-07_N": 5.47e-16,
+    "image_qm1e-06_N": 5.47e-14,
+    "image_qm1e-05_N": 5.47e-12,
+    "image_qm1e-04_N": 5.47e-10,
+    "qm_gauss_limit_C_kg": 0.00142,
+    "qm_image_equals_weight_C_kg": 0.000136,
+    "Bo_per_mJ_m2": 48.7
+   },
+   "d63um": {
+    "d_um": 63.0,
+    "weight_N": 3.43e-09,
+    "vdw_smooth_N": 2.46e-06,
+    "vdw_rough_r10nm_N": 5.2e-09,
+    "w_equiv_r10nm_mJ_m2": 0.0701,
+    "vdw_rough_r50nm_N": 7.94e-09,
+    "w_equiv_r50nm_mJ_m2": 0.107,
+    "vdw_rough_r200nm_N": 3.09e-08,
+    "w_equiv_r200nm_mJ_m2": 0.416,
+    "cap_smooth_N": 1.09e-05,
+    "cap_asperity_r50nm_N": 3.47e-08,
+    "image_qm1e-07_N": 2.77e-15,
+    "image_qm1e-06_N": 2.77e-13,
+    "image_qm1e-05_N": 2.77e-11,
+    "image_qm1e-04_N": 2.77e-09,
+    "qm_gauss_limit_C_kg": 0.000947,
+    "qm_image_equals_weight_C_kg": 0.000111,
+    "Bo_per_mJ_m2": 21.6
+   },
+   "d100um": {
+    "d_um": 100.0,
+    "weight_N": 1.37e-08,
+    "vdw_smooth_N": 3.91e-06,
+    "vdw_rough_r10nm_N": 7.34e-09,
+    "w_equiv_r10nm_mJ_m2": 0.0623,
+    "vdw_rough_r50nm_N": 8.04e-09,
+    "w_equiv_r50nm_mJ_m2": 0.0683,
+    "vdw_rough_r200nm_N": 3.1e-08,
+    "w_equiv_r200nm_mJ_m2": 0.263,
+    "cap_smooth_N": 1.73e-05,
+    "cap_asperity_r50nm_N": 3.47e-08,
+    "image_qm1e-07_N": 1.76e-14,
+    "image_qm1e-06_N": 1.76e-12,
+    "image_qm1e-05_N": 1.76e-10,
+    "image_qm1e-04_N": 1.76e-08,
+    "qm_gauss_limit_C_kg": 0.000597,
+    "qm_image_equals_weight_C_kg": 8.84e-05,
+    "Bo_per_mJ_m2": 8.59
+   },
+   "d160um": {
+    "d_um": 160.0,
+    "weight_N": 5.62e-08,
+    "vdw_smooth_N": 6.25e-06,
+    "vdw_rough_r10nm_N": 1.08e-08,
+    "w_equiv_r10nm_mJ_m2": 0.0573,
+    "vdw_rough_r50nm_N": 8.2e-09,
+    "w_equiv_r50nm_mJ_m2": 0.0435,
+    "vdw_rough_r200nm_N": 3.11e-08,
+    "w_equiv_r200nm_mJ_m2": 0.165,
+    "cap_smooth_N": 2.77e-05,
+    "cap_asperity_r50nm_N": 3.47e-08,
+    "image_qm1e-07_N": 1.15e-13,
+    "image_qm1e-06_N": 1.15e-11,
+    "image_qm1e-05_N": 1.15e-09,
+    "image_qm1e-04_N": 1.15e-07,
+    "qm_gauss_limit_C_kg": 0.000373,
+    "qm_image_equals_weight_C_kg": 6.99e-05,
+    "Bo_per_mJ_m2": 3.36
+   }
+  },
+  "reading": "Smooth-sphere van der Waals is 3 orders above weight, but 10-200 nm asperities cut it to an equivalent w of 0.08-0.6 mJ/m^2 (d = 42 um), the range DEM calibrations of AM powders find. A capillary bridge at a single 50 nm asperity (3.5e-8 N) is a few times the rough van der Waals force, so humidity can raise the effective w several-fold; both are folded into the one effective w. Electrostatic image forces stay below weight unless the charge-to-mass ratio exceeds about 1e-4 C/kg (for 42 um), 10-100x what grounded metal powders typically carry; they are left out of the model and get their own cheap test."
+ },
+ "revision": {
+  "rev": 2,
+  "utc": "2026-12-18T01:14:38Z",
+  "what": "PARTIAL: alsi10mg_ref only, at E_sim = 1 MPa, fitted to apparent and tapped packing and the heap angle",
+  "previous": "rev 1 (00:35 UTC, 027d3260): packing only; w 0.57 mJ/m2 (0.19-1.07)",
+  "next": "rev 3 (same file) when the last 5 heap runs are in (re-running after a domain fix, about 01:50 UTC): the heap emulator then has all 64 design points and its seed noise"
+ },
+ "coverage": {
+  "powders_calibrated": [
+   "alsi10mg_ref"
+  ],
+  "powders_at_prior": "every lab lot (9fxeqt, abc57t, lo7ty1 and the rest, as atomized and -63 um): their params are v0's prior; their bulk maps are queued",
+  "E_sim_Pa": 1000000.0,
+  "targets_used": {
+   "pack:phi_poured": "literature apparent density (ASTM B212), 0.506 +- 0.014, model discrepancy 0.02",
+   "pack:phi_tapped": "literature tap density (ASTM B527), 0.599 +- 0.012, model discrepancy 0.02",
+   "heap:heap_angle_hr_deg": "literature angle of repose 32 +- 3.5 deg (AlSi7Mg analog), model discrepancy 5 deg; DEM response = atan(heap height / radius holding 99 % of the mass) after a column 32 D50 tall collapses"
+  },
+  "targets_not_used": {
+   "powder-doser flow": "not simulated (a real-size twin of the doser is about 47 M grains, estimate); used as a consistency check in the README",
+   "Hall/Carney flow, drum": "no measurement for these powders"
+  },
+  "runs": "packing: 17 GPU runs x 4 sets = 68 rows (64 design points + 4 seed replicates); heap: 13 runs x 4 = 52 design points. Simulated, real size.",
+  "time_step": "re-running two packing runs at a 1.5-1.8x smaller step moved packing by at most 0.009 (simulated), about the seed noise",
+  "heap_caveat": "the DEM column is 1.3 mm tall; literature heaps are tens of mm, where cohesion steepens the heap less. A heap-scale check at 2x is running."
+ },
+ "prior_sensitivity": {
+  "what": "same fit with the rolling-resistance prior widened from 0.01-0.2 to the design box 0.005-0.32",
+  "w_J_m2_5_50_95": [
+   0.0001600693692001931,
+   0.0003543775633292628,
+   0.0006180634745416695
+  ],
+  "mur_5_50_95": [
+   0.02111998372459784,
+   0.15119952238834583,
+   0.2990867590875332
+  ],
+  "mu_pp_5_50_95": [
+   0.2752549636363324,
+   0.4531576779159031,
+   0.5827822233151313
+  ],
+  "reading": "w is robust (median 0.40 -> 0.35 mJ/m2); rolling resistance is only weakly pinned and leans to the top of the v0 range (median 0.11 -> 0.15)"
+ },
+ "for_issue_502": "Use powders.alsi10mg_ref.params.<key>.point (posterior median) for 1 MPa runs, and lo/hi (5-95 %) for spread; calibration.E_1MPa.samples holds joint samples (w and rolling resistance trade off, correlation -0.5). These are effective values at E_sim = 1 MPa: a softer contact sticks more per unit w, so do not carry w to another stiffness without the stiffness ladder (README)."
+}
