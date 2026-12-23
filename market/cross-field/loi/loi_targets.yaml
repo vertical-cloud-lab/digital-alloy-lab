@@ -2539,8 +2539,8 @@ targets:
       say whether GNF took part.
     role_to_approach: Head of fuel assembly design or of fuel component materials, BWR fuel
     email_hook: >-
-      GNF4 carries your Defender+ debris filter, and your 2024 patent says such filters may be printed; we can screen
-      filter alloys and strut sizes from small powder lots.
+      GNF4 carries your Defender+ debris filter, and your 2024 patent on lower tie plate debris filters says they may
+      be printed; we can screen filter alloys and strut sizes.
     gain: >-
       Screening data on alloys and strut sizes for printed BWR debris filters, from small powder lots, before it
       commits a production machine.
