@@ -364,10 +364,12 @@ path is outlined, and dashed lines mark the gates.
 
 The route below is what an OEM's printed hydrogen burner tip goes through, and two Siemens Energy programs show its
 shape:
-- **A printed SGT-700 burner** ran at E.ON's Philippsthal plant from 2017 and passed 8,000 h
+- **A printed SGT-700 burner** ran at E.ON's Philippsthal plant from 2017 and passed 8,000 h in its first year
+  ([Siemens, September 2018](https://assets.new.siemens.com/siemens/assets/api/uuid:48d86c9e-7c86-40e2-802e-978e722defca/PR2018090304PSEN.pdf)).
+  Siemens Energy now offers printed burners that let the SGT-600, -700 and -800 run on up to 75 vol % hydrogen
   ([E3S Web Conf. 663, 01011](https://doi.org/10.1051/e3sconf/202566301011)).
-- **HYFLEXPOWER's burner** went from about 1,000 simulated design iterations to 26 variants made and rig-tested
-  ([Siemens case study](https://resources.sw.siemens.com/hu-HU/case-study-siemens-energy-digital-thread/)). It then
+- **HYFLEXPOWER's burner** went through about 1,000 simulated iterations before manufacturing and 26 distinct burner
+  designs ([Siemens case study](https://resources.sw.siemens.com/hu-HU/case-study-siemens-energy-digital-thread/)). It
   ran in a high-pressure single-burner rig at Ludwigsfelde and an SGT-400 test engine at Lincoln before the on-site
   engine tests
   ([Gas Turbine World](https://assets.siemens-energy.com/dam/6852a745-ba3a-4d52-933d-b19400657d20/HYFLEXPOWER-Article-from-GTW-pdf_Original%20file.pdf)).
@@ -846,7 +848,7 @@ None of the three fields asks for A- or B-basis values for these parts.
 | Siemens: generating material data for an AM alloy | "several months to multiple years", "several hundred thousand euros up to 1.5 million EUR" | `E2`'s material and process rows come to about $770k mid case and `E1`'s to about $340k (material rows alone: $660k and $210k), so both sit inside that range, `E1` near its low end | [J. Global Power Propuls. Soc., 2018](https://doi.org/10.22261/jgpps.qjls4l) |
 | A full ISO 10993 panel for a device | $150,000-500,000 and 3-18 months (vendor estimate) | `I1` and `I3` price $40,000-200,000, the reduced battery a titanium alloy with implant history usually needs | [NAMSA](https://namsa.com/resources/blog/biocompatibility-cost-strategic-bep-iso-1099312025/) |
 | FDA 510(k) fee, FY2027 | $28,653 ($7,163 small business) | Inside R-FDA | [Federal Register 2026-15335](https://www.federalregister.gov/documents/2026/07/30/2026-15335/medical-device-user-fee-rates-for-fiscal-year-2027) |
-| NASA Glenn full-annular combustor rig campaign | $900,336, later $1,370,473 | The high end of `E1`'s high-pressure rig | [SAA3-1675](https://www.nasa.gov/saa/domestic/32093_SAA3-1675.pdf) |
+| NASA Glenn full-annular combustor rig campaign | $900,336 in the agreement; $1,370,473 later, from NASA's agreement list as PR 590 cites it | The high end of `E1`'s high-pressure rig | [SAA3-1675](https://www.nasa.gov/saa/domestic/32093_SAA3-1675.pdf), PR 590's `rates.csv` (R-RIG) |
 | ORNL's printed capsules | 20 capsule sets printed in 17 h; 48 full-length capsules for the out-of-pile tests; two capsules through a month-long HFIR irradiation | `N2` builds 20 sets in one build (N2-T01) and irradiates two capsules (N2-T09) | [ORNL/TM-2025/4179](https://www.osti.gov/biblio/3002136), [ORNL, July 2025](https://www.ornl.gov/news/3d-printed-steel-capsules-endure-nuclear-reactor-testing) |
 | Westinghouse AMBN | Autoclave tests 2016-2018; lead use assemblies 2024; region reload targeted 2028 | `N1`'s mid case is about 6 years from program start, without the technology development that came before Westinghouse's program | [ML20344A013](https://www.nrc.gov/docs/ML2034/ML20344A013.pdf), [flysheet](https://westinghousenuclear.com/media/va3jxssb/ambn-flysheet_v4.pdf) |
 
@@ -971,7 +973,7 @@ The hand-off allowed two swaps if the data argued for them. Neither is made, and
 - **Energy:**
   - GT2023-103771 (SGT-800 vane), GT2023-102648 (PSM's vanes in service, ABD-900AM creep), the CCJ report on PSM's
     vane program and the AM-EPRI 2024 creep paper;
-  - E3S Web Conf. 663 papers 01011 and 01012;
+  - E3S Web Conf. 663 papers 01011 and 01012, and Siemens' 2018 release on the Philippsthal burner;
   - the HYFLEXPOWER releases;
   - the Siemens framework paper on material data cost.
 - **This wave's field files:** energy (PR 618), medical implants (PR 600), nuclear fission (PR 589), pinned to the
