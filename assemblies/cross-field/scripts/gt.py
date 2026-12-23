@@ -30,7 +30,7 @@ CUT0, CUT1 = math.radians(32), math.radians(168)      # sector left open toward 
 
 def vane_mesh(name="vane_src"):
     """The grade C vane, mm -> m, engine axis moved to the origin (the STL has it at Z = -R_mean)."""
-    ob = lib.import_stl(lib.VANE_STL, name, M("abd900"), scale=0.001, smooth_angle=35)
+    ob = lib.import_stl(lib.VANE_STL, name, M("ni_superalloy"), scale=0.001, smooth_angle=35)
     ob.data.transform(Matrix.Translation((0, 0, R_MEAN)))
     return ob
 

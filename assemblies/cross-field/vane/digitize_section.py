@@ -11,7 +11,7 @@ independent ways, both stated in the same report:
 2. the surface lengths: Fig. 2-7 plots the film coefficient against distance along the airfoil at the mean diameter,
    from -9.8 in (pressure side) to +11.8 in (suction side), so the perimeter is 21.6 in.
 
-Writes ``psm-gtop7-abd900-am-row1-vane/section_mean.csv`` (x axial, y tangential, mm, leading edge at the origin) and
+Writes ``psm-gtop7-row1-vane/section_mean.csv`` (x axial, y tangential, mm, leading edge at the origin) and
 ``section_mean.json`` (scales, their agreement, chord, axial chord, angles).
 """
 import argparse
@@ -26,7 +26,7 @@ from PIL import Image
 from scipy import ndimage
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-OUT = os.path.join(HERE, "psm-gtop7-abd900-am-row1-vane")
+OUT = os.path.join(HERE, "psm-gtop7-row1-vane")
 URL = "https://restservice.epri.com/publicdownload/000000000001011622/0/Product"
 HUB_D_IN, TIP_D_IN, N_VANES = 66.61, 79.70, 32
 PS_IN, SS_IN = 9.8, 11.8          # Fig. 2-7 axis ends (read off the plot, +-0.2 in)

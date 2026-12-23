@@ -50,7 +50,7 @@ PARTS = {
     ),
     "e2_vane": dict(
         assembly=("Part two is the first-stage turbine vane of a 501F-class gas turbine, the part PSM's GTOP7 "
-                  "upgrade prints in ABD-900AM, a nickel superalloy. Thirty-two of them turn the hot gas leaving the "
+                  "upgrade prints in its own nickel superalloy. Thirty-two of them turn the hot gas leaving the "
                   "combustor onto the first row of blades. This thread rebuilt it to grade C."),
         exploded=("The rebuild takes the flow path and the count from EPRI's public report on the 501FC's first "
                   "stage: a 166 millimeter span, and a 247 millimeter chord digitized from its mean section. Around "
@@ -98,10 +98,10 @@ PARTS = {
                   "the cage's sizes and its testing. Shown: the catalog reconstruction and its lattice."),
     ),
     "i3_plate": dict(
-        assembly=("Part four is a KLS Martin patient-specific jaw plate: commercially pure titanium, about 100 "
-                  "millimeters long, 8 wide and 2.5 thick, made for one patient by laser powder bed fusion or by "
-                  "machining. It bridges a gap cut out of the mandible's angle, which two segments of the patient's "
-                  "fibula fill."),
+        assembly=("Part four is a KLS Martin patient-specific jaw plate: Ti-6Al-4V, about 100 millimeters long, "
+                  "8 wide and 2.5 thick, printed for one patient by laser powder bed fusion; the machined version is "
+                  "commercially pure titanium. It bridges a gap cut out of the mandible's angle, which two segments of "
+                  "the patient's fibula fill."),
         exploded=("The anatomy is BodyParts3D, a reference body, not a patient. A real plate is designed on the "
                   "patient's CT and follows the bone exactly; here the catalog's plate, grade B from the FDA "
                   "summary, is fitted to the reference jaw. The fibula segments and the 2 millimeter screws are "

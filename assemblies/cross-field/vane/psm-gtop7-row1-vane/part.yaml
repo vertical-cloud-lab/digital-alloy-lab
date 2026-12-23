@@ -1,7 +1,7 @@
-slug: psm-gtop7-abd900-am-row1-vane
-part: Row-1 turbine vane, 501F class (SGT6-5000F), the part PSM's GTOP7 prints in ABD-900AM
-catalog_id: psm-gtop7-abd900-am-row1-vane
-generated_utc: '2026-12-23T02:28:58Z'
+slug: psm-gtop7-row1-vane
+part: Row-1 turbine vane, 501F class (SGT6-5000F), the part PSM's GTOP7 prints in its own (proprietary) nickel superalloy
+catalog_id: psm-gtop7-row1-vane
+generated_utc: '2026-12-23T08:02:41Z'
 fidelity:
   grade: C
   reason: the flow path (hub and tip diameters 66.61 and 79.70 in) and the count (32 single-vane segments) are stated
@@ -13,7 +13,7 @@ fidelity:
   scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
     dimension; D envelope or plausible shape
 process: Powder bed fusion (PSM's route not stated; LPBF assumed, as in S2's study)
-material: ABD-900AM
+material: nickel superalloy (PSM; not public)
 sources:
   S1:
     title: Siemens-Westinghouse W501FC First Stage Nozzle Analysis (report 1011622)
@@ -36,8 +36,9 @@ sources:
     date: '2023'
     url: https://doi.org/10.1115/gt2023-102648
     license: copyrighted, cited only
-    used_for: PSM GTOP7 row-1 AM guide vanes in ABD-900AM (about 35 % gamma prime) in two SGT6-5000F units; more
-      than 25,000 h, planned life about 32,000 h (as cited in the energy field thread, PR 618)
+    used_for: 'PSM GTOP7 row-1 AM guide vanes in two SGT6-5000F units: more than 25,000 h, planned life about 32,000
+      h (as cited in the energy field thread, PR 618). It does not say what the vanes are made of; it calls ABD-900AM
+      "a potential candidate material to further expand AM opportunities" (accepted manuscript, OSTI 1999065)'
   S3:
     title: 'Special Closed Sessions: PSM'
     org: Combined Cycle Journal
@@ -45,7 +46,9 @@ sources:
     url: https://www.ccj-online.com/ccj-65/special-closed-sessions-psm/
     license: copyrighted, cited only
     used_for: PSM redesigned the first-stage vane assembly with AM cooling; validated in a commercial engine in
-      2018; GTOP7 includes the AM first-stage vane (as cited in PR 618)
+      2018; GTOP7 includes the AM first-stage vane (as cited in PR 618); "a proprietary nickel-based superalloy
+      and improved coating contribute to longer life" of the vane, and PSM "developed its own proprietary powder
+      alloy"
   S4:
     title: Energy field thread's grade D reconstruction of this part (psm-gtop7-abd900-am-row1-vane)
     org: digital-alloy-lab PR 618
@@ -206,11 +209,14 @@ pins_down:
 - a 166.2 mm span and a 182.4 mm pitch at the mean diameter (derived from S1)
 - a 247 mm chord and 142 mm axial chord at the mean section (S1 Fig. 2-5 and 2-7)
 - three internal cavities, 30 trailing-edge pin-fin slots, 767 cooling holes in the cast design (S1)
-- PSM's GTOP7 row-1 vane is printed in ABD-900AM and has run more than 25,000 h in SGT6-5000F units (S2)
+- PSM's GTOP7 row-1 vane is printed in PSM's own proprietary nickel superalloy (S3) and has run more than 25,000
+  h in SGT6-5000F units (S2)
 still_guessed:
 - PSM's airfoil (taken as the OEM's), its segmentation and its cooling
 - the hub and tip sections (the mean section is used for both)
 - wall, rib, shroud and rail thicknesses (scaled from photos, +-30 %)
+- 'the alloy: PSM''s is proprietary (S3), so the mass is estimated at 8.2 g/cm3, a typical gamma-prime superalloy;
+  S2 names ABD-900AM only as a candidate alloy for such parts'
 model:
   bbox_mm:
   - 176.389
@@ -221,6 +227,7 @@ model:
   mass_g_in_original_material: 6875.7
   mass_g_in_AlSi10Mg: 2238.8
   stl_triangles: 29850
+  mass_note: about 6.9 kg at 8.2 g/cm3, a typical gamma-prime superalloy (est.)
 ft1:
   beds:
     T3 (112 x 51 mm, 11 mm tall):
@@ -253,8 +260,8 @@ ft1:
   - 'smallest channel/hole 0.085 mm at 0.085 scale: BELOW FT-1''s resolution (< 0.4 mm, est.)'
   verdict: does not fit full size; best is 0.085x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
 files:
-  step: psm-gtop7-abd900-am-row1-vane.step
-  stl: psm-gtop7-abd900-am-row1-vane.stl
+  step: psm-gtop7-row1-vane.step
+  stl: psm-gtop7-row1-vane.stl
   render: render.png
 section_suggestion: the aft 100 mm of the section (cavity 3, the pin-fin slots, the trailing edge), 11 mm of span,
-  full size on the T3 plate
+  full size on the T3 plate, in 316L as a geometry check

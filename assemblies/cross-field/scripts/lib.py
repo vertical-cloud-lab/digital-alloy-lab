@@ -25,7 +25,7 @@ FIELD = os.environ.get("FIELD_MESHES", "/tmp/fieldmeshes/x")      # the three fi
 BP3D = os.environ.get("BP3D_OBJ", "/tmp/bp3d/obj")                # BodyParts3D 4.0 element OBJs (CC BY 4.0)
 REPO = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", ".."))
 VANE_STL = os.environ.get("VANE_STL", os.path.join(REPO, "assemblies", "cross-field", "vane",
-                          "psm-gtop7-abd900-am-row1-vane", "psm-gtop7-abd900-am-row1-vane.stl"))
+                          "psm-gtop7-row1-vane", "psm-gtop7-row1-vane.stl"))
 HL_COLOR = (1.0, 0.45, 0.08)
 GHOST_COLOR = (0.55, 0.78, 1.0)
 
@@ -310,7 +310,7 @@ def M(key):
         "cfrp_panel": dict(color=(0.16, 0.17, 0.18), rough=0.4, coat=0.2),
         "honeycomb": dict(color=(0.36, 0.37, 0.38), metallic=0.5, rough=0.45),
         "in718": dict(color=(0.60, 0.58, 0.55), metallic=1, rough=0.36),
-        "abd900": dict(color=(0.58, 0.55, 0.52), metallic=1, rough=0.40),
+        "ni_superalloy": dict(color=(0.58, 0.55, 0.52), metallic=1, rough=0.40),
         "tbc": dict(color=(0.86, 0.84, 0.78), rough=0.6),
         "hastx": dict(color=(0.50, 0.48, 0.46), metallic=1, rough=0.45),
         "oxide": dict(color=(0.32, 0.24, 0.20), metallic=0.6, rough=0.55),

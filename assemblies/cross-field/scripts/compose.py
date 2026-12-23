@@ -1,6 +1,7 @@
 """Compose the narrated cuts from the Blender renders (plain Python: Pillow, NumPy, Piper TTS, ffmpeg).
 
-    python compose.py stills            # labeled exploded stills -> OUT/stills/
+    python compose.py stills [part ...] # labeled exploded stills -> OUT/stills/ (all six, or the parts named)
+    python compose.py retitle i3_plate  # redraw a labeled still's title bar from META (render and labels kept)
     python compose.py evidence          # evidence panels -> OUT/stills/
     python compose.py part e1_burner    # one part's narrated cut -> OUT/video/
     python compose.py full              # intro + all six parts + outro
@@ -42,13 +43,13 @@ META = {
                       grade="B", system="hydrogen burner in one can of a 501F-class can-annular combustor",
                       sys_grade="D"),
     "e2_vane": dict(id="E2-cooled-vane", name="501F-class row-1 turbine vane (PSM GTOP7)",
-                    mat="ABD-900AM, powder bed fusion", grade="C, rebuilt here",
+                    mat="nickel superalloy (proprietary), powder bed fusion", grade="C, rebuilt here",
                     system="first turbine stage of a 501F-class gas turbine", sys_grade="B (count, flow path), D"),
     "i1_cage": dict(id="I1-interbody-cage", name="Stryker Tritanium PL interbody cage", mat="Ti-6Al-4V, LPBF",
                     grade="B", system="lumbar spine, L4-L5 posterior interbody fusion (BodyParts3D anatomy)",
                     sys_grade="B (anatomy), D (screws, rods)"),
     "i3_plate": dict(id="I3-patient-specific", name="KLS Martin IPS mandible reconstruction plate",
-                     mat="CP titanium, laser sintered or machined", grade="B",
+                     mat="Ti-6Al-4V, laser sintered (CP titanium when machined)", grade="B",
                      system="mandible with a fibula free flap (BodyParts3D anatomy)",
                      sys_grade="B (anatomy), D (flap, screws)"),
     "n1_nozzle": dict(id="N1-debris-filter", name="Westinghouse AM debris-filtering bottom nozzle (AMBN)",
@@ -368,9 +369,7 @@ def labeled_still(key):
     inset(base, d, os.path.join(exp, "anchor.png"), (16, H - 36 - ih, iw, ih), cap, ORANGE)
     inset(base, d, in_place(key), (W - 16 - iw, H - 36 - ih, iw, ih),
           "In place: end of the assembly shot", ORANGE)
-    title = f"{m['id']}: {m['name']} ({m['mat']}; grade {m['grade']})"
-    d.rectangle((0, 0, W, 46), fill=(12, 14, 18))
-    d.text((16, 12), title, font=font(19, True), fill=(240, 242, 245))
+    title_bar(d, m)
     foot = ("Exploded view. Grades: A maker's CAD, B dimensioned or stated, C scaled from photos, D envelope or "
             "plausible. Blender Cycles.")
     d.rectangle((0, H - 30, W, H), fill=(12, 14, 18))
@@ -378,13 +377,33 @@ def labeled_still(key):
     return base
 
 
-def cmd_stills():
+def title_bar(d, m):
+    """The labeled still's title: id, name, material and grade. Drawn last, over everything."""
+    title = f"{m['id']}: {m['name']} ({m['mat']}; grade {m['grade']})"
+    d.rectangle((0, 0, W, 46), fill=(12, 14, 18))
+    d.text((16, 12), title, font=font(19, True), fill=(240, 242, 245))
+
+
+def cmd_stills(keys=ORDER):
     os.makedirs(os.path.join(OUT, "stills"), exist_ok=True)
-    for key in ORDER:
+    for key in keys:
         im = labeled_still(key)
         im.save(os.path.join(OUT, "stills", f"{META[key]['id']}-exploded.png"))
         im.save(os.path.join(OUT, "stills", f"{META[key]['id']}-exploded.jpg"), quality=85)
         print("still", key)
+
+
+def cmd_retitle(key):
+    """Redraw the title bar of an existing labeled still (``OUT/stills/<ID>-exploded.png``) from META: for a change
+    to the part's name or material that leaves the render and the labels as they are. The bar is the last thing
+    labeled_still draws, so the result is the same as composing the still again from the same renders."""
+    m = META[key]
+    png = os.path.join(OUT, "stills", f"{m['id']}-exploded.png")
+    im = Image.open(png).convert("RGB")
+    title_bar(ImageDraw.Draw(im), m)
+    im.save(png)
+    im.save(os.path.join(OUT, "stills", f"{m['id']}-exploded.jpg"), quality=85)
+    print("retitled", key)
 
 
 def evidence_panel(key):
@@ -767,7 +786,9 @@ def cmd_full():
 if __name__ == "__main__":
     c = sys.argv[1]
     if c == "stills":
-        cmd_stills()
+        cmd_stills(sys.argv[2:] or ORDER)
+    elif c == "retitle":
+        cmd_retitle(sys.argv[2])
     elif c == "part":
         cmd_part(sys.argv[2])
     elif c == "full":

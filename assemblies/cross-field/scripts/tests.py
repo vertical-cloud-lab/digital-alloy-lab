@@ -34,7 +34,7 @@ FIELD = lib.FIELD
 PARTS = {
     "e1_burner": ("E1-h2-burner", f"{FIELD}/energy/stuttgart-am-micro-injector-porous-pilot/"
                   "stuttgart-am-micro-injector-porous-pilot.stl", "in718"),
-    "e2_vane": ("E2-cooled-vane", lib.VANE_STL, "abd900"),
+    "e2_vane": ("E2-cooled-vane", lib.VANE_STL, "ni_superalloy"),
     "i1_cage": ("I1-interbody-cage", f"{FIELD}/medical-implants/stryker-tritanium-pl-cage/stryker-tritanium-pl-cage.stl",
                 "ti64"),
     "i3_plate": ("I3-patient-specific", f"{FIELD}/medical-implants/kls-martin-ips-implants-mandibular-reconstruction/"

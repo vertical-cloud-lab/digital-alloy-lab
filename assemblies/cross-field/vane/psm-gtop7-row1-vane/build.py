@@ -1,11 +1,13 @@
-"""Row-1 turbine vane of a 501F-class (SGT6-5000F) engine, the part PSM's GTOP7 upgrade prints in ABD-900AM.
+"""Row-1 turbine vane of a 501F-class (SGT6-5000F) engine, the part PSM's GTOP7 upgrade prints in its own
+(proprietary) nickel superalloy.
 
 Grade C rebuild for issue 637 (E2-cooled-vane), replacing the energy catalog's grade D estimate (PR 618). The flow
 path and the vane count are stated in EPRI's public report 1011622 (W501FC first-stage nozzle, 2005); the mean
 section is digitized from its Fig. 2-5 CFD mesh (``digitize_section.py``) and scaled two independent ways that agree
 within 3 %; the shrouds are scaled from its Fig. 1-1 and 1-2 photos by the stated span. PSM's own airfoil and
 cooling are not published: its vane replaces this one in the same flow path, so the envelope is the 501FC's and the
-in-wall cooling is drawn as plausible.
+in-wall cooling is drawn as plausible. PSM's alloy is not published either (S3 calls it proprietary; S2 names
+ABD-900AM only as a candidate alloy for such parts), so the mass is an estimate at a typical density.
 
 Run with the aerospace reference-parts repo's tools (cloned read only; ``AERO_PARTS``, default ``/tmp/aero``):
 
@@ -25,9 +27,12 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(Path(os.environ.get("AERO_PARTS", "/tmp/aero")) / "_lib"))
 import cadquery as cq  # noqa: E402
 import refpart  # noqa: E402
+import yaml  # noqa: E402
 from refpart import Dim, Part, Source, finish  # noqa: E402
 
-refpart.DENSITY.setdefault("ABD-900AM", 8.2)   # est.: typical gamma-prime nickel superalloy (not published)
+MATERIAL = "nickel superalloy (PSM; not public)"
+DENSITY = 8.2   # g/cm3, est.: a typical gamma-prime nickel superalloy; PSM's alloy and its density are not public
+refpart.DENSITY.setdefault(MATERIAL, DENSITY)
 
 IN = 25.4
 S = [
@@ -45,12 +50,16 @@ S = [
     Source("S2", "Options for improving performance of additively manufactured nickel-base superalloys for gas "
            "turbine applications", "EPRI, Alloyed and ORNL, ASME Turbo Expo GT2023-102648", "2023",
            "https://doi.org/10.1115/gt2023-102648", "copyrighted, cited only",
-           "PSM GTOP7 row-1 AM guide vanes in ABD-900AM (about 35 % gamma prime) in two SGT6-5000F units; more than "
-           "25,000 h, planned life about 32,000 h (as cited in the energy field thread, PR 618)"),
+           "PSM GTOP7 row-1 AM guide vanes in two SGT6-5000F units: more than 25,000 h, planned life about 32,000 h "
+           "(as cited in the energy field thread, PR 618). It does not say what the vanes are made of; it calls "
+           "ABD-900AM \"a potential candidate material to further expand AM opportunities\" (accepted manuscript, "
+           "OSTI 1999065)"),
     Source("S3", "Special Closed Sessions: PSM", "Combined Cycle Journal", "n.d.",
            "https://www.ccj-online.com/ccj-65/special-closed-sessions-psm/", "copyrighted, cited only",
            "PSM redesigned the first-stage vane assembly with AM cooling; validated in a commercial engine in 2018; "
-           "GTOP7 includes the AM first-stage vane (as cited in PR 618)"),
+           "GTOP7 includes the AM first-stage vane (as cited in PR 618); \"a proprietary nickel-based superalloy and "
+           "improved coating contribute to longer life\" of the vane, and PSM \"developed its own proprietary powder "
+           "alloy\""),
     Source("S4", "Energy field thread's grade D reconstruction of this part (psm-gtop7-abd900-am-row1-vane)",
            "digital-alloy-lab PR 618", "2026-12-18",
            "https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/618", "MIT (this lab)",
@@ -213,10 +222,11 @@ def build():
 
 
 part = Part(
-    slug="psm-gtop7-abd900-am-row1-vane",
-    name="Row-1 turbine vane, 501F class (SGT6-5000F), the part PSM's GTOP7 prints in ABD-900AM",
-    catalog_id="psm-gtop7-abd900-am-row1-vane",
-    material="ABD-900AM",
+    slug="psm-gtop7-row1-vane",
+    name="Row-1 turbine vane, 501F class (SGT6-5000F), the part PSM's GTOP7 prints in its own (proprietary) nickel "
+         "superalloy",
+    catalog_id="psm-gtop7-row1-vane",
+    material=MATERIAL,
     process="Powder bed fusion (PSM's route not stated; LPBF assumed, as in S2's study)",
     grade="C",
     grade_reason=("the flow path (hub and tip diameters 66.61 and 79.70 in) and the count (32 single-vane segments) "
@@ -238,11 +248,13 @@ part = Part(
                "a 166.2 mm span and a 182.4 mm pitch at the mean diameter (derived from S1)",
                f"a {CH:.0f} mm chord and 142 mm axial chord at the mean section (S1 Fig. 2-5 and 2-7)",
                "three internal cavities, 30 trailing-edge pin-fin slots, 767 cooling holes in the cast design (S1)",
-               "PSM's GTOP7 row-1 vane is printed in ABD-900AM and has run more than 25,000 h in SGT6-5000F units "
-               "(S2)"],
+               "PSM's GTOP7 row-1 vane is printed in PSM's own proprietary nickel superalloy (S3) and has run more "
+               "than 25,000 h in SGT6-5000F units (S2)"],
     still_guessed=["PSM's airfoil (taken as the OEM's), its segmentation and its cooling",
                    "the hub and tip sections (the mean section is used for both)",
-                   "wall, rib, shroud and rail thicknesses (scaled from photos, +-30 %)"],
+                   "wall, rib, shroud and rail thicknesses (scaled from photos, +-30 %)",
+                   f"the alloy: PSM's is proprietary (S3), so the mass is estimated at {DENSITY} g/cm3, a typical "
+                   "gamma-prime superalloy; S2 names ABD-900AM only as a candidate alloy for such parts"],
     min_wall=1.0,
     min_hole=1.0,
     section_axis="z",
@@ -263,15 +275,31 @@ part = Part(
     print_note="""
 At 247 mm chord the vane no longer fits FT-1 even as a full-size slice (the T3 plate's usable length is 108 mm).
 Print a full-size trailing-edge coupon instead: the aft 100 mm of the section, 11 mm of span, with the slots and
-the last cavity, on the T3 plate, slots vertical so they can be cleared of powder.
+the last cavity, on the T3 plate, slots vertical so they can be cleared of powder. FT-1's powders are AlSi10Mg and
+316L, so it prints the coupon's geometry in 316L as a check; the superalloy coupons come from a partner's machine,
+as thread 3 plans (issue 638).
 """,
     section_suggestion="the aft 100 mm of the section (cavity 3, the pin-fin slots, the trailing edge), 11 mm of span, "
-                       "full size on the T3 plate",
+                       "full size on the T3 plate, in 316L as a geometry check",
     role=("First-stage turbine vane (nozzle) of a 501F-class heavy-duty gas turbine: 32 of them turn the 1,316 C gas "
           "leaving the combustor's transition ducts onto the first rotor. PSM's GTOP7 upgrade replaces them with "
-          "printed ABD-900AM vanes (S2, S3)."),
+          "vanes printed in its own (proprietary) nickel superalloy (S2, S3)."),
     view=(1, -1, 0.7),
 )
 
+
+def mass_estimate(rec):
+    """PSM's alloy is not public: state the mass as an estimate at a typical density, not a handbook value."""
+    g = rec["model"]["mass_g_in_original_material"]
+    est = f"about {g / 1000:.1f} kg at {DENSITY} g/cm3, a typical gamma-prime superalloy (est.)"
+    md = HERE / "RECONSTRUCTION.md"
+    old = f"{g} g in {MATERIAL} by handbook density"
+    text = md.read_text()
+    assert old in text, old
+    md.write_text(text.replace(old, est))
+    rec["model"]["mass_note"] = est
+    (HERE / "part.yaml").write_text(yaml.safe_dump(rec, sort_keys=False, allow_unicode=True, width=110))
+
+
 if __name__ == "__main__":
-    finish(part, build(), HERE)
+    mass_estimate(finish(part, build(), HERE))

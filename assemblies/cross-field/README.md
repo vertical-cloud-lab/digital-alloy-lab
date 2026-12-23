@@ -58,9 +58,9 @@ The anatomy is a reference body, not a patient, and no patient images are used.
 | ID | Anchor part (grade) | System built around it | Script |
 |---|---|---|---|
 | `E1-h2-burner` | University of Stuttgart micro-tube hydrogen injector, IN718 (B): 87 mm long, 19 micro-tubes, 342 holes of 250 um | One can of a 501F-class can-annular combustor. The injector is the center nozzle of a hydrogen burner face: 61 nozzles of 6 mm and a porous pilot ring, fed by a fuel plenum and 60 lances behind the head-end cover. Around it are the liner (basket), flow sleeve, igniter and crossfire tubes, the transition duct, and the two row-1 vanes this can feeds (E2's rebuild). The casing is ghosted. All D except the vanes | [`e1_burner.py`](scripts/e1_burner.py) |
-| `E2-cooled-vane` | 501F-class row-1 turbine vane, the part PSM's GTOP7 prints in ABD-900AM (C, rebuilt here): 166 mm span, 247 mm chord | First turbine stage of a 501F-class gas turbine. The other 31 vanes are B (count and flow path from EPRI 1011622). The 16 transition-duct exits, the inner casing, the outer vane carrier, the row-1 blades and disc, the ring segments and the turbine casing are D. A camera-side sector is left open | [`e2_vane.py`](scripts/e2_vane.py) |
+| `E2-cooled-vane` | 501F-class row-1 turbine vane, the part PSM's GTOP7 prints in its own (proprietary) nickel superalloy (C, rebuilt here): 166 mm span, 247 mm chord | First turbine stage of a 501F-class gas turbine. The other 31 vanes are B (count and flow path from EPRI 1011622). The 16 transition-duct exits, the inner casing, the outer vane carrier, the row-1 blades and disc, the ring segments and the turbine casing are D. A camera-side sector is left open | [`e2_vane.py`](scripts/e2_vane.py) |
 | `I1-interbody-cage` | Stryker Tritanium PL cage, Ti-6Al-4V (B): 9 x 28 mm, 10 mm tall, 6 degrees | Lumbar L4-L5 posterior interbody fusion. L3, L4, L5, the L3-L4 and L5-S1 discs and the sacrum come from BodyParts3D (B as anatomy). The L4-L5 disc is removed. A second PL cage (the same mesh, B) sits beside it; the four pedicle screws and two rods are D | [`i1_cage.py`](scripts/i1_cage.py) |
-| `I3-patient-specific` | KLS Martin IPS mandible reconstruction plate, CP Ti (B): 100 x 8 x 2.5 mm, 120 degree arc | Mandible with a segmental defect at the angle, bridged by the plate and a two-segment fibula free flap. The mandible, lower and upper teeth and maxilla come from BodyParts3D. The resection, flap and eight 2.0 mm screws are D. The catalog's flat arc is fitted to the reference jaw's outline; a real IPS plate is designed on the patient's CT | [`i3_plate.py`](scripts/i3_plate.py) |
+| `I3-patient-specific` | KLS Martin IPS mandible reconstruction plate, Ti-6Al-4V (B): 100 x 8 x 2.5 mm on a 120 degree arc, a bounding box of 89.6 x 29.9 x 2.5 mm. K163579 covers it laser sintered in Ti-6Al-4V (ASTM F136 powder) or machined in CP Ti | Mandible with a segmental defect at the angle, bridged by the plate and a two-segment fibula free flap. The mandible, lower and upper teeth and maxilla come from BodyParts3D. The resection, flap and eight 2.0 mm screws are D. The catalog's flat arc is fitted to the reference jaw's outline; a real IPS plate is designed on the patient's CT | [`i3_plate.py`](scripts/i3_plate.py) |
 | `N1-debris-filter` | Westinghouse AM debris-filtering bottom nozzle (AMBN), Alloy 718 (C): 214 mm square | Lower end of a 17x17 PWR fuel assembly on the lower core plate. Grade B, sized from BEAVRS and the AP1000 DCD: 264 fuel rods with bottom end plugs, 24 guide thimbles and the instrument tube. Grade D: the thimble screws, the bottom and first mixing grids, the core plate with flow holes and alignment pins, and the neighboring nozzles (ghosted) | [`n1_nozzle.py`](scripts/n1_nozzle.py) |
 | `N2-irradiation-capsule` | ORNL LPBF 316H HFIR rabbit capsule (B): 64 mm long, 11 mm OD, 0.55 mm wall | The HFIR flux trap: the capsule's specimen holder (9.15 mm OD, stated) with four bend bars, a stack of eight more rabbits in the hydraulic tube, the target basket, the inner and outer fuel elements (171 and 369 involute plates, drawn as thin plates), the control cylinder and the beryllium reflector, with a sector cut toward the camera. All D except the holder's diameter | [`n2_capsule.py`](scripts/n2_capsule.py) |
 
@@ -91,9 +91,9 @@ The printed part alone, enlarged, is in `stills/<ID>-anchor.jpg`.
 ## The E2 vane, rebuilt to grade C
 
 The field thread's E2 model was grade D: an envelope of 16 vanes at 520 mm, a 140 mm span and a 115 mm chord. This
-thread rebuilt the 501F-class row-1 vane, the part PSM's GTOP7 upgrade prints in ABD-900AM, in
-[`vane/psm-gtop7-abd900-am-row1-vane/`](vane/psm-gtop7-abd900-am-row1-vane/). Its sources are in
-[`RECONSTRUCTION.md`](vane/psm-gtop7-abd900-am-row1-vane/RECONSTRUCTION.md):
+thread rebuilt the 501F-class row-1 vane, the part PSM's GTOP7 upgrade prints in its own (proprietary) nickel
+superalloy, in [`vane/psm-gtop7-row1-vane/`](vane/psm-gtop7-row1-vane/). Its sources are in
+[`RECONSTRUCTION.md`](vane/psm-gtop7-row1-vane/RECONSTRUCTION.md):
 
 - the flow path and the count are stated in EPRI's free public report
   [1011622](https://restservice.epri.com/publicdownload/000000000001011622/0/Product) (W501FC first-stage nozzle,
@@ -101,10 +101,21 @@ thread rebuilt the 501F-class row-1 vane, the part PSM's GTOP7 upgrade prints in
 - the mean section is digitized from its Fig. 2-5 and scaled two independent ways, by the pitch and by Fig. 2-7's
   surface lengths, which agree within 2.7%. That gives a 247 mm chord, a 142 mm axial chord and a 57 degree stagger;
 - the shrouds, rails and cavities are scaled from the report's photos by the stated span. The 48 in-wall channels
-  stand in for PSM's unpublished AM cooling, which stays plausible (D).
+  stand in for PSM's unpublished AM cooling, which stays plausible (D);
+- the alloy is PSM's own and not public. The
+  [Combined Cycle Journal](https://www.ccj-online.com/ccj-65/special-closed-sessions-psm/) says "a proprietary
+  nickel-based superalloy and improved coating contribute to longer life" of the vane.
+  [GT2023-102648](https://doi.org/10.1115/GT2023-102648) (accepted manuscript on
+  [OSTI, 1999065](https://www.osti.gov/biblio/1999065)) reports the vanes past 25,000 hours but doesn't name their
+  alloy; it calls ABD-900AM "a potential candidate material to further expand AM opportunities". So the vane's mass,
+  about 6.9 kg, is an estimate at 8.2 g/cm3, a typical gamma-prime superalloy.
 
 The rebuilt vane is twice the field model's chord, too big for FT-1 even as a full-size slice. Its print suggestion
-is now a trailing-edge coupon.
+is now a full-size trailing-edge coupon: the aft 100 mm of the section and 11 mm of span, with the slots and the last
+cavity. FT-1's powders are AlSi10Mg and 316L, so FT-1 prints the coupon's geometry in 316L as a check, and the
+superalloy coupons come from a partner's machine, as thread 3 plans
+([`qualification/cross-field/`](https://github.com/vertical-cloud-lab/digital-alloy-lab/tree/claude/issue-638-20261223-0210/qualification/cross-field),
+PR 642).
 
 ## Anatomy
 

@@ -168,7 +168,7 @@ def st_gtengine(s, pid, field=False):
     # the cans on the camera's side of the top (where both anchors sit) are ghosted
     ghost([c for k, c in enumerate(cans) if (360 * k / gt.N_CANS) % 360 <= 70])
     if pid == "E1-h2-burner":
-        s.add(lib.tube("eng_vane_ring", gt.R_TIP, gt.R_HUB, 0.15, M("abd900"), loc=(0, 0, H), rot=X, seg=96))
+        s.add(lib.tube("eng_vane_ring", gt.R_TIP, gt.R_HUB, 0.15, M("ni_superalloy"), loc=(0, 0, H), rot=X, seg=96))
         hz = (s.mx.z - s.mn.z) / 2
         s.pose = Euler((0, math.radians(90), 0))
         s.center_at = Vector((gt.X_HEAD - hz + 0.01, 0, H + gt.R_CAN))

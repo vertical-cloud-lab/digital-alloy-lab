@@ -18,13 +18,13 @@ sys.path.insert(0, HERE)
 OUT = os.environ.get("DAL637_OUT", "/tmp/dal637/out")
 BUNDLE = os.environ.get("DAL637_BUNDLE", "/tmp/dal637/bundle")
 FIELD = os.environ.get("FIELD_MESHES", "/tmp/fieldmeshes/x")
-VANE_DIR = os.path.join(HERE, "..", "vane", "psm-gtop7-abd900-am-row1-vane")
+VANE_DIR = os.path.join(HERE, "..", "vane", "psm-gtop7-row1-vane")
 REL = os.path.join(OUT, "release")
 ORDER = ["e1_burner", "e2_vane", "i1_cage", "i3_plate", "n1_nozzle", "n2_capsule"]
 ANCHOR = {   # the anchor meshes: the field threads' releases (MIT) and this thread's vane rebuild
     "E1-h2-burner": [f"{FIELD}/energy/stuttgart-am-micro-injector-porous-pilot/stuttgart-am-micro-injector-porous-pilot.stl"],
-    "E2-cooled-vane": [os.path.join(VANE_DIR, "psm-gtop7-abd900-am-row1-vane.stl"),
-                       os.path.join(VANE_DIR, "psm-gtop7-abd900-am-row1-vane.step")],
+    "E2-cooled-vane": [os.path.join(VANE_DIR, "psm-gtop7-row1-vane.stl"),
+                       os.path.join(VANE_DIR, "psm-gtop7-row1-vane.step")],
     "I1-interbody-cage": [f"{FIELD}/medical-implants/stryker-tritanium-pl-cage/stryker-tritanium-pl-cage.stl"],
     "I3-patient-specific": [f"{FIELD}/medical-implants/kls-martin-ips-implants-mandibular-reconstruction/"
                             "kls-martin-ips-implants-mandibular-reconstruction.stl"],

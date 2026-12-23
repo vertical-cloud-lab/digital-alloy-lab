@@ -1,4 +1,4 @@
-"""E2-cooled-vane: the grade C 501F-class row-1 vane (PSM GTOP7, ABD-900AM) in its first turbine stage.
+"""E2-cooled-vane: the grade C 501F-class row-1 vane (PSM GTOP7, its own nickel superalloy) in its first turbine stage.
 
 Anchor: the rebuilt vane (``assemblies/cross-field/vane``, grade C). Around it: the other 31 vanes of the ring
 (grade B for the count and the flow path, EPRI 1011622), and grade D surroundings sized to that flow path: the
@@ -12,7 +12,7 @@ from lib import M
 import gt
 
 PART_ID = "E2-cooled-vane"
-TITLE = "Row-1 cooled vane (501F class, PSM GTOP7 in ABD-900AM) in its first turbine stage"
+TITLE = "Row-1 cooled vane (501F class, PSM GTOP7, proprietary nickel superalloy) in its first turbine stage"
 SYSTEM = ("501F-class first turbine stage: 32 row-1 vanes on stated radii, transition-duct exits, inner casing, "
           "outer vane carrier, row-1 blades and disc, ring segments, casing")
 ANCHOR_PHI = math.radians(22.5)     # the last vane before the open sector, seen side-on from the camera
@@ -77,7 +77,7 @@ def build():
     gt.ring("ring_segments", gt.R_TIP + 0.004, gt.R_TIP + 0.03, gt.X_BLADE - 0.01, gt.X_BLADE + 0.13,
             M("hastx"), c.root, seg=128)
 
-    c = a.comp("vane", "Printed ABD-900AM row-1 vane (anchor)", role="anchor", explode=(0, 0, 0.55), order=7,
+    c = a.comp("vane", "Printed row-1 vane, nickel superalloy (anchor)", role="anchor", explode=(0, 0, 0.55), order=7,
                grade="C", note="rebuilt here from EPRI 1011622 (flow path, count, Fig. 2-5 section)")
     v = lib.instance(src, "anchor_vane", rot=(ANCHOR_PHI, 0, 0), parent=c.root)
     v.data = src.data.copy()          # its own mesh, so the anchor can be sampled and exported on its own
