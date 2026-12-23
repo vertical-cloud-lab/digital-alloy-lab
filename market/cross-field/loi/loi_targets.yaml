@@ -1979,8 +1979,8 @@ targets:
       nozzle. It is the region's only operating nuclear plant.
     role_to_approach: Nuclear fuel management or fuel reliability engineering lead
     email_hook: >-
-      Palo Verde chooses debris features with its fuel vendor at each reload, and debris fretting is still a leading
-      cause of PWR fuel failures.
+      Palo Verde chooses debris features with its fuel vendor at each reload, and debris caused about a third of
+      identified PWR fuel failures worldwide in 2011-2015 (IAEA).
     gain: >-
       A say in finer, stronger debris filters before its vendors offer them for region reloads, and data it can take
       to its fuel vendors.
@@ -2001,6 +2001,7 @@ targets:
       - https://world-nuclear-news.org/articles/next-generation-fuel-for-palo-verde
       - https://www.nrc.gov/docs/ML1933/ML19331A361.pdf
       - https://www.govinfo.gov/content/pkg/FR-2020-03-09/html/2020-04767.htm
+      - https://www-pub.iaea.org/MTCD/Publications/PDF/PUB1864_web.pdf
     notes: >-
       Thread 1 lists Westinghouse as Palo Verde's fuel vendor, with Framatome licensed as a second source. The WNN
       article says the fuel had already run in "two other CE 16x16 units", so Palo Verde's assemblies are of the
