@@ -1,0 +1,60 @@
+# Who was checked and left out
+
+*DAL issue 639. Organizations looked at for a letter and not given a row, or given a row for a different part, with
+the reason. Public sources only.*
+
+## The sixth anchor slot (D1, T2, T3)
+
+ANCHORS_NEXT (PR 630) found the sixth slot a close call: one more regional buyer for D1 or T2, or a second one for
+T3, would move N1 out. This run found none, so the six anchors stand and no alternate is proposed.
+
+| Alternate | Regional buyer in the synthesis | What this run found |
+|---|---|---|
+| `D1-steel-tools` | none | Tooele Army Depot appears only in an archived 2008 capabilities list (3D printing in its pilot model shop); no current metal AM found there, at the Utah Guard or at Fort Carson |
+| `T2-steel-instrument` | none | JawsTec (an Idaho service bureau that markets 17-4PH) and Precision Additive (Englewood, Colorado) print metal but are not tied to surgical instruments |
+| `T3-vet-tta-cage` | Colorado State University's veterinary teaching hospital (publishes TTA work; purchasing not confirmed) | no second regional buyer found |
+
+## Energy (E1, E2)
+
+- **Woodward (Fort Collins, Colorado).** No source tied it to industrial gas-turbine burners, as the synthesis
+  also found. Not added.
+- **Platte River Power Authority (Fort Collins, Colorado).** Its Rawhide station (four 7EAs and one 7FA) took a
+  PSM combustor upgrade on one unit; no printed part is mentioned
+  ([CCJ, 2024](https://www.ccj-online.com/2024-psm-asset-managers-conference-users-share-experience-with-501f-and-7ea-projects/)).
+  A possible later E1 or E2 row if it plans hydrogen or a hot-gas-path upgrade.
+- **LADWP.** Operates the IPP Renewed site for IPA; covered by the IPA rows.
+- **Alloyed (Oxford, UK).** Maker of ABD-900AM and co-author of the EPRI and PSM work; outside the US, so left for
+  a later round.
+- **University of Stuttgart (E1) and Siemens Energy's Finspång site (E2).** The stand-ins' own makers; Stuttgart is
+  outside the US and Finspång is covered by the Siemens Energy rows.
+- **Baker Hughes.** Sells hydrogen-capable industrial turbines; no source on printed burner tips or vanes was read
+  in this run.
+- **Commercial creep laboratories outside the region.** Not added: INL, Utah State and Colorado School of Mines
+  cover creep testing in the region.
+
+## Medical (I1, I3)
+
+- **Ortho Development (Draper, Utah).** Not confirmed to sell printed cages (as in the synthesis). Not added.
+- **University of Utah Health and Intermountain Health.** No point-of-care program for printed titanium implants
+  was found; Intermountain's Transformation Center prints anatomic models for surgical planning
+  ([Intermountain](https://intermountainhealthcare.org/blogs/article/3d-printed-model-helps-intermountain-doctors-remove-a-complicated-brain-tumor)).
+  Either could become an I3 row if it starts point-of-care manufacturing like Walter Reed's.
+- **Stryker's Facial iD (patient-specific CMF plates).** In the medical catalog; Stryker's spine business moved to
+  VB Spine, and one Stryker row was enough for this round.
+- **Onkos Surgical and Paragon 28's other printed implants.** In the catalog; not patient-specific titanium plates.
+
+## Nuclear (N1, N2)
+
+- **Palo Verde's co-owners (Salt River Project, PNM and others).** APS operates the plant and buys its fuel, so the
+  letter belongs with APS.
+- **Energy Northwest (Columbia, Washington) and Global Nuclear Fuel.** Columbia is the nearest BWR, buying fuel from
+  Global Nuclear Fuel (thread 1's `data/n1_buyers.csv`), but it is in the Pacific Northwest, outside the region.
+- **University of Utah's TRIGA reactor.** A low-power teaching and research reactor, not a route for
+  irradiation-damage tests in capsules.
+- **Center for Advanced Energy Studies (Idaho Falls).** Its characterization suite serves NSUF users; covered by
+  the INL and NSUF rows.
+- **Utah Water Research Laboratory (Utah State).** No nuclear flow work found; the N1 row is Utah State's
+  Experimental Fluid Dynamics Laboratory instead.
+- **TerraPower and Oklo.** No tie to printed capsules or debris filters found.
+- **EPRI's fuel reliability work.** Debris is a known cause of fuel failures, but no source was read in this run;
+  EPRI has an E2 row, and its fuel program can be asked in the same call.

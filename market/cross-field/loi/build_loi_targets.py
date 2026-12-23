@@ -170,9 +170,10 @@ def _span(row):
 def load_volumes(path=VOLUMES, ref=""):
     """Return {part_id: one-line volume statement} from thread 1's part_volumes.csv, if present.
 
-    The aerospace wave's file (DAL issue 570) has several rows per part; this uses each part's total
-    row (role "total") and its exact-part end-buyer rows. Any other layout falls back to joining every
-    column that looks like a volume.
+    Thread 1's file (DAL issue 636) has the aerospace wave's layout (issue 570): several rows per part,
+    one per customer type, plus one "total" row. This uses each part's total row, its exact-part rows
+    that are not a subset of another row, and its rows that count printed parts (the printed share), in
+    file order. Any other layout falls back to joining every column that looks like a volume.
     """
     path = Path(path)
     if not path.exists():
@@ -186,16 +187,14 @@ def load_volumes(path=VOLUMES, ref=""):
     if {"part_id", "role", "scope", "units_mid", "unit_counted"} <= set(rows[0]):
         for pid in PART_IDS:
             mine = [r for r in rows if r["part_id"].strip() == pid]
-            total = next((r for r in mine if r["role"].strip() == "total"), None)
-            exact = [
-                r for r in mine
-                if r["role"].strip().startswith("end buyer") and r["scope"].strip().startswith("exact part")
-            ]
             bits = []
-            if total:
-                bits.append(f"{total['unit_counted'].strip()}: {_span(total)}")
-            for r in exact:
-                bits.append(f"{r.get('customer_type', '').strip()}, {r['unit_counted'].strip()}: {_span(r)}")
+            for r in mine:
+                role, scope, counted = r["role"].strip(), r["scope"].strip(), r["unit_counted"].strip()
+                if role == "total":
+                    label = (r.get("counted_short") or "").strip() or counted
+                    bits.insert(0, f"Per year, {label}: {_span(r)}")
+                elif (scope.startswith("exact part") and "subset" not in role) or counted.lower().startswith("printed"):
+                    bits.append(f"{r.get('customer_type', '').strip()}, {counted}: {_span(r)}")
             if bits:
                 out[pid] = "; ".join(bits) + f" [{tag}]"
         return out

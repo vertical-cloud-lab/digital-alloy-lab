@@ -1826,8 +1826,8 @@ targets:
       A say in finer, stronger debris filters before its vendors offer them for region reloads, and data it can take
       to its fuel vendors.
     letter_volume_hint: >-
-      Three units of 241 fuel assemblies each, about a third replaced every 18 months, so roughly 160 new
-      assemblies a year, each with one bottom nozzle (est.)
+      Palo Verde loads about 204 bottom nozzles a year (190 to 220): three units of 241 assemblies, 0.282 of a core
+      replaced a year (thread 1's part_volumes.csv and data/n1_buyers.csv, DAL issue 636)
     letter_they_provide: >-
       A statement of its debris-failure history as far as releasable, its interest in a finer filter at reload,
       the acceptance route it would expect from a vendor, and a technical contact.
@@ -1842,8 +1842,8 @@ targets:
       - https://world-nuclear-news.org/articles/next-generation-fuel-for-palo-verde
       - https://www.nrc.gov/docs/ML1933/ML19331A361.pdf
     notes: >-
-      241 assemblies per core is the System 80 design value, not read from a Palo Verde document. No source tied
-      Palo Verde to debris-caused failures. Co-owners (Salt River Project, PNM and others) are in coverage.md.
+      Thread 1 lists Westinghouse as Palo Verde's fuel vendor, with Framatome licensed as a second source. No source
+      tied Palo Verde to debris-caused failures. Co-owners (Salt River Project, PNM and others) are in coverage.md.
 
   - part_id: N1-debris-filter
     target: Utah State University

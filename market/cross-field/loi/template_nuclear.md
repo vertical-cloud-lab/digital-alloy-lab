@@ -54,8 +54,8 @@ a 10 CFR 50.59 evaluation with lead use assemblies and post-irradiation examinat
 
 **Volume.** If the part meets these requirements, we expect to need about [N] [capsules or assemblies] a year for
 [reactor, fleet or program], from about [year]. This estimate is for planning only and is not a commitment to buy.
-<!-- VOL:N2-irradiation-capsule -->[Drafter's note: VOLUME PENDING: N2-irradiation-capsule units per year from market/cross-field/part_volumes.csv (thread 1, DAL issue 636), not yet available]<!-- /VOL -->
-<!-- VOL:N1-debris-filter -->[Drafter's note: VOLUME PENDING: N1-debris-filter units per year from market/cross-field/part_volumes.csv (thread 1, DAL issue 636), not yet available]<!-- /VOL -->
+<!-- VOL:N2-irradiation-capsule -->[Drafter's note, delete before sending: Per year, test-reactor capsules, US, any route: 192-810 (mid 455); test-reactor operators: ORNL (HFIR), HFIR rabbits a year (hydraulic-tube and target-region): 150-600 (mid 350); AM makers of capsules, printed capsules and liners a year: 40-200 (mid 100) [thread 1's part_volumes.csv @3fb0908, DAL issue 636; estimates]. Size the signer's own need against this and the target's own figure, if any, in the CSV's `letter_volume` column.]<!-- /VOL -->
+<!-- VOL:N1-debris-filter -->[Drafter's note, delete before sending: Per year, bottom nozzles and lower tie plates, world: 16,900-21,200 (mid 19,030); utilities: US PWR, PWR bottom nozzles loaded a year in the US: 3,000-3,300 (mid 3,130); AM suppliers, printed nozzles, filters and flow plates a year: 300-1,000 (mid 600) [thread 1's part_volumes.csv @3fb0908, DAL issue 636; estimates]. Size the signer's own need against this and the target's own figure, if any, in the CSV's `letter_volume` column.]<!-- /VOL -->
 
 **What we would provide.** During the project we intend to provide:
 
