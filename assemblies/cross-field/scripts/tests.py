@@ -830,7 +830,9 @@ def main():
         frames = list(range(1, n + 1))
         if args.frames and ":" in args.frames:
             a, b = (int(v) for v in args.frames.split(":"))
-            frames = list(range(a, b + 1))
+            # hi:lo renders backward, so a second process can meet a forward one in the middle (frames that exist
+            # are skipped)
+            frames = list(range(a, b + 1)) if a <= b else list(range(a, b - 1, -1))
         elif args.frames:
             frames = [int(v) for v in args.frames.split(",")]
         frames = [fr for fr in frames if 1 <= fr <= n]     # a split range may run past the end
