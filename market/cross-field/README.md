@@ -16,7 +16,7 @@ It follows the aerospace wave's market thread ([issue 570](https://github.com/ve
 same 46 columns, so the two tables can be stacked.
 
 **Status: complete for this run (2026-12-23, 04:15 UTC).** Qualification cost and time come from thread 3's
-`qualification/cross-field/summary.csv` (commit `ac33a1e`). Every number has a source key and a method. Estimates say "est." and show their arithmetic. What is
+`qualification/cross-field/summary.csv` (commit `26918c8`). Every number has a source key and a method. Estimates say "est." and show their arithmetic. What is
 still weak is listed under [Gaps](#gaps-from-anchors_nextmd-closed-and-open) and [Open questions](#open-questions).
 
 **Sibling threads:**
@@ -433,7 +433,7 @@ because the high estimates are further from mid than the low ones.*
   assemblies (since 2024) are not public yet.
 - **N1:** Westinghouse's planned printed share at region reload. Comanche Peak's fuel vendor is inferred, not stated.
 - **I3:** the talus HDE's annual distribution number.
-- **Thread 3's file** (`ac33a1e`) may still change. Rerun the build when it changes, and the qualification columns update.
+- **Thread 3's file** (`26918c8`) may still change. Rerun the build when it changes, and the qualification columns update.
 
 ## Sources
 
