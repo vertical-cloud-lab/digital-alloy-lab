@@ -6,6 +6,12 @@ https://accessgudid.nlm.nih.gov/devices/08720246785968,loi_targets.yaml,ok,runne
 "https://acnnewswire.com/press-release/english/63026/mitsubishi-power-concludes-licensing-agreement-with-aubert-&-duval,-leading-manufacturer-of-additive-manufacturing-metal-powders",loi_targets.yaml,ok,runner,200,2026-12-23
 https://adapt.mines.edu/about-adapt/,loi_targets.yaml,ok,runner,200,2026-12-23
 https://adapt.mines.edu/membership/member-list/,loi_targets.yaml,ok,"runner, plain GET with a browser user agent (the checker's request got 403); read the member names",200,2026-12-23
+https://api.fda.gov/device/registrationlisting.json?search=proprietary_name:%22Innovasis%22&limit=20,loi_targets.yaml,ok,runner,200,2026-12-23
+https://api.fda.gov/device/registrationlisting.json?search=proprietary_name:%22Nexus+Spine%22&limit=100,loi_targets.yaml,ok,runner,200,2026-12-23
+https://api.fda.gov/device/registrationlisting.json?search=proprietary_name:%22Reliance+Cervical%22&limit=10,loi_targets.yaml,ok,runner,200,2026-12-23
+https://api.fda.gov/device/registrationlisting.json?search=proprietary_name:(%22Interwedge%22+%22Vertiwedge%22)&limit=10,loi_targets.yaml,ok,runner,200,2026-12-23
+https://api.fda.gov/device/registrationlisting.json?search=registration.name:%22ADDITIVE+IMPLANTS%22&limit=10,loi_targets.yaml,ok,runner,200,2026-12-23
+https://api.fda.gov/device/registrationlisting.json?search=registration.name:%22ZIGG+DESIGN%22&limit=100,loi_targets.yaml,ok,runner,200,2026-12-23
 https://atslab.com/2025/08/27/ats-colorado-springs-expanded-testing/,loi_targets.yaml,ok,"runner, plain GET with a browser user agent (the checker's request got 403); read that the Colorado Springs lab, formerly Empirical Technologies, is a center of excellence for mechanical testing of medical devices",200,2026-12-23
 https://atslab.com/press-release/empirical-technologies-acquisition/,loi_targets.yaml,ok,"runner, plain GET with a browser user agent (the checker's request got 403); read that ATS acquired Empirical Technologies as a wholly owned subsidiary (March 28, 2022)",200,2026-12-23
 https://babel.byu.edu/alumni,README.md loi_targets.yaml,ok,"lab network (BYU, through the CubXL Pi); the runner got 403. Read only which companies its alumni list names",403,2026-12-23
@@ -146,6 +152,7 @@ https://www.gevernova.com/news/press-releases/ge-vernova-validates-100-hydrogen-
 https://www.govinfo.gov/content/pkg/FR-2020-03-09/html/2020-04767.htm,loi_targets.yaml,ok,runner,206,2026-12-23
 https://www.industrialinfo.com/news/article/new-energyai-ecosystem-takes-shape-in-utah--352263,README.md loi_targets.yaml,ok,"runner, plain GET (the range request timed out); released January 22, 2026; read the commercial operation and fuel-nozzle sentences",200,2026-12-23
 https://www.industrialinfo.com/news/article/pacificorp-performs-start-up-testing-of-330-million-lake-side-power-plant-in-utah--113095,loi_targets.yaml,ok,"runner, plain GET (the range request timed out); read the two 501F turbines",200,2026-12-23
+https://www.ksl.com/article/24662408/zigg-design,loi_targets.yaml,ok,runner,200,2026-12-23
 https://www.mddionline.com/testing/testing-services-provider-has-roots-in-product-design,loi_targets.yaml,ok,"lab network (BYU, through the CubXL Pi)",403,2026-12-23
 https://www.mech.utah.edu/?p=1213399,loi_targets.yaml,ok,runner,206,2026-12-23
 https://www.mhi.com/technology/review/sites/g/files/jwhtju2326/files/2025-09/e623020_1.pdf,README.md loi_targets.yaml,ok,runner,206,2026-12-23

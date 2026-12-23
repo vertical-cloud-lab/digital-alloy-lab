@@ -633,10 +633,12 @@ targets:
       - https://www.orthoworld.com/nexus-spine-launches-novel-spinal-implants
       - https://patents.google.com/patent/US12279967B2/en
       - https://www.deseret.com/2021/11/11/22291329/how-utah-born-research-went-from-almost-disrupting-cellphone-business-to-advancing-spinal-repairs
+      - https://api.fda.gov/device/registrationlisting.json?search=proprietary_name:%22Nexus+Spine%22&limit=100
     notes: >-
-      Who prints Tranquil cages (in-house or a contract printer) is not public; ask on the call. A September 2025
-      release was datelined Draper, Utah. Ask BYU's compliant-mechanisms group, whose research the devices came
-      from, to introduce the lab.
+      FDA's registration data list both its Utah sites as specification developers that do not manufacture there, and
+      name a contract sterilizer but no contract manufacturer, so who prints Tranquil cages is not public; ask on the
+      call. A September 2025 release was datelined Draper, Utah. Ask BYU's compliant-mechanisms group, whose research
+      the devices came from, to introduce the lab.
 
   - part_id: I1-interbody-cage
     target: Innovasis
@@ -672,7 +674,11 @@ targets:
       - https://www.accessdata.fda.gov/cdrh_docs/pdf18/K183064.pdf
       - https://www.orthoworld.com/innovasis-gains-fda-510k-for-interbody-fusion-devices-with-hanano-surface-technology/
       - https://bonezonepub.com/2022/02/08/innovasis-launches-3d-printed-stand-alone-titanium-alif-with-hanano-surface/
-    notes: Who prints its cages is not public; ask on the call.
+      - https://api.fda.gov/device/registrationlisting.json?search=proprietary_name:%22Innovasis%22&limit=20
+    notes: >-
+      FDA's registration data list its Utah site (registered as INNO Holdings, Millcreek) as manufacturer of its cage
+      lines, including the printed HAtetracell-C; whether the printing itself is done in-house is not stated, so ask
+      on the call.
 
   - part_id: I1-interbody-cage
     target: Xtant Medical
@@ -866,10 +872,12 @@ targets:
       - https://github.com/vertical-cloud-lab/digital-alloy-lab/tree/d9554d51e434476717db1ccb7ba882fe309c0552/reference-parts/medical-implants/reliance-medical-cervical-ibf/
       - https://babel.byu.edu/alumni
       - https://eng.famu.fsu.edu/node/16768
+      - https://api.fda.gov/device/registrationlisting.json?search=proprietary_name:%22Reliance+Cervical%22&limit=10
     notes: >-
-      Who prints its cages was not found. Vy Spine (also Bountiful) used this cage as its predicate, and Vy Spine's
-      co-founder co-founded Reliance in 2006 (FAMU-FSU College of Engineering profile, 2026), so ask both at once.
-      The BABEL alumni page may be out of date; confirm the BYU contact before relying on it.
+      Who prints its cages was not found; FDA's registration data list its PEEK cervical cages under Vy Spine's
+      Bountiful site. Vy Spine (also Bountiful) used this cage as its predicate, and Vy Spine's co-founder co-founded
+      Reliance in 2006 (FAMU-FSU College of Engineering profile, 2026), so ask both at once. The BABEL alumni page may
+      be out of date; confirm the BYU contact before relying on it.
 
   - part_id: I1-interbody-cage
     target: Vy Spine
@@ -904,11 +912,54 @@ targets:
       - https://www.accessdata.fda.gov/cdrh_docs/pdf23/K233807.pdf
       - https://github.com/vertical-cloud-lab/digital-alloy-lab/tree/d9554d51e434476717db1ccb7ba882fe309c0552/reference-parts/medical-implants/vy-spine-osteovy-titanium-ibf/
       - https://eng.famu.fsu.edu/node/16768
+      - https://api.fda.gov/device/registrationlisting.json?search=registration.name:%22ZIGG+DESIGN%22&limit=100
+      - https://api.fda.gov/device/registrationlisting.json?search=proprietary_name:%22Reliance+Cervical%22&limit=10
     notes: >-
       FDA's letters went to the company in Tallahassee, Florida through October 2023 and to Bountiful, Utah from
-      September 2024 (K233807 on), so its Utah base is recent. Its manufacturing site was not found. Its co-founder
-      also co-founded Reliance Medical Systems in 2006 (FAMU-FSU College of Engineering profile, 2026); ask both at
-      once.
+      September 2024 (K233807 on), so its Utah base is recent. FDA's registration data list its Bountiful site as both
+      specification developer and manufacturer, and Zigg Design (Nibley, Utah) as contract manufacturer of the FortiVy
+      OsteoVy Ti cage and most of its other devices (see that row); its own listings also include Reliance Medical
+      Systems' PEEK cervical cages. Its co-founder also co-founded Reliance Medical Systems in 2006 (FAMU-FSU College
+      of Engineering profile, 2026); ask both at once.
+
+  - part_id: I1-interbody-cage
+    target: Zigg Design
+    short_name: Zigg Design (contract maker of spine implants)
+    unit_or_program: >-
+      Contract manufacturing and product development for orthopedic and spine device companies, in Cache Valley
+    location: Nibley, UT
+    region: utah
+    target_type: medical-contract-manufacturer
+    relation_to_part: >-
+      makes a printed cage for a Utah spine company: FDA's registration and listing data name it as contract
+      manufacturer of Vy Spine's FortiVy OsteoVy Ti lumbar cage, cleared as additively manufactured Ti-6Al-4V ELI
+      (K241783), and of most of Vy Spine's other cages, plates and screws, along with other companies' spine
+      systems. KSL described it in 2013 as a Logan medical device incubator that specializes in product development
+      for the orthopedic industry, founded in part by machinists. No source read says whether it prints the cages
+      or machines and finishes printed blanks.
+    role_to_approach: Head of manufacturing engineering or operations
+    email_hook: >-
+      FDA's listings name you as contract manufacturer of Vy Spine's printed titanium FortiVy lumbar cage
+      (K241783); we'd like to learn where printed lattices give a contract shop trouble.
+    gain: >-
+      Lattice and alloy data on printed cages like the ones it makes, and a Utah source of printed development
+      blanks and coupons.
+    letter_they_provide: >-
+      A letter of support: the cage families it makes for others, what it needs from a printed blank (tolerances,
+      surface, inspection), and review of the lab's coupon results.
+    likelihood: 4
+    likelihood_reason: Utah (Cache Valley); a contract maker that already handles a printed titanium cage.
+    value: 4
+    value_reason: Makes a printed cage family for another company; whether it prints them itself is not public.
+    confidence: verified
+    sources:
+      - https://api.fda.gov/device/registrationlisting.json?search=registration.name:%22ZIGG+DESIGN%22&limit=100
+      - https://www.accessdata.fda.gov/cdrh_docs/pdf24/K241783.pdf
+      - https://www.ksl.com/article/24662408/zigg-design
+    notes: >-
+      Found in FDA's registration data while checking who makes the regional makers' cages. Its listings carry no
+      510(k) numbers, so the FortiVy match is by device name. Ask first whether it prints in-house or buys printed
+      blanks, and from whom.
 
   - part_id: I1-interbody-cage
     target: Additive Implants
@@ -938,9 +989,12 @@ targets:
       - https://www.accessdata.fda.gov/cdrh_docs/pdf18/K182477.pdf
       - https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K211111
       - https://github.com/vertical-cloud-lab/digital-alloy-lab/tree/d9554d51e434476717db1ccb7ba882fe309c0552/reference-parts/medical-implants/additive-implants-suremax-cervical/
+      - https://api.fda.gov/device/registrationlisting.json?search=registration.name:%22ADDITIVE+IMPLANTS%22&limit=10
     notes: >-
       The latest clearance found is K211111 (July 2021). FDA's database gives the applicant's city as Phoenix; the
-      clearance letters went to its regulatory consultant in Ohio. Check that the line is still sold before writing.
+      clearance letters went to its regulatory consultant in Ohio. FDA's registration data list its Phoenix site as a
+      specification developer that does not manufacture there, and no contract manufacturer lists SureMAX. Check that
+      the line is still sold before writing.
 
   - part_id: I1-interbody-cage
     target: Foundation Surgical Group
@@ -974,10 +1028,13 @@ targets:
       - https://www.accessdata.fda.gov/cdrh_docs/pdf24/K241468.pdf
       - https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K261810
       - https://github.com/vertical-cloud-lab/digital-alloy-lab/tree/d9554d51e434476717db1ccb7ba882fe309c0552/reference-parts/medical-implants/foundation-surgical-interwedge-vertiwedge/
+      - https://api.fda.gov/device/registrationlisting.json?search=proprietary_name:(%22Interwedge%22+%22Vertiwedge%22)&limit=10
     notes: >-
       Its cages are larger than the anchor; a full-size piece would need a section on FT-1. FDA's database gives the
       applicant's city as Scottsdale; the 2024 letter went to Empirical Technologies as its consultant, which makes
-      Empirical (now ATS Colorado Springs) a natural introduction.
+      Empirical (now ATS Colorado Springs) a natural introduction. FDA's registration data list its Scottsdale site as
+      a specification developer that does not manufacture there, and Packaging Compliance Medical (Kentwood, Michigan)
+      as contract manufacturer of Interwedge and Vertiwedge; whether that firm prints them is not stated.
 
   - part_id: I1-interbody-cage
     target: Spinepoint
