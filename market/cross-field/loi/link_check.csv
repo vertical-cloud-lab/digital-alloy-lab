@@ -159,6 +159,7 @@ https://www.gevernova.com/news/press-releases/ge-vernova-validates-100-hydrogen-
 https://www.govinfo.gov/content/pkg/FR-2020-03-09/html/2020-04767.htm,loi_targets.yaml,ok,runner,206,2026-12-23
 https://www.industrialinfo.com/news/article/new-energyai-ecosystem-takes-shape-in-utah--352263,README.md loi_targets.yaml,ok,"runner, plain GET (the range request timed out); released January 22, 2026; read the commercial operation and fuel-nozzle sentences",200,2026-12-23
 https://www.industrialinfo.com/news/article/pacificorp-performs-start-up-testing-of-330-million-lake-side-power-plant-in-utah--113095,loi_targets.yaml,ok,"runner, plain GET (the range request timed out); read the two 501F turbines",200,2026-12-23
+https://www.insideindianabusiness.com/articles/paragon-builds-16m-3d-printing-center-for-implants,coverage.md,ok,runner,200,2026-12-23
 https://www.ksl.com/article/24662408/zigg-design,loi_targets.yaml,ok,runner,200,2026-12-23
 https://www.mddionline.com/testing/testing-services-provider-has-roots-in-product-design,loi_targets.yaml,ok,"lab network (BYU, through the CubXL Pi)",403,2026-12-23
 https://www.mech.utah.edu/?p=1213399,loi_targets.yaml,ok,runner,206,2026-12-23

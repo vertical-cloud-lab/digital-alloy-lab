@@ -65,8 +65,10 @@ T3, would move N1 out. This run found none, so the six anchors stand and no alte
   - Nypro Healthcare Baja's Albuquerque site (New Mexico): listed as contract manufacturer and sterilizer for
     DePuy Synthes' printed EIT Cellular Titanium and CONDUIT cages, whose listed maker is EIT in Germany.
   - Paragon Medical (Smithfield, Utah) and XCIX Design (Richmond, Utah): contract manufacturers listed for
-    interbody-cage codes without device names. No source read shows either one printing titanium. Both are in
-    Cache Valley with Zigg Design, so one trip could cover all three.
+    interbody-cage codes without device names. No source read shows either one printing titanium in Utah;
+    Paragon Medical prints porous titanium implants, mostly for shoulders and extremities, at its Pierceton,
+    Indiana campus ([Inside Indiana Business, 2021](https://www.insideindianabusiness.com/articles/paragon-builds-16m-3d-printing-center-for-implants)).
+    Both are in Cache Valley with Zigg Design, so one trip could cover all three.
   - SINTX Technologies (Salt Lake City): contract manufacturer of silicon nitride cages, not titanium.
 - **Stryker's Facial iD (patient-specific CMF plates).** In the medical catalog; Stryker's spine business moved to
   VB Spine, and one Stryker row was enough for this round.
