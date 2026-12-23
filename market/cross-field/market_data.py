@@ -166,6 +166,11 @@ SOURCES = {
     "farley_ltas": dict(title="First-ever additively manufactured debris-filtering bottom nozzles installed at Farley Nuclear Plant", org="Westinghouse via Yahoo Finance",
                         date="2024", url="https://sg.finance.yahoo.com/news/first-ever-additively-manufactured-debris-175234358.html",
                         used_for="four lead test assemblies delivered to Farley (Southern Nuclear) in Q1 2024"),
+    "wec_ambn_2024": dict(title="Westinghouse's additive manufacturing innovation improves safety and efficiency in operating nuclear reactors",
+                          org="Westinghouse Electric Company (press release)", date="2024-06-26",
+                          url="https://info.westinghousenuclear.com/news/westinghouses-additive-manufacturing-innovation-improves-safety-and-efficiency-in-operating-nuclear-reactors",
+                          used_for="'increases bottom nozzle debris resistance from 65% to 96%' (in testing); four lead test assemblies at Farley, "
+                                   "Q1 2024"),
     "wnn_palo_verde": dict(title="Next generation fuel for Palo Verde", org="World Nuclear News", date="2015",
                            url="https://world-nuclear-news.org/articles/next-generation-fuel-for-palo-verde",
                            used_for="Westinghouse makes Palo Verde's fuel (via anchor_inputs)"),
@@ -862,7 +867,7 @@ def n1_rows():
                      "targeted for 2028); vendor material specifications; NRC advanced manufacturing guidance",
           evidence="US loading primary (EIA); world total, prices and lead times estimates; assembly prices checked against two public "
                    "fuel contracts", status="sourced (US units); estimate (world, prices)",
-          sources="anchors_next;anchor_inputs;fission_anchors;eia_snf_tab2;eia_snf_tab3;wna_fab;wna_econ;ambn_flysheet;gnf_columbia;stp_westinghouse;iaea_fuel_failures;ans_nn_2010;power_eng_2012;epri_mta_nf004;nei_2009;edison_n1;edison_n1_r2;rudling2024;faulkner2022;shropshire2009;klinger2003",
+          sources="anchors_next;anchor_inputs;fission_anchors;eia_snf_tab2;eia_snf_tab3;wna_fab;wna_econ;ambn_flysheet;gnf_columbia;stp_westinghouse;iaea_fuel_failures;ans_nn_2010;power_eng_2012;epri_mta_nf004;nei_2009;edison_n1;edison_n1_r2;wec_ambn_2024;rudling2024;faulkner2022;shropshire2009;klinger2003",
           method="units: US PWR 3,130 + US BWR 4,000 (EIA core sizes x 2010-2017 discharge rates, fleet of 2026) + rest of world 11,900 "
                  "(field: about 19,000 worldwide) = 19,030 mid. Price est.: 3-10 % of an assembly's fabrication cost (WNA $300/kgU: about "
                  "$132K a PWR and $54K a BWR assembly) gives $4K-13K a PWR nozzle and $1.6K-5.4K a BWR tie plate. Rest-of-world rows take "
@@ -962,8 +967,10 @@ BENEFIT = {
                          "x the debris share of identified causes (PWR about 26 % over the decade, from 13.9 % in 2006, 19.5 % in "
                          "2007-2010 and 33.7 % in 2011-2015; BWR 61.8 %) = 49 x 0.26 + 13.7 x 0.618 = 12.7 + 8.5 = 21 a year. WWER-1000s "
                          "are left out (21.5 failures per 1,000 discharged assemblies, mostly debris), and US rates have fallen since "
-                         "2015 (faulkner2022). The 30 % is an estimate: the first debris filters cut debris failures by about 80-90 %, "
-                         "but no public data yet show printed filters doing better than conventional ones (edison_n1_r2). The $2M is "
+                         "2015 (faulkner2022). The 30 % is an estimate, and likely low. In Westinghouse's tests its printed nozzle "
+                         "caught 96 % of debris against 65 % for its conventional one (wec_ambn_2024), so the debris getting past the "
+                         "nozzle falls from 35 % to 4 %. No in-reactor data are public yet, though, and some debris reaches the rods "
+                         "from the side (edison_n1_r2). The $2M is "
                          "sourced: EPRI puts the cost avoided by preventing a fuel failure at $1-5M (epri_mta_nf004), and leaking rods "
                          "cost Watts Bar about $2M in startup limits (nei_2009). Other estimates run higher: $1.4-12.3M a failure for "
                          "utility and vendor together (Rudling and Patterson 2015, via edison_n1_r2), about $10M for a mid-cycle outage "

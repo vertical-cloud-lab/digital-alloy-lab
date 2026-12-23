@@ -77,8 +77,8 @@ Prices are in 2025-2026 US dollars per part.
 - **E2 and N1 are close, and the cost of a fuel failure decides between them.** N1's benefit counts about 21
   debris-related fuel failures a year worldwide (IAEA, 2006-2015), with 30 % of them avoided, at $2M each (EPRI's $1-5M).
   If a failure costs more than about $2.5M, N1's value of faster qualification passes E2's. Published estimates run from
-  $1M to more than $20M a failure. The 30 % is the weakest input: no public data yet show that printed filters stop more
-  debris than conventional ones.
+  $1M to more than $20M a failure. The 30 % is the weakest input. In Westinghouse's tests its printed nozzle caught 96 % of
+  debris, against 65 % for its conventional one, but no in-reactor results are public yet.
 - **The spine cage (I1) is the biggest unit market but the smallest qualification prize of the big three.** Its numbers:
   - about 330,000 metal cages a year in the US, about $1B of hospital spend, more than half of them printed (est.)
   - qualification is a 510(k) of 11-29 months
@@ -234,7 +234,7 @@ total. Rows marked "no (subset)" count makers, funders or a regional subset of b
 - **Material:** Alloy 718 (AMBN); conventional: 304 stainless nozzle with Alloy 718 or stainless filter plates
 - **Lead time:** printed 6-12 wk, conventional 12-26 wk.
 - **Qualification (difficulty 5 of 5):** 10 CFR 50 Appendix B quality program; design change under 10 CFR 50.59 with lead use assemblies for several cycles and post-irradiation examination before region reloads (AMBN: first LUAs 2024, PIE 2025, region-reload readiness targeted for 2028); vendor material specifications; NRC advanced manufacturing guidance. Cost $1.07M-$5.58M, 40.1-111.7 months (thread 3).
-- **What a new alloy or process is worth:** $12.6M a year. est.: about 21 debris-related failed assemblies a year worldwide x 30 % avoided by a finer filter that a qualified strut-scale alloy and process allow x $2M each (power suppression, inspections and lost fuel value) = $12.6M/yr. Count: the IAEA's 490 failed PWR and 137 failed BWR assemblies in 2006-2015 (iaea_fuel_failures) x the debris share of identified causes (PWR about 26 % over the decade, from 13.9 % in 2006, 19.5 % in 2007-2010 and 33.7 % in 2011-2015; BWR 61.8 %) = 49 x 0.26 + 13.7 x 0.618 = 12.7 + 8.5 = 21 a year. WWER-1000s are left out (21.5 failures per 1,000 discharged assemblies, mostly debris), and US rates have fallen since 2015 (faulkner2022). The 30 % is an estimate: the first debris filters cut debris failures by about 80-90 %, but no public data yet show printed filters doing better than conventional ones (edison_n1_r2). The $2M is sourced: EPRI puts the cost avoided by preventing a fuel failure at $1-5M (epri_mta_nf004), and leaking rods cost Watts Bar about $2M in startup limits (nei_2009). Other estimates run higher: $1.4-12.3M a failure for utility and vendor together (Rudling and Patterson 2015, via edison_n1_r2), about $10M for a mid-cycle outage (power_eng_2012), and up to $80M for one utility (EPRI, ans_nn_2010)
+- **What a new alloy or process is worth:** $12.6M a year. est.: about 21 debris-related failed assemblies a year worldwide x 30 % avoided by a finer filter that a qualified strut-scale alloy and process allow x $2M each (power suppression, inspections and lost fuel value) = $12.6M/yr. Count: the IAEA's 490 failed PWR and 137 failed BWR assemblies in 2006-2015 (iaea_fuel_failures) x the debris share of identified causes (PWR about 26 % over the decade, from 13.9 % in 2006, 19.5 % in 2007-2010 and 33.7 % in 2011-2015; BWR 61.8 %) = 49 x 0.26 + 13.7 x 0.618 = 12.7 + 8.5 = 21 a year. WWER-1000s are left out (21.5 failures per 1,000 discharged assemblies, mostly debris), and US rates have fallen since 2015 (faulkner2022). The 30 % is an estimate, and likely low. In Westinghouse's tests its printed nozzle caught 96 % of debris against 65 % for its conventional one (wec_ambn_2024), so the debris getting past the nozzle falls from 35 % to 4 %. No in-reactor data are public yet, though, and some debris reaches the rods from the side (edison_n1_r2). The $2M is sourced: EPRI puts the cost avoided by preventing a fuel failure at $1-5M (epri_mta_nf004), and leaking rods cost Watts Bar about $2M in startup limits (nei_2009). Other estimates run higher: $1.4-12.3M a failure for utility and vendor together (Rudling and Patterson 2015, via edison_n1_r2), about $10M for a mid-cycle outage (power_eng_2012), and up to $80M for one utility (EPRI, ans_nn_2010)
 - **What 40 % faster qualification is worth:** $32.5M. est.: 40% of the qualification time (40% x 75.89 months, thread 3's mid, 2,310 days) = 30.35 months sooner x $1,050,000/month (benefit / 12) + 20% of the qualification cost (20% x $3,326,070, thread 3's mid) = $32,537,750; time and cost from thread 3 qualification/cross-field/summary.csv @6c8c28e (issue 638); cuts from peralta2016
 - **Evidence:** US loading primary (EIA); world total, prices and lead times estimates; assembly prices checked against two public fuel contracts.
 <!-- parts:end -->
@@ -428,15 +428,16 @@ because the high estimates are further from mid than the low ones.*
 - **E2 prices per segment.** A second Edison search found no public source for a row-1 set or segment price, a new-to-repair
   ratio or a scrap share. These numbers sit in OEM price lists and service agreements. Only a quote would close the gap, and
   a quote could not be published here.
-- **N1's avoided share.** The 30 % of debris failures that a finer printed filter would avoid is an estimate. In-reactor
-  data on printed filters (AMBN lead use assemblies since 2024) are not public yet.
+- **N1's avoided share.** The 30 % of debris failures that a finer printed filter would avoid is an estimate. Westinghouse's
+  test result (96 % of debris caught, against 65 %) suggests 30 % is low, but in-reactor data from the AMBN lead test
+  assemblies (since 2024) are not public yet.
 - **N1:** Westinghouse's planned printed share at region reload. Comanche Peak's fuel vendor is inferred, not stated.
 - **I3:** the talus HDE's annual distribution number.
 - **Thread 3's file** (`6c8c28e`) may still change. Rerun the build when it changes, and the qualification columns update.
 
 ## Sources
 
-**Link check (2026-12-23, 03:00 UTC, plus each link added through 03:30):** 110 links from this README and `sources.csv`. 79
+**Link check (2026-12-23, 03:00 UTC, plus each link added through 03:30):** 111 links from this README and `sources.csv`. 80
 answered 200 to a script. 31 refused a script: DOI publishers, NRC, EIA, FDA, ORNL, Power Engineering, trade sites, and
 GitHub's rate limit. Of those 31, the FDA, NRC and Nuclear Engineering International pages used here were opened with a
 browser-like fetch and are correct, and the rate-limited GitHub files were confirmed through the API. The rest are pages
@@ -542,6 +543,7 @@ that block scripted clients.
 - `turbomag_2024`: [Gas turbine market report: 2024 posts highest units, MWs in 22 years](https://www.turbomachinerymag.com/view/gas-turbine-market-report-2024-posts-highest-units-mws-in-22-years). Turbomachinery Magazine (Dora Partners, McCoy data), 2025. *Used for:* nearly 500 gas-turbine units and almost 60 GW ordered worldwide in 2024
 - `utilitydive_siemens`: [Elevated demand for gas turbines could persist through 2035: Siemens Energy](https://www.utilitydive.com/news/elevated-demand-for-gas-turbines-could-persist-through-2035-siemens-energy/874839/). Utility Dive, 2025. *Used for:* Siemens Energy capacity: about 35 large and 80 medium gas turbines a year, adding 15 and 20
 - `vsp_cost_model`: [Clinical outcomes and cost analysis of fibula free flaps: CAD/CAM versus conventional technique](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC9224908/). PMC9224908, 2022. *Used for:* patient-specific mandible plates and cutting guides made within 10 business days at one US center; CAD/CAM cost comparable to freehand
+- `wec_ambn_2024`: [Westinghouse's additive manufacturing innovation improves safety and efficiency in operating nuclear reactors](https://info.westinghousenuclear.com/news/westinghouses-additive-manufacturing-innovation-improves-safety-and-efficiency-in-operating-nuclear-reactors). Westinghouse Electric Company (press release), 2024-06-26. *Used for:* 'increases bottom nozzle debris resistance from 65% to 96%' (in testing); four lead test assemblies at Farley, Q1 2024
 - `wna_econ`: [Economics of nuclear power](https://world-nuclear.org/information-library/economic-aspects/economics-of-nuclear-power). World Nuclear Association, 2025. *Used for:* indicative fabrication cost $300/kgU (via fission_anchors)
 - `wna_fab`: [Nuclear fuel and its fabrication](https://world-nuclear.org/information-library/nuclear-fuel-cycle/conversion-enrichment-and-fabrication/fuel-fabrication). World Nuclear Association, 2025. *Used for:* 7,000 t a year of LWR fuel; the fuel vendors outside the US (via fission_anchors)
 - `wna_us_fuel`: [US nuclear fuel cycle](https://world-nuclear.org/information-library/country-profiles/countries-t-z/usa-nuclear-fuel-cycle). World Nuclear Association, 2026. *Used for:* US fabrication plants: Westinghouse Columbia SC 1,600 t/yr (PWR and BWR), Framatome Richland WA 1,200 t/yr, GNF Wilmington NC 1,000 t/yr (BWR)
