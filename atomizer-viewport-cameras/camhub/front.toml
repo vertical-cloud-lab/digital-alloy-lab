@@ -1,0 +1,42 @@
+# camhub settings for the front viewport unit: the HQ camera (imx477, M12 lens) and the Module 3 Wide (imx708),
+# side by side on the 5 in 800 x 480 HDMI panel, and one unlisted YouTube stream per camera.
+# The copy on the Pi (/etc/viewport-viewer/camhub.toml, mode 600) also has youtube.lambda_url. Never commit that.
+
+[screen]
+rotate = 0      # degrees clockwise: 90 or 270 for a panel mounted on its side
+labels = true   # each tile's label, top left
+
+# One [[camera]] per camera, in screen order (left to right, or top to bottom on a portrait screen).
+[[camera]]
+name = "hq"          # the feed's name: vision code reads it with frameshare.Reader("hq")
+sensor = "imx477"    # model name from `rpicam-hello --list-cameras`, or a camera number
+label = "HQ"
+fps = 30
+mode = "2028:1520"   # sensor mode: the whole field of view, 2x2 binned. Leave it out to pick one automatically.
+
+[[camera]]
+name = "wide"
+sensor = "imx708"
+label = "wide"
+fps = 30
+mode = "2304:1296"
+
+[youtube]
+# lambda_url = "https://<id>.lambda-url.<region>.on.aws/"   # the lab's streaming Lambda: on the Pi only
+privacy = "unlisted"   # private, unlisted or public
+resolution = "720p"
+fps = 5                # lower the streams' frame rate or size before the screen's
+bitrate = "1500k"
+
+# One [[youtube.stream]] per camera to stream. The Lambda titles a broadcast "<title> stream <cam_name>, <time>",
+# and its "end" ends every live broadcast whose title contains <title>. So no title may appear inside another
+# device's, and none may contain "atomizer" (the room camera's).
+[[youtube.stream]]
+camera = "hq"
+title = "rePowder front HQ cam"
+cam_name = "hq"
+
+[[youtube.stream]]
+camera = "wide"
+title = "rePowder front wide cam"
+cam_name = "wide"
