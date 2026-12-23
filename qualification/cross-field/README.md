@@ -545,7 +545,9 @@ so the route is a new alloy's:
   Two fit side by side on the 400 x 400 mm plate of an EOS M 400-4, the machine Siemens Energy used, so E2-T01's four
   vanes take two builds. Each build is 250 mm tall and an estimated 50-100 machine hours, by EOS's published IN718
   rate. That puts E2-T01 at $25,000-98,000 (est.) with HIP, heat treatment and machining, rather than at the
-  coupon-build rate. The row's `estimate_method` gives the assumptions.
+  coupon-build rate. The row's `estimate_method` gives the assumptions. At 305 mm long, the vane also needs a
+  large-part CT, so E2-T02 scans the four at R-CT-L, the rate N1-T02 uses for the 214 mm nozzle: $12,000-48,000 and
+  10-30 days (est.).
 
 **Reduced route.** Print a published alloy whose database a partner already holds (ABD-900AM has more than 67,000 h of
 creep data, [AM-EPRI 2024](https://doi.org/10.31399/asm.cp.am-epri-2024p0074)). The program then needs only an
@@ -758,6 +760,25 @@ Westinghouse's public route for printed fuel hardware comes from its thimble plu
   in April 2021 for three full cycles and come out in April 2027 for examination at ORNL. ORNL calls them "the
   first-ever additively manufactured safety-related parts/components to go into a nuclear reactor"
   ([ORNL/TM-2021/2210](https://doi.org/10.2172/1824955), section 2.5.2).
+- **One nozzle per build.** The nuclear field file's grade C nozzle is 214.0 x 214.0 x 70.0 mm and 577.7 cm3, about
+  4.7 kg of 718
+  ([`RECONSTRUCTION.md`](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/d9014e48389786574d156a84aec4c579cd5c0dcd/reference-parts/nuclear-fission/westinghouse-am-bottom-nozzle-ambn-farley/RECONSTRUCTION.md);
+  its 68 mm height is an estimate, +-15 mm).
+  - **The machine.** Westinghouse "owns one (1) EOS M 290 machine for printing in metal with access to additional
+    machines at the same facility", with a 250 x 250 x 325 mm build volume
+    ([ML23324A243](https://www.nrc.gov/docs/ML2332/ML23324A243.pdf), slide 5). The slides name no larger machine, no
+    other public source found here does, and a 400 x 400 mm plate (EOS M 400-4) would also take only one.
+  - **How many fit.** Standing on its legs, one nozzle fills the M 290's plate. On their sides three would fit, but the
+    10.4 mm cells would then print as flat, unsupported roofs (judgment).
+  - **N1-T01's three nozzles therefore take three builds.** Each is an estimated 70-140 machine hours, from EOS's IN718
+    rate on the M 290 (4.2 mm3/s at 40 um,
+    [data sheet](https://eos.info/05-datasheet-images/Assets_MDS_Metal/EOS_NickelAlloy_IN718/Material_DataSheet_EOS_NickelAlloy_IN718_en.pdf)).
+    With heat treatment and machining the row comes to $40,500-159,000 and 30-80 days (est.). It was two builds at the
+    coupon-build rate.
+  - **The 8 lead use nozzles (N1-T10) are a build each too,** so `R-LUAFAB` is now $17,300-71,000 a nozzle (est.). It
+    had been built on the field file's $4,000-13,000 per nozzle, which is a nozzle's value at volume (3-10 % of an
+    assembly's fabrication price), not a cost from machine time. At R-BUILD's service-bureau rate, one M 290 build
+    alone costs more than that value; an in-house machine hour costs less (estimate).
 
 **Reduced route.** A second printed nozzle design from the same vendor, machine and powder reuses the material data
 (irradiated tensile, autoclave) and repeats only the nozzle and loop tests and lead use (judgment). That saves
@@ -857,6 +878,24 @@ None of the three fields asks for A- or B-basis values for these parts.
   is an accredited lab's.
 - **Rows priced as a whole.** Process validation, the envelope software, NQA-1 records, loop campaigns, rig campaigns
   and reviews are each priced as a whole, with the reasoning in `estimate_method`.
+- **Whole parts are sized on their reconstructions and the machine each row names.**
+  - **Builds that run past `R-BUILD`'s 10-40 machine hours** are priced from machine hours, at its $150-300/h, by
+    scaling EOS's published IN718 rates:
+    - E2-T01: two vanes a build on an EOS M 400-4;
+    - N1-T01 and N1-T10 (`R-LUAFAB`): one nozzle a build on Westinghouse's EOS M 290.
+  - **The other whole-part builds fit `R-BUILD`:**
+    - E1-T01: four 87 mm injectors in one build.
+    - I1-T01: about 20 cages of 28 x 9 x 10 mm a build.
+    - N2-T01: 20 capsule sets on one plate, as ORNL printed 20 sets in 17 h. The 64 mm capsules also stand on the
+      Aconity MIDI's 170 mm plate.
+    - I3-T01: 24 plates in one build. The representative plate is 86 x 29 x 2.5 mm. A straight 320 mm plate, the
+      longest the envelope allows, needs the diagonal of a 250 x 250 mm plate or a larger machine; the contract
+      manufacturer's machine isn't named.
+  - **CT goes by size:**
+    - coupon-scale micro-CT on the Versa 620 (`R-CT-C`) for the 28 mm cages and the 64 mm capsules;
+    - `R-CT-P` for parts under about 100 mm, such as E1's 87 mm injector;
+    - `R-CT-L` for N1's 214 mm nozzle and E2's 305 mm vane.
+  - **3D scans** of I3's plates fit `R-METROLOGY`'s 0.25-2 h a part, even at 320 mm (judgment).
 - **Durations** are lab queue plus run time, by judgment, with published anchors where they exist:
   - FDA's review: 112 calendar days on average (MDUFA V goal).
   - NAMSA puts a full ISO 10993 panel at 3-18 months (vendor estimate).
@@ -1007,8 +1046,9 @@ The hand-off allowed two swaps if the data argued for them. Neither is made, and
   - E3S Web Conf. 663 papers 01011 and 01012, and Siemens' 2018 release on the Philippsthal burner;
   - the HYFLEXPOWER releases;
   - the Siemens framework paper on material data cost;
-  - for sizing E2-T01's builds, EOS's M 400-4 system data sheet and IN718 material data sheet, and thread 2's grade C
-    vane reconstruction (PR 641);
+  - for sizing the whole-part builds: EOS's M 400-4 system data sheet and IN718 material data sheet (its M 400-4 and
+    M 290 rates), thread 2's grade C vane reconstruction (PR 641) for E2-T01 and E2-T02, and the nuclear field file's
+    AMBN reconstruction with Westinghouse's 2023 NRC slides (one EOS M 290) for N1-T01 and N1-T10;
   - for creep extrapolation, ANL-AMMT-028's statement of ASME practice and ISO 6303:1981 (clause 4.5.4 and Table 2, in
     the publisher's public preview).
 - **This wave's field files:** energy (PR 618), medical implants (PR 600), nuclear fission (PR 589), pinned to the
