@@ -1,0 +1,85 @@
+2 | Raspberry Pi Pico 2 | A1 | C41407547 | Raspberry Pi Pico 2 | - | {} | expand | LCSCstock | 44 | JLCstock | 44 | ok | 
+3 | 33uF 100V | C1 | C45162 | RVT2A330M1010 | SMD | {'Capacitance': '33uF', 'Tolerance': '±20%', 'Voltage Rating': '100V'} | expand | LCSCstock | 7835 | JLCstock | 7838 | ok | 
+4 | 2.2uF 100V | C2,C3 | C55151 | CL32B225KCJSNNE | 1210 | {'Capacitance': '2.2uF', 'Tolerance': '±10%', 'Voltage Rating': '100V', 'Temperature Coefficient': 'X7R'} | expand | LCSCstock | 6185 | JLCstock | 25707 | ok | 
+5 | 22uF | C4,C5,C20 | C12891 | CL31A226KAHNNNE | 1206 | {'Capacitance': '22uF', 'Tolerance': '±10%', 'Voltage Rating': '25V', 'Temperature Coefficient': 'X5R'} | base | LCSCstock | 571920 | JLCstock | 2155236 | ok | 
+6 | 2.2nF | C6 | C1604 | 0603B222K500NT | 0603 | {'Capacitance': '2.2nF', 'Tolerance': '±10%', 'Voltage Rating': '50V', 'Temperature Coefficient': 'X7R'} | base | LCSCstock | 319600 | JLCstock | 912160 | ok | 
+7 | 3.3nF | C7 | C1613 | CL10B332KB8NNNC | 0603 | {'Capacitance': '3.3nF', 'Tolerance': '±10%', 'Voltage Rating': '50V', 'Temperature Coefficient': 'X7R'} | base | LCSCstock | 172140 | JLCstock | 433915 | ok | 
+8 | 100nF | C8,C15,C16,C17,C22,C23,C24,C25,C26,C27,C | C14663 | CC0603KRX7R9BB104 | 0603 | {'Capacitance': '100nF', 'Tolerance': '±10%', 'Voltage Rating': '50V', 'Temperature Coefficient': 'X7R'} | base | LCSCstock | 999200 | JLCstock | 36565236 | ok | 
+9 | 10uF | C10,C18,C19,C33,C36 | C15850 | CL21A106KAYNNNE | 0805 | {'Capacitance': '10uF', 'Tolerance': '±10%', 'Voltage Rating': '25V', 'Temperature Coefficient': 'X5R'} | base | LCSCstock | 1513080 | JLCstock | 9052659 | ok | 
+10 | 1nF C0G | C14,C43,C63 | C106246 | CC0603JRNPO9BN102 | 0603 | {'Capacitance': '1nF', 'Tolerance': '±5%', 'Voltage Rating': '50V', 'Temperature Coefficient': 'NP0'} | expand | LCSCstock | 701800 | JLCstock | 839822 | ok | 
+11 | 4.7nF 1kV | C32 | C9192 | 1206B472K102NT | 1206 | {'Capacitance': '4.7nF', 'Tolerance': '±10%', 'Voltage Rating': '1kV', 'Temperature Coefficient': 'X7R'} | expand | LCSCstock | 82500 | JLCstock | 138145 | ok | 
+12 | 10uF 25V | C34 | C15850 | CL21A106KAYNNNE | 0805 | {'Capacitance': '10uF', 'Tolerance': '±10%', 'Voltage Rating': '25V', 'Temperature Coefficient': 'X5R'} | base | LCSCstock | 1513080 | JLCstock | 9052659 | ok | 
+13 | 1uF | C35,C40,C41 | C28323 | CL21B105KBFNNNE | 0805 | {'Capacitance': '1uF', 'Tolerance': '±10%', 'Voltage Rating': '50V', 'Temperature Coefficient': 'X7R'} | base | LCSCstock | 1199050 | JLCstock | 4870047 | ok | 
+14 | 22pF C0G | C44 | C1653 | CL10C220JB8NNNC | 0603 | {'Capacitance': '22pF', 'Tolerance': '±5%', 'Voltage Rating': '50V', 'Temperature Coefficient': 'C0G'} | base | LCSCstock | 1100200 | JLCstock | 3017207 | ok | 
+15 | 1uF 25V | C46,C49 | C28323 | CL21B105KBFNNNE | 0805 | {'Capacitance': '1uF', 'Tolerance': '±10%', 'Voltage Rating': '50V', 'Temperature Coefficient': 'X7R'} | base | LCSCstock | 1199050 | JLCstock | 4870047 | ok | 
+16 | 100nF X7R | C52 | C14663 | CC0603KRX7R9BB104 | 0603 | {'Capacitance': '100nF', 'Tolerance': '±10%', 'Voltage Rating': '50V', 'Temperature Coefficient': 'X7R'} | base | LCSCstock | 999200 | JLCstock | 36565236 | ok | 
+17 | 1uF 50V X7R | C60,C61 | C1848 | CL31B105KBHNNNE | 1206 | {'Capacitance': '1uF', 'Tolerance': '±10%', 'Voltage Rating': '50V', 'Temperature Coefficient': 'X7R'} | base | LCSCstock | 363930 | JLCstock | 915700 | ok | 
+18 | 3.3uF 50V X7R | C62 | C342695 | C3216X7R1H335KT000E | 1206 | {'Capacitance': '3.3uF', 'Tolerance': '±10%', 'Voltage Rating': '50V', 'Temperature Coefficient': 'X7R'} | expand | LCSCstock | 1705 | JLCstock | 1708 | ok | 
+19 | SS210 | D1 | C14996 | SS210 | SMA(DO-214AC) | {} | base | LCSCstock | 584450 | JLCstock | 594445 | ok | 
+20 | SMBJ58A | D2 | C135085 | SMBJ58A-13-F | SMB | {} | expand | LCSCstock | 29655 | JLCstock | 29655 | ok | 
+21 | B5819W | D3 | C8598 | B5819W SL | SOD-123 | {} | base | LCSCstock | 923780 | JLCstock | 1472728 | ok | 
+22 | LED green | D4,D7,D8,D41,D42,D43,D60,D61,D62 | C12624 | KT-0603G | 0603 | {} | expand | LCSCstock | 320750 | JLCstock | 331259 | ok | 
+23 | LED red | D5,D9 | C2286 | KT-0603R | 0603 | {} | base | LCSCstock | 6690200 | JLCstock | 9208741 | ok | 
+24 | LED yellow | D6 | C2287 | KT-0603Y | 0603 | {} | expand | LCSCstock | 109050 | JLCstock | 109080 | ok | 
+25 | SMAJ12A | D10 | C113957 | SMAJ12A | DO-214AC(SMA) | {} | expand | LCSCstock | 75940 | JLCstock | 78682 | ok | 
+26 | SMAJ15A | D11 | C113958 | SMAJ15A | DO-214AC(SMA) | {} | expand | LCSCstock | 80640 | JLCstock | 80646 | ok | 
+27 | SM712 | D20,D21,D22,D23,D25 | C32677 | PSM712-LF-T7 | SOT-23 | {} | base | LCSCstock | 76745 | JLCstock | 145128 | ok | 
+28 | 1N4148W | D51,D52,D53,D54 | C81598 | 1N4148W | SOD-123 | {} | base | LCSCstock | 1438800 | JLCstock | 2843795 | ok | 
+29 | 1A 63V fast | F1 | C151135 | 0466001.NRHF | 1206 | {} | expand | LCSCstock | 73060 | JLCstock | 73913 | ok | 
+30 | 24 V in | J1 | C441204 | KF2EDGR-5.08-2P | Through Hole,Right Angle,P=5.08mm | {'Voltage Rating': '300V'} | expand | LCSCstock | 16860 | JLCstock | 16867 | ok | 
+31 | DB-25 female (XY2-100) | J2 | C77838 | DS1037-25FNAKT74-0CC | Through Hole,Right Angle | {'Voltage Rating': '-'} | expand | LCSCstock | 5 | JLCstock | 530 | ok | 
+32 | Laser | J3 | C441184 | KF2EDGR-3.81-4P | Through Hole,Right Angle,P=3.81mm | {'Voltage Rating': '300V'} | expand | LCSCstock | 21780 | JLCstock | 23816 | ok | 
+33 | Status in | J4 | C441185 | KF2EDGR-3.81-5P | Through Hole,Right Angle,P=3.81mm | {'Voltage Rating': '300V'} | expand | LCSCstock | 6845 | JLCstock | 7487 | ok | 
+34 | RESET (panel) | J9 | C492401 | PZ254V-11-02P | Through Hole,P=2.54mm | {} | expand | LCSCstock | 499150 | JLCstock | 547930 | ok | 
+35 | SERVICE | JP1 | C492401 | PZ254V-11-02P | Through Hole,P=2.54mm | {} | expand | LCSCstock | 499150 | JLCstock | 547930 | ok | 
+36 | T_MAX 430 ms | JP2 | C492401 | PZ254V-11-02P | Through Hole,P=2.54mm | {} | expand | LCSCstock | 499150 | JLCstock | 547930 | ok | 
+37 | 33uH | L1 | C83451 | SWPA6045S330MT | SMD,6x6mm | {'Tolerance': '±20%'} | expand | LCSCstock | None | JLCstock | 1621 | ok | 
+38 | B0505S-1WR3 | PS1 | C512048 | B0505S-1WR3 | SIP,11.6x6mm | {} | expand | LCSCstock | 1550 | JLCstock | 6361 | ok | 
+39 | B0512S-1WR3 | PS2 | C7465188 | B0512S-1WR3 | SIP,11.7x6mm | {} | expand | LCSCstock | 7304 | JLCstock | 7304 | ok | 
+40 | 2N7002 | Q1,Q2 | C8545 | 2N7002 | SOT-23 | {} | base | LCSCstock | 3914550 | JLCstock | 4568202 | ok | 
+41 | 31.6k 1% | R1,R3 | C25967 | 0603WAF3162T5E | 0603 | {'Resistance': '31.6kΩ', 'Tolerance': '±1%', 'Voltage Rating': '75V', 'Temperature Coefficient': '±100ppm/℃', 'Power(Watts)': '100mW'} | expand | LCSCstock | 129200 | JLCstock | 168818 | ok | 
+42 | 10k 1% | R2 | C25804 | 0603WAF1002T5E | 0603 | {'Resistance': '10kΩ', 'Tolerance': '±1%', 'Voltage Rating': '75V', 'Temperature Coefficient': '±100ppm/℃', 'Power(Watts)': '100mW'} | base | LCSCstock | 4369200 | JLCstock | 44985297 | ok | 
+43 | 100k 1% | R4,R61 | C25803 | 0603WAF1003T5E | 0603 | {'Resistance': '100kΩ', 'Tolerance': '±1%', 'Voltage Rating': '75V', 'Temperature Coefficient': '±100ppm/℃', 'Power(Watts)': '100mW'} | base | LCSCstock | 8110500 | JLCstock | 17043010 | ok | 
+44 | 13.7k 1% | R5 | C2930064 | FRC0603F1372TS | 0603 | {'Resistance': '13.7kΩ', 'Tolerance': '±1%', 'Voltage Rating': '75V', 'Temperature Coefficient': '±100ppm/℃', 'Power(Watts)': '100mW'} | expand | LCSCstock | 156100 | JLCstock | 166821 | ok | 
+45 | 100k | R6,R8,R9,R30 | C25803 | 0603WAF1003T5E | 0603 | {'Resistance': '100kΩ', 'Tolerance': '±1%', 'Voltage Rating': '75V', 'Temperature Coefficient': '±100ppm/℃', 'Power(Watts)': '100mW'} | base | LCSCstock | 8110500 | JLCstock | 17043010 | ok | 
+46 | 2.2k | R7,R24 | C4190 | 0603WAF2201T5E | 0603 | {'Resistance': '2.2kΩ', 'Tolerance': '±1%', 'Voltage Rating': '75V', 'Temperature Coefficient': '±100ppm/℃', 'Power(Watts)': '100mW'} | base | LCSCstock | 2401600 | JLCstock | 4920731 | ok | 
+47 | 30.1k 1% | R10 | C137745 | RC0603FR-0730K1L | 0603 | {'Resistance': '30.1kΩ', 'Tolerance': '±1%', 'Voltage Rating': '75V', 'Temperature Coefficient': '±100ppm/℃', 'Power(Watts)': '100mW'} | expand | LCSCstock | 318900 | JLCstock | 337917 | ok | 
+48 | 10k | R11,R33,R35,R51,R52,R53,R54,R63,R66 | C25804 | 0603WAF1002T5E | 0603 | {'Resistance': '10kΩ', 'Tolerance': '±1%', 'Voltage Rating': '75V', 'Temperature Coefficient': '±100ppm/℃', 'Power(Watts)': '100mW'} | base | LCSCstock | 4369200 | JLCstock | 44985297 | ok | 
+49 | 150R | R12,R13 | C22808 | 0603WAF1500T5E | 0603 | {'Resistance': '150Ω', 'Tolerance': '±1%', 'Voltage Rating': '75V', 'Temperature Coefficient': '±100ppm/℃', 'Power(Watts)': '100mW'} | base | LCSCstock | 714500 | JLCstock | 1357420 | ok | 
+50 | 1k | R14,R15,R18,R19,R31,R32,R62,R64,R65,R67, | C21190 | 0603WAF1001T5E | 0603 | {'Resistance': '1kΩ', 'Tolerance': '±1%', 'Voltage Rating': '75V', 'Temperature Coefficient': '±100ppm/℃', 'Power(Watts)': '100mW'} | base | LCSCstock | 6344700 | JLCstock | 31603929 | ok | 
+51 | 47R | R16,R17 | C23182 | 0603WAF470JT5E | 0603 | {'Resistance': '47Ω', 'Tolerance': '±1%', 'Voltage Rating': '75V', 'Temperature Coefficient': '±100ppm/℃', 'Power(Watts)': '100mW'} | base | LCSCstock | 0 | JLCstock | 647467 | ok | 
+52 | 120R | R20 | C22787 | 0603WAF1200T5E | 0603 | {'Resistance': '120Ω', 'Tolerance': '±1%', 'Voltage Rating': '75V', 'Temperature Coefficient': '±100ppm/℃', 'Power(Watts)': '100mW'} | base | LCSCstock | 1692800 | JLCstock | 3322056 | ok | 
+53 | 680R | R21,R22 | C23228 | 0603WAF6800T5E | 0603 | {'Resistance': '680Ω', 'Tolerance': '±1%', 'Voltage Rating': '75V', 'Temperature Coefficient': '±100ppm/℃', 'Power(Watts)': '100mW'} | base | LCSCstock | 224300 | JLCstock | 1031927 | ok | 
+54 | 1M | R23 | C17514 | 0805W8F1004T5E | 0805 | {'Resistance': '1MΩ', 'Tolerance': '±1%', 'Voltage Rating': '150V', 'Temperature Coefficient': '±100ppm/℃', 'Power(Watts)': '125mW'} | base | LCSCstock | 712200 | JLCstock | 1735843 | ok | 
+55 | 1.00k 0.1% | R26 | C110776 | RT0603BRD071KL | 0603 | {'Resistance': '1kΩ', 'Tolerance': '±0.1%', 'Voltage Rating': '75V', 'Temperature Coefficient': '±25ppm/℃', 'Power(Watts)': '100mW'} | expand | LCSCstock | 321000 | JLCstock | 711976 | ok | 
+56 | 30.1k 0.1% | R27 | C705764 | RT0603BRD0730K1L | 0603 | {'Resistance': '30.1kΩ', 'Tolerance': '±0.1%', 'Voltage Rating': '75V', 'Temperature Coefficient': '±25ppm/℃', 'Power(Watts)': '100mW'} | expand | LCSCstock | 8700 | JLCstock | 9979 | ok | 
+57 | 10.0k 0.1% | R28 | C95204 | RT0603BRD0710KL | 0603 | {'Resistance': '10kΩ', 'Tolerance': '±0.1%', 'Voltage Rating': '75V', 'Temperature Coefficient': '±25ppm/℃', 'Power(Watts)': '100mW'} | expand | LCSCstock | 479480 | JLCstock | 1840594 | ok | 
+58 | 49.9R | R29 | C23185 | 0603WAF499JT5E | 0603 | {'Resistance': '49.9Ω', 'Tolerance': '±1%', 'Voltage Rating': '75V', 'Temperature Coefficient': '±100ppm/℃', 'Power(Watts)': '100mW'} | base | LCSCstock | 355900 | JLCstock | 1243271 | ok | 
+59 | 100R | R34 | C22775 | 0603WAF1000T5E | 0603 | {'Resistance': '100Ω', 'Tolerance': '±1%', 'Voltage Rating': '75V', 'Temperature Coefficient': '±100ppm/℃', 'Power(Watts)': '100mW'} | base | LCSCstock | 3433800 | JLCstock | 11971794 | ok | 
+60 | 4.7k | R36 | C23162 | 0603WAF4701T5E | 0603 | {'Resistance': '4.7kΩ', 'Tolerance': '±1%', 'Voltage Rating': '75V', 'Temperature Coefficient': '±100ppm/℃', 'Power(Watts)': '100mW'} | base | LCSCstock | 9846900 | JLCstock | 22741427 | ok | 
+61 | 0R | R37 | C17477 | 0805W8F0000T5E | 0805 | {'Resistance': '0Ω', 'Tolerance': '±1%', 'Voltage Rating': '150V', 'Temperature Coefficient': '±800ppm/℃', 'Power(Watts)': '125mW'} | base | LCSCstock | 2551200 | JLCstock | 5094484 | ok | 
+62 | 49.9k 1% | R38 | C23184 | 0603WAF4992T5E | 0603 | {'Resistance': '49.9kΩ', 'Tolerance': '±1%', 'Voltage Rating': '75V', 'Temperature Coefficient': '±100ppm/℃', 'Power(Watts)': '100mW'} | base | LCSCstock | 516700 | JLCstock | 817842 | ok | 
+63 | 4.7k | R41,R42,R43 | C17936 | 1206W4F4701T5E | 1206 | {'Resistance': '4.7kΩ', 'Tolerance': '±1%', 'Voltage Rating': '200V', 'Temperature Coefficient': '±100ppm/℃', 'Power(Watts)': '250mW'} | base | LCSCstock | 1208500 | JLCstock | 2116564 | ok | 
+64 | 470R | R44 | C114945 | RC1206FR-07470RL | 1206 | {'Resistance': '470Ω', 'Tolerance': '±1%', 'Voltage Rating': '200V', 'Temperature Coefficient': '±100ppm/℃', 'Power(Watts)': '250mW'} | expand | LCSCstock | 532900 | JLCstock | 586568 | ok | 
+65 | 249k 1% | R60 | C2933177 | FRC0603F2493TS | 0603 | {'Resistance': '249kΩ', 'Tolerance': '±1%', 'Voltage Rating': '75V', 'Temperature Coefficient': '±100ppm/℃', 'Power(Watts)': '100mW'} | expand | LCSCstock | 528800 | JLCstock | 544196 | ok | 
+66 | RESET | SW2 | C318884 | TS-1187A-B-A-B | SMD-4P,5.1x5.1mm | {'Voltage Rating': '12V'} | base | LCSCstock | 313100 | JLCstock | 625821 | ok | 
+67 | LM5164DDAR | U1 | C477928 | LM5164DDAR | SO-8-EP | {} | expand | LCSCstock | 1839 | JLCstock | 4314 | ok | 
+68 | 74LVC1G123 | U10,U12,U51,U52 | C77273 | 74LVC1G123DC,125 | VSSOP-8 | {} | expand | LCSCstock | 1182 | JLCstock | 1182 | ok | 
+69 | 74LVC1G08 | U11,U13,U54 | C7666 | SN74LVC1G08DBVR | SOT-23-5 | {} | expand | LCSCstock | 225410 | JLCstock | 227338 | ok | 
+70 | 6N137S | U20,U21 | C16496 | 6N137S(TA) | SOP-8-2.54mm | {} | expand | LCSCstock | 164900 | JLCstock | 176675 | ok | 
+71 | 78L05 | U22 | C347258 | 78L05 | SOT-89-3 | {} | expand | LCSCstock | 658260 | JLCstock | 669063 | ok | 
+72 | CA-IS3741LW | U23 | C428891 | CA-IS3741LW | SOIC-16-300mil | {} | expand | LCSCstock | 1422 | JLCstock | 2453 | ok | 
+73 | DAC8551IADGKR | U24 | C524800 | DAC8551IADGKR | VSSOP-8-0.65mm | {} | expand | LCSCstock | 2701 | JLCstock | 2886 | ok | 
+74 | REF3025 | U25 | C11334 | REF3025AIDBZR | SOT-23 | {'Tolerance': '±0.2%'} | expand | LCSCstock | 26128 | JLCstock | 30505 | ok | 
+75 | OPA197IDR | U26 | C79274 | OPA197IDR | SOIC-8 | {} | expand | LCSCstock | 15517 | JLCstock | 15649 | ok | 
+76 | UCC27517DBVR | U27 | C99395 | UCC27517DBVR | SOT-23-5 | {} | expand | LCSCstock | 25255 | JLCstock | 32301 | ok | 
+77 | AMS1117-3.3 | U30 | C6186 | AMS1117-3.3 | SOT-223 | {} | base | LCSCstock | 84210 | JLCstock | 555825 | ok | 
+78 | CA-IS3740HW | U31 | C528653 | CA-IS3740HW | SOIC-16-WB | {} | expand | LCSCstock | 438 | JLCstock | 3966 | ok | 
+79 | CA-IS3722HS | U32 | C428879 | CA-IS3722HS | SOIC-8 | {} | expand | LCSCstock | 16225 | JLCstock | 26683 | ok | 
+80 | SP3485EN | U33,U34,U35,U36,U38 | C8963 | SP3485EN-L/TR | SOIC-8 | {} | base | LCSCstock | 170740 | JLCstock | 338735 | ok | 
+81 | EL357N(A) | U41,U42,U43,U44 | C359074 | EL357N(A)(TA)-VG | SOP-4-2.54mm | {} | expand | LCSCstock | 21115 | JLCstock | 31881 | ok | 
+82 | 74LVC1G02 | U50 | C16360 | SN74LVC1G02DBVR | SOT-23-5 | {} | expand | LCSCstock | 0 | JLCstock | 3 | ok | 
+83 | 74LVC3G14 | U53 | C98856 | SN74LVC3G14DCUR | VSSOP-8-0.5mm | {} | expand | LCSCstock | 16800 | JLCstock | 16803 | ok | 
+84 | 74LVC1G11 | U55,U57 | C22046 | SN74LVC1G11DBVR | SOT-23-6 | {} | expand | LCSCstock | 31995 | JLCstock | 31988 | ok | 
+85 | 74LVC1G175 | U56 | C128412 | SN74LVC1G175DBVR | SOT-23-6 | {} | expand | LCSCstock | 44005 | JLCstock | 44338 | ok | 
+rows with issues: 0

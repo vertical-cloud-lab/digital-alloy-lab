@@ -1,0 +1,269 @@
+U10 VSSOP-8_2.3x2mm_P0.5mm at [66.0, 13.0, 0.0] F.Cu
+    pad 1   local(-1.400,-0.750) size(1.250,0.350) roundrect GND 
+    pad 2   local(-1.400,-0.250) size(1.250,0.350) roundrect XY_SYNC 
+    pad 3   local(-1.400, 0.250) size(1.250,0.350) roundrect WD_CLR 
+    pad 4   local(-1.400, 0.750) size(1.250,0.350) roundrect GND 
+    pad 5   local( 1.400, 0.750) size(1.250,0.350) roundrect SYNC_OK 
+    pad 6   local( 1.400, 0.250) size(1.250,0.350) roundrect WDS_C 
+    pad 7   local( 1.400,-0.250) size(1.250,0.350) roundrect WDS_RC 
+    pad 8   local( 1.400,-0.750) size(1.250,0.350) roundrect +3V3 
+U12 VSSOP-8_2.3x2mm_P0.5mm at [66.0, 23.0, 0.0] F.Cu
+    pad 1   local(-1.400,-0.750) size(1.250,0.350) roundrect GND 
+    pad 2   local(-1.400,-0.250) size(1.250,0.350) roundrect WD_HB 
+    pad 3   local(-1.400, 0.250) size(1.250,0.350) roundrect WD_CLR 
+    pad 4   local(-1.400, 0.750) size(1.250,0.350) roundrect GND 
+    pad 5   local( 1.400, 0.750) size(1.250,0.350) roundrect HB_OK 
+    pad 6   local( 1.400, 0.250) size(1.250,0.350) roundrect WDH_C 
+    pad 7   local( 1.400,-0.250) size(1.250,0.350) roundrect WDH_RC 
+    pad 8   local( 1.400,-0.750) size(1.250,0.350) roundrect +3V3 
+U51 VSSOP-8_2.3x2mm_P0.5mm at [74.0, 31.0, 0.0] F.Cu
+    pad 1   local(-1.400,-0.750) size(1.250,0.350) roundrect IN4 
+    pad 2   local(-1.400,-0.250) size(1.250,0.350) roundrect +3V3 
+    pad 3   local(-1.400, 0.250) size(1.250,0.350) roundrect WD_CLR 
+    pad 4   local(-1.400, 0.750) size(1.250,0.350) roundrect GND 
+    pad 5   local( 1.400, 0.750) size(1.250,0.350) roundrect P2_OK 
+    pad 6   local( 1.400, 0.250) size(1.250,0.350) roundrect HBP_C 
+    pad 7   local( 1.400,-0.250) size(1.250,0.350) roundrect HBP_RC 
+    pad 8   local( 1.400,-0.750) size(1.250,0.350) roundrect +3V3 
+U52 VSSOP-8_2.3x2mm_P0.5mm at [84.0, 31.0, 0.0] F.Cu
+    pad 1   local(-1.400,-0.750) size(1.250,0.350) roundrect GND 
+    pad 2   local(-1.400,-0.250) size(1.250,0.350) roundrect GATE_DRV 
+    pad 3   local(-1.400, 0.250) size(1.250,0.350) roundrect GATE_DRV 
+    pad 4   local(-1.400, 0.750) size(1.250,0.350) roundrect GND 
+    pad 5   local( 1.400, 0.750) size(1.250,0.350) roundrect DWELL_WIN 
+    pad 6   local( 1.400, 0.250) size(1.250,0.350) roundrect DW_C 
+    pad 7   local( 1.400,-0.250) size(1.250,0.350) roundrect DW_RC 
+    pad 8   local( 1.400,-0.750) size(1.250,0.350) roundrect +3V3 
+U11 SOT-23-5 at [78.0, 18.0, 0.0] F.Cu
+    pad 1   local(-1.137,-0.950) size(1.325,0.600) roundrect SYNC_OK 
+    pad 2   local(-1.137, 0.000) size(1.325,0.600) roundrect HB_OK 
+    pad 3   local(-1.137, 0.950) size(1.325,0.600) roundrect GND 
+    pad 4   local( 1.137, 0.950) size(1.325,0.600) roundrect ARM 
+    pad 5   local( 1.137,-0.950) size(1.325,0.600) roundrect +3V3 
+U13 SOT-23-5 at [88.0, 18.0, 0.0] F.Cu
+    pad 1   local(-1.137,-0.950) size(1.325,0.600) roundrect GATE_REQ 
+    pad 2   local(-1.137, 0.000) size(1.325,0.600) roundrect ARM 
+    pad 3   local(-1.137, 0.950) size(1.325,0.600) roundrect GND 
+    pad 4   local( 1.137, 0.950) size(1.325,0.600) roundrect GATE_DRV 
+    pad 5   local( 1.137,-0.950) size(1.325,0.600) roundrect +3V3 
+U54 SOT-23-5 at [88.0, 38.5, 0.0] F.Cu
+    pad 1   local(-1.137,-0.950) size(1.325,0.600) roundrect GATE_DRV 
+    pad 2   local(-1.137, 0.000) size(1.325,0.600) roundrect NDWELL 
+    pad 3   local(-1.137, 0.950) size(1.325,0.600) roundrect GND 
+    pad 4   local( 1.137, 0.950) size(1.325,0.600) roundrect FAULT_RAW 
+    pad 5   local( 1.137,-0.950) size(1.325,0.600) roundrect +3V3 
+U50 SOT-23-5 at [66.0, 31.0, 0.0] F.Cu
+    pad 1   local(-1.137,-0.950) size(1.325,0.600) roundrect IN1 
+    pad 2   local(-1.137, 0.000) size(1.325,0.600) roundrect IN2 
+    pad 3   local(-1.137, 0.950) size(1.325,0.600) roundrect GND 
+    pad 4   local( 1.137, 0.950) size(1.325,0.600) roundrect P1_OK 
+    pad 5   local( 1.137,-0.950) size(1.325,0.600) roundrect +3V3 
+U53 VSSOP-8_2.3x2mm_P0.5mm at [92.0, 31.0, 0.0] F.Cu
+    pad 1   local(-1.400,-0.750) size(1.250,0.350) roundrect DWELL_WIN 
+    pad 2   local(-1.400,-0.250) size(1.250,0.350) roundrect NFAULT 
+    pad 3   local(-1.400, 0.250) size(1.250,0.350) roundrect BTN_RC 
+    pad 4   local(-1.400, 0.750) size(1.250,0.350) roundrect GND 
+    pad 5   local( 1.400, 0.750) size(1.250,0.350) roundrect BTN 
+    pad 6   local( 1.400, 0.250) size(1.250,0.350) roundrect FAULT_F 
+    pad 7   local( 1.400,-0.250) size(1.250,0.350) roundrect NDWELL 
+    pad 8   local( 1.400,-0.750) size(1.250,0.350) roundrect +3V3 
+U55 SOT-23-6 at [70.0, 38.5, 0.0] F.Cu
+    pad 1   local(-1.137,-0.950) size(1.325,0.600) roundrect P1_OK 
+    pad 2   local(-1.137, 0.000) size(1.325,0.600) roundrect GND 
+    pad 3   local(-1.137, 0.950) size(1.325,0.600) roundrect P2_OK 
+    pad 4   local( 1.137, 0.950) size(1.325,0.600) roundrect PERMITS_OK 
+    pad 5   local( 1.137, 0.000) size(1.325,0.600) roundrect +3V3 
+    pad 6   local( 1.137,-0.950) size(1.325,0.600) roundrect NFAULT 
+U57 SOT-23-6 at [96.0, 38.5, 0.0] F.Cu
+    pad 1   local(-1.137,-0.950) size(1.325,0.600) roundrect GATE_DRV 
+    pad 2   local(-1.137, 0.000) size(1.325,0.600) roundrect GND 
+    pad 3   local(-1.137, 0.950) size(1.325,0.600) roundrect DWELL_WIN 
+    pad 4   local( 1.137, 0.950) size(1.325,0.600) roundrect GATE_FINAL 
+    pad 5   local( 1.137, 0.000) size(1.325,0.600) roundrect +3V3 
+    pad 6   local( 1.137,-0.950) size(1.325,0.600) roundrect PERMIT 
+U56 SOT-23-6 at [78.0, 38.5, 0.0] F.Cu
+    pad 1   local(-1.137,-0.950) size(1.325,0.600) roundrect BTN 
+    pad 2   local(-1.137, 0.000) size(1.325,0.600) roundrect GND 
+    pad 3   local(-1.137, 0.950) size(1.325,0.600) roundrect PERMITS_OK 
+    pad 4   local( 1.137, 0.950) size(1.325,0.600) roundrect PERMIT 
+    pad 5   local( 1.137, 0.000) size(1.325,0.600) roundrect +3V3 
+    pad 6   local( 1.137,-0.950) size(1.325,0.600) roundrect PERMITS_OK 
+U33 SOIC-8_3.9x4.9mm_P1.27mm at [62.0, 72.0, -90.0] F.Cu
+    pad 1   local(-2.475,-1.905) size(1.950,0.600) roundrect unconnected-(U33-RO-Pad1) 
+    pad 2   local(-2.475,-0.635) size(1.950,0.600) roundrect +3V3_H 
+    pad 3   local(-2.475, 0.635) size(1.950,0.600) roundrect +3V3_H 
+    pad 4   local(-2.475, 1.905) size(1.950,0.600) roundrect H_CLK 
+    pad 5   local( 2.475, 1.905) size(1.950,0.600) roundrect GND_H 
+    pad 6   local( 2.475, 0.635) size(1.950,0.600) roundrect CLK_P 
+    pad 7   local( 2.475,-0.635) size(1.950,0.600) roundrect CLK_N 
+    pad 8   local( 2.475,-1.905) size(1.950,0.600) roundrect +3V3_H 
+U34 SOIC-8_3.9x4.9mm_P1.27mm at [55.0, 72.0, -90.0] F.Cu
+    pad 1   local(-2.475,-1.905) size(1.950,0.600) roundrect unconnected-(U34-RO-Pad1) 
+    pad 2   local(-2.475,-0.635) size(1.950,0.600) roundrect +3V3_H 
+    pad 3   local(-2.475, 0.635) size(1.950,0.600) roundrect +3V3_H 
+    pad 4   local(-2.475, 1.905) size(1.950,0.600) roundrect H_SYNC 
+    pad 5   local( 2.475, 1.905) size(1.950,0.600) roundrect GND_H 
+    pad 6   local( 2.475, 0.635) size(1.950,0.600) roundrect SYNC_P 
+    pad 7   local( 2.475,-0.635) size(1.950,0.600) roundrect SYNC_N 
+    pad 8   local( 2.475,-1.905) size(1.950,0.600) roundrect +3V3_H 
+U35 SOIC-8_3.9x4.9mm_P1.27mm at [48.0, 72.0, -90.0] F.Cu
+    pad 1   local(-2.475,-1.905) size(1.950,0.600) roundrect unconnected-(U35-RO-Pad1) 
+    pad 2   local(-2.475,-0.635) size(1.950,0.600) roundrect +3V3_H 
+    pad 3   local(-2.475, 0.635) size(1.950,0.600) roundrect +3V3_H 
+    pad 4   local(-2.475, 1.905) size(1.950,0.600) roundrect H_X 
+    pad 5   local( 2.475, 1.905) size(1.950,0.600) roundrect GND_H 
+    pad 6   local( 2.475, 0.635) size(1.950,0.600) roundrect X_P 
+    pad 7   local( 2.475,-0.635) size(1.950,0.600) roundrect X_N 
+    pad 8   local( 2.475,-1.905) size(1.950,0.600) roundrect +3V3_H 
+U36 SOIC-8_3.9x4.9mm_P1.27mm at [41.0, 72.0, -90.0] F.Cu
+    pad 1   local(-2.475,-1.905) size(1.950,0.600) roundrect unconnected-(U36-RO-Pad1) 
+    pad 2   local(-2.475,-0.635) size(1.950,0.600) roundrect +3V3_H 
+    pad 3   local(-2.475, 0.635) size(1.950,0.600) roundrect +3V3_H 
+    pad 4   local(-2.475, 1.905) size(1.950,0.600) roundrect H_Y 
+    pad 5   local( 2.475, 1.905) size(1.950,0.600) roundrect GND_H 
+    pad 6   local( 2.475, 0.635) size(1.950,0.600) roundrect Y_P 
+    pad 7   local( 2.475,-0.635) size(1.950,0.600) roundrect Y_N 
+    pad 8   local( 2.475,-1.905) size(1.950,0.600) roundrect +3V3_H 
+U38 SOIC-8_3.9x4.9mm_P1.27mm at [27.0, 72.0, -90.0] F.Cu
+    pad 1   local(-2.475,-1.905) size(1.950,0.600) roundrect H_STATUS 
+    pad 2   local(-2.475,-0.635) size(1.950,0.600) roundrect GND_H 
+    pad 3   local(-2.475, 0.635) size(1.950,0.600) roundrect GND_H 
+    pad 4   local(-2.475, 1.905) size(1.950,0.600) roundrect GND_H 
+    pad 5   local( 2.475, 1.905) size(1.950,0.600) roundrect GND_H 
+    pad 6   local( 2.475, 0.635) size(1.950,0.600) roundrect ST_P 
+    pad 7   local( 2.475,-0.635) size(1.950,0.600) roundrect ST_N 
+    pad 8   local( 2.475,-1.905) size(1.950,0.600) roundrect +3V3_H 
+U41 SO-4_4.4x3.6mm_P2.54mm at [119.5, 50.0, 90.0] F.Cu
+    pad 1   local(-3.150,-1.270) size(2.000,0.640) rect   FL1 
+    pad 2   local(-3.150, 1.270) size(2.000,0.640) rect   0V_F 
+    pad 3   local( 3.150, 1.270) size(2.000,0.640) rect   GND 
+    pad 4   local( 3.150,-1.270) size(2.000,0.640) rect   IN1 
+U42 SO-4_4.4x3.6mm_P2.54mm at [125.0, 50.0, 90.0] F.Cu
+    pad 1   local(-3.150,-1.270) size(2.000,0.640) rect   FL2 
+    pad 2   local(-3.150, 1.270) size(2.000,0.640) rect   0V_F 
+    pad 3   local( 3.150, 1.270) size(2.000,0.640) rect   GND 
+    pad 4   local( 3.150,-1.270) size(2.000,0.640) rect   IN2 
+U43 SO-4_4.4x3.6mm_P2.54mm at [130.5, 50.0, 90.0] F.Cu
+    pad 1   local(-3.150,-1.270) size(2.000,0.640) rect   FL3 
+    pad 2   local(-3.150, 1.270) size(2.000,0.640) rect   0V_F 
+    pad 3   local( 3.150, 1.270) size(2.000,0.640) rect   GND 
+    pad 4   local( 3.150,-1.270) size(2.000,0.640) rect   IN3 
+U44 SO-4_4.4x3.6mm_P2.54mm at [136.0, 50.0, 90.0] F.Cu
+    pad 1   local(-3.150,-1.270) size(2.000,0.640) rect   FL4 
+    pad 2   local(-3.150, 1.270) size(2.000,0.640) rect   0V_F 
+    pad 3   local( 3.150, 1.270) size(2.000,0.640) rect   GND 
+    pad 4   local( 3.150,-1.270) size(2.000,0.640) rect   IN4 
+Q1 SOT-23 at [93.525, 73.635, 0.0] F.Cu
+    pad 1   local(-0.938,-0.950) size(1.475,0.600) roundrect NARM 
+    pad 2   local(-0.938, 0.950) size(1.475,0.600) roundrect GND_L 
+    pad 3   local( 0.938, 0.000) size(1.475,0.600) roundrect OPA_IN 
+Q2 SOT-23 at [82.3625, 78.95, 0.0] F.Cu
+    pad 1   local(-0.938,-0.950) size(1.475,0.600) roundrect NARM 
+    pad 2   local(-0.938, 0.950) size(1.475,0.600) roundrect GND_L 
+    pad 3   local( 0.938, 0.000) size(1.475,0.600) roundrect ARM_L 
+D20 SOT-23 at [52.62, 82.9, 180.0] F.Cu
+    pad 1   local(-0.938,-0.950) size(1.475,0.600) roundrect CLK_N 
+    pad 2   local(-0.938, 0.950) size(1.475,0.600) roundrect CLK_P 
+    pad 3   local( 0.938, 0.000) size(1.475,0.600) roundrect GND_H 
+D21 SOT-23 at [48.215, 82.74, 90.0] F.Cu
+    pad 1   local(-0.938,-0.950) size(1.475,0.600) roundrect SYNC_N 
+    pad 2   local(-0.938, 0.950) size(1.475,0.600) roundrect SYNC_P 
+    pad 3   local( 0.938, 0.000) size(1.475,0.600) roundrect GND_H 
+D22 SOT-23 at [44.195, 82.74, 90.0] F.Cu
+    pad 1   local(-0.938,-0.950) size(1.475,0.600) roundrect X_N 
+    pad 2   local(-0.938, 0.950) size(1.475,0.600) roundrect X_P 
+    pad 3   local( 0.938, 0.000) size(1.475,0.600) roundrect GND_H 
+D23 SOT-23 at [40.175, 82.74, 90.0] F.Cu
+    pad 1   local(-0.938,-0.950) size(1.475,0.600) roundrect Y_N 
+    pad 2   local(-0.938, 0.950) size(1.475,0.600) roundrect Y_P 
+    pad 3   local( 0.938, 0.000) size(1.475,0.600) roundrect GND_H 
+D25 SOT-23 at [32.134999, 82.74, 90.0] F.Cu
+    pad 1   local(-0.938,-0.950) size(1.475,0.600) roundrect ST_N 
+    pad 2   local(-0.938, 0.950) size(1.475,0.600) roundrect ST_P 
+    pad 3   local( 0.938, 0.000) size(1.475,0.600) roundrect GND_H 
+D24 SOT-23 at [36.155, 82.74, 90.0] F.Cu
+    pad 1   local(-0.938,-0.950) size(1.475,0.600) roundrect Z_N 
+    pad 2   local(-0.938, 0.950) size(1.475,0.600) roundrect Z_P 
+    pad 3   local( 0.938, 0.000) size(1.475,0.600) roundrect GND_H 
+D51 D_SOD-123 at [123.5175, 56.15, 0.0] F.Cu
+    pad 1   local(-1.650, 0.000) size(0.900,1.200) roundrect FA1 
+    pad 2   local( 1.650, 0.000) size(0.900,1.200) roundrect 0V_F 
+D52 D_SOD-123 at [132.5175, 56.15, 0.0] F.Cu
+    pad 1   local(-1.650, 0.000) size(0.900,1.200) roundrect FA2 
+    pad 2   local( 1.650, 0.000) size(0.900,1.200) roundrect 0V_F 
+D53 D_SOD-123 at [123.692499, 58.9, 180.0] F.Cu
+    pad 1   local(-1.650, 0.000) size(0.900,1.200) roundrect FA3 
+    pad 2   local( 1.650, 0.000) size(0.900,1.200) roundrect 0V_F 
+D54 D_SOD-123 at [136.73, 57.4, -90.0] F.Cu
+    pad 1   local(-1.650, 0.000) size(0.900,1.200) roundrect FL4 
+    pad 2   local( 1.650, 0.000) size(0.900,1.200) roundrect 0V_F 
+D4 LED_0603_1608Metric at [21.775, 19.8, 0.0] F.Cu
+    pad 1   local(-0.787, 0.000) size(0.875,0.950) roundrect GND 
+    pad 2   local( 0.787, 0.000) size(0.875,0.950) roundrect LED_PWR 
+D5 LED_0603_1608Metric at [100.7125, 40.95, -90.0] F.Cu
+    pad 1   local(-0.787, 0.000) size(0.875,0.950) roundrect GND 
+    pad 2   local( 0.787, 0.000) size(0.875,0.950) roundrect LED_GATE 
+D6 LED_0603_1608Metric at [86.1125, 11.175, 0.0] F.Cu
+    pad 1   local(-0.787, 0.000) size(0.875,0.950) roundrect GND 
+    pad 2   local( 0.787, 0.000) size(0.875,0.950) roundrect LED_ARM 
+D7 LED_0603_1608Metric at [68.85, 57.574999, -90.0] F.Cu
+    pad 1   local(-0.787, 0.000) size(0.875,0.950) roundrect GND_H 
+    pad 2   local( 0.787, 0.000) size(0.875,0.950) roundrect LED_HEAD 
+D8 LED_0603_1608Metric at [103.05, 57.425, 0.0] F.Cu
+    pad 1   local(-0.787, 0.000) size(0.875,0.950) roundrect GND_L 
+    pad 2   local( 0.787, 0.000) size(0.875,0.950) roundrect LED_LASER 
+D9 LED_0603_1608Metric at [91.4625, 79.05, 0.0] F.Cu
+    pad 1   local(-0.787, 0.000) size(0.875,0.950) roundrect GND_L 
+    pad 2   local( 0.787, 0.000) size(0.875,0.950) roundrect LED_GATE_L 
+D41 LED_0603_1608Metric at [118.98, 55.9, 0.0] F.Cu
+    pad 1   local(-0.787, 0.000) size(0.875,0.950) roundrect FL1 
+    pad 2   local( 0.787, 0.000) size(0.875,0.950) roundrect FA1 
+D42 LED_0603_1608Metric at [127.98, 55.9, 0.0] F.Cu
+    pad 1   local(-0.787, 0.000) size(0.875,0.950) roundrect FL2 
+    pad 2   local( 0.787, 0.000) size(0.875,0.950) roundrect FA2 
+D43 LED_0603_1608Metric at [127.979999, 58.15, 180.0] F.Cu
+    pad 1   local(-0.787, 0.000) size(0.875,0.950) roundrect FL3 
+    pad 2   local( 0.787, 0.000) size(0.875,0.950) roundrect FA3 
+D60 LED_0603_1608Metric at [70.1875, 32.549999, -90.0] F.Cu
+    pad 1   local(-0.787, 0.000) size(0.875,0.950) roundrect GND 
+    pad 2   local( 0.787, 0.000) size(0.875,0.950) roundrect LED_P1 
+D61 LED_0603_1608Metric at [71.8625, 43.275, 180.0] F.Cu
+    pad 1   local(-0.787, 0.000) size(0.875,0.950) roundrect GND 
+    pad 2   local( 0.787, 0.000) size(0.875,0.950) roundrect LED_P2 
+D62 LED_0603_1608Metric at [100.1375, 33.725, 180.0] F.Cu
+    pad 1   local(-0.787, 0.000) size(0.875,0.950) roundrect GND 
+    pad 2   local( 0.787, 0.000) size(0.875,0.950) roundrect LED_PERMIT 
+SW2 SW_Push_1P1T_XKB_TS-1187A at [60.0, 35.0, 0.0] F.Cu
+    pad 1   local(-3.000,-1.875) size(1.000,0.750) rect   BTN_RC 
+    pad 1   local( 3.000,-1.875) size(1.000,0.750) rect   BTN_RC 
+    pad 2   local(-3.000, 1.875) size(1.000,0.750) rect   GND 
+    pad 2   local( 3.000, 1.875) size(1.000,0.750) rect   GND 
+J9 PinHeader_1x02_P2.54mm_Vertical at [53.75, 33.125, 0.0] F.Cu
+    pad 1   local( 0.000, 0.000) size(1.700,1.700) rect   BTN_RC [1]
+    pad 2   local( 0.000, 2.540) size(1.700,1.700) circle GND [1]
+JP1 PinHeader_1x02_P2.54mm_Vertical at [160.79, 29.5, 0.0] F.Cu
+    pad 1   local( 0.000, 0.000) size(1.700,1.700) rect   SERVICE [1]
+    pad 2   local( 0.000, 2.540) size(1.700,1.700) circle GND [1]
+JP2 PinHeader_1x02_P2.54mm_Vertical at [90.15, 27.25, -90.0] F.Cu
+    pad 1   local( 0.000, 0.000) size(1.700,1.700) rect   DW_JP [1]
+    pad 2   local( 0.000, 2.540) size(1.700,1.700) circle DW_RC [1]
+L1 L_Sunlord_SWPA6045S at [159.9, 37.845, 0.0] F.Cu
+    pad 1   local(-2.250, 0.000) size(1.700,5.700) roundrect BUCK_SW 
+    pad 2   local( 2.250, 0.000) size(1.700,5.700) roundrect +5V 
+F1 Fuse_1206_3216Metric at [147.96, 84.5, 90.0] F.Cu
+    pad 1   local(-1.400, 0.000) size(1.250,1.750) roundrect +24V_IN 
+    pad 2   local( 1.400, 0.000) size(1.250,1.750) roundrect +24V_F 
+U2 SOT-223-3_TabPin2 at [30.0, 22.0, 0.0] F.Cu
+    pad 1   local(-3.150,-2.300) size(2.000,1.500) roundrect GND 
+    pad 2   local(-3.150, 0.000) size(2.000,1.500) roundrect +3V3_AUX 
+    pad 2   local( 3.150, 0.000) size(2.000,3.800) roundrect +3V3_AUX 
+    pad 3   local(-3.150, 2.300) size(2.000,1.500) roundrect +5V 
+U37 SOIC-8_3.9x4.9mm_P1.27mm at [34.0, 72.0, -90.0] F.Cu
+    pad 1   local(-2.475,-1.905) size(1.950,0.600) roundrect unconnected-(U37-RO-Pad1) 
+    pad 2   local(-2.475,-0.635) size(1.950,0.600) roundrect +3V3_H 
+    pad 3   local(-2.475, 0.635) size(1.950,0.600) roundrect +3V3_H 
+    pad 4   local(-2.475, 1.905) size(1.950,0.600) roundrect H_Z 
+    pad 5   local( 2.475, 1.905) size(1.950,0.600) roundrect GND_H 
+    pad 6   local( 2.475, 0.635) size(1.950,0.600) roundrect Z_P 
+    pad 7   local( 2.475,-0.635) size(1.950,0.600) roundrect Z_N 
+    pad 8   local( 2.475,-1.905) size(1.950,0.600) roundrect +3V3_H 

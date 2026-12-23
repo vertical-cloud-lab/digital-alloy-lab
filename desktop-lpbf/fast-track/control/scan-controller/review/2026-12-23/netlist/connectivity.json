@@ -1,0 +1,178 @@
+{
+ "islands_per_layer": {
+  "F_Cu": 313,
+  "In1_Cu": 252,
+  "In2_Cu": 170,
+  "B_Cu": 230
+ },
+ "hole_issues": [],
+ "holes": 445,
+ "npth": 0,
+ "pad_checks": [],
+ "transform": {
+  "rule": "X_gerber = x_kicad, Y_gerber = -y_kicad (mm), no offset, no rotation",
+  "smd_pads": 631,
+  "smd_max_offset_mm": 1.9898368414232615e-13,
+  "tht_pads": 102,
+  "tht_max_offset_mm": 0.0005000000000023874,
+  "shape_checked": 824,
+  "shape_max_rel_symdiff": 1.4006876983463212e-05,
+  "worst_shapes": [
+   [
+    0.0,
+    "A1",
+    "40",
+    "roundrect"
+   ],
+   [
+    0.0,
+    "A1",
+    "37",
+    "roundrect"
+   ],
+   [
+    0.0,
+    "A1",
+    "34",
+    "roundrect"
+   ],
+   [
+    0.0,
+    "A1",
+    "30",
+    "roundrect"
+   ],
+   [
+    0.0,
+    "A1",
+    "25",
+    "roundrect"
+   ]
+  ],
+  "vias": 343,
+  "via_max_offset_mm": 0.0007071067811899238,
+  "holes_matched_to_pad_or_via": 445
+ },
+ "schematic_pins": 683,
+ "board_copper_pads": 733,
+ "missing_on_board": [],
+ "board_pads_without_schematic_pin": [
+  "A1:",
+  "A1:D1",
+  "A1:D2",
+  "A1:D3",
+  "A1:TP1",
+  "A1:TP2",
+  "A1:TP3",
+  "A1:TP4",
+  "A1:TP5",
+  "A1:TP6"
+ ],
+ "nets_checked": 164,
+ "opens": {},
+ "shorts": {},
+ "orphan_pads_connected_nets": {
+  "A1:@(163.2,-12.775)": [],
+  "A1:@(160.17,-13.075)": [],
+  "A1:@(160.17,-17.925)": [],
+  "A1:@(163.2,-18.225)": [],
+  "A1:D1@(115.3,-12.96)": [],
+  "A1:D2@(115.3,-15.5)": [],
+  "A1:D3@(115.3,-18.04)": [],
+  "A1:TP1@(160.2,-15.5)": [],
+  "A1:TP2@(163.5,-16.5)": [],
+  "A1:TP3@(163.5,-14.5)": [],
+  "A1:TP4@(156.7,-13.0)": [],
+  "A1:TP5@(154.2,-13.0)": [],
+  "A1:TP6@(151.7,-13.0)": []
+ },
+ "single_pad_nets": 34,
+ "single_pad_nets_sharing_copper": {},
+ "copper_components": 177,
+ "components_with_pads": 177,
+ "floating_components": 0,
+ "floating_largest": [],
+ "floating_total_area_mm2": 0,
+ "annular_ring_min": [
+  [
+   0.14913264805554458,
+   "B_Cu",
+   82.694,
+   -74.74,
+   0.3,
+   "Plated,PTH,ViaDrill"
+  ],
+  [
+   0.14913264805554458,
+   "B_Cu",
+   93.258,
+   -31.891,
+   0.3,
+   "Plated,PTH,ViaDrill"
+  ],
+  [
+   0.14913264805554458,
+   "F_Cu",
+   82.694,
+   -74.74,
+   0.3,
+   "Plated,PTH,ViaDrill"
+  ],
+  [
+   0.14913264805554458,
+   "In1_Cu",
+   82.694,
+   -74.74,
+   0.3,
+   "Plated,PTH,ViaDrill"
+  ],
+  [
+   0.14913264805554458,
+   "In1_Cu",
+   93.258,
+   -31.891,
+   0.3,
+   "Plated,PTH,ViaDrill"
+  ],
+  [
+   0.14913264805554458,
+   "In2_Cu",
+   82.694,
+   -74.74,
+   0.3,
+   "Plated,PTH,ViaDrill"
+  ],
+  [
+   0.14913264805554458,
+   "In2_Cu",
+   93.258,
+   -31.891,
+   0.3,
+   "Plated,PTH,ViaDrill"
+  ],
+  [
+   0.1492739936930134,
+   "B_Cu",
+   153.264,
+   -39.022,
+   0.3,
+   "Plated,PTH,ViaDrill"
+  ],
+  [
+   0.1492739936930134,
+   "F_Cu",
+   153.264,
+   -39.022,
+   0.3,
+   "Plated,PTH,ViaDrill"
+  ],
+  [
+   0.1492739936930134,
+   "In1_Cu",
+   153.264,
+   -39.022,
+   0.3,
+   "Plated,PTH,ViaDrill"
+  ]
+ ]
+}

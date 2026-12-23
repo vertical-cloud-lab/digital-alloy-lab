@@ -72,8 +72,16 @@ def gerbers():
 
 def jlc_bom_cpl():
     """JLCPCB's BOM (Comment, Designator, Footprint, LCSC Part #) and CPL (Designator, Mid X, Mid Y, Layer, Rotation).
-    LCSC numbers come from design.py, or from out/jlc_parts.json (resolved live from JLC's parts API) where design.py
-    leaves them blank. Rotations get JLC's per-package corrections from out/jlc_rotations.json when it exists."""
+    Mid X and Mid Y are in the Gerbers' frame (check_cpl_gerbers.py checks this from the Gerbers). LCSC numbers come
+    from design.py, or from out/jlc_parts.json (resolved live from JLC's parts API) where design.py
+    leaves them blank.
+
+    Placement: out/jlc_footprint_check/result.json (jlc_footprint_check.py) lays JLC's own library footprint for each
+    part's LCSC number over the KiCad pads and finds the rotation and origin offset that land it. A part whose fit is
+    unambiguous gets that rotation, and its Mid X/Mid Y move to JLC's origin (see jlc_fit()). Every other part keeps
+    its KiCad orientation and origin and is listed to check in JLC's placement preview. (Until 2026-12-21 this looked
+    up out/jlc_rotations.json, kicad-jlcpcb-tools' unverified pattern table, under the wrong key, so no correction was
+    ever applied: every CPL row carried the KiCad orientation and origin.)"""
     resolved = {}
     jp = OUT / "jlc_parts.json"
     if jp.exists():
@@ -84,17 +92,11 @@ def jlc_bom_cpl():
                 resolved[ref] = v["lcsc"]
             elif isinstance(v, str):
                 resolved[ref] = v
-    rot = {}
-    jr = OUT / "jlc_rotations.json"
-    if jr.exists():
-        raw = json.loads(jr.read_text())
-        rot = raw.get("footprints", raw) if isinstance(raw, dict) else {}
-
-    def correction(fpname):
-        v = rot.get(fpname)
-        if isinstance(v, dict):
-            v = v.get("correction", v.get("degrees", 0))
-        return float(v or 0)
+    fits = {}
+    jf = OUT / "jlc_footprint_check" / "result.json"
+    if jf.exists():
+        fits = {ref: jlc_fit(v) for ref, v in json.loads(jf.read_text()).get("parts", {}).items()}
+        fits = {ref: f for ref, f in fits.items() if f}
 
     board = pcbnew.LoadBoard(str(PCB))
     assembled = [p for p in D.PARTS if not p.dnp and not p.ref.startswith(("TP", "MH"))]
@@ -118,13 +120,38 @@ def jlc_bom_cpl():
         for p in sorted(assembled, key=lambda q: nat(q.ref)):
             fp = board.FindFootprintByReference(p.ref)
             pos = fp.GetPosition()
-            # KiCad's board frame has +y down; JLC's CPL wants +y up from the board's lower-left corner
-            x = pcbnew.ToMM(pos.x)
-            y = D.BOARD_H - pcbnew.ToMM(pos.y)
-            r = (fp.GetOrientationDegrees() + correction(p.footprint.split(":")[1])) % 360
-            w.writerow([p.ref, f"{x:.3f}mm", f"{y:.3f}mm", "Top", f"{r:.0f}"])
+            r, dx, dy = fits.get(p.ref, (fp.GetOrientationDegrees(), 0.0, 0.0))
+            # The CPL must be in the Gerbers' frame. gerbers() plots from KiCad's own origin (no drill/place origin),
+            # which is the board's top-left corner here, with +y up: Gerber y = -KiCad y, so the outline spans y -100
+            # to 0. Until 2026-12-22 this wrote BOARD_H - y (from the lower-left corner), 100 mm above the pads.
+            x = pcbnew.ToMM(pos.x) + dx
+            y = -(pcbnew.ToMM(pos.y) + dy)
+            w.writerow([p.ref, f"{x:.3f}mm", f"{y:.3f}mm", "Top", f"{r % 360:.0f}"])
+    unfit = sorted((q.ref for q in assembled if q.ref not in fits), key=nat)
     print(f"JLC BOM: {len(lines)} lines, {len(assembled)} placements; no LCSC number yet: {missing}")
+    print(f"CPL: {len(assembled) - len(unfit)} placements fitted to JLC's footprints; KiCad's kept for {unfit}")
     return missing
+
+
+def jlc_fit(v):
+    """(JLC rotation, dx, dy) for a part whose JLC footprint lands unambiguously on the KiCad pads, else None.
+
+    dx, dy (mm, KiCad frame) move the CPL point from KiCad's footprint origin to JLC's. A symmetric part (two-pin
+    passives and headers) fits equally well at two turns: keep KiCad's orientation if it is one of them, else take the
+    check's best, which puts JLC's pin 1 on KiCad's pad 1. Left out, so they keep KiCad's orientation and origin and are checked in JLC's preview: parts with no
+    JLC footprint data; polar parts whose polarity the check could not tie to pin names; fits worse than 0.5 mm; and
+    fits less than 0.5 mm better than the next (non-equivalent) turn."""
+    rot = v.get("best_jlc_rotation")
+    if rot is None or any("polarity not verifiable" in f for f in v.get("flags", [])):
+        return None
+    if v.get("residual_mm", 9.0) > 0.5 or v.get("margin_to_next_rotation_mm", 0.0) < 0.5:
+        return None
+    tied = v.get("tied_rotations") or []
+    k = (v.get("kicad_orientation") or 0.0) % 360
+    if tied and any(abs((t - k + 180) % 360 - 180) < 0.5 for t in tied):
+        rot = k  # KiCad's own turn is one of the equivalent ones: keep it
+    dx, dy = v.get("offset_mm") or (0.0, 0.0)
+    return float(rot), float(dx), float(dy)
 
 
 def step():

@@ -1,0 +1,9 @@
+J2 pin rows (Gerber Y): [-90.74, -87.9]  row pitch 2.84
+J2 board-lock holes (3.2 mm): [(13.45, -89.32), (60.55, -89.32)]  spacing 47.10 (CONNFLY B=47.04 +-0.2)
+near row to board edge: 9.26 mm (measured)
+  CONNFLY (data sheet)   flange front face at Gerber Y -98.84 -> -1.16 mm relative to the edge (+ = beyond the edge)
+  KiCad footprint model  flange front face at Gerber Y -101.04 -> +1.04 mm relative to the edge (+ = beyond the edge)
+  D-shell tip (CONNFLY, +5.9 mm): 4.74 mm beyond the edge
+J1 drilled [1.4] mm; KEFA recommends 1.6 (+0.1/-0) mm for a 1.00 mm pin (square: diagonal 1.41 mm)
+J3 drilled [1.2] mm; KEFA recommends 1.4 (+0.1/-0) mm for a 0.80 mm pin (square: diagonal 1.13 mm)
+J4 drilled [1.2] mm; KEFA recommends 1.4 (+0.1/-0) mm for a 0.80 mm pin (square: diagonal 1.13 mm)

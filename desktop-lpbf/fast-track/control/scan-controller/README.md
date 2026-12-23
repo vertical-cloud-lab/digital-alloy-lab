@@ -12,6 +12,14 @@ the board working: three isolators with the wrong channel directions, three surg
 buck's on-time resistor tied to 24 V. All five are fixed on the board
 ([below](#found-by-the-pinout-review-fixed-on-this-board)).
 
+**JLCPCB's hold of Dec 21 is fixed on this board.** JLC held the first assembly order because PS1 and PS2 collided
+with nearby parts, and they did. The DC-DC modules' pins sit 0.90 mm from one face of their 6 mm body, and our
+footprint had drawn the body centered on the pins, so each module sat on its own capacitors. The footprint now
+matches the data sheet, and C18, C19, C33 and D7 have moved clear
+([below](#jlcpcbs-collision-hold-fixed-on-this-board)). Upload the new Gerbers, BOM and CPL from this folder (JLC's
+option C). The CPL sat 100 mm off the Gerbers in Y until Dec 22, and now matches them
+([below](#the-cpls-100-mm-y-offset-fixed-dec-22)).
+
 - **Cost.**
   - 5 bare boards from JLCPCB: **$40.70** (quoted live, 2026-12-17).
   - 5 assembled boards: about **$388** for the boards, the parts and the assembly. Delivered with UPS and JLC's 35 %
@@ -142,10 +150,22 @@ against FT-1 and the enclosure's BOM.
 2. Turn on PCB Assembly, **Standard**, top side. The Pico 2 module (C41407547) is Standard-only and needs X-ray.
 3. Upload [`kicad/out/jlc/scan-controller-bom.csv`](kicad/out/jlc/scan-controller-bom.csv) (84 lines, every one with
    its LCSC number) and [`kicad/out/jlc/scan-controller-cpl.csv`](kicad/out/jlc/scan-controller-cpl.csv) (190
-   placements). The CPL's rotations carry kicad-jlcpcb-tools' default corrections
-   (`kicad/out/jlc_rotations.json`), which are a starting point, not verified JLC orientations: check every part in
-   JLC's placement preview. Check the three surge diodes (D2, D10, D11) especially: the band goes on the rail
+   placements). Since Dec 21 the CPL places 189 of the 190 parts from JLC's own library footprint for each LCSC
+   number: the rotation and origin that land JLC's pads on ours, with JLC's pin 1 on our pad 1
+   ([below](#jlcpcbs-collision-hold-fixed-on-this-board)). C1 keeps KiCad's 180°, which is also the best fit. JLC
+   names its pins only 1 and 2, but its + mark and pin-1 dot are on pin 1, which lands on our +24 V pad (checked by
+   hand). Look over the preview anyway, the three surge diodes (D2, D10, D11) especially: the band goes on the rail
    side, at the footprint's marked end.
+   - **Since Dec 22 the CPL is in the Gerbers' frame** (outline X 0 to 166 mm, Y −100 to 0 mm), so every part lands
+     on its pads without JLC's "automatically align" ([below](#the-cpls-100-mm-y-offset-fixed-dec-22)).
+   - **Tick all 84 BOM rows.** 13 rows share an LCSC part with another row, and JLC's upload leaves them unticked
+     (seen in a dry run on Dec 21). Left that way, 64 parts would not be placed, C18, C19 and C33 among them:
+     - C14663: 100nF (33 parts) and 100nF X7R (C52);
+     - C15850: 10uF (C10, C18, C19, C33, C36) and 10uF 25V (C34);
+     - C28323: 1uF (C35, C40, C41) and 1uF 25V (C46, C49);
+     - C25804: 10k 1% (R2) and 10k (9 parts);
+     - C25803: 100k 1% (R4, R61) and 100k (R6, R8, R9, R30);
+     - C492401: RESET (J9), SERVICE (JP1) and T_MAX 430 ms (JP2).
 4. The price breakdown and its sources are in [`kicad/out/jlc_assembled.json`](kicad/out/jlc_assembled.json).
    - Two assembled boards instead of five would save about $140 with the tariff (estimate).
    - Leaving the Pico 2 off JLC's BOM and soldering it at BYU allows Economic assembly at $315 before shipping and
@@ -154,6 +174,105 @@ against FT-1 and the enclosure's BOM.
 
 The enclosure's parts are in [`enclosure/out/enclosure_bom.csv`](enclosure/out/enclosure_bom.csv) (budget-35k row
 A31). Machining the box and bending the hood are shop time (about 4 h by hand, estimate).
+
+## JLCPCB's collision hold: fixed on this board
+
+On Dec 21 JLCPCB held the first assembly order: "PS1 has a component collision issue with nearby components. The same
+applies to PS2." It offered three ways on: (A) leave PS1 and PS2 off, (B) pick a replacement part, or (C) cancel,
+upload new files, and let a new order reuse the parts JLC holds.
+
+**The collision was real.** PS1 and PS2 are Mornsun B0505S-1WR3 and B0512S-1WR3 isolated DC-DC modules (SIP-4,
+11.60 × 6.00 × 10.16 mm). Our custom footprint drew the body centered on the pins. Mornsun's
+[data sheet](https://www.mornsun-power.com/public/uploads/pdf/B_S-1WR3.pdf) (page 6, bottom and top views) puts the
+pins 0.90 mm from one face, and JLC's library footprints for both parts (C512048, C7465188) agree. With pin 1 at the
+top of the row, as on this board, the body reaches 5.10 mm to the right of the pins and 0.90 mm to the left, so it
+sat on the left-hand pads of C18 and C19 (PS1) and on both pads of C33 (PS2). The body stands 0.50 mm off the board
+and a 10 µF 0805 is about 1.25 mm tall (data sheet values), so the parts really collide. That rules out A, which
+would leave the same clash for hand soldering. B doesn't help either: the capacitors are in the way of any module
+of this size. C is the fix.
+
+![PS1 and PS2 before and after the fix](kicad/out/ps_collision_fix.png)
+
+**The fix** ([`kicad/fix_ps_bodies.py`](kicad/fix_ps_bodies.py), which edits the routed board in place):
+- **The footprint** ([`kicad/lib/`](kicad/lib/scan_controller.pretty/SIP-4_B05xxS-1WR3.kicad_mod) and both modules
+  on the board):
+  - the fab, silkscreen and courtyard outlines now follow the real body;
+  - the 3D model is shifted 2.10 mm to match;
+  - the holes are opened from 0.8 to 1.0 mm, the data sheet's size for its 0.50 × 0.30 mm pins.
+
+  The 1.6 mm pads, and so the 0.94 mm gap across the barrier between pins 2 and 3, are unchanged.
+- **Moved parts:**
+  - C18 (PS1's input capacitor) moves 1.55 mm right;
+  - C19 (PS1's output capacitor) turns 90° and sits between the module and barrier B1;
+  - C33 (PS2's input capacitor) moves 3.98 mm up, above the module;
+  - D7 (the HEAD power LED) moves 0.40 mm down to clear the new courtyard.
+
+  Only those parts' own tracks and vias changed: +5V, +5V_H, GND_H and LED_HEAD. The RS-422, gate, analog and
+  permit nets are untouched, so no simulation's conclusion changes. The BOM is unchanged, so JLC's held parts match
+  the new order.
+- **Checks** (all measured on the fixed board):
+  - KiCad DRC: 0 errors, 0 unconnected, 0 schematic-parity issues, and the same 93 silkscreen warnings as the
+    ordered board.
+  - [`kicad/jlc_footprint_check.py`](kicad/jlc_footprint_check.py) lays JLC's own footprint for every part's LCSC
+    number over our pads and checks JLC's component bodies against each other, as JLC's review does. On the
+    ordered board it finds exactly JLC's three collisions: C33 × PS2, C18 × PS1 and C19 × PS1
+    ([`ordered-board/SUMMARY.md`](kicad/out/jlc_footprint_check/ordered-board/SUMMARY.md)). On the fixed board it
+    finds none, and no two JLC bodies come within 0.25 mm of each other
+    ([`kicad/out/jlc_footprint_check/SUMMARY.md`](kicad/out/jlc_footprint_check/SUMMARY.md)).
+  - [`kicad/check_cpl_landing.py`](kicad/check_cpl_landing.py) places JLC's footprints at the new CPL's coordinates.
+    JLC's pin 1 lands on our pad 1 for every part whose pins it can number. Every pad lands within 0.5 mm of ours
+    (C1, the 10 mm can, is the 0.5), with two exceptions that aren't misplacements. U22's tab is a custom pad whose
+    anchor sits off its center. A1 is the Pico 2: its castellated pads land within 0.40 mm, and its three SWD test
+    pads, which JLC's drawing puts about 1 mm from KiCad's, have no net on this board.
+- **The CPL's rotations were never corrected before.** `export.py` looked up kicad-jlcpcb-tools' table under the
+  wrong key, so every row of the ordered CPL carried KiCad's orientation and origin. This README said otherwise.
+  By JLC's footprints, 46 of the 190 parts needed a different turn:
+  - 90° off: the SOICs, the four optocouplers, U24, the three headers, PS1, PS2 and the Pico 2;
+  - 180° off: the SOT-23, SOT-23-5, SOT-23-6, SOT-89 and SOT-223 parts, and the five 0.5 mm-pitch VSSOP-8s (U10,
+    U12, U51-U53).
+
+  Nine parts' origins were more than 0.2 mm from JLC's, up to 16.6 mm for the DB-25. The VSSOP-8s fit their pads
+  either way round, so a 180° error there is easy to miss. JLC raised only PS1 and PS2, so its engineers probably
+  lined up the rest by hand. Those hand fixes don't carry over to a new upload, and with the new CPL none are
+  needed.
+
+**What it doesn't redo:** the 3D renders (`kicad/renders/`), the STEP and the video still show the old capacitor
+positions and the centered module body. This runner had no KiCad 3D model library to rebuild them.
+
+**Reply to JLC (option C).** Ask for the refund to go to the JLC balance, as JLC suggests, so that the new order can
+be paid from it. ME Orders is closed until Jan 4. Then upload the three files from `kicad/out/` above.
+
+### The CPL's 100 mm Y offset: fixed Dec 22
+
+A dry run of the Dec 21 files through JLC's quote flow (nothing ordered) found the CPL 100 mm off the Gerbers in Y.
+The outline spans Y −100 to 0 mm, but the CPL's Mid Y ran from +8.0 to +97.5 mm. JLC's "automatically align" put
+every part on its pads there, but a Replace files upload may not offer it.
+
+- **Cause:** `export.py` wrote `Mid Y = BOARD_H − y`, measured from the board's lower-left corner. kicad-cli plots
+  the Gerbers from KiCad's own origin, which is the board's top-left corner here, with +y up, so Gerber y = −KiCad y.
+  Both frames have +y up, so the error was a pure 100.000 mm shift. There was no mirror, and the rotations were
+  already right.
+- **Fix:** `export.py` writes `Mid Y = −y`. In the regenerated CPL, all 190 rows keep their Mid X and Rotation and
+  move exactly −100.000 mm in Y, to between −92.0 and −2.5 mm. The Gerbers (zip sha256 `5414f062…`) and the BOM
+  (sha256 `b0d8d301…`) are byte for byte the Dec 21 files, so the parts JLC holds still match.
+- **Check** ([`kicad/check_cpl_gerbers.py`](kicad/check_cpl_gerbers.py), measured from the files JLC receives). It
+  reads the outline from Edge_Cuts, every copper pad's shape from F_Cu, the paste openings and the drill hits. Then it
+  places JLC's own footprint for each part at its CPL row, as JLC's preview does. The KiCad board only says which pads
+  belong to which part, since the Gerbers carry no component names.
+  - All 190 CPL points lie inside the outline and on their own part's pads. The Dec 21 CPL had 0 of 190 on the
+    board.
+  - JLC's footprints for all 190 parts, placed at their CPL rows: 634 of 634 JLC pads land on one of their own
+    part's Gerber pads. None misses, none lands on another part's pad, and no Gerber pad is claimed twice. JLC's
+    pin 1 lands on our pad 1 for every part whose pins match by number.
+  - Every paste opening has a placed pad over it except 25, and none of those is a placement fault. 21 belong to six
+    parts that aren't fitted (C12, C13, C51, D24, U2 and U37). The other four are unnumbered pads with no net at the
+    USB end of KiCad's Pico footprint, which JLC's footprint doesn't draw. The paste layer is as ordered.
+  - [`kicad/check_cpl_landing.py`](kicad/check_cpl_landing.py) now reads the CPL in the Gerbers' frame. Its output
+    is byte for byte the Dec 21 one.
+- **Left as Dec 21 wrote them:** `kicad/out/jlc_footprint_check/result.json` and `SUMMARY.md`. Their rotations and
+  offsets are what `export.py` uses, and their CPL coordinates are in the Dec 21 frame, with Mid Y 100 mm higher.
+
+![The Dec 21 and new CPLs over the Gerbers](kicad/out/jlc_footprint_check/cpl_on_gerbers.png)
 
 ## Found by the pinout review: fixed on this board
 
@@ -255,8 +374,8 @@ review after the first comment on issue 549:
 | Folder | What |
 |---|---|
 | [`design/`](design/) | `spec.md`: the circuit, block by block, values and LCSC parts, the firmware contract, rev A1 changes; `board_spec.json`: outline and connector edge, written from the routed board |
-| [`kicad/`](kicad/) | KiCad 9 project. The schematic is generated by `gen_sch.py` (the root sheet and six blocks: power, MCU, head, laser, field, permit) and the board by `gen_pcb.py`; `scan-controller.kicad_pcb` is the routed board. `lib/` holds the custom DC-DC footprint, its 3D model and the symbols. `export.py` writes DRC, Gerbers, the JLC BOM and CPL, the STEP and the renders; `jlc_parts.py` and `jlc_assembled.py` read JLC's prices |
-| [`kicad/out/`](kicad/out/) | Gerbers and drill (zip), JLC BOM and CPL, `schematic.pdf`, DRC and ERC reports, STEP (zipped), netlist, JLC price reads and the live quote page's screenshot |
+| [`kicad/`](kicad/) | KiCad 9 project. The schematic is generated by `gen_sch.py` (the root sheet and six blocks: power, MCU, head, laser, field, permit) and the board by `gen_pcb.py`; `scan-controller.kicad_pcb` is the routed board. `lib/` holds the custom DC-DC footprint, its 3D model and the symbols. `export.py` writes DRC, Gerbers, the JLC BOM and CPL, the STEP and the renders; `jlc_parts.py` and `jlc_assembled.py` read JLC's prices. For JLC's Dec 21 hold: `fix_ps_bodies.py` (the PS1/PS2 fix), `jlc_footprint_check.py` (JLC's footprints against ours: rotations, origins, body collisions), `check_cpl_landing.py` (JLC's pads at the CPL's coordinates) and `plot_ps_fix.py` (the before/after figure). For the Dec 22 CPL offset: `check_cpl_gerbers.py` (the CPL and JLC's footprints over the Gerbers themselves) |
+| [`kicad/out/`](kicad/out/) | Gerbers and drill (zip), JLC BOM and CPL, the JLC footprint check (`jlc_footprint_check/`), `schematic.pdf`, DRC and ERC reports, STEP (zipped), netlist, JLC price reads and the live quote page's screenshot |
 | [`kicad/renders/`](kicad/renders/) | KiCad 3D renders: top, bottom, perspective, front edge, and one per block |
 | [`sim/spice/`](sim/spice/) | ngspice decks (`*.cir`), the Python that writes and runs them, results (`out/*.json`) and plots (`img/`) |
 | [`sim/si/`](sim/si/) | On-board signal integrity from the routed copper |
