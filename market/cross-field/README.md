@@ -37,6 +37,7 @@ still weak is listed under [Gaps](#gaps-from-anchors_nextmd-closed-and-open) and
 | [`sources.csv`](sources.csv) | Every source key with its title, organization, date, link and what it was used for |
 | [`market_data.py`](market_data.py) | The typed-in numbers, their sources and the two supporting tables. Edit this file, not the CSVs |
 | [`build_part_volumes.py`](build_part_volumes.py) | Computes every derived column, writes the CSVs and fills the generated tables in this README |
+| [`rank_monte_carlo.py`](rank_monte_carlo.py) | How often each part ranks first by the value of faster qualification, with the audit's assumptions; `--benefit PART=USD` tests one benefit |
 | [`i1_cage_makers.py`](i1_cage_makers.py) | Looks up the implants catalog's 122 interbody cage and VBR products in openFDA's 510(k) database: holder, city, state, decision dates |
 | [`data/`](data/) | `e1_us_h2_fleet.csv` (US gas turbines with hydrogen plans), `n1_buyers.csv` (PWR and BWR buyers, starting with Palo Verde), `eia_reactors_2017.csv` (EIA's reactor table), `i1_cage_510k.csv`, `i1_cage_by_state.csv`, `i1_cage_clearances_by_year.csv` |
 | [`edison/`](edison/) | The seven Edison literature queries and the Edison audit of the CSV: scripts, task ids, answers, metadata, full trajectories and every file Edison wrote |
@@ -407,7 +408,9 @@ ranks first by the value of faster qualification in 60 % of draws, the debris fi
 benefit drives every part's value most, then qualification time. N1's benefit estimate is the single assumption that most
 changes the ranking. Since the audit, both of that benefit's inputs have public sources. The count is now from the IAEA:
 about 21 debris failures a year, down from an estimated 24. The $2M a failure is within EPRI's $1-5M, and leaking rods cost
-Watts Bar about $2M in startup limits. The audit ran on the earlier $14.4M benefit; at $12.6M, E2's lead is a little wider.
+Watts Bar about $2M in startup limits. The audit ran on the earlier $14.4M benefit.
+[`rank_monte_carlo.py`](rank_monte_carlo.py) reruns the same draws on the current CSV: E2 ranks first in 68 % of draws, N1
+in 31 % and E1 in 2 %. Run with N1 at $14.4M, it gives 58 %, 41 % and 1 %, close to the audit's numbers.
 
 ![Edison's simulated ranges of annual spend and of the value of a 40 % faster qualification](edison/analysis/files/market_uncertainty.png)
 
