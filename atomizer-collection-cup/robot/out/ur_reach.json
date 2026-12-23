@@ -1,0 +1,151 @@
+{
+ "base_mm": [
+  0.0,
+  -900.0,
+  562.0
+ ],
+ "payload_kg": 6.179,
+ "payload_cog_flange_mm": [
+  0.0,
+  30.0,
+  202.9
+ ],
+ "frames": 89,
+ "ik_max_err_mm": 0.0,
+ "max_joint_step_deg": 29.66,
+ "reach_shoulder_to_wrist_max_m": 0.944,
+ "reach_limit_m": 1.184,
+ "worst_clearance_mm": {
+  "base": {
+   "mm": 248.3,
+   "to": "lid fork",
+   "at": "tool in"
+  },
+  "shoulder": {
+   "mm": 101.4,
+   "to": "lid fork",
+   "at": "carry to fork"
+  },
+  "upper arm": {
+   "mm": 67.4,
+   "to": "cart (MiR250 + cabinet)",
+   "at": "slide out"
+  },
+  "elbow": {
+   "mm": 86.8,
+   "to": "chamber (estimated)",
+   "at": "lift"
+  },
+  "forearm": {
+   "mm": 9.5,
+   "to": "lid fork",
+   "at": "carry to fork"
+  },
+  "wrist 1": {
+   "mm": 9.5,
+   "to": "lid fork",
+   "at": "carry to fork"
+  },
+  "wrist 2": {
+   "mm": 47.6,
+   "to": "lid fork",
+   "at": "carry to fork"
+  },
+  "wrist 3": {
+   "mm": 76.1,
+   "to": "lid fork",
+   "at": "carry to fork"
+  }
+ },
+ "max_static_torque_Nm": [
+  0.0,
+  129.6,
+  57.9,
+  19.9,
+  0.0,
+  0.0
+ ],
+ "rated_torque_Nm": [
+  330,
+  330,
+  150,
+  54,
+  54,
+  54
+ ],
+ "torque_use_pct": [
+  0.0,
+  39.0,
+  39.0,
+  37.0,
+  0.0,
+  0.0
+ ],
+ "per_segment": {
+  "tool in": {
+   "frames": 6,
+   "min_clear_mm": 104.7,
+   "tightest": "upper arm to cart (MiR250 + cabinet)"
+  },
+  "tool up": {
+   "frames": 2,
+   "min_clear_mm": 105.1,
+   "tightest": "upper arm to cart (MiR250 + cabinet)"
+  },
+  "close": {
+   "frames": 2,
+   "min_clear_mm": 105.5,
+   "tightest": "upper arm to cart (MiR250 + cabinet)"
+  },
+  "unlock": {
+   "frames": 12,
+   "min_clear_mm": 87.4,
+   "tightest": "upper arm to cart (MiR250 + cabinet)"
+  },
+  "drop": {
+   "frames": 5,
+   "min_clear_mm": 83.9,
+   "tightest": "upper arm to cart (MiR250 + cabinet)"
+  },
+  "slide out": {
+   "frames": 5,
+   "min_clear_mm": 67.4,
+   "tightest": "upper arm to cart (MiR250 + cabinet)"
+  },
+  "lift": {
+   "frames": 11,
+   "min_clear_mm": 85.4,
+   "tightest": "upper arm to cart (MiR250 + cabinet)"
+  },
+  "carry to fork": {
+   "frames": 15,
+   "min_clear_mm": 9.5,
+   "tightest": "forearm to lid fork"
+  },
+  "into fork": {
+   "frames": 5,
+   "min_clear_mm": 102.0,
+   "tightest": "shoulder to lid fork"
+  },
+  "up into lid": {
+   "frames": 5,
+   "min_clear_mm": 106.1,
+   "tightest": "shoulder to lid fork"
+  },
+  "lock lid": {
+   "frames": 12,
+   "min_clear_mm": 106.3,
+   "tightest": "wrist 3 to lid fork"
+  },
+  "let go": {
+   "frames": 4,
+   "min_clear_mm": 107.2,
+   "tightest": "wrist 3 to lid fork"
+  },
+  "tool out": {
+   "frames": 5,
+   "min_clear_mm": 106.4,
+   "tightest": "upper arm to lid fork"
+  }
+ }
+}

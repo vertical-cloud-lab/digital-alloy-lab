@@ -1,0 +1,205 @@
+{
+ "mass_kg": {
+  "pot_empty": 2.843,
+  "lid": 0.497,
+  "fingertips_pair": 0.276,
+  "charges": {
+   "816 g of shot (the design charge)": 0.816,
+   "1.6 kg (a heavy charge)": 1.6
+  },
+  "source": "robot/out/checks.json"
+ },
+ "separating_force": {
+  "seal_d_mm": 80.0,
+  "area_mm2": 5027.0,
+  "cases": {
+   "full vacuum (0.010 bar abs)": {
+    "pressure_force_N": -504.2,
+    "pressure_force_to_groove_root_N": -577.2,
+    "net_down_with_full_pot_N": -460.6,
+    "carried_by": "the socket floor (the spigot's top bears on it; the pins carry nothing)"
+   },
+   "vented (0 bar g)": {
+    "pressure_force_N": 0.0,
+    "pressure_force_to_groove_root_N": 0.0,
+    "net_down_with_full_pot_N": 43.6,
+    "carried_by": "the three pins, through the collar's lip and the pot's shoulder"
+   },
+   "run (+0.15 bar g)": {
+    "pressure_force_N": 75.4,
+    "pressure_force_to_groove_root_N": 86.3,
+    "net_down_with_full_pot_N": 119.0,
+    "carried_by": "the three pins, through the collar's lip and the pot's shoulder"
+   },
+   "relief (+0.80 bar g)": {
+    "pressure_force_N": 402.1,
+    "pressure_force_to_groove_root_N": 460.4,
+    "net_down_with_full_pot_N": 445.7,
+    "carried_by": "the three pins, through the collar's lip and the pot's shoulder"
+   },
+   "design (+1.2 bar g)": {
+    "pressure_force_N": 603.2,
+    "pressure_force_to_groove_root_N": 690.6,
+    "net_down_with_full_pot_N": 646.8,
+    "carried_by": "the three pins, through the collar's lip and the pot's shoulder"
+   }
+  },
+  "note": "+ is down (out of the socket). The pot hangs on the pins; vacuum pulls it up 1 mm onto the floor."
+ },
+ "structure_at_design_pressure": {
+  "load_total_N": 734.2,
+  "per_pin_N": 244.7,
+  "pin_shear_MPa": 8.655,
+  "pin_bending_MPa": 31.7,
+  "pin_bending_lever_mm": 2.75,
+  "pin_bearing_on_collar_MPa": 9.064,
+  "collar_above_pin_mm": 7.8,
+  "collar_hook_shear_MPa": 3.137,
+  "lip_bearing_on_shoulder_MPa": 0.564,
+  "retaining_ring_groove_capacity_N": 29561.0,
+  "limits": "416 or 17-4PH pins: yield over 700 MPa. C95400 aluminum bronze: yield 240 MPa. All are under 10 % of yield: the sizes are set by handling and wear, not by load."
+ },
+ "oring_gland": {
+  "oring": "AS568-235, FKM 75 Shore A (ID 78.97 +/- 0.61, section 3.53 +/- 0.10)",
+  "gland_depth_mm": {
+   "nominal": 2.822,
+   "min": 2.815,
+   "max": 2.855,
+   "parker_table_4_2": [
+    2.82,
+    2.87
+   ]
+  },
+  "squeeze_pct": {
+   "nominal": 20.0,
+   "max": 22.5,
+   "min": 16.8,
+   "parker": [
+    16,
+    23
+   ]
+  },
+  "stretch_on_spigot_pct": 1.304,
+  "od_compressed_by_groove_root_pct": 0.5,
+  "gland_fill_pct": {
+   "nominal": 73.0,
+   "worst": 77.4,
+   "parker_max": 85
+  },
+  "groove_width_mm": 4.75,
+  "parker_groove_width_mm": 4.75,
+  "lead_in": {
+   "nose_radial_mm": 1.0,
+   "nose_axial_mm": 2.747,
+   "angle_deg": 20.0,
+   "nose_top_r": 39.0,
+   "oring_inner_face_r": 39.3,
+   "ok": true
+  },
+  "surface": "spigot Ra 0.4 um, turned and polished; socket bore and groove Ra 0.8 um (Trelleborg: Ra <= 0.8 for a static seal)",
+  "note": "Worst-case squeeze 16.8 % is just under Parker's 16 %; holding the groove root to +0.02 and the spigot to the top half of f7 keeps it at 16 % or more."
+ },
+ "collar": {
+  "helix_deg": 40.0,
+  "helix_angle_deg": 10.7,
+  "torque_limit_Nm": 9.0,
+  "cannot_open_above_bar_g": 0.32,
+  "notch_wall_deg": 20.0,
+  "slot_mean_r_mm": 53.0,
+  "seal_radial_load_N": 443.6,
+  "cases": {
+   "greased (mu 0.15)": {
+    "oring_friction_N": 66.5,
+    "lock_Nm": 2.517,
+    "insertion_force_from_helix_N": 110.1,
+    "unlock_from_notch_pot_hanging_Nm": {
+     "vented": 3.654,
+     "run +0.15 bar": 6.155,
+     "relief +0.8 bar": 17.0
+    },
+    "unlock_from_notch_pot_up_Nm": 0.17,
+    "unlock_down_the_helix_Nm": 0.7,
+    "back_driving": {
+     "run +0.15 bar": {
+      "driving_Nm": 0.239,
+      "friction_holding_Nm": 0.519,
+      "self_locking": true
+     },
+     "relief +0.8 bar": {
+      "driving_Nm": 0.897,
+      "friction_holding_Nm": 1.944,
+      "self_locking": true
+     }
+    },
+    "rib_force_each_N_at_lock": 25.2
+   },
+   "dry (mu 0.35)": {
+    "oring_friction_N": 155.3,
+    "lock_Nm": 6.591,
+    "insertion_force_from_helix_N": 198.8,
+    "unlock_from_notch_pot_hanging_Nm": {
+     "vented": 8.853,
+     "run +0.15 bar": 12.2,
+     "relief +0.8 bar": 26.8
+    },
+    "unlock_from_notch_pot_up_Nm": 0.211,
+    "unlock_down_the_helix_Nm": 3.957,
+    "back_driving": {
+     "run +0.15 bar": {
+      "driving_Nm": -0.367,
+      "friction_holding_Nm": 1.038,
+      "self_locking": true
+     },
+     "relief +0.8 bar": {
+      "driving_Nm": -1.375,
+      "friction_holding_Nm": 3.889,
+      "self_locking": true
+     }
+    },
+    "rib_force_each_N_at_lock": 65.9
+   }
+  },
+  "note": "Grease the O-ring (PFPE): every vented torque is then under 4 N m, well inside the F/T sensor's 10 N m. Dry, the notch takes nearly 9 N m. With a 9 N m limit on the twist, the robot can't open the pot above the pressure given here even if the pressure interlock failed."
+ },
+ "payload": {
+  "cases": {
+   "816 g of shot (the design charge)": {
+    "total_kg": 5.395,
+    "cog_from_flange_mm": {
+     "along_tool": 197.1,
+     "below_axis": 25.0,
+     "radius": 198.7
+    },
+    "moment_at_flange_Nm": 10.5,
+    "wrist_torque_limit_Nm": 54,
+    "pot_on_2F85_kg": 3.935,
+    "gripper_formfit_kg": 5.0,
+    "ur10e_2021_rated_kg": 12.5,
+    "ur10e_pre2021_kg": 10.0
+   },
+   "1.6 kg (a heavy charge)": {
+    "total_kg": 6.179,
+    "cog_from_flange_mm": {
+     "along_tool": 202.9,
+     "below_axis": 30.0,
+     "radius": 205.1
+    },
+    "moment_at_flange_Nm": 12.4,
+    "wrist_torque_limit_Nm": 54,
+    "pot_on_2F85_kg": 4.719,
+    "gripper_formfit_kg": 5.0,
+    "ur10e_2021_rated_kg": 12.5,
+    "ur10e_pre2021_kg": 10.0
+   }
+  },
+  "note": "UR's rating for the 12.5 kg arm holds at full CoG offset across the workspace (UR 2023 data sheet). For a pre-2021 10 kg arm, read the manual's payload-offset chart at the radius above. Joint torques along the path: robot/ur_reach_r.py."
+ },
+ "leak": {
+  "target_whole_chamber_mbarL_s": 0.001,
+  "target_per_joint_mbarL_s": 0.0001,
+  "source": "Edison: rate of rise 0.004 mbar/min to purge well, 10-20 L chamber (README.md)",
+  "permeation_one_oring_mbarL_s": 2e-07,
+  "permeation_at_150C_mbarL_s": 6.1e-06,
+  "note": "Permeation rises about 30 times from 20 to 150 C; it stays three orders under the budget. What uses the budget is a nick, a hair or powder on the seal line."
+ }
+}
