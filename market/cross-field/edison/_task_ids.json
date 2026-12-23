@@ -1,0 +1,12 @@
+{
+  "submitted_utc": "2026-12-23T02:15:56Z",
+  "tasks": {
+    "e1_h2burner": "fc4cbf8a-6f21-4dda-82d2-09bf2db581ee",
+    "i1_cage": "c8125040-da62-42ef-8ed4-cbb0a0511894",
+    "e2_vane": "cdb7fbdf-2cde-49e4-b49a-bdbb006aa101",
+    "n2_capsule": "099588b5-fdb4-458a-b8ee-f89370653f54",
+    "i3_psi": "6cd8bcd0-8b4f-4881-85ff-0ee9b5820619",
+    "n1_debris": "3c225ed8-3c70-42eb-8508-dc569db061fc",
+    "qual_value": "867c5437-d705-4e76-9086-90d162a9629e"
+  }
+}
