@@ -27,6 +27,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 from matplotlib.lines import Line2D  # noqa: E402
 from matplotlib.patches import Patch  # noqa: E402
+from matplotlib.ticker import FixedLocator, NullLocator  # noqa: E402
 
 HERE = Path(__file__).resolve().parent
 FIG = HERE / "figures"
@@ -249,6 +250,10 @@ def overview(summary):
         ax.set_xlabel(label, fontsize=8.5, color=INK2)
         if logx:
             ax.set_xscale("log")
+            # Fixed round ticks; matplotlib's default minor labels on a log axis overlap.
+            ticks = [1e5, 2e5, 5e5, 1e6, 2e6, 5e6]
+            ax.xaxis.set_major_locator(FixedLocator(ticks))
+            ax.xaxis.set_minor_locator(NullLocator())
             ax.xaxis.set_major_formatter(plt.FuncFormatter(lambda v, _: money(v)))
         style_axis(ax)
         ax.tick_params(axis="both", labelsize=8, colors=INK2, length=0)
