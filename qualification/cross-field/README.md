@@ -143,6 +143,9 @@ Two of them have two parts, so they are answered here as seven.
     - runs repeated until each group's capture efficiency is known within 5 % at 95 % confidence.
   - **KAERI's 1992 tests** measured the debris-filtering effectiveness and pressure drop of a debris-resistant bottom
     end piece ([KAERI/TR-248/92](https://www.osti.gov/etdeweb/biblio/10112997)).
+- **In France,** CEA's full-scale HERMES T and P loops at Cadarache qualify PWR fuel assemblies and other core
+  components, with vibration and wear studies
+  ([CEA](https://www.cea.fr/energies/iresne/en/Pages/Our%20means%20of%20research/Water-steam%20thermohydraulics%20and%20hydromechanics.aspx)).
 - **No US university loop** with a public record of a PWR bottom-nozzle qualification test turned up.
 - **GSI-191 in-vessel tests** (N1-T08) are run for the fuel vendor or the owners' group, and Westinghouse planned them
   for the AMBN ([ML20344A013](https://www.nrc.gov/docs/ML2034/ML20344A013.pdf)). For the PWR Owners Group, Westinghouse
@@ -179,9 +182,14 @@ Two of them have two parts, so they are answered here as seven.
 **5. The oxygen limit with powder reuse for `I1`** (I1-M01 and I1-P03).
 - **The limit.** ASTM F3001 caps oxygen in Ti-6Al-4V ELI at 0.13 wt %
   ([NIST, 2021](https://doi.org/10.1016/j.addlet.2021.100023)).
-- **How fast reuse uses it up.** In one LPBF top-up regime, powder oxygen rose from 0.099 to 0.126 wt % over nine
-  cycles and touched 0.130 wt % at cycle 8 ([Materials, 2022](https://doi.org/10.3390/ma15062238)). The limit can
-  therefore bind within ten reuses.
+- **How fast reuse uses it up depends on the reuse schema.**
+  - Two published LPBF regimes passed 0.13 wt % at about cycle 8 ([Metals, 2020](https://doi.org/10.3390/met10121700)).
+    In one, a top-up regime, powder oxygen rose from 0.099 to 0.126 wt % over nine cycles and touched 0.130 wt % at
+    cycle 8 ([Materials, 2022](https://doi.org/10.3390/ma15062238)).
+  - A certified medical-device maker topped up from the same powder lot after every build and stayed within
+    specification for 175 reuses. Powder oxygen rose 8.2 % and the parts' oxygen 25.1 %
+    ([IJAMT, 2026](https://doi.org/10.1007/s00170-026-19064-8)).
+  - So the limit can bind within ten reuses, or not for hundreds; the study below fixes the schema.
 - **The plan's reuse study (I1-P03)** measures O, N and H in the powder after every cycle (virgin plus 10 cycles,
   3 samples each). It sets the reuse limit below 0.13 % and describes the schema in
   [ASTM F3456](https://store.astm.org/f3456-22.html)'s terms, which FDA's AM guidance asks makers to describe and
@@ -223,6 +231,9 @@ Two of them have two parts, so they are answered here as seven.
     matching starts, and asks for dimensional tolerances and measurements of the worst-case devices
     ([FDA, 2017](https://www.fda.gov/media/97633/download)).
   - K163579 checks every design iteration by fitting it virtually over the patient's 3D model.
+  - A quality-control procedure drawn from three makers of patient-specific implants uses 18 go/no-go gates. It
+    measures dimensions and finds defects with a contact CMM, 3D laser scanning and micro-CT
+    ([Materials, 2019](https://doi.org/10.3390/ma12193110)).
   - The scan of every printed plate is this plan's choice (judgment): it is the cheapest way to show that each plate
     was built to its plan.
 - **Cost and time** (estimate): $800-4,000 and 5-15 days per device. The release repeats for every patient, and only
@@ -670,7 +681,9 @@ Westinghouse's public route for printed fuel hardware comes from its thimble plu
 - **Nozzle tests:** CT, dye penetrant, mechanical tests, and four loop campaigns
   ([gap 2](#gaps-from-anchors_nextmd-answered)): pressure drop, debris capture, flow endurance, and GSI-191.
 - **Approval for service:** the 50.59 package, 8 lead use nozzles, one or two cycles with poolside inspections, and the
-  region-reload review.
+  region-reload review. For comparison, the first printed safety-related fuel hardware, four channel fasteners at
+  Browns Ferry, stays in for three full cycles, from April 2021 to April 2027, before examination at ORNL
+  ([ORNL/TM-2021/2210](https://doi.org/10.2172/1824955)).
 
 **Reduced route.** A second printed nozzle design from the same vendor, machine and powder reuses the material data
 (irradiated tensile, autoclave) and repeats only the nozzle and loop tests and lead use (judgment). That saves
@@ -858,11 +871,15 @@ The hand-off allowed two swaps if the data argued for them. Neither is made, and
   versions active on ASTM's store in December 2026: F2077-24, F2267-24, F1877-24, F382-24, F3001-14(2021),
   F3055-14a(2021) and F3456-22. Not read: the full texts of ASTM F2077, F3001, F3055 and F382 (paywalled). Their
   requirements here come from FDA documents, 510(k) summaries and papers that quote them.
-- **Edison.** The three answers in [`edison/`](edison/) were used as leads, and only numbers checked against a primary
-  source went into the matrix. Not used:
+- **Edison.** The five answers in [`edison/`](edison/) were used as leads, and only numbers checked against a primary
+  source went into the matrix. The second round (`nuclear-2`, `medical-2`) led to the HERMES loops, the Browns Ferry
+  channel fasteners, the 175-reuse powder study and the 18 quality-control gates, each checked before use. Not used:
   - the minimum tensile properties of ASTM F3055, quoted from a secondary paper and not checked;
   - an "ECCC and ISO 6303" rule on test length, not checked (the matrix uses ASME's 20,000 h for 100,000 h instead);
-  - industry durations given without sources.
+  - industry durations given without sources;
+  - a cobalt limit of 0.05 wt % for in-core stainless steel, which the answer itself calls proprietary and unconfirmed;
+  - figures from inside the 2026 powder study that its abstract doesn't give (oxygen as a share of the limit, nitrogen,
+    hydrogen).
 
   The nuclear answer said the AMBN's test counts and dates were not public; the Westinghouse flysheet and NRC slides
   above give them.
