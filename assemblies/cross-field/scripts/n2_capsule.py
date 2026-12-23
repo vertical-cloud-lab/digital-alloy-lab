@@ -85,7 +85,8 @@ def build():
         lib.tube(f"target_in{k}", 0.0085, 0.0075, H_CORE - 0.02, M("alu"),
                  loc=(0.024 * math.cos(th), 0.024 * math.sin(th), zb + 0.01), parent=c.root, seg=16)
     c = a.comp("ht", "Hydraulic tube", role="occluder", explode=(0, 0, 1.05), order=5, grade="D")
-    lib.tube("ht_tube", 0.0080, 0.0064, H_CORE + 0.3, M("alu"), loc=(0, 0, zb - 0.1), parent=c.root, seg=32)
+    # cut like the rings around it, so the capsule is seen through the open sector rather than through a ghost
+    ring("ht_tube", 0.0064, 0.0080, zb - 0.1, zb + 0.2 + H_CORE, M("alu"), c.root, seg=48)
     c = a.comp("rabbits", "Eight more rabbits in the stack", role="context", explode=(0, 0.0, 0.0), order=6,
                grade="B", note="same capsule mesh; stack of nine (est.)")
     src = lib.import_stl(STL, "rabbit_src", M("ss316"), smooth_angle=30)
