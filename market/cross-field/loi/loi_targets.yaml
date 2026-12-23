@@ -766,7 +766,9 @@ targets:
       - https://3dprint.com/308737/3d-systems-brings-3d-printed-vsp-peek-cranial-implant-to-the-u-s-with-fda-clearance/
       - https://www.sme.org/technologies/articles/2020/october/3d-systems-announces-fda-clearance-for-products/
       - https://3dprint.com/329638/walter-reed-to-make-point-of-care-medical-devices/
-    notes: Its stronger tie is to I3 (see that row).
+    notes: >-
+      Its stronger tie is to I3 (see that row). Its clearances and the work for Walter Reed are from trade press
+      (SME, 3DPrint.com).
 
   - part_id: I1-interbody-cage
     target: Reliance Medical Systems
@@ -975,8 +977,10 @@ targets:
     region: national
     target_type: spine-device-maker
     relation_to_part: >-
-      sells many printed cages: its HEDRON spacers (cleared from 2019) and SABLE, COSINE, SCRIPT and AVAIL implants
-      are additively manufactured Ti-6Al-4V ELI to ASTM F3001, with clearances as recent as November 2026.
+      sells many printed cages: its HEDRON spacers (cleared from 2019) are additively manufactured titanium alloy
+      to ASTM F3001 (Ti-6Al-4V ELI). Its SABLE (2020), COSINE (2024) and AVAIL (November 2026) spacers have printed
+      titanium endplates around a PEEK core, and its SCRIPT lumbar spacers (2026) are printed whole or, when
+      expandable, have printed endplates (FDA summaries).
     role_to_approach: Head of additive manufacturing or spine R&D
     email_hook: >-
       You now clear printed titanium spacers every year; alloy and lattice data from a second process would help
@@ -988,12 +992,15 @@ targets:
     likelihood: 2
     likelihood_reason: A large OEM; no regional link.
     value: 5
-    value_reason: Makes printed porous cages in volume.
-    confidence: partly verified
+    value_reason: Sells printed titanium cages in several lines (the anchor part's class).
+    confidence: verified
     sources:
       - https://www.accessdata.fda.gov/cdrh_docs/pdf19/K191243.pdf
       - https://www.accessdata.fda.gov/cdrh_docs/pdf19/K192115.pdf
-    notes: Whether Globus prints in-house was not confirmed.
+      - https://www.accessdata.fda.gov/cdrh_docs/pdf23/K234035.pdf
+      - https://www.accessdata.fda.gov/cdrh_docs/pdf25/K253401.pdf
+      - https://www.accessdata.fda.gov/cdrh_docs/pdf26/K260641.pdf
+    notes: Whether Globus prints in-house was not confirmed; the row claims only what the FDA summaries say.
 
   - part_id: I1-interbody-cage
     target: 4WEB Medical
@@ -1020,7 +1027,9 @@ targets:
     sources:
       - https://www.accessdata.fda.gov/cdrh_docs/pdf17/K170851.pdf
       - https://github.com/vertical-cloud-lab/digital-alloy-lab/tree/d9554d51e434476717db1ccb7ba882fe309c0552/reference-parts/medical-implants/4web-anterior-spine-truss-system-asts/
-    notes: It also prints a sacroiliac-joint truss implant (K252834, 2026).
+    notes: >-
+      It also prints a sacroiliac-joint truss implant (K252834, 2026). The 2017 start of printing is from the medical
+      catalog, not an FDA record.
 
   - part_id: I1-interbody-cage
     target: Nexxt Spine
@@ -1804,7 +1813,9 @@ targets:
       - https://3dprint.com/308737/3d-systems-brings-3d-printed-vsp-peek-cranial-implant-to-the-u-s-with-fda-clearance/
       - https://www.sme.org/technologies/articles/2020/october/3d-systems-announces-fda-clearance-for-products/
       - https://3dprint.com/329638/walter-reed-to-make-point-of-care-medical-devices/
-    notes: K261826's summary does not state how the titanium splint is made.
+    notes: >-
+      K261826's summary does not state how the titanium splint is made. The surgical-guide and PEEK cranial-implant
+      clearances and the work for Walter Reed are from trade press (SME, 3DPrint.com).
 
   - part_id: I3-patient-specific
     target: US Army 3D Medical Applications Center (Walter Reed)
