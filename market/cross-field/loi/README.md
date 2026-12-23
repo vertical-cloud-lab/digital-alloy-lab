@@ -202,7 +202,7 @@ against these, and never a number the signer has not agreed to.
 
 ## Links
 
-All 136 source links in `loi_targets.yaml` were checked on 2026-12-23, along with the links in the templates, e-mails
+All 138 source links in `loi_targets.yaml` were checked on 2026-12-23, along with the links in the templates, e-mails
 and coverage notes. [`link_check.csv`](link_check.csv) has the result for each.
 
 - **Fixed:** three dead links (a patent gazette page, a removed brochure and a mistyped conference URL) were replaced.

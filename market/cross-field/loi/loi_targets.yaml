@@ -1231,22 +1231,24 @@ targets:
     target: PacifiCorp (Rocky Mountain Power)
     short_name: PacifiCorp (Lake Side Power Station)
     unit_or_program: >-
-      Lake Side Power Station: two 2 x 1 combined-cycle blocks built by Siemens; Block 2 (2014) has two Siemens
-      SGT6-5000F gas turbines
+      Lake Side Power Station: two 2 x 1 combined-cycle blocks built by Siemens, each with two 501F-class gas
+      turbines (Block 1, 2007: Siemens Westinghouse 501F; Block 2, 2014: SGT6-5000F)
     location: Vineyard, UT
     region: utah
     target_type: plant-owner
     relation_to_part: >-
-      owns the frame for which printed row-1 vanes are already sold: Lake Side 2's two SGT6-5000F units are the
-      501F class whose printed row-1 vanes PSM sells as an upgrade (see the Xcel and PSM rows); Block 1 (2007) was
-      also built by Siemens Westinghouse. The plant is in Utah County, a short drive from BYU.
+      owns the frame for which printed row-1 vanes are already sold: all four of Lake Side's gas turbines are the
+      501F class whose printed row-1 vanes PSM sells as an upgrade (see the Xcel and PSM rows). Siemens Westinghouse
+      built Block 1 under a contract that included a twelve-year maintenance agreement. The plant is in Utah County,
+      a short drive from BYU.
     role_to_approach: Plant manager or the thermal fleet's gas-turbine engineering lead
     email_hook: >-
-      Lake Side runs the same frame that now takes printed row-1 vanes, a few miles from our lab.
+      Lake Side runs the same frame that now takes printed row-1 vanes, about 10 miles from our lab.
     gain: >-
       A nearby lab to examine vanes removed at inspection and to test alloy options before it buys upgrades.
     letter_volume_hint: >-
-      Four gas turbines in two blocks; at least two are SGT6-5000F (Siemens, 2011); 1,100 MW in all
+      Four 501F-class gas turbines in two blocks (two 501F, 2007; two SGT6-5000F, 2014); about 1,170 MW in all
+      (534 MW and 637 MW)
     letter_they_provide: >-
       A statement of need: its hot-gas-path inspection interval and vane replacement practice, willingness to share
       retired vane segments, and a technical contact.
@@ -1254,11 +1256,16 @@ targets:
     likelihood_reason: Utah and close to BYU, but no public interest in printed parts; needs a warm introduction.
     value: 4
     value_reason: Buys row-1 vanes for four F-class units at each hot-gas-path overhaul.
-    confidence: partly verified
+    confidence: verified
     sources:
       - https://www.prnewswire.com/news-releases/siemens-to-supply-power-island-equipment-to-utah-124184654.html
+      - https://www.industrialinfo.com/news/article/pacificorp-performs-start-up-testing-of-330-million-lake-side-power-plant-in-utah--113095
+      - https://pscdocs.utah.gov/electric/04docs/0403530/0403530ro.pdf
       - https://en.wikipedia.org/wiki/Lake_Side_Power_Station
-    notes: Block 1's turbine model was not confirmed from a primary source.
+    notes: >-
+      Block 1's turbine model is from a 2007 trade report (Industrial Info Resources); the Utah PSC's 2004 order
+      (docket 04-035-30, 534 MW) names Siemens Westinghouse as builder and maintenance contractor. Block 2's 637 MW
+      is from Siemens' 2011 release. Who maintains the units now was not checked.
 
   - part_id: E2-cooled-vane
     target: Idaho National Laboratory

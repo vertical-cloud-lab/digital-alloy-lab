@@ -62,6 +62,7 @@ https://patents.google.com/patent/US12412673B2/en,loi_targets.yaml,ok,runner,200
 https://power.mhi.com/case/america_utah,loi_targets.yaml,ok,runner,200,2026-12-23
 https://power.mhi.com/regions/amer/references/IPP-Renewed,loi_targets.yaml,ok,runner,200,2026-12-23
 https://press.siemens.com/global/en/pressrelease/siemens-signs-cooperation-agreement-sweden-test-renewable-fuels,loi_targets.yaml,ok,runner,200,2026-12-23
+https://pscdocs.utah.gov/electric/04docs/0403530/0403530ro.pdf,loi_targets.yaml,ok,"runner; read the 2004 order (534 MW, Siemens Westinghouse EPC and twelve-year maintenance agreement)",206,2026-12-23
 https://store.astm.org/stp153520120016.html,loi_targets.yaml,ok,runner,200,2026-12-23
 https://stryker.com/us/en/about/news/2025/stryker-completes-sale-of-us-spinal-implants-business.html,loi_targets.yaml,ok,runner,206,2026-12-23
 https://studio.m-anage.com/asm/epri24/webprogram/Paper60550.html,loi_targets.yaml,ok,runner,206,2026-12-23
@@ -117,6 +118,7 @@ https://www.energy.gov/sites/prod/files/2020/05/f74/ne-3D-printing-fuel-assembly
 https://www.gem.wiki/Rocky_Mountain_energy_center,loi_targets.yaml,ok,runner,206,2026-12-23
 https://www.gevernova.com/news/press-releases/ge-vernova-validates-100-hydrogen-fueled-dln-combustor-technology-aiming-6,loi_targets.yaml,ok,runner,200,2026-12-23
 https://www.govinfo.gov/content/pkg/FR-2020-03-09/html/2020-04767.htm,loi_targets.yaml,ok,runner,206,2026-12-23
+https://www.industrialinfo.com/news/article/pacificorp-performs-start-up-testing-of-330-million-lake-side-power-plant-in-utah--113095,loi_targets.yaml,ok,"runner, plain GET (the range request timed out); read the two 501F turbines",200,2026-12-23
 https://www.mddionline.com/testing/testing-services-provider-has-roots-in-product-design,loi_targets.yaml,ok,"lab network (BYU, through the CubXL Pi)",403,2026-12-23
 https://www.mech.utah.edu/?p=1213399,loi_targets.yaml,ok,runner,206,2026-12-23
 https://www.nelsonlabs.com/find-a-test/medical-devices/,loi_targets.yaml,ok,runner,200,2026-12-23
