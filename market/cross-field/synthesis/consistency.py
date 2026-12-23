@@ -188,7 +188,7 @@ def c5_table(D) -> str:
             sp = [_days(r, "G5") - _days(r, "G1") for r in R if _days(r, "G5") is not None]
             c = B.t5_cell(D, pid, arm, "G5")
             g1t = f"{statistics.median(g1):,.0f} ({len(g1)}/{len(R)})" if g1 else f"not reached (0/{len(R)})"
-            spt = f"{statistics.median(sp):,.0f} ({len(sp)} seeds)" if sp else "-"
+            spt = f"{statistics.median(sp):,.0f} ({len(sp)} seed{'' if len(sp) == 1 else 's'})" if sp else "-"
             L.append(f"| {f'`{pid}`' if i == 0 else ''} | {t3 if i == 0 else ''} | {span if i == 0 else ''} | "
                      f"{B.ARM_LABEL[arm].split(' (')[0]} | {g1t} | {B.days_txt(c)} ({c['reached']}/{c['n']}) | {spt} |")
     return "\n".join(L) + "\n"

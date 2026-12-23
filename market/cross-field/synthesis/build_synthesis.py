@@ -870,8 +870,10 @@ def md_variants(D) -> str:
               f"({', '.join(map(str, sorted(qv - qc)))}), only the control {len(qc - qv)} "
               f"({', '.join(map(str, sorted(qc - qv)))}), neither {12 - len(qc | qv)}.", ""]
     E = [r for r in V if r["variant"] == "e2_ten_years"]
-    L += ["**E2 with a ten-year horizon** (3,652 days; each campaign is the five-year one until day 1,826, and the "
-          "same seeds 0-11):", "",
+    L += ["**E2 with a ten-year horizon** (3,652 days, the same seeds 0-11; each campaign is the five-year one on "
+          "the same runner until day 1,826. Where day 1,826 differs from the grid, in pKGFN and two of BOFN's "
+          "seeds, it is the runner: the grid ran on an AVX-512 runner, and thread 5 reran four of those campaigns "
+          "for five years on this one and got the day-1,826 report exactly):", "",
           "| Arm | G4 seeds: the grid, five years | G4 seeds: day 1,826 of these runs | G4 seeds: ten years | G4, median "
           "seed in ten years | G5 seeds: ten years | Programs started: day 1,826, ten years | Design-value sets failed "
           "in ten years | Campaigns ending at G2 |", "|---|---|---|---|---|---|---|---|---|"]

@@ -223,7 +223,7 @@ days, and sends failures back.
 |  |  |  | BOFN | 468 (12/12) | 1,171 (9/12) | 553 (9 seeds) |
 |  |  |  | standard GP | 1,053 (11/12) | not reached by day 1,826 (4/12) | 421 (4 seeds) |
 |  |  |  | conventional lab | 1,122 (4/12) | not reached by day 1,826 (0/12) | - |
-| `E2-cooled-vane` | G1 20; G5 **1,292** (645-1,940) | 1,272 (1,101) | pKGFN | 715 (12/12) | not reached by day 1,826 (1/12) | 890 (1 seeds) |
+| `E2-cooled-vane` | G1 20; G5 **1,292** (645-1,940) | 1,272 (1,101) | pKGFN | 715 (12/12) | not reached by day 1,826 (1/12) | 890 (1 seed) |
 |  |  |  | BOFN | 767 (11/12) | not reached by day 1,826 (0/12) | - |
 |  |  |  | standard GP | 1,082 (11/12) | not reached by day 1,826 (0/12) | - |
 |  |  |  | conventional lab | 1,642 (5/12) | not reached by day 1,826 (0/12) | - |
@@ -235,7 +235,7 @@ days, and sends failures back.
 |  |  |  | BOFN | 334 (12/12) | 870 (12/12) | 475 (12 seeds) |
 |  |  |  | standard GP | 425 (12/12) | 874 (12/12) | 475 (12 seeds) |
 |  |  |  | conventional lab | 414 (11/12) | 997 (11/12) | 448 (11 seeds) |
-| `N1-debris-filter` | G1 20; G5 **2,310** (1,220-3,400) | 2,290 (2,019) | pKGFN | 387 (12/12) | not reached by day 1,826 (1/12) | 1,298 (1 seeds) |
+| `N1-debris-filter` | G1 20; G5 **2,310** (1,220-3,400) | 2,290 (2,019) | pKGFN | 387 (12/12) | not reached by day 1,826 (1/12) | 1,298 (1 seed) |
 |  |  |  | BOFN | 362 (12/12) | not reached by day 1,826 (2/12) | 1,334 (2 seeds) |
 |  |  |  | standard GP | 544 (12/12) | not reached by day 1,826 (0/12) | - |
 |  |  |  | conventional lab | 629 (10/12) | not reached by day 1,826 (0/12) | - |
