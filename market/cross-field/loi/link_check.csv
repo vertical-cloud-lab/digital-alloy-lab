@@ -108,6 +108,7 @@ https://www.accessdata.fda.gov/cdrh_docs/pdf25/K250865.pdf,loi_targets.yaml,ok,r
 https://www.accessdata.fda.gov/cdrh_docs/pdf25/K252432.pdf,loi_targets.yaml,ok,runner,206,2026-12-23
 https://www.accessdata.fda.gov/cdrh_docs/pdf25/K253116.pdf,loi_targets.yaml,ok,runner,206,2026-12-23
 https://www.accessdata.fda.gov/cdrh_docs/pdf25/K253401.pdf,loi_targets.yaml,ok,runner,206,2026-12-23
+https://www.accessdata.fda.gov/cdrh_docs/pdf25/K253992.pdf,loi_targets.yaml,ok,runner,206,2026-12-23
 https://www.accessdata.fda.gov/cdrh_docs/pdf26/K260641.pdf,loi_targets.yaml,ok,runner,206,2026-12-23
 https://www.accessdata.fda.gov/cdrh_docs/pdf26/K261826.pdf,loi_targets.yaml,ok,runner,206,2026-12-23
 https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfhde/hde.cfm?id=H200001,loi_targets.yaml,ok,runner,200,2026-12-23
@@ -158,6 +159,7 @@ https://www.osti.gov/servlets/purl/3018361,loi_targets.yaml,ok,runner,206,2026-1
 https://www.power-eng.com/gas/gas-turbines/mitsubishi-power-gas-turbines-delivered-to-intermountain-power-project-in-utah/,loi_targets.yaml,ok,fetch tool (title and date read),403,2026-12-23
 https://www.prnewswire.com/news-releases/siemens-to-supply-power-island-equipment-to-utah-124184654.html,loi_targets.yaml,ok,runner,200,2026-12-23
 https://www.psm.com/psm-partners-with-eos/,loi_targets.yaml,ok,runner,200,2026-12-23
+https://www.restor3d.com/company/about-us/,loi_targets.yaml,ok,"runner, plain GET with a browser user agent (the checker's request got 403); read that it does all design and most manufacturing in-house",200,2026-12-23
 https://www.ri.se/en/expanding-nuclear-power-layer-by-layer,loi_targets.yaml,ok,runner,200,2026-12-23
 https://www.sme.org/technologies/articles/2020/october/3d-systems-announces-fda-clearance-for-products/,loi_targets.yaml,ok,runner,200,2026-12-23
 https://www.turbomachinerymag.com/view/utah-hydrogen-project-links-storage-gas-turbines-and-transmission,loi_targets.yaml,ok,runner,200,2026-12-23

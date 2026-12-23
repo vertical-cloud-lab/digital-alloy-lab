@@ -116,9 +116,11 @@ Each row gives its reasons in `likelihood_reason` and `value_reason`.
 
 `confidence` says how far the row's claims were checked:
 
-- **verified:** every claim in the row was read in a source it links (for a paper, at least its abstract).
-- **partly verified:** some claim rests on a secondary source, on the target's own words, or on a fact no public
-  source gives. The row's `notes` say which.
+- **verified:** every claim in the row was read in a source it links (for a paper, at least its abstract). What a
+  target says about its own work is written as its statement ("says").
+- **partly verified:** some claim rests on a secondary source, on a fact no public source gives, or on the
+  target's own word where an independent record should exist (a certificate, an FDA record). The row's `notes`
+  say which.
 
 ## What the research found
 
@@ -192,10 +194,11 @@ Each row gives its reasons in `likelihood_reason` and `value_reason`.
   partners exist: the University of Utah's flashback modeling and the Colorado School of Mines. NIST in Boulder
   runs hydrogen fatigue tests (role only).
 - **N1: Palo Verde loads about 204 bottom nozzles a year (190 to 220, thread 1).** Westinghouse supplies its fuel,
-  and Framatome is licensed as a second source. No source tied Palo Verde to debris failures. Utah State's
-  Experimental Fluid Dynamics Laboratory is the closest regional flow-test partner, and NovaTech has already tested
-  printed nozzles in flow loops. NSUF has already irradiated printed 718 and 316L in ATR to about 1 dpa at
-  280-300 C with General Electric, and its 2024 results set the baseline for a printed filter's in-reactor data.
+  and APS asked in 2018 to load Framatome fuel as well (the NRC exempted its cladding in 2020). No source tied Palo
+  Verde to debris failures. Utah State's Experimental Fluid Dynamics Laboratory is the closest regional flow-test
+  partner, and NovaTech has already tested printed nozzles in flow loops. NSUF has already irradiated printed 718
+  and 316L in ATR to about 1 dpa at 280-300 C with General Electric, and its 2024 results set the baseline for a
+  printed filter's in-reactor data.
 - **No alternate anchor.** No regional buyer was found for D1 or T2, and no second one for T3, so the six anchors
   stand (see [`coverage.md`](coverage.md)).
 
@@ -227,7 +230,7 @@ against these, and never a number the signer has not agreed to.
 
 ## Links
 
-All 149 source links in `loi_targets.yaml` were checked on 2026-12-23, along with the links in the templates, e-mails
+All 151 source links in `loi_targets.yaml` were checked on 2026-12-23, along with the links in the templates, e-mails
 and coverage notes. [`link_check.csv`](link_check.csv) has the result for each.
 
 - **Fixed:** three dead links (a patent gazette page, a removed brochure and a mistyped conference URL) were replaced.

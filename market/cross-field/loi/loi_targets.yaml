@@ -394,7 +394,8 @@ targets:
     letter_they_provide: >-
       A letter of support naming the feature sizes and alloys of interest, and review of results; no geometry.
     likelihood: 2
-    likelihood_reason: A large OEM with in-house AM; no regional or BYU link.
+    likelihood_reason: >-
+      A large OEM that prints premixer parts on its own printers (OSTI 3018361); no regional or BYU link.
     value: 5
     value_reason: Designs and makes hydrogen premixers with printed parts, the anchor family.
     confidence: verified
@@ -613,7 +614,7 @@ targets:
       2022.
     role_to_approach: Vice president of engineering or R&D
     email_hook: >-
-      Your printed TxTi and AxTiHA cages put porosity numbers on the label, and those numbers depend on build
+      Your AxTiHA and TxTiHA cages are up to 66 % and 61 % porous, and porosity in a printed cage depends on build
       settings and position.
     gain: >-
       Data on how build settings and position move porosity and strut size in its printed cages, to support line
@@ -927,14 +928,14 @@ targets:
     region: intermountain-west
     target_type: spine-device-maker
     relation_to_part: >-
-      sells a printed porous cage: the Flex-Z cervical cage is additively manufactured Ti-6Al-4V ELI (ASTM F3001),
-      cleared in March 2026 and tested to ASTM F2077, F2267 and F1798.
+      sells a printed porous cage: the Flex-Z cervical cage is additively manufactured Ti-6Al-4V ELI (ASTM F3001) with
+      a lattice body, a z-shaped frame and porous endplates, cleared in March 2026 and tested to ASTM F2077, F2267 and
+      F1798.
     role_to_approach: Founder or head of engineering
     email_hook: >-
-      Flex-Z was cleared this year, so its supply chain for printed cages is still being set; we can help with the
-      lattice data.
-    gain: >-
-      Lattice and alloy data while it scales up, and a regional lab for design iterations.
+      Flex-Z, cleared in March 2026, is a printed titanium lattice cage; we can add lattice and alloy data from a lab
+      in your region.
+    gain: Lattice and alloy data for Flex-Z and later sizes, and a regional lab for design iterations.
     letter_they_provide: >-
       A letter of intent: its cage sizes, test requirements and expected yearly units, and a statement that it would
       evaluate printed cages from the lab's process.
@@ -974,7 +975,8 @@ targets:
       lattice; no drawings expected.
     likelihood: 2
     likelihood_reason: >-
-      A large business in transition from its old owner, with in-house printing behind it; no regional link.
+      A large business in transition from its old owner; where it prints Tritanium now is not confirmed; no regional
+      link.
     value: 5
     value_reason: Sells the anchor part itself.
     confidence: partly verified
@@ -1000,8 +1002,8 @@ targets:
       expandable, have printed endplates (FDA summaries).
     role_to_approach: Head of additive manufacturing or spine R&D
     email_hook: >-
-      You now clear printed titanium spacers every year; alloy and lattice data from a second process would help
-      each new file.
+      You have cleared at least five spacer lines with printed titanium parts since 2019; alloy and lattice data from
+      a second process would help each new file.
     gain: >-
       Alloy and lattice process data off its production machines.
     letter_they_provide: >-
@@ -1353,20 +1355,21 @@ targets:
     region: national
     target_type: turbine-aftermarket
     relation_to_part: >-
-      makes the anchor family for the US fleet: PSM redesigned the 501F row-1 vane for printing, and its vanes have
-      run more than 25,000 hours in the fleet-leading unit and are installed in over 13 machines (CCJ, 2024; EPRI
-      2025 conference). It works with EOS on printing, and its engineers co-wrote EPRI's 2025 summary of creep
-      data on the printed superalloy ABD-900AM. An earlier EPRI and PSM paper (GT2020-14808) tested a printed
-      IN939-derivative alloy for guide vanes, with printed and cast vanes in engine trials past 4,000 hours; no
-      source read names the alloy of the vanes now in service.
+      makes the anchor family for the US fleet: PSM redesigned the 501F row-1 vane for printing; the printed vanes
+      from the fleet leader's machine reached their first repair cycle past 25,000 factored fired hours with minimal
+      distress, and printed vanes are installed in over 13 machines (CCJ, 2024; EPRI 2025 conference). It works with
+      EOS on printing, and its engineers co-wrote EPRI's 2025 summary of creep data on the printed superalloy
+      ABD-900AM. An earlier EPRI and PSM paper (GT2020-14808) tested a printed IN939-derivative alloy for guide vanes,
+      with printed and cast vanes in engine trials past 4,000 hours; no source read names the alloy of the vanes now
+      in service.
     role_to_approach: Head of additive manufacturing engineering
     public_speaker: >-
       Gregory Vogel, Power Systems Manufacturing (talk "From Powder to Power: Advancing Gas Turbines with 3D
       Printing", EPRI 2025 conference)
     public_speaker_source: https://studio.m-anage.com/asm/epri24/webprogram/Paper63134.html
     email_hook: >-
-      Your printed row-1 vanes passed a full interval; we are building alloy screening that could feed your next
-      vane alloy.
+      Your printed GTOP7 row-1 vanes on the fleet leader reached their first repair past 25,000 factored fired hours
+      with minimal distress; we are building alloy screening for your next vane alloy.
     gain: >-
       Faster screening of vane alloys and process windows from small powder lots, and a lab near the units it
       services in Colorado.
@@ -1468,16 +1471,15 @@ targets:
     region: national
     target_type: plant-owner
     relation_to_part: >-
-      runs the fleet-leading printed vanes: the EPRI, Alloyed and ORNL paper on printed superalloys for gas
-      turbines (GT2023-102648) reports that Vistra put PSM's printed row-1 vanes (GTOP7 upgrade) in two SGT6-5000F
-      units at Ontelaunee, a 600 MW combined-cycle plant. The vanes had passed 25,000 hours of a 32,000-hour
-      planned run, and the upgrade added about 10 MW from the gas turbines and about 4 MW from the steam turbine.
-      The paper thanks Vistra for the rainbow test (printed vanes run alongside cast ones) that led to the full
-      install.
+      runs printed row-1 vanes: the EPRI, Alloyed and ORNL paper on printed superalloys for gas turbines
+      (GT2023-102648) reports that Vistra put PSM's printed row-1 vanes (GTOP7 upgrade) in two SGT6-5000F units at
+      Ontelaunee, a 600 MW combined-cycle plant. The vanes had passed 25,000 hours of a 32,000-hour planned run, and
+      the upgrade added about 10 MW from the gas turbines and about 4 MW from the steam turbine. The paper thanks
+      Vistra for the rainbow test (printed vanes run alongside cast ones) that led to the full install.
     role_to_approach: Fleet gas-turbine engineering lead
     email_hook: >-
-      Your Ontelaunee units have the longest record with printed row-1 vanes in the US; we want to make the next
-      alloy easier to accept.
+      Your Ontelaunee units have run PSM's printed row-1 vanes past 25,000 hours; we want to make the next printed
+      vane alloy easier to accept.
     gain: >-
       Independent data on printed vane alloys before the next upgrade decision.
     letter_they_provide: >-
@@ -1509,13 +1511,15 @@ targets:
     national_lab: true
     relation_to_part: >-
       runs the reactor the capsule would go into: ATR runs about four 60-day cycles a year with 77 test positions
-      (DOE-NE, 2025). INL has received printed 316H liners from ORNL for molten-salt tests in ATR (FY2026), and
-      its standard ISHA-1 drop-in capsule for ATR irradiates welded 316H for Kairos Power (INL slides, 2022). The
-      field file records no printed capsule in ATR yet.
+      (DOE-NE, 2025). INL has received printed 316H liners from ORNL for molten-salt tests in ATR (FY2026), and its
+      standard ISHA-1 drop-in capsule for ATR irradiates welded 316H for Kairos Power (INL slides, 2022). ORNL's
+      printed 316H rabbit capsules were qualified for and inserted into HFIR (ORNL/TM-2025/3953), and ORNL has
+      qualified printed pressure-limiting rabbits for later insertion (ORNL/TM-2025/4179). The field file records no
+      printed capsule in ATR yet.
     role_to_approach: ATR experiment design lead (irradiation test engineering), through the NSUF technical lead for ATR
     email_hook: >-
-      HFIR has accepted printed capsules as pressure boundaries; we would like to know what ATR's experiment safety
-      basis would need for one.
+      HFIR has irradiated printed 316H capsules, and ORNL has qualified printed pressure-limiting ones for it; we
+      would like to know what ATR's experiment safety basis would need for one.
     gain: >-
       Lower-cost capsule hardware in the alloys its users want to test, and a printed capsule qualified for ATR
       that later users can reuse.
@@ -1534,6 +1538,8 @@ targets:
       - https://www.osti.gov/biblio/3413706
       - https://inldigitallibrary.inl.gov/sites/sti/sti/Sort_62823.pdf
       - https://id.energy.gov/Home/DownloadDocument/3622
+      - https://www.osti.gov/biblio/2588255
+      - https://www.osti.gov/biblio/3002136
     notes: >-
       Role only (national lab). The synthesis proposed an NSUF rapid-turnaround experiment (RTE) as the funding
       route. NSUF's May 2026 RTE slides say irradiations that need ATR, MITR, TREAT or HFIR are outside RTEs, so a
@@ -1735,13 +1741,13 @@ targets:
     target_type: research-program
     relation_to_part: >-
       funds the anchor and its qualification route: AMMT paid for ORNL's printed HFIR capsules and is building the
-      ASME Section III Division 5 code case for LPBF 316H, with an updated qualification plan (OSTI 2440434) and
-      process-window work (OSTI 3002938).
+      ASME Section III Division 5 code case for LPBF 316H, with an updated qualification plan that also explores
+      machine learning to speed it (OSTI 2440434) and process-window work (OSTI 3002938).
     role_to_approach: AMMT national technical director's office (role only; staff are at national laboratories)
     outreach: 10
     email_hook: >-
-      AMMT's qualification framework for printed 316H is meant to carry over to other materials; we want to test
-      that with small-lot alloy data.
+      AMMT's updated plan for printed 316H explores machine learning to speed qualification; small-lot data on other
+      alloys would test how far that reaches.
     gain: >-
       University and small-lot data that test whether its qualification framework transfers to other machines.
     letter_they_provide: >-
@@ -1755,6 +1761,7 @@ targets:
     sources:
       - https://www.osti.gov/biblio/2440434
       - https://www.osti.gov/biblio/3002938
+      - https://www.osti.gov/biblio/3002136
     notes: >-
       A DOE program office cannot endorse a proposal outside its own calls; treat this as a route to the labs and
       to NEUP topics more than a letter.
@@ -1968,19 +1975,20 @@ targets:
     target: restor3d
     short_name: restor3d (patient-specific printed implants)
     unit_or_program: >-
-      Patient-specific printed implants: Total Talus Replacement (HDE H230003, 2023) and patient-specific glenoid
-      baseplates (2026)
+      Patient-specific printed implants: Total Talus Replacement (HDE H230003, 2023) and the Veritas reverse
+      shoulder's patient-specific glenoid baseplate (K253992, 2026)
     location: Durham, NC
     region: national
     target_type: patient-specific-device-maker
     relation_to_part: >-
-      prints patient-specific implants in-house: its Total Talus Replacement is laser powder-bed fused
-      cobalt-chromium under a humanitarian device exemption (H230003), and its reverse shoulder system adds
-      patient-specific printed titanium baseplates (2026).
+      sells printed patient-specific implants, and says it does all its design and most of its manufacturing in-house:
+      its Total Talus Replacement is laser powder-bed fused cobalt-chromium under a humanitarian device exemption
+      (H230003), and its Veritas reverse shoulder system has a patient-specific, additively manufactured glenoid
+      baseplate with a printed porous surface (K253992, May 2026).
     role_to_approach: Head of manufacturing engineering
     email_hook: >-
-      You print patient-specific implants in-house, so per-part checks from in-process data save you inspection
-      time on every case.
+      You design in-house and make most of your implants yourselves, so per-part checks from in-process data could
+      save inspection time on every patient-specific case.
     gain: >-
       Research data on per-part checks and alloy process windows.
     letter_they_provide: >-
@@ -1993,6 +2001,8 @@ targets:
     sources:
       - https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfhde/hde.cfm?id=H230003
       - https://github.com/vertical-cloud-lab/digital-alloy-lab/tree/d9554d51e434476717db1ccb7ba882fe309c0552/reference-parts/medical-implants/restor3d-total-talus-replacement/
+      - https://www.accessdata.fda.gov/cdrh_docs/pdf25/K253992.pdf
+      - https://www.restor3d.com/company/about-us/
     notes: Its talus is cobalt-chromium, outside FT-1's first two powders.
 
   - part_id: I3-patient-specific
@@ -2063,7 +2073,8 @@ targets:
       - https://www.govinfo.gov/content/pkg/FR-2020-03-09/html/2020-04767.htm
       - https://www-pub.iaea.org/MTCD/Publications/PDF/PUB1864_web.pdf
     notes: >-
-      Thread 1 lists Westinghouse as Palo Verde's fuel vendor, with Framatome licensed as a second source. The WNN
+      Thread 1 lists Westinghouse as Palo Verde's fuel vendor, with Framatome licensed as a second source; the sources
+      read here show APS's 2018 request to load Framatome fuel and the 2020 exemption for its cladding. The WNN
       article says the fuel had already run in "two other CE 16x16 units", so Palo Verde's assemblies are of the
       Combustion Engineering 16 x 16 design. The AMBN was made for Westinghouse 17 x 17 fuel, so this letter covers
       the debris-filter family, not the AMBN itself. No source tied Palo Verde to debris-caused failures. Co-owners
@@ -2088,8 +2099,8 @@ targets:
       matrix routes N1's irradiated tensile tests through NSUF.
     role_to_approach: NSUF user-access office (the CINR access lead), with the technical lead for ATR or MITR
     email_hook: >-
-      Your ATR results on printed 718 and 316L at about 1 dpa and 288 C are the baseline a printed debris filter
-      would be judged against.
+      Your ATR results on printed 718 and 316L irradiated to about 1 dpa at 280-300 C are the baseline a printed
+      debris filter would be judged against.
     gain: >-
       Printed strut and mesh specimens in new alloys and finer struts (down to 0.3 mm), with build records, as a
       next step from the 2024 results.
@@ -2200,14 +2211,15 @@ targets:
     region: national
     target_type: fuel-vendor
     relation_to_part: >-
-      prints debris filters: Framatome installed printed anti-debris filters in four Ringhals 4 fuel assemblies
-      from September 2024, holds a US patent on a graded printed debris filter (US 12,412,673, 2025), and with
-      ORNL and TVA put the first printed safety-related fuel parts into a US reactor (Browns Ferry, 2021). APS
-      asked the NRC to license Framatome fuel for Palo Verde.
+      prints debris filters: Framatome installed printed anti-debris filters in four Ringhals 4 fuel assemblies from
+      September 2024, holds a US patent on a graded printed debris filter (US 12,412,673, 2025), and with ORNL and TVA
+      put the first printed safety-related fuel parts into a US reactor (Browns Ferry, 2021). APS asked the NRC in
+      July 2018 to load Framatome's CE 16 x 16 fuel at Palo Verde, and the NRC exempted Framatome's M5 cladding for
+      the plant in March 2020 (85 FR 13676).
     role_to_approach: Head of fuel design or of additive manufacturing for fuel components, US
     email_hook: >-
-      Your printed anti-debris filters are in Ringhals 4, and Palo Verde has asked to license your fuel; we want to
-      screen filter alloys near that plant.
+      Your printed anti-debris filters are in Ringhals 4, and Palo Verde, in our region, asked in 2018 to load your
+      fuel; we can screen filter alloys and strut sizes.
     gain: >-
       Screening data on strut sizes and alloys for printed filters, and a regional partner if it supplies Palo
       Verde.
@@ -2223,7 +2235,7 @@ targets:
       - https://www.ri.se/en/expanding-nuclear-power-layer-by-layer
       - https://patents.google.com/patent/US12412673B2/en
       - https://www.ornl.gov/?p=43479
-      - https://world-nuclear-news.org/articles/next-generation-fuel-for-palo-verde
+      - https://www.govinfo.gov/content/pkg/FR-2020-03-09/html/2020-04767.htm
     notes: Its Richland plant is the nearest fuel plant to the Intermountain West.
 
   - part_id: N1-debris-filter
