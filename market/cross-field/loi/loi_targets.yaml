@@ -436,10 +436,10 @@ targets:
     relation_to_part: >-
       sponsors university work on printed hydrogen injectors: it is the industry partner on Penn State's DOE project
       on hybrid-additive fuel injectors for hydrogen (OSTI 2483903) and on San Diego State's DOE UTSR project on
-      design practices for printed micromix hydrogen combustors, and UC Irvine's DOE multipoint-array hydrogen
-      injector project plans its demonstration at Solar Turbines. Its own engineers published the design and
-      verification of a fully interchangeable production injector printed by laser powder-bed fusion to match the
-      legacy DLE injector (GT2024-122064).
+      design practices for printed micromix hydrogen combustors, and UC Irvine's DOE project on multipoint hydrogen
+      injectors designs test hardware for a rig demonstration at Solar Turbines. Its own engineers published the
+      design and verification of a fully interchangeable production injector printed by laser powder-bed fusion to
+      match the legacy DLE injector (GT2024-122064).
     role_to_approach: Combustion engineering manager who sponsors the university hydrogen-injector projects
     public_speaker: >-
       Ryan Ehlig, Solar Turbines (first author of 'Design and Verification of a Fully Interchangeable Additively
@@ -461,7 +461,7 @@ targets:
     sources:
       - https://www.osti.gov/servlets/purl/2483903
       - https://netl.doe.gov/sites/default/files/netl-file/24UTSR/24UTSR_Jacobs.pdf
-      - https://netl.doe.gov/sites/default/files/netl-file/24UTSR/24UTSR_McDonell.pdf
+      - https://www.energy.gov/hgeo/articles/project-selections-university-turbines-systems-research-utsr-focus-hydrogen-h2-fuels
       - https://doi.org/10.1115/GT2024-122064
     notes: >-
       Its own printed injector matched the production DLE injector in rig and full-scale engine tests, so the two
@@ -507,21 +507,26 @@ targets:
     outreach: 8
     short_name: UC Irvine Combustion Laboratory
     unit_or_program: >-
-      DOE project DE-FE0032073, multipoint array injection for gas turbines on hydrogen-containing fuels
+      DOE University Turbine Systems Research project on multipoint array injection for gas turbines on
+      hydrogen-containing fuels
     location: Irvine, CA
     region: national
     target_type: combustion-research
     relation_to_part: >-
-      tests printed hydrogen injectors: the project adapts multipoint lean-direct injectors for hydrogen and
-      natural-gas blends, made by additive manufacturing in Inconel 625, with a demonstration planned at Solar
-      Turbines (UTSR 2024 workshop slides).
+      tests printed hydrogen injectors: with Solar Turbines and Collins Aerospace, the project adapts injectors
+      Collins designed for aero engines to hydrogen and hydrogen-natural-gas blends, tests them at UC Irvine at
+      ambient and elevated pressure, and designs test hardware for a rig demonstration at Solar Turbines (DOE
+      selection notice). Collins builds the hardware, planned as additively manufactured concepts (2021 kickoff
+      slides), and a 2022 UC Irvine thesis on these injectors notes that their printed surface finish changes the
+      effective flow area, so it has to be measured rather than computed.
     role_to_approach: Director of the UC Irvine Combustion Laboratory
     public_speaker: >-
-      Vincent McDonell, UC Irvine Combustion Laboratory, principal investigator (UTSR 2024 workshop slides)
-    public_speaker_source: https://netl.doe.gov/sites/default/files/netl-file/24UTSR/24UTSR_McDonell.pdf
+      Vincent McDonell, UC Irvine Combustion Laboratory, principal investigator (2021 UTSR workshop slides on the
+      project)
+    public_speaker_source: https://netl.doe.gov/sites/default/files/netl-file/21UTSR_McDonell.pdf
     email_hook: >-
-      Your multipoint injectors for hydrogen are printed in Inconel 625; we print fine features and want rig data
-      on how alloy changes matter.
+      The Collins injectors in your hydrogen project are printed, and their surface finish changes the effective flow
+      area; we can print the same features in other alloys for your rig.
     gain: >-
       Printed injector variants in other alloys with as-built CT and roughness data, for its rig.
     letter_they_provide: >-
@@ -533,8 +538,13 @@ targets:
     value_reason: A rig-test partner, not a buyer.
     confidence: verified
     sources:
-      - https://netl.doe.gov/sites/default/files/netl-file/24UTSR/24UTSR_McDonell.pdf
-    notes: The injector concept comes from an aerospace lean-direct-injection design adapted for hydrogen.
+      - https://www.energy.gov/hgeo/articles/project-selections-university-turbines-systems-research-utsr-focus-hydrogen-h2-fuels
+      - https://netl.doe.gov/sites/default/files/netl-file/21UTSR_McDonell.pdf
+      - https://escholarship.org/uc/item/5n1136z3
+    notes: >-
+      The injector concept comes from an aerospace lean-direct-injection design adapted for hydrogen. The row cites
+      only the DOE selection notice, the 2021 kickoff slides and the 2022 thesis: the project's 2023 and 2024 workshop
+      slides on NETL's site carry Collins Aerospace proprietary markings, so they are not used.
 
   - part_id: E1-h2-burner
     target: National Institute of Standards and Technology (NIST), Boulder

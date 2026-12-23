@@ -20,6 +20,7 @@ https://doi.org/10.1115/GT2023-103771,loi_targets.yaml,ok,browser on the lab net
 https://doi.org/10.1115/GT2024-122064,loi_targets.yaml,ok,DOI metadata and Crossref abstract: Design and Verification of a Fully Interchangeable Additively Manufactured Production Injector (ASME Turbo Expo 2024),403,2026-12-23
 https://en.wikipedia.org/wiki/Lake_Side_Power_Station,loi_targets.yaml,ok,runner,200,2026-12-23
 https://eng.famu.fsu.edu/node/16768,README.md loi_targets.yaml,ok,runner; read the co-founder profile (Vy Spine and Reliance Medical Systems),206,2026-12-23
+https://escholarship.org/uc/item/5n1136z3,loi_targets.yaml,ok,"runner, read the thesis PDF the item links (content/qt5n1136z3/qt5n1136z3.pdf, 200); the item page refuses the checker (403)",200,2026-12-23
 https://events.sme.org/event/rapid-tct-2025/planning/UGxhbm5pbmdfODgyOTM3,loi_targets.yaml,ok,browser on the lab network (headless Chrome through the CubXL Pi),406,2026-12-23
 https://github.com/vertical-cloud-lab/byu-vcl/issues/588,README.md,ok,runner,206,2026-12-23
 https://github.com/vertical-cloud-lab/byu-vcl/pull/589,README.md,ok,runner,206,2026-12-23
@@ -56,8 +57,8 @@ https://kairospower.com/newmexico,loi_targets.yaml,ok,runner,200,2026-12-23
 https://meetings-archive.aps.org/dfd/2016/d10/10,loi_targets.yaml,ok,"lab network (BYU, through the CubXL Pi)",403,2026-12-23
 https://mtec-sc.org/life-sciences/empirical-technologies-corporation,loi_targets.yaml,ok,runner,206,2026-12-23
 https://neimagazine.com/?p=92290,loi_targets.yaml,ok,fetch tool (title and date read),403,2026-12-23
+https://netl.doe.gov/sites/default/files/netl-file/21UTSR_McDonell.pdf,loi_targets.yaml,ok,runner,206,2026-12-23
 https://netl.doe.gov/sites/default/files/netl-file/24UTSR/24UTSR_Jacobs.pdf,loi_targets.yaml,ok,runner,206,2026-12-23
-https://netl.doe.gov/sites/default/files/netl-file/24UTSR/24UTSR_McDonell.pdf,loi_targets.yaml,ok,runner,206,2026-12-23
 https://nrds.inl.gov/dataset/2024_nsuf_annual_program_review/resource/298e3e3c-b1b8-4913-9652-49b6d1bd8504,loi_targets.yaml,ok,runner,206,2026-12-23
 https://nrds.inl.gov/dataset/ae5f9832-9b89-4809-892c-39e0ba2f30a5,README.md loi_targets.yaml template_nuclear.md,ok,runner,206,2026-12-23
 https://nrds.inl.gov/dataset/ae5f9832-9b89-4809-892c-39e0ba2f30a5/resource/1cbdadd5-140d-40c7-b1c0-43dd3a2ef14e/download/swartz-rte-presentation-annual-program-review-5.6.2026.pdf,loi_targets.yaml,ok,runner,206,2026-12-23
@@ -133,6 +134,7 @@ https://www.ccj-online.com/2024-psm-asset-managers-conference-users-share-experi
 https://www.deseret.com/2021/11/11/22291329/how-utah-born-research-went-from-almost-disrupting-cellphone-business-to-advancing-spinal-repairs,README.md loi_targets.yaml,ok,runner,200,2026-12-23
 https://www.ecfr.gov/current/title-5/chapter-XVI/subchapter-B/part-2635/subpart-G/section-2635.702,template_energy.md template_medical.md template_nuclear.md,ok,runner,206,2026-12-23
 https://www.energy.gov/documents/ne-amm-awardsummaries072019pdf,loi_targets.yaml,ok,runner,206,2026-12-23
+https://www.energy.gov/hgeo/articles/project-selections-university-turbines-systems-research-utsr-focus-hydrogen-h2-fuels,loi_targets.yaml,ok,runner,200,2026-12-23
 https://www.energy.gov/ne/articles/7-fast-facts-about-idaho-national-laboratorys-advanced-test-reactor,loi_targets.yaml,ok,runner,206,2026-12-23
 https://www.energy.gov/sites/prod/files/2019/10/f67/ne-amm-newletter-oct-2019.pdf,loi_targets.yaml,ok,runner,206,2026-12-23
 https://www.gem.wiki/Rocky_Mountain_energy_center,loi_targets.yaml,ok,runner,206,2026-12-23

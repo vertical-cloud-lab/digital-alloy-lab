@@ -236,7 +236,7 @@ against these, and never a number the signer has not agreed to.
 
 ## Links
 
-All 162 source links in `loi_targets.yaml` were checked on 2026-12-23, along with the links in the templates, e-mails
+All 164 source links in `loi_targets.yaml` were checked on 2026-12-23, along with the links in the templates, e-mails
 and coverage notes. [`link_check.csv`](link_check.csv) has the result for each.
 
 - **Fixed:** three dead links (a patent gazette page, a removed brochure and a mistyped conference URL) were replaced.
@@ -245,6 +245,11 @@ and coverage notes. [`link_check.csv`](link_check.csv) has the result for each.
   records: INL's own slides on the ATR capsule for Kairos, FDA's records for the talus spacer and Vy Spine's PEKK
   cage, the Federal Register for Palo Verde's Framatome fuel, NSUF's slides for MITR, BioSpace's copy of VB Spine's
   release, and the Mines thesis record.
+- **Markings:** every cited PDF was searched for proprietary, export-control and distribution markings. Two sets
+  of slides that DOE posts publicly carry a company's proprietary marking: NovaTech's program-review slides, and UC
+  Irvine's 2023 and 2024 workshop slides (Collins Aerospace). The rows that used them now cite DOE's own summaries,
+  UC Irvine's unmarked 2021 slides and a 2022 UC Irvine thesis instead, and drop the details only the marked slides
+  gave.
 - **How each link was read:** most loaded from the runner. Pages that refused the runner were retried through the
   lab's network (BYU, through the CubXL Pi), then in a browser, then with a fetch tool. DOIs were checked against
   their DOI metadata.
