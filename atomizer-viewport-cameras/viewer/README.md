@@ -335,6 +335,11 @@ holding the Pi at 84–86 °C. Its video input had closed, but the silent audio 
 its ffmpeg that way whenever it exits with `os._exit`, and on a live stream that ffmpeg also keeps the stream key
 busy. With `-shortest`, ffmpeg exits 0.2 s after its input closes.
 
+**A `systemctl reboot` came back** (03:04:49 UTC, once the changes below were in): the Pi was off SSH for 26 s.
+Afterwards `watchdog.stop_on_reboot` read 0 and ramoops was on. The journal had kept the previous boot, through
+systemd's last shutdown step. camhub had the camera running 9 s after boot, and the live view was at 30 fps,
+68 °C, with 3.7 GB available. The camera started on the first try.
+
 **What changed on this Pi on 23 December, and how to undo it.** The camhub files match this branch.
 
 | Change | Undo |
