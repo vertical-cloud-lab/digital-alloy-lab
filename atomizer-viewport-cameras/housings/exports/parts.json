@@ -10,7 +10,11 @@
   },
   "top": {
    "step": "exports/top_unit.step",
-   "holds": "top_dock + dock_magnets + magnetic_base + base_arms + base_clamp + rod + top_camera_pod + top_pod_lid + cm3_top + top_display_box + top_display_bezel + pi5_top + display_2in8_dsi"
+   "holds": "top_dock + dock_magnets + magnetic_base + base_arms + base_clamp + rod + top_camera_pod + top_pod_lid + cm3_top + top_screen_box + top_screen_bezel + top_screen_magnets + pi5_top + touch_display_2_5in_top"
+  },
+  "top28": {
+   "step": "exports/top-2in8/top_display_2in8.step",
+   "holds": "top_display_box_2in8 + top_display_bezel_2in8 + pi5_top_2in8 + display_2in8_dsi"
   }
  },
  "print_files": [
@@ -114,6 +118,44 @@
    "valid": true
   },
   {
+   "file": "exports/print/top_screen_bottom.step",
+   "bodies": [
+    "top_screen_box_PETG"
+   ],
+   "materials": [
+    "PETG"
+   ],
+   "bbox_mm": [
+    154.3,
+    107.2,
+    54.5
+   ],
+   "on_bed": [
+    0.0,
+    54.5
+   ],
+   "valid": true
+  },
+  {
+   "file": "exports/print/top_screen_top.step",
+   "bodies": [
+    "top_screen_bezel_PETG"
+   ],
+   "materials": [
+    "PETG"
+   ],
+   "bbox_mm": [
+    154.3,
+    102.3,
+    18.5
+   ],
+   "on_bed": [
+    0.0,
+    18.5
+   ],
+   "valid": true
+  },
+  {
    "file": "exports/one-camera/front_bottom_1cam_hq.step",
    "bodies": [
     "front_box_1cam_hq_PETG",
@@ -198,7 +240,7 @@
    "note": "the HQ Camera's tilting cradle: print as drawn, the ring and the tube's underside on the bed, the sector plate standing up; no supports",
    "bbox_mm": [
     74.7,
-    44.7,
+    44.6,
     33.5
    ],
    "volume_cm3": 8.2,
@@ -297,33 +339,33 @@
    "valid": true
   },
   {
-   "name": "top_display_box",
+   "name": "top_screen_box",
    "unit": "top",
    "material": "PETG",
-   "note": "holds the Pi 5; stands on the cabinet top on a foot with 4 magnets; print on its back",
+   "note": "the screen's box: walls, the bosses that hold the Pi, the foot with 4 magnets, openings for USB-C, USB and Ethernet and the camera ribbon; print on its back",
    "bbox_mm": [
-    96.0,
-    102.0,
-    43.5
+    154.3,
+    107.2,
+    54.5
    ],
-   "volume_cm3": 72.2,
-   "grams_petg": 92.0,
-   "stl": "exports/stl/top_display_box.stl",
+   "volume_cm3": 94.9,
+   "grams_petg": 120.0,
+   "stl": "exports/stl/top_screen_box.stl",
    "valid": true
   },
   {
-   "name": "top_display_bezel",
+   "name": "top_screen_bezel",
    "unit": "top",
    "material": "PETG",
-   "note": "holds the 2.8 in display; print face down",
+   "note": "the door casing's bezel, unchanged: holds the Touch Display 2; print face down",
    "bbox_mm": [
-    96.0,
-    98.0,
-    10.5
+    154.3,
+    102.3,
+    18.5
    ],
-   "volume_cm3": 20.8,
-   "grams_petg": 26.0,
-   "stl": "exports/stl/top_display_bezel.stl",
+   "volume_cm3": 59.8,
+   "grams_petg": 76.0,
+   "stl": "exports/stl/top_screen_bezel.stl",
    "valid": true
   },
   {
@@ -354,6 +396,36 @@
    "volume_cm3": 121.9,
    "grams_petg": 155.0,
    "stl": "exports/one-camera/front_box_1cam_cm3.stl",
+   "valid": true
+  },
+  {
+   "name": "top_display_box_2in8",
+   "unit": "top28",
+   "material": "PETG",
+   "note": "fallback: holds the Pi 5; stands on the cabinet top on a foot with 4 magnets; print on its back",
+   "bbox_mm": [
+    96.0,
+    102.0,
+    43.5
+   ],
+   "volume_cm3": 72.2,
+   "grams_petg": 92.0,
+   "stl": "exports/top-2in8/top_display_box_2in8.stl",
+   "valid": true
+  },
+  {
+   "name": "top_display_bezel_2in8",
+   "unit": "top28",
+   "material": "PETG",
+   "note": "fallback: holds the 2.8 in display; print face down",
+   "bbox_mm": [
+    96.0,
+    98.0,
+    10.5
+   ],
+   "volume_cm3": 20.8,
+   "grams_petg": 26.0,
+   "stl": "exports/top-2in8/top_display_bezel_2in8.stl",
    "valid": true
   }
  ],
@@ -663,50 +735,312 @@
     "gap_mm": 146.2,
     "nearest": "top_dock",
     "arm_gap_mm": 174.9,
-    "arm_nearest": "top_camera_pod"
+    "arm_nearest": "top_camera_pod",
+    "screen_gap_mm": 146.6
    },
    "15": {
-    "gap_mm": 117.8,
-    "nearest": "top_dock",
+    "gap_mm": 109.9,
+    "nearest": "top_screen_box",
     "arm_gap_mm": 138.3,
-    "arm_nearest": "top_camera_pod"
+    "arm_nearest": "top_camera_pod",
+    "screen_gap_mm": 109.9
    },
    "30": {
-    "gap_mm": 79.3,
-    "nearest": "top_dock",
+    "gap_mm": 73.3,
+    "nearest": "top_screen_box",
     "arm_gap_mm": 82.1,
-    "arm_nearest": "rod"
+    "arm_nearest": "rod",
+    "screen_gap_mm": 73.3
    },
    "45": {
     "gap_mm": 44.0,
     "nearest": "top_dock",
     "arm_gap_mm": 78.8,
-    "arm_nearest": "rod"
+    "arm_nearest": "rod",
+    "screen_gap_mm": 51.5
    },
    "60": {
     "gap_mm": 34.2,
     "nearest": "top_dock",
     "arm_gap_mm": 88.8,
-    "arm_nearest": "rod"
+    "arm_nearest": "rod",
+    "screen_gap_mm": 62.4
    },
    "75": {
     "gap_mm": 38.0,
     "nearest": "top_dock",
     "arm_gap_mm": 106.8,
-    "arm_nearest": "rod"
+    "arm_nearest": "rod",
+    "screen_gap_mm": 85.0
    },
    "90": {
     "gap_mm": 49.4,
     "nearest": "top_dock",
     "arm_gap_mm": 126.3,
-    "arm_nearest": "base_arms"
+    "arm_nearest": "base_arms",
+    "screen_gap_mm": 140.2
    },
    "105": {
     "gap_mm": 102.6,
     "nearest": "top_dock",
     "arm_gap_mm": 173.9,
-    "arm_nearest": "base_arms"
+    "arm_nearest": "base_arms",
+    "screen_gap_mm": 200.1
    }
+  },
+  "top_screen": {
+   "footprint_mm": {
+    "x": [
+     -32.2,
+     122.2
+    ],
+    "y": [
+     165.5,
+     220.0
+    ],
+    "z": [
+     1603.4,
+     1710.6
+    ]
+   },
+   "on_cabinet_top": true,
+   "cabinet_edges_mm": {
+    "left": 82.8,
+    "front": 0.5
+   },
+   "overlap_with_cabinet_mm3": 0.0,
+   "gap_to_closed_lid_mm": 146.6,
+   "gaps_to_top_unit_mm": {
+    "top_dock": 12.4,
+    "dock_magnets": 16.4,
+    "magnetic_base": 32.8,
+    "base_arms": 40.3,
+    "base_clamp": 108.5,
+    "rod": 102.3,
+    "top_camera_pod": 303.0,
+    "top_pod_lid": 330.8,
+    "cm3_top": 331.2
+   },
+   "bezel_same_as_door": {
+    "volume_cm3": [
+     59.828,
+     59.828
+    ],
+    "bbox_mm": [
+     [
+      154.31,
+      102.31,
+      18.51
+     ],
+     [
+      154.3,
+      102.3,
+      18.5
+     ]
+    ],
+    "difference_mm3": 0.0
+   }
+  }
+ },
+ "top_screen": {
+  "stability": {
+   "mass_g": 392,
+   "parts_g": {
+    "top_screen_box": 120.5,
+    "top_screen_bezel": 76.0,
+    "top_screen_magnets": 4.6,
+    "pi5_top": 66.0,
+    "touch_display_2_5in_top": 125.0
+   },
+   "com": [
+    45.9,
+    193.9,
+    1652.4
+   ],
+   "com_height_mm": 49.0,
+   "top_height_mm": 107.2,
+   "foot_y": [
+    165.5,
+    220.0
+   ],
+   "tip_backward_N": {
+    "weight_only": 0.94,
+    "with_magnets": 6.1
+   },
+   "tip_forward_N": {
+    "weight_only": 1.02,
+    "with_magnets": 6.0
+   },
+   "slide_N": {
+    "weight_only": 1.15,
+    "with_magnets": 7.2
+   }
+  },
+  "cable": {
+   "points": [
+    [
+     58.7,
+     202.0,
+     1678.2
+    ],
+    [
+     58.7,
+     223.0,
+     1678.2
+    ],
+    [
+     -35.2,
+     223.0,
+     1678.2
+    ],
+    [
+     -70.0,
+     195.0,
+     1678.2
+    ],
+    [
+     -70.0,
+     195.0,
+     1660.4
+    ],
+    [
+     -61.0,
+     149.3,
+     1785.3
+    ],
+    [
+     0.0,
+     53.5,
+     1772.4
+    ],
+    [
+     0.0,
+     61.6,
+     1752.0
+    ],
+    [
+     0.0,
+     -158.4,
+     1679.7
+    ],
+    [
+     0.0,
+     -192.4,
+     1666.1
+    ],
+    [
+     0.0,
+     -181.8,
+     1664.5
+    ]
+   ],
+   "segments_mm": [
+    21,
+    94,
+    45,
+    18,
+    133,
+    114,
+    22,
+    232,
+    37,
+    11
+   ],
+   "path_mm": 726,
+   "slack_mm": 150.0,
+   "needed_mm": 876
+  },
+  "pi_in_box": {
+   "holes": [
+    [
+     -37.8,
+     24.5
+    ],
+    [
+     -37.8,
+     -24.5
+    ],
+    [
+     20.2,
+     24.5
+    ],
+    [
+     20.2,
+     -24.5
+    ]
+   ],
+   "usbc": [
+    [
+     -34.6,
+     21.7,
+     -3.8
+    ],
+    [
+     -25.6,
+     29.3,
+     -0.5
+    ]
+   ],
+   "cam0": [
+    [
+     12.2,
+     12.0,
+     -6.0
+    ],
+    [
+     15.1,
+     27.3,
+     -0.5
+    ]
+   ],
+   "cam1": [
+    [
+     5.9,
+     12.0,
+     -6.0
+    ],
+    [
+     8.8,
+     27.3,
+     -0.5
+    ]
+   ],
+   "ports": [
+    [
+     25.5,
+     -26.6,
+     -16.5
+    ],
+    [
+     46.7,
+     28.0,
+     -0.5
+    ]
+   ],
+   "cooler": [
+    [
+     -34.8,
+     -19.0,
+     -10.5
+    ],
+    [
+     17.2,
+     21.0,
+     -0.5
+    ]
+   ],
+   "board": [
+    [
+     -41.3,
+     -28.0,
+     -0.5
+    ],
+    [
+     43.7,
+     28.0,
+     1.1
+    ]
+   ]
   }
  },
  "front_tilt": {

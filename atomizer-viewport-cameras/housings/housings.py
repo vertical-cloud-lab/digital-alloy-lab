@@ -820,7 +820,7 @@ def top_unit(g: dict | None = None) -> list[Piece]:
         Piece("base_arms", "top", arms.val(), "bought", ALU, "its two arms and locking knob", "arm"),
         Piece("base_clamp", "top", clamp.val(), "bought", ALU, "its 3/8 in stem clamp", "arm"),
         Piece("rod", "top", rod.val(), "bought", STEEL, "3/8 in steel rod, 10 in", "arm"),
-    ] + top_pod(g) + top_display(g)
+    ] + top_pod(g) + top_screen(g)
     return P
 
 
@@ -860,9 +860,10 @@ def top_pod(g: dict) -> list[Piece]:
     ]
 
 
-def top_display(g: dict) -> list[Piece]:
-    """The Pi 5 behind the 2.8 in DSI display, in a box standing on the cabinet top beside the dock, its face toward
-    the operator; a foot with four magnets keeps it in place."""
+def top_display_2in8(g: dict) -> list[Piece]:
+    """The fallback (22 Dec): the Pi 5 behind the Waveshare 2.8 in DSI display, in a box standing on the cabinet top
+    beside the dock, its face toward the operator; a foot with four magnets keeps it in place. Unchanged except for its
+    pieces' names (suffix _2in8) and unit ("top28"), so it is exported to exports/top-2in8/ and kept out of the checks."""
     o = g["base"]
     d = WS28
     bw, bh, bd = 96.0, 98.0, 40.0                  # outside: Pi 5 (85 x 56) behind the display (62 x 86)
@@ -901,15 +902,291 @@ def top_display(g: dict) -> list[Piece]:
     pi = pi5().val().translate(cq.Vector(0, 8, WALL + 5))
     disp = display(**d).val().translate(cq.Vector(0, 1.0, bd - face))
     return [
-        Piece("top_display_box", "top", moved(shell.val(), m), "print", PRINT_COL["top"],
-              "holds the Pi 5; stands on the cabinet top on a foot with 4 magnets; print on its back", "box", "PETG",
-              shell.val()),
-        Piece("top_display_bezel", "top", moved(bezel.val(), m), "print", PRINT_COL["top"],
-              "holds the 2.8 in display; print face down", "box", "PETG",
+        Piece("top_display_box_2in8", "top28", moved(shell.val(), m), "print", PRINT_COL["top"],
+              "fallback: holds the Pi 5; stands on the cabinet top on a foot with 4 magnets; print on its back", "box",
+              "PETG", shell.val()),
+        Piece("top_display_bezel_2in8", "top28", moved(bezel.val(), m), "print", PRINT_COL["top"],
+              "fallback: holds the 2.8 in display; print face down", "box", "PETG",
               bezel.val().rotate(cq.Vector(0, 0, 0), cq.Vector(1, 0, 0), 180).translate(cq.Vector(0, 0, bd))),
-        Piece("pi5_top", "top", moved(pi, m), "bought", PCB, "Pi 5 + Active Cooler", "box"),
-        Piece("display_2in8_dsi", "top", moved(disp, m), "bought", BLACK, "Waveshare 2.8 in DSI", "box"),
+        Piece("pi5_top_2in8", "top28", moved(pi, m), "bought", PCB, "Pi 5 + Active Cooler", "box"),
+        Piece("display_2in8_dsi", "top28", moved(disp, m), "bought", BLACK, "Waveshare 2.8 in DSI", "box"),
     ]
+
+
+# ======================================================================================== top unit: the 5 in screen box
+# Sterling, 23 Dec: the melt chamber Pi already runs its live view on a Raspberry Pi Touch Display 2, 5 in, so the
+# top unit keeps that screen instead of the Waveshare 2.8 in (whose box is kept as a fallback, top_display_2in8). The
+# screen sits in the door casing's bezel, unchanged (same function, same numbers, so the same part), on a new box.
+#
+# The 5 in Touch Display 2, from the "Physical specification" page of Raspberry Pi's product brief ("Raspberry Pi
+# Touch Display 2 - 5" Portrait", published October 2026, https://datasheets.raspberrypi.com/display/
+# touch-display-2-product-brief.pdf). Display frame: origin at the cover glass's front face, centered; X across the
+# 91.46 width, Y up the 143.4 length as in the drawing's front view (portrait), Z out of the screen. The drawing's rear
+# view is the back seen with the display turned top over bottom, so its "from the bottom" numbers are from the top here.
+TD2_DWG = dict(
+    outline=(91.46, 143.4), r=5.0, lens=0.7,          # cover glass ("lens"), 0.7 thick
+    active=(62.1, 110.4), view=(63.1, 111.4),         # active and viewing area, centered
+    back=6.42,                                        # glass front to the back frame (14.92 - 8.5)
+    frame=(72.96, 122.74), frame_top=12.8,           # back frame, centered across; its top edge 12.8 below the glass's
+    tabs=(25.5, 51.85), tab_h=3.0,                   # 4 corner tabs (M2.5), 51 x 103.7 apart, 3 proud of the back frame
+    pi_x=24.5, pi_y=(71.7 - 33.91, 71.7 - 91.91),    # Pi stand-offs: 49 x 58 apart, 33.91 and 91.91 below the top edge
+    depth=14.92,                                      # glass front to the stand-offs' ends (no protective film)
+    dsi=(0.0, 71.7 - 36.0), j1=(-21.4, 71.7 - 49.4),  # FFC connector (J2) and power socket (J1), scaled off the drawing
+)
+T5_FACE_Z = TD2_5["t"]              # in the bezel's pocket the glass front is 16 above the bezel's back (the box's rim)
+T5_DEPTH = 24.0                     # the box behind the rim: back wall 2.4, 11 mm over the Active Cooler
+T5_FOOT = (4.0, 30.5)               # the foot under the box: thickness, and how far in front of the rim it reaches
+T5_BOSS = 6.0                       # the 4 bosses that press on the Pi's screw heads, holding the Pi and screen in
+T5_HEAD = 2.0                       # M2.5 pan head on the Pi's stand-off screws (supplied with the display)
+T5_XY = (45.0, 196.0)               # the box on the cabinet top: rim's center x, and the rim's y (world)
+T5_MAG = 5.0                        # one 8 x 3 N52 disc's pull on the cabinet's painted sheet steel, N (est., see README)
+
+
+def td2_5() -> cq.Workplane:
+    """Raspberry Pi Touch Display 2, 5 in, in its display frame (see TD2_DWG): glass, module and back frame, corner
+    tabs, the Pi's four stand-offs, the FFC connector and the power socket."""
+    d = TD2_DWG
+    w, h = d["outline"]
+    glass = rbox(0, 0, w, h, -d["lens"], 0.0, d["r"])
+    fw, fh = d["frame"]
+    fy1 = h / 2 - d["frame_top"]
+    mod = box(-fw / 2, fw / 2, fy1 - fh, fy1, -d["back"], -d["lens"])
+    s = glass.union(mod)
+    for sx in (-1, 1):
+        for sy in (-1, 1):
+            x, y = sx * d["tabs"][0], sy * d["tabs"][1]
+            s = s.union(box(x - 4, x + 4, y - 4, y + 4, -d["back"] - d["tab_h"], -d["back"]))
+            s = s.cut(cyl(2.5, -d["back"] - d["tab_h"] - 1, -d["back"] + 0.5, x, y))
+    for sx in (-1, 1):
+        for y in d["pi_y"]:
+            s = s.union(cyl(5.0, -d["depth"], -d["back"], sx * d["pi_x"], y))
+            s = s.cut(cyl(2.2, -d["depth"] - 1, -d["back"] - 1, sx * d["pi_x"], y))
+    x, y = d["dsi"]
+    s = s.union(box(x - 11.8, x + 11.8, y - 6.8, y + 6.8, -d["back"] - 2.5, -d["back"]))
+    x, y = d["j1"]
+    s = s.union(box(x - 2.5, x + 2.5, y - 4.0, y + 4.0, -d["back"] - 4.5, -d["back"]))
+    return s
+
+
+def pi5_rpi() -> cq.Workplane:
+    """Raspberry Pi 5 with the Active Cooler, to Raspberry Pi's mechanical drawing
+    (https://datasheets.raspberrypi.com/rpi5/raspberry-pi-5-mechanical-drawing.pdf): the four M2.5 holes are 3.5 mm in
+    from the end away from the USB and Ethernet ports and 58 x 49 apart, so they are not centered on the board (pi5()
+    above draws them centered). Origin at the holes' center, board's bottom face at z = 0, parts on top; the USB and
+    Ethernet end at +x, the USB-C and micro-HDMI edge at -y, the 40-pin header along +y. Port positions from the drawing,
+    as in quickstart/make_figures.py."""
+    ox, oy = 32.5, 28.0                                              # drawing's corner origin to the holes' center
+
+    def b(x0, x1, y0, y1, z0, z1):
+        return box(x0 - ox, x1 - ox, y0 - oy, y1 - oy, z0, z1)
+    s = rbox(42.5 - ox, 0, 85, 56, 0, 1.6, 3.0)
+    s = holes(s, PI5_HOLES, 2.7, -1, 3)
+    s = s.union(b(6.7, 15.7, -1.3, 6.3, 1.6, 4.9))                  # USB-C power
+    for x0 in (22.6, 36.0):                                           # micro-HDMI 0 and 1
+        s = s.union(b(x0, x0 + 6.4, -1.0, 6.0, 1.6, 4.6))
+    for x0 in (47.2, 53.5):                                           # CAM/DISP 1 and 0: vertical 22-way FFC sockets
+        s = s.union(b(x0, x0 + 2.9, 0.7, 16.0, 1.6, 7.1))
+    s = s.union(b(66.8, 88.0, 0.0, 18.2, 1.6, 15.1))                 # Ethernet
+    s = s.union(b(70.9, 88.0, 22.0, 36.5, 1.6, 17.6))                # USB 3 (two stacked)
+    s = s.union(b(70.9, 88.0, 40.2, 54.6, 1.6, 17.6))                # USB 2 (two stacked)
+    s = s.union(b(7.1, 57.9, 49.5, 54.6, 1.6, 10.1))                 # 40-pin header
+    s = s.union(b(6.5, 58.5, 7.0, 47.0, 1.6, 11.6))                  # Active Cooler: fins and fan
+    return s
+
+
+def t5_display_matrix() -> np.ndarray:
+    """Display frame -> box frame. Box frame: origin at the center of the rim (the bezel's back face), x to the viewer's
+    right, y up, z toward the viewer. Sideways (landscape): the display's portrait top is to the viewer's left."""
+    return frame_matrix(np.array([0.0, 0.0, T5_FACE_Z]), np.array([0, 1.0, 0]), np.array([-1.0, 0, 0]),
+                        np.array([0, 0, 1.0]))
+
+
+def t5_pi_matrix() -> np.ndarray:
+    """Pi frame (pi5_rpi) -> box frame. The Pi sits on the display's four stand-offs the way Raspberry Pi's guide shows
+    it: its USB and Ethernet ports toward the display's portrait bottom, its header along the side with the display's
+    power socket (J1), so the supplied power lead reaches pins 2 and 6. Underside toward the display."""
+    d = TD2_DWG
+    on_display = frame_matrix(np.array([0.0, sum(d["pi_y"]) / 2, -d["depth"]]), np.array([0, -1.0, 0]),
+                              np.array([-1.0, 0, 0]), np.array([0, 0, -1.0]))
+    return t5_display_matrix() @ on_display
+
+
+def t5_pt(p, m=None) -> np.ndarray:
+    """A point of the Pi's frame (default) in the box frame."""
+    m = t5_pi_matrix() if m is None else m
+    return (m @ np.append(np.asarray(p, float), 1.0))[:3]
+
+
+def t5_layout() -> dict:
+    """Where the Pi's parts land in the box frame (the box's cut-outs are placed from these)."""
+    def span(x0, x1, y0, y1, z0, z1):
+        pts = np.array([t5_pt((x - 32.5, y - 28.0, z)) for x in (x0, x1) for y in (y0, y1) for z in (z0, z1)])
+        return pts.min(axis=0), pts.max(axis=0)
+    return dict(holes=[t5_pt((x, y, 0))[:2] for x, y in PI5_HOLES],
+                usbc=span(6.7, 15.7, -1.3, 6.3, 1.6, 4.9), cam0=span(53.5, 56.4, 0.7, 16.0, 1.6, 7.1),
+                cam1=span(47.2, 50.1, 0.7, 16.0, 1.6, 7.1), ports=span(66.8, 88.0, 0.0, 54.6, 1.6, 17.6),
+                cooler=span(6.5, 58.5, 7.0, 47.0, 1.6, 11.6), board=span(0, 85, 0, 56, 0, 1.6))
+
+
+def t5_box() -> tuple[cq.Workplane, list, list]:
+    """The new box (PETG), in the box frame: walls the door bezel's outline, the bezel's four screw bosses (M3 inserts
+    where the door box has them), four bosses that press on the Pi's stand-off screws so the screen and Pi can't move,
+    a foot with four magnets underneath, and the openings: a hole in the back for the USB-C power plug (through a 90 deg
+    adapter in the Pi's port), the right wall open at the USB and Ethernet ports, a slot in the back for the camera's
+    ribbon behind CAM/DISP 0, and vents over the Active Cooler. Returns (box, bezel screw points, magnet points)."""
+    d = TD2_5
+    ow, oh = d["w"] + 2 * FIT + 2 * D_BORDER, d["h"] + 2 * FIT + 2 * D_BORDER          # 154.3 x 102.3: the door bezel
+    bez_pts = [(sx * 45.0, sy * (oh / 2 - D_BORDER / 2 - 0.4)) for sx in (-1, 1) for sy in (-1, 1)]
+    L = t5_layout()
+    zb = -T5_DEPTH
+    shell = rbox(0, 0, ow, oh, zb, 0, 4.0).cut(rbox(0, 0, ow - 2 * WALL, oh - 2 * WALL, zb + WALL, 1, 2.0))
+    for x, y in bez_pts:              # as on the door box, but down to the back wall: the box prints on its back
+        shell = shell.union(cyl(7.5, zb + 1, 0, x, y)).union(box(x - 3.75, x + 3.75, y,
+                                                                 math.copysign(oh / 2 - 0.5, y), zb + 1, 0))
+    shell = holes(shell, bez_pts, INSERT_M3, -7, 1)
+    # the Pi's stand-off screws: bosses from the back wall to just short of their heads
+    ztip = L["board"][0][2] - T5_HEAD - 0.3
+    for x, y in L["holes"]:
+        shell = shell.union(cyl(T5_BOSS, zb + 1, ztip, x, y))
+    # USB-C: a 90 deg adapter in the Pi's port turns it to face the back; the plug goes in through this hole
+    (ux0, uy0, uz0), (ux1, uy1, uz1) = L["usbc"]
+    ucx = (ux0 + ux1) / 2
+    shell = shell.cut(rbox(ucx, uy1 + 5.0, 17.0, 12.0, zb - 1, zb + WALL + 1, 2.0))
+    # USB and Ethernet: the right wall open from the rim down past the stack's top
+    (px0, py0, pz0), (px1, py1, pz1) = L["ports"]
+    shell = shell.cut(box(ow / 2 - WALL - 1, ow / 2 + 1, py0 - 1.5, py1 + 1.5, pz0 - 2.5, 1))
+    # the camera's ribbon, straight back out of CAM/DISP 0; wide enough for either end of the cable
+    (cx0, cy0, _), (cx1, cy1, _) = L["cam0"]
+    shell = shell.cut(rbox((cx0 + cx1) / 2 + 0.5, (cy0 + cy1) / 2, 6.5, 19.0, zb - 1, zb + WALL + 1, 1.5))
+    # vents in the back over the Active Cooler (its fan draws from the back)
+    (kx0, ky0, _), (kx1, ky1, _) = L["cooler"]
+    for k in range(7):
+        x = kx0 + 5.0 + 6.0 * k
+        shell = shell.cut(rbox(x, (ky0 + ky1) / 2, 3.0, 30.0, zb - 1, zb + WALL + 1, 1.4))
+    # the foot: under the bottom wall, from the back to T5_FOOT[1] in front of the rim (under the bezel too)
+    ft, fz1 = T5_FOOT
+    foot = box(-ow / 2, ow / 2, -oh / 2 - ft, -oh / 2 - 0.2, zb, fz1).edges("|Y").fillet(3.0)   # 0.2 below the bezel
+    foot = foot.union(box(-ow / 2 + 3.0, ow / 2 - 3.0, -oh / 2 - 0.3, -oh / 2 + 0.01, zb + 3.0, -0.05))  # joins the wall
+    shell = shell.union(foot)
+    mags = [(sx * (ow / 2 - 10.0), z) for sx in (-1, 1) for z in (zb + 9.0, fz1 - 8.0)]
+    for x, z in mags:
+        shell = shell.cut(cq.Workplane("XZ").circle(MAGNET[0] / 2 + 0.1).extrude(-(MAGNET[1] + 0.2))
+                          .translate((x, -oh / 2 - ft - 0.01, z)))
+    return shell, bez_pts, mags
+
+
+def t5_place(g: dict) -> np.ndarray:
+    """Box frame -> the top unit's frame: the screen faces the operator (-y), the foot on the cabinet top, the rim's
+    center at T5_XY."""
+    oh = TD2_5["h"] + 2 * FIT + 2 * D_BORDER
+    o = g["base"]
+    org = np.array([T5_XY[0], T5_XY[1], M["cabinet_top"] + T5_FOOT[0] + oh / 2]) - o
+    return frame_matrix(org, np.array([1.0, 0, 0]), np.array([0, 0, 1.0]), np.array([0, -1.0, 0]))
+
+
+def top_screen(g: dict) -> list[Piece]:
+    """The top unit's screen: the 5 in Touch Display 2 in the door casing's bezel, on a new box (t5_box) that stands on
+    the cabinet top beside the dock, its face toward the operator."""
+    d = TD2_5
+    shell, bez_pts, mags = t5_box()
+    bezel, _ = display_bezel(d, D_BORDER, 2.5, bez_pts, "top")          # the door bezel: same function and numbers
+    m = t5_place(g)
+    disp = moved(td2_5().val(), t5_display_matrix())
+    pi = moved(pi5_rpi().val(), t5_pi_matrix())
+    oh = d["h"] + 2 * FIT + 2 * D_BORDER
+    magnets = None
+    for x, z in mags:
+        mm = cq.Workplane("XZ").circle(MAGNET[0] / 2).extrude(-MAGNET[1]).translate((x, -oh / 2 - T5_FOOT[0], z))
+        magnets = mm if magnets is None else magnets.union(mm)
+    box_print = moved(shell.val(), bed_matrix([shell.val()]))           # on its back: walls up, no supports
+    return [
+        Piece("top_screen_box", "top", moved(shell.val(), m), "print", PRINT_COL["top"],
+              "the screen's box: walls, the bosses that hold the Pi, the foot with 4 magnets, openings for USB-C, "
+              "USB and Ethernet and the camera ribbon; print on its back", "box", "PETG", box_print),
+        Piece("top_screen_bezel", "top", moved(bezel.val(), m), "print", PRINT_COL["top"],
+              "the door casing's bezel, unchanged: holds the Touch Display 2; print face down", "box", "PETG",
+              print_shape=moved(bezel.val(), bed_matrix([bezel.val()], True))),
+        Piece("top_screen_magnets", "top", moved(magnets.val(), m), "bought", MAGNET_COL,
+              "4 x N52 discs 8 x 3, glued into the foot", "box"),
+        Piece("pi5_top", "top", moved(pi, m), "bought", PCB, "Pi 5 + Active Cooler, on the display's stand-offs", "box"),
+        Piece("touch_display_2_5in_top", "top", moved(disp, m), "bought", BLACK,
+              "Raspberry Pi Touch Display 2, 5 in (already on the melt chamber Pi)", "box"),
+    ]
+
+
+# mass of the bought parts, g (the Touch Display 2's is not published: its glass, module and frame at 2.5 g/cm3 for
+# the glass and 2.0 for the module, about 125 g; the Pi 5 with its Active Cooler about 66 g)
+T5_MASS = {"pi5_top": 66.0, "touch_display_2_5in_top": 125.0, "top_screen_magnets": 4.6}
+
+
+def t5_stability(P: list[Piece], g: dict | None = None) -> dict:
+    """Is the screen box stable where it stands? Its center of mass (printed parts at PETG's 1.27 g/cm3, bought parts
+    from T5_MASS), the foot's footprint, and the push at the box's top edge, square to the screen, that tips it over
+    backward or forward: with its weight alone, and with the four magnets' pull (T5_MAGNET each). Also the side pull
+    that slides it (friction 0.3)."""
+    g = g or top_geometry()
+    o = g["base"]
+    names = ("top_screen_box", "top_screen_bezel", "top_screen_magnets", "pi5_top", "touch_display_2_5in_top")
+    mass, mom = 0.0, np.zeros(3)
+    parts = {}
+    for p in P:
+        if p.name not in names:
+            continue
+        mg = T5_MASS.get(p.name, p.shape.Volume() / 1000.0 * 1.27)
+        c = p.shape.Center() if p.kind == "bought" else cq.Shape.centerOfMass(p.shape)
+        c = np.array([c.x, c.y, c.z]) + o
+        mass += mg
+        mom += mg * c
+        parts[p.name] = round(mg, 1)
+    com = mom / mass
+    box_ = [p for p in P if p.name == "top_screen_box"][0].shape.BoundingBox()
+    top_z = max(p.shape.BoundingBox().zmax for p in P if p.name in names) + o[2]
+    y_front, y_back = box_.ymin + o[1], box_.ymax + o[1]          # the foot's front edge and the box's back
+    h = top_z - M["cabinet_top"]
+    W = mass / 1000.0 * 9.81
+    mags_y = [y_front + 8.0, y_back - 9.0]                        # magnet rows: front of the foot, under the back
+    out = dict(mass_g=round(mass), parts_g=parts, com=np.round(com, 1).tolist(),
+               com_height_mm=round(com[2] - M["cabinet_top"], 1), top_height_mm=round(h, 1),
+               foot_y=[round(y_front, 1), round(y_back, 1)])
+    # tipping backward (pushed on the screen) about the back edge; forward (pulled from the back) about the foot's front
+    for name, edge, lever_w, mag_lev in (("backward", y_back, y_back - com[1], [y_back - y for y in mags_y]),
+                                         ("forward", y_front, com[1] - y_front, [y - y_front for y in mags_y])):
+        alone = W * lever_w / 1000.0 / (h / 1000.0)
+        held = (W * lever_w + 2 * T5_MAG * sum(mag_lev)) / 1000.0 / (h / 1000.0)
+        out[f"tip_{name}_N"] = dict(weight_only=round(alone, 2), with_magnets=round(held, 1))
+    out["slide_N"] = dict(weight_only=round(0.3 * W, 2), with_magnets=round(0.3 * (W + 4 * T5_MAG), 1))
+    return out
+
+
+def t5_cable_route(P: list[Piece], g: dict | None = None) -> dict:
+    """The camera cable's run, from the Pi's CAM/DISP 0 out of the box's back, along the box to the arm's base, up the
+    base and along both arms (tied on, with a slack loop at each joint), down the clamp and along the rod to the pod,
+    and in through the pod lid's slot to the Camera Module 3: a polyline in world coordinates, and its length."""
+    g = g or top_geometry()
+    o = g["base"]
+    m = t5_place(g)
+    w = lambda p: (m @ np.append(np.asarray(p, float), 1.0))[:3] + o          # noqa: E731 - box frame to world
+    L = t5_layout()
+    (cx0, cy0, cz0), (cx1, cy1, cz1) = L["cam0"]
+    cc = np.array([(cx0 + cx1) / 2, (cy0 + cy1) / 2, cz0])                    # top of CAM/DISP 0, box frame
+    ow = TD2_5["w"] + 2 * FIT + 2 * D_BORDER
+    pts = [w(cc), w((cc[0], cc[1], -T5_DEPTH - 3.0))]                           # straight out of the back
+    pts.append(w((-ow / 2 - 3.0, cc[1], -T5_DEPTH - 3.0)))                     # along the back to the left edge
+    base_top = g["j0"] + np.array([20.0, 0.0, -10.0])                          # onto the base, beside its swivel
+    pts += [np.array([base_top[0], base_top[1], pts[-1][2]]), base_top]
+    pts += [g["knee"], g["j2"], g["grip"]]                                     # along both arms, down the clamp
+    m_pod = frame_matrix(g["board"], g["ex"], g["ey"], g["ez"])
+    pw = lambda p: (m_pod @ np.append(np.asarray(p, float), 1.0))[:3]        # noqa: E731 - pod frame to world
+    top_y = -2.5 + (25.0 + 2 * FIT + 2 * WALL + 1.0) / 2
+    pts.append(pw((0, top_y + 2.0, 9.0)))                                      # down the rod to the pod's top
+    bot_y = -2.5 - (25.0 + 2 * FIT + 2 * WALL + 1.0) / 2
+    pts.append(pw((0, bot_y - 3.0, 9.0)))                                      # down the pod's back to the lid's slot
+    pts.append(pw((0, -12.0, 3.5)))                                            # in, to the camera's socket
+    pts = [np.asarray(p, float) for p in pts]
+    seg = [float(np.linalg.norm(b - a)) for a, b in zip(pts, pts[1:])]
+    slack = 3 * 50.0                                                           # a loop at the base, knee and clamp
+    return dict(points=[np.round(p, 1).tolist() for p in pts], segments_mm=[round(s) for s in seg],
+                path_mm=round(sum(seg)), slack_mm=slack, needed_mm=round(sum(seg) + slack))
 
 
 # ============================================================================================= placing on the machine
@@ -954,6 +1231,8 @@ PRINT_FILES = {
     "front_hq_cradle": ("front_hq_cradle",),
     "door_bottom": ("door_box",),
     "door_top": ("door_bezel",),
+    "top_screen_bottom": ("top_screen_box",),
+    "top_screen_top": ("top_screen_bezel",),      # the door casing's bezel: the same part as door_top
 }
 # The one-camera front casing of 22 Dec, kept as a fallback in exports/one-camera/: its bottom for the HQ Camera M12 or
 # for a Camera Module 3, with the same TPU sleeve. Its top is front_top.step, the same bezel.
@@ -998,16 +1277,17 @@ def export(P: list[Piece], units=("front", "door", "top")) -> dict:
     (OUT / "stl").mkdir(parents=True, exist_ok=True)
     (OUT / "print").mkdir(parents=True, exist_ok=True)
     (OUT / "one-camera").mkdir(parents=True, exist_ok=True)
-    P = P + front_one_camera("hq") + front_one_camera("cm3")
+    (OUT / "top-2in8").mkdir(parents=True, exist_ok=True)
+    P = P + front_one_camera("hq") + front_one_camera("cm3") + top_display_2in8(top_geometry())
     info = {"units": {}, "print_files": [], "parts": []}
-    for u in ("front", "door", "top"):
+    for u in ("front", "door", "top", "top28"):
         keep = ("print",) if u in CASING_ONLY else ("print", "bought")
-        assy = cq.Assembly(name=f"{u}_unit")
+        assy = cq.Assembly(name="top_display_2in8" if u == "top28" else f"{u}_unit")
         for p in P:
             if p.unit == u and p.kind in keep and not p.name.endswith("_cm3"):
                 assy.add(p.shape, name=p.name, color=cq.Color(*p.color))
-        path = OUT / f"{u}_unit.step"
-        if u in units:
+        path = OUT / "top-2in8" / "top_display_2in8.step" if u == "top28" else OUT / f"{u}_unit.step"
+        if u in units or (u == "top28" and "top" in units):
             assy.export(str(path))
         info["units"][u] = dict(step=str(path.relative_to(HERE)), holds=" + ".join(assy.children[i].name
                                 for i in range(len(assy.children))))
@@ -1033,9 +1313,10 @@ def export(P: list[Piece], units=("front", "door", "top")) -> dict:
     for p in P:
         if p.kind != "print":
             continue
-        path = OUT / ("one-camera" if p.unit == "front1" else "stl") / f"{p.name}.stl"
+        sub = {"front1": "one-camera", "top28": "top-2in8"}.get(p.unit, "stl")
+        path = OUT / sub / f"{p.name}.stl"
         ps = print_shape(p)
-        if p.unit in units or (p.unit == "front1" and "front" in units):
+        if p.unit in units or (p.unit == "front1" and "front" in units) or (p.unit == "top28" and "top" in units):
             cq.exporters.export(cq.Workplane().add(ps), str(path), tolerance=0.05, angularTolerance=0.15)
         bb = ps.BoundingBox()
         vol = ps.Volume() / 1000.0
@@ -1091,11 +1372,42 @@ def lid_swing(P: list[Piece], model=None, angles=range(0, 106, 15)) -> dict:
         n = min(gaps, key=gaps.get)
         arm = {k: v for k, v in gaps.items() if k in ARM_PIECES}
         na = min(arm, key=arm.get)
-        out[int(a)] = dict(gap_mm=round(gaps[n], 1), nearest=n, arm_gap_mm=round(arm[na], 1), arm_nearest=na)
+        out[int(a)] = dict(gap_mm=round(gaps[n], 1), nearest=n, arm_gap_mm=round(arm[na], 1), arm_nearest=na,
+                           screen_gap_mm=round(min(v for k, v in gaps.items() if k in SCREEN_PIECES), 1))
     return out
 
 
 ARM_PIECES = {"base_arms", "base_clamp", "rod", "top_camera_pod", "top_pod_lid", "cm3_top"}
+SCREEN_PIECES = ("top_screen_box", "top_screen_bezel", "top_screen_magnets", "pi5_top", "touch_display_2_5in_top")
+
+
+def top_screen_checks(P: list[Piece], model=None) -> dict:
+    """The 5 in screen box where it stands: inside the cabinet top's outline, on it and not into it, its gaps to the
+    arm's parts and to the closed lid, and that its bezel is the door casing's (same solid, laid on the bed)."""
+    model = model or _model()
+    pl = placements(model)["top"]
+    mine = {p.name: moved(p.shape, pl) for p in P if p.name in SCREEN_PIECES}
+    bb = cq.Compound.makeCompound(list(mine.values())).BoundingBox()
+    fx, fy = model.FR_X, model.FR_Y
+    cab = [q.shape for q in model.frame_parts() if q.name == "cabinet"][0]
+    hood = [q.shape for q in model.hood_parts() if q.name in ("hood", "hood_window", "hood_knob", "hood_hinge")]
+    others = {p.name: moved(p.shape, pl) for p in P if p.unit == "top" and p.name not in SCREEN_PIECES}
+    gaps = {n: round(min(s.distance(o) for s in mine.values()), 1) for n, o in others.items()}
+    by = {p.name: p for p in P}
+    a, b = print_shape(by["top_screen_bezel"]), print_shape(by["door_bezel"])
+    return dict(
+        footprint_mm=dict(x=[round(bb.xmin, 1), round(bb.xmax, 1)], y=[round(bb.ymin, 1), round(bb.ymax, 1)],
+                          z=[round(bb.zmin, 1), round(bb.zmax, 1)]),
+        on_cabinet_top=bool(fx[0] <= bb.xmin and bb.xmax <= fx[1] and fy[0] <= bb.ymin and bb.ymax <= fy[1]),
+        cabinet_edges_mm=dict(left=round(bb.xmin - fx[0], 1), front=round(bb.ymin - fy[0], 1)),
+        overlap_with_cabinet_mm3=round(sum(s.intersect(cab).Volume() for s in mine.values()), 2),
+        gap_to_closed_lid_mm=round(min(s.distance(h) for s in mine.values() for h in hood), 1),
+        gaps_to_top_unit_mm=gaps,
+        bezel_same_as_door=dict(volume_cm3=[round(a.Volume() / 1000, 3), round(b.Volume() / 1000, 3)],
+                                bbox_mm=[[round(v, 2) for v in (x.BoundingBox().xlen, x.BoundingBox().ylen,
+                                                                x.BoundingBox().zlen)] for x in (a, b)],
+                                difference_mm3=round(a.cut(b).Volume() + b.cut(a).Volume(), 3)),
+    )
 
 
 if __name__ == "__main__":
@@ -1108,6 +1420,9 @@ if __name__ == "__main__":
     info["checks"] = clearances(P)
     info["checks"]["front_tilt_sweep"] = tilt_sweep()
     info["checks"]["lid_swing_top_unit"] = lid_swing(P)
+    info["checks"]["top_screen"] = top_screen_checks(P)
+    info["top_screen"] = dict(stability=t5_stability(P), cable=t5_cable_route(P),
+                              pi_in_box={k: (np.round(np.asarray(v), 1).tolist()) for k, v in t5_layout().items()})
     info["front_tilt"] = dict(range_deg=list(F2_TILT_RANGE), drawn_at_deg=F2_TILT, pivot_z=F2_PIV_Z, hq_x=F2_HQ_X,
                               wide_x=F2_W_X, wide_lens_z=F2_W_LENS)
     (OUT / "parts.json").write_text(json.dumps(info, indent=1) + "\n")
@@ -1120,5 +1435,8 @@ if __name__ == "__main__":
         print("tilt", a, v)
     print("by design:", info["checks"]["by_design"])
     print("lid swing:", info["checks"]["lid_swing_top_unit"])
+    print("top screen:", json.dumps(info["checks"]["top_screen"], indent=1))
+    print("stability:", json.dumps(info["top_screen"]["stability"], indent=1))
+    print("cable:", {k: v for k, v in info["top_screen"]["cable"].items() if k != "points"})
     print({k: info["top_geometry"][k] for k in ("lens", "reach", "knee_bend", "below_level", "off_normal",
                                                  "melt_dist")})

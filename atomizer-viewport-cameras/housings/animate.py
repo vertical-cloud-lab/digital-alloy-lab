@@ -229,8 +229,9 @@ def top():
     sc.step("T.3", "Camera pod (ASA) on the rod's end: a Camera Module 3, its lens 200 mm from the window on the line "
             "to the melt. An M3 set screw holds it on the rod.", 2.0,
             fly(sc, "top:pod", N["pod"], -G["ey"], 120.0), hold=0.6)
-    sc.step("T.4", "The Pi 5 and the 2.8 in screen go in a box beside the dock, facing the operator; a 1 m camera "
-            "cable runs along the arm.", 1.8, fly(sc, "top:box", N["box"], (0, 0, 1), 120.0), hold=0.6)
+    sc.step("T.4", "The Pi 5 and the 5 in Touch Display 2 go in a box beside the dock, sideways and facing the "
+            "operator; four magnets in its foot hold it. The camera cable (about 0.9 m) runs along the arm.", 1.8,
+            fly(sc, "top:box", N["box"], (0, 0, 1), 120.0), hold=0.6)
     def sight(u):
         sc.show(["sight"], u)
     sc.step("T.5", f"The camera looks through the window to the melt, {G['below_level']:.0f} deg below level and "
