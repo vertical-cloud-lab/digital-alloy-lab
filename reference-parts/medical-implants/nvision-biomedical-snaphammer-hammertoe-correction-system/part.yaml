@@ -1,0 +1,145 @@
+slug: nvision-biomedical-snaphammer-hammertoe-correction-system
+part: Nvision SnapHammer hammertoe implant, 3.5 x 15 mm cannulated (AM titanium)
+catalog_id: nvision-biomedical-snaphammer-hammertoe-correction-system
+generated_utc: '2026-12-18T02:09:49Z'
+fidelity:
+  grade: B
+  reason: the diameter and length are S1's stated sizes (3.5 mm, the 15 mm end of the 12-15 mm range); the thread,
+    fins, barbs and cannula are estimated
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: additive manufacturing (S1; laser or electron beam not named)
+material: titanium (Ti-6Al-4V ELI per the ASTM F3001 testing in S1)
+sources:
+  S1:
+    title: SnapHammer Hammertoe Correction System 510(k) summary (K231453)
+    org: US FDA
+    date: '2024-02-16'
+    url: https://www.accessdata.fda.gov/cdrh_docs/pdf23/K231453.pdf
+    license: US-gov public record
+    used_for: AM titanium implant threaded in on a snap-off post; 3.0 and 3.5 mm diameters, 12-15 mm long; cannulated
+      versions
+  S2:
+    title: SnapHammer Hammertoe Correction System 510(k) summary (K250613)
+    org: US FDA
+    date: '2025-04-02'
+    url: https://www.accessdata.fda.gov/cdrh_docs/pdf25/K250613.pdf
+    license: US-gov public record
+    used_for: the same implants (steam sterilization added)
+dimensions:
+  D:
+    value: 3.5
+    unit: mm
+    source: 'S1 (stated): the larger of the two diameters, 3.0 and 3.5 mm'
+    uncertainty: exact
+  L:
+    value: 15.0
+    unit: mm
+    source: 'S1 (stated): the longest of the 12-15 mm lengths'
+    uncertainty: exact
+  thread_len:
+    value: 7.0
+    unit: mm
+    source: 'est.: threaded half for the proximal phalanx'
+    uncertainty: +-2
+  pitch:
+    value: 0.9
+    unit: mm
+    source: 'est.: thread pitch (ring teeth stand in for the helix)'
+    uncertainty: +-0.3
+  thread_depth:
+    value: 0.4
+    unit: mm
+    source: est.
+    uncertainty: +-0.15
+  collar_len:
+    value: 1.0
+    unit: mm
+    source: 'est.: collar at the fusion site'
+    uncertainty: +-0.5
+  fin_t:
+    value: 0.9
+    unit: mm
+    source: 'est.: thickness of each of the four fins on the distal half'
+    uncertainty: +-0.3
+  barb_pitch:
+    value: 1.5
+    unit: mm
+    source: 'est.: barb spacing on the fins'
+    uncertainty: +-0.5
+  barb_h:
+    value: 0.35
+    unit: mm
+    source: 'est.: barb height'
+    uncertainty: +-0.15
+  cannula_d:
+    value: 1.3
+    unit: mm
+    source: 'est.: cannula for a K-wire of about 1.1 mm'
+    uncertainty: +-0.2
+plausible_features:
+- threaded proximal half with ring teeth
+- four barbed fins on the distal half
+- 1 mm collar
+- 1.3 mm cannula
+pins_down:
+- 3.5 mm diameter, 15 mm long (S1)
+- AM titanium, threaded in on a snap-off post, cannulated versions (S1)
+still_guessed:
+- thread form and pitch
+- distal fixation features (fins, barbs)
+- whether a size is cannulated
+- the snap-off post (not modeled)
+model:
+  bbox_mm:
+  - 3.5
+  - 3.5
+  - 14.99
+  volume_mm3: 69.1
+  valid_solid: true
+  mass_g_in_original_material: null
+  mass_g_in_AlSi10Mg: 0.2
+  stl_triangles: 5260
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 3.1429
+      up_axis: x
+      turn_deg: 13.0
+      footprint_mm:
+      - 5.76
+      - 14.95
+      height_mm: 3.5
+      fits_full_size: true
+    D40 (39.8 mm, 15 mm tall):
+      scale: 2.375
+      up_axis: x
+      footprint_dia_mm: 15.07
+      height_mm: 3.5
+      fits_full_size: true
+    D25 (24.8 mm, 15 mm tall):
+      scale: 1.3799
+      up_axis: x
+      footprint_dia_mm: 15.07
+      height_mm: 3.5
+      fits_full_size: true
+  margin_mm: 2.0
+  fits_full_size_on:
+  - T3 (112 x 51 mm, 11 mm tall)
+  - D40 (39.8 mm, 15 mm tall)
+  - D25 (24.8 mm, 15 mm tall)
+  best_bed: T3 (112 x 51 mm, 11 mm tall)
+  best_scale: 1.0
+  fine_features:
+  - none flagged
+  verdict: fits full size on T3 (112 x 51 mm, 11 mm tall), D40 (39.8 mm, 15 mm tall), D25 (24.8 mm, 15 mm tall)
+files:
+  step: nvision-biomedical-snaphammer-hammertoe-correction-system.step
+  stl: nvision-biomedical-snaphammer-hammertoe-correction-system.stl
+  render: render.png
+section_suggestion: The whole implant, lying on its side.
+field:
+  field: medical-implants
+  regulator: FDA 510(k) K231453 (2024-02); K250613 (2025-04)
+  site: foot-ankle
+  status: cleared 2024-02-16; modified 2025-04-02 [S1][S2]

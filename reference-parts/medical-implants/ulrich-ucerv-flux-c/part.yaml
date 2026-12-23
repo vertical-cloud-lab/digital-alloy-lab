@@ -1,0 +1,151 @@
+slug: ulrich-ucerv-flux-c
+part: 'uCerv Flux-C UU081-06-1412-07: cervical interbody cage, 14 x 12 mm, 7 mm tall, 6 deg (3D-printed porous Ti-6Al-4V
+  ELI)'
+catalog_id: ulrich-ucerv-flux-c
+generated_utc: '2026-12-18T01:00:56Z'
+fidelity:
+  grade: B
+  reason: 'the modeled size''s footprint (14 x 12 mm), height (7 mm) and lordosis (6 deg) are stated in its GUDID
+    record (S5, UU081-06-1412-07: 3D Porous Titanium Cervical Interbody); windows, teeth, holes and the porous lattice
+    are plausible'
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: Additive manufacturing (powder bed fusion type not stated)
+material: Ti-6Al-4V ELI
+sources:
+  S1:
+    title: '510(k) summary K220696: uCerv Flux-C 3D Porous Titanium Cervical Interbody'
+    org: US FDA (applicant Ulrich Medical USA)
+    date: '2022-08-19'
+    url: https://www.accessdata.fda.gov/cdrh_docs/pdf22/K220696.pdf
+    license: US-gov public record
+    used_for: device description, material and manufacturing method, performance tests, predicates
+  S2:
+    title: "510(k) summary K241396: uCerv Flux\x99-C 3D Porous Titanium Cervical Interbody"
+    org: US FDA (applicant Ulrich Medical USA, Inc.)
+    date: '2024-05-23'
+    url: https://www.accessdata.fda.gov/cdrh_docs/pdf24/K241396.pdf
+    license: US-gov public record
+    used_for: device description, material and manufacturing method, performance tests, predicates
+  S3:
+    title: openFDA 510(k) database records
+    org: US FDA (openFDA)
+    date: '2026-12-17'
+    url: https://api.fda.gov/device/510k.json?search=applicant:%22Ulrich%20Medical%20USA%22
+    license: US-gov public record
+    used_for: K-numbers, decision dates, product codes
+  S4:
+    title: GUDID records (openFDA UDI API)
+    org: US FDA / NLM AccessGUDID
+    date: '2026-12-17'
+    url: https://api.fda.gov/device/udi.json?search=brand_name:%22Flux-C%22
+    license: US-gov public record
+    used_for: catalog sizes in device descriptions
+  S5:
+    title: 'GUDID record UU081-06-1412-07: Flux-C Cervical Interbody, 3D Porous Titanium Cervical Interbody, 14x12mm,
+      7mm height, 6° (sterile)'
+    org: US FDA (GUDID, via openFDA)
+    date: 2026-12
+    url: https://api.fda.gov/device/udi.json?search=version_or_model_number:%22UU081-06-1412-07%22
+    license: US-gov public record
+    used_for: footprint (14 x 12 mm), height (7 mm) and lordosis (6 deg) of the modeled size; the record names the
+      3D porous titanium implant (the row's product); it lists no 510(k) number
+dimensions:
+  L:
+    value: 14
+    unit: mm
+    source: 'S5 GUDID UU081-06-1412-07 (stated: 14x12mm; 14 read as the width)'
+    uncertainty: exact
+  W:
+    value: 12
+    unit: mm
+    source: 'S5 GUDID UU081-06-1412-07 (stated: 14x12mm; 12 read as the front-to-back depth)'
+    uncertainty: exact
+  lordosis:
+    value: 6
+    unit: deg
+    source: 'S5 GUDID UU081-06-1412-07 (stated: 6°)'
+    uncertainty: exact
+  H:
+    value: 7
+    unit: mm
+    source: 'S5 GUDID UU081-06-1412-07 (stated: 7mm height; drawn as the tallest height)'
+    uncertainty: exact
+  tooth_pitch:
+    value: 1.2
+    unit: mm
+    source: 'est.: endplate teeth'
+    uncertainty: +-0.4
+  tooth_depth:
+    value: 0.4
+    unit: mm
+    source: est.
+    uncertainty: +-0.2
+plausible_features:
+- outline
+- graft window
+- endplate teeth
+- inserter hole (where the wall is tall enough)
+- the porous lattice is drawn solid in the envelope
+pins_down:
+- 'L 14 and W 12 (S5 GUDID UU081-06-1412-07: 14x12mm)'
+- 'H 7 (S5: 7mm height)'
+- 'lordosis 6 deg (S5: 6°)'
+still_guessed:
+- window sizes and positions
+- tooth form
+- inserter thread
+- porous lattice
+- whether 7 mm is the anterior (tallest) height
+model:
+  bbox_mm:
+  - 14.0
+  - 12.0
+  - 7.0
+  volume_mm3: 757.8
+  valid_solid: true
+  mass_g_in_original_material: 3.4
+  mass_g_in_AlSi10Mg: 2.0
+  stl_triangles: 1012
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 1.5714
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 14.0
+      - 12.0
+      height_mm: 7.0
+      fits_full_size: true
+    D40 (39.8 mm, 15 mm tall):
+      scale: 2.1429
+      up_axis: z
+      footprint_dia_mm: 16.48
+      height_mm: 7.0
+      fits_full_size: true
+    D25 (24.8 mm, 15 mm tall):
+      scale: 1.262
+      up_axis: z
+      footprint_dia_mm: 16.48
+      height_mm: 7.0
+      fits_full_size: true
+  margin_mm: 2.0
+  fits_full_size_on:
+  - T3 (112 x 51 mm, 11 mm tall)
+  - D40 (39.8 mm, 15 mm tall)
+  - D25 (24.8 mm, 15 mm tall)
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 1.0
+  fine_features:
+  - none flagged
+  verdict: fits full size on T3 (112 x 51 mm, 11 mm tall), D40 (39.8 mm, 15 mm tall), D25 (24.8 mm, 15 mm tall)
+files:
+  step: ulrich-ucerv-flux-c.step
+  stl: ulrich-ucerv-flux-c.stl
+  render: render.png
+field:
+  field: medical-implants
+  regulator: FDA 510(k) K220696 (2022-08); K241396 (2024-05)
+  site: spine
+  status: production; FDA cleared 2022-08 [S1], latest listed clearance 2024-05 [S2]

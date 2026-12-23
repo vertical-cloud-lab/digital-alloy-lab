@@ -1,0 +1,171 @@
+slug: nexus-spine-stable-tranquil-deltanec
+part: 'Stable-C Interbody 523521S: cervical interbody cage, 16 x 14 mm, 7 mm tall, 6 deg (3D-printed Ti-6Al-4V)'
+catalog_id: nexus-spine-stable-tranquil-deltanec
+generated_utc: '2026-12-18T00:58:14Z'
+fidelity:
+  grade: B
+  reason: 'the modeled size''s width, depth, height and lordosis are stated in its GUDID record (S8, 523521S: Stable-C
+    Interbody, 7x16x14mm, 6 deg); windows, teeth, holes, anchors and the porous lattice are plausible or not modeled'
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: Additive manufacturing (powder bed fusion type not stated)
+material: Ti-6Al-4V ELI
+sources:
+  S1:
+    title: '510(k) summary K181621: Stable-C Interbody System'
+    org: US FDA (applicant Nexus Spine, LLC)
+    date: '2018-10-19'
+    url: https://www.accessdata.fda.gov/cdrh_docs/pdf18/K181621.pdf
+    license: US-gov public record
+    used_for: device description, material and manufacturing method, performance tests, predicates
+  S2:
+    title: '510(k) summary K233375: Tranquil-L Interbody System'
+    org: US FDA (applicant Nexus Spine, LLC)
+    date: '2024-03-20'
+    url: https://www.accessdata.fda.gov/cdrh_docs/pdf23/K233375.pdf
+    license: US-gov public record
+    used_for: device description, material and manufacturing method, performance tests, predicates
+  S3:
+    title: '510(k) summary K241467: Stable-C Interbody System'
+    org: US FDA (applicant Nexus Spine, LLC)
+    date: '2024-07-17'
+    url: https://www.accessdata.fda.gov/cdrh_docs/pdf24/K241467.pdf
+    license: US-gov public record
+    used_for: device description, material and manufacturing method, performance tests, predicates
+  S4:
+    title: '510(k) summary K243934: Stable-L Lumbar Interbody System'
+    org: US FDA (applicant Nexus Spine, LLC)
+    date: '2025-04-30'
+    url: https://www.accessdata.fda.gov/cdrh_docs/pdf24/K243934.pdf
+    license: US-gov public record
+    used_for: device description, material and manufacturing method, performance tests, predicates
+  S5:
+    title: '510(k) summary K261279: DeltaNEC Interbody System'
+    org: US FDA (applicant Nexus Spine)
+    date: '2026-06-22'
+    url: https://www.accessdata.fda.gov/cdrh_docs/pdf26/K261279.pdf
+    license: US-gov public record
+    used_for: device description, material and manufacturing method, performance tests, predicates
+  S6:
+    title: openFDA 510(k) database records
+    org: US FDA (openFDA)
+    date: '2026-12-17'
+    url: https://api.fda.gov/device/510k.json?search=applicant:%22Nexus%20Spine%22
+    license: US-gov public record
+    used_for: K-numbers, decision dates, product codes
+  S7:
+    title: GUDID records (openFDA UDI API)
+    org: US FDA / NLM AccessGUDID
+    date: '2026-12-17'
+    url: https://api.fda.gov/device/udi.json?search=company_name:%22Nexus Spine%22
+    license: US-gov public record
+    used_for: catalog sizes in device descriptions
+  S8:
+    title: 'GUDID record 523521S: Stable-C Interbody, 7x16x14mm, 6 deg (sterile; structured sizes Width 16 mm, Length
+      14 mm, Height 7 mm)'
+    org: US FDA (GUDID, via openFDA)
+    date: 2026-12
+    url: https://api.fda.gov/device/udi.json?search=version_or_model_number:%22523521S%22
+    license: US-gov public record
+    used_for: width (16 mm), depth (14 mm), height (7 mm) and lordosis (6 deg) of the modeled size; the record is
+      filed under K241467 (S3), the Stable-C Interbody System, whose cage is Ti-6Al-4V per ASTM F3001
+dimensions:
+  L:
+    value: 16
+    unit: mm
+    source: 'S8 GUDID 523521S (stated: 7x16x14mm; Width 16)'
+    uncertainty: exact
+  W:
+    value: 14
+    unit: mm
+    source: 'S8 GUDID 523521S (stated: 7x16x14mm; Length 14, the front-to-back depth)'
+    uncertainty: exact
+  lordosis:
+    value: 6
+    unit: deg
+    source: 'S8 GUDID 523521S (stated: 6 deg; S1 lists 0, 6 and 12 deg)'
+    uncertainty: exact
+  H:
+    value: 7
+    unit: mm
+    source: 'S8 GUDID 523521S (stated: 7x16x14mm; Height 7; drawn as the tallest height)'
+    uncertainty: exact
+  tooth_pitch:
+    value: 1.2
+    unit: mm
+    source: 'est.: endplate teeth'
+    uncertainty: +-0.4
+  tooth_depth:
+    value: 0.4
+    unit: mm
+    source: est.
+    uncertainty: +-0.2
+plausible_features:
+- outline
+- graft window
+- endplate teeth
+- inserter hole (where the wall is tall enough)
+- the porous lattice is drawn solid in the envelope
+pins_down:
+- 'L 16 (width) and W 14 (depth) (S8 GUDID 523521S: 7x16x14mm, Width 16, Length 14)'
+- 'H 7 (S8: Height 7)'
+- 'lordosis 6 deg (S8: 6 deg; S1: 0, 6, 12 deg)'
+still_guessed:
+- window sizes and positions
+- tooth form
+- inserter thread
+- porous lattice
+- the fixation anchors (not modeled)
+- whether 7 mm is the anterior (tallest) height
+model:
+  bbox_mm:
+  - 16.0
+  - 14.0
+  - 7.0
+  volume_mm3: 996.5
+  valid_solid: true
+  mass_g_in_original_material: 4.4
+  mass_g_in_AlSi10Mg: 2.7
+  stl_triangles: 1108
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 1.5714
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 16.0
+      - 14.0
+      height_mm: 7.0
+      fits_full_size: true
+    D40 (39.8 mm, 15 mm tall):
+      scale: 1.8875
+      up_axis: z
+      footprint_dia_mm: 18.97
+      height_mm: 7.0
+      fits_full_size: true
+    D25 (24.8 mm, 15 mm tall):
+      scale: 1.0966
+      up_axis: z
+      footprint_dia_mm: 18.97
+      height_mm: 7.0
+      fits_full_size: true
+  margin_mm: 2.0
+  fits_full_size_on:
+  - T3 (112 x 51 mm, 11 mm tall)
+  - D40 (39.8 mm, 15 mm tall)
+  - D25 (24.8 mm, 15 mm tall)
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 1.0
+  fine_features:
+  - none flagged
+  verdict: fits full size on T3 (112 x 51 mm, 11 mm tall), D40 (39.8 mm, 15 mm tall), D25 (24.8 mm, 15 mm tall)
+files:
+  step: nexus-spine-stable-tranquil-deltanec.step
+  stl: nexus-spine-stable-tranquil-deltanec.stl
+  render: render.png
+field:
+  field: medical-implants
+  regulator: FDA 510(k) K181621 (2018-10); K231763 (2023-08); K232530 (2023-09); K231486 (2023-10) and 5 more
+  site: spine
+  status: production; FDA cleared 2018-10 [S1], latest listed clearance 2026-06 [S5]

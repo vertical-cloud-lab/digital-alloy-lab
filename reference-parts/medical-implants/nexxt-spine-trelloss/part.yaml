@@ -1,0 +1,131 @@
+slug: nexxt-spine-trelloss
+part: TrellOss-L MPF lateral 45L x 22W x 14H mm, 20 deg; modeled 45 x 22 mm, 14 mm tall, 20 deg (3D-printed Ti-6Al-4V
+  ELI)
+catalog_id: nexxt-spine-trelloss
+generated_utc: '2026-12-18T00:10:40Z'
+fidelity:
+  grade: B
+  reason: the modeled size's envelope is stated in a public record (GUDID or the 510(k) summary); windows, teeth
+    and holes are plausible
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: Additive manufacturing (powder bed fusion type not stated)
+material: Ti-6Al-4V ELI
+sources:
+  S1:
+    title: "510(k) summary K192687: TrellOss\x99-L MPF"
+    org: US FDA (applicant Nexxt Spine, LLC)
+    date: '2020-01-09'
+    url: https://www.accessdata.fda.gov/cdrh_docs/pdf19/K192687.pdf
+    license: US-gov public record
+    used_for: device description, material and manufacturing method, performance tests, predicates
+  S2:
+    title: openFDA 510(k) database records
+    org: US FDA (openFDA)
+    date: '2026-12-17'
+    url: https://api.fda.gov/device/510k.json?search=applicant:%22Nexxt%20Spine%22
+    license: US-gov public record
+    used_for: K-numbers, decision dates, product codes
+  S3:
+    title: GUDID records (openFDA UDI API)
+    org: US FDA / NLM AccessGUDID
+    date: '2026-12-17'
+    url: https://api.fda.gov/device/udi.json?search=brand_name:%22TrellOss%22
+    license: US-gov public record
+    used_for: catalog sizes in device descriptions
+dimensions:
+  L:
+    value: 45
+    unit: mm
+    source: S3 GUDID 'TrellOss-L MPF Lateral 45Lx22Wx14H 20 deg' (stated)
+    uncertainty: exact
+  W:
+    value: 22
+    unit: mm
+    source: S3 (stated)
+    uncertainty: exact
+  lordosis:
+    value: 20
+    unit: deg
+    source: S3 (stated)
+    uncertainty: exact
+  H:
+    value: 14
+    unit: mm
+    source: S3 (stated)
+    uncertainty: exact
+  tooth_pitch:
+    value: 1.5
+    unit: mm
+    source: 'est.: endplate teeth'
+    uncertainty: +-0.4
+  tooth_depth:
+    value: 0.5
+    unit: mm
+    source: est.
+    uncertainty: +-0.2
+plausible_features:
+- outline
+- graft windows and side windows
+- endplate teeth
+- inserter hole (where the wall is tall enough)
+- the porous lattice is drawn solid in the envelope
+pins_down:
+- L 45 (S3 GUDID 'TrellOss-L MPF Lateral 45Lx22Wx14H 20 deg' (stated))
+- W 22 (S3 (stated))
+- lordosis 20 (S3 (stated))
+- H 14 (S3 (stated))
+still_guessed:
+- window sizes and positions
+- tooth form
+- inserter thread
+- porous lattice
+model:
+  bbox_mm:
+  - 45.0
+  - 22.0
+  - 14.0
+  volume_mm3: 6296.0
+  valid_solid: true
+  mass_g_in_original_material: 27.9
+  mass_g_in_AlSi10Mg: 16.8
+  stl_triangles: 2744
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.7857
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 45.0
+      - 22.0
+      height_mm: 14.0
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.7434
+      up_axis: z
+      footprint_dia_mm: 48.15
+      height_mm: 14.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.4443
+      up_axis: y
+      footprint_dia_mm: 46.82
+      height_mm: 22.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: T3 (112 x 51 mm, 11 mm tall)
+  best_scale: 0.7857
+  fine_features:
+  - none flagged
+  verdict: does not fit full size; best is 0.786x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section)
+files:
+  step: nexxt-spine-trelloss.step
+  stl: nexxt-spine-trelloss.stl
+  render: render.png
+field:
+  field: medical-implants
+  regulator: FDA 510(k) K192687 (2020-01)
+  site: spine
+  status: production; FDA cleared 2020-01 [S1]

@@ -1,0 +1,172 @@
+slug: ak-medical-3d-printed-pelvic-defect-matching-prosthesis
+part: AK Medical metal 3D printed pelvic defect matching prosthesis, typical periacetabular case with a 52 mm cup
+  (titanium alloy, NMPA Class III)
+catalog_id: ak-medical-3d-printed-pelvic-defect-matching-prosthesis
+generated_utc: '2026-12-18T00:05:04Z'
+fidelity:
+  grade: D
+  reason: the implant is patient matched and no dimensions are published (S1); this is a typical periacetabular
+    reconstruction of its class
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: metal 3D printing (S1; process not named)
+material: Ti-6Al-4V
+sources:
+  S1:
+    title: 'Voluntary announcement: certification by NMPA (metal 3D printing pelvic defect matching prosthesis)'
+    org: AK Medical Holdings Limited (HKEX filing)
+    date: '2024-02-06'
+    url: https://www1.hkexnews.hk/listedco/listconews/sehk/2024/0206/2024020600525.pdf
+    license: copyrighted, cited only
+    used_for: NMPA Class III registration of a metal 3D printed, patient-matched titanium alloy prosthesis for pelvic
+      defects (2020), extended to acetabular-side products (2024); no dimensions
+dimensions:
+  cup_od:
+    value: 52.0
+    unit: mm
+    source: 'est.: cup outer diameter for an adult (patient specific)'
+    uncertainty: +-6
+  cup_wall:
+    value: 4.0
+    unit: mm
+    source: 'est.: cup wall'
+    uncertainty: +-1
+  rim_band:
+    value: 5.0
+    unit: mm
+    source: 'est.: liner taper seat at the rim'
+    uncertainty: +-2
+  rim_taper:
+    value: 9.0
+    unit: deg
+    source: 'est.: liner taper half-angle'
+    uncertainty: +-3
+  body_len:
+    value: 65.0
+    unit: mm
+    source: 'est.: from the cup''s center up to the iliac cut (the resected supra-acetabular bone)'
+    uncertainty: +-20
+  body_base_a:
+    value: 20.0
+    unit: mm
+    source: 'est.: body semi-width (anterior-posterior) over the cup'
+    uncertainty: +-5
+  body_base_b:
+    value: 13.0
+    unit: mm
+    source: 'est.: body semi-depth (medial-lateral) over the cup'
+    uncertainty: +-4
+  body_top_a:
+    value: 24.0
+    unit: mm
+    source: 'est.: semi-width of the iliac cut face'
+    uncertainty: +-6
+  body_top_b:
+    value: 8.0
+    unit: mm
+    source: 'est.: semi-depth of the iliac cut face (the ilium is thin)'
+    uncertainty: +-3
+  ilium_screw_d:
+    value: 6.5
+    unit: mm
+    source: 'est.: two long screws from the cut face into the remaining ilium'
+    uncertainty: +-1
+  flange_len:
+    value: 35.0
+    unit: mm
+    source: 'est.: iliac flange length above the cut'
+    uncertainty: +-10
+  flange_w:
+    value: 30.0
+    unit: mm
+    source: 'est.: iliac flange width'
+    uncertainty: +-8
+  flange_t:
+    value: 3.0
+    unit: mm
+    source: 'est.: iliac flange thickness'
+    uncertainty: +-1
+  flange_hole_d:
+    value: 4.5
+    unit: mm
+    source: 'est.: flange screws, 3.5-4.5 mm class'
+    uncertainty: +-0.5
+  pubic_peg_d:
+    value: 14.0
+    unit: mm
+    source: 'est.: pubic peg diameter'
+    uncertainty: +-4
+  pubic_peg_len:
+    value: 25.0
+    unit: mm
+    source: 'est.: pubic peg length beyond the cup'
+    uncertainty: +-8
+  dome_hole_d:
+    value: 6.5
+    unit: mm
+    source: 'est.: two dome screw holes'
+    uncertainty: +-0.5
+plausible_features:
+- a 52 mm cup with a liner taper seat
+- a solid body 65 mm from the cup's center to a flat iliac cut face, with two 6.5 mm screws into the remaining ilium
+- an iliac flange 30 mm wide on the outer table with five screw holes
+- a 14 mm pubic peg
+- two dome screw holes
+- porous bone faces drawn solid
+- the alloy is taken as Ti-6Al-4V (S1 says titanium alloy)
+pins_down:
+- metal 3D printed titanium alloy, patient matched, for pelvic and acetabular defects (S1)
+still_guessed:
+- every dimension and the resection's shape (patient specific)
+- screw count and trajectories
+- the porous surfaces (not described)
+model:
+  bbox_mm:
+  - 56.103
+  - 145.569
+  - 26.0
+  volume_mm3: 50632.4
+  valid_solid: true
+  mass_g_in_original_material: 224.3
+  mass_g_in_AlSi10Mg: 135.2
+  stl_triangles: 6427
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.4231
+      up_axis: z
+      turn_deg: 36.0
+      footprint_mm:
+      - 112.32
+      - 109.75
+      height_mm: 26.0
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.245
+      up_axis: x
+      footprint_dia_mm: 146.1
+      height_mm: 56.1
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.1424
+      up_axis: x
+      footprint_dia_mm: 146.1
+      height_mm: 56.1
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: T3 (112 x 51 mm, 11 mm tall)
+  best_scale: 0.4231
+  fine_features:
+  - none flagged
+  verdict: does not fit full size; best is 0.423x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section)
+files:
+  step: ak-medical-3d-printed-pelvic-defect-matching-prosthesis.step
+  stl: ak-medical-3d-printed-pelvic-defect-matching-prosthesis.stl
+  render: render.png
+section_suggestion: the iliac flange above the cut face (about 30 x 35 mm, 3 mm thick) fits T3 at full size
+field:
+  field: medical-implants
+  regulator: NMPA (China) Class III, 2020-03-30; change 2024-01-24
+  site: pelvis-oncology
+  status: production; NMPA approved 2020-03, changed 2024-01 [S1]

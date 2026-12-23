@@ -1,0 +1,31 @@
+{
+ "slug": "choicespine-hawkeye-vbr-titanium",
+ "piece": "end-slice-15mm",
+ "scale": 1.0,
+ "tests": "a 14.9 mm end slice of the vertebral body replacement at full size: the serrated end face and one row of windows",
+ "extent_mm": [
+  16.0,
+  14.0,
+  14.8
+ ],
+ "volume_mm3": 1071.8,
+ "watertight": true,
+ "ft1_verdict": "fits full size on D40 (39.8 mm, 15 mm tall), D25 (24.8 mm, 15 mm tall)",
+ "ft1_best_bed": "D40 (39.8 mm, 15 mm tall)",
+ "fits_full_size_on": [
+  "D40 (39.8 mm, 15 mm tall)",
+  "D25 (24.8 mm, 15 mm tall)"
+ ],
+ "fine_features": [
+  "none flagged"
+ ],
+ "cut": {
+  "kind": "box",
+  "x0": -8.5,
+  "x1": 8.5,
+  "y0": -7.5,
+  "y1": 7.5,
+  "z0": -28.1,
+  "z1": -13.2
+ }
+}

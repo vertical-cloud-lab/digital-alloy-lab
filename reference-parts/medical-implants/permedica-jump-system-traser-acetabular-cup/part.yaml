@@ -1,0 +1,205 @@
+slug: permedica-jump-system-traser-acetabular-cup
+part: Permedica JUMP System TRASER acetabular cup, 54 mm (SLM Ti-6Al-4V with a 1 mm lattice; estimated size)
+catalog_id: permedica-jump-system-traser-acetabular-cup
+generated_utc: '2026-12-18T00:15:43Z'
+fidelity:
+  grade: D
+  reason: S1 describes the shape (flattened pole, three holes) and the lattice but gives no cup sizes, so the 54
+    mm envelope is a typical size
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: LPBF (selective laser melting; lattice and shell in one build)
+material: Ti-6Al-4V
+sources:
+  S1:
+    title: Short- to Mid-Term Clinical and Radiological Results of Selective Laser Melting Highly Porous Titanium
+      Cup in Primary Total Hip Arthroplasty (Familiari F, Barone A, et al.)
+    org: Journal of Clinical Medicine 13(4):969
+    date: '2024-02-08'
+    url: https://doi.org/10.3390/jcm13040969
+    license: CC BY 4.0
+    used_for: SLM Ti-6Al-4V, lattice and shell in one step; hemispherical with a flattened pole; three screw holes;
+      1 mm lattice; pore about 500 um, porosity about 70 %; 1 mm oversize for press fit
+dimensions:
+  od:
+    value: 54.0
+    unit: mm
+    source: 'est.: a typical mid-range cup; S1 gives no size range'
+    uncertainty: +-6
+  porous_layer:
+    value: 1.0
+    unit: mm
+    source: 'S1 (stated: 1 mm lattice on the bone side)'
+    uncertainty: +-0.2
+  dense_wall:
+    value: 3.0
+    unit: mm
+    source: 'est.: solid shell under the lattice'
+    uncertainty: +-1
+  pole_flat:
+    value: 1.2
+    unit: mm
+    source: 'est.: depth of the polar flattening S1 describes'
+    uncertainty: +-0.6
+  n_holes:
+    value: 3
+    unit: count
+    source: 'S1 (stated: three screw holes)'
+    uncertainty: exact
+  hole_d:
+    value: 6.9
+    unit: mm
+    source: 'est.: clearance for 6.5 mm cancellous screws'
+    uncertainty: +-0.3
+  apex_hole_d:
+    value: 6.0
+    unit: mm
+    source: 'est.: threaded apical hole for the impactor'
+    uncertainty: +-1.5
+  rim_band:
+    value: 4.5
+    unit: mm
+    source: 'est.: liner seat band at the rim'
+    uncertainty: +-2
+  rim_taper:
+    value: 9.0
+    unit: deg
+    source: 'est.: seat taper half-angle'
+    uncertainty: +-3
+  n_scallops:
+    value: 12
+    unit: count
+    source: 'est.: anti-rotation scallops for the liner'
+    uncertainty: +-4
+plausible_features:
+- 54 mm size
+- 3 mm solid shell under the 1 mm lattice
+- a 1.2 mm polar flat
+- three cluster holes with 8.4 mm of metal between neighbors at the inner surface
+- apical hole, liner seat band and 12 scallops
+pins_down:
+- flattened pole and three screw holes (S1)
+- 1 mm lattice, pore about 500 um, porosity about 70 % (S1)
+- SLM Ti-6Al-4V, lattice and shell built in one step (S1)
+still_guessed:
+- the size range and this size
+- solid-shell thickness
+- hole positions
+- the depth of the polar flat
+- liner locking geometry
+model:
+  bbox_mm:
+  - 53.966
+  - 53.983
+  - 25.8
+  volume_mm3: 14767.1
+  valid_solid: true
+  mass_g_in_original_material: 65.4
+  mass_g_in_AlSi10Mg: 39.4
+  stl_triangles: 3650
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.4264
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 53.97
+      - 53.98
+      height_mm: 25.8
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.5814
+      up_axis: z
+      footprint_dia_mm: 54.0
+      height_mm: 25.8
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.3852
+      up_axis: z
+      footprint_dia_mm: 54.0
+      height_mm: 25.8
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.5814
+  fine_features:
+  - 'smallest wall 0.3 mm full size: near FT-1''s resolution (< 0.4 mm, est.)'
+  - 'smallest wall 0.174 mm at 0.581 scale: BELOW FT-1''s resolution (< 0.2 mm, est.)'
+  - 'smallest channel/hole 0.5 mm full size: near FT-1''s resolution (< 0.8 mm, est.)'
+  - 'smallest channel/hole 0.291 mm at 0.581 scale: BELOW FT-1''s resolution (< 0.4 mm, est.)'
+  verdict: does not fit full size; best is 0.581x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: permedica-jump-system-traser-acetabular-cup.step
+  stl: permedica-jump-system-traser-acetabular-cup.stl
+  render: render.png
+section_suggestion: the polar cap inside a 35.8 mm circle (about 11 mm tall, with the flat and the apical hole)
+  fits D40 at full size
+field:
+  field: medical-implants
+  regulator: EU market (Italy); CE certificate not checked
+  site: hip
+  status: in service; 125 consecutive primary THA patients, median follow-up 61 months, no periprosthetic radiolucent
+    lines [S1]
+lattice:
+  cell_type: voronoi
+  why_this_cell: S1 describes an irregular, cancellous-bone-like lattice; a periodic Voronoi foam stands in for
+    it
+  sourced:
+    pore_um:
+      value: 500
+      source: S1 (stated, about 500 um)
+    porosity_pct:
+      value: 70
+      source: S1 (stated, about 70 %)
+    porous_layer_mm:
+      value: 1.0
+      source: S1
+  model:
+    cell_type: voronoi
+    cell_mm:
+    - 1.9449
+    - 1.9449
+    - 1.9449
+    strut_dia_mm: 0.2974
+    how: cell size from the sourced pore size, strut diameter from the sourced porosity
+    computed:
+      porosity_pct: 70.1
+      pore_mean_local_thickness_um: 500.0
+      pore_max_sphere_um: 884.0
+      pore_mean_intercept_um: 851.0
+    matched_pore_metric: pore_mean_local_thickness
+    cell_solid_volume_fraction_pct: 29.8
+  files:
+    cell_step: null
+    cell_stl: lattice/cell.stl
+    coupon_stl: print/lattice-coupon.stl
+    render: lattice.png
+  coupon:
+    slug: permedica-jump-system-traser-acetabular-cup
+    piece: lattice-coupon
+    scale: 1.0
+    tests: the voronoi lattice at full scale (1.94 mm cell, 0.297 mm struts) on a 3.0 mm solid base
+    extent_mm:
+    - 8.0
+    - 8.0
+    - 4.0
+    volume_mm3: 164.1
+    watertight: true
+    ft1_verdict: fits full size on T3 (112 x 51 mm, 11 mm tall), D40 (39.8 mm, 15 mm tall), D25 (24.8 mm, 15 mm
+      tall)
+    ft1_best_bed: D40 (39.8 mm, 15 mm tall)
+    fits_full_size_on:
+    - T3 (112 x 51 mm, 11 mm tall)
+    - D40 (39.8 mm, 15 mm tall)
+    - D25 (24.8 mm, 15 mm tall)
+    fine_features:
+    - 'smallest wall 0.297 mm full size: near FT-1''s resolution (< 0.4 mm, est.)'
+    - 'smallest channel/hole 0.5 mm full size: near FT-1''s resolution (< 0.8 mm, est.)'
+    cut:
+      kind: lattice coupon
+      shape: cylinder
+      dia: 8.0
+      height: 4.0
+      base: 3.0

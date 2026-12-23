@@ -1,0 +1,208 @@
+slug: smith-nephew-legion-conceloc-porous-tibia-baseplate-and-patella
+part: Smith+Nephew LEGION CONCELOC porous tibial baseplate (estimated envelope, 4 fins and 2 lugs)
+catalog_id: smith-nephew-legion-conceloc-porous-tibia-baseplate-and-patella
+generated_utc: '2026-12-17T23:49:43Z'
+fidelity:
+  grade: D
+  reason: only fin and lug counts are stated (S1); the footprint and fin sizes are plausible
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: 3D printed (powder bed fusion; machine not named)
+material: Ti-6Al-4V
+sources:
+  S1:
+    title: 510(k) summary K211221, Porous Patella and Porous Tibia Baseplate
+    org: US FDA (510(k) summary)
+    date: '2021-10-01'
+    url: https://www.accessdata.fda.gov/cdrh_docs/pdf21/K211221.pdf
+    license: US-gov public record
+    used_for: patella 26-41 mm, three pegs; baseplate with 4 fins and 2 lugs
+  S2:
+    title: LEGION CONCELOC product page
+    org: Smith & Nephew
+    date: '2025'
+    url: https://www.smith-nephew.com/en/health-care-professionals/products/orthopaedics/legion-conceloc
+    license: copyrighted, cited only
+    used_for: porosity 80 %, pore 228-633 um
+dimensions:
+  ML:
+    value: 72.0
+    unit: mm
+    source: 'est.: typical mid-size tibial tray; no size published for this product'
+    uncertainty: +-5
+  AP:
+    value: 47.0
+    unit: mm
+    source: 'est.: typical mid-size tibial tray; no size published for this product'
+    uncertainty: +-5
+  t_plate:
+    value: 3.0
+    unit: mm
+    source: 'est.: tray plate thickness; trays are 2-4 mm at the plate'
+    uncertainty: +-1
+  rim_h:
+    value: 3.0
+    unit: mm
+    source: 'est.: insert locking rim height'
+    uncertainty: +-1
+  keel_d:
+    value: 14.0
+    unit: mm
+    source: 'est.: keel root diameter; typical for a stemmed tray'
+    uncertainty: +-3
+  keel_len:
+    value: 30.0
+    unit: mm
+    source: 'est.: keel length below the plate'
+    uncertainty: +-5
+  post_fin:
+    value: 17.0
+    unit: mm
+    source: 'est.: reach of each of the two large posterior fins from the stem axis (S1 states two posterior and
+      two anterior fins)'
+    uncertainty: +-5
+  ant_fin:
+    value: 10.0
+    unit: mm
+    source: 'est.: reach of each of the two small anterior fins from the stem axis'
+    uncertainty: +-4
+  fin_t:
+    value: 2.0
+    unit: mm
+    source: 'est.: fin thickness'
+    uncertainty: +-0.5
+  fin_depth:
+    value: 16.5
+    unit: mm
+    source: 'est.: fins run down the upper 55 % of the stem'
+    uncertainty: +-5
+  peg_d:
+    value: 8.0
+    unit: mm
+    source: 'est.: peg root diameter'
+    uncertainty: +-1.5
+  peg_len:
+    value: 12.0
+    unit: mm
+    source: 'est.: peg length'
+    uncertainty: +-4
+plausible_features:
+- central stem as a cone
+- two lugs as pegs
+- 'four fins as thin tapered plates: two large posterior-medial and posterior-lateral, two small anterior (S1 gives
+  the count and sides; their size and angles are estimates)'
+pins_down:
+- 4 fins and 2 lugs (S1)
+- porosity 80 %, pore 228-633 um (S2)
+still_guessed:
+- every envelope dimension
+- fin positions
+model:
+  bbox_mm:
+  - 72.0
+  - 46.548
+  - 36.0
+  volume_mm3: 13063.0
+  valid_solid: true
+  mass_g_in_original_material: 57.9
+  mass_g_in_AlSi10Mg: 34.9
+  stl_triangles: 2674
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.3056
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 72.0
+      - 46.55
+      height_mm: 36.0
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.4167
+      up_axis: z
+      footprint_dia_mm: 72.0
+      height_mm: 36.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.2889
+      up_axis: z
+      footprint_dia_mm: 72.0
+      height_mm: 36.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.4167
+  fine_features:
+  - 'smallest wall 0.167 mm at 0.417 scale: BELOW FT-1''s resolution (< 0.2 mm, est.)'
+  - 'smallest channel/hole 0.23 mm full size: BELOW FT-1''s resolution (< 0.4 mm, est.)'
+  - 'smallest channel/hole 0.0958 mm at 0.417 scale: BELOW FT-1''s resolution (< 0.4 mm, est.)'
+  verdict: does not fit full size; best is 0.417x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: smith-nephew-legion-conceloc-porous-tibia-baseplate-and-patella.step
+  stl: smith-nephew-legion-conceloc-porous-tibia-baseplate-and-patella.stl
+  render: render.png
+section_suggestion: a 36 x 30 mm window around the stem root fits D40 at full size
+field:
+  field: medical-implants
+  regulator: FDA 510(k) K211221 (2021-10-01)
+  site: knee
+  status: production; FDA cleared 2021-10 [S1]
+lattice:
+  cell_type: voronoi
+  why_this_cell: CONCELOC is fully randomized (stochastic) (S2); a Voronoi foam stands in
+  sourced:
+    pore_um:
+      value: 430
+      source: S2 stated range 228-633 um (midpoint)
+    porosity_pct:
+      value: 80
+      source: S2 stated
+  model:
+    cell_type: voronoi
+    cell_mm:
+    - 1.4976
+    - 1.4976
+    - 1.4976
+    strut_dia_mm: 0.1789
+    how: cell size from the sourced pore size, strut diameter from the sourced porosity
+    computed:
+      porosity_pct: 79.9
+      pore_mean_local_thickness_um: 429.0
+      pore_max_sphere_um: 736.0
+      pore_mean_intercept_um: 747.0
+    matched_pore_metric: pore_mean_local_thickness
+    cell_solid_volume_fraction_pct: 20.0
+  files:
+    cell_step: null
+    cell_stl: lattice/cell.stl
+    coupon_stl: print/lattice-coupon.stl
+    render: lattice.png
+  coupon:
+    slug: smith-nephew-legion-conceloc-porous-tibia-baseplate-and-patella
+    piece: lattice-coupon
+    scale: 1.0
+    tests: the voronoi lattice at full scale (1.5 mm cell, 0.179 mm struts) on a 0.8 mm solid base
+    extent_mm:
+    - 8.0
+    - 8.0
+    - 4.0
+    volume_mm3: 71.8
+    watertight: true
+    ft1_verdict: fits full size on T3 (112 x 51 mm, 11 mm tall), D40 (39.8 mm, 15 mm tall), D25 (24.8 mm, 15 mm
+      tall)
+    ft1_best_bed: D40 (39.8 mm, 15 mm tall)
+    fits_full_size_on:
+    - T3 (112 x 51 mm, 11 mm tall)
+    - D40 (39.8 mm, 15 mm tall)
+    - D25 (24.8 mm, 15 mm tall)
+    fine_features:
+    - 'smallest wall 0.179 mm full size: BELOW FT-1''s resolution (< 0.2 mm, est.)'
+    - 'smallest channel/hole 0.429 mm full size: near FT-1''s resolution (< 0.8 mm, est.)'
+    cut:
+      kind: lattice coupon
+      shape: cylinder
+      dia: 8.0
+      height: 4.0
+      base: 0.8

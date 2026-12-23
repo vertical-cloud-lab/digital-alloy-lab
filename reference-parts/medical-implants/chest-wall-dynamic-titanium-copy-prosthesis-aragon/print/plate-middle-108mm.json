@@ -1,0 +1,30 @@
+{
+ "slug": "chest-wall-dynamic-titanium-copy-prosthesis-aragon",
+ "piece": "plate-middle-108mm",
+ "scale": 1.0,
+ "tests": "the middle 108 mm of the sternal hemiplate at full size, with the roots of the rib arms cut flat",
+ "extent_mm": [
+  46.5,
+  108.0,
+  9.0
+ ],
+ "volume_mm3": 9947.1,
+ "watertight": true,
+ "ft1_verdict": "fits full size on T3 (112 x 51 mm, 11 mm tall)",
+ "ft1_best_bed": "T3 (112 x 51 mm, 11 mm tall)",
+ "fits_full_size_on": [
+  "T3 (112 x 51 mm, 11 mm tall)"
+ ],
+ "fine_features": [
+  "none flagged"
+ ],
+ "cut": {
+  "kind": "box",
+  "x0": -0.5,
+  "x1": 46.5,
+  "y0": -54.0,
+  "y1": 54.0,
+  "z0": -5.9,
+  "z1": 5.05
+ }
+}

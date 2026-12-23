@@ -1,0 +1,149 @@
+slug: kls-martin-ips-distraction
+part: KLS Martin IPS Distraction, representative pair of patient-specific mandibular distraction footplates (Ti-6Al-4V,
+  printed route; K220050)
+catalog_id: kls-martin-ips-distraction
+generated_utc: '2026-12-18T00:14:03Z'
+fidelity:
+  grade: D
+  reason: S1 states only the thickness range, materials and screw sizes; the footplates are patient specific and
+    their outline, size and holes are typical values
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: additive manufacturing (one of S1's two routes; process not named)
+material: Ti-6Al-4V
+sources:
+  S1:
+    title: 510(k) summary K220050, KLS Martin IPS Distraction
+    org: US FDA (510(k) summary)
+    date: '2022-08-11'
+    url: https://www.accessdata.fda.gov/cdrh_docs/pdf22/K220050.pdf
+    license: US-gov public record
+    used_for: patient-specific footplates attached to cleared distractor bodies; 0.6-10 mm thick; additive or subtractive,
+      CP Ti (F67) or Ti-6Al-4V (F136); screws 1.0-2.3 mm; weld strength of the Ti alloy footplate to body tested
+dimensions:
+  plate_t:
+    value: 1.5
+    unit: mm
+    source: 'est.: footplate thickness, inside S1''s stated 0.6-10 mm range'
+    uncertainty: +-0.8
+  plate_len:
+    value: 25.0
+    unit: mm
+    source: 'est.: footplate length along the distraction vector'
+    uncertainty: +-10
+  plate_w:
+    value: 11.0
+    unit: mm
+    source: 'est.: footplate width'
+    uncertainty: +-4
+  corner_r:
+    value: 3.0
+    unit: mm
+    source: 'est.: corner radius'
+    uncertainty: +-1.5
+  contour_R:
+    value: 60.0
+    unit: mm
+    source: 'est.: radius of the bone surface the footplate is contoured to (patient specific)'
+    uncertainty: +-25
+  screw_d:
+    value: 2.0
+    unit: mm
+    source: S1 (stated range 1.0-2.3 mm); 2.0 mm chosen
+    uncertainty: chosen in 1.0-2.3
+  hole_d:
+    value: 2.1
+    unit: mm
+    source: 'est.: clearance for the 2.0 mm screws'
+    uncertainty: +-0.2
+  holes:
+    value: 4
+    unit: count
+    source: 'est.: four screws per footplate'
+    uncertainty: +-2
+  gap:
+    value: 7.0
+    unit: mm
+    source: 'est.: space between the footplates'' inner ends across the osteotomy at the start of distraction'
+    uncertainty: +-4
+  tab_len:
+    value: 8.0
+    unit: mm
+    source: 'est.: tab where the distractor body is welded (S1)'
+    uncertainty: +-3
+  tab_w:
+    value: 5.0
+    unit: mm
+    source: est.
+    uncertainty: +-1.5
+  tab_h:
+    value: 3.0
+    unit: mm
+    source: est.
+    uncertainty: +-1
+plausible_features:
+- two separate 25 x 11 mm footplates, 1.5 mm thick, 7 mm apart across the osteotomy
+- contoured on a 60 mm sphere
+- four 2.1 mm holes each, zigzagged
+- a weld tab on each inner end for the distractor body
+pins_down:
+- patient-specific footplates attached to cleared KLS Martin distractor bodies (S1)
+- 0.6-10 mm thickness range (S1)
+- CP Ti or Ti-6Al-4V, additive or subtractive (S1)
+- screws 1.0-2.3 mm (S1)
+still_guessed:
+- every outline dimension and the contour (patient specific)
+- hole count and pattern
+- the weld interface's shape
+- which cases are printed rather than machined
+model:
+  bbox_mm:
+  - 57.0
+  - 11.085
+  - 5.922
+  volume_mm3: 1050.7
+  valid_solid: true
+  mass_g_in_original_material: 4.7
+  mass_g_in_AlSi10Mg: 2.8
+  stl_triangles: 4416
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 1.8575
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 57.0
+      - 11.09
+      height_mm: 5.92
+      fits_full_size: true
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.6278
+      up_axis: y
+      footprint_dia_mm: 57.02
+      height_mm: 11.09
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.3648
+      up_axis: y
+      footprint_dia_mm: 57.02
+      height_mm: 11.09
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on:
+  - T3 (112 x 51 mm, 11 mm tall)
+  best_bed: T3 (112 x 51 mm, 11 mm tall)
+  best_scale: 1.0
+  fine_features:
+  - none flagged
+  verdict: fits full size on T3 (112 x 51 mm, 11 mm tall)
+files:
+  step: kls-martin-ips-distraction.step
+  stl: kls-martin-ips-distraction.stl
+  render: render.png
+section_suggestion: both footplates fit FT-1 at full size
+field:
+  field: medical-implants
+  regulator: FDA 510(k) K220050 (2022-08-11)
+  site: cmf
+  status: production; FDA cleared 2022-08 [S1]

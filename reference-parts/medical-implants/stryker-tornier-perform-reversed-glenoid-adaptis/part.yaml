@@ -1,0 +1,178 @@
+slug: stryker-tornier-perform-reversed-glenoid-adaptis
+part: Stryker Tornier Perform Reversed Glenoid, 25 mm standard baseplate with the 15 mm press-fit post (DMLS titanium
+  alloy with Adaptis porous metal, K161742)
+catalog_id: stryker-tornier-perform-reversed-glenoid-adaptis
+generated_utc: '2026-12-17T23:55:21Z'
+fidelity:
+  grade: B
+  reason: the baseplate diameter (25 mm) and post length (15 mm), which set the envelope, are stated in the maker's
+    sizing table (S2); thickness, hole pattern, taper and post diameter are estimates
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: DMLS (laser powder bed fusion; S1)
+material: Ti-6Al-4V
+sources:
+  S1:
+    title: 510(k) summary K161742, Aequalis PerFORM Reversed and Aequalis PerFORM+ Reversed Glenoid
+    org: US FDA (510(k) summary)
+    date: '2016-11-15'
+    url: https://www.accessdata.fda.gov/cdrh_docs/pdf16/K161742.pdf
+    license: US-gov public record
+    used_for: the baseplates and the press-fit posts are both additively manufactured (DMLS validations); the post
+      replaces the central screw on the standard baseplate; peripheral screws
+  S2:
+    title: Tornier Perform Reversed Glenoid brochure (AP-015294C)
+    org: Stryker (Tornier, Inc.)
+    date: '2023-08-25'
+    url: https://www.stryker.com/content/dam/stryker/trauma-and-extremeties/products/tornier-perform-reversed-glenoid-reversed-augmented-glenoid/resources/Tornier%20Perform%20Reversed%20Glenoid%20Brochure.pdf
+    license: copyrighted, cited only
+    used_for: 'sizing table: 25 and 29 mm baseplates, 7 and 15 mm press-fit posts, 6.5 and 9.5 mm central screws;
+      bottom loading baseplate; Adaptis 3D-printed titanium alloy porous face'
+  S3:
+    title: 510(k) summary K183696, Aequalis PerFORM Reversed Glenoid, Aequalis PerFORM+ Reversed Glenoid
+    org: US FDA (510(k) summary)
+    date: '2019-01-30'
+    url: https://www.accessdata.fda.gov/cdrh_docs/pdf18/K183696.pdf
+    license: US-gov public record
+    used_for: the 15 mm (long) press-fit post with the augmented baseplates
+  S4:
+    title: 510(k) summary K260102, Tornier Perform Reversed Glenoid and Tornier Perform Reversed Augmented Glenoid
+      Shoulder System
+    org: US FDA (510(k) summary)
+    date: '2026-06-12'
+    url: https://www.accessdata.fda.gov/cdrh_docs/pdf26/K260102.pdf
+    license: US-gov public record
+    used_for: later clearance; nothing taken
+dimensions:
+  plate_d:
+    value: 25.0
+    unit: mm
+    source: 'S2 sizing table (stated: 25 mm baseplate; 29 mm is the other size)'
+    uncertainty: exact
+  plate_t:
+    value: 5.0
+    unit: mm
+    source: 'est.: baseplate thickness including the porous face'
+    uncertainty: +-1.5
+  post_len:
+    value: 15.0
+    unit: mm
+    source: 'S2 sizing table and S3 (stated: 15 mm press-fit post, the long one; 7 mm is the short one)'
+    uncertainty: exact
+  post_d:
+    value: 8.0
+    unit: mm
+    source: 'est.: press-fit post diameter'
+    uncertainty: +-1.5
+  nose_len:
+    value: 3.5
+    unit: mm
+    source: 'est.: blunt conical nose of the post'
+    uncertainty: +-1
+  bore_d:
+    value: 7.0
+    unit: mm
+    source: 'est.: central bore, big enough for S2''s 6.5 mm central screw'
+    uncertainty: +-0.5
+  spigot_len:
+    value: 3.0
+    unit: mm
+    source: 'est.: length of the post''s spigot inside the baseplate''s bore'
+    uncertainty: +-1
+  fit_gap:
+    value: 0.1
+    unit: mm
+    source: 'est.: radial clearance drawn between spigot and bore so the two parts stay separate'
+    uncertainty: +-0.05
+  taper_d:
+    value: 9.6
+    unit: mm
+    source: 'est.: mouth of the taper recess that takes the glenosphere'
+    uncertainty: +-1
+  taper_depth:
+    value: 2.5
+    unit: mm
+    source: est.
+    uncertainty: +-1
+  screw_n:
+    value: 4
+    unit: count
+    source: 'est.: four peripheral screw holes (S1, S2 name peripheral screws but not their count)'
+    uncertainty: +-1
+  hole_d:
+    value: 4.2
+    unit: mm
+    source: 'est.: peripheral screw clearance hole'
+    uncertainty: +-0.5
+  hole_pcd:
+    value: 17.0
+    unit: mm
+    source: 'est.: pitch circle (1.9 mm of metal to the rim, 1.6 mm to the taper recess)'
+    uncertainty: +-1.5
+plausible_features:
+- 5 mm plate thickness
+- four 4.2 mm peripheral holes on a 17 mm circle
+- a 7 mm central bore with a taper recess for the glenosphere
+- an 8 mm post with a blunt conical nose and a spigot into the bore
+- the Adaptis porous face is drawn solid
+- the alloy is taken as Ti-6Al-4V (S2 says titanium alloy)
+pins_down:
+- 25 mm baseplate and 15 mm press-fit post (S2, S3)
+- both are printed, as separate parts (S1)
+- a central screw (6.5 or 9.5 mm) can replace the post (S2)
+still_guessed:
+- plate thickness and hole count, size and angles
+- the glenosphere taper
+- how the post locks into the baseplate
+- the Adaptis porous structure (not published)
+model:
+  bbox_mm:
+  - 24.984
+  - 24.992
+  - 20.0
+  volume_mm3: 2676.3
+  valid_solid: true
+  mass_g_in_original_material: 11.9
+  mass_g_in_AlSi10Mg: 7.1
+  stl_triangles: 4742
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.55
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 24.98
+      - 24.99
+      height_mm: 20.0
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.75
+      up_axis: z
+      footprint_dia_mm: 25.0
+      height_mm: 20.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.75
+      up_axis: z
+      footprint_dia_mm: 25.0
+      height_mm: 20.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.75
+  fine_features:
+  - none flagged
+  verdict: does not fit full size; best is 0.75x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: stryker-tornier-perform-reversed-glenoid-adaptis.step
+  stl: stryker-tornier-perform-reversed-glenoid-adaptis.stl
+  render: render.png
+section_suggestion: the baseplate alone (25 mm across, 5 mm thick) and the post alone (8 mm across, 18 mm long)
+  each fit FT-1 at full size
+field:
+  field: medical-implants
+  regulator: FDA 510(k) K161742 (2016-11-15); K183696 (2019-01-30); K260102 (2026-06-12)
+  site: shoulder
+  status: production; FDA cleared 2016-11 [S1]

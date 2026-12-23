@@ -1,0 +1,133 @@
+slug: intelivation-advantage-c-ti3d
+part: Advantage-C Ti3D 10 x 14 x 8 mm, 0 deg; modeled 14 x 10 mm, 8 mm tall, 0 deg (3D-printed Ti-6Al-4V ELI)
+catalog_id: intelivation-advantage-c-ti3d
+generated_utc: '2026-12-18T00:07:11Z'
+fidelity:
+  grade: B
+  reason: the modeled size's envelope is stated in a public record (GUDID or the 510(k) summary); windows, teeth
+    and holes are plausible
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: Additive manufacturing (powder bed fusion type not stated)
+material: Ti-6Al-4V ELI
+sources:
+  S1:
+    title: "510(k) summary K252711: Advantage-C\x99 Ti3D Cervical Interbody Fusion Device"
+    org: US FDA (applicant Intelivation Technologies)
+    date: '2026-01-08'
+    url: https://www.accessdata.fda.gov/cdrh_docs/pdf25/K252711.pdf
+    license: US-gov public record
+    used_for: device description, material and manufacturing method, performance tests, predicates
+  S2:
+    title: openFDA 510(k) database records
+    org: US FDA (openFDA)
+    date: '2026-12-17'
+    url: https://api.fda.gov/device/510k.json?search=applicant:%22Intelivation%20Technologies%22
+    license: US-gov public record
+    used_for: K-numbers, decision dates, product codes
+  S3:
+    title: GUDID records (openFDA UDI API)
+    org: US FDA / NLM AccessGUDID
+    date: '2026-12-17'
+    url: https://api.fda.gov/device/udi.json?search=brand_name:%22Advantage-C%22
+    license: US-gov public record
+    used_for: catalog sizes in device descriptions
+dimensions:
+  L:
+    value: 14
+    unit: mm
+    source: S3 (stated)
+    uncertainty: exact
+  W:
+    value: 10
+    unit: mm
+    source: S3 GUDID '10x14x8mm, 0deg' (stated; axis order not labeled)
+    uncertainty: exact
+  lordosis:
+    value: 0
+    unit: deg
+    source: S3 (stated; 7 and 12 deg also listed)
+    uncertainty: exact
+  H:
+    value: 8
+    unit: mm
+    source: S3 (stated)
+    uncertainty: exact
+  tooth_pitch:
+    value: 1.2
+    unit: mm
+    source: 'est.: endplate teeth'
+    uncertainty: +-0.4
+  tooth_depth:
+    value: 0.4
+    unit: mm
+    source: est.
+    uncertainty: +-0.2
+plausible_features:
+- outline
+- graft window
+- endplate teeth
+- inserter hole (where the wall is tall enough)
+- the porous lattice is drawn solid in the envelope
+pins_down:
+- L 14 (S3 (stated))
+- W 10 (S3 GUDID '10x14x8mm, 0deg' (stated; axis order not labeled))
+- lordosis 0 (S3 (stated; 7 and 12 deg also listed))
+- H 8 (S3 (stated))
+still_guessed:
+- window sizes and positions
+- tooth form
+- inserter thread
+- porous lattice
+model:
+  bbox_mm:
+  - 14.0
+  - 10.0
+  - 8.0
+  volume_mm3: 819.7
+  valid_solid: true
+  mass_g_in_original_material: 3.6
+  mass_g_in_AlSi10Mg: 2.2
+  stl_triangles: 1044
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 1.375
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 14.0
+      - 10.0
+      height_mm: 8.0
+      fits_full_size: true
+    D40 (39.8 mm, 15 mm tall):
+      scale: 1.875
+      up_axis: z
+      footprint_dia_mm: 15.66
+      height_mm: 8.0
+      fits_full_size: true
+    D25 (24.8 mm, 15 mm tall):
+      scale: 1.3281
+      up_axis: z
+      footprint_dia_mm: 15.66
+      height_mm: 8.0
+      fits_full_size: true
+  margin_mm: 2.0
+  fits_full_size_on:
+  - T3 (112 x 51 mm, 11 mm tall)
+  - D40 (39.8 mm, 15 mm tall)
+  - D25 (24.8 mm, 15 mm tall)
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 1.0
+  fine_features:
+  - none flagged
+  verdict: fits full size on T3 (112 x 51 mm, 11 mm tall), D40 (39.8 mm, 15 mm tall), D25 (24.8 mm, 15 mm tall)
+files:
+  step: intelivation-advantage-c-ti3d.step
+  stl: intelivation-advantage-c-ti3d.stl
+  render: render.png
+field:
+  field: medical-implants
+  regulator: FDA 510(k) K252711 (2026-01)
+  site: spine
+  status: production; FDA cleared 2026-01 [S1]

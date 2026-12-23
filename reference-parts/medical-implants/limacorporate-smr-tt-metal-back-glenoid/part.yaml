@@ -1,0 +1,222 @@
+slug: limacorporate-smr-tt-metal-back-glenoid
+part: LimaCorporate SMR TT metal back glenoid, Small-R baseplate, 27 mm (est.) with a medium peg (Trabecular Titanium,
+  K161120)
+catalog_id: limacorporate-smr-tt-metal-back-glenoid
+generated_utc: '2026-12-17T23:46:03Z'
+fidelity:
+  grade: D
+  reason: no dimensions are published for this baseplate; the 27 mm diameter is transferred from the sibling Augmented
+    360 S-R baseplate's GUDID record (S5), so the envelope is still an estimate
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: EBM (Trabecular Titanium; S3)
+material: Ti-6Al-4V
+sources:
+  S1:
+    title: 510(k) summary K191746, SMR TT Augmented Glenoid System
+    org: US FDA (510(k) summary)
+    date: '2019-11-22'
+    url: https://www.accessdata.fda.gov/cdrh_docs/pdf19/K191746.pdf
+    license: US-gov public record
+    used_for: 'TT augmented glenoid: Trabecular Titanium metal back'
+  S2:
+    title: 510(k) summary K161120, SMR TT Metal Back Glenoid, Bone Graft instruments
+    org: US FDA (510(k) summary)
+    date: '2017-02-21'
+    url: https://www.accessdata.fda.gov/cdrh_docs/pdf16/K161120.pdf
+    license: US-gov public record
+    used_for: metal back glenoid with central peg and screws
+  S3:
+    title: 510(k) summary K112898 (definition of Trabecular Titanium as EBM)
+    org: US FDA (510(k) summary)
+    date: '2012-12-21'
+    url: https://www.accessdata.fda.gov/cdrh_docs/pdf11/K112898.pdf
+    license: US-gov public record
+    used_for: Trabecular Titanium is EBM; Delta TT cup micro-CT values (porosity 72.3 %, pore 841 um, strut 472
+      um)
+  S4:
+    title: 'GUDID record 1375.15.605: SMR TT Metal Back Baseplate (Ti6Al4V) - Small R; and 1375.14.652: SMR TT Metal
+      Back Peg (Ti6Al4V) - S-R Medium'
+    org: US FDA (GUDID, via openFDA)
+    date: 2026-12
+    url: https://api.fda.gov/device/udi.json?search=device_description:%22TT+METAL+BACK%22&limit=20
+    license: US-gov public record
+    used_for: the modular baseplate-plus-peg build and the sizes (Small-R, Small, Standard; pegs Short to X-Long);
+      the Small-R baseplate with a medium peg is modeled; no dimensions are listed
+  S5:
+    title: 'GUDID record 1375.15.524: SMR TT Augmented 360 Baseplate S-R +4mm, Dia. 27 mm'
+    org: US FDA (GUDID, via openFDA)
+    date: 2026-12
+    url: https://api.fda.gov/device/udi.json?search=identifiers.id:%2208033390162104%22
+    license: US-gov public record
+    used_for: 27 mm diameter stated for the S-R baseplate of the sibling Augmented 360, transferred to the TT Metal
+      Back Small-R as an estimate
+dimensions:
+  plate_d:
+    value: 27.0
+    unit: mm
+    source: 'est.: S5 GUDID 1375.15.524 states Dia. 27 mm for the S-R baseplate of the sibling SMR TT Augmented
+      360; the TT Metal Back Small-R (S4) is taken to share it. It fits inside the glenoid face (about 25-30 mm
+      front to back)'
+    uncertainty: +-2
+  plate_t:
+    value: 4.0
+    unit: mm
+    source: 'est.: baseplate thickness'
+    uncertainty: +-1.5
+  peg_d:
+    value: 10.0
+    unit: mm
+    source: 'est.: central Trabecular Titanium peg diameter (S4 peg for the S-R plate)'
+    uncertainty: +-2
+  peg_len:
+    value: 15.0
+    unit: mm
+    source: 'est.: medium peg length below the plate (S4 lists Short to X-Long)'
+    uncertainty: +-5
+  screw_n:
+    value: 2
+    unit: count
+    source: 'est.: two screws, superior and inferior; the count is not published for this baseplate'
+    uncertainty: +-2
+  screw_hole_d:
+    value: 4.8
+    unit: mm
+    source: 'est.: clearance for 4.5 mm screws'
+    uncertainty: +-0.5
+  screw_pcd:
+    value: 18.0
+    unit: mm
+    source: 'est.: screw hole pitch circle; keeps about 2 mm of metal to the rim and 1.6 mm to the peg'
+    uncertainty: +-3
+  taper_d:
+    value: 10.0
+    unit: mm
+    source: 'est.: central socket for the insert or glenosphere connector (superior face)'
+    uncertainty: +-3
+plausible_features:
+- 27 mm plate, 4 mm thick, inside a glenoid face about 25-30 mm front to back
+- 10 mm x 15 mm peg with bullet nose
+- two 4.8 mm screw holes, superior and inferior
+- taper socket
+pins_down:
+- metal-back glenoid with a Trabecular Titanium central peg and screws (S1, S2)
+- modular baseplate plus peg, sizes Small-R, Small, Standard (S4)
+- 27 mm S-R diameter on the sibling baseplate (S5)
+still_guessed:
+- the diameter (transferred from S5)
+- plate thickness, peg and screw sizes
+- porous layer thickness
+model:
+  bbox_mm:
+  - 26.983
+  - 26.992
+  - 19.0
+  volume_mm3: 2977.1
+  valid_solid: true
+  mass_g_in_original_material: 13.2
+  mass_g_in_AlSi10Mg: 7.9
+  stl_triangles: 3598
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.5789
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 26.98
+      - 26.99
+      height_mm: 19.0
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.7895
+      up_axis: z
+      footprint_dia_mm: 27.0
+      height_mm: 19.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.7704
+      up_axis: z
+      footprint_dia_mm: 27.0
+      height_mm: 19.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.7895
+  fine_features:
+  - 'smallest wall 0.371 mm at 0.789 scale: near FT-1''s resolution (< 0.4 mm, est.)'
+  - 'smallest channel/hole 0.663 mm at 0.789 scale: near FT-1''s resolution (< 0.8 mm, est.)'
+  verdict: does not fit full size; best is 0.789x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: limacorporate-smr-tt-metal-back-glenoid.step
+  stl: limacorporate-smr-tt-metal-back-glenoid.stl
+  render: render.png
+section_suggestion: the whole plate with the root of the peg, 11 mm tall, fits T3 and D40 at full size
+field:
+  field: medical-implants
+  regulator: FDA 510(k) K133349 (2014-06-03); K191746 (2019-11-22)
+  site: shoulder
+  status: production; FDA cleared 2014-06 [S2]
+lattice:
+  cell_type: hexagonal
+  why_this_cell: 'est.: Trabecular Titanium is hexagon-like in the Delta TT micro-CT; assumed the same here'
+  sourced:
+    pore_um:
+      value: 841
+      source: S3 via Delta TT cup micro-CT (est. transfer)
+    strut_um:
+      value: 472
+      source: same
+    porosity_pct:
+      value: 72.3
+      source: same
+    porous_layer_mm:
+      value: 1.35
+      source: 'est.: Delta TT lattice layer'
+  model:
+    cell_type: hexagonal
+    cell_mm:
+    - 1.2993
+    - 2.2505
+    - 1.2993
+    strut_dia_mm: 0.4375
+    how: cell size from the sourced pore size, strut diameter from the sourced porosity
+    computed:
+      porosity_pct: 70.9
+      pore_mean_local_thickness_um: 841.0
+      pore_max_sphere_um: 1066.0
+      pore_mean_intercept_um: 867.0
+    matched_pore_metric: pore_mean_local_thickness
+    cell_solid_volume_fraction_pct: 29.1
+  files:
+    cell_step: null
+    cell_stl: lattice/cell.stl
+    coupon_stl: print/lattice-coupon.stl
+    render: lattice.png
+  coupon:
+    slug: limacorporate-smr-tt-metal-back-glenoid
+    piece: lattice-coupon
+    scale: 1.0
+    tests: the hexagonal lattice at full scale (1.3 mm cell, 0.438 mm struts) on a 2.6 mm solid base
+    extent_mm:
+    - 10.0
+    - 10.0
+    - 4.0
+    volume_mm3: 238.5
+    watertight: true
+    ft1_verdict: fits full size on T3 (112 x 51 mm, 11 mm tall), D40 (39.8 mm, 15 mm tall), D25 (24.8 mm, 15 mm
+      tall)
+    ft1_best_bed: D40 (39.8 mm, 15 mm tall)
+    fits_full_size_on:
+    - T3 (112 x 51 mm, 11 mm tall)
+    - D40 (39.8 mm, 15 mm tall)
+    - D25 (24.8 mm, 15 mm tall)
+    fine_features:
+    - none flagged
+    cut:
+      kind: lattice coupon
+      shape: cylinder
+      dia: 10.0
+      height: 4.0
+      base: 2.6

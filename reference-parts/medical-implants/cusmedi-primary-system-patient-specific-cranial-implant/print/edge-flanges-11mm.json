@@ -1,0 +1,30 @@
+{
+ "slug": "cusmedi-primary-system-patient-specific-cranial-implant",
+ "piece": "edge-flanges-11mm",
+ "scale": 1.0,
+ "tests": "one long edge of the curved cranial mesh at full size: two fixing flanges and the perforated 1.6 mm sheet",
+ "extent_mm": [
+  89.0,
+  35.6,
+  10.8
+ ],
+ "volume_mm3": 1645.1,
+ "watertight": true,
+ "ft1_verdict": "fits full size on T3 (112 x 51 mm, 11 mm tall)",
+ "ft1_best_bed": "T3 (112 x 51 mm, 11 mm tall)",
+ "fits_full_size_on": [
+  "T3 (112 x 51 mm, 11 mm tall)"
+ ],
+ "fine_features": [
+  "none flagged"
+ ],
+ "cut": {
+  "kind": "box",
+  "x0": -46.0,
+  "x1": 46.0,
+  "y0": 5.0,
+  "y1": 41.0,
+  "z0": -17.32,
+  "z1": -6.42
+ }
+}

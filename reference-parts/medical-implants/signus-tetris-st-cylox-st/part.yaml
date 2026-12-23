@@ -1,0 +1,149 @@
+slug: signus-tetris-st-cylox-st
+part: 'TETRIS ST 6° TST06111024: posterior lumbar cage, 24 x 10 mm, 11 mm tall, 6 deg (3D-printed Ti-6Al-4V)'
+catalog_id: signus-tetris-st-cylox-st
+generated_utc: '2026-12-18T00:58:26Z'
+fidelity:
+  grade: B
+  reason: 'the modeled size''s length, width, height and lordosis are stated in its GUDID record (S5, TETRIS ST
+    6° TST06111024: 11x10x24mm); the fenestration, teeth, holes and the open-pore grid are plausible or drawn solid'
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: Additive manufacturing (powder bed fusion type not stated)
+material: Ti-6Al-4V ELI
+sources:
+  S1:
+    title: "510(k) summary K241438: Signus Tetris\x99 St; Signus Tetris\x99 R St"
+    org: US FDA (applicant Signus Medizintechnik GmbH)
+    date: '2024-09-11'
+    url: https://www.accessdata.fda.gov/cdrh_docs/pdf24/K241438.pdf
+    license: US-gov public record
+    used_for: device description, material and manufacturing method, performance tests, predicates
+  S2:
+    title: '510(k) summary K243188: CYLOX® ST'
+    org: US FDA (applicant Signus Medizintechnik GmbH)
+    date: '2025-02-11'
+    url: https://www.accessdata.fda.gov/cdrh_docs/pdf24/K243188.pdf
+    license: US-gov public record
+    used_for: device description, material and manufacturing method, performance tests, predicates
+  S3:
+    title: openFDA 510(k) database records
+    org: US FDA (openFDA)
+    date: '2026-12-17'
+    url: https://api.fda.gov/device/510k.json?search=applicant:%22Signus%20Medizintechnik%20GmbH%22
+    license: US-gov public record
+    used_for: K-numbers, decision dates, product codes
+  S4:
+    title: GUDID records (openFDA UDI API)
+    org: US FDA / NLM AccessGUDID
+    date: '2026-12-17'
+    url: https://api.fda.gov/device/udi.json?search=brand_name:%22Tetris%22
+    license: US-gov public record
+    used_for: catalog sizes in device descriptions
+  S5:
+    title: 'GUDID record TST06111024: TETRIS ST 6°, Lumbar cage, angled, 11x10x24mm (sterile; additively manufactured
+      Ti-6Al-4V, PLIF, inserted in pairs)'
+    org: US FDA (GUDID, via openFDA)
+    date: 2026-12
+    url: https://api.fda.gov/device/udi.json?search=catalog_number:%22TST06111024%22
+    license: US-gov public record
+    used_for: height (11 mm), width (10 mm), length (24 mm) and lordosis (6 deg) of the modeled size, from the record's
+      brand name (6°), catalog number and size text (11x10x24mm, read as height x width x length to match the catalog
+      number TST-06-11-10-24); the description also states the open-pore grid structure and the large graft fenestration
+dimensions:
+  L:
+    value: 24
+    unit: mm
+    source: 'S5 GUDID TST06111024 (stated: 11x10x24mm; 24 mm, the length)'
+    uncertainty: exact
+  W:
+    value: 10
+    unit: mm
+    source: 'S5 GUDID TST06111024 (stated: 11x10x24mm; 10 mm, the width)'
+    uncertainty: exact
+  lordosis:
+    value: 6
+    unit: deg
+    source: 'S5 GUDID TST06111024 (stated: TETRIS ST 6°)'
+    uncertainty: exact
+  H:
+    value: 11
+    unit: mm
+    source: 'S5 GUDID TST06111024 (stated: 11x10x24mm; 11 mm, drawn as the tallest height)'
+    uncertainty: exact
+  tooth_pitch:
+    value: 1.5
+    unit: mm
+    source: 'est.: endplate teeth'
+    uncertainty: +-0.4
+  tooth_depth:
+    value: 0.5
+    unit: mm
+    source: est.
+    uncertainty: +-0.2
+plausible_features:
+- outline
+- graft window
+- endplate teeth
+- inserter hole (where the wall is tall enough)
+- the porous lattice is drawn solid in the envelope
+pins_down:
+- 'L 24, W 10 and H 11 (S5 GUDID TST06111024: 11x10x24mm)'
+- 'lordosis 6 deg (S5: TETRIS ST 6°)'
+- PLIF cage inserted in pairs, with a large graft fenestration and an open-pore grid structure (S5 description)
+still_guessed:
+- window sizes and positions
+- tooth form
+- inserter thread
+- the open-pore grid (drawn solid)
+- the order of the size text (read as height x width x length) and whether 11 mm is the tallest height
+model:
+  bbox_mm:
+  - 24.0
+  - 10.0
+  - 11.0
+  volume_mm3: 1504.8
+  valid_solid: true
+  mass_g_in_original_material: 6.7
+  mass_g_in_AlSi10Mg: 4.0
+  stl_triangles: 1000
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 1.1
+      up_axis: y
+      turn_deg: 0.0
+      footprint_mm:
+      - 24.0
+      - 11.0
+      height_mm: 10.0
+      fits_full_size: true
+    D40 (39.8 mm, 15 mm tall):
+      scale: 1.3803
+      up_axis: y
+      footprint_dia_mm: 25.94
+      height_mm: 10.0
+      fits_full_size: true
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.8268
+      up_axis: z
+      footprint_dia_mm: 25.16
+      height_mm: 11.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on:
+  - T3 (112 x 51 mm, 11 mm tall)
+  - D40 (39.8 mm, 15 mm tall)
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 1.0
+  fine_features:
+  - none flagged
+  verdict: fits full size on T3 (112 x 51 mm, 11 mm tall), D40 (39.8 mm, 15 mm tall)
+files:
+  step: signus-tetris-st-cylox-st.step
+  stl: signus-tetris-st-cylox-st.stl
+  render: render.png
+field:
+  field: medical-implants
+  regulator: FDA 510(k) K241438 (2024-09); K243188 (2025-02)
+  site: spine
+  status: production; FDA cleared 2024-09 [S1], latest listed clearance 2025-02 [S2]

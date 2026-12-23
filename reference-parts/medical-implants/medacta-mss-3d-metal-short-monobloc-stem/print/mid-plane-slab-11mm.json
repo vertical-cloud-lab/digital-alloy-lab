@@ -1,0 +1,30 @@
+{
+ "slug": "medacta-mss-3d-metal-short-monobloc-stem",
+ "piece": "mid-plane-slab-11mm",
+ "scale": 1.0,
+ "tests": "a 10.8 mm full-size slice through the stem axis, lying flat: the whole stem length, taper and flare, and the metaphysis with its liner recess",
+ "extent_mm": [
+  90.3,
+  37.5,
+  10.8
+ ],
+ "volume_mm3": 10277.5,
+ "watertight": true,
+ "ft1_verdict": "fits full size on T3 (112 x 51 mm, 11 mm tall)",
+ "ft1_best_bed": "T3 (112 x 51 mm, 11 mm tall)",
+ "fits_full_size_on": [
+  "T3 (112 x 51 mm, 11 mm tall)"
+ ],
+ "fine_features": [
+  "none flagged"
+ ],
+ "cut": {
+  "kind": "box",
+  "x0": -0.5,
+  "x1": 90.81,
+  "y0": -19.24,
+  "y1": 19.26,
+  "z0": -5.4,
+  "z1": 5.4
+ }
+}

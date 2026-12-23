@@ -1,0 +1,30 @@
+{
+ "slug": "restor3d-kinos-axiom-total-ankle-tibial-implant",
+ "piece": "tray-and-stem-root-11mm",
+ "scale": 1.0,
+ "tests": "the tibial tray with the root of its stem at full size",
+ "extent_mm": [
+  28.0,
+  38.0,
+  10.8
+ ],
+ "volume_mm3": 4630.6,
+ "watertight": true,
+ "ft1_verdict": "fits full size on T3 (112 x 51 mm, 11 mm tall)",
+ "ft1_best_bed": "T3 (112 x 51 mm, 11 mm tall)",
+ "fits_full_size_on": [
+  "T3 (112 x 51 mm, 11 mm tall)"
+ ],
+ "fine_features": [
+  "none flagged"
+ ],
+ "cut": {
+  "kind": "box",
+  "x0": -14.5,
+  "x1": 14.5,
+  "y0": -19.5,
+  "y1": 19.5,
+  "z0": -0.1,
+  "z1": 10.8
+ }
+}

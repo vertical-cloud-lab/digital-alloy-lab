@@ -1,0 +1,206 @@
+slug: army-medical-university-3d-printed-porous-tantalum-acetabular-buttress-and-cones
+part: Army Medical University patient-matched porous tantalum acetabular buttress for a 56 mm cup (EBM Ta; estimated
+  envelope)
+catalog_id: army-medical-university-3d-printed-porous-tantalum-acetabular-buttress-and-cones
+generated_utc: '2026-12-18T00:14:24Z'
+fidelity:
+  grade: D
+  reason: the buttress is patient-matched and S1 gives no dimensions; only the paired cup size, the screw count
+    and the lattice ranges are stated, so the envelope is a plausible one
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: EBM (electron beam powder bed fusion, Sailong Y150)
+material: Ta
+sources:
+  S1:
+    title: 3D-printed porous tantalum for acetabular reconstruction in complex primary arthroplasty and revision
+      of hip (Wang Z, Wang Z, Gu L, et al.)
+    org: Frontiers in Bioengineering and Biotechnology 13:1557882
+    date: '2025-05-27'
+    url: https://doi.org/10.3389/fbioe.2025.1557882
+    license: CC BY 4.0
+    used_for: EBM of Ta1 powder on a Sailong Y150; buttresses paired with 48, 56 and 60 mm cups; four or five screws
+      into the ilium; cement between buttress and cup; pores 250-550 um and struts 250-450 um
+  S2:
+    title: Application of three-dimensional-printed porous tantalum cones in total knee arthroplasty revision to
+      reconstruct bone defects (Ao Y, Guo L, Chen H, et al.)
+    org: Frontiers in Bioengineering and Biotechnology 10:925339
+    date: '2022-09-05'
+    url: https://doi.org/10.3389/fbioe.2022.925339
+    license: CC BY 4.0
+    used_for: the same center's printed tantalum knee cones (75-80 % design porosity); not modeled
+dimensions:
+  cup_od:
+    value: 56.0
+    unit: mm
+    source: 'S1 (stated: one of the three cases used a 56 mm cup)'
+    uncertainty: exact
+  cement_gap:
+    value: 1.0
+    unit: mm
+    source: 'est.: cement mantle between the buttress and the cup (S1 states cement, not its thickness)'
+    uncertainty: +-0.5
+  thickness:
+    value: 15.0
+    unit: mm
+    source: 'est.: radial thickness of the buttress (patient-matched)'
+    uncertainty: +-8
+  span:
+    value: 70.0
+    unit: mm
+    source: 'est.: span along the cup rim'
+    uncertainty: +-20
+  depth_below_rim:
+    value: 26.0
+    unit: mm
+    source: 'est.: how far the buttress reaches from the rim plane toward the dome'
+    uncertainty: +-8
+  above_rim:
+    value: 4.0
+    unit: mm
+    source: 'est.: how far it stands above the rim plane'
+    uncertainty: +-4
+  y_cut:
+    value: 8.0
+    unit: mm
+    source: 'est.: the buttress keeps the part of the shell more than 8 mm above the cup center (the superior side)'
+    uncertainty: +-5
+  n_screws:
+    value: 5
+    unit: count
+    source: 'S1 (stated: four or five screws)'
+    uncertainty: +-1
+  hole_d:
+    value: 6.5
+    unit: mm
+    source: 'est.: clearance for 6.5 mm cancellous screws'
+    uncertainty: +-1
+plausible_features:
+- a curved block 15 mm thick spanning 70 mm of the superior rim
+- inner face a sphere 1 mm larger than the 56 mm cup
+- five radial screw holes, at least 1.5 mm of metal between them (checked)
+- fully porous body drawn as a solid envelope
+pins_down:
+- 56 mm cup (S1)
+- four or five screws into the ilium (S1)
+- EBM tantalum on a Sailong Y150 (S1)
+- pores 250-550 um and struts 250-450 um (S1)
+still_guessed:
+- the whole shape (patient-matched to each defect)
+- screw positions and size
+- the lattice cell type
+- the knee cones (S2, not modeled)
+model:
+  bbox_mm:
+  - 70.0
+  - 35.881
+  - 30.0
+  volume_mm3: 37581.7
+  valid_solid: true
+  mass_g_in_original_material: 623.9
+  mass_g_in_AlSi10Mg: 100.3
+  stl_triangles: 2122
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.3667
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 70.0
+      - 35.88
+      height_mm: 30.0
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.4942
+      up_axis: z
+      footprint_dia_mm: 72.44
+      height_mm: 30.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.2871
+      up_axis: z
+      footprint_dia_mm: 72.44
+      height_mm: 30.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.4942
+  fine_features:
+  - 'smallest wall 0.35 mm full size: near FT-1''s resolution (< 0.4 mm, est.)'
+  - 'smallest wall 0.173 mm at 0.494 scale: BELOW FT-1''s resolution (< 0.2 mm, est.)'
+  - 'smallest channel/hole 0.4 mm full size: near FT-1''s resolution (< 0.8 mm, est.)'
+  - 'smallest channel/hole 0.198 mm at 0.494 scale: BELOW FT-1''s resolution (< 0.4 mm, est.)'
+  verdict: does not fit full size; best is 0.494x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: army-medical-university-3d-printed-porous-tantalum-acetabular-buttress-and-cones.step
+  stl: army-medical-university-3d-printed-porous-tantalum-acetabular-buttress-and-cones.stl
+  render: render.png
+section_suggestion: the 11 mm slice of the buttress next to the rim plane (about 70 x 36 x 11 mm, three screw holes)
+  fits T3 at full size
+field:
+  field: medical-implants
+  regulator: custom device under hospital ethics approval (China); no registration stated
+  site: hip
+  status: in service; three hip patients reported (2025) [S1]; six knee revision patients with printed tantalum
+    cones, 2017-2020, mean follow-up 26.3 months [S2]
+lattice:
+  cell_type: octet
+  why_this_cell: 'est.: S1 gives pore and strut ranges but no cell type; an octet truss (a strut lattice) stands
+    in. At S1''s mid-range pore and strut sizes it is about 50 % porous, below the 75-80 % design porosity S2 gives
+    for the same center''s cones'
+  sourced:
+    pore_um:
+      value: 400
+      source: S1, middle of the 250-550 um design pore range
+    strut_um:
+      value: 350
+      source: S1, middle of the 250-450 um design strut range
+  model:
+    cell_type: octet
+    cell_mm:
+    - 1.4747
+    - 1.4747
+    - 1.4747
+    strut_dia_mm: 0.35
+    how: cell size solved so the computed pore size matches the sourced one at the sourced strut size
+    computed:
+      porosity_pct: 50.5
+      pore_mean_local_thickness_um: 406.0
+      pore_max_sphere_um: 664.0
+      pore_mean_intercept_um: 487.0
+    matched_pore_metric: pore_mean_local_thickness
+    cell_solid_volume_fraction_pct: 49.0
+  files:
+    cell_step: null
+    cell_stl: lattice/cell.stl
+    coupon_stl: print/lattice-coupon.stl
+    render: lattice.png
+  coupon:
+    slug: army-medical-university-3d-printed-porous-tantalum-acetabular-buttress-and-cones
+    piece: lattice-coupon
+    scale: 1.0
+    tests: the octet lattice at full scale (1.47 mm cell, 0.35 mm struts) on a 0.8 mm solid base
+    extent_mm:
+    - 8.0
+    - 8.0
+    - 4.0
+    volume_mm3: 119.0
+    watertight: true
+    ft1_verdict: fits full size on T3 (112 x 51 mm, 11 mm tall), D40 (39.8 mm, 15 mm tall), D25 (24.8 mm, 15 mm
+      tall)
+    ft1_best_bed: D40 (39.8 mm, 15 mm tall)
+    fits_full_size_on:
+    - T3 (112 x 51 mm, 11 mm tall)
+    - D40 (39.8 mm, 15 mm tall)
+    - D25 (24.8 mm, 15 mm tall)
+    fine_features:
+    - 'smallest wall 0.35 mm full size: near FT-1''s resolution (< 0.4 mm, est.)'
+    - 'smallest channel/hole 0.406 mm full size: near FT-1''s resolution (< 0.8 mm, est.)'
+    cut:
+      kind: lattice coupon
+      shape: cylinder
+      dia: 8.0
+      height: 4.0
+      base: 0.8

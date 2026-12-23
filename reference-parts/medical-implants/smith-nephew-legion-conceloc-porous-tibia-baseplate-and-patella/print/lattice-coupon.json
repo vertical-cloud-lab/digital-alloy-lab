@@ -1,0 +1,31 @@
+{
+ "slug": "smith-nephew-legion-conceloc-porous-tibia-baseplate-and-patella",
+ "piece": "lattice-coupon",
+ "scale": 1.0,
+ "tests": "the voronoi lattice at full scale (1.5 mm cell, 0.179 mm struts) on a 0.8 mm solid base",
+ "extent_mm": [
+  8.0,
+  8.0,
+  4.0
+ ],
+ "volume_mm3": 71.8,
+ "watertight": true,
+ "ft1_verdict": "fits full size on T3 (112 x 51 mm, 11 mm tall), D40 (39.8 mm, 15 mm tall), D25 (24.8 mm, 15 mm tall)",
+ "ft1_best_bed": "D40 (39.8 mm, 15 mm tall)",
+ "fits_full_size_on": [
+  "T3 (112 x 51 mm, 11 mm tall)",
+  "D40 (39.8 mm, 15 mm tall)",
+  "D25 (24.8 mm, 15 mm tall)"
+ ],
+ "fine_features": [
+  "smallest wall 0.179 mm full size: BELOW FT-1's resolution (< 0.2 mm, est.)",
+  "smallest channel/hole 0.429 mm full size: near FT-1's resolution (< 0.8 mm, est.)"
+ ],
+ "cut": {
+  "kind": "lattice coupon",
+  "shape": "cylinder",
+  "dia": 8.0,
+  "height": 4.0,
+  "base": 0.8
+ }
+}

@@ -1,0 +1,165 @@
+slug: optimotion-blue-total-knee-am-porous-tibial-baseplate-and-patella
+part: Optimotion Blue porous tibial baseplate, size 4 (about 71 x 47 mm, printed Ti-6Al-4V; estimated envelope)
+catalog_id: optimotion-blue-total-knee-am-porous-tibial-baseplate-and-patella
+generated_utc: '2026-12-17T23:56:00Z'
+fidelity:
+  grade: D
+  reason: the summaries (S1, S2) give size counts and features but no dimensions; the envelope is a typical mid-size
+    tray
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: additive manufacturing (process not named)
+material: Ti-6Al-4V
+sources:
+  S1:
+    title: 510(k) summary K191084, Optimotion Blue Total Knee System
+    org: US FDA (510(k) summary)
+    date: '2020-04-07'
+    url: https://www.accessdata.fda.gov/cdrh_docs/pdf19/K191084.pdf
+    license: US-gov public record
+    used_for: printed porous Ti-6Al-4V tibial tray, eight tray sizes, locking mechanism for the insert, stem extensions
+      and tibial plug
+  S2:
+    title: 510(k) summary K220049, Optimotion Implants Porous Metal-Backed Patella
+    org: US FDA (510(k) summary)
+    date: '2022-03-14'
+    url: https://www.accessdata.fda.gov/cdrh_docs/pdf22/K220049.pdf
+    license: US-gov public record
+    used_for: the separate AM porous metal-backed patella (three pegs, CP Ti); not modeled
+dimensions:
+  ML:
+    value: 71.0
+    unit: mm
+    source: 'est.: mediolateral width of size 4 of 8 (adult trays run about 60-82 mm); no size table is published'
+    uncertainty: +-6
+  AP:
+    value: 47.0
+    unit: mm
+    source: 'est.: anteroposterior depth, about 0.66 of ML'
+    uncertainty: +-5
+  t_plate:
+    value: 4.0
+    unit: mm
+    source: 'est.: plate thickness including the porous underside'
+    uncertainty: +-1
+  porous_layer:
+    value: 1.0
+    unit: mm
+    source: 'est.: lattice depth on the underside (recorded only; drawn solid)'
+    uncertainty: +-0.5
+  rim_h:
+    value: 3.0
+    unit: mm
+    source: 'est.: peripheral rim of the insert locking mechanism (S1 names the mechanism, not its form)'
+    uncertainty: +-1
+  rim_w:
+    value: 1.5
+    unit: mm
+    source: 'est.: rim wall'
+    uncertainty: +-0.5
+  notch_w:
+    value: 14.0
+    unit: mm
+    source: 'est.: posterior notch for the PCL'
+    uncertainty: +-4
+  notch_d:
+    value: 8.0
+    unit: mm
+    source: 'est.: notch depth'
+    uncertainty: +-3
+  boss_d:
+    value: 16.0
+    unit: mm
+    source: 'est.: stem boss diameter (takes the stem extension or plug, S1)'
+    uncertainty: +-3
+  boss_len:
+    value: 26.0
+    unit: mm
+    source: 'est.: stem boss length below the plate'
+    uncertainty: +-6
+  bore_d:
+    value: 10.0
+    unit: mm
+    source: 'est.: bore in the boss for the stem extension taper or plug'
+    uncertainty: +-2
+  bore_depth:
+    value: 16.0
+    unit: mm
+    source: 'est.: bore depth from the boss tip'
+    uncertainty: +-5
+  wing_span:
+    value: 36.0
+    unit: mm
+    source: 'est.: span of the two wings at the plate'
+    uncertainty: +-8
+  wing_t:
+    value: 2.5
+    unit: mm
+    source: 'est.: wing thickness'
+    uncertainty: +-1
+plausible_features:
+- symmetric outline about 71 x 47 mm with a PCL notch
+- 4 mm plate, 3 mm locking rim
+- 16 mm stem boss with a 10 mm bore for the stem extension or plug
+- two wings
+- the porous underside is drawn solid
+pins_down:
+- printed porous Ti-6Al-4V tray (S1)
+- eight tray sizes (S1)
+- the tray takes stem extensions and a tibial plug (S1)
+still_guessed:
+- every dimension
+- the boss, bore and wing geometry
+- the lattice and its depth
+- the printed patella back (S2; not modeled)
+model:
+  bbox_mm:
+  - 71.0
+  - 46.38
+  - 32.99
+  volume_mm3: 15344.6
+  valid_solid: true
+  mass_g_in_original_material: 68.0
+  mass_g_in_AlSi10Mg: 41.0
+  stl_triangles: 1240
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.3334
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 71.0
+      - 46.38
+      height_mm: 32.99
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.4547
+      up_axis: z
+      footprint_dia_mm: 71.0
+      height_mm: 32.99
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.293
+      up_axis: z
+      footprint_dia_mm: 71.0
+      height_mm: 32.99
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.4547
+  fine_features:
+  - none flagged
+  verdict: does not fit full size; best is 0.455x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: optimotion-blue-total-knee-am-porous-tibial-baseplate-and-patella.step
+  stl: optimotion-blue-total-knee-am-porous-tibial-baseplate-and-patella.stl
+  render: render.png
+section_suggestion: the tray cut 4 mm below the plate (plate, rim and boss root, about 71 x 46 x 11 mm) fits T3
+  at full size
+field:
+  field: medical-implants
+  regulator: FDA 510(k) K191084 (2020-04-07); K220049 (2022-03-14)
+  site: knee
+  status: production; FDA cleared 2020-04 and 2022-03 [S1][S2]

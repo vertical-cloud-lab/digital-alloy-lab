@@ -1,0 +1,162 @@
+slug: paragon-28-apex-3d-total-ankle
+part: Paragon 28 APEX 3D total ankle, ARC tibial tray size 3 (porous Ti, tray with two vertical pegs)
+catalog_id: paragon-28-apex-3d-total-ankle
+generated_utc: '2026-12-17T23:54:58Z'
+fidelity:
+  grade: D
+  reason: the sources give no dimensions (GUDID lists sizes by number only); the tray is a typical total-ankle tibial
+    component size; the two-peg layout is stated (S5) but the peg sizes are est.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: 3D printing (powder bed fusion assumed; not named)
+material: Ti-6Al-4V
+sources:
+  S1:
+    title: 510(k) summary K192994
+    org: FDA
+    date: '2020-07-10'
+    url: https://www.accessdata.fda.gov/cdrh_docs/pdf19/K192994.pdf
+    license: US-gov public record
+    used_for: 510(k) device description (cemented fixed-bearing total ankle)
+  S2:
+    title: Paragon 28 announces FDA clearance of APEX 3D Total Ankle
+    org: Paragon 28 via PR Newswire
+    date: '2020-07-14'
+    url: https://prnewswire.com/news-releases/paragon-28-inc-is-pleased-to-announce-that-the-us-food-and-drug-administration-has-cleared-the-apex-3d-total-ankle-replacement-system-301093511.html
+    license: copyrighted, cited only
+    used_for: porous structure characterization
+  S3:
+    title: 510(k) summary K250641
+    org: FDA
+    date: 2025-03
+    url: https://www.accessdata.fda.gov/cdrh_docs/pdf25/K250641.pdf
+    license: US-gov public record
+    used_for: company release
+  S4:
+    title: 'GUDID record P10-100-BL3S-S: Tibia, Arc, Left, Size 3, Standard, 3DP (APEX 3D Total Ankle Replacement
+      System, K192994)'
+    org: US FDA (GUDID, via openFDA)
+    date: 2026-12
+    url: https://api.fda.gov/device/udi.json?search=version_or_model_number:%22P10-100-BL3S-S%22
+    license: US-gov public record
+    used_for: the tibia is the 3D-printed component (3DP); modeled size 3, standard length, ARC tibia
+  S5:
+    title: APEX 3D Total Ankle Replacement System, system overview (P10-STM-0001 Rev A)
+    org: Paragon 28
+    date: '2021'
+    url: https://paragon28.com/app/uploads/2021/08/DIGITAL-P10-STM-0001-Rev-A_APEX_TAR_SystemOverview.pdf
+    license: copyrighted, cited only
+    used_for: ARC tibial tray with two non-coated vertical pegs positioned slightly posterior to the mid-line
+dimensions:
+  ML:
+    value: 38.0
+    unit: mm
+    source: 'est.: anterior width of a mid-size total ankle tibial tray (typically 30-45 mm)'
+    uncertainty: +-6
+  ML_post:
+    value: 31.0
+    unit: mm
+    source: 'est.: posterior width (the tray is a rounded trapezoid, wider in front)'
+    uncertainty: +-5
+  AP:
+    value: 33.0
+    unit: mm
+    source: 'est.: anterior-posterior depth of the tray'
+    uncertainty: +-5
+  t:
+    value: 4.0
+    unit: mm
+    source: 'est.: tray thickness'
+    uncertainty: +-1
+  corner_r:
+    value: 5.0
+    unit: mm
+    source: 'est.: corner radius'
+    uncertainty: +-2
+  n_pegs:
+    value: 2
+    unit: count
+    source: 'S5 (stated): two vertical pegs'
+    uncertainty: exact
+  peg_d:
+    value: 5.0
+    unit: mm
+    source: 'est.: peg diameter'
+    uncertainty: +-1.5
+  peg_len:
+    value: 8.0
+    unit: mm
+    source: 'est.: peg length above the tray'
+    uncertainty: +-2
+  peg_x:
+    value: 8.0
+    unit: mm
+    source: 'est.: pegs either side of the medial-lateral center'
+    uncertainty: +-3
+  peg_y:
+    value: 3.0
+    unit: mm
+    source: 'est.: how far behind the anterior-posterior mid-line the pegs sit (S5: slightly posterior)'
+    uncertainty: +-2
+plausible_features:
+- rounded-trapezoid tray
+- peg diameter, length and exact positions
+- material (est.)
+- flat bone side (the ARC tibia's low arc is not modeled)
+- porous structure drawn solid
+pins_down:
+- cemented fixed-bearing total ankle with 3D-printed porous implants (S1-S3)
+- the tibia is the 3D-printed component, sizes 1-6 (S4)
+- two non-coated vertical pegs slightly posterior to the mid-line (S5)
+still_guessed:
+- every dimension (tray size, thickness, peg size and position), and the material grade where marked est.
+model:
+  bbox_mm:
+  - 36.883
+  - 33.0
+  - 12.0
+  volume_mm3: 4771.1
+  valid_solid: true
+  mass_g_in_original_material: 21.1
+  mass_g_in_AlSi10Mg: 12.7
+  stl_triangles: 1280
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.9167
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 36.88
+      - 33.0
+      height_mm: 12.0
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.8183
+      up_axis: z
+      footprint_dia_mm: 43.75
+      height_mm: 12.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.4754
+      up_axis: z
+      footprint_dia_mm: 43.75
+      height_mm: 12.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: T3 (112 x 51 mm, 11 mm tall)
+  best_scale: 0.9167
+  fine_features:
+  - none flagged
+  verdict: does not fit full size; best is 0.917x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section)
+files:
+  step: paragon-28-apex-3d-total-ankle.step
+  stl: paragon-28-apex-3d-total-ankle.stl
+  render: render.png
+section_suggestion: The tray with its pegs cut to 11 mm, printed flat with the pegs up.
+field:
+  field: medical-implants
+  regulator: FDA 510(k) K192994 (2020-07)
+  site: foot-ankle
+  status: production; FDA cleared 2020-07 [S1]

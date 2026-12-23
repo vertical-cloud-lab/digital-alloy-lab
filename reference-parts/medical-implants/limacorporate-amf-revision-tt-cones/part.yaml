@@ -1,0 +1,120 @@
+slug: limacorporate-amf-revision-tt-cones
+part: Lima AMF TT central tibial cone 6C21.14.240, Dia. 24 mm (EBM Trabecular Titanium)
+catalog_id: limacorporate-amf-revision-tt-cones
+generated_utc: '2026-12-18T01:14:57Z'
+fidelity:
+  grade: C
+  reason: the diameter of the drawn cone (24 mm) is stated in its GUDID record (S3, 6C21.14.240), but not its height,
+    taper or bore, and the record does not say which diameter Dia. is (read here as the outer diameter at the wide
+    end)
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: EBM (Trabecular Titanium)
+material: Ti-6Al-4V
+sources:
+  S1:
+    title: 510(k) summary K200653, AMF Revision TT Cones
+    org: US FDA (510(k) summary)
+    date: '2020-05-07'
+    url: https://www.accessdata.fda.gov/cdrh_docs/pdf20/K200653.pdf
+    license: US-gov public record
+    used_for: one-piece conically shaped cones, cannulated through
+  S2:
+    title: 510(k) summary K112898 (Trabecular Titanium = EBM)
+    org: US FDA (510(k) summary)
+    date: '2012-12-21'
+    url: https://www.accessdata.fda.gov/cdrh_docs/pdf11/K112898.pdf
+    license: US-gov public record
+    used_for: Trabecular Titanium is EBM
+  S3:
+    title: 'GUDID record 6C21.14.240: AMF TT CONES - Central Tibia Dia. 24 mm'
+    org: US FDA (GUDID, via openFDA)
+    date: 2026-12
+    url: https://api.fda.gov/device/udi.json?search=version_or_model_number:%226C21.14.240%22
+    license: US-gov public record
+    used_for: diameter of the drawn central tibial cone (Dia. 24 mm), taken as its outer diameter at the wide end;
+      the AMF cone records (central and peripheral tibia, central and bicondylar femur) state one diameter each,
+      15-30 mm, and no height
+dimensions:
+  top_d:
+    value: 24.0
+    unit: mm
+    source: 'S3 GUDID 6C21.14.240 (stated: Central Tibia Dia. 24 mm; read as the outer diameter at the wide end)'
+    uncertainty: exact
+  bot_d:
+    value: 20.0
+    unit: mm
+    source: 'est.: S1 says conically shaped; a taper of about 4 deg per side over the height is assumed'
+    uncertainty: +-3
+  height:
+    value: 28.0
+    unit: mm
+    source: 'est.: no height is stated; a central metaphyseal cone a little longer than its diameter'
+    uncertainty: +-8
+  wall:
+    value: 3.5
+    unit: mm
+    source: 'est.: dense inner skin plus porous outer layer; leaves a 17 mm bore at the top and 13 mm at the bottom
+      for the stem'
+    uncertainty: +-1
+plausible_features:
+- circular cone 24 mm across at the wide end, tapering to 20 mm over 28 mm, with a through bore for the stem
+pins_down:
+- 'diameter 24 mm (S3 GUDID 6C21.14.240: Central Tibia Dia. 24 mm)'
+- one-piece cone, cannulated through (S1)
+still_guessed:
+- height, taper and bore
+- which diameter the record means (outer at the wide end assumed)
+- the porous layer
+model:
+  bbox_mm:
+  - 23.996
+  - 23.993
+  - 28.0
+  volume_mm3: 5699.5
+  valid_solid: true
+  mass_g_in_original_material: 25.2
+  mass_g_in_AlSi10Mg: 15.2
+  stl_triangles: 578
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.4585
+      up_axis: y
+      turn_deg: 0.0
+      footprint_mm:
+      - 24.0
+      - 28.0
+      height_mm: 23.99
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.6252
+      up_axis: y
+      footprint_dia_mm: 35.7
+      height_mm: 23.99
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.5827
+      up_axis: y
+      footprint_dia_mm: 35.7
+      height_mm: 23.99
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.6252
+  fine_features:
+  - 'smallest wall 0.313 mm at 0.625 scale: near FT-1''s resolution (< 0.4 mm, est.)'
+  - 'smallest channel/hole 0.5 mm full size: near FT-1''s resolution (< 0.8 mm, est.)'
+  - 'smallest channel/hole 0.313 mm at 0.625 scale: BELOW FT-1''s resolution (< 0.4 mm, est.)'
+  verdict: does not fit full size; best is 0.625x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: limacorporate-amf-revision-tt-cones.step
+  stl: limacorporate-amf-revision-tt-cones.stl
+  render: render.png
+section_suggestion: the bottom 11 mm of the cone, cut flat, fits D40 at full size
+field:
+  field: medical-implants
+  regulator: FDA 510(k) K200653 (2020-05-07); K234011 (2024-01-18)
+  site: knee
+  status: production; FDA cleared 2020-05 [S1]

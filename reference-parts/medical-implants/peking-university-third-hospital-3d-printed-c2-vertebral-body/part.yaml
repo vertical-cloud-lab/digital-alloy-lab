@@ -1,0 +1,113 @@
+slug: peking-university-third-hospital-3d-printed-c2-vertebral-body
+part: Customized C2 vertebral body, typical size (EBM Ti-6Al-4V)
+catalog_id: peking-university-third-hospital-3d-printed-c2-vertebral-body
+generated_utc: '2026-12-17T22:37:45Z'
+fidelity:
+  grade: D
+  reason: no dimension is published; patient specific
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: EBM (S1)
+material: Ti-6Al-4V
+sources:
+  S1:
+    title: Upper cervical spine reconstruction using customized 3D-printed vertebral body in 9 patients with primary
+      tumors involving C2
+    org: Wei F et al., Ann Transl Med
+    date: '2020'
+    url: https://doi.org/10.21037/atm.2020.03.32
+    license: CC BY-NC-ND 4.0
+    used_for: 9 patients, July 2014 to Nov 2018, EBM
+  S2:
+    title: In vivo study of a self-stabilizing artificial vertebral body fabricated by electron beam melting (sheep)
+    org: Yang J et al., Spine
+    date: '2014'
+    url: https://doi.org/10.1097/brs.0000000000000211
+    license: copyrighted, cited only
+    used_for: porous Ti6Al4V EBM vertebral body in sheep C4
+dimensions:
+  ML:
+    value: 22.0
+    unit: mm
+    source: 'est.: typical axis-vertebra body width; none stated (S1)'
+    uncertainty: +-3
+  AP:
+    value: 17.0
+    unit: mm
+    source: 'est.: typical C2 body depth'
+    uncertainty: +-3
+  height:
+    value: 24.0
+    unit: mm
+    source: 'est.: typical C2 body-to-odontoid-base height after tumor resection'
+    uncertainty: +-6
+  channel_d:
+    value: 8.0
+    unit: mm
+    source: 'est.: central graft channel'
+    uncertainty: +-2
+  tooth_pitch:
+    value: 1.5
+    unit: mm
+    source: 'est.: endplate teeth'
+    uncertainty: +-0.4
+plausible_features:
+- kidney-shaped prism
+- central graft channel
+- side windows
+- chamfered endplates
+pins_down:
+- EBM Ti-6Al-4V (S1, S2)
+- shape matches the contact surfaces (S1)
+still_guessed:
+- every dimension
+- the true shape follows the patient's anatomy and the adjacent endplates
+model:
+  bbox_mm:
+  - 22.0
+  - 16.738
+  - 24.0
+  volume_mm3: 4975.7
+  valid_solid: true
+  mass_g_in_original_material: 22.0
+  mass_g_in_AlSi10Mg: 13.3
+  stl_triangles: 1100
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.6572
+      up_axis: y
+      turn_deg: 0.0
+      footprint_mm:
+      - 22.0
+      - 24.0
+      height_mm: 16.74
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.8962
+      up_axis: y
+      footprint_dia_mm: 31.5
+      height_mm: 16.74
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.6818
+      up_axis: x
+      footprint_dia_mm: 28.35
+      height_mm: 22.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.8962
+  fine_features:
+  - none flagged
+  verdict: does not fit full size; best is 0.896x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: peking-university-third-hospital-3d-printed-c2-vertebral-body.step
+  stl: peking-university-third-hospital-3d-printed-c2-vertebral-body.stl
+  render: render.png
+field:
+  field: medical-implants
+  regulator: custom device in a study; NMPA status not found
+  site: spine
+  status: in service; implanted from July 2014 in a case series [S1]

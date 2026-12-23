@@ -1,0 +1,119 @@
+slug: depuy-synthes-attune-revision-cones-affixium-3dp
+part: DePuy Synthes ATTUNE Revision concentric cone, small (about 34 mm OD x 25 mm, AFFIXIUM 3DP printed Ti-6Al-4V;
+  estimated envelope)
+catalog_id: depuy-synthes-attune-revision-cones-affixium-3dp
+generated_utc: '2026-12-18T00:00:56Z'
+fidelity:
+  grade: D
+  reason: the shapes and size names are published (S1, S3) but no dimensions; the small concentric cone is a typical
+    round cone of its class
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: LPBF (AFFIXIUM 3DP; EOS M290)
+material: Ti-6Al-4V ELI
+sources:
+  S1:
+    title: 510(k) summary K212746, ATTUNE Revision Cones
+    org: US FDA (510(k) summary)
+    date: '2022-10-17'
+    url: https://www.accessdata.fda.gov/cdrh_docs/pdf21/K212746.pdf
+    license: US-gov public record
+    used_for: four cone shapes with 4-5 sizes each, AFFIXIUM 3DP printed porous Ti-6Al-4V (F3001)
+  S2:
+    title: 510(k) summary K230295, ATTUNE Revision Cones
+    org: US FDA (510(k) summary)
+    date: '2023-03-10'
+    url: https://www.accessdata.fda.gov/cdrh_docs/pdf23/K230295.pdf
+    license: US-gov public record
+    used_for: Grade 5 powder added; LPBF on EOS M290
+  S3:
+    title: GUDID records for ATTUNE (openFDA UDI API)
+    org: US FDA / NLM GUDID
+    date: 2026-12
+    url: https://api.fda.gov/device/udi.json?search=brand_name:"ATTUNE"
+    license: US-gov public record
+    used_for: the concentric cone sizes small, medium, large, x-large (1514-04-130 is the small one); no dimensions
+dimensions:
+  od_top:
+    value: 34.0
+    unit: mm
+    source: 'est.: top outer diameter of the smallest concentric cone (a round cone that fits inside the tibial
+      or femoral metaphysis)'
+    uncertainty: +-5
+  height:
+    value: 25.0
+    unit: mm
+    source: 'est.: cone height'
+    uncertainty: +-5
+  taper:
+    value: 8.0
+    unit: deg
+    source: 'est.: outer taper half-angle'
+    uncertainty: +-3
+  wall:
+    value: 3.5
+    unit: mm
+    source: 'est.: wall including the porous outside, leaving a bore for the stem and cement'
+    uncertainty: +-1
+plausible_features:
+- 34 mm top diameter, 25 mm tall, 8 deg taper
+- 3.5 mm wall
+- plain round bore
+- the porous outside is drawn solid
+pins_down:
+- four shapes, concentric sizes small to x-large (S1, S3)
+- printed porous Ti-6Al-4V on EOS M290 (S1, S2)
+still_guessed:
+- every dimension
+- the porous layer depth, pore size and porosity
+- the bi-lobe, tri-lobe and femoral shapes (not modeled)
+model:
+  bbox_mm:
+  - 33.994
+  - 33.99
+  - 25.0
+  volume_mm3: 7429.8
+  valid_solid: true
+  mass_g_in_original_material: 32.9
+  mass_g_in_AlSi10Mg: 19.8
+  stl_triangles: 548
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.44
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 33.99
+      - 33.99
+      height_mm: 25.0
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.6
+      up_axis: z
+      footprint_dia_mm: 34.0
+      height_mm: 25.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.6
+      up_axis: z
+      footprint_dia_mm: 34.0
+      height_mm: 25.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.6
+  fine_features:
+  - none flagged
+  verdict: does not fit full size; best is 0.6x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: depuy-synthes-attune-revision-cones-affixium-3dp.step
+  stl: depuy-synthes-attune-revision-cones-affixium-3dp.stl
+  render: render.png
+section_suggestion: the bottom 15 mm of the cone (a ring about 31 mm across) fits D40 at full size
+field:
+  field: medical-implants
+  regulator: FDA 510(k) K212746 (2022-10-17); K230295 (2023-03-10)
+  site: knee
+  status: production; FDA cleared 2022-10 [S1]

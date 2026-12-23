@@ -1,0 +1,185 @@
+slug: zimmer-biomet-oss-osseoti-sleeves-and-augments
+part: Zimmer Biomet OSS OsseoTi sleeve (generic tapered sleeve, 1.5 mm porous layer, AM Ti-6Al-4V)
+catalog_id: zimmer-biomet-oss-osseoti-sleeves-and-augments
+generated_utc: '2026-12-17T22:28:59Z'
+fidelity:
+  grade: D
+  reason: the sources give no dimensions; the envelope is a typical size for this kind of implant and the shape
+    a plausible one
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: DMLS (Renishaw RENAM 500Q, 60 um layers)
+material: Ti-6Al-4V
+sources:
+  S1:
+    title: 510(k) summary K253515, Zimmer Biomet OSS Orthopedic Salvage System OsseoTi Sleeves and Augments
+    org: US FDA (510(k) summary)
+    date: '2026-08-24'
+    url: https://www.accessdata.fda.gov/cdrh_docs/pdf25/K253515.pdf
+    license: US-gov public record
+    used_for: '510(k) summary: OsseoTi layer 1.5 mm (was 2-4 mm), Ti-6Al-4V, Renishaw RENAM 500Q DMLS'
+  S2:
+    title: OsseoTi Porous Metal Technology
+    org: Zimmer Biomet
+    date: '2024'
+    url: https://www.zimmerbiomet.com/medical-professionals/common/our-science/osseoti-porous-metal.html
+    license: copyrighted, cited only
+    used_for: 'OsseoTi: average pore 475 um, porosity 70 %'
+dimensions:
+  a_top:
+    value: 19.0
+    unit: mm
+    source: 'est.: semi-axis ML at the large end of a proximal-tibia style sleeve'
+    uncertainty: +-4
+  b_top:
+    value: 16.0
+    unit: mm
+    source: 'est.: semi-axis AP at the large end'
+    uncertainty: +-4
+  a_bot:
+    value: 12.0
+    unit: mm
+    source: 'est.: semi-axis ML at the small end'
+    uncertainty: +-3
+  b_bot:
+    value: 10.0
+    unit: mm
+    source: 'est.: semi-axis AP at the small end'
+    uncertainty: +-3
+  height:
+    value: 45.0
+    unit: mm
+    source: 'est.: sleeve height'
+    uncertainty: +-10
+  wall:
+    value: 6.0
+    unit: mm
+    source: 'est.: total wall (solid core plus porous layer; bore for the stem)'
+    uncertainty: +-2
+  porous:
+    value: 1.5
+    unit: mm
+    source: 'S1 (stated): OsseoTi layer thickness in this change'
+    uncertainty: exact
+plausible_features:
+- tapered elliptical sleeve shape
+- sleeve size and wall
+- porous layer drawn solid on the envelope
+pins_down:
+- OsseoTi layer 1.5 mm (S1)
+- average pore 475 um and porosity 70 % (S2)
+- Ti-6Al-4V, DMLS on RENAM 500Q (S1)
+still_guessed:
+- sleeve dimensions, taper and the solid-to-porous split
+model:
+  bbox_mm:
+  - 37.988
+  - 31.991
+  - 45.0
+  volume_mm3: 19126.4
+  valid_solid: true
+  mass_g_in_original_material: 84.7
+  mass_g_in_AlSi10Mg: 51.1
+  stl_triangles: 656
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.3438
+      up_axis: y
+      turn_deg: 0.0
+      footprint_mm:
+      - 37.99
+      - 45.0
+      height_mm: 31.99
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.4689
+      up_axis: y
+      footprint_dia_mm: 55.3
+      height_mm: 31.99
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.3949
+      up_axis: x
+      footprint_dia_mm: 52.43
+      height_mm: 37.99
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.4689
+  fine_features:
+  - 'smallest wall 0.188 mm at 0.469 scale: BELOW FT-1''s resolution (< 0.2 mm, est.)'
+  - 'smallest channel/hole 0.4 mm full size: near FT-1''s resolution (< 0.8 mm, est.)'
+  - 'smallest channel/hole 0.188 mm at 0.469 scale: BELOW FT-1''s resolution (< 0.4 mm, est.)'
+  verdict: does not fit full size; best is 0.469x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: zimmer-biomet-oss-osseoti-sleeves-and-augments.step
+  stl: zimmer-biomet-oss-osseoti-sleeves-and-augments.stl
+  render: render.png
+section_suggestion: A 10 mm ring slice of the sleeve, flat.
+field:
+  field: medical-implants
+  regulator: FDA 510(k) K253515 (2026-08-24)
+  site: limb-salvage
+  status: production; FDA cleared 2026-08 [S1]
+lattice:
+  cell_type: voronoi
+  why_this_cell: OsseoTi is a stochastic structure (S2); a periodic Voronoi foam stands in for it
+  sourced:
+    pore_um:
+      value: 475
+      source: 'S2: average pore size 475 um'
+    porosity_pct:
+      value: 70
+      source: 'S2: porosity 70 %'
+    porous_layer_mm:
+      value: 1.5
+      source: 'S1: OsseoTi layer 1.5 mm'
+  model:
+    cell_type: voronoi
+    cell_mm:
+    - 1.8476
+    - 1.8476
+    - 1.8476
+    strut_dia_mm: 0.2826
+    how: cell size from the sourced pore size, strut diameter from the sourced porosity
+    computed:
+      porosity_pct: 70.1
+      pore_mean_local_thickness_um: 476.0
+      pore_max_sphere_um: 840.0
+      pore_mean_intercept_um: 809.0
+    matched_pore_metric: pore_mean_local_thickness
+    cell_solid_volume_fraction_pct: 29.8
+  files:
+    cell_step: null
+    cell_stl: lattice/cell.stl
+    coupon_stl: print/lattice-coupon.stl
+    render: lattice.png
+  coupon:
+    slug: zimmer-biomet-oss-osseoti-sleeves-and-augments
+    piece: lattice-coupon
+    scale: 1.0
+    tests: the voronoi lattice at full scale (1.85 mm cell, 0.283 mm struts) on a 1.2 mm solid base
+    extent_mm:
+    - 8.0
+    - 8.0
+    - 2.7
+    volume_mm3: 82.1
+    watertight: true
+    ft1_verdict: fits full size on T3 (112 x 51 mm, 11 mm tall), D40 (39.8 mm, 15 mm tall), D25 (24.8 mm, 15 mm
+      tall)
+    ft1_best_bed: D40 (39.8 mm, 15 mm tall)
+    fits_full_size_on:
+    - T3 (112 x 51 mm, 11 mm tall)
+    - D40 (39.8 mm, 15 mm tall)
+    - D25 (24.8 mm, 15 mm tall)
+    fine_features:
+    - 'smallest wall 0.283 mm full size: near FT-1''s resolution (< 0.4 mm, est.)'
+    - 'smallest channel/hole 0.476 mm full size: near FT-1''s resolution (< 0.8 mm, est.)'
+    cut:
+      kind: lattice coupon
+      shape: cylinder
+      dia: 8.0
+      height: 2.7
+      base: 1.2

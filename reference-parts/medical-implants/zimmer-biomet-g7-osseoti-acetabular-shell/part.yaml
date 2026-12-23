@@ -1,0 +1,226 @@
+slug: zimmer-biomet-g7-osseoti-acetabular-shell
+part: Zimmer Biomet G7 OsseoTi acetabular shell 110010245, 54 mm (shell size F), drawn multi-hole (additive Ti-6Al-4V,
+  K140669)
+catalog_id: zimmer-biomet-g7-osseoti-acetabular-shell
+generated_utc: '2026-12-18T01:09:47Z'
+fidelity:
+  grade: B
+  reason: the outer diameter of the modeled size (54 mm, shell size F) is stated in its GUDID record (S4, 110010245);
+    the wall, porous layer and hole layout are estimates, and the lattice numbers are marketing values
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: powder bed fusion (AM; 2014 summary names no energy source)
+material: Ti-6Al-4V
+sources:
+  S1:
+    title: 510(k) summary K140669, G7 OsseoTi Acetabular Shells
+    org: US FDA (510(k) summary)
+    date: '2014-12-11'
+    url: https://www.accessdata.fda.gov/cdrh_docs/pdf14/K140669.pdf
+    license: US-gov public record
+    used_for: Ti-6Al-4V per ASTM F2924, limited-hole and multi-hole designs
+  S2:
+    title: OsseoTi Porous Metal Technology
+    org: Zimmer Biomet
+    date: '2024'
+    url: https://www.zimmerbiomet.com/medical-professionals/common/our-science/osseoti-porous-metal.html
+    license: copyrighted, cited only
+    used_for: OsseoTi pore 475 um, porosity 70 % (marketing)
+  S3:
+    title: 510(k) summary K253515, OSS OsseoTi Sleeves and Augments
+    org: US FDA (510(k) summary)
+    date: '2026-08-24'
+    url: https://www.accessdata.fda.gov/cdrh_docs/pdf25/K253515.pdf
+    license: US-gov public record
+    used_for: 'later OsseoTi change: 1.5 mm layer (related device)'
+  S4:
+    title: 'GUDID record 110010245: G7 OsseoTi Acetabular Shell, 54MM SHELL SIZE F LINER SIZE'
+    org: US FDA (GUDID, via openFDA)
+    date: 2026-12
+    url: https://api.fda.gov/device/udi.json?search=version_or_model_number:%22110010245%22
+    license: US-gov public record
+    used_for: outer diameter of the modeled size (54 mm shell, liner size F), filed under K140669; the record does
+      not say whether 110010245 is the limited-hole or the multi-hole design (G7 OsseoTi shells are listed in two
+      parallel 42-80 mm series, 110010239-258 and 110010259-278)
+dimensions:
+  od:
+    value: 54.0
+    unit: mm
+    source: 'S4 GUDID 110010245 (stated: 54MM SHELL SIZE F LINER SIZE)'
+    uncertainty: exact
+  wall:
+    value: 5.0
+    unit: mm
+    source: 'est.: comparable additive shells measure 5-6.4 mm overall (Trident II 4.96 mm, Delta TT 5.97 mm)'
+    uncertainty: +-1
+  porous_layer:
+    value: 1.5
+    unit: mm
+    source: 'est.: S3 gives 1.5 mm for the related OsseoTi sleeve layer; not for this shell'
+    uncertainty: +-0.7
+  n_holes:
+    value: 6
+    unit: count
+    source: 'est.: multi-hole variant; count not published'
+    uncertainty: +-3
+  hole_polar_in:
+    value: 28.0
+    unit: deg
+    source: 'est.: inner ring of three holes near the pole; layout not published'
+    uncertainty: +-8
+  hole_polar_out:
+    value: 55.0
+    unit: deg
+    source: 'est.: outer ring of three holes, offset 60 deg in azimuth from the inner ring, below the liner seat'
+    uncertainty: +-8
+  hole_d:
+    value: 6.9
+    unit: mm
+    source: 'est.: clearance for 6.5 mm bone screws'
+    uncertainty: +-0.3
+  apex_hole_d:
+    value: 6.0
+    unit: mm
+    source: 'est.: apical hole for the introducer, typical of the cup family'
+    uncertainty: +-1.5
+  rim_band:
+    value: 5.0
+    unit: mm
+    source: 'est.: liner taper seat at the rim'
+    uncertainty: +-2
+  rim_taper:
+    value: 9.0
+    unit: deg
+    source: 'est.: liner taper half-angle'
+    uncertainty: +-3
+  n_scallops:
+    value: 12
+    unit: count
+    source: 'est.: anti-rotation scallops for the liner'
+    uncertainty: +-4
+plausible_features:
+- 5 mm wall
+- six holes in two rings of three spread over the dome (the multi-hole layout is not published), at least 1.5 mm
+  of metal between neighbors at the inner surface
+- liner taper band and scallops
+- porous layer drawn solid in the envelope
+pins_down:
+- 'OD 54 mm (S4 GUDID 110010245: 54MM SHELL SIZE F LINER SIZE)'
+- Ti-6Al-4V (S1)
+- OsseoTi pore 475 um and porosity 70 % (S2, marketing)
+still_guessed:
+- wall, porous-layer thickness, rim band and liner taper
+- hole count and positions, and whether 110010245 is the limited-hole or the multi-hole design
+model:
+  bbox_mm:
+  - 53.966
+  - 53.983
+  - 26.833
+  volume_mm3: 17255.5
+  valid_solid: true
+  mass_g_in_original_material: 76.4
+  mass_g_in_AlSi10Mg: 46.1
+  stl_triangles: 4802
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.4099
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 53.97
+      - 53.98
+      height_mm: 26.83
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.559
+      up_axis: z
+      footprint_dia_mm: 54.0
+      height_mm: 26.83
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.3852
+      up_axis: z
+      footprint_dia_mm: 54.0
+      height_mm: 26.83
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.559
+  fine_features:
+  - 'smallest wall 0.3 mm full size: near FT-1''s resolution (< 0.4 mm, est.)'
+  - 'smallest wall 0.168 mm at 0.559 scale: BELOW FT-1''s resolution (< 0.2 mm, est.)'
+  - 'smallest channel/hole 0.4 mm full size: near FT-1''s resolution (< 0.8 mm, est.)'
+  - 'smallest channel/hole 0.224 mm at 0.559 scale: BELOW FT-1''s resolution (< 0.4 mm, est.)'
+  verdict: does not fit full size; best is 0.559x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: zimmer-biomet-g7-osseoti-acetabular-shell.step
+  stl: zimmer-biomet-g7-osseoti-acetabular-shell.stl
+  render: render.png
+section_suggestion: the polar cap inside a 35.8 mm circle, 15 mm tall, fits D40 at full size
+field:
+  field: medical-implants
+  regulator: FDA 510(k) K140669 (2014-12-11)
+  site: hip
+  status: production; FDA cleared 2014-12 [S1]
+lattice:
+  cell_type: voronoi
+  why_this_cell: S2 describes a randomized (stochastic) CT-derived structure; a periodic Voronoi foam stands in
+  sourced:
+    pore_um:
+      value: 475
+      source: S2 (marketing, animal-study footnote)
+    porosity_pct:
+      value: 70
+      source: S2 (marketing)
+    porous_layer_mm:
+      value: 1.5
+      source: 'est.: S3, related sleeve'
+  model:
+    cell_type: voronoi
+    cell_mm:
+    - 1.8476
+    - 1.8476
+    - 1.8476
+    strut_dia_mm: 0.2826
+    how: cell size from the sourced pore size, strut diameter from the sourced porosity
+    computed:
+      porosity_pct: 70.1
+      pore_mean_local_thickness_um: 476.0
+      pore_max_sphere_um: 840.0
+      pore_mean_intercept_um: 809.0
+    matched_pore_metric: pore_mean_local_thickness
+    cell_solid_volume_fraction_pct: 29.8
+  files:
+    cell_step: null
+    cell_stl: lattice/cell.stl
+    coupon_stl: print/lattice-coupon.stl
+    render: lattice.png
+  coupon:
+    slug: zimmer-biomet-g7-osseoti-acetabular-shell
+    piece: lattice-coupon
+    scale: 1.0
+    tests: the voronoi lattice at full scale (1.85 mm cell, 0.283 mm struts) on a 5.0 mm solid base
+    extent_mm:
+    - 10.0
+    - 10.0
+    - 6.5
+    volume_mm3: 426.6
+    watertight: true
+    ft1_verdict: fits full size on T3 (112 x 51 mm, 11 mm tall), D40 (39.8 mm, 15 mm tall), D25 (24.8 mm, 15 mm
+      tall)
+    ft1_best_bed: D40 (39.8 mm, 15 mm tall)
+    fits_full_size_on:
+    - T3 (112 x 51 mm, 11 mm tall)
+    - D40 (39.8 mm, 15 mm tall)
+    - D25 (24.8 mm, 15 mm tall)
+    fine_features:
+    - 'smallest wall 0.283 mm full size: near FT-1''s resolution (< 0.4 mm, est.)'
+    - 'smallest channel/hole 0.476 mm full size: near FT-1''s resolution (< 0.8 mm, est.)'
+    cut:
+      kind: lattice coupon
+      shape: cylinder
+      dia: 10.0
+      height: 6.5
+      base: 5.0

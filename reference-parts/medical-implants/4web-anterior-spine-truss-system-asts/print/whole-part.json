@@ -1,0 +1,25 @@
+{
+ "slug": "4web-anterior-spine-truss-system-asts",
+ "piece": "whole-part",
+ "scale": 1.0,
+ "tests": "the whole truss cage at full size: open struts between two endplate rims",
+ "extent_mm": [
+  32.0,
+  21.0,
+  10.6
+ ],
+ "volume_mm3": 601.3,
+ "watertight": true,
+ "ft1_verdict": "fits full size on T3 (112 x 51 mm, 11 mm tall), D40 (39.8 mm, 15 mm tall)",
+ "ft1_best_bed": "T3 (112 x 51 mm, 11 mm tall)",
+ "fits_full_size_on": [
+  "T3 (112 x 51 mm, 11 mm tall)",
+  "D40 (39.8 mm, 15 mm tall)"
+ ],
+ "fine_features": [
+  "none flagged"
+ ],
+ "cut": {
+  "kind": "whole"
+ }
+}

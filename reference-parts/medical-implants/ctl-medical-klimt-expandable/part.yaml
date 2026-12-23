@@ -1,0 +1,143 @@
+slug: ctl-medical-klimt-expandable
+part: 'KLIMT Expandable LIF Cage S.367.2133: expandable lumbar cage, 28 x 11 mm, 8 mm tall collapsed (8-12 mm),
+  6 deg (LPBF Ti-6Al-4V ELI)'
+catalog_id: ctl-medical-klimt-expandable
+generated_utc: '2026-12-18T00:28:42Z'
+fidelity:
+  grade: B
+  reason: the modeled size's width, length, collapsed height and lordosis are stated in its GUDID record (S4, S.367.2133);
+    windows, teeth, holes and the expansion mechanism are plausible or not modeled
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: LPBF (selective laser melting)
+material: Ti-6Al-4V ELI
+sources:
+  S1:
+    title: "510(k) summary K233947: KLIMT\x99 Expandable Lumbar Interbody Fusion (LIF) Cage System"
+    org: US FDA (applicant Ctl Medical Corporation)
+    date: '2024-10-10'
+    url: https://www.accessdata.fda.gov/cdrh_docs/pdf23/K233947.pdf
+    license: US-gov public record
+    used_for: device description, material and manufacturing method, performance tests, predicates
+  S2:
+    title: openFDA 510(k) database records
+    org: US FDA (openFDA)
+    date: '2026-12-17'
+    url: https://api.fda.gov/device/510k.json?search=applicant:%22Ctl%20Medical%20Corporation%22
+    license: US-gov public record
+    used_for: K-numbers, decision dates, product codes
+  S3:
+    title: GUDID records (openFDA UDI API)
+    org: US FDA / NLM AccessGUDID
+    date: '2026-12-17'
+    url: https://api.fda.gov/device/udi.json?search=brand_name:%22KLIMT%22
+    license: US-gov public record
+    used_for: catalog sizes in device descriptions
+  S4:
+    title: 'GUDID record S.367.2133: STERILE, KLIMT Expandable LIF Cage, 6 Deg., W11xL28, Range 4mm (H8-12mm)'
+    org: US FDA (GUDID, via openFDA)
+    date: 2026-12
+    url: https://api.fda.gov/device/udi.json?search=version_or_model_number:%22S.367.2133%22
+    license: US-gov public record
+    used_for: width (11 mm), length (28 mm), collapsed height (8 mm; expands to 12 mm) and lordosis (6 deg) of the
+      modeled size; every KLIMT implant record is under K233947, the LPBF Ti-6Al-4V ELI cage
+dimensions:
+  L:
+    value: 28
+    unit: mm
+    source: 'S4 GUDID S.367.2133 (stated: L28)'
+    uncertainty: exact
+  W:
+    value: 11
+    unit: mm
+    source: 'S4 GUDID S.367.2133 (stated: W11)'
+    uncertainty: exact
+  lordosis:
+    value: 6
+    unit: deg
+    source: 'S4 GUDID S.367.2133 (stated: 6 Deg.)'
+    uncertainty: exact
+  H:
+    value: 8
+    unit: mm
+    source: 'S4 GUDID S.367.2133 (stated: H8-12mm; drawn collapsed at 8 mm, as the tallest height)'
+    uncertainty: exact
+  tooth_pitch:
+    value: 1.5
+    unit: mm
+    source: 'est.: endplate teeth'
+    uncertainty: +-0.4
+  tooth_depth:
+    value: 0.5
+    unit: mm
+    source: est.
+    uncertainty: +-0.2
+plausible_features:
+- outline
+- graft window
+- endplate teeth
+- inserter hole (where the wall is tall enough)
+- the porous lattice is drawn solid in the envelope
+- drawn collapsed; the expansion mechanism is not modeled
+pins_down:
+- 'L 28 and W 11 (S4 GUDID S.367.2133: W11xL28)'
+- 'H 8 collapsed (S4: H8-12mm)'
+- 'lordosis 6 deg (S4: 6 Deg.)'
+still_guessed:
+- window sizes and positions
+- tooth form
+- inserter thread
+- porous lattice
+- the expansion mechanism (drawn as one collapsed body)
+- the lordosis direction (drawn across the width) and whether 8 mm is the anterior height
+model:
+  bbox_mm:
+  - 28.0
+  - 11.0
+  - 8.0
+  volume_mm3: 1635.5
+  valid_solid: true
+  mass_g_in_original_material: 7.2
+  mass_g_in_AlSi10Mg: 4.4
+  stl_triangles: 1308
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 1.375
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 28.0
+      - 11.0
+      height_mm: 8.0
+      fits_full_size: true
+    D40 (39.8 mm, 15 mm tall):
+      scale: 1.2345
+      up_axis: z
+      footprint_dia_mm: 29.0
+      height_mm: 8.0
+      fits_full_size: true
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.7173
+      up_axis: z
+      footprint_dia_mm: 29.0
+      height_mm: 8.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on:
+  - T3 (112 x 51 mm, 11 mm tall)
+  - D40 (39.8 mm, 15 mm tall)
+  best_bed: T3 (112 x 51 mm, 11 mm tall)
+  best_scale: 1.0
+  fine_features:
+  - none flagged
+  verdict: fits full size on T3 (112 x 51 mm, 11 mm tall), D40 (39.8 mm, 15 mm tall)
+files:
+  step: ctl-medical-klimt-expandable.step
+  stl: ctl-medical-klimt-expandable.stl
+  render: render.png
+field:
+  field: medical-implants
+  regulator: FDA 510(k) K233947 (2024-10)
+  site: spine
+  status: production; FDA cleared 2024-10 [S1]

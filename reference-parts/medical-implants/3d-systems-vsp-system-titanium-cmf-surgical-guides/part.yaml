@@ -1,0 +1,156 @@
+slug: 3d-systems-vsp-system-titanium-cmf-surgical-guides
+part: 3D Systems VSP titanium fibula cutting guide (typical shape; Ti-6Al-4V, Direct Metal Printing)
+catalog_id: 3d-systems-vsp-system-titanium-cmf-surgical-guides
+generated_utc: '2026-12-18T00:08:57Z'
+fidelity:
+  grade: D
+  reason: each guide is patient specific and the sources give no dimensions; the envelope is a typical fibula cutting
+    guide and the shape a plausible one
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: LPBF (3D Systems Direct Metal Printing)
+material: Ti-6Al-4V
+sources:
+  S1:
+    title: 510(k) summary K192192, VSP System
+    org: US FDA (510(k) summary)
+    date: '2020-02-26'
+    url: https://www.accessdata.fda.gov/cdrh_docs/pdf19/K192192.pdf
+    license: US-gov public record
+    used_for: '510(k) summary K192192: Ti-6Al-4V cutting, marking and positioning guides from the virtual plan'
+  S2:
+    title: 510(k) summary K210347, VSP System
+    org: US FDA (510(k) summary)
+    date: '2021-04-26'
+    url: https://www.accessdata.fda.gov/cdrh_docs/pdf21/K210347.pdf
+    license: US-gov public record
+    used_for: '510(k) summary K210347: materials and processes, Direct Metal Printing of Ti-6Al-4V'
+  S3:
+    title: 510(k) summary K261826, VSP System (Titanium Palatal Splint)
+    org: US FDA (510(k) summary)
+    date: '2026-06-03'
+    url: https://www.accessdata.fda.gov/cdrh_docs/pdf26/K261826.pdf
+    license: US-gov public record
+    used_for: '510(k) summary K261826: titanium palatal splint (not modeled)'
+dimensions:
+  L:
+    value: 40.0
+    unit: mm
+    source: 'est.: guide length along the fibula (research hints)'
+    uncertainty: +-15
+  bone_r:
+    value: 7.5
+    unit: mm
+    source: 'est.: radius of the cylinder standing in for the fibula (about 15 mm across)'
+    uncertainty: +-2
+  t:
+    value: 2.0
+    unit: mm
+    source: 'est.: saddle thickness (research hints)'
+    uncertainty: +-1
+  wrap:
+    value: 140.0
+    unit: deg
+    source: 'est.: angle the saddle wraps round the bone'
+    uncertainty: +-30
+  slot_w:
+    value: 1.0
+    unit: mm
+    source: 'est.: slot for a thin maxillofacial saw blade (research hints)'
+    uncertainty: +-0.3
+  flange_t:
+    value: 5.0
+    unit: mm
+    source: 'est.: flange thickness along the bone (the blade''s guided depth)'
+    uncertainty: +-2
+  flange_h:
+    value: 3.5
+    unit: mm
+    source: 'est.: flange height above the saddle'
+    uncertainty: +-2
+  seg:
+    value: 20.0
+    unit: mm
+    source: 'est.: graft segment length between the two cuts'
+    uncertainty: +-8
+  slot_wrap:
+    value: 100.0
+    unit: deg
+    source: 'est.: angle each slot spans, leaving the saddle''s edges whole so the guide is one piece'
+    uncertainty: +-20
+  barrel_od:
+    value: 3.6
+    unit: mm
+    source: 'est.: drill barrel'
+    uncertainty: +-0.8
+  barrel_h:
+    value: 3.0
+    unit: mm
+    source: 'est.: barrel height above the saddle'
+    uncertainty: +-1
+  drill_d:
+    value: 1.6
+    unit: mm
+    source: 'est.: drill hole for 1.5-2.0 mm screws'
+    uncertainty: +-0.3
+plausible_features:
+- fibula guide chosen as the representative
+- saddle, flange and barrel sizes
+- two cuts 20 mm apart
+- a cylinder in place of the patient's bone surface
+pins_down:
+- patient-specific Ti-6Al-4V cutting, drilling, marking and positioning guides for maxillofacial and graft bone,
+  made by Direct Metal Printing (S1, S2)
+still_guessed:
+- every dimension and the layout of slots and barrels
+model:
+  bbox_mm:
+  - 40.0
+  - 24.432
+  - 10.435
+  volume_mm3: 2489.6
+  valid_solid: true
+  mass_g_in_original_material: 11.0
+  mass_g_in_AlSi10Mg: 6.6
+  stl_triangles: 2618
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 1.0542
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 40.0
+      - 24.43
+      height_mm: 10.43
+      fits_full_size: true
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.8173
+      up_axis: z
+      footprint_dia_mm: 43.8
+      height_mm: 10.43
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.5119
+      up_axis: y
+      footprint_dia_mm: 40.64
+      height_mm: 24.43
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on:
+  - T3 (112 x 51 mm, 11 mm tall)
+  best_bed: T3 (112 x 51 mm, 11 mm tall)
+  best_scale: 1.0
+  fine_features:
+  - none flagged
+  verdict: fits full size on T3 (112 x 51 mm, 11 mm tall)
+files:
+  step: 3d-systems-vsp-system-titanium-cmf-surgical-guides.step
+  stl: 3d-systems-vsp-system-titanium-cmf-surgical-guides.stl
+  render: render.png
+section_suggestion: The whole guide.
+field:
+  field: medical-implants
+  regulator: FDA 510(k) K192192 (2020-02-26); K210347 (2021-04-26)
+  site: cmf
+  status: production; FDA cleared 2020-02 [S1]

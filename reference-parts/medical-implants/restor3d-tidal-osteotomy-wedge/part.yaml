@@ -1,0 +1,135 @@
+slug: restor3d-tidal-osteotomy-wedge
+part: restor3d TiDAL osteotomy wedge, Evans medium 1101-20181018, 20 x 18 x 10 mm (round window, strike plate, AM
+  Ti-6Al-4V)
+catalog_id: restor3d-tidal-osteotomy-wedge
+generated_utc: '2026-12-18T00:03:49Z'
+fidelity:
+  grade: B
+  reason: the GUDID record 1101-20181018 (S2) states the 10 mm thickness of the medium Evans wedge and restor3d's
+    sizing table (S3) states its 18 mm width and 20 mm depth; the thin end, window and strike plate are est.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: 'LPBF (S3: laser powder bed fusion of titanium alloy)'
+material: Ti-6Al-4V
+sources:
+  S1:
+    title: 510(k) summary K191047 ADI TiDAL Osteotomy Wedge
+    org: FDA
+    date: '2019-11-05'
+    url: https://www.accessdata.fda.gov/cdrh_docs/pdf19/K191047.pdf
+    license: US-gov public record
+    used_for: '510(k) summary: Ti-6Al-4V additive, circular graft window, varied footprints and heights'
+  S2:
+    title: 'GUDID record 1101-20181018: Titanium (Ti-6AI-4V) Wedge, Evans, Medium Footprint, 10mm Thickness (restor3d
+      Osteotomy Wedge, K191047)'
+    org: US FDA (GUDID, via openFDA)
+    date: 2026-12
+    url: https://api.fda.gov/device/udi.json?search=version_or_model_number:%221101-20181018%22
+    license: US-gov public record
+    used_for: 10 mm thickness (stated) and the 20 x 18 mm medium footprint (the catalog number's size code) of the
+      modeled Evans wedge
+  S3:
+    title: TIDAL Osteotomy Wedge System, Evans and Cotton Wedges brochure (MKG-10019 Rev 00, sizing options); public
+      copy hosted by The Spine Market Group
+    org: restor3d
+    date: '2021'
+    url: https://thespinemarketgroup.com/wp-content/uploads/2023/01/restor3d-osteotomy_wedges-brochure.restor3d.pdf
+    license: copyrighted, cited only
+    used_for: Evans wedge footprints (width x depth 16 x 18, 18 x 20, 20 x 22 mm; 8-12 mm thick in 2 mm steps);
+      laser powder bed fusion of titanium alloy; central graft aperture
+dimensions:
+  L:
+    value: 20.0
+    unit: mm
+    source: 'S3 sizing table (stated: medium Evans depth 20 mm), the length along the taper; agrees with the size
+      code 2018 of S2'
+    uncertainty: exact
+  W:
+    value: 18.0
+    unit: mm
+    source: 'S3 sizing table (stated: medium Evans width 18 mm), across the wedge'
+    uncertainty: exact
+  t_big:
+    value: 10.0
+    unit: mm
+    source: 'S2 GUDID 1101-20181018 (stated: 10mm Thickness), taken at the thick end'
+    uncertainty: exact
+  t_small:
+    value: 3.0
+    unit: mm
+    source: 'est.: thin edge (not in S1 or S2)'
+    uncertainty: +-1
+  win_d:
+    value: 8.0
+    unit: mm
+    source: 'est.: round graft window diameter (S1: circular window)'
+    uncertainty: +-2
+  plate_t:
+    value: 1.5
+    unit: mm
+    source: 'est.: strike plate thickness on the thick end'
+    uncertainty: +-0.5
+plausible_features:
+- thin-end height (wedge angle)
+- strike plate size
+- window position and size
+- porous body drawn solid
+pins_down:
+- single continuous additively manufactured Ti-6Al-4V piece with a circular graft window (S1)
+- Evans wedges in small, medium and large footprints, 8-12 mm thick; this one medium, 10 mm (S2)
+- medium Evans footprint 18 mm wide by 20 mm deep; made by laser powder bed fusion (S3)
+still_guessed:
+- the thin-end height
+- window and strike plate
+model:
+  bbox_mm:
+  - 21.3
+  - 18.0
+  - 10.0
+  volume_mm3: 2092.8
+  valid_solid: true
+  mass_g_in_original_material: 9.3
+  mass_g_in_AlSi10Mg: 5.6
+  stl_triangles: 584
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 1.1
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 21.3
+      - 18.0
+      height_mm: 10.0
+      fits_full_size: true
+    D40 (39.8 mm, 15 mm tall):
+      scale: 1.4172
+      up_axis: z
+      footprint_dia_mm: 25.26
+      height_mm: 10.0
+      fits_full_size: true
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.8333
+      up_axis: y
+      footprint_dia_mm: 21.82
+      height_mm: 18.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on:
+  - T3 (112 x 51 mm, 11 mm tall)
+  - D40 (39.8 mm, 15 mm tall)
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 1.0
+  fine_features:
+  - none flagged
+  verdict: fits full size on T3 (112 x 51 mm, 11 mm tall), D40 (39.8 mm, 15 mm tall)
+files:
+  step: restor3d-tidal-osteotomy-wedge.step
+  stl: restor3d-tidal-osteotomy-wedge.stl
+  render: render.png
+section_suggestion: The whole wedge, lying flat.
+field:
+  field: medical-implants
+  regulator: FDA 510(k) K191047 (2019-11-05)
+  site: foot-ankle
+  status: production; FDA cleared 2019-11-05 [S1]

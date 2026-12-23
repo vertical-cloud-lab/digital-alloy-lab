@@ -1,0 +1,149 @@
+slug: microport-biofoam-additive-manufacturing-tibial-base-and-acetabular-shell
+part: MicroPort DYNASTY BIOFOAM acetabular shell DBFPGE54, 54 mm primary, group E (BIOFOAM additive manufacturing,
+  K170288)
+catalog_id: microport-biofoam-additive-manufacturing-tibial-base-and-acetabular-shell
+generated_utc: '2026-12-18T01:13:28Z'
+fidelity:
+  grade: B
+  reason: the outer diameter of the drawn shell (54 mm) is stated in its GUDID record (S2, DBFPGE54); the wall,
+    holes, rim and porous layer are estimates, and the row's tibial bases (not drawn) have only size numbers in
+    GUDID
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: additive manufacturing (BIOFOAM; process not detailed)
+material: Ti-6Al-4V
+sources:
+  S1:
+    title: 510(k) summary K170288, BIOFOAM Additive Manufacturing
+    org: US FDA (510(k) summary)
+    date: '2017-06-15'
+    url: https://www.accessdata.fda.gov/cdrh_docs/pdf17/K170288.pdf
+    license: US-gov public record
+    used_for: process change to additive manufacturing for BIOFOAM devices, including the DYNASTY BIOFOAM shell
+  S2:
+    title: 'GUDID record DBFPGE54: DYNASTY BF SHELL PRIMARY 54MM GROUP E'
+    org: US FDA (GUDID, via openFDA)
+    date: 2026-12
+    url: https://api.fda.gov/device/udi.json?search=version_or_model_number:%22DBFPGE54%22
+    license: US-gov public record
+    used_for: outer diameter of the drawn shell (Outer Diameter=54 Millimeter; primary shell, group E); the DYNASTY
+      BF shells are listed 46-68 mm (primary) and 46-76 mm (revision). The record lists no 510(k), so it does not
+      say whether the shell is made by the additive process
+dimensions:
+  od:
+    value: 54.0
+    unit: mm
+    source: 'S2 GUDID DBFPGE54 (stated: 54MM, Outer Diameter=54 Millimeter, group E)'
+    uncertainty: exact
+  wall:
+    value: 5.0
+    unit: mm
+    source: 'est.: comparable porous shells measure 5-6.4 mm overall (Trident II 4.96 mm, Delta TT 5.97 mm)'
+    uncertainty: +-1
+  n_holes:
+    value: 3
+    unit: count
+    source: 'est.: a primary shell with a small superior cluster of screw holes; count not published'
+    uncertainty: +-2
+  hole_polar:
+    value: 40.0
+    unit: deg
+    source: 'est.: the cluster sits 40 deg from the pole; layout not published'
+    uncertainty: +-10
+  hole_step:
+    value: 40.0
+    unit: deg
+    source: 'est.: azimuth step between neighboring holes, which leaves about 2.8 mm of metal between them at the
+      inner surface'
+    uncertainty: +-8
+  hole_d:
+    value: 6.9
+    unit: mm
+    source: 'est.: clearance for 6.5 mm bone screws'
+    uncertainty: +-0.3
+  apex_hole_d:
+    value: 6.0
+    unit: mm
+    source: 'est.: apical hole for the introducer, typical of the cup family'
+    uncertainty: +-1.5
+  rim_band:
+    value: 5.0
+    unit: mm
+    source: 'est.: liner taper seat at the rim'
+    uncertainty: +-2
+  rim_taper:
+    value: 9.0
+    unit: deg
+    source: 'est.: liner taper half-angle'
+    uncertainty: +-3
+  n_scallops:
+    value: 12
+    unit: count
+    source: 'est.: anti-rotation scallops for the liner'
+    uncertainty: +-4
+plausible_features:
+- 5 mm wall
+- three screw holes in a superior cluster, with about 2.8 mm of metal between neighbors at the inner surface
+- apex hole
+- liner taper band and scallops
+- porous BIOFOAM layer drawn solid in the envelope
+pins_down:
+- 'OD 54 mm (S2 GUDID DBFPGE54: DYNASTY BF SHELL PRIMARY 54MM GROUP E, Outer Diameter=54 Millimeter)'
+- BIOFOAM devices moved to additive manufacturing (S1)
+still_guessed:
+- wall, rim band and liner taper
+- hole count and positions
+- porous layer (no pore size or porosity is sourced)
+- material (not read)
+- whether DBFPGE54 is made by the additive process (its record lists no 510(k))
+- the tibial bases of the row are not drawn
+model:
+  bbox_mm:
+  - 53.966
+  - 53.983
+  - 26.833
+  volume_mm3: 17819.3
+  valid_solid: true
+  mass_g_in_original_material: 78.9
+  mass_g_in_AlSi10Mg: 47.6
+  stl_triangles: 3738
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.4099
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 53.97
+      - 53.98
+      height_mm: 26.83
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.559
+      up_axis: z
+      footprint_dia_mm: 54.0
+      height_mm: 26.83
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.3852
+      up_axis: z
+      footprint_dia_mm: 54.0
+      height_mm: 26.83
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.559
+  fine_features:
+  - 'smallest channel/hole 0.559 mm at 0.559 scale: near FT-1''s resolution (< 0.8 mm, est.)'
+  verdict: does not fit full size; best is 0.559x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: microport-biofoam-additive-manufacturing-tibial-base-and-acetabular-shell.step
+  stl: microport-biofoam-additive-manufacturing-tibial-base-and-acetabular-shell.stl
+  render: render.png
+section_suggestion: the polar cap inside a 35.8 mm circle, 15 mm tall, fits D40 at full size
+field:
+  field: medical-implants
+  regulator: FDA 510(k) K170288 (2017-06-15)
+  site: knee
+  status: production; FDA cleared 2017-06 [S1]

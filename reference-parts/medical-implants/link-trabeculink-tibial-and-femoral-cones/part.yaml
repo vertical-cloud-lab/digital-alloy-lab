@@ -1,0 +1,196 @@
+slug: link-trabeculink-tibial-and-femoral-cones
+part: LINK TrabecuLink tibial cone (estimated envelope)
+catalog_id: link-trabeculink-tibial-and-femoral-cones
+generated_utc: '2026-12-17T23:56:21Z'
+fidelity:
+  grade: D
+  reason: no dimensions are published; the shape is a class estimate (S3 page was seen only as a search summary)
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: EBM (electron beam melting)
+material: Ti-6Al-4V
+sources:
+  S1:
+    title: 510(k) summary K200113, LINK TrabecuLink Tibial Cones
+    org: US FDA (510(k) summary)
+    date: '2020-03-18'
+    url: https://www.accessdata.fda.gov/cdrh_docs/pdf20/K200113.pdf
+    license: US-gov public record
+    used_for: EBM Ti6Al4V, solid interior, trabecular exterior
+  S2:
+    title: 510(k) summary K201364, LINK TrabecuLink Femoral Cones
+    org: US FDA (510(k) summary)
+    date: '2020-07-17'
+    url: https://www.accessdata.fda.gov/cdrh_docs/pdf20/K201364.pdf
+    license: US-gov public record
+    used_for: femoral cones
+  S3:
+    title: TrabecuLink Augments product page (TrabecuLink structure data)
+    org: LINK Waldemar Link GmbH
+    date: '2024'
+    url: https://link-ortho.com/products/hip/trabeculink-augments
+    license: copyrighted, cited only
+    used_for: porosity 70 %, pore 610-820 um, depth 1-2 mm
+dimensions:
+  top_ML:
+    value: 54.0
+    unit: mm
+    source: 'est.: a tibial cone sits inside the proximal tibia under a tray of about 64-80 x 42-52 mm, so a mid
+      size is about 40-60 mm side to side by 30-40 mm front to back at the top; the medium cone is drawn 54 x 40
+      mm at the top, tapering to 36 x 28 mm at the bottom over 30 mm; no footprint is published'
+    uncertainty: +-6
+  top_AP:
+    value: 40.0
+    unit: mm
+    source: 'est.: a tibial cone sits inside the proximal tibia under a tray of about 64-80 x 42-52 mm, so a mid
+      size is about 40-60 mm side to side by 30-40 mm front to back at the top; the medium cone is drawn 54 x 40
+      mm at the top, tapering to 36 x 28 mm at the bottom over 30 mm; no footprint is published'
+    uncertainty: +-5
+  bot_ML:
+    value: 36.0
+    unit: mm
+    source: 'est.: a tibial cone sits inside the proximal tibia under a tray of about 64-80 x 42-52 mm, so a mid
+      size is about 40-60 mm side to side by 30-40 mm front to back at the top; the medium cone is drawn 54 x 40
+      mm at the top, tapering to 36 x 28 mm at the bottom over 30 mm; no footprint is published'
+    uncertainty: +-6
+  bot_AP:
+    value: 28.0
+    unit: mm
+    source: 'est.: a tibial cone sits inside the proximal tibia under a tray of about 64-80 x 42-52 mm, so a mid
+      size is about 40-60 mm side to side by 30-40 mm front to back at the top; the medium cone is drawn 54 x 40
+      mm at the top, tapering to 36 x 28 mm at the bottom over 30 mm; no footprint is published'
+    uncertainty: +-5
+  height:
+    value: 30.0
+    unit: mm
+    source: 'est.: a tibial cone sits inside the proximal tibia under a tray of about 64-80 x 42-52 mm, so a mid
+      size is about 40-60 mm side to side by 30-40 mm front to back at the top; the medium cone is drawn 54 x 40
+      mm at the top, tapering to 36 x 28 mm at the bottom over 30 mm; no footprint is published'
+    uncertainty: +-6
+  wall:
+    value: 4.0
+    unit: mm
+    source: 'est.: dense inner wall plus the 1-2 mm trabecular layer (S3); leaves room inside for the tray stem
+      and cement'
+    uncertainty: +-1.5
+plausible_features:
+- elliptical frustum about 54 x 40 mm at the top, inside a tibia under the tray
+- femoral cones share the same construction
+pins_down:
+- porosity 70 %, pore 610-820 um, depth 1 mm (S3)
+still_guessed:
+- envelope
+- cell type
+model:
+  bbox_mm:
+  - 53.992
+  - 39.985
+  - 30.0
+  volume_mm3: 13434.6
+  valid_solid: true
+  mass_g_in_original_material: 59.5
+  mass_g_in_AlSi10Mg: 35.9
+  stl_triangles: 664
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.3667
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 53.99
+      - 39.99
+      height_mm: 30.0
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.5
+      up_axis: z
+      footprint_dia_mm: 53.99
+      height_mm: 30.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.3852
+      up_axis: z
+      footprint_dia_mm: 53.99
+      height_mm: 30.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.5
+  fine_features:
+  - 'smallest wall 0.2 mm at 0.5 scale: near FT-1''s resolution (< 0.4 mm, est.)'
+  - 'smallest channel/hole 0.6 mm full size: near FT-1''s resolution (< 0.8 mm, est.)'
+  - 'smallest channel/hole 0.3 mm at 0.5 scale: BELOW FT-1''s resolution (< 0.4 mm, est.)'
+  verdict: does not fit full size; best is 0.5x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: link-trabeculink-tibial-and-femoral-cones.step
+  stl: link-trabeculink-tibial-and-femoral-cones.stl
+  render: render.png
+section_suggestion: a 36 x 30 mm window of the wall fits D40 at full size
+field:
+  field: medical-implants
+  regulator: FDA 510(k) K200113 (2020-03-18); K201364 (2020-07-17)
+  site: knee
+  status: production; FDA cleared 2020-03 and 2020-07 [S1][S2]
+lattice:
+  cell_type: diamond
+  why_this_cell: 'est.: TrabecuLink is a regular open trabecular structure; a diamond lattice stands in (cell not
+    published)'
+  sourced:
+    pore_um:
+      value: 715
+      source: S3 stated range 610-820 um (midpoint)
+    porosity_pct:
+      value: 70
+      source: S3 stated
+    porous_layer_mm:
+      value: 1.0
+      source: S3 stated (augments 1 mm; a cone flyer lists 2 mm)
+  model:
+    cell_type: diamond
+    cell_mm:
+    - 1.3885
+    - 1.3885
+    - 1.3885
+    strut_dia_mm: 0.3831
+    how: cell size from the sourced pore size, strut diameter from the sourced porosity
+    computed:
+      porosity_pct: 69.1
+      pore_mean_local_thickness_um: 715.0
+      pore_max_sphere_um: 749.0
+      pore_mean_intercept_um: 906.0
+    matched_pore_metric: pore_mean_local_thickness
+    cell_solid_volume_fraction_pct: 31.1
+  files:
+    cell_step: lattice/cell.step
+    cell_stl: lattice/cell.stl
+    coupon_stl: print/lattice-coupon.stl
+    render: lattice.png
+  coupon:
+    slug: link-trabeculink-tibial-and-femoral-cones
+    piece: lattice-coupon
+    scale: 1.0
+    tests: the diamond lattice at full scale (1.39 mm cell, 0.383 mm struts) on a 1.0 mm solid base
+    extent_mm:
+    - 8.0
+    - 8.0
+    - 2.0
+    volume_mm3: 65.7
+    watertight: true
+    ft1_verdict: fits full size on T3 (112 x 51 mm, 11 mm tall), D40 (39.8 mm, 15 mm tall), D25 (24.8 mm, 15 mm
+      tall)
+    ft1_best_bed: T3 (112 x 51 mm, 11 mm tall)
+    fits_full_size_on:
+    - T3 (112 x 51 mm, 11 mm tall)
+    - D40 (39.8 mm, 15 mm tall)
+    - D25 (24.8 mm, 15 mm tall)
+    fine_features:
+    - 'smallest wall 0.383 mm full size: near FT-1''s resolution (< 0.4 mm, est.)'
+    - 'smallest channel/hole 0.715 mm full size: near FT-1''s resolution (< 0.8 mm, est.)'
+    cut:
+      kind: lattice coupon
+      shape: cylinder
+      dia: 8.0
+      height: 2.0
+      base: 1.0

@@ -1,0 +1,101 @@
+slug: choicespine-triton-si-joint-fixation
+part: Triton screw 12 x 50 mm; modeled 12 x 50 mm (3D-printed Ti-6Al-4V ELI)
+catalog_id: choicespine-triton-si-joint-fixation
+generated_utc: '2026-12-18T00:09:58Z'
+fidelity:
+  grade: B
+  reason: the modeled size's envelope is stated in a public record (GUDID or the 510(k) summary); windows, teeth
+    and holes are plausible
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: 'powder bed fusion (inferred: the material is specified to ASTM F3001/F2924, the PBF Ti-6Al-4V standards)'
+material: Ti-6Al-4V ELI
+sources:
+  S1:
+    title: "510(k) summary K211449: Triton\x99 Sacroiliac Joint Fixation System"
+    org: US FDA (applicant Choice Spine, LLC)
+    date: '2021-08-31'
+    url: https://www.accessdata.fda.gov/cdrh_docs/pdf21/K211449.pdf
+    license: US-gov public record
+    used_for: device description, material and manufacturing method, performance tests, predicates
+  S2:
+    title: openFDA 510(k) database records
+    org: US FDA (openFDA)
+    date: '2026-12-17'
+    url: https://api.fda.gov/device/510k.json?search=applicant:%22Choice%20Spine%22
+    license: US-gov public record
+    used_for: K-numbers, decision dates, product codes
+dimensions:
+  major_d:
+    value: 12
+    unit: mm
+    source: S2 GUDID 'Triton,screws,S,12X50mm' (stated; diameters 8, 12, 14 mm listed)
+    uncertainty: exact
+  length:
+    value: 50
+    unit: mm
+    source: S2 (stated; 25-70 mm listed)
+    uncertainty: exact
+plausible_features:
+- ring teeth in place of a helical thread
+- tip taper
+- cannula
+- hex drive
+- cross fenestrations
+- the porous region is drawn solid in the envelope
+pins_down:
+- major_d 12 (S2 GUDID 'Triton,screws,S,12X50mm' (stated; diameters 8, 12, 14 mm listed))
+- length 50 (S2 (stated; 25-70 mm listed))
+still_guessed:
+- thread pitch and depth
+- tip, drive and fenestrations
+- porous region
+model:
+  bbox_mm:
+  - 12.0
+  - 12.0
+  - 50.0
+  volume_mm3: 3313.9
+  valid_solid: true
+  mass_g_in_original_material: 14.7
+  mass_g_in_AlSi10Mg: 8.8
+  stl_triangles: 12572
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.9167
+      up_axis: x
+      turn_deg: 0.0
+      footprint_mm:
+      - 12.0
+      - 50.0
+      height_mm: 12.0
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.7056
+      up_axis: y
+      footprint_dia_mm: 50.73
+      height_mm: 12.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.41
+      up_axis: y
+      footprint_dia_mm: 50.73
+      height_mm: 12.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: T3 (112 x 51 mm, 11 mm tall)
+  best_scale: 0.9167
+  fine_features:
+  - none flagged
+  verdict: does not fit full size; best is 0.917x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section)
+files:
+  step: choicespine-triton-si-joint-fixation.step
+  stl: choicespine-triton-si-joint-fixation.stl
+  render: render.png
+field:
+  field: medical-implants
+  regulator: FDA 510(k) K211449 (2021-08)
+  site: sacroiliac
+  status: production; FDA cleared 2021-08 [S1]
