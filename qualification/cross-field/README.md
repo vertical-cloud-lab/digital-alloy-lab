@@ -185,9 +185,10 @@ Two of them have two parts, so they are answered here as seven.
 - **The limit.** ASTM F3001 caps oxygen in Ti-6Al-4V ELI at 0.13 wt %
   ([NIST, 2021](https://doi.org/10.1016/j.addlet.2021.100023)).
 - **How fast reuse uses it up depends on the reuse schema.**
-  - Two published LPBF regimes passed 0.13 wt % at about cycle 8 ([Metals, 2020](https://doi.org/10.3390/met10121700)).
-    In one, a top-up regime, powder oxygen rose from 0.099 to 0.126 wt % over nine cycles and touched 0.130 wt % at
-    cycle 8 ([Materials, 2022](https://doi.org/10.3390/ma15062238)).
+  - Two published LPBF studies reached the limit at about cycle 8. In one, oxygen "exceeded the 0.13% limit for the
+    ELI grade after 8 recycles" ([Metals, 2020](https://doi.org/10.3390/met10121700)). In the other, a top-up regime,
+    powder oxygen rose from 0.099 to 0.126 wt % over nine cycles and touched 0.130 wt % at cycle 8
+    ([Materials, 2022](https://doi.org/10.3390/ma15062238)).
   - A certified medical-device maker topped up from the same powder lot after every build and stayed within
     specification for 175 reuses. Powder oxygen rose 8.2 % and the parts' oxygen 25.1 %
     ([IJAMT, 2026](https://doi.org/10.1007/s00170-026-19064-8)).
@@ -329,8 +330,8 @@ the desktop LPBF FT-1.
   rig at Ludwigsfelde) cover the record tests.
 - **Nuclear:**
   - Hydraulic loops and GSI-191 tests: the fuel vendor's loops (Westinghouse's GSI-191 loop in Churchill, PA, for
-    example). The full-size hydraulic loops with a public record are Korean: KAERI's PLUTO and KEPCO Nuclear Fuel's
-    debris loop ([gap 2](#gaps-from-anchors_nextmd-answered)).
+    example). The full-size loops with the most public detail are KAERI's PLUTO and KEPCO Nuclear Fuel's debris loop in
+    Korea, and CEA's HERMES loops in France ([gap 2](#gaps-from-anchors_nextmd-answered)).
   - Autoclaves: Argonne National Laboratory, Kinectrics or the vendor.
   - Irradiation and PIE: HFIR, ATR and MITR through the Nuclear Science User Facilities
     ([NSUF, 2026](https://nrds.inl.gov/dataset/d8790f41-cbdd-438a-89f1-5c2158bdfd45/resource/846661fa-0806-4917-8366-c27b809b78e2/download/nsuf-user-access-opportunities-foundations-of-irradiations-2026.pdf)), which give reactor and hot-cell access at no cost to the researcher.
@@ -713,8 +714,8 @@ Westinghouse's public route for printed fuel hardware comes from its thimble plu
 - **Nozzle tests:** CT, dye penetrant, mechanical tests, and four loop campaigns
   ([gap 2](#gaps-from-anchors_nextmd-answered)): pressure drop, debris capture, flow endurance, and GSI-191.
 - **Approval for service:** the 50.59 package, 8 lead use nozzles, one or two cycles with poolside inspections, and the
-  region-reload review. For comparison, the first printed safety-related fuel hardware, four channel fasteners at
-  Browns Ferry, stays in for three full cycles, from April 2021 to April 2027, before examination at ORNL
+  region-reload review. For comparison, four printed channel fasteners (fuel-assembly hardware) went into Browns Ferry
+  in April 2021 for three full cycles and come out in April 2027 for examination at ORNL
   ([ORNL/TM-2021/2210](https://doi.org/10.2172/1824955)).
 
 **Reduced route.** A second printed nozzle design from the same vendor, machine and powder reuses the material data
@@ -817,7 +818,7 @@ None of the three fields asks for A- or B-basis values for these parts.
   and reviews are each priced as a whole, with the reasoning in `estimate_method`.
 - **Durations** are lab queue plus run time, by judgment, with published anchors where they exist:
   - FDA's review: 112 calendar days on average (MDUFA V goal).
-  - NAMSA puts a full ISO 10993 panel at 3-18 months.
+  - NAMSA puts a full ISO 10993 panel at 3-18 months (vendor estimate).
   - A 5,000,000-cycle runout takes 6-12 days at 5-10 Hz.
   - Creep tests run for the hours they name: 10,000 h is 14 months.
   - Field validation runs at about 8,000 h a year of baseload.

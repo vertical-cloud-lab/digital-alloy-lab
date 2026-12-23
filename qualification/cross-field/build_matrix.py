@@ -1008,7 +1008,7 @@ add(P, "N1-T10", "part", "build", "G5", 8, "Fabricate and insert lead use assemb
 add(P, "N1-T11", "part", "inspection", "G5", 9, "Lead use: operation with poolside inspection at refueling outages (AMBN: four examined in fall 2025 and reinserted)",
     "fuel vendor LUA inspection plan", 2, "campaign", route="lead use assemblies", rate="R-POOLSIDE", days=(540, 1460), where="outside",
     lab="the fuel vendor's poolside inspection crew at the utility", deps="N1-T10", source="WEC-AMBN; ORNL-TM-2021-2210",
-    notes="Days: one or two fuel cycles of 18-24 months (estimate). The first printed safety-related fuel hardware, four channel fasteners at Browns Ferry, went in for three full cycles (six years, April 2021 to April 2027) before examination at ORNL.")
+    notes="Days: one or two fuel cycles of 18-24 months (estimate). For comparison, four printed channel fasteners (fuel-assembly hardware) went into Browns Ferry for three full cycles (six years, April 2021 to April 2027) before examination at ORNL.")
 add(P, "N1-T12", "part", "review", "G5", "", "Region-reload readiness review (Westinghouse targets 2028, four years after the first lead use assemblies)",
     "fuel vendor design review; 10 CFR 50.59", 1, "package", route="region reload", rate="R-REVIEW", days=(60, 180), where="outside",
     lab="fuel vendor and utility", deps="N1-T11", source="WEC-AMBN; NUC-ANCHORS")
