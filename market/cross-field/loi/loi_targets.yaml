@@ -1,0 +1,867 @@
+# Letter-of-intent targets for the six anchor parts outside aerospace (DAL issue 639, part of issue 569).
+# Source of market/cross-field/loi_targets.csv: edit here, then run
+#   python market/cross-field/loi/build_loi_targets.py
+# Same fields as the aerospace wave's market/loi_targets.yaml (DAL issue 573, PR 626).
+# Public repo: no e-mail addresses, phone numbers or street addresses; names only for people who spoke in
+# public on the part or its family (with the link), never at national labs or the lab's partner companies.
+
+parts:
+  E1-h2-burner:
+    name: Stuttgart micro-injector porous pilot burner (IN718), standing in for hydrogen-ready premix burner tips
+    catalog_folder: reference-parts/energy/stuttgart-am-micro-injector-porous-pilot (PR 618)
+    ft1_piece: whole part at full size
+    letter_part: >-
+      Printed nickel-alloy burner tips and premixer inserts for gas-turbine combustors that burn hydrogen blends,
+      with the University of Stuttgart's printed IN718 micro-injector pilot burner (0.8 mm tubes with 0.4 mm bores
+      and 250 um holes, 342 holes in all) as the public reference; first article the whole micro-injector, printed
+      at full size on FT-1.
+    qualification_route: >-
+      The turbine maker's material and process specifications under its own design authority (no FAA or NRC rule
+      applies); ASTM F3055 for printed IN718, or the maker's own specification for Hastelloy X or IN625; CT and
+      flow checks of the holes and bores, then atmospheric and high-pressure combustion-rig tests for flashback,
+      dynamics and metal temperature at each hydrogen blend, then engine validation (full test list: thread 3's
+      qualification/cross-field/test_matrix.csv, DAL issue 638).
+    they_provide: >-
+      Burner-tip requirements (metal temperature, oxidation life, flashback margin), the hydrogen blend schedule,
+      rig-test slots or rig data, a releasable reference geometry, and cost share.
+  I1-interbody-cage:
+    name: Stryker Tritanium PL posterior lumbar cage (Ti-6Al-4V), standing in for porous titanium interbody cages
+    catalog_folder: reference-parts/medical-implants/stryker-tritanium-pl-cage (PR 600)
+    ft1_piece: whole cage at full size, plus its lattice coupon
+    letter_part: >-
+      Printed porous Ti-6Al-4V ELI interbody fusion cages (lumbar and cervical), with Stryker's Tritanium PL cage
+      (28 x 9 x 9.9 mm) as the public reference; first articles the whole cage and its lattice coupon printed on
+      FT-1, with strut size and porosity measured against the design.
+    qualification_route: >-
+      FDA 510(k) as an intervertebral body fusion device (21 CFR 888.3080) under FDA's 2017 guidance on additively
+      manufactured devices, argued from a worst-case device and build orientation; ASTM F3001 (Ti-6Al-4V ELI by
+      powder-bed fusion, 0.13 wt % oxygen maximum), ASTM F2077 static and dynamic tests, ASTM F2267 subsidence,
+      porous-structure measurement (ASTM F1854), cleaning validation and ISO 10993 biocompatibility (full test
+      list: thread 3's test_matrix.csv, DAL issue 638).
+    they_provide: >-
+      One lattice design and its worst-case build data, requirements (strut size, porosity, fatigue limit), ASTM
+      F2077 test support, regulatory review, and cost share.
+  E2-cooled-vane:
+    name: Siemens Energy SGT-800 vane 1 (printed nickel superalloy), standing in for cooled first-stage vanes
+    catalog_folder: reference-parts/energy/siemens-sgt-800-am-vane-1 (PR 618; geometry grade D)
+    ft1_piece: full-size slice of the in-wall cooling; crack-susceptibility coupons
+    letter_part: >-
+      Crack-free, printable gamma-prime nickel superalloys for cooled first-stage vanes and nozzle sectors, with
+      Siemens Energy's printed SGT-800 vane 1 (more than 20 % less cooling air, 56 C cooler) as the public
+      reference; first articles crack-susceptibility coupons, creep specimens and a full-size slice of the in-wall
+      cooling (0.6-1 mm channels) printed on FT-1.
+    qualification_route: >-
+      The turbine maker's or upgrader's material specification and design authority; crack-free coupons (CT and
+      metallography), HIP and heat treatment, tensile, low-cycle fatigue and creep-rupture tests (ASTM E139) that
+      run for thousands of hours, then rig and engine or field validation, as PSM's ABD-900AM vanes (more than
+      25,000 h) and Baker Hughes' NP110 nozzle sectors (20,000 h) went (full test list: thread 3's
+      test_matrix.csv, DAL issue 638).
+    they_provide: >-
+      Alloy targets (gamma-prime fraction, creep life at temperature), creep-rupture testing or funding for it, a
+      releasable vane-slice geometry, and cost share.
+  N2-irradiation-capsule:
+    name: ORNL LPBF 316H HFIR rabbit capsule, standing in for irradiation-test capsules
+    catalog_folder: reference-parts/nuclear-fission/ornl-lpbf-316h-hfir-rabbit-irradiation-capsule (PR 589)
+    ft1_piece: whole capsule at full size (T3 plate)
+    letter_part: >-
+      Printed stainless-steel irradiation-test capsules and capsule parts (316H, 316L, then new iron-based alloys),
+      with ORNL's LPBF 316H HFIR rabbit capsule (64 x 11 x 11 mm; came out of HFIR intact after about 1 and 2 dpa)
+      as the public reference; first articles whole capsule housings and thin-wall rings printed on FT-1 in 316L
+      and in a 316H lot from the lab's atomizer.
+    qualification_route: >-
+      The test reactor's experiment safety basis (HFIR or ATR experiment authorization) under NQA-1 quality, with no
+      ASME code case needed, as ORNL showed; wall thickness, porosity by CT, leak and out-of-pile burst tests, then
+      insertion; the draft ASME Section III Division 5 code case for LPBF 316H marks the later structural uses (full
+      test list: thread 3's test_matrix.csv, DAL issue 638).
+    they_provide: >-
+      A capsule geometry and alloy they would test, the experiment safety requirements, out-of-pile test support,
+      and a named role in an NSUF proposal (a CINR access proposal for a reactor irradiation, or a rapid-turnaround
+      experiment for ion irradiation and examination).
+  I3-patient-specific:
+    name: KLS Martin IPS mandible reconstruction plate (titanium), standing in for patient-specific implants
+    catalog_folder: reference-parts/medical-implants/kls-martin-ips-implants-mandibular-reconstruction (PR 600)
+    ft1_piece: whole plate at full size (T3 plate)
+    letter_part: >-
+      Patient-specific printed titanium implants (CMF plates and meshes first, then talus and other bone
+      replacements), with KLS Martin's IPS mandible reconstruction plate (89.6 x 29.9 x 2.5 mm, cleared under
+      K163579) as the public reference; first articles whole plates and meshes printed on FT-1, each checked
+      against a stated design envelope.
+    qualification_route: >-
+      FDA 510(k) for patient-matched devices within a cleared design envelope (for example K163579, K173039 and
+      K253116), or a humanitarian device exemption for small populations (H200001, H230003); FDA's 2017 guidance on
+      additively manufactured devices; ASTM F3001 or F67 material, ASTM F382 bending for plates, dimensional
+      inspection of every part against its plan, cleaning, sterilization and ISO 10993 (full test list: thread 3's
+      test_matrix.csv, DAL issue 638).
+    they_provide: >-
+      One cleared device's design envelope (minimum wall, lattice and mass limits), the per-part inspection data
+      they would accept, de-identified or synthetic test geometries (no patient data), and test support.
+  N1-debris-filter:
+    name: Westinghouse additively manufactured bottom nozzle (AMBN, Alloy 718), standing in for debris filters
+    catalog_folder: reference-parts/nuclear-fission/westinghouse-am-bottom-nozzle-ambn-farley (PR 589; grade C)
+    ft1_piece: full-size 8 x 3-cell filter strip
+    letter_part: >-
+      Printed debris-filter strips and bottom-nozzle plates for light-water-reactor fuel (316L, Alloy 718 and
+      low-cobalt 718), with Westinghouse's AMBN (Alloy 718; debris resistance up from 65 % to 96 % in its
+      small-debris tests, at the same pressure drop) as the public reference; first articles a full-size 8 x 3-cell
+      filter strip and strut coupons from 0.3 to 1.0 mm, printed on FT-1.
+    qualification_route: >-
+      The fuel vendor's design and material specifications under 10 CFR 50 Appendix B; a 10 CFR 50.59 evaluation
+      with lead use assemblies for several cycles and post-irradiation examination (the AMBN's first lead use
+      assemblies went in in 2024, four were examined in fall 2025, and region reloads are targeted for 2028); out
+      of reactor, debris-capture and pressure-drop tests in a flow loop, strength and handling tests, and ASTM
+      F3055 for printed 718 (full test list: thread 3's test_matrix.csv, DAL issue 638).
+    they_provide: >-
+      A strut-size range and alloy (316L, 718 or low-cobalt 718) to screen, the cobalt limit they would accept,
+      debris-capture and pressure-drop test support, and requirements from their filter specifications.
+
+targets:
+  # ---------------------------------------------------------------- E1-h2-burner
+  - part_id: E1-h2-burner
+    target: Intermountain Power Agency
+    short_name: Intermountain Power Agency (IPP Renewed)
+    unit_or_program: >-
+      IPP Renewed: the two Mitsubishi Power M501JAC units (840 MW) that replaced the coal units at the
+      Intermountain Power Project
+    location: Delta, UT
+    region: utah
+    target_type: plant-owner
+    relation_to_part: >-
+      owns the turbines: IPP Renewed's two M501JAC units were delivered in 2023 and were producing power by January
+      2026, with 30 % hydrogen blending planned to begin in Q2 2026 (Turbomachinery, Jan 2026) and a goal of 100 %
+      hydrogen by 2045 (Mitsubishi Power). The hydrogen comes from the ACES Delta electrolyzers and salt caverns
+      next door. LADWP operates the site (Mitsubishi Power, 2023).
+    role_to_approach: IPP Renewed project lead at IPA, with the plant engineering staff of its operating agent (LADWP)
+    email_hook: >-
+      IPP Renewed is the first turbine plant in the region with a public path from 30 % to 100 % hydrogen, so
+      burner-tip life is your question too.
+    gain: >-
+      Earlier data on printed burner-tip alloys with more oxidation and creep margin, for the burner hardware each
+      step from 30 % toward 100 % hydrogen will need, from a Utah lab.
+    letter_volume_hint: >-
+      Two M501JAC units at Delta (840 MW), on 30 % hydrogen from 2026 toward 100 % by 2045:
+      https://power.mhi.com/regions/amer/references/IPP-Renewed
+    letter_they_provide: >-
+      A statement of need: the blend schedule, how often burner hardware is replaced, and what limits it at higher
+      blends; operating data it can release; an introduction to its turbine maker's combustion group. No purchase
+      language.
+    likelihood: 3
+    likelihood_reason: >-
+      Utah, with a public hydrogen goal; but a public agency's letter needs management sign-off, and its burner
+      hardware comes through the turbine maker. No BYU link documented.
+    value: 4
+    value_reason: >-
+      Owns the region's only turbines with a hydrogen-blend schedule and sets that schedule; it does not design or
+      buy burner tips itself.
+    confidence: partly verified
+    sources:
+      - https://power.mhi.com/regions/amer/references/IPP-Renewed
+      - https://power.mhi.com/case/america_utah
+      - https://www.turbomachinerymag.com/view/utah-hydrogen-project-links-storage-gas-turbines-and-transmission
+      - https://www.power-eng.com/gas/gas-turbines/mitsubishi-power-gas-turbines-delivered-to-intermountain-power-project-in-utah/
+    notes: >-
+      The 100 % date differs between sources: Mitsubishi Power's case page and the University of Utah (2025) give
+      2045, the January 2026 Turbomachinery article 2035. Whether blending began in Q2 2026 was not found. The same
+      units carry E2's row-1 vanes (see the E2 row). Ask with the University of Utah's flashback group, which already
+      cites the plant.
+
+  - part_id: E1-h2-burner
+    target: University of Utah
+    outreach: 8
+    short_name: University of Utah (hydrogen flashback)
+    unit_or_program: Department of Mechanical Engineering, hydrogen flashback research (NSF CAREER award, 2025)
+    location: Salt Lake City, UT
+    region: utah
+    target_type: combustion-research
+    relation_to_part: >-
+      studies the burner's failure mode: an NSF CAREER award (2025) funds simulations of boundary-layer flashback,
+      the flame running upstream along the burner wall in hydrogen-fired gas turbines. The group cites IPP
+      Renewed's gap between 30 % and 100 % hydrogen as its motivation. Its work is computational; no burner rig is
+      described.
+    role_to_approach: Assistant professor leading the flashback research
+    public_speaker: >-
+      Alex Novoselov, assistant professor of mechanical engineering, University of Utah (2025)
+    public_speaker_source: https://www.mech.utah.edu/?p=1213399
+    email_hook: >-
+      Your flashback work starts from the gap between IPP Renewed's 30 % and 100 % hydrogen, which is where a
+      printed burner tip has to survive.
+    gain: >-
+      Measured as-printed wall roughness, hole shapes and bore sizes from real printed burner tips, to set the wall
+      boundary conditions of flashback simulations, and a joint proposal with a Utah printing lab.
+    letter_they_provide: >-
+      A letter of collaboration: flashback simulations on the printed micro-injector's measured geometry and
+      roughness, student effort, and a co-investigator role; no rig.
+    likelihood: 5
+    likelihood_reason: >-
+      Utah; works on the anchor's failure mode and says so in public; academic letters of collaboration are
+      routine.
+    value: 3
+    value_reason: A modeling partner that sharpens the burner case; it does not buy or test burners.
+    confidence: verified
+    sources:
+      - https://www.mech.utah.edu/?p=1213399
+    notes: >-
+      Novoselov is quoted that current industrial turbines could run closer to 50 % hydrogen by volume, beyond which
+      the flashback risk is too high. Printed walls are rougher than machined ones, and roughness changes the
+      boundary layer the flame runs up, which makes the lab's measured surfaces useful input.
+
+  - part_id: E1-h2-burner
+    target: Colorado School of Mines
+    outreach: 8
+    short_name: Colorado School of Mines (ADAPT)
+    unit_or_program: >-
+      Alliance for the Development of Additive Processing Technologies (ADAPT) and the Department of Metallurgical
+      and Materials Engineering's work on printed Haynes 230
+    location: Golden, CO
+    region: intermountain-west
+    target_type: university
+    relation_to_part: >-
+      tests the burner's alloy class: a Mines thesis printed Haynes 230, a solid-solution nickel alloy used for
+      combustor and burner hardware, by laser powder-bed fusion and used stress-relaxation tests as a fast
+      (high-throughput) way to get its creep rates, which matched conventional creep tests. ADAPT is Mines' AM
+      research center and industry consortium.
+    role_to_approach: ADAPT's director, and the faculty lead for creep of printed nickel alloys
+    email_hook: >-
+      Your stress-relaxation shortcut for creep of printed Haynes 230 is the kind of test a burner-tip alloy screen
+      needs.
+    gain: >-
+      Printed burner-alloy coupons from small custom lots (variants of Haynes 230, IN625 and Hastelloy X) for its
+      fast creep and oxidation methods, and a joint case with a desktop printing lab.
+    letter_they_provide: >-
+      A letter of collaboration: stress-relaxation creep screening and oxidation tests of coupons the lab sends,
+      student effort, and introductions to ADAPT's member companies.
+    likelihood: 4
+    likelihood_reason: Intermountain West university with a public AM consortium; no BYU link documented.
+    value: 3
+    value_reason: A test and research partner for the burner alloy; it does not buy burners.
+    confidence: partly verified
+    sources:
+      - https://adapt.mines.edu/about-adapt/
+      - https://repository.mines.edu/server/api/core/bitstreams/db10678f-2a97-439a-bca9-d3f56e1188f4/content
+    notes: >-
+      The thesis record (repository.mines.edu) was read through a search summary, not in full. ADAPT's member list
+      was not read. The same group is the creep partner in the E2 row.
+
+  - part_id: E1-h2-burner
+    target: ACES Delta (Chevron New Energies)
+    short_name: ACES Delta (Chevron)
+    unit_or_program: Advanced Clean Energy Storage hub, the hydrogen supplier for IPP Renewed
+    location: Delta, UT
+    region: utah
+    target_type: hydrogen-supplier
+    relation_to_part: >-
+      fuels the turbines: makes hydrogen by alkaline electrolysis and stores it in salt caverns for IPP Renewed's
+      units (Turbomachinery, Jan 2026). It does not buy or make burners.
+    role_to_approach: ACES Delta operations leadership (its chief operating officer spoke on the project in 2026)
+    email_hook: >-
+      Every step IPP Renewed takes past 30 % hydrogen depends on burner hardware, and that sets how much of your
+      hydrogen it can burn.
+    gain: >-
+      A Utah materials case that helps IPP Renewed's turbines take more hydrogen sooner, which is demand for its
+      hydrogen.
+    letter_they_provide: >-
+      A letter of support stating the hydrogen supply plan for IPP Renewed and the value of burner hardware that
+      tolerates higher blends; no technical support expected.
+    likelihood: 3
+    likelihood_reason: Utah, and its business needs the turbines to burn more hydrogen; a Chevron unit needs corporate sign-off.
+    value: 2
+    value_reason: An indirect supporter; it neither buys nor tests burners.
+    confidence: partly verified
+    sources:
+      - https://www.turbomachinerymag.com/view/utah-hydrogen-project-links-storage-gas-turbines-and-transmission
+    notes: >-
+      Mitsubishi Power was a partner in ACES Delta; the January 2026 article names Chevron New Energies,
+      Mitsubishi Power Americas and IPA as the project's leads. Use only for a solicitation that values
+      regional energy-industry support.
+
+  # ---------------------------------------------------------------- I1-interbody-cage
+  - part_id: I1-interbody-cage
+    target: Nexus Spine
+    unit_or_program: Tranquil interbody fusion line (printed Ti-6Al-4V ELI; cervical, ALIF, PLIF, TLIF and DLIF)
+    location: Salt Lake City, UT
+    region: utah
+    target_type: spine-device-maker
+    relation_to_part: >-
+      makes the part class in Utah: Tranquil cages are additively manufactured from Ti-6Al-4V ELI (FDA K170297;
+      Tranquil-C K240416), designed with compliant-mechanism principles to match the stiffness of spinal trabecular
+      bone, which the company puts at about a tenth of a conventional cage's. It reported its 5,000th Tranquil
+      implantation in October 2022.
+    role_to_approach: President, or head of engineering for the Tranquil line
+    public_speaker: >-
+      David Hawkes, president, Nexus Spine (2021)
+    public_speaker_source: https://www.orthoworld.com/nexus-spine-launches-novel-spinal-implants
+    email_hook: >-
+      Tranquil sets its stiffness with printed geometry, so strut size and porosity that drift from build to build
+      matter more to you than to most.
+    gain: >-
+      Process maps of how build settings and position move strut size, porosity and stiffness in compliant
+      titanium lattices, from a Utah lab, to shrink the worst-case test matrix for new Tranquil sizes.
+    letter_volume_hint: >-
+      5,000 Tranquil implantations by October 2022:
+      https://www.businesswire.com/news/home/20221011005469/en
+    letter_they_provide: >-
+      One lattice or flexure design and its worst-case build data, stiffness and fatigue requirements, ASTM F2077
+      results to compare against, and in-kind engineering.
+    likelihood: 4
+    likelihood_reason: >-
+      Utah, small and design-led, and its product depends on lattice stiffness; no BYU link documented (its patent
+      on a compliant interbody spacer names inventors, not BYU).
+    value: 5
+    value_reason: Makes printed titanium interbody cages in Utah, the exact part class.
+    confidence: verified
+    sources:
+      - https://www.accessdata.fda.gov/cdrh_docs/pdf17/K170297.pdf
+      - https://www.accessdata.fda.gov/cdrh_docs/pdf24/K240416.pdf
+      - https://www.businesswire.com/news/home/20221011005469/en
+      - https://www.orthoworld.com/nexus-spine-launches-novel-spinal-implants
+      - https://patentsgazette.uspto.gov/week16/OG/html/1533-4/US12279967-20250422.html
+    notes: >-
+      Who prints Tranquil cages (in-house or a contract printer) is not public; ask on the call. A September 2025
+      release was datelined Draper, Utah. Score likelihood 5 if a BYU or Utah contact can introduce the lab.
+
+  - part_id: I1-interbody-cage
+    target: Innovasis
+    unit_or_program: Printed titanium interbody devices (TxTi; AxTiHA and TxTiHA with HAnano surface)
+    location: Salt Lake City, UT
+    region: utah
+    target_type: spine-device-maker
+    relation_to_part: >-
+      makes the part class in Utah: its TxTi transforaminal cage is printed from Ti-6Al-4V ELI with a honeycomb
+      structure (FDA K183064, 2019). In 2020 it cleared porous printed cages coated with Promimic's HAnano surface,
+      the AxTiHA stand-alone ALIF (up to 66 % porous) and the TxTiHA TLIF (up to 61 %), and it launched AxTiHA in
+      2022.
+    role_to_approach: Vice president of engineering or R&D
+    email_hook: >-
+      Your printed TxTi and AxTiHA cages put porosity numbers on the label, and those numbers depend on build
+      settings and position.
+    gain: >-
+      Data on how build settings and position move porosity and strut size in its printed cages, to support line
+      extensions under FDA's worst-case approach, from a lab a few miles away.
+    letter_they_provide: >-
+      A lattice design and its worst-case build data, porosity and fatigue requirements, ASTM F2077 results to
+      compare against, and in-kind engineering.
+    likelihood: 4
+    likelihood_reason: Salt Lake City spine maker with several printed cages; no BYU link documented.
+    value: 5
+    value_reason: Makes printed titanium interbody cages in Utah, the exact part class.
+    confidence: verified
+    sources:
+      - https://www.accessdata.fda.gov/cdrh_docs/pdf18/K183064.pdf
+      - https://www.orthoworld.com/innovasis-gains-fda-510k-for-interbody-fusion-devices-with-hanano-surface-technology/
+      - https://bonezonepub.com/2022/02/08/innovasis-launches-3d-printed-stand-alone-titanium-alif-with-hanano-surface/
+    notes: Who prints its cages is not public; ask on the call.
+
+  - part_id: I1-interbody-cage
+    target: Xtant Medical
+    unit_or_program: Fortilink interbody family with TiPlus technology (Fortilink-C, -A, -TS and -TC)
+    location: Belgrade, MT
+    region: intermountain-west
+    target_type: spine-device-maker
+    relation_to_part: >-
+      sells the part class: Fortilink cages with TiPlus are made by selective laser melting from implant-grade
+      Ti-6Al-4V, with a porous diamond lattice (650 um pores, about 70 % porosity), per its own brochure. The FDA's
+      device database lists a Dutch company, Baat Medical Products, as the labeler of at least one Fortilink-TC
+      entry, so the printing may be done abroad.
+    role_to_approach: Head of R&D or product development for spine hardware
+    email_hook: >-
+      Your Fortilink TiPlus cages are laser-melted titanium with 650 um pores, the lattice scale our printer and
+      monitoring are built to study.
+    gain: >-
+      A US source of lattice process data, and possibly a second, regional printing route, for its laser-melted
+      cages.
+    letter_they_provide: >-
+      One lattice design and its worst-case build data, porosity and fatigue requirements, and help with ASTM
+      F2077 tests.
+    likelihood: 3
+    likelihood_reason: Intermountain West and public; but its cages may be designed and printed by a partner abroad.
+    value: 5
+    value_reason: Sells printed titanium interbody cages, the exact part class.
+    confidence: partly verified
+    sources:
+      - https://xtantmedical.com/app/uploads/2023/11/INT_Fortilink-TiPlus-Family_MKT-MRK-000128-RevA_ss.pdf
+      - https://xtantmedical.com/product/fortilink-c-ibf-with-tiplus-technology/
+      - https://accessgudid.nlm.nih.gov/devices/08720246785968
+    notes: >-
+      The synthesis named Xtant as I1's regional buyer. Who designs and prints TiPlus (Xtant or Baat Medical) is
+      the first question for the call; if it is Baat, Xtant can still state the need and volume.
+
+  - part_id: I1-interbody-cage
+    target: Highridge Medical
+    unit_or_program: TrellOss-C SA porous titanium interbody system (stand-alone anterior cervical)
+    location: Westminster, CO
+    region: intermountain-west
+    target_type: spine-device-maker
+    relation_to_part: >-
+      sells the part class: TrellOss-C SA is a printed titanium cervical cage with a 70 % porous scaffold (300, 500
+      and 700 um pores) and a 7 um surface texture. Highridge is the spine business formerly part of ZimVie, now
+      privately owned, and added expandable cages bought from Accelus in 2025.
+    role_to_approach: Head of R&D or product development for interbody devices
+    email_hook: >-
+      TrellOss-C SA mixes 300, 500 and 700 um pores in one printed cage, which is where build settings move pore
+      size the most.
+    gain: >-
+      Process data on mixed-pore titanium lattices and on keeping pore sizes on target across a build, from a lab in
+      the region.
+    letter_they_provide: >-
+      A lattice design and its worst-case build data, pore-size and fatigue requirements, and ASTM F2077 data to
+      compare against.
+    likelihood: 3
+    likelihood_reason: Colorado; a mid-size private company with in-house engineering; no BYU link documented.
+    value: 5
+    value_reason: Sells printed titanium interbody cages, the exact part class.
+    confidence: partly verified
+    sources:
+      - https://thespinemarketgroup.com/trelloss-c-sa-porous-ti-interbody-system
+      - https://hig.com/?p=17838
+    notes: >-
+      The product page is a third-party catalog (The Spine Market Group); the 510(k) number was not found. Who
+      prints the cage is not public.
+
+  - part_id: I1-interbody-cage
+    target: Empirical Technologies
+    short_name: Empirical Technologies (Empirical Testing)
+    unit_or_program: Mechanical testing and regulatory services for medical devices, including ASTM F2077
+    location: Colorado Springs, CO
+    region: intermountain-west
+    target_type: materials-test-lab
+    relation_to_part: >-
+      runs the qualifying test: it tests spinal implants to ASTM F2077 and says it supported the FDA clearance of a
+      lumbar cage with those tests, under an ISO/IEC 17025:2017 accredited framework (company page). Its staff
+      published on spinal implant testing at ASTM in 2012, as Empirical Testing Corp.
+    role_to_approach: Director of testing services or business development
+    email_hook: >-
+      You run ASTM F2077 for spine makers, so you see which printed cages pass and which do not.
+    gain: >-
+      A pipeline of printed-cage test work, and joint data on how lattice defects show up in F2077 fatigue.
+    letter_they_provide: >-
+      A letter of commitment to run ASTM F2077 static and dynamic tests on the lab's printed cages at a stated
+      rate, and advice on worst-case selection.
+    likelihood: 4
+    likelihood_reason: Intermountain West test lab; test vendors sign letters of commitment readily.
+    value: 4
+    value_reason: Owns the qualifying test for the part.
+    confidence: partly verified
+    sources:
+      - https://mtec-sc.org/life-sciences/empirical-technologies-corporation
+      - https://www.mddionline.com/testing/testing-services-provider-has-roots-in-product-design
+      - https://store.astm.org/stp153520120016.html
+    notes: >-
+      Its claims (the clearance supported, the accreditation) are the company's own and were not checked against
+      the certificate. Put any quoted test rate in the private folder, not here.
+
+  - part_id: I1-interbody-cage
+    target: 3D Systems
+    short_name: 3D Systems (Littleton)
+    unit_or_program: Healthcare business, FDA-registered and ISO 13485-certified device manufacturing in Littleton
+    location: Littleton, CO
+    region: intermountain-west
+    target_type: medical-contract-manufacturer
+    relation_to_part: >-
+      prints implants: makes FDA-cleared printed medical devices in Littleton (its titanium surgical guides, 2020,
+      and its VSP PEEK cranial implant, 2024) and helped develop Walter Reed's printed titanium cranial plates
+      (K253116, 2026). Whether it prints titanium cages for spine makers today was not confirmed.
+    role_to_approach: Head of healthcare manufacturing or of medical-device applications engineering
+    email_hook: >-
+      Littleton already prints cleared medical devices, so you know what a validated lattice process costs to keep.
+    gain: >-
+      Alloy and lattice process data from small powder lots, without tying up production machines.
+    letter_they_provide: >-
+      Requirements for lattice coupons, comparison prints on its machines, and process-validation experience.
+    likelihood: 3
+    likelihood_reason: Colorado; a printer maker may treat the lab as a customer or a competitor.
+    value: 4
+    value_reason: A regional maker of printed medical devices; its spine work is not confirmed.
+    confidence: partly verified
+    sources:
+      - https://3dprint.com/308737/3d-systems-brings-3d-printed-vsp-peek-cranial-implant-to-the-u-s-with-fda-clearance/
+      - https://www.sme.org/technologies/articles/2020/october/3d-systems-announces-fda-clearance-for-products/
+      - https://dha.mil/News/2026/07/20/14/46/A-perfect-fit
+    notes: Its stronger tie is to I3 (see that row).
+
+  # ---------------------------------------------------------------- E2-cooled-vane
+  - part_id: E2-cooled-vane
+    target: Colorado School of Mines
+    outreach: 8
+    short_name: Colorado School of Mines (ADAPT)
+    unit_or_program: >-
+      ADAPT and the Department of Metallurgical and Materials Engineering (creep of printed nickel alloys)
+    location: Golden, CO
+    region: intermountain-west
+    target_type: university
+    relation_to_part: >-
+      tests creep fast: a Mines thesis on laser-printed Haynes 230 showed that stress-relaxation tests give minimum
+      creep rates that match conventional creep tests, a high-throughput route to the creep data that dominates
+      vane qualification. ADAPT is Mines' AM research center and industry consortium.
+    role_to_approach: ADAPT's director, and the faculty lead for creep of printed nickel alloys
+    email_hook: >-
+      Your stress-relaxation shortcut for creep of printed nickel alloys is what a vane-alloy screen needs before
+      anyone starts a multi-year rupture test.
+    gain: >-
+      Crack-free gamma-prime coupons from small custom lots to extend its fast creep method to vane alloys, and a
+      joint case for DOE turbine-materials calls.
+    letter_they_provide: >-
+      A letter of collaboration: stress-relaxation creep screening of the lab's alloys, conventional creep-rupture
+      frames if it has them, and student effort.
+    likelihood: 4
+    likelihood_reason: Intermountain West university with a public AM consortium; no BYU link documented.
+    value: 4
+    value_reason: Could run the creep screening that decides which alloys earn long rupture tests.
+    confidence: partly verified
+    sources:
+      - https://adapt.mines.edu/about-adapt/
+      - https://repository.mines.edu/server/api/core/bitstreams/db10678f-2a97-439a-bca9-d3f56e1188f4/content
+    notes: >-
+      ANCHORS_NEXT names a creep-testing partner as E2's missing letter. Stress relaxation screens creep rates; it
+      does not replace rupture tests for qualification. Whether Mines has free creep-rupture frames is not public.
+
+  - part_id: E2-cooled-vane
+    target: Utah State University
+    outreach: 8
+    short_name: Utah State University (high-throughput creep)
+    unit_or_program: Department of Mechanical and Aerospace Engineering, high-throughput creep testing with digital image correlation
+    location: Logan, UT
+    region: utah
+    target_type: university
+    relation_to_part: >-
+      tests creep fast: a 2026 USU dissertation built a series creep test that loads four small specimens end to
+      end at once, each watched by its own camera, validated it on 316L, applied it to laser-printed 316L, and
+      tied porosity (by CT) to creep, with up to four times the throughput of one-at-a-time tests.
+    role_to_approach: Faculty lead of the high-throughput creep work in Mechanical and Aerospace Engineering
+    email_hook: >-
+      Your four-specimen creep rig is the fastest way we know to rank printed alloys before the long rupture
+      tests.
+    gain: >-
+      Printed nickel-superalloy specimens to take the method to vane temperatures, and a Utah partner for DOE
+      turbine and nuclear materials calls.
+    letter_they_provide: >-
+      A letter of collaboration: high-throughput creep screening of the lab's coupons at agreed temperatures, CT
+      of porosity, and student effort.
+    likelihood: 5
+    likelihood_reason: Utah, academic, and already testing printed metal in creep.
+    value: 3
+    value_reason: A screening partner; superalloy temperatures (above 900 C) may need furnace upgrades, and it is not a buyer.
+    confidence: partly verified
+    sources:
+      - https://digitalcommons.usu.edu/etd2023/809
+    notes: >-
+      The dissertation is on 316L, so the same group is a stronger fit for N2 (see that row). Whether its frames
+      reach vane temperatures is not stated.
+
+  - part_id: E2-cooled-vane
+    target: Intermountain Power Agency
+    short_name: Intermountain Power Agency (IPP Renewed)
+    unit_or_program: IPP Renewed's two Mitsubishi Power M501JAC units, hot-gas-path parts
+    location: Delta, UT
+    region: utah
+    target_type: plant-owner
+    relation_to_part: >-
+      owns turbines that use the part: each M501JAC carries cooled first-stage vanes that are replaced or
+      refurbished at hot-gas-path inspections. No public source shows IPA buying vanes itself; they come through
+      the turbine maker.
+    role_to_approach: IPP Renewed project lead at IPA, with the operating agent's (LADWP's) plant engineering
+    email_hook: >-
+      IPP Renewed's turbines will run hotter-burning hydrogen blends for decades, and their first-stage vanes set
+      the inspection interval.
+    gain: >-
+      A regional voice in the alloy work that decides how long hot-section parts last on hydrogen blends.
+    letter_they_provide: >-
+      A statement of need: inspection intervals and the cost of hot-gas-path outages, as far as it can release them.
+    likelihood: 3
+    likelihood_reason: Utah, public hydrogen goal; agency sign-off needed; parts come through the turbine maker.
+    value: 3
+    value_reason: A credible end user; the regional tie to vanes is weak (ANCHORS_NEXT says so).
+    confidence: partly verified
+    sources:
+      - https://power.mhi.com/regions/amer/references/IPP-Renewed
+      - https://www.turbomachinerymag.com/view/utah-hydrogen-project-links-storage-gas-turbines-and-transmission
+    notes: Ask together with the E1 letter, as one statement of need for hydrogen-ready hot-section parts.
+
+  # ---------------------------------------------------------------- N2-irradiation-capsule
+  - part_id: N2-irradiation-capsule
+    target: Idaho National Laboratory
+    short_name: Idaho National Laboratory (ATR experiments)
+    unit_or_program: Advanced Test Reactor (ATR) experiment design and irradiation testing
+    location: Idaho Falls, ID
+    region: intermountain-west
+    target_type: gov-lab
+    national_lab: true
+    relation_to_part: >-
+      runs the reactor the capsule would go into: ATR runs about four 60-day cycles a year with 77 test positions
+      (DOE-NE, 2025). INL has received printed 316H liners from ORNL for molten-salt tests in ATR (FY2026) and uses
+      drop-in capsules in ATR to irradiate 316H containment alloy for Kairos Power. The field file records no
+      printed capsule in ATR yet.
+    role_to_approach: ATR experiment design lead (irradiation test engineering), through the NSUF technical lead for ATR
+    email_hook: >-
+      HFIR has accepted printed capsules as pressure boundaries; we would like to know what ATR's experiment safety
+      basis would need for one.
+    gain: >-
+      Lower-cost capsule hardware in the alloys its users want to test, and a printed capsule qualified for ATR
+      that later users can reuse.
+    letter_they_provide: >-
+      The experiment safety basis requirements for a printed capsule in ATR (wall, material records, tests), a
+      review of the design, and a facility feasibility statement for an NSUF proposal; no endorsement.
+    likelihood: 3
+    likelihood_reason: >-
+      Intermountain West; INL works with universities through NSUF every year, but a national-lab letter needs its
+      own approvals and a funded program behind it.
+    value: 5
+    value_reason: Owns the reactor and the experiment safety basis the part must pass.
+    confidence: partly verified
+    sources:
+      - https://www.energy.gov/ne/articles/7-fast-facts-about-idaho-national-laboratorys-advanced-test-reactor
+      - https://www.osti.gov/biblio/3413706
+      - https://id.energy.gov/Home/DownloadDocument/3622
+    notes: >-
+      Role only (national lab). The synthesis proposed an NSUF rapid-turnaround experiment (RTE) as the funding
+      route. NSUF's May 2026 RTE slides say irradiations that need ATR, MITR, TREAT or HFIR are outside RTEs, so a
+      capsule irradiation goes through the CINR call's NSUF access topic; an RTE can fund ion irradiation and
+      examination of printed coupons first (see the NSUF row).
+
+  - part_id: N2-irradiation-capsule
+    target: Nuclear Science User Facilities (DOE, at INL)
+    short_name: NSUF
+    unit_or_program: NSUF user access (CINR access-only topic and rapid-turnaround experiments)
+    location: Idaho Falls, ID
+    region: intermountain-west
+    target_type: research-program
+    national_lab: true
+    relation_to_part: >-
+      funds the access: NSUF gives researchers reactor, ion and gamma irradiations and post-irradiation examination
+      at no cost, through the CINR call (its access-only topic, open to university-, lab- or industry-led teams)
+      and through rapid-turnaround experiments (RTEs). Its May 2026 slides say irradiations that need ATR, MITR,
+      TREAT or HFIR are outside RTEs. In FY2025, industry PIs won 3 of 3 RTE proposals and 4 of 6 Super RTE
+      proposals.
+    role_to_approach: NSUF user-access office (the RTE administrator and the CINR access lead)
+    email_hook: >-
+      A capsule printed from a candidate alloy is both the hardware and a specimen, which suits NSUF's users.
+    gain: >-
+      Capsules and specimens made in the alloys its users want to test, from small powder lots.
+    letter_they_provide: >-
+      Advice on which route fits (CINR access for an ATR or HFIR irradiation; an RTE for ion irradiation and
+      examination of printed coupons), and a feasibility review by the partner facility before submission.
+    likelihood: 3
+    likelihood_reason: >-
+      Intermountain West and open to all US researchers; but NSUF reviews proposals rather than signing letters,
+      so its part is a feasibility check.
+    value: 4
+    value_reason: The funding route for the irradiation that qualifies a capsule.
+    confidence: verified
+    sources:
+      - https://nrds.inl.gov/dataset/ae5f9832-9b89-4809-892c-39e0ba2f30a5/resource/1cbdadd5-140d-40c7-b1c0-43dd3a2ef14e/download/swartz-rte-presentation-annual-program-review-5.6.2026.pdf
+      - https://nrds.inl.gov/dataset/d8790f41-cbdd-438a-89f1-5c2158bdfd45/resource/846661fa-0806-4917-8366-c27b809b78e2/download/nsuf-user-access-opportunities-foundations-of-irradiations-2026.pdf
+    notes: >-
+      Role only (run by INL). The slides warn that proposals fail when the PI has not contacted the facility before
+      submitting. NSUF's sample library already holds printed 316L specimens irradiated in ATR, which an RTE could
+      examine next to the lab's unirradiated prints. The FY2027 traditional RTE call closed 9 November 2026; a
+      Super RTE call is expected in April 2027.
+
+  - part_id: N2-irradiation-capsule
+    target: Utah State University
+    outreach: 8
+    short_name: Utah State University (high-throughput creep)
+    unit_or_program: Department of Mechanical and Aerospace Engineering, high-throughput creep testing with digital image correlation
+    location: Logan, UT
+    region: utah
+    target_type: university
+    relation_to_part: >-
+      tests the capsule's material: a 2026 USU dissertation built a four-specimen series creep test, applied it to
+      laser-printed 316L, and tied porosity measured by CT to creep life, with up to four times the throughput of
+      one-at-a-time tests. Capsule walls see 600-700 C in some experiments, so creep of the printed wall matters.
+    role_to_approach: Faculty lead of the high-throughput creep work in Mechanical and Aerospace Engineering
+    email_hook: >-
+      Your dissertation tied porosity in printed 316L to creep, which is the question for a printed capsule wall at
+      temperature.
+    gain: >-
+      Printed 316L and 316H specimens with known process records, and a Utah partner on NSUF and NEUP proposals.
+    letter_they_provide: >-
+      A letter of collaboration: creep screening of printed capsule-wall specimens, CT of porosity, and student
+      effort; co-author of an NSUF proposal.
+    likelihood: 5
+    likelihood_reason: Utah, academic, and already testing printed 316L.
+    value: 3
+    value_reason: An out-of-pile test partner; it does not buy capsules.
+    confidence: verified
+    sources:
+      - https://digitalcommons.usu.edu/etd2023/809
+    notes: University faculty may be named once a source shows them speaking on this work; the dissertation lists its committee only.
+
+  - part_id: N2-irradiation-capsule
+    target: Kairos Power
+    short_name: Kairos Power (Albuquerque campus)
+    unit_or_program: Materials and component development; Albuquerque manufacturing campus (Hermes components, salt production)
+    location: Albuquerque, NM; Alameda, CA
+    region: intermountain-west
+    target_type: advanced-reactor-developer
+    relation_to_part: >-
+      irradiates the alloy: INL's documents describe a drop-in ATR capsule to irradiate 316H containment alloy and
+      its 16-8-2 weld metal for Kairos's reactor concepts. ORNL printed a salt-pump impeller for Kairos (2020). Its
+      Albuquerque campus builds reactor components and pressure vessels for the Hermes reactors and is setting up
+      Flibe salt production.
+    role_to_approach: Head of materials (irradiation testing and qualification), with the Albuquerque manufacturing lead
+    email_hook: >-
+      Your 316H irradiations in ATR use drop-in capsules, and a printed capsule in the alloy under test is both
+      hardware and specimen.
+    gain: >-
+      Capsules and specimens in 316H and successor alloys from small lots, and printed-part data for later
+      components.
+    letter_they_provide: >-
+      Requirements for capsules it would use (alloy, wall, temperature), out-of-pile salt compatibility tests,
+      and a named user role in an NSUF proposal.
+    likelihood: 3
+    likelihood_reason: >-
+      Intermountain West site and a public user of 316H irradiation capsules; a fast-moving private company with its
+      own suppliers.
+    value: 4
+    value_reason: A repeat user of irradiation capsules in the anchor's alloy.
+    confidence: partly verified
+    sources:
+      - https://id.energy.gov/Home/DownloadDocument/3622
+      - https://kairospower.com/newmexico
+      - https://ornl.gov/organization-news/ornl-3d-prints-key-component-kairos-powers-new-molten-salt-reactor
+    notes: >-
+      The INL document was read through a search summary. Kairos's irradiation work is led from Alameda; the
+      region is the Albuquerque campus.
+
+  # ---------------------------------------------------------------- I3-patient-specific
+  - part_id: I3-patient-specific
+    target: Paragon 28 (Zimmer Biomet)
+    unit_or_program: Patient Specific Talus Spacer (HDE H200001) and the foot and ankle business, now part of Zimmer Biomet
+    location: Englewood, CO
+    region: intermountain-west
+    target_type: patient-specific-device-maker
+    relation_to_part: >-
+      makes a patient-specific printed implant: Paragon 28 holds the humanitarian device exemption for the printed
+      Patient Specific Talus Spacer (H200001, 2021), designed from each patient's CT; a titanium version with a TiN
+      coating took a second approval in 2021. Zimmer Biomet completed its acquisition of Paragon 28 in April 2025.
+    role_to_approach: Head of patient-specific engineering or R&D for foot and ankle
+    email_hook: >-
+      Your talus spacer is printed once per patient, so every part has to be shown inside its envelope.
+    gain: >-
+      A way to check each new geometry against its design envelope from in-process data, and titanium process data
+      as it moves implants from cobalt-chromium to titanium.
+    letter_they_provide: >-
+      The talus spacer's design-envelope limits (as far as releasable), the per-part inspection it accepts, and a
+      de-identified test geometry.
+    likelihood: 3
+    likelihood_reason: >-
+      Colorado; but now inside a large company, where letters need corporate approval; no BYU link documented.
+    value: 5
+    value_reason: Holds a patient-specific printed implant approval, the exact part class.
+    confidence: verified
+    sources:
+      - https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfhde/hde.cfm?id=H200001
+      - https://www.businesswire.com/news/home/20211213005859/en
+      - https://investor.zimmerbiomet.com/news-and-events/news/2025/04-21-2025-140129567
+    notes: >-
+      The talus spacer is cobalt-chromium (one version titanium), outside FT-1's first two powders, so open with
+      titanium CMF-style plates and the envelope check, as ANCHORS_NEXT advises.
+
+  - part_id: I3-patient-specific
+    target: 3D Systems
+    short_name: 3D Systems (Littleton)
+    unit_or_program: Healthcare business (VSP virtual surgical planning and printed devices), Littleton device manufacturing
+    location: Littleton, CO
+    region: intermountain-west
+    target_type: patient-specific-device-maker
+    relation_to_part: >-
+      makes patient-specific devices: its Littleton site plans surgeries and prints patient-specific devices,
+      including FDA-cleared titanium surgical guides (2020), the VSP PEEK cranial implant (2024) and a titanium
+      palatal splint (K261826), and it supported Walter Reed's printed titanium cranial plate (K253116, 2026).
+    role_to_approach: Head of VSP (virtual surgical planning) operations or of healthcare R&D
+    email_hook: >-
+      Your Littleton team plans and prints patient-specific devices one case at a time, the same lot-of-one problem
+      we are modeling.
+    gain: >-
+      Per-part envelope checks from in-process data, and titanium process data from small powder lots.
+    letter_they_provide: >-
+      A design envelope for a titanium CMF device, the per-part inspection it accepts, de-identified test
+      geometries, and comparison prints.
+    likelihood: 3
+    likelihood_reason: Colorado; a printer maker may treat the lab as a customer or competitor.
+    value: 5
+    value_reason: Designs and prints patient-specific devices in the region.
+    confidence: partly verified
+    sources:
+      - https://www.accessdata.fda.gov/cdrh_docs/pdf26/K261826.pdf
+      - https://3dprint.com/308737/3d-systems-brings-3d-printed-vsp-peek-cranial-implant-to-the-u-s-with-fda-clearance/
+      - https://www.sme.org/technologies/articles/2020/october/3d-systems-announces-fda-clearance-for-products/
+      - https://dha.mil/News/2026/07/20/14/46/A-perfect-fit
+    notes: K261826 was found through a search; its device name (VSP System, titanium palatal splint) was not read in the PDF.
+
+  # ---------------------------------------------------------------- N1-debris-filter
+  - part_id: N1-debris-filter
+    target: Arizona Public Service
+    short_name: Arizona Public Service (Palo Verde)
+    unit_or_program: Palo Verde Generating Station, nuclear fuel management and fuel reliability
+    location: Tonopah, AZ
+    region: intermountain-west
+    target_type: nuclear-utility
+    relation_to_part: >-
+      buys the part with its fuel: Palo Verde's three Combustion Engineering units burn Westinghouse fuel (World
+      Nuclear News, 2015), and APS asked the NRC in 2018 to license Framatome fuel as well (APS letter to the NRC,
+      2019). Neither source names the bottom nozzle. It is the region's only operating nuclear plant.
+    role_to_approach: Nuclear fuel management or fuel reliability engineering lead
+    email_hook: >-
+      Palo Verde chooses debris features with its fuel vendor at each reload, and debris fretting is still a leading
+      cause of PWR fuel failures.
+    gain: >-
+      A say in finer, stronger debris filters before its vendors offer them for region reloads, and data it can take
+      to its fuel vendors.
+    letter_volume_hint: >-
+      Three units of 241 fuel assemblies each, about a third replaced every 18 months, so roughly 160 new
+      assemblies a year, each with one bottom nozzle (est.)
+    letter_they_provide: >-
+      A statement of its debris-failure history as far as releasable, its interest in a finer filter at reload,
+      the acceptance route it would expect from a vendor, and a technical contact.
+    likelihood: 3
+    likelihood_reason: >-
+      Intermountain West and the only regional buyer; utilities are cautious and choose fuel features with their
+      vendor.
+    value: 5
+    value_reason: Buys a bottom nozzle with every fuel assembly it loads.
+    confidence: partly verified
+    sources:
+      - https://world-nuclear-news.org/articles/next-generation-fuel-for-palo-verde
+      - https://www.nrc.gov/docs/ML1933/ML19331A361.pdf
+    notes: >-
+      241 assemblies per core is the System 80 design value, not read from a Palo Verde document. No source tied
+      Palo Verde to debris-caused failures. Co-owners (Salt River Project, PNM and others) are in coverage.md.
+
+  - part_id: N1-debris-filter
+    target: Utah State University
+    outreach: 8
+    short_name: Utah State University (Experimental Fluid Dynamics Lab)
+    unit_or_program: Experimental Fluid Dynamics Laboratory, Mechanical and Aerospace Engineering (CFD validation experiments)
+    location: Logan, UT
+    region: utah
+    target_type: flow-test-lab
+    sector: university
+    relation_to_part: >-
+      could run the missing flow test: the lab built DOE NEUP-funded validation experiments on flow through nuclear
+      fuel rod bundles (natural convection in a 2 x 2 rod array with swirl vanes) and a rotatable buoyancy tunnel,
+      and its lead gave a keynote on CFD validation experiments at NURETH-16. ANCHORS_NEXT notes that debris
+      capture and pressure drop need a flow loop and that the field file names none.
+    role_to_approach: Director of the Experimental Fluid Dynamics Laboratory
+    public_speaker: >-
+      Barton Smith, professor of mechanical and aerospace engineering, Utah State University (NURETH-16 keynote, 2015)
+    public_speaker_source: https://glc.ans.org/nureth-16/data/papers/Keynotelecturesmithrev.pdf
+    email_hook: >-
+      Your rod-bundle validation experiments are the closest thing in the region to the flow loop a printed debris
+      filter needs.
+    gain: >-
+      A new validation case (pressure drop and debris capture across printed filters of known strut size) and a
+      joint NEUP proposal.
+    letter_they_provide: >-
+      A letter of collaboration: design and run pressure-drop and debris-capture tests on printed filter strips,
+      with validation-grade uncertainty, and student effort.
+    likelihood: 4
+    likelihood_reason: Utah, academic, with NEUP experience in fuel-bundle flows.
+    value: 3
+    value_reason: Supplies the hydraulic data node; it does not buy filters.
+    confidence: partly verified
+    sources:
+      - https://www.osti.gov/servlets/purl/1329191
+      - https://glc.ans.org/nureth-16/data/papers/Keynotelecturesmithrev.pdf
+      - https://archive.aps.org/dfd/2016/d10/10
+    notes: >-
+      Its rod-bundle work was natural convection at low speed; a filter test at reactor-like flow rates would need
+      a new rig, which the letter can propose.
