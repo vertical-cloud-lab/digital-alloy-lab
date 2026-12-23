@@ -1,0 +1,2377 @@
+1
+00:00:00,350 --> 00:00:05,609
+Chapter 3 is the mechanical assembly of
+FT-1, in the order a person would fit the
+
+2
+00:00:05,609 --> 00:00:05,998
+parts.
+
+3
+00:00:06,218 --> 00:00:12,407
+It runs through 4 states, S1, S2, FT-0 and
+FT-1, and shows every fastener, seal and
+
+4
+00:00:12,407 --> 00:00:14,867
+fitting with its tool and torque.
+
+5
+00:00:15,750 --> 00:00:19,074
+S1 builds the frame and hangs the optics
+over the deck.
+
+6
+00:00:19,294 --> 00:00:21,888
+S2 closes a stainless box around the beam.
+
+7
+00:00:22,108 --> 00:00:27,398
+FT-0 puts in the heated cassette for the
+first single tracks, and FT-1 adds the
+
+8
+00:00:27,398 --> 00:00:29,809
+piston, the recoater and the hopper.
+
+9
+00:00:30,029 --> 00:00:33,826
+Cables, the cabinet's wiring and the gas
+lines are chapter 4.
+
+10
+00:00:34,046 --> 00:00:37,668
+The bench, its anchors and the fiber
+mast's base are chapter 5.
+
+11
+00:00:37,888 --> 00:00:41,351
+FT-1T3 and FT-1V are out of scope.
+
+12
+00:00:42,217 --> 00:00:47,414
+The order is the one video version 4 used:
+steps generated from the CAD model, each
+
+13
+00:00:47,414 --> 00:00:52,111
+with its prerequisites, tool and
+fasteners, and a render gate that fails if
+
+14
+00:00:52,111 --> 00:00:55,617
+a part goes in before what it rests on or
+blocks a tool.
+
+15
+00:00:55,837 --> 00:00:56,820
+The gate passed.
+
+16
+00:00:57,040 --> 00:01:02,528
+From S1 to FT-1 there are 822 assembly
+steps after unpacking.
+
+17
+00:01:03,383 --> 00:01:07,350
+These are all the tools the procedure
+names from S1 to FT-1.
+
+18
+00:01:07,570 --> 00:01:12,199
+Every screw is driven with a plain hex key
+or wrench, because no torque is set for
+
+19
+00:01:12,199 --> 00:01:12,990
+any joint yet.
+
+20
+00:01:13,210 --> 00:01:16,228
+A torque wrench only comes in once torques
+are written down.
+
+21
+00:01:17,083 --> 00:01:21,579
+None of the makers' pages read for the
+procedure gives a torque for these joints.
+
+22
+00:01:21,799 --> 00:01:25,579
+So every fastener in this chapter is
+marked snug, which is an estimate.
+
+23
+00:01:25,799 --> 00:01:30,704
+The Swagelok fittings are the exception: 1
+and a quarter turns past finger tight,
+
+24
+00:01:30,704 --> 00:01:32,096
+from Swagelok's manual.
+
+25
+00:01:32,316 --> 00:01:34,080
+Those are made up in chapter 4.
+
+26
+00:01:34,950 --> 00:01:37,045
+Which steps does the design give a robot?
+
+27
+00:01:37,265 --> 00:01:38,523
+For FT-1, none.
+
+28
+00:01:38,743 --> 00:01:44,680
+FT-1 drops the robot features on purpose:
+Python controls every axis now, and robot
+
+29
+00:01:44,680 --> 00:01:46,110
+features come later.
+
+30
+00:01:46,330 --> 00:01:51,030
+The robot-built machine, two arms on
+mobile bases, is the later full design,
+
+31
+00:01:51,030 --> 00:01:54,493
+and its assembly study was for a different
+build module.
+
+32
+00:01:55,350 --> 00:02:00,890
+The hand-operations check, which tries
+every key and driver against the model,
+
+33
+00:02:00,890 --> 00:02:06,287
+ran on the robot-built design's M50
+module: 90 steps passed, 2 warned and 34
+
+34
+00:02:06,287 --> 00:02:06,784
+failed.
+
+35
+00:02:07,004 --> 00:02:08,796
+It has not been run on FT-1.
+
+36
+00:02:09,016 --> 00:02:14,048
+FT-1's only tool-access check is version
+4's straight hex key test, shown at its
+
+37
+00:02:14,048 --> 00:02:15,432
+steps in this chapter.
+
+38
+00:02:16,283 --> 00:02:20,493
+Most pictures are clips from video version
+4, cut at each step's own time.
+
+39
+00:02:20,713 --> 00:02:25,054
+Its camera was planned for each shot, and
+whatever stands between the eye and the
+
+40
+00:02:25,054 --> 00:02:26,447
+work is drawn see-through.
+
+41
+00:02:26,667 --> 00:02:31,526
+Version 4 predates some changes, so where
+the design has moved on, the red banner
+
+42
+00:02:31,526 --> 00:02:32,006
+says so.
+
+43
+00:02:32,226 --> 00:02:35,154
+The panel's colored words say where each
+number comes from.
+
+44
+00:02:36,017 --> 00:02:40,605
+S1 builds the frame from bare extrusion,
+sets the laser and the computer on the
+
+45
+00:02:40,605 --> 00:02:43,567
+bench, and hangs the scan head over the
+deck plate.
+
+46
+00:02:43,787 --> 00:02:45,600
+Nothing is energized in S1.
+
+47
+00:02:46,483 --> 00:02:49,019
+S1 is the longest mechanical stage.
+
+48
+00:02:49,239 --> 00:02:55,093
+It drives 95 fasteners and 72 T-nuts, and
+7 subassemblies are built on the assembly
+
+49
+00:02:55,093 --> 00:02:57,773
+table before they go onto the machine.
+
+50
+00:02:57,993 --> 00:02:59,927
+The schedule allows 1 day for it.
+
+51
+00:03:00,783 --> 00:03:05,573
+Five of S1's parts are made by us, in
+chapter 2: the head's support plates and
+
+52
+00:03:05,573 --> 00:03:10,670
+brackets, the photodiode branch's plate,
+the collimator adapter, the deck plate and
+
+53
+00:03:10,670 --> 00:03:11,714
+the target stand.
+
+54
+00:03:12,583 --> 00:03:18,650
+Here is every fastener S1 drives, in one
+table: 167, T-nuts included.
+
+55
+00:03:18,870 --> 00:03:24,694
+Most are M6 button heads on a 4 mm hex
+key, each into a drop-in T-nut that goes
+
+56
+00:03:24,694 --> 00:03:27,053
+in by hand and turns 90 degrees.
+
+57
+00:03:27,273 --> 00:03:31,835
+The M8 socket heads, on a 6 mm key, are
+mostly the brace pivots.
+
+58
+00:03:32,055 --> 00:03:34,052
+Lay them out by type before you start.
+
+59
+00:03:34,917 --> 00:03:35,803
+And the tools.
+
+60
+00:03:36,023 --> 00:03:42,436
+Most S1 steps need only hands, and a 4 mm
+and a 6 mm hex key do almost all the rest.
+
+61
+00:03:42,656 --> 00:03:48,080
+The bench fixings added since issue 409
+need a few more: a 13 mm wrench and
+
+62
+00:03:48,080 --> 00:03:53,866
+socket, a 5 mm key, two inch keys for the
+chocks, and a drill for the bench top.
+
+63
+00:03:54,717 --> 00:03:57,508
+The frame starts as bare 30 mm extrusion.
+
+64
+00:03:57,728 --> 00:03:59,825
+Four rails go down on the bench first.
+
+65
+00:04:00,045 --> 00:04:04,269
+Two become the base, and two become the
+support rails that will carry the box.
+
+66
+00:04:05,150 --> 00:04:09,299
+Two drop-in T-nuts go into the rail's slot
+and turn a quarter turn to lock.
+
+67
+00:04:09,519 --> 00:04:14,714
+A corner bracket goes over them, and two
+M6 button-head screws go in with a 4 mm
+
+68
+00:04:14,714 --> 00:04:15,234
+hex key.
+
+69
+00:04:15,454 --> 00:04:18,182
+They stay snug, not tight, until the base
+is square.
+
+70
+00:04:19,050 --> 00:04:23,978
+The second corner is the same joint: two
+T-nuts, a corner bracket, and two M6
+
+71
+00:04:23,978 --> 00:04:25,194
+button heads, snug.
+
+72
+00:04:26,050 --> 00:04:30,796
+Two more corners close the base rectangle,
+each with two T-nuts, a bracket and two
+
+73
+00:04:30,796 --> 00:04:31,548
+button heads.
+
+74
+00:04:37,883 --> 00:04:40,668
+The first front post stands on an L-shaped
+foot.
+
+75
+00:04:40,888 --> 00:04:46,269
+An M12 flat head goes up through the foot
+into the post's end tap with an 8 mm key,
+
+76
+00:04:46,269 --> 00:04:49,511
+and two M6 button heads hold the foot to
+the rail.
+
+77
+00:04:57,950 --> 00:04:59,242
+Now the base is squared.
+
+78
+00:04:59,462 --> 00:05:04,065
+Measure both diagonals with a tape, tap
+the corners until the two are equal, then
+
+79
+00:05:04,065 --> 00:05:05,599
+tighten the bracket screws.
+
+80
+00:05:05,819 --> 00:05:09,090
+The target is within 1 mm, so the posts
+stand plumb.
+
+81
+00:05:09,950 --> 00:05:14,619
+The second front post goes on the same
+way: its foot, two button heads, two
+
+82
+00:05:14,619 --> 00:05:17,545
+T-nuts, and the M12 flat head into the end
+tap.
+
+83
+00:05:19,617 --> 00:05:21,974
+The upper frame goes up one member at a
+time.
+
+84
+00:05:22,194 --> 00:05:26,558
+This rail gets its T-nuts first, then a
+corner bracket at each end with two button
+
+85
+00:05:26,558 --> 00:05:27,143
+heads each.
+
+86
+00:05:38,050 --> 00:05:42,557
+The next rail goes in the same way:
+T-nuts, then two corner brackets, each
+
+87
+00:05:42,557 --> 00:05:44,079
+with two M6 button heads.
+
+88
+00:05:52,683 --> 00:05:57,226
+A cross member joins the two sides, again
+with two T-nuts and two button heads at
+
+89
+00:05:57,226 --> 00:05:57,955
+each bracket.
+
+90
+00:06:11,150 --> 00:06:13,609
+The fourth upper member closes the support
+frame.
+
+91
+00:06:13,829 --> 00:06:17,800
+The support rails end up level with each
+other, because the box will sit across
+
+92
+00:06:17,800 --> 00:06:18,051
+them.
+
+93
+00:06:25,783 --> 00:06:30,149
+Three more corner brackets go onto the
+support rail, where the back posts and the
+
+94
+00:06:30,149 --> 00:06:33,869
+last members will meet it, each with two
+T-nuts and two button heads.
+
+95
+00:06:44,283 --> 00:06:48,947
+The last two members go in: one rail with
+its bracket, and the member the back posts
+
+96
+00:06:48,947 --> 00:06:49,724
+will stand on.
+
+97
+00:06:58,783 --> 00:07:01,847
+The two back posts are 45 mm extrusion.
+
+98
+00:07:02,066 --> 00:07:06,396
+Three T-nuts go into each post's slots
+before it stands up, because they can't be
+
+99
+00:07:06,396 --> 00:07:08,321
+dropped in once the brackets are on.
+
+100
+00:07:09,183 --> 00:07:12,006
+Two brackets tie each back post to the
+support rail.
+
+101
+00:07:12,226 --> 00:07:14,445
+Each takes a T-nut and two button heads.
+
+102
+00:07:28,550 --> 00:07:32,438
+Two brackets go onto the back posts at
+head height, ready for the cross-beam.
+
+103
+00:07:47,950 --> 00:07:51,138
+Two more brackets go onto the front posts
+for the front cross-beam.
+
+104
+00:08:07,250 --> 00:08:11,874
+Two T-nuts go into the cross-beam, and it
+goes between the back posts at the height
+
+105
+00:08:11,874 --> 00:08:13,489
+the scan head's flange needs.
+
+106
+00:08:13,709 --> 00:08:15,626
+The head plate will bolt to its face.
+
+107
+00:08:16,483 --> 00:08:20,855
+Two brackets under the cross-beam hold it
+at that height, each with a T-nut and two
+
+108
+00:08:20,855 --> 00:08:21,539
+button heads.
+
+109
+00:08:35,550 --> 00:08:39,709
+Two T-nuts for the front knee braces go
+into the front posts, then the front
+
+110
+00:08:39,709 --> 00:08:40,748
+cross-beam goes in.
+
+111
+00:08:40,968 --> 00:08:42,828
+It sits under the head plate's front end.
+
+112
+00:08:43,683 --> 00:08:46,467
+Each brace is built on the assembly table
+first.
+
+113
+00:08:46,687 --> 00:08:52,098
+A diagonal gets an 80/20 pivot at each
+end, held by a socket head into the
+
+114
+00:08:52,098 --> 00:08:54,804
+extrusion's end tap, with a 6 mm key.
+
+115
+00:09:00,717 --> 00:09:05,380
+Two T-nuts go into the post, and the brace
+is carried from the table and set in place
+
+116
+00:09:05,380 --> 00:09:07,355
+between the post and the cross-beam.
+
+117
+00:09:10,883 --> 00:09:15,675
+Brace 2 is the same: built on the table
+with its two pivots, then carried over and
+
+118
+00:09:15,675 --> 00:09:18,071
+set against two T-nuts in the other post.
+
+119
+00:09:34,383 --> 00:09:37,271
+Two 45 degree knee braces stiffen the
+front.
+
+120
+00:09:37,491 --> 00:09:42,825
+Each takes an M8 socket head at the post
+and one at the front cross-beam, with a 6
+
+121
+00:09:42,825 --> 00:09:43,280
+mm key.
+
+122
+00:09:53,683 --> 00:09:55,513
+Brace 3 is a back knee brace.
+
+123
+00:09:55,733 --> 00:10:00,467
+It waits for both cross-beams, a fix from
+Edison's review, then goes on the same
+
+124
+00:10:00,467 --> 00:10:03,367
+way, with a last pivot screw into the
+cross-beam.
+
+125
+00:10:19,017 --> 00:10:22,848
+Two more brackets finish the front
+cross-beam, each with a T-nut and two
+
+126
+00:10:22,848 --> 00:10:23,539
+button heads.
+
+127
+00:10:33,583 --> 00:10:37,889
+Brace 4 completes the frame, built on the
+table and screwed in like brace 3.
+
+128
+00:10:58,917 --> 00:11:04,927
+Since version 4, issue 409 added eight
+more 45 degree braces, two at each support
+
+129
+00:11:04,927 --> 00:11:07,450
+post, where the frame was softest.
+
+130
+00:11:07,670 --> 00:11:12,619
+Each takes two M8 × 16 socket heads with
+washers into slide-in T-nuts.
+
+131
+00:11:12,839 --> 00:11:17,125
+They raise the upper frame's sway on its
+base from 18 to 32 Hz.
+
+132
+00:11:17,983 --> 00:11:22,486
+With the frame together, a 24 inch level
+goes on both rails, and the feet are
+
+133
+00:11:22,486 --> 00:11:26,403
+shimmed until the frame is level, so the
+powder layer will be even.
+
+134
+00:11:26,623 --> 00:11:28,915
+Then the bracket screws are tightened in
+passes.
+
+135
+00:11:29,783 --> 00:11:34,064
+In version 4, the feet are then screwed to
+the bench top with four number 10 wood
+
+136
+00:11:34,064 --> 00:11:34,434
+screws.
+
+137
+00:11:34,654 --> 00:11:38,002
+That joint has since been replaced, as the
+next two pictures show.
+
+138
+00:11:38,883 --> 00:11:42,819
+The front posts now stand on two 5/8 inch
+aluminum foot plates.
+
+139
+00:11:43,039 --> 00:11:47,977
+Each plate is through-bolted to the bench
+top with four M8 × 80 hex bolts, with
+
+140
+00:11:47,977 --> 00:11:50,978
+fender washers and nylon-insert nuts
+underneath.
+
+141
+00:11:51,198 --> 00:11:54,142
+The holes in the maple are drilled on
+site, through the plate.
+
+142
+00:11:55,017 --> 00:11:56,950
+The base rails no longer stand loose.
+
+143
+00:11:57,170 --> 00:12:01,878
+Six M6 socket heads go up through the
+bench top, with fender washers, into
+
+144
+00:12:01,878 --> 00:12:04,359
+T-nuts in the base rails' bottom slots.
+
+145
+00:12:04,579 --> 00:12:09,921
+The full bill of materials flags their
+length: an M6 × 60 would bottom in the
+
+146
+00:12:09,921 --> 00:12:12,140
+rail's core, so it calls for 55.
+
+147
+00:12:13,017 --> 00:12:17,711
+The laser, a 6U rack chassis, goes onto
+the bench left of the frame, with its
+
+148
+00:12:17,711 --> 00:12:18,809
+labels facing out.
+
+149
+00:12:19,029 --> 00:12:21,967
+At about 50 kg it is a two-person lift.
+
+150
+00:12:24,217 --> 00:12:29,897
+Since issue 409, six aluminum angle chocks
+hold the laser in place, 2 mm off its
+
+151
+00:12:29,897 --> 00:12:33,022
+chassis, so it can't slide in an
+earthquake.
+
+152
+00:12:33,242 --> 00:12:36,580
+Their screws go into threaded inserts set
+in the maple top.
+
+153
+00:12:37,450 --> 00:12:43,309
+The PC tower goes on the bench, and the
+RTC4 scan card goes into its free PCIe
+
+154
+00:12:43,309 --> 00:12:45,863
+slot, with an antistatic strap on.
+
+155
+00:12:47,517 --> 00:12:51,132
+The control cabinet stands on its own
+T-slot frame on the bench.
+
+156
+00:12:51,352 --> 00:12:56,247
+Its first six pieces go in: the stand's
+two sides and its 30 mm uprights.
+
+157
+00:13:06,283 --> 00:13:10,968
+The last six pieces of the stand go in:
+its rails and the cross-bar the cabinet's
+
+158
+00:13:10,968 --> 00:13:12,125
+bottom will bolt to.
+
+159
+00:13:19,083 --> 00:13:23,840
+Issue 409 also stood the cabinet stand on
+four half-inch plates, because the
+
+160
+00:13:23,840 --> 00:13:26,781
+cabinet's weight sits in front of its
+uprights.
+
+161
+00:13:27,001 --> 00:13:32,160
+Twelve M8 × 80 bolts go through the bench
+top, and four M8 flat heads hold the
+
+162
+00:13:32,160 --> 00:13:32,755
+uprights.
+
+163
+00:13:33,617 --> 00:13:37,896
+A gland on the chassis' rear strip will
+hold the process fiber where it leaves the
+
+164
+00:13:37,896 --> 00:13:39,827
+laser, so it can't be bent too tight.
+
+165
+00:13:40,683 --> 00:13:46,023
+The 24 by 24 inch steel cabinet goes onto
+its stand: the body with its feet and
+
+166
+00:13:46,023 --> 00:13:50,214
+door, then the back panel's studs, hinges,
+gasket and latches.
+
+167
+00:13:50,434 --> 00:13:53,681
+Its glands and everything on its back
+panel are chapter 4.
+
+168
+00:14:07,017 --> 00:14:09,155
+The process fiber gets its own supports.
+
+169
+00:14:09,375 --> 00:14:14,438
+The 30 mm mast goes up, and its first two
+corner brackets go on with a T-nut and a
+
+170
+00:14:14,438 --> 00:14:15,487
+button head each.
+
+171
+00:14:15,707 --> 00:14:19,398
+Chapter 5 covers the mast's base plate and
+its tie to the wall.
+
+172
+00:14:25,317 --> 00:14:30,515
+A reel for the spare fiber goes on the
+mast: a ring of 12 inch PVC pipe on an
+
+173
+00:14:30,515 --> 00:14:31,461
+aluminum disc.
+
+174
+00:14:32,317 --> 00:14:36,490
+Three more brackets carry the boom out
+over the frame and the drop down to the
+
+175
+00:14:36,490 --> 00:14:39,058
+head, each with two T-nuts and two button
+heads.
+
+176
+00:14:52,650 --> 00:14:56,936
+A support plate goes between both
+cross-beams on the far side of the scan
+
+177
+00:14:56,936 --> 00:14:58,639
+head, on four angle brackets.
+
+178
+00:14:58,859 --> 00:15:00,939
+Version 4 shows no screws for it.
+
+179
+00:15:07,550 --> 00:15:12,867
+The coaxial photodiode branch is built off
+the back of the head's mirror block: two
+
+180
+00:15:12,867 --> 00:15:15,686
+standoffs, then a plate 17 mm off the
+block.
+
+181
+00:15:18,250 --> 00:15:23,794
+A 30 mm cage cube with a turning mirror
+goes on the plate, then four cage rods and
+
+182
+00:15:23,794 --> 00:15:24,605
+an XY mount.
+
+183
+00:15:26,717 --> 00:15:31,783
+Into the cage go the lens tube with its 50
+mm lens, the short-pass and band-pass
+
+184
+00:15:31,783 --> 00:15:34,823
+filters, and the photodiode detector at
+the end.
+
+185
+00:15:35,683 --> 00:15:39,804
+The collimator adapter goes onto the scan
+head's input port, and the fiber's
+
+186
+00:15:39,804 --> 00:15:40,834
+collimator into it.
+
+187
+00:15:43,483 --> 00:15:46,013
+A top flange goes across both cross-beams.
+
+188
+00:15:46,233 --> 00:15:47,764
+The head plate will hang from it.
+
+189
+00:15:48,617 --> 00:15:53,329
+The scan head's flange plate is built on
+the assembly table: the plate, then six
+
+190
+00:15:53,329 --> 00:15:56,039
+angle brackets that will meet the
+cross-beams.
+
+191
+00:16:08,283 --> 00:16:10,911
+Three gussets stiffen the plate against
+the brackets.
+
+192
+00:16:12,917 --> 00:16:17,812
+The scan head's 45 degree input mirror
+block and its kinematic mount go onto the
+
+193
+00:16:17,812 --> 00:16:18,179
+plate.
+
+194
+00:16:18,399 --> 00:16:21,158
+The mount has two thumbscrews and four
+spring screws.
+
+195
+00:16:22,017 --> 00:16:26,445
+The hurrySCAN scan head goes onto the
+plate, then its input turret, the input
+
+196
+00:16:26,445 --> 00:16:29,205
+mirror in its block, and the turret's lens
+cell.
+
+197
+00:16:29,425 --> 00:16:32,564
+Version 4 still fits the bought head as
+separate pieces.
+
+198
+00:16:33,417 --> 00:16:37,925
+The head's labels, its input plate on its
+rail, the sockets on the entrance face,
+
+199
+00:16:37,925 --> 00:16:41,042
+and the water and air push-ins complete
+the table build.
+
+200
+00:16:42,217 --> 00:16:46,516
+The finished head plate is carried from
+the table and hung from the top flange
+
+201
+00:16:46,516 --> 00:16:50,430
+between the cross-beams, one person
+lifting and one steadying the head.
+
+202
+00:16:51,283 --> 00:16:57,380
+The 254 mm f-theta lens threads onto the
+head's output, then gets its label.
+
+203
+00:16:59,150 --> 00:17:03,284
+A boot on the collimator relieves strain
+on the fiber where it enters the head.
+
+204
+00:17:04,150 --> 00:17:07,669
+The aluminum deck plate goes onto the
+support rails under the head.
+
+205
+00:17:07,889 --> 00:17:10,788
+In S1 it carries only the guide-laser
+target.
+
+206
+00:17:11,008 --> 00:17:13,059
+In S2 it moves into the box.
+
+207
+00:17:13,917 --> 00:17:18,092
+On the table, an anodized 80 mm target
+goes onto its stand.
+
+208
+00:17:20,417 --> 00:17:24,765
+The stand goes on the deck under the lens,
+so the guide laser has something to mark.
+
+209
+00:17:25,617 --> 00:17:30,295
+The process fiber is laid from the laser
+along the mast, the boom and the drop to
+
+210
+00:17:30,295 --> 00:17:33,702
+the collimator, never bent tighter than
+its minimum radius.
+
+211
+00:17:34,583 --> 00:17:40,102
+Five cushioned loop clamps hold the fiber
+to its supports, each with an M5 button
+
+212
+00:17:40,102 --> 00:17:41,464
+head and a 3 mm key.
+
+213
+00:17:43,283 --> 00:17:46,622
+The full bill of materials checks every
+hole against a screw.
+
+214
+00:17:46,842 --> 00:17:51,627
+For S1 it finds the bench top undrawn: its
+holes are drilled on site, through the
+
+215
+00:17:51,627 --> 00:17:52,041
+plates.
+
+216
+00:17:52,261 --> 00:17:56,537
+Two hole patterns on the scan head are
+estimates, to check when the head arrives.
+
+217
+00:17:56,757 --> 00:17:59,054
+And a few plates have no holes drawn at
+all.
+
+218
+00:17:59,917 --> 00:18:05,389
+Version 4's own model check found 3 parts
+in S1 that float: they touch nothing
+
+219
+00:18:05,389 --> 00:18:06,231
+within 1 mm.
+
+220
+00:18:06,451 --> 00:18:10,554
+Two are in the photodiode branch and one
+is the scan head's input mirror.
+
+221
+00:18:10,774 --> 00:18:15,317
+They are soft findings, and the render
+gate still passes, but on the bench each
+
+222
+00:18:15,317 --> 00:18:18,019
+one must be fixed in place by hand at its
+step.
+
+223
+00:18:18,883 --> 00:18:20,385
+How long does S1 take?
+
+224
+00:18:20,605 --> 00:18:25,890
+This chapter's allowance for each kind of
+step adds up to about 4.4 h for one
+
+225
+00:18:25,890 --> 00:18:26,370
+person.
+
+226
+00:18:26,590 --> 00:18:28,175
+The schedule allows 1 day.
+
+227
+00:18:28,395 --> 00:18:31,574
+Squaring and leveling are slow; placing
+parts is fast.
+
+228
+00:18:32,450 --> 00:18:37,746
+Chapter 4 picks up 64 of S1's steps: the
+cabinet's glands and its back panel, the
+
+229
+00:18:37,746 --> 00:18:42,780
+plugs, the mains cord, the scanner and
+power cables, and the head's water and
+
+230
+00:18:42,780 --> 00:18:43,565
+purge hoses.
+
+231
+00:18:43,785 --> 00:18:45,716
+The water itself is chapter 5.
+
+232
+00:18:46,583 --> 00:18:48,231
+S1 ends at a hold point.
+
+233
+00:18:48,451 --> 00:18:52,985
+The frame is square, level and plumb under
+load, every joint has been reached and
+
+234
+00:18:52,985 --> 00:18:55,001
+tightened, and nothing is energized.
+
+235
+00:18:55,221 --> 00:18:58,762
+The guide-laser and scanner checks that
+follow are in chapter 6.
+
+236
+00:18:59,617 --> 00:19:02,590
+S2 closes a stainless steel box around the
+beam.
+
+237
+00:19:02,810 --> 00:19:07,226
+The beam enters through a window in the
+lid, inside a beam tube, and lands on a
+
+238
+00:19:07,226 --> 00:19:10,021
+water-cooled dump for the first full-power
+checks.
+
+239
+00:19:10,883 --> 00:19:13,922
+S2 has about 100 steps and 30 fasteners.
+
+240
+00:19:14,142 --> 00:19:18,111
+The box is a bought 16 by 12 by 8 inch
+stainless enclosure.
+
+241
+00:19:18,331 --> 00:19:22,000
+Cutting its window bore, bulkhead holes
+and glands is chapter 2.
+
+242
+00:19:22,883 --> 00:19:27,405
+S2's made parts are the window stack's
+rings, the split beam tube, the dump's
+
+243
+00:19:27,405 --> 00:19:29,166
+stand and the deck clamp cups.
+
+244
+00:19:30,017 --> 00:19:33,030
+S2 drives far fewer fasteners: 30 in all.
+
+245
+00:19:33,250 --> 00:19:38,363
+Three of the types are labeled wrong in
+version 4: screws typed as washers, latch
+
+246
+00:19:38,363 --> 00:19:41,646
+bezels typed as nuts, and hinge screws
+with no size.
+
+247
+00:19:41,866 --> 00:19:44,473
+The table shows them as version 4 has
+them.
+
+248
+00:19:45,350 --> 00:19:51,885
+For S2, lay out a 4 mm and a 3 mm hex key,
+a 13 mm wrench for the banjo bolts, and a
+
+249
+00:19:51,885 --> 00:19:55,075
+9/16 inch socket for the deck clamp nuts.
+
+250
+00:19:55,295 --> 00:20:00,348
+Two steps just say wrench, with no size,
+and the window-stack screws need a 2 mm
+
+251
+00:20:00,348 --> 00:20:02,243
+key that version 4 leaves out.
+
+252
+00:20:03,117 --> 00:20:06,383
+First the guide-laser target and its stand
+come off the deck.
+
+253
+00:20:06,603 --> 00:20:07,871
+They aren't part of S2.
+
+254
+00:20:08,750 --> 00:20:11,285
+A cover-slide holder goes where the window
+will be.
+
+255
+00:20:11,505 --> 00:20:13,324
+In the model it touches nothing yet.
+
+256
+00:20:14,183 --> 00:20:18,851
+The box is screwed to the support rails
+through its back, with M6 button heads on
+
+257
+00:20:18,851 --> 00:20:19,773
+sealing washers.
+
+258
+00:20:19,993 --> 00:20:24,610
+Version 4 drives these screws before the
+box is in place, which is out of order.
+
+259
+00:20:25,483 --> 00:20:30,209
+One frame screw sits on the hex key's
+axis, so it comes off, the second rail's
+
+260
+00:20:30,209 --> 00:20:32,874
+box screws go in, and it goes straight
+back.
+
+261
+00:20:34,183 --> 00:20:37,890
+A 1 mm fused silica cover slide goes into
+the holder.
+
+262
+00:20:38,110 --> 00:20:41,976
+It is cheap and sacrificial: it takes the
+spatter instead of the window.
+
+263
+00:20:42,850 --> 00:20:47,285
+Two collar studs go in for the deck
+clamps, and two water-line glands go into
+
+264
+00:20:47,285 --> 00:20:48,495
+the box's right wall.
+
+265
+00:20:49,550 --> 00:20:53,947
+A ground stud goes on the hinge wall, and
+the quarter-turn latch cams go under the
+
+266
+00:20:53,947 --> 00:20:54,322
+flange.
+
+267
+00:20:58,950 --> 00:21:01,873
+The two concealed hinges go on, with their
+L-pins.
+
+268
+00:21:04,383 --> 00:21:09,274
+The door gets its own ground stud and its
+poured-in-place gasket, the seal between
+
+269
+00:21:09,274 --> 00:21:09,990
+lid and box.
+
+270
+00:21:10,850 --> 00:21:15,021
+The inner clamp ring for the window goes
+on the lid, and a label goes inside the
+
+271
+00:21:15,021 --> 00:21:15,282
+door.
+
+272
+00:21:16,150 --> 00:21:18,126
+The window stack is built on the table.
+
+273
+00:21:18,346 --> 00:21:23,673
+The window ring goes down, and the 100 mm
+fused silica window goes into its seat.
+
+274
+00:21:24,550 --> 00:21:29,179
+The retaining flange goes over the window,
+and eight M3 flat heads go in flush.
+
+275
+00:21:29,399 --> 00:21:34,146
+Version 4 types them as washers, put in by
+hand; they need a 2 mm key.
+
+276
+00:21:35,017 --> 00:21:37,609
+The window stack goes onto the lid's
+window bore.
+
+277
+00:21:39,417 --> 00:21:44,163
+The split beam tube's center section goes
+on between the lens and the window, so the
+
+278
+00:21:44,163 --> 00:21:45,632
+beam is never in the open.
+
+279
+00:21:45,852 --> 00:21:49,799
+One more screw goes in here, and version 4
+types it as a washer too.
+
+280
+00:21:50,650 --> 00:21:52,844
+The beam tube's collar clamps onto the
+lens.
+
+281
+00:21:54,317 --> 00:21:57,301
+The box body goes onto the support rails,
+under the head.
+
+282
+00:21:57,521 --> 00:21:58,906
+It is a two-person carry.
+
+283
+00:21:59,783 --> 00:22:03,978
+The hinges are screwed to the box with
+four socket heads, whose size the model
+
+284
+00:22:03,978 --> 00:22:04,678
+doesn't give.
+
+285
+00:22:07,483 --> 00:22:11,217
+The lid, with its window bore and camera
+port, goes onto the hinges.
+
+286
+00:22:12,083 --> 00:22:15,043
+Two quarter-turn latches go at the lid's
+front corners.
+
+287
+00:22:15,263 --> 00:22:17,524
+Version 4 types their bezels as nuts.
+
+288
+00:22:18,383 --> 00:22:23,177
+The beam dump's water fittings come first:
+a thermocouple tee in each line, and a
+
+289
+00:22:23,177 --> 00:22:25,189
+flowmeter, each on its hose barbs.
+
+290
+00:22:26,050 --> 00:22:30,419
+The step-response detector's post goes on
+the deck, then the detector with its hood.
+
+291
+00:22:32,383 --> 00:22:39,201
+On the table, the 1 kW water-cooled dump
+gets its banjo fittings: M8 banjo bolts on
+
+292
+00:22:39,201 --> 00:22:41,994
+3 mm spacers, with a 13 mm wrench.
+
+293
+00:22:49,517 --> 00:22:53,368
+The dump goes onto its stand, and the
+stand into the box under the window.
+
+294
+00:22:55,617 --> 00:23:00,043
+A safety switch goes on the box for the
+lid, with its key on an L-bracket on the
+
+295
+00:23:00,043 --> 00:23:00,320
+door.
+
+296
+00:23:00,540 --> 00:23:04,325
+Chapter 4 wires it into the safety relay
+and proves the chain.
+
+297
+00:23:05,183 --> 00:23:09,319
+A tongue switch goes on the beam tube's
+collar, so opening the tube breaks the
+
+298
+00:23:09,319 --> 00:23:09,850
+chain too.
+
+299
+00:23:10,717 --> 00:23:14,774
+The dump's two water lines are laid
+through the right-wall glands, and their
+
+300
+00:23:14,774 --> 00:23:16,055
+banjo bolts are made up.
+
+301
+00:23:16,275 --> 00:23:20,473
+A straight key can't reach these bolts in
+place, so they are made up on the bench
+
+302
+00:23:20,473 --> 00:23:21,872
+with the dump on its stand.
+
+303
+00:23:22,750 --> 00:23:28,230
+Two turned clamp cups go over the front
+panel studs, each held by a 3/8-16 nut
+
+304
+00:23:28,230 --> 00:23:29,916
+with a 9/16 inch socket.
+
+305
+00:23:36,317 --> 00:23:40,114
+The deck plate moves from the rails into
+the box, under the clamp cups.
+
+306
+00:23:40,983 --> 00:23:44,772
+S2 is where the box becomes a closed
+volume, so its seals matter.
+
+307
+00:23:44,992 --> 00:23:49,301
+Here they are in order: the mounting
+screws on sealing washers, the water-line
+
+308
+00:23:49,301 --> 00:23:53,333
+glands, the door gasket, the window stack,
+and the dump's water fittings.
+
+309
+00:23:53,553 --> 00:23:58,659
+Each one is a leak path, and the leak
+check at FT-0's hold point, in chapter 6,
+
+310
+00:23:58,659 --> 00:24:00,791
+will find any that is not seated.
+
+311
+00:24:01,650 --> 00:24:05,509
+In S2 the full bill of materials and the
+model disagree most.
+
+312
+00:24:05,729 --> 00:24:10,916
+The window-stack screws are M3 × 20, not
+12, because they pass through the door
+
+313
+00:24:10,916 --> 00:24:11,179
+too.
+
+314
+00:24:11,399 --> 00:24:15,165
+The cover-slide holder's screws can't
+reach at 25 mm.
+
+315
+00:24:15,385 --> 00:24:18,520
+The beam tube's switch is tapped M3 but
+takes M4.
+
+316
+00:24:18,740 --> 00:24:21,003
+And the dump stand has no drawing at all.
+
+317
+00:24:21,883 --> 00:24:24,280
+At S2, the model check found four things.
+
+318
+00:24:24,500 --> 00:24:27,913
+The box's mounting screws need T-nuts out
+of the way first.
+
+319
+00:24:28,133 --> 00:24:29,736
+The cover-slide holder floats.
+
+320
+00:24:29,956 --> 00:24:34,598
+And the dump's banjo bolts cannot be
+reached: the box body and the dump stand
+
+321
+00:24:34,598 --> 00:24:36,346
+both block the wrench's axis.
+
+322
+00:24:37,217 --> 00:24:40,336
+S2 adds up to about 60 min of hands-on
+time.
+
+323
+00:24:40,556 --> 00:24:44,153
+The schedule allows 1 to 2 days for the
+box, cut and fitted.
+
+324
+00:24:44,373 --> 00:24:48,847
+The difference is time these steps do not
+count, such as fitting by hand and rework.
+
+325
+00:24:49,717 --> 00:24:54,833
+Chapter 4 picks up 46 of S2's steps: the
+interlock station and the emission lamp,
+
+326
+00:24:54,833 --> 00:24:59,885
+the 24 volt supply, the safety relay, the
+thermocouples on the beam tube and the
+
+327
+00:24:59,885 --> 00:25:03,170
+window ring, their cables, and the
+cabinet's relays.
+
+328
+00:25:04,050 --> 00:25:08,950
+S2 ends at a hold point: protective earth
+first, then the interlock chain with the
+
+329
+00:25:08,950 --> 00:25:10,563
+laser's emission inhibited.
+
+330
+00:25:10,783 --> 00:25:15,178
+Once that passes, the full-power checks
+into the dump follow, in chapter 6.
+
+331
+00:25:16,050 --> 00:25:21,195
+FT-0 replaces the dump with the hardware
+for the first single tracks: a heated
+
+332
+00:25:21,195 --> 00:25:26,603
+cassette with a 40 mm well, a piston rod
+held by a collar, a sealed rod gland, and
+
+333
+00:25:26,603 --> 00:25:28,978
+ports for the camera and the lights.
+
+334
+00:25:29,850 --> 00:25:35,237
+FT-0 has the most steps of any stage, but
+most of them are wiring and gas, which
+
+335
+00:25:35,237 --> 00:25:36,314
+chapter 4 shows.
+
+336
+00:25:36,534 --> 00:25:41,218
+The mechanical part is the cassette, the
+rod and its gland, the box's new glands
+
+337
+00:25:41,218 --> 00:25:42,038
+and the ports.
+
+338
+00:25:42,917 --> 00:25:48,045
+FT-0 brings the most made parts: the well
+block, the heater plate and substrate, the
+
+339
+00:25:48,045 --> 00:25:53,172
+overflow cup, the rod and its collar, the
+gland plate, the nozzle and collector, and
+
+340
+00:25:53,172 --> 00:25:54,821
+the camera and light ports.
+
+341
+00:25:55,683 --> 00:26:01,578
+FT-0 drives only 4 fasteners in this
+chapter: the four M5 socket heads that
+
+342
+00:26:01,578 --> 00:26:04,722
+hold the rod gland plate, on a 4 mm key.
+
+343
+00:26:04,942 --> 00:26:09,946
+Almost everything else in FT-0's
+mechanical steps sits in place, clamps, or
+
+344
+00:26:09,946 --> 00:26:11,214
+threads in by hand.
+
+345
+00:26:12,083 --> 00:26:18,319
+FT-0's tools are few: a 4 mm key for the
+gland screws, and a 13 mm wrench to take
+
+346
+00:26:18,319 --> 00:26:20,782
+the dump's banjo bolts back out.
+
+347
+00:26:21,002 --> 00:26:24,571
+The rest of FT-0's mechanical steps are
+done by hand.
+
+348
+00:26:25,450 --> 00:26:30,393
+First the dump comes out: its water lines,
+its banjo fittings, then the dump itself.
+
+349
+00:26:31,250 --> 00:26:35,283
+Then the detector and its post, the
+right-wall glands, the dump stand, the
+
+350
+00:26:35,283 --> 00:26:36,536
+tees and the flowmeter.
+
+351
+00:26:38,750 --> 00:26:42,570
+Before the cassette, its leads are
+prepared: the well block's heater and
+
+352
+00:26:42,570 --> 00:26:46,921
+thermocouple leads on a loop clamp, and
+the plate heaters' leads in their sleeves.
+
+353
+00:26:47,783 --> 00:26:49,521
+The cassette is built on the table.
+
+354
+00:26:49,741 --> 00:26:51,818
+Four Macor standoffs go down first.
+
+355
+00:26:52,038 --> 00:26:55,703
+They hold the hot well block off the deck,
+because Macor insulates.
+
+356
+00:27:00,017 --> 00:27:01,879
+The well block goes on the standoffs.
+
+357
+00:27:02,099 --> 00:27:06,129
+Its 40 mm bore is the build well, and a
+thermocouple goes into it.
+
+358
+00:27:06,983 --> 00:27:08,980
+The heater plate is the piston's head.
+
+359
+00:27:09,200 --> 00:27:12,785
+Two 50 W cartridge heaters and a
+thermocouple go into it.
+
+360
+00:27:13,650 --> 00:27:15,885
+The substrate disc goes on the heater
+plate.
+
+361
+00:27:16,105 --> 00:27:18,752
+It is the build plate the powder is melted
+onto.
+
+362
+00:27:19,617 --> 00:27:24,517
+A fiberglass rope wiper seals the plate's
+edge so powder doesn't fall past it, and
+
+363
+00:27:24,517 --> 00:27:28,163
+the overflow cup catches what the blade
+pushes past the well.
+
+364
+00:27:29,017 --> 00:27:33,194
+The finished cassette is carried to the
+box and set on the deck plate, over the
+
+365
+00:27:33,194 --> 00:27:33,776
+rod's hole.
+
+366
+00:27:34,650 --> 00:27:40,908
+For FT-0 the powder is spread by hand, so
+a 48 mm ground spreader bar is parked in
+
+367
+00:27:40,908 --> 00:27:41,518
+the box.
+
+368
+00:27:42,383 --> 00:27:46,156
+The well block's thermocouple lead is bent
+into place along its sheath.
+
+369
+00:27:47,017 --> 00:27:48,414
+The rod collar goes on.
+
+370
+00:27:48,634 --> 00:27:53,368
+It holds the plate at the powder plane
+until the piston stage arrives in FT-1.
+
+371
+00:27:54,250 --> 00:27:58,437
+The lead terminal bracket goes on, with
+its pluggable terminal block for the
+
+372
+00:27:58,437 --> 00:28:00,089
+heater and thermocouple leads.
+
+373
+00:28:00,950 --> 00:28:03,309
+The piston rod goes up into the heater
+plate.
+
+374
+00:28:03,529 --> 00:28:08,174
+Its plug, potted in vacuum epoxy, brings
+the heater wires out through the rod.
+
+375
+00:28:09,050 --> 00:28:12,015
+The rod gland seals the rod where it
+leaves the box.
+
+376
+00:28:12,235 --> 00:28:17,612
+On the table its O-rings are seated first,
+then the plate is screwed up with four M5
+
+377
+00:28:17,612 --> 00:28:20,556
+socket heads on bonded seals, with a 4 mm
+key.
+
+378
+00:28:22,950 --> 00:28:25,465
+The gland goes onto the box floor around
+the rod.
+
+379
+00:28:27,317 --> 00:28:30,527
+The box comes back to the bench for its
+FT-0 fittings.
+
+380
+00:28:30,747 --> 00:28:35,787
+The right-wall glands get blanking plugs,
+and a spare M16 gland goes into the back
+
+381
+00:28:35,787 --> 00:28:36,094
+wall.
+
+382
+00:28:36,950 --> 00:28:41,319
+The lid goes back on, and an M20 gland
+goes into the back wall for the well
+
+383
+00:28:41,319 --> 00:28:42,134
+block's leads.
+
+384
+00:28:43,017 --> 00:28:46,086
+The argon feed bulkhead union goes through
+the left wall.
+
+385
+00:28:46,306 --> 00:28:48,440
+Chapter 4 connects the feed line to it.
+
+386
+00:28:49,317 --> 00:28:53,692
+The slot nozzle sits at the plate's edge,
+with its feed tube and reducer to the
+
+387
+00:28:53,692 --> 00:28:54,191
+bulkhead.
+
+388
+00:28:57,617 --> 00:29:02,176
+The exhaust collector sits opposite the
+nozzle and takes the argon, the fume and
+
+389
+00:29:02,176 --> 00:29:03,942
+the spatter away to the filter.
+
+390
+00:29:04,817 --> 00:29:09,481
+Two light ports go into the box for the
+raking lights, one from the side at 15
+
+391
+00:29:09,481 --> 00:29:11,694
+degrees and one from the front at 30.
+
+392
+00:29:13,383 --> 00:29:19,013
+The side port gets its 25 mm window and
+its short-pass filter, and its LED goes on
+
+393
+00:29:19,013 --> 00:29:20,249
+through a coupler.
+
+394
+00:29:25,050 --> 00:29:30,325
+The front port gets the same: a window, a
+short-pass filter, its LED and a coupler.
+
+395
+00:29:37,283 --> 00:29:40,543
+The camera's post, foot and swivel clamp
+stand by the lid.
+
+396
+00:29:41,583 --> 00:29:46,481
+The camera port ring, bored 33.9 degrees
+off vertical, goes into the lid.
+
+397
+00:29:46,701 --> 00:29:50,073
+Its window goes over a cover slide, then
+its short-pass filter.
+
+398
+00:29:52,117 --> 00:29:56,304
+A 2.9 degree wedge goes onto the post, to
+aim the camera at the plate.
+
+399
+00:29:57,183 --> 00:30:00,513
+On the table, the 16 mm lens goes onto the
+camera.
+
+400
+00:30:00,733 --> 00:30:04,242
+Then the camera goes onto the wedge,
+looking down through the port at the
+
+401
+00:30:04,242 --> 00:30:04,530
+plate.
+
+402
+00:30:07,650 --> 00:30:12,802
+FT-0 adds the seals around the powder bed:
+the potted lead plug, the rod gland with
+
+403
+00:30:12,802 --> 00:30:17,768
+its two O-rings, the glands and plugs in
+the walls, the argon feed bulkhead, and
+
+404
+00:30:17,768 --> 00:30:20,499
+three windows for the lights and the
+camera.
+
+405
+00:30:20,719 --> 00:30:24,551
+The exhaust bulkheads and the box-air
+probe's union are chapter 4's.
+
+406
+00:30:25,417 --> 00:30:29,290
+At FT-0, version 4 drives no screws into
+the cassette.
+
+407
+00:30:29,510 --> 00:30:34,901
+The full bill of materials gives the well
+block's standoffs four M3 × 35 screws, and
+
+408
+00:30:34,901 --> 00:30:38,880
+finds the heater plate's set screw too
+short to reach the rod.
+
+409
+00:30:39,100 --> 00:30:41,397
+The port rings' holes are empty in the
+model.
+
+410
+00:30:42,250 --> 00:30:45,879
+At FT-0, the model check found seven parts
+that float.
+
+411
+00:30:46,099 --> 00:30:50,639
+Three are in this chapter: the lead
+terminal bracket and the two raking-light
+
+412
+00:30:50,639 --> 00:30:50,934
+LEDs.
+
+413
+00:30:51,154 --> 00:30:55,814
+The other four are chapter 4's: the Pi
+node, a gas panel fitting, the argon
+
+414
+00:30:55,814 --> 00:30:58,362
+flowmeter regulator and an exhaust union.
+
+415
+00:30:59,217 --> 00:31:03,205
+FT-0's mechanical steps add up to about 76
+min.
+
+416
+00:31:03,425 --> 00:31:08,477
+The schedule allows 1 to 2 days to
+assemble FT-0 in the box, and that
+
+417
+00:31:08,477 --> 00:31:12,065
+includes the wiring and gas that chapter 4
+shows.
+
+418
+00:31:12,917 --> 00:31:18,891
+Chapter 4 picks up 208 of FT-0's steps, by
+far the most: the Pi node and its I/O, the
+
+419
+00:31:18,891 --> 00:31:24,654
+gas panel, the argon supply, the exhaust
+and its filter, the oxygen analyzers, the
+
+420
+00:31:24,654 --> 00:31:28,238
+instruments, and the cables and hoses
+between them.
+
+421
+00:31:29,117 --> 00:31:34,442
+FT-0 ends at a hold point: a gas leak
+check, the oxygen monitors calibrated, the
+
+422
+00:31:34,442 --> 00:31:37,636
+heater cutout proven, and a powder-free
+heat-up.
+
+423
+00:31:37,856 --> 00:31:41,044
+Then come the first single tracks, in
+chapters 6 and 7.
+
+424
+00:31:41,917 --> 00:31:44,423
+FT-1 is the upgrade that makes layers.
+
+425
+00:31:44,643 --> 00:31:49,449
+A stage under the box lowers the plate, a
+stage on the deck moves a hopper and blade
+
+426
+00:31:49,449 --> 00:31:53,340
+across it, and four more heaters keep the
+well block at temperature.
+
+427
+00:31:54,217 --> 00:31:59,922
+FT-1 adds the two stages and the hopper,
+and takes off what FT-0 used only for hand
+
+428
+00:31:59,922 --> 00:32:00,609
+spreading.
+
+429
+00:32:00,829 --> 00:32:03,728
+The schedule allows 1 to 2 days for the
+upgrade.
+
+430
+00:32:04,583 --> 00:32:09,209
+FT-1's made parts are the piston stage's
+bracket plate and rod-end block, the
+
+431
+00:32:09,209 --> 00:32:11,672
+hopper and its arm, and the stage shield.
+
+432
+00:32:12,550 --> 00:32:15,448
+FT-1 drives 18 fasteners, all small.
+
+433
+00:32:15,668 --> 00:32:22,629
+They run from M6 socket heads on a 5 mm
+key down to M2 button heads on a 1.3 mm
+
+434
+00:32:22,629 --> 00:32:22,982
+key.
+
+435
+00:32:23,202 --> 00:32:26,758
+The four nuts in the table are really the
+hopper's blind rivets.
+
+436
+00:32:27,617 --> 00:32:34,543
+Lay out five hex keys for FT-1, from 5 mm
+down to 1.3 mm, and a hand rivet tool for
+
+437
+00:32:34,543 --> 00:32:35,461
+the hopper.
+
+438
+00:32:35,681 --> 00:32:37,907
+Version 4 lists a wrench for the rivets.
+
+439
+00:32:38,783 --> 00:32:43,940
+The FT-0 parts the upgrade changes come
+off first: the argon regulator and its
+
+440
+00:32:43,940 --> 00:32:47,379
+hose, the heater supply, and parts of the
+gas panel.
+
+441
+00:32:47,599 --> 00:32:49,058
+Chapter 4 refits them.
+
+442
+00:33:05,050 --> 00:33:09,743
+Then the spreader bar, the rod collar, the
+lead terminal bracket and its block come
+
+443
+00:33:09,743 --> 00:33:12,740
+off, because the stage will hold the rod
+from now on.
+
+444
+00:33:17,350 --> 00:33:19,685
+The piston module is built on the table.
+
+445
+00:33:19,905 --> 00:33:25,229
+Its bracket plate and riser are screwed
+down with four M6 socket heads, with a 5
+
+446
+00:33:25,229 --> 00:33:25,695
+mm key.
+
+447
+00:33:25,915 --> 00:33:30,249
+Version 4 says these screws go into the
+base rails, though the module is on the
+
+448
+00:33:30,249 --> 00:33:30,578
+table.
+
+449
+00:33:31,650 --> 00:33:36,097
+The Zaber vertical stage goes onto the
+riser, with its platform and its knob.
+
+450
+00:33:37,083 --> 00:33:39,193
+The rod-end block goes on the platform.
+
+451
+00:33:39,413 --> 00:33:43,708
+An M4 clamp screw, on a 3 mm key, will
+grip the piston rod.
+
+452
+00:33:44,583 --> 00:33:49,032
+An acoustic emission sensor goes on the
+rod-end block under a small hold-down.
+
+453
+00:33:49,252 --> 00:33:51,422
+It hears cracking and pores through the
+rod.
+
+454
+00:33:52,283 --> 00:33:56,545
+The lead terminal block moves onto the
+module, so the heater leads travel with
+
+455
+00:33:56,545 --> 00:33:56,983
+the rod.
+
+456
+00:33:57,850 --> 00:34:01,813
+The module goes under the box, and the rod
+is clamped in the rod-end block.
+
+457
+00:34:02,683 --> 00:34:07,452
+The recoater stage goes onto the deck
+plate inside the box, with its knob,
+
+458
+00:34:07,452 --> 00:34:08,676
+connectors and LED.
+
+459
+00:34:09,550 --> 00:34:11,844
+The stage's carriage is its moving block.
+
+460
+00:34:12,064 --> 00:34:13,774
+The hopper's bracket bolts to it.
+
+461
+00:34:14,650 --> 00:34:20,261
+The hopper is two bent stainless walls,
+joined by four 3/32 inch blind rivets.
+
+462
+00:34:20,481 --> 00:34:25,073
+Version 4 calls the rivets nuts and gives
+them a wrench; they need a hand riveter.
+
+463
+00:34:28,583 --> 00:34:32,980
+A 3 mm silicone cord, 46 mm long, is the
+blade.
+
+464
+00:34:33,850 --> 00:34:39,060
+Its clamp holds the cord with two tiny M2
+button heads, on a 1.3 mm key.
+
+465
+00:34:41,250 --> 00:34:46,172
+A 4 mm saddle goes on the hopper, with two
+stainless cable ties for the motor.
+
+466
+00:34:47,050 --> 00:34:50,683
+The vibration motor goes in its saddle,
+with its weight on the shaft.
+
+467
+00:34:50,903 --> 00:34:53,626
+It is pulsed to shake one dose out of the
+hopper's slit.
+
+468
+00:34:54,483 --> 00:34:59,437
+The carriage bracket and arm join the
+hopper with three M3 button heads, on a 2
+
+469
+00:34:59,437 --> 00:34:59,876
+mm key.
+
+470
+00:35:03,383 --> 00:35:09,508
+The hopper goes onto the stage's carriage,
+and four M3 socket heads hold its bracket,
+
+471
+00:35:09,508 --> 00:35:10,661
+on a 2.5 mm key.
+
+472
+00:35:15,217 --> 00:35:19,067
+The stage shield goes over the recoater
+stage to keep powder out of it.
+
+473
+00:35:19,287 --> 00:35:23,310
+It waits until the hopper and its carriage
+screws are in, because it covers them.
+
+474
+00:35:24,183 --> 00:35:28,922
+Four more 50 W cartridge heaters go into
+the well block, so the block and the plate
+
+475
+00:35:28,922 --> 00:35:30,977
+can be held at the same temperature.
+
+476
+00:35:31,850 --> 00:35:37,432
+On the table, the 120 mm fan goes onto its
+bent bracket with its finger guard.
+
+477
+00:35:39,750 --> 00:35:44,038
+The fan mounts behind the box and blows on
+its back wall while the machine runs.
+
+478
+00:35:44,917 --> 00:35:49,818
+FT-1 has the most screws the model never
+draws: under the recoater stage, the
+
+479
+00:35:49,818 --> 00:35:52,873
+shield's foot, the vertical stage and its
+riser.
+
+480
+00:35:53,093 --> 00:36:00,887
+The rod-end block's M6 × 35 screws would
+catch only 1.6 mm of thread; an M6 × 40
+
+481
+00:36:00,887 --> 00:36:02,348
+would give 6.6.
+
+482
+00:36:03,217 --> 00:36:08,628
+At FT-1, the model check found one float,
+the argon regulator, which chapter 4 fits.
+
+483
+00:36:08,848 --> 00:36:15,201
+Version 4's only access test is a straight
+120 mm hex key along each screw's axis,
+
+484
+00:36:15,201 --> 00:36:18,068
+and it found nothing blocked at FT-1.
+
+485
+00:36:18,288 --> 00:36:21,677
+The fuller hand-operations check has not
+run on FT-1.
+
+486
+00:36:22,550 --> 00:36:25,458
+FT-1's steps add up to about 67 min.
+
+487
+00:36:25,678 --> 00:36:29,716
+The schedule allows 1 to 2 days for the
+upgrade from FT-0.
+
+488
+00:36:30,583 --> 00:36:35,728
+Chapter 4 picks up 74 of FT-1's steps: the
+stages' power and data cables, the
+
+489
+00:36:35,728 --> 00:36:41,207
+supplies, the closed-loop box, the heater
+supply and controller, the new flowmeter
+
+490
+00:36:41,207 --> 00:36:43,746
+and regulator, and the argon pigtails.
+
+491
+00:36:44,617 --> 00:36:49,758
+FT-1 ends at a hold point: a powder-free
+motion check of both stages, then a dry
+
+492
+00:36:49,758 --> 00:36:53,036
+run of the dose and the stroke, with the
+shield on.
+
+493
+00:36:53,256 --> 00:36:57,348
+The limits, home direction and cable
+travel are checked in chapter 6.
+
+494
+00:36:58,217 --> 00:37:02,562
+Here is where version 4's procedure and
+the fastener-level bill of materials
+
+495
+00:37:02,562 --> 00:37:03,076
+disagree.
+
+496
+00:37:03,296 --> 00:37:08,286
+Some joints are counted differently, and
+issue 409's bench fixings are not in
+
+497
+00:37:08,286 --> 00:37:09,388
+version 4 at all.
+
+498
+00:37:10,250 --> 00:37:13,694
+The full bill of materials also checked
+every hole in the model.
+
+499
+00:37:13,914 --> 00:37:21,913
+Of 1090 holes, 275 have a fastener and 600
+are empty; 183 of the empty ones are in
+
+500
+00:37:21,913 --> 00:37:23,279
+parts we make.
+
+501
+00:37:23,499 --> 00:37:27,017
+Those are screws the model, and so this
+chapter, doesn't show yet.
+
+502
+00:37:27,883 --> 00:37:33,035
+To sum up the gaps: no torque is set for
+any joint; many plates and ports have no
+
+503
+00:37:33,035 --> 00:37:37,933
+screws in the model; a few steps in
+version 4 are out of order or mislabeled;
+
+504
+00:37:37,933 --> 00:37:41,622
+and version 4 predates issue four oh
+nine's bench fixings.
+
+505
+00:37:41,842 --> 00:37:47,233
+None of the steps is given to a robot, and
+the hand-operations check hasn't run on
+
+506
+00:37:47,233 --> 00:37:47,561
+FT-1.
+
+507
+00:37:48,417 --> 00:37:50,020
+That is the mechanical build.
+
+508
+00:37:50,240 --> 00:37:55,082
+Chapter 4 goes back through the same 4
+states for everything this chapter handed
+
+509
+00:37:55,082 --> 00:37:59,925
+over: the cabinet, the interlocks, the
+sensors, the gas panel and the gas lines.
+
