@@ -5,6 +5,10 @@ plate and butterfly valve, just under its seals: it burned the EPDM valve seat a
 (`atomizer-runs/2026-11-13/` on the analysis branches). AMAZEMET can't give a date for a replacement, so this
 folder designs one the lab can make in days to weeks.
 
+**A version a UR10e can remove and refit (#646) is in [`robot/`](robot/README.md).** The twist-collar cup keeps
+B′'s KF end and pot, and replaces the tri-clamp with a bayonet collar and a radial O-ring. Its README weighs
+building it now against building B′ now or repairing the stock cup.
+
 **Recommendation: B', a 316L cup in two parts joined by a 3 in sanitary tri-clamp: an adapter turned from 4 in
 bar, and a welded pot.**
 - **It fits the room Gage measured on 2026-12-04.** The cone's sealing face is 240 mm above the floor (the photo
