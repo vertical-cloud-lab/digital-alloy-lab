@@ -19,6 +19,7 @@ https://doi.org/10.1115/GT2024-122064,loi_targets.yaml,ok,DOI metadata and Cross
 https://en.wikipedia.org/wiki/Lake_Side_Power_Station,loi_targets.yaml,ok,runner,200,2026-12-23
 https://events.sme.org/event/rapid-tct-2025/planning/UGxhbm5pbmdfODgyOTM3,loi_targets.yaml,ok,browser on the lab network (headless Chrome through the CubXL Pi),406,2026-12-23
 https://github.com/vertical-cloud-lab/byu-vcl/issues/588,README.md,ok,runner,206,2026-12-23
+https://github.com/vertical-cloud-lab/byu-vcl/pull/589,README.md,ok,runner,206,2026-12-23
 https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/569,README.md,ok,runner,206,2026-12-23
 https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/573,README.md,ok,runner,206,2026-12-23
 https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/636,README.md,ok,runner,206,2026-12-23
@@ -26,6 +27,7 @@ https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/637,README.md,ok,
 https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/638,README.md,ok,runner,206,2026-12-23
 https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/626,README.md,ok,runner,206,2026-12-23
 https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/630,README.md,ok,runner,206,2026-12-23
+https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/641,README.md,ok,runner,206,2026-12-23
 https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/642,README.md,ok,runner,206,2026-12-23
 https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/643,README.md,ok,runner,206,2026-12-23
 https://github.com/vertical-cloud-lab/digital-alloy-lab/tree/74b8cb1f3d0e4de1631658f0802a3a323307c8c7/reference-parts/energy/psm-gtop7-abd900-am-row1-vane,loi_targets.yaml,ok,runner,206,2026-12-23
@@ -116,6 +118,7 @@ https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfstandards/asca-accredited-t
 https://www.biospace.com/press-releases/vb-spine-completes-acquisition-of-cestas-manufacturing-facility-from-stryker,loi_targets.yaml,ok,runner,200,2026-12-23
 https://www.businesswire.com/news/home/20221011005469/en,loi_targets.yaml,refused automated requests,"runner, lab network and browser all refused (403); open by hand",403,2026-12-23
 https://www.ccj-online.com/2024-psm-asset-managers-conference-users-share-experience-with-501f-and-7ea-projects/,README.md coverage.md loi_targets.yaml,ok,runner,200,2026-12-23
+https://www.deseret.com/2021/11/11/22291329/how-utah-born-research-went-from-almost-disrupting-cellphone-business-to-advancing-spinal-repairs,loi_targets.yaml,ok,runner,200,2026-12-23
 https://www.ecfr.gov/current/title-5/chapter-XVI/subchapter-B/part-2635/subpart-G/section-2635.702,template_energy.md template_medical.md template_nuclear.md,ok,runner,206,2026-12-23
 https://www.energy.gov/ne/articles/7-fast-facts-about-idaho-national-laboratorys-advanced-test-reactor,loi_targets.yaml,ok,runner,206,2026-12-23
 https://www.energy.gov/sites/default/files/2020/05/f74/ne-additituve-manufacturing-bwr-042320.pdf,loi_targets.yaml,ok,runner,206,2026-12-23

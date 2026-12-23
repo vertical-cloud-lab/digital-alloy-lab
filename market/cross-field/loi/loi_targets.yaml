@@ -560,14 +560,17 @@ targets:
       makes the part class in Utah: Tranquil cages are additively manufactured from Ti-6Al-4V ELI (FDA K170297;
       Tranquil-C K240416), designed with compliant-mechanism principles to match the stiffness of spinal trabecular
       bone, which the company puts at about a tenth of a conventional cage's. It reported its 5,000th Tranquil
-      implantation in October 2022.
+      implantation in October 2022. Its devices grew out of BYU's compliant-mechanisms research, and a member of
+      that BYU team is on its engineering team (Deseret News, 2021) and co-invented its porous interbody spacer
+      (US 12,279,967 B2, 2025).
     role_to_approach: President, or head of engineering for the Tranquil line
     public_speaker: >-
-      David Hawkes, president, Nexus Spine (2021)
-    public_speaker_source: https://www.orthoworld.com/nexus-spine-launches-novel-spinal-implants
+      Peter Halverson and David Hawkes, Nexus Spine (co-inventors of its porous interbody spacer, US 12,279,967 B2,
+      2025)
+    public_speaker_source: https://patents.google.com/patent/US12279967B2/en
     email_hook: >-
-      Tranquil sets its stiffness with printed geometry, so strut size and porosity that drift from build to build
-      matter more to you than to most.
+      Your devices grew out of compliant-mechanism research at BYU, and Tranquil's stiffness depends on printed
+      geometry, so strut drift between builds matters to you.
     gain: >-
       Process maps of how build settings and position move strut size, porosity and stiffness in compliant
       titanium lattices, from a Utah lab, to shrink the worst-case test matrix for new Tranquil sizes.
@@ -577,10 +580,11 @@ targets:
     letter_they_provide: >-
       One lattice or flexure design and its worst-case build data, stiffness and fatigue requirements, ASTM F2077
       results to compare against, and in-kind engineering.
-    likelihood: 4
+    likelihood: 5
     likelihood_reason: >-
-      Utah, small and design-led, and its product depends on lattice stiffness; no BYU link documented (its patent
-      on a porous interbody spacer (US 12,279,967, 2025) names inventors, not BYU).
+      Utah, with a documented BYU link: its devices grew out of BYU's compliant-mechanisms research, and a member
+      of that BYU team works there (Deseret News, 2021). Small and design-led, and its product depends on lattice
+      stiffness.
     value: 5
     value_reason: Makes printed titanium interbody cages in Utah, the exact part class.
     confidence: verified
@@ -590,9 +594,11 @@ targets:
       - https://www.businesswire.com/news/home/20221011005469/en
       - https://www.orthoworld.com/nexus-spine-launches-novel-spinal-implants
       - https://patents.google.com/patent/US12279967B2/en
+      - https://www.deseret.com/2021/11/11/22291329/how-utah-born-research-went-from-almost-disrupting-cellphone-business-to-advancing-spinal-repairs
     notes: >-
       Who prints Tranquil cages (in-house or a contract printer) is not public; ask on the call. A September 2025
-      release was datelined Draper, Utah. Score likelihood 5 if a BYU or Utah contact can introduce the lab.
+      release was datelined Draper, Utah. Ask BYU's compliant-mechanisms group, whose research the devices came
+      from, to introduce the lab.
 
   - part_id: I1-interbody-cage
     target: Innovasis
