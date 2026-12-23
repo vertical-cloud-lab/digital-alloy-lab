@@ -130,6 +130,11 @@ def pick_mode(modes, pixel_array, fps):
     return max(modes, key=lambda m: m["size"][0] * m["size"][1])
 
 
+def pixel_array_size(props):
+    """The active pixels' width and height: PixelArraySize before libcamera 0.8, PixelArrayActiveAreas from it."""
+    return tuple(props.get("PixelArraySize") or props["PixelArrayActiveAreas"][0][-2:])
+
+
 # ---------------------------------------------------------------- frame sources
 class Source:
     """Keeps a camera's newest frame for the GUI thread. Frames are h x w x 4 uint8 in B, G, R, X byte order."""
@@ -152,7 +157,7 @@ class CameraSource(Source):
         from picamera2 import Picamera2
         super().__init__(label or info["Model"])
         self.cam = Picamera2(info["Num"])
-        mode = pick_mode(self.cam.sensor_modes, self.cam.camera_properties["PixelArraySize"], fps)
+        mode = pick_mode(self.cam.sensor_modes, pixel_array_size(self.cam.camera_properties), fps)
         aspect = mode["size"][0] / mode["size"][1]
         w = max(32, fit(aspect, *box)[0] // 32 * 32)  # a width the ISP needn't pad, so the aspect stays exact
         size = (w, round(w / aspect) // 2 * 2)
