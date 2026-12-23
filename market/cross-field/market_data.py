@@ -679,8 +679,8 @@ def n2_rows():
                  "$500-3,000 (field: a 40-capsule plate is $20-95 a capsule of machine time; finishing, welding, CT and NQA-1 records cost "
                  "more); conventional est. $1,000-5,000"),
         r("N2-irradiation-capsule", "test-reactor operators: INL (ATR, TREAT)", "end buyer and maker", 1, "market family", N2_ATR,
-          example_buyers="INL's ATR experiment design and fabrication groups; NSUF and programmatic users (AFC, ART, AMMT, naval programs "
-                         "excluded here); TREAT static capsules",
+          example_buyers="INL's ATR experiment design and fabrication groups; NSUF and DOE program users (AFC, ART, AMMT); TREAT "
+                         "static capsules",
           unit_counted="ATR drop-in and instrumented capsules and TREAT capsules inserted a year",
           price_am=(10000, 30000, 100000), price_conv=(10000, 40000, 120000),
           evidence="positions and cycles primary; capsule counts and prices estimates", status="estimate",
@@ -937,10 +937,10 @@ BENEFIT = {
     "N1-debris-filter": (round(24 * 0.3 * 2000000),
                          "est.: about 24 debris-related failed assemblies a year worldwide (field: assemblies x failure rate x debris "
                          "share) x 30 % avoided by a finer filter that a qualified strut-scale alloy and process allow x $2M each "
-                         "(power suppression, inspections and lost fuel value). The $2M is sourced: EPRI puts the cost avoided by "
-                         "preventing a fuel failure at $1-5M (epri_mta_nf004), and Watts Bar's startup limits after leaking rods cost "
-                         "about $2M (nei_2009). The tail is longer: a mid-cycle outage is about $10M on average (power_eng_2012), and "
-                         "EPRI has put the worst recent US failures at up to $80M a utility (ans_nn_2010) = $14.4M/yr"),
+                         "(power suppression, inspections and lost fuel value) = $14.4M/yr. The $2M is sourced: EPRI puts the cost "
+                         "avoided by preventing a fuel failure at $1-5M (epri_mta_nf004), and Watts Bar's startup limits after leaking "
+                         "rods cost about $2M (nei_2009). The tail is longer: a mid-cycle outage is about $10M on average "
+                         "(power_eng_2012), and EPRI has put the worst recent US failures at up to $80M a utility (ans_nn_2010)"),
 }
 
 # Placeholder qualification cost (USD) and calendar time (days), low and high, used until thread 3 (issue 638) lands its file.
