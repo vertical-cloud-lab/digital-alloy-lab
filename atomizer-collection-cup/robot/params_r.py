@@ -18,7 +18,8 @@ b_adapter_profiles). What is new:
 Why the pins are on the adapter (first layout, 2026-12-23): with the slots in a skirt hanging from the adapter,
 everything inside the skirt had to drop below its bottom edge before the pot could slide out, 58 mm in all, and
 the pot hangs only 26 mm above the floor. With the slots in the collar, the pot only has to drop until the
-spigot leaves the socket and the collar's top passes below the pins: 17.5 mm (cad_r.py checks it).
+spigot leaves the socket and the collar's top passes below the pins: 15.5 mm below seated, of which the twist
+gives 6; the path uses 18.5 (DROP), and cad_r.py checks it.
 """
 
 import math
@@ -119,16 +120,26 @@ COL["h"] = COL["z_top"] - COL["z_bot"]                                  # 35.0
 # ---------------------------------------------------------------------------------------------- the lid
 LID = dict(top_t=14.0,            # socket floor (z -42, as the adapter's) to the lid's top (z -28)
            flange_d=125.0, flange_t=6.0,   # hangs by this flange in the lid fork on the robot's cart
-           port="1/8 NPT port with a check valve, for an argon purge after the lid goes on",
+           boss_d=16.0, boss_h=9.0,        # on the axis: the purge port, 1/8 NPT
+           valve_d=20.0, valve_h=40.0,     # envelope of check valve R11 on the boss (check against the valve)
+           # a notch in the flange's back edge (+y, over the 90 deg pin) that the fork's dowel sits in: 9.0 wide on a
+           # 6 mm dowel holds the lid within +/-1.4 deg, inside the collar's +/-2 mm (+/-2.2 deg) mouth flare
+           key_w=9.0, key_y0=57.0,
+           port="1/8 NPT port on the axis with a check valve, for an argon purge after the lid goes on",
            mat="6061-T6, bare (no anodize, so it bonds to the pot through its pins and the collar)")
-FORK = dict(plate_t=6.0, slot_w=101.0, w=180.0, depth=170.0, top_gap=1.0)   # the lid fork's plates
+# the lid fork's plates: the lower one carries the flange (slot open toward the robot, -y); the top one sits 1 mm
+# over the lid, so the lid can't ride up on the spigot while the pot is pushed in, with a slot for the port boss;
+# a 6 mm dowel at the back keys the lid's notch
+FORK = dict(plate_t=6.0, slot_w=101.0, w=180.0, depth=170.0, top_gap=1.0, top_slot_w=24.0,
+            dowel_d=6.0, dowel_y=60.5, dowel_h=4.0)
 
 # ------------------------------------------------------------------------------------ robot-side hardware
 UR = dict(  # UR10e / UR12e (UR's DH table, as in byu-vcl ur_arm.py), m
     d1=0.1807, a2=-0.6127, a3=-0.57155, d4=0.17415, d5=0.11985, d6=0.11655,
     payload_kg=12.5, payload_kg_old=10.0, reach=1.300,
     torque_Nm=(330, 330, 150, 54, 54, 54),
-    ft_range_N=100.0, ft_range_Nm=10.0,
+    ft_range_N=100.0, ft_range_Nm=10.0,   # the flange's force/torque sensor's range, and
+    ft_acc_Nm=0.5,                        # its torque accuracy (byu-vcl PR 578): hence the 9 N·m twist limit
 )
 GRIPPER = dict(  # Robotiq 2F-85 (byu-vcl's cell): 85 mm stroke, 20-235 N, 0.925 kg, 5 kg form-fit payload
     name="Robotiq 2F-85", stroke=85.0, mass=0.925, cam_mass=0.275, payload_formfit=5.0,

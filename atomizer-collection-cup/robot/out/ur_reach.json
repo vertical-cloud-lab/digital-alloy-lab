@@ -37,12 +37,12 @@
    "at": "lift"
   },
   "forearm": {
-   "mm": 9.5,
+   "mm": 12.7,
    "to": "lid fork",
    "at": "carry to fork"
   },
   "wrist 1": {
-   "mm": 9.5,
+   "mm": 12.7,
    "to": "lid fork",
    "at": "carry to fork"
   },
@@ -119,7 +119,7 @@
   },
   "carry to fork": {
    "frames": 15,
-   "min_clear_mm": 9.5,
+   "min_clear_mm": 12.7,
    "tightest": "forearm to lid fork"
   },
   "into fork": {
@@ -144,7 +144,7 @@
   },
   "tool out": {
    "frames": 5,
-   "min_clear_mm": 106.4,
+   "min_clear_mm": 110.7,
    "tightest": "upper arm to lid fork"
   }
  }

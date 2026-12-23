@@ -185,7 +185,8 @@ def boxes():
     for x in m["rails_x"]:
         b[f"base rail x={x:.0f}"] = ((x - 20, m["rails_y0"], m["rails_z"][0]), (x + 20, 750, m["rails_z"][1]))
     fx, fy, fz = cz["fork"]
-    b["lid fork"] = ((fx - 90, fy - 85, fz - 40), (fx + 90, fy + 85, fz - 28 + 17))
+    b["lid fork"] = ((fx - 90, fy - 85, fz - 40), (fx + 90, fy + 85, fz - 21))   # plates; top plate 1 mm over the lid
+    b["lid's port boss and check valve"] = ((fx - 10, fy - 10, fz - 21), (fx + 10, fy + 10, fz + 21))   # cad_r.check_valve
     b["lid fork post"] = ((fx - 20, fy + 75, cz["top_z"]), (fx + 20, fy + 95, fz))
     return {k: (np.array(lo) / 1000.0, np.array(hi) / 1000.0) for k, (lo, hi) in b.items()}
 

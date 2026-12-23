@@ -10,15 +10,16 @@ Written by `robot/cad_r.py` from `robot/params_r.py`.
 | adapter pins (3) | 416 | 0.007 |
 | radial O-ring AS568-235 (FKM) | FKM | 0.004 |
 | pot body (spigot ring + tube + end cap) | 316L | 1.089 |
-| retaining ring | 302 | 0.014 |
+| retaining ring (carbon spring steel, R10) | steel | 0.014 |
 | catch puck | 304 | 0.736 |
 | liner | 304 | 0.375 |
 | twist collar | C95400 | 0.601 |
-| lid (6061) | 6061 | 0.486 |
+| lid (6061) | 6061 | 0.481 |
 | lid pins (3) | 416 | 0.007 |
 | lid O-ring AS568-235 (FKM) | FKM | 0.004 |
+| check valve R11 (envelope) | 316 | 0.099 |
 
-Pot, empty, with puck, liner, collar and ring: **2.84 kg**; lid 0.50 kg; fingertips 0.28 kg the pair (6061); the adapter that stays on the machine 0.71 kg.
+Pot, empty, with puck, liner, collar and ring: **2.84 kg**; lid 0.59 kg; fingertips 0.28 kg the pair (6061); the adapter that stays on the machine 0.71 kg.
 
 ## Seated and locked: overlaps between parts
 
@@ -26,7 +27,9 @@ None: every cup part against every other and against the machine (the pins press
 
 ## The remove-and-refit sweep
 
-90 states, 0 with an overlap. At the machine: the tool comes in open and 4.5 mm low, lifts its ribs into the collar's notches and closes; the collar turns 45 → 0° while the helix lowers the pot 6 mm; the pot drops to 18.5 mm below seated; it slides out to y = -260. Each state checks the pot, collar, ring, puck, liner, fingertips, 2F-85, tool changer and wrist against the adapter, its pins and O-ring, the cone, the KF hardware and side port, the couplings, rails, cabinet, chamber and floor, and the tool against the pot it carries. The same states run at the lid fork. Refit is the same states backwards.
+99 states, 0 with an overlap. At the machine: the tool comes in open and 4.5 mm low, lifts its ribs into the collar's notches and closes; the collar turns 45 → 0° while the helix lowers the pot 6 mm; the pot drops to 18.5 mm below seated; it slides out to y = -260. Each state checks the pot, collar, ring, puck, liner, fingertips, 2F-85, tool changer and wrist against the adapter, its pins and O-ring, the cone, the KF hardware and side port, the couplings, rails, cabinet, chamber and floor, and the tool against the pot it carries. The same states run at the lid fork, and then the lidded pot leaves it: up 0.5 mm and out to y = -260 with the lid and its check valve, against the fork's plates and dowel. Refit is the same states backwards.
+
+The lid sitting in its fork, against the fork's plates and dowel (its pins pressed into their holes left out): no overlaps.
 
 | At | Step | Collar (°) | Pot dz | Pot dy | Tool yaw | Tool dy | Tool dz | Gap | Overlaps |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---|
@@ -120,6 +123,15 @@ None: every cup part against every other and against the machine (the pins press
 | lid fork | slide out | 0.0 | -18.5 | -195.0 | -22.5 | 0.0 | 0.0 | 79.0 | none |
 | lid fork | slide out | 0.0 | -18.5 | -227.5 | -22.5 | 0.0 | 0.0 | 79.0 | none |
 | lid fork | slide out | 0.0 | -18.5 | -260.0 | -22.5 | 0.0 | 0.0 | 79.0 | none |
+| lid fork | lidded pot out | 45.0 | 0.5 | 0.0 | 22.5 | 0.0 | 0.0 | 79.0 | none |
+| lid fork | lidded pot out | 45.0 | 0.5 | -32.5 | 22.5 | 0.0 | 0.0 | 79.0 | none |
+| lid fork | lidded pot out | 45.0 | 0.5 | -65.0 | 22.5 | 0.0 | 0.0 | 79.0 | none |
+| lid fork | lidded pot out | 45.0 | 0.5 | -97.5 | 22.5 | 0.0 | 0.0 | 79.0 | none |
+| lid fork | lidded pot out | 45.0 | 0.5 | -130.0 | 22.5 | 0.0 | 0.0 | 79.0 | none |
+| lid fork | lidded pot out | 45.0 | 0.5 | -162.5 | 22.5 | 0.0 | 0.0 | 79.0 | none |
+| lid fork | lidded pot out | 45.0 | 0.5 | -195.0 | 22.5 | 0.0 | 0.0 | 79.0 | none |
+| lid fork | lidded pot out | 45.0 | 0.5 | -227.5 | 22.5 | 0.0 | 0.0 | 79.0 | none |
+| lid fork | lidded pot out | 45.0 | 0.5 | -260.0 | 22.5 | 0.0 | 0.0 | 79.0 | none |
 
 ## Clearances (mm)
 

@@ -171,7 +171,7 @@ def meshes():
               "collar": [("twist collar", C.cached("collar", C.collar_home), BRONZE)],
               "tool": ([(f"fingertip {i}", s, ALU) for i, s in enumerate(C.fingertips(79.0))] +
                        [(f"gripper {i}", s, DARK) for i, s in enumerate(C.gripper_body(79.0))]),
-              "lid": [(n, s, c) for n, s, c, _ in C.static_lid()[:3]],
+              "lid": [(n, s, c) for n, s, c, _ in C.static_lid()[:C.N_LID]],
               "fork": [(f"fork plate {i}", s, (0.36, 0.37, 0.40)) for i, s in enumerate(C.lid_fork())]}
     out, d = {}, {}
     for g, items in groups.items():

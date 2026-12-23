@@ -20,7 +20,7 @@ MANUAL = [
            "parting for both", SM, "p-2649",
      "https://www.speedymetals.com/p-2649-4-rd-316-stainless-steel-cold-finished-annealed.aspx", 6.5, 46.40, B5,
      "B′1's per-inch price ($116.00 for 2-1/2 in)"),
-    ("R2", "3 in OD x 0.065 316 tube, 12 in (the pot's tube, 107 mm + facing)", "OnlineMetals", "4256",
+    ("R2", "3 in OD x 0.065 316 tube, 12 in (the pot's tube, 99 mm between W2b and W3, + facing)", "OnlineMetals", "4256",
      "https://www.onlinemetals.com/en/buy/stainless-steel/3-od-x-0-065-wall-x-2-87-id-stainless-round-tube-316-welded/pid/4256",
      1, 48.43, B5, "as B′'s B3"),
     ("R3", "3-1/4 in 316 round bar, 1.5 in (the end cap, as B′'s)", SM, "p-2646",
@@ -34,8 +34,9 @@ MANUAL = [
     ("R6", "4-1/2 in C954 aluminum bronze round bar, 2-1/2 in (the twist collar, 111 x 35, with chuck and parting)",
      SM, "p-1994", "https://speedymetals.com/p-1994-4-12-rd-ca-954-aluminum-bronze.aspx", 2.5, 95.42, D,
      "by the inch"),
-    ("R7", "5 in 6061-T6511 round bar, 1-1/2 in (the lid, Ø125 flange)", SM, "p-2478",
-     "https://speedymetals.com/p-2478-5-rd-6061-t6511-aluminum-extruded.aspx", 1.5, 19.24, D, "by the inch"),
+    ("R7", "5 in 6061-T6511 round bar, 2-1/2 in (the lid, Ø125 x 39.5 with its port boss, with facing and chuck)",
+     SM, "p-2478", "https://speedymetals.com/p-2478-5-rd-6061-t6511-aluminum-extruded.aspx", 2.5, 19.24, D,
+     "by the inch"),
     ("R8", "O-ring AS568-235, FKM 75A (78.97 x 3.53): adapter, lid and two spares", "KSC Industrial (Global O-Ring)",
      "V75235", "https://kscdirect.com/itemDetail/6836443/235-viton-o-ring-75-durometer", 4, 6.93, D, ""),
     ("R9", "Dowel pins, 416 stainless, hardened, Ø6 x 12 mm, pack of 10 (3 in the adapter, 3 in the lid, spares; "
@@ -65,7 +66,7 @@ MANUAL = [
      "B′'s B11"),
     ("R18", "Worm clamps for the thermocouples (47-67 mm neck, 62-82 mm end cap rim)", MC, "54225K216 + 54225K217",
      "https://www.mcmaster.com/54225K216/", 1, 25.16, B5, "B′'s B12"),
-    ("R19", "2-channel type K meter with 2 alarm relays (the top and bottom alarms; robot later: the 'cool' input)",
+    ("R19", "2-channel type K meter with 2 alarm relays (the top and bottom alarms)",
      "Auber Instruments", "SYL-2813AC",
      "https://www.auberins.com/index.php?main_page=product_info&cPath=17&products_id=587", 1, 69.99, B5, "B′'s B14"),
     ("R20", "Panel buzzer, meter box, inlet and jacks", "McMaster-Carr, Auber", "B15 + B15b", "", 1, 65.48, B5,
@@ -89,18 +90,25 @@ ROBOT = [
            "unlock only when vented)", "AutomationDirect (ProSense)", "EPS25-V14-1001",
      "https://www.automationdirect.com/adc/shopping/catalog/process_control_-a-_measurement/pressure_sensors/pressure_switches/eps25-v14-1001",
      1, 360.00, D, "check its proof pressure against +1.2 bar"),
-    ("T2", "Locked check: inductive sensor M12, PNP N.O., 3 mm, 0-150 C, on a bracket on the adapter's neck, "
-           "looking at a ferritic (430) screw in the collar's OD that faces it only at 45 deg", "AutomationDirect "
-           "(Contrinex)", "DW-HD-603-M12-200", "https://www.automationdirect.com/pn/DW-HD-603-M12-200", 1, 226.00, D, ""),
-    ("T3", "Bottom thermocouple that stays on the machine: a third washer thermocouple on a spring-plunger "
-           "bracket behind the pot (it touches the end cap; the pot slides away from it), into R19's second alarm",
-     "Auber Instruments", "TC-K-WS",
-     "https://www.auberins.com/index.php?main_page=product_info&cPath=20_3&products_id=307", 1, 15.85, B5,
+    ("T2", "Locked check: inductive sensor M12, PNP N.O., 3 mm, 0-150 C, on a bracket off the machine's frame (not "
+           "the adapter's neck, which reaches 346 C in a 100 g hang-up), looking at a ferritic (430) screw in the "
+           "collar's OD that faces it only at 45 deg; the collar's outside peaks at 93 C", "AutomationDirect "
+           "(Contrinex)", "DW-HD-603-M12-200", "https://www.automationdirect.com/pn/DW-HD-603-M12-200", 1, 226.00, D,
+     "the bracket's fixing point is measurement 28"),
+    ("T3", "Bottom thermocouples that stay on the machine: two washer thermocouples on a spring-plunger bracket "
+           "behind the pot (they touch the end cap; the pot slides away from them). One goes to R19's second alarm "
+           "in place of the pot's own; the other to T3b", "Auber Instruments", "TC-K-WS",
+     "https://www.auberins.com/index.php?main_page=product_info&cPath=20_3&products_id=307", 2, 15.85, B5,
      "the bracket and plunger from shop stock"),
+    ("T3b", "The 'cool' check: type K to 4-20 mA transmitter, 0-1000 F, on the second T3 thermocouple, into one of "
+            "the UR control box's analog inputs (24 V from the box), so the robot reads the pot's temperature itself "
+            "before it unlocks; in R20's meter box", "AutomationDirect (ProSense)", "XTH2-01000F-K",
+     "https://www.automationdirect.com/pn/XTH2-01000F-K", 1, 102.00, D, "head-mount; R19's two relays stay the alarms"),
     ("T4", "Bonding cable for the lid fork to the cart's frame (the cart grounds at its parking spot)", MC, "6955K5",
      "https://www.mcmaster.com/6955K5/", 1, 47.44, D, ""),
-    ("T5", "Fingertips (pair), the lid fork's three plates and the rest stand: 6061 from shop stock, after PETG fit "
-           "prints on the lab's printers", "shop stock", "", "", 1, None, "", "not priced"),
+    ("T5", "Fingertips (pair), the lid fork's three plates (welded, with a 6 mm dowel at the back that keys the "
+           "lid's notch) and the rest stand: 6061 and a dowel from shop stock, after PETG fit prints on the lab's "
+           "printers", "shop stock", "", "", 1, None, "", "not priced"),
 ]
 OPTIONAL = [
     ("T6", "Tool changer, robot side, only if the arm swaps tools (manual release)", "Vention (OnRobot)",
@@ -147,7 +155,8 @@ def main():
          "them.", ""] + m + [
          "", f"## Robot later: what the UR10e adds, ${tr:,.2f}", "",
          "The interlocks, the sensors that let the robot check its work, grounding on the cart, and the tooling. "
-         "The adapter, pot and collar don't change.", ""] + r + [
+         "The adapter and pot don't change; the collar gets one tapped hole in its OD for T2's target, a 430 "
+         "stainless set screw from shop stock.", ""] + r + [
          "", f"## Optional, not in either total: ${to:,.2f}", ""] + o + [
          "", f"**Cup by hand ${tm:,.2f}; with the robot's additions ${tm + tr:,.2f}.** For comparison, B′ is "
          "$1,228.15 (`../BOM.md`).", ""]

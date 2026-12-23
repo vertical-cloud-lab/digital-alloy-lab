@@ -28,8 +28,8 @@
     "mass_kg": 1.089
    },
    {
-    "part": "retaining ring",
-    "material": "302",
+    "part": "retaining ring (carbon spring steel, R10)",
+    "material": "steel",
     "volume_cm3": 1.8,
     "mass_kg": 0.014
    },
@@ -68,8 +68,8 @@
    {
     "part": "lid (6061)",
     "material": "6061",
-    "volume_cm3": 179.9,
-    "mass_kg": 0.486
+    "volume_cm3": 178.2,
+    "mass_kg": 0.481
    },
    {
     "part": "lid pins (3)",
@@ -82,6 +82,12 @@
     "material": "FKM",
     "volume_cm3": 2.3,
     "mass_kg": 0.004
+   },
+   {
+    "part": "check valve R11 (envelope)",
+    "material": "316",
+    "volume_cm3": 12.6,
+    "mass_kg": 0.099
    }
   ],
   "tooling": [
@@ -142,12 +148,13 @@
   ],
   "summary_kg": {
    "pot_empty_with_puck_liner_collar": 2.843,
-   "lid": 0.497,
+   "lid": 0.591,
    "fingertips_pair": 0.276,
    "adapter_with_pins_oring": 0.713
   }
  },
  "static_interferences": [],
+ "lid_static_interferences": [],
  "sweep": [
   {
    "at": "machine",
@@ -1228,10 +1235,118 @@
    "tool_dz": 0.0,
    "gap": 79.0,
    "hits": []
+  },
+  {
+   "at": "lid fork",
+   "step": "lidded pot out",
+   "twist_deg": 45.0,
+   "dz": 0.5,
+   "dy": 0.0,
+   "tool_yaw": 22.5,
+   "tool_dy": 0.0,
+   "tool_dz": 0.0,
+   "gap": 79.0,
+   "hits": []
+  },
+  {
+   "at": "lid fork",
+   "step": "lidded pot out",
+   "twist_deg": 45.0,
+   "dz": 0.5,
+   "dy": -32.5,
+   "tool_yaw": 22.5,
+   "tool_dy": 0.0,
+   "tool_dz": 0.0,
+   "gap": 79.0,
+   "hits": []
+  },
+  {
+   "at": "lid fork",
+   "step": "lidded pot out",
+   "twist_deg": 45.0,
+   "dz": 0.5,
+   "dy": -65.0,
+   "tool_yaw": 22.5,
+   "tool_dy": 0.0,
+   "tool_dz": 0.0,
+   "gap": 79.0,
+   "hits": []
+  },
+  {
+   "at": "lid fork",
+   "step": "lidded pot out",
+   "twist_deg": 45.0,
+   "dz": 0.5,
+   "dy": -97.5,
+   "tool_yaw": 22.5,
+   "tool_dy": 0.0,
+   "tool_dz": 0.0,
+   "gap": 79.0,
+   "hits": []
+  },
+  {
+   "at": "lid fork",
+   "step": "lidded pot out",
+   "twist_deg": 45.0,
+   "dz": 0.5,
+   "dy": -130.0,
+   "tool_yaw": 22.5,
+   "tool_dy": 0.0,
+   "tool_dz": 0.0,
+   "gap": 79.0,
+   "hits": []
+  },
+  {
+   "at": "lid fork",
+   "step": "lidded pot out",
+   "twist_deg": 45.0,
+   "dz": 0.5,
+   "dy": -162.5,
+   "tool_yaw": 22.5,
+   "tool_dy": 0.0,
+   "tool_dz": 0.0,
+   "gap": 79.0,
+   "hits": []
+  },
+  {
+   "at": "lid fork",
+   "step": "lidded pot out",
+   "twist_deg": 45.0,
+   "dz": 0.5,
+   "dy": -195.0,
+   "tool_yaw": 22.5,
+   "tool_dy": 0.0,
+   "tool_dz": 0.0,
+   "gap": 79.0,
+   "hits": []
+  },
+  {
+   "at": "lid fork",
+   "step": "lidded pot out",
+   "twist_deg": 45.0,
+   "dz": 0.5,
+   "dy": -227.5,
+   "tool_yaw": 22.5,
+   "tool_dy": 0.0,
+   "tool_dz": 0.0,
+   "gap": 79.0,
+   "hits": []
+  },
+  {
+   "at": "lid fork",
+   "step": "lidded pot out",
+   "twist_deg": 45.0,
+   "dz": 0.5,
+   "dy": -260.0,
+   "tool_yaw": 22.5,
+   "tool_dy": 0.0,
+   "tool_dz": 0.0,
+   "gap": 79.0,
+   "hits": []
   }
  ],
  "sweep_summary": {
-  "states": 90,
+  "states": 99,
   "states_with_hits": 0,
   "pairs": []
  },
@@ -1269,5 +1384,5 @@
    "drop_used": 18.5
   }
  },
- "runtime_s": 547.7
+ "runtime_s": 550.1
 }

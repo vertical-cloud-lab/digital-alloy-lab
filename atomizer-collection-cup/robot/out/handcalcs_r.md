@@ -83,4 +83,4 @@ Limits: the UR10e built from 2021 carries 12.5 kg (10 kg before); its wrist join
 
 - Whole chamber 0.001 mbar·L/s; each cup joint 0.0001 (Edison: rate of rise 0.004 mbar/min to purge well, 10-20 L chamber (README.md)).
 - Permeation through the O-ring: 2e-07 mbar·L/s at 20 °C, about 6.1e-06 at 150 °C.
-- Permeation rises about 30 times from 20 to 150 C; it stays three orders under the budget. What uses the budget is a nick, a hair or powder on the seal line.
+- Permeation rises about 30 times from 20 to 150 C: it is about 489 times under a joint's budget cold and 16 times under it at 150 C. What uses the budget is a nick, a hair or powder on the seal line.

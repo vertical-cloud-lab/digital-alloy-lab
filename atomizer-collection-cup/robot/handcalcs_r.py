@@ -241,8 +241,9 @@ def main():
                        source="Edison: rate of rise 0.004 mbar/min to purge well, 10-20 L chamber (README.md)",
                        permeation_one_oring_mbarL_s=float(f"{L_std * 1.013:.2g}"),
                        permeation_at_150C_mbarL_s=float(f"{L_std * 1.013 * 30:.2g}"),
-                       note="Permeation rises about 30 times from 20 to 150 C; it stays three orders under the "
-                            "budget. What uses the budget is a nick, a hair or powder on the seal line.")
+                       note=f"Permeation rises about 30 times from 20 to 150 C: it is about {1e-4 / (L_std * 1.013):.0f} "
+                            f"times under a joint's budget cold and {1e-4 / (L_std * 1.013 * 30):.0f} times under it at "
+                            "150 C. What uses the budget is a nick, a hair or powder on the seal line.")
 
     OUT.mkdir(exist_ok=True)
     (OUT / "handcalcs_r.json").write_text(json.dumps(res, indent=1))

@@ -127,8 +127,8 @@ def top_view_pins(ax, cx, cy, r_band, label_r, outer=None, hidden=False):
     ax.text(cx + outer + 23, cy, "+x (operator's right)", fontsize=6.5, va="center")
     ax.text(cx, cy + outer + 16, "back (away from the operator)", fontsize=6.5, ha="center", va="bottom")
     ax.text(cx, cy - outer - 15, "operator; the pot slides out this way", fontsize=6.5, ha="center", va="top")
-    ax.annotate("", xy=(cx - outer * 0.5, cy - outer - 6), xytext=(cx + outer * 0.5, cy - outer - 6),
-                arrowprops=dict(arrowstyle="-|>", lw=0.6, connectionstyle="arc3,rad=-0.25"))
+    ax.annotate("", xy=(cx + outer * 0.5, cy - outer - 6), xytext=(cx - outer * 0.5, cy - outer - 6),
+                arrowprops=dict(arrowstyle="-|>", lw=0.6, connectionstyle="arc3,rad=0.25"))   # front -> +x
     ax.text(cx + outer * 0.62, cy - outer - 4, "locking turn (the collar,\ncounterclockwise from above)",
             fontsize=6, ha="left", va="center")
 
@@ -149,7 +149,7 @@ def sheet_adapter(pdf):
                  "Socket bore Ø80.0 H8 and gland: Ra 0.8 or better, no spiral or radial marks across the seal "
                  "line. Gland root Ø85.60 +0.05/0: this tolerance sets the O-ring's minimum squeeze (16.8 %).",
                  "Pins: 3 x Ø6 x 12 hardened 416 dowels (BOM R9), ground to 10 long, pressed 5 deep so they stand "
-                 "5.0 proud. Holes Ø6 H7 (press fit), radial, on the pin band's mid-height.",
+                 "5.0 proud. Holes Ø6 H7 (press fit), radial, their axis 51.0 below the KF face.",
                  "AS568-235 FKM O-ring (BOM R8) in the gland, PFPE greased (R12). KF face: as B′'s, flat, Ra 0.8."])
     ax = view(fig, [0.02, 0.17, 0.62, 0.8], (-120, 128), (-98, 30),
               "Section through the 90° pin (pin hole on the right)")
@@ -267,7 +267,7 @@ def sheet_pot(pdf):
     fill(a2, wel, -1)
     fill(a2, wel, +1)
     centreline(a2, -178, 12)
-    zw2, zw3 = p["z_ring_bot"] - dz, p["z_bot"] + p["cap_rim"] - dz
+    zw2, zw3 = p["z_ring_bot"] - dz, p["z_bot"] + p["cap_floor"] + p["cap_rim"] - dz   # W3 20 mm up the cap
     zbot = p["z_bot"] - dz
     for zz_, lab in ((zw2, "W2b: TIG, ER316L, full penetration;\nblend the inside flush"),
                      (zw3, "W3: TIG, ER316L, full penetration\n(as B′)")):
@@ -391,7 +391,8 @@ def sheet_collar(pdf):
              "- Torque: 2.5 N·m to lock and 3.7 N·m to unlock, greased (6.6 and 8.9 dry); a 9 N·m limit can't open it "
              "above +0.3 bar.",
              "- The fingertips' ribs drop into the notches; the ledges sit under this bottom face.",
-             "- Mass 0.60 kg. Collar peak 90-94 °C with 816 g of shot (thermal/summary.md)."]
+             "- Mass 0.60 kg. Peak 90 °C outside, 91 °C at the ledge face, 23 min after 816 g of shot (93-94 °C if "
+             "the pile conducts 2 W/m·K; out/thermal/summary.md)."]
     a4.text(0, 1, "\n".join(lines), fontsize=7.5, va="top")
     pdf.savefig(fig)
     fig.savefig(OUT / "sheet3_collar.png", dpi=110)
@@ -408,22 +409,29 @@ def sheet_lid(pdf):
     base = Polygon(shifted(pts, zt)).buffer(0)
     left = base.difference(groove_box(zt))
     right = left.difference(pin_hole_box(zt))
-    fig = sheet("Carrying lid", 4, "6061-T6511 round bar, 5 in, 1-1/2 in (BOM R7); bare, not anodized",
+    fig = sheet("Carrying lid", 4, "6061-T6511 round bar, 5 in, 2-1/2 in (BOM R7); bare, not anodized",
                 ["The socket, gland and pins are the adapter's (sheet 1), so the same collar locks the lid on the pot.",
                  "Bare 6061 (no anodize): the lid bonds to the pot through its pins and the collar.",
-                 "Purge port: 1/8 NPT in a Ø16 boss, for the check valve (BOM R11). Purge with argon after the lid "
-                 "is on. For the hydro test (B′'s rig, R24), fit the rig to this port.",
-                 "Hangs in the lid fork on the cart by its Ø125 flange; the fork's slot is 101 wide."])
+                 "Purge port: 1/8 NPT on the axis, in a Ø16 boss, for the check valve (BOM R11). Purge with argon "
+                 "after the lid is on. For the hydro test (B′'s rig, R24), fit the rig to this port.",
+                 f"Hangs in the lid fork on the cart by its Ø125 flange (the fork's slot is 101 wide). Key notch "
+                 f"{LID['key_w']:.1f} wide to R{LID['key_y0']:.1f}, over the 90° pin: it sits on the fork's Ø6 dowel."])
     ax = view(fig, [0.02, 0.17, 0.6, 0.8], (-110, 112), (-50, 40), "Section through the 90° pin")
     from shapely.affinity import scale as _scale
     fill(ax, _scale(left, xfact=-1, yfact=1, origin=(0, 0)).union(right).buffer(0), +1)
-    # the port boss (at r 30, drawn on the right)
-    bx = 30.0
+    # the key notch on the 90° side (in this section's plane): the flange stops at R57, its edge behind it
+    kn0 = LID["key_y0"]
+    ax.add_patch(Rectangle((kn0, -LID["flange_t"]), rfl - kn0, LID["flange_t"], facecolor="white", edgecolor="k",
+                           lw=0.6))
+    leader(ax, (kn0 + 2.5, -LID["flange_t"] / 2), (20, 29),
+           f"key notch {LID['key_w']:.1f} wide to R{kn0:.1f}\n(the fork's Ø6 dowel)")
+    # the port boss, on the axis
+    bx = 0.0
     ax.add_patch(MPoly([(bx - 8, 0), (bx + 8, 0), (bx + 8, 9), (bx - 8, 9)], closed=True, facecolor="0.85",
                        edgecolor="k", lw=D.LW, hatch=D.HATCH))
     ax.add_patch(Rectangle((bx - 4.4, -LID["top_t"] - 0.5), 8.8, LID["top_t"] + 10, facecolor="white",
                            edgecolor="k", lw=0.6))
-    leader(ax, (bx - 4.4, 6), (-60, 26), "1/8 NPT through, in a Ø16 x 9 boss at R30")
+    leader(ax, (bx - 4.4, 6), (-60, 26), "1/8 NPT through, on the axis, in a Ø16 x 9 boss")
     centreline(ax, -30, 20)
     zb = A["z_bottom"] - zt
     rs, rband = A["sock_d"] / 2, A["pin_band_od"] / 2
@@ -446,16 +454,20 @@ def sheet_lid(pdf):
     ax.text(x0 + 13, 30, "from the top face:\nflange, socket floor, gland top,\npin axis, overall", fontsize=6.5,
             ha="center", va="bottom")
     a2 = view(fig, [0.64, 0.4, 0.34, 0.55], (-90, 115), (-92, 106), "Top view")
-    a2.add_patch(Circle((0, 0), rfl, fill=False, lw=D.LW))
+    from shapely.geometry import Point
+    fl = Point(0, 0).buffer(rfl, 256).difference(box(-LID["key_w"] / 2, LID["key_y0"], LID["key_w"] / 2, rfl + 5))
+    a2.plot(*fl.exterior.xy, color="k", lw=D.LW)
+    a2.add_patch(Circle((0, R.FORK["dowel_y"]), R.FORK["dowel_d"] / 2, fill=False, lw=0.5, ls=(0, (6, 2, 1, 2))))
+    a2.text(8, R.FORK["dowel_y"] + 3, "fork's dowel", fontsize=6, ha="left", va="center")
     a2.add_patch(Circle((bx, 0), 8.0, fill=False, lw=D.LW))
     a2.add_patch(Circle((bx, 0), 4.4, fill=False, lw=0.6))
-    top_view_pins(a2, 0, 0, rband, rband + 8, outer=rfl, hidden=True)
-    a2.text(bx, -12, "port", fontsize=6.5, ha="center")
+    top_view_pins(a2, 0, 0, rband, rband - 6, outer=rfl, hidden=True)
+    a2.text(bx + 10, -10, "port", fontsize=6.5, ha="left")
     a2.text(-rfl, rfl + 4, "pins and pin band dashed:\nunder the flange", fontsize=6.5, ha="left", va="bottom")
     a3 = fig.add_axes([0.65, 0.18, 0.32, 0.18])
     a3.axis("off")
-    a3.text(0, 1, "Mass 0.50 kg with pins and O-ring. The collar on the pot locks it\nexactly as it locks the "
-            "pot on the adapter (45° turn).", fontsize=7.5, va="top")
+    a3.text(0, 1, "Mass 0.49 kg with pins and O-ring; the check valve adds under 0.1 kg.\nThe collar on the pot "
+            "locks it exactly as it locks the pot on the adapter\n(45° turn).", fontsize=7.5, va="top")
     pdf.savefig(fig)
     fig.savefig(OUT / "sheet4_lid.png", dpi=110)
     plt.close(fig)

@@ -251,7 +251,7 @@ def retaining_ring():
 def weld_beads():
     p = R.POT
     out = []
-    for zz in (p["z_ring_bot"], p["z_bot"] + p["cap_rim"]):
+    for zz in (p["z_ring_bot"], p["z_bot"] + p["cap_floor"] + p["cap_rim"]):   # W2b; W3 20 mm up the cap, as B''s
         rr = p["tube_od"] / 2
         out.append(cq.Workplane("XZ").center(rr + 0.2, zz).circle(1.5).revolve(360, (-(rr + 0.2), 0, 0),
                                                                                   (-(rr + 0.2), 1, 0)).val())
@@ -280,23 +280,40 @@ def lid_body():
     s = PT.revolve(pts).cut(gland_cutter())
     for h in pin_holes():
         s = s.cut(h)
-    boss = cq.Workplane("XY").circle(8.0).extrude(9.0).val().translate((30.0, 0, zt))
-    return s.fuse(boss)
+    # the key notch in the flange's back edge, over the 90 deg pin
+    s = s.cut(box_span(-lid["key_w"] / 2, lid["key_w"] / 2, lid["key_y0"], rfl + 5, zt - lid["flange_t"] - 1, zt + 1))
+    boss = cq.Workplane("XY").circle(lid["boss_d"] / 2).extrude(lid["boss_h"]).val().translate((0, 0, zt))
+    port = cq.Workplane("XY").circle(4.4).extrude(lid["top_t"] + lid["boss_h"] + 2).val().translate((0, 0, zf - 1))
+    return s.fuse(boss).cut(port)
+
+
+def check_valve():
+    """Envelope of check valve R11 threaded into the lid's port boss."""
+    lid = R.LID
+    zt = R.AD["z_floor"] + lid["top_t"]
+    return cq.Workplane("XY").circle(lid["valve_d"] / 2).extrude(lid["valve_h"]).val().translate(
+        (0, 0, zt + lid["boss_h"]))
 
 
 def lid_fork():
     """The lid fork on the robot's cart, in the lid's frame: a plate with a slot open toward the robot (-y) that the
-    lid's flange rests on, and a top plate 1 mm over the lid that takes the push of the O-ring."""
+    lid's flange rests on, with a dowel at the back that keys the flange's notch; and a top plate 1 mm over the
+    lid, slotted for the port boss, that stops the lid riding up while the pot is pushed into its O-ring."""
     f, lid, a = R.FORK, R.LID, R.AD
     zt = a["z_floor"] + lid["top_t"]
     z_pl_top = zt - lid["flange_t"]
+    z_top0, z_top1 = zt + f["top_gap"], zt + f["top_gap"] + f["plate_t"]
     low = box_span(-f["w"] / 2, f["w"] / 2, -f["depth"] / 2, f["depth"] / 2, z_pl_top - f["plate_t"], z_pl_top)
     low = low.cut(box_span(-f["slot_w"] / 2, f["slot_w"] / 2, -f["depth"], 0.0, z_pl_top - 20, z_pl_top + 1))
     low = low.cut(cq.Workplane("XY").circle(f["slot_w"] / 2).extrude(30).val().translate((0, 0, z_pl_top - 20)))
-    top = box_span(-f["w"] / 2, f["w"] / 2, -f["depth"] / 2, f["depth"] / 2, zt + f["top_gap"] + 9.5,
-                   zt + f["top_gap"] + 9.5 + f["plate_t"])
-    back = box_span(-f["w"] / 2, f["w"] / 2, f["depth"] / 2 - 10, f["depth"] / 2, z_pl_top - f["plate_t"],
-                    zt + f["top_gap"] + 9.5 + f["plate_t"])
+    dowel = cq.Workplane("XY").circle(f["dowel_d"] / 2).extrude(f["plate_t"] + f["dowel_h"]).val().translate(
+        (0, f["dowel_y"], z_pl_top - f["plate_t"]))
+    low = low.fuse(dowel)
+    top = box_span(-f["w"] / 2, f["w"] / 2, -f["depth"] / 2, f["depth"] / 2, z_top0, z_top1)
+    hw = f["top_slot_w"] / 2
+    top = top.cut(box_span(-hw, hw, -f["depth"], 0.0, z_top0 - 1, z_top1 + 1))
+    top = top.cut(cq.Workplane("XY").circle(hw).extrude(f["plate_t"] + 2).val().translate((0, 0, z_top0 - 1)))
+    back = box_span(-f["w"] / 2, f["w"] / 2, f["depth"] / 2 - 10, f["depth"] / 2, z_pl_top - f["plate_t"], z_top1)
     return [low, top, back]
 
 
@@ -391,7 +408,7 @@ def cached(key, fn):
 def pot_items():
     puck, liner = cached("pl", puck_and_liner)
     return ([("pot body (spigot ring + tube + end cap)", cached("pot", pot_body), STEEL, "316L"),
-             ("retaining ring", cached("ring", retaining_ring), STEEL_DK, "302"),
+             ("retaining ring (carbon spring steel, R10)", cached("ring", retaining_ring), STEEL_DK, "steel"),
              ("catch puck", puck, HOT, "304"), ("liner", liner, (0.70, 0.72, 0.76), "304")] +
             [("weld bead", w, HOT, "316L") for w in cached("welds", weld_beads)])
 
@@ -427,9 +444,14 @@ def static_cup():
 
 
 def static_lid():
+    """The lid, its pins, O-ring and check valve (items 0-3), then the fork's plates (4-6)."""
     return ([("lid (6061)", cached("lid", lid_body), ALU, "6061"), ("lid pins (3)", cached("pins", pins), STEEL_DK, "416"),
-             ("lid O-ring AS568-235 (FKM)", cached("oring", oring_r), FKM, "FKM")] +
+             ("lid O-ring AS568-235 (FKM)", cached("oring", oring_r), FKM, "FKM"),
+             ("check valve R11 (envelope)", cached("valve", check_valve), STEEL, "316")] +
             [(f"lid fork plate {i}", s, (0.35, 0.36, 0.38), "6061") for i, s in enumerate(cached("fork", lid_fork))])
+
+
+N_LID = 4   # static_lid()[:N_LID] is the lid with what travels on it; the rest is the fork
 
 
 # --------------------------------------------------------------------------------------------- checks
@@ -525,6 +547,31 @@ def sweep(states, statics, label):
     return out
 
 
+def lidded_exit(lid):
+    """With the lid locked on, the pot lifts 0.5 mm (the flange then has 0.5 mm to each of the fork's plates) and
+    slides out toward the robot with the lid and its valve, the tool still closed on the collar at 45 deg; the
+    fork's plates and dowel stay. A lidded pot coming back runs it in reverse, until the notch meets the dowel."""
+    travel, fork = lid[:N_LID], lid[N_LID:]
+    f, tw, lift = R.FINGERTIP, R.COL["twist_deg"], 0.5
+    out = []
+    for dy in np.linspace(0.0, R.PULL_OUT_Y, 9):
+        dy = float(dy)
+        tool = dict(gap=f["closed_gap"], yaw=tw - 22.5, dy_local=0.0, dz=0.0)
+        mv = moving(dict(twist=tw, dz=lift, dy=dy, tool=tool))
+        mv += [(n, s.translate((0, dy, lift)), c, m) for n, s, c, m in travel]
+        hits = []
+        for n, s, _, _ in mv:
+            if n.startswith("weld"):
+                continue
+            for ns, ss, _, _ in fork:
+                v = overlap(s, ss)
+                if v > 1e-3:
+                    hits.append(dict(moving=n, static=ns, overlap_mm3=round(v, 3)))
+        out.append(dict(at="lid fork", step="lidded pot out", twist_deg=round(tw, 2), dz=lift, dy=round(dy, 1),
+                        tool_yaw=round(tw - 22.5, 1), tool_dy=0.0, tool_dz=0.0, gap=f["closed_gap"], hits=hits))
+    return out
+
+
 def clearances():
     """Smallest gaps along the path between the parts that come closest, and the seated ones by arithmetic."""
     res = {}
@@ -596,7 +643,7 @@ def main():
     asm.save(str(OUT / "twist_collar_cup.step"))
     exports = {"adapter": stat[0][1], "adapter_pins": stat[1][1], "oring_AS568-235": stat[2][1],
                "pot_body": seated[0][1], "retaining_ring": seated[1][1], "collar": cached("collar", collar_home),
-               "lid": lid[0][1], "lid_fork": lid[3][1].fuse(lid[4][1], lid[5][1]),
+               "lid": lid[0][1], "lid_fork": lid[N_LID][1].fuse(*[x[1] for x in lid[N_LID + 1:]]),
                "fingertip": cached(("tips", 79.0), lambda: fingertips(79.0))[1],
                "rest_stand": stand[0][1].fuse(*[s for _, s, _, _ in stand[1:]])}
     for k, s in exports.items():
@@ -605,7 +652,7 @@ def main():
     print(f"exported ({time.time() - t0:.0f} s)", flush=True)
 
     # ---- masses
-    res["mass"] = dict(cup_static=mass_table(stat), pot=mass_table(seated), lid=mass_table(lid[:3]),
+    res["mass"] = dict(cup_static=mass_table(stat), pot=mass_table(seated), lid=mass_table(lid[:N_LID]),
                        tooling=mass_table(tool))
     m_pot = sum(r["mass_kg"] for r in res["mass"]["pot"])
     m_lid = sum(r["mass_kg"] for r in res["mass"]["lid"])
@@ -625,12 +672,22 @@ def main():
             if v > 1e-3:
                 rows.append(dict(a=ni, b=nj, overlap_mm3=round(v, 3)))
     res["static_interferences"] = rows
-    print(f"static done ({time.time() - t0:.0f} s): {rows}", flush=True)
+    lrows = []   # the lid, its pins, O-ring and valve in the fork, against each other and the fork's plates and dowel
+    for i, (ni, si, _, _) in enumerate(lid):
+        for nj, sj, _, _ in lid[i + 1:]:
+            if (ni, nj) in SKIP or (ni.startswith("lid fork") and nj.startswith("lid fork")):   # one weldment
+                continue
+            v = overlap(si, sj)
+            if v > 1e-3:
+                lrows.append(dict(a=ni, b=nj, overlap_mm3=round(v, 3)))
+    res["lid_static_interferences"] = lrows
+    print(f"static done ({time.time() - t0:.0f} s): {rows} {lrows}", flush=True)
 
     # ---- the remove-and-refit sweep, at the machine and at the lid fork
     sw = sweep(path_states(), stat + mach, "machine")
     print(f"machine sweep done ({time.time() - t0:.0f} s)", flush=True)
     sw += sweep(path_states(), lid, "lid fork")
+    sw += lidded_exit(lid)
     res["sweep"] = sw
     res["sweep_summary"] = dict(states=len(sw), states_with_hits=sum(1 for s in sw if s["hits"]),
                                 pairs=sorted({(s["at"], h["moving"], h["static"]) for s in sw for h in s["hits"]}))
@@ -668,8 +725,12 @@ def write_md(res):
           f"lowers the pot 6 mm; the pot drops to {R.DROP} mm below seated; it slides out to y = {R.PULL_OUT_Y:.0f}. "
           "Each state checks the pot, collar, ring, puck, liner, fingertips, 2F-85, tool changer and wrist against "
           "the adapter, its pins and O-ring, the cone, the KF hardware and side port, the couplings, rails, cabinet, "
-          "chamber and floor, and the tool against the pot it carries. The same states run at the lid fork. Refit "
-          "is the same states backwards.", "",
+          "chamber and floor, and the tool against the pot it carries. The same states run at the lid fork, and "
+          "then the lidded pot leaves it: up 0.5 mm and out to y = -260 with the lid and its check valve, against the "
+          "fork's plates and dowel. Refit is the same states backwards.", "",
+          "The lid sitting in its fork, against the fork's plates and dowel (its pins pressed into their holes left "
+          "out): " + ("; ".join(f"{r['a']} × {r['b']} ({r['overlap_mm3']} mm³)" for r in res["lid_static_interferences"])
+                      or "no overlaps") + ".", "",
           "| At | Step | Collar (°) | Pot dz | Pot dy | Tool yaw | Tool dy | Tool dz | Gap | Overlaps |",
           "|---|---|---:|---:|---:|---:|---:|---:|---:|---|"]
     for s in res["sweep"]:

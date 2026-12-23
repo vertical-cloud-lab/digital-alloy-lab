@@ -24,8 +24,8 @@ Links are capsules round UR's DH skeleton with the drawing's offsets; obstacles 
 | shoulder | 101.4 | lid fork | carry to fork |
 | upper arm | 67.4 | cart (MiR250 + cabinet) | slide out |
 | elbow | 86.8 | chamber (estimated) | lift |
-| forearm | 9.5 | lid fork | carry to fork |
-| wrist 1 | 9.5 | lid fork | carry to fork |
+| forearm | 12.7 | lid fork | carry to fork |
+| wrist 1 | 12.7 | lid fork | carry to fork |
 | wrist 2 | 47.6 | lid fork | carry to fork |
 | wrist 3 | 76.1 | lid fork | carry to fork |
 
@@ -40,9 +40,9 @@ Links are capsules round UR's DH skeleton with the drawing's offsets; obstacles 
 | drop | 5 | 83.9 | upper arm to cart (MiR250 + cabinet) |
 | slide out | 5 | 67.4 | upper arm to cart (MiR250 + cabinet) |
 | lift | 11 | 85.4 | upper arm to cart (MiR250 + cabinet) |
-| carry to fork | 15 | 9.5 | forearm to lid fork |
+| carry to fork | 15 | 12.7 | forearm to lid fork |
 | into fork | 5 | 102.0 | shoulder to lid fork |
 | up into lid | 5 | 106.1 | shoulder to lid fork |
 | lock lid | 12 | 106.3 | wrist 3 to lid fork |
 | let go | 4 | 107.2 | wrist 3 to lid fork |
-| tool out | 5 | 106.4 | upper arm to lid fork |
+| tool out | 5 | 110.7 | upper arm to lid fork |
