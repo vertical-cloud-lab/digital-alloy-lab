@@ -853,7 +853,9 @@ def main(argv=None):
             on_show = cameras
         elif state["enlarged"] or not ok(main_cam, now):
             on_show = [inset_cam]
-        else:  # the inset is drawn with each new frame of the main picture
+        elif ok(inset_cam, now):  # both pictures: either camera's new frame repaints, or the inset would skip
+            on_show = [main_cam, inset_cam]  # about one frame in six (its frames come between the main one's)
+        else:
             on_show = [main_cam]
         counts = [(c.name, c.count) for c in on_show]
         if counts != tick.seen or int(now) != tick.second:

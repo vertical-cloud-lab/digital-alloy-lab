@@ -121,10 +121,9 @@ def locate(wide, narrow, scale, spread=1.25, steps=9, work_width=400, min_score=
     scale   the narrow view's width as a share of the wide one's, at the best match
     why     why it isn't confident, or ""
     """
-    wide_g, nar = gray(wide), gray(narrow)
-    k = min(1.0, work_width / wide_g.shape[1])
-    Wd, Hd = max(16, round(wide_g.shape[1] * k)), max(16, round(wide_g.shape[0] * k))
-    img = _Image(shrink(wide_g, Wd, Hd))
+    nar = gray(narrow)
+    k = min(1.0, work_width / wide.shape[1])
+    Wd, Hd = max(16, round(wide.shape[1] * k)), max(16, round(wide.shape[0] * k))
     aspect = nar.shape[0] / nar.shape[1]
 
     def template(s):
@@ -135,6 +134,8 @@ def locate(wide, narrow, scale, spread=1.25, steps=9, work_width=400, min_score=
     if detail < min_detail:
         return {"ok": False, "box": None, "score": 0.0, "margin": 0.0, "scale": scale,
                 "why": f"too little detail in the narrow picture (contrast {detail:.1f} of 255)"}
+
+    img = _Image(shrink(gray(wide), Wd, Hd))  # after the detail check, the usual reason to stop (a dark chamber)
 
     def best_at(s):
         t = template(s)

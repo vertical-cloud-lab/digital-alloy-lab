@@ -331,6 +331,11 @@ and the password is then read by whatever runs next, for example as a shell comm
   Four `systemctl reboot`s in a row then came back in 47-48 s with the network, live view and
   both streams; the earlier failures weren't reproduced. Undo steps are in
   `atomizer-viewport-cameras/viewer/README.md`.
+- Front viewport Pi, 2026-12-23, later ([PR 258](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/258)):
+  camhub's screen is picture-in-picture (`layout = "pip"` and `[pip]` in `/etc/viewport-viewer/camhub.toml`),
+  and `viewport-viewer.service` has the `input` group, so camhub can read taps from the USB touch panel (it
+  never opens a keyboard). Side by side again: `layout = "tiles"` there, then
+  `sudo systemctl restart viewport-viewer`.
 
 ## Onshape: signing in through the browser (`ONSHAPE_USERNAME` / `ONSHAPE_PASSWORD`)
 

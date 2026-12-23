@@ -163,6 +163,39 @@ with f ≈ 341 px per radian (the Wide's 2.75 mm lens on the 800 px picture) and
 - **Tested on the runner** with a virtual touchscreen and keyboard (uinput): a tap came through at the right
   place; a long press, a swipe and key presses did nothing; unplugging the touchscreen was noticed.
 
+### On the front Pi, 23 December
+
+Installed at 02:12 UTC with `kiosk.sh install --mode 800x480 --settings ../camhub/front.toml`, after the restart
+tests above, with both streams on. camhub found the touch panel (`touch: reading taps from QDtech MPI5001`), which
+reports 0 to 800 by 0 to 480, the panel's own pixels.
+
+| | Side by side (before) | Picture-in-picture (after) |
+|---|---|---|
+| Live view, HQ | 27.9–28.8 fps (camera 28.1–29.1) | 29.5–29.7 fps (camera 29.9–30.0) |
+| Live view, wide | 28.6–29.0 fps (camera 29.0–29.5) | 29.7 fps (camera 29.9) |
+| camhub (screen and cameras) | 53 % of one core, 105–115 MB | 61 % of one core, 110–111 MB |
+| Whole Pi | 45–46 % of 4 cores | 47 % of 4 cores |
+| Memory available | 208–213 MB | 196–217 MB |
+| Temperature | 56–57 °C, not throttled | 56–57 °C, not throttled |
+
+Both are minutes from the same boot, with the streams at 1 fps. The cameras ran a little under 30 fps before
+because the lab was dark: in low light the cameras lengthen their exposure. Memory is camhub's PSS, from its own
+log.
+
+- **At first the inset showed only 24 to 25 of the HQ's 30 frames a second,** because only the wide camera's
+  frames repainted the screen and the HQ's arrive in between. Now either camera's new frame repaints it: 29.5 to
+  29.7 fps for both. That costs camhub 61 % of one core instead of 47 %.
+- **With the close-up enlarged**, camhub took 42 % of one core and showed 29.8 of the HQ's 30 frames a second.
+- **Taps, injected into the touch panel's input device over SSH** (nobody was at the Pi): a tap on the inset
+  enlarged the close-up, a tap on it went back, and taps elsewhere did nothing. The close-up went back by itself
+  180 s after a tap. A finger on the panel hasn't been tried yet, so it's still unconfirmed that its axes match the
+  screen's (if not, see the touch settings above).
+- **A match took 0.38 to 0.45 s** on the screen's two cores at nice 10, with everything running (the CAD pictures
+  above, copied to the Pi; same results as on the runner). Once a minute, that is under 1 % of a core.
+- **Real pictures couldn't be matched yet:** both cameras saw a dark lab (mean brightness 16 of 255, at 19:12
+  local time), so matching said "too little detail" and the rectangle stayed hidden, as it should. Check it with
+  the chamber lit: `/run/camhub/marker.json` and the `marker:` lines in the journal say what it found.
+
 ## Reading frames from your own code
 
 `frameshare.py` needs only numpy; with OpenCV it's much faster at turning frames into BGR. Any user can read.
