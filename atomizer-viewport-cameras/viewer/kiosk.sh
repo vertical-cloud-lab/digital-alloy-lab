@@ -8,8 +8,14 @@
 # The service stops the desktop (lightdm) and tty1's login prompt when it starts, and keeps them from starting at
 # boot. Automatic login is raspi-config's business, not this script's. Run on the Pi with sudo, viewer.py next to it:
 #
-#   sudo bash kiosk.sh install --mode 800x480 --cameras imx477 imx708   # the front unit (5 in HDMI panel)
+#   sudo bash kiosk.sh install --mode 800x480 --settings ../camhub/front.toml   # camhub: screen, YouTube, frames
+#   sudo bash kiosk.sh install --mode 800x480 --cameras imx477 imx708   # viewer.py only: just the screen
 #   sudo bash kiosk.sh install --cameras imx708 --rotate 90             # options other than --mode go to viewer.py
+#
+# With --settings, the service runs ../camhub/camhub.py instead of viewer.py: it owns the cameras and feeds the
+# screen, a YouTube stream per camera and any program that reads the shared frames (camhub/README.md). Its venv
+# (OpenCV, deface) and the YuNet face model are set up here. The lab's streaming Lambda URL goes in
+# /etc/viewport-viewer/lambda-url (mode 600; see camhub/README.md), never in the settings file.
 #
 # install copies this script to /usr/local/sbin/viewport-kiosk, so afterwards, over SSH:
 #   sudo viewport-kiosk desktop            # back to the desktop, now and at every boot (the kiosk stays installed)
@@ -17,7 +23,7 @@
 #   sudo viewport-kiosk test-card [WxH]    # a test card (default 800x480) instead of the cameras, until live or reboot
 #   sudo viewport-kiosk live
 #   sudo viewport-kiosk capture out.png    # save the picture the Pi is sending to the display
-#   sudo viewport-kiosk status
+#   sudo viewport-kiosk status             # the service, the display mode, and camhub's last numbers
 #   sudo viewport-kiosk uninstall          # remove it all and start the desktop and tty1's login prompt again
 set -euo pipefail
 NAME=viewport-viewer
@@ -28,6 +34,8 @@ BIN=/usr/local/sbin/viewport-kiosk
 DROPIN=/run/systemd/system/$NAME.service.d   # /run: a test card never outlives a reboot
 CARD=/run/viewport-testcard.png
 HERE=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
+YUNET_URL=https://github.com/opencv/opencv_zoo/raw/main/models/face_detection_yunet/face_detection_yunet_2023mar.onnx
+YUNET_SHA=8f2383e4dd3cfbb4553ea8718107fc0423210dc964f9f4280604804ed2552fa4
 
 [ "$(id -u)" = 0 ] || { echo "run it with sudo" >&2; exit 1; }
 cmd=${1:-status}
@@ -64,10 +72,12 @@ case $cmd in
 install)
   MODE=""
   FORCE=0
+  SETTINGS=""
   ARGS=()
   while [ $# -gt 0 ]; do
     case $1 in
       --mode) MODE=$2; shift 2 ;;
+      --settings) SETTINGS=$2; shift 2 ;;   # run camhub.py with these settings instead of viewer.py
       --force) FORCE=1; shift ;;   # install even if network_check fails
       *) ARGS+=("$1"); shift ;;
     esac
@@ -79,13 +89,24 @@ install)
     { echo "needs PyQt5 or PyQt6 (sudo apt install python3-pyqt5)" >&2; exit 1; }
   ls /usr/lib/*/qt5/plugins/platforms/libqeglfs.so /usr/lib/*/qt6/plugins/platforms/libqeglfs.so >/dev/null 2>&1 ||
     { echo "Qt's eglfs plugin is missing" >&2; exit 1; }
-  python3 - "$HERE/viewer.py" "${ARGS[@]}" <<'EOF'
+  if [ -n "$SETTINGS" ]; then
+    CAMHUB=$(cd "$HERE/../camhub" && pwd)
+    [ -f "$CAMHUB/camhub.py" ] || { echo "camhub.py isn't in ../camhub" >&2; exit 1; }
+    python3 - "$CAMHUB" "$SETTINGS" <<'EOF'
+import sys
+sys.path.insert(0, sys.argv[1])
+import camhub
+camhub.load_settings(sys.argv[2])
+EOF
+  else
+    python3 - "$HERE/viewer.py" "${ARGS[@]}" <<'EOF'
 import importlib.util, sys
 spec = importlib.util.spec_from_file_location("viewer", sys.argv[1])
 viewer = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(viewer)
 viewer.parse_args(sys.argv[2:])
 EOF
+  fi
   # The display: the DRM card with a connected output, by its stable by-path name. Qt names outputs HDMI2, DSI1...
   conn=""
   for s in /sys/class/drm/card*-*/status; do
@@ -115,6 +136,29 @@ EOF
     a=${a//\\/\\\\}; a=${a//\"/\\\"}; a=${a//%/%%}; a=${a//\$/\$\$}
     EXEC+=" \"$a\""
   done
+  PROGRAM="$LIB/viewer.py$EXEC"
+  if [ -n "$SETTINGS" ]; then
+    for f in camhub.py frameshare.py ytstream.py vision_example.py requirements.txt requirements-deface.txt; do
+      install -m 644 "$CAMHUB/$f" "$LIB/$f"
+    done
+    install -m 644 "$SETTINGS" "$ETC/camhub.toml"
+    [ -e "$ETC/lambda-url" ] || install -m 600 /dev/null "$ETC/lambda-url"   # empty: no streams until it's set
+    chmod 600 "$ETC/lambda-url"
+    # ytstream.py's venv: OpenCV and deface from PyPI; numpy, picamera2 and requests from Raspberry Pi OS
+    [ -x "$LIB/venv/bin/python" ] || python3 -m venv --system-site-packages "$LIB/venv"
+    "$LIB/venv/bin/pip" install -q --disable-pip-version-check -r "$LIB/requirements.txt"
+    "$LIB/venv/bin/pip" install -q --disable-pip-version-check --no-deps --require-hashes -r "$LIB/requirements-deface.txt"
+    model=$LIB/face_detection_yunet_2023mar.onnx
+    if ! echo "$YUNET_SHA  $model" | sha256sum -c --status 2>/dev/null; then
+      curl -fsSL "$YUNET_URL" -o "$model.tmp"
+      echo "$YUNET_SHA  $model.tmp" | sha256sum -c --status || { rm -f "$model.tmp"; echo "YuNet: wrong sha256" >&2; exit 1; }
+      mv "$model.tmp" "$model"
+      chmod 644 "$model"
+    fi
+    "$LIB/venv/bin/python" -c "import cv2, deface.centerface" || { echo "the venv can't load OpenCV or deface" >&2; exit 1; }
+    PROGRAM="$LIB/camhub.py --settings $ETC/camhub.toml"
+  fi
+  [ -e "$ETC/lambda-url" ] || install -m 600 /dev/null "$ETC/lambda-url"   # the unit loads it either way
   cat > "$UNIT" <<EOF
 [Unit]
 Description=rePowder viewport cameras: full-screen live view, without the desktop
@@ -131,15 +175,21 @@ StartLimitIntervalSec=0
 [Service]
 DynamicUser=yes
 SupplementaryGroups=video render
-RuntimeDirectory=$NAME
-RuntimeDirectoryMode=0700
+# /run/camhub: camhub's shared frames, which every program on the Pi may read (frameshare.py), and Qt's own folder
+RuntimeDirectory=camhub
+RuntimeDirectoryMode=0755
+# /var/lib/private/$NAME: each stream's broadcast, so that a restart goes back to it (it holds the stream key)
+StateDirectory=$NAME
+StateDirectoryMode=0700
+# the streaming Lambda's URL, readable by this service only
+LoadCredential=lambda-url:$ETC/lambda-url
 Environment=QT_QPA_PLATFORM=eglfs QT_QPA_EGLFS_INTEGRATION=eglfs_kms QT_QPA_EGLFS_KMS_CONFIG=$ETC/kms.json
-Environment=QT_QPA_EGLFS_DISABLE_INPUT=1 HOME=%t/$NAME XDG_RUNTIME_DIR=%t/$NAME XDG_CACHE_HOME=%t/$NAME
+Environment=QT_QPA_EGLFS_DISABLE_INPUT=1 HOME=%t/camhub/qt XDG_RUNTIME_DIR=%t/camhub/qt XDG_CACHE_HOME=%t/camhub/qt
 # tty1 as stdin, brought to the front: Qt mutes its keyboard, so Ctrl+Alt+F2-F6 and Ctrl+Alt+Del do nothing while
 # the viewer runs. ("+": plymouth and chvt need root; the viewer itself doesn't get it.)
 ExecStartPre=-+/usr/bin/plymouth quit
 ExecStartPre=+/usr/bin/chvt 1
-ExecStart=/usr/bin/python3 -u $LIB/viewer.py$EXEC
+ExecStart=/usr/bin/python3 -u $PROGRAM
 TTYPath=/dev/tty1
 StandardInput=tty-force
 StandardOutput=journal
@@ -148,6 +198,8 @@ TTYReset=yes
 TTYVHangup=yes
 Restart=always
 RestartSec=5
+# camhub stops in about a second: don't let a stuck stream hold a shutdown or a reboot up for minutes
+TimeoutStopSec=20
 
 [Install]
 WantedBy=multi-user.target
@@ -205,11 +257,14 @@ status)
   grep -q '^autologin-user=' /etc/lightdm/lightdm.conf 2>/dev/null && echo "desktop autologin: on" || echo "desktop autologin: off"
   [ -e /etc/systemd/system/getty@tty1.service.d/autologin.conf ] && echo "console autologin: on" || echo "console autologin: off"
   [ -e "$DROPIN/test-card.conf" ] && echo "showing: the test card" || echo "showing: the cameras"
+  if grep -q camhub.py "$UNIT" 2>/dev/null; then
+    echo "program: camhub, $([ -s "$ETC/lambda-url" ] && echo "with the Lambda URL" || echo "no Lambda URL, so no streams")"
+  fi
   if [ -e "$ETC/kms.json" ]; then
     d=$(readlink -f "$(device)")
     awk '/^crtc\[/ {c=$0} /enable=1/ {on=1} /^\tmode:/ {if (on) print c, $0; on=0}' "/sys/kernel/debug/dri/${d##*card}/state" 2>/dev/null
   fi
-  journalctl -u $NAME.service -n 8 --no-pager -o cat | grep -v '^\[' || true
+  journalctl -u $NAME.service -n 300 --no-pager -o cat | grep -v -E "^\[[0-9]|WARN|INFO" | tail -8 || true
   ;;
 uninstall)
   systemctl disable --now $NAME.service 2>/dev/null || true

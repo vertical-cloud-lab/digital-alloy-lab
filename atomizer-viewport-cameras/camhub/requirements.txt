@@ -1,0 +1,3 @@
+# For ytstream.py, in a venv made with --system-site-packages (numpy, picamera2, PyQt5 and requests come from
+# Raspberry Pi OS). kiosk.sh installs these. The same OpenCV as the panel Pi's robot-arms livestream.
+opencv-python-headless==5.1.0.95

@@ -25,8 +25,12 @@ mode = "2304:1296"
 # lambda_url = "https://<id>.lambda-url.<region>.on.aws/"   # the lab's streaming Lambda: on the Pi only
 privacy = "unlisted"   # private, unlisted or public
 resolution = "720p"
-fps = 5                # lower the streams' frame rate or size before the screen's
-bitrate = "1500k"
+# Two face detectors check every frame sent: about 0.36 s of CPU per HQ frame and 0.27 s per wide one on a Pi 5.
+# At 5 fps the CPU ran out and the screen fell to 18 fps; at 2 fps, one core per stream, the screen keeps its 30.
+# Lower the streams' frame rate or size before the screen's.
+fps = 2
+cv_threads = 1
+bitrate = "1000k"
 
 # One [[youtube.stream]] per camera to stream. The Lambda titles a broadcast "<title> stream <cam_name>, <time>",
 # and its "end" ends every live broadcast whose title contains <title>. So no title may appear inside another

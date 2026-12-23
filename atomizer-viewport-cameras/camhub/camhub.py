@@ -60,6 +60,13 @@ def load_settings(path):
     if not cams:
         raise SystemExit("no [[camera]] in the settings")
     yt = {"lambda_url": "", "privacy": "unlisted", "stream": [], **s.get("youtube", {})}
+    if not yt["lambda_url"]:  # kept out of the settings, readable by the service only (kiosk.sh: LoadCredential)
+        for f in (yt.get("lambda_url_file"), os.path.join(os.environ.get("CREDENTIALS_DIRECTORY", "/nonexistent"),
+                                                          "lambda-url")):
+            if f and os.path.isfile(f):
+                with open(f) as fh:
+                    yt["lambda_url"] = fh.read().strip()
+                break
     names = {c["name"] for c in cams}
     for st in yt["stream"]:
         if st.get("camera") not in names:
@@ -361,6 +368,9 @@ def main(argv=None):
     args = p.parse_args(argv)
     settings = load_settings(args.settings)
     screen = settings["screen"]
+    xdg = os.environ.get("XDG_RUNTIME_DIR")
+    if xdg and not os.path.isdir(xdg):  # the service's runtime folder is shared (0755); Qt wants its own (0700)
+        os.makedirs(xdg, mode=0o700, exist_ok=True)
 
     QtCore, QtGui, QtWidgets = load_qt()
     app = QtWidgets.QApplication(sys.argv[:1])
