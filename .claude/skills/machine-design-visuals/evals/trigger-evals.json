@@ -1,0 +1,42 @@
+[
+  {
+    "query": "can you run FEA and CFD on the desktop LPBF chamber before we order the aluminium plate",
+    "should_trigger": true
+  },
+  {
+    "query": "make a build animation of the new powder module, part by part, and check that nothing clips",
+    "should_trigger": true
+  },
+  {
+    "query": "simulate whether the UR12e on the MiR can swap the build module without hitting the door",
+    "should_trigger": true
+  },
+  {
+    "query": "check the spot size and the focus shift through the window if we switch to the 2.5 mm collimator",
+    "should_trigger": true
+  },
+  {
+    "query": "we're designing a small tube furnace for the lab. model it and check stresses and heat-up before we buy parts",
+    "should_trigger": true
+  },
+  {
+    "query": "why did yesterday's atomizer run fail? video is on youtube",
+    "should_trigger": false
+  },
+  {
+    "query": "upload the build animation to youtube as unlisted",
+    "should_trigger": false
+  },
+  {
+    "query": "slice the lid bracket STL and print it on the H2D",
+    "should_trigger": false
+  },
+  {
+    "query": "what does the literature say about spatter in LPBF of AlSi10Mg? just a lit review",
+    "should_trigger": false
+  },
+  {
+    "query": "make a flowchart of how the LPBF design went, prompt by prompt, for the talk",
+    "should_trigger": false
+  }
+]

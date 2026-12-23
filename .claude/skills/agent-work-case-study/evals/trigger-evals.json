@@ -1,0 +1,42 @@
+[
+  {
+    "query": "make a slide showing how a student went from asking about EDS parameters to the Mg result, with links",
+    "should_trigger": true
+  },
+  {
+    "query": "I need a timeline of everything one student asked the bot in the caliber repo and what it did each time",
+    "should_trigger": true
+  },
+  {
+    "query": "for the methods section, document how the agent was used in the atomizer post-mortem, from the record only",
+    "should_trigger": true
+  },
+  {
+    "query": "flowchart of the back-and-forth on issue 219 between the student, the PI and the agent",
+    "should_trigger": true
+  },
+  {
+    "query": "pull together the dead ends and corrections from the LPBF design threads, with quotes",
+    "should_trigger": true
+  },
+  {
+    "query": "why did the Oct 28 atomizer run fail?",
+    "should_trigger": false
+  },
+  {
+    "query": "summarize PR 266 in three bullets",
+    "should_trigger": false
+  },
+  {
+    "query": "draw a Mermaid diagram of the interlock logic",
+    "should_trigger": false
+  },
+  {
+    "query": "list the open PRs in caliber",
+    "should_trigger": false
+  },
+  {
+    "query": "write release notes for this repo",
+    "should_trigger": false
+  }
+]
