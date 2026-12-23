@@ -98,6 +98,7 @@ pot rises that 1 mm onto the floor, and the floor takes the 504 N.
 | [`thermal_r.py`](thermal_r.py) | the folder's thermal FEA (`../analysis/thermal.py`) with the new joint, in [`out/thermal/summary.md`](out/thermal/summary.md) |
 | [`structural_r.py`](structural_r.py) | the folder's structural FEA (`../analysis/structural.py`) of the pot, with those temperatures, in [`out/structural_r.md`](out/structural_r.md) |
 | [`render_r.py`](render_r.py) | the pictures and the animation, in `out/img/` |
+| [`drawings_r.py`](drawings_r.py) | dimensioned shop drawings of the adapter, pot, collar and lid, in [`drawings/twist_collar_drawings.pdf`](drawings/twist_collar_drawings.pdf) (and one PNG per sheet) |
 | [`concepts.py`](concepts.py) | the forces for the four concepts, in `out/concepts.json` |
 | [`bom_r.py`](bom_r.py) | the bill of materials, in [`BOM.md`](BOM.md) |
 
@@ -111,6 +112,7 @@ python robot/ur_reach_r.py
 python robot/thermal_r.py      # the 8 cases, about 20 min on 4 cores
 python robot/structural_r.py   # uses R_816's temperature field
 xvfb-run -a -s "-screen 0 1920x1080x24" python robot/render_r.py
+python robot/drawings_r.py
 python robot/bom_r.py
 ```
 
@@ -318,7 +320,8 @@ read from a search result, because the vendor's page blocks automated reads.
 ### 6. By hand first, with the same adapter
 
 By hand, it is B′'s routine with a twist in place of the tri-clamp.
-- **To fit it,** push the pot up into the socket and turn the collar 45° to lock.
+- **To fit it,** push the pot up into the socket and turn the collar 45° to lock: counterclockwise as seen from
+  above, so its front moves to your right.
 - **To take it off,** turn the collar back, lower the pot 18.5 mm and slide it toward you. Then put the lid on and
   turn its collar.
 - B′'s lanyard and its clamp-on thermocouples stay for the hand version.
@@ -355,7 +358,8 @@ The largest lines are:
      port, the couplings and the collar's room.
    - Take the measurements in the list below on the same visit.
 2. **Order the R lines** in [`BOM.md`](BOM.md) through ME Orders.
-3. **Machine the parts:**
+3. **Machine the parts** from the drawings ([`drawings/twist_collar_drawings.pdf`](drawings/twist_collar_drawings.pdf)) and
+   the STEP files (`out/cad/`). Have a machinist check the drawings first.
    - **On the lathe:**
      - the adapter: B′'s program for the KF end and neck, then the socket, the female gland and the 30° mouth;
      - the spigot ring, leaving 0.5 mm on the spigot and the band;
@@ -449,8 +453,8 @@ and the robot add. "Now" is what the CAD assumes.
 
 ## Not done yet
 
-- **Shop files:** there is no CAM and no drawing for the new parts. The collar's helical slots need a 4th-axis
-  program.
+- **CAM for the new parts:** there is none yet. The collar's helical slots need a 4th-axis program. The drawings
+  ([`drawings/`](drawings/)) haven't been checked by a machinist.
 - **Fatigue at weld W2b:** the FEA's 74 MPa peak there is elastic, at a sharp corner in the model. Give the weld
   a smooth toe, and look at it after the first runs that make shot. The adapter, collar and lid were checked by
   hand calcs only (every stress under 10 % of yield).
