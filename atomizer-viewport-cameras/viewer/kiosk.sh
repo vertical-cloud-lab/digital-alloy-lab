@@ -268,7 +268,7 @@ status)
   ;;
 uninstall)
   systemctl disable --now $NAME.service 2>/dev/null || true
-  rm -rf "$UNIT" "$DROPIN" "$CARD" "$LIB" "$ETC"
+  rm -rf "$UNIT" "$DROPIN" "$CARD" "$LIB" "$ETC" "/var/lib/$NAME" "/var/lib/private/$NAME"   # state: stream keys
   systemctl daemon-reload
   desktop_back
   rm -f "$BIN"

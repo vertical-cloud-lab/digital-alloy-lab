@@ -92,7 +92,11 @@ Each `[[youtube.stream]]` in the settings is one broadcast, made through the lab
 - **Unlisted** to start with (`youtube.privacy`).
 - **A frame that wasn't blurred is never sent.** Two face detectors (deface's CenterFace and OpenCV's YuNet) check
   every frame sent, and whatever either finds is pixelated. If a detector can't load, the stream doesn't start; if
-  blurring a frame fails, the frame is dropped.
+  blurring a frame fails, the frame is dropped. Detection isn't perfect. OpenCV's sample photos `lena.jpg` and
+  `messi5.jpg` were run through the same path as a camera frame. Both detectors found and pixelated the main face in
+  each, about 250 and 64 pixels tall in the 720p picture. YuNet also flagged one patch with no face in it. The faces
+  in the distant crowd behind, 10 to 15 pixels tall, weren't found. People walking past a viewport are much closer
+  than that.
 - **A restart goes back to the same broadcast** if a frame went out less than 10 minutes before, so the link keeps
   working through a reboot. The broadcast, with its stream key, is kept in
   `/var/lib/private/viewport-viewer/broadcast-<camera>.json` (mode 600). Past 10 minutes, or if the broadcast keeps
