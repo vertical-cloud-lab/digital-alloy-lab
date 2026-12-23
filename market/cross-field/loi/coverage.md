@@ -99,10 +99,10 @@ searched this round.
 
 - **Palo Verde's co-owners (Salt River Project, PNM and others).** APS operates the plant and buys its fuel, so the
   letter belongs with APS.
-- **Energy Northwest (Columbia, Washington) and Global Nuclear Fuel.** Columbia is the nearest BWR, buying fuel from
-  Global Nuclear Fuel (thread 1's `data/n1_buyers.csv`), but it is in the Pacific Northwest, outside the region.
-  General Electric co-wrote NSUF's 2024 results on irradiated printed 718 and 316L (see the N1 NSUF row), so Global
-  Nuclear Fuel, the BWR fuel maker in which GE is a partner, is worth a national row in a later round.
+- **Energy Northwest (Columbia, Washington).** Columbia is the nearest BWR, buying fuel from Global Nuclear Fuel
+  (thread 1's `data/n1_buyers.csv`), but it is in the Pacific Northwest, outside the region. Global Nuclear Fuel
+  itself now has a national N1 row: its GNF4 fuel uses its Defender+ debris filter, and its 2024 patent on such
+  filters says they may be printed.
 - **University of Utah's TRIGA reactor.** A low-power teaching and research reactor, not a route for
   irradiation-damage tests in capsules.
 - **Center for Advanced Energy Studies (Idaho Falls).** Its characterization suite serves NSUF users; covered by

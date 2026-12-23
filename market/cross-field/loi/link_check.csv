@@ -20,7 +20,7 @@ https://atslab.com/press-release/empirical-technologies-acquisition/,loi_targets
 https://babel.byu.edu/alumni,README.md loi_targets.yaml,ok,"lab network (BYU, through the CubXL Pi); the runner got 403. Read only which companies its alumni list names",403,2026-12-23
 https://bonezonepub.com/2022/02/08/innovasis-launches-3d-printed-stand-alone-titanium-alif-with-hanano-surface/,loi_targets.yaml,ok,runner,200,2026-12-23
 https://cordis.europa.eu/article/id/447634-gas-turbine-runs-with-100-green-hydrogen-a-world-first,loi_targets.yaml,ok,runner,200,2026-12-23
-https://customer.a2la.org/index.cfm?event=directory.detail&labPID=18031DD8-326B-4A93-81B6-3528C2875E5E,loi_targets.yaml,ok,"runner; read certificate 2142.01 (ISO/IEC 17025:2017, mechanical) held by Applied Technical Services, Colorado Springs, valid to January 31, 2028",200,2026-12-23
+https://customer.a2la.org/index.cfm?event=directory.detail&labPID=18031DD8-326B-4A93-81B6-3528C2875E5E,README.md loi_targets.yaml,ok,"runner; read certificate 2142.01 (ISO/IEC 17025:2017, mechanical) held by Applied Technical Services, Colorado Springs, valid to January 31, 2028",200,2026-12-23
 https://customer.a2la.org/index.cfm?event=directory.getDocument&accreditationPID=D2D98593-1B53-4242-9B81-56577CAE9125&documentPID=D1794EF6-0506-4491-8671-FB9E7E474CB1,loi_targets.yaml,ok,"runner; read the scope of accreditation (ASTM F2077, F2267, F1717, F382 and F543 among the listed tests)",200,2026-12-23
 https://dha.mil/News/2026/07/20/14/46/A-perfect-fit,loi_targets.yaml,ok,runner,200,2026-12-23
 https://digitalcommons.usu.edu/etd2023/809,loi_targets.yaml,ok,runner,200,2026-12-23
@@ -35,6 +35,7 @@ https://escholarship.org/uc/item/5n1136z3,loi_targets.yaml,ok,"runner, read the 
 https://events.sme.org/event/rapid-tct-2025/planning/UGxhbm5pbmdfODgyOTM3,loi_targets.yaml,ok,browser on the lab network (headless Chrome through the CubXL Pi),406,2026-12-23
 https://github.com/vertical-cloud-lab/byu-vcl/issues/588,README.md,ok,runner,206,2026-12-23
 https://github.com/vertical-cloud-lab/byu-vcl/pull/589,README.md,ok,runner,206,2026-12-23
+https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/9eb8c200386b84157374a731f85f7fec931ff743/market/cross-field/data/n1_buyers.csv,loi_targets.yaml,ok,runner; thread 1's N1 buyer list (Columbia buys GNF fuel),206,2026-12-23
 https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/569,README.md,ok,runner,206,2026-12-23
 https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/573,README.md,ok,runner,206,2026-12-23
 https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/636,README.md,ok,runner,206,2026-12-23
@@ -80,6 +81,7 @@ https://nrl.mit.edu/facilities/in-core,loi_targets.yaml,ok,runner,200,2026-12-23
 https://nsuf.inl.gov/Home/FacilityLayer/668,loi_targets.yaml,refused automated requests,"runner, lab network and browser all refused (403); open by hand",403,2026-12-23
 https://open.fda.gov/apis/device/registrationlisting/,coverage.md,ok,runner,206,2026-12-23
 https://ornl.gov/organization-news/ornl-3d-prints-key-component-kairos-powers-new-molten-salt-reactor,loi_targets.yaml,ok,fetch tool (title and date read),403,2026-12-23
+https://patents.google.com/patent/US12106864B2/en,loi_targets.yaml,ok,"lab network (BYU, through the CubXL Pi); the runner got 503. Read the assignee (Global Nuclear Fuel Americas), the grant date and the sentence on additive manufacturing",503,2026-12-23
 https://patents.google.com/patent/US12279967B2/en,loi_targets.yaml,ok,runner,200,2026-12-23
 https://patents.google.com/patent/US12412673B2/en,loi_targets.yaml,ok,runner,200,2026-12-23
 https://power.mhi.com/case/america_utah,loi_targets.yaml,ok,runner,200,2026-12-23
@@ -158,6 +160,7 @@ https://www.energy.gov/sites/prod/files/2019/10/f67/ne-amm-newletter-oct-2019.pd
 https://www.gem.wiki/Rocky_Mountain_energy_center,loi_targets.yaml,ok,runner,206,2026-12-23
 https://www.gevernova.com/gas-power/products/gas-turbines/7ha,loi_targets.yaml,ok,runner,200,2026-12-23
 https://www.gevernova.com/news/press-releases/ge-vernova-validates-100-hydrogen-fueled-dln-combustor-technology-aiming-6,loi_targets.yaml,ok,runner,200,2026-12-23
+https://www.gevernova.com/news/press-releases/global-nuclear-fuel-introduces-next-generation-fuel-product,loi_targets.yaml,ok,"runner; read the GNF4 release (Defender+ debris filter, lead use assemblies in 2026, Wilmington)",200,2026-12-23
 https://www.govinfo.gov/content/pkg/FR-2020-03-09/html/2020-04767.htm,loi_targets.yaml,ok,runner,206,2026-12-23
 https://www.industrialinfo.com/news/article/new-energyai-ecosystem-takes-shape-in-utah--352263,README.md loi_targets.yaml,ok,"runner, plain GET (the range request timed out); released January 22, 2026; read the commercial operation and fuel-nozzle sentences",200,2026-12-23
 https://www.industrialinfo.com/news/article/pacificorp-performs-start-up-testing-of-330-million-lake-side-power-plant-in-utah--113095,loi_targets.yaml,ok,"runner, plain GET (the range request timed out); read the two 501F turbines",200,2026-12-23

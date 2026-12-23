@@ -2478,6 +2478,48 @@ targets:
     notes: Its Richland plant is the nearest fuel plant to the Intermountain West.
 
   - part_id: N1-debris-filter
+    target: Global Nuclear Fuel
+    short_name: Global Nuclear Fuel (BWR fuel, GE Vernova and Hitachi)
+    unit_or_program: >-
+      BWR fuel design and fabrication in Wilmington, North Carolina, including the Defender+ debris filter that its
+      new GNF4 fuel uses (first lead use assemblies contracted for 2026)
+    location: Wilmington, NC
+    region: national
+    target_type: fuel-vendor
+    relation_to_part: >-
+      makes the part family for BWR fuel: GNF, a GE Vernova-led joint venture with Hitachi, says GNF4 will use its
+      Defender+ debris filter, with lead use assemblies contracted for 2026 and reload quantities expected in 2030
+      (October 2025). Its patent on debris filters that fit in fuel assembly lower tie plates (US 12,106,864, granted
+      2024) says they may be made by additive manufacturing, as well as by stamping, casting or molding. An NSUF
+      project with General Electric irradiated printed 718 and 316L in ATR (2024 program review); the review does not
+      say whether GNF took part.
+    role_to_approach: Head of fuel assembly design or of fuel component materials, BWR fuel
+    email_hook: >-
+      GNF4 carries your Defender+ debris filter, and your 2024 patent says such filters may be printed; we can screen
+      filter alloys and strut sizes from small powder lots.
+    gain: >-
+      Screening data on alloys and strut sizes for printed BWR debris filters, from small powder lots, before it
+      commits a production machine.
+    letter_they_provide: >-
+      A letter of support: filter requirements it can release, debris-capture criteria, and review of results.
+    likelihood: 2
+    likelihood_reason: A large vendor that designs its filters in-house; corporate approval needed; no regional link.
+    value: 4
+    value_reason: >-
+      Designs debris filters for BWR fuel, the family of the anchor, and has patented a printable form; it does not
+      make the PWR bottom nozzle itself.
+    confidence: verified
+    sources:
+      - https://www.gevernova.com/news/press-releases/global-nuclear-fuel-introduces-next-generation-fuel-product
+      - https://patents.google.com/patent/US12106864B2/en
+      - https://nrds.inl.gov/dataset/2024_nsuf_annual_program_review/resource/298e3e3c-b1b8-4913-9652-49b6d1bd8504
+      - https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/9eb8c200386b84157374a731f85f7fec931ff743/market/cross-field/data/n1_buyers.csv
+    notes: >-
+      No BWR runs in the region; Energy Northwest's Columbia (Washington), the nearest, buys GNF fuel (thread 1's
+      n1_buyers.csv). GE Vernova's release quotes an executive on GNF4 as a whole, not on the filter, so no one is
+      named.
+
+  - part_id: N1-debris-filter
     target: NovaTech
     outreach: 8
     short_name: NovaTech (printed bottom nozzles)
