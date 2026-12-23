@@ -21,7 +21,16 @@ once someone publishes it, it moves to
 [`releases/tag/anchors-cross-field-assemblies`](https://github.com/vertical-cloud-lab/digital-alloy-lab/releases/tag/anchors-cross-field-assemblies).
 It holds:
 
-<!-- RELEASE_LIST -->
+- `cross-field-six-parts-full-cut.mp4`, with `.srt` captions and chapters: the intro, all six parts and the credits;
+- one cut per part, from `E1-h2-burner.mp4` to `N2-irradiation-capsule.mp4`, each with its `.srt`;
+- `cross-field-narration.m4a`: the full cut's voice track;
+- `cross-field-mesh-bundle.zip`: each assembled scene as glTF (`.glb`, one node per component with its label, role
+  and fidelity grade), the animated `.blend` scenes for every assembly and test sequence, the six anchor meshes, and
+  the rebuilt vane's STEP;
+- `cross-field-stills.zip`: the labeled exploded stills, the still-quality in-place frames (1600 x 900) and the
+  evidence panels;
+- `cross-field-visibility-per-frame.zip`: the part's visible fraction on every frame of every shot;
+- `SHA256SUMS`.
 
 The anchor meshes are the field threads' reconstructions, read only:
 
