@@ -266,3 +266,5 @@ Ask these on the call, not in the e-mail; the answers fill the letter's brackets
   Record who was contacted, and when, in the proposal's private folder.
 - Name no national-laboratory staff and no staff of the lab's existing partner companies in this repo; use their
   role.
+- Contract manufacturers (Zigg Design, and 3D Systems for I1) get e-mail 4 but hold no 510(k) of their own. Ask how
+  their customers would qualify a new source instead of "through your 510(k)".

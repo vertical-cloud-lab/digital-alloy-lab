@@ -86,6 +86,9 @@ Sincerely,
 - **The letter is about research, not a cleared device.** It must not suggest that FDA has cleared anything made on
   FT-1. A maker states that it would evaluate cages or plates from the process through its own design controls and
   510(k); it does not promise to buy them.
+- **Contract manufacturers** (Zigg Design, and 3D Systems for I1) don't hold the 510(k). Write the qualification
+  paragraph as what their customers' 510(k)s would need, and what the contract maker would check on printed
+  blanks or cages it receives.
 - **No patient information.** Geometry for I3 must be de-identified or synthetic before it leaves the hospital or
   maker, and no case details go in the letter.
 - **Federal medical signers** (Walter Reed's 3D Medical Applications Center, the VA) can state an interest and an
