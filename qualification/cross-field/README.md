@@ -360,7 +360,7 @@ shape:
 
 **Rules and standards.** No regulator approves a burner for a land-based turbine. The OEM's specifications decide, and
 the plant owner accepts the OEM's release:
-- **Material:** [ASTM F3055](https://store.astm.org/f3055-14a.html) is the public specification for printed IN718
+- **Material:** [ASTM F3055-14a(2021)](https://store.astm.org/f3055-14ar21.html) is the public specification for printed IN718
   (chemistry, heat-treated conditions, minimum tensile properties). ISO/ASTM 52907 covers powder, ISO/ASTM 52941 and
   SAE AMS 7032 machines, and ISO/ASTM 52904 and ASTM F3301 the process and heat treatment.
 - **Hydrogen on the fuel side:** ASTM G142 and G129 test methods.
@@ -618,7 +618,7 @@ machined capsule (judgment).
 - **FDA:** the AM guidance's patient-matched section (an envelope of minimum and maximum dimensions and performance
   limits, set before patient matching; worst-case devices tested and measured) and
   [21 CFR 872.4760](https://www.ecfr.gov/current/title-21/chapter-I/subchapter-H/part-872/subpart-E/section-872.4760).
-- **Standards:** [ASTM F382](https://store.astm.org/f0382-17.html), ISO 10993-1, ISO 17665-1, and the MR safety standards.
+- **Standards:** [ASTM F382-24](https://store.astm.org/f0382-24.html), ISO 10993-1, ISO 17665-1, and the MR safety standards.
 - **Quality system:** 21 CFR 820 (the QMSR, with ISO 13485:2016, since February 2026), with a production record for
   every device.
 - **HDE, for a device with no predicate.** The other route is a humanitarian use device and an HDE
