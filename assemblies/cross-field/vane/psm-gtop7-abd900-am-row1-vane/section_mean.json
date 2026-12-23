@@ -1,0 +1,19 @@
+{
+ "source": "EPRI 1011622 (2005) Fig. 2-5 left panel, page 33",
+ "pitch_px": 61.0,
+ "perimeter_px": 178.53894934772055,
+ "pitch_in": 7.181975330417541,
+ "scale_from_pitch_px_per_in": 8.493485036303184,
+ "scale_from_perimeter_px_per_in": 8.265692099431506,
+ "scales_agree_pct": 2.7184262691032415,
+ "mm_per_px": 3.031175074322826,
+ "chord_mm": 246.9204187066644,
+ "axial_chord_mm": 142.38851974324564,
+ "tangential_extent_mm": 210.65954223877688,
+ "stagger_deg": 57.17361603064463,
+ "perimeter_mm": 541.1828130585968,
+ "te_mm": [
+  133.85437942769622,
+  -207.49144146759596
+ ]
+}
