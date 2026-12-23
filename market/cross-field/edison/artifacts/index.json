@@ -195,5 +195,67 @@
    "size": null,
    "saved_as": "artifacts/qual_value__qualification_cost_and_time.md"
   }
+ ],
+ "e2_prices_r2": [
+  {
+   "id": "f8962352-1dc5-43f4-a9b6-2cf500199a31",
+   "name": "pqa:docs:2c01ca13-5e60-4e96-99e2-4af719fd7bb0",
+   "created_at": "2026-12-23T03:20:13.321363Z",
+   "artifact_type": null,
+   "size": 84789263,
+   "saved_as": null,
+   "not_saved_because": "PaperQA document index (pickle of third-party full text); cited papers are listed in the answer"
+  },
+  {
+   "id": "0fdf9742-f32b-4107-a5f8-f7b42f37937d",
+   "name": "Nozzle Economics Evidence Summary",
+   "created_at": "2026-12-23T03:18:56.377439Z",
+   "artifact_type": "table",
+   "size": null,
+   "saved_as": "artifacts/e2_prices_r2__nozzle_economics_evidence_summary.md"
+  }
+ ],
+ "n1_failures_r2": [
+  {
+   "id": "7091b0b8-203f-426e-9858-5092b58e2b0a",
+   "name": "pqa:docs:41311551-a41c-484d-adc1-021213a3d556",
+   "created_at": "2026-12-23T03:21:47.913814Z",
+   "artifact_type": null,
+   "size": 160440718,
+   "saved_as": null,
+   "not_saved_because": "PaperQA document index (pickle of third-party full text); cited papers are listed in the answer"
+  },
+  {
+   "id": "ba56279a-179c-4b2f-b169-e2436c808f95",
+   "name": "Utility Fuel-Failure Costs",
+   "created_at": "2026-12-23T03:19:46.874290Z",
+   "artifact_type": "table",
+   "size": null,
+   "saved_as": "artifacts/n1_failures_r2__utility_fuel_failure_costs.md"
+  },
+  {
+   "id": "b42fcb7e-0b57-4e74-934a-d2cfa6047c64",
+   "name": "Regional LWR Failure Rates",
+   "created_at": "2026-12-23T03:19:45.420905Z",
+   "artifact_type": "table",
+   "size": null,
+   "saved_as": "artifacts/n1_failures_r2__regional_lwr_failure_rates.md"
+  },
+  {
+   "id": "9482b438-31ee-4640-9fc5-3fa4fe15a82e",
+   "name": "Worldwide PWR Failure Mechanisms",
+   "created_at": "2026-12-23T03:19:16.181444Z",
+   "artifact_type": "table",
+   "size": null,
+   "saved_as": "artifacts/n1_failures_r2__worldwide_pwr_failure_mechanisms.md"
+  },
+  {
+   "id": "54dc4cfe-86b8-49c0-ab41-fe1e6af13107",
+   "name": "Worldwide BWR Failure Mechanisms",
+   "created_at": "2026-12-23T03:19:16.178217Z",
+   "artifact_type": "table",
+   "size": null,
+   "saved_as": "artifacts/n1_failures_r2__worldwide_bwr_failure_mechanisms.md"
+  }
  ]
 }
