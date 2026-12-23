@@ -274,14 +274,14 @@ without the alloy.
 CP titanium or superalloy powder. Where the labels go:
 
 <!-- BEGIN generated: c6 -->
-| Part | Alloy; FT-1 today | Thread 1's stand-in label | Thread 4's letters: targets whose `letter_part` puts a first article on FT-1, and how many say what FT-1 prints | PR 630 `anchor_inputs.csv` |
+| Part | Alloy; FT-1 today | Thread 1's stand-in label | Thread 4's letters: targets whose `letter_part` puts a first article on FT-1, and how many say what FT-1 prints | PR 630 `anchor_inputs.csv` (`lab_note`) |
 |---|---|---|---|---|
-| `E1-h2-burner` | IN718; no (IN718) | IN718, 19 tubes with 342 holes of 250 um; ENE-P045, grade B, prints whole on FT-1 | 11 of 11; 0 say it | 1 mention(s) |
-| `I1-interbody-cage` | Ti-6Al-4V ELI; no (Ti-6Al-4V) | Ti-6Al-4V, 28 x 9 x 9.9 mm; IMP-P145, grade B, prints whole on FT-1 | 18 of 18; 0 say it | 1 mention(s) |
-| `E2-cooled-vane` | nickel superalloy (printed alloy not confirmed; C1); no (nickel superalloy) | nickel superalloy; ENE-P016, grade D, full-size slice on FT-1 | 11 of 11; 0 say it | 1 mention(s) |
-| `N2-irradiation-capsule` | 316H stainless; near (316L, not 316H) | thin-wall housing and two printed end caps, 64 x 11 x 11 mm; NUC-P058, grade B, prints whole on FT-1 | 7 of 7; 7 say it | 1 mention(s) |
-| `I3-patient-specific` | Ti-6Al-4V (printed; CP Ti when machined); no (titanium) | CP Ti or Ti-6Al-4V, 89.6 x 29.9 x 2.5 mm; IMP-P259, grade B, prints whole on FT-1 | 9 of 9; 0 say it | 1 mention(s) |
-| `N1-debris-filter` | Alloy 718; no (Alloy 718) | AMBN, Alloy 718; NUC-P001, grade C, full-size filter strip on FT-1 | 9 of 9; 0 say it | 1 mention(s) |
+| `E1-h2-burner` | IN718; no (IN718) | IN718, 19 tubes with 342 holes of 250 um; ENE-P045, grade B, prints whole on FT-1 | 11 of 11; 0 say it | "the micro-injector prints whole at full size on FT-1" |
+| `I1-interbody-cage` | Ti-6Al-4V ELI; no (Ti-6Al-4V) | Ti-6Al-4V, 28 x 9 x 9.9 mm; IMP-P145, grade B, prints whole on FT-1 | 18 of 18; 0 say it | "the cage prints whole at full size on FT-1" |
+| `E2-cooled-vane` | nickel superalloy (printed alloy not confirmed; C1); no (nickel superalloy) | nickel superalloy; ENE-P016, grade D, full-size slice on FT-1 | 11 of 11; 0 say it | "FT-1 prints sections only" |
+| `N2-irradiation-capsule` | 316H stainless; near (316L, not 316H) | thin-wall housing and two printed end caps, 64 x 11 x 11 mm; NUC-P058, grade B, prints whole on FT-1 | 7 of 7; 7 say it | "FT-1 prints the whole capsule at full size" |
+| `I3-patient-specific` | Ti-6Al-4V (printed; CP Ti when machined); no (titanium) | CP Ti or Ti-6Al-4V, 89.6 x 29.9 x 2.5 mm; IMP-P259, grade B, prints whole on FT-1 | 9 of 9; 0 say it | "the plate prints whole at full size on FT-1" |
+| `N1-debris-filter` | Alloy 718; no (Alloy 718) | AMBN, Alloy 718; NUC-P001, grade C, full-size filter strip on FT-1 | 9 of 9; 0 say it | "FT-1 prints the filter strip at full size" |
 <!-- END generated: c6 -->
 
 **What changes downstream.**

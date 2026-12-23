@@ -199,7 +199,7 @@ def c6_table(D) -> str:
     the part's alloy today. Thread 4 counted per target (its `letter_part` column)."""
     t1 = {r["part_id"]: r for r in _mentions("ft1", "t1") if r["column"] == "part"}
     L = ["| Part | Alloy; FT-1 today | Thread 1's stand-in label | Thread 4's letters: targets whose `letter_part` puts "
-         "a first article on FT-1, and how many say what FT-1 prints | PR 630 `anchor_inputs.csv` |",
+         "a first article on FT-1, and how many say what FT-1 prints | PR 630 `anchor_inputs.csv` (`lab_note`) |",
          "|---|---|---|---|---|"]
     x630 = defaultdict(list)
     for r in _mentions("ft1", "x630"):
@@ -212,8 +212,9 @@ def c6_table(D) -> str:
         rows4 = [r for r in D["t4"] if r["part_id"] == pid and "FT-1" in r["letter_part"]]
         ok4 = sum(1 for r in rows4 if FT1_OK.search(_fa_clause(r["letter_part"])))
         n4 = len([r for r in D["t4"] if r["part_id"] == pid])
-        xs = [r for k, v in x630.items() if k.startswith(pid.split("-")[0]) for r in v]
-        xt = f"{len(xs)} mention(s)" if xs else "-"
+        xs = [r for r in x630.get(pid, []) if r["column"] == "lab_note"]
+        clause = [c.strip() for x in xs for c in re.split(r"[;:]", x["snippet"]) if "FT-1" in c]
+        xt = f"\"{clause[0]}\"" if clause else "-"
         L.append(f"| `{pid}` | {B.MATERIAL[pid]}; {B.FT1_ALLOY[pid]} | {lab} | {len(rows4)} of {n4}; "
                  f"{ok4} say it | {xt} |")
     return "\n".join(L) + "\n"
