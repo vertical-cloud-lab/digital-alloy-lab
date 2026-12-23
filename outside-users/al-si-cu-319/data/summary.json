@@ -1,0 +1,455 @@
+{
+  "rod_fit": {
+    "sop_max_feed_diameter_mm": 20.0,
+    "scaled_annulus_mm": 22.2,
+    "one_inch_fits": false,
+    "turn_1in_to_3_4in_loss_pct": 43.7,
+    "turn_1in_to_20mm_loss_pct": 38.0,
+    "quarter_1in_bandsaw_kerf_loss_pct_1p5mm": 14.6
+  },
+  "density_319_g_cm3": {
+    "low (Si 7, Cu 3, no Fe/Zn)": 2.726,
+    "nominal (Si 6.5, Cu 3.5, Fe 0.5, Mn 0.3, Zn 0.5)": 2.761,
+    "high (Si 6, Cu 4, Fe 1, Mn 0.5, Zn 1)": 2.795
+  },
+  "density_used_g_cm3": 2.76,
+  "charges_run_so_far": [
+    {
+      "run": "NAB 2026-10-27",
+      "charge_g": 1079.886,
+      "solid_volume_cm3": 142.5,
+      "same_volume_of_319_g": 393.0
+    },
+    {
+      "run": "NAB 2026-10-28",
+      "charge_g": 858.421,
+      "solid_volume_cm3": 113.2,
+      "same_volume_of_319_g": 313.0
+    },
+    {
+      "run": "NAB 2026-11-05",
+      "charge_g": 952.459,
+      "solid_volume_cm3": 125.7,
+      "same_volume_of_319_g": 347.0
+    },
+    {
+      "run": "NAB 2026-11-10",
+      "charge_g": 816.319,
+      "solid_volume_cm3": 107.7,
+      "same_volume_of_319_g": 297.0
+    },
+    {
+      "run": "NAB 2026-11-13",
+      "charge_g": 815.989,
+      "solid_volume_cm3": 107.7,
+      "same_volume_of_319_g": 297.0
+    },
+    {
+      "run": "Al 2026-10-06 6063",
+      "charge_g": 180.0,
+      "solid_volume_cm3": 66.9,
+      "same_volume_of_319_g": 185.0
+    },
+    {
+      "run": "Al 2026-10-21 4047",
+      "charge_g": 169.0,
+      "solid_volume_cm3": 63.5,
+      "same_volume_of_319_g": 175.0
+    },
+    {
+      "run": "Al 2026-10-22 4047",
+      "charge_g": 169.0,
+      "solid_volume_cm3": 63.5,
+      "same_volume_of_319_g": 175.0
+    }
+  ],
+  "charge_per_run_g": {
+    "plan": 300,
+    "low": 250,
+    "stretch": 400,
+    "al_runs_so_far": "169-180"
+  },
+  "bar_g": 5000.0,
+  "cut_loss_fraction": 0.02,
+  "runs_for_5kg": {
+    "170 g": 29,
+    "250 g": 20,
+    "300 g": 17,
+    "400 g": 13
+  },
+  "nab_sieve": {
+    "pooled_charge_g": 1938.307,
+    "pooled_lt63_pct_of_charge": 9.7,
+    "pooled_lt250_pct_of_charge": 52.4,
+    "pooled_atomized_pct_of_charge": 61.8,
+    "lt63_pct_of_lt250_powder": 18.5,
+    "oct27_lt250_pct_of_charge": 91.2,
+    "oct27_lt63_pct_of_charge_est": 16.9,
+    "basis": "measurement (sieve weights), with the Oct 27/28 split estimated by the lab"
+  },
+  "sem_overcount_of_fines_vs_sieve_nab": 1.81,
+  "lots": [
+    {
+      "lot": "k7m2q9",
+      "what": "NAB (C63000), Oct 27",
+      "alloy": "nab",
+      "particles": 5937,
+      "fields": 9,
+      "mass_pct_15_63": 30.5,
+      "mass_pct_15_63_ci_particles": "27.4-34.0",
+      "mass_pct_15_63_ci_fields": "14.2-53.6",
+      "number_pct_15_63": 83.1,
+      "mass_pct_lt15": 0.01,
+      "mass_pct_gt63": 69.5,
+      "mass_pct_gt250": 8.8,
+      "vol_d10_um": 45.8,
+      "vol_d50_um": 103.6,
+      "vol_d90_um": 207.9,
+      "num_d50_um": 46.9,
+      "min_ecd_um": 6.8,
+      "max_ecd_um": 300.0,
+      "basis": "measurement (SEM, of the powder on one stub; not of the charge)"
+    },
+    {
+      "lot": "4yghtr",
+      "what": "Al 6063, Oct 6",
+      "alloy": "al6063",
+      "particles": 1101,
+      "fields": 2,
+      "mass_pct_15_63": 11.7,
+      "mass_pct_15_63_ci_particles": "10.2-13.5",
+      "mass_pct_15_63_ci_fields": "6.3-18.0",
+      "number_pct_15_63": 52.1,
+      "mass_pct_lt15": 0.01,
+      "mass_pct_gt63": 88.3,
+      "mass_pct_gt250": 0.0,
+      "vol_d10_um": 61.0,
+      "vol_d50_um": 97.4,
+      "vol_d90_um": 149.9,
+      "num_d50_um": 60.4,
+      "min_ecd_um": 9.9,
+      "max_ecd_um": 198.0,
+      "basis": "measurement (SEM, of the powder on one stub; not of the charge)"
+    },
+    {
+      "lot": "c3k0n5",
+      "what": "Al 4047, Oct 22",
+      "alloy": "al4047",
+      "particles": 725,
+      "fields": 2,
+      "mass_pct_15_63": 3.9,
+      "mass_pct_15_63_ci_particles": "3.1-4.9",
+      "mass_pct_15_63_ci_fields": "3.3-4.6",
+      "number_pct_15_63": 19.9,
+      "mass_pct_lt15": 0.0,
+      "mass_pct_gt63": 96.1,
+      "mass_pct_gt250": 4.9,
+      "vol_d10_um": 70.7,
+      "vol_d50_um": 105.8,
+      "vol_d90_um": 205.1,
+      "num_d50_um": 77.7,
+      "min_ecd_um": 10.1,
+      "max_ecd_um": 281.0,
+      "basis": "measurement (SEM, of the powder on one stub; not of the charge)"
+    },
+    {
+      "lot": "abc57t",
+      "what": "Al, lot not recorded",
+      "alloy": "al?",
+      "particles": 976,
+      "fields": 2,
+      "mass_pct_15_63": 11.2,
+      "mass_pct_15_63_ci_particles": "9.7-12.9",
+      "mass_pct_15_63_ci_fields": "8.4-14.1",
+      "number_pct_15_63": 33.3,
+      "mass_pct_lt15": 0.0,
+      "mass_pct_gt63": 88.8,
+      "mass_pct_gt250": 0.0,
+      "vol_d10_um": 62.2,
+      "vol_d50_um": 84.1,
+      "vol_d90_um": 130.8,
+      "num_d50_um": 69.0,
+      "min_ecd_um": 10.8,
+      "max_ecd_um": 171.0,
+      "basis": "measurement (SEM, of the powder on one stub; not of the charge)"
+    },
+    {
+      "lot": "9fxeqt",
+      "what": "Al, lot not recorded",
+      "alloy": "al?",
+      "particles": 424,
+      "fields": 2,
+      "mass_pct_15_63": 2.3,
+      "mass_pct_15_63_ci_particles": "1.7-3.0",
+      "mass_pct_15_63_ci_fields": "0.5-4.2",
+      "number_pct_15_63": 38.9,
+      "mass_pct_lt15": 0.0,
+      "mass_pct_gt63": 97.7,
+      "mass_pct_gt250": 11.0,
+      "vol_d10_um": 99.2,
+      "vol_d50_um": 161.4,
+      "vol_d90_um": 256.5,
+      "num_d50_um": 70.4,
+      "min_ecd_um": 9.9,
+      "max_ecd_um": 297.0,
+      "basis": "measurement (SEM, of the powder on one stub; not of the charge)"
+    },
+    {
+      "lot": "09pol5",
+      "what": "Al, lot not recorded (Oct 28 images)",
+      "alloy": "al?",
+      "particles": 1002,
+      "fields": 2,
+      "mass_pct_15_63": 3.0,
+      "mass_pct_15_63_ci_particles": "2.3-3.9",
+      "mass_pct_15_63_ci_fields": "2.2-4.0",
+      "number_pct_15_63": 37.1,
+      "mass_pct_lt15": 0.05,
+      "mass_pct_gt63": 97.0,
+      "mass_pct_gt250": 20.3,
+      "vol_d10_um": 80.3,
+      "vol_d50_um": 141.1,
+      "vol_d90_um": 284.4,
+      "num_d50_um": 53.8,
+      "min_ecd_um": 9.0,
+      "max_ecd_um": 311.0,
+      "basis": "measurement (SEM, of the powder on one stub; not of the charge)"
+    },
+    {
+      "lot": "by02uy",
+      "what": "Al, lot not recorded (Oct 28 images)",
+      "alloy": "al?",
+      "particles": 491,
+      "fields": 2,
+      "mass_pct_15_63": 1.9,
+      "mass_pct_15_63_ci_particles": "1.4-2.5",
+      "mass_pct_15_63_ci_fields": "1.6-2.3",
+      "number_pct_15_63": 22.4,
+      "mass_pct_lt15": 0.01,
+      "mass_pct_gt63": 98.1,
+      "mass_pct_gt250": 0.0,
+      "vol_d10_um": 84.1,
+      "vol_d50_um": 126.8,
+      "vol_d90_um": 179.3,
+      "num_d50_um": 84.0,
+      "min_ecd_um": 6.9,
+      "max_ecd_um": 234.0,
+      "basis": "measurement (SEM, of the powder on one stub; not of the charge)"
+    },
+    {
+      "lot": "lo7ty1",
+      "what": "Al, lot not recorded (Oct 28 images)",
+      "alloy": "al?",
+      "particles": 533,
+      "fields": 1,
+      "mass_pct_15_63": 1.6,
+      "mass_pct_15_63_ci_particles": "1.1-2.2",
+      "mass_pct_15_63_ci_fields": "one field",
+      "number_pct_15_63": 37.2,
+      "mass_pct_lt15": 0.06,
+      "mass_pct_gt63": 98.4,
+      "mass_pct_gt250": 4.4,
+      "vol_d10_um": 101.4,
+      "vol_d50_um": 159.1,
+      "vol_d90_um": 218.9,
+      "num_d50_um": 24.0,
+      "min_ecd_um": 9.0,
+      "max_ecd_um": 251.0,
+      "basis": "measurement (SEM, of the powder on one stub; not of the charge)"
+    }
+  ],
+  "lang_d50_um": [
+    {
+      "alloy": "319-type Al-Si-Cu",
+      "frequency_kHz": 20,
+      "lang_d50_um": 94.0,
+      "basis": "literature relation (Lang 1962) with estimated melt properties"
+    },
+    {
+      "alloy": "319-type Al-Si-Cu",
+      "frequency_kHz": 40,
+      "lang_d50_um": 59.0,
+      "basis": "literature relation (Lang 1962) with estimated melt properties"
+    },
+    {
+      "alloy": "319-type Al-Si-Cu",
+      "frequency_kHz": 60,
+      "lang_d50_um": 45.0,
+      "basis": "literature relation (Lang 1962) with estimated melt properties"
+    },
+    {
+      "alloy": "NAB (C63000)",
+      "frequency_kHz": 20,
+      "lang_d50_um": 76.0,
+      "basis": "literature relation (Lang 1962) with estimated melt properties"
+    },
+    {
+      "alloy": "NAB (C63000)",
+      "frequency_kHz": 40,
+      "lang_d50_um": 48.0,
+      "basis": "literature relation (Lang 1962) with estimated melt properties"
+    },
+    {
+      "alloy": "NAB (C63000)",
+      "frequency_kHz": 60,
+      "lang_d50_um": 37.0,
+      "basis": "literature relation (Lang 1962) with estimated melt properties"
+    }
+  ],
+  "yield_scenarios": [
+    {
+      "estimate": "low",
+      "yield_15_63_pct_of_bar_charged": 5.0,
+      "in_range_kg_from_5kg": 0.24,
+      "bar_kg_for_3kg": 61.0,
+      "reasoning": "The lab's Al runs as they are. SEM puts 4 % (4047) and 12 % (6063) of the collected powder in 15-63 um. On NAB the same method put 1.8x more of the powder below 63 um than the sieve did, though its field-to-field spread covers the sieve value. No Al run has been weighed, and the logs say most made little powder. 5 % assumes the restart fixes get most of the charge through the plate; without them it would be 1-4 %."
+    },
+    {
+      "estimate": "mid",
+      "yield_15_63_pct_of_bar_charged": 10.0,
+      "in_range_kg_from_5kg": 0.49,
+      "bar_kg_for_3kg": 30.0,
+      "reasoning": "The lab's best weighed run, NAB on Oct 27: 17 % of the charge below 63 um by sieve. At 40 kHz an Al-Si-Cu melt makes droplets 1.23x larger than NAB (Lang), which keeps 60 % of that: 10 % of the bar."
+    },
+    {
+      "estimate": "tuned",
+      "yield_15_63_pct_of_bar_charged": 20.0,
+      "in_range_kg_from_5kg": 0.98,
+      "bar_kg_for_3kg": 15.0,
+      "reasoning": "The recommended fine-Al setup, not yet run cleanly here: 1.5:1 reducing booster, Mo plate, slow pour, plate height set by the gauge. Oct 22 (4047), on that booster and a small Mo plate, is the closest Al run and the only counted lot from it; its size spread, with the count median at Lang's 59 um, puts 23.5 % of the powder in 15-63 um (calculation; the 6063 and abc57t spreads give 13 and 29 %). Times 90 % of the charge atomized (the trainer's best reduced-booster run; NAB Oct 27): 21.2 %, rounded to 20 %."
+    },
+    {
+      "estimate": "high",
+      "yield_15_63_pct_of_bar_charged": 30.0,
+      "in_range_kg_from_5kg": 1.47,
+      "bar_kg_for_3kg": 10.0,
+      "reasoning": "Literature, not yet done here: a tuned ultrasonic process for Al alloys. Al-10Cu on a rePOWDER had d50 65 um and D10 36 um (Dyal Ukabhai 2025), so a little under half of it below 63 um (47 % by interpolation); those sizes were measured on polished cross-sections, which read low, so 40 % is used. CuAl9.5Fe on a rePOWDER turned 77 % of its charge into powder (Mueller 2023). 0.40 x 0.77 = 0.31. Published Al powders from AMAZEMET machines scaled to 40 kHz bracket it: 14-21 % of the charge (Singh 2026) to 49-65 % (Priyadarshi 2024) (calculation, published_al_scaled_to_40khz)."
+    }
+  ],
+  "mid_estimate_working": {
+    "lang_ratio_al_over_nab": 1.234,
+    "nab_in_range_kept_after_scaling": 0.597,
+    "mid_unrounded_pct": 10.1,
+    "tuned_lots_scaled_to_lang": {
+      "c3k0n5": {
+        "lot": "c3k0n5",
+        "count_d50_um": 77.7,
+        "scale": 0.765,
+        "in_range": 0.2351,
+        "lt15": 4e-05,
+        "gt250": 0.0
+      },
+      "4yghtr": {
+        "lot": "4yghtr",
+        "count_d50_um": 60.4,
+        "scale": 0.984,
+        "in_range": 0.1288,
+        "lt15": 9e-05,
+        "gt250": 0.0
+      },
+      "abc57t": {
+        "lot": "abc57t",
+        "count_d50_um": 69.0,
+        "scale": 0.861,
+        "in_range": 0.2927,
+        "lt15": 5e-05,
+        "gt250": 0.0
+      }
+    },
+    "tuned_powder_share": 0.9,
+    "tuned_unrounded_pct": 21.2
+  },
+  "cup_powder_share": {
+    "as made (.120 in wall)": 0.185,
+    "thin (.060 in wall)": 0.372
+  },
+  "remelt_recovery_assumed": 0.6,
+  "cup_route": {
+    "as made (.120 in wall)": {
+      "bar_g_per_cup": 70.9,
+      "metal_g_per_cup": 39.6,
+      "chips_g_per_cup": 31.3,
+      "powder_g_per_cup": 8.8,
+      "in_range_output_per_g_bar_vs_plain": 0.65,
+      "same_if_chips_recharged_at_e": 0.92
+    },
+    "thin (.060 in wall)": {
+      "bar_g_per_cup": 64.7,
+      "metal_g_per_cup": 27.4,
+      "chips_g_per_cup": 37.3,
+      "powder_g_per_cup": 15.9,
+      "in_range_output_per_g_bar_vs_plain": 0.58,
+      "same_if_chips_recharged_at_e": 0.94
+    }
+  },
+  "published_al_scaled_to_40khz": [
+    {
+      "source": "Priyadarshi 2024, pure Al, CF plate, 60 % power",
+      "doi": "10.1016/j.addma.2024.104033",
+      "published_kHz": 60,
+      "published_Dv10_50_90_um": [
+        18.2,
+        31.8,
+        59.1
+      ],
+      "scale_to_319_at_40kHz": 1.278,
+      "powder_share_15_63_at_40kHz": 0.815,
+      "published_share_of_charge_to_powder": 0.8,
+      "charge_share_15_63_at_40kHz": 0.652,
+      "basis": "calculation on literature values (log-normal fit, Lang scaling)"
+    },
+    {
+      "source": "Priyadarshi 2024, pure Al, CF plate, 100 % power",
+      "doi": "10.1016/j.addma.2024.104033",
+      "published_kHz": 60,
+      "published_Dv10_50_90_um": [
+        21.3,
+        41.7,
+        82.8
+      ],
+      "scale_to_319_at_40kHz": 1.278,
+      "powder_share_15_63_at_40kHz": 0.616,
+      "published_share_of_charge_to_powder": 0.8,
+      "charge_share_15_63_at_40kHz": 0.492,
+      "basis": "calculation on literature values (log-normal fit, Lang scaling)"
+    },
+    {
+      "source": "Singh 2026, Al-13Si, CFC plate",
+      "doi": "10.1007/978-3-032-13832-3_51",
+      "published_kHz": 60,
+      "published_Dv10_50_90_um": [
+        44.0,
+        80.0,
+        162.0
+      ],
+      "scale_to_319_at_40kHz": 1.302,
+      "powder_share_15_63_at_40kHz": 0.161,
+      "published_share_of_charge_to_powder": 0.85,
+      "charge_share_15_63_at_40kHz": 0.137,
+      "basis": "calculation on literature values (log-normal fit, Lang scaling)"
+    },
+    {
+      "source": "Singh 2026, pure Al, CFC plate",
+      "doi": "10.1007/978-3-032-13832-3_51",
+      "published_kHz": 60,
+      "published_Dv10_50_90_um": [
+        42.0,
+        70.0,
+        159.0
+      ],
+      "scale_to_319_at_40kHz": 1.278,
+      "powder_share_15_63_at_40kHz": 0.249,
+      "published_share_of_charge_to_powder": 0.85,
+      "charge_share_15_63_at_40kHz": 0.212,
+      "basis": "calculation on literature values (log-normal fit, Lang scaling)"
+    }
+  ],
+  "lt15_mass_pct_range": [
+    0.0,
+    0.06
+  ],
+  "smallest_counted_ecd_um": [
+    6.8,
+    10.8
+  ]
+}

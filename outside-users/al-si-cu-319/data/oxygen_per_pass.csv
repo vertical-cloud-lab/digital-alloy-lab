@@ -1,0 +1,41 @@
+case,stream,share_of_charge,pass_1_ppm,pass_2_ppm,pass_3_ppm,pass_4_ppm,pass_5_ppm,pass_6_ppm,remelts_under_500,remelts_under_1000
+optimistic,63-250 um oversize,1.0,256,284,291,293,294,294,>5,>5
+optimistic,63-250 um oversize,0.5,256,270,272,272,272,272,>5,>5
+optimistic,>250 um shot,1.0,256,267,269,270,270,270,>5,>5
+optimistic,>250 um shot,0.5,256,261,262,262,262,262,>5,>5
+optimistic,skull (dross cap cut off),1.0,256,260,261,261,261,261,>5,>5
+optimistic,skull (dross cap cut off),0.5,256,258,258,258,258,258,>5,>5
+optimistic,dry chips,1.0,256,270,270,270,270,270,>5,>5
+optimistic,dry chips,0.5,256,263,263,263,263,263,>5,>5
+optimistic,<15 um fines,1.0,256,509,573,588,592,593,0,>5
+optimistic,<15 um fines,0.5,256,383,399,401,401,401,>5,>5
+central,63-250 um oversize,1.0,355,438,480,501,512,517,2,>5
+central,63-250 um oversize,0.5,355,397,407,410,410,410,>5,>5
+central,>250 um shot,1.0,355,392,410,420,424,427,>5,>5
+central,>250 um shot,0.5,355,373,378,379,379,379,>5,>5
+central,skull (dross cap cut off),1.0,355,365,370,372,374,374,>5,>5
+central,skull (dross cap cut off),0.5,355,360,361,361,361,361,>5,>5
+central,dry chips,1.0,355,382,382,382,382,382,>5,>5
+central,dry chips,0.5,355,368,368,368,368,368,>5,>5
+central,<15 um fines,1.0,355,1039,1380,1551,1637,1680,0,0
+central,<15 um fines,0.5,355,697,782,804,809,810,0,>5
+conservative,63-250 um oversize,1.0,365,542,719,897,1074,1251,0,3
+conservative,63-250 um oversize,0.5,365,453,498,520,531,537,2,>5
+conservative,>250 um shot,1.0,365,449,533,617,702,786,1,>5
+conservative,>250 um shot,0.5,365,407,428,438,444,446,>5,>5
+conservative,skull (dross cap cut off),1.0,365,395,425,455,485,515,4,>5
+conservative,skull (dross cap cut off),0.5,365,380,387,391,393,394,>5,>5
+conservative,dry chips,1.0,365,419,419,419,419,419,>5,>5
+conservative,dry chips,0.5,365,392,392,392,392,392,>5,>5
+conservative,<15 um fines,1.0,365,1742,3120,4498,5875,7253,0,0
+conservative,<15 um fines,0.5,365,1054,1398,1570,1656,1699,0,0
+pessimistic,63-250 um oversize,1.0,856,1561,2265,2970,3675,4379,first pass over,0
+pessimistic,63-250 um oversize,0.5,856,1208,1385,1473,1517,1539,first pass over,0
+pessimistic,>250 um shot,1.0,856,1444,2033,2621,3209,3797,first pass over,0
+pessimistic,>250 um shot,0.5,856,1150,1297,1371,1408,1426,first pass over,0
+pessimistic,skull (dross cap cut off),1.0,856,886,916,946,976,1006,first pass over,4
+pessimistic,skull (dross cap cut off),0.5,856,871,879,882,884,885,first pass over,>5
+pessimistic,dry chips,1.0,856,990,990,990,990,990,first pass over,>5
+pessimistic,dry chips,0.5,856,923,923,923,923,923,first pass over,>5
+pessimistic,<15 um fines,1.0,856,3061,5266,7471,9676,11881,first pass over,0
+pessimistic,<15 um fines,0.5,856,1959,2510,2786,2923,2992,first pass over,0
