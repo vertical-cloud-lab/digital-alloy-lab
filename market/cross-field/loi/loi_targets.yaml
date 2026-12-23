@@ -1940,7 +1940,9 @@ targets:
   # ---------------------------------------------------------------- I3-patient-specific
   - part_id: I3-patient-specific
     target: Paragon 28 (Zimmer Biomet)
-    unit_or_program: Patient Specific Talus Spacer (HDE H200001) and the foot and ankle business, now part of Zimmer Biomet
+    unit_or_program: >-
+      Patient Specific Talus Spacer (HDE H200001), the patient-specific printed lattice plates first cleared by
+      Additive Orthopaedics, and the foot and ankle business, now part of Zimmer Biomet
     location: Englewood, CO
     region: intermountain-west
     target_type: patient-specific-device-maker
@@ -1950,10 +1952,13 @@ targets:
       approved a Ti-6Al-4V version with a TiN coating in December 2021, made at FIT Production (Germany) and DOT
       America (Indiana) (S001), and a HIP step for it in 2024 (S005). In June 2024 FDA approved moving the device's
       inspection, labeling and packaging to Paragon 28's Englewood site (S006). Zimmer Biomet completed its
-      acquisition of Paragon 28 in April 2025.
+      acquisition of Paragon 28 in April 2025. FDA's registration data also list, at the Englewood site, the
+      patient-specific 3D printed locking lattice plates (Ti-6Al-4V ELI, designed from the patient's CT, 30 to 80 mm;
+      K183011, 2019) and printed bone segments (K180239, 2018) that Additive Orthopaedics first cleared.
     role_to_approach: Head of patient-specific engineering or R&D for foot and ankle
     email_hook: >-
-      Your talus spacer is printed once per patient, so every part has to be shown inside its envelope.
+      Your talus spacer and patient-specific lattice plates are each printed once per patient, so every part has to be
+      shown inside its envelope.
     gain: >-
       A way to check each new geometry against its design envelope from in-process data, and titanium process data
       from a lab near its Colorado site; its titanium spacer is made in Germany and Indiana.
@@ -1972,9 +1977,12 @@ targets:
       - https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfhde/hde.cfm?id=H200001S005
       - https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfhde/hde.cfm?id=H200001S006
       - https://investor.zimmerbiomet.com/news-and-events/news/2025/04-21-2025-140129567
+      - https://www.accessdata.fda.gov/cdrh_docs/pdf18/K183011.pdf
+      - https://www.accessdata.fda.gov/cdrh_docs/pdf18/K180239.pdf
+      - https://api.fda.gov/device/registrationlisting.json?search=registration.name:%22PARAGON+28%22+AND+proprietary_name:%22Patient+Specific%22&limit=20
     notes: >-
-      The first talus spacer is cobalt-chromium and the 2021 version TiN-coated Ti-6Al-4V, neither among FT-1's
-      first two powders, so open with titanium CMF-style plates and the envelope check, as ANCHORS_NEXT advises.
+      The talus spacer is cobalt-chromium (2021) or TiN-coated Ti-6Al-4V, but the patient-specific lattice plates are
+      Ti-6Al-4V ELI, the powder I1 and I3 start on (ANCHORS_NEXT), so open with those plates and the envelope check.
 
   - part_id: I3-patient-specific
     target: 3D Systems

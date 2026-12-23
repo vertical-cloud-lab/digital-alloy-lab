@@ -13,6 +13,7 @@ https://api.fda.gov/device/registrationlisting.json?search=proprietary_name:(%22
 https://api.fda.gov/device/registrationlisting.json?search=registration.name:%22ADDITIVE+IMPLANTS%22&limit=10,loi_targets.yaml,ok,runner,200,2026-12-23
 https://api.fda.gov/device/registrationlisting.json?search=registration.name:%22ADDIVATION%22&limit=10,loi_targets.yaml,ok,runner,200,2026-12-23
 https://api.fda.gov/device/registrationlisting.json?search=registration.name:%22MEDICAL+MODELING%22+AND+products.product_code:MAX&limit=20,loi_targets.yaml,ok,runner,200,2026-12-23
+https://api.fda.gov/device/registrationlisting.json?search=registration.name:%22PARAGON+28%22+AND+proprietary_name:%22Patient+Specific%22&limit=20,loi_targets.yaml,ok,runner,200,2026-12-23
 https://api.fda.gov/device/registrationlisting.json?search=registration.name:%22ZIGG+DESIGN%22&limit=100,loi_targets.yaml,ok,runner,200,2026-12-23
 https://atslab.com/2025/08/27/ats-colorado-springs-expanded-testing/,loi_targets.yaml,ok,"runner, plain GET with a browser user agent (the checker's request got 403); read that the Colorado Springs lab, formerly Empirical Technologies, is a center of excellence for mechanical testing of medical devices",200,2026-12-23
 https://atslab.com/press-release/empirical-technologies-acquisition/,loi_targets.yaml,ok,"runner, plain GET with a browser user agent (the checker's request got 403); read that ATS acquired Empirical Technologies as a wholly owned subsidiary (March 28, 2022)",200,2026-12-23
@@ -103,7 +104,9 @@ https://www.accessdata.fda.gov/cdrh_docs/pdf17/K170851.pdf,loi_targets.yaml,ok,r
 https://www.accessdata.fda.gov/cdrh_docs/pdf17/K171140.pdf,loi_targets.yaml,ok,runner,206,2026-12-23
 https://www.accessdata.fda.gov/cdrh_docs/pdf17/K171495.pdf,loi_targets.yaml,ok,runner,206,2026-12-23
 https://www.accessdata.fda.gov/cdrh_docs/pdf17/K173039.pdf,loi_targets.yaml,ok,runner,206,2026-12-23
+https://www.accessdata.fda.gov/cdrh_docs/pdf18/K180239.pdf,loi_targets.yaml,ok,runner,206,2026-12-23
 https://www.accessdata.fda.gov/cdrh_docs/pdf18/K182477.pdf,loi_targets.yaml,ok,runner,206,2026-12-23
+https://www.accessdata.fda.gov/cdrh_docs/pdf18/K183011.pdf,README.md loi_targets.yaml,ok,runner,206,2026-12-23
 https://www.accessdata.fda.gov/cdrh_docs/pdf18/K183064.pdf,loi_targets.yaml,ok,runner,206,2026-12-23
 https://www.accessdata.fda.gov/cdrh_docs/pdf19/K190291.pdf,loi_targets.yaml,ok,runner,206,2026-12-23
 https://www.accessdata.fda.gov/cdrh_docs/pdf19/K191243.pdf,loi_targets.yaml,ok,runner,206,2026-12-23

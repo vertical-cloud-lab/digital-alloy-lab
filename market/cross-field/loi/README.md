@@ -198,6 +198,10 @@ Each row gives its reasons in `likelihood_reason` and `value_reason`.
     Indiana. In 2024 FDA approved moving its inspection, labeling and packaging to Englewood, Colorado
     ([HDE supplements](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfhde/hde.cfm?id=H200001S006)). A
     regional printer could offer it a nearby second source.
+  - FDA's registration data also list, at Paragon 28's Englewood site, patient-specific printed lattice plates of
+    Ti-6Al-4V ELI designed from each patient's CT ([K183011](https://www.accessdata.fda.gov/cdrh_docs/pdf18/K183011.pdf),
+    2019), first cleared by Additive Orthopaedics. They are closer to this part than the cobalt-chromium talus
+    spacer, so the Paragon 28 letter opens with them.
 - **E1: the region's hydrogen plant is real, but its burners come from the turbine maker.** IPP Renewed's two
   M501JAC units were delivered in 2023 and began commercial operation in 2025, built for a start on a 30 % hydrogen
   blend. The project's spokesperson said Mitsubishi says they could burn 100 % hydrogen once their fuel nozzles are
@@ -247,7 +251,7 @@ against these, and never a number the signer has not agreed to.
 
 ## Links
 
-All 177 source links in `loi_targets.yaml` were checked on 2026-12-23, along with the links in the templates, e-mails
+All 180 source links in `loi_targets.yaml` were checked on 2026-12-23, along with the links in the templates, e-mails
 and coverage notes. [`link_check.csv`](link_check.csv) has the result for each.
 
 - **Fixed:** three dead links (a patent gazette page, a removed brochure and a mistyped conference URL) were replaced.
