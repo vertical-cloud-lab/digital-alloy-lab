@@ -220,13 +220,42 @@ def update_readme(rows, sources):
             f"{weeks(r, 'lead_am_weeks')} vs {weeks(r, 'lead_conv_weeks')}",
             money(r.get("annual_spend_usd_mid")), str(r.get("qual_difficulty_1to5", "")),
             money(r.get("benefit_usd_per_yr_mid")) + "/yr", money(r.get("faster_qual_value_usd_mid"))]) + " |")
-    seg = ["| Part | Scope | Customer type | Role | Units/yr (mid) | Printed price, mid | Example buyers | Evidence |",
-           "|---|---|---|---|---|---|---|---|"]
-    for r in rows:
-        if r["customer_type"] == "all (total)":
-            continue
-        seg.append(f"| `{r['part_id']}` | {r['scope']} | {r['customer_type']} | {r['role']} | {num(r.get('units_mid', ''))} | "
-                   f"{money(r.get('price_am_usd_mid')) or 'n/a'} | {r.get('example_buyers', '')} | {r.get('evidence', '')} |")
+    parts = []
+    for tot in totals:
+        pid = tot["part_id"]
+        parts += [f"### `{pid}`: {tot['part_short']}", "",
+                  f"**Stand-in and family.** {tot['part']}. *Counts:* {tot['unit_counted']}.", "",
+                  "| Customer type | Role | Added to total? | Units a year (low / **mid** / high) | Printed price (low / **mid** / high) | "
+                  "Conventional price | Example buyers |",
+                  "|---|---|---|---|---|---|---|"]
+        for r in [tot] + [x for x in rows if x["part_id"] == pid and x["customer_type"] != "all (total)"]:
+            added = "total" if r is tot else ("yes" if r.get("counts_in_total") == 1 else "no (subset)")
+            buyers = r.get("example_buyers", "") if r is not tot else "see the rows below"
+            parts.append(f"| {r['customer_type']} | {r['role']} | {added} | {rng(r, 'units', num)} | "
+                         f"{rng(r, 'price_am_usd', money)} | {rng(r, 'price_conv_usd', money)} | {buyers} |")
+        parts += ["",
+                  f"- **Incumbent supplier and process:** {tot.get('incumbent_supplier_process', '')}",
+                  f"- **Material:** {tot.get('material', '')}",
+                  f"- **Lead time:** printed {weeks(tot, 'lead_am_weeks')}, conventional {weeks(tot, 'lead_conv_weeks')}.",
+                  f"- **Qualification (difficulty {tot.get('qual_difficulty_1to5', '')} of 5):** {tot.get('qual_route', '').rstrip('.')}. "
+                  f"Cost {money(tot.get('qual_cost_usd_low'))}-{money(tot.get('qual_cost_usd_high'))}, "
+                  f"{tot.get('qual_time_months_low')}-{tot.get('qual_time_months_high')} months (thread 3).",
+                  f"- **What a new alloy or process is worth:** {money(tot.get('benefit_usd_per_yr_mid'))} a year. {tot.get('benefit_method', '')}",
+                  f"- **What 40 % faster qualification is worth:** {money(tot.get('faster_qual_value_usd_mid'))}. "
+                  f"{tot.get('faster_qual_value_method', '')}",
+                  f"- **Evidence:** {tot.get('evidence', '')}.", ""]
+    if parts and parts[-1] == "":
+        parts.pop()
+    states = []
+    by_state = HERE / "data" / "i1_cage_by_state.csv"
+    if by_state.exists():
+        srows = list(csv.DictReader(by_state.open()))
+        states = ["| State or country | Cleared printed cage products | 510(k) holders | Intermountain West |", "|---|---:|---:|---|"]
+        for s in srows:
+            if int(s["products"]) >= 4 or s["imw"] == "1":
+                states.append(f"| {s['state_or_country']} | {s['products']} | {s['holders']} | {'yes' if s['imw'] == '1' else ''} |")
+        rest = [s for s in srows if int(s["products"]) < 4 and s["imw"] != "1"]
+        states.append(f"| {len(rest)} others | {sum(int(s['products']) for s in rest)} | {sum(int(s['holders']) for s in rest)} | |")
     fleet = ["| Plant | Owner | State | Turbine | Units | Cans or burners per unit | Burners | Hydrogen | Kind | Status |",
              "|---|---|---|---|---:|---|---:|---|---|---|"]
     for p in E1_US_H2_FLEET:
@@ -245,7 +274,8 @@ def update_readme(rows, sources):
         title = f"[{s['title']}]({s['url']})" if s.get("url") else s["title"]
         srcs.append(f"- `{k}`: {title}. {s.get('org', '')}, {s.get('date', '')}. *Used for:* {s.get('used_for', '')}")
     text = readme.read_text()
-    for name, body in (("summary", summary), ("segments", seg), ("fleet", fleet), ("buyers", buyers), ("sources", srcs)):
+    for name, body in (("summary", summary), ("parts", parts), ("states", states), ("fleet", fleet), ("buyers", buyers),
+                       ("sources", srcs)):
         start, end = f"<!-- {name}:start -->", f"<!-- {name}:end -->"
         if start in text and end in text:
             pre, rest = text.split(start, 1)
