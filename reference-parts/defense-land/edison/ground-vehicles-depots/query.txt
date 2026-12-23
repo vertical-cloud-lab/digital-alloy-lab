@@ -1,0 +1,39 @@
+Context. A university lab is building a small desktop laser powder bed fusion (LPBF) machine: a 400 W single-mode
+1070 nm fiber laser with a galvo scanner (76 um spot), argon, 30 um layers, a 112 x 51 mm build plate (11 mm tall
+builds) and a 40 mm diameter plate (15 mm builds); AlSi10Mg first, then 316L, steels, nickel and titanium alloys.
+It already has a catalog of real aerospace AM parts (aircraft, engines, rockets, spacecraft, missiles' flight
+hardware). It is now cataloging REAL metal additively manufactured parts used by land forces and defense outside
+aircraft and spacecraft, made by LPBF but also EBM, DED (powder and wire, WAAM, EBAM), cold spray (supersonic
+deposition, e.g. SPEE3D), binder jetting, friction-stir AM and others, and will make CAD reconstructions of each
+from public geometry (papers, DTIC reports, patents, Army/DLA/America Makes case studies, press photos).
+
+For EVERY specific, named part you can find (not generic test coupons or hypothetical designs), give:
+1. the part, the program or vehicle it serves, the organization that printed it (depot, arsenal, lab, company) and
+   who approved it;
+2. its role in the larger system: subsystem, function, and what it connects to;
+3. process, machine model, material, and heat treatment / HIP / finishing;
+4. size, mass, build orientation, with numbers where published;
+5. what it replaced (casting, forging, obsolete supplier) and the savings in cost, lead time or readiness;
+6. requirements: temperatures, pressures, loads, fatigue, vibration and shock, corrosion, ballistic or blast;
+7. qualification and approval route: Army or DLA technical data and engineering approval (e.g. TACOM, AMCOM,
+   DEVCOM GVSC/AC/ARL engineering support activity, Army Directive 2019-29, DoDI 5000.93), MIL specs and standards
+   (MIL-STD, MIL-DTL, ASTM F42/F3xxx, AWS D20.1, SAE AMS7000-series), the national stock number (NSN) where
+   published, tests run on the part (fit, function, field trials, mileage, firing tests), allowables, CT/NDE;
+8. status (prototype, tested, field trial, fielded, in serial production) with dates;
+9. sources with DOI or URL, and which figure or table in each source shows the part's geometry or dimensions.
+Prefer primary sources (DTIC reports, Army.mil/DVIDS articles, journal and conference papers, patents, America Makes
+and NCDMM project reports, company case studies). Say clearly when a number is not published. Use PUBLIC information
+only: skip anything marked CUI, distribution-limited, ITAR or export-controlled. Be exhaustive: list as many
+distinct real parts as you can find, as a table first and then a short paragraph per part.
+
+Scope: ground combat and tactical vehicles and the Army's arsenals and depots. Examples to look for (find more):
+M1 Abrams (e.g. printed turbine-engine or AGT1500 parts, hydraulic and fuel-system parts at Anniston Army Depot),
+M2/M3 Bradley and the AMPV (Red River Army Depot, Letterkenny), Stryker, JLTV, HMMWV, MRAP, M109 Paladin, M88
+recovery vehicle; Rock Island Arsenal's Joint Manufacturing and Technology Center (JMTC) Center of Excellence for
+Advanced Manufacturing and its Jointless Hull project (large-scale metal AM hull); Watervliet Arsenal (cold-spray
+and AM parts, bore evacuators, cannon spare parts); Anniston, Red River, Letterkenny, Tobyhanna, Sierra and
+Tooele depots; DEVCOM Ground Vehicle Systems Center (GVSC) printed parts (e.g. engine, transmission, suspension,
+road-wheel, track and drivetrain components); Marine Corps ground vehicles (AAV, ACV, LAV-25, M1A1) parts made by
+Marine Corps Logistics Command at Albany and Barstow; the Army's printed parts for obsolete vehicle spares; large
+WAAM or DED printed hull, turret or chassis structures; truck and tactical-wheeled-vehicle parts (Oshkosh, AM
+General, GDLS, BAE Systems Land). Exclude aircraft, helicopters and spacecraft. Exclude naval ship parts.

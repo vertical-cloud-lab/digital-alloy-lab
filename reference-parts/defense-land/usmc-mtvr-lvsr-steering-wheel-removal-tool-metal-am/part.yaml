@@ -1,0 +1,181 @@
+slug: usmc-mtvr-lvsr-steering-wheel-removal-tool-metal-am
+part: MTVR/LVSR steering wheel removal device (puller plate), metal binder-jet printed for the Marine Corps
+catalog_id: usmc-mtvr-lvsr-steering-wheel-removal-tool-metal-am
+generated_utc: '2026-12-18T16:42:15Z'
+fidelity:
+  grade: C
+  reason: shape read from DVIDS's photo of four green puller plates under gloved hands (S3), scaled from the glove
+    fingers (+-20 %) and shrunk by an assumed 14 % binder-jet sintering shrinkage. The kit's other printed pieces
+    seen in the photo (flat bars, threaded tubes, a small collar) are not modeled. The alloy is 17-4 stainless steel
+    (S5).
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: Metal binder jetting on an HP Metal Jet (green part, debind, sinter) at an industry partner (S5)
+material: 17-4PH
+sources:
+  S1:
+    title: Marines create innovative vehicle maintenance tool using additive manufacturing
+    org: US Marine Corps (Marine Corps Systems Command, via DVIDS)
+    date: '2021-06-15'
+    url: https://www.dvidshub.net/news/398995/marines-create-innovative-vehicle-maintenance-tool-using-additive-manufacturing
+    license: US-gov public domain
+    used_for: 'the story (the issued 10-way slide hammer often broke the wheel, 25-day lead time; polymer prototypes,
+      then metal; ''yields 36 devices per batch'' in about a day; green-bin approval under MCO 4700.4) and its photo
+      ''Poppin'' steering wheels off like butter'' (the MTVR column with the wheel off: splined shaft and shroud)'
+  S2:
+    title: Marine logistics team 3D prints a device that stops steering wheels from breaking during maintenance
+      operations
+    org: The Fabricator (Additive Report)
+    date: '2021'
+    url: https://www.thefabricator.com/additivereport/news/additive/marine-logistics-team-3d-prints-a-device-that-stops-steering-wheels-from-breaking-during-maintenance-operations
+    license: copyrighted, cited only
+    used_for: 'second account, read from its Internet Archive copy: a reprint of the Marine Corps news release (S1)'
+  S3:
+    title: Marines create innovative vehicle maintenance tool using additive manufacturing [Image 2 of 2] (DVIDS
+      photo 6693659)
+    org: US Marine Corps (courtesy photo, via DVIDS)
+    date: '2021-05-26'
+    url: https://www.dvidshub.net/image/6693659
+    license: US-gov public domain
+    used_for: 'caption: Marines ''stacking the green parts to prepare the items debinding and sintering at an additive
+      manufacturing industry partner in Petaluma, California ... The end result is the final polymer-free metal
+      steering wheel removal tool''; the photo shows four green puller plates under gloved hands (a disc with a
+      raised hub, two tubular bosses and a center hole), plus flat bars with a hole at one end and tubes with an
+      external thread at one end in a tray; the shape and proportions are read from it'
+  S4:
+    title: Marines create innovative vehicle maintenance tool using additive manufacturing [Image 1 of 2] (DVIDS
+      photo 6693658)
+    org: US Marine Corps (courtesy photo, via DVIDS)
+    date: '2021-05-26'
+    url: https://www.dvidshub.net/image/6693658
+    license: US-gov public domain
+    used_for: 'caption: a Marine ''decaking the green parts from the build unit'' before debinding and sintering
+      (so the process is metal binder jetting); the plate''s flat underside shows three through holes in a row'
+  S5:
+    title: 3D Printing Steers Marines toward Innovation
+    org: ASME
+    date: '2021-08-24'
+    url: https://www.asme.org/Topics-Resources/Content/3D-Printing-Steers-Marines-toward-Innovation
+    license: copyrighted, cited only
+    used_for: 'the alloy and the printer: ''the final tool, printed using 17-4 stainless steel, popped off a steering
+      wheel on the first try''; an HP Metal Jet at a manufacturing partner; batches of 36 a day, about $65 a tool'
+dimensions:
+  green_d:
+    value: 100.0
+    unit: mm
+    source: 'S3 photo: the green plate spans about 5.4 gloved finger widths (a gloved adult finger is about 18-19
+      mm across), about 100 mm'
+    uncertainty: +-20 %
+    note: the green part, before sintering; not modeled directly
+  shrink:
+    value: 0.86
+    unit: ratio
+    source: 'est.: sintered size over green size for metal binder jetting (typical linear shrinkage about 14-18
+      %)'
+    uncertainty: +-0.04
+  plate_d:
+    value: 86.0
+    unit: mm
+    source: 'green_d x shrink: the sintered plate about 86 mm across (3.4 in)'
+    uncertainty: +-22 %
+  flange_t:
+    value: 7.0
+    unit: mm
+    source: S3, the flange rim reads about 0.08 of the plate diameter once its 45 deg foreshortening is corrected
+    uncertainty: +-30 %
+  hub_d:
+    value: 62.0
+    unit: mm
+    source: S3, a raised concentric hub about 0.72 of the plate diameter
+    uncertainty: +-15 %
+  hub_h:
+    value: 5.0
+    unit: mm
+    source: S3, the hub step reads a little lower than the flange rim
+    uncertainty: +-40 %
+  boss_pitch:
+    value: 41.0
+    unit: mm
+    source: S3, the two tubular bosses sit about 0.48 of the plate diameter apart, on either side of the center
+      hole
+    uncertainty: +-15 %
+  boss_od:
+    value: 17.0
+    unit: mm
+    source: S3, boss outside diameter about 0.2 of the plate diameter
+    uncertainty: +-20 %
+  boss_h:
+    value: 10.0
+    unit: mm
+    source: S3, the bosses stand about 0.6 of their diameter above the hub
+    uncertainty: +-30 %
+  bolt_hole:
+    value: 9.0
+    unit: mm
+    source: 'S3, boss bore about 0.105 of the plate diameter: clearance for 5/16 in or M8 bolts into the wheel hub
+      (est.)'
+    uncertainty: +-20 %
+  center_hole:
+    value: 8.0
+    unit: mm
+    source: S3/S4, the center hole reads a little smaller than the boss bores
+    uncertainty: +-25 %
+plausible_features:
+- plain (untapped) bores; the forcing screw or bolts may thread into the plate after sintering
+- the edge chamfers
+- a concentric hub (S3's view is oblique, about 45 deg)
+pins_down:
+- a round puller plate with a raised hub, two tubular bolt bosses and a center hole between them (S3, S4)
+- 'metal binder jetting: green parts decaked from the build unit, debound and sintered at an industry partner in
+  Petaluma, California, May 2021 (S3, S4)'
+- 36 devices per batch, about a day per batch (S1)
+- 17-4 stainless steel on an HP Metal Jet, about $65 a tool (S5)
+still_guessed:
+- absolute size (glove scale and an assumed shrinkage)
+- the bolt size and pitch, which must match the wheel hub's threaded holes
+- how the threaded tube and flat bars complete the puller
+model:
+  bbox_mm:
+  - 86.0
+  - 86.0
+  - 22.0
+  volume_mm3: 56842.0
+  valid_solid: true
+  mass_g_in_original_material: 443.4
+  mass_g_in_AlSi10Mg: 151.8
+  stl_triangles: 3200
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.5
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 86.0
+      - 86.0
+      height_mm: 22.0
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.4163
+      up_axis: z
+      footprint_dia_mm: 86.0
+      height_mm: 22.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.2419
+      up_axis: z
+      footprint_dia_mm: 86.0
+      height_mm: 22.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: T3 (112 x 51 mm, 11 mm tall)
+  best_scale: 0.5
+  fine_features:
+  - none flagged
+  verdict: does not fit full size; best is 0.5x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section)
+files:
+  step: usmc-mtvr-lvsr-steering-wheel-removal-tool-metal-am.step
+  stl: usmc-mtvr-lvsr-steering-wheel-removal-tool-metal-am.stl
+  render: render.png
+section_suggestion: a 47 mm wide strip through both bosses, cut at 11 mm (flange and hub), full size on the T3 plate

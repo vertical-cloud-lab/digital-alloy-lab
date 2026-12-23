@@ -1,0 +1,223 @@
+slug: ria-jmtc-bdrf-tacom-12505999-004-am-eye-link-rod
+part: BDR&F printed metal eye-end link rod marked '19207 12505999-004-AM' and 'MFR-19204 BDRF' (TACOM drawing 12505999-004,
+  AM version), made at the RIA-JMTC Advanced Manufacturing Center of Excellence
+catalog_id: ria-jmtc-bdrf-tacom-12505999-004-am-eye-link-rod
+generated_utc: '2026-12-18T03:10:08Z'
+fidelity:
+  grade: C
+  reason: 'outline read from DVIDS''s top-view photo of the finished rod (S1) and scaled from its threaded stud,
+    identified as 1/4-20 UNC from the ratio of its major diameter to its pitch (pitch measured over 26 crests, +-6
+    %). Lengths and widths along the photo are measured; the bar''s thickness and the dog-leg''s out-of-plane step
+    are estimates from the hole''s visible inner wall and the shadows. The alloy is not published: 17-4PH is assumed
+    for the mass.'
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: Metal AM (process not stated; powder-bed texture and raised lettering), stud thread machined
+material: 17-4PH
+sources:
+  S1:
+    title: RIA-JMTC Advanced Manufacturing Center of Excellence celebrates five years of success as it transforms
+      Army sustainment with BDR&F (image series; DVIDS image 8406626)
+    org: RIA-JMTC (via DVIDS)
+    date: '2024-02-27'
+    url: https://www.dvidshub.net/image/8406626
+    license: US-gov public domain
+    used_for: 'photo of the printed link rod lying on a steel plate, seen from above (1000 x 248 px thumbnail):
+      eye end, dog-leg, flat shank with raised lettering ''19207 12505999-004-AM'' and ''MFR-19204 BDRF'', pointed
+      end, plain neck and threaded stud; every dimension is read from it'
+  S2:
+    title: RIA-JMTC Advanced Manufacturing Center of Excellence celebrates five years of success with BDR&F program
+    org: US Army (army.mil), RIA-JMTC
+    date: '2024-05-15'
+    url: https://www.army.mil/article/276347/ria_jmtc_advanced_manufacturing_center_of_excellence_celebrates_five_years_of_success_with_bdrf_program
+    license: US-gov public domain
+    used_for: 'program text: BDR&F temporary-use parts printed and made in hours or days, typically shipped within
+      a week (no geometry)'
+  S3:
+    title: Additive manufacturing advances support Army ground vehicle readiness, extend fight
+    org: US Army DEVCOM Ground Vehicle Systems Center (army.mil)
+    date: '2025-03-06'
+    url: https://www.army.mil/article/283566
+    license: US-gov public domain
+    used_for: 'program text: parts for nearly four dozen product lines approved for temporary use (no geometry)'
+dimensions:
+  scale:
+    value: 0.2576
+    unit: mm/px
+    source: 'S1: the stud''s thread pitch is 4.93 px (autocorrelation over 26 crests, three rows agree within 0.05
+      px) and its major diameter 25.5 px; their ratio 5.2 fits a 1/4-20 UNC thread (5.0; 5/16-18 would be 5.6, M6
+      x 1 6.0), so 1.270 mm = 4.93 px'
+    uncertainty: +-6 %
+    note: if the thread were 5/16-18, every length would be 11 % larger
+  thread_d:
+    value: 6.35
+    unit: mm
+    source: 1/4-20 UNC major diameter (S1 reads 25.5 px = 6.6 mm at this scale)
+    uncertainty: +-0.3 mm
+  eye_od:
+    value: 31.0
+    unit: mm
+    source: 'S1: the eye''s outline lies 60 px above and 62 px left of the hole''s center'
+    uncertainty: +-8 %
+  hole:
+    value: 14.5
+    unit: mm
+    source: 'S1: the hole''s top outline is 57 px across both ways'
+    uncertainty: +-8 %
+  t:
+    value: 10.0
+    unit: mm
+    source: 'S1: the hole''s far inner wall shows 10 px tall with the camera tilted about 15 deg (10 px / sin 15
+      deg = 39 px)'
+    uncertainty: +-30 %
+    note: the bar's thickness; the photo is a top view
+  w:
+    value: 14.2
+    unit: mm
+    source: 'S1: the bar''s top face is 55 px wide from the end of the eye''s taper to the pointed end'
+    uncertainty: +-8 %
+  taper_x:
+    value: 41.0
+    unit: mm
+    source: 'S1: the eye''s taper narrows to the bar''s width at x = 225 px'
+    uncertainty: +-8 %
+  taper_y:
+    value: 2.2
+    unit: mm
+    source: 'S1: the bar''s center line there sits 8.5 px above the hole''s center'
+    uncertainty: +-1 mm
+  bend_x:
+    value: 86.0
+    unit: mm
+    source: 'S1: the dog-leg ends and the straight shank begins at x = 400 px'
+    uncertainty: +-8 %
+  offset_y:
+    value: 10.5
+    unit: mm
+    source: 'S1: the shank''s center line is 51 px (13.1 mm) above the hole''s center; about 2.6 mm of that is the
+      raised shank seen at a 15 deg tilt (offset_z x sin 15 deg)'
+    uncertainty: +-25 %
+    note: in-plane offset of the dog-leg
+  offset_z:
+    value: 8.0
+    unit: mm
+    source: 'S1: the eye''s shadow touches it, but the shank''s shadow is detached from it by up to 22 px just past
+      the bend and less toward the stud, so the shank stands off the plate when the eye lies flat (est. from the
+      shadows)'
+    uncertainty: +-60 %
+    note: out-of-plane offset of the dog-leg
+  shank_end:
+    value: 179.8
+    unit: mm
+    source: 'S1: the shank''s parallel sides end at x = 764 px'
+    uncertainty: +-6 %
+  point_end:
+    value: 185.0
+    unit: mm
+    source: 'S1: the pointed end meets the stud''s neck at x = 784 px'
+    uncertainty: +-6 %
+  neck_end:
+    value: 199.4
+    unit: mm
+    source: 'S1: the plain neck ends and the thread starts at x = 840 px'
+    uncertainty: +-6 %
+  stud_end:
+    value: 232.9
+    unit: mm
+    source: 'S1: the thread ends at x = 970 px (the rod is 249 mm long overall)'
+    uncertainty: +-6 %
+  text_h:
+    value: 4.2
+    unit: mm
+    source: 'S1: the raised characters are 15-16 px tall'
+    uncertainty: +-10 %
+  text_relief:
+    value: 0.5
+    unit: mm
+    source: 'est.: raised lettering printed with the part (its height is not visible in a top view)'
+    uncertainty: +-0.3 mm
+  line1_x:
+    value: 138.6
+    unit: mm
+    source: 'S1: ''19207  12505999-004-AM'' runs from x = 452 to 756 px'
+    uncertainty: +-6 %
+    note: center of the line along the rod
+  line2_x:
+    value: 138.1
+    unit: mm
+    source: 'S1: ''MFR-19204  BDRF'' runs from x = 512 to 692 px'
+    uncertainty: +-6 %
+  line_gap:
+    value: 5.0
+    unit: mm
+    source: 'S1: the two lines'' centers are 19.5 px apart'
+    uncertainty: +-15 %
+  stroke:
+    value: 0.7
+    unit: mm
+    source: 'S1: the characters'' strokes are about 3 px wide'
+    uncertainty: +-0.2 mm
+    note: the finest feature on the part
+plausible_features:
+- 'the bar''s thickness (10 mm) and the dog-leg''s out-of-plane step (8 mm): a top view shows neither directly'
+- sharp bends at both ends of the dog-leg (S1 shows them rounded)
+- the thread drawn as its major-diameter cylinder
+- the lettering's font, weight and 0.5 mm relief
+pins_down:
+- 'a flat link: a round eye with a 14.5 mm hole tapering into a 14 mm wide bar, a dog-leg, a straight shank with
+  two lines of raised lettering, a pointed end, a plain neck and a threaded stud, 249 mm long overall (S1, scaled
+  from the thread)'
+- 'the markings: TACOM drawing 12505999 dash 004 in its ''-AM'' version (CAGE 19207), made by CAGE 19204 for BDR&F
+  (S1)'
+- printed with the lettering in place; the stud's thread looks machined (S1)
+still_guessed:
+- the thread (1/4-20 UNC fits best; 5/16-18 would scale everything up 11 %)
+- the bar's thickness and the dog-leg's step out of the eye's plane
+- the alloy and process
+- the vehicle and linkage it belongs to (the drawing number is not matched in public sources)
+model:
+  bbox_mm:
+  - 248.4
+  - 33.1
+  - 18.5
+  volume_mm3: 33299.4
+  valid_solid: true
+  mass_g_in_original_material: 259.7
+  mass_g_in_AlSi10Mg: 88.9
+  stl_triangles: 18902
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.4605
+      up_axis: z
+      turn_deg: 18.0
+      footprint_mm:
+      - 234.55
+      - 100.29
+      height_mm: 18.5
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.1439
+      up_axis: z
+      footprint_dia_mm: 248.77
+      height_mm: 18.5
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.0836
+      up_axis: z
+      footprint_dia_mm: 248.77
+      height_mm: 18.5
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: T3 (112 x 51 mm, 11 mm tall)
+  best_scale: 0.4605
+  fine_features:
+  - 'smallest wall 0.322 mm at 0.461 scale: near FT-1''s resolution (< 0.4 mm, est.)'
+  verdict: does not fit full size; best is 0.461x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section)
+files:
+  step: ria-jmtc-bdrf-tacom-12505999-004-am-eye-link-rod.step
+  stl: ria-jmtc-bdrf-tacom-12505999-004-am-eye-link-rod.stl
+  render: render.png
+section_suggestion: the flat shank with its raised lettering, the pointed end and the start of the neck, 108 x 14
+  x 10.5 mm (x 86 to 194 mm), full size, flat on T3

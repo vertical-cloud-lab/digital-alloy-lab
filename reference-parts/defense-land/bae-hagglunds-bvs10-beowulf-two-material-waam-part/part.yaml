@@ -1,0 +1,148 @@
+slug: bae-hagglunds-bvs10-beowulf-two-material-waam-part
+part: BvS10 / Beowulf two-material component, printed by BAE Systems Hagglunds
+catalog_id: bae-hagglunds-bvs10-beowulf-two-material-waam-part
+generated_utc: '2026-12-18T15:45:11Z'
+fidelity:
+  grade: D
+  reason: 'shape read from EDR Magazine''s uncaptioned photo placed beside the BvS10/Beowulf paragraph (S1; the
+    attribution is ours); the photo has no scale object, so the size rests on reading the small tapped hole as M8
+    (+-35 %). Both materials are unpublished: a steel bar with layers of a second alloy on the beveled ends is assumed,
+    and the mass is computed for steel.'
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: Two-material AM (wire arc DED, est.), machined
+material: Carbon steel
+sources:
+  S1:
+    title: 'BAE Systems Hagglunds Microfactory: a new way to fully support customers on the battlefield'
+    org: EDR Magazine
+    date: '2026-05-04'
+    url: https://www.edrmagazine.eu/bae-systems-hagglunds-microfactory-a-new-way-to-fully-support-customers-on-the-battlefield
+    license: copyrighted, cited only (photos kept out of the repo)
+    used_for: '''A smaller component for the BvS10 and the Beowulf was also showcased; its peculiarity was that
+      it was made of two different materials, which allows to optimise mechanical performances and surface coating'';
+      uncaptioned photo BSH_AM_06 beside that paragraph (our attribution): a curved bar, machined all over, with
+      a counterbored stepped hole near one end, a small tapped hole near the other, a shallow relief on the underside
+      and beveled end faces of a lighter, matte material'
+  S2:
+    title: 'BAE Systems Hagglunds and Saab: Additive Manufacturing, the future of spare parts'
+    org: EDR Magazine
+    date: '2024-11-07'
+    url: https://www.edrmagazine.eu/bae-systems-hagglunds-and-saab-additive-manufacturing-the-future-of-spare-parts
+    license: copyrighted, cited only
+    used_for: program context only
+  S3:
+    title: '3D printing: Sweden wants to produce spare parts close to the front line'
+    org: Militaer Aktuell
+    date: '2026-02-21'
+    url: https://militaeraktuell.at/en/3d-printing-sweden-wants-to-produce-spare-parts-close-to-the-front-line/
+    license: copyrighted, cited only
+    used_for: 'program context: the FMV microfactory (four joined containers, a six-axis metal printer for objects
+      up to 1 m and 300 kg), an FMV test and trial project handed to the Swedish Armed Forces in 2026; no photo
+      of this part'
+dimensions:
+  arc_len:
+    value: 170.0
+    unit: mm
+    source: 'est.: S1''s photo has no scale object; if the small tapped hole is M8 (about 40 px against a part about
+      870 px long), the bar is about 170 mm long'
+    uncertainty: +-35 %
+    note: sets the scale; other lengths are ratios read from S1 photo BSH_AM_06
+  radius:
+    value: 300.0
+    unit: mm
+    source: S1, the bar's centerline bends through about 30 degrees over its length
+    uncertainty: +-40 %
+  width:
+    value: 40.0
+    unit: mm
+    source: S1, the bar is about 0.24 of its length wide
+    uncertainty: +-25 %
+  thick:
+    value: 22.0
+    unit: mm
+    source: S1, about 0.13 of its length thick
+    uncertainty: +-30 %
+  bevel:
+    value: 20.0
+    unit: mm
+    source: S1, each end is beveled over about 0.12 of the length; the bevel faces are the second material
+    uncertainty: +-30 %
+  cbore:
+    value: 20.0
+    unit: mm
+    source: S1, the counterbore is about half the bar's width
+    uncertainty: +-25 %
+  hole:
+    value: 11.0
+    unit: mm
+    source: S1, the through hole inside the counterbore (stepped), est.
+    uncertainty: +-25 %
+  tap:
+    value: 6.8
+    unit: mm
+    source: S1, a small tapped hole (M8 tap drill, assumed)
+    uncertainty: +-2 mm
+  relief:
+    value: 2.5
+    unit: mm
+    source: S1, a shallow relief along part of the underside
+    uncertainty: +-1.5 mm
+plausible_features:
+- the curvature radius and the bevel angle
+- the second material as a 3 mm layer on the bevels
+- hole sizes and depths
+- the underside relief
+pins_down:
+- a smaller BvS10/Beowulf component made of two different materials (S1)
+- 'in S1''s photo: a curved, machined bar with a counterbored hole, a tapped hole and beveled ends of a different-looking
+  material'
+still_guessed:
+- absolute size
+- what the part does and where it fits
+- both alloys
+model:
+  bbox_mm:
+  - 178.917
+  - 51.005
+  - 22.0
+  volume_mm3: 131680.9
+  valid_solid: true
+  mass_g_in_original_material: 1033.7
+  mass_g_in_AlSi10Mg: 351.6
+  stl_triangles: 860
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.5
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 178.92
+      - 51.01
+      height_mm: 22.0
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.2001
+      up_axis: z
+      footprint_dia_mm: 178.92
+      height_mm: 22.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.1163
+      up_axis: z
+      footprint_dia_mm: 178.92
+      height_mm: 22.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: T3 (112 x 51 mm, 11 mm tall)
+  best_scale: 0.5
+  fine_features:
+  - none flagged
+  verdict: does not fit full size; best is 0.5x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section)
+files:
+  step: bae-hagglunds-bvs10-beowulf-two-material-waam-part.step
+  stl: bae-hagglunds-bvs10-beowulf-two-material-waam-part.stl
+  render: render.png
+section_suggestion: 'one beveled end with its two-material layer: an 11 mm slice about 45 x 40 mm, on T3'

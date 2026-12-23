@@ -1,0 +1,235 @@
+slug: np-aerospace-mastiff-suspension-differential-carrier-waam-tampa
+part: Mastiff suspension and differential carrier, wire-arc DED (WAAM) in ER100 steel for NP Aerospace (UK MoD Project
+  TAMPA Spiral 2)
+catalog_id: np-aerospace-mastiff-suspension-differential-carrier-waam-tampa
+generated_utc: '2026-12-18T03:03:51Z'
+fidelity:
+  grade: C
+  reason: the envelope (540 x 500 x 500 mm) and mass (90 kg delivered, 110 kg in the printer maker's account) are
+    stated (S1, S4); the layout is read from DMC's photo of the bare machined carrier (S4) and Caracol's photo of
+    it with the suspension brackets on (S1), and every feature is a proportion of the envelope. The webs' thickness
+    is not visible and was set so the model weighs about what the sources say. The organic WAAM surfaces are drawn
+    as flat webs and round bends.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: Wire-arc DED (WAAM, ER100 wire, Caracol Vipra XP), heat treated and machined
+material: HSLA steel
+sources:
+  S1:
+    title: NP Aerospace produces Mastiff suspension carrier via WAAM, cutting lead times by 50%
+    org: 3D Printing Industry
+    date: '2026-05-24'
+    url: https://3dprintingindustry.com/news/np-aerospace-produces-mastiff-suspension-carrier-via-waam-cutting-lead-times-by-50-251756/
+    license: copyrighted, cited only (photos kept out of the repo)
+    used_for: '''a 540 x 500 x 500 mm structure weighing 110 kg'', ER100 wire on a Caracol VIPRA XP, 60 h, heat
+      treated and machined, ''extreme overhangs and highly complex organic surfaces''; featured photo (via Caracol,
+      1200 x 900 px) of the machined carrier with black suspension brackets, a floor plate and a front bar bolted
+      on: two arms with long machined top pads, an open bay between them, a six-bolt front rail'
+  S2:
+    title: 'The additive differential: learnings from the additive manufacture of a safety-critical part via Project
+      TAMPA'
+    org: TCT Magazine
+    date: '2026-04-03'
+    url: https://www.tctmagazine.com/the-additive-differential-learnings-from-the-additive-manufacture-of-a-safety-critical-part-via-project-tampa/
+    license: copyrighted, cited only
+    used_for: '''a 90kg suspension & differential carrier'', DMC''s largest metal AM part; the rest is for subscribers,
+      and its header photo shows Mastiff vehicles, not the part'
+  S3:
+    title: Digital Manufacturing Centre delivers 90kg 3D printed military vehicle component
+    org: 3DPrinting.com
+    date: '2025-09-09'
+    url: https://3dprinting.com/news/digital-manufacturing-centre-delivers-90kg-3d-printed-military-vehicle-component/
+    license: copyrighted, cited only
+    used_for: second account of the 90 kg and about 500 mm figures (page refused the runner, 403; same text as S4's
+      release)
+  S4:
+    title: Digital Manufacturing Centre (DMC) announces successful delivery of UK's Project TAMPA Spiral 2 component
+      to NP Aerospace (photo captioned 'DMC manufactured Mastiff Suspension & Differential Carrier for NP Aerospace')
+    org: Joint Forces News (DMC release and photo)
+    date: 2025-09
+    url: https://www.joint-forces.com/?p=84987
+    license: copyrighted (photo (c) DMC), cited only
+    used_for: '''a 3D printed 90kg Mastiff suspension and differential carrier'', ''each side is approximately 500mm
+      in cube dimensions'', wire arc DED, existing performance to be replicated (no redesign); photo (900 x 600
+      px) of the bare machined carrier from the front right: shape and proportions are read from it'
+dimensions:
+  width_x:
+    value: 540.0
+    unit: mm
+    source: 'S1 ''a 540 x 500 x 500 mm structure'' (stated); the 540 is taken across the two arms (est.: the widest
+      direction in the S1 and S4 photos)'
+    uncertainty: '+-2 % (which axis: est.)'
+  depth_y:
+    value: 500.0
+    unit: mm
+    source: S1 (stated); along the arms' top pads (est.)
+    uncertainty: +-2 %
+  height_z:
+    value: 500.0
+    unit: mm
+    source: S1 (stated); S4 'each side is approximately 500mm'
+    uncertainty: +-2 %
+  mass_delivered:
+    value: 90.0
+    unit: kg
+    source: S4 (DMC's release), S2 'a 90kg ... carrier' (stated)
+    uncertainty: +-10 %
+    note: S1 says 110 kg; read here as the as-printed mass before machining (est.), so the machined model aims at
+      about 90-100 kg
+  pad_w:
+    value: 80.0
+    unit: mm
+    source: 'S4 photo: each arm''s machined top pad is about 0.15 of the width across the arms'
+    uncertainty: +-20 %
+  pad_h:
+    value: 50.0
+    unit: mm
+    source: 'S4 photo: pad depth about 0.1 of the height'
+    uncertainty: +-25 %
+  pad_notch:
+    value: 70.0
+    unit: mm
+    source: 'S4 photo: a rectangular notch at the back of each pad''s inner edge, about 0.14 of the pad length long
+      and half the pad wide'
+    uncertainty: +-30 %
+  web_t:
+    value: 16.0
+    unit: mm
+    source: 'est.: the arm and cradle webs (S4''s dark as-deposited faces) are not measurable in the photos; 16
+      mm, a few WAAM beads, brings the model to about the stated mass'
+    uncertainty: +-40 %
+  web_inset:
+    value: 15.0
+    unit: mm
+    source: 'S4 photo: the arm web sits a little inside the pad''s outer face'
+    uncertainty: +-10 mm
+  cradle_r:
+    value: 150.0
+    unit: mm
+    source: 'S4 photo: the arms'' inner faces turn into the floor of the bay through a bend of about 0.3 of the
+      height'
+    uncertainty: +-30 %
+  back_top:
+    value: 110.0
+    unit: mm
+    source: 'S4 photo: under the pad the arm web reaches about 0.72 of the pad length from the front; the pad overhangs
+      the rest (the ''extreme overhangs'' of S1)'
+    uncertainty: +-30 %
+    note: y of the web's back edge just under the pads (front edge at y = -250)
+  back_waist:
+    value: -60.0
+    unit: mm
+    source: 'S4 photo: at mid-height the arm narrows to about 0.38 of the pad length (the concave, hourglass back
+      edge)'
+    uncertainty: +-40 mm
+  back_bottom:
+    value: -20.0
+    unit: mm
+    source: 'S4 photo: the bay floor stops a short way behind the front rail; the concrete floor shows through the
+      bay behind it'
+    uncertainty: +-40 mm
+  front_col_w:
+    value: 55.0
+    unit: mm
+    source: 'S4 photo: machined column down each arm''s front edge, with holes in its front face, about 0.1 of the
+      width'
+    uncertainty: +-25 %
+  front_col_d:
+    value: 50.0
+    unit: mm
+    source: 'S4 photo: column depth about 0.1 of the depth'
+    uncertainty: +-25 %
+  rail_d:
+    value: 65.0
+    unit: mm
+    source: 'S1/S4 photos: the front rail joining the arms'' feet, about 0.13 of the depth'
+    uncertainty: +-25 %
+  rail_h:
+    value: 72.0
+    unit: mm
+    source: 'S1/S4 photos: rail height about 0.15 of the height'
+    uncertainty: +-25 %
+  rail_holes:
+    value: 6
+    unit: holes
+    source: S1 (six bolts hold a black bar to it) and S4 (six holes in its front face)
+    uncertainty: exact
+  bolt_d:
+    value: 17.0
+    unit: mm
+    source: 'est.: M16 clearance (or tapped M16); the holes read about 0.03 of the rail length'
+    uncertainty: +-4 mm
+  lug_d:
+    value: 56.0
+    unit: mm
+    source: 'S4 photo: lobed bolting flange along the lower back edge of each arm, lobes about 0.1 of the height
+      across'
+    uncertainty: +-25 %
+  lug_n:
+    value: 3
+    unit: lobes
+    source: 'S4 photo: three lobes with a hole each on the left arm (four holes on the right arm''s outer face);
+      drawn on the straight part of each arm, at z = 175, 255 and 335 mm (est.)'
+    uncertainty: +-1
+plausible_features:
+- flat webs of one thickness for the as-deposited arm and floor surfaces (the real ones are organic and vary)
+- hole sizes and positions, and the pad notch
+- which axis carries the 540 mm
+- the lobed flanges as three plain lugs per arm
+pins_down:
+- two arms with long machined top pads, joined at the bottom by a floor that bends up into them and by a front rail
+  with six bolt holes; the bay between the arms is open at the top and behind the floor (S4 photo)
+- the arms' back edges are concave, so the pads overhang them (S4 photo; S1 'extreme overhangs')
+- envelope 540 x 500 x 500 mm (S1) and mass 90-110 kg (S1, S4)
+- ER100 wire, WAAM on a Caracol Vipra XP, 60 h, heat treated and machined (S1)
+still_guessed:
+- the web thickness and every bolt size
+- the pads' exact length and the bay's depth
+- the hidden faces (the outer faces of the far arm, the underside)
+- whether the 90 kg and 110 kg figures are the same part before and after machining
+model:
+  bbox_mm:
+  - 540.0
+  - 500.0
+  - 500.0
+  volume_mm3: 12119169.4
+  valid_solid: true
+  mass_g_in_original_material: 95135.5
+  mass_g_in_AlSi10Mg: 32358.2
+  stl_triangles: 7090
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.022
+      up_axis: y
+      turn_deg: 0.0
+      footprint_mm:
+      - 540.0
+      - 500.0
+      height_mm: 500.0
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.03
+      up_axis: y
+      footprint_dia_mm: 735.93
+      height_mm: 500.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.0283
+      up_axis: y
+      footprint_dia_mm: 735.93
+      height_mm: 500.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.03
+  fine_features:
+  - 'smallest channel/hole 0.42 mm at 0.03 scale: near FT-1''s resolution (< 0.8 mm, est.)'
+  verdict: does not fit full size; best is 0.03x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: np-aerospace-mastiff-suspension-differential-carrier-waam-tampa.step
+  stl: np-aerospace-mastiff-suspension-differential-carrier-waam-tampa.stl
+  render: render.png
+section_suggestion: a full-size 46 x 106 x 11 mm slice off the top of one pad with two of its 14 mm holes, on the
+  T3 plate; the whole carrier fits only at about 0.03x

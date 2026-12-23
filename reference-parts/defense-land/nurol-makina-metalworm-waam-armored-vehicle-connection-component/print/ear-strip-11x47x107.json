@@ -1,0 +1,30 @@
+{
+ "slug": "nurol-makina-metalworm-waam-armored-vehicle-connection-component",
+ "piece": "ear-strip-11x47x107",
+ "scale": 1.0,
+ "tests": "a full-size 47 mm strip of the ear, 11 mm thick from its outer face: the rounded top, the stepped hole (spot face, bushing counterbore and bore) and the ear's root on the base, laid flat on T3 (the real part is WAAM steel; FT-1 prints a 316L or 17-4PH stand-in)",
+ "extent_mm": [
+  11.0,
+  47.0,
+  106.8
+ ],
+ "volume_mm3": 35055.7,
+ "watertight": true,
+ "ft1_verdict": "fits full size on T3 (112 x 51 mm, 11 mm tall)",
+ "ft1_best_bed": "T3 (112 x 51 mm, 11 mm tall)",
+ "fits_full_size_on": [
+  "T3 (112 x 51 mm, 11 mm tall)"
+ ],
+ "fine_features": [
+  "none flagged"
+ ],
+ "cut": {
+  "kind": "box",
+  "x0": -1,
+  "x1": 11,
+  "y0": -23.5,
+  "y1": 23.5,
+  "z0": 34,
+  "z1": 142
+ }
+}

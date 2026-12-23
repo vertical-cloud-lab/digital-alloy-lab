@@ -1,0 +1,180 @@
+slug: au-army-bulk-fuel-module-hinge-spee3d-mount-bundey-2020
+part: Bulk fuel support module hinge (manual fuel pump mounting bracket), cold-spray printed in aluminum bronze
+  by the Australian Army's 1CSSB, Mount Bundey 2020
+catalog_id: au-army-bulk-fuel-module-hinge-spee3d-mount-bundey-2020
+generated_utc: '2026-12-18T06:55:42Z'
+fidelity:
+  grade: C
+  reason: shape read from SPEE3D's case-study photo of the finished two-piece hinge (S2) and its field photo of
+    the lower clevis being installed (S1); size set so the model weighs the stated 700 g in aluminum bronze (S2),
+    as the Finnish MT-LB fastener was sized to its stated volume. Nothing is dimensioned, so every length carries
+    the mass's uncertainty (+-12 % in length for about +-30 % in volume) on top of its own ratio error.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: Cold spray AM (SPEE3D WarpSPEE3D), faces and bores machined
+material: Aluminum bronze
+sources:
+  S1:
+    title: Australian Army proves metal 3D printing can strengthen sovereign capability
+    org: SPEE3D
+    date: '2020-09-04'
+    url: https://www.spee3d.com/australian-army-proves-metal-3d-printing-can-strengthen-sovereign-capability/
+    license: copyrighted, cited only (photos kept out of the repo)
+    used_for: '''an essential metal mounting bracket on the bulk fuel support module which was not in the field
+      supply inventory'', printed in thirty minutes; field photo IMG_1559 (''A 3D printed bracket being installed
+      on the Bulk Fuel Module'', 800 x 600 px): the lower clevis on the module''s round top beside a brass fitting,
+      read for the base plate, the lugs and the web between them'
+  S2:
+    title: 'Case study: Bulk Fuel Module Hinge'
+    org: SPEE3D
+    date: 2021-05
+    url: https://www.spee3d.com/wp-content/uploads/2021/05/SPEE3D_Bulk-Fuel-Module-Hinge-A4-2.pdf
+    license: copyrighted, cited only (photo kept out of the repo)
+    used_for: '''PRINT TIME 10 MINUTES'', ''MATERIAL ALUMINIUM BRONZE'', ''WEIGHT 700 G'', ''PRINT COST $35 (USD)'';
+      studio photo of the assembled hinge in three-quarter view: base plate with four corner holes, two upright
+      lugs, cross pin with a gray end cap, a tongue pivoting between the lugs and a square top flange with four
+      corner holes and a central bore holding a seal; every proportion is read from it'
+dimensions:
+  base_l:
+    value: 69.5
+    unit: mm
+    source: set so the model weighs the stated 700 g in aluminum bronze (S2; 7.64 g/cm3, handbook); S1's field photo
+      agrees within its scale (a brass fitting and fingers)
+    uncertainty: +-12 %
+    note: sets the scale of the rest; the 700 g may include machining allowance or not
+  base_w:
+    value: 54.2
+    unit: mm
+    source: S2, 0.78 of the base length
+    uncertainty: +-15 %
+  base_t:
+    value: 7.0
+    unit: mm
+    source: S2 and S1, plate edge about 0.10 of the base length
+    uncertainty: +-30 %
+  base_hole:
+    value: 7.0
+    unit: mm
+    source: S2 and S1, four corner holes about 0.10 of the base length
+    uncertainty: +-25 %
+  lug_t:
+    value: 10.4
+    unit: mm
+    source: S1, each lug about 0.15 of the base length thick
+    uncertainty: +-25 %
+  lug_gap:
+    value: 22.2
+    unit: mm
+    source: S2, the tongue fills a gap about 0.32 of the base length
+    uncertainty: +-20 %
+  lug_depth:
+    value: 29.2
+    unit: mm
+    source: S2 and S1, lug depth about 0.42 of the base length, tops rounded about the pin
+    uncertainty: +-20 %
+  pin_axis_z:
+    value: 36.1
+    unit: mm
+    source: S2, pin axis about 150 px above the plate's lower edge over a 370 px plate
+    uncertainty: +-15 %
+  pin_d:
+    value: 10.4
+    unit: mm
+    source: 'est.: a pin about 0.6 of the cap (the pin itself is hidden)'
+    uncertainty: +-30 %
+  pin_cap_d:
+    value: 16.7
+    unit: mm
+    source: S2, gray end cap about 90 px over a 370 px plate
+    uncertainty: +-20 %
+  web_height:
+    value: 13.9
+    unit: mm
+    source: S1, a ramped web between the lugs, higher at the back (dark machined face)
+    uncertainty: +-40 %
+  tongue_top_z:
+    value: 62.6
+    unit: mm
+    source: S2, the flange sits about 0.9 of the base length above the plate's underside when upright
+    uncertainty: +-20 %
+  flange:
+    value: 45.2
+    unit: mm
+    source: S2, square top flange about 0.65 of the base length
+    uncertainty: +-20 %
+  flange_t:
+    value: 7.6
+    unit: mm
+    source: S2, flange edge thickness
+    uncertainty: +-30 %
+  flange_hole:
+    value: 5.9
+    unit: mm
+    source: S2, four corner holes
+    uncertainty: +-25 %
+  seal_bore_d:
+    value: 20.8
+    unit: mm
+    source: S2, central bore with a seal or bushing, about 0.30 of the base length
+    uncertainty: +-25 %
+plausible_features:
+- the ramp of the web between the lugs
+- the seal recess and blind bore under the top flange (the flange's far side is not shown)
+- a plain pin with one end cap (the other end is hidden)
+- solid lugs and tongue (no pockets)
+pins_down:
+- 'a two-piece clevis hinge: a base plate with four corner holes and two upright lugs, and a tongue that pivots
+  between them on a cross pin, carrying a square flange with four corner holes and a central seal bore (S2)'
+- the lower clevis bolts to the round top of the module's pump or filter housing (S1)
+- aluminum bronze, 700 g, printed in 10 minutes for $35 (S2)
+still_guessed:
+- every absolute size (scaled from the mass)
+- the pin and hole diameters
+- the tongue's travel and stops
+- whether the 700 g is as printed or finished
+model:
+  bbox_mm:
+  - 69.5
+  - 54.21
+  - 70.195
+  volume_mm3: 91578.9
+  valid_solid: true
+  mass_g_in_original_material: 699.7
+  mass_g_in_AlSi10Mg: 244.5
+  stl_triangles: 4776
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.2029
+      up_axis: y
+      turn_deg: 0.0
+      footprint_mm:
+      - 69.5
+      - 70.19
+      height_mm: 54.21
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.2767
+      up_axis: y
+      footprint_dia_mm: 91.99
+      height_mm: 54.21
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.2261
+      up_axis: y
+      footprint_dia_mm: 91.99
+      height_mm: 54.21
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.2767
+  fine_features:
+  - none flagged
+  verdict: does not fit full size; best is 0.277x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: au-army-bulk-fuel-module-hinge-spee3d-mount-bundey-2020.step
+  stl: au-army-bulk-fuel-module-hinge-spee3d-mount-bundey-2020.stl
+  render: render.png
+section_suggestion: the top flange with its four corner holes and seal bore, about 45.2 mm square and 11 mm tall,
+  on the T3 plate

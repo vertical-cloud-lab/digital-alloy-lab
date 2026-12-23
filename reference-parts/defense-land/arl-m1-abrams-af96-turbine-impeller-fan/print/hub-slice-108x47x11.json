@@ -1,0 +1,30 @@
+{
+ "slug": "arl-m1-abrams-af96-turbine-impeller-fan",
+ "piece": "hub-slice-108x47x11",
+ "scale": 1.0,
+ "tests": "an 11 mm slice across the middle of the hub at full size: the keyed 25 mm bore, the hub wall and the roots of the blades that cross the strip, cut where they lean at 50 degrees (a generic fan, grade D; the real one was a 2019 LPBF proof of concept in AF96 steel, the alloy family anchor 2's campaign screens)",
+ "extent_mm": [
+  108.0,
+  47.0,
+  11.0
+ ],
+ "volume_mm3": 32195.3,
+ "watertight": true,
+ "ft1_verdict": "fits full size on T3 (112 x 51 mm, 11 mm tall)",
+ "ft1_best_bed": "T3 (112 x 51 mm, 11 mm tall)",
+ "fits_full_size_on": [
+  "T3 (112 x 51 mm, 11 mm tall)"
+ ],
+ "fine_features": [
+  "none flagged"
+ ],
+ "cut": {
+  "kind": "box",
+  "x0": -54,
+  "x1": 54,
+  "y0": -23.5,
+  "y1": 23.5,
+  "z0": -5.5,
+  "z1": 5.5
+ }
+}

@@ -1,0 +1,145 @@
+slug: rbsl-challenger-3-counterbored-block-metal-paste-17-4ph
+part: Challenger 3 prototype production part (block with a counterbored hole between two side bars), printed by
+  RBSL by Metal Paste Deposition in 17-4PH (2026)
+catalog_id: rbsl-challenger-3-counterbored-block-metal-paste-17-4ph
+generated_utc: '2026-12-18T07:15:56Z'
+fidelity:
+  grade: D
+  reason: the layout is read from one oblique photo of the part mid print (S1), with no dimension, drawing or scale
+    object; the 50 mm block width comes from an assumed layer height (+-40 %) and every other length is a ratio
+    of it.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: Metal Paste Deposition (paste extrusion on a ceramic-paste raft, then sintering)
+material: 17-4PH
+sources:
+  S1:
+    title: Huge opportunities but no hype (fonmag, Formnext magazine)
+    org: Mesago Messe Frankfurt (Formnext); images from Rheinmetall BAE Systems Land
+    date: '2026-09-09'
+    url: https://formnext.mesago.com/frankfurt/en/industry-insights/fonmag/fonmag_articles_new/huge-opportunities-but-no-hype.html
+    license: copyrighted, cited only (photos kept out of the repo)
+    used_for: 'photo Media-04, captioned ''Challenger 3 prototype production part mid print - manufactured by Metal
+      Paste Deposition using 17-4PH Stainless Steel and Ceramic Paste. Lightweighted on left and full infill on
+      right.'': two copies side by side on white ceramic-paste rafts under the nozzle, each a center block with
+      a counterbored hole between two side bars; the material and the process'
+  S2:
+    title: 3D printing bolsters tank production amid new UK investments
+    org: 3D Printing Industry
+    date: '2025-01-15'
+    url: https://3dprintingindustry.com/news/3d-printing-bolsters-tank-production-amid-new-uk-investments-235670/
+    license: copyrighted, cited only
+    used_for: RBSL uses design for AM to print several production parts on Challenger 3, and as design authority
+      leads the qualification of its printed parts
+dimensions:
+  center_w:
+    value: 50.0
+    unit: mm
+    source: 'est.: no dimension or scale object is published. Paste layers on the photographed faces, at an assumed
+      0.3 mm each, put the height printed so far near 10 mm, and the center block''s front face is about 4.8 times
+      as wide as that'
+    uncertainty: +-40 %
+    note: sets the scale of the rest
+  length:
+    value: 56.0
+    unit: mm
+    source: 'S1, the counterbore''s ellipse gives the view''s foreshortening: the block is about 1.1 times as long
+      as it is wide'
+    uncertainty: +-30 %
+  height:
+    value: 14.0
+    unit: mm
+    source: 'est.: the photo is mid print, so the finished part is taller than the ~10 mm shown'
+    uncertainty: +-40 %
+  bar_w:
+    value: 21.0
+    unit: mm
+    source: S1, each side bar about 0.42 of the center block's width
+    uncertainty: +-25 %
+  gap:
+    value: 2.5
+    unit: mm
+    source: S1, a narrow gap between each bar and the block, running down to the raft
+    uncertainty: +-50 %
+  hole:
+    value: 15.5
+    unit: mm
+    source: S1, the through hole about 0.31 of the block's width (an M14 clearance hole, est.)
+    uncertainty: +-25 %
+  cbore_d:
+    value: 27.5
+    unit: mm
+    source: S1, the counterbore about 0.55 of the block's width
+    uncertainty: +-20 %
+  cbore_depth:
+    value: 3.0
+    unit: mm
+    source: S1, a shallow step at the top of the hole
+    uncertainty: +-50 %
+  edge_r:
+    value: 1.0
+    unit: mm
+    source: 'est.: small vertical edge radius of a paste-extruded outline'
+    uncertainty: +-1 mm
+plausible_features:
+- the overall size
+- the finished height (the photo is mid print)
+- a plain through hole under the counterbore
+- solid infill throughout (the full-infill version; the lightweighted one has a diamond lattice inside)
+- 'three separate bodies, as photographed: whether the bars join the block above the layers shown is not known'
+pins_down:
+- a rectangular center block with a central through hole and a wider, shallow counterbore on top (S1)
+- a full-length bar on each side, separated from the block by a narrow gap that runs down to the raft (S1)
+- printed flat by Metal Paste Deposition in 17-4PH on a ceramic-paste raft, in a lightweighted (lattice) and a full-infill
+  version (S1)
+still_guessed:
+- every absolute size
+- what the part does and where it fits on Challenger 3
+- the fastener
+- the finished height and top surface
+model:
+  bbox_mm:
+  - 97.0
+  - 56.0
+  - 14.0
+  volume_mm3: 68234.5
+  valid_solid: true
+  mass_g_in_original_material: 532.2
+  mass_g_in_AlSi10Mg: 182.2
+  stl_triangles: 1312
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.7857
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 97.0
+      - 56.0
+      height_mm: 14.0
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.3217
+      up_axis: z
+      footprint_dia_mm: 111.27
+      height_mm: 14.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.2122
+      up_axis: y
+      footprint_dia_mm: 98.01
+      height_mm: 56.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: T3 (112 x 51 mm, 11 mm tall)
+  best_scale: 0.7857
+  fine_features:
+  - none flagged
+  verdict: does not fit full size; best is 0.786x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section)
+files:
+  step: rbsl-challenger-3-counterbored-block-metal-paste-17-4ph.step
+  stl: rbsl-challenger-3-counterbored-block-metal-paste-17-4ph.stl
+  render: render.png
+section_suggestion: 'the center block''s middle at full size, 47 x 47 x 11 mm from the top: the counterbore and
+  the through hole, on the T3 plate'

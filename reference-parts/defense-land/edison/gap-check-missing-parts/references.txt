@@ -1,0 +1,23 @@
+1. (champagne2024structuralrepairfor pages 3-4): Victor K. Champagne, Christian A. Widener, Aaron T. Nardi, and Gehn D. Ferguson. Structural repair for stryker hh steel body panels using cold spray. SAE Technical Paper Series, Nov 2024. URL: https://doi.org/10.4271/2024-01-3814, doi:10.4271/2024-01-3814. This article has 6 citations.
+
+2. (champagne2024structuralrepairfor pages 4-6): Victor K. Champagne, Christian A. Widener, Aaron T. Nardi, and Gehn D. Ferguson. Structural repair for stryker hh steel body panels using cold spray. SAE Technical Paper Series, Nov 2024. URL: https://doi.org/10.4271/2024-01-3814, doi:10.4271/2024-01-3814. This article has 6 citations.
+
+3. (champagne2024structuralrepairfor pages 6-7): Victor K. Champagne, Christian A. Widener, Aaron T. Nardi, and Gehn D. Ferguson. Structural repair for stryker hh steel body panels using cold spray. SAE Technical Paper Series, Nov 2024. URL: https://doi.org/10.4271/2024-01-3814, doi:10.4271/2024-01-3814. This article has 6 citations.
+
+4. (rautio2022supportingmilitarymaintenance pages 9-12): Samu Rautio and Ilari Valtonen. Supporting military maintenance and repair with additive manufacturing. Journal of Military Studies, 11:23-36, Jul 2022. URL: https://doi.org/10.2478/jms-2022-0003, doi:10.2478/jms-2022-0003. This article has 21 citations and is from a peer-reviewed journal.
+
+5. (rautio2026simulationanalysisof pages 6-7): Samu Rautio, Joona Vehviläinen, and Juha-Matti Lehtonen. Simulation analysis of additive manufacturing support for military maintenance during operations. The Journal of Defense Modeling and Simulation: Applications, Methodology, Technology, Aug 2026. URL: https://doi.org/10.1177/15485129261473305, doi:10.1177/15485129261473305. This article has 1 citations.
+
+6. (rautio2026simulationanalysisof pages 7-8): Samu Rautio, Joona Vehviläinen, and Juha-Matti Lehtonen. Simulation analysis of additive manufacturing support for military maintenance during operations. The Journal of Defense Modeling and Simulation: Applications, Methodology, Technology, Aug 2026. URL: https://doi.org/10.1177/15485129261473305, doi:10.1177/15485129261473305. This article has 1 citations.
+
+7. (champagne2024structuralrepairfor pages 1-3): Victor K. Champagne, Christian A. Widener, Aaron T. Nardi, and Gehn D. Ferguson. Structural repair for stryker hh steel body panels using cold spray. SAE Technical Paper Series, Nov 2024. URL: https://doi.org/10.4271/2024-01-3814, doi:10.4271/2024-01-3814. This article has 6 citations.
+
+8. (stankiewicz2023additivemanufacturingin pages 10-13): Grzegorz Stankiewicz, Robert Kocur, and Kazimierz Kowalski. Additive manufacturing in military using. Systemy Logistyczne Wojsk, 58:127-146, Sep 2023. URL: https://doi.org/10.37055/slw/175936, doi:10.37055/slw/175936. This article has 8 citations.
+
+9. (stavropoulos2026additivemanufacturingin pages 7-9): Panagiotis G. Stavropoulos, H. Bikas, and Fotis Stamatopoulos. Additive manufacturing in defense: applications and implementation framework for smaller nations. Journal of Manufacturing and Materials Processing, 10:428, Oct 2026. URL: https://doi.org/10.3390/jmmp10100428, doi:10.3390/jmmp10100428. This article has 0 citations.
+
+10. (simic2018additivemanufacturingfor pages 8-12): E Simic. Additive manufacturing for field repair and maintenance of the assault rifle ak5c–a feasibility study. Unknown journal, 2018.
+
+11. (kravcov2026utilizationofadditive pages 9-12): Alexander Ilkstrom-Kravcov, S. Rautio, M. Vlkovský, M. H. Rodriguez, F. Khoshnaw, and T. Slajs. Utilization of additive manufacturing for rapid repair in military applications. Advances in Military Technology, pages 325-344, Jun 2026. URL: https://doi.org/10.3849/aimt.02032, doi:10.3849/aimt.02032. This article has 1 citations.
+
+12. (kravcov2026utilizationofadditive pages 12-15): Alexander Ilkstrom-Kravcov, S. Rautio, M. Vlkovský, M. H. Rodriguez, F. Khoshnaw, and T. Slajs. Utilization of additive manufacturing for rapid repair in military applications. Advances in Military Technology, pages 325-344, Jun 2026. URL: https://doi.org/10.3849/aimt.02032, doi:10.3849/aimt.02032. This article has 1 citations.

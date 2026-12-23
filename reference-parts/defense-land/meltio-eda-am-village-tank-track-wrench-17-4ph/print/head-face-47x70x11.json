@@ -1,0 +1,30 @@
+{
+ "slug": "meltio-eda-am-village-tank-track-wrench-17-4ph",
+ "piece": "head-face-47x70x11",
+ "scale": 1.0,
+ "tests": "the outer 11 mm of the octagonal head at full size, 47 mm wide: the 36 mm cross bore (printed upright, the hole's axis vertical), the side walls left beside it and the chamfered octagon corners (the real tool is wire-laser DED 17-4PH, machined; FT-1 prints the geometry in 316L or 17-4PH)",
+ "extent_mm": [
+  47.0,
+  11.0,
+  70.0
+ ],
+ "volume_mm3": 23231.5,
+ "watertight": true,
+ "ft1_verdict": "fits full size on T3 (112 x 51 mm, 11 mm tall)",
+ "ft1_best_bed": "T3 (112 x 51 mm, 11 mm tall)",
+ "fits_full_size_on": [
+  "T3 (112 x 51 mm, 11 mm tall)"
+ ],
+ "fine_features": [
+  "none flagged"
+ ],
+ "cut": {
+  "kind": "box",
+  "x0": -23.5,
+  "x1": 23.5,
+  "y0": 7,
+  "y1": 18,
+  "z0": -35,
+  "z1": 35
+ }
+}

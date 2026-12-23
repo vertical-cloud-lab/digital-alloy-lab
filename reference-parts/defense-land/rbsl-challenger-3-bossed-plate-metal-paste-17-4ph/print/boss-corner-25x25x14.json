@@ -1,0 +1,30 @@
+{
+ "slug": "rbsl-challenger-3-bossed-plate-metal-paste-17-4ph",
+ "piece": "boss-corner-25x25x14",
+ "scale": 1.0,
+ "tests": "one boss corner at full size: the 6.5 mm boss wall around an 11 mm hole, standing on the 5 mm plate",
+ "extent_mm": [
+  24.5,
+  24.5,
+  14.0
+ ],
+ "volume_mm3": 6538.0,
+ "watertight": true,
+ "ft1_verdict": "fits full size on D40 (39.8 mm, 15 mm tall)",
+ "ft1_best_bed": "D40 (39.8 mm, 15 mm tall)",
+ "fits_full_size_on": [
+  "D40 (39.8 mm, 15 mm tall)"
+ ],
+ "fine_features": [
+  "none flagged"
+ ],
+ "cut": {
+  "kind": "box",
+  "x0": 15.5,
+  "x1": 40.5,
+  "y0": 6.5,
+  "y1": 31.5,
+  "z0": -1,
+  "z1": 15
+ }
+}

@@ -1,0 +1,144 @@
+slug: usmc-aav-steel-yoke-shifter-dmls
+part: AAV hydrostatic steer unit PTO yoke shifter, steel, printed by DMLS (MCSC and JHU APL, 2017)
+catalog_id: usmc-aav-steel-yoke-shifter-dmls
+generated_utc: '2026-12-18T14:46:22Z'
+fidelity:
+  grade: D
+  reason: 'no photo, drawing or dimension of the yoke is public; S1 gives only its job (it engages and disengages
+    the PTO input to the HSU). It is drawn as a generic shift yoke: a fork riding in a clutch-collar groove, on
+    a hub that slides on a shift rail, with a roll-pin hole. The steel grade is not published; 17-4PH, a common
+    DMLS steel for such parts, is assumed for the mass.'
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: LPBF (DMLS), redesigned for AM
+material: 17-4PH
+sources:
+  S1:
+    title: Marine Corps acquisition command ensures 3-D parts are safe, certified
+    org: Marine Corps Systems Command (DVIDS)
+    date: '2017-07-13'
+    url: https://www.dvidshub.net/news/printable/241029
+    license: US-gov public domain
+    used_for: 'the part and its job: ''The yoke shifter is part of an assembly actuated by the driver of the AAV,
+      and engages and disengages the power take-off from providing input to the Hydrostatic Steer Unit'' (disengaged
+      when the AAV is towed); redesigned for AM and made by direct metal laser sintering with JHU APL; installed
+      and driven at the AAV product director''s Engineering Maintenance Test Site in Ladysmith, Virginia; ''an essential
+      part to ensure the vehicle can steer and function properly''; the only photo shows Marines learning 3D printing'
+  S2:
+    title: Marine Corps acquisition command ensures 3-D parts are safe, certified (MCSC news)
+    org: Marine Corps Systems Command
+    date: '2017-07-13'
+    url: https://www.marcorsyscom.marines.mil/News/News-Article-Display/Article/1246732/marine-corps-acquisition-command-ensures-3-d-parts-are-safe-certified/
+    license: US-gov public domain
+    used_for: the same release on MCSC's site, read through a browser on a university network on 2026-12-18 (the
+      site refuses the runner); its two photos show a Marine calibrating a printer at a training course, not the
+      yoke
+dimensions:
+  collar_d:
+    value: 94.0
+    unit: mm
+    source: 'est.: groove diameter of a sliding clutch collar on a PTO input shaft of this class'
+    uncertainty: +-35 %
+  fork_w:
+    value: 14.0
+    unit: mm
+    source: 'est.: radial width of the fork arms'
+    uncertainty: +-30 %
+  fork_t:
+    value: 8.0
+    unit: mm
+    source: 'est.: fork thickness, the width of the collar groove it rides in'
+    uncertainty: +-30 %
+  arc_extra:
+    value: 12.0
+    unit: mm
+    source: 'est.: the arms run about 12 mm past the collar''s center line so the fork cannot jump off'
+    uncertainty: +-50 %
+  rail_offset:
+    value: 76.0
+    unit: mm
+    source: 'est.: shift-rail axis from the shaft axis (rail just outside the collar)'
+    uncertainty: +-30 %
+  hub_od:
+    value: 32.0
+    unit: mm
+    source: 'est.: hub on the shift rail'
+    uncertainty: +-25 %
+  hub_len:
+    value: 40.0
+    unit: mm
+    source: 'est.: hub length along the rail, for a stable sliding fit'
+    uncertainty: +-30 %
+  rail_d:
+    value: 16.0
+    unit: mm
+    source: 'est.: shift-rail bore'
+    uncertainty: +-25 %
+  pin_d:
+    value: 6.0
+    unit: mm
+    source: 'est.: cross hole for a roll pin fixing the yoke to the rail'
+    uncertainty: +-2 mm
+  pad_t:
+    value: 10.0
+    unit: mm
+    source: 'est.: thickened shoes at the fork tips, where the collar loads it'
+    uncertainty: +-30 %
+plausible_features:
+- 'the whole shape: fork, shoes, hub, web and gussets (the AM redesign is not shown)'
+- a rail-mounted yoke (it could instead pivot on a cross shaft, like a clutch release fork)
+- every dimension
+pins_down:
+- 'the part''s job: shifting the PTO that drives the AAV''s hydrostatic steer unit in and out (S1)'
+- steel, redesigned for AM and printed by DMLS with JHU APL; installed and driven on an AAV at the Ladysmith, Va.
+  test site in 2017, the Marine Corps' first printed steel vehicle part (S1)
+still_guessed:
+- the geometry and size
+- the steel grade
+- how the driver's linkage connects
+model:
+  bbox_mm:
+  - 123.967
+  - 104.0
+  - 40.0
+  volume_mm3: 48245.1
+  valid_solid: true
+  mass_g_in_original_material: 376.3
+  mass_g_in_AlSi10Mg: 128.8
+  stl_triangles: 4470
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.275
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 123.97
+      - 104.0
+      height_mm: 40.0
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.257
+      up_axis: z
+      footprint_dia_mm: 139.29
+      height_mm: 40.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.1493
+      up_axis: z
+      footprint_dia_mm: 139.29
+      height_mm: 40.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: T3 (112 x 51 mm, 11 mm tall)
+  best_scale: 0.275
+  fine_features:
+  - none flagged
+  verdict: does not fit full size; best is 0.275x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section)
+files:
+  step: usmc-aav-steel-yoke-shifter-dmls.step
+  stl: usmc-aav-steel-yoke-shifter-dmls.stl
+  render: render.png
+section_suggestion: 'the hub with its rail bore and pin hole and the web: about 40 x 32 x 40 mm, cut to 11 mm slices
+  on T3'

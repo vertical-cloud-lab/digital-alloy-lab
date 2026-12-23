@@ -1,0 +1,30 @@
+{
+ "slug": "aslav-m242-gunners-ratchet-spee3d-1cssb-2020",
+ "piece": "ratchet-head-51x46x10",
+ "scale": 1.0,
+ "tests": "the ratchet head at full size, lying flat: the oval seat for the commercial ratchet insert and the drive bore",
+ "extent_mm": [
+  51.2,
+  46.4,
+  10.0
+ ],
+ "volume_mm3": 15107.9,
+ "watertight": true,
+ "ft1_verdict": "fits full size on T3 (112 x 51 mm, 11 mm tall)",
+ "ft1_best_bed": "T3 (112 x 51 mm, 11 mm tall)",
+ "fits_full_size_on": [
+  "T3 (112 x 51 mm, 11 mm tall)"
+ ],
+ "fine_features": [
+  "none flagged"
+ ],
+ "cut": {
+  "kind": "box",
+  "x0": -27,
+  "x1": 27,
+  "y0": 229.2,
+  "y1": 277,
+  "z0": -1,
+  "z1": 11
+ }
+}

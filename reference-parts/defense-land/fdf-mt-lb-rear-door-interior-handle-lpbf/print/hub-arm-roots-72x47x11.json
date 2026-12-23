@@ -1,0 +1,30 @@
+{
+ "slug": "fdf-mt-lb-rear-door-interior-handle-lpbf",
+ "piece": "hub-arm-roots-72x47x11",
+ "scale": 1.0,
+ "tests": "the hub cut at 11 mm, with its keyed bore, and the roots of both arms, at full size; the hub's cross hole sits above the cut (the real handle was LPBF, in maraging or stainless steel)",
+ "extent_mm": [
+  69.8,
+  46.7,
+  11.0
+ ],
+ "volume_mm3": 16519.6,
+ "watertight": true,
+ "ft1_verdict": "fits full size on T3 (112 x 51 mm, 11 mm tall)",
+ "ft1_best_bed": "T3 (112 x 51 mm, 11 mm tall)",
+ "fits_full_size_on": [
+  "T3 (112 x 51 mm, 11 mm tall)"
+ ],
+ "fine_features": [
+  "none flagged"
+ ],
+ "cut": {
+  "kind": "box",
+  "x0": -17,
+  "x1": 55,
+  "y0": -32,
+  "y1": 15,
+  "z0": -1,
+  "z1": 11
+ }
+}
