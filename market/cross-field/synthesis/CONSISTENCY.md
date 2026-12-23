@@ -24,7 +24,7 @@ to the threads yet. The requests that follow from these checks are in [`REQUESTS
 | [C5](#c5-calendar-time-thread-3s-mid-case-against-the-twins-days) Calendar time | **Both**, for different things: thread 3 counts one pass of qualification at mid durations; the twin counts from funding, with discovery, failures and retries | Pages quote both, labeled. E2 and N1 fall outside five years for different reasons | Thread 3 (a sentence) |
 | [C6](#c6-printability-what-ft-1-can-print-today) Printability | **Threads 3 and 5**: FT-1 prints AlSi10Mg and 316L today, not IN718, Ti-6Al-4V or a superalloy | Thread 1's six "on FT-1" labels and thread 4's letters for five parts (58 of 65 targets) need the alloy caveat | Threads 1, 2, 4 |
 | [C7](#c7-the-twin-ran-on-thread-3-at-2b3bc42-not-its-head) The twin's copy of thread 3 | **Thread 3's head**; the twin read `2b3bc42` | Two rows' costs and one specimen count; no gate day moves; spend moves by at most a few thousand dollars | Thread 5 (with the rerun) |
-| [C8](#c8-small-differences-with-no-downstream-effect) Small differences | Listed one by one | None | Optional |
+| [C8](#c8-small-differences-with-no-downstream-effect) Small differences | The test order and the letters' volumes match; I3's printed plate is Ti-6Al-4V (thread 3), not CP Ti (thread 2) | Thread 2's I3 narration, caption and title card | Thread 2 |
 
 ## In short
 
@@ -37,7 +37,8 @@ to the threads yet. The requests that follow from these checks are in [`REQUESTS
   big for FT-1 even sliced; the first article becomes a trailing-edge coupon (C2).
 - **What each thread reads from another matches.** Values of time agree for all six parts (C4). The animated test
   order matches thread 3's head for all six (C8). All 182 volume figures in the letters match thread 1's head (C8).
-  The twin read thread 3 at `2b3bc42`, and the differences from its head move no gate (C7).
+  The twin read thread 3 at `2b3bc42`, and the differences from its head move no gate (C7). One small mismatch: thread
+  2 narrates I3's printed plate as commercially pure titanium, where K163579's printed plates are Ti-6Al-4V (C8).
 - **Calendar time is two different clocks** (C5). Thread 3's 518 days for N2 is one pass of qualification at mid
   durations, from the day qualification starts. The twin's 749 days (pKGFN, median seed) counts from the day the money
   arrives: about 300 days to find a print window and pass a first article, then about 410 days of qualification. For
@@ -279,7 +280,7 @@ CP titanium or superalloy powder. Where the labels go:
 | `I1-interbody-cage` | Ti-6Al-4V ELI; no (Ti-6Al-4V) | Ti-6Al-4V, 28 x 9 x 9.9 mm; IMP-P145, grade B, prints whole on FT-1 | 18 of 18; 0 say it | 1 mention(s) |
 | `E2-cooled-vane` | nickel superalloy (printed alloy not confirmed; C1); no (nickel superalloy) | nickel superalloy; ENE-P016, grade D, full-size slice on FT-1 | 11 of 11; 0 say it | 1 mention(s) |
 | `N2-irradiation-capsule` | 316H stainless; near (316L, not 316H) | thin-wall housing and two printed end caps, 64 x 11 x 11 mm; NUC-P058, grade B, prints whole on FT-1 | 7 of 7; 7 say it | 1 mention(s) |
-| `I3-patient-specific` | CP Ti or Ti-6Al-4V; no (titanium) | CP Ti or Ti-6Al-4V, 89.6 x 29.9 x 2.5 mm; IMP-P259, grade B, prints whole on FT-1 | 9 of 9; 0 say it | 1 mention(s) |
+| `I3-patient-specific` | Ti-6Al-4V (printed; CP Ti when machined); no (titanium) | CP Ti or Ti-6Al-4V, 89.6 x 29.9 x 2.5 mm; IMP-P259, grade B, prints whole on FT-1 | 9 of 9; 0 say it | 1 mention(s) |
 | `N1-debris-filter` | Alloy 718; no (Alloy 718) | AMBN, Alloy 718; NUC-P001, grade C, full-size filter strip on FT-1 | 9 of 9; 0 say it | 1 mention(s) |
 <!-- END generated: c6 -->
 
@@ -341,8 +342,14 @@ in [`REQUESTS.md`](REQUESTS.md) uses thread 3's head.
 182 volume figures in the `letter_volume` column of all 65 targets checked against thread 1's rows at `9eb8c20`: **182 match, 0 differ**.
 <!-- END generated: letters -->
 
-**I3's plate is described three ways.** Thread 2 animates a CP titanium plate, 100 × 8 × 2.5 mm, on a 120° arc.
-Threads 1 and 4 cite KLS Martin's IPS mandible plate, 89.6 × 29.9 × 2.5 mm, "CP Ti or Ti-6Al-4V", cleared under
-K163579. Thread 3's I3 header says Ti-6Al-4V. All three are stand-ins for a patient-specific plate whose size varies by
-patient, and K163579 covers both titanium grades, so none is wrong. The printed version is the Ti-6Al-4V one; thread 2
-could say its plate is a generic envelope, not the K163579 plate.
+**I3's plate: one plate measured two ways, with the wrong alloy in thread 2.** Thread 2 gives the plate's developed
+size, 100 × 8 × 2.5 mm on a 120° arc; threads 1 and 4 give its bounding box, 89.6 × 29.9 × 2.5 mm. They agree: an
+8 mm strip on a 120° arc of 47.75 mm mean radius (100 mm long) spans 2 × 51.75 × sin 60° = 89.6 mm by
+51.75 − 43.75 × cos 60° = 29.9 mm (computed here). The alloy does not agree. Thread 2 says "commercially pure
+titanium" in its narration (`scripts/narration.py` line 101; caption 2 of `I3-patient-specific.srt` and line 519 of
+the full cut's captions), "CP titanium, laser sintered or machined" on its title card (`scripts/compose.py` line 51)
+and "CP Ti" in its README (line 63). Threads 1 and 4 say "CP Ti or Ti-6Al-4V", and thread 3 says Ti-6Al-4V.
+K163579 covers machined CP titanium and laser-sintered Ti-6Al-4V, with Ti-6Al-4V powder to ASTM F136 (thread 3's
+`build_matrix.py`), so **the printed plate is Ti-6Al-4V: thread 3 is right**, and thread 2's label describes the
+machined version. Thread 5's `beyond.py` also calls the anchor a "CP Ti plate (K163579)", though its truth model uses
+Ti-6Al-4V ELI. No number moves; thread 2's narration and title card need the change ([`REQUESTS.md`](REQUESTS.md)).

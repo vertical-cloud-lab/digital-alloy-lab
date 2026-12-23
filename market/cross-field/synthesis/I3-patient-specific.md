@@ -9,7 +9,7 @@
 | | |
 |---|---|
 | Field | medical implants |
-| Material | CP Ti or Ti-6Al-4V |
+| Material | Ti-6Al-4V (printed; CP Ti when machined) |
 | FT-1 prints the part's alloy today? | no (titanium); see [C6](CONSISTENCY.md#c6-printability-what-ft-1-can-print-today) |
 | Market rows count | patient-specific metal implants a year in the US, any maker (sum of the four indications) |
 | Units a year, low / mid / high | 850 / **2,250** / 5,650 |
@@ -140,4 +140,4 @@ For all six parts, the 182 volume figures in thread 4's letters match thread 1's
 
 - **[C6. Printability: what FT-1 can print today](CONSISTENCY.md#c6-printability-what-ft-1-can-print-today):** the plate prints whole on FT-1 as geometry only until FT-1 has a titanium powder.
 - **[C7. The twin ran on thread 3 at 2b3bc42, not its head](CONSISTENCY.md#c7-the-twin-ran-on-thread-3-at-2b3bc42-not-its-head):** the twin ran on thread 3 at `2b3bc42`, where I3-T02 cost up to $2,400 at BYU alone; it now costs up to $8,000 with an outside lab. No gate day moves.
-- **[C8. Small differences with no downstream effect](CONSISTENCY.md#c8-small-differences-with-no-downstream-effect):** the plate's alloy and size differ between threads (CP Ti or Ti-6Al-4V; 100 x 8 mm along the arc or 89.6 x 29.9 mm across it), with no number moving.
+- **[C8. Small differences with no downstream effect](CONSISTENCY.md#c8-small-differences-with-no-downstream-effect):** thread 2 narrates and labels the plate as commercially pure titanium, but K163579's printed plates are Ti-6Al-4V (thread 3). The sizes agree: 100 x 8 mm on a 120 degree arc has a 89.6 x 29.9 mm bounding box. No number moves.

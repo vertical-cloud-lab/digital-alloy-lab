@@ -260,8 +260,10 @@ which one is right and why, and what changes downstream. This is the first round
   matches thread 3's within 2% at the same pace.
 - **Printability (C6):** threads 3 and 5 are right that FT-1 prints AlSi10Mg and 316L only; thread 1's labels and
   thread 4's letters for five parts need to say so.
-- **Inputs (C7, C8):** the twin read thread 3 at `2b3bc42`, and nothing it reads for gate days differs from the head.
-  The animated test order and all 182 volume figures in the letters match the threads they come from.
+- **Inputs and small items (C7, C8):** the twin read thread 3 at `2b3bc42`, and nothing it reads for gate days
+  differs from the head. The animated test order and all 182 volume figures in the letters match the threads they
+  come from. Thread 2 narrates I3's printed plate as commercially pure titanium; K163579's printed plates are
+  Ti-6Al-4V, as thread 3 says.
 
 ## Where the numbers come from
 

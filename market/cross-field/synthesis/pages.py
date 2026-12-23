@@ -55,10 +55,12 @@ NOTES = {
               "BOFN's 30 programs and 17 of the standard GP's 28. pKGFN passes the coupon screen (D2) in only 6 of 12 "
               "seeds. Thread 5 traces this to two mechanisms: in three seeds pKGFN abandons almost every set after a "
               "failed tensile, and in three it learns the true oxygen pickup per reuse and screens more strictly "
-              "than BOFN, which keeps the literature's 0.005 wt% per reuse."),
+              "than BOFN, which keeps the literature's 0.005 wt% per reuse. What it would take: "
+              "[README](README.md#what-it-would-take-e2-and-i1-outside-bofn)."),
         issues=[("c3", "thread 1's FDA lookup files Addivation Medical (K190291) under its 2019 New Jersey address "
-                       "and counts Innovasis twice, so its regional count of 9 is 10 companies once corrected; no "
-                       "market number moves."),
+                       "and Xtant's TiPlus cages under Paradigm Spine, Germany, and counts Innovasis twice. By "
+                       "each company's current site the region has 10 cage companies, as thread 4 says; no market "
+                       "number moves."),
                 ("c6", "the cage prints whole on FT-1 as geometry only: Ti-6Al-4V needs another machine today, and "
                        "the lattice struts are below FT-1's limit."),
                 ("c7", "the twin ran on thread 3 at `2b3bc42`, where I1-M05 had 16 specimens instead of 19; the twin "
@@ -81,15 +83,17 @@ NOTES = {
               "twin still models the field thread's grade-D SGT-800 vane, with a full-size slice of the in-wall "
               "cooling on FT-1 as the first article; thread 2's rebuilt 501F-class vane does not fit FT-1 even as a "
               "slice (C2). Design values fail in 14-17 of the vertical lab's 24-28 programs, and first articles in 41 "
-              "of 73 (pKGFN) and 51 of 78 (BOFN)."),
+              "of 73 (pKGFN) and 51 of 78 (BOFN). Why, and what it would take: "
+              "[README](README.md#what-it-would-take-e2-and-i1-outside-bofn)."),
         issues=[("c1", "thread 2 calls the printed vane ABD-900AM; the paper it cites names no alloy for the vanes "
                        "in service and calls ABD-900AM a candidate. Thread 2's files, captions and narration need "
                        "the change listed in C1."),
-                ("c2", "thread 2's rebuilt vane (247 mm chord) is about twice the field model's chord; thread 1's "
-                       "price is unaffected, thread 3's articles are built outside, and the twin's and thread 4's "
-                       "\"full-size slice on FT-1\" no longer fits."),
+                ("c2", "thread 2's rebuilt vane (247 mm chord) is about twice the field model's chord. Thread 1's "
+                       "count and price and the twin's days don't depend on it, but the \"full-size slice on "
+                       "FT-1\" in threads 1, 4 and 5 no longer fits (a trailing-edge coupon does), and thread 3 "
+                       "should check its vane builds (E2-T01) against the larger vane."),
                 ("c5", "thread 3's G5 (day 1,292 at the mid case) needs field validation and long rupture tests; "
-                       "the twin's G1 alone comes on day 715-1,082, so G5 falls past five years even with no "
+                       "the twin's G1 alone comes on day 715-1,087, so G5 falls past five years even with no "
                        "failure."),
                 ("c6", "no thread's FT-1 label says the superalloy can't be printed on FT-1 today except thread "
                        "3's and thread 5's.")],
@@ -125,8 +129,9 @@ NOTES = {
         issues=[("c6", "the plate prints whole on FT-1 as geometry only until FT-1 has a titanium powder."),
                 ("c7", "the twin ran on thread 3 at `2b3bc42`, where I3-T02 cost up to $2,400 at BYU alone; it now "
                        "costs up to $8,000 with an outside lab. No gate day moves."),
-                ("c8", "the plate's alloy and size differ between threads (CP Ti or Ti-6Al-4V; 100 x 8 mm along the "
-                       "arc or 89.6 x 29.9 mm across it), with no number moving.")],
+                ("c8", "thread 2 narrates and labels the plate as commercially pure titanium, but K163579's printed "
+                       "plates are Ti-6Al-4V (thread 3). The sizes agree: 100 x 8 mm on a 120 degree arc has a "
+                       "89.6 x 29.9 mm bounding box. No number moves.")],
     ),
     "N1-debris-filter": dict(
         route=("The fuel vendor's qualification under its 10 CFR 50 Appendix B program, then lead use under 10 CFR "

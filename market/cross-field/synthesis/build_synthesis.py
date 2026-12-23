@@ -86,7 +86,7 @@ FIELD = {"E1-h2-burner": "energy", "I1-interbody-cage": "medical implants", "E2-
          "N1-debris-filter": "nuclear fission"}
 MATERIAL = {"E1-h2-burner": "IN718", "I1-interbody-cage": "Ti-6Al-4V ELI",
             "E2-cooled-vane": "nickel superalloy (printed alloy not confirmed; C1)",
-            "N2-irradiation-capsule": "316H stainless", "I3-patient-specific": "CP Ti or Ti-6Al-4V",
+            "N2-irradiation-capsule": "316H stainless", "I3-patient-specific": "Ti-6Al-4V (printed; CP Ti when machined)",
             "N1-debris-filter": "Alloy 718"}
 # Can FT-1 print the part's own alloy today? FT-1's powders are AlSi10Mg, then 316L (thread 5's README and PR 629).
 FT1_ALLOY = {"E1-h2-burner": "no (IN718)", "I1-interbody-cage": "no (Ti-6Al-4V)",
@@ -731,7 +731,7 @@ def fig_summary(rows: list[dict], rank: list[dict], path: Path) -> None:
                 va="center")
         v4 = r["twin_g4_days_vertical_fastest_arm"]
         v4_txt = f"{int(v4):,}" if v4 else f"> {HORIZON:,}"
-        arm = {"pkgfn": "pKGFN", "bofn": "BOFN", "gp": "standard GP", "": "no arm"}[r["twin_g4_vertical_fastest_arm"]]
+        arm = {"pkgfn": "pKGFN", "bofn": "BOFN", "gp": "standard GP", "": "none"}[r["twin_g4_vertical_fastest_arm"]]
         c4 = r["twin_g4_days_conventional"]
         c4_txt = f"{int(c4):,}" if c4 else f"> {HORIZON:,}"
         cells = [
@@ -739,7 +739,8 @@ def fig_summary(rows: list[dict], rank: list[dict], path: Path) -> None:
             (money(num(r["qual_cost_usd_mid"])),
              f"{money(num(r['qual_cost_usd_low']))}-{money(num(r['qual_cost_usd_high']))}"),
             (f"{float(r['qual_months_mid']):.0f}", f"{float(r['qual_months_low']):.0f}-{float(r['qual_months_high']):.0f}"),
-            (v4_txt, f"{arm}, {r['twin_g4_seeds_vertical_best']} seeds at best"),
+            (v4_txt, f"{arm} · best {r['twin_g4_seeds_vertical_best']}" if arm == "none" else
+             f"{arm} · {r['twin_g4_seeds_vertical_best']} seeds"),
             (c4_txt, f"{r['twin_g4_seeds_conventional']} seeds"),
             (f"{r['loi_targets_ranked']} / {r['loi_targets_intermountain_west']}", f"{r['loi_targets_utah']} in Utah"),
             (f"{rk[r['part_id']]}", ""),
@@ -802,21 +803,29 @@ def fig_sensitivity(scen: list[dict], rank: list[dict], path: Path) -> None:
 def fig_ranking12(rows12: list[dict], path: Path) -> None:
     """The twelve parts' scores on a log scale, colored by wave."""
     plt = _style()
+    from matplotlib.patches import Patch
+    from matplotlib.ticker import FuncFormatter, LogLocator, NullFormatter
     TXT, TXT2, GRID = "#191919", "#666666", "#e6e6e6"
     C_AERO, C_NEW = "#9aa0a6", "#257de0"
-    fig, ax = plt.subplots(figsize=(9.2, 5.0), dpi=150)
+    fig, ax = plt.subplots(figsize=(9.2, 5.4), dpi=150)
     n = len(rows12)
+    ys, labels = [], []
     for i, r in enumerate(rows12):
         y = n - 1 - i
         s = float(r["score"])
         col = C_AERO if r["wave"] == "aerospace" else C_NEW
         ax.barh(y, s, color=col, height=0.62, zorder=2)
         ax.text(s * 1.12, y, f"{s:,.0f}", va="center", fontsize=8.5, color=TXT2)
-        ax.text(0.92, y, f"{r['rank']}. {r['part_id']}", va="center", ha="right", fontsize=9.5, color=TXT,
-                transform=ax.get_yaxis_transform())
+        ys.append(y)
+        labels.append(f"{r['rank']}. {r['part_id']}")
+    ax.set_yticks(ys)
+    ax.set_yticklabels(labels, fontsize=9.5, color=TXT)
+    ax.tick_params(axis="y", length=0, pad=6)
     ax.set_xscale("log")
-    ax.set_yticks([])
     ax.set_xlim(5, max(float(r["score"]) for r in rows12) * 4)
+    ax.xaxis.set_major_locator(LogLocator(base=10))
+    ax.xaxis.set_major_formatter(FuncFormatter(lambda v, _: f"{v:,.0f}"))
+    ax.xaxis.set_minor_formatter(NullFormatter())
     ax.grid(axis="x", color=GRID, lw=0.8, zorder=0)
     for s in ("top", "right", "left"):
         ax.spines[s].set_visible(False)
@@ -824,10 +833,13 @@ def fig_ranking12(rows12: list[dict], path: Path) -> None:
     ax.tick_params(axis="x", colors=TXT2, labelsize=8.5)
     ax.set_xlabel("score = annual value ÷ qualification cost × regional letter targets (log scale)", color=TXT2,
                   fontsize=9)
-    ax.set_title("Twelve anchor parts, both waves, under PR 629's rule", loc="left", fontsize=11.5, color=TXT, x=-0.42)
-    ax.text(-0.42, 1.01, "gray: aerospace (issue 568), blue: outside aerospace (issue 569). Estimates, mid case.",
-            transform=ax.transAxes, fontsize=8.5, color=TXT2)
-    fig.subplots_adjust(left=0.30, right=0.97, top=0.88, bottom=0.12)
+    ax.legend(handles=[Patch(color=C_NEW, label="outside aerospace (issue 569)"),
+                       Patch(color=C_AERO, label="aerospace (issue 568)")], loc="lower right", frameon=False,
+              fontsize=8.5)
+    fig.text(0.02, 0.97, "Twelve anchor parts, both waves, under PR 629's rule", fontsize=11.5, color=TXT, va="top")
+    fig.text(0.02, 0.925, "Estimates, mid case. The cage's and the vane's markets are 100-180 times the feed horn's.",
+             fontsize=8.5, color=TXT2, va="top")
+    fig.subplots_adjust(left=0.25, right=0.97, top=0.87, bottom=0.12)
     fig.savefig(path, dpi=150, facecolor="white")
     plt.close(fig)
 

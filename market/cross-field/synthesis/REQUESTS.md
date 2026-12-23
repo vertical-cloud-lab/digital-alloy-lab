@@ -7,7 +7,7 @@ Claude handle. The commits named are the ones this synthesis read.*
 
 | Thread | Post on | Checks | What it asks |
 |---|---|---|---|
-| 2. Assemblies and test animations | [PR #641](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/641) | C1, C6, C8 | E2's alloy wording everywhere, re-voice and re-render E2; the FT-1 caveat; I3's plate note |
+| 2. Assemblies and test animations | [PR #641](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/641) | C1, C6, C8 | E2's alloy wording everywhere, re-voice and re-render E2; the FT-1 caveat; I3's alloy (Ti-6Al-4V when printed) |
 | 1. Market volumes | [PR #643](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/643) | C2, C3, C6 | E2's stand-in label; I1's state table; the FT-1 caveat in six labels |
 | 4. Letters of intent | [PR #640](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/640) | C2, C3, C6 | First-article lines in 58 letters; E2's trailing-edge coupon; one README sentence |
 | 3. Qualification | [PR #642](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/642) | C2, C5 | Size `E2-T01` on the rebuilt vane; one sentence on what the days count |
@@ -39,8 +39,13 @@ From the issue 569 synthesis (market/cross-field/synthesis/CONSISTENCY.md on PR 
 2. FT-1 (C6). FT-1's powders are AlSi10Mg first and 316L second. Where the README suggests printing a part on FT-1
    (E1, I1, E2, I3, N1), say it prints the geometry in 316L as a check, and that the alloy part comes from a partner's
    machine, as thread 3 plans. E2's suggestion is the trailing-edge coupon; N2's stays (316L, 316H from the atomizer).
-3. I3 (C8, small). Say the animated plate (CP Ti, 100 x 8 x 2.5 mm, 120 degree arc) is a generic envelope, not KLS
-   Martin's K163579 plate (89.6 x 29.9 x 2.5 mm) that threads 1 and 4 cite, and that the printed version is Ti-6Al-4V.
+3. I3's alloy (C8). K163579 covers machined CP titanium and laser-sintered Ti-6Al-4V (ASTM F136 powder), so the
+   printed plate is Ti-6Al-4V, as thread 3 says. Change "commercially pure titanium" in scripts/narration.py line 101
+   (then re-voice the I3 clip and the full cut and regenerate I3-patient-specific.srt, caption 2, and the full cut's
+   captions near line 519), "CP titanium, laser sintered or machined" in scripts/compose.py line 51 (for example
+   "Ti-6Al-4V, laser sintered (CP titanium when machined)"), and "CP Ti" in README.md line 63. The size needs no
+   change: 100 x 8 x 2.5 mm on a 120 degree arc is the same plate as the 89.6 x 29.9 x 2.5 mm that threads 1 and 4
+   give (its bounding box).
 ```
 
 ## Thread 1: market volumes (PR #643, read at `9eb8c20`)
@@ -117,7 +122,8 @@ C2 and C7, and the README's "What it would take"). Please rerun the parts6-beyon
    thread 1's part_volumes.csv at 9eb8c200 (the values the summary already uses; the campaign records will then name
    it). Update E2's labels in twin/parts6/beyond.py: the stand-in is PSM's 501F-class row-1 vane, rebuilt to grade C
    in DAL PR 641 (166 mm span, 247 mm chord), beside the SGT-800 vane 1; the first article is "a trailing-edge coupon
-   with the in-wall cooling (0.6-1 mm channels) and crack coupons". The alloy stays "not stated".
+   with the in-wall cooling (0.6-1 mm channels) and crack coupons". The alloy stays "not stated". I3's anchor label
+   "CP Ti plate (K163579)" becomes "Ti-6Al-4V plate (K163579's printed version)", which is what the truth model uses.
 2. Arms and seeds: pKGFN, BOFN, the standard GP and the conventional lab; all six parts; 12 seeds per arm and part
    (seeds 0-11, as at e64cc79c), 288 campaigns, the 1,826-day horizon. Report every gate per arm (median seed, 25th-
    75th percentile, seeds reaching it), the paired change against e64cc79c, and programs, first articles (failed) and
