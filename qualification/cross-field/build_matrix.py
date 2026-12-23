@@ -194,7 +194,7 @@ RATES = {
                         basis="estimate: autoclave time and water chemistry control; no public price found"),
     "R-IRRTEN": dict(unit="campaign", out=(300000, 1500000), byu=None,
                      what="irradiation of about 50 tensile specimens in a research reactor and their tensile tests in a hot cell",
-                     basis="estimate: no public price; NSUF reactor-access awards averaged about $1.2 million in FY2025 (nuclear field file, est.), and NSUF awards carry no cost to the user"),
+                     basis="estimate: no public price; NSUF reactor-access awards averaged about $1.2 million in FY2025 (nuclear field file, est.), DOE's FY2026 CINR call offered up to 3 access-only awards worth about $6 million in all (DE-FOA-0003538), and NSUF awards carry no cost to the user"),
     "R-FLOWLOOP": dict(unit="campaign", out=(100000, 600000), byu=None,
                        what="pressure drop (loss coefficient) of a full-size bottom nozzle in a hydraulic loop at PWR Reynolds numbers",
                        basis="estimate: no public price found; loop time, a full-size test assembly or mock-up and instrumentation"),
@@ -954,9 +954,9 @@ add(P, "N1-M04", "material", "test", "G3", "", "Autoclave corrosion in simulated
 add(P, "N1-M05", "material", "test", "G3", "", "Irradiated tensile of printed 718: about 50 specimens irradiated in a research reactor, tested at RT and 300 C",
     "fuel vendor qualification; ASTM E8/E21 in a hot cell", 50, "specimen", route="fuel vendor qualification (Westinghouse precedent)",
     cost=(300000, 1500000), method="estimate: one R-IRRTEN campaign; an NSUF award would carry the reactor and hot-cell cost", days=(365, 900),
-    where="outside", lab="MIT Nuclear Reactor Laboratory (MITR), ATR or HFIR through NSUF; hot cells at MIT, INL or ORNL", deps="N1-P04",
-    source="WEC-ML20344A013; NSUF; NUC-QUAL",
-    notes="Westinghouse irradiated about 50 tensile specimens each of AM 316 and 718 in MITR, tested at RT and 572 F. NSUF data on LPBF 718 at about 1 dpa in ATR also exist (nuclear field file).")
+    where="outside", lab="MIT Nuclear Reactor Laboratory (MITR), ATR or HFIR, paid by the vendor or through an NSUF award under DOE-NE's annual CINR call; hot cells at MIT, INL or ORNL", deps="N1-P04",
+    source="WEC-ML20344A013; NSUF; NSUF-RTE-2026; DOE-CINR-2026; NUC-QUAL",
+    notes="Westinghouse irradiated about 50 tensile specimens each of AM 316 and 718 in MITR, tested at RT and 572 F. NSUF data on LPBF 718 at about 1 dpa in ATR also exist (nuclear field file). NSUF's rapid turnaround experiments exclude MITR, ATR and HFIR irradiations, so NSUF access means a CINR award, about 13 months from letter of intent to award in FY2026 (not in the days).")
 add(P, "N1-M06", "material", "test", "G3", "", "Strut and mesh mechanics: strut tensile, mesh crush and lateral impact (a debris-impact surrogate)",
     "lab method", 20, "specimen", route="strut-scale data set", rate="R-TEN", days=(20, 45), where="BYU+outside", lab=f"{BYU_FRAMES}",
     deps="N1-P04", source="NUC-ANCHORS; BYU-EQUIP")
