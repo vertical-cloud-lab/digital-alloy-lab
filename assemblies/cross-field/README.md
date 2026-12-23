@@ -21,8 +21,11 @@ once someone publishes it, it moves to
 [`releases/tag/anchors-cross-field-assemblies`](https://github.com/vertical-cloud-lab/digital-alloy-lab/releases/tag/anchors-cross-field-assemblies).
 It holds:
 
-- `cross-field-six-parts-full-cut.mp4`, with `.srt` captions and chapters: the intro, all six parts and the credits;
-- one cut per part, from `E1-h2-burner.mp4` to `N2-irradiation-capsule.mp4`, each with its `.srt`;
+- `cross-field-six-parts-full-cut.mp4` (14:49), with `.srt` captions and chapters: the intro, all six parts and the
+  credits;
+- one cut per part, each with its `.srt`: `E1-h2-burner.mp4` (2:46), `E2-cooled-vane.mp4` (1:57),
+  `I1-interbody-cage.mp4` (2:05), `I3-patient-specific.mp4` (1:35), `N1-debris-filter.mp4` (2:34) and
+  `N2-irradiation-capsule.mp4` (2:53);
 - `cross-field-narration.m4a`: the full cut's voice track;
 - `cross-field-mesh-bundle.zip`: each assembled scene as glTF (`.glb`, one node per component with its label, role
   and fidelity grade), the animated `.blend` scenes for every assembly and test sequence, the six anchor meshes, and
