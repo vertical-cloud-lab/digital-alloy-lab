@@ -183,9 +183,19 @@ SOURCES = {
     "iaea_fuel_failures": dict(title="Review of fuel failures in water cooled reactors 2006-2015 (IAEA NF-T-2.5)", org="IAEA", date="2019",
                                url="https://www-pub.iaea.org/MTCD/Publications/PDF/PUB1864_web.pdf",
                                used_for="debris fretting: 33.7 % of identified PWR and 66 % of BWR fuel failures in 2011-2015 (via fission_anchors)"),
-    "ans_nn_2010": dict(title="Fuel reliability (Nuclear News, December 2010)", org="American Nuclear Society", date="2010-12",
+    "ans_nn_2010": dict(title="The Nuclear News interview: EPRI and the zero fuel failures program (Nuclear News, December 2010)",
+                        org="American Nuclear Society", date="2010-12",
                         url="https://wx1.ans.org/pubs/magazines/download/a_730",
-                        used_for="EPRI: recent fuel failures cost up to $80 million for an individual utility (via fission_anchors)"),
+                        used_for="'According to EPRI, recent nuclear fuel failures in the United States have cost individual utilities as much "
+                                 "as $80 million'; 15-20 failed rods a year out of about 5 million in US reactors; debris fretting is the main "
+                                 "BWR failure cause"),
+    "epri_mta_nf004": dict(title="Increase fuel reliability, performance, and safety combined with lower fuel costs by using accident "
+                                 "tolerant fuel with higher enrichment and burnup (MTA-NF-004)", org="EPRI (Nuclear Plant Modernization)",
+                           date="2020-12-15", url="https://nuclearplantmod.epri.com/MTA-NF-004",
+                           used_for="'If a fuel failure is prevented, there may be an additional $1-5M in cost avoidance' (N1's $2M a failure)"),
+    "nei_2009": dict(title="Leaker leaders look back", org="Nuclear Engineering International", date="2009-11-03",
+                     url="https://www.neimagazine.com/analysis/leaker-leaders-look-back/",
+                     used_for="Watts Bar: startup limits after leaking rods lost about two days of generation, roughly $2 million"),
     "power_eng_2012": dict(title="Nuclear fuel failure detection: innovative and critical analysis saves millions", org="Power Engineering", date="2012",
                            url="https://www.power-eng.com/nuclear/nuclear-fuel-failure-detection-innovative-and-critical-analysis-saves-millions/",
                            used_for="a mid-cycle outage costs about $1 million a day and about $10 million on average (via fission_anchors)"),
@@ -831,7 +841,7 @@ def n1_rows():
                      "targeted for 2028); vendor material specifications; NRC advanced manufacturing guidance",
           evidence="US loading primary (EIA); world total, prices and lead times estimates; assembly prices checked against two public "
                    "fuel contracts", status="sourced (US units); estimate (world, prices)",
-          sources="anchors_next;anchor_inputs;fission_anchors;eia_snf_tab2;eia_snf_tab3;wna_fab;wna_econ;ambn_flysheet;gnf_columbia;stp_westinghouse;iaea_fuel_failures;ans_nn_2010;power_eng_2012;edison_n1;rudling2024;faulkner2022;shropshire2009;klinger2003",
+          sources="anchors_next;anchor_inputs;fission_anchors;eia_snf_tab2;eia_snf_tab3;wna_fab;wna_econ;ambn_flysheet;gnf_columbia;stp_westinghouse;iaea_fuel_failures;ans_nn_2010;power_eng_2012;epri_mta_nf004;nei_2009;edison_n1;rudling2024;faulkner2022;shropshire2009;klinger2003",
           method="units: US PWR 3,130 + US BWR 4,000 (EIA core sizes x 2010-2017 discharge rates, fleet of 2026) + rest of world 11,900 "
                  "(field: about 19,000 worldwide) = 19,030 mid. Price est.: 3-10 % of an assembly's fabrication cost (WNA $300/kgU: about "
                  "$132K a PWR and $54K a BWR assembly) gives $4K-13K a PWR nozzle and $1.6K-5.4K a BWR tie plate. Rest-of-world rows take "
@@ -927,7 +937,10 @@ BENEFIT = {
     "N1-debris-filter": (round(24 * 0.3 * 2000000),
                          "est.: about 24 debris-related failed assemblies a year worldwide (field: assemblies x failure rate x debris "
                          "share) x 30 % avoided by a finer filter that a qualified strut-scale alloy and process allow x $2M each "
-                         "(power suppression, inspections and lost fuel value; one mid-cycle outage is about $10M on average) = $14.4M/yr"),
+                         "(power suppression, inspections and lost fuel value). The $2M is sourced: EPRI puts the cost avoided by "
+                         "preventing a fuel failure at $1-5M (epri_mta_nf004), and Watts Bar's startup limits after leaking rods cost "
+                         "about $2M (nei_2009). The tail is longer: a mid-cycle outage is about $10M on average (power_eng_2012), and "
+                         "EPRI has put the worst recent US failures at up to $80M a utility (ans_nn_2010) = $14.4M/yr"),
 }
 
 # Placeholder qualification cost (USD) and calendar time (days), low and high, used until thread 3 (issue 638) lands its file.
