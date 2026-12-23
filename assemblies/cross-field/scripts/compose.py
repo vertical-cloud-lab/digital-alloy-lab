@@ -192,8 +192,7 @@ def chart_points(kind, pid, p):
 
     if kind == "leak":
         notes = {"E1-h2-burner": ["proof, then helium leak test", "of the fuel circuit (illustrative trace)"],
-                 "N2-irradiation-capsule": ["each sealed capsule; ORNL's 2026 round robin:",
-                                            "3 of 8 failed at first and were rebuilt"]}.get(pid, ["below the allowable rate"])
+                 "N2-irradiation-capsule": ["each sealed capsule. ORNL's 2026 round", "robin: 3 of 8 failed at first, rebuilt"]}.get(pid, ["below the allowable rate"])
         return t, 0.9 * np.exp(-6 * t) + 0.05, "time", "leak rate (illustrative)", notes, False
     if kind == "flow":
         return t, np.sqrt(t), "pressure drop", "flow", ["effective area of each circuit,", "hole-to-hole uniformity"], False
@@ -206,13 +205,13 @@ def chart_points(kind, pid, p):
             "pressure, then hydrogen fraction", ["engine pressure and preheat,", "hydrogen blends to 100 %"], False
     if kind == "gtengine":
         notes = {"E1-h2-burner": ["the engine run is the maker's program:", "the part's instruments and data only"],
-                 "E2-cooled-vane": ["full load: thermocouples and", "thermo-crystals on the vanes (Siemens Energy)"]}[pid]
+                 "E2-cooled-vane": ["full load: thermocouples and thermo-", "crystals on the vanes (Siemens Energy)"]}[pid]
         return t, ramp_hold(0.25, 0.9), "time", "engine load", notes, False
     if kind == "field":
         notes = {"E1-h2-burner": ["borescope at intervals; removal after ~8,000 h",
                                   "Siemens Energy's SGT-700 burner: > 8,000 h", "at Philippsthal from 2017"],
                  "E2-cooled-vane": ["borescope at intervals; removal at the", "first hot-gas-path interval",
-                                    "PSM: 25,000 h on two SGT6-5000F (plan ~32,000 h)"]}[pid]
+                                    "PSM: 25,000 h on two SGT6-5000F units", "(planned life ~32,000 h)"]}[pid]
         return t, t, "time in service", "equivalent operating hours", notes, False
     if kind in ("spine_static", "spine_shear"):
         notes = ["ASTM F2077, worst-case construct", ">= 6 per static test (FDA)"]
