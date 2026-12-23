@@ -61,7 +61,7 @@ We're applying to [program] and would like a short, non-binding letter stating t
 intervals or your hydrogen plans, roughly how many you replace a year, and anything you could share, such as
 operating data or retired hardware to section. No purchase language. We'd draft it for you to edit.
 
-You'd get a nearby lab that can look at your parts and test alloy options.
+You'd get a lab that can look at your parts and test alloy options.
 
 Could we talk for 20 minutes before [date]?
 
@@ -105,7 +105,7 @@ We're applying to [program] and would like a short, non-binding letter naming th
 you'd need a year, how you'd qualify a new source through your 510(k), and anything you could offer: requirements,
 test support or a public geometry. We'd draft it for you to edit.
 
-You'd get lattice and alloy data from a lab close by.
+You'd get lattice and alloy data on cages like yours.
 
 Could we have 20 minutes before [date]?
 
