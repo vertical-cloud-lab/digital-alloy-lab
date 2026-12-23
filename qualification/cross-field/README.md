@@ -251,8 +251,10 @@ Two of them have two parts, so they are answered here as seven.
     was built to its plan.
 - **Cost and time** (estimate): $800-4,000 and 5-15 days per device. The release repeats for every patient, and only
   the first is in the totals.
-- **BYU's role.** BYU can write the envelope check and run the scan as the twin's automated gate. The device maker
-  owns the release.
+- **BYU's role.** BYU can write the envelope check and run it as the twin's automated gate. The device maker owns the
+  release and runs the scan: DAL has no optical 3D scanner today (its Keyence VHX-7000 is a digital microscope, suited
+  to local features such as thickness and hole pitch), as thread 5
+  ([byu-vcl #588](https://github.com/vertical-cloud-lab/byu-vcl/issues/588)) noted.
 
 ## The matrix and its companions
 
@@ -321,6 +323,7 @@ the desktop LPBF FT-1.
 | Flow calibration of injectors, water-flow test of vanes | None listed; a flow bench is buildable | Development; the OEM's bench for the record |
 | Corrosion (F2129), ISO 10993, sterilization and packaging validation, MR safety | None | Outside |
 | Helium leak test | None | Outside |
+| Optical 3D scan of a whole part against its plan (`I3`'s per-device check) | None; the Keyence VHX-7000 measures local features | The device maker's scanner, or one bought for the purpose |
 | Combustion rigs, flow loops, autoclaves, irradiation, hot cells, engine and field tests | None | Outside |
 | Printing | FT-1 (AlSi10Mg first, 316L second; 11-15 mm build height); Aconity MIDI at the University of Utah (open parameters) | FT-1 prints the capsule caps and housings lying down, 316L filter strips and geometry proxies of the injector; the Aconity can print IN718 and Ti-6Al-4V development builds. No qualification build of the six parts would be on a qualified production machine at BYU today. |
 | Heat treatment | Lab furnaces; MTI vacuum tube furnace (40 x 200 mm, 1,100 C) | Stress relief and solution anneal of 316L/316H capsules for development; HIP and record heat treatments outside |

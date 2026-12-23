@@ -885,7 +885,7 @@ add(P, "I3-T01", "part", "build", "G4", "", "Build worst-case plates of the enve
     days=(15, 40), where="outside", lab=CM, deps="I3-P02; I3-P04; I3-M02", source="FDA-AM; FDA-K163579",
     method="the fixed part is finishing and cleaning of 24 test plates")
 add(P, "I3-T02", "part", "inspection", "G4", 1, "Optical 3D scan of the test plates against their CAD", "FDA AM guidance (dimensional measurements of worst-case devices)",
-    16, "part", route="test devices", rate="R-METROLOGY", days=(3, 10), where="BYU", lab="BYU Keyence VHX-7000 or an optical scanner",
+    16, "part", route="test devices", rate="R-METROLOGY", days=(3, 10), where="BYU", lab="BYU Keyence VHX-7000 and micrometers for the envelope's dimensions (thickness, width, hole pitch); a whole-plate scan needs a 3D scanner DAL does not have today",
     deps="I3-T01", source="FDA-AM; BYU-EQUIP")
 add(P, "I3-T03", "part", "test", "G4", 2, "Static four-point bending of the worst-case plate against the predicate (ASTM F382): bending stiffness and strength",
     "ASTM F382", 12, "specimen", route="510(k) (as K163579)", rate="R-F2077-S", fixed=(1500, 5000), days=(10, 30), where="BYU+outside",
@@ -907,7 +907,7 @@ add(P, "I3-T07", "part", "review", "G5", "", "510(k) for the patient-specific sy
 add(P, "I3-T08", "part", "inspection", "G5", 4, "Per-patient release, each patient a lot of one: envelope check of the planned design, surgeon sign-off, build with witness coupons, 3D scan against the plan, visual, cleaning check, marking, production record",
     "FDA AM guidance (patient-matched devices); 21 CFR 820 (QMSR: ISO 13485:2016 record for each device)", 1, "device", route="every patient", cost=(800, 4000),
     method="estimate: 2 witness tensile (R-TEN) and 1 density (R-MET) per build, a 3D scan (R-METROLOGY), visual and records (2-6 h at $80-150/h)",
-    days=(5, 15), where="BYU+outside", lab="the device maker's release; BYU's envelope check and scan as the automated gate",
+    days=(5, 15), where="BYU+outside", lab="the device maker's release, on its own 3D scanner; BYU's envelope check as the automated gate (DAL has no optical 3D scanner today)",
     deps="I3-T07", source="FDA-AM; FDA-K163579; FDA-QMSR; QC-GATES-2019; ANCHORS-NEXT; RATES",
     notes="Repeats for every patient; only the first is in the totals. K163579 checks every design iteration by fitting it virtually over the patient's 3D model. A procedure drawn from three makers of patient-specific implants uses go/no-go gates with CMM, 3D laser scanning and micro-CT for dimensions and defects (Materials, 2019).")
 
