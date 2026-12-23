@@ -3,6 +3,7 @@
     python -m benchmarks.partial_kgfn.video.youtube_meta            # writes youtube.md
     python -m benchmarks.partial_kgfn.video.youtube_meta main       # prints the main video's description
     python -m benchmarks.partial_kgfn.video.youtube_meta short URL  # the short's, linking the main video
+    python -m benchmarks.partial_kgfn.video.youtube_meta MAIN_URL SHORT_URL  # youtube.md, after the uploads
 
 Chapter times are the scenes' starts in ``timeline.json`` (and, for the short, the pieces' starts
 from ``short_cut.pieces``), rounded down to the second. YouTube wants the first at 0:00, at least
@@ -129,13 +130,16 @@ def main() -> None:
     elif sys.argv[1:2] == ["short"]:
         print(short_description(sys.argv[2]))
     else:
+        main_url, short_url = (sys.argv[1:3] + [None, None])[:2]
         out = ["# YouTube uploads", "",
                "Written by [`youtube_meta.py`](youtube_meta.py) from the timeline; both go up **unlisted**",
                "(Sterling's request for this video) with `youtube/yt_service.py`, which appends the link to",
                "the comment that asked for them.", "",
-               "## Main video", "", f"Title: {TITLE_MAIN}", "", "```", main_description(), "```", "",
-               "## Short version", "", f"Title: {TITLE_SHORT}", "", "```", short_description("(the main video's link)"),
-               "```", ""]
+               "## Main video", "", f"Title: {TITLE_MAIN}", ""]
+        out += [f"Uploaded: {main_url}", ""] if main_url else []
+        out += ["```", main_description(), "```", "", "## Short version", "", f"Title: {TITLE_SHORT}", ""]
+        out += [f"Uploaded: {short_url}", ""] if short_url else []
+        out += ["```", short_description(main_url or "(the main video's link)"), "```", ""]
         (HERE / "youtube.md").write_text("\n".join(out))
         print("youtube.md written;", len(TITLE_MAIN), len(TITLE_SHORT), "characters in the titles")
 

@@ -1,20 +1,20 @@
 1
-00:00:00,468 --> 00:00:03,810
+00:00:00,468 --> 00:00:03,448
 The question:
 which experiment should the lab run next,
 
 2
-00:00:03,810 --> 00:00:06,545
+00:00:03,448 --> 00:00:06,545
 when the steps cost
 anywhere from $1 to $300?
 
 3
-00:00:06,795 --> 00:00:10,052
+00:00:06,795 --> 00:00:09,875
 One thing first.
 Every result here comes from synthetic
 
 4
-00:00:10,052 --> 00:00:13,191
+00:00:09,875 --> 00:00:13,191
 functions shaped like our network,
 not from lab data.
 
@@ -24,12 +24,12 @@ A new alloy composition is first screened
 with CALPHAD, a $1 phase calculation.
 
 6
-00:00:19,486 --> 00:00:24,370
+00:00:19,486 --> 00:00:24,926
 Then it is atomized into powder for $300,
 printed as single tracks and pads,
 
 7
-00:00:24,370 --> 00:00:28,548
+00:00:24,926 --> 00:00:28,548
 monitored for heat, and made
 into density cubes and tensile bars.
 
@@ -39,27 +39,27 @@ One full pass through
 every step costs $1,051.
 
 9
-00:00:33,908 --> 00:00:38,681
+00:00:33,908 --> 00:00:39,688
 EIFN always buys whole passes. pKGFN,
 the partial knowledge gradient,
 
 10
-00:00:38,681 --> 00:00:42,001
+00:00:39,688 --> 00:00:42,588
 prices each box separately
 and buys the one step
 
 11
-00:00:42,001 --> 00:00:45,805
+00:00:42,588 --> 00:00:45,805
 expected to improve
 its recommendation most per dollar.
 
 12
-00:00:46,055 --> 00:00:48,767
+00:00:46,055 --> 00:00:48,395
 Both start from the same
 16 complete passes
 
 13
-00:00:48,767 --> 00:00:51,732
+00:00:48,395 --> 00:00:51,732
 and get the same budget:
 24 more passes' worth.
 
@@ -69,11 +69,11 @@ Watch the 48 seeds as the money is spent,
 each scored by its current best guess.
 
 15
-00:01:00,346 --> 00:01:02,280
+00:01:00,346 --> 00:01:02,726
 pKGFN pulls ahead early.
 
 16
-00:01:02,280 --> 00:01:07,919
+00:01:02,726 --> 00:01:07,919
 Its lead is largest 16 passes
 into the budget: 1.9 times lower regret.
 
@@ -83,20 +83,20 @@ At the full budget it is still 1.5 times
 lower, and better on 31 of 48 seeds.
 
 18
-00:01:14,208 --> 00:01:17,175
+00:01:14,208 --> 00:01:17,708
 Whether EIFN closes the gap
 by the end is unclear:
 
 19
-00:01:17,175 --> 00:01:20,914
+00:01:17,708 --> 00:01:20,914
 a third on average, anywhere
 from none of it to three quarters.
 
 20
-00:01:21,831 --> 00:01:23,480
+00:01:21,831 --> 00:01:23,351
 The data are on Zenodo,
 
 21
-00:01:23,480 --> 00:01:27,783
+00:01:23,351 --> 00:01:27,783
 and the code and write-ups
 are in pull requests 381 and 468.

@@ -11,7 +11,8 @@ The narration is [`narration.json`](narration.json): the subtitle text, plus the
 voice reads where it differs. Its times are in [`timeline.json`](timeline.json), and the
 subtitles are [`subtitles.srt`](subtitles.srt): cues of at most two lines of 42 characters, broken
 after punctuation where they can be, and not between a number and what it counts or inside a term
-where any other break fits. The pictures come from
+where any other break fits. Each cue starts with its first word, as Whisper hears it in the
+narration ([`subtitle_align.py`](subtitle_align.py)). The pictures come from
 [`render.py`](render.py), and the data from [`data/video_data.json`](data/video_data.json), which
 [`data_prep.py`](data_prep.py) extracts from the committed runs with the analyses' own functions.
 The checks are [`number_check.md`](number_check.md) and [`transcript_check.md`](transcript_check.md).

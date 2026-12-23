@@ -20,6 +20,8 @@ fi
 if [[ " $STEPS " == *" tts "* ]]; then
   $PY -m benchmarks.partial_kgfn.video.tts --model "${KOKORO_MODEL:-/tmp/tts/kokoro-v1.0.onnx}" \
     --voices "${KOKORO_VOICES:-/tmp/tts/voices-v1.0.bin}"
+  # each cue from the word that starts it (needs faster-whisper)
+  $PY -m benchmarks.partial_kgfn.video.subtitle_align
 fi
 if [[ " $STEPS " == *" render "* ]]; then
   # at most two heavy renders side by side
