@@ -758,18 +758,21 @@ targets:
   - part_id: I1-interbody-cage
     target: 3D Systems
     short_name: 3D Systems (Littleton)
-    unit_or_program: Healthcare business, FDA-registered and ISO 13485-certified device manufacturing in Littleton
+    unit_or_program: >-
+      Healthcare business in Littleton: virtual surgical planning and FDA-cleared printed devices (VSP System)
     location: Littleton, CO
     region: intermountain-west
     target_type: medical-contract-manufacturer
     relation_to_part: >-
-      prints implants: makes FDA-cleared printed medical devices in Littleton (its titanium surgical guides, 2020,
-      and its VSP PEEK cranial implant, 2024) and assisted Walter Reed with the regulatory process, process control
-      and design optimization for its printed titanium cranial plate (K253116, 2026). Whether it prints titanium
-      cages for spine makers today was not confirmed.
+      prints medical devices: its Littleton healthcare business holds FDA clearances for printed surgical guides,
+      including titanium alloy cutting and drilling guides (K192192, 2020), and for its VSP PEEK cranial implant, 3D
+      printed by material extrusion (K231834, 2024). It says it provided expertise in process controls, device design
+      optimization, additive manufacturing workflows and regulatory strategy for Walter Reed's printed titanium
+      cranial plate (K253116; 3D Systems release, July 2026). Whether it prints titanium cages for spine makers today
+      was not confirmed.
     role_to_approach: Head of healthcare manufacturing or of medical-device applications engineering
     email_hook: >-
-      Littleton already prints cleared medical devices, so you know what a validated lattice process costs to keep.
+      Littleton already prints cleared medical devices, so you know what keeping a validated printing process costs.
     gain: >-
       Alloy and lattice process data from small powder lots, without tying up production machines.
     letter_they_provide: >-
@@ -778,14 +781,14 @@ targets:
     likelihood_reason: Colorado; a printer maker may treat the lab as a customer or a competitor.
     value: 4
     value_reason: A regional maker of printed medical devices; its spine work is not confirmed.
-    confidence: partly verified
+    confidence: verified
     sources:
-      - https://3dprint.com/308737/3d-systems-brings-3d-printed-vsp-peek-cranial-implant-to-the-u-s-with-fda-clearance/
-      - https://www.sme.org/technologies/articles/2020/october/3d-systems-announces-fda-clearance-for-products/
-      - https://3dprint.com/329638/walter-reed-to-make-point-of-care-medical-devices/
+      - https://www.accessdata.fda.gov/cdrh_docs/pdf23/K231834.pdf
+      - https://www.accessdata.fda.gov/cdrh_docs/pdf19/K192192.pdf
+      - https://www.3dsystems.com/press-releases/3d-systems-enables-first-fda-clearance-implant-point-care-institution
     notes: >-
-      Its stronger tie is to I3 (see that row). Its clearances and the work for Walter Reed are from trade press
-      (SME, 3DPrint.com).
+      Its stronger tie is to I3 (see that row). The Walter Reed work is 3D Systems' own account; DHA's article on the
+      plate names no company.
 
   - part_id: I1-interbody-cage
     target: Reliance Medical Systems
@@ -1831,11 +1834,12 @@ targets:
     region: intermountain-west
     target_type: patient-specific-device-maker
     relation_to_part: >-
-      makes patient-specific devices: its Littleton site plans surgeries and prints patient-specific devices,
-      including FDA-cleared titanium surgical guides (2020), the VSP PEEK cranial implant (2024) and a titanium
-      palatal splint (K261826, June 2026, a change from a polymer splint), and it assisted Walter Reed with the
-      regulatory process, process control and design optimization for its printed titanium cranial plate
-      (K253116, 2026).
+      makes patient-specific devices: its Littleton healthcare business plans surgeries and 3D prints models, guides
+      and splints (VSP System), with FDA clearances for titanium alloy cutting and drilling guides (K192192, 2020),
+      the VSP PEEK cranial implant, designed for each patient and printed by material extrusion (K231834, 2024), and a
+      titanium palatal splint (K261826, June 2026, a change from a polymer splint). It says it provided expertise in
+      process controls, device design optimization, additive manufacturing workflows and regulatory strategy for
+      Walter Reed's printed titanium cranial plate (K253116; 3D Systems release, July 2026).
     role_to_approach: Head of VSP (virtual surgical planning) operations or of healthcare R&D
     email_hook: >-
       Your Littleton team plans and prints patient-specific devices one case at a time, the same lot-of-one problem
@@ -1849,15 +1853,15 @@ targets:
     likelihood_reason: Colorado; a printer maker may treat the lab as a customer or competitor.
     value: 5
     value_reason: Designs and prints patient-specific devices in the region.
-    confidence: partly verified
+    confidence: verified
     sources:
       - https://www.accessdata.fda.gov/cdrh_docs/pdf26/K261826.pdf
-      - https://3dprint.com/308737/3d-systems-brings-3d-printed-vsp-peek-cranial-implant-to-the-u-s-with-fda-clearance/
-      - https://www.sme.org/technologies/articles/2020/october/3d-systems-announces-fda-clearance-for-products/
-      - https://3dprint.com/329638/walter-reed-to-make-point-of-care-medical-devices/
+      - https://www.accessdata.fda.gov/cdrh_docs/pdf23/K231834.pdf
+      - https://www.accessdata.fda.gov/cdrh_docs/pdf19/K192192.pdf
+      - https://www.3dsystems.com/press-releases/3d-systems-enables-first-fda-clearance-implant-point-care-institution
     notes: >-
-      K261826's summary does not state how the titanium splint is made. The surgical-guide and PEEK cranial-implant
-      clearances and the work for Walter Reed are from trade press (SME, 3DPrint.com).
+      K261826's summary does not state how the titanium splint is made. The Walter Reed work is 3D Systems' own
+      account; DHA's article on the plate names no company.
 
   - part_id: I3-patient-specific
     target: US Army 3D Medical Applications Center (Walter Reed)

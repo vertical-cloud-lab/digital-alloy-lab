@@ -1,5 +1,4 @@
 url,files,result,how,runner_http,checked
-https://3dprint.com/308737/3d-systems-brings-3d-printed-vsp-peek-cranial-implant-to-the-u-s-with-fda-clearance/,loi_targets.yaml,ok,runner,200,2026-12-23
 https://3dprint.com/329638/walter-reed-to-make-point-of-care-medical-devices/,loi_targets.yaml,ok,runner,200,2026-12-23
 https://3dprintingindustry.com/news/how-siemens-energy-is-using-additive-manufacturing-to-take-hydrogen-operation-of-gas-turbines-to-100-by-2030-229762/,loi_targets.yaml,ok,runner,200,2026-12-23
 https://accessgudid.nlm.nih.gov/devices/00840067208458,loi_targets.yaml,ok,runner,200,2026-12-23
@@ -82,6 +81,7 @@ https://world-nuclear-news.org/articles/3d-printed-components-in-service-at-tva-
 https://world-nuclear-news.org/articles/fuel-assemblies-with-3d-printed-bottom-nozzles-tes,loi_targets.yaml,ok,runner,200,2026-12-23
 https://world-nuclear-news.org/articles/next-generation-fuel-for-palo-verde,loi_targets.yaml,ok,runner,200,2026-12-23
 https://www-pub.iaea.org/MTCD/Publications/PDF/PUB1864_web.pdf,loi_targets.yaml,ok,"runner; read Table 3 of IAEA NF-T-2.5 (debris 33.7 % of identified PWR fuel failures, 2011-2015)",206,2026-12-23
+https://www.3dsystems.com/press-releases/3d-systems-enables-first-fda-clearance-implant-point-care-institution,loi_targets.yaml,ok,runner,206,2026-12-23
 https://www.accessdata.fda.gov/cdrh_docs/pdf14/K142112.pdf,loi_targets.yaml,ok,runner,206,2026-12-23
 https://www.accessdata.fda.gov/cdrh_docs/pdf14/K143258.pdf,loi_targets.yaml,ok,runner,206,2026-12-23
 https://www.accessdata.fda.gov/cdrh_docs/pdf15/K152304.pdf,loi_targets.yaml,ok,runner,206,2026-12-23
@@ -95,6 +95,7 @@ https://www.accessdata.fda.gov/cdrh_docs/pdf18/K182477.pdf,loi_targets.yaml,ok,r
 https://www.accessdata.fda.gov/cdrh_docs/pdf18/K183064.pdf,loi_targets.yaml,ok,runner,206,2026-12-23
 https://www.accessdata.fda.gov/cdrh_docs/pdf19/K191243.pdf,loi_targets.yaml,ok,runner,206,2026-12-23
 https://www.accessdata.fda.gov/cdrh_docs/pdf19/K192115.pdf,loi_targets.yaml,ok,runner,206,2026-12-23
+https://www.accessdata.fda.gov/cdrh_docs/pdf19/K192192.pdf,loi_targets.yaml,ok,runner,206,2026-12-23
 https://www.accessdata.fda.gov/cdrh_docs/pdf20/K202034.pdf,loi_targets.yaml,ok,runner,206,2026-12-23
 https://www.accessdata.fda.gov/cdrh_docs/pdf20/K202266.pdf,loi_targets.yaml,ok,runner,206,2026-12-23
 https://www.accessdata.fda.gov/cdrh_docs/pdf21/K213493.pdf,loi_targets.yaml,ok,runner,206,2026-12-23
@@ -102,6 +103,7 @@ https://www.accessdata.fda.gov/cdrh_docs/pdf22/K221162.pdf,loi_targets.yaml,ok,r
 https://www.accessdata.fda.gov/cdrh_docs/pdf22/K223024.pdf,loi_targets.yaml,ok,runner,206,2026-12-23
 https://www.accessdata.fda.gov/cdrh_docs/pdf22/K223513.pdf,loi_targets.yaml,ok,runner,206,2026-12-23
 https://www.accessdata.fda.gov/cdrh_docs/pdf23/K230398.pdf,loi_targets.yaml,ok,runner,206,2026-12-23
+https://www.accessdata.fda.gov/cdrh_docs/pdf23/K231834.pdf,loi_targets.yaml,ok,runner,206,2026-12-23
 https://www.accessdata.fda.gov/cdrh_docs/pdf23/K233807.pdf,loi_targets.yaml,ok,runner,206,2026-12-23
 https://www.accessdata.fda.gov/cdrh_docs/pdf23/K234035.pdf,loi_targets.yaml,ok,runner,206,2026-12-23
 https://www.accessdata.fda.gov/cdrh_docs/pdf24/K240416.pdf,loi_targets.yaml,ok,runner,206,2026-12-23
@@ -167,7 +169,6 @@ https://www.psm.com/psm-partners-with-eos/,loi_targets.yaml,ok,runner,200,2026-1
 https://www.restor3d.com/company/about-us/,loi_targets.yaml,ok,"runner, plain GET with a browser user agent (the checker's request got 403); read that it does all design and most manufacturing in-house",200,2026-12-23
 https://www.ri.se/en/expanding-nuclear-power-layer-by-layer,loi_targets.yaml,ok,runner,200,2026-12-23
 https://www.sgs.com/en/news/2026/01/sgs-successfully-closes-applied-technical-services-acquisition,loi_targets.yaml,ok,runner,200,2026-12-23
-https://www.sme.org/technologies/articles/2020/october/3d-systems-announces-fda-clearance-for-products/,loi_targets.yaml,ok,runner,200,2026-12-23
 https://www.turbomachinerymag.com/view/utah-hydrogen-project-links-storage-gas-turbines-and-transmission,loi_targets.yaml,ok,runner,200,2026-12-23
 https://xtantmedical.com/product/fortilink-c-ibf-with-tiplus-technology/,loi_targets.yaml,ok,runner,200,2026-12-23
 https://xtantmedical.com/product/fortilink-tc-ibf-with-tiplus-technology/,loi_targets.yaml,ok,runner,200,2026-12-23
