@@ -9,6 +9,7 @@ aerospace wave's market/part_volumes.csv (issue 570, PR 591).
 #   energy PR 618 @74b8cb1, medical implants PR 600 @d9554d5, nuclear fission PR 589 @d9014e4,
 #   cross-field synthesis PR 630 @91b692d (ANCHORS_NEXT.md, anchors/anchor_inputs.csv).
 GH = "https://github.com/vertical-cloud-lab/digital-alloy-lab/blob"
+EDISON_SHA = "1737396f"  # the commit that added this thread's Edison answers (edison/)
 
 SOURCES = {
     # --- this repo: field threads and synthesis -------------------------------------------------------------------
@@ -220,6 +221,78 @@ SOURCES = {
                           url="https://nrds.inl.gov/dataset/ae5f9832-9b89-4809-892c-39e0ba2f30a5/resource/1cbdadd5-140d-40c7-b1c0-43dd3a2ef14e/download/swartz-rte-presentation-annual-program-review-5.6.2026.pdf",
                           used_for="FY2025 RTE calls: 52 awards from 161 proposals"),
     # --- shared method ----------------------------------------------------------------------------------------------
+    # --- Edison literature answers (this thread; committed under edison/) and the primary papers they surfaced --------
+    "edison_e1": dict(title="Edison literature answer: hydrogen-ready premix burners (e1_h2burner)", org="Edison Scientific, PaperQA3 high",
+                      date="2026-12-23", url=f"{GH}/{EDISON_SHA}/market/cross-field/edison/e1_h2burner.md",
+                      used_for="cross-checks: about 200 heavy-duty units a year x 84-96 nozzles; 15,000-32,000 nozzle service events a year; "
+                               "no public burner price; Hillabee's turbine and blend"),
+    "edison_i1": dict(title="Edison literature answer: porous titanium interbody cages (i1_cage)", org="Edison Scientific, PaperQA3 high",
+                      date="2026-12-23", url=f"{GH}/{EDISON_SHA}/market/cross-field/edison/i1_cage.md",
+                      used_for="470,000-650,000 interbody devices a year (est.); printed titanium the majority of metal cages (inference); "
+                               "contract printers; manufacturing cost $50-500 a cage (est.)"),
+    "edison_e2": dict(title="Edison literature answer: cooled first-stage vanes and nozzle segments (e2_vane)", org="Edison Scientific, PaperQA3 high",
+                      date="2026-12-23", url=f"{GH}/{EDISON_SHA}/market/cross-field/edison/e2_vane.md",
+                      used_for="about 1,760 hot-gas-path inspections a year (est.); 22-32 first-stage segments a set; 30-50 % replaced "
+                               "at each; 7F set $1.5-3M at OEM prices (trade-press est.); printed share under 5 % (est.)"),
+    "edison_n2": dict(title="Edison literature answer: irradiation-test capsules (n2_capsule)", org="Edison Scientific, PaperQA3 high",
+                      date="2026-12-23", url=f"{GH}/{EDISON_SHA}/market/cross-field/edison/n2_capsule.md",
+                      used_for="HFIR, ATR and MITR position-cycle ceilings; 100-300 HFIR rabbits a year (est.); NSUF award counts"),
+    "edison_i3": dict(title="Edison literature answer: patient-specific CMF and talus implants (i3_psi)", org="Edison Scientific, PaperQA3 high",
+                      date="2026-12-23", url=f"{GH}/{EDISON_SHA}/market/cross-field/edison/i3_psi.md",
+                      used_for="cranioplasty, mandible and orbital volumes and printed shares (est.); PSI lead times; talus HDE has no public "
+                               "distribution count"),
+    "edison_n1": dict(title="Edison literature answer: debris-filtering bottom nozzles (n1_debris)", org="Edison Scientific, PaperQA3 high",
+                      date="2026-12-23", url=f"{GH}/{EDISON_SHA}/market/cross-field/edison/n1_debris.md",
+                      used_for="US and world reload estimates (cross-check); bottom nozzle 1-5 % of fabrication cost (est.); debris "
+                               "share of failures; US failed cores a year"),
+    "edison_qual": dict(title="Edison literature answer: qualification cost, time and value (qual_value)", org="Edison Scientific, PaperQA3 high",
+                        date="2026-12-23", url=f"{GH}/{EDISON_SHA}/market/cross-field/edison/qual_value.md",
+                        used_for="510(k) clearance 5.5 months on average; test package $50-250K (est.); replacement energy $95-104/MWh"),
+    "harper2024": dict(title="Hydrogen co-firing demonstration in a Siemens SGT6-6000G at Constellation's Hillabee station (J Eng Gas Turbines Power)",
+                       org="Harper et al., EPRI, Constellation, Siemens Energy", date="2024", url="https://doi.org/10.1115/1.4067181",
+                       used_for="Hillabee: one of two SGT6-6000G units ran up to 38.8 vol% hydrogen on unaltered combustion hardware (via edison_e1)"),
+    "barlock2026": dict(title="Power plant supply chains (DOE report)", org="Barlock et al., Argonne National Laboratory", date="2026",
+                        url="https://doi.org/10.2172/17014359",
+                        used_for="advanced investment castings for hot-section parts take 60-90+ weeks; gas-turbine waits up to seven years (via edison_e1, edison_e2)"),
+    "tripoli2023": dict(title="Additive manufacturing gas turbine high pressure nozzle (NovaLT12 first-stage sectors in NP110)", org="Tripoli et al., Baker Hughes",
+                        date="2023", url="",
+                        used_for="5 printed first-stage nozzle sectors of 22 ran more than 20,000 h in a commercial NovaLT12 (via edison_e2)"),
+    "lindback2023": dict(title="Development and validation under engine operation environment of additively manufactured hot turbine parts (ASME GT2023-103771)",
+                         org="Lindback et al., Siemens Energy", date="2023-06", url="https://doi.org/10.1115/gt2023-103771",
+                         used_for="SGT-800 printed vane 1: more than 20 % less cooling air, 56 C lower mean metal temperature (via edison_e2)"),
+    "locke2025": dict(title="Development of hydrogen burner for FT4000 aeroderivative engine (final report)", org="Locke, Mitsubishi Power Aero, DOE",
+                      date="2025", url="https://doi.org/10.2172/3009655",
+                      used_for="a hydrogen burner development program cost $3.73M (DOE $2.53M, industry $1.2M): 11 concepts, 6 rig-tested, 2 chosen (via edison_e1)"),
+    "list2025": dict(title="Design and demonstration of additively manufactured irradiation capsule components (Nuclear Technology)",
+                     org="List et al., ORNL", date="2025", url="https://doi.org/10.1080/00295450.2025.2504734",
+                     used_for="20 sets of LPBF 316L capsule parts printed on one plate in 17 hours (via edison_n2)"),
+    "petrie2017": dict(title="Nuclear Science User Facility irradiations in HFIR (rabbit and target positions)", org="Petrie et al., ORNL",
+                       date="2017", url="",
+                       used_for="HFIR: about 7 cycles a year, up to 267 rabbit and 30 target positions (via edison_n2)"),
+    "do2023": dict(title="Rates of operative complications after synthetic and autologous cranioplasty (J Neurosurg)", org="Do et al., HCUP NRD",
+                   date="2023", url="https://doi.org/10.3171/2022.4.jns22301",
+                   used_for="about 1,344 adult elective post-stroke and post-TBI cranioplasties a year in the US, 2015-2018 (via edison_i3)"),
+    "kormi2026": dict(title="Patient-specific implants are cost-effective in orbital reconstruction (J Plastic Surgery and Hand Surgery)",
+                      org="Kormi et al., Helsinki University Hospital", date="2026", url="https://doi.org/10.2340/jphs.v61.46676",
+                      used_for="hospital prices: patient-specific titanium orbital implant EUR 917.60, preformed stock plate EUR 667.60, "
+                               "titanium mesh EUR 595.70 (via edison_i3)"),
+    "peel2022": dict(title="A new design process intervention to promote efficient, evidenced, and safe development of patient-specific implants (thesis)",
+                     org="Peel, Cardiff Metropolitan University", date="2022", url="https://doi.org/10.25401/cardiffmet.10099418.v1",
+                     used_for="PSI lead times: DePuy Synthes about 15 days, Stryker 14 working days, KLS Martin 12-22 days; 7 working days best case (via edison_i3)"),
+    "lawless2022": dict(title="Review of cost analyses of virtual surgical planning in head and neck reconstruction", org="Lawless et al.",
+                        date="2022", url="https://doi.org/10.20517/2347-9264.2021.108",
+                        used_for="VSP saves 67.4 OR minutes, $3,201.50 a case (via edison_i3)"),
+    "rudling2024": dict(title="Fuel reliability assessment through radiochemistry analysis", org="Rudling et al., from IAEA data", date="2024", url="",
+                        used_for="debris fretting caused 33.7 % of identified PWR and 66.0 % of BWR fuel failures worldwide in 2011-2015 (via edison_n1)"),
+    "faulkner2022": dict(title="Fuel failures: recent experience and their mitigation", org="Faulkner et al., EPRI", date="2022", url="",
+                         used_for="US fleet 2014-2019: 2-5 PWR and 4-7 BWR cores a year with failed rods, debris the dominant cause (via edison_n1)"),
+    "shropshire2009": dict(title="Advanced fuel cycle cost basis", org="Shropshire et al., INL", date="2009", url="https://doi.org/10.2172/911948",
+                           used_for="LWR fabrication $200-300/kgU (PWR) and $250-350/kgU (BWR), 2007 USD: about $115-138K a PWR assembly (via edison_n1)"),
+    "klinger2003": dict(title="Experience and reliability of Framatome ANP's PWR and BWR fuel", org="Klinger et al., IAEA technical meeting", date="2003", url="",
+                        used_for="no debris failures in PWR fuel with TRAPPER or FUELGUARD filtering bottom nozzles (via edison_n1)"),
+    "peters2026": dict(title="Clearance time and effective patent term in medical devices (preprint)", org="Peters", date="2026",
+                       url="https://doi.org/10.21203/rs.3.rs-11021405/v1",
+                       used_for="510(k) clearance takes 5.5 months on average, 10.4 months at the 90th percentile (via edison_qual)"),
     "peralta2016": dict(title="Towards rapid qualification of powder-bed laser additively manufactured parts (Integrating Materials and Manufacturing Innovation 5)",
                         org="Honeywell Aerospace et al., DARPA Open Manufacturing", date="2016", url="https://doi.org/10.1186/s40192-016-0052-5",
                         used_for="the faster-qualification cuts: 40 % of qualification time and 20 % of its cost (same as PR 591)"),
@@ -275,7 +348,7 @@ def e1_rows():
                      "temperature), then engine validation; printed IN718 to ASTM F3055 and OEM material specifications; no certifying body",
           evidence="unit counts and burners per unit primary (orders, OEM pages); replacement rate and every price are estimates (no public burner price)",
           status="estimate",
-          sources="anchors_next;anchor_inputs;energy_anchors;turbomag_2024;spglobal_2025;siemens_fy2025;gev_ar2025;mhi_m501j;lund_sgt800;powermag_sgt800;lfw_gt;gev_netl2024;eia_h2_2024;mhi_ipp",
+          sources="anchors_next;anchor_inputs;energy_anchors;turbomag_2024;spglobal_2025;siemens_fy2025;gev_ar2025;mhi_m501j;lund_sgt800;powermag_sgt800;lfw_gt;gev_netl2024;eia_h2_2024;mhi_ipp;edison_e1;locke2025;barlock2026",
           method="units est. (sum of the three counted rows): new-unit burners 6,300 / 10,800 / 17,600 + replacements and rebuilt tips "
                  "6,300 / 10,100 / 15,100 + research rigs 5 / 20 / 60. Price est.: the field's $10K-40K per burner (no public price), set per "
                  "row and averaged here weighted by units (see the price arithmetic below). Conventional est. 1.2x printed "
@@ -283,7 +356,12 @@ def e1_rows():
                  "burner and 90 % shorter for printed tip repair (lfw_gt) against 20-44 weeks conventional",
           notes="The field file sized one model (SGT-800: 30 burners x about 100 new units a year, plus repairs). This row widens it to all "
                 "premix gas turbines. New units and replacements are each about half of the mid total; hydrogen retrofit kits are still a "
-                "small part of the replacements (the US hydrogen fleet is about 200 burners, row below)."),
+                "small part of the replacements (the US hydrogen fleet is about 185 burners, row below). Cross-checks from Edison (edison_e1): "
+                "about 200 heavy-duty units a year x 14-16 cans x 6 nozzles = 17,000-19,000 nozzles, or about 3,000 cans, from heavy-duty "
+                "frames alone (this row also counts industrial and aeroderivative units, by burner); a combustion inspection every "
+                "8,000-12,000 h services every can, 15,000-32,000 service events a year, of which this row counts only the "
+                "replacements and rebuilds. Edison found no public burner price either. A public hydrogen-burner development "
+                "program (FT4000, 11 concepts, 6 rig-tested) cost $3.73M (locke2025)."),
         r("E1-h2-burner", "gas-turbine OEMs", "end buyer and maker (prints in-house)", 1, "market family", E1_NEW,
           example_buyers="Siemens Energy (194 gas turbines sold in FY2025), GE Vernova (41 heavy-duty and 18 aeroderivative orders in Q4 2025), "
                          "Mitsubishi Power (M501JAC: 16 cans), Ansaldo Energia, Baker Hughes, Solar Turbines, Doosan Enerbility, Kawasaki, MAN",
@@ -316,17 +394,17 @@ def e1_rows():
           method="est.: a handful of hydrogen burner rigs, each printing a few variants a year (HYFLEXPOWER made and rig-tested 26 burner variants)",
           notes="This is the anchor part itself: a rig article, so its own volume is tiny and the market value sits in the rows above."),
         r("E1-h2-burner", "plant owners (US fleet with announced hydrogen blending)", "end buyer (subset of the rows above; not added)", 0,
-          "market family", (110, 170, 230),
+          "market family", (120, 185, 250),
           example_buyers="Intermountain Power Agency (IPP Renewed, Delta UT: 2 x M501JAC, 30 % at start, 100 % by 2045), Entergy Texas "
                          "(Orange County: 2 x M501JAC), Kindle Energy / Blackstone (Magnolia LA: 7HA.03, up to 50 %), Long Ridge (OH: 7HA.02), "
                          "LADWP (Scattergood, 2 units), Duke Energy (DeBary FL: 7E at 100 %), Georgia Power (McDonough: M501G, 20 % test), "
-                         "NYPA (Brentwood: LM6000, 44 % test), Constellation (Hillabee AL: 38 % test)",
+                         "NYPA (Brentwood: LM6000, 44 % test), Constellation (Hillabee AL: SGT6-6000G, 38.8 % test)",
           unit_counted="burners installed in the US units with announced hydrogen plans or tests (one-time count, not per year)",
           evidence="plants and blends primary (EIA, OEM pages); burners per unit partly estimates", status="sourced (plants); estimate (burner counts)",
-          sources="eia_h2_2024;mhi_ipp;mhi_m501j;ge_magnolia;pgj_magnolia;ge_longridge;ge_debary",
+          sources="eia_h2_2024;mhi_ipp;mhi_m501j;ge_magnolia;pgj_magnolia;ge_longridge;ge_debary;harper2024;edison_e1",
           method="est.: see data/e1_us_h2_fleet.csv. New units (IPP Renewed 32, Orange County 32, Magnolia 12, Long Ridge 12, Scattergood "
-                 "about 24) = about 112 burners; retrofits and tests (DeBary 10, McDonough 16, Brentwood 30) = about 56; mid 170. Split "
-                 "two-thirds new units, one-third retrofit",
+                 "about 24) = about 112 burners; retrofits and tests (DeBary 10, McDonough 16, Brentwood 30, Hillabee 16) = about 72; "
+                 "mid 185 (first draft 170, before Hillabee's turbine was found). Split about 60 % new units, 40 % retrofits and tests",
           notes="Not a yearly volume. It is the installed base whose burners will be replaced at each combustion inspection, and the "
                 "plants most likely to buy hydrogen upgrades as blends rise."),
         r("E1-h2-burner", "AM service bureaus", "maker for others (subset; not added)", 0, "market family", (300, 1000, 3000),
@@ -349,7 +427,7 @@ I1 = dict(part_id="I1-interbody-cage", part_short="porous Ti interbody cage", co
                         "metal), lumbar and cervical; 120 printed cage products are FDA-cleared in the implants catalog",
           material="Ti-6Al-4V ELI (ASTM F3001 for powder-bed fusion); incumbents: machined PEEK and titanium, titanium-coated PEEK, tantalum")
 I1_TOT = (250000, 330000, 450000)
-I1_PRINTED = (87500, 165000, 315000)  # printed share 35 / 50 / 70 %
+I1_PRINTED = (100000, 181500, 360000)  # printed share 40 / 55 / 80 % of metal cages
 
 
 def i1_rows():
@@ -362,23 +440,26 @@ def i1_rows():
           incumbent_supplier_process="Printed (LPBF or EBM, Ti-6Al-4V ELI) in-house by the large makers (Stryker in Cork, Ireland) or by "
                                      "contract manufacturers (Lincotek, Tecomet, Orchid, Marle, Croom Medical, 3D Systems, Oerlikon, PrinterPrezz, "
                                      "others); conventional cages are machined PEEK or titanium, or titanium-coated PEEK",
-          unit_counted="metal interbody cages implanted a year in the US, any route (printed share est. 35-70 %)",
+          unit_counted="metal interbody cages implanted a year in the US, any route (printed share est. 40-80 %)",
           price_am=(2000, 3000, 5000), price_conv=(2000, 3000, 5000), lead_am=(4, 8), lead_conv=(4, 12),
           qual_difficulty_1to5=3,
           qual_route="FDA 510(k) (product codes MAX and ODP) under FDA's 2017 guidance on additively manufactured devices: worst-case "
                      "size and build orientation, ASTM F2077 static and dynamic tests, F2267 subsidence, F3001 powder and material, "
-                     "ISO 10993 biocompatibility, cleaning validation; each line extension argued against the worst case",
+                     "ISO 10993 biocompatibility, cleaning validation; each line extension argued against the worst case. Clearance takes 5.5 "
+                     "months on average, 10.4 at the 90th percentile (peters2026); the test package est. $50-250K (edison_qual)",
           evidence="fusion stays and material shares primary (HCUP, ONN purchase orders); cages per procedure, outpatient share, printed "
                    "share and prices are estimates", status="sourced (stays, shares); estimate (units, prices)",
-          sources="anchors_next;hcup_2018;dykhouse2025;tritanium_cost;implants_anchors;anchor_inputs;openfda_510k;imp_catalog;4web_100k;4web_3k;fda_am_2017",
+          sources="anchors_next;hcup_2018;dykhouse2025;tritanium_cost;implants_anchors;anchor_inputs;openfda_510k;imp_catalog;4web_100k;4web_3k;fda_am_2017;edison_i1;edison_qual;peters2026",
           method="units est.: 455,500 inpatient fusion stays (2018) x 1.15 for outpatient fusions = 524,000 procedures x 65 % with an "
                  "interbody device x 1.5 cages = 511,000 cages x 65 % metal (ONN, 2022) = 332,000, rounded to 330,000; low and high are the "
-                 "field's 250,000 and 450,000. Price est.: no free source gives a per-cage price; allograft fell to $2,004 (2022) while metal "
+                 "field's 250,000 and 450,000. Cross-check: Edison's 470,000-650,000 interbody devices of all materials (from ONN's 1.1 million "
+                 "instrumented procedures, 73 % lumbar or cervical, 59 % with a cage) x 65 % metal = 305,000-423,000. Price est.: no free source gives a per-cage price; allograft fell to $2,004 (2022) while metal "
                  "and PEEK prices did not change significantly (ONN), so $2,000 is the floor; same range for printed and conventional "
                  "(printed Tritanium and PEEK gave the same direct surgery cost in a 228-patient study)",
-          notes="Printed share est. 35 / 50 / 70 % of metal cages: 120 cleared printed cage products from about 90 holders, with 33-47 "
+          notes="Printed share est. 40 / 55 / 80 % of metal cages: 120 cleared printed cage products from about 90 holders, with 33-47 "
                 "printed-cage 510(k) clearances a year in 2020-2026 (data/i1_cage_clearances_by_year.csv), and one mid-size printed maker "
-                "(4WEB) at 100,000 procedures by April 2025. No source publishes the share."),
+                "(4WEB) at 100,000 procedures by April 2025. No source publishes the share; Edison infers printed porous titanium is most of "
+                "ONN's 65 % metal (40-55 % of all interbody devices), which raised the first draft's 35 / 50 / 70 %."),
         r("I1-interbody-cage", "hospitals and ambulatory surgery centers", "end buyer", 1, "market family", I1_TOT,
           example_buyers="US hospitals and ASCs, mostly through group purchasing organizations; in the region: Intermountain Health, "
                          "University of Utah Health, HCA Mountain Division, Banner Health (hospital systems; their cage purchasing is not public)",
@@ -396,17 +477,18 @@ def i1_rows():
           price_am=(2000, 3000, 5000),
           evidence="maker list and states primary (openFDA); printed share an estimate", status="estimate",
           sources="openfda_510k;imp_catalog;4web_100k;xtant_fortilink",
-          method="est.: printed share 35 / 50 / 70 % of 250,000 / 330,000 / 450,000 = 87,500 / 165,000 / 315,000. Of the catalog's 120 "
+          method="est.: printed share 40 / 55 / 80 % of 250,000 / 330,000 / 450,000 = 100,000 / 181,500 / 360,000. Of the catalog's 120 "
                  "cleared products, 99 applicant names file from 20 US states and 7 countries (data/i1_cage_by_state.csv)"),
-        r("I1-interbody-cage", "contract manufacturers", "maker for others (subset; not added)", 0, "market family", (35000, 82500, 220000),
+        r("I1-interbody-cage", "contract manufacturers", "maker for others (subset; not added)", 0, "market family", (40000, 91000, 250000),
           example_buyers="Lincotek (Rubbiano, Italy and US sites), Tecomet, Orchid Orthopedic Solutions, Marle, Croom Medical, 3D Systems, "
                          "Oerlikon, PrinterPrezz, Amnovis",
           unit_counted="printed cages made a year for spine makers by contract printers (share of the printed cages)",
-          price_am=(150, 400, 800),
-          evidence="estimate (no public build price)", status="estimate", sources="implants_anchors;imp_catalog",
+          price_am=(100, 300, 600),
+          evidence="estimate (no public build price)", status="estimate", sources="implants_anchors;imp_catalog;edison_i1",
           method="est.: 40 / 50 / 70 % of printed cages made outside the brand owner (most of the about 90 holders are too small to run "
-                 "their own titanium LPBF lines). Price to the brand owner est. $150-800 a cage: a plate of 50-200 cages in 30-60 machine "
-                 "hours at $100-150 an hour, plus powder, support removal, machining, cleaning, CT sampling and packaging",
+                 "their own titanium LPBF lines), rounded. Price to the brand owner est. $100-600 a cage: a plate of 50-200 cages in 30-60 "
+                 "machine hours at $100-150 an hour, plus powder, support removal, machining, cleaning, CT sampling and packaging; "
+                 "Edison's estimate of the making cost is $50-200 at high volume and $200-500 at low volume (no primary source)",
           notes="This is the price a new printing route competes on: a few hundred dollars a cage, against a hospital price of thousands."),
     ]
 
@@ -421,8 +503,8 @@ E2 = dict(part_id="E2-cooled-vane", part_short="cooled row-1 vane segment", coun
                         "replacements at hot-gas-path inspections, any route (cast today)",
           material="cast IN738LC, IN939, Rene 80, MAR-M247, FSX-414 (Co); printable: IN939, ABD-900AM, NP110 (modified CM247LC class)")
 E2_SETS_NEW = (450, 600, 800)
-E2_SETS_REPL = (250, 500, 1000)
-E2_SEG = (24, 40, 60)
+E2_SETS_REPL = (450, 700, 1250)   # hot-gas-path inspections a year x share taking new row-1 sets
+E2_SEG = (22, 26, 32)              # row-1 segments per set
 E2_NEW = tuple(s * g for s, g in zip(E2_SETS_NEW, E2_SEG))
 E2_OEMSVC = tuple(round(s * 0.65 * g) for s, g in zip(E2_SETS_REPL, E2_SEG))
 E2_AFTER = tuple(round(s * 0.35 * g) for s, g in zip(E2_SETS_REPL, E2_SEG))
@@ -442,51 +524,58 @@ def e2_rows():
                                      "Siemens SGT-800 vane 1 and printed IN939 vanes (30,000 h), Baker Hughes NovaLT12 sectors (20,000 h)",
           unit_counted="first-stage vane or nozzle segments made a year worldwide (sets x segments per set), new engines plus "
                        "hot-gas-path replacements, any route; printed share today under 1 % (est.)",
-          price_am="auto", price_conv="auto", lead_am=(8, 16), lead_conv=(40, 80),
+          price_am="auto", price_conv="auto", lead_am=(8, 16), lead_conv=(40, 90),
           qual_difficulty_1to5=5,
           qual_route="OEM hot-section material specification with multi-year creep-rupture, LCF and TMF data, coating and cooling-flow "
                      "qualification, rig tests, then field validation across a hot-gas-path interval (24,000-32,000 h, about 3-4 years)",
           evidence="fleet and orders from OEM statements; sets per year, segments per set, prices and lead times are estimates",
           status="estimate",
-          sources="anchors_next;anchor_inputs;energy_anchors;gev_ar2025;gev_7f;turbomag_2024;spglobal_2025;epri_psm_2025;navrotsky2025;ornl_gt_2026;power_eng_nozzles;gt2023_abd900",
-          method="units est.: (new engines 450 / 600 / 800 + replacement sets 250 / 500 / 1,000) x 24 / 40 / 60 segments per set = "
-                 "16,800 / 44,000 / 108,000. Price est.: the field's $15K-60K per F-class segment, $1-3M a set (no public price); printed "
-                 "priced like cast (no public difference). Lead est.: 40-80 weeks for castings (hot-section blades and vanes are among the "
-                 "tightest constraints; turbine deliveries stretched to 5-7 years, ORNL 2026) against 8-16 weeks printed",
+          sources="anchors_next;anchor_inputs;energy_anchors;gev_ar2025;gev_7f;turbomag_2024;spglobal_2025;epri_psm_2025;navrotsky2025;ornl_gt_2026;power_eng_nozzles;gt2023_abd900;edison_e2;barlock2026;lindback2023;tripoli2023",
+          method="units est.: (new engines 450 / 600 / 800 + replacement sets 450 / 700 / 1,250) x 22 / 26 / 32 segments per set = "
+                 "19,800 / 33,800 / 65,600. Segments per set: 22 on the NovaLT12, 24 on GE 7F, 7HA and 9F and on Siemens and Mitsubishi "
+                 "F frames, about 32 on the SGT-800 (edison_e2, from OEM manuals and Tripoli 2023). Price est.: $1-3M a set at OEM prices "
+                 "(the field's range; Edison's trade-press estimate for a 7F set is $1.5-3M), so $45K-125K a segment as a spare, less as a "
+                 "foundry price in a new engine and 30-50 % less from the aftermarket; printed priced like cast (no public difference). "
+                 "Lead: 60-90+ weeks for advanced hot-section castings (barlock2026), 40 weeks for simpler equiaxed parts (est.), "
+                 "against 8-16 weeks printed (est.)",
           notes="The synthesis counted only replacement sets (100-1,750 a year, $100M-5.25B). This row adds first-fill sets for new "
-                "engines, so its spend is higher; replacements alone are 6,000 / 20,000 / 60,000 segments."),
+                "engines, so its spend is higher; replacements alone are 9,900 / 18,200 / 40,000 segments. First draft (02:41 UTC) "
+                "used 24 / 40 / 60 segments a set and 250 / 500 / 1,000 replacement sets; Edison's answer narrowed both."),
         r("E2-cooled-vane", "gas-turbine OEMs", "end buyer and maker (new engines; cast by foundries)", 1, "market family", E2_NEW,
           example_buyers="GE Vernova, Siemens Energy, Mitsubishi Power, Ansaldo Energia, Baker Hughes, Solar Turbines, Doosan",
           unit_counted="row-1 segments in new engines a year (new units x one set x segments per set)",
           price_am=(15000, 30000, 60000), price_conv=(15000, 30000, 60000),
-          evidence="orders primary; segments per set estimate", status="estimate", sources="turbomag_2024;spglobal_2025;siemens_fy2025",
-          method="est.: 450 x 24 = 10,800; 600 x 40 = 24,000; 800 x 60 = 48,000 (same new-unit counts as E1)"),
+          evidence="orders primary; segments per set estimate", status="estimate", sources="turbomag_2024;spglobal_2025;siemens_fy2025;edison_e2",
+          method="est.: 450 x 22 = 9,900; 600 x 26 = 15,600; 800 x 32 = 25,600 (same new-unit counts as E1). Price est.: a foundry's "
+                 "price to the OEM, below the spare-part price"),
         r("E2-cooled-vane", "plant owners (through OEM service agreements)", "end buyer (replacement at hot-gas-path inspections)", 1,
           "market family", E2_OEMSVC,
           example_buyers="utilities and IPPs on long-term service agreements: Vistra, NextEra, Southern Company, Duke Energy, Calpine, "
                          "Intermountain Power Agency (Mitsubishi Power units)",
           unit_counted="new row-1 segments bought a year for hot-gas-path replacements through the OEM",
-          price_am=(15000, 30000, 60000), price_conv=(15000, 30000, 60000),
-          evidence="fleet primary (GE claim); inspection and replacement rates estimates", status="estimate", sources="gev_ar2025;gev_7f;power_eng_nozzles",
-          method="est.: replacement sets 250 / 500 / 1,000 a year x 65 % through the OEM x 24 / 40 / 60 segments. Sets: about 8,000 "
-                 "heavy-duty units worldwide (est. from GE's about 7,000 gas turbines being about half the base) with a hot-gas-path "
-                 "inspection every 24,000-32,000 h (4-8 years at typical hours) gives about 1,000-2,000 inspections a year, of which "
-                 "est. 25-50 % take new row-1 sets rather than repaired ones (new segments cost about ten times a repair)"),
+          price_am=(45000, 80000, 125000), price_conv=(45000, 80000, 125000),
+          evidence="fleet primary (GE claim); inspection and replacement rates estimates", status="estimate", sources="gev_ar2025;gev_7f;power_eng_nozzles;edison_e2",
+          method="est.: replacement sets 450 / 700 / 1,250 a year x 65 % through the OEM x 22 / 26 / 32 segments. Sets: about 8,000 "
+                 "heavy-duty units worldwide x about 5,500 h a year / a hot-gas-path interval of about 25,000 h = about 1,760 "
+                 "inspections a year (edison_e2; range 1,500-2,500), of which 30-50 % of row-1 segments are replaced with new castings "
+                 "rather than repaired (edison_e2, from trade press and EPRI papers; new segments cost about ten times a repair): "
+                 "1,500 x 0.30 = 450, 1,760 x 0.40 = 700, 2,500 x 0.50 = 1,250 set-equivalents. Price est.: $1-3M a set at OEM spare "
+                 "prices / 22-24 segments = $45K-125K"),
         r("E2-cooled-vane", "aftermarket upgraders and independent service providers", "end buyer and maker (PMA replacement and upgrade sets)", 1,
           "market family", E2_AFTER,
           example_buyers="PSM (Hanwha; printed GTOP7 row-1 vanes), EthosEnergy, Sulzer, MTU Maintenance, Chromalloy, Allied Power Group; "
                          "their customers such as Vistra (Ontelaunee)",
           unit_counted="row-1 segments a year sold by non-OEM suppliers",
-          price_am=(15000, 30000, 60000), price_conv=(15000, 30000, 60000),
-          evidence="examples primary; share estimate", status="estimate", sources="epri_psm_2025;energy_anchors",
-          method="est.: 35 % of replacement sets x segments per set"),
+          price_am=(25000, 50000, 90000), price_conv=(25000, 50000, 90000),
+          evidence="examples primary; share estimate", status="estimate", sources="epri_psm_2025;energy_anchors;edison_e2",
+          method="est.: 35 % of replacement sets x segments per set. Price est.: 30-50 % below OEM spare prices (edison_e2, trade press)"),
         r("E2-cooled-vane", "foundries and AM suppliers", "maker for others (subset; not added)", 0, "market family", (50, 300, 1500),
           example_buyers="foundries: Howmet, Precision Castparts, Doncasters, CPP (GE Aerospace), Chromalloy; printed: Siemens Energy "
                          "(Finspang), PSM, Baker Hughes, and alloy licensors (Alloyed, Oerlikon, Carpenter, ATI)",
           unit_counted="printed row-1 segments a year (the printed share of the rows above)",
           evidence="examples primary; count estimate", status="estimate", sources="epri_psm_2025;navrotsky2025;energy_anchors",
           method="est.: a few engines a year take printed row-1 vanes (PSM's multiple installations; Siemens and Baker Hughes field "
-                 "validation) x 24-60 segments: 50-1,500, under 1 % of the mid total"),
+                 "validation) x 22-32 segments: 50-1,500, about 1 % of the mid total (Edison: under 5 % of replacements, est.)"),
     ]
 
 
@@ -499,7 +588,7 @@ N2 = dict(part_id="N2-irradiation-capsule", part_short="irradiation-test capsule
           market_family="capsules that hold specimens in US test reactors (HFIR rabbits, ATR drop-in and instrumented capsules, MITR "
                         "in-core capsules), any route and alloy",
           material="316H and 316L (printed); conventional: machined 6061 aluminum or stainless with welded end caps; also molybdenum, TZM, vanadium alloys")
-N2_HFIR, N2_ATR, N2_MITR = (300, 450, 600), (40, 100, 200), (2, 5, 10)
+N2_HFIR, N2_ATR, N2_MITR = (150, 350, 600), (40, 100, 200), (2, 5, 10)
 N2_TOT = tuple(a + b + c for a, b, c in zip(N2_HFIR, N2_ATR, N2_MITR))
 
 
@@ -518,10 +607,11 @@ def n2_rows():
                      "fabrication records, pressure-boundary analysis and burst or proof tests; no ASME code case (ORNL qualified printed "
                      "316H rabbits this way; the draft ASME III-5 code case for LPBF 316H covers structural uses)",
           evidence="HFIR count primary (ORNL); ATR and MITR counts and every price are estimates", status="sourced (HFIR); estimate (rest)",
-          sources="anchors_next;anchor_inputs;fission_anchors;ornl_tm_2025_3953;ornl_capsules_2025;doe_atr_facts;inl_irradiation_2024;mit_nrl_incore",
-          method="units est.: HFIR 300 / 450 / 600 + ATR 40 / 100 / 200 + MITR 2 / 5 / 10 = 342 / 555 / 810. Price: the unit-weighted "
+          sources="anchors_next;anchor_inputs;fission_anchors;ornl_tm_2025_3953;ornl_capsules_2025;doe_atr_facts;inl_irradiation_2024;mit_nrl_incore;edison_n2;list2025;petrie2017",
+          method="units est.: HFIR 150 / 350 / 600 + ATR 40 / 100 / 200 + MITR 2 / 5 / 10 = 192 / 455 / 810. Price: the unit-weighted "
                  "mean of the three reactor rows at each level (arithmetic below). Lead est.: weeks for a printed plate of 40 against "
-                 "months of machining, welding and records",
+                 "months of machining, welding and records (ORNL printed 20 sets of 316L capsule parts in 17 hours, list2025; FeCrAl "
+                 "rabbits took 3 months from assembly to insertion in 2017, edison_n2)",
           notes="Small market by money; its value is what the capsules carry (NSUF reactor-access awards average about $1.2 million each). "
                 "The printable share today is the steel high-temperature capsules; most HFIR rabbits are aluminum."),
         r("N2-irradiation-capsule", "test-reactor operators: ORNL (HFIR)", "end buyer and maker", 1, "exact part class", N2_HFIR,
@@ -529,9 +619,11 @@ def n2_rows():
                          "universities and industry",
           unit_counted="HFIR rabbits a year (hydraulic-tube and target-region)",
           price_am=(500, 1500, 3000), price_conv=(1000, 2500, 5000),
-          evidence="count primary (up to about 600 a year); prices estimates", status="sourced (count); estimate (price)",
-          sources="ornl_tm_2025_3953;ornl_capsules_2025;fission_anchors",
-          method="est. 300-600: 'as many as approximately 600 rabbits may be used in HFIR' a year (high), most aluminum. Printed price est. "
+          evidence="high primary (up to about 600 a year); low and mid estimates; prices estimates", status="sourced (high); estimate (rest)",
+          sources="ornl_tm_2025_3953;ornl_capsules_2025;fission_anchors;edison_n2;petrie2017",
+          method="est. 150 / 350 / 600: 'as many as approximately 600 rabbits may be used in HFIR' a year (high), most aluminum; "
+                 "Edison's estimate from documented campaigns of 6-18 rabbits each is 100-300 a year (low); the ceiling is 267 rabbit "
+                 "positions x 7 cycles = 1,869 position-cycles a year (petrie2017). First draft used 300 / 450 / 600. Printed price est. "
                  "$500-3,000 (field: a 40-capsule plate is $20-95 a capsule of machine time; finishing, welding, CT and NQA-1 records cost "
                  "more); conventional est. $1,000-5,000"),
         r("N2-irradiation-capsule", "test-reactor operators: INL (ATR, TREAT)", "end buyer and maker", 1, "market family", N2_ATR,
@@ -540,8 +632,9 @@ def n2_rows():
           unit_counted="ATR drop-in and instrumented capsules and TREAT capsules inserted a year",
           price_am=(10000, 30000, 100000), price_conv=(10000, 40000, 120000),
           evidence="positions and cycles primary; capsule counts and prices estimates", status="estimate",
-          sources="doe_atr_facts;inl_irradiation_2024;ornl_tm_2026_4722",
-          method="est.: 77 test positions, at power about 200 days a year in about four cycles; capsules often stay 1-4 cycles and many "
+          sources="doe_atr_facts;inl_irradiation_2024;ornl_tm_2026_4722;edison_n2",
+          method="est.: 77 test positions (9 flux traps and 68 reflector positions), at power about 200-250 days a year in four to six "
+                 "cycles (ceiling 77 x 6 = 462 position-cycles, edison_n2); capsules often stay 1-4 cycles and many "
                  "experiments hold several capsules: 40-200 inserted a year. Price est. $10K-120K a capsule (larger, longer, often "
                  "instrumented). No printed ATR capsule yet: printed 316H liners went to ATR in FY2026"),
         r("N2-irradiation-capsule", "test-reactor operators: MIT (MITR)", "end buyer and maker", 1, "market family", N2_MITR,
@@ -549,8 +642,9 @@ def n2_rows():
                          "AMBN), Kairos Power, TerraPower",
           unit_counted="MITR in-core capsules and sample assemblies a year",
           price_am=(10000, 25000, 50000), price_conv=(10000, 30000, 60000),
-          evidence="capacity primary; counts and prices estimates", status="estimate", sources="mit_nrl_incore;fission_anchors",
-          method="est.: up to three in-core facilities at once, each experiment months long: 2-10 capsules a year"),
+          evidence="capacity primary; counts and prices estimates", status="estimate", sources="mit_nrl_incore;fission_anchors;edison_n2",
+          method="est.: up to three in-core facilities at once, each experiment months long: 2-10 capsules a year (ceiling 3 "
+                 "positions x 4.7 cycles = 14 position-cycles a year, edison_n2)"),
         r("N2-irradiation-capsule", "DOE programs that fund irradiations", "funder (not added; units are experiments)", 0, "market family",
           (10, 20, 40),
           example_buyers="Nuclear Science User Facilities (NSUF; $34.5M FY2025, $45.5M FY2026), Advanced Materials and Manufacturing "
@@ -580,7 +674,7 @@ I3 = dict(part_id="I3-patient-specific", part_short="patient-specific CMF plate"
           market_family="patient-specific printed metal implants in the US: mandible reconstruction plates, orbital and midface "
                         "implants, cranial plates, and printed talus replacements (HDE)",
           material="CP Ti and Ti-6Al-4V (CMF); CoCr and Ti with TiN coating (talus)")
-I3_MAND, I3_ORB, I3_CRAN, I3_TAL = (800, 2000, 4000), (300, 1000, 2500), (200, 600, 1500), (50, 150, 400)
+I3_MAND, I3_ORB, I3_CRAN, I3_TAL = (500, 1200, 3000), (200, 600, 1500), (100, 300, 750), (50, 150, 400)
 I3_TOT = tuple(a + b + c + d for a, b, c, d in zip(I3_MAND, I3_ORB, I3_CRAN, I3_TAL))
 
 
@@ -601,12 +695,12 @@ def i3_rows():
           qual_route="510(k) for a patient-matched design envelope (FDA's 2017 AM guidance), then per-part verification that each "
                      "implant falls inside it; HDE for the talus devices (H200001, H230003); ISO 10993, ASTM F67/F136/F3001",
           evidence="HDE cap and holders primary; every count and price an estimate (no national count or public price)", status="estimate",
-          sources="anchors_next;implants_anchors;anchor_inputs;fda_hde;fda_h200001;fda_h230003;cranioplasty_cost;vsp_cost_model;acs_2025;fda_am_2017",
-          method="units est.: mandible 800 / 2,000 / 4,000 + orbit and midface 300 / 1,000 / 2,500 + cranial 200 / 600 / 1,500 + talus "
-                 "50 / 150 / 400 = 1,350 / 3,750 / 8,400. Price est.: set per indication and averaged weighted by units (arithmetic below); "
+          sources="anchors_next;implants_anchors;anchor_inputs;fda_hde;fda_h200001;fda_h230003;cranioplasty_cost;vsp_cost_model;acs_2025;fda_am_2017;edison_i3;do2023;kormi2026;peel2022",
+          method="units est.: mandible 500 / 1,200 / 3,000 + orbit and midface 200 / 600 / 1,500 + cranial 100 / 300 / 750 + talus "
+                 "50 / 150 / 400 = 850 / 2,250 / 5,650 (first draft: 1,350 / 3,750 / 8,400; Edison's lower printed shares cut it). Price est.: set per indication and averaged weighted by units (arithmetic below); "
                  "the conventional mean leaves out the talus, which has no device alternative. Conventional: a stock plate $1K-5K plus "
-                 "bending in surgery. Lead: 1.5-4 weeks from CT to implant (10 business "
-                 "days at one US center) against stock off the shelf",
+                 "bending in surgery. Lead: 1.5-4 weeks from CT to implant (DePuy Synthes about 15 days, Stryker 14 working days, KLS "
+                 "Martin 12-22 days, peel2022; 10 business days at one US center) against stock off the shelf",
           notes="The synthesis used 500-8,000 (8,000 is the HDE cap per indication). This row counts four indications separately; all "
                 "four counts are estimates, and a national count of patient-specific CMF implants is the main gap left."),
         r("I3-patient-specific", "hospitals: mandible reconstruction", "end buyer", 1, "exact part class", I3_MAND,
@@ -614,23 +708,32 @@ def i3_rows():
                          "of Colorado); makers KLS Martin (IPS), DePuy Synthes (TRUMATCH), Stryker",
           unit_counted="patient-specific mandible reconstruction plates a year (US)",
           price_am=(5000, 8000, 15000), price_conv=(1500, 3000, 5000),
-          evidence="cancer incidence primary; fractions estimates", status="estimate", sources="acs_2025;vsp_cost_model",
+          evidence="cancer incidence primary; fractions estimates", status="estimate", sources="acs_2025;vsp_cost_model;edison_i3;lawless2022",
           method="est.: about 59,660 oral cavity and pharynx cancers a year (ACS 2025) x 5-10 % needing a segmental mandibulectomy with "
-                 "bony reconstruction = 3,000-6,000, plus osteoradionecrosis, trauma and benign tumors; 25-60 % planned with a "
-                 "patient-specific plate: 800 / 2,000 / 4,000"),
+                 "bony reconstruction = 3,000-6,000, plus osteoradionecrosis, trauma and benign tumors (Edison: 3,000-5,000 a year); "
+                 "15-50 % with an implanted printed plate rather than a stock plate bent on a printed model (Edison: 10-30 %): "
+                 "500 / 1,200 / 3,000. Price est. $5K-15K a case (Edison's screening range; no public US price); VSP saves about "
+                 "67 OR minutes, $3,200 a case (lawless2022). Orthognathic patient-specific plates are not counted"),
         r("I3-patient-specific", "hospitals: orbital and midface", "end buyer", 1, "market family", I3_ORB,
           example_buyers="oral and maxillofacial and plastic surgery services; makers KLS Martin, Materialise, Stryker, DePuy Synthes",
           unit_counted="patient-specific orbital floor, wall and midface implants a year (US)",
-          price_am=(4000, 8000, 12000), price_conv=(1000, 2500, 4000),
-          evidence="estimate", status="estimate", sources="implants_anchors",
-          method="est.: a small share of orbital and midface reconstructions use printed patient-specific titanium"),
+          price_am=(1000, 4000, 8000), price_conv=(700, 1500, 4000),
+          evidence="one public price (Finland, 2026); counts estimates", status="sourced (low prices); estimate (rest)",
+          sources="implants_anchors;edison_i3;kormi2026",
+          method="est.: 15,000-20,000 orbital fracture repairs a year in the US (Edison's working estimate) x 1-5 % with a printed "
+                 "patient-specific implant = 150-1,000, plus midface: 200 / 600 / 1,500. Price: a Finnish hospital paid EUR 917.60 "
+                 "(about $1,000) for a patient-specific titanium orbital implant against EUR 667.60 for a preformed stock plate "
+                 "(kormi2026; the low prices); US prices est. several times higher (US stock orbital implants ranged $70-7,718 in "
+                 "one 2013-2016 study)"),
         r("I3-patient-specific", "hospitals: cranial plates", "end buyer", 1, "market family", I3_CRAN,
           example_buyers="neurosurgery services; makers CG Bio (K252251), Cusmedi (K254222), the US Army 3D MAC (K253116), and custom PEEK "
                          "makers as the incumbent",
           unit_counted="printed patient-specific titanium cranial plates a year (US)",
           price_am=(5000, 10000, 20000), price_conv=(1500, 3000, 5000),
-          evidence="cost study primary (Canada); count estimate", status="estimate", sources="cranioplasty_cost;implants_anchors",
-          method="est.: printed titanium is a minority of custom cranial implants (PEEK leads). The Canadian study's custom titanium "
+          evidence="cost study primary (Canada); count estimate", status="estimate", sources="cranioplasty_cost;implants_anchors;edison_i3;do2023",
+          method="est.: about 1,344 adult elective post-stroke and post-TBI cranioplasties a year (HCUP NRD 2015-2018, do2023; a "
+                 "floor), about 2,000-3,000 with all indications (est.), x 5-25 % printed titanium (Edison: 5-15 %) = 100 / 300 / 750 "
+                 "(first draft: 200 / 600 / 1,500). Printed titanium is a minority of custom cranial implants (PEEK leads). The Canadian study's custom titanium "
                  "cranioplasty cost about US$10,000 more than hand-shaped mesh (2014-15 costs), an upper bound on the implant's price"),
         r("I3-patient-specific", "hospitals: talus replacement (HDE)", "end buyer", 1, "market family", I3_TAL,
           example_buyers="foot and ankle surgeons; holders Paragon 28 (Englewood CO, now Zimmer Biomet; H200001) and restor3d (Durham NC; H230003)",
@@ -684,16 +787,21 @@ def n1_rows():
                      "targeted for 2028); vendor material specifications; NRC advanced manufacturing guidance",
           evidence="US loading primary (EIA); world total, prices and lead times estimates; assembly prices checked against two public "
                    "fuel contracts", status="sourced (US units); estimate (world, prices)",
-          sources="anchors_next;anchor_inputs;fission_anchors;eia_snf_tab2;eia_snf_tab3;wna_fab;wna_econ;ambn_flysheet;gnf_columbia;stp_westinghouse;iaea_fuel_failures;ans_nn_2010;power_eng_2012",
+          sources="anchors_next;anchor_inputs;fission_anchors;eia_snf_tab2;eia_snf_tab3;wna_fab;wna_econ;ambn_flysheet;gnf_columbia;stp_westinghouse;iaea_fuel_failures;ans_nn_2010;power_eng_2012;edison_n1;rudling2024;faulkner2022;shropshire2009;klinger2003",
           method="units: US PWR 3,130 + US BWR 4,000 (EIA core sizes x 2010-2017 discharge rates, fleet of 2026) + rest of world 11,900 "
                  "(field: about 19,000 worldwide) = 19,030 mid. Price est.: 3-10 % of an assembly's fabrication cost (WNA $300/kgU: about "
                  "$132K a PWR and $54K a BWR assembly) gives $4K-13K a PWR nozzle and $1.6K-5.4K a BWR tie plate. Rest-of-world rows take "
                  "the US PWR and BWR prices in the world's PWR:BWR mix; the total is the unit-weighted mean (arithmetic below); printed "
                  "Alloy 718 est. dearer than cast 304. Two public contracts agree with the WNA basis: Columbia's GNF reloads at about $90M for five (est. "
                  "$72K an assembly) and South Texas's Westinghouse fabrication at about $250M through license end (est. $96K an assembly "
-                 "in 2000 dollars)",
+                 "in 2000 dollars), and so does INL's cost basis: $200-300/kgU for PWR and $250-350/kgU for BWR fabrication (2007 USD), "
+                 "about $115-138K a PWR assembly (shropshire2009). Edison puts the bottom nozzle at 1-5 % of fabrication cost "
+                 "($1K-7K), below this row's 3-10 %; neither share has a primary source. Edison's own reload arithmetic gives "
+                 "4,900-7,800 US and 17,000-28,000 world assemblies a year, consistent with these rows",
           notes="Lead time matters little: fuel is ordered 18-24 months before a reload. The value is fewer debris failures (debris "
-                "fretting caused 33.7 % of identified PWR and 66 % of BWR failures in 2011-2015)."),
+                "fretting caused 33.7 % of identified PWR and 66 % of BWR failures in 2011-2015, rudling2024; the US fleet had 2-5 PWR and "
+                "4-7 BWR cores a year with failed rods in 2014-2019, debris the main cause, faulkner2022; Framatome reported no debris "
+                "failures in PWR fuel with its filtering bottom nozzles, klinger2003)."),
         r("N1-debris-filter", "utilities: US PWR", "end buyer (at each reload)", 1, "exact part class", N1_PWR,
           example_buyers="Southern Nuclear (Farley: AMBN lead test assemblies, 2024; Vogtle), Arizona Public Service (Palo Verde), "
                          "STP Nuclear Operating Co. (South Texas), Vistra (Comanche Peak), Evergy (Wolf Creek), PG&E (Diablo Canyon), Duke, "
@@ -758,11 +866,12 @@ BENEFIT = {
     "I1-interbody-cage": (round(38 * 0.5 * 100000 + 0.01 * I1_PRINTED[1] * 3000),
                           "est.: (a) line extensions: 38 printed-cage 510(k) clearances a year (2020-2026 mean of the cataloged products) "
                           "x 50 % that a twin over the design envelope spares a new worst-case test set x $100K (ASTM F2077 and F2267 "
-                          "set) = $1.9M; (b) a lattice or alloy that cuts revisions and subsidence worth 1 % of printed-cage spend "
-                          "(165,000 x $3K) = $4.95M; total $6.85M/yr"),
+                          "set; Edison's test-package estimate is $50-250K) = $1.9M; (b) a lattice or alloy that cuts revisions and "
+                          f"subsidence worth 1 % of printed-cage spend ({I1_PRINTED[1]:,} x $3K) = ${0.01 * I1_PRINTED[1] * 3000 / 1e6:.2f}M; "
+                          f"total ${(1.9e6 + 0.01 * I1_PRINTED[1] * 3000) / 1e6:.2f}M/yr"),
     "E2-cooled-vane": (round(40 * 3 * 6000 * 40),
                        "est.: a crack-free printable alloy near 50 % gamma prime lets printed in-wall-cooled vanes go to row 1: 40 "
-                       "engines a year (8 % of the 500 replacement sets) each gain about 3 MW (Siemens' printed vane 1 saved more than "
+                       "engines a year (about 6 % of the 700 replacement sets) each gain about 3 MW (Siemens' printed vane 1 saved more than "
                        "20 % of its cooling air; PSM's printed-vane upgrade added about 10 MW of gas-turbine output) for 6,000 h at "
                        "$40/MWh = $28.8M for each year's adopters"),
     "N2-irradiation-capsule": (round(20 * 1200000 * 0.10),
@@ -770,7 +879,7 @@ BENEFIT = {
                                "time from 20 irradiation experiments a year at about $1.2M each = $2.4M/yr"),
     "I3-patient-specific": (round(I3_TOT[1] * 1500),
                             "est.: per-part design and verification engineering cut by $1,500 an implant (an envelope check from "
-                            "in-process data instead of manual review) x 3,750 implants = $5.6M/yr"),
+                            f"in-process data instead of manual review) x {I3_TOT[1]:,} implants = ${I3_TOT[1] * 1500 / 1e6:.2f}M/yr"),
     "N1-debris-filter": (round(24 * 0.3 * 2000000),
                          "est.: about 24 debris-related failed assemblies a year worldwide (field: assemblies x failure rate x debris "
                          "share) x 30 % avoided by a finer filter that a qualified strut-scale alloy and process allow x $2M each "
@@ -827,8 +936,8 @@ E1_US_H2_FLEET = [
      "tested", "eia_h2_2024"),
     ("Brentwood", "New York Power Authority", "NY", "GE LM6000", 1, 30, "est.", "5 % to 44 % (test, September 2022)", "retrofit test",
      "tested", "eia_h2_2024"),
-    ("Hillabee Energy Center", "Constellation", "AL", "not found", 1, None, "", "up to 38 % (test, May 2023)", "retrofit test",
-     "tested", "eia_h2_2024"),
+    ("Hillabee Generating Station", "Constellation", "AL", "Siemens SGT6-6000G (one of two units tested)", 1, 16, "est.",
+     "up to 38.8 % (test, 2023)", "retrofit test", "tested on unaltered combustion hardware", "eia_h2_2024;harper2024"),
 ]
 
 # N1: buyer table, starting with the region's plant. Core sizes from EIA Table 2; assemblies a year = core x 0.282 (PWR) or
