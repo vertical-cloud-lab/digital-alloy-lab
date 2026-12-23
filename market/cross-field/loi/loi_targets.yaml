@@ -616,9 +616,10 @@ targets:
     target_type: spine-device-maker
     relation_to_part: >-
       sells the part class: Fortilink cages with TiPlus are made by selective laser melting from implant-grade
-      Ti-6Al-4V, with an open mesh structure for bone ingrowth (Xtant product pages). The FDA's
-      device database lists a Dutch company, Baat Medical Products, as the labeler of at least one Fortilink-TC
-      entry, so the printing may be done abroad.
+      Ti-6Al-4V, with an open mesh structure for bone ingrowth (Xtant product pages). FDA cleared Fortilink with
+      TiPlus in 2020 and 2022 (K201453, K213493) for Paradigm Spine GmbH of Wurmlingen, Germany, and FDA's device
+      database lists a Dutch company, Baat Medical Products, as the labeler of at least one Fortilink-TC entry, so
+      the design and printing may be done abroad.
     role_to_approach: Head of R&D or product development for spine hardware
     email_hook: >-
       Your Fortilink TiPlus cages are laser-melted titanium mesh, the lattice scale our printer and monitoring are
@@ -638,9 +639,11 @@ targets:
       - https://xtantmedical.com/product/fortilink-tc-ibf-with-tiplus-technology/
       - https://xtantmedical.com/product/fortilink-c-ibf-with-tiplus-technology/
       - https://accessgudid.nlm.nih.gov/devices/08720246785968
+      - https://www.accessdata.fda.gov/cdrh_docs/pdf21/K213493.pdf
     notes: >-
-      The synthesis named Xtant as I1's regional buyer. Who designs and prints TiPlus (Xtant or Baat Medical) is
-      the first question for the call; if it is Baat, Xtant can still state the need and volume.
+      The synthesis named Xtant as I1's regional buyer. Who prints TiPlus (the German unit that holds the
+      clearances, Baat Medical or a contract printer) is the first question for the call; if it is done abroad,
+      Xtant can still state the need and volume, and a regional second source is the offer.
 
   - part_id: I1-interbody-cage
     target: Highridge Medical
