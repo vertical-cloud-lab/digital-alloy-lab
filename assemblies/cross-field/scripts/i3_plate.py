@@ -29,8 +29,9 @@ TEETH = [f"FJ{n}" for n in range(1254, 1282)]
 SEG = math.radians(32)                    # half-angle of the resected segment about the plate's middle (est.)
 
 
-def build():
-    a = lib.Asm(PART_ID, TITLE)
+def plate_fit():
+    """Lay the plate on the reference mandible's angle: returns (plate_M, Rm, C, n, c0), all relative to the
+    mandible's mean vertex c0 (the plate mesh maps through plate_M; the arc center C sits on the bone surface)."""
     mand_ref = lib.import_obj(f"{lib.BP3D}/FJ3289.obj", "mand_ref")
     V = np.array([v.co[:] for v in mand_ref.data.vertices])
     c0 = V.mean(axis=0)
@@ -62,6 +63,12 @@ def build():
     Rm = Matrix((Xp, Yp, Zp)).transposed().to_4x4()
     plate_M = Matrix.Translation(C) @ Rm @ Matrix.Translation((0, R_ARC, 0))
     bpy.data.objects.remove(mand_ref, do_unlink=True)
+    return plate_M, Rm, C, n, c0
+
+
+def build():
+    a = lib.Asm(PART_ID, TITLE)
+    plate_M, Rm, C, n, c0 = plate_fit()
     shift = Matrix.Translation(Vector(-c0))
 
     c = a.comp("maxilla", "Maxilla and upper teeth", role="context", explode=(0, 0, 0.05), order=0, grade="B",

@@ -1,18 +1,21 @@
 """Blender entry point: one part travels through its qualification tests, station by station.
 
-    blender -b -P tests.py -- --part p2_tank --out DIR [--quality draft|preview] [--frames a:b|f1,f2] [--measure]
+    blender -b -P tests.py -- --part e2_vane --out DIR [--quality draft|preview] [--frames a:b|f1,f2] [--measure]
 
-The order is ``../test_order.csv`` (from thread 3's test matrix; see ``test_order.py``). Every station is a small
-set of primitives sized to the part. The part keeps one mesh for the whole shot, so visibility is measured on it
-directly. Writes PNG frames, ``timeline.json`` (station frame ranges for captions and charts) and, with --measure,
-``visibility.csv``.
+The order is ``../test_order.csv`` (from thread 3's cross-field test matrix, PR 642; see ``test_order.py``). Every
+station is a small set of primitives sized to the part, or drawn at true scale around it (``stations.py``). The part
+keeps one mesh for the whole shot, so visibility is measured on it directly. A station's props are shown only while
+the part is at or traveling to it. Writes PNG frames, ``timeline.json`` (station frame ranges for captions and
+charts) and, with --measure, ``visibility.csv``.
+
+Adapted from PR 598's ``assemblies/scripts/tests.py`` (issue 571); the stations it added for this thread's six parts
+are in ``stations.py``.
 """
 import argparse
 import csv
 import json
 import math
 import os
-import random
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -21,18 +24,25 @@ import bpy  # noqa: E402
 from mathutils import Euler, Matrix, Vector  # noqa: E402
 
 import lib  # noqa: E402
+import stations as stn  # noqa: E402
 from lib import M  # noqa: E402
+from stations import flame, flicker, ghost, key_socket, noocc  # noqa: E402,F401
 
 DWELL, TRAVEL = 26, 8
 
+FIELD = lib.FIELD
 PARTS = {
-    "p1_injector": ("P1-injector", "nasa-1-2k-shear-coax-injector-pc020/nasa-1-2k-shear-coax-injector-pc020.stl", "in625"),
-    "p2_tank": ("P2-tank", "sdl-velo3d-half-espa-titanium-propellant-tank/sdl-velo3d-half-espa-titanium-propellant-tank.stl",
+    "e1_burner": ("E1-h2-burner", f"{FIELD}/energy/stuttgart-am-micro-injector-porous-pilot/"
+                  "stuttgart-am-micro-injector-porous-pilot.stl", "in718"),
+    "e2_vane": ("E2-cooled-vane", lib.VANE_STL, "abd900"),
+    "i1_cage": ("I1-interbody-cage", f"{FIELD}/medical-implants/stryker-tritanium-pl-cage/stryker-tritanium-pl-cage.stl",
                 "ti64"),
-    "p3_fuelnozzle": ("P3-fuelnozzle", "ge-leap-fuel-nozzle-tip/ge-leap-fuel-nozzle-tip.stl", "cocr"),
-    "p4_pylonbracket": ("P4-pylonbracket", "a350-xwb-pylon-bracket-arconic/a350-xwb-pylon-bracket-arconic.stl", "ti64"),
-    "p5_kickbracket": ("P5-kickbracket", "f22-cockpit-kick-panel-bracket/f22-cockpit-kick-panel-bracket.stl", "ti64"),
-    "p6_horn": ("P6-horn", "polarcube-corrugated-feed-horn-118ghz/polarcube-corrugated-feed-horn-118ghz.stl", "alsi10mg"),
+    "i3_plate": ("I3-patient-specific", f"{FIELD}/medical-implants/kls-martin-ips-implants-mandibular-reconstruction/"
+                 "kls-martin-ips-implants-mandibular-reconstruction.stl", "ti_cp"),
+    "n1_nozzle": ("N1-debris-filter", f"{FIELD}/nuclear-fission/westinghouse-am-bottom-nozzle-ambn-farley/"
+                  "westinghouse-am-bottom-nozzle-ambn-farley.stl", "in718"),
+    "n2_capsule": ("N2-irradiation-capsule", f"{FIELD}/nuclear-fission/ornl-lpbf-316h-hfir-rabbit-irradiation-capsule/"
+                   "ornl-lpbf-316h-hfir-rabbit-irradiation-capsule.stl", "ss316"),
 }
 
 
@@ -47,23 +57,6 @@ def parse():
     p.add_argument("--no-render", action="store_true")
     p.add_argument("--save-blend", action="store_true", help="save the animated scene as <part>-tests.blend in --out")
     return p.parse_args(argv)
-
-
-def ghost(objs):
-    for o in objs:
-        o["ghost"] = 1.0
-    return objs
-
-
-def noocc(objs):
-    for o in objs:
-        o["no_occlude"] = 1
-    return objs
-
-
-def key_socket(sock, value, frame):
-    sock.default_value = value
-    sock.keyframe_insert("default_value", frame=frame)
 
 
 class Station:
@@ -122,7 +115,8 @@ def st_pressure(s, mode):
     cycles until the part cracks (P2-T12). The crack is placed on the part's surface in main().
     """
     u = s.u
-    fail = mode == "cycle_fail" or (mode == "burst" and "failure" in s.row.get("test", "").lower())
+    t = s.row.get("test", "").lower()
+    fail = mode == "cycle_fail" or (mode == "burst" and ("failure" in t or "destructive" in t))
     s.fail = fail
     s.add(lib.box("p_bench", (4.5 * u, 3.0 * u, 0.25 * u), M("paint_gray"), loc=(0, 0, -0.125 * u)))
     s.add(lib.tube("p_stand", 0.55 * u, 0.42 * u, 0.35 * u, M("steel"), loc=(0, 0, 0)))
@@ -295,24 +289,6 @@ def st_flow(s, pattern=False):
         spray.keyframe_insert("scale", frame=f1)
     s.anim = anim
     s.hang = True   # the part hangs from the arm, face down
-
-
-def flame(name, length, r0, r1, color, strength):
-    ob = lib.cyl(name, r0, length, lib.emissive(name, color, strength, alpha_edge=True), r2=r1, seg=32)
-    noocc([ob])
-    return ob
-
-
-def flicker(ob, f0, f1, base=(1, 1, 1), seed=1):
-    rnd = random.Random(seed)
-    ob.scale = (0.001, 0.001, 0.001)
-    ob.keyframe_insert("scale", frame=f0)
-    for f in range(f0 + 3, f1 - 1, 2):
-        k = 0.85 + 0.3 * rnd.random()
-        ob.scale = (base[0] * (0.9 + 0.2 * rnd.random()), base[1] * (0.9 + 0.2 * rnd.random()), base[2] * k)
-        ob.keyframe_insert("scale", frame=f)
-    ob.scale = (0.001, 0.001, 0.001)
-    ob.keyframe_insert("scale", frame=f1)
 
 
 def st_hotfire(s):
@@ -641,19 +617,35 @@ BUILDERS = {
     "pattern": lambda s, pid: st_rf(s, "pattern"), "tvac": lambda s, pid: st_tvac(s),
     "rig": lambda s, pid: st_hotsection(s, "rig"), "coking": lambda s, pid: st_hotsection(s, "coking"),
     "engine": lambda s, pid: st_hotsection(s, "engine"),
+    # this thread's stations (stations.py)
+    "hprig": lambda s, pid: stn.st_hprig(s),
+    "gtengine": lambda s, pid: stn.st_gtengine(s, pid), "field": lambda s, pid: stn.st_gtengine(s, pid, field=True),
+    "thermography": lambda s, pid: stn.st_thermography(s), "coat": lambda s, pid: stn.st_coat(s),
+    "spine_static": lambda s, pid: stn.st_spine(s, "static"), "spine_fatigue": lambda s, pid: stn.st_spine(s, "fatigue"),
+    "spine_shear": lambda s, pid: stn.st_spine(s, "shear"),
+    "spine_shear_fatigue": lambda s, pid: stn.st_spine(s, "shear_fatigue"),
+    "spine_torsion": lambda s, pid: stn.st_spine(s, "torsion"),
+    "spine_torsion_fatigue": lambda s, pid: stn.st_spine(s, "torsion_fatigue"),
+    "subsidence": lambda s, pid: stn.st_foam(s, "subsidence"), "pushout": lambda s, pid: stn.st_foam(s, "pushout"),
+    "impaction": lambda s, pid: stn.st_impaction(s),
+    "debris": lambda s, pid: stn.st_scope(s, "debris"), "metrology": lambda s, pid: stn.st_scope(s, "metrology"),
+    "scan": lambda s, pid: stn.st_scan(s), "release": lambda s, pid: stn.st_release(s),
+    "fourpoint": lambda s, pid: stn.st_fourpoint(s, "static"),
+    "fourpoint_fatigue": lambda s, pid: stn.st_fourpoint(s, "fatigue"),
+    "penetrant": lambda s, pid: stn.st_penetrant(s),
+    "flowloop": lambda s, pid: stn.st_flowloop(s, "flowloop"), "debrisloop": lambda s, pid: stn.st_flowloop(s, "debrisloop"),
+    "fullloop": lambda s, pid: stn.st_flowloop(s, "fullloop"), "gsi191": lambda s, pid: stn.st_flowloop(s, "gsi191"),
+    "reactor": lambda s, pid: stn.st_reactor(s), "pool": lambda s, pid: stn.st_pool(s),
+    "hfir": lambda s, pid: stn.st_hfir(s), "hotcell": lambda s, pid: stn.st_hotcell(s),
 }
 
 
 POSE = {
-    ("P3-fuelnozzle", "flow"): Euler((math.pi, 0, 0)),     # front face down, spraying into the patternator
-    ("P6-horn", "tvac"): Euler((0, 0, 0)),
+    ("E1-h2-burner", "flow"): Euler((math.pi, 0, 0)),      # tip down, spraying into the basin
 }
 
-# the dwell (frames) of a last station whose narration runs long, so the shot keeps moving through it instead of
-# holding one frame: P3's coking rig, whose line also says who runs the engine tests
-LAST_DWELL = {
-    ("P3-fuelnozzle", "coking"): 104,
-}
+# the dwell (frames) of a last station whose narration runs long (set after the voice track is timed)
+LAST_DWELL = {}
 
 
 def read_order(pid):
@@ -672,7 +664,7 @@ def main():
     # the part: travel (station to station) -> local (pose and station motion) -> mesh centered on its bbox
     travel = lib.empty("part_travel")
     local = lib.empty("part_local", parent=travel)
-    mesh = lib.import_stl(os.path.join(lib.AERO, stl), "anchor", M(mat), parent=local)
+    mesh = lib.import_stl(stl, "anchor", M(mat), parent=local)
     vs = [v.co for v in mesh.data.vertices]
     mn = Vector((min(v.x for v in vs), min(v.y for v in vs), min(v.z for v in vs)))
     mx = Vector((max(v.x for v in vs), max(v.y for v in vs), max(v.z for v in vs)))
@@ -692,6 +684,8 @@ def main():
         s = Station(row["station"], root, u)
         s.row = row
         s.hang = False
+        s.mn, s.mx, s.c = mn.copy(), mx.copy(), ctr.copy()
+        s.center_at = None
         BUILDERS[row["station"]](s, pid)
         bpy.context.view_layer.update()
         pts = lib.bbox_points(s.props) if s.props else [Vector((0, 0, 0))]
@@ -720,7 +714,9 @@ def main():
             s.pose = POSE[(pid, s.kind)]
         zmin, zmax = extents(s.pose)
         base = s.root.matrix_world @ s.mount
-        if s.hang:
+        if s.center_at is not None:
+            loc = s.root.matrix_world @ s.center_at
+        elif s.hang:
             loc = Vector((base.x, base.y, base.z + 0.875 * u - zmax))
             if hasattr(s, "spray"):
                 s.spray.location.z = (loc.z + zmin) - s.root.matrix_world.translation.z
@@ -760,7 +756,8 @@ def main():
         if getattr(s, "fit_pts", None):
             pts = [s.root.matrix_world @ p for p in s.fit_pts]
         if getattr(s, "true_scale", False):
-            pts = lib.bbox_points([mesh]) + [loc + Vector((d, 0, 0)) for d in (-0.4, 0.4)]
+            ctx = getattr(s, "ctx", 0.4)
+            pts = lib.bbox_points([mesh]) + [loc + Vector((d, 0, 0)) for d in (-ctx, ctx)]
         d = lib.fit_dist(pts, cen, s.cam["az"], s.cam["el"], 50, fill=s.cam.get("fill", 0.8))
         if getattr(s, "wide_pts", None):
             # start wide on the whole rig (the part is a few pixels), then push in through the ghosted case
@@ -799,6 +796,18 @@ def main():
                              f_start=f0, f_end=f1, fail=bool(getattr(s, "fail", False)), part_loc=list(loc)))
         f = f1 + TRAVEL
     n = timeline[-1]["f_end"] + 6
+    # linked copies of the anchor's own mesh (the E2 vane ring), then each station shown only around its own dwell
+    for i, s in enumerate(stations):
+        for k, (p, th) in enumerate(getattr(s, "ring_copies", [])):
+            lib.instance(mesh, f"station{i}_ring{k}", loc=p, rot=(th, 0, 0), parent=s.root)
+    for i, (s, t) in enumerate(zip(stations, timeline)):
+        keys = []
+        if i > 0:
+            keys += [(1, True), (t["f_start"] - TRAVEL - 1, False)]
+        if i < len(stations) - 1:
+            keys += [(t["f_end"] + TRAVEL + 1, True)]
+        if keys:
+            stn.key_hide(list(s.root.children_recursive), keys)
     lib.key_prop([mesh], "hl", 0.0, 1)
     lib.key_prop([mesh], "hl", 0.35, 6)
     sc.frame_start, sc.frame_end = 1, n

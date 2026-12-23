@@ -1,15 +1,14 @@
 """Write ../test_order.csv: the order each anchor part sees its part-level tests, and the station that shows each.
 
-The order comes from thread 3's ``qualification/test_matrix.csv`` (issue 572): the rows with a ``sequence`` number,
-sorted. The default ref is thread 3's head, ``0270678`` on PR 590's branch (``claude/retry-issue-572-20261217-2207``),
-whose matrix last changed at ``155a475``: that commit dropped P3-T09, P3's engine tests, which now belong to the engine
-program, as P1's do. Earlier refs are superseded: ``a92010e`` (PR 590, still with P3-T09) and the first draft,
-``0799ca6e`` on PR 585. Run it against another ref, or ``main`` once thread 3 lands:
+The order comes from thread 3's ``qualification/cross-field/test_matrix.csv`` (issue 638, PR 642): the part-level
+rows with a ``sequence`` number, sorted. The default ref is thread 3's branch as fetched into
+``origin/claude/issue-638-20261223-0210``; run it against another ref, or ``main`` once thread 3 lands:
 
-    python test_order.py [git-ref]     # default: 0270678 (fetch PR 590's branch first if the commit is missing)
+    git fetch origin claude/issue-638-20261223-0210
+    python test_order.py [git-ref]
 
-If the matrix can't be read, a provisional order (this thread's own reading of the sources) is written instead and
-every row is marked ``provisional``.
+If the matrix can't be read, a provisional order (this thread's own reading of the field threads' qualification
+notes) is written instead and every row is marked ``provisional``.
 """
 import csv
 import io
@@ -19,65 +18,74 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "..", "test_order.csv")
-REF = sys.argv[1] if len(sys.argv) > 1 else "0270678"
+REF = sys.argv[1] if len(sys.argv) > 1 else "origin/claude/issue-638-20261223-0210"
+PATH = "qualification/cross-field/test_matrix.csv"
 
-# which animated station shows each matrix row (this thread's choice). Rows of thread 3's draft (0799ca6e) that the
-# final matrix renumbered or reworded keep their own key, so an older ref still maps.
+# which animated station shows each matrix row (this thread's choice)
 STATION = {
-    "P1-T03": "ct", "P1-T05": "proof", "P1-T06": "flow", "P1-T07": "hotfire", "P1-T08": "ct_post", "P1-T04": "cutup",
-    "P1-T11": "burst",                                   # final: third unit to 1.5x MEOP, then to failure
-    "P2-T03": "ct", "P2-T04": "proof", "P2-T05": "leak", "P2-T06": "vibe", "P2-T07": "cycle",
-    "P2-T11": "thermal", "P2-T12": "cycle_fail", "P2-T13": "burst",
-    "P3-T03": "ct", "P3-T04": "proof", "P3-T05": "flow", "P3-T06": "vibe", "P3-T07": "rig", "P3-T08": "coking",
-    "P3-T11": "burst",                                   # final: burst test of three tips
-    "P3-T09": "engine",       # engine tests: in a92010e and earlier only; 155a475 left them to the engine program
-    "P4-T03": "ct", "P4-T04": "static", "P4-T05": "fatigue", "P4-T06": "fit",
-    "P5-T01": "ct", "P5-T02": "static", "P5-T03": "fatigue", "P5-T05": "fit",
-    "P6-T02": "ct", "P6-T03": "rough", "P6-T04": "s11", "P6-T05": "pattern", "P6-T06": "vibe", "P6-T07": "tvac",
-    "P6-T08": "s11_post",
+    # E1: Stuttgart hydrogen micro-injector
+    "E1-T02": "ct", "E1-T03": "leak", "E1-T04": "flow", "E1-T09": "cutup", "E1-T05": "rig", "E1-T06": "hprig",
+    "E1-T07": "ct_post", "E1-T08": "gtengine", "E1-T10": "field",
+    # E2: 501F-class row-1 vane
+    "E2-T02": "ct", "E2-T03": "thermography", "E2-T04": "cutup", "E2-T05": "coat", "E2-T06": "gtengine",
+    "E2-T07": "field",
+    # I1: lumbar interbody cage (ASTM F2077, F2267)
+    "I1-T02": "ct", "I1-T03": "spine_static", "I1-T04": "spine_shear", "I1-T05": "spine_torsion",
+    "I1-T06": "spine_fatigue", "I1-T07": "spine_shear_fatigue", "I1-T08": "spine_torsion_fatigue",
+    "I1-T09": "subsidence", "I1-T10": "pushout", "I1-T11": "impaction", "I1-T12": "debris",
+    # I3: patient-specific mandible plate (ASTM F382)
+    "I3-T02": "scan", "I3-T03": "fourpoint", "I3-T04": "fourpoint_fatigue", "I3-T08": "release",
+    # N1: PWR bottom nozzle
+    "N1-T02": "ct", "N1-T03": "penetrant", "N1-T04": "static", "N1-T05": "flowloop", "N1-T06": "debrisloop",
+    "N1-T07": "fullloop", "N1-T08": "gsi191", "N1-T10": "reactor", "N1-T11": "pool",
+    # N2: HFIR rabbit capsule
+    "N2-T02": "metrology", "N2-T03": "ct", "N2-T04": "burst", "N2-T05": "proof", "N2-T06": "leak",
+    "N2-T09": "hfir", "N2-T10": "hotcell",
 }
-# P2-T08 and P2-T09 changed meaning between the draft and the final: the draft's T08 was the burst to failure and its
-# T09 the post-test fractography; the final's T08 is the 800 psi hold on SN1 (no failure) and its T09 the CT after
-# testing. The station follows the test text, so either ref maps correctly.
-BY_TEXT = [("P2-T08", "hold", "burst"), ("P2-T09", "ct_post", "cutup")]
 
 
 def station_for(row):
-    for rid, if_final, if_draft in BY_TEXT:
-        if row["row_id"] == rid:
-            t = row["test"].lower()
-            final = ("hold" in t and "failure" not in t) if rid == "P2-T08" else ("fractography" not in t)
-            return if_final if final else if_draft
-    return STATION.get(row["row_id"], "ct")
+    if row["row_id"] in STATION:
+        return STATION[row["row_id"]]
+    t = row["test"].lower()
+    for key, st in (("ct ", "ct"), ("leak", "leak"), ("burst", "burst"), ("fatigue", "fatigue"),
+                    ("static", "static"), ("flow", "flow"), ("cut-up", "cutup")):
+        if key in t:
+            return st
+    return "ct"
 
 
+# this thread's provisional order (field threads' ANCHORS.md notes), used only if thread 3's matrix can't be read
 PROVISIONAL = {
-    "P1-injector": [("ct", "CT and first article inspection", "ASTM E1570"),
-                    ("proof", "Proof pressure and helium leak test", "NASA-STD-5012"),
-                    ("flow", "Water cold-flow calibration", "program-specific"),
-                    ("hotfire", "Hot-fire campaign", "program qualification plan"),
-                    ("ct_post", "Post-fire CT and flow re-check", "ASTM E1570")],
-    "P2-tank": [("ct", "CT and internal volume", "ASTM E1570"), ("proof", "Proof at 1.5x MEOP (600 psi)", "AIAA S-080"),
-                ("leak", "Helium leak test", "ASTM E499"), ("vibe", "Random vibration, 14.1 Grms", "GSFC-STD-7000"),
-                ("cycle", "Pressure cycling", "AIAA S-080"), ("burst", "Burst", "AIAA S-080")],
-    "P3-fuelnozzle": [("ct", "CT and first article inspection", "ASTM E1570"), ("flow", "Flow and spray pattern", "OEM"),
-                      ("rig", "Combustor rig", "OEM rig plan")],      # engine tests: the engine program's, as for P1
-    "P4-pylonbracket": [("ct", "CT and first article inspection", "ASTM E1570"), ("static", "Static test", "14 CFR 25.305"),
-                        ("fatigue", "Fatigue test", "14 CFR 25.571")],
-    "P5-kickbracket": [("ct", "CT and fit check", "AS9102"), ("static", "Static test", "MIL-STD-1530D"),
-                       ("fit", "Trial installation", "depot disposition")],
-    "P6-horn": [("ct", "CT and dimensions", "ASTM E1570"), ("pattern", "Gain and pattern at 118.75 GHz", "program RF"),
-                ("vibe", "Random vibration", "GSFC-STD-7000"), ("tvac", "Thermal vacuum", "GSFC-STD-7000")],
+    "E1-h2-burner": [("ct", "CT of holes and bores", "ASTM E1570"), ("leak", "Proof and helium leak", "ASTM E499"),
+                     ("flow", "Flow calibration", "OEM flow spec"), ("rig", "Atmospheric hydrogen rig", "OEM"),
+                     ("hprig", "High-pressure rig", "OEM"), ("gtengine", "Engine test", "OEM")],
+    "E2-cooled-vane": [("ct", "CT of the cooling passages", "ASTM E1570"),
+                       ("thermography", "Water flow and hot-air thermography", "OEM"),
+                       ("cutup", "Metallurgical cut-up", "ASTM E3"), ("gtengine", "Engine test", "OEM"),
+                       ("field", "Field validation", "OEM")],
+    "I1-interbody-cage": [("ct", "CT of the lattice", "ASTM E1570"), ("spine_static", "Static compression", "ASTM F2077"),
+                          ("spine_shear", "Compression-shear", "ASTM F2077"), ("spine_torsion", "Torsion", "ASTM F2077"),
+                          ("spine_fatigue", "Fatigue", "ASTM F2077"), ("subsidence", "Subsidence", "ASTM F2267")],
+    "I3-patient-specific": [("scan", "3D scan against the plan", "FDA AM guidance"),
+                            ("fourpoint", "Static bending", "ASTM F382"),
+                            ("fourpoint_fatigue", "Bending fatigue", "ASTM F382"),
+                            ("release", "Per-patient release", "21 CFR 820")],
+    "N1-debris-filter": [("ct", "CT of the struts", "ASTM E1570"), ("static", "Mechanical load", "vendor"),
+                         ("flowloop", "Pressure drop", "vendor"), ("debrisloop", "Debris capture", "vendor"),
+                         ("reactor", "Lead use assemblies", "10 CFR 50 App. B"), ("pool", "Poolside inspection", "vendor")],
+    "N2-irradiation-capsule": [("ct", "CT of the housings", "ASTM E1570"), ("leak", "Helium leak", "ASTM E499"),
+                               ("burst", "Out-of-pile burst", "experimenter"), ("hfir", "HFIR irradiation", "HFIR"),
+                               ("hotcell", "Hot-cell PIE", "experimenter")],
 }
 
 
 def read_matrix(ref):
     try:
-        txt = subprocess.run(["git", "show", f"{ref}:qualification/test_matrix.csv"], check=True,
-                             capture_output=True, text=True, cwd=HERE).stdout
-        # the commit that last changed the matrix, not the branch tip
-        sha = subprocess.run(["git", "log", "-1", "--format=%h", ref, "--", ":/qualification/test_matrix.csv"],
-                             check=True, capture_output=True, text=True, cwd=HERE).stdout.strip()
+        txt = subprocess.run(["git", "show", f"{ref}:{PATH}"], check=True, capture_output=True, text=True,
+                             cwd=HERE).stdout
+        sha = subprocess.run(["git", "log", "-1", "--format=%h", ref, "--", f":/{PATH}"], check=True,
+                             capture_output=True, text=True, cwd=HERE).stdout.strip()
         return list(csv.DictReader(io.StringIO(txt))), sha
     except subprocess.CalledProcessError:
         return None, None
@@ -92,7 +100,7 @@ def main():
                 continue
             out.append(dict(part_id=r["part_id"], seq=int(r["sequence"]), row_id=r["row_id"],
                             station=station_for(r), test=r["test"], standard=r["standard"],
-                            source=f"thread 3 test_matrix.csv @ {sha}"))
+                            source=f"thread 3 qualification/cross-field/test_matrix.csv @ {sha}"))
     have = {o["part_id"] for o in out}
     for pid, lst in PROVISIONAL.items():
         if pid in have:
