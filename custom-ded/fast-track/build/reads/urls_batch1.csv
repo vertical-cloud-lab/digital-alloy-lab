@@ -1,0 +1,46 @@
+read_id,line,component,kind,url
+V-L04,D-CNCOAX,cover slides Cloudray PW02FS37X7,vendor,https://www.cloudraylaser.com/products/cloudray-hc-jgs1-fused-silica-fiber-laser-protective-windows
+V-H01,D-CNCOAX,"coaxial cladding head, Alibaba search",alibaba,https://www.alibaba.com/trade/search?SearchText=coaxial+laser+cladding+head
+V-H03,F-POW2CN,"disc powder feeder, Alibaba search",alibaba,https://www.alibaba.com/trade/search?SearchText=laser+cladding+powder+feeder
+V-M03,M-LINKIT,StepperOnline CL57T search,vendor,https://www.omc-stepperonline.com/index.php?route=product/search&search=CL57T
+V-M04,M-LINKIT,Mean Well LRS-350-48,vendor,https://www.trcelectronics.com/View/Mean-Well/LRS-350-48.shtml
+V-C01,X-CONTROLS,Mesa 7I96S,vendor,http://store.mesanet.com/index.php?route=product/product&path=83_85&product_id=374
+V-C02,X-CONTROLS,Mesa 7I84U search,vendor,http://store.mesanet.com/index.php?route=product/search&search=7I84
+V-C03,X-CONTROLS,GMKtec NucBox G3 N100,vendor,https://www.gmktec.com/products/nucbox-g3-most-cost-effective-mini-pc-with-intel-n100-processor
+V-C05,X-CONTROLS,Mean Well NDR-240-24,vendor,https://www.trcelectronics.com/View/Mean-Well/NDR-240-24.shtml
+V-C06,X-CONTROLS,AutomationDirect SCE-24H2408LP,vendor,https://www.automationdirect.com/pn/SCE-24H2408LP
+V-S05,S-LASER,Lasermet Slim Jim LED sign,vendor,https://www.lasermet.com/laser-safety-products/slim-jim-led-sign/
+V-S06,S-LASER,LSI P5P21 window,vendor,https://lasersafety.com/product/p5p21-window/
+V-S07,S-LASER,Thorlabs LG1 eyewear,vendor,https://www.thorlabs.com/thorproduct.cfm?partnumber=LG1
+V-S09,X-POWDER,Amerex B570 Class D,vendor,https://www.webstaurantstore.com/amerex-b570-30-lb-class-d-sodium-chlo.html
+V-G01,X-GAS,Victor GT350 CGA 580,vendor,https://store.cyberweld.com/products/victor-gt350-two-stage-inert-gas-regulator-cga-580-0781-4263
+V-G02,X-GAS,Dwyer RMC-104,vendor,https://www.globaltestsupply.com/product/dwyer-rmc-104-10-inch-scale-flow-meter-40-400-scfh-air
+V-G03,X-GAS,Alicat BASIS,vendor,https://store.alicat.com/products/basis
+V-G05,X-GAS,"trace O2 analyzer, Alibaba search",alibaba,https://www.alibaba.com/trade/search?SearchText=ppm+trace+oxygen+analyzer+glove+box
+V-G07,E-DIYBOX,McMaster 5169K72 HEPA housing,vendor,https://www.mcmaster.com/5169K72/
+V-T02,P-HEAT400,Auber SYL-2352,vendor,https://www.auberins.com/index.php?main_page=product_info&cPath=1&products_id=3
+V-P05,X-CONS-POWDER,Speedy Metals 2597 316 plate,vendor,https://www.speedymetals.com/pc-2597-8264-14-316-stainless-steel-hot-r.aspx
+V-P06,X-CONS-POWDER,Speedy Metals C954 bar,vendor,https://www.speedymetals.com/pc-1962-8381-12-x-6-ca-954-aluminum-bronz.aspx
+V-CRAD1,C-RAD,Everlast water coolers,vendor,https://everlastgenerators.com/catalog/accessories-and-equipment/water-coolers
+V-HEAT1,P-HEAT400,Torrey Pines EchoTherm hot plate,vendor,https://torreypinesscientific.com/product/digital-programmable-hot-plate/
+V-JPT1,H-IR800AC,JPT air-cooled CW page,vendor,https://www.jptoe.com/products/lasers/cw-qcw-fiber-lasers/cw-air-cooled-800-2000w
+V-CLD1,H-IR800AC,Cloudray CW fiber laser search,vendor,https://www.cloudraylaser.com/search?q=air+cooled+fiber+laser+source
+LX01,H-IR800AC,LabX search: fiber laser 1000W,labx_search,https://www.labx.com/search?sw=fiber+laser+1000W
+LX02,H-IR800AC,LabX search: IPG fiber laser,labx_search,https://www.labx.com/search?sw=IPG+fiber+laser
+LX03,D-CNCOAX,LabX search: laser cladding head,labx_search,https://www.labx.com/search?sw=laser+cladding+head
+LX04,F-POW2CN,LabX search: powder feeder,labx_search,https://www.labx.com/search?sw=powder+feeder
+LX05,M-LINKIT,LabX search: linear stage ball screw,labx_search,https://www.labx.com/search?sw=linear+stage+ball+screw
+LX06,E-DIYBOX,LabX search: glove box,labx_search,https://www.labx.com/search?sw=glove+box
+LX07,C-RAD,LabX search: recirculating chiller,labx_search,https://www.labx.com/search?sw=recirculating+chiller
+LX08,S-LASER,LabX search: laser power meter,labx_search,https://www.labx.com/search?sw=laser+power+meter
+LX09,S-LASER,LabX search: laser safety window,labx_search,https://www.labx.com/search?sw=laser+safety+window
+LX10,S-LASER,LabX search: beam dump,labx_search,https://www.labx.com/search?sw=beam+dump
+LX11,S-LASER,LabX search: oxygen monitor,labx_search,https://www.labx.com/search?sw=oxygen+monitor
+LX12,P-HEAT400,LabX search: programmable hot plate,labx_search,https://www.labx.com/search?sw=programmable+hot+plate
+LX13,X-GAS,LabX search: mass flow controller,labx_search,https://www.labx.com/search?sw=mass+flow+controller
+LX14,X-GAS,LabX search: oxygen analyzer,labx_search,https://www.labx.com/search?sw=oxygen+analyzer
+LX15,X-POWDER,LabX search: PAPR,labx_search,https://www.labx.com/search?sw=PAPR
+LX16,X-POWDER,LabX search: explosion proof vacuum,labx_search,https://www.labx.com/search?sw=explosion+proof+vacuum
+LX17,H-MIGP,LabX search: MIG welder,labx_search,https://www.labx.com/search?sw=MIG+welder
+LX18,E-BOOTH,LabX search: fume extractor,labx_search,https://www.labx.com/search?sw=fume+extractor
+LX19,S-LASER,LabX search: laser interlock,labx_search,https://www.labx.com/search?sw=laser+interlock

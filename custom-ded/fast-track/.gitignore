@@ -1,0 +1,2 @@
+# The root .gitignore drops every build/ folder (Python template); this one holds ping 11's results.
+!/build/

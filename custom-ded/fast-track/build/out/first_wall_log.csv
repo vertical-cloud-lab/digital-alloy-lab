@@ -1,0 +1,6 @@
+wall_id,date,alloy,powder_lot,geometry,plate,plate_C,power_W,speed_mm_s,feed_g_min,layer_mm,dwell_s,o2_start_ppm,o2_max_ppm,hopper_fill_g,hopper_left_g,plate_before_g,plate_after_g,overspray_g,z_corrections,stops,height_mm,width_mean_mm,width_cv_pct,density_g_cm3,pycnometer_g_cm3,relative_density_pct,porosity_area_pct,largest_pore_mm,cracks,hv05_mean,iacs_pct,iacs_wrought_coupon_pct,o_wall_ppm,o_powder_ppm,fe_base_wt_pct,ni_steps_wt_pct,pass,notes
+W0,,316L,,1 bead 60x30,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+W1,,CuNi90,,1 bead 60x30,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+W2,,NAB,,1 bead 60x30,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+W3,,CuNi90 or NAB,,"60x10x30, 7 tracks",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+W4,,CuNi90 to CuNi70,,"1 bead 60x30, 5 steps",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,

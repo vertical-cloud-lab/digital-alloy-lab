@@ -1,0 +1,14 @@
+line,hours_in_steps,model_build_hours,lead_weeks,lead_source
+C-RAD,3.5,4,1,order_list.csv
+D-CNCOAX,23.5,24,6,order_list.csv
+E-DIYBOX,72.0,70,1,order_list.csv
+F-POW2CN,14.0,16,6,order_list.csv
+H-IR800AC,8.5,6,4,order_list.csv
+M-LINKIT,53.0,60,4,order_list.csv
+P-HEAT400,12.0,12,1,order_list.csv
+PREP,43.0,,0,none
+S-LASER,37.5,30,2,order_list.csv
+X-CONS-POWDER,0.2,0,6,order_list.csv
+X-CONTROLS,32.0,30,1,order_list.csv
+X-GAS,7.0,6,2,order_list.csv
+X-POWDER,9.2,8,2,order_list.csv
