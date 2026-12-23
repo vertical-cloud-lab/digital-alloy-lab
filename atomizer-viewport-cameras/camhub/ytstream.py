@@ -349,6 +349,9 @@ def ffmpeg_cmd(ffmpeg_url, width, height):
         "-g", gop, "-keyint_min", gop, "-sc_threshold", "0",
         "-b:v", S.bitrate, "-maxrate", S.bitrate, "-bufsize", "3000k",
         "-c:a", "aac", "-b:a", "64k",
+        # End when the video does. The silent audio never ends, so without this an ffmpeg whose worker has gone
+        # (main's os._exit) keeps encoding it at full speed, a core's worth, and holds the stream key.
+        "-shortest",
         "-f", "flv", ffmpeg_url,
     ]
 
