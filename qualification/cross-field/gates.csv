@@ -12,8 +12,8 @@ I1-interbody-cage,G5,approved for service (FDA 510(k) clearance),I1-T16,327,875,
 E2-cooled-vane,G1,feedstock accepted,E2-M01,10,30,900,8400,20,4650
 E2-cooled-vane,G2,"process locked (machine or line, parameters, heat treatment, cleaning)",E2-P01;E2-P02;E2-P03;E2-P04,100,300,45300,184400,200,114850
 E2-cooled-vane,G3,design values in hand,E2-M02;E2-M03;E2-M04;E2-M05;E2-M07;E2-M08;E2-M09;E2-M10;E2-M11;E2-M12,250,750,188820,877000,500,532910
-E2-cooled-vane,G4,part qualified (qualification-article tests passed),E2-T01;E2-T02;E2-T03;E2-T04;E2-T05,250,750,208100,977600,500,592850
-E2-cooled-vane,G5,approved for service (OEM release after engine and field validation; long rupture tests run on),E2-M06;E2-T06;E2-T07;E2-T08,645,1940,460100,2432600,1292,1446350
+E2-cooled-vane,G4,part qualified (qualification-article tests passed),E2-T01;E2-T02;E2-T03;E2-T04;E2-T05,250,750,222100,1031600,500,626850
+E2-cooled-vane,G5,approved for service (OEM release after engine and field validation; long rupture tests run on),E2-M06;E2-T06;E2-T07;E2-T08,645,1940,474100,2486600,1292,1480350
 N2-irradiation-capsule,G1,feedstock accepted,N2-M01,10,30,600,5600,20,3100
 N2-irradiation-capsule,G2,"process locked (machine or line, parameters, heat treatment, cleaning)",N2-P01;N2-P02;N2-P03;N2-P04,55,170,24250,168600,112,96425
 N2-irradiation-capsule,G3,design values in hand,N2-M02;N2-M03;N2-M04;N2-M05,55,170,26890,180200,112,103545

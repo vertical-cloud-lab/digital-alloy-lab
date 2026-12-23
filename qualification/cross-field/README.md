@@ -40,7 +40,7 @@ from the rules and from what the real programs published; where a count is a jud
 |---|---|---|---|---|---|
 | `E1-h2-burner` | 26 (2 / 9 / 15) | 664 / 1,143 / 1,622 | $666k / $2.0M / $3.4M | 6% | E1-M01 > E1-P02 > E1-P03 > E1-P04 > E1-M02 > E1-T01 > E1-T02 > E1-T03 > E1-T04 > E1-T05 > E1-T06 > E1-T07 > E1-T08 > E1-T10 > E1-T11 |
 | `I1-interbody-cage` | 30 (2 / 18 / 10) | 327 / 601 / 875 | $199k / $630k / $1.1M | 30% | I1-M01 > I1-P01 > I1-P02 > I1-P04 > I1-P05 > I1-T01 > I1-T13 > I1-T16 |
-| `E2-cooled-vane` | 24 (3 / 4 / 17) | 645 / 1,292 / 1,940 | $460k / $1.4M / $2.4M | 3% | E2-M01 > E2-P01 > E2-P02 > E2-P03 > E2-P04 > E2-M05 > E2-T07 > E2-T08 |
+| `E2-cooled-vane` | 24 (3 / 4 / 17) | 645 / 1,292 / 1,940 | $474k / $1.5M / $2.5M | 2% | E2-M01 > E2-P01 > E2-P02 > E2-P03 > E2-P04 > E2-M05 > E2-T07 > E2-T08 |
 | `N2-irradiation-capsule` | 20 (2 / 9 / 9) | 221 / 518 / 815 | $132k / $489k / $846k | 18% | N2-M01 > N2-P02 > N2-P03 > N2-P04 > N2-T01 > N2-T02 > N2-T03 > N2-T04 > N2-T05 > N2-T06 > N2-T08 > N2-T09 > N2-T10 > N2-T11 |
 | `I3-patient-specific` | 18 (1 / 10 / 7) | 302 / 546 / 790 | $149k / $472k / $796k | 24% | I3-M01 > I3-P01 > I3-P03 > I3-P04 > I3-M02 > I3-T01 > I3-T05 > I3-T07 > I3-T08 |
 | `N1-debris-filter` | 25 (1 / 8 / 16) | 1,220 / 2,310 / 3,400 | $1.1M / $3.3M / $5.6M | 2% | N1-M01 > N1-P01 > N1-P03 > N1-P04 > N1-M05 > N1-T09 > N1-T10 > N1-T11 > N1-T12 |
@@ -49,6 +49,11 @@ from the rules and from what the real programs published; where a count is a jud
 Calendar time is the critical path of a forward-pass schedule with unlimited lab capacity: a test starts when every
 test it depends on has finished. The low and high cases use every test's `days_low` and `days_high`, and the mid case
 uses their midpoint. Costs add up over all rows. None of the three cases is a probability.
+[`gates.csv`](gates.csv) counts days from the start of qualification (G1 is day 20 in the mid case), as one pass
+through the matrix at each row's mid duration (the mean of its low and high) with no failures, repeats or wait for
+money; the twin ([byu-vcl PR 589](https://github.com/vertical-cloud-lab/byu-vcl/pull/589)) counts from the day the
+money arrives, adds discovery before G1 (D1 print window, D2 coupon screen, D3 first article) and retries after
+failures, and draws each seed's pace geometrically between each row's low and high days.
 
 What sets each part's calendar:
 - **`N1-debris-filter` is the longest and the most expensive.** It needs irradiated tensile data, four full-size loop
@@ -82,7 +87,7 @@ PR 590's
 | `P1-injector` | aerospace (PR 590) | 552 | $1.1M |
 | `I1-interbody-cage` | outside aerospace (here) | 601 | $630k |
 | `E1-h2-burner` | outside aerospace (here) | 1,143 | $2.0M |
-| `E2-cooled-vane` | outside aerospace (here) | 1,292 | $1.4M |
+| `E2-cooled-vane` | outside aerospace (here) | 1,292 | $1.5M |
 | `P5-kickbracket` | aerospace (PR 590) | 1,595 | $290k |
 | `N1-debris-filter` | outside aerospace (here) | 2,310 | $3.3M |
 <!-- END generated: waves -->
@@ -534,7 +539,13 @@ so the route is a new alloy's:
   a lead row-1 set in a customer engine.
 - **Geometry first.** Every energy-catalog vane is grade D, so `ANCHORS_NEXT.md` asks for a row-1 vane rebuilt to
   grade C or better from public papers and patents before the part tests (E2-T01). Thread 2 has rebuilt PSM's row-1
-  vane at grade C ([#637](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/637)).
+  vane at grade C ([#637](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/637)): 176.4 x 305.0 x
+  244.2 mm and 838.5 cm3 of metal, about 6.9 kg (est.,
+  [`RECONSTRUCTION.md`](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/95775afb9b9c4d86c3dd5d40c7f387c3ce348623/assemblies/cross-field/vane/psm-gtop7-abd900-am-row1-vane/RECONSTRUCTION.md)).
+  Two fit side by side on the 400 x 400 mm plate of an EOS M 400-4, the machine Siemens Energy used, so E2-T01's four
+  vanes take two builds. Each build is 250 mm tall and an estimated 50-100 machine hours, by EOS's published IN718
+  rate. That puts E2-T01 at $25,000-98,000 (est.) with HIP, heat treatment and machining, rather than at the
+  coupon-build rate. The row's `estimate_method` gives the assumptions.
 
 **Reduced route.** Print a published alloy whose database a partner already holds (ABD-900AM has more than 67,000 h of
 creep data, [AM-EPRI 2024](https://doi.org/10.31399/asm.cp.am-epri-2024p0074)). The program then needs only an
@@ -558,7 +569,7 @@ equivalence set on the new machine and shorter confirmatory rupture tests. That 
 <!-- END generated: specimens E2-cooled-vane -->
 
 <!-- BEGIN generated: drivers E2-cooled-vane -->
-**Mid case: 1,292 days and $1.4M** (low 645 days and $460k; high 1,940 days and $2.4M). Gates in the mid case: G1 day 20, G2 day 200, G3 day 500, G4 day 500, G5 day 1,292. Largest costs: E2-T06 engine validation ($300k, 21%); E2-M06 creep rupture, long term (10,000-30,000 h) ($238k, 16%); E2-T07 field validation ($175k, 12%).
+**Mid case: 1,292 days and $1.5M** (low 645 days and $474k; high 1,940 days and $2.5M). Gates in the mid case: G1 day 20, G2 day 200, G3 day 500, G4 day 500, G5 day 1,292. Largest costs: E2-T06 engine validation ($300k, 20%); E2-M06 creep rupture, long term (10,000-30,000 h) ($238k, 16%); E2-T07 field validation ($175k, 12%).
 
 ![Gantt chart of E2-cooled-vane](figures/gantt_E2-cooled-vane.png)
 <!-- END generated: drivers E2-cooled-vane -->
@@ -886,7 +897,7 @@ For merging with the aerospace wave, the table gives both totals:
 | Part | Rows set aside | With them: days low / mid / high | With them: cost low / mid / high | Without them: days low / mid / high | Without them: cost low / mid / high |
 |---|---|---|---|---|---|
 | `E1-h2-burner` | E1-T08, E1-T10 | 664 / 1,143 / 1,622 | $666k / $2.0M / $3.4M | 269 / 520 / 772 | $516k / $1.5M / $2.6M |
-| `E2-cooled-vane` | E2-T06, E2-T07 | 645 / 1,292 / 1,940 | $460k / $1.4M / $2.4M | 520 / 1,035 / 1,550 | $310k / $971k / $1.6M |
+| `E2-cooled-vane` | E2-T06, E2-T07 | 645 / 1,292 / 1,940 | $474k / $1.5M / $2.5M | 520 / 1,035 / 1,550 | $324k / $1.0M / $1.7M |
 <!-- END generated: engine -->
 
 Without those rows, `E2`'s calendar is set by the long rupture tests (E2-M06), which run on after release.
@@ -996,6 +1007,8 @@ The hand-off allowed two swaps if the data argued for them. Neither is made, and
   - E3S Web Conf. 663 papers 01011 and 01012, and Siemens' 2018 release on the Philippsthal burner;
   - the HYFLEXPOWER releases;
   - the Siemens framework paper on material data cost;
+  - for sizing E2-T01's builds, EOS's M 400-4 system data sheet and IN718 material data sheet, and thread 2's grade C
+    vane reconstruction (PR 641);
   - for creep extrapolation, ANL-AMMT-028's statement of ASME practice and ISO 6303:1981 (clause 4.5.4 and Table 2, in
     the publisher's public preview).
 - **This wave's field files:** energy (PR 618), medical implants (PR 600), nuclear fission (PR 589), pinned to the

@@ -268,6 +268,9 @@ SOURCES = {
     "SIEMENS-VANE": ("Development and validation under engine operation environment of additively manufactured hot turbine parts, ASME GT2023-103771: SGT-800 vane 1 on an EOS M400-4, quality checks by hot-air thermography, water flow test and metallurgical cut-up, full-load engine test with thermocouples and thermo-crystals, more than 20 % cooling-air saving", "https://doi.org/10.1115/gt2023-103771"),
     "PSM-ABD900": ("Options for improving performance of additively manufactured nickel-base superalloys for gas turbine applications, ASME GT2023-102648 (open copy: OSTI 1999065): PSM's GTOP7 package with printed row-1 vanes went into two Siemens SGT6-5000F units at Vistra's Ontelaunee Energy Center (+10 MW), and the vanes had run more than 25,000 h, close to the full 32,000 h planned run; the paper does not name the installed vanes' alloy; it tests ABD-900AM against an IN939-derivative AM alloy, finds that a super-solvus heat treatment tripled LPBF ABD-900AM creep-rupture life, and calls ABD-900AM a candidate for future hot-section components", "https://doi.org/10.1115/gt2023-102648"),
     "PSM-CCJ": ("Special Closed Sessions: PSM (Combined Cycle Journal): PSM redesigned the 501F first-stage vane for additive manufacturing, with 'its own proprietary powder alloy' and an improved coating, in its GTOP7 upgrade package", "https://www.ccj-online.com/ccj-65/special-closed-sessions-psm/"),
+    "ASM-E2-VANE": ("Thread 2 (issue 637, PR 641), grade C reconstruction of the 501F-class row-1 vane from EPRI report 1011622: 166 mm span, 247 mm chord, bounding box 176.4 x 305.0 x 244.2 mm (axial x tangential x radial), 838.5 cm3 of metal, 6.9 kg at an estimated 8.2 g/cm3", "https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/95775afb9b9c4d86c3dd5d40c7f387c3ce348623/assemblies/cross-field/vane/psm-gtop7-abd900-am-row1-vane/RECONSTRUCTION.md"),
+    "EOS-M400-4": ("EOS M 400-4 system data sheet: build volume 400 x 400 x 400 mm, the height including the build platform; four 400 W Yb-fiber lasers", "https://www.eos.info/en-us/metal-solutions/metal-printers/data-sheets/sds-eos-m-400-4"),
+    "EOS-IN718": ("EOS NickelAlloy IN718 material data sheet (status 01/2023): on the EOS M 400-4 at 40 um (HiPro), a volume rate of 4 x 5.2 mm3/s; the volume rate is the build speed while exposing the skin area, and total build speed also depends on contours, supports, up- and downskin and recoating time", "https://eos.info/05-datasheet-images/Assets_MDS_Metal/EOS_NickelAlloy_IN718/Material_DataSheet_EOS_NickelAlloy_IN718_en.pdf"),
     "HYFLEX-CORDIS": ("Gas turbine runs with 100% green hydrogen: a world first (CORDIS, EU HYFLEXPOWER project)", "https://cordis.europa.eu/article/id/447634-gas-turbine-runs-with-100-green-hydrogen-a-world-first"),
     "HYFLEX-GTW": ("HYFLEXPOWER project demonstrates 100% hydrogen (Gas Turbine World, March 2024, reprinted by Siemens Energy): high-pressure single-burner rig at Ludwigsfelde, SGT-400 test engine at Lincoln, two engine tests on site", "https://assets.siemens-energy.com/dam/6852a745-ba3a-4d52-933d-b19400657d20/HYFLEXPOWER-Article-from-GTW-pdf_Original%20file.pdf"),
     "HYFLEX-SW": ("Siemens Energy digital thread case study (HYFLEXPOWER burner): about 1,000 simulated iterations before manufacturing, and 26 distinct burner designs within the project, with testing in combustion rigs (the case study does not say how many were built or tested)", "https://resources.sw.siemens.com/hu-HU/case-study-siemens-energy-digital-thread/"),
@@ -722,11 +725,24 @@ add(P, "E2-M11", "material", "test", "G3", "", "Coating compatibility: MCrAlY bo
 add(P, "E2-M12", "material", "test", "G3", "", "Chemistry, density, gamma-prime fraction, grain structure and crack check (2 per build)",
     "ASTM B311; ASTM E1245; ASTM E112", 12, "specimen", route="process control", rate="R-MET", days=(10, 30), where="BYU", lab=BYU_MET,
     deps="E2-P04", source="BYU-EQUIP")
+# E2-T01 is sized on thread 2's grade C vane (issue 569 synthesis, check C2): a build of two full vanes runs far
+# longer than the 10-40 machine hours behind R-BUILD, so the row prices its builds from machine hours.
 add(P, "E2-T01", "part", "build", "G4", "", "Build vane segments: 3 for tests and 1 for cut-up (the geometry rebuilt to grade C or better first)",
-    "OEM process spec", 2, "build", route="qualification articles", rate="R-BUILD", fixed=(5000, 20000), days=(30, 75), where="outside",
-    lab="production LPBF machine; HIP, heat treatment and machining vendors", deps="E2-P04; E2-M02", source="ANCHORS-NEXT",
-    method="the fixed part is HIP, heat treatment and machining of 4 segments",
-    notes="Every energy-catalog vane is grade D; ANCHORS_NEXT.md asks for a row-1 vane rebuilt to grade C or better from public papers and patents, and thread 2 (issue 637) rebuilt PSM's row-1 vane at grade C.")
+    "OEM process spec", 2, "build", route="qualification articles", cost=(25000, 98000),
+    method="estimate: 2 build x $9,000-35,000 + $7,000-28,000 fixed, sized on thread 2's grade C vane (176.4 x 305.0 x 244.2 mm, 838.5 cm3) "
+           "on an EOS M 400-4 (400 x 400 mm plate). Two vanes a build: standing span vertical, two 176.4 x 305.0 mm footprints fit side by "
+           "side (353 mm), and no orientation fits a third (bounding boxes). A build is 250 mm tall with supports: 6,250 layers of 40 um at "
+           "8-12 s of recoating each (14-21 h), and 1,845 cm3 to expose (two vanes plus 10 % for supports) at a third to two thirds of EOS's "
+           "IN718 skin rate of 4 x 5.2 mm3/s (37-74 h); so 50-100 machine hours with warm-up and cool-down, at R-BUILD's $150-300/h, plus "
+           "$1,500-5,000 for about 16 kg of powder, the plate and removal. R-BUILD's 10-40 hours suit coupon and small-part builds, not two "
+           "full vanes. Fixed part: a HIP run and a vacuum solution-and-age run for the 4 vanes as one lot (2 x R-HIP, $3,000-12,000) and "
+           "machining of their mate faces, hooks and feet ($1,000-4,000 a segment, judgment). Days (judgment, unchanged by the size): the "
+           "two builds back to back with cool-down and removal (about 6-12 days), HIP and heat treatment (7-21 days with the vendor's "
+           "queue), machining (7-21 days) and the machine's queue",
+    days=(30, 75), where="outside",
+    lab="production LPBF machine (sized on an EOS M 400-4, as Siemens Energy used for vane 1); HIP, heat treatment and machining vendors",
+    deps="E2-P04; E2-M02", source="ANCHORS-NEXT; ASM-E2-VANE; EOS-M400-4; EOS-IN718; SIEMENS-VANE; RATES",
+    notes="Every energy-catalog vane is grade D; ANCHORS_NEXT.md asks for a row-1 vane rebuilt to grade C or better from public papers and patents, and thread 2 (issue 637) rebuilt PSM's row-1 vane at grade C: about 6.9 kg a vane (est.), so the four are about 3.4 L and 27 kg of superalloy. A 250 mm build also fills the 400 x 400 mm bed with about 40 L of powder, roughly 180 kg at 55 % packing (est.), most of it sieved and reused, so these builds need a production-size lot of the alloy, not a kilogram lot.")
 add(P, "E2-T02", "part", "inspection", "G4", 1, "CT and dimensional inspection: cooling channels open, wall thickness, trapped powder",
     "ASTM E1570; ASTM E1695; OEM drawing", 4, "part", route="every article", rate="R-CT-P", days=(7, 21), where="outside",
     lab="industrial CT lab", deps="E2-T01", source="ASTM-METHODS")
