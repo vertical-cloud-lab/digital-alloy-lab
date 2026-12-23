@@ -62,12 +62,12 @@ out of date or breaks a rule.
 ## The ranked list
 
 <!-- BEGIN:top -->
-58 targets at 51 organizations, 41 of the rows at companies; 31 in Utah or the Intermountain West (13 in Utah); 11 with a named public speaker; 5 with a volume figure of their own; volumes from thread 1's `part_volumes.csv` at commit bc1bfeb1 (estimates). Score in brackets is likelihood x value; the CSV has every row, with roles and reasons.
+59 targets at 52 organizations, 42 of the rows at companies; 31 in Utah or the Intermountain West (13 in Utah); 11 with a named public speaker; 5 with a volume figure of their own; volumes from thread 1's `part_volumes.csv` at commit bc1bfeb1 (estimates). Score in brackets is likelihood x value; the CSV has every row, with roles and reasons.
 
 | Part | 1 | 2 | 3 | 4 | 5 |
 |---|---|---|---|---|---|
 | `E1-h2-burner` (11) | University of Utah (hydrogen flashback), UT (15) | Intermountain Power Agency (IPP Renewed), UT (12) | NIST Boulder (materials testing in hydrogen), CO (12) | Colorado School of Mines (ADAPT), CO (12) | Solar Turbines (Caterpillar), CA (12) |
-| `I1-interbody-cage` (15) | Innovasis, UT (20) | Nexus Spine, UT (20) | Reliance Medical Systems, UT (20) | Vy Spine, UT (20) | Additive Implants, AZ (20) |
+| `I1-interbody-cage` (16) | Innovasis, UT (20) | Nexus Spine, UT (20) | Reliance Medical Systems, UT (20) | Vy Spine, UT (20) | Additive Implants, AZ (20) |
 | `E2-cooled-vane` (10) | Xcel Energy (Rocky Mountain Energy Center), CO (20) | Colorado School of Mines (ADAPT), CO (16) | EPRI (materials for gas turbines), NC (16) | Utah State University (high-throughput creep), UT (15) | PSM (Hanwha), printed row-1 vanes, FL (15) |
 | `N2-irradiation-capsule` (7) | Utah State University (high-throughput creep), UT (15) | Idaho National Laboratory (ATR experiments), ID (15) | Oak Ridge National Laboratory (HFIR and printed capsules), TN (15) | Kairos Power (Albuquerque campus), NM (12) | NSUF, ID (12) |
 | `I3-patient-specific` (8) | 3D Systems (Littleton), CO (15) | Paragon 28 (Zimmer Biomet), CO (15) | Carlsmed (aprevo personalized cages), CA (15) | MedCAD (AccuPlate 3DTi), TX (15) | KLS Martin (Individual Patient Solutions), FL (10) |
@@ -200,7 +200,7 @@ against these, and never a number the signer has not agreed to.
 
 ## Links
 
-All 130 source links in `loi_targets.yaml` were checked on 2026-12-23, along with the links in the templates, e-mails
+All 133 source links in `loi_targets.yaml` were checked on 2026-12-23, along with the links in the templates, e-mails
 and coverage notes. [`link_check.csv`](link_check.csv) has the result for each.
 
 - **Fixed:** three dead links (a patent gazette page, a removed brochure and a mistyped conference URL) were replaced.

@@ -2,6 +2,7 @@ url,files,result,how,runner_http,checked
 https://3dprint.com/308737/3d-systems-brings-3d-printed-vsp-peek-cranial-implant-to-the-u-s-with-fda-clearance/,loi_targets.yaml,ok,runner,200,2026-12-23
 https://3dprint.com/329638/walter-reed-to-make-point-of-care-medical-devices/,loi_targets.yaml,ok,runner,200,2026-12-23
 https://3dprintingindustry.com/news/how-siemens-energy-is-using-additive-manufacturing-to-take-hydrogen-operation-of-gas-turbines-to-100-by-2030-229762/,loi_targets.yaml,ok,runner,200,2026-12-23
+https://accessgudid.nlm.nih.gov/devices/00840067208458,loi_targets.yaml,ok,runner,200,2026-12-23
 https://accessgudid.nlm.nih.gov/devices/08720246785968,loi_targets.yaml,ok,runner,200,2026-12-23
 "https://acnnewswire.com/press-release/english/63026/mitsubishi-power-concludes-licensing-agreement-with-aubert-&-duval,-leading-manufacturer-of-additive-manufacturing-metal-powders",loi_targets.yaml,ok,runner,200,2026-12-23
 https://adapt.mines.edu/about-adapt/,loi_targets.yaml,ok,runner,200,2026-12-23
@@ -74,6 +75,8 @@ https://www.accessdata.fda.gov/cdrh_docs/pdf15/K152304.pdf,loi_targets.yaml,ok,r
 https://www.accessdata.fda.gov/cdrh_docs/pdf16/K163579.pdf,loi_targets.yaml,ok,runner,206,2026-12-23
 https://www.accessdata.fda.gov/cdrh_docs/pdf17/K170297.pdf,loi_targets.yaml,ok,runner,206,2026-12-23
 https://www.accessdata.fda.gov/cdrh_docs/pdf17/K170851.pdf,loi_targets.yaml,ok,runner,206,2026-12-23
+https://www.accessdata.fda.gov/cdrh_docs/pdf17/K171140.pdf,loi_targets.yaml,ok,runner,206,2026-12-23
+https://www.accessdata.fda.gov/cdrh_docs/pdf17/K171495.pdf,loi_targets.yaml,ok,runner,206,2026-12-23
 https://www.accessdata.fda.gov/cdrh_docs/pdf17/K173039.pdf,loi_targets.yaml,ok,runner,206,2026-12-23
 https://www.accessdata.fda.gov/cdrh_docs/pdf18/K182477.pdf,loi_targets.yaml,ok,runner,206,2026-12-23
 https://www.accessdata.fda.gov/cdrh_docs/pdf18/K183064.pdf,loi_targets.yaml,ok,runner,206,2026-12-23

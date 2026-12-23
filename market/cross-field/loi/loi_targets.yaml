@@ -649,16 +649,20 @@ targets:
     region: intermountain-west
     target_type: spine-device-maker
     relation_to_part: >-
-      sells the part class: TrellOss-C SA is a printed titanium cervical cage with a 70 % porous scaffold (300, 500
-      and 700 um pores) and a 7 um surface texture. Highridge is the spine business formerly part of ZimVie, now
-      privately owned, and added expandable cages bought from Accelus in 2025.
+      sells and buys the part class: it markets TrellOss-C SA, a printed titanium cervical cage with a 70 % porous
+      scaffold (300, 500 and 700 um pores) and a 7 um surface texture. FDA's device database lists TrellOss devices
+      under Nexxt Spine (Indiana) and its clearance for printed Ti-6Al-4V ELI spacers (K171140), so Nexxt makes
+      them. Highridge's own Zyston Strut Open Titanium Spacer (K171495, 2018, cleared to Zimmer Biomet Spine in
+      Westminster) is made to ASTM F2924, the specification for printed Ti-6Al-4V. Highridge is the spine
+      business formerly part of ZimVie, now privately owned, and added expandable cages bought from Accelus in
+      2025.
     role_to_approach: Head of R&D or product development for interbody devices
     email_hook: >-
       TrellOss-C SA mixes 300, 500 and 700 um pores in one printed cage, which is where build settings move pore
       size the most.
     gain: >-
       Process data on mixed-pore titanium lattices and on keeping pore sizes on target across a build, from a lab in
-      the region.
+      the region, and a possible regional second source for cages it now buys from Indiana.
     letter_they_provide: >-
       A lattice design and its worst-case build data, pore-size and fatigue requirements, and ASTM F2077 data to
       compare against.
@@ -669,10 +673,13 @@ targets:
     confidence: partly verified
     sources:
       - https://thespinemarketgroup.com/trelloss-c-sa-porous-ti-interbody-system
+      - https://accessgudid.nlm.nih.gov/devices/00840067208458
+      - https://www.accessdata.fda.gov/cdrh_docs/pdf17/K171140.pdf
+      - https://www.accessdata.fda.gov/cdrh_docs/pdf17/K171495.pdf
       - https://hig.com/?p=17838
     notes: >-
-      The product page is a third-party catalog (The Spine Market Group); the 510(k) number was not found. Who
-      prints the cage is not public.
+      The product page is a third-party catalog (The Spine Market Group). That Highridge still buys TrellOss from
+      Nexxt Spine was not confirmed, and who prints Zyston Strut is not public. Nexxt Spine has its own row.
 
   - part_id: I1-interbody-cage
     target: Empirical Technologies
@@ -993,6 +1000,40 @@ targets:
       - https://www.accessdata.fda.gov/cdrh_docs/pdf17/K170851.pdf
       - https://github.com/vertical-cloud-lab/digital-alloy-lab/tree/d9554d51e434476717db1ccb7ba882fe309c0552/reference-parts/medical-implants/4web-anterior-spine-truss-system-asts/
     notes: It also prints a sacroiliac-joint truss implant (K252834, 2026).
+
+  - part_id: I1-interbody-cage
+    target: Nexxt Spine
+    unit_or_program: >-
+      NEXXT MATRIXX printed titanium spacers (cervical, lumbar and stand-alone, cleared from 2017), also made under
+      the TrellOss brand for Zimmer Biomet Spine, now Highridge Medical
+    location: Noblesville, IN
+    region: national
+    target_type: spine-device-maker
+    relation_to_part: >-
+      makes printed porous cages for itself and for another brand: its Matrixx System (K171140, 2017) is
+      additively manufactured Ti-6Al-4V ELI (ASTM F3001), with further NEXXT MATRIXX clearances through 2020, and
+      FDA's device database lists the TrellOss cages that Highridge markets under Nexxt Spine and the same
+      clearance.
+    role_to_approach: Head of engineering or of manufacturing operations
+    email_hook: >-
+      Your Matrixx cages also ship under a partner's brand, so your lattice data carry two product lines.
+    gain: >-
+      Lattice and alloy process data from small powder lots, and a lab that can compare lattice coupons across
+      machines and powder lots.
+    letter_they_provide: >-
+      A letter of support naming the lattice and strut sizes of interest and its ASTM F2077 requirements, and
+      review of FT-1 lattice coupons.
+    likelihood: 3
+    likelihood_reason: A mid-size private maker that already makes cages for another company; needs an introduction.
+    value: 5
+    value_reason: Makes printed porous titanium cages under its own and a partner's brand.
+    confidence: verified
+    sources:
+      - https://www.accessdata.fda.gov/cdrh_docs/pdf17/K171140.pdf
+      - https://accessgudid.nlm.nih.gov/devices/00840067208458
+    notes: >-
+      The city is from FDA's 510(k) database. Who prints Matrixx cages (in-house or a contract printer) was not
+      checked.
 
   - part_id: I1-interbody-cage
     target: Nelson Labs
