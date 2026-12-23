@@ -110,5 +110,6 @@ searched this round.
 - **Utah Water Research Laboratory (Utah State).** No nuclear flow work found; the N1 row is Utah State's
   Experimental Fluid Dynamics Laboratory instead.
 - **TerraPower and Oklo.** No tie to printed capsules or debris filters found.
-- **EPRI's fuel reliability work.** Debris is a known cause of fuel failures, but no source was read in this run;
-  EPRI has an E2 row, and its fuel program can be asked in the same call.
+- **EPRI's fuel reliability work.** Debris caused about a third of identified PWR fuel failures in 2011-2015 (IAEA
+  NF-T-2.5, cited in the APS row), but no EPRI fuel-reliability source was read in this run. EPRI has an E2 row,
+  and its fuel program can be asked in the same call.
