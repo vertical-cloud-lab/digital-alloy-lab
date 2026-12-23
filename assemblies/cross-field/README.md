@@ -198,17 +198,46 @@ CSVs are in the release.
 | Part | Shot | Frames | Min visible | At frame | Mean | Frames < 0.5 | Last frame |
 |---|---|---|---|---|---|---|---|
 | `E1-h2-burner` | assembly | 120 | **0.16** | 85 | 0.81 | 23 | 1.00 |
+| `E1-h2-burner` | tests | 353 | **0.00** | 232 | 0.97 | 6 | 1.00 |
 | `E2-cooled-vane` | assembly | 120 | **0.14** | 66 | 0.85 | 21 | 1.00 |
+| `E2-cooled-vane` | tests | 251 | **0.00** | 132 | 0.95 | 4 | 0.95 |
 | `I1-interbody-cage` | assembly | 120 | **0.40** | 63 | 0.90 | 22 | 1.00 |
+| `I1-interbody-cage` | tests | 373 | **0.24** | 257 | 0.83 | 55 | 1.00 |
 | `I3-patient-specific` | assembly | 120 | **0.88** | 50 | 0.94 | 0 | 0.92 |
 | `I3-patient-specific` | tests | 135 | **0.04** | 65 | 0.86 | 15 | 0.99 |
 | `N1-debris-filter` | assembly | 120 | **0.21** | 63 | 0.81 | 14 | 1.00 |
-| `N1-debris-filter` | tests | 347 | **0.00** | 237 | 0.75 | 91 | 0.58 |
+| `N1-debris-filter` | tests | 347 | **0.00** | 237 | 0.89 | 7 | 1.00 |
 | `N2-irradiation-capsule` | assembly | 120 | **0.72** | 74 | 0.95 | 0 | 0.98 |
 | `N2-irradiation-capsule` | tests | 261 | **0.00** | 166 | 0.96 | 3 | 0.90 |
 
 | Part | Test station | Frames | Min visible | At frame | Mean | Frames < 0.5 | Min screen fraction |
 |---|---|---|---|---|---|---|---|
+| `E1-h2-burner` | 1. ct (E1-T02) | 27 | **1.00** | 1 | 1.00 | 0 | 0.0089 |
+| `E1-h2-burner` | 2. leak (E1-T03) | 27 | **1.00** | 35 | 1.00 | 0 | 0.0086 |
+| `E1-h2-burner` | 3. flow (E1-T04) | 27 | **0.99** | 91 | 0.99 | 0 | 0.0131 |
+| `E1-h2-burner` | 4. cutup (E1-T09) | 27 | **0.86** | 113 | 0.97 | 0 | 0.0087 |
+| `E1-h2-burner` | 5. rig (E1-T05) | 27 | **1.00** | 137 | 1.00 | 0 | 0.0133 |
+| `E1-h2-burner` | 6. hprig (E1-T06) | 27 | **1.00** | 171 | 1.00 | 0 | 0.0069 |
+| `E1-h2-burner` | 7. ct_post (E1-T07) | 27 | **1.00** | 205 | 1.00 | 0 | 0.0089 |
+| `E1-h2-burner` | 8. gtengine (E1-T08) | 51 | **1.00** | 239 | 1.00 | 0 | 0.0000 |
+| `E1-h2-burner` | 9. field (E1-T10) | 51 | **1.00** | 297 | 1.00 | 0 | 0.0000 |
+| `E2-cooled-vane` | 1. ct (E2-T02) | 27 | **1.00** | 1 | 1.00 | 0 | 0.0347 |
+| `E2-cooled-vane` | 2. thermography (E2-T03) | 27 | **0.99** | 60 | 1.00 | 0 | 0.0374 |
+| `E2-cooled-vane` | 3. cutup (E2-T04) | 27 | **0.79** | 75 | 0.96 | 0 | 0.0174 |
+| `E2-cooled-vane` | 4. coat (E2-T05) | 27 | **0.99** | 123 | 1.00 | 0 | 0.0129 |
+| `E2-cooled-vane` | 5. gtengine (E2-T06) | 51 | **0.83** | 137 | 0.93 | 0 | 0.0005 |
+| `E2-cooled-vane` | 6. field (E2-T07) | 51 | **0.84** | 195 | 0.94 | 0 | 0.0003 |
+| `I1-interbody-cage` | 1. ct (I1-T02) | 27 | **1.00** | 1 | 1.00 | 0 | 0.0235 |
+| `I1-interbody-cage` | 2. spine_static (I1-T03) | 27 | **0.72** | 49 | 0.85 | 0 | 0.0469 |
+| `I1-interbody-cage` | 3. spine_shear (I1-T04) | 27 | **0.34** | 89 | 0.59 | 16 | 0.0870 |
+| `I1-interbody-cage` | 4. spine_torsion (I1-T05) | 27 | **0.78** | 111 | 0.97 | 0 | 0.0468 |
+| `I1-interbody-cage` | 5. spine_fatigue (I1-T06) | 27 | **0.72** | 155 | 0.89 | 0 | 0.0468 |
+| `I1-interbody-cage` | 6. spine_shear_fatigue (I1-T07) | 27 | **0.35** | 189 | 0.63 | 14 | 0.0870 |
+| `I1-interbody-cage` | 7. spine_torsion_fatigue (I1-T08) | 27 | **0.78** | 213 | 0.97 | 0 | 0.0468 |
+| `I1-interbody-cage` | 8. subsidence (I1-T09) | 27 | **0.24** | 257 | 0.61 | 13 | 0.0464 |
+| `I1-interbody-cage` | 9. pushout (I1-T10) | 27 | **0.41** | 299 | 0.63 | 6 | 0.0317 |
+| `I1-interbody-cage` | 10. impaction (I1-T11) | 27 | **0.31** | 330 | 0.69 | 5 | 0.0358 |
+| `I1-interbody-cage` | 11. debris (I1-T12) | 27 | **1.00** | 362 | 1.00 | 0 | 0.0208 |
 | `I3-patient-specific` | 1. scan (I3-T02) | 27 | **1.00** | 1 | 1.00 | 0 | 0.0070 |
 | `I3-patient-specific` | 2. fourpoint (I3-T03) | 27 | **0.43** | 56 | 0.69 | 14 | 0.0625 |
 | `I3-patient-specific` | 3. fourpoint_fatigue (I3-T04) | 27 | **0.50** | 87 | 0.76 | 0 | 0.0612 |
@@ -220,8 +249,8 @@ CSVs are in the release.
 | `N1-debris-filter` | 5. debrisloop (N1-T06) | 27 | **1.00** | 137 | 1.00 | 0 | 0.0228 |
 | `N1-debris-filter` | 6. fullloop (N1-T07) | 27 | **0.61** | 196 | 0.66 | 0 | 0.0061 |
 | `N1-debris-filter` | 7. gsi191 (N1-T08) | 27 | **1.00** | 205 | 1.00 | 0 | 0.0230 |
-| `N1-debris-filter` | 8. reactor (N1-T10) | 51 | **0.20** | 256 | 0.21 | 51 | 0.0002 |
-| `N1-debris-filter` | 9. pool (N1-T11) | 45 | **0.37** | 328 | 0.48 | 33 | 0.0004 |
+| `N1-debris-filter` | 8. reactor (N1-T10) | 51 | **0.60** | 241 | 0.68 | 0 | 0.0002 |
+| `N1-debris-filter` | 9. pool (N1-T11) | 45 | **0.77** | 326 | 0.97 | 0 | 0.0004 |
 | `N2-irradiation-capsule` | 1. metrology (N2-T02) | 27 | **0.86** | 27 | 0.94 | 0 | 0.0116 |
 | `N2-irradiation-capsule` | 2. ct (N2-T03) | 27 | **1.00** | 35 | 1.00 | 0 | 0.0085 |
 | `N2-irradiation-capsule` | 3. burst (N2-T04) | 27 | **0.90** | 95 | 0.98 | 0 | 0.0356 |
@@ -237,10 +266,16 @@ Where the numbers dip, and why:
   1 to 2 s, on E1, E2, I1 and N1. Every shot ends with the part at 0.92 to 1.00.
 - **The test sequences' overall minimum** falls on travel frames between stations, as the part passes a fixture. The
   station table counts only each station's dwell.
-- **I3's four-point stations:** the rollers and the loading block cover part of the plate, as in the real test.
-- **N1's reactor and pool stations:** the nozzle sits under its own fuel assembly, so its top, its largest face, is
-  covered and only its sides show. That is the real arrangement. A later pass could ghost the assembly above it, as
-  the assembly shot does with the rods.
+- **Clamped in a fixture:** the blocks cover the part's faces, as in the real test, so they aren't ghosted:
+  - I3's four-point stations (0.43 and 0.50): the rollers and the loading block;
+  - I1's shear, subsidence, push-out and impaction stations (0.24 to 0.41 at the lowest, 0.59 to 0.69 on average):
+    the F2077 blocks or the foam blocks. The cage's sides stay in view.
+- **N1's full-assembly loop (0.61):** the 264 rods stand on the nozzle's top plate.
+- **N1's reactor and pool stations:** in the first render, the fuel assembly sat on the nozzle and hid its top plate,
+  which is the filter itself, so the stations read 0.20 and 0.37. The assembly above the nozzle is now ghosted at both,
+  as the assembly shot ghosts the rods, and they read 0.60 and 0.77 (0.68 and 0.97 on average).
+- **Screen fraction at the true-scale stations:** the engine, reactor, pool and HFIR stations start wide, where the
+  part is a few pixels (at most 0.0005 of the frame) and an orange ring marks it. Then the camera pushes in.
 - **N2's assembly:** in the first render the capsule sat inside an uncut hydraulic tube and was hidden for 19 frames.
   The tube now has the same camera-side cut as the rings around it, and the shot's minimum rose from 0.00 to 0.72.
 
