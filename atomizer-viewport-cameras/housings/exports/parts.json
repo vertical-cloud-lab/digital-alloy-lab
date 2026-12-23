@@ -10,7 +10,7 @@
   },
   "top": {
    "step": "exports/top_unit.step",
-   "holds": "top_dock + dock_magnets + magnetic_base + base_arms + base_clamp + rod + top_camera_pod + top_pod_lid + cm3_top + top_screen_box + top_screen_bezel + top_screen_magnets + pi5_top + touch_display_2_5in_top + camera_cable"
+   "holds": "top_dock + dock_magnets + magnetic_base + base_arms + base_clamp + rod + top_camera_pod + top_pod_lid + cm3_top + top_screen_box + top_screen_bezel + top_screen_magnets + pi5_top + active_cooler_top + touch_display_2_5in_top + camera_cable"
   },
   "top28": {
    "step": "exports/top-2in8/top_display_2in8.step",
@@ -128,11 +128,11 @@
    "bbox_mm": [
     154.3,
     107.2,
-    54.5
+    57.5
    ],
    "on_bed": [
     0.0,
-    54.5
+    57.5
    ],
    "valid": true
   },
@@ -342,14 +342,14 @@
    "name": "top_screen_box",
    "unit": "top",
    "material": "PETG",
-   "note": "the screen's box: walls, the bosses that hold the Pi, the foot with 4 magnets, openings for USB-C, USB and Ethernet and the camera ribbon (out of its top); print on its back",
+   "note": "the screen's box: walls, the bosses that hold the Pi, the foot with 4 magnets, openings for USB-C, USB and Ethernet and the camera ribbon (out of its top), and the Active Cooler's air: a grille and funnel in the back, louvers in the left wall; print on its back",
    "bbox_mm": [
     154.3,
     107.2,
-    54.5
+    57.5
    ],
-   "volume_cm3": 94.6,
-   "grams_petg": 120.0,
+   "volume_cm3": 100.7,
+   "grams_petg": 128.0,
    "stl": "exports/stl/top_screen_box.stl",
    "valid": true
   },
@@ -656,7 +656,7 @@
     "unit": "top",
     "a": "pi5_top",
     "b": "camera_cable",
-    "overlap_mm3": 33.52,
+    "overlap_mm3": 7.06,
     "by_design": "the cable is drawn as a 3 mm bar along its center line: it plugs into the camera and the Pi, goes out through the pod lid's 2 mm slot and lies on the rod"
    }
   ],
@@ -831,7 +831,7 @@
     ],
     "y": [
      165.5,
-     220.0
+     223.0
     ],
     "z": [
      1603.4,
@@ -876,39 +876,163 @@
     ],
     "difference_mm3": 0.0
    }
+  },
+  "top_screen_cooling": {
+   "cooler": "Raspberry Pi Active Cooler, to Raspberry Pi's drawing RP-008187: 63.5 x 42.5, 13.7 tall, taken as its height over the board (the real one stands up to about 1 mm lower)",
+   "cooler_top_to_back_wall_mm": 10.38,
+   "fan_top_to_back_wall_mm": 11.58,
+   "funnel": {
+    "bore_mm": [
+     34.0,
+     24.0
+    ],
+    "wall_mm": 1.2,
+    "length_mm": 10.58,
+    "off_vertical_deg": 25.3,
+    "mouth_gap_over_fan_mm": 1.0,
+    "side_gap_to_fan_screws_mm": 1.44,
+    "gap_to_cooler_mm": 1.0
+   },
+   "areas_mm2": {
+    "fan_intake": 346,
+    "funnel_mouth": 452,
+    "grille_open": 494,
+    "louvers_open": 462,
+    "mouth_leak_ring": 75
+   },
+   "other_openings_mm2": {
+    "usb_c_hole": 201,
+    "port_opening": 1096,
+    "camera_slot": 124
+   },
+   "cables": {
+    "camera_cable": {
+     "to_fan_mm": 8.2,
+     "to_funnel_mm": 14.9,
+     "to_grille_mm": 19.0
+    },
+    "usb_c_plug_and_adapter": {
+     "to_fan_mm": 14.1,
+     "to_funnel_mm": 16.5,
+     "to_grille_mm": 19.0
+    },
+    "fan_socket_and_plug": {
+     "to_fan_mm": 6.9,
+     "to_funnel_mm": 15.2,
+     "to_grille_mm": 19.4
+    }
+   },
+   "with_cooler": {
+    "box_to_pi_gap_mm": 0.2,
+    "box_to_cooler_gap_mm": 1.0,
+    "box_pi_overlap_mm3": 0.0,
+    "box_cooler_overlap_mm3": 0.0,
+    "pi_cooler_overlap_mm3": 0.0
+   },
+   "without_cooler": {
+    "box_to_pi_gap_mm": 0.2,
+    "box_pi_overlap_mm3": 0.0,
+    "funnel_mouth_to_board_mm": 5.6
+   },
+   "print": {
+    "funnel_overhang_deg_from_vertical": 25.3,
+    "louvers_overhang_deg_from_vertical": 45.0,
+    "supports": "none (the box prints on its back)"
+   },
+   "air_world": {
+    "grille_faces": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "louvers_blow": [
+     -0.71,
+     0.71,
+     0.0
+    ],
+    "louvers_center": [
+     -32.2,
+     208.8,
+     1658.6
+    ],
+    "operator_off_exhaust_deg": 135,
+    "lid": {
+     "0": {
+      "distance_mm": 216,
+      "off_exhaust_deg": 120,
+      "lid_in_front_by_mm": 153
+     },
+     "15": {
+      "distance_mm": 184,
+      "off_exhaust_deg": 129,
+      "lid_in_front_by_mm": 130
+     },
+     "30": {
+      "distance_mm": 146,
+      "off_exhaust_deg": 122,
+      "lid_in_front_by_mm": 88
+     },
+     "45": {
+      "distance_mm": 117,
+      "off_exhaust_deg": 109,
+      "lid_in_front_by_mm": 77
+     },
+     "60": {
+      "distance_mm": 126,
+      "off_exhaust_deg": 99,
+      "lid_in_front_by_mm": 77
+     },
+     "75": {
+      "distance_mm": 134,
+      "off_exhaust_deg": 92,
+      "lid_in_front_by_mm": 77
+     },
+     "90": {
+      "distance_mm": 172,
+      "off_exhaust_deg": 77,
+      "lid_in_front_by_mm": 77
+     },
+     "105": {
+      "distance_mm": 227,
+      "off_exhaust_deg": 68,
+      "lid_in_front_by_mm": 77
+     }
+    }
+   }
   }
  },
  "top_screen": {
   "stability": {
-   "mass_g": 392,
+   "mass_g": 399,
    "parts_g": {
-    "top_screen_box": 120.1,
+    "top_screen_box": 127.9,
     "top_screen_bezel": 76.0,
     "top_screen_magnets": 4.6,
-    "pi5_top": 66.0,
+    "pi5_top": 46.0,
+    "active_cooler_top": 20.0,
     "touch_display_2_5in_top": 125.0
    },
    "com": [
-    45.9,
-    193.9,
-    1652.3
+    47.1,
+    194.9,
+    1651.9
    ],
-   "com_height_mm": 48.9,
+   "com_height_mm": 48.5,
    "top_height_mm": 107.2,
    "foot_y": [
     165.5,
-    220.0
+    223.0
    ],
    "tip_backward_N": {
-    "weight_only": 0.94,
-    "with_magnets": 6.1
+    "weight_only": 1.03,
+    "with_magnets": 6.5
    },
    "tip_forward_N": {
-    "weight_only": 1.02,
-    "with_magnets": 6.0
+    "weight_only": 1.07,
+    "with_magnets": 6.3
    },
    "slide_N": {
-    "weight_only": 1.15,
+    "weight_only": 1.18,
     "with_magnets": 7.2
    }
   },
@@ -1101,13 +1225,64 @@
    ],
    "cooler": [
     [
-     -34.8,
-     -19.0,
-     -10.5
+     -40.3,
+     -21.0,
+     -14.2
     ],
     [
-     17.2,
-     21.0,
+     22.7,
+     21.5,
+     -0.5
+    ]
+   ],
+   "fan": [
+    [
+     -13.8,
+     -20.1,
+     -13.0
+    ],
+    [
+     16.2,
+     9.9,
+     -6.2
+    ]
+   ],
+   "fins": [
+    [
+     -34.3,
+     -21.0,
+     -12.2
+    ],
+    [
+     -14.6,
+     19.0,
+     -0.5
+    ]
+   ],
+   "intake": [
+    0.5,
+    -5.7,
+    -13.0
+   ],
+   "pins": [
+    [
+     -37.8,
+     18.5
+    ],
+    [
+     20.2,
+     -18.5
+    ]
+   ],
+   "fan_header": [
+    [
+     23.0,
+     -25.5,
+     -4.8
+    ],
+    [
+     29.0,
+     -21.5,
      -0.5
     ]
    ],

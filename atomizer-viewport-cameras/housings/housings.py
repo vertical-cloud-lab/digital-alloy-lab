@@ -28,6 +28,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 import cadquery as cq
+from OCP.BRepExtrema import BRepExtrema_DistShapeShape
 import numpy as np
 
 HERE = Path(__file__).resolve().parent
@@ -943,7 +944,23 @@ TD2_DWG = dict(
     dsi=(0.0, 71.7 - 36.0), j1=(-21.4, 71.7 - 49.4),  # FFC connector (J2) and power socket (J1), scaled off the drawing
 )
 T5_FACE_Z = TD2_5["t"]              # in the bezel's pocket the glass front is 16 above the bezel's back (the box's rim)
-T5_DEPTH = 24.0                     # the box behind the rim: back wall 2.4, 11 mm over the Active Cooler
+T5_DEPTH = 27.0                     # the box behind the rim: back wall 2.4, and 10.4 mm from the Active Cooler's top (its
+#                                     fan's screw heads) to the back wall; 24 before the cooler was drawn to its drawing
+# Cooling (Sterling, 23 Dec: the melt chamber Pi gets a Raspberry Pi Active Cooler; it ran at 65 C on an open bench
+# with only the live view, and will also stream to YouTube, in this box near the furnace). The fan is a blower: it draws
+# air in through the round intake in its top, which faces the box's back, and blows it sideways through the fins. So:
+# - intake: a grille in the back wall right over the fan, and a funnel from it down to just above the fan, so the fan
+#   breathes air from behind the box rather than its own exhaust; the box's inside is then the exhaust side;
+# - exhaust: louvers in the left wall, the side the fins blow toward, sloping back toward the outside, so the warm air
+#   leaves backward and to the operator's left: not at the operator (the screen's side), not toward the lid (in front
+#   of the cabinet, and on the left when open), and away from the intake in the middle of the back;
+# - nothing on the top face but the camera cable's slot; the back's other opening is the USB-C plug's hole.
+T5_FUNNEL = (34.0, 24.0, 1.2, 1.0)  # the intake funnel: bore at the back wall, bore at its mouth, wall, and the mouth's
+#                                     gap over the fan's top (it stops 1.4 mm short of the fan's screw heads sideways)
+T5_GRILLE = (2.0, 3.2)              # the intake grille's slots in the back wall, inside the funnel: width and pitch
+T5_LOUVERS = (4, 6.0, 2.4, 45.0)    # the exhaust louvers in the left wall: rows across its depth, their pitch, the
+#                                     opening, and how far they slope back (no straight line of sight through them)
+T5_LOUVER_SPANS = ((-36.0, -13.0), (-11.0, 11.0), (13.0, 36.0))   # each row, upright, in three between two ribs
 T5_FOOT = (4.0, 30.5)               # the foot under the box: thickness, and how far in front of the rim it reaches
 T5_BOSS = 6.0                       # the 4 bosses that press on the Pi's screw heads, holding the Pi and screen in
 T5_HEAD = 2.0                       # M2.5 pan head on the Pi's stand-off screws (supplied with the display)
@@ -979,12 +996,13 @@ def td2_5() -> cq.Workplane:
 
 
 def pi5_rpi() -> cq.Workplane:
-    """Raspberry Pi 5 with the Active Cooler, to Raspberry Pi's mechanical drawing
+    """Raspberry Pi 5, to Raspberry Pi's mechanical drawing
     (https://datasheets.raspberrypi.com/rpi5/raspberry-pi-5-mechanical-drawing.pdf): the four M2.5 holes are 3.5 mm in
     from the end away from the USB and Ethernet ports and 58 x 49 apart, so they are not centered on the board (pi5()
     above draws them centered). Origin at the holes' center, board's bottom face at z = 0, parts on top; the USB and
     Ethernet end at +x, the USB-C and micro-HDMI edge at -y, the 40-pin header along +y. Port positions from the drawing,
-    as in quickstart/make_figures.py."""
+    as in quickstart/make_figures.py. Its Active Cooler is drawn apart, active_cooler(), so that the box can be checked
+    with it and without it."""
     ox, oy = 32.5, 28.0                                              # drawing's corner origin to the holes' center
 
     def b(x0, x1, y0, y1, z0, z1):
@@ -1000,8 +1018,70 @@ def pi5_rpi() -> cq.Workplane:
     s = s.union(b(70.9, 88.0, 22.0, 36.5, 1.6, 17.6))                # USB 3 (two stacked)
     s = s.union(b(70.9, 88.0, 40.2, 54.6, 1.6, 17.6))                # USB 2 (two stacked)
     s = s.union(b(7.1, 57.9, 49.5, 54.6, 1.6, 10.1))                 # 40-pin header
-    s = s.union(b(6.5, 58.5, 7.0, 47.0, 1.6, 11.6))                  # Active Cooler: fins and fan
+    s = s.union(b(*AC["fan_header"], 1.6, 1.6 + 4.25))              # FAN: the cooler's 4-pin JST-SH socket
     return s
+
+
+# Raspberry Pi Active Cooler for Raspberry Pi 5, from Raspberry Pi's mechanical drawing (RP-008187-DS-1, "Active Cooler
+# for Raspberry Pi 5", 1:1 on A4, https://pip-assets.raspberrypi.com/categories/993-raspberry-pi-active-cooler/documents/
+# RP-008187-DS-1-raspberry-pi-active-cooler-mechanical-drawing.pdf): 63.50 x 42.50 outline, a 30 x 30 blower fan, and
+# 13.70 from its push pins' tips to its fan's screw heads, the only height the drawing gives. Its two push pins clip into
+# the Pi 5's two cooler holes (3.5, 9.5) and (61.5, 46.5), which places it on the board; everything else is scaled off
+# the drawing's top and side views. Board coordinates, mm: x from the USB-C end, y from the HDMI edge (as pi5_rpi's b()).
+#
+# Heights are above the board's top face. The drawing's 13.70 is taken as the cooler's height above the board, which is
+# the safe side: it includes the push pins' tips, which go through the board, so the real cooler stands up to about
+# 1 mm lower and has that much more room over its fan. Down from the top, the drawing's side view gives: fan screw
+# heads 1.20, fan 6.81 (and 0.99 of feet), heatsink plate 1.50 under it; fins from 2.06 below the top down to the plate.
+AC = dict(
+    pins=((3.5, 9.5), (61.5, 46.5)),                  # push pins, on the Pi 5's cooler holes; hex caps 5.4 across
+    fan=(27.5, 57.5, 18.1, 48.1),                     # the blower's housing, 30 x 30: x0, x1, y0, y1
+    intake=(41.8, 33.7, 21.0),                        # the round intake in the fan's top: center x, y, and diameter
+    fins=(7.0, 26.7, 9.0, 49.0),                      # the block of pin fins (6 x 9), beside the fan toward the USB-C end
+    screws=((31.4, 46.3), (54.4, 45.5), (54.4, 20.5)),   # the fan's three screw heads, 3.4 across
+    outline=[(7.0, 49.0), (64.0, 49.0), (64.0, 20.9), (61.0, 18.0), (45.7, 18.0), (36.5, 9.0), (6.0, 9.0),
+             (3.5, 6.5), (1.0, 9.0), (1.0, 12.0), (7.0, 18.4)],   # the heatsink plate, round the pins' lobes
+    top=13.7, plate=1.5, fins_top=13.7 - 2.06, fan_top=13.7 - 1.2, fan_h=6.81,
+    fan_header=(64.3, 70.3, 49.5, 53.5),              # the Pi 5's FAN socket, beside the header's end (scaled off the
+    #                                                   22 Dec photos): x0, x1, y0, y1
+)
+
+
+def active_cooler() -> tuple[cq.Workplane, cq.Workplane]:
+    """(heatsink, fan) in pi5_rpi()'s frame: the heatsink plate, its block of fins and the two spring-loaded push pins;
+    the fan's housing with its round intake on top, and its three screw heads."""
+    ox, oy = 32.5, 28.0
+    zt = 1.6                                                          # the board's top face
+    top = zt + AC["top"]
+    p0 = top - 10.5                                                   # the plate's underside: 10.5 below the screw heads
+    pts = [(x - ox, y - oy) for x, y in AC["outline"]]
+    sink = cq.Workplane("XY").polyline(pts).close().extrude(AC["plate"]).translate((0, 0, p0))
+    fx0, fx1, fy0, fy1 = AC["fins"]
+    fins = box(fx0 - ox, fx1 - ox, fy0 - oy, fy1 - oy, p0 + AC["plate"], zt + AC["fins_top"])
+    for k in range(1, 6):                                             # the 6 x 9 pin fins: slots between the columns
+        x = fx0 - ox + k * (fx1 - fx0) / 6
+        fins = fins.cut(box(x - 0.6, x + 0.6, fy0 - oy - 1, fy1 - oy + 1, p0 + AC["plate"] + 1.0, top))
+    for k in range(1, 9):                                             # and between the rows
+        y = fy0 - oy + k * (fy1 - fy0) / 9
+        fins = fins.cut(box(fx0 - ox - 1, fx1 - ox + 1, y - 0.8, y + 0.8, p0 + AC["plate"] + 1.0, top))
+    sink = sink.union(fins)
+    for x, y in AC["pins"]:
+        sink = sink.union(cyl(2.4, zt, p0, x - ox, y - oy))                     # the pin's shank, down to the board
+        sink = sink.union(cyl(4.4, p0 + AC["plate"], top - 1.5, x - ox, y - oy))  # its spring
+        sink = sink.union(ngon(6, 4.7, top - 1.5, top).translate((x - ox, y - oy, 0)))   # its cap
+    x0, x1, y0, y1 = AC["fan"]
+    f1 = zt + AC["fan_top"]
+    fan = box(x0 - ox, x1 - ox, y0 - oy, y1 - oy, f1 - AC["fan_h"], f1)
+    for sx in (0, 1):                                                 # its feet on the plate
+        for sy in (0, 1):
+            cx, cy = (x0 + 3 if sx == 0 else x1 - 3) - ox, (y0 + 3 if sy == 0 else y1 - 3) - oy
+            fan = fan.union(cyl(4.0, p0 + AC["plate"], f1 - AC["fan_h"] + 0.01, cx, cy))
+    ix, iy, idia = AC["intake"]
+    fan = fan.cut(cyl(idia, f1 - 0.8, f1 + 1, ix - ox, iy - oy)).union(cyl(idia - 8.0, f1 - 1.0, f1 - 0.2, ix - ox,
+                                                                           iy - oy))      # the intake and its hub
+    for x, y in AC["screws"]:
+        fan = fan.union(cyl(3.4, f1, top, x - ox, y - oy))
+    return sink, fan
 
 
 def t5_display_matrix() -> np.ndarray:
@@ -1028,22 +1108,79 @@ def t5_pt(p, m=None) -> np.ndarray:
 
 
 def t5_layout() -> dict:
-    """Where the Pi's parts land in the box frame (the box's cut-outs are placed from these)."""
+    """Where the Pi's parts, and its Active Cooler's, land in the box frame (the box's cut-outs are placed from these).
+    The cooler's spans are from Raspberry Pi's drawing (AC); 'intake' is the center of the round intake in the fan's
+    top, 'pins' the cooler's two push pins."""
     def span(x0, x1, y0, y1, z0, z1):
         pts = np.array([t5_pt((x - 32.5, y - 28.0, z)) for x in (x0, x1) for y in (y0, y1) for z in (z0, z1)])
         return pts.min(axis=0), pts.max(axis=0)
+    zt = 1.6                                                          # the board's top face, Pi frame
+    xs, ys = zip(*AC["outline"])
+    f1 = zt + AC["fan_top"]
+    ix, iy, _ = AC["intake"]
     return dict(holes=[t5_pt((x, y, 0))[:2] for x, y in PI5_HOLES],
                 usbc=span(6.7, 15.7, -1.3, 6.3, 1.6, 4.9), cam0=span(53.5, 56.4, 0.7, 16.0, 1.6, 7.1),
                 cam1=span(47.2, 50.1, 0.7, 16.0, 1.6, 7.1), ports=span(66.8, 88.0, 0.0, 54.6, 1.6, 17.6),
-                cooler=span(6.5, 58.5, 7.0, 47.0, 1.6, 11.6), board=span(0, 85, 0, 56, 0, 1.6))
+                cooler=span(min(xs), max(xs), min(ys), max(ys), zt, zt + AC["top"]),
+                fan=span(*AC["fan"], f1 - AC["fan_h"], f1), fins=span(*AC["fins"], zt, zt + AC["fins_top"]),
+                intake=t5_pt((ix - 32.5, iy - 28.0, f1)),
+                pins=[t5_pt((x - 32.5, y - 28.0, zt))[:2] for x, y in AC["pins"]],
+                fan_header=span(*AC["fan_header"], zt, zt + 4.25), board=span(0, 85, 0, 56, 0, 1.6))
+
+
+def t5_vents() -> dict:
+    """The Active Cooler's air in the box frame. In: a grille in the back wall over the fan, and a funnel from the
+    grille to just over the fan's intake (T5_FUNNEL, T5_GRILLE), so the fan breathes the air behind the box. Out:
+    louvers in the left wall, the side the fins blow toward, sloping back toward the outside (T5_LOUVERS). Returns the
+    funnel (to add to the box), the grille's and the louvers' cutters, and their numbers."""
+    d = TD2_5
+    ow = d["w"] + 2 * FIT + 2 * D_BORDER
+    L = t5_layout()
+    zb = -T5_DEPTH
+    zw = zb + WALL                                                    # the back wall's inside face
+    ix, iy, _ = L["intake"]
+    db, dm, fw, fgap = T5_FUNNEL
+    zm = L["fan"][0][2] - fgap                                        # the mouth: fgap behind the fan's top
+    k = (db - dm) / 2 / (zm - zw)                                     # the taper: radius lost per mm toward the fan
+
+    def cone(r_w, z0, z1):                                            # radius r_w at the wall, tapering at k
+        r0, r1 = r_w - k * (z0 - zw), r_w - k * (z1 - zw)
+        return cq.Workplane("XY").add(cq.Solid.makeCone(r0, r1, z1 - z0, cq.Vector(ix, iy, z0), cq.Vector(0, 0, 1)))
+    funnel = cone(db / 2 + fw, zw - 1.0, zm).cut(cone(db / 2, zw - 0.01, zm + 1.0))
+    gw, gp = T5_GRILLE
+    gr = db / 2 - 0.8                                                 # the grille's slots stop 0.8 inside the bore
+    n = int((gr - gw / 2) // gp)
+    slots = None
+    for j in range(-n, n + 1):
+        y = iy + j * gp
+        sl = box(ix - gr - 1, ix + gr + 1, y - gw / 2, y + gw / 2, zb - 1, zw + 0.01)
+        slots = sl if slots is None else slots.union(sl)
+    grille = slots.intersect(cyl(2 * gr, zb - 1, zw + 0.01, ix, iy))
+    nl, pitch, h, ang = T5_LOUVERS
+    t = math.tan(math.radians(ang))
+    xi, xo = -ow / 2 + WALL, -ow / 2                                  # the left wall's inside and outside faces
+    zs = [zw + 2.8 + h / 2 + j * pitch for j in range(nl)]            # each row's middle at the wall's inside face
+    louvers = None
+    for zc in zs:
+        dz = t * WALL                                                 # back by this much at the outside face
+        pts = [(xi + 1.0, zc - h / 2 + t), (xi + 1.0, zc + h / 2 + t), (xo - 1.0, zc - dz + h / 2 - t),
+               (xo - 1.0, zc - dz - h / 2 - t)]
+        for y0, y1 in T5_LOUVER_SPANS:
+            sl = cq.Workplane("XZ").polyline(pts).close().extrude(-(y1 - y0)).translate((0, y0, 0))
+            louvers = sl if louvers is None else louvers.union(sl)
+    return dict(funnel=funnel, grille=grille, louvers=louvers, axis=(ix, iy), wall_z=zw, mouth_z=zm, taper=k,
+                grille_area=grille.val().Volume() / (zw + 0.01 - (zb - 1)),
+                louver_area=nl * h * math.cos(math.radians(ang)) * sum(y1 - y0 for y0, y1 in T5_LOUVER_SPANS),
+                louver_z=[zs[0] - h / 2 - t * WALL, zs[-1] + h / 2])
 
 
 def t5_box() -> tuple[cq.Workplane, list, list]:
     """The new box (PETG), in the box frame: walls the door bezel's outline, the bezel's four screw bosses (M3 inserts
     where the door box has them), four bosses that press on the Pi's stand-off screws so the screen and Pi can't move,
     a foot with four magnets underneath, and the openings: a hole in the back for the USB-C power plug (through a 90 deg
-    adapter in the Pi's port), the right wall open at the USB and Ethernet ports, slots in the top and the back for the
-    camera's ribbon over and behind CAM/DISP 0 (it goes out of the top), and vents over the Active Cooler. Returns (box, bezel screw points, magnet points)."""
+    adapter in the Pi's port), the right wall open at the USB and Ethernet ports, a slot in the top for the camera's
+    ribbon over CAM/DISP 0, and the Active Cooler's air (t5_vents): a grille in the back with a funnel down to the fan,
+    and louvers in the left wall. Returns (box, bezel screw points, magnet points)."""
     d = TD2_5
     ow, oh = d["w"] + 2 * FIT + 2 * D_BORDER, d["h"] + 2 * FIT + 2 * D_BORDER          # 154.3 x 102.3: the door bezel
     bez_pts = [(sx * 45.0, sy * (oh / 2 - D_BORDER / 2 - 0.4)) for sx in (-1, 1) for sy in (-1, 1)]
@@ -1058,6 +1195,13 @@ def t5_box() -> tuple[cq.Workplane, list, list]:
     ztip = L["board"][0][2] - T5_HEAD - 0.3
     for x, y in L["holes"]:
         shell = shell.union(cyl(T5_BOSS, zb + 1, ztip, x, y))
+    # the cooler's two push pins stand 6 mm from two of those screws: the bosses are cut back round them (the
+    # heatsink's lobe round each pin is 3 mm in radius; 1 mm clear), and the one by the FAN socket is cut back 1 mm
+    # clear of the socket, for its plug and leads (the socket's place is scaled off a photo)
+    for x, y in L["pins"]:
+        shell = shell.cut(cyl(2 * (3.0 + 1.0), zb + WALL, 0, x, y))
+    (hx0, hy0, _), (hx1, hy1, _) = L["fan_header"]
+    shell = shell.cut(box(hx0 - 1.0, hx1 + 1.0, hy0 - 1.0, hy1 + 1.0, zb + WALL, 0))
     # USB-C: a 90 deg adapter in the Pi's port turns it to face the back; the plug goes in through this hole
     (ux0, uy0, uz0), (ux1, uy1, uz1) = L["usbc"]
     ucx = (ux0 + ux1) / 2
@@ -1065,18 +1209,16 @@ def t5_box() -> tuple[cq.Workplane, list, list]:
     # USB and Ethernet: the right wall open from the rim down past the stack's top
     (px0, py0, pz0), (px1, py1, pz1) = L["ports"]
     shell = shell.cut(box(ow / 2 - WALL - 1, ow / 2 + 1, py0 - 1.5, py1 + 1.5, pz0 - 2.5, 1))
-    # the camera's ribbon, straight back out of CAM/DISP 0; wide enough for either end of the cable
+    # the camera's ribbon, up out of the top wall over CAM/DISP 0, the way Raspberry Pi's 500 mm cable reaches the arm
+    # (cable.py): 19 x 6.5. The back wall has no slot behind the socket any more: it would let the box's warm air out
+    # beside the cooler's intake (and the cable came up short that way)
     (cx0, cy0, _), (cx1, cy1, _) = L["cam0"]
-    shell = shell.cut(rbox((cx0 + cx1) / 2 + 0.5, (cy0 + cy1) / 2, 6.5, 19.0, zb - 1, zb + WALL + 1, 1.5))
-    # and up out of the top wall over CAM/DISP 0, the way Raspberry Pi's 500 mm cable reaches the arm (cable.py): 19 x 6.5
     cxm = (cx0 + cx1) / 2
     shell = shell.cut(box(cxm - 9.5, cxm + 9.5, oh / 2 - WALL - 1, oh / 2 + 1, T5_CAM_SLOT_Z - 3.25,
                           T5_CAM_SLOT_Z + 3.25))
-    # vents in the back over the Active Cooler (its fan draws from the back)
-    (kx0, ky0, _), (kx1, ky1, _) = L["cooler"]
-    for k in range(7):
-        x = kx0 + 5.0 + 6.0 * k
-        shell = shell.cut(rbox(x, (ky0 + ky1) / 2, 3.0, 30.0, zb - 1, zb + WALL + 1, 1.4))
+    # the Active Cooler's air: in through the back's grille and the funnel, out through the left wall's louvers
+    V = t5_vents()
+    shell = shell.union(V["funnel"]).cut(V["grille"]).cut(V["louvers"])
     # the foot: under the bottom wall, from the back to T5_FOOT[1] in front of the rim (under the bezel too)
     ft, fz1 = T5_FOOT
     foot = box(-ow / 2, ow / 2, -oh / 2 - ft, -oh / 2 - 0.2, zb, fz1).edges("|Y").fillet(3.0)   # 0.2 below the bezel
@@ -1107,6 +1249,8 @@ def top_screen(g: dict) -> list[Piece]:
     m = t5_place(g)
     disp = moved(td2_5().val(), t5_display_matrix())
     pi = moved(pi5_rpi().val(), t5_pi_matrix())
+    sink, fan = active_cooler()
+    cooler = moved(sink.union(fan).val(), t5_pi_matrix())
     oh = d["h"] + 2 * FIT + 2 * D_BORDER
     magnets = None
     for x, z in mags:
@@ -1116,21 +1260,28 @@ def top_screen(g: dict) -> list[Piece]:
     return [
         Piece("top_screen_box", "top", moved(shell.val(), m), "print", PRINT_COL["top"],
               "the screen's box: walls, the bosses that hold the Pi, the foot with 4 magnets, openings for USB-C, "
-              "USB and Ethernet and the camera ribbon (out of its top); print on its back", "box", "PETG", box_print),
+              "USB and Ethernet and the camera ribbon (out of its top), and the Active Cooler's air: a grille and "
+              "funnel in the back, louvers in the left wall; print on its back", "box", "PETG", box_print),
         Piece("top_screen_bezel", "top", moved(bezel.val(), m), "print", PRINT_COL["top"],
               "the door casing's bezel, unchanged: holds the Touch Display 2; print face down", "box", "PETG",
               print_shape=moved(bezel.val(), bed_matrix([bezel.val()], True))),
         Piece("top_screen_magnets", "top", moved(magnets.val(), m), "bought", MAGNET_COL,
               "4 x N52 discs 8 x 3, glued into the foot", "box"),
-        Piece("pi5_top", "top", moved(pi, m), "bought", PCB, "Pi 5 + Active Cooler, on the display's stand-offs", "box"),
+        Piece("pi5_top", "top", moved(pi, m), "bought", PCB, "Pi 5 (the melt chamber Pi), on the display's stand-offs",
+              "box"),
+        Piece("active_cooler_top", "top", moved(cooler, m), "bought", COOLER_COL,
+              "Raspberry Pi Active Cooler, clipped on the Pi 5: drawn to Raspberry Pi's drawing RP-008187 (not found or "
+              "fitted yet; the box works without it)", "box"),
         Piece("touch_display_2_5in_top", "top", moved(disp, m), "bought", BLACK,
               "Raspberry Pi Touch Display 2, 5 in (already on the melt chamber Pi)", "box"),
     ]
 
 
 # mass of the bought parts, g (the Touch Display 2's is not published: its glass, module and frame at 2.5 g/cm3 for
-# the glass and 2.0 for the module, about 125 g; the Pi 5 with its Active Cooler about 66 g)
-T5_MASS = {"pi5_top": 66.0, "touch_display_2_5in_top": 125.0, "top_screen_magnets": 4.6}
+# the glass and 2.0 for the module, about 125 g; the Pi 5 with its Active Cooler about 66 g, of which the cooler's
+# aluminum heatsink and fan about 20 g, est.)
+T5_MASS = {"pi5_top": 46.0, "active_cooler_top": 20.0, "touch_display_2_5in_top": 125.0, "top_screen_magnets": 4.6}
+COOLER_COL = (0.62, 0.64, 0.68)       # the Active Cooler: anodized aluminum and a black fan, drawn gray
 
 
 def t5_stability(P: list[Piece], g: dict | None = None) -> dict:
@@ -1140,7 +1291,7 @@ def t5_stability(P: list[Piece], g: dict | None = None) -> dict:
     that slides it (friction 0.3)."""
     g = g or top_geometry()
     o = g["base"]
-    names = ("top_screen_box", "top_screen_bezel", "top_screen_magnets", "pi5_top", "touch_display_2_5in_top")
+    names = SCREEN_PIECES
     mass, mom = 0.0, np.zeros(3)
     parts = {}
     for p in P:
@@ -1169,6 +1320,100 @@ def t5_stability(P: list[Piece], g: dict | None = None) -> dict:
         held = (W * lever_w + 2 * T5_MAG * sum(mag_lev)) / 1000.0 / (h / 1000.0)
         out[f"tip_{name}_N"] = dict(weight_only=round(alone, 2), with_magnets=round(held, 1))
     out["slide_N"] = dict(weight_only=round(0.3 * W, 2), with_magnets=round(0.3 * (W + 4 * T5_MAG), 1))
+    return out
+
+
+def t5_cooling(P: list[Piece] | None = None, g: dict | None = None, model=None) -> dict:
+    """The Active Cooler in the box (Sterling, 23 Dec): the room over its fan, the funnel's gaps, the areas the air
+    goes through, how far the cables stay from the fan and the funnel, that the box takes the Pi with the cooler and
+    without it, and which way the warm air leaves (world: from the operator's side, the lid at each angle)."""
+    L = t5_layout()
+    V = t5_vents()
+    zb, zw = -T5_DEPTH, -T5_DEPTH + WALL
+    shell = t5_box()[0].val()
+    sink, fan = active_cooler()
+    pim = t5_pi_matrix()
+    pi, cooler, fan_ = (moved(w.val(), pim) for w in (pi5_rpi(), sink.union(fan), fan))
+    funnel = V["funnel"].val()
+    ix, iy = V["axis"]
+    # the cables near the fan, in the box frame: the camera's (cable.in_box, drawn 3 mm thick as in cable.py), the
+    # USB-C plug and its 90 deg adapter (the back's hole, from the back wall to the port), and the FAN socket
+    import cable
+    pts = cable.in_box("top")
+    cam = _seg(pts[0], pts[1], 3.0)
+    for a, b in zip(pts[1:-1], pts[2:]):
+        cam = cam.union(_seg(a, b, 3.0))
+    (ux0, uy0, uz0), (ux1, uy1, uz1) = L["usbc"]
+    ucx = (ux0 + ux1) / 2
+    usbc = box(ucx - 8.5, ucx + 8.5, uy0, uy1 + 11.0, zb - 20.0, uz1)
+    (hx0, hy0, hz0), (hx1, hy1, hz1) = L["fan_header"]
+    hdr = box(hx0, hx1, hy0, hy1, hz0 - 4.0, hz1)                     # the socket and the plug on it, 4 mm
+    near = {}
+    for n, c in (("camera_cable", cam), ("usb_c_plug_and_adapter", usbc), ("fan_socket_and_plug", hdr)):
+        near[n] = dict(to_fan_mm=round(c.val().distance(fan_), 1), to_funnel_mm=round(c.val().distance(funnel), 1),
+                       to_grille_mm=round(c.val().distance(V["grille"].val()), 1))
+    screws = [t5_pt((x - 32.5, y - 28.0, 0.0), pim)[:2] for x, y in AC["screws"]]
+    r_out = T5_FUNNEL[1] / 2 + T5_FUNNEL[2]
+    out = dict(
+        cooler="Raspberry Pi Active Cooler, to Raspberry Pi's drawing RP-008187: 63.5 x 42.5, 13.7 tall, taken as its "
+               "height over the board (the real one stands up to about 1 mm lower)",
+        cooler_top_to_back_wall_mm=round(L["cooler"][0][2] - zw, 2),
+        fan_top_to_back_wall_mm=round(L["fan"][0][2] - zw, 2),
+        funnel=dict(bore_mm=list(T5_FUNNEL[:2]), wall_mm=T5_FUNNEL[2], length_mm=round(V["mouth_z"] - zw, 2),
+                    off_vertical_deg=round(math.degrees(math.atan(V["taper"])), 1),
+                    mouth_gap_over_fan_mm=round(funnel.distance(fan_), 2),
+                    side_gap_to_fan_screws_mm=round(min(math.hypot(x - ix, y - iy) for x, y in screws) - 1.7 - r_out,
+                                                    2),
+                    gap_to_cooler_mm=round(funnel.distance(cooler), 2)),
+        areas_mm2=dict(fan_intake=round(math.pi / 4 * AC["intake"][2] ** 2), funnel_mouth=round(
+            math.pi / 4 * T5_FUNNEL[1] ** 2), grille_open=round(V["grille_area"]), louvers_open=round(V["louver_area"]),
+            mouth_leak_ring=round(math.pi * T5_FUNNEL[1] * T5_FUNNEL[3])),
+        other_openings_mm2=dict(usb_c_hole=round(17.0 * 12.0 - (4 - math.pi) * 2.0 ** 2),
+                                port_opening=round((L["ports"][1][1] - L["ports"][0][1] + 3.0) *
+                                                   (1.0 - (L["ports"][0][2] - 2.5) - 1.0)),
+                                camera_slot=round(19.0 * 6.5)),
+        cables=near,
+        with_cooler=dict(box_to_pi_gap_mm=round(shell.distance(pi), 2), box_to_cooler_gap_mm=round(
+            shell.distance(cooler), 2), box_pi_overlap_mm3=round(shell.intersect(pi).Volume(), 3),
+            box_cooler_overlap_mm3=round(shell.intersect(cooler).Volume(), 3),
+            pi_cooler_overlap_mm3=round(pi.intersect(cooler).Volume(), 3)),
+        without_cooler=dict(box_to_pi_gap_mm=round(shell.distance(pi), 2),
+                            box_pi_overlap_mm3=round(shell.intersect(pi).Volume(), 3),
+                            funnel_mouth_to_board_mm=round(funnel.distance(pi), 1)),
+        print=dict(funnel_overhang_deg_from_vertical=round(math.degrees(math.atan(V["taper"])), 1),
+                   louvers_overhang_deg_from_vertical=T5_LOUVERS[3], supports="none (the box prints on its back)"),
+    )
+    # which way the air goes, in the world: the grille faces away from the operator; the louvers blow back and to
+    # the operator's left. The lid at each angle (as lid_swing turns it): its nearest point to the louvers.
+    g = g or top_geometry(model)
+    model = model or _model()
+    m = placements(model)["top"] @ t5_place(g)
+    lc = np.array([-(TD2_5["w"] + 2 * FIT + 2 * D_BORDER) / 2, 0.0, sum(V["louver_z"]) / 2])
+    lw = (m @ np.append(lc, 1.0))[:3]
+    t = math.radians(T5_LOUVERS[3])
+    dirw = m[:3, :3] @ np.array([-math.cos(t), 0.0, -math.sin(t)])
+    gw = m[:3, :3] @ np.array([0.0, 0.0, -1.0])
+    hood = [q.shape for q in model.hood_parts() if q.name in ("hood", "hood_window", "hood_knob")]
+    hinge = np.asarray(model.HINGE, float)
+    lid = {}
+    pt = cq.Vertex.makeVertex(*lw)
+    for a in range(0, 106, 15):
+        hs = [h.rotate(cq.Vector(*hinge), cq.Vector(*(hinge + np.array([0, -1.0, 0]))), float(a)) for h in hood]
+        best = None
+        for h in hs:
+            ext = BRepExtrema_DistShapeShape(pt.wrapped, h.wrapped)
+            ext.Perform()
+            q = ext.PointOnShape2(1)
+            q = np.array([q.X(), q.Y(), q.Z()])
+            if best is None or ext.Value() < best[0]:
+                best = (ext.Value(), q)
+        v = best[1] - lw
+        lid[a] = dict(distance_mm=round(best[0]), off_exhaust_deg=round(math.degrees(math.acos(
+            float(np.dot(v, dirw) / np.linalg.norm(v))))), lid_in_front_by_mm=round(lw[1] - best[1][1]))
+    out["air_world"] = dict(grille_faces=np.round(gw, 2).tolist(), louvers_blow=np.round(dirw, 2).tolist(),
+                            louvers_center=np.round(lw, 1).tolist(),
+                            operator_off_exhaust_deg=round(math.degrees(math.acos(float(np.dot(
+                                np.array([0, -1.0, 0]), dirw))))), lid=lid)
     return out
 
 
@@ -1369,7 +1614,8 @@ def lid_swing(P: list[Piece], model=None, angles=range(0, 106, 15)) -> dict:
 
 
 ARM_PIECES = {"base_arms", "base_clamp", "rod", "top_camera_pod", "top_pod_lid", "cm3_top", "camera_cable"}
-SCREEN_PIECES = ("top_screen_box", "top_screen_bezel", "top_screen_magnets", "pi5_top", "touch_display_2_5in_top")
+SCREEN_PIECES = ("top_screen_box", "top_screen_bezel", "top_screen_magnets", "pi5_top", "active_cooler_top",
+                 "touch_display_2_5in_top")
 
 
 def top_screen_checks(P: list[Piece], model=None) -> dict:
@@ -1412,6 +1658,7 @@ if __name__ == "__main__":
     info["checks"]["front_tilt_sweep"] = tilt_sweep()
     info["checks"]["lid_swing_top_unit"] = lid_swing(P)
     info["checks"]["top_screen"] = top_screen_checks(P)
+    info["checks"]["top_screen_cooling"] = t5_cooling(P)
     import cable
     info["top_screen"] = dict(stability=t5_stability(P), cable=cable.summary(),
                               pi_in_box={k: (np.round(np.asarray(v), 1).tolist()) for k, v in t5_layout().items()})
@@ -1429,6 +1676,7 @@ if __name__ == "__main__":
     print("lid swing:", info["checks"]["lid_swing_top_unit"])
     print("top screen:", json.dumps(info["checks"]["top_screen"], indent=1))
     print("stability:", json.dumps(info["top_screen"]["stability"], indent=1))
+    print("cooling:", json.dumps(info["checks"]["top_screen_cooling"], indent=1))
     print("cable:", {k: v for k, v in info["top_screen"]["cable"].items() if k != "route"})
     print({k: info["top_geometry"][k] for k in ("lens", "reach", "knee_bend", "below_level", "off_normal",
                                                  "melt_dist")})

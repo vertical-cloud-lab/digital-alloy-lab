@@ -207,11 +207,11 @@
    "stretches_mm": {
     "in the pod": 48.7,
     "along the rod": 176.7,
-    "rod to box": 193.8,
-    "in the box": 54.0
+    "rod to box": 196.6,
+    "in the box": 57.0
    },
-   "polyline_mm": 473.2,
-   "center_line_mm": 467.3,
+   "polyline_mm": 479.0,
+   "center_line_mm": 473.1,
    "tight_bends": [
     {
      "at": "in the pod / in the pod",
@@ -225,21 +225,21 @@
     }
    ],
    "aim_slack_mm": 30.0,
-   "needed_mm": 497.3,
+   "needed_mm": 503.1,
    "cable_mm": 500.0,
    "usable_mm": 491.0,
-   "spare_mm": -6.3,
+   "spare_mm": -12.1,
    "reaches": false
   },
   "out of the box's back, camera as before": {
    "stretches_mm": {
     "in the pod": 74.1,
     "along the rod": 181.7,
-    "rod to box": 193.8,
-    "in the box": 54.0
+    "rod to box": 196.6,
+    "in the box": 57.0
    },
-   "polyline_mm": 503.6,
-   "center_line_mm": 497.7,
+   "polyline_mm": 509.4,
+   "center_line_mm": 503.5,
    "tight_bends": [
     {
      "at": "in the pod / in the pod",
@@ -253,10 +253,10 @@
     }
    ],
    "aim_slack_mm": 30.0,
-   "needed_mm": 527.7,
+   "needed_mm": 533.5,
    "cable_mm": 500.0,
    "usable_mm": 491.0,
-   "spare_mm": -36.7,
+   "spare_mm": -42.5,
    "reaches": false
   }
  },
@@ -292,26 +292,26 @@
   "back": {
    "shorter rod": {
     "25 mm": {
-     "spare_mm": -1.9,
+     "spare_mm": -7.8,
      "arm_reach_mm": 207,
      "arm_max_mm": 241,
      "knee_bend_deg": 62
     },
     "50 mm": {
-     "spare_mm": 1.6,
+     "spare_mm": -4.3,
      "arm_reach_mm": 221,
      "arm_max_mm": 241,
      "knee_bend_deg": 47
     }
    },
    "box moved along the front edge": {
-    "-10 mm": -3.8,
-    "+10 mm": -9.2,
-    "+20 mm": -12.7
+    "-10 mm": -9.7,
+    "+10 mm": -15.0,
+    "+20 mm": -18.4
    },
    "base moved, box behind the clamp": {
     "box_moved_mm": -47,
-    "spare_mm": 0.2
+    "spare_mm": -5.7
    },
    "box on the rod's back end": {
     "spare_mm": 162.1

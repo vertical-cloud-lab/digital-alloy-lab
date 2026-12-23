@@ -35,7 +35,8 @@ AIM_SLACK = 30.0        # spare length in the loop between the rod and the box, 
 
 # The screen box (housings.t5_box: the 5 in Touch Display 2, landscape, in the door casing's bezel, the Pi 5 on the
 # display's stand-offs, its HDMI edge up and its USB and Ethernet at the right). Box frame: origin at the rim's center
-# (the bezel's back face), x to the operator's right, y up, z toward the operator; the box's back wall is at z = -24.
+# (the bezel's back face), x to the operator's right, y up, z toward the operator; the box's back wall is at
+# z = -H.T5_DEPTH (27 since the Active Cooler was drawn in, 23 Dec).
 BOX_OH = H.TD2_5["h"] + 2 * H.FIT + 2 * H.D_BORDER        # the box's outside height: its top at y = BOX_OH / 2
 SLOT_Z = H.T5_CAM_SLOT_Z     # the slot in the box's top wall over CAM/DISP 0, this far behind the rim
 
@@ -50,8 +51,9 @@ def cam0_top() -> np.ndarray:
 def in_box(exit: str) -> list[np.ndarray]:
     """The cable from CAM/DISP 0 to where it leaves the box, in the box frame. "top": 2.5 mm straight out of the
     socket, then up and back to a slot in the top wall over the socket, making its quarter twist on the way (the socket
-    holds it on edge; it leaves the top flat). "back": straight out of the back wall's slot (housings.t5_box), then up
-    the box's back to its top edge."""
+    holds it on edge; it leaves the top flat). "back": straight out through the back wall, then up the box's back to
+    its top edge; kept for comparison only, since the box has no slot there any more (the Active Cooler's intake grille
+    is beside it, and a slot would let the box's warm air out next to it)."""
     c = cam0_top()
     p1 = c + np.array([0.0, 0.0, -2.5])
     if exit == "top":
@@ -216,8 +218,8 @@ def alternatives(g=None, exit: str = "top") -> dict:
 
 
 # masses, g (est. unless noted): the 3/8 in x 10 in steel rod (computed); the pod and lid (13.5 cm3 of ASA), the
-# Camera Module 3 and set screw; the screen box: about 390 g with its Touch Display 2, Pi, bezel and magnets
-# (housings.t5_stability)
+# Camera Module 3 and set screw; the screen box: about 390 g with its Touch Display 2, Pi, Active Cooler, bezel and
+# magnets (housings.t5_stability)
 M_ROD = 7.85e-3 * math.pi / 4 * H.T_ROD[0] ** 2 * H.T_ROD[1]
 M_POD = 20.0
 M_BOX = 390.0
