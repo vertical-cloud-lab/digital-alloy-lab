@@ -1,0 +1,199 @@
+{
+ "e1_h2burner": [
+  {
+   "id": "d7e04369-bcb6-48e0-9de9-5d3ddf26179f",
+   "name": "pqa:docs:fc4cbf8a-6f21-4dda-82d2-09bf2db581ee",
+   "created_at": "2026-12-23T02:25:34.728516Z",
+   "artifact_type": null,
+   "size": 99027717,
+   "saved_as": null,
+   "not_saved_because": "PaperQA document index (pickle of third-party full text); cited papers are listed in the answer"
+  },
+  {
+   "id": "23970b0f-be19-4562-b861-0d19c89f89d7",
+   "name": "OEM Hydrogen Combustor Programs",
+   "created_at": "2026-12-23T02:23:18.652837Z",
+   "artifact_type": "table",
+   "size": null,
+   "saved_as": "artifacts/e1_h2burner__oem_hydrogen_combustor_programs.md"
+  },
+  {
+   "id": "6c9fc1d1-3abd-443f-8c16-7e4787434b55",
+   "name": "Hydrogen Burner Alloy Readiness",
+   "created_at": "2026-12-23T02:22:30.213595Z",
+   "artifact_type": "table",
+   "size": null,
+   "saved_as": "artifacts/e1_h2burner__hydrogen_burner_alloy_readiness.md"
+  },
+  {
+   "id": "e2c53916-7b93-4c9d-9f62-cadbffb0bd8f",
+   "name": "U.S. Hydrogen Gas-Turbine Projects",
+   "created_at": "2026-12-23T02:21:56.398593Z",
+   "artifact_type": "table",
+   "size": null,
+   "saved_as": "artifacts/e1_h2burner__u_s_hydrogen_gas_turbine_projects.md"
+  }
+ ],
+ "i1_cage": [
+  {
+   "id": "724e0ef0-face-45e1-bcac-13000b04b766",
+   "name": "pqa:docs:c8125040-da62-42ef-8ed4-cbb0a0511894",
+   "created_at": "2026-12-23T02:23:10.592985Z",
+   "artifact_type": null,
+   "size": 65392118,
+   "saved_as": null,
+   "not_saved_because": "PaperQA document index (pickle of third-party full text); cited papers are listed in the answer"
+  },
+  {
+   "id": "2a73d8d5-f422-4e3a-aba9-eab344372072",
+   "name": "FDA Qualification Burden Summary",
+   "created_at": "2026-12-23T02:21:08.449020Z",
+   "artifact_type": "table",
+   "size": null,
+   "saved_as": "artifacts/i1_cage__fda_qualification_burden_summary.md"
+  },
+  {
+   "id": "c5a2ffca-f095-4ce0-912e-67e5a2805711",
+   "name": "U.S. Spine Fusion Market",
+   "created_at": "2026-12-23T02:20:37.757341Z",
+   "artifact_type": "table",
+   "size": null,
+   "saved_as": "artifacts/i1_cage__u_s_spine_fusion_market.md"
+  }
+ ],
+ "e2_vane": [
+  {
+   "id": "b5a2045b-93c1-4fdf-92cb-9ce5b722dd8b",
+   "name": "pqa:docs:cdb7fbdf-2cde-49e4-b49a-bdbb006aa101",
+   "created_at": "2026-12-23T02:25:49.864281Z",
+   "artifact_type": null,
+   "size": 82833941,
+   "saved_as": null,
+   "not_saved_because": "PaperQA document index (pickle of third-party full text); cited papers are listed in the answer"
+  },
+  {
+   "id": "c0dfd6fc-9d60-4682-a015-3f304fba3114",
+   "name": "Printable Hot-Section Superalloys",
+   "created_at": "2026-12-23T02:23:49.045823Z",
+   "artifact_type": "table",
+   "size": null,
+   "saved_as": "artifacts/e2_vane__printable_hot_section_superalloys.md"
+  },
+  {
+   "id": "701e1e1e-e452-42f7-8dad-fefc1f92dd2f",
+   "name": "Published AM Vane Programs",
+   "created_at": "2026-12-23T02:23:48.702965Z",
+   "artifact_type": "table",
+   "size": null,
+   "saved_as": "artifacts/e2_vane__published_am_vane_programs.md"
+  }
+ ],
+ "n2_capsule": [
+  {
+   "id": "a75310fa-d5bf-42be-af86-160f6295eaf0",
+   "name": "pqa:docs:099588b5-fdb4-458a-b8ee-f89370653f54",
+   "created_at": "2026-12-23T02:25:05.821246Z",
+   "artifact_type": null,
+   "size": 126594868,
+   "saved_as": null,
+   "not_saved_because": "PaperQA document index (pickle of third-party full text); cited papers are listed in the answer"
+  },
+  {
+   "id": "9d34723f-f979-4eb3-ab38-b6799cb233f4",
+   "name": "DOE Irradiation Funding Programs",
+   "created_at": "2026-12-23T02:22:55.491474Z",
+   "artifact_type": "table",
+   "size": null,
+   "saved_as": "artifacts/n2_capsule__doe_irradiation_funding_programs.md"
+  },
+  {
+   "id": "69011f2d-b31f-40aa-b9d4-aa0f64b5575a",
+   "name": "US Reactor Irradiation Capacity",
+   "created_at": "2026-12-23T02:22:43.825823Z",
+   "artifact_type": "table",
+   "size": null,
+   "saved_as": "artifacts/n2_capsule__us_reactor_irradiation_capacity.md"
+  }
+ ],
+ "i3_psi": [
+  {
+   "id": "3c041158-6817-4681-ac95-8281bc013215",
+   "name": "pqa:docs:6cd8bcd0-8b4f-4881-85ff-0ee9b5820619",
+   "created_at": "2026-12-23T02:25:00.446059Z",
+   "artifact_type": null,
+   "size": 80581493,
+   "saved_as": null,
+   "not_saved_because": "PaperQA document index (pickle of third-party full text); cited papers are listed in the answer"
+  },
+  {
+   "id": "e460a95a-e373-45bb-83b9-eb6213903193",
+   "name": "Manufacturer and Regulatory Landscape",
+   "created_at": "2026-12-23T02:23:02.546837Z",
+   "artifact_type": "table",
+   "size": null,
+   "saved_as": "artifacts/i3_psi__manufacturer_and_regulatory_landscape.md"
+  },
+  {
+   "id": "4b1685ea-a6d2-4613-8909-294c466c9c5b",
+   "name": "Patient-Specific Implant Market Evidence",
+   "created_at": "2026-12-23T02:22:26.772245Z",
+   "artifact_type": "table",
+   "size": null,
+   "saved_as": "artifacts/i3_psi__patient_specific_implant_market_evidence.md"
+  }
+ ],
+ "n1_debris": [
+  {
+   "id": "d6f8578c-93bc-436e-ac40-ca6527527a63",
+   "name": "pqa:docs:3c225ed8-3c70-42eb-8508-dc569db061fc",
+   "created_at": "2026-12-23T02:26:44.282248Z",
+   "artifact_type": null,
+   "size": 141618310,
+   "saved_as": null,
+   "not_saved_because": "PaperQA document index (pickle of third-party full text); cited papers are listed in the answer"
+  },
+  {
+   "id": "ce248833-1312-4972-9b59-499697ea8f17",
+   "name": "Bottom-Nozzle Market Benchmarks",
+   "created_at": "2026-12-23T02:24:44.623424Z",
+   "artifact_type": "table",
+   "size": null,
+   "saved_as": "artifacts/n1_debris__bottom_nozzle_market_benchmarks.md"
+  },
+  {
+   "id": "ff0dd342-ba03-458c-97e5-1b409173b54e",
+   "name": "Debris-Fretting Failure History",
+   "created_at": "2026-12-23T02:24:19.729549Z",
+   "artifact_type": "table",
+   "size": null,
+   "saved_as": "artifacts/n1_debris__debris_fretting_failure_history.md"
+  },
+  {
+   "id": "bf55a038-4dff-4b30-baca-cd523b6b3eaf",
+   "name": "Annual LWR Fuel Loading Estimates",
+   "created_at": "2026-12-23T02:24:00.539071Z",
+   "artifact_type": "table",
+   "size": null,
+   "saved_as": "artifacts/n1_debris__annual_lwr_fuel_loading_estimates.md"
+  }
+ ],
+ "qual_value": [
+  {
+   "id": "7116fc8b-79ad-40d6-bfbe-4e130ccd326b",
+   "name": "pqa:docs:867c5437-d705-4e76-9086-90d162a9629e",
+   "created_at": "2026-12-23T02:26:55.213710Z",
+   "artifact_type": null,
+   "size": 123857052,
+   "saved_as": null,
+   "not_saved_because": "PaperQA document index (pickle of third-party full text); cited papers are listed in the answer"
+  },
+  {
+   "id": "6536092c-b12a-4d37-ae1a-9952372ffbe2",
+   "name": "Qualification Cost and Time",
+   "created_at": "2026-12-23T02:24:52.722298Z",
+   "artifact_type": "table",
+   "size": null,
+   "saved_as": "artifacts/qual_value__qualification_cost_and_time.md"
+  }
+ ]
+}
