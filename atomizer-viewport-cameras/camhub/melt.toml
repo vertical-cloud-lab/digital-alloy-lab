@@ -1,0 +1,28 @@
+# camhub settings for the melt chamber unit: one Camera Module 3 (imx708, the standard lens, not the wide one) on
+# the 5 in Touch Display 2 (720 x 1280, portrait, on CAM/DISP 1), and one unlisted YouTube stream.
+# The copy on the Pi (/etc/viewport-viewer/camhub.toml, mode 600) also has youtube.lambda_url. Never commit that.
+
+[screen]
+rotate = 0      # the panel stands upright (portrait), as viewer.py ran it; 90 or 270 if it's mounted on its side
+labels = true
+
+[[camera]]
+name = "melt"        # vision code reads it with frameshare.Reader("melt")
+sensor = "imx708"
+label = "Melt chamber"
+fps = 30
+mode = "2304:1296"   # the whole field of view, 2x2 binned
+
+[youtube]
+# lambda_url = "https://<id>.lambda-url.<region>.on.aws/"   # the lab's streaming Lambda: on the Pi only
+privacy = "unlisted"
+resolution = "720p"
+fps = 5
+bitrate = "1500k"
+
+# The Lambda titles a broadcast "<title> stream <cam_name>, <time>", and its "end" ends every live broadcast whose
+# title contains <title>. So no title may appear inside another device's, and none may contain "atomizer".
+[[youtube.stream]]
+camera = "melt"
+title = "rePowder melt chamber cam"
+cam_name = "melt"
