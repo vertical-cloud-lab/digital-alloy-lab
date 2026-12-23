@@ -91,8 +91,9 @@ POT["z_inner_floor"] = POT["z_bot"] + POT["cap_floor"]                  # -204.0
 
 # ------------------------------------------------------------------------------------------ the collar
 COL = dict(
-    lip_id=82.5, lip_h=12.0,      # turns on the 82.0 band, under the shoulder (bearing face: dry film or a
-                                  # PTFE-filled washer; handcalcs_r.py shows the pot body doesn't turn with it)
+    lip_id=82.5, lip_h=12.0,      # turns on the 82.0 band, under the shoulder (bearing face bare or a MoS2 dry
+                                  # film: a PTFE washer would insulate the pot from its ground path; handcalcs_r.py:
+                                  # the pot turns only 2-3 deg with the collar)
     wall_id=101.0, wall_od=111.0,  # the wall rises round the adapter's pin band; the slots go through it
     top_chamfer=2.5,              # 45 deg on the wall's inner top edge: with the band's chamfer, catches +/- 3 mm
     slot_w=6.4,                   # pin + 0.4

@@ -1,109 +1,452 @@
 # A collection cup a UR10e can take off and put back (#646)
 
-The atomizer has been down since the Nov 13 cup failure (#269). Since the cup has to be replaced anyway, this
-folder asks whether the replacement can be one that a Universal Robots UR10e can unclamp, carry away and refit
-with nobody at the machine. It starts from the lab-built cup B′ in [`../README.md`](../README.md), and changes
-only what a robot needs.
+The atomizer has been down since the Nov 13 cup failure (#269). The cup has to be replaced anyway, so this folder
+asks whether the replacement can be one that a Universal Robots UR10e can unlock, carry away and refit with nobody
+at the machine. It starts from the lab-built cup B′ in [`../README.md`](../README.md) and changes only what a
+robot needs.
 
-**Recommendation: concept 2, the twist collar.** It is a bayonet with a radial O-ring.
-- **The adapter** keeps B′'s top half: the KF-50 flange, the 50.0 bore, the clamp neck and the 45° cone. Its
-  bottom becomes a socket with a captive FKM O-ring inside it, and a screwed-on skirt ring carries three helical
-  slots.
-- **The pot's top** is a turned spigot that slides up into the socket.
-- **The collar** turns on the pot under its shoulder. Turning it 30° runs its three pins up the slots, draws the
-  spigot 5 mm through the O-ring and drops the pins into a pocket.
-- **Nothing on the machine moves or needs air or power.** The arm pushes only the pot's weight and turns 2–4 N·m.
-- **By hand it is a push and a 30° twist,** so it works in January with the same adapter.
+**Recommendation: build the twist-collar cup now and use it by hand from January.** The robot can use the same
+cup and adapter later, with $649 of interlocks and sensors added.
 
-The four concepts below are options for Sterling, not a fixed requirement. Concepts 3 and 4 are good by hand; 1
-keeps B′ exactly as drawn.
+![the UR10e unlocks the pot, slides it out, carries it to the lid fork on its cart and locks the lid on; refit is the same path backward](out/img/ur10e_cycle.gif)
 
-## What a robot-removable cup has to do
+*The animation follows the solved arm path (`out/ur_path.json`). The left view shows the whole cell and the right
+view follows the pot. The machine, the cart and the gripper are ghosted so that the pot (steel) and its collar
+(bronze) stay in view. Full size: [`out/img/ur10e_cycle.mp4`](out/img/ur10e_cycle.mp4).*
 
-These are the issue's six points, with the number each one is held to.
+## The answer: B′ now and convert it, the robot-friendly cup now, or repair the stock cup?
 
-1. **Heat:** B′'s margins. With 816 g of shot (the Nov 13 charge), B′'s tri-clamp gasket peaks at 129 °C and its
-   KF O-ring at 63 °C (`../analysis/out/thermal_summary.md`). A new joint at the same height must stay under its
-   seal's continuous rating (FKM 200 °C), with nothing in the bore that can catch metal.
-2. **Seal:**
-   - **Pressures:** from `../params.py`. Pump-down reaches 0.010 bar abs; the pour runs at +0.15 bar; the relief
-     valve opens at +0.8 bar; the design case is +1.2 bar (1.5 × relief).
-   - **Leak rate:** Edison's rate-of-rise targets for the 10–20 L chamber are 0.04 mbar/min gross and
-     0.004 mbar/min to purge well (`../edison/literature_high_final_design_check.md`). In 15 L the purge target
-     is 1 × 10⁻³ mbar·L/s for the whole chamber.
-   - **Each cup joint gets a tenth of that, 1 × 10⁻⁴ mbar·L/s.** A soap test at +0.3 bar shows about that much,
-     and the chamber's own 5-minute rate of rise is the check on every run. An FKM O-ring that is seated and
-     clean leaks by permeation only, about 10⁻⁷ mbar·L/s of oxygen, so the number is about a clean, undamaged
-     seal, not about the elastomer.
-3. **One arm, no loose parts.** The byu-vcl cell has **no compressed air** (byu-vcl PR 353,
-   `notes/atomizer_automation.md`). The UR10e's flange sensor reads to **±100 N and ±10 N·m**, accurate to
-   ±5.5 N and ±0.5 N·m (byu-vcl PR 578). So the arm should push less than about 60 N and turn less than about
-   6 N·m, and anything on the machine side should be passive or electric.
-4. **Something to grip,** a check that the pot is seated and sealed, and a payload inside the arm's and the
-   gripper's ratings. byu-vcl's cell uses a Robotiq 2F-85: 85 mm stroke, 5 kg rated.
-5. **Reactive powder:** the pot closes before it leaves the argon if the alloy needs it, it stays grounded,
-   it is cool before release, and it is safe if the arm stops while carrying it.
-6. **By hand first,** in January, with the same adapter.
+| | **Twist-collar cup now** (recommended) | B′ now, converted later | Repair the stock cup and wait |
+|---|---|---|---|
+| **Cost of catalog parts** | **$1,621** now ([`BOM.md`](BOM.md)). The robot adds **$649** later, and the cup doesn't change. | $1,228 now (`../BOM.md`). Converting it adds about $750 of parts (lines R1, R2 and R6–R12). B′'s adapter ends 39.7 mm under the KF face, and the socket needs 56.5 mm, so the conversion is a new adapter, a new top on the pot, the collar and the lid. It also means a second round of machining, welding and testing. | Generic parts cost $260, if the measurements in `../repair.md` match. The glass has to be cut and ground to length. Or buy the manufacturer's parts (see its draft quote, in the Dec 23 status comment on this issue). |
+| **Weeks to the first run** (my estimate) | **3–4.** Parts arrive in about a week. The lathe work is B′'s, plus a socket, and the collar's three slots need a 4th axis. Then two welds, finish-turning, and the hydro and leak tests. No CAM has been written yet. | 2–3. B′'s G-code is written (`../cam/gcode/`). Converting it later takes another 3–4 weeks. | The manufacturer's parts arrive in late January at the earliest. The lab has no spare cup glass or cup seals. |
+| **Risk** | Moderate, and all in the first article: the helical slots, the female O-ring gland, and the H8/f7 fit. Plastic fit prints in week 1 test these before any metal is cut. The thermal margins are better than B′'s (below). | Lowest now: all of B′'s analysis and its CAM are done. But it is two builds instead of one. | Highest. The repaired cup is the design that failed: its valve seat and glass seals sit where hot metal lands. It can't be automated either, because the cup hangs on the KF clamp and has a valve in its bore. |
+| **By hand in January** | Yes: push the pot up and turn the collar 45°. | Yes: the tri-clamp. | Yes. |
 
-## The room the robot has
+- **To run sooner:** catalog cup A ($198, `../BOM.md`) can be running in about a week. B′'s FEA puts its
+  hottest seal at 150 °C with about 120 g of shot and 200 °C with 220 g. That is enough for a run that makes
+  powder, but not for a charge that turns to shot.
+- **The fallback is B′.** Its drawings and G-code are ready. Switch to it if the fit prints show a problem, or if
+  the shop can't cut the collar's slots in the first two weeks.
 
-Facts from the threads; nothing new was measured for this:
-- **Height:** the cone's KF-50 face is 240 mm above the concrete (Gage, 2026-12-04). B′ is 210 mm long, so its
-  pot clears the floor by 26 mm.
-- **The only open side is the front, low** (DAL PR 189's whole-machine model and Gage's Dec 4 photos).
-  - **Behind:** the blue cabinet is about 165 mm back, with its underside at z 175.
-  - **Right:** the cone's two water couplings hang 62–66 mm from the axis, down to about 70 mm under the KF face.
-    Their hoses loop to the floor, and one coupling has come loose before (later SOP drafts on PR 325's issue).
-  - **Left:** the ultrasonic tower and its cable.
-  - **Front:** no rail and no door.
-- **The arm:**
-  - In byu-vcl's layout its base sits 800 mm up: the MiR250's 300 mm, a 480 mm cabinet and a 20 mm plate. The
-    pot is then 560–775 mm below the base.
-  - The UR10e reaches 1300 mm. Its wrists are rated 54 N·m, and "you cannot use the full value" (byu-vcl).
-  - Built after June 2021, it carries 12.5 kg (now sold as the UR12e); built before, 10 kg (byu-vcl PR 578).
+## What it is
 
-## Four concepts
+![section through a pin, seated and locked](out/img/joint_section_zoom.png)
 
-The numbers are from [`concepts.py`](concepts.py) (`out/concepts.json`). "Design" is +1.2 bar.
+It is a bayonet with a radial O-ring. Turning the collar does the job of a clamp.
 
-| | 1. Actuated tri-clamp | **2. Twist collar (recommended)** | 3. Spring yoke | 4. Latches |
+**The adapter (316L, turned from 4 in bar)** stays on the cone. The hand and robot versions use the same one.
+- **Its top is B′'s, unchanged:**
+  - the KF-50 flange;
+  - the 50.0 bore, so nothing steps in under the cone's 48.88;
+  - the neck, where the KF clamp and the top thermocouple sit;
+  - inside, 45° out to 71.9.
+- **Its bottom** is a socket, 80.0 H8, with a 30° lead-in. An AS568-235 FKM O-ring stays in a female gland
+  inside it.
+- **The pins:** three hardened Ø6 pins are pressed into a Ø100 band around the outside and stand 5 mm proud.
+  They sit at 90°, 210° and 330°, with 90° pointing straight back.
+- It weighs 0.71 kg and reaches 56.5 mm below the KF face.
+
+**The pot** is B′'s pot, with a turned spigot ring in place of the tri-clamp ferrule. The ring is welded to B′'s
+3 in tube and end cap.
+- **The spigot ring has three parts, top to bottom:**
+  - a spigot, 80.0 f7 and 17 mm long, with a 1.0 mm × 20° nose, turned to Ra 0.4;
+  - a Ø92 shoulder;
+  - a Ø82 band that the collar turns on.
+- **Inside**, the 72.9 bore runs straight through. B′'s catch puck and liner go in it.
+- **Length:** 210 mm from the KF face to the bottom, as for B′, so the pot hangs 26 mm above the floor.
+- **Mass:** 2.84 kg empty, with the puck, liner, collar and ring.
+
+**The collar (C95400 aluminum bronze)** turns on the pot's band, under the shoulder.
+- **Its wall** rises around the adapter's pin band. Three helical slots, 6.4 mm wide, run through it.
+- **The slots:** each has a 2 mm straight entry and then the helix. Over 40° of turn, at 10.7° on a 53 mm
+  radius, the helix draws the pot up 7 mm, through the O-ring. After a 2° dwell, the collar drops 1 mm onto the
+  pins at 45°, into a notch with a 20° wall.
+- **The retaining ring:** a spiral ring under the collar's lip lets the collar pull the pot back down out of the
+  O-ring as it unlocks.
+- **The notches:** eight notches in its bottom face take the gripper's ribs.
+- **Why bronze:** it won't gall against the stainless pins and adapter.
+- **Nothing keys the pot against turning, and it doesn't need it:** it is round. The O-ring grips the spigot
+  3.6–5.5 times as hard as the collar's lip drags on the shoulder, so the pot turns only 2–3° while the collar
+  turns 45° (`out/handcalcs_r.md`).
+
+**Seated, the spigot's top sits 1.0 mm under the socket floor,** with the pins in their notches. Under vacuum the
+pot rises that 1 mm onto the floor, and the floor takes the 504 N.
+
+**The lid (6061)** has the same socket, O-ring and pins, so the same collar locks it.
+- It hangs by a Ø125 flange in the lid fork on the robot's cart.
+- A check valve in a 1/8 NPT port lets you purge the pot with argon once the lid is on.
+
+**The fingertips (6061, for byu-vcl's Robotiq 2F-85)** hold the pot by shape, not by grip force.
+- **Each fingertip has three features:**
+  - a ledge under the collar's bottom face;
+  - a rib that drops into one of the collar's notches;
+  - a pad 1.4 mm off the tube, which stops the pot swinging.
+- **Stroke:** the gripper works at the top of its stroke, between 79 mm closed and 85 mm open.
+
+![cutaway of the cup on the cone](out/img/cutaway.png)
+![exploded view](out/img/exploded.png)
+
+**The files:**
+
+| File | What it does |
+|---|---|
+| [`params_r.py`](params_r.py) | every size, in the frame of `../cad/parts.py`. z = 0 is the KF joint's mid-plane, the cup's KF face is at -2.0 and the floor at -238. x points to the operator's right and y away from the operator. |
+| [`cad_r.py`](cad_r.py) | the parametric CadQuery parts, as `out/cad/*.step` and `*.stl`: adapter, pins, O-ring, pot body, retaining ring, collar, lid, lid fork, fingertip and rest stand. Also the assembly on the machine (`out/twist_collar_cup.step`) and the interference sweep ([`out/checks.md`](out/checks.md)). |
+| [`handcalcs_r.py`](handcalcs_r.py) | pressure loads, pins, gland, torques, payload and the leak budget, in [`out/handcalcs_r.md`](out/handcalcs_r.md) |
+| [`ur_reach_r.py`](ur_reach_r.py) | the UR10e's inverse kinematics, link clearances and joint torques along the cycle, in [`out/ur_reach.md`](out/ur_reach.md) and `out/ur_path.json` |
+| [`thermal_r.py`](thermal_r.py) | the folder's thermal FEA (`../analysis/thermal.py`) with the new joint, in [`out/thermal/summary.md`](out/thermal/summary.md) |
+| [`render_r.py`](render_r.py) | the pictures and the animation, in `out/img/` |
+| [`concepts.py`](concepts.py) | the forces for the four concepts, in `out/concepts.json` |
+| [`bom_r.py`](bom_r.py) | the bill of materials, in [`BOM.md`](BOM.md) |
+
+To rebuild, run these from `atomizer-collection-cup/`:
+
+```bash
+python robot/cad_r.py
+python robot/handcalcs_r.py
+python robot/concepts.py
+python robot/ur_reach_r.py
+python robot/thermal_r.py      # the 8 cases, about 20 min on 4 cores
+xvfb-run -a -s "-screen 0 1920x1080x24" python robot/render_r.py
+python robot/bom_r.py
+```
+
+## Does it do what the issue asks?
+
+### 1. Heat: B′'s margins, with nothing in the bore
+
+All eight of B′'s cases were run through the folder's own FEA (CalculiX, axisymmetric). The model includes the
+new joint in detail:
+- the socket, with the radial O-ring in its gland;
+- the H8/f7 fit, as two gas layers;
+- the 1 mm seat gap;
+- the bronze collar, on a contact layer under the pot's shoulder;
+- still gas in the gaps around the collar.
+
+The three pins are left out, because an axisymmetric model can't hold them. Everything above the joint, and the
+pot below it, is B′'s.
+
+![seal temperatures against time, twist collar against B′](out/img/thermal_seals.png)
+
+Peak temperatures in °C, with B′'s value in brackets:
+
+| Case | Radial O-ring (B′: tri-clamp gasket) | KF O-ring (B′) | Collar | Pot bottom: peak, at 1 h |
+|---|---:|---:|---:|---:|
+| 816 g of shot lands in the pot (the Nov 13 charge) | **96** (129) | 61 (63) | 90 | 316, 145 |
+| 816 g, the pile conducting 2 W/m·K | 99 (133) | 62 (65) | 93 | 294, 148 |
+| 816 g, the pile conducting 20 W/m·K | 94 (119) | 60 (61) | 88 | 341, 142 |
+| 816 g, with a 12 mm puck | 91 (117) | 58 (59) | 86 | 399, 140 |
+| 400 g of shot | 55 (65) | 40 (40) | 52 | 235, 100 |
+| a good run: 816 g of powder arriving at 400 °C | 42 (48) | 34 (34) | 41 | 85, 68 |
+| 25 g of shot hung up at the KF joint | 42 (60) | 167 (167) | 31 | 26, 26 |
+| 100 g hung up at the KF joint | **90** (163) | 346 (345) | 50 | 28, 28 |
+
+- **The radial O-ring runs cooler than B′'s gasket in every case:** 33 °C cooler with 816 g of shot, and 73 °C
+  cooler in the 100 g hang-up. It sits behind the spigot's wall, out of the pile's line of sight, where B′'s
+  gasket faces the bore. Its limit is FKM's 200 °C continuous.
+- **The KF joint is B′'s, so it has B′'s weakness.** Shot that hangs up right at the KF joint takes its O-ring
+  past 200 °C. B′'s top alarm, and the O₂ and plate stop rules, still apply.
+- **Nothing in the bore can catch metal.**
+  - The bore only widens going down: 48.88 in the cone, 50.0 in the adapter, 45° out to 71.9, then the pot's
+    72.9.
+  - The 1 mm seat gap is a step down, shadowed by the 71.9 lip above it.
+  - The O-ring is outside the spigot's wall.
+- **The temperature fields:** [`out/img/thermal_field_R_816.png`](out/img/thermal_field_R_816.png) and
+  [`out/img/thermal_field_R_hangup_100.png`](out/img/thermal_field_R_hangup_100.png).
+
+### 2. Seal: what it is designed to, and why
+
+- **Pressures**, from `../params.py`:
+  - pump-down reaches 0.010 bar abs;
+  - the pour runs at +0.15 bar;
+  - the relief valve opens at +0.8 bar;
+  - the design case is +1.2 bar (1.5 × relief).
+- **Leak rate:**
+  - Edison's rate-of-rise targets for the 10–20 L chamber are 0.04 mbar/min gross and 0.004 mbar/min to purge
+    well (`../edison/literature_high_final_design_check.md`).
+  - In 15 L, the purge target is 1 × 10⁻³ mbar·L/s for the whole chamber. Each cup joint is allowed a tenth of
+    that, 1 × 10⁻⁴.
+  - Permeation through the O-ring is 2 × 10⁻⁷ mbar·L/s at 20 °C and about 6 × 10⁻⁶ at 150 °C. A clean, undamaged
+    seal uses almost none of the budget; a nick, a hair or powder on the seal line uses all of it.
+- **The gland** follows Parker ORD 5700, Design Table 4-2 (static radial, -2xx):
+
+  | Check | Value |
+  |---|---|
+  | gland depth | 2.82 mm |
+  | squeeze | 20 %; 16.8–22.5 % over the tolerances |
+  | gland fill | 73 %; 77 % at worst |
+  | stretch on the spigot | 1.3 % |
+  | lead-in | 20°, starting inside the ring |
+
+  Hold the groove root to +0.05 mm: that tolerance uses most of the squeeze margin.
+- **Checks:**
+  - Proof-test the pot with water at +1.2 bar, using the lid as its closure, on B′'s rig through the lid's port.
+  - Soap-test it at +0.3 bar.
+  - Check the chamber's 5-minute rate of rise on every run.
+
+### 3. One arm, no loose parts, and the clamp options
+
+The robot only pushes the pot's weight and turns the collar:
+
+| Torque on the collar | Greased | Dry |
+|---|---:|---:|
+| to lock | 2.5 N·m | 6.6 N·m |
+| to unlock, vented | 3.7 N·m | 8.9 N·m |
+
+The UR10e's flange sensor reads to ±10 N·m, accurate to ±0.5 N·m (byu-vcl PR 578). So set a 9 N·m limit on the
+twist, and grease the O-ring with PFPE.
+
+The pins hold the pressure. At +1.2 bar the joint pushes with up to 734 N (the pressure, to the groove's root,
+plus a full pot). That is 245 N on each pin, and 8.7 MPa in shear, under 10 % of yield. Nothing on the machine
+moves or needs air or power.
+
+The issue asked how each option compares on part numbers, prices, clamp force against the separating force, loss
+of air or power, misalignment and powder on the seal. Prices were checked on 2026-12-23. "Listing" marks a price
+read from a search result, because the vendor's page blocks automated reads.
+
+| | 1. An actuated clamp on the existing tri-clamp or KF flange | **2. Twist collar (recommended)** | 3. Lift table or spring yoke on a face seal | 4. Toggle or draw latches on a face seal |
 |---|---|---|---|---|
-| **What it is** | B′ exactly as drawn. The hand tri-clamp is replaced by a two-jaw V-clamp on the adapter that closes itself, spring-shut and opened by an actuator | Adapter with a socket and a captive radial FKM O-ring, plus a skirt ring with 3 helical slots. The pot has a turned spigot; a collar turns on it with 3 pins. A 30° turn draws the spigot 5 mm in, and the pins drop into a pocket | The pot's top flange slides sideways into a yoke under the adapter. Disc springs on 2 guide rods pull the yoke up, pressing the pot's flat face onto a face O-ring held in a dovetail groove in the adapter. A cam lever or an electric actuator lowers it | Three over-center draw latches on a ring fixed to the adapter. Their hooks pull a lip on the pot up onto a face O-ring in a dovetail groove |
-| **Seal** | 3 in PTFE tri-clamp gasket, as B′ | radial O-ring (2.62 mm FKM, about 18 % squeeze, set by the groove, not by a clamp) | face O-ring (3.53 mm FKM) | face O-ring (3.53 mm FKM) |
-| **Pressure force on the joint** (run / relief / design) | 97 / 519 / 779 N | 75 / 402 / 603 N | 83 / 443 / 665 N | 83 / 443 / 665 N |
-| **What the clamp must give, and what it gives** | A PTFE gasket seals by being crushed. A hand on the wing nut gives 3–6 kN, from 1–2 N·m, and an actuator has to do the same: about 1 kN of band tension | Only the pressure and the pot: 650 N, on three Ø8 pins (4.3 MPa shear). The O-ring needs no axial force once in, and the helix draws it in (75–176 N) | 1.19 kN (475 N of O-ring squeeze, 665 N of pressure, the pot); springs set to 1.8 kN | 1.19 kN, 0.4 kN a latch; standard latches hold 1–2 kN each |
-| **Air or power lost** | Holds if spring-closed. An air- or motor-closed clamp opens and drops the pot | **Holds**: nothing on the machine is powered. Under pressure the pins sit loaded in their pocket and can't be turned out | Holds: the springs close it | Holds: over-center |
-| **Misalignment it takes** | ±1.5 mm: the jaws pull the flanges into line | ±2 mm and ±1° with the arm in force mode. Lead-ins: a 20° chamfer on the socket mouth, a nose on the spigot, and slot mouths that catch ±6° | ±3 mm: the pot slides in against a V-stop | ±3 mm: the hooks catch the lip |
-| **Powder on the seal** | The gasket's top faces up on the pot, so powder lands on it. Blow it off at the stand | The O-ring is on the machine, facing in, and nothing lands on it. The spigot's band is vertical: wipe it at the stand | The O-ring faces down and stays clean. The pot's flat face (up) is blown off | as 3 |
-| **What the arm does** | Lift the pot and hold it while the clamp closes; reverse to remove | Lift 25 mm in force mode (under 60 N), turn the collar 30° (2–4 N·m), let go. Reverse to remove: the helix pushes the pot out of the O-ring | Slide the pot into the yoke and let go; the actuator lifts. The simplest arm motion | Hold the pot up and flip three levers with a finger. That needs two arms or a pre-catch |
-| **By hand (January)** | yes: the hand tri-clamp on the same flange | yes: push up, turn 30° | yes: slide in, flip the cam | yes: three latches |
-| **Room** (240 mm, couplings at r ≥ 62 mm) | the jaws and actuator stick out about 120 mm on one side, near the KF clamp and the side port | joint as B′'s (42 mm under the KF face); nothing wider than r 56 mm | the rods and springs sit at r ≈ 55–60 mm, at the couplings' height | the latches reach r 70–110 mm: they must miss the couplings |
-| **Same adapter for both** | yes (B′'s) | yes (the new adapter, used by hand and by robot) | yes | yes |
-| **Parts and cost** (catalogue lines being priced; the BOM comes later) | B′'s $1,228, plus a custom clamp mechanism and an actuator. No catalogue clamp found yet | B′'s machining, with the adapter from 4 in bar as before, plus a 4.5 in skirt ring cut on a 4th axis (or printed in 316L) and a collar. No air or valves | B′'s machining, a yoke, 2 rods, disc springs, and a cam or an electric actuator | B′'s machining plus 3 latches, about $20–60 each |
-| **Main risk** | Building an automatic tri-clamp is a project of its own, and it needs air or a strong actuator at the cone. The gasket is loose on the pot | A new seal and mechanism, and the slots need a 4th axis. Pins galling in the slots: use hardened pins and a galling-resistant ring | The spring load is a pinch hazard; there are more moving parts; the rods sit next to the couplings | One arm can't do it; the latches are near the couplings |
+| **What it is** | B′ as drawn, with a clamp the robot can close | the bayonet above, with a radial O-ring | the pot's flange slides into a yoke under the adapter, and springs or a cylinder press it onto a face O-ring | three over-center latches on the adapter hook a lip on the pot |
+| **Commercial parts** | None of the vacuum vendors searched (MKS, Lesker, MDC, Ideal Vacuum, Edwards/Agilent) sells a pneumatic tri-clamp actuator or an automatic KF or ISO-K clamp; they sell only manual clamps. The nearest is a lever tri-clamp, the Dixon Clever Clamp 13SCC-300 (about $75–81, listing). GEA's BUCK MC docking ring comes only in DN100 and DN150. | No catalog bayonet does 3 in, vacuum and 130 °C. A Guillemin DN80 coupling (Tameson F24PU, $155.70, listing) has an NBR seal and no vacuum rating. So it's custom, from catalog stock: the AS568-235 FKM O-ring at $6.93, Ø6 416 pins at $15.45 for 10, and C954 bar at $95.42/in ([`BOM.md`](BOM.md)). | Festo ADN-S-32-5-I-P (€44.99, listing) or SMC CQ2B32-5DZ ($37.60, listing): two give about 1 kN at 6 bar, and no bore of 50 mm or more fits in 30 mm. The Schunk VERO-S NSE mikro 49-13 zero-point module (price not read) is spring-locked and opened by air. | DE-STA-CO 371 manual latch, 3.3 kN ($40.85, listing); DE-STA-CO 8051 pneumatic latch, 2.7 kN holding ($429.99, listing); Kipp K1548.01000 pneumatic clamp, 1.0–1.5 kN holding ($347.69, MRO Supply) |
+| **Separating force at run / relief / design** | 97 / 519 / 779 N (the 3 in gasket, to its outer edge) | 75 / 402 / 603 N (the Ø80 seal) | 83 / 443 / 665 N (the Ø84 face seal) | 83 / 443 / 665 N |
+| **Clamp force against it** | The PTFE gasket seals by being crushed. A hand on the wing nut gives 3–6 kN (1–2 N·m), and an actuator has to match it, with 0.5–1 kN of band tension. | Only the pressure and the pot: 734 N at design, on three pins. The O-ring's squeeze is radial and set by the groove, so it needs no clamp force. | 1.19 kN is needed (475 N of O-ring squeeze, plus the pressure and the pot); set the springs to 1.8 kN. | 1.19 kN, about 0.4 kN for each latch |
+| **If air or power is lost** | A spring-closed clamp holds; an air- or motor-closed one drops the pot. The cell has no compressed air (byu-vcl PR 353). | **It holds:** nothing is powered. Above +0.3 bar the pins sit loaded in their notch, and a 9 N·m twist can't turn them out. | Springs hold. A cylinder opens unless it is spring-return or locking, and none was found that fits. | Over-center latches hold. DE-STA-CO says its pneumatic toggle clamps stay locked on air loss; the 8051's page doesn't say. |
+| **Misalignment it takes** | ±1.5 mm, but the robot has to wrap a hinged band around a hanging joint | ±3 mm from the collar's and band's chamfers; ±2° of collar angle from the flared slot mouths; a 20° nose on the spigot. The arm works in force mode. | ±3 mm against a V-stop | ±3 mm for the hooks |
+| **Powder on the seal** | The gasket faces up on the pot, so powder lands on it. | **The O-ring is on the machine, facing in, and nothing lands on it.** The spigot's band is vertical: wipe it at the rest stand. | The O-ring faces down and stays clean; blow off the pot's flat face. | as for 3 |
+| **Room in 240 mm** (couplings at r 62–66) | The jaws and an actuator stick out about 120 mm on one side, by the KF clamp and the side port. | Nothing is wider than r 55.5, 6.5 mm inside the couplings. The pot sits 26 mm above the floor seated and 7.5 mm while it slides out. | The rods and springs sit at r 55–60, at the couplings' height. | The latches reach r 70–110 and must miss the couplings. |
+| **By hand (January)** | yes, with the hand clamp | yes: push up and turn 45° | yes: slide in and flip a cam | yes: three latches |
+| **Main risk** | An automatic tri-clamp is a project of its own. | It is a new mechanism, so the risk is in the first article. | a pinch hazard, and more moving parts | One arm can't hold the pot up and flip a latch. |
 
 **Also looked at, and dropped:**
-- **An automatic KF clamp at the cone, swapping the whole cup.** It would open the chamber's only seal on
-  every run, its centering ring is a loose part, and the side port 12.4 mm above the face leaves no room for an
-  actuated clamp body. B′ keeps that joint made up between runs, which is right.
-- **Contained-transfer valves and ports** (split butterfly valves, rapid transfer ports). These are the pharma
-  standard for a container that docks and leaves sealed. They put a disc in the bore, which is what burned on
-  Nov 13, and they add a valve's height to a stack that has 240 mm in all.
-- **A Storz-style quarter-turn coupling,** whose two halves rotate on a face gasket. It is the right
-  mechanism, but its gasket and bore steps aren't made for vacuum or for falling shot. Concept 2 is the same idea
-  with a vacuum seal and a clean bore.
+- **An automatic KF clamp at the cone, swapping the whole cup.** It would open the chamber's only seal on every
+  run. The side port, 12.4 mm above the face, leaves no room for one.
+- **Contained-transfer valves** (split butterfly valves, rapid transfer ports). They put a disc in the bore, and a
+  disc in the bore is what burned on Nov 13. They also add a valve's height to the stack.
 
-## Why the twist collar
+### 4. Something to grip, a seated check, and the arm's reach
 
-- **It is the only concept one arm can do without air,** pushing and turning well inside the flange sensor's
-  range.
-- **It holds when everything is off,** and it can't be undone while the chamber is pressurized.
-- **The seal doesn't depend on clamp force.** A radial O-ring's squeeze is set by the groove. Getting the pins
-  into their pocket is the whole check that the pot is seated, and the chamber's rate of rise checks the seal.
-- **The pot never turns against the O-ring.** The collar turns; the pot body is keyed to the skirt and only
-  slides.
-- **The same collar does three jobs:** it is the gripper's handle, a person's grip, and what locks the lid for
-  carrying the pot under argon. The lid has the same socket and slots as the adapter.
+- **What the gripper holds:** the collar's bottom face and its eight notches, through the fingertips described
+  above.
+  - The pot hangs on the ledges with the ribs in two notches, so it can't slide off or turn.
+  - At the full 85 mm opening the ledges are still under the collar. The tool lets go only by dropping 4.5 mm
+    and backing out.
 
-Still to come in this folder: the CAD and interference sweep, the thermal and hand checks, the BOM, the build
-plan and the animation, then the answer to build B′ now, build this now, or repair the stock cup.
+  ![the gripper holding the collar](out/img/gripper.png)
+- **Lead-ins:**
+  - a 2.5 mm chamfer on the collar's top and a 1 mm chamfer on the pin band, which together catch ±3 mm;
+  - slot mouths that flare ±2 mm;
+  - the spigot's 20° nose and the socket's 30° mouth.
+- **The rest stand** (`out/cad/rest_stand.*`) sits on the cart, is grounded through a lug, and holds the clean pot
+  until it is refitted. The lid fork holds the full pot with its lid on.
+- **The robot checks that the pot is seated and sealed in five ways:**
+  1. Its force sensor feels the collar drop into the notch at the end of the twist.
+  2. The turn ends at the full 45°.
+  3. An inductive sensor on the adapter's neck sees a ferritic screw in the collar, which faces it only when
+     locked (BOM line T2).
+  4. As the tool drops 4.5 mm to let go, its force sensor sees the pot's weight come off: the pins carry it.
+  5. The chamber's rate of rise after pump-down shows the seal.
+- **Reach** (from `ur_reach_r.py`; all 89 poses solved). The arm's base sits 800 mm up on byu-vcl's MiR250 cart.
+  - The base has to stand about 900 mm in front of the pot's axis, on the operator's side. Only there does the
+    elbow clear both the chamber's front and the cart.
+  - The reach from shoulder to wrist is at most 0.944 m, of the 1.184 m available.
+  - The static joint torques are at most 39 % of rated: shoulder 130 N·m, elbow 58 N·m, wrist 1 20 N·m.
+  - The closest links come within 9.5 mm of the lid fork (the forearm and wrist 1, during the carry), 67 mm of
+    the cart (the upper arm) and 87 mm of the chamber's estimated position (the elbow).
+- **The gripper and pot** clear everything in `cad_r.py`'s 90-state sweep. The sweep covers the machine and the
+  lid fork. The carry between them is checked as link clearance in `ur_reach_r.py`, above.
+
+  | Pair | Closest |
+  |---|---:|
+  | pins to slots | 0.18 mm |
+  | collar to adapter | 0.5 mm |
+  | pot to floor while it slides out | 7.5 mm |
+  | tool to couplings | 6.1 mm |
+- **Payload,** with a 2F-85, a tool changer and a camera:
+  - 5.4 kg with an 816 g charge, and 6.2 kg with 1.6 kg. The center of mass is about 200 mm out from the flange.
+  - The UR10e carries 12.5 kg if it was built from 2021, and 10 kg before that. UR rates the 12.5 kg arm at full
+    offset; for a 10 kg arm, check the manual's payload-offset chart.
+  - That puts 10.5–12.4 N·m on the flange, against 54 N·m for the wrist joints.
+  - The pot and fingertips weigh 3.9–4.7 kg, against the 2F-85's 5 kg form-fit rating.
+
+![six frames of the cycle](out/img/path_grid.png)
+
+### 5. Reactive powder
+
+- **Closing the pot:** the lid goes on at the cart's lid fork, locked by the same collar.
+  - That happens about 15 s after the pot leaves the adapter: a drop, a 260 mm slide out, about 0.8 m up and
+    0.7 m across, then into the fork.
+  - The chamber is vented with argon first. Argon is 1.4 times as dense as air, so an upright pot carried
+    smoothly keeps a layer of it over the powder. How long that layer lasts hasn't been measured (see "not done").
+  - B′ has the same gap: its procedure fits a tri-clamp cap after sliding the pot out (`../procedure.md` §8).
+  - Powders that can take no air at all (fine Al, Mg, Ti or Zr) need a lid station at the machine's front, where
+    the lid goes on within seconds with argon flowing down from the cone. Measurement 23 below says where one
+    could go. Otherwise, use the glovebox route.
+  - After the lid is on, purge the pot through the lid's check valve.
+- **Grounding:**
+  - At the machine, the pot is bonded through metal: shoulder, collar, pins, adapter, KF clamp and cone. Keep the
+    collar's bearing face bare or MoS₂-coated, because a PTFE washer there would insulate the pot. Check that pot
+    to machine reads under 10 Ω.
+  - On the cart, the lid fork is bonded to the frame (BOM line T4), and the cart grounds at its parking spot.
+  - By hand, use the clamp cable (BOM line R13) while emptying the pot.
+- **Temperature interlock:** the robot unlocks only when the pot's bottom reads below 60 °C, which is B′'s rule.
+  - The sensor is a thermocouple on a spring bracket behind the pot, which stays on the machine (BOM line T3). It
+    goes to the second alarm of B′'s meter, and from there to a UR input.
+  - By the FEA, a full 816 g charge of shot still leaves the bottom at 145 °C an hour later. A good powder run
+    leaves it at 68 °C.
+  - So the fingertips never meet a hot pot. Even straight after the pour, the collar peaks at 94 °C.
+- **Pressure interlock:** unlock only when the chamber is vented, from a pressure switch on a chamber port into a
+  UR input (BOM line T1).
+  - Without the switch, the 9 N·m limit still can't open the collar above +0.3 bar.
+  - Under vacuum, 504 N holds the pot up against the socket floor.
+- **If the arm stops while carrying the pot:**
+  - The UR10e's joint brakes hold the arm, whether it loses power or makes a protective stop.
+  - The pot stays on the fingertips by shape, even if the gripper loses power or opens.
+  - If the arm stops mid-twist, the helix holds the pot: by the hand calcs, it can't back-drive in any case.
+  - To recover, a person finishes the twist by hand, lifts the pot 4.5 mm off the ledges and slides it out of the
+    fingers.
+
+### 6. By hand first, with the same adapter
+
+By hand, it is B′'s routine with a twist in place of the tri-clamp.
+- **To fit it,** push the pot up into the socket and turn the collar 45° to lock.
+- **To take it off,** turn the collar back, lower the pot 18.5 mm and slide it toward you. Then put the lid on and
+  turn its collar.
+- B′'s lanyard and its clamp-on thermocouples stay for the hand version.
+- The robot version adds nothing to the cup. Its sensors sit on the adapter's neck, behind the pot and on a
+  chamber port.
+
+## Bill of materials
+
+[`BOM.md`](BOM.md) lists every line with its link and the date it was checked. Nothing was ordered or quoted. The
+machining is done in the lab's shop, as for B′, and isn't priced.
+
+| | Lines | Total |
+|---|---|---:|
+| **Manual now:** the adapter, pot, collar and lid; seals, pins, rings, check valve, grease and grounding; and B′'s alarms, test rig, fixture and lanyard (lines R14–R25, unchanged) | R1–R25 | **$1,621.33** |
+| **Robot later:** the pressure switch, the locked sensor, the bottom thermocouple on the machine and the fork's bonding cable; the fingertips, fork and rest stand from shop stock | T1–T5 | **$649.29** |
+| **Optional:** a tool changer pair, only if the arm swaps tools; and a second 2F-85 (byu-vcl's cell has one) | T6–T8 | $6,484.00 |
+
+The largest lines are:
+- R1, $301.60: the 4 in 316 bar for the adapter and the spigot ring;
+- T1, $360: the pressure switch;
+- R6, $238.55: the C954 bar for the collar.
+
+## Build plan
+
+### Manual now (January)
+
+1. **Week 1: fit prints and measurements, before any metal is cut.**
+   - Print in PETG on the lab's printers:
+     - the adapter's lower half, with three steel dowels pressed in;
+     - the collar;
+     - the top 60 mm of the pot.
+   - Check the twist, the lead-ins and the notch by hand.
+   - Fit the printed adapter on the cone with the KF clamp. It won't seal, but it checks the clamp, the side
+     port, the couplings and the collar's room.
+   - Take the measurements in the list below on the same visit.
+2. **Order the R lines** in [`BOM.md`](BOM.md) through ME Orders.
+3. **Machine the parts:**
+   - **On the lathe:**
+     - the adapter: B′'s program for the KF end and neck, then the socket, the female gland and the 30° mouth;
+     - the spigot ring, leaving 0.5 mm on the spigot and the band;
+     - B′'s end cap, puck and liner;
+     - the collar's profile, and the lid.
+   - **On the mill:**
+     - the collar's three helical slots, 6.4 mm wide, with a 1/4 in end mill on a 4th axis or a rotary table;
+     - its eight notches, and a tapped hole for the ferritic target screw;
+     - with an indexer, the three radial pin holes in the adapter and in the lid, then press the pins in;
+     - the lid's 1/8 NPT port.
+4. **Weld, then finish:**
+   - Weld the spigot ring to the tube (W2b) and the end cap (W3) in B′'s fixture.
+   - Then, in soft jaws, finish-turn the spigot (80.0 f7, Ra 0.4) and the band, and cut the ring groove. The
+     welding heat can no longer move the sealing surface.
+   - Passivate.
+5. **Test:**
+   - Proof-test the pot with water at +1.2 bar for 10 min, with the lid as its closure, on B′'s rig through the
+     lid's port.
+   - Fit the adapter on the cone and soap-test the joint at +0.3 bar.
+   - Pump down, and check the rate of rise against 0.004 mbar/min.
+6. **Run by hand:**
+   - Use B′'s alarms (top 85 °C, bottom 150 °C) and the lanyard.
+   - After a run, wait for the bottom thermocouple to read below 60 °C. Then vent, turn the collar, lower the
+     pot, slide it out and fit the lid.
+
+### Robot later
+
+1. **Tooling:**
+   - the fingertips for the 2F-85: PETG first, then 6061;
+   - the lid fork and the rest stand on the cart;
+   - the fork bonded to the cart's frame, and a ground contact at the cart's parking spot.
+2. **Interlocks, into the UR's inputs:**
+   - "vented", from the pressure switch (T1);
+   - "locked", from the inductive sensor (T2);
+   - "cool", from the spring-bracket thermocouple through B′'s meter (T3).
+
+   The meter's top alarm also stops the robot.
+3. **Program the cycle shown in the animation:**
+   1. bring the tool in, open and 4.5 mm low;
+   2. touch off upward in force mode, into the notches;
+   3. close the gripper;
+   4. twist, with a 9 N·m limit, following the helix down;
+   5. drop 18.5 mm and slide out;
+   6. lift and carry to the fork;
+   7. go into the fork and up into the lid;
+   8. lock the lid and let go.
+
+   Refit is the same path backward, with the clean pot from the rest stand.
+4. **Find the pot every time.** The cone swings out with the cup, so once the cone is latched, the robot finds the
+   collar with a force-mode touch-off or a fiducial on the adapter. How well the cone returns to the same place
+   is measurement 13.
+5. **Commission it in three steps:**
+   1. run the cycle with the PETG pot;
+   2. then with the steel pot, empty;
+   3. then after a powder run, checking the pot-to-machine resistance and the rate of rise each time.
+
+## Dimensions still to measure on the machine
+
+Items 1–14 are from the lab's records (the Dec 23 status comment on this issue). Items 15–27 are what this design
+and the robot add. "Now" is what the CAD assumes.
+
+| # | What | Why | How | Now |
+|---|---|---|---|---|
+| 1 | The size stamped on the KF clamp, and its width | It must fit under the side port. The adapter keeps B′'s neck for it. | Read the stamp. Use calipers across the clamp at the hinge and at the wing nut. | B′'s check used McMaster's 26.4 mm clamp |
+| 2 | The centering ring's bore, and its O-ring | A 44 mm bore would leave a step inside the cone's 48.88. | Take the ring out at the next cup change. Use calipers on the bore and on the O-ring's section. | photo ~44 (low confidence); standard 49.4–50 |
+| 3 | The cone flange's OD at three angles | The KF clamp's fit. | Calipers at 0°, 60° and 120°. | 75.89 |
+| 4 | The stock cup's height, from the KF face to the bottom | The room under the cone. | Calipers or a tape, with the cup off the machine. | ~225 |
+| 5 | The glass: OD, wall, length and stamp | Only for repairing the stock cup. | Calipers; photograph the stamp. | 96–100 OD, 5–6 wall, ~110 long (`../repair.md`) |
+| 6 | The plates' seal grooves: ID, OD and depth | Only for the repair. | Calipers and a depth gauge. | `../repair.md` |
+| 7 | The tie rods: thread and bolt circle | Only for the repair. | A thread gauge; calipers across opposite rods. | — |
+| 8 | The valve: markings, bore and seat | Only for the repair. | Read the body; calipers. | DN65 butterfly (`../README.md`) |
+| 9 | The splash plate: its size, and which way it faces | Only for the repair. | Calipers; photograph it in place. | — |
+| 10 | The two "Splash Catching Plates" in the cabinet | Are they the cone shields? | Compare them with the training video. | — |
+| 11 | The stock cup's mass | Handling the old cup. | A bench scale. | ~6 kg |
+| 12 | The clear room in front of the cone, and where the hoses hang | The pot slides 260 mm forward, and the arm works in front of it. | Tape forward from the cone's axis, at 30, 120 and 210 mm under the KF face. Photograph the hoses with a scale. | B′'s M3 read ~160 mm clear from photos; the CAD has nothing out to y -260 |
+| 13 | Whether the cone face is level, and whether it comes back to the same place when latched | The robot needs ±2 mm and ±1°. | A level on a KF blank clamped to the face. A dial indicator on a magnetic base on the frame, touching the flange's OD and face, read over five swing-out-and-latch cycles. | assumed level, repeatable to ±2 mm |
+| 14 | Whether the spare blanks and clamps are KF-50 | The test blank (R16). | Read the stamps; calipers on the flange OD. | — |
+| 15 | Floor (or mat) to the KF face, at the cup's axis and 300 mm in front of it | After the 18.5 mm drop, the pot clears the floor by 7.5 mm while it slides out. | A tape from the floor to the face; a straightedge and feeler gauges for the floor's flatness in front. | 240 (photo 243.7) |
+| 16 | The couplings: their inner edge, their angle around the axis and their lowest point | The collar (r 55.5) clears them by 6.5 mm. | Calipers from the cone's neck to the couplings; photograph from below with a scale. | r 62–66, on the +x side, down to 70 under the face |
+| 17 | Where the ultrasonic tower and its cable are | The left side of the room. | Tape from the cone's axis; the height of the cable's lowest loop. | "left" only |
+| 18 | The chamber's front face and its underside, from the cone's axis | The elbow passes 87 mm under the chamber during the lift. | Tape horizontally (y) and vertically from the KF face. | y -120; 176 above the face (DAL PR 189's model) |
+| 19 | The blue cabinet's front and its underside | It is behind the pot. | Tape. | 165 back; 175 above the floor |
+| 20 | The base rails: their x positions, heights, and where their fronts end | The pot slides out between them. | Tape. | x -388 and +326; 110–175 above the floor; fronts at y -150 |
+| 21 | Which way the cone swings out, and its path | The Ø111 collar hangs 40–75 mm under the KF face, and must clear the frame as the cone swings. | Swing the cone slowly, with a Ø111 cardboard ring taped around the stock cup at that height. | — |
+| 22 | The side port's angle around the axis | The KF clamp's wing nut goes on the -x side, away from the couplings. | Photograph from below, with a protractor card on the flange. | — |
+| 23 | Free room on the machine's front for a lid station | Needed for alloys that can take no air. | Tape for a 150 × 150 mm space, 30–90 mm under the KF face, within 250 mm of the axis. | — |
+| 24 | The cart's parking area: about 0.8 × 0.6 m, with the arm's base 900 mm in front of the cone's axis | The reach study puts the cart's front edge 780 mm out. | Tape the floor, and note what's there. | assumed clear |
+| 25 | A ground point near the parking spot | The cart grounds there. | Find the nearest building ground, and meter to it. | — |
+| 26 | A free chamber port for the pressure switch | The "vented" interlock (T1). | Look for a spare 1/4 NPT or KF port on the chamber or its vent line. | — |
+| 27 | A mounting point behind the pot for the thermocouple bracket | The "cool" interlock (T3). | Tape from the axis to the frame members behind the pot, 190–210 mm under the KF face. | — |
+
+## Not done yet
+
+- **Shop files:** there is no CAM and no drawing for the new parts. The collar's helical slots need a 4th-axis
+  program.
+- **Structural FEA of the new parts:** the hand calcs put every stress under 10 % of yield, but the spigot
+  ring's thermal stress wasn't modeled.
+- **The argon layer in the open pot:** how much air reaches the powder during the 15 s carry. Measuring it needs
+  an O₂ sensor in a pot on the bench.
+- **The lid station at the machine,** for alloys that can take no air, isn't designed. It needs measurement 23.
+- **The real UR program:** this is a feasibility path, not a program, and nothing was run on the arm. The cart's
+  position and the chamber's front are estimates (measurements 18 and 24).
+- **Quotes:** none were requested, including a machining quote for the collar. Nothing was ordered.

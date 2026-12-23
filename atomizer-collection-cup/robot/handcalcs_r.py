@@ -177,7 +177,16 @@ def main():
             drive = Fb * r_m * math.tan(alpha - rho)
             hold = Fb * mu_t * r_t
             back[lab] = dict(driving_Nm=r3(drive), friction_holding_Nm=r3(hold), self_locking=bool(hold >= drive))
+        # does the pot turn with the collar? Nothing keys it: the collar's lip drags it round through the shoulder,
+        # the O-ring holds the spigot. While the spigot slides through the O-ring, the ring's friction follows the
+        # sliding direction, so it tilts until its turning part matches the lip's drag, and the pot turns a little.
+        T_grip = Ff * p["spig_d"] / 2 / 1000.0
+        T_drag = F_lock * mu_t * r_t
+        turn = math.degrees(math.tan(math.asin(min(T_drag / T_grip, 0.99))) * c["lift"] / (p["spig_d"] / 2))
+        pot_turn = dict(oring_grip_Nm=r3(T_grip), lip_drag_Nm=r3(T_drag), ratio=r3(T_grip / T_drag),
+                        pot_turns_deg=r3(turn))
         tq[k] = dict(oring_friction_N=r3(Ff), lock_Nm=r3(T_lock), insertion_force_from_helix_N=r3(F_lock),
+                     pot_turn=pot_turn,
                      unlock_from_notch_pot_hanging_Nm=out, unlock_from_notch_pot_up_Nm=r3(T_free),
                      unlock_down_the_helix_Nm=r3(T_down), back_driving=back,
                      rib_force_each_N_at_lock=r3(T_lock / (2 * 0.050)))
@@ -291,8 +300,18 @@ def write_md(res):
             ("Unlock out of the notch, pot left up after vacuum (N m)", g["unlock_from_notch_pot_up_Nm"],
              d["unlock_from_notch_pot_up_Nm"]),
             ("Unlock down the helix (N m)", g["unlock_down_the_helix_Nm"], d["unlock_down_the_helix_Nm"]),
-            ("Force on each rib while locking (N)", g["rib_force_each_N_at_lock"], d["rib_force_each_N_at_lock"])]
+            ("Force on each rib while locking (N)", g["rib_force_each_N_at_lock"], d["rib_force_each_N_at_lock"]),
+            ("The O-ring's grip on the spigot against turning (N m)", g["pot_turn"]["oring_grip_Nm"],
+             d["pot_turn"]["oring_grip_Nm"]),
+            ("  the collar lip's drag on the shoulder while locking (N m)", g["pot_turn"]["lip_drag_Nm"],
+             d["pot_turn"]["lip_drag_Nm"]),
+            ("  so the pot turns with the collar, over the helix (deg)", g["pot_turn"]["pot_turns_deg"],
+             d["pot_turn"]["pot_turns_deg"])]
     L += [f"| {a} | {b} | {cc} |" for a, b, cc in rows]
+    L += ["", "Nothing keys the pot against turning, and it doesn't need it: it is round. The O-ring grips the spigot "
+          f"{g['pot_turn']['ratio']:.1f} (greased) to {d['pot_turn']['ratio']:.1f} (dry) times as hard as the collar's "
+          "lip drags on the shoulder. While the spigot slides through the ring, the ring's friction follows the "
+          "sliding direction, so the pot still turns a little, the degrees above, while the collar turns 45°."]
     L += ["", "Back-driving (a collar left part-way up the helix under pressure):", ""]
     for k in ("greased (mu 0.15)", "dry (mu 0.35)"):
         for lab, v in c["cases"][k]["back_driving"].items():

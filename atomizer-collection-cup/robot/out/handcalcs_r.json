@@ -112,6 +112,12 @@
     "oring_friction_N": 66.5,
     "lock_Nm": 2.517,
     "insertion_force_from_helix_N": 110.1,
+    "pot_turn": {
+     "oring_grip_Nm": 2.662,
+     "lip_drag_Nm": 0.48,
+     "ratio": 5.54,
+     "pot_turns_deg": 1.84
+    },
     "unlock_from_notch_pot_hanging_Nm": {
      "vented": 3.654,
      "run +0.15 bar": 6.155,
@@ -137,6 +143,12 @@
     "oring_friction_N": 155.3,
     "lock_Nm": 6.591,
     "insertion_force_from_helix_N": 198.8,
+    "pot_turn": {
+     "oring_grip_Nm": 6.21,
+     "lip_drag_Nm": 1.735,
+     "ratio": 3.58,
+     "pot_turns_deg": 2.917
+    },
     "unlock_from_notch_pot_hanging_Nm": {
      "vented": 8.853,
      "run +0.15 bar": 12.2,

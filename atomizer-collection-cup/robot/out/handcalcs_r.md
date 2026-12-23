@@ -55,6 +55,11 @@ Helix 40.0° of turn at 10.7° on a 53 mm radius; notch wall 20.0°. The O-ring'
 | Unlock out of the notch, pot left up after vacuum (N m) | 0.17 | 0.211 |
 | Unlock down the helix (N m) | 0.7 | 3.957 |
 | Force on each rib while locking (N) | 25.2 | 65.9 |
+| The O-ring's grip on the spigot against turning (N m) | 2.662 | 6.21 |
+|   the collar lip's drag on the shoulder while locking (N m) | 0.48 | 1.735 |
+|   so the pot turns with the collar, over the helix (deg) | 1.84 | 2.917 |
+
+Nothing keys the pot against turning, and it doesn't need it: it is round. The O-ring grips the spigot 5.5 (greased) to 3.6 (dry) times as hard as the collar's lip drags on the shoulder. While the spigot slides through the ring, the ring's friction follows the sliding direction, so the pot still turns a little, the degrees above, while the collar turns 45°.
 
 Back-driving (a collar left part-way up the helix under pressure):
 
