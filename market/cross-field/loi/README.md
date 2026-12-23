@@ -136,8 +136,8 @@ Each row gives its reasons in `likelihood_reason` and `value_reason`.
   - The alloy of PSM's printed vanes is not public. EPRI and PSM's 2020 paper tested a printed IN939-derivative
     alloy for guide vanes, with printed and cast vanes in engine trials past 4,000 hours
     ([GT2020-14808](https://doi.org/10.1115/GT2020-14808)). Their 2023 paper presents ABD-900AM as a candidate for
-    later parts ([GT2023-102648](https://www.osti.gov/biblio/1999065)). Thread 2's README and thread 3's `E2-T07`
-    call the vanes ABD-900AM.
+    later parts ([GT2023-102648](https://www.osti.gov/biblio/1999065)). Thread 2's README still calls the vanes
+    ABD-900AM; thread 3's `E2-T07` now says only "a proprietary nickel superalloy powder".
   - The synthesis's only regional tie for E2 was IPA's ownership of the IPP Renewed units.
   - The creep-testing partners in the region are Utah State's series creep rigs, the Colorado School of Mines, and
     INL's high-temperature testing (role only).
@@ -178,7 +178,8 @@ Each row gives its reasons in `likelihood_reason` and `value_reason`.
 - **I3: Walter Reed's 3D Medical Applications Center is outside the region.** The issue listed it as a regional
   starting point, but it is in Bethesda, Maryland. Its cranial plate (K253116, June 2026) is printed by electron-beam
   powder-bed fusion from Ti-6Al-4V, and it is the first clearance of its kind for a point-of-care institution. 3D
-  Systems in Littleton, Colorado helped with the regulatory process, process control and design.
+  Systems (Littleton, Colorado) says it provided expertise in process controls, design optimization, AM workflows
+  and regulatory strategy for it; DHA's own article names no company.
   - No Utah hospital was found making printed titanium implants at the point of care.
   - The regional I3 targets are Paragon 28 (now Zimmer Biomet) and 3D Systems. FDA's 510(k) data show no other
     maker of patient-specific devices or recent bone plates in the region (see [`coverage.md`](coverage.md)).
@@ -269,11 +270,13 @@ and coverage notes. [`link_check.csv`](link_check.csv) has the result for each.
 ## Open questions
 
 - Who prints the regional makers' cages and plates, in-house or through a contract printer? This decides whether
-  the letter offers a second source or only lattice data. FDA's records answer it only for Paragon 28's talus
-  spacer.
+  the letter offers a second source or only lattice data. FDA's records name the maker for Paragon 28's talus
+  spacer and Xtant's TiPlus cages (Paradigm Spine GmbH, Germany), and Highridge's page names Nexxt Spine (Indiana)
+  as TrellOss's legal manufacturer. The Utah, Arizona and Nevada makers' FDA summaries name no printer.
 - Does Xcel want more printed hot-section parts, and does PacifiCorp plan any for Lake Side? Both are calls, not
   searches.
-- Did IPP Renewed start hydrogen blending in 2026? Its units have run since 2025, but in January 2026 the ACES
-  Delta hydrogen plant was still finishing (Industrial Info), and no later source says whether blending began.
+- Did IPP Renewed start hydrogen blending in 2026? Its units have run since 2025. In January 2026 the ACES Delta
+  hydrogen plant was still finishing (Industrial Info), and blending was planned for the second quarter of 2026
+  (Turbomachinery Magazine), but no later source says whether it began.
 - Which FY2027 CINR deadlines apply to an NSUF-2 proposal for a printed capsule? The FY2026 cycle took letters of
   intent in January and full applications in June, but the FY2027 call was not found.
