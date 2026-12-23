@@ -320,6 +320,10 @@ SOURCES = {
                             date="2026-06-10", url="https://pmarketresearch.com/worldwide-lumbar-interbody-fusion-cages-market-research",
                             used_for="trade estimate (method not public): printed titanium 36.5 % ($1.04B) and PEEK 51.5 % ($1.46B) of worldwide "
                                      "lumbar cage revenue in 2025"),
+    "materialise_2025": dict(title="35 years of making a difference for a healthier tomorrow", org="Materialise", date="2025-06-17",
+                             url="https://www.materialise.com/en/inspiration/articles/35-years-making-difference-healthier-tomorrow",
+                             used_for="an upper bound for I3: 500,000+ patient-specific models, guides and implants made to date and about "
+                                      "60,000 patients helped a year (all products; scope not stated)"),
     "peralta2016": dict(title="Towards rapid qualification of powder-bed laser additively manufactured parts (Integrating Materials and Manufacturing Innovation 5)",
                         org="Honeywell Aerospace et al., DARPA Open Manufacturing", date="2016", url="https://doi.org/10.1186/s40192-016-0052-5",
                         used_for="the faster-qualification cuts: 40 % of qualification time and 20 % of its cost (same as PR 591)"),
@@ -727,14 +731,16 @@ def i3_rows():
           qual_route="510(k) for a patient-matched design envelope (FDA's 2017 AM guidance), then per-part verification that each "
                      "implant falls inside it; HDE for the talus devices (H200001, H230003); ISO 10993, ASTM F67/F136/F3001",
           evidence="HDE cap and holders primary; every count and price an estimate (no national count or public price)", status="estimate",
-          sources="anchors_next;implants_anchors;anchor_inputs;fda_hde;fda_h200001;fda_h230003;cranioplasty_cost;vsp_cost_model;acs_2025;fda_am_2017;edison_i3;do2023;kormi2026;peel2022",
+          sources="anchors_next;implants_anchors;anchor_inputs;fda_hde;fda_h200001;fda_h230003;cranioplasty_cost;vsp_cost_model;acs_2025;fda_am_2017;edison_i3;do2023;kormi2026;peel2022;materialise_2025",
           method="units est.: mandible 500 / 1,200 / 3,000 + orbit and midface 200 / 600 / 1,500 + cranial 100 / 300 / 750 + talus "
                  "50 / 150 / 400 = 850 / 2,250 / 5,650 (first draft: 1,350 / 3,750 / 8,400; Edison's lower printed shares cut it). Price est.: set per indication and averaged weighted by units (arithmetic below); "
                  "the conventional mean leaves out the talus, which has no device alternative. Conventional: a stock plate $1K-5K plus "
                  "bending in surgery. Lead: 1.5-4 weeks from CT to implant (DePuy Synthes about 15 days, Stryker 14 working days, KLS "
                  "Martin 12-22 days, peel2022; 10 business days at one US center) against stock off the shelf",
           notes="The synthesis used 500-8,000 (8,000 is the HDE cap per indication). This row counts four indications separately; all "
-                "four counts are estimates, and a national count of patient-specific CMF implants is the main gap left."),
+                "four counts are estimates, and a national count of patient-specific CMF implants is the main gap left. Upper bound: "
+                "Materialise, one of the largest makers (it prints DePuy Synthes' TRUMATCH implants), reports about 60,000 patients a "
+                "year helped with all its patient-specific models, guides and implants (materialise_2025; scope not stated)."),
         r("I3-patient-specific", "hospitals: mandible reconstruction", "end buyer", 1, "exact part class", I3_MAND,
           example_buyers="academic head and neck centers (in the region: Huntsman Cancer Institute, University of Utah Health, University "
                          "of Colorado); makers KLS Martin (IPS), DePuy Synthes (TRUMATCH), Stryker",
