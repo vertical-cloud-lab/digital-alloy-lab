@@ -31,9 +31,11 @@ The other threads of this wave:
 - market volumes: [#636](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/636)
   ([PR 643](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/643))
 - assemblies: [#637](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/637)
+  ([PR 641](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/641))
 - qualification: [#638](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/638)
   ([PR 642](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/642))
 - the twin: [byu-vcl #588](https://github.com/vertical-cloud-lab/byu-vcl/issues/588)
+  ([byu-vcl PR 589](https://github.com/vertical-cloud-lab/byu-vcl/pull/589))
 
 ## Files
 
@@ -144,8 +146,8 @@ Each row gives its reasons in `likelihood_reason` and `value_reason`.
 
   Highridge Medical (Colorado) and Xtant Medical (Montana) bring the regional count to nine. This matches thread 1's
   510(k) lookup (`data/i1_cage_by_state.csv` on its branch). Two regional labs cover the qualification tests:
-  Empirical Technologies (Colorado Springs) for the mechanical tests and Nelson Labs (Salt Lake City) for cleaning and
-  biocompatibility. Empirical's consulting group is also FDA's correspondent on two printed-cage clearances
+  Empirical Technologies (Colorado Springs) for the mechanical tests and Nelson Labs (Salt Lake City) for residue (cleaning validation) and
+  biocompatibility tests. Empirical's consulting group is also FDA's correspondent on two printed-cage clearances
   (Foundation Surgical Group's K241487 and Carlsmed's K202034), so it can introduce the lab to makers. Who prints
   for most of the makers is not public, so it is the first question on each call.
 - **N2: NSUF's rapid-turnaround call cannot fund the capsule's irradiation.** NSUF's 2026 program slides say
