@@ -971,9 +971,11 @@ targets:
     target_type: spine-device-maker
     relation_to_part: >-
       sells the anchor part: the Tritanium PL cage is the anchor's stand-in, printed by Stryker's laser process with
-      solid and porous structures built together (K152304, 2015, and later clearances). Stryker completed the sale
-      of its US spinal implants business to VB Spine on 1 April 2025; VB Spine bought Stryker's spine implant plant
-      in Cestas, France, in January 2026.
+      solid and porous structures built together (K152304, 2015, and later clearances). Stryker completed the sale of
+      its US spinal implants business to VB Spine on 1 April 2025; VB Spine bought Stryker's spine implant plant in
+      Cestas, France, in January 2026. FDA's July 2026 clearance that widened the indications of Tritanium PL and
+      other cages (K262061) was filed under the Stryker Spine name with VB Spine's regulatory affairs as
+      correspondent, and the same summary calls the AVS spacers VB Spine's.
     role_to_approach: Head of R&D or supply chain for the Tritanium line at VB Spine
     email_hook: >-
       Tritanium PL is the public reference for our cage work, so a letter from its owner would say the most.
@@ -989,14 +991,16 @@ targets:
       link.
     value: 5
     value_reason: Sells the anchor part itself.
-    confidence: partly verified
+    confidence: verified
     sources:
       - https://stryker.com/us/en/about/news/2025/stryker-completes-sale-of-us-spinal-implants-business.html
       - https://www.biospace.com/press-releases/vb-spine-completes-acquisition-of-cestas-manufacturing-facility-from-stryker
       - https://www.accessdata.fda.gov/cdrh_docs/pdf15/K152304.pdf
+      - https://www.accessdata.fda.gov/cdrh_docs/pdf26/K262061.pdf
     notes: >-
-      That Tritanium moved to VB Spine is from the medical catalog's note on Stryker's US page; where Tritanium is
-      printed now was not confirmed. Outside the US, Stryker may still sell it.
+      That Tritanium PL is now VB Spine's in the US rests on Stryker's sale release and FDA's K262061 (2026). Where
+      Tritanium is printed now was not confirmed; that is the first question for the call. Outside the US, Stryker may
+      still sell it.
 
   - part_id: I1-interbody-cage
     target: Globus Medical
@@ -1038,8 +1042,9 @@ targets:
     region: national
     target_type: spine-device-maker
     relation_to_part: >-
-      sells printed truss cages: its spine truss systems are printed Ti-6Al-4V with a hierarchical surface
-      roughness, with clearances from 2011 onward (the medical catalog dates the printed process from 2017).
+      sells printed truss cages: its spine truss systems are Ti6Al4V, with the ALIF STS (K112316, 2011) as the primary
+      predicate of later clearances; K170851 (2017) is the first FDA summary to name the 4WEB additive manufacturing
+      process, which gives the implants a hierarchical surface roughness.
     role_to_approach: Head of R&D or engineering
     email_hook: >-
       Your truss cages depend on strut geometry and surface roughness, the two things our process data measure
@@ -1052,13 +1057,15 @@ targets:
     likelihood_reason: A mid-size private maker built on printing; would need an introduction.
     value: 5
     value_reason: Makes printed titanium cages in volume.
-    confidence: partly verified
+    confidence: verified
     sources:
       - https://www.accessdata.fda.gov/cdrh_docs/pdf17/K170851.pdf
       - https://github.com/vertical-cloud-lab/digital-alloy-lab/tree/d9554d51e434476717db1ccb7ba882fe309c0552/reference-parts/medical-implants/4web-anterior-spine-truss-system-asts/
+      - https://www.accessdata.fda.gov/cdrh_docs/pdf14/K142112.pdf
+      - https://www.accessdata.fda.gov/cdrh_docs/pdf14/K143258.pdf
     notes: >-
-      It also prints a sacroiliac-joint truss implant (K252834, 2026). The 2017 start of printing is from the medical
-      catalog, not an FDA record.
+      FDA summaries before 2017 (K142112, K143258) give only the alloy, which matches the medical catalog's 2017 date
+      for the printed process.
 
   - part_id: I1-interbody-cage
     target: Nexxt Spine
