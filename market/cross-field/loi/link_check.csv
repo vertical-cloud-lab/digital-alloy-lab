@@ -82,6 +82,7 @@ https://www.accessdata.fda.gov/cdrh_docs/pdf20/K202034.pdf,loi_targets.yaml,ok,r
 https://www.accessdata.fda.gov/cdrh_docs/pdf20/K202266.pdf,loi_targets.yaml,ok,runner,206,2026-12-23
 https://www.accessdata.fda.gov/cdrh_docs/pdf22/K221162.pdf,loi_targets.yaml,ok,runner,206,2026-12-23
 https://www.accessdata.fda.gov/cdrh_docs/pdf22/K223024.pdf,loi_targets.yaml,ok,runner,206,2026-12-23
+https://www.accessdata.fda.gov/cdrh_docs/pdf22/K223513.pdf,loi_targets.yaml,ok,runner,206,2026-12-23
 https://www.accessdata.fda.gov/cdrh_docs/pdf23/K230398.pdf,loi_targets.yaml,ok,runner,206,2026-12-23
 https://www.accessdata.fda.gov/cdrh_docs/pdf24/K240416.pdf,loi_targets.yaml,ok,runner,206,2026-12-23
 https://www.accessdata.fda.gov/cdrh_docs/pdf24/K241487.pdf,loi_targets.yaml,ok,runner,206,2026-12-23
@@ -92,6 +93,8 @@ https://www.accessdata.fda.gov/cdrh_docs/pdf25/K253116.pdf,loi_targets.yaml,ok,r
 https://www.accessdata.fda.gov/cdrh_docs/pdf26/K261826.pdf,loi_targets.yaml,ok,runner,206,2026-12-23
 https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfhde/hde.cfm?id=H200001,loi_targets.yaml,ok,runner,200,2026-12-23
 https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfhde/hde.cfm?id=H230003,loi_targets.yaml,ok,runner,200,2026-12-23
+https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K211111,loi_targets.yaml,ok,runner,200,2026-12-23
+https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K261810,loi_targets.yaml,ok,runner (second try; FDA answers 400 at times),200,2026-12-23
 https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfstandards/asca-accredited-testing-laboratories.cfm?stds_id=99,loi_targets.yaml,ok,runner,200,2026-12-23
 https://www.businesswire.com/news/home/20211213005859/en,loi_targets.yaml,refused automated requests,"runner, lab network and browser all refused (403); open by hand",403,2026-12-23
 https://www.businesswire.com/news/home/20221011005469/en,loi_targets.yaml,refused automated requests,"runner, lab network and browser all refused (403); open by hand",403,2026-12-23

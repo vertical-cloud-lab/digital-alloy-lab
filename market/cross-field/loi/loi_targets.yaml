@@ -682,7 +682,9 @@ targets:
     relation_to_part: >-
       runs the qualifying test: it tests spinal implants to ASTM F2077 and says it supported the FDA clearance of a
       lumbar cage with those tests, under an ISO/IEC 17025:2017 accredited framework (company page). Its staff
-      published on spinal implant testing at ASTM in 2012, as Empirical Testing Corp.
+      published on spinal implant testing at ASTM in 2012, as Empirical Testing Corp. Its consulting group is
+      FDA's correspondent on two printed titanium cage clearances: Foundation Surgical Group's Interwedge (K241487,
+      2024) and Carlsmed's patient-specific aprevo (K202034, 2020).
     role_to_approach: Director of testing services or business development
     email_hook: >-
       You run ASTM F2077 for spine makers, so you see which printed cages pass and which do not.
@@ -700,6 +702,8 @@ targets:
       - https://mtec-sc.org/life-sciences/empirical-technologies-corporation
       - https://www.mddionline.com/testing/testing-services-provider-has-roots-in-product-design
       - https://store.astm.org/stp153520120016.html
+      - https://www.accessdata.fda.gov/cdrh_docs/pdf24/K241487.pdf
+      - https://www.accessdata.fda.gov/cdrh_docs/pdf20/K202034.pdf
     notes: >-
       Its claims (the clearance supported, the accreditation) are the company's own and were not checked against
       the certificate. Put any quoted test rate in the private folder, not here.
@@ -793,10 +797,13 @@ targets:
     confidence: verified
     sources:
       - https://www.accessdata.fda.gov/cdrh_docs/pdf22/K221162.pdf
+      - https://www.accessdata.fda.gov/cdrh_docs/pdf22/K223513.pdf
       - https://www.accessdata.fda.gov/cdrh_docs/pdf24/K241783.pdf
       - https://businesswire.com/news/home/20241009196510/en/Vy-Spine-Announces-FDA-Clearance-of-3D-Printed-LumiVy-OsteoVy-PEKK-Lumbar-IBF
       - https://github.com/vertical-cloud-lab/digital-alloy-lab/tree/d9554d51e434476717db1ccb7ba882fe309c0552/reference-parts/medical-implants/vy-spine-osteovy-titanium-ibf/
-    notes: The 510(k) letters are addressed to Bountiful, Utah; its manufacturing site was not found.
+    notes: >-
+      FDA's 2022 and 2023 letters went to the company in Tallahassee, Florida, and the 2025 letter to Bountiful,
+      Utah, so its Utah base is recent. Its manufacturing site was not found.
 
   - part_id: I1-interbody-cage
     target: Additive Implants
@@ -824,8 +831,11 @@ targets:
     confidence: verified
     sources:
       - https://www.accessdata.fda.gov/cdrh_docs/pdf18/K182477.pdf
+      - https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K211111
       - https://github.com/vertical-cloud-lab/digital-alloy-lab/tree/d9554d51e434476717db1ccb7ba882fe309c0552/reference-parts/medical-implants/additive-implants-suremax-cervical/
-    notes: The latest clearance found is from 2021; check that the line is still sold before writing.
+    notes: >-
+      The latest clearance found is K211111 (July 2021). FDA's database gives the applicant's city as Phoenix; the
+      clearance letters went to its regulatory consultant in Ohio. Check that the line is still sold before writing.
 
   - part_id: I1-interbody-cage
     target: Foundation Surgical Group
@@ -854,8 +864,12 @@ targets:
     confidence: verified
     sources:
       - https://www.accessdata.fda.gov/cdrh_docs/pdf24/K241487.pdf
+      - https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K261810
       - https://github.com/vertical-cloud-lab/digital-alloy-lab/tree/d9554d51e434476717db1ccb7ba882fe309c0552/reference-parts/medical-implants/foundation-surgical-interwedge-vertiwedge/
-    notes: Its cages are larger than the anchor; a full-size piece would need a section on FT-1.
+    notes: >-
+      Its cages are larger than the anchor; a full-size piece would need a section on FT-1. FDA's database gives the
+      applicant's city as Scottsdale; the 2024 letter went to Empirical Technologies as its consultant, which makes
+      Empirical a natural introduction.
 
   - part_id: I1-interbody-cage
     target: Spinepoint

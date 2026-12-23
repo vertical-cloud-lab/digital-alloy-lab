@@ -133,7 +133,9 @@ Each row gives its reasons in `likelihood_reason` and `value_reason`.
   Highridge Medical (Colorado) and Xtant Medical (Montana) bring the regional count to nine. This matches thread 1's
   510(k) lookup (`data/i1_cage_by_state.csv` on its branch). Two regional labs cover the qualification tests:
   Empirical Technologies (Colorado Springs) for the mechanical tests and Nelson Labs (Salt Lake City) for cleaning and
-  biocompatibility. Who prints for most of the makers is not public, so it is the first question on each call.
+  biocompatibility. Empirical's consulting group is also FDA's correspondent on two printed-cage clearances
+  (Foundation Surgical Group's K241487 and Carlsmed's K202034), so it can introduce the lab to makers. Who prints
+  for most of the makers is not public, so it is the first question on each call.
 - **N2: NSUF's rapid-turnaround call cannot fund the capsule's irradiation.** NSUF's 2026 program slides say
   irradiations that need ATR, MITR, TREAT or HFIR do not qualify for rapid-turnaround experiments "due to
   expense/duration" ([NRDS](https://nrds.inl.gov/dataset/ae5f9832-9b89-4809-892c-39e0ba2f30a5)).
@@ -194,7 +196,7 @@ against these, and never a number the signer has not agreed to.
 
 ## Links
 
-All 120 source links in `loi_targets.yaml` were checked on 2026-12-23, along with the links in the templates, e-mails
+All 123 source links in `loi_targets.yaml` were checked on 2026-12-23, along with the links in the templates, e-mails
 and coverage notes. [`link_check.csv`](link_check.csv) has the result for each.
 
 - **Fixed:** three dead links (a patent gazette page, a removed brochure and a mistyped conference URL) were replaced.
