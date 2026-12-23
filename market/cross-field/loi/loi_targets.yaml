@@ -2110,8 +2110,9 @@ targets:
       capture and pressure drop need a flow loop and that the field file names none.
     role_to_approach: Director of the Experimental Fluid Dynamics Laboratory
     public_speaker: >-
-      Barton Smith, professor of mechanical and aerospace engineering, Utah State University (NURETH-16 keynote, 2015)
-    public_speaker_source: https://glc.ans.org/nureth-16/data/papers/Keynotelecturesmithrev.pdf
+      Barton Smith, Utah State University, Mechanical and Aerospace Engineering (APS fluid dynamics talk on CFD
+      validation data for natural convection in nuclear fuel rod bundles, 2016; NURETH-16 keynote, 2015)
+    public_speaker_source: https://meetings-archive.aps.org/dfd/2016/d10/10
     email_hook: >-
       Your rod-bundle validation experiments are the closest thing in the region to the flow loop a printed debris
       filter needs.
