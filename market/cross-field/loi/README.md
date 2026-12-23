@@ -300,12 +300,12 @@ and coverage notes. [`link_check.csv`](link_check.csv) has the result for each.
 ## Open questions
 
 - Who prints the regional makers' cages and plates, in-house or through a contract printer? This decides whether
-  the letter offers a second source or only lattice data. FDA's records name the maker for Paragon 28's talus
-  spacer and Xtant's TiPlus cages (Paradigm Spine GmbH, Germany), and Highridge's page names Nexxt Spine (Indiana)
-  as TrellOss's legal manufacturer. The Utah, Arizona and Nevada makers' FDA summaries name no printer. FDA's
-  registration data show which of them make their own devices and name Zigg Design as Vy Spine's contract
-  manufacturer, but no record found says who prints the lattice. Only Spinepoint names its printer (Oaktree
-  Additive, Florida), in its own release.
+  the letter offers a second source or only lattice data. FDA's records name the makers of Paragon 28's talus
+  spacer (FIT Production, Germany, and DOT America, Indiana) and of Xtant's TiPlus cages (Paradigm Spine GmbH,
+  Germany), and Highridge's page names Nexxt Spine (Indiana) as TrellOss's legal manufacturer. The Utah, Arizona and
+  Nevada makers' FDA summaries name no printer. FDA's registration data show which of them make their own devices
+  and name Zigg Design as Vy Spine's contract manufacturer, but no record found says who prints the lattice. Of the
+  regional makers, only Spinepoint names its printer (Oaktree Additive, Florida), in its own release.
 - Does Xcel want more printed hot-section parts, and does PacifiCorp plan any for Lake Side? Both are calls, not
   searches.
 - Did IPP Renewed start hydrogen blending in 2026? Its units have run since 2025. In January 2026 the ACES Delta
