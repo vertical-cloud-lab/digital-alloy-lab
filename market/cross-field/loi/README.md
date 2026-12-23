@@ -65,7 +65,7 @@ out of date or breaks a rule.
 ## The ranked list
 
 <!-- BEGIN:top -->
-60 targets at 52 organizations, 42 of the rows at companies; 32 in Utah or the Intermountain West (13 in Utah); 13 with a named public speaker; 5 with a volume figure of their own; volumes from thread 1's `part_volumes.csv` at commit 9eb8c200 (estimates). Score in brackets is likelihood x value; the CSV has every row, with roles and reasons.
+60 targets at 52 organizations, 42 of the rows at companies; 32 in Utah or the Intermountain West (13 in Utah); 15 with a named public speaker; 5 with a volume figure of their own; volumes from thread 1's `part_volumes.csv` at commit 9eb8c200 (estimates). Score in brackets is likelihood x value; the CSV has every row, with roles and reasons.
 
 | Part | 1 | 2 | 3 | 4 | 5 |
 |---|---|---|---|---|---|
