@@ -1,0 +1,134 @@
+part,customer_type,key,found
+P1-injector,all (total),launch_counts,True
+P1-injector,all (total),rocketlab2025,True
+P1-injector,all (total),velo3d_10k,True
+P1-injector,all (total),oig_rs25,True
+P1-injector,all (total),gradl2018,True
+P1-injector,all (total),nasa2013_1p2k,True
+P1-injector,all (total),nasa2013_20k,True
+P1-injector,all (total),launcher_inhouse,True
+P1-injector,all (total),nasa_std_6030,True
+P1-injector,all (total),edison_p1,True
+P1-injector,all (total),thread3_qual,True
+P1-injector,all (total),peralta2016,True
+P1-injector,government and university test programs,nasa2013_1p2k,True
+P1-injector,government and university test programs,gradl2018,True
+P1-injector,launch and engine OEMs,rocketlab2025,True
+P1-injector,launch and engine OEMs,launch_counts,True
+P1-injector,launch and engine OEMs,velo3d_10k,True
+P1-injector,defense primes,oig_rs25,True
+P1-injector,defense primes,nasa_rampt,True
+P1-injector,startups,launcher_inhouse,True
+P1-injector,AM service bureaus,nasa2013_1p2k,True
+P1-injector,AM service bureaus,launcher_inhouse,True
+P2-tank,all (total),edison_p2,True
+P2-tank,all (total),bryce_smallsats2026,True
+P2-tank,all (total),sdl_ssc24,True
+P2-tank,all (total),sdl_brochure,True
+P2-tank,all (total),lm_tank2018,True
+P2-tank,all (total),launcher_tanks,True
+P2-tank,all (total),aero_compendium2024,True
+P2-tank,all (total),tank_market_reports,True
+P2-tank,all (total),spacex_rideshare,True
+P2-tank,all (total),thread3_qual,True
+P2-tank,all (total),peralta2016,True
+P2-tank,satellite makers,sdl_ssc24,True
+P2-tank,satellite makers,sdl_brochure,True
+P2-tank,satellite makers,bryce_smallsats2026,True
+P2-tank,satellite makers,aero_compendium2024,True
+P2-tank,defense primes,lm_tank2018,True
+P2-tank,defense primes,bryce_smallsats2026,True
+P2-tank,startups,aero_compendium2024,True
+P2-tank,AM service bureaus,sdl_brochure,True
+P3-fuelnozzle,all (total),leap_deliveries,True
+P3-fuelnozzle,all (total),ge_auburn2014,True
+P3-fuelnozzle,all (total),ge_30000,True
+P3-fuelnozzle,all (total),ge_walnut,True
+P3-fuelnozzle,all (total),ge_playbook,True
+P3-fuelnozzle,all (total),faa_ad_2024_19_07,True
+P3-fuelnozzle,all (total),easa_ad_2024_0175,True
+P3-fuelnozzle,all (total),ge_casting,True
+P3-fuelnozzle,all (total),faa_ac33_15_3,True
+P3-fuelnozzle,all (total),heppa2018,True
+P3-fuelnozzle,all (total),f108_nsn,True
+P3-fuelnozzle,all (total),ge_morris2012,True
+P3-fuelnozzle,all (total),ge_t25,True
+P3-fuelnozzle,all (total),edison_p3,True
+P3-fuelnozzle,all (total),thread3_qual,True
+P3-fuelnozzle,all (total),peralta2016,True
+P3-fuelnozzle,aircraft-engine OEMs and their suppliers,leap_deliveries,True
+P3-fuelnozzle,aircraft-engine OEMs and their suppliers,ge_auburn2014,True
+P3-fuelnozzle,aircraft-engine OEMs and their suppliers,ge_walnut,True
+P3-fuelnozzle,depots and MRO shops,ge_30000,True
+P3-fuelnozzle,depots and MRO shops,ge_playbook,True
+P3-fuelnozzle,depots and MRO shops,faa_ad_2024_19_07,True
+P3-fuelnozzle,depots and MRO shops,easa_ad_2024_0175,True
+P3-fuelnozzle,AM service bureaus,ge_auburn2014,True
+P3-fuelnozzle,AM service bureaus,ge_30000,True
+P4-pylonbracket,all (total),aircraft_deliveries,True
+P4-pylonbracket,all (total),airbus2017_bracket,True
+P4-pylonbracket,all (total),airbus2026_ti,True
+P4-pylonbracket,all (total),norsk_fortune2017,True
+P4-pylonbracket,all (total),laureijs2017,True
+P4-pylonbracket,all (total),edison_p4,True
+P4-pylonbracket,all (total),hrushko2026,True
+P4-pylonbracket,all (total),yusuf2019,True
+P4-pylonbracket,all (total),bcg2024_forging,True
+P4-pylonbracket,all (total),thread3_qual,True
+P4-pylonbracket,all (total),peralta2016,True
+P4-pylonbracket,airframers,aircraft_deliveries,True
+P4-pylonbracket,airframers,airbus2017_bracket,True
+P4-pylonbracket,airframers,laureijs2017,True
+P4-pylonbracket,airframers,edison_p4,True
+P4-pylonbracket,airframers,norsk_fortune2017,True
+P4-pylonbracket,airframers,aircraft_deliveries,True
+P4-pylonbracket,airframers,airbus2026_ti,True
+P4-pylonbracket,AM service bureaus,airbus2017_bracket,True
+P4-pylonbracket,AM service bureaus,norsk_fortune2017,True
+P5-kickbracket,all (total),af_f22_2019,True
+P5-kickbracket,all (total),dla_bumpers2024,True
+P5-kickbracket,all (total),navair2018,True
+P5-kickbracket,all (total),aflcmc_rso,True
+P5-kickbracket,all (total),tinker_tf33,True
+P5-kickbracket,all (total),gao_26_107890,True
+P5-kickbracket,all (total),c5_cover,True
+P5-kickbracket,all (total),ez_sb_19_01,True
+P5-kickbracket,all (total),frc_east,True
+P5-kickbracket,all (total),tepylo2019,True
+P5-kickbracket,all (total),ghadge2018,True
+P5-kickbracket,all (total),edison_p5,True
+P5-kickbracket,all (total),thread3_qual,True
+P5-kickbracket,all (total),peralta2016,True
+P5-kickbracket,depots and MRO shops,af_f22_2019,True
+P5-kickbracket,depots and MRO shops,af_f22_depot,True
+P5-kickbracket,depots and MRO shops,tinker_tf33,True
+P5-kickbracket,depots and MRO shops,frc_east,True
+P5-kickbracket,depots and MRO shops,navair2018,True
+P5-kickbracket,defense primes,af_f22_2019,True
+P5-kickbracket,defense primes,edison_p5,True
+P5-kickbracket,AM service bureaus,dla_bumpers2024,True
+P6-horn,all (total),bryce_smallsats2026,True
+P6-horn,all (total),satnews_geo2026,True
+P6-horn,all (total),ads_3dsys_filter,True
+P6-horn,all (total),pasternack_wr8,True
+P6-horn,all (total),leech2011,True
+P6-horn,all (total),optisys_lfw2017,True
+P6-horn,all (total),swissto12_ng,True
+P6-horn,all (total),esa_waveguide,True
+P6-horn,all (total),nist_polarcube2017,True
+P6-horn,all (total),lm_d5_2016,True
+P6-horn,all (total),edison_p6,True
+P6-horn,all (total),thread3_qual,True
+P6-horn,all (total),peralta2016,True
+P6-horn,government and university test programs,nist_polarcube2017,True
+P6-horn,government and university test programs,pasternack_wr8,True
+P6-horn,government and university test programs,leech2011,True
+P6-horn,satellite makers,satnews_geo2026,True
+P6-horn,satellite makers,swissto12_ng,True
+P6-horn,satellite makers,esa_waveguide,True
+P6-horn,startups,bryce_smallsats2026,True
+P6-horn,startups,optisys_lfw2017,True
+P6-horn,satellite makers,ads_3dsys_filter,True
+P6-horn,satellite makers,esa_waveguide,True
+P6-horn,AM service bureaus,swissto12_ng,True
+P6-horn,AM service bureaus,optisys_lfw2017,True
