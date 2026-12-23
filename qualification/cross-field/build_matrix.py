@@ -336,7 +336,7 @@ SOURCES = {
     "ANL-AMMT-009": ("ANL-AMMT-009, qualification plan for LPBF 316H toward an ASME Section III Division 5 code case (2023)", "https://www.osti.gov/biblio/1997134"),
     "ASME-III-5": ("ASME BPVC Section III, Division 5, High Temperature Reactors (a draft code case for LPBF 316H: solution annealed, below 649 C and 100,000 h; see NUC-QUAL)", "https://www.asme.org/codes-standards/find-codes-standards/bpvc-iii-5-bpvc-section-iii-rules-construction-nuclear-facility-components-division-5-high-temperature-reactors"),
     "NQA-1": ("ASME NQA-1, Quality Assurance Requirements for Nuclear Facility Applications", "https://www.asme.org/codes-standards/find-codes-standards/nqa-1-quality-assurance-requirements-nuclear-facility-applications"),
-    "DOE-O-414.1": ("DOE Order 414.1D, Quality Assurance (NQA-1 as the consensus standard for DOE nuclear work)", "https://www.directives.doe.gov/directives-documents/400-series/0414.1-BOrder-d-chg2-ltdchg"),
+    "DOE-O-414.1": ("DOE O 414.1F, Quality Assurance (approved 5 Aug 2026; cancels 414.1E of 18 Dec 2024): each quality assurance program selects a national or international voluntary consensus standard as its basis (ORNL's capsule work followed ASME NQA-1)", "https://www.energy.gov/documents/doe-o-414-1-fquality-assurance2026-07-23pdf"),
     "NSUF": ("Nuclear Science User Facilities (INL), User access opportunities: foundations of irradiations (2026 slides): rapid turnaround experiments are irradiation-effects studies of limited scope on a small number of samples at no cost to the researcher, completed within 9 months of award (12 for a super RTE), with calls twice a year; CINR access-only awards (NSUF-2) are open to university, national laboratory or industry leads; NSUF does not pay salaries or other costs. Program site: nsuf.inl.gov", "https://nrds.inl.gov/dataset/d8790f41-cbdd-438a-89f1-5c2158bdfd45/resource/846661fa-0806-4917-8366-c27b809b78e2/download/nsuf-user-access-opportunities-foundations-of-irradiations-2026.pdf"),
     "HFIR": ("High Flux Isotope Reactor, ORNL: irradiation facilities, including the hydraulic tube (rabbit) facility", "https://neutrons.ornl.gov/hfir"),
     # ---- shared with the aerospace wave (PR 590) ----
@@ -759,7 +759,7 @@ add(P, "N2-M01", "material", "test", "G1", "", "Powder lot acceptance, 316H (C 0
     lab="BYU atomizer (316H custom lot) and FT-1's 316L; BYU ICP-MS and SEM; outside O/N/C and size", source="NUC-ANCHORS; ASTM-F42; ASTM-METHODS; BYU-EQUIP",
     notes="316H is 316 with carbon held at 0.04-0.10 % (nuclear field file). ORNL printed its 316L capsules from 15-45 um gas-atomized powder (ORNL/TM-2025/4179).")
 add(P, "N2-P01", "process", "review", "G2", "", "Quality program for the experiment hardware: NQA-1 procurement controls and records, or commercial-grade dedication of the printed parts by the experimenter",
-    "ASME NQA-1; DOE O 414.1D", 1, "program", route="experiment safety basis", rate="R-NQA1", days=(30, 120), where="outside",
+    "ASME NQA-1; DOE O 414.1F", 1, "program", route="experiment safety basis", rate="R-NQA1", days=(30, 120), where="outside",
     lab="the reactor experimenter's QA organization (ORNL for HFIR, INL for ATR, MIT for MITR)", deps="N2-M01",
     source="ORNL-TM-2025-4179; NQA-1; DOE-O-414.1")
 add(P, "N2-P02", "process", "build", "G2", "", "Print process lock for the housing wall and the thin rupture wall: parameters, contour strategy, witness builds",

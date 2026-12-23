@@ -426,8 +426,9 @@ in November 2015.
     for biocompatibility;
   - ISO 11137 or 11135, ISO 11607 and ASTM F1980 for sterilization and packaging;
   - ASTM F2052, F2213, F2182 and F2119 for MR safety.
-- **Quality system:** [21 CFR 820](https://www.ecfr.gov/current/title-21/chapter-I/subchapter-H/part-820), which takes
-  in ISO 13485 from February 2026.
+- **Quality system:** [21 CFR 820](https://www.ecfr.gov/current/title-21/chapter-I/subchapter-H/part-820), FDA's
+  Quality Management System Regulation, which has incorporated ISO 13485:2016 since February 2, 2026
+  ([FDA](https://www.fda.gov/medical-devices/postmarket-requirements-devices/quality-management-system-regulation-qmsr)).
 - **The 510(k) itself:** FDA's FY2027 fee is $28,653, or $7,163 for a qualified small business
   ([Federal Register 2026-15335](https://www.federalregister.gov/documents/2026/07/30/2026-15335/medical-device-user-fee-rates-for-fiscal-year-2027)).
   The MDUFA V goal for the average total time to a decision is 112 calendar days
@@ -494,14 +495,17 @@ SGT-800 vane's checks and engine test, and the PSM vane's alloy data and service
   tensile).
 
 **Planned route: design data for a new alloy, led by creep rupture.** DAL's target is a crack-free printable alloy near
-50 % gamma prime, so the route is a new alloy's:
+50 % gamma prime, which would let printed vanes move to hotter rows
+([energy field file](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/74b8cb1f3d0e4de1631658f0802a3a323307c8c7/reference-parts/energy/ANCHORS.md)),
+so the route is a new alloy's:
 - **Crack screening** on FT-1 or the Aconity: 40 coupons over composition and scan strategy.
 - **Material data:** 3 powder lots and 6 builds with a super-solvus heat treatment, then three tiers of creep rupture
   ([gap 6](#gaps-from-anchors_nextmd-answered)), LCF, TMF, HCF, oxidation and hot corrosion, and coating compatibility.
 - **The part sequence:** CT, water flow and thermography, cut-up, coating, the part's share of an engine validation, and
   a lead row-1 set in a customer engine.
 - **Geometry first.** Every energy-catalog vane is grade D, so `ANCHORS_NEXT.md` asks for a row-1 vane rebuilt to
-  grade C or better from public papers and patents before the part tests (E2-T01).
+  grade C or better from public papers and patents before the part tests (E2-T01). Thread 2 has rebuilt PSM's row-1
+  vane at grade C ([#637](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/637)).
 
 **Reduced route.** Print a published alloy whose database a partner already holds (ABD-900AM has more than 67,000 h of
 creep data, [AM-EPRI 2024](https://doi.org/10.31399/asm.cp.am-epri-2024p0074)). The program then needs only an
@@ -551,8 +555,11 @@ equivalence set on the new machine and shorter confirmatory rupture tests. That 
   materials, mass, heat load and stored energy are compared with HFIR-approved safety calculations, and the package goes
   to HFIR quality assurance, safety and operations ([ORNL/TM-2026/4484](https://doi.org/10.2172/3362854)). A new
   printed pressure boundary also needed revised drawings and a revised authorization basis.
-- **Quality program:** [ASME NQA-1](https://www.asme.org/codes-standards/find-codes-standards/nqa-1-quality-assurance-requirements-nuclear-facility-applications)
-  under DOE Order 414.1D.
+- **Quality program:** [ASME NQA-1](https://www.asme.org/codes-standards/find-codes-standards/nqa-1-quality-assurance-requirements-nuclear-facility-applications),
+  which ORNL's capsule work followed. DOE's quality assurance order asks each contractor program to rest on a
+  consensus standard of this kind
+  ([DOE O 414.1F](https://www.energy.gov/documents/doe-o-414-1-fquality-assurance2026-07-23pdf), August 2026, which
+  replaced 414.1E).
 - **The draft ASME Section III Division 5 code case for LPBF 316H** ([ANL-AMMT-028](https://www.osti.gov/biblio/3729583),
   September 2026) is for structural components of high-temperature reactors.
   - Scope: below 649 C and 100,000 h, solution-annealed material.
