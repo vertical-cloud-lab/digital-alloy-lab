@@ -1,6 +1,7 @@
 """Cut the short version (about 90 s) from the finished video, at narration-line boundaries.
 
-    python -m benchmarks.partial_kgfn.video.short_cut
+    python -m benchmarks.partial_kgfn.video.short_cut          # cut it
+    python -m benchmarks.partial_kgfn.video.short_cut check    # transcribe it and compare with the script
 
 Takes whole narration lines from ``build/pkgfn_campaigns.mp4`` (times from ``timeline.json``),
 holds a piece's first and last frames for the pauses a cut needs, joins the pieces with a 0.4 s dip
@@ -50,27 +51,107 @@ def parse_srt(path: Path) -> list[tuple[float, float, str]]:
     return out
 
 
-def main() -> None:
+def pieces() -> tuple[list[tuple[float, float, float, float]], list[float], list[float], float, list[str]]:
+    """The pieces' (start, end, lead, hold) in the main video, where each piece starts in the short,
+    where its main-video time ``start`` lands in the short, the short's length, and its line ids."""
     tl = json.loads((HERE / "timeline.json").read_text())
     order = [ln for sc in tl["scenes"] for ln in sc["lines"]]
-    line = {ln["id"]: ln for ln in order}
     idx = {ln["id"]: i for i, ln in enumerate(order)}
-    total = tl["duration"]
-    segs = []   # (start, end, frame held before, frame held after) in the main video
+    segs, starts, offs, ids = [], [], [], []
+    length = 0.0
     for k, (first, last, head, tail, lead, hold) in enumerate(PIECES):
-        a = max(line[first]["start"] - head, 0.0)
-        b = min(line[last]["end"] + tail, total)
+        a = max(order[idx[first]]["start"] - head, 0.0)
+        b = min(order[idx[last]]["end"] + tail, tl["duration"])
         prev_end = order[idx[first] - 1]["end"] if idx[first] > 0 else 0.0
-        next_start = order[idx[last] + 1]["start"] if idx[last] + 1 < len(order) else total
+        next_start = order[idx[last] + 1]["start"] if idx[last] + 1 < len(order) else tl["duration"]
         assert prev_end < a and b < next_start, f"piece {k} takes in a word of a neighboring line"
         assert tail + hold > XF + 0.02, "a piece must end with more silence than the dip"
         assert k == 0 or lead + head >= XF, "a voice would start before the dip ends"
+        start = 0.0 if k == 0 else length - XF
         segs.append((a, b, lead, hold))
+        starts.append(start)
+        offs.append(start + lead)
+        length = start + lead + b - a + hold
+        ids += [ln["id"] for ln in order[idx[first]:idx[last] + 1]]
+    return segs, starts, offs, length, ids
+
+
+def check() -> int:
+    """Transcribe the short (faster-whisper small.en, word times) and compare it with the script of
+    its lines, and measure the sound in each dip between pieces. Writes transcript_check_short.md."""
+    import difflib
+    import numpy as np
+    from faster_whisper import WhisperModel
+    from .transcript_check import KNOWN, words
+    sr = 16000
+    out = BUILD / "pkgfn_campaigns_short.mp4"
+    raw = subprocess.run(["ffmpeg", "-loglevel", "error", "-i", str(out), "-vn", "-ac", "1", "-ar", str(sr),
+                          "-f", "f32le", "-"], check=True, capture_output=True).stdout
+    audio = np.frombuffer(raw, dtype=np.float32)
+    model = WhisperModel("small.en", device="cpu", compute_type="int8", cpu_threads=4)
+    segs_w, _ = model.transcribe(audio, beam_size=5, vad_filter=False, word_timestamps=True,
+                                 condition_on_previous_text=False)
+    heard = [(w.start, w.end, w.word) for sg in segs_w for w in sg.words]   # tokens keep their spaces
+    text = "".join(w for _, _, w in heard).strip()
+    segs, starts, offs, length, ids = pieces()
+    sub = {ln["id"]: ln["sub"] for sc in json.loads((HERE / "narration.json").read_text())["scenes"]
+           for ln in sc["lines"]}
+    line = {ln["id"]: ln for sc in json.loads((HERE / "timeline.json").read_text())["scenes"] for ln in sc["lines"]}
+    s_w, h_w = [w for i in ids for w in words(sub[i])], words(text)
+    sm = difflib.SequenceMatcher(None, s_w, h_w, autojunk=False)
+    diffs, n_err, unexplained = [], 0, 0
+    for op, i1, i2, j1, j2 in sm.get_opcodes():
+        if op == "equal":
+            continue
+        n_err += max(i2 - i1, j2 - j1)
+        note = next((v for k, v in KNOWN.items() if k in s_w[i1:i2]), None)
+        unexplained += note is None
+        diffs.append((" ".join(s_w[i1:i2]) or "∅", " ".join(h_w[j1:j2]) or "∅", note or "**to check**"))
+
+    def level(t0: float, t1: float) -> str:
+        x = audio[int(t0 * sr):int(t1 * sr)].astype(np.float64)
+        return f"{20 * np.log10(np.sqrt(np.mean(x ** 2)) + 1e-12):.0f} / {20 * np.log10(np.max(np.abs(x)) + 1e-12):.0f}"
+
+    rows = ["# Transcript check of the short version", "",
+            f"`{out.name}` ({length:.1f} s), transcribed in one pass by faster-whisper small.en (int8, beam 5,",
+            "word times), against the subtitle text of the lines it keeps, normalized as in",
+            "[`transcript_check.md`](transcript_check.md). Written by [`short_cut.py`](short_cut.py) `check`.", "",
+            f"**{len(s_w) - n_err} of {len(s_w)} script words heard as written ({1 - n_err / len(s_w):.1%}); "
+            f"{unexplained} difference(s) not explained in the note column.**", "",
+            "The sound at each join. The dip is the 0.4 s the picture takes to pass through white; the",
+            "sound there should be silence (the voice sits near −17 dBFS RMS). Line times come from",
+            "`timeline.json`, moved to the short; Whisper's word times are rougher, and it tends to start",
+            "the first word after a silence early.", "",
+            "| join | dip in the short (s) | sound in the dip, RMS / peak (dBFS) | line before ends | next line starts | Whisper: last word before, first word after |",
+            "|---|---|---|---|---|---|"]
+    first_ids = [p[0] for p in PIECES]
+    last_ids = [p[1] for p in PIECES]
+    for k in range(1, len(segs)):
+        d0, d1 = starts[k], offs[k] + PIECES[k][2]
+        end_prev = offs[k - 1] + line[last_ids[k - 1]]["end"] - segs[k - 1][0]
+        start_next = offs[k] + line[first_ids[k]]["start"] - segs[k][0]
+        before = max((h for h in heard if h[1] <= (d0 + d1) / 2), key=lambda h: h[1])
+        after = min((h for h in heard if h[1] > (d0 + d1) / 2), key=lambda h: h[0])
+        rows.append(f"| {k} | {d0:.2f}–{d1:.2f} | {level(d0, d1)} | {end_prev:.2f} | {start_next:.2f} | "
+                    f"“{before[2].strip()}” ends {before[1]:.2f}; “{after[2].strip()}” starts {after[0]:.2f} |")
+    rows += ["", "| script → heard | note |", "|---|---|"]
+    rows += [f"| {a} → {b} | {note} |" for a, b, note in diffs] or ["| none | |"]
+    rows += ["", "Heard:", "", "> " + text]
+    (HERE / "transcript_check_short.md").write_text("\n".join(rows) + "\n")
+    print(f"{len(s_w) - n_err} of {len(s_w)} words; {unexplained} unexplained")
+    for a, b, note in diffs:
+        print(f"  {a} -> {b}  [{note}]")
+    print("\n".join(r for r in rows if r.startswith("| 1 ") or r.startswith("| 2 ") or r.startswith("| 3 ")))
+    return 0
+
+
+def main() -> None:
+    segs, starts, offs, length, _ = pieces()
     src = BUILD / "pkgfn_campaigns.mp4"
     out = BUILD / "pkgfn_campaigns_short.mp4"
     # The pictures dip through white; the sound is cut, not crossfaded: every piece but the last
     # drops its final XF seconds, which are silence, so no word is faded and the sound stays in step.
-    f, offs = [], []
+    f = []
     for k, (a, b, lead, hold) in enumerate(segs):
         n = lead + b - a + hold
         pad = [f"start_mode=clone:start_duration={lead:.3f}"] if lead > 0 else []
@@ -81,20 +162,13 @@ def main() -> None:
         f.append(f"[0:a]atrim=start={a:.3f}:end={b:.3f},asetpts=PTS-STARTPTS,"
                  + (f"adelay=delays={round(lead * 1000)}:all=1," if lead > 0 else "")
                  + f"apad=whole_dur={keep:.3f},atrim=end={keep:.3f}[a{k}]")
-    # offs: where each piece's frame at main-video time a lands in the short (after its lead)
     vprev = "v0"
-    length = segs[0][2] + segs[0][1] - segs[0][0] + segs[0][3]
-    offs.append(segs[0][2])
     for k in range(1, len(segs)):
-        off = length - XF
-        offs.append(off + segs[k][2])
-        f.append(f"[{vprev}][v{k}]xfade=transition=fadewhite:duration={XF}:offset={off:.3f}[vx{k}]")
+        f.append(f"[{vprev}][v{k}]xfade=transition=fadewhite:duration={XF}:offset={starts[k]:.3f}[vx{k}]")
         vprev = f"vx{k}"
-        length = off + segs[k][2] + segs[k][1] - segs[k][0] + segs[k][3]
     f.append("".join(f"[a{k}]" for k in range(len(segs))) + f"concat=n={len(segs)}:v=0:a=1[aout]")
-    aprev = "aout"
     subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", str(src), "-filter_complex", ";".join(f),
-                    "-map", f"[{vprev}]", "-map", f"[{aprev}]", "-c:v", "libx264", "-preset", "medium", "-crf", "18",
+                    "-map", f"[{vprev}]", "-map", "[aout]", "-c:v", "libx264", "-preset", "medium", "-crf", "18",
                     "-pix_fmt", "yuv420p", "-r", "30", "-c:a", "aac", "-b:a", "192k", "-ar", "48000",
                     "-movflags", "+faststart", str(out.with_suffix(".nosubs.mp4"))], check=True)
     # subtitles: the main cues inside each piece, shifted to the piece's place in the short
@@ -110,9 +184,11 @@ def main() -> None:
                     "-metadata:s:s:0", "language=eng", "-movflags", "+faststart", str(out)], check=True)
     out.with_suffix(".nosubs.mp4").unlink()
     print(f"{len(segs)} pieces, {length:.1f} s, {len(cues)} cues -> {out.name}")
-    for (a, b, lead, hold), off in zip(segs, offs):
-        print(f"  main {a:7.2f}-{b:7.2f} s (held {lead:.1f} s before, {hold:.1f} s after)  ->  short {off:6.2f}-{off + b - a:6.2f} s")
+    for (a, b, lead, hold), st in zip(segs, starts):
+        print(f"  main {a:7.2f}-{b:7.2f} s (held {lead:.1f} s before, {hold:.1f} s after)"
+              f"  ->  short {st:6.2f}-{st + lead + b - a + hold:6.2f} s")
 
 
 if __name__ == "__main__":
-    main()
+    import sys
+    sys.exit(check()) if sys.argv[1:2] == ["check"] else main()

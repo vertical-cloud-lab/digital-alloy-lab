@@ -79,4 +79,5 @@ It leaves out scenes 2, 3, 5 and 6, and scene 4's line on the median model. The 
 by a 0.4 s dip through white, like the main video's scene changes. The sound is cut only in the
 pauses between lines, and the first and last frames of a piece are held for the pauses at a cut.
 Scene titles keep their numbers (1 and 4), which say where each piece sits in the full video. The
-subtitles are [`subtitles_short.srt`](subtitles_short.srt), the main cues re-timed.
+subtitles are [`subtitles_short.srt`](subtitles_short.srt), the main cues re-timed. Its transcript
+check, with the sound measured in each dip, is [`transcript_check_short.md`](transcript_check_short.md).
