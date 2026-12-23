@@ -12,8 +12,8 @@ I1-interbody-cage,G5,approved for service (FDA 510(k) clearance),I1-T16,327,875,
 E2-cooled-vane,G1,feedstock accepted,E2-M01,10,30,900,8400,20,4650
 E2-cooled-vane,G2,"process locked (machine or line, parameters, heat treatment, cleaning)",E2-P01;E2-P02;E2-P03;E2-P04,100,300,45300,184400,200,114850
 E2-cooled-vane,G3,design values in hand,E2-M02;E2-M03;E2-M04;E2-M05;E2-M07;E2-M08;E2-M09;E2-M10;E2-M11;E2-M12,250,750,188820,877000,500,532910
-E2-cooled-vane,G4,part qualified (qualification-article tests passed),E2-T01;E2-T02;E2-T03;E2-T04;E2-T05,250,750,222100,1031600,500,626850
-E2-cooled-vane,G5,approved for service (OEM release after engine and field validation; long rupture tests run on),E2-M06;E2-T06;E2-T07;E2-T08,645,1940,474100,2486600,1292,1480350
+E2-cooled-vane,G4,part qualified (qualification-article tests passed),E2-T01;E2-T02;E2-T03;E2-T04;E2-T05,250,750,232900,1063600,500,648250
+E2-cooled-vane,G5,approved for service (OEM release after engine and field validation; long rupture tests run on),E2-M06;E2-T06;E2-T07;E2-T08,645,1940,484900,2518600,1292,1501750
 N2-irradiation-capsule,G1,feedstock accepted,N2-M01,10,30,600,5600,20,3100
 N2-irradiation-capsule,G2,"process locked (machine or line, parameters, heat treatment, cleaning)",N2-P01;N2-P02;N2-P03;N2-P04,55,170,24250,168600,112,96425
 N2-irradiation-capsule,G3,design values in hand,N2-M02;N2-M03;N2-M04;N2-M05,55,170,26890,180200,112,103545
@@ -27,5 +27,5 @@ I3-patient-specific,G5,"approved for service (FDA 510(k) clearance, then each pa
 N1-debris-filter,G1,feedstock accepted,N1-M01,10,30,900,8400,20,4650
 N1-debris-filter,G2,"process locked (machine or line, parameters, heat treatment, cleaning)",N1-P01;N1-P02;N1-P03;N1-P04,105,315,46400,212400,210,129400
 N1-debris-filter,G3,design values in hand,N1-M02;N1-M03;N1-M04;N1-M05;N1-M06;N1-M07;N1-M08;N1-M09,470,1215,372140,1861700,842,1116920
-N1-debris-filter,G4,part qualified (qualification-article tests passed),N1-T01;N1-T02;N1-T03;N1-T04;N1-T05;N1-T06;N1-T07;N1-T08,470,1215,745440,3842700,842,2294070
-N1-debris-filter,G5,"approved for service (50.59 evaluation, lead use assemblies and region-reload review)",N1-T09;N1-T10;N1-T11;N1-T12,1220,3400,1069440,5582700,2310,3326070
+N1-debris-filter,G4,part qualified (qualification-article tests passed),N1-T01;N1-T02;N1-T03;N1-T04;N1-T05;N1-T06;N1-T07;N1-T08,470,1215,774940,3957700,842,2366320
+N1-debris-filter,G5,"approved for service (50.59 evaluation, lead use assemblies and region-reload review)",N1-T09;N1-T10;N1-T11;N1-T12,1220,3400,1173340,6025700,2310,3599520

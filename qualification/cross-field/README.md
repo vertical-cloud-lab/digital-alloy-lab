@@ -40,10 +40,10 @@ from the rules and from what the real programs published; where a count is a jud
 |---|---|---|---|---|---|
 | `E1-h2-burner` | 26 (2 / 9 / 15) | 664 / 1,143 / 1,622 | $666k / $2.0M / $3.4M | 6% | E1-M01 > E1-P02 > E1-P03 > E1-P04 > E1-M02 > E1-T01 > E1-T02 > E1-T03 > E1-T04 > E1-T05 > E1-T06 > E1-T07 > E1-T08 > E1-T10 > E1-T11 |
 | `I1-interbody-cage` | 30 (2 / 18 / 10) | 327 / 601 / 875 | $199k / $630k / $1.1M | 30% | I1-M01 > I1-P01 > I1-P02 > I1-P04 > I1-P05 > I1-T01 > I1-T13 > I1-T16 |
-| `E2-cooled-vane` | 24 (3 / 4 / 17) | 645 / 1,292 / 1,940 | $474k / $1.5M / $2.5M | 2% | E2-M01 > E2-P01 > E2-P02 > E2-P03 > E2-P04 > E2-M05 > E2-T07 > E2-T08 |
+| `E2-cooled-vane` | 24 (3 / 4 / 17) | 645 / 1,292 / 1,940 | $485k / $1.5M / $2.5M | 2% | E2-M01 > E2-P01 > E2-P02 > E2-P03 > E2-P04 > E2-M05 > E2-T07 > E2-T08 |
 | `N2-irradiation-capsule` | 20 (2 / 9 / 9) | 221 / 518 / 815 | $132k / $489k / $846k | 18% | N2-M01 > N2-P02 > N2-P03 > N2-P04 > N2-T01 > N2-T02 > N2-T03 > N2-T04 > N2-T05 > N2-T06 > N2-T08 > N2-T09 > N2-T10 > N2-T11 |
 | `I3-patient-specific` | 18 (1 / 10 / 7) | 302 / 546 / 790 | $149k / $472k / $796k | 24% | I3-M01 > I3-P01 > I3-P03 > I3-P04 > I3-M02 > I3-T01 > I3-T05 > I3-T07 > I3-T08 |
-| `N1-debris-filter` | 25 (1 / 8 / 16) | 1,220 / 2,310 / 3,400 | $1.1M / $3.3M / $5.6M | 2% | N1-M01 > N1-P01 > N1-P03 > N1-P04 > N1-M05 > N1-T09 > N1-T10 > N1-T11 > N1-T12 |
+| `N1-debris-filter` | 25 (1 / 8 / 16) | 1,220 / 2,310 / 3,400 | $1.2M / $3.6M / $6.0M | 2% | N1-M01 > N1-P01 > N1-P03 > N1-P04 > N1-M05 > N1-T09 > N1-T10 > N1-T11 > N1-T12 |
 <!-- END generated: totals -->
 
 Calendar time is the critical path of a forward-pass schedule with unlimited lab capacity: a test starts when every
@@ -89,7 +89,7 @@ PR 590's
 | `E1-h2-burner` | outside aerospace (here) | 1,143 | $2.0M |
 | `E2-cooled-vane` | outside aerospace (here) | 1,292 | $1.5M |
 | `P5-kickbracket` | aerospace (PR 590) | 1,595 | $290k |
-| `N1-debris-filter` | outside aerospace (here) | 2,310 | $3.3M |
+| `N1-debris-filter` | outside aerospace (here) | 2,310 | $3.6M |
 <!-- END generated: waves -->
 
 - **`N2`, `I3` and `I1` take about a year and a half** (518-601 days), as long as the aerospace fuel nozzle and injector
@@ -569,7 +569,7 @@ equivalence set on the new machine and shorter confirmatory rupture tests. That 
 <!-- END generated: specimens E2-cooled-vane -->
 
 <!-- BEGIN generated: drivers E2-cooled-vane -->
-**Mid case: 1,292 days and $1.5M** (low 645 days and $474k; high 1,940 days and $2.5M). Gates in the mid case: G1 day 20, G2 day 200, G3 day 500, G4 day 500, G5 day 1,292. Largest costs: E2-T06 engine validation ($300k, 20%); E2-M06 creep rupture, long term (10,000-30,000 h) ($238k, 16%); E2-T07 field validation ($175k, 12%).
+**Mid case: 1,292 days and $1.5M** (low 645 days and $485k; high 1,940 days and $2.5M). Gates in the mid case: G1 day 20, G2 day 200, G3 day 500, G4 day 500, G5 day 1,292. Largest costs: E2-T06 engine validation ($300k, 20%); E2-M06 creep rupture, long term (10,000-30,000 h) ($238k, 16%); E2-T07 field validation ($175k, 12%).
 
 ![Gantt chart of E2-cooled-vane](figures/gantt_E2-cooled-vane.png)
 <!-- END generated: drivers E2-cooled-vane -->
@@ -778,7 +778,7 @@ N1-M05, the largest single cost.
 <!-- END generated: specimens N1-debris-filter -->
 
 <!-- BEGIN generated: drivers N1-debris-filter -->
-**Mid case: 2,310 days and $3.3M** (low 1,220 days and $1.1M; high 3,400 days and $5.6M). Gates in the mid case: G1 day 20, G2 day 210, G3 day 842, G4 day 842, G5 day 2,310. Largest costs: N1-M05 irradiated tensile of printed 718 ($900k, 27%); N1-T11 lead use ($600k, 18%); N1-T05 pressure drop ($350k, 11%).
+**Mid case: 2,310 days and $3.6M** (low 1,220 days and $1.2M; high 3,400 days and $6.0M). Gates in the mid case: G1 day 20, G2 day 210, G3 day 842, G4 day 842, G5 day 2,310. Largest costs: N1-M05 irradiated tensile of printed 718 ($900k, 25%); N1-T11 lead use ($600k, 17%); N1-T10 fabricate and insert lead use assemblies ($353k, 10%).
 
 ![Gantt chart of N1-debris-filter](figures/gantt_N1-debris-filter.png)
 <!-- END generated: drivers N1-debris-filter -->
@@ -897,7 +897,7 @@ For merging with the aerospace wave, the table gives both totals:
 | Part | Rows set aside | With them: days low / mid / high | With them: cost low / mid / high | Without them: days low / mid / high | Without them: cost low / mid / high |
 |---|---|---|---|---|---|
 | `E1-h2-burner` | E1-T08, E1-T10 | 664 / 1,143 / 1,622 | $666k / $2.0M / $3.4M | 269 / 520 / 772 | $516k / $1.5M / $2.6M |
-| `E2-cooled-vane` | E2-T06, E2-T07 | 645 / 1,292 / 1,940 | $474k / $1.5M / $2.5M | 520 / 1,035 / 1,550 | $324k / $1.0M / $1.7M |
+| `E2-cooled-vane` | E2-T06, E2-T07 | 645 / 1,292 / 1,940 | $485k / $1.5M / $2.5M | 520 / 1,035 / 1,550 | $335k / $1.0M / $1.7M |
 <!-- END generated: engine -->
 
 Without those rows, `E2`'s calendar is set by the long rupture tests (E2-M06), which run on after release.

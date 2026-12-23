@@ -72,11 +72,11 @@ E2-cooled-vane,E2-M10,material,G3,"Cyclic oxidation (1,000-1,100 C) and type I h
 E2-cooled-vane,E2-M11,material,G3,"Coating compatibility: MCrAlY bond coat and thermal barrier coat on printed coupons, furnace cycle test, interdiffusion",100,160,200,305,300,450,False,False,False
 E2-cooled-vane,E2-M12,material,G3,"Chemistry, density, gamma-prime fraction, grain structure and crack check (2 per build)",100,110,200,220,300,330,False,False,False
 E2-cooled-vane,E2-T01,part,G4,Build vane segments: 3 for tests and 1 for cut-up (the geometry rebuilt to grade C or better first),120,150,232,285,345,420,False,False,False
-E2-cooled-vane,E2-T02,part,G4,"CT and dimensional inspection: cooling channels open, wall thickness, trapped powder",150,157,285,299,420,441,False,False,False
-E2-cooled-vane,E2-T03,part,G4,Water flow test of the cooling circuit and hot-air thermography of the channels,157,162,299,312,441,461,False,False,False
-E2-cooled-vane,E2-T04,part,G4,"Metallurgical cut-up of one vane: channel walls, grain structure, defects",157,162,299,309,441,456,False,False,False
-E2-cooled-vane,E2-T05,part,G4,Coat the test vanes (bond coat and thermal barrier) and inspect the coating,162,182,312,352,461,521,False,False,False
-E2-cooled-vane,E2-T06,part,G5,Engine validation: printed vanes at full load in an OEM test engine with thermocouples and thermo-crystals (the part's instrumentation and data only),182,242,352,472,521,701,False,False,False
+E2-cooled-vane,E2-T02,part,G4,"CT and dimensional inspection: cooling channels open, wall thickness, trapped powder",150,160,285,305,420,450,False,False,False
+E2-cooled-vane,E2-T03,part,G4,Water flow test of the cooling circuit and hot-air thermography of the channels,160,165,305,318,450,470,False,False,False
+E2-cooled-vane,E2-T04,part,G4,"Metallurgical cut-up of one vane: channel walls, grain structure, defects",160,165,305,315,450,465,False,False,False
+E2-cooled-vane,E2-T05,part,G4,Coat the test vanes (bond coat and thermal barrier) and inspect the coating,165,185,318,358,470,530,False,False,False
+E2-cooled-vane,E2-T06,part,G5,Engine validation: printed vanes at full load in an OEM test engine with thermocouples and thermo-crystals (the part's instrumentation and data only),185,245,358,478,530,710,False,False,False
 E2-cooled-vane,E2-T07,part,G5,"Field validation: one lead row-1 set in a customer engine, borescope at intervals, removal inspection at the first hot-gas-path interval",250,615,500,1232,750,1850,True,True,True
 E2-cooled-vane,E2-T08,part,G5,"OEM release: design, material spec with the provisional rupture curve, quality plan",615,645,1232,1292,1850,1940,True,True,True
 N2-irradiation-capsule,N2-M01,material,G1,"Powder lot acceptance, 316H (C 0.04-0.10 wt %) or 316L: chemistry, O, N, size and flow (2 lots)",0,10,0,20,0,30,True,True,True
@@ -130,14 +130,14 @@ N1-debris-filter,N1-M06,material,G3,"Strut and mesh mechanics: strut tensile, me
 N1-debris-filter,N1-M07,material,G3,High-cycle fatigue of mesh struts (flow-induced vibration),105,135,210,270,315,405,False,False,False
 N1-debris-filter,N1-M08,material,G3,"Chemistry of printed material, including Co against the 0.05 wt % planning limit (1 per build)",105,115,210,228,315,340,False,False,False
 N1-debris-filter,N1-M09,material,G3,"Density, porosity and microstructure",105,115,210,228,315,340,False,False,False
-N1-debris-filter,N1-T01,part,G4,Build test nozzles: 3 full bottom nozzles plus filter strips,125,145,242,282,360,420,False,False,False
-N1-debris-filter,N1-T02,part,G4,"CT and dimensional inspection of each nozzle: strut diameters within about 10 %, mesh openings",145,155,282,302,420,450,False,False,False
-N1-debris-filter,N1-T03,part,G4,Dye penetrant and visual inspection; 50x microstructure of a witness section,155,158,302,309,450,460,False,False,False
-N1-debris-filter,N1-T04,part,G4,"Mechanical tests of the nozzle: axial load (handling and holddown), lateral bending, thimble-screw joint",158,173,309,339,460,505,False,False,False
-N1-debris-filter,N1-T05,part,G4,Pressure drop (loss coefficient) of the nozzle in a hydraulic flow loop at PWR Reynolds numbers,173,233,339,459,505,685,False,False,False
-N1-debris-filter,N1-T06,part,G4,Debris capture efficiency with standard debris sets,233,263,459,519,685,775,False,False,False
-N1-debris-filter,N1-T07,part,G4,Full-assembly flow endurance: flow-induced vibration and fretting wear of the rods at the nozzle,263,323,519,639,775,955,False,False,False
-N1-debris-filter,N1-T08,part,G4,GSI-191 in-vessel test: fibrous and particulate debris head loss at the core inlet with the new nozzle,263,323,519,639,775,955,False,False,False
+N1-debris-filter,N1-T01,part,G4,Build test nozzles: 3 full bottom nozzles plus filter strips,125,155,242,298,360,440,False,False,False
+N1-debris-filter,N1-T02,part,G4,"CT and dimensional inspection of each nozzle: strut diameters within about 10 %, mesh openings",155,165,298,318,440,470,False,False,False
+N1-debris-filter,N1-T03,part,G4,Dye penetrant and visual inspection; 50x microstructure of a witness section,165,168,318,324,470,480,False,False,False
+N1-debris-filter,N1-T04,part,G4,"Mechanical tests of the nozzle: axial load (handling and holddown), lateral bending, thimble-screw joint",168,183,324,354,480,525,False,False,False
+N1-debris-filter,N1-T05,part,G4,Pressure drop (loss coefficient) of the nozzle in a hydraulic flow loop at PWR Reynolds numbers,183,243,354,474,525,705,False,False,False
+N1-debris-filter,N1-T06,part,G4,Debris capture efficiency with standard debris sets,243,273,474,534,705,795,False,False,False
+N1-debris-filter,N1-T07,part,G4,Full-assembly flow endurance: flow-induced vibration and fretting wear of the rods at the nozzle,273,333,534,654,795,975,False,False,False
+N1-debris-filter,N1-T08,part,G4,GSI-191 in-vessel test: fibrous and particulate debris head loss at the core inlet with the new nozzle,273,333,534,654,795,975,False,False,False
 N1-debris-filter,N1-T09,part,G5,"10 CFR 50.59 evaluation and lead-use package (fuel vendor and utility), coordinated with the NRC",470,530,842,962,1215,1395,True,True,True
 N1-debris-filter,N1-T10,part,G5,Fabricate and insert lead use assemblies (the AMBN: 8 at two US utilities from spring 2024),530,620,962,1190,1395,1760,True,True,True
 N1-debris-filter,N1-T11,part,G5,Lead use: operation with poolside inspection at refueling outages (AMBN: four examined in fall 2025 and reinserted),620,1160,1190,2190,1760,3220,True,True,True

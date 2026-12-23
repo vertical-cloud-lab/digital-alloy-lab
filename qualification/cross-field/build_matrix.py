@@ -207,9 +207,9 @@ RATES = {
     "R-GSI191": dict(unit="campaign", out=(100000, 500000), byu=None,
                      what="GSI-191 in-vessel downstream test: head loss from fibrous and particulate debris at the core inlet with the new nozzle",
                      basis="estimate: no public price found; scale from WCAP-17057-NP, where the PWROG's program took 46 fuel-assembly tests in one loop to set a fleet fiber limit, and a single new nozzle needs a few confirmatory tests against that limit"),
-    "R-LUAFAB": dict(unit="nozzle", out=(8000, 30000), byu=None,
+    "R-LUAFAB": dict(unit="nozzle", out=(17300, 71000), byu=None,
                      what="a lead-use nozzle: printing, heat treatment, machining, inspection and quality records",
-                     basis="estimate: the nuclear field file's $4,000-13,000 per nozzle (est.) plus lead-use inspection and records"),
+                     basis="estimate, sized on the part as N1-T01 is: one 214 mm nozzle per build on the fuel vendor's EOS M 290, 70-140 machine hours at R-BUILD's $150-300/h plus $1,000-3,000 for powder, plate and removal ($11,500-45,000); heat treatment as part of a lot, and machining ($1,500-6,000, judgment); lead-use inspection: CT at R-CT-L ($3,000-12,000), penetrant, dimensions and a witness section ($300-2,000, as N1-T03); Appendix B records, 10-30 h at $100-200/h ($1,000-6,000). The rate was $8,000-30,000 before it was sized on the part, built on the nuclear field file's $4,000-13,000 per nozzle (est.); that figure is a nozzle's value (3-10 % of a PWR assembly's fabrication price at volume), not a cost from machine time, and one M 290 build costs more than it at service-bureau rates. An in-house machine hour costs less than R-BUILD's (estimate)"),
     "R-POOLSIDE": dict(unit="campaign", out=(100000, 500000), byu=None,
                        what="poolside inspection of lead use assemblies during a refueling outage (visual, dimensional, debris count), with the report",
                        basis="estimate: a vendor crew and equipment for several outage days; no public price found"),
@@ -260,7 +260,7 @@ SOURCES = {
     "NUC-ANCHORS": ("Nuclear fission field file, ANCHORS.md (PR 589): debris-filtering bottom nozzles and irradiation capsules", F_NUC + "ANCHORS.md"),
     "NUC-QUAL": ("Nuclear fission field file, qualification.md (PR 589): routes printed parts took into reactors, NRC AMT guidance, ASME code cases, irradiation data", F_NUC + "qualification.md"),
     "NUC-RABBIT": ("Nuclear fission field file, reconstruction of the ORNL LPBF 316H HFIR rabbit capsule (dimensions, masses, sources)", F_NUC + "ornl-lpbf-316h-hfir-rabbit-irradiation-capsule/RECONSTRUCTION.md"),
-    "NUC-AMBN": ("Nuclear fission field file, reconstruction of the Westinghouse AMBN (sources S1-S11)", F_NUC + "westinghouse-am-bottom-nozzle-ambn-farley/RECONSTRUCTION.md"),
+    "NUC-AMBN": ("Nuclear fission field file, grade C reconstruction of the Westinghouse AMBN (sources S1-S11): bounding box 214.0 x 214.0 x 70.0 mm (the 8.426 in envelope is stated; the height is an estimate, +-15 mm), 577.7 cm3, 4.7 kg in Alloy 718", F_NUC + "westinghouse-am-bottom-nozzle-ambn-farley/RECONSTRUCTION.md"),
     # ---- energy ----
     "STUTTGART-INJ": ("AM enabled injection systems for enhanced fuel flexibility, E3S Web of Conferences 663, 01012 (2025): 19 micro-tubes of 0.8/0.4 mm with 342 holes of 250 um, IN718 on a TruPrint 1000 (75 W, 1,000 mm/s, 20 um layers, 30 um spot), rig-tested on 80 % H2 / 20 % CH4 at an equivalence ratio of 0.55", "https://doi.org/10.1051/e3sconf/202566301012"),
     "SIEMENS-E3S-2025": ("Gas turbines performance improvement enabled by additive manufacturing, E3S Web of Conferences 663, 01011 (2025), Siemens Energy: printed burners let the SGT-600, -700 and -800 DLE combustors run on up to 75 vol % hydrogen; printed vanes field-validated in the SGT-700 (abstract)", "https://doi.org/10.1051/e3sconf/202566301011"),
@@ -270,7 +270,7 @@ SOURCES = {
     "PSM-CCJ": ("Special Closed Sessions: PSM (Combined Cycle Journal): PSM redesigned the 501F first-stage vane for additive manufacturing, with 'its own proprietary powder alloy' and an improved coating, in its GTOP7 upgrade package", "https://www.ccj-online.com/ccj-65/special-closed-sessions-psm/"),
     "ASM-E2-VANE": ("Thread 2 (issue 637, PR 641), grade C reconstruction of the 501F-class row-1 vane from EPRI report 1011622: 166 mm span, 247 mm chord, bounding box 176.4 x 305.0 x 244.2 mm (axial x tangential x radial), 838.5 cm3 of metal, 6.9 kg at an estimated 8.2 g/cm3", "https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/95775afb9b9c4d86c3dd5d40c7f387c3ce348623/assemblies/cross-field/vane/psm-gtop7-abd900-am-row1-vane/RECONSTRUCTION.md"),
     "EOS-M400-4": ("EOS M 400-4 system data sheet: build volume 400 x 400 x 400 mm, the height including the build platform; four 400 W Yb-fiber lasers", "https://www.eos.info/en-us/metal-solutions/metal-printers/data-sheets/sds-eos-m-400-4"),
-    "EOS-IN718": ("EOS NickelAlloy IN718 material data sheet (status 01/2023): on the EOS M 400-4 at 40 um (HiPro), a volume rate of 4 x 5.2 mm3/s; the volume rate is the build speed while exposing the skin area, and total build speed also depends on contours, supports, up- and downskin and recoating time", "https://eos.info/05-datasheet-images/Assets_MDS_Metal/EOS_NickelAlloy_IN718/Material_DataSheet_EOS_NickelAlloy_IN718_en.pdf"),
+    "EOS-IN718": ("EOS NickelAlloy IN718 material data sheet (status 01/2023): on the EOS M 290 at 40 um, a volume rate of 4.2 mm3/s (5.2 mm3/s with the 40 um HiPro set); on the EOS M 400-4 at 40 um (HiPro), 4 x 5.2 mm3/s; the volume rate is the build speed while exposing the skin area, and total build speed also depends on contours, supports, up- and downskin and recoating time", "https://eos.info/05-datasheet-images/Assets_MDS_Metal/EOS_NickelAlloy_IN718/Material_DataSheet_EOS_NickelAlloy_IN718_en.pdf"),
     "HYFLEX-CORDIS": ("Gas turbine runs with 100% green hydrogen: a world first (CORDIS, EU HYFLEXPOWER project)", "https://cordis.europa.eu/article/id/447634-gas-turbine-runs-with-100-green-hydrogen-a-world-first"),
     "HYFLEX-GTW": ("HYFLEXPOWER project demonstrates 100% hydrogen (Gas Turbine World, March 2024, reprinted by Siemens Energy): high-pressure single-burner rig at Ludwigsfelde, SGT-400 test engine at Lincoln, two engine tests on site", "https://assets.siemens-energy.com/dam/6852a745-ba3a-4d52-933d-b19400657d20/HYFLEXPOWER-Article-from-GTW-pdf_Original%20file.pdf"),
     "HYFLEX-SW": ("Siemens Energy digital thread case study (HYFLEXPOWER burner): about 1,000 simulated iterations before manufacturing, and 26 distinct burner designs within the project, with testing in combustion rigs (the case study does not say how many were built or tested)", "https://resources.sw.siemens.com/hu-HU/case-study-siemens-energy-digital-thread/"),
@@ -314,7 +314,7 @@ SOURCES = {
     "10CFR50.59": ("10 CFR 50.59, Changes, tests and experiments", "https://www.ecfr.gov/current/title-10/section-50.59"),
     "NRC-AMT": ("NRC, Advanced Manufacturing Technologies: action plan, LPBF technical letter report (ML20351A292) and draft guidelines (ML21074A040), 50.59 implementation (ML21155A043)", "https://www.nrc.gov/reactors/power/amts.html"),
     "WEC-ML20344A013": ("Westinghouse, AM Thimble Plugging Device / Advanced Debris Filtering Bottom Nozzle Implementation Process (NRC AMT workshop, Dec 2020, ADAMS ML20344A013): AM 316 and 718 specimens irradiated in the MIT reactor (2015-2017) and tensile-tested with unirradiated ones in Westinghouse's hot cell, about 50 per alloy at RT and 572 F, autoclave 2016-2018, three confirmatory builds, axial pull and lateral bending tests, dye penetrant, 50x microstructure, density, E8 bars, PIE plan, LTA plan of 4 to 8 with GSI-191", "https://www.nrc.gov/docs/ML2034/ML20344A013.pdf"),
-    "WEC-ML23324A243": ("Westinghouse, Additive Manufacturing at Westinghouse (NRC AMT workshop, Oct 2023, ADAMS ML23324A243): EOS M 290 for 718 and 316L; thimble plugging device installed at Byron 1 in March 2020", "https://www.nrc.gov/docs/ML2332/ML23324A243.pdf"),
+    "WEC-ML23324A243": ("Westinghouse, Additive Manufacturing at Westinghouse (NRC AMT workshop, Oct 2023, ADAMS ML23324A243): 'Westinghouse owns one (1) EOS M 290 machine for printing in metal with access to additional machines at the same facility', build volume 250 x 250 x 325 mm, printing Alloy 718, 316L, 304, 17-4 PH and MS-1 (slide 5); thimble plugging device installed at Byron 1 in March 2020", "https://www.nrc.gov/docs/ML2332/ML23324A243.pdf"),
     "WEC-AMBN": ("Westinghouse, Additively Manufactured Bottom Nozzle (AMBN) flysheet v4 (2025): Alloy 718 in place of 304 stainless, debris resistance from 65 % to 96 % in small-debris tests, a dual mesh that filters particles up to 13 times smaller, pressure drop equal to existing bottom nozzles, 718 specimens irradiated at MIT's reactor, first LUAs spring 2024, 8 LUAs at two US utilities, PIE on 4 in fall 2025 and reinserted, 10 CFR 50.59, region-quantity reload readiness targeted for 2028", "https://westinghousenuclear.com/media/va3jxssb/ambn-flysheet_v4.pdf"),
     "VTT-2020": ("VTT-R-00184-20, literature review of impurities in nuclear fuel and structural materials (VTT, 2020): cobalt 4,694-10,000 ppm in the Inconel 718 its sources describe", "https://sarjaweb.vtt.fi/julkaisut/muut/2020/VTT-R-00184-20.pdf"),
     "EPRI-NP-2681": ("EPRI NP-2681, Evaluation of cobalt sources in Westinghouse-designed three- and four-loop plants (1982), Table B-5: fuel-assembly Inconel 718 spring sets and top and bottom grids specified at 0.10 wt % cobalt (actual 0.04 %); the 304 stainless top and bottom nozzles at 0.12 % (actual 0.09 %)", "https://www.osti.gov/biblio/6736593"),
@@ -743,9 +743,15 @@ add(P, "E2-T01", "part", "build", "G4", "", "Build vane segments: 3 for tests an
     lab="production LPBF machine (sized on an EOS M 400-4, as Siemens Energy used for vane 1); HIP, heat treatment and machining vendors",
     deps="E2-P04; E2-M02", source="ANCHORS-NEXT; ASM-E2-VANE; EOS-M400-4; EOS-IN718; SIEMENS-VANE; RATES",
     notes="Every energy-catalog vane is grade D; ANCHORS_NEXT.md asks for a row-1 vane rebuilt to grade C or better from public papers and patents, and thread 2 (issue 637) rebuilt PSM's row-1 vane at grade C: about 6.9 kg a vane (est.), so the four are about 3.4 L and 27 kg of superalloy. A 250 mm build also fills the 400 x 400 mm bed with about 40 L of powder, roughly 180 kg at 55 % packing (est.), most of it sieved and reused, so these builds need a production-size lot of the alloy, not a kilogram lot.")
+# E2-T02 is priced at the large-part CT rate: the rebuilt vane is 305 mm long, three times R-CT-P's 100 mm.
 add(P, "E2-T02", "part", "inspection", "G4", 1, "CT and dimensional inspection: cooling channels open, wall thickness, trapped powder",
-    "ASTM E1570; ASTM E1695; OEM drawing", 4, "part", route="every article", rate="R-CT-P", days=(7, 21), where="outside",
-    lab="industrial CT lab", deps="E2-T01", source="ASTM-METHODS")
+    "ASTM E1570; ASTM E1695; OEM drawing", 4, "part", route="every article", rate="R-CT-L", days=(10, 30), where="outside",
+    lab="industrial CT lab with a large-part system (the vane is 305 mm long and about 6.9 kg of nickel superalloy)", deps="E2-T01",
+    source="ASM-E2-VANE; ASTM-METHODS",
+    method="sized on thread 2's grade C vane (176.4 x 305.0 x 244.2 mm, about 6.9 kg, est.): R-CT-L, the large-part rate N1-T02 uses "
+           "for the 214 mm nozzle, rather than R-CT-P (parts under about 100 mm). Days as N1-T02's: each vane is scanned in sections "
+           "along its length and its walls and porosity are checked against the drawing, a day or two of lab time a vane, plus the "
+           "lab's queue (judgment)")
 add(P, "E2-T03", "part", "test", "G4", 2, "Water flow test of the cooling circuit and hot-air thermography of the channels", "OEM flow spec",
     3, "part", route="every article", rate="R-AIRFLOW", days=(5, 20), where="BYU+outside", lab="flow bench and IR camera", deps="E2-T02",
     source="SIEMENS-VANE", notes="Siemens Energy checked its printed vane 1 by hot-air thermography, water flow test and metallurgical cut-up.")
@@ -986,9 +992,26 @@ add(P, "N1-M08", "material", "test", "G3", "", "Chemistry of printed material, i
     route="spec acceptance", rate="R-CHEM", days=(10, 25), where="BYU+outside", lab=BYU_CHEM, deps="N1-P04", source="ORNL-SPR-2021-2093; EPRI-NP-2681; VTT-2020; BYU-EQUIP")
 add(P, "N1-M09", "material", "test", "G3", "", "Density, porosity and microstructure", "ASTM B311; ASTM E1245", 6, "specimen", route="process control",
     rate="R-MET", days=(10, 25), where="BYU", lab=BYU_MET, deps="N1-P04", source="WEC-ML20344A013; BYU-EQUIP")
-add(P, "N1-T01", "part", "build", "G4", "", "Build test nozzles: 3 full bottom nozzles plus filter strips", "fuel vendor process spec", 2, "build",
-    route="qualification articles", rate="R-BUILD", fixed=(5000, 20000), days=(20, 60), where="outside", lab="the fuel vendor's production machine",
-    deps="N1-P04; N1-M02", source="NUC-AMBN", method="the fixed part is heat treatment and machining of 3 nozzles")
+# N1-T01 is sized on the field file's grade C AMBN and on Westinghouse's own machine, an EOS M 290: one nozzle fills a
+# plate, so the three nozzles take three builds, each far longer than the 10-40 machine hours behind R-BUILD.
+add(P, "N1-T01", "part", "build", "G4", "", "Build test nozzles: 3 full bottom nozzles plus filter strips", "fuel vendor process spec", 3, "build",
+    route="qualification articles", cost=(40500, 159000),
+    method="estimate: 3 build x $11,500-45,000 + $6,000-24,000 fixed, sized on the nuclear field file's grade C AMBN (214.0 x 214.0 x "
+           "70.0 mm, 577.7 cm3, 4.7 kg of Alloy 718) on Westinghouse's EOS M 290 (250 x 250 x 325 mm, ML23324A243). One nozzle a build: "
+           "standing on its legs, with its cell walls vertical, a second 214 mm square would need 428 mm of plate. On their sides three "
+           "would fit (3 x 70 mm), but the 10.4 mm cells would then print as flat, unsupported roofs (judgment). A build is about 75 mm "
+           "tall with supports: 1,875 layers of 40 um at 8-12 s of recoating each (4-6 h), and 635 cm3 to expose (the nozzle plus 10 % "
+           "for supports) at a third to two thirds of EOS's IN718 rate on the M 290 at 40 um, 4.2 mm3/s (63-126 h); so 70-140 machine "
+           "hours with warm-up and cool-down, at R-BUILD's $150-300/h, plus $1,000-3,000 for about 5 kg of powder, the plate and removal. "
+           "R-BUILD's 10-40 hours suit coupon and small-part builds, not a full nozzle. Fixed part: a HIP or stress-relief run and a "
+           "solution-and-age run for the 3 nozzles as one lot (2 x R-HIP, $3,000-12,000) and machining of the leg seats, alignment-pin "
+           "holes and thimble-screw bosses ($1,000-4,000 a nozzle, judgment). Days (judgment): three builds back to back on the one "
+           "machine, each 3-6 days of machine time plus 1-2 days of cool-down, stress relief and removal (12-24 days), HIP and heat "
+           "treatment (7-21 days with the vendor's queue), machining (7-21 days) and the machine's queue",
+    days=(30, 80), where="outside",
+    lab="the fuel vendor's production machine (sized on Westinghouse's EOS M 290); heat treatment and machining vendors",
+    deps="N1-P04; N1-M02", source="NUC-AMBN; WEC-ML23324A243; EOS-IN718; RATES",
+    notes="Westinghouse 'owns one (1) EOS M 290 machine for printing in metal with access to additional machines at the same facility' (ML23324A243, 2023), and no public source names a larger machine for the AMBN, so the plan stays on the M 290. A larger plate would not help much: a 400 x 400 mm plate (EOS M 400-4) also takes only one 214 mm nozzle, and two need a plate at least 428 mm long. The filter strips go in the plate's margins. The nozzle's height (68 mm in the model) is an estimate, +-15 mm, and the build time moves with it.")
 add(P, "N1-T02", "part", "inspection", "G4", 1, "CT and dimensional inspection of each nozzle: strut diameters within about 10 %, mesh openings",
     "ASTM E1570; fuel vendor drawing", 3, "part", route="every article", rate="R-CT-L", days=(10, 30), where="outside",
     lab="industrial CT lab (the nozzle is 214 mm square)", deps="N1-T01", source="NUC-AMBN; NUC-ANCHORS")
@@ -1023,8 +1046,9 @@ add(P, "N1-T09", "part", "review", "G5", "", "10 CFR 50.59 evaluation and lead-u
     source="10CFR50.59; NRC-AMT; NRC-LTA-2019; NUC-QUAL; WEC-AMBN")
 add(P, "N1-T10", "part", "build", "G5", 8, "Fabricate and insert lead use assemblies (the AMBN: 8 at two US utilities from spring 2024)",
     "fuel vendor fabrication and QA (10 CFR 50 Appendix B)", 8, "nozzle", route="lead use assemblies", rate="R-LUAFAB", days=(90, 365),
-    where="outside", lab="the fuel vendor and the utility, at a refueling outage", deps="N1-T09", source="WEC-AMBN; NUC-QUAL; NRC-LTA-2019",
-    notes="Days: waiting for the plant's next refueling outage (estimate).")
+    where="outside", lab="the fuel vendor (one nozzle per EOS M 290 build) and the utility, at a refueling outage", deps="N1-T09",
+    source="WEC-AMBN; NUC-QUAL; NRC-LTA-2019; NUC-AMBN; WEC-ML23324A243",
+    notes="Days: waiting for the plant's next refueling outage (estimate). Fabrication fits inside that wait: 8 builds back to back on one M 290 at N1-T01's 4-8 days a build take 32-64 days, plus heat treatment, machining and inspection. R-LUAFAB is sized on the part, as N1-T01 is.")
 add(P, "N1-T11", "part", "inspection", "G5", 9, "Lead use: operation with poolside inspection at refueling outages (AMBN: four examined in fall 2025 and reinserted)",
     "fuel vendor LUA inspection plan", 2, "campaign", route="lead use assemblies", rate="R-POOLSIDE", days=(540, 1460), where="outside",
     lab="the fuel vendor's poolside inspection crew at the utility", deps="N1-T10", source="WEC-AMBN; ORNL-TM-2021-2210",
