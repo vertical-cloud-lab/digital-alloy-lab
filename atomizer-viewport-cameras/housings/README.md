@@ -48,7 +48,7 @@ Display 2 (5 in), and the Elecrow 5 in HDMI display.
 | [`exports/parts.json`](exports/parts.json) | sizes, volumes, the measurements used, the overlap check and the lid's swing past the top unit |
 | [`housings.py`](housings.py) | the model: every measured number in `MEAS` with its source; design choices as named constants |
 | [`animate.py`](animate.py) | the GIFs, stills and sections, on the machine model in [`viz3d/`](viz3d/) |
-| [`camera_views.py`](camera_views.py) | `renders/front_views.png`: what the front unit's two cameras see in each stack set-up (numbers in `front_views.json`); `renders/camera_views.png`: the top unit's camera |
+| [`camera_views.py`](camera_views.py) | `renders/front_views.png`: what the front unit's two cameras see in each stack set-up (numbers in `front_views.json`); `renders/camera_views.png`: the top unit's camera; `renders/top_screen_orientation.png`: its picture on the 5 in screen, sideways and upright |
 | [`tilt_views.py`](tilt_views.py) | `renders/front_tilt.png`: the HQ Camera's tilt, in section and on the 9 o'clock wall |
 | [`print_views.py`](print_views.py) | `renders/print_files.png`: what is in each of the front and door casings' STEP files |
 | [`hq_fit.py`](hq_fit.py) | `renders/hq_fit.png`: how the HQ Camera M12 sits in the one-camera casing's bottom (the fallback) |
@@ -200,7 +200,9 @@ goes back in the same spot, aimed as before, as long as the knob stays locked.
 
 ### The top unit's screen
 
-![The top unit's box for the 5 in Touch Display 2](renders/top_unit.png)
+| From the operator's side | From behind: USB-C, the camera ribbon's slot, vents; USB and Ethernet at the side |
+|---|---|
+| ![](renders/top_screen.png) | ![](renders/top_screen_back.png) |
 
 The screen is the **Raspberry Pi Touch Display 2, 5 in** (720 × 1280, portrait by default), the one on the melt
 chamber Pi now. Its box is drawn to Raspberry Pi's product brief
@@ -212,8 +214,8 @@ Pi intends, with its USB and Ethernet end toward the display's portrait bottom, 
 on the stand-offs' screw heads, so the screws hold the Pi and the box holds the display against the bezel.
 
 - **Sideways (landscape), not upright.** The Camera Module 3's picture is 16:9. Sideways it fills the 1280 × 720 screen;
-  upright it is a 720 × 405 band across a third of the screen. Cropped to the lid window (about 1.3 : 1), it fills
-  72% of the screen sideways and 44% upright. Sideways the box is also 102 mm tall rather than 154, on a cabinet top that
+  upright it is a 720 × 405 band across a third of the screen. Cropped to the lid window (about 1.35 : 1), it fills
+  76% of the screen sideways and 42% upright (below, from [`camera_views.py`](camera_views.py)). Sideways the box is also 102 mm tall rather than 154, on a cabinet top that
   is already 1603 mm off the floor. The display's portrait top is at the operator's left, so the desktop has to be
   turned: Control Centre → Screens → right-click DSI-1 → Orientation, **Left or Right**, whichever stands it upright
   (Raspberry Pi's [docs](https://github.com/raspberrypi/documentation/blob/develop/documentation/asciidoc/accessories/touch-display-2/about.adoc)).
@@ -221,6 +223,8 @@ on the stand-offs' screw heads, so the screws hold the Pi and the box holds the 
   to apps that draw straight to the screen (DRM), such as `rpicam-hello` with no desktop, and those only flip 180°, so
   run the live view in a desktop window. In the camera's own picture the window's far side is at the top, so it needs
   no turning; if it is upside down, use `--rotation 180` (`Transform(hflip=1, vflip=1)` in picamera2).
+
+  ![The camera's picture on the 5 in screen, sideways and upright](renders/top_screen_orientation.png)
 - **Openings:** USB-C power through the box's back, by way of a 90° USB-C adapter in the Pi's port (a straight plug
   would hit the bezel); USB and Ethernet through the right-hand wall; the camera ribbon from CAM/DISP 0 straight out
   through a slot in the back. The display's ribbon goes to CAM/DISP 1 inside the box. The right side and the back face
@@ -375,7 +379,7 @@ python housings.py                            # STEP, print STEPs, STL, parts.js
 python housings.py front door                 # only the front and door units' files
 python housings.py top                        # only the top unit's files (and the 2.8 in fallback's)
 xvfb-run -a -s "-screen 0 1920x1080x24" python animate.py          # stills, sections and the three GIFs (about 3 min)
-xvfb-run -a -s "-screen 0 1920x1080x24" python camera_views.py     # renders/front_views.png, camera_views.png
+xvfb-run -a -s "-screen 0 1920x1080x24" python camera_views.py     # front_views.png, camera_views.png, top_screen_orientation.png
 xvfb-run -a -s "-screen 0 1920x1080x24" python tilt_views.py       # renders/front_tilt.png
 xvfb-run -a -s "-screen 0 1920x1080x24" python print_views.py      # renders/print_files.png
 ```
