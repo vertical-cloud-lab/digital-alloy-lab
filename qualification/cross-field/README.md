@@ -493,9 +493,9 @@ worst case by documenting why the existing F2077 data cover them, and skip a new
 
 **The real part.** Siemens Energy redesigned SGT-800 vane 1 for printing and built it on an EOS M400-4
 ([GT2023-103771](https://doi.org/10.1115/gt2023-103771)).
-- **Checks on each vane:** hot-air thermography, a water flow test and a metallurgical cut-up.
+- **Quality checks after printing:** a metallurgical cut-up, a hot-air thermography test and a water test.
 - **Engine test:** a full-load engine test with thermocouples and thermo-crystals, which showed more than 20 % less
-  cooling air.
+  cooling air and an average metal temperature 56 C below the cast vane's.
 
 The closest service record is PSM's printed row-1 vanes, part of its GTOP7 upgrade:
 - **Service:** two Siemens SGT6-5000F units at Vistra's Ontelaunee plant, a 10 MW gain, and more than 25,000 h, close
@@ -935,13 +935,13 @@ The hand-off allowed two swaps if the data argued for them. Neither is made, and
   - NAMSA's post on biocompatibility costs is one, so its range ($150,000-500,000 and 3-18 months for a full panel)
     comes from a search engine's extract of the post, not from the page itself. No archived copy exists.
   - NSUF's own site is another; its terms here come from its 2026 slides on INL's data repository instead.
-  - The KEPCO NF debris paper was read on KoreaScience, because ScienceDirect refused the runner.
   - The E3S Web of Conferences site is another (a captcha). The Stuttgart injector's print settings and rig conditions
     (`E1`) are as the energy field file read them from E3S 01012 (sec. 3.4 and Tables 2-4, CC BY); the abstract,
     which is open on Crossref, confirms only the paper's subject.
   - iso.org is another. ISO 6303's clause 4.5.4 and Table 2 (gap 6) were read in the public preview on
     [iTeh Standards](https://standards.iteh.ai/catalog/standards/iso/e6ce6586-b23c-4795-887d-c21596b170b2/iso-6303-1981),
     and the links point to ISO's page for the standard.
+  - ScienceDirect refused the runner, so the KEPCO NF debris paper was read on KoreaScience.
 - **Standards versions.** FDA guidances as posted on fda.gov in December 2026 and the eCFR of December 2026. The ASTM
   versions active on ASTM's store in December 2026: F2077-24, F2267-24, F1877-24, F382-24, F3001-14(2021),
   F3055-14a(2021) and F3456-22. Not read: the full texts of ASTM F2077, F3001, F3055 and F382 (paywalled). Their
