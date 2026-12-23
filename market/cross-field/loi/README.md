@@ -120,7 +120,13 @@ Each row gives its reasons in `likelihood_reason` and `value_reason`.
   than 13 machines, and the fleet leader has passed 25,000 hours
   ([CCJ, 2024](https://www.ccj-online.com/2024-psm-asset-managers-conference-users-share-experience-with-501f-and-7ea-projects/);
   [EPRI 2025 talk](https://studio.m-anage.com/asm/epri24/webprogram/Paper63134.html)).
-  - PacifiCorp's Lake Side plant in Vineyard, Utah runs the same frame. Its Block 2 has two SGT6-5000F units.
+  - PacifiCorp's Lake Side plant in Vineyard, Utah runs the same frame: all four of its gas turbines are 501F class
+    (two 501F from 2007, two SGT6-5000F from 2014).
+  - The alloy of PSM's printed vanes is not public. EPRI and PSM's 2020 paper tested a printed IN939-derivative
+    alloy for guide vanes, with printed and cast vanes in engine trials past 4,000 hours
+    ([GT2020-14808](https://doi.org/10.1115/GT2020-14808)). Their 2023 paper presents ABD-900AM as a candidate for
+    later parts ([GT2023-102648](https://www.osti.gov/biblio/1999065)). Thread 2's README and thread 3's `E2-T07`
+    call the vanes ABD-900AM.
   - The synthesis's only regional tie for E2 was IPA's ownership of the IPP Renewed units.
   - The creep-testing partners in the region are Utah State's series creep rigs, the Colorado School of Mines, and
     INL's high-temperature testing (role only).
@@ -147,9 +153,9 @@ Each row gives its reasons in `likelihood_reason` and `value_reason`.
     to the facility before submitting.
   - ORNL has printed capsules and ATR corrosion liners for INL (ORNL/TM-2026/4722), which ties the two laboratories'
     rows.
-  - Thread 3's test matrix (commit `bdcf240a`, row `N2-T09`) lists a rapid-turnaround experiment as one route to the
-    first HFIR irradiation. By these slides that route is closed, so the letters here ask for a role in a CINR
-    NSUF-2 proposal instead.
+  - Thread 3's test matrix first listed a rapid-turnaround experiment as one route to the first HFIR irradiation
+    (commit `bdcf240a`, row `N2-T09`). Its current version (`b4d4f3bc`) cites the same slides and routes reactor
+    time through the CINR call, as the letters here do.
 - **I3: Walter Reed's 3D Medical Applications Center is outside the region.** The issue listed it as a regional
   starting point, but it is in Bethesda, Maryland. Its cranial plate (K253116, June 2026) is printed by electron-beam
   powder-bed fusion from Ti-6Al-4V, and it is the first clearance of its kind for a point-of-care institution. 3D
@@ -206,7 +212,7 @@ against these, and never a number the signer has not agreed to.
 
 ## Links
 
-All 139 source links in `loi_targets.yaml` were checked on 2026-12-23, along with the links in the templates, e-mails
+All 140 source links in `loi_targets.yaml` were checked on 2026-12-23, along with the links in the templates, e-mails
 and coverage notes. [`link_check.csv`](link_check.csv) has the result for each.
 
 - **Fixed:** three dead links (a patent gazette page, a removed brochure and a mistyped conference URL) were replaced.

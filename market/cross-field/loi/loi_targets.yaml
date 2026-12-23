@@ -1322,7 +1322,9 @@ targets:
       makes the anchor family for the US fleet: PSM redesigned the 501F row-1 vane for printing, and its vanes have
       run more than 25,000 hours in the fleet-leading unit and are installed in over 13 machines (CCJ, 2024; EPRI
       2025 conference). It works with EOS on printing, and its engineers co-wrote EPRI's 2025 summary of creep
-      data on the printed superalloy ABD-900AM. None of these sources names the vanes' alloy.
+      data on the printed superalloy ABD-900AM. An earlier EPRI and PSM paper (GT2020-14808) tested a printed
+      IN939-derivative alloy for guide vanes, with printed and cast vanes in engine trials past 4,000 hours; no
+      source read names the alloy of the vanes now in service.
     role_to_approach: Head of additive manufacturing engineering
     public_speaker: >-
       Gregory Vogel, Power Systems Manufacturing (talk "From Powder to Power: Advancing Gas Turbines with 3D
@@ -1348,6 +1350,7 @@ targets:
       - https://www.psm.com/psm-partners-with-eos/
       - https://studio.m-anage.com/asm/epri24/webprogram/Paper60550.html
       - https://github.com/vertical-cloud-lab/digital-alloy-lab/tree/74b8cb1f3d0e4de1631658f0802a3a323307c8c7/reference-parts/energy/psm-gtop7-abd900-am-row1-vane
+      - https://doi.org/10.1115/GT2020-14808
     notes: >-
       Its FlameSheet combustor also runs hydrogen blends (up to 60 % at baseload in one unit), which could make it
       an E1 target as well.
@@ -1435,6 +1438,8 @@ targets:
       turbines (GT2023-102648) reports that Vistra put PSM's printed row-1 vanes (GTOP7 upgrade) in two SGT6-5000F
       units at Ontelaunee, a 600 MW combined-cycle plant. The vanes had passed 25,000 hours of a 32,000-hour
       planned run, and the upgrade added about 10 MW from the gas turbines and about 4 MW from the steam turbine.
+      The paper thanks Vistra for the rainbow test (printed vanes run alongside cast ones) that led to the full
+      install.
     role_to_approach: Fleet gas-turbine engineering lead
     email_hook: >-
       Your Ontelaunee units have the longest record with printed row-1 vanes in the US; we want to make the next
@@ -1452,9 +1457,12 @@ targets:
       - https://doi.org/10.1115/GT2023-102648
       - https://www.osti.gov/biblio/1999065
       - https://github.com/vertical-cloud-lab/digital-alloy-lab/tree/74b8cb1f3d0e4de1631658f0802a3a323307c8c7/reference-parts/energy/psm-gtop7-abd900-am-row1-vane
+      - https://doi.org/10.1115/GT2020-14808
     notes: >-
-      Read in the paper's accepted manuscript on OSTI. The paper studies ABD-900AM as a candidate alloy and does not
-      say what the Ontelaunee vanes are made of; the energy catalog's folder name assumes ABD-900AM.
+      Read in the paper's accepted manuscript on OSTI. The paper calls ABD-900AM "a potential candidate material to
+      further expand AM opportunities" and compares it with the printed IN939-derivative alloy of EPRI and PSM's
+      2020 paper (GT2020-14808); it does not say what the Ontelaunee vanes are made of. The energy catalog's folder
+      name assumes ABD-900AM.
 
   # ---------------------------------------------------------------- N2-irradiation-capsule
   - part_id: N2-irradiation-capsule
