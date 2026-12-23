@@ -23,6 +23,9 @@ T3, would move N1 out. This run found none, so the six anchors stand and no alte
   ([CCJ, 2024](https://www.ccj-online.com/2024-psm-asset-managers-conference-users-share-experience-with-501f-and-7ea-projects/)).
   A possible later E1 or E2 row if it plans hydrogen or a hot-gas-path upgrade.
 - **LADWP.** Operates the IPP Renewed site for IPA; covered by the IPA rows.
+- **Operators of the SGT-800 itself (E2's stand-in).** A web search (2026-12-23) found no SGT-800 plant in Utah or
+  the Intermountain West; the US units it found are in Michigan. The regional E2 targets run 501F-class units
+  instead, the frame PSM prints vanes for.
 - **Alloyed (Oxford, UK).** Maker of ABD-900AM and co-author of the EPRI and PSM work; outside the US, so left for
   a later round.
 - **University of Stuttgart (E1) and Siemens Energy's Finspång site (E2).** The stand-ins' own makers; Stuttgart is
