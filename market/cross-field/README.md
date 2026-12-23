@@ -16,7 +16,7 @@ It follows the aerospace wave's market thread ([issue 570](https://github.com/ve
 same 46 columns, so the two tables can be stacked.
 
 **Status: draft (2026-12-23).** Qualification cost and time come from thread 3's `qualification/cross-field/summary.csv`
-(commit `374a620`). Every number has a source key and a method. Estimates say "est." and show their arithmetic. What is
+(commit `2b3bc42`). Every number has a source key and a method. Estimates say "est." and show their arithmetic. What is
 still weak is listed under [Gaps](#gaps-from-anchors_nextmd-closed-and-open) and [Open questions](#open-questions).
 
 **Sibling threads:**
@@ -59,10 +59,10 @@ Prices are in 2025-2026 US dollars per part.
 | Part | Units/yr (low / **mid** / high) | Printed price per part | Conventional price | Lead time, printed vs conventional | Annual spend, mid | Qualification difficulty (1-5) | Yearly benefit of a qualified new alloy or process, mid | Value of a 40% faster qualification, mid |
 |---|---|---|---|---|---|---|---|---|
 | `E1-h2-burner` H2-ready premix burner<br>*counts premix burners, any route* | 12,605 / **20,920** / 32,760 | $9K / **$17.6K** / $35.4K | $10.8K / **$21.1K** / $42.5K | 4-10 wk vs 20-44 wk | $368M | 3 | $15.2M/yr | $19.4M |
-| `I1-interbody-cage` porous Ti interbody cage<br>*counts metal interbody cages, US, any route* | 250,000 / **330,000** / 450,000 | $2K / **$3K** / $5K | $2K / **$3K** / $5K | 4-8 wk vs 4-12 wk | $990M | 3 | $7.34M/yr | $4.87M |
+| `I1-interbody-cage` porous Ti interbody cage<br>*counts metal interbody cages, US, any route* | 250,000 / **330,000** / 450,000 | $2K / **$3K** / $5K | $2K / **$3K** / $5K | 4-8 wk vs 4-12 wk | $990M | 3 | $7.34M/yr | $4.96M |
 | `E2-cooled-vane` cooled row-1 vane segment<br>*counts row-1 vane segments, any route* | 19,800 / **33,800** / 65,600 | $26.5K / **$51.3K** / $92.2K | $26.5K / **$51.3K** / $92.2K | 8-16 wk vs 40-90 wk | $1.73B | 5 | $28.8M/yr | $41M |
 | `N2-irradiation-capsule` irradiation-test capsule<br>*counts test-reactor capsules, US, any route* | 192 / **455** / 810 | $2.58K / **$8.02K** / $27.5K | $2.97K / **$11K** / $34.1K | 2-6 wk vs 8-26 wk | $3.65M | 2 | $2.4M/yr | $1.46M |
-| `I3-patient-specific` patient-specific CMF plate<br>*counts patient-specific metal implants, US* | 850 / **2,250** / 5,650 | $4.65K / **$8.33K** / $15.2K | $1.3K / **$2.57K** / $4.71K | 1.5-4 wk vs 0-1 wk | $18.7M | 4 | $3.38M/yr | $2.07M |
+| `I3-patient-specific` patient-specific CMF plate<br>*counts patient-specific metal implants, US* | 850 / **2,250** / 5,650 | $4.65K / **$8.33K** / $15.2K | $1.3K / **$2.57K** / $4.71K | 1.5-4 wk vs 0-1 wk | $18.7M | 4 | $3.38M/yr | $2.11M |
 | `N1-debris-filter` debris-filter bottom nozzle<br>*counts bottom nozzles and lower tie plates, world* | 16,900 / **19,030** / 21,200 | $3.16K / **$7.82K** / $15.2K | $3.16K / **$5.91K** / $10.5K | 6-12 wk vs 12-26 wk | $149M | 5 | $14.4M/yr | $37.1M |
 <!-- summary:end -->
 
@@ -75,7 +75,7 @@ Prices are in 2025-2026 US dollars per part.
   year at mid).
 - **The spine cage (I1) is the biggest unit market but the smallest qualification prize of the big three.** Its numbers:
   - about 330,000 metal cages a year in the US, about $1B of hospital spend, more than half of them printed (est.)
-  - qualification is a 510(k) of 10-29 months
+  - qualification is a 510(k) of 11-29 months
   - a faster route is worth about $5M
   - the money is in line extensions (about 38 printed-cage clearances a year) and in the price contract printers compete
     on: $100-600 a cage, against a hospital price of $2,000-5,000
@@ -124,7 +124,7 @@ total. Rows marked "no (subset)" count makers, funders or a regional subset of b
 - **Lead time:** printed 4-10 wk, conventional 20-44 wk.
 - **Qualification (difficulty 3 of 5):** OEM combustion rig tests at engine pressure for each hydrogen step (flashback margin, dynamics, NOx, metal temperature), then engine validation; printed IN718 to ASTM F3055 and OEM material specifications; no certifying body. Cost $666K-$3.38M, 21.8-53.3 months (thread 3).
 - **What a new alloy or process is worth:** $15.2M a year. est.: a printable burner alloy with more oxidation and creep margin than IN718 or Hastelloy X at hydrogen tip temperatures cuts replacements and tip rebuilds by 10 %: 0.10 x (10,100 x $15K aftermarket spend) = $15.2M/yr; the value of making 100 % hydrogen micromix burners possible at all is not counted
-- **What 40 % faster qualification is worth:** $19.4M. est.: 40% of the qualification time (40% x 37.55 months, thread 3's mid, 1,143 days) = 15.02 months sooner x $1,262,500/month (benefit / 12) + 20% of the qualification cost (20% x $2,021,320, thread 3's mid) = $19,366,649; time and cost from thread 3 qualification/cross-field/summary.csv @374a620 (issue 638); cuts from peralta2016
+- **What 40 % faster qualification is worth:** $19.4M. est.: 40% of the qualification time (40% x 37.55 months, thread 3's mid, 1,143 days) = 15.02 months sooner x $1,262,500/month (benefit / 12) + 20% of the qualification cost (20% x $2,021,320, thread 3's mid) = $19,366,649; time and cost from thread 3 qualification/cross-field/summary.csv @2b3bc42 (issue 638); cuts from peralta2016
 - **Evidence:** unit counts and burners per unit primary (orders, OEM pages); replacement rate and prices are estimates (no public burner price; one public fuel-nozzle set price, $481,500 for an LM6000 PG, agrees with the mid).
 
 ### `I1-interbody-cage`: porous Ti interbody cage
@@ -141,9 +141,9 @@ total. Rows marked "no (subset)" count makers, funders or a regional subset of b
 - **Incumbent supplier and process:** Printed (LPBF or EBM, Ti-6Al-4V ELI) in-house by the large makers (Stryker in Cork, Ireland) or by contract manufacturers (Lincotek, Tecomet, Orchid, Marle, Croom Medical, 3D Systems, Oerlikon, PrinterPrezz, others); conventional cages are machined PEEK or titanium, or titanium-coated PEEK
 - **Material:** Ti-6Al-4V ELI (ASTM F3001 for powder-bed fusion); incumbents: machined PEEK and titanium, titanium-coated PEEK, tantalum
 - **Lead time:** printed 4-8 wk, conventional 4-12 wk.
-- **Qualification (difficulty 3 of 5):** FDA 510(k) (product codes MAX and ODP) under FDA's 2017 guidance on additively manufactured devices: worst-case size and build orientation, ASTM F2077 static and dynamic tests, F2267 subsidence, F3001 powder and material, ISO 10993 biocompatibility, cleaning validation; each line extension argued against the worst case. Clearance takes 5.5 months on average, 10.4 at the 90th percentile (peters2026); the test package est. $50-250K (edison_qual). Cost $199K-$1.06M, 10.0-28.7 months (thread 3).
+- **Qualification (difficulty 3 of 5):** FDA 510(k) (product codes MAX and ODP) under FDA's 2017 guidance on additively manufactured devices: worst-case size and build orientation, ASTM F2077 static and dynamic tests, F2267 subsidence, F3001 powder and material, ISO 10993 biocompatibility, cleaning validation; each line extension argued against the worst case. Clearance takes 5.5 months on average, 10.4 at the 90th percentile (peters2026); the test package est. $50-250K (edison_qual). Cost $199K-$1.06M, 10.7-28.7 months (thread 3).
 - **What a new alloy or process is worth:** $7.34M a year. est.: (a) line extensions: 38 printed-cage 510(k) clearances a year (2020-2026 mean of the cataloged products) x 50 % that a twin over the design envelope spares a new worst-case test set x $100K (ASTM F2077 and F2267 set; Edison's test-package estimate is $50-250K) = $1.9M; (b) a lattice or alloy that cuts revisions and subsidence worth 1 % of printed-cage spend (181,500 x $3K) = $5.45M; total $7.34M/yr
-- **What 40 % faster qualification is worth:** $4.87M. est.: 40% of the qualification time (40% x 19.38 months, thread 3's mid, 590 days) = 7.75 months sooner x $612,083/month (benefit / 12) + 20% of the qualification cost (20% x $628,305, thread 3's mid) = $4,871,117; time and cost from thread 3 qualification/cross-field/summary.csv @374a620 (issue 638); cuts from peralta2016
+- **What 40 % faster qualification is worth:** $4.96M. est.: 40% of the qualification time (40% x 19.74 months, thread 3's mid, 601 days) = 7.90 months sooner x $612,083/month (benefit / 12) + 20% of the qualification cost (20% x $628,305, thread 3's mid) = $4,959,591; time and cost from thread 3 qualification/cross-field/summary.csv @2b3bc42 (issue 638); cuts from peralta2016
 - **Evidence:** fusion stays and material shares primary (HCUP, ONN purchase orders); cages per procedure, outpatient share, printed share and prices are estimates.
 
 ### `E2-cooled-vane`: cooled row-1 vane segment
@@ -163,7 +163,7 @@ total. Rows marked "no (subset)" count makers, funders or a regional subset of b
 - **Lead time:** printed 8-16 wk, conventional 40-90 wk.
 - **Qualification (difficulty 5 of 5):** OEM hot-section material specification with multi-year creep-rupture, LCF and TMF data, coating and cooling-flow qualification, rig tests, then field validation across a hot-gas-path interval (24,000-32,000 h, about 3-4 years). Cost $460K-$2.43M, 21.2-63.7 months (thread 3).
 - **What a new alloy or process is worth:** $28.8M a year. est.: a crack-free printable alloy near 50 % gamma prime lets printed in-wall-cooled vanes go to row 1: 40 engines a year (about 6 % of the 700 replacement sets) each gain about 3 MW (Siemens' printed vane 1 saved more than 20 % of its cooling air; PSM's printed-vane upgrade added about 10 MW of gas-turbine output) for 6,000 h at $40/MWh = $28.8M for each year's adopters
-- **What 40 % faster qualification is worth:** $41M. est.: 40% of the qualification time (40% x 42.44 months, thread 3's mid, 1,292 days) = 16.98 months sooner x $2,400,000/month (benefit / 12) + 20% of the qualification cost (20% x $1,446,350, thread 3's mid) = $41,035,656; time and cost from thread 3 qualification/cross-field/summary.csv @374a620 (issue 638); cuts from peralta2016
+- **What 40 % faster qualification is worth:** $41M. est.: 40% of the qualification time (40% x 42.44 months, thread 3's mid, 1,292 days) = 16.98 months sooner x $2,400,000/month (benefit / 12) + 20% of the qualification cost (20% x $1,446,350, thread 3's mid) = $41,035,656; time and cost from thread 3 qualification/cross-field/summary.csv @2b3bc42 (issue 638); cuts from peralta2016
 - **Evidence:** fleet and orders from OEM statements; sets per year, segments per set, prices and lead times are estimates.
 
 ### `N2-irradiation-capsule`: irradiation-test capsule
@@ -184,7 +184,7 @@ total. Rows marked "no (subset)" count makers, funders or a regional subset of b
 - **Lead time:** printed 2-6 wk, conventional 8-26 wk.
 - **Qualification (difficulty 2 of 5):** the reactor operator's experiment safety basis (HFIR experiment authorization, ATR experiment safety analysis), NQA-1 fabrication records, pressure-boundary analysis and burst or proof tests; no ASME code case (ORNL qualified printed 316H rabbits this way; the draft ASME III-5 code case for LPBF 316H covers structural uses). Cost $132K-$846K, 7.3-26.8 months (thread 3).
 - **What a new alloy or process is worth:** $2.4M a year. est.: capsules printed in the candidate alloy are also specimens, and print in weeks: 10 % more data or time from 20 irradiation experiments a year at about $1.2M each = $2.4M/yr
-- **What 40 % faster qualification is worth:** $1.46M. est.: 40% of the qualification time (40% x 17.02 months, thread 3's mid, 518 days) = 6.81 months sooner x $200,000/month (benefit / 12) + 20% of the qualification cost (20% x $488,870, thread 3's mid) = $1,459,141; time and cost from thread 3 qualification/cross-field/summary.csv @374a620 (issue 638); cuts from peralta2016
+- **What 40 % faster qualification is worth:** $1.46M. est.: 40% of the qualification time (40% x 17.02 months, thread 3's mid, 518 days) = 6.81 months sooner x $200,000/month (benefit / 12) + 20% of the qualification cost (20% x $488,870, thread 3's mid) = $1,459,141; time and cost from thread 3 qualification/cross-field/summary.csv @2b3bc42 (issue 638); cuts from peralta2016
 - **Evidence:** HFIR count primary (ORNL); ATR and MITR counts and every price are estimates.
 
 ### `I3-patient-specific`: patient-specific CMF plate
@@ -203,9 +203,9 @@ total. Rows marked "no (subset)" count makers, funders or a regional subset of b
 - **Incumbent supplier and process:** Designed from the patient's CT by the maker's engineers and printed by LPBF (titanium) one at a time, in-house (KLS Martin, Materialise, restor3d) or by contract printers; the conventional route is a stock plate bent by hand in surgery, or hand-shaped titanium mesh
 - **Material:** CP Ti and Ti-6Al-4V (CMF); CoCr and Ti with TiN coating (talus)
 - **Lead time:** printed 1.5-4 wk, conventional 0-1 wk.
-- **Qualification (difficulty 4 of 5):** 510(k) for a patient-matched design envelope (FDA's 2017 AM guidance), then per-part verification that each implant falls inside it; HDE for the talus devices (H200001, H230003); ISO 10993, ASTM F67/F136/F3001. Cost $149K-$790K, 9.2-26.0 months (thread 3).
+- **Qualification (difficulty 4 of 5):** 510(k) for a patient-matched design envelope (FDA's 2017 AM guidance), then per-part verification that each implant falls inside it; HDE for the talus devices (H200001, H230003); ISO 10993, ASTM F67/F136/F3001. Cost $149K-$790K, 9.9-26.0 months (thread 3).
 - **What a new alloy or process is worth:** $3.38M a year. est.: per-part design and verification engineering cut by $1,500 an implant (an envelope check from in-process data instead of manual review) x 2,250 implants = $3.38M/yr
-- **What 40 % faster qualification is worth:** $2.07M. est.: 40% of the qualification time (40% x 17.58 months, thread 3's mid, 535 days) = 7.03 months sooner x $281,250/month (benefit / 12) + 20% of the qualification cost (20% x $469,630, thread 3's mid) = $2,071,176; time and cost from thread 3 qualification/cross-field/summary.csv @374a620 (issue 638); cuts from peralta2016
+- **What 40 % faster qualification is worth:** $2.11M. est.: 40% of the qualification time (40% x 17.94 months, thread 3's mid, 546 days) = 7.17 months sooner x $281,250/month (benefit / 12) + 20% of the qualification cost (20% x $469,630, thread 3's mid) = $2,111,830; time and cost from thread 3 qualification/cross-field/summary.csv @2b3bc42 (issue 638); cuts from peralta2016
 - **Evidence:** HDE cap and holders primary; every count and price an estimate (no national count or public price).
 
 ### `N1-debris-filter`: debris-filter bottom nozzle
@@ -227,7 +227,7 @@ total. Rows marked "no (subset)" count makers, funders or a regional subset of b
 - **Lead time:** printed 6-12 wk, conventional 12-26 wk.
 - **Qualification (difficulty 5 of 5):** 10 CFR 50 Appendix B quality program; design change under 10 CFR 50.59 with lead use assemblies for several cycles and post-irradiation examination before region reloads (AMBN: first LUAs 2024, PIE 2025, region-reload readiness targeted for 2028); vendor material specifications; NRC advanced manufacturing guidance. Cost $1.07M-$5.58M, 40.1-111.7 months (thread 3).
 - **What a new alloy or process is worth:** $14.4M a year. est.: about 24 debris-related failed assemblies a year worldwide (field: assemblies x failure rate x debris share) x 30 % avoided by a finer filter that a qualified strut-scale alloy and process allow x $2M each (power suppression, inspections and lost fuel value; one mid-cycle outage is about $10M on average) = $14.4M/yr
-- **What 40 % faster qualification is worth:** $37.1M. est.: 40% of the qualification time (40% x 75.89 months, thread 3's mid, 2,310 days) = 30.35 months sooner x $1,200,000/month (benefit / 12) + 20% of the qualification cost (20% x $3,326,070, thread 3's mid) = $37,090,970; time and cost from thread 3 qualification/cross-field/summary.csv @374a620 (issue 638); cuts from peralta2016
+- **What 40 % faster qualification is worth:** $37.1M. est.: 40% of the qualification time (40% x 75.89 months, thread 3's mid, 2,310 days) = 30.35 months sooner x $1,200,000/month (benefit / 12) + 20% of the qualification cost (20% x $3,326,070, thread 3's mid) = $37,090,970; time and cost from thread 3 qualification/cross-field/summary.csv @2b3bc42 (issue 638); cuts from peralta2016
 - **Evidence:** US loading primary (EIA); world total, prices and lead times estimates; assembly prices checked against two public fuel contracts.
 <!-- parts:end -->
 
@@ -414,7 +414,7 @@ because the high estimates are further from mid than the low ones.*
 - **E2 prices per segment** rest on trade-press ranges relayed by Edison, without a named article.
 - **N1:** Westinghouse's planned printed share at region reload. Comanche Peak's fuel vendor is inferred, not stated.
 - **I3:** the talus HDE's annual distribution number.
-- **Thread 3's file** (`374a620`) is its first draft. Rerun the build when it changes, and the qualification columns update.
+- **Thread 3's file** (`2b3bc42`) may still change. Rerun the build when it changes, and the qualification columns update.
 
 ## Sources
 
