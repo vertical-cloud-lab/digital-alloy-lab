@@ -112,6 +112,12 @@ Ties are broken in this order:
 
 Each row gives its reasons in `likelihood_reason` and `value_reason`.
 
+`confidence` says how far the row's claims were checked:
+
+- **verified:** every claim in the row was read in a source it links (for a paper, at least its abstract).
+- **partly verified:** some claim rests on a secondary source, on the target's own words, or on a fact no public
+  source gives. The row's `notes` say which.
+
 ## What the research found
 
 - **E2 has a regional buyer that already runs printed vanes.** Xcel Energy's Rocky Mountain Energy Center in
@@ -212,7 +218,7 @@ against these, and never a number the signer has not agreed to.
 
 ## Links
 
-All 140 source links in `loi_targets.yaml` were checked on 2026-12-23, along with the links in the templates, e-mails
+All 141 source links in `loi_targets.yaml` were checked on 2026-12-23, along with the links in the templates, e-mails
 and coverage notes. [`link_check.csv`](link_check.csv) has the result for each.
 
 - **Fixed:** three dead links (a patent gazette page, a removed brochure and a mistyped conference URL) were replaced.

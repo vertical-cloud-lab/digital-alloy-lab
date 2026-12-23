@@ -235,18 +235,22 @@ targets:
       fast creep and oxidation methods, and a joint case with a desktop printing lab.
     letter_they_provide: >-
       A letter of collaboration: stress-relaxation creep screening and oxidation tests of coupons the lab sends,
-      student effort, and introductions to ADAPT's member companies.
+      student effort, and introductions to ADAPT's member companies (among them ATI Specialty Alloys & Components
+      and EOS).
     likelihood: 4
     likelihood_reason: Intermountain West university with a public AM consortium; no BYU link documented.
     value: 3
     value_reason: A test and research partner for the burner alloy; it does not buy burners.
-    confidence: partly verified
+    confidence: verified
     sources:
       - https://adapt.mines.edu/about-adapt/
+      - https://adapt.mines.edu/membership/member-list/
       - https://hdl.handle.net/11124/180229
     notes: >-
       The thesis (2024) was read through its abstract on the Mines repository record, not in full. ADAPT's member list
-      was not read. The same group is the creep partner in the E2 row.
+      names founding members BAE Systems, Citrine Informatics, Faustson, Lockheed Martin and Manufacturer's Edge, and
+      members such as ATI Specialty Alloys & Components, EOS, Dyndrite and Lithoz America. The same group is the
+      creep partner in the E2 row.
 
   - part_id: E1-h2-burner
     target: ACES Delta (Chevron New Energies)
@@ -424,7 +428,7 @@ targets:
     likelihood_reason: Already partners with universities on printed hydrogen injectors; no regional link.
     value: 4
     value_reason: Makes industrial gas-turbine injectors and funds printed-injector research.
-    confidence: partly verified
+    confidence: verified
     sources:
       - https://www.osti.gov/servlets/purl/2483903
       - https://netl.doe.gov/sites/default/files/netl-file/24UTSR/24UTSR_Jacobs.pdf
@@ -1118,7 +1122,7 @@ targets:
     likelihood_reason: Intermountain West university with a public AM consortium; no BYU link documented.
     value: 4
     value_reason: Could run the creep screening that decides which alloys earn long rupture tests.
-    confidence: partly verified
+    confidence: verified
     sources:
       - https://adapt.mines.edu/about-adapt/
       - https://hdl.handle.net/11124/180229
@@ -1152,7 +1156,7 @@ targets:
     likelihood_reason: Utah, academic, and already testing printed metal in creep.
     value: 3
     value_reason: A screening partner; superalloy temperatures (above 900 C) may need furnace upgrades, and it is not a buyer.
-    confidence: partly verified
+    confidence: verified
     sources:
       - https://digitalcommons.usu.edu/etd2023/809
     notes: >-
@@ -2106,7 +2110,7 @@ targets:
     likelihood_reason: Utah, academic, with NEUP experience in fuel-bundle flows.
     value: 3
     value_reason: Supplies the hydraulic data node; it does not buy filters.
-    confidence: partly verified
+    confidence: verified
     sources:
       - https://www.osti.gov/servlets/purl/1329191
       - https://glc.ans.org/nureth-16/data/papers/Keynotelecturesmithrev.pdf

@@ -6,12 +6,13 @@ https://accessgudid.nlm.nih.gov/devices/00840067208458,loi_targets.yaml,ok,runne
 https://accessgudid.nlm.nih.gov/devices/08720246785968,loi_targets.yaml,ok,runner,200,2026-12-23
 "https://acnnewswire.com/press-release/english/63026/mitsubishi-power-concludes-licensing-agreement-with-aubert-&-duval,-leading-manufacturer-of-additive-manufacturing-metal-powders",loi_targets.yaml,ok,runner,200,2026-12-23
 https://adapt.mines.edu/about-adapt/,loi_targets.yaml,ok,runner,200,2026-12-23
+https://adapt.mines.edu/membership/member-list/,loi_targets.yaml,ok,"runner, plain GET with a browser user agent (the checker's request got 403); read the member names",200,2026-12-23
 https://bonezonepub.com/2022/02/08/innovasis-launches-3d-printed-stand-alone-titanium-alif-with-hanano-surface/,loi_targets.yaml,ok,runner,200,2026-12-23
 https://cordis.europa.eu/article/id/447634-gas-turbine-runs-with-100-green-hydrogen-a-world-first,loi_targets.yaml,ok,runner,200,2026-12-23
 https://dha.mil/News/2026/07/20/14/46/A-perfect-fit,loi_targets.yaml,ok,runner,200,2026-12-23
 https://digitalcommons.usu.edu/etd2023/809,loi_targets.yaml,ok,runner,200,2026-12-23
 https://doi.org/10.1051/e3sconf/202566301011,loi_targets.yaml,ok,"DOI metadata and Crossref abstract: Gas turbines performance improvement enabled by Additive Manufacturing (E3S Web of Conferences, 2025)",403,2026-12-23
-https://doi.org/10.1115/GT2020-14808,README.md loi_targets.yaml,ok,"DOI metadata and Crossref abstract: Metallurgical Evaluation of an Additively Manufactured Nickel-Base Superalloy for Gas Turbine Guide Vanes (ASME Turbo Expo 2020; EPRI and PSM authors)",403,2026-12-23
+https://doi.org/10.1115/GT2020-14808,README.md loi_targets.yaml,ok,DOI metadata and Crossref abstract: Metallurgical Evaluation of an Additively Manufactured Nickel-Base Superalloy for Gas Turbine Guide Vanes (ASME Turbo Expo 2020; EPRI and PSM authors),403,2026-12-23
 https://doi.org/10.1115/GT2023-102648,loi_targets.yaml,ok,"DOI metadata: GT2023-102648, Options for Improving Performance of Additively Manufactured Nickel-Base Superalloys for Gas Turbine Applications",403,2026-12-23
 https://doi.org/10.1115/GT2023-103771,loi_targets.yaml,ok,browser on the lab network (headless Chrome through the CubXL Pi),403,2026-12-23
 https://doi.org/10.1115/GT2024-122064,loi_targets.yaml,ok,DOI metadata and Crossref abstract: Design and Verification of a Fully Interchangeable Additively Manufactured Production Injector (ASME Turbo Expo 2024),403,2026-12-23
@@ -142,7 +143,7 @@ https://www.osti.gov/biblio/3002136,loi_targets.yaml,ok,runner,200,2026-12-23
 https://www.osti.gov/biblio/3002938,loi_targets.yaml,ok,runner,206,2026-12-23
 https://www.osti.gov/biblio/3413706,loi_targets.yaml,ok,runner,206,2026-12-23
 https://www.osti.gov/servlets/purl/1329191,loi_targets.yaml,ok,runner,206,2026-12-23
-https://www.osti.gov/servlets/purl/2483903,loi_targets.yaml,ok,runner,206,2026-12-23
+https://www.osti.gov/servlets/purl/2483903,loi_targets.yaml,ok,"lab network (BYU, through the CubXL Pi) on a second read; the runner's connection was reset. Read Solar Turbines as industry cost-share partner",206,2026-12-23
 https://www.osti.gov/servlets/purl/3018361,loi_targets.yaml,ok,runner,206,2026-12-23
 https://www.power-eng.com/gas/gas-turbines/mitsubishi-power-gas-turbines-delivered-to-intermountain-power-project-in-utah/,loi_targets.yaml,ok,fetch tool (title and date read),403,2026-12-23
 https://www.prnewswire.com/news-releases/siemens-to-supply-power-island-equipment-to-utah-124184654.html,loi_targets.yaml,ok,runner,200,2026-12-23
