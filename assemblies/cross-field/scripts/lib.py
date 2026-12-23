@@ -1,4 +1,5 @@
-"""Shared Blender helpers for the issue-571 assembly renders (DAL issue 568, thread 2).
+"""Shared Blender helpers for the issue-637 assembly renders (DAL issue 569, thread 2), copied from issue 571's
+(PR 598) and extended: field meshes, BodyParts3D anatomy, instancing, more materials.
 
 Units are meters. Every material carries two per-object controls, read in the shader from the object's
 custom properties, so one material serves many objects and both can be keyframed:
@@ -20,6 +21,11 @@ from mathutils import Matrix, Vector
 from mathutils.bvhtree import BVHTree
 
 AERO = os.environ.get("AERO_PARTS", "/tmp/aero")
+FIELD = os.environ.get("FIELD_MESHES", "/tmp/fieldmeshes/x")      # the three field releases, unzipped (read only)
+BP3D = os.environ.get("BP3D_OBJ", "/tmp/bp3d/obj")                # BodyParts3D 4.0 element OBJs (CC BY 4.0)
+REPO = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", ".."))
+VANE_STL = os.environ.get("VANE_STL", os.path.join(REPO, "assemblies", "cross-field", "vane",
+                          "psm-gtop7-abd900-am-row1-vane", "psm-gtop7-abd900-am-row1-vane.stl"))
 HL_COLOR = (1.0, 0.45, 0.08)
 GHOST_COLOR = (0.55, 0.78, 1.0)
 
@@ -303,6 +309,27 @@ def M(key):
         "lead": dict(color=(0.35, 0.36, 0.38), rough=0.6),
         "cfrp_panel": dict(color=(0.16, 0.17, 0.18), rough=0.4, coat=0.2),
         "honeycomb": dict(color=(0.36, 0.37, 0.38), metallic=0.5, rough=0.45),
+        "in718": dict(color=(0.60, 0.58, 0.55), metallic=1, rough=0.36),
+        "abd900": dict(color=(0.58, 0.55, 0.52), metallic=1, rough=0.40),
+        "tbc": dict(color=(0.86, 0.84, 0.78), rough=0.6),
+        "hastx": dict(color=(0.50, 0.48, 0.46), metallic=1, rough=0.45),
+        "oxide": dict(color=(0.32, 0.24, 0.20), metallic=0.6, rough=0.55),
+        "ss316": dict(color=(0.66, 0.67, 0.69), metallic=1, rough=0.25),
+        "zirc": dict(color=(0.58, 0.60, 0.62), metallic=1, rough=0.33),
+        "alu": dict(color=(0.75, 0.76, 0.78), metallic=1, rough=0.35),
+        "beryllium": dict(color=(0.45, 0.47, 0.50), metallic=1, rough=0.5),
+        "fuel_plate": dict(color=(0.52, 0.55, 0.58), metallic=1, rough=0.3),
+        "bone": dict(color=(0.86, 0.80, 0.66), rough=0.55),
+        "bone_cut": dict(color=(0.80, 0.55, 0.45), rough=0.6),
+        "cartilage": dict(color=(0.70, 0.78, 0.82), rough=0.35, coat=0.3),
+        "tooth": dict(color=(0.93, 0.91, 0.84), rough=0.25, coat=0.4),
+        "ti_cp": dict(color=(0.60, 0.59, 0.58), metallic=1, rough=0.32),
+        "ti_anod_gold": dict(color=(0.80, 0.66, 0.35), metallic=1, rough=0.3),
+        "ti_anod_blue": dict(color=(0.25, 0.40, 0.75), metallic=1, rough=0.3),
+        "peek": dict(color=(0.80, 0.74, 0.58), rough=0.5),
+        "foam": dict(color=(0.85, 0.80, 0.55), rough=0.9),
+        "water": dict(color=(0.35, 0.60, 0.80), rough=0.05, alpha=0.25),
+        "quartz": dict(color=(0.85, 0.90, 0.95), rough=0.02, alpha=0.15),
     }
     return material(key, **table[key])
 
@@ -522,6 +549,72 @@ def ring_array(make, n, radius, z=0.0, start=0.0, parent=None):
             ob.parent = parent
         out.append(ob)
     return out
+
+
+def import_obj(path, name, mat=None, scale=0.001, parent=None, smooth_angle=60, subdiv=0):
+    """Import one OBJ (BodyParts3D element files are in mm, Z up) as a single mesh object."""
+    before = set(bpy.data.objects)
+    bpy.ops.wm.obj_import(filepath=path, forward_axis="Y", up_axis="Z")
+    new = [o for o in bpy.data.objects if o not in before and o.type == "MESH"]
+    if len(new) > 1:
+        bpy.ops.object.select_all(action="DESELECT")
+        for o in new:
+            o.select_set(True)
+        bpy.context.view_layer.objects.active = new[0]
+        bpy.ops.object.join()
+    ob = new[0]
+    ob.name = name
+    me = ob.data
+    me.transform(Matrix.Scale(scale, 4))
+    if mat is not None:
+        me.materials.clear()
+        me.materials.append(mat)
+    me.shade_smooth()
+    try:
+        me.set_sharp_from_angle(angle=math.radians(smooth_angle))
+    except Exception:
+        pass
+    if subdiv:
+        md = ob.modifiers.new("subd", "SUBSURF")
+        md.levels = subdiv
+        md.render_levels = subdiv
+    ob["ghost"] = 0.0
+    ob["hl"] = 0.0
+    if parent is not None:
+        ob.parent = parent
+    return ob
+
+
+def instance(src, name, loc=(0, 0, 0), rot=(0, 0, 0), parent=None, scale=None):
+    """A linked duplicate of ``src`` (shares its mesh: cheap for hundreds of rods, vanes or plates)."""
+    ob = bpy.data.objects.new(name, src.data)
+    bpy.context.scene.collection.objects.link(ob)
+    ob.location = loc
+    ob.rotation_euler = rot
+    if scale is not None:
+        ob.scale = scale
+    ob["ghost"] = 0.0
+    ob["hl"] = 0.0
+    if parent is not None:
+        ob.parent = parent
+    return ob
+
+
+def mesh_bounds(ob):
+    vs = [v.co for v in ob.data.vertices]
+    mn = Vector((min(v.x for v in vs), min(v.y for v in vs), min(v.z for v in vs)))
+    mx = Vector((max(v.x for v in vs), max(v.y for v in vs), max(v.z for v in vs)))
+    return mn, mx
+
+
+def recenter(ob, where="center"):
+    """Move the mesh so its bbox center (or bottom center, ``where='bottom'``) is at the object origin."""
+    mn, mx = mesh_bounds(ob)
+    c = (mn + mx) / 2
+    if where == "bottom":
+        c.z = mn.z
+    ob.data.transform(Matrix.Translation(-c))
+    return c
 
 
 # ---------------------------------------------------------------------------------------- assemblies
