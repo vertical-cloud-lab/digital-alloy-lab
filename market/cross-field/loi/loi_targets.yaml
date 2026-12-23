@@ -796,8 +796,9 @@ targets:
       - https://www.sgs.com/en/news/2026/01/sgs-successfully-closes-applied-technical-services-acquisition
     notes: >-
       The accreditation and the cage clearance it supported are the lab's own claims and were not checked against a
-      certificate. Whether Empirical's consulting group moved to ATS with the lab was not found. Address the letter to
-      ATS Colorado Springs. Put any quoted test rate in the private folder, not here.
+      certificate (A2LA's directory needs a browser). ATS's August 2025 post also refers to the Colorado Springs lab's
+      ISO/IEC 17025:2017 scope of accreditation. Whether Empirical's consulting group moved to ATS with the lab was
+      not found. Address the letter to ATS Colorado Springs. Put any quoted test rate in the private folder, not here.
 
   - part_id: I1-interbody-cage
     target: 3D Systems
