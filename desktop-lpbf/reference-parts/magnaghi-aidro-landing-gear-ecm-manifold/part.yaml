@@ -1,0 +1,187 @@
+slug: magnaghi-aidro-landing-gear-ecm-manifold
+part: Landing-gear Emergency Control Module hydraulic manifold, LPBF AlSi10Mg (Magnaghi Aeronautica / Aidro, MANUELA)
+catalog_id: magnaghi-aidro-landing-gear-ecm-manifold
+generated_utc: '2026-12-13T07:00:31Z'
+fidelity:
+  grade: C
+  reason: topology (a valve housing, a four-bolt flanged port, six fitting ports joined by tubular channel walls,
+    mounting tabs) from the CC BY figures of S1 (figs. 1, 5a, 6b), scaled from the stated 7 mm channel and 5 mm
+    skin; node positions are read from an isometric view, about +-20 %.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: LPBF
+material: AlSi10Mg
+sources:
+  S1:
+    title: Design and qualification of an additively manufactured manifold for aircraft landing gears applications
+      (M. Arena, P. Ambrogiani, V. Raiola, F. Bocchetto, T. Tirelli, M. Castaldo)
+    org: Aerospace 10(1):69 (MDPI)
+    date: '2023'
+    url: https://doi.org/10.3390/aerospace10010069
+    license: CC BY 4.0
+    used_for: duct redesign (fig. 1), FE model of the AM manifold (fig. 5a), inner channels (fig. 6b); 7 mm maximum
+      channel, 5 mm initial skin, self-supporting circular channels up to 10 mm; EOS M290 AlSi10Mg; 207 bar operating,
+      310.5 bar proof, 517.5 bar burst; > 40 % lighter than the 2024-billet manifold
+  S2:
+    title: 'Novel aluminum alloy tailored for additive manufacturing: structural characterization and qualification
+      perspectives'
+    org: Applied Sciences 14:4647 (MDPI)
+    date: '2024'
+    url: https://doi.org/10.3390/app14114647
+    license: CC BY 4.0 (text only used)
+    used_for: the follow-on in a high-strength AM aluminum alloy (catalog row)
+dimensions:
+  chan_dia:
+    value: 7.0
+    unit: mm
+    source: 'S1 sec. 2 (stated): maximum internal channel diameter'
+    uncertainty: ''
+  skin:
+    value: 5.0
+    unit: mm
+    source: 'S1 sec. 2 (stated): typical initial metal thickness around the channels'
+    uncertainty: +0/+40 %
+    note: 'S1: thickened by up to about 40 % or ribbed where needed'
+  tube_od:
+    value: 17.0
+    unit: mm
+    source: 'S1: 7 mm channel + 2 x 5 mm skin (derived)'
+    uncertainty: +-2
+  boss_od:
+    value: 25.0
+    unit: mm
+    source: S1 fig. 5a, scaled from the 17 mm tube OD (7 mm channel + 2 x 5 mm skin) at about 0.21 mm/px
+    uncertainty: +-20 %
+    note: fitting-port bosses
+  port_bore:
+    value: 14.3
+    unit: mm
+    source: 'est.: 9/16-18 UNJF (AS5202 -6) port minor size; S1 fig. 5a shows threaded port bores'
+    uncertainty: +-3
+  port_depth:
+    value: 18.0
+    unit: mm
+    source: 'est.: typical -6 port depth'
+    uncertainty: +-4
+  valve_od:
+    value: 44.0
+    unit: mm
+    source: S1 fig. 5a, scaled from the 17 mm tube OD (7 mm channel + 2 x 5 mm skin) at about 0.21 mm/px; the large
+      valve housing
+    uncertainty: +-20 %
+  valve_bore:
+    value: 32.0
+    unit: mm
+    source: S1 fig. 5a, scaled from the 17 mm tube OD (7 mm channel + 2 x 5 mm skin) at about 0.21 mm/px
+    uncertainty: +-20 %
+  valve_len:
+    value: 46.0
+    unit: mm
+    source: S1 fig. 5a, scaled from the 17 mm tube OD (7 mm channel + 2 x 5 mm skin) at about 0.21 mm/px
+    uncertainty: +-20 %
+  flange_w:
+    value: 40.0
+    unit: mm
+    source: S1 fig. 5a, scaled from the 17 mm tube OD (7 mm channel + 2 x 5 mm skin) at about 0.21 mm/px; four-bolt
+      flanged port
+    uncertainty: +-20 %
+  flange_t:
+    value: 7.0
+    unit: mm
+    source: S1 fig. 5a, scaled from the 17 mm tube OD (7 mm channel + 2 x 5 mm skin) at about 0.21 mm/px
+    uncertainty: +-30 %
+  flange_bolt:
+    value: 5.0
+    unit: mm
+    source: 'est.: four bolts of a small flanged port (fig. 5a shows four holes)'
+    uncertainty: +-1
+  lug_hole:
+    value: 5.0
+    unit: mm
+    source: 'est.: mounting tabs (fig. 5a shows small tabs with holes)'
+    uncertainty: +-1.5
+  p_op:
+    value: 207
+    unit: bar
+    source: 'S1 sec. 4 (stated): DOP'
+    uncertainty: ''
+  p_proof:
+    value: 310.5
+    unit: bar
+    source: 'S1 (stated): 1.5 x DOP, 2 min'
+    uncertainty: ''
+  p_burst:
+    value: 517.5
+    unit: bar
+    source: 'S1 (stated): 2.5 x DOP, 3 s'
+    uncertainty: ''
+plausible_features:
+- 'the 3D node positions: read from one isometric view (fig. 5a) and the inner-channel plot (fig. 6b); straight
+  channel runs stand in for the smooth curved ducts of fig. 1c'
+- port thread size (-6 / 9/16-18) and depth
+- the flange's bolt pattern and the mounting tabs
+pins_down:
+- 7 mm maximum channel bore and 5 mm initial skin, i.e. 17 mm tube walls (S1)
+- 'the topology: tubular conformal channel walls between port bosses, one large valve housing and a four-bolt flanged
+  port (S1 fig. 5a); auxiliary drillings and plugs of the billet design removed (S1 fig. 1)'
+- 'pressures: 207 bar operating, 310.5 bar proof, 517.5 bar burst (S1)'
+still_guessed:
+- overall size within about +-20 %
+- which ports are pressure, return and actuator lines
+- valve cartridge internals
+model:
+  bbox_mm:
+  - 202.0
+  - 101.5
+  - 98.0
+  volume_mm3: 158017.8
+  valid_solid: true
+  mass_g_in_original_material: 421.9
+  mass_g_in_AlSi10Mg: 421.9
+  stl_triangles: 11084
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.1122
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 202.0
+      - 101.5
+      height_mm: 98.0
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.1531
+      up_axis: z
+      footprint_dia_mm: 206.12
+      height_mm: 98.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.1015
+      up_axis: y
+      footprint_dia_mm: 205.01
+      height_mm: 101.5
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.1531
+  fine_features:
+  - 'smallest channel/hole 0.766 mm at 0.153 scale: near FT-1''s resolution (< 0.8 mm, est.)'
+  verdict: does not fit full size; best is 0.153x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: magnaghi-aidro-landing-gear-ecm-manifold.step
+  stl: magnaghi-aidro-landing-gear-ecm-manifold.stl
+  render: render.png
+section_suggestion: one port boss with its 17 mm channel tube and a 7 mm channel, full size, lying along the tube
+  (about 60 x 25 x 17 mm), fits the T3 plate's 11 mm builds only as a half-tube; use the D40 plate for a full-round
+  17 mm tube stub
+committed_images:
+- file: ref-fig5a-manifold-fe-model.jpg
+  source: S1
+  license: CC BY 4.0 (Arena et al., Aerospace 2023, 10, 69, fig. 5a)
+  shows: 'FE model of the AM manifold: valve housing, flanged port, port bosses and tubular channel walls'
+- file: ref-fig1-duct-redesign.jpg
+  source: S1
+  license: CC BY 4.0 (Arena et al., Aerospace 2023, 10, 69, fig. 1a-b)
+  shows: duct network of the billet manifold and the plugs/drillings removed in the AM redesign

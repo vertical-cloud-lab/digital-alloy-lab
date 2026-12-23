@@ -1,0 +1,191 @@
+slug: arianegroup-vulcain-2-1-gg-injector-head
+part: Vulcain 2 / 2.1 gas-generator injector head, one-piece SLM (form-fit-function copy, ArianeGroup)
+catalog_id: arianegroup-vulcain-2-1-gg-injector-head
+generated_utc: '2026-12-13T06:24:20Z'
+fidelity:
+  grade: D
+  reason: shape and proportions read from the photo of the printed head (S1 Fig. 7), but no dimension or scale reference
+    is published, so the absolute size (230 mm flange) is an estimate (+-30 %); the internal manifolds and elements
+    are plausible only.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: LPBF
+material: IN718
+sources:
+  S1:
+    title: Design and testing of liquid rocket engine injectors for additive manufacturing (EUCASS2017-306)
+    org: Airbus Safran Launchers (Soller et al.)
+    date: '2017'
+    url: https://www.eucass.eu/doi/EUCASS2017-306.pdf
+    license: copyrighted, cited only
+    used_for: 'Sec. 2.4: the Vulcain 2 GG injector printed by SLM with orifices, recess and interfaces unchanged
+      (form, fit, function); Fig. 7 photo of the printed head (shape and proportions read here) and on the P8 bench;
+      Fig. 8 the redesigned Vulcain 2.1 head; both hot-fired 2015 and 2016; IN718 and 316L material program'
+  S2:
+    title: Vulcain 2.1 test fired, 3D printed rocket engine parts lift off 2020
+    org: 3D Printing Industry
+    date: '2018-01-25'
+    url: https://3dprintingindustry.com/news/vulcain-2-1-test-fired-3d-printed-rocket-engine-parts-lift-off-2020-127970/
+    license: copyrighted, cited only
+    used_for: the Vulcain 2.1 with a printed gas generator test-fired at DLR Lampoldshausen
+dimensions:
+  flange_od:
+    value: 230.0
+    unit: mm
+    source: 'est.: absolute scale not published; set for a gas generator of about 10 kg/s LOX/LH2 (est.) and checked
+      against the bench photo in S1 Fig. 7'
+    uncertainty: +-30 %
+  flange_t:
+    value: 16.1
+    unit: mm
+    source: S1 Fig. 7, flange thickness about 0.07 x its OD
+    uncertainty: +-30 %
+  bolts:
+    value: 36
+    unit: count
+    source: S1 Fig. 7, about 18 holes on the visible half
+    uncertainty: +-4
+  bolt_d:
+    value: 9.0
+    unit: mm
+    source: 'est.: M8 clearance; S1 Fig. 7 holes about 0.04 x the OD'
+    uncertainty: +-2 mm
+  body_od:
+    value: 193.2
+    unit: mm
+    source: S1 Fig. 7, dome body about 0.84 x the flange OD
+    uncertainty: +-10 %
+  body_h:
+    value: 59.800000000000004
+    unit: mm
+    source: S1 Fig. 7, body height above the flange about 0.26 x the OD
+    uncertainty: +-20 %
+  top_flat_d:
+    value: 103.5
+    unit: mm
+    source: S1 Fig. 7, recessed flat top about 0.45 x the OD
+    uncertainty: +-10 %
+  elements:
+    value: 13
+    unit: count
+    source: 'S1 Fig. 7: a ring of about 12 round features around a central boss on the top, read as element caps
+      (count not stated)'
+    uncertainty: +-4
+  element_ring_d:
+    value: 69.0
+    unit: mm
+    source: S1 Fig. 7
+    uncertainty: +-10 %
+  port_flange_od:
+    value: 69.0
+    unit: mm
+    source: S1 Fig. 7, inlet flanges about 0.30 x the OD
+    uncertainty: +-15 %
+  port_bolts:
+    value: 8
+    unit: count
+    source: S1 Fig. 7 (8 holes on each inlet flange)
+    uncertainty: exact as seen
+  port_angle:
+    value: 55.0
+    unit: deg
+    source: S1 Fig. 7, the two inlets about +-55 deg either side of the viewer, read as opposite (110 deg apart
+      is equally possible)
+    uncertainty: +-20 deg
+  port_tilt:
+    value: 25.0
+    unit: deg
+    source: S1 Fig. 7, inlet faces tilted about 25 deg up from vertical
+    uncertainty: +-10 deg
+  igniter_boss_d:
+    value: 16.1
+    unit: mm
+    source: S1 Fig. 7, central boss
+    uncertainty: +-30 %
+  face_t:
+    value: 10.0
+    unit: mm
+    source: 'est.: injector face plate'
+    uncertainty: +-4 mm
+  wall:
+    value: 4.0
+    unit: mm
+    source: 'est.: dome wall'
+    uncertainty: +-1.5 mm
+  element_lox_bore:
+    value: 4.0
+    unit: mm
+    source: 'est.: LOX post bore'
+    uncertainty: unknown
+  element_annulus_od:
+    value: 9.0
+    unit: mm
+    source: 'est.: hydrogen annulus outer diameter'
+    uncertainty: unknown
+  element_post_od:
+    value: 7.0
+    unit: mm
+    source: 'est.: LOX post outer diameter'
+    uncertainty: unknown
+plausible_features:
+- 'internal layout: hydrogen torus manifold, central oxygen dome, 13 coax elements (12 on a ring plus one at the
+  center), element sizes'
+- which inlet feeds which manifold
+- 'IN718: S1''s material program covers IN718 and 316L; the flight head''s alloy is not stated'
+pins_down:
+- 'the topology: a domed head on a bolted flange with two flanged inlet necks and a central igniter boss, all one
+  piece (S1 Fig. 7)'
+- proportions of flange, dome, top flat and inlet flanges (S1 Fig. 7, +-10-20 %)
+- interfaces identical to the flight hardware (S1 Sec. 2.4)
+still_guessed:
+- absolute scale
+- element count and pattern (S1 says orifices and recess lengths are unchanged from the flight design, not what
+  they are)
+- the inlet positions on the far side
+model:
+  bbox_mm:
+  - 232.043
+  - 274.523
+  - 117.419
+  volume_mm3: 1051497.4
+  valid_solid: true
+  mass_g_in_original_material: 8611.8
+  mass_g_in_AlSi10Mg: 2807.5
+  stl_triangles: 21676
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.0939
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 231.76
+      - 274.39
+      height_mm: 117.14
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.1163
+      up_axis: z
+      footprint_dia_mm: 307.75
+      height_mm: 117.14
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.0676
+      up_axis: z
+      footprint_dia_mm: 307.75
+      height_mm: 117.14
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.1163
+  fine_features:
+  - 'smallest wall 0.116 mm at 0.116 scale: BELOW FT-1''s resolution (< 0.2 mm, est.)'
+  - 'smallest channel/hole 0.465 mm at 0.116 scale: near FT-1''s resolution (< 0.8 mm, est.)'
+  verdict: does not fit full size; best is 0.116x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: arianegroup-vulcain-2-1-gg-injector-head.step
+  stl: arianegroup-vulcain-2-1-gg-injector-head.stl
+  render: render.png
+section_suggestion: a 36 mm-diameter core of the face plate with the central element and igniter bore, 15 mm tall,
+  on the D40 plate

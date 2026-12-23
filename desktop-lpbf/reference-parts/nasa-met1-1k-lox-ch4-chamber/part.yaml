@@ -1,0 +1,237 @@
+slug: nasa-met1-1k-lox-ch4-chamber
+part: NASA MSFC MET1 1K lbf LOX/methane regeneratively cooled chamber (one-piece LPBF GRCop-84, welded inlet manifold)
+catalog_id: nasa-met1-1k-lox-ch4-chamber
+generated_utc: '2026-12-13T05:17:24Z'
+fidelity:
+  grade: C
+  reason: bore (3 in), chamber pressure (350 psia) and thrust (1K lbf) are stated in S2 Table 1 and text; the throat
+    follows with an estimated Cf; L*, nozzle, channels and manifolds are typical or plausible.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: LPBF
+material: GRCop-84
+sources:
+  S1:
+    title: Additive Manufacturing of Liquid Rocket Engine Combustion Devices (AIAA 2018-4625)
+    org: AIAA (NASA MSFC authors)
+    date: '2018'
+    url: https://doi.org/10.2514/6.2018-4625
+    license: copyrighted, cited only
+    used_for: MET1 chamber figures pp. 16-19 (the same text as the NTRS copy S2)
+  S2:
+    title: 'Additive Manufacturing of Liquid Rocket Engine Combustion Devices: A Summary of Process Developments
+      and Hot-Fire Testing Results (AIAA-2018-4625, NTRS copy)'
+    org: NASA MSFC
+    date: '2018'
+    url: https://ntrs.nasa.gov/citations/20180006344
+    license: US-gov public domain
+    used_for: 'Table 1: PH127 (MET1) injector, Inconel 625, 32 shear-coax elements, Dc 3 in, 350 psia; MET1 text;
+      Fig. 18'
+  S3:
+    title: Development and Hot-fire Testing of Additively Manufactured Copper Combustion Chambers for Liquid Rocket
+      Engine Applications (AIAA-2017-4670)
+    org: NASA MSFC / GRC
+    date: '2017'
+    url: https://ntrs.nasa.gov/citations/20170008950
+    license: US-gov public domain
+    used_for: 'MET1 text and Fig. 21 concept image: one-piece chamber, SLM Inconel 625 injector'
+dimensions:
+  thrust:
+    value: 1000
+    unit: lbf
+    source: 'S2/S3: 1K lbf class (stated)'
+    uncertainty: nominal
+  Dc:
+    value: 76.19999999999999
+    unit: mm
+    source: 'S2 Table 1, PH127 (MET1) injector: Dc 3 in (stated)'
+    uncertainty: +-0.05 in
+  pc:
+    value: 350
+    unit: psia
+    source: S2 Table 1, PH127 (stated)
+    uncertainty: nominal
+  cf:
+    value: 1.4
+    unit: '-'
+    source: 'est.: sea-level test at 350 psia, short nozzle'
+    uncertainty: +-0.07
+  Dt:
+    value: 40.94
+    unit: mm
+    source: 'derived: At = F / (Cf Pc)'
+    uncertainty: +-3 % (from Cf)
+  Lstar:
+    value: 1016.0
+    unit: mm
+    source: 'est.: typical LOX/CH4 L*'
+    uncertainty: 35-50 in
+  eps:
+    value: 3.0
+    unit: '-'
+    source: 'est.: short sea-level nozzle'
+    uncertainty: +-1
+  bell_theta_n:
+    value: 28.0
+    unit: deg
+    source: est.
+    uncertainty: ''
+  bell_theta_e:
+    value: 12.0
+    unit: deg
+    source: est.
+    uncertainty: ''
+  bell_len_frac:
+    value: 0.8
+    unit: '-'
+    source: 'est.: 80 % bell'
+    uncertainty: ''
+  conv_half_angle:
+    value: 30.0
+    unit: deg
+    source: 'est.: typical; the NASA photos show a short, steep convergence'
+    uncertainty: +-5 deg
+  R1_over_Rt:
+    value: 1.0
+    unit: '-'
+    source: 'est.: barrel-to-cone blend radius over throat radius'
+    uncertainty: 0.5-1.5
+  R2_over_Rt:
+    value: 1.5
+    unit: '-'
+    source: 'est.: Rao convention'
+    uncertainty: ''
+  Rd_over_Rt:
+    value: 0.382
+    unit: '-'
+    source: 'est.: Rao convention'
+    uncertainty: ''
+  hot_wall:
+    value: 0.9
+    unit: mm
+    source: est.
+    uncertainty: +-0.3
+  chan_h:
+    value: 2.5
+    unit: mm
+    source: est.
+    uncertainty: unknown
+  outer_wall:
+    value: 2.5
+    unit: mm
+    source: est.
+    uncertainty: +-1
+  chan_w_barrel:
+    value: 1.8
+    unit: mm
+    source: 'est.: narrows to about 1.1 mm at the throat'
+    uncertainty: unknown
+  chan_count:
+    value: 48
+    unit: count
+    source: plausible, not published
+    uncertainty: unknown
+  manifold_w:
+    value: 12.0
+    unit: mm
+    source: est.
+    uncertainty: +-4
+  manifold_h:
+    value: 9.0
+    unit: mm
+    source: est.
+    uncertainty: +-3
+  fwd_flange_od:
+    value: 139.7
+    unit: mm
+    source: 'est.: injector flange'
+    uncertainty: +-0.75 in
+  fwd_flange_t:
+    value: 15.239999999999998
+    unit: mm
+    source: est.
+    uncertainty: +-0.2 in
+  aft_flange_od:
+    value: 118.9
+    unit: mm
+    source: 'est.: welded inlet-manifold ring, exit OD + 24 mm'
+    uncertainty: +-8
+  aft_flange_t:
+    value: 10.0
+    unit: mm
+    source: est.
+    uncertainty: +-4
+  bolts:
+    value: 12
+    unit: count
+    source: est.
+    uncertainty: +-4
+  bolt_hole:
+    value: 8.382
+    unit: mm
+    source: 'est.: 5/16 in bolts'
+    uncertainty: ''
+  L_cyl:
+    value: 266.8
+    unit: mm
+    source: derived from the L* above on this contour
+    uncertainty: follows L*
+plausible_features:
+- 48 channels (1.8 mm wide at the barrel, about 1.1 mm at the throat, 2.5 mm tall, 0.9 mm hot wall); the later scalloped
+  hot wall (S2) is not drawn
+- manifold sections, flange sizes and bolt counts
+- nozzle area ratio 3 and bell shape
+pins_down:
+- 'bore 3.0 in at 350 psia and 1,000 lbf: throat 1.61 in, contraction ratio 3.46'
+- 'one piece, 356 mm long with L* 40 in: short enough to print in one piece (S2), unlike META4'
+- the inlet manifold is a separate GRCop-84 print welded on (S2)
+still_guessed:
+- Cf (so the throat, +-3 %)
+- L* and all lengths
+- channel count and sizes
+model:
+  bbox_mm:
+  - 139.832
+  - 139.899
+  - 356.084
+  volume_mm3: 652496.6
+  valid_solid: true
+  mass_g_in_original_material: 5748.5
+  mass_g_in_AlSi10Mg: 1742.2
+  stl_triangles: 24688
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.0788
+      up_axis: x
+      turn_deg: 0.0
+      footprint_mm:
+      - 139.63
+      - 355.84
+      height_mm: 139.57
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.0945
+      up_axis: y
+      footprint_dia_mm: 378.73
+      height_mm: 139.63
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.0549
+      up_axis: y
+      footprint_dia_mm: 378.73
+      height_mm: 139.63
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.0945
+  fine_features:
+  - 'smallest wall 0.0851 mm at 0.0945 scale: BELOW FT-1''s resolution (< 0.2 mm, est.)'
+  - 'smallest channel/hole 0.0954 mm at 0.0945 scale: BELOW FT-1''s resolution (< 0.4 mm, est.)'
+  verdict: does not fit full size; best is 0.0945x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: nasa-met1-1k-lox-ch4-chamber.step
+  stl: nasa-met1-1k-lox-ch4-chamber.stl
+  render: render.png
+section_suggestion: a 10 mm-tall slice of the throat wall (a 120 deg arc) on the T3 plate

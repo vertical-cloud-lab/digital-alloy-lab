@@ -1,0 +1,155 @@
+slug: nasa-gsfc-astro-h-adr-reentrant-tube
+part: ASTRO-H ADR thermal-switch reentrant tube, DMLS Ti-6Al-4V (NASA GSFC, flight spare)
+catalog_id: nasa-gsfc-astro-h-adr-reentrant-tube
+generated_utc: '2026-12-13T05:10:51Z'
+fidelity:
+  grade: D
+  reason: proportions (three concentric walls, ring ratios, length 3.15 x OD) are read from NASA's photo and CT
+    (S1 Figs. 5 and 15), but no dimension is published and the only scale is a hand, which bounds the OD to roughly
+    25-70 mm; a 40 mm OD is drawn.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: LPBF (DMLS, outside vendor)
+material: Ti-6Al-4V
+sources:
+  S1:
+    title: Nondestructive Evaluation of Additive Manufacturing State-of-the-Discipline Report
+    org: NASA (Waller, Parker, Hodges, Burke, Walker); images courtesy of GSFC
+    date: 2014-11
+    url: https://ntrs.nasa.gov/citations/20140016447
+    license: US government work, NTRS PUBLIC_USE_PERMITTED
+    used_for: 'p. 8: Ti-6Al-4V reentrant tube for a cryogenic thermal switch in the ASTRO-H ADR, a flight spare,
+      an order of magnitude cheaper and two weeks vs three months; Fig. 5 photo (end view held in a hand); Fig.
+      15 CT (indexing seam; half-section showing three concentric walls); Fig. 20 penetrant indications'
+  S2:
+    title: Heat Switches Providing Low-Activation Power and Quick-Switching Time for Use in Cryogenic Multi-Stage
+      Refrigerators
+    org: NASA GSFC (Kimball, Shirron)
+    date: 2011-06
+    url: https://ntrs.nasa.gov/citations/20180001194
+    license: US government work, NTRS GOV_PUBLIC_USE_PERMITTED
+    used_for: the gas-gap switch's charcoal getter is thermally stood off from the rest of the getter assembly by
+      a thin reentrant titanium tube, so a fraction of a milliwatt activates the switch
+dimensions:
+  outer_od:
+    value: 40.0
+    unit: mm
+    source: 'est.: S1 Fig. 5, the tube held between thumb and index finger is wider than a fingertip and below about
+      70 mm (the fingertip and nail, cut by the frame, bound the scale)'
+    uncertainty: +-15 mm
+    note: sets every other size through the ratios below
+  length_ratio:
+    value: 3.15
+    unit: x OD
+    source: S1 Fig. 15 right, CT half section 526 px long by 167 px wide
+    uncertainty: +-0.15
+  middle_od_ratio:
+    value: 0.8260869565217391
+    unit: x OD
+    source: S1 Fig. 5, middle ring 190 px vs outer 230 px
+    uncertainty: +-0.02
+  inner_od_ratio:
+    value: 0.6695652173913044
+    unit: x OD
+    source: S1 Fig. 5, inner ring 154 px vs outer 230 px
+    uncertainty: +-0.02
+  wall:
+    value: 1.0
+    unit: mm
+    source: S1 Fig. 15 right, walls about 3 % of the OD in the CT; the end-face rings in Fig. 5 read 2-5 % (est.)
+    uncertainty: +-0.4 mm
+  bridge_thk:
+    value: 2.0
+    unit: mm
+    source: plausible end joint that folds the path (S1 Fig. 15 shows joined ends, not their size)
+    uncertainty: unknown
+  bridge_recess:
+    value: 3.0
+    unit: mm
+    source: 'plausible: joints recessed so both gaps look open at the end face, as in S1 Fig. 5'
+    uncertainty: unknown
+  foot_od_ratio:
+    value: 1.15
+    unit: x OD
+    source: S1 Fig. 15 right, walls flare into a foot at one end (est. size)
+    uncertainty: +-0.05
+  foot_thk:
+    value: 2.0
+    unit: mm
+    source: est.
+    uncertainty: +-1 mm
+  inner_overhang:
+    value: 3.0
+    unit: mm
+    source: S1 Fig. 15 right, the inner wall's tabs stand above the outer walls
+    uncertainty: +-1.5 mm
+plausible_features:
+- 'the end joints: the middle tube joined to the outer at one end and to the inner at the other, each recessed 3
+  mm (the topology a reentrant tube needs; S1 shows joined ends but not their form)'
+- the foot flange size
+- a uniform 1.0 mm wall on all three tubes
+pins_down:
+- 'topology: three concentric Ti-6Al-4V tubes printed as one part, giving a folded (reentrant) conduction path in
+  a short length (S1 Figs. 5, 15; S2 explains why: thermal stand-off)'
+- 'ring ratios at the end face: middle/outer 0.83, inner/outer 0.67, inner bore about 0.62 x OD (S1 Fig. 5)'
+- length about 3.15 x the OD (S1 Fig. 15)
+- a printing seam along the inner wall (indexing seam, S1 Figs. 15 and 20)
+still_guessed:
+- absolute size (OD 25-70 mm; 40 mm drawn)
+- wall thickness (1.0 mm +-0.4)
+- whether this is the getter's stand-off tube (S2) or another reentrant member of the switch
+model:
+  bbox_mm:
+  - 46.032
+  - 46.032
+  - 129.025
+  volume_mm3: 40321.4
+  valid_solid: true
+  mass_g_in_original_material: 178.6
+  mass_g_in_AlSi10Mg: 107.7
+  stl_triangles: 3696
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.2391
+      up_axis: x
+      turn_deg: 0.0
+      footprint_mm:
+      - 46.0
+      - 129.0
+      height_mm: 46.0
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.2664
+      up_axis: x
+      footprint_dia_mm: 134.41
+      height_mm: 46.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.1548
+      up_axis: x
+      footprint_dia_mm: 134.41
+      height_mm: 46.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.2664
+  fine_features:
+  - 'smallest wall 0.266 mm at 0.266 scale: near FT-1''s resolution (< 0.4 mm, est.)'
+  - 'smallest channel/hole 0.567 mm at 0.266 scale: near FT-1''s resolution (< 0.8 mm, est.)'
+  verdict: does not fit full size; best is 0.266x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: nasa-gsfc-astro-h-adr-reentrant-tube.step
+  stl: nasa-gsfc-astro-h-adr-reentrant-tube.stl
+  render: render.png
+section_suggestion: the bottom 11 mm of the tube (foot, three walls and the inner bridge; 46 mm OD) on the T3 plate
+committed_images:
+- file: ref-ntrs-20140016447-fig5.jpg
+  source: S1
+  license: US government work, public use permitted (NTRS); photo courtesy of GSFC
+  shows: S1 Fig. 5, the printed reentrant tube seen end-on, held in a hand
+- file: ref-ntrs-20140016447-fig15.jpg
+  source: S1
+  license: US government work, public use permitted (NTRS); images courtesy of GSFC
+  shows: S1 Fig. 15, CT of the indexing seam (left) and a half section showing the three walls (right)

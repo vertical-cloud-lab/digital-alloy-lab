@@ -1,0 +1,120 @@
+slug: hypersonix-dart-ae-airframe
+part: Hypersonix DART AE airframe (3 m envelope)
+catalog_id: hypersonix-dart-ae-airframe
+generated_utc: '2026-12-13T03:53:01Z'
+fidelity:
+  grade: D
+  reason: only the 3 m length and the all-printed claim are stated (S1); the outline is a plausible hypersonic wedge
+    body with swept wing-body blend.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: Metal AM (process not stated)
+material: High-temperature alloys; Inconel 718 reported for the printed engine (trade press)
+sources:
+  S1:
+    title: DART AE
+    org: Hypersonix
+    date: '2026'
+    url: https://hypersonix.com/dart-ae/
+    license: copyrighted, cited only
+    used_for: stated length (3 m) and mass; the first entirely 3D-printed airframe of a hypersonic launch vehicle
+  S2:
+    title: Cassowary Vex mission success
+    org: US Defense Innovation Unit
+    date: '2026'
+    url: https://diu.mil/latest/cassowary-vex-mission-success-diu-achieves-suborbital-launch-of-hypersonic
+    license: US-gov public domain
+    used_for: mission summary (search summary only)
+dimensions:
+  length:
+    value: 3000.0
+    unit: mm
+    source: S1 (stated 3 m; trade press gives 3.5 m)
+    uncertainty: +-500 mm
+  body_w:
+    value: 420.0
+    unit: mm
+    source: 'est.: fuselage width'
+    uncertainty: +-40 %
+  body_h:
+    value: 260.0
+    unit: mm
+    source: 'est.: fuselage height'
+    uncertainty: +-40 %
+  span:
+    value: 900.0
+    unit: mm
+    source: 'est.: wing span'
+    uncertainty: +-40 %
+  wall:
+    value: 3.0
+    unit: mm
+    source: 'est.: printed skin'
+    uncertainty: unknown
+  duct_w:
+    value: 140.0
+    unit: mm
+    source: 'est.: scramjet flowpath width'
+    uncertainty: +-50 %
+  duct_h:
+    value: 70.0
+    unit: mm
+    source: est.
+    uncertainty: +-50 %
+  nose_len:
+    value: 900.0
+    unit: mm
+    source: 'est.: forebody ramp length'
+    uncertainty: +-40 %
+plausible_features:
+- body 420 x 260 mm, 900 mm span, 3 mm skin, a through-flow duct
+- all outlines (the OEM photos are copyrighted and not used)
+pins_down:
+- 3 m overall length (3.5 m in some trade press)
+still_guessed:
+- everything but the length
+model:
+  bbox_mm:
+  - 3000.0
+  - 420.0
+  - 260.0
+  volume_mm3: 9881008.7
+  valid_solid: true
+  mass_g_in_original_material: null
+  mass_g_in_AlSi10Mg: 26382.3
+  stl_triangles: 44
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.0374
+      up_axis: z
+      turn_deg: 20.0
+      footprint_mm:
+      - 2890.9
+      - 1223.4
+      height_mm: 260.0
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.0119
+      up_axis: y
+      footprint_dia_mm: 3004.62
+      height_mm: 420.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.0069
+      up_axis: y
+      footprint_dia_mm: 3004.62
+      height_mm: 420.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: T3 (112 x 51 mm, 11 mm tall)
+  best_scale: 0.0374
+  fine_features:
+  - 'smallest wall 0.112 mm at 0.0374 scale: BELOW FT-1''s resolution (< 0.2 mm, est.)'
+  verdict: does not fit full size; best is 0.0374x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section)
+files:
+  step: hypersonix-dart-ae-airframe.step
+  stl: hypersonix-dart-ae-airframe.stl
+  render: render.png
+section_suggestion: a 40 x 40 mm patch of the 3 mm skin with one rib (full size) on the D40 plate

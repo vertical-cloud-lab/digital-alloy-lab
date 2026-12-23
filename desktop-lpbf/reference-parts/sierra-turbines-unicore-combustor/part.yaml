@@ -1,0 +1,197 @@
+slug: sierra-turbines-unicore-combustor
+part: Sierra Turbines unicore (Aurelius Mk1 combustor core), 61 parts in one, Hastelloy X on a Velo3D Sapphire
+catalog_id: sierra-turbines-unicore-combustor
+generated_utc: '2026-12-13T06:59:30Z'
+fidelity:
+  grade: C
+  reason: outside size scaled from the 315 mm Sapphire build plate in Velo3D's photo (S2 p.1, +-20 %); layout (barrel
+    casing, front vane ring, annular liner with dilution holes, central tunnel) from the cutaway and front-face
+    photos (S2 p.2, p.4); internal sizes and counts are estimates; the lattice and cooling channels are not drawn.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: LPBF (Velo3D Sapphire, support-free)
+material: Hastelloy X
+sources:
+  S1:
+    title: 'This 3D Printed Turbine Replaced 61 Parts With 1: Here Is What That Means'
+    org: Additive Manufacturing Media
+    date: ''
+    url: https://additivemanufacturing.media/articles/one-3d-printed-turbine-replaced-61-parts-with-1-here-is-what-that-means
+    license: copyrighted, cited only
+    used_for: 61 parts to 1; cross-section photo credited to Velo3D
+  S2:
+    title: Sierra Turbines VELO3D case study
+    org: Velo3D (hosted by GoEngineer)
+    date: '2020'
+    url: https://cdn.goengineer.com/Sierra%20Turbines_VELO3D%20Case%20Study%20final.pdf
+    license: copyrighted, cited only
+    used_for: 'p.1 photo: two printed combustors on the Sapphire build plate; p.2 cutaway photo (liner with dilution
+      holes, vane ring, lattice, central tunnel); p.4 photo of the front face (vane ring, hub, rim holes, side boss);
+      text: Hastelloy X, 61 parts consolidated, walls under 1 mm in places, hundreds of small holes, dozens of internal
+      cooling channels, about 50 h to print, about 50 % lighter'
+  S3:
+    title: Sapphire metal AM system specifications
+    org: Velo3D
+    date: '2020'
+    url: https://web.archive.org/web/20251213123912/https://velo3d.com/case_studies/sierra-turbines-drives-innovation-for-microturbines/
+    license: copyrighted, cited only
+    used_for: Sapphire build volume 315 mm diameter x 400 mm (machine spec, used for scale)
+dimensions:
+  plate_ref:
+    value: 315.0
+    unit: mm
+    source: 'S3: Sapphire build plate diameter (the plate under the parts in S2 p.1)'
+    uncertainty: +-0
+  od:
+    value: 97
+    unit: mm
+    source: S2 p.1, rear combustor 235 px across at about the plate's mid depth
+    uncertainty: +-20 %
+  length:
+    value: 112.0
+    unit: mm
+    source: S2 p.1, about 1.15 x the OD (top seen at a slight angle)
+    uncertainty: +-20 %
+  casing_wall:
+    value: 2.0
+    unit: mm
+    source: est.
+    uncertainty: +-0.7
+  liner_wall:
+    value: 1.0
+    unit: mm
+    source: 'S2 text: some walls under 1 mm; est. 1.0'
+    uncertainty: +-0.3
+  liner_outer_r:
+    value: 32.2
+    unit: mm
+    source: 'S2 p.2 and p.4: inner edge of the vane ring about 0.65 x the casing radius'
+    uncertainty: +-4
+  liner_inner_r:
+    value: 16.2
+    unit: mm
+    source: S2 p.2, inner liner wall about 0.33 x the casing radius
+    uncertainty: +-3
+  tunnel_r:
+    value: 9.5
+    unit: mm
+    source: S2 p.4, central bore about 0.2 x OD
+    uncertainty: +-2
+  vane_count:
+    value: 24
+    unit: count
+    source: S2 p.4, about 16 vanes visible on two-thirds of the ring
+    uncertainty: +-3
+  vane_chord:
+    value: 13.0
+    unit: mm
+    source: est. from S2 p.2
+    uncertainty: +-4
+  vane_tmax:
+    value: 1.2
+    unit: mm
+    source: 'est.: ''thin air foils'' (S2)'
+    uncertainty: +-0.4
+  vane_te:
+    value: 0.5
+    unit: mm
+    source: est.
+    uncertainty: +-0.2
+  vane_turn:
+    value: 55.0
+    unit: deg
+    source: 'est.: deswirl from the compressor'
+    uncertainty: +-15 deg
+  dome_holes:
+    value: 16
+    unit: count
+    source: plausible (S2 shows a lattice-like dome at the back)
+    uncertainty: unknown
+  dilution_outer:
+    value: 16
+    unit: count
+    source: S2 p.2, a row of round holes per row on the outer liner (est. count)
+    uncertainty: +-4
+  dilution_dia:
+    value: 4.0
+    unit: mm
+    source: S2 p.2, holes about 0.04 x OD
+    uncertainty: +-1.5
+  rim_holes:
+    value: 16
+    unit: count
+    source: S2 p.4, small holes round the front rim
+    uncertainty: +-4
+  rim_hole_dia:
+    value: 2.2
+    unit: mm
+    source: S2 p.4
+    uncertainty: +-0.8
+  side_boss:
+    value: 10.0
+    unit: mm
+    source: S2 p.4, boss with a port on the casing side (fuel or igniter)
+    uncertainty: +-3
+plausible_features:
+- 'the flow path read from the photos: compressor air through the front deswirl vanes, back along the casing, into
+  the liner through the dome and dilution holes, hot gas forward to a turbine at the front center'
+- the perforated back dome standing in for the 'smooth lattice' (S2 p.2)
+- vane profile and count, dilution-hole rows and counts, side boss function
+- the dozens of internal cooling channels S2 mentions (not drawn)
+pins_down:
+- about 97 mm across and 112 mm long (S2 p.1 against the 315 mm Sapphire plate, +-20 %)
+- 'one part: barrel casing, vane ring between hub and casing, annular liner with rows of round holes, central tunnel,
+  rim holes, side boss (S2 photos)'
+- Hastelloy X; walls under 1 mm in places; 61 parts consolidated; about 50 h to print (S2)
+still_guessed:
+- internal radii and wall thicknesses
+- the lattice geometry (nTopology, spatially varying)
+- fuel injection features
+- the castellated ring at the back seen in S2 p.1
+model:
+  bbox_mm:
+  - 99.94
+  - 96.97
+  - 113.0
+  volume_mm3: 140482.8
+  valid_solid: true
+  mass_g_in_original_material: 1154.8
+  mass_g_in_AlSi10Mg: 375.1
+  stl_triangles: 35162
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.1134
+      up_axis: y
+      turn_deg: 0.0
+      footprint_mm:
+      - 99.94
+      - 113.0
+      height_mm: 96.97
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.1547
+      up_axis: y
+      footprint_dia_mm: 144.59
+      height_mm: 96.97
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.1439
+      up_axis: y
+      footprint_dia_mm: 144.59
+      height_mm: 96.97
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.1547
+  fine_features:
+  - 'smallest wall 0.0774 mm at 0.155 scale: BELOW FT-1''s resolution (< 0.2 mm, est.)'
+  - 'smallest channel/hole 0.34 mm at 0.155 scale: BELOW FT-1''s resolution (< 0.4 mm, est.)'
+  verdict: does not fit full size; best is 0.155x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: sierra-turbines-unicore-combustor.step
+  stl: sierra-turbines-unicore-combustor.stl
+  render: render.png
+section_suggestion: the front vane ring with the hub disc (97 mm across, 12 mm tall) needs a 0.36x print on the
+  D40 plate; full size, a 6-vane, 11 mm-tall sector on the T3 plate

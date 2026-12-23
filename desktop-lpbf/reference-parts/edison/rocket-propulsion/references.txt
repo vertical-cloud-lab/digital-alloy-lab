@@ -1,0 +1,73 @@
+1. (park2022nasasapproachto pages 101-106): A Park, M James, RW Russell, and BM West. Nasa's approach to additive manufacturing certification: methodologies for qualification of additively manufactured aerospace hardware. Unknown journal, 2022.
+
+2. (clinton2018nasaadditivemanufacturing pages 9-10): R Clinton, T Prater, N Werkheiser, and K Morgan. Nasa additive manufacturing initiatives for deep space human exploration. Unknown journal, 2018.
+
+3. (park2022nasasapproachtoa pages 101-106): A Park, M James, RW Russell, and BM West. Nasa's approach to additive manufacturing certification: methodologies for qualification of additively manufactured aerospace hardware. Unknown journal, 2022.
+
+4. (jr2014nasaperspectiveand pages 7-12): RG Clinton Jr. Nasa perspective and initiatives in additive manufacturing. Unknown journal, 2014.
+
+5. (gradl2019progressinadditively pages 10-12): PR Gradl, CS Protz, and DL Ellis. Progress in additively manufactured copper-alloy grcop-84, grcop-42, and bimetallic combustion chambers for liquid rocket engines. Unknown journal, 2019.
+
+6. (gradl2019progressinadditivelya pages 10-12): PR Gradl, CS Protz, and DL Ellis. Progress in additively manufactured copper-alloy grcop-84, grcop-42, and bimetallic combustion chambers for liquid rocket engines. Unknown journal, 2019.
+
+7. (gradl2018additivemanufacturingof pages 19-22): Paul R. Gradl, Sandy E. Greene, Christopher Protz, Brad Bullard, James Buzzell, Chance Garcia, Jessica Wood, Robin Osborne, James Hulka, and Kenneth G. Cooper. Additive manufacturing of liquid rocket engine combustion devices: a summary of process developments and hot-fire testing results. 2018 Joint Propulsion Conference, Jul 2018. URL: https://doi.org/10.2514/6.2018-4625, doi:10.2514/6.2018-4625. This article has 211 citations.
+
+8. (gradl2018additivemanufacturingof pages 10-12): Paul R. Gradl, Sandy E. Greene, Christopher Protz, Brad Bullard, James Buzzell, Chance Garcia, Jessica Wood, Robin Osborne, James Hulka, and Kenneth G. Cooper. Additive manufacturing of liquid rocket engine combustion devices: a summary of process developments and hot-fire testing results. 2018 Joint Propulsion Conference, Jul 2018. URL: https://doi.org/10.2514/6.2018-4625, doi:10.2514/6.2018-4625. This article has 211 citations.
+
+9. (gradl2018additivemanufacturingof pages 8-10): Paul R. Gradl, Sandy E. Greene, Christopher Protz, Brad Bullard, James Buzzell, Chance Garcia, Jessica Wood, Robin Osborne, James Hulka, and Kenneth G. Cooper. Additive manufacturing of liquid rocket engine combustion devices: a summary of process developments and hot-fire testing results. 2018 Joint Propulsion Conference, Jul 2018. URL: https://doi.org/10.2514/6.2018-4625, doi:10.2514/6.2018-4625. This article has 211 citations.
+
+10. (gradl2023optimizationofrocket pages 9-19): P Gradl, T Gibson, D Ellis, and J Fikes. Optimization of rocket engine components using multi-metallic additive manufacturing. Unknown journal, 2023.
+
+11. (gradl2023optimizationofrocketa pages 9-19): P Gradl, T Gibson, D Ellis, and J Fikes. Optimization of rocket engine components using multi-metallic additive manufacturing. Unknown journal, 2023.
+
+12. (gradl2023optimizationofrocketb pages 9-19): P Gradl, T Gibson, D Ellis, and J Fikes. Optimization of rocket engine components using multi-metallic additive manufacturing. Unknown journal, 2023.
+
+13. (gradl2020lightweightthrustchamber pages 16-19): Paul R. Gradl, Chris Protz, John Fikes, David Ellis, Laura Evans, Allison Clark, Sandi Miller, and Tyler Hudson. Lightweight thrust chamber assemblies using multi-alloy additive manufacturing and composite overwrap. AIAA Propulsion and Energy 2020 Forum, Aug 2020. URL: https://doi.org/10.2514/6.2020-3787, doi:10.2514/6.2020-3787. This article has 80 citations.
+
+14. (teasley2021extremeenvironmenthot pages 3-5): Thomas W. Teasley, Paul R. Gradl, Marissa B. Garcia, Benjamin B. Williams, and Christopher S. Protz. Extreme environment hot fire durability of post processed additively manufactured grcop-alloy combustion chambers. AIAA Propulsion and Energy 2021 Forum, Aug 2021. URL: https://doi.org/10.2514/6.2021-3233, doi:10.2514/6.2021-3233. This article has 26 citations.
+
+15. (gradl2019grcop42developmentand pages 3-4): Paul R. Gradl, Christopher S. Protz, Kenneth Cooper, David Ellis, Laura J. Evans, and Chance Garcia. Grcop-42 development and hot-fire testing using additive manufacturing powder bed fusion for channel-cooled combustion chambers. AIAA Propulsion and Energy 2019 Forum, Aug 2019. URL: https://doi.org/10.2514/6.2019-4228, doi:10.2514/6.2019-4228. This article has 223 citations.
+
+16. (gradl2020additivemanufacturingdevelopments pages 16-20): P Gradl. Additive manufacturing developments for rocket engines: applications, advanced materials and large scale techniques. Unknown journal, 2020.
+
+17. (subeshan2024metaladditivemanufacturing pages 11-13): Balakrishnan Subeshan, Zaara Ali, and Eylem Asmatulu. Metal additive manufacturing in space and aerospace exploration: current processes, material selection and challenges. Journal of Engineering and Applied Sciences, 11:35, Jan 2024. URL: https://doi.org/10.5455/jeas.2024021104, doi:10.5455/jeas.2024021104. This article has 30 citations.
+
+18. (soller2017designandtesting pages 5-8): Sebastian SOLLER, Volker KAUFMANN, and Frederic LAITHIER. Design and testing of liquid propellant injectors for additive manufacturing. Text, 2017. URL: https://doi.org/10.13009/eucass2017-306, doi:10.13009/eucass2017-306. This article has 48 citations and is from a peer-reviewed journal.
+
+19. (soller2017designandtesting pages 1-2): Sebastian SOLLER, Volker KAUFMANN, and Frederic LAITHIER. Design and testing of liquid propellant injectors for additive manufacturing. Text, 2017. URL: https://doi.org/10.13009/eucass2017-306, doi:10.13009/eucass2017-306. This article has 48 citations and is from a peer-reviewed journal.
+
+20. (simontacchi2019prometheusprecursorof pages 7-10): P Simontacchi, R Blasi, E Edeline, and S Sagnier. Prometheus: precursor of new low-cost rocket engine family. Unknown journal, 2019.
+
+21. (kajon2019developmentofthe pages 1-3): D. KAJON, D.Liuzzi D.LIUZZI, C. BOFFA, M. RUDNYKH, D. DRIGO, L. ARIONE, N. IERARDO, and A. SIRBI. Development of the liquid oxygen and methane m10 rocket engine for the vega-e upper stage. Text, 2019. URL: https://doi.org/10.13009/eucass2019-315, doi:10.13009/eucass2019-315. This article has 29 citations and is from a peer-reviewed journal.
+
+22. (kajon2019developmentofthe pages 3-7): D. KAJON, D.Liuzzi D.LIUZZI, C. BOFFA, M. RUDNYKH, D. DRIGO, L. ARIONE, N. IERARDO, and A. SIRBI. Development of the liquid oxygen and methane m10 rocket engine for the vega-e upper stage. Text, 2019. URL: https://doi.org/10.13009/eucass2019-315, doi:10.13009/eucass2019-315. This article has 29 citations and is from a peer-reviewed journal.
+
+23. (kajon2019developmentofthe pages 7-8): D. KAJON, D.Liuzzi D.LIUZZI, C. BOFFA, M. RUDNYKH, D. DRIGO, L. ARIONE, N. IERARDO, and A. SIRBI. Development of the liquid oxygen and methane m10 rocket engine for the vega-e upper stage. Text, 2019. URL: https://doi.org/10.13009/eucass2019-315, doi:10.13009/eucass2019-315. This article has 29 citations and is from a peer-reviewed journal.
+
+24. (bista2023additivemanufacturingof pages 6-8): N Bista, SA Gampa, and V Dharaiya. Additive manufacturing of rocket propulsion system: a review. Unknown journal, 2023.
+
+25. (werkheiser2014overviewofnasa pages 8-8): N Werkheiser. Overview of nasa initiatives in 3d printing and additive manufacturing. Unknown journal, 2014.
+
+26. (werkheiserUnknownyearoverviewofnasa pages 8-8): N Werkheiser. Overview of nasa initiatives in 3d printing and additive manufacturing 2014 dod maintenance symposium birmingham, al• november 17-20, 2014. Unknown journal, Unknown year.
+
+27. (jrUnknownyearadditiveaerospace2014 pages 9-9): RG Clinton Jr. Additive/aerospace 2014. Unknown journal, Unknown year.
+
+28. (gradl2020advancedandadditive pages 87-87): P Gradl. Advanced and additive manufacturing technologies for liquid rocket engine components. Unknown journal, 2020.
+
+29. (additive2018additivemanufacturing(am) pages 4-10): M Additive, S Laser, PPWF Powder, E Beam, and L Wire. Additive manufacturing (am) overview. Unknown journal, 2018.
+
+30. (gradl2018additivemanufacturingof pages 1-3): Paul R. Gradl, Sandy E. Greene, Christopher Protz, Brad Bullard, James Buzzell, Chance Garcia, Jessica Wood, Robin Osborne, James Hulka, and Kenneth G. Cooper. Additive manufacturing of liquid rocket engine combustion devices: a summary of process developments and hot-fire testing results. 2018 Joint Propulsion Conference, Jul 2018. URL: https://doi.org/10.2514/6.2018-4625, doi:10.2514/6.2018-4625. This article has 211 citations.
+
+31. (clinton2018nasaadditivemanufacturing pages 12-13): R Clinton, T Prater, N Werkheiser, and K Morgan. Nasa additive manufacturing initiatives for deep space human exploration. Unknown journal, 2018.
+
+32. (carter2023additivemanufacturingdevelopment pages 1-9): R Carter, R Russell, A Park, D Wells, and B West. Additive manufacturing development, certification, and qualification strategies for nasa missions. Unknown journal, 2023.
+
+33. (james2026partnershipstoadvancea pages 6-9): M James, C Protz, B Kimbrel, and J Jones. Partnerships to advance next generation manufacturing capabilities in support of nasa's exploration goals. Unknown journal, 2026.
+
+34. (gradl2020lightweightthrustchamber pages 3-4): Paul R. Gradl, Chris Protz, John Fikes, David Ellis, Laura Evans, Allison Clark, Sandi Miller, and Tyler Hudson. Lightweight thrust chamber assemblies using multi-alloy additive manufacturing and composite overwrap. AIAA Propulsion and Energy 2020 Forum, Aug 2020. URL: https://doi.org/10.2514/6.2020-3787, doi:10.2514/6.2020-3787. This article has 80 citations.
+
+35. (gradl2020lightweightthrustchamber pages 1-3): Paul R. Gradl, Chris Protz, John Fikes, David Ellis, Laura Evans, Allison Clark, Sandi Miller, and Tyler Hudson. Lightweight thrust chamber assemblies using multi-alloy additive manufacturing and composite overwrap. AIAA Propulsion and Energy 2020 Forum, Aug 2020. URL: https://doi.org/10.2514/6.2020-3787, doi:10.2514/6.2020-3787. This article has 80 citations.
+
+36. (glendening2020nasasplansfor pages 11-19): A Glendening and R Russell. Nasa's plans for development of standards for additive manufactured components. Unknown journal, 2020.
+
+37. (russell2022nasascertificationand pages 1-11): R Russell, A Park, D Wells, and B West. Nasa's certification and qualification strategies for additively manufactured hardware: reuse and challenges. Unknown journal, 2022.

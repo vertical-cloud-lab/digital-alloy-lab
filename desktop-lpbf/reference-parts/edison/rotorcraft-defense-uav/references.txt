@@ -1,0 +1,33 @@
+1. (schrand2018dsiacjournal•volume pages 35-36): AM Schrand. Dsiac journal• volume 5• number 4• fall 2018/31 am. Unknown journal, 2018.
+
+2. (schrand2018dsiacjournal•volume pages 36-38): AM Schrand. Dsiac journal• volume 5• number 4• fall 2018/31 am. Unknown journal, 2018.
+
+3. (marcano2019additivemanufacturingfor pages 15-19): CLF Marcano. Additive manufacturing for aerospace applications. Unknown journal, 2019.
+
+4. (tepylo2019laser‐basedadditivemanufacturing pages 31-35): Nick Tepylo, Xiao Huang, and Prakash C. Patnaik. Laser‐based additive manufacturing technologies for aerospace applications. Advanced Engineering Materials, Sep 2019. URL: https://doi.org/10.1002/adem.201900617, doi:10.1002/adem.201900617. This article has 255 citations and is from a peer-reviewed journal.
+
+5. (martof2017analysisofbusiness pages 22-26): AN Martof. Analysis of business models for the use of additive manufacturing for maintenance and sustainment. Unknown journal, 2017.
+
+6. (totin20194www.dsiac.org pages 8-9): A Totin, E MacDonald, and B Conner. 4/www. dsiac. org. Unknown journal, 2019.
+
+7. (stavropoulos2026additivemanufacturingin pages 6-7): Panagiotis G. Stavropoulos, H. Bikas, and Fotis Stamatopoulos. Additive manufacturing in defense: applications and implementation framework for smaller nations. Journal of Manufacturing and Materials Processing, 10(10):428, Oct 2026. URL: https://doi.org/10.3390/jmmp10100428, doi:10.3390/jmmp10100428. This article has 0 citations.
+
+8. (wang2016usingadditivemanufacturinga pages 54-58): XY Wang and JR Whitworth. Using additive manufacturing to mitigate the risks of limited key ship components of the zumwalt-class destroyer. Unknown journal, 2016.
+
+9. (wang2016usingadditivemanufacturing pages 54-58): XY Wang and JR Whitworth. Using additive manufacturing to mitigate the risks of limited key ship components of the zumwalt-class destroyer. Unknown journal, 2016.
+
+10. (mouzakis2018advancedtechnologiesin pages 15-19): Dionysios E. Mouzakis. Advanced technologies in manufacturing 3d-layered structures for defense and aerospace. ArXiv, Mar 2018. URL: https://doi.org/10.5772/intechopen.74331, doi:10.5772/intechopen.74331. This article has 61 citations.
+
+11. (tepylo2019laser‐basedadditivemanufacturing pages 81-92): Nick Tepylo, Xiao Huang, and Prakash C. Patnaik. Laser‐based additive manufacturing technologies for aerospace applications. Advanced Engineering Materials, Sep 2019. URL: https://doi.org/10.1002/adem.201900617, doi:10.1002/adem.201900617. This article has 255 citations and is from a peer-reviewed journal.
+
+12. (samal20223dprintedsatellitebrackets pages 16-18): Saswat Kumar Samal, H. M. Vishwanatha, Kuldeep K. Saxena, Asit Behera, Tuan Anh Nguyen, Ajit Behera, Chander Prakash, Saurav Dixit, and Kahtan A. Mohammed. 3d-printed satellite brackets: materials, manufacturing and applications. Crystals, 12:1148, Aug 2022. URL: https://doi.org/10.3390/cryst12081148, doi:10.3390/cryst12081148. This article has 118 citations.
+
+13. (yusuf2019reviewtheimpact pages 8-10): Shahir Mohd Yusuf, Samuel Cutler, and Nong Gao. Review: the impact of metal additive manufacturing on the aerospace industry. Metals, 9:1286, Nov 2019. URL: https://doi.org/10.3390/met9121286, doi:10.3390/met9121286. This article has 450 citations.
+
+14. (ahmed2026additivemanufacturingin pages 21-23): Juraij Ahmed. Additive manufacturing in rocket propulsion systems: a literature review. The Aeronautical Journal, pages 1-30, Sep 2026. URL: https://doi.org/10.1017/aer.2026.10229, doi:10.1017/aer.2026.10229. This article has 1 citations.
+
+15. (totin20194www.dsiac.org pages 6-8): A Totin, E MacDonald, and B Conner. 4/www. dsiac. org. Unknown journal, 2019.
+
+16. (zhang2019metaladditivemanufacturing pages 1-4): Xi Zhang and Enquan Liang. Metal additive manufacturing in aircraft: current application, opportunities and challenges. IOP Conference Series: Materials Science and Engineering, 493:012032, Mar 2019. URL: https://doi.org/10.1088/1757-899x/493/1/012032, doi:10.1088/1757-899x/493/1/012032. This article has 64 citations.
+
+17. (yusuf2019reviewtheimpact pages 28-29): Shahir Mohd Yusuf, Samuel Cutler, and Nong Gao. Review: the impact of metal additive manufacturing on the aerospace industry. Metals, 9:1286, Nov 2019. URL: https://doi.org/10.3390/met9121286, doi:10.3390/met9121286. This article has 450 citations.

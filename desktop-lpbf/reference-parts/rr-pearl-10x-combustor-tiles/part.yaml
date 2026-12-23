@@ -1,0 +1,189 @@
+slug: rr-pearl-10x-combustor-tiles
+part: Rolls-Royce Pearl 10X combustor tile (LPBF, cooling passages turning the air through 180 deg)
+catalog_id: rr-pearl-10x-combustor-tiles
+generated_utc: '2026-12-13T07:24:29Z'
+fidelity:
+  grade: D
+  reason: no image or dimension of a Pearl 10X tile is public; the topology (curved tile, cold-side rails and studs,
+    cooling passages from the cold to the hot side that turn the air through 180 deg) comes from S2-S4 and every
+    size is an estimate.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: LPBF (multi-laser SLM 500)
+material: Hastelloy X
+sources:
+  S1:
+    title: Rolls, Pratt Pushing Hard On Additive Manufacturing For Future
+    org: Aviation Week
+    date: '2021'
+    url: https://aviationweek.com/mro/rolls-pratt-pushing-hard-additive-manufacturing-future
+    license: copyrighted, cited only
+    used_for: Rotherham facility prints Pearl 10X combustor tiles; complex perforated shapes; four lasers per machine,
+      four sets of tiles at once; about 20 % better cooling than cast and laser-drilled tiles (RR estimate; via
+      search summary)
+  S2:
+    title: Rolls-Royce acquires two further multi-laser SLM Solutions machines
+    org: Metal AM
+    date: '2021'
+    url: https://www.metal-am.com/rolls-royce-acquires-two-further-multi-laser-slm-solutions-machines/
+    license: copyrighted, cited only
+    used_for: SLM 500 machines for 'complex combustor tiles, with cooling holes that turn air through 180 degrees'
+      (via search summary)
+  S3:
+    title: US 12,359,811 B2, Tile for a gas turbine engine combustor
+    org: Rolls-Royce plc (USPTO)
+    date: '2025-07-15'
+    url: https://patents.google.com/patent/US12359811B2/en
+    license: US patent (public domain drawings)
+    used_for: 'tile layout: base with hot- and cold-side surfaces, cooling channels from cold to hot side, rail
+      structures on the cold side sealing the cavity to the liner (cambered edge sections at up to +-80 deg), attachment
+      studs; FIG. 3-8 (schematic, not to scale)'
+  S4:
+    title: US 8,661,826 B2, Combustion apparatus
+    org: Rolls-Royce plc (USPTO)
+    date: '2014-03-04'
+    url: https://patents.google.com/patent/US8661826B2/en
+    license: US patent (public domain drawings)
+    used_for: double-wall tiled combustor; tiles 'preferably formed by an additive manufacturing technique such
+      as ... powder bed processing', with pedestals and effusion holes; TBC over 0.3 mm
+  S5:
+    title: Pearl 10X
+    org: Rolls-Royce
+    date: '2026'
+    url: https://www.rolls-royce.com/products-and-services/civil-aerospace/business-aviation/pearl-10x.aspx
+    license: copyrighted, cited only
+    used_for: 3D-printed combustor tiles by additive layer manufacturing, a first for a Rolls-Royce production engine
+      (Advance2 programme)
+dimensions:
+  hot_radius:
+    value: 280.0
+    unit: mm
+    source: 'est.: outer-liner hot-side radius for a Pearl-class (BR700-family) core combustor'
+    uncertainty: +-60
+  arc_deg:
+    value: 18.0
+    unit: deg
+    source: 'est.: 20 tiles per ring'
+    uncertainty: +-6 deg
+  axial_len:
+    value: 75.0
+    unit: mm
+    source: est.
+    uncertainty: +-25
+  base_t:
+    value: 3.0
+    unit: mm
+    source: 'est.: thick enough for a U-turn passage inside the base'
+    uncertainty: +-1
+  rail_h:
+    value: 5.0
+    unit: mm
+    source: 'est.: cavity height to the liner (S3: rails seal the cavity)'
+    uncertainty: +-2
+  rail_w:
+    value: 2.0
+    unit: mm
+    source: est.
+    uncertainty: +-0.5
+  stud_dia:
+    value: 6.0
+    unit: mm
+    source: 'est.: M6 studs (S3: studs attach the tile to the liner)'
+    uncertainty: +-1
+  stud_len:
+    value: 14.0
+    unit: mm
+    source: est.
+    uncertainty: +-4
+  chan_dia:
+    value: 0.8
+    unit: mm
+    source: 'est.: typical effusion passage'
+    uncertainty: +-0.3
+  chan_leg:
+    value: 3.0
+    unit: mm
+    source: 'est.: upstream leg inside the base before the 180 deg turn'
+    uncertainty: +-1.5
+  exit_angle:
+    value: 30.0
+    unit: deg
+    source: 'est.: film exit angle to the hot surface'
+    uncertainty: +-10 deg
+  patch_rows:
+    value: 8
+    unit: count
+    source: representative patch; the real tile has many more passages
+    uncertainty: ''
+  patch_cols:
+    value: 6
+    unit: count
+    source: representative patch
+    uncertainty: ''
+  pitch:
+    value: 5.0
+    unit: mm
+    source: est.
+    uncertainty: +-2
+plausible_features:
+- all sizes (radius, 18 deg arc, 75 mm length, 3 mm base, 5 mm rails, M6 studs)
+- 'the passage shape: one reading of ''turn air through 180 degrees'' (S2): in normal to the cold side, upstream
+  inside the base, out downstream at 30 deg to the hot side'
+- a representative 8 x 6 patch of passages instead of the full field
+- material Hastelloy X (not published)
+pins_down:
+- printed Pearl 10X combustor tiles, four tiles per build on four-laser machines at Rotherham (S1, S2)
+- cooling passages that turn the air through 180 deg (S2), impossible by casting plus laser drilling (S1)
+- 'tile layout per RR''s patents: base with cold- and hot-side surfaces, passages through the base, rails on the
+  cold side sealing a cavity to the liner, studs to the liner (S3, S4)'
+still_guessed:
+- everything dimensional
+- passage count, size and layout
+- the coating (S4 mentions TBC over 0.3 mm)
+- whether the edge rails are cambered (S3 allows +-80 deg)
+model:
+  bbox_mm:
+  - 19.568
+  - 90.106
+  - 75.0
+  volume_mm3: 24481.2
+  valid_solid: true
+  mass_g_in_original_material: 201.2
+  mass_g_in_AlSi10Mg: 65.4
+  stl_triangles: 38888
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.5622
+      up_axis: x
+      turn_deg: 0.0
+      footprint_mm:
+      - 90.11
+      - 75.0
+      height_mm: 19.57
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.3054
+      up_axis: x
+      footprint_dia_mm: 117.24
+      height_mm: 19.57
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.2
+      up_axis: z
+      footprint_dia_mm: 90.11
+      height_mm: 75.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: T3 (112 x 51 mm, 11 mm tall)
+  best_scale: 0.5622
+  fine_features:
+  - 'smallest wall 0.337 mm at 0.562 scale: near FT-1''s resolution (< 0.4 mm, est.)'
+  - 'smallest channel/hole 0.45 mm at 0.562 scale: near FT-1''s resolution (< 0.8 mm, est.)'
+  verdict: does not fit full size; best is 0.562x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section)
+files:
+  step: rr-pearl-10x-combustor-tiles.step
+  stl: rr-pearl-10x-combustor-tiles.stl
+  render: render.png
+section_suggestion: a 40 x 40 mm patch of the tile base with its passages and one rail, 11 mm tall, on the T3 plate

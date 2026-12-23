@@ -1,0 +1,206 @@
+slug: lpbf-18-element-ku-band-feed-cluster
+part: Integrated 18-element Ku-band multibeam feed cluster (spline horns, side-coupling OMTs, routing) in one LPBF
+  build
+catalog_id: lpbf-18-element-ku-band-feed-cluster
+generated_utc: '2026-12-13T07:57:50Z'
+fidelity:
+  grade: D
+  reason: 'stated (S1): the envelope 191 x 392 x 305 mm, the mass (about 2270 g), the element count (18) and each
+    element''s topology (spline-profile horn, side-coupling OMT, waveguide routing). Estimated: the layout (an 18-feed
+    3 x 6 grid fills the stated face exactly), horn size and profile, OMT and routing geometry. The photo (S1 Fig.
+    18(a), (c) Airbus DS) was not available to scale from, so grade D.'
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: LPBF
+material: AlSi10Mg
+sources:
+  S1:
+    title: How 3D-Printing Is Changing RF Front-End Design for Space Applications (Peverini, Lumia, Addamo, Virone,
+      Fonseca)
+    org: IEEE Journal of Microwaves 3(2)
+    date: '2023'
+    url: https://doi.org/10.1109/JMW.2023.3250343
+    license: CC BY 4.0 article text; its Fig. 18 is credited (c) 2019 Airbus Defence and Space, so not reused (cited
+      only)
+    used_for: 'Sec. IV-C and Fig. 18 (page text read through the lab network 2026-12-13): eighteen Ku-band Tx/Rx
+      feed chains, each a spline-profile horn, a side-coupling OMT and waveguide routing to the test interface,
+      one LPBF aluminum-alloy part; 191 mm x 392 mm x 305 mm; about 2270 g, almost 90 % lighter than machining;
+      40-beam European coverage from a three-reflector single-feed-per-beam antenna'
+  S2:
+    title: Ku-band SFB-cluster manufactured by additive manufacturing techniques
+    org: Proc. 13th European Conference on Antennas and Propagation (EuCAP 2019), Airbus Defence and Space
+    date: '2019'
+    url: https://ieeexplore.ieee.org/search/searchresult.jsp?queryText=Ku-band%20SFB-cluster%20manufactured%20by%20additive%20manufacturing%20techniques
+    license: copyrighted, cited only (S1 ref. [82]; original not retrieved)
+    used_for: original report of the cluster (S1 ref. [82]); URL is an IEEE Xplore title search
+  S3:
+    title: Multiple spot beam reflector antenna for high throughput satellites using additive manufacturing technology
+    org: Proc. EuCAP 2019, Airbus Defence and Space
+    date: '2019'
+    url: https://ieeexplore.ieee.org/search/searchresult.jsp?queryText=Multiple%20spot%20beam%20reflector%20antenna%20for%20high%20throughput%20satellites%20using%20additive%20manufacturing%20technology
+    license: copyrighted, cited only (S1 ref. [81]; original not retrieved)
+    used_for: the antenna the cluster serves (S1 ref. [81]); URL is an IEEE Xplore title search
+  S4:
+    title: Ku-band sidearm orthomode transducer manufactured by additive layer manufacturing
+    org: EuCAP 2016, Airbus Defence and Space
+    date: '2016'
+    url: https://doi.org/10.1109/EuCAP.2016.7481434
+    license: copyrighted, cited only
+    used_for: the same group's printed Ku-band side-arm OMT, the OMT type drawn here (topology only)
+  S5:
+    title: Additive manufacturing of RF components for multiple beam antennas (abstract, ESA 5B.121 ADMAC)
+    org: Airbus Defence and Space at an ESA/ESTEC workshop (indico)
+    date: 2018-10
+    url: https://indico.esa.int/event/236/contributions/2237/
+    license: copyrighted, cited only
+    used_for: 'context: single-feed-per-beam horn clusters for VHTS; Airbus designed, printed and measured feed
+      chains including network and horn under ESA''s ADMAC activity'
+dimensions:
+  env_w:
+    value: 191.0
+    unit: mm
+    source: S1 (stated envelope)
+    uncertainty: +-1
+  env_l:
+    value: 392.0
+    unit: mm
+    source: S1 (stated envelope)
+    uncertainty: +-1
+  env_h:
+    value: 305.0
+    unit: mm
+    source: S1 (stated envelope)
+    uncertainty: +-1
+  mass:
+    value: 2270.0
+    unit: g
+    source: S1 (stated, about)
+    uncertainty: +-5 %
+  grid:
+    value: 18
+    unit: count
+    source: 'plausible: 3 x 6 grid; at a 63.7 mm pitch it fills the stated 191 x 392 mm face exactly (191/3 = 63.7,
+      392/6 = 65.3)'
+    uncertainty: unknown
+  pitch_x:
+    value: 65.3
+    unit: mm
+    source: 'derived: 392 mm / 6'
+    uncertainty: +-2
+  pitch_y:
+    value: 63.7
+    unit: mm
+    source: 'derived: 191 mm / 3'
+    uncertainty: +-2
+  horn_aperture:
+    value: 58.0
+    unit: mm
+    source: 'est.: aperture inner diameter just inside the pitch (about 2.2 wavelengths at 11.7 GHz)'
+    uncertainty: +-5
+  horn_len:
+    value: 130.0
+    unit: mm
+    source: 'est.: spline-profile horn length (S1 states the profile type, not its size)'
+    uncertainty: +-30
+  spline_a:
+    value: 0.75
+    unit: '-'
+    source: 'est.: weight of the sine-squared term in the spline profile r(u) = Rt + (Ra - Rt) * ((1 - a) u + a
+      sin^2(pi u / 2)); gives the S-shaped flare typical of spline horns'
+    uncertainty: unknown
+  throat_dia:
+    value: 18.0
+    unit: mm
+    source: 'est.: circular waveguide carrying the Ku-band TE11 mode (cutoff 9.8 GHz)'
+    uncertainty: +-1.5
+  omt_len:
+    value: 60.0
+    unit: mm
+    source: 'est.: side-coupled OMT section'
+    uncertainty: +-15
+  wg_a:
+    value: 19.05
+    unit: mm
+    source: standard WR-75 (10-15 GHz), chosen from the band
+    uncertainty: +-0
+  wg_b:
+    value: 9.525
+    unit: mm
+    source: standard WR-75
+    uncertainty: +-0
+  wall:
+    value: 1.0
+    unit: mm
+    source: 'est.: printed aluminum waveguide wall, set so the model''s mass comes near the stated 2,270 g'
+    uncertainty: +-0.5
+  plate_t:
+    value: 2.0
+    unit: mm
+    source: 'est.: aperture and back plates'
+    uncertainty: +-1
+plausible_features:
+- 3 x 6 grid
+- spline horns 58 mm across and 130 mm long with an S-shaped profile (the type is stated, the size and profile are
+  not)
+- side-coupled OMTs with one side arm and one in-line port each (type stated, geometry not)
+- straight WR-75 routing to a back plate
+- corner posts
+pins_down:
+- envelope 191 x 392 x 305 mm and about 2270 g, almost 90 % lighter than a machined equivalent (S1)
+- 18 Ku-band Tx/Rx feed chains, each a spline-profile horn, a side-coupling OMT and waveguide routing to the measurement
+  interface, printed as one LPBF part in an aluminum alloy (S1, citing S2 and S3)
+- 18 elements were printed because that size fits the printer's build volume; the antenna it demonstrates is a 40-beam
+  European coverage from a three-reflector single-feed-per-beam antenna (S1)
+- a 3 x 6 grid at 65.3 x 63.7 mm pitch matches the 392 x 191 mm face
+still_guessed:
+- the real feed arrangement (could be hexagonal or staggered)
+- horn type and size
+- OMT type, the routing paths and port positions
+- wall thickness
+model:
+  bbox_mm:
+  - 392.0
+  - 191.0
+  - 305.0
+  volume_mm3: 883571.7
+  valid_solid: true
+  mass_g_in_original_material: 2359.1
+  mass_g_in_AlSi10Mg: 2359.1
+  stl_triangles: 122180
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.0576
+      up_axis: y
+      turn_deg: 0.0
+      footprint_mm:
+      - 392.0
+      - 305.0
+      height_mm: 191.0
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.0721
+      up_axis: y
+      footprint_dia_mm: 496.68
+      height_mm: 191.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.0477
+      up_axis: z
+      footprint_dia_mm: 436.06
+      height_mm: 305.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.0721
+  fine_features:
+  - 'smallest wall 0.0721 mm at 0.0721 scale: BELOW FT-1''s resolution (< 0.2 mm, est.)'
+  - 'smallest channel/hole 0.687 mm at 0.0721 scale: near FT-1''s resolution (< 0.8 mm, est.)'
+  verdict: does not fit full size; best is 0.0721x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: lpbf-18-element-ku-band-feed-cluster.step
+  stl: lpbf-18-element-ku-band-feed-cluster.stl
+  render: render.png
+section_suggestion: one horn's throat-to-OMT junction (about 40 mm tall, 25 mm across) cut 11 mm tall on the T3
+  plate, or a 60 mm WR-75 bend

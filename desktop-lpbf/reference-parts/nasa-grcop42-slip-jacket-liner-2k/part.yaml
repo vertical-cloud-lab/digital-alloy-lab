@@ -1,0 +1,227 @@
+slug: nasa-grcop42-slip-jacket-liner-2k
+part: NASA MSFC GRCop-42 LPBF slip-jacket chamber liner, 2K lbf class (liners 1 and 2), in its slip jacket
+catalog_id: nasa-grcop42-slip-jacket-liner-2k
+generated_utc: '2026-12-13T05:13:32Z'
+fidelity:
+  grade: C
+  reason: the bore is stated (Dc 2.25 in, S5 Table 1) and the liner and jacket are read off NASA's section drawing
+    (S1 Fig. 20) scaled from it; channel count and slot size from a photo of the printed liners (S1 Fig. 21); hot
+    wall and channel taper are estimates.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: LPBF
+material: GRCop-42
+sources:
+  S1:
+    title: GRCop-42 Development and Hot-fire Testing Using Additive Manufacturing Powder Bed Fusion for Channel-Cooled
+      Combustion Chambers (AIAA-2019-4228)
+    org: NASA MSFC / GRC
+    date: '2019'
+    url: https://ntrs.nasa.gov/citations/20190030433
+    license: US-gov public domain
+    used_for: Fig. 20 section drawing of the slip-jacket chamber; Fig. 21 printed liners (channel count, slot size);
+      Table 4 and test text (1,224 psig, MR 8.01, 188 starts, 8,030 s)
+  S5:
+    title: 'Additive Manufacturing of Liquid Rocket Engine Combustion Devices: A Summary of Process Developments
+      and Hot-Fire Testing Results (AIAA-2018-4625)'
+    org: NASA MSFC
+    date: '2018'
+    url: https://ntrs.nasa.gov/citations/20180006344
+    license: US-gov public domain
+    used_for: 'Table 1: PC020B,C (1.2K) injector, Dc 2.25 in (bore of the slip-jacket liner)'
+  S6:
+    title: Development and Hot-fire Testing of Additively Manufactured Copper Combustion Chambers for Liquid Rocket
+      Engine Applications (AIAA-2017-4670)
+    org: NASA MSFC / GRC
+    date: '2017'
+    url: https://ntrs.nasa.gov/citations/20170008950
+    license: US-gov public domain
+    used_for: 'Fig. 27: the same section drawing labeled ''1.2K SLM printed regen chamber with slip jacket''; Fig.
+      28 chamber on TS115'
+dimensions:
+  Dc:
+    value: 57.15
+    unit: mm
+    source: 'S5 Table 1, PC020B,C (1.2K) injector: Dc 2.25 in (stated); the AM liner replaced the heritage chamber
+      on this injector'
+    uncertainty: +-0.01 in
+  Dt:
+    value: 31.07
+    unit: mm
+    source: 'drawing: throat 81 px vs bore 149 px (S6 Fig. 27), scaled from Dc'
+    uncertainty: +-3 %
+    note: 'check: 1,223 lbf at the 720 psia stated for PC020 with Cf 1.45, 2,110 lbf at 1,224 psig'
+  L_cyl:
+    value: 131.9
+    unit: mm
+    source: 'drawing: forward face to start of convergence 344 px'
+    uncertainty: +-2 %
+  conv_half_angle:
+    value: 30.0
+    unit: deg
+    source: 'drawing: steepest convergence 27-31 deg'
+    uncertainty: +-3 deg
+  R1:
+    value: 20.0
+    unit: mm
+    source: fit to the drawing's face-to-throat length (428 px = 164 mm)
+    uncertainty: +-5
+  R2_over_Rt:
+    value: 1.5
+    unit: '-'
+    source: 'est.: Rao convention, matches the drawing''s rounded throat'
+    uncertainty: ''
+  Rd_over_Rt:
+    value: 0.382
+    unit: '-'
+    source: 'est.: Rao convention'
+    uncertainty: ''
+  div_half_angle:
+    value: 26.0
+    unit: deg
+    source: 'fit to the drawing: throat to exit 92 px (35 mm) for an exit radius of 83 px'
+    uncertainty: +-3 deg
+  De:
+    value: 63.7
+    unit: mm
+    source: 'drawing: exit radius 83 px (area ratio 4.2)'
+    uncertainty: +-3 %
+  wall:
+    value: 7.67
+    unit: mm
+    source: 'drawing: liner wall 20 px in the barrel, about the same through the throat'
+    uncertainty: +-10 %
+  aft_flange_od:
+    value: 82.5
+    unit: mm
+    source: 'drawing: aft lip radius 107.5 px'
+    uncertainty: +-3 %
+  aft_flange_len:
+    value: 8.1
+    unit: mm
+    source: 'drawing: aft lip 21 px long'
+    uncertainty: +-20 %
+  chan_count:
+    value: 48
+    unit: count
+    source: 'S1 Fig. 21 photo of a printed liner: 26 channel exits counted on the visible half of the aft face,
+      about 7.4 deg apart'
+    uncertainty: +-2
+  chan_w_exit:
+    value: 1.46
+    unit: mm
+    source: 'S1 Fig. 21: slot width 0.046 x the slot-ring radius'
+    uncertainty: +-0.3
+  chan_h:
+    value: 2.5
+    unit: mm
+    source: 'S1 Fig. 21: slot radial height, corrected for the view angle'
+    uncertainty: +-0.5
+  hot_wall:
+    value: 0.8
+    unit: mm
+    source: 'est.: plausible LPBF GRCop hot wall (S6: ''a constant hot wall thickness was maintained'')'
+    uncertainty: +-0.2
+  jacket_od:
+    value: 108.5
+    unit: mm
+    source: 'S1 Fig. 20: jacket barrel radius 141.5 px'
+    uncertainty: +-3 %
+  jacket_fwd_z:
+    value: 10.4
+    unit: mm
+    source: 'S1 Fig. 20: jacket starts 27 px aft of the liner''s forward face'
+    uncertainty: +-30 %
+  jacket_flange_od:
+    value: 181.8
+    unit: mm
+    source: 'S1 Fig. 20: aft flange radius 237 px'
+    uncertainty: +-3 %
+  jacket_flange_z:
+    value: 194.1
+    unit: mm
+    source: 'S1 Fig. 20: aft flange starts 506 px aft of the liner''s forward face'
+    uncertainty: +-3 %
+  jacket_flange_bolts:
+    value: 12
+    unit: count
+    source: 'est.: S6 Fig. 28 photo of the aft flange on TS115'
+    uncertainty: +-4
+  jacket_bolt_hole:
+    value: 9.0
+    unit: mm
+    source: est.
+    uncertainty: +-2
+  fit_clearance:
+    value: 0.15
+    unit: mm
+    source: 'est.: slip fit between liner and jacket'
+    uncertainty: ''
+plausible_features:
+- 0.8 mm hot wall
+- channels with a constant angular width (1.46 mm at the aft face, about 0.76 mm at the throat)
+- jacket bolt pattern; the jacket's coolant ports, O-ring grooves and the retaining ring are not drawn
+pins_down:
+- bore 57.2 mm, throat 31.1 mm (contraction ratio 3.38), exit area ratio 4.2, liner 201 mm long and 72.5 mm OD
+- 'thrust check: at 1,224 psig the throat gives 2111 lbf with Cf 1.45 (S1: ''>2K-lbf''); the same design is NASA''s
+  1.2K liner at 720 psia'
+- 'S1 Fig. 20 and S6 Fig. 27 are the same drawing: these GRCop-42 liners share the GRCop-84 1.2K slip-jacket liner
+  design (catalog row nasa-grcop84-1-2k-workhorse-liners)'
+- 48 channels open at both end faces (S1 Fig. 21)
+still_guessed:
+- hot wall and channel heights along the length
+- jacket internal manifolds and ports
+model:
+  bbox_mm:
+  - 181.913
+  - 181.969
+  - 204.068
+  volume_mm3: 1480941.5
+  valid_solid: true
+  mass_g_in_original_material: 13032.3
+  mass_g_in_AlSi10Mg: 3954.1
+  stl_triangles: 23440
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.0605
+      up_axis: x
+      turn_deg: 0.0
+      footprint_mm:
+      - 181.74
+      - 203.91
+      height_mm: 181.69
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.0826
+      up_axis: x
+      footprint_dia_mm: 248.76
+      height_mm: 181.69
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.0826
+      up_axis: x
+      footprint_dia_mm: 248.76
+      height_mm: 181.69
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.0826
+  fine_features:
+  - 'smallest wall 0.0661 mm at 0.0826 scale: BELOW FT-1''s resolution (< 0.2 mm, est.)'
+  - 'smallest channel/hole 0.76 mm full size: near FT-1''s resolution (< 0.8 mm, est.)'
+  - 'smallest channel/hole 0.0628 mm at 0.0826 scale: BELOW FT-1''s resolution (< 0.4 mm, est.)'
+  verdict: does not fit full size; best is 0.0826x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: nasa-grcop42-slip-jacket-liner-2k.step
+  stl: nasa-grcop42-slip-jacket-liner-2k.stl
+  render: render.png
+notes: The model is a compound of the liner and the slip jacket (stainless steel in the real assembly); part.yaml's
+  mass uses the GRCop-42 density for both. The jacket is context only.
+section_suggestion: a 90 deg quadrant of the liner's aft 11 mm (12 channel slots) on the T3 plate
+committed_images:
+- file: ref-ntrs-20190030433-fig21-printed-liner.jpg
+  source: S1
+  license: US-gov public domain
+  shows: 'S1 Fig. 21 (right): a printed GRCop-42 liner on the build plate, aft end down, with the channel exits'

@@ -1,0 +1,310 @@
+slug: spacex-superdraco-chamber
+part: SpaceX SuperDraco regeneratively cooled combustion chamber (DMLS Inconel, Crew Dragon abort engine)
+catalog_id: spacex-superdraco-chamber
+generated_utc: '2026-12-13T07:58:30Z'
+fidelity:
+  grade: C
+  reason: the nozzle exit diameter (8.0 in), thrust, mass flow and exhaust velocity are stated in an FAA record
+    (S9) and the chamber pressure in press (S1); the throat follows from them, and the barrel is scaled from SpaceX's
+    CC0 photos against the exit; lengths, walls and channels are estimates.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: LPBF
+material: IN718
+sources:
+  S1:
+    title: SuperDraco
+    org: Wikipedia (citing SpaceX releases of 2014-05-27 and 2014-07-31 and NASASpaceflight 2014-05-29)
+    date: '2026'
+    url: https://en.wikipedia.org/wiki/SuperDraco
+    license: CC BY-SA (text, cited)
+    used_for: 16,000 lbf sea level, 1,000 psi chamber pressure, Isp 235 s, throttle 100-20 %, Inconel DMLS, regeneratively
+      cooled, over 80 firings and 300 s by July 2014; SpaceX's CEO's 'hourglass chamber whose wall is entirely internal
+      cooling channels' (2015 talk)
+  S3:
+    title: SpaceX tests 3D printed SuperDraco thruster
+    org: Digital Engineering 24/7
+    date: 2014-06
+    url: https://www.digitalengineering247.com/article/spacex-tests-3d-printed-superdraco-thruster
+    license: copyrighted, cited only
+    used_for: 16,000 lbf per engine; printed Inconel combustion chamber
+  S7:
+    title: SuperDraco engine pod on display at SpaceX Hawthorne (File:SuperDraco engine jet pack.jpg)
+    org: SpaceX (via Wikimedia Commons)
+    date: '2014-05-29'
+    url: https://commons.wikimedia.org/wiki/File:SuperDraco_engine_jet_pack.jpg
+    license: CC0 (SpaceX release)
+    used_for: 'a two-engine pod with the frame cut away: injector crown, barrel with a circumferential band, throat
+      behind the frame cross-member, nozzle exits with matte printed lips inside polished shrouds; barrel-to-exit
+      proportion (committed, downsized)'
+  S8:
+    title: SuperDraco rocket engines at SpaceX Hawthorne facility (Flickr 16789102495)
+    org: SpaceX (via Wikimedia Commons)
+    date: '2014-05-29'
+    url: https://commons.wikimedia.org/wiki/File:SuperDraco_rocket_engines_at_SpaceX_Hawthorne_facility_(16789102495).jpg
+    license: CC0 (SpaceX release)
+    used_for: 'second view of the same pod: the exit lips and the nozzle shrouds'
+  S9:
+    title: Noise Study in Support of the EA for Issuing an Experimental Permit to SpaceX for Operation of the DragonFly
+      Vehicle at McGregor Test Site, TX (Draft EA, Appendix A)
+    org: FAA Office of Commercial Space Transportation (Blue Ridge Research and Consulting)
+    date: 2014-05
+    url: https://www.faa.gov/about/office_org/headquarters_offices/ast/media/20140513_DragonFly_DraftEA_Appendices%28reduced%29.pdf
+    license: US government record (public)
+    used_for: 'Table 4 p. 12: nozzle exit diameter 20 cm (8.0 in), exhaust velocity 2,300 m/s, mass flow 31 kg/s
+      at 15,325 lbf, 16,400 lbf maximum; Table 3: DragonFly 3.7 m diameter'
+  S10:
+    title: SuperDraco hot fire on the McGregor test stand (KSC-20180102-PH_SPX01_0005)
+    org: SpaceX via NASA (Wikimedia Commons)
+    date: '2014-05-21'
+    url: https://commons.wikimedia.org/wiki/File:SpaceX_superdraco_on_a_test_stand_KSC-20180102-PH_SPX01_0005~orig.jpg
+    license: CC0 (SpaceX release)
+    used_for: 'single engine wrapped in foil: bulbous barrel, short convergence, nozzle'
+dimensions:
+  thrust:
+    value: 16000
+    unit: lbf
+    source: 'S1 (SpaceX 2014 release): 16,000 lbf sea level; S9 Table 4 gives 16,400 lbf maximum'
+    uncertainty: nominal
+  pc:
+    value: 1000
+    unit: psia
+    source: 'S1 (citing NASASpaceflight 2014-05-29): 6.9 MPa (1,000 psi)'
+    uncertainty: +-10 % (secondary source)
+  De:
+    value: 203.2
+    unit: mm
+    source: 'S9 Table 4: nozzle exit diameter 20 cm (8.0 in) (stated)'
+    uncertainty: +-0.1 in
+  ve:
+    value: 2300
+    unit: m/s
+    source: 'S9 Table 4: exhaust velocity 2,300 m/s (S1: Isp 235 s sea level)'
+    uncertainty: ''
+  mdot:
+    value: 31
+    unit: kg/s
+    source: 'S9 Table 4: mass flow 31 kg/s per engine at 15,325 lbf'
+    uncertainty: ''
+  gamma:
+    value: 1.24
+    unit: '-'
+    source: 'est.: NTO/MMH combustion products'
+    uncertainty: +-0.02
+  nozzle_eff:
+    value: 0.93
+    unit: '-'
+    source: 'est.: divergence, friction and short-nozzle factor on the ideal sea-level Cf; the stated Isp (235 s)
+      is only about 86 % of ideal, so the losses are split between Cf and c*'
+    uncertainty: +-0.03 (Dt 94-99 mm)
+  cstar_ideal:
+    value: 1720
+    unit: m/s
+    source: 'est.: ideal c* of NTO/MMH near O/F 1.65 at 1,000 psia (standard tables)'
+    uncertainty: +-30
+  Dt:
+    value: 95.5
+    unit: mm
+    source: 'derived: At = F / (Cf Pc), with Cf the sea-level thrust coefficient at the area ratio set by the stated
+      exit diameter (solved together)'
+    uncertainty: +-5 %
+  eps:
+    value: 4.53
+    unit: '-'
+    source: 'derived: (De / Dt)^2'
+    uncertainty: +-10 %
+  Dc_over_De:
+    value: 0.82
+    unit: '-'
+    source: 'S7 and S10 photos: the barrel is about 0.8 of the exit lip''s width after allowing for perspective'
+    uncertainty: +-0.08
+  Lstar:
+    value: 800.0
+    unit: mm
+    source: 'est.: typical NTO/MMH L* (0.76-0.89 m)'
+    uncertainty: +-0.1 m
+  conv_half_angle:
+    value: 30.0
+    unit: deg
+    source: 'est.: S10 shows a short, steep convergence'
+    uncertainty: +-5 deg
+  R1_over_Rt:
+    value: 1.0
+    unit: '-'
+    source: est.
+    uncertainty: 0.5-1.5
+  R2_over_Rt:
+    value: 1.5
+    unit: '-'
+    source: 'est.: Rao convention'
+    uncertainty: ''
+  Rd_over_Rt:
+    value: 0.382
+    unit: '-'
+    source: 'est.: Rao convention'
+    uncertainty: ''
+  bell_theta_n:
+    value: 30.0
+    unit: deg
+    source: est.
+    uncertainty: +-5 deg
+  bell_theta_e:
+    value: 8.0
+    unit: deg
+    source: 'est.: S7 shows a nozzle that is nearly straight near the exit'
+    uncertainty: +-4 deg
+  bell_len_frac:
+    value: 0.8
+    unit: '-'
+    source: 'est.: 80 % bell'
+    uncertainty: +-0.1
+  hot_wall:
+    value: 1.0
+    unit: mm
+    source: plausible, not published
+    uncertainty: +-0.3
+  chan_h:
+    value: 2.5
+    unit: mm
+    source: plausible, not published
+    uncertainty: unknown
+  outer_wall:
+    value: 1.5
+    unit: mm
+    source: plausible, not published
+    uncertainty: +-0.5
+  chan_count:
+    value: 72
+    unit: count
+    source: 'plausible, not published (S1: the wall is ''entirely internal cooling channels'')'
+    uncertainty: unknown
+  chan_w_barrel:
+    value: 3.0
+    unit: mm
+    source: plausible, not published; narrows to about 1.6 mm at the throat
+    uncertainty: unknown
+  manifold_w:
+    value: 14.0
+    unit: mm
+    source: est.
+    uncertainty: +-4
+  manifold_h:
+    value: 8.0
+    unit: mm
+    source: est.
+    uncertainty: +-3
+  fwd_flange_t:
+    value: 12.0
+    unit: mm
+    source: 'est.: injector flange'
+    uncertainty: +-4
+  fwd_flange_extra:
+    value: 18.0
+    unit: mm
+    source: 'est.: flange rim beyond the manifold'
+    uncertainty: +-6
+  bolts:
+    value: 16
+    unit: count
+    source: est.
+    uncertainty: +-4
+  bolt_hole:
+    value: 6.6
+    unit: mm
+    source: 'est.: M6 clearance'
+    uncertainty: +-1
+  exit_lip_t:
+    value: 6.0
+    unit: mm
+    source: 'est.: the matte lip at the exit in S7'
+    uncertainty: +-2
+  exit_lip_w:
+    value: 5.0
+    unit: mm
+    source: est.
+    uncertainty: +-2
+  inlet_port_od:
+    value: 20.0
+    unit: mm
+    source: 'est.: boss for a 1/2 in fuel line'
+    uncertainty: +-5
+  inlet_port_bore:
+    value: 10.0
+    unit: mm
+    source: est.
+    uncertainty: +-3
+  L_cyl:
+    value: 204.6
+    unit: mm
+    source: derived from L* on this contour
+    uncertainty: follows L*
+plausible_features:
+- 72 axial channels (3.0 mm wide in the barrel, about 1.6 mm at the throat, 2.5 mm tall) under a 1.0 mm hot wall,
+  running the full length (S1 says the wall is 'entirely internal cooling channels', but no section is public)
+- coolant inlet manifold near the exit and outlet manifold behind the injector flange, with one radial port each
+- injector flange size and 16 M6 bolts
+- 'IN718: SpaceX says only ''Inconel'''
+pins_down:
+- exit diameter 8.0 in (S9); with 16,000 lbf at 1,000 psia the throat is 95.5 mm and the area ratio 4.53 (sea-level
+  Cf 1.441)
+- 'cross-check: the stated 31 kg/s then gives c* = 1526 m/s, 89 % of the ideal NTO/MMH value, plausible with fuel-film
+  cooling; putting all the loss in c* or all in the nozzle moves the throat between about 94 and 99 mm'
+- 'barrel 167 mm (contraction ratio 3.04) from the photos; an hourglass printed in one piece from injector flange
+  to exit (S1, S7: the matte printed lip shows inside the pod''s polished shroud)'
+still_guessed:
+- L* (0.80 m) and so the barrel length (205 mm) and overall length (459 mm)
+- nozzle contour (80 % bell)
+- every wall and channel size
+- the injector, valves and igniter above the flange are not drawn
+model:
+  bbox_mm:
+  - 239.672
+  - 222.999
+  - 458.915
+  volume_mm3: 1189954.0
+  valid_solid: true
+  mass_g_in_original_material: 9745.7
+  mass_g_in_AlSi10Mg: 3177.2
+  stl_triangles: 35820
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.0493
+      up_axis: y
+      turn_deg: 0.0
+      footprint_mm:
+      - 239.67
+      - 458.91
+      height_mm: 223.0
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.0673
+      up_axis: y
+      footprint_dia_mm: 512.57
+      height_mm: 223.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.0408
+      up_axis: x
+      footprint_dia_mm: 510.13
+      height_mm: 239.67
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.0673
+  fine_features:
+  - 'smallest wall 0.0673 mm at 0.0673 scale: BELOW FT-1''s resolution (< 0.2 mm, est.)'
+  - 'smallest channel/hole 0.118 mm at 0.0673 scale: BELOW FT-1''s resolution (< 0.4 mm, est.)'
+  verdict: does not fit full size; best is 0.0673x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: spacex-superdraco-chamber.step
+  stl: spacex-superdraco-chamber.stl
+  render: render.png
+section_suggestion: a 100 mm arc of the barrel's channel wall, 10 mm tall (72 channels of 3 x 2.5 mm under a 1 mm
+  hot wall), on the T3 plate
+committed_images:
+- file: ref-superdraco-pod-cc0.jpg
+  source: S7
+  license: CC0 (SpaceX release via Wikimedia Commons)
+  shows: 'two-engine SuperDraco pod, frame open: injector crowns, barrels, exit lips (downsized to 1100 px)'

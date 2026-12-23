@@ -1,0 +1,37 @@
+1. (tepylo2019laser‐basedadditivemanufacturing pages 27-31): Nick Tepylo, Xiao Huang, and Prakash C. Patnaik. Laser‐based additive manufacturing technologies for aerospace applications. Advanced Engineering Materials, Sep 2019. URL: https://doi.org/10.1002/adem.201900617, doi:10.1002/adem.201900617. This article has 255 citations and is from a peer-reviewed journal.
+
+2. (yusuf2019reviewtheimpact pages 8-10): Shahir Mohd Yusuf, Samuel Cutler, and Nong Gao. Review: the impact of metal additive manufacturing on the aerospace industry. Metals, 9:1286, Nov 2019. URL: https://doi.org/10.3390/met9121286, doi:10.3390/met9121286. This article has 450 citations.
+
+3. (tepylo2019laser‐basedadditivemanufacturing pages 31-35): Nick Tepylo, Xiao Huang, and Prakash C. Patnaik. Laser‐based additive manufacturing technologies for aerospace applications. Advanced Engineering Materials, Sep 2019. URL: https://doi.org/10.1002/adem.201900617, doi:10.1002/adem.201900617. This article has 255 citations and is from a peer-reviewed journal.
+
+4. (baudana2018γtitaniumaluminidealloys pages 64-70): G Baudana. Γ-titanium aluminide alloys for aircraft and automotive engine components applications processed by electron beam melting. Unknown journal, 2018.
+
+5. (williams2020opportunitiesandissues pages 17-19): James C. Williams and Rodney R. Boyer. Opportunities and issues in the application of titanium alloys for aerospace components. Metals, 10:705, May 2020. URL: https://doi.org/10.3390/met10060705, doi:10.3390/met10060705. This article has 738 citations.
+
+6. (ahmed2026additivemanufacturingin pages 21-23): Juraij Ahmed. Additive manufacturing in rocket propulsion systems: a literature review. The Aeronautical Journal, pages 1-30, Sep 2026. URL: https://doi.org/10.1017/aer.2026.10229, doi:10.1017/aer.2026.10229. This article has 1 citations.
+
+7. (gradl2018additivemanufacturingof pages 31-33): Paul R. Gradl, Sandy E. Greene, Christopher Protz, Brad Bullard, James Buzzell, Chance Garcia, Jessica Wood, Robin Osborne, James Hulka, and Kenneth G. Cooper. Additive manufacturing of liquid rocket engine combustion devices: a summary of process developments and hot-fire testing results. 2018 Joint Propulsion Conference, Jul 2018. URL: https://doi.org/10.2514/6.2018-4625, doi:10.2514/6.2018-4625. This article has 211 citations.
+
+8. (gradl2018additivemanufacturingof pages 10-12): Paul R. Gradl, Sandy E. Greene, Christopher Protz, Brad Bullard, James Buzzell, Chance Garcia, Jessica Wood, Robin Osborne, James Hulka, and Kenneth G. Cooper. Additive manufacturing of liquid rocket engine combustion devices: a summary of process developments and hot-fire testing results. 2018 Joint Propulsion Conference, Jul 2018. URL: https://doi.org/10.2514/6.2018-4625, doi:10.2514/6.2018-4625. This article has 211 citations.
+
+9. (gradl2018additivemanufacturingof pages 1-3): Paul R. Gradl, Sandy E. Greene, Christopher Protz, Brad Bullard, James Buzzell, Chance Garcia, Jessica Wood, Robin Osborne, James Hulka, and Kenneth G. Cooper. Additive manufacturing of liquid rocket engine combustion devices: a summary of process developments and hot-fire testing results. 2018 Joint Propulsion Conference, Jul 2018. URL: https://doi.org/10.2514/6.2018-4625, doi:10.2514/6.2018-4625. This article has 211 citations.
+
+10. (gradl2020largescaleand pages 9-20): P Gradl, C Protz, J Fikes, and D Ellis. Large scale and multi-alloy rocket engine component development using various metal additive manufacturing techniques. Unknown journal, 2020.
+
+11. (gradl2023optimizationofrocket pages 19-23): P Gradl, T Gibson, D Ellis, and J Fikes. Optimization of rocket engine components using multi-metallic additive manufacturing. Unknown journal, 2023.
+
+12. (gradl2020largescaleand pages 20-24): P Gradl, C Protz, J Fikes, and D Ellis. Large scale and multi-alloy rocket engine component development using various metal additive manufacturing techniques. Unknown journal, 2020.
+
+13. (gradl2022robustmetaladditive pages 22-23): P. Gradl, Darren C. Tinker, A. Park, O. Mireles, Marissa B. Garcia, Ryan P. Wilkerson, and Christopher Mckinney. Robust metal additive manufacturing process selection and development for aerospace components. Journal of Materials Engineering and Performance, 31:6013-6044, Apr 2022. URL: https://doi.org/10.1007/s11665-022-06850-0, doi:10.1007/s11665-022-06850-0. This article has 372 citations and is from a peer-reviewed journal.
+
+14. (gradl2019additivemanufacturingand pages 19-20): Paul R. Gradl, Christopher S. Protz, and Tal Wammen. Additive manufacturing and hot-fire testing of liquid rocket channel wall nozzles using blown powder directed energy deposition inconel 625 and jbk-75 alloys. AIAA Propulsion and Energy 2019 Forum, Aug 2019. URL: https://doi.org/10.2514/6.2019-4362, doi:10.2514/6.2019-4362. This article has 103 citations.
+
+15. (subeshan2024metaladditivemanufacturing pages 11-13): Balakrishnan Subeshan, Zaara Ali, and Eylem Asmatulu. Metal additive manufacturing in space and aerospace exploration: current processes, material selection and challenges. Journal of Engineering and Applied Sciences, 11:35, Jan 2024. URL: https://doi.org/10.5455/jeas.2024021104, doi:10.5455/jeas.2024021104. This article has 30 citations.
+
+16. (tepylo2019laser‐basedadditivemanufacturing pages 81-92): Nick Tepylo, Xiao Huang, and Prakash C. Patnaik. Laser‐based additive manufacturing technologies for aerospace applications. Advanced Engineering Materials, Sep 2019. URL: https://doi.org/10.1002/adem.201900617, doi:10.1002/adem.201900617. This article has 255 citations and is from a peer-reviewed journal.
+
+17. (zhang2019metaladditivemanufacturing pages 1-4): Xi Zhang and Enquan Liang. Metal additive manufacturing in aircraft: current application, opportunities and challenges. IOP Conference Series: Materials Science and Engineering, 493:012032, Mar 2019. URL: https://doi.org/10.1088/1757-899x/493/1/012032, doi:10.1088/1757-899x/493/1/012032. This article has 64 citations.
+
+18. (williams2020opportunitiesandissues pages 13-17): James C. Williams and Rodney R. Boyer. Opportunities and issues in the application of titanium alloys for aerospace components. Metals, 10:705, May 2020. URL: https://doi.org/10.3390/met10060705, doi:10.3390/met10060705. This article has 738 citations.
+
+19. (caroli2025evaluatingthesustainability pages 82-84): N Caroli. Evaluating the sustainability and economic integration of additive manufacturing in modern production lines: a holistic approach. Unknown journal, 2025.

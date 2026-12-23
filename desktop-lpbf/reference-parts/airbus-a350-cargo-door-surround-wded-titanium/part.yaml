@@ -1,0 +1,113 @@
+slug: airbus-a350-cargo-door-surround-wded-titanium
+part: A350 cargo door surround structural titanium frame section (near-net preform, envelope)
+catalog_id: airbus-a350-cargo-door-surround-wded-titanium
+generated_utc: '2026-12-13T07:23:05Z'
+fidelity:
+  grade: D
+  reason: Airbus says wire-DED parts up to 7 m long are possible and that parts in the cargo door surround replace
+    forgings (S1); no part is dimensioned. A curved L-section frame of about 1.2 m with machining stock stands in.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: DED-wire-plasma
+material: Ti-6Al-4V
+sources:
+  S1:
+    title: How Airbus is pioneering aircraft manufacturing with titanium 3D printing
+    org: Airbus
+    date: '2026-01-22'
+    url: https://www.airbus.com/en/newsroom/stories/2026-01-how-airbus-is-pioneering-aircraft-manufacturing-with-titanium-3d-printing
+    license: copyrighted, cited only
+    used_for: context and stated facts only; no image committed
+dimensions:
+  chord:
+    value: 1200
+    unit: mm
+    source: 'est.: plausible, no published value; w-DED parts reach 7 m (S1)'
+    uncertainty: +-50 %
+  radius:
+    value: 2000
+    unit: mm
+    source: 'est.: plausible, no published value; fuselage-wide arc'
+    uncertainty: +-30 %
+  web_h:
+    value: 110
+    unit: mm
+    source: 'est.: plausible, no published value'
+    uncertainty: +-30 %
+  web_t:
+    value: 14
+    unit: mm
+    source: 'est.: plausible, no published value; preform web with machining stock'
+    uncertainty: +-40 %
+  flange_w:
+    value: 80
+    unit: mm
+    source: 'est.: plausible, no published value'
+    uncertainty: +-30 %
+  flange_t:
+    value: 16
+    unit: mm
+    source: 'est.: plausible, no published value'
+    uncertainty: +-40 %
+  pads:
+    value: 4
+    unit: mm
+    source: 'est.: plausible, no published value'
+    uncertainty: +-30 %
+  pad_dia:
+    value: 60
+    unit: mm
+    source: 'est.: plausible, no published value'
+    uncertainty: +-30 %
+plausible_features:
+- frame size and section; the actual cargo-door surround frames are larger and 3D-curved, with machined pockets
+pins_down:
+- 'Airbus: titanium wire-DED parts in the A350 cargo door surround replace forgings, ultrasonic inspection at Testia
+  Bremen, machined in Airbus factories; w-DED parts up to 7 m long (S1)'
+still_guessed:
+- alloy, true part size and section, machining stock
+model:
+  bbox_mm:
+  - 198.205
+  - 1266.0
+  - 80.0
+  volume_mm3: 3220691.5
+  valid_solid: true
+  mass_g_in_original_material: 14267.7
+  mass_g_in_AlSi10Mg: 8599.2
+  stl_triangles: 68
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.0903
+      up_axis: z
+      turn_deg: 110.0
+      footprint_mm:
+      - 1194.53
+      - 520.32
+      height_mm: 80.0
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.0283
+      up_axis: z
+      footprint_dia_mm: 1266.0
+      height_mm: 80.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.0164
+      up_axis: z
+      footprint_dia_mm: 1266.0
+      height_mm: 80.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: T3 (112 x 51 mm, 11 mm tall)
+  best_scale: 0.0903
+  fine_features:
+  - none flagged
+  verdict: does not fit full size; best is 0.0903x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section)
+files:
+  step: airbus-a350-cargo-door-surround-wded-titanium.step
+  stl: airbus-a350-cargo-door-surround-wded-titanium.stl
+  render: render.png
+section_suggestion: a 100 x 50 mm, 11 mm tall cut of the preform's web and flange corner, at full size on T3

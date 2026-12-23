@@ -1,0 +1,144 @@
+slug: mhi-jaxa-le9-am-injector-components
+part: MHI/JAXA LE-9 additively manufactured injector body (H3 first-stage LOX/LH2 expander-bleed engine)
+catalog_id: mhi-jaxa-le9-am-injector-components
+generated_utc: '2026-12-13T07:24:12Z'
+fidelity:
+  grade: D
+  reason: S1 names the AM parts and gives the engine's thrust but no part dimension; the injector body is sized
+    from 150 tonf at an assumed 10 MPa, and its internal layout is plausible.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: LPBF (est.; S1 says metal 3D printer)
+material: IN718
+sources:
+  S1:
+    title: Additive Manufacturing in Japanese Flagship Launch Vehicles (in Japanese)
+    org: JAXA (Journal of the Gas Turbine Society of Japan)
+    date: '2022'
+    url: https://jaxa.repo.nii.ac.jp/record/2000207/files/AC2200023000.pdf
+    license: copyrighted, cited only
+    used_for: AM target parts (injector body and elements, chamber manifold, turbopump casing, bent pipes, valve
+      casings); Table 2 LE-9 specification; Figs. 12-13
+  S2:
+    title: Additive manufacturing development for LE-9 engine (IAC-18) / Laser Metal Deposition for LE-9 (IAC-19)
+    org: MHI / JAXA (IAF)
+    date: 2018-2019
+    url: https://iafastro.directory/iac/archive/browse/IAC-18/C4/3/46867/
+    license: copyrighted, cited only
+    used_for: more than 10 AM parts in the qualification model
+dimensions:
+  thrust_vac:
+    value: 1471.0
+    unit: kN
+    source: S1 Table 2 (stated, 150 tonf vacuum at 100 %)
+    uncertainty: +-1 %
+  pc:
+    value: 10.0
+    unit: MPa
+    source: 'est.: chamber pressure of a large expander-bleed engine (not in S1)'
+    uncertainty: +-25 %
+  cf:
+    value: 1.85
+    unit: '-'
+    source: 'est.: vacuum thrust coefficient'
+    uncertainty: +-5 %
+  throat_dia:
+    value: 318
+    unit: mm
+    source: 'derived: At = F / (Cf x Pc) (sets the injector size)'
+    uncertainty: +-15 %
+  face_dia:
+    value: 509
+    unit: mm
+    source: 'est.: chamber diameter at contraction ratio about 2.6 = injector face'
+    uncertainty: +-15 %
+  flange_od:
+    value: 749
+    unit: mm
+    source: 'est.: bolted flange to the main combustion chamber, bolts outside the hydrogen manifold'
+    uncertainty: +-60 mm
+  face_t:
+    value: 60.0
+    unit: mm
+    source: 'est.: face plate plus hydrogen cavity plus LOX plate'
+    uncertainty: +-20 mm
+  element_hole:
+    value: 10.0
+    unit: mm
+    source: 'est.: coaxial element bores, 73 drawn (real count not public)'
+    uncertainty: +-4 mm
+  dome_wall:
+    value: 12.0
+    unit: mm
+    source: 'est.: LOX dome wall'
+    uncertainty: +-4 mm
+  lox_inlet:
+    value: 150.0
+    unit: mm
+    source: 'est.: LOX inlet bore'
+    uncertainty: +-40 mm
+  h2_ring:
+    value: 50.0
+    unit: mm
+    source: 'est.: hydrogen manifold box section'
+    uncertainty: +-20 mm
+plausible_features:
+- every dimension (10 MPa, contraction about 2.6)
+- 73 coaxial element bores on three rings plus the center
+- LOX dome with axial inlet, hydrogen box-ring manifold with one inlet, hydrogen cavity in the face plate
+- 'IN718: the alloy is not public'
+pins_down:
+- 'the AM part set: injector body and elements, combustion chamber manifold, turbopump casing, bent pipes and valve
+  casings (S1)'
+- 150 tonf vacuum, LOX/LH2, mixture ratio 5.9, expander bleed cycle (S1 Table 2)
+still_guessed:
+- all geometry
+- element count and type
+- which pieces are printed in one part
+model:
+  bbox_mm:
+  - 843.29
+  - 748.645
+  - 384.5
+  volume_mm3: 24240145.3
+  valid_solid: true
+  mass_g_in_original_material: 198526.8
+  mass_g_in_AlSi10Mg: 64721.2
+  stl_triangles: 39790
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.0286
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 843.29
+      - 748.64
+      height_mm: 384.5
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.039
+      up_axis: z
+      footprint_dia_mm: 844.6
+      height_mm: 384.5
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.0246
+      up_axis: z
+      footprint_dia_mm: 844.6
+      height_mm: 384.5
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.039
+  fine_features:
+  - 'smallest wall 0.312 mm at 0.039 scale: near FT-1''s resolution (< 0.4 mm, est.)'
+  - 'smallest channel/hole 0.39 mm at 0.039 scale: BELOW FT-1''s resolution (< 0.4 mm, est.)'
+  verdict: does not fit full size; best is 0.039x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: mhi-jaxa-le9-am-injector-components.step
+  stl: mhi-jaxa-le9-am-injector-components.stl
+  render: render.png
+section_suggestion: a full-size 11 mm slice of the face plate across two element rings (about 100 x 47 mm) on the
+  T3 plate

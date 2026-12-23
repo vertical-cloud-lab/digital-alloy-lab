@@ -1,0 +1,163 @@
+slug: safran-arrius-2e-additive-hmu
+part: Safran Arrius 2E hydro-mechanical unit (HMU), additively manufactured housing (plausible topology)
+catalog_id: safran-arrius-2e-additive-hmu
+generated_utc: '2026-12-13T07:18:59Z'
+fidelity:
+  grade: D
+  reason: the OEM page states only that the HMU is additively manufactured, almost 2 kg lighter than the milled
+    unit, stiffer and better at suction (S1); the housing layout, sizes and alloy are estimates.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: metal AM (process not named; LPBF assumed)
+material: AlSi10Mg
+sources:
+  S1:
+    title: Arrius 2E helicopter engine HMU in additive manufacturing
+    org: Safran
+    date: c. 2025
+    url: https://www.safran-group.com/products-services/hmu-arrius-2e.md
+    license: copyrighted, cited only
+    used_for: the Arrius 2E (Airbus H140) has an additively manufactured HMU, almost 2 kg lighter than the milled
+      unit with the same functionality; AM-only shapes improve rigidity and suction capacity
+  S2:
+    title: Safran obtains certification for LEAP engine lubrication unit made using additive manufacturing
+    org: Safran
+    date: '2019-06-17'
+    url: https://www.safran-group.com/pressroom/safran-obtains-certification-leapr-engine-lubrication-unit-made-using-additive-manufacturing-2019-06-17.md
+    license: copyrighted, cited only
+    used_for: 'context only: Safran''s certified AM fluid-equipment housings are aluminum (LEAP lubrication unit
+      casing); the HMU''s alloy is not stated'
+dimensions:
+  mass_saving:
+    value: 2.0
+    unit: kg
+    source: 'S1 (stated): ''almost 2 kg'' lighter than the milled unit'
+    uncertainty: ''
+  flange_d:
+    value: 110.0
+    unit: mm
+    source: 'est.: plausible for a small-turboshaft HMU housing; no published value; accessory-gearbox mounting
+      flange'
+    uncertainty: +-30 %
+  flange_t:
+    value: 8.0
+    unit: mm
+    source: 'est.: plausible for a small-turboshaft HMU housing; no published value'
+    uncertainty: +-3
+  flange_bolt:
+    value: 6.6
+    unit: mm
+    source: 'est.: M6 clearance, 6 bolts'
+    uncertainty: +-1
+  pump_gear_d:
+    value: 34.0
+    unit: mm
+    source: 'est.: plausible for a small-turboshaft HMU housing; no published value; gear-pump bores (two meshing
+      gears)'
+    uncertainty: +-30 %
+  pump_depth:
+    value: 28.0
+    unit: mm
+    source: 'est.: plausible for a small-turboshaft HMU housing; no published value'
+    uncertainty: +-30 %
+  wall:
+    value: 4.0
+    unit: mm
+    source: 'est.: plausible for a small-turboshaft HMU housing; no published value; conformal wall around passages'
+    uncertainty: +-1.5
+  suction_d:
+    value: 14.0
+    unit: mm
+    source: 'est.: plausible for a small-turboshaft HMU housing; no published value; smooth suction passage (S1:
+      AM improves suction capacity)'
+    uncertainty: +-30 %
+  disch_d:
+    value: 8.0
+    unit: mm
+    source: 'est.: plausible for a small-turboshaft HMU housing; no published value; discharge and bypass passages'
+    uncertainty: +-30 %
+  mv_bore:
+    value: 16.0
+    unit: mm
+    source: 'est.: plausible for a small-turboshaft HMU housing; no published value; metering-valve bore'
+    uncertainty: +-30 %
+  mv_len:
+    value: 90.0
+    unit: mm
+    source: 'est.: plausible for a small-turboshaft HMU housing; no published value'
+    uncertainty: +-30 %
+  sov_bore:
+    value: 14.0
+    unit: mm
+    source: 'est.: plausible for a small-turboshaft HMU housing; no published value; shutoff / pressurizing valve
+      bore'
+    uncertainty: +-30 %
+  port_bore:
+    value: 14.0
+    unit: mm
+    source: 'est.: plausible for a small-turboshaft HMU housing; no published value; inlet and outlet fitting ports'
+    uncertainty: +-30 %
+  motor_pad:
+    value: 50.0
+    unit: mm
+    source: 'est.: plausible for a small-turboshaft HMU housing; no published value; metering-valve actuator (stepper
+      or torque motor) pad'
+    uncertainty: +-30 %
+plausible_features:
+- 'the whole housing: a 110 mm gearbox flange, a two-gear pump cavity, a smooth 14 mm suction passage, a 16 mm metering-valve
+  bore under an actuator pad, a shutoff-valve bore with the outlet port, discharge and bypass passages, two stiffening
+  struts'
+- 'AlSi10Mg: Safran''s certified AM fluid-equipment casings are aluminum (S2); the HMU alloy is not stated'
+pins_down:
+- the HMU is additively manufactured, almost 2 kg lighter than the milled unit, with the same function; its AM-only
+  shapes improve rigidity and suction (S1)
+still_guessed:
+- every dimension and passage
+- whether the pump is inside the HMU
+- alloy and process
+model:
+  bbox_mm:
+  - 204.286
+  - 118.991
+  - 86.0
+  volume_mm3: 233941.7
+  valid_solid: true
+  mass_g_in_original_material: 624.6
+  mass_g_in_AlSi10Mg: 624.6
+  stl_triangles: 11572
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.1279
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 204.29
+      - 118.99
+      height_mm: 86.0
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.1595
+      up_axis: z
+      footprint_dia_mm: 224.51
+      height_mm: 86.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.096
+      up_axis: y
+      footprint_dia_mm: 216.76
+      height_mm: 118.99
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.1595
+  fine_features:
+  - none flagged
+  verdict: does not fit full size; best is 0.16x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: safran-arrius-2e-additive-hmu.step
+  stl: safran-arrius-2e-additive-hmu.stl
+  render: render.png
+section_suggestion: the inlet port with the first 40 mm of the 14 mm suction passage and its 4 mm wall, full size,
+  lying along the passage (about 40 x 30 x 22 mm) on the D40 plate

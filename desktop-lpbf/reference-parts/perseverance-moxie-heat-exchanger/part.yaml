@@ -1,0 +1,142 @@
+slug: perseverance-moxie-heat-exchanger
+part: Perseverance MOXIE heat exchanger plate (outline and channel field from JPL X-ray PIA24100)
+catalog_id: perseverance-moxie-heat-exchanger
+generated_utc: '2026-12-13T05:31:00Z'
+fidelity:
+  grade: C
+  reason: outline, header regions, port positions and the channel count are read from NASA/JPL images (S2, S3) scaled
+    from an assumed 110 mm plate length; thickness, channel height and width are plausible (D).
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: LPBF
+material: nickel superalloy (grade not stated)
+sources:
+  S1:
+    title: NASA's Perseverance Rover Bringing 3D-Printed Metal Parts to Mars
+    org: NASA JPL
+    date: 2020-10
+    url: https://www.jpl.nasa.gov/news/nasas-perseverance-rover-bringing-3d-printed-metal-parts-to-mars/
+    license: NASA/JPL-Caltech; JPL image use policy allows any use with credit (Caltech copyright, not public domain)
+    used_for: six palm-size nickel-alloy plates, each printed as one piece at Caltech (the conventional design needs
+      two welded halves), hot isostatic pressed; X-ray used to confirm channels were free of powder
+  S2:
+    title: 'PIA24100: X-ray image of a 3D-printed MOXIE part'
+    org: NASA/JPL-Caltech
+    date: 2020-10
+    url: https://mars.nasa.gov/resources/25328/x-ray-image-of-3d-printed-moxie-part/
+    license: NASA/JPL-Caltech; JPL image use policy allows any use with credit (Caltech copyright, not public domain)
+    used_for: plate outline, header regions and about 50 parallel channels, scaled from an assumed 110 mm plate
+      length
+  S3:
+    title: 'PIA24171: Close-up of 3D printed MOXIE heat exchanger'
+    org: NASA/JPL-Caltech
+    date: 2020-10
+    url: https://www.jpl.nasa.gov/images/pia24171-close-up-of-3d-printed-moxie-heat-exchanger/
+    license: NASA/JPL-Caltech; JPL image use policy allows any use with credit (Caltech copyright, not public domain)
+    used_for: a cut-open plate showing ribbed channels, two through holes and a port
+dimensions:
+  plate_len:
+    value: 110.0
+    unit: mm
+    source: S1 'palm-size' (a palm is about 85 mm wide; the plate is about 1.8:1), assumed
+    uncertainty: +-20
+  plate_w:
+    value: 61.0
+    unit: mm
+    source: from S2 aspect ratio at the assumed length
+    uncertainty: +-12
+  plate_thk:
+    value: 8.0
+    unit: mm
+    source: assumed; not published
+    uncertainty: +-3
+  n_channels:
+    value: 48
+    unit: count
+    source: 'S2: about 50 parallel fins counted over the channel field'
+    uncertainty: +-4
+  chan_pitch:
+    value: 0.96
+    unit: mm
+    source: 'S2: field height 47 mm / 49 fins, at the assumed plate length'
+    uncertainty: +-0.2
+  chan_w:
+    value: 0.56
+    unit: mm
+    source: plausible (rib 0.4 mm); the photo shows coarser, ridged channels
+    uncertainty: +-0.2
+  chan_h:
+    value: 1.5
+    unit: mm
+    source: plausible
+    uncertainty: +-0.7
+  port_dia:
+    value: 4.0
+    unit: mm
+    source: 'S2: the two small round ports, scaled'
+    uncertainty: +-1
+plausible_features:
+- plate thickness 8 mm, channel height 1.5 mm and width 0.56 mm, the pillars in the headers
+- the plate length of 110 mm (the only scale cue is 'palm-size')
+pins_down:
+- plate outline, two ports, header regions, about 50 parallel channels (S2)
+- one piece in nickel alloy, printed at Caltech, six built, HIPed (S1)
+still_guessed:
+- alloy, absolute size, internal height, the second flow path (the photo suggests a ridged, two-sided plate)
+model:
+  bbox_mm:
+  - 110.0
+  - 60.8
+  - 8.011
+  volume_mm3: 40696.4
+  valid_solid: true
+  mass_g_in_original_material: null
+  mass_g_in_AlSi10Mg: 108.7
+  stl_triangles: 2824
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.8202
+      up_axis: z
+      turn_deg: 177.0
+      footprint_mm:
+      - 111.13
+      - 57.3
+      height_mm: 8.0
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.3056
+      up_axis: z
+      footprint_dia_mm: 117.13
+      height_mm: 8.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.1886
+      up_axis: y
+      footprint_dia_mm: 110.29
+      height_mm: 60.8
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: T3 (112 x 51 mm, 11 mm tall)
+  best_scale: 0.8202
+  fine_features:
+  - 'smallest wall 0.4 mm full size: near FT-1''s resolution (< 0.4 mm, est.)'
+  - 'smallest wall 0.328 mm at 0.82 scale: near FT-1''s resolution (< 0.4 mm, est.)'
+  - 'smallest channel/hole 0.56 mm full size: near FT-1''s resolution (< 0.8 mm, est.)'
+  - 'smallest channel/hole 0.459 mm at 0.82 scale: near FT-1''s resolution (< 0.8 mm, est.)'
+  verdict: does not fit full size; best is 0.82x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section)
+files:
+  step: perseverance-moxie-heat-exchanger.step
+  stl: perseverance-moxie-heat-exchanger.stl
+  render: render.png
+section_suggestion: the channel field cut out of the plate (about 55 x 50 x 8 mm), full size, on the T3 plate
+committed_images:
+- file: ref-jpl-pia24100-xray.jpg
+  source: S2
+  license: NASA/JPL-Caltech; JPL image use policy allows any use with credit (Caltech copyright, not public domain)
+  shows: X-ray image of the part (PIA24100)
+- file: ref-jpl-pia24171-closeup.jpg
+  source: S3
+  license: NASA/JPL-Caltech; JPL image use policy allows any use with credit (Caltech copyright, not public domain)
+  shows: close-up of a cut-open plate (PIA24171), 1000 px

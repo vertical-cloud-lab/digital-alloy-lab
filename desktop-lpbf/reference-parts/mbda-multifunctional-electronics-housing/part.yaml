@@ -1,0 +1,115 @@
+slug: mbda-multifunctional-electronics-housing
+part: MBDA multifunctional AM electronics housing (stand-in)
+catalog_id: mbda-multifunctional-electronics-housing
+generated_utc: '2026-12-13T03:52:51Z'
+fidelity:
+  grade: D
+  reason: S1 (not retrieved) reports function and a thermal result only; no geometry is public, so the box is a
+    generic finned housing with an internal passage floor.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: Metal AM (not named)
+material: Not stated; AlSi10Mg stand-in
+sources:
+  S1:
+    title: MBDA achieves missile system flight with complex multifunctional AM part
+    org: Metal AM magazine
+    date: 2025-10
+    url: https://www.metal-am.com/mbda-achieves-missile-system-flight-with-complex-multifunctional-am-part/
+    license: copyrighted, cited only
+    used_for: 'page not retrieved (HTTP 403); reported: housing integrates structure, thermal management and shielding,
+      up to 70 % lower internal temperature rise'
+dimensions:
+  box_l:
+    value: 120.0
+    unit: mm
+    source: est.
+    uncertainty: +-50 mm
+  box_w:
+    value: 80.0
+    unit: mm
+    source: est.
+    uncertainty: +-30 mm
+  box_h:
+    value: 40.0
+    unit: mm
+    source: est.
+    uncertainty: +-15 mm
+  wall:
+    value: 1.5
+    unit: mm
+    source: 'est.: printed thin wall'
+    uncertainty: unknown
+  fin_t:
+    value: 1.0
+    unit: mm
+    source: est.
+    uncertainty: unknown
+  fin_h:
+    value: 8.0
+    unit: mm
+    source: est.
+    uncertainty: +-4 mm
+  nfin:
+    value: 9
+    unit: mm
+    source: est.
+    uncertainty: +-4
+  chan:
+    value: 4.0
+    unit: mm
+    source: 'est.: coolant or heat-pipe passage'
+    uncertainty: unknown
+plausible_features:
+- 120 x 80 x 40 mm open box, 1.5 mm walls, nine external fins, four internal parallel passages in a thickened floor
+- all dimensions
+pins_down:
+- a single printed part merging structure, thermal management and shielding; flew on an MBDA missile system, 2025
+still_guessed:
+- everything geometric
+model:
+  bbox_mm:
+  - 120.027
+  - 80.027
+  - 47.513
+  volume_mm3: 98091.7
+  valid_solid: true
+  mass_g_in_original_material: null
+  mass_g_in_AlSi10Mg: 261.9
+  stl_triangles: 812
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.2316
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 120.0
+      - 80.0
+      height_mm: 47.5
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.2556
+      up_axis: z
+      footprint_dia_mm: 140.06
+      height_mm: 47.5
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.1644
+      up_axis: y
+      footprint_dia_mm: 126.49
+      height_mm: 80.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.2556
+  fine_features:
+  - 'smallest wall 0.256 mm at 0.256 scale: near FT-1''s resolution (< 0.4 mm, est.)'
+  verdict: does not fit full size; best is 0.256x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: mbda-multifunctional-electronics-housing.step
+  stl: mbda-multifunctional-electronics-housing.stl
+  render: render.png
+section_suggestion: a 110 x 45 x 11 mm slab of the floor with the passages and four fins at full size on the T3
+  plate

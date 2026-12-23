@@ -1,0 +1,165 @@
+slug: airbus-satellite-titanium-retaining-bracket
+part: 'Airbus Defence and Space satellite titanium retaining bracket (feed and sub-reflector panel to satellite
+  body; EOS DMLS titanium): wedge block with panel slot, from one close-up photo'
+catalog_id: airbus-satellite-titanium-retaining-bracket
+generated_utc: '2026-12-13T06:38:18Z'
+fidelity:
+  grade: C
+  reason: one clear close-up photo (S1) gives the shape; the scale rests on reading its nuts as M5 and its blade
+    as 3 mm (+-30 %), and hidden faces (back, underside, bolt pattern) are guesses.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: LPBF (DMLS, EOSINT M 280)
+material: Ti-6Al-4V
+sources:
+  S1:
+    title: 'Airbus Defence and Space: satellite titanium brackets (EOS customer success story, web page and PDF
+      CS_M_Aerospace_Airbus_en.pdf)'
+    org: EOS GmbH / Airbus Defence and Space
+    date: 2017 (PDF dated 2017-10-05)
+    url: https://www.eos.info/industries/customer-success-stories/airbus-space-satellite-titanium-brackets
+    license: copyrighted, cited only (photos kept in the private cache)
+    used_for: 'close-up photo of a bracket holding the edge of a carbon honeycomb panel; satellite render with the
+      feed assemblies; text: three brackets per satellite, titanium on an EOSINT M 280, -180 to +150 C service,
+      withstand ''a margin of 330 C under a force of 20 kN'', about 300 g lighter, cost down more than 20 %, assembly
+      of feed and sub-reflector units five days shorter, three brackets made in under a month'
+dimensions:
+  px:
+    value: 0.4
+    unit: mm/px
+    source: 'S1 close-up photo: the hex nuts (about 20 px across) read as M5 (8 mm across flats) and the blade rising
+      from the slot (about 7 px) as 3 mm (est.)'
+    uncertainty: +-30 %
+  height:
+    value: 110.0
+    unit: mm
+    source: 'S1 photo: about 275 px from the base to the top of the front block, x PX'
+    uncertainty: +-30 %
+  depth:
+    value: 90.0
+    unit: mm
+    source: 'S1 photo: sloped back about 2.5 x the front block depth (est., foreshortened)'
+    uncertainty: +-35 %
+  front_d:
+    value: 25.0
+    unit: mm
+    source: 'S1 photo: solid front block before the grooves begin (est.)'
+    uncertainty: +-35 %
+  width:
+    value: 44.0
+    unit: mm
+    source: 'S1 photo: three fins and two grooves (est.)'
+    uncertainty: +-35 %
+  fin_t:
+    value: 8.0
+    unit: mm
+    source: 'S1 photo: fins about 20 px wide (est.)'
+    uncertainty: +-3 mm
+  groove_w:
+    value: 10.0
+    unit: mm
+    source: 'est.: wide enough for an M5 socket head in each groove'
+    uncertainty: +-3 mm
+  back_h:
+    value: 12.0
+    unit: mm
+    source: 'S1 photo: the sloped back runs nearly down to the base (est.)'
+    uncertainty: +-5 mm
+  chamfer:
+    value: 18.0
+    unit: mm
+    source: 'S1 photo: top front corner cut square to the panel (est.)'
+    uncertainty: +-6 mm
+  panel_angle:
+    value: 40.0
+    unit: deg
+    source: 'S1 photo: the panel rises at about 35-45 deg from the slot (est.)'
+    uncertainty: +-10 deg
+  slot_w:
+    value: 6.0
+    unit: mm
+    source: 'est.: panel edge insert plus bond line'
+    uncertainty: +-2 mm
+  slot_d:
+    value: 22.0
+    unit: mm
+    source: est.
+    uncertainty: +-8 mm
+  base_t:
+    value: 6.0
+    unit: mm
+    source: est.
+    uncertainty: +-2 mm
+  base_w:
+    value: 70.0
+    unit: mm
+    source: 'est.: base plate wider than the body for two side bolts each side'
+    uncertainty: +-15 mm
+  hole:
+    value: 5.5
+    unit: mm
+    source: 'est.: M5 clearance'
+    uncertainty: +-1 mm
+  keyhole:
+    value: 45.0
+    unit: mm
+    source: 'S1 photo: tapered recess on the front face, about 110 px long (est.)'
+    uncertainty: +-30 %
+plausible_features:
+- scale (+-30 %)
+- depth of the sloped back and the base plate
+- bolt pattern
+- alloy (S1 says titanium; Ti-6Al-4V assumed)
+pins_down:
+- a solid wedge-shaped titanium block, sloped and grooved at the back, a keyhole recess in the front face, the carbon
+  honeycomb panel edge bonded into a slot at the top (S1 photo)
+- three brackets per satellite, EOSINT M 280, 20 kN with a 330 C margin, about 300 g lighter (S1)
+still_guessed:
+- all dimensions within +-30 %
+- how the base is bolted to the satellite body
+model:
+  bbox_mm:
+  - 70.0
+  - 100.0
+  - 110.005
+  volume_mm3: 229582.4
+  valid_solid: true
+  mass_g_in_original_material: 1017.0
+  mass_g_in_AlSi10Mg: 613.0
+  stl_triangles: 1992
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.1571
+      up_axis: x
+      turn_deg: 0.0
+      footprint_mm:
+      - 100.0
+      - 110.0
+      height_mm: 70.0
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.2143
+      up_axis: x
+      footprint_dia_mm: 138.21
+      height_mm: 70.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.1505
+      up_axis: x
+      footprint_dia_mm: 138.21
+      height_mm: 70.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.2143
+  fine_features:
+  - none flagged
+  verdict: does not fit full size; best is 0.214x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: airbus-satellite-titanium-retaining-bracket.step
+  stl: airbus-satellite-titanium-retaining-bracket.stl
+  render: render.png
+section_suggestion: a 10 mm slice through the front block with the panel slot (about 44 x 25 x 10 mm, fits the T3
+  plate full size)

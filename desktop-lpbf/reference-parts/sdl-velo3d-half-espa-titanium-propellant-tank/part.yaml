@@ -1,0 +1,275 @@
+slug: sdl-velo3d-half-espa-titanium-propellant-tank
+part: SDL / Velo3D half-ESPA volume-optimized Ti-6Al-4V propellant tank with integral printed vane PMD
+catalog_id: sdl-velo3d-half-espa-titanium-propellant-tank
+generated_utc: '2026-12-13T07:11:37Z'
+fidelity:
+  grade: C
+  reason: S1 states the 10.5 in square footprint, the 0.125 in wall, the port size, the 699 in3 internal volume,
+    the 98 in3 part volume and the 7.12 kg mass; heights, the shoulder, flange, cone and ribs are scaled from S1's
+    Fig. 14 CAD views; the corner radius, vane thickness and depth are estimates.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: LPBF
+material: Ti-6Al-4V
+sources:
+  S1:
+    title: Qualification of 3D-Printed Titanium Volume-Optimized Propulsion Tanks for Small Satellites (38th Annual
+      Small Satellite Conference, paper SSC24-XI-06)
+    org: Space Dynamics Laboratory, Velo3D and ATI
+    date: 2024-08
+    url: https://digitalcommons.usu.edu/cgi/viewcontent.cgi?article=5934&context=smallsat
+    license: copyrighted, cited only (read through the lab network on 2026-12-13)
+    used_for: footprint (10.5 in square with rounded corners inside the 12.4 in Sapphire build circle), 0.125 in
+      wall, ports just under 1/4 in, 699 in3 measured internal volume, 98 in3 part volume, 7.12 kg, eight interface
+      bolts; Figs. 14-15 (exterior and interior CAD views) for the shape; Figs. 1, 36-40 photos; the qualification
+      record (MEOP, proof, burst, cycles, random vibration, CT)
+  S2:
+    title: SmallSat 2024 paper page (abstract)
+    org: Utah State University DigitalCommons
+    date: '2024'
+    url: https://digitalcommons.usu.edu/smallsat/2024/all2024/128
+    license: copyrighted, cited only
+    used_for: 'abstract: cuboid tank with integral PMD, MEOP 400 psi, half-ESPA class, full-ESPA tank also printed'
+dimensions:
+  flats:
+    value: 266.7
+    unit: mm
+    source: S1 'a square of 10.5"x10.5" with rounded corners' (stated)
+    uncertainty: +-1
+  corner_r:
+    value: 76.19999999999999
+    unit: mm
+    source: 'est.: S1''s 12.4 in build circle needs >= 2.96 in for a 10.5 in square; Fig. 15 interior view shows
+      long straight flats; Fig. 14 top view would allow up to about 3.8 in'
+    uncertainty: +0.8 in
+  wall:
+    value: 3.175
+    unit: mm
+    source: S1 'crack through the 0.125" wall thickness'; CT 'walls printed at nominal wall thickness' (stated)
+    uncertainty: +-0.1
+  floor:
+    value: 6.35
+    unit: mm
+    source: 'est.: Fig. 15 front section shows a thicker flat floor; a 0.125 in flat floor spanning 65 mm between
+      vanes would bend to about 580 MPa at MEOP (0.5 p (s/t)^2), so 0.25 in (about 145 MPa)'
+    uncertainty: +-2
+  wall_h:
+    value: 145.13441860465116
+    unit: mm
+    source: 'Fig. 14 front view: flange bottom to the top-shoulder tangent, 234 px (scaled)'
+    uncertainty: +-5
+  shoulder_a:
+    value: 111.64186046511627
+    unit: mm
+    source: 'Fig. 14 front view: top shoulder runs in about 180 px horizontally (scaled; an elliptical shoulder
+      fitted to the silhouette)'
+    uncertainty: +-10
+  shoulder_b:
+    value: 48.378139534883715
+    unit: mm
+    source: 'Fig. 14 front view: top shoulder rises about 78 px (scaled)'
+    uncertainty: +-5
+  flange_dia:
+    value: 304.79999999999995
+    unit: mm
+    source: 'est.: Fig. 14 top and bottom views show a circular bolting flange whose rim the body corners nearly
+      reach; must fit S1''s 12.4 in build circle'
+    uncertainty: +-0.4 in
+  flange_thk:
+    value: 6.202325581395348
+    unit: mm
+    source: 'Fig. 14 front view: flange lip about 10 px (scaled)'
+    uncertainty: +-2
+  bolt_count:
+    value: 8
+    unit: count
+    source: S1 'fixed at the eight interface bolts' (stated); pairs at the four flats in Fig. 14
+    uncertainty: +-0
+  bolt_hole:
+    value: 5.5
+    unit: mm
+    source: 'plausible: #10 or M5 clearance; not stated'
+    uncertainty: +-1
+  bolt_pair_gap:
+    value: 29.0
+    unit: mm
+    source: 'Fig. 14 top view: 35 px between the holes of a pair at the flange scale (scaled, flange diameter estimated)'
+    uncertainty: +-6
+  bolt_radius:
+    value: 143.0
+    unit: mm
+    source: 'Fig. 14 top view: holes at 172 of 184 px of the flange radius (scaled, flange diameter estimated)'
+    uncertainty: +-6
+  cone_top_d:
+    value: 133.97023255813951
+    unit: mm
+    source: 'Fig. 14 front view: outlet cone under the flange, 216 px wide (scaled)'
+    uncertainty: +-6
+  cone_bot_d:
+    value: 100.47767441860464
+    unit: mm
+    source: 'Fig. 14 front view: 162 px at its lower face (scaled)'
+    uncertainty: +-6
+  cone_h:
+    value: 29.771162790697673
+    unit: mm
+    source: 'Fig. 14 front view: 48 px tall (scaled)'
+    uncertainty: +-4
+  port_bore:
+    value: 6.0
+    unit: mm
+    source: S1 'ports are just under 1/4" in diameter ... machined true to 1/4" for the brazed tube connections'
+      (stated, as printed)
+    uncertainty: +-0.2
+  port_od:
+    value: 11.164186046511627
+    unit: mm
+    source: 'Fig. 14 front view: outlet stub 18 px wide (scaled)'
+    uncertainty: +-2
+  port_len:
+    value: 12.0
+    unit: mm
+    source: 'Fig. 14 front view: stub about 15 px below the cone, partly cropped (scaled)'
+    uncertainty: +-4
+  fill_port_z:
+    value: 124.04651162790697
+    unit: mm
+    source: 'Fig. 14 front view: upper (fill) port boss 200 px above the flange bottom (scaled)'
+    uncertainty: +-5
+  drain_port_z:
+    value: 27.910465116279067
+    unit: mm
+    source: 'Fig. 14 front view: lower (drain) port boss 45 px above the flange bottom (scaled)'
+    uncertainty: +-5
+  fill_port_x:
+    value: 26.669999999999998
+    unit: mm
+    source: 'Fig. 14 front view: fill port 43 px right of center (scaled)'
+    uncertainty: +-4
+  drain_port_x:
+    value: -29.150930232558135
+    unit: mm
+    source: 'Fig. 14 front view: drain port 47 px left of center (scaled)'
+    uncertainty: +-4
+  boss_od:
+    value: 12.404651162790696
+    unit: mm
+    source: 'Fig. 14 front view: port bosses about 20 px (scaled)'
+    uncertainty: +-3
+  vanes:
+    value: 8
+    unit: count
+    source: 'Fig. 15 interior view: eight vanes from the outlet, four to the flat centers and four to the corners
+      (counted)'
+    uncertainty: +-0
+  vane_thk:
+    value: 2.0
+    unit: mm
+    source: 'plausible: S1 mentions variable-thickness vanes that double as stiffening ribs; thickness not stated'
+    uncertainty: +-1
+  vane_depth:
+    value: 25.0
+    unit: mm
+    source: 'Fig. 15 interior view: vanes stand out from the walls about 1/10 of the width (est.)'
+    uncertainty: +-10
+  rib_proud:
+    value: 4.0
+    unit: mm
+    source: 'Fig. 14 front view: top rib crest about 6 px above the crown (scaled)'
+    uncertainty: +-2
+  rib_w:
+    value: 5.0
+    unit: mm
+    source: 'Fig. 14 views: exterior ribs about 8 px wide (scaled)'
+    uncertainty: +-2
+  side_rib_x:
+    value: 31.01162790697674
+    unit: mm
+    source: 'Fig. 14 front view: exterior rib pair 50 px either side of the face center (scaled)'
+    uncertainty: +-4
+  meop:
+    value: 2.757904
+    unit: MPa
+    source: S1 MEOP 400 psi (stated)
+    uncertainty: +-0
+  v_int_stated:
+    value: 11454.557735999999
+    unit: cm3
+    source: S1 'final tank internal volume was measured to be 699 in3' (stated)
+    uncertainty: +-0
+  v_part_stated:
+    value: 1605.9322719999998
+    unit: cm3
+    source: S1 Table 1 part volume 98 in3 (stated)
+    uncertainty: +-0
+  mass_stated:
+    value: 7.12
+    unit: kg
+    source: S1 Table 1 tank mass 7.12 kg (stated)
+    uncertainty: +-0
+plausible_features:
+- vane thickness (2 mm) and depth (25 mm); the real vanes vary in thickness (S1)
+- the 3.0 in corner radius (the build-circle minimum) and the 0.25 in floor
+- the exterior ribs simplified to a '+' over the crown and a pair on each face
+- bolt hole size
+- the internal low-overhang ceiling profile is not modeled (drawn as the shoulder)
+pins_down:
+- 10.5 x 10.5 in rounded-square footprint fitted into the 12.4 in Velo3D Sapphire build circle; 0.125 in wall; ports
+  just under 1/4 in, machined to 1/4 in for brazed tubes; fill port (threaded) above the drain port on one side,
+  exit port at the bottom (S1)
+- 699 in3 measured internal volume, 98 in3 part volume, 7.12 kg, eight interface bolts (S1)
+- vane PMD printed integral with the tank, vanes doubling as stiffening ribs, no internal supports (S1)
+- Ti-6Al-4V; stress relief per AMS 2801 and HIP per AMS 7028; MEOP 400 psi, proof 600 psi, burst 800 psi held; burst
+  to failure at 1,875 psi with leak-before-burst through the sidewall (S1)
+still_guessed:
+- exact corner radius and shoulder profile
+- vane thickness, depth and shape
+- rib layout details
+- flange diameter and bolt size
+model:
+  bbox_mm:
+  - 304.232
+  - 304.232
+  - 239.284
+  volume_mm3: 1296272.2
+  valid_solid: true
+  mass_g_in_original_material: 5742.5
+  mass_g_in_AlSi10Mg: 3461.0
+  stl_triangles: 9676
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.046
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 304.23
+      - 304.23
+      height_mm: 239.28
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.0627
+      up_axis: z
+      footprint_dia_mm: 314.04
+      height_mm: 239.28
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.0627
+      up_axis: z
+      footprint_dia_mm: 314.04
+      height_mm: 239.28
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.0627
+  fine_features:
+  - 'smallest wall 0.125 mm at 0.0627 scale: BELOW FT-1''s resolution (< 0.2 mm, est.)'
+  - 'smallest channel/hole 0.376 mm at 0.0627 scale: BELOW FT-1''s resolution (< 0.4 mm, est.)'
+  verdict: does not fit full size; best is 0.0627x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: sdl-velo3d-half-espa-titanium-propellant-tank.step
+  stl: sdl-velo3d-half-espa-titanium-propellant-tank.stl
+  render: render.png
+section_suggestion: a 100 x 45 mm patch of the 3.2 mm sidewall with one vane root and an exterior rib, 11 mm tall,
+  on the T3 plate

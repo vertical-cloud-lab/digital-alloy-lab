@@ -1,0 +1,134 @@
+slug: frce-ah1z-pylon-fitting
+part: AH-1Z Viper weapons-pylon fitting (FRCE)
+catalog_id: frce-ah1z-pylon-fitting
+generated_utc: '2026-12-13T03:48:05Z'
+fidelity:
+  grade: C
+  reason: outline, thickness and hole sizes are scaled from one DVIDS photo with a gloved hand for scale (S1); the
+    bushing is modeled as a plain bore; the underside is not visible (D).
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: LPBF
+material: Aluminum powder (alloy not stated); AlSi10Mg stand-in
+sources:
+  S1:
+    title: FRCE delivers first metal 3D printed parts to fleet
+    org: US Navy Fleet Readiness Center East (via DVIDS)
+    date: '2026-04-27'
+    url: https://www.dvidshub.net/news/563693/frce-delivers-first-metal-3d-printed-parts-fleet
+    license: US-gov public domain (DVIDS Navy photo)
+    used_for: photo of the part in a nitrile-gloved hand (scale), aluminum, AH-1Z pylon attachment point
+  S2:
+    title: US Navy depot delivers first flight-certified metal 3D printed parts to fleet
+    org: VoxelMatters
+    date: '2026-05-01'
+    url: https://www.voxelmatters.com/us-navy-depot-delivers-first-flight-certified-metal-3d-printed-parts-to-fleet/
+    license: copyrighted, cited only
+    used_for: non-flight-critical certification context
+dimensions:
+  lug_len:
+    value: 50.0
+    unit: mm
+    source: S1 photo, scaled from the glove (palm across the knuckles taken as 85 mm, about 0.18 mm per pixel; part
+      is foreshortened)
+    uncertainty: +-8 mm
+  tab_w:
+    value: 17.0
+    unit: mm
+    source: S1 photo, same scaling
+    uncertainty: +-3 mm
+  thk:
+    value: 3.0
+    unit: mm
+    source: S1 photo, edge seen against the fingers
+    uncertainty: +-1 mm
+  step_h:
+    value: 3.0
+    unit: mm
+    source: 'S1 photo: the bushing end is a raised pad about one thickness above the tail'
+    uncertainty: +-1.5 mm
+  pad_len:
+    value: 22.0
+    unit: mm
+    source: S1 photo
+    uncertainty: +-4 mm
+  bush_od:
+    value: 9.0
+    unit: mm
+    source: S1 photo, brass bushing about 50 px
+    uncertainty: +-2 mm
+  bush_id:
+    value: 5.0
+    unit: mm
+    source: 'est.: bushing bore'
+    uncertainty: +-1 mm
+  tail_hole:
+    value: 4.5
+    unit: mm
+    source: S1 photo, about 25 px
+    uncertainty: +-1 mm
+  tail_hole_x:
+    value: 15.0
+    unit: mm
+    source: 'S1 photo: hole centered in the tail'
+    uncertainty: +-3 mm
+plausible_features:
+- part thickness and the step height of the raised pad
+- the bushing seat (brass bushing not modeled, a plain 5 mm bore)
+- the unseen underside, drawn flat
+- corner radii
+pins_down:
+- overall envelope about 50 x 17 x 6 mm, so it prints at full size on FT-1
+still_guessed:
+- thickness, exact outline, the bushing seat, the engraved marking on the tail
+model:
+  bbox_mm:
+  - 50.006
+  - 17.006
+  - 6.006
+  volume_mm3: 3474.3
+  valid_solid: true
+  mass_g_in_original_material: null
+  mass_g_in_AlSi10Mg: 9.3
+  stl_triangles: 916
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 1.8333
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 50.0
+      - 17.0
+      height_mm: 6.0
+      fits_full_size: true
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.7109
+      up_axis: y
+      footprint_dia_mm: 50.36
+      height_mm: 17.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.413
+      up_axis: y
+      footprint_dia_mm: 50.36
+      height_mm: 17.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on:
+  - T3 (112 x 51 mm, 11 mm tall)
+  best_bed: T3 (112 x 51 mm, 11 mm tall)
+  best_scale: 1.0
+  fine_features:
+  - none flagged
+  verdict: fits full size on T3 (112 x 51 mm, 11 mm tall)
+files:
+  step: frce-ah1z-pylon-fitting.step
+  stl: frce-ah1z-pylon-fitting.stl
+  render: render.png
+section_suggestion: the whole fitting at full size (50 x 17 x 6 mm) on the T3 plate
+committed_images:
+- file: ref-dvids-563693-pylon-fitting.jpg
+  source: S1
+  license: US Navy photo via DVIDS (public domain; check the credit line on the DVIDS page)
+  shows: the AH-1Z pylon fitting in a gloved hand, used for scaling

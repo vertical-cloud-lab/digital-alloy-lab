@@ -1,0 +1,180 @@
+slug: ge-genx-2b-pdos-bracket
+part: GEnx-2B PDOS bracket, CoCr LPBF (shape from GE's photo, size estimated)
+catalog_id: ge-genx-2b-pdos-bracket
+generated_utc: '2026-12-13T08:41:57Z'
+fidelity:
+  grade: D
+  reason: the topology follows GE's photo of the printed bracket (S1), but no dimension is stated and the photo
+    has no scale object; the overall length (about 210 mm) is only bounded by S1's four interlocked brackets per
+    M2 Cusing plate, and every other size is a proportion read from the photo.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: LPBF
+material: cobalt-chrome
+sources:
+  S1:
+    title: GE receives FAA approval for 3D printed engine bracket
+    org: 3DPrint.com
+    date: '2018-11-02'
+    url: https://3dprint.com/229050/ge-receives-faa-approval-for-3d-printed-engine-bracket/
+    license: copyrighted, cited only
+    used_for: 'GE''s product photo of the printed bracket (the shape: arm, clevis, window, hub boss, rear bar, fin,
+      stepped base); cobalt-chrome replacing a nickel superalloy; about 10 % lighter; four brackets printed per
+      build, held by an interlocking design on one plate of a Concept Laser M2 Cusing at GE''s Auburn plant'
+dimensions:
+  overall_len:
+    value: 209.0
+    unit: mm
+    source: 'est.: S1 puts four brackets, interlocked, on one M2 Cusing plate (about 250 mm square by the maker''s
+      published build envelope), so each is well under 250 mm long; about 210 mm is drawn (clevis tip to base flange),
+      not a measurement'
+    uncertainty: +-50 mm
+  arm_len:
+    value: 110.0
+    unit: mm
+    source: 'est.: proportion read from S1''s photo (no scale object), overall size bounded by S1 (see method):
+      hub center to clevis center, about 0.55 of the overall length'
+    uncertainty: +-30 %
+  arm_w_root:
+    value: 34.0
+    unit: mm
+    source: 'est.: proportion read from S1''s photo (no scale object), overall size bounded by S1 (see method)'
+    uncertainty: +-30 %
+  arm_w_tip:
+    value: 22.0
+    unit: mm
+    source: 'est.: proportion read from S1''s photo (no scale object), overall size bounded by S1 (see method)'
+    uncertainty: +-30 %
+  arm_h_root:
+    value: 40.0
+    unit: mm
+    source: 'est.: proportion read from S1''s photo (no scale object), overall size bounded by S1 (see method):
+      top face 1.2 x the root width above the base'
+    uncertainty: +-30 %
+  clevis_r:
+    value: 13.0
+    unit: mm
+    source: 'est.: proportion read from S1''s photo (no scale object), overall size bounded by S1 (see method):
+      rounded end, a little wider than the arm tip'
+    uncertainty: +-30 %
+  clevis_gap:
+    value: 5.0
+    unit: mm
+    source: 'est.: proportion read from S1''s photo (no scale object), overall size bounded by S1 (see method):
+      the horizontal slot between the two ears'
+    uncertainty: +-2 mm
+  pin_hole:
+    value: 8.0
+    unit: mm
+    source: 'est.: clevis pin bore (hidden in S1''s photo)'
+    uncertainty: +-3 mm
+  window_len:
+    value: 55.0
+    unit: mm
+    source: 'est.: proportion read from S1''s photo (no scale object), overall size bounded by S1 (see method):
+      the long window through the arm'
+    uncertainty: +-30 %
+  window_h:
+    value: 8.0
+    unit: mm
+    source: 'est.: proportion read from S1''s photo (no scale object), overall size bounded by S1 (see method)'
+    uncertainty: +-3 mm
+  hub_dia:
+    value: 38.0
+    unit: mm
+    source: 'est.: proportion read from S1''s photo (no scale object), overall size bounded by S1 (see method):
+      the round boss on top of the hub'
+    uncertainty: +-30 %
+  bar_sq:
+    value: 18.0
+    unit: mm
+    source: 'est.: proportion read from S1''s photo (no scale object), overall size bounded by S1 (see method):
+      the square rear bar'
+    uncertainty: +-30 %
+  bar_len:
+    value: 75.0
+    unit: mm
+    source: 'est.: proportion read from S1''s photo (no scale object), overall size bounded by S1 (see method):
+      rear bar from the hub center'
+    uncertainty: +-30 %
+  fin_t:
+    value: 3.5
+    unit: mm
+    source: 'est.: proportion read from S1''s photo (no scale object), overall size bounded by S1 (see method):
+      the thin triangular fin behind the hub'
+    uncertainty: +-1.5 mm
+  fin_rise:
+    value: 28.0
+    unit: mm
+    source: 'est.: proportion read from S1''s photo (no scale object), overall size bounded by S1 (see method):
+      fin apex above the hub top'
+    uncertainty: +-40 %
+  base_t:
+    value: 8.0
+    unit: mm
+    source: 'est.: proportion read from S1''s photo (no scale object), overall size bounded by S1 (see method):
+      the stepped base flange'
+    uncertainty: +-3 mm
+  bolt:
+    value: 6.6
+    unit: mm
+    source: 'est.: clearance for 1/4 in or M6 fasteners (not visible in S1''s photo)'
+    uncertainty: +-1 mm
+plausible_features:
+- all absolute sizes (one assumed overall length scales the photo's proportions)
+- 'the hidden faces: the far side of the arm, the clevis pin bore, the underside of the base and the bolt holes'
+- wall thicknesses inside the hub (drawn solid)
+pins_down:
+- 'the topology from GE''s photo (S1): a tapered arm with a long lightening window ending in a rounded clevis with
+  a horizontal slot, a round boss on the hub, a square rear bar, a thin triangular fin and a stepped base flange'
+- four brackets per build on a Concept Laser M2 Cusing, so each is well under 250 mm long (S1)
+- cobalt-chrome, replacing a nickel superalloy part, about 10 % lighter (S1)
+still_guessed:
+- every dimension (scale and proportions within about 30 %)
+- bolt pattern and pin size
+- the mounting faces and which actuator the clevis carries
+model:
+  bbox_mm:
+  - 209.0
+  - 65.0
+  - 76.0
+  volume_mm3: 218839.6
+  valid_solid: true
+  mass_g_in_original_material: null
+  mass_g_in_AlSi10Mg: 584.3
+  stl_triangles: 2622
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.1692
+      up_axis: y
+      turn_deg: 0.0
+      footprint_mm:
+      - 209.0
+      - 76.0
+      height_mm: 65.0
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.1694
+      up_axis: z
+      footprint_dia_mm: 211.37
+      height_mm: 76.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.0984
+      up_axis: z
+      footprint_dia_mm: 211.37
+      height_mm: 76.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.1694
+  fine_features:
+  - none flagged
+  verdict: does not fit full size; best is 0.169x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: ge-genx-2b-pdos-bracket.step
+  stl: ge-genx-2b-pdos-bracket.stl
+  render: render.png
+section_suggestion: the clevis end with 60 mm of the windowed arm at full size on the T3 plate (lying on its side)

@@ -1,0 +1,207 @@
+slug: firefly-reaver-printed-injector-chamber
+part: Firefly Aerospace Reaver printed injector head and combustion chamber (tap-off cycle, LOX/RP-1, Alpha stage
+  1)
+catalog_id: firefly-reaver-printed-injector-chamber
+generated_utc: '2026-12-13T08:46:46Z'
+fidelity:
+  grade: D
+  reason: the nozzle exit (528 mm outside, +-5 %) and the engine spacing are scaled from a liftoff photo of Alpha's
+    aft end (S5) using the stated 1.82 m stage diameter (S6), but the printed injector head and chamber (S1) are
+    still sized from the published vacuum thrust (S3) at an assumed 6 MPa, and the split between the printed chamber
+    and the nozzle is unknown; so the printed part stays D.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: LPBF (est.; source says 3D printed)
+material: IN718
+sources:
+  S1:
+    title: Firefly Aerospace buys SciTec, expanding into defense and data
+    org: 3DPrint.com
+    date: '2025-10-16'
+    url: https://3dprint.com/321416/firefly-aerospace-buys-scitec-expanding-into-defense-and-data/
+    license: copyrighted, cited only
+    used_for: Reaver and Miranda include 3D printed injector heads and combustion chambers
+  S2:
+    title: 'Firefly Aerospace success story: Low-Cost Expendable Launch Technology'
+    org: DARPA (SBIR)
+    date: '2021-04-16'
+    url: https://www.darpa.mil/sites/default/files/Firefly-Aerospace-Success-Report-1.pdf
+    license: US-gov public domain (approved for public release)
+    used_for: tap-off cycle; thrust-to-weight 94:1
+  S3:
+    title: Alpha
+    org: Firefly Aerospace
+    date: '2026'
+    url: https://fireflyspace.com/alpha
+    license: copyrighted, cited only
+    used_for: 4x Reaver, 801 kN vacuum total, Isp 295.6 s, LOX/RP-1
+  S5:
+    title: Firefly Demo 2 launch (Alpha FLTA005 'Noise of Summer' liftoff, 2024-07-03), photo ID KSC-20240703-PH-FRF01_0003
+    org: NASA Kennedy Space Center / Firefly Aerospace
+    date: '2024-07-03'
+    url: https://commons.wikimedia.org/wiki/File:Firefly_Demo_2_Launch_(KSC-20240703-PH-FRF01_0003).png
+    license: credited NASA KSC / Firefly Aerospace; Commons tags it public domain, but the Firefly credit makes
+      us treat it as copyrighted, cited only (not committed)
+    used_for: 'close-up of the first stage''s aft end at liftoff, side view at about 45 deg to the engine square:
+      three Reaver nozzles (the fourth hidden), the stage outline and the base boots; used to scale the nozzle exit
+      and the engine spacing from the stage diameter'
+  S6:
+    title: Firefly Alpha
+    org: Wikipedia
+    date: '2026'
+    url: https://en.wikipedia.org/wiki/Firefly_Alpha
+    license: CC BY-SA 4.0 (text, facts only used)
+    used_for: diameter 1.82 m (infobox); both stages 1.8 m in diameter (text, citing Firefly); first stage 4 x Reaver,
+      736.1 kN sea level
+dimensions:
+  thrust_vac:
+    value: 200.25
+    unit: kN
+    source: 'S3: 801 kN vacuum for four engines (stated), divided by four'
+    uncertainty: +-1 %
+  pc:
+    value: 6.0
+    unit: MPa
+    source: 'est.: moderate chamber pressure for a tap-off engine'
+    uncertainty: +-30 %
+  cf:
+    value: 1.75
+    unit: '-'
+    source: 'est.: vacuum thrust coefficient for the full nozzle'
+    uncertainty: +-5 %
+  throat_dia:
+    value: 156
+    unit: mm
+    source: 'derived: At = F / (Cf x Pc)'
+    uncertainty: +-15 %
+  chamber_dia:
+    value: 249
+    unit: mm
+    source: 'est.: contraction ratio about 2.6'
+    uncertainty: +-15 %
+  chamber_len:
+    value: 250.0
+    unit: mm
+    source: est.
+    uncertainty: +-70 mm
+  conv_len:
+    value: 110.0
+    unit: mm
+    source: est.
+    uncertainty: +-30 mm
+  stage_dia:
+    value: 1820.0
+    unit: mm
+    source: 'S6 (stated: 1.82 m)'
+    uncertainty: +-10 mm
+    note: scale for S5
+  exit_od:
+    value: 528.0
+    unit: mm
+    source: 'S5, scaled: the three visible nozzle lips are 282-284 px across where the stage spans 975 +- 12 px
+      (axis from the two side nozzles, right edge read at 1,118 px)'
+    uncertainty: +-5 %
+  pattern_r:
+    value: 658.0
+    unit: mm
+    source: 'S5, scaled: the two side nozzles'' centers are 699 px apart, the diagonal of the engine square seen
+      at about 7 deg off 45 deg'
+    uncertainty: +-6 %
+    note: the nozzle lips reach the stage outline, as the photo shows
+  exit_dia:
+    value: 511.0
+    unit: mm
+    source: 'derived: exit_od minus twice the 8.5 mm wall (liner + coolant gap + jacket, est.)'
+    uncertainty: +-6 %
+    note: 'area ratio about 10.7 with the estimated throat; the published sea-level and vacuum thrusts (736.1 and
+      801 kN for four) would imply only 0.16 m2 (452 mm): see the notes'
+  nozzle_len:
+    value: 530.0
+    unit: mm
+    source: 'est.: an 80 % bell from the estimated throat to the scaled exit'
+    uncertainty: +-100 mm
+  liner:
+    value: 1.5
+    unit: mm
+    source: est.
+    uncertainty: +-0.5 mm
+  gap:
+    value: 3.0
+    unit: mm
+    source: 'est.: coolant passage (continuous annulus)'
+    uncertainty: +-1 mm
+  jacket:
+    value: 4.0
+    unit: mm
+    source: est.
+    uncertainty: +-1.5 mm
+  head_od:
+    value: 400.0
+    unit: mm
+    source: 'est.: injector head flange'
+    uncertainty: +-60 mm
+  tapoff_dia:
+    value: 50.0
+    unit: mm
+    source: 'est.: tap-off hot-gas port bore'
+    uncertainty: +-15 mm
+plausible_features:
+- the chamber and throat (6 MPa, contraction 2.6 assumed)
+- the bell length (80 % bell)
+- one piece from the injector head to the nozzle exit with a continuous coolant annulus
+- a radial tap-off port 80 mm below the injector face
+- 'IN718: the alloy is not public'
+pins_down:
+- printed injector head and combustion chamber (S1)
+- tap-off cycle (S2)
+- 200 kN vacuum per engine (S3)
+- nozzle exit about 528 mm outside, engines on a 1.32 m diagonal filling the 1.82 m base (S5 scaled from S6)
+still_guessed:
+- the chamber, throat, injector head and bell contour
+- the split between printed pieces
+- the real tap-off location and cooling layout
+model:
+  bbox_mm:
+  - 527.499
+  - 527.75
+  - 1133.0
+  volume_mm3: 12104032.1
+  valid_solid: true
+  mass_g_in_original_material: 99132.0
+  mass_g_in_AlSi10Mg: 32317.8
+  stl_triangles: 20310
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.0209
+      up_axis: x
+      turn_deg: 0.0
+      footprint_mm:
+      - 527.75
+      - 1133.0
+      height_mm: 527.5
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.0284
+      up_axis: x
+      footprint_dia_mm: 1196.06
+      height_mm: 527.5
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.0174
+      up_axis: y
+      footprint_dia_mm: 1196.01
+      height_mm: 527.75
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.0284
+  fine_features:
+  - 'smallest wall 0.0426 mm at 0.0284 scale: BELOW FT-1''s resolution (< 0.2 mm, est.)'
+  verdict: does not fit full size; best is 0.0284x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: firefly-reaver-printed-injector-chamber.step
+  stl: firefly-reaver-printed-injector-chamber.stl
+  render: render.png
+section_suggestion: a full-size 11 mm segment of the chamber wall through the tap-off boss on the T3 plate

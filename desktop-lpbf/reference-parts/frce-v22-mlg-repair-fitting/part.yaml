@@ -1,0 +1,114 @@
+slug: frce-v22-mlg-repair-fitting
+part: V-22 main landing gear door-stop repair fitting (FRCE)
+catalog_id: frce-v22-mlg-repair-fitting
+generated_utc: '2026-12-13T03:48:43Z'
+fidelity:
+  grade: D
+  reason: S1 gives only the function (a door stop for the landing gear door) and the material; no photo or dimension
+    is published, so the shape is a plausible stop bracket.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: LPBF
+material: Aluminum powder (alloy not stated); AlSi10Mg stand-in
+sources:
+  S1:
+    title: FRCE delivers first metal 3D printed parts to fleet
+    org: US Navy Fleet Readiness Center East (via DVIDS)
+    date: '2026-04-27'
+    url: https://www.dvidshub.net/news/563693/frce-delivers-first-metal-3d-printed-parts-fleet
+    license: US-gov public domain
+    used_for: 'names the part: V-22 main landing gear repair fitting, ''basically a doorstop for the landing gear
+      door when it comes up'', aluminum; no dimensions or photo'
+dimensions:
+  base_l:
+    value: 70.0
+    unit: mm
+    source: 'est.: palm-size fitting'
+    uncertainty: +-30 mm
+  base_w:
+    value: 40.0
+    unit: mm
+    source: est.
+    uncertainty: +-15 mm
+  base_t:
+    value: 5.0
+    unit: mm
+    source: est.
+    uncertainty: +-2 mm
+  stop_h:
+    value: 30.0
+    unit: mm
+    source: 'est.: stop standing above the base'
+    uncertainty: +-12 mm
+  stop_w:
+    value: 25.0
+    unit: mm
+    source: est.
+    uncertainty: +-10 mm
+  stop_t:
+    value: 8.0
+    unit: mm
+    source: est.
+    uncertainty: +-3 mm
+  bolt_hole:
+    value: 6.5
+    unit: mm
+    source: 'est.: M6 clearance'
+    uncertainty: +-2 mm
+  pad_dia:
+    value: 18.0
+    unit: mm
+    source: 'est.: rubber or contact pad seat'
+    uncertainty: +-6 mm
+plausible_features:
+- 'the whole shape: base plate with four bolt holes, a stop block with a gusset, and a through hole in the block'
+- all dimensions
+pins_down:
+- the part is a fitting for the V-22 main gear door that stops the door as it rises; aluminum
+still_guessed:
+- every dimension and feature
+model:
+  bbox_mm:
+  - 70.01
+  - 40.01
+  - 35.005
+  volume_mm3: 20076.0
+  valid_solid: true
+  mass_g_in_original_material: null
+  mass_g_in_AlSi10Mg: 53.6
+  stl_triangles: 1578
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.3143
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 70.0
+      - 40.0
+      height_mm: 35.0
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.4286
+      up_axis: z
+      footprint_dia_mm: 77.77
+      height_mm: 35.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.281
+      up_axis: y
+      footprint_dia_mm: 74.01
+      height_mm: 40.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.4286
+  fine_features:
+  - none flagged
+  verdict: does not fit full size; best is 0.429x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: frce-v22-mlg-repair-fitting.step
+  stl: frce-v22-mlg-repair-fitting.stl
+  render: render.png
+section_suggestion: the base plate with the gusset (70 x 40 x 11 mm) at full size on the T3 plate

@@ -1,0 +1,216 @@
+slug: northrop-smart-demo-am-nozzle
+part: 'Northrop Grumman 2024 SMART Demo solid rocket motor (30 in): additively manufactured nozzle structure (housing),
+  traced from the maker''s cutaway'
+catalog_id: northrop-smart-demo-am-nozzle
+generated_utc: '2026-12-13T08:41:27Z'
+fidelity:
+  grade: C
+  reason: 'the motor that carried the AM nozzle structure is stated to be 30 in in diameter and 150 in long (S5
+    p. 2), and the housing''s profile is traced from the maker''s cutaway of that motor, scaled from the 30 in case.
+    The cutaway is marked ''Not to Scale'': its length/diameter agrees with the stated numbers to 2-3 % and the
+    scaled 123 mm throat matches a thrust/pressure estimate, but the housing''s radii, length and wall (about 20
+    mm) carry +-20 %. The forward flange and bolts are not in the source (estimates); the alloy is titanium only
+    by association with the 2023 motor (S2).'
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: AM (process not published)
+material: Ti-6Al-4V
+sources:
+  S1:
+    title: Northrop Grumman tests rocket motor with AM nozzle
+    org: Metal AM magazine
+    date: 2025-09
+    url: https://www.metal-am.com/northrop-grumman-tests-rocket-motor-with-am-nozzle/
+    license: copyrighted, cited only (page refused the runner, 403; read from a search summary)
+    used_for: second SMART Demo static test at Promontory, Utah, with an additively manufactured primary nozzle
+  S2:
+    title: Northrop Grumman tests new solid rocket motor (SMART Demo, 2023-12-07)
+    org: SpaceNews
+    date: 2023-12
+    url: https://spacenews.com/?p=213768
+    license: copyrighted, cited only (read from a search summary; 429 on fetch)
+    used_for: static fire on 7 December 2023 at Promontory, about half a minute; additively manufactured parts including
+      a titanium structure in the nozzle; internally funded
+  S3:
+    title: Northrop Grumman tests solid rocket motor
+    org: Digital Engineering 24/7
+    date: 2023-12
+    url: https://www.digitalengineering247.com/article/northrop-grumman-tests-solid-rocket-motor
+    license: copyrighted, cited only (search summary)
+    used_for: nozzle structure components and long-lead tooling made by AM; developed in under a year; lead times
+      cut 75 % across the demo's technologies
+  S4:
+    title: Solid Motor Annual Rocket Technology (SMART) Demonstrator
+    org: Northrop Grumman
+    date: '2025'
+    url: https://northropgrumman.com/space/smart-demo
+    license: copyrighted, cited only
+    used_for: annual design-build-test series; additively manufactured motor components and tooling
+  S5:
+    title: 2024 SMART Demo datasheet (approved for public release)
+    org: Northrop Grumman
+    date: '2025'
+    url: https://media.northropgrumman.com/e1b04591-29f4-4c4b-926c-b3850018c858/SMART-Demo-datasheet-2024_Original%20file.pdf
+    license: copyrighted, cited only
+    used_for: 'p. 2: cutaway of the 2024 motor (marked ''Not to Scale'') with the ''Additively Manufactured Nozzle
+      Structure'' labeled, traced and scaled for the housing profile; Motor Specifications table: 4,200 lbm propellant,
+      40 s burn, 38,000 lbf max vacuum thrust, total length 150 in, motor diameter 30 in; AM components list ''high-strength
+      nozzle structure'''
+  S6:
+    title: 2025 SMART Demo datasheet (NG25-2002)
+    org: Northrop Grumman
+    date: '2025'
+    url: https://media.northropgrumman.com/5a6931e5-3bdc-4d91-9ec6-b427002e47b8/smart-demo-data-sheet_2025_v15_Original%20file.pdf
+    license: copyrighted, cited only
+    used_for: 2025 motors BAMM 2.0 and SMASH!22, building on previous projects; BAMM 2.0 lists additively manufactured
+      components
+  S7:
+    title: Northrop solid rocket motor test (BAMM!29 2.0)
+    org: The Defense Post
+    date: '2026-02-02'
+    url: https://thedefensepost.com/2026/02/02/northrop-solid-rocket-motor-test/
+    license: copyrighted, cited only
+    used_for: BAMM!29 2.0 is a 29 in motor, static-fired two months after SMASH!22 (22 in); both in the program's
+      third year
+dimensions:
+  motor_dia:
+    value: 762.0
+    unit: mm
+    source: 'S5 p. 2 Motor Specifications (stated: 30 in, the 2024 motor with the AM nozzle structure)'
+    uncertainty: +-0.5 in
+  motor_len:
+    value: 3810.0
+    unit: mm
+    source: 'S5 p. 2 (stated: total length 150 in)'
+    uncertainty: +-0.5 in
+    note: 'check only: the cutaway''s length/diameter is 4.89 vs 5.00 stated'
+  throat_dia:
+    value: 123.0
+    unit: mm
+    source: S5 p. 2 cutaway, scaled from the 30 in case (68.5 px gas-side throat)
+    uncertainty: +-20 % (figure marked not to scale)
+    note: 'check: 38,000 lbf max vacuum thrust (S5) at Cf 1.6-1.7 and 1,000-1,500 psi gives 117-140 mm'
+  exit_dia:
+    value: 430.0
+    unit: mm
+    source: S5 p. 2 cutaway, scaled (gas side at the exit plane; not part of the print)
+    uncertainty: +-20 %
+    note: area ratio about 12
+  fwd_ro:
+    value: 190.0
+    unit: mm
+    source: 'S5 p. 2 cutaway, scaled: outer radius at the forward end'
+    uncertainty: +-20 %
+  fwd_ri:
+    value: 170.0
+    unit: mm
+    source: 'S5 p. 2 cutaway, scaled: inner radius at the forward end'
+    uncertainty: +-20 %
+  aft_ro:
+    value: 140.0
+    unit: mm
+    source: 'S5 p. 2 cutaway, scaled: outer radius of the aft (cylindrical) part'
+    uncertainty: +-20 %
+  thr_ri:
+    value: 115.0
+    unit: mm
+    source: 'S5 p. 2 cutaway, scaled: inner radius at the thickest point (near the throat plane), where the liner
+      and throat insert sit'
+    uncertainty: +-20 %
+  cone_len:
+    value: 161.0
+    unit: mm
+    source: 'S5 p. 2 cutaway, scaled: length of the conical forward part'
+    uncertainty: +-20 %
+  len:
+    value: 251.0
+    unit: mm
+    source: 'S5 p. 2 cutaway, scaled: overall length of the band (forward end to where the exit cone takes over)'
+    uncertainty: +-20 %
+  aft_lip:
+    value: 10.0
+    unit: mm
+    source: 'est.: the band thins to a feather edge in the cutaway; a 10 mm aft lip is assumed'
+    uncertainty: +-5
+  flange_t:
+    value: 15.0
+    unit: mm
+    source: 'est.: forward attach flange to the aft polar boss (not drawn in the source)'
+    uncertainty: +-5
+  flange_w:
+    value: 40.0
+    unit: mm
+    source: est.
+    uncertainty: +-10
+  flange_bolts:
+    value: 24
+    unit: count
+    source: est.
+    uncertainty: +-8
+  bolt_hole:
+    value: 13.0
+    unit: mm
+    source: 'est.: M12 clearance'
+    uncertainty: +-2
+plausible_features:
+- 'the forward attach flange (24 x M12 on a ring outside the forward end): the cutaway shows no flange'
+- the 10 mm aft lip (the band thins to a feather edge under the exit cone in the cutaway)
+- 'Ti-6Al-4V: S2 says the 2023 motor''s AM nozzle structure was titanium; the 2024 alloy is not stated'
+pins_down:
+- motor diameter 30 in and total length 150 in, 38,000 lbf max vacuum thrust, 40 s burn (S5 p. 2, stated)
+- 'which part of the nozzle is the AM structure: the housing band around the entrance and throat, from the aft dome
+  to the start of the exit cone (S5 p. 2 cutaway, labeled)'
+- housing about 380 mm across at the forward end, 280 mm aft, 250 mm long; throat about 123 mm, exit about 430 mm
+  (scaled from S5 p. 2)
+- an AM primary nozzle on the second SMART Demo motor, static-fired at Promontory, Utah (S1)
+still_guessed:
+- the true proportions (the cutaway is marked not to scale)
+- the attach features, wall thickness and any stiffening or lattice
+- the AM process and alloy
+- the liners, throat insert and exit cone are not part of the print and are left out
+model:
+  bbox_mm:
+  - 460.0
+  - 458.714
+  - 251.0
+  volume_mm3: 5138351.8
+  valid_solid: true
+  mass_g_in_original_material: 22762.9
+  mass_g_in_AlSi10Mg: 13719.4
+  stl_triangles: 6186
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.0438
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 460.0
+      - 458.71
+      height_mm: 251.0
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.0598
+      up_axis: z
+      footprint_dia_mm: 460.0
+      height_mm: 251.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.0452
+      up_axis: z
+      footprint_dia_mm: 460.0
+      height_mm: 251.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.0598
+  fine_features:
+  - 'smallest channel/hole 0.777 mm at 0.0598 scale: near FT-1''s resolution (< 0.8 mm, est.)'
+  verdict: does not fit full size; best is 0.0598x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: northrop-smart-demo-am-nozzle.step
+  stl: northrop-smart-demo-am-nozzle.stl
+  render: render.png
+section_suggestion: a 10 mm-tall, 100 mm-long arc of the cylindrical aft part (280 mm across, 20 mm wall) on the
+  T3 plate

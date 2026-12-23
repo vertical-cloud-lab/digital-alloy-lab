@@ -1,0 +1,206 @@
+slug: siemens-sgt-750-am-burner-swirler
+part: Siemens SGT-750 burner swirler (4th-generation DLE burner), made by LPBF
+catalog_id: siemens-sgt-750-am-burner-swirler
+generated_utc: '2026-12-13T07:23:30Z'
+fidelity:
+  grade: D
+  reason: Siemens publishes no swirler geometry or dimensions; the burner architecture comes from S3 and S4 (radial
+    main swirler, two injection rods per vane slot, coaxial pilot swirler round the RPL core) and every size is
+    an estimate.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: LPBF
+material: Hastelloy X
+sources:
+  S1:
+    title: Industrialization and current field experience of additively manufactured gas turbine components
+    org: Siemens (conference paper, as cited in the catalog row; not read for this reconstruction)
+    date: '2018'
+    url: ''
+    license: copyrighted, cited only
+    used_for: 'catalog row source: swirler geometry only AM could produce; commercial operation since 2013, fleet
+      leader about 30,000 h by 2017'
+  S2:
+    title: Siemens achieves breakthrough with 3D printed combustion component for SGT-A05 (press release)
+    org: Siemens, mirrored by POWER magazine
+    date: '2018-08-08'
+    url: https://www.powermag.com/press-releases/siemens-achieves-breakthrough-with-3d-printed-combustion-component-for-sgt-a05/
+    license: copyrighted, cited only
+    used_for: more than 30,000 h of commercial operation for SGT-750 burner swirlers made by AM
+  S3:
+    title: 'Experimental investigation of the 4th generation DLE burner concept: emissions and fuel flexibility
+      performance at atmospheric conditions (GT2011-46387)'
+    org: Siemens Industrial Turbomachinery AB, ASME Turbo Expo 2011
+    date: '2011'
+    url: https://doi.org/10.1115/GT2011-46387
+    license: copyrighted, cited only
+    used_for: '4G-DLE burner: Rich-Pilot-Lean (RPL) core with its own air and fuel; pilot (M3) fuel injected ahead
+      of a coaxial swirler downstream of the RPL exit; main fuel (M1, M2) from two manifolds to injection rods around
+      the radial swirlers, two in every slot between guide vanes; Figs. 3-4 prototype views (proportions only)'
+  S4:
+    title: Experimental and numerical investigation of a combustor model (GT2011-46331)
+    org: Siemens Industrial Turbomachinery AB, ASME Turbo Expo 2011
+    date: '2011'
+    url: https://doi.org/10.1115/GT2011-46331
+    license: copyrighted, cited only
+    used_for: the SGT-750 combustor has a newly designed burner with a radial swirl generator; the pilot's swirling
+      flow affects the main swirl
+  S5:
+    title: SGT-700 DLE combustion system extended fuel capabilities (15-IAGT-101)
+    org: Siemens Industrial Turbomachinery AB, IAGT Symposium
+    date: '2015'
+    url: https://www.eiseverywhere.com/file_uploads/59e549711e9e08aa66e5ab3e38f144ea_101Finalpaper.pdf
+    license: copyrighted, cited only
+    used_for: 'Table 1: SGT-750, 37 MW, 4th Generation DLE'
+  S6:
+    title: 'Siemens: 3D printing for turbine repair (burner)'
+    org: EOS customer case study
+    date: n.d.
+    url: https://www.eos.info/industries/customer-success-stories/energy/siemens-3d-printing-turbine-repair-burner
+    license: copyrighted, cited only
+    used_for: the LPBF machine EOS customized for Siemens' burner repair (EOSINT M 280), used for the plate-size
+      argument
+dimensions:
+  swirler_od:
+    value: 230.0
+    unit: mm
+    source: 'est.: sized to fit a 250 mm build plate of the 2013 LPBF machines (EOSINT M 280 class, S6), with S3
+      Fig. 4 proportions'
+    uncertainty: +-30 %
+  vane_height:
+    value: 50.0
+    unit: mm
+    source: 'est.: S3 Fig. 4, vane height about 0.22 of the swirler OD'
+    uncertainty: +-30 %
+  vanes:
+    value: 18
+    unit: count
+    source: 'est.: S3 Fig. 3 shows a ring of guide vanes (count not stated)'
+    uncertainty: +-6
+  vane_angle:
+    value: 55.0
+    unit: deg
+    source: 'plausible: tangential (radial-inflow) swirler, angle from radial'
+    uncertainty: +-10
+  vane_le_radius:
+    value: 98.0
+    unit: mm
+    source: est.
+    uncertainty: +-30 %
+  vane_te_radius:
+    value: 75.0
+    unit: mm
+    source: est.
+    uncertainty: +-30 %
+  injection_rods:
+    value: 36
+    unit: count
+    source: 'S3: two fuel-gas injection rods in every slot between guide vanes (2 x vane count)'
+    uncertainty: +-12
+  manifolds:
+    value: 2
+    unit: count
+    source: 'S3: main fuel M1 and M2 through two separate manifolds'
+    uncertainty: stated
+  rod_od:
+    value: 5.0
+    unit: mm
+    source: est.
+    uncertainty: +-2
+  rod_bore:
+    value: 1.8
+    unit: mm
+    source: plausible
+    uncertainty: unknown
+  injection_hole_dia:
+    value: 0.8
+    unit: mm
+    source: plausible
+    uncertainty: unknown
+  outlet_dia:
+    value: 110.0
+    unit: mm
+    source: 'est.: S3 Fig. 4, throat about 0.48 of the swirler OD'
+    uncertainty: +-30 %
+  pilot_sleeve_id:
+    value: 50.0
+    unit: mm
+    source: est.
+    uncertainty: +-30 %
+  pilot_vanes:
+    value: 8
+    unit: count
+    source: 'plausible: S3 says the pilot swirler is coaxial and downstream of the RPL exit (count not stated)'
+    uncertainty: unknown
+  back_plate:
+    value: 13.0
+    unit: mm
+    source: 'plausible: thick enough for the two fuel galleries'
+    uncertainty: unknown
+  front_plate:
+    value: 8.0
+    unit: mm
+    source: plausible
+    uncertainty: unknown
+plausible_features:
+- 230 mm OD, 50 mm vane height, 18 vanes at 55 deg
+- rods of 5 mm with 1.8 mm bores and 0.8 mm cross holes, fed from two annular galleries in the back plate
+- 8-vane axial pilot swirler in a 50 mm sleeve
+- material Hastelloy X (S1 does not name the alloy)
+pins_down:
+- SGT-750 burner swirlers made by AM, in commercial operation since 2013, more than 30,000 h (S1, S2)
+- the SGT-750 uses the 4th-generation DLE burner (S5), which has a radial swirl generator (S4)
+- two fuel-gas injection rods in every slot between the radial swirler's guide vanes, fed by two manifolds (M1,
+  M2); pilot swirler coaxial downstream of the RPL exit (S3)
+still_guessed:
+- which swirler of the burner is the AM part (main, pilot or RPL); this model draws the main radial swirler with
+  the pilot swirler in its center
+- all sizes, the vane count and angle and the fuel holes
+- the material
+model:
+  bbox_mm:
+  - 229.782
+  - 229.891
+  - 98.0
+  volume_mm3: 986863.6
+  valid_solid: true
+  mass_g_in_original_material: 8112.0
+  mass_g_in_AlSi10Mg: 2634.9
+  stl_triangles: 37740
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.1122
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 229.78
+      - 229.89
+      height_mm: 98.0
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.1531
+      up_axis: z
+      footprint_dia_mm: 230.0
+      height_mm: 98.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.0904
+      up_axis: z
+      footprint_dia_mm: 230.0
+      height_mm: 98.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.1531
+  fine_features:
+  - 'smallest wall 0.23 mm at 0.153 scale: near FT-1''s resolution (< 0.4 mm, est.)'
+  - 'smallest channel/hole 0.122 mm at 0.153 scale: BELOW FT-1''s resolution (< 0.4 mm, est.)'
+  verdict: does not fit full size; best is 0.153x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: siemens-sgt-750-am-burner-swirler.step
+  stl: siemens-sgt-750-am-burner-swirler.stl
+  render: render.png
+section_suggestion: a 40 deg sector of the vane row sliced 11 mm thick at z 28 to 39 (two vanes, four rods with
+  their bores and cross holes), on the T3 plate

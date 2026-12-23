@@ -1,0 +1,63 @@
+1. (montanari2023additivemanufacturingof pages 2-4): Roberto Montanari, Alessandra Palombi, Maria Richetta, and Alessandra Varone. Additive manufacturing of aluminum alloys for aeronautic applications: advantages and problems. Metals, 13:716, Apr 2023. URL: https://doi.org/10.3390/met13040716, doi:10.3390/met13040716. This article has 99 citations.
+
+2. (france2019additivemanufacturingof pages 3-7): TAS FRANCE. Additive manufacturing of scalmalloy® satellite parts. Unknown journal, 2019.
+
+3. (boschetto2023additivemanufacturingfor pages 2-4): Alberto Boschetto, Luana Bottini, Luciano Macera, and Somayeh Vatanparast. Additive manufacturing for lightweighting satellite platform. Applied Sciences, 13:2809, Feb 2023. URL: https://doi.org/10.3390/app13052809, doi:10.3390/app13052809. This article has 67 citations.
+
+4. (france2019additivemanufacturingof pages 1-3): TAS FRANCE. Additive manufacturing of scalmalloy® satellite parts. Unknown journal, 2019.
+
+5. (samal20223dprintedsatellitebrackets pages 14-16): Saswat Kumar Samal, H. M. Vishwanatha, Kuldeep K. Saxena, Asit Behera, Tuan Anh Nguyen, Ajit Behera, Chander Prakash, Saurav Dixit, and Kahtan A. Mohammed. 3d-printed satellite brackets: materials, manufacturing and applications. Crystals, 12:1148, Aug 2022. URL: https://doi.org/10.3390/cryst12081148, doi:10.3390/cryst12081148. This article has 118 citations.
+
+6. (samal20223dprintedsatellitebrackets pages 12-14): Saswat Kumar Samal, H. M. Vishwanatha, Kuldeep K. Saxena, Asit Behera, Tuan Anh Nguyen, Ajit Behera, Chander Prakash, Saurav Dixit, and Kahtan A. Mohammed. 3d-printed satellite brackets: materials, manufacturing and applications. Crystals, 12:1148, Aug 2022. URL: https://doi.org/10.3390/cryst12081148, doi:10.3390/cryst12081148. This article has 118 citations.
+
+7. (plesseria2018developmentandtest pages 3-5): JY Plesseria, L Jacques, P Gailly, and C Lenaerts. Development and test of a three and an half space applications using additive manufacturing technologies. Unknown journal, 2018.
+
+8. (france2019additivemanufacturingof pages 15-15): TAS FRANCE. Additive manufacturing of scalmalloy® satellite parts. Unknown journal, 2019.
+
+9. (gradl2019progressinadditivelya pages 10-12): PR Gradl, CS Protz, and DL Ellis. Progress in additively manufactured copper-alloy grcop-84, grcop-42, and bimetallic combustion chambers for liquid rocket engines. Unknown journal, 2019.
+
+10. (gradl2018additivemanufacturingof pages 19-22): Paul R. Gradl, Sandy E. Greene, Christopher Protz, Brad Bullard, James Buzzell, Chance Garcia, Jessica Wood, Robin Osborne, James Hulka, and Kenneth G. Cooper. Additive manufacturing of liquid rocket engine combustion devices: a summary of process developments and hot-fire testing results. 2018 Joint Propulsion Conference, Jul 2018. URL: https://doi.org/10.2514/6.2018-4625, doi:10.2514/6.2018-4625. This article has 211 citations.
+
+11. (gradl2019progressinadditively pages 10-12): PR Gradl, CS Protz, and DL Ellis. Progress in additively manufactured copper-alloy grcop-84, grcop-42, and bimetallic combustion chambers for liquid rocket engines. Unknown journal, 2019.
+
+12. (teasley2021extremeenvironmenthot pages 5-8): Thomas W. Teasley, Paul R. Gradl, Marissa B. Garcia, Benjamin B. Williams, and Christopher S. Protz. Extreme environment hot fire durability of post processed additively manufactured grcop-alloy combustion chambers. AIAA Propulsion and Energy 2021 Forum, Aug 2021. URL: https://doi.org/10.2514/6.2021-3233, doi:10.2514/6.2021-3233. This article has 26 citations.
+
+13. (gradl2018additivemanufacturingof pages 22-25): Paul R. Gradl, Sandy E. Greene, Christopher Protz, Brad Bullard, James Buzzell, Chance Garcia, Jessica Wood, Robin Osborne, James Hulka, and Kenneth G. Cooper. Additive manufacturing of liquid rocket engine combustion devices: a summary of process developments and hot-fire testing results. 2018 Joint Propulsion Conference, Jul 2018. URL: https://doi.org/10.2514/6.2018-4625, doi:10.2514/6.2018-4625. This article has 211 citations.
+
+14. (gradl2019grcop42developmentand pages 23-25): Paul R. Gradl, Christopher S. Protz, Kenneth Cooper, David Ellis, Laura J. Evans, and Chance Garcia. Grcop-42 development and hot-fire testing using additive manufacturing powder bed fusion for channel-cooled combustion chambers. AIAA Propulsion and Energy 2019 Forum, Aug 2019. URL: https://doi.org/10.2514/6.2019-4228, doi:10.2514/6.2019-4228. This article has 223 citations.
+
+15. (gradl2019grcop42developmentand pages 16-19): Paul R. Gradl, Christopher S. Protz, Kenneth Cooper, David Ellis, Laura J. Evans, and Chance Garcia. Grcop-42 development and hot-fire testing using additive manufacturing powder bed fusion for channel-cooled combustion chambers. AIAA Propulsion and Energy 2019 Forum, Aug 2019. URL: https://doi.org/10.2514/6.2019-4228, doi:10.2514/6.2019-4228. This article has 223 citations.
+
+16. (gradl2018additivemanufacturingof pages 16-19): Paul R. Gradl, Sandy E. Greene, Christopher Protz, Brad Bullard, James Buzzell, Chance Garcia, Jessica Wood, Robin Osborne, James Hulka, and Kenneth G. Cooper. Additive manufacturing of liquid rocket engine combustion devices: a summary of process developments and hot-fire testing results. 2018 Joint Propulsion Conference, Jul 2018. URL: https://doi.org/10.2514/6.2018-4625, doi:10.2514/6.2018-4625. This article has 211 citations.
+
+17. (teasley2021extremeenvironmenthot pages 3-5): Thomas W. Teasley, Paul R. Gradl, Marissa B. Garcia, Benjamin B. Williams, and Christopher S. Protz. Extreme environment hot fire durability of post processed additively manufactured grcop-alloy combustion chambers. AIAA Propulsion and Energy 2021 Forum, Aug 2021. URL: https://doi.org/10.2514/6.2021-3233, doi:10.2514/6.2021-3233. This article has 26 citations.
+
+18. (gradl2023successesandfailures pages 1-17): P Gradl. Successes and failures of metal additive manufacturing for rocket engines. Unknown journal, 2023.
+
+19. (gradl2023optimizationofrocket pages 19-23): P Gradl, T Gibson, D Ellis, and J Fikes. Optimization of rocket engine components using multi-metallic additive manufacturing. Unknown journal, 2023.
+
+20. (gradl2023optimizationofrocketa pages 9-19): P Gradl, T Gibson, D Ellis, and J Fikes. Optimization of rocket engine components using multi-metallic additive manufacturing. Unknown journal, 2023.
+
+21. (gradl2024maturationandhotfire pages 1-10): P Gradl, C Katsarelis, D Tinker, and T Smith. Maturation and hot-fire testing of extreme environment additively manufactured alloys for rocket engine applications. Unknown journal, 2024.
+
+22. (gradl2023optimizationofrocketa pages 19-23): P Gradl, T Gibson, D Ellis, and J Fikes. Optimization of rocket engine components using multi-metallic additive manufacturing. Unknown journal, 2023.
+
+23. (gradl2024maturationandhotfire pages 10-25): P Gradl, C Katsarelis, D Tinker, and T Smith. Maturation and hot-fire testing of extreme environment additively manufactured alloys for rocket engine applications. Unknown journal, 2024.
+
+24. (gradl2024extremetemperatureadditively pages 11-15): P. Gradl, Timothy M. Smith, Darren C. Tinker, Benjamin B. Williams, and Christopher A. Kantzos. Extreme temperature additively manufactured grx-810 alloy development and hot-fire testing for liquid rocket engines. AIAA SCITECH 2024 Forum, Jan 2024. URL: https://doi.org/10.2514/6.2024-0997, doi:10.2514/6.2024-0997. This article has 27 citations.
+
+25. (gradl2024extremetemperatureadditively pages 8-11): P. Gradl, Timothy M. Smith, Darren C. Tinker, Benjamin B. Williams, and Christopher A. Kantzos. Extreme temperature additively manufactured grx-810 alloy development and hot-fire testing for liquid rocket engines. AIAA SCITECH 2024 Forum, Jan 2024. URL: https://doi.org/10.2514/6.2024-0997, doi:10.2514/6.2024-0997. This article has 27 citations.
+
+26. (gradl2024maturationandhotfire pages 36-37): P Gradl, C Katsarelis, D Tinker, and T Smith. Maturation and hot-fire testing of extreme environment additively manufactured alloys for rocket engine applications. Unknown journal, 2024.
+
+27. (gradl2024maturationandhotfire pages 25-36): P Gradl, C Katsarelis, D Tinker, and T Smith. Maturation and hot-fire testing of extreme environment additively manufactured alloys for rocket engine applications. Unknown journal, 2024.
+
+28. (smith2023a3dprintable pages 22-33): Timothy M. Smith, Christopher A. Kantzos, Nikolai A. Zarkevich, Bryan J. Harder, Milan Heczko, Paul R. Gradl, Aaron C. Thompson, Michael J. Mills, Timothy P. Gabb, and John W. Lawson. A 3d printable alloy designed for extreme environments. Nature, 617:513-518, Apr 2023. URL: https://doi.org/10.1038/s41586-023-05893-0, doi:10.1038/s41586-023-05893-0. This article has 328 citations and is from a highest quality peer-reviewed journal.
+
+29. (smith2023a3dprintable pages 11-22): Timothy M. Smith, Christopher A. Kantzos, Nikolai A. Zarkevich, Bryan J. Harder, Milan Heczko, Paul R. Gradl, Aaron C. Thompson, Michael J. Mills, Timothy P. Gabb, and John W. Lawson. A 3d printable alloy designed for extreme environments. Nature, 617:513-518, Apr 2023. URL: https://doi.org/10.1038/s41586-023-05893-0, doi:10.1038/s41586-023-05893-0. This article has 328 citations and is from a highest quality peer-reviewed journal.
+
+30. (mireles2020additivemanufactureof pages 12-13): Omar Mireles, Omar Rodriguez, Youping Gao, and Noah Philips. Additive manufacture of refractory alloy c103 for propulsion applications. AIAA Propulsion and Energy 2020 Forum, Aug 2020. URL: https://doi.org/10.2514/6.2020-3500, doi:10.2514/6.2020-3500. This article has 77 citations.
+
+31. (gradl2019grcop42developmentand pages 1-3): Paul R. Gradl, Christopher S. Protz, Kenneth Cooper, David Ellis, Laura J. Evans, and Chance Garcia. Grcop-42 development and hot-fire testing using additive manufacturing powder bed fusion for channel-cooled combustion chambers. AIAA Propulsion and Energy 2019 Forum, Aug 2019. URL: https://doi.org/10.2514/6.2019-4228, doi:10.2514/6.2019-4228. This article has 223 citations.
+
+32. (gradl2022advancementofnovel pages 1-13): P Gradl, C Protz, A Park, and C Katsarelis. Advancement of novel additively manufactured alloys for space applications. Unknown journal, 2022.

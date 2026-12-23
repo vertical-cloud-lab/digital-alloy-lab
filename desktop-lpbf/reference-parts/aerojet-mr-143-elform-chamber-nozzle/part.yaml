@@ -1,0 +1,157 @@
+slug: aerojet-mr-143-elform-chamber-nozzle
+part: Aerojet MR-143 (MPS-130 CubeSat, AF-M315E) iridium/rhenium chamber and nozzle by EL-Form (sized for 1 N, est.)
+catalog_id: aerojet-mr-143-elform-chamber-nozzle
+generated_utc: '2026-12-13T06:36:32Z'
+fidelity:
+  grade: D
+  reason: no MR-143 dimension or thrust was found in readable sources; the chamber is sized from an assumed 1 N
+    thrust and typical AF-M315E chamber pressure, and drawn as a plain catalyst chamber, conical throat and 15 deg
+    nozzle.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: other (EL-Form molten-salt electrodeposition on a mandrel)
+material: Ir/Re (iridium-lined rhenium)
+sources:
+  S1:
+    title: New insights into EL-Form of iridium/rhenium chambers (as cited in the Edison answer)
+    org: conference paper (Plasma Processes / Aerojet)
+    date: '2013'
+    url: ''
+    license: copyrighted, cited only
+    used_for: MR-143 Ir/Re chamber-nozzle for the MPS-130 (four engines per system; 3U 4 kg and 6U 10 kg craft);
+      MR-14X about a quarter of the volume of standard engines; component figure (not retrieved)
+  S2:
+    title: AF-M315E Propulsion System Advances & Improvements
+    org: Aerojet Rocketdyne (Masse et al.)
+    date: '2016'
+    url: https://ntrs.nasa.gov/citations/20170001286
+    license: NTRS public release (cited only)
+    used_for: Aerojet's AF-M315E thrusters are 1 N (GR-1) and 20 N (GR-22) class; CubeSat AF-M315E module in work
+  S3:
+    title: Green Propellant Infusion Mission Program Development and Technology Maturation
+    org: Ball Aerospace / Aerojet Rocketdyne / NASA
+    date: '2014'
+    url: https://ntrs.nasa.gov/citations/20140016837
+    license: NTRS public release (cited only)
+    used_for: 1 N and 22 N AF-M315E thrusters; Ir/Re-class hot sections for the high flame temperature (context)
+dimensions:
+  thrust:
+    value: 1.0
+    unit: N
+    source: 'est.: 1 N class, as Aerojet''s other CubeSat-scale AF-M315E thruster (GR-1, S2); the MR-143 thrust
+      is not stated in what was read'
+    uncertainty: +-50 %
+  chamber_pressure:
+    value: 1.4
+    unit: MPa
+    source: 'est.: typical AF-M315E monoprop chamber pressure (blow-down mid-range)'
+    uncertainty: +-40 %
+  thrust_coeff:
+    value: 1.75
+    unit: '-'
+    source: est.
+    uncertainty: +-0.1
+  throat_dia:
+    value: 0.721
+    unit: mm
+    source: 'derived: At = F/(Cf Pc) (estimate)'
+    uncertainty: +-30 %
+  area_ratio:
+    value: 50.0
+    unit: '-'
+    source: 'est.: typical small monoprop nozzle'
+    uncertainty: +-30
+  div_half_angle:
+    value: 15.0
+    unit: deg
+    source: 'est.: conical nozzle'
+    uncertainty: +-3
+  conv_half_angle:
+    value: 45.0
+    unit: deg
+    source: est.
+    uncertainty: +-15
+  chamber_id:
+    value: 6.0
+    unit: mm
+    source: 'est.: catalyst-bed bore about 8x the throat (quarter-volume MR-14X, S1)'
+    uncertainty: +-2
+  chamber_len:
+    value: 14.0
+    unit: mm
+    source: 'est.: catalyst bed length'
+    uncertainty: +-5
+  wall:
+    value: 0.4
+    unit: mm
+    source: 'est.: EL-Form rhenium wall with iridium liner'
+    uncertainty: +-0.2
+  skirt_od:
+    value: 9.0
+    unit: mm
+    source: 'plausible: weld/braze skirt to the injector and bed retainer'
+    uncertainty: unknown
+  skirt_len:
+    value: 3.0
+    unit: mm
+    source: plausible
+    uncertainty: unknown
+plausible_features:
+- the attachment skirt
+- the cylindrical catalyst chamber and conical nozzle
+pins_down:
+- Ir/Re chamber-nozzle made by EL-Form for the MR-143 of Aerojet's MPS-130 AF-M315E CubeSat module, four engines
+  per system (S1)
+- throat about 0.72 mm for 1 N at 1.4 MPa (estimate)
+still_guessed:
+- thrust (1 N assumed), chamber pressure and area ratio
+- catalyst-bed size
+- wall thickness
+- interfaces to the injector and valve
+model:
+  bbox_mm:
+  - 9.006
+  - 9.006
+  - 27.822
+  volume_mm3: 292.4
+  valid_solid: true
+  mass_g_in_original_material: null
+  mass_g_in_AlSi10Mg: 0.8
+  stl_triangles: 3948
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 1.2222
+      up_axis: x
+      turn_deg: 0.0
+      footprint_mm:
+      - 9.0
+      - 27.81
+      height_mm: 9.0
+      fits_full_size: true
+    D40 (39.8 mm, 15 mm tall):
+      scale: 1.2417
+      up_axis: x
+      footprint_dia_mm: 28.83
+      height_mm: 9.0
+      fits_full_size: true
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.7214
+      up_axis: x
+      footprint_dia_mm: 28.83
+      height_mm: 9.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on:
+  - T3 (112 x 51 mm, 11 mm tall)
+  - D40 (39.8 mm, 15 mm tall)
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 1.0
+  fine_features:
+  - 'smallest channel/hole 0.721 mm full size: near FT-1''s resolution (< 0.8 mm, est.)'
+  verdict: fits full size on T3 (112 x 51 mm, 11 mm tall), D40 (39.8 mm, 15 mm tall)
+files:
+  step: aerojet-mr-143-elform-chamber-nozzle.step
+  stl: aerojet-mr-143-elform-chamber-nozzle.stl
+  render: render.png
+section_suggestion: the whole part, full size, lying on its side on the D40 plate (28 mm long, 9 mm tall)

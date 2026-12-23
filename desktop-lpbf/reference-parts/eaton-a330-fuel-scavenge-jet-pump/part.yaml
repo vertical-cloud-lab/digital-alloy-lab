@@ -1,0 +1,224 @@
+slug: eaton-a330-fuel-scavenge-jet-pump
+part: 'A330 fuel scavenge jet pump (Eaton, printed AlSi10Mg): outline traced from Eaton''s photo'
+catalog_id: eaton-a330-fuel-scavenge-jet-pump
+generated_utc: '2026-12-13T09:02:09Z'
+fidelity:
+  grade: D
+  reason: the outline (beaded tube, body, perpendicular flared fitting, mounting pad, small end fitting and the
+    web under the tube) is traced from Eaton's photo of the printed pump (S1 slide 10), but its scale rests on an
+    assumed fitting size (the large fitting taken as a -12, which makes the small one a -3, consistent); the flow
+    path inside and which port is which are plausible.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: LPBF
+material: AlSi10Mg
+sources:
+  S1:
+    title: Eaton Aerospace Additive Manufacturing, 7th Joint EASA-FAA AM Workshop
+    org: Eaton
+    date: '2024-09-17'
+    url: https://www.wichita.edu/industry_and_defense/NIAR/Documents/1120-DAH-Eaton-2024-Eaton-Aerospace-FAA-EASA-AM-Workshop-Final.pdf
+    license: copyrighted, cited only
+    used_for: 'slide 10: photo of the printed jet pump (side view, 544 x 200 px as embedded) and CAD views of the
+      conventional and additive pumps; AlSi10Mg L-PBF, Titchfield UK, 2 jet pumps per shipset, 30 % lighter, 11+
+      parts to 1, 40 % shorter lead time, EASA certified; outline traced, no image committed'
+dimensions:
+  px_scale:
+    value: 0.466
+    unit: mm/px
+    source: 'S1 slide 10: large fitting thread 58 px taken as 27.0 mm (-12 flare, assumed)'
+    uncertainty: +-12 % (fitting size assumed)
+  length:
+    value: 230
+    unit: mm
+    source: 'S1 slide 10 photo, scaled from the large fitting (assumed -12): 495 px from the beaded end to the small
+      fitting''s tip'
+    uncertainty: +-12 %
+  bead_dia:
+    value: 19.6
+    unit: mm
+    source: 'S1 slide 10 photo, scaled from the large fitting (assumed -12): beaded open end, 42 px'
+    uncertainty: +-15 %
+  bead_len:
+    value: 6.0
+    unit: mm
+    source: 'est.: bead length (the photo shows a short lip)'
+    uncertainty: +-3
+  tube_od_end:
+    value: 14.7
+    unit: mm
+    source: 'S1 slide 10 photo, scaled from the large fitting (assumed -12): tube behind the bead, 31.5 px'
+    uncertainty: +-15 %
+  tube_od_mid:
+    value: 12.1
+    unit: mm
+    source: 'S1 slide 10 photo, scaled from the large fitting (assumed -12): narrowest tube, 26 px, about a third
+      of the way along'
+    uncertainty: +-15 %
+  body_od:
+    value: 27.0
+    unit: mm
+    source: 'S1 slide 10 photo, scaled from the large fitting (assumed -12): body beside the fitting boss, 57-67
+      px (flats for the data-matrix marks not drawn; kept under the boss diameter)'
+    uncertainty: +-15 %
+  body_x0:
+    value: 126
+    unit: mm
+    source: 'S1 slide 10 photo, scaled from the large fitting (assumed -12): the tube flares into the body from
+      240 to 300 px'
+    uncertainty: +-15 %
+  body_x1:
+    value: 191
+    unit: mm
+    source: 'S1 slide 10 photo, scaled from the large fitting (assumed -12): body to the mounting pad, 410 px'
+    uncertainty: +-15 %
+  pad_len:
+    value: 22
+    unit: mm
+    source: 'S1 slide 10 photo, scaled from the large fitting (assumed -12): mounting pad 47 px long'
+    uncertainty: +-15 %
+  pad_h:
+    value: 32.6
+    unit: mm
+    source: 'S1 slide 10 photo, scaled from the large fitting (assumed -12): mounting pad 70 px tall'
+    uncertainty: +-15 %
+  pad_w:
+    value: 20.0
+    unit: mm
+    source: 'est.: pad thickness (seen face-on in the photo)'
+    uncertainty: +-6
+  pad_hole:
+    value: 5.8
+    unit: mm
+    source: 'S1 slide 10 photo, scaled from the large fitting (assumed -12): hole in the pad face, 12.5 px'
+    uncertainty: +-20 %
+  small_fit_dia:
+    value: 9.8
+    unit: mm
+    source: 'S1 slide 10 photo, scaled from the large fitting (assumed -12): small male fitting thread, 21 px (a
+      -3 is 9.5 mm)'
+    uncertainty: +-15 %
+  small_fit_len:
+    value: 17.7
+    unit: mm
+    source: 'S1 slide 10 photo, scaled from the large fitting (assumed -12): small fitting, 38 px long'
+    uncertainty: +-15 %
+  boss_x:
+    value: 141
+    unit: mm
+    source: 'S1 slide 10 photo, scaled from the large fitting (assumed -12): fitting axis 303 px from the beaded
+      end'
+    uncertainty: +-12 %
+  boss_dia:
+    value: 27.9
+    unit: mm
+    source: 'S1 slide 10 photo, scaled from the large fitting (assumed -12): hex boss 60 px across'
+    uncertainty: +-15 %
+  boss_len:
+    value: 14.0
+    unit: mm
+    source: 'S1 slide 10 photo, scaled from the large fitting (assumed -12): boss below the body, 30 px'
+    uncertainty: +-20 %
+  fit_dia:
+    value: 27.0
+    unit: mm
+    source: 'assumed: -12 flare fitting, 1-1/16-12 thread (the scale reference)'
+    uncertainty: +-12 %
+  fit_len:
+    value: 23.3
+    unit: mm
+    source: 'S1 slide 10 photo, scaled from the large fitting (assumed -12): threaded fitting, 50 px long'
+    uncertainty: +-15 %
+  fit_bore:
+    value: 18.0
+    unit: mm
+    source: 'est.: bore of a -12 (3/4 in) flared tube end'
+    uncertainty: +-3
+  wall:
+    value: 1.6
+    unit: mm
+    source: 'est.: thin AM tube wall'
+    uncertainty: +-0.5
+  throat_dia:
+    value: 8.8
+    unit: mm
+    source: 'est.: mixing throat inside the narrowest tube (wall 1.6 mm)'
+    uncertainty: +-30 %
+  orifice_dia:
+    value: 2.4
+    unit: mm
+    source: 'est.: motive orifice (S1: ''utilizes orifice to accelerate and transport fuel'')'
+    uncertainty: +-40 %
+  motive_bore:
+    value: 5.0
+    unit: mm
+    source: 'est.: motive bore through the pad and small fitting'
+    uncertainty: +-1.5
+  chamber_dia:
+    value: 20.0
+    unit: mm
+    source: 'est.: suction chamber in the body'
+    uncertainty: +-25 %
+  gusset_t:
+    value: 3.0
+    unit: mm
+    source: S1 photo shows a web from the tube's underside to the boss; thickness est.
+    uncertainty: +-1
+plausible_features:
+- the scale (large fitting assumed -12; a -14/-4 pair would make the part 12 % larger)
+- 'the flow path: motive flow through the small fitting to a 2.4 mm orifice, suction through the large fitting,
+  mixing throat in the narrow tube, outlet at the beaded end'
+- pad thickness and hole position; wall 1.6 mm; the data-matrix flats are not drawn
+pins_down:
+- the part's outline and port layout, from the photo of the printed pump (S1 slide 10)
+- AlSi10Mg L-PBF, 2 jet pumps per shipset, 11+ parts to 1, 30 % lighter, EASA certified (S1)
+still_guessed:
+- the absolute size (+-12 %)
+- the internal passages
+- the mounting-pad interface
+model:
+  bbox_mm:
+  - 230.7
+  - 27.9
+  - 67.1
+  volume_mm3: 69178.2
+  valid_solid: true
+  mass_g_in_original_material: 184.7
+  mass_g_in_AlSi10Mg: 184.7
+  stl_triangles: 4736
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.3943
+      up_axis: y
+      turn_deg: 0.0
+      footprint_mm:
+      - 230.7
+      - 67.1
+      height_mm: 27.9
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.1548
+      up_axis: y
+      footprint_dia_mm: 231.22
+      height_mm: 27.9
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.09
+      up_axis: y
+      footprint_dia_mm: 231.22
+      height_mm: 27.9
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: T3 (112 x 51 mm, 11 mm tall)
+  best_scale: 0.3943
+  fine_features:
+  - none flagged
+  verdict: does not fit full size; best is 0.394x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section)
+files:
+  step: eaton-a330-fuel-scavenge-jet-pump.step
+  stl: eaton-a330-fuel-scavenge-jet-pump.stl
+  render: render.png
+section_suggestion: the body with the motive nozzle and the fitting boss, split along the axis, as a 10 mm-tall
+  slice about 60 x 30 mm on the T3 plate

@@ -1,0 +1,27 @@
+{
+ "slug": "nasa-nanolaunch-100lbf-injector",
+ "piece": "face-core-36mm",
+ "scale": 1.0,
+ "tests": "the elements, igniter port and film-cooling ring of the face",
+ "extent_mm": [
+  35.8,
+  35.8,
+  15.0
+ ],
+ "volume_mm3": 10263.1,
+ "watertight": true,
+ "ft1_verdict": "fits full size on D40 (39.8 mm, 15 mm tall)",
+ "ft1_best_bed": "D40 (39.8 mm, 15 mm tall)",
+ "fits_full_size_on": [
+  "D40 (39.8 mm, 15 mm tall)"
+ ],
+ "fine_features": [
+  "smallest channel/hole 0.5 mm full size: near FT-1's resolution (< 0.8 mm, est.)"
+ ],
+ "cut": {
+  "kind": "cyl",
+  "r": 17.9,
+  "z0": -0.5,
+  "z1": 15.0
+ }
+}

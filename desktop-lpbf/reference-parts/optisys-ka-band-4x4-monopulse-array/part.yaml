@@ -1,0 +1,183 @@
+slug: optisys-ka-band-4x4-monopulse-array
+part: Optisys Ka-band 4x4 monopulse tracking array (one-piece LPBF aluminum, replaces 100 parts, 2017)
+catalog_id: optisys-ka-band-4x4-monopulse-array
+generated_utc: '2026-12-13T08:31:40Z'
+fidelity:
+  grade: C
+  reason: the shape and proportions come from Optisys's photo of the printed array in a hand (S1) and from Optisys's
+    own patent drawing of the same layout (S4 FIG. 12); the scale comes from the hand (0.16 mm/px, +-15 %), and
+    the 12.3 mm element pitch it gives is consistent with a Ka-band array characterized to 30 GHz (S5). No dimension
+    is stated; the internal waveguide network is plausible.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: LPBF
+material: AlSi10Mg
+sources:
+  S1:
+    title: The Incredible Shrinking Antenna
+    org: 3DPrint.com
+    date: '2017-06-21'
+    url: https://3dprint.com/178724/3d-printed-antenna-one-component/
+    license: copyrighted, cited only
+    used_for: Ka-band 4x4 monopulse array for aircraft; 100 parts to 1; Concept Laser; aluminum; palm-sized; 95
+      % lighter; photo 'Optisys-Monopulse-DFAM' of the printed array in a hand (proportions read in pixels; the
+      hand sets the scale)
+  S2:
+    title: 3D metal AM allows 100-to-1 parts reduction for satellite maker OptiSys
+    org: Laser Focus World
+    date: '2017'
+    url: https://laserfocusworld.com/lasers-sources/article/16569481/3d-metal-am-allows-100to1-parts-reduction-for-satellite-maker-optisys
+    license: copyrighted, cited only
+    used_for: 100-to-1 part reduction
+  S4:
+    title: Integrated tracking antenna array, US 11,482,793 B2 (priority 2017-12-20, granted 2022-10-25)
+    org: Optisys Inc (USPTO)
+    date: '2022-10-25'
+    url: https://patents.google.com/patent/US11482793B2/en
+    license: US patent (public domain drawings)
+    used_for: 'FIG. 12 (sheet 20): integrated tracking array 1200 with 16 square radiating elements 1205a-p in a
+      4 x 4 array, combiners 1210a-d, monopulse comparator 1215, structural lattice 1220, heat sink 1225, all one
+      printed piece: the same layout as the photographed part; FIG. 15 a single square element; no dimensions'
+  S5:
+    title: Additive Manufacturing Yields Optimized Antennas
+    org: Microwaves & RF
+    date: n.d. (about 2017)
+    url: https://www.mwrf.com/technologies/components/article/21848750/additive-manufacturing-yields-optimized-antennas
+    license: copyrighted, cited only
+    used_for: '''The Ka-band monopulse tracking array produced as a one-piece component (Fig. 6) was characterized
+      at frequencies to 30 GHz'': the element pitch is checked against that wavelength (10 mm)'
+  S6:
+    title: 'WR-28 rectangular waveguide (26.5-40 GHz): inner 7.112 x 3.556 mm'
+    org: industry standard (EIA WR-28)
+    date: n/a
+    url: https://en.wikipedia.org/wiki/Waveguide_(radio_frequency)
+    license: standard dimensions (cited only)
+    used_for: the internal feed channels (assumed Ka-band guide)
+dimensions:
+  pitch:
+    value: 12.3
+    unit: mm
+    source: 'S1 photo: the 4 x 4 face spans 435 px corner to corner (diagonal), 77 px per element, scaled from the
+      hand; 1.23 wavelengths at 30 GHz (S5)'
+    uncertainty: +-15 %
+  tube_gap:
+    value: 0.6
+    unit: mm
+    source: 'S1 photo: 3-4 px dark slots between neighboring tubes, along their full length'
+    uncertainty: +-0.3
+  tube_wall:
+    value: 0.8
+    unit: mm
+    source: 'S1 photo: 4-5 px bright rims at the tube mouths'
+    uncertainty: +-0.3
+  tube_h:
+    value: 28.4
+    unit: mm
+    source: 'S1 photo: the front tube''s edge is 140 px long above the body (divided by cos 38 deg)'
+    uncertainty: +-20 %
+  comb_h:
+    value: 11.0
+    unit: mm
+    source: 'S1 photo and S4 FIG. 12: combiner layer under the tubes (est. from the body''s 155 px total, split
+      between combiner and comparator)'
+    uncertainty: +-4
+  comp_h:
+    value: 11.0
+    unit: mm
+    source: 'S1 photo and S4 FIG. 12: comparator layer with the lattice and the port flanges (est.)'
+    uncertainty: +-4
+  comp_w:
+    value: 40.0
+    unit: mm
+    source: 'S1 photo: the lower body is set in from the element face, with lattice under the overhang (est.)'
+    uncertainty: +-5
+  wg_a:
+    value: 7.112
+    unit: mm
+    source: S6 WR-28 broad wall (Ka band from S1; guide size assumed)
+    uncertainty: assumed
+  wg_b:
+    value: 3.556
+    unit: mm
+    source: S6 WR-28 narrow wall (assumed)
+    uncertainty: assumed
+  strut:
+    value: 0.9
+    unit: mm
+    source: 'S1 photo: lattice struts about 5-6 px thick'
+    uncertainty: +-0.3
+  flange_hole:
+    value: 2.2
+    unit: mm
+    source: 'est.: the oval two-hole port flanges'' holes (M2 clearance)'
+    uncertainty: +-0.4
+plausible_features:
+- 'the internal network: WR-28 slots, H-plane tees per 2 x 2 sub-array and two channels to the port flanges stand
+  in for the real combiners and monopulse comparator (S4 FIGs. 5-9 show other versions)'
+- the comparator bends drawn as closed bumps with windows
+- 'the lattice: a representative diamond patch on two sides (the photo shows it under the overhangs)'
+- the port flanges' size and holes; AlSi10Mg (the sources say aluminum)
+pins_down:
+- 16 separate square tubes, 4 x 4, with full-length slots between them, standing on a combiner layer; a narrower
+  comparator layer below with a lattice under the overhang, waveguide bends with windows and oval two-hole port
+  flanges (S1 photo, S4 FIG. 12)
+- 'proportions: tube length about 2.3 pitches, overall height about 4 pitches (S1 photo, +-10 %)'
+- Ka band, monopulse, one aluminum piece replacing 100 parts, Concept Laser, palm-sized (S1, S2)
+still_guessed:
+- the absolute scale (the hand, +-15 %)
+- the elements' internal features (S4 FIG. 15 shows a square element with an internal transition; not drawn)
+- the real combiner and comparator routing
+- the heat sink or mounting base under the lattice (S4 1225; hidden in the photo)
+model:
+  bbox_mm:
+  - 49.8
+  - 48.6
+  - 51.4
+  volume_mm3: 55320.7
+  valid_solid: true
+  mass_g_in_original_material: 147.7
+  mass_g_in_AlSi10Mg: 147.7
+  stl_triangles: 17200
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.2263
+      up_axis: y
+      turn_deg: 0.0
+      footprint_mm:
+      - 49.8
+      - 51.4
+      height_mm: 48.6
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.3086
+      up_axis: y
+      footprint_dia_mm: 70.85
+      height_mm: 48.6
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.3004
+      up_axis: x
+      footprint_dia_mm: 69.25
+      height_mm: 49.8
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.3086
+  fine_features:
+  - 'smallest wall 0.247 mm at 0.309 scale: near FT-1''s resolution (< 0.4 mm, est.)'
+  - 'smallest channel/hole 0.6 mm full size: near FT-1''s resolution (< 0.8 mm, est.)'
+  - 'smallest channel/hole 0.185 mm at 0.309 scale: BELOW FT-1''s resolution (< 0.4 mm, est.)'
+  verdict: does not fit full size; best is 0.309x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: optisys-ka-band-4x4-monopulse-array.step
+  stl: optisys-ka-band-4x4-monopulse-array.stl
+  render: render.png
+section_suggestion: the element face as an 11 mm slice of the tubes (49 x 49 x 11 mm) on the T3 plate
+committed_images:
+- file: ref-us11482793-fig12.png
+  source: S4
+  license: US patent drawing (public domain)
+  shows: 'FIG. 12 of US 11,482,793 B2: integrated tracking array 1200 with 16 square elements, combiners, comparator
+    and structural lattice'

@@ -1,0 +1,159 @@
+slug: rocket-lab-curie-kick-stage-engine
+part: Rocket Lab Curie 120 N kick-stage engine (3D printed, restartable; Electron kick stage from 2018)
+catalog_id: rocket-lab-curie-kick-stage-engine
+generated_utc: '2026-12-13T07:13:55Z'
+fidelity:
+  grade: D
+  reason: only the thrust (120 N) and the fact that the engine is printed are public; the contour is sized from
+    the thrust with assumed chamber pressure and area ratio, and the head is a plausible shape.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: LPBF (est.; sources say 3D printed)
+material: IN718
+sources:
+  S1:
+    title: 'Interview: Rocket Lab reaches orbit for first time, announces new advance in 3D printing powered mission'
+    org: 3D Printing Industry
+    date: '2018-01-23'
+    url: https://3dprintingindustry.com/news/interview-rocket-lab-reaches-orbit-first-time-announces-new-advance-3d-printing-powered-mission-127880/
+    license: copyrighted, cited only
+    used_for: Curie is 3D printed like Rutherford; restartable; revealed on the 21 January 2018 flight
+  S2:
+    title: 'The Kick Stage: Responsible Orbital Deployment'
+    org: Rocket Lab
+    date: '2019'
+    url: https://rocketlabcorp.com/updates/the-kick-stage-responsible-orbital-deployment/
+    license: copyrighted, cited only
+    used_for: kick stage photos (page refused the runner)
+  S3:
+    title: Curie (rocket engine)
+    org: Wikipedia
+    date: '2026'
+    url: https://en.wikipedia.org/wiki/Curie_(rocket_engine)
+    license: CC BY-SA 4.0 (text; no image used)
+    used_for: thrust 120 N, Isp about 320 s, first flight January 2018
+dimensions:
+  thrust:
+    value: 120.0
+    unit: N
+    source: S3 (stated, 120 N / 27 lbf)
+    uncertainty: +-5 %
+  pc:
+    value: 1.0
+    unit: MPa
+    source: 'est.: pressure-fed in-space engine'
+    uncertainty: +-50 %
+  cf:
+    value: 1.8
+    unit: '-'
+    source: 'est.: vacuum thrust coefficient at area ratio about 50'
+    uncertainty: +-5 %
+  throat_dia:
+    value: 9.21
+    unit: mm
+    source: 'derived: At = F / (Cf x Pc)'
+    uncertainty: +-30 %
+  chamber_dia:
+    value: 22.0
+    unit: mm
+    source: 'est.: contraction ratio about 6'
+    uncertainty: +-6 mm
+  chamber_len:
+    value: 35.0
+    unit: mm
+    source: est.
+    uncertainty: +-10 mm
+  conv_len:
+    value: 12.0
+    unit: mm
+    source: est.
+    uncertainty: +-4 mm
+  exit_dia:
+    value: 65.1
+    unit: mm
+    source: 'derived: area ratio 50 (est.)'
+    uncertainty: +-30 %
+  nozzle_len:
+    value: 70.0
+    unit: mm
+    source: 'est.: bell about 80 % of a 15 deg cone'
+    uncertainty: +-20 mm
+  wall:
+    value: 1.2
+    unit: mm
+    source: 'est.: chamber and nozzle wall (no regenerative cooling drawn)'
+    uncertainty: +-0.5 mm
+  head_dia:
+    value: 36.0
+    unit: mm
+    source: 'est.: injector head with two propellant ports'
+    uncertainty: +-8 mm
+  head_len:
+    value: 22.0
+    unit: mm
+    source: est.
+    uncertainty: +-6 mm
+  port_dia:
+    value: 3.0
+    unit: mm
+    source: 'est.: propellant inlet bores'
+    uncertainty: +-1 mm
+plausible_features:
+- every dimension (1 MPa chamber pressure, area ratio 50 assumed)
+- an injector head with two side inlets and a square mounting flange
+- 'IN718: the alloy is not public'
+- no regenerative cooling drawn
+pins_down:
+- thrust class 120 N (S3)
+- a printed, restartable liquid engine on the kick stage (S1)
+still_guessed:
+- all geometry
+- propellants (undisclosed)
+- nozzle material and cooling
+model:
+  bbox_mm:
+  - 69.057
+  - 69.079
+  - 139.0
+  volume_mm3: 51686.3
+  valid_solid: true
+  mass_g_in_original_material: 423.3
+  mass_g_in_AlSi10Mg: 138.0
+  stl_triangles: 16968
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.1593
+      up_axis: x
+      turn_deg: 0.0
+      footprint_mm:
+      - 69.08
+      - 139.0
+      height_mm: 69.06
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.2172
+      up_axis: x
+      footprint_dia_mm: 151.26
+      height_mm: 69.06
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.1375
+      up_axis: x
+      footprint_dia_mm: 151.26
+      height_mm: 69.06
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.2172
+  fine_features:
+  - 'smallest wall 0.261 mm at 0.217 scale: near FT-1''s resolution (< 0.4 mm, est.)'
+  - 'smallest channel/hole 0.174 mm at 0.217 scale: BELOW FT-1''s resolution (< 0.4 mm, est.)'
+  verdict: does not fit full size; best is 0.217x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: rocket-lab-curie-kick-stage-engine.step
+  stl: rocket-lab-curie-kick-stage-engine.stl
+  render: render.png
+section_suggestion: the whole engine at 0.3x (about 18 x 18 x 39 mm) lying down on the D40 plate, or the head and
+  chamber full size (48 x 48 x 70 mm) at 11 mm slices

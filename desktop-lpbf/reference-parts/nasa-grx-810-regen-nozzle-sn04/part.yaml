@@ -1,0 +1,190 @@
+slug: nasa-grx-810-regen-nozzle-sn04
+part: NASA GRX-810 LPBF regeneratively cooled truncated-ideal-contour nozzle SN04 (ORCA, LOX/LCH4)
+catalog_id: nasa-grx-810-regen-nozzle-sn04
+generated_utc: '2026-12-13T09:08:57Z'
+fidelity:
+  grade: D
+  reason: only the test pressures, mixture ratios and the nozzle type (truncated ideal contour, integral manifolds
+    and channels, L-PBF) are published (S3); thrust and every dimension are estimates, so this is a plausible envelope
+    with the right topology.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: LPBF
+material: GRX-810
+sources:
+  S3:
+    title: Extreme Temperature Additively Manufactured GRX-810 Alloy Development and Hot-fire Testing for Liquid
+      Rocket Engines (AIAA-2024-0997, NTRS copy)
+    org: NASA MSFC / GRC
+    date: '2024'
+    url: https://ntrs.nasa.gov/citations/20230017675
+    license: US-gov public domain
+    used_for: 'Table 1 (SN04 91 starts, 2,309.4 s, 542-756 psia, MR 2.68-3.11); text: truncated ideal contour, L-PBF
+      with integral manifolds and channels, powder removal by shaker table, CT and cryogenic shock; Figs. 7, 10-12'
+  S1:
+    title: Extreme temperature additively manufactured GRX-810 alloy development and hot-fire testing for liquid
+      rocket engines (AIAA 2024-0997)
+    org: AIAA (NASA authors)
+    date: '2024'
+    url: https://doi.org/10.2514/6.2024-0997
+    license: copyrighted, cited only
+    used_for: publisher version of S3
+dimensions:
+  thrust:
+    value: 2000
+    unit: lbf
+    source: 'est.: TS115 subscale class (S3 gives pressures, not thrust)'
+    uncertainty: +-50 %
+  pc:
+    value: 700
+    unit: psia
+    source: 'S3 Table 1: SN04 ran 542-756 psia (stated range; 700 taken)'
+    uncertainty: +-8 %
+  cf:
+    value: 1.5
+    unit: '-'
+    source: est.
+    uncertainty: +-0.1
+  Dt:
+    value: 39.56
+    unit: mm
+    source: 'derived: At = F / (Cf Pc)'
+    uncertainty: +-25 % (from thrust)
+  eps_attach:
+    value: 3.5
+    unit: '-'
+    source: 'est.: nozzle bolted aft of the throat (S3 Fig. 10 TCA render)'
+    uncertainty: +-1
+  eps_exit:
+    value: 10.0
+    unit: '-'
+    source: 'est.: truncated ideal contour (S3)'
+    uncertainty: +-4
+  inlet_angle:
+    value: 26.0
+    unit: deg
+    source: est.
+    uncertainty: +-5 deg
+  exit_angle:
+    value: 10.0
+    unit: deg
+    source: est.
+    uncertainty: +-4 deg
+  length:
+    value: 110.0
+    unit: mm
+    source: est.
+    uncertainty: +-30
+  hot_wall:
+    value: 0.8
+    unit: mm
+    source: est.
+    uncertainty: +-0.2
+  chan_h:
+    value: 1.8
+    unit: mm
+    source: est.
+    uncertainty: unknown
+  outer_wall:
+    value: 1.5
+    unit: mm
+    source: est.
+    uncertainty: +-0.5
+  chan_w_inlet:
+    value: 1.0
+    unit: mm
+    source: est.
+    uncertainty: unknown
+  chan_count:
+    value: 64
+    unit: count
+    source: plausible, not published
+    uncertainty: unknown
+  manifold_w:
+    value: 9.0
+    unit: mm
+    source: est.
+    uncertainty: +-3
+  manifold_h:
+    value: 7.0
+    unit: mm
+    source: est.
+    uncertainty: +-3
+  flange_od:
+    value: 110.0
+    unit: mm
+    source: est.
+    uncertainty: +-20
+  flange_t:
+    value: 9.0
+    unit: mm
+    source: est.
+    uncertainty: +-3
+  bolts:
+    value: 12
+    unit: count
+    source: est.
+    uncertainty: +-4
+  bolt_hole:
+    value: 6.6
+    unit: mm
+    source: est.
+    uncertainty: ''
+plausible_features:
+- 2,000 lbf class and therefore the throat
+- attach area ratio 3.5, exit 10, 110 mm length
+- 64 channels (1.0 mm at the inlet, 1.8 mm deep, 0.8 mm hot wall)
+- integral manifolds' sizes, flange and bolts
+pins_down:
+- L-PBF GRX-810 with integral manifolds and channels, no welding or brazing (S3)
+- truncated ideal contour; fuel (LCH4) cooled, dumped to a flare stack (S3)
+- 'SN04: 91 starts, 2,309.4 s at 542-756 psia, MR 2.68-3.11; local wall above 1,000 C (S3)'
+still_guessed:
+- all dimensions
+model:
+  bbox_mm:
+  - 143.848
+  - 143.916
+  - 110.0
+  volume_mm3: 186416.5
+  valid_solid: true
+  mass_g_in_original_material: 1565.9
+  mass_g_in_AlSi10Mg: 497.7
+  stl_triangles: 17886
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.1
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 143.85
+      - 143.92
+      height_mm: 110.0
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.1364
+      up_axis: z
+      footprint_dia_mm: 143.98
+      height_mm: 110.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.1364
+      up_axis: z
+      footprint_dia_mm: 143.98
+      height_mm: 110.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.1364
+  fine_features:
+  - 'smallest wall 0.109 mm at 0.136 scale: BELOW FT-1''s resolution (< 0.2 mm, est.)'
+  - 'smallest channel/hole 0.136 mm at 0.136 scale: BELOW FT-1''s resolution (< 0.4 mm, est.)'
+  verdict: does not fit full size; best is 0.136x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: nasa-grx-810-regen-nozzle-sn04.step
+  stl: nasa-grx-810-regen-nozzle-sn04.stl
+  render: render.png
+section_suggestion: the forward 11 mm of the nozzle (inlet ring with flange and manifold) as a 120 deg sector on
+  the T3 plate

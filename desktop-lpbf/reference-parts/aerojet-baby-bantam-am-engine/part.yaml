@@ -1,0 +1,163 @@
+slug: aerojet-baby-bantam-am-engine
+part: Aerojet Rocketdyne 'Baby Bantam' 5,000 lbf LOX/kerosene engine, printed in three pieces (2014)
+catalog_id: aerojet-baby-bantam-am-engine
+generated_utc: '2026-12-13T07:11:02Z'
+fidelity:
+  grade: D
+  reason: only the thrust, the propellants and the three-piece split are public (S1); the contour is sized from
+    the thrust with an assumed chamber pressure and area ratio, and the cooling and injector are plausible.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: LPBF (est.; sources say additive manufacturing)
+material: IN718
+sources:
+  S1:
+    title: Aerojet Rocketdyne Successfully Tests Fully 3D Printed Rocket Engine
+    org: 3D Printing Industry
+    date: '2014-06-24'
+    url: https://3dprintingindustry.com/news/aerojet-rocketdyne-successfully-tests-3d-printed-rocket-engine-28780/
+    license: copyrighted, cited only
+    used_for: 5,000 lbf LOX/kerosene; three printed pieces; hot-fire series; time and cost savings
+  S2:
+    title: Aerojet Rocketdyne increases thrust level of 3-D printed Bantam rocket engine by 500 percent
+    org: Space Foundation (partner news)
+    date: '2017-05-15'
+    url: https://www.spacefoundation.org/2017/05/15/aerojet-rocketdyne-increases-thrust-level-of-3-d-printed-bantam-rocket-engine-by-500-percent/
+    license: copyrighted, cited only
+    used_for: 30,000 lbf-class follow-on (context only)
+dimensions:
+  thrust:
+    value: 22.24
+    unit: kN
+    source: S1 (stated, 5,000 lbf)
+    uncertainty: +-2 %
+  pc:
+    value: 3.45
+    unit: MPa
+    source: 'est.: 500 psia, typical of a pressure-fed or small pump-fed LOX/kerosene engine'
+    uncertainty: +-30 %
+  cf:
+    value: 1.55
+    unit: '-'
+    source: 'est.: thrust coefficient at area ratio 8 near sea level'
+    uncertainty: +-5 %
+  throat_dia:
+    value: 72.8
+    unit: mm
+    source: 'derived: At = F / (Cf x Pc)'
+    uncertainty: +-20 %
+  chamber_dia:
+    value: 140.0
+    unit: mm
+    source: 'est.: contraction ratio about 3.7'
+    uncertainty: +-20 mm
+  chamber_len:
+    value: 200.0
+    unit: mm
+    source: 'est.: cylindrical length for L* about 1.0 m with the convergent'
+    uncertainty: +-50 mm
+  conv_len:
+    value: 70.0
+    unit: mm
+    source: est.
+    uncertainty: +-20 mm
+  exit_dia:
+    value: 205.8
+    unit: mm
+    source: 'derived: area ratio 8 (est.)'
+    uncertainty: +-25 %
+  nozzle_len:
+    value: 200.0
+    unit: mm
+    source: 'est.: about 80 % bell of a 15 deg cone'
+    uncertainty: +-40 mm
+  liner:
+    value: 1.5
+    unit: mm
+    source: 'est.: hot-wall thickness'
+    uncertainty: +-0.5 mm
+  gap:
+    value: 2.5
+    unit: mm
+    source: 'est.: coolant passage height (drawn as a continuous annulus)'
+    uncertainty: +-1 mm
+  jacket:
+    value: 3.0
+    unit: mm
+    source: 'est.: structural jacket'
+    uncertainty: +-1 mm
+  flange_od:
+    value: 190.0
+    unit: mm
+    source: 'est.: bolted joints between the three pieces'
+    uncertainty: +-20 mm
+  flange_t:
+    value: 14.0
+    unit: mm
+    source: est.
+    uncertainty: +-4 mm
+  orifice:
+    value: 2.0
+    unit: mm
+    source: 'est.: injector orifices, 36 drawn'
+    uncertainty: +-0.8 mm
+plausible_features:
+- chamber pressure 500 psia and area ratio 8 (set every diameter)
+- regenerative cooling drawn as a continuous annular gap
+- injector with 36 orifices, a dome with an axial LOX inlet and a side fuel boss
+- bolted flanges between the three pieces
+- 'IN718: the sources give no alloy'
+pins_down:
+- 5,000 lbf thrust and LOX/kerosene (S1)
+- 'three printed pieces: injector and dome, chamber, throat and nozzle (S1)'
+still_guessed:
+- every dimension
+- the real cooling-channel layout and injector pattern
+- how the pieces are joined
+model:
+  bbox_mm:
+  - 224.763
+  - 219.732
+  - 610.0
+  volume_mm3: 2455097.1
+  valid_solid: true
+  mass_g_in_original_material: 20107.2
+  mass_g_in_AlSi10Mg: 6555.1
+  stl_triangles: 46268
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.0501
+      up_axis: y
+      turn_deg: 0.0
+      footprint_mm:
+      - 224.76
+      - 610.0
+      height_mm: 219.73
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.0568
+      up_axis: y
+      footprint_dia_mm: 630.52
+      height_mm: 219.73
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.033
+      up_axis: y
+      footprint_dia_mm: 630.52
+      height_mm: 219.73
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.0568
+  fine_features:
+  - 'smallest wall 0.0852 mm at 0.0568 scale: BELOW FT-1''s resolution (< 0.2 mm, est.)'
+  - 'smallest channel/hole 0.114 mm at 0.0568 scale: BELOW FT-1''s resolution (< 0.4 mm, est.)'
+  verdict: does not fit full size; best is 0.0568x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: aerojet-baby-bantam-am-engine.step
+  stl: aerojet-baby-bantam-am-engine.stl
+  render: render.png
+section_suggestion: a full-size 11 mm ring slice of the chamber wall (liner, coolant gap, jacket) on the T3 plate,
+  or the injector plate at 0.2x on the D40 plate

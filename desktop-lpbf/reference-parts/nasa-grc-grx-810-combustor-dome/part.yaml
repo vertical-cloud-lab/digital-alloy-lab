@@ -1,0 +1,183 @@
+slug: nasa-grc-grx-810-combustor-dome
+part: NASA Glenn GRX-810 ODS combustor dome (L-PBF), multi-nozzle injector layout
+catalog_id: nasa-grc-grx-810-combustor-dome
+generated_utc: '2026-12-13T05:27:56Z'
+fidelity:
+  grade: C
+  reason: outline, base, swirler cup and bore layout are scaled from a NASA photo with a NASA Glenn ruler in frame
+    (S3 slide 16), about +-5 % across and +-15 % in height (oblique view); the floor, plenum, venturis and swirl
+    holes are plausible.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: LPBF
+material: GRX-810
+sources:
+  S1:
+    title: A 3D printable alloy designed for extreme environments
+    org: NASA GRC et al., Nature 617, 513-518
+    date: '2023'
+    url: https://doi.org/10.1038/s41586-023-05893-0
+    license: CC BY 4.0 (cited only)
+    used_for: GRX-810 composition, L-PBF processing, creep and oxidation data; a printed combustor dome
+  S3:
+    title: NASA High Temperature Alloy Development - GRX-810 (ASME Turbo Expo presentation)
+    org: NASA GRC
+    date: '2023'
+    url: https://ntrs.nasa.gov/citations/20230009039
+    license: US government work, NTRS GOV_PUBLIC_USE_PERMITTED (slide 16 photo committed)
+    used_for: 'slide 2: schematic of the AM fuel injector / combustor dome (dome cooling holes, prefilmer, multi-nozzle
+      injector, air path with swirlers and converging-diverging venturis), >1093 C goal; slide 16: photo of the
+      ODS combustor dome with a NASA Glenn ruler (cm and inch) for scale'
+dimensions:
+  base_dia:
+    value: 83.97551020408163
+    unit: mm
+    source: S3 slide 16, round base 540 px wide at the ruler's depth
+    uncertainty: +-4 %
+  base_thk:
+    value: 3.7888566277281153
+    unit: mm
+    source: S3 slide 16, base rim about 15 px, corrected for the 52 deg view
+    uncertainty: +-1.5 mm
+  hex_across_corners:
+    value: 74.02285714285715
+    unit: mm
+    source: S3 slide 16, rounded hexagon 494 px across its top rim, less about 4 % for the rim being nearer the
+      camera than the ruler
+    uncertainty: +-5 %
+  body_h:
+    value: 25.2590441848541
+    unit: mm
+    source: S3 slide 16, front face 100 px tall, corrected for the 52 deg view
+    uncertainty: +-15 %
+  rim_wall:
+    value: 2.799183673469388
+    unit: mm
+    source: S3 slide 16, rim about 18 px thick
+    uncertainty: +-0.8 mm
+  corner_r:
+    value: 9.0
+    unit: mm
+    source: S3 slide 16, rounded corners (est.)
+    uncertainty: +-3 mm
+  floor_depth:
+    value: 14.0
+    unit: mm
+    source: S3 slide 16, floor well below the rim (est. from the visible inner walls)
+    uncertainty: +-4 mm
+  floor_thk:
+    value: 3.0
+    unit: mm
+    source: plausible, not published
+    uncertainty: unknown
+  cup_od:
+    value: 32.65714285714286
+    unit: mm
+    source: S3 slide 16, swirler cup rim 210 px across
+    uncertainty: +-5 %
+  cup_base_od:
+    value: 12.0
+    unit: mm
+    source: S3 slide 16, cup narrows to about the central tube (est.)
+    uncertainty: +-3 mm
+  cup_wall:
+    value: 1.2
+    unit: mm
+    source: plausible thin perforated cone, not published
+    uncertainty: unknown
+  cup_holes:
+    value: 1.0
+    unit: mm
+    source: S3 slide 16, rows of small angled holes in the cup (est. size)
+    uncertainty: +-0.4 mm
+  center_tube_od:
+    value: 9.33061224489796
+    unit: mm
+    source: S3 slide 16, central tube about 60 px
+    uncertainty: +-15 %
+  bore_count:
+    value: 6
+    unit: count
+    source: S3 slide 16, four bores visible round the cup, two more hidden behind it (six-fold layout)
+    uncertainty: +-0
+  bore_od:
+    value: 11.66326530612245
+    unit: mm
+    source: S3 slide 16, bore tubes about 75 px across
+    uncertainty: +-10 %
+  bore_id:
+    value: 6.99795918367347
+    unit: mm
+    source: S3 slide 16, bore openings about 45 px
+    uncertainty: +-15 %
+  bore_radius:
+    value: 22.082448979591838
+    unit: mm
+    source: S3 slide 16, side bores 142 px from the center
+    uncertainty: +-8 %
+plausible_features:
+- the floor depth and thickness and the hollow air plenum under it (S3 slide 2 shows an air path with swirlers and
+  venturis, not their size)
+- three rings of 1 mm angled holes in the swirler cup (the photo shows many rows; count and angle drawn representative)
+- bore tubes standing 3 mm proud; the two bores hidden behind the cup
+- straight bores in place of converging-diverging venturis
+pins_down:
+- a rounded-hexagon dome about 74 mm across the corners on a 84 mm round base (S3 slide 16)
+- a central perforated swirler cup 33 mm across with a central tube, and six outer injector bores on a 44 mm circle
+  (S3 slide 16)
+- GRX-810 by L-PBF for a >1093 C (2000 F) multi-nozzle combustor dome (S3 slide 2)
+still_guessed:
+- height and internal floor/plenum geometry (oblique photo)
+- the swirl-hole pattern
+- the fuel-side passages (S3 slide 2 shows a prefilmer and a multi-nozzle injector attached)
+model:
+  bbox_mm:
+  - 84.028
+  - 84.054
+  - 29.11
+  volume_mm3: 46506.0
+  valid_solid: true
+  mass_g_in_original_material: 390.7
+  mass_g_in_AlSi10Mg: 124.2
+  stl_triangles: 30464
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.3787
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 83.92
+      - 83.95
+      height_mm: 29.05
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.4263
+      up_axis: z
+      footprint_dia_mm: 83.98
+      height_mm: 29.05
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.2477
+      up_axis: z
+      footprint_dia_mm: 83.98
+      height_mm: 29.05
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.4263
+  fine_features:
+  - 'smallest channel/hole 0.426 mm at 0.426 scale: near FT-1''s resolution (< 0.8 mm, est.)'
+  verdict: does not fit full size; best is 0.426x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: nasa-grc-grx-810-combustor-dome.step
+  stl: nasa-grc-grx-810-combustor-dome.stl
+  render: render.png
+section_suggestion: the swirler cup with the floor and one bore (about 45 x 35 mm, cut to 11 mm tall) on the T3
+  plate, or the cup alone at full size on the D40 plate (33 mm, 11-15 mm tall)
+committed_images:
+- file: ref-ntrs-20230009039-slide16.jpg
+  source: S3
+  license: US government work, public use permitted (NTRS)
+  shows: S3 slide 16, the printed GRX-810 combustor dome with a NASA Glenn ruler for scale

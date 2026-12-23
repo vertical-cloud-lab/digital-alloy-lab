@@ -1,0 +1,163 @@
+slug: nasa-j2x-gg-discharge-duct-dmls
+part: J-2X gas generator discharge duct, DMLS Inconel 625 (NASA MSFC / PWR, hot-fired 2011)
+catalog_id: nasa-j2x-gg-discharge-duct-dmls
+generated_utc: '2026-12-13T04:58:23Z'
+fidelity:
+  grade: C
+  reason: the tube diameter (about 4 in), the 1-D bend radius and the 180 deg turn are stated in S1; the wall, leg
+    length and flange geometry are scaled from S1's CT slice (Fig. 4) and photo (Fig. 1) using the 4 in diameter,
+    so +-5-10 %.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: LPBF (DMLS, EOS) for the bent duct; flanges welded on by PWR
+material: IN625
+sources:
+  S1:
+    title: Using Innovative Technologies for Manufacturing Rocket Engine Hardware (JANNAF, Dec. 2011)
+    org: NASA Marshall Space Flight Center (Betts, Eddleman, Reynolds) and ERC Inc. (Hardin)
+    date: 2011-12
+    url: https://ntrs.nasa.gov/citations/20120002904
+    license: US government work, NTRS PUBLIC_USE_PERMITTED; Distribution Statement A
+    used_for: 'p. 4: ''approximately 4-inch diameter'', thicker wall, 1-D bend radius, heritage duct welded from
+      three 60 deg sections; Fig. 1 photo (flanges, bolt pattern, weld necks); Fig. 4 CT slice through the bend
+      plane (wall, bend radius, leg length); Fig. 5 white-light scan vs CAD; p. 6 wall tolerance; p. 7 proof'
+dimensions:
+  tube_od:
+    value: 101.6
+    unit: mm
+    source: S1 p. 4, 'approximately 4-inch diameter' (read as the OD)
+    uncertainty: +-0.25 in
+    note: 'sets the scale of S1 Fig. 4: 215 px = 101.6 mm, 0.473 mm/px'
+  wall:
+    value: 3.071627906976744
+    unit: mm
+    source: S1 Fig. 4 CT slice, wall 6-7 px against the 215 px tube
+    uncertainty: +-1.0 mm
+    note: 'S1 p. 6: drawing tolerance +-0.005 in, as built +0.012/-0.010 in; nominal not stated'
+  bend_radius:
+    value: 101.6
+    unit: mm
+    source: S1 p. 4, '1-D bend radius' (stated); S1 Fig. 4 gives R/OD = 219/215 px = 1.02
+    uncertainty: +-3 mm
+  bend_angle:
+    value: 180.0
+    unit: deg
+    source: S1 p. 4, heritage duct welded from three 60 deg sections; Figs. 1, 4 and 5 show a U
+    uncertainty: +-2 deg
+  leg_len:
+    value: 98.2920930232558
+    unit: mm
+    source: S1 Fig. 4, flange face to the start of the bend, 208 px
+    uncertainty: +-8 mm
+  flange_od:
+    value: 197.0
+    unit: mm
+    source: S1 Fig. 1, flange OD 1.96 x the tube OD; the two flanges nearly touch (gap ~0.3 in)
+    uncertainty: +-8 mm
+  flange_thk:
+    value: 30.0
+    unit: mm
+    source: S1 Fig. 4, flange rim 60 px (28 mm); S1 Fig. 1 suggests ~35 mm
+    uncertainty: +-5 mm
+  hub_len:
+    value: 30.716279069767438
+    unit: mm
+    source: S1 Fig. 4, thick-walled weld neck between the flange and the weld, 65 px
+    uncertainty: +-8 mm
+  hub_base_dia:
+    value: 127.0
+    unit: mm
+    source: S1 Fig. 1, hub about 0.65 x the flange OD where it meets the flange
+    uncertainty: +-10 mm
+  bolt_count:
+    value: 20
+    unit: count
+    source: S1 Figs. 1 and 5, 10-11 holes on the visible half of each flange
+    uncertainty: +-2
+  bolt_circle:
+    value: 172.0
+    unit: mm
+    source: S1 Fig. 1, hole circle about 0.87 x the flange OD
+    uncertainty: +-8 mm
+  bolt_hole:
+    value: 11.9126
+    unit: mm
+    source: 'est.: clearance for 7/16 in bolts'
+    uncertainty: +-2 mm
+  spotface_dia:
+    value: 20.0
+    unit: mm
+    source: S1 Fig. 1, spot faces about 0.1 x the flange OD
+    uncertainty: +-3 mm
+  spotface_depth:
+    value: 2.0
+    unit: mm
+    source: 'est.: shallow spot face'
+    uncertainty: +-1 mm
+plausible_features:
+- the conical weld-neck hub shape and the spot faces on the flange back face (Fig. 1 shows a flared hub and recessed
+  bolt seats; sizes are scaled, the profile is simplified)
+- 7/16 in bolts (hole size not visible); the flange mating face drawn flat with no seal groove or raised face (the
+  face is not shown)
+pins_down:
+- 'topology: one DMLS 180 deg return bend with two short straight legs, each welded to a bolted flange (S1 Figs.
+  1, 4, 5)'
+- tube OD about 4.0 in with a 1-D centerline bend radius, so the legs sit 203 mm apart and the two flanges nearly
+  touch (S1 p. 4 and Fig. 1)
+- wall about 3.1 mm, uniform round the bend (S1 Fig. 4; S1 notes DMLS gave the uniform wall that tube bending could
+  not)
+still_guessed:
+- whether 'approximately 4-inch diameter' is the OD or the ID (taken as the OD)
+- flange OD, thickness, bolt count and bolt circle (+-5-10 %, from the photo)
+- the exact weld location between the DMLS section and the flange neck
+model:
+  bbox_mm:
+  - 400.387
+  - 197.28
+  - 251.253
+  volume_mm3: 1817701.5
+  valid_solid: true
+  mass_g_in_original_material: 15341.4
+  mass_g_in_AlSi10Mg: 4853.3
+  stl_triangles: 23320
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.0559
+      up_axis: y
+      turn_deg: 0.0
+      footprint_mm:
+      - 400.01
+      - 250.69
+      height_mm: 196.91
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.0762
+      up_axis: y
+      footprint_dia_mm: 410.26
+      height_mm: 196.91
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.052
+      up_axis: z
+      footprint_dia_mm: 400.11
+      height_mm: 250.69
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.0762
+  fine_features:
+  - 'smallest wall 0.234 mm at 0.0762 scale: near FT-1''s resolution (< 0.4 mm, est.)'
+  verdict: does not fit full size; best is 0.0762x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: nasa-j2x-gg-discharge-duct-dmls.step
+  stl: nasa-j2x-gg-discharge-duct-dmls.stl
+  render: render.png
+section_suggestion: a full-size 11 mm-tall quarter ring of the 101.6 mm OD x 3.1 mm wall tube (72 mm chord) on the
+  T3 plate
+committed_images:
+- file: ref-ntrs-20120002904-fig1.jpg
+  source: S1
+  license: US government work, public use permitted (NTRS); Distribution A
+  shows: S1 Fig. 1, the DMLS duct as received at MSFC with both flanges welded on (downsized to 1200 px)

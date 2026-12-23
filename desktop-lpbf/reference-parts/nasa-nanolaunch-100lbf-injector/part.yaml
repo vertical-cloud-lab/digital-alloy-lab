@@ -1,0 +1,212 @@
+slug: nasa-nanolaunch-100lbf-injector
+part: NASA MSFC Nanolaunch 100 lbf LOX/propane six-element swirl-coax injector (one-piece LPBF, 2012)
+catalog_id: nasa-nanolaunch-100lbf-injector
+generated_utc: '2026-12-13T05:12:41Z'
+fidelity:
+  grade: C
+  reason: chamber diameter (1.125 in) and element count are stated in S1 Table 1; the flange, body, ports and face
+    pattern are scaled from the S1 Fig. 7 photos, with the scale set by placing the element ring inside the stated
+    chamber (+-15 %); internal routing is plausible.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: LPBF
+material: IN625
+sources:
+  S1:
+    title: 'Additive Manufacturing of Liquid Rocket Engine Combustion Devices: A Summary of Process Developments
+      and Hot-Fire Testing Results (AIAA-2018-4625)'
+    org: NASA Marshall Space Flight Center
+    date: '2018'
+    url: https://ntrs.nasa.gov/citations/20180006344
+    license: US government work, NTRS determination PUBLIC_USE_PERMITTED
+    used_for: Table 1 (6 swirl-coax elements, Dc 1.125 in, 130 psia, Inco 625); p. 8 text (fuel annulus split into
+      discrete orifices, convoluted Pc port, printed film-coolant partition with its own feeds, one piece, as-printed
+      orifices, only igniter threads and LOX-bore honing machined); Fig. 7 photos of the back and face; Fig. 8 water
+      flow
+dimensions:
+  chamber_dia:
+    value: 28.575
+    unit: mm
+    source: S1 Table 1, Dc (stated 1.125 in)
+    uncertainty: +-0.01 in
+  elements:
+    value: 6
+    unit: count
+    source: S1 Table 1 (stated)
+    uncertainty: exact
+  flange_od:
+    value: 72.0
+    unit: mm
+    source: 'S1 Fig. 7 face photo: disc 250 px; elements on a 28 px radius set at 0.56 of the chamber radius (est.),
+      giving 0.29 mm/px; a 1/4 in feed tube in Fig. 8 gives about the same'
+    uncertainty: +-15 %
+  flange_t:
+    value: 5.3
+    unit: mm
+    source: S1 Fig. 7 back photo, rim 0.073 of the flange OD
+    uncertainty: +-1.5
+  bolts:
+    value: 8
+    unit: count
+    source: S1 Fig. 7 (counted)
+    uncertainty: exact
+  bolt_hole:
+    value: 5.8
+    unit: mm
+    source: S1 Fig. 7 face photo, 20 px
+    uncertainty: +-1.0
+  bolt_circle:
+    value: 61.6
+    unit: mm
+    source: S1 Fig. 7 face photo, holes at 0.855 of the disc radius
+    uncertainty: +-3
+  elem_ring_r:
+    value: 8.0
+    unit: mm
+    source: S1 Fig. 7 face photo, 28 px
+    uncertainty: +-1.2
+  lox_hole:
+    value: 2.1
+    unit: mm
+    source: S1 Fig. 7 face photo, 7.5 px
+    uncertainty: +-0.5
+  fuel_orifices:
+    value: 8
+    unit: count per element
+    source: S1 Fig. 7 face photo, small orifices round each LOX hole (6-9 resolved)
+    uncertainty: +-2
+  fuel_orifice_d:
+    value: 0.5
+    unit: mm
+    source: S1 Fig. 7 face photo, about 1.7 px (at the limit of the photo)
+    uncertainty: +-0.2
+  fuel_orifice_r:
+    value: 2.5
+    unit: mm
+    source: S1 Fig. 7 face photo, 8.5 px from the LOX hole center
+    uncertainty: +-0.6
+  igniter_hole:
+    value: 3.0
+    unit: mm
+    source: S1 Fig. 7 face photo, center hole 10.6 px
+    uncertainty: +-0.6
+  pc_port:
+    value: 1.2
+    unit: mm
+    source: S1 Fig. 7 face photo, small hole near the center (the Pc tap, est.)
+    uncertainty: +-0.4
+  body_d:
+    value: 42.0
+    unit: mm
+    source: S1 Fig. 7 back photo, lower body 0.58 of the flange OD
+    uncertainty: +-4
+  body_h:
+    value: 24.7
+    unit: mm
+    source: S1 Fig. 7 back photo, flange top to shoulder (corrected for a 35 deg view)
+    uncertainty: +-4
+  tier_d:
+    value: 30.0
+    unit: mm
+    source: S1 Fig. 7 back photo, upper tier 0.42 of the flange
+    uncertainty: +-3
+  boss_d:
+    value: 24.5
+    unit: mm
+    source: S1 Fig. 7 back photo, top boss 0.34 of the flange
+    uncertainty: +-3
+  boss_top:
+    value: 64.0
+    unit: mm
+    source: S1 Fig. 7 back photo, overall height about 0.89 of the flange OD
+    uncertainty: +-8
+  igniter_thread:
+    value: 14.0
+    unit: mm
+    source: 'est.: the top boss bore (0.20 of the flange) fits a 14 mm spark plug; S1 says the igniter threads were
+      machined'
+    uncertainty: +-2
+  film_holes:
+    value: 24
+    unit: count
+    source: 'est.: film-cooling orifices just inside the chamber wall (not resolved in the photo)'
+    uncertainty: unknown
+  port_boss_d:
+    value: 8.5
+    unit: mm
+    source: S1 Fig. 7 back photo, radial port bosses 0.12 of the flange
+    uncertainty: +-1.5
+  film_tube_d:
+    value: 4.5
+    unit: mm
+    source: S1 Fig. 7 back photo, two radial tubes on the flange (film-coolant feeds, est.)
+    uncertainty: +-1
+plausible_features:
+- 'internal routing: fuel plenum, fuel ring manifold, LOX cavity, film-coolant partition cavity and their feeds
+  (S1 describes them; no section is published)'
+- 'the Pc tap''s convoluted path (not drawn: the face tap and the port bore are drawn blind)'
+- 24 film-cooling holes
+- port assignments
+pins_down:
+- six swirl-coax elements on a 1.125 in chamber (S1 Table 1)
+- each LOX hole ringed by discrete fuel orifices instead of an annulus; a center spark-igniter hole and a small
+  Pc tap (S1 text and Fig. 7)
+- 8-bolt flange, stepped conical body with three radial port bosses, two radial film-feed tubes on the flange, top
+  igniter boss (S1 Fig. 7)
+still_guessed:
+- absolute scale (+-15 %)
+- internal walls and cavity sizes
+- orifice diameters (the photo resolves them only as dots)
+model:
+  bbox_mm:
+  - 72.068
+  - 72.102
+  - 64.092
+  volume_mm3: 66058.1
+  valid_solid: true
+  mass_g_in_original_material: 557.5
+  mass_g_in_AlSi10Mg: 176.4
+  stl_triangles: 27072
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.1719
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 71.93
+      - 71.97
+      height_mm: 64.0
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.2344
+      up_axis: z
+      footprint_dia_mm: 72.0
+      height_mm: 64.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.2344
+      up_axis: z
+      footprint_dia_mm: 72.0
+      height_mm: 64.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.2344
+  fine_features:
+  - 'smallest wall 0.164 mm at 0.234 scale: BELOW FT-1''s resolution (< 0.2 mm, est.)'
+  - 'smallest channel/hole 0.5 mm full size: near FT-1''s resolution (< 0.8 mm, est.)'
+  - 'smallest channel/hole 0.117 mm at 0.234 scale: BELOW FT-1''s resolution (< 0.4 mm, est.)'
+  verdict: does not fit full size; best is 0.234x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: nasa-nanolaunch-100lbf-injector.step
+  stl: nasa-nanolaunch-100lbf-injector.stl
+  render: render.png
+section_suggestion: 'the whole face disc at full size: a 72 mm flange is too wide, so print the central 36 mm (elements,
+  igniter, film ring) 15 mm tall on the D40 plate'
+committed_images:
+- file: ref-ntrs-20180006344-fig7-nanolaunch.jpg
+  source: S1
+  license: US government work, public use permitted (NTRS)
+  shows: 'S1 Fig. 7, the Nanolaunch injector: back (left) and face (right)'

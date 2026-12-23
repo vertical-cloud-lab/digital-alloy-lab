@@ -1,0 +1,135 @@
+slug: safran-m88-bearing-support-5
+part: Safran M88 (Rafale) bearing support five (LPBF nickel alloy, serial production, 2026)
+catalog_id: safran-m88-bearing-support-5
+generated_utc: '2026-12-13T07:31:27Z'
+fidelity:
+  grade: D
+  reason: the source names the part, the alloy family, the process and the rate but gives no image or dimension;
+    the ring-and-strut shape and every size are estimates.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: LPBF
+material: IN718
+sources:
+  S1:
+    title: 'AMAA 2026: Safran scales additive manufacturing across flight-critical engine parts'
+    org: 3D Printing Industry
+    date: '2026-07-07'
+    url: https://3dprintingindustry.com/news/amaa-2026-safran-scales-additive-manufacturing-across-flight-critical-engine-parts-252495/
+    license: copyrighted, cited only
+    used_for: M88 bearing support five, nickel L-PBF, more than 60 per year
+  S2:
+    title: La fabrication additive facilite le ramp-up du M88
+    org: Safran One
+    date: '2022'
+    url: https://one.safran-group.com/13/en/section-section-62b9c3af56738/la-fabrication-additive-facilite-le-ramp-up-du-m88
+    license: copyrighted, cited only
+    used_for: 'context: AM accessory gearbox rear case (not drawn)'
+dimensions:
+  outer_dia:
+    value: 420.0
+    unit: mm
+    source: 'est.: outer mounting ring of a rear bearing support in a 0.7 m class engine'
+    uncertainty: +-100 mm
+  outer_t:
+    value: 4.0
+    unit: mm
+    source: 'est.: outer ring wall'
+    uncertainty: +-1.5 mm
+  flange_w:
+    value: 18.0
+    unit: mm
+    source: 'est.: radial width of the bolted flange'
+    uncertainty: +-6 mm
+  length:
+    value: 90.0
+    unit: mm
+    source: 'est.: axial length'
+    uncertainty: +-30 mm
+  seat_dia:
+    value: 150.0
+    unit: mm
+    source: 'est.: bearing seat bore (roller bearing outer race)'
+    uncertainty: +-40 mm
+  hub_t:
+    value: 8.0
+    unit: mm
+    source: 'est.: hub wall around the seat'
+    uncertainty: +-3 mm
+  struts:
+    value: 10
+    unit: '-'
+    source: 'est.: number of radial struts'
+    uncertainty: +-4
+  strut_t:
+    value: 6.0
+    unit: mm
+    source: 'est.: strut thickness'
+    uncertainty: +-2 mm
+  oil_hole:
+    value: 5.0
+    unit: mm
+    source: 'est.: oil feed bore through one strut'
+    uncertainty: +-2 mm
+  bolt:
+    value: 6.6
+    unit: mm
+    source: 'est.: M6 clearance, 24 bolts'
+    uncertainty: +-1 mm
+plausible_features:
+- 'the whole shape: outer ring with a bolted flange, ten radial struts, a bearing hub with a shoulder and an oil
+  bore'
+- every dimension (M88 class)
+- 'IN718: the source says a nickel alloy'
+pins_down:
+- an M88 bearing support printed in a nickel alloy by L-PBF at more than 60 per year (S1)
+still_guessed:
+- all geometry
+- which bearing position and engine module
+- the alloy
+model:
+  bbox_mm:
+  - 455.568
+  - 455.784
+  - 90.0
+  volume_mm3: 1303334.8
+  valid_solid: true
+  mass_g_in_original_material: 10674.3
+  mass_g_in_AlSi10Mg: 3479.9
+  stl_triangles: 6860
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.1032
+      up_axis: z
+      turn_deg: 150.0
+      footprint_mm:
+      - 455.78
+      - 455.57
+      height_mm: 90.0
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.0785
+      up_axis: z
+      footprint_dia_mm: 456.0
+      height_mm: 90.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.0456
+      up_axis: z
+      footprint_dia_mm: 456.0
+      height_mm: 90.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: T3 (112 x 51 mm, 11 mm tall)
+  best_scale: 0.1032
+  fine_features:
+  - 'smallest channel/hole 0.516 mm at 0.103 scale: near FT-1''s resolution (< 0.8 mm, est.)'
+  verdict: does not fit full size; best is 0.103x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section)
+files:
+  step: safran-m88-bearing-support-5.step
+  stl: safran-m88-bearing-support-5.stl
+  render: render.png
+section_suggestion: a full-size 11 mm slice of the hub, one strut and the outer ring (a 60 x 140 mm segment needs
+  0.75x on the T3 plate)

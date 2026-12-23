@@ -1,0 +1,193 @@
+slug: swissto12-single-piece-waveguide-heat-pipe
+part: SWISSto12 monolithic waveguide assembly with integral heat pipe (US 12,294,161 B2 Figs. 4a-4c; WR-42 assumed)
+catalog_id: swissto12-single-piece-waveguide-heat-pipe
+generated_utc: '2026-12-13T08:25:13Z'
+fidelity:
+  grade: D
+  reason: 'topology and proportions now follow the patent''s own embodiment, Figs. 4a-4c (S2; public-domain drawings):
+    an inclined interface plate with a foot, windows and bolt holes; three S-bent waveguides and the grooved heat
+    pipe; a compact bolted flange; links between them. The patent states no dimension and names no band, so the
+    size rests on assuming WR-42 guides (S3), which scale Fig. 4a at 0.135 mm/px; every length is an estimate (+-25
+    %).'
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: LPBF
+material: AlSi10Mg
+sources:
+  S1:
+    title: 'US 12,294,161 B2: Arrangement of a waveguide assembly and its manufacturing process'
+    org: SWISSto12 SA (USPTO Official Gazette)
+    date: '2025-05-06'
+    url: https://patentsgazette.uspto.gov/week18/OG/html/1534-1/US12294161-20250506.html
+    license: US patent (public domain drawings)
+    used_for: 'claims: waveguides, fixation interfaces, links (each joins the heat pipe to a waveguide or two waveguides)
+      and a heat pipe that heats or cools the waveguides, one piece by 3D printing'
+  S2:
+    title: US 12,294,161 B2 full text and drawings (Google Patents)
+    org: SWISSto12 SA (USPTO)
+    date: '2025-05-06'
+    url: https://patents.google.com/patent/US12294161B2/en
+    license: US patent (public domain drawings)
+    used_for: 'Figs. 4a-4c (sheet 5): embodiment 310 with waveguides 312, links 314, heat pipe 316 (a hermetic enclosure
+      with grooves or fins on its inner surface) and fixation interfaces 320; topology and proportions read from
+      them; no dimensions or band stated anywhere in the text'
+  S3:
+    title: 'WR-42 rectangular waveguide (18-26.5 GHz): inner 10.668 x 4.318 mm'
+    org: industry standard (EIA WR-42)
+    date: n/a
+    url: https://en.wikipedia.org/wiki/Waveguide_(radio_frequency)
+    license: standard dimensions (cited only)
+    used_for: assumed guide size; it sets the drawing's scale (the patent names no band)
+dimensions:
+  wr_a:
+    value: 10.668
+    unit: mm
+    source: S3 WR-42 inner width (assumed; the patent names no band)
+    uncertainty: assumed
+  wr_b:
+    value: 4.318
+    unit: mm
+    source: S3 WR-42 inner height (assumed)
+    uncertainty: assumed
+  wall:
+    value: 1.0
+    unit: mm
+    source: 'est.: printed guide wall'
+    uncertainty: +-0.4
+  plate_angle:
+    value: 59.7
+    unit: deg
+    source: 'S2 Fig. 4a: the large interface plate leans 59.7 deg from horizontal (side view, read)'
+    uncertainty: +-3
+  plate_len:
+    value: 65.5
+    unit: mm
+    source: S2 Fig. 4a, plate 485 px long in the side view
+    uncertainty: +-25 % (scale)
+  plate_w:
+    value: 48.0
+    unit: mm
+    source: 'S2 Fig. 4b: the two top ports take about 60 % of the plate''s width (est.)'
+    uncertainty: +-10
+  plate_t:
+    value: 2.5
+    unit: mm
+    source: 'est.: plate thickness (about 15 px in Fig. 4a)'
+    uncertainty: +-1
+  foot_len:
+    value: 17.7
+    unit: mm
+    source: S2 Fig. 4a, foot 131 px long, at right angles to the plate
+    uncertainty: +-25 % (scale)
+  flange_x:
+    value: 99.2
+    unit: mm
+    source: S2 Fig. 4a, 735 px from the plate's top edge to the compact flange
+    uncertainty: +-25 % (scale)
+  flange_t:
+    value: 4.1
+    unit: mm
+    source: S2 Fig. 4a, compact flange 30 px thick
+    uncertainty: +-30 %
+  flange_h:
+    value: 30.0
+    unit: mm
+    source: 'S2 Fig. 4a/4c: the flange is about 164 px (22 mm) tall plus bolt lugs; drawn 30 mm with its holes clear
+      of the 2 x 2 port cluster (est.)'
+    uncertainty: +-6
+  flange_w:
+    value: 48.0
+    unit: mm
+    source: 'S2 Fig. 4c: flange about 2.2 times as long as it is tall (est.)'
+    uncertainty: +-10
+  hp_od:
+    value: 8.0
+    unit: mm
+    source: 'est.: heat pipe outer diameter (about the guides'' narrow side plus walls in Figs. 4b-4c)'
+    uncertainty: +-3
+  hp_groove_r:
+    value: 3.0
+    unit: mm
+    source: 'est.: grooved bore, 12 axial grooves between 2.5 and 3.0 mm radius (S1: grooves or fins on the inner
+      surface; the star-shaped bore shows at both interfaces in Figs. 4b-4c)'
+    uncertainty: +-0.5
+  bolt:
+    value: 3.4
+    unit: mm
+    source: 'est.: M3 clearance holes in both interfaces (sizes not stated)'
+    uncertainty: +-0.5
+  link:
+    value: 3.0
+    unit: mm
+    source: 'est.: square link rods (S2 Figs. 4a-4c show links 314 between guides and the pipe)'
+    uncertainty: +-1
+plausible_features:
+- the band and therefore the scale (WR-42 assumed)
+- the guides' rectangular sections (the figures show obround ports) and their exact routes between the two interfaces
+- 'the material: AlSi10Mg is drawn; the patent also allows polymer or ceramic cores with a metal layer'
+- the heat pipe's 12-groove bore, its closed ends and the missing fill port
+- bolt-hole sizes and positions, window sizes, link positions
+pins_down:
+- 'the elements and how they connect (S1 claim 1; S2 Figs. 4a-4c): waveguides between two fixation interfaces, a
+  heat pipe with a grooved bore alongside them, links joining guide to guide and guide to pipe, all one printed
+  piece'
+- 'the layout read from S2 Fig. 4a: the large plate leans about 60 deg, a foot at right angles at its bottom; the
+  upper guides rise out of the plate and fall to the compact flange, the lower guide and the pipe rise and level
+  off; at the flange the ports form a tight cluster (Fig. 4c)'
+still_guessed:
+- every absolute size (no band or dimension in the patent)
+- the number of guides (three drawn; Fig. 4b may show a fourth leaving the foot)
+- the heat pipe's working fluid and wick details
+model:
+  bbox_mm:
+  - 103.3
+  - 48.0
+  - 60.777
+  volume_mm3: 23887.0
+  valid_solid: true
+  mass_g_in_original_material: 63.8
+  mass_g_in_AlSi10Mg: 63.8
+  stl_triangles: 10250
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.2292
+      up_axis: y
+      turn_deg: 0.0
+      footprint_mm:
+      - 103.3
+      - 60.78
+      height_mm: 48.0
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.3125
+      up_axis: y
+      footprint_dia_mm: 107.42
+      height_mm: 48.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.1936
+      up_axis: y
+      footprint_dia_mm: 107.42
+      height_mm: 48.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.3125
+  fine_features:
+  - 'smallest wall 0.312 mm at 0.312 scale: near FT-1''s resolution (< 0.4 mm, est.)'
+  - 'smallest channel/hole 0.5 mm full size: near FT-1''s resolution (< 0.8 mm, est.)'
+  - 'smallest channel/hole 0.156 mm at 0.312 scale: BELOW FT-1''s resolution (< 0.4 mm, est.)'
+  verdict: does not fit full size; best is 0.312x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: swissto12-single-piece-waveguide-heat-pipe.step
+  stl: swissto12-single-piece-waveguide-heat-pipe.stl
+  render: render.png
+section_suggestion: the compact flange with 15 mm of the four tubes behind it (about 48 x 30 x 15 mm), full size
+  on the T3 plate standing on the flange face
+committed_images:
+- file: ref-us12294161-figs4a-4c.png
+  source: S2
+  license: US patent drawing (public domain)
+  shows: 'sheet 5 of US 12,294,161 B2: Figs. 4a (side view), 4b and 4c (two perspective views) of embodiment 310'
