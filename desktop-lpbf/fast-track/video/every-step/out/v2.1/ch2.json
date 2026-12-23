@@ -1,0 +1,1038 @@
+{
+ "chapter": 2,
+ "title": "Making parts",
+ "frames": 60286,
+ "seconds": 2009.533,
+ "beats": [
+  {
+   "id": "2.0001",
+   "heading": "Making parts",
+   "section": "Making parts",
+   "start": 0.0,
+   "dur": 11.3,
+   "frames": 339,
+   "visual": "title",
+   "gap": ""
+  },
+  {
+   "id": "2.0002",
+   "heading": "Where FT-1's made parts come from",
+   "section": "Making parts",
+   "start": 11.3,
+   "dur": 34.0,
+   "frames": 1020,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "2.0003",
+   "heading": "What changed since v1",
+   "section": "Making parts",
+   "start": 45.3,
+   "dur": 28.167,
+   "frames": 845,
+   "visual": "list",
+   "gap": ""
+  },
+  {
+   "id": "2.0004",
+   "heading": "The Haas machines in 117 EB",
+   "section": "Making parts",
+   "start": 73.467,
+   "dur": 20.967,
+   "frames": 629,
+   "visual": "table",
+   "gap": ""
+  },
+  {
+   "id": "2.0005",
+   "heading": "Who makes what, and when",
+   "section": "Making parts",
+   "start": 94.433,
+   "dur": 23.233,
+   "frames": 697,
+   "visual": "list",
+   "gap": ""
+  },
+  {
+   "id": "2.0006",
+   "heading": "Lab access over the break",
+   "section": "Making parts",
+   "start": 117.667,
+   "dur": 22.467,
+   "frames": 674,
+   "visual": "table",
+   "gap": ""
+  },
+  {
+   "id": "2.0007",
+   "heading": "How to read a toolpath clip",
+   "section": "Making parts",
+   "start": 140.133,
+   "dur": 21.867,
+   "frames": 656,
+   "visual": "list",
+   "gap": ""
+  },
+  {
+   "id": "2.0008",
+   "heading": "Before the shops open",
+   "section": "Dec 17 - Jan 5",
+   "start": 162.0,
+   "dur": 10.9,
+   "frames": 327,
+   "visual": "title",
+   "gap": ""
+  },
+  {
+   "id": "2.0009",
+   "heading": "H2D: the guide-laser target stand",
+   "section": "Dec 17 - Jan 5",
+   "start": 172.9,
+   "dur": 23.067,
+   "frames": 692,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "2.0010",
+   "heading": "H2D: lead bracket, camera foot, three wedges",
+   "section": "Dec 17 - Jan 5",
+   "start": 195.967,
+   "dur": 17.067,
+   "frames": 512,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "2.0011",
+   "heading": "Fit-check copies on the open printers",
+   "section": "Dec 17 - Jan 5",
+   "start": 213.033,
+   "dur": 15.433,
+   "frames": 463,
+   "visual": "table",
+   "gap": ""
+  },
+  {
+   "id": "2.0012",
+   "heading": "The January CAM, Dec 17 and 18",
+   "section": "Dec 17 - Jan 5",
+   "start": 228.467,
+   "dur": 22.9,
+   "frames": 687,
+   "visual": "table",
+   "gap": ""
+  },
+  {
+   "id": "2.0013",
+   "heading": "Jacob's remote list, and what PR 504 already did",
+   "section": "Dec 17 - Jan 5",
+   "start": 251.367,
+   "dur": 27.033,
+   "frames": 811,
+   "visual": "table",
+   "gap": ""
+  },
+  {
+   "id": "2.0014",
+   "heading": "Proving a program out on the Haas",
+   "section": "Dec 17 - Jan 5",
+   "start": 278.4,
+   "dur": 18.667,
+   "frames": 560,
+   "visual": "list",
+   "gap": ""
+  },
+  {
+   "id": "2.0015",
+   "heading": "FX-1: ten discs in one plate",
+   "section": "Dec 17 - Jan 5",
+   "start": 297.067,
+   "dur": 15.1,
+   "frames": 453,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "2.0016",
+   "heading": "FX-2 and FX-3: the tube mandrel and the port fixture",
+   "section": "Dec 17 - Jan 5",
+   "start": 312.167,
+   "dur": 17.133,
+   "frames": 514,
+   "visual": "image",
+   "gap": "Not programmed yet: FX-2's and FX-3's own parts"
+  },
+  {
+   "id": "2.0017",
+   "heading": "Bench work: planned Dec 23 and 30, now January",
+   "section": "Dec 17 - Jan 5",
+   "start": 329.3,
+   "dur": 26.967,
+   "frames": 809,
+   "visual": "list",
+   "gap": "Not re-planned: the bench days, now that the pieces land Jan 8-13"
+  },
+  {
+   "id": "2.0018",
+   "heading": "CNC pieces from outside",
+   "section": "Bought CNC pieces",
+   "start": 356.267,
+   "dur": 15.0,
+   "frames": 450,
+   "visual": "title",
+   "gap": ""
+  },
+  {
+   "id": "2.0019",
+   "heading": "Bought, on the Jan 4 list, or made in January",
+   "section": "Bought CNC pieces",
+   "start": 371.267,
+   "dur": 31.5,
+   "frames": 945,
+   "visual": "table",
+   "gap": ""
+  },
+  {
+   "id": "2.0020",
+   "heading": "MK-09c: four angle brackets (SendCutSend)",
+   "section": "Bought CNC pieces",
+   "start": 402.767,
+   "dur": 24.9,
+   "frames": 747,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "2.0021",
+   "heading": "The fallback: four brackets in one vise",
+   "section": "Bought CNC pieces",
+   "start": 427.667,
+   "dur": 16.567,
+   "frames": 497,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "2.0022",
+   "heading": "MK-09g: two gussets (SendCutSend)",
+   "section": "Bought CNC pieces",
+   "start": 444.233,
+   "dur": 25.333,
+   "frames": 760,
+   "visual": "image",
+   "gap": "Fix before Jan 4: SendCutSend's gussets are drawn with the M5 holes PR 504 changes"
+  },
+  {
+   "id": "2.0023",
+   "heading": "Xometry's five precision pieces, bought Dec 18",
+   "section": "Bought CNC pieces",
+   "start": 469.567,
+   "dur": 30.167,
+   "frames": 905,
+   "visual": "table",
+   "gap": ""
+  },
+  {
+   "id": "2.0024",
+   "heading": "MK-02a: the window ring",
+   "section": "Bought CNC pieces",
+   "start": 499.733,
+   "dur": 25.8,
+   "frames": 774,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "2.0025",
+   "heading": "MK-02a: BYU's fallback on the ST-25Y",
+   "section": "Bought CNC pieces",
+   "start": 525.533,
+   "dur": 16.933,
+   "frames": 508,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "2.0026",
+   "heading": "MK-02b: the window retaining flange",
+   "section": "Bought CNC pieces",
+   "start": 542.467,
+   "dur": 14.767,
+   "frames": 443,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "2.0027",
+   "heading": "MK-04: the heater plate",
+   "section": "Bought CNC pieces",
+   "start": 557.233,
+   "dur": 18.4,
+   "frames": 552,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "2.0028",
+   "heading": "MK-04: BYU's fallback on the ST-25Y",
+   "section": "Bought CNC pieces",
+   "start": 575.633,
+   "dur": 13.3,
+   "frames": 399,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "2.0029",
+   "heading": "MK-05: ten discs, maybe to the model",
+   "section": "Bought CNC pieces",
+   "start": 588.933,
+   "dur": 35.667,
+   "frames": 1070,
+   "visual": "image",
+   "gap": "Missing: a blast cabinet for the discs' bead-blasted top (the 50 W first shot)"
+  },
+  {
+   "id": "2.0030",
+   "heading": "MK-07, the rod gland plate: left out",
+   "section": "Bought CNC pieces",
+   "start": 624.6,
+   "dur": 28.9,
+   "frames": 867,
+   "visual": "image",
+   "gap": "Not drawn yet: port plate S, which replaces MK-07 (due Dec 28 on PR 562)"
+  },
+  {
+   "id": "2.0031",
+   "heading": "MK-03: the shallow module's well block",
+   "section": "Bought CNC pieces",
+   "start": 653.5,
+   "dur": 15.3,
+   "frames": 459,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "2.0032",
+   "heading": "MK-03: BYU's fallback, setup A",
+   "section": "Bought CNC pieces",
+   "start": 668.8,
+   "dur": 17.4,
+   "frames": 522,
+   "visual": "clip",
+   "gap": ""
+  },
+  {
+   "id": "2.0033",
+   "heading": "MK-03: BYU's fallback, setup B",
+   "section": "Bought CNC pieces",
+   "start": 686.2,
+   "dur": 14.733,
+   "frames": 442,
+   "visual": "clip",
+   "gap": ""
+  },
+  {
+   "id": "2.0034",
+   "heading": "MK-24-S: the T3 block, bought on its own order",
+   "section": "Bought CNC pieces",
+   "start": 700.933,
+   "dur": 29.4,
+   "frames": 882,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "2.0035",
+   "heading": "117 EB from January 6",
+   "section": "117 EB, Jan 6-8",
+   "start": 730.333,
+   "dur": 5.7,
+   "frames": 171,
+   "visual": "title",
+   "gap": ""
+  },
+  {
+   "id": "2.0036",
+   "heading": "Three days on three Haas machines",
+   "section": "117 EB, Jan 6-8",
+   "start": 736.033,
+   "dur": 18.8,
+   "frames": 564,
+   "visual": "image",
+   "gap": "Not drawn yet: port plate S, about 6 h on the ST-25Y and DM-1, Jan 6-8 (due Dec 28)"
+  },
+  {
+   "id": "2.0037",
+   "heading": "MK-22b: the collimator adapter",
+   "section": "117 EB, Jan 6-8",
+   "start": 754.833,
+   "dur": 20.267,
+   "frames": 608,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "2.0038",
+   "heading": "MK-22b, setup A: face, flange outline, beam hole",
+   "section": "117 EB, Jan 6-8",
+   "start": 775.1,
+   "dur": 11.9,
+   "frames": 357,
+   "visual": "clip",
+   "gap": ""
+  },
+  {
+   "id": "2.0039",
+   "heading": "MK-22b, setup B: the sleeve and the bore",
+   "section": "117 EB, Jan 6-8",
+   "start": 787.0,
+   "dur": 19.5,
+   "frames": 585,
+   "visual": "clip",
+   "gap": "Bore re-posted after the collimator is measured (about Dec 30)"
+  },
+  {
+   "id": "2.0040",
+   "heading": "MK-22b, setup C: the clamp-screw hole",
+   "section": "117 EB, Jan 6-8",
+   "start": 806.5,
+   "dur": 11.733,
+   "frames": 352,
+   "visual": "clip",
+   "gap": ""
+  },
+  {
+   "id": "2.0041",
+   "heading": "MK-10c: the lens collar",
+   "section": "117 EB, Jan 6-8",
+   "start": 818.233,
+   "dur": 15.833,
+   "frames": 475,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "2.0042",
+   "heading": "MK-10c, setup A: the lens bore",
+   "section": "117 EB, Jan 6-8",
+   "start": 834.067,
+   "dur": 17.233,
+   "frames": 517,
+   "visual": "clip",
+   "gap": ""
+  },
+  {
+   "id": "2.0043",
+   "heading": "MK-10c, setup B: the spigot and the tube bore",
+   "section": "117 EB, Jan 6-8",
+   "start": 851.3,
+   "dur": 18.8,
+   "frames": 564,
+   "visual": "clip",
+   "gap": ""
+  },
+  {
+   "id": "2.0044",
+   "heading": "MK-10c on the rotary: the radial holes",
+   "section": "117 EB, Jan 6-8",
+   "start": 870.1,
+   "dur": 21.633,
+   "frames": 649,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "2.0045",
+   "heading": "MK-10a: the beam tube, both ends turned",
+   "section": "117 EB, Jan 6-8",
+   "start": 891.733,
+   "dur": 14.967,
+   "frames": 449,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "2.0046",
+   "heading": "MK-10a on the rotary: M3 holes, then the seams",
+   "section": "117 EB, Jan 6-8",
+   "start": 906.7,
+   "dur": 12.233,
+   "frames": 367,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "2.0047",
+   "heading": "MK-06a: the shallow module's rod",
+   "section": "117 EB, Jan 6-8",
+   "start": 918.933,
+   "dur": 21.633,
+   "frames": 649,
+   "visual": "image",
+   "gap": "Not re-drawn: the rod's length for the BYU drive's clamp (PR 562)"
+  },
+  {
+   "id": "2.0048",
+   "heading": "MK-03s: four Macor standoffs",
+   "section": "117 EB, Jan 6-8",
+   "start": 940.567,
+   "dur": 20.8,
+   "frames": 624,
+   "visual": "image",
+   "gap": "Open: how to hold Macor (the ST-25Y's jaws would crush it)"
+  },
+  {
+   "id": "2.0049",
+   "heading": "MK-19b and MK-21a: the port blocks",
+   "section": "117 EB, Jan 6-8",
+   "start": 961.367,
+   "dur": 20.167,
+   "frames": 605,
+   "visual": "image",
+   "gap": "Conflict: kept for January in order-now.md, 'later' in PR 504"
+  },
+  {
+   "id": "2.0050",
+   "heading": "E1: the box's holes on the VF-4",
+   "section": "117 EB, Jan 6-8",
+   "start": 981.533,
+   "dur": 26.867,
+   "frames": 806,
+   "visual": "image",
+   "gap": "Not confirmed: the Saginaw box's order and ship date (E1, pending since Dec 18)"
+  },
+  {
+   "id": "2.0051",
+   "heading": "The door: window bore and camera port",
+   "section": "117 EB, Jan 6-8",
+   "start": 1008.4,
+   "dur": 27.433,
+   "frames": 823,
+   "visual": "image",
+   "gap": "Open: Saginaw's latch cutout under the window gasket, a purge leak path to seal at assembly"
+  },
+  {
+   "id": "2.0052",
+   "heading": "The floor: the program predates the floor port",
+   "section": "117 EB, Jan 6-8",
+   "start": 1035.833,
+   "dur": 20.367,
+   "frames": 611,
+   "visual": "image",
+   "gap": "Re-post O51002 for PR 562's Ø57 floor port"
+  },
+  {
+   "id": "2.0053",
+   "heading": "MK-15c: the rod-end block, replaced",
+   "section": "117 EB, Jan 6-8",
+   "start": 1056.2,
+   "dur": 24.3,
+   "frames": 729,
+   "visual": "image",
+   "gap": "Not drawn: the carriage arm and its split collar (PR 562's CAD only)"
+  },
+  {
+   "id": "2.0054",
+   "heading": "Port plate S: MK-07 redrawn for the Ø57 port",
+   "section": "117 EB, Jan 6-8",
+   "start": 1080.5,
+   "dur": 38.333,
+   "frames": 1150,
+   "visual": "image",
+   "gap": "Not drawn yet: port plate S (owner and drawing by Dec 28, PR 562)"
+  },
+  {
+   "id": "2.0055",
+   "heading": "The screw drive and three build modules",
+   "section": "Screw drive and modules",
+   "start": 1118.833,
+   "dur": 4.2,
+   "frames": 126,
+   "visual": "title",
+   "gap": ""
+  },
+  {
+   "id": "2.0056",
+   "heading": "One drive under the box, three modules above",
+   "section": "Screw drive and modules",
+   "start": 1123.033,
+   "dur": 23.033,
+   "frames": 691,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "2.0057",
+   "heading": "The section: tube, port, drive",
+   "section": "Screw drive and modules",
+   "start": 1146.067,
+   "dur": 15.767,
+   "frames": 473,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "2.0058",
+   "heading": "The drive's own parts, made at BYU",
+   "section": "Screw drive and modules",
+   "start": 1161.833,
+   "dur": 20.967,
+   "frames": 629,
+   "visual": "table",
+   "gap": "Not drawn for the shop: tower, hanger, carriage arm, collar, rail bases"
+  },
+  {
+   "id": "2.0059",
+   "heading": "The floor port: Ø57 through deck and box",
+   "section": "Screw drive and modules",
+   "start": 1182.8,
+   "dur": 26.233,
+   "frames": 787,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "2.0060",
+   "heading": "Port plates S and T",
+   "section": "Screw drive and modules",
+   "start": 1209.033,
+   "dur": 38.133,
+   "frames": 1144,
+   "visual": "table",
+   "gap": "Not drawn yet: port plate S (due Dec 28); port plate T's relieved bore"
+  },
+  {
+   "id": "2.0061",
+   "heading": "The bench opening, 141 × 117 mm",
+   "section": "Screw drive and modules",
+   "start": 1247.167,
+   "dur": 20.7,
+   "frames": 621,
+   "visual": "table",
+   "gap": ""
+  },
+  {
+   "id": "2.0062",
+   "heading": "The shallow Ø40: Xometry's pieces",
+   "section": "Screw drive and modules",
+   "start": 1267.867,
+   "dur": 16.467,
+   "frames": 494,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "2.0063",
+   "heading": "The tall Ø40: one piece, bored 150 deep",
+   "section": "Screw drive and modules",
+   "start": 1284.333,
+   "dur": 18.133,
+   "frames": 544,
+   "visual": "table",
+   "gap": "Not drawn: MK-40 with 4 heater holes, its slot and cup; the MK-41 hopper"
+  },
+  {
+   "id": "2.0064",
+   "heading": "The tall tube runs hot",
+   "section": "Screw drive and modules",
+   "start": 1302.467,
+   "dur": 19.667,
+   "frames": 590,
+   "visual": "list",
+   "gap": ""
+  },
+  {
+   "id": "2.0065",
+   "heading": "The T3: Xometry's block and BYU's platen",
+   "section": "Screw drive and modules",
+   "start": 1322.133,
+   "dur": 23.533,
+   "frames": 706,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "2.0066",
+   "heading": "BYU's hours on the modules",
+   "section": "Screw drive and modules",
+   "start": 1345.667,
+   "dur": 19.5,
+   "frames": 585,
+   "visual": "image",
+   "gap": "Not scheduled: the modules' shop hours (PR 545's plan predates PR 562)"
+  },
+  {
+   "id": "2.0067",
+   "heading": "When each module is ready: the review's middle case",
+   "section": "Screw drive and modules",
+   "start": 1365.167,
+   "dur": 31.1,
+   "frames": 933,
+   "visual": "table",
+   "gap": "Not re-planned: the tall Ø40 and T3 dates (PR 562's predate the review)"
+  },
+  {
+   "id": "2.0068",
+   "heading": "Not drawn yet in PR 562",
+   "section": "Screw drive and modules",
+   "start": 1396.267,
+   "dur": 22.867,
+   "frames": 686,
+   "visual": "list",
+   "gap": "Seven drawings before the modules' shop work can start"
+  },
+  {
+   "id": "2.0069",
+   "heading": "Flat parts from the laser cutters",
+   "section": "Flat parts",
+   "start": 1419.133,
+   "dur": 3.333,
+   "frames": 100,
+   "visual": "title",
+   "gap": ""
+  },
+  {
+   "id": "2.0070",
+   "heading": "What the vendors cut",
+   "section": "Flat parts",
+   "start": 1422.467,
+   "dur": 32.867,
+   "frames": 986,
+   "visual": "table",
+   "gap": ""
+  },
+  {
+   "id": "2.0071",
+   "heading": "Two lists disagree on vendors",
+   "section": "Flat parts",
+   "start": 1455.333,
+   "dur": 11.5,
+   "frames": 345,
+   "visual": "table",
+   "gap": ""
+  },
+  {
+   "id": "2.0072",
+   "heading": "MK-01: the deck plate",
+   "section": "Flat parts",
+   "start": 1466.833,
+   "dur": 23.333,
+   "frames": 700,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "2.0073",
+   "heading": "MK-09a: the scan-head flange plate",
+   "section": "Flat parts",
+   "start": 1490.167,
+   "dur": 11.667,
+   "frames": 350,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "2.0074",
+   "heading": "MK-09d: the head plate's top flange",
+   "section": "Flat parts",
+   "start": 1501.833,
+   "dur": 23.7,
+   "frames": 711,
+   "visual": "image",
+   "gap": "Conflict: OSH Cut's MK-09d predates PR 504's power-in slot and notch"
+  },
+  {
+   "id": "2.0075",
+   "heading": "MK-09f: the far-side support plate",
+   "section": "Flat parts",
+   "start": 1525.533,
+   "dur": 9.867,
+   "frames": 296,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "2.0076",
+   "heading": "MK-02c: the inner clamp ring",
+   "section": "Flat parts",
+   "start": 1535.4,
+   "dur": 9.133,
+   "frames": 274,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "2.0077",
+   "heading": "MK-02d: the cover-slide holder base, two layers",
+   "section": "Flat parts",
+   "start": 1544.533,
+   "dur": 32.5,
+   "frames": 975,
+   "visual": "image",
+   "gap": "Not recorded: MK-02d/e redrawn for the head tilt, or remade later (about $80)"
+  },
+  {
+   "id": "2.0078",
+   "heading": "MK-02e: the cover, settled at 26.6 mm by PR 504",
+   "section": "Flat parts",
+   "start": 1577.033,
+   "dur": 32.967,
+   "frames": 989,
+   "visual": "image",
+   "gap": "Conflict: the Jan 4 list buys OSH Cut's flat ring; PR 504 mills MK-02e 26.6 tall"
+  },
+  {
+   "id": "2.0079",
+   "heading": "MK-11a: the slot nozzle, four layers",
+   "section": "Flat parts",
+   "start": 1610.0,
+   "dur": 11.833,
+   "frames": 355,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "2.0080",
+   "heading": "MK-11b: the exhaust collector, four layers",
+   "section": "Flat parts",
+   "start": 1621.833,
+   "dur": 7.667,
+   "frames": 230,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "2.0081",
+   "heading": "MK-16: the overflow cup",
+   "section": "Flat parts",
+   "start": 1629.5,
+   "dur": 15.867,
+   "frames": 476,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "2.0082",
+   "heading": "MK-18b: the target plates",
+   "section": "Flat parts",
+   "start": 1645.367,
+   "dur": 6.967,
+   "frames": 209,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "2.0083",
+   "heading": "MK-22a: the coaxial branch plate",
+   "section": "Flat parts",
+   "start": 1652.333,
+   "dur": 15.233,
+   "frames": 457,
+   "visual": "image",
+   "gap": "Not on the Jan 4 list: MK-22a, approved Dec 17 in order-now.md, 'later' in bom-full"
+  },
+  {
+   "id": "2.0084",
+   "heading": "MK-12: the stage shield",
+   "section": "Flat parts",
+   "start": 1667.567,
+   "dur": 10.233,
+   "frames": 307,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "2.0085",
+   "heading": "MK-15a and MK-15b: approved, but they wait",
+   "section": "Flat parts",
+   "start": 1677.8,
+   "dur": 15.267,
+   "frames": 458,
+   "visual": "image",
+   "gap": "Conflict: the Jan 4 list buys MK-15a/b; PR 562's budget has them wait"
+  },
+  {
+   "id": "2.0086",
+   "heading": "Four parts print in PC on the H2D",
+   "section": "Printed parts",
+   "start": 1693.067,
+   "dur": 19.367,
+   "frames": 581,
+   "visual": "table",
+   "gap": ""
+  },
+  {
+   "id": "2.0087",
+   "heading": "MK-20a: the camera post foot",
+   "section": "Printed parts",
+   "start": 1712.433,
+   "dur": 11.367,
+   "frames": 341,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "2.0088",
+   "heading": "MK-17b: FT-0's lead terminal bracket",
+   "section": "Printed parts",
+   "start": 1723.8,
+   "dur": 9.3,
+   "frames": 279,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "2.0089",
+   "heading": "Rejected for printing",
+   "section": "Printed parts",
+   "start": 1733.1,
+   "dur": 14.833,
+   "frames": 445,
+   "visual": "table",
+   "gap": ""
+  },
+  {
+   "id": "2.0090",
+   "heading": "The two boards and their enclosure",
+   "section": "Boards and enclosure",
+   "start": 1747.933,
+   "dur": 4.067,
+   "frames": 122,
+   "visual": "title",
+   "gap": ""
+  },
+  {
+   "id": "2.0091",
+   "heading": "The scan controller board",
+   "section": "Boards and enclosure",
+   "start": 1752.0,
+   "dur": 24.133,
+   "frames": 724,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "2.0092",
+   "heading": "Top and bottom, as routed",
+   "section": "Boards and enclosure",
+   "start": 1776.133,
+   "dur": 11.833,
+   "frames": 355,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "2.0093",
+   "heading": "JLCPCB builds and assembles it: bought Dec 18",
+   "section": "Boards and enclosure",
+   "start": 1787.967,
+   "dur": 27.433,
+   "frames": 823,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "2.0094",
+   "heading": "Ordered with Confirm Parts Placement on",
+   "section": "Boards and enclosure",
+   "start": 1815.4,
+   "dur": 20.033,
+   "frames": 601,
+   "visual": "list",
+   "gap": ""
+  },
+  {
+   "id": "2.0095",
+   "heading": "Bring-up on the bench, and the Jan 12 gate",
+   "section": "Boards and enclosure",
+   "start": 1835.433,
+   "dur": 50.8,
+   "frames": 1524,
+   "visual": "image",
+   "gap": "No written bring-up plan for the scan controller board"
+  },
+  {
+   "id": "2.0096",
+   "heading": "The Hammond 1590D enclosure",
+   "section": "Boards and enclosure",
+   "start": 1886.233,
+   "dur": 19.467,
+   "frames": 584,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "2.0097",
+   "heading": "BYU machines the box and bends the hood",
+   "section": "Boards and enclosure",
+   "start": 1905.7,
+   "dur": 21.9,
+   "frames": 657,
+   "visual": "image",
+   "gap": "Not drawn for the shop: the box's cutouts and the hood's flat pattern"
+  },
+  {
+   "id": "2.0098",
+   "heading": "The piston and hopper board",
+   "section": "Boards and enclosure",
+   "start": 1927.6,
+   "dur": 19.233,
+   "frames": 577,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "2.0099",
+   "heading": "Its schematic, and no layout yet",
+   "section": "Boards and enclosure",
+   "start": 1946.833,
+   "dur": 14.933,
+   "frames": 448,
+   "visual": "image",
+   "gap": "Not laid out: the piston and hopper board (schematic only)"
+  },
+  {
+   "id": "2.0100",
+   "heading": "Bench checks when its parts land",
+   "section": "Boards and enclosure",
+   "start": 1961.767,
+   "dur": 14.767,
+   "frames": 443,
+   "visual": "list",
+   "gap": ""
+  },
+  {
+   "id": "2.0101",
+   "heading": "What waits",
+   "section": "What is still open",
+   "start": 1976.533,
+   "dur": 16.067,
+   "frames": 482,
+   "visual": "list",
+   "gap": ""
+  },
+  {
+   "id": "2.0102",
+   "heading": "Gaps still open in this chapter",
+   "section": "What is still open",
+   "start": 1992.6,
+   "dur": 12.1,
+   "frames": 363,
+   "visual": "list",
+   "gap": ""
+  },
+  {
+   "id": "2.0103",
+   "heading": "Next: chapter 3, assembly",
+   "section": "Next",
+   "start": 2004.7,
+   "dur": 4.833,
+   "frames": 145,
+   "visual": "title",
+   "gap": ""
+  }
+ ]
+}

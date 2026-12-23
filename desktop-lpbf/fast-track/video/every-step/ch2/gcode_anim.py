@@ -34,7 +34,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[4]
 FAB = ROOT / "desktop-lpbf/fast-track/fab"
 OUT = Path("/tmp/es/ch2")
-ES_DIR = Path("/home/runner/work/digital-alloy-lab/digital-alloy-lab/desktop-lpbf/fast-track/video/every-step")
+ES_DIR = HERE.parent
 
 W, H, FPS = 1300, 880, 30
 RAPID_MM_MIN = 25400.0          # cam.json's recount: rapids at 25.4 m/min

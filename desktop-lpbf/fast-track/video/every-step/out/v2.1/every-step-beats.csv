@@ -1,0 +1,895 @@
+time,t_s,dur_s,chapter,beat,section,heading,visual,gap
+0:00:00,0.0,23.6,0,0.0001,,"FT-1, every step, version 2.1",title,
+0:00:23,23.6,28.2,0,0.0002,What FT-1 is,What FT-1 is,image,
+0:00:51,51.8,20.43,0,0.0003,What FT-1 is,It is built in four states,image,
+0:01:12,72.23,14.0,0,0.0004,What changed,What changed since the first cut,table,
+0:01:26,86.23,17.57,0,0.0005,What changed,What changed in v2.1,table,
+0:01:43,103.8,32.27,0,0.0006,What changed,"The $35,000 hardware cap",image,
+0:02:16,136.07,24.17,0,0.0007,What changed,No Windows PC: a scan controller board,image,
+0:02:40,160.23,18.33,0,0.0008,What changed,A screw piston and three build modules,image,
+0:02:58,178.57,14.2,0,0.0009,What changed,"Gas: once through, across the bed",image,
+0:03:12,192.77,25.47,0,0.0010,What changed,"A 208 volt circuit, and a chiller",image,
+0:03:38,218.23,16.43,0,0.0011,What changed,"Returns, incoming tests, and an audit",list,
+0:03:54,234.67,12.5,0,0.0012,How to review,Some steps rest on work not merged yet,table,
+0:04:07,247.17,10.5,0,0.0013,How to review,Blue marks what v2.1 changed,table,
+0:04:17,257.67,11.43,0,0.0014,How to review,Leave a comment at the time you mean,list,
+0:04:29,269.1,16.33,0,0.0015,How to review,Every number says where it comes from,table,
+0:04:45,285.43,10.03,0,0.0016,How to review,"Gaps are shown, not skipped",image,"Open with EHS: a cylinder for FT-1 in the booth, where the rule allows two"
+0:04:55,295.47,18.2,0,0.0017,How to review,Twelve orders bought; nothing built yet,list,
+0:05:13,313.67,22.63,1,1.0001,Chapter 1,,title,
+0:05:36,336.3,40.07,1,1.0002,Chapter 1,What changed since the first version,list,
+0:06:16,376.37,20.73,1,1.0003,Chapter 1,What this chapter rests on,table,
+0:06:37,397.1,15.37,1,1.0004,Bought on Dec 18,,title,
+0:06:52,412.47,29.97,1,1.0005,Bought on Dec 18,"The used one-offs, and the dump",table,
+0:07:22,442.43,30.33,1,1.0006,Bought on Dec 18,The other six orders,table,
+0:07:52,472.77,22.27,1,1.0007,Bought on Dec 18,Four orders not confirmed yet,table,"Not confirmed yet: the box, the head's ±15 V supplies, the X-USBDC and the input board (check Mon Dec 21)"
+0:08:15,495.03,21.73,1,1.0008,Bought on Dec 18,The cap after the Dec 18 orders: $787 under,table,
+0:08:36,516.77,30.43,1,1.0009,Bought on Dec 18,What the $787 has to cover,list,"Not decided: the chiller, and whether the plan may go about $400 over the cap"
+0:09:07,547.2,29.33,1,1.0010,Bought on Dec 18,The Jan 4 list: the rest of the order,list,
+0:09:36,576.53,13.43,1,1.0011,"The $35,000 cap",,title,
+0:09:49,589.97,34.67,1,1.0012,"The $35,000 cap","Before, now and later",image,
+0:10:24,624.63,20.7,1,1.0013,"The $35,000 cap","The summary, as budget.py writes it",table,
+0:10:45,645.33,27.43,1,1.0014,"The $35,000 cap",The base says $49 under; PR 562 says $971,table,
+0:11:12,672.77,26.07,1,1.0015,"The $35,000 cap",Every open PR re-ran the budget,image,Not computed yet: the now total with every open PR merged
+0:11:38,698.83,16.3,1,1.0016,"The $35,000 cap","Now and later, by sub-assembly",image,
+0:11:55,715.13,27.87,1,1.0017,"The $35,000 cap","The cuts, ranked by dollars per unit of risk",image,
+0:12:23,743.0,19.93,1,1.0018,"The $35,000 cap",Kept: what a safety review requires,image,
+0:12:42,762.93,11.17,1,1.0019,How BYU orders,,title,
+0:12:54,774.1,27.0,1,1.0020,How BYU orders,"Three routes, three lags",list,
+0:13:21,801.1,19.73,1,1.0021,How BYU orders,The lab's own records of the lag,table,
+0:13:40,820.83,24.23,1,1.0022,How BYU orders,"The now list, by route",image,
+0:14:05,845.07,33.07,1,1.0023,How BYU orders,The office's calendar over the break,image,Open with the ME office (Audrey asks Mon Dec 21): does 350 EB take in parcels Dec 21-23 and 28-30?
+0:14:38,878.13,27.9,1,1.0024,How BYU orders,"Approved Thursday: placed, then in hand",table,
+0:15:06,906.03,22.47,1,1.0025,How BYU orders,"Thursday morning, in this order",list,
+0:15:28,928.5,23.73,1,1.0026,How BYU orders,Where the card changes something,table,
+0:15:52,952.23,25.53,1,1.0027,How BYU orders,Freight over 70 lb: the ELLB dock,image,
+0:16:17,977.77,11.33,1,1.0028,The now list,,title,
+0:16:29,989.1,24.6,1,1.0029,The now list,"The laser: a used 400 W IPG, from OCO",image,
+0:16:53,1013.7,22.03,1,1.0030,The now list,The scan head: a used hurrySCAN 25,image,
+0:17:15,1035.73,18.7,1,1.0031,The now list,"The f-theta lens: 254 mm, used",image,
+0:17:34,1054.43,23.57,1,1.0032,The now list,"The RTC4 card: not bought, a fallback",image,
+0:17:58,1078.0,17.57,1,1.0033,The now list,The trace oxygen analyzer: used,image,
+0:18:15,1095.57,30.97,1,1.0034,The now list,"The beam dump: a Kentek, not the EKSMA",list,Not drawn yet: the dump's stand and the holder for its −12 mm lens
+0:18:46,1126.53,18.27,1,1.0035,The now list,"The dump's other lines, on the Jan 4 list",table,
+0:19:04,1144.8,32.97,1,1.0036,The now list,"The recoater: a used Zaber, from Israel",image,
+0:19:37,1177.77,27.7,1,1.0037,The now list,The screw piston's bought parts,image,
+0:20:05,1205.47,11.0,1,1.0038,The now list,The piston's lines,image,
+0:20:16,1216.47,21.07,1,1.0039,The now list,ME Orders: the vendors,image,
+0:20:37,1237.53,34.93,1,1.0040,The now list,The chiller: the CW-6000DN is out,table,Not bought: the chiller (Boss's CW-6000 if Boss confirms 110 V at 10.2 A or less and the cap may go over; else the CW-5200)
+0:21:12,1272.47,32.57,1,1.0041,The now list,The chamber window: not ordered yet,image,"Not ordered yet: Edmund #29-606 (""contact us"" on Dec 19); needed by about Jan 22"
+0:21:45,1305.03,26.6,1,1.0042,The now list,The box: a stainless NEMA 4X enclosure,image,Not confirmed yet: the Saginaw box's order and ship date
+0:22:11,1331.63,14.57,1,1.0043,The now list,The room oxygen monitor: a Macurco OX-6,image,
+0:22:26,1346.2,19.43,1,1.0044,The now list,The scan controller board: 5 from JLCPCB,image,
+0:22:45,1365.63,10.27,1,1.0045,The now list,The board's enclosure: a Hammond 1590D,image,
+0:22:55,1375.9,12.07,1,1.0046,The now list,AutomationDirect,image,
+0:23:07,1387.97,13.1,1,1.0047,The now list,80/20 Inc.,image,
+0:23:21,1401.07,33.87,1,1.0048,The now list,Xometry,table,
+0:23:54,1434.93,20.3,1,1.0049,The now list,Digi-Key,image,
+0:24:15,1455.23,8.0,1,1.0050,The now list,Brennan Industries,image,
+0:24:23,1463.23,11.0,1,1.0051,The now list,SendCutSend,image,
+0:24:34,1474.23,11.0,1,1.0052,The now list,Speedy Metals,image,
+0:24:45,1485.23,11.0,1,1.0053,The now list,McMaster-Carr,image,
+0:24:56,1496.23,8.4,1,1.0054,The now list,Thorlabs,image,
+0:25:04,1504.63,11.0,1,1.0055,The now list,Uline,image,
+0:25:15,1515.63,11.0,1,1.0056,The now list,OSH Cut,image,
+0:25:26,1526.63,8.0,1,1.0057,The now list,Swagelok,image,
+0:25:34,1534.63,11.7,1,1.0058,The now list,MSC Industrial Supply,image,
+0:25:46,1546.33,11.0,1,1.0059,The now list,No vendor chosen yet,image,
+0:25:57,1557.33,22.93,1,1.0060,The now list,TRC Electronics,image,
+0:26:20,1580.27,7.43,1,1.0061,The now list,Global Industrial,image,
+0:26:27,1587.7,9.63,1,1.0062,The now list,IDEC,image,
+0:26:37,1597.33,11.0,1,1.0063,The now list,Fastenal,image,
+0:26:48,1608.33,11.0,1,1.0064,The now list,Bolt Depot,image,
+0:26:59,1619.33,4.0,1,1.0065,The now list,Woodcraft,image,
+0:27:03,1623.33,12.8,1,1.0066,The now list,Small ME Orders (1 of 2),image,
+0:27:16,1636.13,10.0,1,1.0067,The now list,Small ME Orders (2 of 2),image,
+0:27:26,1646.13,17.13,1,1.0068,The now list,"Bought now, but on no order-list row",table,
+0:27:43,1663.27,13.17,1,1.0069,What waits,,title,
+0:27:56,1676.43,13.1,1,1.0070,What waits,"The later list, by trigger",image,
+0:28:09,1689.53,16.07,1,1.0071,What waits,"Later, and when",image,
+0:28:25,1705.6,20.5,1,1.0072,What waits,"Owned items, each with a check first",image,Not checked yet: the Nilfisk's nameplate and Nilfisk's written OK for AlSi10Mg
+0:28:46,1726.1,11.0,1,1.0073,What waits,From PSC stock: the wire to pull,image,
+0:28:57,1737.1,20.4,1,1.0074,What waits,BYU-built options,image,
+0:29:17,1757.5,19.1,1,1.0075,Stock and powder,Stock part numbers: Speedy first,image,
+0:29:36,1776.6,29.37,1,1.0076,Stock and powder,"The build powder, on the list now",image,Open with EHS: where 22 lb of aluminum powder may be stored
+0:30:05,1805.97,12.43,1,1.0077,When the boxes land,,title,
+0:30:18,1818.4,21.17,1,1.0078,When the boxes land,What lands when: the Dec 18 orders,image,
+0:30:39,1839.57,30.17,1,1.0079,When the boxes land,The rest lands mid-January,table,
+0:31:09,1869.73,31.87,1,1.0080,When the boxes land,"A missed parcel goes back, not to Jan 4",list,Open with the ME office (Audrey asks Mon Dec 21): does 350 EB take in parcels Dec 21-23 and 28-30?
+0:31:41,1901.6,18.57,1,1.0081,When the boxes land,Holiday closures and cut-offs,table,
+0:32:00,1920.17,27.8,1,1.0082,When the boxes land,The critical path: first tracks about Jan 28,table,"Not answered yet: the LSO's registration, EHS's review, Facilities' 208 V circuit (no date)"
+0:32:27,1947.97,28.33,1,1.0083,When the boxes land,Three changes that cost nothing,list,
+0:32:56,1976.3,13.33,1,1.0084,Receiving,,title,
+0:33:09,1989.63,24.17,1,1.0085,Receiving,Where each kind of box is addressed,table,
+0:33:33,2013.8,20.77,1,1.0086,Receiving,Before the first box,list,
+0:33:54,2034.57,21.37,1,1.0087,Receiving,"Every box: meet it, open it, count it",clip,
+0:34:15,2055.93,20.83,1,1.0088,Receiving,"Every box: damage, log, shelve, tell",list,
+0:34:36,2076.77,26.47,1,1.0089,Receiving,"Who receives, and when",table,
+0:35:03,2103.23,23.17,1,1.0090,Receiving,Measure on arrival,image,
+0:35:26,2126.4,25.67,1,1.0091,Receiving,The laser: a 100 lb parcel,clip,
+0:35:52,2152.07,10.6,1,1.0092,Receiving,The scan head's box,clip,
+0:36:02,2162.67,10.0,1,1.0093,Receiving,The stainless box,clip,
+0:36:12,2172.67,10.7,1,1.0094,Receiving,The 80/20 lengths,clip,
+0:36:23,2183.37,19.5,1,1.0095,Receiving,The storage plan,table,
+0:36:42,2202.87,22.7,1,1.0096,Receiving,Cylinders: a hazardous receipt,image,"Open with EHS: where FT-1's cylinder stands, as a third in the room"
+0:37:05,2225.57,15.43,1,1.0097,Incoming tests,,title,
+0:37:21,2241.0,27.87,1,1.0098,Incoming tests,Return windows against the tests,image,
+0:37:48,2268.87,22.33,1,1.0099,Incoming tests,Who pays to send it back,table,
+0:38:11,2291.2,32.27,1,1.0100,Incoming tests,"The laser: four steps, 30 days",image,"At risk: emission inside 30 days needs the LSO, Facilities' 208 V circuit (no date), a C13 cord, the chiller (not bought) and S2's box"
+0:38:43,2323.47,12.0,1,1.0101,Incoming tests,"The laser test, step by step",image,
+0:38:55,2335.47,29.0,1,1.0102,Incoming tests,"The scan head: no RTC4, the board drives it",image,"Not measured yet: the used head's hole pattern, thread depth and turret, and the lens's cell and thread (on arrival)"
+0:39:24,2364.47,27.47,1,1.0103,Incoming tests,The used Zaber recoater,image,
+0:39:51,2391.93,30.97,1,1.0104,Incoming tests,The chiller: not bought yet,image,Not bought: the chiller (Boss CW-6000 or CW-5200; order by Wed Jan 6)
+0:40:22,2422.9,19.57,1,1.0105,Incoming tests,"The lens, the window, the analyzer",image,
+0:40:42,2442.47,18.7,1,1.0106,Incoming tests,Two open PRs disagree on the analyzer,image,"Not read yet: the analyzer's manual, on air exposure"
+0:41:01,2461.17,22.13,1,1.0107,Incoming tests,"The board: no returns, a complaint",image,
+0:41:23,2483.3,23.47,1,1.0108,Incoming tests,The room oxygen monitor stays sealed,image,
+0:41:46,2506.77,21.9,1,1.0109,Incoming tests,Made-to-order pieces: report fast,image,
+0:42:08,2528.67,14.2,1,1.0110,Incoming tests,"Final sale, or close to it",image,
+0:42:22,2542.87,20.3,1,1.0111,Incoming tests,The incoming-test schedule,table,
+0:42:43,2563.17,27.77,1,1.0112,Incoming tests,Messages to send before paying,image,"Not recorded yet: which messages were sent, and the answers"
+0:43:10,2590.93,26.6,1,1.0113,Risks,The Nilfisk check decides the cap,image,Not checked yet: the Nilfisk's nameplate and Nilfisk's written OK for AlSi10Mg
+0:43:37,2617.53,35.37,1,1.0114,Risks,"The chiller: capacity, pressure and current",list,Not answered yet: Boss Laser on a 110 V CW-6000 at 10.2 A or less
+0:44:12,2652.9,41.7,1,1.0115,Risks,"The fallback: an RTC4 and a PC, if needed",image,
+0:44:54,2694.6,15.03,1,1.0116,Risks,Open items against the headroom,table,
+0:45:09,2709.63,16.2,1,1.0117,Risks,Prices read again on Dec 17,image,
+0:45:25,2725.83,24.1,1,1.0118,Wrap-up,Where the sources disagree,table,
+0:45:49,2749.93,22.07,1,1.0119,Wrap-up,What this chapter couldn't show,list,
+0:46:12,2772.0,24.17,1,1.0120,Wrap-up,Next: making the parts,title,
+0:46:36,2796.17,11.3,2,2.0001,Making parts,Making parts,title,
+0:46:47,2807.47,34.0,2,2.0002,Making parts,Where FT-1's made parts come from,image,
+0:47:21,2841.47,28.17,2,2.0003,Making parts,What changed since v1,list,
+0:47:49,2869.63,20.97,2,2.0004,Making parts,The Haas machines in 117 EB,table,
+0:48:10,2890.6,23.23,2,2.0005,Making parts,"Who makes what, and when",list,
+0:48:33,2913.83,22.47,2,2.0006,Making parts,Lab access over the break,table,
+0:48:56,2936.3,21.87,2,2.0007,Making parts,How to read a toolpath clip,list,
+0:49:18,2958.17,10.9,2,2.0008,Dec 17 - Jan 5,Before the shops open,title,
+0:49:29,2969.07,23.07,2,2.0009,Dec 17 - Jan 5,H2D: the guide-laser target stand,image,
+0:49:52,2992.13,17.07,2,2.0010,Dec 17 - Jan 5,"H2D: lead bracket, camera foot, three wedges",image,
+0:50:09,3009.2,15.43,2,2.0011,Dec 17 - Jan 5,Fit-check copies on the open printers,table,
+0:50:24,3024.63,22.9,2,2.0012,Dec 17 - Jan 5,"The January CAM, Dec 17 and 18",table,
+0:50:47,3047.53,27.03,2,2.0013,Dec 17 - Jan 5,"Jacob's remote list, and what PR 504 already did",table,
+0:51:14,3074.57,18.67,2,2.0014,Dec 17 - Jan 5,Proving a program out on the Haas,list,
+0:51:33,3093.23,15.1,2,2.0015,Dec 17 - Jan 5,FX-1: ten discs in one plate,image,
+0:51:48,3108.33,17.13,2,2.0016,Dec 17 - Jan 5,FX-2 and FX-3: the tube mandrel and the port fixture,image,Not programmed yet: FX-2's and FX-3's own parts
+0:52:05,3125.47,26.97,2,2.0017,Dec 17 - Jan 5,"Bench work: planned Dec 23 and 30, now January",list,"Not re-planned: the bench days, now that the pieces land Jan 8-13"
+0:52:32,3152.43,15.0,2,2.0018,Bought CNC pieces,CNC pieces from outside,title,
+0:52:47,3167.43,31.5,2,2.0019,Bought CNC pieces,"Bought, on the Jan 4 list, or made in January",table,
+0:53:18,3198.93,24.9,2,2.0020,Bought CNC pieces,MK-09c: four angle brackets (SendCutSend),image,
+0:53:43,3223.83,16.57,2,2.0021,Bought CNC pieces,The fallback: four brackets in one vise,image,
+0:54:00,3240.4,25.33,2,2.0022,Bought CNC pieces,MK-09g: two gussets (SendCutSend),image,Fix before Jan 4: SendCutSend's gussets are drawn with the M5 holes PR 504 changes
+0:54:25,3265.73,30.17,2,2.0023,Bought CNC pieces,"Xometry's five precision pieces, bought Dec 18",table,
+0:54:55,3295.9,25.8,2,2.0024,Bought CNC pieces,MK-02a: the window ring,image,
+0:55:21,3321.7,16.93,2,2.0025,Bought CNC pieces,MK-02a: BYU's fallback on the ST-25Y,image,
+0:55:38,3338.63,14.77,2,2.0026,Bought CNC pieces,MK-02b: the window retaining flange,image,
+0:55:53,3353.4,18.4,2,2.0027,Bought CNC pieces,MK-04: the heater plate,image,
+0:56:11,3371.8,13.3,2,2.0028,Bought CNC pieces,MK-04: BYU's fallback on the ST-25Y,image,
+0:56:25,3385.1,35.67,2,2.0029,Bought CNC pieces,"MK-05: ten discs, maybe to the model",image,Missing: a blast cabinet for the discs' bead-blasted top (the 50 W first shot)
+0:57:00,3420.77,28.9,2,2.0030,Bought CNC pieces,"MK-07, the rod gland plate: left out",image,"Not drawn yet: port plate S, which replaces MK-07 (due Dec 28 on PR 562)"
+0:57:29,3449.67,15.3,2,2.0031,Bought CNC pieces,MK-03: the shallow module's well block,image,
+0:57:44,3464.97,17.4,2,2.0032,Bought CNC pieces,"MK-03: BYU's fallback, setup A",clip,
+0:58:02,3482.37,14.73,2,2.0033,Bought CNC pieces,"MK-03: BYU's fallback, setup B",clip,
+0:58:17,3497.1,29.4,2,2.0034,Bought CNC pieces,"MK-24-S: the T3 block, bought on its own order",image,
+0:58:46,3526.5,5.7,2,2.0035,"117 EB, Jan 6-8",117 EB from January 6,title,
+0:58:52,3532.2,18.8,2,2.0036,"117 EB, Jan 6-8",Three days on three Haas machines,image,"Not drawn yet: port plate S, about 6 h on the ST-25Y and DM-1, Jan 6-8 (due Dec 28)"
+0:59:11,3551.0,20.27,2,2.0037,"117 EB, Jan 6-8",MK-22b: the collimator adapter,image,
+0:59:31,3571.27,11.9,2,2.0038,"117 EB, Jan 6-8","MK-22b, setup A: face, flange outline, beam hole",clip,
+0:59:43,3583.17,19.5,2,2.0039,"117 EB, Jan 6-8","MK-22b, setup B: the sleeve and the bore",clip,Bore re-posted after the collimator is measured (about Dec 30)
+1:00:02,3602.67,11.73,2,2.0040,"117 EB, Jan 6-8","MK-22b, setup C: the clamp-screw hole",clip,
+1:00:14,3614.4,15.83,2,2.0041,"117 EB, Jan 6-8",MK-10c: the lens collar,image,
+1:00:30,3630.23,17.23,2,2.0042,"117 EB, Jan 6-8","MK-10c, setup A: the lens bore",clip,
+1:00:47,3647.47,18.8,2,2.0043,"117 EB, Jan 6-8","MK-10c, setup B: the spigot and the tube bore",clip,
+1:01:06,3666.27,21.63,2,2.0044,"117 EB, Jan 6-8",MK-10c on the rotary: the radial holes,image,
+1:01:27,3687.9,14.97,2,2.0045,"117 EB, Jan 6-8","MK-10a: the beam tube, both ends turned",image,
+1:01:42,3702.87,12.23,2,2.0046,"117 EB, Jan 6-8","MK-10a on the rotary: M3 holes, then the seams",image,
+1:01:55,3715.1,21.63,2,2.0047,"117 EB, Jan 6-8",MK-06a: the shallow module's rod,image,Not re-drawn: the rod's length for the BYU drive's clamp (PR 562)
+1:02:16,3736.73,20.8,2,2.0048,"117 EB, Jan 6-8",MK-03s: four Macor standoffs,image,Open: how to hold Macor (the ST-25Y's jaws would crush it)
+1:02:37,3757.53,20.17,2,2.0049,"117 EB, Jan 6-8",MK-19b and MK-21a: the port blocks,image,"Conflict: kept for January in order-now.md, 'later' in PR 504"
+1:02:57,3777.7,26.87,2,2.0050,"117 EB, Jan 6-8",E1: the box's holes on the VF-4,image,"Not confirmed: the Saginaw box's order and ship date (E1, pending since Dec 18)"
+1:03:24,3804.57,27.43,2,2.0051,"117 EB, Jan 6-8",The door: window bore and camera port,image,"Open: Saginaw's latch cutout under the window gasket, a purge leak path to seal at assembly"
+1:03:52,3832.0,20.37,2,2.0052,"117 EB, Jan 6-8",The floor: the program predates the floor port,image,Re-post O51002 for PR 562's Ø57 floor port
+1:04:12,3852.37,24.3,2,2.0053,"117 EB, Jan 6-8","MK-15c: the rod-end block, replaced",image,Not drawn: the carriage arm and its split collar (PR 562's CAD only)
+1:04:36,3876.67,38.33,2,2.0054,"117 EB, Jan 6-8",Port plate S: MK-07 redrawn for the Ø57 port,image,"Not drawn yet: port plate S (owner and drawing by Dec 28, PR 562)"
+1:05:15,3915.0,4.2,2,2.0055,Screw drive and modules,The screw drive and three build modules,title,
+1:05:19,3919.2,23.03,2,2.0056,Screw drive and modules,"One drive under the box, three modules above",image,
+1:05:42,3942.23,15.77,2,2.0057,Screw drive and modules,"The section: tube, port, drive",image,
+1:05:58,3958.0,20.97,2,2.0058,Screw drive and modules,"The drive's own parts, made at BYU",table,"Not drawn for the shop: tower, hanger, carriage arm, collar, rail bases"
+1:06:18,3978.97,26.23,2,2.0059,Screw drive and modules,The floor port: Ø57 through deck and box,image,
+1:06:45,4005.2,38.13,2,2.0060,Screw drive and modules,Port plates S and T,table,Not drawn yet: port plate S (due Dec 28); port plate T's relieved bore
+1:07:23,4043.33,20.7,2,2.0061,Screw drive and modules,"The bench opening, 141 × 117 mm",table,
+1:07:44,4064.03,16.47,2,2.0062,Screw drive and modules,The shallow Ø40: Xometry's pieces,image,
+1:08:00,4080.5,18.13,2,2.0063,Screw drive and modules,"The tall Ø40: one piece, bored 150 deep",table,"Not drawn: MK-40 with 4 heater holes, its slot and cup; the MK-41 hopper"
+1:08:18,4098.63,19.67,2,2.0064,Screw drive and modules,The tall tube runs hot,list,
+1:08:38,4118.3,23.53,2,2.0065,Screw drive and modules,The T3: Xometry's block and BYU's platen,image,
+1:09:01,4141.83,19.5,2,2.0066,Screw drive and modules,BYU's hours on the modules,image,Not scheduled: the modules' shop hours (PR 545's plan predates PR 562)
+1:09:21,4161.33,31.1,2,2.0067,Screw drive and modules,When each module is ready: the review's middle case,table,Not re-planned: the tall Ø40 and T3 dates (PR 562's predate the review)
+1:09:52,4192.43,22.87,2,2.0068,Screw drive and modules,Not drawn yet in PR 562,list,Seven drawings before the modules' shop work can start
+1:10:15,4215.3,3.33,2,2.0069,Flat parts,Flat parts from the laser cutters,title,
+1:10:18,4218.63,32.87,2,2.0070,Flat parts,What the vendors cut,table,
+1:10:51,4251.5,11.5,2,2.0071,Flat parts,Two lists disagree on vendors,table,
+1:11:03,4263.0,23.33,2,2.0072,Flat parts,MK-01: the deck plate,image,
+1:11:26,4286.33,11.67,2,2.0073,Flat parts,MK-09a: the scan-head flange plate,image,
+1:11:38,4298.0,23.7,2,2.0074,Flat parts,MK-09d: the head plate's top flange,image,Conflict: OSH Cut's MK-09d predates PR 504's power-in slot and notch
+1:12:01,4321.7,9.87,2,2.0075,Flat parts,MK-09f: the far-side support plate,image,
+1:12:11,4331.57,9.13,2,2.0076,Flat parts,MK-02c: the inner clamp ring,image,
+1:12:20,4340.7,32.5,2,2.0077,Flat parts,"MK-02d: the cover-slide holder base, two layers",image,"Not recorded: MK-02d/e redrawn for the head tilt, or remade later (about $80)"
+1:12:53,4373.2,32.97,2,2.0078,Flat parts,"MK-02e: the cover, settled at 26.6 mm by PR 504",image,Conflict: the Jan 4 list buys OSH Cut's flat ring; PR 504 mills MK-02e 26.6 tall
+1:13:26,4406.17,11.83,2,2.0079,Flat parts,"MK-11a: the slot nozzle, four layers",image,
+1:13:38,4418.0,7.67,2,2.0080,Flat parts,"MK-11b: the exhaust collector, four layers",image,
+1:13:45,4425.67,15.87,2,2.0081,Flat parts,MK-16: the overflow cup,image,
+1:14:01,4441.53,6.97,2,2.0082,Flat parts,MK-18b: the target plates,image,
+1:14:08,4448.5,15.23,2,2.0083,Flat parts,MK-22a: the coaxial branch plate,image,"Not on the Jan 4 list: MK-22a, approved Dec 17 in order-now.md, 'later' in bom-full"
+1:14:23,4463.73,10.23,2,2.0084,Flat parts,MK-12: the stage shield,image,
+1:14:33,4473.97,15.27,2,2.0085,Flat parts,"MK-15a and MK-15b: approved, but they wait",image,Conflict: the Jan 4 list buys MK-15a/b; PR 562's budget has them wait
+1:14:49,4489.23,19.37,2,2.0086,Printed parts,Four parts print in PC on the H2D,table,
+1:15:08,4508.6,11.37,2,2.0087,Printed parts,MK-20a: the camera post foot,image,
+1:15:19,4519.97,9.3,2,2.0088,Printed parts,MK-17b: FT-0's lead terminal bracket,image,
+1:15:29,4529.27,14.83,2,2.0089,Printed parts,Rejected for printing,table,
+1:15:44,4544.1,4.07,2,2.0090,Boards and enclosure,The two boards and their enclosure,title,
+1:15:48,4548.17,24.13,2,2.0091,Boards and enclosure,The scan controller board,image,
+1:16:12,4572.3,11.83,2,2.0092,Boards and enclosure,"Top and bottom, as routed",image,
+1:16:24,4584.13,27.43,2,2.0093,Boards and enclosure,JLCPCB builds and assembles it: bought Dec 18,image,
+1:16:51,4611.57,20.03,2,2.0094,Boards and enclosure,Ordered with Confirm Parts Placement on,list,
+1:17:11,4631.6,50.8,2,2.0095,Boards and enclosure,"Bring-up on the bench, and the Jan 12 gate",image,No written bring-up plan for the scan controller board
+1:18:02,4682.4,19.47,2,2.0096,Boards and enclosure,The Hammond 1590D enclosure,image,
+1:18:21,4701.87,21.9,2,2.0097,Boards and enclosure,BYU machines the box and bends the hood,image,Not drawn for the shop: the box's cutouts and the hood's flat pattern
+1:18:43,4723.77,19.23,2,2.0098,Boards and enclosure,The piston and hopper board,image,
+1:19:03,4743.0,14.93,2,2.0099,Boards and enclosure,"Its schematic, and no layout yet",image,Not laid out: the piston and hopper board (schematic only)
+1:19:17,4757.93,14.77,2,2.0100,Boards and enclosure,Bench checks when its parts land,list,
+1:19:32,4772.7,16.07,2,2.0101,What is still open,What waits,list,
+1:19:48,4788.77,12.1,2,2.0102,What is still open,Gaps still open in this chapter,list,
+1:20:00,4800.87,4.83,2,2.0103,Next,"Next: chapter 3, assembly",title,
+1:20:05,4805.7,17.8,3,3.0001,Chapter 3,"Assembly, step by step",title,
+1:20:23,4823.5,19.73,3,3.0002,Chapter 3,"What this chapter covers, and what it leaves out",list,
+1:20:43,4843.23,19.47,3,3.0003,Chapter 3,What changed since version 1 of this chapter,list,
+1:21:02,4862.7,28.73,3,3.0004,Chapter 3,"What changed in v2.1: the Dec 18 buys, the Dec 19 review",list,
+1:21:31,4891.43,23.97,3,3.0005,Chapter 3,Where the order comes from,table,
+1:21:55,4915.4,13.6,3,3.0006,Chapter 3,The torque kit: six tools,table,
+1:22:09,4929.0,15.03,3,3.0007,Chapter 3,How each torque was set,table,
+1:22:24,4944.03,15.47,3,3.0008,Chapter 3,The hand-operations check still hasn't run on FT-1,image,Not run on FT-1: the hand-operations and interference check (analysis/ops)
+1:22:39,4959.5,21.33,3,3.0009,Chapter 3,How to read the pictures,list,
+1:23:00,4980.83,9.3,3,3.0010,"S1 · frame, laser, optics","S1: frame, laser, optics",title,
+1:23:10,4990.13,13.2,3,3.0011,"S1 · frame, laser, optics",S1 at a glance,list,
+1:23:23,5003.33,14.0,3,3.0012,"S1 · frame, laser, optics","S1: every fastener, and its torque",table,
+1:23:37,5017.33,12.27,3,3.0013,"S1 · frame, laser, optics",S1: the tools to lay out first,list,
+1:23:49,5029.6,13.33,3,3.0014,S1 · the frame,Four rails on the bench,clip,
+1:24:02,5042.93,13.5,3,3.0015,S1 · the frame,"First corner joint, in full",clip,
+1:24:16,5056.43,6.07,3,3.0016,S1 · the frame,Second base corner,clip,
+1:24:22,5062.5,11.83,3,3.0017,S1 · the frame,Third and fourth base corners,clip,
+1:24:34,5074.33,15.8,3,3.0018,S1 · the frame,First front post on its foot plate,image,
+1:24:50,5090.13,7.13,3,3.0019,S1 · the frame,Square the base,clip,
+1:24:57,5097.27,3.17,3,3.0020,S1 · the frame,Second front post,image,
+1:25:00,5100.43,18.43,3,3.0021,S1 · the frame,A support rail and its two brackets,clip,
+1:25:18,5118.87,14.63,3,3.0022,S1 · the frame,The next rail and its brackets,clip,
+1:25:33,5133.5,18.47,3,3.0023,S1 · the frame,A cross member and its brackets,clip,
+1:25:51,5151.97,14.63,3,3.0024,S1 · the frame,The fourth upper member,clip,
+1:26:06,5166.6,18.5,3,3.0025,S1 · the frame,Three more brackets on the support rail,clip,
+1:26:25,5185.1,14.5,3,3.0026,S1 · the frame,The last two members,clip,
+1:26:39,5199.6,14.0,3,3.0027,S1 · the frame,Eight base-frame knee braces (B10),image,
+1:26:53,5213.6,8.27,3,3.0028,S1 · the frame,The two back posts,clip,
+1:27:01,5221.87,19.37,3,3.0029,S1 · the frame,Brackets at the back posts,clip,
+1:27:21,5241.23,19.4,3,3.0030,S1 · the frame,Brackets for the cross-beam,clip,
+1:27:40,5260.63,19.3,3,3.0031,S1 · the frame,Brackets for the front cross-beam,clip,
+1:27:59,5279.93,5.4,3,3.0032,S1 · the frame,The cross-beam at head height,clip,
+1:28:05,5285.33,19.07,3,3.0033,S1 · the frame,The cross-beam's last brackets,clip,
+1:28:24,5304.4,11.6,3,3.0034,S1 · the frame,The front cross-beam,clip,
+1:28:36,5316.0,17.03,3,3.0035,S1 · the frame,"Brace 1, built on the assembly table",clip,
+1:28:53,5333.03,10.17,3,3.0036,S1 · the frame,Brace 1 onto the machine,clip,
+1:29:03,5343.2,23.5,3,3.0037,S1 · the frame,Brace 2,clip,
+1:29:26,5366.7,19.3,3,3.0038,S1 · the frame,Front knee braces,clip,
+1:29:46,5386.0,25.33,3,3.0039,S1 · the frame,"Brace 3, a back knee brace",clip,
+1:30:11,5411.33,14.57,3,3.0040,S1 · the frame,The front cross-beam's last brackets,clip,
+1:30:25,5425.9,25.33,3,3.0041,S1 · the frame,"Brace 4, the other back knee brace",clip,
+1:30:51,5451.23,10.2,3,3.0042,S1 · the frame,Level the frame,clip,
+1:31:01,5461.43,17.0,3,3.0043,S1 · the frame,Foot plates bolted through the bench,image,
+1:31:18,5478.43,12.83,3,3.0044,S1 · the frame,Base-frame hold-downs (B3),image,
+1:31:31,5491.27,11.2,3,3.0045,S1 · laser and scan controller on the bench,The laser chassis onto the bench,clip,
+1:31:42,5502.47,15.3,3,3.0046,S1 · laser and scan controller on the bench,Laser chocks (B4),image,
+1:31:57,5517.77,23.1,3,3.0047,S1 · laser and scan controller on the bench,"The scan controller box, where the PC stood",image,
+1:32:20,5540.87,13.83,3,3.0048,S1 · laser and scan controller on the bench,Inside the box: board on four standoffs,image,
+1:32:34,5554.7,15.97,3,3.0049,S1 · laser and scan controller on the bench,"Hood, glands, ground stud and lid",image,Not in PR 498's schedule: torques for the scan controller box (it came after)
+1:32:50,5570.67,18.77,3,3.0050,S1 · laser and scan controller on the bench,"The cabinet stand, first pieces",clip,
+1:33:09,5589.43,12.8,3,3.0051,S1 · laser and scan controller on the bench,"The cabinet stand, last pieces",clip,
+1:33:22,5602.23,16.47,3,3.0052,S1 · laser and scan controller on the bench,Cabinet stand base plates (B9),image,Still open (PR 498): 15 of B9's M6 go into taps the plate drawings lack
+1:33:38,5618.7,12.8,3,3.0053,S1 · laser and scan controller on the bench,The stand's tie bars and the cabinet table,clip,
+1:33:51,5631.5,5.47,3,3.0054,S1 · laser and scan controller on the bench,The fiber's bend restrictor,clip,
+1:33:56,5636.97,26.33,3,3.0055,S1 · laser and scan controller on the bench,The cabinet onto its stand,clip,
+1:34:23,5663.3,18.3,3,3.0056,S1 · optics,The fiber mast and its first brackets,clip,
+1:34:41,5681.6,9.8,3,3.0057,S1 · optics,The spare-fiber reel,clip,
+1:34:51,5691.4,20.33,3,3.0058,S1 · optics,The boom and the drop,clip,
+1:35:11,5711.73,15.67,3,3.0059,S1 · optics,The head's far-side support,clip,"Measure on arrival (Dec 22-26): the used hurrySCAN's far-face hole pattern (MK-09f's screws, estimated)"
+1:35:27,5727.4,9.93,3,3.0060,S1 · optics,Not fitted now: the coaxial photodiode branch,list,
+1:35:37,5737.33,14.87,3,3.0061,S1 · optics,Collimator adapter and collimator,clip,
+1:35:52,5752.2,12.77,3,3.0062,S1 · optics,Head-plate top flange,clip,"Not drawn: the 1.5° head tilt's mount, planned by FT-0 in the box (about Jan 26); v4 hangs the head level"
+1:36:04,5764.97,19.67,3,3.0063,S1 · optics,Head plate on the table: plate and brackets,clip,"Not drawn: the 1.5° head tilt's mount, planned by FT-0 in the box (about Jan 26); v4 hangs the head level"
+1:36:24,5784.63,4.63,3,3.0064,S1 · optics,Head plate on the table: gussets,clip,"Not drawn: the 1.5° head tilt's mount, planned by FT-0 in the box (about Jan 26); v4 hangs the head level"
+1:36:29,5789.27,5.37,3,3.0065,S1 · optics,The input mirror block and its mount,clip,
+1:36:34,5794.63,19.87,3,3.0066,S1 · optics,"The hurrySCAN, its turret and lens cell",clip,"Measure on arrival, Dec 22-26: thread depth (torque estimated), turret and lens cell"
+1:36:54,5814.5,10.33,3,3.0067,S1 · optics,"Head labels, input plate, sockets, push-ins",clip,"Measure on arrival: the head's water push-ins, 6 or 8 mm (the CAD draws 6)"
+1:37:04,5824.83,14.73,3,3.0068,S1 · optics,Head plate onto the machine,clip,"Not drawn: the 1.5° head tilt's mount, planned by FT-0 in the box (about Jan 26); v4 hangs the head level"
+1:37:19,5839.57,34.13,3,3.0069,S1 · optics,The head's 1.5° tilt about the bed: a planned part,image,Not drawn: the head tilt's mount (review §2 What to do 6: a CAD run by about Jan 26)
+1:37:53,5873.7,15.07,3,3.0070,S1 · optics,The f-theta lens,clip,Check on arrival (Dec 22-28): the lens's thread (M85 × 1 in review §9's table) and both faces
+1:38:08,5888.77,4.5,3,3.0071,S1 · optics,Collimator strain relief,clip,
+1:38:13,5893.27,10.13,3,3.0072,S1 · the deck,The deck plate,clip,
+1:38:23,5903.4,6.5,3,3.0073,S1 · the deck,"Guide-laser target stand, on the table",clip,
+1:38:29,5909.9,7.23,3,3.0074,S1 · the deck,Target stand onto the deck,clip,
+1:38:37,5917.13,8.97,3,3.0075,S1 · the deck,The process fiber,clip,
+1:38:46,5926.1,8.7,3,3.0076,S1 · the deck,Five loop clamps on the fiber,clip,
+1:38:54,5934.8,11.73,3,3.0077,S1 · the deck,S1: the joints the schedule added,table,
+1:39:06,5946.53,10.77,3,3.0078,S1 · the deck,S1: what the model check found,list,
+1:39:17,5957.3,9.6,3,3.0079,S1 · the deck,S1: how long it takes,table,
+1:39:26,5966.9,9.0,3,3.0080,S1 · the deck,S1: what chapter 4 picks up,table,
+1:39:35,5975.9,10.27,3,3.0081,S1 · the deck,S1 reached: the hold point,clip,
+1:39:46,5986.17,9.07,3,3.0082,S2 · the box around the beam,S2: the box around the beam,title,
+1:39:55,5995.23,15.67,3,3.0083,S2 · the box around the beam,S2 at a glance,list,
+1:40:10,6010.9,9.0,3,3.0084,S2 · the box around the beam,"S2: every fastener, and its torque",table,
+1:40:19,6019.9,12.63,3,3.0085,S2 · the box around the beam,S2: the tools to lay out first,list,
+1:40:32,6032.53,3.73,3,3.0086,S2 · the box,The target stand comes off,clip,
+1:40:36,6036.27,6.7,3,3.0087,S2 · the box,Panel studs and the water-line glands,clip,
+1:40:42,6042.97,9.4,3,3.0088,S2 · the box,Ground stud and latch cams,clip,
+1:40:52,6052.37,5.43,3,3.0089,S2 · the box,Concealed hinges and their pins,clip,
+1:40:57,6057.8,6.03,3,3.0090,S2 · the box,Door ground stud and gasket,clip,
+1:41:03,6063.83,5.17,3,3.0091,S2 · the box,Inner clamp ring and door label,clip,
+1:41:09,6069.0,22.63,3,3.0092,S2 · the box,The window stack: ring and window,clip,"Not ordered: the window (Edmund #29-606, $905); Jan 4 if Edmund's date puts it in hand by about Jan 22"
+1:41:31,6091.63,10.6,3,3.0093,S2 · the box,The window stack: flange and 8 screws,clip,
+1:41:42,6102.23,17.4,3,3.0094,S2 · the box,The window stack onto the lid,clip,Seal at assembly: the latch cutout under MK-02a's gasket face; the M3 hole at 225° breaks into it (PR 504)
+1:41:59,6119.63,6.4,3,3.0095,S2 · the box,The beam tube's center section,clip,
+1:42:06,6126.03,11.17,3,3.0096,S2 · the box,The cover-slide holder,clip,"Open: a Ø94 bore at (0, −5) for the tilt now, or remake both holders later (about $80)"
+1:42:17,6137.2,6.1,3,3.0097,S2 · the box,The cover slide,clip,
+1:42:23,6143.3,3.67,3,3.0098,S2 · the box,The lens collar,clip,
+1:42:26,6146.97,7.23,3,3.0099,S2 · the box,The box onto the rails,clip,
+1:42:34,6154.2,13.87,3,3.0100,S2 · the box,"Box mounting screws, after the box",image,
+1:42:48,6168.07,7.7,3,3.0101,S2 · the box,Hinge screws,clip,
+1:42:55,6175.77,3.0,3,3.0102,S2 · the box,The lid onto its hinges,clip,
+1:42:58,6178.77,6.2,3,3.0103,S2 · the box,The two quarter-turn latches,clip,
+1:43:04,6184.97,26.57,3,3.0104,S2 · the dump,"The dump's water: from the tap, to the drain",image,Not in v4: the tap line and its flow switch (v4 draws the dump in the chiller's loop)
+1:43:31,6211.53,6.33,3,3.0105,S2 · the dump,The step-response detector,clip,
+1:43:37,6217.87,19.57,3,3.0106,S2 · the dump,The Kentek dump on the table: two push-to-connects,clip,
+1:43:57,6237.43,42.33,3,3.0107,S2 · the dump,"The dump and its lens, under the window",image,Not drawn: the Kentek's stand (MK-31) and the lens holder; the lens only if S2 parks the beam (Dec 30)
+1:44:39,6279.77,7.53,3,3.0108,S2 · the dump,The lid's interlock switch and key,clip,
+1:44:47,6287.3,4.6,3,3.0109,S2 · the dump,The beam tube's interlock switch,clip,
+1:44:51,6291.9,21.37,3,3.0110,S2 · the dump,The dump's water lines through the wall glands,clip,
+1:45:13,6313.27,13.57,3,3.0111,S2 · the dump,The deck clamp cups,clip,
+1:45:26,6326.83,4.93,3,3.0112,S2 · the dump,The deck plate into the box,clip,
+1:45:31,6331.77,10.3,3,3.0113,S2 · the dump,S2: the seals and fittings,list,
+1:45:42,6342.07,8.0,3,3.0114,S2 · the dump,S2: how long it takes,table,
+1:45:50,6350.07,9.0,3,3.0115,S2 · the dump,S2: what chapter 4 picks up,table,
+1:45:59,6359.07,9.23,3,3.0116,S2 · the dump,S2 reached: the hold point,clip,
+1:46:08,6368.3,14.3,3,3.0117,FT-0 · the shallow Ø40 module,FT-0: the shallow Ø40 module and the first-track hardware,title,
+1:46:22,6382.6,9.0,3,3.0118,FT-0 · the shallow Ø40 module,FT-0 at a glance,list,
+1:46:31,6391.6,9.8,3,3.0119,FT-0 · the shallow Ø40 module,"FT-0: every fastener, and its torque",table,
+1:46:41,6401.4,9.87,3,3.0120,FT-0 · the shallow Ø40 module,FT-0: the tools to lay out first,list,
+1:46:51,6411.27,9.77,3,3.0121,FT-0 · out with the dump,The dump and its water lines come out,clip,
+1:47:01,6421.03,7.5,3,3.0122,FT-0 · out with the dump,"The detector, glands, stand and fittings come out",clip,
+1:47:08,6428.53,25.07,3,3.0123,FT-0 · the shallow Ø40 module,The shallow Ø40 is the first of three modules,image,"Not drawn: port plate S, due Dec 28; made Jan 6-8 in 117 EB, else Xometry ""Fastest"" (about $320)"
+1:47:33,6453.6,6.13,3,3.0124,FT-0 · the shallow Ø40 module,"Heater and thermocouple leads, ready",clip,
+1:47:39,6459.73,12.23,3,3.0125,FT-0 · the shallow Ø40 module,On the table: four Macor standoffs,clip,
+1:47:51,6471.97,11.6,3,3.0126,FT-0 · the shallow Ø40 module,The well block and its thermocouple,clip,
+1:48:03,6483.57,8.2,3,3.0127,FT-0 · the shallow Ø40 module,"Heater plate, two heaters, thermocouple",clip,"Flag (PR 498): MK-04's hole D must be tapped to the socket, or no set screw reaches the rod"
+1:48:11,6491.77,26.8,3,3.0128,FT-0 · the shallow Ø40 module,If the discs come plain: countersink 30 holes,image,If they come plain: countersink all 30 holes (about 1 h) before the substrate goes on
+1:48:38,6518.57,17.27,3,3.0129,FT-0 · the shallow Ø40 module,The substrate disc,clip,Not on any list: a blast cabinet. The discs likely come machined; the 50 W first shot wants a blasted top
+1:48:55,6535.83,15.07,3,3.0130,FT-0 · the shallow Ø40 module,The rope wiper and the overflow cup,clip,"Not drawn: port plate S and its boss (by Dec 28, PR 562)"
+1:49:10,6550.9,4.37,3,3.0131,FT-0 · the shallow Ø40 module,The module onto the deck,clip,
+1:49:15,6555.27,5.0,3,3.0132,FT-0 · the shallow Ø40 module,"The spreader bar, parked",clip,
+1:49:20,6560.27,3.53,3,3.0133,FT-0 · the shallow Ø40 module,The block's thermocouple lead,clip,
+1:49:23,6563.8,4.87,3,3.0134,FT-0 · the shallow Ø40 module,The rod collar,clip,
+1:49:28,6568.67,7.03,3,3.0135,FT-0 · the shallow Ø40 module,The piston rod and its potted plug,clip,
+1:49:35,6575.7,29.73,3,3.0136,FT-0 · the shallow Ø40 module,The rod's seal under the port: port plate S,clip,"Not drawn: port plate S, due Dec 28; made Jan 6-8 in 117 EB, else Xometry ""Fastest"" (about $320)"
+1:50:05,6605.43,6.83,3,3.0137,FT-0 · the shallow Ø40 module,Lead terminal bracket and block,clip,
+1:50:12,6612.27,7.5,3,3.0138,FT-0 · box fittings and the cross-flow,Back to the bench: blanking plugs and a spare gland,clip,
+1:50:19,6619.77,4.67,3,3.0139,FT-0 · box fittings and the cross-flow,"The lid back, and the leads' gland",clip,
+1:50:24,6624.43,3.67,3,3.0140,FT-0 · box fittings and the cross-flow,The argon feed bulkhead,clip,
+1:50:28,6628.1,8.77,3,3.0141,FT-0 · box fittings and the cross-flow,"The slot nozzle, its feed tube and reducer",clip,
+1:50:36,6636.87,7.47,3,3.0142,FT-0 · box fittings and the cross-flow,The exhaust collector,clip,
+1:50:44,6644.33,17.93,3,3.0143,FT-0 · box fittings and the cross-flow,"Nozzle and collector, as the CFD sized them",image,
+1:51:02,6662.27,6.0,3,3.0144,FT-0 · box fittings and the cross-flow,The CFD behind the nozzle,image,
+1:51:08,6668.27,10.57,3,3.0145,FT-0 · box fittings and the cross-flow,Not fitted now: the camera and light ports,list,"Not settled: whether the lid's camera port and the light port holes are cut now, and blanked"
+1:51:18,6678.83,8.4,3,3.0146,FT-0 · box fittings and the cross-flow,FT-0: the seals and fittings,list,
+1:51:27,6687.23,9.47,3,3.0147,FT-0 · box fittings and the cross-flow,FT-0: how long it takes,table,
+1:51:36,6696.7,10.47,3,3.0148,FT-0 · box fittings and the cross-flow,FT-0: what chapter 4 picks up,table,
+1:51:47,6707.17,9.47,3,3.0149,FT-0 · box fittings and the cross-flow,FT-0 reached: the hold point,clip,
+1:51:56,6716.63,15.03,3,3.0150,"FT-1 · drive, recoater, hopper, modules","FT-1: screw drive, recoater, hopper, modules",title,
+1:52:11,6731.67,14.0,3,3.0151,"FT-1 · drive, recoater, hopper, modules","FT-1 now, against version 1",list,
+1:52:25,6745.67,10.0,3,3.0152,"FT-1 · drive, recoater, hopper, modules","FT-1: every fastener, and its torque",table,
+1:52:35,6755.67,9.9,3,3.0153,"FT-1 · drive, recoater, hopper, modules",FT-1: the tools to lay out first,list,
+1:52:45,6765.57,26.27,3,3.0154,FT-1 · out with the hand-spreading parts,Gas-side parts come off,clip,
+1:53:11,6791.83,12.3,3,3.0155,FT-1 · out with the hand-spreading parts,"Spreader bar, rod collar, lead bracket come off",clip,
+1:53:24,6804.13,17.97,3,3.0156,FT-1 · the BYU screw drive,"First, the opening in the bench top",image,
+1:53:42,6822.1,12.13,3,3.0157,FT-1 · the BYU screw drive,The hanger and tower plates,image,Not designed yet: the drive's screws and torques (PR 562 draws no bolts; PR 498 predates it)
+1:53:54,6834.23,17.93,3,3.0158,FT-1 · the BYU screw drive,"Rails, ball screw and its supports",image,"Not drawn: the kit flipped (BF10 up, BK10 and motor down), as the plan says to mount it"
+1:54:12,6852.17,9.83,3,3.0159,FT-1 · the BYU screw drive,The carriage arm and the nut,image,
+1:54:22,6862.0,12.77,3,3.0160,FT-1 · the BYU screw drive,"Motor, coupler and bracket",image,
+1:54:34,6874.77,15.53,3,3.0161,FT-1 · the BYU screw drive,The rod clamp and the module plug,image,
+1:54:50,6890.3,12.53,3,3.0162,FT-1 · the BYU screw drive,"Home, limits and the linear scale",image,"Not drawn: the drive's switches and scale, and their brackets"
+1:55:02,6902.83,16.7,3,3.0163,FT-1 · recoater and hopper,The recoater stage on the deck,clip,
+1:55:19,6919.53,3.67,3,3.0164,FT-1 · recoater and hopper,The stage's carriage,clip,
+1:55:23,6923.2,13.93,3,3.0165,FT-1 · recoater and hopper,"The hopper: two walls, four rivets",clip,
+1:55:37,6937.13,3.4,3,3.0166,FT-1 · recoater and hopper,The silicone cord blade,clip,
+1:55:40,6940.53,7.4,3,3.0167,FT-1 · recoater and hopper,The cord clamp,clip,
+1:55:47,6947.93,3.6,3,3.0168,FT-1 · recoater and hopper,Vibration motor saddle and ties,clip,
+1:55:51,6951.53,6.27,3,3.0169,FT-1 · recoater and hopper,The vibration motor and its weight,clip,
+1:55:57,6957.8,8.9,3,3.0170,FT-1 · recoater and hopper,The carriage bracket and arm,clip,
+1:56:06,6966.7,11.83,3,3.0171,FT-1 · recoater and hopper,The hopper onto the carriage,clip,
+1:56:18,6978.53,8.37,3,3.0172,FT-1 · recoater and hopper,The stage shield,clip,
+1:56:26,6986.9,3.77,3,3.0173,FT-1 · heater and fan,Four more heaters in the well block,clip,
+1:56:30,6990.67,8.1,3,3.0174,FT-1 · heater and fan,"The box fan, on the table",clip,
+1:56:38,6998.77,12.07,3,3.0175,FT-1 · heater and fan,The box fan onto the machine,clip,Proposed (PR 498): closed-end M4 rivet nuts in the box wall for the fan bracket
+1:56:50,7010.83,11.37,3,3.0176,FT-1 · heater and fan,"Not fitted now: acoustic emission, the Zaber piston",list,
+1:57:02,7022.2,17.97,3,3.0177,FT-1 · the three build modules,Three modules on one interface,table,
+1:57:20,7040.17,14.8,3,3.0178,FT-1 · the three build modules,Tall Ø40: the well top and its tube,image,Not drawn: the tall well top's own overflow slot and cup outside the port (r > 28.5)
+1:57:34,7054.97,15.2,3,3.0179,FT-1 · the three build modules,Tall Ø40: plate stack and rod,image,
+1:57:50,7070.17,15.87,3,3.0180,FT-1 · the three build modules,Tall Ø40: the gland cap and port plate T,image,
+1:58:06,7086.03,7.53,3,3.0181,FT-1 · the three build modules,Port plate T from below,image,Not drawn: the guard around the tall tube under the box (A53)
+1:58:13,7093.57,14.4,3,3.0182,FT-1 · the three build modules,The T3 module,image,
+1:58:27,7107.97,11.2,3,3.0183,FT-1 · the three build modules,"How the tall module seats, top and bottom of the stroke",image,
+1:58:39,7119.17,8.0,3,3.0184,FT-1 · the three build modules,"FT-1 from below, at the bottom of the stroke",image,
+1:58:47,7127.17,9.3,3,3.0185,FT-1 · the three build modules,Where the port is,image,
+1:58:56,7136.47,17.87,3,3.0186,FT-1 · the three build modules,"Swapping modules, step by step",list,
+1:59:14,7154.33,11.43,3,3.0187,FT-1 · the three build modules,FT-1: what the model check found,list,Not run on FT-1: the hand-operations and interference check
+1:59:25,7165.77,10.3,3,3.0188,FT-1 · the three build modules,FT-1: how long it takes,table,
+1:59:36,7176.07,10.67,3,3.0189,FT-1 · the three build modules,FT-1: what chapter 4 picks up,table,
+1:59:46,7186.73,10.87,3,3.0190,FT-1 · the three build modules,FT-1 reached: the hold point,clip,
+1:59:57,7197.6,12.8,3,3.0191,Chapter 3 · summary,What the fastener schedule settled,list,
+2:00:10,7210.4,16.0,3,3.0192,Chapter 3 · summary,What waits: not fitted now,table,
+2:00:26,7226.4,16.57,3,3.0193,Chapter 3 · summary,Gaps this chapter showed,list,
+2:00:42,7242.97,25.17,3,3.0194,Chapter 3 · summary,Gaps v2.1 added,list,
+2:01:08,7268.13,9.47,3,3.0195,Chapter 3 · summary,"Next: chapter 4, wiring and gas",title,
+2:01:17,7277.6,18.03,4,4.0001,Chapter 4,Wiring and gas,title,
+2:01:35,7295.63,30.13,4,4.0002,Chapter 4,Where this stands,list,"Not reviewed yet: electrician, laser safety officer, EHS"
+2:02:05,7325.77,25.5,4,4.0003,Chapter 4,What changed since the first cut,table,
+2:02:31,7351.27,13.7,4,4.0004,Chapter 4,Where everything sits,image,
+2:02:44,7364.97,6.2,4,4.0005,The cabinet,The cabinet,title,
+2:02:51,7371.17,16.3,4,4.0006,The cabinet,The cabinet's stand,clip,Not drawn: the stand's joining hardware (brackets are an estimate)
+2:03:07,7387.47,16.0,4,4.0007,The cabinet,Gland holes: the bottom and the right side,image,Backordered at AutomationDirect: the M20 6-12 mm glands (B0382)
+2:03:23,7403.47,12.03,4,4.0008,The cabinet,Drill and tap the back panel,image,
+2:03:35,7415.5,20.1,4,4.0009,The cabinet,"Four DIN rails, A to D",image,
+2:03:55,7435.6,12.2,4,4.0010,The cabinet,Wiring duct and covers,image,
+2:04:07,7447.8,20.73,4,4.0011,The cabinet,Rail A: breakers and supplies,clip,
+2:04:28,7468.53,30.63,4,4.0012,The cabinet,The drawn opto board was wrong,list,Base and PR 506 disagree: C3's RS-485 input board was ordered Dec 18; PR 506 builds U10 instead
+2:04:59,7499.17,18.7,4,4.0013,The cabinet,Rails C and D,list,
+2:05:17,7517.87,21.97,4,4.0014,The cabinet,The wire list: 191 wires,image,Check on arrival: X1's 14 AWG pairs in twin ferrules (PR 506 §1.2)
+2:05:39,7539.83,19.57,4,4.0015,The cabinet,Wire numbers and colors,table,
+2:05:59,7559.4,19.33,4,4.0016,The cabinet,Protective earth first,list,
+2:06:18,7578.73,21.93,4,4.0017,The cabinet,Mains cord and the main breaker,clip,Open with Facilities: which CB 154 circuit carries B (chapter 5)
+2:06:40,7600.67,19.8,4,4.0018,Field cables,Field cables from five reels,table,
+2:07:00,7620.47,21.33,4,4.0019,Field cables,"The field cables, each with its gland",image,
+2:07:21,7641.8,13.93,4,4.0020,Field cables,Shields: one end only,image,
+2:07:35,7655.73,11.0,4,4.0021,Scan controller,The scan controller board,title,
+2:07:46,7666.73,22.53,4,4.0022,Scan controller,Three jobs on one board,image,
+2:08:09,7689.27,18.87,4,4.0023,Scan controller,"Five boards from JLCPCB, bought Dec 18",image,
+2:08:28,7708.13,21.57,4,4.0024,Scan controller,The head side: RS-422 to the hurrySCAN,image,
+2:08:49,7729.7,17.57,4,4.0025,Scan controller,The XY2-100 frame,table,
+2:09:07,7747.27,19.77,4,4.0026,Scan controller,The link at 5 meters,image,
+2:09:27,7767.03,31.33,4,4.0027,Scan controller,"The head's two cables, as the review fixed them",image,Not stated: the ±15 V midpoint's earth bond (decide in PR 506 before the head's cable is made)
+2:09:58,7798.37,17.97,4,4.0028,Scan controller,The laser side: gate and power,image,Open on arrival: the 2015 laser's modulation and analog pins
+2:10:16,7816.33,14.87,4,4.0029,Scan controller,"Four status inputs, never in the safety chain",image,
+2:10:31,7831.2,15.7,4,4.0030,Scan controller,X4:27 to 32: where the cabinet meets the board,table,Open: the USB GPIO adapter that makes the host heartbeat (issue 549)
+2:10:46,7846.9,23.43,4,4.0031,Scan controller,The gate permit,image,
+2:11:10,7870.33,18.33,4,4.0032,Scan controller,Two watchdogs drop the gate,image,
+2:11:28,7888.67,20.53,4,4.0033,Scan controller,"The firmware: lists checked, never clamped",table,Not run on hardware yet: the firmware (open PR 556)
+2:11:49,7909.2,18.53,4,4.0034,Scan controller,"Flexibility at the top, limits at the bottom",image,
+2:12:07,7927.73,22.93,4,4.0035,Scan controller,The Hammond 1590D enclosure,image,
+2:12:30,7950.67,12.6,4,4.0036,Scan controller,Inside the box,image,
+2:12:43,7963.27,14.7,4,4.0037,Scan controller,"At P3, where the PC stood",image,
+2:12:57,7977.97,14.07,4,4.0038,Scan controller,Noise at P3,image,
+2:13:12,7992.03,37.07,4,4.0039,Scan controller,"The RTC4: a fallback, not bought",image,Only the board can drive the head: no RTC4 or PC was bought (review §8; budget-35k row 15)
+2:13:49,8029.1,40.63,4,4.0040,Scan controller,"The Jan 12 bench gate, with no RTC4 to compare",list,"Unverified until Jan 12: the board's bench gate, now with no RTC4 to compare (PR 561, CTL-35)"
+2:14:29,8069.73,6.9,4,4.0041,Piston and hopper board,The piston and hopper board,title,
+2:14:36,8076.63,15.1,4,4.0042,Piston and hopper board,What the board does,image,
+2:14:51,8091.73,17.67,4,4.0043,Piston and hopper board,"Four domains, one barrier",image,
+2:15:09,8109.4,17.9,4,4.0044,Piston and hopper board,The Pico 2 and the driver,image,
+2:15:27,8127.3,18.47,4,4.0045,Piston and hopper board,"A watchdog, but not a safety function",list,Not designed yet: the piston and hopper board's layout and Gerbers
+2:15:45,8145.77,16.83,4,4.0046,Piston and hopper board,The screw drive's motor and switches,image,Not drawn: the motor and encoder plug's pinout (PR 562 has none)
+2:16:02,8162.6,23.67,4,4.0047,Piston and hopper board,Module ID: a resistor in the plug,image,Open PRs disagree: PR 517 also puts its box-pressure transmitter on MCC 128 ch 6
+2:16:26,8186.27,9.0,4,4.0048,Safety chain,The safety chain,title,
+2:16:35,8195.27,18.23,4,4.0049,Safety chain,"Two channels, one safety relay",image,
+2:16:53,8213.5,13.17,4,4.0050,Safety chain,The 24 volt ladder,image,
+2:17:06,8226.67,12.73,4,4.0051,Safety chain,The interlock station: 18 cores,clip,
+2:17:19,8239.4,12.1,4,4.0052,Safety chain,"Station cable, core by core",table,
+2:17:31,8251.5,14.6,4,4.0053,Safety chain,The stack light's plate,image,
+2:17:46,8266.1,13.47,4,4.0054,Safety chain,The lid switch,image,
+2:17:59,8279.57,15.93,4,4.0055,Safety chain,Two beam-tube switches,image,
+2:18:15,8295.5,16.57,4,4.0056,Safety chain,Four 75 °C switches,image,
+2:18:32,8312.07,13.63,4,4.0057,Safety chain,Bench-test the switches first,list,
+2:18:45,8325.7,17.73,4,4.0058,Safety chain,One input per safety contact,table,Open: KEY_ON has no free contact block on the key switch (PR 506 §2.4)
+2:19:03,8343.43,17.7,4,4.0059,Safety chain,Which way LID_CLOSED reads,list,Open PRs disagree: LID_CLOSED's polarity (PR 506 vs PR 510)
+2:19:21,8361.13,24.0,4,4.0060,Safety chain,Performance level: PL c as drawn,table,Open: PL c as drawn against PL d required (PR 500; PR 561 CTL-12)
+2:19:45,8385.13,17.33,4,4.0061,Safety chain,K4: room oxygen cuts the argon,image,"Mismatch: the room monitor's height for argon (PR 561, GAS-29: mismatch)"
+2:20:02,8402.47,23.07,4,4.0062,Safety chain,"Laser status, remote key and START",table,"Open on arrival: the 2015 laser's connector, pins and interlock wiring"
+2:20:25,8425.53,30.6,4,4.0063,Safety chain,The interlock cable to the laser,clip,Open on arrival: the INTERLOCK and RESET M12 receptacles' coding and pin count (review §8)
+2:20:56,8456.13,31.27,4,4.0064,Safety chain,The laser's rear panel: what plugs in,image,Open on arrival: the laser's RS-232 gender and the M12 receptacles' coding
+2:21:27,8487.4,12.43,4,4.0065,Safety chain,Thermocouples on the window and tube,clip,
+2:21:39,8499.83,9.13,4,4.0066,Heaters and the laser circuit,Heaters and the laser's 208 volt circuit,title,
+2:21:48,8508.97,18.97,4,4.0067,Heaters and the laser circuit,The heater circuit,image,
+2:22:07,8527.93,22.0,4,4.0068,Heaters and the laser circuit,F1: 15 amps was too small,image,
+2:22:29,8549.93,14.6,4,4.0069,Heaters and the laser circuit,"K1, K2 and the solid state relays",clip,Open: bom-full's 16 AWG heater legs need 12 AWG or a 10 A breaker a zone (PR 500)
+2:22:44,8564.53,15.33,4,4.0070,Heaters and the laser circuit,Heater harness and the bed's plug,clip,
+2:22:59,8579.87,28.0,4,4.0071,Heaters and the laser circuit,The laser's 208 volt circuit,image,"Open with Facilities: the 208 V circuit's date, and a 15 A or 20 A breaker (the C13 cord)"
+2:23:27,8607.87,48.37,4,4.0072,Heaters and the laser circuit,"The laser's cord: a C13, rated 15 A",list,"Open with Facilities: a 15 A two-pole + L6-15R, or the electrician's OK for a 15 A cord on 20 A"
+2:24:16,8656.23,8.9,4,4.0073,Sensors,Sensors,title,
+2:24:25,8665.13,25.47,4,4.0074,Sensors,"Oxygen: three instruments, two now",table,Open on arrival: the AO3000's alarm setting
+2:24:50,8690.6,14.67,4,4.0075,Sensors,The trace analyzer's range,list,"Mismatch: the analyzer's ±100 ppm against a 1000 ppm start (PR 561, GAS-24)"
+2:25:05,8705.27,16.77,4,4.0076,Sensors,Box pressure: a gauge on the panel,image,
+2:25:22,8722.03,18.8,4,4.0077,Sensors,Pressure transmitters: later,table,
+2:25:40,8740.83,27.63,4,4.0078,Sensors,"The cooling string: WATER_OK, on the laser's line",image,Not bought: the chiller (order by Wed Jan 6; chapter 5): does its alarm contact open on power loss?
+2:26:08,8768.47,36.43,4,4.0079,Sensors,The dump's flow switch: on the tap line,image,"Not written: ftctl reading the dump's flow switch (until then, read the flow at each power step)"
+2:26:44,8804.9,10.2,4,4.0080,Gas,Gas,title,
+2:26:55,8815.1,22.1,4,4.0081,Gas,"Once-through, from the cylinder",image,
+2:27:17,8837.2,18.8,4,4.0082,Gas,One cylinder now,clip,"Open with EHS: a second cylinder on a manifold for the T3 bed (PR 561, EHS-19)"
+2:27:36,8856.0,19.83,4,4.0083,Gas,"The argon line, re-plumbed",image,
+2:27:55,8875.83,15.87,4,4.0084,Gas,"Regulator locked, and a line relief",image,Not chosen yet: the 40 psig line relief's make (PR 506)
+2:28:11,8891.7,23.2,4,4.0085,Gas,The flow cap: an orifice after the regulator,image,Check with O'Keefe: the part number E-81-SS is inferred from their scheme
+2:28:34,8914.9,14.6,4,4.0086,Gas,The gas panel plate,image,
+2:28:49,8929.5,20.3,4,4.0087,Gas,Why the main valve moves ahead of the meter,image,
+2:29:09,8949.8,17.3,4,4.0088,Gas,Needle valves and the meter's scale,table,
+2:29:27,8967.1,22.47,4,4.0089,Gas,Valve cords and junction boxes,clip,
+2:29:49,8989.57,10.73,4,4.0090,Gas,Feed line through the left wall,clip,
+2:30:00,9000.3,15.9,4,4.0091,Gas,The cross-flow nozzle and collector,image,
+2:30:16,9016.2,20.3,4,4.0092,Gas,What the CFD says about the nozzle,image,
+2:30:36,9036.5,12.8,4,4.0093,Gas,Fume into the collector,image,
+2:30:49,9049.3,10.87,4,4.0094,Gas,Exhaust out of the box,image,
+2:31:00,9060.17,16.93,4,4.0095,Gas,The HEPA's change point,image,
+2:31:17,9077.1,19.93,4,4.0096,Gas,The box relief: a pallet on the door,image,
+2:31:37,9097.03,16.8,4,4.0097,Gas,Why 18.5 millibar,image,
+2:31:53,9113.83,13.13,4,4.0098,Gas,Setting the relief on the bench,list,
+2:32:06,9126.97,15.5,4,4.0099,Gas,The door top: relief and vent,image,
+2:32:22,9142.47,19.1,4,4.0100,Gas,The purge path: a diffuser low on the left wall,image,"To measure: the purge split, with the AO3000 (PR 506)"
+2:32:41,9161.57,20.83,4,4.0101,Gas,"The purge time, settled",image,
+2:33:02,9182.4,17.23,4,4.0102,Gas,Left open during a build,list,Open: a limit switch on the purge valve's handle (the supervisor run's call)
+2:33:19,9199.63,20.97,4,4.0103,Gas,The pressure-decay test,image,"Open PRs disagree on the pass mark: PR 506 ≥ 83 s, PR 510 ≤ 5 mbar in 10 min (PR 561 GAS-09)"
+2:33:40,9220.6,28.63,4,4.0104,Before power,Each PR ran the budget on its own branch,table,Open PRs disagree: each re-ran the budget on its own branch
+2:34:09,9249.23,15.6,4,4.0105,Before power,What's still open,list,"Open: nine items in wiring and gas, listed here"
+2:34:24,9264.83,15.67,4,4.0106,Before power,Before anything is powered,list,
+2:34:40,9280.5,11.9,4,4.0107,Before power,Next: chapter 5,title,
+2:34:52,9292.4,16.9,5,5.0001,Opening,Installation in CB 154,title,
+2:35:09,9309.3,22.13,5,5.0002,Opening,What changed since v1,table,
+2:35:31,9331.43,23.93,5,5.0003,Opening,When these steps happen,table,"No date yet: Facilities' 208 V circuit (the laser's boot, S1 by Thu Jan 21, S2 by Mon Jan 25)"
+2:35:55,9355.37,13.2,5,5.0004,Opening,CB 154 as the design assumes it,image,"Not measured: the wall behind the bench, and where the chiller and the cylinder stand"
+2:36:08,9368.57,23.57,5,5.0005,Before it comes in,Facilities walked CB 154 on Dec 17,list,
+2:36:32,9392.13,29.23,5,5.0006,Before it comes in,"One work order, three things",image,Tell Facilities: the chiller is now ≤ 10.2 A (not 17.4); a 15 A breaker for the C13 cord
+2:37:01,9421.37,17.17,5,5.0007,Before it comes in,The industrial hygienist's cylinder rule,list,Open with EHS: a third argon cylinder in the booth
+2:37:18,9438.53,15.97,5,5.0008,Before it comes in,What the LSO has asked for,list,"Open with the LSO: Class 1 in operation, and PL c with a daily proof test"
+2:37:34,9454.5,12.4,5,5.0009,Before it comes in,Measure the room before anything is cut,list,"Not measured: the slab, the wall, the chiller's spot, the booth's third spot"
+2:37:46,9466.9,17.47,5,5.0010,The bench and its opening,"Which bench: CB 154's own, if it passes",table,Not done yet: the eight checks on CB 154's bench
+2:38:04,9484.37,13.57,5,5.0011,The bench and its opening,The floor sets the frame's target,image,Not measured: the floor's vibration where the bench stands
+2:38:17,9497.93,17.63,5,5.0012,The bench and its opening,The frame and the bench matter about equally,image,
+2:38:35,9515.57,15.43,5,5.0013,The bench and its opening,The drive needs a 141 × 117 mm opening,image,
+2:38:51,9531.0,15.93,5,5.0014,The bench and its opening,How deep each part of the drive hangs,image,
+2:39:06,9546.93,14.2,5,5.0015,The bench and its opening,Cutting the opening,image,"Not written: how the opening is laid out and cut, and who may cut CB 154's bench"
+2:39:21,9561.13,17.67,5,5.0016,The bench and its opening,If it's the bought bench: assembly,image,
+2:39:38,9578.8,12.63,5,5.0017,The bench and its opening,Torques for the bench and its fixings,table,
+2:39:51,9591.43,14.87,5,5.0018,The bench and its opening,Level the top: three checks,image,
+2:40:06,9606.3,12.83,5,5.0019,The bench and its opening,Why the bench must be anchored,table,
+2:40:19,9619.13,13.5,5,5.0020,The bench and its opening,"B7: four clips, anchored into the slab",image,"Open with EHS and Facilities: the slab, what's buried in it, and who drills"
+2:40:32,9632.63,14.03,5,5.0021,The bench and its opening,"Anchored, the bench passes",table,"Not checked: whether CB 154 is at grade, and the slab's thickness"
+2:40:46,9646.67,12.73,5,5.0022,Held to the bench,"The frame's fixings, as the build reaches them",table,
+2:40:59,9659.4,10.73,5,5.0023,Held to the bench,B9: plates under the cabinet's stand and table,image,
+2:41:10,9670.13,27.63,5,5.0024,The laser onto the bench,"The laser comes as a parcel, not freight",image,
+2:41:37,9697.77,15.7,5,5.0025,The laser onto the bench,Why not a two-person carry,image,
+2:41:53,9713.47,13.47,5,5.0026,The laser onto the bench,"The lift plan, in elevation",image,Not arranged: borrowing a lift cart that reaches 36 in. from a BYU shop
+2:42:06,9726.93,19.47,5,5.0027,The laser onto the bench,From the parcel to the cart,list,Not known until it lands: the laser's packing (PR 500's lift plan assumed an LTL crate)
+2:42:26,9746.4,13.23,5,5.0028,The laser onto the bench,"Steps 5 to 8: raise, slide, chock, route",image,
+2:42:39,9759.63,10.9,5,5.0029,The laser onto the bench,B4: six chocks around the laser,image,
+2:42:50,9770.53,12.1,5,5.0030,Fiber mast,B5: the mast's base plate and wall tie,image,"Not known: the wall's material, so the wall anchors aren't chosen"
+2:43:02,9782.63,16.2,5,5.0031,Fiber mast,"The mast's modes, and the reel on the wall",image,"Not decided: moving the reel to the wall (33.6 Hz, in the fans' band)"
+2:43:18,9798.83,29.5,5,5.0032,Power,Each circuit's draw against its limit,image,"Open with Facilities: which circuits carry B and C; C is now ≤ 10.2 A, not 17.4"
+2:43:48,9828.33,32.63,5,5.0033,Power,Circuit A: 208 V and a C13 cord rated 15 A,list,"Open with Facilities: a 15 A breaker and an L6-15R, or the electrician's written OK on 20 A"
+2:44:20,9860.97,17.53,5,5.0034,Power,208 V leaves only 4 % of margin,image,Not measured: circuit A's voltage under load (at commissioning)
+2:44:38,9878.5,16.57,5,5.0035,Power,"The cord, the disconnect and the lockout",image,"Not bought: a plug lockout for the laser's twist-lock plug, if Facilities fits no disconnect"
+2:44:55,9895.07,16.7,5,5.0036,Power,"GFCI, leakage and fault current",table,"Open with Facilities: the panel's fault current, and whether circuit A needs GFCI"
+2:45:11,9911.77,17.83,5,5.0037,Power,Circuit B: the cabinet on a 15 A plug,image,Not settled: which CB 154 circuit carries B
+2:45:29,9929.6,16.23,5,5.0038,Power,Commissioning the circuits,list,
+2:45:45,9945.83,10.53,5,5.0039,Power,Bonding to ground,list,Not identified: the building ground point for the grounding wires
+2:45:56,9956.37,30.53,5,5.0040,The chiller,"The chiller: a pick and a fallback, not bought",table,Not bought: the chiller (Boss Laser's 110 V answer; Sterling's call on the cap)
+2:46:26,9986.9,32.5,5,5.0041,The chiller,Both candidates against FT-1's heat,image,
+2:46:59,10019.4,14.73,5,5.0042,The chiller,Placing the chiller,image,"Not settled: where the chiller stands, and its airflow clearance"
+2:47:14,10034.13,24.37,5,5.0043,The chiller,Loop R: the laser alone on the chiller line,image,
+2:47:38,10058.5,36.4,5,5.0044,The chiller,"Why a booster, and its relief at 35 psi",image,Not measured: the laser's own pressure drop (the outlet gauge reads it at commissioning)
+2:48:14,10094.9,23.9,5,5.0045,The chiller,The head's branch: about 1 L/min,image,"To measure when the head lands (Dec 22–26): its water push-ins, 6 or 8 mm"
+2:48:38,10118.8,25.27,5,5.0046,The chiller,"The dump on tap water, to the sink's drain",image,Not read by ftctl yet: the dump's flow switch (read the flow at each power step)
+2:49:04,10144.07,21.27,5,5.0047,The chiller,"Fill, then find the alarm contact",list,
+2:49:25,10165.33,27.23,5,5.0048,The chiller,"Run it, set the relief to 35 psi, read both gauges",image,
+2:49:52,10192.57,21.9,5,5.0049,The chiller,The flowmeter: 3.5 L/min or more at every start,image,
+2:50:14,10214.47,25.17,5,5.0050,The chiller,The cooling string,image,
+2:50:39,10239.63,16.13,5,5.0051,The chiller,"22 °C, constant mode, above the dew point",image,Not in the now set: a room humidity sensor (a hygrometer reading before arming)
+2:50:55,10255.77,17.03,5,5.0052,Argon,"Argon a build, against one cylinder",image,
+2:51:12,10272.8,14.13,5,5.0053,Argon,The cylinder in the booth's third spot,image,
+2:51:26,10286.93,17.47,5,5.0054,Argon,The regulator and the line to the gas panel,image,
+2:51:44,10304.4,19.2,5,5.0055,Argon,If the cylinder empties into the booth,image,"Open with EHS: the O₂ monitor in the booth, not only the open room"
+2:52:03,10323.6,17.13,5,5.0056,Argon,The room O₂ monitor: height and power,list,"Open with EHS: the O₂ sensor's height, and a supply no lockout cuts"
+2:52:20,10340.73,13.67,5,5.0057,Argon,The exhaust to the building exhaust,image,Open with Facilities: where FT-1's exhaust joins the building exhaust
+2:52:34,10354.4,15.03,5,5.0058,Signs and safety kit,Outside the strip doors,image,Open with the LSO: the sign's wording; a sign on CB 154's own door too?
+2:52:49,10369.43,19.1,5,5.0059,Signs and safety kit,"Inside, by the doors",image,Open with EHS: a Class D extinguisher within 75 ft? Where the powder is stored
+2:53:08,10388.53,21.1,5,5.0060,Hand-over,"Still open with Facilities, EHS and the LSO",table,
+2:53:29,10409.63,20.13,5,5.0061,Hand-over,Ready for chapter 6: the checklist,list,
+2:53:49,10429.77,10.47,5,5.0062,Hand-over,Chapter 6 picks up from here,title,
+2:54:00,10440.23,15.6,6,6.0001,Overview,,title,
+2:54:15,10455.83,16.8,6,6.0002,Overview,The ladder the checks climb,image,
+2:54:32,10472.63,18.47,6,6.0003,Overview,What changed since the first version,list,
+2:54:51,10491.1,16.6,6,6.0004,Overview,Nothing here is measured yet,list,
+2:55:07,10507.7,29.0,6,6.0005,Overview,Commissioning inside the return windows,image,
+2:55:36,10536.7,15.6,6,6.0006,Overview,One rule: power only in the closed box,image,
+2:55:52,10552.3,19.03,6,6.0007,People gates,The laser safety officer,image,Not done yet: the laser's registration and the LSO's answers
+2:56:11,10571.33,16.47,6,6.0008,People gates,"EHS: argon, then powder",image,Open with EHS: confirming the lab's aluminum approval covers FT-1
+2:56:27,10587.8,18.4,6,6.0009,People gates,The laser's 208 volt circuit,image,
+2:56:46,10606.2,20.8,6,6.0010,People gates,"Written procedures, in draft",image,Drafts only: no firing above the guide laser on their strength
+2:57:07,10627.0,17.47,6,6.0011,People gates,"The people gates, and when each closes",table,
+2:57:24,10644.47,22.33,6,6.0012,The scan controller and the bench gate,"The scan path: Pi, board, head",image,
+2:57:46,10666.8,14.07,6,6.0013,The scan controller and the bench gate,The board in its box,image,
+2:58:00,10680.87,18.13,6,6.0014,The scan controller and the bench gate,What the simulations already checked,image,"The requirement and the board disagree: 30 µs asked, 27–38 µs simulated"
+2:58:19,10699.0,16.2,6,6.0015,The scan controller and the bench gate,The head's link over the cable,image,
+2:58:35,10715.2,15.67,6,6.0016,The scan controller and the bench gate,"Bring-up on the bench, step by step",image,
+2:58:50,10730.87,17.83,6,6.0017,The scan controller and the bench gate,"The firmware's tests, so far in software",list,
+2:59:08,10748.7,13.57,6,6.0018,The scan controller and the bench gate,Three watchdog tests,image,Not set: a numeric pass mark for the watchdog tests at the bench gate
+2:59:22,10762.27,31.67,6,6.0019,The scan controller and the bench gate,"The used head, tested in its window",image,Not recorded: whether the lab has a ±15 V bench supply that limits at 0.5 A (review §8)
+2:59:53,10793.93,37.73,6,6.0020,The scan controller and the bench gate,The Jan 12 bench gate,table,"No RTC4 capture to compare: the encoding comes from the ±1000 move, the parity from the decoder"
+3:00:31,10831.67,15.7,6,6.0021,The scan controller and the bench gate,The piston and hopper board's bench checks,image,
+3:00:47,10847.37,28.57,6,6.0022,"S1 · arrival, no emission",The laser arrives: the no-emission check,image,
+3:01:15,10875.93,17.8,6,6.0023,"S1 · arrival, no emission","The laser's interface, measured",list,"Unknown until measured: this unit's pins, and whether it has an analog power input"
+3:01:33,10893.73,17.77,6,6.0024,"S1 · arrival, no emission","Inrush and earth leakage, measured",image,Not published: the laser's inrush and leakage; measured at its first power-up
+3:01:51,10911.5,17.07,6,6.0025,"S1 · arrival, no emission",The 2003 scan head on the bench,image,
+3:02:08,10928.57,18.73,6,6.0026,"S1 · arrival, no emission",S1: the guide laser over the field,image,
+3:02:27,10947.3,17.97,6,6.0027,"S1 · arrival, no emission",A faint guide spot is expected,list,Open with the LSO: how to run S1 if the guide laser needs the loops made
+3:02:45,10965.27,15.97,6,6.0028,"S1 · arrival, no emission","S1 hold point: the frame, and a tap test",clip,
+3:03:01,10981.23,16.23,6,6.0029,S2 · earth and interlocks,Protective earth before any mains,clip,
+3:03:17,10997.47,18.17,6,6.0030,S2 · earth and interlocks,The chain being proven,image,
+3:03:35,11015.63,19.07,6,6.0031,S2 · earth and interlocks,"The chain, checked in a model",table,
+3:03:54,11034.7,18.17,6,6.0032,S2 · earth and interlocks,Dead test: each device opens the chain,image,
+3:04:12,11052.87,17.47,6,6.0033,S2 · earth and interlocks,Timing the drop,image,
+3:04:30,11070.33,18.53,6,6.0034,S2 · earth and interlocks,Safe states for gas and heat,list,Open: the bump-test kit is a later line; who bump-tests the monitor until then
+3:04:48,11088.87,13.3,6,6.0035,S2 · earth and interlocks,"The scan signals, key off",list,
+3:05:02,11102.17,14.47,6,6.0036,S2 · earth and interlocks,Every day: the chain proof test,image,
+3:05:16,11116.63,17.07,6,6.0037,S2 · earth and interlocks,The LSO signs off; eyewear on,image,Not agreed yet: the LSO's acceptance of the closed box for first light
+3:05:33,11133.7,36.67,6,6.0038,S2 · first emission and power,S2: into the Kentek dump,image,"To redo for the Kentek: ftctl's S2 field, still set by the EKSMA's Ø66.3 mouth"
+3:06:10,11170.37,41.53,6,6.0039,S2 · first emission and power,S2's power steps: parked or circling,image,"Not settled until Wed Dec 30: parked beam on the lens, or PR 505's and PR 508's circling beam"
+3:06:51,11211.9,26.77,6,6.0040,S2 · first emission and power,"First emission, at the 40 watt floor",image,"Not sent yet: the back-reflection questions to IPG, with the serial (review §6, item 13)"
+3:07:18,11238.67,32.27,6,6.0041,S2 · first emission and power,The calorimetric power check,image,PR 508's calorimetry assumes 2 L/min; the Kentek wants 2.84 L/min or more above 200 W
+3:07:50,11270.93,20.4,6,6.0042,S2 · first emission and power,The power ladder sets ftctl's table,list,
+3:08:11,11291.33,17.77,6,6.0043,S2 · first emission and power,Step responses into the dump,list,
+3:08:29,11309.1,36.4,6,6.0044,S2 · first emission and power,"Cooling: loop R, commissioned before S2",list,"Not bought: the chiller (a Boss CW-6000 if its 110 V draw fits, else a CW-5200; review §5)"
+3:09:05,11345.5,17.47,6,6.0045,S2 · first emission and power,The Class 1 check with the LSO,image,"Open with the LSO: the meter, the positions and the limit for the Class 1 check"
+3:09:22,11362.97,27.33,6,6.0046,"S2 · focus, field, back reflection",Why back reflection has its own checks,image,"No blast cabinet on any list: the MK-05 discs likely come machined, not bead-blasted (review §3)"
+3:09:50,11390.3,18.4,6,6.0047,"S2 · focus, field, back reflection",First light: the focus ladder,image,
+3:10:08,11408.7,19.9,6,6.0048,"S2 · focus, field, back reflection",The burned grid and its acceptance,list,
+3:10:28,11428.6,19.73,6,6.0049,"S2 · focus, field, back reflection",Measure the field's lean,list,
+3:10:48,11448.33,17.57,6,6.0050,"S2 · focus, field, back reflection",The galvos' drift over a build,list,Not designed: a witness insert for the per-build cross (the layer camera is a later line)
+3:11:05,11465.9,31.57,6,6.0051,"S2 · focus, field, back reflection","The head tilt's sign, before it is used",image,"Not drawn: the 1.5° tilt's mount (the review §2, What to do 6: a CAD run by about Jan 26)"
+3:11:37,11497.47,16.37,6,6.0052,"S2 · focus, field, back reflection","The back-reflection test, then the ramp",list,"Not set: the ramp's steps; and the blasted plate may not exist (MK-05 likely machined, review §3)"
+3:11:53,11513.83,18.6,6,6.0053,"S2 · focus, field, back reflection",ftctl's back-reflection limits,table,
+3:12:12,11532.43,16.73,6,6.0054,FT-0 · gas and oxygen,FT-0 hold point: gas before powder,clip,
+3:12:29,11549.17,19.57,6,6.0055,FT-0 · gas and oxygen,The box's leak and pressure-decay test,image,Open: PR 506's and PR 510's leak marks are 7× apart (audit GAS-09)
+3:12:48,11568.73,19.37,6,6.0056,FT-0 · gas and oxygen,Span the trace O₂ analyzer,list,
+3:13:08,11588.1,18.93,6,6.0057,FT-0 · gas and oxygen,The first purge,image,
+3:13:27,11607.03,19.6,6,6.0058,FT-0 · gas and oxygen,The purge: pass and fail,image,
+3:13:46,11626.63,19.4,6,6.0059,FT-0 · gas and oxygen,The cross-flow nozzle and collector,image,Not priced: the micromanometer or anemometer for the cross-flow check
+3:14:06,11646.03,19.5,6,6.0060,FT-0 · gas and oxygen,Once-through argon from the cylinder,image,Open with EHS: a second cylinder on a manifold for the T3
+3:14:25,11665.53,17.6,6,6.0061,FT-0 · gas and oxygen,"The vent, and safe to open",image,
+3:14:43,11683.13,18.57,6,6.0062,FT-0 · heat,Thermocouples before any heat,image,
+3:15:01,11701.7,21.13,6,6.0063,FT-0 · heat,Prove the heater cutout,list,
+3:15:22,11722.83,19.43,6,6.0064,FT-0 · heat,"First heat, in three steps",image,
+3:15:42,11742.27,22.3,6,6.0065,FT-0 · heat,Measure how the plate sheds heat,image,
+3:16:04,11764.57,19.3,6,6.0066,FT-0 · heat,Cover-slide fouling at full power,list,
+3:16:23,11783.87,21.53,6,6.0067,"FT-0 · rung 1, bare plate","Rung 1: laser, scanner, interlocks together",image,"Not re-laid yet: rungs 1-3 sit within r 14 mm of the center; until the tilt, lines above 50 W go on y ≥ 0"
+3:16:45,11805.4,21.57,6,6.0068,"FT-0 · rung 1, bare plate",Rung 1: pass and fail,list,
+3:17:06,11826.97,22.37,6,6.0069,"FT-0 · rung 1, bare plate",The riskiest number: absorptivity,image,
+3:17:29,11849.33,16.7,6,6.0070,"FT-0 · rungs 2–3, one layer, pads",Gate: powder enters the lab,image,Open with the fire code official: whether a field evaluation is needed before powder
+3:17:46,11866.03,18.7,6,6.0071,"FT-0 · rungs 2–3, one layer, pads",Rung 2: one hand-spread layer,clip,"Not re-laid yet: the rung programs cross the plate's front half; until the tilt, keep lines on y ≥ 0"
+3:18:04,11884.73,19.77,6,6.0072,"FT-0 · rungs 2–3, one layer, pads",Rungs 2 and 3: what the model expects,image,
+3:18:24,11904.5,16.6,6,6.0073,"FT-0 · rungs 2–3, one layer, pads",Measuring the tracks,image,
+3:18:41,11921.1,21.47,6,6.0074,"FT-0 · rungs 2–3, one layer, pads",Single-layer pads,image,
+3:19:02,11942.57,17.73,6,6.0075,FT-1 · screw piston and modules,FT-1 hold point: motion without powder,clip,"Disagree: PR 562 homes the drive up, PR 510 down; whichever merges second reconciles them"
+3:19:20,11960.3,18.17,6,6.0076,FT-1 · screw piston and modules,The screw piston and its stroke,image,
+3:19:38,11978.47,19.87,6,6.0077,FT-1 · screw piston and modules,The stroke-load check,image,
+3:19:58,11998.33,19.67,6,6.0078,FT-1 · screw piston and modules,"Three modules, one plug each",image,
+3:20:18,12018.0,19.7,6,6.0079,FT-1 · screw piston and modules,MODULE_MISMATCH: the wrong module refused,table,
+3:20:37,12037.7,22.5,6,6.0080,FT-1 · screw piston and modules,The tall module's own checks,image,
+3:21:00,12060.2,19.03,6,6.0081,FT-1 · screw piston and modules,The recoater's drift check,image,
+3:21:19,12079.23,19.23,6,6.0082,FT-1 · screw piston and modules,"Dose calibration, for each lot",image,
+3:21:38,12098.47,17.37,6,6.0083,FT-1 · screw piston and modules,Does the lot run free?,image,
+3:21:55,12115.83,23.3,6,6.0084,FT-1 · screw piston and modules,Dose and spread: 20 cycles,clip,
+3:22:19,12139.13,19.03,6,6.0085,FT-1 · screw piston and modules,A fault can now hold a build,image,
+3:22:38,12158.17,24.37,6,6.0086,"FT-1 · rung 4, coupons, then bars",Rung 4: the first coupon build,image,
+3:23:02,12182.53,19.23,6,6.0087,"FT-1 · rung 4, coupons, then bars",Checks before the first layer,image,
+3:23:21,12201.77,17.8,6,6.0088,"FT-1 · rung 4, coupons, then bars",What ftctl watches every layer,list,
+3:23:39,12219.57,20.67,6,6.0089,"FT-1 · rung 4, coupons, then bars",The simulated build: the yardstick,image,
+3:24:00,12240.23,22.17,6,6.0090,"FT-1 · rung 4, coupons, then bars",Judging the coupons,image,
+3:24:22,12262.4,18.13,6,6.0091,"FT-1 · rung 4, coupons, then bars",Then the tall module: vertical bars,image,
+3:24:40,12280.53,20.33,6,6.0092,"FT-1 · rung 4, coupons, then bars",Then the T3: flat bars,image,Open with the industrial hygienist: a fourth cylinder on a header for three T3 bars a build
+3:25:00,12300.87,17.27,6,6.0093,Wrap-up,The riskiest numbers commissioning settles,table,
+3:25:18,12318.13,14.33,6,6.0094,Wrap-up,The gaps still open,list,
+3:25:32,12332.47,24.13,6,6.0095,Wrap-up,Gaps v2.1 added,list,
+3:25:56,12356.6,12.73,6,6.0096,Wrap-up,,title,
+3:26:09,12369.33,19.37,7,7.0001,Chapter 7,Operation,title,
+3:26:28,12388.7,20.0,7,7.0002,Chapter 7,"Three build modules, one screw drive",table,
+3:26:48,12408.7,17.53,7,7.0003,Chapter 7,Who does what,table,
+3:27:06,12426.23,21.33,7,7.0004,Chapter 7,The first build's day at a glance,image,
+3:27:27,12447.57,18.83,7,7.0005,First build · before the day,The powder: one 10 kilogram order,list,Open with EHS: where 22 lb of powder may be stored
+3:27:46,12466.4,20.33,7,7.0006,First build · before the day,"Drying: written, but no oven yet",list,Not bought: a vacuum oven (PR 505 and PR 517 name different ones)
+3:28:06,12486.73,19.53,7,7.0007,First build · before the day,Enough argon: FT-1 has one cylinder,image,"Open with the industrial hygienist: FT-1's cylinder is a third in the booth, where the rule allows two"
+3:28:26,12506.27,15.83,7,7.0008,First build · start of the day,Start of the day: four checks,list,
+3:28:42,12522.1,16.3,7,7.0009,First build · start of the day,Power up: the Pi and the scan controller,image,
+3:28:58,12538.4,16.93,7,7.0010,First build · start of the day,PPE for powder,list,"Open with EHS: respirator required or voluntary, and the operators' fit tests"
+3:29:15,12555.33,24.13,7,7.0011,First build · powder into the hopper,Does one fill last 500 layers?,image,Not settled: MK-08's taller rim (PR 511) or a refill pause (PR 562); PR 505 allows no refill
+3:29:39,12579.47,25.67,7,7.0012,First build · powder into the hopper,Why the numbers differ,table,
+3:30:05,12605.13,16.13,7,7.0013,First build · powder into the hopper,Weigh it out in the glove bag,list,"Not designed: an O₂ reading in the glove bag, or an argon hose to it"
+3:30:21,12621.27,12.63,7,7.0014,First build · powder into the hopper,"Hopper to its left park, lid open",image,
+3:30:33,12633.9,14.6,7,7.0015,First build · powder into the hopper,"Fill the hopper, in the box",clip,
+3:30:48,12648.5,21.57,7,7.0016,First build · powder into the hopper,If powder spills,image,
+3:31:10,12670.07,17.77,7,7.0017,First build · powder into the hopper,The overflow: room for this build,list,
+3:31:27,12687.83,14.97,7,7.0018,First build · the dose for this lot,A new lot: calibrate the dose,image,Not in ftctl: running the calibration from IDLE (PR 505 asks for it)
+3:31:42,12702.8,14.97,7,7.0019,First build · the dose for this lot,"The dose and the spread, in the DEM",clip,
+3:31:57,12717.77,15.13,7,7.0020,First build · the dose for this lot,At real particle size: about half lands,image,
+3:32:12,12732.9,20.8,7,7.0021,First build · the dose for this lot,Pick the pulse; check the lot doesn't run free,list,
+3:32:33,12753.7,14.3,7,7.0022,First build · the dose for this lot,Confirm: 20 dose-and-spread cycles,clip,
+3:32:48,12768.0,17.97,7,7.0023,First build · the plate,A fresh substrate disc,clip,
+3:33:05,12785.97,12.83,7,7.0024,First build · the plate,"Bead-blasted, never shiny",image,Not in parts.csv: a bead blaster (the shop's is assumed)
+3:33:18,12798.8,20.0,7,7.0025,First build · the plate,Screw the disc down: 0.15 N·m,image,Torque from open PR 498's schedule; the 1.27 mm bit is 0.03 mm under the socket
+3:33:38,12818.8,18.9,7,7.0026,First build · the plate,The rope wiper and the gap,clip,Open: the Nilfisk's Class II Group E nameplate and its maker's OK for AlSi10Mg
+3:33:57,12837.7,13.7,7,7.0027,First build · the plate,"A clean cover slide, a sound blade",clip,
+3:34:11,12851.4,16.73,7,7.0028,First build · the plate,"Empty cup, clean gasket, lid down",image,
+3:34:28,12868.13,24.1,7,7.0029,First build · the recipe and the purge,Load the program; ftctl checks it,list,
+3:34:52,12892.23,21.2,7,7.0030,First build · the recipe and the purge,Choose the dwell: block at set point or 20 K below,list,Not decided: whether routine builds run the well block 20 K below the plate
+3:35:13,12913.43,13.23,7,7.0031,First build · the recipe and the purge,A pressure-decay check,list,Not in the design yet: the box-pressure transmitter
+3:35:26,12926.67,24.1,7,7.0032,First build · the recipe and the purge,"The purge, without the percent sensor",image,
+3:35:50,12950.77,18.33,7,7.0033,First build · the recipe and the purge,Two sources on purging without it,list,
+3:36:09,12969.1,14.43,7,7.0034,"First build · heat, home and arm",Heat to 200 °C,clip,
+3:36:23,12983.53,19.43,7,7.0035,"First build · heat, home and arm",Two limits on the heat,list,
+3:36:42,13002.97,19.63,7,7.0036,"First build · heat, home and arm",Home: the screw drive homes up,image,Not written: ftctl's backend for the BYU screw piston (PR 505 flags it)
+3:37:02,13022.6,19.33,7,7.0037,"First build · heat, home and arm",Arm: a person at the machine,clip,Not designed: a PERMIT RESET button on the interlock station
+3:37:21,13041.93,13.6,7,7.0038,"First build · heat, home and arm",Class 1: no eyewear for a build,clip,
+3:37:35,13055.53,10.7,7,7.0039,First build · one layer,"One layer, eight steps",list,
+3:37:46,13066.23,15.63,7,7.0040,First build · one layer,Return over the scanned layer,clip,
+3:38:01,13081.87,14.7,7,7.0041,First build · one layer,The plate steps down 30 µm,image,
+3:38:16,13096.57,18.83,7,7.0042,First build · one layer,"The dose, with the hopper parked",clip,
+3:38:35,13115.4,15.33,7,7.0043,First build · one layer,"The spread, at 26 mm/s",clip,Not checked: the dose and the layer at 26 mm/s
+3:38:50,13130.73,17.0,7,7.0044,First build · one layer,No layer camera yet: judged by eye,image,"Later, after first coupons: all in-situ monitoring; no layer is imaged"
+3:39:07,13147.73,20.47,7,7.0045,First build · one layer,The scan,clip,
+3:39:28,13168.2,15.9,7,7.0046,First build · one layer,"Five coupons, three settings",image,
+3:39:44,13184.1,18.1,7,7.0047,First build · one layer,Watched while the beam runs,list,
+3:40:02,13202.2,15.33,7,7.0048,First build · one layer,"Log, then wait for the plate",clip,
+3:40:17,13217.53,14.13,7,7.0049,First build · one layer,Where one layer's time goes,image,
+3:40:31,13231.67,17.7,7,7.0050,First build · five hundred layers,500 layers: about 4.5 hours,clip,
+3:40:49,13249.37,15.87,7,7.0051,First build · five hundred layers,A hold before a layer,list,
+3:41:05,13265.23,22.93,7,7.0052,First build · five hundred layers,"Hold and resume: written, off by default",list,
+3:41:28,13288.17,21.1,7,7.0053,First build · five hundred layers,Who stays with a running build,list,Not designed: an alarm that reaches anyone outside the room
+3:41:49,13309.27,20.93,7,7.0054,First build · five hundred layers,Argon while it builds,image,
+3:42:10,13330.2,15.87,7,7.0055,First build · five hundred layers,The data each layer leaves,list,
+3:42:26,13346.07,18.93,7,7.0056,First build · five hundred layers,If something trips,list,
+3:42:45,13365.0,7.0,7,7.0057,First build · five hundred layers,The last layer,clip,
+3:42:52,13372.0,14.73,7,7.0058,First build · cool and vent,Cool under argon,image,
+3:43:06,13386.73,16.37,7,7.0059,First build · cool and vent,Vent: a timed 28 minutes,list,
+3:43:23,13403.1,15.53,7,7.0060,First build · cool and vent,Safe to open,image,
+3:43:38,13418.63,12.5,7,7.0061,First build · open and depowder,Respirator on before the lid opens,list,
+3:43:51,13431.13,14.13,7,7.0062,First build · open and depowder,"Shells out, lid up, look first",image,
+3:44:05,13445.27,18.37,7,7.0063,First build · open and depowder,"Empty the overflow, scoop the hopper",image,
+3:44:23,13463.63,9.17,7,7.0064,First build · open and depowder,Lift the disc and coupons out,clip,
+3:44:32,13472.8,13.0,7,7.0065,First build · open and depowder,Depowder in the glove bag,list,"Open with EHS: depowdering in the bag, and how long it may take"
+3:44:45,13485.8,16.63,7,7.0066,First build · open and depowder,"Sieve at 63 µm, or don't reuse",list,Later: the sieve; until then recovered powder is not reused
+3:45:02,13502.43,14.17,7,7.0067,First build · open and depowder,Wipe the box down,image,
+3:45:16,13516.6,19.43,7,7.0068,First build · part and plate,The coupons off the disc,image,"Not asked yet: the student shop for the saw and its training, or PF for wire EDM"
+3:45:36,13536.03,15.57,7,7.0069,First build · part and plate,What the coupons are for,list,
+3:45:51,13551.6,16.5,7,7.0070,First build · part and plate,"The used disc: skim, blast, reuse",list,
+3:46:08,13568.1,20.13,7,7.0071,First build · part and plate,Powder reuse: limits and tests,list,
+3:46:28,13588.23,16.93,7,7.0072,First build · part and plate,Waste: fines under oil,list,Open with EHS: the passivation method and who takes the waste
+3:46:45,13605.17,18.97,7,7.0073,First build · part and plate,The filter: when to change it,image,
+3:47:04,13624.13,13.73,7,7.0074,First build · part and plate,End of the day,list,
+3:47:17,13637.87,10.4,7,7.0075,Normal operation · bars in both orientations,Normal operation: tensile bars,title,
+3:47:28,13648.27,17.7,7,7.0076,Normal operation · bars in both orientations,Why both orientations,image,
+3:47:45,13665.97,20.1,7,7.0077,Normal operation · bars in both orientations,Three blanks in a row,image,
+3:48:06,13686.07,19.6,7,7.0078,Normal operation · bars in both orientations,The tall build's powder: one fill,image,Not drawn yet: the tall module's MK-41 hopper (an estimate of about 275 cm³)
+3:48:25,13705.67,20.37,7,7.0079,Normal operation · bars in both orientations,10.6 hours: past a working day,image,Conflict: PR 562 pauses the tall build overnight; PR 505 allows no overnight build or hold
+3:48:46,13726.03,19.77,7,7.0080,Normal operation · bars in both orientations,The tall build on one cylinder,image,"Not shown yet: that the gas sheet recovers between scans, so the low flow can be turned on"
+3:49:05,13745.8,31.47,7,7.0081,Normal operation · bars in both orientations,The tall tube runs hot,image,
+3:49:37,13777.27,21.37,7,7.0082,Normal operation · bars in both orientations,Heat in the bars,list,
+3:49:58,13798.63,21.0,7,7.0083,Normal operation · bars in both orientations,Flat bars on the T3: one at a time,image,"Open with the industrial hygienist: a header for two cylinders, for three bars a build"
+3:50:19,13819.63,26.73,7,7.0084,Normal operation · bars in both orientations,The T3 hopper is short,table,Not settled: the T3's hopper against its build; one bar a build needs a third as much
+3:50:46,13846.37,15.57,7,7.0085,Normal operation · bars in both orientations,The T3's dose: the moving pulse,clip,
+3:51:01,13861.93,18.33,7,7.0086,Normal operation · bars in both orientations,Bars off the plate,list,Not asked yet: PF's wire EDM for the bars
+3:51:20,13880.27,7.47,7,7.0087,Swapping build modules,Swapping build modules,title,
+3:51:27,13887.73,15.1,7,7.0088,Swapping build modules,"What swaps, and what stays",image,
+3:51:42,13902.83,17.0,7,7.0089,Swapping build modules,"1 · Cool down, then clear the bed",image,Open: whether the lab's Nilfisk is listed for aluminum dust
+3:51:59,13919.83,17.5,7,7.0090,Swapping build modules,"2 · Release it, from above and below",image,Not cut yet: the bench's opening; 162 mm risers are the fallback
+3:52:17,13937.33,15.9,7,7.0091,Swapping build modules,3 · Lift it out,image,
+3:52:33,13953.23,14.2,7,7.0092,Swapping build modules,4 · The next module in,clip,
+3:52:47,13967.43,20.63,7,7.0093,Swapping build modules,5 · The plug names the module,image,
+3:53:08,13988.07,15.07,7,7.0094,Swapping build modules,ftctl's module registry,table,
+3:53:23,14003.13,16.07,7,7.0095,Swapping build modules,MODULE_MISMATCH: before anything moves,list,
+3:53:39,14019.2,16.8,7,7.0096,Swapping build modules,The tall module's seal limit: 200 °C,list,
+3:53:56,14036.0,24.2,7,7.0097,Swapping build modules,"6 · Home, then the purge and the flush",image,
+3:54:20,14060.2,12.7,7,7.0098,Swapping build modules,The rod's own pocket,image,
+3:54:32,14072.9,14.67,7,7.0099,Swapping build modules,7 · The module's own parts,table,
+3:54:47,14087.57,12.63,7,7.0100,The robot,FT-1 has no robot,list,
+3:55:00,14100.2,19.8,7,7.0101,The robot,Could an arm reach FT-1's hopper?,image,Not in FT-1's design: any robot step
+3:55:20,14120.0,15.83,7,7.0102,The robot,"The feed, in MuJoCo: motors only",clip,
+3:55:35,14135.83,18.43,7,7.0103,Wrap-up,The time ledger,table,
+3:55:54,14154.27,10.0,7,7.0104,Wrap-up,The biggest gaps in operation,list,
+3:56:04,14164.27,11.93,7,7.0105,Wrap-up,Next: maintenance,title,
+3:56:16,14176.2,18.73,8,8.0001,Chapter 8,Maintenance and failure recovery,title,
+3:56:34,14194.93,18.53,8,8.0002,Chapter 8,Where this chapter's numbers come from,list,
+3:56:53,14213.47,17.8,8,8.0003,Chapter 8,FT-1's first year: 59 % available as designed,image,
+3:57:11,14231.27,15.4,8,8.0004,Chapter 8,Most of the downtime is waiting for parts,image,
+3:57:26,14246.67,18.27,8,8.0005,Chapter 8,What the cap changes for service,list,"Not bought under the cap: most of the study's spares and all of its gauges (budget-35k, PR 562)"
+3:57:44,14264.93,9.4,8,8.0006,Scheduled service,The schedule at a glance,image,
+3:57:54,14274.33,16.07,8,8.0007,Scheduled service,"Daily: room O₂, the chiller, argon, the log",list,Not in the budget's total: the box gauge the HEPA's drop is read on (PR 506; PR 517 §3.3)
+3:58:10,14290.4,15.43,8,8.0008,Scheduled service,"Daily: shut down, and prove the chain",clip,
+3:58:25,14305.83,14.5,8,8.0009,Every build: before,Before each build: a fresh cover slide,clip,Not bought under the cap: the plan's stock of 20 cover slides
+3:58:40,14320.33,9.1,8,8.0010,Every build: before,Before each build: the blade's silicone cord,clip,
+3:58:49,14329.43,13.33,8,8.0011,Every build: before,Before each build: clear the piston gap,clip,
+3:59:02,14342.77,14.23,8,8.0012,Every build: before,"Before each build: dried powder, dose set for the lot",list,
+3:59:17,14357.0,16.0,8,8.0013,Every build: before,Before each build: the one argon cylinder,clip,Not bought under the cap: a transducer on the cylinder; the gauge is read by eye
+3:59:33,14373.0,28.67,8,8.0014,Every build: before,"Before each build: the chiller, under 3.5 bar",list,Not bought yet: the chiller (Boss CW-6000 or CW-5200) and loop R's booster and relief (Jan 4 list)
+4:00:01,14401.67,12.77,8,8.0015,Every build: before,Before each build: a bead-blasted plate,image,
+4:00:14,14414.43,13.43,8,8.0016,Every build: before,"Before each build: the right module, plugged in",image,
+4:00:27,14427.87,16.5,8,8.0017,Every build: before,Arming: what the supervisor checks,list,"Later under the cap: the input module (io-list P-10), so ftctl can't yet name the open contact"
+4:00:44,14444.37,15.93,8,8.0018,Every build: before,"The purge: a pressure-decay check, then O₂",list,"Not in the budget's total: a box gauge to read the decay (PR 506's Magnehelic; G6b later, PR 517)"
+4:01:00,14460.3,14.7,8,8.0019,Every build: during and after,During the build: what stops it,list,Later under the cap: the layer camera (MON1) and the window-ring thermocouple (MON6)
+4:01:15,14475.0,13.17,8,8.0020,Every build: during and after,"After the build: cool, recover, wipe down",list,
+4:01:28,14488.17,10.57,8,8.0021,Every build: during and after,Every stop gets a row in the downtime log,table,
+4:01:38,14498.73,15.03,8,8.0022,"Weekly, monthly, six-monthly","Weekly, or every 10 builds",list,
+4:01:53,14513.77,16.0,8,8.0023,"Weekly, monthly, six-monthly",Monthly: laser power into the dump,clip,
+4:02:09,14529.77,13.53,8,8.0024,"Weekly, monthly, six-monthly",Monthly: focus ladder and scanner grid,image,
+4:02:23,14543.3,19.37,8,8.0025,"Weekly, monthly, six-monthly","Monthly: O₂, leaks, heater leads, module plugs",list,"Later under the cap: the room O₂ monitor's bump-test kit (S23); until then, EHS's test gas"
+4:02:42,14562.67,12.43,8,8.0026,"Weekly, monthly, six-monthly",Every six months: the analyzer and the chiller,list,
+4:02:55,14575.1,17.97,8,8.0027,"Weekly, monthly, six-monthly",The filter change: when,clip,
+4:03:13,14593.07,19.83,8,8.0028,"Weekly, monthly, six-monthly",The filter change: the procedure,image,A draft: no HEPA change after an aluminum build until EHS answers its questions (PR 505)
+4:03:32,14612.9,18.33,8,8.0029,Servicing the new parts,The screw drive: keep the plate level,image,"Not settled: whether the rails keep the plate's tilt within the pass mark (PR 561, risk 9)"
+4:03:51,14631.23,16.13,8,8.0030,Servicing the new parts,"Swapping a module, cold",image,
+4:04:07,14647.37,18.5,8,8.0031,Servicing the new parts,"The module's seals: FKM, good to 200 °C",image,
+4:04:25,14665.87,18.57,8,8.0032,Servicing the new parts,The tall module's tube runs hot,image,
+4:04:44,14684.43,15.8,8,8.0033,Servicing the new parts,The cross-flow nozzle and collector,image,Not written yet: when and how to clean the nozzle's screens and the collector's baffle
+4:05:00,14700.23,22.6,8,8.0034,Servicing the new parts,"The chiller: fill, set, and its alarm",list,
+4:05:22,14722.83,17.67,8,8.0035,Servicing the new parts,The laser's 208 V circuit and its breaker,image,"Open with Facilities: the circuit is requested, not yet installed (work order of Dec 17)"
+4:05:40,14740.5,13.23,8,8.0036,Servicing the new parts,The scan controller board: what fails,image,
+4:05:53,14753.73,16.1,8,8.0037,Servicing the new parts,Reflashing the Pico 2,image,
+4:06:09,14769.83,21.03,8,8.0038,Servicing the new parts,Falling back to the RTC4,clip,
+4:06:30,14790.87,16.2,8,8.0039,Servicing the new parts,The piston's controller: the files disagree,image,"Files disagree: custom-pcbs' board (5 PCBs, 2 assembled), or the Teensy 4.1 (A11) budget-35k and PR 510 keep"
+4:06:47,14807.07,14.2,8,8.0040,Servicing the new parts,The used recoater: no encoder,clip,
+4:07:01,14821.27,14.07,8,8.0041,Spares under the cap,Spares bought now,list,
+4:07:15,14835.33,12.0,8,8.0042,Spares under the cap,The plan's spares: what waits (1 of 2),table,
+4:07:27,14847.33,12.2,8,8.0043,Spares under the cap,The plan's spares: what waits (2 of 2),table,
+4:07:39,14859.53,15.57,8,8.0044,When something fails,When something fails: hardware first,image,
+4:07:55,14875.1,14.0,8,8.0045,When something fails,"What the supervisor logs, and where",list,
+4:08:09,14889.1,16.77,8,8.0046,When something fails,"Hold and resume, now written",image,
+4:08:25,14905.87,17.1,8,8.0047,When something fails,Resuming a held build,list,
+4:08:42,14922.97,13.17,8,8.0048,"The faults, ranked","The faults, ranked by days down (1 of 2)",image,
+4:08:56,14936.13,10.93,8,8.0049,"The faults, ranked","The faults, ranked (2 of 2)",image,
+4:09:07,14947.07,18.13,8,8.0050,1 · First-year design faults,1 · First-year design faults,image,
+4:09:25,14965.2,17.67,8,8.0051,1 · First-year design faults,Risks that would show up as faults,table,
+4:09:42,14982.87,17.1,8,8.0052,"2 · Window, cover slide and lens",2 · A sooted cover slide,clip,
+4:09:59,14999.97,15.03,8,8.0053,"2 · Window, cover slide and lens",Window fouling: diagnose and fix,image,
+4:10:15,15015.0,12.0,8,8.0054,3 · The laser and its fiber,"3 · The laser loses power, or stops",clip,
+4:10:27,15027.0,17.0,8,8.0055,3 · The laser and its fiber,The laser: diagnose,list,
+4:10:44,15044.0,12.57,8,8.0056,3 · The laser and its fiber,"The laser: fix, and what it costs",image,
+4:10:56,15056.57,17.33,8,8.0057,3 · The laser and its fiber,Back reflection into the fiber,clip,"Open with IPG: the back-reflection trip level of this unit (PR 561, LAS-18 and LAS-19)"
+4:11:13,15073.9,14.6,8,8.0058,4 · The scan head and its controller,4 · The scan head and its controller,clip,
+4:11:28,15088.5,14.7,8,8.0059,4 · The scan head and its controller,Scan head: diagnose and fix,image,
+4:11:43,15103.2,17.37,8,8.0060,4 · The scan head and its controller,The scan board's own faults,image,Not run on hardware yet: the Pico 2 XY2-100 controller (PR 556); the Jan 12 bench gate decides
+4:12:00,15120.57,15.63,8,8.0061,"5 · Gas: leaks, sensors, argon",5 · Gas: O₂ climbs during a build,image,
+4:12:16,15136.2,12.57,8,8.0062,"5 · Gas: leaks, sensors, argon",Leaks: find them with the pressure decay,clip,
+4:12:28,15148.77,15.47,8,8.0063,"5 · Gas: leaks, sensors, argon",O₂ sensing: one trace cell,clip,
+4:12:44,15164.23,18.0,8,8.0064,"5 · Gas: leaks, sensors, argon",Argon runs out mid-build,image,Not bought under the cap: a cylinder transducer or a changeover; a second cylinder needs EHS's OK
+4:13:02,15182.23,15.33,8,8.0065,"6 · The Pi, the boards and the software","6 · The Pi, the boards and the software",image,
+4:13:17,15197.57,13.73,8,8.0066,"6 · The Pi, the boards and the software",Software stops: diagnose and fix,image,"Later under the cap: the spare SD card and the spare Pi (recovery.md, PR 510)"
+4:13:31,15211.3,15.9,8,8.0067,7 · The filter,7 · The filter clogs,image,"Not bought under the cap: a pressure-drop gauge across the HEPA (G4b, PR 517)"
+4:13:47,15227.2,11.57,8,8.0068,8 · People and lockouts,8 · No trained operator free,image,
+4:13:58,15238.77,16.17,8,8.0069,8 · People and lockouts,After an incident: the plan,list,Drafts awaiting EHS: the incident plan and the dust hazard analysis (PR 505)
+4:14:14,15254.93,15.17,8,8.0070,9 · The piston and the modules,9 · The piston binds,image,
+4:14:30,15270.1,16.0,8,8.0071,9 · The piston and the modules,The piston: diagnose and fix,image,
+4:14:46,15286.1,23.7,8,8.0072,10 · Cooling: the chiller,"10 · The chiller stops, or pushes too hard",list,
+4:15:09,15309.8,15.23,8,8.0073,10 · Cooling: the chiller,Cooling: diagnose and fix,image,Not studied yet: the chiller in place of building water; the study's cooling rates are for the loop
+4:15:25,15325.03,14.47,8,8.0074,11 · Interlock trips,11 · An interlock trips mid-build,clip,
+4:15:39,15339.5,15.77,8,8.0075,11 · Interlock trips,Interlocks: find the open contact,image,Later under the cap: the input module (io-list P-10) that names the open contact
+4:15:55,15355.27,14.3,8,8.0076,12 · Powder and the feed,12 · Short feeds and bridging,clip,
+4:16:09,15369.57,13.67,8,8.0077,12 · Powder and the feed,The feed: diagnose and fix,image,"Later under the cap: the layer camera (MON1), so the spread is judged by eye"
+4:16:23,15383.23,13.53,8,8.0078,12 · Powder and the feed,Powder handling,list,
+4:16:36,15396.77,13.73,8,8.0079,13 · Heat,13 · A heater or thermocouple fails,clip,
+4:16:50,15410.5,15.27,8,8.0080,13 · Heat,"Heat: diagnose, fix, restart",image,
+4:17:05,15425.77,11.87,8,8.0081,14 · The recoater and its blade,"14 · Streaks, a crash, lost steps",clip,
+4:17:17,15437.63,16.5,8,8.0082,14 · The recoater and its blade,The recoater: diagnose and fix,image,Not designed yet: the breakaway blade mount and the cover over the stage
+4:17:34,15454.13,14.87,8,8.0083,15 · The box fan and the room,"15 · The box fan, and the room",clip,
+4:17:49,15469.0,13.97,8,8.0084,16 · Power loss mid-build,16 · The power goes out mid-build,image,
+4:18:02,15482.97,12.93,8,8.0085,16 · Power loss mid-build,After a power cut,list,Later under the cap: a UPS on the controls
+4:18:15,15495.9,12.53,8,8.0086,What is not settled,How much the estimates matter,table,
+4:18:28,15508.43,16.3,8,8.0087,What is not settled,What this chapter still lacks,list,"Not bought, approved, run or answered yet: the list on the left"
+4:18:44,15524.73,10.0,8,8.0088,What is not settled,Where the files disagree,list,
+4:18:54,15534.73,14.13,8,8.0089,What is not settled,How this chapter gets better,title,

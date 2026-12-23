@@ -1,0 +1,9 @@
+0:00:00 How to review this video
+0:05:13 1. Ordering, receiving and incoming tests
+0:46:36 2. Making parts
+1:20:05 3. Assembly, step by step
+2:01:17 4. Wiring and gas
+2:34:52 5. Installation in CB 154
+2:54:00 6. Testing and commissioning
+3:26:09 7. Operation
+3:56:16 8. Maintenance and failure recovery

@@ -1,33 +1,88 @@
-"""Chapter 5 of the every-step video (issue 476): Installation in CB 154.
+"""Chapter 5 of the every-step video (issue 476), v2: Installation in CB 154.
 
-Writes storyboard.json next to this file. The numbers on screen are read from the repo's own files where they live
-in a CSV or JSON (parts.csv, cooling/parts-loop.csv, analysis/out/fea/stability.json, cooling/out/sizing.json,
-cad/out/cooling-route.json, control/power-budget.csv); numbers that live only in prose are quoted from the Markdown
-file named in the beat's comment and in README.md. Each fact carries its tag (source, model, estimate, gap).
+v2 (2026-12-18, V2.md) updates v1's builder for the design as it now stands:
+- the bench: the one already in CB 154 if it passes PR 562's eight checks, with a 141 x 117 mm opening cut for the
+  BYU screw drive; the bought bench (B1, $769) only if it fails; the floor, not a fixed 60 Hz, sets the frame's target;
+- PR 500's answers to v1's gaps: the bench's assembly, torques and level tolerance, B7's drilling data, the lift plan
+  for the 50 kg laser, the laser's 208 V circuit A on a 20 A two-pole breaker (Facilities' Dec 17 walkthrough), the
+  cord and plug, inrush, leakage and fault current, and the chiller's hookup and commissioning;
+- the TEYU CW-6000DN chiller on its own circuit C in place of the building chilled-water loop (now later);
+- one argon cylinder, the third in CB 154's booth, once-through (the recirculating loop is later): PRs 562, 517, 506;
+- PR 561's assumptions audit (ranked risks on the cylinder rule, the chiller's pressure and circuit, the room O2),
+  and PR 505's lockout procedure (the disconnect as the laser's lockout point; the O2 monitor's power).
 
-    /tmp/venv/bin/python desktop-lpbf/fast-track/video/every-step/ch5/build_storyboard.py
-    /tmp/venv/bin/python desktop-lpbf/fast-track/video/every-step/ch5/make_assets.py      # the stills in assets/
+Every number on screen is read here from its file: the base's (desktop-lpbf/fast-track/...) or an open PR's at the
+head pinned in es.OPEN_PRS (es.pr_file). Numbers that live only in prose are pulled out of the Markdown with a regular
+expression, so the build fails if the file stops saying them. A beat that rests on an open PR lists it in "prs".
+
+    /tmp/venv/bin/python desktop-lpbf/fast-track/video/every-step/ch5/make_assets.py         # the charts in assets/
+    /tmp/venv/bin/python desktop-lpbf/fast-track/video/every-step/ch5/build_storyboard.py    # storyboard.json
 """
 from __future__ import annotations
 
 import csv
 import json
 import re
+import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 FT = HERE.parents[2]                                   # desktop-lpbf/fast-track
 REL = "desktop-lpbf/fast-track"
 A = f"{REL}/video/every-step/ch5/assets"
+sys.path.insert(0, str(HERE.parent))
+import es  # noqa: E402
+
+B562 = "desktop-lpbf/fast-track/build-modules/"
+I500 = "desktop-lpbf/fast-track/install/"
+
+
+def prf(pr, rel):
+    return es.pr_file(pr, rel)
+
+
+def rx(text, pat, grp=1):
+    """A group of a regex in a file's text; fails loudly if the file no longer says it."""
+    m = re.search(pat, text, re.S)
+    assert m, f"not found: {pat}"
+    return m.group(grp)
+
+
+def num(text, pat, grp=1):
+    return float(rx(text, pat, grp).replace(",", ""))
+
 
 # ------------------------------------------------------------------------------------------------ the sources
 PARTS = {r["id"]: r for r in csv.DictReader(open(FT / "parts.csv"))}
-LOOP = {r["id"]: r for r in csv.DictReader(open(FT / "cooling/parts-loop.csv"))}
+P562 = {r["id"]: r for r in csv.DictReader(open(prf(562, "desktop-lpbf/fast-track/parts.csv")))}
+ADDS = {r["add_id"]: r for r in csv.DictReader(open(FT / "budget-35k/adds.csv"))}
+ADDS500 = {r["add_id"]: r for r in csv.DictReader(open(prf(500, "desktop-lpbf/fast-track/budget-35k/adds.csv")))}
+ADDS562 = {r["add_id"]: r for r in csv.DictReader(open(prf(562, "desktop-lpbf/fast-track/budget-35k/adds.csv")))}
 STAB = json.load(open(FT / "analysis/out/fea/stability.json"))
 SIZE = json.load(open(FT / "cooling/out/sizing.json"))
-ROUTE = json.load(open(FT / "cad/out/cooling-route.json"))
-POWER = list(csv.DictReader(open(FT / "control/power-budget.csv")))
-MAST = json.load(open(FT / "analysis/out/fea/struct-mast.json"))
+COOL = (FT / "cooling/README.md").read_text()
+BUDGET = (FT / "budget-35k/README.md").read_text()
+README = (FT / "README.md").read_text()
+FAC = (FT / "day0/cb154-facility.md").read_text()
+FIT = json.loads(prf(562, B562 + "cad/out/fit.json").read_text())
+MOD = json.loads(prf(562, B562 + "out/modules.json").read_text())
+R562 = prf(562, B562 + "README.md").read_text()
+I5 = prf(500, I500 + "README.md").read_text()
+POWER_MD = prf(500, I500 + "power.md").read_text()
+PJ = json.loads(prf(500, I500 + "out/power.json").read_text())
+CHW = prf(500, I500 + "chilled-water.md").read_text()
+CHJ = json.loads(prf(500, I500 + "out/chiller.json").read_text())
+LIFT = prf(500, I500 + "laser-lift.md").read_text()
+BASM = prf(500, I500 + "bench-assembly.md").read_text()
+MAST5 = json.loads(prf(500, "desktop-lpbf/fast-track/analysis/out/fea/struct-mast.json").read_text())
+PB5 = {r["circuit"].split(":")[0]: r for r in csv.DictReader(open(prf(500, "desktop-lpbf/fast-track/control/power-budget.csv")))
+       if r["circuit"].endswith("TOTAL")}
+AUDR = prf(561, "desktop-lpbf/fast-track/assumptions-audit/README.md").read_text()
+AUD = {r["id"]: r for r in csv.DictReader(open(prf(561, "desktop-lpbf/fast-track/assumptions-audit/assumptions.csv")))}
+GAS506 = prf(506, "desktop-lpbf/fast-track/wiring/GAS.md").read_text()
+GASMON = prf(517, "desktop-lpbf/fast-track/gas-monitoring/README.md").read_text()
+SUPPLY = prf(517, "desktop-lpbf/fast-track/supply/README.md").read_text()
+LOTO = prf(505, "desktop-lpbf/fast-track/procedures/06f-lockout-tagout.md").read_text()
 
 
 def money(lo, hi=None, nd=0):
@@ -38,18 +93,12 @@ def money(lo, hi=None, nd=0):
     return f"${f(lo)}" if abs(hi - lo) < 0.005 else f"${f(lo)}–{f(hi)}"
 
 
-def part_cost(pid, nd=0):
-    r = PARTS[pid]
+def part_cost(pid, nd=0, src=PARTS):
+    r = src[pid]
     return money(r["unit_low"], r["unit_high"], nd)
 
 
-def loop_cost(wid, nd=0):
-    r = LOOP[wid]
-    return money(float(r["unit_usd"]) * float(r["qty"] or 1), nd=nd)
-
-
 def margin(item_start, check_start):
-    """A row of stability.json (ft_stability.py): its margin and verdict."""
     for r in STAB["rows"]:
         if r["item"].startswith(item_start) and r["check"].startswith(check_start):
             return r
@@ -61,8 +110,8 @@ def m(item_start, check_start):
     return f"{r['margin']:.2f} ({r['verdict']})"
 
 
-ITEMS = STAB["extra"]["items"]
 ASSY = STAB["extra"]["assembly"]
+ITEMS = STAB["extra"]["items"]
 
 
 def item_kg(start):
@@ -72,24 +121,181 @@ def item_kg(start):
     raise KeyError(start)
 
 
-SEC = SIZE["secondary"]["water_cooled"]
-DES = SIZE["design"]
-ATOM = SIZE["atomizer"]
-RIDE = {r["case"]: r for r in SIZE["ride_through"]}
-PRIM = SIZE["primary"]
-INS = SIZE["insulation"]
-DEW = SIZE["dew_point"]
-
-
-def power_total(circ):
-    for r in POWER:
-        if r["circuit"] == f"{circ}: TOTAL":
-            return r
-    raise KeyError(circ)
-
-
 def mast_first(run):
-    return MAST["runs"][run]["freqs_hz"][0]
+    return MAST5["runs"][run]["freqs_hz"][0]
+
+
+# ---- numbers pulled once, used in several beats
+OPEN_W, OPEN_D = FIT["bench"]["fitted_opening"]["size_mm"]
+MOTOR_MM = max(r["depth_below_bench_top"] for r in FIT["bench"]["below_bench_top"])
+FRAME_CLR = FIT["bench"]["frame_clearance_below_top"]
+RISER = FIT["bench"]["riser_needed_for_no_cut_mm"]
+CLEAR_BELOW = num(R562, r"with about (\d+) mm clear below")
+B0004 = num(R562, r"If the bench fails 1-5, buy B0004 \(\$(\d+)\)")
+A44 = ADDS562["A44"]
+BENCH_ROWS = {r["f_n"]: r for r in MOD["bench"]}
+CA = PJ["circuit_a"]
+MAINS = PJ["mains"]
+FAC_COST = rx(POWER_MD, r"for about (\$[\d,]+) and a day of work")
+LBL_LO = CA["laser"]["label_v"][0]
+DROPS = {(r["branch_ft"], r["branch_awg"]): r for r in CA["voltage"]["drops"]}
+P6 = CHJ["pumps"]["0.6 kW, 4 bar, 75 L/min"]
+P37 = CHJ["pumps"]["0.37 kW, 2.7 bar, 75 L/min"]
+GAUGE = CHJ["inputs"]["gauge_set_bar"]
+BR = CHJ["inputs"]["branches_lpm"]
+HEAD = CHJ["head_lpm_at_2.3_bar"]
+FILL = CHJ["timed_fill"]
+CHIL_KW = num(COOL, r"TEYU CW-6000DN\]\([^)]*\) \| ([\d.]+) kW")
+CHIL_A = rx(COOL, r"\| ([\d.]+–[\d.]+ A), 110 V: a dedicated 20 A circuit")
+ROOM_KW = rx(COOL, r"\*\*([\d.–]+) kW\*\*, [\d.–]+ kW at peak")
+LOOP_KW = rx(COOL, r"\*\*([\d.]+) kW\*\* \(the pump\)")
+A06, A21 = ADDS["A06"], ADDS["A21"]
+LOOP_LATER = num(BUDGET, r"\| L10w \| \d+ \| \$([\d,]+) \|")
+RWL = num(LIFT, r"Recommended weight limit per person\*\* \| \| \*\*([\d.]+) kg")
+LI = num(LIFT, r"\*\*Lifting index\*\*, 25 kg each \| \| \*\*([\d.]+)\*\*")
+CART = rx(LIFT, r"lists at about (\$\d+)")
+PUSH = num(LIFT, r"That takes about (\d+) N")
+LVL = rx(BASM, r"level within ([\d.]+) mm/m along and across")
+TWIST = rx(BASM, r"corners in one plane within ([\d.]+) mm")
+FLAT = rx(BASM, r"flat within ([\d.]+) mm under the machine")
+REG = rx(GAS506, r"Set to (\d+) psig and \*\*locked\*\*")
+RELIEF = rx(GAS506, r"A \*\*(\d+) psig line relief\*\*")
+CAP_SLPM = rx(GAS506, r"([\d.]+) std L/min of argon at 30 psig in Provo, which is ([\d.]+) L/min in the box")
+CAP_BOX = rx(GAS506, r"([\d.]+) std L/min of argon at 30 psig in Provo, which is ([\d.]+) L/min in the box", 2)
+OX6 = rx(R562, r"The OX-6\s+\(S4, (\$[\d.,]+)\)")
+EHS23 = AUD["EHS-23"]["value"]
+BOOTH1 = float(re.findall(r"([\d.]+) \(", EHS23)[0])
+GAS32 = AUD["GAS-32"]["value"].split(" ")[0]
+O2H = AUD["GAS-29"]["value"]
+BUILDS = {(b["module"], b["bars"], b["stage"]): b for b in MOD["builds"]}
+
+
+# ---- v2.1 (2026-12-22): PR 294's branch after the Dec 18 buys and the Dec 19 rubber-duck review, pinned at es.BASE21.
+# A beat that uses these carries "v21". The review's section numbers are its §.
+def bf(rel):
+    return es.base_file("desktop-lpbf/fast-track/" + rel)
+
+
+REV = " ".join(bf("shop/rubber-duck-dec18.md").read_text().split())   # whitespace collapsed: wrapped prose reads
+BOUGHT = {r["row"]: r for r in csv.DictReader(open(bf("budget-35k/bought.csv")))}
+JAN4 = list(csv.DictReader(open(bf("shop/out/jan4.csv"))))
+LAYR = bf("cooling/out/layouts.md").read_text()
+BUD21 = " ".join(bf("budget-35k/README.md").read_text().split())
+
+
+def j4(row, part=""):
+    """A line of the Jan 4 list by its row (and part number), e.g. j4("A36")."""
+    hits = [r for r in JAN4 if r["row"] == row and r["part_number"].startswith(part)]
+    assert len(hits) == 1, (row, part, len(hits))
+    return hits[0]
+
+
+def rr(pat):
+    """The groups of a regex in the review (§ numbers in the beats' titles)."""
+    mm = re.search(pat, REV)
+    assert mm, f"not in the review: {pat}"
+    return mm.groups()
+
+
+# §1's middle case (model): S1's checks, S2's full power, FT-0's first tracks, FT-1's first coupons
+MID = rr(r"\| \*\*middle: placed Tue Jan 5, middle leads\*\* \| \*\*(\w+ \w+ \d+)\*\* \| \*\*(\w+ \w+ \d+)\*\* \| "
+         r"\*\*(\w+ \w+ \d+)\*\* \| \*\*(\w+ \w+ \d+)\*\* \|")
+FT0_BOX, FT0_PURGE = rr(r"FT-0 in the box (\w+ \w+ \d+), then purge and heat (\w+ \w+ \d+)")
+COOL_BY = rr(r"\| Middle case: orders placed Jan 4–5, middle lead times \| [^|]+ \| (\w+ \w+ \d+)")[0]
+BOOT_IF = rr(r"If it is after (\w+ \w+ \d+), find another 208/240 V receptacle on campus for a one-hour boot test")[0]
+assert rr(r"(\*\*requested, no date\*\*)")
+# §5: the chiller and loop R
+CW6_SKU, CW6_W, CW6_KW = rr(r"\*\*Boss CW-6000 \(SKU (\d+)\)\*\*, if Boss ships the 110 V DH or DI \| ([\d,]+) W "
+                            r"\(vendor, Boss\); ([\d.]+) kW \(vendor, TEYU\)")
+CW6_A = rr(r"DH ([\d.]+)–([\d.]+) A, DI ([\d.]+)–([\d.]+) A \(vendor, TEYU\); with the booster ([\d.]+) A on C, or "
+           r"([\d.]+) A with the booster on another receptacle \(row F\)")
+DN_LO, DN_HI, CW6_USD = rr(r"\*\*A DN is ([\d.]+)–([\d.]+) A: no\*\* \| \$([\d,]+) \(vendor\)")
+CW5 = rr(r"\*\*Boss CW-5200 110 V \(SKU (\d+)\)\*\*: the item A06 actually priced \| ([\d.]+) kW \(vendor, TEYU\) \| "
+         r"[^|]+ \| DH ([\d.]+)–([\d.]+) A, DI ([\d.]+)–([\d.]+) A \(vendor, TEYU\); ([\d.]+) A with the booster\. Yes "
+         r"\| \$(\d+) \(vendor\)")
+LOAD_TYP, LOAD_HI = rr(r"The load is ([\d.]+–[\d.]+) kW typical and ([\d.]+) kW at the upper bound")
+CAP_OVER, CAP_LEFT = rr(r"the CW-6000 puts the plan about \$(\d+) over the \$35,000 cap, and the CW-5200 leaves about "
+                        r"\$(\d+)")
+HEAD_W = rr(r"Its ([\d]+)–([\d]+) W at 1\.0 L/min warms the water ([\d.]+)–([\d.]+) K")
+FS380 = rr(r"It closes on rising flow between ([\d.]+) and ([\d.]+) L/min and opens on falling flow between ([\d.]+) "
+           r"and ([\d.]+) L/min")
+GPM1 = rr(r"it closes anywhere from ([\d.]+) to ([\d.]+) L/min")
+BOOST_Q, BOOST_RISE = rr(r"the booster's whole ([\d.]+) L/min goes through the relief, and the relief rises "
+                         r"(\d+–\d+) %")
+KENTEK_LPM, KENTEK_PSI, KENTEK_BAR = rr(r"3/4 gpm \(([\d.]+) L/min\) for 201–500 W .*? \| (\d+) psi \(([\d.]+) bar\) "
+                                        r"maximum \(vendor\)")
+ALARM_A, ALARM_V = rr(r"TEYU gives both NO and NC contacts, under (\d+) A and (\d+) V \(vendor\)")
+LOG_MIN, LOG_W, LOG_C = rr(r"log the chiller's water temperature for (\d+) minutes at (\d+) W\. If it passes (\d+) °C")
+IPG_LO, IPG_HI = rr(r"3\.5 L/min minimum \(vendor, YLR-500-WC sheet\) \| ([\d.]+) min, ([\d.]+) max bar on a gauge at "
+                    r"the laser's INPUT")
+DRY_MIN = rr(r"Procon allows about (\d+) minutes dry")[0]
+RELAY_A, MOTOR_A = rr(r"Digital Loggers IoT Power Relay v2 \(3–60 V DC control input, (\d+) A breaker; the Marathon "
+                      r"draws ([\d.]+) A\)")
+TELL_A, TELL_DN = rr(r"Tell Facilities the chiller now draws at most about ([\d.]+) A, not the CW-6000DN's ([\d.]+) A in "
+                     r"the work order")
+TUBE6, TUBE8 = (float(x) for x in rr(r"([\d.]+) bar in 6 mm tube \(4 mm bore\); - ([\d.]+) bar in 8 mm tube"))
+SL_DP, SL_Q = rr(r"SCANLAB's \"< ([\d.]+) bar at (\d+) l/min\" fits 8 mm better")
+HEAD_IN = rr(r"The head arrives (Dec \d+–\d+): measure the push-ins then")[0]
+assert rr(r"(21-25 °C); 1\.5-3\.5 bar and ≥ 3\.5 L/min on the YLR-500-WC sheet")      # IPG's window, as the beats say it
+assert rr(r"(needle valve and a spinner flow indicator \| sets about 1 L/min)")       # the head's branch
+assert rr(r"(4\.6 L/min or more, swap in the 1)")                                     # the 1.0 gpm switch
+assert "ruled out on Dec 18" in BUD21 and "Cloudray's CW-6000DN draws up to 16.3 A and isn't in stock" in BUD21
+
+
+def lay_row(crack):
+    """layouts.md: (L/min at the laser, bar at its inlet) on loop R for laser drops 0.6, 0.9, 1.2, 1.5, 2.0 bar."""
+    mm = re.search(r"\| TEYU chiller \+ Procon booster, relief cracking at %s bar \| R laser alone, head on a 1 L/min "
+                   r"branch, dump apart \| any \|(.*?)\|\s*$" % re.escape(crack), LAYR, re.M)
+    assert mm, crack
+    return [(float(q), float(p)) for q, p in re.findall(r"([\d.]+) @ ([\d.]+)", mm.group(1))]
+
+
+R24, R31 = lay_row("2.4"), lay_row("3.1")                 # drops 0.6, 0.9, 1.2, 1.5, 2.0 bar
+DEAD = rx(LAYR, r"crack 2\.4 bar, rise 10 %: ([\d.]+) bar at the laser; crack 2\.4 bar, rise 20 %: ([\d.]+) bar at the "
+                r"laser; crack 3\.1 bar, rise 10 %: ([\d.]+) bar at the laser; crack 3\.1 bar, rise 20 %: ([\d.]+) bar at the laser", 0)
+DEAD = re.findall(r"([\d.]+) bar at the laser", DEAD)    # 2.4 bar: 10 %, 20 %; 3.1 bar: 10 %, 20 %
+assert DEAD == ["2.64", "2.88", "3.41", "3.72"], DEAD
+TAP_BAR, TAP_BAR15, TAP_REG_BAR, TAP_REG_PSI = (rx(LAYR, r"total ([\d.]+) bar \(([\d.]+) with the estimates 1\.5 x\)\. An "
+                                                          r"adjustable regulator set to ([\d.]+) bar \((\d+) psi\)", g_)
+                                                       for g_ in (1, 2, 3, 4))
+TAP_K = rx(LAYR, r"400 W warms the water ([\d.]+) K")
+TAP_L = rx(LAYR, r"a 10 min check uses about (\d+) L")
+# the Jan 4 list's loop R lines (prices as the list gives them)
+A36, A37, A39, A40 = j4("A36"), j4("A37"), j4("A39"), j4("A40")
+STRAINER, GAUGES = j4("new (cooling)", "VYSS1"), j4("new (cooling)", "G25-SL60")
+ROTA, RELAY = j4("new (cooling)", "4350K47"), j4("new (cooling)", "Digital Loggers")
+A41 = j4("A41")
+TAPKIT = next(r for r in JAN4 if r["row"] == "new (cooling)" and r["item"].startswith("The dump's tap-water kit"))
+L11 = j4("L11 (B0332)")
+A06, A06ALT, A21N = j4("A06"), j4("A06 alt"), j4("A21")
+CHILL_BY = rx(A06["note"], r"Latest order (\w+ \w+ \d+)")
+assert CHILL_BY.split()[1] == "Jan", CHILL_BY
+CHILL_SAY = "January " + CHILL_BY.split()[-1]                       # "Wed Jan 6" -> "January 6" in narration
+S1_FRAME = rr(r"S1's frame \(12 h\) and the cabinet wiring \(9 h\) can both start (Jan \d+)")[0]
+CORD = j4("L1 (new)", "PPA00017")
+PLUG20 = j4("L1 (PR 500 A494-7)")
+ROTA_RANGE = rx(ROTA["item"], r"\(([\d.]+-[\d.]+) L/min\)")
+assert "35 psi (2.4 bar)" in A39["item"], A39["item"]
+# §8: the laser's cord; §9: the laser comes as a parcel
+CORD_A, CORD_AWG = rr(r"A C13 cord is rated (\d+) A at most \(L-com's PPA00017-6FT: \d+ A, (\d+) AWG\)")
+L1B = BOUGHT["L1"]
+assert "UPS, not LTL freight" in L1B["arrives_note"], L1B["arrives_note"]
+LASER_LB = rr(r"IPG YLR-400-SM-EOS laser, used, about \*\*(\d+) lb\*\* \| OCO Industrial, El Paso; \*\*UPS parcel\*\*, "
+              r"not freight")[0]
+LASER_WIN = rr(r"\| (Jan \d+-\d+) \(OCO's 30 days, with an RMA\)")[0]
+MISS_N = {"three": 3}[rr(r"After (three) attempts it goes back to the seller")[0]]
+INHIB = rr(r"holds the inhibitor \(about \$(\d+)\) until the laser's manual says")[0]
+assert "35 psi, not 45" in A39["note"], A39["note"][:120]          # 5.0044: "was 45 psi"
+assert "The dock is for the Jan 4 list's freight: the bench (B1), and the chiller if it ships LTL" in REV
+
+
+def dmd(iso):
+    """2026-12-28 -> Dec 28."""
+    import datetime as _dt
+    return _dt.date.fromisoformat(iso).strftime("%b %-d")
+
+
+L1_IN = f"{dmd(L1B['arrives_low'])}–{dmd(L1B['arrives_high'])[4:]}"     # Dec 28–31
 
 
 # ------------------------------------------------------------------------------------------------ helpers
@@ -118,6 +324,10 @@ def img(path, caption="", full=False):
     return v
 
 
+def a(name, caption="", full=False):
+    return img(f"{A}/{name}", caption, full)
+
+
 def lst(title, rows, full=False):
     v = {"type": "list", "title": title, "rows": rows}
     if full:
@@ -141,9 +351,15 @@ def title(text, sub=""):
 BEATS = []
 
 
-def beat(section, heading, say, visual, facts=(), gap="", min_s=None):
-    b = {"id": f"5.{len(BEATS) + 1:04d}", "section": section, "heading": heading, "say": say, "visual": visual,
-         "facts": list(facts), "gap": gap}
+def beat(section, heading, say, visual, facts=(), gap="", min_s=None, prs=(), v21=None):
+    """v21: "changed" or "new" for a beat v2.1 changed or added (a blue badge in its header)."""
+    b = {"id": f"5.{len(BEATS) + 1:04d}", "section": section, "heading": heading, "say": " ".join(say.split()),
+         "visual": visual, "facts": list(facts), "gap": gap}
+    if v21:
+        assert v21 in ("changed", "new"), v21
+        b["v21"] = v21
+    if prs:
+        b["prs"] = sorted(set(prs))
     if min_s:
         b["min_s"] = min_s
     BEATS.append(b)
@@ -153,1004 +369,902 @@ def beat(section, heading, say, visual, facts=(), gap="", min_s=None):
 # --- opening ------------------------------------------------------------------------------------------------
 S0 = "Opening"
 beat(S0, "Installation in CB 154",
-     (('Chapter 5: installation in CB 154. It connects FT-1 to the room and the building. Anything still '
-     'open with Facilities, the LSO or EHS shows as a gap.')),
-     title("Installation in CB 154",
-           "The bench and its anchors, the fiber mast, building chilled water, the circuits and the room's safety "
-           "kit. Every open question is shown as a gap."), min_s=8)
+     "Chapter five: installation in CB 154. It ties FT-1 to the room and the building: the bench, the laser's lift, "
+     "the circuits, the chiller and the argon cylinder. Anything still open with Facilities, EHS or the LSO shows "
+     "as a red gap.",
+     title("5 · Installation in CB 154",
+           "The bench and its opening, anchoring, the lift, the 208 V circuit, the chiller, the cylinder. Every open "
+           "question is shown as a gap."), min_s=8)
 
-beat(S0, "When these steps happen, against the build",
-     ((("FT-1 is built on this bench, in this room, so these steps weave through chapter 3's build. The bench"
-     ' is anchored first; power and water come before the laser first emits.'))),
-     tbl("Installation steps and when they happen (mock schedule)", ["Step", "When"],
-         [["Requests to the LSO, EHS, Facilities", "day 0"],
-          ["Measure the room; the electrician's visit", "week 0–1"],
-          ["Bench in, leveled, anchored (B1, B7)", "before S1's first bolt"],
-          ["Frame held to the bench (B2, B3, B10)", "S1, once the frame is level"],
-          ["Laser on the bench and chocked (B4, B8)", "S1"],
-          ["Cabinet stand plates and table (B9)", "S1, before the cabinet hangs"],
-          ["Fiber mast: base plate, wall tie (B5)", "S1"],
-          ["Circuit A live; LSO approval", "end of week 2"],
-          ["Water: loop (or chiller) running", "before the laser emits, S2"],
-          ["Signs and safety kit; argon; powder", "S2; week 3; week 4"]],
-         ["estimate"] * 10), min_s=11)
+beat(S0, "What changed since v1",
+     "Since the first version, almost every installation step changed. The bench is the room's own, if it passes, with an "
+     "opening cut for the build drive. A chiller on its own loop replaces the building water loop, and it isn't bought "
+     "yet. The laser comes as a parcel, gets a 208 volt circuit that Facilities is adding, and FT-1 has one argon "
+     "cylinder.",
+     tbl("Installation, v1 against v2.1", ["", "v1 (Dec 13)", "v2.1 (now)"],
+         [["Bench", "buy Global's 72 × 36 in. bench", "CB 154's own, if it passes 8 checks"],
+          ["Bench top", "through-bolts only", f"+ a {OPEN_W:.0f} × {OPEN_D:.0f} mm opening for the drive"],
+          ["Frame target", "60 Hz head-to-bed", "set by the floor: 25–40 Hz"],
+          ["Laser circuit", "208/240 V, 15 A, requested", f"208 V two-pole; a C13 cord, {CORD_A} A at most"],
+          ["Cooling", "building chilled-water loop", "loop R: a 110 V TEYU + booster (not bought)"],
+          ["Argon", "two cylinders on a stand", "one cylinder, the booth's third spot"],
+          ["The laser comes", "not planned", f"a UPS parcel, about {LASER_LB} lb, then a lift cart"],
+          ["Anchors, torques, level", "gaps", "answered (PR 500)"]],
+         ["source"] * 8), min_s=11, prs=[562, 500, 517], v21="changed")
 
-# cb154-facility.md: room size from the public floor plan, R4939, the enclosure air; the atomizer's needs
-beat(S0, "CB 154: the lab's powder room",
-     (("CB 154 is the lab's powder room, with a 2026 enclosure and the gas atomizer inside. The floor plan "
-     'places no equipment, so every position here is assumed.')),
-     img(f"{REL}/img/cad-cooling.png", "The room as the CAD assumes it: the atomizer (gray), the bench, the skid"),
+# §1's middle case (model) for the build's dates; Facilities' circuit has no date (§8)
+beat(S0, "When these steps happen",
+     f"The order matters more than the dates. The bench and floor checks come first, because they decide the bench. "
+     f"The laser's 208 volt circuit has no date yet, and the laser needs it to boot, to show its guide beam for S1's "
+     f"checks, and for full power at S2. In the review's middle case S2 reaches full power on "
+     f"{MID[1].split(' ', 1)[1].replace('Jan', 'January')}, and first tracks follow on "
+     f"{MID[2].split(' ', 1)[1].replace('Jan', 'January')}.",
+     tbl("The installation's order (review §1, middle case: model)", ["Step", "When"],
+         [["Bench and floor checks (PR 562 §D)", "now"],
+          ["Facilities' walkthrough of CB 154", "Dec 17 (done)"],
+          ["Circuit A (208 V): the laser's boot needs it", f"no date; by {MID[0]} for S1"],
+          ["The laser lands (UPS parcel)", f"{L1_IN} (vendor)"],
+          ["Chiller and booster ordered", f"by {CHILL_BY}"],
+          ["Bench placed, cut, leveled, anchored", f"before S1's frame ({S1_FRAME})"],
+          ["Loop R filled and commissioned", f"by {COOL_BY}"],
+          ["S1 checks; S2 full power", f"{MID[0]}; {MID[1]}"],
+          ["Room O₂ monitor; then the cylinder", f"before FT-0's purge, {FT0_PURGE}"],
+          ["FT-0 first tracks; FT-1 first coupons", f"{MID[2]}; {MID[3]}"]],
+         ["source", "source", "gap", "source", "model", "model", "model", "model", "model", "model"]),
+     gap=f"No date yet: Facilities' 208 V circuit (the laser's boot, S1 by {MID[0]}, S2 by {MID[1]})",
+     min_s=10, prs=[562], v21="changed")
+
+beat(S0, "CB 154 as the design assumes it",
+     "In plan: the laser at the bench's left end, the machine in the middle over the drive's opening, the cabinet "
+     "on the right. The chiller stands on the floor, but where is not set yet, and neither is the wall behind the "
+     "bench.",
+     a("plan-v2.png"),
      [F("Room", "about 25.8 × 31.4 ft", "source"),
-      F("Renovation", "work order R4939 (2026)", "source"),
-      F("Enclosure air", "337–391 CFM, 15–18.5 changes an hour", "source"),
-      F("Atomizer", "400 V 3-phase, 32 A; about 300 kg", "source"),
-      F("Layout", "assumed: the plan places no equipment", "gap")],
-     "Not measured: the room's layout. The public floor plan places no equipment")
+      F("Enclosure air", rx(FAC, r"supplies ([\d–]+ CFM)") + ", MERV 13", "source"),
+      F("Bench top", "72 × 36 in., at 36 in.", "source"),
+      F("Wall gap", "146 mm (assumed)", "estimate"),
+      F("Opening", f"{OPEN_W:.0f} × {OPEN_D:.0f} mm, under the bed", "model"),
+      F("Chiller's place", "not set", "gap")],
+     "Not measured: the wall behind the bench, and where the chiller and the cylinder stand", prs=[562])
 
-# --- before the machine comes in ---------------------------------------------------------------------------
+# --- the requests ---------------------------------------------------------------------------------------------
 S1 = "Before it comes in"
-beat(S1, "Four requests go out on day 0",
-     ('Four requests go out on day 0, from a BYU account: to the LSO, to EHS and the Fire Marshal, to '
-     'Facilities, and to Purchasing. None has been sent yet.'),
-     lst("The day-0 requests (day0/README.md)",
-         [L("Laser safety (BYU Risk Management and Safety)", "the LSO"),
-          L("Aluminum powder and argon", "EHS, Fire Marshal"),
-          L("The laser's circuit; chilled water", "Facilities"),
-          L("Can eBay listings go on a purchasing card?", "Purchasing"),
-          L("Status: drafted in the repo, not sent", "gap", "gap")]),
-     [F("Who sends", "a person the lab names, from a BYU account", "source"),
-      F("When", "day 0", "estimate"),
-      F("Sent so far", "none", "gap")],
-     "Not sent yet: the LSO, EHS and Facilities requests (day0/README.md)")
+beat(S1, "Facilities walked CB 154 on Dec 17",
+     f"Facilities walked the room with the lab on December 17. A new 208 volt single-phase circuit is feasible "
+     f"before the end of the year, through an existing conduit, for about {FAC_COST} and a day of work. 240 volts "
+     f"would need a transformer, so 208 is the design voltage. The work order went in with no date, and the "
+     f"receptacle is still Facilities' pick.",
+     lst("Facilities' walkthrough (PR 500, power.md §2a; review §8)",
+         [L("A new 208 V single-phase circuit: feasible", "before the year's end", "source"),
+          L("It runs inside the enclosure, in an existing conduit"),
+          L("Cost and time (Facilities' estimate)", f"about {FAC_COST}, a day", "estimate"),
+          L("Outside the $35,000 hardware cap", "Facilities' work", "source"),
+          L("220 or 240 V would need a transformer: 208 V it is"),
+          L("Install date", "none given", "gap"),
+          L("Receptacle: L6-20R suggested; the review asks", f"15 A + L6-15R ({CORD_A} A cord)", "source"),
+          L("The room's 208 V twist-lock: in the sink's backsplash")]),
+     [F("Who", "Facilities, with the lab", "source"),
+      F("When", "2026-12-17", "source"),
+      F("Laser label", "1/N/PE 200–240 V, 10 A", "source"),
+      F("Design voltage", "208 V", "source"),
+      F("Date for the circuit", "not given yet", "gap")], min_s=8, prs=[500], v21="changed")
 
-beat(S1, "The LSO's request",
-     (('The LSO gets the laser data, the interlocks and the hazard numbers. We ask whether the closed '
-     'machine counts as Class 1, with open-box service on the guide laser only.')),
-     lst("Send, and ask (day0/README.md §1)",
-         [L("Send: the description, laser data, interlocks"),
-          L("Send: the hazard numbers (lso-numbers.md)"),
-          L("Ask: registration, SOP template, training"),
-          L("Ask: Class 1 in operation? which measurement?"),
-          L("Ask: open-box service on the guide laser only?"),
-          L("Ask: eyewear; is the room a controlled area?"),
-          L("Ask: NOTICE sign, or the lit door sign?")]),
-     [F("Laser", "IPG YLR-400-SM-EOS, used (L1)", "source"),
-      F("Output", "400 W CW at 1070 nm", "source"),
-      F("Class", "4, in a closed, interlocked box", "source"),
-      F("Needed by", "end of week 2", "estimate")],
-     min_s=8)
+beat(S1, "One work order, three things",
+     f"The request went on one work order: the laser's circuit on a 20 amp two-pole breaker, a lockable disconnect "
+     f"near the machine, and a dedicated 120 volt, 20 amp circuit for the chiller. It named the CW-6000DN, which is "
+     f"now ruled out, so Facilities needs two updates: the chiller draws about {float(TELL_A):.0f} amps at most, not "
+     f"{TELL_DN}, and the laser's C13 cord wants a 15 amp breaker, or the electrician's written OK on 20.",
+     a("pr500-one-line.png", "PR 500's power one-line as requested Dec 17: the chiller and the cord have changed since "
+       "(review §5, §8)", full=True),
+     gap=f"Tell Facilities: the chiller is now ≤ {TELL_A} A (not {TELL_DN}); a 15 A breaker for the C13 cord",
+     prs=[500], v21="changed")
 
-beat(S1, "The hazard numbers the LSO will check",
-     ((('The bare beam is hazardous out to about 10 km, and through the lens to over 100 m. So it stays '
-     'enclosed from fiber to plate, and eyewear needs optical density 5.3 or more.'))),
-     tbl("lso_numbers.py: 400 W, 1070 nm, M² 1.1, f = 254 mm", ["Quantity", "Value"],
-         [["Eye exposure limit, 10 s or more", "5.0 mW/cm²"],
-          ["Focused spot", "76 µm"],
-          ["Peak irradiance at focus", "1.8 × 10⁷ W/cm²"],
-          ["Hazard distance, collimated beam", "10.6 km"],
-          ["Hazard distance, through the f-theta lens", "162 m"],
-          ["Hazard distance, diffuse off powder (ρ 0.5)", "1.13 m"],
-          ["Eyewear optical density, direct 400 W", "≥ 5.3"],
-          ["Energy before the beam stops, 20 ms relay", "8.0 J"]],
-         ["model"] * 8), min_s=9)
+beat(S1, "The industrial hygienist's cylinder rule",
+     "The College's industrial hygienist allows at most two argon cylinders in the booth, not manifolded, without "
+     "asking first. The atomizer has two, so FT-1's is a third. Ask in writing, and mount the room's oxygen monitor "
+     "before FT-1's cylinder comes in.",
+     lst("Cylinders in CB 154 (PR 562 §C; PR 561 risk 1)",
+         [L("The rule (Oct 8 email)", "≤ 2 cylinders, not manifolded", "source"),
+          L("No dewar; no O₂ detection needed under that rule"),
+          L("The atomizer's cylinders in the booth", "2", "source"),
+          L("FT-1's one cylinder (B0247, qty 1 of 2)", "the third", "source"),
+          L("Ask: a third cylinder, not manifolded, with an OX-6"),
+          L("A fourth, on a header (T3, 3 bars)", "later", "source"),
+          L("If EHS says no: no FT-1 argon until one leaves", "", "")]),
+     [F("Status", "pending EHS, not answered", "gap"),
+      F("Room O₂ monitor", f"OX-6 (S4), {OX6}, now", "source"),
+      F("Asked by", "Sterling, Dec 17", "source")],
+     "Open with EHS: a third argon cylinder in the booth", min_s=9, prs=[562, 561, 517])
 
-beat(S1, "EHS and the Fire Marshal",
-     (("EHS has approved the lab's aluminum work; we ask them to confirm it covers FT-1's powder. We also "
-     'ask about the oxygen monitor, the cylinders, lockout, and a field evaluation.')),
-     lst("Ask EHS and the Fire Marshal (day0/README.md §2)",
-         [L("Confirm the approval covers FT-1's powder steps"),
-          L("The dust hazard analysis (NFPA 660, 2025)"),
-          L("Does the lab's powder reach the 5 lb notice line?", "5 lb", "source"),
-          L("A UL 2011 field evaluation before powder?"),
-          L("Respirators: required or voluntary; fit tests"),
-          L("O₂ sensor height for argon; who bump-tests it"),
-          L("Cylinders: does 'double fastened' mean two straps?"),
-          L("Lockout: is a locked plug enough?"),
-          L("A hot-work permit for laser melting?")]),
-     [F("Approval so far", "the lab's aluminum work", "source"),
-      F("Powder", "AlSi10Mg first, 20–63 µm", "source"),
-      F("Argon needed by", "week 3", "estimate"),
-      F("Powder needed by", "week 4", "estimate")],
-     "Open with EHS: field evaluation, O₂ sensor height, lockout rule, cylinder restraint", min_s=9)
+beat(S1, "What the LSO has asked for",
+     "The LSO's email of December 16 asked for an emission light, signs, written alignment and maintenance "
+     "procedures, training records, and lockout. PR 505 drafts them. Whether the closed machine counts as Class 1 "
+     "is not ruled yet.",
+     lst("The LSO's asks, Dec 16 (PR 561's audit; PR 505)",
+         [L("An emission light", "the panel lamp", "source"),
+          L("Signs", "S10, at the strip doors", "source"),
+          L("Written alignment and maintenance procedures", "P-06b, P-06d", "source"),
+          L("Alignment training and records", "P-06c", "source"),
+          L("Lockout and tagout", "P-06f", "source"),
+          L("Class 1 in operation", "not ruled", "gap"),
+          L("Interlocks as drawn", "PL c, not PL d (PR 500)", "model")]),
+     [F("Laser", "IPG YLR-400-SM-EOS, 400 W, 1070 nm", "source"),
+      F("LSO review", "5 working days (PR 505); risk if > 3 weeks", "estimate"),
+      F("Drafts", "PR 505, not approved", "source")],
+     "Open with the LSO: Class 1 in operation, and PL c with a daily proof test", min_s=8, prs=[561, 505, 500])
 
-beat(S1, "Facilities: the laser's own circuit",
-     ((('Facilities gets the circuit request: a dedicated 208 or 240 V, 15 A two-pole circuit at the bench, '
-     "with a lockable disconnect. The electrician matches the receptacle to the laser's cord."))),
-     lst("The request (day0/README.md §3; control/README.md §3)",
-         [L("A dedicated two-pole circuit at the bench", "208/240 V, 15 A", "source"),
-          L("Breaker no larger than IPG asks", "≤ 20 A", "source"),
-          L("Lockable disconnect within reach, marked as the laser's"),
-          L("Receptacle: from the laser's cord, on arrival", "gap", "gap"),
-          L("Send the chilled-water questions with it")]),
-     [F("Laser label", "1/N/PE 200–240 V AC, 10 A, 50/60 Hz", "source"),
-      F("Typical draw", "about 1.4 kW", "estimate"),
-      F("Needed by", "end of week 2", "estimate"),
-      F("In R4939", "no such circuit planned", "source")],
-     "Open with Facilities: the laser's 208/240 V two-pole circuit (none planned in R4939)")
+beat(S1, "Measure the room before anything is cut",
+     "Before anything is cut or drilled, measure the room: the wall behind the bench, the slab and what is buried "
+     "in it, the chiller's spot, the booth's third cylinder spot, and the room's temperature and humidity.",
+     lst("Measure on site (PR 500 §'Still open'; PR 562 §D; PR 561 day 0)",
+         [L("The wall behind the bench", "146 mm assumed", "estimate"),
+          L("The slab: thickness, grade, post-tension, buried lines", "", ""),
+          L("Is CB 154 at grade? (anchor margin 3.15 or 1.04)", "not checked", "gap"),
+          L("Where the chiller goes: floor space, airflow", "not set", "gap"),
+          L("The booth's third spot: a restraint at two heights?", "not checked", "gap"),
+          L("Where circuit A's receptacle and disconnect land", "Facilities", "gap"),
+          L("Room temperature and humidity at the bench", "a $15 hygrometer", "estimate"),
+          L("Floor vibration where the bench stands", "a phone, 60 s", "estimate")]),
+     gap="Not measured: the slab, the wall, the chiller's spot, the booth's third spot", min_s=9,
+     prs=[500, 562, 561])
 
-# cb154-facility.md, "Power planned in the renovation"; sourcing/2026-12-11-120v-lasers.md (the six NEMA 5-20)
-beat(S1, "What the renovation planned in CB 154",
-     ("The renovation planned the atomizer's 400 V supply and seven 120 V circuits. Nothing at 208 or 240 V"
-     ' for a laser, and all six 20 A instrument circuits are already assigned.'),
-     tbl("R4939's electrical sheet E1.0 (cb154-facility.md)", ["Equipment", "Supply", "Circuit"],
-         [["Atomizer (induction)", "400 V 3-phase, 32 A", "30 kVA transformer"],
-          ["Atomizer's heat exchanger", "230 V, 10 A, Type F", "1PA-3,5 (two-pole)"],
-          ["Planned 120 V metal printer", "120 V, NEMA 5-20", "1PA-12"],
-          ["Particle sizer", "120 V, NEMA 5-20", "1PA-14"],
-          ["Tensile tester", "120 V, NEMA 5-20", "1PA-10"],
-          ["Glovebox", "120 V, NEMA 5-20", "1PA-16"],
-          ["Explosion-proof vacuum", "120 V, NEMA 5-20", "1PA-4"],
-          ["Dehumidifier", "120 V, NEMA 5-20", "1PA-18"],
-          ["Counter", "120 V, GFCI", "1PA-20"],
-          ["FT-1's laser", "none planned", "—"]],
-         ["source"] * 9 + ["gap"]), min_s=11)
+# --- the bench --------------------------------------------------------------------------------------------------
+S2 = "The bench and its opening"
+beat(S2, "Which bench: CB 154's own, if it passes",
+     f"FT-1 goes on the bench already in CB 154 if it passes eight checks. It must be free, big enough, stiff to a "
+     f"knock, and able to take the drive's opening. If it fails the first five, buy the 72 by 36 inch bench, "
+     f"${B0004:.0f}.",
+     tbl("PR 562's checks on the CB 154 bench (§D; a phone and a tape, about 20 min)", ["#", "Check", "Pass if"],
+         [["1", "Is it free?", "not the atomizer's (the inventory found it in use)"],
+          ["2", "Top: material and thickness", "noted"],
+          ["3", "Size", "at least 60 × 30 in."],
+          ["4", "Frame and legs", "braced, leveling feet; anchored?"],
+          ["5", "Knock test (a phone's spectrum)", "first peak ≥ 15 Hz, rings < 0.5 s, no racking"],
+          ["6", "The floor, 60 s", "largest 20–60 Hz peak < 0.01 m/s²"],
+          ["7", "Room under the bed", f"{OPEN_W:.0f} × {OPEN_D:.0f} mm opening, {CLEAR_BELOW:.0f} mm clear below"],
+          ["8", "The cylinder spot", "a restraint at two heights"]],
+         ["source"] * 8),
+     [F("CB 154's bench", "already in the lab: $0", "source"),
+      F("If 1–5 fail", f"buy B0004, ${B0004:.0f}", "source"),
+      F("If 6 fails", "the frame, not the bench", "source"),
+      F("Checks done", "not yet", "gap")],
+     "Not done yet: the eight checks on CB 154's bench", min_s=10, prs=[562])
 
-beat(S1, "Three ways to get the laser's circuit",
-     (("Three ways: reuse the atomizer heat exchanger's two-pole circuit, which may be unused; add a new one"
-     " from the same panel; or a small panel off the atomizer's transformer, Facilities' call.")),
-     lst("Options (cb154-facility.md)",
-         [L("1. Reuse 1PA-3,5 if its Type F receptacle is unused"),
-          L("   change the receptacle, confirm the breaker"),
-          L("2. A new two-pole circuit from panel 1PA"),
-          L("3. A small panel on the transformer's secondary", "400Y/231 V", "source"),
-          L("   about 8 kVA spare of its 30 kVA", "8 kVA", "estimate")]),
-     [F("Panel 1PA", "most likely 208Y/120 V", "estimate"),
-      F("Across two poles", "208 V", "estimate"),
-      F("Atomizer's share", "about 22 of 30 kVA", "estimate"),
-      F("Who decides", "Facilities (a revision to R4939)", "source")],
-     "Open with Facilities: is 1PA-3,5 unused? 1PA's voltage, spare spaces, the breaker on 3,5")
+beat(S2, "The floor sets the frame's target",
+     "The old 60 hertz minimum is gone. What matters is how much the floor shakes at the frame's mode. A frame at "
+     "33.7 hertz, as drawn on this bench, is fine on a floor up to about 80 microns a second.",
+     a("floor.png"),
+     [F("Spot budget", "8–11 µm, 10 % of the spot", "model"),
+      F("25 Hz frame", f"floor ≤ {BENCH_ROWS[25.0]['floor_max_um_s']} µm/s", "model"),
+      F("33.7 Hz (as drawn)", f"floor ≤ {BENCH_ROWS[33.7]['floor_max_um_s']} µm/s", "model"),
+      F("40 Hz frame", f"floor ≤ {BENCH_ROWS[40.0]['floor_max_um_s']} µm/s", "model"),
+      F("The floor", "not measured", "gap")],
+     "Not measured: the floor's vibration where the bench stands", prs=[562])
 
-beat(S1, "Chilled water: the questions that decide it",
-     ('The chilled-water questions go with it. The first seven decide between a building-water loop and a '
-     'chiller: spare flow, supply temperature, pressure, shutdowns, the tap point, and who makes the '
-     'tie-in.'),
-     lst("Questions 1–7 (day0/chilled-water-questions.md)",
-         [L("1. Spare flow while the atomizer runs", "3–8 L/min", "source"),
-          L("2. Supply temperature, summer and winter"),
-          L("3. Minimum return temperature or ΔT"),
-          L("4. Supply-to-return pressure at the branch", "≥ 0.1 bar", "source"),
-          L("5. Plant shutdowns, notice, winter operation"),
-          L("6. The tap point: upstream of the atomizer's valves?"),
-          L("7. Who makes the tie-in; work order, time, cost")]),
-     [F("Atomizer draws", "15 L/min, 10 kW", "source"),
-      F("Laser loop, full load", "up to 2.5 kW", "model"),
-      F("Questions 8–12", "materials, treatment, metering, HVAC", "source"),
-      F("Answered", "none", "gap")],
-     "Open with Facilities: chilled-water questions 1–7, none answered", min_s=8)
+beat(S2, "The frame and the bench matter about equally",
+     "The bench costs ten to fifteen hertz whatever the frame. Welded steel gains twenty or more. PR 561's audit "
+     "notes three targets in three places; PR 562's floor-based one is the newest and most specific, so the video "
+     "uses it.",
+     a("frame-modes.png"),
+     [F("As drawn, on this bench", "33.7 Hz", "model"),
+      F("Welded steel, on this bench", "56.5 Hz", "model"),
+      F("New target", "≥ 25 / 33 / 40 Hz by floor", "model"),
+      F("Spread to scan", "≥ 0.3 s (0.5 s under 30 Hz)", "model"),
+      F("Base; PR 500", "60 Hz (superseded)", "source")],
+     min_s=8, prs=[562, 561, 500])
 
-beat(S1, "Measure the room before ordering",
-     ((('Then measure the room, because the design assumes it: the wall behind the bench, the slab, whether '
-     "it's at grade, the doorway, and where the atomizer stands."))),
-     lst("Measure on site (cb154-facility.md; fixturing.md §7)",
-         [L("The receptacle, the wall space beside it, the route"),
-          L("The wall behind the bench", "146 mm assumed", "estimate"),
-          L("What the enclosure's walls are made of", "gap", "gap"),
-          L("The slab's thickness and strength", "2,500 psi assumed", "estimate"),
-          L("Is CB 154 at grade? (sets the earthquake load)", "gap", "gap"),
-          L("The strip doors' size", "4 × 7 ft drawn", "estimate"),
-          L("The atomizer's place and its valves' height", "gap", "gap"),
-          L("Floor space under the bench", "gap", "gap")]),
-     gap="Not measured: wall, slab, grade, doorway, atomizer position (all assumed)", min_s=9)
+beat(S2, f"The drive needs a {OPEN_W:.0f} × {OPEN_D:.0f} mm opening",
+     f"The new build drive hangs under the bench top. Its motor reaches {MOTOR_MM:.0f} millimeters below the top, "
+     f"so the top needs a rectangular opening at least {OPEN_W:.0f} by {OPEN_D:.0f} millimeters, offset toward the "
+     f"drive's side.",
+     a("pr562-iso-below.png", "PR 562's CAD: FT-1 from below, the bench top translucent, cut for the drive"),
+     [F("Opening", f"{OPEN_W:.1f} × {OPEN_D:.1f} mm", "model"),
+      F("About the well's axis", "x −112 to +29, y ±59 mm", "model"),
+      F("Motor below the top", f"{MOTOR_MM:.0f} mm", "model"),
+      F("Clear below it", f"{CLEAR_BELOW:.0f} mm", "model"),
+      F("Motor to the bench frame", f"{FRAME_CLR:.0f} mm", "model"),
+      F("A Ø75 hole, or 60 mm risers", "clash", "model")],
+     prs=[562])
 
-beat(S1, "The gates, and when each must close",
-     ((('In the mock schedule, the LSO and circuit A close by week 2, so the laser is checked inside its '
-     '30-day return window. Argon needs EHS by week 3, powder by week 4.'))),
-     tbl("execution-plan.md §4.5 (mock schedule)", ["Gate", "Needed for", "By"],
-         [["LSO: registration, SOP, Class 1 plan", "the laser's first emission (S2)", "end of week 2"],
-          ["Facilities: circuit A, 208/240 V", "the laser's emission check", "end of week 2"],
-          ["Water: loop or chiller", "the laser's first emission", "before S2"],
-          ["EHS: O₂ alarm, argon, cylinders", "the first argon flow", "week 3"],
-          ["EHS, Fire Marshal: dust analysis, permit", "the first powder", "week 4"],
-          ["The laser's return window", "closes 30 days after delivery", "about week 6"]],
-         ["estimate"] * 6), min_s=8)
+beat(S2, "How deep each part of the drive hangs",
+     "Part by part: the rails and their bases pass through the top itself. The supports, the coupler and the "
+     "bracket go deeper, and the closed-loop motor deepest. Nothing may sit in the 160 millimeters below the "
+     "opening: no drawer, shelf or cross rail.",
+     a("drive-depth.png"),
+     [F("Bench top", "1-3/4 in. (44.5 mm) maple", "source"),
+      F("Deepest part", f"the motor, {MOTOR_MM:.0f} mm", "model"),
+      F("Clear below", f"{CLEAR_BELOW:.0f} mm", "model"),
+      F("Check", "no drawer, shelf or rail there", "source")],
+     prs=[562])
 
-# --- moving in ---------------------------------------------------------------------------------------------
-S2 = "Moving in"
-L1 = PARTS["L1"]
-beat(S2, "What comes into the room",
-     (f"Loaded, the bench carries about {ASSY['M']:.0f} kg. The heaviest single piece is the laser, about 50"
-     f" kg, which arrives by freight in a 100 lb crate."),
-     tbl("On the bench (stability.json, ft_stability.py)", ["Item", "Mass"],
-         [["Bench, with a lower shelf (est.)", f"{item_kg('bench'):.1f} kg"],
-          ["IPG laser, 6U chassis; crate 26 × 30 × 16 in.", f"{item_kg('IPG laser'):.0f} kg"],
-          ["Machine: gantry, base frame, box, head, stages", f"{item_kg('machine'):.0f} kg"],
-          ["Control cabinet on its stand and table", f"{item_kg('control cabinet'):.1f} kg"],
-          ["PC", f"{item_kg('PC'):.0f} kg"],
-          ["Gas panel", f"{item_kg('gas panel'):.0f} kg"],
-          ["Trace O₂ analyzer", f"{item_kg('trace O2'):.0f} kg"],
-          ["Fiber mast, boom, drop and reel", f"{item_kg('fiber mast'):.1f} kg"],
-          ["All of it", f"{ASSY['M']:.1f} kg ({ASSY['M'] / 0.45359237:.0f} lb)"]],
-         ["estimate", "source", "estimate", "model", "estimate", "estimate", "estimate", "model", "model"]),
-     [F("Laser crate", "100 lb, 26 × 30 × 16 in.", "source"),
-      F("Laser freight", "LTL, $300–600", "estimate"),
-      F("Heaviest lift", "the laser, about 50 kg", "source"),
-      F("Lift plan", "none in the repo", "gap")],
-     "Not planned: how the 50 kg laser is lifted onto the 36 in. bench", min_s=10)
+beat(S2, "Cutting the opening",
+     f"Mark the opening from the well's axis, with the machine's footprint taped on the top. If neither bench top "
+     f"may be cut, the fallback is six risers, {RISER:.0f} millimeters tall, which lower the frame's mode, so they "
+     f"come last.",
+     a("pr562-section-drive.png", "PR 562's section through the screw: the drive below the bench top (tan)"),
+     [F("Opening", f"{OPEN_W:.0f} × {OPEN_D:.0f} mm, through the top", "model"),
+      F("Tools, method", "not written", "gap"),
+      F("Fallback", f"6 risers, {RISER:.0f} mm (A44)", "model"),
+      F("Risers' cost", f"${float(A44['ext_usd']):.0f}, later", "source"),
+      F("Who decides", "the bench's owner (CB 154's)", "estimate")],
+     "Not written: how the opening is laid out and cut, and who may cut CB 154's bench", prs=[562])
 
-beat(S2, "Where everything stands",
-     ((('In plan: the bench 146 mm off the wall, the laser at the left, the machine in the middle, the '
-     'cabinet and PC at the right, and the cooling skid below the laser.'))),
-     img(f"{A}/plan-overview.png"),
-     [F("Bench top", "72 × 36 in. (1829 × 914 mm)", "source"),
-      F("Top height", "36 in. (914 mm)", "source"),
-      F("Wall gap", "146 mm (WALL_Y 700, assumed)", "estimate"),
-      F("Skid tray", "24 × 36 in., on the floor", "source"),
-      F("Positions", "centers of mass, ft_stability.py", "model")],
-     "Not measured: the wall's position behind the bench")
+beat(S2, "If it's the bought bench: assembly",
+     "If the bench is bought, PR 500 gives the order. Build it upside down on blankets, legs at the 36 inch hole, "
+     "square it, turn it over with three people, place it, level it, anchor it, then torque and mark every bolt. "
+     "Re-torque the bolts through the maple after a week and a month.",
+     a("bench-b1.png"),
+     [F("Upside down, legs at", "the 36 in. hole (914.4 mm)", "source"),
+      F("Square", "diagonals within 3 mm", "source"),
+      F("Turn it over", "top about 52 kg: 3 people", "model"),
+      F("Then", "place, level, clip (B7), re-level, torque", "source"),
+      F("Re-torque the maple bolts", "after 1 week and 1 month", "estimate"),
+      F("Time", "about 1.5 h, 2 people, plus drilling", "estimate")],
+     min_s=8, prs=[500])
 
-# --- the bench and its anchors -----------------------------------------------------------------------------
-S3 = "Bench and anchors"
-B1 = PARTS["B1"]
-beat(S3, "The bench: a 72 × 36 in. maple-top bench",
-     (('The bench is a 72 by 36 inch production bench: a maple top on bolted steel legs, with leveling '
-     'glides and anchoring listed. The legs are set at 36 inches.')),
-     img(f"{A}/bench-b1.png"),
-     [F("Bench", f"Global Industrial 606987BL (B1)", "source"),
-      F("Top", "1-3/4 in. maple butcher block", "source"),
-      F("Legs", "2 in. square, 14 ga, bolted", "source"),
-      F("Height", "30–42 in.; set at 36 in.", "source"),
-      F("Rating", "5,000 lb, evenly spread", "source"),
-      F("Cost", money(B1["unit_low"]) + " (read 2026-12-12)", "source")])
+beat(S2, "Torques for the bench and its fixings",
+     "The torques are set by what gives first. In the thin steel tube, keep to two-thirds of the usual values. "
+     "Through the maple, the washers bearing on the wood set the limit: about six newton meters for an M8.",
+     tbl("Torques (PR 500, bench-assembly.md §2; estimates unless Global's sheet gives one)",
+         ["Joint", "Fastener", "Torque"],
+         [["Bench frame", "5/16-18; 3/8-16, Grade 5", "10–12; 18–20 ft-lb"],
+          ["B7: clip to leg", "3/8-16 × 4 in.", "18–20 ft-lb"],
+          ["B7: clip to slab", "Titen HD 3/8 × 3 in.", "≤ 50 ft-lb (Simpson)"],
+          ["Glides' jam nuts", "1/2-13", "15–20 ft-lb"],
+          ["B2: front-post plates", "8 × M8 × 80", "6 N·m"],
+          ["B3: base-rail hold-downs", "6 × M6 × 60", "3–4 N·m"],
+          ["B9: cabinet stand plates", "12 × M8 × 80", "6 N·m"],
+          ["B4: laser chocks", "1/4-20; #10-24", "3; 2 N·m"]],
+         ["estimate", "estimate", "source", "estimate", "estimate", "estimate", "estimate", "estimate"]),
+     [F("Why so low", "the 14 ga tube dents first", "estimate"),
+      F("Maple's limit", "≈ 5 MPa under the washer", "model"),
+      F("Then", "re-torque after a week and a month", "estimate")],
+     min_s=9, prs=[500])
 
-beat(S3, "Assemble and level the bench",
-     ("Assemble it by the maker's sheet, which the repository doesn't have yet. The gas lines are drawn to the "
-      "36 inch height. Then level the top on its four glides, along and across."),
-     lst("B1, step by step", [
-         L("Unbox; count the legs, rails and bolts", "maker's list", "gap"),
-         L("Bolt the legs to the top rails and lower rails"),
-         L("Set every leg at the same hole", "36 in.", "source"),
-         L("Top on, screwed to the frame by the maker's sheet"),
-         L("Lower shelf (B3781742): only if the floor allows", "not counted", "source"),
-         L("Stand it in place, back edge to the wall", "146 mm", "estimate"),
-         L("Level along and across on the glides, 24 in. level", "tolerance not set", "gap"),
-         L("Chapter 3 levels the frame on top", "about 0.5 mm/m", "estimate")]),
-     [F("Height", "914.4 mm, the gas lines' floor drop", "source"),
-      F("Glides", "1/2-13 stud, Ø2 in. pad", "source"),
-      F("Tools", "per the maker's sheet", "gap"),
-      F("Who", "two people", "estimate"),
-      F("Time", "about 1.5 h", "estimate")],
-     "Not in the repo: the bench's assembly sheet and torques, and a level tolerance for its top")
+beat(S2, "Level the top: three checks",
+     f"Level the top within {LVL} millimeter per meter, along and across. Strings across the diagonals check that "
+     f"the corners lie in one plane, within {TWIST}. Under the machine, a straightedge checks it is flat within "
+     f"{FLAT} millimeters.",
+     a("level.png"),
+     [F("Level", f"within {LVL} mm/m", "estimate"),
+      F("Twist (corners)", f"within {TWIST} mm", "estimate"),
+      F("Flat under the machine", f"within {FLAT} mm", "estimate"),
+      F("Tools", "level, strings, 1 m straightedge, feelers", "source"),
+      F("Then", "the frame to 0.5 mm/m on shims (ch. 3)", "estimate")],
+     prs=[500])
 
-beat(S3, "Why the bench must be anchored",
-     (f"Provo is in seismic design category D. At about {ASSY['M'] / 0.45359237:.0f} pounds, the loaded "
-     f"bench is over the code's 400 pound exemption, and unanchored it overturns in the design earthquake."),
+beat(S2, "Why the bench must be anchored",
+     f"Provo is in seismic design category D. At about {ASSY['M'] / 0.45359237:.0f} pounds, the loaded bench is "
+     f"over the code's 400 pound exemption, and unanchored it overturns in the design earthquake.",
      tbl("ft_stability.py: the loaded bench, unanchored", ["Check", "Margin"],
          [["10° tilt, doors closed", m("machine on its bench", "10 deg tilt, doors closed")],
-          ["10° tilt, doors and lid open", m("machine on its bench", "10 deg tilt, doors and lid")],
           ["250 N push at 2 m (IEC 61010-1 7.4)", m("machine on its bench", "push 250 N")],
           ["Sliding under that push", m("machine on its bench", "sliding")],
           ["ASCE 7-22 13.1.4: 400 lb exemption", m("machine on its bench", "ASCE 7 13.1.4")],
           ["Design earthquake: overturning", m("machine on its bench", "earthquake, unanchored")]],
-         ["model"] * 6),
+         ["model"] * 5),
      [F("Site", "Provo: SDS 1.05, category D", "source"),
       F("Loaded bench", f"{ASSY['M']:.0f} kg, CoM 1005 mm up", "model"),
-      F("Seismic force", f"Fp {ASSY['Fp']:.0f} N (0.315 W)", "model"),
-      F("Friction", "may not count (ASCE 7 13.4)", "source")],
-     min_s=8)
+      F("Seismic force", f"Fp {ASSY['Fp']:.0f} N", "model")], min_s=7)
 
-B7 = PARTS["B7"]
-beat(S3, "B7: four anchor clips into the slab",
-     (('Four steel angle clips sit under the bench, one inside each leg. A bolt goes through the leg and the'
-     ' clip, and an anchor goes through the clip into the slab.')),
-     img(f"{A}/clip-b7.png"),
-     [F("Clips", "4 × 3 × 3 × 3/8 in. A36 angle, 2-1/2 in. wide", "source"),
-      F("Leg bolts", "4 × 3/8-16 × 4 in., nylon-insert nuts", "source"),
-      F("Anchors", "4 × Titen HD 3/8 × 3 in., 2-1/2 in. deep", "source"),
-      F("Tools", "hammer drill; 9/16 in. socket", "estimate"),
-      F("Torque", "not given in the repo", "gap"),
-      F("Cost", money(B7["unit_low"], B7["unit_high"]), "estimate")],
-     "Open with EHS: confirm the anchoring. Drill size and depth are not in the repo")
+beat(S2, "B7: four clips, anchored into the slab",
+     "Four steel angle clips sit inside the legs. Use each clip as the drill template: a three-eighths inch carbide "
+     "bit, a hole at least two and three-quarter inches deep, blown clean, and the anchor driven until its head "
+     "seats.",
+     a("clip-b7.png"),
+     [F("Anchor", "Titen HD 3/8 × 3 in., 2-1/2 in. deep", "source"),
+      F("Bit; hole", "3/8 in. carbide; ≥ 2-3/4 in.", "source"),
+      F("Torque", "≤ 50 ft-lb, or impact ≤ 150 ft-lb", "source"),
+      F("Edge; spacing; slab", "≥ 1-3/4 in.; ≥ 3 in.; ≥ 4 in.", "source"),
+      F("Dust", "shroud on a HEPA vacuum", "source"),
+      F("Cost", part_cost("B7"), "estimate")],
+     "Open with EHS and Facilities: the slab, what's buried in it, and who drills", prs=[500])
 
-beat(S3, "B7, step by step",
-     (('With the bench level in place: clip to the leg, mark, drill the leg and the slab, set the anchor, '
-     "bolt the leg. The maker's drilling and torque figures are a gap.")),
-     lst("Fitting B7 (ef_fixture.bench_floor_anchors)", [
-         L("Bench level, in its final place"),
-         L("Clip on the floor, against the leg's inner face"),
-         L("Mark the leg bolt through the slot", "55 mm up", "model"),
-         L("Mark the anchor hole", "47.5 mm from the face", "model"),
-         L("Drill the leg; is it pre-drilled?", "gap", "gap"),
-         L("Drill the slab per Simpson's instructions", "gap", "gap"),
-         L("Drive the anchor through the clip", "2-1/2 in. deep", "source"),
-         L("Bolt through the leg: spacers, nylon-insert nut"),
-         L("Check: still level; anchors snug", "no torque given", "gap")]),
-     [F("Anchors", "Titen HD THD37300H", "source"),
-      F("Concrete", "cracked, 2,500 psi (assumed)", "estimate"),
-      F("Who", "per EHS and Facilities", "gap"),
-      F("Time", "about 1.5 h", "estimate")],
-     min_s=9)
-
-beat(S3, "Anchored, the bench passes",
-     ('Anchored, the margin is about 3 at ground level. If the room were at roof level it would fall to '
-     '1.04, so check that CB 154 is at grade.'),
-     tbl("ft_stability.py: the anchored bench (B7)", ["Check", "Demand", "Margin"],
-         [["Anchors at grade, each", "T 467 N, V 305 N", m("machine on its bench", "earthquake, 4 x 3/8")],
-          ["Anchors if at roof level", "T 1553 N, V 731 N", m("machine on its bench", "the same anchors")],
-          ["The clip's floor leg, bending", "61 MPa", m("machine on its bench", "the clips (B7)")],
-          ["The clip's bolt, bearing on the leg", "1716 N", m("machine on its bench", "the clip's bolt")]],
+beat(S2, "Anchored, the bench passes",
+     "Anchored, the margin is about three at ground level. If the room were at roof level it would fall to 1.04, so "
+     "check that CB 154 is at grade, and scan the slab before drilling if anyone is unsure.",
+     tbl("ft_stability.py: the anchored bench (B7)", ["Check", "Margin"],
+         [["Anchors, CB 154 at grade", m("machine on its bench", "earthquake, 4 x 3/8")],
+          ["The same anchors at roof level", m("machine on its bench", "the same anchors")],
+          ["The clip's floor leg, bending", m("machine on its bench", "the clips (B7)")],
+          ["The clip's bolt, bearing on the leg", m("machine on its bench", "the clip's bolt")]],
          ["model"] * 4),
-     [F("Anchor, seismic", "1868 N allowable, each", "source"),
-      F("At grade?", "assumed, not checked", "gap"),
-      F("Slab thickness", "not measured", "gap")],
+     [F("At grade?", "assumed, not checked", "gap"),
+      F("Post-tensioned?", "not known", "gap"),
+      F("Slab thickness", "≥ 4 in. needed; not measured", "gap")],
      "Not checked: whether CB 154 is at grade, and the slab's thickness")
 
-B8 = PARTS["B8"]
-beat(S3, "B8: threaded inserts in the maple top",
-     ("Brass threaded inserts go into the maple where the laser's chocks will screw down, rated with the "
-     "maker's lower, mahogany pull-out figure."),
-     lst("B8 (parts.csv)", [
-         L("E-Z Lok E-Z Knife 400-4: 1/4-20, brass", "25-pack", "source"),
-         L("A pack for #10-24", "estimate", "estimate"),
-         L("Pull-out in mahogany", "700 lb", "source"),
-         L("Pull-out in white oak", "1,215 lb", "source"),
-         L("Where: around the laser's footprint (B4's screws)")]),
-     [F("Cost", money(B8["unit_low"], B8["unit_high"]), "estimate"),
-      F("Inserts", "8 × 1/4-20, 4 × #10-24 (B4's screws)", "source"),
-      F("Tool", "per E-Z Lok's instructions", "gap"),
-      F("Time", "20 min", "estimate")])
+# --- held to the bench ------------------------------------------------------------------------------------------
+S3 = "Held to the bench"
+beat(S3, "The frame's fixings, as the build reaches them",
+     "These go in during chapter three, through the top: plates under the front posts, hold-downs for the base "
+     "rails, knee braces, and plates under the cabinet's stand. Now each has a torque, from PR 500.",
+     tbl("Issue 409's fixings (parts.csv; torques: PR 500)", ["Line", "What", "Cost", "Torque"],
+         [["B2", "front-post foot plates", part_cost("B2"), "6 N·m"],
+          ["B3", "base-rail hold-downs", part_cost("B3"), "3–4 N·m"],
+          ["B10", "knee braces, two a post", part_cost("B10", 2), "snug"],
+          ["B9", "cabinet stand and table plates", part_cost("B9"), "6 N·m"],
+          ["B8", "threaded inserts in the maple", part_cost("B8"), "—"],
+          ["B4", "laser chocks", part_cost("B4"), "3 / 2 N·m"],
+          ["B5", "fiber mast base and wall tie", part_cost("B5"), "6 N·m"]],
+         ["estimate", "estimate", "source", "estimate", "estimate", "estimate", "estimate"]),
+     min_s=9, prs=[500])
 
-# --- holding the machine to the bench ----------------------------------------------------------------------
-S4 = "Held to the bench"
-beat(S4, "The frame's fixings, as the build reaches them",
-     (("These fixings go in during chapter 3. Issue 409 put the front posts on thick plates, bolted through "
-     "the bench, where version 4 had L feet on wood screws.")),
-     tbl("Issue 409's fixings (parts.csv B2–B10)", ["Line", "What", "Cost"],
-         [["B2", "front-post foot plates", part_cost("B2")],
-          ["B3", "base-frame hold-downs", part_cost("B3")],
-          ["B4", "laser chocks", part_cost("B4")],
-          ["B5", "fiber mast base and wall tie", part_cost("B5")],
-          ["B6", "argon stand anchors, second restraint", part_cost("B6")],
-          ["B9", "cabinet stand and table plates", part_cost("B9")],
-          ["B10", "base-frame knee braces", part_cost("B10", 2)],
-          ["B1–B10", "all, a machine", "$1,707–2,162"]],
-         ["estimate", "estimate", "estimate", "estimate", "estimate", "estimate", "source", "source"]),
-     min_s=9)
-
-beat(S4, "B2: front-post foot plates",
-     (('Each front post stands on a five-eighths inch aluminum plate, bolted through the top. A flat-head '
-     'screw pulls the post down, and two brackets tie its sides.')),
-     lst("B2, a post", [
-         L("Plate: 5/8 in. 6061-T651, 150 × 130 mm", "1 a post", "source"),
-         L("Drill the top through the plate's 4 holes", "9 mm", "model"),
-         L("M8 × 80 class 8.8 bolts, fender washers, lock nuts", "4", "source"),
-         L("M12 × 35 flat head up into the post's end tap", "1", "source"),
-         L("30-4302 brackets on the post's sides, M6 × 16", "2", "source"),
-         L("Torque", "snug; none given", "estimate")]),
-     [F("Tools", "13 mm wrench and socket; 8 mm hex key", "source"),
-      F("Bracket screws", "4 mm hex key (M6 button head)", "estimate"),
-      F("Cost", part_cost("B2"), "estimate"),
-      F("Time", "about 40 min for both", "estimate")])
-
-beat(S4, "B3: the base rails held down",
-     ('Six M6 screws come up through the top into T-nuts in the base rails, three a rail. Before this, the '
-     'base frame stood loose on the bench.'),
-     lst("B3 (ef_fixture.base_rail_bolts)", [
-         L("Drill 6 holes through the 44 mm top at the rails", "6.6 mm", "estimate"),
-         L("Drop a 13117 T-nut into each rail's bottom slot", "6", "source"),
-         L("M6 × 60 socket head up through the top, fender washer", "6", "source"),
-         L("Positions along each rail from the frame's center", "−250, 0, +250 mm", "model"),
-         L("Torque", "snug; none given", "estimate")]),
-     [F("Tool", "5 mm hex key (M6 socket head)", "source"),
-      F("Access", "from under the top", "source"),
-      F("Cost", part_cost("B3"), "estimate"),
-      F("Time", "30 min", "estimate")])
-
-beat(S4, "B10: knee braces on the support posts",
-     ((("Two knee braces go on each short support post. They stiffen the frame's sway from 18 to 32 Hz, but "
-     'not the mode where the head moves against the bed.'))),
-     lst("B10 (parts.csv; ft_fixture.py)", [
-         L("80/20 30-2565 45° supports, 2 a post", "8", "source"),
-         L("Each: 2 × M8 × 16 socket head, washers, 13025 T-nuts", "16 screws", "source"),
-         L("Upper frame's sway on its base, rigid bench", "18 → 32 Hz", "model"),
-         L("First head-against-bed mode, rigid bench", "48.3 → 46.5 Hz", "model")]),
-     [F("Tool", "6 mm hex key (M8 socket head)", "source"),
-      F("Cost", part_cost("B10", 2), "source"),
-      F("Torque", "snug; none given", "estimate"),
-      F("Time", "30 min", "estimate")])
-
-B9 = PARTS["B9"]
-beat(S4, "B9: plates under the cabinet's stand and table",
-     ("Four half-inch plates carry the cabinet's stand and table, bolted through the top. Fit them and "
-     'build the table before the cabinet goes on: unbolted, a push would tip it.'),
-     img(f"{A}/plan-b9.png"),
+beat(S3, "B9: plates under the cabinet's stand and table",
+     "Four half-inch plates carry the cabinet's stand and table, bolted through the top. Fit them and build the "
+     "table before the cabinet goes on: unbolted, a push would tip it.",
+     a("plan-b9.png"),
      [F("Plates", "4 × 1/2 in. 6061-T651, 129 × 90 mm", "source"),
-      F("Through-bolts", "12 × M8 × 80, class 8.8", "source"),
-      F("Brackets", "7 × 30-4302, 4 × 30-4336", "source"),
+      F("Through-bolts", "12 × M8 × 80, class 8.8, 6 N·m", "estimate"),
       F("Unbolted, 86 N push", m("control cabinet on its stand", "push 86 N at its top, door open, not"), "model"),
-      F("Bolted, far bolt", "10 N, margin 748", "model"),
-      F("Cost", money(B9["unit_low"], B9["unit_high"]), "estimate")])
+      F("Cost", part_cost("B9"), "estimate")], prs=[500])
 
-beat(S4, "The laser onto the bench",
-     (("The laser goes at the left end, its back to the wall, where its lines leave. At about 50 kg it's a "
-     "two-person lift, and there's no lifting plan yet.")),
-     img(f"{A}/plan-laser.png"),
-     [F("Laser", "6U 19 in. chassis, water-cooled", "source"),
-      F("Body", "448 × 497 × 266 mm", "source"),
-      F("Mass", "about 50 kg", "source"),
-      F("Place", "left end, 11 mm in from the edge", "model"),
-      F("Lift", "two people or a lift table", "estimate")],
-     "Not planned: lifting the 50 kg laser onto the bench")
+# --- the laser onto the bench -------------------------------------------------------------------------------------
+S4 = "The laser onto the bench"
+L1 = PARTS["L1"]
+CH_DIM = " × ".join(re.search(r"\((\d+) x (\d+) x (\d+) mm body", L1["notes"]).groups())
+L1_KG = rx(L1["notes"], r"(\d+) kg class")
+CRATE_LB = rx(L1["notes"], r"(\d+) lb crate")
+CRATE_IN = rx(L1["notes"], r"lb crate, ([\d x]+) in\.").replace(" x ", " × ")
+beat(S4, "The laser comes as a parcel, not freight",
+     f"The laser is a 19 inch rack chassis, six units tall, of about {L1_KG} kilograms. It was bought on December 18 "
+     f"and ships by U P S as a parcel of about {LASER_LB} pounds, not by freight, so it comes to the parcel address, "
+     f"not the freight dock. Whoever receives it needs a second person and a hand truck, and U P S tries only three "
+     f"times before it sends the laser back. Only the bench, and the chiller if it ships by freight, go to the dock.",
+     img(f"{REL}/img/lo-laser.png", "The IPG YLR-400-SM-EOS (L1) as the CAD draws it"),
+     [F("Chassis", f"{CH_DIM} mm, about {L1_KG} kg", "source"),
+      F("A missed delivery", f"{MISS_N} tries, then back to the seller", "source"),
+      F("Ships", f"UPS parcel, about {LASER_LB} lb (bought Dec 18)", "source"),
+      F("Lands", f"{L1_IN}, at the parcel address", "source"),
+      F("Receive it", "two people, a hand truck; no water, no power", "source"),
+      F("Real mass", "weigh it on arrival", "gap")], prs=[500], v21="changed")
+
+beat(S4, "Why not a two-person carry",
+     f"Carried straight from its box, each of two people takes about 25 kilograms. The NIOSH equation allows "
+     f"{RWL:g} for this lift, a lifting index of {LI:g}. So nobody lifts it more than a few inches: a lift cart does "
+     f"the climb.",
+     a("niosh.png"),
+     [F("Limit per person", f"{RWL:g} kg", "model"),
+      F("Each carries", "25 kg", "model"),
+      F("Lifting index", f"{LI:g} (over 1: raised risk)", "model"),
+      F("Team lifts", "NIOSH has no equation: an approximation", "source")], prs=[500], v21="changed")
+
+beat(S4, "The lift plan, in elevation",
+     f"A double-scissor cart, raised five to ten millimeters above the bench top, rolls against its front edge. "
+     f"Two people push the chassis straight back across the maple, about {PUSH:.0f} newtons, while a third minds "
+     f"the fiber.",
+     a("lift.png"),
+     [F("Cart", "double scissor, ≥ 500 lb, rises past 36 in.", "source"),
+      F("Buy one", f"about {CART}, later; borrow one now", "source"),
+      F("People", "3: two move, one minds the fiber", "source"),
+      F("Push", f"about {PUSH:.0f} N", "model"),
+      F("Time", "about 30 min", "estimate")],
+     "Not arranged: borrowing a lift cart that reaches 36 in. from a BYU shop", prs=[500], v21="changed")
+
+beat(S4, "From the parcel to the cart",
+     f"The laser lands weeks before the bench is ready. Photograph the box and any tip labels before signing, bring it in "
+     f"on a hand truck, and keep it closed until the check-in, with no water and no power. When the bench is anchored "
+     f"and the outline taped, open it, secure the fiber, then slide the laser out onto the cart's table.",
+     lst("On arrival (review §8, §9), then PR 500's lift, steps 0–4",
+         [L(f"On arrival, {L1_IN}: a UPS parcel", f"about {LASER_LB} lb", "source"),
+          L("   Photograph it and its tip labels; sign; a hand truck"),
+          L("   Check-in: rear-panel photos; no water, no power yet"),
+          L("0. Before the lift: bench anchored; B8 inserts in; outline taped"),
+          L("2. Lid and top foam off; open a side panel if screwed"),
+          L("3. Coil the fiber; strap it on foam to the chassis", "≥ 400 mm across", "source"),
+          L("   Cap the water ports"),
+          L("4. Cart's table to the box's floor; casters locked"),
+          L("   Slide it out, or a short lift", "15–25 cm, two people", "source")]),
+     [F("Hold it by", "the bottom edges, not the rack handles", "estimate"),
+      F("Fiber radius", "≥ 200 mm under tension (IPG)", "source"),
+      F("Until the check-in", "kept closed (review §9)", "source"),
+      F("Return window", f"OCO's 30 days: closes {LASER_WIN.replace('-', '–')}", "model"),
+      F("Its packing", "seen when it lands", "gap")],
+     gap="Not known until it lands: the laser's packing (PR 500's lift plan assumed an LTL crate)",
+     min_s=9, prs=[500], v21="changed")
+
+beat(S4, "Steps 5 to 8: raise, slide, chock, route",
+     "Raise the table just above the top, lock the casters, and slide the chassis back to its outline. Fit the six "
+     "chocks two millimeters off it with shims as spacers, then route the fiber. No water and no power yet.",
+     img(f"{REL}/img/lo-fiber-route.png", "Step 8: the process fiber's route, three bends at R145 (cad/out/checks.md)"),
+     [F("5. Table above the top", "5–10 mm over 914 mm", "source"),
+      F("6. Push it back", f"about {PUSH:.0f} N, a hand on the fiber", "model"),
+      F("7. Chocks, 2 mm shims", "3 / 2 N·m; shims out", "estimate"),
+      F("8. Fiber bends", "R145 (IPG: 100 mm slack)", "model"),
+      F("Without a cart", "two stages; EHS agrees first", "source"),
+      F("IPG's handling guide", "read it on arrival", "gap")], min_s=8, prs=[500])
 
 beat(S4, "B4: six chocks around the laser",
-     (("Six angle chocks surround the chassis, 2 mm off it, screwed into the inserts. They don't clamp it, "
-     'so it lifts straight out, but they stop it sliding in an earthquake.')),
-     lst("B4 (ef_fixture.laser_chocks)", [
-         L("6061 angle, 2 × 2 × 1/4 in., 80 mm long", "4", "source"),
-         L("6061 angle, 1 × 1 × 1/8 in., 80 mm long", "2", "source"),
-         L("1/4-20 × 3/4 button heads into B8", "8", "source"),
-         L("#10-24 × 5/8 button heads into B8", "4", "source"),
-         L("Gap to the chassis, each chock", "2 mm", "source"),
-         L("Check: the chassis lifts straight out")]),
-     [F("Tools", "5/32 in. and 1/8 in. hex keys", "source"),
+     "Six angle chocks surround the chassis, two millimeters off it, screwed into the inserts in the maple. They "
+     "don't clamp it, so it lifts straight out, but they stop it sliding in an earthquake.",
+     a("plan-laser.png"),
+     [F("Chocks", "4 × 2 in. and 2 × 1 in. 6061 angle", "source"),
+      F("Screws", "8 × 1/4-20, 4 × #10-24, into B8", "source"),
+      F("Torque", "3 N·m; 2 N·m", "estimate"),
       F("No chocks, earthquake", m("IPG laser", "earthquake, no chocks"), "model"),
       F("Chocked, upper bound", m("IPG laser", "earthquake, the six"), "model"),
-      F("Cost", part_cost("B4"), "estimate"),
-      F("Time", "30 min", "estimate")])
+      F("Cost", part_cost("B4"), "estimate")], prs=[500])
 
-beat(S4, "Stiffness on this bench: under 60 Hz",
-     (('One result fails: on this bench, the head-against-bed mode is about 34 Hz, against a 60 Hz minimum. '
-     'We build as drawn for the first coupons, and tap-test it in chapter 6.')),
-     img(f"{REL}/analysis/out/fea/struct-fixture-summary.png"),
-     [F("Minimum", "60 Hz, head against bed", "source"),
-      F("As drawn, anchored bench", "33.7 Hz", "model"),
-      F("As drawn, rigid base", "46.5 Hz", "model"),
-      F("Best on this bench", "56.5 Hz: welded steel, 2 in. plate", "model"),
-      F("Passes", "welded steel on a rigid stand, 70.1 Hz", "model"),
-      F("Fans' and pump's band", "23–40 Hz", "source")],
-     "Below the 60 Hz minimum on this bench (33.7 Hz). Decision 9's fix isn't priced", min_s=10)
-
-# --- the fiber mast ----------------------------------------------------------------------------------------
+# --- the fiber mast -----------------------------------------------------------------------------------------------
 S5 = "Fiber mast"
-beat(S5, "The fiber mast, as first drawn",
-     (('The mast carries the fiber up and over to the head, with the spare on a reel. As first drawn it '
-     'stood on two wood screws, and swayed at about 2 Hz.')),
-     lst("L12 as drawn before issue 409", [
-         L("80/20 30-3030 mast, boom and drop", "L12", "source"),
-         L("The fiber's high run above the bench", "1139.7 mm", "model"),
-         L("The fiber's route, laser to collimator", "1869.3 mm", "model"),
-         L("Spare on the reel, slack", "3.1 m of 5 m", "model"),
-         L("Foot: 2 brackets, one #10 wood screw each", "", "source"),
-         L("250 N push at 2 m, a screw", "5430 vs 1530 N", "model"),
-         L("First mode", f"{mast_first('drawn_h8_6'):.1f} Hz", "model")]),
-     [F("Push margin", m("fiber mast, as drawn", "250 N push"), "model"),
-      F("Mast mass", f"{item_kg('fiber mast'):.1f} kg with the reel", "model"),
-      F("Cost, L12", part_cost("L12"), "estimate")])
-
 B5 = PARTS["B5"]
-beat(S5, "B5: the mast's base plate",
-     ('Now it stands on a half-inch plate bolted through the top, with a flat head pulling the mast down '
-     'and two more brackets on its sides.'),
-     lst("B5, the foot (ef_fixture.mast_base)", [
-         L("Plate: 1/2 in. 6061-T651, 152 × 145 mm, tapped", "1", "source"),
-         L("M8 × 80 through the top, washers, lock nuts", "4", "source"),
-         L("M8 × 25 flat head up into the mast's end", "1", "source"),
-         L("30-4302 brackets with 13117 T-nuts", "2 more", "source"),
-         L("Torque", "snug; none given", "estimate")]),
-     [F("Tools", "13 mm wrench; 5 mm hex key", "source"),
-      F("Push, a bolt", m("fiber mast on its base plate", "the same push"), "model"),
-      F("Mast bending at its foot", m("fiber mast on its base plate", "the same push: the mast"), "model"),
-      F("Time", "30 min", "estimate")])
-
-beat(S5, "B5: the wall tie, the drop tie and the reel disc",
-     (("A strut channel on the wall and a steel angle tie back the boom's end; two screws stop it twisting. "
-     'A drop tie and a thicker reel disc close the frame.')),
-     lst("B5's wall tie (ef_fixture.boom_wall_tie), and L12 as fixed by issue 409", [
-         L("Unistrut P1000 channel on the wall", "300 mm", "source"),
-         L("Wall anchors, 3/8 in.: type not chosen", "2", "gap"),
-         L("Steel angle, 2 × 2 × 1/4 in., to the boom's end", "60 mm wide", "source"),
-         L("1/2-13 bolts into P1010 spring nuts", "2", "source"),
-         L("M6 screws into the boom's top slot (holds yaw)", "2", "source"),
-         L("Drop tie: 30-3030, one bracket an end", "1", "source"),
-         L("Reel disc: 1/4 in. 5052, on 4 × M6", "was 3 mm", "source"),
-         L("Spare fiber's inside radius on the reel", "162 mm", "model"),
-         L("IPG's bend radius: slack / under tension", "100 / 200 mm", "source")]),
-     [F("Wall", "146 mm behind the bench (assumed)", "estimate"),
-      F("No wall there", "a floor post takes the channel", "source"),
-      F("Without the yaw hold", f"{mast_first('fixed409_noyaw_h8_6'):.1f} Hz first mode", "model"),
-      F("Tools", "3/4 in. wrench; 4 and 3 mm hex keys", "estimate"),
-      F("Cost, B5", money(B5["unit_low"], B5["unit_high"]), "estimate"),
-      F("Time", "about 45 min", "estimate")],
-     "Not known: the enclosure wall's material, so the wall anchors aren't chosen", min_s=9)
-
-beat(S5, "The mast's modes, fixed",
-     (f"With all four changes, the first mode rises from about 2 Hz to about "
-     f"{mast_first('fixed409_h8_6'):.0f}. It's the reel flapping, in the fans' band, which matters little: "
-     f"the mast carries fiber, not the beam."),
+beat(S5, "B5: the mast's base plate and wall tie",
+     "The fiber mast stands on a half-inch plate bolted through the top. A strut channel on the wall and a steel "
+     "angle tie back the boom's end. The wall's material is still unknown, so its anchors aren't chosen.",
      img(f"{REL}/analysis/out/fea/struct-mast-fixed409-modes.png",
-         "First mode 2.3 Hz as drawn; 5.9 on the plate alone; 14.1 tied at the top; 33.6 Hz with all four (model)",
-         full=True),
-     gap="Not done: damping the reel or moving it to the wall (33.6 Hz, in the fans' band)")
+         "ft_mast.py's modes of the mast on B5's plate, tied to the wall (issue 409; model)"),
+     [F("Plate", "1/2 in. 6061, 152 × 145, 4 × M8 × 80", "source"),
+      F("Wall tie", "Unistrut, 300 mm; steel angle to the boom", "source"),
+      F("Wall anchors, 3/8 in.", "type not chosen", "gap"),
+      F("Reel", "162 mm inside radius (IPG: 100 / 200)", "model"),
+      F("Wall", "146 mm behind the bench (assumed)", "estimate"),
+      F("Cost, B5", money(B5["unit_low"], B5["unit_high"]), "estimate")],
+     "Not known: the wall's material, so the wall anchors aren't chosen", min_s=8)
 
-# --- the argon stand ---------------------------------------------------------------------------------------
-S6 = "Argon stand"
-B6 = PARTS["B6"]
-beat(S6, "B6: the argon stand anchored",
-     (('The argon stand stood loose and tipped under a push. Four anchors, set three and a quarter inches '
-     'deep, now hold it, and chains restrain each cylinder. Chapter 4 connects the gas.')),
-     tbl("ft_stability.py: the argon stand", ["Case", "Margin"],
-         [["Loose: 10° tilt", m("argon cylinder stand, loose", "10 deg tilt")],
-          ["Loose: 250 N push at its top", m("argon cylinder stand, loose", "push 250 N")],
-          ["Anchored: the same push", m("argon cylinder stand, 4 x", "the same push")],
-          ["Earthquake at grade", m("argon cylinder stand, 4 x", "earthquake, at grade")],
-          ["Upper bound, 2-1/2 in. embedment", m("argon cylinder stand, 4 x", "earthquake, upper bound, 2-1/2")],
-          ["Upper bound, 3-1/4 in. (specified)", m("argon cylinder stand, 4 x", "earthquake, upper bound, 3-1/4")],
-          ["BYU: each cylinder double fastened", m("argon cylinders", "BYU, fixed")]],
-         ["model"] * 7),
-     [F("Anchors", "4 × Titen HD 3/8 × 4 in., 3-1/4 in. deep", "source"),
-      F("Stand's holes", "0.406 in. drilled out to 1/2 in.", "source"),
-      F("Second restraint", "3/16 in. chain, 2 snap hooks a cylinder", "source"),
-      F("Cost", money(B6["unit_low"], B6["unit_high"]), "estimate")],
-     "Open with EHS: the stand (B6), wall brackets (S22) or R4939's racks?", min_s=9)
+beat(S5, "The mast's modes, and the reel on the wall",
+     f"With all four of issue 409's fixes, the mast's first mode is about {mast_first('fixed409_h8_6'):.0f} hertz: "
+     f"the reel flapping, in the fans' band. With the reel on the wall it rises to about "
+     f"{mast_first('reel_wall_h8_6'):.0f}. That fix went to the build-modules run, which doesn't take it up.",
+     a("mast.png"),
+     [F("As first drawn", f"{mast_first('drawn_h8_6'):.1f} Hz", "model"),
+      F("All four fixes", f"{mast_first('fixed409_h8_6'):.1f} Hz", "model"),
+      F("Reel on the wall", f"{mast_first('reel_wall_h8_6'):.0f} Hz", "model"),
+      F("It carries", "fiber, not the beam", "source")],
+     "Not decided: moving the reel to the wall (33.6 Hz, in the fans' band)", prs=[500, 562])
 
-# --- building chilled water --------------------------------------------------------------------------------
-S7 = "Chilled water"
-beat(S7, "Building chilled water for the laser",
-     ('Next, the water.'),
-     title("Building chilled water for the laser",
-           "A closed loop of its own, on the chilled water that feeds the atomizer, if Facilities agrees"))
+# --- power ----------------------------------------------------------------------------------------------------------
+S6 = "Power"
+beat(S6, "Each circuit's draw against its limit",
+     f"Circuit A is the laser's own, at 208 volts, and its cord is rated {CORD_A} amps. B is the rest of FT-1, at 120. "
+     f"C is the chiller: a CW-6000 draws about {float(CW6_A[1]):.0f} amps at most and a CW-5200 under "
+     f"{float(CW5[5]):.0f}, not the {DN_HI} of the DN on the work order. The booster's {float(MOTOR_A):.0f} amps can share C, "
+     f"at {CW6_A[4]}, or go on any receptacle with 5 amps to spare. Facilities needs to hear it.",
+     a("circuits-v21.png"),
+     [F("A: the laser", f"{CA['current_a']['typical']}–{CA['current_a']['max_estimate']} A at 208 V", "model"),
+      F("B: FT-1, warm-up", f"{MAINS['peak']} A; {MAINS['held']} A held", "model"),
+      F("C: the chiller", f"CW-6000 ≤ {CW6_A[1]} A; CW-5200 ≤ {CW5[5]} A", "source"),
+      F("C with the booster", f"{CW6_A[4]} A of 16, or the booster elsewhere (5 A spare)", "source"),
+      F("Facilities told", f"not yet: the order says {TELL_DN} A", "gap"),
+      F("Chiller nameplate", "read on arrival", "gap")],
+     f"Open with Facilities: which circuits carry B and C; C is now ≤ {CW6_A[1]} A, not {DN_HI}",
+     prs=[500, 561], v21="changed")
 
-beat(S7, "Why the laser needs water",
-     ((("FT-1's listed laser is water-cooled. It sheds up to one and a half kilowatts into water at 21 to 25 "
-     '°C, and the scan head and beam dump need water too.'))),
-     lst("The water loads (cooling/README.md §1; parts.csv L1)", [
-         L("Laser: water in and out on its rear block", "1.0–1.6 kW", "estimate"),
-         L("Laser inlet, above the dew point", "21–25 °C", "source"),
-         L("Laser: pressure; flow", "1.5–3.5 bar; ≥ 3.5 L/min", "source"),
-         L("Scan head (hurrySCAN 25)", "60–190 W, 5 L/min", "estimate"),
-         L("Beam dump, power checks only", "400–500 W, 2 L/min", "estimate"),
-         L("Loop sized for", "2.5 kW at 11.5 L/min", "model")]),
-     [F("Laser", "YLR-400-SM-EOS (L1), 6U", "source"),
-      F("Cooling", "water: no fans or vents", "source"),
-      F("cooling.py sizes", "FT-0 to FT-1V, all on L1", "model")])
-
-beat(S7, "Loop or chiller: the decision",
-     (('A loop on building chilled water costs about $4,000 to $5,500 and needs no new circuit. A chiller '
-     'costs about $2,000 to $4,500 and needs one. The parts list counts the loop; the chiller is the fallback.')),
-     tbl("cooling/README.md §3.1 (with the Facilities work each needs)", ["", "Building loop", "Chiller (CW-6000DN)"],
-         [["Cost", "$4,000–5,500", "$2,000–4,500"],
-          ["New circuit", "none", "120 V, 20 A, dedicated"],
-          ["Heat into the room", "0.3 kW", "1.9–2.5 kW"],
-          ["Lead time", "days, plus Facilities' tie-in", "days, plus the circuit"],
-          ["If the building water stops", "safe stop in 1.6–2.9 min", "no effect"],
-          ["In parts.csv for FT-1", f"L10w, {part_cost('L10w')}", "L10, at 0 since Dec 16"]],
-         ["estimate", "source", "model", "estimate", "model", "source"]),
-     gap="Open with Facilities: the loop's tie-in (questions 1–7); the chiller is the fallback", min_s=9)
-
-beat(S7, "Why not the atomizer's own loop",
-     (("Why not share the atomizer's loop? It runs only with the atomizer, a leak on our side would trip it,"
-     " and it's the maker's system. So FT-1 gets its own tee.")),
-     lst("cooling/README.md §2.1", [
-         L("Runs only while the atomizer runs: its SOP shuts it"),
-         L("Low level shuts the whole atomizer down"),
-         L("Its flow sensor trips under 2 L/min", "2 L/min", "source"),
-         L("The maker's system, under its warranty"),
-         L("Set for the atomizer, not IPG's 21–25 °C", "21–25 °C", "source"),
-         L("So: our own tee, upstream of the atomizer's valves")]))
-
-beat(S7, "The loop, end to end",
-     (('Building water passes a strainer, valves and a plate heat exchanger. On the other side, a pump '
-     'drives distilled water through the exchanger to the laser, the head and the dump.')),
-     img(f"{A}/loop-overview.png"),
-     [F("Loop held at", "22 °C", "source"),
-      F("Design load", "2.5 kW", "model"),
-      F("Loop flow", f"{SEC['flow_lpm']} L/min", "model"),
-      F("Building water, full load", f"{DES['prim_lpm']} L/min at 7 °C", "model"),
-      F("Parts", f"{sum(1 for r in LOOP.values() if float(r['qty'] or 0) > 0)} bought lines, about $3,500", "source"),
-      F("Building water", "never enters the laser", "source")])
-
-beat(S7, "Step 1: Facilities' tie-in",
-     ("Facilities makes the tie-in: a tee with two ball valves on each line, upstream of the atomizer's own"
-     " valves, so closing those after a run leaves the laser's water on."),
-     img(f"{A}/loop-tie.png"),
-     [F("Tee", "3/4 in., 2 ball valves each line", "source"),
-      F("Where", "upstream of the atomizer's valves", "source"),
-      F("Atomizer's valves", "hand-set 20–30° open: untouched", "source"),
-      F("Who", "Facilities, or the lab from their valves", "gap"),
-      F("Cost", "$500–2,000 allowance", "estimate")],
-     "Open with Facilities: who makes the tie-in, the work order, time and cost (question 7)")
-
-beat(S7, "Step 2: the line to the skid",
-     (('About 9 meters of three-quarter inch line runs each way to the skid. The water can be 5.5 °C, so 13 '
-     'mm of foam keeps the surface dry up to 70 percent humidity.')),
-     img(f"{REL}/img/cad-cooling.png", "Route from the atomizer's valves to the skid (layout assumed)"),
-     [F("Length", f"{ROUTE['supply_m']} m supply, {ROUTE['return_m']} m return", "model"),
-      F("Pipe", "3/4 in. PEX, or copper if required", "estimate"),
-      F("Insulation", "13 mm elastomeric foam, about 60 ft", "source"),
-      F("Surface, 5.5 °C water", "20.0 °C with 13 mm (bare: sweats)", "model"),
-      F("Line loss", "0.02 bar over 17 m", "model")],
-     "Open with Facilities: PEX or copper, backflow, insulation (question 8). PEX fittings not chosen")
-
-beat(S7, "Step 3: the skid on its drip tray",
-     ("The skid stands on a drip tray on the floor under the laser, off the bench, so the pump doesn't "
-     'shake the machine. A leak probe lies in the tray.'),
-     img(f"{REL}/img/cad-cooling-skid.png", "The skid (cad/ft_cooling.py): tank, pump, filter, exchanger, valve train"),
-     [F("Tray", "24 × 36 × 4.75 in., 18 gal", "source"),
-      F("Leak detector", "24 V, two contacts", "source"),
-      F("Base", "HDPE or plywood board", "estimate"),
-      F("Place", "on the floor, off the bench", "source"),
-      F("Cost", f"tray {loop_cost('W26')}, detector {loop_cost('W27')}", "source")])
-
-beat(S7, "Building side 1: valve, strainer, solenoid",
-     ('In fitting order: a ball valve, a strainer, then a normally closed solenoid that shuts whenever the '
-     'loop stops or the leak probe trips. Every thread gets PTFE tape.'),
-     img(f"{A}/loop-b1.png"),
-     [F("Ball valves", "3/4 in. full port, lead-free brass", "source"),
-      F("Strainer", "Watts LF777SI, 3/4 in., 20 mesh", "source"),
-      F("Solenoid", "Burkert 6213, 1/2 in., NC, 24 V DC", "source"),
-      F("Solenoid lead time", "made to order: weeks", "source"),
-      F("In-stock fallback", "ASCO 8210G002, if the tap gives ≥ 0.5 bar", "model"),
-      F("Sealant", "PTFE tape", "source")])
-
-beat(S7, "Building side 2: the flow cap and control valve",
-     ('Next, a globe valve set once to cap our draw at 8 L/min, so the atomizer keeps its share. Then the '
-     'control valve, which holds the loop at 22 °C.'),
-     img(f"{A}/loop-b2.png"),
-     [F("Globe valve", "1/2 in. brass: caps the draw at 8 L/min", "estimate"),
-      F("Control valve", "Belimo B209, 1/2 in., Cv 0.8", "source"),
-      F("Actuator", "Belimo CQB24-SR-R, 24 V, 0–10 V", "source"),
-      F("Opening at design", f"{PRIM[2]['valve_kv_pct']:.0f}–{PRIM[0]['valve_kv_pct']:.0f} % of its Kv", "model"),
-      F("Least tap pressure", f"{PRIM[0]['min_tap_bar']:.2f} bar ({PRIM[3]['min_tap_bar']:.2f} at half U)", "model")])
-
-beat(S7, "Building side 3: exchanger, rotameter, check valve",
-     (('Then the plate heat exchanger, a rotameter for the building flow, and a check valve on the return. '
-     'Two ball valves allow back-flushing. Wrap it all in foam.')),
-     img(f"{A}/loop-b3.png"),
-     [F("Exchanger", "Duda B3-12A, 40 plates, 0.48 m²", "source"),
-      F("Ports; rating", "3/4 in. NPT; 10 bar", "source"),
-      F("Plates", "304 stainless, copper brazed", "source"),
-      F("Rotameter", "Dwyer VFB, 0.6–5 gpm", "source"),
-      F("Check valve", "3/4 in. brass spring check", "estimate"),
-      F("Back-flush", "2 ball valves around the exchanger", "source")])
-
-beat(S7, "Loop side 1: tank, level switch, pump",
-     ('On the loop side, a 5 gallon tank with a low-level float switch feeds a rotary-vane pump, which '
-     'makes about 12 L/min at a little over 2 bar.'),
-     img(f"{A}/loop-l1.png"),
-     [F("Tank", "5 gal closed-top HDPE, 2 × 1/2 in. bulkheads", "source"),
-      F("Bulkheads", "not confirmed with the tank", "gap"),
-      F("Level switch", "Madison M5600 float, 316 stainless", "source"),
-      F("Pump", "Procon rotary vane, 190 gph", "source"),
-      F("Motor", "1/4 hp, 115 V, 5.0 A, V-band clamp", "source"),
-      F("Pump output", f"{SEC['pump_bar']} bar, {SEC['pump_lpm_at_p']} L/min", "model")])
-
-beat(S7, "Loop side 2: bypass, relief, gauges",
-     ('A bypass valve returns the surplus to the tank and sets the pressure, and a relief valve at 3.1 bar '
-     "keeps it under the laser's and the head's limits."),
-     img(f"{A}/loop-l2.png"),
-     [F("Bypass", "Procon 10820, back to the tank", "source"),
-      F("Its range", "not read: must reach 30 psi", "gap"),
-      F("Relief", f"Watts 530C, set {SEC['relief_set_bar']} bar (45 psi)", "estimate"),
-      F("Limits", "laser 3.5 bar, head 4 bar", "source"),
-      F("Gauges", "2 × 0–100 psi, liquid-filled", "source")],
-     "Not checked: the bypass valve's range (it must reach down to 30 psi)")
-
-beat(S7, "Loop side 3: filter, sensor, controller",
-     ('Then a 5 micron filter, covered against algae, the exchanger, and a platinum sensor feeding the '
-     'controller: 22 °C, with fail-safe alarms at 20.5 and 25.5 °C.'),
-     img(f"{A}/loop-l3.png"),
-     [F("Filter", "10 in. housing, 5 µm cartridge, covered", "source"),
-      F("Sensor", "Pt100, 1/4 in. NPT, after the exchanger", "estimate"),
-      F("Controller", "SOLO SL4848-LR PID", "source"),
-      F("Set point", "22 °C", "source"),
-      F("Alarm 1, low", "20.5 °C, fail-safe", "source"),
-      F("Alarm 2, high", "25.5 °C, fail-safe", "source")])
-
-beat(S7, "Loop side 4: the manifold and three branches",
-     ("The manifold feeds three branches. The laser's and the head's each have a flow switch and a "
-     "rotameter; the dump's has a needle valve and its own meter."),
-     tbl("The branches (cooling.py; cooling-route.json)", ["Branch", "Flow", "Switch", "Hose, each way"],
-         [["Laser", f"{SEC['laser_branch_lpm']} L/min", "Gems FS-150, 1.0 gpm",
-           f"{ROUTE['loop_hoses_m']['Loop hose to the laser (supply)']} / "
-           f"{ROUTE['loop_hoses_m']['Loop hose from the laser (return)']} m"],
-          ["Scan head", f"{SEC['head_branch_lpm']} L/min", "Gems FS-150, 1.0 gpm",
-           f"{ROUTE['loop_hoses_m']['Loop hose to the scan head (supply)']} / "
-           f"{ROUTE['loop_hoses_m']['Loop hose from the scan head (return)']} m"],
-          ["Beam dump (power checks)", f"{SEC['dump_branch_lpm']} L/min", "none (L9's flow meter)", "S2's lines"]],
-         ["model", "model", "model"]),
-     [F("Manifold", f"{SEC['manifold_bar']} bar", "model"),
-      F("Laser inlet", f"{SEC['laser_inlet_bar']} bar (IPG: 1.5–3.5)", "model"),
-      F("Hose", "1/2 in. ID EPDM, 30 ft", "source"),
-      F("Trim", "3 needle valves, 3/8 in. brass", "estimate")],
-     "Check: the 1.0 gpm switch acts at 3.8 L/min rising; confirm it opens above 3.5 L/min falling")
-
-beat(S7, "The trip string: water faults stop the laser",
-     (('The flow switches, the level switch, both alarms and the leak probe hold one relay in series. Any '
-     'break opens both laser interlock loops. Chapter 4 wires it; chapter 6 tests it.')),
-     img(f"{A}/loop-trip.png"),
-     [F("Relay", "Omron G7SA, 2 NO + 1 NC (named K5)", "estimate"),
-      F("NO contacts", "in both of the G9SE's channels", "source"),
-      F("NC contact", "to the Pi's WATER_OK input", "source"),
-      F("Leak, 2nd contact", "drops the solenoid and the pump", "source"),
-      F("Air-cooled laser", "flow switch 1 jumpered", "source")],
-     "Not in ftctl or io-list.csv yet: this relay (K5 is the door sign's there), the pump's contactor")
-
-beat(S7, "Leak check: pressure-test the skid",
-     (('Pressure-test the skid with water in two parts, 30 minutes each. The building side goes to 5 bar. '
-     'The loop side, with the laser and head valved off, goes to 2.8 bar, so the relief stays shut. It passes '
-     'if the gauge holds and every joint stays dry.')),
-     lst("Pressure test (cooling/README.md §2.7, step 1)", [
-         L("Facilities tests its side of the tie-in", "their method", "gap"),
-         L("Building side: water at 5 bar", "30 min", "source"),
-         L("Its lowest rating: the rotameter", "6.9 bar", "source"),
-         L("Loop side: laser and head valved off", "2.8 bar, 30 min", "source"),
-         L("Relief opens at", f"{SEC['relief_set_bar']} bar", "estimate"),
-         L("Laser's limit; head's limit", "3.5; 4 bar", "source"),
-         L("Pass: no fall on the gauge, every joint dry", "each 30 min", "source")]),
-     [F("Tool", "hand test pump and gauge", "estimate"),
-      F("Time", "2 × 30 min holds, 1.5 h in all", "estimate")],
-     "Open with Facilities: their test of the tie-in, and whether they set ours (question 8)", min_s=8)
-
-beat(S7, "Fill, bleed and flush",
-     (('Fill with distilled water and inhibitor through the filter, about 16.6 liters, and run on the bypass'
-     ' to purge air. Flush, change the cartridge, then connect the laser and the head.')),
-     img(f"{A}/loop-fill.png"),
-     [F("Water", "distilled, 5 gal", "source"),
-      F("Inhibitor", "OptiShield II; dose by its label", "estimate"),
-      F("Loop volume", f"{RIDE['design 2.5 kW']['loop_kg']} L", "model"),
-      F("Bleed point; tank vent", "none in the parts list", "gap"),
-      F("Flush", "on the bypass, then a new cartridge", "source"),
-      F("Laser and head", "2 ball valves each", "source")],
-     "Not designed: a bleed valve at the high points, and a vent on the closed tank")
-
-beat(S7, "Flow check: set the three branches",
-     ('Set the needle valves for 4.5 L/min to the laser, 5 to the head and 2 to the dump, then the bypass '
-     "for 2 bar at the laser's inlet, inside IPG's window."),
-     tbl("Flow check (cooling/README.md §2.7, step 3)", ["Setting", "Target", "Read on"],
-         [["Laser branch", f"{SEC['laser_branch_lpm']} L/min", "its rotameter"],
-          ["Scan head branch", f"{SEC['head_branch_lpm']} L/min", "its rotameter"],
-          ["Dump branch (from S2)", f"{SEC['dump_branch_lpm']} L/min", "L9's flow meter"],
-          ["Laser inlet", f"{SEC['laser_inlet_bar']} bar", "the inlet gauge"],
-          ["Pump outlet", f"about {SEC['pump_bar']} bar", "the outlet gauge"],
-          ["Back through the bypass", f"{SEC['bypass_lpm']} L/min ({SEC['bypass_lpm_no_dump']} with no dump)",
-           "computed"]],
-         ["model"] * 6),
-     [F("Pass if", "each branch at its flow; laser inlet 1.5–3.5 bar", "source"),
-      F("Tool", "flat screwdriver or wrench for the needle valves", "estimate"),
-      F("Time", "30 min", "estimate")], min_s=7)
-
-beat(S7, "Temperature check, and the full-load setting",
-     ("Check it holds 22 °C on today's load, the scan head. The full-load setting needs the laser firing "
-     'into the dump, so chapter 6 sets the globe valve then.'),
-     img(f"{A}/loop-b2.png"),
-     [F("Pass if", "holds 22 °C, no alarm", "source"),
-      F("Full load: building flow", f"{DES['prim_lpm']} L/min at 7 °C", "model"),
-      F("… with half the heat transfer", f"{DES['prim_lpm_half_ua']} L/min", "model"),
-      F("Cap", "under 8 L/min", "source"),
-      F("Warmest supply that holds", "10.5 °C at 2.5 kW, 4 L/min", "model"),
-      F("Full-load setting", "chapter 6, with the dump", "source")])
-
-beat(S7, "Staying above the dew point",
-     (("The water must stay above the room's dew point. At 22 °C there's margin up to 24 °C and 70 percent "
-     "humidity. Beyond that, a humidity check should block arming, but it isn't written.")),
-     tbl("Dew point, °C (cooling.py, Magnus formula)", ["Room", "50 % RH", "60 % RH", "70 % RH"],
-         [["22 °C", "11.1", "13.9", "16.3"], ["24 °C", "12.9", "15.8", "18.2"], ["26 °C", "14.8", "17.6", "20.1"]],
-         ["model"] * 3),
-     [F("Loop", "22 °C; low trip 20.5 °C", "source"),
-      F("Margin at 26 °C, 70 %", "0.4 K at the low trip", "model"),
-      F("Room sensor", "SHT45 on the Pi", "estimate"),
-      F("Arming check", "within 2 K: refuse (design)", "source"),
-      F("In ftctl", "not yet", "gap")],
-     "Not in ftctl yet: the dew-point arming check (SHT45)")
-
-beat(S7, "Run it with the atomizer heating",
-     ('Then run it while the atomizer heats. We take about a fifth of its flow at full load. If the '
-     "atomizer's coolant runs warmer than without us, tell Facilities."),
-     img(f"{REL}/img/cad-cooling.png", "The atomizer (gray, left) and FT-1 share the building branch"),
-     [F("Atomizer", f"{ATOM['atomizer_lpm']} L/min, 10 kW", "source"),
-      F("Our draw, full load", f"{ATOM['our_lpm']} L/min ({ATOM['share_pct']:.0f} %)", "model"),
-      F("Our heat", f"{ATOM['our_kw_vs_atomizer_pct']:.0f} % of the atomizer's", "model"),
-      F("Shared branch's loss", f"+{ATOM['branch_loss_rise_pct']:.0f} % while both run", "model"),
-      F("Pass if", "the atomizer's coolant no warmer", "source")])
-
-beat(S7, "If the building water stops",
-     ("If the building water stops, the high alarm stops the laser within two to three minutes. That's "
-     "safe, but the build is lost, so builds avoid the plant's shutdowns."),
-     tbl("Ride-through (cooling.py)", ["Load", "Warms", "To the 25.5 °C trip"],
-         [[r["case"], f"{r['K_per_min']} K/min", f"{r['minutes_to_hi_trip']} min"] for r in SIZE["ride_through"]],
-         ["model"] * len(SIZE["ride_through"])),
-     [F("Loop water", f"{RIDE['design 2.5 kW']['loop_kg']} L", "model"),
-      F("Result", "a safe stop; the build is lost", "source"),
-      F("Plant schedule", "unknown", "gap")],
-     "Open with Facilities: plant shutdowns, notice and winter operation (question 5)")
-
-beat(S7, "If Facilities says no: the chiller",
-     ((("If the loop isn't possible, a 3 kW chiller goes on the floor, on its own 20 A circuit. The power "
-     "budget lists it as circuit C. A smaller chiller wouldn't keep up."))),
-     lst("The fallback (cooling/README.md §3)", [
-         L("TEYU CW-6000DN: cooling", "3.14 kW", "source"),
-         L("Its draw at 110 V", "7.5–17.4 A", "source"),
-         L("Circuit C: a dedicated 120 V circuit", "20 A", "source"),
-         L("Price (eBay snippets)", "$1,700–2,333", "source"),
-         L("Heat into the room", "1.9–2.5 kW", "model"),
-         L("A CW-5200 for this laser: too weak", "1.43 < 1.8 kW", "model")]),
-     [F("With the circuit", "$2,000–4,500", "estimate"),
-      F("Lead time", "days, plus the circuit", "estimate"),
-      F("power-budget.csv, circuit C", f"{power_total('C')['max_A_at_supply']} A", "source")])
-
-# --- power ---------------------------------------------------------------------------------------------------
-S8 = "Power"
-A_, B_, C_, D_, F_ = (power_total(c) for c in "ABCDF")
-beat(S8, "The machine's circuits",
-     (("Circuit A is the laser's own; B is the rest of the machine; C is only for a chiller, if Facilities "
-     "refuses the loop, and D only for the lit sign. The loop's pump takes an ordinary outlet.")),
-     tbl("control/power-budget.csv", ["Circuit", "Feeds", "Typical", "Max"],
-         [["A: 208/240 V, 2-pole, 15 A", "the laser", f"{float(A_['typical_W']):,.0f} W", f"{A_['max_A_at_supply']} A"],
-          ["B: 120 V, 20 A", "PC, head, heaters, 24 V, stages, Pi", f"{float(B_['typical_W']):,.0f} W",
-           f"{B_['max_A_at_supply']} A"],
-          ["C: 120 V, 20 A, dedicated", "the chiller, if the loop is refused", f"{float(C_['typical_W']):,.0f} W",
-           f"{C_['max_A_at_supply']} A"],
-          ["D: any 120 V outlet by the doors", "the lit sign, if the LSO wants it", f"{float(D_['typical_W']):,.0f} W",
-           f"{D_['max_A_at_supply']} A"],
-          ["F: an outlet, not B", "the loop's pump (W3)", f"{float(F_['typical_W']):,.0f} W",
-           f"{F_['max_A_at_supply']} A"]],
-         ["estimate", "estimate", "estimate", "source", "source"]),
-     [F("Circuit A", "dedicated, lockable disconnect", "source"),
-      F("Circuit B, in CB 154", "which circuit: not settled", "gap"),
-      F("Mains", "the E-stop doesn't cut it", "source")],
-     "Open with Facilities: which 120 V 20 A circuit feeds B (all six NEMA 5-20s are assigned)", min_s=8)
-
-beat(S8, "Circuits A and B at the bench",
-     (('Once circuit A is in, check it reads 200 to 240 V and the disconnect locks. Circuit B feeds a fused '
-     "strip, peaking near 15 A. The emergency stop doesn't cut mains.")),
-     lst("Circuit A (the laser) and circuit B (the rest)", [
-         L("A: two-pole breaker", "15 A (IPG: ≤ 20 A)", "source"),
-         L("A: disconnect within reach, lockable, labeled"),
-         L("A: receptacle to match the laser's cord", "gap", "gap"),
-         L("A: measure across the poles", "200–240 V", "source"),
-         L("A: panel 1PA across two poles", "208 V likely", "estimate"),
-         L("B: typical draw", f"{float(B_['typical_W']):,.0f} W", "estimate"),
-         L("B: peak, power-budget.csv", f"{B_['max_A_at_supply']} A of 16 A", "estimate"),
-         L("B: peak, configurations study (warm-up)", "14.0 A", "model"),
-         L("B: a power strip with per-load fuses")]),
+beat(S6, "Circuit A: 208 V and a C13 cord rated 15 A",
+     f"The laser has an I E C C14 inlet, so its cord ends in a C13, and a C13 cord is rated {CORD_A} amps at most. So "
+     f"ask Facilities for a 15 amp two-pole breaker and a 15 amp twist-lock receptacle: the label reads 10 amps and "
+     f"IPG allows up to 20. Or the electrician accepts, in writing, a listed 15 amp cord set on the planned 20 amp "
+     f"breaker. The 12 gauge cord booked before can't go into a C13. Buy the cord the day Facilities names the "
+     f"receptacle.",
+     lst("Circuit A (review §8; PR 500, power.md §2a)",
+         [L("The laser's current at 208 V", f"{CA['current_a']['typical']} A typ, {CA['current_a']['max_estimate']} A max", "model"),
+          L("Its label", "200–240 V, 10 A", "source"),
+          L("Its inlet: IEC C14, so a C13 cord", f"{CORD_A} A at most", "source"),
+          L(f"Cord: {CORD['part_number']}, {CORD_AWG} AWG, 6 ft", f"${float(CORD['price_each_usd']):.2f}", "source"),
+          L("Ask: a 15 A two-pole breaker and an L6-15R", "IPG: ≤ 20 A", "source"),
+          L("Or 20 A, with the electrician's written OK on the cord"),
+          L("PR 500's 12/3 SJOOW + L6-20P: no C13 takes 12 AWG", f"${float(PLUG20['price_each_usd']):.0f} plug unused", "source"),
+          L("Buy the cord on the card the day the receptacle is named"),
+          L("Second leg on N: both terminals live; read IPG's manual first")]),
      [F("Who", "Facilities' electrician", "source"),
-      F("Tool", "a multimeter", "estimate"),
-      F("Pass if", "200–240 V; disconnect locks", "source"),
-      F("B's receptacle", "NEMA 5-20", "estimate"),
-      F("B's circuit in CB 154", "not settled", "gap"),
-      F("E-stop", "through the G9SE and K1, not mains", "source")],
-     "Not settled: which CB 154 circuit carries B (all six 20 A circuits are assigned)", min_s=9)
+      F("Disconnect", "lockable, near the machine", "source"),
+      F("Breaker and receptacle", "Facilities' answer: not yet", "gap"),
+      F("Install date", "none given", "gap"),
+      F("Label", "1/N/PE: read IPG's manual before first power", "source")],
+     "Open with Facilities: a 15 A breaker and an L6-15R, or the electrician's written OK on 20 A",
+     min_s=10, prs=[500], v21="changed")
+
+beat(S6, "208 V leaves only 4 % of margin",
+     f"208 volts is only 4 percent over the laser's 200 volt minimum. At a nominal 208, the laser sees about 204 to "
+     f"207. If the building sits at the bottom of its band, it sees 193 to 197, under the label.",
+     a("volts.png"),
+     [F("At 208 V, 50 ft of 12 AWG", f"{DROPS[(50.0, 12)]['at_laser_nominal_v']} V", "model"),
+      F("At 197.6 V service", f"{DROPS[(50.0, 12)]['at_laser_low_service_v']} V", "model"),
+      F("Label minimum", f"{LBL_LO:.0f} V", "source"),
+      F("Service band", "±5 % (as usually quoted)", "estimate"),
+      F("If under 200 V", "ask IPG; or a buck-boost", "source")],
+     "Not measured: circuit A's voltage under load (at commissioning)", prs=[500])
+
+beat(S6, "The cord, the disconnect and the lockout",
+     "On 208 volts, both of the laser's supply terminals are live, each at 120 volts to ground, and its own switch "
+     "may open only one. So switch it off at the two-pole disconnect, never at its own switch. The disconnect is "
+     "also its lockout point.",
+     a("cord-v21.png"),
+     [F("Lockout device", "S26 padlock through a hasp", "source"),
+      F("If no disconnect", "a twist-lock plug lockout", "gap"),
+      F("Procedure", "P-06f, energy E1 (draft)", "source"),
+      F("Discharge time", "IPG's manual, on arrival", "gap")],
+     "Not bought: a plug lockout for the laser's twist-lock plug, if Facilities fits no disconnect",
+     prs=[500, 505], v21="changed")
+
+beat(S6, "GFCI, leakage and fault current",
+     "Three things only Facilities can settle. If the new receptacle falls under the GFCI rule, the laser must leak "
+     "under about 4 milliamps. The panel's fault current is assumed under 2.8 kiloamps. And a short at the laser "
+     "must trip the panel's breaker at once.",
+     tbl("PR 500, power.md §3–6 (estimates until Facilities gives the panel's data)", ["Check", "Value"],
+         [["GFCI: within 6 ft of a sink (NEC 210.8(B))", "may apply"],
+          ["A Class A GFCI may trip at", "about 4 mA"],
+          ["Leakage on circuit B", "about 2.4 mA"],
+          ["The laser's, on 208 V vs 230 V", "about half"],
+          ["Available fault current", "≤ 2.8 kA (breakers: 10 kA)"],
+          ["A short at the laser, 100 ft of 12 AWG", "≥ 375 A"],
+          ["Its panel breaker's instant trip", "about 200 A"],
+          ["Inrush: power up one breaker at a time", "measure"]],
+         ["source", "estimate", "estimate", "estimate", "estimate", "estimate", "estimate", "estimate"]),
+     [F("Ask Facilities", "the panel's fault current", "gap"),
+      F("Ask IPG", "the laser's leakage and inrush", "gap")],
+     "Open with Facilities: the panel's fault current, and whether circuit A needs GFCI", min_s=9, prs=[500])
+
+beat(S6, "Circuit B: the cabinet on a 15 A plug",
+     f"FT-1 draws {MAINS['peak']} amps at its warm-up peak and {MAINS['held']} held. The cabinet's own plug carries "
+     f"{MAINS['q1_peak']} of that. The PC and the stage supply plug into a second receptacle, because a 15 amp "
+     f"receptacle on a shared circuit may carry only 12.",
+     a("circuit-b.png"),
+     [F("FT-1: peak; held", f"{MAINS['peak']} A; {MAINS['held']} A", "model"),
+      F("Cabinet plug, Q1: peak; held", f"{MAINS['q1_peak']} A; {MAINS['q1_held']} A", "model"),
+      F("Beside it: PC, Zaber supply", f"{MAINS['beside_q1']} A", "model"),
+      F("15 A receptacle, shared", "12 A continuous", "source"),
+      F("Q1", "2-pole 15 A, C curve (was 20 A)", "source"),
+      F("E-stop", "doesn't cut mains", "source")],
+     "Not settled: which CB 154 circuit carries B", min_s=8, prs=[500, 561])
+
+beat(S6, "Commissioning the circuits",
+     "At first power: read circuit A unloaded and again with the laser at full power, close one breaker at a time, "
+     "measure the leakage, and clamp-meter circuits B and C at warm-up. Read the chiller's nameplate before it's "
+     "plugged in: a DN doesn't go on circuit C.",
+     lst("At first power (PR 500 §2a–4; PR 561's day 0; review §5)",
+         [L("Circuit A at the receptacle, unloaded", "≥ 200 V", "source"),
+          L("Circuit A with the laser at full power", "≥ 200 V", "source"),
+          L("Under 200 V: ask IPG before running at full power"),
+          L("Close one breaker at a time; watch each"),
+          L("Leakage at first power-up", "B ≈ 2.4 mA", "estimate"),
+          L("Circuit B at warm-up, clamp meter", "≤ 16 A", "source"),
+          L("The chiller's nameplate: a 110 V DH or DI", f"≤ {CW6_A[1]} A", "source"),
+          L("Circuit C with the booster, clamp meter", f"≤ {CW6_A[4]} A", "source"),
+          L("An electrician reviews the cabinet's power side")]),
+     [F("Tools", "multimeter, clamp meter", "estimate"),
+      F("Electrician's review", "not arranged", "gap")], min_s=9, prs=[500, 561], v21="changed")
 
 S17 = PARTS["S17"]
-beat(S8, "Bonding to ground",
-     (('For the aluminum powder, the box, stages and frame are bonded to building ground, at a tenth of an '
-     "ohm or less. The ground point hasn't been found yet.")),
-     lst("Grounding and bonding (S17; control/README.md §3)", [
-         L("Box, stages and laser bonded to PE"),
-         L("Two 10 ft grounding wires: frame and box to ground", "2", "source"),
-         L("Retracting 10 ft cable, two clamps: container to frame", "1", "source"),
-         L("Bond resistance", "≤ 0.1 Ω", "source"),
-         L("The building ground point", "not found", "gap")]),
-     [F("Parts", "DENIOS M320076W; 2 × Justrite 08496", "source"),
-      F("Cost", money(S17["unit_low"], nd=2), "source"),
+beat(S6, "Bonding to ground",
+     "For the aluminum powder, the box, stages and frame are bonded to building ground, at a tenth of an ohm or "
+     "less. The building's ground point hasn't been found yet.",
+     lst("Grounding and bonding (S17; control/README.md §3)",
+         [L("Box, stages and laser bonded to PE"),
+          L("Two 10 ft grounding wires: frame and box to ground", "2", "source"),
+          L("Retracting 10 ft cable, two clamps: container to frame", "1", "source"),
+          L("Bond resistance", "≤ 0.1 Ω", "source"),
+          L("The building ground point", "not found", "gap")]),
+     [F("Cost", money(S17["unit_low"], nd=2), "source"),
       F("Tool", "a low-resistance ohmmeter", "estimate"),
       F("Rule", "NFPA 660 bonding", "source")],
      "Not identified: the building ground point for the grounding wires")
 
-S26 = PARTS["S26"]
-beat(S8, "Lockout",
-     ('The lockout kit has padlocks, hasps, tags and two plug lockouts. Whether a locked plug is enough, '
-     "and whether each person needs a lock, is EHS's call."),
-     img(f"{REL}/img/cad-safety-inside.png", "The lockout kit on its shelf inside the strip doors (red)"),
-     [F("Kit", "3 keyed-alike padlocks, hasps, 12 tags", "source"),
-      F("Plug lockouts", "2: the laser's and the machine's", "source"),
-      F("Rule", "BYU College of Engineering: lock out", "source"),
-      F("Cost", money(S26["unit_low"]), "source")],
-     "Open with EHS: is a locked plug enough? One lock per person?")
+# --- the chiller ------------------------------------------------------------------------------------------------------
+S7 = "The chiller"
+DROPS_R = (0.6, 0.9, 1.2, 1.5, 2.0)                      # layouts.md's laser drops, bar
+Q24 = dict(zip(DROPS_R, R24))
+beat(S7, "The chiller: a pick and a fallback, not bought",
+     f"The CW-6000DN was ruled out on December 18: it draws up to {DN_HI} amps on a 20 amp circuit, and it wasn't in "
+     f"stock. The review picks Boss Laser's CW-6000, about ${round(float(CW6_USD.replace(',', '')) / 500) * 500:,}, if "
+     f"Boss confirms a 110 volt DH or DI model and Sterling accepts going about ${CAP_OVER} over the cap. Otherwise "
+     f"the CW-5200, ${CW5[7]}. Neither is bought yet.",
+     tbl("The chiller (review §5; Jan 4 list A06, A06 alt)", ["", "CW-6000: the pick", "CW-5200: the fallback"],
+         [["Boss Laser SKU", CW6_SKU, CW5[0]],
+          ["Price", f"${CW6_USD}", f"${CW5[7]}"],
+          ["Cooling", f"{float(CW6_W.replace(',', '')) / 1000:g} kW (Boss), {CW6_KW} kW (TEYU)", f"{CW5[1]} kW (TEYU)"],
+          ["Against the load", f"{LOAD_TYP} kW typical: margin", f"{LOAD_TYP} kW: at its limit"],
+          ["Amps at 110–120 V", f"DH {CW6_A[0]}–{CW6_A[1]}, DI {CW6_A[2]}–{CW6_A[3]}",
+           f"DH {CW5[2]}–{CW5[3]}, DI {CW5[4]}–{CW5[5]}"],
+          ["Pump", "DH or DI: needs the booster", "DH: needs the booster"],
+          ["Only if", f"Boss confirms 110 V DH or DI ≤ {CW6_A[1]} A", "Boss says DN or 220 V, or no answer"],
+          ["The cap", f"about ${CAP_OVER} over: Sterling's call", f"about ${CAP_LEFT} left"],
+          ["CW-6000DN (v2)", f"ruled out Dec 18: {DN_LO}–{DN_HI} A", "and not in stock"]],
+         ["source", "source", "source", "estimate", "source", "source", "source", "estimate", "source"]),
+     [F("Order by", f"{CHILL_BY} at the latest", "model"),
+      F("Freight", f"${float(A21N['price_each_usd']):.0f} (CW-6000); ${rx(A21N['note'], r'keep [$](\d+) for the CW-5200')} "
+                   "(CW-5200)", "estimate"),
+      F("Boss's 110 V answer", "not recorded", "gap"),
+      F("Bought", "no", "gap")],
+     "Not bought: the chiller (Boss Laser's 110 V answer; Sterling's call on the cap)", min_s=11, v21="changed")
 
-# --- signs and the safety kit -------------------------------------------------------------------------------
+beat(S7, "Both candidates against FT-1's heat",
+     f"FT-1 puts about {LOAD_TYP.replace('–', ' to ')} kilowatts into the water in a typical build, and "
+     f"{LOAD_HI} at the upper bound: the laser, the head and the booster's pump work. The CW-6000's 3 kilowatts "
+     f"leave margin. The CW-5200's {CW5[1]} runs at its limit, so with it, log the water for {LOG_MIN} minutes at "
+     f"S2's first full-power run, and order the CW-6000 if it passes {LOG_C} degrees. Neither is bought yet: one goes "
+     f"on order by {CHILL_SAY}.",
+     a("chiller-pick.png"),
+     [F("Load, typical", f"{LOAD_TYP} kW", "estimate"),
+      F("Load, upper bound", f"{LOAD_HI} kW", "estimate"),
+      F("CW-6000", f"{float(CW6_W.replace(',', '')) / 1000:g} kW (Boss); {CW6_KW} kW (TEYU)", "source"),
+      F("CW-5200", f"{CW5[1]} kW (TEYU)", "source"),
+      F("CW-5200 only", f"log {LOG_MIN} min at {LOG_W} W; over {LOG_C} °C: buy the CW-6000", "source"),
+      F("Order by", f"{CHILL_BY}; neither is bought yet", "model")], v21="changed")
+
+beat(S7, "Placing the chiller",
+     "The chiller stands on the floor in CB 154, by the laser's new circuit, off the bench, with the booster beside "
+     "it. Its compressor reaches the frame through the floor at about a tenth of a micron. Where exactly it goes "
+     "isn't settled.",
+     a("plan-v2.png", "The chiller's box is drawn where it might go: its place is not set"),
+     [F("Where", "CB 154, by the laser's circuit (review §5)", "source"),
+      F("Hose", "3/8 in. Push-Lok, about 20 ft (A41)", "estimate"),
+      F("Its vibration at the spot", f"{BENCH_ROWS[33.7]['chiller_um']} µm at 33.7 Hz", "model"),
+      F("Airflow clearance", "the chiller's manual: not read", "gap"),
+      F("Its place", "with EHS and whoever measures", "gap")],
+     "Not settled: where the chiller stands, and its airflow clearance", prs=[562], v21="changed")
+
+beat(S7, "Loop R: the laser alone on the chiller line",
+     f"The review's loop R puts the laser alone on the chiller's line. The water meets a strainer, then the booster, "
+     f"whose relief is teed back to the return and set to 35 psi. A tee feeds the head's branch through a needle "
+     f"valve, about a liter a minute. Then the flow switch, the flowmeter and a gauge at the laser's input, the laser, "
+     f"a gauge at its output, and the return. The dump runs apart, on tap water.",
+     a("loop-r.png", full=True),
+     [], min_s=16, v21="changed")
+
+beat(S7, "Why a booster, and its relief at 35 psi",
+     f"No 110 volt TEYU pump under 16 amps holds IPG's window on its own on a published curve, so a stainless "
+     f"booster does the work, behind a relief. Set at 2.4 bar, it puts the laser's inlet at {R24[0][1]} to "
+     f"{R24[-1][1]} bar, and {Q24[2.0][0]} to {Q24[1.2][0]} liters a minute through the laser for laser drops of 1.2 "
+     f"to 2 bar. If the line blocks, the inlet reads {DEAD[0]} to {DEAD[1]} bar, inside IPG's {IPG_HI}; at 3.1 bar "
+     f"it would read {DEAD[2]} to {DEAD[3]}.",
+     a("relief.png"),
+     [F("Relief", "35 psi (2.4 bar), A39 (was 45 psi)", "source"),
+      F("Laser inlet", f"{R24[0][1]}–{R24[-1][1]} bar", "model"),
+      F("Laser flow, drop 1.2–2.0 bar", f"{Q24[2.0][0]}–{Q24[1.2][0]} L/min", "model"),
+      F("Blocked, 2.4 bar relief", f"{DEAD[0]}–{DEAD[1]} bar at the laser", "model"),
+      F("Blocked, 3.1 bar relief", f"{DEAD[2]}–{DEAD[3]} bar: at or over {IPG_HI}", "model"),
+      F("The laser's own drop", "not published: a gauge reads it", "gap")],
+     "Not measured: the laser's own pressure drop (the outlet gauge reads it at commissioning)", v21="changed")
+
+beat(S7, "The head's branch: about 1 L/min",
+     f"The scan head needs about a liter a minute, not five. Its {HEAD_W[0]} to {HEAD_W[1]} watts warm the water "
+     f"{HEAD_W[2]} to {HEAD_W[3]} degrees at that flow. It stays on water, because its cooled entrance aperture takes "
+     f"any clipped beam, on a needle valve with a spinner to show the flow. On loop R its push-in size doesn't matter, "
+     f"but measure it when the head lands: 6 or 8 millimeters.",
+     a("headflow.png"),
+     [F("Head's heat", f"{HEAD_W[0]}–{HEAD_W[1]} W", "estimate"),
+      F("At 1 L/min", f"+{HEAD_W[2]}–{HEAD_W[3]} K", "model"),
+      F("SCANLAB's sheet", f"< {SL_DP} bar at {SL_Q} L/min", "source"),
+      F("Set", "needle valve + spinner, by a timed fill", "source"),
+      F("6 vs 8 mm tube, 4 L/min", f"{TUBE6:g} vs {TUBE8:g} bar (series only)", "model"),
+      F("Push-ins", f"6 or 8 mm: measure when it lands, {HEAD_IN}", "gap")],
+     f"To measure when the head lands ({HEAD_IN}): its water push-ins, 6 or 8 mm", prs=[500], v21="changed")
+
+beat(S7, "The dump on tap water, to the sink's drain",
+     f"The beam dump comes off the chiller. For the short power checks it runs on tap water to the sink's drain, "
+     f"through a vacuum breaker at the faucet and a regulator set to {TAP_REG_PSI} psi, under the dump's "
+     f"{KENTEK_PSI}. It needs {KENTEK_LPM} liters a minute above 200 watts. At 400 watts the water warms about "
+     f"{float(TAP_K):.0f} degrees, and a ten minute check uses about {TAP_L} liters. A flow switch on this line "
+     f"proves the flow.",
+     a("dump-tap.png"),
+     [F("Regulator", f"{TAP_REG_PSI} psi ({TAP_REG_BAR} bar)", "source"),
+      F("Kentek", f"{KENTEK_LPM} L/min above 200 W; ≤ {KENTEK_PSI} psi", "source"),
+      F("Line drop", f"{TAP_BAR}–{TAP_BAR15} bar", "model"),
+      F("400 W, 10 min", f"+{float(TAP_K):.1f} K; about {TAP_L} L", "model"),
+      F("L11's switch", "about 3 L/min, a spare input of C3's board", "estimate"),
+      F("Kit", f"${float(TAPKIT['price_each_usd']):.0f}: breaker, regulator, valve, hose", "estimate")],
+     "Not read by ftctl yet: the dump's flow switch (read the flow at each power step)", v21="new")
+
+beat(S7, "Fill, then find the alarm contact",
+     f"Fill the tank with distilled water to the green band. Before the machine's lines go on, start the chiller and "
+     f"find its alarm contact: TEYU gives both kinds, so use the one that is closed while it runs without an alarm. "
+     f"Ask Boss whether it opens when the chiller loses power; if not, a switched-off chiller would leave the booster "
+     f"circulating warm water.",
+     lst("Commissioning loop R, steps 1–2 (review §5; PR 500, chilled-water.md §0.3)",
+         [L("1. Distilled water in, slowly", "to the green band", "source"),
+          L("   Inhibitor only if IPG's manual asks", f"about ${INHIB}, held", "estimate"),
+          L("2. Start the chiller alone, lines capped"),
+          L("   Its alarm contacts: NO and NC", f"< {ALARM_A} A, < {ALARM_V} V", "source"),
+          L("   Wire the one closed while running, no alarm"),
+          L("   Does it open on a power loss?", "ask Boss", "gap"),
+          L("   It feeds WATER_OK and the booster's relay"),
+          L("The booster never runs dry", f"Procon: about {DRY_MIN} min at most", "source")]),
+     [F("Coolant", "distilled water", "source"),
+      F("Alarm contact", "closed while running, no alarm", "source"),
+      F("Time", "about an hour, laser off", "estimate")], min_s=9, prs=[500], v21="changed")
+
+beat(S7, "Run it, set the relief to 35 psi, read both gauges",
+     f"Connect the lines, run the booster and the chiller with the laser's line on its gauges, and check every joint. "
+     f"Top up the tank as the air comes out. Set the relief to 35 psi. Record the laser's inlet and outlet pressures "
+     f"and the flowmeter: the inlet must sit between {IPG_LO} and {IPG_HI} bar, and the difference is the laser's own "
+     f"drop, which no datasheet gives. Then set the head's valve to a liter a minute by a timed fill.",
+     a("loop-r.png", "Both gauges sit on tees at the laser's INPUT and OUTPUT", full=True),
+     [], min_s=13, v21="changed")
+
+beat(S7, "The flowmeter: 3.5 L/min or more at every start",
+     f"The flow switch in the laser's line only catches a stop or a blockage: it opens between {FS380[2]} and "
+     f"{FS380[3]} liters a minute. So the start checklist reads the flowmeter: 3.5 liters a minute or more through the "
+     f"laser, every time. A one gallon switch could fail to close at the laser's normal flow. The laser's bucket check "
+     f"is gone.",
+     a("flow-marks.png"),
+     [F("Pass", "≥ 3.5 L/min on the flowmeter", "source"),
+      F("Expected, drop 1.2–2.0 bar", f"{Q24[2.0][0]}–{Q24[1.2][0]} L/min", "model"),
+      F("FS-380, 0.5 gpm", f"opens {FS380[2]}–{FS380[3]}, closes {FS380[0]}–{FS380[1]} L/min", "model"),
+      F("A 1.0 gpm switch", f"closes at {GPM1[0]}–{GPM1[1]} L/min: no", "model"),
+      F("Flowmeter", f"{ROTA_RANGE.replace('-', '–')} L/min, acrylic", "source"),
+      F("If ≥ 4.6 L/min measured", "swap in the 1.0 gpm switch", "source")], v21="changed")
+
+assert "the motor runs only while the chiller's alarm contact is closed" in REV
+assert "Feed its input from the WATER_OK loop between the chiller's contact and the FS-380" in REV
+beat(S7, "The cooling string",
+     "The chiller's alarm contact and the laser line's flow switch go in series on the Pi's water OK input, so a "
+     "chiller fault, a stop or a blockage stops the laser. The booster's motor is on a power relay fed from the same "
+     "loop, between the two, so it runs only while the chiller's alarm contact is closed: a low tank or a pump fault "
+     "stops it before it runs dry. The dump's switch goes to its own input.",
+     a("string-v21.png"),
+     [F("In series", "the chiller's alarm, the FS-380", "source"),
+      F("Where", "the laser's line, after the head's tee", "source"),
+      F("Cable", "PR 506's water cable, same X3:17", "source"),
+      F("Booster relay", f"Digital Loggers, {RELAY_A} A; motor {MOTOR_A} A", "source"),
+      F("Dump's switch", "a spare input of C3's board", "source"),
+      F("Kind", "machine protection, not safety", "source")], prs=[506, 500], v21="changed")
+
+beat(S7, "22 °C, constant mode, above the dew point",
+     "Set the chiller to constant temperature at 22 degrees, inside IPG's window. Its intelligent mode tracks the "
+     "room, which can take the water out of that window. At 26 degrees and 70 percent humidity the dew point is "
+     "20.1, too close.",
+     a("dew.png"),
+     [F("Set point", "22 °C, constant mode", "source"),
+      F("IPG's window", "21–25 °C, above the dew point", "source"),
+      F("Dew point, 24 °C, 70 %", f"{SIZE['dew_point']['table'][2]['rh70']} °C", "model"),
+      F("Dew point, 26 °C, 70 %", f"{SIZE['dew_point']['table'][3]['rh70']} °C", "model"),
+      F("Room sensor", "none in the now set", "gap")],
+     "Not in the now set: a room humidity sensor (a hygrometer reading before arming)", prs=[500, 561])
+
+# --- argon ----------------------------------------------------------------------------------------------------------
+S8 = "Argon"
+v40 = BUILDS[("v40", 3, "A")]
+t31 = BUILDS[("t3", 1, "A")]
+t33 = BUILDS[("t3", 3, "A")]
+beat(S8, "Argon a build, against one cylinder",
+     f"Once-through, a build's argon goes out the exhaust. On one cylinder, the coupons and a single flat bar fit. "
+     f"The tall module's three vertical bars fit only with the low flow between scans, about "
+     f"{v40['cylinders_low'][0]:g} of a cylinder, against {v40['cylinders_full'][0]:g} without it.",
+     a("argon.png"),
+     [F("Tall Ø40, 3 bars", f"{v40['cylinders_low'][0]:g} / {v40['cylinders_full'][0]:g} cylinder", "model"),
+      F("T3, 1 bar", f"{t31['cylinders_low'][0]:g} / {t31['cylinders_full'][0]:g}", "model"),
+      F("T3, 3 bars", f"{t33['cylinders_low'][0]:g} / {t33['cylinders_full'][0]:g}", "model"),
+      F("Low flow", "off in ftctl until a build proves it", "source"),
+      F("Recirculating loop", "later (issue 426)", "source")],
+     prs=[562, 561])
+
+beat(S8, "The cylinder in the booth's third spot",
+     "FT-1's one size 300 cylinder stands in the booth's third spot, strapped to the wall twice, at a third and two "
+     "thirds of its height. The cap stays on whenever the regulator is off, and it moves only on a cylinder cart.",
+     a("cylinder.png"),
+     [F("Cylinder", "1 × size 300, UHP (G2, B0247)", "source"),
+      F("Restraint", "S22 wall bracket, 2 straps", "source"),
+      F("If the spot has its own", "skip S22 (−$134)", "source"),
+      F("Tags", "FULL, IN USE, EMPTY", "estimate"),
+      F("Stand (G10b)", "later; wall brackets now", "source"),
+      F("Rental and fill", part_cost("G2"), "estimate")], prs=[517, 562])
+
+beat(S8, "The regulator and the line to the gas panel",
+     f"The regulator is set to {REG} psig and locked, with a {RELIEF} psig line relief after it. A hose runs to the "
+     f"gas panel, where a fixed orifice caps the flow at about {float(CAP_BOX):.0f} liters a minute in the box. "
+     f"Read the inlet gauge before every build.",
+     img(f"{REL}/img/gas-vacuum/before-after-supply-ft-1.png",
+         "Drawn (#351) with two cylinders and the header; FT-1 now has one, the header later"),
+     [F("Regulator", f"{REG} psig, locked (tamper cap)", "estimate"),
+      F("Line relief", f"{RELIEF} psig", "estimate"),
+      F("Flow cap", f"No. 81 orifice: {CAP_SLPM} std L/min", "model"),
+      F("In the box", f"{CAP_BOX} L/min", "model"),
+      F("Before each build", "read the inlet gauge (PR 517)", "source"),
+      F("Changeover, transducers", "later", "source")], prs=[506, 517])
+
+beat(S8, "If the cylinder empties into the booth",
+     f"PR 561's audit checks the worst case. One size 300 cylinder emptied into the booth takes it to about "
+     f"{BOOTH1:g} percent oxygen, and a broken line gets it under 19.5 percent in {GAS32} seconds. In the open room "
+     f"it would barely move.",
+     a("o2dump.png"),
+     [F("Booth volume", "about 37 m³", "model"),
+      F("One cylinder, full dump", f"{BOOTH1:g} % O₂", "model"),
+      F("A broken 1/4 in. line", f"under 19.5 % in {GAS32} s", "model"),
+      F("EHS's 'no detection'", "assumed the open room", "source")],
+     "Open with EHS: the O₂ monitor in the booth, not only the open room", prs=[561])
+
+N23 = PARTS["S23"]["notes"]
+O2_UP, O2_ARG = rx(N23, r"mounts it about (\d+ ft) up"), rx(N23, r"argon sensors at ([\d-]+ in\.)")
+AR_DENSE = rx((FT / "analysis/out/cfd/results.md").read_text(), r"Argon \(39\.95 g/mol\) is ([\d.]+)× as dense as air")
+beat(S8, "The room O₂ monitor: height and power",
+     "The room oxygen monitor goes where the argon is, at a height EHS sets. Its relay closes the argon. It runs off "
+     "the cabinet's 24 volts, so locking out the cabinet turns it off. PR 505 asks EHS for a supply no lockout "
+     "touches.",
+     lst("The room O₂ monitor (S4; PR 505 P-06f, energy E6; PR 561)",
+         [L("Macurco OX-6, now (PR 562's price)", OX6, "source"),
+          L(f"Height: {O2_UP} (the manual) or {O2_ARG.replace('-', '–')} for argon?", "EHS", "gap"),
+          L("Its relay closes the argon through K4"),
+          L("ftctl: a room O₂ alarm stops the build"),
+          L("Power: the cabinet's 24 V", "off in a cabinet lockout", "source"),
+          L("A supply no FT-1 lockout touches (EHS-O8)", "asked", "gap"),
+          L("Bump-test kit (S23)", "later, first month", "source"),
+          L("Mount it before FT-1's cylinder comes in")]),
+     [F("Alarm", "19.5 % O₂", "source"),
+      F("Argon vs air", f"{AR_DENSE} × as dense: pools low", "source"),
+      F("S4 in parts.csv (older)", part_cost("S4"), "source"),
+      F("Who bump-tests", "not set", "gap")],
+     "Open with EHS: the O₂ sensor's height, and a supply no lockout cuts", min_s=9, prs=[505, 561, 562])
+
+beat(S8, "The exhaust to the building exhaust",
+     "Once-through, the box's exhaust passes the HEPA filter and a check valve to the building exhaust. CB 154 "
+     "has exhaust close by, but it still has to be run to the machine, and where it connects isn't settled.",
+     img(f"{REL}/img/gas-vacuum/before-after-exhaust-ft-1.png",
+         "The exhaust tee, check valve, HEPA on its cradle and the O₂ analyzer (#351)"),
+     [F("Path", "HEPA, check valve, building exhaust", "source"),
+      F("HEPA", "McMaster 5169K72 + 9179K14", "source"),
+      F("The room", "exhaust nearby, not run (R4939)", "source"),
+      F("The filter", "a fire hazard: change it under argon", "source"),
+      F("Tie-in point", "not settled", "gap")],
+     "Open with Facilities: where FT-1's exhaust joins the building exhaust")
+
+# --- the signs and the safety kit -------------------------------------------------------------------------------------
 S9 = "Signs and safety kit"
 beat(S9, "Outside the strip doors",
-     (('Outside the strip doors: the NOTICE sign, the posted procedures and user list, and the eyewash. The '
-     "LSO may want other wording, or a sign on CB 154's door.")),
-     img(f"{REL}/img/cad-safety-door.png"),
-     [F("NOTICE sign", "Thorlabs LSS10N, 10 × 14 in.", "source"),
-      F("Its price", money(PARTS["S10"]["unit_low"], nd=2), "source"),
-      F("Procedures holder", "two pockets: not chosen", "estimate"),
-      F("Eyewash", "self-contained, 15 min", "source"),
-      F("Eyewash price", part_cost("S28"), "source"),
-      F("Doors", "drawn 4 × 7 ft", "estimate")],
+     "Outside the strip doors go the notice sign and a holder for the posted procedures and the list of trained "
+     "users. The lit danger sign is now the LSO's option, not in FT-1's order, and the eyewash waits until EHS asks.",
+     img(f"{REL}/img/cad-safety-door.png", "The strip doors as the CAD draws them, with the notice sign"),
+     [F("Notice sign (S10)", "Thorlabs LSS10N, 10 × 14 in.", "source"),
+      F("Its price", part_cost("S10", 2), "source"),
+      F("Procedures holder (S11)", part_cost("S11") + ", not chosen", "estimate"),
+      F("Lit DANGER sign (S7)", "the LSO's pick; not in the order", "source"),
+      F("Eyewash (S28)", part_cost("S28") + ", if EHS asks", "source")],
      "Open with the LSO: the sign's wording; a sign on CB 154's own door too?")
 
 beat(S9, "Inside, by the doors",
-     ((('Inside: three pairs of eyewear, the Class D extinguisher, first aid, the lockout kit, the spill kit '
-     'and the powder cabinet. The eyewear covers first light, before the Class 1 check.'))),
-     img(f"{REL}/img/cad-safety-inside.png"),
-     [F("Eyewear", "3 × Thorlabs LG1, OD 7+ at 1070 nm", "source"),
-      F("Eyewear price", money(float(PARTS["S2"]["unit_low"]) * 3, nd=0), "source"),
-      F("Class D extinguisher", part_cost("S3", 0) + "; top ≤ 1.53 m up", "source"),
-      F("Spill kit", "Met-L-X 50 lb, bronze dustpan", "source"),
-      F("Powder cabinet", "double-wall steel, 1 gal cans", "source"),
-      F("First aid", part_cost("S27"), "source")])
+     "Inside: three pairs of eyewear, a Class D extinguisher unless EHS has one within 75 feet, the lockout kit, "
+     "heat gloves and hot-surface labels, and the steel powder cabinet. The first-aid kit waits until EHS asks, "
+     "and the bump-test kit until the oxygen monitor's first test.",
+     img(f"{REL}/img/cad-safety-inside.png", "Inside the strip doors as the CAD draws it"),
+     [F("Eyewear (S2)", "3 × Thorlabs LG1, " + part_cost("S2", 2) + " each", "source"),
+      F("Class D extinguisher (S3)", part_cost("S3") + "; $0 if one is within 75 ft", "source"),
+      F("Lockout kit (S26)", "3 padlocks, 2 plug lockouts, " + part_cost("S26"), "source"),
+      F("Heat (S24)", "gloves to 500 °F, labels, " + part_cost("S24", 2), "source"),
+      F("Powder cabinet (S21)", "double-wall steel, " + part_cost("S21"), "source"),
+      F("Later: first aid (S27), bump kit (S23)", part_cost("S27") + "; " + part_cost("S23"), "source")],
+     "Open with EHS: a Class D extinguisher within 75 ft? Where the powder is stored")
 
-beat(S9, "On the machine: labels",
-     ('On the machine: a Class 4 danger label, warning labels on the lid and the beam tube, and hot-surface'
-     ' labels by the 200 °C plate, with heat-resistant gloves nearby.'),
-     lst("Labels and heat (S24, S25)", [
-         L("Class 4 DANGER label on the machine", "not chosen", "estimate"),
-         L("'When open' labels: the lid, the beam tube", "not chosen", "estimate"),
-         L("Rule: 21 CFR 1040.10(g); ANSI Z535.4", "", "source"),
-         L("The laser's own IPG labels", "on it", "source"),
-         L("WARNING HOT SURFACE on the box door", "200 °C plate", "source"),
-         L("Heat-resistant gloves, to 500 °F", "2 pairs", "source")]),
-     [F("Labels cost", part_cost("S25"), "estimate"),
-      F("Heat kit cost", money(PARTS["S24"]["unit_low"], nd=2), "source")],
-     "Not chosen: the machine's laser labels (S25). Does the LSO supply them?")
-
-beat(S9, "The room's oxygen monitor",
-     ((("The room's oxygen monitor goes near the bench, at a height EHS picks. Its relay shuts the argon, and"
-     ' the machine stops. A kit bump-tests it with 17 percent oxygen.'))),
-     lst("The room O₂ monitor (S4, S23; control/README.md §2.1)", [
-         L("Macurco OX-6 on the wall near the bench", "S4", "source"),
-         L("Height for argon: about 5 ft, or 12–18 in.?", "EHS", "gap"),
-         L("Its relay closes the argon through K4"),
-         L("ftctl: ROOM_O2_LOW → SAFE_STOP"),
-         L("Bump test: OX-FTK, 17.0 % O₂", "S23", "source"),
-         L("Argon while lasing (FT-1T3)", "86 L/min", "source")]),
-     [F("Monitor price", part_cost("S4"), "source"),
-      F("Bump kit price", part_cost("S23"), "source"),
-      F("Who bump-tests", "not set", "gap")],
-     "Open with EHS: the O₂ sensor's height for argon, its set point, who bump-tests it")
-
-beat(S9, "What CB 154 may already have, and the cost",
-     ("The records show a vacuum and cylinder racks in the room, but not their ratings. The trimmed kit costs "
-      "about $7,500 to $11,500, or about $4,000 if the room has the shared items."),
-     tbl("day0/safety-equipment.md §3.4", ["Item", "The records say", "Priced at"],
-         [["Dust vacuum (S20)", "the room has one; Group E?", part_cost("S20")],
-          ["Class D extinguisher (S3)", "unknown", part_cost("S3")],
-          ["Room O₂ monitor (S4)", "unknown", part_cost("S4")],
-          ["O₂ bump-test kit (S23)", "unknown", part_cost("S23")],
-          ["Eyewash (S28)", "unknown", part_cost("S28")],
-          ["First aid (S27)", "unknown", part_cost("S27")],
-          ["Cylinder places (S22)", "R4939 has racks; free?", money(float(PARTS["S22"]["unit_low"]) * 2)],
-          ["Powder storage (S21)", "unknown", part_cost("S21")]],
-         ["source"] * 8),
-     [F("Trimmed kit, FT-1", "$7,326–11,669", "source"),
-      F("If the room has the shared items", "about $4,000", "source"),
-      F("Option: door curtain (S9a)", "$2,000–3,000", "source"),
-      F("Option: barrier (S9b), 5 weeks", "$3,720", "source"),
-      F("Option: lit door sign (S7, S8)", "about $500", "source"),
-      F("Options' quantity", "0 until the LSO picks one", "source")],
-     "Open with EHS: what CB 154 already has (S3, S4, S20–S23, S27, S28)", min_s=9)
-
-# --- hand-over ------------------------------------------------------------------------------------------------
+# --- hand-over ------------------------------------------------------------------------------------------------------
 S10 = "Hand-over"
-beat(S10, "Ready for chapter 6: the checklist",
-     (('Before chapter 6 powers up: bench anchored; machine, laser and mast held; cylinders restrained; '
-     'water at temperature; circuits live and lockable; everything bonded; kit in place.')),
-     lst("Installed (this chapter)", [
-         L("Bench level and anchored (B1, B7)"),
-         L("Frame on B2, B3, B10; laser chocked (B4); cabinet on B9"),
-         L("Mast on its plate, boom tied to the wall (B5)"),
-         L("Argon stand anchored, cylinders double-restrained (B6)"),
-         L("Loop tested, filled, flushed; flows set", "4.5 / 5 / 2 L/min", "model"),
-         L("Loop holding its set point", "22 °C", "source"),
-         L("Circuit A live and lockable; circuit B on its strip"),
-         L("Box, stages and frame bonded", "≤ 0.1 Ω", "source"),
-         L("Signs, eyewear, extinguisher, spill kit, O₂ monitor")]),
-     min_s=10)
-
 beat(S10, "Still open with Facilities, EHS and the LSO",
-     ('Still open: the circuits and the chilled water with Facilities; anchoring, cylinders, lockout and '
-     'the oxygen monitor with EHS; Class 1, signs and labels with the LSO; and the site measurements.'),
-     tbl("The chapter's gaps", ["Who", "Open"],
-         [["Facilities", "the laser's 208/240 V circuit; which circuit feeds B"],
-          ["Facilities", "chilled water questions 1–7; the tie-in; shutdowns"],
-          ["Facilities", "PEX or copper; backflow; insulation"],
-          ["EHS", "anchoring; cylinder restraint; lockout rule"],
-          ["EHS", "O₂ sensor height; what the room already has"],
-          ["EHS, Fire Marshal", "dust analysis; permit; field evaluation"],
-          ["LSO", "Class 1 in operation; sign wording; labels"],
-          ["On site", "wall, slab, grade, doorway, atomizer position"],
-          ["The design", "dew-point check; cooling relay; pump contactor; bleed"],
-          ["The design", "laser lift plan"]],
-         ["gap"] * 10), min_s=11)
+     "Still open with Facilities: a date for the laser's circuit, its breaker and receptacle, and the chiller's new, "
+     "smaller draw. With EHS: the third cylinder, the slab and the oxygen monitor. Class 1 with the LSO. Boss Laser's "
+     "answer and Sterling's call on the chiller, which isn't bought. And the room itself, which nobody has measured "
+     "yet.",
+     tbl("The chapter's open items (review §1, §5, §8)", ["Who", "Open"],
+         [["Facilities", f"circuit A's date; {CORD_A} A + L6-15R, or 20 A with a written OK"],
+          ["Facilities", f"C is ≤ {TELL_A} A now, not {TELL_DN}; B and C's circuits; fault current"],
+          ["Facilities", "the exhaust's tie-in; GFCI on circuit A"],
+          ["EHS", "a third cylinder in the booth; the O₂ sensor's height and supply"],
+          ["EHS, Facilities", "the slab: grade, thickness, what's buried; who drills"],
+          ["LSO", "Class 1 in operation; PL c with a daily proof test"],
+          ["On site", "the 8 bench checks; the floor; the wall; the chiller's spot"],
+          ["Vendors", "Boss: a 110 V DH or DI? IPG's handling and leakage data"],
+          ["Sterling", f"the chiller by {CHILL_BY}: the CW-6000 (about ${CAP_OVER} over the cap) or the CW-5200"],
+          ["The design", "how the opening is cut; the reel on the wall; a lift cart"]],
+         ["gap"] * 10), min_s=12, prs=[500, 561, 562], v21="changed")
+
+beat(S10, "Ready for chapter 6: the checklist",
+     "Before chapter six powers up: the bench checked, cut, leveled and anchored; the machine, laser and mast held; "
+     "the circuits live and lockable; loop R filled, its relief set and the laser's flow read; the cooling string "
+     "tripping on each contact; the dump's tap line ready; the oxygen monitor mounted; then the cylinder.",
+     lst("Installed (this chapter)",
+         [L("Bench checked, opening cut, level, anchored"),
+          L("Frame, cabinet, laser and mast held (B2–B5, B9, B10)"),
+          L("Circuit A: 208 V, disconnect lockable", "≥ 200 V", "source"),
+          L("Circuits B and C live; C with the booster", f"≤ {CW6_A[4]} A", "source"),
+          L(f"Loop R: relief 35 psi; inlet {IPG_LO}–{IPG_HI} bar; head 1 L/min", "≥ 3.5 L/min", "source"),
+          L("Cooling string: WATER_OK drops at each contact"),
+          L("The dump's tap line, its flow read at each step", f"≥ {KENTEK_LPM} L/min", "source"),
+          L("Box, stages and frame bonded", "≤ 0.1 Ω", "source"),
+          L("O₂ monitor mounted; then the cylinder, strapped twice")]),
+     min_s=11, prs=[500, 562], v21="changed")
 
 beat(S10, "Chapter 6 picks up from here",
-     (('Chapter 6 picks up from here: first power-on, the interlock proof with each cooling contact, the tap'
-     " test, the full-load water setting, and the LSO's Class 1 check.")),
+     "Chapter six picks up from here: first power-on, the interlock proof, the tap test on the bench, the laser's "
+     "first light into the dump, and the LSO's Class 1 check.",
      title("Next: chapter 6, testing and commissioning",
-           "First power-on · the interlock proof, with each cooling contact · the tap test on the bench · the "
-           "full-load water setting with the dump · the LSO's Class 1 check"), min_s=7)
+           "First power-on · the interlock proof · the tap test on the bench and the floor reading · first light "
+           "into the dump · the LSO's Class 1 check"), min_s=7)
 
 
 # ================================================================================================ checks, write
@@ -1176,9 +1290,10 @@ def validate(beats):
                 probs.append(f"{b['id']}: {len(v['rows'])} table rows")
             if v.get("tags") and len(v["tags"]) != len(v["rows"]):
                 probs.append(f"{b['id']}: {len(v['tags'])} tags for {len(v['rows'])} rows")
-        n = len(re.split(r"(?<=[.!?])\s+", b["say"].strip()))
-        if n > 4:
-            probs.append(f"{b['id']}: {n} sentences in say")
+        if re.search(r"\$\d{1,3},\d{3}", b["say"]):
+            for mm in re.finditer(r"\$(\d{1,3}(?:,\d{3})+)", b["say"]):
+                if int(mm.group(1).replace(",", "")) % 500:
+                    probs.append(f"{b['id']}: price not rounded to $500 in say: {mm.group(0)}")
     return probs
 
 
@@ -1190,6 +1305,9 @@ if __name__ == "__main__":
     out = HERE / "storyboard.json"
     out.write_text(json.dumps(story, indent=1, ensure_ascii=False) + "\n")
     words = sum(len(b["say"].split()) for b in BEATS)
-    print(f"{out}: {len(BEATS)} beats, {words} words (about {words / 2.55 / 60:.1f} min of speech)")
+    pics = sum(1 for b in BEATS if b["visual"]["type"] in ("image", "clip"))
+    gaps = sum(1 for b in BEATS if b.get("gap"))
+    print(f"{out}: {len(BEATS)} beats, {words} words (about {words / 2.55 / 60:.1f} min of speech), "
+          f"{pics} image beats ({100 * pics / len(BEATS):.0f} %), {gaps} gap banners")
     if probs:
         raise SystemExit(1)

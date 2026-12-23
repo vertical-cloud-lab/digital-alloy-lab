@@ -1,0 +1,1059 @@
+{
+ "pr": 562,
+ "sha": "85ab45593b01e49cfca1073aeed597a49a20014c",
+ "program": "desktop-lpbf/fast-track/process/out/build_first_coupons_15mm.npz",
+ "runs": {
+  "first": {
+   "result": "complete",
+   "layers_done": 500,
+   "height_mm": 15.0,
+   "times_s": {
+    "purge_s": 213.5,
+    "heat_s": 898.5,
+    "ready_from_start_s": 1112.0,
+    "home_s": 3.349999999996953,
+    "startup_s": 1121.349999999997,
+    "build_s": 16045.39999996669,
+    "cooldown_s": 2798.0,
+    "vent_s": 1698.0,
+    "total_s": 21662.749999966687
+   },
+   "layer_period_s": {
+    "mean": 32.08975951897161,
+    "min": 7.50999999999317,
+    "max": 37.75999999999112
+   },
+   "scan_s": {
+    "mean": 4.064699999972489,
+    "min": 3.9999999999417923,
+    "max": 4.150000000015098,
+    "total": 2032.3499999862443
+   },
+   "recoat_s": {
+    "mean": 5.704799999963332,
+    "min": 3.1099999999971715,
+    "max": 5.710000000020045,
+    "total": 2852.399999981666
+   },
+   "dwell_s": {
+    "mean": 21.990999999999996,
+    "min": 0.0,
+    "max": 28.0,
+    "total": 10995.499999999998
+   },
+   "energy_J": {
+    "mean": 749.6475954000001,
+    "min": 745.3750499999991,
+    "max": 755.3608500000025,
+    "total": 374823.79770000005
+   },
+   "sim": {
+    "argon_used_L": 3905.3,
+    "laser_on_s": 2007.35,
+    "trace_cell_in_air_s": 0.0,
+    "final_o2_ppm": 205721.1,
+    "plate_max_C": 206.77840672530454
+   },
+   "fault": null,
+   "final_state": "STOPPED",
+   "first_events": {
+    "info:CONNECTED": {
+     "t": 0.0,
+     "text": "scan card, laser, I/O node"
+    },
+    "info:MODULE": {
+     "t": 0.0,
+     "text": "shallow \u00d840 (first tracks and coupons) (ID 1000 ohm)"
+    },
+    "recipe:FIELD": {
+     "t": 0.0,
+     "text": "every vector inside FT-1 d40: \u00d8106 about (0, 0) (the cover-slide holder, \u00d892), bed \u00d839.8"
+    },
+    "recipe:BR_RULE": {
+     "t": 0.0,
+     "text": "hatch turned toward the lens axis: 134354 vector(s) reversed or split (direction 'inward'; the melted area is unchanged)"
+    },
+    "recipe:POWDER": {
+     "t": 0.0,
+     "text": "45 g dosed over 500 layers (0.09 of a 0.5 kg lot); the hopper holds 40 g: it runs dry after layer 441, so plan 1 refill pause(s) in a grip, not the gauge"
+    },
+    "state:PURGE": {
+     "t": 0.0,
+     "text": "argon on, purge to 1000 ppm"
+    },
+    "info:TRACE_SAMPLE": {
+     "t": 103.0,
+     "text": "trace O2 cell sampling 103 s into the purge (no percent sensor: on time)"
+    },
+    "heaters:ON": {
+     "t": 193.0,
+     "text": ""
+    },
+    "state:HEAT": {
+     "t": 213.5,
+     "text": "plate and block to 200 C"
+    },
+    "state:HOME": {
+     "t": 1112.0,
+     "text": "home both stages hot, then to the build start"
+    },
+    "prompt:safety_reset": {
+     "t": 1115.3,
+     "text": "Close the lid, turn the key on, press SAFETY RESET"
+    },
+    "prompt:laser_start": {
+     "t": 1118.3,
+     "text": "Press LASER START"
+    },
+    "armed:EMON": {
+     "t": 1121.3,
+     "text": "emission enabled; the RTC5's LASERON gates the beam"
+    },
+    "state:READY": {
+     "t": 1121.3,
+     "text": "armed"
+    },
+    "state:PLATE_STEP": {
+     "t": 1121.3,
+     "text": "z = 145.470 mm"
+    },
+    "state:SPREAD": {
+     "t": 1121.5,
+     "text": ""
+    },
+    "state:SCAN": {
+     "t": 1124.8,
+     "text": ""
+    },
+    "list:START": {
+     "t": 1124.8,
+     "text": "layer 0"
+    },
+    "list:END": {
+     "t": 1128.9,
+     "text": "layer 0"
+    },
+    "state:LOG": {
+     "t": 1128.9,
+     "text": ""
+    },
+    "state:RECOAT_RETURN": {
+     "t": 1128.9,
+     "text": ""
+    },
+    "state:DWELL": {
+     "t": 1144.7,
+     "text": "plate 205.5 C, before the scan"
+    },
+    "state:DONE": {
+     "t": 17166.7,
+     "text": "all layers scanned"
+    },
+    "armed:EMOFF": {
+     "t": 17166.7,
+     "text": "build done"
+    },
+    "state:COOLDOWN": {
+     "t": 17166.7,
+     "text": "heaters off, argon at the idle flow until the plate < 60 C"
+    },
+    "heaters:OFF": {
+     "t": 17166.7,
+     "text": ""
+    },
+    "state:VENT": {
+     "t": 19964.7,
+     "text": "argon off, trace cell isolated, air in slowly through the inlet filter"
+    },
+    "info:TIMED_VENT": {
+     "t": 19964.7,
+     "text": "no percent sensor: venting 28 min, 1.5 x the slow-mixing time to 19.5 % at 10 L/min"
+    },
+    "state:SAFE_TO_OPEN": {
+     "t": 21662.7,
+     "text": "timed vent, 28 min (no percent sensor), plate 37 C"
+    },
+    "state:STOPPED": {
+     "t": 21662.7,
+     "text": ""
+    }
+   },
+   "config": {
+    "bed": "d40",
+    "drive": "byu-screw",
+    "pct_fitted": false,
+    "argon_low_between_scans": false,
+    "piston_window_mm": [
+     145.5,
+     130.3
+    ],
+    "parks_mm": [
+     -31.1,
+     35.5
+    ],
+    "dose_s": 0.11,
+    "choke_s": 0.24,
+    "spread_speed": 26.0,
+    "return_speed": 26.0,
+    "setpoint_C": 200.0,
+    "build_flow_Lpm": 27.0,
+    "timed_trace_open_s": 102.9,
+    "timed_vent_s": 1696.1
+   }
+  },
+  "first_low": {
+   "result": "complete",
+   "layers_done": 500,
+   "height_mm": 15.0,
+   "times_s": {
+    "purge_s": 213.5,
+    "heat_s": 898.5,
+    "ready_from_start_s": 1112.0,
+    "home_s": 3.349999999996953,
+    "startup_s": 1121.349999999997,
+    "build_s": 16069.499999968515,
+    "cooldown_s": 2798.0,
+    "vent_s": 1698.0,
+    "total_s": 21686.849999968512
+   },
+   "layer_period_s": {
+    "mean": 32.138757514967274,
+    "min": 7.909999999992806,
+    "max": 32.86000000003423
+   },
+   "scan_s": {
+    "mean": 4.06469999997249,
+    "min": 3.9999999999417923,
+    "max": 4.150000000015098,
+    "total": 2032.3499999862447
+   },
+   "recoat_s": {
+    "mean": 5.704799999963228,
+    "min": 3.1099999999971715,
+    "max": 5.710000000020045,
+    "total": 2852.399999981614
+   },
+   "dwell_s": {
+    "mean": 21.522,
+    "min": 0.0,
+    "max": 22.0,
+    "total": 10761.0
+   },
+   "energy_J": {
+    "mean": 749.6475954000001,
+    "min": 745.3750499999991,
+    "max": 755.3608500000025,
+    "total": 374823.79770000005
+   },
+   "sim": {
+    "argon_used_L": 2956.6,
+    "laser_on_s": 2007.35,
+    "trace_cell_in_air_s": 0.0,
+    "final_o2_ppm": 205721.2,
+    "plate_max_C": 206.66218396418853
+   },
+   "fault": null,
+   "final_state": "STOPPED",
+   "first_events": {
+    "info:CONNECTED": {
+     "t": 0.0,
+     "text": "scan card, laser, I/O node"
+    },
+    "info:MODULE": {
+     "t": 0.0,
+     "text": "shallow \u00d840 (first tracks and coupons) (ID 1000 ohm)"
+    },
+    "recipe:FIELD": {
+     "t": 0.0,
+     "text": "every vector inside FT-1 d40: \u00d8106 about (0, 0) (the cover-slide holder, \u00d892), bed \u00d839.8"
+    },
+    "recipe:BR_RULE": {
+     "t": 0.0,
+     "text": "hatch turned toward the lens axis: 134354 vector(s) reversed or split (direction 'inward'; the melted area is unchanged)"
+    },
+    "recipe:POWDER": {
+     "t": 0.0,
+     "text": "45 g dosed over 500 layers (0.09 of a 0.5 kg lot); the hopper holds 40 g: it runs dry after layer 441, so plan 1 refill pause(s) in a grip, not the gauge"
+    },
+    "state:PURGE": {
+     "t": 0.0,
+     "text": "argon on, purge to 1000 ppm"
+    },
+    "info:TRACE_SAMPLE": {
+     "t": 103.0,
+     "text": "trace O2 cell sampling 103 s into the purge (no percent sensor: on time)"
+    },
+    "heaters:ON": {
+     "t": 193.0,
+     "text": ""
+    },
+    "state:HEAT": {
+     "t": 213.5,
+     "text": "plate and block to 200 C"
+    },
+    "state:HOME": {
+     "t": 1112.0,
+     "text": "home both stages hot, then to the build start"
+    },
+    "prompt:safety_reset": {
+     "t": 1115.3,
+     "text": "Close the lid, turn the key on, press SAFETY RESET"
+    },
+    "prompt:laser_start": {
+     "t": 1118.3,
+     "text": "Press LASER START"
+    },
+    "armed:EMON": {
+     "t": 1121.3,
+     "text": "emission enabled; the RTC5's LASERON gates the beam"
+    },
+    "state:READY": {
+     "t": 1121.3,
+     "text": "armed"
+    },
+    "state:PLATE_STEP": {
+     "t": 1121.3,
+     "text": "z = 145.470 mm"
+    },
+    "state:SPREAD": {
+     "t": 1121.5,
+     "text": ""
+    },
+    "state:SCAN": {
+     "t": 1124.8,
+     "text": ""
+    },
+    "list:START": {
+     "t": 1124.8,
+     "text": "layer 0"
+    },
+    "list:END": {
+     "t": 1128.9,
+     "text": "layer 0"
+    },
+    "state:LOG": {
+     "t": 1129.3,
+     "text": ""
+    },
+    "state:RECOAT_RETURN": {
+     "t": 1129.3,
+     "text": ""
+    },
+    "state:DWELL": {
+     "t": 1140.0,
+     "text": "plate 205.1 C, after the scan"
+    },
+    "state:DONE": {
+     "t": 17190.8,
+     "text": "all layers scanned"
+    },
+    "armed:EMOFF": {
+     "t": 17190.8,
+     "text": "build done"
+    },
+    "state:COOLDOWN": {
+     "t": 17190.8,
+     "text": "heaters off, argon at the idle flow until the plate < 60 C"
+    },
+    "heaters:OFF": {
+     "t": 17190.8,
+     "text": ""
+    },
+    "state:VENT": {
+     "t": 19988.8,
+     "text": "argon off, trace cell isolated, air in slowly through the inlet filter"
+    },
+    "info:TIMED_VENT": {
+     "t": 19988.8,
+     "text": "no percent sensor: venting 28 min, 1.5 x the slow-mixing time to 19.5 % at 10 L/min"
+    },
+    "state:SAFE_TO_OPEN": {
+     "t": 21686.8,
+     "text": "timed vent, 28 min (no percent sensor), plate 37 C"
+    },
+    "state:STOPPED": {
+     "t": 21686.8,
+     "text": ""
+    }
+   },
+   "config": {
+    "bed": "d40",
+    "drive": "byu-screw",
+    "pct_fitted": false,
+    "argon_low_between_scans": true,
+    "piston_window_mm": [
+     145.5,
+     130.3
+    ],
+    "parks_mm": [
+     -31.1,
+     35.5
+    ],
+    "dose_s": 0.11,
+    "choke_s": 0.24,
+    "spread_speed": 26.0,
+    "return_speed": 26.0,
+    "setpoint_C": 200.0,
+    "build_flow_Lpm": 27.0,
+    "timed_trace_open_s": 102.9,
+    "timed_vent_s": 1696.1
+   }
+  },
+  "v40_start": {
+   "result": "complete",
+   "layers_done": 3,
+   "height_mm": 0.09,
+   "times_s": {
+    "deadleg_s": 37.65000000000856,
+    "purge_s": 230.65000000000856,
+    "heat_s": 1930.5000000000002,
+    "ready_from_start_s": 2161.1500000000087,
+    "home_s": 2.3500000000085493,
+    "startup_s": 2169.5000000000173,
+    "build_s": 22.930000000081236,
+    "total_s": 2192.4300000000985
+   },
+   "layer_period_s": {
+    "mean": 7.0850000000250475,
+    "min": 5.410000000018954,
+    "max": 8.760000000031141
+   },
+   "scan_s": {
+    "mean": 1.166666666670911,
+    "min": 1.1500000000041837,
+    "max": 1.2000000000043656,
+    "total": 3.500000000012733
+   },
+   "recoat_s": {
+    "mean": 6.176666666688409,
+    "min": 3.910000000013497,
+    "max": 7.310000000025866,
+    "total": 18.53000000006523
+   },
+   "dwell_s": {
+    "mean": 0.0,
+    "min": 0.0,
+    "max": 0.0,
+    "total": 0.0
+   },
+   "energy_J": {
+    "mean": 206.04400000000024,
+    "min": 205.86400000000017,
+    "max": 206.20150000000066,
+    "total": 618.1320000000007
+   },
+   "sim": {
+    "argon_used_L": 964.6,
+    "laser_on_s": 3.35,
+    "trace_cell_in_air_s": 0.0,
+    "final_o2_ppm": 152.0,
+    "plate_max_C": 201.3026530251127
+   },
+   "fault": null,
+   "final_state": "STOPPED",
+   "first_events": {
+    "info:CONNECTED": {
+     "t": 0.0,
+     "text": "scan card, laser, I/O node"
+    },
+    "info:MODULE": {
+     "t": 0.0,
+     "text": "tall \u00d840 (three vertical E8 sub-size bars) (ID 10000 ohm)"
+    },
+    "recipe:FIELD": {
+     "t": 0.0,
+     "text": "every vector inside FT-1 v40: \u00d8106 about (0, 0) (the cover-slide holder, \u00d892), bed \u00d839.6"
+    },
+    "recipe:BR_RULE": {
+     "t": 0.0,
+     "text": "hatch turned toward the lens axis: 230 vector(s) reversed or split (direction 'inward'; the melted area is unchanged)"
+    },
+    "recipe:POWDER": {
+     "t": 0.0,
+     "text": "0 g dosed over 3 layers (0.00 of a 0.5 kg lot); the hopper holds 370 g"
+    },
+    "state:PURGE": {
+     "t": 0.0,
+     "text": "argon on, purge to 1000 ppm"
+    },
+    "info:TRACE_SAMPLE": {
+     "t": 103.0,
+     "text": "trace O2 cell sampling 103 s into the purge (no percent sensor: on time)"
+    },
+    "heaters:ON": {
+     "t": 193.0,
+     "text": ""
+    },
+    "info:DEADLEG": {
+     "t": 193.0,
+     "text": "3 flush strokes of the tall \u00d840 (three vertical E8 sub-size bars)'s plate, 30.3-144.5 mm"
+    },
+    "state:HEAT": {
+     "t": 230.7,
+     "text": "plate and block to 200 C"
+    },
+    "state:HOME": {
+     "t": 2161.2,
+     "text": "home both stages hot, then to the build start"
+    },
+    "prompt:safety_reset": {
+     "t": 2163.5,
+     "text": "Close the lid, turn the key on, press SAFETY RESET"
+    },
+    "prompt:laser_start": {
+     "t": 2166.5,
+     "text": "Press LASER START"
+    },
+    "armed:EMON": {
+     "t": 2169.5,
+     "text": "emission enabled; the RTC5's LASERON gates the beam"
+    },
+    "state:READY": {
+     "t": 2169.5,
+     "text": "armed"
+    },
+    "state:PLATE_STEP": {
+     "t": 2169.5,
+     "text": "z = 145.470 mm"
+    },
+    "state:SPREAD": {
+     "t": 2169.7,
+     "text": ""
+    },
+    "state:SCAN": {
+     "t": 2173.7,
+     "text": ""
+    },
+    "list:START": {
+     "t": 2173.7,
+     "text": "layer 0"
+    },
+    "list:END": {
+     "t": 2174.9,
+     "text": "layer 0"
+    },
+    "state:LOG": {
+     "t": 2174.9,
+     "text": ""
+    },
+    "state:RECOAT_RETURN": {
+     "t": 2174.9,
+     "text": ""
+    },
+    "state:DONE": {
+     "t": 2192.4,
+     "text": "all layers scanned"
+    },
+    "state:STOPPED": {
+     "t": 2192.4,
+     "text": "left hot and under argon"
+    }
+   },
+   "config": {
+    "bed": "v40",
+    "drive": "byu-screw",
+    "pct_fitted": false,
+    "argon_low_between_scans": false,
+    "piston_window_mm": [
+     145.5,
+     30.3
+    ],
+    "parks_mm": [
+     -41.1,
+     45.5
+    ],
+    "dose_s": 0.11,
+    "choke_s": 0.24,
+    "spread_speed": 26.0,
+    "return_speed": 26.0,
+    "setpoint_C": 200.0,
+    "build_flow_Lpm": 27.0,
+    "timed_trace_open_s": 102.9,
+    "timed_vent_s": 1696.1
+   }
+  },
+  "v40_recipe": {
+   "result": "checked",
+   "first_events": {
+    "info:CONNECTED": {
+     "t": 0.0,
+     "text": "scan card, laser, I/O node"
+    },
+    "info:MODULE": {
+     "t": 0.0,
+     "text": "tall \u00d840 (three vertical E8 sub-size bars) (ID 10000 ohm)"
+    },
+    "recipe:FIELD": {
+     "t": 0.0,
+     "text": "every vector inside FT-1 v40: \u00d8106 about (0, 0) (the cover-slide holder, \u00d892), bed \u00d839.6"
+    },
+    "recipe:BR_RULE": {
+     "t": 0.0,
+     "text": "hatch turned toward the lens axis: 87430 vector(s) reversed or split (direction 'inward'; the melted area is unchanged)"
+    },
+    "recipe:POWDER": {
+     "t": 0.0,
+     "text": "323 g dosed over 3567 layers (0.65 of a 0.5 kg lot); the hopper holds 370 g"
+    }
+   },
+   "config": {
+    "bed": "v40",
+    "drive": "byu-screw",
+    "pct_fitted": false,
+    "argon_low_between_scans": false,
+    "piston_window_mm": [
+     145.5,
+     30.3
+    ],
+    "parks_mm": [
+     -41.1,
+     45.5
+    ],
+    "dose_s": 0.11,
+    "choke_s": 0.24,
+    "spread_speed": 26.0,
+    "return_speed": 26.0,
+    "setpoint_C": 200.0,
+    "build_flow_Lpm": 27.0,
+    "timed_trace_open_s": 102.9,
+    "timed_vent_s": 1696.1
+   }
+  },
+  "d40_recipe": {
+   "result": "checked",
+   "first_events": {
+    "info:CONNECTED": {
+     "t": 0.0,
+     "text": "scan card, laser, I/O node"
+    },
+    "info:MODULE": {
+     "t": 0.0,
+     "text": "shallow \u00d840 (first tracks and coupons) (ID 1000 ohm)"
+    },
+    "recipe:FIELD": {
+     "t": 0.0,
+     "text": "every vector inside FT-1 d40: \u00d8106 about (0, 0) (the cover-slide holder, \u00d892), bed \u00d839.8"
+    },
+    "recipe:BR_RULE": {
+     "t": 0.0,
+     "text": "hatch turned toward the lens axis: 134354 vector(s) reversed or split (direction 'inward'; the melted area is unchanged)"
+    },
+    "recipe:POWDER": {
+     "t": 0.0,
+     "text": "45 g dosed over 500 layers (0.09 of a 0.5 kg lot); the hopper holds 40 g: it runs dry after layer 441, so plan 1 refill pause(s) in a grip, not the gauge"
+    }
+   },
+   "config": {
+    "bed": "d40",
+    "drive": "byu-screw",
+    "pct_fitted": false,
+    "argon_low_between_scans": false,
+    "piston_window_mm": [
+     145.5,
+     130.3
+    ],
+    "parks_mm": [
+     -31.1,
+     35.5
+    ],
+    "dose_s": 0.11,
+    "choke_s": 0.24,
+    "spread_speed": 26.0,
+    "return_speed": 26.0,
+    "setpoint_C": 200.0,
+    "build_flow_Lpm": 27.0,
+    "timed_trace_open_s": 102.9,
+    "timed_vent_s": 1696.1
+   }
+  },
+  "mismatch": {
+   "result": "fault",
+   "layers_done": 0,
+   "height_mm": 0.0,
+   "times_s": {
+    "total_s": 0.0
+   },
+   "layer_period_s": null,
+   "scan_s": null,
+   "recoat_s": null,
+   "dwell_s": null,
+   "energy_J": null,
+   "sim": {
+    "argon_used_L": 0.0,
+    "laser_on_s": 0.0,
+    "trace_cell_in_air_s": 0.0,
+    "final_o2_ppm": 209460.0,
+    "plate_max_C": 22.0
+   },
+   "fault": {
+    "code": "MODULE_MISMATCH",
+    "message": "the shallow \u00d840 (first tracks and coupons) is in the machine; the recipe is for the T3 (three flat E8 sub-size bars)",
+    "t": 0.0
+   },
+   "final_state": "STOPPED",
+   "first_events": {
+    "info:CONNECTED": {
+     "t": 0.0,
+     "text": "scan card, laser, I/O node"
+    },
+    "fault:MODULE_MISMATCH": {
+     "t": 0.0,
+     "text": "the shallow \u00d840 (first tracks and coupons) is in the machine; the recipe is for the T3 (three flat E8 sub-size bars)"
+    },
+    "heaters:OFF": {
+     "t": 0.0,
+     "text": ""
+    },
+    "state:SAFE_STOP": {
+     "t": 0.0,
+     "text": "MODULE_MISMATCH"
+    },
+    "state:STOPPED": {
+     "t": 0.0,
+     "text": "safe"
+    }
+   },
+   "config": {
+    "bed": "t3",
+    "drive": "byu-screw",
+    "pct_fitted": false,
+    "argon_low_between_scans": false,
+    "piston_window_mm": [
+     145.5,
+     130.3
+    ],
+    "parks_mm": [
+     -64.0,
+     76.5
+    ],
+    "dose_s": 0.15,
+    "choke_s": null,
+    "spread_speed": 26.0,
+    "return_speed": 26.0,
+    "setpoint_C": 200.0,
+    "build_flow_Lpm": 86.0,
+    "timed_trace_open_s": 103.4,
+    "timed_vent_s": 1703.3
+   }
+  },
+  "unplugged": {
+   "result": "fault",
+   "layers_done": 0,
+   "height_mm": 0.0,
+   "times_s": {
+    "total_s": 0.0
+   },
+   "layer_period_s": null,
+   "scan_s": null,
+   "recoat_s": null,
+   "dwell_s": null,
+   "energy_J": null,
+   "sim": {
+    "argon_used_L": 0.0,
+    "laser_on_s": 0.0,
+    "trace_cell_in_air_s": 0.0,
+    "final_o2_ppm": 209460.0,
+    "plate_max_C": 22.0
+   },
+   "fault": {
+    "code": "MODULE_MISMATCH",
+    "message": "no module plugged in: the ID reads open",
+    "t": 0.0
+   },
+   "final_state": "STOPPED",
+   "first_events": {
+    "info:CONNECTED": {
+     "t": 0.0,
+     "text": "scan card, laser, I/O node"
+    },
+    "fault:MODULE_MISMATCH": {
+     "t": 0.0,
+     "text": "no module plugged in: the ID reads open"
+    },
+    "heaters:OFF": {
+     "t": 0.0,
+     "text": ""
+    },
+    "state:SAFE_STOP": {
+     "t": 0.0,
+     "text": "MODULE_MISMATCH"
+    },
+    "state:STOPPED": {
+     "t": 0.0,
+     "text": "safe"
+    }
+   },
+   "config": {
+    "bed": "v40",
+    "drive": "byu-screw",
+    "pct_fitted": false,
+    "argon_low_between_scans": false,
+    "piston_window_mm": [
+     145.5,
+     30.3
+    ],
+    "parks_mm": [
+     -41.1,
+     45.5
+    ],
+    "dose_s": 0.11,
+    "choke_s": 0.24,
+    "spread_speed": 26.0,
+    "return_speed": 26.0,
+    "setpoint_C": 200.0,
+    "build_flow_Lpm": 27.0,
+    "timed_trace_open_s": 102.9,
+    "timed_vent_s": 1696.1
+   }
+  },
+  "seal_limit": {
+   "result": "fault",
+   "layers_done": 0,
+   "height_mm": 0.0,
+   "times_s": {
+    "total_s": 0.0
+   },
+   "layer_period_s": null,
+   "scan_s": null,
+   "recoat_s": null,
+   "dwell_s": null,
+   "energy_J": null,
+   "sim": {
+    "argon_used_L": 0.0,
+    "laser_on_s": 0.0,
+    "trace_cell_in_air_s": 0.0,
+    "final_o2_ppm": 209460.0,
+    "plate_max_C": 22.0
+   },
+   "fault": {
+    "code": "MODULE_MISMATCH",
+    "message": "the recipe runs the tall \u00d840 (three vertical E8 sub-size bars)'s well at 250 C; its FKM seals (port plate T, the gland cap) allow 200 C",
+    "t": 0.0
+   },
+   "final_state": "STOPPED",
+   "first_events": {
+    "info:CONNECTED": {
+     "t": 0.0,
+     "text": "scan card, laser, I/O node"
+    },
+    "info:MODULE": {
+     "t": 0.0,
+     "text": "tall \u00d840 (three vertical E8 sub-size bars) (ID 10000 ohm)"
+    },
+    "recipe:FIELD": {
+     "t": 0.0,
+     "text": "every vector inside FT-1 v40: \u00d8106 about (0, 0) (the cover-slide holder, \u00d892), bed \u00d839.6"
+    },
+    "recipe:BR_RULE": {
+     "t": 0.0,
+     "text": "hatch turned toward the lens axis: 491 vector(s) reversed or split (direction 'inward'; the melted area is unchanged)"
+    },
+    "fault:MODULE_MISMATCH": {
+     "t": 0.0,
+     "text": "the recipe runs the tall \u00d840 (three vertical E8 sub-size bars)'s well at 250 C; its FKM seals (port plate T, the gland cap) allow 200 C"
+    },
+    "heaters:OFF": {
+     "t": 0.0,
+     "text": ""
+    },
+    "state:SAFE_STOP": {
+     "t": 0.0,
+     "text": "MODULE_MISMATCH"
+    },
+    "state:STOPPED": {
+     "t": 0.0,
+     "text": "safe"
+    }
+   },
+   "config": {
+    "bed": "v40",
+    "drive": "byu-screw",
+    "pct_fitted": false,
+    "argon_low_between_scans": false,
+    "piston_window_mm": [
+     145.5,
+     30.3
+    ],
+    "parks_mm": [
+     -41.1,
+     45.5
+    ],
+    "dose_s": 0.11,
+    "choke_s": 0.24,
+    "spread_speed": 26.0,
+    "return_speed": 26.0,
+    "setpoint_C": 250.0,
+    "build_flow_Lpm": 27.0,
+    "timed_trace_open_s": 102.9,
+    "timed_vent_s": 1696.1
+   }
+  },
+  "too_tall": {
+   "result": "fault",
+   "layers_done": 0,
+   "height_mm": 0.0,
+   "times_s": {
+    "total_s": 0.0
+   },
+   "layer_period_s": null,
+   "scan_s": null,
+   "recoat_s": null,
+   "dwell_s": null,
+   "energy_J": null,
+   "sim": {
+    "argon_used_L": 0.0,
+    "laser_on_s": 0.0,
+    "trace_cell_in_air_s": 0.0,
+    "final_o2_ppm": 209460.0,
+    "plate_max_C": 22.0
+   },
+   "fault": {
+    "code": "MODULE_MISMATCH",
+    "message": "the recipe is 15.30 mm tall (510 layers); the shallow \u00d840 (first tracks and coupons) builds at most 15.0 mm",
+    "t": 0.0
+   },
+   "final_state": "STOPPED",
+   "first_events": {
+    "info:CONNECTED": {
+     "t": 0.0,
+     "text": "scan card, laser, I/O node"
+    },
+    "info:MODULE": {
+     "t": 0.0,
+     "text": "shallow \u00d840 (first tracks and coupons) (ID 1000 ohm)"
+    },
+    "recipe:FIELD": {
+     "t": 0.0,
+     "text": "every vector inside FT-1 d40: \u00d8106 about (0, 0) (the cover-slide holder, \u00d892), bed \u00d839.8"
+    },
+    "recipe:BR_RULE": {
+     "t": 0.0,
+     "text": "hatch turned toward the lens axis: 12513 vector(s) reversed or split (direction 'inward'; the melted area is unchanged)"
+    },
+    "fault:MODULE_MISMATCH": {
+     "t": 0.0,
+     "text": "the recipe is 15.30 mm tall (510 layers); the shallow \u00d840 (first tracks and coupons) builds at most 15.0 mm"
+    },
+    "heaters:OFF": {
+     "t": 0.0,
+     "text": ""
+    },
+    "state:SAFE_STOP": {
+     "t": 0.0,
+     "text": "MODULE_MISMATCH"
+    },
+    "state:STOPPED": {
+     "t": 0.0,
+     "text": "safe"
+    }
+   },
+   "config": {
+    "bed": "d40",
+    "drive": "byu-screw",
+    "pct_fitted": false,
+    "argon_low_between_scans": false,
+    "piston_window_mm": [
+     145.5,
+     130.3
+    ],
+    "parks_mm": [
+     -31.1,
+     35.5
+    ],
+    "dose_s": 0.11,
+    "choke_s": 0.24,
+    "spread_speed": 26.0,
+    "return_speed": 26.0,
+    "setpoint_C": 200.0,
+    "build_flow_Lpm": 27.0,
+    "timed_trace_open_s": 102.9,
+    "timed_vent_s": 1696.1
+   }
+  }
+ },
+ "recoater_vmax_mm_s": 26.0,
+ "modules": {
+  "d40": {
+   "name": "shallow \u00d840 (first tracks and coupons)",
+   "stroke_mm": 20.0,
+   "build_mm": 15.0,
+   "id_ohm": 1000.0,
+   "id_volts": 0.3,
+   "hopper_g": 40.0,
+   "deadleg_strokes": 0,
+   "max_setpoint_C": null
+  },
+  "d25": {
+   "name": "\u00d825 sleeve in the shallow \u00d840's well",
+   "stroke_mm": 20.0,
+   "build_mm": 15.0,
+   "id_ohm": 2200.0,
+   "id_volts": 0.595,
+   "hopper_g": 40.0,
+   "deadleg_strokes": 0,
+   "max_setpoint_C": null
+  },
+  "t3": {
+   "name": "T3 (three flat E8 sub-size bars)",
+   "stroke_mm": 20.0,
+   "build_mm": 15.0,
+   "id_ohm": 4700.0,
+   "id_volts": 1.055,
+   "hopper_g": 168.0,
+   "deadleg_strokes": 0,
+   "max_setpoint_C": null
+  },
+  "v40": {
+   "name": "tall \u00d840 (three vertical E8 sub-size bars)",
+   "stroke_mm": 120.0,
+   "build_mm": 110.0,
+   "id_ohm": 10000.0,
+   "id_volts": 1.65,
+   "hopper_g": 370.0,
+   "deadleg_strokes": 3,
+   "max_setpoint_C": 200.0
+  }
+ },
+ "drives_mm": {
+  "x-vsr20a": 20.0,
+  "byu-screw": 150.0
+ },
+ "id_pullup_ohm": 10000.0,
+ "id_supply_V": 3.3,
+ "powder_plan": {
+  "d40_500": {
+   "module": "d40",
+   "layers": 500,
+   "height_mm": 15.0,
+   "bed_g": 25.2,
+   "dosed_g": 45.3,
+   "lots": 0.09,
+   "hopper_g": 40.0,
+   "refills": 1,
+   "hopper_dry_after_layer": 441
+  },
+  "v40_3567": {
+   "module": "v40",
+   "layers": 3567,
+   "height_mm": 107.01,
+   "bed_g": 179.5,
+   "dosed_g": 323.1,
+   "lots": 0.65,
+   "hopper_g": 370.0,
+   "refills": 0,
+   "hopper_dry_after_layer": null
+  },
+  "t3_367": {
+   "module": "t3",
+   "layers": 367,
+   "height_mm": 11.01,
+   "bed_g": 84.1,
+   "dosed_g": 151.4,
+   "lots": 0.3,
+   "hopper_g": 168.0,
+   "refills": 0,
+   "hopper_dry_after_layer": null
+  }
+ },
+ "command": "python desktop-lpbf/fast-track/video/every-step/ch7/sim_v2.py"
+}

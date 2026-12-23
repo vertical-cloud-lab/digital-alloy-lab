@@ -3,10 +3,12 @@
 chN/storyboard.json, and speaks each sentence that has no cached WAV yet, a batch at a time inside a heavy slot
 (released between batches so the other heavy jobs get turns). Runs until --until (UTC HH:MM) or until killed.
 
-    python tts_worker.py --until 03:00 [--batch 30]
+    python tts_worker.py --until 03:00 [--batch 30] [--chapters 0,1,2,3]
+    ES_TTS_THREADS=2 python tts_worker.py --chapters 5,6,8     # a second worker on the other chapters
 """
 import argparse
 import json
+import subprocess
 import sys
 import time
 from pathlib import Path
@@ -19,16 +21,32 @@ MAIN = HERE.parents[3]
 
 
 def roots():
-    rs = [MAIN] + sorted((MAIN / ".claude" / "worktrees").glob("agent-*"))
+    """The agents' worktrees first (v2's drafts), then the main checkout."""
+    rs = sorted((MAIN / ".claude" / "worktrees").glob("agent-*")) + [MAIN]
     return [r for r in rs if r.is_dir()]
 
 
-def pending():
+_V1 = {}
+
+
+def still_v1(n: int, p: Path) -> bool:
+    """True while the main checkout's chapter n is still v1's storyboard (unchanged since es.BASE): its text is
+    about to be replaced by a chapter agent's draft, so narrating it would waste the slot."""
+    if n not in _V1:
+        r = subprocess.run(["git", "-C", str(MAIN), "show", f"{es.BASE}:{es.REL}/ch{n}/storyboard.json"],
+                           capture_output=True)
+        _V1[n] = r.stdout if r.returncode == 0 else b""
+    return bool(_V1[n]) and p.read_bytes() == _V1[n]
+
+
+def pending(chapters=range(0, 9), first=()):
     todo, seen = [], set()
-    for r in roots():
-        for n in range(0, 9):
+    for rank, r in enumerate(roots()):
+        for n in chapters:
             p = r / es.REL / f"ch{n}" / "storyboard.json"
             if not p.exists():
+                continue
+            if still_v1(n, p):
                 continue
             try:
                 story = json.loads(p.read_text())
@@ -41,31 +59,37 @@ def pending():
                         continue
                     seen.add(k)
                     if not es.tts_path(s).exists():
-                        todo.append((n, s))
-    # chapters in playing order, so the early ones finish first
-    todo.sort(key=lambda x: x[0])
-    return todo
+                        todo.append((r == MAIN, n, s))
+    # worktrees before the main checkout, then chapters in playing order, so the early ones finish first
+    todo.sort(key=lambda x: (x[1] not in first, x[0], x[1]))
+    return [(n, s) for _, n, s in todo]
 
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--until", default="03:30")
     ap.add_argument("--batch", type=int, default=30)
+    ap.add_argument("--chapters", default="0,1,2,3,4,5,6,7,8",
+                    help="only these chapters (run two workers on disjoint sets to narrate faster)")
+    ap.add_argument("--first", default="", help="chapters to narrate before the others (the ones ready to render)")
+    ap.add_argument("--slots", type=int, default=2, help="narration jobs at once, across workers")
     a = ap.parse_args()
+    chs = [int(x) for x in a.chapters.split(",") if x.strip()]
+    first = [int(x) for x in a.first.split(",") if x.strip()]
     hh, mm = map(int, a.until.split(":"))
     done = 0
     t_start = time.time()
     while True:
         now = time.gmtime()
-        if (now.tm_hour, now.tm_min) >= (hh, mm) and now.tm_hour < 12:
+        if (now.tm_hour, now.tm_min) >= (hh, mm):
             print("time's up", flush=True)
             return
-        todo = pending()
+        todo = pending(chs, first)
         if not todo:
             time.sleep(45)
             continue
         batch = todo[:a.batch]
-        with es.heavy_slot("tts worker"):
+        with es.heavy_slot("tts worker", slots=a.slots, pool="slots-tts"):   # narration has its own pool
             t0 = time.time()
             secs = 0.0
             for n, s in batch:
