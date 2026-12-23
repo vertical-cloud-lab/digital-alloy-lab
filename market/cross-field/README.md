@@ -305,8 +305,8 @@ current site, the basis thread 4 uses for its regional cage makers. Three produc
 
 - Addivation Medical's cage (K190291, 2019) was filed from Monmouth Beach, NJ. Its listing (registration 3023434937,
   2023) is in Reno, NV, as a specification developer that doesn't manufacture there.
-- The Fortilink cages with TiPlus (K201453, K213493) were filed by Paradigm Spine in Wurmlingen, Germany. Xtant Medical
-  in Belgrade, MT lists K213493 as their manufacturer, so the cages count in Montana.
+- The Fortilink cages with TiPlus (K201453, K213493) were filed by Paradigm Spine in Wurmlingen, Germany. FDA's listing
+  for K213493 names Xtant Medical in Belgrade, MT as the manufacturer (since 2023), so the cages count in Montana.
 - Integrity Implants' cage (K213355) was filed from Palm Beach Gardens, FL. Highridge Medical in Westminster, CO lists it
   as its specification developer (since 2025). Highridge is already the region's one Colorado company, so Colorado gains a
   product, not a company.
