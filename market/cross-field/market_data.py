@@ -32,6 +32,16 @@ SOURCES = {
     "imp_catalog": dict(title="reference-parts/medical-implants/catalog.csv (122 printed cage products)", org="DAL issue 579, PR 600",
                         date="2026-12-18", url=f"{GH}/d9554d5/reference-parts/medical-implants/catalog.csv",
                         used_for="the cage products counted by 510(k) holder and state in data/i1_cage_510k.csv"),
+    "thread2_e2_vane": dict(title="Row-1 turbine vane, 501F class (SGT6-5000F): reconstruction (RECONSTRUCTION.md)",
+                            org="DAL issue 637, PR 641 (thread 2)", date="2026-12-23",
+                            url=f"{GH}/95775af/assemblies/cross-field/vane/psm-gtop7-abd900-am-row1-vane/RECONSTRUCTION.md",
+                            used_for="E2's stand-in: PSM's 501F-class row-1 vane rebuilt to grade C (166 mm span, 247 mm chord, "
+                                     "838.5 cm3), too big for FT-1 even as a full-size slice, so its FT-1 print is a trailing-edge coupon"),
+    "synthesis_checks": dict(title="Consistency check across the five threads (CONSISTENCY.md, checks C2, C3 and C6)",
+                             org="DAL issue 569, PR 645", date="2026-12-23",
+                             url=f"{GH}/fbbf961/market/cross-field/synthesis/CONSISTENCY.md",
+                             used_for="the stand-in labels' FT-1 wording (FT-1 prints AlSi10Mg and 316L, so the other alloys' parts "
+                                      "go to a partner machine) and the I1 regional count by each company's current site"),
     # --- E1 and E2: gas turbines ----------------------------------------------------------------------------------
     "lund_sgt800": dict(title="Measurements and LES of a SGT-800 burner in a combustion rig", org="Lund University", date="2015",
                         url="https://portal.research.lu.se/en/publications/measurements-and-les-of-a-sgt-800-burner-in-a-combustion-rig/",
@@ -118,6 +128,11 @@ SOURCES = {
     "openfda_510k": dict(title="openFDA device 510(k) endpoint (queried by i1_cage_makers.py)", org="FDA", date="2026-12-23",
                          url="https://open.fda.gov/apis/device/510k/",
                          used_for="applicant, city, state and decision date for each cataloged cage's 510(k)s: data/i1_cage_510k.csv"),
+    "openfda_reglist": dict(title="openFDA device registration and listing endpoint (queried by i1_cage_makers.py)", org="FDA",
+                            date="2026-12-23", url="https://open.fda.gov/apis/device/registrationlisting/",
+                            used_for="each cage's current site: the specification developer or manufacturer that lists it under its "
+                                     "510(k)s today (data/i1_cage_510k.csv); for example Addivation Medical in Reno (registration "
+                                     "3023434937) and Xtant Medical in Belgrade, MT for the TiPlus cages"),
     "4web_100k": dict(title="4WEB Medical achieves the 100,000 spine procedure milestone", org="4WEB Medical (press release)", date="2025-04-09",
                       url="https://finanzen.net/nachricht/aktien/4web-medical-achieves-the-100-000-spine-procedure-milestone-using-its-proprietary-truss-implant-technology-14384291",
                       used_for="one printed-cage maker: 100,000 procedures by April 2025 (3,000 implants in November 2014)"),
@@ -389,7 +404,8 @@ def r(part_id, customer_type, role, counts, scope, units, **kw):
 # =====================================================================================================================
 E1 = dict(part_id="E1-h2-burner", part_short="H2-ready premix burner", counted_short="premix burners, any route",
           part="Hydrogen-ready premix burners and burner tips; stand-in: University of Stuttgart micro-injector pilot burner "
-               "(IN718, 19 tubes with 342 holes of 250 um; ENE-P045, grade B, prints whole on FT-1)",
+               "(IN718, 19 tubes with 342 holes of 250 um; ENE-P045, grade B; geometry prints whole on FT-1 in 316L; the IN718 part on a "
+               "partner machine)",
           market_family="premix (DLE/DLN) burners, burner tips and premixers for heavy-duty, industrial and aeroderivative gas "
                         "turbines, new and replacement, any route; nearly every new unit is sold able to burn some hydrogen",
           material="IN718 (stand-in); family: Hastelloy X, IN625, IN718, Haynes 282; 316L and 321 for cooler premixer bodies")
@@ -419,7 +435,7 @@ def e1_rows():
           evidence="unit counts and burners per unit primary (orders, OEM pages); replacement rate and prices are estimates (no public burner "
                    "price; one public fuel-nozzle set price, $481,500 for an LM6000 PG, agrees with the mid)",
           status="estimate",
-          sources="anchors_next;anchor_inputs;energy_anchors;turbomag_2024;spglobal_2025;siemens_fy2025;gev_ar2025;mhi_m501j;lund_sgt800;powermag_sgt800;lfw_gt;gev_netl2024;eia_h2_2024;mhi_ipp;edison_e1;locke2025;barlock2026",
+          sources="anchors_next;anchor_inputs;energy_anchors;turbomag_2024;spglobal_2025;siemens_fy2025;gev_ar2025;mhi_m501j;lund_sgt800;powermag_sgt800;lfw_gt;gev_netl2024;eia_h2_2024;mhi_ipp;edison_e1;locke2025;barlock2026;synthesis_checks",
           method="units est. (sum of the three counted rows): new-unit burners 6,300 / 10,800 / 17,600 + replacements and rebuilt tips "
                  "6,300 / 10,100 / 15,100 + research rigs 5 / 20 / 60. Price est.: the field's $10K-40K per burner (no public price), set per "
                  "row and averaged here weighted by units (see the price arithmetic below). Conventional est. 1.2x printed "
@@ -494,8 +510,8 @@ def e1_rows():
 # I1-interbody-cage
 # =====================================================================================================================
 I1 = dict(part_id="I1-interbody-cage", part_short="porous Ti interbody cage", counted_short="metal interbody cages, US, any route",
-          part="Porous titanium interbody fusion cage; stand-in: Stryker Tritanium PL (Ti-6Al-4V, 28 x 9 x 9.9 mm; IMP-P145, grade B, "
-               "prints whole on FT-1)",
+          part="Porous titanium interbody fusion cage; stand-in: Stryker Tritanium PL (Ti-6Al-4V, 28 x 9 x 9.9 mm; IMP-P145, grade B; "
+               "geometry prints whole on FT-1 in 316L; the Ti-6Al-4V part on a partner machine)",
           market_family="metal interbody and corpectomy cages implanted in the US (titanium, printed or machined, and trabecular "
                         "metal), lumbar and cervical; 120 printed cage products are FDA-cleared in the implants catalog",
           material="Ti-6Al-4V ELI (ASTM F3001 for powder-bed fusion); incumbents: machined PEEK and titanium, titanium-coated PEEK, tantalum")
@@ -509,7 +525,8 @@ def i1_rows():
         r("I1-interbody-cage", "all (total)", "total", "", "market family", I1_TOT, **base,
           example_buyers="US hospitals and ambulatory surgery centers (through group purchasing organizations), buying from Stryker, Globus "
                          "Medical (with NuVasive), Medtronic, J&J DePuy Synthes, Orthofix (with SeaSpine), ATEC, Highridge Medical, 4WEB, Camber "
-                         "and about 90 smaller makers; nine printed cage products come from makers in UT, AZ, CO and NV",
+                         "and about 75 smaller makers (86 companies hold the catalog's printed cage 510(k)s); 10 companies in UT, AZ, CO, NV "
+                         "and MT list 12 of those products at their current sites (FDA registration and listing)",
           incumbent_supplier_process="Printed (LPBF or EBM, Ti-6Al-4V ELI) in-house by the large makers (Stryker in Cork, Ireland) or by "
                                      "contract manufacturers (Lincotek, Tecomet, Orchid, Marle, Croom Medical, 3D Systems, Oerlikon, PrinterPrezz, "
                                      "others); conventional cages are machined PEEK or titanium, or titanium-coated PEEK",
@@ -522,14 +539,14 @@ def i1_rows():
                      "months on average, 10.4 at the 90th percentile (peters2026); the test package est. $50-250K (edison_qual)",
           evidence="fusion stays and material shares primary (HCUP, ONN purchase orders); cages per procedure, outpatient share, printed "
                    "share and prices are estimates", status="sourced (stays, shares); estimate (units, prices)",
-          sources="anchors_next;hcup_2018;dykhouse2025;tritanium_cost;implants_anchors;anchor_inputs;openfda_510k;imp_catalog;4web_100k;4web_3k;fda_am_2017;edison_i1;edison_qual;peters2026;pwc_lumbar_2026",
+          sources="anchors_next;hcup_2018;dykhouse2025;tritanium_cost;implants_anchors;anchor_inputs;openfda_510k;openfda_reglist;imp_catalog;4web_100k;4web_3k;fda_am_2017;edison_i1;edison_qual;peters2026;pwc_lumbar_2026;synthesis_checks",
           method="units est.: 455,500 inpatient fusion stays (2018) x 1.15 for outpatient fusions = 524,000 procedures x 65 % with an "
                  "interbody device x 1.5 cages = 511,000 cages x 65 % metal (ONN, 2022) = 332,000, rounded to 330,000; low and high are the "
                  "field's 250,000 and 450,000. Cross-check: Edison's 470,000-650,000 interbody devices of all materials (from ONN's 1.1 million "
                  "instrumented procedures, 73 % lumbar or cervical, 59 % with a cage) x 65 % metal = 305,000-423,000. Price est.: no free source gives a per-cage price; allograft fell to $2,004 (2022) while metal "
                  "and PEEK prices did not change significantly (ONN), so $2,000 is the floor; same range for printed and conventional "
                  "(printed Tritanium and PEEK gave the same direct surgery cost in a 228-patient study)",
-          notes="Printed share est. 40 / 55 / 80 % of metal cages: 120 cleared printed cage products from about 90 holders, with 33-47 "
+          notes="Printed share est. 40 / 55 / 80 % of metal cages: 120 cleared printed cage products from 86 companies, with 33-47 "
                 "printed-cage 510(k) clearances a year in 2020-2026 (data/i1_cage_clearances_by_year.csv), and one mid-size printed maker "
                 "(4WEB) at 100,000 procedures by April 2025. No source publishes the share; Edison infers printed porous titanium is most of "
                 "ONN's 65 % metal (40-55 % of all interbody devices), which raised the first draft's 35 / 50 / 70 %. A trade report puts "
@@ -547,22 +564,25 @@ def i1_rows():
         r("I1-interbody-cage", "spine device makers", "maker and seller (in-house or through contract manufacturers; not added)", 0,
           "market family", I1_PRINTED,
           example_buyers="Stryker (Tritanium), Globus Medical and NuVasive (Modulus), Medtronic (TiONIC), J&J DePuy Synthes (CONDUIT), "
-                         "Orthofix and SeaSpine, ATEC (IdentiTi), 4WEB, Camber, Highridge Medical (Westminster CO); in the region: Innovasis "
-                         "and Nexus Spine (Salt Lake City), Reliance Medical Systems and Vy Spine (Bountiful UT), Additive Implants (Phoenix), "
-                         "Foundation Surgical Group (Scottsdale), SpinePoint (Reno), Xtant Medical (Belgrade MT)",
+                         "Orthofix and SeaSpine, ATEC (IdentiTi), 4WEB, Camber, Highridge Medical (Westminster CO); in the region, by current "
+                         "site: Innovasis (Millcreek UT), Nexus Spine (Salt Lake City), Reliance Medical Systems and Vy Spine (Bountiful UT), "
+                         "Additive Implants (Phoenix), Foundation Surgical Group (Scottsdale), SpinePoint and Addivation Medical (Reno), "
+                         "Xtant Medical (Belgrade MT)",
           unit_counted="printed porous titanium cages sold a year in the US (the printed share of the total)",
           price_am=(2000, 3000, 5000),
           evidence="maker list and states primary (openFDA); printed share an estimate", status="estimate",
-          sources="openfda_510k;imp_catalog;4web_100k;xtant_fortilink",
+          sources="openfda_510k;openfda_reglist;imp_catalog;4web_100k;xtant_fortilink;synthesis_checks",
           method="est.: printed share 40 / 55 / 80 % of 250,000 / 330,000 / 450,000 = 100,000 / 181,500 / 360,000. Of the catalog's 120 "
-                 "cleared products, 99 applicant names file from 20 US states and 7 countries (data/i1_cage_by_state.csv)"),
+                 "cleared products, 99 applicant names (86 companies) filed from 21 US states and 8 countries; by each company's current "
+                 "site in FDA's registration and listing data, 10 companies in the Intermountain West list 12 of them (UT 4, AZ 2, "
+                 "CO 1, NV 2, MT 1; data/i1_cage_by_state.csv)"),
         r("I1-interbody-cage", "contract manufacturers", "maker for others (subset; not added)", 0, "market family", (40000, 91000, 250000),
           example_buyers="Lincotek (Rubbiano, Italy and US sites), Tecomet, Orchid Orthopedic Solutions, Marle, Croom Medical, 3D Systems, "
                          "Oerlikon, PrinterPrezz, Amnovis",
           unit_counted="printed cages made a year for spine makers by contract printers (share of the printed cages)",
           price_am=(100, 300, 600),
           evidence="estimate (no public build price)", status="estimate", sources="implants_anchors;imp_catalog;edison_i1",
-          method="est.: 40 / 50 / 70 % of printed cages made outside the brand owner (most of the about 90 holders are too small to run "
+          method="est.: 40 / 50 / 70 % of printed cages made outside the brand owner (most of the 86 holders are too small to run "
                  "their own titanium LPBF lines), rounded. Price to the brand owner est. $100-600 a cage: a plate of 50-200 cages in 30-60 "
                  "machine hours at $100-150 an hour, plus powder, support removal, machining, cleaning, CT sampling and packaging; "
                  "Edison's estimate of the making cost is $50-200 at high volume and $200-500 at low volume (no primary source)",
@@ -574,8 +594,10 @@ def i1_rows():
 # E2-cooled-vane
 # =====================================================================================================================
 E2 = dict(part_id="E2-cooled-vane", part_short="cooled row-1 vane segment", counted_short="row-1 vane segments, any route",
-          part="Cooled first-stage turbine vanes and nozzle segments; stand-in: Siemens SGT-800 vane 1 redesigned for LPBF with in-wall "
-               "cooling (nickel superalloy; ENE-P016, grade D, full-size slice on FT-1)",
+          part="Cooled first-stage turbine vanes and nozzle segments; stand-ins: PSM's printed 501F-class row-1 vane (nickel superalloy; "
+               "grade C, rebuilt by thread 2: 166 mm span, 247 mm chord, 838.5 cm3) beside the smaller Siemens SGT-800 vane 1 "
+               "redesigned for LPBF with in-wall cooling (nickel superalloy; 82 mm chord est.; ENE-P016, grade D); trailing-edge "
+               "coupon (geometry on FT-1 in 316L); the superalloy part on a partner machine",
           market_family="first-stage (row-1) vane and nozzle segments for heavy-duty and industrial gas turbines, new engines plus "
                         "replacements at hot-gas-path inspections, any route (cast today)",
           material="cast IN738LC, IN939, Rene 80, MAR-M247, FSX-414 (Co); printable: IN939, ABD-900AM, NP110 (modified CM247LC class)")
@@ -607,7 +629,7 @@ def e2_rows():
                      "qualification, rig tests, then field validation across a hot-gas-path interval (24,000-32,000 h, about 3-4 years)",
           evidence="fleet and orders from OEM statements; sets per year, segments per set, prices and lead times are estimates",
           status="estimate",
-          sources="anchors_next;anchor_inputs;energy_anchors;gev_ar2025;gev_7f;turbomag_2024;spglobal_2025;epri_psm_2025;navrotsky2025;ornl_gt_2026;power_eng_nozzles;gt2023_abd900;edison_e2;barlock2026;lindback2023;tripoli2023;edison_e2_r2;chen2025;eia_wholesale_2025",
+          sources="anchors_next;anchor_inputs;energy_anchors;gev_ar2025;gev_7f;turbomag_2024;spglobal_2025;epri_psm_2025;navrotsky2025;ornl_gt_2026;power_eng_nozzles;gt2023_abd900;edison_e2;barlock2026;lindback2023;tripoli2023;edison_e2_r2;chen2025;eia_wholesale_2025;thread2_e2_vane;synthesis_checks",
           method="units est.: (new engines 450 / 600 / 800 + replacement sets 450 / 700 / 1,250) x 22 / 26 / 32 segments per set = "
                  "19,800 / 33,800 / 65,600. Segments per set: 22 on the NovaLT12, 24 on GE 7F, 7HA and 9F and on Siemens and Mitsubishi "
                  "F frames, about 32 on the SGT-800 (edison_e2, from OEM manuals and Tripoli 2023). Price est.: $1-3M a set at OEM prices "
@@ -669,7 +691,7 @@ def e2_rows():
 # =====================================================================================================================
 N2 = dict(part_id="N2-irradiation-capsule", part_short="irradiation-test capsule", counted_short="test-reactor capsules, US, any route",
           part="Irradiation-test capsules; stand-in: ORNL LPBF 316H HFIR rabbit (thin-wall housing and two printed end caps, 64 x 11 x 11 mm; "
-               "NUC-P058, grade B, prints whole on FT-1)",
+               "NUC-P058, grade B; prints whole on FT-1 lying down, in 316L today and 316H from the atomizer)",
           market_family="capsules that hold specimens in US test reactors (HFIR rabbits, ATR drop-in and instrumented capsules, MITR "
                         "in-core capsules), any route and alloy",
           material="316H and 316L (printed); conventional: machined 6061 aluminum or stainless with welded end caps; also molybdenum, TZM, vanadium alloys")
@@ -692,7 +714,7 @@ def n2_rows():
                      "fabrication records, pressure-boundary analysis and burst or proof tests; no ASME code case (ORNL qualified printed "
                      "316H rabbits this way; the draft ASME III-5 code case for LPBF 316H covers structural uses)",
           evidence="HFIR count primary (ORNL); ATR and MITR counts and every price are estimates", status="sourced (HFIR); estimate (rest)",
-          sources="anchors_next;anchor_inputs;fission_anchors;ornl_tm_2025_3953;ornl_capsules_2025;doe_atr_facts;inl_irradiation_2024;mit_nrl_incore;edison_n2;list2025;petrie2017",
+          sources="anchors_next;anchor_inputs;fission_anchors;ornl_tm_2025_3953;ornl_capsules_2025;doe_atr_facts;inl_irradiation_2024;mit_nrl_incore;edison_n2;list2025;petrie2017;synthesis_checks",
           method="units est.: HFIR 150 / 350 / 600 + ATR 40 / 100 / 200 + MITR 2 / 5 / 10 = 192 / 455 / 810. Price: the unit-weighted "
                  "mean of the three reactor rows at each level (arithmetic below). Lead est.: weeks for a printed plate of 40 against "
                  "months of machining, welding and records (ORNL printed 20 sets of 316L capsule parts in 17 hours, list2025; FeCrAl "
@@ -755,7 +777,7 @@ def n2_rows():
 # =====================================================================================================================
 I3 = dict(part_id="I3-patient-specific", part_short="patient-specific CMF plate", counted_short="patient-specific metal implants, US",
           part="Patient-specific implants; stand-in: KLS Martin IPS mandible reconstruction plate (CP Ti or Ti-6Al-4V, 89.6 x 29.9 x 2.5 mm; "
-               "IMP-P259, grade B, prints whole on FT-1)",
+               "IMP-P259, grade B; geometry prints whole on FT-1 in 316L; the titanium part on a partner machine)",
           market_family="patient-specific printed metal implants in the US: mandible reconstruction plates, orbital and midface "
                         "implants, cranial plates, and printed talus replacements (HDE)",
           material="CP Ti and Ti-6Al-4V (CMF); CoCr and Ti with TiN coating (talus)")
@@ -780,7 +802,7 @@ def i3_rows():
           qual_route="510(k) for a patient-matched design envelope (FDA's 2017 AM guidance), then per-part verification that each "
                      "implant falls inside it; HDE for the talus devices (H200001, H230003); ISO 10993, ASTM F67/F136/F3001",
           evidence="HDE cap and holders primary; every count and price an estimate (no national count or public price)", status="estimate",
-          sources="anchors_next;implants_anchors;anchor_inputs;fda_hde;fda_h200001;fda_h230003;cranioplasty_cost;vsp_cost_model;acs_2025;fda_am_2017;edison_i3;do2023;kormi2026;peel2022;materialise_2025",
+          sources="anchors_next;implants_anchors;anchor_inputs;fda_hde;fda_h200001;fda_h230003;cranioplasty_cost;vsp_cost_model;acs_2025;fda_am_2017;edison_i3;do2023;kormi2026;peel2022;materialise_2025;synthesis_checks",
           method="units est.: mandible 500 / 1,200 / 3,000 + orbit and midface 200 / 600 / 1,500 + cranial 100 / 300 / 750 + talus "
                  "50 / 150 / 400 = 850 / 2,250 / 5,650 (first draft: 1,350 / 3,750 / 8,400; Edison's lower printed shares cut it). Price est.: set per indication and averaged weighted by units (arithmetic below); "
                  "the conventional mean leaves out the talus, which has no device alternative. Conventional: a stock plate $1K-5K plus "
@@ -847,7 +869,8 @@ def i3_rows():
 # =====================================================================================================================
 N1 = dict(part_id="N1-debris-filter", part_short="debris-filter bottom nozzle", counted_short="bottom nozzles and lower tie plates, world",
           part="Debris-filtering bottom nozzles and BWR lower tie plates; stand-in: Westinghouse additively manufactured bottom nozzle "
-               "(AMBN, Alloy 718; NUC-P001, grade C, full-size filter strip on FT-1)",
+               "(AMBN, Alloy 718; NUC-P001, grade C; full-size filter strip geometry on FT-1 in 316L; the Alloy 718 part on a "
+               "partner machine)",
           market_family="one bottom nozzle (PWR, VVER) or lower tie plate with debris filter (BWR) on every fuel assembly loaded, "
                         "worldwide, any route",
           material="Alloy 718 (AMBN); conventional: 304 stainless nozzle with Alloy 718 or stainless filter plates")
@@ -874,7 +897,7 @@ def n1_rows():
                      "targeted for 2028); vendor material specifications; NRC advanced manufacturing guidance",
           evidence="US loading primary (EIA); world total, prices and lead times estimates; assembly prices checked against two public "
                    "fuel contracts", status="sourced (US units); estimate (world, prices)",
-          sources="anchors_next;anchor_inputs;fission_anchors;eia_snf_tab2;eia_snf_tab3;wna_fab;wna_econ;ambn_flysheet;gnf_columbia;stp_westinghouse;iaea_fuel_failures;ans_nn_2010;power_eng_2012;epri_mta_nf004;nei_2009;edison_n1;edison_n1_r2;wec_ambn_2024;rudling2024;faulkner2022;shropshire2009;klinger2003",
+          sources="anchors_next;anchor_inputs;fission_anchors;eia_snf_tab2;eia_snf_tab3;wna_fab;wna_econ;ambn_flysheet;gnf_columbia;stp_westinghouse;iaea_fuel_failures;ans_nn_2010;power_eng_2012;epri_mta_nf004;nei_2009;edison_n1;edison_n1_r2;wec_ambn_2024;rudling2024;faulkner2022;shropshire2009;klinger2003;synthesis_checks",
           method="units: US PWR 3,130 + US BWR 4,000 (EIA core sizes x 2010-2017 discharge rates, fleet of 2026) + rest of world 11,900 "
                  "(field: about 19,000 worldwide) = 19,030 mid. Price est.: 3-10 % of an assembly's fabrication cost (WNA $300/kgU: about "
                  "$132K a PWR and $54K a BWR assembly) gives $4K-13K a PWR nozzle and $1.6K-5.4K a BWR tie plate. Rest-of-world rows take "

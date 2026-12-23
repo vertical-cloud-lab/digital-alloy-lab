@@ -15,8 +15,9 @@ It follows the aerospace wave's market thread ([issue 570](https://github.com/ve
 [PR 591](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/591)). [`part_volumes.csv`](part_volumes.csv) uses the
 same 46 columns, so the two tables can be stacked.
 
-**Status: complete for this run (2026-12-23, 04:15 UTC).** Qualification cost and time come from thread 3's
-`qualification/cross-field/summary.csv` (commit `26918c8`). Every number has a source key and a method. Estimates say "est." and show their arithmetic. What is
+**Status: complete for this run (2026-12-23, 04:15 UTC); revised the same day for the issue 569 synthesis's checks C2,
+C3 and C6** (the stand-in labels and the I1 regional count; no volume, price or value moved). Qualification cost and
+time come from thread 3's `qualification/cross-field/summary.csv` (commit `2a570c9`; the file is unchanged since `ac33a1e`). Every number has a source key and a method. Estimates say "est." and show their arithmetic. What is
 still weak is listed under [Gaps](#gaps-from-anchors_nextmd-closed-and-open) and [Open questions](#open-questions).
 
 **Sibling threads:**
@@ -38,7 +39,7 @@ still weak is listed under [Gaps](#gaps-from-anchors_nextmd-closed-and-open) and
 | [`market_data.py`](market_data.py) | The typed-in numbers, their sources and the two supporting tables. Edit this file, not the CSVs |
 | [`build_part_volumes.py`](build_part_volumes.py) | Computes every derived column, writes the CSVs and fills the generated tables in this README |
 | [`rank_monte_carlo.py`](rank_monte_carlo.py) | How often each part ranks first by the value of faster qualification, with the audit's assumptions; `--benefit PART=USD` tests one benefit |
-| [`i1_cage_makers.py`](i1_cage_makers.py) | Looks up the implants catalog's 122 interbody cage and VBR products in openFDA's 510(k) database: holder, city, state, decision dates |
+| [`i1_cage_makers.py`](i1_cage_makers.py) | Looks up the implants catalog's 122 interbody cage and VBR products in openFDA's 510(k) database (holder, city, state, decision dates) and in FDA's registration and listing data (the company's current site), and counts them by company |
 | [`data/`](data/) | `e1_us_h2_fleet.csv` (US gas turbines with hydrogen plans), `n1_buyers.csv` (PWR and BWR buyers, starting with Palo Verde), `eia_reactors_2017.csv` (EIA's reactor table), `i1_cage_510k.csv`, `i1_cage_by_state.csv`, `i1_cage_clearances_by_year.csv` |
 | [`edison/`](edison/) | The seven Edison literature queries and the Edison audit of the CSV: scripts, task ids, answers, metadata, full trajectories and every file Edison wrote |
 
@@ -94,7 +95,9 @@ Prices are in 2025-2026 US dollars per part.
     hydrogen at start and 100 % by 2045.
   - N1: Arizona Public Service's Palo Verde. Three units of 241 assemblies, about 204 reload assemblies a year, Westinghouse
     fuel.
-  - I1: nine cleared printed-cage products from 510(k) holders in Utah (5), Arizona (2), Colorado (1) and Nevada (1).
+  - I1: 10 companies list cleared printed cages at sites in the region today (FDA's registration and listing data): Utah 4,
+    Arizona 2, Colorado 1, Nevada 2 and Montana 1, with 12 products. By the address on each product's latest clearance
+    the region has 8 companies and 9 products.
   - I3: the talus HDE holder in Englewood, Colorado (Paragon 28, now Zimmer Biomet).
 - **Public prices are scarce.** No public per-part price exists for a burner, a vane segment, a bottom nozzle or a capsule.
   Those prices are estimates with stated arithmetic. The public anchors are:
@@ -116,7 +119,7 @@ total. Rows marked "no (subset)" count makers, funders or a regional subset of b
 <!-- parts:start -->
 ### `E1-h2-burner`: H2-ready premix burner
 
-**Stand-in and family.** Hydrogen-ready premix burners and burner tips; stand-in: University of Stuttgart micro-injector pilot burner (IN718, 19 tubes with 342 holes of 250 um; ENE-P045, grade B, prints whole on FT-1). *Counts:* premix burner assemblies (one per combustor can, or per burner position in an annular combustor) made a year worldwide, new units plus replacements and rebuilt tips, any route.
+**Stand-in and family.** Hydrogen-ready premix burners and burner tips; stand-in: University of Stuttgart micro-injector pilot burner (IN718, 19 tubes with 342 holes of 250 um; ENE-P045, grade B; geometry prints whole on FT-1 in 316L; the IN718 part on a partner machine). *Counts:* premix burner assemblies (one per combustor can, or per burner position in an annular combustor) made a year worldwide, new units plus replacements and rebuilt tips, any route.
 
 | Customer type | Role | Added to total? | Units a year (low / **mid** / high) | Printed price (low / **mid** / high) | Conventional price | Example buyers |
 |---|---|---|---|---|---|---|
@@ -132,18 +135,18 @@ total. Rows marked "no (subset)" count makers, funders or a regional subset of b
 - **Lead time:** printed 4-10 wk, conventional 20-44 wk.
 - **Qualification (difficulty 3 of 5):** OEM combustion rig tests at engine pressure for each hydrogen step (flashback margin, dynamics, NOx, metal temperature), then engine validation; printed IN718 to ASTM F3055 and OEM material specifications; no certifying body. Cost $666K-$3.38M, 21.8-53.3 months (thread 3).
 - **What a new alloy or process is worth:** $15.2M a year. est.: a printable burner alloy with more oxidation and creep margin than IN718 or Hastelloy X at hydrogen tip temperatures cuts replacements and tip rebuilds by 10 %: 0.10 x (10,100 x $15K aftermarket spend) = $15.2M/yr; the value of making 100 % hydrogen micromix burners possible at all is not counted
-- **What 40 % faster qualification is worth:** $19.4M. est.: 40% of the qualification time (40% x 37.55 months, thread 3's mid, 1,143 days) = 15.02 months sooner x $1,262,500/month (benefit / 12) + 20% of the qualification cost (20% x $2,021,320, thread 3's mid) = $19,366,649; time and cost from thread 3 qualification/cross-field/summary.csv @26918c8 (issue 638); cuts from peralta2016
+- **What 40 % faster qualification is worth:** $19.4M. est.: 40% of the qualification time (40% x 37.55 months, thread 3's mid, 1,143 days) = 15.02 months sooner x $1,262,500/month (benefit / 12) + 20% of the qualification cost (20% x $2,021,320, thread 3's mid) = $19,366,649; time and cost from thread 3 qualification/cross-field/summary.csv @2a570c9 (issue 638); cuts from peralta2016
 - **Evidence:** unit counts and burners per unit primary (orders, OEM pages); replacement rate and prices are estimates (no public burner price; one public fuel-nozzle set price, $481,500 for an LM6000 PG, agrees with the mid).
 
 ### `I1-interbody-cage`: porous Ti interbody cage
 
-**Stand-in and family.** Porous titanium interbody fusion cage; stand-in: Stryker Tritanium PL (Ti-6Al-4V, 28 x 9 x 9.9 mm; IMP-P145, grade B, prints whole on FT-1). *Counts:* metal interbody cages implanted a year in the US, any route (printed share est. 40-80 %).
+**Stand-in and family.** Porous titanium interbody fusion cage; stand-in: Stryker Tritanium PL (Ti-6Al-4V, 28 x 9 x 9.9 mm; IMP-P145, grade B; geometry prints whole on FT-1 in 316L; the Ti-6Al-4V part on a partner machine). *Counts:* metal interbody cages implanted a year in the US, any route (printed share est. 40-80 %).
 
 | Customer type | Role | Added to total? | Units a year (low / **mid** / high) | Printed price (low / **mid** / high) | Conventional price | Example buyers |
 |---|---|---|---|---|---|---|
 | all (total) | total | total | 250,000 / **330,000** / 450,000 | $2K / **$3K** / $5K | $2K / **$3K** / $5K | see the rows below |
 | hospitals and ambulatory surgery centers | end buyer | yes | 250,000 / **330,000** / 450,000 | $2K / **$3K** / $5K | $2K / **$3K** / $5K | US hospitals and ASCs, mostly through group purchasing organizations; in the region: Intermountain Health, University of Utah Health, HCA Mountain Division, Banner Health (hospital systems; their cage purchasing is not public) |
-| spine device makers | maker and seller (in-house or through contract manufacturers; not added) | no (subset) | 100,000 / **181,500** / 360,000 | $2K / **$3K** / $5K | n/a | Stryker (Tritanium), Globus Medical and NuVasive (Modulus), Medtronic (TiONIC), J&J DePuy Synthes (CONDUIT), Orthofix and SeaSpine, ATEC (IdentiTi), 4WEB, Camber, Highridge Medical (Westminster CO); in the region: Innovasis and Nexus Spine (Salt Lake City), Reliance Medical Systems and Vy Spine (Bountiful UT), Additive Implants (Phoenix), Foundation Surgical Group (Scottsdale), SpinePoint (Reno), Xtant Medical (Belgrade MT) |
+| spine device makers | maker and seller (in-house or through contract manufacturers; not added) | no (subset) | 100,000 / **181,500** / 360,000 | $2K / **$3K** / $5K | n/a | Stryker (Tritanium), Globus Medical and NuVasive (Modulus), Medtronic (TiONIC), J&J DePuy Synthes (CONDUIT), Orthofix and SeaSpine, ATEC (IdentiTi), 4WEB, Camber, Highridge Medical (Westminster CO); in the region, by current site: Innovasis (Millcreek UT), Nexus Spine (Salt Lake City), Reliance Medical Systems and Vy Spine (Bountiful UT), Additive Implants (Phoenix), Foundation Surgical Group (Scottsdale), SpinePoint and Addivation Medical (Reno), Xtant Medical (Belgrade MT) |
 | contract manufacturers | maker for others (subset; not added) | no (subset) | 40,000 / **91,000** / 250,000 | $100 / **$300** / $600 | n/a | Lincotek (Rubbiano, Italy and US sites), Tecomet, Orchid Orthopedic Solutions, Marle, Croom Medical, 3D Systems, Oerlikon, PrinterPrezz, Amnovis |
 
 - **Incumbent supplier and process:** Printed (LPBF or EBM, Ti-6Al-4V ELI) in-house by the large makers (Stryker in Cork, Ireland) or by contract manufacturers (Lincotek, Tecomet, Orchid, Marle, Croom Medical, 3D Systems, Oerlikon, PrinterPrezz, others); conventional cages are machined PEEK or titanium, or titanium-coated PEEK
@@ -151,12 +154,12 @@ total. Rows marked "no (subset)" count makers, funders or a regional subset of b
 - **Lead time:** printed 4-8 wk, conventional 4-12 wk.
 - **Qualification (difficulty 3 of 5):** FDA 510(k) (product codes MAX and ODP) under FDA's 2017 guidance on additively manufactured devices: worst-case size and build orientation, ASTM F2077 static and dynamic tests, F2267 subsidence, F3001 powder and material, ISO 10993 biocompatibility, cleaning validation; each line extension argued against the worst case. Clearance takes 5.5 months on average, 10.4 at the 90th percentile (peters2026); the test package est. $50-250K (edison_qual). Cost $199K-$1.06M, 10.7-28.7 months (thread 3).
 - **What a new alloy or process is worth:** $7.34M a year. est.: (a) line extensions: 38 printed-cage 510(k) clearances a year (2020-2026 mean of the cataloged products) x 50 % that a twin over the design envelope spares a new worst-case test set x $100K (ASTM F2077 and F2267 set; Edison's test-package estimate is $50-250K) = $1.9M; (b) a lattice or alloy that cuts revisions and subsidence worth 1 % of printed-cage spend (181,500 x $3K) = $5.45M; total $7.34M/yr
-- **What 40 % faster qualification is worth:** $4.96M. est.: 40% of the qualification time (40% x 19.74 months, thread 3's mid, 601 days) = 7.90 months sooner x $612,083/month (benefit / 12) + 20% of the qualification cost (20% x $629,805, thread 3's mid) = $4,959,891; time and cost from thread 3 qualification/cross-field/summary.csv @26918c8 (issue 638); cuts from peralta2016
+- **What 40 % faster qualification is worth:** $4.96M. est.: 40% of the qualification time (40% x 19.74 months, thread 3's mid, 601 days) = 7.90 months sooner x $612,083/month (benefit / 12) + 20% of the qualification cost (20% x $629,805, thread 3's mid) = $4,959,891; time and cost from thread 3 qualification/cross-field/summary.csv @2a570c9 (issue 638); cuts from peralta2016
 - **Evidence:** fusion stays and material shares primary (HCUP, ONN purchase orders); cages per procedure, outpatient share, printed share and prices are estimates.
 
 ### `E2-cooled-vane`: cooled row-1 vane segment
 
-**Stand-in and family.** Cooled first-stage turbine vanes and nozzle segments; stand-in: Siemens SGT-800 vane 1 redesigned for LPBF with in-wall cooling (nickel superalloy; ENE-P016, grade D, full-size slice on FT-1). *Counts:* first-stage vane or nozzle segments made a year worldwide (sets x segments per set), new engines plus hot-gas-path replacements, any route; printed share today under 1 % (est.).
+**Stand-in and family.** Cooled first-stage turbine vanes and nozzle segments; stand-ins: PSM's printed 501F-class row-1 vane (nickel superalloy; grade C, rebuilt by thread 2: 166 mm span, 247 mm chord, 838.5 cm3) beside the smaller Siemens SGT-800 vane 1 redesigned for LPBF with in-wall cooling (nickel superalloy; 82 mm chord est.; ENE-P016, grade D); trailing-edge coupon (geometry on FT-1 in 316L); the superalloy part on a partner machine. *Counts:* first-stage vane or nozzle segments made a year worldwide (sets x segments per set), new engines plus hot-gas-path replacements, any route; printed share today under 1 % (est.).
 
 | Customer type | Role | Added to total? | Units a year (low / **mid** / high) | Printed price (low / **mid** / high) | Conventional price | Example buyers |
 |---|---|---|---|---|---|---|
@@ -171,12 +174,12 @@ total. Rows marked "no (subset)" count makers, funders or a regional subset of b
 - **Lead time:** printed 8-16 wk, conventional 40-90 wk.
 - **Qualification (difficulty 5 of 5):** OEM hot-section material specification with multi-year creep-rupture, LCF and TMF data, coating and cooling-flow qualification, rig tests, then field validation across a hot-gas-path interval (24,000-32,000 h, about 3-4 years). Cost $460K-$2.43M, 21.2-63.7 months (thread 3).
 - **What a new alloy or process is worth:** $28.8M a year. est.: a crack-free printable alloy near 50 % gamma prime lets printed in-wall-cooled vanes go to row 1: 40 engines a year (about 6 % of the 700 replacement sets) each gain about 3 MW (Siemens' printed vane 1 saved more than 20 % of its cooling air; PSM's printed-vane upgrade added about 10 MW of gas-turbine output) for 6,000 h at $40/MWh (EIA's demand-weighted forecast for its 11 wholesale hubs in 2025, eia_wholesale_2025) = $28.8M for each year's adopters
-- **What 40 % faster qualification is worth:** $41M. est.: 40% of the qualification time (40% x 42.44 months, thread 3's mid, 1,292 days) = 16.98 months sooner x $2,400,000/month (benefit / 12) + 20% of the qualification cost (20% x $1,446,350, thread 3's mid) = $41,035,656; time and cost from thread 3 qualification/cross-field/summary.csv @26918c8 (issue 638); cuts from peralta2016
+- **What 40 % faster qualification is worth:** $41M. est.: 40% of the qualification time (40% x 42.44 months, thread 3's mid, 1,292 days) = 16.98 months sooner x $2,400,000/month (benefit / 12) + 20% of the qualification cost (20% x $1,446,350, thread 3's mid) = $41,035,656; time and cost from thread 3 qualification/cross-field/summary.csv @2a570c9 (issue 638); cuts from peralta2016
 - **Evidence:** fleet and orders from OEM statements; sets per year, segments per set, prices and lead times are estimates.
 
 ### `N2-irradiation-capsule`: irradiation-test capsule
 
-**Stand-in and family.** Irradiation-test capsules; stand-in: ORNL LPBF 316H HFIR rabbit (thin-wall housing and two printed end caps, 64 x 11 x 11 mm; NUC-P058, grade B, prints whole on FT-1). *Counts:* capsules inserted a year in US test reactors (HFIR, ATR, MITR), any route and alloy.
+**Stand-in and family.** Irradiation-test capsules; stand-in: ORNL LPBF 316H HFIR rabbit (thin-wall housing and two printed end caps, 64 x 11 x 11 mm; NUC-P058, grade B; prints whole on FT-1 lying down, in 316L today and 316H from the atomizer). *Counts:* capsules inserted a year in US test reactors (HFIR, ATR, MITR), any route and alloy.
 
 | Customer type | Role | Added to total? | Units a year (low / **mid** / high) | Printed price (low / **mid** / high) | Conventional price | Example buyers |
 |---|---|---|---|---|---|---|
@@ -192,12 +195,12 @@ total. Rows marked "no (subset)" count makers, funders or a regional subset of b
 - **Lead time:** printed 2-6 wk, conventional 8-26 wk.
 - **Qualification (difficulty 2 of 5):** the reactor operator's experiment safety basis (HFIR experiment authorization, ATR experiment safety analysis), NQA-1 fabrication records, pressure-boundary analysis and burst or proof tests; no ASME code case (ORNL qualified printed 316H rabbits this way; the draft ASME III-5 code case for LPBF 316H covers structural uses). Cost $132K-$846K, 7.3-26.8 months (thread 3).
 - **What a new alloy or process is worth:** $2.4M a year. est.: capsules printed in the candidate alloy are also specimens, and print in weeks: 10 % more data or time from 20 irradiation experiments a year at about $1.2M each = $2.4M/yr
-- **What 40 % faster qualification is worth:** $1.46M. est.: 40% of the qualification time (40% x 17.02 months, thread 3's mid, 518 days) = 6.81 months sooner x $200,000/month (benefit / 12) + 20% of the qualification cost (20% x $488,870, thread 3's mid) = $1,459,141; time and cost from thread 3 qualification/cross-field/summary.csv @26918c8 (issue 638); cuts from peralta2016
+- **What 40 % faster qualification is worth:** $1.46M. est.: 40% of the qualification time (40% x 17.02 months, thread 3's mid, 518 days) = 6.81 months sooner x $200,000/month (benefit / 12) + 20% of the qualification cost (20% x $488,870, thread 3's mid) = $1,459,141; time and cost from thread 3 qualification/cross-field/summary.csv @2a570c9 (issue 638); cuts from peralta2016
 - **Evidence:** HFIR count primary (ORNL); ATR and MITR counts and every price are estimates.
 
 ### `I3-patient-specific`: patient-specific CMF plate
 
-**Stand-in and family.** Patient-specific implants; stand-in: KLS Martin IPS mandible reconstruction plate (CP Ti or Ti-6Al-4V, 89.6 x 29.9 x 2.5 mm; IMP-P259, grade B, prints whole on FT-1). *Counts:* patient-specific metal implants a year in the US, any maker (sum of the four indications).
+**Stand-in and family.** Patient-specific implants; stand-in: KLS Martin IPS mandible reconstruction plate (CP Ti or Ti-6Al-4V, 89.6 x 29.9 x 2.5 mm; IMP-P259, grade B; geometry prints whole on FT-1 in 316L; the titanium part on a partner machine). *Counts:* patient-specific metal implants a year in the US, any maker (sum of the four indications).
 
 | Customer type | Role | Added to total? | Units a year (low / **mid** / high) | Printed price (low / **mid** / high) | Conventional price | Example buyers |
 |---|---|---|---|---|---|---|
@@ -213,12 +216,12 @@ total. Rows marked "no (subset)" count makers, funders or a regional subset of b
 - **Lead time:** printed 1.5-4 wk, conventional 0-1 wk.
 - **Qualification (difficulty 4 of 5):** 510(k) for a patient-matched design envelope (FDA's 2017 AM guidance), then per-part verification that each implant falls inside it; HDE for the talus devices (H200001, H230003); ISO 10993, ASTM F67/F136/F3001. Cost $149K-$796K, 9.9-26.0 months (thread 3).
 - **What a new alloy or process is worth:** $3.38M a year. est.: per-part design and verification engineering cut by $1,500 an implant (an envelope check from in-process data instead of manual review) x 2,250 implants = $3.38M/yr
-- **What 40 % faster qualification is worth:** $2.11M. est.: 40% of the qualification time (40% x 17.94 months, thread 3's mid, 546 days) = 7.17 months sooner x $281,250/month (benefit / 12) + 20% of the qualification cost (20% x $472,430, thread 3's mid) = $2,112,390; time and cost from thread 3 qualification/cross-field/summary.csv @26918c8 (issue 638); cuts from peralta2016
+- **What 40 % faster qualification is worth:** $2.11M. est.: 40% of the qualification time (40% x 17.94 months, thread 3's mid, 546 days) = 7.17 months sooner x $281,250/month (benefit / 12) + 20% of the qualification cost (20% x $472,430, thread 3's mid) = $2,112,390; time and cost from thread 3 qualification/cross-field/summary.csv @2a570c9 (issue 638); cuts from peralta2016
 - **Evidence:** HDE cap and holders primary; every count and price an estimate (no national count or public price).
 
 ### `N1-debris-filter`: debris-filter bottom nozzle
 
-**Stand-in and family.** Debris-filtering bottom nozzles and BWR lower tie plates; stand-in: Westinghouse additively manufactured bottom nozzle (AMBN, Alloy 718; NUC-P001, grade C, full-size filter strip on FT-1). *Counts:* bottom nozzles and lower tie plates loaded a year worldwide (one per fuel assembly), any route.
+**Stand-in and family.** Debris-filtering bottom nozzles and BWR lower tie plates; stand-in: Westinghouse additively manufactured bottom nozzle (AMBN, Alloy 718; NUC-P001, grade C; full-size filter strip geometry on FT-1 in 316L; the Alloy 718 part on a partner machine). *Counts:* bottom nozzles and lower tie plates loaded a year worldwide (one per fuel assembly), any route.
 
 | Customer type | Role | Added to total? | Units a year (low / **mid** / high) | Printed price (low / **mid** / high) | Conventional price | Example buyers |
 |---|---|---|---|---|---|---|
@@ -235,7 +238,7 @@ total. Rows marked "no (subset)" count makers, funders or a regional subset of b
 - **Lead time:** printed 6-12 wk, conventional 12-26 wk.
 - **Qualification (difficulty 5 of 5):** 10 CFR 50 Appendix B quality program; design change under 10 CFR 50.59 with lead use assemblies for several cycles and post-irradiation examination before region reloads (AMBN: first LUAs 2024, PIE 2025, region-reload readiness targeted for 2028); vendor material specifications; NRC advanced manufacturing guidance. Cost $1.07M-$5.58M, 40.1-111.7 months (thread 3).
 - **What a new alloy or process is worth:** $12.6M a year. est.: about 21 debris-related failed assemblies a year worldwide x 30 % avoided by a finer filter that a qualified strut-scale alloy and process allow x $2M each (power suppression, inspections and lost fuel value) = $12.6M/yr. Count: the IAEA's 490 failed PWR and 137 failed BWR assemblies in 2006-2015 (iaea_fuel_failures) x the debris share of identified causes (PWR about 26 % over the decade, from 13.9 % in 2006, 19.5 % in 2007-2010 and 33.7 % in 2011-2015; BWR 61.8 %) = 49 x 0.26 + 13.7 x 0.618 = 12.7 + 8.5 = 21 a year. WWER-1000s are left out (21.5 failures per 1,000 discharged assemblies, mostly debris), and US rates have fallen since 2015 (faulkner2022). The 30 % is an estimate, and likely low. In Westinghouse's tests its printed nozzle caught 96 % of debris against 65 % for its conventional one (wec_ambn_2024), so the debris getting past the nozzle falls from 35 % to 4 %. No in-reactor data are public yet, though, and some debris reaches the rods from the side (edison_n1_r2). The $2M is sourced: EPRI puts the cost avoided by preventing a fuel failure at $1-5M (epri_mta_nf004), and leaking rods cost Watts Bar about $2M in startup limits (nei_2009). Other estimates run higher: $1.4-12.3M a failure for utility and vendor together (Rudling and Patterson 2015, via edison_n1_r2), about $10M for a mid-cycle outage (power_eng_2012), and up to $80M for one utility (EPRI, ans_nn_2010)
-- **What 40 % faster qualification is worth:** $32.5M. est.: 40% of the qualification time (40% x 75.89 months, thread 3's mid, 2,310 days) = 30.35 months sooner x $1,050,000/month (benefit / 12) + 20% of the qualification cost (20% x $3,326,070, thread 3's mid) = $32,537,750; time and cost from thread 3 qualification/cross-field/summary.csv @26918c8 (issue 638); cuts from peralta2016
+- **What 40 % faster qualification is worth:** $32.5M. est.: 40% of the qualification time (40% x 75.89 months, thread 3's mid, 2,310 days) = 30.35 months sooner x $1,050,000/month (benefit / 12) + 20% of the qualification cost (20% x $3,326,070, thread 3's mid) = $32,537,750; time and cost from thread 3 qualification/cross-field/summary.csv @2a570c9 (issue 638); cuts from peralta2016
 - **Evidence:** US loading primary (EIA); world total, prices and lead times estimates; assembly prices checked against two public fuel contracts.
 <!-- parts:end -->
 
@@ -281,44 +284,80 @@ Core sizes are from EIA. Assemblies a year use the US discharge rates of 2010-20
 | Diablo Canyon 1-2 | PG&E | CA | PWR (WE) | 2 x 193 | 109 | Westinghouse (17x17 fuel; ADOPT pellets proposed in 2025) (`nrc_diablo_2025`) | California |
 <!-- buyers:end -->
 
-### I1: cleared printed cage products by 510(k) holder's state
+### I1: cleared printed cage products by company and state
 
-The source is the implants catalog's 122 interbody and VBR rows, looked up in openFDA (120 found, 99 distinct applicant
-names). The table counts each product once, under its latest clearance's holder. Clearances a year (2017-2026): 26, 29, 28,
-40, 37, 36, 47, 39, 35, 33. The full list is in [`data/i1_cage_510k.csv`](data/i1_cage_510k.csv).
+The source is the implants catalog's 122 interbody and VBR rows, looked up in openFDA (120 found, under 99 applicant
+names from 86 companies). Clearances a year (2017-2026): 26, 29, 28, 40, 37, 36, 47, 39, 35, 33. The full list is in
+[`data/i1_cage_510k.csv`](data/i1_cage_510k.csv).
 
-The Intermountain West holders, and the city on their latest clearance:
+Each product is counted once, at two addresses:
 
-| Holder | City and state | Products |
-|---|---|---:|
-| Innovasis | Salt Lake City, UT | 2 |
-| Nexus Spine | Salt Lake City, UT | 1 |
-| Reliance Medical Systems | Bountiful, UT | 1 |
-| Vy Spine | Bountiful, UT | 1 |
-| Additive Implants | Phoenix, AZ | 1 |
-| Foundation Surgical Group | Scottsdale, AZ | 1 |
-| Zimmer Biomet Spine (now Highridge Medical) | Westminster, CO | 1 |
-| SpinePoint | Reno, NV | 1 |
+- **Clearance address:** the holder's city and state on the product's latest 510(k), as filed. That is where the company
+  was when it filed.
+- **Current site:** where the company that lists the product today is, from FDA's registration and listing data
+  (`openfda_reglist`). `i1_cage_makers.py` takes the newest of the product's 510(k)s that a specification developer or
+  a manufacturer lists, and prefers the holder's own company when it lists the product. 104 products have such a
+  listing; the other 16 keep their clearance address.
+
+Companies are counted once, whatever the spelling: "Innovasis, Inc." (K231899) and "INNO Holdings Inc. DBA Innovasis"
+(K262025) are one company, and so are "Stryker Spine", "Stryker" and "Stryker Corporation". The region's count uses the
+current site, the basis thread 4 uses for its regional cage makers. Three products move into the region:
+
+- Addivation Medical's cage (K190291, 2019) was filed from Monmouth Beach, NJ. Its listing (registration 3023434937,
+  2023) is in Reno, NV, as a specification developer that doesn't manufacture there.
+- The Fortilink cages with TiPlus (K201453, K213493) were filed by Paradigm Spine in Wurmlingen, Germany. Xtant Medical
+  in Belgrade, MT lists K213493 as their manufacturer, so the cages count in Montana.
+- Integrity Implants' cage (K213355) was filed from Palm Beach Gardens, FL. Highridge Medical in Westminster, CO lists it
+  as its specification developer (since 2025). Highridge is already the region's one Colorado company, so Colorado gains a
+  product, not a company.
+
+Elsewhere, Corelink's three cages (St. Louis, MO) are listed by Zavation Medical Products in Flowood, MS, Centinel
+Spine's K173347 (West Chester, PA) by Silony in Doral, FL, and Xenix Medical's K253583, filed under "Orlando, CA", from
+Orlando, FL.
+
+The Intermountain West companies, by current site:
+
+<!-- imw:start -->
+| Company | Current site | Products (catalog rows) | Where the current site comes from | Holder and address on the latest clearance |
+|---|---|---:|---|---|
+| Innovasis | Millcreek, UT | 2 (P108, P109) | FDA registration 3004719693, manufacturer: lists K231899 (since 2025), K262025 (since 2026) | INNO Holdings Inc. DBA Innovasis, Salt Lake City, UT (K262025, 2026); Innovasis, Inc., Salt Lake City, UT (K231899, 2023) |
+| Nexus Spine | Salt Lake City, UT | 1 (P125) | FDA registration 3011390763, specification developer: lists K261279 (since 2026) | Nexus Spine, Salt Lake City, UT (K261279, 2026) |
+| Reliance Medical Systems | Bountiful, UT | 1 (P189) | the clearance address (no listing found) | Reliance Medical Systems, LLC, Bountiful, UT (K202266, 2022) |
+| Vy Spine | Bountiful, UT | 1 (P197) | FDA registration 3019837678, specification developer: lists K241783 (since 2026) | Vy Spine, LLC, Bountiful, UT (K241783, 2025) |
+| Additive Implants | Phoenix, AZ | 1 (P077) | FDA registration 3013961579, specification developer: lists K211111 (since 2021) | Additive Implants, Inc., Phoenix, AZ (K211111, 2021) |
+| Foundation Surgical Group | Scottsdale, AZ | 1 (P103) | FDA registration 3039167712, specification developer: lists K241468 (since 2025) | Foundation Surgical Group, Scottsdale, AZ (K261810, 2026) |
+| Highridge Medical | Westminster, CO | 2 (P151, P161) | FDA registration 3012447612, specification developer: lists K171495 (since 2018), K213355 (since 2025) | Integrity Implants, Inc., Palm Beach Gardens, FL (K213355, 2022); Zimmer Biomet Spine, Inc., Westminister, CO (K171495, 2018) |
+| Addivation Medical | Reno, NV | 1 (P078) | FDA registration 3023434937, specification developer: lists K190291 (since 2023) | Addivation Medical, LLC, Monmouth Beach, NJ (K190291, 2019) |
+| SpinePoint | Reno, NV | 1 (P195) | the clearance address (no listing found) | Spinepoint, LLC, Reno, NV (K252432, 2026) |
+| Xtant Medical | Belgrade, MT | 1 (P133) | FDA registration 3005031160, manufacturer: lists K213493 (since 2023) | Paradigm Spine, Wurmlingen Baden-Wurttemberg, DE (K213493, 2022) |
+
+By current site the region has **10 companies** with 12 cleared printed cage products: UT 4, AZ 2, CO 1, NV 2, MT 1.
+By the address on each product's latest clearance it has 8 companies with 9 products.
+Also listed in the region but not counted (the holder also lists the product, at its own site): Spinal Surgical Strategies (Incline Village, NV; specification developer; K211474, for P082, held by BAAT Medical Products).
+<!-- imw:end -->
 
 <!-- states:start -->
-| State or country | Cleared printed cage products | 510(k) holders | Intermountain West |
-|---|---:|---:|---|
-| CA | 15 | 12 |  |
-| TX | 14 | 12 |  |
-| PA | 9 | 5 |  |
-| TN | 9 | 4 |  |
-| KR | 7 | 6 |  |
-| FL | 6 | 6 |  |
-| NJ | 5 | 4 |  |
-| UT | 5 | 5 | yes |
-| VA | 5 | 1 |  |
-| DE | 5 | 5 |  |
-| FR | 4 | 4 |  |
-| CH | 4 | 4 |  |
-| AZ | 2 | 2 | yes |
-| CO | 1 | 1 | yes |
-| NV | 1 | 1 | yes |
-| 15 others | 30 | 24 | |
+| State or country | Products, clearance address | Companies, clearance address | Products, current site | Companies, current site | Intermountain West |
+|---|---:|---:|---:|---:|---|
+| CA | 15 | 12 | 14 | 11 |  |
+| TX | 14 | 11 | 14 | 11 |  |
+| PA | 9 | 5 | 8 | 4 |  |
+| TN | 9 | 3 | 9 | 3 |  |
+| FL | 6 | 6 | 7 | 5 |  |
+| KR | 7 | 6 | 7 | 6 |  |
+| MS | 3 | 2 | 6 | 2 |  |
+| DE | 5 | 5 | 4 | 4 |  |
+| NJ | 5 | 2 | 4 | 1 |  |
+| UT | 5 | 4 | 5 | 4 | yes |
+| VA | 5 | 1 | 5 | 1 |  |
+| CH | 4 | 3 | 4 | 3 |  |
+| FR | 4 | 4 | 4 | 4 |  |
+| AZ | 2 | 2 | 2 | 2 | yes |
+| CO | 1 | 1 | 2 | 1 | yes |
+| NV | 1 | 1 | 2 | 2 | yes |
+| MT | 0 | 0 | 1 | 1 | yes |
+| 14 others | 27 | 21 | 24 | 20 | |
+| **All** (each company once; with the makers of the 2 products that have no 510(k)) | 122 | 88 | 122 | 84 | |
 <!-- states:end -->
 
 ## Gaps from ANCHORS_NEXT.md: closed and open
@@ -329,7 +368,7 @@ The Intermountain West holders, and the city on their latest clearance:
 | E1 | New-unit vs retrofit split | **Closed, as an estimate.** In the US hydrogen fleet, about 60 % of burners are on new units and 40 % on retrofits and tests. Worldwide, new units are about half of the burners made a year |
 | E1 | One public price point | **Closed with a proxy.** No public price for a premix burner was found, by manual search or by Edison. The nearest public prices are fuel-nozzle sets from Pasadena's city council: GE's $481,500 for a new LM6000 PG set (2024), about $16K a nozzle (est. 30 a set), and an aftermarket bid of $486,427 for another unit's set (2025). The E1 mid of $15-20K a burner agrees. There is also a $3.73M hydrogen-burner development program |
 | I1 | Printed share of the 250,000-450,000 metal cages | **Estimated, not sourced:** 40 / 55 / 80 %. No source publishes it. The estimate rests on 38 printed-cage clearances a year, 4WEB's 100,000 procedures, and the shift of ONN's metal share to 65 %. A trade report (method not public) puts printed titanium at 36.5 % of worldwide lumbar-cage revenue in 2025, which matches 55 % printed x 65 % metal = 36 % |
-| I1 | The 122 cleared cage products by maker and state | **Closed.** openFDA found 120 of them under 99 holder names, 9 of them in the Intermountain West |
+| I1 | The 122 cleared cage products by maker and state | **Closed.** openFDA found 120 of them under 99 applicant names from 86 companies. By each company's current site in FDA's registration data, 10 companies in the Intermountain West list 12 of them (thread 4 counts the same 10); by the clearance address, 8 companies and 9 products |
 | E2 | A sourced count of hot-gas-path inspections a year | **Partly closed.** About 1,760 a year (range 1,500-2,500) from fleet size, hours and interval. No published count |
 | E2 | Printed share of replacement vanes | **Estimated:** about 1 % (Edison: under 5 %). No published figure. The documented programs are Siemens Energy, Baker Hughes and PSM |
 | N2 | ATR's and MITR's capsule counts | **Partly closed.** The ceilings come from sourced positions and cycles: ATR 462 and MITR 14 position-cycles a year, against 1,869 for HFIR's rabbits. Counts inserted are estimates |
@@ -433,11 +472,12 @@ because the high estimates are further from mid than the low ones.*
   assemblies (since 2024) are not public yet.
 - **N1:** Westinghouse's planned printed share at region reload. Comanche Peak's fuel vendor is inferred, not stated.
 - **I3:** the talus HDE's annual distribution number.
-- **Thread 3's file** (`26918c8`) may still change. Rerun the build when it changes, and the qualification columns update.
+- **Thread 3's file** (`2a570c9`) may still change. Rerun the build when it changes, and the qualification columns update.
 
 ## Sources
 
-**Link check (2026-12-23, 03:00 UTC, plus each link added up to 04:15):** 112 links from this README and `sources.csv`. 80
+**Link check (2026-12-23, 03:00 UTC, plus each link added up to 04:15, and the three added at 08:10, which answered
+200):** 112 links from this README and `sources.csv` at 04:15. 80
 answered 200 to a script. 32 refused a script: DOI publishers, NRC, EIA, FDA, ORNL, Power Engineering, trade sites, and
 GitHub's rate limit. Of those 32, the FDA, NRC and Nuclear Engineering International pages and EIA's wholesale-price page
 used here were opened with a browser-like fetch and are correct, and the rate-limited GitHub files were confirmed through the API. The rest are pages
@@ -519,6 +559,7 @@ that block scripted clients.
 - `nrc_wolfcreek_2019`: [Wolf Creek Generating Station, Unit 1: issuance of Amendment No. 221 re: transition to Westinghouse core design and safety analyses](https://www.nrc.gov/docs/ML1910/ML19100A122.pdf). NRC, 2019-05-31. *Used for:* Wolf Creek's core operating limits cite Westinghouse VANTAGE+ fuel and Optimized ZIRLO; core design moved to Westinghouse
 - `nsuf_rte_2026`: [RTE program presentation, NSUF annual program review](https://nrds.inl.gov/dataset/ae5f9832-9b89-4809-892c-39e0ba2f30a5/resource/1cbdadd5-140d-40c7-b1c0-43dd3a2ef14e/download/swartz-rte-presentation-annual-program-review-5.6.2026.pdf). Nuclear Science User Facilities (INL), 2026-05-06. *Used for:* FY2025 RTE calls: 52 awards from 161 proposals
 - `openfda_510k`: [openFDA device 510(k) endpoint (queried by i1_cage_makers.py)](https://open.fda.gov/apis/device/510k/). FDA, 2026-12-23. *Used for:* applicant, city, state and decision date for each cataloged cage's 510(k)s: data/i1_cage_510k.csv
+- `openfda_reglist`: [openFDA device registration and listing endpoint (queried by i1_cage_makers.py)](https://open.fda.gov/apis/device/registrationlisting/). FDA, 2026-12-23. *Used for:* each cage's current site: the specification developer or manufacturer that lists it under its 510(k)s today (data/i1_cage_510k.csv); for example Addivation Medical in Reno (registration 3023434937) and Xtant Medical in Belgrade, MT for the TiPlus cages
 - `ornl_capsules_2025`: [3D-printed steel capsules endure nuclear reactor testing](https://www.ornl.gov/news/3d-printed-steel-capsules-endure-nuclear-reactor-testing). Oak Ridge National Laboratory, 2025-07. *Used for:* 40 printed capsules on one build plate (via fission_anchors)
 - `ornl_gt_2026`: [ORNL workshop tackles gas turbine supply chain crisis](https://www.ornl.gov/organization-news/ornl-workshop-tackles-gas-turbine-supply-chain-crisis). Oak Ridge National Laboratory, 2026-04-17. *Used for:* turbine deliveries stretched to 5-7 years in some cases; slow casting and forging; AM for components and repair a priority
 - `ornl_tm_2025_3953`: [ORNL/TM-2025/3953](https://www.osti.gov/biblio/2588255). Oak Ridge National Laboratory (OSTI 2588255), 2025. *Used for:* as many as about 600 rabbits a year may be used in HFIR, most machined and welded aluminum (via fission_anchors)
@@ -539,6 +580,8 @@ that block scripted clients.
 - `siemens_fy2025`: [Siemens Energy fulfills all commitments and increases mid-term outlook (FY2025 results)](https://www.siemens-energy.com/global/en/home/press-releases/siemens-energy-fulfills-all-commitments---and-increases-mid-term.html). Siemens Energy, 2025-11. *Used for:* 194 gas turbines sold in FY2025 (100 in FY2024, per the Q4 call)
 - `spglobal_2025`: [Global gas turbine demand enters new growth cycle](https://www.spglobal.com/energy/en/news-research/blog/electric-power/082526-global-gas-turbine-demand-enters-new-growth-cycle). S&P Global Commodity Insights (with McCoy Power Reports), 2025-08. *Used for:* global gas-turbine orders above 100 GW in 2025; US heavy-duty orders 51 GW
 - `stp_westinghouse`: [Westinghouse, STP announce long-term nuclear fuel contract](https://www.power-eng.com/nuclear/westinghouse-stp-announce-long-term-nuclear-fuel-contract/). Power Engineering, 2000. *Used for:* South Texas Project: Westinghouse fabrication for both units through the end of their licenses, about $250 million
+- `synthesis_checks`: [Consistency check across the five threads (CONSISTENCY.md, checks C2, C3 and C6)](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/fbbf961/market/cross-field/synthesis/CONSISTENCY.md). DAL issue 569, PR 645, 2026-12-23. *Used for:* the stand-in labels' FT-1 wording (FT-1 prints AlSi10Mg and 316L, so the other alloys' parts go to a partner machine) and the I1 regional count by each company's current site
+- `thread2_e2_vane`: [Row-1 turbine vane, 501F class (SGT6-5000F): reconstruction (RECONSTRUCTION.md)](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/95775af/assemblies/cross-field/vane/psm-gtop7-abd900-am-row1-vane/RECONSTRUCTION.md). DAL issue 637, PR 641 (thread 2), 2026-12-23. *Used for:* E2's stand-in: PSM's 501F-class row-1 vane rebuilt to grade C (166 mm span, 247 mm chord, 838.5 cm3), too big for FT-1 even as a full-size slice, so its FT-1 print is a trailing-edge coupon
 - `tripoli2023`: Additive manufacturing gas turbine high pressure nozzle (NovaLT12 first-stage sectors in NP110). Tripoli et al., Baker Hughes, 2023. *Used for:* 5 printed first-stage nozzle sectors of 22 ran more than 20,000 h in a commercial NovaLT12 (via edison_e2)
 - `tritanium_cost`: [Clinical and cost-effectiveness of lumbar interbody fusion using Tritanium posterolateral cage vs PEEK (Spine Surg Relat Res)](https://doi.org/10.22603/ssrr.2021-0252). single center, 228 patients, 2022. *Used for:* same direct surgery cost with printed Tritanium as with PEEK cages (via implants_anchors)
 - `turbomag_2024`: [Gas turbine market report: 2024 posts highest units, MWs in 22 years](https://www.turbomachinerymag.com/view/gas-turbine-market-report-2024-posts-highest-units-mws-in-22-years). Turbomachinery Magazine (Dora Partners, McCoy data), 2025. *Used for:* nearly 500 gas-turbine units and almost 60 GW ordered worldwide in 2024

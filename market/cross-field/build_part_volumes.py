@@ -191,6 +191,69 @@ def write_tables():
             w.writerow([plant, op, st, typ, nsss, n, core, round(n * core * rate), vendor, vsrc, region, note])
 
 
+def i1_tables():
+    """README tables from i1_cage_makers.py's output: cage products and companies by state on both addresses, and the
+    Intermountain West companies by their current site."""
+    by_state, cages = HERE / "data" / "i1_cage_by_state.csv", HERE / "data" / "i1_cage_510k.csv"
+    if not (by_state.exists() and cages.exists()):
+        return [], []
+    srows, crows = list(csv.DictReader(by_state.open())), list(csv.DictReader(cages.open()))
+    shown = [s for s in srows if max(int(s["products"]), int(s["products_current"])) >= 4 or s["imw"] == "1"]
+    rest = [s for s in srows if s not in shown]
+    states = ["| State or country | Products, clearance address | Companies, clearance address | Products, current site | "
+              "Companies, current site | Intermountain West |", "|---|---:|---:|---:|---:|---|"]
+    for s in shown:
+        states.append(f"| {s['state_or_country']} | {s['products']} | {s['companies']} | {s['products_current']} | "
+                      f"{s['companies_current']} | {'yes' if s['imw'] == '1' else ''} |")
+    tot = lambda k: sum(int(s[k]) for s in rest)  # noqa: E731
+    states.append(f"| {len(rest)} others | {tot('products')} | {tot('companies')} | {tot('products_current')} | "
+                  f"{tot('companies_current')} | |")
+    states.append(f"| **All** (each company once; with the makers of the 2 products that have no 510(k)) | {len(crows)} | {len({c['company'] for c in crows})} | {len(crows)} | "
+                  f"{len({c['site_company'] for c in crows})} | |")
+    order = ["UT", "AZ", "CO", "NV", "MT", "ID", "NM", "WY"]
+    groups = {}
+    for c in crows:
+        if c["site_imw"] == "1":
+            groups.setdefault((c["site_state"], c["site_company"]), []).append(c)
+    imw = ["| Company | Current site | Products (catalog rows) | Where the current site comes from | Holder and address on the latest clearance |",
+           "|---|---|---:|---|---|"]
+    for (st, co), cs in sorted(groups.items(), key=lambda kv: (order.index(kv[0][0]), kv[0][1])):
+        sites = sorted({f"{c['site_city']}, {c['site_state']}" for c in cs})
+        regs = {}
+        for c in cs:
+            if c["site_registration"]:
+                regs.setdefault((c["site_registration"], c["site_role"]), []).append(f"{c['site_k']} (since {c['site_listed'][:4]})")
+        basis = [f"FDA registration {reg}, {role}: lists {', '.join(sorted(ks))}" for (reg, role), ks in sorted(regs.items())]
+        if any(not c["site_registration"] for c in cs):
+            basis.append("the clearance address (no listing found)")
+        held = sorted({f"{c['applicant']}, {c['city']}, {c['state'] or c['country']} ({c['latest_k']}, {c['latest_decision'][:4]})"
+                       for c in cs})
+        imw.append(f"| {co} | {'; '.join(sites)} | {len(cs)} ({', '.join(c['catalog_id'] for c in cs)}) | {'; '.join(basis)} | "
+                   f"{'; '.join(held)} |")
+    states_n = {}
+    for (st, co) in groups:
+        states_n[st] = states_n.get(st, 0) + 1
+    imw.append("")
+    imw.append(f"By current site the region has **{len(groups)} companies** with "
+               f"{sum(len(v) for v in groups.values())} cleared printed cage products: "
+               + ", ".join(f"{st} {states_n[st]}" for st in order if st in states_n) + ".")
+    held_imw = [c for c in crows if c["imw"] == "1"]
+    imw.append(f"By the address on each product's latest clearance it has {len({c['company'] for c in held_imw})} companies "
+               f"with {len(held_imw)} products.")
+    extra = []
+    counted = {co for (_, co) in groups}
+    for c in crows:
+        for o in filter(None, c["other_listers"].split(" | ")):
+            name, _, rest_ = o.partition(" (")
+            st = rest_.split(";")[0].split(", ")[-1]
+            if st in order and name not in counted:
+                extra.append(f"{o.rstrip(')')}, for {c['catalog_id']}, held by {c['company']})")
+    if extra:
+        imw.append("Also listed in the region but not counted (the holder also lists the product, at its own site): "
+                   + "; ".join(sorted(set(extra))) + ".")
+    return states, imw
+
+
 def update_readme(rows, sources):
     readme = HERE / "README.md"
     if not readme.exists():
@@ -246,16 +309,7 @@ def update_readme(rows, sources):
                   f"- **Evidence:** {tot.get('evidence', '')}.", ""]
     if parts and parts[-1] == "":
         parts.pop()
-    states = []
-    by_state = HERE / "data" / "i1_cage_by_state.csv"
-    if by_state.exists():
-        srows = list(csv.DictReader(by_state.open()))
-        states = ["| State or country | Cleared printed cage products | 510(k) holders | Intermountain West |", "|---|---:|---:|---|"]
-        for s in srows:
-            if int(s["products"]) >= 4 or s["imw"] == "1":
-                states.append(f"| {s['state_or_country']} | {s['products']} | {s['holders']} | {'yes' if s['imw'] == '1' else ''} |")
-        rest = [s for s in srows if int(s["products"]) < 4 and s["imw"] != "1"]
-        states.append(f"| {len(rest)} others | {sum(int(s['products']) for s in rest)} | {sum(int(s['holders']) for s in rest)} | |")
+    states, imw = i1_tables()
     fleet = ["| Plant | Owner | State | Turbine | Units | Cans or burners per unit | Burners | Hydrogen | Kind | Status |",
              "|---|---|---|---|---:|---|---:|---|---|---|"]
     for p in E1_US_H2_FLEET:
@@ -274,8 +328,8 @@ def update_readme(rows, sources):
         title = f"[{s['title']}]({s['url']})" if s.get("url") else s["title"]
         srcs.append(f"- `{k}`: {title}. {s.get('org', '')}, {s.get('date', '')}. *Used for:* {s.get('used_for', '')}")
     text = readme.read_text()
-    for name, body in (("summary", summary), ("parts", parts), ("states", states), ("fleet", fleet), ("buyers", buyers),
-                       ("sources", srcs)):
+    for name, body in (("summary", summary), ("parts", parts), ("imw", imw), ("states", states), ("fleet", fleet),
+                       ("buyers", buyers), ("sources", srcs)):
         start, end = f"<!-- {name}:start -->", f"<!-- {name}:end -->"
         if start in text and end in text:
             pre, rest = text.split(start, 1)
