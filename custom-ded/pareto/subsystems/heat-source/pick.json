@@ -1,0 +1,103 @@
+{
+ "subsystem": "heat-source",
+ "fast_track_assumption": {
+  "rows": [
+   "H-IR1000",
+   "FW-NEW208"
+  ],
+  "cost_expected": 8880,
+  "lead_weeks_expected": 8.0,
+  "summary": "CuDED-1 takes a 1 kW 1,080 nm water-cooled Raycus RFL-C1000-class source (H-IR1000, $4,880 expected with duty, 3 weeks, 3.0 kW at the wall, estimate) on a new 208 V 40 A circuit (FW-NEW208, $4,000, 8 weeks, estimate); 1.5 kW costs about the same but needs more than 40 A; blue is about $50,000 and quote only; TIG and PTA are fallbacks."
+ },
+ "verdict": "partly confirmed",
+ "verdict_why": "Confirmed: a new Chinese 1 kW IR source is cheap and in stock (Skyfire store, 2026-12-17: Raycus RFL-C1000-CE $2,078, BWT BFL-CW1000 $1,123). Refuted: (1) Raycus's user guides give the RFL-C1000 a 3.5-4.0 kW maximum input, not 3.0 kW, so with every CuDED-1 load at maximum it draws 33.1-35.6 A against the 40 A circuit's 32 A (it fits only with the heater managed: 31.1 A at 4.0 kW); (2) Wuhan Raycus has been on the BIS Entity List since 2021-07-12, which blocks sending it back for repair without a license; (3) 1.5 kW costs no more than 1 kW (BWT BFL-CW1500 $1,103), reaches NAB pads on a 400 C plate at margin 1.28 against 0.86, and its 4.5 kW input fits a 208 V 50 A circuit with every load at maximum (38.1 of 40 A). Blue is still quote only, and TIG and PTA stay fallbacks (TIG is wire only; PTA needs the atomizer panel's 400 V).",
+ "pick": {
+  "rows": [
+   "H-BWT1500W",
+   "FW-NEW208-50",
+   "X-BUCKBOOST"
+  ],
+  "cost_low": 4181,
+  "cost_expected": 6618,
+  "cost_high": 15942,
+  "lead_weeks_expected": 8.0,
+  "why": "BWT BFL-CW1500 (1.5 kW, water-cooled, 220 V single phase, not on the Entity List) on a new 208 V 50 A circuit with a 1 kVA buck-boost: the cheapest option on the front (front.py: cost, lead, NAB-pad margin, risk) with NAB-pad margin >= 1.1 and risk <= 0.2. It makes NAB pads at 400 C (margin 1.28) and CuNi90 and CuNi70 pads at 1.39 and 1.61, at about the 1 kW price."
+ },
+ "runner_up": {
+  "rows": [
+   "H-BWT1000W",
+   "FW-NEW208",
+   "X-BUCKBOOST"
+  ],
+  "cost_expected": 6143,
+  "why": "BWT BFL-CW1000 (1 kW, 3.0 kW input) fits the planned 40 A circuit with every load at maximum (30.6 of 32 A) and is about $500 cheaper, but makes NAB pads at 400 C only at margin 0.86 (NAB walls on a 25 C plate at 1.48). If Facilities cannot give 50 A, the interlocked atomizer panel (c') takes the 1.5 kW pick or a 2 kW source (H-IR2000, margin 1.71)."
+ },
+ "delta_vs_fast_track_expected_usd": -2262,
+ "replaces_fast_track_rows": {
+  "H-IR1000": "H-BWT1500W",
+  "FW-NEW208": "FW-NEW208-50"
+ },
+ "adds_rows": [
+  "X-BUCKBOOST"
+ ],
+ "bom_changes": [
+  {
+   "line": "L01",
+   "action": "replace",
+   "subsystem": "Laser",
+   "change": "Raycus RFL-C1000 1 kW (Entity List maker, 4.0 kW input) -> BWT BFL-CW1500 1.5 kW CW, water-cooled, QBH, 220 V single phase, 4.5 kW input",
+   "old": "$4,450 (low $3,100, high $20,000), eBay listing 2026-12-16",
+   "new": "$1,403 = $1,103 listing + $300 shipping (estimate); high $12,497 = IPG YLR-1500-U-K $12,197 + $300 if a back-reflection-protected source is required",
+   "new_ext_low_usd": 1403,
+   "new_ext_price_usd": 1403,
+   "new_ext_high_usd": 12497,
+   "source": "https://alleriastore.com/products/bwt-fiber-laser-source.js (BFL-CW1500 $1,103, read 2026-12-17 04:19 UTC); https://alleriastore.com/products/ipg-fiber-laser-source.js (YLR-1500-U-K $12,197, same read)"
+  },
+  {
+   "line": "L02",
+   "action": "replace",
+   "subsystem": "Laser",
+   "change": "Import duty allowance re-based on the new L01: 25 % of $1,403 (rate an estimate, as before; $0 if the seller ships DDP)",
+   "old": "$1,100 (low $0, high $2,200), estimate",
+   "new": "$351 (low $0, high $3,124 = 25 % of the IPG high)",
+   "new_ext_low_usd": 0,
+   "new_ext_price_usd": 351,
+   "new_ext_high_usd": 3124,
+   "source": "estimate (25 % as the audited BOM's L02; the HTS rate was not read: USITC returned 403)"
+  },
+  {
+   "line": "C08",
+   "action": "replace",
+   "subsystem": "Controls",
+   "change": "Buck-boost re-priced and re-sized: Acme T111683 class, 1 kVA, 120x240 V to 12/24 V, wired as a boost 208 -> 229 V, carries 9.5 kVA (the 1.5 kW pick draws 4.7 kVA); BWT states 220 V without a tolerance, so keep it; not needed on the atomizer panel (231 V)",
+   "old": "$350 (low $0, high $500), estimate, 1.5 kVA",
+   "new": "$364 (low $0 on the atomizer panel, high $693)",
+   "new_ext_low_usd": 0,
+   "new_ext_price_usd": 364,
+   "new_ext_high_usd": 693,
+   "source": "listing (search snippets, 2026-12-17 04:25 UTC): Platt $278 clearance, Zoro $299.99, Steiner $364.39, Crescent $640.24, HESCO $692.74; see reads.csv"
+  },
+  {
+   "line": "F02",
+   "action": "replace",
+   "subsystem": "Facility (apart)",
+   "change": "New 208 V 50 A two-pole circuit (40 A continuous, 8.3 kVA) with a lockable disconnect in place of 40 A, so the 1.5 kW source and every other load run at maximum; or the interlocked atomizer panel (c')",
+   "old": "$2,500 (low $1,000, high $8,000), estimate",
+   "new": "$3,000 (low $1,500, high $9,000), estimate: the 40 A figure plus a 50 A breaker, larger conductors and a 60 A disconnect",
+   "new_ext_low_usd": 1500,
+   "new_ext_price_usd": 3000,
+   "new_ext_high_usd": 9000,
+   "source": "estimate; load check in front.py with custom-ded/design/power_budget.py (out/power_gate.csv)"
+  }
+ ],
+ "open_questions": [
+  "Sterling (decision 3): take 1.5 kW (BWT BFL-CW1500) with a 50 A circuit instead of 1 kW with 40 A? About $500 more in the circuit (estimate), same source price.",
+  "Sterling: buy a second 1.5 kW source as a spare (about $1,500 with duty) against back-reflection damage, which Chinese makers do not rate and Cloudray's warranty excludes for copper?",
+  "Facilities (ping 1): can panel 1PA give a 208 V 50 A two-pole circuit (40 A continuous) rather than 40 A, and at what price? Otherwise price the interlocked atomizer panel (c'), which takes up to 7.6 kW on one 231 V phase.",
+  "Facilities: an air-cooled source (JPT YDFLC-1500-L-A) would put 2.5-3.9 kW into CB 154's air; the pick puts about 3.5 kW into the building-water loop instead. Is either a problem?",
+  "BYU export control: Wuhan Raycus is on the BIS Entity List (2021-07-12). Is buying a Raycus laser through a reseller allowed, and would a return for repair need a license? The pick avoids the question.",
+  "LSO: the pick has no back-reflection rating; the safety study's photodiode and a head tilt of 3 degrees or more (0 W return in safety/README.md section 1.6) carry the risk.",
+  "Cooling study: the BWT 1.5 kW needs 3.5 kW of cooling at 15 L/min or more; the loop's pump (BOM W02) gives about 20 L/min shared with the head.",
+  "Controls study: BWT's RS-232 and analog (AD) interface with 5 kHz modulation; check the analog range and the interlock input against the Mesa 7i96S plan."
+ ]
+}

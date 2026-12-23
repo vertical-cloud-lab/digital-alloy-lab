@@ -1,0 +1,27 @@
+group,option_id,cost_expected,cost_low,cost_high,lead_weeks_expected,build_hours,function_score,pl_score,pl,trip_ms,gate_pass,gate_reason,on_front
+controller,K-LCNC-7I76EU,1956.65,1214.0,2819.0,1.0,66,3.0,,,,True,,True
+controller,K-KLIPPER,1780.05,1042.39,2422.39,2.0,95,0.0,,,,False,I/O list doesn't fit,False
+controller,K-LCNC-7I96S,1965.65,1223.0,3069.0,4.0,70,3.0,,,,True,,False
+controller,K-GRBLHAL,1972.65,1215.0,2915.0,1.5,95,0.0,,,,False,I/O list doesn't fit,False
+controller,K-LCNC-7I76EU-MODBUS,2076.65,1254.0,3039.0,1.0,72,2.5,,,,True,,False
+controller,K-DUET-6XD,2245.63,1487.98,3187.98,1.0,80,1.5,,,,True,,False
+controller,K-LCNC-CLICK,3212.65,2410.0,4215.0,1.0,84,3.0,,,,True,,False
+controller,K-LCNC-S71200,4037.9,2555.0,5450.25,4.0,90,3.0,,,,True,,False
+controller,K-BECKHOFF,6372.66,3740.0,9880.0,4.0,110,2.0,,,,True,,False
+chain,S-ILK-LG5925-LOCK,1504.64,1296.62,1902.49,1.0,24,,3.0,d,0.0,True,,True
+chain,S-ILK-SC10-LOCK,1845.35,1637.33,2068.49,1.0,26,,3.5,d,0.0,True,,True
+chain,S-ILK-LG5925-2K,1110.17,902.15,1508.02,0.5,20,,3.0,d,25.0,False,no guard locking,False
+chain,S-ILK-ASDESIGNED,1215.85,997.83,1756.84,1.0,15,,2.0,c,25.0,False,PL c below d; no guard locking; EN and MOD not on a safety output,False
+chain,S-ILK-G9SE401-2K,1470.55,1252.53,1888.4,1.0,20,,3.0,d,20.0,False,no guard locking,False
+chain,S-ILK-SC10-CODED,1581.88,1373.86,1805.02,1.0,22,,3.5,d,60.0,False,no guard locking,False
+chain,S-ILK-G9SP,2338.92,1980.9,2812.06,1.0,28,,3.5,d,0.0,True,,False
+chain,S-ILK-PNOZM2,2720.05,2081.24,3440.49,1.0,28,,3.5,d,0.0,True,,False
+chain,S-ILK-440C,3235.47,1836.33,3591.49,3.0,28,,3.5,d,0.0,True,,False
+chain,S-ILK-SAFEPLC,5717.35,4009.33,8440.49,4.0,60,,3.5,d,0.0,True,,False
+backreflection,S-BR-FGA,688.44,523.44,1033.44,0.5,16,,,,0.05,True,,True
+backreflection,S-BR-PDA,1001.21,876.21,1276.21,0.5,8,,,,0.05,True,,True
+backreflection,S-BR-NONE,0.0,0.0,0.0,0.0,0,,,,,False,no hardware trip within 1 ms,False
+composite,X-CONTROLS,1965.65,1223.0,3069.0,4.0,70,,,,,,composite: not ranked,False
+composite,S-LASER,6367.51,5490.77,11852.0,1.0,32,,,c,,,composite: not ranked,False
+composite,S-LASER-K2,6656.3,5789.56,11997.65,1.0,34,,,d,,,composite: not ranked,False
+composite,S-LASER-K,6997.01,6130.27,12163.65,1.0,36,,,d,,,composite: not ranked,False

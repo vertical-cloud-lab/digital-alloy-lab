@@ -1,0 +1,323 @@
+{
+ "capture_at_focus": 0.6839,
+ "powder_focus_mm_below_exit": 14.0,
+ "capture_e": {
+  "-2": 0.354,
+  "-1": 0.598,
+  "0": 0.684,
+  "1": 0.579,
+  "2": 0.372
+ },
+ "params": {
+  "H_F": 0.5,
+  "SIG_CAL": 0.07,
+  "DRIFT": 0.2,
+  "SIG_H": 0.03,
+  "SIG_SET": 0.2,
+  "E_FAIL": 2.0,
+  "N_DRAWS": 4000,
+  "SEED": 522
+ },
+ "rows": [
+  {
+   "law": "open",
+   "layers": 5,
+   "p_fail": 0.0,
+   "e95": 0.648,
+   "dev95": 0.648,
+   "e50": 0.254,
+   "capture_rel": 0.974,
+   "what": "open loop, fixed dz from a calibration wall, standoff set at the powder focus"
+  },
+  {
+   "law": "open",
+   "layers": 40,
+   "p_fail": 0.462,
+   "e95": 12.914,
+   "dev95": 12.914,
+   "e50": 1.305,
+   "capture_rel": 0.807,
+   "what": "open loop, fixed dz from a calibration wall, standoff set at the powder focus"
+  },
+  {
+   "law": "open",
+   "layers": 80,
+   "p_fail": 0.593,
+   "e95": 31.609,
+   "dev95": 31.609,
+   "e50": 13.855,
+   "capture_rel": 0.665,
+   "what": "open loop, fixed dz from a calibration wall, standoff set at the powder focus"
+  },
+  {
+   "law": "open_ss",
+   "layers": 5,
+   "p_fail": 0.0,
+   "e95": 0.986,
+   "dev95": 0.513,
+   "e50": 0.634,
+   "capture_rel": 0.932,
+   "what": "open loop, dz 10 % below the calibration height, wall top 0.5 mm above the powder focus"
+  },
+  {
+   "law": "open_ss",
+   "layers": 40,
+   "p_fail": 0.028,
+   "e95": 1.507,
+   "dev95": 1.704,
+   "e50": 0.973,
+   "capture_rel": 0.901,
+   "what": "open loop, dz 10 % below the calibration height, wall top 0.5 mm above the powder focus"
+  },
+  {
+   "law": "open_ss",
+   "layers": 80,
+   "p_fail": 0.108,
+   "e95": 9.407,
+   "dev95": 9.907,
+   "e50": 1.103,
+   "capture_rel": 0.875,
+   "what": "open loop, dz 10 % below the calibration height, wall top 0.5 mm above the powder focus"
+  },
+  {
+   "law": "manual10",
+   "layers": 5,
+   "p_fail": 0.0,
+   "e95": 0.713,
+   "dev95": 0.523,
+   "e50": 0.368,
+   "capture_rel": 0.963,
+   "what": "dz 5 % below the calibration height, target 0.25 mm above the focus; an operator reads the standoff off the camera image every 10 layers and corrects Z and dz"
+  },
+  {
+   "law": "manual10",
+   "layers": 40,
+   "p_fail": 0.0,
+   "e95": 1.033,
+   "dev95": 1.105,
+   "e50": 0.628,
+   "capture_rel": 0.96,
+   "what": "dz 5 % below the calibration height, target 0.25 mm above the focus; an operator reads the standoff off the camera image every 10 layers and corrects Z and dz"
+  },
+  {
+   "law": "manual10",
+   "layers": 80,
+   "p_fail": 0.001,
+   "e95": 1.105,
+   "dev95": 1.248,
+   "e50": 0.717,
+   "capture_rel": 0.96,
+   "what": "dz 5 % below the calibration height, target 0.25 mm above the focus; an operator reads the standoff off the camera image every 10 layers and corrects Z and dz"
+  },
+  {
+   "law": "camera1",
+   "layers": 5,
+   "p_fail": 0.0,
+   "e95": 0.79,
+   "dev95": 0.597,
+   "e50": 0.516,
+   "capture_rel": 0.968,
+   "what": "side camera on the Z carriage, standoff from the image every layer, Z and dz corrected"
+  },
+  {
+   "law": "camera1",
+   "layers": 40,
+   "p_fail": 0.0,
+   "e95": 0.912,
+   "dev95": 0.709,
+   "e50": 0.71,
+   "capture_rel": 0.969,
+   "what": "side camera on the Z carriage, standoff from the image every layer, Z and dz corrected"
+  },
+  {
+   "law": "camera1",
+   "layers": 80,
+   "p_fail": 0.0,
+   "e95": 0.953,
+   "dev95": 0.749,
+   "e50": 0.77,
+   "capture_rel": 0.969,
+   "what": "side camera on the Z carriage, standoff from the image every layer, Z and dz corrected"
+  },
+  {
+   "law": "mv_rt",
+   "layers": 5,
+   "p_fail": 0.0,
+   "e95": 0.673,
+   "dev95": 0.45,
+   "e50": 0.43,
+   "capture_rel": 0.968,
+   "what": "machine-vision side camera, within-layer correction (modeled as every layer, 0.05 mm)"
+  },
+  {
+   "law": "mv_rt",
+   "layers": 40,
+   "p_fail": 0.0,
+   "e95": 0.676,
+   "dev95": 0.45,
+   "e50": 0.5,
+   "capture_rel": 0.969,
+   "what": "machine-vision side camera, within-layer correction (modeled as every layer, 0.05 mm)"
+  },
+  {
+   "law": "mv_rt",
+   "layers": 80,
+   "p_fail": 0.0,
+   "e95": 0.681,
+   "dev95": 0.455,
+   "e50": 0.525,
+   "capture_rel": 0.969,
+   "what": "machine-vision side camera, within-layer correction (modeled as every layer, 0.05 mm)"
+  },
+  {
+   "law": "scan1",
+   "layers": 5,
+   "p_fail": 0.0,
+   "e95": 0.654,
+   "dev95": 0.416,
+   "e50": 0.393,
+   "capture_rel": 0.968,
+   "what": "laser-line profile scan between layers (commercial), Z and dz corrected every layer"
+  },
+  {
+   "law": "scan1",
+   "layers": 40,
+   "p_fail": 0.0,
+   "e95": 0.652,
+   "dev95": 0.415,
+   "e50": 0.397,
+   "capture_rel": 0.969,
+   "what": "laser-line profile scan between layers (commercial), Z and dz corrected every layer"
+  },
+  {
+   "law": "scan1",
+   "layers": 80,
+   "p_fail": 0.0,
+   "e95": 0.652,
+   "dev95": 0.415,
+   "e50": 0.401,
+   "capture_rel": 0.969,
+   "what": "laser-line profile scan between layers (commercial), Z and dz corrected every layer"
+  },
+  {
+   "law": "diyline1",
+   "layers": 5,
+   "p_fail": 0.0,
+   "e95": 0.673,
+   "dev95": 0.45,
+   "e50": 0.43,
+   "capture_rel": 0.968,
+   "what": "DIY line laser and camera between layers, every layer"
+  },
+  {
+   "law": "diyline1",
+   "layers": 40,
+   "p_fail": 0.0,
+   "e95": 0.676,
+   "dev95": 0.45,
+   "e50": 0.5,
+   "capture_rel": 0.969,
+   "what": "DIY line laser and camera between layers, every layer"
+  },
+  {
+   "law": "diyline1",
+   "layers": 80,
+   "p_fail": 0.0,
+   "e95": 0.681,
+   "dev95": 0.455,
+   "e50": 0.525,
+   "capture_rel": 0.969,
+   "what": "DIY line laser and camera between layers, every layer"
+  },
+  {
+   "law": "touch5",
+   "layers": 5,
+   "p_fail": 0.0,
+   "e95": 0.713,
+   "dev95": 0.523,
+   "e50": 0.368,
+   "capture_rel": 0.963,
+   "what": "touch probe at the wall end every 5 layers"
+  },
+  {
+   "law": "touch5",
+   "layers": 40,
+   "p_fail": 0.0,
+   "e95": 0.692,
+   "dev95": 0.489,
+   "e50": 0.475,
+   "capture_rel": 0.968,
+   "what": "touch probe at the wall end every 5 layers"
+  },
+  {
+   "law": "touch5",
+   "layers": 80,
+   "p_fail": 0.0,
+   "e95": 0.694,
+   "dev95": 0.49,
+   "e50": 0.501,
+   "capture_rel": 0.968,
+   "what": "touch probe at the wall end every 5 layers"
+  },
+  {
+   "law": "power",
+   "layers": 5,
+   "p_fail": 0.0,
+   "e95": 0.577,
+   "dev95": 0.577,
+   "e50": 0.224,
+   "capture_rel": 0.975,
+   "what": "laser power held on pool width or temperature (no height measurement), open-loop dz"
+  },
+  {
+   "law": "power",
+   "layers": 40,
+   "p_fail": 0.439,
+   "e95": 12.605,
+   "dev95": 12.605,
+   "e50": 1.05,
+   "capture_rel": 0.82,
+   "what": "laser power held on pool width or temperature (no height measurement), open-loop dz"
+  },
+  {
+   "law": "power",
+   "layers": 80,
+   "p_fail": 0.55,
+   "e95": 31.501,
+   "dev95": 31.501,
+   "e50": 12.58,
+   "capture_rel": 0.68,
+   "what": "laser power held on pool width or temperature (no height measurement), open-loop dz"
+  },
+  {
+   "law": "power_ss",
+   "layers": 5,
+   "p_fail": 0.0,
+   "e95": 0.932,
+   "dev95": 0.459,
+   "e50": 0.611,
+   "capture_rel": 0.933,
+   "what": "power or dwell control with the self-stabilizing dz bias"
+  },
+  {
+   "law": "power_ss",
+   "layers": 40,
+   "p_fail": 0.011,
+   "e95": 1.276,
+   "dev95": 0.806,
+   "e50": 0.851,
+   "capture_rel": 0.907,
+   "what": "power or dwell control with the self-stabilizing dz bias"
+  },
+  {
+   "law": "power_ss",
+   "layers": 80,
+   "p_fail": 0.035,
+   "e95": 1.363,
+   "dev95": 0.892,
+   "e50": 0.909,
+   "capture_rel": 0.891,
+   "what": "power or dwell control with the self-stabilizing dz bias"
+  }
+ ]
+}

@@ -1,0 +1,83 @@
+{
+ "subsystem": "controls",
+ "fast_track_assumption": {
+  "rows": [
+   "X-CONTROLS",
+   "S-LASER"
+  ],
+  "cost_expected": 12146,
+  "lead_weeks_expected": 2,
+  "summary": "X-CONTROLS $500/$1,200/$2,500, 30 h; S-LASER $6,678/$10,946/$15,214, 1/2/4 weeks; both estimates, S-LASER passed as safe"
+ },
+ "verdict": "partly confirmed",
+ "verdict_why": "X-CONTROLS is too low ($1,957 expected, 66-70 h, not $1,200 and 30 h) and the designed Mesa cards are out of stock; S-LASER is too high on price ($6,997 for the compliant kit) but the chain as designed reaches only PL c with no guard locking, so the kit must change.",
+ "pick": {
+  "rows": [
+   "K-LCNC-7I76EU",
+   "S-LASER-K"
+  ],
+  "cost_low": 7344.27,
+  "cost_expected": 8953.66,
+  "cost_high": 14982.65,
+  "lead_weeks_expected": 1,
+  "why": "One in-stock Mesa 7I76EU replaces the out-of-stock pair; SC10-2roe chain with guard locking, two mirrored contactors and a PDA20CS2 return-light monitor reaches PL d (e possible) with no series fault masking."
+ },
+ "runner_up": {
+  "rows": [
+   "K-LCNC-7I96S",
+   "S-LASER-K2"
+  ],
+  "cost_expected": 8621.95,
+  "why": "As designed Mesa pair (lead about 4 weeks, estimate) and the Dold LG5925 + G9SE-201 chain, which is cheaper but keeps door switches in one series string."
+ },
+ "delta_vs_fast_track_expected_usd": -3192.34,
+ "replaces_fast_track_rows": {
+  "X-CONTROLS": "K-LCNC-7I76EU",
+  "S-LASER": "S-LASER-K"
+ },
+ "adds_rows": [],
+ "bom_changes": [
+  {
+   "line": "C01",
+   "change": "In-stock Mesa card",
+   "old": "7I96S $149.00, out of stock",
+   "new": "7I76EU $219.00, 51 in stock",
+   "source": "http://store.mesanet.com/index.php?route=product/product&product_id=399 (05:04 UTC)"
+  },
+  {
+   "line": "C02",
+   "change": "Drop 7I84U",
+   "old": "$79.00, out of stock",
+   "new": "none",
+   "source": "K-LCNC-7I76EU-MODBUS"
+  },
+  {
+   "line": "S01",
+   "change": "Safety logic",
+   "old": "two Omron G9SE-201",
+   "new": "one Banner SC10-2roe",
+   "source": "S-ILK-SC10-LOCK"
+  },
+  {
+   "line": "S02",
+   "change": "Door switches",
+   "old": "two D4NS tongue switches in series",
+   "new": "D4SL-N guard lock + IDEM BPZ coded switch",
+   "source": "S-ILK-SC10-LOCK"
+  },
+  {
+   "line": "new",
+   "change": "Return-light monitor",
+   "old": "none",
+   "new": "Thorlabs PDA20CS2 $676.21 + comparator and latch",
+   "source": "S-BR-PDA"
+  }
+ ],
+ "open_questions": [
+  "Accept PL d (PL e as validation goal)?",
+  "LSO acceptance of guard-locked door and the return monitor as only back-reflection protection",
+  "Raycus declaration of the interlock loop category",
+  "Is 0.05 ms return-light trip enough (estimate)",
+  "7I76EU spare inputs for feeders"
+ ]
+}
