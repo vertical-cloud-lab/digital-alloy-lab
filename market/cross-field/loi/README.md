@@ -205,7 +205,7 @@ Each row gives its reasons in `likelihood_reason` and `value_reason`.
     spacer, so the Paragon 28 letter opens with them.
 - **E1: the region's hydrogen plant is real, but its burners come from the turbine maker.** IPP Renewed's two
   M501JAC units were delivered in 2023 and began commercial operation in 2025, built for a start on a 30 % hydrogen
-  blend. The project's spokesperson said Mitsubishi says they could burn 100 % hydrogen once their fuel nozzles are
+  blend. A project spokesperson, citing Mitsubishi, said they could burn 100 % hydrogen once their fuel nozzles are
   replaced ([Industrial Info, January
   2026](https://www.industrialinfo.com/news/article/new-energyai-ecosystem-takes-shape-in-utah--352263)), which is
   the burner-tip change this part stands for. Mitsubishi's own 2025 Technical Review paper says it applied metal
