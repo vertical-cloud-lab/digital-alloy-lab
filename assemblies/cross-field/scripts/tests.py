@@ -833,6 +833,7 @@ def main():
             frames = list(range(a, b + 1))
         elif args.frames:
             frames = [int(v) for v in args.frames.split(",")]
+        frames = [fr for fr in frames if 1 <= fr <= n]     # a split range may run past the end
         for fr in frames:
             sc.frame_set(fr)
             sc.render.filepath = os.path.join(args.out, f"f{fr:04d}.png")
