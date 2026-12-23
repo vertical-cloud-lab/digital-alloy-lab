@@ -56,7 +56,7 @@ The anatomy is a reference body, not a patient, and no patient images are used.
 |---|---|---|---|
 | `E1-h2-burner` | University of Stuttgart micro-tube hydrogen injector, IN718 (B): 87 mm long, 19 micro-tubes, 342 holes of 250 um | One can of a 501F-class can-annular combustor. The injector is the center nozzle of a hydrogen burner face: 61 nozzles of 6 mm and a porous pilot ring, fed by a fuel plenum and 60 lances behind the head-end cover. Around it are the liner (basket), flow sleeve, igniter and crossfire tubes, the transition duct, and the two row-1 vanes this can feeds (E2's rebuild). The casing is ghosted. All D except the vanes | [`e1_burner.py`](scripts/e1_burner.py) |
 | `E2-cooled-vane` | 501F-class row-1 turbine vane, the part PSM's GTOP7 prints in ABD-900AM (C, rebuilt here): 166 mm span, 247 mm chord | First turbine stage of a 501F-class gas turbine. The other 31 vanes are B (count and flow path from EPRI 1011622). The 16 transition-duct exits, the inner casing, the outer vane carrier, the row-1 blades and disc, the ring segments and the turbine casing are D. A camera-side sector is left open | [`e2_vane.py`](scripts/e2_vane.py) |
-| `I1-interbody-cage` | Stryker Tritanium PL cage, Ti-6Al-4V (B): 9 x 28 mm, 10 mm tall, 6 degrees | Lumbar L4-L5 posterior interbody fusion. L3, L4, L5, the L3-L4 and L5-S1 discs and the sacrum come from BodyParts3D (B as anatomy). The L4-L5 disc is removed. A second PL cage, four pedicle screws and two rods are D | [`i1_cage.py`](scripts/i1_cage.py) |
+| `I1-interbody-cage` | Stryker Tritanium PL cage, Ti-6Al-4V (B): 9 x 28 mm, 10 mm tall, 6 degrees | Lumbar L4-L5 posterior interbody fusion. L3, L4, L5, the L3-L4 and L5-S1 discs and the sacrum come from BodyParts3D (B as anatomy). The L4-L5 disc is removed. A second PL cage (the same mesh, B) sits beside it; the four pedicle screws and two rods are D | [`i1_cage.py`](scripts/i1_cage.py) |
 | `I3-patient-specific` | KLS Martin IPS mandible reconstruction plate, CP Ti (B): 100 x 8 x 2.5 mm, 120 degree arc | Mandible with a segmental defect at the angle, bridged by the plate and a two-segment fibula free flap. The mandible, lower and upper teeth and maxilla come from BodyParts3D. The resection, flap and eight 2.0 mm screws are D. The catalog's flat arc is fitted to the reference jaw's outline; a real IPS plate is designed on the patient's CT | [`i3_plate.py`](scripts/i3_plate.py) |
 | `N1-debris-filter` | Westinghouse AM debris-filtering bottom nozzle (AMBN), Alloy 718 (C): 214 mm square | Lower end of a 17x17 PWR fuel assembly on the lower core plate. Grade B, sized from BEAVRS and the AP1000 DCD: 264 fuel rods with bottom end plugs, 24 guide thimbles and the instrument tube. Grade D: the thimble screws, the bottom and first mixing grids, the core plate with flow holes and alignment pins, and the neighboring nozzles (ghosted) | [`n1_nozzle.py`](scripts/n1_nozzle.py) |
 | `N2-irradiation-capsule` | ORNL LPBF 316H HFIR rabbit capsule (B): 64 mm long, 11 mm OD, 0.55 mm wall | The HFIR flux trap: the capsule's specimen holder (9.15 mm OD, stated) with four bend bars, a stack of eight more rabbits in the hydraulic tube, the target basket, the inner and outer fuel elements (171 and 369 involute plates, drawn as thin plates), the control cylinder and the beryllium reflector, with a sector cut toward the camera. All D except the holder's diameter | [`n2_capsule.py`](scripts/n2_capsule.py) |
@@ -110,8 +110,9 @@ BodyParts3D 4.0, &copy; The Database Center for Life Science, licensed under
 ([dbarchive.biosciencedbc.jp](https://dbarchive.biosciencedbc.jp/en/bodyparts3d/download.html)). It is a reference
 adult body, not a patient. The I1 scene uses L3, L4, L5, the L3-L4 and L5-S1 discs and the sacrum, plus the L4-L5
 disc to size the disc space before it is removed. The I3 scene uses the mandible, the lower and upper teeth and the
-maxilla. The meshes are decimated, cut and placed by [`i1_cage.py`](scripts/i1_cage.py) and [`i3_plate.py`](scripts/i3_plate.py). The resections, the fibula flap
-and the hardware are drawn by this thread, grade D.
+maxilla. [`i1_cage.py`](scripts/i1_cage.py) and [`i3_plate.py`](scripts/i3_plate.py) scale the meshes from mm, smooth
+them with one subdivision level, cut them and place them. The resections, the fibula flap and the hardware are
+drawn by this thread, grade D.
 
 ## Fidelity
 
@@ -121,6 +122,15 @@ surroundings are mostly D, with B where a dimension or a count is published: the
 BodyParts3D anatomy.
 
 <!-- FIDELITY_TABLE -->
+| Part | Anchor (grade) | Components A / B / C / D | Triangles |
+|---|---|---|---|
+| `E1-h2-burner` | Printed IN718 micro-tube injector (anchor) (B) | 0 / 1 / 1 / 8 | 267,604 |
+| `E2-cooled-vane` | Printed ABD-900AM row-1 vane (anchor) (C) | 0 / 1 / 1 / 6 | 616,384 |
+| `I1-interbody-cage` | Printed Ti-6Al-4V PL cage (anchor) (B) | 0 / 6 / 0 / 1 | 169,184 |
+| `I3-patient-specific` | Printed Ti IPS reconstruction plate (anchor) (B) | 0 / 3 / 0 / 2 | 142,157 |
+| `N1-debris-filter` | Printed Alloy 718 debris-filtering bottom nozzle (anchor) (C) | 0 / 2 / 1 / 4 | 163,154 |
+| `N2-irradiation-capsule` | Printed 316H rabbit capsule (anchor) (B) | 0 / 2 / 0 / 7 | 29,304 |
+<!-- /FIDELITY_TABLE -->
 
 ## Test order
 
@@ -142,10 +152,10 @@ N1-T08's debris-load limit from the owners group's 46 tests (WCAP-17057-NP).
 |---|---|
 | `E1-h2-burner` | 1. T02 CT and dimensional inspection of every article (CT scanner); 2. T03 proof and helium leak test of the fuel circuit (proof and helium leak stand); 3. T04 flow calibration of each circuit (flow bench, tip down into a basin); 4. T09 cut-up of one article (saw, then a polished section); 5. T05 atmospheric combustion rig (atmospheric combustion rig, flame); 6. T06 high-pressure single-burner rig at engine pressure and preheat, hydrogen blends to 100 % (high-pressure rig: steel vessel cut open, quartz liner, flame); 7. T07 post-rig inspection (CT scanner again); 8. T08 engine validation (true-scale 501F-class engine, casing cut, push-in); 9. T10 field validation (site engine with generator, stack and borescope cart; push-in) |
 | `E2-cooled-vane` | 1. T02 CT and dimensional inspection (CT scanner); 2. T03 water flow test of the cooling circuit and hot-air thermography of the channels (water flow and hot-air thermography, IR monitor); 3. T04 metallurgical cut-up of one vane (saw, then a polished section); 4. T05 coat the test vanes (plasma spray gun over a turntable); 5. T06 engine validation (true-scale 501F-class engine, casing cut, push-in); 6. T07 field validation (site engine with generator, stack and borescope cart; push-in) |
-| `I1-interbody-cage` | 1. T02 CT and dimensional inspection of the test cages (CT scanner); 2. T03 static axial compression of the worst-case construct (ASTM F2077 blocks in a load frame, axial); 3. T04 static compression-shear of the worst-case construct (the same on a 45 degree fixture); 4. T05 static torsion of the worst-case construct (the same with the ram turning); 5. T06 dynamic axial compression to 5,000,000 cycles (axial cycling); 6. T07 dynamic compression-shear to 5,000,000 cycles (compression-shear cycling); 7. T08 dynamic torsion to 5,000,000 cycles (torsion cycling); 8. T09 subsidence into polyurethane foam blocks (cage pressed into foam blocks); 9. T10 expulsion (cage pushed out between foam blocks); 10. T11 impaction (inserter driving the cage in); 11. T12 wear debris assessment of the three dynamic series (beaker, filter and microscope) |
+| `I1-interbody-cage` | 1. T02 CT and dimensional inspection of the test cages (CT scanner); 2. T03 static axial compression of the worst-case construct (ASTM F2077 blocks in a load frame, axial); 3. T04 static compression-shear of the worst-case construct (the same on a 45 degree fixture); 4. T05 static torsion of the worst-case construct (the same with the ram turning); 5. T06 dynamic axial compression to 5,000,000 cycles (axial cycling); 6. T07 dynamic compression-shear to 5,000,000 cycles (compression-shear cycling); 7. T08 dynamic torsion to 5,000,000 cycles (torsion cycling); 8. T09 subsidence into polyurethane foam blocks (cage pressed into foam blocks); 9. T10 expulsion (cage pushed out between foam blocks); 10. T11 impaction (inserter driving the cage in); 11. T12 wear debris assessment of the three dynamic series (digital microscope, beaker, funnel and filter with particles) |
 | `I3-patient-specific` | 1. T02 optical 3D scan of the test plates against their CAD (structured-light scanner over a turntable); 2. T03 static four-point bending of the worst-case plate against the predicate (ASTM F382 four-point rollers); 3. T04 bending fatigue of the worst-case plate against the predicate (the same, cycling); 4. T08 per-patient release, each patient a lot of one (the plate on a printed model of the patient's jaw, with witness coupons) |
 | `N1-debris-filter` | 1. T02 CT and dimensional inspection of each nozzle (CT scanner); 2. T03 dye penetrant and visual inspection; 50x microstructure of a witness section (dye penetrant under a UV lamp); 3. T04 mechanical tests of the nozzle (load frame); 4. T05 pressure drop (hydraulic flow loop); 5. T06 debris capture efficiency with standard debris sets (flow loop with debris injection); 6. T07 full-assembly flow endurance (full-assembly loop with 264 rods); 7. T08 GSI-191 in-vessel test (loop with a fiber bed on the nozzle); 8. T10 fabricate and insert lead use assemblies (true-scale PWR core; the mast lowers the assembly; push-in); 9. T11 lead use (spent-fuel pool, underwater camera circling) |
-| `N2-irradiation-capsule` | 1. T02 dimensional and visual inspection of every component (micrometer and surface plate); 2. T03 CT of housings and caps (CT scanner); 3. T04 out-of-pile burst tests of sample capsules (burst stand: the capsule ruptures); 4. T05 hydrostatic pressure test of the welded capsules for insertion (hydrostatic proof stand); 5. T06 helium leak test of each sealed capsule (proof and helium leak stand); 6. T09 first irradiation (true-scale HFIR core cut open, the capsule lowered into the flux trap; push-in); 7. T10 post-irradiation examination (hot cell: window, tongs, saw; the capsule cut open) |
+| `N2-irradiation-capsule` | 1. T02 dimensional and visual inspection of every component (digital microscope and micrometer); 2. T03 CT of housings and caps (CT scanner); 3. T04 out-of-pile burst tests of sample capsules (burst stand: the capsule ruptures); 4. T05 hydrostatic pressure test of the welded capsules for insertion (hydrostatic proof stand); 5. T06 helium leak test of each sealed capsule (proof and helium leak stand); 6. T09 first irradiation (true-scale HFIR core cut open, the capsule lowered into the flux trap; push-in); 7. T10 post-irradiation examination (hot cell: window, tongs, saw; the capsule cut open) |
 
 One mesh plays every article in a sequence. The matrix tests several articles per row (six or more constructs per
 ASTM F2077 test, sample capsules for N2's burst), and the narration says so where it matters.
@@ -179,6 +189,54 @@ The minimum per shot, and per test station, is in [`visibility_summary.csv`](vis
 CSVs are in the release.
 
 <!-- VIS_TABLE -->
+| Part | Shot | Frames | Min visible | At frame | Mean | Frames < 0.5 | Last frame |
+|---|---|---|---|---|---|---|---|
+| `E1-h2-burner` | assembly | 120 | **0.16** | 85 | 0.81 | 23 | 1.00 |
+| `E2-cooled-vane` | assembly | 120 | **0.14** | 66 | 0.85 | 21 | 1.00 |
+| `I1-interbody-cage` | assembly | 120 | **0.40** | 63 | 0.90 | 22 | 1.00 |
+| `I3-patient-specific` | assembly | 120 | **0.88** | 50 | 0.94 | 0 | 0.92 |
+| `I3-patient-specific` | tests | 135 | **0.04** | 65 | 0.86 | 15 | 0.99 |
+| `N1-debris-filter` | assembly | 120 | **0.21** | 63 | 0.81 | 14 | 1.00 |
+| `N1-debris-filter` | tests | 347 | **0.00** | 237 | 0.75 | 91 | 0.58 |
+| `N2-irradiation-capsule` | assembly | 120 | **0.72** | 74 | 0.95 | 0 | 0.98 |
+| `N2-irradiation-capsule` | tests | 261 | **0.00** | 166 | 0.96 | 3 | 0.90 |
+
+| Part | Test station | Frames | Min visible | At frame | Mean | Frames < 0.5 | Min screen fraction |
+|---|---|---|---|---|---|---|---|
+| `I3-patient-specific` | 1. scan (I3-T02) | 27 | **1.00** | 1 | 1.00 | 0 | 0.0070 |
+| `I3-patient-specific` | 2. fourpoint (I3-T03) | 27 | **0.43** | 56 | 0.69 | 14 | 0.0625 |
+| `I3-patient-specific` | 3. fourpoint_fatigue (I3-T04) | 27 | **0.50** | 87 | 0.76 | 0 | 0.0612 |
+| `I3-patient-specific` | 4. release (I3-T08) | 27 | **0.99** | 113 | 0.99 | 0 | 0.1553 |
+| `N1-debris-filter` | 1. ct (N1-T02) | 27 | **1.00** | 1 | 1.00 | 0 | 0.0303 |
+| `N1-debris-filter` | 2. penetrant (N1-T03) | 27 | **1.00** | 35 | 1.00 | 0 | 0.0725 |
+| `N1-debris-filter` | 3. static (N1-T04) | 27 | **0.82** | 91 | 0.90 | 0 | 0.0153 |
+| `N1-debris-filter` | 4. flowloop (N1-T05) | 27 | **1.00** | 103 | 1.00 | 0 | 0.0229 |
+| `N1-debris-filter` | 5. debrisloop (N1-T06) | 27 | **1.00** | 137 | 1.00 | 0 | 0.0228 |
+| `N1-debris-filter` | 6. fullloop (N1-T07) | 27 | **0.61** | 196 | 0.66 | 0 | 0.0061 |
+| `N1-debris-filter` | 7. gsi191 (N1-T08) | 27 | **1.00** | 205 | 1.00 | 0 | 0.0230 |
+| `N1-debris-filter` | 8. reactor (N1-T10) | 51 | **0.20** | 256 | 0.21 | 51 | 0.0002 |
+| `N1-debris-filter` | 9. pool (N1-T11) | 45 | **0.37** | 328 | 0.48 | 33 | 0.0004 |
+| `N2-irradiation-capsule` | 1. metrology (N2-T02) | 27 | **0.86** | 27 | 0.94 | 0 | 0.0116 |
+| `N2-irradiation-capsule` | 2. ct (N2-T03) | 27 | **1.00** | 35 | 1.00 | 0 | 0.0085 |
+| `N2-irradiation-capsule` | 3. burst (N2-T04) | 27 | **0.90** | 95 | 0.98 | 0 | 0.0356 |
+| `N2-irradiation-capsule` | 4. proof (N2-T05) | 27 | **0.90** | 129 | 0.97 | 0 | 0.0356 |
+| `N2-irradiation-capsule` | 5. leak (N2-T06) | 27 | **0.90** | 163 | 0.97 | 0 | 0.0356 |
+| `N2-irradiation-capsule` | 6. hfir (N2-T09) | 51 | **1.00** | 171 | 1.00 | 0 | 0.0000 |
+| `N2-irradiation-capsule` | 7. hotcell (N2-T10) | 27 | **0.83** | 241 | 0.94 | 0 | 0.0505 |
+<!-- /VIS_TABLE -->
+
+Where the numbers dip, and why:
+
+- **The assembly shots** dip while the surroundings fly in, before they are ghosted. That lasts 14 to 23 frames, or
+  1 to 2 s, on E1, E2, I1 and N1. Every shot ends with the part at 0.92 to 1.00.
+- **The test sequences' overall minimum** falls on travel frames between stations, as the part passes a fixture. The
+  station table counts only each station's dwell.
+- **I3's four-point stations:** the rollers and the loading block cover part of the plate, as in the real test.
+- **N1's reactor and pool stations:** the nozzle sits under its own fuel assembly, so its top, its largest face, is
+  covered and only its sides show. That is the real arrangement. A later pass could ghost the assembly above it, as
+  the assembly shot does with the rods.
+- **N2's assembly:** in the first render the capsule sat inside an uncut hydraulic tube and was hidden for 19 frames.
+  The tube now has the same camera-side cut as the rings around it, and the shot's minimum rose from 0.00 to 0.72.
 
 ## Evidence beside the renders
 
