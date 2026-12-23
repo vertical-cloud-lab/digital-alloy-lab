@@ -73,10 +73,11 @@ jobs:
       # byu-vcl's. See "Contributing to CubOS" in CLAUDE.md.
       CUBOS_FORK_DEPLOY_KEY: ${{ secrets.CUBOS_FORK_DEPLOY_KEY }}
       # The lab Pis on the tailnet, named for what each one watches:
-      # PANEL_CAM_* (tag:rpi-5-3ray) and HMI_CAM_* (tag:rpi-5-c3po) point at the
-      # atomizer's control panel and HMI; FRONT_CAM_* (tag:rpi-5-6ktj) is the
-      # front viewport unit; ROOM_CAM_* (tag:rpi-zero2w-ex3f) is the full-room
-      # livestream camera. Each password is that Pi's sudo password.
+      # PANEL_CAM_* (tag:rpi-5-3ray) has two cameras, on the atomizer's control
+      # panel and its HMI; FRONT_CAM_* (tag:rpi-5-6ktj) watches the atomizer
+      # stream (HQ + wide); MELT_CAM_* (tag:rpi-5-c3po) watches the melt chamber;
+      # ROOM_CAM_* (tag:rpi-zero2w-ex3f) is the full-room livestream camera.
+      # Each password is that Pi's sudo password.
       # Username and hostname are repo *variables*, not secrets: a short secret is
       # masked everywhere it appears as a substring, and a tailnet name grants
       # nothing on its own.
@@ -86,9 +87,9 @@ jobs:
       FRONT_CAM_PASSWORD: ${{ secrets.FRONT_CAM_PASSWORD }}
       FRONT_CAM_USERNAME: ${{ vars.FRONT_CAM_USERNAME }}
       FRONT_CAM_HOSTNAME: ${{ vars.FRONT_CAM_HOSTNAME }}
-      HMI_CAM_PASSWORD: ${{ secrets.HMI_CAM_PASSWORD }}
-      HMI_CAM_USERNAME: ${{ vars.HMI_CAM_USERNAME }}
-      HMI_CAM_HOSTNAME: ${{ vars.HMI_CAM_HOSTNAME }}
+      MELT_CAM_PASSWORD: ${{ secrets.MELT_CAM_PASSWORD }}
+      MELT_CAM_USERNAME: ${{ vars.MELT_CAM_USERNAME }}
+      MELT_CAM_HOSTNAME: ${{ vars.MELT_CAM_HOSTNAME }}
       ROOM_CAM_PASSWORD: ${{ secrets.ROOM_CAM_PASSWORD }}
       ROOM_CAM_USERNAME: ${{ vars.ROOM_CAM_USERNAME }}
       ROOM_CAM_HOSTNAME: ${{ vars.ROOM_CAM_HOSTNAME }}
@@ -134,8 +135,8 @@ jobs:
       # subjects matching
       # repo:vertical-cloud-lab@228975003/digital-alloy-lab@1421253647:* and mints
       # keys for exactly tag:rpi-5-3ray + tag:rpi-5-6ktj + tag:rpi-zero2w-ex3f +
-      # tag:rpi-5-des4 (the CubXL Pi, for the EZstat PC), so `tags:` must list
-      # all four; requesting a subset fails. It is separate from robot-arms' identity,
+      # tag:rpi-5-des4 (the CubXL Pi, for the EZstat PC) + tag:rpi-5-c3po, so `tags:`
+      # must list all five; requesting a subset fails. It is separate from robot-arms' identity,
       # so neither repo reaches the other's Pis. What a runner may do on the Pis
       # is bounded by the tailnet policy in vertical-cloud-lab/tailscale-policy
       # (SSH within each tag, tcp:22 only).
@@ -147,7 +148,7 @@ jobs:
         with:
           oauth-client-id: ${{ secrets.TS_OAUTH_CLIENT_ID }}
           audience: ${{ secrets.TS_AUDIENCE }}
-          tags: tag:rpi-5-3ray,tag:rpi-5-6ktj,tag:rpi-zero2w-ex3f,tag:rpi-5-des4
+          tags: tag:rpi-5-3ray,tag:rpi-5-6ktj,tag:rpi-zero2w-ex3f,tag:rpi-5-des4,tag:rpi-5-c3po
 
       - name: Pick a seat from the token pool
         id: pick

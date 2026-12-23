@@ -44,7 +44,7 @@ jobs:
           fetch-depth: 1
 
       # Same ephemeral tailnet join as claude.yml (the federated identity only
-      # mints keys for all four tags together). Useful because YouTube blocks
+      # mints keys for all five tags together). Useful because YouTube blocks
       # yt-dlp downloads from datacenter IPs, so pulling channel video has to go
       # through a Pi's residential IP. Not needed for API calls.
       - name: Connect to Tailscale
@@ -53,7 +53,7 @@ jobs:
         with:
           oauth-client-id: ${{ secrets.TS_OAUTH_CLIENT_ID }}
           audience: ${{ secrets.TS_AUDIENCE }}
-          tags: tag:rpi-5-3ray,tag:rpi-5-6ktj,tag:rpi-zero2w-ex3f,tag:rpi-5-des4
+          tags: tag:rpi-5-3ray,tag:rpi-5-6ktj,tag:rpi-zero2w-ex3f,tag:rpi-5-des4,tag:rpi-5-c3po
 
       - name: Run Claude Code
         uses: anthropics/claude-code-action@v1
@@ -70,9 +70,9 @@ jobs:
           FRONT_CAM_PASSWORD: ${{ secrets.FRONT_CAM_PASSWORD }}
           FRONT_CAM_USERNAME: ${{ vars.FRONT_CAM_USERNAME }}
           FRONT_CAM_HOSTNAME: ${{ vars.FRONT_CAM_HOSTNAME }}
-          HMI_CAM_PASSWORD: ${{ secrets.HMI_CAM_PASSWORD }}
-          HMI_CAM_USERNAME: ${{ vars.HMI_CAM_USERNAME }}
-          HMI_CAM_HOSTNAME: ${{ vars.HMI_CAM_HOSTNAME }}
+          MELT_CAM_PASSWORD: ${{ secrets.MELT_CAM_PASSWORD }}
+          MELT_CAM_USERNAME: ${{ vars.MELT_CAM_USERNAME }}
+          MELT_CAM_HOSTNAME: ${{ vars.MELT_CAM_HOSTNAME }}
           ROOM_CAM_PASSWORD: ${{ secrets.ROOM_CAM_PASSWORD }}
           ROOM_CAM_USERNAME: ${{ vars.ROOM_CAM_USERNAME }}
           ROOM_CAM_HOSTNAME: ${{ vars.ROOM_CAM_HOSTNAME }}

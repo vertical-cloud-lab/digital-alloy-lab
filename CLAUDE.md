@@ -363,13 +363,13 @@ These Raspberry Pis' variables are named for what each one watches:
 
 | Role | Hostname / login / sudo password | Tag |
 |---|---|---|
-| Atomizer control panel | `PANEL_CAM_HOSTNAME` / `PANEL_CAM_USERNAME` / `PANEL_CAM_PASSWORD` | `tag:rpi-5-3ray` |
-| Front viewport unit (the HMI Pi until 2026-12-22) | `FRONT_CAM_HOSTNAME` / `FRONT_CAM_USERNAME` / `FRONT_CAM_PASSWORD` | `tag:rpi-5-6ktj` |
-| Atomizer HMI (new Pi, not on the tailnet yet as of 2026-12-22) | `HMI_CAM_HOSTNAME` / `HMI_CAM_USERNAME` / `HMI_CAM_PASSWORD` | `tag:rpi-5-c3po` |
+| Atomizer control panel and HMI (two cameras; the HMI one is planned) | `PANEL_CAM_HOSTNAME` / `PANEL_CAM_USERNAME` / `PANEL_CAM_PASSWORD` | `tag:rpi-5-3ray` |
+| Front viewport: the atomizer stream, HQ + wide (the HMI Pi until 2026-12-22) | `FRONT_CAM_HOSTNAME` / `FRONT_CAM_USERNAME` / `FRONT_CAM_PASSWORD` | `tag:rpi-5-6ktj` |
+| Melt chamber | `MELT_CAM_HOSTNAME` / `MELT_CAM_USERNAME` / `MELT_CAM_PASSWORD` | `tag:rpi-5-c3po` |
 | Full-room livestream (formerly the OT-2 stream cam) | `ROOM_CAM_HOSTNAME` / `ROOM_CAM_USERNAME` / `ROOM_CAM_PASSWORD` | `tag:rpi-zero2w-ex3f` |
 
 Hostnames and usernames are repo variables, passwords are secrets. If a Pi is repurposed, rename
-its variables; its hostname and tag stay. The panel and HMI Pis are for grabbing a still on
+its variables; its hostname and tag stay. The panel/HMI Pi is for grabbing a still on
 demand (`rpicam-still` over SSH) to read the panel or HMI; **do not attach those images to
 issues or PRs unless asked**, since this repo is public. The room camera also carries
 `tag:ot2-stream-cam`, which tensegrity-optimization CI still uses to reach it. **This repo is public: never print a hostname, username, password, or a Pi's IP or MAC
@@ -380,15 +380,15 @@ units, udev rules, cron, config) do not live in this repo, so record them here s
 reproduced.
 
 **How CI gets on the tailnet.** `claude.yml`'s `Connect to Tailscale` step joins every session
-as an ephemeral node carrying `tag:rpi-5-3ray`, `tag:rpi-5-6ktj` and `tag:rpi-zero2w-ex3f`, so
+as an ephemeral node carrying `tag:rpi-5-3ray`, `tag:rpi-5-6ktj`, `tag:rpi-5-c3po`, `tag:rpi-zero2w-ex3f` and `tag:rpi-5-des4`, so
 you are already on the tailnet; run
 `tailscale status` to confirm, and do not run `tailscale up` or mint keys yourself. The step
 uses a Tailscale **federated identity** (GitHub OIDC), so no Tailscale secret is stored:
 Tailscale checks the job's OIDC subject against
 `repo:vertical-cloud-lab@228975003/digital-alloy-lab@1421253647:*` (GitHub's immutable subject
 format, with org and repo IDs) and issues a key carrying exactly `tag:rpi-5-3ray`,
-`tag:rpi-5-6ktj` and `tag:rpi-zero2w-ex3f`. **The identity issues keys only for its exact tag
-set**, so every workflow's `tags:` must list all three; adding a Pi means a tailscale-policy PR for its tag, tagging the device,
+`tag:rpi-5-6ktj`, `tag:rpi-5-c3po`, `tag:rpi-zero2w-ex3f` and `tag:rpi-5-des4`. **The identity issues keys only for its exact tag
+set**, so every workflow's `tags:` must list all five; adding a Pi means a tailscale-policy PR for its tag, tagging the device,
 then, back to back, adding the tag to the trust credential and to `tags:` in both workflows.
 `TS_OAUTH_CLIENT_ID` and `TS_AUDIENCE` are stored as secrets, though Tailscale says neither is
 secret. The step has `continue-on-error`, so if `tailscale status` fails, check that step's log
@@ -408,7 +408,7 @@ to its tag's grant, so bind new services to `127.0.0.1` and reach them over SSH.
 ```bash
 ssh -o BatchMode=yes -o StrictHostKeyChecking=accept-new "$PANEL_CAM_USERNAME@$PANEL_CAM_HOSTNAME" 'hostname >/dev/null && uptime -p && id -un'
 ssh -o BatchMode=yes -o StrictHostKeyChecking=accept-new "$FRONT_CAM_USERNAME@$FRONT_CAM_HOSTNAME" 'hostname >/dev/null && uptime -p && id -un'
-ssh -o BatchMode=yes -o StrictHostKeyChecking=accept-new "$HMI_CAM_USERNAME@$HMI_CAM_HOSTNAME" 'hostname >/dev/null && uptime -p && id -un'
+ssh -o BatchMode=yes -o StrictHostKeyChecking=accept-new "$MELT_CAM_USERNAME@$MELT_CAM_HOSTNAME" 'hostname >/dev/null && uptime -p && id -un'
 ssh -o BatchMode=yes -o StrictHostKeyChecking=accept-new "$ROOM_CAM_USERNAME@$ROOM_CAM_HOSTNAME" 'hostname >/dev/null && uptime -p && id -un'
 ```
 
