@@ -223,8 +223,8 @@ Two of them have two parts, so they are answered here as seven.
   three times the longest tests an "extended time extrapolation", so a 100,000 h value needs tests past 30,000 h on five
   casts ([ISO 6303:1981](https://www.iso.org/standard/12589.html), clause 4.5.4 and Table 2, read in the publisher's
   public preview). By these two rules, E2-M06's 10,000-30,000 h tests support a rated life of 50,000-150,000 h (ASME)
-  or 30,000-100,000 h (ISO 6303) (this plan's arithmetic). Both come from pressure-equipment practice; the vane's OEM
-  sets its own rule.
+  or 30,000-100,000 h (ISO 6303) (this plan's arithmetic), though ISO 6303 would also want five casts where the plan
+  has three lots. Both come from pressure-equipment practice; the vane's OEM sets its own rule.
 - **Precedent.** PSM's printed row-1 vanes passed 25,000 h in two units, close to their 32,000 h planned run
   ([GT2023-102648](https://doi.org/10.1115/gt2023-102648)), while creep programs on printed alloys went on: ABD-900AM,
   the candidate for later parts, has more than 67,000 h of creep data
@@ -936,6 +936,9 @@ The hand-off allowed two swaps if the data argued for them. Neither is made, and
     comes from a search engine's extract of the post, not from the page itself. No archived copy exists.
   - NSUF's own site is another; its terms here come from its 2026 slides on INL's data repository instead.
   - The KEPCO NF debris paper was read on KoreaScience, because ScienceDirect refused the runner.
+  - The E3S Web of Conferences site is another (a captcha). The Stuttgart injector's print settings and rig conditions
+    (`E1`) are as the energy field file read them from E3S 01012 (sec. 3.4 and Tables 2-4, CC BY); the abstract,
+    which is open on Crossref, confirms only the paper's subject.
   - iso.org is another. ISO 6303's clause 4.5.4 and Table 2 (gap 6) were read in the public preview on
     [iTeh Standards](https://standards.iteh.ai/catalog/standards/iso/e6ce6586-b23c-4795-887d-c21596b170b2/iso-6303-1981),
     and the links point to ISO's page for the standard.
