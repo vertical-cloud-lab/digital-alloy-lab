@@ -58,6 +58,8 @@ T3, would move N1 out. This run found none, so the six anchors stand and no alte
   letter belongs with APS.
 - **Energy Northwest (Columbia, Washington) and Global Nuclear Fuel.** Columbia is the nearest BWR, buying fuel from
   Global Nuclear Fuel (thread 1's `data/n1_buyers.csv`), but it is in the Pacific Northwest, outside the region.
+  General Electric co-wrote NSUF's 2024 results on irradiated printed 718 and 316L (see the N1 NSUF row), so Global
+  Nuclear Fuel, the BWR fuel maker in which GE is a partner, is worth a national row in a later round.
 - **University of Utah's TRIGA reactor.** A low-power teaching and research reactor, not a route for
   irradiation-damage tests in capsules.
 - **Center for Advanced Energy Studies (Idaho Falls).** Its characterization suite serves NSUF users; covered by

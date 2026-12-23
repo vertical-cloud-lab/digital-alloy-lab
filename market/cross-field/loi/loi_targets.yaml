@@ -2006,6 +2006,48 @@ targets:
       (Salt River Project, PNM and others) are in coverage.md.
 
   - part_id: N1-debris-filter
+    target: Nuclear Science User Facilities (DOE, at INL)
+    outreach: 8
+    short_name: NSUF (irradiation of printed 718 and 316L)
+    unit_or_program: >-
+      Reactor irradiation (ATR, MITR) and post-irradiation examination of printed alloys, through DOE-NE's CINR
+      access awards
+    location: Idaho Falls, ID
+    region: intermountain-west
+    target_type: research-program
+    national_lab: true
+    relation_to_part: >-
+      has already run the qualifying test: an NSUF project with General Electric irradiated laser-printed, HIP'ed
+      718 and 316L in ATR to about 1 dpa at 280-300 C, close to a bottom nozzle's coolant temperature, then
+      measured tensile strength, fracture toughness and crack growth. The irradiated printed 718's tensile results
+      were similar to wrought 718 irradiated to about 1 dpa (NSUF annual program review, 2024). Thread 3's test
+      matrix routes N1's irradiated tensile tests through NSUF.
+    role_to_approach: NSUF user-access office (the CINR access lead), with the technical lead for ATR or MITR
+    email_hook: >-
+      Your ATR results on printed 718 and 316L at about 1 dpa and 288 C are the baseline a printed debris filter
+      would be judged against.
+    gain: >-
+      Printed strut and mesh specimens in new alloys and finer struts (down to 0.3 mm), with build records, as a
+      next step from the 2024 results.
+    letter_they_provide: >-
+      Advice on the route (a CINR access proposal for an ATR or MITR irradiation, or a rapid-turnaround experiment
+      to examine material already irradiated), and a feasibility review by the facility before submission.
+    likelihood: 3
+    likelihood_reason: >-
+      Intermountain West and open to all US researchers; but NSUF reviews proposals rather than signing letters,
+      so its part is a feasibility check.
+    value: 4
+    value_reason: Owns the irradiation that qualifies printed 718 for in-core use.
+    confidence: verified
+    sources:
+      - https://nrds.inl.gov/dataset/2024_nsuf_annual_program_review/resource/298e3e3c-b1b8-4913-9652-49b6d1bd8504
+      - https://nrds.inl.gov/dataset/ae5f9832-9b89-4809-892c-39e0ba2f30a5
+    notes: >-
+      Staff are not named (national laboratory). The same office is the N2 row's funding route. General
+      Electric's part in the 2024 project makes Global Nuclear Fuel a possible national N1 target in a later round
+      (see coverage.md).
+
+  - part_id: N1-debris-filter
     target: Utah State University
     outreach: 8
     short_name: Utah State University (Experimental Fluid Dynamics Lab)

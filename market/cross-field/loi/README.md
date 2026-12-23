@@ -62,7 +62,7 @@ out of date or breaks a rule.
 ## The ranked list
 
 <!-- BEGIN:top -->
-59 targets at 52 organizations, 42 of the rows at companies; 31 in Utah or the Intermountain West (13 in Utah); 11 with a named public speaker; 5 with a volume figure of their own; volumes from thread 1's `part_volumes.csv` at commit bc1bfeb1 (estimates). Score in brackets is likelihood x value; the CSV has every row, with roles and reasons.
+60 targets at 52 organizations, 42 of the rows at companies; 32 in Utah or the Intermountain West (13 in Utah); 11 with a named public speaker; 5 with a volume figure of their own; volumes from thread 1's `part_volumes.csv` at commit bc1bfeb1 (estimates). Score in brackets is likelihood x value; the CSV has every row, with roles and reasons.
 
 | Part | 1 | 2 | 3 | 4 | 5 |
 |---|---|---|---|---|---|
@@ -71,7 +71,7 @@ out of date or breaks a rule.
 | `E2-cooled-vane` (10) | Xcel Energy (Rocky Mountain Energy Center), CO (20) | Colorado School of Mines (ADAPT), CO (16) | EPRI (materials for gas turbines), NC (16) | Utah State University (high-throughput creep), UT (15) | PSM (Hanwha), printed row-1 vanes, FL (15) |
 | `N2-irradiation-capsule` (7) | Utah State University (high-throughput creep), UT (15) | Idaho National Laboratory (ATR experiments), ID (15) | Oak Ridge National Laboratory (HFIR and printed capsules), TN (15) | Kairos Power (Albuquerque campus), NM (12) | NSUF, ID (12) |
 | `I3-patient-specific` (8) | 3D Systems (Littleton), CO (15) | Paragon 28 (Zimmer Biomet), CO (15) | Carlsmed (aprevo personalized cages), CA (15) | MedCAD (AccuPlate 3DTi), TX (15) | KLS Martin (Individual Patient Solutions), FL (10) |
-| `N1-debris-filter` (7) | NovaTech (printed nozzles and tie plates), VA (16) | Arizona Public Service (Palo Verde), AZ (15) | Utah State University (Experimental Fluid Dynamics Lab), UT (12) | Southern Nuclear (Farley), AL (12) | Framatome (printed fuel components), VA (10) |
+| `N1-debris-filter` (8) | NovaTech (printed nozzles and tie plates), VA (16) | Arizona Public Service (Palo Verde), AZ (15) | Utah State University (Experimental Fluid Dynamics Lab), UT (12) | NSUF (irradiation of printed 718 and 316L), ID (12) | Southern Nuclear (Farley), AL (12) |
 
 Regional only (Utah and the Intermountain West), best three per part:
 
@@ -82,7 +82,7 @@ Regional only (Utah and the Intermountain West), best three per part:
 | `E2-cooled-vane` | Xcel Energy (Rocky Mountain Energy Center), CO (20) | Colorado School of Mines (ADAPT), CO (16) | Utah State University (high-throughput creep), UT (15) |
 | `N2-irradiation-capsule` | Utah State University (high-throughput creep), UT (15) | Idaho National Laboratory (ATR experiments), ID (15) | Kairos Power (Albuquerque campus), NM (12) |
 | `I3-patient-specific` | 3D Systems (Littleton), CO (15) | Paragon 28 (Zimmer Biomet), CO (15) |  |
-| `N1-debris-filter` | Arizona Public Service (Palo Verde), AZ (15) | Utah State University (Experimental Fluid Dynamics Lab), UT (12) |  |
+| `N1-debris-filter` | Arizona Public Service (Palo Verde), AZ (15) | Utah State University (Experimental Fluid Dynamics Lab), UT (12) | NSUF (irradiation of printed 718 and 316L), ID (12) |
 <!-- END:top -->
 
 ## How targets are scored
@@ -169,7 +169,8 @@ Each row gives its reasons in `likelihood_reason` and `value_reason`.
 - **N1: Palo Verde loads about 204 bottom nozzles a year (190 to 220, thread 1).** Westinghouse supplies its fuel,
   and Framatome is licensed as a second source. No source tied Palo Verde to debris failures. Utah State's
   Experimental Fluid Dynamics Laboratory is the closest regional flow-test partner, and NovaTech has already tested
-  printed nozzles in flow loops.
+  printed nozzles in flow loops. NSUF has already irradiated printed 718 and 316L in ATR to about 1 dpa at
+  280-300 C with General Electric, and its 2024 results set the baseline for a printed filter's in-reactor data.
 - **No alternate anchor.** No regional buyer was found for D1 or T2, and no second one for T3, so the six anchors
   stand (see [`coverage.md`](coverage.md)).
 
@@ -201,7 +202,7 @@ against these, and never a number the signer has not agreed to.
 
 ## Links
 
-All 134 source links in `loi_targets.yaml` were checked on 2026-12-23, along with the links in the templates, e-mails
+All 135 source links in `loi_targets.yaml` were checked on 2026-12-23, along with the links in the templates, e-mails
 and coverage notes. [`link_check.csv`](link_check.csv) has the result for each.
 
 - **Fixed:** three dead links (a patent gazette page, a removed brochure and a mistyped conference URL) were replaced.

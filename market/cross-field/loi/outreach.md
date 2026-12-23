@@ -19,7 +19,7 @@ call: each letter says the signer has read it.*
 | [5. Patient-specific implant makers](#5-patient-specific-implant-makers) | every I3 row but KLS Martin | I3 |
 | [6. Fuel vendors and nuclear utilities](#6-fuel-vendors-and-nuclear-utilities) | APS, Framatome, Southern Nuclear, TVA | N1 |
 | [7. Test reactors, user facilities and reactor developers](#7-test-reactors-user-facilities-and-reactor-developers) | INL, NSUF, MIT's reactor, Kairos Power | N2 |
-| [8. Test and research partners](#8-test-and-research-partners) | universities, test labs, INL's creep testing, NovaTech's flow loops | all six |
+| [8. Test and research partners](#8-test-and-research-partners) | universities, test labs, INL's creep testing, NovaTech's flow loops, NSUF's irradiations for N1 | all six |
 | [9. The part's own makers](#9-the-parts-own-makers) | VB Spine, Siemens Energy (vanes), ORNL, KLS Martin, Westinghouse | I1, E2, N2, I3, N1 |
 | [10. Consortia and research programs](#10-consortia-and-research-programs) | EPRI, DOE-NE's AMMT program | E2, N2 |
 
