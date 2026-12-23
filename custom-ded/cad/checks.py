@@ -188,6 +188,7 @@ JOINTS = [
     ("Substrate (robot table)", "Heater plate (robot table)", "stacked"),
     ("Test wall (robot table)", "Substrate (robot table)", "the build on its substrate"),
 ]
+JOINTS += M.ENC.JOINTS     # the enclosure subsystem's designed contacts (issue 520, enclosure/enclosure_parts.py)
 
 
 def joint_of(a, b):
@@ -399,12 +400,12 @@ def motion_sweep():
     # door swing about the hinge (outward, 0-100 degrees) against the frame and outside parts
     import fcl
     door_parts = [p for p in base if p.group == "door"]
-    hinge = np.array([M.V("head_x") - M.V("door_w") / 2 - 25 - 6, M.V("ch_y0") - M.V("wall_t") - 0.5, 0.0])
-    others = [p for p in base if p.group == "static" and p.name not in ("Door hinges (2)",)]
+    hinge = np.array([*M.ENC.door_hinge(M), 0.0])        # the hinges' pin axis (issue 520)
+    others = [p for p in base if p.group == "static" and not p.name.startswith(M.ENC.SWING_EXCLUDE)]
     omesh = {p.name: M.part_mesh(p) for p in others}
     oobj = {k: fcl_obj(m) for k, m in omesh.items()}
     dmin = {}
-    for ang in range(0, 101, 5):
+    for ang in range(0, M.ENC.DOOR_OPEN_DEG + 1, 5):
         Rz = np.array([[math.cos(math.radians(-ang)), -math.sin(math.radians(-ang)), 0],
                        [math.sin(math.radians(-ang)), math.cos(math.radians(-ang)), 0], [0, 0, 1.0]])
         t = hinge - Rz @ hinge
@@ -425,8 +426,7 @@ def motion_sweep():
     rows = sorted(({"door_part": k[0], "other": k[1], "min_mm": round(v[0], 1), "at_deg": v[1]}
                    for k, v in dmin.items()), key=lambda r: r["min_mm"])
     res["door_swing"] = rows[:10]
-    door_w = M.V("door_w") + 50
-    res["door_swing_radius_mm"] = door_w
+    res["door_swing_radius_mm"] = M.ENC.door_swing_radius(M)   # hinge axis to the door's farthest point
     res["seconds"] = round(time.time() - t0, 1)
     return res
 
@@ -505,11 +505,10 @@ def bend_check():
 
 
 # ------------------------------------------------------------------------------------------------ (e) glove reach
-def glove_reach(reach=600.0):
+def glove_reach(reach=None):
+    reach = M.ENC.GLOVE_REACH_MM if reach is None else reach   # from the real glove (issue 520)
     hx = M.V("head_x")
-    oz0 = (M.V("ch_z0") + M.V("ch_z1")) / 2 - M.V("door_h") / 2
-    yport = M.V("ch_y0") - M.V("wall_t") - 14
-    ports = {"left": np.array([hx - 210, yport, oz0 + 128]), "right": np.array([hx + 210, yport, oz0 + 128])}
+    ports = M.ENC.glove_ports(M)       # port centers in the door's sealing plane
     rows = []
     for tag, (dx, dy) in (("center", (0, 0)), ("front (Y -150)", (0, -150)), ("back (Y +150)", (0, 150)),
                           ("front-left (X -150, Y -150)", (-150, -150)), ("back-right (X +150, Y +150)", (150, 150))):
@@ -527,7 +526,8 @@ def glove_reach(reach=600.0):
     # far corners of the chamber floor (cleaning)
     floor_far = [np.array([x, M.V("ch_y1"), M.V("ch_z0")]) for x in (M.V("ch_x0"), M.V("ch_x1"))]
     fd = [round(float(min(np.linalg.norm(c - p) for p in ports.values())), 0) for c in floor_far]
-    return {"reach_mm_estimate": reach, "ports": {k: v.round(0).tolist() for k, v in ports.items()}, "rows": rows,
+    return {"reach_mm_estimate": reach, "reach_source": M.ENC.GLOVE_REACH_SRC,
+            "ports": {k: v.round(0).tolist() for k, v in ports.items()}, "rows": rows,
             "chamber_back_floor_corners_mm": fd}
 
 
@@ -775,7 +775,7 @@ def fit_and_mass():
                                 "z": [round(lo[2], 0), round(hi[2], 0)]},
             "footprint_mm": [round(hi[0] - lo[0], 0), round(hi[1] - lo[1], 0)],
             "height_mm": round(hi[2], 0), "frame_mm": frame, "chamber_m3": round(chamber_v, 3),
-            "door_swing_extra_depth_mm": M.V("door_w") + 50,
+            "door_swing_extra_depth_mm": M.ENC.door_swing_radius(M),
             "modules": modules, "mass_by_subsystem_kg": {k: round(v, 1) for k, v in sorted(masses.items())},
             "mass_total_kg": round(sum(masses.values()), 1)}
 
@@ -853,7 +853,8 @@ def write_report(R):
           md_table(d["laser_fit"], ["laser", "depth_mm", "rear_connector_room_mm", "largest_bend_mm", "ok_150",
                                     "ok_200", "frame_width_for_200_mm"])]
     e = R["glove"]
-    L += ["## (e) Glove-port reach (estimate: ~600 mm from the port)", "",
+    L += [f"## (e) Glove-port reach ({e['reach_mm_estimate']:.0f} mm from the port center: "
+          f"{e.get('reach_source', 'estimate')})", "",
           md_table(e["rows"], ["table_at", "max_corner_distance_mm", "corners_mm", "reachable"]),
           f"- Chamber floor's back corners: {e['chamber_back_floor_corners_mm']} mm from the nearer port.", ""]
     f = R["robot"]
