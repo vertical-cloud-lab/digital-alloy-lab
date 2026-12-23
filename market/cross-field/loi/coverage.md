@@ -60,8 +60,9 @@ searched this round.
   the region, such as Tangible Solutions (Ohio) and Armadillo Additive (Texas), but none in it. 3D Systems
   (Littleton, Colorado) is the one regional printer, and it has rows. FDA's registration data then turned up Zigg
   Design (Nibley, Utah), listed as contract manufacturer of Vy Spine's printed FortiVy cage; no public source says
-  whether it prints, so it was added as an I1 row. Who prints for the regional makers is still the first question
-  on each call.
+  whether it prints, so it was added as an I1 row. Spinepoint's March 2026 release says Oaktree Additive (Tampa,
+  Florida) prints the Flex-Z's porous titanium, so Reno's newest maker buys its printing outside the region. Who
+  prints for the other regional makers is still the first question on each call.
 - **Other regional establishments in FDA's registration data.** A sweep of FDA's registration and listing data
   ([openFDA](https://open.fda.gov/apis/device/registrationlisting/), 2026-12-23) for the interbody-cage product codes
   (MAX, ODP, OVD, OVE) in Utah and the Intermountain West added Addivation Medical (Reno) and Zigg Design (Nibley) as

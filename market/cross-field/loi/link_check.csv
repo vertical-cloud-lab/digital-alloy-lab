@@ -176,6 +176,8 @@ https://www.ornl.gov/news/3d-printed-steel-capsules-endure-nuclear-reactor-testi
 https://www.orthoworld.com/innovasis-gains-fda-510k-for-interbody-fusion-devices-with-hanano-surface-technology/,loi_targets.yaml,ok,runner,200,2026-12-23
 https://www.orthoworld.com/milestone-for-nexus-spine-tranquil-interbody-fusion/,loi_targets.yaml,ok,"runner, plain GET with a browser user agent (the checker's request got 403); read the 5,000 implantations and the president's quote",200,2026-12-23
 https://www.orthoworld.com/nexus-spine-launches-novel-spinal-implants,loi_targets.yaml,ok,runner,200,2026-12-23
+https://www.orthoworld.com/spinepoint-receives-fda-clearance-for-flex-z-cervical-cage/,README.md loi_targets.yaml,ok,"lab network (BYU, through the CubXL Pi); the runner got 403. Read the Oaktree Additive sentence and the founder's quote",403,2026-12-23
+https://www.orthoworld.com/wp-content/uploads/2024/10/vy-spine_100924.pdf,loi_targets.yaml,ok,runner; read the President of Product Development's quote on the 3D printed LumiVy OsteoVy PEKK cage,206,2026-12-23
 https://www.osti.gov/biblio/1168621,loi_targets.yaml,ok,runner,200,2026-12-23
 https://www.osti.gov/biblio/1245056,loi_targets.yaml,ok,runner,200,2026-12-23
 https://www.osti.gov/biblio/1999065,README.md loi_targets.yaml,ok,runner (accepted manuscript of GT2023-102648 read in full),200,2026-12-23

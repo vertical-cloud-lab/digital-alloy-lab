@@ -896,6 +896,10 @@ targets:
       additively manufactured Ti-6Al-4V ELI (ASTM F3001) built around its OsteoVy lattice, tested to ASTM F2077 and
       F2267. It also sells OsteoVy cages in PEKK polymer (OXPEKK), lumbar since 2024 (K233807).
     role_to_approach: Head of R&D or product development for the OsteoVy line
+    public_speaker: >-
+      Bret Berry, President of Product Development, Vy Spine (quoted in October 2024 on the 3D printed LumiVy OsteoVy
+      PEKK lumbar cage)
+    public_speaker_source: https://www.orthoworld.com/wp-content/uploads/2024/10/vy-spine_100924.pdf
     email_hook: >-
       Your OsteoVy lattice now runs across cervical and lumbar cages, so lattice consistency from lot to lot is
       your question too.
@@ -918,6 +922,7 @@ targets:
       - https://eng.famu.fsu.edu/node/16768
       - https://api.fda.gov/device/registrationlisting.json?search=registration.name:%22ZIGG+DESIGN%22&limit=100
       - https://api.fda.gov/device/registrationlisting.json?search=proprietary_name:%22Reliance+Cervical%22&limit=10
+      - https://www.orthoworld.com/wp-content/uploads/2024/10/vy-spine_100924.pdf
     notes: >-
       FDA's letters went to the company in Tallahassee, Florida through October 2023 and to Bountiful, Utah from
       September 2024 (K233807 on), so its Utah base is recent. FDA's registration data list its Bountiful site as both
@@ -1089,8 +1094,11 @@ targets:
     relation_to_part: >-
       sells a printed porous cage: the Flex-Z cervical cage is additively manufactured Ti-6Al-4V ELI (ASTM F3001) with
       a lattice body, a z-shaped frame and porous endplates, cleared in March 2026 and tested to ASTM F2077, F2267 and
-      F1798.
+      F1798. Its release says the cage's porous titanium is printed by Oaktree Additive (Tampa, Florida), packaged by
+      PCL and sterilized by Steris.
     role_to_approach: Founder or head of engineering
+    public_speaker: Lali Sekhon, founder of SpinePoint (quoted in March 2026 on the Flex-Z cage's clearance)
+    public_speaker_source: https://www.orthoworld.com/spinepoint-receives-fda-clearance-for-flex-z-cervical-cage/
     email_hook: >-
       Flex-Z, cleared in March 2026, is a printed titanium lattice cage; we can add lattice and alloy data from a lab
       in your region.
@@ -1099,13 +1107,14 @@ targets:
       A letter of intent: its cage sizes, test requirements and expected yearly units, and a statement that it would
       evaluate printed cages from the lab's process.
     likelihood: 4
-    likelihood_reason: Nevada; a new maker still setting up supply.
+    likelihood_reason: Nevada; a new maker with one cleared cage, printed for it by a contract printer in Florida.
     value: 5
     value_reason: Owns a printed porous titanium cage, the anchor family.
     confidence: verified
     sources:
       - https://www.accessdata.fda.gov/cdrh_docs/pdf25/K252432.pdf
       - https://github.com/vertical-cloud-lab/digital-alloy-lab/tree/d9554d51e434476717db1ccb7ba882fe309c0552/reference-parts/medical-implants/spinepoint-flex-z-cervical/
+      - https://www.orthoworld.com/spinepoint-receives-fda-clearance-for-flex-z-cervical-cage/
     notes: Company size and sales were not found.
 
   - part_id: I1-interbody-cage

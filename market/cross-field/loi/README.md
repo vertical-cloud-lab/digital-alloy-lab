@@ -65,7 +65,7 @@ out of date or breaks a rule.
 ## The ranked list
 
 <!-- BEGIN:top -->
-62 targets at 54 organizations, 44 of the rows at companies; 34 in Utah or the Intermountain West (14 in Utah); 19 with a named public speaker; 5 with a volume figure of their own; volumes from thread 1's `part_volumes.csv` at commit 9eb8c200 (estimates). Score in brackets is likelihood x value; the CSV has every row, with roles and reasons.
+62 targets at 54 organizations, 44 of the rows at companies; 34 in Utah or the Intermountain West (14 in Utah); 21 with a named public speaker; 5 with a volume figure of their own; volumes from thread 1's `part_volumes.csv` at commit 9eb8c200 (estimates). Score in brackets is likelihood x value; the CSV has every row, with roles and reasons.
 
 | Part | 1 | 2 | 3 | 4 | 5 |
 |---|---|---|---|---|---|
@@ -170,7 +170,9 @@ Each row gives its reasons in `likelihood_reason` and `value_reason`.
     the manufacturer of its cage lines. They name Zigg Design, a contract manufacturer in Nibley, Utah, as the maker
     of Vy Spine's printed FortiVy cage and most of Vy Spine's line; Zigg is now a target. 3D Systems' Littleton site
     is listed as contract manufacturer of interbody devices for other companies. None of these records says who
-    does the printing itself, so that is the first question on each call. [`coverage.md`](coverage.md) lists the
+    does the printing itself. Spinepoint's own release does: Oaktree Additive in Tampa, Florida, prints the Flex-Z's
+    porous titanium ([orthoworld](https://www.orthoworld.com/spinepoint-receives-fda-clearance-for-flex-z-cervical-cage/)).
+    For the other makers, who prints is the first question on each call. [`coverage.md`](coverage.md) lists the
     other establishments found.
 - **N2: NSUF's rapid-turnaround call cannot fund the capsule's irradiation.** NSUF's 2026 program slides say
   irradiations that need ATR, MITR, TREAT or HFIR do not qualify for rapid-turnaround experiments "due to
@@ -253,7 +255,7 @@ against these, and never a number the signer has not agreed to.
 
 ## Links
 
-All 180 source links in `loi_targets.yaml` were checked on 2026-12-23, along with the links in the templates, e-mails
+All 182 source links in `loi_targets.yaml` were checked on 2026-12-23, along with the links in the templates, e-mails
 and coverage notes. [`link_check.csv`](link_check.csv) has the result for each.
 
 - **Fixed:** three dead links (a patent gazette page, a removed brochure and a mistyped conference URL) were replaced.
@@ -298,7 +300,8 @@ and coverage notes. [`link_check.csv`](link_check.csv) has the result for each.
   spacer and Xtant's TiPlus cages (Paradigm Spine GmbH, Germany), and Highridge's page names Nexxt Spine (Indiana)
   as TrellOss's legal manufacturer. The Utah, Arizona and Nevada makers' FDA summaries name no printer. FDA's
   registration data show which of them make their own devices and name Zigg Design as Vy Spine's contract
-  manufacturer, but no record found says who prints the lattice.
+  manufacturer, but no record found says who prints the lattice. Only Spinepoint names its printer (Oaktree
+  Additive, Florida), in its own release.
 - Does Xcel want more printed hot-section parts, and does PacifiCorp plan any for Lake Side? Both are calls, not
   searches.
 - Did IPP Renewed start hydrogen blending in 2026? Its units have run since 2025. In January 2026 the ACES Delta
